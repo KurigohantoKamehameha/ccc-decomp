@@ -1,6 +1,6 @@
 extern "C" {
 typedef struct { int m[16]; } Mat; typedef struct { Mat m[6]; int id; } Anim;
-extern int D_089A8538[1]; extern int D_089A8550[1]; void *memcpy(void *, const void *, unsigned int);
+extern int g_LookPoseIdsA[1]; extern int g_LookPoseIdsB[1]; void *memcpy(void *, const void *, unsigned int);
 bool LookPose_Update(Anim *o, Mat *a, Mat *b, Mat *c, int id, unsigned char force)
 {
     if (id < 0)
@@ -8,12 +8,12 @@ bool LookPose_Update(Anim *o, Mat *a, Mat *b, Mat *c, int id, unsigned char forc
     if (force) {
         int ok = 1;
         for (unsigned int i = 0; i < 6; i++)
-            if (D_089A8538[i] == id) {
+            if (g_LookPoseIdsA[i] == id) {
                 ok = 0;
                 break;
             }
         for (unsigned int i = 0; i < 3; i++)
-            if (D_089A8550[i] == id) {
+            if (g_LookPoseIdsB[i] == id) {
                 ok = 0;
                 break;
             }
@@ -30,12 +30,12 @@ bool LookPose_Update(Anim *o, Mat *a, Mat *b, Mat *c, int id, unsigned char forc
     if (cur < 0) {
         int ok = 1;
         for (unsigned int i = 0; i < 6; i++)
-            if (D_089A8538[i] == id) {
+            if (g_LookPoseIdsA[i] == id) {
                 ok = 0;
                 break;
             }
         for (unsigned int i = 0; i < 3; i++)
-            if (D_089A8550[i] == id) {
+            if (g_LookPoseIdsB[i] == id) {
                 ok = 0;
                 break;
             }
@@ -52,12 +52,12 @@ bool LookPose_Update(Anim *o, Mat *a, Mat *b, Mat *c, int id, unsigned char forc
     }
     int hit = 0, old = 0;
     for (unsigned int i = 0; i < 6; i++)
-        if (id == D_089A8538[i]) {
+        if (id == g_LookPoseIdsA[i]) {
             hit = 1;
             break;
         }
     for (unsigned int i = 0; i < 6; i++)
-        if (cur == D_089A8538[i]) {
+        if (cur == g_LookPoseIdsA[i]) {
             old = 1;
             break;
         }
@@ -76,12 +76,12 @@ bool LookPose_Update(Anim *o, Mat *a, Mat *b, Mat *c, int id, unsigned char forc
     }
     int hit2 = 0, old2 = 0;
     for (unsigned int i = 0; i < 3; i++)
-        if (id == D_089A8550[i]) {
+        if (id == g_LookPoseIdsB[i]) {
             hit2 = 1;
             break;
         }
     for (unsigned int i = 0; i < 3; i++)
-        if (cur == D_089A8550[i]) {
+        if (cur == g_LookPoseIdsB[i]) {
             old2 = 1;
             break;
         }

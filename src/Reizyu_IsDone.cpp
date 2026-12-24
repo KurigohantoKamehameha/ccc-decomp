@@ -1,2 +1,2 @@
-extern "C" int D_08A28D60;
-extern "C" int Reizyu_IsDone(void){ return D_08A28D60; }
+extern "C" int g_Reizyu;
+extern "C" int Reizyu_IsDone(void){ return g_Reizyu; }

@@ -8,7 +8,7 @@ typedef struct {
     const char *name;
     int id;
 } Entry;
-extern const Entry D_089B3B30[1];
+extern const Entry g_BustNames[1];
 int BustTex_FindVariantByPath(const char *name)
 {
     char buf[255];
@@ -18,7 +18,7 @@ int BustTex_FindVariantByPath(const char *name)
     Path_StripExt(name, buf);
     Path_GetFileName(buf, buf);
     i = 0;
-    const Entry *entry = D_089B3B30;
+    const Entry *entry = g_BustNames;
     do {
         int different = strcmp(buf, entry->name);
         ++i;

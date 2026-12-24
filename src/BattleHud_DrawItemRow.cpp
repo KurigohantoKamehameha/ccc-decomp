@@ -5,9 +5,9 @@ struct Item {
     char name[0x5C];
     char desc[4];
 };
-extern unsigned char D_08A2868C;
-extern int D_08A28690;
-extern char D_08A2D734[1];
+extern unsigned char g_BattleHelpVisible;
+extern int g_BattleHelpMode;
+extern char g_BattleHelpText[1];
 extern const char D_089B16C0[1];
 int Text_Draw(float, float, int, int, const char *, int, unsigned, float, float, int, unsigned, int, int, int, int);
 int sprintf(char *, const char *, ...);
@@ -29,9 +29,9 @@ void BattleHud_DrawItemRow(int iconX, int iconY, int nameX, int nameY, int numX,
         }
     }
     if (selected) {
-        D_08A2868C = 1;
-        char *buffer = D_08A2D734;
-        D_08A28690 = 2;
+        g_BattleHelpVisible = 1;
+        char *buffer = g_BattleHelpText;
+        g_BattleHelpMode = 2;
         sprintf(buffer, D_089B16C0, item->desc);
     }
 }

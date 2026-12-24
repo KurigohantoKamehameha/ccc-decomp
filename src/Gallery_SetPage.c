@@ -2,7 +2,7 @@
 #include "game/funcs.h"
 #include "game/layout.h"
 
-extern int D_08A289A4;
+extern int g_GalleryPage01Part;
 extern int Gallery_GetPageTable(Gallery *, int, GalleryPart **, int *);
 extern int Layout_SetPartNamed(Layout *, int, int);
 extern int Layout_SetPartImageNamed(Layout *, int, int);
@@ -14,7 +14,7 @@ void Gallery_SetPage(Gallery *gallery, int page)
     if (!Gallery_GetPageTable(gallery, page, &parts, &count)) return;
     Layout *layout = &gallery->layout;
     int pageBase = 0x1340017;
-    Layout_SetPartNamed(layout, D_08A289A4, page + pageBase);
+    Layout_SetPartNamed(layout, g_GalleryPage01Part, page + pageBase);
     int i;
     for (i = 0; i < count; ++i) {
         GalleryPart *part = &parts[i];

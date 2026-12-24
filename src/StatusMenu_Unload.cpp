@@ -16,8 +16,8 @@ M2C_UNK StatusMenu_ReleaseServantGauges(s32);
 M2C_UNK StatusMenu_ReleaseExtraPanel(s32);
 M2C_UNK ResTable_Remove(M2C_UNK);
 M2C_UNK StatusMenu_SetState(s32, M2C_UNK *, M2C_UNK);
-extern M2C_UNK D_089BACF8;
-extern M2C_UNK D_08B655B8;
+extern M2C_UNK StatusMenu_ReleasePack_method;
+extern M2C_UNK g_StatusMenuText;
 
 void StatusMenu_Unload(s32 arg0) {
     CharaAssets_Free();
@@ -26,11 +26,11 @@ void StatusMenu_Unload(s32 arg0) {
     StatusMenu_ReleaseExtraPanel(arg0 + 0xB10);
     MenuIndicator_Release(arg0 + 0xF20);
     Layout_Release((void *)(arg0 + 0x50));
-    FileRef_Free(&D_08B655B8);
+    FileRef_Free(&g_StatusMenuText);
     TexBank_Free(0x136);
     ResTable_Remove(0x407);
     LayoutRes_Unload(0x407);
-    StatusMenu_SetState(arg0 + 0xF8C, &D_089BACF8, 0);
+    StatusMenu_SetState(arg0 + 0xF8C, &StatusMenu_ReleasePack_method, 0);
 }
 
 #ifdef __cplusplus

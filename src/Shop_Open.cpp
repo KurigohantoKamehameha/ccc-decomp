@@ -13,14 +13,14 @@ extern "C" {
 #endif
 M2C_UNK Shop_LoadAssets(s32);
 M2C_UNK Field_RunScript(M2C_UNK, s32, M2C_UNK);
-extern s32 D_08A28F48;
+extern s32 g_Shop;
 
 s32 Shop_Open(void) {
     s32 temp_a1;
     s32 temp_v0;
     s32 var_s1;
 
-    if (D_08A28F48 == 0) {
+    if (g_Shop == 0) {
         temp_a1 = g_GameState.flags | 0x100000;
         g_GameState.flags = temp_a1;
         Field_RunScript(2, temp_a1, 0x100000);
@@ -30,9 +30,9 @@ s32 Shop_Open(void) {
             Shop_LoadAssets(temp_v0);
             var_s1 = temp_v0;
         }
-        D_08A28F48 = var_s1;
+        g_Shop = var_s1;
     }
-    return D_08A28F48 != 0;
+    return g_Shop != 0;
 }
 
 #ifdef __cplusplus

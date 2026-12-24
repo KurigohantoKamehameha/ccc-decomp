@@ -3,7 +3,7 @@ typedef struct Q Q;
 typedef struct T T;
 struct Q { char pad[0x14]; unsigned char b18; };
 struct T { char pad[0x230]; int m; char p234[0x244 - 0x234]; Q q; };
-extern T *g_Sg; extern int Sg_IsState(int *, const char *); extern char D_089B91F8[1];
-extern unsigned char Sg_IsReady(void){ T *t = g_Sg; if (!t) return 0; Q *q = &t->q; int r = 0; if (Sg_IsState(&t->m, D_089B91F8) != 0 && q->b18 == 0) r = 1; return r; }
+extern T *g_Sg; extern int Sg_IsState(int *, const char *); extern char Sg_UpdateOpen_method[1];
+extern unsigned char Sg_IsReady(void){ T *t = g_Sg; if (!t) return 0; Q *q = &t->q; int r = 0; if (Sg_IsState(&t->m, Sg_UpdateOpen_method) != 0 && q->b18 == 0) r = 1; return r; }
 
 }

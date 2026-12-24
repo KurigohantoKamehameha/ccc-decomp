@@ -1,12 +1,12 @@
 typedef struct Ent { int id; int v; } Ent;
-extern Ent *D_08A28384;
-extern int D_08A28388;
+extern Ent *g_CharaFlagTbl;
+extern int g_CharaFlagCount;
 Ent *func_0882397C(int id)
 {
     int i;
-    if (D_08A28384) {
-        for (i = 0; i < D_08A28388; i++) {
-            if (D_08A28384[i].id == id) return &D_08A28384[i];
+    if (g_CharaFlagTbl) {
+        for (i = 0; i < g_CharaFlagCount; i++) {
+            if (g_CharaFlagTbl[i].id == id) return &g_CharaFlagTbl[i];
         }
     }
     return 0;

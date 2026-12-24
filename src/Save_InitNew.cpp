@@ -6,7 +6,7 @@ typedef struct Save { char p[8]; int f8; int fC; char p10[0x24 - 0x10]; int f24;
 typedef struct G2 { int a; unsigned int f; int f8; int fC; } G2;
 extern Save g_Save;
 extern G2 g_GameState;
-extern char D_089A7AE8[1], D_089A7AF0[1], D_089A7AF8[1];
+extern char g_DefaultFamilyName[1], g_DefaultGivenName[1], D_089A7AF8[1];
 extern void Save_Reset(void);
 extern void Save_SetPlayer(int);
 extern void *CharaParam_FindIndex(void);
@@ -24,8 +24,8 @@ void Save_InitNew(void)
         void *p = CharaParam_FindIndex();
         ServantParam_Copy(g_Save.servant, p, -1);
     }
-    sprintf(g_Save.family, D_089A7AE8);
-    sprintf(g_Save.given, D_089A7AF0);
+    sprintf(g_Save.family, g_DefaultFamilyName);
+    sprintf(g_Save.given, g_DefaultGivenName);
     sprintf(g_Save.nick, D_089A7AF8);
     g_GameState.f = 0;
     g_GameState.f8 = -1;

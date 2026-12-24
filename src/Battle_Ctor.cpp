@@ -2,8 +2,8 @@
 
 extern "C" {
 struct Row { int a[4]; int b[4]; };
-extern Row D_08A28498[1];
-extern void *D_08A2C528[1];
+extern Row g_BattleCameraPresets[1];
+extern void *Battle_vtable[1];
 void List_Init(Battle *, void *);
 void *BattleSide_Ctor(void *);
 void __vec_new(void *, int, int, void *(*)(void *));
@@ -12,7 +12,7 @@ int CharaParam_GetId(int);
 Battle *Battle_Ctor(Battle *s, int arg)
 {
     List_Init(s, 0);
-    *(void **)((char *)s + 0x44) = D_08A2C528;
+    *(void **)((char *)s + 0x44) = Battle_vtable;
     s->f48 = 1;
     s->f4C = 0; s->fC0 = 0; s->fC4 = 0; s->fC8 = 0;
     s->f50 = -1;
@@ -46,11 +46,11 @@ Battle *Battle_Ctor(Battle *s, int arg)
     } else set = 1;
     if (set) {
         for (int k = 0; k < 4; k++) {
-            int id = D_08A28498[s->f50].a[k];
+            int id = g_BattleCameraPresets[s->f50].a[k];
             s->f68[k] = id;
             if (id != -1) {
                 s->slotIds[k] = CharaParam_GetId(id);
-                s->f88[k] = D_08A28498[s->f50].b[k];
+                s->f88[k] = g_BattleCameraPresets[s->f50].b[k];
             }
         }
     }

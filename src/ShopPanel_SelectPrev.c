@@ -1,6 +1,6 @@
 #include "game/selection_parts.h"
 
-extern int D_08A28F64[3];
+extern int g_ShopPanelParts[3];
 
 typedef struct { int first, current; } Slots;
 
@@ -18,18 +18,18 @@ void ShopPanel_SelectPrev(Panel *panel)
     if (candidate >= 0) next = candidate;
     Layout_ResetParts(panel->screen.layout);
     if (current == 2) {
-        BindPart(&panel->screen, D_08A28F4C, 1, current);
-        BindPart(&panel->screen, D_08A28F4C, 0, next);
-        BindPart(&panel->screen, D_08A28F58, 1, current);
-        BindPart(&panel->screen, D_08A28F58, 0, next);
-        BindPart(&panel->screen, D_08A28F64, 1, current);
-        BindPart(&panel->screen, D_08A28F64, 0, next);
+        BindPart(&panel->screen, g_ShopBgParts, 1, current);
+        BindPart(&panel->screen, g_ShopBgParts, 0, next);
+        BindPart(&panel->screen, g_ShopMenuFontParts, 1, current);
+        BindPart(&panel->screen, g_ShopMenuFontParts, 0, next);
+        BindPart(&panel->screen, g_ShopPanelParts, 1, current);
+        BindPart(&panel->screen, g_ShopPanelParts, 0, next);
     } else {
-        BindPart(&panel->screen, D_08A28F4C, 0, next);
-        BindPart(&panel->screen, D_08A28F4C, 1, current);
-        BindPart(&panel->screen, D_08A28F58, 0, next);
-        BindPart(&panel->screen, D_08A28F58, 1, current);
-        BindPart(&panel->screen, D_08A28F64, 0, next);
-        BindPart(&panel->screen, D_08A28F64, 1, current);
+        BindPart(&panel->screen, g_ShopBgParts, 0, next);
+        BindPart(&panel->screen, g_ShopBgParts, 1, current);
+        BindPart(&panel->screen, g_ShopMenuFontParts, 0, next);
+        BindPart(&panel->screen, g_ShopMenuFontParts, 1, current);
+        BindPart(&panel->screen, g_ShopPanelParts, 0, next);
+        BindPart(&panel->screen, g_ShopPanelParts, 1, current);
     }
 }

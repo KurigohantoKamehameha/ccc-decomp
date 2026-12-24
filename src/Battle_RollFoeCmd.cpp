@@ -9,7 +9,7 @@ struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s 
 struct LocalPad { char p0[0x44]; int f44; char p48[0xC]; int f54; char p58[0xC]; int f64; };
 extern LocalPad g_Pad;
 extern void *g_Sound;
-extern int D_08A28450[1];
+extern int g_RollCmdActions[1];
 int Battle_IsCmdRolling(Battle *);
 int Battle_StepCmdRollTimer(Battle *);
 int BattleCmd_IsBreak(int);
@@ -44,7 +44,7 @@ int Battle_RollFoeCmd(Battle *b, int side, int *act, int idx)
                 else if (BattleCmd_IsNone(c)) { used = 1; *act = 2; }
                 else pick = 1;
             } else { pick = 1; used = pick; }
-            if (pick) { Rng g; unsigned short k = g.next() % 3u; *act = D_08A28450[k]; }
+            if (pick) { Rng g; unsigned short k = g.next() % 3u; *act = g_RollCmdActions[k]; }
             if (idx == 5) Battle_SetCmdRolling(b, 0);
             r = 1;
         }

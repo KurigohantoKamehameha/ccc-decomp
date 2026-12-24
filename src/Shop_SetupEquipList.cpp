@@ -5,7 +5,7 @@ struct Uc { unsigned char v; Uc() {} Uc(const Uc &o) { v = o.v; } };
 struct St { int mode, a0, a1, a2, a3, a4, count, b0, b1, b2; signed char list[0x30]; unsigned char c0, c1, c2, c3; Uc c4; };
 struct S { char p[0x210]; char f210[0xC], f21C[0x24]; char f240[0x60], lay[0xA10]; char seq[0x14]; St st; char q[0xC]; char bar[0x90]; const char *fDC0; char q2[0x12]; unsigned char fDD6, fDD7; };
 extern "C" {
-extern const char *g_LayoutHidden, *D_08A28FA8, *D_08A28FAC, *D_08A28F70, *D_08A28F88, *D_08A28F8C;
+extern const char *g_LayoutHidden, *g_ShopEquipListShopTtl01Part, *g_ShopEquipListShopCgr03Part, *g_ShopShar32x3212Part, *g_ShopItemListSharCsr03Part, *g_ShopShopHelp00Part;
 void Layout_SetFlags(void *, const char *);
 void Layout_ClearFlags(void *, const char *);
 void Layout_PlayMotion(void *, int, bool, int);
@@ -33,21 +33,21 @@ extern "C" void Shop_SetupEquipList(S *s, int motion)
         a = 0x130002E;
         b = 0x130001E;
     }
-    Layout_SetPartNamed(s->lay, D_08A28FA8, a);
-    Layout_SetPartNamed(s->lay, D_08A28FAC, b);
+    Layout_SetPartNamed(s->lay, g_ShopEquipListShopTtl01Part, a);
+    Layout_SetPartNamed(s->lay, g_ShopEquipListShopCgr03Part, b);
     Vec2A p;
     p.y = st.a4 * 19.0f;
     p.x = 0;
     Vec2A *w = &p;
-    Layout_SetPartOffsetNamed(s->lay, D_08A28F70, w);
-    s->fDC0 = D_08A28F88;
-    Layout_SetPartOffsetNamed(s->lay, D_08A28F88, &p);
+    Layout_SetPartOffsetNamed(s->lay, g_ShopShar32x3212Part, w);
+    s->fDC0 = g_ShopItemListSharCsr03Part;
+    Layout_SetPartOffsetNamed(s->lay, g_ShopItemListSharCsr03Part, &p);
     if (*(int *)&st == 0) {
         SetBar(s, Shop_CountOwnedEquips(s));
-        Layout_SetPartNamed(s->lay, D_08A28F8C, 0x1300027);
+        Layout_SetPartNamed(s->lay, g_ShopShopHelp00Part, 0x1300027);
     } else if (*(int *)&st == 1) {
         SetBar(s, Equip_CountOwnedAll());
-        Layout_SetPartNamed(s->lay, D_08A28F8C, 0x130002A);
+        Layout_SetPartNamed(s->lay, g_ShopShopHelp00Part, 0x130002A);
     }
     Shop_SetParam(s->seq, &st);
 }

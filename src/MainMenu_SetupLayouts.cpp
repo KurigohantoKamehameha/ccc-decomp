@@ -14,7 +14,7 @@ extern const char *D_08A2933C, *D_08A29364;
 void Layout_SetFlags(Layout *, const char *);
 void Gauge_Setup(void *, Vec2A *, Vec2A *, const char *, int, int, float);
 void Surface_SetResource(void *, int);
-extern const char *const D_089B7884[3];
+extern const char *const g_MainMenuGaugeImages[3];
 extern int D_089BB8A8;
 extern const PartRef D_089B793C[11];
 void *memcpy(void *, const void *, unsigned int);
@@ -41,7 +41,7 @@ extern "C" void MainMenu_SetupLayouts(S *s)
     b.y = 0.0f;
     Vec2A *pb = &b;
     for (int i = 0; i < 3; i++)
-        Gauge_Setup(&s->t[i], &a, pb, D_089B7884[i], 1, 14, 1.0f);
+        Gauge_Setup(&s->t[i], &a, pb, g_MainMenuGaugeImages[i], 1, 14, 1.0f);
     Layout_Setup(&s->l180, 0x41D, 0x41D, 0x12C, 1, 1);
     Init(&s->s2D0, -1);
     Init(&s->s320, -1);

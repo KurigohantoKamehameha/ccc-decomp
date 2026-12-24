@@ -3,9 +3,9 @@
 typedef unsigned char undefined;
 typedef unsigned char undefined1;
 typedef unsigned int undefined4;
-extern int D_089B9208;
+extern int Sg_LoadPack_method;
 extern int g_TaskList;
-extern int D_08A2CA18;
+extern int Sg_vtable;
 int Layout_Ctor();
 int LoadScreen_SetMode();
 int ScrollBar_Ctor();
@@ -25,7 +25,7 @@ int IntRing_Ctor();
 int Sg_Ctor(int param_1, undefined4 param_2, undefined4 param_3)
 {
   List_Init(param_1, 0);
-  *((undefined **) (param_1 + 0x44)) = &D_08A2CA18;
+  *((undefined **) (param_1 + 0x44)) = &Sg_vtable;
   Layout_Init((Layout *)(param_1 + 0x50));
   Layout_Init((Layout *)(param_1 + 0xb0));
   Layout_Init((Layout *)(param_1 + 0x110));
@@ -53,7 +53,7 @@ int Sg_Ctor(int param_1, undefined4 param_2, undefined4 param_3)
   Event_SetCurrentBusy();
   List_PushBack(g_TaskList, param_1);
   Task_SetPriority(param_1, 7);
-  Sg_SetState(param_1 + 0x230, &D_089B9208, 0);
+  Sg_SetState(param_1 + 0x230, &Sg_LoadPack_method, 0);
   LoadScreen_SetMode(0);
   return param_1;
 }

@@ -1,6 +1,6 @@
 #include "game/battle.h"
 extern "C" void BattleUnit_StartAction(BattleUnit *, int);
-extern "C" int D_08A285DC;
+extern "C" int g_BattleReturnFrames;
 struct TimerView { char pad[0x338]; int timer; };
 extern "C" int Battle_UpdateReturn(Battle *battle)
 {
@@ -18,5 +18,5 @@ extern "C" int Battle_UpdateReturn(Battle *battle)
         cursor += 4;
         ++i;
     } while (i < 2);
-    return ++D_08A285DC >= 10;
+    return ++g_BattleReturnFrames >= 10;
 }

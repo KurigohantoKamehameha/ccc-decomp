@@ -4,13 +4,13 @@
 extern "C" {
 struct P2 { int x, y; };
 struct S { char p[0x60]; Layout lay; char padC0[0x130]; char f1F0[0x9C]; char f28C[0x10]; int f29C; void *f2A0; char f2A4[4]; char seq[0x68]; P2 f310, f318, f320; char q[0x14]; int f33C; };
-extern const char D_089B7FB8[1], D_089B8364[1]; extern int D_08A2DA14; extern Vec2 D_08A2DA20;
+extern const char NameEntry_UpdateMessage_method[1], D_089B8364[1]; extern int g_NameEntryCursorReady; extern Vec2 g_NameEntryCursorStep;
 int NameEntry_IsState(void *, const char *); int MenuInput_IsCirclePressed(int); int MenuInput_IsTrianglePressed(int); int MenuInput_IsCrossPressed(int); void Layout_SetPartOffsetNamed(Layout *, const char *, Vec2WA *); int Se_Play(int); void ScrollBar_Setup(void *, float, float, float, int, int);
 void *NameEntry_GetTableChar(S *, int); int NameEntry_FindKanjiRow(S *, void *, P2 *); int CharTable_GetRowLength(void *, int);
 inline void Show(S *s, float x, float y, float z) { ScrollBar_Setup(s->f1F0, x, y, z, 0xFFB2E463, 0xFF323800); }
 bool NameEntry_UpdateCursor(S *s)
 {
-    if (!NameEntry_IsState(s->seq, D_089B7FB8)) {
+    if (!NameEntry_IsState(s->seq, NameEntry_UpdateMessage_method)) {
         if (MenuInput_IsCirclePressed(-1)) {
             if (s->f310.x == 0) {
                 int y = s->f310.y;
@@ -40,10 +40,10 @@ bool NameEntry_UpdateCursor(S *s)
                     at.x = 0;
                     at.y = 0;
                     if (NameEntry_FindKanjiRow(s, t, &at) == 1) {
-                        if (!D_08A2DA14) {
-                            D_08A2DA14 = 1;
-                            D_08A2DA20.x = 19.0f;
-                            D_08A2DA20.y = 19.0f;
+                        if (!g_NameEntryCursorReady) {
+                            g_NameEntryCursorReady = 1;
+                            g_NameEntryCursorStep.x = 19.0f;
+                            g_NameEntryCursorStep.y = 19.0f;
                         }
                         s->f29C = 0;
                         s->f33C = 3;

@@ -27,9 +27,9 @@ struct InfoMatrixMenu {
     char records[0x190C - 0x1314];
     void *images[8];
 };
-extern InfoMatrixCache D_08B64FA8;
-extern StateHandler D_089B64B0, D_089B6490;
-extern const char *D_08A28A28[8], *D_08A28A08[8], *D_08A289E8[8];
+extern InfoMatrixCache g_InfoMatrixFiles;
+extern StateHandler InfoMatrix_Unload_method, InfoMatrix_UpdateOpen_method;
+extern const char *g_InfoMatrixDataPaths[8], *g_InfoMatrixTextPaths[8], *g_InfoMatrixTexPaths[8];
 extern void InfoMatrix_SetState(AssetSequence *, StateHandler *, int);
 extern void InfoMatrix_SetPhase(AssetSequence *, int);
 extern int FileRef_Load(const char *, AssetBuffer *, unsigned int *);
@@ -49,11 +49,11 @@ void InfoMatrix_LoadAssets(InfoMatrixMenu *menu)
 {
     switch (menu->sequence.step) {
     case 0: {
-        D_08B64FA8.records.data = 0;
-        D_08B64FA8.records.size = 0;
+        g_InfoMatrixFiles.records.data = 0;
+        g_InfoMatrixFiles.records.size = 0;
         for (int i = 0; i < 8; ++i) {
-            D_08B64FA8.models[i] = 0;
-            D_08B64FA8.images[i] = 0;
+            g_InfoMatrixFiles.models[i] = 0;
+            g_InfoMatrixFiles.images[i] = 0;
         }
         if (!LayoutRes_Load((void *)(D_089B6B10), 0x41F, (void *)(1)) ||
             !LayoutRes_Load((void *)(D_089B6B30), 0x420, (void *)(1)) ||
@@ -64,31 +64,31 @@ void InfoMatrix_LoadAssets(InfoMatrixMenu *menu)
             !ResTable_Add(D_089B6BD0, 0x422) ||
             !ResTable_Add(D_089B6BF0, 0x423) ||
             !TexBank_Load((void *)(D_089B6C10), 0x13D, 0)) {
-            InfoMatrix_SetState(&menu->sequence, &D_089B64B0, 0);
+            InfoMatrix_SetState(&menu->sequence, &InfoMatrix_Unload_method, 0);
             break;
         }
         if (!LayoutRes_CenterScripts(0x41F) || !LayoutRes_CenterScripts(0x420) ||
             !LayoutRes_CenterScripts(0x421) || !LayoutRes_CenterScripts(0x422)) {
-            InfoMatrix_SetState(&menu->sequence, &D_089B64B0, 0);
+            InfoMatrix_SetState(&menu->sequence, &InfoMatrix_Unload_method, 0);
             return;
         }
         InfoMatrix_SetPhase(&menu->sequence, 1);
         break;
     }
     case 1: {
-        if (!FileRef_Load(D_089B6C30, &D_08B64FA8.records, &D_08B64FA8.records.size)) {
-            InfoMatrix_SetState(&menu->sequence, &D_089B64B0, 0);
+        if (!FileRef_Load(D_089B6C30, &g_InfoMatrixFiles.records, &g_InfoMatrixFiles.records.size)) {
+            InfoMatrix_SetState(&menu->sequence, &InfoMatrix_Unload_method, 0);
             break;
         }
         AssetSequence *sequence = &menu->sequence;
-        FileRef_Set(menu->records, D_08B64FA8.records.data, D_08B64FA8.records.size);
+        FileRef_Set(menu->records, g_InfoMatrixFiles.records.data, g_InfoMatrixFiles.records.size);
         for (int i = 0; i < 8; ++i) {
-            D_08B64FA8.models[i] = File_Load((void *)(D_08A28A28[i]), 0, 0, -1, 0, 0);
-            D_08B64FA8.images[i] = File_Load((void *)(D_08A28A08[i]), 0, 0, -1, 0, 0);
+            g_InfoMatrixFiles.models[i] = File_Load((void *)(g_InfoMatrixDataPaths[i]), 0, 0, -1, 0, 0);
+            g_InfoMatrixFiles.images[i] = File_Load((void *)(g_InfoMatrixTextPaths[i]), 0, 0, -1, 0, 0);
         }
-        for (int i = 0; i < 8; ++i) menu->images[i] = D_08B64FA8.images[i];
-        for (unsigned int i = 0; i < 8; ++i) TexBank_Load((void *)(D_08A289E8[i]), i + 0x13E, 0);
-        InfoMatrix_SetState(sequence, &D_089B6490, 0);
+        for (int i = 0; i < 8; ++i) menu->images[i] = g_InfoMatrixFiles.images[i];
+        for (unsigned int i = 0; i < 8; ++i) TexBank_Load((void *)(g_InfoMatrixTexPaths[i]), i + 0x13E, 0);
+        InfoMatrix_SetState(sequence, &InfoMatrix_UpdateOpen_method, 0);
         break;
     }
     }

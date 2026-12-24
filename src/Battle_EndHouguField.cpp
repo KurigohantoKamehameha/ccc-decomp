@@ -8,7 +8,7 @@ int BattleEffect_GetFieldSlot(void);
 void BattleEffect_SetFieldSlot(int);
 void BattleEffect_SetBaseFieldSlot(int);
 M2C_UNK Battle_BindFieldTint(void *);
-extern void *D_08A286B8;
+extern void *g_BattleFadeEffect;
 extern M2C_UNK D_FFFFFF;
 void Battle_EndHouguField(void *arg0)
 {
@@ -32,11 +32,11 @@ void Battle_EndHouguField(void *arg0)
     BattleEffect_SetBaseFieldSlot(0);
     BattleEffect_RestoreFieldBloom(0);
     Battle_BindFieldTint(arg0);
-    *((s32 *) (((s8 *) D_08A286B8) + 4)) = 0;
-    *((s32 *) (((s8 *) D_08A286B8) + 0)) = 5;
-    *((s32 *) (((s8 *) D_08A286B8) + 8)) = -1;
-    *((M2C_UNK **) (((s8 *) D_08A286B8) + 0xC)) = &D_FFFFFF;
-    *((s32 *) (((s8 *) D_08A286B8) + 0x14)) = -1;
+    *((s32 *) (((s8 *) g_BattleFadeEffect) + 4)) = 0;
+    *((s32 *) (((s8 *) g_BattleFadeEffect) + 0)) = 5;
+    *((s32 *) (((s8 *) g_BattleFadeEffect) + 8)) = -1;
+    *((M2C_UNK **) (((s8 *) g_BattleFadeEffect) + 0xC)) = &D_FFFFFF;
+    *((s32 *) (((s8 *) g_BattleFadeEffect) + 0x14)) = -1;
   }
 }
 

@@ -1,13 +1,13 @@
 #include "game/save.h"
 
 typedef struct M { char p[0x34]; unsigned char b; } M;
-extern M *D_08A28F48;
+extern M *g_Shop;
 extern void Field_RunScript(int);
 void Shop_Close(void)
 {
-    if (D_08A28F48) {
-        D_08A28F48->b = 1;
-        D_08A28F48 = 0;
+    if (g_Shop) {
+        g_Shop->b = 1;
+        g_Shop = 0;
     }
     Field_RunScript(0);
     g_GameState.flags &= ~0x100000;

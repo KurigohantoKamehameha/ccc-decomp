@@ -17,16 +17,16 @@ M2C_UNK StatusMenu_DrawServantProfile(s32);
 M2C_UNK StatusMenu_DrawExtraProfile(s32);
 M2C_UNK Layout_Draw(Layout *);
 s32 StatusMenu_IsState(s32, M2C_UNK *);
-extern M2C_UNK D_089BACC8;
-extern M2C_UNK D_089BACD0;
-extern M2C_UNK D_089BACD8;
+extern M2C_UNK StatusMenu_UpdateMain_method;
+extern M2C_UNK StatusMenu_UpdateOpen_method;
+extern M2C_UNK StatusMenu_UpdateClose_method;
 
 void StatusMenu_Draw(s32 arg0) {
     s32 temp_s1;
 
     Layout_Draw((Layout *)(arg0 + 0x50));
     temp_s1 = arg0 + 0xF8C;
-    if ((StatusMenu_IsState(temp_s1, &D_089BACD0) != 0) || (StatusMenu_IsState(temp_s1, &D_089BACC8) != 0) || (StatusMenu_IsState(temp_s1, &D_089BACD8) != 0)) {
+    if ((StatusMenu_IsState(temp_s1, &StatusMenu_UpdateOpen_method) != 0) || (StatusMenu_IsState(temp_s1, &StatusMenu_UpdateMain_method) != 0) || (StatusMenu_IsState(temp_s1, &StatusMenu_UpdateClose_method) != 0)) {
         StatusMenu_DrawProfile(arg0);
         StatusMenu_DrawServantProfile(arg0);
         StatusMenu_DrawExtraProfile(arg0);

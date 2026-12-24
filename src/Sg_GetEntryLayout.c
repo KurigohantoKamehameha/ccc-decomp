@@ -7,11 +7,11 @@ typedef struct {
     Layout layouts[12];
 } Screen;
 
-extern int D_08B65540[];
+extern int g_SgFiles[];
 
 Layout *Sg_GetEntryLayout(Screen *screen, int kind)
 {
-    if (!D_08B65540[2]) return 0;
+    if (!g_SgFiles[2]) return 0;
     if (kind == 6) {
         switch (g_Save.f38) {
         case 17: { Layout *base = screen->layouts; return base + 8; }

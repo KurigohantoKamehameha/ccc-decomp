@@ -13,7 +13,7 @@ struct S {
 };
 extern "C" void Advice_CallState(M *, S *);
 extern "C" int Advice_IsState(M *, const char *);
-extern "C" char D_089B2BC0[1];
+extern "C" char Advice_UpdateMotion_method[1];
 extern "C" void Layout_Update(Layout *);
 extern "C" void Advice_Close(void);
 
@@ -21,7 +21,7 @@ extern "C" void Advice_Update(S *s)
 {
     M *m = &s->mB0;
     Advice_CallState(m, s);
-    if (Advice_IsState(m, D_089B2BC0) != 0) {
+    if (Advice_IsState(m, Advice_UpdateMotion_method) != 0) {
         Layout_Update(&s->layout);
     }
     C *c = &s->c;

@@ -1,7 +1,7 @@
 #include "game/actor.h"
 
 extern "C" {
-extern int D_08A27478[4], D_08A27488[4];
+extern int g_FaceShapeNames[4], g_FacePartsShapeNames[4];
 int Model_FindMesh(void *, int);
 void Model_ShowMesh(void *, int, int);
 }
@@ -15,7 +15,7 @@ template<int *names> inline void Pick(void *model, int k)
 extern "C" void Actor_SelectFace(Actor *a, int k)
 {
     if (k >= 0 && k < 4) {
-        Pick<D_08A27478>(((char *)&a->resource), k);
-        Pick<D_08A27488>(((char *)&a->resource), k);
+        Pick<g_FaceShapeNames>(((char *)&a->resource), k);
+        Pick<g_FacePartsShapeNames>(((char *)&a->resource), k);
     }
 }

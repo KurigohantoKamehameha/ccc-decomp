@@ -9,7 +9,7 @@ typedef signed char s8;
 typedef s32 M2C_UNK;
 int Layout_HasFlags(void *, int);
 M2C_UNK Layout_Update(void *);
-extern s32 D_089BB8A4;
+extern s32 g_SurfaceHidden;
 extern s32 g_LayoutHidden;
 void TimeIcon_Update(void *arg0)
 {
@@ -26,7 +26,7 @@ void TimeIcon_Update(void *arg0)
       do
       {
         var_a0 += 1;
-        *((s32 *) (((s8 *) arg0) + 0x34)) = (s32) ((*((s32 *) (((s8 *) arg0) + 0x34))) | D_089BB8A4);
+        *((s32 *) (((s8 *) arg0) + 0x34)) = (s32) ((*((s32 *) (((s8 *) arg0) + 0x34))) | g_SurfaceHidden);
         arg0 = (void *) (((s8 *) arg0) + 0x50);
       }
       while (var_a0 < 3U);

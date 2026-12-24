@@ -1,6 +1,6 @@
 typedef struct { int f0,f4,color; float x,y,z; } Vertex;
 typedef struct { char pad[0x30]; void *texture; int f34, f38; } State;
-extern Vertex D_08A28DB8[4];
+extern Vertex g_ScrollBarQuad[4];
 extern void *memcpy(void *, const void *, unsigned int);
 extern void Gfx_DrawPoly(Vertex *, void *, void *, int, int, int, float, float);
 void ScrollBar_DrawRect(State *s, int color, float x, float y, float dx, float dy)
@@ -13,7 +13,7 @@ void ScrollBar_DrawRect(State *s, int color, float x, float y, float dx, float d
     int tint = color;
     State *state = s;
     float bottom = dy + y;
-    memcpy(vertices, D_08A28DB8, sizeof(vertices));
+    memcpy(vertices, g_ScrollBarQuad, sizeof(vertices));
     vertices[0].color = tint;
     vertices[0].x = left;
     vertices[0].y = bottom;

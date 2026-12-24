@@ -1,12 +1,12 @@
 extern "C" {
 #include "game/save.h"
-extern const unsigned long long D_089A7A90;
-extern const unsigned long long D_089A7A98;
+extern const unsigned long long g_PlayTimeStep;
+extern const unsigned long long g_PlayTimeMax;
 
 void PlayTime_Tick(void)
 {
-    g_Save.playTime += D_089A7A90;
-    if (g_Save.playTime > D_089A7A98) g_Save.playTime = D_089A7A98;
+    g_Save.playTime += g_PlayTimeStep;
+    if (g_Save.playTime > g_PlayTimeMax) g_Save.playTime = g_PlayTimeMax;
 }
 
 }

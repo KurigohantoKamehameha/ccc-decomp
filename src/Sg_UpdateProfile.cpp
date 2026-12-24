@@ -10,7 +10,7 @@ struct Pool { int f0[4]; int f10, f14; int f18[5], f2C[5]; };
 
 struct Voc { char p[0x20]; int f20; }; struct Snd { int a; Voc f4; };
 struct S { char p[0x50]; Layout l50, lB0, l110, l170, l1D0; char f230[0x10]; int state; Q q; char r[0x84]; char f2E0[0x30]; char f310[0xAC0]; char fDD0[0x800], f15D0[0x800], f1DD0[0x800], f25D0[0x1060]; int f3630[27]; int f369C; char t[0x40]; int f36E0; unsigned int f36E4; int f36E8, f36EC; };
-extern const char D_089B9D20[1], D_089B9D28[1], D_089B9D30[1], D_089B999C[1], D_089B9D38[1], D_089B9B7C[1], D_089B9D40[1], D_089B9200[1], D_089B9D48[1], D_089B9B3C[1]; extern const char *g_LayoutHidden; extern Pool D_08B65540; extern Snd *g_Sound; extern float D_089BB8B0;
+extern const char D_089B9D20[1], D_089B9D28[1], D_089B9D30[1], D_089B999C[1], D_089B9D38[1], D_089B9B7C[1], D_089B9D40[1], Sg_UpdateClose_method[1], D_089B9D48[1], D_089B9B3C[1]; extern const char *g_LayoutHidden; extern Pool g_SgFiles; extern Snd *g_Sound; extern float g_DefaultTextSize;
 extern unsigned int D_08A2E0A0, D_08A2E0C0, D_08A2E0E0, D_08A2E100; extern V D_08A2E0B0, D_08A2E0D0, D_08A2E0F0, D_08A2E110;
 int Sg_GetSelectedEntry(S *); G SgEntry_Get(int); int Flag_Get(int); int func_088A46A4(int); void Layout_ShowPartNamed(Layout *, const char *, int); int Sg_GetSelectedUnlockedIndex(S *); int MenuInput_IsCrossPressed(int); int MenuInput_IsCirclePressed(int); void Layout_PlayMotion(Layout *, int, unsigned char, unsigned char); void Sg_SetPhase(void *, int); void Se_Play(int); int TextField_CalcHeight(void *, int); void ScrollBar_SetupEx(void *, float, float, int, int, float, int, int); void ScrollBar_SetPos(void *, V *); void func_0889CF2C(void *); void MenuInput_SelectUpDownWrap(int *, int, int); int Layout_IsMotionStop(Layout *); void Sg_SetState(void *, const char *, int); void Layout_Release(Layout *); void File_Free(int); void TexBank_Free(int); void ResTable_Remove(int); void LayoutRes_Unload(int); const char *Sg_GetCharaPakName(S *, int); void *memset(void *, int, unsigned int); int sprintf(char *, const char *, ...); void Pak_Release(char *); void Layout_SetFlags(Layout *, const char *); void Layout_ClearFlags(Layout *, const char *); void FadeRect_FadeIn(void *); void FadeRect_FadeOut(void *); void Sound_StopVoice(Snd *, int, int); int Sg_GetEntryText(S *, int, int); void Sg_PlayVoice(S *, int); void Sound_PlayVoice(Snd *, int, int, bool, int, int); void Sg_SetParam(void *, Q *); void SgEntry_Dtor(G *, int);
 }
@@ -59,7 +59,7 @@ extern "C" void Sg_UpdateProfile(S *s)
                 break;
             case 1: {
                 if (!D_08A2E0A0) {
-                    float w = D_089BB8B0;
+                    float w = g_DefaultTextSize;
                     float h = w + 12.0f;
                     D_08A2E0A0 = 1;
                     D_08A2E0B0.x = w;
@@ -78,7 +78,7 @@ extern "C" void Sg_UpdateProfile(S *s)
             }
             case 2: {
                 if (!D_08A2E0C0) {
-                    float w = D_089BB8B0;
+                    float w = g_DefaultTextSize;
                     float h = w + 12.0f;
                     D_08A2E0C0 = 1;
                     D_08A2E0D0.x = w;
@@ -97,7 +97,7 @@ extern "C" void Sg_UpdateProfile(S *s)
             }
             case 3: {
                 if (!D_08A2E0E0) {
-                    float w = D_089BB8B0;
+                    float w = g_DefaultTextSize;
                     float h = w + 12.0f;
                     D_08A2E0E0 = 1;
                     D_08A2E0F0.x = w;
@@ -116,7 +116,7 @@ extern "C" void Sg_UpdateProfile(S *s)
             }
             case 4: {
                 if (!D_08A2E100) {
-                    float w = D_089BB8B0;
+                    float w = g_DefaultTextSize;
                     float h = w + 12.0f;
                     D_08A2E100 = 1;
                     D_08A2E110.x = w;
@@ -146,14 +146,14 @@ extern "C" void Sg_UpdateProfile(S *s)
     case 1:
         if (Layout_IsMotionStop(&s->l170)) {
             if (s->f36E4 == 1) {
-                Sg_SetState(s->f230, D_089B9200, 0);
+                Sg_SetState(s->f230, Sg_UpdateClose_method, 0);
             } else {
                 Layout_PlayMotion(&s->l50, 0, 1, 0);
                 Sg_SetPhase(s->f230, 2);
             }
             Layout_Release(&s->l1D0);
             Layout_Release(&s->l170);
-            FreePool(&D_08B65540);
+            FreePool(&g_SgFiles);
             TexBank_Free(0x265);
             ResTable_Remove(0x42C);
             LayoutRes_Unload(0x42C);

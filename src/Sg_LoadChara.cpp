@@ -6,7 +6,7 @@ typedef bool T;
 struct Info { int a, b, c, d, e; unsigned char f, g, h, i; Info(const Info &o) { a = o.a; b = o.b; c = o.c; d = o.d; e = o.e; f = o.f; g = o.g; h = o.h; i = o.i; } };
 struct Files { char p[0x10]; void *f10; int f14; void *text[5]; int size[5]; };
 struct S { char p[0x170]; char l170[0x60]; char l1D0[0x60]; char seq[0x14]; Info info; char q[0x5C4]; char f820[0x580]; char fDA0[0x800]; char f15A0[0x800]; char f1DA0[0x800]; char f25A0[0x800]; char f2DA0[0x940]; int f36E0; };
-extern Files D_08B65540; extern int g_LayoutHidden;
+extern Files g_SgFiles; extern int g_LayoutHidden;
 const char *SgChara_MakeDatPath(S *, int); const char *SgChara_MakeMobPath(S *, int); const char *SgChara_MakeTxbPath(S *, int); const char *SgChara_MakeBinPath(S *, int); const char *SgChara_MakeText1Path(S *, int); const char *SgChara_MakeText2Path(S *, int); const char *SgChara_MakeText3Path(S *, int); const char *SgChara_MakeText4Path(S *, int); const char *SgChara_MakeTextExPath(S *, int);
 void File_Free(void *); void *File_Load(const char *, int, int *, int, int, int); int LayoutRes_Load(const char *, int, int); int ResTable_Add(const char *, int); int TexBank_Load(const char *, int, int); int LayoutRes_CenterScripts(int); void Sg_SetParam(void *, Info *);
 void Layout_Setup(void *, int, int, int, T, T); void Layout_PlayMotion(void *, int, T, T); void Layout_SetAllPartOffsets(void *, Vec2A *); void Layout_SetFlags(void *, int); void Layout_ClearFlags(void *, int); void Layout_TryPlayMotion(void *, int, T, T); void SgLines_Clear(void *); void *memcpy(void *, const void *, unsigned int);
@@ -37,7 +37,7 @@ extern "C" bool Sg_LoadChara(S *s, int id)
     const char *ex = SgChara_MakeTextExPath(s, id);
     if (!dat || !mob || !txb || !bin || !t1 || !t2 || !t3 || !t4)
         return 0;
-    Files *d = &D_08B65540;
+    Files *d = &g_SgFiles;
     Clear(d);
     d->f10 = File_Load(bin, 0, &d->f14, -1, 0, 0);
     d->text[0] = File_Load(t1, 0, &d->size[0], -1, 0, 0);

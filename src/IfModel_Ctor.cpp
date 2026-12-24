@@ -11,19 +11,19 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 void IfModel_BeginLoad(void *, int);
-extern void *D_08A289C4;
+extern void *g_IfModel;
 extern s32 g_TaskList;
-extern M2C_UNK D_08A2C6D8;
+extern M2C_UNK IfModel_vtable;
 
 void *IfModel_Ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     List_Init(arg0, 0);
-    M2C_FIELD(arg0, M2C_UNK **, 0x44) = &D_08A2C6D8;
+    M2C_FIELD(arg0, M2C_UNK **, 0x44) = &IfModel_vtable;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
     M2C_FIELD(arg0, s32 *, 0x54) = arg2;
     M2C_FIELD(arg0, s32 *, 0x58) = arg3;
     List_PushBack(g_TaskList, (int)(arg0));
     IfModel_BeginLoad(arg0, arg1);
-    D_08A289C4 = arg0;
+    g_IfModel = arg0;
     return arg0;
 }
 

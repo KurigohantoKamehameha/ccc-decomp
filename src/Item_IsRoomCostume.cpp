@@ -5,8 +5,8 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern s32 D_089A7A68;
-extern s32 D_089A7A7C;
+extern s32 g_RoomCostumes0;
+extern s32 g_RoomCostumes1;
 
 s32 Item_IsRoomCostume(s32 arg0, s32 arg1, s32 arg2) {
     s32 *var_a1;
@@ -18,7 +18,7 @@ s32 Item_IsRoomCostume(s32 arg0, s32 arg1, s32 arg2) {
     temp_a0 = (arg0 << 0x10) | arg1;
     if (arg2 == 0) {
         var_a2 = 0;
-        var_a1 = &D_089A7A68;
+        var_a1 = &g_RoomCostumes0;
 loop_2:
         var_a2 += 1;
         if (*var_a1 != temp_a0) {
@@ -33,7 +33,7 @@ loop_2:
     }
     if (arg2 == 1) {
         var_a2_2 = 0;
-        var_a1_2 = &D_089A7A7C;
+        var_a1_2 = &g_RoomCostumes1;
 loop_8:
         var_a2_2 += 1;
         if (*var_a1_2 != temp_a0) {

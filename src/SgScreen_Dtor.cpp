@@ -7,7 +7,7 @@ struct ResourceName {
 
 extern const ResourceName D_089B9460[8];
 extern const ResourceName D_089B92E0[4];
-extern const char *D_08A28EB4;
+extern const char *g_SgPakExt;
 void SgAsset_Release(void *);
 void *memset(void *, int, unsigned int);
 void *memcpy(void *, const void *, unsigned int);
@@ -20,7 +20,7 @@ static inline void ReleasePak(const char *name)
     unsigned int length = strlen(name);
     memcpy(path, name, length);
     char *end = path + length;
-    const char *extension = D_08A28EB4;
+    const char *extension = g_SgPakExt;
     memcpy(end, extension, strlen(extension));
     Pak_Release((int)(path));
 }

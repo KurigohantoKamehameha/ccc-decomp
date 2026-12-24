@@ -1,3 +1,3 @@
-extern "C" void* D_08A28BE8;
+extern "C" void* g_MainMenuPacks;
 extern "C" int MainMenuPacks_IsReady(void*);
-extern "C" int MainMenuPacks_IsLoaded(void){ if (D_08A28BE8) return MainMenuPacks_IsReady(D_08A28BE8); return 0; }
+extern "C" int MainMenuPacks_IsLoaded(void){ if (g_MainMenuPacks) return MainMenuPacks_IsReady(g_MainMenuPacks); return 0; }

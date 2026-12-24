@@ -6,8 +6,8 @@ struct S { int f0; Actor *actor; char slot[0x40]; int kind; char p[4]; Vec3W pos
 struct GS { int f0, flags; char p[0x14]; int scene; };
 extern "C" {
 extern GS g_GameState;
-extern float D_08B29650, D_08B29654, D_08B29658;
-extern int D_08B2965C;
+extern float g_ResumePosX, D_08B29654, g_ResumePosZ;
+extern int g_HasResumePoint;
 void Actor_GetPos(Actor *, Vec3WA *); void Actor_SetPosVec(Actor *, const void *); void Actor_SetRotY(Actor *, float); void Actor_SetRotationVec(Actor *, const void *); float Actor_GetYaw(Actor *);
 void *Chara_GetSlot(int); void *memcpy(void *, const void *, unsigned); Actor *Actor_FindByKind(int); void Actor_ResetAi(Actor *);
 int func_0896B24C(int); float func_08988F74(float); float func_08988E4C(float); void Chara_FillMp(Actor *, int, int); void Chara_InitParams(Actor *, int, Eq *, int); void Chara_RecalcMaxMp(Actor *, int); void Actor_ShowByName(void *, int);
@@ -23,11 +23,11 @@ void CharaPackEntry_SetupServant(S *s)
             if (o) {
                 Vec3WA p;
                 float yaw = Actor_GetYaw(o);
-                if (s->kind == 1 && (g_GameState.flags & 0x800) && D_08B2965C) {
-                    p.x = D_08B29650;
+                if (s->kind == 1 && (g_GameState.flags & 0x800) && g_HasResumePoint) {
+                    p.x = g_ResumePosX;
                     p.y = D_08B29654;
-                    p.z = D_08B29658;
-                    D_08B2965C = 0;
+                    p.z = g_ResumePosZ;
+                    g_HasResumePoint = 0;
                     g_GameState.flags &= ~0x800;
                 } else {
                     Actor_GetPos(o, &p);

@@ -8,7 +8,7 @@ struct __attribute__((aligned(16))) V { float x, y; V() {} V(float a, float b) {
 union Color { int word; unsigned char rgba[4]; };
 
 struct S { char p[0x50]; char l50[0x60], lB0[0x60], l110[0x60], l170[0x60], l1D0[0x60]; char seq[0x10]; int state; Info info; char f25C[4]; Layout ind; char f2C0[0x32E0]; T t; char q[0x44]; int f36E4, f36E8, f36EC; char f36F0; };
-extern int g_LayoutHidden; extern const char D_089B91F0[1], D_089B9218[1];
+extern int g_LayoutHidden; extern const char Sg_UpdateMain_method[1], Sg_Unload_method[1];
 T SgList_Get(void); void SgList_Dtor(T *, int); void Layout_Setup(void *, int, int, int, unsigned char, unsigned char); void Layout_SetLayer(void *, int); void Layout_SetFlags(void *, int); void Layout_ClearFlags(void *, int); void Sg_SetupListParts(S *); void SgAsset_Request(void *, int, int); void MenuIndicator_Init(Layout *); void Layout_OverridePartColor(void *, int, Color); void Layout_SetAllPartOffsets(void *, V *); void Layout_SetPriority(void *, int); void Layout_PlayMotion(void *, int, unsigned char, unsigned char); void Sg_SetPhase(void *, int); const char *Sg_GetCharaPakName(S *, int); void Pak_Request(const char *, int, int, int, int); void Layout_SkipToEnd(void *); void Sg_SetParam(void *, Info *); int Layout_IsMotionStop(void *); void Sg_SetState(void *, const char *, int); int Pak_PendingCount(void); bool Sg_LoadChara(S *, int);
 }
 inline void Tint3(S *s, Layout *d, Color c) { for (int i = 0; i < s->ind.partCount; i++) Layout_OverridePartColor(d, i, c); }
@@ -66,7 +66,7 @@ extern "C" void Sg_UpdateOpen(S *s)
         break;
     }
     case 1:
-        if (Layout_IsMotionStop(s->l50)) Sg_SetState(s->seq, D_089B91F0, 0);
+        if (Layout_IsMotionStop(s->l50)) Sg_SetState(s->seq, Sg_UpdateMain_method, 0);
         break;
     case 2:
         if (Layout_IsMotionStop(s->l50) && Pak_PendingCount() == 0) {
@@ -85,10 +85,10 @@ extern "C" void Sg_UpdateOpen(S *s)
     case 4:
         s->f36F0 = 1;
         Layout_ClearFlags(s->l170, g_LayoutHidden);
-        Sg_SetState(s->seq, D_089B91F0, 0);
+        Sg_SetState(s->seq, Sg_UpdateMain_method, 0);
         break;
     case 10:
-        Sg_SetState(s->seq, D_089B9218, 0);
+        Sg_SetState(s->seq, Sg_Unload_method, 0);
         break;
     case 5:
     case 6:

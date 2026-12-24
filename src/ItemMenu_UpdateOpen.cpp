@@ -12,7 +12,7 @@ extern "C" {
 void ItemMenu_SetPhase(void *, int);
 void Layout_Setup(void *, int, int, int, bool, bool);
 extern const PartRef D_089B757C[7];
-extern const char *D_08A28B50[4];
+extern const char *g_ItemMenuOpenParts[4];
 void Layout_SetPartNamed(void *, const char *, int);
 void Layout_ShowPartNamed(void *, const char *, bool);
 void Layout_PlayMotion(void *, int, int, int);
@@ -25,7 +25,7 @@ int ItemMenu_CountEquips(S *);
 void ScrollBar_SetupEx(void *, float, float, int, int, float, int, int);
 void func_0889CF2C(void *);
 int Layout_IsMotionStop(void *);
-extern const PMF D_089B7398;
+extern const PMF ItemMenu_UpdateMain_method;
 void ItemMenu_SetState(void *, const PMF &, bool);
 }
 inline void I13(Surface *f, int id) { Surface_SetResource(f, id); f->f38 = 1; f->f28 = 13; f->Dark(); }
@@ -47,7 +47,7 @@ extern "C" void ItemMenu_UpdateOpen(S *s)
     case 1: {
         Layout_Setup(s->l50, 0x406, 0x406, 0x135, true, true);
         for (unsigned int i = 0; i < 7; i++) Layout_SetPartNamed(s->l50, D_089B757C[i].name, D_089B757C[i].id);
-        for (unsigned int i = 0; i < 4; i++) Layout_ShowPartNamed(s->l50, D_08A28B50[i], false);
+        for (unsigned int i = 0; i < 4; i++) Layout_ShowPartNamed(s->l50, g_ItemMenuOpenParts[i], false);
         Layout_PlayMotion(s->l50, 0, 0, 0);
         for (int i = 0; i < 6; i++) {
             K2(&s->row[i].a, 0x1350015, 13); Fl(&s->row[i].a, D_089BB8A8);
@@ -69,7 +69,7 @@ extern "C" void ItemMenu_UpdateOpen(S *s)
         break;
     }
     case 2:
-        if (Layout_IsMotionStop(s->l50) == 1) ItemMenu_SetState(s->fA8C, D_089B7398, false);
+        if (Layout_IsMotionStop(s->l50) == 1) ItemMenu_SetState(s->fA8C, ItemMenu_UpdateMain_method, false);
         break;
     }
 }

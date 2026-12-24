@@ -1,6 +1,6 @@
 #include "game/funcs.h"
 struct P2 { int a, b; };
 struct T;
-extern "C" T *D_08A28D70; extern "C" P2 D_08B65530;
+extern "C" T *g_SaveMenu; extern "C" P2 g_SaveMenuText;
 extern "C" void SaveMenu_Ctor(T *, int, int, int);
-extern "C" bool SaveMenu_Open(int a, int b, int c){ if (!D_08A28D70) { T *r = 0; T *p = (T *)Mem_New(0x2C0); if (p) { SaveMenu_Ctor(p, a, b, c); r = p; } D_08A28D70 = r; D_08B65530.a = 0; D_08B65530.b = 0; } return D_08A28D70 != 0; }
+extern "C" bool SaveMenu_Open(int a, int b, int c){ if (!g_SaveMenu) { T *r = 0; T *p = (T *)Mem_New(0x2C0); if (p) { SaveMenu_Ctor(p, a, b, c); r = p; } g_SaveMenu = r; g_SaveMenuText.a = 0; g_SaveMenuText.b = 0; } return g_SaveMenu != 0; }

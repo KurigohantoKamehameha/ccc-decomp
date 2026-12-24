@@ -1,7 +1,7 @@
 #include "game/actor.h"
 
 typedef struct { int first, second; } Pair;
-extern const Pair D_089A8A30[1];
+extern const Pair g_GlassColors[1];
 extern int CostumeColor_GetRgb(int, float *, float *, float *);
 extern void Actor_SetGlassColor(Actor *, int, int);
 extern int Actor_GetLegColorId(Actor *);
@@ -15,7 +15,7 @@ int Actor_ApplyGlassColor(int id, Actor *s)
     x = 255.0f; y = 255.0f; z = 255.0f;
     if (!CostumeColor_GetRgb(id, &x, &y, &z))
         return 0;
-    int index = id - 1; pair = (const Pair *)((unsigned int)(index * 8) + (unsigned int)D_089A8A30);
+    int index = id - 1; pair = (const Pair *)((unsigned int)(index * 8) + (unsigned int)g_GlassColors);
     Actor_SetGlassColor(s, pair->first, pair->second);
     Actor_SetColorIds(s, id, Actor_GetLegColorId(s));
     return 1;

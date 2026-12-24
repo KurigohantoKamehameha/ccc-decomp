@@ -8,7 +8,7 @@ void *memcpy(void *, const void *, unsigned);
 char *strcpy(char *, const char *);
 extern Save g_Save; extern int D_08AF5E1C;
 extern int g_Flags[256], g_Vars[256];
-extern const int D_089A7B44[258];
+extern const int g_NewGamePlusFlags[258];
 int Flag_Get(int);
 int Var_Get(int);
 void Inventory_CarryOver(void *, const void *);
@@ -34,7 +34,7 @@ void Save_StartNewGamePlus(void)
     memcpy(head, g_Save.f40, 0x1C);
     memcpy(block, g_Save.fCE4, 0x1B8);
     memcpy(items, g_Save.items, 0xC00);
-    memcpy(flagIds, D_089A7B44, 0x408);
+    memcpy(flagIds, g_NewGamePlusFlags, 0x408);
     for (i = 0; i < 258; i++) {
         if (Flag_Get(flagIds[i])) {
             int k = flagIds[i];

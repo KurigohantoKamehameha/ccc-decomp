@@ -7,7 +7,7 @@ void CharaPack_ResetBySecondaryId(int id)
     CharaPackEntry tmp;
     CharaPackEntry *current = 0;
     int i = 0;
-    CharaPackEntry *entry = D_08B64450 + i;
+    CharaPackEntry *entry = g_CharaPackEntries + i;
     do {
         current = entry;
         if (current->fields.secondaryId == id && current->fields.data) {

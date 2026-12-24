@@ -3,7 +3,7 @@
 union Color { int word; unsigned char rgba[4]; };
 extern "C" {
 struct S { char p[0x60]; Layout lay; char popup[0x130]; char field[0xB8]; char seq[0x48]; char f2F0[0x20]; int mode, tab, f318, cur; char q[0x21]; unsigned char f341; };
-extern const char D_089B7FA8[1], D_089B7FB0[1], D_089B7FB8[1], D_089B8364[1], D_089B836C[1], D_089B837C[1], D_089B838C[1];
+extern const char NameEntry_UpdateName_method[1], NameEntry_UpdateNick_method[1], NameEntry_UpdateMessage_method[1], D_089B8364[1], D_089B836C[1], D_089B837C[1], D_089B838C[1];
 int NameEntry_IsState(void *, const char *);
 void NameEntry_DrawTable(S *, int, void *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
@@ -25,7 +25,7 @@ inline void Tint(S *s, const char *part) {
 }
 void NameEntry_Draw(S *s)
 {
-    if (NameEntry_IsState(s->seq, D_089B7FA8) || NameEntry_IsState(s->seq, D_089B7FB0) || NameEntry_IsState(s->seq, D_089B7FB8))
+    if (NameEntry_IsState(s->seq, NameEntry_UpdateName_method) || NameEntry_IsState(s->seq, NameEntry_UpdateNick_method) || NameEntry_IsState(s->seq, NameEntry_UpdateMessage_method))
         NameEntry_DrawTable(s, s->f341, s->f2F0);
     Color un;
     un.word = 0;

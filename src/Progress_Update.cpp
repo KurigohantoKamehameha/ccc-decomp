@@ -13,7 +13,7 @@ struct S {
 };
 extern "C" void Progress_CallState(M *, S *);
 extern "C" int Progress_IsState(M *, const char *);
-extern "C" char D_089B89B8[1];
+extern "C" char Progress_UpdateMain_method[1];
 extern "C" void Layout_Update(Layout *);
 extern "C" void Progress_Close(void);
 
@@ -21,7 +21,7 @@ extern "C" void Progress_Update(S *s)
 {
     M *m = &s->mB0;
     Progress_CallState(m, s);
-    if (Progress_IsState(m, D_089B89B8) != 0) {
+    if (Progress_IsState(m, Progress_UpdateMain_method) != 0) {
         Layout_Update(&s->layout);
     }
     C *c = &s->c;

@@ -4,8 +4,8 @@ extern "C" {
 
 typedef struct Model Model;
 
-extern const char *D_08A2749C[1];
-extern const char *D_08A274A0[2];
+extern const char *g_AnkleShapeName[1];
+extern const char *g_AnkleShapeNames[2];
 extern void Model_ShowMesh(Model *, const char *, unsigned char);
 int Actor_SelectAnkle(Actor *object, int selection)
 {
@@ -13,10 +13,10 @@ int Actor_SelectAnkle(Actor *object, int selection)
     const char **names;
     int count;
     if (kind >= 0 && kind < 2) {
-        names = D_08A2749C;
+        names = g_AnkleShapeName;
         count = 1;
     } else {
-        names = D_08A274A0;
+        names = g_AnkleShapeNames;
         count = 2;
     }
     if (!names || count < 0 || selection >= count)

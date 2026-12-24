@@ -1,3 +1,3 @@
-extern "C" void* D_08B64F90;
+extern "C" void* g_EventUI;
 extern "C" int EventUI_GetShown(void*);
-extern "C" int EventUI_IsShown(void){ if (D_08B64F90) return EventUI_GetShown(D_08B64F90); return 0; }
+extern "C" int EventUI_IsShown(void){ if (g_EventUI) return EventUI_GetShown(g_EventUI); return 0; }

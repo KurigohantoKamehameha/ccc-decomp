@@ -1,7 +1,7 @@
 #ifndef GAME_SELECTION_PARTS_H
 #define GAME_SELECTION_PARTS_H
 
-extern int D_08A28F4C[3], D_08A28F58[3];
+extern int g_ShopBgParts[3], g_ShopMenuFontParts[3];
 extern int Layout_FindPart(void *, int);
 extern void Layout_ResetParts(void *);
 extern void Layout_BindSwapX(void *, int, int);

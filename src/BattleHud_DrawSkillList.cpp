@@ -20,8 +20,8 @@ int Master_GetEquipSkill(Actor *, int, int);
 int Skill_TryPayMp(int, void *, unsigned char);
 int Skill_IsBlocked(int);
 void BattleHud_DrawSkillRow(int, int, int, int, int, int, int, unsigned int, int, Actor *, unsigned char, int);
-extern unsigned char D_08A2868C;
-extern Flags D_08A28690;
+extern unsigned char g_BattleHelpVisible;
+extern Flags g_BattleHelpMode;
 int Chara_GetMp(Actor *);
 int Chara_GetMaxMp(Actor *);
 void BattleHud_DrawNumber4(int, int, int, LocalColor, int, int, int);
@@ -70,9 +70,9 @@ extern "C" void BattleHud_DrawSkillList(BattleHud *s)
         }
     }
     if (none) {
-        D_08A2868C = 1;
-        D_08A28690.v = 0;
-        D_08A28690.b.k = 16;
+        g_BattleHelpVisible = 1;
+        g_BattleHelpMode.v = 0;
+        g_BattleHelpMode.b.k = 16;
     }
     Layout_ReadPartPosColor(((char *)&s->l60), 0, &v, &c);
     Actor *a = h->a;

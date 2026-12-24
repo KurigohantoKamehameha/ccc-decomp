@@ -8,8 +8,8 @@ typedef struct {
     float time;
     unsigned char done;
 } State;
-extern State D_08B65000;
-extern const char D_089B76B0[1];
+extern State g_MainMenu;
+extern const char MainMenu_UpdateMain_method[1];
 extern void MainMenu_SetState(void *, const char *, void *);
 extern void MainMenu_SetPhase(void *, void *);
 extern void MainMenuSgPage_Leave(void *);
@@ -23,12 +23,12 @@ extern void SgPack_Release(void);
 extern void MainMenuPacks_Release(void);
 void MainMenu_ResetAndReleaseEquip(void)
 {
-    State *obj = &D_08B65000;
+    State *obj = &g_MainMenu;
     char *base = (char *)obj;
     char *task = obj->job;
     Request request;
     obj->ready = 0;
-    MainMenu_SetState(task, D_089B76B0, 0);
+    MainMenu_SetState(task, MainMenu_UpdateMain_method, 0);
     MainMenu_SetPhase(task, 0);
     MainMenuSgPage_Leave(base + 0x4B1);
     MainMenuEquipPage_Leave(base + 0x4B0);

@@ -9,7 +9,7 @@ struct BattleView : Battle {
 };
 
 extern "C" {
-extern float D_08A286A8;
+extern float g_HudMpDrain;
 extern void *g_Sound;
 int Battle_ShowsTurnLimit(void);
 bool Layout_IsMotionStop(void *);
@@ -32,7 +32,7 @@ void PopupDialog_Update(void *);
 inline void Se(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
 extern "C" void BattleHud_Update(BattleHud *s)
 {
-    D_08A286A8 = 0.0f;
+    g_HudMpDrain = 0.0f;
     if (s->f740 != -1) {
         if (Battle_ShowsTurnLimit()) {
             BattleView *b = (BattleView *)Battle_Get();
@@ -86,7 +86,7 @@ extern "C" void BattleHud_Update(BattleHud *s)
         BattleHud_UpdateSupport(s);
     BattleView *b = (BattleView *)Battle_Get();
     if (b && b->Ptr(0)->f50 > 0 && s->f740 != 3) {
-        D_08A286A8 += (Chara_GetMpPercent((*b->units)->actor)) - BattleUnit_MpPercent(0);
+        g_HudMpDrain += (Chara_GetMpPercent((*b->units)->actor)) - BattleUnit_MpPercent(0);
     }
     if (s->f83C & 2)
         Layout_Update(&s->l3C0);

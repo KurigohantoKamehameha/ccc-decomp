@@ -2,7 +2,7 @@
 typedef struct { char pad[0x14C]; char sequence[0x10]; int mode; } State;
 typedef struct { char pad[0x48]; char *task; } Resource;
 extern Resource *g_SystemDialog;
-extern const char D_089B8ED8[1];
+extern const char SaveMenu_Finish_method[1];
 extern void SaveMenu_SetPhase(void *,int);
 extern void SaveDialogTask_Request(void *,int);
 extern int SystemDialog_IsBusy(Resource *);
@@ -23,7 +23,7 @@ void SaveMenu_UpdateAutoSave(State *s)
         }
         break;
     case 2:
-        SaveMenu_SetState(s->sequence, D_089B8ED8, 0);
+        SaveMenu_SetState(s->sequence, SaveMenu_Finish_method, 0);
         break;
     }
 }

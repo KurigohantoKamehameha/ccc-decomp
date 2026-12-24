@@ -4,8 +4,8 @@ extern char D_089B62B0[1];
 extern char D_089B62D0[1];
 extern char D_089B62F0[1];
 extern char D_089B6314[1];
-extern void *D_08A289A8;
-extern int D_08A289AC;
+extern void *g_GameOverScreen;
+extern int g_GameOverResult;
 
 extern void GameOver_Ctor(void *state);
 extern void GameOver_SetupLayout(void *state);
@@ -48,7 +48,7 @@ void GameOver_LoadAssets(void)
         GameOver_Ctor(memory);
         state = memory;
     }
-    D_08A289A8 = state;
+    g_GameOverScreen = state;
     GameOver_SetupLayout(state);
-    D_08A289AC = 1;
+    g_GameOverResult = 1;
 }

@@ -2,7 +2,7 @@
 
 extern "C" {
 struct List;
-extern char D_08A2CB48[1], D_089BACE0[1];
+extern char StatusMenu_vtable[1], StatusMenu_LoadPack_method[1];
 extern void *g_TaskList;
 void *List_Init(void *, int);
 void *Layout_Init(void *);
@@ -19,7 +19,7 @@ struct T { char l[0x44]; void *v44; char p48[8]; char m[0xF54]; int fA4, fA8, fA
 char *StatusMenu_Ctor(char *s)
 {
     List_Init(s, 0);
-    ((T *)s)->v44 = D_08A2CB48;
+    ((T *)s)->v44 = StatusMenu_vtable;
     Layout_Init(0x50 + s);
     __vec_new(s + 0xB0, 2, 0x50, Surface_Ctor);
     Surface_Ctor(0x150 + s);
@@ -43,7 +43,7 @@ char *StatusMenu_Ctor(char *s)
     FileBuf_Ctor(0xF80 + s);
     StatusMenuState_Ctor(s + 0xF8C);
     T *t = (T *)s; t->fB8 = 0; t->fA4 = -1; t->fA8 = -1; t->fAC = -1; int x = 0; t->fB0 = x; int y = 0; t->fB4 = y; List_PushBack(g_TaskList, s); Task_SetPriority(s, 7);
-    StatusMenu_SetState(0xF8C + s, D_089BACE0, 0);
+    StatusMenu_SetState(0xF8C + s, StatusMenu_LoadPack_method, 0);
     return s;
 }
 }

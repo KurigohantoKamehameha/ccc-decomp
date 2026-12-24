@@ -2,7 +2,7 @@
 extern "C" {
 #include "game/layout.h"
 
-extern const int D_089B16C4[18];
+extern const int g_HitIconImages[18];
 void Layout_SetPart(Layout *, int, int);
 
 void BattleHud_SetHitIcons(Layout *layout, unsigned int mask)
@@ -12,7 +12,7 @@ void BattleHud_SetHitIcons(Layout *layout, unsigned int mask)
     Layout_ShowPart(layout, (void *)(6), 0);
     for (int i = 0; i < 18; ++i) {
         if (mask & (1u << i)) {
-            int icon = D_089B16C4[i];
+            int icon = g_HitIconImages[i];
             if (icon != -1) {
                 int part = shown + 5;
                 int image = icon;

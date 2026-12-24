@@ -18,7 +18,7 @@ typedef struct {
     int duration, frame, arg, kind;
 } Menu;
 
-extern const char D_08A2C738[1], D_089B7140[1];
+extern const char InfoMatPop_vtable[1], InfoMatPop_UpdateOpen_method[1];
 extern void *g_TaskList;
 extern void Surface_Ctor(Icon *);
 extern void __vec_new(Icon *, int, unsigned int, void (*)(Icon *));
@@ -33,7 +33,7 @@ extern int InfoMatPop_GetFlagTables(int, int *, int *);
 Menu *InfoMatPop_Ctor(Menu *menu, int kind, int selection, int arg)
 {
     List_Init(menu, 0);
-    menu->type = D_08A2C738;
+    menu->type = InfoMatPop_vtable;
     Layout_Init(&menu->layout);
     __vec_new(menu->icons, 4, sizeof(Icon), Surface_Ctor);
     void *sequence = menu->sequence;
@@ -58,6 +58,6 @@ Menu *InfoMatPop_Ctor(Menu *menu, int kind, int selection, int arg)
 
     List_PushBack(g_TaskList, menu);
     Task_SetPriority(menu, 7);
-    InfoMatPop_SetState(sequence, D_089B7140, 0);
+    InfoMatPop_SetState(sequence, InfoMatPop_UpdateOpen_method, 0);
     return menu;
 }

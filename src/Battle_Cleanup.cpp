@@ -2,7 +2,7 @@
 extern "C" {
 #include "game/battle.h"
 
-extern void *D_08A286B8;
+extern void *g_BattleFadeEffect;
 extern void *g_Camera;
 extern int g_Sound;
 void BattleFade_Dtor(void *, int);
@@ -21,9 +21,9 @@ void CharaData_FreeAll(void);
 
 void Battle_Cleanup(Battle *battle)
 {
-    if (D_08A286B8) {
-        BattleFade_Dtor(D_08A286B8, 3);
-        D_08A286B8 = 0;
+    if (g_BattleFadeEffect) {
+        BattleFade_Dtor(g_BattleFadeEffect, 3);
+        g_BattleFadeEffect = 0;
     }
     if (battle->hud) {
         BattleMenu_Dtor(battle->hud, 3);

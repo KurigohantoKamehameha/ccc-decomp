@@ -5,7 +5,7 @@ struct Pad { int f[21]; int f54; bool Hit() const { return f54 == 0; } };
 extern "C" {
 extern Pad g_Pad;
 extern void *g_Sound;
-extern unsigned char D_08A286B1;
+extern unsigned char g_ResultHasMoney;
 void BattleHud_LoadResult(BattleHud *);
 bool Layout_IsMotionStop(Layout *);
 void Money_Add(int);
@@ -28,7 +28,7 @@ if (st == 0) { BattleHud_LoadResult(s); s->f85C = 1; }
 else if (st == 1) {
 if (!Layout_IsMotionStop(&s->l180)) ok = 0;
 else {
-if (s->f860 >= 10) { s->f85C = 2; if (D_08A286B1) { snd = D_08A286B1; Money_Add(s->f848); } }
+if (s->f860 >= 10) { s->f85C = 2; if (g_ResultHasMoney) { snd = g_ResultHasMoney; Money_Add(s->f848); } }
 else ok = 0;
 s->f860++;
 }
@@ -51,7 +51,7 @@ if (Save_StepLevelUp(&s->f844, &s->f840)) { BattleHud_CheckNewSkill(s); BattleHu
 done = 1;
 }
 if (done && s->f85C >= 2) Se(9, true, 0x40);
-if (snd) { D_08A286B1 = 0; Se(0xB, true, 0x40); }
+if (snd) { g_ResultHasMoney = 0; Se(0xB, true, 0x40); }
 } else if (s->f864 == 1) {
 if (Layout_IsMotionStop(&s->l180)) s->f85C = 4;
 }

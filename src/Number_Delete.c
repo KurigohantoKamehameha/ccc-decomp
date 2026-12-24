@@ -1,9 +1,9 @@
-extern char *D_08A28C80;
+extern char *g_Number;
 extern void Number_Dtor(void *, int);
 
 void Number_Delete(void) {
-    if (D_08A28C80 != 0) {
-        Number_Dtor(D_08A28C80, 3);
-        D_08A28C80 = 0;
+    if (g_Number != 0) {
+        Number_Dtor(g_Number, 3);
+        g_Number = 0;
     }
 }

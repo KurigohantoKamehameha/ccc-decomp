@@ -6,18 +6,18 @@ union Color { int word; unsigned char rgba[4]; };
 struct Surf { V pos; char p[0x10]; int color; char q[0x10]; int f34; char r[0xC]; virtual void f8(); virtual void Draw(); };
 struct Ind { char p[0x24]; int count; };
 struct S { char p[0x50]; char lay[0xAC0]; Surf surf[10]; Surf icon; char q[0xA0]; Ind ind; char q2[0x68]; int fFB0, fFB4; };
-extern const char *D_08A291EC, *D_08A291F0, *D_08A290E4; extern float D_08B64FA0; extern int D_089BB8A4; extern V g_LayoutTextScale;
+extern const char *g_StatusMenuExtraProfileShar32x3200Part, *g_StatusMenuExtraProfileShar32x3202Part, *g_StatusMenuPositionSurfacesSharCsr00Part; extern float g_LayoutTextOffsetY; extern int g_SurfaceHidden; extern V g_LayoutTextScale;
 int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); int ServantSkill_Count(int, unsigned char); int ServantSkill_GetNth(int, int); const char *ChaData_Text0(int); const char *ChaData_Text1(int); int SkillData_Get04(int); int Skill_GetIcon(int); void Surface_SetResource(Surf *, int); void Layout_DrawText(void *, V *, V *, const char *, int, int, int); int Text_HasRuby(const char *); void Layout_DrawFormattedText(void *, V *, V *, const char *, int, int, int, int); void Layout_SetPartAlpha(void *, int, Color); void MenuIndicator_Draw(Ind *);
 }
 inline void Tint2(S *s, Color c) { for (int i = 0; i < s->ind.count; i++) Layout_SetPartAlpha(&s->ind, i, c); }
-inline void Show(Surf *v) { v->f34 &= ~D_089BB8A4; }
-inline void Place(Surf *v, V *p) { v->f34 |= D_089BB8A4; v->pos = *p; p->y += 21.0f; }
+inline void Show(Surf *v) { v->f34 &= ~g_SurfaceHidden; }
+inline void Place(Surf *v, V *p) { v->f34 |= g_SurfaceHidden; v->pos = *p; p->y += 21.0f; }
 extern "C" void StatusMenu_DrawExtraProfile(S *s)
 {
     V p(0.0f, 0.0f);
     Layout *l = (Layout *)s->lay;
-    Layout_GetPartPos(l, Layout_FindPart(l, D_08A291EC), &p);
-    Color c = Layout_GetPartColorNamed(l, D_08A291EC);
+    Layout_GetPartPos(l, Layout_FindPart(l, g_StatusMenuExtraProfileShar32x3200Part), &p);
+    Color c = Layout_GetPartColorNamed(l, g_StatusMenuExtraProfileShar32x3200Part);
     Color white;
     white.word = -1;
     white.rgba[3] = c.rgba[3];
@@ -27,9 +27,9 @@ extern "C" void StatusMenu_DrawExtraProfile(S *s)
     sel.rgba[2] = 72;
     sel.rgba[3] = c.rgba[3];
     V a(p.x + 37.0f, p.y + 2.0f);
-    V t1(p.x + 56.0f, p.y + 4.0f + D_08B64FA0);
+    V t1(p.x + 56.0f, p.y + 4.0f + g_LayoutTextOffsetY);
     V b(p.x + 254.0f, p.y + 2.0f);
-    V t2(p.x + 274.0f, p.y + 3.0f + D_08B64FA0);
+    V t2(p.x + 274.0f, p.y + 3.0f + g_LayoutTextOffsetY);
     for (int i = 0; i < 10; i++) {
         if ((i & 1) == 0)
             Place(&s->surf[i], &a);
@@ -66,7 +66,7 @@ extern "C" void StatusMenu_DrawExtraProfile(S *s)
     }
     if (skill >= 0) {
         V q(0.0f, 0.0f);
-        Layout_GetPartPos(l, Layout_FindPart(l, D_08A291F0), &q);
+        Layout_GetPartPos(l, Layout_FindPart(l, g_StatusMenuExtraProfileShar32x3202Part), &q);
         V t(q.x + 46.0f, q.y + 15.0f);
         V u(q.x + 25.0f, q.y + 7.0f);
         const char *text = ChaData_Text1(skill);
@@ -79,10 +79,10 @@ extern "C" void StatusMenu_DrawExtraProfile(S *s)
         Layout_DrawFormattedText(l, &t, &g_LayoutTextScale, text, 0x50, k, 16, 3);
         int res = Skill_GetIcon(skill);
         Surface_SetResource(&s->icon, res);
-        s->icon.f34 &= ~D_089BB8A4;
+        s->icon.f34 &= ~g_SurfaceHidden;
         s->icon.pos = u;
     }
-    Color g = Layout_GetPartColorNamed(l, D_08A290E4);
+    Color g = Layout_GetPartColorNamed(l, g_StatusMenuPositionSurfacesSharCsr00Part);
     Tint2(s, g);
     MenuIndicator_Draw(&s->ind);
 }

@@ -5,7 +5,7 @@ union Color { struct { unsigned char r, g, b, a; }; int v; };
 extern "C" {
 struct Surf { Vec2WA pos; char p[0x10]; int color; char q[0x2C]; };
 struct S { char p[0x50]; Layout lay; Surf surf[4]; char f1F0[0x2C]; int n; };
-extern const char *D_08A28B14;
+extern const char *g_InfoMatPopSharMtxIcon00Part;
 extern const char D_089B71DC[1];
 void InfoMatPop_CallState(void *, S *);
 void Layout_Update(Layout *);
@@ -18,7 +18,7 @@ void InfoMatPop_Update(S *s)
     InfoMatPop_CallState(s->f1F0, s);
     Layout *lay = &s->lay;
     Layout_Update(lay);
-    const char *name = D_08A28B14;
+    const char *name = g_InfoMatPopSharMtxIcon00Part;
     Vec2WA pos;
     pos.x = 0;
     pos.y = 0;

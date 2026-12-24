@@ -2,7 +2,7 @@ struct Model { int id, f4, flags, variant, f10; char p14[8]; void *f1C; char f20
 struct Link { Model *obj; Link *next; };
 struct GS { int f0, f4; };
 extern "C" {
-extern char D_08B64458[1][5]; extern Link D_08B64DE8; extern GS g_GameState;
+extern char g_CharaNames[1][5]; extern Link g_CharaDataList; extern GS g_GameState;
 extern const char D_089AFB30[1];
 extern const char D_089AFB50[1];
 extern const char D_089AFB6C[1];
@@ -26,14 +26,14 @@ extern "C" void Chara_LoadModelFiles(Model *o, int flags, int unused, int motion
     Model *same = 0;
     if (!(o->flags & 2)) {
         o->flags |= flags; if (o->f10 >= 0) {
-            if (o->flags & 0x1000) sprintf(path, D_089AFB30, D_08B64458[o->id], o->variant, o->f10, 0);
-            else sprintf(path, D_089AFB50, D_08B64458[o->id], o->variant, o->f10, 0);
-        } else sprintf(path, D_089AFB6C, D_08B64458[o->id], o->variant);
+            if (o->flags & 0x1000) sprintf(path, D_089AFB30, g_CharaNames[o->id], o->variant, o->f10, 0);
+            else sprintf(path, D_089AFB50, g_CharaNames[o->id], o->variant, o->f10, 0);
+        } else sprintf(path, D_089AFB6C, g_CharaNames[o->id], o->variant);
         if (async) Model_Load(o->f20, path, 0x400A, async);
         else Model_Load(o->f20, path, 0xA, 0);
         int id = o->f4;
         if (id != -1) {
-            for (Link *n = D_08B64DE8.next; n != &D_08B64DE8; n = n->next) {
+            for (Link *n = g_CharaDataList.next; n != &g_CharaDataList; n = n->next) {
                 Model *m = n->obj;
                 if (m != o && m->f4 == id) { same = m; break; }
             }
@@ -43,7 +43,7 @@ extern "C" void Chara_LoadModelFiles(Model *o, int flags, int unused, int motion
             o->f270 = UvAnimPak_AddRef(same->f270);
             o->flags |= 4;
         } else {
-            int num2 = o->f10; const char *base = D_08B64458[id];
+            int num2 = o->f10; const char *base = g_CharaNames[id];
             if (num2 >= 0) {
                 if (o->flags & 0x1000) sprintf(path, D_089AFB80, base, num2);
                 else sprintf(path, D_089AFB98, base, num2);

@@ -1,3 +1,3 @@
-extern "C" void* D_08A28468;
+extern "C" void* g_BattleEffectLoader;
 extern "C" void BattleEffectLoader_ReleaseField(void*);
-extern "C" void BattleEffect_ReleaseField(void){ if (D_08A28468) BattleEffectLoader_ReleaseField(D_08A28468); }
+extern "C" void BattleEffect_ReleaseField(void){ if (g_BattleEffectLoader) BattleEffectLoader_ReleaseField(g_BattleEffectLoader); }

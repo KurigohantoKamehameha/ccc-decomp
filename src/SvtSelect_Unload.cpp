@@ -13,18 +13,18 @@ extern "C" {
 M2C_UNK FileRef_Free(M2C_UNK *);
 M2C_UNK ResTable_Remove(M2C_UNK);
 M2C_UNK SvtSelect_SetState(s32, M2C_UNK *, M2C_UNK);
-extern M2C_UNK D_089BA258;
-extern M2C_UNK D_08B65590;
+extern M2C_UNK SvtSelect_Finish_method;
+extern M2C_UNK g_SvtSelectText;
 
 void SvtSelect_Unload(s32 arg0) {
     Layout_Release((void *)(arg0 + 0x50));
     TexBank_Free(0x296);
     ResTable_Remove(0x400);
     LayoutRes_Unload(0x402);
-    FileRef_Free(&D_08B65590);
-    M2C_FIELD(&D_08B65590, s32 *, 0) = 0;
-    M2C_FIELD(&D_08B65590, s32 *, 4) = 0;
-    SvtSelect_SetState(arg0 + 0xB0, &D_089BA258, 0);
+    FileRef_Free(&g_SvtSelectText);
+    M2C_FIELD(&g_SvtSelectText, s32 *, 0) = 0;
+    M2C_FIELD(&g_SvtSelectText, s32 *, 4) = 0;
+    SvtSelect_SetState(arg0 + 0xB0, &SvtSelect_Finish_method, 0);
 }
 
 #ifdef __cplusplus

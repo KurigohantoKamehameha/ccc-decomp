@@ -1,14 +1,14 @@
 extern "C" {
 struct E { char p[0x10]; short no[2], yes[2], var, value; };
 struct L { char p[0xC]; E *list; int count; };
-extern L D_08B65598;
+extern L g_ShopFiles;
 int Flag_Get(int); int Var_Get(int);
 }
 
 extern "C" int Shop_IsEntryAvailable(void *self, int index)
 {
-    int count = D_08B65598.count;
-    E *e = D_08B65598.list;
+    int count = g_ShopFiles.count;
+    E *e = g_ShopFiles.list;
     if (index < 0 || index >= count)
         return 0;
     E *p = &e[index];

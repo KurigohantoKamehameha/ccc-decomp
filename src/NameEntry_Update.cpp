@@ -7,7 +7,7 @@ void NameEntry_CallState(void *, S *); void NameEntry_UpdateListScroll(S *); voi
 int NameEntry_IsState(void *, const char *); void NameEntry_SetDefaultNames(S *);
 void Layout_ShowPartNamed(void *, const char *, int); void Layout_Update(void *); void PopupDialog_Update(void *); void ScrollBar_Update(void *);
 void NameEntry_Close(void);
-extern const char D_089B7FA8[1], D_089B7FB0[1], D_089B8354[1];
+extern const char NameEntry_UpdateName_method[1], NameEntry_UpdateNick_method[1], D_089B8354[1];
 inline bool Done(F *f) { return f->done; }
 void NameEntry_Update(S *s)
 {
@@ -15,7 +15,7 @@ void NameEntry_Update(S *s)
     NameEntry_UpdateListScroll(s);
     NameEntry_UpdateTextColors(s);
     int show = 0;
-    if (NameEntry_IsState(s->f2A8, D_089B7FA8) || NameEntry_IsState(s->f2A8, D_089B7FB0)) {
+    if (NameEntry_IsState(s->f2A8, NameEntry_UpdateName_method) || NameEntry_IsState(s->f2A8, NameEntry_UpdateNick_method)) {
         NameEntry_SetDefaultNames(s);
         if (s->cur != 14)
             show = 1;

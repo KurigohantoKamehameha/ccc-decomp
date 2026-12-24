@@ -30,7 +30,7 @@ struct Gallery {
 };
 
 extern "C" {
-extern const StateHandler D_089B5358;
+extern const StateHandler Gallery_UpdateSelect_method;
 extern int Layout_IsMotionStop(Layout *);
 extern int Layout_GetFrame(Layout *);
 extern void Layout_TryPlayMotion(Layout *, int, unsigned char, unsigned char);
@@ -102,7 +102,7 @@ extern "C" void Gallery_UpdatePrevPage(Gallery *gallery)
             Sequence *sequence = &gallery->sequence;
             Gallery_SetParam(sequence, &next.selection);
             Layout_TryPlayMotion(layout, 1, 1, 0);
-            Gallery_SetState(sequence, &D_089B5358, 0);
+            Gallery_SetState(sequence, &Gallery_UpdateSelect_method, 0);
         }
         break;
     }

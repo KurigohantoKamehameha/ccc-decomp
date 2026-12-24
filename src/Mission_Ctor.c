@@ -6,9 +6,9 @@ typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsign
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
-extern int D_089B7D28;
+extern int Mission_LoadAssets_method;
 extern int g_TaskList;
-extern int D_08A2C7C8;
+extern int Mission_vtable;
 void Task_SetPriority(int param_1,int param_2);
 undefined4 * MissionState_Ctor(undefined4 *param_1);
 void Mission_SetState(undefined4 param_1,undefined4 *param_2,undefined1 param_3);
@@ -17,7 +17,7 @@ int Mission_Ctor(int param_1,undefined4 param_2)
 
 {
   List_Init(param_1,0);
-  *(undefined **)(param_1 + 0x44) = &D_08A2C7C8;
+  *(undefined **)(param_1 + 0x44) = &Mission_vtable;
   Layout_Init((Layout *)(param_1 + 0x50));
   MissionState_Ctor(param_1 + 0xb0);
   *(undefined4 *)(param_1 + 200) = param_2;
@@ -25,6 +25,6 @@ int Mission_Ctor(int param_1,undefined4 param_2)
   *(undefined1 *)(param_1 + 0xd0) = 0;
   List_PushBack(g_TaskList,param_1);
   Task_SetPriority(param_1,7);
-  Mission_SetState(param_1 + 0xb0,&D_089B7D28,0);
+  Mission_SetState(param_1 + 0xb0,&Mission_LoadAssets_method,0);
   return param_1;
 }

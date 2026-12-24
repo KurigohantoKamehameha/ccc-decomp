@@ -10,13 +10,13 @@ extern "C" {
 #endif
 M2C_UNK Logo_Update(s32);
 extern M2C_UNK D_089B763C;
-extern s32 D_08A28B80;
+extern s32 g_Logo;
 
 void Logo_LoadAssets(void) {
     s32 temp_v0;
     s32 var_s1;
 
-    if (D_08A28B80 == 0) {
+    if (g_Logo == 0) {
         TexBank_Load(&D_089B763C, 0x195, 0);
         var_s1 = 0;
         temp_v0 = (s32)(Mem_New(0xC0));
@@ -24,7 +24,7 @@ void Logo_LoadAssets(void) {
             Logo_Update(temp_v0);
             var_s1 = temp_v0;
         }
-        D_08A28B80 = var_s1;
+        g_Logo = var_s1;
     }
 }
 

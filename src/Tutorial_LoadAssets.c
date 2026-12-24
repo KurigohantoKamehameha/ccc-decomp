@@ -1,7 +1,7 @@
 typedef struct { char pad[0x48]; int index; char gap[8]; void *assets; } Tutorial;
 typedef struct { char pad[12]; void *data; } Bank;
 extern int Pak_PendingCount(void);
-extern const char *D_08A29214[1];
+extern const char *g_TutorialNames[1];
 extern const char D_089BB86C[1];
 extern int sprintf(char *, const char *, ...);
 extern void TexBank_Load(char *, int, void *);
@@ -12,7 +12,7 @@ int Tutorial_LoadAssets(Tutorial *self)
 {
     char path[256];
     if (Pak_PendingCount() == 0) {
-        sprintf(path, D_089BB86C, D_08A29214[self->index]);
+        sprintf(path, D_089BB86C, g_TutorialNames[self->index]);
         TexBank_Load(path, 0x13A, 0);
         self->assets = PackFile_GetCount(TexBank_Get(0x13A)->data);
         LoadScreen_SetMode(0);

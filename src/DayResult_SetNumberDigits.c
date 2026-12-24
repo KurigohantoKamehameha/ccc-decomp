@@ -2,7 +2,7 @@
 #include "game/mob.h"
 typedef struct E { int a; int b; } E;
 typedef struct T { char p[0x2C]; E e[8]; } T;
-extern T *D_08B64370;
+extern T *g_CameraParams;
 extern char D_089BC5BC[], D_089BC5C4[], D_089BC5D4[];
 int Day_GetRound(void);
 int sprintf(char *, const char *, ...);
@@ -19,7 +19,7 @@ void DayResult_SetNumberDigits(DayResult *o)
         i = n;
         if (7 < i) i = 7;
     }
-    sprintf(&buf[8], D_089BC5BC, D_08B64370->e[i].a);
+    sprintf(&buf[8], D_089BC5BC, g_CameraParams->e[i].a);
     i = Mob_FindPart(((Mob *)o->mob)->layout, D_089BC5C4);
     if (i != -1) {
         Mob_SetPartFrame(((Mob *)o->mob)->layout, i, 0x134);

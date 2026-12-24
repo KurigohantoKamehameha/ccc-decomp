@@ -1,15 +1,15 @@
 #include "game/vec.h"
 #include "game/layout.h"
 
-extern "C" { extern unsigned int D_089BB8A4; void Surface_SetResource(void *, int); }
+extern "C" { extern unsigned int g_SurfaceHidden; void Surface_SetResource(void *, int); }
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 union Color { struct { unsigned char r, g, b, a; }; int v; };
 struct Surface { P2 pos; char p[0x10]; Color col; int f24, f28, f2C, f30, f34, f38; char q[0x14];
     void SetRes(int r) { Surface_SetResource(this, r); }
     void SetAlpha(const Color &c) { int v = col.v; col.v = (((c.v >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF); }
     void SetCol(int c) { col.v = c; }
-    void Show() { f34 &= ~D_089BB8A4; }
-    void Hide() { f34 |= D_089BB8A4; } };
+    void Show() { f34 &= ~g_SurfaceHidden; }
+    void Hide() { f34 |= g_SurfaceHidden; } };
 struct Row { Surface a, b, c, d; };
 struct Data { int a, b, c, d, e, f; bool g; };
 struct Item { int f0, f4; char name[1]; };
@@ -17,14 +17,14 @@ struct S { char p[0x50]; char l50[0x60]; Row rows[6]; char x[0x270]; Data d; int
 extern "C" {
 int ItemMenu_CountItems(S *);
 int ItemMenu_CountEquips(S *);
-extern const char *D_08A28B2C, *D_08A28B30, *D_08A28B34, *D_08A28B38, *D_08A28B3C;
+extern const char *g_ItemMenuFont00Part, *g_ItemMenuListSharCsr00Part, *g_ItemMenuSharX00Part, *g_ItemMenuSharNo01Part, *g_ItemMenuItemIcon00Part;
 int Layout_FindPart(void *, const char *);
 void Layout_GetPartPos(void *, int, P2 *);
 Color Layout_GetPartColorNamed(void *, const char *);
-extern const float D_089B85D8, D_089B85DC;
+extern const float g_SmallDigitWidth, D_089B85DC;
 extern const Vec2 g_LayoutTextScale;
 void Layout_DrawText(void *, const P2 *, const Vec2 *, const char *, unsigned int, int, int);
-extern const char D_089A7898[1], D_089B7418[1];
+extern const char D_089A7898[1], g_ItemDigitImages[1];
 Item *ItemMenu_GetItemAt(S *, int, int *);
 Item *ItemMenu_GetEquipAt(S *, int, int *);
 int Item_GetIconImage(int, int);
@@ -32,7 +32,7 @@ void Number_DrawEx(const char *, const P2 *, const P2 *, int, int, int, unsigned
 int Equip_IsEquipped(Item *);
 }
 inline int Count(S *s) { return s->fABC == 0 ? ItemMenu_CountItems(s) : ItemMenu_CountEquips(s); }
-inline P2 Scale() { P2 r(D_089B85D8, D_089B85DC); return r; }
+inline P2 Scale() { P2 r(g_SmallDigitWidth, D_089B85DC); return r; }
 extern "C" void ItemMenu_DrawList(S *s)
 {
     Data *d = &s->d;
@@ -42,24 +42,24 @@ extern "C" void ItemMenu_DrawList(S *s)
     for (int i = 0; i < 6; i++)
         s->rows[i].c.Hide();
     P2 p0(0.0f, 0.0f);
-    Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, D_08A28B2C), &p0);
+    Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, g_ItemMenuFont00Part), &p0);
     p0.x -= 8.0f;
-    Color c0 = Layout_GetPartColorNamed(s->l50, D_08A28B2C);
+    Color c0 = Layout_GetPartColorNamed(s->l50, g_ItemMenuFont00Part);
     P2 p1(0.0f, 0.0f);
-    Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, D_08A28B30), &p1);
-    Color c1 = Layout_GetPartColorNamed(s->l50, D_08A28B30);
+    Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, g_ItemMenuListSharCsr00Part), &p1);
+    Color c1 = Layout_GetPartColorNamed(s->l50, g_ItemMenuListSharCsr00Part);
     P2 p2(0.0f, 0.0f);
-    Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, D_08A28B34), &p2);
-    Color c2 = Layout_GetPartColorNamed(s->l50, D_08A28B34);
+    Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, g_ItemMenuSharX00Part), &p2);
+    Color c2 = Layout_GetPartColorNamed(s->l50, g_ItemMenuSharX00Part);
     P2 p3(0.0f, 0.0f);
-    Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, D_08A28B38), &p3);
-    p3.x += D_089B85D8;
+    Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, g_ItemMenuSharNo01Part), &p3);
+    p3.x += g_SmallDigitWidth;
     p3.y -= 2.0f;
-    Color c3 = Layout_GetPartColorNamed(s->l50, D_08A28B38);
+    Color c3 = Layout_GetPartColorNamed(s->l50, g_ItemMenuSharNo01Part);
     P2 p4(0.0f, 0.0f);
-    Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, D_08A28B3C), &p4);
+    Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, g_ItemMenuItemIcon00Part), &p4);
     p4.x -= 2.0f;
-    Color c4 = Layout_GetPartColorNamed(s->l50, D_08A28B3C);
+    Color c4 = Layout_GetPartColorNamed(s->l50, g_ItemMenuItemIcon00Part);
     for (int i = 0; i < 6; i++) {
         s->rows[i].a.Hide();
         s->rows[i].b.Hide();
@@ -96,7 +96,7 @@ extern "C" void ItemMenu_DrawList(S *s)
             s->rows[i].b.Show();
             p4.y += 21.0f;
             P2 sc = Scale();
-            Number_DrawEx(D_089B7418, &sc, &p3, e, 1, 1, k2, 1, 15, 0, 0);
+            Number_DrawEx(g_ItemDigitImages, &sc, &p3, e, 1, 1, k2, 1, 15, 0, 0);
             p3.y += 21.0f;
         }
     } else if (s->fABC == 1) {
@@ -133,7 +133,7 @@ extern "C" void ItemMenu_DrawList(S *s)
             }
             p4.y += 21.0f;
             P2 sc = Scale();
-            Number_DrawEx(D_089B7418, &sc, &p3, e, 1, 1, k2, 1, 15, 0, 0);
+            Number_DrawEx(g_ItemDigitImages, &sc, &p3, e, 1, 1, k2, 1, 15, 0, 0);
             p3.y += 21.0f;
         }
     }

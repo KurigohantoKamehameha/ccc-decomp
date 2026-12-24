@@ -1,12 +1,12 @@
 #include "game/layout.h"
 
-extern "C" { extern unsigned int D_089BB8A4; void Surface_SetResource(void *, int); }
+extern "C" { extern unsigned int g_SurfaceHidden; void Surface_SetResource(void *, int); }
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 union Color { struct { unsigned char r, g, b, a; }; int v; Color() {} Color(int c) { v = c; } };
 struct Surface { char p[0x20]; Color col; int f24, f28, f2C, f30, f34, f38; char q[0x14];
     void SetRes(int r) { Surface_SetResource(this, r); }
     void SetFirst(int i) { if (i == 0) Surface_SetResource(this, 0x13D006F); else Surface_SetResource(this, 0x13D0070); }
-    void Init() { f28 = 14; f38 = 1; f34 |= D_089BB8A4; }
+    void Init() { f28 = 14; f38 = 1; f34 |= g_SurfaceHidden; }
     void SetAlphaI(int a) { int v = col.v; col.v = ((a & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF); } };
 
 struct Part { const char *name; int id; };
@@ -15,12 +15,12 @@ struct State { char p[0x14]; Sel sel; char q[0xC]; };
 extern "C" {
 void Layout_Setup(Layout *, int, int, int, int, bool);
 extern int g_LayoutHidden;
-extern unsigned int D_089BB8A4;
+extern unsigned int g_SurfaceHidden;
 void Layout_SetFlags(Layout *, int);
 extern const Part D_089B6C50[1], D_089B6C80[4], D_089B6CAC[1], D_089B6D94[16];
-extern const char *D_08A28AD0[6];
-extern const int D_089B6C58[8];
-extern const char D_089B6488[1];
+extern const char *g_InfoMatrixOpenParts[6];
+extern const int g_InfoMatrixNumberImages[8];
+extern const char InfoMatrix_UpdateMain_method[1];
 void Layout_SetPartNamed(Layout *, const char *, int);
 void Layout_ClearPartImageNamed(Layout *, const char *);
 void Layout_SetLayer(Layout *, int);
@@ -55,8 +55,8 @@ extern "C" void InfoMatrix_UpdateOpen(S *s)
     Layout_SetFlags(&s->lB0, g_LayoutHidden);
     for (int i = 0; i < sizeof(D_089B6C80) / sizeof(D_089B6C80[0]); i++)
         Layout_SetPartNamed(&s->lB0, D_089B6C80[i].name, D_089B6C80[i].id);
-    for (int i = 0; i < sizeof(D_08A28AD0) / sizeof(D_08A28AD0[0]); i++)
-        Layout_ClearPartImageNamed(&s->lB0, D_08A28AD0[i]);
+    for (int i = 0; i < sizeof(g_InfoMatrixOpenParts) / sizeof(g_InfoMatrixOpenParts[0]); i++)
+        Layout_ClearPartImageNamed(&s->lB0, g_InfoMatrixOpenParts[i]);
     Layout_Setup(&s->l110, 0x421, 0x422, 0x13D, 0, true);
     Layout_SetFlags(&s->l110, g_LayoutHidden);
     for (int i = 0; i < sizeof(D_089B6CAC) / sizeof(D_089B6CAC[0]); i++)
@@ -90,11 +90,11 @@ extern "C" void InfoMatrix_UpdateOpen(S *s)
         Surface *f = &s->s450[i];
         f->f28 = 14;
         f->f38 = 1;
-        f->f34 |= D_089BB8A4;
+        f->f34 |= g_SurfaceHidden;
         Surface_SetResource(f, -1);
     }
-    for (int i = 0; i < sizeof(D_089B6C58) / sizeof(D_089B6C58[0]); i++)
-        Surface_SetResource(&s->s450[i], D_089B6C58[i]);
+    for (int i = 0; i < sizeof(g_InfoMatrixNumberImages) / sizeof(g_InfoMatrixNumberImages[0]); i++)
+        Surface_SetResource(&s->s450[i], g_InfoMatrixNumberImages[i]);
     for (int i = 0; i < 5; i++) {
         Surface *f = &s->s6D0[i];
         f->f28 = 14;
@@ -105,35 +105,35 @@ extern "C" void InfoMatrix_UpdateOpen(S *s)
         Surface *f = &s->s860[i];
         f->f28 = 14;
         f->f38 = 1;
-        f->f34 |= D_089BB8A4;
+        f->f34 |= g_SurfaceHidden;
         Surface_SetResource(f, 0x13D007E);
     }
     for (int i = 0; i < 13; i++) {
         Surface *f = &s->sAE0[i];
         f->f28 = 14;
         f->f38 = 1;
-        f->f34 |= D_089BB8A4;
+        f->f34 |= g_SurfaceHidden;
         Surface_SetResource(f, 0x13D007E);
     }
     for (int i = 0; i < 3; i++) {
         Surface *f = &s->sEF0[i];
         f->f28 = 14;
         f->f38 = 1;
-        f->f34 |= D_089BB8A4;
+        f->f34 |= g_SurfaceHidden;
         Surface_SetResource(f, 0x13D007E);
     }
     for (int i = 0; i < 3; i++) {
         Surface *f = &s->sFE0[i];
         f->f28 = 14;
         f->f38 = 1;
-        f->f34 |= D_089BB8A4;
+        f->f34 |= g_SurfaceHidden;
         Surface_SetResource(f, 0x13D007D);
     }
     s->s10D0.f28 = 14;
     s->s10D0.f38 = 1;
     Surface_SetResource(&s->s10D0, 0x13D0019);
     s->s10D0.SetAlphaI(0);
-    s->s10D0.f34 &= ~D_089BB8A4;
+    s->s10D0.f34 &= ~g_SurfaceHidden;
     for (int i = 0; i < 3; i++) {
         Surface *f = &s->s1120[i];
         f->f28 = 13;
@@ -164,5 +164,5 @@ extern "C" void InfoMatrix_UpdateOpen(S *s)
         if (d)
             InfoMatrix_InitGroups(&s->g[i], i, d);
     }
-    InfoMatrix_SetState(&s->st, D_089B6488, 0);
+    InfoMatrix_SetState(&s->st, InfoMatrix_UpdateMain_method, 0);
 }

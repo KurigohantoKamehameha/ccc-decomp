@@ -1,7 +1,7 @@
-extern "C" int D_089B1200[30][2];
+extern "C" int g_CharaSoundBanks[30][2];
 struct Table {
     int v[30][2];
-    Table() { for (int i = 0; i < 30; i++) for (int j = 0; j < 2; j++) v[i][j] = D_089B1200[i][j]; }
+    Table() { for (int i = 0; i < 30; i++) for (int j = 0; j < 2; j++) v[i][j] = g_CharaSoundBanks[i][j]; }
     int F(int id) { for (int i = 0; i < 30; i++) if (v[i][0] == id) return v[i][1]; return -1; }
     int Find(int id) { int r = -1; for (int i = 0; i < 30; i++) if (v[i][0] == id) { r = v[i][1]; break; } return r; }
     int Find2(int id) { int r; int i; for (i = 0; i < 30; i++) if (v[i][0] == id) { r = v[i][1]; goto e; } r = -1; e: return r; }

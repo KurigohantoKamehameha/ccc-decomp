@@ -2,7 +2,7 @@ struct Lay { int f0; void *mob; };
 struct S { char p[0x48]; Lay *lay; int f4C; char ind[0x70]; char dlg[0x130]; int state, mode; };
 struct Color { unsigned char b[4]; Color() {} Color(int v) { *(int *)this = v; } };
 extern "C" {
-extern int D_08A28C14[2], D_08A28C1C[2], D_08A28C24[2];
+extern int g_ModeEasyParts[2], g_ModeNormalParts[2], g_ModeManiacParts[2];
 int Mob_FindPart(void *, int);
 int Mob_GetPartColor(void *, int);
 void Mob_SetPartColor(void *, int, int);
@@ -18,15 +18,15 @@ void ModeSelect_Draw(S *s)
         int n = 0, i;
         switch (s->mode) {
         case 0:
-            tbl = D_08A28C14;
+            tbl = g_ModeEasyParts;
             n = 2;
             break;
         case 1:
-            tbl = D_08A28C1C;
+            tbl = g_ModeNormalParts;
             n = 2;
             break;
         case 2:
-            tbl = D_08A28C24;
+            tbl = g_ModeManiacParts;
             n = 2;
             break;
         }

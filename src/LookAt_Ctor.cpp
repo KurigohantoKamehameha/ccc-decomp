@@ -1,7 +1,7 @@
 #include "game/actor_motion.h"
 #include "game/protos.h"
 
-extern "C" char D_08A2C4B0[1];
+extern "C" char LookAt_vtable[1];
 extern "C" MotionAxis *LookTurn_Ctor(MotionAxis *);
 extern "C" void *func_0881037C(void *);
 extern "C" void *MotionKeys_Ctor(void *);
@@ -16,7 +16,7 @@ static inline void ClearXYZ(Vec4 *v)
 extern "C" ActorMotion *LookAt_Ctor(ActorMotion *motion)
 {
 
-    motion->vtable = D_08A2C4B0;
+    motion->vtable = LookAt_vtable;
     motion->f4 = 0;
     motion->f8 = 0;
     LookTurn_Ctor(&motion->x);

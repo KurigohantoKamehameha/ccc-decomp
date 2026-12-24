@@ -21,7 +21,7 @@ struct Sound {
 
 
 
-extern "C" Effect *D_08A286B8;
+extern "C" Effect *g_BattleFadeEffect;
 extern "C" Sound *g_Sound;
 extern "C" void Sound_StopVoice(Sound *sound, int channel, int fadeTicks);
 
@@ -35,11 +35,11 @@ extern "C" void Battle_StartHouguFieldEnd(Battle *battle)
 {
     battle->f348 |= 1;
     battle->f34C = 10;
-    D_08A286B8->frame = 0;
-    D_08A286B8->mode = 5;
-    D_08A286B8->color = 0xFFFFFF;
-    D_08A286B8->first = -1;
-    D_08A286B8->last = -1;
+    g_BattleFadeEffect->frame = 0;
+    g_BattleFadeEffect->mode = 5;
+    g_BattleFadeEffect->color = 0xFFFFFF;
+    g_BattleFadeEffect->first = -1;
+    g_BattleFadeEffect->last = -1;
 
     Sound *sound = g_Sound;
     SoundTrack *stream = &sound->stream;

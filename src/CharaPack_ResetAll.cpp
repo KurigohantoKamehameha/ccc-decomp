@@ -7,7 +7,7 @@ void CharaPack_ResetAll(void)
 {
     CharaPackEntry *entry = 0;
     for (int i = 0; i < 50; i++) {
-        entry = &D_08B64450[i];
+        entry = &g_CharaPackEntries[i];
         if (entry->fields.data) {
             CharaPack_Release2(entry);
             CharaPackEntry tmp;

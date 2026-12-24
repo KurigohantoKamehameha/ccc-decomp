@@ -19,7 +19,7 @@ typedef struct {
 
 extern int Se_Play(int);
 extern void NameEntry_SetParam(void *, NameRequest *);
-extern const char *D_08A28C44;
+extern const char *g_NameEntryBlankChar;
 extern int memcmp(const void *, const void *, unsigned);
 extern void *memcpy(void *, const void *, unsigned);
 

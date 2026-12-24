@@ -19,8 +19,8 @@ struct Named { char p[8]; char name[1]; };
 extern "C" {
 void FadeRect_Draw(void *);
 void BattleHud_SetResultLevels(BattleHudView *, int, int);
-extern int D_08A2D6A4[36];
-extern const char *D_08A285FC[36];
+extern int g_ResultParts[36];
+extern const char *g_ResultPartNames[36];
 void Layout_ReadPartPos3(Layout *, int, P3 *);
 LocalColor Layout_GetPartColor(Layout *, int);
 LocalColor Layout_GetPartColorNamed(Layout *, const char *);
@@ -38,7 +38,7 @@ void BattleHud_DrawFiveDigits(int, int, int, unsigned int, int);
 void BattleHud_DrawSevenDigits(int, int, int, unsigned int, int);
 Named *Item_Find(int, int);
 Named *Equip_Find(int, int);
-extern int D_08A286B4;
+extern int g_ResultPhase;
 extern void *g_Sound;
 void Sound_PlaySeIndex(void *, int, int, int, int, int);
 int Skill_GetIcon(int);
@@ -67,62 +67,62 @@ extern "C" void BattleHud_DrawResult(BattleHudView *s)
     P3 p(0.0f, 0.0f, 0.0f);
     BattleHud_SetResultLevels(s, s->f840, s->f878);
     Layout *l = &s->l180;
-    Layout_ReadPartPos3(l, D_08A2D6A4[4], &p);
-    LocalColor c = Layout_GetPartColor(l, D_08A2D6A4[4]);
+    Layout_ReadPartPos3(l, g_ResultParts[4], &p);
+    LocalColor c = Layout_GetPartColor(l, g_ResultParts[4]);
     char name[0x100];
     sprintf(name, D_089B2044, g_Save.f88, g_Save.f94);
     Text_Draw(p.x - 8.0f, p.y, 1.0f, 1.0f, 15, 15, name, 0, (c.a << 24) | 0xFFFFFF, 0, 0x200000, 0, 13, 0, 0);
     int r = CharaAssets_GetPlayerImage();
     if (r != -1) {
-        Layout_SetPartNamed(l, D_08A285FC[0], r);
-        if (s->f85C == 3) { Layout_SetPartNamed(l, D_08A285FC[1], r); Layout_ShowPartNamed(l, D_08A285FC[1], true); }
-        else Layout_ShowPartNamed(l, D_08A285FC[1], false);
-    } else Layout_ShowPartNamed(l, D_08A285FC[1], false);
+        Layout_SetPartNamed(l, g_ResultPartNames[0], r);
+        if (s->f85C == 3) { Layout_SetPartNamed(l, g_ResultPartNames[1], r); Layout_ShowPartNamed(l, g_ResultPartNames[1], true); }
+        else Layout_ShowPartNamed(l, g_ResultPartNames[1], false);
+    } else Layout_ShowPartNamed(l, g_ResultPartNames[1], false);
     r = CharaAssets_GetPartnerImage();
     if (r != -1) {
-        Layout_SetPartNamed(l, D_08A285FC[2], r);
-        if (s->f85C == 3) { Layout_SetPartNamed(l, D_08A285FC[3], r); Layout_ShowPartNamed(l, D_08A285FC[3], true); }
-        else Layout_ShowPartNamed(l, D_08A285FC[3], false);
-    } else Layout_ShowPart(l, D_08A2D6A4[3], false);
-    Layout_ReadPartPos3(l, D_08A2D6A4[9], &p);
-    c = Layout_GetPartColor(l, D_08A2D6A4[9]);
+        Layout_SetPartNamed(l, g_ResultPartNames[2], r);
+        if (s->f85C == 3) { Layout_SetPartNamed(l, g_ResultPartNames[3], r); Layout_ShowPartNamed(l, g_ResultPartNames[3], true); }
+        else Layout_ShowPartNamed(l, g_ResultPartNames[3], false);
+    } else Layout_ShowPart(l, g_ResultParts[3], false);
+    Layout_ReadPartPos3(l, g_ResultParts[9], &p);
+    c = Layout_GetPartColor(l, g_ResultParts[9]);
     BattleHud_DrawFiveDigits(g_Save.fCE0, (int)p.x, (int)p.y, (c.a << 24) | 0xFFFFFF, 0);
-    Layout_ReadPartPos3(l, D_08A2D6A4[10], &p);
-    c = Layout_GetPartColor(l, D_08A2D6A4[10]);
+    Layout_ReadPartPos3(l, g_ResultParts[10], &p);
+    c = Layout_GetPartColor(l, g_ResultParts[10]);
     BattleHud_DrawFiveDigits(s->f844, (int)p.x, (int)p.y, (c.a << 24) | 0xFFFFFF, 1);
-    Layout_ReadPartPos3(l, D_08A2D6A4[7], &p);
-    c = Layout_GetPartColor(l, D_08A2D6A4[7]);
+    Layout_ReadPartPos3(l, g_ResultParts[7], &p);
+    c = Layout_GetPartColor(l, g_ResultParts[7]);
     BattleHud_DrawSevenDigits(g_Save.f70, (int)p.x, (int)p.y, (c.a << 24) | (c.b << 16) | (c.g << 8) | c.r, 0);
-    Layout_ReadPartPos3(l, D_08A2D6A4[8], &p);
-    c = Layout_GetPartColor(l, D_08A2D6A4[8]);
+    Layout_ReadPartPos3(l, g_ResultParts[8], &p);
+    c = Layout_GetPartColor(l, g_ResultParts[8]);
     BattleHud_DrawSevenDigits(s->f848, (int)p.x, (int)p.y, (c.a << 24) | 0xFFFFFF, 1);
     if (s->f84C != -1 && s->f850 != -1) {
         char buf[0x100]; int tex;
         Named *it = Item_Find(s->f84C, s->f850);
         if (it) { tex = 0x1340006; sprintf(buf, D_089B16C0, it->name); }
         else { Named *e = Equip_Find(s->f84C, s->f850); tex = 0x1340005; if (e) sprintf(buf, D_089B16C0, e->name); else sprintf(buf, D_089B204C); }
-        Layout_ShowPart(l, D_08A2D6A4[11], true);
+        Layout_ShowPart(l, g_ResultParts[11], true);
         Layout_ShowPart(l, 0x18, true);
         Layout_ShowPart(l, 0x19, true);
-        Layout_SetPart(l, D_08A2D6A4[11], tex);
-        Layout_ReadPartPos3(l, D_08A2D6A4[12], &p);
-        c = Layout_GetPartColor(l, D_08A2D6A4[12]);
+        Layout_SetPart(l, g_ResultParts[11], tex);
+        Layout_ReadPartPos3(l, g_ResultParts[12], &p);
+        c = Layout_GetPartColor(l, g_ResultParts[12]);
         Text_Draw(p.x, p.y + 8.0f, 1.0f, 1.0f, 15, 15, buf, 0, (c.a << 24) | 0xFFFFFF, 0, 0x200000, 0, 13, 0, 0);
-        if (D_08A286B4 == 0 && c.a >= 255) { int pp = 1; Sound_PlaySeIndex(g_Sound, 0x17, pp, 0, 0x7F, 0x40); D_08A286B4 = -1; }
+        if (g_ResultPhase == 0 && c.a >= 255) { int pp = 1; Sound_PlaySeIndex(g_Sound, 0x17, pp, 0, 0x7F, 0x40); g_ResultPhase = -1; }
     } else {
-        Layout_ShowPartNamed(l, D_08A285FC[11], false);
-        Layout_ShowPartNamed(l, D_08A285FC[12], false);
-        Layout_ShowPartNamed(l, D_08A285FC[15], false);
-        Layout_ShowPartNamed(l, D_08A285FC[16], false);
-        Layout_ShowPartNamed(l, D_08A285FC[17], false);
+        Layout_ShowPartNamed(l, g_ResultPartNames[11], false);
+        Layout_ShowPartNamed(l, g_ResultPartNames[12], false);
+        Layout_ShowPartNamed(l, g_ResultPartNames[15], false);
+        Layout_ShowPartNamed(l, g_ResultPartNames[16], false);
+        Layout_ShowPartNamed(l, g_ResultPartNames[17], false);
     }
     if (s->f86C >= 0) {
-        Layout_ShowPartNamed(l, D_08A285FC[31], true);
-        Layout_ShowPartNamed(l, D_08A285FC[32], true);
-        Layout_ShowPartNamed(l, D_08A285FC[33], true);
-        Layout_ShowPartNamed(l, D_08A285FC[34], true);
-        Layout_ShowPartNamed(l, D_08A285FC[35], true);
-        const char *nm = D_08A285FC[31];
+        Layout_ShowPartNamed(l, g_ResultPartNames[31], true);
+        Layout_ShowPartNamed(l, g_ResultPartNames[32], true);
+        Layout_ShowPartNamed(l, g_ResultPartNames[33], true);
+        Layout_ShowPartNamed(l, g_ResultPartNames[34], true);
+        Layout_ShowPartNamed(l, g_ResultPartNames[35], true);
+        const char *nm = g_ResultPartNames[31];
         if (nm) {
             int tex = Skill_GetIcon(s->f86C);
             P2 q(0.0f, 0.0f);
@@ -130,7 +130,7 @@ extern "C" void BattleHud_DrawResult(BattleHudView *s)
             LocalColor t = Layout_GetPartColorNamed(l, nm);
             BattleHud_DrawSprite(q.x, q.y, 1.0f, 1.0f, 0.0f, t.v, 0, 0, tex, 0, 13, true, true);
         }
-        nm = D_08A285FC[32];
+        nm = g_ResultPartNames[32];
         if (nm) {
             const char *t = ChaData_Text0(s->f86C);
             if (t) {
@@ -139,15 +139,15 @@ extern "C" void BattleHud_DrawResult(BattleHudView *s)
             }
         }
     } else {
-        Layout_ShowPartNamed(l, D_08A285FC[31], false);
-        Layout_ShowPartNamed(l, D_08A285FC[32], false);
-        Layout_ShowPartNamed(l, D_08A285FC[33], false);
-        Layout_ShowPartNamed(l, D_08A285FC[34], false);
-        Layout_ShowPartNamed(l, D_08A285FC[35], false);
+        Layout_ShowPartNamed(l, g_ResultPartNames[31], false);
+        Layout_ShowPartNamed(l, g_ResultPartNames[32], false);
+        Layout_ShowPartNamed(l, g_ResultPartNames[33], false);
+        Layout_ShowPartNamed(l, g_ResultPartNames[34], false);
+        Layout_ShowPartNamed(l, g_ResultPartNames[35], false);
     }
-    Layout_ShowPart(l, D_08A2D6A4[14], false);
-    Layout_ReadPartPos3(l, D_08A2D6A4[14], &p);
-    c = Layout_GetPartColor(l, D_08A2D6A4[14]);
+    Layout_ShowPart(l, g_ResultParts[14], false);
+    Layout_ReadPartPos3(l, g_ResultParts[14], &p);
+    c = Layout_GetPartColor(l, g_ResultParts[14]);
 float rate = R1(s) * 86.0f;
     BattleHud_DrawImageRect((c.a << 24) | 0xFFF9C0, -1, 0, 0, 13, p.x, p.y, rate, 5.0f, 0.0f, 0.0f);
     if (s->f864 == 1) {
@@ -166,8 +166,8 @@ float rate = R1(s) * 86.0f;
         BattleHud_DrawResultRow(s, &st, 3);
     }
     if (s->f85C == 4 || s->f85C == 5) {
-        Layout_ReadPartPos3(l, D_08A2D6A4[13], &p);
-        c = Layout_GetPartColor(l, D_08A2D6A4[13]);
+        Layout_ReadPartPos3(l, g_ResultParts[13], &p);
+        c = Layout_GetPartColor(l, g_ResultParts[13]);
     }
     Layout_Draw(l);
 }

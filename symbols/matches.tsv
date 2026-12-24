@@ -5221,9 +5221,9 @@ src/StatusMenu_Unload.cpp	088B0B0C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/StatusMenu_Update.cpp	088B0030	SNC 1.2.7503.0	-O2 CPP
 src/StatusMenu_UpdateClose.c	088B0A68	SNC 1.2.7503.0	-O2
 src/StatusMenu_UpdateMain.cpp	088B1970	SNC 1.2.7503.0	-O2 CPP
+src/StatusMenu_UpdateOpen.cpp	088B08DC	SNC 1.2.7503.0	-O2 CPP
 src/StatusMenu_UpdatePlayerPanel.cpp	088B1C48	SNC 1.2.7503.0	-O2 CPP
 src/StatusMenu_UpdateServantPanel.cpp	088B2090	SNC 1.2.7503.0	-O2 CPP
-src/Status_UpdateSetup.cpp	088B08DC	SNC 1.2.7503.0	-O2 CPP
 src/Story_IsEarly.cpp	0884BDB4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Str_FindLast.cpp	088E1C10	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Str_FindLastChar.cpp	0880F954	SNC 1.2.7503.0	-O2 -Xc=cp

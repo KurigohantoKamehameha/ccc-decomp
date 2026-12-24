@@ -20,8 +20,8 @@ struct Slideshow {
     bool FadeDone() const { return frame == duration; }
 };
 
-extern const Timing D_089B7600[5];
-extern const int D_089B7628[5];
+extern const Timing g_LogoFrames[5];
+extern const int g_LogoImages[5];
 extern void Logo_StartFade(Slideshow *, int, int, int);
 extern int Logo_IsSkipPressed(void);
 
@@ -42,7 +42,7 @@ void Logo_UpdateTask(Slideshow *show)
         }
         break;
     case 12: {
-        const Timing &timing = D_089B7600[show->index];
+        const Timing &timing = g_LogoFrames[show->index];
         int wait = timing.wait;
         int hold = timing.hold;
         if (++show->timer == (int)((unsigned int)wait + hold)) ++show->step;
@@ -57,7 +57,7 @@ void Logo_UpdateTask(Slideshow *show)
             if (++show->index == 5) {
                 show->step = 20;
             } else {
-                Surface_SetResource(&show->image, D_089B7628[show->index]);
+                Surface_SetResource(&show->image, g_LogoImages[show->index]);
                 show->step = 10;
             }
         }
@@ -77,7 +77,7 @@ void Logo_UpdateTask(Slideshow *show)
             | (color & 255);
     }
     if (show->step == 12) {
-        int wait = D_089B7600[show->index].wait;
+        int wait = g_LogoFrames[show->index].wait;
         if ((!wait || show->timer >= wait) && Logo_IsSkipPressed()) show->step = 13;
     }
 }

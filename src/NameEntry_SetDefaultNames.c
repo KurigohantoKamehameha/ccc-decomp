@@ -2,7 +2,7 @@
 
 extern int MenuInput_IsSelectPressed(int);
 extern int sprintf(char *, const char *, ...);
-extern const char D_089B847C[1], D_089B8488[1], D_089B8494[1], D_089B84A0[1], D_089B7FD0[1];
+extern const char D_089B847C[1], D_089B8488[1], D_089B8494[1], D_089B84A0[1], NameEntry_UpdateConfirm_method[1];
 extern void NameEntry_SetState(void *, const char *, void *);
 
 void NameEntry_SetDefaultNames(NameScreen *s)
@@ -26,6 +26,6 @@ void NameEntry_SetDefaultNames(NameScreen *s)
         else
             sprintf(request.nick, D_089B84A0);
         NameEntry_SetParam(s->state, &request);
-        NameEntry_SetState(s->state, D_089B7FD0, 0);
+        NameEntry_SetState(s->state, NameEntry_UpdateConfirm_method, 0);
     }
 }

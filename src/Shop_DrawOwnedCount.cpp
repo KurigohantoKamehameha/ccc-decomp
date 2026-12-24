@@ -6,11 +6,11 @@ struct __attribute__((aligned(16))) Pos { float x, y; int z, w; Pos() {} Pos(flo
 struct St { int mode; int a[3]; int row, top; };
 struct Item { int id, kind; };
 struct S { char p[0x2A0]; Layout lay; char pad300[0x9B0]; char seq[0x14]; St st; };
-extern const char D_089BA3A0[1], D_089BA3A8[1];
-extern const char *D_08A28FD8;
-extern const float D_08B654F0;
-extern const float D_089B85D8, D_089B85DC;
-extern const int D_089BA4B8[10];
+extern const char Shop_UpdateItemList_method[1], Shop_UpdateEquipList_method[1];
+extern const char *g_ShopSharNo0106Part;
+extern const float g_DigitWidth;
+extern const float g_SmallDigitWidth, D_089B85DC;
+extern const int g_ShopDigitImages[10];
 int Shop_IsState(void *, const char *);
 Item *Shop_GetItemAt(S *, int);
 Item *Shop_GetEquipAt(S *, int);
@@ -22,15 +22,15 @@ void *Layout_FindPart(Layout *, const char *);
 void Layout_GetPartPos(Layout *, void *, Pos *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
 void Number_DrawEx(const int *, const Pos *, const Pos *, int, int, int, int, int, int, unsigned char, int);
-inline Pos Size() { Pos r(D_089B85D8, D_089B85DC); return r; }
+inline Pos Size() { Pos r(g_SmallDigitWidth, D_089B85DC); return r; }
 void Shop_DrawOwnedCount(S *s)
 {
     Pos size;
     St *st = &s->st;
     int idx = st->row + st->top;
     int number = 0;
-    int a = Shop_IsState(s->seq, D_089BA3A0);
-    int b = Shop_IsState(s->seq, D_089BA3A8);
+    int a = Shop_IsState(s->seq, Shop_UpdateItemList_method);
+    int b = Shop_IsState(s->seq, Shop_UpdateEquipList_method);
     if (st->mode == 0) {
         if (a) {
             Item *it = Shop_GetItemAt(s, idx);
@@ -60,11 +60,11 @@ void Shop_DrawOwnedCount(S *s)
     }
     Layout *lay = &s->lay;
     Pos pos(0.0f, 0.0f);
-    Layout_GetPartPos(lay, Layout_FindPart(lay, D_08A28FD8), &pos);
-    pos.x += D_08B654F0;
+    Layout_GetPartPos(lay, Layout_FindPart(lay, g_ShopSharNo0106Part), &pos);
+    pos.x += g_DigitWidth;
     pos.x += 3.0f;
     pos.y -= 2.0f;
-    Color c = Layout_GetPartColorNamed(lay, D_08A28FD8);
-    Number_DrawEx(D_089BA4B8, &(size = Size()), &pos, number, 1, 1, c.word, 1, 15, 0, 0);
+    Color c = Layout_GetPartColorNamed(lay, g_ShopSharNo0106Part);
+    Number_DrawEx(g_ShopDigitImages, &(size = Size()), &pos, number, 1, 1, c.word, 1, 15, 0, 0);
 }
 }

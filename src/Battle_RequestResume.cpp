@@ -1,3 +1,3 @@
-extern "C" unsigned char D_08A28479;
-extern "C" int D_08A2847C;
-extern "C" void Battle_RequestResume(void){ D_08A28479 = 0x1; D_08A2847C = 0; }
+extern "C" unsigned char g_BattleResumeRequested;
+extern "C" int g_BattleSuspended;
+extern "C" void Battle_RequestResume(void){ g_BattleResumeRequested = 0x1; g_BattleSuspended = 0; }

@@ -7,14 +7,14 @@ struct S { char p[0xB0]; Layout lB0; char pad110[0x17FC]; char f190C[0x234]; flo
 extern "C" {
 extern int D_08A2D960, D_08A2D964, D_08A2D968, D_08A2D96C, D_08A2D970;
 extern P2 D_08A2D980, D_08A2D990, D_08A2D9A0, D_08A2D9B0, D_08A2D9C0;
-extern float D_089BB8B0;
-extern int D_089BB8A4;
+extern float g_DefaultTextSize;
+extern int g_SurfaceHidden;
 int Layout_FindPart(Layout *, const char *);
 void Layout_GetPartPos(Layout *, int, P2 *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
 void Text_DrawFormattedVec(P2 *, P2 *, P2 *, const char *, int, Color, int, int, int);
 }
-inline void Surface::Show() { f34 &= ~D_089BB8A4; }
+inline void Surface::Show() { f34 &= ~g_SurfaceHidden; }
 extern "C" P2 func_089986A8(const P2 &, const P2 &);
 inline P2 operator+(const P2 &a, const P2 &b) { return func_089986A8(a, b); }
 inline P2 &operator+=(P2 &a, const P2 &b) { a = a + b; return a; }
@@ -35,7 +35,7 @@ extern "C" void InfoMatrix_DrawEntry(S *s, const char *text1, const char *text2,
     if (!D_08A2D968)
     {
         D_08A2D968 = 1;
-        float w = D_089BB8B0;
+        float w = g_DefaultTextSize;
         float h = 4.0f + w;
         D_08A2D9A0.x = w;
         D_08A2D9A0.y = h;
@@ -51,7 +51,7 @@ extern "C" void InfoMatrix_DrawEntry(S *s, const char *text1, const char *text2,
     if (!D_08A2D970)
     {
         D_08A2D970 = 1;
-        float w = D_089BB8B0;
+        float w = g_DefaultTextSize;
         float h = 12.0f + w;
         D_08A2D9C0.x = w;
         D_08A2D9C0.y = h;

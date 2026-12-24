@@ -8,7 +8,7 @@ struct Key { float a, b, c, d, e; int f, g, h; };
 struct Part { int flags; char p[0x30]; Key k[3]; char q[0x13C]; Vec4 v; };
 struct Slot { Part part; unsigned char used, done; char p[0xE]; };
 struct S { char p[0x50]; char l50[0x60], lB0[0x60], l110[0x60], l170[0x60], l1D0[0x60], l230[0x60], l290[0x60]; char f2F0[0xC]; char seq[0x14]; Msg msg; int f31C, f320, f324, f328, f32C; V f330; char f340[4]; int f344, f348, f34C; Slot slot[3]; };
-extern const char D_089B8B98[1], D_089B8BA4[1], D_089B8BD4[1], D_089B8BE0[1]; extern const char *D_08A28D40, *D_08A28D44, *D_08A28D48; extern V D_08B65520;
+extern const char D_089B8B98[1], D_089B8BA4[1], D_089B8BD4[1], D_089B8BE0[1]; extern const char *g_OsiokiOsHp01Part, *g_OsiokiOsHp02Part, *g_OsiokiOsHp03Part; extern V g_ScreenCenter;
 int Backlog_IsOpen(void); void Osioki_CallState(void *, S *); void Layout_Update(void *); void *Layout_GetMob(void *); Part *LayoutMob_GetPartNamed(void *, const char *); int printf(const char *, ...); int Layout_IsMotionStop(void *); void LayoutMob_SetPartNamed(void *, const char *, Slot *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); void Layout_SetPartOffsetNamed(void *, const char *, V *);
 }
 inline void Apply(void *h, Slot *t, const char *&name)
@@ -67,9 +67,9 @@ extern "C" void Osioki_Update(S *s)
     }
     void *h = Layout_GetMob(s->l290);
     if (h) {
-        Apply(h, &s->slot[0], D_08A28D40);
-        Apply(h, &s->slot[1], D_08A28D44);
-        Apply(h, &s->slot[2], D_08A28D48);
+        Apply(h, &s->slot[0], g_OsiokiOsHp01Part);
+        Apply(h, &s->slot[1], g_OsiokiOsHp02Part);
+        Apply(h, &s->slot[2], g_OsiokiOsHp03Part);
     }
     Msg cur(s->msg);
     if (s->f31C == 4 || s->f31C == 5 || s->f31C == 6 || s->f31C == 7 || s->f31C == 8 || s->f31C == 13 || s->f31C == 14) {
@@ -79,8 +79,8 @@ extern "C" void Osioki_Update(S *s)
         p.y += cur.a * 21.0f;
         V d(0.0f, cur.a * 21.0f);
         Layout_SetPartOffsetNamed(l, D_089B8BE0, &d);
-        p.x -= D_08B65520.x;
-        p.y -= D_08B65520.y;
+        p.x -= g_ScreenCenter.x;
+        p.y -= g_ScreenCenter.y;
         s->f330 = p;
     }
 }

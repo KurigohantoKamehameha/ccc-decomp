@@ -1,2 +1,2 @@
-extern "C" char D_08B65000[];
-extern "C" void* MainMenu_GetInstance(void){ return D_08B65000; }
+extern "C" char g_MainMenu[];
+extern "C" void* MainMenu_GetInstance(void){ return g_MainMenu; }

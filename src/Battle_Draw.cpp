@@ -3,7 +3,7 @@
 extern "C" {
 
 
-extern void *g_Camera, *g_Sound, *D_08A286B8;
+extern void *g_Camera, *g_Sound, *g_BattleFadeEffect;
 void BattleHud_Draw(struct BattleHud *);
 void Battle_DrawPhase(Battle *);
 void RenderTask_DrawAll(int);
@@ -40,7 +40,7 @@ void Battle_Draw(Battle *b)
             b->f3C8 = 1;
             Sound_PlaySeIndex(g_Sound, 0x34, z, 0, 0x7F, 0x40);
         }
-        BattleFade_Draw(D_08A286B8);
+        BattleFade_Draw(g_BattleFadeEffect);
     }
 }
 }

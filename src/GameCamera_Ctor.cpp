@@ -12,11 +12,11 @@ extern "C" {
 #endif
 int GameCamera_Register(int);
 void * Camera_Ctor(void *);
-extern M2C_UNK D_08A2C4E8;
+extern M2C_UNK GameCamera_vtable;
 
 void *GameCamera_Ctor(void *arg0) {
     List_Init(arg0, 0);
-    M2C_FIELD(arg0, M2C_UNK **, 0x44) = &D_08A2C4E8;
+    M2C_FIELD(arg0, M2C_UNK **, 0x44) = &GameCamera_vtable;
     Camera_Ctor(((void *)((s8 *)arg0 + 0x50)));
     GameCamera_Register((s32) arg0);
     return arg0;

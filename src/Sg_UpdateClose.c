@@ -3,7 +3,7 @@ typedef struct O { char pad[0x50]; Layout l; char pad2[0x230 - 0x50 - sizeof(Lay
 int Layout_IsMotionStop(Layout *);
 void Sg_SetState(void *, void *, int);
 void Sg_SetPhase(void *, int);
-extern char D_089B9218[1];
+extern char Sg_Unload_method[1];
 void Sg_UpdateClose(O *o)
 {
     switch (o->f240) {
@@ -13,7 +13,7 @@ void Sg_UpdateClose(O *o)
         break;
     case 1:
         if (Layout_IsMotionStop(&o->l))
-            Sg_SetState(o->f230, D_089B9218, 0);
+            Sg_SetState(o->f230, Sg_Unload_method, 0);
         break;
     }
 }

@@ -12,9 +12,9 @@ typedef struct {
 } Screen;
 
 typedef struct { void *data; unsigned int size; } Buffer;
-extern Buffer D_08B65518;
+extern Buffer g_OsiokiText;
 extern void *g_Sound;
-extern char D_089B8AC0[1], D_089B8AA0[1], D_089B8D1C[1], D_089B8D38[1];
+extern char Osioki_Unload_method[1], Osioki_UpdateOpen_method[1], D_089B8D1C[1], D_089B8D38[1];
 extern char D_089B8C2C[1], D_089B8C4C[1], D_089B8C6C[1], D_089B8C88[1], D_089B8CA8[1];
 extern char D_089B8CC8[1], D_089B8CE4[1], D_089B8CFC[1];
 char *Osioki_MakeDatPath(Screen *, int);
@@ -39,8 +39,8 @@ void Osioki_LoadAssets(Screen *s)
 {
     switch (s->step) {
     case 0:
-        D_08B65518.data = 0;
-        D_08B65518.size = 0;
+        g_OsiokiText.data = 0;
+        g_OsiokiText.size = 0;
         if (!LayoutRes_Load(D_089B8C2C, 0x432, 1) ||
             !LayoutRes_Load(D_089B8C4C, 0x433, 1) ||
             !LayoutRes_Load(D_089B8C6C, 0x434, 1) ||
@@ -53,21 +53,21 @@ void Osioki_LoadAssets(Screen *s)
             !TexBank_Load(D_089B8CFC, 0x294, 0) ||
             !TexBank_Load(Osioki_MakeTxbPath(s, s->kind), 0x295, 0) ||
             !TexBank_Load(Sg_MakeTxbPath(s, s->kind), 0x265, 0)) {
-            Osioki_SetState(s->msg, D_089B8AC0, 0);
+            Osioki_SetState(s->msg, Osioki_Unload_method, 0);
             break;
         }
         if (!LayoutRes_CenterScripts(0x432) || !LayoutRes_CenterScripts(0x433) ||
             !LayoutRes_CenterScripts(0x434) || !LayoutRes_CenterScripts(0x435) ||
             !LayoutRes_CenterScripts(0x437) || !LayoutRes_CenterScripts(0x436) ||
             !LayoutRes_CenterScripts(0x42C)) {
-            Osioki_SetState(s->msg, D_089B8AC0, 0);
+            Osioki_SetState(s->msg, Osioki_Unload_method, 0);
             return;
         }
         Osioki_SetPhase(s->msg, 1);
         break;
     case 1:
-        FileRef_Load(D_089B8D1C, &D_08B65518.data, &D_08B65518.size);
-        FileRef_Set(s->records, D_08B65518.data, D_08B65518.size);
+        FileRef_Load(D_089B8D1C, &g_OsiokiText.data, &g_OsiokiText.size);
+        FileRef_Set(s->records, g_OsiokiText.data, g_OsiokiText.size);
         Sound_LoadBank(g_Sound, 14);
         s->file = File_Load(D_089B8D38, 0, 0, -1, 0, 0);
         EffectSystem_AddPack(s->file, 1, 0);
@@ -75,7 +75,7 @@ void Osioki_LoadAssets(Screen *s)
             EffectSystem_Open();
             s->started = 1;
         }
-        Osioki_SetState(s->msg, D_089B8AA0, 0);
+        Osioki_SetState(s->msg, Osioki_UpdateOpen_method, 0);
         break;
     }
 }

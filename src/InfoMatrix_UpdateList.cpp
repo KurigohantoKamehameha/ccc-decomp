@@ -23,7 +23,7 @@ struct Screen {
 };
 
 extern int g_LayoutHidden;
-extern const char D_089B6498[1];
+extern const char InfoMatrix_UpdateClose_method[1];
 extern void InfoMatrix_PlayPanelMotion(Screen *, int);
 extern int InfoMatrixEx_IsMotionStop(Screen *, int);
 extern void InfoMatrix_SetPhase(MenuState *, int);
@@ -99,7 +99,7 @@ void InfoMatrix_UpdateList(Screen *screen)
         InfoMatrix_SetPhase(&screen->state, 6);
         break;
     case 6:
-        if (InfoMatrixEx_IsMotionStop(screen, 2)) InfoMatrix_SetState(&screen->state, D_089B6498, 0);
+        if (InfoMatrixEx_IsMotionStop(screen, 2)) InfoMatrix_SetState(&screen->state, InfoMatrix_UpdateClose_method, 0);
         break;
     }
 }

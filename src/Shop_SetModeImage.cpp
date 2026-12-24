@@ -6,13 +6,13 @@ struct ShopPrice {
     char pad300[0xACC];
     int kind;
 };
-extern "C" const char *D_08A28FDC;
+extern "C" const char *g_ShopEqpHelp01Part;
 extern "C" void Shop_SetModeImage(ShopPrice *s)
 {
     Layout *l = &s->layout;
     if (s->kind == 0) {
-        Layout_SetPartNamed(l, D_08A28FDC, 0x1300007);
+        Layout_SetPartNamed(l, g_ShopEqpHelp01Part, 0x1300007);
         return;
     }
-    Layout_SetPartNamed(l, D_08A28FDC, 0x1300008);
+    Layout_SetPartNamed(l, g_ShopEqpHelp01Part, 0x1300008);
 }

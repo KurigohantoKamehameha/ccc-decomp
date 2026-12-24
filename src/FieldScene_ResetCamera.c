@@ -16,7 +16,7 @@ extern struct {
     int f0;
     int f4;
 } g_GameState;
-extern Data967 *D_08B64370;
+extern Data967 *g_CameraParams;
 extern GameCamera *g_Camera;
 void GameCamera_SetFov(float, GameCamera *);
 void *Actor_FindByKind(int);
@@ -29,15 +29,15 @@ void FieldScene_ResetCamera(int *obj) {
     rot.y = 0.0f;
     rot.z = 0.0f;
     if (g_GameState.f4 & 0x40) {
-        g_Camera->f394 = g_Camera->f390 = D_08B64370->f14;
-        g_Camera->f398 = D_08B64370->f18;
-        g_Camera->f39C = D_08B64370->f1C;
-        GameCamera_SetFov(D_08B64370->f24 * 0.017453292f, g_Camera);
+        g_Camera->f394 = g_Camera->f390 = g_CameraParams->f14;
+        g_Camera->f398 = g_CameraParams->f18;
+        g_Camera->f39C = g_CameraParams->f1C;
+        GameCamera_SetFov(g_CameraParams->f24 * 0.017453292f, g_Camera);
     } else {
-        g_Camera->f394 = g_Camera->f390 = D_08B64370->f0;
-        g_Camera->f398 = D_08B64370->f4;
-        g_Camera->f39C = D_08B64370->f8;
-        GameCamera_SetFov(D_08B64370->f10 * 0.017453292f, g_Camera);
+        g_Camera->f394 = g_Camera->f390 = g_CameraParams->f0;
+        g_Camera->f398 = g_CameraParams->f4;
+        g_Camera->f39C = g_CameraParams->f8;
+        GameCamera_SetFov(g_CameraParams->f10 * 0.017453292f, g_Camera);
     }
     g_Camera->actorKind = 0;
     g_Camera->flags |= 0x20;

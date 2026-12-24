@@ -14,7 +14,7 @@ typedef struct {
     LoadingMob *mob;
 } LoadingScreen;
 
-extern LoadingScreen *D_08A28C78;
+extern LoadingScreen *g_LoadScreen;
 extern int LoadScreen_Ctor();
 extern int LoadScreen_AddTask();
 extern int LayoutMob_SetLayer();
@@ -49,13 +49,13 @@ void LoadScreen_LoadAssets(void)
         LoadScreen_Ctor(memory);
         resource = memory;
     }
-    D_08A28C78 = resource;
+    g_LoadScreen = resource;
     LoadScreen_AddTask((int)resource);
     layoutIdForMob = LayoutRes_Get(0x26, 1);
     mob = Mob_CreateOrFail(1, layoutIdForMob, -1, 0, 0);
-    D_08A28C78->mob = mob;
-    *D_08A28C78->mob->animation = 0x11;
-    D_08A28C78->mob->flags |= 1;
-    Mob_Play(D_08A28C78->mob, -1, 0, 0);
-    LayoutMob_SetLayer(D_08A28C78->mob, 4);
+    g_LoadScreen->mob = mob;
+    *g_LoadScreen->mob->animation = 0x11;
+    g_LoadScreen->mob->flags |= 1;
+    Mob_Play(g_LoadScreen->mob, -1, 0, 0);
+    LayoutMob_SetLayer(g_LoadScreen->mob, 4);
 }

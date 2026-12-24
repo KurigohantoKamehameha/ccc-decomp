@@ -1,11 +1,11 @@
 #include "game/battle.h"
 
-extern "C" int D_08A28464;
+extern "C" int g_TickResultFrames;
 extern "C" void BattleUnit_ShowTickResult(BattleUnit *);
 
 extern "C" int Battle_ShowTickResults(Battle *battle)
 {
-    if (D_08A28464 == 0) {
+    if (g_TickResultFrames == 0) {
         int index = 0;
         int inRange = 1;
         BattleUnit **slots = battle->units;
@@ -19,9 +19,9 @@ extern "C" int Battle_ShowTickResults(Battle *battle)
         } while (inRange);
     }
 
-    if (D_08A28464 >= 30) {
+    if (g_TickResultFrames >= 30) {
         return 1;
     }
-    ++D_08A28464;
+    ++g_TickResultFrames;
     return 0;
 }

@@ -1,6 +1,6 @@
 #include "game/layout.h"
 
-extern int D_08A28880[6], Layout_FindPart(void *, int);
+extern int g_EquipMotionParts[6], Layout_FindPart(void *, int);
 extern void Layout_ResetParts(Layout *), Layout_BindSwapX(void *, int, int), Layout_BindSwapMatrix(void *, int, int),
     Layout_BindSwapAlpha(void *, int, int);
 void EquipMenu_BindMotionParts(char *s)
@@ -9,8 +9,8 @@ void EquipMenu_BindMotionParts(char *s)
     Layout_ResetParts(l);
     char *control = s + 0x900;
     if (((int *)control)[4] == 1) {
-        int *ids = D_08A28880;
-        int id = D_08A28880[0], a = Layout_FindPart(l, ids[1]), b = Layout_FindPart(l, id);
+        int *ids = g_EquipMotionParts;
+        int id = g_EquipMotionParts[0], a = Layout_FindPart(l, ids[1]), b = Layout_FindPart(l, id);
         Layout_BindSwapX(l, a, b);
         id = ids[2];
         a = Layout_FindPart(l, ids[3]);

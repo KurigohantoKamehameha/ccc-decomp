@@ -24,8 +24,8 @@ struct Menu {
     }
 };
 
-extern "C" const char *D_08A28F78;
-extern "C" const char D_089BA390[1], D_089BA398[1], D_089BA3A0[1], D_089BA3A8[1];
+extern "C" const char *g_ShopShar32x3214Part;
+extern "C" const char Shop_UpdateTopMenu_method[1], Shop_UpdateCategoryMenu_method[1], Shop_UpdateItemList_method[1], Shop_UpdateEquipList_method[1];
 extern "C" void Shop_CallState(void *, Menu *);
 extern "C" void FadeRect_Update(void *);
 extern "C" void Layout_Update(Layout *);
@@ -48,20 +48,20 @@ extern "C" void Shop_Update(Menu *menu)
     Layout_Update(&menu->first);
     Layout_Update(&menu->second);
     PopupDialog_Update(menu->list);
-    Color label = Layout_GetPartColorNamed(&menu->second, D_08A28F78);
+    Color label = Layout_GetPartColorNamed(&menu->second, g_ShopShar32x3214Part);
     ScrollBar_SetAlphaFromColor(menu->label, label.word);
     Point anchor(0.0f, 0.0f);
-    Layout_GetPartPos(&menu->second, Layout_FindPart(&menu->second, D_08A28F78), &anchor);
+    Layout_GetPartPos(&menu->second, Layout_FindPart(&menu->second, g_ShopShar32x3214Part), &anchor);
     ScrollBar_SetPos(menu->label, &anchor);
     ScrollBar_Update(menu->label);
 
     Point pos(0.0f, 0.0f);
     Color color;
     color.word = 0;
-    if (Shop_IsState(menu->sequence, D_089BA390) || Shop_IsState(menu->sequence, D_089BA398)) {
+    if (Shop_IsState(menu->sequence, Shop_UpdateTopMenu_method) || Shop_IsState(menu->sequence, Shop_UpdateCategoryMenu_method)) {
         Layout_GetPartPos(&menu->first, Layout_FindPart(&menu->first, menu->part), &pos);
         color = Layout_GetPartColorNamed(&menu->first, menu->part);
-    } else if (Shop_IsState(menu->sequence, D_089BA3A0) || Shop_IsState(menu->sequence, D_089BA3A8)) {
+    } else if (Shop_IsState(menu->sequence, Shop_UpdateItemList_method) || Shop_IsState(menu->sequence, Shop_UpdateEquipList_method)) {
         Layout_GetPartPos(&menu->second, Layout_FindPart(&menu->second, menu->part), &pos);
         pos.x -= 1.0f;
         color = Layout_GetPartColorNamed(&menu->second, menu->part);

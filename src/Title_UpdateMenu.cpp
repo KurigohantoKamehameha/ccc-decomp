@@ -3,7 +3,7 @@ extern "C" {
 struct Eff { char p[0x90]; short flags; };
 struct Mob { int flags; void *f4; };
 struct S { char p[0x48]; int f48, f4C, f50, f54, f58, f5C; Mob *f60, *f64; char q[0x24]; Eff *f8C; int f90, f94, f98, f9C; };
-extern void *g_Sound; extern int D_08A291FC;
+extern void *g_Sound; extern int g_TitleResult;
 int Mob_Play(Mob *, int, int, int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); void Sound_PlayVoice(void *, int, int, int, int, int); Eff *EffectSystem_Create(int, int);
 void Save_InitNew(void); void Title_StartFade(S *, int, int, int); void Sound_StopVoiceById(void *, int, int); void Sound_ReleaseSe(void *, int, int); int Pad_IsMenuRepeat(void *, int); void Title_PlayCursorMotion(S *, int, int);
 inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
@@ -61,7 +61,7 @@ void Title_UpdateMenu(S *s)
                 s->f50 = 0;
                 break;
             }
-            D_08A291FC = s->f90;
+            g_TitleResult = s->f90;
         } else if (Pad_IsMenuRepeat(&g_Pad, 2)) {
             if (--s->f90 < 0) s->f90 = 2;
             moved = 1;

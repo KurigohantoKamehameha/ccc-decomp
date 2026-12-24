@@ -5,8 +5,8 @@
 union Color { struct { unsigned char r, g, b, a; }; unsigned int v; };
 struct __attribute__((aligned(16))) A2 : Vec2 {};
 extern "C" {
-extern const int D_089B1648[5];
-extern const float D_089B165C[5];
+extern const int g_BattleLogAlpha[5];
+extern const float g_BattleLogScale[5];
 extern const char D_089B1854[1], D_089B1F64[1], D_089B1F70[1], D_089B1940[1], D_089B17B0[1], D_089B1F7C[1], D_089B1F8C[1], D_089B194C[1], D_089B17BC[1];
 int Layout_FindPart(void *, const char *);
 Color Layout_GetPartColor(void *, int);
@@ -26,8 +26,8 @@ extern "C" void BattleHud_DrawLog(BattleHud *s)
         int tex = -1;
         if (s->f88C >= 7) tex = 0x1F400C3;
         else if (s->f88C > 0) tex = s->f88C + 0x1F4003D;
-        int alpha = D_089B1648[s->f890];
-        float k = D_089B165C[s->f890];
+        int alpha = g_BattleLogAlpha[s->f890];
+        float k = g_BattleLogScale[s->f890];
         int p = Layout_FindPart(s, D_089B1854);
         if (tex != -1) {
             c = Layout_GetPartColor(s, p);

@@ -2334,7 +2334,7 @@
 088B04C0	StatusMenu_Dtor	?
 088B06FC	StatusMenu_LoadPack	?
 088B0784	StatusMenu_LoadAssets	ui/status
-088B08DC	Status_UpdateSetup	ui/status
+088B08DC	StatusMenu_UpdateOpen	ui/status
 088B0A68	StatusMenu_UpdateClose	ui/status
 088B0B0C	StatusMenu_Unload	ui/status
 088B0B90	StatusMenu_ReleasePack	ui/status

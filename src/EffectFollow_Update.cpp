@@ -8,7 +8,7 @@ struct Group { char p[0xE0]; char list[4]; };
 struct Ent { char p[8]; short f8[1]; char q[0x41]; unsigned char f4B; };
 struct Eff { char p[0x92]; short f92[32]; };
 extern "C" {
-extern Src *D_08A293D0;
+extern Src *g_EffectFollowTarget;
 void Vfpu_Mat4Identity(Mat *); void EffectContext_UpdateFrustum(void); void EffectContext_BeginUpdate(Eff *); Ent *EffectTrackPool_Get(int); Group *EmitterPool_Get(int);
 Unit *ParticleList_First(void *); Unit *ParticleList_Next(void *); void func_08998B90(Mat *, Mat *); Node *ParticlePool_GetMatrix(int);
 void EffectModel_SetScale(void *, float, float, float); void EffectModel_SetRotation(void *, Node *); void EffectModel_UpdateMatrix(void *); void Emitter_BuildQuads(Group *);
@@ -16,8 +16,8 @@ int EffectFollow_Update(Eff *e)
 {
     Mat m;
     Vfpu_Mat4Identity(&m);
-    if (D_08A293D0) {
-        Vec2WA pos = D_08A293D0->Get();
+    if (g_EffectFollowTarget) {
+        Vec2WA pos = g_EffectFollowTarget->Get();
         pos.x -= 240.0f;
         pos.y -= 136.0f;
         pos.y = -pos.y;

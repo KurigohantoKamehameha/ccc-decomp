@@ -9,7 +9,7 @@ typedef struct {
     unsigned char active;
 } Asset;
 
-extern const char *D_08A28EB8;
+extern const char *g_SgAssetPakExt;
 extern int SgAsset_IsLoaded(Asset *);
 extern unsigned int strlen(const char *);
 extern void *memset(void *, int, unsigned int);
@@ -24,7 +24,7 @@ void SgAsset_Release(Asset *asset)
         memset(path, 0, sizeof(path));
         unsigned int length = strlen(asset->basePath);
         memcpy(path, asset->basePath, length);
-        const char *suffix = D_08A28EB8;
+        const char *suffix = g_SgAssetPakExt;
         char *end = path + length;
         unsigned int suffixLength = strlen(suffix);
         memcpy(end, suffix, suffixLength);

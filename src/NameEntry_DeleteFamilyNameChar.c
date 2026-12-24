@@ -14,7 +14,7 @@ typedef struct {
 } Screen;
 
 extern void NameEntry_SetParam(void *, Request *);
-extern const char *D_08A28C44;
+extern const char *g_NameEntryBlankChar;
 extern void *memcpy(void *, const void *, unsigned);
 
 void NameEntry_DeleteFamilyNameChar(Screen *s)
@@ -31,7 +31,7 @@ void NameEntry_DeleteFamilyNameChar(Screen *s)
             request.nick[i] = s->request.nick[i];
         request.x = s->request.x;
         request.y = s->request.y;
-        memcpy(&request.first[s->first * 2], D_08A28C44, 2);
+        memcpy(&request.first[s->first * 2], g_NameEntryBlankChar, 2);
         --s->first;
         s->first = s->first < 0 ? 0 : s->first;
         NameEntry_SetParam(s->state, &request);

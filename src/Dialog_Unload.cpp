@@ -9,13 +9,13 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern s32 D_08A287A0;
-extern s32 D_08A287A4;
+extern s32 g_DialogText;
+extern s32 g_DialogTextSize;
 
 void Dialog_Unload(void) {
-    FileRef_Free(&D_08A287A0);
-    D_08A287A0 = 0;
-    D_08A287A4 = 0;
+    FileRef_Free(&g_DialogText);
+    g_DialogText = 0;
+    g_DialogTextSize = 0;
     ResTable_Remove(0x41E);
     LayoutRes_Unload(0x41E);
 }

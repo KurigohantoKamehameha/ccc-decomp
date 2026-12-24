@@ -8,8 +8,8 @@ typedef struct {
     unsigned int flags;
 } Asset;
 
-extern const Asset D_089B47F8[36];
-extern const Asset D_089B4BC8[4];
+extern const Asset g_DungeonIcons[36];
+extern const Asset g_DungeonIconsEx[4];
 extern void *memset(void *, int, unsigned int);
 extern int strcmp(const char *, const char *);
 extern char *Path_GetFileName(const char *, char *);
@@ -25,7 +25,7 @@ int DungeonIcon_FindIdByPath(const char *path)
 
     unsigned int firstIndex = 0;
     do {
-        const Asset *current = &D_089B47F8[firstIndex];
+        const Asset *current = &g_DungeonIcons[firstIndex];
         if (strcmp(name, current->name) == 0) {
             result = current->id;
             break;
@@ -35,7 +35,7 @@ int DungeonIcon_FindIdByPath(const char *path)
 
     unsigned int secondIndex = 0;
     do {
-        const Asset *current = &D_089B4BC8[secondIndex];
+        const Asset *current = &g_DungeonIconsEx[secondIndex];
         if (strcmp(name, current->name) == 0) {
             result = current->id;
             break;

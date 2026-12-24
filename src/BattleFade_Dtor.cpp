@@ -6,11 +6,11 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern s32 D_08A286B8;
+extern s32 g_BattleFadeEffect;
 
 void BattleFade_Dtor(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
-        D_08A286B8 = 0;
+        g_BattleFadeEffect = 0;
         if (arg1 & 1) {
             Mem_Free((void *) arg0);
         }

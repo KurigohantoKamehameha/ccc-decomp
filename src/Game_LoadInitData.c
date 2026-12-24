@@ -8,7 +8,7 @@ extern Init g_ScriptContext;
 extern Save g_Save;
 extern char g_GameState[1];
 extern const char D_089A7AD8[1];
-extern void *D_08B64370;
+extern void *g_CameraParams;
 extern void Save_Reset(void), GameState_Reset(void), ScriptContext_GetVarPtr(void);
 extern void Script_SetMemRefHandler(void (*)(void));
 extern void ParamTables_Load(void), MainMenu_LoadAssets(void), Number_Create(void), Dialog_LoadAssets(void), func_088E161C(void);
@@ -28,7 +28,7 @@ void Game_LoadInitData(void)
     init->f1C = 0;
     init->f90 = -1;
     Script_SetMemRefHandler(ScriptContext_GetVarPtr);
-    D_08B64370 = File_Load(D_089A7AD8, 0, 0, -1, 0, 0);
+    g_CameraParams = File_Load(D_089A7AD8, 0, 0, -1, 0, 0);
     Field_LoadLists();
     Field_LoadParamList();
     BattleBgm_LoadTable();

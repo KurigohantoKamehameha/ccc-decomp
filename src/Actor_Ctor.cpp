@@ -22,10 +22,10 @@ void * PaletteAnim_Ctor(void *);
 void * Model_Ctor(void *);
 int __vec_new(int, int, int, int);
 void * ActorRef_Ctor(void *);
-extern M2C_UNK D_08A2C498;
+extern M2C_UNK Actor_vtable;
 
 void *Actor_Ctor(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0x1C04) = &D_08A2C498;
+    M2C_FIELD(arg0, M2C_UNK **, 0x1C04) = &Actor_vtable;
     M2C_FIELD(arg0, s32 *, 0xE8) = 0;
     M2C_FIELD(arg0, s32 *, 0xEC) = 0;
     M2C_FIELD(arg0, s32 *, 0xF0) = 0;

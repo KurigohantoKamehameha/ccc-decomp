@@ -10,7 +10,7 @@ extern char D_089B8540[1];
 extern char D_089B8564[1];
 extern int g_LayoutHidden;
 extern int g_TaskList;
-extern int D_08A2C898;
+extern int DungeonNext_vtable;
 int Layout_Setup();
 int Task_SetPriority();
 
@@ -24,7 +24,7 @@ int DungeonNext_Ctor(int param_1)
 
   List_Init(param_1,0);
   iVar4 = param_1 + 0x50;
-  *(undefined **)(param_1 + 0x44) = &D_08A2C898;
+  *(undefined **)(param_1 + 0x44) = &DungeonNext_vtable;
   Layout_Init(iVar4);
   *(undefined4 *)(param_1 + 0xb0) = 0;
   *(undefined4 *)(param_1 + 0xb4) = 0;

@@ -4,7 +4,7 @@ extern "C" {
 typedef unsigned char T;
 struct Opt { int f0; unsigned char f4; char p5[3]; int f8; int fC; unsigned char f10; char p11[3]; int f14; unsigned char f18; };
 struct S { char p[0xB0]; Layout l1; char pad110[0x74C]; char seq[0x18]; Opt opt; int f890, f894; char q[0x24]; SaveConfig def; SaveConfig cur; };
-extern const char D_089B8638[1];
+extern const char OptionMenu_UpdateClose_method[1];
 int MenuInput_IsCrossPressed(unsigned char); int MenuInput_IsSquarePressed(unsigned char); void OptionMenu_SetState(void *, const char *, int); void OptionMenu_ApplyVolume(S *, SaveConfig *); void OptionConfig_Set(Opt *, int, int, int, int, int, int, int); SaveConfig OptionConfig_ToSaveConfig(Opt *); int MenuInput_SelectUpDown(int *, int, int, T); int MenuInput_SelectLeftRight(int *, int, int, T, T); int MenuInput_SelectLeftRightRepeat(int *, int, int, T); int MenuInput_IsLeftPressed(unsigned char); int MenuInput_IsRightPressed(unsigned char); int MenuInput_IsCirclePressed(int); void Layout_PlayMotion(Layout *, int, int, int); void Se_Play(int); void OptionMenu_SetStageParts(S *);
 }
 inline void Toggle(S *s, unsigned char &v)
@@ -31,7 +31,7 @@ inline void Pick(S *s, int *v, int n)
 extern "C" void OptionMenu_UpdateMain(S *s)
 {
     if (MenuInput_IsCrossPressed(1)) {
-        OptionMenu_SetState(s->seq, D_089B8638, 0);
+        OptionMenu_SetState(s->seq, OptionMenu_UpdateClose_method, 0);
         OptionMenu_ApplyVolume(s, &s->cur);
     } else if (MenuInput_IsSquarePressed(1)) {
         Opt *o = &s->opt;
@@ -111,7 +111,7 @@ extern "C" void OptionMenu_UpdateMain(S *s)
             c = OptionConfig_ToSaveConfig(&s->opt);
             OptionMenu_ApplyVolume(s, &c);
         }
-                OptionMenu_SetState(s->seq, D_089B8638, 0);
+                OptionMenu_SetState(s->seq, OptionMenu_UpdateClose_method, 0);
                 Se_Play(4);
             }
             break;

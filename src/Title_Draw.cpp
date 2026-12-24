@@ -4,9 +4,9 @@ union Color { int word; unsigned char rgba[4]; };
 struct __attribute__((aligned(16))) Pos { float x, y; Pos() {} Pos(float a, float b) { x = a; y = b; } };
 struct S { char p[0x54]; int flags; char q[8]; Mob *f60, *f64; char chunk[4]; };
 extern const char D_089BB4C8[1];
-extern const float D_089BB8B0;
+extern const float g_DefaultTextSize;
 extern int g_LayoutTextScale;
-extern int D_08A29714;
+extern int g_TitleInstallSizeText;
 void Mob_NegatePriorities(int);
 void Mob_Draw(int, float, float, int);
 void Mob_RestorePriorities(int);
@@ -33,9 +33,9 @@ void Title_Draw(S *s)
         char buf[0x200];
         const char *t = Chunk_Find(s->chunk, i);
         if (t) {
-            float half = Text_Measure(t, (int)D_089BB8B0, 0) >> 1;
+            float half = Text_Measure(t, (int)g_DefaultTextSize, 0) >> 1;
             if (i == 1)
-                sprintf(buf, t, D_08A29714);
+                sprintf(buf, t, g_TitleInstallSizeText);
             else
                 sprintf(buf, t);
             Pos p(pos.x - half, pos.y);

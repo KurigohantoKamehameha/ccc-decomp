@@ -21,14 +21,14 @@ struct Rect {
     int priority;
 };
 
-extern Quad D_08A29370;
+extern Quad g_FadeRectQuad;
 extern void *memcpy(void *, const void *, unsigned int);
 
 void FadeRect_Draw(Rect *r)
 {
     if (r->flags & 3) {
         Vertex v[4];
-        memcpy(v, &D_08A29370, sizeof(v));
+        memcpy(v, &g_FadeRectQuad, sizeof(v));
         v[0].x = r->left;
         v[0].y = r->bottom;
         v[1].x = r->right;

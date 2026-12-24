@@ -1,3 +1,3 @@
-extern "C" float D_08B654F0;
-extern "C" float D_08B654F4;
-extern "C" void Number_StaticInit(void){ D_08B654F0 = 6.0f; D_08B654F4 = 10.0f; }
+extern "C" float g_DigitWidth;
+extern "C" float g_DigitHeight;
+extern "C" void Number_StaticInit(void){ g_DigitWidth = 6.0f; g_DigitHeight = 10.0f; }

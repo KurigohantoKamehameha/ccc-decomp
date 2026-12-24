@@ -1,7 +1,7 @@
 #include "game/vec.h"
 
 extern "C" {
-extern void *D_08A28C80; extern int D_089B8608[7];
+extern void *g_Number; extern int g_PowersOfTen[7];
 int Number_CountDigits(int); void Gfx_DrawSprite(int, int, int, int, int, int, float, float, float, float, float);
 }
 inline void Shift(Vec2A &p, float h) { p.y += h * 0.5f; }
@@ -10,7 +10,7 @@ extern "C" void Number_DrawEx(int *dig0, Vec2A *size, Vec2A *pos, int val, int w
 {
     int *dig = dig0;
     int x = val;
-    if (!D_08A28C80)
+    if (!g_Number)
         return;
     if (!dig)
         return;
@@ -29,7 +29,7 @@ extern "C" void Number_DrawEx(int *dig0, Vec2A *size, Vec2A *pos, int val, int w
         fill = width - n + 1;
     int sum = 0;
     for (unsigned int i = start; i < 7; i++)
-        sum += D_089B8608[i];
+        sum += g_PowersOfTen[i];
     int rem = Clamp(v, 0, sum * 9);
     int idx[7];
     unsigned char mark[7];
@@ -40,7 +40,7 @@ extern "C" void Number_DrawEx(int *dig0, Vec2A *size, Vec2A *pos, int val, int w
     int j = 0;
     for (unsigned int i = start; i < 7; i++) {
         if (j < n) {
-            int d = D_089B8608[i];
+            int d = g_PowersOfTen[i];
             int q = rem / d;
             rem = rem % d;
             idx[i] = q;

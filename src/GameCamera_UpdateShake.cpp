@@ -1,7 +1,7 @@
 #include "game/vec.h"
 
 struct Obj { char p0[0x330]; Vec3A b, a; char p350[0x190]; Vec3A a0, b0; int cnt, total; float ax, ay; int mode; char p514[0x10]; unsigned char loop; };
-extern "C" { float func_08988F74(float); float func_08988E4C(float); int rand(void); int Event_Get(void); extern int D_08A28430; extern float D_08A28434, D_08A28438; }
+extern "C" { float func_08988F74(float); float func_08988E4C(float); int rand(void); int Event_Get(void); extern int g_CameraShakeFrame; extern float g_CameraShakePhaseX, g_CameraShakePhaseY; }
 struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 inline float Lerp(float a, float b, float t) { return a + (b - a) * t; }
 inline float Max(float a, float b) { if (!(a < b)) b = a; return b; }
@@ -43,14 +43,14 @@ extern "C" void GameCamera_UpdateShake(Obj *o)
         }
     case 3:
         alt = 0;
-        ax = o->ax * func_08988F74(D_08A28434 * 0.017453292f);
-        ay = o->ay * func_08988F74(D_08A28438 * 0.017453292f);
-        D_08A28434 += 90.0f;
-        D_08A28438 += 90.0f;
-        if (D_08A28430 < 5) {
+        ax = o->ax * func_08988F74(g_CameraShakePhaseX * 0.017453292f);
+        ay = o->ay * func_08988F74(g_CameraShakePhaseY * 0.017453292f);
+        g_CameraShakePhaseX += 90.0f;
+        g_CameraShakePhaseY += 90.0f;
+        if (g_CameraShakeFrame < 5) {
             o->ax *= 0.8f;
             o->ay *= 0.8f;
-        } else if (D_08A28430 < 9) {
+        } else if (g_CameraShakeFrame < 9) {
             o->ax *= 0.75f;
             o->ay *= 0.75f;
         } else {
@@ -59,8 +59,8 @@ extern "C" void GameCamera_UpdateShake(Obj *o)
         }
         o->ax = Max(o->ax, zero);
         o->ay = Max(o->ay, zero);
-        if (++D_08A28430 >= 30 && o->loop)
-            D_08A28430 = 30;
+        if (++g_CameraShakeFrame >= 30 && o->loop)
+            g_CameraShakeFrame = 30;
         a.x += ax;
         b.x += ax;
         a.y += ay;
@@ -73,12 +73,12 @@ extern "C" void GameCamera_UpdateShake(Obj *o)
         a = o->a;
         b = o->b;
         Rng r;
-        D_08A28434 = r.next() % 360;
-        D_08A28438 = r.next() % 360;
-        ax = o->ax * func_08988E4C(D_08A28434 * 0.017453292f);
-        ay = o->ay * func_08988F74(D_08A28438 * 0.017453292f);
-        if (++D_08A28430 >= 30 && o->loop)
-            D_08A28430 = 30;
+        g_CameraShakePhaseX = r.next() % 360;
+        g_CameraShakePhaseY = r.next() % 360;
+        ax = o->ax * func_08988E4C(g_CameraShakePhaseX * 0.017453292f);
+        ay = o->ay * func_08988F74(g_CameraShakePhaseY * 0.017453292f);
+        if (++g_CameraShakeFrame >= 30 && o->loop)
+            g_CameraShakeFrame = 30;
         if (ev) {
             a.x = o->a0.x + ax;
             b.x = o->b0.x + ax;

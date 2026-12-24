@@ -4,7 +4,7 @@ extern "C" {
 #include "game/pad.h"
 #include "game/name_request.h"
 struct S { char p[0x60]; Layout lay; char padC0[0x1E8]; char seq[0x10]; int state; NameRequest req; int pad2E8[2]; float f2F0, f2F4; char r[0x18]; int f310; char t[0x14]; int f328, f32C, f330, f334, f338, f33C; unsigned char f340, f341, f342; };
-extern const char D_089B7FB0[1], D_089B7FB8[1], D_089B7FC8[1], D_089B84D0[1], D_089B8354[1];
+extern const char NameEntry_UpdateNick_method[1], NameEntry_UpdateMessage_method[1], NameEntry_UpdateGender_method[1], D_089B84D0[1], D_089B8354[1];
 int NameEntry_IsPrevState(void *, const char *); void NameEntry_SetPhase(void *, int); void NameEntry_SetState(void *, const char *, int); void Layout_PlayMotion(Layout *, int, int, int); int Layout_IsMotionStop(Layout *); bool NameEntry_UpdateCursor(S *); int MenuInput_IsCirclePressed(int); void Layout_SetPartNamed(Layout *, const char *, int); void Layout_ShowPartNamed(Layout *, const char *, int);
 char *NameEntry_GetTableChar(S *, int); void NameEntry_WriteFamilyNameChar(S *, char *); void NameEntry_WriteGivenNameChar(S *, char *); void NameEntry_DeleteFamilyNameChar(S *); void NameEntry_DeleteGivenNameChar(S *); void NameEntry_MoveFamilyNameCursorLeft(S *); void NameEntry_MoveGivenNameCursorLeft(S *); void NameEntry_MoveFamilyNameCursorRight(S *); void NameEntry_MoveGivenNameCursorRight(S *); int NameEntry_UpdateButtons(S *, int, int); char *NameEntry_GetPressedKanji(S *);
 }
@@ -38,7 +38,7 @@ extern "C" void NameEntry_UpdateName(S *s)
     bool first = !s->f340;
     switch (s->state) {
     case 0:
-        if (NameEntry_IsPrevState(s->seq, D_089B7FB0) == 1 || NameEntry_IsPrevState(s->seq, D_089B7FB8) == 1) {
+        if (NameEntry_IsPrevState(s->seq, NameEntry_UpdateNick_method) == 1 || NameEntry_IsPrevState(s->seq, NameEntry_UpdateMessage_method) == 1) {
             NameEntry_SetPhase(s->seq, 2);
         } else {
             Layout *l = &s->lay;
@@ -86,16 +86,16 @@ extern "C" void NameEntry_UpdateName(S *s)
     }
     case 6:
         if (Layout_IsMotionStop(&s->lay) == 1) {
-            NameEntry_SetState(s->seq, D_089B7FC8, 0);
+            NameEntry_SetState(s->seq, NameEntry_UpdateGender_method, 0);
             s->f341 = 0;
             s->f342 = 0;
         }
         break;
     case 4:
-        NameEntry_SetState(s->seq, D_089B7FB0, 0);
+        NameEntry_SetState(s->seq, NameEntry_UpdateNick_method, 0);
         break;
     case 3:
-        NameEntry_SetState(s->seq, D_089B7FB8, 0);
+        NameEntry_SetState(s->seq, NameEntry_UpdateMessage_method, 0);
         break;
     }
     if (first) {

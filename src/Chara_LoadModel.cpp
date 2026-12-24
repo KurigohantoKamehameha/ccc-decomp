@@ -15,7 +15,7 @@ struct Eq { int f0, f4, f8, fC, f10; float f14; };
 struct ScriptS;
 
 extern "C" {
-extern Group g_ActorMgr[4]; extern GS g_GameState; extern SaveD g_Save; extern char D_08B64458[1][5]; extern char *g_ArrayHeaderSize; extern char D_08B64980[1], D_08B64BB0[1];
+extern Group g_ActorMgr[4]; extern GS g_GameState; extern SaveD g_Save; extern char g_CharaNames[1][5]; extern char *g_ArrayHeaderSize; extern char g_CommonModelA[1], g_CommonModelB[1];
 extern const char D_089AEF64[1];
 extern const char D_089AEF78[1];
 extern const char D_089AF158[1];
@@ -64,7 +64,7 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
     char path[0x40];
     char *pp = path;
     Eq *tab[4];
-    const char *name = D_08B64458[id];
+    const char *name = g_CharaNames[id];
     if (alt)
     {
         flags = 2;
@@ -307,10 +307,10 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
     switch (a->settings->f24)
     {
     case 0:
-        Model_SetBaseModel(&a->resource, D_08B64980);
+        Model_SetBaseModel(&a->resource, g_CommonModelA);
         break;
     case 1:
-        Model_SetBaseModel(&a->resource, D_08B64BB0);
+        Model_SetBaseModel(&a->resource, g_CommonModelB);
         break;
     }
     a->groundNormal.x = 0.0f;

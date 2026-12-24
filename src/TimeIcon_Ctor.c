@@ -21,9 +21,9 @@ typedef struct {
     Icon icons[3];
 } Menu;
 
-extern const char D_08A2CA58[1], D_089B9EFC[1];
-extern const char *D_08A28F2C;
-extern unsigned g_LayoutHidden, D_089BB8A4;
+extern const char TimeIcon_vtable[1], D_089B9EFC[1];
+extern const char *g_TimeIconPart;
+extern unsigned g_LayoutHidden, g_SurfaceHidden;
 extern void *g_TaskList;
 extern void List_Init(void *, void *);
 extern void List_PushBack(void *, void *);
@@ -38,13 +38,13 @@ extern void Task_SetPriority(Menu *, int);
 Menu *TimeIcon_Ctor(Menu *menu)
 {
     List_Init(menu, 0);
-    menu->type = D_08A2CA58;
+    menu->type = TimeIcon_vtable;
     Layout *layout = &menu->layout;
     Layout_Init(layout);
     __vec_new(menu->icons, 3, sizeof(Icon), Surface_Ctor);
     if (!LayoutRes_Load(D_089B9EFC, 33, 1)) return menu;
     Layout_Setup(layout, 33, 0, 16, 1, 1);
-    Layout_ShowPartNamed(layout, D_08A28F2C, 0);
+    Layout_ShowPartNamed(layout, g_TimeIconPart, 0);
     Layout_SetFlags(layout, g_LayoutHidden);
     unsigned i;
     for (i = 0; i < 3; ++i) {
@@ -54,7 +54,7 @@ Menu *TimeIcon_Ctor(Menu *menu)
         origin.y = 0.0f;
         icon->pos = origin;
         icon->layer = 7;
-        icon->flags |= D_089BB8A4;
+        icon->flags |= g_SurfaceHidden;
         Surface_SetResource(icon, 0x100014);
         icon->enabled = 1;
     }

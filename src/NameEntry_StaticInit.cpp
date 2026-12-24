@@ -9,11 +9,11 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern M2C_UNK D_08A28C50;
+extern M2C_UNK g_NameEntryScrollBarPos;
 
 void NameEntry_StaticInit(void) {
-    M2C_FIELD(&D_08A28C50, f32 *, 0) = 471.0f;
-    M2C_FIELD(&D_08A28C50, f32 *, 4) = 124.0f;
+    M2C_FIELD(&g_NameEntryScrollBarPos, f32 *, 0) = 471.0f;
+    M2C_FIELD(&g_NameEntryScrollBarPos, f32 *, 4) = 124.0f;
 }
 
 #ifdef __cplusplus

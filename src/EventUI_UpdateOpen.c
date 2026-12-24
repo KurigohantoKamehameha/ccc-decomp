@@ -10,7 +10,7 @@ typedef struct {
     char gap[10];
     int mode;
 } State;
-extern char D_089B531C[1], D_089B5324[1], D_089B532C[1], D_089B5334[1], D_089B52B8[1];
+extern char D_089B531C[1], D_089B5324[1], D_089B532C[1], D_089B5334[1], EventUI_UpdateMain_method[1];
 extern void Layout_Setup(Layout *, int, int, int, void *, int);
 extern void Layout_SetLayer(Layout *, int);
 extern void EventUI_PlayMotion(State *);
@@ -59,7 +59,7 @@ void EventUI_UpdateOpen(State *s)
             Request *out = &next;
             next.active = active;
             EventUI_SetParam(s->seq, out, active);
-            EventUI_SetState(s->seq, D_089B52B8, 0);
+            EventUI_SetState(s->seq, EventUI_UpdateMain_method, 0);
         }
         break;
     }

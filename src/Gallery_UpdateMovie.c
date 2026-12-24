@@ -12,7 +12,7 @@ typedef struct {
 
 extern GallerySound *g_Sound;
 extern int Sound_PlayVoice(void *, int, int, unsigned char, int, int);
-extern const char D_089B627C[1], D_089B5358[1];
+extern const char D_089B627C[1], Gallery_UpdateSelect_method[1];
 extern void Gallery_SetPhase(GallerySequence *, int);
 extern void Gallery_SetState(GallerySequence *, const void *, int);
 extern void Sound_StopVoice(GallerySound *, int, int);
@@ -49,7 +49,7 @@ void Gallery_UpdateMovie(Gallery *gallery)
         int id = gallery->voiceId;
         int play = 1;
         Sound_PlayVoice(g_Sound, id, 0, play, 30, 127);
-        Gallery_SetState(&gallery->sequence, D_089B5358, 0);
+        Gallery_SetState(&gallery->sequence, Gallery_UpdateSelect_method, 0);
         break;
     }
     }

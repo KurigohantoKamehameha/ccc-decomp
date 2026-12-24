@@ -7,7 +7,7 @@ typedef long long s64; typedef unsigned long long u64;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern void *D_08A286B8;
+extern void *g_BattleFadeEffect;
 
 void *BattleFade_Ctor(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = -1;
@@ -15,7 +15,7 @@ void *BattleFade_Ctor(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    D_08A286B8 = arg0;
+    g_BattleFadeEffect = arg0;
     return arg0;
 }
 

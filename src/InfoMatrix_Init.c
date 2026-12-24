@@ -17,9 +17,9 @@ int Surface_Ctor(void *);
 int Task_SetPriority(void *, int);
 int InfoMatrixState_Ctor(void *);
 int InfoMatrix_SetState(void *, int *, int);
-extern int D_089B64A0;
+extern int InfoMatrix_LoadPack_method;
 extern int g_TaskList;
-extern int D_08A2C708;
+extern int InfoMatrix_vtable;
 
 void *InfoMatrix_Init(struct S0 *arg0, int arg1, int arg2) {
     int temp_a2;
@@ -28,7 +28,7 @@ void *InfoMatrix_Init(struct S0 *arg0, int arg1, int arg2) {
     struct S1 *var_a0;
 
     List_Init(arg0, 0);
-    arg0->f44 = &D_08A2C708;
+    arg0->f44 = &InfoMatrix_vtable;
     Layout_Init(&arg0->f50);
     Layout_Init(&arg0->fB0);
     Layout_Init(&arg0->f110);
@@ -69,7 +69,7 @@ void *InfoMatrix_Init(struct S0 *arg0, int arg1, int arg2) {
     } while (temp_a2 != 0);
     List_PushBack(g_TaskList, arg0, temp_a2);
     Task_SetPriority(arg0, 7);
-    InfoMatrix_SetState(temp_s2, &D_089B64A0, 0);
+    InfoMatrix_SetState(temp_s2, &InfoMatrix_LoadPack_method, 0);
     LoadScreen_SetMode(0);
     if (arg0->f1310 == 1) {
         GameState_Set(1);

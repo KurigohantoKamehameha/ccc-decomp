@@ -13,12 +13,12 @@ struct Shop {
     int mob0;
     int mob1;
 };
-extern "C" Shop *D_08A291F8;
+extern "C" Shop *g_Title;
 extern "C" Camera *g_Camera;
 extern "C" void *g_Sound;
-extern "C" int D_08A29208;
-extern "C" int D_08A29200;
-extern "C" int D_08A29204;
+extern "C" int g_TitleEffectPack;
+extern "C" int g_TitleText;
+extern "C" int g_TitleTextSize;
 extern "C" void GameCamera_SetMode(Camera *, int, int);
 extern "C" void Sound_StopStream(void *);
 extern "C" int EffectSystem_IsOpen(void);
@@ -31,7 +31,7 @@ extern "C" void func_0896C324(int);
 
 extern "C" void Title_Close(void)
 {
-    if (!D_08A291F8) return;
+    if (!g_Title) return;
     GameCamera_SetMode(g_Camera, 1, 0);
     Vec3W v;
     v.x = 0.0f;
@@ -44,21 +44,21 @@ extern "C" void Title_Close(void)
     g_Camera->near = v;
     Sound_StopStream(g_Sound);
     if (EffectSystem_IsOpen()) EffectSystem_Close();
-    if (D_08A29208) {
+    if (g_TitleEffectPack) {
         EffectSystem_RemovePack();
-        File_Free(D_08A29208);
-        D_08A29208 = 0;
+        File_Free(g_TitleEffectPack);
+        g_TitleEffectPack = 0;
     }
-    FileRef_Free(&D_08A29200);
-    D_08A29200 = 0;
-    D_08A29204 = 0;
+    FileRef_Free(&g_TitleText);
+    g_TitleText = 0;
+    g_TitleTextSize = 0;
     LayoutRes_Unload(0x43);
     LayoutRes_Unload(0x42);
     TexBank_Free(0x10E);
     ResTable_Remove(0x1B);
-    Mob_Delete(D_08A291F8->mob0);
-    Mob_Delete(D_08A291F8->mob1);
-    D_08A291F8->dead = 1;
-    D_08A291F8 = 0;
+    Mob_Delete(g_Title->mob0);
+    Mob_Delete(g_Title->mob1);
+    g_Title->dead = 1;
+    g_Title = 0;
     func_0896C324(0);
 }

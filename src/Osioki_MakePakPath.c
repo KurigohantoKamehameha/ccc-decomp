@@ -1,5 +1,5 @@
 typedef struct { char pad[0x324]; int id; } State;
-extern char D_08A2DAB0[64];
+extern char g_OsiokiPakPath[64];
 extern const char D_089B8B10[1], D_089B8B20[1];
 extern void *memset(void *, int, unsigned int);
 extern int sprintf(char *, const char *, ...);
@@ -10,7 +10,7 @@ char *Osioki_MakePakPath(State *s, int unused, unsigned char alternate)
     char *buf;
     if (!name)
         return 0;
-    buf = D_08A2DAB0;
+    buf = g_OsiokiPakPath;
     memset(buf, 0, 64);
     if (alternate == 0)
         sprintf(buf, D_089B8B10, name);

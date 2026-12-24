@@ -13,7 +13,7 @@ typedef struct {
     char pad48[0x10];
 } EnemyParams;
 
-extern int D_089AFFD8;
+extern int g_FoeFlagMask;
 extern int BattleUnit_GetCharaKind(BattleUnit *);
 extern int BattleUnit_GetCharaId(BattleUnit *);
 extern ServantParams *ServantParam_Ctor(ServantParams *);
@@ -32,12 +32,12 @@ bool Battle_IsFoeFlagged(void)
         ServantParams servant;
         ServantParam_Ctor(&servant);
         if (ServantParam_Copy(&servant, BattleUnit_GetCharaId(unit), -1)) {
-            if (servant.flags & D_089AFFD8) return 1;
+            if (servant.flags & g_FoeFlagMask) return 1;
         }
     } else if (type == 2) {
         EnemyParams enemy;
         if (EnemyParam_Copy(&enemy, BattleUnit_GetCharaId(unit), 1)) {
-            if (enemy.flags & D_089AFFD8) return 1;
+            if (enemy.flags & g_FoeFlagMask) return 1;
         }
     }
     return 0;

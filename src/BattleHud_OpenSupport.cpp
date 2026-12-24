@@ -9,7 +9,7 @@ extern "C" void ScrollBarState_Assign(BarData *, const BarData *);
 struct Bar : BarData { ~Bar() { ScrollBarState_Dtor(this, 2); } Bar() {} void Set(const BarData *p) { BarData r; ScrollBarState_Assign(&r, p); *(BarData *)this = r; } Bar(const BarData &o) { *(BarData *)this = o; } };
 extern "C" {
 extern void *g_Sound;
-extern unsigned char D_08A2868C, D_08A286B0;
+extern unsigned char g_BattleHelpVisible, g_SupportOpenHeld;
 void Layout_PlayMotion(Layout *, int, int, int);
 void Sound_PlaySeIndex(void *, int, bool, bool, int, int);
 int BattleHud_CountSupport(void *);
@@ -32,8 +32,8 @@ void BattleHud_OpenSupport(BattleHud *s, bool on)
         s->f7F4 = 0;
     } else {
         s->f7EC &= ~1;
-        D_08A2868C = 0;
-        if (D_08A286B0) {
+        g_BattleHelpVisible = 0;
+        if (g_SupportOpenHeld) {
             Battle *b = Battle_Get();
             if (b) {
                 int i = b->actionIdx - 1;
@@ -41,7 +41,7 @@ void BattleHud_OpenSupport(BattleHud *s, bool on)
                 s->f8C0[i].time = 0;
             }
         }
-        D_08A286B0 = 0;
+        g_SupportOpenHeld = 0;
         s->f7F4 = 0;
     }
     for (int i = 0; i < 3; i++) {

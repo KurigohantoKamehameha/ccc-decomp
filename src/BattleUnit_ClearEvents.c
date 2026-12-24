@@ -14,7 +14,7 @@ typedef struct {
 } BattleOwner;
 
 extern Camera *g_Camera;
-extern int *D_08A286B8;
+extern int *g_BattleFadeEffect;
 extern int Script_Update(Script *, int);
 extern void GameCamera_HaltShake(Camera *);
 extern int BattleEffect_GetFieldSlot(void);
@@ -103,7 +103,7 @@ void BattleUnit_ClearEvents(BattleUnit *action)
         BattleUnit_ChangeField(action, -1, 0);
     }
 
-    D_08A286B8[1] = D_08A286B8[0] = -1;
+    g_BattleFadeEffect[1] = g_BattleFadeEffect[0] = -1;
 
     BattleUnit_Hold(action, 0, 0, 0);
     BattleUnit_Hold(action, 0, 1, 0);

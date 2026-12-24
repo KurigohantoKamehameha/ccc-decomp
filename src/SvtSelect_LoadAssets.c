@@ -13,9 +13,9 @@ typedef struct {
     AssetBuffer buffer;
 } Menu;
 
-extern AssetBuffer D_08B65590;
-extern char D_089BA230[1];
-extern char D_089BA250[1];
+extern AssetBuffer g_SvtSelectText;
+extern char SvtSelect_UpdateOpen_method[1];
+extern char SvtSelect_Unload_method[1];
 extern char D_089BA2D8[1];
 extern char D_089BA26C[1];
 extern char D_089BA290[1];
@@ -29,26 +29,26 @@ void SvtSelect_LoadAssets(Menu *menu)
     int step = menu->step;
     switch (step) {
     case 0:
-        D_08B65590.data = 0;
-        D_08B65590.size = 0;
+        g_SvtSelectText.data = 0;
+        g_SvtSelectText.size = 0;
         if (!LayoutRes_Load(D_089BA26C, 0x402, (void *)1) ||
             !ResTable_Add(D_089BA290, 0x400) ||
             !TexBank_Load(D_089BA2B4, 0x296, 0)) {
-            SvtSelect_SetState(menu->sequence, D_089BA250, 0);
+            SvtSelect_SetState(menu->sequence, SvtSelect_Unload_method, 0);
         } else {
             if (!LayoutRes_CenterScripts(0x402)) {
-                SvtSelect_SetState(menu->sequence, D_089BA250, 0);
+                SvtSelect_SetState(menu->sequence, SvtSelect_Unload_method, 0);
                 return;
             }
             SvtSelect_SetPhase(menu->sequence, 1);
         }
         break;
     case 1:
-        if (!FileRef_Load(D_089BA2D8, &D_08B65590.data, &D_08B65590.size)) {
-            SvtSelect_SetState(menu->sequence, D_089BA250, 0);
+        if (!FileRef_Load(D_089BA2D8, &g_SvtSelectText.data, &g_SvtSelectText.size)) {
+            SvtSelect_SetState(menu->sequence, SvtSelect_Unload_method, 0);
         } else {
-            FileRef_Set(&menu->buffer, D_08B65590.data, D_08B65590.size);
-            SvtSelect_SetState(menu->sequence, D_089BA230, 0);
+            FileRef_Set(&menu->buffer, g_SvtSelectText.data, g_SvtSelectText.size);
+            SvtSelect_SetState(menu->sequence, SvtSelect_UpdateOpen_method, 0);
         }
         break;
     }

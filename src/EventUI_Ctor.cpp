@@ -15,11 +15,11 @@ void * Layout_Init(void *);
 void Task_SetPriority(void *, int);
 void * EventUIState_Ctor(void *);
 extern s32 g_TaskList;
-extern M2C_UNK D_08A2C648;
+extern M2C_UNK EventUI_vtable;
 
 void *EventUI_Ctor(void *arg0) {
     List_Init(arg0, 0);
-    M2C_FIELD(arg0, M2C_UNK **, 0x44) = &D_08A2C648;
+    M2C_FIELD(arg0, M2C_UNK **, 0x44) = &EventUI_vtable;
     Layout_Init(((void *)((s8 *)arg0 + 0x50)));
     EventUIState_Ctor(((void *)((s8 *)arg0 + 0xB0)));
     M2C_FIELD(arg0, s32 *, 0xC8) = 0;

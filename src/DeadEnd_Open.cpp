@@ -12,14 +12,14 @@ extern "C" {
 #endif
 M2C_UNK DeadEnd_Ctor(s32, s32, M2C_UNK);
 s32 Mem_New(M2C_UNK, s32, M2C_UNK);
-extern s32 D_08B64F78;
+extern s32 g_DeadEnd;
 
 s32 DeadEnd_Open(s32 arg0, M2C_UNK arg1) {
     s32 temp_a1;
     s32 temp_v0;
     s32 var_s3;
 
-    if (D_08B64F78 == 0) {
+    if (g_DeadEnd == 0) {
         temp_a1 = g_GameState.flags | 0x100000;
         g_GameState.flags = temp_a1;
         var_s3 = 0;
@@ -28,9 +28,9 @@ s32 DeadEnd_Open(s32 arg0, M2C_UNK arg1) {
             DeadEnd_Ctor(temp_v0, arg0, arg1);
             var_s3 = temp_v0;
         }
-        D_08B64F78 = var_s3;
+        g_DeadEnd = var_s3;
     }
-    return D_08B64F78 != 0;
+    return g_DeadEnd != 0;
 }
 
 #ifdef __cplusplus

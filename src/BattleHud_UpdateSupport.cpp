@@ -20,8 +20,8 @@ struct BattleView : Battle {
 struct Btn { int state, pressed; };
 struct Pad { char p0[0x10]; Btn btn[16]; };
 extern "C" {
-extern void *g_Sound; extern Pad g_Pad; extern float D_08A286A8;
-extern unsigned char D_08A2868C; struct G1 { unsigned char on; void Set() { on = 1; } void SetB(bool b) { on = b; } }; extern G1 D_08A286B0;
+extern void *g_Sound; extern Pad g_Pad; extern float g_HudMpDrain;
+extern unsigned char g_BattleHelpVisible; struct G1 { unsigned char on; void Set() { on = 1; } void SetB(bool b) { on = b; } }; extern G1 g_SupportOpenHeld;
 extern const char D_089B2010[1], D_089B201C[1];
  int Layout_IsMotionStop(Layout *); void Layout_PlayMotion(Layout *, int, int, int); void Pad_Clear(Pad *); void Sound_PlaySeIndex(void *, int, bool, bool, int, int);
 void Layout_SetPartOffset(Layout *, int, Vec2A *); int BattleHud_CountSupport(int); void ScrollBar_SetupEx(BarData *, float, float, int, int, float, int, int); void ScrollBarState_Copy(BarData *, const BarData *);
@@ -36,7 +36,7 @@ inline int AtI(int *p, int i) { return p[i]; }
 inline int Clamp(const int &v, const int &lo, const int &hi) { return v < lo ? lo : hi < v ? hi : v; }
 extern "C" void BattleHud_UpdateSupport(S *s)
 {
-    D_08A286A8 = 0.0f;
+    g_HudMpDrain = 0.0f;
     int n = s->f7F4;
     if (s->l60.motion == 6)
     {
@@ -63,7 +63,7 @@ extern "C" void BattleHud_UpdateSupport(S *s)
                             if (++s->f7F4 >= 3)
                                 s->f7F4 = 0;
                         }
-                    D_08A2868C = 0;
+                    g_BattleHelpVisible = 0;
                     Play(15, false);
                     Vec2A p;
                     p.x = 0.0f;
@@ -129,7 +129,7 @@ extern "C" void BattleHud_UpdateSupport(S *s)
                                             b->Push(kind, over);
                                             done = true;
                                             b->Add(cost);
-                                            D_08A286B0.on = 1;
+                                            g_SupportOpenHeld.on = 1;
                                             ok = true;
                                             if (SkillData_Get04(id) == 3)
                                                 b->side[0].fB8++;

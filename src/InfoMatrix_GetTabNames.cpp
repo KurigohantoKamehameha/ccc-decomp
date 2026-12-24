@@ -1,8 +1,8 @@
 struct Groups;
 extern "C" {
 int InfoMatrixEx_SelectAvailableGroup(Groups *, int, int);
-extern char *D_08A28AF0[6];
-extern const int D_089B6E84[27];
+extern char *g_InfoMatrixTabParts[6];
+extern const int g_InfoMatrixRuleIds[27];
 extern const int D_089B6EF0[6];
 extern const int D_089B6F08[6];
 extern const int D_089B6F20[4];
@@ -17,7 +17,7 @@ extern "C" void InfoMatrix_GetTabNames(Groups *g, int idx, int kind, char **n0, 
     unsigned int i;
     bool all = false;
     for (i = 0; i < 27; i++)
-        if (InfoMatrixEx_SelectAvailableGroup(g, D_089B6E84[i], idx)) {
+        if (InfoMatrixEx_SelectAvailableGroup(g, g_InfoMatrixRuleIds[i], idx)) {
             all = true;
             break;
         }
@@ -41,7 +41,7 @@ extern "C" void InfoMatrix_GetTabNames(Groups *g, int idx, int kind, char **n0, 
         }
     switch (kind) {
     case 0:
-        char *n[3] = { D_08A28AF0[3], D_08A28AF0[4], D_08A28AF0[5] };
+        char *n[3] = { g_InfoMatrixTabParts[3], g_InfoMatrixTabParts[4], g_InfoMatrixTabParts[5] };
         *n0 = n[0];
         *b0 = a;
         *n1 = n[1];
@@ -51,7 +51,7 @@ extern "C" void InfoMatrix_GetTabNames(Groups *g, int idx, int kind, char **n0, 
         break;
     case 1:
         {
-            char *n[3] = { D_08A28AF0[0], D_08A28AF0[4], D_08A28AF0[5] };
+            char *n[3] = { g_InfoMatrixTabParts[0], g_InfoMatrixTabParts[4], g_InfoMatrixTabParts[5] };
             *b0 = all;
             *n0 = n[0];
             *b1 = b;
@@ -62,7 +62,7 @@ extern "C" void InfoMatrix_GetTabNames(Groups *g, int idx, int kind, char **n0, 
         }
     case 2:
         {
-            char *n[3] = { D_08A28AF0[0], D_08A28AF0[1], D_08A28AF0[5] };
+            char *n[3] = { g_InfoMatrixTabParts[0], g_InfoMatrixTabParts[1], g_InfoMatrixTabParts[5] };
             *b0 = all;
             *n0 = n[0];
             *b1 = a;
@@ -73,7 +73,7 @@ extern "C" void InfoMatrix_GetTabNames(Groups *g, int idx, int kind, char **n0, 
         }
     case 3:
         {
-            char *n[3] = { D_08A28AF0[0], D_08A28AF0[1], D_08A28AF0[2] };
+            char *n[3] = { g_InfoMatrixTabParts[0], g_InfoMatrixTabParts[1], g_InfoMatrixTabParts[2] };
             *b0 = all;
             *n0 = n[0];
             *b1 = a;

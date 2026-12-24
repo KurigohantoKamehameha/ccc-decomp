@@ -14,7 +14,7 @@ struct SkillTable {
     short special;
 };
 
-extern "C" SkillTable *D_08A2D604[26];
+extern "C" SkillTable *g_ServantSkillTables[26];
 extern "C" int SkillEntry_GetIfUnlocked(const SkillEntry *, int, unsigned char);
 
 extern "C" int ServantSkill_Get(int character, int set, int group, int index, unsigned char unlock)
@@ -26,13 +26,13 @@ extern "C" int ServantSkill_Get(int character, int set, int group, int index, un
     switch (group) {
     case 0:
         if (index < 10) {
-            SkillEntry entry = D_08A2D604[row]->primary[index];
+            SkillEntry entry = g_ServantSkillTables[row]->primary[index];
             result = SkillEntry_GetIfUnlocked(&entry, servant, unlock);
         }
         break;
     case 1:
         if (index < 6) {
-            SkillEntry entry = D_08A2D604[row]->secondary[index];
+            SkillEntry entry = g_ServantSkillTables[row]->secondary[index];
             result = SkillEntry_GetIfUnlocked(&entry, servant, unlock);
         }
         break;
@@ -43,7 +43,7 @@ extern "C" int ServantSkill_Get(int character, int set, int group, int index, un
         else if (set >= 52 && set < 58 && !Flag_Get(33)) available = 0;
         else if (set >= 58 && set < 64 && !Flag_Get(34)) available = 0;
         if (unlock) available = 1;
-        if (available) result = D_08A2D604[row]->special;
+        if (available) result = g_ServantSkillTables[row]->special;
         else result = -1;
         break;
     }

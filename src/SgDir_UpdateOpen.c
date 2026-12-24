@@ -12,7 +12,7 @@ typedef struct {
     int selection;
 } Menu;
 
-extern const char D_089B9F28[1];
+extern const char SgDir_UpdateClose_method[1];
 extern const char D_089B9FB4[1];
 extern const char D_089B9FC4[1];
 extern const char D_089B9FD4[1];
@@ -55,7 +55,7 @@ void SgDir_UpdateOpen(Menu *menu)
     }
     case 1:
         if (Layout_IsMotionStop(&menu->layout) == 1) {
-            SgDir_SetState(menu->sequence, D_089B9F28, 0);
+            SgDir_SetState(menu->sequence, SgDir_UpdateClose_method, 0);
         }
         break;
     }

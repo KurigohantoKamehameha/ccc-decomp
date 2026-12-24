@@ -31,7 +31,7 @@ void Battle_StartApproach(Battle *battle)
     BattleUnit_Show(units[0], 1, 2, 0);
     MovingUnit *first = (MovingUnit *)units[0];
     UnitPosition position(first->position);
-    D_08A2D670[0] = position;
+    g_BattleBasePositions[0] = position;
     first = (MovingUnit *)units[0];
     first->speed = 8.0f;
     first->frames = 10;

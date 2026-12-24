@@ -16,8 +16,8 @@ s32 EffectSystem_IsOpen();
 M2C_UNK EffectSystem_Close();
 M2C_UNK EffectSystem_RemovePack(s32);
 M2C_UNK StaffRoll_SetState(void *, M2C_UNK *, M2C_UNK);
-extern M2C_UNK D_089BAB28;
-extern s32 D_08B655B0;
+extern M2C_UNK StaffRoll_ReleasePack_method;
+extern s32 g_StaffRollEffectPack;
 
 void StaffRoll_Unload(void *arg0) {
     s32 temp_a0;
@@ -40,9 +40,9 @@ void StaffRoll_Unload(void *arg0) {
         var_s3 += 1;
         var_s2 = (void *)((s8 *)var_s2 + 4);
     } while (var_s3 < 7U);
-    if (D_08B655B0 != 0) {
-        EffectSystem_RemovePack(D_08B655B0);
-        File_Free(D_08B655B0);
+    if (g_StaffRollEffectPack != 0) {
+        EffectSystem_RemovePack(g_StaffRollEffectPack);
+        File_Free(g_StaffRollEffectPack);
     }
     TexBank_Free(0x198);
     TexBank_Free(0x197);
@@ -50,7 +50,7 @@ void StaffRoll_Unload(void *arg0) {
     ResTable_Remove(0x445);
     LayoutRes_Unload(0x449);
     LayoutRes_Unload(0x446);
-    StaffRoll_SetState(((void *)((s8 *)arg0 + 0x110)), &D_089BAB28, 0);
+    StaffRoll_SetState(((void *)((s8 *)arg0 + 0x110)), &StaffRoll_ReleasePack_method, 0);
 }
 
 #ifdef __cplusplus

@@ -1,5 +1,5 @@
 typedef struct { char pad[0x2FC]; char sequence[0x10]; int mode; char gap[0x14]; int id; } State;
-extern const char D_089B8AF4[1], D_089B8AB8[1];
+extern const char D_089B8AF4[1], Osioki_LoadAssets_method[1];
 extern void Pak_Request(const char *, int, int, void *, void *);
 extern int Pak_PendingCount(void);
 extern const char *Osioki_MakePakPath(State *, int, unsigned char);
@@ -15,7 +15,7 @@ void Osioki_LoadPack(State *s)
         break;
     case 1:
         if (!Pak_PendingCount())
-            Osioki_SetState(s->sequence, D_089B8AB8, 0);
+            Osioki_SetState(s->sequence, Osioki_LoadAssets_method, 0);
         break;
     }
 }

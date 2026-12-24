@@ -1,13 +1,13 @@
 #include "game/vec.h"
 #include "game/layout.h"
 
-extern "C" { extern unsigned int D_089BB8A4; void Surface_SetResource(void *, int); }
+extern "C" { extern unsigned int g_SurfaceHidden; void Surface_SetResource(void *, int); }
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 union Color { struct { unsigned char r, g, b, a; }; int v; };
 struct Surface { char p[0x20]; Color col; int f24, f28, f2C, f30, f34, f38; char q[0x14];
     void SetRes(int r) { Surface_SetResource(this, r); }
-    void Show() { f34 &= ~D_089BB8A4; }
-    void Hide() { f34 |= D_089BB8A4; } };
+    void Show() { f34 &= ~g_SurfaceHidden; }
+    void Hide() { f34 |= g_SurfaceHidden; } };
 struct Pair { Surface frame, icon; };
 struct Eq { char p[0x64]; char a[0x30], b[0x30], c[0x30]; };
 struct It { char p[0x58]; char a[0x30], b[0x30]; };
@@ -19,7 +19,7 @@ char *ItemMenu_GetEquipAt(S *, int, int *);
 char *ItemMenu_GetItemAt(S *, int, int *);
 void Equip_GetSkillIcons(char *, int, int *, int *);
 void Equip_GetEffectIcons(char *, int, int *, int *);
-extern const char *D_08A28B6C, *D_08A28B70, *D_08A28B74, *D_08A28B78;
+extern const char *g_ItemMenuFont01Part, *g_ItemMenuFont02Part, *g_ItemMenuMpNoPart, *g_ItemMenuItemHelp00Part;
 extern const Vec2 g_LayoutTextScale;
 void Layout_DrawTextNamed(void *, const char *, const Vec2 *, const char *, const P2 *, int, unsigned int, unsigned int, unsigned int);
 const char *Command_FormatBoostMp(char *);
@@ -29,12 +29,12 @@ const char *Equip_GetSkillName(char *);
 int Equip_GetSkillData08(char *);
 int ItemMenu_CountEquips(S *);
 int ItemMenu_CountItems(S *);
-extern unsigned int D_089BB8A4;
+extern unsigned int g_SurfaceHidden;
 void Layout_ShowPart(void *, int, bool);
 int Layout_FindPart(void *, const char *);
 void Layout_GetPartPos(void *, int, P2 *);
 Color Layout_GetPartColorNamed(void *, const char *);
-extern char D_08A2D9D0[0x40];
+extern char g_ItemDetailMpText[0x40];
 extern const char D_089B75F4[1];
 void *memset(void *, int, unsigned int);
 int sprintf(char *, const char *, ...);
@@ -70,13 +70,13 @@ extern "C" void ItemMenu_DrawDetail(S *s)
         char *h = ItemMenu_GetItemAt(s, idx, &e);
         if (h) {
             if (s->fAC0 == 0)
-                Layout_DrawTextNamed(s->l50, D_08A28B6C, &g_LayoutTextScale, ((Eq *)h)->a, &pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed(s->l50, g_ItemMenuFont01Part, &g_LayoutTextScale, ((Eq *)h)->a, &pos, 16, 3, -1, 0);
             else {
                 const char *t1 = h + 0x94;
                 h += 0xC4;
-                Layout_DrawTextNamed(s->l50, D_08A28B6C, &g_LayoutTextScale, t1, &pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed(s->l50, g_ItemMenuFont01Part, &g_LayoutTextScale, t1, &pos, 16, 3, -1, 0);
                 pos.y += 21.0f;
-                Layout_DrawTextNamed(s->l50, D_08A28B6C, &g_LayoutTextScale, h, &pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed(s->l50, g_ItemMenuFont01Part, &g_LayoutTextScale, h, &pos, 16, 3, -1, 0);
             }
         }
         mp = -1;
@@ -89,18 +89,18 @@ extern "C" void ItemMenu_DrawDetail(S *s)
                 const char *u = 0;
                 int v = 0, w = 0;
                 Equip_FormatEffectText(h, &u, &v, &w);
-                Layout_DrawTextNamed(s->l50, D_08A28B6C, &g_LayoutTextScale, t, &pos, 16, 3, -1, 0);
-                Layout_DrawTextNamed(s->l50, D_08A28B70, &g_LayoutTextScale, u, &pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed(s->l50, g_ItemMenuFont01Part, &g_LayoutTextScale, t, &pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed(s->l50, g_ItemMenuFont02Part, &g_LayoutTextScale, u, &pos, 16, 3, -1, 0);
                 pos.y = 21.0f;
                 t = Equip_GetSkillName(h);
                 Equip_GetSkillTexts(h, &u, &v, &w);
-                Layout_DrawTextNamed(s->l50, D_08A28B6C, &g_LayoutTextScale, t, &pos, 16, 3, -1, 0);
-                Layout_DrawTextNamed(s->l50, D_08A28B70, &g_LayoutTextScale, u, &pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed(s->l50, g_ItemMenuFont01Part, &g_LayoutTextScale, t, &pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed(s->l50, g_ItemMenuFont02Part, &g_LayoutTextScale, u, &pos, 16, 3, -1, 0);
             } else {
                 const char *t2 = h + 0x58, *t3 = h + 0x88;
-                Layout_DrawTextNamed(s->l50, D_08A28B6C, &g_LayoutTextScale, ((It *)h)->a, &pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed(s->l50, g_ItemMenuFont01Part, &g_LayoutTextScale, ((It *)h)->a, &pos, 16, 3, -1, 0);
                 pos.y += 21.0f;
-                Layout_DrawTextNamed(s->l50, D_08A28B6C, &g_LayoutTextScale, t3, &pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed(s->l50, g_ItemMenuFont01Part, &g_LayoutTextScale, t3, &pos, 16, 3, -1, 0);
             }
             if (s->fAC0 == 0)
                 mp = Equip_GetSkillData08(h);
@@ -114,7 +114,7 @@ extern "C" void ItemMenu_DrawDetail(S *s)
             s->pr[i].frame.Hide();
         if (s->fABC == 0 && ItemMenu_CountItems(s) > 0) {
             s->pr[0].frame.SetRes(Res(s->fAC0));
-            s->pr[0].frame.f34 &= ~D_089BB8A4;
+            s->pr[0].frame.f34 &= ~g_SurfaceHidden;
         }
     } else {
         for (int i = 0; i < 2; i++) {
@@ -139,18 +139,18 @@ extern "C" void ItemMenu_DrawDetail(S *s)
         if (s->fAC0 == 0 && s->pr[1].icon.f2C >= 0) {
             Layout_ShowPart(s->l50, 0x1B, true);
             P2 p(0.0f, 0.0f);
-            Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, D_08A28B74), &p);
+            Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, g_ItemMenuMpNoPart), &p);
             p.x -= g_LayoutTextScale.x * 0.5f;
             p.y += g_LayoutTextScale.y * 0.75f;
-            Color c = Layout_GetPartColorNamed(s->l50, D_08A28B74);
-            memset(D_08A2D9D0, 0, 0x40);
-            sprintf(D_08A2D9D0, D_089B75F4, mp);
-            Layout_DrawText(s->l50, &p, &g_LayoutTextScale, D_08A2D9D0, c.v, 16, 3);
+            Color c = Layout_GetPartColorNamed(s->l50, g_ItemMenuMpNoPart);
+            memset(g_ItemDetailMpText, 0, 0x40);
+            sprintf(g_ItemDetailMpText, D_089B75F4, mp);
+            Layout_DrawText(s->l50, &p, &g_LayoutTextScale, g_ItemDetailMpText, c.v, 16, 3);
         } else
             Layout_ShowPart(s->l50, 0x1B, false);
     }
     if (s->fAC0 == 0)
-        Layout_SetPartNamed(s->l50, D_08A28B78, 0x1350005);
+        Layout_SetPartNamed(s->l50, g_ItemMenuItemHelp00Part, 0x1350005);
     else if (s->fAC0 == 1)
-        Layout_SetPartNamed(s->l50, D_08A28B78, 0x1350006);
+        Layout_SetPartNamed(s->l50, g_ItemMenuItemHelp00Part, 0x1350006);
 }

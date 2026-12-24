@@ -5,7 +5,7 @@ int rand(void);
 struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 
 extern void *g_Sound;
-extern int D_089B13CC[1][2];
+extern int g_BattleStartVoices[1][2];
 int Flag_Get(int);
 int Battle_GetPairVoice(Battle *, int);
 void Sound_PlayVoice(void *, int, bool, bool, void *, int);
@@ -28,7 +28,7 @@ void Battle_PlayStartVoice(Battle *b, int who)
     if (k != -1) {
         b->f404 = k;
         int z = 0;
-        int id = D_089B13CC[k][who];
+        int id = g_BattleStartVoices[k][who];
         Sound_PlayVoice(g_Sound, id, 1, z, 0, 0x7F);
     } else {
         T t;

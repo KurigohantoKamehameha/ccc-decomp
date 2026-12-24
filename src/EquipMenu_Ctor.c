@@ -5,9 +5,9 @@ typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsign
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
-extern int D_089B4F38;
+extern int EquipMenu_LoadPack_method;
 extern int g_TaskList;
-extern int D_08A2C618;
+extern int EquipMenu_vtable;
 int FileBuf_Ctor();
 int PopupDialog_Ctor();
 int PopupDialog_SetNoPause();
@@ -28,7 +28,7 @@ int EquipMenu_Ctor(int param_1,undefined4 param_2,undefined4 param_3)
   int iVar1;
 
   List_Init(param_1,0);
-  *(undefined **)(param_1 + 0x44) = &D_08A2C618;
+  *(undefined **)(param_1 + 0x44) = &EquipMenu_vtable;
   Layout_Init((Layout *)(param_1 + 0x50));
   __vec_new(param_1 + 0xb0,5,0x50,Surface_Ctor);
   __vec_new(param_1 + 0x240,2,0x50,Surface_Ctor);
@@ -55,6 +55,6 @@ int EquipMenu_Ctor(int param_1,undefined4 param_2,undefined4 param_3)
   PopupDialog_SetNoPause(iVar1,1);
   PopupDialog_SetMode(iVar1,1);
   PopupDialog_SetSelection(iVar1,1);
-  Task_SetState(param_1 + 0x8ec,&D_089B4F38,0);
+  Task_SetState(param_1 + 0x8ec,&EquipMenu_LoadPack_method,0);
   return param_1;
 }

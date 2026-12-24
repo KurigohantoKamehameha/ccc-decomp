@@ -13,14 +13,14 @@ extern int g_EnemyAtkTbl;
 extern int g_MySvtSkillTbl;
 extern int g_SkillDataTbl;
 extern int g_ChaDataText;
-extern int D_08A28384;
-extern int D_08A28388;
+extern int g_CharaFlagTbl;
+extern int g_CharaFlagCount;
 
 void ParamTables_Free(void)
 
 {
-  D_08A28388 = 0;
-  File_Free(D_08A28384);
+  g_CharaFlagCount = 0;
+  File_Free(g_CharaFlagTbl);
   File_Free(g_ServantParamTbl);
   File_Free(g_MasterParamTbl);
   File_Free(g_EnemyParamTbl);

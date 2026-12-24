@@ -7,7 +7,7 @@ void Mob_MoveRootParts(Layout *, Vec3A *); void Mob_SetPartPriority(Layout *, in
 int LayoutScript_GetPartPriorityNamed(Layout *, const char *); void LayoutScript_SetPartPriorityNamed(Layout *, const char *, int); void LayoutScript_ShowPartNamed(Layout *, const char *, int); void Mob_SetPartFlags(Layout *, int);
 void ResTable_Add(const char *, int); void ItemParam_Load(void); void MoveSelect_LoadAssets(void); void Select_LoadAssets(void);
 void FieldObj_LoadScript(const char *, int); void *MotionPak_Load(const char *, int); void *File_Load(const char *, int, int, int, int, int); void Sound_LoadBank(void *, int);
-extern void *D_08AF5E00[2]; extern int D_08AF5E08[1]; extern void *g_Sound;
+extern void *g_CommonMotionPaks[2]; extern int g_CommonUiSounds[1]; extern void *g_Sound;
 extern const char D_089A76A0[1];
 extern const char D_089A76A8[1];
 extern const char D_089A76C0[1];
@@ -87,9 +87,9 @@ extern "C" void CommonUi_Load(void)
     Select_LoadAssets();
     FieldObj_LoadScript(D_089A7814, 0);
     for (int i = 0; i < 1; i++)
-        D_08AF5E08[i] = 0;
-    D_08AF5E00[0] = MotionPak_Load(D_089A7828, 0);
-    D_08AF5E00[1] = MotionPak_Load(D_089A783C, 0);
+        g_CommonUiSounds[i] = 0;
+    g_CommonMotionPaks[0] = MotionPak_Load(D_089A7828, 0);
+    g_CommonMotionPaks[1] = MotionPak_Load(D_089A783C, 0);
     File_Load(D_089A7850, 0, 0, -1, 0, 0);
     Sound_LoadBank(g_Sound, 0);
     Sound_LoadBank(g_Sound, 1);

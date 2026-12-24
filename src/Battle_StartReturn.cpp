@@ -1,14 +1,14 @@
 #include "game/battle.h"
 
 extern "C" void *g_Camera;
-extern "C" int D_08A285DC;
+extern "C" int g_BattleReturnFrames;
 extern "C" void GameCamera_SetMode(void *, int, void *);
 extern "C" void BattleUnit_StartAction(BattleUnit *unit, int mode);
 
 extern "C" void Battle_StartReturn(Battle *battle)
 {
     GameCamera_SetMode(g_Camera, 5, 0);
-    D_08A285DC = 0;
+    g_BattleReturnFrames = 0;
     int index = 0;
     float speed = 4.0f;
     BattleUnit **units = battle->units;

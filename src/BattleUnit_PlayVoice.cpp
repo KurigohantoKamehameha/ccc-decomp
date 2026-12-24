@@ -3,7 +3,7 @@ struct Act { char pad0[0x1B90]; int f1B90; char pad1B94[0x6C]; };
 struct BattleUnitView : BattleUnit {
     BattleUnitView *Sub() const { return (BattleUnitView *)f8; }
 };
-extern "C" { int Story_IsEarly(void); int Flag_Get(int); int rand(void); int CharaSound_PlayVoice(int, int, int, int); extern int D_08A28490; }
+extern "C" { int Story_IsEarly(void); int Flag_Get(int); int rand(void); int CharaSound_PlayVoice(int, int, int, int); extern int g_UnitVoicesPlayed; }
 struct Rn { unsigned int s; Rn() : s(rand()) {} unsigned short Next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 
 inline int Cn(Rn &g, int a, int b) { int i = g.Next() % 2; int r; if (i == 0) r = a; else r = b; return r; }
@@ -52,9 +52,9 @@ extern "C" int BattleUnit_PlayVoice(BattleUnitView *u, int kind, int x)
     case 0xF:
         if (p) { if (bd) { if (u->kind == 0x12 && u->f8 && u->f8->kind == 1) { int a[3]; a[0] = 0x4E; a[1] = 0x4F; a[2] = 0xBF; n = 3; v = a[g.Next() % n]; } else { int a[3]; a[0] = 0x4E; a[1] = 0x4F; a[2] = 0x50; n = 3; v = a[g.Next() % n]; } } else { int a[3]; a[0] = 0x51; a[1] = 0x52; a[2] = 0x53; n = 3; v = a[g.Next() % n]; } }
         else if (((Act *)u->actor)->f1B90 == 0x67) {
-            if (!D_08A28490) { int a[2]; a[0] = 0x57; a[1] = 0x58; n = 2; int i = g.Next() % n; v = a[i]; if (i == 0) D_08A28490 |= 1; else D_08A28490 |= 2; }
-            else if (!(D_08A28490 & 1)) { v = 0x57; D_08A28490 |= 1; }
-            else if (!(D_08A28490 & 2)) { v = 0x58; D_08A28490 |= 2; }
+            if (!g_UnitVoicesPlayed) { int a[2]; a[0] = 0x57; a[1] = 0x58; n = 2; int i = g.Next() % n; v = a[i]; if (i == 0) g_UnitVoicesPlayed |= 1; else g_UnitVoicesPlayed |= 2; }
+            else if (!(g_UnitVoicesPlayed & 1)) { v = 0x57; g_UnitVoicesPlayed |= 1; }
+            else if (!(g_UnitVoicesPlayed & 2)) { v = 0x58; g_UnitVoicesPlayed |= 2; }
         } else v = 0x4E;
         break;
     case 0x1D: v = ((Act *)u->actor)->f1B90 == 0x44 ? 0x9A : 0x60; break;

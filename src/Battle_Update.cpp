@@ -8,7 +8,7 @@ extern "C" { void List_ClearNoFail_0899F058(int *); void List_ClearNoFail_0899F0
 inline void Kill(BattleUnit *u) { List_ClearNoFail_0899F058(&u->cameraEvents); List_ClearNoFail_0899F0B8(&u->events11DC); List_ClearNoFail_0899F178(&u->events11E8); List_ClearNoFail_0899F298(&u->events11F4); List_ClearNoFail_0899F2F8(&u->events11F8); List_ClearNoFail_0899F358(&u->events11FC); List_ClearNoFail_0899F3B8(&u->events1200); List_ClearNoFail_0899F5F8(&u->events1218); List_ClearNoFail_0899F658(&u->events121C); List_ClearNoFail_0899F6B8(&u->events1220); List_ClearNoFail_0899F7D8(&u->events122C); List_ClearNoFail_0899F598(&u->events1214); List_ClearNoFail_0899F238(&u->effectEvents); List_ClearNoFail_0899F898(&u->events1234); List_ClearNoFail_0899F8F8(&u->events1238); List_ClearNoFail_0899F958(&u->events123C); List_ClearNoFail_0899F9B8(&u->textEvents); List_ClearNoFail_0899FA18(&u->events1244); }
 struct Snd; struct Mg; struct Eff;
 
-extern "C" { extern Snd *g_Sound; extern Mg *g_Camera; extern Eff *D_08A286B8;
+extern "C" { extern Snd *g_Sound; extern Mg *g_Camera; extern Eff *g_BattleFadeEffect;
 void Battle_LockMemory(void); void BattleEffect_Open(int *); void BattleEffect_StartLoad(void); void BattleEffect_UpdateUnitPacks(void); int BattleEffect_IsUnitPacksLoaded(void); void BattleEffect_RequestCommon(void); void Battle_Enter(Battle *); int BattleEffect_IsCommonLoaded(void); void BattleEffect_UpdateCurrentLoad(void);
 int Sound_IsStreamPlaying(Snd *, int); void Sound_PlayVoice(Snd *, int, int, int, int, int); void BattleHud_Update(BattleHud *); void GameCamera_SetMode(Mg *, int, int); void GameCamera_StartShot(Mg *, int); void Battle_EndHouguField(Battle *); void BattleFade_Update(Eff *); int BattleEffect_GetFieldSlot(void);
 int Game_IsCatchUpStep(void); int BattleEffect_GetField(int); void FieldMap_Draw(int); void FieldMap_Update(int); void BattleUnit_UpdateScript(BattleUnit *); void Battle_UpdateHits(Battle *); void Battle_RunSkillHits(Battle *); void Battle_JudgeNextCmds(Battle *); void Battle_RunUnitEvents(Battle *); void BattleHud_ShowEven(BattleHud *);
@@ -61,7 +61,7 @@ extern "C" void Battle_Update(Battle *s)
         if (s->f348 & 1) { if (--s->f34C < 0) { s->f348 &= ~1; s->f358 = 0; } stop = 1; }
         else if (s->f348 & 2) { int n = --s->f350; if (n < 0) s->f348 &= ~2; else if (n % s->f354) stop = 1; }
         if (s->f32C & 0x10) Battle_EndHouguField(s);
-        BattleFade_Update(D_08A286B8);
+        BattleFade_Update(g_BattleFadeEffect);
         int v = BattleEffect_GetFieldSlot();
         if (stop) {
             if (!((unsigned char *)s)[0x34] && v != 3 && !Game_IsCatchUpStep()) { v = BattleEffect_GetField(v); if (v) FieldMap_Draw(v); }

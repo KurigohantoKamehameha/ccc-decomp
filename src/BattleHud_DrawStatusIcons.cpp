@@ -27,7 +27,7 @@ int Layout_FindPart(void *, const char *);
 void Layout_ReadPartPos3(void *, int, LocalVec3 *);
 LocalColor Layout_GetPartColorNamed(void *, const char *);
 int BattleHud_DrawSprite(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
-extern const int D_089B1670[20];
+extern const int g_StatusIconEffects[20];
 }
 extern "C" void BattleHud_DrawStatusIcons(BattleHud *s, int who)
 {
@@ -86,8 +86,8 @@ extern "C" void BattleHud_DrawStatusIcons(BattleHud *s, int who)
         for (int i = 0; i < 7; i++) {
             for (unsigned int j = 0; j < 20; j++) {
                 int tex = -1;
-                if (K1(u, i, D_089B1670[j])) {
-                    int id = D_089B1670[j];
+                if (K1(u, i, g_StatusIconEffects[j])) {
+                    int id = g_StatusIconEffects[j];
                     int need = 1;
                     if (id == 0 || id == 1 || id == 4 || id == 12 || id == 13 || id == 14 || id == 15 || id == 16 || id == 17 || id == 34) {
                         if (i == 1) {

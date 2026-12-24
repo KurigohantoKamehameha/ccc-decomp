@@ -23,14 +23,14 @@ void Battle_PlaceForTurn(Battle *battle)
         BattleUnit_Show(first, 0, 4, 0);
         first->speed = 2.0f;
         first->frames = 10;
-        UnitPosition *positions = D_08A2D670;
+        UnitPosition *positions = g_BattleBasePositions;
         Battle_GetBasePositions(battle, 0, positions, positions + 1);
         Unit_Position(first) = positions[0];
         BattleUnit_Update(first);
     }
     BattleUnit *second = units[1];
     if (second) {
-        UnitPosition *positions = D_08A2D670;
+        UnitPosition *positions = g_BattleBasePositions;
         Unit_Position(second) = positions[1];
         BattleUnit_Update(second);
     }

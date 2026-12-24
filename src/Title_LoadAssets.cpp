@@ -2,7 +2,7 @@
 struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(float a, float b, float c) : x(a), y(b), z(c) {} };
 struct Cam { char p[0x330]; V f330, f340; char q[0x30]; V f380; };
 extern "C" {
-extern void *D_08A291F8; extern int D_08A29200, D_08A29204; extern void *D_08A29208; extern Cam *g_Camera; extern void *g_Sound;
+extern void *g_Title; extern int g_TitleText, g_TitleTextSize; extern void *g_TitleEffectPack; extern Cam *g_Camera; extern void *g_Sound;
 extern char D_089BB41C[1], D_089BB43C[1], D_089BB45C[1], D_089BB478[1], D_089BB494[1], D_089BB4AC[1];
 int LayoutRes_Load(void *, int, int); int TexBank_Load(void *, int, int); int ResTable_Add(void *, int); void *LayoutRes_Get(int, int);
 void Mob_MoveRootParts(void *, V *); void Mob_SetFrame(void *, int); void Mob_SetPriority(void *, int); void FileRef_Load(void *, void *, void *);
@@ -19,7 +19,7 @@ void Title_LoadAssets(void)
     pos.x = 240.0f;
     pos.y = 136.0f;
     pos.z = 0.0f;
-    if (!D_08A291F8) {
+    if (!g_Title) {
         LayoutRes_Load(D_089BB41C, 0x43, 1);
         LayoutRes_Load(D_089BB43C, 0x42, 1);
         TexBank_Load(D_089BB45C, 0x10E, 0);
@@ -30,9 +30,9 @@ void Title_LoadAssets(void)
         Mob_MoveRootParts(LayoutRes_Get(0x42, 1), &pos);
         Mob_SetFrame(LayoutRes_Get(0x42, 1), 0x10E);
         Mob_SetPriority(LayoutRes_Get(0x42, 1), 0);
-        FileRef_Load(D_089BB494, &D_08A29200, &D_08A29204);
-        D_08A29208 = File_Load(D_089BB4AC, 0, 0, -1, 0, 0);
-        EffectSystem_AddPack(D_08A29208, 1, 0);
+        FileRef_Load(D_089BB494, &g_TitleText, &g_TitleTextSize);
+        g_TitleEffectPack = File_Load(D_089BB4AC, 0, 0, -1, 0, 0);
+        EffectSystem_AddPack(g_TitleEffectPack, 1, 0);
         if (g_Camera) {
             GameCamera_SetMode(g_Camera, 5, 0);
             V a;
@@ -55,7 +55,7 @@ void Title_LoadAssets(void)
             Title_Ctor(p);
             r = p;
         }
-        D_08A291F8 = r;
+        g_Title = r;
         Title_CreateMobs(r);
         Save_Reset();
         g_Snd()->Se(g_Save.config.f48);

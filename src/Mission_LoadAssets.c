@@ -2,8 +2,8 @@
 #include "game/protos.h"
 typedef struct { void *a, *b; } Assets;
 typedef struct { char pad[0xB0]; char request[0x10]; int pending; } State;
-extern Assets D_08B654E0;
-extern const char D_089B7D40[1], D_089B7D60[1], D_089B7D84[1], D_089B7D30[1], D_089B7D20[1];
+extern Assets g_MissionText;
+extern const char D_089B7D40[1], D_089B7D60[1], D_089B7D84[1], Mission_Unload_method[1], Mission_UpdateMotion_method[1];
 extern void Mission_SetState(void *, const char *, void *);
 void Mission_LoadAssets(State *s)
 {
@@ -11,8 +11,8 @@ void Mission_LoadAssets(State *s)
     char *request;
     if (s->pending)
         return;
-    assets = &D_08B654E0;
-    D_08B654E0.a = 0;
+    assets = &g_MissionText;
+    g_MissionText.a = 0;
     assets->b = 0;
 
     int loaded = LayoutRes_Load(D_089B7D40, 0x43E, 1);
@@ -25,10 +25,10 @@ void Mission_LoadAssets(State *s)
         goto success;
     }
 fail:
-    Mission_SetState(request, D_089B7D30, 0);
+    Mission_SetState(request, Mission_Unload_method, 0);
     goto done;
 success:
-    Mission_SetState(request, D_089B7D20, 0);
+    Mission_SetState(request, Mission_UpdateMotion_method, 0);
 done:
     return;
 }

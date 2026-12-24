@@ -27,7 +27,7 @@ struct Panel {
     }
 };
 extern "C" char D_089B8F94[1];
-extern "C" const char *D_08A28D9C;
+extern "C" const char *g_MenuCursorPart;
 extern "C" void SaveMenu_CallState(void *, Panel *);
 extern "C" void FadeRect_Update(void *);
 extern "C" void Layout_Update(Layout *);
@@ -46,7 +46,7 @@ extern "C" void Menu_UpdateRowIcons(Panel *panel)
     int *row = &panel->row;
     Color color = Layout_GetPartColorNamed(&panel->layout, D_089B8F94);
     Point pos(0.0f, 0.0f);
-    Layout_GetPartPos(&panel->layout, Layout_FindPart(&panel->layout, (int)(D_08A28D9C)), &pos);
+    Layout_GetPartPos(&panel->layout, Layout_FindPart(&panel->layout, (int)(g_MenuCursorPart)), &pos);
     float y = pos.y + *row * 21.0f;
     panel->positionAndTint(color, pos, y);
     *(Point *)&panel->icons.pos = pos;

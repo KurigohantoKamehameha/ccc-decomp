@@ -1,2 +1,2 @@
-extern "C" int D_08A28760;
-extern "C" int TitleAdvice_IsOpen(void){ return D_08A28760 != 0; }
+extern "C" int g_TitleAdvice;
+extern "C" int TitleAdvice_IsOpen(void){ return g_TitleAdvice != 0; }

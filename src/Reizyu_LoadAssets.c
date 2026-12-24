@@ -9,7 +9,7 @@ extern char D_089B8DE8[1];
 extern char D_089B8E04[1];
 extern char D_089B8E20[1];
 extern int g_TaskList;
-extern int D_08A2C988;
+extern int Reizyu_vtable;
 int Layout_Init();
 int Layout_Setup();
 int Layout_PlayMotion();
@@ -29,7 +29,7 @@ undefined4 * Reizyu_LoadAssets(undefined4 *param_1,int param_2)
 
   List_Init(param_1,0);
   p0 = param_1 + 0x14;
-  param_1[0x11] = &D_08A2C988;
+  param_1[0x11] = &Reizyu_vtable;
   Layout_Init(p0);
   pvVar1 = LayoutRes_Load(D_089B8DE8,0x417,(void *)0x1);
   if (((pvVar1 == (void *)0x0) ||

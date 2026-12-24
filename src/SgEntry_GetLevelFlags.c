@@ -1,25 +1,25 @@
 #include "game/save.h"
-extern const int D_089BA000[3], D_089BA00C[3], D_089BA018[3], D_089BA024[3], D_089BA030[3], D_089BA03C[3], D_089BA048[3], D_089BA054[3], D_089BA060[3], D_089BA06C[3], D_089BA078[3], D_089BA084[3];
+extern const int g_SgLevelFlags0[3], g_SgLevelFlags1[3], g_SgLevelFlags2[3], g_SgLevelFlags3[3], g_SgLevelFlags4[3], g_SgLevelFlags5[3], g_SgLevelFlags6[3], g_SgLevelFlags7[3], g_SgLevelFlags8[3], g_SgLevelFlags9[3], g_SgLevelFlags10[3], g_SgLevelFlags11[3];
 const int * SgEntry_GetLevelFlags(int id)
 {
     const int *none = 0;
     switch (id) {
-    case 0: return D_089BA000;
-    case 1: return D_089BA00C;
-    case 2: return D_089BA018;
-    case 3: return D_089BA024;
-    case 4: return D_089BA030;
-    case 5: return D_089BA03C;
+    case 0: return g_SgLevelFlags0;
+    case 1: return g_SgLevelFlags1;
+    case 2: return g_SgLevelFlags2;
+    case 3: return g_SgLevelFlags3;
+    case 4: return g_SgLevelFlags4;
+    case 5: return g_SgLevelFlags5;
     case 6:
         switch (g_Save.f38) {
-        case 17: return D_089BA060;
-        case 18: return D_089BA06C;
-        case 19: return D_089BA078;
-        case 20: return D_089BA084;
+        case 17: return g_SgLevelFlags8;
+        case 18: return g_SgLevelFlags9;
+        case 19: return g_SgLevelFlags10;
+        case 20: return g_SgLevelFlags11;
         }
         break;
-    case 7: return D_089BA048;
-    case 8: none = D_089BA054; break;
+    case 7: return g_SgLevelFlags6;
+    case 8: none = g_SgLevelFlags7; break;
     }
     return none;
 }

@@ -12,14 +12,14 @@ extern "C" {
 #endif
 M2C_UNK NameEntry_Init(s32);
 s32 Mem_New(M2C_UNK, s32, M2C_UNK);
-extern s32 D_08A28C40;
+extern s32 g_NameEntry;
 
 s32 NameEntry_Open(void) {
     s32 temp_a1;
     s32 temp_v0;
     s32 var_s1;
 
-    if (D_08A28C40 == 0) {
+    if (g_NameEntry == 0) {
         temp_a1 = g_GameState.flags | 0x100000;
         g_GameState.flags = temp_a1;
         var_s1 = 0;
@@ -28,9 +28,9 @@ s32 NameEntry_Open(void) {
             NameEntry_Init(temp_v0);
             var_s1 = temp_v0;
         }
-        D_08A28C40 = var_s1;
+        g_NameEntry = var_s1;
     }
-    return D_08A28C40 != 0;
+    return g_NameEntry != 0;
 }
 
 #ifdef __cplusplus

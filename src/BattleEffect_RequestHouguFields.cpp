@@ -1,3 +1,3 @@
-extern "C" void* D_08A28468;
+extern "C" void* g_BattleEffectLoader;
 extern "C" void BattleEffectLoader_RequestHouguFields(void*);
-extern "C" void BattleEffect_RequestHouguFields(void){ if (D_08A28468) BattleEffectLoader_RequestHouguFields(D_08A28468); }
+extern "C" void BattleEffect_RequestHouguFields(void){ if (g_BattleEffectLoader) BattleEffectLoader_RequestHouguFields(g_BattleEffectLoader); }

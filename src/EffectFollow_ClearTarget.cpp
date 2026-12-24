@@ -1,2 +1,2 @@
-extern "C" int D_08A293D0;
-extern "C" void EffectFollow_ClearTarget(void){ D_08A293D0 = 0; }
+extern "C" int g_EffectFollowTarget;
+extern "C" void EffectFollow_ClearTarget(void){ g_EffectFollowTarget = 0; }

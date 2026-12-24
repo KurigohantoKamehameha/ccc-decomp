@@ -2,7 +2,7 @@
 
 struct S { char p[0x50]; Layout lay; char padB0[0xEDC]; char seq[0x10]; int f9C, fA0, fA4, fA8, fAC, fB0; int fB4[4]; };
 extern "C" {
-extern const char D_089BACD8[1];
+extern const char StatusMenu_UpdateClose_method[1];
 int MenuInput_IsCrossPressed(int);
 int MenuInput_IsLPressed(int);
 int MenuInput_IsRPressed(int);
@@ -33,7 +33,7 @@ void StatusMenu_UpdateMain(S *s)
             }
             if (ok == 1) {
                 Se_Play(5);
-                StatusMenu_SetState(s->seq, D_089BACD8, 0);
+                StatusMenu_SetState(s->seq, StatusMenu_UpdateClose_method, 0);
             } else
                 Se_Play(5);
         } else if (MenuInput_IsLPressed(0) || MenuInput_IsRPressed(0)) {

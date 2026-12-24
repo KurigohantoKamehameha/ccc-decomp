@@ -19,7 +19,7 @@ typedef struct {
 
 typedef struct CameraSystem CameraSystem;
 
-extern const CameraParameters *D_08B64370;
+extern const CameraParameters *g_CameraParams;
 extern CameraSystem *g_Camera;
 extern float Actor_GetYaw(Actor *);
 extern void GameCamera_SetFov(CameraSystem *, float);
@@ -32,9 +32,9 @@ void GameCamera_FaceTarget(CameraController *controller)
         controller->facingAngle = Actor_GetYaw(target) + 3.14159265f;
     }
     if (g_GameState.flags & 0x40) {
-        GameCamera_SetFov(g_Camera, D_08B64370->specialFov * degreesToRadians);
+        GameCamera_SetFov(g_Camera, g_CameraParams->specialFov * degreesToRadians);
     } else {
-        GameCamera_SetFov(g_Camera, D_08B64370->normalFov * degreesToRadians);
+        GameCamera_SetFov(g_Camera, g_CameraParams->normalFov * degreesToRadians);
     }
     controller->flags |= 0x22;
 }

@@ -1,3 +1,3 @@
-extern "C" void* D_08A28780;
+extern "C" void* g_CharaAssets;
 extern "C" int CharaAssets_GetPlayerId(void*);
-extern "C" int CharaAssets_GetPlayerImage(void){ if (D_08A28780) return CharaAssets_GetPlayerId(D_08A28780); return -1; }
+extern "C" int CharaAssets_GetPlayerImage(void){ if (g_CharaAssets) return CharaAssets_GetPlayerId(g_CharaAssets); return -1; }

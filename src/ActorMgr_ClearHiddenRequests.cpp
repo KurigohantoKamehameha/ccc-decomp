@@ -11,22 +11,22 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern M2C_UNK D_08B64968;
+extern M2C_UNK g_HiddenRequests;
 
 void ActorMgr_ClearHiddenRequests(void) {
     void **temp_s2;
     void **var_a0;
     void *temp_s1;
 
-    var_a0 = M2C_FIELD(&D_08B64968, void ***, 4);
-    if (var_a0 != &D_08B64968) {
+    var_a0 = M2C_FIELD(&g_HiddenRequests, void ***, 4);
+    if (var_a0 != &g_HiddenRequests) {
         do {
             temp_s1 = *var_a0;
             temp_s2 = M2C_FIELD(temp_s1, void ***, 0x10);
             DList_Remove(((void *)((s8 *)temp_s1 + 0xC)));
             Mem_Free(temp_s1);
             var_a0 = temp_s2;
-        } while (var_a0 != &D_08B64968);
+        } while (var_a0 != &g_HiddenRequests);
     }
 }
 

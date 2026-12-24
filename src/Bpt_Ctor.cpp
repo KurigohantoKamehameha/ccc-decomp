@@ -10,11 +10,11 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern M2C_UNK D_08A2C5B8;
+extern M2C_UNK Bpt_vtable;
 
 void *Bpt_Ctor(void *arg0) {
     List_Init(arg0, 0);
-    M2C_FIELD(arg0, M2C_UNK **, 0x44) = &D_08A2C5B8;
+    M2C_FIELD(arg0, M2C_UNK **, 0x44) = &Bpt_vtable;
     return arg0;
 }
 

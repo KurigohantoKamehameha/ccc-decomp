@@ -9,10 +9,10 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern M2C_UNK D_08A2C4D0;
+extern M2C_UNK CharaRotationList_vtable;
 
 void *CharaRotationList_Ctor(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_08A2C4D0;
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &CharaRotationList_vtable;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s8 *, 0xC) = 1;

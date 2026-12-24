@@ -1,2 +1,2 @@
-extern "C" unsigned int D_08A28B28;
-extern "C" int ItemMenu_IsDone(void){ return D_08A28B28 < 1; }
+extern "C" unsigned int g_ItemMenu;
+extern "C" int ItemMenu_IsDone(void){ return g_ItemMenu < 1; }

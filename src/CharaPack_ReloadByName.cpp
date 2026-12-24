@@ -8,7 +8,7 @@ void CharaPack_ReloadByName(const char *name)
 {
     CharaPackEntry *entry = 0;
     for (int i = 0; i < 50; ++i) {
-        entry = &D_08B64450[i];
+        entry = &g_CharaPackEntries[i];
         if (entry->fields.data) {
             if (!strcmp(entry->fields.name, name)) {
                 CharaPackEntry_Reload(entry);

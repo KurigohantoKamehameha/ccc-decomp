@@ -8,11 +8,11 @@ struct Info { int a, b, c, d, e, f, g; bool h, i; Info(const Info &o) : a(o.a), 
 struct Mgr { char p[0x114]; Info info; };
 struct S { char p[0x50]; Layout layout; char fB0[0x50]; char state[0xC4]; char chunk[4]; };
 extern "C" {
-extern Mgr *D_08B64F94;
-extern const PMF D_089B5350, D_089B5358, D_089B5360, D_089B5368, D_089B5370, D_089B5378, D_089B5380;
-extern const char *const D_08A28980[6];
-extern const char *D_08A2899C, *D_08A289A0;
-extern float D_08B64FA0;
+extern Mgr *g_Gallery;
+extern const PMF Gallery_UpdateOpen_method, Gallery_UpdateSelect_method, Gallery_UpdatePrevPage_method, Gallery_UpdateNextPage_method, Gallery_UpdateView_method, Gallery_UpdateMovie_method, Gallery_UpdateClose_method;
+extern const char *const g_GallerySampleParts[6];
+extern const char *g_GalleryHelp00Part, *g_GalleryHelp01Part;
+extern float g_LayoutTextOffsetY;
 extern P2 g_LayoutTextScale;
 bool Gallery_IsState(void *, const PMF &);
 void Layout_SetPartAlphaNamed(Layout *, const char *, unsigned int);
@@ -26,13 +26,13 @@ void Surface_Draw(void *);
 }
 extern "C" void Gallery_Draw(S *s)
 {
-    Info info(D_08B64F94->info);
-    if (Gallery_IsState(s->state, D_089B5350) || Gallery_IsState(s->state, D_089B5358) || Gallery_IsState(s->state, D_089B5360) || Gallery_IsState(s->state, D_089B5368) || Gallery_IsState(s->state, D_089B5370) || Gallery_IsState(s->state, D_089B5378) || Gallery_IsState(s->state, D_089B5380)) {
+    Info info(g_Gallery->info);
+    if (Gallery_IsState(s->state, Gallery_UpdateOpen_method) || Gallery_IsState(s->state, Gallery_UpdateSelect_method) || Gallery_IsState(s->state, Gallery_UpdatePrevPage_method) || Gallery_IsState(s->state, Gallery_UpdateNextPage_method) || Gallery_IsState(s->state, Gallery_UpdateView_method) || Gallery_IsState(s->state, Gallery_UpdateMovie_method) || Gallery_IsState(s->state, Gallery_UpdateClose_method)) {
         int id;
         if (info.h) {
             id = info.Index();
             for (unsigned int i = 0; i < 6; i++) {
-                const char *n = D_08A28980[i];
+                const char *n = g_GallerySampleParts[i];
                 Un c;
                 c.a = 0x80;
                 if (i == id)
@@ -43,7 +43,7 @@ extern "C" void Gallery_Draw(S *s)
             for (unsigned int j = 0; j < 6; j++) {
                 Un c;
                 c.a = 0x80;
-                Layout_SetPartAlphaNamed(&s->layout, D_08A28980[j], c.v);
+                Layout_SetPartAlphaNamed(&s->layout, g_GallerySampleParts[j], c.v);
             }
         }
         Layout_Draw(&s->layout);
@@ -54,9 +54,9 @@ extern "C" void Gallery_Draw(S *s)
         else if (func_0887A35C(s, e, idx)) id = 0x65;
         const char *text = Chunk_Find(s->chunk, id);
         if (text) {
-            Layout_ShowPartNamed(&s->layout, D_08A2899C, true);
-            Layout_DrawTextNamed(&s->layout, D_08A289A0, &g_LayoutTextScale, text, &P2(0.0f, D_08B64FA0 + 1.0f), 0, 3, 0xFFFFFFFF, 0);
-        } else Layout_ShowPartNamed(&s->layout, D_08A2899C, false);
-        if (Gallery_IsState(s->state, D_089B5370)) Surface_Draw(s->fB0);
+            Layout_ShowPartNamed(&s->layout, g_GalleryHelp00Part, true);
+            Layout_DrawTextNamed(&s->layout, g_GalleryHelp01Part, &g_LayoutTextScale, text, &P2(0.0f, g_LayoutTextOffsetY + 1.0f), 0, 3, 0xFFFFFFFF, 0);
+        } else Layout_ShowPartNamed(&s->layout, g_GalleryHelp00Part, false);
+        if (Gallery_IsState(s->state, Gallery_UpdateView_method)) Surface_Draw(s->fB0);
     }
 }

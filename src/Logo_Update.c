@@ -21,14 +21,14 @@ typedef struct {
 } Logo;
 
 extern void *g_TaskList;
-extern char D_08A2C798[1];
-extern int D_089B7628[1];
+extern char Logo_vtable[1];
+extern int g_LogoImages[1];
 void Task_SetPriority(void *, int);
 
 Logo *Logo_Update(Logo *logo)
 {
     List_Init(logo, 0);
-    logo->table = D_08A2C798;
+    logo->table = Logo_vtable;
     Surface *surface = &logo->surface;
     Surface_Ctor(surface);
     logo->fA0 = 0;
@@ -42,7 +42,7 @@ Logo *Logo_Update(Logo *logo)
     Vec2A origin;
     origin.x = origin.y = 0.0f;
     surface->position = origin;
-    Surface_SetResource(surface, D_089B7628[logo->index]);
+    Surface_SetResource(surface, g_LogoImages[logo->index]);
     logo->surface.color = 0xFFFFFFFFu;
     logo->surface.color &= 0xFFFFFF;
     logo->surface.mode = 1;

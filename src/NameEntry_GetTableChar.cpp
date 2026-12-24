@@ -1,6 +1,6 @@
 extern "C" {
 struct S { char p[0x2A4]; int id; char q[0x68]; int cursor, page; };
-extern char *D_08A28C44; extern char D_08A2DA10[3];
+extern char *g_NameEntryBlankChar; extern char g_NameEntryTableChar[3];
 char *StringList_Find(int, int); void *memset(void *, int, unsigned int); unsigned int strlen(const char *); int memcmp(const void *, const void *, unsigned int);
 }
 inline bool Lt(int r) { return r < 19; }
@@ -40,16 +40,16 @@ extern "C" char *NameEntry_GetTableChar(S *s, int mode)
     char *t = StringList_Find(id, base + row);
     if (!t)
         return 0;
-    memset(D_08A2DA10, 0, 3);
+    memset(g_NameEntryTableChar, 0, 3);
     int k = n % W * 2;
     if (!(k < (int)strlen(t)))
         return 0;
     char *c = t;
     c += k;
-    D_08A2DA10[0] = c[0];
-    D_08A2DA10[1] = c[1];
-    if (!memcmp(D_08A2DA10, D_08A28C44, 2))
+    g_NameEntryTableChar[0] = c[0];
+    g_NameEntryTableChar[1] = c[1];
+    if (!memcmp(g_NameEntryTableChar, g_NameEntryBlankChar, 2))
         return 0;
-    return D_08A2DA10;
+    return g_NameEntryTableChar;
     return 0;
 }

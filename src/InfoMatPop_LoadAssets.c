@@ -1,13 +1,13 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 typedef struct { void *left, *right; } Assets;
-extern Assets D_08B64FF0;
+extern Assets g_InfoMatPopText;
 extern const char D_089B7148[1], D_089B7168[1], D_089B7188[1], D_089B71A8[1];
 extern void LayoutRes_CenterScripts(int);
 unsigned char InfoMatPop_LoadAssets(void)
 {
-    Assets *assets = &D_08B64FF0;
-    D_08B64FF0.left = 0;
+    Assets *assets = &g_InfoMatPopText;
+    g_InfoMatPopText.left = 0;
     assets->right = 0;
     if (!LayoutRes_Load(D_089B7148, 0x412, 1))
         return 0;

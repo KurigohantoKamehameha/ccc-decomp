@@ -5,15 +5,15 @@ extern "C" {
 struct Req { Actor *actor; int value; int mode; char node[0xC]; };
 struct N { void *data; N *next; };
 struct Mgr { char p[0x910]; struct { N head; char rest[0x1C10 - 8]; } l[4]; };
-extern N D_08B64968;
+extern N g_HiddenRequests;
 extern Mgr g_ActorMgr;
 void DList_Remove(void *);
 void Mem_Free(void *);
 void ActorMgr_ApplyHiddenRequest(void)
 {
     Actor *t = 0;
-    N *n = D_08B64968.next;
-    if (n != &D_08B64968) {
+    N *n = g_HiddenRequests.next;
+    if (n != &g_HiddenRequests) {
         Req *r = (Req *)n->data;
         if (r->mode == 1) {
             Actor *a = r->actor;

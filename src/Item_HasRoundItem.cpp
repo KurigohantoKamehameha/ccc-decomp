@@ -4,7 +4,7 @@ extern "C" {
 extern int Day_GetRound(void);
 extern void *memcpy(void *, const void *, unsigned int);
 }
-extern "C" const int D_08A27430[7][2];
+extern "C" const int g_RoundTriggerItems[7][2];
 
 static inline int RestrictIndex(const int &value, const int &low, const int &high)
 {
@@ -22,7 +22,7 @@ static inline int RestrictIndex(const int &value, const int &low, const int &hig
 extern "C" int Item_HasRoundItem(int itemSlot)
 {
     int packedItems[7][2];
-    memcpy(packedItems, D_08A27430, sizeof(packedItems));
+    memcpy(packedItems, g_RoundTriggerItems, sizeof(packedItems));
 
     const int low = 0;
     int chapter = RestrictIndex(Day_GetRound() - 1, low, 6);

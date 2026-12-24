@@ -3,7 +3,7 @@
 extern "C" {
 #include "game/name_request.h"
 struct S { char p[0x60]; Layout lay; char padC0[0x1E8]; char seq[0x10]; int state; NameRequest req; };
-extern const char D_089B7FA8[1];
+extern const char NameEntry_UpdateName_method[1];
 void NameEntry_SetPhase(void *, int); void NameEntry_SetState(void *, const char *, int); void Layout_PlayMotion(Layout *, int, int, int); int Layout_IsMotionStop(Layout *); void Layout_ReverseMotion(Layout *);
 int MenuInput_IsCirclePressed(int); int MenuInput_IsLPressed(int); int MenuInput_IsLeftPressed(int); int MenuInput_IsRPressed(int); int MenuInput_IsRightPressed(int);
 void NameEntry_UpdateGender(S *s)
@@ -77,7 +77,7 @@ void NameEntry_UpdateGender(S *s)
         }
     case 3:
         if (Layout_IsMotionStop(&s->lay) == 1)
-            NameEntry_SetState(s->seq, D_089B7FA8, 0);
+            NameEntry_SetState(s->seq, NameEntry_UpdateName_method, 0);
         break;
     }
 }

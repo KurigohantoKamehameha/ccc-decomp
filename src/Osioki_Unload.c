@@ -1,8 +1,8 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 extern void *g_Sound;
-extern char D_089B8AC8[1];
-extern int D_08B65518[2];
+extern char Osioki_ReleasePack_method[1];
+extern int g_OsiokiText[2];
 extern int EffectSystem_Close();
 extern int EffectSystem_RemovePack();
 extern int Osioki_SetState();
@@ -27,7 +27,7 @@ void Osioki_Unload(int screen)
         EffectSystem_Close();
     Sound_FreeBank(g_Sound, 0xe);
     FileBuf_Release((void *)(screen + 0x2f0));
-    FileRef_Free(D_08B65518);
+    FileRef_Free(g_OsiokiText);
     TexBank_Free(0x265);
     TexBank_Free(0x295);
     TexBank_Free(0x294);
@@ -40,7 +40,7 @@ void Osioki_Unload(int screen)
     LayoutRes_Unload(0x434);
     LayoutRes_Unload(0x433);
     LayoutRes_Unload(0x432);
-    D_08B65518[0] = 0;
-    D_08B65518[1] = 0;
-    Osioki_SetState((void *)(screen + 0x2fc), D_089B8AC8, '\0');
+    g_OsiokiText[0] = 0;
+    g_OsiokiText[1] = 0;
+    Osioki_SetState((void *)(screen + 0x2fc), Osioki_ReleasePack_method, '\0');
 }

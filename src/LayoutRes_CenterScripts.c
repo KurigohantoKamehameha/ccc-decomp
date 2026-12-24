@@ -1,6 +1,6 @@
 #include "game/layout_funcs.h"
 
-extern Vec3A D_08B65520;
+extern Vec3A g_ScreenCenter;
 int LayoutRes_CenterScripts(int id)
 {
     LayoutRes *res = LayoutRes_Find(id);
@@ -11,9 +11,9 @@ int LayoutRes_CenterScripts(int id)
                 Script *script = &res->scripts[i];
                 if (script) {
                     Vec3A v;
-                    v.x = D_08B65520.x;
-                    v.y = D_08B65520.y;
-                    v.z = D_08B65520.z;
+                    v.x = g_ScreenCenter.x;
+                    v.y = g_ScreenCenter.y;
+                    v.z = g_ScreenCenter.z;
                     Mob_MoveRootParts(script, &v);
                 }
                 ++i;

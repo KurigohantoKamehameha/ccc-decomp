@@ -3,7 +3,7 @@ struct Info { int a, b, c, d, e, f, g; bool h, i; Info(const Info &o) : a(o.a), 
     int Index() const { return a * 2 + b; } };
 struct S { char p[0x100]; char state[0x14]; Info info; };
 extern "C" {
-extern const PMF D_089B5360, D_089B5368, D_089B5370, D_089B5378, D_089B5380;
+extern const PMF Gallery_UpdatePrevPage_method, Gallery_UpdateNextPage_method, Gallery_UpdateView_method, Gallery_UpdateMovie_method, Gallery_UpdateClose_method;
 bool MenuInput_IsCrossPressed(int);
 bool MenuInput_IsCirclePressed(int);
 bool MenuInput_IsLPressed(int);
@@ -20,12 +20,12 @@ extern "C" void Gallery_UpdateSelect(S *s)
 {
     Info *cur = &s->info;
     if (MenuInput_IsCrossPressed(1)) {
-        Gallery_SetState(s->state, D_089B5380, false);
+        Gallery_SetState(s->state, Gallery_UpdateClose_method, false);
     } else if (MenuInput_IsCirclePressed(-1)) {
         int e = cur->e, idx = cur->Index();
         if (Gallery_GetEntryPath(s, e, idx)) {
             Se_Play(3);
-            Gallery_SetState(s->state, D_089B5370, false);
+            Gallery_SetState(s->state, Gallery_UpdateView_method, false);
         } else {
             int id = Gallery_GetEntryMovie(s, e, idx);
             if (id >= 0) {
@@ -33,7 +33,7 @@ extern "C" void Gallery_UpdateSelect(S *s)
                 Info t = s->info;
                 t.g = id;
                 Gallery_SetParam(s->state, &t);
-                Gallery_SetState(s->state, D_089B5378, false);
+                Gallery_SetState(s->state, Gallery_UpdateMovie_method, false);
             } else
                 Se_Play(7);
         }
@@ -44,7 +44,7 @@ extern "C" void Gallery_UpdateSelect(S *s)
         if (MenuInput_IsLPressed(1)) {
             t.c = 0;
             t.d = 0;
-            Gallery_SetState(s->state, D_089B5360, false);
+            Gallery_SetState(s->state, Gallery_UpdatePrevPage_method, false);
             if (--t.e < 0)
                 t.e = 5;
             Gallery_SetParam(s->state, &t);
@@ -52,7 +52,7 @@ extern "C" void Gallery_UpdateSelect(S *s)
         } else if (MenuInput_IsRPressed(1)) {
             t.c = 0;
             t.d = 0;
-            Gallery_SetState(s->state, D_089B5368, false);
+            Gallery_SetState(s->state, Gallery_UpdateNextPage_method, false);
             if (++t.e >= 6)
                 t.e = 0;
             Gallery_SetParam(s->state, &t);
@@ -60,12 +60,12 @@ extern "C" void Gallery_UpdateSelect(S *s)
         } else {
             if (MenuInput_SelectLeftRightRepeat(&t.a, 2, 0, 1)) {
                 if (a == 0 && t.a == 2) {
-                    Gallery_SetState(s->state, D_089B5360, false);
+                    Gallery_SetState(s->state, Gallery_UpdatePrevPage_method, false);
                     if (--t.e < 0)
                         t.e = 5;
                     ch = true;
                 } else if (a == 2 && t.a == 0) {
-                    Gallery_SetState(s->state, D_089B5368, false);
+                    Gallery_SetState(s->state, Gallery_UpdateNextPage_method, false);
                     if (++t.e >= 6)
                         t.e = 0;
                     ch = true;

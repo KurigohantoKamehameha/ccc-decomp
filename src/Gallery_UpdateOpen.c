@@ -17,12 +17,12 @@ typedef struct {
     Request request;
 } State;
 extern Pair D_089B6240[5];
-extern char D_089B5358[1];
+extern char Gallery_UpdateSelect_method[1];
 extern void Layout_Setup(Layout *, int, int, int, int, int), Layout_SetPartNamed(void *, int, int),
     Layout_PlayMotion(void *, int, int, void *), Gallery_SetPhase(void *, int),
     Gallery_SetState(void *, char *, void *);
 extern int Layout_IsMotionStop(Layout *);
-extern int D_089BB8A4;
+extern int g_SurfaceHidden;
 extern void Surface_SetResource(void *, int);
 extern void Gallery_SetPage(State *, int);
 extern void Layout_TryPlayMotion(Layout *, int, int, int);
@@ -48,7 +48,7 @@ void Gallery_UpdateOpen(State *s)
             s->type = 14;
             Surface_SetResource(&s->point, -1);
             s->active = 1;
-            s->flags |= D_089BB8A4;
+            s->flags |= g_SurfaceHidden;
             Layout_Setup(&s->layout, 0x448, 0x447, 0x2EE, 1, 1);
             unsigned int i = 0;
             Pair *entry = D_089B6240;
@@ -65,7 +65,7 @@ void Gallery_UpdateOpen(State *s)
     case 1:
         if (Layout_IsMotionStop(&s->layout)) {
             Layout_TryPlayMotion(&s->layout, 1, 1, 0);
-            Gallery_SetState(s->seq, D_089B5358, 0);
+            Gallery_SetState(s->seq, Gallery_UpdateSelect_method, 0);
         }
         break;
     }

@@ -11,7 +11,7 @@ struct Labels {
     Pairs pairs;
 };
 
-extern Labels D_08A285FC;
+extern Labels g_ResultPartNames;
 extern void BattleHud_SetTwoDigits(Counter *, int, const char *, const char *);
 
 static inline void Clamp(int &value, const int &low, const int &high)
@@ -25,10 +25,10 @@ void BattleHud_SetResultLevels(Counter *counter, int first, int second)
     Clamp(first, 0, 99);
     Clamp(second, 0, 99);
     Pairs labels;
-    labels.secondTens = D_08A285FC.pairs.secondTens;
-    labels.secondOnes = D_08A285FC.pairs.secondOnes;
-    labels.firstTens = D_08A285FC.pairs.firstTens;
-    labels.firstOnes = D_08A285FC.pairs.firstOnes;
+    labels.secondTens = g_ResultPartNames.pairs.secondTens;
+    labels.secondOnes = g_ResultPartNames.pairs.secondOnes;
+    labels.firstTens = g_ResultPartNames.pairs.firstTens;
+    labels.firstOnes = g_ResultPartNames.pairs.firstOnes;
     BattleHud_SetTwoDigits(counter, first, labels.firstTens, labels.firstOnes);
     BattleHud_SetTwoDigits(counter, second, labels.secondTens, labels.secondOnes);
 }

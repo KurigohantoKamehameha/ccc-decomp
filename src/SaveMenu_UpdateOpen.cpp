@@ -4,9 +4,9 @@ struct Color { unsigned char r, g, b, a; Color() {} Color(int x) { *(int *)this 
 struct Named { const char *name; int id; };
 struct S { char p[0x50]; Layout lay; Layout ind; char f110[0x3C]; char seq[0x10]; int f15C; char q[0x10]; char f170[0x130]; int f2A0; };
 extern "C" {
-extern const char *D_08A2933C, *D_08A28D9C;
+extern const char *D_08A2933C, *g_MenuCursorPart;
 extern const Named D_089B90B8[4], D_089B90D8[3];
-extern const char D_089B8F38[1], D_089B8EE8[1], D_089B8EB0[1];
+extern const char D_089B8F38[1], D_089B8EE8[1], SaveMenu_Update_method[1];
 void SaveMenu_Start(void);
 void Layout_Setup(Layout *, int, int, int, int, int);
 void Layout_SetFlags(Layout *, const char *);
@@ -38,7 +38,7 @@ void SaveMenu_UpdateOpen(S *s)
     case 1:
         Layout_Setup(&s->lay, 0x405, 0x405, 0x133, 1, 1);
         Layout_SetFlags(&s->lay, D_08A2933C);
-        Layout_SetPartPriorityNamed(&s->lay, D_08A28D9C, 0xE);
+        Layout_SetPartPriorityNamed(&s->lay, g_MenuCursorPart, 0xE);
         if (SaveMenu_HasTwoEntries(s)) {
             for (unsigned int i = 0; i < 4; i++)
                 Layout_SetPartNamed(&s->lay, D_089B90B8[i].name, D_089B90B8[i].id);
@@ -69,7 +69,7 @@ void SaveMenu_UpdateOpen(S *s)
         break;
     case 2:
         if (Layout_IsMotionStop(&s->lay) == 1)
-            SaveMenu_SetState(s->seq, D_089B8EB0, 0);
+            SaveMenu_SetState(s->seq, SaveMenu_Update_method, 0);
         break;
     }
 }

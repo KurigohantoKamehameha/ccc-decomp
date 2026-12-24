@@ -12,7 +12,7 @@ struct Cam { char p00[0x50]; char f50[0x2D0]; int f320; char p324[0x90]; float f
 extern "C" {
 void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998BD4(Vec4A *, Mat *, Vec4A *); float sceVfpuScalarAtan2(float, float);
 float func_08998954(const V *, const V *); void func_08998984(V *, const V *, const V *); float func_0898946C(float); float Camera_GetYaw(void *);
-extern Cam *g_Camera; extern int D_08A28358; extern float D_08A2835C;
+extern Cam *g_Camera; extern int g_StickSteerFlags; extern float g_StickSteerYaw;
 }
 inline void Apply(V &v, Mat &m) { Vec4A r, q; q.x = v.x; q.y = v.y; q.z = v.z; q.w = 1.0f; func_08998BD4(&r, &m, &q); if (r.w != 0.0f) { v.x = r.x / r.w; v.y = r.y / r.w; v.z = r.z / r.w; } else { v.x = r.x; v.y = r.y; v.z = r.z; } }
 extern "C" float Actor_GetStickTurn(Actor *a, int *out)
@@ -66,11 +66,11 @@ extern "C" float Actor_GetStickTurn(Actor *a, int *out)
         V *pn = &n;
         in = n;
         float yaw;
-        if (a->kind != 0 || !(D_08A28358 & 1))
+        if (a->kind != 0 || !(g_StickSteerFlags & 1))
             yaw = Camera_GetYaw(view);
         else
-            yaw = D_08A2835C;
-        if (!(a->kind | (D_08A28358 & 1))) {
+            yaw = g_StickSteerYaw;
+        if (!(a->kind | (g_StickSteerFlags & 1))) {
             if (g_Camera->f320 != 1 && g_Camera->f3B8 < 0x1E)
                 yaw = g_Camera->f3B4;
         }

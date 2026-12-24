@@ -4,7 +4,7 @@ CharaPackEntry *CharaPack_FindByCharaId(int id)
 {
     CharaPackEntry *entry = 0;
     int i = 0;
-    CharaPackEntry *cursor = D_08B64450 + i;
+    CharaPackEntry *cursor = g_CharaPackEntries + i;
     do {
         entry = cursor;
         if (entry->fields.data && entry->fields.secondaryId == id) {

@@ -24,10 +24,10 @@ struct Screen {
     char member2BA[2];
 };
 
-extern char D_08A2C9E8[1];
+extern char SaveMenu_vtable[1];
 extern void *g_TaskList;
-extern char D_089B8EB0[1];
-extern char D_089B8EB8[1];
+extern char SaveMenu_Update_method[1];
+extern char SaveMenu_LoadPack_method[1];
 void Layout_Ctor(Layout *);
 void FadeRect_Ctor(void *, unsigned int, int, int, int);
 void FileBuf_Ctor(void *);
@@ -47,7 +47,7 @@ void GameFlagGuard_Set(void *);
 Screen *SaveMenu_Ctor(Screen *screen, int kind, int first, int second)
 {
     List_Init(screen, 0);
-    screen->vtable = D_08A2C9E8;
+    screen->vtable = SaveMenu_vtable;
     Layout_Init(&screen->layout);
     Layout_Ctor(&screen->panel);
     FadeRect_Ctor(screen->member110, 0xC0000000, 6, 0, 0);
@@ -70,9 +70,9 @@ Screen *SaveMenu_Ctor(Screen *screen, int kind, int first, int second)
     PopupDialog_SetSelection(screen->display, 0);
     if (screen->kind == 6) {
         screen->state = 2;
-        SaveMenu_SetState(screen->sequence, D_089B8EB0, 0);
+        SaveMenu_SetState(screen->sequence, SaveMenu_Update_method, 0);
     } else {
-        SaveMenu_SetState(screen->sequence, D_089B8EB8, 0);
+        SaveMenu_SetState(screen->sequence, SaveMenu_LoadPack_method, 0);
     }
     if (screen->kind == 4) {
         Field_RunScript(2);

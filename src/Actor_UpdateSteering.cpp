@@ -19,7 +19,7 @@ inline float Wrap(float a) { if (a > 3.1415927f) a -= 6.2831855f; else a = WL(a)
 struct Cam { char p00[0x48]; int f48; char p4C[4]; char f50[0x2D0]; int f320, f324; char p328[0xB0]; int f3D8; };
 
 extern "C" {
-extern Cam *g_Camera; extern int D_08A28358; extern float D_08A2835C;
+extern Cam *g_Camera; extern int g_StickSteerFlags; extern float g_StickSteerYaw;
 float Camera_GetYaw(void *); float Actor_GetStickTurn(Actor *, int *); float func_08988F74(float); float func_08988E4C(float); void Actor_SetRotationVec(Actor *, V *);
 }
 extern "C" void Actor_UpdateSteering(Actor *a)
@@ -34,9 +34,9 @@ extern "C" void Actor_UpdateSteering(Actor *a)
     if (!a->kind) {
         int use = 1;
         if (cam->f3D8 < 2) {
-            D_08A28358 = 0;
+            g_StickSteerFlags = 0;
             if (cam->f324 != 1 && cam->f324 != 6)
-                D_08A28358 |= 2;
+                g_StickSteerFlags |= 2;
             else {
                 if ((a->stickX != 0.0f || a->stickY != 0.0f || (a->buttons[0] & 2) || (a->buttons[0] & 1) || (a->buttons[0] & 4) || (a->buttons[0] & 8))) {
                     int swap = 0;
@@ -45,25 +45,25 @@ extern "C" void Actor_UpdateSteering(Actor *a)
                     else if (cam->f320 == 6 && cam->f324 == 1)
                         swap = 1;
                     if (swap) {
-                        D_08A28358 |= 1;
+                        g_StickSteerFlags |= 1;
                         use = 0;
                     } else
-                        D_08A28358 |= 2;
+                        g_StickSteerFlags |= 2;
                 } else
-                    D_08A28358 |= 2;
+                    g_StickSteerFlags |= 2;
             }
-        } else if (D_08A28358 & 1) {
+        } else if (g_StickSteerFlags & 1) {
             if (cam->f48 & 0x200)
-                D_08A28358 |= 2;
+                g_StickSteerFlags |= 2;
             else if ((a->stickX != 0.0f || a->stickY != 0.0f || (a->buttons[0] & 2) || (a->buttons[0] & 1) || (a->buttons[0] & 4) || (a->buttons[0] & 8)))
                 use = 0;
             else {
-                D_08A28358 |= 2;
-                D_08A28358 &= ~1;
+                g_StickSteerFlags |= 2;
+                g_StickSteerFlags &= ~1;
             }
         }
         if (use)
-            D_08A2835C = Camera_GetYaw(view);
+            g_StickSteerYaw = Camera_GetYaw(view);
     }
     if (a->speed != 0.0f) {
         float turn = Actor_GetStickTurn(a, &moved);

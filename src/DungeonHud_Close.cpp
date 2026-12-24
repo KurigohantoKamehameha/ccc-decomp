@@ -1,7 +1,7 @@
 #include "game/task.h"
 #include "game/funcs.h"
 struct C : Task { int f48; int f4C; struct E { int pad[2]; int f50; int r[9]; } e[5]; };
-extern "C" char D_08B64BB0[1], D_08B64980[1];
+extern "C" char g_CommonModelB[1], g_CommonModelA[1];
 extern "C" C *g_DungeonHud;
 extern "C" void ResTable_Remove(int);
 extern "C" void Mob_Delete(int);

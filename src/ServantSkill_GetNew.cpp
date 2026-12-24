@@ -11,7 +11,7 @@ struct SkillTable {
     short special;
 };
 
-extern "C" SkillTable *D_08A2D604[26];
+extern "C" SkillTable *g_ServantSkillTables[26];
 extern "C" int ServantSkill_GetNew(void)
 {
     int result = -1;
@@ -23,7 +23,7 @@ extern "C" int ServantSkill_GetNew(void)
         int i = 0;
         int offset = 0;
         for (; i < 10; ++i, ++offset) {
-            SkillEntry entry = D_08A2D604[set]->primary[offset];
+            SkillEntry entry = g_ServantSkillTables[set]->primary[offset];
             if (entry.id != -1 && entry.requirement == servant)
                 result = entry.id;
             if (result != -1)
@@ -31,7 +31,7 @@ extern "C" int ServantSkill_GetNew(void)
         }
         if (result == -1) {
             for (int i = 0; i < 6; ++i) {
-                SkillEntry entry = D_08A2D604[set]->secondary[i];
+                SkillEntry entry = g_ServantSkillTables[set]->secondary[i];
                 if (entry.id != -1 && entry.requirement == servant)
                     result = entry.id;
                 if (result != -1)

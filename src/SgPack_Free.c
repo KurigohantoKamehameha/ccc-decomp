@@ -1,7 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 typedef struct { char name[128], second[128]; int packed, state; } State;
-extern const char *D_08A28F24;
+extern const char *g_SgPackPakExt;
 extern void *memset(void *, int, unsigned int);
 extern void *memcpy(void *, const void *, unsigned int);
 extern unsigned int strlen(const char *);
@@ -15,7 +15,7 @@ void SgPack_Free(State *s)
     memset(name, 0, sizeof(name));
     length = strlen(s->name);
     memcpy(name, s->name, length);
-    suffix = D_08A28F24;
+    suffix = g_SgPackPakExt;
     tail = name + length;
     memcpy(tail, suffix, strlen(suffix));
     Pak_ReleaseByName(name);

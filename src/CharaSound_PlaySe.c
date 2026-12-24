@@ -16,8 +16,8 @@ typedef struct {
     int priority;
 } SoundEffect;
 
-extern const Group D_089AC9A8[31];
-extern const Cue D_089ACAAC[417];
+extern const Group g_CharaSeGroups[31];
+extern const Cue g_CharaSeCues[417];
 extern const SoundEffect g_SeTable[849];
 extern void *g_Sound;
 extern int Sound_PlaySe(void *, int, int, int, unsigned char, int, int, int);
@@ -28,10 +28,10 @@ int CharaSound_PlaySe(int groupId, int id, int position, int volume, int pan)
     const Cue *list = 0;
     int last = 0;
     int index = 0;
-    const Group *group = D_089AC9A8;
+    const Group *group = g_CharaSeGroups;
     do {
         if (group->group == groupId) {
-            list = D_089ACAAC + group->offset;
+            list = g_CharaSeCues + group->offset;
             last = group->last;
             break;
         }

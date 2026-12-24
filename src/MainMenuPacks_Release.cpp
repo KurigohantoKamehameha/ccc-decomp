@@ -1,3 +1,3 @@
-extern "C" void* D_08A28BE8;
+extern "C" void* g_MainMenuPacks;
 extern "C" void MainMenuPacks_Unload(void*);
-extern "C" void MainMenuPacks_Release(void){ if (D_08A28BE8) MainMenuPacks_Unload(D_08A28BE8); }
+extern "C" void MainMenuPacks_Release(void){ if (g_MainMenuPacks) MainMenuPacks_Unload(g_MainMenuPacks); }

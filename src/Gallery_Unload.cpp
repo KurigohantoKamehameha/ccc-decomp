@@ -13,18 +13,18 @@ extern "C" {
 M2C_UNK FileRef_Free(M2C_UNK *);
 M2C_UNK ResTable_Remove(M2C_UNK);
 M2C_UNK Gallery_SetState(s32, M2C_UNK *, M2C_UNK);
-extern M2C_UNK D_089B53A0;
-extern M2C_UNK D_08B64F98;
+extern M2C_UNK Gallery_ReleasePack_method;
+extern M2C_UNK g_GalleryText;
 
 void Gallery_Unload(s32 arg0) {
     Layout_Release((void *)(arg0 + 0x50));
-    FileRef_Free(&D_08B64F98);
-    M2C_FIELD(&D_08B64F98, s32 *, 0) = 0;
-    M2C_FIELD(&D_08B64F98, s32 *, 4) = 0;
+    FileRef_Free(&g_GalleryText);
+    M2C_FIELD(&g_GalleryText, s32 *, 0) = 0;
+    M2C_FIELD(&g_GalleryText, s32 *, 4) = 0;
     TexBank_Free(0x2EE);
     ResTable_Remove(0x447);
     LayoutRes_Unload(0x448);
-    Gallery_SetState(arg0 + 0x100, &D_089B53A0, 0);
+    Gallery_SetState(arg0 + 0x100, &Gallery_ReleasePack_method, 0);
 }
 
 #ifdef __cplusplus

@@ -12,11 +12,11 @@ typedef s32 M2C_UNK;
 extern "C" {
 #endif
 void * PopupDialog_CtorEx(void *, int, int);
-extern M2C_UNK D_08A2C6A8;
+extern M2C_UNK GameOver_vtable;
 
 void *GameOver_Ctor(void *arg0) {
     List_Init(arg0, 0);
-    M2C_FIELD(arg0, M2C_UNK **, 0x44) = &D_08A2C6A8;
+    M2C_FIELD(arg0, M2C_UNK **, 0x44) = &GameOver_vtable;
     PopupDialog_CtorEx(((void *)((s8 *)arg0 + 0x70)), 3, 1);
     FileBuf_Ctor(((void *)((s8 *)arg0 + 0x1A0)));
     M2C_FIELD(arg0, s32 *, 0x48) = 0;

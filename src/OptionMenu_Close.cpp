@@ -1,3 +1,3 @@
 struct S { char pad[0x34]; unsigned char v; };
-extern "C" S* D_08A28C88;
-extern "C" void OptionMenu_Close(void){ if (D_08A28C88) { D_08A28C88->v = 1; D_08A28C88 = 0; } }
+extern "C" S* g_OptionMenu;
+extern "C" void OptionMenu_Close(void){ if (g_OptionMenu) { g_OptionMenu->v = 1; g_OptionMenu = 0; } }

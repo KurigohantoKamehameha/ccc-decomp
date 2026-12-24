@@ -20,8 +20,8 @@ struct Status {
     int fFAC;
 };
 extern "C" PartFlag D_089BAF1C[18];
-extern "C" const char *D_08A290F0[24];
-extern "C" char D_089BACC8[1];
+extern "C" const char *g_StatusMenuParts[24];
+extern "C" char StatusMenu_UpdateMain_method[1];
 extern "C" void Layout_Setup(Layout *, int, int, int, int, int);
 extern "C" void Layout_SetPartNamed(Layout *, int, int);
 extern "C" void Layout_PlayMotion(Layout *, int, int, int);
@@ -33,7 +33,7 @@ extern "C" void StatusMenu_SetupServantSurfaces(void *);
 extern "C" void StatusMenu_SetupExtraSurfaces(void *);
 extern "C" void MenuIndicator_Init(void *);
 
-extern "C" void Status_UpdateSetup(Status *s)
+extern "C" void StatusMenu_UpdateOpen(Status *s)
 {
     switch (s->state) {
     case 0:
@@ -44,7 +44,7 @@ extern "C" void Status_UpdateSetup(Status *s)
         Layout *layout = &s->layout;
         Layout_Setup(layout, 0x407, 0x407, 0x136, 1, 1);
         for (unsigned int i = 0; i < 18; i++) Layout_SetPartNamed(layout, D_089BAF1C[i].part, D_089BAF1C[i].flag);
-        for (unsigned int i = 0; i < 24; i++) Layout_ShowPartNamed(layout, (int)(D_08A290F0[i]), 0);
+        for (unsigned int i = 0; i < 24; i++) Layout_ShowPartNamed(layout, (int)(g_StatusMenuParts[i]), 0);
         StatusMenu_SetupSurfaces(s->fB0);
         StatusMenu_SetupServantSurfaces(s->f360);
         StatusMenu_SetupExtraSurfaces(s->fB10);
@@ -58,7 +58,7 @@ extern "C" void Status_UpdateSetup(Status *s)
             s->fFA4 = 0;
             s->fFA8 = 0;
             s->fFAC = 0;
-            StatusMenu_SetState(s->task, D_089BACC8, 0);
+            StatusMenu_SetState(s->task, StatusMenu_UpdateMain_method, 0);
         }
         break;
     }

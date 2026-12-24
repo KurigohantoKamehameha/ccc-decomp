@@ -15,14 +15,14 @@ M2C_UNK Number_Delete();
 M2C_UNK func_088E1624();
 M2C_UNK Field_ReleaseLists();
 M2C_UNK Field_ReleaseParamList();
-extern s32 D_08B64370;
+extern s32 g_CameraParams;
 
 void Game_ReleaseAll(void) {
     func_088E1624();
     Dialog_Unload();
     Number_Delete();
     MainMenu_Unload();
-    File_Free(D_08B64370);
+    File_Free(g_CameraParams);
     ParamTables_Free();
     BattleBgm_FreeTable();
     Field_ReleaseParamList();

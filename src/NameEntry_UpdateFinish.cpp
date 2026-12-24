@@ -15,13 +15,13 @@ inline void Trim(char *s)
 {
     int i = strlen(s) - 2;
     while (i >= 0) {
-        if (memcmp(s + i, D_08A28C44, 2) != 0) break;
+        if (memcmp(s + i, g_NameEntryBlankChar, 2) != 0) break;
         s[i] = 0;
         s[i + 1] = 0;
         i -= 2;
     }
 }
-#define TRIM(s) for (int i = strlen(s) - 2; i >= 0; i -= 2) { if (memcmp(&s[i], D_08A28C44, 2) != 0) break; s[i] = 0; s[i + 1] = 0; }
+#define TRIM(s) for (int i = strlen(s) - 2; i >= 0; i -= 2) { if (memcmp(&s[i], g_NameEntryBlankChar, 2) != 0) break; s[i] = 0; s[i + 1] = 0; }
 extern "C" void NameEntry_UpdateFinish(S *s)
 {
     NameRequest r;

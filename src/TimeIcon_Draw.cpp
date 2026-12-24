@@ -17,7 +17,7 @@ void Layout_GetPartPos(Layout *, void *, Pos *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
 void Surface_SetResource(void *, int);
 extern const char D_089B9EF0[1], D_089B9EF4[1];
-extern const char *D_08A28F2C;
+extern const char *g_TimeIconPart;
 }
 struct Info { int a, n, c; unsigned char ok, busy, x, y; Info() {} ~Info() { SgEntry_Dtor(this, 2); } };
 extern "C" void TimeIcon_Draw(S *s)
@@ -35,8 +35,8 @@ extern "C" void TimeIcon_Draw(S *s)
     Layout_SetPartNamed(lay, D_089B9EF4, n + res);
     Layout_Draw(lay);
     Pos pos(0.0f, 0.0f);
-    Layout_GetPartPos(lay, Layout_FindPart(lay, D_08A28F2C), &pos);
-    Color c = Layout_GetPartColorNamed(lay, D_08A28F2C);
+    Layout_GetPartPos(lay, Layout_FindPart(lay, g_TimeIconPart), &pos);
+    Color c = Layout_GetPartColorNamed(lay, g_TimeIconPart);
     int v = c.word;
     for (unsigned int i = 0; i < 3; i++) {
         if ((int)i < n)

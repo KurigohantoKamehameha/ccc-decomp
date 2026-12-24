@@ -3,7 +3,7 @@ struct Eff { char p[0x90]; short flags; };
 struct Obj { int flags; void *f4; };
 struct S { char p[0x48]; int f48, f4C; char q[8]; int f58, f5C; Obj *f60, *f64; char r[0xC]; Eff *f74[6]; char t[0x1C]; int fA8, fAC; };
 extern "C" {
-extern const Ent D_089BB3A4[6];
+extern const Ent g_TitleEffects[6];
 int rand(void);
 void Title_UpdateMenu(S *);
 void Title_UpdateLoadSave(S *);
@@ -33,16 +33,16 @@ extern "C" void Title_Update(S *s)
         if (s->fAC == 0)
             EffectSystem_Create(0x203234E, 1);
         for (unsigned int i = 0; i < 6; i++) {
-            if (s->fAC == D_089BB3A4[i].start && !s->f74[i]) {
-                s->f74[i] = EffectSystem_Create(D_089BB3A4[i].id, 1);
+            if (s->fAC == g_TitleEffects[i].start && !s->f74[i]) {
+                s->f74[i] = EffectSystem_Create(g_TitleEffects[i].id, 1);
                 if (i == 5)
                     s->f74[i]->flags |= 0x4000;
                 break;
             }
         }
         for (unsigned int i = 0; i < 6; i++) {
-            if (s->fAC == D_089BB3A4[i].end && s->f74[i]) {
-                if (D_089BB3A4[i].stop) {
+            if (s->fAC == g_TitleEffects[i].end && s->f74[i]) {
+                if (g_TitleEffects[i].stop) {
                     Effect_RequestEnd(s->f74[i]);
                     s->f74[i] = 0;
                 } else {

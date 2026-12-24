@@ -3,7 +3,7 @@
 typedef unsigned char undefined;
 typedef unsigned char undefined1;
 extern char D_089B6420[1];
-extern int D_08A289B0;
+extern int g_IfModelNames;
 int sprintf();
 void IfModel_ReleaseAllPacks(void)
 {
@@ -13,7 +13,7 @@ void IfModel_ReleaseAllPacks(void)
   undefined1 auStack_110[256];
   iVar2 = 0;
   new_var = D_089B6420;
-  ppuVar1 = &D_08A289B0;
+  ppuVar1 = &g_IfModelNames;
   do
   {
     sprintf(auStack_110, new_var, *ppuVar1);

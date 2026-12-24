@@ -9,7 +9,7 @@ struct S { char p[0x50]; Layout l50; Surface sB0[4]; State st; char f208[0xC]; i
 extern "C" {
 extern const char D_089B7200[1], D_089B71E8[1], D_089B71C8[1], D_089B728C[1], D_089B72A0[1], D_089B71DC[1], D_089B72AC[1];
 extern const PartRef D_089B7264[5];
-extern Assets D_08B64FF0;
+extern Assets g_InfoMatPopText;
 extern GameState g_GameState;
 void Pak_Request(const char *, int, int, int, int);
 void InfoMatPop_SetPhase(void *, int);
@@ -94,7 +94,7 @@ break;
 for (int i = 0; i < 4; i++)
 Init(&s->sB0[i], 14);
 n = Cap(n); { k = n; for (int i = 0; i < k; i++) { if (n == 4) Surface_SetResource(&s->sB0[i], 0x1340015); else Surface_SetResource(&s->sB0[i], 0x1340014); } s->f21C = k; }
-FileRef_Set(s->f208, D_08B64FF0.a, D_08B64FF0.b);
+FileRef_Set(s->f208, g_InfoMatPopText.a, g_InfoMatPopText.b);
 GameState_Set(1);
 g_GameState.On(0x20000000);
 InfoMatPop_SetPhase(&s->st, 3);

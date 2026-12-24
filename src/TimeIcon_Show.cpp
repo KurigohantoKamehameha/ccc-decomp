@@ -11,7 +11,7 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern s32 D_089BB8A4;
+extern s32 g_SurfaceHidden;
 extern s32 g_LayoutHidden;
 
 void TimeIcon_Show(s32 arg0) {
@@ -25,7 +25,7 @@ void TimeIcon_Show(s32 arg0) {
     var_a2 = 0;
     var_a1 = arg0 + 0xB0;
     do {
-        M2C_FIELD(var_a1, s32 *, 0x34) = (s32) (M2C_FIELD(var_a1, s32 *, 0x34) & ~D_089BB8A4);
+        M2C_FIELD(var_a1, s32 *, 0x34) = (s32) (M2C_FIELD(var_a1, s32 *, 0x34) & ~g_SurfaceHidden);
         var_a2 += 1;
         var_a1 += 0x50;
     } while (var_a2 < 3U);

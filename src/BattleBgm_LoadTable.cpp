@@ -1,5 +1,5 @@
-extern "C" int D_08A28440;
-extern "C" char D_08A28448[];
-extern "C" int D_08A28444;
+extern "C" int g_BattleBgmPath;
+extern "C" char g_BattleBgmTableSize[];
+extern "C" int g_BattleBgmTable;
 extern "C" int File_Load(int, int, void*, int, int, int);
-extern "C" int BattleBgm_LoadTable(void){ int r0 = File_Load(D_08A28440, 0, (&D_08A28448), -1, 0, 0); D_08A28444 = r0; return 0x1; }
+extern "C" int BattleBgm_LoadTable(void){ int r0 = File_Load(g_BattleBgmPath, 0, (&g_BattleBgmTableSize), -1, 0, 0); g_BattleBgmTable = r0; return 0x1; }

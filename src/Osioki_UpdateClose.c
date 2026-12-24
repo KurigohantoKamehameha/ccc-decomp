@@ -1,5 +1,5 @@
 typedef struct { char pad[0x2FC]; char sequence[0x10]; int mode; char gap[0x61C]; int handle; } State;
-extern const char D_089B8AC0[1];
+extern const char Osioki_Unload_method[1];
 extern void Effect_RequestEnd(int);
 extern int EffectSystem_IsAlive(int);
 extern void Osioki_SetPhase(void *, int);
@@ -16,10 +16,10 @@ void Osioki_UpdateClose(State *s)
         if (s->handle) {
             if (!EffectSystem_IsAlive(s->handle)) {
                 s->handle = 0;
-                Osioki_SetState(s->sequence, D_089B8AC0, 0);
+                Osioki_SetState(s->sequence, Osioki_Unload_method, 0);
             }
         } else {
-            Osioki_SetState(s->sequence, D_089B8AC0, 0);
+            Osioki_SetState(s->sequence, Osioki_Unload_method, 0);
         }
         break;
     }

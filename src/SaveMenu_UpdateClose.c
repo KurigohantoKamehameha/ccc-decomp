@@ -13,7 +13,7 @@ extern int Layout_IsMotionStop(Layout *);
 extern void FadeRect_FadeOut(void *);
 extern void SaveMenu_SetState(void *, const char *, int);
 extern void SaveMenu_SetPhase(void *, int);
-extern const char D_089B8EC8[1];
+extern const char SaveMenu_Unload_method[1];
 
 void SaveMenu_UpdateClose(SaveMenu *menu)
 {
@@ -27,7 +27,7 @@ void SaveMenu_UpdateClose(SaveMenu *menu)
         break;
     case 1:
         if (Layout_IsMotionStop(&menu->layout)) {
-            SaveMenu_SetState(menu->sequence, D_089B8EC8, 0);
+            SaveMenu_SetState(menu->sequence, SaveMenu_Unload_method, 0);
         }
         break;
     }

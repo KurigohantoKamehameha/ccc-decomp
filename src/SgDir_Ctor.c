@@ -19,7 +19,7 @@ typedef struct {
     unsigned char active;
 } Menu;
 
-extern const char D_08A2CA88[1], D_089B9F30[1];
+extern const char SgDir_vtable[1], SgDir_LoadAssets_method[1];
 extern void *g_TaskList;
 extern void Surface_Ctor(Icon *);
 extern void __vec_new(Icon *, int, unsigned int, void (*)(Icon *));
@@ -31,7 +31,7 @@ extern void SgDir_SetState(void *, const char *, int);
 Menu *SgDir_Ctor(Menu *menu, int selection)
 {
     List_Init(menu, 0);
-    menu->type = D_08A2CA88;
+    menu->type = SgDir_vtable;
     Layout_Init(&menu->layout);
     __vec_new(menu->icons, 4, sizeof(Icon), Surface_Ctor);
     void *sequence = menu->sequence;
@@ -48,6 +48,6 @@ Menu *SgDir_Ctor(Menu *menu, int selection)
 
     List_PushBack(g_TaskList, menu);
     Task_SetPriority(menu, 7);
-    SgDir_SetState(sequence, D_089B9F30, 0);
+    SgDir_SetState(sequence, SgDir_LoadAssets_method, 0);
     return menu;
 }

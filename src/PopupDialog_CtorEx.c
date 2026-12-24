@@ -14,7 +14,7 @@ extern void FileBuf_Ctor(State *);
 extern void Layout_Init(Layout *);
 extern void Layout_Ctor(Layout *);
 extern void FileRef_Set(State *, int, int);
-extern int D_08A287A0, D_08A287A4;
+extern int g_DialogText, g_DialogTextSize;
 extern void PopupDialog_SetNoPause(State *, int), PopupDialog_SetMode(State *, int);
 State *PopupDialog_CtorEx(State *self, int mode, int arg)
 {
@@ -44,7 +44,7 @@ State *PopupDialog_CtorEx(State *self, int mode, int arg)
         ++i;
         p = (State *)((char *)p + 4);
     } while (i < 6);
-    FileRef_Set(self, D_08A287A0, D_08A287A4);
+    FileRef_Set(self, g_DialogText, g_DialogTextSize);
     PopupDialog_SetNoPause(self, arg);
     PopupDialog_SetMode(self, mode);
     return self;

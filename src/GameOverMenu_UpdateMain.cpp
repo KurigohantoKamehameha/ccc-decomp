@@ -5,7 +5,7 @@ struct S { char p[0x48]; Mob *f48, *f4C; int f50, f54, f58, f5C, f60; char p64[0
 extern "C" {
 extern Pad g_Pad;
 extern void *g_Sound;
-extern int D_08A289AC;
+extern int g_GameOverResult;
 extern const char D_089B6368[1];
 void Mob_Play(Mob *, int, int, int);
 int Sound_IsVoicePlaying(void *, int);
@@ -49,7 +49,7 @@ extern "C" void GameOverMenu_UpdateMain(S *s)
             case 0:
                 s->f60 = 0; s->f5C = 1;
                 Play(3, false);
-                D_08A289AC = s->f58;
+                g_GameOverResult = s->f58;
                 break;
             case 1:
                 PopupDialog_SetText(s->f70, Chunk_Find(s->f1A0, 0), 0);
@@ -57,7 +57,7 @@ extern "C" void GameOverMenu_UpdateMain(S *s)
                 s->f5C = 2;
                 PopupDialog_Update(s->f70);
                 Play(3, false);
-                D_08A289AC = s->f58;
+                g_GameOverResult = s->f58;
                 break;
             }
         } else if (Pad_IsMenuRepeat(pad, 2)) {

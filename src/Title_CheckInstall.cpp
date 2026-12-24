@@ -4,7 +4,7 @@ struct Mob { int flags; void *f4; };
 struct S { char p[0x48]; int f48, f4C, f50; char q[0xC]; Mob *f60; };
 struct Dlg { char p[0x48]; void *f48; };
 struct Buf { int a[4]; };
-extern Dlg *g_SystemDialog; extern void *g_Sound; extern int D_08A296FC, D_08A29700, D_08A29708, D_08A2970C, D_08A29710; extern char D_089BB4E4[1];
+extern Dlg *g_SystemDialog; extern void *g_Sound; extern int g_TitleGameId, g_TitleUserIdKey, g_TitleGameName, D_08A2970C, D_08A29710; extern char D_089BB4E4[1];
 int Mob_Play(Mob *, int, int, int); int Se_Play(int); void InstallEntry_Ctor(Buf *, void *, int); void InstallEntry_Dtor(Buf *, int);
 int InstallTask_Create(int, int, int, int, int, int, int, unsigned short); void *InstallTask_Get(void); void InstallTask_Start(void *); int InstallTask_IsInstalled(void *); int InstallTask_GetPhase(void *);
 void Sound_StopVoiceById(void *, int, int); void SaveDialogTask_Request(void *, int); int SystemDialog_IsBusy(Dlg *); void InstallTask_Destroy(void); int Install_SetMessage(int, unsigned char); int Dialog_GetError(void);
@@ -35,7 +35,7 @@ if (Hit(9))
 {
 Buf b;
 InstallEntry_Ctor(&b, D_089BB4E4, 1);
-InstallTask_Create(0, 0, D_08A296FC, D_08A29700, D_08A29708, D_08A2970C, D_08A29710, 8);
+InstallTask_Create(0, 0, g_TitleGameId, g_TitleUserIdKey, g_TitleGameName, D_08A2970C, D_08A29710, 8);
 void *p;
 p = InstallTask_Get();
 if (p)

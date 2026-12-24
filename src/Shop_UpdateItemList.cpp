@@ -9,10 +9,10 @@ struct Item { int a, b; char name[0x54]; int f5C, f60; };
 struct Scroll { int a, b, c; };
 struct Save { char p[0x70]; int f70; };
 struct S { char p[0xE0]; char fE0[0x100]; int f1E0; char q0[0x2C]; Scroll f210; char q1[0xC]; char f228[0x78]; char lay[0x1F0]; Surf a490[7], a6C0[7], a8F0[7]; char q[0x190]; char seq[0x10]; int state; Req req; char fD24[0xC]; char fD30[0x90]; const char *fDC0; int fDC4, fDC8, fDCC; char r2[6]; unsigned char fDD6, fDD7, fDD8, fDD9; };
-extern int D_089BB8A4; extern Save g_Save; extern const char *D_08A28F70, *D_08A28F84; extern const char D_089BA398[1];
+extern int g_SurfaceHidden; extern Save g_Save; extern const char *g_ShopShar32x3212Part, *g_ShopSharCsr02Part; extern const char Shop_UpdateCategoryMenu_method[1];
 void Shop_SetupItemList(S *, int); void Shop_SetPhase(void *, int); void Shop_ApplyTransaction(void *); int Layout_IsMotionStop(void *); int MenuInput_IsCirclePressed(int); Item *Shop_GetItemAt(S *, int); int Shop_IsItemEntryKind2(S *, Item *); void Se_Play(int); int Shop_CanBuyItem(Item *, int, int *); void Item_FindOwned(int, int, Item **, int *); int Shop_IsStockFull(int, int); int Shop_IsSoldOut(int, int); void Shop_PlayCharacterVoice(S *); int MenuInput_IsCrossPressed(unsigned char); int MenuInput_IsSquarePressed(unsigned char); void Shop_SetModeImage(S *); int Shop_CountOwnedItems(S *); void MenuInput_ScrollList(int *, int *, int, int); unsigned int ListCursor_Update(void *, int, int, unsigned char *); void ScrollBar_ToTop(void *); void ScrollBar_ScrollDown(void *, bool); void ScrollBar_ToEnd(void *); void ScrollBar_ScrollUp(void *, bool); void Shop_SetParam(void *, Req *); void Layout_SetPartOffsetNamed(void *, const char *, V *); int Item_GetOwned(int, Item **, int *); int Shop_CanSellItem(Item *); int Item_CountOwned(void); void Layout_PlayMotion(void *, int, unsigned char, int); void Shop_SetState(void *, const char *, int); void PopupDialog_SetNoPause(void *, int); void PopupDialog_SetSelection(void *, int); void PopupDialog_SetMode(void *, int); const char *Chunk_Find(void *, int); void PopupDialog_SetText(void *, const char *, int); void Shop_PlayRandomVoice3(S *); void Shop_PlayRandomVoice5(S *); void Shop_SetSoldOut(int, int); void ShopSlot_Set(void *, int, int, int, int); void Shop_UpdateCount(S *, int, int, int, int);
 }
-inline void Off(Surf *p) { p->f34 |= D_089BB8A4; }
+inline void Off(Surf *p) { p->f34 |= g_SurfaceHidden; }
 extern "C" void Shop_UpdateItemList(S *s)
 {
     for (int i = 0; i < 7; i++) {
@@ -96,7 +96,7 @@ extern "C" void Shop_UpdateItemList(S *s)
         }
         Shop_SetParam(s->seq, &r);
         V p(0.0f, r.v5 * 19.0f);
-        Layout_SetPartOffsetNamed(s->lay, D_08A28F70, &p);
+        Layout_SetPartOffsetNamed(s->lay, g_ShopShar32x3212Part, &p);
         Layout_SetPartOffsetNamed(s->lay, s->fDC0, &p);
         break;
     }
@@ -148,7 +148,7 @@ extern "C" void Shop_UpdateItemList(S *s)
         }
         Shop_SetParam(s->seq, &r);
         V p(0.0f, r.v5 * 19.0f);
-        Layout_SetPartOffsetNamed(s->lay, D_08A28F70, &p);
+        Layout_SetPartOffsetNamed(s->lay, g_ShopShar32x3212Part, &p);
         Layout_SetPartOffsetNamed(s->lay, s->fDC0, &p);
         break;
     }
@@ -166,7 +166,7 @@ extern "C" void Shop_UpdateItemList(S *s)
         s->fDD6 = 1;
         if (Layout_IsMotionStop(s->lay)) {
             Req *q = &s->req;
-            if (q->v7 < 0 && q->v8 < 0) Shop_SetState(s->seq, D_089BA398, 0);
+            if (q->v7 < 0 && q->v8 < 0) Shop_SetState(s->seq, Shop_UpdateCategoryMenu_method, 0);
             else Shop_SetPhase(s->seq, 10);
         }
         break;
@@ -186,7 +186,7 @@ extern "C" void Shop_UpdateItemList(S *s)
     case 10:
         Layout_PlayMotion(s->lay, 1, 1, 0);
         Shop_SetPhase(s->seq, 11);
-        const char *mark = D_08A28F84;
+        const char *mark = g_ShopSharCsr02Part;
         s->fDD9 = 0;
         s->fDC0 = mark;
         break;

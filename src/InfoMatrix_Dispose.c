@@ -6,7 +6,7 @@ typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsign
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
 typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
 typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
-extern int D_08A2C708;
+extern int InfoMatrix_vtable;
 int InfoMatrixRules_Dtor();
 int InfoMatrixGroups_Dtor();
 int ScrollBar_Dtor();
@@ -17,7 +17,7 @@ void InfoMatrix_Dispose(int param_1,uint param_2)
 
 {
   if (param_1 != 0) {
-    *(undefined **)(param_1 + 0x44) = &D_08A2C708;
+    *(undefined **)(param_1 + 0x44) = &InfoMatrix_vtable;
     ScrollBar_Dtor(param_1 + 0x61c0,2);
     __vec_delete(param_1 + 0x213c,8,0x810,InfoMatrixGroups_Dtor,0,0);
     InfoMatrixGroups_Dtor(param_1 + 0x192c,2);

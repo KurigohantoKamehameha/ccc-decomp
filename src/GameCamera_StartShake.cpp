@@ -18,8 +18,8 @@ typedef struct {
 } OrbitState;
 
 extern "C" {
-extern int D_08A28430;
-extern float D_08A28434, D_08A28438;
+extern int g_CameraShakeFrame;
+extern float g_CameraShakePhaseX, g_CameraShakePhaseY;
 
 void GameCamera_StartShake(OrbitState *state, int mode, int duration, float first, float second)
 {
@@ -35,9 +35,9 @@ void GameCamera_StartShake(OrbitState *state, int mode, int duration, float firs
     }
     state->first = first;
     state->second = second;
-    D_08A28430 = 0;
-    D_08A28434 = 0.0f;
-    D_08A28438 = 0.0f;
+    g_CameraShakeFrame = 0;
+    g_CameraShakePhaseX = 0.0f;
+    g_CameraShakePhaseY = 0.0f;
     state->flags |= 0x20;
 }
 }

@@ -3,23 +3,23 @@
 struct Pair { int from, to; };
 
 extern "C" {
-extern const Pair D_089AB610[1];
-extern const Pair D_089A9B10[1];
-extern const Pair D_089AA890[1];
-extern const Pair D_089AB970[1];
-extern const Pair D_089A9E70[1];
-extern const Pair D_089AABF0[1];
-extern const Pair D_089ABCD0[1];
-extern const Pair D_089AC030[1];
-extern const Pair D_089AA1D0[1];
-extern const Pair D_089AAF50[1];
-extern const Pair D_089AC390[1];
-extern const Pair D_089AA530[1];
-extern const Pair D_089AB2B0[1];
-extern const Pair D_089A8D90[1];
-extern const Pair D_089A90F0[1];
-extern const Pair D_089A9450[1];
-extern const Pair D_089A97B0[1];
+extern const Pair g_FemalePantsColors0[1];
+extern const Pair g_FemaleLegColors0[1];
+extern const Pair g_FemaleLegAltColors0[1];
+extern const Pair g_FemalePantsColors1[1];
+extern const Pair g_FemaleLegColors1[1];
+extern const Pair g_FemaleLegAltColors1[1];
+extern const Pair g_FemalePantsColors2[1];
+extern const Pair g_FemalePantsColors3[1];
+extern const Pair g_FemaleLegColors3[1];
+extern const Pair g_FemaleLegAltColors3[1];
+extern const Pair g_FemalePantsColors4[1];
+extern const Pair g_FemaleLegColors4[1];
+extern const Pair g_FemaleLegAltColors4[1];
+extern const Pair g_MaleHandColors1[1];
+extern const Pair g_MaleHandColors2[1];
+extern const Pair g_MaleHandColors3[1];
+extern const Pair g_MaleHandColors4[1];
 
 int CostumeColor_GetRgb(int, float *, float *, float *); int Actor_GetFemaleCostumePart1(Actor *); int Actor_GetVariant(Actor *); int Actor_GetMaleCostumePart1(Actor *); int Actor_GetGlassColorId(Actor *); void Actor_SetColorIds(Actor *, int, int);
 void Actor_SetLegColor(Actor *, int, int); void Actor_SetPantsColor(Actor *, int, int); void Actor_SetHandColor(Actor *, int, int);
@@ -51,13 +51,13 @@ extern "C" bool Actor_ApplyLegColor(int id, Actor *a)
                 case 0:
                     int from, to;
                     if (leg) {
-                        Actor_SetLegColor(a, D_089A9B10[m].from, D_089A9B10[n].to);
-                        from = D_089AB610[c].from;
-                        to = D_089AB610[n].to;
+                        Actor_SetLegColor(a, g_FemaleLegColors0[m].from, g_FemaleLegColors0[n].to);
+                        from = g_FemalePantsColors0[c].from;
+                        to = g_FemalePantsColors0[n].to;
                     } else {
-                        Actor_SetLegColor(a, D_089AA890[m].from, D_089AA890[n].to);
-                        from = D_089AB610[c].from;
-                        to = D_089AB610[n].to;
+                        Actor_SetLegColor(a, g_FemaleLegAltColors0[m].from, g_FemaleLegAltColors0[n].to);
+                        from = g_FemalePantsColors0[c].from;
+                        to = g_FemalePantsColors0[n].to;
                     }
                     Actor_SetPantsColor(a, from, to);
                     break;
@@ -65,31 +65,31 @@ extern "C" bool Actor_ApplyLegColor(int id, Actor *a)
                     {
                         int from, to;
                         if (leg) {
-                            Actor_SetLegColor(a, D_089A9E70[m].from, D_089A9E70[n].to);
-                            from = D_089AB970[c].from;
-                            to = D_089AB970[n].to;
+                            Actor_SetLegColor(a, g_FemaleLegColors1[m].from, g_FemaleLegColors1[n].to);
+                            from = g_FemalePantsColors1[c].from;
+                            to = g_FemalePantsColors1[n].to;
                         } else {
-                            Actor_SetLegColor(a, D_089AABF0[m].from, D_089AABF0[n].to);
-                            from = D_089AB970[c].from;
-                            to = D_089AB970[n].to;
+                            Actor_SetLegColor(a, g_FemaleLegAltColors1[m].from, g_FemaleLegAltColors1[n].to);
+                            from = g_FemalePantsColors1[c].from;
+                            to = g_FemalePantsColors1[n].to;
                         }
                         Actor_SetPantsColor(a, from, to);
                     }
                     break;
                 case 2:
-                    Actor_SetPantsColor(a, D_089ABCD0[c].from, D_089ABCD0[n].to);
+                    Actor_SetPantsColor(a, g_FemalePantsColors2[c].from, g_FemalePantsColors2[n].to);
                     break;
                 case 3:
                     {
                         int from, to;
                         if (leg) {
-                            Actor_SetLegColor(a, D_089AA1D0[m].from, D_089AA1D0[n].to);
-                            from = D_089AC030[c].from;
-                            to = D_089AC030[n].to;
+                            Actor_SetLegColor(a, g_FemaleLegColors3[m].from, g_FemaleLegColors3[n].to);
+                            from = g_FemalePantsColors3[c].from;
+                            to = g_FemalePantsColors3[n].to;
                         } else {
-                            Actor_SetLegColor(a, D_089AAF50[m].from, D_089AAF50[n].to);
-                            from = D_089AC030[c].from;
-                            to = D_089AC030[n].to;
+                            Actor_SetLegColor(a, g_FemaleLegAltColors3[m].from, g_FemaleLegAltColors3[n].to);
+                            from = g_FemalePantsColors3[c].from;
+                            to = g_FemalePantsColors3[n].to;
                         }
                         Actor_SetPantsColor(a, from, to);
                     }
@@ -98,13 +98,13 @@ extern "C" bool Actor_ApplyLegColor(int id, Actor *a)
                     {
                         int from, to;
                         if (leg) {
-                            Actor_SetLegColor(a, D_089AA530[m].from, D_089AA530[n].to);
-                            from = D_089AC390[c].from;
-                            to = D_089AC390[n].to;
+                            Actor_SetLegColor(a, g_FemaleLegColors4[m].from, g_FemaleLegColors4[n].to);
+                            from = g_FemalePantsColors4[c].from;
+                            to = g_FemalePantsColors4[n].to;
                         } else {
-                            Actor_SetLegColor(a, D_089AB2B0[m].from, D_089AB2B0[n].to);
-                            from = D_089AC390[c].from;
-                            to = D_089AC390[n].to;
+                            Actor_SetLegColor(a, g_FemaleLegAltColors4[m].from, g_FemaleLegAltColors4[n].to);
+                            from = g_FemalePantsColors4[c].from;
+                            to = g_FemalePantsColors4[n].to;
                         }
                         Actor_SetPantsColor(a, from, to);
                     }
@@ -116,16 +116,16 @@ extern "C" bool Actor_ApplyLegColor(int id, Actor *a)
                 case 0:
                     break;
                 case 1:
-                    Actor_SetHandColor(a, D_089A8D90[n].from, D_089A8D90[n].to);
+                    Actor_SetHandColor(a, g_MaleHandColors1[n].from, g_MaleHandColors1[n].to);
                     break;
                 case 2:
-                    Actor_SetHandColor(a, D_089A90F0[n].from, D_089A90F0[n].to);
+                    Actor_SetHandColor(a, g_MaleHandColors2[n].from, g_MaleHandColors2[n].to);
                     break;
                 case 3:
-                    Actor_SetHandColor(a, D_089A9450[n].from, D_089A9450[n].to);
+                    Actor_SetHandColor(a, g_MaleHandColors3[n].from, g_MaleHandColors3[n].to);
                     break;
                 case 4:
-                    Actor_SetHandColor(a, D_089A97B0[n].from, D_089A97B0[n].to);
+                    Actor_SetHandColor(a, g_MaleHandColors4[n].from, g_MaleHandColors4[n].to);
                     break;
                 }
             }

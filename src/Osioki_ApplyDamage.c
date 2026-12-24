@@ -1,7 +1,7 @@
 #include "game/layout.h"
 
 typedef struct { char p[0x290]; Layout layout; char pad2F0[0x54]; int f344, left, shown; } S;
-extern int D_08A28D24;
+extern int g_OsiokiHp;
 extern void Layout_PlayMotion(Layout *, int, int, int);
 void Osioki_ApplyDamage(S *s, int n)
 {
@@ -15,7 +15,7 @@ void Osioki_ApplyDamage(S *s, int n)
             s->left = left;
             s->shown = n;
         }
-        D_08A28D24 = s->left;
+        g_OsiokiHp = s->left;
         Layout_PlayMotion(&s->layout, 13, 1, 0);
     }
 }

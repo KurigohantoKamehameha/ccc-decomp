@@ -3,7 +3,7 @@
 typedef struct { int *f0; } R;
 typedef struct { unsigned int flags; char p[0x18]; int *f1C; } Mob;
 typedef struct { char p[0x48]; Mob *mob; int kind, f50, f54, f58; } S;
-extern char *D_08A289B0[1];
+extern char *g_IfModelNames[1];
 extern const char D_089B642C[1], D_089B6448[1], D_089B6464[1];
 extern int sprintf(char *, const char *, ...);
 extern int TexBank_Load(const char *, int, int);
@@ -32,11 +32,11 @@ void IfModel_LoadAssets(S *s)
     int kindValue = s->kind;
     pos.y = f;
     pos.z = z;
-    sprintf(path, D_089B642C, D_08A289B0[kindValue]);
+    sprintf(path, D_089B642C, g_IfModelNames[kindValue]);
     TexBank_Load(path, 0x10C, 0);
-    sprintf(path, D_089B6448, t->kind[D_08A289B0]);
+    sprintf(path, D_089B6448, t->kind[g_IfModelNames]);
     LayoutRes_Load(path, 0x44, 1);
-    sprintf(path, D_089B6464, t->kind[D_08A289B0]);
+    sprintf(path, D_089B6464, t->kind[g_IfModelNames]);
     ResTable_Add(path, 0x1C);
     Vec4 *q = &pos;
     Mob_MoveRootParts(LayoutRes_Get(0x44, 1), q);

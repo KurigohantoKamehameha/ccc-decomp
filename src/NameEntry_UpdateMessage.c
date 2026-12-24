@@ -16,7 +16,7 @@ typedef struct {
     unsigned char nextField, active;
 } CursorScreen;
 
-extern const char D_089B7FA8[1], D_089B7FB0[1];
+extern const char NameEntry_UpdateName_method[1], NameEntry_UpdateNick_method[1];
 extern int NameEntry_IsPrevState(void *, const char *);
 extern void *StringList_Find(void *, int);
 extern void PopupDialog_SetMode(void *, int);
@@ -29,7 +29,7 @@ void NameEntry_UpdateMessage(CursorScreen *s)
 {
     int step = s->step;
     s->y = 0.0f;
-    if (NameEntry_IsPrevState(s->state, D_089B7FA8)) {
+    if (NameEntry_IsPrevState(s->state, NameEntry_UpdateName_method)) {
         if (!s->nextField) {
             s->x = (float)(s->first * 18);
         } else {
@@ -37,7 +37,7 @@ void NameEntry_UpdateMessage(CursorScreen *s)
             if (last >= 4) last = 3;
             s->x = (float)(last * 18 + 80);
         }
-    } else if (NameEntry_IsPrevState(s->state, D_089B7FB0) == 1) {
+    } else if (NameEntry_IsPrevState(s->state, NameEntry_UpdateNick_method) == 1) {
         s->x = (float)(s->nick * 18);
     }
     s->active = 1;

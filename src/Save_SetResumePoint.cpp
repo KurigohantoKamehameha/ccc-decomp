@@ -5,8 +5,8 @@ extern "C" Actor *Actor_FindByKind(int);
 struct Save { char p[0x2C]; int f2C, f30, f34; char q[0x24]; int f5C; char q2[0x4C]; int fAC; char r[0xC16]; short fCC6; char r2[0x1D8]; float fEA0, fEA4, fEA8, fEAC; short fEB0[8]; };
 extern "C" {
 extern Save g_Save;
-extern float D_08B29650, D_08B29654, D_08B29658;
-extern int D_08B2965C;
+extern float g_ResumePosX, D_08B29654, g_ResumePosZ;
+extern int g_HasResumePoint;
 float Actor_GetYaw(Actor *);
 void Flag_Set(int, int);
 int Flag_Get(int);
@@ -25,10 +25,10 @@ extern "C" void Save_SetResumePoint(int mode, int a, int b)
         g_Save.fEA4 = 0;
         g_Save.fEA8 = 0;
         g_Save.fEAC = 0;
-        D_08B29650 = 0;
+        g_ResumePosX = 0;
         D_08B29654 = 0;
-        D_08B29658 = 0;
-        D_08B2965C = 0;
+        g_ResumePosZ = 0;
+        g_HasResumePoint = 0;
         g_Save.f5C |= 2;
         break;
     case 1:
@@ -42,10 +42,10 @@ extern "C" void Save_SetResumePoint(int mode, int a, int b)
             g_Save.f5C |= 1;
         }
         if (q) {
-            D_08B29650 = q->position.x;
+            g_ResumePosX = q->position.x;
             D_08B29654 = q->position.y;
-            D_08B29658 = q->position.z;
-            D_08B2965C = 1;
+            g_ResumePosZ = q->position.z;
+            g_HasResumePoint = 1;
         }
         break;
     case 2:

@@ -7,7 +7,7 @@ extern "C" {
 inline int Cc(BattleHud *d, int i) { HudSlot *p = d->f898; return p[i].d; }
 inline int C0(BattleHud *d, int i) { HudSlot *p = d->f898; return p[i].a; }
 
-extern unsigned char D_08A28460;
+extern unsigned char g_FoeSkill10Used;
 extern int g_LayoutHidden;
 extern void *g_Sound;
 void BattleUnit_TickEffects(BattleUnit *, void *);
@@ -35,7 +35,7 @@ int Battle_NextAction(Battle *b)
     if (b->actionIdx >= 6) {
         res = next = 1;
         b->turn++;
-        D_08A28460 = 0;
+        g_FoeSkill10Used = 0;
     }
     for (int i = 0; i < 2; i++) {
         BattleUnit *u = At(b->units, i);

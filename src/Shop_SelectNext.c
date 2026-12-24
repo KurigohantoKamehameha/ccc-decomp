@@ -9,14 +9,14 @@ void Shop_SelectNext(SelectScreen *s)
     if (candidate < 3) next = candidate;
     Layout_ResetParts(s->layout);
     if (current == 1) {
-        BindPart(s, D_08A28F4C, 1, next);
-        BindPart(s, D_08A28F4C, 0, current);
-        BindPart(s, D_08A28F58, 1, next);
-        BindPart(s, D_08A28F58, 0, current);
+        BindPart(s, g_ShopBgParts, 1, next);
+        BindPart(s, g_ShopBgParts, 0, current);
+        BindPart(s, g_ShopMenuFontParts, 1, next);
+        BindPart(s, g_ShopMenuFontParts, 0, current);
     } else {
-        BindPart(s, D_08A28F4C, 0, current);
-        BindPart(s, D_08A28F4C, 1, next);
-        BindPart(s, D_08A28F58, 0, current);
-        BindPart(s, D_08A28F58, 1, next);
+        BindPart(s, g_ShopBgParts, 0, current);
+        BindPart(s, g_ShopBgParts, 1, next);
+        BindPart(s, g_ShopMenuFontParts, 0, current);
+        BindPart(s, g_ShopMenuFontParts, 1, next);
     }
 }

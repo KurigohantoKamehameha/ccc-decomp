@@ -26,7 +26,7 @@ typedef struct {
     int height;
 } Surface;
 
-extern unsigned int D_08B655C0;
+extern unsigned int g_SurfaceFlagsAlways;
 extern Resource *TexBank_GetImage(int id);
 
 void Surface_SetResource(Surface *surface, int id)
@@ -34,7 +34,7 @@ void Surface_SetResource(Surface *surface, int id)
     surface->resourceId = id;
     surface->width = 0;
     surface->height = 0;
-    unsigned int clear = ~D_08B655C0;
+    unsigned int clear = ~g_SurfaceFlagsAlways;
     surface->flags &= clear;
     if (id == -1) return;
     Resource *resource = TexBank_GetImage(id);

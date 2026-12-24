@@ -1,3 +1,3 @@
-extern "C" void* D_08A28468;
+extern "C" void* g_BattleEffectLoader;
 extern "C" int BattleEffectLoader_IsCommonLoaded(void*);
-extern "C" int BattleEffect_IsCommonLoaded(void){ if (D_08A28468) return BattleEffectLoader_IsCommonLoaded(D_08A28468); return 0; }
+extern "C" int BattleEffect_IsCommonLoaded(void){ if (g_BattleEffectLoader) return BattleEffectLoader_IsCommonLoaded(g_BattleEffectLoader); return 0; }

@@ -9,7 +9,7 @@ void MainMenu_DisableFieldUi(void);
 void func_0888B2F0(void *);
 void Layout_ResetParts(void *);
 void Layout_PlayMotion(void *, int, int, int);
-extern const char *D_08A28BC8[4];
+extern const char *g_MainMenuTriggerParts[4];
 void Layout_ShowPartNamed(void *, const char *, bool);
 void Layout_ClearFade(void *);
 int MainMenu_CountRoundTriggers(S *);
@@ -21,7 +21,7 @@ int Layout_IsMotionStop(void *);
 bool MenuInput_IsCirclePressed(int);
 bool Flag_Get(int);
 void MainMenu_SetState(void *, const PMF &, bool);
-extern const PMF D_089B76C0, D_089B76C8, D_089B76D0, D_089B76D8, D_089B76E0;
+extern const PMF MainMenu_UpdateStatus_method, MainMenu_UpdateSg_method, MainMenu_UpdateEquip_method, MainMenu_UpdateItem_method, MainMenu_UpdateSave_method;
 bool MenuInput_IsCrossPressed(int);
 void Layout_StartFadeOut(void *, float, float);
 int MenuInput_SelectUpDownWrap(int *, int, int);
@@ -47,27 +47,27 @@ extern "C" void MainMenu_UpdateMain(S *s)
                 Layout_ResetParts(s->l120);
                 Layout_PlayMotion(s->l120, 0, 1, 0);
                 for (unsigned int i = 0; i < 4; i++)
-                    Layout_ShowPartNamed(s->l180, D_08A28BC8[i], true);
+                    Layout_ShowPartNamed(s->l180, g_MainMenuTriggerParts[i], true);
                 Layout_PlayMotion(s->l180, 0, 1, 0);
                 Layout_ClearFade(s->l180);
                 switch (MainMenu_CountRoundTriggers(s)) {
                 case 0:
-                    Layout_ShowPartNamed(s->l180, D_08A28BC8[1], true);
-                    Layout_ShowPartNamed(s->l180, D_08A28BC8[3], true);
-                    Layout_ShowPartNamed(s->l180, D_08A28BC8[0], false);
-                    Layout_ShowPartNamed(s->l180, D_08A28BC8[2], false);
+                    Layout_ShowPartNamed(s->l180, g_MainMenuTriggerParts[1], true);
+                    Layout_ShowPartNamed(s->l180, g_MainMenuTriggerParts[3], true);
+                    Layout_ShowPartNamed(s->l180, g_MainMenuTriggerParts[0], false);
+                    Layout_ShowPartNamed(s->l180, g_MainMenuTriggerParts[2], false);
                     break;
                 case 1:
-                    Layout_ShowPartNamed(s->l180, D_08A28BC8[0], true);
-                    Layout_ShowPartNamed(s->l180, D_08A28BC8[3], true);
-                    Layout_ShowPartNamed(s->l180, D_08A28BC8[1], false);
-                    Layout_ShowPartNamed(s->l180, D_08A28BC8[2], false);
+                    Layout_ShowPartNamed(s->l180, g_MainMenuTriggerParts[0], true);
+                    Layout_ShowPartNamed(s->l180, g_MainMenuTriggerParts[3], true);
+                    Layout_ShowPartNamed(s->l180, g_MainMenuTriggerParts[1], false);
+                    Layout_ShowPartNamed(s->l180, g_MainMenuTriggerParts[2], false);
                     break;
                 case 2:
-                    Layout_ShowPartNamed(s->l180, D_08A28BC8[0], true);
-                    Layout_ShowPartNamed(s->l180, D_08A28BC8[2], true);
-                    Layout_ShowPartNamed(s->l180, D_08A28BC8[1], false);
-                    Layout_ShowPartNamed(s->l180, D_08A28BC8[3], false);
+                    Layout_ShowPartNamed(s->l180, g_MainMenuTriggerParts[0], true);
+                    Layout_ShowPartNamed(s->l180, g_MainMenuTriggerParts[2], true);
+                    Layout_ShowPartNamed(s->l180, g_MainMenuTriggerParts[1], false);
+                    Layout_ShowPartNamed(s->l180, g_MainMenuTriggerParts[3], false);
                     break;
                 }
                 t.a = 0;
@@ -108,19 +108,19 @@ extern "C" void MainMenu_UpdateMain(S *s)
         if (ok) {
             switch (s->f48C) {
             case 0:
-                MainMenu_SetState(&s->st, D_089B76C0, false);
+                MainMenu_SetState(&s->st, MainMenu_UpdateStatus_method, false);
                 break;
             case 1:
-                MainMenu_SetState(&s->st, D_089B76C8, false);
+                MainMenu_SetState(&s->st, MainMenu_UpdateSg_method, false);
                 break;
             case 2:
-                MainMenu_SetState(&s->st, D_089B76D0, false);
+                MainMenu_SetState(&s->st, MainMenu_UpdateEquip_method, false);
                 break;
             case 3:
-                MainMenu_SetState(&s->st, D_089B76D8, false);
+                MainMenu_SetState(&s->st, MainMenu_UpdateItem_method, false);
                 break;
             case 4:
-                MainMenu_SetState(&s->st, D_089B76E0, false);
+                MainMenu_SetState(&s->st, MainMenu_UpdateSave_method, false);
                 break;
             }
         } else if (MenuInput_IsCrossPressed(1)) {

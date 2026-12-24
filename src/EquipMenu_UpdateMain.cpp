@@ -16,7 +16,7 @@ struct Name { const char *n; int id; };
 struct S { char p[0x50]; Layout l50; Surface sB0[5], s240[2], s2E0[2], s380[2], s420[6], s600[6], s7E0[2]; char f880[0x60]; List f8E0; Phase t; Chunk f91C; Scroll f930; char f9C0[0x130]; int fAF0, fAF4, fAF8, fAFC; };
 struct Handler { int a, b, c; };
 extern "C" {
-extern const char *D_08A29364, *D_08A2885C, *D_08A288C4[13]; extern const Name D_089B51E4[13]; extern int D_08A2D860; extern const unsigned int D_089BB8A4; extern const Handler D_089B4F40;
+extern const char *D_08A29364, *g_EquipMenuEqpColonPart, *g_EquipFontParts[13]; extern const Name D_089B51E4[13]; extern int g_EquipMenuPartsReady; extern const unsigned int g_SurfaceHidden; extern const Handler Equip_Unload_method;
 void Layout_Setup(Layout *, int, int, int, int, int); void Layout_SetFlags(Layout *, const char *); void Layout_SetPartOffset(Layout *, int, const Point *); int Layout_SetPartNamed(Layout *, const char *, int); void Layout_ShowPartImageNamed(Layout *, const char *, unsigned char); void MenuIndicator_Init(void *); void Surface_SetResource(Surface *, int); void func_0889CF2C(Scroll *); void EquipMenu_UpdateTab(S *); void Layout_PlayMotion(Layout *, int, int, int); void EquipMenu_SetParam(Phase *, const Args *); void Task_SetPhase(Phase *, int); int Layout_IsMotionStop(Layout *); int MenuInput_IsCirclePressed(int); void ListCursor_Reset(List *); int MenuInput_IsTrianglePressed(int); int Equip_GetSlot0(void); void Equip_ClearSlot0(void); int Equip_GetSlot1(void); void Equip_ClearSlot1(void); void Se_Play(int); int MenuInput_IsSquarePressed(int); int MenuInput_IsCrossPressed(int); int MenuInput_SelectUpDown(int *, int, int, int); void EquipMenu_BindMotionParts(S *); void Task_SetState(Phase *, const Handler *, int); void Layout_GetFrame(Layout *); int Layout_IsMotionStopAt(Layout *, int); void Layout_ResetParts(Layout *); void Layout_SkipToEnd(Layout *); void EquipMenu_HideIcons(S *); int Equip_CountOwnedValid(void); void ScrollBar_SetupEx(Scroll *, float, float, unsigned int, unsigned int, float, int, int); int PopupDialog_IsOpen(void *); int Equip_ListOwned(Item *, int, int); int Equip_IsEquipped(Item *); int Equip_IsSlot0Locked(void); void *Chunk_Find(Chunk *, int); void PopupDialog_SetText(void *, void *, int); int Equip_TrySetSlot0(Item *); int Equip_IsSlot1Locked(void); int Equip_TrySetSlot1(Item *); int Equip_IsSame(Item *, int); void MenuInput_ScrollList(int *, int *, int, int); int ListCursor_Update(List *, int, int, bool *); void ScrollBar_ToTop(Scroll *); void ScrollBar_ScrollDown(Scroll *, int); void ScrollBar_ToEnd(Scroll *); void ScrollBar_ScrollUp(Scroll *, int);
 }
 extern "C" void EquipMenu_UpdateMain(S *s) {
@@ -31,17 +31,17 @@ extern "C" void EquipMenu_UpdateMain(S *s) {
             Point v(0.0f, -2.0f);
             Layout_SetPartOffset(&s->l50, 0x2A, &v);
             for (unsigned int i = 0; i < 13; i++) Layout_SetPartNamed(&s->l50, D_089B51E4[i].n, D_089B51E4[i].id);
-            if (D_08A2D860 == 0) {
-                D_08A2D860 = 1;
-                D_08A288C4[12] = D_08A2885C;
+            if (g_EquipMenuPartsReady == 0) {
+                g_EquipMenuPartsReady = 1;
+                g_EquipFontParts[12] = g_EquipMenuEqpColonPart;
             }
-            for (unsigned int i = 0; i < 13; i++) Layout_ShowPartImageNamed(&s->l50, D_08A288C4[i], 0);
+            for (unsigned int i = 0; i < 13; i++) Layout_ShowPartImageNamed(&s->l50, g_EquipFontParts[i], 0);
             MenuIndicator_Init(s->f880);
             for (int i = 0; i < 5; i++) {
                 Point p0; p0.y = p0.x = 0.0f;
                 s->sB0[i].pos = p0;
                 s->sB0[i].SetF28(14);
-                s->sB0[i].Or(D_089BB8A4);
+                s->sB0[i].Or(g_SurfaceHidden);
                 Surface_SetResource(&s->sB0[i], 0x1340044);
                 s->sB0[i].On();
             }
@@ -76,12 +76,12 @@ extern "C" void EquipMenu_UpdateMain(S *s) {
                 Point p4; p4.y = p4.x = 0.0f;
                 s->s420[i].pos = p4;
                 s->s420[i].SetF28(14);
-                s->s420[i].Or(D_089BB8A4);
+                s->s420[i].Or(g_SurfaceHidden);
                 Surface_SetResource(&s->s420[i], 0x1340005);
                 s->s420[i].On();
                 s->s600[i].pos = p4;
                 s->s600[i].SetF28(14);
-                s->s600[i].Or(D_089BB8A4);
+                s->s600[i].Or(g_SurfaceHidden);
                 Surface_SetResource(&s->s600[i], 0x1340004);
                 s->s600[i].On();
             }
@@ -140,7 +140,7 @@ extern "C" void EquipMenu_UpdateMain(S *s) {
         Task_SetPhase(&s->t, 4);
         break;
     case 4:
-        if (Layout_IsMotionStop(&s->l50)) Task_SetState(&s->t, &D_089B4F40, 0);
+        if (Layout_IsMotionStop(&s->l50)) Task_SetState(&s->t, &Equip_Unload_method, 0);
         break;
     case 5:
         EquipMenu_BindMotionParts(s);

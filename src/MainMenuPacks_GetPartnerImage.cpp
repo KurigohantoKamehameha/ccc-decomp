@@ -1,3 +1,3 @@
-extern "C" void* D_08A28BE8;
+extern "C" void* g_MainMenuPacks;
 extern "C" int MainMenuPacks_GetPartnerId(void*);
-extern "C" int MainMenuPacks_GetPartnerImage(void){ if (D_08A28BE8) return MainMenuPacks_GetPartnerId(D_08A28BE8); return -1; }
+extern "C" int MainMenuPacks_GetPartnerImage(void){ if (g_MainMenuPacks) return MainMenuPacks_GetPartnerId(g_MainMenuPacks); return -1; }

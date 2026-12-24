@@ -9,7 +9,7 @@ extern char D_089B8E40[1];
 extern char D_089B8E60[1];
 extern char D_089B8E84[1];
 extern int g_TaskList;
-extern int D_08A2C9B8;
+extern int ReizyuLeo_vtable;
 int Layout_Setup();
 int Task_SetPriority();
 
@@ -21,7 +21,7 @@ int ReizyuLeo_LoadAssets(int param_1)
 
   List_Init(param_1,0);
   iVar2 = param_1 + 0x50;
-  *(undefined **)(param_1 + 0x44) = &D_08A2C9B8;
+  *(undefined **)(param_1 + 0x44) = &ReizyuLeo_vtable;
   Layout_Init(iVar2);
   iVar1 = LayoutRes_Load(D_089B8E40,0x447,1);
   if (((iVar1 != 0) &&

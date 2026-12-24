@@ -34,8 +34,8 @@ typedef struct {
     int file;
 } ScreenResources;
 
-extern char D_08A2CAE8[1];
-extern ScreenResources D_08B65598;
+extern char Shop_vtable[1];
+extern ScreenResources g_ShopFiles;
 extern int g_Sound;
 extern void MenuIndicator_Release(void *);
 extern void ScrollBar_Release(void *);
@@ -54,12 +54,12 @@ extern void Layout_Dtor(Layout *, int);
 void ShopScreen_Dtor(PanelScreen *screen, int flags)
 {
     if (!screen) return;
-    screen->vtable = D_08A2CAE8;
+    screen->vtable = Shop_vtable;
     MenuIndicator_Release(&screen->control);
     ScrollBar_Release(screen->memberD30);
     Layout_Release(&screen->foreground);
     Layout_Release(&screen->background);
-    ScreenResources *resources = &D_08B65598;
+    ScreenResources *resources = &g_ShopFiles;
     if (resources->file) {
         File_Free(resources->file);
         resources->file = 0;

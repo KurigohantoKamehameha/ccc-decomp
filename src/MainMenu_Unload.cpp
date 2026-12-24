@@ -13,13 +13,13 @@ M2C_UNK CharaAssets_Delete();
 M2C_UNK MainMenu_Release(M2C_UNK *);
 M2C_UNK MainMenuPacks_Delete();
 M2C_UNK SgPack_Delete();
-extern M2C_UNK D_08B65000;
+extern M2C_UNK g_MainMenu;
 
 void MainMenu_Unload(void) {
     SgPack_Delete();
     CharaAssets_Delete();
     MainMenuPacks_Delete();
-    MainMenu_Release(&D_08B65000);
+    MainMenu_Release(&g_MainMenu);
     ResTable_Remove(0x40B);
     ResTable_Remove(0x40A);
     ResTable_Remove(0x41D);

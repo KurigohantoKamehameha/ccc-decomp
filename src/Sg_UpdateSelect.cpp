@@ -4,7 +4,7 @@ struct Info { int a, b, c, d, e; unsigned char f, g, h; unsigned char i; void Re
 
 struct S { char p[0x50]; Layout lay; char q[0x180]; char seq[0x10]; int state; Info info; char r[0x64]; char f2C0[0x14]; int f2D4; char t[0x3630 - 0x2D8]; int f3630[27]; int f369C; };
 extern "C" {
-extern const char D_089B9200[1], D_089B9D18[1];
+extern const char Sg_UpdateClose_method[1], D_089B9D18[1];
 int MenuInput_IsCrossPressed(unsigned int); int MenuInput_IsCirclePressed(int); void Sg_SetState(void *, const char *, int); void Sg_SetPhase(void *, int); void Sg_SetParam(void *, Info *); char *Sg_GetCharaPakName(S *, int); void Pak_Request(char *, int, int, int, int);
 void Layout_PlayMotion(Layout *, int, bool, bool); int Layout_IsMotionStop(Layout *); int MenuInput_SelectUpDownWrap(Info *, int, int); void SgAsset_Request(void *, int, int); int Sg_IsAllUnlocked(S *); void Sg_RotateListForward(S *); void Sg_RotateListBack(S *);
 int Layout_GetFrame(Layout *); void Sg_RefreshListParts(S *); void Sg_RefreshUnlockedList(S *); int Pak_PendingCount(void); void Sg_LoadChara(S *, int); int SgAsset_IsLoaded(void *); void Layout_SetPartNamed(Layout *, const char *, int);
@@ -25,7 +25,7 @@ void Sg_UpdateSelect(S *s)
     switch (s->state) {
     case 0:
         if (MenuInput_IsCrossPressed(1)) {
-            Sg_SetState(s->seq, D_089B9200, 0);
+            Sg_SetState(s->seq, Sg_UpdateClose_method, 0);
         } else if (MenuInput_IsCirclePressed(3)) {
             char *name = Sg_GetCharaPakName(s, s->f3630[cur.a]);
             if (name) {

@@ -3,7 +3,7 @@
 typedef struct Side { void *u[2]; } Side;
 
 typedef struct Tab { int v[4]; } Tab;
-extern Tab D_08A2D670[2];
+extern Tab g_BattleBasePositions[2];
 extern void BattleUnit_SetState(void *, int, int);
 extern void BattleUnit_Show(void *, int, int, int);
 extern void Battle_GetBasePositions(Battle *, int, Tab *, Tab *);
@@ -16,6 +16,6 @@ void Battle_ResetToStart(Battle *o)
     BattleUnit_Show(s->u[0], 0, 3, 0);
     BattleUnit_Show(s->u[0], 1, 2, 0);
     BattleUnit_Show(s->u[0], 0, 0, 0);
-    Battle_GetBasePositions(o, 2, &D_08A2D670[0], &D_08A2D670[1]);
+    Battle_GetBasePositions(o, 2, &g_BattleBasePositions[0], &g_BattleBasePositions[1]);
     Battle_PlaceUnits(o, 2);
 }

@@ -8,7 +8,7 @@ struct S { char p[0x170]; Layout layout; char pad1D0[0x1054]; Sub sub; char q[0x
 extern "C" {
 extern int D_08A2D8B0, D_08A2D8B4, D_08A2D8B8, D_08A2D8BC, D_08A2D8C0;
 extern Vec2 D_08A2D8D0, D_08A2D8E0, D_08A2D8F0, D_08A2D900, D_08A2D910;
-extern float D_089BB8B0;
+extern float g_DefaultTextSize;
 int Layout_FindPart(Layout *, const char *);
 void Layout_GetPartPos(Layout *, int, Vec2 *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
@@ -33,8 +33,8 @@ extern "C" void InfoMatrix_DrawHeader(S *s, const char *t0, const char *t1, cons
         }
         if (!D_08A2D8B8) {
             D_08A2D8B8 = 1;
-            D_08A2D8F0.x = D_089BB8B0;
-            D_08A2D8F0.y = D_089BB8B0 + 4.0f;
+            D_08A2D8F0.x = g_DefaultTextSize;
+            D_08A2D8F0.y = g_DefaultTextSize + 4.0f;
         }
         if (!D_08A2D8BC) {
             D_08A2D8BC = 1;
@@ -44,8 +44,8 @@ extern "C" void InfoMatrix_DrawHeader(S *s, const char *t0, const char *t1, cons
         }
         if (!D_08A2D8C0) {
             D_08A2D8C0 = 1;
-            D_08A2D910.x = D_089BB8B0;
-            D_08A2D910.y = D_089BB8B0 + 12.0f;
+            D_08A2D910.x = g_DefaultTextSize;
+            D_08A2D910.y = g_DefaultTextSize + 12.0f;
         }
         A2 pos;
         pos.x = 0.0f;

@@ -1,7 +1,7 @@
 #include "game/funcs.h"
 struct T { char b[0xFC0]; };
 struct P2 { int a, b; };
-extern "C" struct T *D_08A290D0;
-extern "C" struct P2 D_08B655B8;
+extern "C" struct T *g_StatusMenu;
+extern "C" struct P2 g_StatusMenuText;
 extern "C" void StatusMenu_Ctor(struct T *);
-extern "C" bool StatusMenu_Open(void){ if (!D_08A290D0) { D_08B655B8.a = 0; D_08B655B8.b = 0; struct T *r = 0; struct T *p = (struct T *)Mem_New(0xFC0); if (p) { StatusMenu_Ctor(p); r = p; } D_08A290D0 = r; } return D_08A290D0 != 0; }
+extern "C" bool StatusMenu_Open(void){ if (!g_StatusMenu) { g_StatusMenuText.a = 0; g_StatusMenuText.b = 0; struct T *r = 0; struct T *p = (struct T *)Mem_New(0xFC0); if (p) { StatusMenu_Ctor(p); r = p; } g_StatusMenu = r; } return g_StatusMenu != 0; }

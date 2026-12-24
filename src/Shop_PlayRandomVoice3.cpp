@@ -3,7 +3,7 @@ extern "C" {
 
 extern int rand(void);
 extern void *g_Sound;
-extern const char *D_089BA514[1];
+extern const char *g_ShopVoices3[1];
 inline unsigned short rnd()
 {
   unsigned int s = (rand() * 0x343FD) + 0x269EC3;
@@ -17,7 +17,7 @@ extern void Shop_PlayRandomVoice3(void)
   unsigned int i = rnd() % 3u;
   new_var = 1;
   new_var2 = 0;
-  Sound_PlayVoice(g_Sound, (char *)(D_089BA514[i]), new_var, new_var2, 0, 0x7F);
+  Sound_PlayVoice(g_Sound, (char *)(g_ShopVoices3[i]), new_var, new_var2, 0, 0x7F);
 }
 
 }

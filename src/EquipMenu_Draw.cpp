@@ -15,36 +15,36 @@ struct S { char p[0x50]; Layout l50; Surface sB0[5], s240[2], s2E0[2], s380[2], 
 struct Handler { int a, b, c; };
 struct Actor;
 extern "C" {
-extern const Handler D_089B4F30; extern const unsigned int D_089BB8A4; extern const Color D_089BB8CC, D_089BB8C8; extern Point g_LayoutTextScale; extern const float D_089B85D8, D_089B85DC; extern const char D_089A7898[8]; extern const int D_089B5004[10];
-extern const char *D_08A288A0, *D_08A28850, *D_08A293D8, *D_08A288A4, *D_08A288A8, *D_08A288AC, *D_08A28854, *D_08A288B8, *D_08A288B0, *D_08A288B4, *D_08A288BC, *D_08A288C0, *D_08A2886C, *D_08A28868, *D_08A28858;
+extern const Handler EquipMenu_UpdateMain_method; extern const unsigned int g_SurfaceHidden; extern const Color g_StatUpColor, g_StatDownColor; extern Point g_LayoutTextScale; extern const float g_SmallDigitWidth, D_089B85DC; extern const char D_089A7898[8]; extern const int g_EquipDigitImages[10];
+extern const char *g_EquipMenuFont00Part, *g_EquipMenuEquioIcon00Part, *g_EquipSlotEmptyText, *g_EquipMenuFont03Part, *g_EquipMenuSharX00Part2, *g_EquipMenuSharNo0100Part, *g_EquipMenuEquipIcon03Part, *g_EquipEmptyText, *g_EquipMenuFont01Part, *g_EquipMenuFont02Part, *g_EquipMenuSharNo0600Part, *g_EquipMenuSharNo0601Part, *g_EquipMenuSharCsr00Part, *g_EquipMenuCsl01Part, *g_EquipMenuScrollbarPart;
 int EquipMenu_IsState(Phase *, const Handler &); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, Point *); Color Layout_GetPartColorNamed(Layout *, const char *); Item *Equip_GetSlot0(void); Item *Equip_GetSlot1(void); int Equip_IsEquipped(Item *); void Layout_DrawText(Layout *, const Point *, const Point *, const char *, unsigned int, int, int); int Equip_ListOwned(Item *, int, int); int Equip_IsNotEquipped(Item *); void Number_DrawEx(const int *, const Point *, const Point *, int, int, int, unsigned int, int, int, int, int); int EquipMenu_IsSecondListSelected(S *); int EquipMenu_IsFirstListSelected(S *); void EquipMenu_DrawDetail(S *, Item *); void Layout_DrawTextNamed(Layout *, const char *, const Point *, const char *, const Point *, int, int, unsigned int, bool); Actor *Actor_FindByKind(int); int Chara_GetMaxMp(Actor *); void EquipMenu_DrawNumber(S *, const Point *, int, unsigned int); int Equip_GetBoostedMpSlot0(Item *); int Equip_GetBoostedMpSlot1(Item *); void Layout_Draw(Layout *); void Layout_SetPartAlpha(Layout *, int, Color); void MenuIndicator_Draw(Layout *); void ScrollBar_SetAlphaFromColor(Scroll *, unsigned int); void ScrollBar_Draw(Scroll *); void PopupDialog_Draw(void *);
 }
 inline void LayoutView::SetC(Color c) { for (int i = 0; i < partCount; i++) Layout_SetPartAlpha(this, i, c); }
-inline void Surface::Hide() { f34 |= D_089BB8A4; }
-inline void Surface::Show() { f34 &= ~D_089BB8A4; }
+inline void Surface::Hide() { f34 |= g_SurfaceHidden; }
+inline void Surface::Show() { f34 &= ~g_SurfaceHidden; }
 inline void Rgb4(Color &c, int r, int g, int b) { c.r = r; c.g = g; c.b = b; }
 inline void Rgb(Color &c, unsigned int v) { Rgb4(c, v & 0xFF, (v >> 8) & 0xFF, (v >> 16) & 0xFF); }
 inline bool Tab(const Args &a, int k) { return a.tab == k; }
-inline Point Size9() { Point r(D_089B85D8, D_089B85DC); return r; }
+inline Point Size9() { Point r(g_SmallDigitWidth, D_089B85DC); return r; }
 extern "C" void EquipMenu_Draw(S *s) {
-    if (EquipMenu_IsState(&s->t, D_089B4F30)) {
+    if (EquipMenu_IsState(&s->t, EquipMenu_UpdateMain_method)) {
         Item *cur = 0;
         Point pos(0.0f, 0.0f);
-        Layout_GetPartPos(&s->l50, Layout_FindPart(&s->l50, D_08A288A0), &pos);
+        Layout_GetPartPos(&s->l50, Layout_FindPart(&s->l50, g_EquipMenuFont00Part), &pos);
         pos.x -= 8.0f;
-        Color col = Layout_GetPartColorNamed(&s->l50, D_08A288A0);
+        Color col = Layout_GetPartColorNamed(&s->l50, g_EquipMenuFont00Part);
         s->s420[0].Hide();
         s->s600[0].Hide();
         Point ip(0.0f, 0.0f);
-        Layout_GetPartPos(&s->l50, Layout_FindPart(&s->l50, D_08A28850), &ip);
-        Color ic = Layout_GetPartColorNamed(&s->l50, D_08A28850);
+        Layout_GetPartPos(&s->l50, Layout_FindPart(&s->l50, g_EquipMenuEquioIcon00Part), &ip);
+        Color ic = Layout_GetPartColorNamed(&s->l50, g_EquipMenuEquioIcon00Part);
         s->s420[0].pos = ip;
         s->s600[0].pos = ip;
         s->s420[0].SetC(ic.v);
         s->s600[0].SetC(ic.v);
         Args a = s->t.args;
         if (a.tab == 0) {
-            const char *name = D_08A293D8;
+            const char *name = g_EquipSlotEmptyText;
             Item *e = Equip_GetSlot0();
             unsigned int c = col.v;
             if (e) {
@@ -54,7 +54,7 @@ extern "C" void EquipMenu_Draw(S *s) {
             }
             Layout_DrawText(&s->l50, &pos, &g_LayoutTextScale, name, c, 0, 3);
         } else if (a.tab == 1) {
-            const char *name = D_08A293D8;
+            const char *name = g_EquipSlotEmptyText;
             Item *e = Equip_GetSlot1();
             unsigned int c = col.v;
             if (e) {
@@ -71,24 +71,24 @@ extern "C" void EquipMenu_Draw(S *s) {
             s->s600[i].Hide();
         }
         Point p0(0.0f, 0.0f);
-        Layout_GetPartPos(&s->l50, Layout_FindPart(&s->l50, D_08A288A4), &p0);
+        Layout_GetPartPos(&s->l50, Layout_FindPart(&s->l50, g_EquipMenuFont03Part), &p0);
         p0.x -= 8.0f;
-        Color c0 = Layout_GetPartColorNamed(&s->l50, D_08A288A4);
+        Color c0 = Layout_GetPartColorNamed(&s->l50, g_EquipMenuFont03Part);
         Point p1(0.0f, 0.0f);
-        Layout_GetPartPos(&s->l50, Layout_FindPart(&s->l50, D_08A288A8), &p1);
+        Layout_GetPartPos(&s->l50, Layout_FindPart(&s->l50, g_EquipMenuSharX00Part2), &p1);
         Point p2(0.0f, 0.0f);
-        Layout_GetPartPos(&s->l50, Layout_FindPart(&s->l50, D_08A288AC), &p2);
-        p2.x += D_089B85D8;
+        Layout_GetPartPos(&s->l50, Layout_FindPart(&s->l50, g_EquipMenuSharNo0100Part), &p2);
+        p2.x += g_SmallDigitWidth;
         p2.y -= 2.0f;
-        Color c2 = Layout_GetPartColorNamed(&s->l50, D_08A288AC);
+        Color c2 = Layout_GetPartColorNamed(&s->l50, g_EquipMenuSharNo0100Part);
         Item items[5];
         int n = Equip_ListOwned(items, 5, b.page);
         if (n <= 0) {
             Layout_DrawText(&s->l50, &p0, &g_LayoutTextScale, D_089A7898, c0.v, 0, 3);
         } else {
             Point p3(0.0f, 0.0f);
-            Layout_GetPartPos(&s->l50, Layout_FindPart(&s->l50, D_08A28854), &p3);
-            Color c3 = Layout_GetPartColorNamed(&s->l50, D_08A28854);
+            Layout_GetPartPos(&s->l50, Layout_FindPart(&s->l50, g_EquipMenuEquipIcon03Part), &p3);
+            Color c3 = Layout_GetPartColorNamed(&s->l50, g_EquipMenuEquipIcon03Part);
             for (int i = 0; i < n && i < 5; i++) {
                 unsigned int c = c0.v; if (i == b.cur) c = ((c0.a << 24) | 0x4C4C06);
                 Layout_DrawText(&s->l50, &p0, &g_LayoutTextScale, items[i].name, c, 0, 3);
@@ -107,7 +107,7 @@ extern "C" void EquipMenu_Draw(S *s) {
                 int num = items[i].fB8;
                 unsigned int k = c2.v; if (i == b.cur) k = ((c2.a << 24) | 0x4C4C06);
                 Point sz;
-                Number_DrawEx(D_089B5004, &(sz = Size9()), &p2, num, 1, 1, k, 1, 15, 0, 0);
+                Number_DrawEx(g_EquipDigitImages, &(sz = Size9()), &p2, num, 1, 1, k, 1, 15, 0, 0);
                 p2.y += 21.0f;
             }
             if (EquipMenu_IsSecondListSelected(s)) {
@@ -122,13 +122,13 @@ extern "C" void EquipMenu_Draw(S *s) {
             int m = s->l50.motion;
             if (m == 5 || m == 6 || m == 7) on = true;
             Item *e0 = Equip_GetSlot0();
-            const char *n0 = D_08A288B8;
+            const char *n0 = g_EquipEmptyText;
             if (e0) n0 = e0->name;
-            Layout_DrawTextNamed(&s->l50, D_08A288B0, &g_LayoutTextScale, n0, &off, 0, 3, 0xFF4C4C06, on ? Tab(d, 0) : false);
+            Layout_DrawTextNamed(&s->l50, g_EquipMenuFont01Part, &g_LayoutTextScale, n0, &off, 0, 3, 0xFF4C4C06, on ? Tab(d, 0) : false);
             Item *e1 = Equip_GetSlot1();
-            const char *n1 = D_08A288B8;
+            const char *n1 = g_EquipEmptyText;
             if (e1) n1 = e1->name;
-            Layout_DrawTextNamed(&s->l50, D_08A288B4, &g_LayoutTextScale, n1, &off, 0, 3, 0xFF4C4C06, on ? Tab(d, 1) : false);
+            Layout_DrawTextNamed(&s->l50, g_EquipMenuFont02Part, &g_LayoutTextScale, n1, &off, 0, 3, 0xFF4C4C06, on ? Tab(d, 1) : false);
             if (d.tab == 0) EquipMenu_DrawDetail(s, e0);
             else if (d.tab == 1) EquipMenu_DrawDetail(s, e1);
         }
@@ -138,36 +138,36 @@ extern "C" void EquipMenu_Draw(S *s) {
             Actor *act = Actor_FindByKind(0);
             if (act) hp = Chara_GetMaxMp(act);
             Point q(0.0f, 0.0f);
-            Layout_GetPartPos(&s->l50, Layout_FindPart(&s->l50, D_08A288BC), &q);
+            Layout_GetPartPos(&s->l50, Layout_FindPart(&s->l50, g_EquipMenuSharNo0600Part), &q);
             q.x -= 12.0f;
-            Color c = Layout_GetPartColorNamed(&s->l50, D_08A288BC);
+            Color c = Layout_GetPartColorNamed(&s->l50, g_EquipMenuSharNo0600Part);
             EquipMenu_DrawNumber(s, &q, hp, c.v);
             int v = 0;
             if (cur) {
                 if (d.tab == 0) v = Equip_GetBoostedMpSlot0(cur);
                 else v = Equip_GetBoostedMpSlot1(cur);
             }
-            Layout_GetPartPos(&s->l50, Layout_FindPart(&s->l50, D_08A288C0), &q);
+            Layout_GetPartPos(&s->l50, Layout_FindPart(&s->l50, g_EquipMenuSharNo0601Part), &q);
             q.x -= 12.0f;
-            c = Layout_GetPartColorNamed(&s->l50, D_08A288C0);
+            c = Layout_GetPartColorNamed(&s->l50, g_EquipMenuSharNo0601Part);
             if (!Equip_IsEquipped(cur)) {
-                if (v < hp) Rgb(c, D_089BB8CC.v);
-                else if (hp < v) Rgb(c, D_089BB8C8.v);
+                if (v < hp) Rgb(c, g_StatUpColor.v);
+                else if (hp < v) Rgb(c, g_StatDownColor.v);
             }
             EquipMenu_DrawNumber(s, &q, v, c.v);
         }
     }
     Layout_Draw(&s->l50);
     {
-    const char *name = D_08A2886C;
-    if (!EquipMenu_IsSecondListSelected(s)) name = D_08A28868;
+    const char *name = g_EquipMenuSharCsr00Part;
+    if (!EquipMenu_IsSecondListSelected(s)) name = g_EquipMenuCsl01Part;
     Point r(0.0f, 0.0f);
     Layout_GetPartPos(&s->l50, Layout_FindPart(&s->l50, name), &r);
     Color rc = Layout_GetPartColorNamed(&s->l50, name);
     s->f880.SetPos(r);
     s->f880.SetC(rc);
     MenuIndicator_Draw(&s->f880);
-    Color bc = Layout_GetPartColorNamed(&s->l50, D_08A28858);
+    Color bc = Layout_GetPartColorNamed(&s->l50, g_EquipMenuScrollbarPart);
     ScrollBar_SetAlphaFromColor(&s->f930, bc.v);
     ScrollBar_Draw(&s->f930);
     }

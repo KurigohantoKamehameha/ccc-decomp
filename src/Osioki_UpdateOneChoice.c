@@ -23,7 +23,7 @@ typedef struct {
 } Screen;
 
 extern unsigned int g_LayoutHidden;
-extern int D_08A28D20;
+extern int g_OsiokiChoice;
 extern int Layout_IsMotionStop(Layout *);
 extern void Layout_TryPlayMotion(Layout *, int, unsigned char, unsigned char);
 extern void Osioki_SetPhase(Property *, int);
@@ -61,7 +61,7 @@ void Osioki_UpdateOneChoice(Screen *screen)
             break;
         }
         Layout_PlayMotion(&screen->front, 4, 0, 0);
-        D_08A28D20 = 0;
+        g_OsiokiChoice = 0;
         Osioki_SetPhase(&screen->property, 2);
         Osioki_PlayEffect(screen->firstObject);
         break;

@@ -24,8 +24,8 @@ short SkillData_Get04(int);
 bool Battle_CanUseHougu(int);
 int BattleHud_DrawSprite(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
 void BattleHud_DrawSkillRow(int, int, int, int, int, int, int, int, int, Actor *, bool, int);
-extern bool D_08A2868C;
-extern int D_08A28690;
+extern bool g_BattleHelpVisible;
+extern int g_BattleHelpMode;
 int BattleHud_CountSupport(int);
 void Text_DrawFormatted(float, float, float, float, int, int, int, int, int, int, const char *, int, int, int, int, int, int, int, int);
 void Layout_SetPartAlpha(void *, int, LocalColor);
@@ -107,9 +107,9 @@ extern "C" void BattleHud_DrawSupport(S *s)
         }
         if (empty)
         {
-            D_08A2868C = true;
-            D_08A28690 = 0;
-            D_08A28690 |= 0x10;
+            g_BattleHelpVisible = true;
+            g_BattleHelpMode = 0;
+            g_BattleHelpMode |= 0x10;
         }
     }
     else

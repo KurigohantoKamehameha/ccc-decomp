@@ -7,7 +7,7 @@ typedef struct {
     int selection;
 } Menu;
 
-extern int D_08A287A0, D_08A287A4;
+extern int g_DialogText, g_DialogTextSize;
 
 void PopupDialog_SetMode(Menu *menu, int mode)
 {
@@ -28,7 +28,7 @@ void PopupDialog_SetMode(Menu *menu, int mode)
     case 5:
     case 6:
         menu->selection = menu->mode != 3;
-        FileRef_Set(menu, D_08A287A0, D_08A287A4);
+        FileRef_Set(menu, g_DialogText, g_DialogTextSize);
         break;
     }
 }

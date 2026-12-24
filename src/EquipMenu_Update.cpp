@@ -25,7 +25,7 @@ struct S { char p[0x50]; char l50[0x60]; Surface surf[25]; char l880[0x6C]; char
 extern "C" {
 void EquipMenu_CallState(void *, S *);
 int EquipMenu_IsSecondListSelected(S *);
-extern const char *D_08A28864, *D_08A28868, *D_08A28860, *D_08A2886C, *D_08A28844, *D_08A28848, *D_08A2884C, *D_08A2885C, *D_08A2889C, *D_08A28858;
+extern const char *g_EquipMenuShar32x3210Part, *g_EquipMenuCsl01Part, *g_EquipMenuShar32x3203Part, *g_EquipMenuSharCsr00Part, *g_EquipMenuEquipIcon01Part, *g_EquipMenuEquipIcon02Part, *g_EquipMenuCodeIcon00Part, *g_EquipMenuEqpColonPart, *g_EquipMenuSharX00Part, *g_EquipMenuScrollbarPart;
 void Layout_SetPartOffsetNamed(void *, const char *, P2 *);
 void Layout_Update(void *);
 void MenuIndicator_Update(void *);
@@ -46,12 +46,12 @@ extern "C" void EquipMenu_Update(S *s)
     Slot slots[5];
     if (!EquipMenu_IsSecondListSelected(s)) {
         P2 p(0.0f, cur->f10 * 23.0f);
-        Layout_SetPartOffsetNamed(s->l50, D_08A28864, &p);
-        Layout_SetPartOffsetNamed(s->l50, D_08A28868, &p);
+        Layout_SetPartOffsetNamed(s->l50, g_EquipMenuShar32x3210Part, &p);
+        Layout_SetPartOffsetNamed(s->l50, g_EquipMenuCsl01Part, &p);
     } else {
         P2 p(0.0f, (float)cur->f4 * 21.0f);
-        Layout_SetPartOffsetNamed(s->l50, D_08A28860, &p);
-        Layout_SetPartOffsetNamed(s->l50, D_08A2886C, &p);
+        Layout_SetPartOffsetNamed(s->l50, g_EquipMenuShar32x3203Part, &p);
+        Layout_SetPartOffsetNamed(s->l50, g_EquipMenuSharCsr00Part, &p);
     }
     Layout_Update(s->l50);
     MenuIndicator_Update(s->l880);
@@ -59,27 +59,27 @@ extern "C" void EquipMenu_Update(S *s)
     Equip_ListOwned(slots, 5, cur->f0);
     {
         P2 p(0.0f, 0.0f);
-        Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, D_08A28844), &p);
+        Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, g_EquipMenuEquipIcon01Part), &p);
         s->surf[5].pos = p;
         s->surf[7].pos = p;
-        Color c = Layout_GetPartColorNamed(s->l50, D_08A28844);
+        Color c = Layout_GetPartColorNamed(s->l50, g_EquipMenuEquipIcon01Part);
         s->surf[5].SetAlpha(c);
         s->surf[7].SetIf(Equip_GetSlot0(), c);
     }
     {
         P2 p(0.0f, 0.0f);
-        Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, D_08A28848), &p);
+        Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, g_EquipMenuEquipIcon02Part), &p);
         s->surf[6].pos = p;
         s->surf[8].pos = p;
-        Color c = Layout_GetPartColorNamed(s->l50, D_08A28848);
+        Color c = Layout_GetPartColorNamed(s->l50, g_EquipMenuEquipIcon02Part);
         s->surf[6].SetAlpha(c);
         s->surf[8].SetIf(Equip_GetSlot1(), c);
     }
     {
         P2 p(0.0f, 0.0f);
-        Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, D_08A2884C), &p);
+        Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, g_EquipMenuCodeIcon00Part), &p);
         s->surf[9].pos = p;
-        Color c = Layout_GetPartColorNamed(s->l50, D_08A2884C);
+        Color c = Layout_GetPartColorNamed(s->l50, g_EquipMenuCodeIcon00Part);
         s->surf[9].SetAlpha(c);
         P2 q(p.x, p.y + 20.0f);
         s->surf[10].pos = q;
@@ -87,17 +87,17 @@ extern "C" void EquipMenu_Update(S *s)
         s->surf[10].SetAlpha(d);
     }
     {
-        Color c = Layout_GetPartColorNamed(s->l50, D_08A2885C);
+        Color c = Layout_GetPartColorNamed(s->l50, g_EquipMenuEqpColonPart);
         s->surf[23].SetB(c.v);
         s->surf[24].D5(c.v >> 24);
         P2 p(0.0f, 0.0f);
-        Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, D_08A2885C), &p);
+        Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, g_EquipMenuEqpColonPart), &p);
         s->surf[23].pos = p;
         p.y += 23.0f;
         s->surf[24].pos = p;
     }
     {
-        Color c = Layout_GetPartColorNamed(s->l50, D_08A2889C);
+        Color c = Layout_GetPartColorNamed(s->l50, g_EquipMenuSharX00Part);
         int i = 0;
         while (i <= 4) {
             s->surf[i].SetAlpha(c);
@@ -106,7 +106,7 @@ extern "C" void EquipMenu_Update(S *s)
     }
     {
         P2 p(0.0f, 0.0f);
-        Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, D_08A28858), &p);
+        Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, g_EquipMenuScrollbarPart), &p);
         ScrollBar_SetPos(s->f930, &p);
     }
     if (s->fB00 == 1)

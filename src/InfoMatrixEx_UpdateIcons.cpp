@@ -4,7 +4,7 @@ extern "C" {
 
 #include "game/menu_icons.h"
 
-extern const int D_089B69F8[12];
+extern const int g_InfoMatrixIconImages[12];
 extern int InfoMatrix_CheckRule(void *, int, int);
 
 static inline int ImageIndex(int value, const int &minimum, const unsigned int &maximum)
@@ -28,23 +28,23 @@ void InfoMatrixEx_UpdateIcons(IconMenu *menu)
     }
     if (InfoMatrix_CheckRule(menu->records, 16, selection)) {
         int index = ImageIndex(menu->images[0], 0, 11);
-        Surface_SetResource(&menu->icons[0], D_089B69F8[index]);
+        Surface_SetResource(&menu->icons[0], g_InfoMatrixIconImages[index]);
     }
     if (InfoMatrix_CheckRule(menu->records, 17, selection)) {
         int index = ImageIndex(menu->images[1], 0, 11);
-        Surface_SetResource(&menu->icons[1], D_089B69F8[index]);
+        Surface_SetResource(&menu->icons[1], g_InfoMatrixIconImages[index]);
     }
     if (InfoMatrix_CheckRule(menu->records, 18, selection)) {
         int index = ImageIndex(menu->images[2], 0, 11);
-        Surface_SetResource(&menu->icons[2], D_089B69F8[index]);
+        Surface_SetResource(&menu->icons[2], g_InfoMatrixIconImages[index]);
     }
     if (InfoMatrix_CheckRule(menu->records, 19, selection)) {
         int index = ImageIndex(menu->images[3], 0, 11);
-        Surface_SetResource(&menu->icons[3], D_089B69F8[index]);
+        Surface_SetResource(&menu->icons[3], g_InfoMatrixIconImages[index]);
     }
     if (InfoMatrix_CheckRule(menu->records, 20, selection)) {
         int index = ImageIndex(menu->images[4], 0, 11);
-        Surface_SetResource(&menu->icons[4], D_089B69F8[index]);
+        Surface_SetResource(&menu->icons[4], g_InfoMatrixIconImages[index]);
     }
 }
 

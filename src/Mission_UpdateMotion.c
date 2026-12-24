@@ -22,7 +22,7 @@ typedef struct {
 
 extern const char D_089B7DA4[1];
 extern const char D_089B7DAC[1];
-extern const StateHandler D_089B7D30;
+extern const StateHandler Mission_Unload_method;
 extern void Mission_SetPhase(Sequence *, int);
 extern void Mission_SetState(Sequence *, const StateHandler *, unsigned char);
 
@@ -46,7 +46,7 @@ void Mission_UpdateMotion(Menu *menu)
         }
         break;
     case 2:
-        Mission_SetState(&menu->sequence, &D_089B7D30, 0);
+        Mission_SetState(&menu->sequence, &Mission_Unload_method, 0);
         break;
     }
 }

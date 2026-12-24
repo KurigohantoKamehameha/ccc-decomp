@@ -13,12 +13,12 @@ struct V
   char pad[0xB0];
   struct V2 e[5];
 };
-extern int D_089BB8A4;
+extern int g_SurfaceHidden;
 extern void EquipMenu_HideIcons(struct V *s)
 {
   for (int i = 0; i < 5; i++)
   {
-    (*(s->e - (-i))).f |= D_089BB8A4;
+    (*(s->e - (-i))).f |= g_SurfaceHidden;
   }
 
 }

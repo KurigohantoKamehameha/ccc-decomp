@@ -13,9 +13,9 @@ typedef struct {
     int step;
 } Menu;
 
-extern AssetBuffer D_08B654F8;
-extern char D_089B8630[1];
-extern char D_089B8650[1];
+extern AssetBuffer g_OptionMenuText;
+extern char OptionMenu_UpdateOpen_method[1];
+extern char OptionMenu_Unload_method[1];
 extern char D_089B87D8[1];
 extern char D_089B8748[1];
 extern char D_089B8764[1];
@@ -30,24 +30,24 @@ void OptionMenu_LoadAssets(Menu *menu)
     int step = menu->step;
     switch (step) {
     case 0:
-        D_08B654F8.data = 0;
-        D_08B654F8.size = 0;
+        g_OptionMenuText.data = 0;
+        g_OptionMenuText.size = 0;
         if (!LayoutRes_Load(D_089B8748, 0x415, (void *)1) ||
             !LayoutRes_Load(D_089B8764, 0x416, (void *)1) ||
             !ResTable_Add(D_089B8780, 0x415) ||
             !ResTable_Add(D_089B879C, 0x416) ||
             !TexBank_Load(D_089B87B8, 0x13B, 0)) {
-            OptionMenu_SetState(menu->sequence, D_089B8650, 0);
+            OptionMenu_SetState(menu->sequence, OptionMenu_Unload_method, 0);
         } else {
             OptionMenu_SetPhase(menu->sequence, 1);
         }
         break;
     case 1:
-        if (!FileRef_Load(D_089B87D8, &D_08B654F8.data, &D_08B654F8.size)) {
-            OptionMenu_SetState(menu->sequence, D_089B8650, 0);
+        if (!FileRef_Load(D_089B87D8, &g_OptionMenuText.data, &g_OptionMenuText.size)) {
+            OptionMenu_SetState(menu->sequence, OptionMenu_Unload_method, 0);
         } else {
-            FileRef_Set(&menu->buffer, D_08B654F8.data, D_08B654F8.size);
-            OptionMenu_SetState(menu->sequence, D_089B8630, 0);
+            FileRef_Set(&menu->buffer, g_OptionMenuText.data, g_OptionMenuText.size);
+            OptionMenu_SetState(menu->sequence, OptionMenu_UpdateOpen_method, 0);
         }
         break;
     }

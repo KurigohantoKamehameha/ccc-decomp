@@ -8,9 +8,9 @@ typedef struct {
     int pad8C, field90, field94, field98, field9C, fieldA0, fieldA4, fieldA8, fieldAC;
 } State;
 
-extern "C" const char D_08A2CB78[1];
-extern "C" void *D_08A29200;
-extern "C" unsigned int D_08A29204;
+extern "C" const char Title_vtable[1];
+extern "C" void *g_TitleText;
+extern "C" unsigned int g_TitleTextSize;
 extern "C" int rand(void);
 extern "C" void FileBuf_Ctor(void *);
 extern "C" void FileRef_Set(void *, void *, unsigned int);
@@ -32,7 +32,7 @@ struct Rng {
 extern "C" State *Title_Ctor(State *state)
 {
     List_Init(state, 0);
-    state->type = D_08A2CB78;
+    state->type = Title_vtable;
     void *buffer = state->buffer;
     FileBuf_Ctor(buffer);
     state->field60 = 0;
@@ -58,6 +58,6 @@ extern "C" State *Title_Ctor(State *state)
     for (unsigned int index = 0; index < 6; ++index) {
         state->fields[index] = 0;
     }
-    FileRef_Set(buffer, D_08A29200, D_08A29204);
+    FileRef_Set(buffer, g_TitleText, g_TitleTextSize);
     return state;
 }

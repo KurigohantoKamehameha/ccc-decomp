@@ -6,9 +6,9 @@ typedef struct {
     unsigned int flags;
 } Cache;
 
-extern Cache D_08B64E50;
-extern void *D_08A28470;
-extern int D_08A28474;
+extern Cache g_BattleMem;
+extern void *g_BattleMemBase;
+extern int g_BattleMemSize;
 
 extern int VolatileMem_IsLocked(void);
 extern int VolatileMem_Lock(void **data, int *size);
@@ -18,29 +18,29 @@ int BattleMem_Lock(void)
     if (VolatileMem_IsLocked()) {
         return 1;
     }
-    if (!VolatileMem_Lock(&D_08A28470, &D_08A28474)) {
+    if (!VolatileMem_Lock(&g_BattleMemBase, &g_BattleMemSize)) {
     failure:
         return 0;
     }
 
-    void *data = D_08A28470;
-    int size = D_08A28474;
-    if (!D_08B64E50.data) {
+    void *data = g_BattleMemBase;
+    int size = g_BattleMemSize;
+    if (!g_BattleMem.data) {
         if (data) {
-            D_08B64E50.data = data;
-            D_08B64E50.size = size;
-            D_08B64E50.used = 0;
+            g_BattleMem.data = data;
+            g_BattleMem.size = size;
+            g_BattleMem.used = 0;
         } else {
-            D_08B64E50.data = Mem_NewArray(size);
-            if (D_08B64E50.data) {
-                D_08B64E50.size = size;
-                D_08B64E50.used = 0;
-                D_08B64E50.flags |= 1;
+            g_BattleMem.data = Mem_NewArray(size);
+            if (g_BattleMem.data) {
+                g_BattleMem.size = size;
+                g_BattleMem.used = 0;
+                g_BattleMem.flags |= 1;
             }
         }
     }
 
-    unsigned char valid = D_08B64E50.data != 0;
+    unsigned char valid = g_BattleMem.data != 0;
     if (!(valid & 0xFF)) {
         goto failure;
     }

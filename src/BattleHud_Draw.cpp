@@ -9,7 +9,7 @@ struct Rect { float x, y, w, h; };
 
 extern "C" {
 extern const char D_089B1854[1], D_089B1860[1], D_089B186C[1], D_089B1878[1];
-extern const int D_089B182C[10];
+extern const int g_BattleHudDigitImages[10];
 void Layout_ShowPartNamed(void *, const char *, bool);
 void Layout_SetPartNamed(void *, const char *, int);
 bool Battle_ShowsTurnLimit(void);
@@ -46,7 +46,7 @@ extern "C" void BattleHud_Draw(BattleHud *s)
             else if (n < 0)
                 n = 0;
             Layout_ShowPartNamed(s, D_089B1854, true);
-            Layout_SetPartNamed(s, D_089B1854, D_089B182C[n]);
+            Layout_SetPartNamed(s, D_089B1854, g_BattleHudDigitImages[n]);
             Layout_ShowPartNamed(s, D_089B1860, false);
             Layout_ShowPartNamed(s, D_089B186C, false);
             Layout_SetPartNamed(s, D_089B1878, 0x1F400C0);
@@ -59,8 +59,8 @@ extern "C" void BattleHud_Draw(BattleHud *s)
                 n = 99;
             int hi = n / 10;
             n = n % 10;
-            Layout_SetPartNamed(s, D_089B186C, D_089B182C[hi]);
-            Layout_SetPartNamed(s, D_089B1860, D_089B182C[n]);
+            Layout_SetPartNamed(s, D_089B186C, g_BattleHudDigitImages[hi]);
+            Layout_SetPartNamed(s, D_089B1860, g_BattleHudDigitImages[n]);
             Layout_SetPartNamed(s, D_089B1878, 0x1F400BF);
         }
     } else {

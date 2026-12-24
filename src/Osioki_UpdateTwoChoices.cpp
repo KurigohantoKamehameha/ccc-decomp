@@ -29,7 +29,7 @@ struct SelectionScreen {
 
 extern "C" {
 extern unsigned int g_LayoutHidden;
-extern int D_08A28D20;
+extern int g_OsiokiChoice;
 extern int Layout_IsMotionStop(Layout *);
 extern void Layout_TryPlayMotion(Layout *, int, unsigned char, unsigned char);
 extern void Osioki_SetPhase(SelectionProperty *, int);
@@ -74,7 +74,7 @@ extern "C" void Osioki_UpdateTwoChoices(SelectionScreen *screen)
         if (MenuInput_IsCirclePressed(0x223)) {
             Layout_PlayMotion(&screen->front, 5, 0, 0);
             Selection *value = &screen->property.current;
-            D_08A28D20 = value->index;
+            g_OsiokiChoice = value->index;
             Osioki_SetPhase(&screen->property, 2);
             switch (value->index) {
             case 0:

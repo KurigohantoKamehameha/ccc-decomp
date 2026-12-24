@@ -11,10 +11,10 @@ extern "C" {
 #endif
 M2C_UNK FieldMap_NewModels(void *);
 M2C_UNK func_0895BD24(void *);
-extern M2C_UNK D_08A2C518;
+extern M2C_UNK FieldMap_vtable;
 
 void *FieldMap_Ctor(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0x7C) = &D_08A2C518;
+    M2C_FIELD(arg0, M2C_UNK **, 0x7C) = &FieldMap_vtable;
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     func_0895BD24(((void *)((s8 *)arg0 + 0xC)));

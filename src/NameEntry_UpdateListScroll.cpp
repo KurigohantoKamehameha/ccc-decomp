@@ -4,14 +4,14 @@ extern "C" {
 struct Pad { int f[0x20]; };
 struct Pos { int row, col; };
 struct S { char p[0x60]; Layout lay; char padC0[0x130]; char bar[0x9C]; char f28C[0x10]; int f29C, f2A0, f2A4; char seq[0x48]; char f2F0[0x20]; Pos cur, prev; char q[0x18]; int f338, f33C; unsigned char f340; unsigned char f341; unsigned char f342; };
-extern Pad g_Pad; extern const char D_089B7FB8[1], D_089B8364[1], D_089B8354[1];
+extern Pad g_Pad; extern const char NameEntry_UpdateMessage_method[1], D_089B8364[1], D_089B8354[1];
 int NameEntry_IsState(void *, const char *); int Pad_IsMenuRepeat(Pad *, int); void Se_Play(int); int NameEntry_FindKanjiRow(S *, int, int *); void ScrollBar_ScrollDown(void *, int); void ScrollBar_ScrollUp(void *, int); void ScrollBar_ToTop(void *); void ScrollBar_ToEnd(void *); int CharTable_GetRowLength(void *, int); int NameEntry_GetScrollRows(S *); void Layout_ShowPartNamed(Layout *, const char *, int); void Layout_SetPartOffsetNamed(Layout *, const char *, void *);
 }
 inline int Abs(int x) { int r = x; if ((float)r < 0.0f) r = -x; return r; }
 inline bool Same(const Pos &a, const Pos &b) { return a.row == b.row && a.col == b.col; }
 extern "C" void NameEntry_UpdateListScroll(S *s)
 {
-    if (NameEntry_IsState(s->seq, D_089B7FB8))
+    if (NameEntry_IsState(s->seq, NameEntry_UpdateMessage_method))
         return;
     if (s->f342)
         return;

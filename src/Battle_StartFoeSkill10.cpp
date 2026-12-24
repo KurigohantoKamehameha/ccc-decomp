@@ -2,7 +2,7 @@
 #include "game/battle.h"
 #include "game/battle_hud.h"
 extern "C" {
-extern unsigned char D_08A28460;
+extern unsigned char g_FoeSkill10Used;
 int Chara_GetSkill(struct Actor *, int, int, int);
 struct Battle;
 void Battle_StartSkill(Battle *, int, int);
@@ -25,7 +25,7 @@ void BattleHud_SetHelpText(BattleHudView *, const char *, int);
 void BattleUnit_StartAction(BattleUnitView *, int);
 void Battle_StartFoeSkill10(Battle *b)
 {
-    D_08A28460 = 1;
+    g_FoeSkill10Used = 1;
     Units *u = ((Units *)b->units);
     int id = Chara_GetSkill(u->foe->actor, 10, 1, 0);
     if (id != -1) {

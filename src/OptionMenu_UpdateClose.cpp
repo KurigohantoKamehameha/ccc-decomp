@@ -17,7 +17,7 @@ s32 Binder_IsSwitching();
 M2C_UNK Binder_UseSavedData(s32);
 M2C_UNK OptionMenu_SetState(void *, M2C_UNK *, M2C_UNK);
 M2C_UNK OptionMenu_SetPhase(void *, M2C_UNK);
-extern M2C_UNK D_089B8650;
+extern M2C_UNK OptionMenu_Unload_method;
 
 void OptionMenu_UpdateClose(void *arg0) {
     s32 temp_a0;
@@ -31,7 +31,7 @@ void OptionMenu_UpdateClose(void *arg0) {
         break;
     case 1:
         if ((Layout_IsMotionStop(((void *)((s8 *)arg0 + 0x50))) != 0) && (Binder_IsSwitching() == 0)) {
-            OptionMenu_SetState(((void *)((s8 *)arg0 + 0x85C)), &D_089B8650, 0);
+            OptionMenu_SetState(((void *)((s8 *)arg0 + 0x85C)), &OptionMenu_Unload_method, 0);
         }
         break;
     }

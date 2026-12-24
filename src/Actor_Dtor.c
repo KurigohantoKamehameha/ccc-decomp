@@ -1,6 +1,6 @@
 #include "game/funcs.h"
 #include "game/actor.h"
-extern int D_08A2C498;
+extern int Actor_vtable;
 int __vec_delete();
 int Actor_FreePartFades();
 int CharaAnimPaks_Dtor();
@@ -16,7 +16,7 @@ void Actor_Dtor(struct Actor *param_1,unsigned int param_2)
 
 {
   if (param_1 != (void *)0x0) {
-    param_1->vtable = &D_08A2C498;
+    param_1->vtable = &Actor_vtable;
     if (param_1->fx != (void *)0x0) {
       Effect_Delete(param_1->fx);
       param_1->fx = 0;

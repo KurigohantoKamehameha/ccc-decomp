@@ -6,7 +6,7 @@ extern void Gallery_CallState(void *, State *);
 extern void Layout_Update(Layout *);
 extern void Layout_SetPartOffsetNamed(Layout *, int, float *);
 extern void Gallery_Close(void);
-extern int D_08A28998;
+extern int g_GallerySelectPart;
 void Gallery_Update(State *s)
 {
     float position[4];
@@ -22,7 +22,7 @@ void Gallery_Update(State *s)
     position[0] = px;
     position[1] = py;
 
-    Layout_SetPartOffsetNamed(layout, D_08A28998, position);
+    Layout_SetPartOffsetNamed(layout, g_GallerySelectPart, position);
     if (data->active == 1)
         Gallery_Close();
 }

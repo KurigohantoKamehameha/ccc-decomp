@@ -10,11 +10,11 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern M2C_UNK D_08A2C8C8;
+extern M2C_UNK LoadScreen_vtable;
 
 void *LoadScreen_Ctor(void *arg0) {
     List_Init(arg0, 0);
-    M2C_FIELD(arg0, M2C_UNK **, 0x44) = &D_08A2C8C8;
+    M2C_FIELD(arg0, M2C_UNK **, 0x44) = &LoadScreen_vtable;
     M2C_FIELD(arg0, s32 *, 0x4C) = 0;
     M2C_FIELD(arg0, s32 *, 0x50) = 0;
     return arg0;

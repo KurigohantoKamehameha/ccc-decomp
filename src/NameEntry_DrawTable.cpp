@@ -4,7 +4,7 @@ extern "C" {
 struct __attribute__((aligned(16))) V { float x, y; int z, w; V() {} V(float a, float b) { x = a; y = b; } };
 union Color { int word; unsigned char rgba[4]; };
 struct S { char p[0x60]; Layout lay; char padC0[0x1E4]; void *f2A4; char q[0x68]; int f310, f314; char r[0x24]; int f33C; };
-extern const char D_089B838C[1], D_089B84E4[1]; extern int D_08A2DA70, D_08A2DA74, D_08A2DA78; extern V D_08A2DA80, D_08A2DA90, D_08A2DAA0;
+extern const char D_089B838C[1], D_089B84E4[1]; extern int g_NameEntryTableReady0, g_NameEntryTableReady1, g_NameEntryTableReady2; extern V g_NameEntryTablePos0, g_NameEntryTablePos1, g_NameEntryTablePos2;
 int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, V *); Color Layout_GetPartColor(Layout *, int); const char *StringList_Find(void *, int); void Layout_DrawText(Layout *, V *, V *, const char *, Color, int, int); void func_089986A8(V *, const V *, const V *);
 }
 inline V Add(const V &a, const V &b) { V t; func_089986A8(&t, &a, &b); return t; }
@@ -17,27 +17,27 @@ extern "C" void NameEntry_DrawTable(S *s, bool a, void *b)
     unsigned char alpha = c.rgba[3];
     if (!s->f2A4)
         return;
-    if (!D_08A2DA70)
+    if (!g_NameEntryTableReady0)
     {
-        D_08A2DA70 = 1;
-        D_08A2DA80.x = 98.0f;
-        D_08A2DA80.y = 0.0f;
+        g_NameEntryTableReady0 = 1;
+        g_NameEntryTablePos0.x = 98.0f;
+        g_NameEntryTablePos0.y = 0.0f;
     }
-    if (!D_08A2DA74)
+    if (!g_NameEntryTableReady1)
     {
-        D_08A2DA74 = 1;
-        D_08A2DA90.x = 0.0f;
-        D_08A2DA90.y = 21.0f;
+        g_NameEntryTableReady1 = 1;
+        g_NameEntryTablePos1.x = 0.0f;
+        g_NameEntryTablePos1.y = 21.0f;
     }
-    if (!D_08A2DA78)
+    if (!g_NameEntryTableReady2)
     {
-        D_08A2DA78 = 1;
-        D_08A2DAA0.x = 19.0f;
-        D_08A2DAA0.y = 19.0f;
+        g_NameEntryTableReady2 = 1;
+        g_NameEntryTablePos2.x = 19.0f;
+        g_NameEntryTablePos2.y = 19.0f;
     }
     V p(0.0f, 0.0f);
     Layout_GetPartPos(&s->lay, Layout_FindPart(&s->lay, D_089B84E4), &p);
-    p.y += D_08A2DAA0.y * 0.5f - 1.0f;
+    p.y += g_NameEntryTablePos2.y * 0.5f - 1.0f;
     V q(p.x, p.y);
     int mode = s->f33C;
     int cur = s->f310;
@@ -87,7 +87,7 @@ extern "C" void NameEntry_DrawTable(S *s, bool a, void *b)
                                 SetRgb(k1, 255, 255, 255);
                             b1[0] = t[j * 2];
                             b1[1] = t[j * 2 + 1];
-                            Layout_DrawText(&s->lay, &w1, &D_08A2DAA0, b1, k1, 0, 3); w1.x += D_08A2DAA0.x;
+                            Layout_DrawText(&s->lay, &w1, &g_NameEntryTablePos2, b1, k1, 0, 3); w1.x += g_NameEntryTablePos2.x;
                         }
                     }
                 }
@@ -95,11 +95,11 @@ extern "C" void NameEntry_DrawTable(S *s, bool a, void *b)
                 {
                     const char *t = StringList_Find(s->f2A4, idx++);
                     if (t)
-                        Layout_DrawText(&s->lay, &q, &D_08A2DAA0, t, k1, 0, 3);
+                        Layout_DrawText(&s->lay, &q, &g_NameEntryTablePos2, t, k1, 0, 3);
                 }
-                AddTo(q, D_08A2DA90);
+                AddTo(q, g_NameEntryTablePos1);
             }
-            AddP(&q, &D_08A2DA80);
+            AddP(&q, &g_NameEntryTablePos0);
             q.y = p.y;
         }
     }
@@ -128,8 +128,8 @@ extern "C" void NameEntry_DrawTable(S *s, bool a, void *b)
                                     SetRgb(k2, 255, 255, 255);
                                 b2[0] = t[j * 2];
                                 b2[1] = t[j * 2 + 1];
-                                Layout_DrawText(&s->lay, &w2, &D_08A2DAA0, b2, k2, 0, 3);
-                                w2.x += D_08A2DAA0.x;
+                                Layout_DrawText(&s->lay, &w2, &g_NameEntryTablePos2, b2, k2, 0, 3);
+                                w2.x += g_NameEntryTablePos2.x;
                             }
                         }
                     }
@@ -137,11 +137,11 @@ extern "C" void NameEntry_DrawTable(S *s, bool a, void *b)
                     {
                         const char *t = StringList_Find(s->f2A4, idx++);
                         if (t)
-                            Layout_DrawText(&s->lay, &q, &D_08A2DAA0, t, k2, 0, 3);
+                            Layout_DrawText(&s->lay, &q, &g_NameEntryTablePos2, t, k2, 0, 3);
                     }
-                    AddTo(q, D_08A2DA90);
+                    AddTo(q, g_NameEntryTablePos1);
                 }
-                AddP(&q, &D_08A2DA80);
+                AddP(&q, &g_NameEntryTablePos0);
                 q.y = p.y;
             }
         }

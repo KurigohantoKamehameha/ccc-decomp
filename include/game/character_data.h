@@ -8,7 +8,7 @@ extern "C" {
 #endif
 extern void Model_Ctor(void *);
 extern int CharaId_GetBase(int);
-extern char D_08B64458[256][5];
+extern char g_CharaNames[256][5];
 extern CharacterData *CharaData_Find(int);
 #ifdef __cplusplus
 }

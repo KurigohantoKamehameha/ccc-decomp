@@ -10,7 +10,7 @@ struct __attribute__((aligned(16))) UnitPosition {
     UnitPosition(const UnitPosition &p) : x(p.x), y(p.y), z(p.z) {}
 };
 
-extern UnitPosition D_08A2D670[2];
+extern UnitPosition g_BattleBasePositions[2];
 int BattleUnit_Show(BattleUnit *, unsigned char, int, int);
 
 static inline UnitPosition &Unit_Position(BattleUnit *unit) { return *(UnitPosition *)&unit->position; }

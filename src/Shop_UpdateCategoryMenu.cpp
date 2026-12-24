@@ -5,7 +5,7 @@ struct __attribute__((aligned(16))) V { float x, y; V() {} V(float a, float b) {
 struct Uc { unsigned char v; Uc() {} Uc(const Uc &o) { v = o.v; } };
 struct Req { int v0, v1, v2, v3, v4, v5, v6, v7, v8, v9; signed char name[0x30]; unsigned char a, b, c, d; Uc e; };
 struct S { char p[0xB0]; char fB0[0x190]; char lay[8]; int f248; char lay2[0x54]; char l2A0[0xA10]; char seq[0x10]; int state; Req req; char q[0x9C]; const char *fDC0; };
-extern const char *D_08A28F90, *D_08A28F7C, *D_08A28F94; extern int g_LayoutHidden; extern const char D_089BA390[1], D_089BA3A0[1], D_089BA3A8[1], D_089BA670[1];
+extern const char *g_ShopShopCgr02Part, *g_ShopSharCsr00Part, *g_ShopShopTtl00Part; extern int g_LayoutHidden; extern const char Shop_UpdateTopMenu_method[1], Shop_UpdateItemList_method[1], Shop_UpdateEquipList_method[1], D_089BA670[1];
 void Layout_SetPartNamed(void *, const char *, int); void Layout_ClearFlags(void *, int); void Layout_SetFlags(void *, int); void Layout_ResetParts(void *); bool Shop_IsPrevState(void *, const char *); void Layout_PlayMotion(void *, int, int, int); void Shop_SetPhase(void *, int); void FadeRect_FadeIn(void *); void FadeRect_FadeOut(void *); void Shop_SetParam(void *, const Req *); void Layout_SetPartOffsetNamed(void *, const char *, V *); int Layout_GetFrame(void *); void ShopPanel_SelectNext(S *); void ShopPanel_SelectPrev(S *); int Layout_IsMotionStop(void *); int MenuInput_SelectUpDownWrap(int *, int, int); int MenuInput_IsCirclePressed(int); int MenuInput_IsCrossPressed(int); void Shop_PlayCategoryVoice(S *); void Shop_SetState(void *, const char *, int);
 }
 inline void Leave(S *s, int m)
@@ -19,18 +19,18 @@ extern "C" void Shop_UpdateCategoryMenu(S *s)
     switch (s->state) {
     case 0:
         Req r = s->req;
-        Layout_SetPartNamed(s->lay, D_08A28F90, 0x1300030);
-        Layout_SetPartNamed(s->lay, D_08A28F94, r.v0 == 0 ? 0x130002D : 0x130002E);
+        Layout_SetPartNamed(s->lay, g_ShopShopCgr02Part, 0x1300030);
+        Layout_SetPartNamed(s->lay, g_ShopShopTtl00Part, r.v0 == 0 ? 0x130002D : 0x130002E);
         Layout_ClearFlags(s->lay, g_LayoutHidden);
         Layout_SetFlags(s->l2A0, g_LayoutHidden);
         int m = 1;
-        if (Shop_IsPrevState(s->seq, D_089BA3A0) || Shop_IsPrevState(s->seq, D_089BA3A8))
+        if (Shop_IsPrevState(s->seq, Shop_UpdateItemList_method) || Shop_IsPrevState(s->seq, Shop_UpdateEquipList_method))
             m = 2;
         Layout_ResetParts(s->lay);
         Layout_PlayMotion(s->lay, m, 1, 0);
         V p(0.0f, r.v1 * 21.0f);
         Layout_SetPartOffsetNamed(s->lay, D_089BA670, &p);
-        s->fDC0 = D_08A28F7C;
+        s->fDC0 = g_ShopSharCsr00Part;
         Layout_SetPartOffsetNamed(s->lay, s->fDC0, &p);
         Shop_SetPhase(s->seq, 1);
         break;
@@ -96,18 +96,18 @@ extern "C" void Shop_UpdateCategoryMenu(S *s)
             if (r.e.v == 1) {
                 r.v1 = 0;
                 r.e.v = 0;
-                Shop_SetState(s->seq, D_089BA390, 0);
+                Shop_SetState(s->seq, Shop_UpdateTopMenu_method, 0);
             } else {
                 switch (r.v1) {
                 case 0:
-                    Shop_SetState(s->seq, D_089BA3A0, 0);
+                    Shop_SetState(s->seq, Shop_UpdateItemList_method, 0);
                     break;
                 case 1:
-                    Shop_SetState(s->seq, D_089BA3A8, 0);
+                    Shop_SetState(s->seq, Shop_UpdateEquipList_method, 0);
                     break;
                 default:
                     r.v1 = 0;
-                    Shop_SetState(s->seq, D_089BA390, 0);
+                    Shop_SetState(s->seq, Shop_UpdateTopMenu_method, 0);
                     break;
                 }
             }

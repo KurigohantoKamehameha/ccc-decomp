@@ -8,7 +8,7 @@ typedef struct {
     int state;
 } State;
 extern Pair D_089BA344[7];
-extern char D_089BA238[1];
+extern char SvtSelect_UpdateMain_method[1];
 extern void Layout_Setup(Layout *, int, int, int, void *, int), Layout_SetPartNamed(void *, int, int),
     Layout_PlayMotion(void *, int, int, void *), SvtSelect_SetPhase(void *, int),
     SvtSelect_SetState(void *, char *, void *);
@@ -32,7 +32,7 @@ void SvtSelect_UpdateOpen(State *s)
     }
     case 1:
         if (Layout_IsMotionStop(&s->layout))
-            SvtSelect_SetState(s->seq, D_089BA238, 0);
+            SvtSelect_SetState(s->seq, SvtSelect_UpdateMain_method, 0);
         break;
     }
 }

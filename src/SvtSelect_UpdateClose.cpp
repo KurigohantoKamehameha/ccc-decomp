@@ -5,7 +5,7 @@ struct S { char p[0x50]; Layout lay; char seq[0x10]; int state, sel; };
 struct H { S *p; H(S *q) : p(q) {} };
 struct T { int flags[2]; int items[2][2]; };
 struct Item { int a, b; };
-extern const char D_089BA238[1], D_089BA250[1];
+extern const char SvtSelect_UpdateMain_method[1], SvtSelect_Unload_method[1];
 void Layout_PlayMotion(Layout *, int, int, int); int Layout_IsMotionStop(Layout *); void SvtSelect_SetPhase(void *, int); void SvtSelect_SetState(void *, const char *, int);
 int CharaParam_FindIndex(int); void ServantParam_Copy(void *, int, int); int Var_Get(int); void Var_Set(int, int); void Save_RecalcParams(int); int Level_GetNextExp(int); void Save_FillMasterMp(void); void Save_FillServantHpMp(void);
 int Flag_Get(int); Item *Item_Find(int, int); void Inventory_SetCount(int, int, int);
@@ -86,7 +86,7 @@ void SvtSelect_UpdateClose(S *s)
             }
             SvtSelect_SetPhase(s->seq, 1);
         } else {
-            SvtSelect_SetState(s->seq, D_089BA238, 0);
+            SvtSelect_SetState(s->seq, SvtSelect_UpdateMain_method, 0);
         }
         break;
     case 1:
@@ -94,7 +94,7 @@ void SvtSelect_UpdateClose(S *s)
         int e = Layout_IsMotionStop(&h.p->lay);
         S *q = h.p;
         if (e)
-            SvtSelect_SetState(q->seq, D_089BA250, 0);
+            SvtSelect_SetState(q->seq, SvtSelect_Unload_method, 0);
         break;
     }
 }

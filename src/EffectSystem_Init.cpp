@@ -2,7 +2,7 @@
 extern "C" {
 #endif
 typedef struct Flags { unsigned int b0 : 1, b1 : 3, b4 : 1, rest : 27; } Flags;
-extern char *D_08A27470;
+extern char *g_HeapsReady;
 extern Flags g_EffectSystem;
 char *EffectPackPool_Init(char *, int);
 char *EffectTrackPool_Init(char *, int);
@@ -15,7 +15,7 @@ int func_08947B3C(void);
 int EffectScreen_Init(void);
 char *EffectSystem_Init(void) {
     unsigned int limit = 0x80000;
-    char *base = D_08A27470;
+    char *base = g_HeapsReady;
     char *p = EffectPackPool_Init(base, 0x20);
     p = EffectTrackPool_Init(p, 0x80);
     p = EmitterPool_Init(p, 0x80);

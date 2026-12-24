@@ -4,7 +4,7 @@ struct Info { int a, b; unsigned char c, d; Info(const Info &o) : a(o.a), b(o.b)
 struct Dlg { char p[0x48]; void *f48; };
 struct S { char p[0x50]; char lay[0xFC]; char seq[0x10]; unsigned int state; Info info; char q[0x134]; int f2A0, f2A4, f2A8, f2AC, f2B0, f2B4; };
 extern "C" {
-extern const char D_089B8EE0[1], D_089B8EC8[1]; extern Dlg *g_SystemDialog;
+extern const char SaveMenu_UpdateClose_method[1], SaveMenu_Unload_method[1]; extern Dlg *g_SystemDialog;
 void SaveMenu_SetParam(void *, Info *); void SaveMenu_SetPhase(void *, int); void SaveMenu_SetState(void *, const char *, int); void SaveMenu_MoveCursorPart(S *); int SaveMenu_GetDecideMotion(S *); int MenuInput_IsCirclePressed(int); int MenuInput_IsCrossPressed(int); int MenuInput_SelectUpDownWrap(Info *, int, int);
 void Layout_PlayMotion(void *, int, bool, bool); int Layout_IsMotionStop(void *); void Layout_ResetParts(void *); void SaveDialogTask_Request(void *, int); int SystemDialog_IsBusy(Dlg *); int Se_Play(int); void SaveData_SetIsClearData(int); void Save_SetResumePoint(int, int, int); int Layout_IsMotionStopAt(void *, int);
 void SaveMenu_UpdateTwoEntryMain(S *s)
@@ -64,7 +64,7 @@ void SaveMenu_UpdateTwoEntryMain(S *s)
                 if (MenuInput_IsCrossPressed(0))
                 {
                     i.c = 0;
-                    SaveMenu_SetState(s->seq, D_089B8EE0, 0);
+                    SaveMenu_SetState(s->seq, SaveMenu_UpdateClose_method, 0);
                     Se_Play(5);
                 }
                 else
@@ -115,7 +115,7 @@ void SaveMenu_UpdateTwoEntryMain(S *s)
         break;
     case 6:
         if (1 == Layout_IsMotionStop(s->lay))
-            SaveMenu_SetState(s->seq, D_089B8EC8, 0);
+            SaveMenu_SetState(s->seq, SaveMenu_Unload_method, 0);
         break;
     }
 }

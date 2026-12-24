@@ -4,7 +4,7 @@
 #include "game/protos.h"
 
 extern const char D_089B7C8C[1], D_089B7CA4[1];
-extern const char *D_08A28BF4, *D_08A28BF8, *D_08A28BFC;
+extern const char *g_PlayerPackMan, *g_PlayerPackWma, *g_PlayerPackFem;
 extern void MainMenuPacks_Release(void);
 extern const char *Chara_GetSlot(int);
 extern int sprintf(char *, const char *, ...);
@@ -24,11 +24,11 @@ int MainMenuPacks_StartLoad(CharacterAssets *assets)
     const char *assetName;
     const char *playerTextureName;
     if (!player) {
-        playerPackName = D_08A28BF4;
+        playerPackName = g_PlayerPackMan;
         playerTextureName = playerPackName;
     } else {
-        playerPackName = D_08A28BF8;
-        playerTextureName = D_08A28BFC;
+        playerPackName = g_PlayerPackWma;
+        playerTextureName = g_PlayerPackFem;
     }
     assetName = playerTextureName;
     sprintf(assets->playerPack, D_089B7C8C, playerPackName, outfit);

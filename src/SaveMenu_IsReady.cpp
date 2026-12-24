@@ -1,4 +1,4 @@
-extern "C" int D_08A28D70;
-extern "C" char D_089B8EA8[];
+extern "C" int g_SaveMenu;
+extern "C" char SaveMenu_UpdateOpen_method[];
 extern "C" int SaveMenu_IsState(int, void*);
-extern "C" int SaveMenu_IsReady(void){ if (D_08A28D70 == 0) { return 0; } int r0 = SaveMenu_IsState((D_08A28D70 + 332), (&D_089B8EA8)); return r0; }
+extern "C" int SaveMenu_IsReady(void){ if (g_SaveMenu == 0) { return 0; } int r0 = SaveMenu_IsState((g_SaveMenu + 332), (&SaveMenu_UpdateOpen_method)); return r0; }

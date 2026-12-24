@@ -12,11 +12,11 @@ int ItemMenu_CountEquips(S *);
 bool MenuInput_IsCrossPressed(bool);
 bool MenuInput_IsLeftRightShoulderPressed(int);
 bool MenuInput_IsSquarePressed(int);
-extern const PMF D_089B73A8;
+extern const PMF ItemMenu_UpdateClose_method;
 void ItemMenu_SetState(void *, const PMF &, bool);
 void ItemMenu_SetParam(void *, const Data *);
 void Se_Play(int);
-extern const char *D_08A28B60, *D_08A28B64, *D_08A28B68;
+extern const char *g_ItemMenuShar32x32CsrPart, *g_ItemMenuItemTab00Part, *g_ItemMenuItemTtl02Part;
 void Layout_SetPartNamed(void *, const char *, int);
 void ScrollBar_SaveState(void *);
 void ScrollBar_SwapState(void *);
@@ -36,12 +36,12 @@ extern "C" void ItemMenu_UpdateMain(S *s)
     int n = Count(s);
     Data t = s->d;
     if (MenuInput_IsCrossPressed(true))
-        ItemMenu_SetState(s->fA8C, D_089B73A8, false);
+        ItemMenu_SetState(s->fA8C, ItemMenu_UpdateClose_method, false);
     else if (MenuInput_IsLeftRightShoulderPressed(0)) {
         Se_Play(15);
         s->fABC = s->fABC == 0;
-        Layout_SetPartNamed(s->l50, D_08A28B64, s->fABC == 0 ? 0x1350008 : 0x1350009);
-        Layout_SetPartNamed(s->l50, D_08A28B68, s->fABC == 0 ? 0x135000C : 0x135000D);
+        Layout_SetPartNamed(s->l50, g_ItemMenuItemTab00Part, s->fABC == 0 ? 0x1350008 : 0x1350009);
+        Layout_SetPartNamed(s->l50, g_ItemMenuItemTtl02Part, s->fABC == 0 ? 0x135000C : 0x135000D);
         if (!s->bar.f80) {
             ScrollBar_SaveState(&s->bar);
             int c = Count(s);
@@ -104,6 +104,6 @@ extern "C" void ItemMenu_UpdateMain(S *s)
     }
     int row = s->fABC == 0 ? t.b : t.d;
     P2 pos(0.0f, (float)row * 21.0f);
-    Layout_SetPartOffsetNamed(s->l50, D_08A28B60, &pos);
+    Layout_SetPartOffsetNamed(s->l50, g_ItemMenuShar32x32CsrPart, &pos);
     ItemMenu_SetParam(s->fA8C, &t);
 }

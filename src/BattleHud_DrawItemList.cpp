@@ -6,8 +6,8 @@ struct __attribute__((aligned(16))) P2 { float x, y; P2() { x = 0; y = 0; } };
 
 extern "C" {
 extern const char D_089B1714[1], D_089B171C[1], D_089B1728[1], D_089B1734[1];
-extern unsigned char D_08A2868C;
-extern int D_08A28690;
+extern unsigned char g_BattleHelpVisible;
+extern int g_BattleHelpMode;
 void Layout_ReadPartPosColor(void *, int, V *, LocalColor *);
 int Layout_FindPart(Layout *, const char *);
 void Layout_GetPartPos(Layout *, int, P2 *);
@@ -43,9 +43,9 @@ void BattleHud_DrawItemList(BattleHud *s)
         }
     }
     if (none) {
-        D_08A2868C = 1;
-        D_08A28690 = 0;
-        D_08A28690 |= 0x10;
+        g_BattleHelpVisible = 1;
+        g_BattleHelpMode = 0;
+        g_BattleHelpMode |= 0x10;
     }
 }
 }

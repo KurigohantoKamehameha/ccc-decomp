@@ -10,8 +10,8 @@ typedef struct {
     short cue;
 } Cue;
 
-extern const Group D_089ACA24[34];
-extern const Cue D_089AD472[1138];
+extern const Group g_CharaVoiceGroups[34];
+extern const Cue g_CharaVoiceCues[1138];
 extern void *g_Sound;
 extern int Sound_PlayVoice(void *, int, int, unsigned char, int, int);
 
@@ -21,10 +21,10 @@ int CharaSound_PlayVoice(int groupId, int id, int pan, int volume)
     const Cue *list = 0;
     int last = 0;
     int index = 0;
-    const Group *group = D_089ACA24;
+    const Group *group = g_CharaVoiceGroups;
     do {
         if (group->group == groupId) {
-            list = D_089AD472 + group->offset;
+            list = g_CharaVoiceCues + group->offset;
             last = group->last;
             break;
         }

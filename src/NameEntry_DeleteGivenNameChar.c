@@ -22,13 +22,13 @@ void NameEntry_DeleteGivenNameChar(NameScreen *s)
             request.nick[i] = s->request.nick[i];
         request.x = s->request.x;
         request.y = s->request.y;
-        memcpy(&request.last[s->last * 2], D_08A28C44, 2);
+        memcpy(&request.last[s->last * 2], g_NameEntryBlankChar, 2);
         --s->last;
         if (s->last < 0) {
             s->last = 0;
             NameEntry_DeleteFamilyNameChar(s);
-        } else if (s->last == 3 && memcmp(&request.last[3], D_08A28C44, 2) != 0) {
-            memcpy(&request.last[s->last * 2], D_08A28C44, 2);
+        } else if (s->last == 3 && memcmp(&request.last[3], g_NameEntryBlankChar, 2) != 0) {
+            memcpy(&request.last[s->last * 2], g_NameEntryBlankChar, 2);
             --s->last;
         }
         NameEntry_SetParam(s->state, &request);

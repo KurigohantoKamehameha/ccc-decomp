@@ -30,6 +30,6 @@ typedef union {
     CharaPackBlock blocks[24];
 } CharaPackEntry;
 
-extern CharaPackEntry *D_08B64450;
+extern CharaPackEntry *g_CharaPackEntries;
 
 #endif

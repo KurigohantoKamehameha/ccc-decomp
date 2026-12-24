@@ -6,7 +6,7 @@ extern "C" int rand(void);
 struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 
 extern "C" {
-extern float D_08A274A8, D_08A274AC;
+extern float g_BlinkLeftAngle, g_BlinkRightAngle;
 int Blink_GetRandomWait(Actor *);
 int Blink_ShouldRepeat(Actor *);
 int Model_FindBone(int *, int);
@@ -77,7 +77,7 @@ extern "C" void Actor_BlinkBone(Actor *a)
                     Mat m = *src;
                     V4 pos(m.f[12], m.f[13], m.f[14], m.f[15]);
                     m.f[12] = m.f[13] = m.f[14] = m.f[15] = 0.0f;
-                    sceVfpuMatrix4RotX(&m, &m, D_08A274A8);
+                    sceVfpuMatrix4RotX(&m, &m, g_BlinkLeftAngle);
                     m.f[12] = pos.x;
                     m.f[13] = pos.y;
                     m.f[14] = pos.z;
@@ -88,7 +88,7 @@ extern "C" void Actor_BlinkBone(Actor *a)
                     Mat m = *src;
                     V4 pos(m.f[12], m.f[13], m.f[14], m.f[15]);
                     m.f[12] = m.f[13] = m.f[14] = m.f[15] = 0.0f;
-                    sceVfpuMatrix4RotX(&m, &m, D_08A274AC);
+                    sceVfpuMatrix4RotX(&m, &m, g_BlinkRightAngle);
                     m.f[12] = pos.x;
                     m.f[13] = pos.y;
                     m.f[14] = pos.z;

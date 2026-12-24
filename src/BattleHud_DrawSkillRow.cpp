@@ -8,9 +8,9 @@ int Skill_GetIcon(int);
 int Skill_GetMpCost(int, Actor *, unsigned char);
 void BattleHud_DrawFourDigits(int, int, int, unsigned, int);
 int Text_Draw(float, float, int, int, const char *, int, unsigned, float, float, int, unsigned, int, int, int, int);
-extern unsigned char D_08A2868C;
-extern int D_08A28690;
-extern char D_08A2D734[1];
+extern unsigned char g_BattleHelpVisible;
+extern int g_BattleHelpMode;
+extern char g_BattleHelpText[1];
 extern char D_089B16C0[1];
 int sprintf(char *, const char *, ...);
 
@@ -26,9 +26,9 @@ void BattleHud_DrawSkillRow(int iconX, int iconY, int nameX, int nameY, int cost
     int cost = Skill_GetMpCost(skill, actor, 0);
     BattleHud_DrawFourDigits(cost, costX, costY + offset, color, 15);
     if (selected) {
-        D_08A2868C = 1;
-        char *buffer = D_08A2D734;
-        D_08A28690 = 2;
+        g_BattleHelpVisible = 1;
+        char *buffer = g_BattleHelpText;
+        g_BattleHelpMode = 2;
         sprintf(buffer, D_089B16C0, ChaData_Text4(skill));
     }
 }

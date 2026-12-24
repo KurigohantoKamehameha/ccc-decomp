@@ -1,14 +1,14 @@
 #include "game/funcs.h"
 typedef struct ShopSt { int a, b, c, d, e; } ShopSt;
-extern ShopSt D_08B65598;
+extern ShopSt g_ShopFiles;
 extern char D_089BA4E0[1];
 int Shop_RequestPack(void)
 {
-    D_08B65598.a = 0;
-    D_08B65598.b = 0;
-    D_08B65598.c = 0;
-    D_08B65598.d = 0;
-    D_08B65598.e = 0;
+    g_ShopFiles.a = 0;
+    g_ShopFiles.b = 0;
+    g_ShopFiles.c = 0;
+    g_ShopFiles.d = 0;
+    g_ShopFiles.e = 0;
     Pak_Request(D_089BA4E0, 0, -1, 0, 0);
     return 1;
 }

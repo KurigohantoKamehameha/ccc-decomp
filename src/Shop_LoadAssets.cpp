@@ -5,7 +5,7 @@ struct Surf { char p[0x20]; int color; char q[4]; int f28; char r[8]; int f34, f
 struct Bind { const char *name; int id; };
 struct Ref { int a, b; void *f8, *fC; int f10; };
 struct S { char p[0x44]; void *vt; char q[8]; char ind[0x60]; char fB0[0x30]; char fE0[0x130]; char f210[0xC], f21C[0xC], f228[0x18]; char l240[0x60], l2A0[0x60]; Surf a300[3], a3F0[2], a490[7], a6C0[7], a8F0[7], aB20[2], aBC0[2], aC60; char seq[0x74]; char fD24[0xC]; char bar[0x90]; int fDC0, fDC4, fDC8, fDCC, fDD0; unsigned char fDD4, fDD5, fDD6, fDD7, fDD8, fDD9; void Init(int m, unsigned char a = 1, unsigned char b = 1) { fDD0 = m; fDD4 = a; fDD5 = b; } void Mode(int m) { fDD0 = m; } void Flags(bool a, bool b) { fDD4 = a; fDD5 = b; } };
-extern int D_08A2CAE8[1]; extern const char D_089BA5B0[1], D_089BA5D0[1], D_089BA5F0[1], D_089BA608[1], D_089BA620[1], D_089BA63C[1], D_089BA654[1], D_089BA390[1]; extern Ref D_08B65598; extern void *g_Sound, *g_TaskList; extern Bind D_089BA690[2], D_089BA818[29]; extern const char *D_08A28FE4[1], *D_08A28FE8[16]; extern int g_LayoutHidden, D_08A2933C, D_089BB8A8;
+extern int Shop_vtable[1]; extern const char D_089BA5B0[1], D_089BA5D0[1], D_089BA5F0[1], D_089BA608[1], D_089BA620[1], D_089BA63C[1], D_089BA654[1], Shop_UpdateTopMenu_method[1]; extern Ref g_ShopFiles; extern void *g_Sound, *g_TaskList; extern Bind D_089BA690[2], D_089BA818[29]; extern const char *g_ShopCursorPart[1], *g_ShopHiddenParts[16]; extern int g_LayoutHidden, D_08A2933C, D_089BB8A8;
 void *List_Init(S *, int); void *Layout_Ctor(void *); void *FadeRect_Ctor(void *, unsigned int, int, int, int); void *PopupDialog_Ctor(void *); void *ListCursor_Ctor(void *); void *ShopSlot_Init(void *); void *Layout_Init(void *); void *Surface_Ctor(void *); void *__vec_new(void *, int, int, void *(*)(void *)); void *ShopState_Ctor(void *); void *FileBuf_Ctor(void *); void *ScrollBar_Ctor(void *); int LayoutRes_Load(const char *, int, int); int LayoutRes_CenterScripts(int); int ResTable_Add(const char *, int); int TexBank_Load(const char *, int, int); int FileRef_Load(const char *, int *, int *); void Sound_LoadBank(void *, int); void *File_Load(const char *, int, unsigned int *, int, int, int); void List_PushBack(void *, S *); void Task_SetPriority(S *, int); void FileRef_Set(void *, int, int); void Layout_Setup(void *, int, int, int, unsigned char, unsigned char); void Layout_SetPartNamed(void *, const char *, int); void Layout_ShowPartImageNamed(void *, const char *, int); void Layout_SetFlags(void *, int); void Shop_SetModeImage(S *); void Surface_SetResource(Surf *, int); void ScrollBar_SetupEx(void *, float, float, int, int, float, int, int); void MenuIndicator_Init(void *); int Var_Get(int); void Shop_PlayFirstVoice(S *); void Shop_SetState(void *, const char *, int);
 }
 inline int NoAlpha(int c) { return ((c >> 16) & 0xFF) << 16 | ((c >> 8) & 0xFF) << 8 | (c & 0xFF); }
@@ -14,7 +14,7 @@ inline void SetupB(Surf *v, int id, int layer, bool vis = true) { Surface_SetRes
 extern "C" S *Shop_LoadAssets(S *s)
 {
     List_Init(s, 0);
-    s->vt = D_08A2CAE8;
+    s->vt = Shop_vtable;
     Layout_Ctor(s->ind);
     FadeRect_Ctor(s->fB0, 0xC0000000, 6, 0, 0);
     PopupDialog_Ctor(s->fE0);
@@ -52,24 +52,24 @@ s->fDD0 = 4;
     if (!ResTable_Add(D_089BA5F0, 0x402)) return s;
     if (!ResTable_Add(D_089BA608, 0x403)) return s;
     if (!TexBank_Load(D_089BA620, 0x130, 0)) return s;
-    if (!FileRef_Load(D_089BA63C, &D_08B65598.a, &D_08B65598.b)) return s;
+    if (!FileRef_Load(D_089BA63C, &g_ShopFiles.a, &g_ShopFiles.b)) return s;
     Sound_LoadBank(g_Sound, 6);
     unsigned int size = 0;
     void *buf = File_Load(D_089BA654, 0, &size, -1, 0, 0);
     if (buf) {
-        D_08B65598.f8 = buf;
-        D_08B65598.fC = buf;
-        D_08B65598.f10 = size / 0x1C;
+        g_ShopFiles.f8 = buf;
+        g_ShopFiles.fC = buf;
+        g_ShopFiles.f10 = size / 0x1C;
     }
     List_PushBack(g_TaskList, s);
     Task_SetPriority(s, 7);
-    FileRef_Set(s->fD24, D_08B65598.a, D_08B65598.b);
+    FileRef_Set(s->fD24, g_ShopFiles.a, g_ShopFiles.b);
     Layout_Setup(s->l240, 0x403, 0x402, 0x130, 0, 1);
     Layout_Setup(s->l2A0, 0x404, 0x403, 0x130, 0, 1);
     for (unsigned int i = 0; i < 2; i++) Layout_SetPartNamed(s->l240, D_089BA690[i].name, D_089BA690[i].id);
     for (unsigned int i = 0; i < 29; i++) Layout_SetPartNamed(s->l2A0, D_089BA818[i].name, D_089BA818[i].id);
-    for (unsigned int i = 0; i < 1; i++) Layout_ShowPartImageNamed(s->l240, D_08A28FE4[i], 0);
-    for (unsigned int i = 0; i < 16; i++) Layout_ShowPartImageNamed(s->l2A0, D_08A28FE8[i], 0);
+    for (unsigned int i = 0; i < 1; i++) Layout_ShowPartImageNamed(s->l240, g_ShopCursorPart[i], 0);
+    for (unsigned int i = 0; i < 16; i++) Layout_ShowPartImageNamed(s->l2A0, g_ShopHiddenParts[i], 0);
     Layout_SetFlags(s->l240, g_LayoutHidden);
     Layout_SetFlags(s->l240, D_08A2933C);
     Layout_SetFlags(s->l2A0, g_LayoutHidden);
@@ -90,6 +90,6 @@ Surf *v = &s->a8F0[i]; SetupB(v, 0x1340058, 13); v->f34 |= D_089BB8A8;
     MenuIndicator_Init(s->ind);
     s->fDC4 = Var_Get(1);
     Shop_PlayFirstVoice(s);
-    Shop_SetState(s->seq, D_089BA390, 0);
+    Shop_SetState(s->seq, Shop_UpdateTopMenu_method, 0);
     return s;
 }

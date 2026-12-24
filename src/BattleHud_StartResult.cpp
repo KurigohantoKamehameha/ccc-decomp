@@ -6,8 +6,8 @@ extern "C" {
 struct Arg { int v[7]; };
 
 
-extern int g_Pad, D_08A286A4, D_08A286B4;
-extern unsigned char D_08A286B1;
+extern int g_Pad, g_ResultSe, g_ResultPhase;
+extern unsigned char g_ResultHasMoney;
 extern void *g_Sound;
 void BattleHud_OpenCmdPanel(BattleHud *, int, bool, int, int);
 void Pad_Clear(int *);
@@ -34,7 +34,7 @@ void BattleHud_StartResult(BattleHud *s, Arg arg)
     g_Save.fCDC += s->f844;
     Pad_Clear(&g_Pad);
     s->f860 = 0;
-    D_08A286B1 = s->f848 > 0;
+    g_ResultHasMoney = s->f848 > 0;
     s->f878 = s->f840;
     Battle *b = Battle_Get();
     if (!b) {
@@ -47,10 +47,10 @@ void BattleHud_StartResult(BattleHud *s, Arg arg)
     int w = -1;
     if (s->f84C != -1 && s->f850 != -1)
         w = 0;
-    D_08A286B4 = w;
-    if (D_08A286A4 != -1) {
-        Sound_ReleaseSe(g_Sound, D_08A286A4, 5);
-        D_08A286A4 = -1;
+    g_ResultPhase = w;
+    if (g_ResultSe != -1) {
+        Sound_ReleaseSe(g_Sound, g_ResultSe, 5);
+        g_ResultSe = -1;
     }
     FadeRect_FadeIn((char *)s + 0x580);
 }

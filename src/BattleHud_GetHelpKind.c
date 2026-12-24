@@ -1,7 +1,7 @@
-extern int D_08A28694;
+extern int g_BattleHelpImage;
 int BattleHud_GetHelpKind(void)
 {
-    switch (D_08A28694) {
+    switch (g_BattleHelpImage) {
     case 0x1F40095: return 0;
     case 0x1F40098: return 1;
     case 0x1F40097: return 2;

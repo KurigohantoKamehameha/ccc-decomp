@@ -1,3 +1,3 @@
-extern "C" void* D_08A28468;
+extern "C" void* g_BattleEffectLoader;
 extern "C" void BattleEffectLoader_ReopenPacks(void*);
-extern "C" void BattleEffect_ReopenPacks(void){ if (D_08A28468) BattleEffectLoader_ReopenPacks(D_08A28468); }
+extern "C" void BattleEffect_ReopenPacks(void){ if (g_BattleEffectLoader) BattleEffectLoader_ReopenPacks(g_BattleEffectLoader); }

@@ -1,12 +1,12 @@
 struct Vtx { float u, v; int color; float x, y, z; };
 struct Gauge { float x, y; char p8[8]; float w, h; char p18[8]; float rate; int f24, f28, f2C; int color; };
-extern "C" const Vtx D_08A28920[4];
+extern "C" const Vtx g_GaugeQuad[4];
 extern "C" void *memcpy(void *, const void *, unsigned int);
 extern "C" void Gfx_DrawPoly(Vtx *, float, float, float, int, int, int, int, int);
 extern "C" void Gauge_Draw(Gauge *g)
 {
     Vtx q[4];
-    memcpy(q, D_08A28920, sizeof(q));
+    memcpy(q, g_GaugeQuad, sizeof(q));
     q[0].color = g->color;
     q[0].y = g->h;
     q[1].color = g->color;
