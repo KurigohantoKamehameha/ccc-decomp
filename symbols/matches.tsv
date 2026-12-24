@@ -6623,6 +6623,7 @@ src/libc/strlen.cpp	0898D518	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/strncasecmp.cpp	0898D53C	SNC 1.2.7503.0	-O2 CPP
 src/libc/strncmp.cpp	0898D628	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/strrev.cpp	0898D758	SNC 1.2.7503.0	-O2 -Xc=cp
+src/libc/strround.c	0898D6F4	SNC 1.2.7503.0	-O2
 src/libc/strstr.c	0898D68C	SNC 1.2.7503.0	-O2
 src/libc/strtol.cpp	0898C30C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/tanf.c	08989088	SNC 1.2.7503.0	-O5
