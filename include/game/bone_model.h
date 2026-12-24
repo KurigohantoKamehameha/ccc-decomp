@@ -13,7 +13,7 @@ typedef struct BoneModel {
     int f160;
 } BoneModel;
 
-typedef struct {
+typedef struct BoneRotation {
     float x, y, z;
     char padC[4];
 } BoneRotation;

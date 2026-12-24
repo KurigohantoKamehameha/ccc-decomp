@@ -1,13 +1,13 @@
 #ifndef GAME_NAME_REQUEST_H
 #define GAME_NAME_REQUEST_H
 
-typedef struct {
+typedef struct NameRequest {
     int index;
     char last[12], first[12], nick[12];
     unsigned char x, y;
 } NameRequest;
 
-typedef struct {
+typedef struct NameScreen {
     char pad[0x2A8];
     char state[0x14];
     NameRequest request;

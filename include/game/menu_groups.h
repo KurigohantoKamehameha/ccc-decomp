@@ -1,13 +1,13 @@
 #ifndef GAME_MENU_GROUPS_H
 #define GAME_MENU_GROUPS_H
 
-typedef struct {
+typedef struct MenuGroupData {
     int id;
     signed char ids[6][16];
     char pad64[0x5EC - 0x64];
 } MenuGroupData;
 
-typedef struct {
+typedef struct MenuGroups {
     int enabled[6];
     int related[6];
     int blocked[6];

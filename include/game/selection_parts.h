@@ -6,8 +6,8 @@ extern int Layout_FindPart(void *, int);
 extern void Layout_ResetParts(void *);
 extern void Layout_BindSwapX(void *, int, int);
 
-typedef struct { int current; } Selection;
-typedef struct {
+typedef struct Selection { int current; } Selection;
+typedef struct SelectScreen {
     char pad0[0x48];
     void * f48;
     char pad4C[0x70];

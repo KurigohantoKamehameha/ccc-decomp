@@ -1,12 +1,12 @@
 #ifndef GAME_CHARA_PACK_ENTRY_H
 #define GAME_CHARA_PACK_ENTRY_H
 
-typedef struct {
+typedef struct CharaPackVector {
     float x, y, z;
     int w;
 } CharaPackVector;
 
-typedef struct {
+typedef struct CharaPackBlock {
     unsigned int words[2];
 } CharaPackBlock;
 
@@ -46,7 +46,7 @@ typedef struct CharaPackInfo {
     char padB2[0xE];
 } CharaPackInfo;
 
-typedef union {
+typedef union CharaPackEntry {
     CharaPackInfo fields;
     CharaPackBlock blocks[24];
 } CharaPackEntry;

@@ -1,11 +1,11 @@
 #ifndef GAME_MENU_ICONS_H
 #define GAME_MENU_ICONS_H
 
-typedef struct {
+typedef struct MenuIcon {
     char data[0x50];
 } MenuIcon;
 
-typedef struct {
+typedef struct IconMenu {
     char pad00[0x6D0];
     MenuIcon icons[5];
     char pad860[0x1224 - 0x860];
