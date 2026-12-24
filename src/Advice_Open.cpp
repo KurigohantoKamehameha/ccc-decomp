@@ -3,7 +3,6 @@
 #include "game/mem_funcs.h"
 
 extern "C" struct Advice *g_Advice;
-extern "C" void Advice_Ctor(struct Advice *);
 
 bool Advice_Open(void)
 {

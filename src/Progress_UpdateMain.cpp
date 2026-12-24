@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/progress.h"
 #include "game/layout_funcs.h"
@@ -8,8 +9,7 @@ extern "C" {
 typedef struct StateHandler StateHandler;
 
 extern unsigned int g_LayoutHidden;
-extern void Progress_SetState(ScreenState *, const StateHandler *, unsigned char);
-extern const StateHandler Progress_Unload_method;
+extern const ScreenStateFunc Progress_Unload_method;
 
 void Progress_UpdateMain(Progress *menu)
 {
@@ -53,7 +53,7 @@ void Progress_UpdateMain(Progress *menu)
         break;
     }
     case 4:
-        Progress_SetState(&menu->state, &Progress_Unload_method, 0);
+        Progress_SetState(&menu->state, Progress_Unload_method, 0);
         break;
     }
 }

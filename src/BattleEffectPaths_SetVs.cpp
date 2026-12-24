@@ -4,7 +4,7 @@
 
 extern "C" char s_pak[];
 
-int BattleEffectPaths_SetVs(BattleEffectPaths *paths, const char *name)
+void BattleEffectPaths_SetVs(BattleEffectPaths *paths, const char *name)
 {
-    return BattleEffectPath_Set(&paths->second, (int)name, (int)s_pak);
+    BattleEffectPath_Set(&paths->second, (int)name, (int)s_pak);
 }

@@ -13,7 +13,7 @@ int CharaPack_CreateEntries(void);
 CharaPackEntry *CharaPack_FindByCharaId(int id);
 int CharaPack_GetAltData(int id);
 int CharaPack_HasCharaId(int id);
-int CharaPack_IsRequestComplete(CharaPackInfo *charaPackInfo, int b, int c, int d);
+int CharaPack_IsRequestComplete(CharaPackInfo *charaPackInfo);
 void CharaPack_Release(CharaPackView *e);
 void CharaPack_Release2(CharaPackEntry *charaPackEntry);
 void CharaPack_Release2ByCharaId(int id);

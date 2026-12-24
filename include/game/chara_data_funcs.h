@@ -18,7 +18,7 @@ int CharaData_GetModelFlags(ActorSettings *actorSettings, int arg1);
 int CharaData_GetMotionPak(CharacterData *data, int i, int *out, int name, unsigned char flag, unsigned char pooled);
 unsigned int CharaData_GetScript(CharacterData *data, unsigned int *param_2, unsigned int path);
 int CharaData_GetUvAnimPak(CharacterData *data, int *out, int name, unsigned char flag);
-int CharaData_InitList(int arg0, int arg1, int arg2, int arg3);
+void CharaData_InitList(void);
 void CharaData_ReleaseModel(CharacterData *characterData, int a);
 void CharaData_ReleaseMotionPak(CharacterData *characterData, int a, int arg2);
 void CharaData_ReleaseUvAnimPak(CharacterData *characterData, int a);

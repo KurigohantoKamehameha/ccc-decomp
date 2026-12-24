@@ -2,7 +2,7 @@
 
 extern "C" int EffectTexture_ClearCurrent();
 
-int EffectRender_ClearTexture(void)
+void EffectRender_ClearTexture(void)
 {
-    return EffectTexture_ClearCurrent();
+    EffectTexture_ClearCurrent();
 }

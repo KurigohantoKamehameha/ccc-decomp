@@ -10,6 +10,7 @@
 #include "game/scroll_bar_funcs.h"
 #include "game/mob_funcs.h"
 #include "game/backlog_funcs.h"
+#include "game/layout_funcs.h"
 
 typedef struct Res {
     int f0;

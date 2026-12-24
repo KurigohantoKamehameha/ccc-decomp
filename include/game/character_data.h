@@ -1,15 +1,14 @@
 #ifndef GAME_CHARACTER_DATA_H
 #define GAME_CHARACTER_DATA_H
 
+#include "game/model_funcs.h"
+
 typedef struct CharacterData CharacterData;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern void Model_Ctor(void *);
-extern int CharaId_GetBase(int);
 extern char g_CharaNames[256][5];
-extern CharacterData *CharaData_Find(int);
 #ifdef __cplusplus
 }
 #endif

@@ -1,7 +1,7 @@
 #include "game/equip_menu.h"
 #include "game/state_of.h"
 
-extern "C" MethodPtr D_089B50FC;
+extern "C" ScreenStateFunc D_089B50FC;
 
 extern "C" StateOf<EquipMenuParams> *EquipMenuState_Ctor(StateOf<EquipMenuParams> *s)
 {

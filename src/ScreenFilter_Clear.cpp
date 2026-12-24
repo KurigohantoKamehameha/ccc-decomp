@@ -3,8 +3,7 @@
 
 extern "C" char g_ScreenFilter[];
 
-int ScreenFilter_Clear(void)
+void ScreenFilter_Clear(void)
 {
-    int r0 = (int)memset((&g_ScreenFilter), 0, 0x38);
-    return r0;
+    (int)memset((&g_ScreenFilter), 0, 0x38);
 }

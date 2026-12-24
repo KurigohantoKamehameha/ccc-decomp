@@ -4,6 +4,7 @@
 #include "game/camera_funcs.h"
 #include "game/dungeon_damage_funcs.h"
 #include "game/mob_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
 extern struct GameCamera *g_Camera;

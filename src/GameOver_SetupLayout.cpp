@@ -3,6 +3,7 @@
 #include "game/layout_res_funcs.h"
 #include "game/mob_funcs.h"
 #include "game/task_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
 extern char s_interface_gameover_gov_bin[1];
@@ -10,7 +11,6 @@ extern char s_cgr_01[1];
 extern char s_cgr_02[1];
 extern char s_csr_00[1];
 extern int g_RootTask;
-int Task_AddChild(...);
 
 void GameOver_SetupLayout(int param_1)
 {
@@ -38,8 +38,8 @@ void GameOver_SetupLayout(int param_1)
         Mob_SetPartFrame((Script *)(*(void **)(*(int *)(param_1 + 0x4c) + 4)), iVar3, 0x134);
         Mob_SetPartImage((Script *)(*(void **)(*(int *)(param_1 + 0x4c) + 4)), iVar3, 0, 0x134000f);
     }
-    Task_AddChild(g_RootTask, param_1);
-    Task_SetPriority((Backlog *)param_1, 7);
+    Task_AddChild((Task *)g_RootTask, (Task *)param_1);
+    Task_SetPriority((Task *)param_1, 7);
     return;
 }
 }

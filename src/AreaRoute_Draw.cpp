@@ -2,6 +2,7 @@
 #include "game/mob.h"
 #include "game/area_route_funcs.h"
 #include "game/mob_funcs.h"
+#include "game/layout_funcs.h"
 
 void AreaRoute_Draw(AreaRoute *areaRoute)
 {

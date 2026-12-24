@@ -2,8 +2,9 @@
 #include "game/layout.h"
 #include "game/surface_funcs.h"
 #include "game/gauge_funcs.h"
-#include "game/selection_parts.h"
 #include "game/level_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/status_menu_funcs.h"
 extern "C" {
 struct __attribute__((aligned(16))) V {
     float x, y;
@@ -20,11 +21,6 @@ struct __attribute__((aligned(16))) V {
         x = a;
         y = b;
     }
-};
-
-union Color {
-    int word;
-    unsigned char rgba[4];
 };
 
 struct Surf {
@@ -50,8 +46,6 @@ extern const char s_st_hp_01[1], s_shar_no_00_12[1];
 extern const char *g_StatusMenuPlayerPanelSharNo0004Part, *g_StatusMenuStHpGage01Part, *g_StatusMenuShar32x3212Part,
     *g_StatusMenuSharNo0501Part, *g_StatusMenuSharNo0500Part;
 extern int g_StatusRoundDigitImages[10];
-void Layout_GetPartPos(Layout *, int, V *);
-Color Layout_GetPartColorNamed(Layout *, const char *);
 
 inline void Alpha(Surf *s, int c)
 {
@@ -66,24 +60,24 @@ void StatusMenu_UpdatePlayerPanel(StatusMenu *statusMenu)
     int cur = st->cur;
     V a;
     Layout *l = (Layout *)statusMenu->lay;
-    Layout_GetPartPos(l, Layout_FindPart(l, (int)s_st_hp_01), &a);
+    Layout_GetPartPos(l, Layout_FindPart(l, s_st_hp_01), (Vec2 *)&a);
     a.y += 12.0f;
-    Color ca = Layout_GetPartColorNamed(l, g_StatusMenuPlayerPanelSharNo0004Part);
+    LayoutColor ca = Layout_GetPartColorNamed(l, g_StatusMenuPlayerPanelSharNo0004Part);
     {
         V e;
-        Layout_GetPartPos(l, Layout_FindPart(l, (int)s_shar_no_00_12), &e);
+        Layout_GetPartPos(l, Layout_FindPart(l, s_shar_no_00_12), (Vec2 *)&e);
         statusMenu->c.pos = e;
         statusMenu->c.color = ca.word;
     }
     V b;
-    Layout_GetPartPos(l, Layout_FindPart(l, (int)g_StatusMenuStHpGage01Part), &b);
-    Color cb = Layout_GetPartColorNamed(l, g_StatusMenuStHpGage01Part);
+    Layout_GetPartPos(l, Layout_FindPart(l, g_StatusMenuStHpGage01Part), (Vec2 *)&b);
+    LayoutColor cb = Layout_GetPartColorNamed(l, g_StatusMenuStHpGage01Part);
     Gauge_SetPos((Gauge *)statusMenu->g1, (const Pos2W *)&b);
     Gauge_SetColor((Gauge *)statusMenu->g1, cb.word);
     Gauge_SetRate((Gauge *)statusMenu->g1, max <= 0 ? 0.0f : (float)cur / (float)max);
     V c;
-    Layout_GetPartPos(l, Layout_FindPart(l, (int)g_StatusMenuShar32x3212Part), &c);
-    Color cc = Layout_GetPartColorNamed(l, g_StatusMenuShar32x3212Part);
+    Layout_GetPartPos(l, Layout_FindPart(l, g_StatusMenuShar32x3212Part), (Vec2 *)&c);
+    LayoutColor cc = Layout_GetPartColorNamed(l, g_StatusMenuShar32x3212Part);
     Gauge_SetPos((Gauge *)statusMenu->g2, (const Pos2W *)&c);
     int col = 0xC8FFFFFF;
     if (cc.rgba[3] < 0xC8)
@@ -103,8 +97,8 @@ void StatusMenu_UpdatePlayerPanel(StatusMenu *statusMenu)
         tens = 9;
     {
         V d;
-        Layout_GetPartPos(l, Layout_FindPart(l, (int)g_StatusMenuSharNo0501Part), &d);
-        Color cd = Layout_GetPartColorNamed(l, g_StatusMenuSharNo0501Part);
+        Layout_GetPartPos(l, Layout_FindPart(l, g_StatusMenuSharNo0501Part), (Vec2 *)&d);
+        LayoutColor cd = Layout_GetPartColorNamed(l, g_StatusMenuSharNo0501Part);
         if (tens == 0 && cd.rgba[3] > 0x96)
             cd.rgba[3] = 0x96;
         statusMenu->a.pos = d;
@@ -114,8 +108,8 @@ void StatusMenu_UpdatePlayerPanel(StatusMenu *statusMenu)
     int ones = lv % 10;
     {
         V f;
-        Layout_GetPartPos(l, Layout_FindPart(l, (int)g_StatusMenuSharNo0500Part), &f);
-        Color cf = Layout_GetPartColorNamed(l, g_StatusMenuSharNo0500Part);
+        Layout_GetPartPos(l, Layout_FindPart(l, g_StatusMenuSharNo0500Part), (Vec2 *)&f);
+        LayoutColor cf = Layout_GetPartColorNamed(l, g_StatusMenuSharNo0500Part);
         statusMenu->b.pos = f;
         Alpha(&statusMenu->b, cf.word);
         Surface_SetResource((Surface *)&statusMenu->b, g_StatusRoundDigitImages[ones]);

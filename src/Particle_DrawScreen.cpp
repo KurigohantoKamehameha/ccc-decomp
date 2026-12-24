@@ -3,7 +3,6 @@
 
 extern "C" {
 typedef struct O O;
-void Particle_DrawKind6(O *, Emitter *, int);
 
 void Particle_DrawScreen(void *o, Emitter *x, int a)
 {
@@ -12,7 +11,7 @@ void Particle_DrawScreen(void *o, Emitter *x, int a)
         Particle_DrawBurst((Particle *)((O *)o), x, a);
         break;
     case 6:
-        Particle_DrawKind6((O *)o, x, a);
+        Particle_DrawKind6((Particle *)((O *)o), x, a);
         break;
     case 8:
         Particle_DrawBlur((Particle *)((O *)o), x, a);

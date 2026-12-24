@@ -13,7 +13,7 @@ int Select_Show(void)
         return 0;
     FieldUi_Disable(0);
     Field_RunScript(2);
-    Task_SetEnabled((Bpt *)D_08A29524, 1);
+    Task_SetEnabled((Task *)D_08A29524, 1);
     ((Select *)D_08A29524)->step = 0;
     ((Select *)D_08A29524)->targetRow = (int)Select_GetCurrentArea((Select *)D_08A29524);
     ((Select *)D_08A29524)->row = 0;

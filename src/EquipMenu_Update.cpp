@@ -5,7 +5,7 @@
 #include "game/scroll_bar_funcs.h"
 #include "game/equip_funcs.h"
 #include "game/equip_menu_funcs.h"
-#include "game/selection_parts.h"
+#include "game/menu_indicator_funcs.h"
 
 union Color {
     struct {
@@ -158,12 +158,13 @@ extern const char *g_EquipMenuShar32x3210Part, *g_EquipMenuCsl01Part, *g_EquipMe
     *g_EquipMenuEqpColonPart, *g_EquipMenuSharX00Part, *g_EquipMenuScrollbarPart;
 void Layout_SetPartOffsetNamed(void *, const char *, Pos2 *);
 void Layout_Update(void *);
-void MenuIndicator_Update(void *);
 void Layout_GetPartPos(void *, int, Pos2 *);
 Color Layout_GetPartColorNamed(void *, const char *);
 }
 
-extern "C" void EquipMenu_Update(EquipMenuView *menu)
+extern "C" int Layout_FindPart(Layout *layout, const char *name);
+
+void EquipMenu_Update(EquipMenuView *menu)
 {
     EquipMenu_CallState(menu->state, menu);
     Cur *cur = &menu->cur;
@@ -178,12 +179,12 @@ extern "C" void EquipMenu_Update(EquipMenuView *menu)
         Layout_SetPartOffsetNamed(menu->l50, g_EquipMenuSharCsr00Part, &p);
     }
     Layout_Update(menu->l50);
-    MenuIndicator_Update(menu->l880);
+    MenuIndicator_Update((Layout *)menu->l880);
     PopupDialog_Update((SvtSelect *)menu->dialog);
     Equip_ListOwned(slots, 5, cur->scroll);
     {
         Pos2 p(0.0f, 0.0f);
-        Layout_GetPartPos(menu->l50, Layout_FindPart(menu->l50, (int)g_EquipMenuEquipIcon01Part), &p);
+        Layout_GetPartPos(menu->l50, Layout_FindPart((Layout *)menu->l50, g_EquipMenuEquipIcon01Part), &p);
         menu->surf[5].pos = p;
         menu->surf[7].pos = p;
         Color c = Layout_GetPartColorNamed(menu->l50, g_EquipMenuEquipIcon01Part);
@@ -192,7 +193,7 @@ extern "C" void EquipMenu_Update(EquipMenuView *menu)
     }
     {
         Pos2 p(0.0f, 0.0f);
-        Layout_GetPartPos(menu->l50, Layout_FindPart(menu->l50, (int)g_EquipMenuEquipIcon02Part), &p);
+        Layout_GetPartPos(menu->l50, Layout_FindPart((Layout *)menu->l50, g_EquipMenuEquipIcon02Part), &p);
         menu->surf[6].pos = p;
         menu->surf[8].pos = p;
         Color c = Layout_GetPartColorNamed(menu->l50, g_EquipMenuEquipIcon02Part);
@@ -201,7 +202,7 @@ extern "C" void EquipMenu_Update(EquipMenuView *menu)
     }
     {
         Pos2 p(0.0f, 0.0f);
-        Layout_GetPartPos(menu->l50, Layout_FindPart(menu->l50, (int)g_EquipMenuCodeIcon00Part), &p);
+        Layout_GetPartPos(menu->l50, Layout_FindPart((Layout *)menu->l50, g_EquipMenuCodeIcon00Part), &p);
         menu->surf[9].pos = p;
         Color c = Layout_GetPartColorNamed(menu->l50, g_EquipMenuCodeIcon00Part);
         menu->surf[9].SetAlpha(c);
@@ -215,7 +216,7 @@ extern "C" void EquipMenu_Update(EquipMenuView *menu)
         menu->surf[23].SetB(c.v);
         menu->surf[24].D5(c.v >> 24);
         Pos2 p(0.0f, 0.0f);
-        Layout_GetPartPos(menu->l50, Layout_FindPart(menu->l50, (int)g_EquipMenuEqpColonPart), &p);
+        Layout_GetPartPos(menu->l50, Layout_FindPart((Layout *)menu->l50, g_EquipMenuEqpColonPart), &p);
         menu->surf[23].pos = p;
         p.y += 23.0f;
         menu->surf[24].pos = p;
@@ -230,7 +231,7 @@ extern "C" void EquipMenu_Update(EquipMenuView *menu)
     }
     {
         Pos2 p(0.0f, 0.0f);
-        Layout_GetPartPos(menu->l50, Layout_FindPart(menu->l50, (int)g_EquipMenuScrollbarPart), &p);
+        Layout_GetPartPos(menu->l50, Layout_FindPart((Layout *)menu->l50, g_EquipMenuScrollbarPart), &p);
         ScrollBar_SetPos(menu->scrollBar, &p);
     }
     if (menu->finished == 1)

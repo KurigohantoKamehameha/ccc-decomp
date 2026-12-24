@@ -11,9 +11,10 @@ extern "C" {
 #endif
 int Mat4_Determinant(Mat4 *a, int b, int c, int d);
 Mat4 *Mat4_FromAxisAngle(Mat4 *out, const void *unused, Vec4 *q, float a);
+float Mat4_GetPitch(const Mat4 *matrix);
 float Mat4_GetRoll(void *m);
 float Mat4_GetYaw(void *mArg);
-void Mat4_Identity(Mat4 *a, int b, int c, int d);
+void Mat4_Identity(Mat4 *a);
 void Mat4_InitGlobalIdentity(void);
 Mat4 Mat4_Inverse(Mat4 *m);
 void Mat4_InverseTransform(Mat44 *dst, const Mat44 *src);

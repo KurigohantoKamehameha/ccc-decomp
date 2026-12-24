@@ -6,10 +6,11 @@ typedef struct Particle Particle;
 #ifdef __cplusplus
 extern "C" {
 #endif
+void EffectRender_Begin(void);
 void EffectRender_Begin2D(void);
 void EffectRender_Begin3D(void);
 void EffectRender_BeginStub(void);
-int EffectRender_ClearTexture(void);
+void EffectRender_ClearTexture(void);
 void EffectRender_End(void);
 void *EffectRender_GetContext(void);
 void EffectRender_ResetColor(void);

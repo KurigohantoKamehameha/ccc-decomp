@@ -6,7 +6,7 @@ typedef struct ScreenFilter ScreenFilter;
 #ifdef __cplusplus
 extern "C" {
 #endif
-int ScreenFilter_Clear(void);
+void ScreenFilter_Clear(void);
 void ScreenFilter_Draw(ScreenFilter *screenFilter);
 void *ScreenFilter_Get(void);
 void ScreenFilter_Set(int p0);

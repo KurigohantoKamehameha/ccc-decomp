@@ -18,6 +18,7 @@ struct Cell {
 extern "C" {
 extern GameState g_GameState;
 }
+
 inline void Copy(Vec3WA &o, const Vec3A &r)
 {
     o.x = r.x;
@@ -100,7 +101,6 @@ struct E2 : E1 {
 };
 
 extern "C" {
-void BgField_ClearParts(BgField *);
 void BgField_AddPart(BgField *, const E1 &);
 void BgField_AddAnimPart(BgField *, const E2 &);
 }
@@ -157,7 +157,7 @@ void BgField_CollectParts(BgField *bgField, Vec3WA *pos, float size)
                 dist = 30.0f;
             FieldModel **objs = ((FieldModel **)m->models);
             int n = DesignData_GetPartCount((DesignData *)res);
-            BgField_ClearParts(bgField);
+            BgField_ClearParts((BgFieldView *)bgField);
             if (n < 11) {
                 for (int i = 0; i < n; i++)
                     ents[i].alpha = 0.9f;

@@ -11,8 +11,8 @@ int InstallTask_Ctor(int param_1, unsigned int param_2, unsigned int param_3, un
 void InstallTask_Destroy(void);
 void InstallTask_Dtor(InstallTask *installTask, int flag);
 void *InstallTask_Get(void);
-void InstallTask_GetResult(InstallTask *installTask);
-void InstallTask_IsInstalled(InstallTask *installTask);
+int InstallTask_GetResult(InstallTask *installTask);
+int InstallTask_IsInstalled(InstallTask *installTask);
 void InstallTask_Start(InstallTask *installTask);
 void InstallTask_Update(InstallTask *installTask);
 void InstallTask_UpdateDialog(InstallTask *installTask);

@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/save_menu.h"
 #include "game/field_funcs.h"
@@ -11,15 +12,13 @@
 #include "game/tex_bank_funcs.h"
 
 extern "C" {
-typedef struct Request
-{
+typedef struct Request {
     int a, b;
     unsigned char c, d;
 } Request;
 
 extern char g_SaveMenuText[1];
-extern const char SaveMenu_ReleasePack_method[1];
-extern void SaveMenu_SetState(void *, const char *, void *);
+extern const ScreenStateFunc SaveMenu_ReleasePack_method;
 
 void SaveMenu_Unload(SaveMenu *menu)
 {
@@ -42,6 +41,6 @@ void SaveMenu_Unload(SaveMenu *menu)
     TexBank_Free(0x133);
     ResTable_Remove(0x405);
     LayoutRes_Unload(0x405);
-    SaveMenu_SetState(job, SaveMenu_ReleasePack_method, 0);
+    SaveMenu_SetState((ScreenState *)job, SaveMenu_ReleasePack_method, 0);
 }
 }

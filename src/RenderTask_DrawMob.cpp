@@ -2,6 +2,7 @@
 #include "game/render_task.h"
 #include "game/mob_funcs.h"
 #include "game/render_task_funcs.h"
+#include "game/layout_funcs.h"
 extern "C" {
 typedef unsigned char u8;
 

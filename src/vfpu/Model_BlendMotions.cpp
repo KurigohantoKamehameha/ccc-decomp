@@ -1,5 +1,8 @@
-#include "game/protos.h"
 #include "game/types.h"
+#include "game/libc_funcs.h"
+#include "game/mat4_funcs.h"
+#include "game/model_funcs.h"
+#include "game/vfpu_funcs.h"
 
 static inline void TranslateMatrix(Mat4 *out, Mat4 *matrix, Vec4 *position)
 {
@@ -64,7 +67,6 @@ static inline void QuaternionMatrix(Mat4 *out, const Vec4 *rotation)
 }
 
 struct AnimatedModel;
-struct Motion;
 
 struct AnimatedBone {
     char pad00[0x20];
@@ -121,13 +123,7 @@ struct AnimatedModel {
     ModelListener *modelListener;
 };
 
-extern "C" void *memcpy(void *, const void *, unsigned);
-extern "C" void Mat4_SetScale(float *, float, float, float);
-extern "C" int Model_FindBone(AnimatedModel *, int);
-extern "C" int Model_GetBoneId(AnimatedModel *, int);
-extern "C" AnimatedBone *Model_FindBaseBone(AnimatedModel *, int);
 extern "C" void sceVfpuQuaternionSlerp(void *, const void *, const void *, float);
-extern "C" void Vfpu_Vec3Lerp(void *, const void *, const void *, float);
 extern "C" void Model_BlendMotions(AnimatedModel *);
 extern "C" bool Motion_GetTransform(Motion *, int, float, Vec4 *, Vec4 *, Vec4 *, AnimatedBone *);
 
@@ -174,16 +170,16 @@ extern "C" void Model_BlendMotions(AnimatedModel *model)
     first = -1;
     second = -1;
     if (model->rootMode != -1) {
-        first = Model_FindBone(model, 2);
-        second = Model_FindBone(model, 0xD);
+        first = Model_FindBone((Model *)model, 2);
+        second = Model_FindBone((Model *)model, 0xD);
     }
     AnimatedBone *bone = model->skeleton->bones;
     for (int i = 0; i < model->skeleton->count; ++i, ++bone) {
-        AnimatedBone *other = Model_FindBaseBone(model, bone->id);
+        AnimatedBone *other = (AnimatedBone *)Model_FindBaseBone((Model *)model, bone->id);
         if (Motion_GetTransform(model->motion, i, model->blendTime, &position, &quaternion, &scale, bone)) {
             bool ok = Motion_GetTransform(model->nextMotion, i, model->nextTime, &nextPosition, &nextQuaternion, &nextScale, bone);
             if (ok == true) {
-                int id = Model_GetBoneId(model, i);
+                int id = Model_GetBoneId((Model *)model, i);
                 bool found = false;
                 for (unsigned j = 0; j < 3; j++) {
                     if (id == D_089BE558[j]) {
@@ -229,8 +225,8 @@ extern "C" void Model_BlendMotions(AnimatedModel *model)
             }
             if (ok == true) {
                 sceVfpuQuaternionSlerp(&quaternion, &nextQuaternion, &quaternion, model->blend);
-                Vfpu_Vec3Lerp(&scale, &nextScale, &scale, model->blend);
-                Vfpu_Vec3Lerp(&position, &nextPosition, &position, model->blend);
+                Vfpu_Vec3Lerp((Vec3 *)&scale, (Vec3 *)&nextScale, (Vec3 *)&scale, model->blend);
+                Vfpu_Vec3Lerp((Vec3 *)&position, (Vec3 *)&nextPosition, (Vec3 *)&position, model->blend);
                 if (i == first || i == second) {
                     position.x *= model->rootScale.x;
                     position.y *= model->rootScale.y;

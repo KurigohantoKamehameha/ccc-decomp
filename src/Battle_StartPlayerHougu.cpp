@@ -1,10 +1,10 @@
-#include "game/funcs.h"
 #include "game/battle_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/var_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-int Chara_GetSkill(int, int, int, int);
 extern int D_98967F;
 
 void Battle_StartPlayerHougu(signed char *battle)

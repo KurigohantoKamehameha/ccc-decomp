@@ -17,9 +17,9 @@ struct M {
     const V4 &row(int i) const { return r[i]; }
 };
 
-float Mat4_GetPitch(IMat *iMat)
+float Mat4_GetPitch(const Mat4 *matrix)
 {
-    M *m = (M *)iMat;
+    const M *m = (const M *)matrix;
     float r;
     float v = m->row(1).z() * m->row(2).y();
     if (v != 1.0f && v != -1.0f)

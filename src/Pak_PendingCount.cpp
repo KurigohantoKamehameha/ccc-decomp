@@ -3,7 +3,7 @@
 
 extern "C" char g_FileTaskList[];
 
-void Pak_PendingCount(void)
+int Pak_PendingCount(void)
 {
-    DList_Count((DListNode *)g_FileTaskList);
+    return DList_Count((DListNode *)g_FileTaskList);
 }

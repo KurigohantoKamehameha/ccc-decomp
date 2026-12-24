@@ -1,5 +1,6 @@
 #include "game/stl.h"
 #include "game/task_funcs.h"
+
 struct E8 {
     int a;
     int b;
@@ -20,7 +21,7 @@ struct Task {
     E8 e[2];
 };
 
-extern "C" void Task_AddChild(Task *task, Task *child)
+void Task_AddChild(Task *task, Task *child)
 {
     int i, j;
     task->l.push_back(child);
@@ -31,7 +32,7 @@ extern "C" void Task_AddChild(Task *task, Task *child)
         child->e[i].a = task->e[i].a;
         for (j = 0; j < 8; j++) {
             task->flags[j].b = task->flags[j].b | (j == child->e[i].a);
-            Task_UpdatePriorityMask((Node *)task, j, task->flags[j].b);
+            Task_UpdatePriorityMask(task, j, task->flags[j].b);
         }
     }
 }

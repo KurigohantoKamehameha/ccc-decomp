@@ -5,7 +5,6 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int DeadEnd_Ctor(int, int, int);
 extern int g_DeadEnd;
 
 int DeadEnd_Open(int arg0, int kind)
@@ -20,7 +19,7 @@ int DeadEnd_Open(int arg0, int kind)
         var_s3 = 0;
         temp_v0 = (int)Mem_New(0xD0);
         if (temp_v0 != 0) {
-            DeadEnd_Ctor(temp_v0, arg0, kind);
+            DeadEnd_Ctor((DeadEnd *)temp_v0, arg0, kind);
             var_s3 = temp_v0;
         }
         g_DeadEnd = var_s3;

@@ -1,19 +1,18 @@
-#include "game/funcs.h"
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/gallery_screen.h"
+#include "game/file_buf_funcs.h"
+#include "game/gallery_funcs.h"
+#include "game/gallery_tex_list_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/load_screen_funcs.h"
+#include "game/surface_funcs.h"
+#include "game/task_funcs.h"
 
-extern int Gallery_LoadPack_method;
+extern const ScreenStateFunc Gallery_LoadPack_method;
 extern int g_RootTask;
 extern int Gallery_vtable;
-unsigned int *FileBuf_Ctor(unsigned int *param_1);
-unsigned int GalleryTexList_Ctor(unsigned int param_1);
-unsigned int Layout_Ctor(Layout *param_1);
-void LoadScreen_SetMode(int param_1);
-unsigned int *Layout_Init(Layout *param_1);
-unsigned int *Surface_Ctor(unsigned int *param_1);
-void Task_SetPriority(int param_1, int param_2);
 unsigned int *GalleryState_Ctor(unsigned int *param_1);
-void Gallery_SetState(unsigned int param_1, unsigned int *param_2, unsigned char param_3);
 
 int Gallery_Ctor(GalleryScreen *screen)
 {
@@ -30,7 +29,7 @@ int Gallery_Ctor(GalleryScreen *screen)
     screen->delay = 0;
     Task_AddChild(g_RootTask, screen);
     Task_SetPriority(screen, 7);
-    Gallery_SetState((char *)&screen->state, &Gallery_LoadPack_method, 0);
+    Gallery_SetState((char *)&screen->state, Gallery_LoadPack_method, 0);
     LoadScreen_SetMode(1);
     return screen;
 }

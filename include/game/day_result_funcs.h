@@ -15,6 +15,7 @@ void DayResult_Finish(void);
 unsigned int DayResult_GetCharaFaces(DayResult *dayResult, unsigned int *param_2, unsigned int *param_3);
 unsigned int DayResult_GetStatColor(DayResult *dayResult, int p1);
 int DayResult_GetState(void);
+void DayResult_LoadAssets(void);
 void DayResult_SetCharaFaces(DayResult *dayResult);
 void DayResult_SetNumberDigits(DayResult *dayResult);
 void DayResult_SetState(DayResult *dayResult, int p1);

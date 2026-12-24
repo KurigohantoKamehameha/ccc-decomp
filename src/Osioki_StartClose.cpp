@@ -1,8 +1,8 @@
+#include "game/screen_state.h"
 #include "game/osioki.h"
 #include "game/osioki_funcs.h"
 
-extern "C" char Osioki_UpdateClose_method[];
-extern "C" int Osioki_SetState(void *, void *, int);
+extern "C" const ScreenStateFunc Osioki_UpdateClose_method;
 
 void Osioki_StartClose(Osioki *osioki)
 {
@@ -10,5 +10,5 @@ void Osioki_StartClose(Osioki *osioki)
     if (result == 0) {
         return;
     }
-    Osioki_SetState(((char *)&osioki->state), (&Osioki_UpdateClose_method), 0);
+    Osioki_SetState(&osioki->state, Osioki_UpdateClose_method, 0);
 }

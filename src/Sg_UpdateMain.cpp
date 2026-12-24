@@ -1,8 +1,6 @@
 #include "game/sg.h"
 #include "game/sg_funcs.h"
 
-extern "C" int Sg_UpdateProfile(Sg *, int);
-
 void Sg_UpdateMain(Sg *sg)
 {
     if (!(sg->mode > 0)) {

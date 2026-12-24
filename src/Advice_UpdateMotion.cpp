@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout_funcs.h"
 #include "game/advice.h"
 #include "game/advice_funcs.h"
@@ -6,8 +7,7 @@ extern "C" {
 typedef struct StateHandler StateHandler;
 
 extern unsigned int g_LayoutHidden;
-extern void Advice_SetState(ScreenState *, const StateHandler *, unsigned char);
-extern const StateHandler Bbc_Unload_method;
+extern const ScreenStateFunc Bbc_Unload_method;
 
 void Advice_UpdateMotion(Advice *menu)
 {
@@ -28,7 +28,7 @@ void Advice_UpdateMotion(Advice *menu)
         break;
     }
     case 2:
-        Advice_SetState(&menu->state, &Bbc_Unload_method, 0);
+        Advice_SetState(&menu->state, Bbc_Unload_method, 0);
         break;
     }
 }

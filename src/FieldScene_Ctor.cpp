@@ -1,8 +1,8 @@
-#include "game/funcs.h"
 #include "game/script.h"
 #include "game/field_scene.h"
 #include "game/field_scene_funcs.h"
 #include "game/script_funcs.h"
+#include "game/task_funcs.h"
 
 extern "C" {
 extern void *FieldScene_vtable[];
@@ -10,7 +10,7 @@ extern void *FieldScene_vtable[];
 FieldScene *FieldScene_Ctor(FieldScene *fieldScene, unsigned char k)
 {
     int i;
-    Task_Ctor(fieldScene, 0);
+    Task_Ctor((Task *)fieldScene, 0);
     fieldScene->vtable = FieldScene_vtable;
     fieldScene->flags = 0;
     fieldScene->state = 0;

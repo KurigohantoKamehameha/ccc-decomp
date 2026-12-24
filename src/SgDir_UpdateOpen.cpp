@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/sg_dir.h"
 #include "game/layout_funcs.h"
@@ -5,13 +6,12 @@
 #include "game/sg_dir_funcs.h"
 
 extern "C" {
-extern const char SgDir_UpdateClose_method[1];
+extern const ScreenStateFunc SgDir_UpdateClose_method;
 extern const char s_shar_32x32_01_4[1];
 extern const char s_shar_32x32_02_3[1];
 extern const char s_shar_32x32_03_2[1];
 extern const char s_sg_lv_00[1];
 extern const char s_sg_lv_01[1];
-extern void SgDir_SetState(void *, const char *, int);
 
 void SgDir_UpdateOpen(SgDir *menu)
 {
@@ -44,7 +44,7 @@ void SgDir_UpdateOpen(SgDir *menu)
     }
     case 1:
         if (Layout_IsMotionStop(&menu->layout) == 1) {
-            SgDir_SetState(((char *)&menu->state), SgDir_UpdateClose_method, 0);
+            SgDir_SetState(&menu->state, SgDir_UpdateClose_method, 0);
         }
         break;
     }

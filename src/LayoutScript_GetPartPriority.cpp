@@ -1,5 +1,6 @@
 #include "game/layout_script_funcs.h"
 #include "game/mob_funcs.h"
+#include "game/layout_funcs.h"
 
 int LayoutScript_GetPartPriority(int p0, int p1)
 {

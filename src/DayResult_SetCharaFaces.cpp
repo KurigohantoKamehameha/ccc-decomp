@@ -2,6 +2,7 @@
 #include "game/mob.h"
 #include "game/day_result_funcs.h"
 #include "game/mob_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
 extern const char *D_08A294BC[];

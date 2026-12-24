@@ -2,7 +2,8 @@
 #include "game/trigger_use.h"
 #include "game/trigger_use_funcs.h"
 #include "game/mob_funcs.h"
-extern "C" int Pak_PendingCount(void);
+#include "game/layout_funcs.h"
+#include "game/pak_funcs.h"
 
 void TriggerUse_Update(TriggerUse *triggerUse)
 {

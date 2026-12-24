@@ -5,7 +5,7 @@
 extern "C" {
 extern struct EmitterPool g_EmitterPool;
 
-char *EmitterPool_InitList(char *base, int n, int arg2, int arg3)
+char *EmitterPool_InitList(char *base, int n)
 {
     int i;
     char *end;

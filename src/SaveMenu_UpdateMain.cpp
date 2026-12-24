@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/byte_flag.h"
 #include "game/layout.h"
 #include "game/save.h"
@@ -18,7 +19,6 @@
 #include "game/save_menu_funcs.h"
 #include "game/screen_fx_funcs.h"
 #include "game/se_funcs.h"
-#include "game/selection_parts.h"
 #include "game/sound_funcs.h"
 #include "game/system_dialog_funcs.h"
 extern "C" {
@@ -27,12 +27,11 @@ struct Menu {
     char *saveTask;
 };
 
-extern const char SaveMenu_UpdateClose_method[1], SaveMenu_Unload_method[1];
+extern const ScreenStateFunc SaveMenu_UpdateClose_method;
+extern const ScreenStateFunc SaveMenu_Unload_method;
 extern Menu *g_SystemDialog;
 extern void *g_Sound;
 extern int g_LayoutHidden;
-void SaveMenu_SetState(void *, const char *, int);
-void OptionMenu_Start(void);
 }
 
 inline void Play(SaveMenu *s, int m, int k)

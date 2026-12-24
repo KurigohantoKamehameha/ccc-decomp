@@ -2,7 +2,7 @@
 #include "game/state_of.h"
 #include "game/libc_funcs.h"
 
-extern "C" MethodPtr D_089B84C0;
+extern "C" ScreenStateFunc D_089B84C0;
 
 extern "C" StateOf<NameEntryParams> *NameEntryState_Ctor(StateOf<NameEntryParams> *s)
 {

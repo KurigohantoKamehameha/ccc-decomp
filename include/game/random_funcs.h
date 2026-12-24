@@ -10,7 +10,7 @@ extern "C" {
 float Random_Float01(void);
 float Random_FloatHalf(void);
 float Random_FloatSigned(void);
-int Random_Init(void);
+void Random_Init(void);
 unsigned int Random_Next(void);
 int Random_Range(int a, int lo, int hi);
 void Random_Seed(int seed);

@@ -31,6 +31,8 @@ ROOT = matches.ROOT
 STATE = ROOT + '/build/module_headers.json'
 INC = ROOT + '/include/game/'
 PRIM = set('void char short int long float double unsigned signed bool AnyVec3'.split())
+# callers disagree with the definition about these, so each file keeps its own declaration for now
+LOCAL = ('Action_GetTargets', 'BattleHud_GetMarkerPos', 'DungeonSelect_GetFloor', 'RenderTask_ApplyCamera')
 CPP_OPEN = '#ifdef __cplusplus\nextern "C" {\n#endif\n'
 CPP_CLOSE = '#ifdef __cplusplus\n}\n#endif\n'
 OLD = ('funcs.h', 'protos.h')
@@ -77,14 +79,14 @@ def camel(s):
 
 def split(s):
     out, depth, cur = [], 0, ''
-    for c in s:
+    for c in s.replace('->', '\0'):
         depth += (c in '([<') - (c in ')]>')
         if c == ',' and depth == 0:
             out.append(cur)
             cur = ''
         else:
             cur += c
-    return [x.strip() for x in out + [cur] if x.strip()]
+    return [x.strip().replace('\0', '->') for x in out + [cur] if x.strip()]
 
 
 def squash(t):
@@ -162,14 +164,14 @@ class Scan:
             n = os.path.basename(p).rsplit('.', 1)[0]
             if readability.is_game(p, r[0]) and re.match(r'[A-Z]\w*_\w', n):
                 self.names[n] = p
-                for m in re.finditer(r'(?m)^(struct|union)(?: __attribute__\(\(.*?\)\)\))? ([A-Z]\w{3,})[^;(\n]*\{', open(ROOT + '/' + p).read()):
+                for m in re.finditer(r'(?m)^(?:typedef )?(struct|union)(?: __attribute__\(\(.*?\)\)\))? ([A-Z]\w{3,})[^;(\n]*\n?\{', open(ROOT + '/' + p).read()):
                     if m[2] not in self.tags and re.search('[a-z]', m[2]):
                         seen.add((m[2], m[1]))
                         bodies[m[2]].add(p)
         mods = {n.split('_')[0] for n in self.names}
         both = {n for n, k in seen if k == 'struct'} & {n for n, k in seen if k == 'union'}
         seen = {(n, k) for n, k in seen if n not in both}
-        seen = {(n, k) for n, k in seen if len(bodies[n]) == 1 or n in mods or re.match('[A-Z][a-z0-9]+[A-Z]', n)}
+        seen = {(n, k) for n, k in seen if n != 'Entry'}
         self.private = {n for n, _ in seen}
         self.tags.update({n: (k, '') for n, k in sorted(seen)})
         self.libs = {os.path.basename(p).rsplit('.', 1)[0] for p, r in self.rows.items() if not readability.is_game(p, r[0])}
@@ -452,7 +454,7 @@ def write(sc, sigs, fixed):
     for name, (ret, ps) in sigs.items():
         ps = [tuple(p) for p in ps]
         home = fixed.get(name, ('', '', ''))[2]
-        if home in HAND and home != header_of(module_of(name, sc)):
+        if name in LOCAL or home in HAND and home != header_of(module_of(name, sc)):
             continue
         if not sc.known(ret) or not all(sc.known(t) for t, _ in ps):
             continue
@@ -474,6 +476,9 @@ def write(sc, sigs, fixed):
             use |= {t for t in re.findall(r'\b[A-Z]\w*\b', re.sub(r'\w+\(', '(', l, count=1)) if t in sc.tags}
         guard = 'GAME_%s_FUNCS_H' % snake(mod).upper()
         out = '#ifndef %s\n#define %s\n\n' % (guard, guard)
+        if 'ScreenStateFunc' in use:
+            out += '#include "game/screen_state.h"\n\n'
+            use -= {'ScreenStateFunc', 'ScreenState'}
         out += ''.join('typedef %s %s %s;\n' % (sc.tags[t][0], t, t) for t in sorted(use)) + ('\n' if use else '')
         plain = [n for n in sorted(funcs) if not re.search(r'&|\bbool\b', funcs[n])]
         cpp = [n for n in sorted(funcs) if n not in plain]
@@ -487,7 +492,8 @@ def write(sc, sigs, fixed):
         for n in funcs:
             where[n] = header_of(mod)
     for n, (_, _, h) in fixed.items():
-        where.setdefault(n, h)
+        if n not in LOCAL:
+            where.setdefault(n, h)
     return where
 
 
@@ -526,6 +532,8 @@ def pass_on(text, name, log):
         if not 0 <= i < len(lines):
             continue
         line = lines[i]
+        if line.startswith('#'):
+            continue
         f = re.search(r'call to "(\w+)"', msg)
         if code == '1293' and f:
             s = line.rfind(f[1] + '(', 0, c + 1)
@@ -600,7 +608,7 @@ def adopt_job(job):
     use = {h for h in use if '"game/%s"' % h not in text or re.search(HEAD % '|'.join(n for n in called if where.get(n) == h) + ';', text)}
     if re.search(r'"game/(funcs|protos)\.h"', text):
         use.add('funcs.h')
-    if not use:
+    if not use or adopt_types.compare(name, text, flags)[0] and not os.environ.get("ALL"):
         return path, 0, sorted(use), ''
     ok, new, why = settle(name, adopt_text(text, name, use, where, sigs, tg), flags)
     if ok:
@@ -649,6 +657,8 @@ def main():
                     st['plan'][n] = fixed[n][0], names, False
             elif n in sc.libs and n not in defs:
                 st['sigs'][n] = signature(sc, n, votes[n], None)[:2]
+            elif n in defs and re.search(a.trust, n):
+                st['sigs'][n] = defs[n]
             elif n in defs:
                 st['plan'][n] = signature(sc, n, votes[n], defs[n])
         print('scan: %d functions to settle, %d fixed by a header, %d from libraries' %

@@ -1,7 +1,7 @@
 #include "game/item_menu.h"
 #include "game/state_of.h"
 
-extern "C" MethodPtr D_089B74FC;
+extern "C" ScreenStateFunc D_089B74FC;
 
 extern "C" StateOf<ItemMenuParams> *ItemMenuState_Ctor(StateOf<ItemMenuParams> *s)
 {

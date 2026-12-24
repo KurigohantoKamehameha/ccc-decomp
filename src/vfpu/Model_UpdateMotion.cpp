@@ -1,5 +1,7 @@
-#include "game/protos.h"
 #include "game/types.h"
+#include "game/libc_funcs.h"
+#include "game/mat4_funcs.h"
+#include "game/vfpu_funcs.h"
 
 static inline void TranslateMatrix(Mat4 *out, Mat4 *matrix, Vec4 *position)
 {
@@ -121,8 +123,6 @@ struct AnimatedModel {
     ModelListener *modelListener;
 };
 
-extern "C" void *memcpy(void *, const void *, unsigned);
-extern "C" void Mat4_SetScale(float *, float, float, float);
 extern "C" int Model_FindBone(AnimatedModel *, int);
 extern "C" AnimatedBone *Model_FindBaseBone(AnimatedModel *, int);
 extern "C" void Model_AdvanceMotion(AnimatedModel *);

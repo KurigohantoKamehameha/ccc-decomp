@@ -1,6 +1,7 @@
 #include "game/layout.h"
 #include "game/name_entry.h"
 #include "game/scroll_bar_funcs.h"
+#include "game/popup_dialog_funcs.h"
 
 union Color {
     int word;
@@ -16,7 +17,6 @@ Color Layout_GetPartColorNamed(Layout *, const char *);
 void Layout_SetPartColorNamed(Layout *, const char *, Color);
 const char *NameEntry_GetTabPart(NameEntry *, int);
 void Layout_Draw(Layout *);
-void PopupDialog_Draw(void *);
 void NameEntry_DrawGender(NameEntry *);
 void NameEntry_DrawName(NameEntry *);
 void NameEntry_DrawNick(NameEntry *);
@@ -65,7 +65,7 @@ void NameEntry_Draw(NameEntry *entry)
     if (part)
         Tint(entry, part);
     Layout_Draw(&entry->layout);
-    PopupDialog_Draw(((char *)&entry->dialog));
+    PopupDialog_Draw(&entry->dialog);
     int cw = Layout_GetPartColorNamed(&entry->layout, s_tab_font00).word;
     ScrollBar_SetAlphaFromColor(&entry->scrollBar, cw);
     ScrollBar_Draw(&entry->scrollBar);

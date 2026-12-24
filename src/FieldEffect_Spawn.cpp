@@ -2,7 +2,7 @@
 
 extern "C" int EffectSlots_Spawn(int);
 
-int FieldEffect_Spawn(int a)
+void FieldEffect_Spawn(int a)
 {
-    return EffectSlots_Spawn(a);
+    EffectSlots_Spawn(a);
 }

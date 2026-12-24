@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/save.h"
 #include "game/layout.h"
 #include "game/svt_select_funcs.h"
@@ -32,8 +33,8 @@ struct Item {
     int a, b;
 };
 
-extern const char SvtSelect_UpdateMain_method[1], SvtSelect_Unload_method[1];
-void SvtSelect_SetState(void *, const char *, int);
+extern const ScreenStateFunc SvtSelect_UpdateMain_method;
+extern const ScreenStateFunc SvtSelect_Unload_method;
 int Var_Get(int);
 void Var_Set(int, int);
 
@@ -120,7 +121,7 @@ void SvtSelect_UpdateClose(void *sArg)
             }
             SvtSelect_SetPhase((ScreenState *)s->seq, 1);
         } else {
-            SvtSelect_SetState(s->seq, SvtSelect_UpdateMain_method, 0);
+            SvtSelect_SetState((ScreenState *)s->seq, SvtSelect_UpdateMain_method, 0);
         }
         break;
     case 1:
@@ -128,7 +129,7 @@ void SvtSelect_UpdateClose(void *sArg)
         int e = Layout_IsMotionStop(&h.p->lay);
         S *q = h.p;
         if (e)
-            SvtSelect_SetState(q->seq, SvtSelect_Unload_method, 0);
+            SvtSelect_SetState((ScreenState *)q->seq, SvtSelect_Unload_method, 0);
         break;
     }
 }

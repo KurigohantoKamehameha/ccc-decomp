@@ -2,7 +2,7 @@
 
 extern "C" int TitleScene_Close(int, int, int, int);
 
-int TitleState_Close(int a, int b, int c, int d)
+void TitleState_Close(int a, int b, int c, int d)
 {
-    return TitleScene_Close(a, b, c, d);
+    TitleScene_Close(a, b, c, d);
 }

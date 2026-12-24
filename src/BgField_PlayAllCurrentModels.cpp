@@ -1,7 +1,8 @@
-#include "game/funcs.h"
-extern "C" {
 
+extern "C" {
 void BgField_PlayAllModels(void *, int);
+
+extern "C" int BgField_Get(void);
 
 void BgField_PlayAllCurrentModels(int arg0)
 {

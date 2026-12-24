@@ -2,7 +2,7 @@
 #include "game/install_funcs.h"
 #include "game/install_task_funcs.h"
 
-void InstallTask_IsInstalled(InstallTask *installTask)
+int InstallTask_IsInstalled(InstallTask *installTask)
 {
-    Install_IsInstalled(&installTask->install);
+    return Install_IsInstalled(&installTask->install);
 }

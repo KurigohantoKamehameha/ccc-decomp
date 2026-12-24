@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/vec.h"
 #include "game/layout.h"
 #include "game/name_entry_funcs.h"
@@ -26,10 +27,10 @@ struct NameEntryView {
     int tableMode;
 };
 
-extern const char NameEntry_UpdateMessage_method[1], s_tab_add[1];
+extern const char s_tab_add[1];
+extern const ScreenStateFunc NameEntry_UpdateMessage_method;
 extern int g_NameEntryCursorReady;
 extern Vec2 g_NameEntryCursorStep;
-int NameEntry_IsState(void *, const char *);
 void ScrollBar_Setup(void *, float, float, float, int, int);
 
 inline void Show(NameEntryView *s, float x, float y, float z)
@@ -39,7 +40,7 @@ inline void Show(NameEntryView *s, float x, float y, float z)
 
 bool NameEntry_UpdateCursor(NameEntryView *entry)
 {
-    if (!NameEntry_IsState(entry->seq, NameEntry_UpdateMessage_method)) {
+    if (!NameEntry_IsState((ScreenState *)entry->seq, NameEntry_UpdateMessage_method)) {
         if (MenuInput_IsCirclePressed(-1)) {
             if (entry->cursor.x == 0) {
                 int y = entry->cursor.y;

@@ -1,16 +1,16 @@
-#include "game/funcs.h"
 #include "game/layout.h"
 #include "game/dungeon_menu_funcs.h"
 #include "game/scroll_bar_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/task_funcs.h"
 
 extern "C" {
 extern int DungeonMenu_vtable;
-unsigned int Layout_Ctor(Layout *param_1);
 
 int DungeonMenu_Ctor(DungeonMenu *dungeonMenu)
 {
     int param_1 = (int)dungeonMenu;
-    Task_Ctor((void *)param_1, 0);
+    Task_Ctor((Task *)param_1, 0);
     *(unsigned char **)(param_1 + 0x44) = (unsigned char *)&DungeonMenu_vtable;
     Layout_Ctor((Layout *)(param_1 + 0x50));
     ScrollBar_Ctor((ScrollBar *)(param_1 + 0x100));

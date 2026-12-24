@@ -1,11 +1,10 @@
 #include "game/screen_state.h"
 #include "game/shop_funcs.h"
-struct O;
 
-extern "C" void Shop_SetState(void *s, MethodPtr v, bool b)
+extern "C" void Shop_SetState(ScreenState *state, ScreenStateFunc method, bool force)
 {
-    struct MethodPtr x, y;
-    y = v;
-    x = v;
-    Shop_SetStateRef((ScreenStateRef *)((O *)s), &x, b);
+    ScreenStateFunc copy, unused;
+    unused = method;
+    copy = method;
+    Shop_SetStateRef(state, &copy, force);
 }

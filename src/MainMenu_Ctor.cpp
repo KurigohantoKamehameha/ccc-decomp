@@ -48,7 +48,7 @@ MainMenu *MainMenu_Ctor(MainMenu *menu)
     menu->f4D1 = 0;
     u = MainMenu_UpdateMain_method2;
     t = u;
-    MainMenu_SetStateRef((ScreenStateRef *)&menu->state, (const MethodPtr *)&t, 0);
+    MainMenu_SetStateRef((ScreenState *)&menu->state, (const ScreenStateFunc *)&t, 0);
     return menu;
 }
 }

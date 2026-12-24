@@ -1,6 +1,7 @@
 #include "game/title_screen.h"
 #include "game/mob_funcs.h"
 #include "game/title_funcs.h"
+#include "game/layout_funcs.h"
 
 void Title_PlayCursorMotion(Title *title, int a, int b)
 {

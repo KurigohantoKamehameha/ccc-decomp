@@ -3,7 +3,6 @@
 
 struct T;
 extern "C" struct T *g_Reizyu;
-extern "C" void Reizyu_LoadAssets(struct T *, int);
 
 bool Reizyu_Open(int a)
 {
@@ -11,7 +10,7 @@ bool Reizyu_Open(int a)
         struct T *r = 0;
         struct T *p = (struct T *)Mem_New(0xB0);
         if (p) {
-            Reizyu_LoadAssets(p, a);
+            Reizyu_LoadAssets((Reizyu *)p, a);
             r = p;
         }
         g_Reizyu = r;

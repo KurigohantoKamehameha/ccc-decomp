@@ -118,7 +118,7 @@ void LookAt_ApplyBody(Bone *bone)
     if (bone->bodyTurned > 0) {
         float ry = (bone->zOrigin + bone->zCurrent) * 0.017453292f;
         Vec4A pos = m.r.w;
-        float rx = Mat4_GetPitch((IMat *)&m);
+        float rx = Mat4_GetPitch((const Mat4 *)&m);
         float rz = Mat4_GetRoll(&m);
         Vfpu_Mat4Identity(&m);
         sceVfpuMatrix4RotZ(&m, &m, rz);

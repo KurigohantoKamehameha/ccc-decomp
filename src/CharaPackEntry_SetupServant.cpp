@@ -19,8 +19,6 @@ extern GS g_GameState;
 extern float g_ResumePosX, D_08B29654, g_ResumePosZ;
 extern int g_HasResumePoint;
 
-void *Chara_GetSlot(int);
-
 void CharaPackEntry_SetupServant(CharaPackInfo *info)
 {
     if ((g_GameState.flags & GAME_DUNGEON) || Area_UsesDungeonPaks(g_GameState.scene)) {
@@ -83,7 +81,7 @@ void CharaPackEntry_SetupServant(CharaPackInfo *info)
                 ((Actor *)info->obj)->flags |= 0x801000;
             }
         } else {
-            void *q = Chara_GetSlot(info->secondaryId);
+            void *q = (void *)Chara_GetSlot(info->secondaryId);
             Chara_FillMp((Actor *)info->obj, 0, 0);
             if (q)
                 Actor_ShowByName((const char *)q, 0);

@@ -1,7 +1,7 @@
 #ifndef GAME_RNG_H
 #define GAME_RNG_H
 
-extern "C" int rand(void);
+#include "game/libc_funcs.h"
 
 struct Rng {
     unsigned int state;

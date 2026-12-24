@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/my_room.h"
 #include "game/layout.h"
 #include "game/file_ref_funcs.h"
@@ -24,8 +25,7 @@ struct P2 {
 
 extern "C" P2 g_MyRoomPos;
 extern "C" void *g_Sound;
-extern "C" char D_089BCDC0[1];
-extern "C" void MyRoom_SetState(void *, void *, int);
+extern "C" const ScreenStateFunc D_089BCDC0;
 
 void MyRoom_Unload(MyRoom *myRoom)
 {
@@ -50,5 +50,5 @@ void MyRoom_Unload(MyRoom *myRoom)
     ResTable_Remove(0x442);
     LayoutRes_Unload(0x445);
     LayoutRes_Unload(0x442);
-    MyRoom_SetState((char *)myRoom + 0x110, D_089BCDC0, 0);
+    MyRoom_SetState((ScreenState *)((char *)myRoom + 0x110), D_089BCDC0, 0);
 }

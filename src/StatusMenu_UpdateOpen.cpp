@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/status_menu.h"
 #include "game/layout_funcs.h"
@@ -11,8 +12,7 @@ struct PartFlag {
 
 extern "C" PartFlag D_089BAF1C[18];
 extern "C" const char *g_StatusMenuParts[24];
-extern "C" char StatusMenu_UpdateMain_method[1];
-extern "C" void StatusMenu_SetState(void *, void *, int);
+extern "C" const ScreenStateFunc StatusMenu_UpdateMain_method;
 
 void StatusMenu_UpdateOpen(StatusMenu *status)
 {
@@ -29,7 +29,7 @@ void StatusMenu_UpdateOpen(StatusMenu *status)
             Layout_SetPartNamed(layout, (const char *)D_089BAF1C[i].part, D_089BAF1C[i].flag);
         for (unsigned int i = 0; i < 24; i++)
             Layout_ShowPartNamed(layout, (g_StatusMenuParts[i]), 0);
-        StatusMenu_SetupSurfaces((Panel *)&status->player);
+        StatusMenu_SetupSurfaces((StatusMenu *)&status->player);
         StatusMenu_SetupServantSurfaces(&status->servant);
         StatusMenu_SetupExtraSurfaces((Surface *)&status->extra);
         MenuIndicator_Init(&status->indicator);

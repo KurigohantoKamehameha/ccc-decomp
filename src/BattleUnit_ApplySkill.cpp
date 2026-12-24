@@ -4,7 +4,6 @@
 #include "game/battle_hud_funcs.h"
 #include "game/skill_data_funcs.h"
 #include "game/flag_funcs.h"
-#include "game/skill_funcs.h"
 #include "game/battle_funcs.h"
 #include "game/chara_funcs.h"
 
@@ -191,6 +190,8 @@ inline void SetCrit(SkillParams *p, const Unit *t)
     p->reduction = t->state == 8 ? 2 : 0;
 }
 
+extern "C" int Skill_GetMpCost(int id, Actor *actor, unsigned char force);
+
 extern "C" void BattleUnit_ApplySkill(BattleUnit *unit, BattleUnit *target, R r, SkillParams a)
 {
     SetCrit(&a, (Unit *)target);
@@ -285,7 +286,8 @@ extern "C" void BattleUnit_ApplySkill(BattleUnit *unit, BattleUnit *target, R r,
         if (r.addsEffect) {
             int c1 = SkillData_Get12(a.id), c2 = SkillData_Get14(a.id), c3 = SkillData_Get1E(a.id),
                 c4 = SkillData_Get20(a.id), c5 = SkillData_Get22(a.id);
-            BattleUnit_TryAddEffect((Unit *)target, c1, c2, c3, c4, c5, SkillData_Get24(a.id), ((Unit *)unit)->side, true);
+            BattleUnit_TryAddEffect(
+                (Unit *)target, c1, c2, c3, c4, c5, SkillData_Get24(a.id), ((Unit *)unit)->side, true);
             if (kind == 0xB && a.id != 0x24) {
                 int side = 0;
                 if (((Unit *)target)->side == 0 || ((Unit *)target)->side == 2)

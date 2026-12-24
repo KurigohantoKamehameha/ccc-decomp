@@ -76,7 +76,7 @@ void NameEntry_UpdateFinish(void *sArg)
     case 2:
         r = s->req;
         r.y = 1;
-        NameEntry_SetParam(s->seq, &r);
+        NameEntry_SetParam((NameEntryView *)s->seq, &r);
         Save *sv = &g_Save;
         Names *nm = (Names *)sv->familyName;
         Save_SetPlayer(r.index);

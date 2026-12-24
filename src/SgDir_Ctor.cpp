@@ -1,23 +1,23 @@
-#include "game/funcs.h"
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/panel_surface.h"
 #include "game/sg_dir.h"
 #include "game/file_buf_funcs.h"
 #include "game/surface_funcs.h"
 #include "game/sg_dir_state_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/sg_dir_funcs.h"
+#include "game/task_funcs.h"
 
 extern "C" {
-Layout *Layout_Init(Layout *);
-
-extern const char SgDir_vtable[1], SgDir_LoadAssets_method[1];
+extern const char SgDir_vtable[1];
+extern const ScreenStateFunc SgDir_LoadAssets_method;
 extern void *g_RootTask;
 extern void __vec_new(Surface *, int, unsigned int, void (*)(Surface *));
-extern void Task_SetPriority(void *, int);
-extern void SgDir_SetState(void *, const char *, int);
 
 SgDir *SgDir_Ctor(SgDir *menu, int selection)
 {
-    Task_Ctor(menu, 0);
+    Task_Ctor((Task *)menu, 0);
     menu->vtable = (void *)SgDir_vtable;
     Layout_Init(&menu->layout);
     __vec_new(menu->icons, 4, sizeof(Surface), (void (*)(Surface *))Surface_Ctor);
@@ -33,9 +33,9 @@ SgDir *SgDir_Ctor(SgDir *menu, int selection)
         menu->kind = 2;
     }
 
-    Task_AddChild((int)g_RootTask, (int)menu);
-    Task_SetPriority(menu, 7);
-    SgDir_SetState(sequence, SgDir_LoadAssets_method, 0);
+    Task_AddChild((Task *)g_RootTask, (Task *)menu);
+    Task_SetPriority((Task *)menu, 7);
+    SgDir_SetState((ScreenState *)sequence, SgDir_LoadAssets_method, 0);
     return menu;
 }
 }

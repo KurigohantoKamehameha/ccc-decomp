@@ -1,9 +1,9 @@
 #include "game/sg_funcs.h"
 
 extern "C" {
-int Sg_GetEntryImage(Sg *sg, int k, int c, int d)
+int Sg_GetEntryImage(Sg *sg, int k)
 {
-    if (!Sg_IsUnlocked((int)sg, k, c, d))
+    if (!Sg_IsUnlocked((int)sg, k))
         return 0x2580001;
     switch (k) {
     case 8:

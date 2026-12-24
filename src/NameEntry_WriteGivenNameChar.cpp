@@ -28,7 +28,7 @@ void NameEntry_WriteGivenNameChar(NameEntry *screen, const char *ch)
         NameEntryParams *fullPtr = &full;
         full.givenName[offset] = lead;
         full.givenName[offset + 1] = trail;
-        NameEntry_SetParam(((char *)&screen->state), (NameRequest *)fullPtr);
+        NameEntry_SetParam((NameEntryView *)&screen->state, (NameRequest *)fullPtr);
         return;
     }
     r.index = screen->params.index;
@@ -44,6 +44,6 @@ void NameEntry_WriteGivenNameChar(NameEntry *screen, const char *ch)
     r.givenName[2 * screen->givenCursor] = lead;
     r.givenName[2 * screen->givenCursor + 1] = trail;
     screen->givenCursor = next;
-    NameEntry_SetParam(((char *)&screen->state), (NameRequest *)&r);
+    NameEntry_SetParam((NameEntryView *)&screen->state, (NameRequest *)&r);
 }
 }

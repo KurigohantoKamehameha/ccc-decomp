@@ -63,9 +63,6 @@ struct Cam {
 
 extern "C" {
 extern Cam *g_Camera;
-void GameCamera_UpdateFollow(Cam *);
-void GameCamera_UpdateBattle(Cam *);
-void GameCamera_UpdateShot(Cam *);
 void CamAnim_Apply(void *, char *, float *, char *, float, unsigned char);
 
 void GameCamera_Update(Cam *cam)
@@ -77,10 +74,10 @@ void GameCamera_Update(Cam *cam)
     case 1:
     case 15:
         if (!g_GameState.pauseMode)
-            GameCamera_UpdateFollow(cam);
+            GameCamera_UpdateFollow((GameCamera *)cam);
         break;
     case 2:
-        GameCamera_UpdateBattle(cam);
+        GameCamera_UpdateBattle((GameCameraView *)cam);
         upd = 1;
         break;
     case 3:
@@ -99,7 +96,7 @@ void GameCamera_Update(Cam *cam)
         GameCamera_UpdateOnPath((GameCamera *)cam);
         break;
     case 7:
-        GameCamera_UpdateShot(cam);
+        GameCamera_UpdateShot((GameCamera *)cam);
         upd = 1;
         break;
     case 8:
@@ -122,7 +119,7 @@ void GameCamera_Update(Cam *cam)
         break;
     }
     case 13:
-        GameCamera_UpdateFollow(cam);
+        GameCamera_UpdateFollow((GameCamera *)cam);
         break;
     case 14:
         GameCamera_UpdateBattleKey((GameCameraView *)cam);

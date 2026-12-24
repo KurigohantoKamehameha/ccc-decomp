@@ -2,7 +2,7 @@
 
 extern "C" int DialogBox_SetTextLayer(int);
 
-int GameUi_SetDialogTextLayer(int a)
+void GameUi_SetDialogTextLayer(int a)
 {
-    return DialogBox_SetTextLayer(a);
+    DialogBox_SetTextLayer(a);
 }

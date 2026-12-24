@@ -2,7 +2,7 @@
 #include "game/layout_funcs.h"
 #include "game/main_menu_funcs.h"
 
-void MainMenu_IsReturnDone(MainMenu *menu)
+int MainMenu_IsReturnDone(MainMenu *menu)
 {
-    Layout_IsMotionStop(&menu->mainLayout);
+    return Layout_IsMotionStop(&menu->mainLayout);
 }

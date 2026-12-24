@@ -24,7 +24,7 @@ void NameEntry_MoveFamilyNameCursorRight(NameEntry *screen)
         r.tableColumn = screen->params.tableColumn;
         r.tableRow = screen->params.tableRow;
         ++screen->familyCursor;
-        NameEntry_SetParam(((char *)&screen->state), (NameRequest *)&r);
+        NameEntry_SetParam((NameEntryView *)&screen->state, (NameRequest *)&r);
     }
 }
 }

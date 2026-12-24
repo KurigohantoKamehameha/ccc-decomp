@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/save_menu.h"
 #include "game/flag_funcs.h"
 #include "game/save_dialog_funcs.h"
@@ -6,15 +7,13 @@
 #include "game/system_dialog_funcs.h"
 
 extern "C" {
-typedef struct Resource
-{
+typedef struct Resource {
     char pad[0x48];
     char *task;
 } Resource;
 
 extern Resource *g_SystemDialog;
-extern const char SaveMenu_Finish_method[1];
-extern void SaveMenu_SetState(void *, const char *, void *);
+extern const ScreenStateFunc SaveMenu_Finish_method;
 
 void SaveMenu_UpdateAutoSave(SaveMenu *menu)
 {
@@ -31,7 +30,7 @@ void SaveMenu_UpdateAutoSave(SaveMenu *menu)
         }
         break;
     case 2:
-        SaveMenu_SetState(((char *)&menu->state), SaveMenu_Finish_method, 0);
+        SaveMenu_SetState(&menu->state, SaveMenu_Finish_method, 0);
         break;
     }
 }

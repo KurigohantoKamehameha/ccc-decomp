@@ -18,7 +18,7 @@ struct Gauge {
     char pad[0x40];
 };
 
-struct Panel {
+struct StatusMenuPanel {
     Part top[2];
     Surface back;
     Part mid[2];
@@ -27,7 +27,7 @@ struct Panel {
     Gauge right;
 };
 
-void StatusMenu_DrawPlayerPanel(Panel *panel)
+void StatusMenu_DrawPlayerPanel(StatusMenuPanel *panel)
 {
     for (int i = 0; i < 2; i++)
         panel->top[i].draw();

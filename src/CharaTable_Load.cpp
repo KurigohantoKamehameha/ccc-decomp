@@ -1,5 +1,5 @@
-#include "game/funcs.h"
 #include "game/chara_table_funcs.h"
+#include "game/file_funcs.h"
 
 extern "C" {
 extern char s_cmn_chr_tbl_dat[1];
@@ -25,7 +25,7 @@ void CharaTable_Load(void)
             g_CharaNameCount = g_CharaNameCount + 1;
             iVar2 = *piVar3;
         }
-        File_Free((int)piVar1);
+        File_Free(piVar1);
     }
     return;
 }

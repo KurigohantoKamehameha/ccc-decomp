@@ -22,7 +22,7 @@ void GameFlow_SetLoadState(ScreenState *screenState, int (*fn)(void));
 void GameFlow_SetOnClose(GameFlow *gameFlow, int x);
 void GameFlow_SetOnOpened(GameFlow *gameFlow, int x);
 int GameFlow_SetState(int (*fn)(void));
-int GameFlow_StartLoadWait(void);
+void GameFlow_StartLoadWait(void);
 void GameFlow_Update(SceneMgr *s);
 void GameFlow_UpdateCurrent(void);
 void GameFlow_UpdateTrap(void);

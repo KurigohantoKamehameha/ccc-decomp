@@ -29,8 +29,6 @@ extern int g_LayoutHidden;
 extern char D_089BD4CC[1], D_089BD4E8[1], D_089BD504[1], D_089BD524[1], D_089BD554[1];
 extern struct Pair D_089BD54C[1];
 extern struct Ent D_089BD460[9];
-void EffectSystem_AddPack(void *, int, int);
-void Task_AddChild(void *, void *);
 
 void Poem_LoadAssets(Poem *o)
 {
@@ -45,9 +43,9 @@ void Poem_LoadAssets(Poem *o)
     Sound_LoadBank((Sound *)g_Sound, 0xB);
     o->effectPacks[0] = File_Load(D_089BD4CC, 0, 0, -1, 0, 0);
     on = 1;
-    EffectSystem_AddPack(o->effectPacks[0], 1, 0);
+    EffectSystem_AddPack((int)o->effectPacks[0], 1, 0);
     o->effectPacks[1] = File_Load(D_089BD4E8, 0, 0, -1, 0, 0);
-    EffectSystem_AddPack(o->effectPacks[1], 1, 0);
+    EffectSystem_AddPack((int)o->effectPacks[1], 1, 0);
     if (!EffectSystem_IsOpen()) {
         EffectSystem_Open();
         o->ownsEffects = on;
@@ -56,8 +54,8 @@ void Poem_LoadAssets(Poem *o)
     anm = (char *)Poem_MakeMobPath(o);
     tex = (char *)Poem_MakeTxbPath(o);
     texid = Poem_GetTextId(o);
-    if (!LayoutRes_Load(D_089BD504, 0x40E, (void *)1) || !LayoutRes_Load(lay, 0x40F, (void *)1) || !ResTable_Add(D_089BD524, 0x418) ||
-        !ResTable_Add(anm, 0x419) || !TexBank_Load(tex, texid, 0))
+    if (!LayoutRes_Load(D_089BD504, 0x40E, (void *)1) || !LayoutRes_Load(lay, 0x40F, (void *)1) ||
+        !ResTable_Add(D_089BD524, 0x418) || !ResTable_Add(anm, 0x419) || !TexBank_Load(tex, texid, 0))
         return;
     Layout_Setup(&o->title, 0x40E, 0x418, texid, 1, 1);
     Layout_SetLayer(&o->title, 1);
@@ -76,7 +74,7 @@ void Poem_LoadAssets(Poem *o)
         o->step = 0;
         o->finished = on;
     }
-    Task_AddChild(g_RootTask, o);
-    Task_SetPriority((Backlog *)o, 7);
+    Task_AddChild((Task *)g_RootTask, (Task *)o);
+    Task_SetPriority((Task *)o, 7);
 }
 }

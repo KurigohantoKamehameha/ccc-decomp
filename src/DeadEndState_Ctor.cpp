@@ -1,7 +1,7 @@
 #include "game/dead_end.h"
 #include "game/state_of.h"
 
-extern "C" MethodPtr D_089B4D8C;
+extern "C" ScreenStateFunc D_089B4D8C;
 
 extern "C" StateOf<DeadEndParams> *DeadEndState_Ctor(StateOf<DeadEndParams> *s)
 {

@@ -6,8 +6,8 @@
 #include "game/equip_funcs.h"
 #include "game/equip_menu_funcs.h"
 #include "game/surface_funcs.h"
-#include "game/selection_parts.h"
 #include "game/libc_funcs.h"
+#include "game/layout_funcs.h"
 
 struct __attribute__((aligned(16))) P2 {
     float x, y;
@@ -21,14 +21,6 @@ struct __attribute__((aligned(16))) P2 {
         x = a;
         y = b;
     }
-};
-
-union Color {
-    struct {
-        unsigned char r, g, b, a;
-    };
-
-    int v;
 };
 
 struct Texts {
@@ -59,13 +51,9 @@ extern int g_SurfaceHidden;
 extern P2 g_LayoutTextScale;
 extern const char *g_EquipMenuFont04Part, *g_EquipMenuFont05Part, *g_EquipMenuMpNoPart;
 void Layout_DrawTextNamed(void *, const char *, P2 *, const char *, P2 *, int, int, int, bool);
-void Layout_ShowPart(void *, int, bool);
-void Layout_GetPartPos(void *, int, P2 *);
-Color Layout_GetPartColorNamed(void *, const char *);
 extern char g_EquipDetailMpText[64];
 extern const char s_fmt_02d[1];
 extern P2 g_EquipDetailTextSize;
-void Layout_DrawText(void *, P2 *, P2 *, const char *, int, int, int);
 }
 
 void EquipMenu_DrawDetail(EquipMenu *equipMenu, EquipParam *equipParam)
@@ -120,24 +108,26 @@ void EquipMenu_DrawDetail(EquipMenu *equipMenu, EquipParam *equipParam)
                 ((char *)&equipMenu->layout), g_EquipMenuFont04Part, &g_LayoutTextScale, t2, &pos, 16, 3, -1, false);
         }
         if (equipMenu->helpTab == 0 && text) {
-            Layout_ShowPart(((char *)&equipMenu->layout), 0x2A, true);
+            Layout_ShowPart(&equipMenu->layout, 0x2A, true);
             int v = Equip_GetSkillData08(equipParam);
             P2 pos(0.0f, 0.0f);
-            Layout_GetPartPos(((char *)&equipMenu->layout), Layout_FindPart(((char *)&equipMenu->layout), (int)g_EquipMenuMpNoPart), &pos);
+            Layout_GetPartPos(
+                &equipMenu->layout, Layout_FindPart(&equipMenu->layout, g_EquipMenuMpNoPart), (Vec2 *)&pos);
             pos.x -= g_LayoutTextScale.x * 0.5f;
             pos.y += g_LayoutTextScale.y * 0.75f;
             pos.Down(2.0f);
-            Color col = Layout_GetPartColorNamed(((char *)&equipMenu->layout), g_EquipMenuMpNoPart);
+            LayoutColor col = Layout_GetPartColorNamed(&equipMenu->layout, g_EquipMenuMpNoPart);
             memset(g_EquipDetailMpText, 0, 64);
             sprintf(g_EquipDetailMpText, s_fmt_02d, v);
-            Layout_DrawText(((char *)&equipMenu->layout), &pos, &g_EquipDetailTextSize, g_EquipDetailMpText, col.v, 16, 3);
+            Layout_DrawText(&equipMenu->layout, (const Vec2 *)&pos, (const Vec2 *)&g_EquipDetailTextSize,
+                g_EquipDetailMpText, col.word, 16, 3);
         } else
-            Layout_ShowPart(((char *)&equipMenu->layout), 0x2A, false);
+            Layout_ShowPart(&equipMenu->layout, 0x2A, false);
     } else {
         for (int i = 0; i < 2; i++) {
             Surface *p = &equipMenu->effectIcons[i];
             p->flags |= g_SurfaceHidden;
         }
-        Layout_ShowPart(((char *)&equipMenu->layout), 0x2A, false);
+        Layout_ShowPart(&equipMenu->layout, 0x2A, false);
     }
 }

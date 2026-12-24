@@ -5,7 +5,7 @@
 extern "C" {
 #endif
 
-int FieldScreen_IsFadeDone(int arg0, int arg1, int arg2, int arg3)
+int FieldScreen_IsFadeDone(void)
 {
     int temp_v0;
     void *temp_a0;

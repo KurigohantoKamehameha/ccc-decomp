@@ -4,6 +4,7 @@
 #include "game/mob_funcs.h"
 #include "game/res_table_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/layout_funcs.h"
 
 void EventModel_Release(EventModel *eventModel)
 {

@@ -20,6 +20,6 @@ void Gallery_Finish(GalleryScreen *screen)
     p.a[6] = screen->params.voice;
     p.c = screen->params.active;
     p.on = 1;
-    Gallery_SetParam((Sequence *)&screen->state, (const GalleryScreenParams *)&p);
+    Gallery_SetParam((ScreenState *)&screen->state, (const GalleryScreenParams *)&p);
 }
 }

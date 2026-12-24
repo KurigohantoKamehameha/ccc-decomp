@@ -12,7 +12,6 @@
 #include "game/sg_state_funcs.h"
 #include "game/task_funcs.h"
 extern "C" char Sg_vtable[1];
-extern "C" void Layout_Dtor(void *, int);
 
 void Sg_Dtor(Sg *sg, int f)
 {
@@ -27,7 +26,7 @@ void Sg_Dtor(Sg *sg, int f)
         ScrollBar_Dtor(((char *)&sg->scrollBar), 2);
         FadeRect_Dtor(((char *)&sg->fade), 2);
         SgScreen_Dtor(((char *)&sg->asset), 2);
-        Layout_Dtor(((char *)&sg->indicator), 2);
+        Layout_Dtor(&sg->indicator, 2);
         SgState_Dtor(((char *)&sg->state), 2);
         Layout_Delete(&sg->profileBarLayout, 2);
         Layout_Delete(&sg->profileLayout, 2);

@@ -1,18 +1,17 @@
-#include "game/funcs.h"
 #include "game/tutorial.h"
 #include "game/tutorial_funcs.h"
+#include "game/task_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void Task_SetPriority(void *, int);
 extern void *g_Tutorial;
 extern int g_RootTask;
 extern int Tutorial_vtable;
 
 void *Tutorial_Ctor(Tutorial *tutorial, int page)
 {
-    Task_Ctor(tutorial, 0);
+    Task_Ctor((Task *)tutorial, 0);
     tutorial->vtable = &Tutorial_vtable;
     tutorial->tutorialId = -1;
     tutorial->page = 0;
@@ -20,8 +19,8 @@ void *Tutorial_Ctor(Tutorial *tutorial, int page)
     tutorial->fadeMode = 0;
     tutorial->fadeColor = 0;
     g_Tutorial = tutorial;
-    Task_AddChild(g_RootTask, (int)(tutorial));
-    Task_SetPriority(tutorial, 0);
+    Task_AddChild((Task *)g_RootTask, (Task *)tutorial);
+    Task_SetPriority((Task *)tutorial, 0);
     Tutorial_SetPage(tutorial, page);
     return tutorial;
 }

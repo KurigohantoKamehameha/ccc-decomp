@@ -8,13 +8,12 @@
 extern "C" {
 extern void *g_RootTask;
 extern void *g_Camera;
-void Task_AddChild(void *, Battle *);
 
 void Battle_Init(Battle *battle, BattleParam *arg)
 {
     Field_SetEnabled(0, 1);
-    Task_AddChild(g_RootTask, battle);
-    Task_SetPriority((Backlog *)battle, 2);
+    Task_AddChild((Task *)g_RootTask, battle);
+    Task_SetPriority((Task *)battle, 2);
     GameCamera_SetFov((GameCamera *)g_Camera, 0.785398185f);
     GameCamera_SetRoll((GameCamera *)g_Camera, 0.0f);
     GameCamera_HaltShake((GameCamera *)g_Camera);

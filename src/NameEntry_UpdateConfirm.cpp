@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
 
@@ -8,8 +9,9 @@ extern "C" {
 #include "game/name_entry_funcs.h"
 #include "game/popup_dialog_funcs.h"
 #include "game/string_list_funcs.h"
-extern const char s_select_base_add[1], NameEntry_UpdateFinish_method[1], NameEntry_UpdateNick_method[1];
-void NameEntry_SetState(void *, const char *, int);
+extern const char s_select_base_add[1];
+extern const ScreenStateFunc NameEntry_UpdateFinish_method;
+extern const ScreenStateFunc NameEntry_UpdateNick_method;
 
 void NameEntry_UpdateConfirm(NameEntry *nameEntry)
 {
@@ -50,7 +52,7 @@ void NameEntry_UpdateConfirm(NameEntry *nameEntry)
         NameEntry_SetPhase((ScreenState *)seq, 5);
         NameRequest r = (*(NameRequest *)&nameEntry->params);
         r.x = 1;
-        NameEntry_SetParam(seq, &r);
+        NameEntry_SetParam((NameEntryView *)seq, &r);
         break;
     case 4:
         if (Layout_IsMotionStop(&nameEntry->layout) == 1)
@@ -60,12 +62,12 @@ void NameEntry_UpdateConfirm(NameEntry *nameEntry)
         NameRequest r = (*(NameRequest *)&nameEntry->params);
         if (r.x) {
             Layout_ShowPartNamed(&nameEntry->layout, s_select_base_add, 0);
-            NameEntry_SetState(((char *)&nameEntry->state), NameEntry_UpdateFinish_method, 0);
+            NameEntry_SetState(&nameEntry->state, NameEntry_UpdateFinish_method, 0);
         } else {
             Layout_ShowPartNamed(&nameEntry->layout, s_select_base_add, 1);
-            NameEntry_SetState(((char *)&nameEntry->state), NameEntry_UpdateNick_method, 0);
+            NameEntry_SetState(&nameEntry->state, NameEntry_UpdateNick_method, 0);
         }
-        NameEntry_SetParam(((char *)&nameEntry->state), &r);
+        NameEntry_SetParam((NameEntryView *)&nameEntry->state, &r);
         break;
     }
     }

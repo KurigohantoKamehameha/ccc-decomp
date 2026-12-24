@@ -5,5 +5,5 @@
 void Bpt_Reset(Bpt *bpt)
 {
     bpt->text = 0;
-    Task_SetEnabled(bpt, 0);
+    Task_SetEnabled((Task *)bpt, 0);
 }

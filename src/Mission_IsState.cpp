@@ -1,12 +1,10 @@
 #include "game/screen_state.h"
-struct Mission;
-struct O;
-extern "C" bool Mission_StateRefEquals(struct O *, const struct MethodPtr *);
+#include "game/mission_funcs.h"
 
-extern "C" bool Mission_IsState(Mission *mission, MethodPtr v)
+bool Mission_IsState(ScreenState *state, ScreenStateFunc method)
 {
-    struct MethodPtr x, y;
-    y = v;
-    x = v;
-    return Mission_StateRefEquals((O *)mission, &x);
+    ScreenStateFunc copy, unused;
+    unused = method;
+    copy = method;
+    return Mission_StateRefEquals(state, &copy);
 }

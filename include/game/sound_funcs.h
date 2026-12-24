@@ -40,7 +40,7 @@ void Sound_SetSePan(Sound *sound, int ch, int vol);
 void Sound_SetSeVolume(Sound *s, void *ch, int vol);
 void Sound_SetStreamVolume(int arg0, int arg1, int arg2, int arg3);
 void Sound_SetVoiceLevel(Sound *s, unsigned char vol);
-void Sound_Shutdown(Sound *sound, int b, int c, int d);
+void Sound_Shutdown(Sound *sound);
 void Sound_SilenceStreams(Sound *sound);
 int Sound_StartThread(void);
 void Sound_StopAt3(int i);

@@ -5,10 +5,11 @@
 #include "game/battle_hud_funcs.h"
 #include "game/skill_data_funcs.h"
 #include "game/skill_funcs.h"
-#include "game/selection_parts.h"
 #include "game/battle_unit_funcs.h"
 #include "game/battle_funcs.h"
 #include "game/text_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/menu_indicator_funcs.h"
 
 union LocalColor {
     struct {
@@ -37,11 +38,9 @@ void Layout_ShowPartNamed(void *, const char *, bool);
 extern const char s_shar_32x32_00[1], s_mst_mpgage[1], s_master_2[1], s_mst_mp[1], s_mp[1], s_list_no_00[1], s_icon[1],
     s_list_font[1], D_089A7898[1], s_csr[1], s_shar_32x32_02[1];
 void Layout_GetPartPos(void *, int, Pos2 *);
-int Chara_GetSkill(Actor *, int, int, int);
 extern bool g_BattleHelpVisible;
 extern int g_BattleHelpMode;
 void Layout_SetPartAlpha(void *, int, LocalColor);
-void MenuIndicator_Draw(void *);
 void Layout_Draw(void *);
 }
 
@@ -69,7 +68,9 @@ inline int Clamp(int v, const int &lo, const int &hi)
     return v < lo ? lo : hi < v ? hi : v;
 }
 
-extern "C" void BattleHud_DrawSupport(BattleHudView *battleHud)
+extern "C" int Layout_FindPart(Layout *layout, const char *name);
+
+void BattleHud_DrawSupport(BattleHudView *battleHud)
 {
     BattleHud_FillRect(0xC8000000, -1, 0, 13, 0.0f, 0.0f, 480.0f, 272.0f);
     Pos3 v(0.0f, 0.0f, 0.0f);
@@ -99,18 +100,18 @@ extern "C" void BattleHud_DrawSupport(BattleHudView *battleHud)
         int z = 0;
         bool empty = true;
         Pos2 p60(0.0f, 0.0f);
-        Layout_GetPartPos(battleHud->l60, Layout_FindPart(battleHud->l60, (int)s_mp), &p60);
+        Layout_GetPartPos(battleHud->l60, Layout_FindPart((Layout *)battleHud->l60, s_mp), &p60);
         Pos2 p70(0.0f, 0.0f);
-        Layout_GetPartPos(battleHud->l60, Layout_FindPart(battleHud->l60, (int)s_list_no_00), &p70);
+        Layout_GetPartPos(battleHud->l60, Layout_FindPart((Layout *)battleHud->l60, s_list_no_00), &p70);
         Pos2 p80(0.0f, 0.0f);
-        Layout_GetPartPos(battleHud->l60, Layout_FindPart(battleHud->l60, (int)s_icon), &p80);
+        Layout_GetPartPos(battleHud->l60, Layout_FindPart((Layout *)battleHud->l60, s_icon), &p80);
         Pos2 p90(0.0f, 0.0f);
-        Layout_GetPartPos(battleHud->l60, Layout_FindPart(battleHud->l60, (int)s_list_font), &p90);
+        Layout_GetPartPos(battleHud->l60, Layout_FindPart((Layout *)battleHud->l60, s_list_font), &p90);
         for (int i = 0; n > i; z++) {
             int top = battleHud->supportCursor[battleHud->supportKind] - battleHud->supportRow[battleHud->supportKind];
             int id = -1;
             if (a)
-                id = Chara_GetSkill(me, top + z, 1, 0);
+                id = Chara_GetSkill((int)me, top + z, 1, 0);
             if (id == -1)
                 continue;
             int col = (c.a << 24) | 0xF0F0F0, col2 = (c.a << 24) | 0xFFFFFF;
@@ -145,23 +146,25 @@ extern "C" void BattleHud_DrawSupport(BattleHudView *battleHud)
         LocalColor d;
         Layout_ReadPartPosColor(battleHud->l60, 4, &w, &d);
         unsigned int k = (d.a << 24) | 0xFFFFFF;
-        Text_DrawFormatted(w.x + 60.0f, w.y + 4.0f + 8.0f, 15, 15, 4, 2, -1, 0x63, D_089A7898, 16, k, 1.0f, 1.0f, 0, 0x200000, 0, 14, 0, 0);
+        Text_DrawFormatted(w.x + 60.0f, w.y + 4.0f + 8.0f, 15, 15, 4, 2, -1, 0x63, D_089A7898, 16, k, 1.0f, 1.0f, 0,
+            0x200000, 0, 14, 0, 0);
     }
     {
         Pos2 cur(0.0f, 0.0f);
-        Layout_GetPartPos(battleHud->l60, Layout_FindPart(battleHud->l60, (int)s_csr), &cur);
+        Layout_GetPartPos(battleHud->l60, Layout_FindPart((Layout *)battleHud->l60, s_csr), &cur);
         cur.y += (float)(battleHud->supportRow[battleHud->supportKind] * 21);
         battleHud->ind.SetC(c);
         (*(Pos2 *)&battleHud->ind.pos) = cur;
     }
     MenuIndicator_Draw(&battleHud->ind);
-    if ((battleHud->supportKind == 0 || battleHud->supportKind == 2) && BattleHud_CountSupport(battleHud->supportKind) >= 1) {
+    if ((battleHud->supportKind == 0 || battleHud->supportKind == 2) &&
+        BattleHud_CountSupport(battleHud->supportKind) >= 1) {
         Pos3 w(0.0f, 0.0f, 0.0f);
         LocalColor d;
         Layout_ReadPartPosColor(battleHud->l60, 4, &w, &d);
         ScrollBar_SetAlpha((ScrollBar *)battleHud->scrollBar, d.a);
         Pos2 q(0.0f, 0.0f);
-        Layout_GetPartPos(battleHud->l60, Layout_FindPart(battleHud->l60, (int)s_shar_32x32_02), &q);
+        Layout_GetPartPos(battleHud->l60, Layout_FindPart((Layout *)battleHud->l60, s_shar_32x32_02), &q);
         ScrollBar_SetPos(battleHud->scrollBar, &q);
         ScrollBar_Draw((ScrollBar *)battleHud->scrollBar);
     }

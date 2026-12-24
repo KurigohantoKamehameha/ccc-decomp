@@ -2,7 +2,7 @@
 
 extern "C" int FieldScreen_StartFade(int, int, int, int);
 
-int ScreenFx_StartFade(int a, int b, int c, int d)
+void ScreenFx_StartFade(int a, int b, int c, int d)
 {
-    return FieldScreen_StartFade(a, b, c, d);
+    FieldScreen_StartFade(a, b, c, d);
 }

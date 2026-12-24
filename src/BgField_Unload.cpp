@@ -38,7 +38,6 @@ struct Ent {
     char p6A4[0x1C];
 };
 
-void BgField_ClearParts(void *);
 void Model_Reset(void *);
 void __vec_delete(void *, int, int, void *, int, int);
 
@@ -127,7 +126,7 @@ void BgField_Unload(void *o)
     ((Obj *)o)->paletteTime = 0;
     ((Obj *)o)->paletteDuration = 0;
     ((Obj *)o)->paletteFadeActive = 0;
-    BgField_ClearParts((Obj *)o);
+    BgField_ClearParts((BgFieldView *)((Obj *)o));
     if (((Obj *)o)->partCollisions) {
         for (int i = 0; i < ((Obj *)o)->modelCount; i++) {
             if (((Obj *)o)->partCollisions[i].collision)

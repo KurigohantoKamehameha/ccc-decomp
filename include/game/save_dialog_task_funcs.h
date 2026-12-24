@@ -9,7 +9,7 @@ extern "C" {
 void *SaveDialogTask_Ctor(void *arg0);
 void SaveDialogTask_Draw(int param_1);
 void SaveDialogTask_Dtor(SaveDialogTask *saveDialogTask, int flag);
-int SaveDialogTask_End(void *p0Arg);
+void SaveDialogTask_End(void *p0Arg);
 void SaveDialogTask_Request(SaveDialogTask *saveDialogTask, int mode);
 int SaveDialogTask_ReturnFalse(void);
 void SaveDialogTask_Start(SaveDialogTask *saveDialogTask, int arg1);

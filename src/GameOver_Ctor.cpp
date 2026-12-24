@@ -1,8 +1,8 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/game_over.h"
 #include "game/popup_dialog_funcs.h"
 #include "game/game_over_funcs.h"
+#include "game/file_buf_funcs.h"
+#include "game/task_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -11,10 +11,10 @@ extern int GameOver_vtable;
 
 void *GameOver_Ctor(GameOver *over)
 {
-    Task_Ctor(over, 0);
+    Task_Ctor((Task *)over, 0);
     over->vtable = &GameOver_vtable;
     PopupDialog_CtorEx((PopupDialog *)(void *)((char *)&over->dialog), 3, 1);
-    FileBuf_Ctor(((void *)((char *)&over->text)));
+    FileBuf_Ctor((FileRef *)(void *)((char *)&over->text));
     over->mob = 0;
     over->flags = 0;
     over->step = 0;

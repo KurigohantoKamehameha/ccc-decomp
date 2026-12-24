@@ -3,8 +3,7 @@
 
 extern "C" char D_08AF0C9C[];
 
-int EffectTexture_ClearCurrent(int arg0, int arg1, int arg2, int arg3)
+void EffectTexture_ClearCurrent(void)
 {
-    int r0 = (int)sceVfpuMemset((unsigned char *)(&D_08AF0C9C), 0, 0xC);
-    return r0;
+    (int)sceVfpuMemset((unsigned char *)(&D_08AF0C9C), 0, 0xC);
 }

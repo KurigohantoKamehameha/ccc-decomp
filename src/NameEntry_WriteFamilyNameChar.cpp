@@ -30,6 +30,6 @@ void NameEntry_WriteFamilyNameChar(NameEntry *entry, const char *character)
     values.familyName[next] = character[0];
     values.familyName[next + 1] = character[1];
     ++entry->familyCursor;
-    NameEntry_SetParam(((char *)&entry->state), (NameRequest *)&values);
+    NameEntry_SetParam((NameEntryView *)&entry->state, (NameRequest *)&values);
 }
 }

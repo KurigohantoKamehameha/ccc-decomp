@@ -1,5 +1,6 @@
 #include "game/mob.h"
 #include "game/mob_funcs.h"
+#include "game/layout_funcs.h"
 
 struct B {
     int a, b, length;

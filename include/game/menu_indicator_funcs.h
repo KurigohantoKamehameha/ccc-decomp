@@ -6,10 +6,10 @@ typedef struct Layout Layout;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void MenuIndicator_Draw(Layout *layout, int b, int c, int d);
+void MenuIndicator_Draw(Layout *layout);
 void MenuIndicator_Init(Layout *indicator);
 void MenuIndicator_Release(Layout *layout);
-void MenuIndicator_Update(Layout *layout, int b, int c, int d);
+void MenuIndicator_Update(Layout *layout);
 #ifdef __cplusplus
 }
 #endif

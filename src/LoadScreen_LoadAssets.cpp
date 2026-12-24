@@ -6,14 +6,14 @@
 #include "game/mob_funcs.h"
 #include "game/res_table_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
 extern char s_interface_cmn_i_load_txb[1];
 extern char s_interface_cmn_i_load_dat[1];
 extern char s_interface_cmn_i_load_mob[1];
 
-typedef struct LoadingMob
-{
+typedef struct LoadingMob {
     unsigned int flags;
     char pad04[0x18];
     unsigned int *animation;

@@ -2,7 +2,7 @@
 #include "game/particle_pool_funcs.h"
 
 extern "C" {
-void ParticleList_FreeAll(void *arg0, int arg1, int arg2, int arg3)
+void ParticleList_FreeAll(void *arg0)
 {
     short var_s1;
     int new_var;

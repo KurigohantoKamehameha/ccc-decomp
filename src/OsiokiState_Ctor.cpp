@@ -1,7 +1,7 @@
 #include "game/osioki.h"
 #include "game/state_of.h"
 
-extern "C" MethodPtr D_089B8B88;
+extern "C" ScreenStateFunc D_089B8B88;
 
 extern "C" StateOf<OsiokiParams> *OsiokiState_Ctor(StateOf<OsiokiParams> *s)
 {

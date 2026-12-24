@@ -1,17 +1,16 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/svt_select.h"
 #include "game/layout_funcs.h"
 #include "game/svt_select_funcs.h"
 
 extern "C" {
-typedef struct Pair
-{
+typedef struct Pair {
     int a, b;
 } Pair;
 
 extern Pair D_089BA344[7];
-extern char SvtSelect_UpdateMain_method[1];
-extern void SvtSelect_SetState(void *, char *, void *);
+extern const ScreenStateFunc SvtSelect_UpdateMain_method;
 
 void SvtSelect_UpdateOpen(SvtSelect *svtSelect)
 {

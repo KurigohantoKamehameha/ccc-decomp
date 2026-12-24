@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 extern "C" {
 #include "game/asset_selection.h"
@@ -26,8 +27,7 @@ struct Screen {
 };
 
 extern int g_LayoutHidden;
-extern const char InfoMatrix_UpdateClose_method[1];
-extern void InfoMatrix_SetState(MenuState *, const char *, int);
+extern const ScreenStateFunc InfoMatrix_UpdateClose_method;
 
 void InfoMatrix_UpdateList(Screen *screen)
 {
@@ -92,7 +92,7 @@ void InfoMatrix_UpdateList(Screen *screen)
         break;
     case 6:
         if (InfoMatrixEx_IsMotionStop((InfoMatrix *)screen, 2))
-            InfoMatrix_SetState(&screen->state, InfoMatrix_UpdateClose_method, 0);
+            InfoMatrix_SetState((ScreenState *)&screen->state, InfoMatrix_UpdateClose_method, 0);
         break;
     }
 }

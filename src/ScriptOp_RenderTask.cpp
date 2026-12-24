@@ -1,18 +1,16 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/script.h"
 #include "game/render_task.h"
 #include "game/render_task_funcs.h"
 #include "game/prim_filter_funcs.h"
 #include "game/script_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" {
 void *__vec_new(void *p, int n, int size, void *ctor);
 void __vec_delete(void *p, int n, int size, void *dtor, int del, int x);
 int ScriptOp_RenderTaskStub2(...);
 int ScriptOp_RenderTaskStub5(...);
-void TexBank_New(int a, int b);
 #define SKIP_STR(o)                                                                                                    \
     do {                                                                                                               \
         int *p_ = s->pc;                                                                                               \
@@ -69,7 +67,7 @@ int *ScriptOp_RenderTask(Script *s)
         break;
     case 6: {
         int x = Script_Arg(s, s->pc[1]);
-        TexBank_Load((void *)(const char *)(s->pc + 2), x, 0);
+        TexBank_Load((char *)(void *)(const char *)(s->pc + 2), x, 0);
         SKIP_STR(2);
         break;
     }

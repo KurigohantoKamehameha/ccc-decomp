@@ -157,7 +157,6 @@ typedef TASK_BEGIN(Battle)
 extern "C" {
 #endif
 extern Battle *g_Battle;
-Battle *Battle_Get(void);
 #ifdef __cplusplus
 }
 #endif

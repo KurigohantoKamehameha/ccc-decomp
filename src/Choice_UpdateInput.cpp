@@ -6,9 +6,9 @@
 #include "game/pad_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/task_funcs.h"
+#include "game/layout_funcs.h"
 
-typedef struct Pad
-{
+typedef struct Pad {
     char pad00[0x54];
     int circlePressed;
 } Pad;
@@ -85,7 +85,7 @@ void Choice_UpdateInput(Choice *a0)
     case 0x14:
         if (((Mob *)a0->mob)->flags & 2) {
             a0->flags |= 1;
-            Task_SetEnabled((Bpt *)a0, 0);
+            Task_SetEnabled((Task *)a0, 0);
             MenuIndicator_Release((Layout *)((int *)&a0->surface));
         }
         break;

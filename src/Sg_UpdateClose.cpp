@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout_funcs.h"
 #include "game/sg_funcs.h"
 
@@ -10,8 +11,7 @@ typedef struct O {
     int phase;
 } O;
 
-void Sg_SetState(void *, void *, int);
-extern char Sg_Unload_method[1];
+extern const ScreenStateFunc Sg_Unload_method;
 
 void Sg_UpdateClose(void *oArg)
 {
@@ -23,7 +23,7 @@ void Sg_UpdateClose(void *oArg)
         break;
     case 1:
         if (Layout_IsMotionStop(&o->l))
-            Sg_SetState(o->seq, Sg_Unload_method, 0);
+            Sg_SetState((ScreenState *)o->seq, Sg_Unload_method, 0);
         break;
     }
 }

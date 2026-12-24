@@ -1,14 +1,13 @@
 #ifndef GAME_MAIN_MENU_FUNCS_H
 #define GAME_MAIN_MENU_FUNCS_H
 
+#include "game/screen_state.h"
+
 typedef struct AssetSelection AssetSelection;
 typedef struct Layout Layout;
 typedef struct MainMenu MainMenu;
 typedef struct MainMenuParams MainMenuParams;
 typedef struct MainMenuView MainMenuView;
-typedef struct MethodPtr MethodPtr;
-typedef struct ScreenState ScreenState;
-typedef struct ScreenStateRef ScreenStateRef;
 
 #ifdef __cplusplus
 extern "C" {
@@ -26,10 +25,10 @@ void MainMenu_DrawWidgets(Layout *widgets);
 void MainMenu_Dtor(char *s, int flags);
 void MainMenu_EnableFieldUi(void);
 void *MainMenu_GetInstance(void);
-int MainMenu_InitGlobal(void);
+void MainMenu_InitGlobal(void);
 void MainMenu_InitWidgets(Layout *widgets);
 int MainMenu_IsLeaveDone(MainMenu *menu);
-void MainMenu_IsReturnDone(MainMenu *menu);
+int MainMenu_IsReturnDone(MainMenu *menu);
 unsigned char MainMenu_IsSaveFinished(void);
 int MainMenu_LoadAssets(void);
 char *MainMenu_MakeSgPakName(AssetSelection *assetSelection);
@@ -48,15 +47,15 @@ void MainMenu_Unload(void);
 void MainMenu_UpdateDigits(unsigned char *screen);
 void MainMenu_UpdateEquip(MainMenu *menu);
 void MainMenu_UpdateItem(MainMenu *menu);
-void MainMenu_UpdateLayout(Layout *layout, int b, int c, int d);
+void MainMenu_UpdateLayout(Layout *layout);
 void MainMenu_UpdateMain(void *menu);
 void MainMenu_UpdateSave(MainMenu *menu);
 void MainMenu_UpdateSg(MainMenu *menu);
 void MainMenu_UpdateStatus(MainMenu *menu);
 void MainMenu_UpdateWidgets(Layout *widgets);
 #ifdef __cplusplus
-void MainMenu_SetState(void *s, MethodPtr v, bool b);
-void MainMenu_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force);
+void MainMenu_SetState(ScreenState *state, ScreenStateFunc method, bool force);
+void MainMenu_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force);
 }
 #endif
 

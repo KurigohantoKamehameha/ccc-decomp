@@ -51,7 +51,7 @@ float Chara_GetMpPercent(Actor *actor);
 int Chara_GetParamId(Actor *actor);
 short Chara_GetRareDropRate(Actor *actor);
 int Chara_GetScaledMaxHp(Actor *actor, int arg1);
-void Chara_GetSkill(int actor, int index, int arg2, int arg3);
+int Chara_GetSkill(int actor, int index, int arg2, int arg3);
 const Actor *Chara_GetSlot(int i);
 int Chara_GetSpecialSkill(Actor *actor, unsigned char skipCheck, unsigned char variant, int arg3);
 int Chara_GetStrength(Actor *actor);

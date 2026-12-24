@@ -1,4 +1,3 @@
-#include "game/protos.h"
 #include "game/types.h"
 
 struct Bone {

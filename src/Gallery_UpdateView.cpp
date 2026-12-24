@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/state_prop.h"
 #include "game/se_funcs.h"
@@ -9,6 +10,7 @@
 #include "game/gallery_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/pak_funcs.h"
 
 struct Info {
     int a, b, c, d, e, f, g;
@@ -66,13 +68,9 @@ struct S {
 };
 
 extern "C" {
-extern const MethodValue Gallery_UpdateSelect_method;
+extern const ScreenStateFunc Gallery_UpdateSelect_method;
 extern int g_SurfaceHidden;
 extern const char s_s_pak[1];
-void Pak_Request(const char *, int, int, int, int);
-int Pak_PendingCount(void);
-void Pak_Release(char *);
-void Gallery_SetState(void *, const MethodValue &, bool);
 }
 
 void Gallery_UpdateView(void *s)
@@ -137,10 +135,10 @@ void Gallery_UpdateView(void *s)
                 char buf[128];
                 memset(buf, 0, 128);
                 sprintf(buf, s_s_pak, path);
-                Pak_Release(buf);
+                Pak_Release((int)buf);
             }
             GalleryTexList_Clear((GalleryTexList *)(&((S *)s)->tex));
-            Gallery_SetState(((S *)s)->state, Gallery_UpdateSelect_method, false);
+            Gallery_SetState((ScreenState *)(((S *)s)->state), Gallery_UpdateSelect_method, false);
         }
         break;
     }

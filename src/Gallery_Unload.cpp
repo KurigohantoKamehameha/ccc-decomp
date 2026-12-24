@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/file_ref_funcs.h"
 #include "game/gallery_funcs.h"
 #include "game/layout_funcs.h"
@@ -8,8 +9,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int Gallery_SetState(int, int *, int);
-extern int Gallery_ReleasePack_method;
+extern const ScreenStateFunc Gallery_ReleasePack_method;
 extern int g_GalleryText;
 
 void Gallery_Unload(int arg0)
@@ -21,7 +21,7 @@ void Gallery_Unload(int arg0)
     TexBank_Free(0x2EE);
     ResTable_Remove(0x447);
     LayoutRes_Unload(0x448);
-    Gallery_SetState(arg0 + 0x100, &Gallery_ReleasePack_method, 0);
+    Gallery_SetState((ScreenState *)(arg0 + 0x100), Gallery_ReleasePack_method, 0);
 }
 
 #ifdef __cplusplus

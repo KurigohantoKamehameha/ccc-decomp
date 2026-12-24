@@ -2,7 +2,7 @@
 
 extern "C" int EffectSlots_DeleteEventEffects();
 
-int FieldEffect_DeleteEventEffects(void)
+void FieldEffect_DeleteEventEffects(void)
 {
-    return EffectSlots_DeleteEventEffects();
+    EffectSlots_DeleteEventEffects();
 }

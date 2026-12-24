@@ -3,6 +3,7 @@
 #include "game/mob.h"
 #include "game/mob_funcs.h"
 #include "game/select_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
 extern char D_089BCB58[1], D_089BCB64[1];

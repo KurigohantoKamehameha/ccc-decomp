@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/save.h"
 #include "game/layout.h"
 #include "game/dungeon_select.h"
@@ -13,16 +14,13 @@
 #include "game/task_funcs.h"
 
 extern "C" {
-extern char DungeonSelect_vtable[1], D_089BC778[1];
+extern char DungeonSelect_vtable[1];
+extern const ScreenStateFunc D_089BC778;
 extern void *g_RootTask;
-void Task_Ctor(struct DungeonSelect *, int);
-void Layout_Ctor(Layout *);
-void Task_AddChild(void *, struct DungeonSelect *);
-void DungeonSelect_SetState(void *, char *, void *);
 
 DungeonSelect *DungeonSelect_Ctor(DungeonSelect *dungeonSelect)
 {
-    Task_Ctor(dungeonSelect, 0);
+    Task_Ctor((Task *)dungeonSelect, 0);
     dungeonSelect->vtable = DungeonSelect_vtable;
     Layout_Init(&dungeonSelect->background);
     Layout_Init(&dungeonSelect->main);
@@ -42,9 +40,9 @@ DungeonSelect *DungeonSelect_Ctor(DungeonSelect *dungeonSelect)
     FieldUi_Disable(0);
     Field_RunScript(2);
     GameState_Set(1);
-    Task_AddChild(g_RootTask, dungeonSelect);
-    Task_SetPriority((Backlog *)dungeonSelect, 7);
-    DungeonSelect_SetState(dungeonSelect->state, D_089BC778, 0);
+    Task_AddChild((Task *)g_RootTask, (Task *)dungeonSelect);
+    Task_SetPriority((Task *)dungeonSelect, 7);
+    DungeonSelect_SetState((ScreenState *)dungeonSelect->state, D_089BC778, 0);
     return dungeonSelect;
 }
 }

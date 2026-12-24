@@ -1,9 +1,8 @@
 #ifndef GAME_TASK_FUNCS_H
 #define GAME_TASK_FUNCS_H
 
-typedef struct MethodPtr MethodPtr;
-typedef struct ScreenState ScreenState;
-typedef struct ScreenStateRef ScreenStateRef;
+#include "game/screen_state.h"
+
 typedef struct Task Task;
 
 #ifdef __cplusplus
@@ -26,8 +25,8 @@ void Task_SetPhase(ScreenState *screenState, int x);
 void Task_SetPriority(Task *task, int arg1);
 void Task_UpdateDefault(void);
 #ifdef __cplusplus
-void Task_SetState(ScreenState *state, MethodPtr v, bool b);
-void Task_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force);
+void Task_SetState(ScreenState *state, ScreenStateFunc method, bool force);
+void Task_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force);
 void Task_UpdatePriorityMask(Task *task, int id, bool on);
 }
 #endif

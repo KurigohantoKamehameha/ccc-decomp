@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout_funcs.h"
 #include "game/status_menu_funcs.h"
 
@@ -12,8 +13,7 @@ typedef struct O {
     int page;
 } O;
 
-void StatusMenu_SetState(void *, void *, int);
-extern char StatusMenu_Unload_method[1];
+extern const ScreenStateFunc StatusMenu_Unload_method;
 
 void StatusMenu_UpdateClose(void *oArg)
 {
@@ -29,7 +29,7 @@ void StatusMenu_UpdateClose(void *oArg)
         break;
     case 1:
         if (Layout_IsMotionStop(&o->l))
-            StatusMenu_SetState(o->state, StatusMenu_Unload_method, 0);
+            StatusMenu_SetState((ScreenState *)o->state, StatusMenu_Unload_method, 0);
         break;
     }
 }

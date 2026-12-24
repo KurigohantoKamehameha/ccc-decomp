@@ -7,6 +7,7 @@
 #include "game/item_funcs.h"
 #include "game/master_funcs.h"
 #include "game/mob_funcs.h"
+#include "game/layout_funcs.h"
 extern "C" char D_089BBAEC[1];
 
 void DungeonMenu_DrawHelp(DungeonMenu *shop)

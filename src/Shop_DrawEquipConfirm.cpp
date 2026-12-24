@@ -30,6 +30,6 @@ void Shop_DrawEquipConfirm(ShopMenu *menu)
             balance = g_Save.money + total;
             message = 6;
         }
-        Shop_DrawConfirmText(menu, request.quantity, count, total, balance, message, entry->name);
+        Shop_DrawConfirmText((Shop *)menu, request.quantity, count, total, balance, message, entry->name);
     }
 }

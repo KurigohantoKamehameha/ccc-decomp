@@ -1,15 +1,10 @@
+#include "game/mob.h"
 #include "game/fade_rect_funcs.h"
-
-typedef union Color
-{
-    unsigned int word;
-    unsigned char rgba[4];
-} Color;
 
 struct Rect {
     float left, top, right, bottom;
-    Color color;
-    Color base;
+    LayoutColor color;
+    LayoutColor base;
     int frame;
     int duration;
     unsigned int flags;
@@ -21,8 +16,8 @@ void FadeRect_Update(Rect *rect)
     if (flags & 1) {
         int d = rect->duration;
         float t = 1.0f;
-        Color *dst = &rect->color;
-        Color *src = &rect->base;
+        LayoutColor *dst = &rect->color;
+        LayoutColor *src = &rect->base;
         if (d >= 0) {
             float fd = (float)d;
             if (++rect->frame > d)
@@ -34,8 +29,8 @@ void FadeRect_Update(Rect *rect)
     } else if (flags & 2) {
         int d = rect->duration;
         float t = 0.0f;
-        Color *dst = &rect->color;
-        Color *src = &rect->base;
+        LayoutColor *dst = &rect->color;
+        LayoutColor *src = &rect->base;
         if (d >= 0) {
             float fd = (float)d;
             if (--rect->frame < 0) {

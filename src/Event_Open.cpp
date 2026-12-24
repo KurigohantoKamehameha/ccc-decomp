@@ -7,7 +7,7 @@ extern "C" char D_11F4005[];
 struct T;
 extern "C" struct T *g_Event;
 
-void Event_Open(int a, int arg1, int arg2, int arg3)
+void Event_Open(int a)
 {
     ActorMgr_DeleteStepEffects();
     FieldEffect_DeleteById((int)D_11F4004);

@@ -4,7 +4,7 @@
 struct T;
 extern "C" T *g_Backlog;
 
-bool Backlog_CreateInstance(int arg0, int arg1, int arg2, int arg3)
+bool Backlog_CreateInstance(void)
 {
     if (!g_Backlog) {
         T *r = 0;

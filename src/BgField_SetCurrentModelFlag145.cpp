@@ -1,7 +1,8 @@
-#include "game/funcs.h"
-extern "C" {
 
+extern "C" {
 void BgField_SetModelFlag145(void *, int, int);
+
+extern "C" int BgField_Get(void);
 
 void BgField_SetCurrentModelFlag145(int arg0, int arg1)
 {

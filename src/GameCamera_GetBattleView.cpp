@@ -2,12 +2,14 @@
 #include "game/battle_camera.h"
 #include "game/game_camera.h"
 #include "game/vec_ops.h"
-#include "game/battle_funcs.h"
 #include "game/game_camera_funcs.h"
 
 extern "C" {
 int Battle_GetDistanceBand(Battle *, float);
 }
+
+extern "C" Battle *Battle_Get(void);
+extern "C" void Battle_GetAxis(Battle *battle, Pos3W *dir, Pos3W *mid);
 
 void GameCamera_GetBattleView(GameCamera *camera, Vec3WA *at, Vec3WA *eye, int mode)
 {

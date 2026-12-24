@@ -5,6 +5,7 @@
 #include "game/save_dialog_task_funcs.h"
 #include "game/save_funcs.h"
 #include "game/system_dialog_funcs.h"
+#include "game/layout_funcs.h"
 
 struct MobView {
     unsigned int flags;

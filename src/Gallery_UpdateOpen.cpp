@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/vec.h"
 #include "game/layout.h"
 #include "game/gallery_funcs.h"
@@ -5,19 +6,16 @@
 #include "game/surface_funcs.h"
 
 extern "C" {
-typedef struct Request
-{
+typedef struct Request {
     int a, b, c, d, e, f, g;
     unsigned char mode, active;
 } Request;
 
-typedef struct Pair
-{
+typedef struct Pair {
     int a, b;
 } Pair;
 
-typedef struct State
-{
+typedef struct State {
     char pad[0x50];
     Layout layout;
     Vec2A point;
@@ -31,8 +29,7 @@ typedef struct State
 } State;
 
 extern Pair D_089B6240[5];
-extern char Gallery_UpdateSelect_method[1];
-extern void Gallery_SetState(void *, char *, void *);
+extern const ScreenStateFunc Gallery_UpdateSelect_method;
 extern int g_SurfaceHidden;
 
 void Gallery_UpdateOpen(State *gallery)
@@ -73,7 +70,7 @@ void Gallery_UpdateOpen(State *gallery)
     case 1:
         if (Layout_IsMotionStop(&gallery->layout)) {
             Layout_TryPlayMotion(&gallery->layout, 1, 1, 0);
-            Gallery_SetState(gallery->seq, Gallery_UpdateSelect_method, 0);
+            Gallery_SetState((ScreenState *)gallery->seq, Gallery_UpdateSelect_method, 0);
         }
         break;
     }

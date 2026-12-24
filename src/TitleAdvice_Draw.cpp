@@ -1,6 +1,7 @@
 #include "game/title_advice.h"
 #include "game/mob_funcs.h"
 #include "game/title_advice_funcs.h"
+#include "game/layout_funcs.h"
 
 struct B {
     int x;

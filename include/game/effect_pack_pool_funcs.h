@@ -10,7 +10,7 @@ int EffectPackPool_Contains(int id);
 int EffectPackPool_FindEffect(EffectPack **out, int *res, int k);
 char *EffectPackPool_Init(char *base, int n);
 int EffectPackPool_Load(int a, int b, int c);
-void EffectPackPool_PrepareModels(int arg0, int arg1, int arg2, int arg3);
+void EffectPackPool_PrepareModels(void);
 #ifdef __cplusplus
 }
 #endif

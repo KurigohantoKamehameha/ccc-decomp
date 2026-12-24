@@ -1,7 +1,7 @@
 #include "game/staff_roll.h"
 #include "game/state_of.h"
 
-extern "C" MethodPtr D_089BABB0;
+extern "C" ScreenStateFunc D_089BABB0;
 
 extern "C" StateOf<StaffRollParams> *StaffRollState_Ctor(StateOf<StaffRollParams> *s)
 {

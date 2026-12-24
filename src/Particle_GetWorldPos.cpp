@@ -1,10 +1,9 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/vec.h"
 #include "game/particle.h"
 #include "game/mat4_funcs.h"
 #include "game/particle_funcs.h"
 #include "game/key_anim_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 typedef struct P {

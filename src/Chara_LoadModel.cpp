@@ -23,6 +23,7 @@
 #include "game/file_funcs.h"
 #include "game/model_funcs.h"
 #include "game/heap3_funcs.h"
+#include "game/chara_anim_paks_funcs.h"
 
 struct Mat {
     Vec4A x, y, z, w;
@@ -71,8 +72,6 @@ int Area_UsesMotionPak4(void);
 int func_08821E40(int);
 int Area_UsesSecondAnkle(void);
 void func_0881F7B8(Actor *);
-char *Chara_GetSlot(int);
-void CharaAnimPaks_Load(void *, int, int);
 }
 
 inline void *operator new(unsigned n)
@@ -99,7 +98,8 @@ inline Script *Scripts(int n)
     return s;
 }
 
-Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool player, int arg6, int arg7, int arg8, int num, int variant, bool quiet, bool force, bool alt, bool async)
+Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool player, int arg6, int arg7, int arg8,
+    int num, int variant, bool quiet, bool force, bool alt, bool async)
 {
     int mode = 0, flags = 0;
     GameState *gs = &g_GameState;
@@ -360,7 +360,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
         int file = (int)File_Load(buf, 0, 0, -1, 0, 0);
         if (file) {
             a->file = file;
-            CharaAnimPaks_Load(&a->animPaks, file, 0);
+            CharaAnimPaks_Load(&a->animPaks, (void *)file, 0);
             ActorCallback_Set(&a->materialAnimCallback, a, (int)Chara_SetMaterialAnimById);
             a->model.boneListener = &a->materialAnimCallback;
         }

@@ -7,7 +7,6 @@ struct P2 {
 struct T;
 extern "C" T *g_Mission;
 extern "C" P2 g_MissionText;
-extern "C" void Mission_Ctor(T *, int);
 
 bool Mission_Open(int a)
 {
@@ -17,7 +16,7 @@ bool Mission_Open(int a)
         T *r = 0;
         T *p = (T *)Mem_New(0xE0);
         if (p) {
-            Mission_Ctor(p, a);
+            Mission_Ctor((Mission *)p, a);
             r = p;
         }
         g_Mission = r;

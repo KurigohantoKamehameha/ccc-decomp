@@ -9,8 +9,9 @@ typedef struct Vec2W Vec2W;
 extern "C" {
 #endif
 void Poem_Close(void);
+int Poem_Ctor(int param_1, unsigned int param_2);
 void Poem_Detach(void);
-int Poem_Draw(int p0);
+void Poem_Draw(int p0);
 void Poem_Dtor(void *s, unsigned int flags);
 void Poem_GetLightPos(Vec2W *out, int a);
 void Poem_GetPartPos(Vec2W *out, void *oArg, int name);

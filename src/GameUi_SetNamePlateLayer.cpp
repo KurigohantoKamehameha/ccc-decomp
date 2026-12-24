@@ -2,7 +2,7 @@
 
 extern "C" int NamePlate_SetLayer(int);
 
-int GameUi_SetNamePlateLayer(int a)
+void GameUi_SetNamePlateLayer(int a)
 {
-    return NamePlate_SetLayer(a);
+    NamePlate_SetLayer(a);
 }

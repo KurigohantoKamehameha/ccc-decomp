@@ -38,6 +38,7 @@ void ScriptOp_FieldObjStub(void *arg0);
 int *ScriptOp_FieldScene(Script *s);
 int ScriptOp_FieldSceneStub(int *arg0, int arg1, int arg2);
 int *ScriptOp_Flow(Script *s);
+int *ScriptOp_Game(Script *s);
 int *ScriptOp_Memory(Script *s);
 int *ScriptOp_MobCtrl(Script *s);
 int *ScriptOp_Money(Script *s);
@@ -55,6 +56,7 @@ int *ScriptOp_RenderAnim(Script *s);
 int *ScriptOp_RenderTask(Script *s);
 int ScriptOp_RenderTaskStub2(void);
 int ScriptOp_RenderTaskStub5(void);
+int *ScriptOp_Save(Script *s);
 int *ScriptOp_Sound(Script *s);
 int *ScriptOp_Vars(Script *s);
 #ifdef __cplusplus

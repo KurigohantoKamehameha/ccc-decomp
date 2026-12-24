@@ -1,12 +1,10 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/bone_model.h"
 #include "game/actor_funcs.h"
 #include "game/effect_funcs.h"
+#include "game/effect_bone_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
-extern void sceVfpuMatrix4Rot(Mat4 *, Mat4 *, Vec4 *);
-
 int EffectBone_FollowActor(BoneModel *model)
 {
     int result = 1;

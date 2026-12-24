@@ -1,3 +1,4 @@
+#include "game/mob.h"
 #include "game/vec.h"
 #include "game/model.h"
 #include "game/model_data.h"
@@ -8,14 +9,6 @@ struct __attribute__((aligned(16))) M2 {
     float m[2][2];
 };
 
-union Color {
-    int rgba;
-
-    struct {
-        unsigned char r, g, b, a;
-    };
-};
-
 struct Tween {
     int mode, time, dur, fC;
     Vec2WA cur, from, to, step;
@@ -24,7 +17,7 @@ struct Tween {
 
 struct ColorTween {
     int mode, time, dur;
-    Color cur, from, to, step;
+    LayoutColor cur, from, to, step;
 };
 
 extern "C" {
@@ -233,7 +226,7 @@ void Model_UpdateMaterialTweens(Model *o)
                     LERP(from, to)
                 } else {
                     c->time = 0;
-                    c->cur.rgba = c->to.rgba;
+                    c->cur.word = c->to.word;
                     c->mode = 7;
                 }
                 break;
@@ -243,7 +236,7 @@ void Model_UpdateMaterialTweens(Model *o)
                     LERP(to, from)
                 } else {
                     c->time = 0;
-                    c->cur.rgba = c->from.rgba;
+                    c->cur.word = c->from.word;
                     c->mode = 6;
                 }
                 break;

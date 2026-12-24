@@ -5,7 +5,7 @@
 extern "C" {
 extern struct EffectTrackPool g_EffectTrackPool;
 
-char *EffectTrackPool_InitList(char *base, int n, int arg2, int arg3)
+char *EffectTrackPool_InitList(char *base, int n)
 {
     int i;
     char *end;

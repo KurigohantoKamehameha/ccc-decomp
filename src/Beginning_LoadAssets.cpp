@@ -8,6 +8,7 @@
 #include "game/res_table_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
 extern char D_089BC3F0[1], D_089BC410[1], D_089BC430[1], D_089BC450[1], D_089BC45C[1];

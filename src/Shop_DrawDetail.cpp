@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
 #include "game/shop.h"
@@ -6,19 +7,12 @@
 #include "game/surface_funcs.h"
 #include "game/item_funcs.h"
 #include "game/shop_funcs.h"
-#include "game/selection_parts.h"
+#include "game/layout_funcs.h"
 extern "C" {
-union Color {
-    int word;
-    unsigned char rgba[4];
-};
-
-extern const char Shop_UpdateItemList_method[1], Shop_UpdateEquipList_method[1];
+extern const ScreenStateFunc Shop_UpdateItemList_method;
+extern const ScreenStateFunc Shop_UpdateEquipList_method;
 extern const char *g_ShopItemIcon04Part, *g_ShopEqpColonPart, *g_ShopFont08Part, *g_ShopFont09Part;
 extern Pos2W g_LayoutTextScale;
-bool Shop_IsState(void *, const char *);
-void Layout_GetPartPos(Layout *, int, Pos2W *);
-Color Layout_GetPartColorNamed(Layout *, const char *);
 void Layout_DrawTextNamed(Layout *, const char *, Pos2W *, const char *, Pos2W *, int, int, int, unsigned char);
 }
 
@@ -40,8 +34,8 @@ void Shop_DrawDetail(Shop *shop)
         u->color = NoAlpha(u->color);
         v->color = NoAlpha(v->color);
     }
-    if (!Shop_IsState(((char *)&shop->state), Shop_UpdateItemList_method) &&
-        !Shop_IsState(((char *)&shop->state), Shop_UpdateEquipList_method))
+    if (!Shop_IsState(&shop->state, Shop_UpdateItemList_method) &&
+        !Shop_IsState(&shop->state, Shop_UpdateEquipList_method))
         return;
     ShopParams *r = &shop->params;
     int idx = r->row + r->scroll;
@@ -59,8 +53,8 @@ void Shop_DrawDetail(Shop *shop)
             return;
         Pos2W p(0.0f, 0.0f);
         Layout *l = (Layout *)((char *)&shop->listLayout);
-        Layout_GetPartPos(l, Layout_FindPart(l, (int)g_ShopItemIcon04Part), &p);
-        Color c = Layout_GetPartColorNamed(l, g_ShopItemIcon04Part);
+        Layout_GetPartPos(l, Layout_FindPart(l, g_ShopItemIcon04Part), (Vec2 *)&p);
+        LayoutColor c = Layout_GetPartColorNamed(l, g_ShopItemIcon04Part);
         for (int i = 0; i < 1; i++) {
             int id = -1;
             if (shop->helpTab == 0)
@@ -128,11 +122,11 @@ void Shop_DrawDetail(Shop *shop)
             Layout_DrawTextNamed(l, g_ShopFont08Part, &g_LayoutTextScale, t, &o, 16, 3, -1, 0);
             Layout_DrawTextNamed(l, g_ShopFont09Part, &g_LayoutTextScale, x, &o, 16, 3, -1, 0);
             Pos2W p(0.0f, 0.0f);
-            Layout_GetPartPos(l, Layout_FindPart(l, (int)g_ShopItemIcon04Part), &p);
-            Color c1 = Layout_GetPartColorNamed(l, g_ShopItemIcon04Part);
+            Layout_GetPartPos(l, Layout_FindPart(l, g_ShopItemIcon04Part), (Vec2 *)&p);
+            LayoutColor c1 = Layout_GetPartColorNamed(l, g_ShopItemIcon04Part);
             Pos2W q(0.0f, 0.0f);
-            Layout_GetPartPos(l, Layout_FindPart(l, (int)g_ShopEqpColonPart), &q);
-            Color c2 = Layout_GetPartColorNamed(l, g_ShopEqpColonPart);
+            Layout_GetPartPos(l, Layout_FindPart(l, g_ShopEqpColonPart), (Vec2 *)&q);
+            LayoutColor c2 = Layout_GetPartColorNamed(l, g_ShopEqpColonPart);
             for (int i = 0; i < 2; i++) {
                 Surface *u = &shop->skillIcons[i];
                 u->color = Fade(u->color, c2.word);
@@ -151,8 +145,8 @@ void Shop_DrawDetail(Shop *shop)
             o.y += 20.0f;
             Layout_DrawTextNamed(l, g_ShopFont08Part, &g_LayoutTextScale, b, &o, 16, 3, -1, 0);
             Pos2W p(0.0f, 0.0f);
-            Layout_GetPartPos(l, Layout_FindPart(l, (int)g_ShopItemIcon04Part), &p);
-            Color c1 = Layout_GetPartColorNamed(l, g_ShopItemIcon04Part);
+            Layout_GetPartPos(l, Layout_FindPart(l, g_ShopItemIcon04Part), (Vec2 *)&p);
+            LayoutColor c1 = Layout_GetPartColorNamed(l, g_ShopItemIcon04Part);
             for (int i = 0; i < 1; i++) {
                 Surface *v = &shop->effectIcons[i];
                 v->color = Fade(v->color, c1.word);

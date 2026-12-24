@@ -14,7 +14,7 @@ int Treasure_Load(int p0);
 int Treasure_Open(int unused, int a1);
 int Treasure_OpenByGroup(Script *script, int p1);
 void Treasure_Release(void);
-int Treasure_SetTextVars(int p0, int p1, int p2);
+void Treasure_SetTextVars(int p0, int p1, int p2);
 #ifdef __cplusplus
 }
 #endif

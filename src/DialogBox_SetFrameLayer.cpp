@@ -1,10 +1,11 @@
 #include "game/dialog_box_funcs.h"
 #include "game/layout_res_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
 extern int g_DialogWindowLayer;
 
-void DialogBox_SetFrameLayer(int param_1, int arg1, int arg2, int arg3)
+void DialogBox_SetFrameLayer(int param_1)
 {
     int iVar1;
     g_DialogWindowLayer = param_1;

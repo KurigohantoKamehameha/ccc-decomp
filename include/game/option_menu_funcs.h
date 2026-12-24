@@ -1,12 +1,11 @@
 #ifndef GAME_OPTION_MENU_FUNCS_H
 #define GAME_OPTION_MENU_FUNCS_H
 
-typedef struct MethodPtr MethodPtr;
+#include "game/screen_state.h"
+
 typedef struct OptionMenu OptionMenu;
 typedef struct OptionMenuParams OptionMenuParams;
 typedef struct SaveConfig SaveConfig;
-typedef struct ScreenState ScreenState;
-typedef struct ScreenStateRef ScreenStateRef;
 
 #ifdef __cplusplus
 extern "C" {
@@ -23,11 +22,11 @@ int OptionMenu_IsReady(void);
 void OptionMenu_LoadAssets(OptionMenu *menu);
 void OptionMenu_LoadConfig(OptionMenu *screen);
 void OptionMenu_LoadPack(OptionMenu *menu);
-int OptionMenu_ReleasePack(OptionMenu *menu);
+void OptionMenu_ReleasePack(OptionMenu *menu);
 void OptionMenu_SetParam(void *state, const OptionMenuParams *optionMenuParams);
 void OptionMenu_SetPhase(ScreenState *screenState, int x);
 void OptionMenu_SetStageParts(OptionMenu *optionMenu);
-int OptionMenu_StateRefEquals(void *arg0, const MethodPtr *methodPtr);
+void OptionMenu_Start(void);
 void OptionMenu_StaticInit(void);
 void OptionMenu_Unload(int arg0);
 void OptionMenu_Update(OptionMenu *optionMenu);
@@ -35,10 +34,11 @@ void OptionMenu_UpdateClose(OptionMenu *menu);
 void OptionMenu_UpdateMain(OptionMenu *optionMenu);
 void OptionMenu_UpdateOpen(OptionMenu *screen);
 #ifdef __cplusplus
-bool OptionMenu_IsState(void *s, MethodPtr v);
+bool OptionMenu_IsState(ScreenState *state, ScreenStateFunc method);
 bool OptionMenu_Open(int a);
-void OptionMenu_SetState(void *s, MethodPtr v, bool b);
-void OptionMenu_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force);
+void OptionMenu_SetState(ScreenState *state, ScreenStateFunc method, bool force);
+void OptionMenu_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force);
+bool OptionMenu_StateRefEquals(const ScreenState *state, const ScreenStateFunc *method);
 }
 #endif
 

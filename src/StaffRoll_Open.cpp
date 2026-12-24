@@ -3,7 +3,6 @@
 #include "game/staff_roll_funcs.h"
 
 extern "C" struct StaffRoll *g_StaffRoll;
-extern "C" void StaffRoll_Ctor(struct StaffRoll *);
 
 bool StaffRoll_Open(void)
 {

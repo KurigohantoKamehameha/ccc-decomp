@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
 #include "game/state_prop.h"
@@ -6,6 +7,7 @@
 #include "game/surface_funcs.h"
 #include "game/selection_parts.h"
 #include "game/info_matrix_funcs.h"
+#include "game/menu_indicator_funcs.h"
 
 union Color {
     struct {
@@ -80,7 +82,9 @@ struct InfoMatrixView {
 };
 
 extern "C" {
-extern const MethodValue InfoMatrix_UpdateOpen_method, InfoMatrix_UpdateMain_method, InfoMatrix_UpdateClose_method;
+extern const ScreenStateFunc InfoMatrix_UpdateOpen_method;
+extern const ScreenStateFunc InfoMatrix_UpdateMain_method;
+extern const ScreenStateFunc InfoMatrix_UpdateClose_method;
 extern const char s_shar_32x32_00_3[1], s_shar_csr_00_2[1], s_font_00[1], s_mtx_slt_02[1], s_mtx_no_01[1];
 extern const int g_InfoMatrixCharaImages[8];
 extern const char *g_InfoMatrixSharCsr01Part, *g_InfoMatrixShar32x3201Part, *g_InfoMatrixSharCsr02Part,
@@ -88,7 +92,6 @@ extern const char *g_InfoMatrixSharCsr01Part, *g_InfoMatrixShar32x3201Part, *g_I
     *g_InfoMatrixFont06Part, *g_InfoMatrixFont03Part, *g_InfoMatrixFont04Part, *g_InfoMatrixFont05Part,
     *g_InfoMatrixMtxRank00Part, *g_InfoMatrixMtxCls00Part, *g_InfoMatrixMtxWiseup01Part, *g_InfoMatrixMtxSkill00Part;
 extern Pos2 g_InfoMatrixTextSize;
-bool InfoMatrix_IsState(void *, const MethodValue &);
 void Layout_SetPartOffsetNamed(Layout *, const char *, const Pos2 *);
 void Layout_Update(Layout *);
 void Layout_GetPartPos(Layout *, int, Pos2 *);
@@ -100,7 +103,6 @@ void Layout_DrawTextNamed(Layout *, const char *, const Pos2 *, const char *, co
 bool Text_HasRuby(const char *);
 void Layout_DrawFormattedText(Layout *, const Pos2 *, const Pos2 *, const char *, int, int, int, int);
 Pos2 Vfpu_Vec2Add(const Pos2 &, const Pos2 &);
-void MenuIndicator_Update(void *);
 }
 
 inline Pos2 operator+(const Pos2 &a, const Pos2 &b)
@@ -125,7 +127,7 @@ inline int CurId(InfoMatrixView *s)
     return r.id;
 }
 
-extern "C" void InfoMatrix_Update(InfoMatrixView *s)
+void InfoMatrix_Update(InfoMatrixView *s)
 {
     InfoMatrix_CallState(s->seq, s);
     {
@@ -165,9 +167,9 @@ extern "C" void InfoMatrix_Update(InfoMatrixView *s)
         s->i1240.Fill(c);
     }
     Sel *sb = &s->sel;
-    if (InfoMatrix_IsState(s->seq, InfoMatrix_UpdateOpen_method) ||
-        InfoMatrix_IsState(s->seq, InfoMatrix_UpdateMain_method) ||
-        InfoMatrix_IsState(s->seq, InfoMatrix_UpdateClose_method)) {
+    if (InfoMatrix_IsState((ScreenState *)s->seq, InfoMatrix_UpdateOpen_method) ||
+        InfoMatrix_IsState((ScreenState *)s->seq, InfoMatrix_UpdateMain_method) ||
+        InfoMatrix_IsState((ScreenState *)s->seq, InfoMatrix_UpdateClose_method)) {
         for (int i = 0; i < 8; i++)
             s->s860[i].Hide();
         if (s->f1300 == 1) {
@@ -522,9 +524,9 @@ extern "C" void InfoMatrix_Update(InfoMatrixView *s)
             s->sAE0[12].SetAlpha(d);
         }
     }
-    if (InfoMatrix_IsState(s->seq, InfoMatrix_UpdateOpen_method) ||
-        InfoMatrix_IsState(s->seq, InfoMatrix_UpdateMain_method) ||
-        InfoMatrix_IsState(s->seq, InfoMatrix_UpdateClose_method)) {
+    if (InfoMatrix_IsState((ScreenState *)s->seq, InfoMatrix_UpdateOpen_method) ||
+        InfoMatrix_IsState((ScreenState *)s->seq, InfoMatrix_UpdateMain_method) ||
+        InfoMatrix_IsState((ScreenState *)s->seq, InfoMatrix_UpdateClose_method)) {
         Sel *sd = &s->sel;
         const char *n1 = 0;
         bool b1 = false;
@@ -569,9 +571,9 @@ extern "C" void InfoMatrix_Update(InfoMatrixView *s)
         } else
             s->sFE0[2].Hide();
     }
-    if (InfoMatrix_IsState(s->seq, InfoMatrix_UpdateOpen_method) ||
-        InfoMatrix_IsState(s->seq, InfoMatrix_UpdateMain_method) ||
-        InfoMatrix_IsState(s->seq, InfoMatrix_UpdateClose_method)) {
+    if (InfoMatrix_IsState((ScreenState *)s->seq, InfoMatrix_UpdateOpen_method) ||
+        InfoMatrix_IsState((ScreenState *)s->seq, InfoMatrix_UpdateMain_method) ||
+        InfoMatrix_IsState((ScreenState *)s->seq, InfoMatrix_UpdateClose_method)) {
         Sel *sc = &s->sel;
         int part = Layout_FindPart(&s->lB0, (int)g_InfoMatrixMtxSkill00Part);
         Pos2 p(0.0f, 0.0f);

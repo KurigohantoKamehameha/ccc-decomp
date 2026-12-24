@@ -23,7 +23,7 @@ void NameEntry_DeleteFamilyNameChar(NameEntry *screen)
         memcpy(&request.familyName[screen->familyCursor * 2], g_NameEntryBlankChar, 2);
         --screen->familyCursor;
         screen->familyCursor = screen->familyCursor < 0 ? 0 : screen->familyCursor;
-        NameEntry_SetParam(((char *)&screen->state), (NameRequest *)&request);
+        NameEntry_SetParam((NameEntryView *)&screen->state, (NameRequest *)&request);
         Se_Play(5);
     }
 }

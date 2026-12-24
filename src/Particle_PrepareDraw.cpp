@@ -1,12 +1,9 @@
+#include "game/mob.h"
 #include "game/color.h"
 #include "game/effect_model_funcs.h"
 #include "game/particle_funcs.h"
 #include "game/particle_pool_funcs.h"
 
-union Color {
-    int value;
-    unsigned char c[4];
-};
 struct Mat;
 struct V4;
 
@@ -41,18 +38,18 @@ void Particle_PrepareDraw(Particle *particle)
 {
     Sub *s = 0;
     s = (Sub *)ParticlePool_GetMatrix(((Obj *)particle)->node);
-    Color c;
+    LayoutColor c;
     signed char x, y, z;
-    c.value = ColorAnim_GetColor((Mat *)((Obj *)particle)->colorAnim, g_EffectRenderContext.color);
+    c.word = ColorAnim_GetColor((Mat *)((Obj *)particle)->colorAnim, g_EffectRenderContext.color);
     signed char *d = 0;
     d = (signed char *)&s->color;
-    x = c.c[0];
-    y = c.c[1];
-    z = c.c[2];
+    x = c.rgba[0];
+    y = c.rgba[1];
+    z = c.rgba[2];
     d[0] = x;
     d[1] = y;
     d[2] = z;
-    x = c.c[3];
+    x = c.rgba[3];
     d[3] = x;
     ((Obj *)particle)->visible = s->color.a != 0;
     if (g_EffectRenderContext.forceVisible || ((Obj *)particle)->visible)

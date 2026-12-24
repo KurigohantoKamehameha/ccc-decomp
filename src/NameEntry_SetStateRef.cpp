@@ -1,15 +1,15 @@
 #include "game/screen_state.h"
 #include "game/name_entry_funcs.h"
 
-void NameEntry_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force)
+void NameEntry_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force)
 {
-    bool eq = screenStateRef->current == *((const ScreenStateFunc *)methodPtr);
-    bool ch = !eq;
+    bool same = state->current == *method;
+    bool changed = !same;
     if (force)
-        ch = true;
-    if (ch) {
-        screenStateRef->previous = screenStateRef->current;
-        screenStateRef->current = *((const ScreenStateFunc *)methodPtr);
-        screenStateRef->phase = 0;
+        changed = true;
+    if (changed) {
+        state->previous = state->current;
+        state->current = *method;
+        state->phase = 0;
     }
 }

@@ -1,21 +1,20 @@
-#include "game/funcs.h"
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/item_menu.h"
+#include "game/file_buf_funcs.h"
+#include "game/item_menu_funcs.h"
+#include "game/item_menu_icon_funcs.h"
+#include "game/item_menu_row_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/list_cursor_funcs.h"
+#include "game/scroll_bar_funcs.h"
+#include "game/task_funcs.h"
 
-extern int ItemMenu_LoadPack_method;
+extern const ScreenStateFunc ItemMenu_LoadPack_method;
 extern int g_RootTask;
 extern int ItemMenu_vtable;
-int FileBuf_Ctor();
-int Layout_Ctor();
-int ScrollBar_Ctor();
-int Layout_Init();
-int ListCursor_Ctor();
-int Task_SetPriority();
 int __vec_new();
-int ItemMenuIcon_Ctor();
-int ItemMenuRow_Ctor();
 int ItemMenuState_Ctor();
-int ItemMenu_SetState();
 
 int ItemMenu_Ctor(ItemMenu *menu)
 {
@@ -35,6 +34,6 @@ int ItemMenu_Ctor(ItemMenu *menu)
     menu->finished = 0;
     Task_AddChild(g_RootTask, menu);
     Task_SetPriority(menu, 7);
-    ItemMenu_SetState((char *)&menu->state, &ItemMenu_LoadPack_method, 0);
+    ItemMenu_SetState((char *)&menu->state, ItemMenu_LoadPack_method, 0);
     return menu;
 }

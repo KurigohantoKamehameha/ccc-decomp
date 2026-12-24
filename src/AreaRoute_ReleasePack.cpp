@@ -4,11 +4,12 @@
 #include "game/res_table_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/layout_res_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/pak_funcs.h"
 
 extern "C" char D_089BBA54[];
-extern "C" int Pak_Release(void *);
 
-int AreaRoute_ReleasePack(AreaRoute *areaRoute)
+void AreaRoute_ReleasePack(AreaRoute *areaRoute)
 {
     LayoutRes_Unload(0x4D);
     TexBank_Free(0xFF);
@@ -16,6 +17,5 @@ int AreaRoute_ReleasePack(AreaRoute *areaRoute)
     if (!(((int)areaRoute->mob) == 0)) {
         Mob_Delete((Mob *)areaRoute->mob);
     }
-    int r4 = Pak_Release((&D_089BBA54));
-    return r4;
+    Pak_Release((int)(&D_089BBA54));
 }

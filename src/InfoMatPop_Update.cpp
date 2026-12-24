@@ -1,15 +1,7 @@
 #include "game/vec.h"
 #include "game/layout.h"
 #include "game/info_mat_pop_funcs.h"
-#include "game/selection_parts.h"
-
-union Color {
-    struct {
-        unsigned char r, g, b, a;
-    };
-
-    int v;
-};
+#include "game/layout_funcs.h"
 
 extern "C" {
 struct Surf {
@@ -29,9 +21,6 @@ struct InfoMatPop {
 
 extern const char *g_InfoMatPopSharMtxIcon00Part;
 extern const char s_mtx_lv_01[1];
-void Layout_Update(Layout *);
-void Layout_GetPartPos(Layout *, void *, Vec2WA *);
-Color Layout_GetPartColorNamed(Layout *, const char *);
 
 inline void SetAlpha(Surf *s, int a)
 {
@@ -48,16 +37,16 @@ void InfoMatPop_Update(InfoMatPop *infoMatPop)
     Vec2WA pos;
     pos.x = 0;
     pos.y = 0;
-    Layout_GetPartPos(lay, (void *)Layout_FindPart(lay, (int)name), &pos);
+    Layout_GetPartPos(lay, (int)(void *)Layout_FindPart(lay, name), (Vec2 *)&pos);
     pos.x -= 8.0f;
     pos.y -= 8.0f;
-    Color a = Layout_GetPartColorNamed(lay, name);
-    Color b = Layout_GetPartColorNamed(lay, s_mtx_lv_01);
+    LayoutColor a = Layout_GetPartColorNamed(lay, name);
+    LayoutColor b = Layout_GetPartColorNamed(lay, s_mtx_lv_01);
     for (int i = 0; i < infoMatPop->n; i++) {
         if (i == infoMatPop->n - 1)
-            SetAlpha(&infoMatPop->surf[i], b.v);
+            SetAlpha(&infoMatPop->surf[i], b.word);
         else
-            SetAlpha(&infoMatPop->surf[i], a.v);
+            SetAlpha(&infoMatPop->surf[i], a.word);
         infoMatPop->surf[i].pos = pos;
         pos.x += 14.0f;
     }

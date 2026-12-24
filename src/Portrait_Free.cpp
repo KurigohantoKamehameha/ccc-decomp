@@ -6,11 +6,9 @@ struct S1 {
     int bank;
 };
 
-extern "C" S1 *Portrait_Find();
-
 void Portrait_Free(void *arg0)
 {
-    S1 *result = Portrait_Find();
+    S1 *result = (S1 *)Portrait_Find((int)arg0);
     if (result == 0) {
         return;
     }

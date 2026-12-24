@@ -1,10 +1,9 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/vec.h"
 #include "game/install_notice_funcs.h"
+#include "game/surface_funcs.h"
+#include "game/task_funcs.h"
 
 extern "C" {
-void Task_SetPriority(void *, int);
 extern void *g_RootTask;
 extern char InstallNotice_vtable[1];
 
@@ -32,11 +31,11 @@ void *InstallNotice_Ctor(void *oArg)
 {
     O *o = (O *)oArg;
     Vec2W t;
-    Task_Ctor(o, 0);
+    Task_Ctor((Task *)o, 0);
     o->vt = InstallNotice_vtable;
-    Surface_Ctor(&o->surface);
-    Task_AddChild((int)g_RootTask, (int)o);
-    Task_SetPriority(o, 7);
+    Surface_Ctor((Surface *)&o->surface);
+    Task_AddChild((Task *)g_RootTask, (Task *)o);
+    Task_SetPriority((Task *)o, 7);
     t.x = 0.0f;
     t.y = 0.0f;
     o->surface = t;

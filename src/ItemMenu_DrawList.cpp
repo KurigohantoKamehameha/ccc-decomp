@@ -4,9 +4,8 @@
 #include "game/number_funcs.h"
 #include "game/equip_funcs.h"
 #include "game/surface_funcs.h"
-#include "game/selection_parts.h"
 #include "game/item_funcs.h"
-struct ItemMenu;
+#include "game/item_menu_funcs.h"
 
 extern "C" {
 extern unsigned int g_SurfaceHidden;
@@ -66,8 +65,6 @@ struct S {
 };
 
 extern "C" {
-int ItemMenu_CountItems(S *);
-int ItemMenu_CountEquips(S *);
 extern const char *g_ItemMenuFont00Part, *g_ItemMenuListSharCsr00Part, *g_ItemMenuSharX00Part, *g_ItemMenuSharNo01Part,
     *g_ItemMenuItemIcon00Part;
 void Layout_GetPartPos(void *, int, Pos2 *);
@@ -76,13 +73,11 @@ extern const float g_SmallDigitWidth, D_089B85DC;
 extern const Vec2 g_LayoutTextScale;
 void Layout_DrawText(void *, const Pos2 *, const Vec2 *, const char *, unsigned int, int, int);
 extern const char D_089A7898[1], g_ItemDigitImages[1];
-Item *ItemMenu_GetItemAt(S *, int, int *);
-Item *ItemMenu_GetEquipAt(S *, int, int *);
 }
 
 inline int Count(S *s)
 {
-    return s->tab == 0 ? ItemMenu_CountItems(s) : ItemMenu_CountEquips(s);
+    return s->tab == 0 ? ItemMenu_CountItems((ItemMenu *)s) : ItemMenu_CountEquips((ItemMenu *)s);
 }
 
 inline Pos2 Scale()
@@ -91,7 +86,9 @@ inline Pos2 Scale()
     return r;
 }
 
-extern "C" void ItemMenu_DrawList(ItemMenu *itemMenu)
+extern "C" int Layout_FindPart(Layout *layout, const char *name);
+
+void ItemMenu_DrawList(ItemMenu *itemMenu)
 {
     Data *d = &((S *)itemMenu)->d;
     int n = Count((S *)itemMenu);
@@ -100,22 +97,27 @@ extern "C" void ItemMenu_DrawList(ItemMenu *itemMenu)
     for (int i = 0; i < 6; i++)
         ((S *)itemMenu)->rows[i].c.Hide();
     Pos2 p0(0.0f, 0.0f);
-    Layout_GetPartPos(((S *)itemMenu)->l50, Layout_FindPart(((S *)itemMenu)->l50, (int)g_ItemMenuFont00Part), &p0);
+    Layout_GetPartPos(
+        ((S *)itemMenu)->l50, Layout_FindPart((Layout *)(((S *)itemMenu)->l50), g_ItemMenuFont00Part), &p0);
     p0.x -= 8.0f;
     Color c0 = Layout_GetPartColorNamed(((S *)itemMenu)->l50, g_ItemMenuFont00Part);
     Pos2 p1(0.0f, 0.0f);
-    Layout_GetPartPos(((S *)itemMenu)->l50, Layout_FindPart(((S *)itemMenu)->l50, (int)g_ItemMenuListSharCsr00Part), &p1);
+    Layout_GetPartPos(
+        ((S *)itemMenu)->l50, Layout_FindPart((Layout *)(((S *)itemMenu)->l50), g_ItemMenuListSharCsr00Part), &p1);
     Color c1 = Layout_GetPartColorNamed(((S *)itemMenu)->l50, g_ItemMenuListSharCsr00Part);
     Pos2 p2(0.0f, 0.0f);
-    Layout_GetPartPos(((S *)itemMenu)->l50, Layout_FindPart(((S *)itemMenu)->l50, (int)g_ItemMenuSharX00Part), &p2);
+    Layout_GetPartPos(
+        ((S *)itemMenu)->l50, Layout_FindPart((Layout *)(((S *)itemMenu)->l50), g_ItemMenuSharX00Part), &p2);
     Color c2 = Layout_GetPartColorNamed(((S *)itemMenu)->l50, g_ItemMenuSharX00Part);
     Pos2 p3(0.0f, 0.0f);
-    Layout_GetPartPos(((S *)itemMenu)->l50, Layout_FindPart(((S *)itemMenu)->l50, (int)g_ItemMenuSharNo01Part), &p3);
+    Layout_GetPartPos(
+        ((S *)itemMenu)->l50, Layout_FindPart((Layout *)(((S *)itemMenu)->l50), g_ItemMenuSharNo01Part), &p3);
     p3.x += g_SmallDigitWidth;
     p3.y -= 2.0f;
     Color c3 = Layout_GetPartColorNamed(((S *)itemMenu)->l50, g_ItemMenuSharNo01Part);
     Pos2 p4(0.0f, 0.0f);
-    Layout_GetPartPos(((S *)itemMenu)->l50, Layout_FindPart(((S *)itemMenu)->l50, (int)g_ItemMenuItemIcon00Part), &p4);
+    Layout_GetPartPos(
+        ((S *)itemMenu)->l50, Layout_FindPart((Layout *)(((S *)itemMenu)->l50), g_ItemMenuItemIcon00Part), &p4);
     p4.x -= 2.0f;
     Color c4 = Layout_GetPartColorNamed(((S *)itemMenu)->l50, g_ItemMenuItemIcon00Part);
     for (int i = 0; i < 6; i++) {
@@ -129,7 +131,7 @@ extern "C" void ItemMenu_DrawList(ItemMenu *itemMenu)
     else if (((S *)itemMenu)->tab == 0) {
         for (int i = 0; i < n; i++) {
             int e = 0;
-            Item *h = ItemMenu_GetItemAt((S *)itemMenu, d->a + i, &e);
+            Item *h = (Item *)ItemMenu_GetItemAt((int)((S *)itemMenu), d->a + i, &e);
             if (!h)
                 continue;
             int k0 = c0.v, k1 = c2.v, k2 = c3.v;
@@ -160,7 +162,7 @@ extern "C" void ItemMenu_DrawList(ItemMenu *itemMenu)
     } else if (((S *)itemMenu)->tab == 1) {
         for (int i = 0; i < n; i++) {
             int e = 0;
-            Item *h = ItemMenu_GetEquipAt((S *)itemMenu, d->c + i, &e);
+            Item *h = (Item *)ItemMenu_GetEquipAt((int)((S *)itemMenu), d->c + i, (int)&e);
             if (!h)
                 continue;
             int k0 = c0.v, k1 = c2.v, k2 = c3.v;

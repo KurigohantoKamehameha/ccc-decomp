@@ -5,10 +5,10 @@
 #include "game/layout_res_funcs.h"
 #include "game/mob_funcs.h"
 #include "game/task_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
-typedef struct Obj
-{
+typedef struct Obj {
     char pad00[0x48];
     Mob *statusMob;
     Mob *logMob;
@@ -27,7 +27,6 @@ extern char D_089BBD48[1];
 extern char D_089BBE0C[1];
 extern char D_089BBE18[1];
 extern char D_089BBE24[1];
-extern void Task_AddChild(void *, Obj *);
 
 void DungeonHud_SetupLayout(void *s)
 {
@@ -99,8 +98,8 @@ void DungeonHud_SetupLayout(void *s)
         Mob_SetPartFrame(((Obj *)s)->logMob->layout, p, 0x134);
         Mob_SetPartImage(((Obj *)s)->logMob->layout, p, 0, 0x134000C);
     }
-    Task_AddChild(g_RootTask, (Obj *)s);
-    Task_SetPriority((Backlog *)((Obj *)s), 7);
-    Task_SetEnabled((Bpt *)((Obj *)s), 0);
+    Task_AddChild((Task *)g_RootTask, (Task *)((Obj *)s));
+    Task_SetPriority((Task *)((Obj *)s), 7);
+    Task_SetEnabled((Task *)((Obj *)s), 0);
 }
 }

@@ -1,11 +1,10 @@
 #include "game/screen_state.h"
-struct O;
-extern "C" bool EventUI_StateRefEquals(struct O *, const struct MethodPtr *);
+#include "game/event_ui_funcs.h"
 
-extern "C" bool EventUI_IsState(void *s, MethodPtr v)
+bool EventUI_IsState(ScreenState *state, ScreenStateFunc method)
 {
-    struct MethodPtr x, y;
-    y = v;
-    x = v;
-    return EventUI_StateRefEquals((O *)s, &x);
+    ScreenStateFunc copy, unused;
+    unused = method;
+    copy = method;
+    return EventUI_StateRefEquals(state, &copy);
 }

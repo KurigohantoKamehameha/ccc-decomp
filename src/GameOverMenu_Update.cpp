@@ -2,10 +2,10 @@
 #include "game/game_over_menu_funcs.h"
 #include "game/mob_funcs.h"
 #include "game/popup_dialog_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
-typedef struct Entry
-{
+typedef struct Entry {
     int f0;
     void *data;
 } Entry;

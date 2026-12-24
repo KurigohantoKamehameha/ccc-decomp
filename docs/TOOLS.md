@@ -64,6 +64,9 @@ The loop is draft, compile, compare, fix. [MATCHING.md](MATCHING.md) describes i
 |---|---|
 | `show.py NAME` | Print the target assembly |
 | `pipeline/asmfacts.py NAME` | Signature, call arguments, field types and stack locals from the assembly |
+| `one_language.py` | Move sources to plain C++ with `-O2` where they still match |
+| `module_headers.py scan write adopt` | Write `include/game/<module>_funcs.h` from the definitions and make the sources use them; writes only exact matches. After changing a definition: `scan write --trust '.'` |
+| `call_flow.py` | Which results and arguments are really used, followed through functions that only pass them on |
 | `m2ctx.py` | Write all shared types to one header for m2c |
 | `bt.py FILE` | Test a batch of drafts, with variants |
 | `sdiff.py`, `pipeline/sncra.py` | Compare a draft with the target, and show the register allocator's choices |

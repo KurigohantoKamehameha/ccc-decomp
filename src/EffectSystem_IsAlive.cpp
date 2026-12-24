@@ -1,6 +1,7 @@
 #include "game/effect_lists_funcs.h"
+#include "game/effect_system_funcs.h"
 
-extern "C" int EffectSystem_IsAlive(int a, int b, int c, int d)
+int EffectSystem_IsAlive(int effect)
 {
-    return EffectLists_Contains(a, b, c, d);
+    return EffectLists_Contains(effect);
 }

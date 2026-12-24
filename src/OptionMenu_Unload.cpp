@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/file_ref_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/layout_res_funcs.h"
@@ -9,8 +10,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int OptionMenu_SetState(int, int *, int);
-extern int OptionMenu_ReleasePack_method;
+extern const ScreenStateFunc OptionMenu_ReleasePack_method;
 extern int g_OptionMenuText;
 
 void OptionMenu_Unload(int arg0)
@@ -24,7 +24,7 @@ void OptionMenu_Unload(int arg0)
     ResTable_Remove(0x415);
     LayoutRes_Unload(0x416);
     LayoutRes_Unload(0x415);
-    OptionMenu_SetState(arg0 + 0x85C, &OptionMenu_ReleasePack_method, 0);
+    OptionMenu_SetState((ScreenState *)(arg0 + 0x85C), OptionMenu_ReleasePack_method, 0);
 }
 
 #ifdef __cplusplus

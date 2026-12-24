@@ -3,6 +3,8 @@
 #include "game/render_task_funcs.h"
 #include "game/mob_funcs.h"
 #include "game/choice_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/menu_indicator_funcs.h"
 
 struct Model;
 
@@ -11,21 +13,18 @@ struct LayoutData {
     Model *model;
 };
 
-struct Layout {
+struct ChoiceLayout {
     LayoutData *data;
 };
 
 extern "C" void *g_GameState;
 extern "C" char D_089BCD18[1];
-extern "C" void MenuIndicator_Update(Layout *);
-extern "C" LayoutColor Mob_GetPartColor(Model *, int);
-extern "C" void Layout_SetPartAlpha(Layout *, int, LayoutColor);
 
 struct Card {
     char pad[0x48];
-    Layout frame;
+    ChoiceLayout frame;
     char pad1[4];
-    Layout layout;
+    ChoiceLayout layout;
     char pad2[0x74 - 0x54];
     int iconCount;
     char pad3[0x90 - 0x78];
@@ -34,7 +33,7 @@ struct Card {
     void tint(LayoutColor c)
     {
         for (int i = 0; i < iconCount; i++) {
-            Layout_SetPartAlpha(&layout, i, c);
+            Layout_SetPartAlpha((Layout *)&layout, i, c);
         }
     }
 };
@@ -50,12 +49,12 @@ void Choice_Update(Card *card)
     Mob_Update((Mob *)card->frame.data);
     RenderTask_UpdateAll((MobLayout *)card->frame.data->model);
     Mob_UpdateParts((MobLayout *)card->frame.data->model, 0, 0, 0);
-    MenuIndicator_Update(&card->layout);
+    MenuIndicator_Update((Layout *)&card->layout);
     int part = Mob_FindPart((Script *)card->frame.data->model, D_089BCD18);
     if (part == -1) {
         return;
     }
-    LayoutColor color = Mob_GetPartColor(card->frame.data->model, part);
+    LayoutColor color = Mob_GetPartColor((Script *)card->frame.data->model, part);
     card->tint(color);
     Mob_GetPartPos((Script *)card->frame.data->model, part, &pos);
     at.x = pos.x;

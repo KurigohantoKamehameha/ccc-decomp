@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/mission.h"
 #include "game/layout_res_funcs.h"
 #include "game/mission_funcs.h"
@@ -5,15 +6,15 @@
 #include "game/tex_bank_funcs.h"
 
 extern "C" {
-typedef struct Assets
-{
+typedef struct Assets {
     void *a, *b;
 } Assets;
 
 extern Assets g_MissionText;
 extern const char s_interface_mission_mission_dat[1], s_interface_mission_mission_mot_mob[1],
-    s_interface_mission_mission_txb[1], Mission_Unload_method[1], Mission_UpdateMotion_method[1];
-extern void Mission_SetState(void *, const char *, void *);
+    s_interface_mission_mission_txb[1];
+extern const ScreenStateFunc Mission_Unload_method;
+extern const ScreenStateFunc Mission_UpdateMotion_method;
 
 void Mission_LoadAssets(Mission *mission)
 {
@@ -35,10 +36,10 @@ void Mission_LoadAssets(Mission *mission)
         goto success;
     }
 fail:
-    Mission_SetState(request, Mission_Unload_method, 0);
+    Mission_SetState((ScreenState *)request, Mission_Unload_method, 0);
     goto done;
 success:
-    Mission_SetState(request, Mission_UpdateMotion_method, 0);
+    Mission_SetState((ScreenState *)request, Mission_UpdateMotion_method, 0);
 done:
     return;
 }

@@ -6,6 +6,9 @@
 typedef union LayoutColor {
     unsigned int word;
     unsigned char rgba[4];
+    struct {
+        unsigned char r, g, b, a;
+    };
 } LayoutColor;
 
 typedef struct MobKey {

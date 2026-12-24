@@ -10,14 +10,12 @@ extern "C" {
 #include "game/pad_funcs.h"
 #include "game/vfpu_funcs.h"
 #include "game/chunk_funcs.h"
-
-union Color {
-    int word;
-    unsigned char rgba[4];
-};
+#include "game/layout_funcs.h"
+#include "game/menu_indicator_funcs.h"
+#include "game/mode_select_funcs.h"
 
 struct Ind : Layout {
-    void Tint(Color c);
+    void Tint(LayoutColor c);
 };
 
 struct ModeSelect {
@@ -34,12 +32,9 @@ struct ModeSelect {
 
 extern void *g_Sound;
 extern const char s_shar_csr[1], s_shar_32x32[1];
-void MenuIndicator_Update(void *);
-Color Mob_GetPartColor(void *, int);
-void Layout_SetPartAlpha(Layout *, int, Color);
 }
 
-inline void Ind::Tint(Color c)
+inline void Ind::Tint(LayoutColor c)
 {
     for (int i = 0; i < partCount; i++)
         Layout_SetPartAlpha(this, i, c);
@@ -62,7 +57,7 @@ inline void Add(Pos3W &d, Pos3W &a, Pos3W &b)
     d = Pos3W(r.x, r.y, r.z);
 }
 
-extern "C" void ModeSelect_Update(ModeSelect *modeSelect)
+void ModeSelect_Update(ModeSelect *modeSelect)
 {
     switch (modeSelect->state) {
     case 0:
@@ -75,7 +70,8 @@ extern "C" void ModeSelect_Update(ModeSelect *modeSelect)
             } else {
                 modeSelect->state = 20;
                 PopupDialog_SetMode((PopupDialog *)modeSelect->dialog, 1);
-                PopupDialog_SetText((PopupDialog *)modeSelect->dialog, (const char *)Chunk_Find(modeSelect->text, 3), 0);
+                PopupDialog_SetText(
+                    (PopupDialog *)modeSelect->dialog, (const char *)Chunk_Find(modeSelect->text, 3), 0);
             }
         }
         break;
@@ -140,7 +136,7 @@ extern "C" void ModeSelect_Update(ModeSelect *modeSelect)
     PopupDialog_Update((SvtSelect *)modeSelect->dialog);
     int last = Mob_FindPart(modeSelect->mob->layout, s_shar_csr);
     if (last != -1) {
-        Color c = Mob_GetPartColor(modeSelect->mob->layout, last);
+        LayoutColor c = Mob_GetPartColor(modeSelect->mob->layout, last);
         modeSelect->ind.Tint(c);
         Pos3W t;
         Mob_GetPartPos(modeSelect->mob->layout, last, &t);

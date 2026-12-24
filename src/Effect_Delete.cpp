@@ -3,7 +3,7 @@
 
 extern "C" int EffectLists_Delete();
 
-int Effect_Delete(Effect *p0)
+void Effect_Delete(Effect *p0)
 {
     if (!(p0 == 0)) {
         p0->updateCallback = 0;
@@ -15,6 +15,5 @@ int Effect_Delete(Effect *p0)
         p0->fF4 = 0;
         p0->callbackFlags = 0;
     }
-    int r0 = EffectLists_Delete();
-    return r0;
+    EffectLists_Delete();
 }

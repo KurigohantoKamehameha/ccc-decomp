@@ -20,6 +20,4 @@ typedef struct Pad {
 
 extern Pad g_Pad;
 
-void Pad_Update(Pad *pad);
-
 #endif

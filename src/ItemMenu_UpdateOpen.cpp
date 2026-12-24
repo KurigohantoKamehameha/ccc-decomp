@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/part_id.h"
 #include "game/state_prop.h"
@@ -5,6 +6,7 @@
 #include "game/surface_funcs.h"
 #include "game/menu_indicator_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/item_menu_funcs.h"
 
 struct Surface {
     char p[0x20];
@@ -46,14 +48,10 @@ struct S {
 };
 
 extern "C" {
-void ItemMenu_SetPhase(void *, int);
 extern const PartId D_089B757C[7];
 extern const char *g_ItemMenuOpenParts[4];
 extern int D_089BB8A8;
-int ItemMenu_CountItems(S *);
-int ItemMenu_CountEquips(S *);
-extern const MethodValue ItemMenu_UpdateMain_method;
-void ItemMenu_SetState(void *, const MethodValue &, bool);
+extern const ScreenStateFunc ItemMenu_UpdateMain_method;
 }
 
 inline void I13(Surface *f, int id)
@@ -106,17 +104,17 @@ inline void Fl(Surface *f, int k)
 
 inline int Count(S *s)
 {
-    return s->tab == 0 ? ItemMenu_CountItems(s) : ItemMenu_CountEquips(s);
+    return s->tab == 0 ? ItemMenu_CountItems((ItemMenu *)s) : ItemMenu_CountEquips((ItemMenu *)s);
 }
 
-extern "C" void ItemMenu_UpdateOpen(void *sArg)
+void ItemMenu_UpdateOpen(void *sArg)
 {
     S *s = (S *)sArg;
     switch (s->phase) {
     case 0: {
         Data *d = &s->d;
         if (d->g == 1)
-            ItemMenu_SetPhase(s->state, 1);
+            ItemMenu_SetPhase((ScreenState *)s->state, 1);
         break;
     }
     case 1: {
@@ -143,12 +141,12 @@ extern "C" void ItemMenu_UpdateOpen(void *sArg)
         float h = (float)n;
         ScrollBar_SetupEx((ScrollBar *)s->scrollBar, 126.0f, h * 21.0f, 0xFFBA8914, 0xFF293E00, h, 1, 14);
         ScrollBar_SetAdditive((ScrollBar *)s->scrollBar);
-        ItemMenu_SetPhase(s->state, 2);
+        ItemMenu_SetPhase((ScreenState *)s->state, 2);
         break;
     }
     case 2:
         if (Layout_IsMotionStop((Layout *)s->l50) == 1)
-            ItemMenu_SetState(s->state, ItemMenu_UpdateMain_method, false);
+            ItemMenu_SetState((ScreenState *)s->state, ItemMenu_UpdateMain_method, false);
         break;
     }
 }

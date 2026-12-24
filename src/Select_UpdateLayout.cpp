@@ -1,20 +1,15 @@
 #include "game/layout.h"
 #include "game/mob.h"
 #include "game/mob_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/select_funcs.h"
 extern "C" {
-typedef struct Rect
-{
+typedef struct Rect {
     float x, y;
     int w, h;
 } Rect;
 
-typedef struct Color
-{
-    int rgba;
-} Color;
-
-typedef struct Select
-{
+typedef struct Select {
     char pad00[0x4C];
     Mob *mob;
     char indicator[0x24];
@@ -30,8 +25,6 @@ extern char D_089BCB6C[1];
 extern char D_089BCAE0[1];
 extern char D_089BCB1C[1];
 extern char D_089BCB64[1];
-extern Color Mob_GetPartColor(void *, int);
-extern void Layout_SetPartAlpha(void *, int, Color);
 
 void Select_UpdateLayout(Select *select)
 {
@@ -63,13 +56,13 @@ void Select_UpdateLayout(Select *select)
     }
     int p3 = Mob_FindPart(select->mob->layout, D_089BCB64);
     if (p3 != -1) {
-        Color c0 = Mob_GetPartColor(select->mob->layout, p3);
-        Color c1 = c0;
-        Color c2 = c0;
-        Color *pc0 = &c0;
-        Color *pc1 = &c1;
+        LayoutColor c0 = Mob_GetPartColor(select->mob->layout, p3);
+        LayoutColor c1 = c0;
+        LayoutColor c2 = c0;
+        LayoutColor *pc0 = &c0;
+        LayoutColor *pc1 = &c1;
         for (int i = 0; i < select->partCount; i++) {
-            Layout_SetPartAlpha(select->indicator, i, c2);
+            Layout_SetPartAlpha((Layout *)select->indicator, i, c2);
         }
         Mob_GetPartPos(select->mob->layout, p3, &r0);
         rA0.x = r0.x;

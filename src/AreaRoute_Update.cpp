@@ -2,7 +2,8 @@
 #include "game/area_route.h"
 #include "game/area_route_funcs.h"
 #include "game/mob_funcs.h"
-extern "C" int Pak_PendingCount(void);
+#include "game/layout_funcs.h"
+#include "game/pak_funcs.h"
 
 void AreaRoute_Update(AreaRoute *areaRoute)
 {

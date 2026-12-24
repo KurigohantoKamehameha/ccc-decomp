@@ -1,6 +1,8 @@
 #ifndef GAME_ACTOR_CONTRIBUTIONS_H
 #define GAME_ACTOR_CONTRIBUTIONS_H
 
+#include "game/battle_unit_funcs.h"
+
 typedef struct BattleUnit BattleUnit;
 
 typedef struct Contributions {
@@ -8,8 +10,6 @@ typedef struct Contributions {
     int values[2];
     int sources[2];
 } Contributions;
-
-extern int BattleUnit_GetEffects(BattleUnit *, int *, int *, int, int);
 
 static inline int SumContributions(BattleUnit *actor, int kind)
 {

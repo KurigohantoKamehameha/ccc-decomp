@@ -2,10 +2,9 @@
 
 extern "C" int Progress_SetParam(void *, void *);
 
-extern "C" int Progress_Finish(Progress *progress)
+extern "C" void Progress_Finish(Progress *progress)
 {
     unsigned char l0;
     l0 = 1;
-    int result = Progress_SetParam(((char *)&progress->state), (&l0));
-    return result;
+    Progress_SetParam(((char *)&progress->state), (&l0));
 }

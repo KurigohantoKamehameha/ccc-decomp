@@ -1,8 +1,8 @@
-#include "game/funcs.h"
 #include "game/tex_bank.h"
+#include "game/file_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/tex_bank_funcs.h"
 int __vec_delete();
-int TexBank_SetSlot(int, int);
-int TexBank_DestroyStub();
 
 void TexBank_Destroy(struct TexBankEntry *arg0)
 {

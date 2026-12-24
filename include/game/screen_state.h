@@ -3,26 +3,21 @@
 
 #include "game/vec.h"
 
-typedef struct MethodPtr {
-    short delta;
-    short index;
-    void *func;
-} MethodPtr;
-
-typedef struct ScreenState {
-    MethodPtr current;
-    MethodPtr previous;
-    int phase;
-} ScreenState;
-
 #ifdef __cplusplus
 struct ScreenObject;
 typedef void (ScreenObject::*ScreenStateFunc)();
-struct ScreenStateRef {
+#else
+typedef struct ScreenStateFunc {
+    short delta;
+    short index;
+    void *func;
+} ScreenStateFunc;
+#endif
+
+typedef struct ScreenState {
     ScreenStateFunc current;
     ScreenStateFunc previous;
     int phase;
-};
-#endif
+} ScreenState;
 
 #endif

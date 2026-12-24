@@ -1,12 +1,10 @@
 #include "game/screen_state.h"
-struct Advice;
-struct O;
-extern "C" bool Advice_StateRefEquals(struct O *, const struct MethodPtr *);
+#include "game/advice_funcs.h"
 
-extern "C" bool Advice_IsState(Advice *advice, MethodPtr v)
+bool Advice_IsState(ScreenState *state, ScreenStateFunc method)
 {
-    struct MethodPtr x, y;
-    y = v;
-    x = v;
-    return Advice_StateRefEquals((O *)advice, &x);
+    ScreenStateFunc copy, unused;
+    unused = method;
+    copy = method;
+    return Advice_StateRefEquals(state, &copy);
 }

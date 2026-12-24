@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/byte_flag.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
@@ -5,16 +6,15 @@
 #include "game/fade_rect_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/menu_input_funcs.h"
-#include "game/selection_parts.h"
 #include "game/shop_funcs.h"
 #include "game/shop_panel_funcs.h"
 extern "C" {
 extern const char *g_ShopShopCgr02Part, *g_ShopSharCsr00Part, *g_ShopShopTtl00Part;
 extern int g_LayoutHidden;
-extern const char Shop_UpdateTopMenu_method[1], Shop_UpdateItemList_method[1], Shop_UpdateEquipList_method[1],
-    s_shar_32x32_00_6[1];
-bool Shop_IsPrevState(void *, const char *);
-void Shop_SetState(void *, const char *, int);
+extern const char s_shar_32x32_00_6[1];
+extern const ScreenStateFunc Shop_UpdateTopMenu_method;
+extern const ScreenStateFunc Shop_UpdateItemList_method;
+extern const ScreenStateFunc Shop_UpdateEquipList_method;
 }
 
 inline void Leave(Shop *s, int m)

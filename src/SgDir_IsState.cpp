@@ -1,12 +1,10 @@
 #include "game/screen_state.h"
-struct SgDir;
-struct O;
-extern "C" bool SgDir_StateRefEquals(struct O *, const struct MethodPtr *);
+#include "game/sg_dir_funcs.h"
 
-extern "C" bool SgDir_IsState(SgDir *sgDir, MethodPtr v)
+bool SgDir_IsState(ScreenState *state, ScreenStateFunc method)
 {
-    struct MethodPtr x, y;
-    y = v;
-    x = v;
-    return SgDir_StateRefEquals((O *)sgDir, &x);
+    ScreenStateFunc copy, unused;
+    unused = method;
+    copy = method;
+    return SgDir_StateRefEquals(state, &copy);
 }

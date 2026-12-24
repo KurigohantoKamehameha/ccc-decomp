@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/sg.h"
 #include "game/file_funcs.h"
@@ -18,8 +19,7 @@ struct Res {
 
 extern "C" {
 extern Res g_SgFiles;
-extern const char Sg_ReleasePack_method[1];
-void Sg_SetState(void *, const char *, int);
+extern const ScreenStateFunc Sg_ReleasePack_method;
 
 void Sg_Unload(Sg *sg)
 {
@@ -52,6 +52,6 @@ void Sg_Unload(Sg *sg)
     LayoutRes_Unload(0x42B);
     LayoutRes_Unload(0x42A);
     LayoutRes_Unload(0x429);
-    Sg_SetState(((char *)&sg->state), Sg_ReleasePack_method, 0);
+    Sg_SetState(&sg->state, Sg_ReleasePack_method, 0);
 }
 }

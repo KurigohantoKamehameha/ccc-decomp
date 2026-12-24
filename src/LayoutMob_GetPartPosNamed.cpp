@@ -2,6 +2,7 @@
 #include "game/mob.h"
 #include "game/layout_mob_funcs.h"
 #include "game/mob_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
 int LayoutMob_GetPartPosNamed(Mob *mob, int name, Vec4 *out)

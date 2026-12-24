@@ -16,6 +16,7 @@ void EffectList_DrawFront(EffectList *effectList);
 void EffectList_DrawOverlay(EffectList *effectList);
 int EffectList_GetCount(EffectList *effectList);
 unsigned short EffectList_GetLightOffset(void *arg0);
+Effect *EffectList_New(EffectList *p, int a, int b, int c, int d);
 void EffectList_Update(EffectList *effectList, float t);
 #ifdef __cplusplus
 }

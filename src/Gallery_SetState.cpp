@@ -1,12 +1,10 @@
 #include "game/screen_state.h"
 #include "game/gallery_funcs.h"
-struct GallerySequence;
-struct O;
 
-extern "C" void Gallery_SetState(GallerySequence *gallerySequence, MethodPtr v, bool b)
+extern "C" void Gallery_SetState(ScreenState *state, ScreenStateFunc method, bool force)
 {
-    struct MethodPtr x, y;
-    y = v;
-    x = v;
-    Gallery_SetStateRef((ScreenStateRef *)((O *)gallerySequence), &x, b);
+    ScreenStateFunc copy, unused;
+    unused = method;
+    copy = method;
+    Gallery_SetStateRef(state, &copy, force);
 }

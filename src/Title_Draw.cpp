@@ -7,17 +7,12 @@
 #include "game/text_funcs.h"
 #include "game/chunk_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/layout_funcs.h"
 extern "C" {
-union Color {
-    int word;
-    unsigned char rgba[4];
-};
-
 extern const char s_font[1];
 extern const float g_DefaultTextSize;
 extern int g_LayoutTextScale;
 extern int g_TitleInstallSizeText;
-Color LayoutMob_GetPartColorNamed(Mob *, const char *);
 
 void Title_Draw(Title *title)
 {
@@ -29,7 +24,7 @@ void Title_Draw(Title *title)
     Mob_Draw(title->mob->layout, 0, 0, 0);
     Pos2 pos(0.0f, 0.0f);
     LayoutMob_GetPartPosNamed(title->mob, (int)s_font, (Vec4 *)&pos);
-    Color color = LayoutMob_GetPartColorNamed(title->mob, s_font);
+    LayoutColor color = LayoutMob_GetPartColorNamed(title->mob, s_font);
     Pos2 scale(1.0f, 1.0f);
     for (int i = 0; i < 5; i++) {
         char buf[0x200];
@@ -41,7 +36,8 @@ void Title_Draw(Title *title)
             else
                 sprintf(buf, t);
             Pos2 p(pos.x - half, pos.y);
-            Text_DrawVec((const Vec2 *)&p, (const Vec2 *)&scale, (const Vec2 *)&g_LayoutTextScale, buf, color.word, 0, 14, 0);
+            Text_DrawVec(
+                (const Vec2 *)&p, (const Vec2 *)&scale, (const Vec2 *)&g_LayoutTextScale, buf, color.word, 0, 14, 0);
         }
         pos.y += 18.0f;
     }

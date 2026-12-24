@@ -10,13 +10,11 @@
 #include "game/move_select_funcs.h"
 #include "game/res_table_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/layout_script_funcs.h"
+#include "game/motion_pak_funcs.h"
 
-struct Layout;
 extern "C" {
-int LayoutScript_GetPartPriorityNamed(Layout *, const char *);
-void LayoutScript_SetPartPriorityNamed(Layout *, const char *, int);
-void LayoutScript_ShowPartNamed(Layout *, const char *, int);
-void *MotionPak_Load(const char *, int);
 extern void *g_CommonMotionPaks[2];
 extern int g_CommonUiSounds[1];
 extern void *g_Sound;
@@ -78,9 +76,9 @@ void CommonUi_Load(void)
     Mob_SetFrame((Script *)LayoutRes_Get(0x35, 1), 0x120);
     Mob_SetFrame((Script *)LayoutRes_Get(0x25, 1), 0x10D);
     Layout *l = (Layout *)LayoutRes_Get(0x20, 1);
-    int frame = LayoutScript_GetPartPriorityNamed(l, s_noiz);
-    LayoutScript_SetPartPriorityNamed((Layout *)LayoutRes_Get(0x20, 1), s_noiz, frame + 1);
-    LayoutScript_ShowPartNamed((Layout *)LayoutRes_Get(0x20, 1), s_noiz, 0);
+    int frame = LayoutScript_GetPartPriorityNamed(l, (int)s_noiz);
+    LayoutScript_SetPartPriorityNamed((Layout *)LayoutRes_Get(0x20, 1), (int)s_noiz, frame + 1);
+    LayoutScript_ShowPartNamed((Layout *)LayoutRes_Get(0x20, 1), (int)s_noiz, 0);
     l = (Layout *)LayoutRes_Get(0x34, 1);
     zero.x = 0.0f;
     zero.y = 0.0f;

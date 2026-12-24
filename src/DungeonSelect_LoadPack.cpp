@@ -1,12 +1,10 @@
 #include "game/screen_state.h"
 #include "game/dungeon_select.h"
 #include "game/dungeon_select_funcs.h"
+#include "game/pak_funcs.h"
 
 extern "C" char D_089BC8C8[1];
-extern "C" struct MethodPtr DungeonSelect_LoadAssets_method;
-extern "C" void Pak_Request(const char *, int, int, int, int);
-extern "C" int Pak_PendingCount(void);
-extern "C" void DungeonSelect_SetState(void *, const struct MethodPtr *, bool);
+extern "C" const ScreenStateFunc DungeonSelect_LoadAssets_method;
 
 void DungeonSelect_LoadPack(DungeonSelect *dungeonSelect)
 {
@@ -17,7 +15,7 @@ void DungeonSelect_LoadPack(DungeonSelect *dungeonSelect)
         break;
     case 1:
         if (!Pak_PendingCount())
-            DungeonSelect_SetState(dungeonSelect->state, &DungeonSelect_LoadAssets_method, false);
+            DungeonSelect_SetState((ScreenState *)dungeonSelect->state, DungeonSelect_LoadAssets_method, false);
         break;
     }
 }

@@ -2,7 +2,7 @@
 
 extern "C" int FieldModel_SetLoop(int, int);
 
-void PropTable_SetModelLoop(int p0, int p1, int arg2, int arg3)
+void PropTable_SetModelLoop(int p0, int p1)
 {
     int r0 = PropTable_Get(p0);
     if (r0 == 0) {

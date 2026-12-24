@@ -2,8 +2,7 @@
 #define GAME_SURFACE_SETUP_H
 
 #include "game/panel_surface.h"
-
-extern void Surface_SetResource(Surface *, int);
+#include "game/surface_funcs.h"
 
 static inline void SetupSurface(Surface *surface, int id, int layer)
 {

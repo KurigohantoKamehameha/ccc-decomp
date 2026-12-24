@@ -3,7 +3,6 @@
 
 extern "C" {
 #include "game/actor.h"
-extern int Chara_GetKind(Actor *);
 }
 
 struct ShortGauge {

@@ -3,7 +3,7 @@
 #include "game/mem_funcs.h"
 extern "C" struct BgField *g_BgField;
 
-bool BgField_CreateInstance(int arg0, int arg1, int arg2, int arg3)
+bool BgField_CreateInstance(void)
 {
     if (!g_BgField) {
         struct BgField *r = 0;

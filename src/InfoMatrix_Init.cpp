@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/info_matrix.h"
 #include "game/file_buf_funcs.h"
@@ -17,13 +18,9 @@ struct S1 {
     int texts;
 };
 
-int Task_Ctor(void *, int);
-int Task_AddChild(int, void *, int);
 int __vec_new(void *, int, int, int (*)(void *));
-int Layout_Ctor(Layout *);
 int InfoMatrixState_Ctor(void *);
-int InfoMatrix_SetState(void *, int *, int);
-extern int InfoMatrix_LoadPack_method;
+extern const ScreenStateFunc InfoMatrix_LoadPack_method;
 extern int g_RootTask;
 extern int InfoMatrix_vtable;
 
@@ -34,7 +31,7 @@ void *InfoMatrix_Init(InfoMatrix *matrix, int openedFromGame, int arg2)
     void *temp_s2;
     struct S1 *var_a0;
 
-    Task_Ctor(matrix, 0);
+    Task_Ctor((Task *)matrix, 0);
     matrix->vtable = &InfoMatrix_vtable;
     Layout_Init(&matrix->layout);
     Layout_Init(&matrix->tabLayout);
@@ -74,9 +71,9 @@ void *InfoMatrix_Init(InfoMatrix *matrix, int openedFromGame, int arg2)
         temp_a2 = var_a1 < 8;
         var_a0 = (S1 *)(void *)((signed char *)var_a0 + 4);
     } while (temp_a2 != 0);
-    Task_AddChild(g_RootTask, matrix, temp_a2);
-    Task_SetPriority((Backlog *)matrix, 7);
-    InfoMatrix_SetState(temp_s2, &InfoMatrix_LoadPack_method, 0);
+    Task_AddChild((Task *)g_RootTask, (Task *)matrix);
+    Task_SetPriority((Task *)matrix, 7);
+    InfoMatrix_SetState((ScreenState *)temp_s2, InfoMatrix_LoadPack_method, 0);
     LoadScreen_SetMode(0);
     if (matrix->openedFromGame == 1) {
         GameState_Set(1);

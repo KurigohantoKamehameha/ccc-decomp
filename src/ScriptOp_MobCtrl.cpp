@@ -6,10 +6,10 @@
 #include "game/res_table_funcs.h"
 #include "game/script_funcs.h"
 #include "game/script_op_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
-typedef struct Res
-{
+typedef struct Res {
     char p[0x84];
     int count;
 } Res;

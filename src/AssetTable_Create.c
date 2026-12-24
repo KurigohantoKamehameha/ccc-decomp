@@ -1,10 +1,11 @@
-#include "game/funcs.h"
+#include "game/asset_table_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/mem_funcs.h"
 
 extern int g_AssetModels;
 extern int g_AssetCollisions;
 extern int g_AssetModelCount;
 extern int g_AssetCollisionCount;
-int memset();
 
 void AssetTable_Create(int param_1)
 {

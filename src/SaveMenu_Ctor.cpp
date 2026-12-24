@@ -1,4 +1,4 @@
-#include "game/funcs.h"
+#include "game/screen_state.h"
 extern "C" {
 #include "game/layout.h"
 #include "game/save_menu.h"
@@ -8,21 +8,19 @@ extern "C" {
 #include "game/game_state_funcs.h"
 #include "game/game_flag_guard_funcs.h"
 #include "game/popup_dialog_funcs.h"
-extern "C" Layout *Layout_Init(Layout *);
+#include "game/layout_funcs.h"
+#include "game/save_menu_funcs.h"
+#include "game/task_funcs.h"
 
 extern char SaveMenu_vtable[1];
 extern void *g_RootTask;
-extern char SaveMenu_Update_method[1];
-extern char SaveMenu_LoadPack_method[1];
-void Layout_Ctor(Layout *);
+extern const ScreenStateFunc SaveMenu_Update_method;
+extern const ScreenStateFunc SaveMenu_LoadPack_method;
 void SaveMenuState_Ctor(void *);
-void Task_SetPriority(void *, int);
-void SaveMenu_SetState(void *, void *, int);
-int SaveMenu_HasTwoEntries(SaveMenu *);
 
 SaveMenu *SaveMenu_Ctor(SaveMenu *screen, int kind, int first, int second)
 {
-    Task_Ctor(screen, 0);
+    Task_Ctor((Task *)screen, 0);
     screen->vtable = SaveMenu_vtable;
     Layout_Init(&screen->layout);
     Layout_Ctor(&screen->indicator);
@@ -39,8 +37,8 @@ SaveMenu *SaveMenu_Ctor(SaveMenu *screen, int kind, int first, int second)
     screen->finished = 0;
     screen->resetsState = 1;
     GameFlagGuard_Ctor((GameFlagGuard *)screen->flagGuard);
-    Task_AddChild((int)(g_RootTask), (int)(screen));
-    Task_SetPriority(screen, 7);
+    Task_AddChild((Task *)g_RootTask, (Task *)screen);
+    Task_SetPriority((Task *)screen, 7);
     PopupDialog_SetNoPause(&screen->dialog, 1);
     PopupDialog_SetMode(&screen->dialog, 4);
     PopupDialog_SetLayer(&screen->dialog, 0);

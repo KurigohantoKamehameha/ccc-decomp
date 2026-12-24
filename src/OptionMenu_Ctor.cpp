@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/option_menu.h"
 #include "game/task_funcs.h"
@@ -5,20 +6,18 @@
 #include "game/option_config_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/option_menu_funcs.h"
+#include "game/surface_funcs.h"
 
 extern "C" {
-extern char OptionMenu_vtable[1], OptionMenu_LoadPack_method[1], Surface_Ctor[];
+extern char OptionMenu_vtable[1];
+extern const ScreenStateFunc OptionMenu_LoadPack_method;
 extern void *g_RootTask;
-void Task_Ctor(struct OptionMenu *, int);
 void __vec_new(void *, int, int, void *);
-void Layout_Ctor(Layout *);
 void OptionMenuState_Ctor(void *);
-void Task_AddChild(void *, struct OptionMenu *);
-void OptionMenu_SetState(void *, char *, void *);
 
 OptionMenu *OptionMenu_Ctor(OptionMenu *menu, int k)
 {
-    Task_Ctor(menu, 0);
+    Task_Ctor((Task *)menu, 0);
     menu->vtable = OptionMenu_vtable;
     Layout_Init(&menu->layout);
     Layout_Init(&menu->layoutB0);
@@ -32,9 +31,9 @@ OptionMenu *OptionMenu_Ctor(OptionMenu *menu, int k)
     menu->cursor = 0;
     menu->helpChars = 0;
     menu->layer = k;
-    Task_AddChild(g_RootTask, menu);
-    Task_SetPriority((Backlog *)menu, 7);
-    OptionMenu_SetState(((char *)&menu->state), OptionMenu_LoadPack_method, 0);
+    Task_AddChild((Task *)g_RootTask, (Task *)menu);
+    Task_SetPriority((Task *)menu, 7);
+    OptionMenu_SetState(&menu->state, OptionMenu_LoadPack_method, 0);
     return menu;
 }
 }

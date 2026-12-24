@@ -1,11 +1,11 @@
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/event_funcs.h"
+#include "game/fade_rect_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/poem_funcs.h"
+#include "game/task_funcs.h"
 
 extern int Poem_vtable;
 extern int Poem_ifaceVtable;
-int FadeRect_Ctor();
-int Poem_LoadAssets();
-int Event_SetCurrentBusy();
 
 int Poem_Ctor(int param_1, unsigned int param_2)
 

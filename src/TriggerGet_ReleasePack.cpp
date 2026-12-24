@@ -4,11 +4,12 @@
 #include "game/res_table_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/layout_res_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/pak_funcs.h"
 
 extern "C" char D_089BC238[];
-extern "C" int Pak_Release(void *);
 
-int TriggerGet_ReleasePack(TriggerGet *triggerGet)
+void TriggerGet_ReleasePack(TriggerGet *triggerGet)
 {
     LayoutRes_Unload(0x47);
     TexBank_Free(0x108);
@@ -16,6 +17,5 @@ int TriggerGet_ReleasePack(TriggerGet *triggerGet)
     if (!(((int)triggerGet->mob) == 0)) {
         Mob_Delete((Mob *)triggerGet->mob);
     }
-    int r4 = Pak_Release((&D_089BC238));
-    return r4;
+    Pak_Release((int)(&D_089BC238));
 }

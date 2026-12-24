@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/save.h"
 #include "game/option_menu.h"
 #include "game/binder_funcs.h"
@@ -7,8 +8,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int OptionMenu_SetState(void *, int *, int);
-extern int OptionMenu_Unload_method;
+extern const ScreenStateFunc OptionMenu_Unload_method;
 
 void OptionMenu_UpdateClose(OptionMenu *menu)
 {
@@ -23,7 +23,7 @@ void OptionMenu_UpdateClose(OptionMenu *menu)
         break;
     case 1:
         if ((Layout_IsMotionStop((Layout *)(void *)((char *)&menu->layout)) != 0) && (Binder_IsSwitching() == 0)) {
-            OptionMenu_SetState(((void *)((char *)&menu->state)), &OptionMenu_Unload_method, 0);
+            OptionMenu_SetState((ScreenState *)(void *)((char *)&menu->state), OptionMenu_Unload_method, 0);
         }
         break;
     }

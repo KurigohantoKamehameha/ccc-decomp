@@ -6,11 +6,9 @@ struct S1 {
     int bank;
 };
 
-extern "C" S1 *Portrait_FindEvent();
-
 void Portrait_FreeEvent(int arg0)
 {
-    S1 *result = Portrait_FindEvent();
+    S1 *result = (S1 *)Portrait_FindEvent(arg0);
     if (result == 0) {
         return;
     }

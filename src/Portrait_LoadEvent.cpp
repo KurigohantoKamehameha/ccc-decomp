@@ -2,20 +2,18 @@
 #include "game/portrait_funcs.h"
 
 extern "C" {
-typedef struct Entry
-{
+typedef struct Entry {
     int f0;
     void *context;
     const char *format;
 } Entry;
 
-extern Entry *Portrait_FindEvent(int);
 extern const char s_fmt_s[1];
 
 int Portrait_LoadEvent(int id, void *data, int n)
 {
     char path[128];
-    Entry *entry = Portrait_FindEvent(id);
+    Entry *entry = (Entry *)Portrait_FindEvent(id);
     if (!entry)
         goto failure;
     memset(path, 0, sizeof(path));

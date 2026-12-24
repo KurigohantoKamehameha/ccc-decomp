@@ -1,8 +1,10 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/vec.h"
 #include "game/backlog_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/my_room_funcs.h"
+#include "game/menu_indicator_funcs.h"
 
 struct Vec2WAView : Vec2WA {
     Vec2WAView() {}
@@ -60,11 +62,11 @@ struct Names {
 };
 
 extern "C" {
-extern const char D_089BCD98[1], MyRoom_UpdateSelect_method[1], MyRoom_StartOpen_method[1], D_089BD0C8[1];
+extern const char D_089BD0C8[1];
+extern const ScreenStateFunc D_089BCD98;
+extern const ScreenStateFunc MyRoom_UpdateSelect_method;
+extern const ScreenStateFunc MyRoom_StartOpen_method;
 extern Names D_089BCF78[6];
-int MyRoom_IsState(void *, const char *);
-void MenuIndicator_Update(void *);
-void MyRoom_Update(MyRoom *o);
 }
 
 inline void HideAll(MyRoom *o)
@@ -102,8 +104,9 @@ void MyRoom_Update(MyRoom *myRoom)
     if (!Backlog_IsOpen())
         MyRoom_CallState(myRoom->seq, myRoom);
     Off off = myRoom->off;
-    if (MyRoom_IsState(myRoom->seq, D_089BCD98) || MyRoom_IsState(myRoom->seq, MyRoom_UpdateSelect_method) ||
-        MyRoom_IsState(myRoom->seq, MyRoom_StartOpen_method)) {
+    if (MyRoom_IsState((ScreenState *)myRoom->seq, D_089BCD98) ||
+        MyRoom_IsState((ScreenState *)myRoom->seq, MyRoom_UpdateSelect_method) ||
+        MyRoom_IsState((ScreenState *)myRoom->seq, MyRoom_StartOpen_method)) {
         if (myRoom->glassPickerActive == 1) {
             Vec2WAView p(off.c * 145.0f, off.d * 21.0f);
             Layout_SetPartOffsetNamed((Layout *)myRoom->layout, D_089BD0C8, (const Vec2 *)&p);
@@ -151,7 +154,7 @@ void MyRoom_Update(MyRoom *myRoom)
     }
     Layout_Update((Layout *)myRoom->layout);
     Layout_Update((Layout *)myRoom->layout2);
-    MenuIndicator_Update(myRoom->ind);
+    MenuIndicator_Update((Layout *)myRoom->ind);
     if (off.g == 1)
         MyRoom_Detach();
 }

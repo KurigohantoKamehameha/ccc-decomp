@@ -16,9 +16,9 @@ While a step is in progress nobody else edits game sources. Library work can go 
 
 | Step | What | Size at the start | Status |
 |---|---|---|---|
-| 1. Format | `format.py` over all game code | 5,758 files; 300 of 300 tried still match | open |
-| 2. One language | Compile as C++ with `-O2` where that matches, instead of three settings | 445 of 500 tried match | open |
-| 3. Module headers | One struct header and one function header per module (`draft_funcs.py`, `adopt_decls.py`), most used first | 9,567 declarations of 4,214 functions; 1,125 have more than one version; the first 20 modules cover 40% | open |
+| 1. Format | `format.py` over all game code | 5,758 files; 300 of 300 tried still match | done |
+| 2. One language | Compile as C++ with `-O2` where that matches, instead of three settings | 445 of 500 tried match | done |
+| 3. Module headers | One struct header and one function header per module (`draft_funcs.py`, `adopt_decls.py`), most used first | 9,567 declarations of 4,214 functions; 1,125 have more than one version; the first 20 modules cover 40% | done |
 | 4. Globals | Each global declared once, with its real type, in its module's header | 2,124 declarations of 593 globals, 251 with more than one type | open |
 | 5. Vectors | One set of vector types and helpers in `vec.h` and `vec_ops.h` | 348 private helpers | open |
 | 6. Shared numbers | Story flags, character, item, skill and sound ids, script and AI conditions (`name_constants.py`) | 138 uses of 79 story flags; the rest not counted yet | open |

@@ -1,11 +1,11 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/gallery_screen.h"
 #include "game/state_prop.h"
 #include "game/gallery_funcs.h"
 #include "game/layout_funcs.h"
 
-extern "C" MethodPtr Gallery_Unload_method;
-extern "C" void Gallery_SetState(void *, const MethodPtr *, bool);
+extern "C" const ScreenStateFunc Gallery_Unload_method;
 
 void Gallery_UpdateClose(GalleryScreen *screen)
 {
@@ -16,7 +16,7 @@ void Gallery_UpdateClose(GalleryScreen *screen)
         break;
     case 1:
         if (Layout_IsMotionStop(&screen->layout))
-            Gallery_SetState(((char *)&screen->state), &Gallery_Unload_method, false);
+            Gallery_SetState(&screen->state, Gallery_Unload_method, false);
         break;
     }
 }

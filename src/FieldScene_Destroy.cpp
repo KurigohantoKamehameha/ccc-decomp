@@ -14,7 +14,7 @@
 
 extern "C" FieldScene *g_FieldScene;
 
-void FieldScene_Destroy(int arg0, int arg1, int arg2, int arg3)
+void FieldScene_Destroy(void)
 {
     if (g_FieldScene) {
         FieldScene_Unload(g_FieldScene);

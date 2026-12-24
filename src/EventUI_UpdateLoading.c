@@ -1,8 +1,12 @@
-#include "game/funcs.h"
+#include "game/screen_state.h"
 #include "game/event_ui.h"
-extern char s_interface_event_event_01_dat[1], s_interface_event_event01_mob[1], EventUI_Unload_method[1],
-    EventUI_UpdateOpen_method[1];
-extern void EventUI_SetState(void *, char *, void *), EventUI_SetPhase(void *, int);
+#include "game/event_ui_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/res_table_funcs.h"
+extern char s_interface_event_event_01_dat[1], s_interface_event_event01_mob[1];
+extern const ScreenStateFunc EventUI_Unload_method;
+extern const ScreenStateFunc EventUI_UpdateOpen_method;
 
 void EventUI_UpdateLoading(EventUI *event)
 {

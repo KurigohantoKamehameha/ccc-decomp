@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/item_menu.h"
 #include "game/file_ref_funcs.h"
 #include "game/item_menu_funcs.h"
@@ -8,10 +9,9 @@
 #include "game/scroll_bar_funcs.h"
 #include "game/tex_bank_funcs.h"
 extern "C" char g_ItemMenuText[];
-extern "C" char ItemMenu_ReleasePack_method[];
-extern "C" int ItemMenu_SetState(void *, void *, int);
+extern "C" const ScreenStateFunc ItemMenu_ReleasePack_method;
 
-int ItemMenu_Unload(ItemMenu *menu)
+void ItemMenu_Unload(ItemMenu *menu)
 {
     ScrollBar_Release(((char *)&menu->scrollBar));
     MenuIndicator_Release(&menu->indicator);
@@ -20,6 +20,5 @@ int ItemMenu_Unload(ItemMenu *menu)
     TexBank_Free(0x135);
     ResTable_Remove(0x406);
     LayoutRes_Unload(0x406);
-    int result = ItemMenu_SetState(((char *)&menu->state), (&ItemMenu_ReleasePack_method), 0);
-    return result;
+    ItemMenu_SetState(&menu->state, ItemMenu_ReleasePack_method, 0);
 }

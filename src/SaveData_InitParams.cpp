@@ -1,4 +1,4 @@
-#include "game/funcs.h"
+#include "game/save_data_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -18,7 +18,7 @@ extern int D_67418;
 void SaveData_InitParams(int *saveDialog, void *arg1)
 {
     memset(arg1, 0, 0x600);
-    SaveData_SetSystemParams(g_SystemDialog, arg1);
+    SaveData_SetSystemParams(g_SystemDialog, (Param *)arg1);
     (*(int *)((char *)arg1 + 0)) = 0x600;
     (*(int *)((char *)arg1 + 0x38)) = 1;
     strcpy(((void *)((signed char *)arg1 + 0x3C)), &D_08A1D084);

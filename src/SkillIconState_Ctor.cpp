@@ -1,7 +1,7 @@
 #include "game/skill_icon.h"
 #include "game/state_of.h"
 
-extern "C" MethodPtr D_089B7F94;
+extern "C" ScreenStateFunc D_089B7F94;
 
 extern "C" StateOf<SkillIconParams> *SkillIconState_Ctor(StateOf<SkillIconParams> *s)
 {

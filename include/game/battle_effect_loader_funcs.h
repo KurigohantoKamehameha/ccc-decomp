@@ -26,6 +26,7 @@ void BattleEffectLoader_RestoreFieldBloom(int arg0, int arg1, int arg2);
 void BattleEffectLoader_SetBaseFieldSlot(void *sArg, int x, int arg2);
 void BattleEffectLoader_SetFieldSlot(void *sArg, int x, int arg2);
 void BattleEffectLoader_SetHouguFieldIds(int param_1, unsigned int *param_2, unsigned int param_3, int arg3);
+void BattleEffectLoader_StartLoad(BattleEffectLoader *loader);
 void BattleEffectLoader_UpdateUnitPacks(BattleEffectLoader *loader);
 #ifdef __cplusplus
 }

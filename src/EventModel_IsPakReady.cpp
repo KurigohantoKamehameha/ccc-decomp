@@ -1,10 +1,9 @@
 #include "game/event_model_funcs.h"
+#include "game/pak_funcs.h"
 
-extern "C" int Pak_PendingCount(int, int, int, int);
-
-int EventModel_IsPakReady(EventModel *eventModel, int b, int c, int d)
+int EventModel_IsPakReady(EventModel *eventModel)
 {
-    if (!Pak_PendingCount((int)eventModel, b, c, d))
+    if (!Pak_PendingCount())
         return 1;
     return 0;
 }

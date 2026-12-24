@@ -1,14 +1,15 @@
 #ifndef GAME_BATTLE_UNIT_FUNCS_H
 #define GAME_BATTLE_UNIT_FUNCS_H
 
-typedef struct Action Action;
 typedef struct Actor Actor;
+typedef struct BattleActionRequest BattleActionRequest;
 typedef struct BattleObject BattleObject;
 typedef struct BattleUnit BattleUnit;
 typedef struct BattleUnitView BattleUnitView;
 typedef struct EventState EventState;
 typedef struct PendingEntry PendingEntry;
 typedef struct SkillParams SkillParams;
+typedef struct Unit Unit;
 typedef struct UnitPattern UnitPattern;
 typedef struct Vec3 Vec3;
 
@@ -25,6 +26,7 @@ int BattleUnit_CheckCond(BattleUnit *battleUnit, int k);
 void BattleUnit_ClearAilment(BattleUnit *unit);
 void BattleUnit_ClearEvents(BattleUnit *action, int arg1);
 void BattleUnit_ClearHits(BattleUnit *unit);
+void BattleUnit_ClearTurnEffects(Unit *unit);
 void BattleUnit_CreateEffect(EventState *state, int id, int slot, int target, int mode, int flags);
 void BattleUnit_CreateEffectAt(EventState *state, int id, int, int flags, float x, float y, float z);
 BattleUnit *BattleUnit_Ctor(BattleUnit *unit, int arg);
@@ -36,7 +38,7 @@ void BattleUnit_DeleteProp(BattleUnit *unit);
 void BattleUnit_DrawShadow(int p0);
 void BattleUnit_Dtor(BattleUnit *unit, int f);
 void BattleUnit_DtorTrap(void);
-void BattleUnit_EndTurn(BattleUnit *unit, int b, int c, int d);
+void BattleUnit_EndTurn(BattleUnit *unit);
 int BattleUnit_FadeIf(BattleUnit *unit, int p1, int p2, int p3);
 int BattleUnit_FindNextHit(BattleUnit *owner, PendingEntry *best);
 void BattleUnit_FreeCamBank(BattleUnit *battleUnit);
@@ -75,6 +77,7 @@ int BattleUnit_IsTurning(BattleUnit *unit);
 void BattleUnit_Load(BattleUnit *unit, int id, int a2, int a3, int a4, int a5, int a6);
 int BattleUnit_LoadProp(BattleUnit *state, int first, int second, float speed);
 int BattleUnit_LoadPropPair(BattleUnit *unit, int modelFile, int motionFile);
+int BattleUnit_MoveTo(Unit *unit, int mode, int kind, int id, float x, float y, float z);
 int BattleUnit_Mp(int index);
 float BattleUnit_MpPercent(int index);
 void BattleUnit_PickPattern(UnitPattern *ret, BattleUnit *unit, int *out, int *o1, int *o2, int *o3, int *o4);
@@ -189,7 +192,7 @@ int BattleUnit_StartShake(BattleUnit *unit, int mode, int duration, int cond, fl
 int BattleUnit_StartShot(BattleUnit *unit, int id, int pri, int c, int d);
 void BattleUnit_StartSkill(BattleUnit *unit, int id, SkillParams params);
 int BattleUnit_StartSlow(BattleUnit *unit, int slowFrames, int slowRate, int p3);
-void BattleUnit_StartSupport(BattleUnit *unit, Action action);
+void BattleUnit_StartSupport(BattleUnit *unit, BattleActionRequest action);
 void BattleUnit_StartTurn(BattleUnit *unit, int target, unsigned char track, int frames);
 int BattleUnit_StepMove(BattleUnit *unit, int mode, int n);
 void BattleUnit_SuspendStub(BattleUnit *battleUnit);

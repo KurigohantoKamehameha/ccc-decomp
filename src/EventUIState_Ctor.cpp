@@ -1,7 +1,7 @@
 #include "game/event_ui.h"
 #include "game/state_of.h"
 
-extern "C" MethodPtr D_089B533C;
+extern "C" ScreenStateFunc D_089B533C;
 
 extern "C" StateOf<EventUIParams> *EventUIState_Ctor(StateOf<EventUIParams> *s)
 {

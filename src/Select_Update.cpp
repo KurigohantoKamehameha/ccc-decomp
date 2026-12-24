@@ -1,5 +1,3 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/mob.h"
 #include "game/select.h"
 #include "game/screen_fx_funcs.h"
@@ -7,10 +5,15 @@
 #include "game/game_state_funcs.h"
 #include "game/select_funcs.h"
 #include "game/field_ui_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/menu_indicator_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/pad_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/task_funcs.h"
 
 extern "C" {
-typedef struct Pad
-{
+typedef struct Pad {
     char pad00[0x54];
     int circlePressed;
     int pad58;
@@ -19,17 +22,10 @@ typedef struct Pad
 
 extern void *g_Sound;
 extern Pad g_Pad;
-extern void Sound_SetStreamVolume(void *, int, int, int);
-extern int Pad_IsMenuRepeat(Pad *, int);
-extern void Task_SetEnabled(Select *, int);
-extern void Mob_Update(Mob *);
-extern void Mob_UpdateParts(void *, int, int, int);
-extern void MenuIndicator_Update(void *);
-extern void Select_UpdateLayout(Select *);
 
 static inline void play_se(int id, unsigned char bank)
 {
-    Sound_PlaySeIndex(g_Sound, id, bank, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex((Sound *)g_Sound, id, bank, 0, 0x7F, 0x40);
 }
 
 void Select_Update(Select *s)
@@ -37,7 +33,7 @@ void Select_Update(Select *s)
     switch (s->step) {
     case 0:
         ((Mob *)s->mob)->flags &= ~1;
-        Mob_Play((int)((Mob *)s->mob), -1, 1, 0);
+        Mob_Play((Mob *)(int)((Mob *)s->mob), -1, 1, 0);
         s->step = 1;
         play_se(0, 0);
         break;
@@ -53,20 +49,20 @@ void Select_Update(Select *s)
             if (s->targetRow != s->row && r >= 0) {
                 s->step = 0x14;
                 ScreenFx_StartFade(0, 0xFF000000U, 0x10, 0);
-                Sound_SetStreamVolume(g_Sound, 0, 0x10, 0x2A);
+                Sound_SetStreamVolume((int)g_Sound, 0, 0x10, 0x2A);
                 play_se(3, 0);
             } else {
                 play_se(7, 1);
             }
         } else if ((unsigned char)(g_Pad.crossPressed == 0)) {
             play_se(5, 0);
-            Mob_Play((int)((Mob *)s->mob), -1, 2, 0);
+            Mob_Play((Mob *)(int)((Mob *)s->mob), -1, 2, 0);
             s->step = 0x1E;
-        } else if (Pad_IsMenuRepeat(&g_Pad, 2)) {
+        } else if (Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 2)) {
             s->previousRow = s->row;
             s->row--;
             moved = 1;
-        } else if (Pad_IsMenuRepeat(&g_Pad, 4)) {
+        } else if (Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 4)) {
             s->previousRow = s->row;
             s->row++;
             moved = 1;
@@ -85,21 +81,21 @@ void Select_Update(Select *s)
     case 0x14:
         if (ScreenFx_IsFadeDone()) {
             Select_JumpToArea(s);
-            Task_SetEnabled(s, 0);
+            Task_SetEnabled((Task *)s, 0);
         }
         break;
     case 0x1E:
         if (((Mob *)s->mob)->flags & 2) {
             GameState_Set(0);
             FieldUi_Enable();
-            Task_SetEnabled(s, 0);
+            Task_SetEnabled((Task *)s, 0);
         }
         break;
     }
     Mob_Update(((Mob *)s->mob));
     RenderTask_UpdateAll((MobLayout *)(((Mob *)s->mob)->layout));
-    Mob_UpdateParts(((Mob *)s->mob)->layout, 0, 0, 0);
-    MenuIndicator_Update(s->indicator);
+    Mob_UpdateParts((MobLayout *)(((Mob *)s->mob)->layout), 0, 0, 0);
+    MenuIndicator_Update((Layout *)s->indicator);
     Select_UpdateLayout(s);
 }
 }

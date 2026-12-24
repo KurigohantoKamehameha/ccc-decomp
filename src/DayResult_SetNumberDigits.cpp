@@ -4,6 +4,7 @@
 #include "game/day_result_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/mob_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
 typedef struct E {

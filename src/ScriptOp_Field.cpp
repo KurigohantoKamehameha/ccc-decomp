@@ -1,6 +1,4 @@
 #include "game/script_context.h"
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/script.h"
 #include "game/save.h"
 #include "game/field_scene.h"
@@ -21,14 +19,16 @@
 #include "game/libc_funcs.h"
 #include "game/effect_system_funcs.h"
 #include "game/game_flow_funcs.h"
+#include "game/field_model_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/script_op_funcs.h"
+#include "game/sound_funcs.h"
 
 extern "C" {
 extern ScriptContext g_ScriptContext;
 extern void *g_Sound;
 void BgField_CheckTraps(int a);
-int FieldModel_New(int *name, int a, int b, int c, float f);
 void BgField_SetCurrentModelScroll(int a, float f);
-int Sound_IsVoicePlaying(void *s, int a);
 void BgField_PlayAllCurrentModels(unsigned char a);
 void BgField_PlayCurrentModel(int a, unsigned char b);
 void BgField_SetCurrentModelsVisible(unsigned char a);
@@ -52,6 +52,8 @@ void BgField_SetTrapLeaveSub(BgField *b, int a);
         int n_ = strlen((const char *)p_) + 1;                                                                         \
         s->pc = p_ + ((n_ + 3) & ~3) / 4;                                                                              \
     } while (0)
+
+extern "C" int BgField_Get(void);
 
 int *ScriptOp_Field(Script *s)
 {
@@ -113,7 +115,7 @@ int *ScriptOp_Field(Script *s)
         int y = s->pc[2];
         int z = s->pc[6];
         s->pc += 7;
-        FieldAsset_SetModel(FieldModel_New(s->pc, y, (short)x, 0, 1.0f), z);
+        FieldAsset_SetModel((int)FieldModel_New((char *)s->pc, y, (short)x, 0, 1.0f), z);
         SKIP();
         break;
     }
@@ -186,7 +188,7 @@ int *ScriptOp_Field(Script *s)
     case 22: {
         int off = s->pc[2];
         int id = Save_SelectByPlayer(*(int *)(s->base + off));
-        if (Sound_IsVoicePlaying(g_Sound, id))
+        if (Sound_IsVoicePlaying((Sound *)g_Sound, id))
             return 0;
     }
         s->pc += 3;
@@ -194,7 +196,7 @@ int *ScriptOp_Field(Script *s)
     case 23: {
         int off = s->pc[2];
         int id = Save_SelectByPlayer(*(int *)(s->base + off));
-        if (!Sound_IsVoicePlaying(g_Sound, id))
+        if (!Sound_IsVoicePlaying((Sound *)g_Sound, id))
             return 0;
     }
         s->pc += 3;

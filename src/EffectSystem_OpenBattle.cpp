@@ -5,7 +5,7 @@
 extern "C" {
 extern int g_EffectSystem;
 
-void EffectSystem_OpenBattle(int arg0, int arg1, int arg2, int arg3)
+void EffectSystem_OpenBattle(int arg0)
 {
     if (g_EffectSystem & 1) {
         EffectSystem_CloseBattle();

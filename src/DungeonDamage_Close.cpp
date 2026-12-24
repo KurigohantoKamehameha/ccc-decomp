@@ -3,6 +3,7 @@
 #include "game/layout_res_funcs.h"
 #include "game/mob_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/layout_funcs.h"
 
 struct C : Task {
     int pad48[2];

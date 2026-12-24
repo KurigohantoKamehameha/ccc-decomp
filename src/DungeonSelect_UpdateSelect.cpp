@@ -35,7 +35,7 @@ struct C {
 };
 
 extern "C" {
-extern const MethodPtr DungeonSelect_UpdateOpen_method;
+extern const ScreenStateFunc DungeonSelect_UpdateOpen_method;
 extern const char D_089BCAA0[1];
 int Layout_PlayMotion(Layout *, int, int, int);
 int Layout_TryPlayMotion(Layout *, int, int, int);
@@ -44,7 +44,6 @@ int Layout_IsMotionStopAt(Layout *, int);
 void Layout_ResetStep(Layout *);
 void Layout_SetStep(Layout *, int);
 int Layout_SetPartOffsetNamed(Layout *, const char *, float *);
-void DungeonSelect_SetState(SM *, MethodPtr, bool);
 int MenuInput_IsCrossPressed(unsigned int);
 int MenuInput_IsCirclePressed(int);
 int MenuInput_SelectUpDown(int *, int, int, bool);
@@ -57,7 +56,7 @@ extern "C" void DungeonSelect_UpdateSelect(C *c)
     switch (c->sm.v) {
     case 0:
         if (MenuInput_IsCrossPressed(1)) {
-            DungeonSelect_SetState(&c->sm, DungeonSelect_UpdateOpen_method, 0);
+            DungeonSelect_SetState((ScreenState *)&c->sm, DungeonSelect_UpdateOpen_method, 0);
         } else if (MenuInput_IsCirclePressed(3)) {
             g.b = 0;
             Layout_PlayMotion(&c->b, 4, 1, 0);
@@ -112,9 +111,9 @@ extern "C" void DungeonSelect_UpdateSelect(C *c)
                     v = g.b == 0 ? e->altArea : e->altClearedArea;
                 c->requestArea = v;
                 c->requestEntry = g.b == 0 ? e->entry : e->clearedEntry;
-                DungeonSelect_SetState(&c->sm, DungeonSelect_UpdateOpen_method, 0);
+                DungeonSelect_SetState((ScreenState *)&c->sm, DungeonSelect_UpdateOpen_method, 0);
             }
-            DungeonSelect_SetState(&c->sm, DungeonSelect_UpdateOpen_method, 0);
+            DungeonSelect_SetState((ScreenState *)&c->sm, DungeonSelect_UpdateOpen_method, 0);
         } else if (DungeonSelect_IsFloorCleared(c, g.a)) {
             MenuInput_SelectUpDown(&g.b, 1, 0, 1);
         }

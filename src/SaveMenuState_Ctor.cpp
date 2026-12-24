@@ -1,7 +1,7 @@
 #include "game/save_menu.h"
 #include "game/state_of.h"
 
-extern "C" MethodPtr D_089B9070;
+extern "C" ScreenStateFunc D_089B9070;
 
 extern "C" StateOf<SaveMenuParams> *SaveMenuState_Ctor(StateOf<SaveMenuParams> *s)
 {

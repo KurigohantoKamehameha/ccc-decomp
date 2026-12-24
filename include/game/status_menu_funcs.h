@@ -1,11 +1,11 @@
 #ifndef GAME_STATUS_MENU_FUNCS_H
 #define GAME_STATUS_MENU_FUNCS_H
 
+#include "game/screen_state.h"
+
 typedef struct Board Board;
-typedef struct MethodPtr MethodPtr;
-typedef struct ScreenState ScreenState;
-typedef struct ScreenStateRef ScreenStateRef;
 typedef struct StatusMenu StatusMenu;
+typedef struct StatusMenuPanel StatusMenuPanel;
 typedef struct StatusPlayerPanel StatusPlayerPanel;
 typedef struct StatusServantPanel StatusServantPanel;
 typedef struct Surface Surface;
@@ -19,6 +19,7 @@ char *StatusMenu_Ctor(char *s);
 void StatusMenu_Draw(int menu);
 void StatusMenu_DrawExtraPanel(void *oArg);
 void StatusMenu_DrawExtraProfile(StatusMenu *statusMenu);
+void StatusMenu_DrawPlayerPanel(StatusMenuPanel *panel);
 void StatusMenu_DrawProfile(StatusMenu *statusMenu);
 void StatusMenu_DrawServantPanel(Board *board);
 void StatusMenu_DrawServantProfile(void *menu);
@@ -31,16 +32,15 @@ void StatusMenu_LoadAssets(StatusMenu *menu);
 void StatusMenu_LoadPack(StatusMenu *menu);
 void StatusMenu_PositionSurfaces(StatusMenu *statusMenu);
 void StatusMenu_ReleaseExtraPanel(int arg0);
-int StatusMenu_ReleaseGauges(StatusPlayerPanel *panel);
-int StatusMenu_ReleasePack(StatusMenu *menu);
-int StatusMenu_ReleaseServantGauges(StatusServantPanel *panel);
+void StatusMenu_ReleaseGauges(StatusPlayerPanel *panel);
+void StatusMenu_ReleasePack(StatusMenu *menu);
+void StatusMenu_ReleaseServantGauges(StatusServantPanel *panel);
 void StatusMenu_SetParam(void *oArg, const void *vArg);
 void StatusMenu_SetPhase(ScreenState *screenState, int x);
 void StatusMenu_SetupExtraSurfaces(Surface *surfaces);
 void StatusMenu_SetupServantSurfaces(StatusServantPanel *panel);
 void StatusMenu_SetupSurfaces(StatusMenu *panel);
 void StatusMenu_Start(void);
-int StatusMenu_StateRefEquals(void *arg0, const MethodPtr *methodPtr);
 void StatusMenu_StaticInit(void);
 void StatusMenu_Unload(int arg0);
 void StatusMenu_Update(StatusMenu *menu);
@@ -50,10 +50,11 @@ void StatusMenu_UpdateOpen(StatusMenu *status);
 void StatusMenu_UpdatePlayerPanel(StatusMenu *statusMenu);
 void StatusMenu_UpdateServantPanel(StatusMenu *statusMenu);
 #ifdef __cplusplus
-bool StatusMenu_IsState(void *s, MethodPtr v);
+bool StatusMenu_IsState(ScreenState *state, ScreenStateFunc method);
 bool StatusMenu_Open(void);
-void StatusMenu_SetState(void *s, MethodPtr v, bool b);
-void StatusMenu_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force);
+void StatusMenu_SetState(ScreenState *state, ScreenStateFunc method, bool force);
+void StatusMenu_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force);
+bool StatusMenu_StateRefEquals(const ScreenState *state, const ScreenStateFunc *method);
 }
 #endif
 

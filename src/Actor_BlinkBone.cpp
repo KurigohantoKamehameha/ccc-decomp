@@ -4,6 +4,8 @@
 #include "game/model_funcs.h"
 #include "game/vfpu_funcs.h"
 
+extern "C" void Model_SetBoneMatrix(void *model, int bone, const void *matrix);
+
 struct Row {
     float x, y, z, w;
 
@@ -19,7 +21,6 @@ struct __attribute__((aligned(16))) Matrix {
 
 extern "C" {
 extern float g_BlinkLeftAngle, g_BlinkRightAngle;
-Matrix *Model_GetBoneMatrix(Model *, int);
 }
 
 inline int GetRepeatWait()
@@ -81,7 +82,7 @@ void Actor_BlinkBone(Actor *actor)
             int bone = Model_FindBone(&actor->model, 0x320);
             if (bone < 0)
                 return;
-            Matrix *matrix = Model_GetBoneMatrix(&actor->model, bone);
+            Matrix *matrix = (Matrix *)Model_GetBoneMatrix(&actor->model, bone);
             if (!matrix)
                 return;
             if (closed == 1) {

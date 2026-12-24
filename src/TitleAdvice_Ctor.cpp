@@ -1,6 +1,6 @@
-#include "game/funcs.h"
 #include "game/title_advice.h"
 #include "game/title_advice_funcs.h"
+#include "game/task_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -11,11 +11,11 @@ extern int TitleAdvice_vtable;
 
 void *TitleAdvice_Ctor(TitleAdvice *advice)
 {
-    Task_Ctor(advice, 0);
+    Task_Ctor((Task *)advice, 0);
     advice->vtable = &TitleAdvice_vtable;
     advice->mob = 0;
     advice->stepFrames = 0;
-    Task_AddChild(g_RootTask, (int)(advice));
+    Task_AddChild((Task *)g_RootTask, (Task *)advice);
     TitleAdvice_Start(advice);
     g_TitleAdvice = advice;
     return advice;

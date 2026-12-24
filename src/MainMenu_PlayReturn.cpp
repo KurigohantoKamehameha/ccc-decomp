@@ -2,7 +2,6 @@
 #include "game/main_menu.h"
 #include "game/layout_funcs.h"
 #include "game/main_menu_funcs.h"
-#include "game/selection_parts.h"
 
 extern "C" {
 void MainMenu_PlayReturn(MainMenu *menu)

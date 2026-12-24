@@ -4,13 +4,13 @@ extern "C" {
 #include "game/title_advice_funcs.h"
 #include "game/advice_funcs.h"
 #include "game/mob_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/pak_funcs.h"
 
 struct Animation {
     unsigned int flags;
     void *layout;
 };
-
-extern int Pak_PendingCount(void);
 
 static inline bool Advance()
 {

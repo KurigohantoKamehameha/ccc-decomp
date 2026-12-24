@@ -1,12 +1,10 @@
 #include "game/screen_state.h"
-struct Progress;
-struct O;
-extern "C" bool Progress_StateRefEquals(struct O *, const struct MethodPtr *);
+#include "game/progress_funcs.h"
 
-extern "C" bool Progress_IsState(Progress *progress, MethodPtr v)
+bool Progress_IsState(ScreenState *state, ScreenStateFunc method)
 {
-    struct MethodPtr x, y;
-    y = v;
-    x = v;
-    return Progress_StateRefEquals((O *)progress, &x);
+    ScreenStateFunc copy, unused;
+    unused = method;
+    copy = method;
+    return Progress_StateRefEquals(state, &copy);
 }

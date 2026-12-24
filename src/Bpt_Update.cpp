@@ -22,7 +22,7 @@ void Bpt_Update(Bpt *fade)
         int opacity = frame * 255 / 6;
         fade->alpha = opacity;
         if (frame <= 0) {
-            Task_SetEnabled(fade, 0);
+            Task_SetEnabled((Task *)fade, 0);
         }
         break;
     }

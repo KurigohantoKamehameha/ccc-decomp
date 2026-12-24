@@ -8,17 +8,13 @@
 #include "game/script_funcs.h"
 
 extern "C" {
-typedef struct Camera Camera;
-
-typedef struct Display
-{
+typedef struct Display {
     unsigned int flags;
     char pad04[0x140];
     unsigned char alpha;
 } Display;
 
-typedef struct BattleOwner
-{
+typedef struct BattleOwner {
     char pad00[0x3F0];
     Display display;
 } BattleOwner;

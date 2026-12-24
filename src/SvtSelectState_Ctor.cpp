@@ -1,7 +1,7 @@
 #include "game/svt_select.h"
 #include "game/state_of.h"
 
-extern "C" MethodPtr D_089BA37C;
+extern "C" ScreenStateFunc D_089BA37C;
 
 extern "C" StateOf<SvtSelectParams> *SvtSelectState_Ctor(StateOf<SvtSelectParams> *s)
 {

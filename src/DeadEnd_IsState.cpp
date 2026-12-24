@@ -1,11 +1,10 @@
 #include "game/screen_state.h"
-struct O;
-extern "C" bool DeadEnd_StateRefEquals(struct O *, const struct MethodPtr *);
+#include "game/dead_end_funcs.h"
 
-extern "C" bool DeadEnd_IsState(void *s, MethodPtr v)
+bool DeadEnd_IsState(ScreenState *state, ScreenStateFunc method)
 {
-    struct MethodPtr x, y;
-    y = v;
-    x = v;
-    return DeadEnd_StateRefEquals((O *)s, &x);
+    ScreenStateFunc copy, unused;
+    unused = method;
+    copy = method;
+    return DeadEnd_StateRefEquals(state, &copy);
 }

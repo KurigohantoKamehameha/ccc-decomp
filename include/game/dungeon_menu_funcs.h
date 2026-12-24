@@ -1,6 +1,7 @@
 #ifndef GAME_DUNGEON_MENU_FUNCS_H
 #define GAME_DUNGEON_MENU_FUNCS_H
 
+typedef struct Card Card;
 typedef struct DungeonMenu DungeonMenu;
 typedef struct Mob Mob;
 
@@ -21,13 +22,14 @@ void DungeonMenu_Dtor(DungeonMenu *dungeonMenu, int f);
 int DungeonMenu_IsBlockedByFlag3E(int arg0, int arg1);
 int DungeonMenu_IsBlockedByFlag42(int arg0, int arg1);
 int DungeonMenu_IsItemBlocked(DungeonMenu *dungeonMenu, int a, int b);
-void DungeonMenu_IsSkillBlocked(DungeonMenu *dungeonMenu, int a);
+int DungeonMenu_IsSkillBlocked(DungeonMenu *dungeonMenu, int a);
 void DungeonMenu_Open(void);
 void DungeonMenu_ScrollList(DungeonMenu *screen, int index);
 void DungeonMenu_SetArea(int p0, int p1);
 void DungeonMenu_SetupMob(DungeonMenu *dungeonMenu);
 int DungeonMenu_Show(void);
 void DungeonMenu_Unload(void);
+void DungeonMenu_Update(Card *card);
 void DungeonMenu_UpdateItemList(DungeonMenu *dungeonMenu);
 void DungeonMenu_UpdateOpen(DungeonMenu *dungeonMenu);
 void DungeonMenu_UpdateSkillList(DungeonMenu *dungeonMenu);

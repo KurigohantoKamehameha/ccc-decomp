@@ -5,10 +5,10 @@ extern "C" {
 extern char s_rin[1], s_ran[1], s_psl[1], s_zin[1], s_eli[1], s_mll_2[1], s_ner[1], s_emi[1], s_tam[1], s_gil[1],
     s_ksk[1], s_kia[1];
 
-char *Sg_GetCharaCode(int a, int k, int c, int d)
+char *Sg_GetCharaCode(int a, int k)
 {
     char *r;
-    if (!Sg_IsUnlocked(a, k, c, d))
+    if (!Sg_IsUnlocked(a, k))
         return 0;
     r = 0;
     switch (k) {

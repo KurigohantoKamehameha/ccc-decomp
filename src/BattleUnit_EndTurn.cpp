@@ -1,6 +1,6 @@
 #include "game/battle_unit_funcs.h"
 
-void BattleUnit_EndTurn(BattleUnit *unit, int b, int c, int d)
+void BattleUnit_EndTurn(BattleUnit *unit)
 {
-    BattleUnit_ClearTurnEffects((Unit *)unit, b, c, d);
+    BattleUnit_ClearTurnEffects((Unit *)unit);
 }

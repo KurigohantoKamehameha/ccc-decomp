@@ -2,20 +2,13 @@
 #include "game/mob_layout.h"
 #include "game/choice_funcs.h"
 #include "game/mob_funcs.h"
-
-union Color {
-    int v;
-
-    struct {
-        unsigned char r, g, b, a;
-    };
-};
+#include "game/layout_funcs.h"
 
 struct Part {
     char p[0x10];
     int priority;
     char q[0x170];
-    Color c;
+    LayoutColor c;
     char r[0x48];
     float x, y;
     char s[8];
@@ -39,7 +32,7 @@ void Choice_Draw(Choice *s, int i)
         if (n >= 0) {
             Part *p = &((Part *)((Lay *)s->mob)->mob->parts)[n];
             float x = p->x, y = p->y;
-            int c = p->c.v;
+            int c = p->c.word;
             if (((unsigned char *)s + i)[0x280])
                 c = (p->c.a << 24) | ((p->c.g >> 1) << 16) | ((p->c.g >> 1) << 8) | (p->c.r >> 1);
             if (s->row == i)

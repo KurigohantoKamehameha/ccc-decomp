@@ -2,10 +2,10 @@
 #include "game/render_task.h"
 #include "game/render_task_funcs.h"
 #include "game/mob_funcs.h"
+#include "game/dialog_box_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
-int DialogBox_GetTextLayer(void);
-int DialogBox_GetFrameLayer();
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
 
 int RenderTask_DrawDialogMob(void *o, RenderTask *renderTask)

@@ -5,6 +5,7 @@
 #include "game/path_funcs.h"
 #include "game/res_table_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
 typedef struct X X;

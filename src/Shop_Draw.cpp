@@ -6,8 +6,9 @@
 #include "game/fade_rect_funcs.h"
 #include "game/surface_funcs.h"
 #include "game/shop_funcs.h"
-#include "game/selection_parts.h"
 #include "game/libc_funcs.h"
+#include "game/menu_indicator_funcs.h"
+#include "game/popup_dialog_funcs.h"
 
 struct SurfB {
     char p[0x44];
@@ -62,8 +63,8 @@ void Layout_GetPartPos(void *, int, Vec2A *);
 int Layout_GetPartColorNamed(void *, const char *);
 void Layout_DrawText(void *, Vec2A *, Size2 *, char *, int, int, int);
 void Layout_Draw(void *);
-void PopupDialog_Draw(void *);
-void MenuIndicator_Draw(void *);
+
+extern "C" int Layout_FindPart(Layout *layout, const char *name);
 
 void Shop_Draw(void *shopArg)
 {
@@ -97,7 +98,7 @@ void Shop_Draw(void *shopArg)
                 pos.x = 0.0f;
                 pos.y = 0.0f;
                 Vec2A *pp = &pos;
-                Layout_GetPartPos(l, Layout_FindPart(l, (int)g_ShopMpNoPart), pp);
+                Layout_GetPartPos(l, Layout_FindPart(l, g_ShopMpNoPart), pp);
                 pos.x -= g_LayoutTextScale.w * 0.5f;
                 pos.y += g_LayoutTextScale.h * 0.75f;
                 Color c;
@@ -122,9 +123,9 @@ void Shop_Draw(void *shopArg)
     FadeRect_Draw((FadeRect *)shop->fade);
     Layout_Draw(shop->layout);
     Layout_Draw(l);
-    PopupDialog_Draw(shop->dialog);
+    PopupDialog_Draw((PopupDialog *)shop->dialog);
     ScrollBar_Draw((ScrollBar *)shop->scrollBar);
-    MenuIndicator_Draw(shop->indicator);
+    MenuIndicator_Draw((Layout *)shop->indicator);
     for (int i = 0; i < 3; i++)
         shop->a[i].Draw();
     for (int i = 0; i < 2; i++)

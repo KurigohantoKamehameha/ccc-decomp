@@ -11,7 +11,7 @@ void ScriptTask_Dtor(int param_1, unsigned int param_2);
 void *ScriptTask_FindById(int arg0);
 int ScriptTask_HandleEvent(void *p0Arg, int p1);
 void *ScriptTask_Init(ScriptTask *scriptTask);
-int ScriptTask_InitGlobal(void);
+void ScriptTask_InitGlobal(void);
 int ScriptTask_LoadFile(ScriptTask *scriptTask, const char *path);
 int ScriptTask_NewId(void);
 int ScriptTask_Release(ScriptTask *scriptTask);

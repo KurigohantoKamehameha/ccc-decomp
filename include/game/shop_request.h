@@ -21,6 +21,4 @@ struct ShopMenu {
     ShopRequest request;
 };
 
-extern "C" void Shop_DrawConfirmText(ShopMenu *, int, int, int, int, int, const char *);
-
 #endif

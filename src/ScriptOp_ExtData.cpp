@@ -8,24 +8,23 @@
 #include "game/mob_funcs.h"
 #include "game/script_funcs.h"
 #include "game/script_op_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
-typedef struct Layout {
+typedef struct RowLayout {
     char p[0x88];
     RenderTask *rows;
-} Layout;
+} RowLayout;
 
-typedef struct Row
-{
+typedef struct Row {
     char p0[0x1C];
-    Layout *layout;
+    RowLayout *layout;
     int type;
     int param;
     char tail[0x1B8];
 } Row;
 
-typedef struct Names
-{
+typedef struct Names {
     char p[0x10];
     char *names;
 } Names;
@@ -57,7 +56,7 @@ int *ScriptOp_ExtData(Script *s)
         int a = Script_Arg(s, s->pc[2]);
         int b = Script_Arg(s, s->pc[3]);
         ((Row *)s->owner->tasks)[i].type = 10;
-        ((Row *)s->owner->tasks)[i].layout = (Layout *)LayoutRes_Get(a, b);
+        ((Row *)s->owner->tasks)[i].layout = (RowLayout *)LayoutRes_Get(a, b);
         ((Row *)s->owner->tasks)[i].param = 0;
         if (a == 0x34 || a == 0x35)
             ((Row *)s->owner->tasks)[i].type = 0x1D;
@@ -67,7 +66,7 @@ int *ScriptOp_ExtData(Script *s)
     case 3: {
         int i = Script_Arg(s, s->pc[1]);
         int a = Script_Arg(s, s->pc[2]);
-        Layout *l = ((Row *)s->owner->tasks)[i].layout;
+        RowLayout *l = ((Row *)s->owner->tasks)[i].layout;
         if (l)
             LayoutRes_ReturnCopy(a, (Script *)l);
         s->pc += 3;
@@ -100,7 +99,7 @@ int *ScriptOp_ExtData(Script *s)
         int x = Script_Arg(s, s->pc[2]);
         int y = Script_Arg(s, s->pc[3]);
         int z = Script_Arg(s, s->pc[4]);
-        Layout *l = ((Row *)s->owner->tasks)[i].layout;
+        RowLayout *l = ((Row *)s->owner->tasks)[i].layout;
         v.x = (float)x;
         v.y = (float)y;
         v.z = (float)z;

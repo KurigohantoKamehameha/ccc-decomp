@@ -6,6 +6,7 @@
 #include "game/mode_select_funcs.h"
 #include "game/res_table_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/layout_funcs.h"
 
 void ModeSelect_Unload(ModeSelect *select)
 {

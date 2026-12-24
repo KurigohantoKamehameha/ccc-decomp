@@ -1,6 +1,5 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/panel_surface.h"
+#include "game/gfx_funcs.h"
 
 struct Vertex {
     float u, v;
@@ -13,8 +12,6 @@ static inline bool HasFlag(int flags, int mask)
 {
     return (flags & mask) != 0;
 }
-
-extern "C" int Gfx_DrawTiledImage(void *, int, int, int, int, int, float, float);
 
 extern "C" void Surface_Draw(Surface *surface)
 {
@@ -62,7 +59,9 @@ extern "C" void Surface_Draw(Surface *surface)
     quad.vertices[3].u = width;
     quad.vertices[3].v = height;
     if (HasFlag(surface->flags, 2))
-        Gfx_DrawPoly(quad.vertices, mode, flip, surface->image, surface->layer, surface->priority, 0, 0);
+        Gfx_DrawPoly(
+            (TexColorVertex *)quad.vertices, mode, flip, surface->image, surface->layer, surface->priority, 0, 0);
     else if (surface->flags & 1)
-        Gfx_DrawTiledImage(quad.vertices, mode, flip, surface->image, surface->layer, surface->priority, 0, 0);
+        Gfx_DrawTiledImage(
+            0, 0, (TexColorVertex *)quad.vertices, mode, flip, surface->image, surface->layer, surface->priority);
 }

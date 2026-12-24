@@ -8,7 +8,7 @@ typedef struct Texture Texture;
 extern "C" {
 #endif
 void EffectTexture_Bind(EffectTexture *effectTexture, signed char arg1);
-int EffectTexture_ClearCurrent(int arg0, int arg1, int arg2, int arg3);
+void EffectTexture_ClearCurrent(void);
 void EffectTexture_Delete(int p0);
 signed char EffectTexture_GetId(EffectTexture *effectTexture);
 void EffectTexture_GetSize(EffectTexture *effectTexture, int *p1, int *p2);

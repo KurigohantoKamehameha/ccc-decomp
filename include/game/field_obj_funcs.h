@@ -23,7 +23,7 @@ void FieldObj_DarkenAll(void);
 void FieldObj_Delete(FieldObj *fieldObj);
 void FieldObj_DeleteAll(void);
 void FieldObj_DeleteByFlags(int arg0);
-int FieldObj_DestroyScripts(void);
+void FieldObj_DestroyScripts(void);
 void FieldObj_DetachFromActor(int *arg0, int arg1);
 void FieldObj_Draw(FieldObj *fieldObj);
 void FieldObj_DrawFirst(void);

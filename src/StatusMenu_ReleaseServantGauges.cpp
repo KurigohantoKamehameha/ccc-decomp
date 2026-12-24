@@ -3,9 +3,8 @@
 
 extern "C" int Gauge_Release(void *);
 
-int StatusMenu_ReleaseServantGauges(StatusServantPanel *panel)
+void StatusMenu_ReleaseServantGauges(StatusServantPanel *panel)
 {
     Gauge_Release(((char *)&panel->mpGauge));
-    int result = Gauge_Release(((char *)&panel->hpGauge));
-    return result;
+    Gauge_Release(((char *)&panel->hpGauge));
 }

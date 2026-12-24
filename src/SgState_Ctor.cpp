@@ -1,7 +1,7 @@
 #include "game/sg.h"
 #include "game/state_of.h"
 
-extern "C" MethodPtr D_089B9B44;
+extern "C" ScreenStateFunc D_089B9B44;
 
 extern "C" StateOf<SgParams> *SgState_Ctor(StateOf<SgParams> *s)
 {

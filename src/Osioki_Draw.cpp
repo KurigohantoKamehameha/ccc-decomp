@@ -1,9 +1,9 @@
+#include "game/screen_state.h"
 #include "game/vec.h"
 #include "game/layout.h"
 #include "game/osioki.h"
 #include "game/chunk_funcs.h"
 #include "game/osioki_funcs.h"
-#include "game/selection_parts.h"
 extern "C" {
 struct __attribute__((aligned(16))) VZ : Vec2WA {
     VZ()
@@ -13,33 +13,31 @@ struct __attribute__((aligned(16))) VZ : Vec2WA {
     }
 };
 
-union Color {
-    int word;
-    unsigned char rgba[4];
-};
-
 extern Osioki *g_Osioki;
-extern const char Osioki_UpdateOpen_method[1], Osioki_UpdateMain_method[1], Osioki_UpdateClose_method[1],
-    s_list_add02_01[1], s_list_add02_02[1], s_cursor00[1];
+extern const char s_list_add02_01[1], s_list_add02_02[1], s_cursor00[1];
+extern const ScreenStateFunc Osioki_UpdateOpen_method;
+extern const ScreenStateFunc Osioki_UpdateMain_method;
+extern const ScreenStateFunc Osioki_UpdateClose_method;
 extern const char *g_OsiokiListFont00Part, *g_OsiokiListFont01Part, *g_OsiokiListFont02Part, *g_OsiokiListFont00Part2;
 extern int g_LayoutHidden;
 extern Vec2WA g_LayoutTextScale;
-bool Osioki_IsState(void *, const char *);
 void Layout_Draw(Layout *);
 void Layout_ShowPartNamed(Layout *, const char *, bool);
 bool Layout_HasFlags(Layout *, int);
 void Layout_GetPartPos(Layout *, int, Vec2WA *);
-Color Layout_GetPartColorNamed(Layout *, const char *);
-void Layout_DrawText(Layout *, Vec2WA *, Vec2WA *, const char *, Color, int, int);
-void Layout_SetPartColor(Layout *, int, Color);
+LayoutColor Layout_GetPartColorNamed(Layout *, const char *);
+void Layout_DrawText(Layout *, Vec2WA *, Vec2WA *, const char *, LayoutColor, int, int);
+void Layout_SetPartColor(Layout *, int, LayoutColor);
 }
+
+extern "C" int Layout_FindPart(Layout *layout, const char *name);
 
 void Osioki_Draw(Osioki *osioki)
 {
     OsiokiParams prev(g_Osioki->params);
-    if (Osioki_IsState(((char *)&osioki->state), Osioki_UpdateOpen_method) ||
-        Osioki_IsState(((char *)&osioki->state), Osioki_UpdateMain_method) ||
-        Osioki_IsState(((char *)&osioki->state), Osioki_UpdateClose_method)) {
+    if (Osioki_IsState(&osioki->state, Osioki_UpdateOpen_method) ||
+        Osioki_IsState(&osioki->state, Osioki_UpdateMain_method) ||
+        Osioki_IsState(&osioki->state, Osioki_UpdateClose_method)) {
         OsiokiParams cur(osioki->params);
         int which = cur.cursor;
         Layout_Draw(&osioki->sgLayout);
@@ -52,9 +50,9 @@ void Osioki_Draw(Osioki *osioki)
         if (!Layout_HasFlags(l, g_LayoutHidden)) {
             if (osioki->mode == 4) {
                 VZ p;
-                Layout_GetPartPos(l, Layout_FindPart(l, (int)g_OsiokiListFont00Part), &p);
+                Layout_GetPartPos(l, Layout_FindPart(l, g_OsiokiListFont00Part), &p);
                 p.y += g_LayoutTextScale.y * 0.5f;
-                Color c = Layout_GetPartColorNamed(l, g_OsiokiListFont00Part);
+                LayoutColor c = Layout_GetPartColorNamed(l, g_OsiokiListFont00Part);
                 int id = osioki->charaId * 13;
                 const char *t = (const char *)Chunk_Find(((char *)&osioki->text), id);
                 if (t)
@@ -80,9 +78,9 @@ void Osioki_Draw(Osioki *osioki)
                         b = 12;
                     }
                     VZ p;
-                    Layout_GetPartPos(l, Layout_FindPart(l, (int)g_OsiokiListFont01Part), &p);
+                    Layout_GetPartPos(l, Layout_FindPart(l, g_OsiokiListFont01Part), &p);
                     p.y += g_LayoutTextScale.y * 0.5f;
-                    Color c = Layout_GetPartColorNamed(l, g_OsiokiListFont01Part);
+                    LayoutColor c = Layout_GetPartColorNamed(l, g_OsiokiListFont01Part);
                     if (which == 0) {
                         c.rgba[0] = 0x4C;
                         c.rgba[1] = 6;
@@ -93,9 +91,9 @@ void Osioki_Draw(Osioki *osioki)
                         Layout_DrawText(l, &p, &g_LayoutTextScale, t, c, 0, 3);
                     {
                         VZ p;
-                        Layout_GetPartPos(l, Layout_FindPart(l, (int)g_OsiokiListFont02Part), &p);
+                        Layout_GetPartPos(l, Layout_FindPart(l, g_OsiokiListFont02Part), &p);
                         p.y += g_LayoutTextScale.y * 0.5f;
-                        Color c = Layout_GetPartColorNamed(l, g_OsiokiListFont02Part);
+                        LayoutColor c = Layout_GetPartColorNamed(l, g_OsiokiListFont02Part);
                         if (which == 1) {
                             c.rgba[0] = 0x4C;
                             c.rgba[1] = 6;
@@ -107,9 +105,9 @@ void Osioki_Draw(Osioki *osioki)
                     }
                 } else {
                     VZ p;
-                    Layout_GetPartPos(l, Layout_FindPart(l, (int)g_OsiokiListFont00Part2), &p);
+                    Layout_GetPartPos(l, Layout_FindPart(l, g_OsiokiListFont00Part2), &p);
                     p.y += g_LayoutTextScale.y * 0.5f;
-                    Color c = Layout_GetPartColorNamed(l, g_OsiokiListFont00Part2);
+                    LayoutColor c = Layout_GetPartColorNamed(l, g_OsiokiListFont00Part2);
                     int k = 1;
                     if (osioki->mode == 6)
                         k = 3;
@@ -126,7 +124,7 @@ void Osioki_Draw(Osioki *osioki)
                         Layout_DrawText(l, &p, &g_LayoutTextScale, t, c, 0, 3);
                 }
             }
-            Color cc = Layout_GetPartColorNamed(l, s_cursor00);
+            LayoutColor cc = Layout_GetPartColorNamed(l, s_cursor00);
             int n = osioki->cursorLayout.partCount;
             for (int i = 0; i < n; i++)
                 Layout_SetPartColor(&osioki->cursorLayout, i, cc);

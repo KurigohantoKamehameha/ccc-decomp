@@ -3,6 +3,7 @@
 #include "game/layout_res_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/mob_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
 extern const char D_089BBA68[1];

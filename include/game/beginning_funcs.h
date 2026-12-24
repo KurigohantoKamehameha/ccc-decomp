@@ -14,7 +14,7 @@ int Beginning_GetRoundImage(Beginning *self, int i);
 int Beginning_IsOpen(void);
 void Beginning_LoadAssets(Beginning *o);
 void Beginning_Open(void);
-int Beginning_ReleasePack(Beginning *p0);
+void Beginning_ReleasePack(Beginning *p0);
 void Beginning_RequestPack(Beginning *s);
 void Beginning_Update(Beginning *a0);
 #ifdef __cplusplus

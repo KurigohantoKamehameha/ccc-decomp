@@ -17,6 +17,7 @@
 #include "game/motion_pak_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/model_funcs.h"
 
 struct A {
     char p0[0x14];
@@ -33,8 +34,6 @@ struct A {
 extern "C" {
 extern GameCamera *g_Camera;
 extern int g_Sound;
-void EventRes_AddMotionStart(EventRes *, int, int, int, bool);
-void Model_RemoveMotion(void *, Motion *);
 }
 
 inline int Mid(A *a)
@@ -100,7 +99,7 @@ void EventRes_ReleaseAll(EventRes *eventRes, unsigned char ev)
                         for (int j = 0; j < ((MotionPak *)a->motionSet->paks[k])->count; j++) {
                             if (Mid(a) == ((Motion *)((MotionPak *)a->motionSet->paks[k])->motions)[j].id) {
                                 EventRes_AddMotionStart(eventRes, a->id, k, Mid(a), a->b535 != 0);
-                                Model_RemoveMotion(a->s3F0, a->motion);
+                                Model_RemoveMotion((Model *)a->s3F0, a->motion);
                             }
                         }
                     }

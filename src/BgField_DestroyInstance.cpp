@@ -2,7 +2,7 @@
 
 extern "C" int g_BgField;
 
-void BgField_DestroyInstance(int arg0, int arg1, int arg2, int arg3)
+void BgField_DestroyInstance(void)
 {
     if (!(g_BgField == 0)) {
         BgField_Dtor((void *)g_BgField, 0x3);

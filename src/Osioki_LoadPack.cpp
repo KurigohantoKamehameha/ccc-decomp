@@ -1,11 +1,11 @@
+#include "game/screen_state.h"
 #include "game/osioki.h"
 #include "game/osioki_funcs.h"
+#include "game/pak_funcs.h"
 
 extern "C" {
-extern const char s_pack_osioki[1], Osioki_LoadAssets_method[1];
-extern void Pak_Request(const char *, int, int, void *, void *);
-extern int Pak_PendingCount(void);
-extern void Osioki_SetState(void *, const char *, void *);
+extern const char s_pack_osioki[1];
+extern const ScreenStateFunc Osioki_LoadAssets_method;
 
 void Osioki_LoadPack(Osioki *osioki)
 {
@@ -17,7 +17,7 @@ void Osioki_LoadPack(Osioki *osioki)
         break;
     case 1:
         if (!Pak_PendingCount())
-            Osioki_SetState(((char *)&osioki->state), Osioki_LoadAssets_method, 0);
+            Osioki_SetState(&osioki->state, Osioki_LoadAssets_method, 0);
         break;
     }
 }

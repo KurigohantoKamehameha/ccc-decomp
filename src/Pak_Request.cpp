@@ -20,7 +20,6 @@ extern char D_089BE718[];
 extern long long D_089BE708;
 extern void *g_FileTaskPool;
 extern DListNode g_FileTaskList;
-Node *ObjFile_FindEntry(const char *);
 
 int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(int, int), void (*release)(void *))
 {
@@ -34,7 +33,7 @@ int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(
     if (ObjFile_FindEntry(path))
         return 2;
     sprintf(path, D_089BE718, name);
-    n = ObjFile_FindEntry(path);
+    n = (Node *)ObjFile_FindEntry(path);
     if (n) {
         void *buf;
         int h;

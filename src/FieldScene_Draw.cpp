@@ -6,8 +6,6 @@
 #include "game/render_task_funcs.h"
 
 extern "C" {
-void MainMenu_Draw(int param_1);
-
 void FieldScene_Draw(int param_1)
 {
     int iVar1;
@@ -34,7 +32,7 @@ void FieldScene_Draw(int param_1)
         }
         BgField_DrawCurrent();
         uVar2 = (unsigned int)MainMenu_GetInstance();
-        MainMenu_Draw(uVar2);
+        MainMenu_Draw((MainMenuView *)uVar2);
     }
     return;
 }

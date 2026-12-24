@@ -5,8 +5,8 @@ struct S {
     char v[4];
 };
 
-void Flag_GetObject(void *sArg)
+int Flag_GetObject(void *sArg)
 {
     S *s = (S *)sArg;
-    Flag_Get((int)(s->v));
+    return Flag_Get((int)(s->v));
 }

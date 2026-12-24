@@ -8,7 +8,7 @@ extern "C" {
 #endif
 void GalleryTexList_Add(GalleryTexList *list, int textures, unsigned char flags);
 void GalleryTexList_Clear(GalleryTexList *list);
-void *GalleryTexList_Ctor(void *list, int b, int c, int d);
+void *GalleryTexList_Ctor(void *list);
 int GalleryTexList_GetCurrent(GalleryTexList *list);
 #ifdef __cplusplus
 }

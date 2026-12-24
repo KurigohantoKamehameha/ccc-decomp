@@ -7,14 +7,7 @@
 #include "game/fade_rect_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/text_funcs.h"
-
-union LocalColor {
-    struct {
-        unsigned char r, g, b, a;
-    };
-
-    int v;
-};
+#include "game/popup_dialog_funcs.h"
 
 struct Rect {
     float x, y, w, h;
@@ -24,9 +17,7 @@ extern "C" {
 extern const char s_act_no_00[1], s_turn_no_00[1], s_turn_no_01[1], s_turn_name[1];
 extern const int g_BattleHudDigitImages[10];
 extern int g_LayoutHidden;
-void BattleHud_DrawSupport(BattleHud *);
 extern Pos2 g_LayoutTextScale;
-void PopupDialog_Draw(void *);
 }
 
 void BattleHud_Draw(BattleHud *hud)
@@ -99,7 +90,7 @@ void BattleHud_Draw(BattleHud *hud)
         if (hud->helpVisible)
             BattleHud_DrawHelp();
         if (hud->supportFlags & 1)
-            BattleHud_DrawSupport(hud);
+            BattleHud_DrawSupport((BattleHudView *)hud);
         if (hud->cmdPanelFlags & 2)
             Layout_Draw(&hud->l3C0);
         Layout_Draw(&hud->l420);
@@ -118,6 +109,6 @@ void BattleHud_Draw(BattleHud *hud)
             pos.x -= (float)(w >> 1);
             Layout_DrawText(&hud->helpLayout, (const Vec2 *)&pos, (const Vec2 *)&g_LayoutTextScale, text, -1, 0, 3);
         }
-        PopupDialog_Draw(hud->dialog);
+        PopupDialog_Draw((PopupDialog *)hud->dialog);
     }
 }

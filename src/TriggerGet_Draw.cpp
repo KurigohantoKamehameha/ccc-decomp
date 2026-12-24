@@ -2,6 +2,7 @@
 #include "game/mob.h"
 #include "game/mob_funcs.h"
 #include "game/trigger_get_funcs.h"
+#include "game/layout_funcs.h"
 
 void TriggerGet_Draw(TriggerGet *triggerGet)
 {

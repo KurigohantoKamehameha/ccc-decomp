@@ -32,7 +32,7 @@ void Camera_SetNear(Camera *c, float v);
 void Camera_SetTarget(Camera *c, const Vec3W *v);
 void Camera_SetUp(Camera *c, const Vec3W *v);
 void Camera_SetWidth(Camera *c, int v);
-void Camera_TestSphere(Camera *o, void *a, float t);
+int Camera_TestSphere(Camera *o, void *a, float t);
 void Camera_UpdateFrustum(Camera *camera);
 #ifdef __cplusplus
 }

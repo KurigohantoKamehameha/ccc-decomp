@@ -5,6 +5,7 @@
 #include "game/res_table_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/trigger_get_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
 extern char D_089BC1A8[1], D_089BC1CC[1], D_089BC1F8[1], D_089BC218[1], D_089BC228[1];

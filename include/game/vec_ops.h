@@ -2,14 +2,7 @@
 #define GAME_VEC_OPS_H
 
 #include "game/vec_copy.h"
-
-extern "C" {
-void Vfpu_Vec3Add(void *out, const void *a, const void *b);
-void Vfpu_Vec3Sub(void *out, const void *a, const void *b);
-void Vfpu_Vec3Scale(void *out, const void *v, float scale);
-void Vfpu_Vec3Normalize(void *out, const void *v);
-float Vfpu_Sqrtf(float value);
-}
+#include "game/vfpu_funcs.h"
 
 #define VEC3_OPS(T) \
     inline void Copy(T &out, const T &v) { out.x = v.x; out.y = v.y; out.z = v.z; } \

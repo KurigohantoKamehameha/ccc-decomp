@@ -1,8 +1,8 @@
-#include "game/funcs.h"
 #include "game/script.h"
 #include "game/script_task_funcs.h"
 #include "game/list_link_funcs.h"
 #include "game/script_funcs.h"
+#include "game/task_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -11,7 +11,7 @@ extern int ScriptTask_vtable;
 
 void *ScriptTask_Init(ScriptTask *scriptTask)
 {
-    Task_Ctor(scriptTask, 0);
+    Task_Ctor((Task *)scriptTask, 0);
     (*(int **)((char *)scriptTask + 0x44)) = &ScriptTask_vtable;
     Script_Init((Script *)(((void *)((signed char *)scriptTask + 0x50))));
     ListLink_Init(((void *)((signed char *)scriptTask + 0x130)));

@@ -4,6 +4,7 @@
 #include "game/dungeon_log_funcs.h"
 #include "game/mob_funcs.h"
 #include "game/var_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
 void DungeonLog_SetCharaFace(DungeonHud *dungeonHud, int a1, int arg2)

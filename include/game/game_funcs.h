@@ -5,9 +5,11 @@
 extern "C" {
 #endif
 int Game_Exit(void);
+void Game_Frame(void);
 void Game_FrameStub(void);
 void Game_InitSystem(void);
 int Game_IsCatchUpStep(void);
+void Game_LoadInitData(void);
 void Game_LoadInitDataStub(void);
 void Game_Main(void);
 unsigned int Game_OnPowerEvent(unsigned int param_1, unsigned int param_2);

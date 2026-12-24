@@ -5,12 +5,11 @@
 
 extern "C" int GfxCmd_ResetLists();
 
-int Frame_Begin(void)
+void Frame_Begin(void)
 {
     RenderQueue_Select(0);
     Gfx_StartList();
     Gfx_ResetState();
     sceGuClear(0x17);
-    int r4 = GfxCmd_ResetLists();
-    return r4;
+    GfxCmd_ResetLists();
 }

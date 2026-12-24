@@ -3,7 +3,7 @@
 #include "game/mem_funcs.h"
 extern "C" struct FieldDialog *g_FieldDialog;
 
-bool FieldDialog_Create(int arg0, int arg1, int arg2, int arg3)
+bool FieldDialog_Create(void)
 {
     if (!g_FieldDialog) {
         struct FieldDialog *r = 0;

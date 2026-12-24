@@ -1,7 +1,7 @@
 #include "game/advice.h"
 #include "game/state_of.h"
 
-extern "C" MethodPtr D_089B2C40;
+extern "C" ScreenStateFunc D_089B2C40;
 
 extern "C" StateOf<AdviceParams> *AdviceState_Ctor(StateOf<AdviceParams> *s)
 {

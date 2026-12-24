@@ -17,6 +17,9 @@ Color Mob_GetPartColor(void *, int);
 void Mob_SetPartColor(void *, int, int);
 }
 
+extern "C" int Mob_FindPart(MobLayout *m, const char *name);
+extern "C" void Mob_Update(Mob *o);
+
 void DayResult_Update(DayResult *dayResult)
 {
     if (dayResult->step) {
@@ -38,7 +41,7 @@ void DayResult_Update(DayResult *dayResult)
     Mob_Update(((Mob *)dayResult->mob));
     Mob_UpdateParts((MobLayout *)(((Mob *)dayResult->mob)->layout), 0, 0, 0);
     for (int i = 0; i < 2; i++) {
-        int p = Mob_FindPart(((Mob *)dayResult->mob)->layout, D_08A294B4[i]);
+        int p = Mob_FindPart((MobLayout *)(((Mob *)dayResult->mob)->layout), D_08A294B4[i]);
         if (p != -1) {
             Color c;
             c = Mob_GetPartColor(((Mob *)dayResult->mob)->layout, p);
@@ -56,7 +59,7 @@ void DayResult_Update(DayResult *dayResult)
     }
     {
         int col = DayResult_GetStatColor(dayResult, 0x34);
-        int p = Mob_FindPart(((Mob *)dayResult->mob)->layout, D_089BC64C);
+        int p = Mob_FindPart((MobLayout *)(((Mob *)dayResult->mob)->layout), D_089BC64C);
         if (p != -1) {
             Color c;
             c = Mob_GetPartColor(((Mob *)dayResult->mob)->layout, p);
@@ -68,7 +71,7 @@ void DayResult_Update(DayResult *dayResult)
     }
     {
         int col = DayResult_GetStatColor(dayResult, 0x35);
-        int p = Mob_FindPart(((Mob *)dayResult->mob)->layout, D_089BC65C);
+        int p = Mob_FindPart((MobLayout *)(((Mob *)dayResult->mob)->layout), D_089BC65C);
         if (p != -1) {
             Color c;
             c = Mob_GetPartColor(((Mob *)dayResult->mob)->layout, p);
@@ -80,7 +83,7 @@ void DayResult_Update(DayResult *dayResult)
     }
     {
         int col = DayResult_GetStatColor(dayResult, 0x32);
-        int p = Mob_FindPart(((Mob *)dayResult->mob)->layout, D_089BC66C);
+        int p = Mob_FindPart((MobLayout *)(((Mob *)dayResult->mob)->layout), D_089BC66C);
         if (p != -1) {
             Color c;
             c = Mob_GetPartColor(((Mob *)dayResult->mob)->layout, p);
@@ -92,7 +95,7 @@ void DayResult_Update(DayResult *dayResult)
     }
     {
         int col = DayResult_GetStatColor(dayResult, 0x33);
-        int p = Mob_FindPart(((Mob *)dayResult->mob)->layout, D_089BC67C);
+        int p = Mob_FindPart((MobLayout *)(((Mob *)dayResult->mob)->layout), D_089BC67C);
         if (p != -1) {
             Color c;
             c = Mob_GetPartColor(((Mob *)dayResult->mob)->layout, p);
@@ -103,7 +106,7 @@ void DayResult_Update(DayResult *dayResult)
         }
     }
     if (DayResult_GetCharaFaces(dayResult, 0, 0)) {
-        int p = Mob_FindPart(((Mob *)dayResult->mob)->layout, D_08A294BC);
+        int p = Mob_FindPart((MobLayout *)(((Mob *)dayResult->mob)->layout), D_08A294BC);
         if (p != -1) {
             Color c;
             c = Mob_GetPartColor(((Mob *)dayResult->mob)->layout, p);

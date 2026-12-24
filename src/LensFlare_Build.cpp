@@ -42,7 +42,7 @@ void LensFlare_Build(void *o)
         return;
     sceVfpuMemset((unsigned char *)buf, 0, sizeof(buf));
     d->n = LensFlare_BuildKeys((Vec3 *)buf, 10, (Trail *)((O *)o), &s, &t);
-    LensFlare_BuildQuads((Quad *)d->list, (unsigned int *)d->tbl, d->n, (Vec3 *)buf, (Obj4EF *)((O *)o));
+    LensFlare_BuildQuads((LensFlareQuad *)d->list, (unsigned int *)d->tbl, d->n, (Vec3 *)buf, (Obj4EF *)((O *)o));
     d->flags |= 1;
 }
 }

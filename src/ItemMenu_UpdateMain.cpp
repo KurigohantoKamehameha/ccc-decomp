@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/item_menu.h"
 #include "game/vec_copy.h"
@@ -6,6 +7,7 @@
 #include "game/scroll_bar_funcs.h"
 #include "game/se_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/item_menu_funcs.h"
 
 struct Bar {
     char p[0x80];
@@ -14,14 +16,10 @@ struct Bar {
 };
 
 extern "C" {
-int ItemMenu_CountItems(ItemMenu *);
-int ItemMenu_CountEquips(ItemMenu *);
 bool MenuInput_IsCrossPressed(bool);
 bool MenuInput_IsLeftRightShoulderPressed(int);
 bool MenuInput_IsSquarePressed(int);
-extern const MethodValue ItemMenu_UpdateClose_method;
-void ItemMenu_SetState(void *, const MethodValue &, bool);
-void ItemMenu_SetParam(void *, const ItemMenuParams *);
+extern const ScreenStateFunc ItemMenu_UpdateClose_method;
 extern const char *g_ItemMenuShar32x32CsrPart, *g_ItemMenuItemTab00Part, *g_ItemMenuItemTtl02Part;
 void MenuInput_ScrollList(int *, int *, int, int);
 }
@@ -36,12 +34,12 @@ inline int Min(int a, int b)
     return a < b ? a : b;
 }
 
-extern "C" void ItemMenu_UpdateMain(ItemMenu *menu)
+void ItemMenu_UpdateMain(ItemMenu *menu)
 {
     int n = Count(menu);
     ItemMenuParams t = menu->params;
     if (MenuInput_IsCrossPressed(true))
-        ItemMenu_SetState(((char *)&menu->state), ItemMenu_UpdateClose_method, false);
+        ItemMenu_SetState(&menu->state, ItemMenu_UpdateClose_method, false);
     else if (MenuInput_IsLeftRightShoulderPressed(0)) {
         Se_Play(15);
         menu->tab = menu->tab == 0;
@@ -50,8 +48,8 @@ extern "C" void ItemMenu_UpdateMain(ItemMenu *menu)
         if (!menu->scrollBar.hasSaved) {
             ScrollBar_SaveState((ScrollBar *)((Bar *)&menu->scrollBar));
             int c = Count(menu);
-            ScrollBar_SetupEx(
-                (ScrollBar *)((Bar *)&menu->scrollBar), 126.0f, (float)c * 21.0f, 0xFFBA8914, 0xFF211803, (float)c, 1, 14);
+            ScrollBar_SetupEx((ScrollBar *)((Bar *)&menu->scrollBar), 126.0f, (float)c * 21.0f, 0xFFBA8914, 0xFF211803,
+                (float)c, 1, 14);
         } else
             ScrollBar_SwapState((ScrollBar *)((Bar *)&menu->scrollBar));
     } else if (MenuInput_IsSquarePressed(0)) {

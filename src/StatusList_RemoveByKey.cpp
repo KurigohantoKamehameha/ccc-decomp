@@ -6,7 +6,7 @@ extern "C" {
 extern int g_StatusPool;
 extern int g_StatusList;
 
-void StatusList_RemoveByKey(int arg0, int arg1, int arg2, int arg3)
+void StatusList_RemoveByKey(int arg0)
 {
     int *temp_a0;
     void *var_s1;

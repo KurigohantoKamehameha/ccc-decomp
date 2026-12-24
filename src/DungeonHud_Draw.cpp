@@ -8,12 +8,11 @@
 #include "game/dungeon_log_funcs.h"
 #include "game/event_funcs.h"
 #include "game/mob_funcs.h"
+#include "game/layout_funcs.h"
 extern "C" {
 extern char D_089BBD48[];
-int LayoutMob_FindPart(Mob *, const char *);
 AssetSelection SgList_GetCurrent(void);
 void LayoutMob_ShowPart(Mob *, int, unsigned char);
-void DungeonHud_DrawSgIcons(DungeonHud *);
 
 void DungeonHud_Draw(DungeonHud *dungeonHud)
 {

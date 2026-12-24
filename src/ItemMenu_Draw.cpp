@@ -4,21 +4,19 @@
 #include "game/scroll_bar_funcs.h"
 #include "game/surface_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/menu_indicator_funcs.h"
 
 extern "C" {
 struct L {
     char d[0x50];
 };
 
-void ItemMenu_DrawDetail(void);
-void MenuIndicator_Draw(void *);
-
 void ItemMenu_Draw(ItemMenu *itemMenu)
 {
     int i;
-    ItemMenu_DrawDetail();
+    ItemMenu_DrawDetail(itemMenu);
     Layout_Draw(&itemMenu->layout);
-    MenuIndicator_Draw(((char *)&itemMenu->indicator));
+    MenuIndicator_Draw(&itemMenu->indicator);
     ScrollBar_Draw(&itemMenu->scrollBar);
     ItemMenu_DrawList(itemMenu);
     {

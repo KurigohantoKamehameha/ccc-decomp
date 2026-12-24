@@ -1,11 +1,11 @@
+#include "game/screen_state.h"
 #include "game/layout_funcs.h"
 #include "game/dungeon_select.h"
 #include "game/dungeon_select_funcs.h"
 #include "game/fade_rect_funcs.h"
 
 extern "C" {
-extern void DungeonSelect_SetState(void *, const char *, int);
-extern const char D_089BC788[1];
+extern const ScreenStateFunc D_089BC788;
 
 void DungeonSelect_UpdateOpen(DungeonSelect *menu)
 {
@@ -22,7 +22,7 @@ void DungeonSelect_UpdateOpen(DungeonSelect *menu)
         break;
     case 1:
         if (Layout_IsMotionStop(&menu->background) && Layout_IsMotionStop(&menu->main))
-            DungeonSelect_SetState(menu->state, D_089BC788, 0);
+            DungeonSelect_SetState((ScreenState *)menu->state, D_089BC788, 0);
         break;
     }
 }

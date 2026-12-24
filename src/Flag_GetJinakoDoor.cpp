@@ -6,9 +6,9 @@
 extern "C" {
 #endif
 
-void Flag_GetJinakoDoor(int arg0)
+int Flag_GetJinakoDoor(int arg0)
 {
-    Flag_Get(Area_GetSaveIndex(g_GameState.area) + arg0 + 0x115D);
+    return Flag_Get(Area_GetSaveIndex(g_GameState.area) + arg0 + 0x115D);
 }
 
 #ifdef __cplusplus

@@ -3,7 +3,6 @@
 
 struct T;
 extern "C" T *g_PoemCurrent;
-extern "C" void Poem_Ctor(T *, int);
 
 void Poem_Start(int a)
 {
@@ -11,7 +10,7 @@ void Poem_Start(int a)
         T *r = 0;
         T *p = (T *)Mem_New(0x170);
         if (p) {
-            Poem_Ctor(p, a);
+            Poem_Ctor((int)p, a);
             r = p;
         }
         g_PoemCurrent = r;

@@ -10,7 +10,7 @@ typedef struct FieldObj FieldObj;
 extern "C" {
 #endif
 void AreaShape_Add(DesignMarker *designMarker);
-int AreaShape_Delete(AreaShape *areaShape);
+void AreaShape_Delete(AreaShape *areaShape);
 void AreaShape_DeleteAll(void);
 void AreaShape_DeleteByFieldObj(int arg0);
 void AreaShape_DeleteById(int arg0);

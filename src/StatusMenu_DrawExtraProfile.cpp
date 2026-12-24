@@ -5,15 +5,12 @@
 #include "game/skill_funcs.h"
 #include "game/skill_data_funcs.h"
 #include "game/servant_skill_funcs.h"
-#include "game/selection_parts.h"
 #include "game/text_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/menu_indicator_funcs.h"
+#include "game/status_menu_funcs.h"
 
 extern "C" {
-union Color {
-    int word;
-    unsigned char rgba[4];
-};
-
 struct Surf {
     Pos2W pos;
     char p[0x10];
@@ -46,18 +43,12 @@ extern const char *g_StatusMenuExtraProfileShar32x3200Part, *g_StatusMenuExtraPr
 extern float g_LayoutTextOffsetY;
 extern int g_SurfaceHidden;
 extern Pos2W g_LayoutTextScale;
-void Layout_GetPartPos(void *, int, Pos2W *);
-Color Layout_GetPartColorNamed(void *, const char *);
-void Layout_DrawText(void *, Pos2W *, Pos2W *, const char *, int, int, int);
-void Layout_DrawFormattedText(void *, Pos2W *, Pos2W *, const char *, int, int, int, int);
-void Layout_SetPartAlpha(void *, int, Color);
-void MenuIndicator_Draw(Ind *);
 }
 
-inline void Tint2(StatusMenu *s, Color c)
+inline void Tint2(StatusMenu *s, LayoutColor c)
 {
     for (int i = 0; i < s->ind.count; i++)
-        Layout_SetPartAlpha(&s->ind, i, c);
+        Layout_SetPartAlpha((Layout *)&s->ind, i, c);
 }
 
 inline void Show(Surf *v)
@@ -72,16 +63,16 @@ inline void Place(Surf *v, Pos2W *p)
     p->y += 21.0f;
 }
 
-extern "C" void StatusMenu_DrawExtraProfile(StatusMenu *statusMenu)
+void StatusMenu_DrawExtraProfile(StatusMenu *statusMenu)
 {
     Pos2W p(0.0f, 0.0f);
     Layout *l = (Layout *)statusMenu->lay;
-    Layout_GetPartPos(l, Layout_FindPart(l, (int)g_StatusMenuExtraProfileShar32x3200Part), &p);
-    Color c = Layout_GetPartColorNamed(l, g_StatusMenuExtraProfileShar32x3200Part);
-    Color white;
+    Layout_GetPartPos(l, Layout_FindPart(l, g_StatusMenuExtraProfileShar32x3200Part), (Vec2 *)&p);
+    LayoutColor c = Layout_GetPartColorNamed(l, g_StatusMenuExtraProfileShar32x3200Part);
+    LayoutColor white;
     white.word = -1;
     white.rgba[3] = c.rgba[3];
-    Color sel;
+    LayoutColor sel;
     sel.rgba[0] = 13;
     sel.rgba[1] = 48;
     sel.rgba[2] = 72;
@@ -114,10 +105,10 @@ extern "C" void StatusMenu_DrawExtraProfile(StatusMenu *statusMenu)
                 Show(&statusMenu->surf[i]);
                 statusMenu->surf[i].Draw();
                 if ((row & 1) == 0) {
-                    Layout_DrawText(l, &t1, &g_LayoutTextScale, name, k, 16, 3);
+                    Layout_DrawText(l, (const Vec2 *)&t1, (const Vec2 *)&g_LayoutTextScale, name, k, 16, 3);
                     t1.y += 21.0f;
                 } else {
-                    Layout_DrawText(l, &t2, &g_LayoutTextScale, name, k, 16, 3);
+                    Layout_DrawText(l, (const Vec2 *)&t2, (const Vec2 *)&g_LayoutTextScale, name, k, 16, 3);
                     t2.y += 21.0f;
                 }
                 row++;
@@ -126,7 +117,7 @@ extern "C" void StatusMenu_DrawExtraProfile(StatusMenu *statusMenu)
     }
     if (skill >= 0) {
         Pos2W q(0.0f, 0.0f);
-        Layout_GetPartPos(l, Layout_FindPart(l, (int)g_StatusMenuExtraProfileShar32x3202Part), &q);
+        Layout_GetPartPos(l, Layout_FindPart(l, g_StatusMenuExtraProfileShar32x3202Part), (Vec2 *)&q);
         Pos2W t(q.x + 46.0f, q.y + 15.0f);
         Pos2W u(q.x + 25.0f, q.y + 7.0f);
         const char *text = ChaData_Text1(skill);
@@ -136,13 +127,13 @@ extern "C" void StatusMenu_DrawExtraProfile(StatusMenu *statusMenu)
         int k = white.word;
         if (on)
             k = sel.word;
-        Layout_DrawFormattedText(l, &t, &g_LayoutTextScale, text, 0x50, k, 16, 3);
+        Layout_DrawFormattedText(l, (const Vec2 *)&t, (const Vec2 *)&g_LayoutTextScale, text, 0x50, k, 16, 3);
         int res = Skill_GetIcon(skill);
         Surface_SetResource((Surface *)&statusMenu->icon, res);
         statusMenu->icon.flags &= ~g_SurfaceHidden;
         statusMenu->icon.pos = u;
     }
-    Color g = Layout_GetPartColorNamed(l, g_StatusMenuPositionSurfacesSharCsr00Part);
+    LayoutColor g = Layout_GetPartColorNamed(l, g_StatusMenuPositionSurfacesSharCsr00Part);
     Tint2(statusMenu, g);
-    MenuIndicator_Draw(&statusMenu->ind);
+    MenuIndicator_Draw((Layout *)&statusMenu->ind);
 }

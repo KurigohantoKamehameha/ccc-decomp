@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/status_menu.h"
 #include "game/layout_funcs.h"
@@ -5,8 +6,7 @@
 #include "game/se_funcs.h"
 #include "game/status_menu_funcs.h"
 extern "C" {
-extern const char StatusMenu_UpdateClose_method[1];
-void StatusMenu_SetState(void *, const char *, int);
+extern const ScreenStateFunc StatusMenu_UpdateClose_method;
 
 void StatusMenu_UpdateMain(StatusMenu *menu)
 {
@@ -26,7 +26,7 @@ void StatusMenu_UpdateMain(StatusMenu *menu)
             }
             if (ok == 1) {
                 Se_Play(5);
-                StatusMenu_SetState(((char *)&menu->state), StatusMenu_UpdateClose_method, 0);
+                StatusMenu_SetState(&menu->state, StatusMenu_UpdateClose_method, 0);
             } else
                 Se_Play(5);
         } else if (MenuInput_IsLPressed(0) || MenuInput_IsRPressed(0)) {

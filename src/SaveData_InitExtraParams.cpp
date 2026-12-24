@@ -1,5 +1,4 @@
-#include "game/funcs.h"
-struct SaveDialog;
+#include "game/save_data_funcs.h"
 
 extern "C" {
 typedef int int3;
@@ -52,7 +51,7 @@ void SaveData_InitExtraParams(SaveDialog *saveDialog, void *p1Arg, int mode)
     int p0 = (int)saveDialog;
     S_SaveData_InitExtraParams_p1 *p1 = (S_SaveData_InitExtraParams_p1 *)p1Arg;
     memset((int)p1, 0, 0x600);
-    SaveData_SetSystemParams(g_SystemDialog, p1);
+    SaveData_SetSystemParams(g_SystemDialog, (Param *)p1);
     p1->size = 0x600;
     p1->overwriteMode = 1;
     strcpy(&p1->gameName, D_08A1D09C);

@@ -1,5 +1,7 @@
-#include "game/protos.h"
 #include "game/types.h"
+#include "game/libc_funcs.h"
+#include "game/mat4_funcs.h"
+#include "game/vfpu_funcs.h"
 
 struct MaterialUpdate {
     int id;
@@ -146,11 +148,6 @@ static inline void QuaternionMatrix(Mat4 *out, const Vec4 *rotation)
     }
 }
 
-extern "C" void Mat4_SetScale(float *, float, float, float);
-extern "C" void sceVfpuMemcpy(void *, const void *, int);
-extern "C" void sceVfpuMatrix4Inverse2(Mat4 *, float *, Mat4 *);
-extern "C" void *memcpy(void *, const void *, unsigned);
-
 static inline void AccumulateBone(Mat4 *matrix, const Bone *bone, Mat4 *temp)
 {
     memcpy(temp, &bone->local, sizeof(Mat4));
@@ -192,7 +189,7 @@ extern "C" void Model_BuildBindPose(ModelTransform *model)
         }
         bone = &model->skeleton->bones[i];
         sceVfpuMatrix4Inverse2(&temp, &determinant, matrix);
-        sceVfpuMemcpy(&model->boneTransforms[i], matrix, sizeof(Mat4));
+        sceVfpuMemcpy((unsigned int *)&model->boneTransforms[i], (const unsigned int *)matrix, sizeof(Mat4));
         memcpy(&bone->correction, &temp, sizeof(Mat4));
         ApplyBoneTransform(matrix, &temp);
     }

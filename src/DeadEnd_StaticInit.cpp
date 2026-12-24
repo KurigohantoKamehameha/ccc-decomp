@@ -3,7 +3,7 @@
 extern "C" char g_DeadEndGlobalDtorNode[];
 extern "C" int __record_needed_destruction(void *);
 
-int DeadEnd_StaticInit(void)
+void DeadEnd_StaticInit(void)
 {
-    return __record_needed_destruction(g_DeadEndGlobalDtorNode);
+    __record_needed_destruction(g_DeadEndGlobalDtorNode);
 }

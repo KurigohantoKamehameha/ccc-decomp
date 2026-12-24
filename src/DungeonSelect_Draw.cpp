@@ -6,6 +6,8 @@
 #include "game/fade_rect_funcs.h"
 #include "game/selection_parts.h"
 #include "game/text_funcs.h"
+#include "game/menu_indicator_funcs.h"
+#include "game/popup_dialog_funcs.h"
 
 extern "C" {
 typedef Vec2WA V2;
@@ -41,11 +43,11 @@ struct DungeonSelect {
     char anim[1];
 };
 
-extern MethodPtr DungeonSelect_UpdateIntro_method, DungeonSelect_UpdateSelect_method, DungeonSelect_UpdateOpen_method;
+extern const ScreenStateFunc DungeonSelect_UpdateIntro_method;
+extern const ScreenStateFunc DungeonSelect_UpdateSelect_method;
+extern const ScreenStateFunc DungeonSelect_UpdateOpen_method;
 extern const char D_089BCA50[1], D_089BCA5C[1], D_089BCA68[1], D_089BCA74[1], D_089BCA80[1];
 extern const char *D_08A29504, *D_08A29508, *D_08A2950C, *D_08A29510[3];
-bool DungeonSelect_IsState(void *, MethodPtr);
-void PopupDialog_Draw(void *);
 void Layout_SetPartOffsetNamed(void *, const char *, void *);
 void Layout_SetPartRgbNamed(void *, const char *, unsigned int);
 Item *DungeonSelect_GetFloor(DungeonSelect *, int);
@@ -57,7 +59,6 @@ U Layout_GetPartColorNamed(void *, const char *);
 void Layout_DrawText(void *, void *, void *, const char *, unsigned int, int, int);
 void Layout_Draw(void *);
 void Layout_SetPartColor(void *, int, unsigned int);
-void MenuIndicator_Draw(void *);
 }
 
 static inline void Digit(Layout *l, const char *n, int d)
@@ -65,18 +66,18 @@ static inline void Digit(Layout *l, const char *n, int d)
     Layout_SetPartNamed(l, n, 0x1340016 + d);
 }
 
-extern "C" void DungeonSelect_Draw(DungeonSelect *dungeonSelect)
+void DungeonSelect_Draw(DungeonSelect *dungeonSelect)
 {
-    if (DungeonSelect_IsState(dungeonSelect->state, DungeonSelect_UpdateIntro_method) ||
-        DungeonSelect_IsState(dungeonSelect->state, DungeonSelect_UpdateSelect_method) ||
-        DungeonSelect_IsState(dungeonSelect->state, DungeonSelect_UpdateOpen_method)) {
+    if (DungeonSelect_IsState((ScreenState *)dungeonSelect->state, DungeonSelect_UpdateIntro_method) ||
+        DungeonSelect_IsState((ScreenState *)dungeonSelect->state, DungeonSelect_UpdateSelect_method) ||
+        DungeonSelect_IsState((ScreenState *)dungeonSelect->state, DungeonSelect_UpdateOpen_method)) {
         Sel sel;
         Sel *ps = &sel;
         sel.a = dungeonSelect->sel.a;
         sel.b = dungeonSelect->sel.b;
         sel.c = dungeonSelect->sel.c;
         FadeRect_Draw((FadeRect *)dungeonSelect->anim);
-        PopupDialog_Draw(dungeonSelect->popup);
+        PopupDialog_Draw((PopupDialog *)dungeonSelect->popup);
         V2 pos;
         V2 *pp = &pos;
         pos.x = pos.y = 0.0f;
@@ -146,6 +147,6 @@ extern "C" void DungeonSelect_Draw(DungeonSelect *dungeonSelect)
             for (int i = 0; i < dungeonSelect->n; i++)
                 Layout_SetPartColor(dungeonSelect->p130, i, d.u);
         }
-        MenuIndicator_Draw(dungeonSelect->p130);
+        MenuIndicator_Draw((Layout *)dungeonSelect->p130);
     }
 }

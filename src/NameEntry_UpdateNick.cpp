@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 
 extern "C" {
@@ -6,10 +7,9 @@ extern "C" {
 #include "game/layout_funcs.h"
 #include "game/menu_input_funcs.h"
 #include "game/name_entry_funcs.h"
-extern const char NameEntry_UpdateMessage_method[1], NameEntry_UpdateConfirm_method[1], NameEntry_UpdateName_method[1];
-int NameEntry_IsPrevState(void *, const char *);
-void NameEntry_SetState(void *, const char *, int);
-int NameEntry_UpdateCursor(NameEntry *);
+extern const ScreenStateFunc NameEntry_UpdateMessage_method;
+extern const ScreenStateFunc NameEntry_UpdateConfirm_method;
+extern const ScreenStateFunc NameEntry_UpdateName_method;
 
 inline bool Hit(int i)
 {
@@ -68,7 +68,7 @@ void NameEntry_UpdateNick(NameEntry *menu)
             NameEntry_SetPhase(&menu->state, 2);
         break;
     case 2:
-        if (NameEntry_UpdateCursor(menu))
+        if (NameEntry_UpdateCursor((NameEntryView *)menu))
             break;
         if (menu->tableMode != 3) {
             if (MenuInput_IsCirclePressed(-1) && menu->column) {

@@ -15,7 +15,7 @@ void CharaPack_UnloadByCharaId(int id)
     for (i = 0; i < 50; i++) {
         struct E *e = &g_CharaPackEntries[i];
         if (e->data && e->id == id)
-            CharaPack_Release((Entry *)e);
+            CharaPack_Release((CharaPackView *)e);
     }
 }
 }

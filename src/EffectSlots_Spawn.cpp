@@ -5,7 +5,7 @@
 extern "C" {
 extern EffectSlot g_EffectSlots[1];
 
-int EffectSlots_Spawn(void *arg, int arg1, int arg2, int arg3)
+int EffectSlots_Spawn(void *arg)
 {
     void *key = EffectSystem_Create((int)arg, 1);
     int result = -1;

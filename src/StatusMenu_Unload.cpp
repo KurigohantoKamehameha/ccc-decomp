@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/chara_assets_funcs.h"
 #include "game/file_ref_funcs.h"
 #include "game/layout_funcs.h"
@@ -10,8 +11,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int StatusMenu_SetState(int, int *, int);
-extern int StatusMenu_ReleasePack_method;
+extern const ScreenStateFunc StatusMenu_ReleasePack_method;
 extern int g_StatusMenuText;
 
 void StatusMenu_Unload(int arg0)
@@ -26,7 +26,7 @@ void StatusMenu_Unload(int arg0)
     TexBank_Free(0x136);
     ResTable_Remove(0x407);
     LayoutRes_Unload(0x407);
-    StatusMenu_SetState(arg0 + 0xF8C, &StatusMenu_ReleasePack_method, 0);
+    StatusMenu_SetState((ScreenState *)(arg0 + 0xF8C), StatusMenu_ReleasePack_method, 0);
 }
 
 #ifdef __cplusplus

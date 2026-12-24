@@ -7,6 +7,7 @@ extern "C" {
 #include "game/dungeon_log_funcs.h"
 #include "game/event_funcs.h"
 #include "game/mob_funcs.h"
+#include "game/layout_funcs.h"
 
 struct Model {
     int f0;

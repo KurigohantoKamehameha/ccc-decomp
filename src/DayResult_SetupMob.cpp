@@ -19,7 +19,6 @@ extern int g_RootTask;
 extern const char D_089BC5E4[1], D_089BC608[1], D_089BC614[1], D_089BC61C[1], D_089BC624[1], D_089BC62C[1],
     D_089BC634[1], D_089BC63C[1], D_089BC644[1];
 extern const char *D_08A294BC[2];
-void Task_AddChild(int, void *);
 Sel SgList_GetCurrent(void);
 }
 
@@ -39,8 +38,8 @@ void DayResult_SetupMob(DayResult *dayResult)
     FileBuf_Load((FileRef *)&dayResult->file, (int)D_089BC5E4);
     dayResult->mob = (void *)(Mob_CreateOrFail(1, LayoutRes_Get(0x36, 1), -1, 0, 0));
     ((Mob *)((Mob *)dayResult->mob)->packs)->flags = 0x17;
-    Task_AddChild(g_RootTask, dayResult);
-    Task_SetPriority((Backlog *)dayResult, 7);
+    Task_AddChild((Task *)g_RootTask, (Task *)dayResult);
+    Task_SetPriority((Task *)dayResult, 7);
     p = Mob_FindPart(((Mob *)dayResult->mob)->layout, D_089BC608);
     if (p != -1) {
         Mob_SetPartFrame(((Mob *)dayResult->mob)->layout, p, 0x134);

@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/event_ui.h"
 #include "game/event_ui_funcs.h"
 
@@ -6,8 +7,7 @@ typedef struct B2 {
     unsigned char a, b;
 } B2;
 
-extern char EventUI_UpdateLoading_method[1];
-void EventUI_SetState(void *, void *, int);
+extern const ScreenStateFunc EventUI_UpdateLoading_method;
 
 void EventUI_StartOpen(EventUI *event, int image, int partImage, int arg3)
 {
@@ -19,6 +19,6 @@ void EventUI_StartOpen(EventUI *event, int image, int partImage, int arg3)
     t.a = 0;
     t.b = 0;
     EventUI_SetParam(((char *)&event->state), (const EventUIParams *)&t);
-    EventUI_SetState(((char *)&event->state), EventUI_UpdateLoading_method, 0);
+    EventUI_SetState(&event->state, EventUI_UpdateLoading_method, 0);
 }
 }

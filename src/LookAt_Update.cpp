@@ -81,7 +81,7 @@ void LookAt_Update(ActorMotion *motion, const Vec3WA *pos, const Vec3WA *rot, fl
             m = q;
         } else
             Model_GetWorldMatrixById((Model *)motion->model, 2, &m);
-        ang.x = Mat4_GetPitch(&m);
+        ang.x = Mat4_GetPitch((const Mat4 *)&m);
         ang.y = Mat4_GetYaw(&m);
     }
     LookAt_UpdateTarget(motion, (const Pos3W *)pos, (const Pos3W *)&ang);

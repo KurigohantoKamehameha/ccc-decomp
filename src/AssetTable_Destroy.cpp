@@ -7,9 +7,9 @@ extern "C" {
 extern int g_AssetModels;
 extern int g_AssetCollisions;
 
-void AssetTable_Destroy(int arg0, int arg1, int arg2, int arg3)
+void AssetTable_Destroy(void)
 {
-    AssetTable_Clear(arg0, arg1, arg2, arg3);
+    AssetTable_Clear();
     if (g_AssetCollisions != 0) {
         Mem_FreeHeap3((void *)g_AssetCollisions);
         g_AssetCollisions = 0;

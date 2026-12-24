@@ -7,7 +7,7 @@ typedef struct Layout Layout;
 extern "C" {
 #endif
 int LayoutScript_GetPartPriority(int p0, int p1);
-int LayoutScript_GetPartPriorityNamed(Layout *script, int name, int c, int d);
+int LayoutScript_GetPartPriorityNamed(Layout *script, int name);
 void LayoutScript_SetLayer(void *p0Arg, int p1, int arg2);
 void LayoutScript_SetPartPriority(int p0, int p1, int p2);
 void LayoutScript_SetPartPriorityNamed(Layout *script, int name, int c);

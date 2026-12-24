@@ -1,11 +1,10 @@
 #include "game/screen_state.h"
 #include "game/svt_select_funcs.h"
-struct O;
 
-extern "C" void SvtSelect_SetState(void *s, MethodPtr v, bool b)
+extern "C" void SvtSelect_SetState(ScreenState *state, ScreenStateFunc method, bool force)
 {
-    struct MethodPtr x, y;
-    y = v;
-    x = v;
-    SvtSelect_SetStateRef((ScreenStateRef *)((O *)s), &x, b);
+    ScreenStateFunc copy, unused;
+    unused = method;
+    copy = method;
+    SvtSelect_SetStateRef(state, &copy, force);
 }

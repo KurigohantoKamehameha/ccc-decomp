@@ -8,6 +8,8 @@
 #include "game/mob_task_funcs.h"
 #include "game/render_task_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/layout_funcs.h"
+
 struct Cam {
     float scale;
     char p4[0xC];

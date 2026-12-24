@@ -1,5 +1,6 @@
-#include "game/protos.h"
 #include "game/types.h"
+#include "game/libc_funcs.h"
+#include "game/vfpu_funcs.h"
 
 struct MaterialUpdate {
     int id;
@@ -111,9 +112,6 @@ static inline void MultiplyAttachment(Mat4 *out, const Mat4 *local, const Mat4 *
 extern "C" Bone *Model_GetBone(ModelTransform *, int);
 extern "C" Mat4 *Model_GetBoneMatrix(ModelTransform *, int);
 extern "C" Mat4 *Model_GetSkinMatrix(ModelTransform *, int);
-extern "C" void sceVfpuMemcpy(void *, const void *, int);
-extern "C" void sceVfpuMatrix4Inverse2(Mat4 *, float *, Mat4 *);
-extern "C" void *memcpy(void *, const void *, unsigned);
 
 extern "C" void Model_SetBoneMatrix(ModelTransform *model, int index, const Mat4 *transform)
 {
@@ -124,10 +122,10 @@ extern "C" void Model_SetBoneMatrix(ModelTransform *model, int index, const Mat4
     if (!bone)
         return;
 
-    sceVfpuMemcpy(Model_GetBoneMatrix(model, index), transform, sizeof(Mat4));
+    sceVfpuMemcpy((unsigned int *)Model_GetBoneMatrix(model, index), (const unsigned int *)transform, sizeof(Mat4));
     Mat4 corrected = *transform;
     ApplyBoneCorrection(&corrected, bone);
-    sceVfpuMemcpy(Model_GetSkinMatrix(model, index), &corrected, sizeof(Mat4));
+    sceVfpuMemcpy((unsigned int *)Model_GetSkinMatrix(model, index), (const unsigned int *)&corrected, sizeof(Mat4));
 
     int parent = bone->parent;
     if (parent >= 0) {

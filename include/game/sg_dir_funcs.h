@@ -1,9 +1,8 @@
 #ifndef GAME_SG_DIR_FUNCS_H
 #define GAME_SG_DIR_FUNCS_H
 
-typedef struct MethodPtr MethodPtr;
-typedef struct ScreenState ScreenState;
-typedef struct ScreenStateRef ScreenStateRef;
+#include "game/screen_state.h"
+
 typedef struct SgDir SgDir;
 
 #ifdef __cplusplus
@@ -18,18 +17,18 @@ void SgDir_Finish(SgDir *dir);
 int SgDir_IsDone(void);
 void SgDir_LoadAssets(SgDir *dir);
 void SgDir_SetPhase(ScreenState *screenState, int x);
-int SgDir_StateRefEquals(void *arg0, const MethodPtr *methodPtr);
 void SgDir_StaticInit(void);
-int SgDir_Unload(SgDir *dir);
+void SgDir_Unload(SgDir *dir);
 void SgDir_Update(SgDir *dir);
 void SgDir_UpdateClose(SgDir *dir);
 void SgDir_UpdateMain(void);
 void SgDir_UpdateOpen(SgDir *menu);
 #ifdef __cplusplus
-bool SgDir_IsState(SgDir *sgDir, MethodPtr v);
+bool SgDir_IsState(ScreenState *state, ScreenStateFunc method);
 bool SgDir_Open(int selection);
-void SgDir_SetState(void *s, MethodPtr v, bool b);
-void SgDir_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force);
+void SgDir_SetState(ScreenState *state, ScreenStateFunc method, bool force);
+void SgDir_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force);
+bool SgDir_StateRefEquals(const ScreenState *state, const ScreenStateFunc *method);
 }
 #endif
 

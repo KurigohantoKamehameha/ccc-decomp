@@ -2,7 +2,7 @@
 
 extern "C" int g_DialogWindowLayer;
 
-int DialogBox_GetFrameLayer(int arg0, int arg1, int arg2, int arg3)
+int DialogBox_GetFrameLayer(void)
 {
     int ret;
     if (g_DialogWindowLayer >= 0) {

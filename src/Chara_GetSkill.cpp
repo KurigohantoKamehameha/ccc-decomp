@@ -4,7 +4,7 @@ extern "C" {
 int Chara_GetMainSkill(int, int, int, int);
 int Chara_GetSpecialSkill(int, int, int, int);
 
-void Chara_GetSkill(int actor, int index, int arg2, int arg3)
+int Chara_GetSkill(int actor, int index, int arg2, int arg3)
 {
     int temp_a2;
     int temp_a3;
@@ -15,7 +15,7 @@ void Chara_GetSkill(int actor, int index, int arg2, int arg3)
         Chara_GetMainSkill(actor, index, temp_a3, temp_a2);
         return;
     }
-    Chara_GetSpecialSkill(actor, temp_a3, temp_a2, temp_a3);
+    return Chara_GetSpecialSkill(actor, temp_a3, temp_a2, temp_a3);
 }
 
 #ifdef __cplusplus

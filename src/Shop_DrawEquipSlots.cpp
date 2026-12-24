@@ -27,11 +27,6 @@ struct __attribute__((aligned(16))) VN : Vec2WA {
     }
 };
 
-union Color {
-    int word;
-    unsigned char rgba[4];
-};
-
 struct Surf {
     Vec2WA pos;
     char p[0x10];
@@ -71,23 +66,23 @@ Entry *Equip_GetSlot1(void);
 int Equip_GetOwnedCount(Entry *);
 void Layout_DrawTextNamed(Layout *, const char *, Vec2WA *, const char *, Vec2WA *, int, int, int, unsigned char);
 void Layout_GetPartPos(Layout *, int, Vec2WA *);
-Color Layout_GetPartColorNamed(Layout *, const char *);
-void Layout_OverridePartColorNamed(Layout *, const char *, Color);
-void Shop_DrawCounter(Shop *, Vec2WA *, int, Color);
+LayoutColor Layout_GetPartColorNamed(Layout *, const char *);
+void Layout_OverridePartColorNamed(Layout *, const char *, LayoutColor);
+void Shop_DrawCounter(Shop *, Vec2WA *, int, LayoutColor);
 int Equip_FindOwned(int, int, Entry **, int *);
 int Equip_GetBoostedMpSlot0(Entry *);
 int Equip_GetBoostedMpSlot1(Entry *);
 int Equip_IsEquipped(Entry *);
 }
 
-inline void SetRgb(Color &c, int r, int g, int b)
+inline void SetRgb(LayoutColor &c, int r, int g, int b)
 {
     c.rgba[0] = r;
     c.rgba[1] = g;
     c.rgba[2] = b;
 }
 
-inline void Rgb(Color &c, unsigned int v)
+inline void Rgb(LayoutColor &c, unsigned int v)
 {
     SetRgb(c, v & 0xFF, (v >> 8) & 0xFF, (v >> 16) & 0xFF);
 }
@@ -109,7 +104,7 @@ extern "C" void Shop_DrawEquipSlots(Shop *shop)
     p.y += 23.0f;
     Layout_DrawTextNamed(&shop->lay, g_ShopFont07Part, &g_LayoutTextScale, n2, &p, 0, 3, second ? 0xFF48300D : -1, 1);
     if (first) {
-        Color c = Layout_GetPartColorNamed(&shop->lay, g_ShopSlot01Part);
+        LayoutColor c = Layout_GetPartColorNamed(&shop->lay, g_ShopSlot01Part);
         c.rgba[0] = 13;
         c.rgba[1] = 48;
         c.rgba[2] = 72;
@@ -117,7 +112,7 @@ extern "C" void Shop_DrawEquipSlots(Shop *shop)
         Layout_OverridePartColorNamed(&shop->lay, g_ShopSlot01Part, c);
     }
     if (second) {
-        Color c = Layout_GetPartColorNamed(&shop->lay, g_ShopSlot02Part);
+        LayoutColor c = Layout_GetPartColorNamed(&shop->lay, g_ShopSlot02Part);
         c.rgba[0] = 13;
         c.rgba[1] = 48;
         c.rgba[2] = 72;
@@ -126,7 +121,7 @@ extern "C" void Shop_DrawEquipSlots(Shop *shop)
     }
     VZ q;
     Layout_GetPartPos(&shop->lay, Layout_FindPart(&shop->lay, (int)g_ShopItemIcon00Part), &q);
-    Color cq = Layout_GetPartColorNamed(&shop->lay, g_ShopItemIcon00Part);
+    LayoutColor cq = Layout_GetPartColorNamed(&shop->lay, g_ShopItemIcon00Part);
     shop->a.pos = q;
     shop->a.color = cq.word;
     shop->a.flags &= ~g_SurfaceHidden;
@@ -149,7 +144,7 @@ extern "C" void Shop_DrawEquipSlots(Shop *shop)
     VZ r;
     Layout_GetPartPos(&shop->lay, Layout_FindPart(&shop->lay, (int)g_ShopSharNo0600Part), &r);
     r.x -= 12.0f;
-    Color cr = Layout_GetPartColorNamed(&shop->lay, g_ShopSharNo0600Part);
+    LayoutColor cr = Layout_GetPartColorNamed(&shop->lay, g_ShopSharNo0600Part);
     if (sel->equipSlot == 0)
         Shop_DrawCounter(shop, &r, hp, cr);
     else if (sel->equipSlot == 1)
@@ -157,7 +152,7 @@ extern "C" void Shop_DrawEquipSlots(Shop *shop)
     VZ t;
     Layout_GetPartPos(&shop->lay, Layout_FindPart(&shop->lay, (int)g_ShopSharNo0601Part), &t);
     t.x -= 12.0f;
-    Color ct = Layout_GetPartColorNamed(&shop->lay, g_ShopSharNo0601Part);
+    LayoutColor ct = Layout_GetPartColorNamed(&shop->lay, g_ShopSharNo0601Part);
     Entry *e = 0;
     int qty = 0;
     Equip_FindOwned(sel->itemCategory, sel->itemId, &e, &qty);
@@ -183,7 +178,7 @@ extern "C" void Shop_DrawEquipSlots(Shop *shop)
             Layout_DrawTextNamed(&shop->lay, g_ShopEquipSlotsFont00Part, &g_LayoutTextScale, f->name, &u, 0, 3, -1, 0);
             VZ w;
             Layout_GetPartPos(&shop->lay, Layout_FindPart(&shop->lay, (int)g_ShopItemIcon01Part), &w);
-            Color cw = Layout_GetPartColorNamed(&shop->lay, g_ShopItemIcon01Part);
+            LayoutColor cw = Layout_GetPartColorNamed(&shop->lay, g_ShopItemIcon01Part);
             shop->c.pos = w;
             shop->c.color = cw.word;
             shop->c.flags &= ~g_SurfaceHidden;

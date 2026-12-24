@@ -6,6 +6,7 @@
 #include "game/sound_funcs.h"
 #include "game/system_dialog_funcs.h"
 #include "game/title_funcs.h"
+#include "game/layout_funcs.h"
 
 struct SaveSlot {
     char pad0[0x48];

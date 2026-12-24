@@ -1,15 +1,19 @@
-#include "game/funcs.h"
+#include "game/screen_state.h"
+#include "game/file_ref_funcs.h"
+#include "game/gallery_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/tex_bank_funcs.h"
 
-typedef struct Assets
-{
+typedef struct Assets {
     void *a, *b;
 } Assets;
 
 extern Assets g_GalleryText;
 extern char s_interface_gallery_gallery_data_dat[1], s_interface_gallery_gallery_mot_mob[1],
-    s_interface_gallery_gallery_tex_txb[1], s_interface_gallery_msg_bin[1], Gallery_Unload_method[1],
-    Gallery_UpdateOpen_method[1];
-extern void Gallery_SetState(void *, char *, void *), FileRef_Set(void *, void *, void *);
+    s_interface_gallery_gallery_tex_txb[1], s_interface_gallery_msg_bin[1];
+extern const ScreenStateFunc Gallery_Unload_method;
+extern const ScreenStateFunc Gallery_UpdateOpen_method;
 
 void Gallery_LoadAssets(char *s)
 {

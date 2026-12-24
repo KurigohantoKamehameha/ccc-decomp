@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int Frame_Begin(void);
+void Frame_Begin(void);
 void Frame_End(void);
 void Frame_Run(void);
 void Frame_SetEffectsBeforeUi(unsigned char x);

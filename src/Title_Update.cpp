@@ -3,6 +3,7 @@
 #include "game/title_funcs.h"
 #include "game/effect_funcs.h"
 #include "game/mob_funcs.h"
+#include "game/layout_funcs.h"
 
 struct Ent {
     int id, start, end;

@@ -40,11 +40,6 @@ struct __attribute__((aligned(16))) Pos {
     }
 };
 
-union Color {
-    int word;
-    unsigned char rgba[4];
-};
-
 struct Surf0 {
     Pos pos;
     char p[0x10];
@@ -128,11 +123,11 @@ void Layout_ShowPartNamed(Layout *, const char *, bool);
 int Layout_GetPartPriorityNamed(Layout *, const char *);
 void Layout_SetPartPriorityNamed(Layout *, const char *, int);
 void Layout_SetPartNamed(Layout *, const char *, int);
-Color Layout_GetPartColor(Layout *, int);
-void Layout_SetPartColor(Layout *, int, Color);
+LayoutColor Layout_GetPartColor(Layout *, int);
+void Layout_SetPartColor(Layout *, int, LayoutColor);
 void Layout_Draw(Layout *);
 void Layout_GetPartPos(Layout *, int, Pos *);
-Color Layout_GetPartColorNamed(Layout *, const char *);
+LayoutColor Layout_GetPartColorNamed(Layout *, const char *);
 int Number_CountDigits(int);
 void Layout_SetPartOffsetNamed(Layout *, const char *, Pos *);
 void Layout_DrawText(Layout *, Pos *, Pos *, const char *, int, int, int);
@@ -145,7 +140,7 @@ struct Info : R {
     ~Info() { SgEntry_Dtor((AssetSelection *)this, 2); }
 };
 
-inline int Shade(Color &c)
+inline int Shade(LayoutColor &c)
 {
     return c.rgba[1] << 8 | c.rgba[0] | c.rgba[2] << 16 | (c.rgba[3] < 0x96 ? c.rgba[3] << 24 : 0x96000000);
 }
@@ -232,7 +227,7 @@ extern "C" void MainMenu_Draw(MainMenuView *menu)
         }
         {
             int part = Layout_FindPart(l2, (int)s_main_cgr_01);
-            Color pc = Layout_GetPartColor(l2, part);
+            LayoutColor pc = Layout_GetPartColor(l2, part);
             if (Flag_Get(0x43)) {
                 pc.rgba[0] = 0x1E;
                 pc.rgba[1] = 0x5A;
@@ -252,7 +247,7 @@ extern "C" void MainMenu_Draw(MainMenuView *menu)
                 p.y -= (float)(h >> 1);
                 menu->s370.pos = p;
                 menu->s370.priority = Layout_GetPartPriorityNamed(lay, g_MainMenuMainTrigger00Part);
-                Color c = Layout_GetPartColorNamed(lay, g_MainMenuMainTrigger00Part);
+                LayoutColor c = Layout_GetPartColorNamed(lay, g_MainMenuMainTrigger00Part);
                 SetFade(menu->s370, c.word);
                 Surface_Draw((Surface *)&menu->s370);
             }
@@ -263,7 +258,7 @@ extern "C" void MainMenu_Draw(MainMenuView *menu)
             Surface_SetResource((Surface *)&menu->s2D0, MainMenuPacks_GetPartnerImage());
             menu->s2D0.pos = p;
             menu->s2D0.priority = Layout_GetPartPriorityNamed(l2, g_MainMenuMainServantImgPart);
-            Color c = Layout_GetPartColorNamed(l2, g_MainMenuSharNo0001Part);
+            LayoutColor c = Layout_GetPartColorNamed(l2, g_MainMenuSharNo0001Part);
             menu->s2D0.color = c.word;
             Surface_Draw((Surface *)&menu->s2D0);
             {
@@ -272,13 +267,13 @@ extern "C" void MainMenu_Draw(MainMenuView *menu)
                 Surface_SetResource((Surface *)&menu->s320, MainMenuPacks_GetPlayerImage());
                 menu->s320.pos = p;
                 menu->s320.priority = Layout_GetPartPriorityNamed(l2, g_MainMenuMainMasterImgPart);
-                Color c = Layout_GetPartColorNamed(l2, g_MainMenuSharNo0002Part);
+                LayoutColor c = Layout_GetPartColorNamed(l2, g_MainMenuSharNo0002Part);
                 menu->s320.color = c.word;
                 Surface_Draw((Surface *)&menu->s320);
             }
         }
         {
-            Color c = Layout_GetPartColorNamed(l2, g_MainMenuSharNo0100Part);
+            LayoutColor c = Layout_GetPartColorNamed(l2, g_MainMenuSharNo0100Part);
             int val = g_Save.player.money;
             int n = Number_CountDigits(val);
             Pos size(19.0f, 19.0f);
@@ -290,7 +285,7 @@ extern "C" void MainMenu_Draw(MainMenuView *menu)
             Layout_SetPartOffsetNamed(l2, g_MainMenuMainMoneyPart, &q);
         }
         {
-            Color c = Layout_GetPartColorNamed(l2, g_MainMenuFont00Part);
+            LayoutColor c = Layout_GetPartColorNamed(l2, g_MainMenuFont00Part);
             Pos p(0.0f, 0.0f);
             Layout_GetPartPos(l2, Layout_FindPart(l2, (int)g_MainMenuFont00Part), &p);
             p.x -= 8.0f;
@@ -309,7 +304,7 @@ extern "C" void MainMenu_Draw(MainMenuView *menu)
             Pos a(0.0f, 0.0f);
             Layout_GetPartPos(l2, Layout_FindPart(l2, (int)g_MainMenuSharNo0000Part), &a);
             Pos b(a);
-            Color c = Layout_GetPartColorNamed(l2, g_MainMenuSharNo0000Part);
+            LayoutColor c = Layout_GetPartColorNamed(l2, g_MainMenuSharNo0000Part);
             t.x = a.x - 42.0f;
             t.y = a.y;
             menu->s1E0.pos = t;
@@ -328,7 +323,7 @@ extern "C" void MainMenu_Draw(MainMenuView *menu)
             Layout_ShowPartNamed(l2, g_MainMenuMainHpGatePart, false);
             Pos p(0.0f, 0.0f);
             Layout_GetPartPos(l2, Layout_FindPart(l2, (int)g_MainMenuMainHpGatePart), &p);
-            Color gc = Layout_GetPartColorNamed(l2, g_MainMenuMainHpGatePart);
+            LayoutColor gc = Layout_GetPartColorNamed(l2, g_MainMenuMainHpGatePart);
             float r = v1 <= 0 ? 0.0f : (float)v2 / (float)v1;
             Gauge_SetRate(&menu->g3C0, r);
             Gauge_SetPos(&menu->g3C0, (const Pos2W *)&p);
@@ -341,7 +336,7 @@ extern "C" void MainMenu_Draw(MainMenuView *menu)
             Pos a(0.0f, 0.0f);
             Layout_GetPartPos(l2, Layout_FindPart(l2, (int)g_MainMenuSharNo0001Part2), &a);
             Pos b(a);
-            Color c = Layout_GetPartColorNamed(l2, g_MainMenuSharNo0001Part2);
+            LayoutColor c = Layout_GetPartColorNamed(l2, g_MainMenuSharNo0001Part2);
             t.x = a.x - 42.0f;
             t.y = a.y;
             menu->s230.pos = t;
@@ -360,7 +355,7 @@ extern "C" void MainMenu_Draw(MainMenuView *menu)
             Layout_ShowPartNamed(l2, g_MainMenuMainMpGage00Part, false);
             Pos p(0.0f, 0.0f);
             Layout_GetPartPos(l2, Layout_FindPart(l2, (int)g_MainMenuMainMpGage00Part), &p);
-            Color gc = Layout_GetPartColorNamed(l2, g_MainMenuMainMpGage00Part);
+            LayoutColor gc = Layout_GetPartColorNamed(l2, g_MainMenuMainMpGage00Part);
             float r = v1 <= 0 ? 0.0f : (float)v2 / (float)v1;
             Gauge_SetRate(&menu->g400, r);
             Gauge_SetPos(&menu->g400, (const Pos2W *)&p);
@@ -373,7 +368,7 @@ extern "C" void MainMenu_Draw(MainMenuView *menu)
             Pos a(0.0f, 0.0f);
             Layout_GetPartPos(l2, Layout_FindPart(l2, (int)g_MainMenuSharNo0002Part2), &a);
             Pos b(a);
-            Color c = Layout_GetPartColorNamed(l2, g_MainMenuSharNo0002Part2);
+            LayoutColor c = Layout_GetPartColorNamed(l2, g_MainMenuSharNo0002Part2);
             t.x = b.x - 42.0f;
             t.y = b.y;
             menu->s280.pos = t;
@@ -394,7 +389,7 @@ extern "C" void MainMenu_Draw(MainMenuView *menu)
             Layout_ShowPartNamed(l2, g_MainMenuMainMpGage01Part, false);
             Pos p(0.0f, 0.0f);
             Layout_GetPartPos(l2, Layout_FindPart(l2, (int)g_MainMenuMainMpGage01Part), &p);
-            Color gc = Layout_GetPartColorNamed(l2, g_MainMenuMainMpGage01Part);
+            LayoutColor gc = Layout_GetPartColorNamed(l2, g_MainMenuMainMpGage01Part);
             float r = v1 <= 0 ? 0.0f : (float)v2 / (float)v1;
             Gauge_SetRate(&menu->g440, r);
             Gauge_SetPos(&menu->g440, (const Pos2W *)&p);

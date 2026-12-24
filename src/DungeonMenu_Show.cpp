@@ -11,7 +11,7 @@ int DungeonMenu_Show(void)
 {
     if (!g_DungeonMenu)
         return 0;
-    Task_SetEnabled((Bpt *)g_DungeonMenu, 1);
+    Task_SetEnabled((Task *)g_DungeonMenu, 1);
     int r = 1;
     g_DungeonMenu->step = 0;
     g_DungeonMenu->helpMode = g_DungeonMenu->tab = r;

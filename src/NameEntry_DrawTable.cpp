@@ -5,17 +5,12 @@
 #include "game/string_list_funcs.h"
 #include "game/selection_parts.h"
 extern "C" {
-union Color {
-    int word;
-    unsigned char rgba[4];
-};
-
 extern const char s_tab_font00[1], s_font_00_4[1];
 extern int g_NameEntryTableReady0, g_NameEntryTableReady1, g_NameEntryTableReady2;
 extern Pos2W g_NameEntryTablePos0, g_NameEntryTablePos1, g_NameEntryTablePos2;
 void Layout_GetPartPos(Layout *, int, Pos2W *);
-Color Layout_GetPartColor(Layout *, int);
-void Layout_DrawText(Layout *, Pos2W *, Pos2W *, const char *, Color, int, int);
+LayoutColor Layout_GetPartColor(Layout *, int);
+void Layout_DrawText(Layout *, Pos2W *, Pos2W *, const char *, LayoutColor, int, int);
 void Vfpu_Vec2Add(Pos2W *, const Pos2W *, const Pos2W *);
 }
 
@@ -31,7 +26,7 @@ inline void AddTo(Pos2W &d, const Pos2W &b)
     d = Add(d, b);
 }
 
-inline void SetRgb(Color &c, int r, int g, int b)
+inline void SetRgb(LayoutColor &c, int r, int g, int b)
 {
     c.rgba[0] = r;
     c.rgba[1] = g;
@@ -45,7 +40,7 @@ inline void AddP(Pos2W *d, const Pos2W *b)
 
 void NameEntry_DrawTable(NameEntry *entry, bool a, void *b)
 {
-    Color c = Layout_GetPartColor(&entry->layout, Layout_FindPart(&entry->layout, (int)s_tab_font00));
+    LayoutColor c = Layout_GetPartColor(&entry->layout, Layout_FindPart(&entry->layout, (int)s_tab_font00));
     unsigned char alpha = c.rgba[3];
     if (!entry->strings)
         return;
@@ -86,7 +81,7 @@ void NameEntry_DrawTable(NameEntry *entry, bool a, void *b)
     if (cur > 0)
         sel = entry->tab + (cur - 1) / 5 * 5 + idx;
     if (mode == 0 || mode == 1) {
-        Color k1;
+        LayoutColor k1;
         for (int col = 0; col < 4; col++) {
             int arows = 5;
             if (col >= 3)
@@ -126,7 +121,7 @@ void NameEntry_DrawTable(NameEntry *entry, bool a, void *b)
             q.y = p.y;
         }
     } else if (mode == 2) {
-        Color k2;
+        LayoutColor k2;
         for (int col = 0; col < 4; col++) {
             for (int r = 0; r < 5; r++) {
                 k2.rgba[3] = alpha;

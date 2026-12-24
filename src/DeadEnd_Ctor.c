@@ -1,13 +1,12 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/dead_end.h"
+#include "game/dead_end_funcs.h"
+#include "game/surface_funcs.h"
+#include "game/task_funcs.h"
 
 extern int DeadEnd_LoadPack_method;
 extern int g_RootTask;
 extern int DeadEnd_vtable;
-int Task_SetPriority();
 int DeadEndState_Ctor();
-int DeadEnd_SetState();
 
 unsigned int *DeadEnd_Ctor(DeadEnd *end, unsigned int param_2, unsigned int kind)
 {

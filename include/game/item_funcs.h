@@ -2,6 +2,7 @@
 #define GAME_ITEM_FUNCS_H
 
 typedef struct ItemParam ItemParam;
+typedef struct ItemView ItemView;
 
 #ifdef __cplusplus
 extern "C" {
@@ -10,6 +11,7 @@ int Item_Count(void);
 int Item_CountOwned(void);
 int Item_CountOwnedInCategory(int cat);
 ItemParam *Item_Find(int a, int b);
+int Item_FindOwned(int group, int id, const ItemView **entry, int *quantity);
 ItemParam *Item_GetByIndex(unsigned int id);
 int Item_GetIconImage(int arg0, int arg1);
 int Item_GetIconKind(int kind, int id);

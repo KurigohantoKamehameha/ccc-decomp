@@ -47,11 +47,11 @@ extern char s_shab_pay_01[1], s_E_RED_01[1], s_E_RED_02[1], D_08A2037C[1];
 
 void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
 {
-    Task_SetEnabled((Bpt *)self, mode);
+    Task_SetEnabled((Task *)self, mode);
     Iter it;
     for (it = Iter(((Node *)self->children)->next); it != Iter(((Node *)self->children)); ++it) {
         if (it->obj)
-            Task_SetEnabled((Bpt *)it->obj, mode);
+            Task_SetEnabled((Task *)it->obj, mode);
     }
     Chara_SetTaskEnabled(mode);
     ScreenFx_SaveOrRestore(mode);

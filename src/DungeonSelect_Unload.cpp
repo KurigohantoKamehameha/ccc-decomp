@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/dungeon_select_funcs.h"
 #include "game/file_funcs.h"
 #include "game/layout_funcs.h"
@@ -9,8 +10,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int DungeonSelect_SetState(void *, int *, int);
-extern int D_089BC790;
+extern const ScreenStateFunc D_089BC790;
 extern int g_Sound;
 
 void DungeonSelect_Unload(void *arg0)
@@ -23,7 +23,7 @@ void DungeonSelect_Unload(void *arg0)
     ResTable_Remove(0x42E);
     LayoutRes_Unload(0x42F);
     LayoutRes_Unload(0x42E);
-    DungeonSelect_SetState(((void *)((signed char *)arg0 + 0x110)), &D_089BC790, 0);
+    DungeonSelect_SetState((ScreenState *)(void *)((signed char *)arg0 + 0x110), D_089BC790, 0);
 }
 
 #ifdef __cplusplus

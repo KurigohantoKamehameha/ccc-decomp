@@ -1,9 +1,11 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/gallery_screen.h"
 #include "game/vec_copy.h"
 #include "game/state_prop.h"
 #include "game/chunk_funcs.h"
 #include "game/surface_funcs.h"
+#include "game/gallery_funcs.h"
 
 union Un {
     struct {
@@ -29,32 +31,34 @@ struct Mgr {
 
 extern "C" {
 extern Mgr *g_Gallery;
-extern const MethodValue Gallery_UpdateOpen_method, Gallery_UpdateSelect_method, Gallery_UpdatePrevPage_method,
-    Gallery_UpdateNextPage_method, Gallery_UpdateView_method, Gallery_UpdateMovie_method, Gallery_UpdateClose_method;
+extern const ScreenStateFunc Gallery_UpdateOpen_method;
+extern const ScreenStateFunc Gallery_UpdateSelect_method;
+extern const ScreenStateFunc Gallery_UpdatePrevPage_method;
+extern const ScreenStateFunc Gallery_UpdateNextPage_method;
+extern const ScreenStateFunc Gallery_UpdateView_method;
+extern const ScreenStateFunc Gallery_UpdateMovie_method;
+extern const ScreenStateFunc Gallery_UpdateClose_method;
 extern const char *const g_GallerySampleParts[6];
 extern const char *g_GalleryHelp00Part, *g_GalleryHelp01Part;
 extern float g_LayoutTextOffsetY;
 extern Pos2 g_LayoutTextScale;
-bool Gallery_IsState(void *, const MethodValue &);
 void Layout_SetPartAlphaNamed(Layout *, const char *, unsigned int);
 void Layout_Draw(Layout *);
-bool Gallery_IsEntryUnlocked(GalleryScreen *, int, int);
-bool Gallery_IsEntryAlwaysShown(GalleryScreen *, int, int);
 void Layout_ShowPartNamed(Layout *, const char *, bool);
 void Layout_DrawTextNamed(
     Layout *, const char *, const Pos2 *, const char *, const Pos2 *, int, unsigned int, unsigned int, unsigned char);
 }
 
-extern "C" void Gallery_Draw(GalleryScreen *screen)
+void Gallery_Draw(GalleryScreen *screen)
 {
     Info info(g_Gallery->info);
-    if (Gallery_IsState(((char *)&screen->state), Gallery_UpdateOpen_method) ||
-        Gallery_IsState(((char *)&screen->state), Gallery_UpdateSelect_method) ||
-        Gallery_IsState(((char *)&screen->state), Gallery_UpdatePrevPage_method) ||
-        Gallery_IsState(((char *)&screen->state), Gallery_UpdateNextPage_method) ||
-        Gallery_IsState(((char *)&screen->state), Gallery_UpdateView_method) ||
-        Gallery_IsState(((char *)&screen->state), Gallery_UpdateMovie_method) ||
-        Gallery_IsState(((char *)&screen->state), Gallery_UpdateClose_method)) {
+    if (Gallery_IsState(&screen->state, Gallery_UpdateOpen_method) ||
+        Gallery_IsState(&screen->state, Gallery_UpdateSelect_method) ||
+        Gallery_IsState(&screen->state, Gallery_UpdatePrevPage_method) ||
+        Gallery_IsState(&screen->state, Gallery_UpdateNextPage_method) ||
+        Gallery_IsState(&screen->state, Gallery_UpdateView_method) ||
+        Gallery_IsState(&screen->state, Gallery_UpdateMovie_method) ||
+        Gallery_IsState(&screen->state, Gallery_UpdateClose_method)) {
         int id;
         if (info.h) {
             id = info.Index();
@@ -88,7 +92,7 @@ extern "C" void Gallery_Draw(GalleryScreen *screen)
                 &Pos2(0.0f, g_LayoutTextOffsetY + 1.0f), 0, 3, 0xFFFFFFFF, 0);
         } else
             Layout_ShowPartNamed(&screen->layout, g_GalleryHelp00Part, false);
-        if (Gallery_IsState(((char *)&screen->state), Gallery_UpdateView_method))
+        if (Gallery_IsState(&screen->state, Gallery_UpdateView_method))
             Surface_Draw(&screen->image);
     }
 }

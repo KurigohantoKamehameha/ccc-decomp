@@ -2,8 +2,6 @@
 #include "game/info_matrix_funcs.h"
 
 extern "C" {
-int InfoMatrix_UpdateDetail(...);
-
 void InfoMatrix_UpdateMain(InfoMatrix *matrix)
 {
     int iVar1;
@@ -15,7 +13,7 @@ void InfoMatrix_UpdateMain(InfoMatrix *matrix)
             return;
         }
     } else if (iVar1 < 3) {
-        InfoMatrix_UpdateDetail(matrix);
+        InfoMatrix_UpdateDetail((InfoMatrixView *)matrix);
     }
     return;
 }

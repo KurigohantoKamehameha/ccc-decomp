@@ -1,12 +1,18 @@
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/screen_state.h"
 #include "game/osioki.h"
+#include "game/effect_system_funcs.h"
+#include "game/file_buf_funcs.h"
+#include "game/file_funcs.h"
+#include "game/file_ref_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/osioki_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/tex_bank_funcs.h"
 extern void *g_Sound;
-extern char Osioki_ReleasePack_method[1];
+extern const ScreenStateFunc Osioki_ReleasePack_method;
 extern int g_OsiokiText[2];
-extern int EffectSystem_Close();
-extern int EffectSystem_RemovePack();
-extern int Osioki_SetState();
 
 void Osioki_Unload(Osioki *screen)
 

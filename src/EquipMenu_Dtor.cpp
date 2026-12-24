@@ -11,7 +11,6 @@
 #include "game/surface_funcs.h"
 #include "game/task_funcs.h"
 extern "C" char EquipMenu_vtable[1];
-extern "C" void Layout_Dtor(void *, int);
 extern "C" void __vec_delete(void *, int, int, void *, int, int);
 
 void EquipMenu_Dtor(EquipMenu *menu, int f)
@@ -23,7 +22,7 @@ void EquipMenu_Dtor(EquipMenu *menu, int f)
         FileBuf_Dtor((int)((char *)&menu->text), 2);
         EquipMenuState_Dtor(((char *)&menu->state), 2);
         ListCursor_Dtor(((char *)&menu->cursor), 2);
-        Layout_Dtor(((char *)&menu->indicator), 2);
+        Layout_Dtor(&menu->indicator, 2);
         __vec_delete(((char *)&menu->skillIcons), 2, 0x50, Surface_Dtor, 0, 0);
         __vec_delete(((char *)&menu->listEquippedMarks), 6, 0x50, Surface_Dtor, 0, 0);
         __vec_delete(((char *)&menu->listIcons), 6, 0x50, Surface_Dtor, 0, 0);

@@ -9,7 +9,7 @@ struct S1 {
 extern "C" int g_AssetModelCount;
 extern "C" S1 *g_AssetModels;
 
-int AssetTable_GetModel(int p0, int arg1, int arg2, int arg3)
+int AssetTable_GetModel(int p0)
 {
     int ret;
     if ((p0 < g_AssetModelCount) == 0) {

@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/poem_task.h"
 #include "game/effect_follow_funcs.h"
@@ -5,9 +6,7 @@
 #include "game/poem_task_funcs.h"
 
 extern "C" {
-extern char D_089BD5D8[1];
-
-void PoemTask_SetState(void *, const char *, int);
+extern const ScreenStateFunc D_089BD5D8;
 
 void PoemTask_UpdateOpen(PoemTask *poemTask)
 {
@@ -25,7 +24,7 @@ void PoemTask_UpdateOpen(PoemTask *poemTask)
         break;
     case 2:
         EffectFollow_ClearTarget();
-        PoemTask_SetState(poemTask->state, D_089BD5D8, 0);
+        PoemTask_SetState((ScreenState *)poemTask->state, D_089BD5D8, 0);
         break;
     }
 }

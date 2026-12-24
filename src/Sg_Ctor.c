@@ -1,26 +1,25 @@
-#include "game/funcs.h"
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/sg.h"
+#include "game/event_funcs.h"
+#include "game/fade_rect_funcs.h"
+#include "game/int_ring_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/load_screen_funcs.h"
+#include "game/scroll_bar_funcs.h"
+#include "game/sg_asset_funcs.h"
+#include "game/sg_funcs.h"
+#include "game/sg_item_funcs.h"
+#include "game/sg_lines_funcs.h"
+#include "game/sg_list_funcs.h"
+#include "game/sg_text_funcs.h"
+#include "game/task_funcs.h"
 
-extern int Sg_LoadPack_method;
+extern const ScreenStateFunc Sg_LoadPack_method;
 extern int g_RootTask;
 extern int Sg_vtable;
-int Layout_Ctor();
-int LoadScreen_SetMode();
-int ScrollBar_Ctor();
-int SgItem_Ctor();
-int SgLines_Ctor();
-int SgText_Ctor();
-int SgAsset_Init();
-int SgList_Ctor();
-int Layout_Init();
-int FadeRect_Ctor();
-int Event_SetCurrentBusy();
-int Task_SetPriority();
 int __vec_new();
 int SgState_Ctor();
-int Sg_SetState();
-int IntRing_Ctor();
 
 int Sg_Ctor(Sg *sg, unsigned int param_2, unsigned int param_3)
 {
@@ -53,7 +52,7 @@ int Sg_Ctor(Sg *sg, unsigned int param_2, unsigned int param_3)
     Event_SetCurrentBusy();
     Task_AddChild(g_RootTask, sg);
     Task_SetPriority(sg, 7);
-    Sg_SetState((char *)&sg->state, &Sg_LoadPack_method, 0);
+    Sg_SetState((char *)&sg->state, Sg_LoadPack_method, 0);
     LoadScreen_SetMode(0);
     return sg;
 }

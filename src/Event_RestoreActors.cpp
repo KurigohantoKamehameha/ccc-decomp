@@ -28,7 +28,6 @@ unsigned char CharaPack_GetAltData(int);
 void CharaPack_ResetBySecondaryId(int);
 void CharaPack_Spawn(int, int, int, int, int, int, unsigned char, void *, int, int, int, int, int, int, unsigned char,
     unsigned char, unsigned char, unsigned char, unsigned char);
-const char *Chara_GetSlot(int);
 CharaPackInfo *CharaPack_FindByCharaId(int);
 void CharaPack_Release2ByCharaId(int);
 }
@@ -88,7 +87,7 @@ void Event_RestoreActors(Event *event)
                 Actor_SetPosVec(a, &pos);
                 Actor_SetRotationVec(a, &rot);
                 if (!((Q *)event)->keepActorsVisible)
-                    Actor_ShowByName(Chara_GetSlot(((Q *)event)->e[i].id), 0);
+                    Actor_ShowByName((const char *)Chara_GetSlot(((Q *)event)->e[i].id), 0);
             }
         } else {
             CharaPackInfo *t = CharaPack_FindByCharaId(((Q *)event)->e[i].id);

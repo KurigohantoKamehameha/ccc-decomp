@@ -1,5 +1,5 @@
-#include "game/protos.h"
 #include "game/types.h"
+#include "game/vfpu_funcs.h"
 
 static inline void MultiplyAttachment(Mat4 *out, const Mat4 *local, const Mat4 *world)
 {

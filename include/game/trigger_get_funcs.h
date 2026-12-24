@@ -13,7 +13,7 @@ int TriggerGet_IsOpen(void);
 void TriggerGet_LoadAssets(TriggerGet *triggerGet);
 void TriggerGet_Open(void);
 void TriggerGet_PlaySe(TriggerGet *triggerGet);
-int TriggerGet_ReleasePack(TriggerGet *triggerGet);
+void TriggerGet_ReleasePack(TriggerGet *triggerGet);
 void TriggerGet_RequestPack(TriggerGet *triggerGet);
 void TriggerGet_Update(TriggerGet *triggerGet);
 #ifdef __cplusplus

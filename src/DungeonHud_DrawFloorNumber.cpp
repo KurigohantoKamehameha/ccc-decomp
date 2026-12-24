@@ -4,11 +4,7 @@
 #include "game/dungeon_hud_funcs.h"
 #include "game/layout_mob_funcs.h"
 #include "game/area_funcs.h"
-
-union Color {
-    int v;
-    unsigned char c[4];
-};
+#include "game/layout_funcs.h"
 
 struct Part {
     char p[0x34];
@@ -16,7 +12,7 @@ struct Part {
     char q[0x1C];
     float y;
     char r[0x12C];
-    Color col;
+    LayoutColor col;
 };
 
 extern "C" int Number_CountDigits(int);
@@ -33,7 +29,7 @@ void DungeonHud_DrawFloorNumber(DungeonHud *dungeonHud)
         int n = g_GameState.area;
         if (n != 0x3B) {
             LayoutMob_ShowPartNamed((Mob *)dungeonHud->statusMob, (int)D_08A29410, 1);
-            Color c = p->col;
+            LayoutColor c = p->col;
             int v;
             if (n == 0x70 || n == 0x6E || n == 0x49)
                 n = 0;
@@ -44,7 +40,7 @@ void DungeonHud_DrawFloorNumber(DungeonHud *dungeonHud)
             Pos2 pos(p->x, p->y);
             pos.x += size.x * 0.5f + 4.0f;
             int z = d < 2;
-            Number_DrawEx(D_089BBD58, &size, &pos, n, d, 0, c.v, 0, 5, z, c.v);
+            Number_DrawEx(D_089BBD58, &size, &pos, n, d, 0, c.word, 0, 5, z, c.word);
         }
     }
 }

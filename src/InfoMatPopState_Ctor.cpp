@@ -1,7 +1,7 @@
 #include "game/screen_state.h"
 #include "game/info_mat_pop_state_funcs.h"
 
-extern "C" MethodPtr D_089B71F0;
+extern "C" ScreenStateFunc D_089B71F0;
 
 ScreenState *InfoMatPopState_Ctor(ScreenState *screenState)
 {

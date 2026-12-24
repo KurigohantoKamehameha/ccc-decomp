@@ -23,7 +23,6 @@ struct BattleView : Battle {
 extern "C" {
 extern float g_HudMpDrain;
 extern void *g_Sound;
-void BattleHud_UpdateSupport(BattleHud *);
 }
 
 inline void Se(int id, bool ch)
@@ -85,7 +84,7 @@ void BattleHud_Update(BattleHud *hud)
         hud->blinkTimer[4] = 0.0f;
     }
     if (hud->supportFlags & 1)
-        BattleHud_UpdateSupport(hud);
+        BattleHud_UpdateSupport((BattleHudView *)hud);
     BattleView *b = (BattleView *)Battle_Get();
     if (b && b->Ptr(0)->mpUsed > 0 && hud->cmdPanelKind != 3) {
         g_HudMpDrain += (Chara_GetMpPercent((*b->units)->actor)) - BattleUnit_MpPercent(0);

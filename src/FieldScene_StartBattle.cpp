@@ -1,4 +1,3 @@
-#include "game/funcs.h"
 #include "game/field_scene.h"
 #include "game/actor_funcs.h"
 #include "game/save.h"
@@ -6,12 +5,12 @@
 #include "game/field_scene_funcs.h"
 #include "game/enemy_id_funcs.h"
 #include "game/chara_funcs.h"
+#include "game/event_funcs.h"
+#include "game/sound_funcs.h"
 extern "C" {
 extern void *g_Sound;
-extern void Sound_StopStream(void *);
 extern void FieldEffect_Delete(void);
 extern int CharaParam_FindIndex(void);
-extern void Event_ReleaseRes(void *);
 }
 
 void FieldScene_StartBattle(FieldScene *fieldScene, Actor *actor, Actor *actor2, int a3, int a4, float arg5)
@@ -19,7 +18,7 @@ void FieldScene_StartBattle(FieldScene *fieldScene, Actor *actor, Actor *actor2,
     if (fieldScene->flags & 0x400) {
         return;
     }
-    Sound_StopStream(g_Sound);
+    Sound_StopStream((Sound *)g_Sound);
     ActorMgr_DeleteStepEffects();
     if (actor2->fx) {
         FieldEffect_Delete();
@@ -110,7 +109,7 @@ void FieldScene_StartBattle(FieldScene *fieldScene, Actor *actor, Actor *actor2,
     if (a4) {
         void *ev = (void *)(Event_Get());
         if (ev) {
-            Event_ReleaseRes(ev);
+            Event_ReleaseRes((Event *)ev);
         }
     }
     fieldScene->battle.battleId = -1;

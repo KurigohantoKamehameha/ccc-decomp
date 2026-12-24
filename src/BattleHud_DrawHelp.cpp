@@ -3,27 +3,19 @@
 #include "game/vec_copy.h"
 #include "game/battle_hud_funcs.h"
 #include "game/hud_help_funcs.h"
-#include "game/selection_parts.h"
 #include "game/digits_funcs.h"
 #include "game/battle_funcs.h"
 #include "game/text_funcs.h"
 #include "game/tex_bank_funcs.h"
-
-union LocalColor {
-    struct {
-        unsigned char r, g, b, a;
-    };
-
-    int v;
-};
+#include "game/layout_funcs.h"
 
 struct LocalSurface {
     Pos2 pos;
     char p[0x10];
-    LocalColor col;
+    LayoutColor col;
     char q[0x20];
 
-    void Set(LocalColor k) { col.v = k.v; }
+    void Set(LayoutColor k) { col.word = k.word; }
 
     virtual ~LocalSurface();
     virtual void Draw();
@@ -45,8 +37,6 @@ struct Hud {
 };
 
 extern "C" {
-LocalColor Layout_GetPartColorNamed(Layout *, const char *);
-LocalColor Layout_GetPartColor(Layout *, int);
 extern const char s_dmg_no[1], s_help_icon[1], s_damage_pc[1], s_damage_enm[1], s_skl_font_pc[1], s_skl_font_enm[1],
     s_help_font[1], g_BattleHelpText[1];
 extern bool g_BattleHelpVisible;
@@ -58,12 +48,6 @@ extern struct Nn {
 } g_BattleHelpValue;
 
 extern int g_BattleHelpMode, g_BattleHelpImage, g_BattleHelpSide, g_LayoutHidden;
-void Layout_ClearFlags(Layout *, int);
-void Layout_SetFlags(Layout *, int);
-void Layout_PlayMotion(Layout *, int, int, int);
-bool Layout_IsMotionStop(Layout *);
-void Layout_GetPartPos(Layout *, int, Pos2 *);
-void Layout_ShowPartNamed(Layout *, const char *, bool);
 }
 
 inline int Digits(int n)
@@ -81,7 +65,7 @@ void BattleHud_DrawHelp(void)
     if (!s)
         return;
     Layout *l480 = (Layout *)s->l480;
-    LocalColor c = Layout_GetPartColorNamed(l480, s_dmg_no);
+    LayoutColor c = Layout_GetPartColorNamed(l480, s_dmg_no);
     Pos3 at(240.0f, 248.0f, 0.0f);
     Layout *l60;
     const char *nm;
@@ -115,18 +99,18 @@ void BattleHud_DrawHelp(void)
                     continue;
                 on[i] = true;
             }
-            BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.v, 0, 0, d[i] + 0x1090002, 0, 14, true, true);
+            BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.word, 0, 0, d[i] + 0x1090002, 0, 14, true, true);
             p.x += w;
         }
         if (g_BattleHelpSide == 0) {
-            LocalColor t = Layout_GetPartColorNamed(l480, s_damage_pc);
+            LayoutColor t = Layout_GetPartColorNamed(l480, s_damage_pc);
             c.r = t.r;
             c.g = t.g;
             c.b = t.b;
             if (stage == 0 || stage == 6)
                 c.a = 255;
         } else if (g_BattleHelpSide == 1) {
-            LocalColor t = Layout_GetPartColorNamed(l480, s_damage_enm);
+            LayoutColor t = Layout_GetPartColorNamed(l480, s_damage_enm);
             c.r = t.r;
             c.g = t.g;
             c.b = t.b;
@@ -135,7 +119,7 @@ void BattleHud_DrawHelp(void)
         }
         int z = g_BattleHelpSide;
         LocalSurface *f = &s->surf[z];
-        f->col.v = c.v;
+        f->col.word = c.word;
         s->surf[z].Draw();
     }
     switch (s->msg.frame) {
@@ -154,26 +138,28 @@ void BattleHud_DrawHelp(void)
         break;
     }
     if (s->msg.frame >= 0 && s->msg.fC != 2) {
-        int part = Layout_FindPart(l480, (int)(s->msg.side == 0 ? s_skl_font_pc : s_skl_font_enm));
+        int part = Layout_FindPart(l480, (const char *)(int)(s->msg.side == 0 ? s_skl_font_pc : s_skl_font_enm));
         Pos2 p(0.0f, 0.0f);
-        Layout_GetPartPos(l480, part, &p);
+        Layout_GetPartPos(l480, part, (Vec2 *)&p);
         if (s->msg.side == 1) {
             int tw = Text_Measure(g_BattleHelpText, 15, -1);
             p.x -= (float)tw;
             p.x += 15.0f;
         }
-        LocalColor t = Layout_GetPartColor(l480, part);
-        Text_DrawFormatted(p.x, p.y, 15, 15, 4, 2, -1, 0x63, g_BattleHelpText, 16, t.v, 1.0f, 1.0f, 0, 0x200000, 0, 14, 0, 0);
+        LayoutColor t = Layout_GetPartColor(l480, part);
+        Text_DrawFormatted(
+            p.x, p.y, 15, 15, 4, 2, -1, 0x63, g_BattleHelpText, 16, t.word, 1.0f, 1.0f, 0, 0x200000, 0, 14, 0, 0);
     }
     Layout_ShowPartNamed(l60, nm, false);
     if (g_BattleHelpMode & 2) {
-        int part = Layout_FindPart(l60, (int)s_help_font);
-        LocalColor t = Layout_GetPartColor(l60, part);
-        int cv = t.v;
+        int part = Layout_FindPart(l60, s_help_font);
+        LayoutColor t = Layout_GetPartColor(l60, part);
+        int cv = t.word;
         Pos2 p(0.0f, 0.0f);
-        Layout_GetPartPos(l60, part, &p);
+        Layout_GetPartPos(l60, part, (Vec2 *)&p);
         p.y += 8.0f;
-        Text_DrawFormatted(p.x, p.y, 15, 15, 4, 2, -1, 0x63, g_BattleHelpText, 16, cv, 1.0f, 1.0f, 0, 0x200000, 0, 14, 0, 0);
+        Text_DrawFormatted(
+            p.x, p.y, 15, 15, 4, 2, -1, 0x63, g_BattleHelpText, 16, cv, 1.0f, 1.0f, 0, 0x200000, 0, 14, 0, 0);
         Layout_ShowPartNamed(l60, nm, true);
     }
 }

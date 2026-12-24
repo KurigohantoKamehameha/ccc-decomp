@@ -4,7 +4,7 @@
 extern "C" {
 extern EffectSlot g_EffectSlots[0x24];
 
-Effect *EffectSlots_GetById(int key, int n, int arg2, int arg3)
+Effect *EffectSlots_GetById(int key, int n)
 {
     int k = 0;
     Effect *r = 0;

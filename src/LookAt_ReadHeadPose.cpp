@@ -62,7 +62,7 @@ void LookAt_ReadHeadPose(ActorMotion *bone, int on)
         t.c = ((Bone *)bone)->world.c;
         t.d = ((Bone *)bone)->world.d;
     }
-    float a = Angle_Wrap360(Angle_ToDeg(Mat4_GetPitch((IMat *)&t)));
+    float a = Angle_Wrap360(Angle_ToDeg(Mat4_GetPitch((const Mat4 *)&t)));
     UpdR((Bone *)bone, ((Bone *)bone)->offsetX, ((Bone *)bone)->xOrigin, a);
     if (w) {
         t.a = w->a;

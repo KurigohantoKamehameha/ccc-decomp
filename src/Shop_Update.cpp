@@ -1,18 +1,12 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
 #include "game/scroll_bar_funcs.h"
 #include "game/fade_rect_funcs.h"
 #include "game/shop_funcs.h"
 #include "game/popup_dialog_funcs.h"
-#include "game/selection_parts.h"
-
-typedef union Color
-{
-    unsigned int word;
-    unsigned char rgba[4];
-} Color;
-
-extern "C" void Layout_SetPartColor(Layout *, int, Color);
+#include "game/layout_funcs.h"
+#include "game/menu_indicator_funcs.h"
 
 struct Menu {
     char pad[0x50];
@@ -33,7 +27,7 @@ struct Menu {
     char label[0x90];
     const char *part;
 
-    void tint(Color color)
+    void tint(LayoutColor color)
     {
         for (int i = 0; i < icons.partCount; ++i)
             Layout_SetPartColor(&icons, i, color);
@@ -41,14 +35,10 @@ struct Menu {
 };
 
 extern "C" const char *g_ShopShar32x3214Part;
-extern "C" const char Shop_UpdateTopMenu_method[1], Shop_UpdateCategoryMenu_method[1], Shop_UpdateItemList_method[1],
-    Shop_UpdateEquipList_method[1];
-extern "C" void Layout_Update(Layout *);
-extern "C" int Shop_IsState(void *, const char *);
-extern "C" void Layout_SetAllPartOffsets(Layout *, const Pos2 *);
-extern "C" void MenuIndicator_Update(Layout *);
-extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);
-extern "C" void Layout_GetPartPos(Layout *, int, Pos2 *);
+extern "C" const ScreenStateFunc Shop_UpdateTopMenu_method;
+extern "C" const ScreenStateFunc Shop_UpdateCategoryMenu_method;
+extern "C" const ScreenStateFunc Shop_UpdateItemList_method;
+extern "C" const ScreenStateFunc Shop_UpdateEquipList_method;
 
 void Shop_Update(Menu *menu)
 {
@@ -57,27 +47,27 @@ void Shop_Update(Menu *menu)
     Layout_Update(&menu->first);
     Layout_Update(&menu->second);
     PopupDialog_Update((SvtSelect *)menu->list);
-    Color label = Layout_GetPartColorNamed(&menu->second, g_ShopShar32x3214Part);
+    LayoutColor label = Layout_GetPartColorNamed(&menu->second, g_ShopShar32x3214Part);
     ScrollBar_SetAlphaFromColor((ScrollBar *)menu->label, label.word);
     Pos2 anchor(0.0f, 0.0f);
-    Layout_GetPartPos(&menu->second, Layout_FindPart(&menu->second, (int)g_ShopShar32x3214Part), &anchor);
+    Layout_GetPartPos(&menu->second, Layout_FindPart(&menu->second, g_ShopShar32x3214Part), (Vec2 *)&anchor);
     ScrollBar_SetPos(menu->label, &anchor);
     ScrollBar_Update((BarData *)menu->label);
 
     Pos2 pos(0.0f, 0.0f);
-    Color color;
+    LayoutColor color;
     color.word = 0;
-    if (Shop_IsState(menu->sequence, Shop_UpdateTopMenu_method) ||
-        Shop_IsState(menu->sequence, Shop_UpdateCategoryMenu_method)) {
-        Layout_GetPartPos(&menu->first, Layout_FindPart(&menu->first, (int)menu->part), &pos);
+    if (Shop_IsState((ScreenState *)menu->sequence, Shop_UpdateTopMenu_method) ||
+        Shop_IsState((ScreenState *)menu->sequence, Shop_UpdateCategoryMenu_method)) {
+        Layout_GetPartPos(&menu->first, Layout_FindPart(&menu->first, menu->part), (Vec2 *)&pos);
         color = Layout_GetPartColorNamed(&menu->first, menu->part);
-    } else if (Shop_IsState(menu->sequence, Shop_UpdateItemList_method) ||
-               Shop_IsState(menu->sequence, Shop_UpdateEquipList_method)) {
-        Layout_GetPartPos(&menu->second, Layout_FindPart(&menu->second, (int)menu->part), &pos);
+    } else if (Shop_IsState((ScreenState *)menu->sequence, Shop_UpdateItemList_method) ||
+               Shop_IsState((ScreenState *)menu->sequence, Shop_UpdateEquipList_method)) {
+        Layout_GetPartPos(&menu->second, Layout_FindPart(&menu->second, menu->part), (Vec2 *)&pos);
         pos.x -= 1.0f;
         color = Layout_GetPartColorNamed(&menu->second, menu->part);
     }
-    Layout_SetAllPartOffsets(&menu->icons, &pos);
+    Layout_SetAllPartOffsets(&menu->icons, (const Vec2 *)&pos);
     MenuIndicator_Update(&menu->icons);
     menu->tint(color);
     Menu::Control *control = &menu->control;

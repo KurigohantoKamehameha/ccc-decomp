@@ -42,7 +42,6 @@ extern const char s_chr_s_0001_d_txb[1];
 extern const char s_chr_s_0001_txb[1];
 extern const char s_effect_field_ef_s_ex_efp[1];
 extern const char s_effect_field_ef_s_efp[1];
-void *MotionPak_Load(const char *, int);
 void EffectSystem_AddPack(void *, int, int);
 }
 

@@ -4,11 +4,11 @@
 #include "game/layout_res_funcs.h"
 #include "game/mob_funcs.h"
 #include "game/task_funcs.h"
+#include "game/layout_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void Task_AddChild(void *, void *);
 extern void *g_RootTask;
 
 void DungeonDamage_LoadAssets(DungeonDamage *dungeonDamage)
@@ -21,8 +21,8 @@ void DungeonDamage_LoadAssets(DungeonDamage *dungeonDamage)
         *dungeonDamage->slots[i].mob->packs = 0x14;
         Mob_SetPriority(dungeonDamage->slots[i].mob->layout, 0);
     }
-    Task_AddChild(g_RootTask, dungeonDamage);
-    Task_SetPriority((Backlog *)dungeonDamage, 7);
+    Task_AddChild((Task *)g_RootTask, (Task *)dungeonDamage);
+    Task_SetPriority((Task *)dungeonDamage, 7);
 }
 #ifdef __cplusplus
 }

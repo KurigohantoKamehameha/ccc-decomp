@@ -16,7 +16,7 @@ typedef struct FadeRange {
 extern GameCamera *g_Camera;
 int Camera_TestSphere(void *, Vec3 *, float);
 
-int FieldEffect_UpdateFadeRange(Effect *o, void *arg, int arg2, int arg3)
+int FieldEffect_UpdateFadeRange(Effect *o, void *arg)
 {
     FadeRange *range = (FadeRange *)arg;
     Vec4A col;

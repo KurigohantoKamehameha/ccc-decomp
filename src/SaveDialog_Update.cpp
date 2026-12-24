@@ -2,7 +2,7 @@
 
 extern "C" int sceUtilitySavedataUpdate(int);
 
-int SaveDialog_Update(void)
+void SaveDialog_Update(void)
 {
-    return sceUtilitySavedataUpdate(2);
+    sceUtilitySavedataUpdate(2);
 }

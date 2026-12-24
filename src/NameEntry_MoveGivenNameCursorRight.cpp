@@ -19,7 +19,7 @@ void NameEntry_MoveGivenNameCursorRight(NameEntry *screen)
         r.tableColumn = screen->params.tableColumn;
         r.tableRow = screen->params.tableRow;
         ++screen->givenCursor;
-        NameEntry_SetParam(((char *)&screen->state), (NameRequest *)&r);
+        NameEntry_SetParam((NameEntryView *)&screen->state, (NameRequest *)&r);
     }
 }
 }

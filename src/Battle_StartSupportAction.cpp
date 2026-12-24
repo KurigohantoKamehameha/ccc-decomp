@@ -9,7 +9,7 @@
 #include "game/skill_data_funcs.h"
 #include "game/var_funcs.h"
 extern "C" {
-struct In {
+struct BattleActionInput {
     int v[4];
 
     int Part() const
@@ -34,7 +34,6 @@ struct BattleHudView : BattleHud {
 };
 
 extern char s_skl_name_pc[1], s_skl_name_enm[1];
-void Battle_StartSupport(Battle *, int, In *);
 
 inline BattleUnit *At(BattleUnit **u, int i)
 {
@@ -78,7 +77,7 @@ inline int Part(Act a)
     return r;
 }
 
-inline In Id(In a)
+inline BattleActionInput Id(BattleActionInput a)
 {
     return a;
 }
@@ -90,7 +89,7 @@ struct A {
 
 inline A GA(Battle *b, int i)
 {
-    return *(A *)(In *)&b->side[i].supportKind;
+    return *(A *)(BattleActionInput *)&b->side[i].supportKind;
 }
 
 inline bool On(Battle *b)
@@ -100,7 +99,7 @@ inline bool On(Battle *b)
 
 inline Act Get(Battle *b, int i)
 {
-    Act a = *(Act *)(In *)&b->side[i].supportKind;
+    Act a = *(Act *)(BattleActionInput *)&b->side[i].supportKind;
     return a;
 }
 
@@ -135,7 +134,7 @@ void Battle_StartSupportAction(Battle *battle)
                         Var_CountItemUse(1);
                     else if (c == 1 && i == 0)
                         Var_AddClamp(0x51, 1, 0, 0x98967F);
-                    Battle_StartSupport(battle, id, (In *)&battle->side[i].supportKind);
+                    Battle_StartSupport(battle, id, *(BattleActionInput *)&battle->side[i].supportKind);
                     if (battle->side[i].supportKind == 1 && SkillData_Get1A(battle->side[i].supportSkill)) {
                         BattleHudView *h = ((BattleHudView *)battle->hud);
                         if (h->Cc(other) != -1) {

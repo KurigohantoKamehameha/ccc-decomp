@@ -2,7 +2,7 @@
 
 extern "C" int DialogBox_SetFrameLayer(int);
 
-int GameUi_SetDialogFrameLayer(int a)
+void GameUi_SetDialogFrameLayer(int a)
 {
-    return DialogBox_SetFrameLayer(a);
+    DialogBox_SetFrameLayer(a);
 }

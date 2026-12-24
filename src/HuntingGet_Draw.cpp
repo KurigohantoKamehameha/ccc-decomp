@@ -2,6 +2,7 @@
 #include "game/mob.h"
 #include "game/hunting_get_funcs.h"
 #include "game/mob_funcs.h"
+#include "game/layout_funcs.h"
 
 void HuntingGet_Draw(HuntingGet *huntingGet)
 {

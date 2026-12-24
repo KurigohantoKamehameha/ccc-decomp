@@ -1,11 +1,8 @@
 #include "game/actor_motion.h"
-#include "game/protos.h"
+#include "game/vfpu_funcs.h"
 #include "game/look_at_funcs.h"
 
 extern "C" {
-extern void sceVfpuMatrix4RotY(Mat4 *, float, Mat4 *);
-extern void Vfpu_Mat4TransformVec4(Vec4 *, Mat4 *, Vec4 *);
-
 static inline void SetForward(Vec4 *v)
 {
     v->x = 0.0f;
@@ -21,7 +18,7 @@ static inline void RotateForward(Vec4 *direction, const Vec4 *rotation)
     vector.w = 1.0f;
     Vec4 *axis = &vector;
     Vfpu_Mat4Identity(&matrix);
-    sceVfpuMatrix4RotY(&matrix, rotation->y, &matrix);
+    sceVfpuMatrix4RotY(&matrix, &matrix, rotation->y);
     Vfpu_Mat4TransformVec4(axis, &matrix, axis);
     direction->x = vector.x;
     direction->z = vector.z;
@@ -40,7 +37,7 @@ void LookAt_RefreshTarget(ActorMotion *motion, const Vec4 *position, const Vec4 
         LookAt_GetAngle(0, (const Vec3 *)&motion->position, (const Vec3 *)position, rotation, &angles.x);
         angles.y = 0.0f;
         LookAt_GetAngle(1, (const Vec3 *)&motion->position, (const Vec3 *)position, rotation, &angles.y);
-        LookAt_ReadHeadPose(motion, motion->model);
+        LookAt_ReadHeadPose(motion, (int)motion->model);
         motion->x.goal = motion->offset.x;
         motion->y.goal = motion->offset.y;
     }

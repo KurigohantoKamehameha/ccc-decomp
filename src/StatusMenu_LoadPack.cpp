@@ -1,12 +1,11 @@
+#include "game/screen_state.h"
 #include "game/status_menu.h"
 #include "game/state_prop.h"
 #include "game/status_menu_funcs.h"
+#include "game/pak_funcs.h"
 
 extern "C" char s_pack_statusmenu[1];
-extern "C" MethodPtr StatusMenu_LoadAssets_method;
-extern "C" void Pak_Request(const char *, int, int, int, int);
-extern "C" int Pak_PendingCount(void);
-extern "C" void StatusMenu_SetState(void *, const MethodPtr *, bool);
+extern "C" const ScreenStateFunc StatusMenu_LoadAssets_method;
 
 void StatusMenu_LoadPack(StatusMenu *menu)
 {
@@ -17,7 +16,7 @@ void StatusMenu_LoadPack(StatusMenu *menu)
         break;
     case 1:
         if (!Pak_PendingCount())
-            StatusMenu_SetState(((char *)&menu->state), &StatusMenu_LoadAssets_method, false);
+            StatusMenu_SetState(&menu->state, StatusMenu_LoadAssets_method, false);
         break;
     }
 }

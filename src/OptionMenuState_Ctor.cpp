@@ -1,7 +1,7 @@
 #include "game/option_menu.h"
 #include "game/state_of.h"
 
-extern "C" MethodPtr D_089B8860;
+extern "C" ScreenStateFunc D_089B8860;
 
 extern "C" StateOf<OptionMenuParams> *OptionMenuState_Ctor(StateOf<OptionMenuParams> *s)
 {

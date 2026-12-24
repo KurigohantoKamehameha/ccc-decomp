@@ -52,6 +52,4 @@ struct EventState {
     List<BattleEvent> events;
 };
 
-extern "C" int EffectSystem_IsAlive(BattleObject *);
-
 #endif

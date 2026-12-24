@@ -43,7 +43,7 @@ inline void HitA(Actor *a, int dmg, int col)
     Actor_StartTint(a, 2, col, 0xFF969696, 0x18);
 }
 
-void StatusList_Update(int arg0, int arg1, int arg2, int arg3)
+void StatusList_Update(void)
 {
     if (!g_StatusPool)
         return;

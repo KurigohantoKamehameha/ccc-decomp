@@ -17,10 +17,6 @@ typedef struct NameScreen {
     unsigned char nextField;
 } NameScreen;
 
-extern int Se_Play(int);
-extern void NameEntry_SetParam(void *, NameRequest *);
 extern const char *g_NameEntryBlankChar;
-extern int memcmp(const void *, const void *, unsigned);
-extern void *memcpy(void *, const void *, unsigned);
 
 #endif

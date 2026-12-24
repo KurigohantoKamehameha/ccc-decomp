@@ -26,8 +26,8 @@ void ScreenFx_Reset(void);
 void ScreenFx_SaveOrRestore(int p0);
 void ScreenFx_SetFilterOn(int p0);
 void ScreenFx_Smooth(int addr, int size, int count);
-int ScreenFx_StartFade(int a, int b, int c, int d);
-int ScreenFx_StartFieldFade(int a, int b, int c);
+void ScreenFx_StartFade(int a, int b, int c, int d);
+void ScreenFx_StartFieldFade(int a, int b, int c);
 void ScreenFx_Stop(void);
 #ifdef __cplusplus
 }

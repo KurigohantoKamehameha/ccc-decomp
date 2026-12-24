@@ -1,14 +1,14 @@
 #include "game/load_screen.h"
 #include "game/load_screen_funcs.h"
 #include "game/mob_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/pak_funcs.h"
 
 extern "C" {
 struct H {
     int a;
     int mob;
 };
-
-int Pak_PendingCount(void);
 
 void LoadScreen_Draw(LoadScreen *screen)
 {

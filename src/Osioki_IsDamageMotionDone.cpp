@@ -2,7 +2,7 @@
 #include "game/layout_funcs.h"
 #include "game/osioki_funcs.h"
 
-void Osioki_IsDamageMotionDone(Osioki *osioki)
+int Osioki_IsDamageMotionDone(Osioki *osioki)
 {
-    Layout_IsMotionStop(&osioki->hpLayout);
+    return Layout_IsMotionStop(&osioki->hpLayout);
 }

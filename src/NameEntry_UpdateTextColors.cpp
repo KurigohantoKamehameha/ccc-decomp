@@ -2,7 +2,6 @@
 #include "game/layout.h"
 #include "game/name_entry.h"
 #include "game/name_entry_funcs.h"
-#include "game/selection_parts.h"
 #include "game/libc_funcs.h"
 #include "game/char_table_funcs.h"
 extern "C" {
@@ -32,16 +31,11 @@ struct P2 {
     }
 };
 
-union Color {
-    int word;
-    unsigned char rgba[4];
-};
-
 extern const char s_tab_font00[1], s_font_00_4[1], s_select_add00[1], s_select_add01[1];
 extern int g_NameEntryColorReady0, g_NameEntryColorReady1, g_NameEntryColorReady2;
 extern Vec2 g_NameEntryColorPos0, g_NameEntryColorPos1, g_NameEntryColorPos2;
 extern const char *g_NameEntryHelp00Part;
-Color Layout_GetPartColor(Layout *, int);
+LayoutColor Layout_GetPartColor(Layout *, int);
 void Layout_GetPartPos(Layout *, int, V *);
 void Layout_SetPartOffsetNamed(Layout *, const char *, V *);
 void Layout_ShowPartNamed(Layout *, const char *, int);
@@ -62,9 +56,11 @@ inline int Sel(NameEntry *s)
     return n;
 }
 
+extern "C" int Layout_FindPart(Layout *layout, const char *name);
+
 void NameEntry_UpdateTextColors(NameEntry *entry)
 {
-    unsigned char al = Layout_GetPartColor(&entry->layout, Layout_FindPart(&entry->layout, (int)s_tab_font00)).rgba[3];
+    unsigned char al = Layout_GetPartColor(&entry->layout, Layout_FindPart(&entry->layout, s_tab_font00)).rgba[3];
     if ((*(int *)&entry->strings)) {
         if (!g_NameEntryColorReady0) {
             g_NameEntryColorReady0 = 1;
@@ -82,7 +78,7 @@ void NameEntry_UpdateTextColors(NameEntry *entry)
             g_NameEntryColorPos2.y = 19.0f;
         }
         V base;
-        Layout_GetPartPos(&entry->layout, Layout_FindPart(&entry->layout, (int)s_font_00_4), &base);
+        Layout_GetPartPos(&entry->layout, Layout_FindPart(&entry->layout, s_font_00_4), &base);
         base.y += g_NameEntryColorPos2.y * 0.5f - 1.0f;
         if (entry->tableMode == 3) {
             P2 at;
@@ -101,7 +97,7 @@ void NameEntry_UpdateTextColors(NameEntry *entry)
                         pos.y = base.y;
                         pos.x += g_NameEntryColorPos2.x * col + (col / 5) * 4 - (col / 5);
                         pos.y += (g_NameEntryColorPos2.y + 2.0f) * row;
-                        Color k;
+                        LayoutColor k;
                         k.rgba[0] = 255;
                         k.rgba[1] = 255;
                         k.rgba[2] = 255;

@@ -15,7 +15,7 @@ int MainMenuPacks_GetPlayerId(CharacterAssets *assets);
 int MainMenuPacks_GetPlayerImage(void);
 int MainMenuPacks_IsLoaded(void);
 int MainMenuPacks_IsReady(CharacterAssets *assets);
-void MainMenuPacks_Poll(int assets, int b, int c, int d);
+void MainMenuPacks_Poll(int assets);
 void MainMenuPacks_Release(void);
 int MainMenuPacks_Request(void);
 int MainMenuPacks_StartLoad(CharacterAssets *assets);

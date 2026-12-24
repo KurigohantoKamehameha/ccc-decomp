@@ -8,7 +8,7 @@ extern "C" {
 #endif
 void MinimapFlags_Add(EnemyFlag *enemyFlag, int v, unsigned char b);
 void MinimapFlags_Clear(EnemyFlag *enemyFlag);
-void *MinimapFlags_Ctor(void *p, int b, int c, int d);
+void *MinimapFlags_Ctor(void *p);
 void MinimapFlags_Dtor(void *p, int flag);
 void MinimapFlags_Remove(EnemyFlag *enemyFlag, int v);
 #ifdef __cplusplus

@@ -43,7 +43,7 @@ void Poem_Update(Poem *o)
         break;
     case 1:
         if (((Effect *)o->startEffect)) {
-            if (!EffectSystem_IsAlive((BattleObject *)((Effect *)o->startEffect))) {
+            if (!EffectSystem_IsAlive((int)((Effect *)o->startEffect))) {
                 o->startEffect = 0;
                 o->phase++;
             }

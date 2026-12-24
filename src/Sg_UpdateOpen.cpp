@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/byte_flag.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
@@ -16,11 +17,6 @@ struct T {
     int w[0x40];
 };
 
-union Color {
-    int word;
-    unsigned char rgba[4];
-};
-
 struct SgView {
     char p[0x50];
     char layout[0x60], layoutB0[0x60], layout110[0x60], profileLayout[0x60], profileBarLayout[0x60];
@@ -37,31 +33,31 @@ struct SgView {
 };
 
 extern int g_LayoutHidden;
-extern const char Sg_UpdateMain_method[1], Sg_Unload_method[1];
+extern const ScreenStateFunc Sg_UpdateMain_method;
+extern const ScreenStateFunc Sg_Unload_method;
 T SgList_Get(void);
 void SgList_Dtor(T *, int);
 void Layout_Setup(void *, int, int, int, unsigned char, unsigned char);
 void Layout_SetLayer(void *, int);
 void Layout_SetFlags(void *, int);
 void Layout_ClearFlags(void *, int);
-void Layout_OverridePartColor(void *, int, Color);
+void Layout_OverridePartColor(void *, int, LayoutColor);
 void Layout_SetAllPartOffsets(void *, Pos2 *);
 void Layout_SetPriority(void *, int);
 void Layout_PlayMotion(void *, int, unsigned char, unsigned char);
 void Pak_Request(const char *, int, int, int, int);
 void Layout_SkipToEnd(void *);
 int Layout_IsMotionStop(void *);
-void Sg_SetState(void *, const char *, int);
 int Pak_PendingCount(void);
 }
 
-inline void Tint3(SgView *s, Layout *d, Color c)
+inline void Tint3(SgView *s, Layout *d, LayoutColor c)
 {
     for (int i = 0; i < s->ind.partCount; i++)
         Layout_OverridePartColor(d, i, c);
 }
 
-extern "C" void Sg_UpdateOpen(SgView *menu)
+void Sg_UpdateOpen(SgView *menu)
 {
     Info info = menu->info;
     if (!info.f)
@@ -87,7 +83,7 @@ extern "C" void Sg_UpdateOpen(SgView *menu)
         int v = menu->t.w[0x24 + c.a];
         SgAsset_Request(menu->asset, c.a, v);
         MenuIndicator_Init(&menu->ind);
-        Color k;
+        LayoutColor k;
         k.word = 0;
         Tint3(menu, &menu->ind, k);
         p.x = 0.0f;
@@ -117,7 +113,7 @@ extern "C" void Sg_UpdateOpen(SgView *menu)
     }
     case 1:
         if (Layout_IsMotionStop(menu->layout))
-            Sg_SetState(menu->seq, Sg_UpdateMain_method, 0);
+            Sg_SetState((ScreenState *)menu->seq, Sg_UpdateMain_method, 0);
         break;
     case 2:
         if (Layout_IsMotionStop(menu->layout) && Pak_PendingCount() == 0) {
@@ -137,10 +133,10 @@ extern "C" void Sg_UpdateOpen(SgView *menu)
     case 4:
         menu->profileReady = 1;
         Layout_ClearFlags(menu->profileLayout, g_LayoutHidden);
-        Sg_SetState(menu->seq, Sg_UpdateMain_method, 0);
+        Sg_SetState((ScreenState *)menu->seq, Sg_UpdateMain_method, 0);
         break;
     case 10:
-        Sg_SetState(menu->seq, Sg_Unload_method, 0);
+        Sg_SetState((ScreenState *)menu->seq, Sg_Unload_method, 0);
         break;
     case 5:
     case 6:

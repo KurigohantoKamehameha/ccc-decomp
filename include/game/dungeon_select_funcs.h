@@ -1,9 +1,9 @@
 #ifndef GAME_DUNGEON_SELECT_FUNCS_H
 #define GAME_DUNGEON_SELECT_FUNCS_H
 
+#include "game/screen_state.h"
+
 typedef struct DungeonSelect DungeonSelect;
-typedef struct MethodPtr MethodPtr;
-typedef struct ScreenStateRef ScreenStateRef;
 
 #ifdef __cplusplus
 extern "C" {
@@ -24,19 +24,19 @@ unsigned int DungeonSelect_IsFloorCleared(void *arg0, int arg1);
 void DungeonSelect_LoadAssets(DungeonSelect *dungeonSelect);
 void DungeonSelect_LoadPack(DungeonSelect *dungeonSelect);
 void DungeonSelect_RefreshFloors(char *o, int sel);
-int DungeonSelect_ReleasePack(int p0);
+void DungeonSelect_ReleasePack(int p0);
 void DungeonSelect_SetParam(void *s, const void *m);
 void DungeonSelect_SetPhase(DungeonSelect *dungeonSelect, int x);
 void DungeonSelect_ShowChapterParts(int arg0, int arg1);
-int DungeonSelect_StateRefEquals(void *arg0, const MethodPtr *methodPtr);
 void DungeonSelect_Unload(void *arg0);
 void DungeonSelect_Update(DungeonSelect *dungeonSelect);
 void DungeonSelect_UpdateOpen(DungeonSelect *menu);
 #ifdef __cplusplus
-bool DungeonSelect_IsState(void *s, MethodPtr v);
+bool DungeonSelect_IsState(ScreenState *state, ScreenStateFunc method);
 bool DungeonSelect_Open(void);
-void DungeonSelect_SetState(void *s, MethodPtr v, bool b);
-void DungeonSelect_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force);
+void DungeonSelect_SetState(ScreenState *state, ScreenStateFunc method, bool force);
+void DungeonSelect_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force);
+bool DungeonSelect_StateRefEquals(const ScreenState *state, const ScreenStateFunc *method);
 }
 #endif
 

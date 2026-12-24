@@ -1,6 +1,7 @@
 #include "game/common_ui_funcs.h"
 #include "game/layout_res_funcs.h"
 #include "game/layout_script_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" const char s_noiz[];
 

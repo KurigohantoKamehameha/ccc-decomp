@@ -1,4 +1,5 @@
 #include "game/layout_mob_funcs.h"
+#include "game/layout_funcs.h"
 
 struct U {
     unsigned f;

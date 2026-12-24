@@ -25,7 +25,6 @@ extern "C" {
 extern Actor g_ActorMgr[4];
 extern int g_FrameIndex;
 extern const double D_089AF150;
-void Shadow_RenderModel(Eff *, Vec3WA *, unsigned int);
 }
 
 inline float Sq(const Vec3WA &v)
@@ -218,7 +217,7 @@ void Proc_UpdateCollisions(void)
             a->model.flags |= 0x40;
             {
                 unsigned col = 0x20FFFFFF;
-                Shadow_RenderModel((Eff *)a->effect, (Vec3WA *)&a->right, col);
+                Shadow_RenderModel((Shadow *)((Eff *)a->effect), (ShadowView *)((Vec3WA *)&a->right), col);
             }
             SetAlpha(a, al);
         }

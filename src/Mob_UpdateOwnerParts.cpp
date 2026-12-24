@@ -1,5 +1,6 @@
 #include "game/mob.h"
 #include "game/mob_funcs.h"
+#include "game/layout_funcs.h"
 
 void Mob_UpdateOwnerParts(Mob *k)
 {

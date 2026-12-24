@@ -6,7 +6,7 @@ typedef struct EffectPack EffectPack;
 #ifdef __cplusplus
 extern "C" {
 #endif
-int EffectLists_Contains(int p0, int arg1, int arg2, int arg3);
+int EffectLists_Contains(int effect);
 int EffectLists_Create(int p0);
 void EffectLists_Delete(int p0);
 int EffectLists_Destroy(int p0);

@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int At3_GetState(int i, int arg1, int arg2, int arg3);
+int At3_GetState(int i);
 int At3_Init(void);
 unsigned char At3_IsFinished(int i);
 int At3_IsPlaying(int i);

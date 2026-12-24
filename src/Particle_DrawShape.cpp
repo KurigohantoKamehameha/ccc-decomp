@@ -1,17 +1,14 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/vec.h"
 #include "game/particle_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
-typedef struct Quad0
-{
+typedef struct Quad0 {
     char b[0x30];
 } Quad0;
 
-typedef struct Quad1
-{
+typedef struct Quad1 {
     char b[0x50];
 } Quad1;
 
@@ -27,7 +24,6 @@ void sceGuColor(void);
 void sceGuSetMatrix(int, const void *);
 void sceGuTexOffset(float, float);
 void *sceGuGetMemory(int);
-void *sceVfpuMemcpy(void *, const void *, unsigned int);
 void sceGuDrawArray(int, int, int, const void *, const void *);
 void sceGuEnable(int);
 void sceGuDisable(int);
@@ -47,7 +43,7 @@ void Particle_DrawShape(Particle *particle, int mode, int b, void *s)
         Quad0 q;
         memcpy(&q, &D_08A1F7C8, sizeof(q));
         p = sceGuGetMemory(sizeof(q));
-        sceVfpuMemcpy(p, &q, sizeof(q));
+        sceVfpuMemcpy((unsigned int *)p, (const unsigned int *)&q, sizeof(q));
         sceGuDrawArray(4, 0x180, 4, 0, p);
         break;
     }
@@ -55,7 +51,7 @@ void Particle_DrawShape(Particle *particle, int mode, int b, void *s)
         Quad1 q;
         memcpy(&q, &D_08A1F7F8, sizeof(q));
         p = sceGuGetMemory(sizeof(q));
-        sceVfpuMemcpy(p, &q, sizeof(q));
+        sceVfpuMemcpy((unsigned int *)p, (const unsigned int *)&q, sizeof(q));
         sceGuEnable(9);
         sceGuDrawArray(4, 0x183, 4, 0, p);
         sceGuDisable(9);

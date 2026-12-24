@@ -1,6 +1,5 @@
 #include "game/layout_funcs.h"
 #include "game/libc_funcs.h"
-#include "game/selection_parts.h"
 
 void Layout_ResetParts(Layout *layout)
 {

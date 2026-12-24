@@ -2,8 +2,8 @@
 #include "game/enemy_id_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/chara_funcs.h"
+#include "game/skill_funcs.h"
 
-struct SkillParams;
 inline int RF14(SkillParams *);
 
 struct Hit {
@@ -58,7 +58,6 @@ inline int RF14(SkillParams *r)
 extern "C" {
 int SkillData_Get0E(int);
 int SkillData_Get10(int);
-int Damage_CalcPhysical(void *, void *, Hit *);
 }
 
 struct Rng {
@@ -111,7 +110,7 @@ inline void Set(Hit &h, int v, SkillParams *r, int t, void *c)
         h.canCrit = (unsigned char)EnemyId_IsSkill21Target((int)Chara_GetParamId((Actor *)c));
 }
 
-extern "C" int Skill_Apply(void *self, void *actor, SkillParams *zzr, int *type)
+int Skill_Apply(void *self, void *actor, SkillParams *zzr, int *type)
 {
     int ret = 0;
     int d;
@@ -150,7 +149,7 @@ extern "C" int Skill_Apply(void *self, void *actor, SkillParams *zzr, int *type)
                 zzr->crit = 1;
             }
         }
-        int v = Damage_CalcPhysical(self, actor, &h);
+        int v = Damage_CalcPhysical(self, actor, (DamageView *)&h);
         int a = h.hp, b = h.mp;
         zzr->hp = a;
         zzr->mp = b;

@@ -12,7 +12,7 @@ struct Entry {
 extern const Entry D_089B9518[10];
 extern const char s_chr_bg00_00[1];
 
-inline int Item(Sg *s, int j)
+inline int ItemAt(Sg *s, int j)
 {
     return ((int *)&s->entryImages)[j];
 }

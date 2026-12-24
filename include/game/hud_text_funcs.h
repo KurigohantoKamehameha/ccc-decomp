@@ -7,7 +7,7 @@ typedef struct HudText HudText;
 extern "C" {
 #endif
 void HudText_Clear(HudText *text);
-void *HudText_Ctor(void *text, int b, int c, int d);
+void *HudText_Ctor(void *text);
 void HudText_Set(HudText *text, int p1, int frames);
 #ifdef __cplusplus
 }

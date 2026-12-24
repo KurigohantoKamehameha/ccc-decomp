@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/save.h"
 #include "game/layout.h"
 #include "game/option_menu.h"
@@ -7,10 +8,9 @@
 extern "C" {
 typedef unsigned char T;
 
-extern const char OptionMenu_UpdateClose_method[1];
+extern const ScreenStateFunc OptionMenu_UpdateClose_method;
 int MenuInput_IsCrossPressed(unsigned char);
 int MenuInput_IsSquarePressed(unsigned char);
-void OptionMenu_SetState(void *, const char *, int);
 void OptionConfig_Set(OptionConfig *, int, int, int, int, int, int, int);
 SaveConfig OptionConfig_ToSaveConfig(OptionConfig *);
 int MenuInput_SelectUpDown(int *, int, int, T);
@@ -47,12 +47,13 @@ inline void Pick(OptionMenu *s, int *v, int n)
 void OptionMenu_UpdateMain(OptionMenu *optionMenu)
 {
     if (MenuInput_IsCrossPressed(1)) {
-        OptionMenu_SetState(((char *)&optionMenu->state), OptionMenu_UpdateClose_method, 0);
+        OptionMenu_SetState(&optionMenu->state, OptionMenu_UpdateClose_method, 0);
         OptionMenu_ApplyVolume(optionMenu, &optionMenu->current);
     } else if (MenuInput_IsSquarePressed(1)) {
         OptionConfig *o = &optionMenu->config;
-        OptionConfig_Set(o, optionMenu->defaults.messageSpeed, optionMenu->defaults.voiceEnabled, optionMenu->defaults.bgmVolume,
-            optionMenu->defaults.voiceVolume, optionMenu->defaults.cameraReversed, optionMenu->defaults.difficulty, optionMenu->defaults.useSavedData);
+        OptionConfig_Set(o, optionMenu->defaults.messageSpeed, optionMenu->defaults.voiceEnabled,
+            optionMenu->defaults.bgmVolume, optionMenu->defaults.voiceVolume, optionMenu->defaults.cameraReversed,
+            optionMenu->defaults.difficulty, optionMenu->defaults.useSavedData);
         {
             SaveConfig c;
             c = OptionConfig_ToSaveConfig(&optionMenu->config);
@@ -131,7 +132,7 @@ void OptionMenu_UpdateMain(OptionMenu *optionMenu)
                     c = OptionConfig_ToSaveConfig(&optionMenu->config);
                     OptionMenu_ApplyVolume(optionMenu, &c);
                 }
-                OptionMenu_SetState(((char *)&optionMenu->state), OptionMenu_UpdateClose_method, 0);
+                OptionMenu_SetState(&optionMenu->state, OptionMenu_UpdateClose_method, 0);
                 Se_Play(4);
             }
             break;

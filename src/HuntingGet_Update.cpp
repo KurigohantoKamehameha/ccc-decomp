@@ -3,6 +3,9 @@
 #include "game/hunting_get.h"
 #include "game/hunting_get_funcs.h"
 #include "game/mob_funcs.h"
+#include "game/hunting_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/pak_funcs.h"
 
 extern "C" HuntingGet *g_HuntingGet;
 
@@ -10,9 +13,6 @@ inline bool Idle()
 {
     return g_Pad.btn[9].pressed == 0;
 }
-
-extern "C" int Pak_PendingCount(void);
-extern "C" void Hunting_LoadAssets2(HuntingGet *);
 
 void HuntingGet_Update(HuntingGet *huntingGet)
 {

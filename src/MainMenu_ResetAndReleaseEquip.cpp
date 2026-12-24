@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/equip_funcs.h"
 #include "game/main_menu_equip_page_funcs.h"
 #include "game/main_menu_funcs.h"
@@ -9,14 +10,12 @@
 #include "game/sg_pack_funcs.h"
 
 extern "C" {
-typedef struct Request
-{
+typedef struct Request {
     int id;
     float time;
 } Request;
 
-typedef struct State
-{
+typedef struct State {
     char pad[0x49C];
     unsigned char ready;
     char gap49D[0x17];
@@ -26,8 +25,7 @@ typedef struct State
 } State;
 
 extern State g_MainMenu;
-extern const char MainMenu_UpdateMain_method[1];
-extern void MainMenu_SetState(void *, const char *, void *);
+extern const ScreenStateFunc MainMenu_UpdateMain_method;
 
 void MainMenu_ResetAndReleaseEquip(void)
 {
@@ -36,7 +34,7 @@ void MainMenu_ResetAndReleaseEquip(void)
     char *task = obj->job;
     Request request;
     obj->ready = 0;
-    MainMenu_SetState(task, MainMenu_UpdateMain_method, 0);
+    MainMenu_SetState((ScreenState *)task, MainMenu_UpdateMain_method, 0);
     MainMenu_SetPhase((ScreenState *)task, 0);
     MainMenuSgPage_Leave(base + 0x4B1);
     MainMenuEquipPage_Leave(base + 0x4B0);

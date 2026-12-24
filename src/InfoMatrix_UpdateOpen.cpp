@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
 #include "game/part_id.h"
@@ -73,13 +74,12 @@ void Layout_SetFlags(Layout *, int);
 extern const PartId D_089B6C50[1], D_089B6C80[4], D_089B6CAC[1], D_089B6D94[16];
 extern const char *g_InfoMatrixOpenParts[6];
 extern const int g_InfoMatrixNumberImages[8];
-extern const char InfoMatrix_UpdateMain_method[1];
+extern const ScreenStateFunc InfoMatrix_UpdateMain_method;
 void Layout_SetPartNamed(Layout *, const char *, int);
 void Layout_ClearPartImageNamed(Layout *, const char *);
 void Layout_SetLayer(Layout *, int);
 void Layout_OverridePartColor(Layout *, int, int);
 void Layout_SetAllPartOffsets(Layout *, const Pos2 *);
-void InfoMatrix_SetState(void *, const char *, int);
 }
 
 struct Ind : Layout {
@@ -124,7 +124,7 @@ struct InfoMatrixView {
     int startChara;
 };
 
-extern "C" void InfoMatrix_UpdateOpen(InfoMatrixView *matrix)
+void InfoMatrix_UpdateOpen(InfoMatrixView *matrix)
 {
     Layout_Setup(&matrix->l50, 0x41F, 0x420, 0x13D, 0, true);
     Layout_SetFlags(&matrix->l50, g_LayoutHidden);
@@ -243,5 +243,5 @@ extern "C" void InfoMatrix_UpdateOpen(InfoMatrixView *matrix)
         if (d)
             InfoMatrix_InitGroups((MenuGroups *)&matrix->g[i], i, (const MenuGroupData *)d);
     }
-    InfoMatrix_SetState(&matrix->st, InfoMatrix_UpdateMain_method, 0);
+    InfoMatrix_SetState((ScreenState *)&matrix->st, InfoMatrix_UpdateMain_method, 0);
 }

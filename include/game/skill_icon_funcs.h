@@ -1,8 +1,8 @@
 #ifndef GAME_SKILL_ICON_FUNCS_H
 #define GAME_SKILL_ICON_FUNCS_H
 
-typedef struct MethodPtr MethodPtr;
-typedef struct ScreenStateRef ScreenStateRef;
+#include "game/screen_state.h"
+
 typedef struct SkillIcon SkillIcon;
 
 #ifdef __cplusplus
@@ -27,8 +27,8 @@ void SkillIcon_StaticInit(void);
 void SkillIcon_Update(SkillIcon *icon);
 #ifdef __cplusplus
 bool SkillIcon_Create(void);
-void SkillIcon_SetState(void *s, MethodPtr v, bool b);
-void SkillIcon_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force);
+void SkillIcon_SetState(ScreenState *state, ScreenStateFunc method, bool force);
+void SkillIcon_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force);
 }
 #endif
 

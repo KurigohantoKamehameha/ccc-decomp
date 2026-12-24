@@ -1,13 +1,12 @@
 #ifndef GAME_NAME_ENTRY_FUNCS_H
 #define GAME_NAME_ENTRY_FUNCS_H
 
-typedef struct MethodPtr MethodPtr;
+#include "game/screen_state.h"
+
 typedef struct NameEntry NameEntry;
 typedef struct NameEntryView NameEntryView;
 typedef struct NameRequest NameRequest;
 typedef struct NameScreen NameScreen;
-typedef struct ScreenState ScreenState;
-typedef struct ScreenStateRef ScreenStateRef;
 
 #ifdef __cplusplus
 extern "C" {
@@ -37,12 +36,10 @@ void NameEntry_MoveGivenNameCursorRight(NameEntry *screen);
 void NameEntry_MoveNickCursorLeft(NameEntry *entry);
 void NameEntry_MoveNickCursorRight(NameEntry *screen);
 int NameEntry_Open(void);
-int NameEntry_PrevStateRefEquals(void *arg0, const MethodPtr *methodPtr);
 void NameEntry_RestoreState(void *sArg);
 void NameEntry_SetDefaultNames(NameScreen *screen);
 void NameEntry_SetParam(NameEntryView *o, NameRequest *v);
 void NameEntry_SetPhase(ScreenState *screenState, int x);
-int NameEntry_StateRefEquals(void *arg0, const MethodPtr *methodPtr);
 void NameEntry_StaticInit(void);
 void NameEntry_Unload(NameEntry *entry);
 void NameEntry_Update(NameEntry *entry);
@@ -64,10 +61,12 @@ void NameEntry_DrawTable(NameEntry *entry, bool a, void *b);
 bool NameEntry_HasFamilyName(NameEntry *entry);
 bool NameEntry_HasGivenName(NameEntry *entry);
 bool NameEntry_HasNick(NameEntry *entry);
-bool NameEntry_IsPrevState(void *s, MethodPtr v);
-bool NameEntry_IsState(void *s, MethodPtr v);
-void NameEntry_SetState(void *s, MethodPtr v, bool b);
-void NameEntry_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force);
+bool NameEntry_IsPrevState(ScreenState *state, ScreenStateFunc method);
+bool NameEntry_IsState(ScreenState *state, ScreenStateFunc method);
+bool NameEntry_PrevStateRefEquals(const ScreenState *state, const ScreenStateFunc *method);
+void NameEntry_SetState(ScreenState *state, ScreenStateFunc method, bool force);
+void NameEntry_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force);
+bool NameEntry_StateRefEquals(const ScreenState *state, const ScreenStateFunc *method);
 bool NameEntry_UpdateCursor(NameEntryView *entry);
 }
 #endif

@@ -32,7 +32,7 @@ void BgField_ApplyParam(BgField *bgField, int id)
 {
     Info info;
     ScreenFilter *x;
-    if (!Field_FindParam(id, (Entry *)&info))
+    if (!Field_FindParam(id, (FieldView *)&info))
         return;
     if (info.bloomOn) {
         g_GameState.screenParams[0] = info.bloomOn;

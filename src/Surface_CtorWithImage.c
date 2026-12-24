@@ -1,7 +1,6 @@
 #include "game/panel_surface.h"
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/vec.h"
+#include "game/surface_funcs.h"
 
 struct O {
     float f0, f4;

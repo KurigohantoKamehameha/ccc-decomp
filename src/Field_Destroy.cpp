@@ -2,7 +2,7 @@
 
 extern "C" int FieldScene_Destroy();
 
-int Field_Destroy(void)
+void Field_Destroy(void)
 {
-    return FieldScene_Destroy();
+    FieldScene_Destroy();
 }

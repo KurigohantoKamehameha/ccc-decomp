@@ -6,6 +6,7 @@
 #include "game/pad_funcs.h"
 #include "game/popup_dialog_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/layout_funcs.h"
 
 struct Pad {
     int f[21];

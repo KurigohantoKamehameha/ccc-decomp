@@ -1,22 +1,19 @@
-#include "game/funcs.h"
 #include "game/layout.h"
 #include "game/main_menu.h"
 #include "game/vec_copy.h"
-#include "game/selection_parts.h"
 #include "game/main_menu_funcs.h"
-
-typedef union Color
-{
-    unsigned int word;
-    unsigned char rgba[4];
-} Color;
+#include "game/chunk_funcs.h"
+#include "game/text_funcs.h"
 
 extern "C" Size2 g_LayoutTextScale;
 extern "C" float g_DefaultTextSize;
 extern "C" const char *g_MainMenuMainTrigger00Part;
-extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);
+extern "C" LayoutColor Layout_GetPartColorNamed(Layout *, const char *);
 extern "C" int Layout_GetPartPriorityNamed(Layout *, const char *);
-extern "C" void Layout_DrawText(Layout *, const Pos2 *, const Size2 *, const char *, Color, int, unsigned int);
+extern "C" void Layout_DrawText(Layout *, const Pos2 *, const Size2 *, const char *, LayoutColor, int, unsigned int);
+
+extern "C" int Layout_FindPart(Layout *layout, const char *name);
+extern "C" void Layout_GetPartPos(Layout *layout, int part, Vec2 *pos);
 
 void MainMenu_DrawTextAtPart(MainMenu *hud, int id, int fallback, const char *part)
 {
@@ -30,10 +27,10 @@ void MainMenu_DrawTextAtPart(MainMenu *hud, int id, int fallback, const char *pa
     const char *text = (const char *)(Chunk_Find((int *)(((char *)&hud->text)), key));
     float width = Text_Measure((char *)(text), (int)g_DefaultTextSize, 0);
     Pos2 pos(0.0f, 0.0f);
-    Layout_GetPartPos(layout, Layout_FindPart(layout, (int)(part)), &pos);
+    Layout_GetPartPos(layout, Layout_FindPart(layout, part), (Vec2 *)&pos);
     pos.x = pos.x - width + g_LayoutTextScale.w;
     pos.y = pos.y - g_LayoutTextScale.h * 0.5f + g_LayoutTextScale.h;
-    Color color = Layout_GetPartColorNamed(layout, part);
+    LayoutColor color = Layout_GetPartColorNamed(layout, part);
     color.rgba[0] = 0xF0;
     color.rgba[1] = 0xF0;
     color.rgba[2] = 0xF0;

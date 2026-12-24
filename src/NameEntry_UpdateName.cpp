@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 
 extern "C" {
@@ -23,11 +24,10 @@ struct S {
     unsigned char edited, tableOpen, scrollLocked;
 };
 
-extern const char NameEntry_UpdateNick_method[1], NameEntry_UpdateMessage_method[1], NameEntry_UpdateGender_method[1],
-    s_enter_chara[1], s_select_base_add[1];
-int NameEntry_IsPrevState(void *, const char *);
-void NameEntry_SetState(void *, const char *, int);
-bool NameEntry_UpdateCursor(S *);
+extern const char s_enter_chara[1], s_select_base_add[1];
+extern const ScreenStateFunc NameEntry_UpdateNick_method;
+extern const ScreenStateFunc NameEntry_UpdateMessage_method;
+extern const ScreenStateFunc NameEntry_UpdateGender_method;
 }
 
 inline bool Hit(int i)
@@ -73,8 +73,8 @@ void NameEntry_UpdateName(void *entry)
     bool first = !((S *)entry)->edited;
     switch (((S *)entry)->state) {
     case 0:
-        if (NameEntry_IsPrevState(((S *)entry)->seq, NameEntry_UpdateNick_method) == 1 ||
-            NameEntry_IsPrevState(((S *)entry)->seq, NameEntry_UpdateMessage_method) == 1) {
+        if (NameEntry_IsPrevState((ScreenState *)(((S *)entry)->seq), NameEntry_UpdateNick_method) == 1 ||
+            NameEntry_IsPrevState((ScreenState *)(((S *)entry)->seq), NameEntry_UpdateMessage_method) == 1) {
             NameEntry_SetPhase((ScreenState *)(((S *)entry)->seq), 2);
         } else {
             Layout *l = &((S *)entry)->lay;
@@ -93,14 +93,16 @@ void NameEntry_UpdateName(void *entry)
             NameEntry_SetPhase((ScreenState *)(((S *)entry)->seq), 2);
         break;
     case 2:
-        if (NameEntry_UpdateCursor((S *)entry))
+        if (NameEntry_UpdateCursor((NameEntryView *)((S *)entry)))
             break;
         if (((S *)entry)->tableMode != 3) {
             if (MenuInput_IsCirclePressed(-1) && ((S *)entry)->cursor) {
                 if (first)
-                    NameEntry_WriteFamilyNameChar((NameEntry *)((S *)entry), NameEntry_GetTableChar((NameEntry *)((S *)entry), ((S *)entry)->tableMode));
+                    NameEntry_WriteFamilyNameChar((NameEntry *)((S *)entry),
+                        NameEntry_GetTableChar((NameEntry *)((S *)entry), ((S *)entry)->tableMode));
                 else
-                    NameEntry_WriteGivenNameChar((NameEntry *)((S *)entry), NameEntry_GetTableChar((NameEntry *)((S *)entry), ((S *)entry)->tableMode));
+                    NameEntry_WriteGivenNameChar((NameEntry *)((S *)entry),
+                        NameEntry_GetTableChar((NameEntry *)((S *)entry), ((S *)entry)->tableMode));
             } else {
                 Edit((S *)entry, first);
             }
@@ -130,16 +132,16 @@ void NameEntry_UpdateName(void *entry)
     }
     case 6:
         if (Layout_IsMotionStop(&((S *)entry)->lay) == 1) {
-            NameEntry_SetState(((S *)entry)->seq, NameEntry_UpdateGender_method, 0);
+            NameEntry_SetState((ScreenState *)(((S *)entry)->seq), NameEntry_UpdateGender_method, 0);
             ((S *)entry)->tableOpen = 0;
             ((S *)entry)->scrollLocked = 0;
         }
         break;
     case 4:
-        NameEntry_SetState(((S *)entry)->seq, NameEntry_UpdateNick_method, 0);
+        NameEntry_SetState((ScreenState *)(((S *)entry)->seq), NameEntry_UpdateNick_method, 0);
         break;
     case 3:
-        NameEntry_SetState(((S *)entry)->seq, NameEntry_UpdateMessage_method, 0);
+        NameEntry_SetState((ScreenState *)(((S *)entry)->seq), NameEntry_UpdateMessage_method, 0);
         break;
     }
     if (first) {

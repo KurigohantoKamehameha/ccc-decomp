@@ -1,11 +1,10 @@
-#include "game/funcs.h"
 #include "game/rng.h"
 #include "game/title_funcs.h"
 #include "game/file_buf_funcs.h"
 #include "game/file_ref_funcs.h"
+#include "game/task_funcs.h"
 
-typedef struct State
-{
+typedef struct State {
     char pad[0x44];
     const void *type;
     int field48, field4C, field50, field54, time, field5C, field60, field64;
@@ -24,7 +23,7 @@ namespace {
 
 State *Title_Ctor(State *state)
 {
-    Task_Ctor(state, 0);
+    Task_Ctor((Task *)state, 0);
     state->type = Title_vtable;
     void *buffer = state->buffer;
     FileBuf_Ctor((FileRef *)buffer);

@@ -4,7 +4,7 @@
 Includes sources that reach a header through another header, and every changed source.
 Faster than verify_changed.py on large lists (about 30 s for 1200 files).
 
-  python3 tools/verify_headers.py game/battle.h game/funcs.h
+  python3 tools/verify_headers.py game/battle.h game/battle_funcs.h
 """
 import multiprocessing as mp
 import subprocess

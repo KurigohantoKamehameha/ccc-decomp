@@ -9,8 +9,6 @@ struct Slot {
     int value;
 };
 
-extern "C" int Equip_GetOwnedCount(void);
-
 int Equip_ListOwned(EquipEntry *out, int max, int skip)
 {
     if (!((Slot *)out) || max <= 0)
@@ -24,7 +22,7 @@ int Equip_ListOwned(EquipEntry *out, int max, int skip)
         if (--skip >= 0)
             continue;
         ((Slot *)out)[n].equip = *e;
-        ((Slot *)out)[n].value = Equip_GetOwnedCount();
+        ((Slot *)out)[n].value = Equip_GetOwnedCount((EquipParam *)e);
         if (++n >= max)
             break;
     }

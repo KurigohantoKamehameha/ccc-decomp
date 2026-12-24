@@ -7,7 +7,7 @@ extern int g_AssetModels;
 extern int g_AssetCollisions;
 extern int g_AssetModelCount;
 
-void AssetTable_Clear(int arg0, int arg1, int arg2, int arg3)
+void AssetTable_Clear(void)
 {
     int iVar1;
     int iVar2;

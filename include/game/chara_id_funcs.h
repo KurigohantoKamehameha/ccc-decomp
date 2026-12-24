@@ -12,6 +12,8 @@ int CharaId_GetHouguMotion(int id);
 int CharaId_GetResourceIndex(int id);
 int CharaId_GetSoundBank(int id);
 void CharaId_GetVsImage(int kind, int *out);
+int CharaId_HasAdvanceCam(int arg0);
+int CharaId_HasReturnCam(int arg0);
 int CharaId_IsEnemy(int p0);
 int CharaId_IsMaster(int p0);
 int CharaId_IsNpc(int p0);

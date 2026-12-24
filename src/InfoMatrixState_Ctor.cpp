@@ -1,7 +1,7 @@
 #include "game/info_matrix.h"
 #include "game/state_of.h"
 
-extern "C" MethodPtr D_089B6A24;
+extern "C" ScreenStateFunc D_089B6A24;
 
 extern "C" StateOf<InfoMatrixParams> *InfoMatrixState_Ctor(StateOf<InfoMatrixParams> *s)
 {

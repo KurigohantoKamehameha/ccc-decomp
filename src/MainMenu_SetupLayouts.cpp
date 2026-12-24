@@ -7,7 +7,6 @@
 #include "game/layout_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/main_menu_funcs.h"
-#include "game/selection_parts.h"
 #include "game/surface_funcs.h"
 
 extern "C" {

@@ -1,13 +1,14 @@
-#include "game/funcs.h"
 #include "game/battle_hud.h"
+#include "game/battle_menu_funcs.h"
+#include "game/fade_rect_funcs.h"
+#include "game/file_buf_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/popup_dialog_funcs.h"
+#include "game/scroll_bar_funcs.h"
+#include "game/scroll_bar_state_funcs.h"
+#include "game/surface_funcs.h"
 extern void __vec_delete(void *, int, int, void (*)(void), int, int);
-extern void ScrollBarState_Dtor(void), Surface_Dtor(void), Layout_Delete();
-extern int FileBuf_Dtor();
-extern int BattleMenu_Unload();
-extern int PopupDialog_Dtor();
-extern int Layout_Dtor();
-extern int ScrollBar_Dtor();
-extern int FadeRect_Dtor();
 
 void BattleMenu_Dtor(struct BattleHud *screen, unsigned int flags)
 {

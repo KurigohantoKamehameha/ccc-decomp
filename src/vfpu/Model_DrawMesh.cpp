@@ -1,5 +1,7 @@
-#include "game/protos.h"
 #include "game/types.h"
+#include "game/psp_funcs.h"
+#include "game/render_queue_funcs.h"
+#include "game/vfpu_funcs.h"
 
 struct MaterialUpdate {
     int id;
@@ -81,14 +83,10 @@ struct Mesh {
 };
 
 extern "C" int **g_RenderQueue;
-extern "C" void RenderQueue_Select(int);
-extern "C" void RenderQueue_Flush();
 extern "C" int Model_EmitMaterial(ModelTransform *, int);
 extern "C" void Model_SetBoneMatrices(ModelTransform *, int, int, int);
 extern "C" int Model_GetVertexFormat(ModelTransform *, int, int);
 extern "C" Mat4 *Model_GetBoneMatrix(ModelTransform *, int);
-extern "C" void sceVfpuMemcpy(void *, const void *, int);
-extern "C" void sceGuDrawArray(int, int, int, const void *, const void *);
 
 static inline void AdvanceCommand(int words)
 {
@@ -101,7 +99,7 @@ static inline void PushTransform(int list, const Mat4 *matrix)
     RenderQueue_Select(list);
     int *cmd = *g_RenderQueue;
     cmd[0] = 0x12;
-    sceVfpuMemcpy(cmd + 4, matrix, sizeof(Mat4));
+    sceVfpuMemcpy((unsigned int *)(cmd + 4), (const unsigned int *)matrix, sizeof(Mat4));
     AdvanceCommand(20);
 }
 
@@ -126,7 +124,7 @@ static inline void Draw(int queued, int primitive, int format, const DrawRange *
         cmd[5] = (int)vertices;
         AdvanceCommand(6);
     } else {
-        sceGuDrawArray(primitive, format, range->count, 0, range->vertices);
+        sceGuDrawArray(primitive, (void *)format, range->count, 0, range->vertices);
     }
 }
 

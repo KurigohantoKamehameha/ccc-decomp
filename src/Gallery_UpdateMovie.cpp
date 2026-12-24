@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/gallery.h"
 #include "game/gallery_funcs.h"
 #include "game/libc_funcs.h"
@@ -5,21 +6,19 @@
 #include "game/sound_funcs.h"
 
 extern "C" {
-typedef struct VoiceBank
-{
+typedef struct VoiceBank {
     char pad00[0x20];
     int id;
 } VoiceBank;
 
-typedef struct GallerySound
-{
+typedef struct GallerySound {
     int f0;
     VoiceBank bank;
 } GallerySound;
 
 extern GallerySound *g_Sound;
-extern const char s_movie_demo_02d_pmf[1], Gallery_UpdateSelect_method[1];
-extern void Gallery_SetState(GallerySequence *, const void *, int);
+extern const char s_movie_demo_02d_pmf[1];
+extern const ScreenStateFunc Gallery_UpdateSelect_method;
 
 void Gallery_UpdateMovie(Gallery *gallery)
 {
@@ -50,7 +49,7 @@ void Gallery_UpdateMovie(Gallery *gallery)
         int id = gallery->voiceId;
         int play = 1;
         Sound_PlayVoice((SoundView *)g_Sound, id, 0, play, 30, 127);
-        Gallery_SetState(&gallery->sequence, Gallery_UpdateSelect_method, 0);
+        Gallery_SetState((ScreenState *)&gallery->sequence, Gallery_UpdateSelect_method, 0);
         break;
     }
     }

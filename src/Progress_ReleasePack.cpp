@@ -1,11 +1,10 @@
+#include "game/screen_state.h"
 #include "game/progress.h"
 #include "game/progress_funcs.h"
 
-extern "C" char Progress_Finish_method[];
-extern "C" int Progress_SetState(void *, void *, int);
+extern "C" const ScreenStateFunc Progress_Finish_method;
 
-int Progress_ReleasePack(Progress *progress)
+void Progress_ReleasePack(Progress *progress)
 {
-    int result = Progress_SetState(((char *)&progress->state), (&Progress_Finish_method), 0);
-    return result;
+    Progress_SetState(&progress->state, Progress_Finish_method, 0);
 }

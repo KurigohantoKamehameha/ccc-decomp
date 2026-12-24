@@ -22,11 +22,6 @@ struct G24 {
     Vec3 pos;
 };
 
-extern "C" {
-int Trail_BuildVertices(Trail *, Vtx *, unsigned char *, int);
-int Trail_BuildTexVertices(Trail *, Vtx *, unsigned char *, int);
-}
-
 inline unsigned Col(unsigned char *c)
 {
     unsigned r = c[1] << 8 | c[0];
@@ -57,7 +52,7 @@ void Trail_DrawStrip(Trail *o, unsigned char type, unsigned char n, unsigned cha
         sceGuSetMatrix(2, &m);
         switch (type) {
         case 0: {
-            int cnt = Trail_BuildVertices(o, v, c, n);
+            int cnt = Trail_BuildVertices(o, (TrailView *)v, (Rgba *)c, n);
             G16 *g = (G16 *)sceGuGetMemory(cnt * sizeof(G16));
             int last = cnt - 2;
             for (i = 0; i < cnt; i++) {
@@ -68,7 +63,7 @@ void Trail_DrawStrip(Trail *o, unsigned char type, unsigned char n, unsigned cha
             break;
         }
         case 1: {
-            int cnt = Trail_BuildTexVertices(o, v, c, n);
+            int cnt = Trail_BuildTexVertices(o, (TrailView *)v, (Rgba *)c, n);
             g = (G24 *)sceGuGetMemory(cnt * sizeof(G24));
             int last = cnt - 2;
             for (i = 0; i < cnt; i++) {
@@ -81,7 +76,7 @@ void Trail_DrawStrip(Trail *o, unsigned char type, unsigned char n, unsigned cha
             break;
         }
         case 2: {
-            int cnt = Trail_BuildTexVertices(o, v, c, n);
+            int cnt = Trail_BuildTexVertices(o, (TrailView *)v, (Rgba *)c, n);
             g = (G24 *)sceGuGetMemory(cnt * sizeof(G24));
             for (i = 0; i < cnt; i++) {
                 g->u = v->u;

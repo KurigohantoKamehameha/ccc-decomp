@@ -70,6 +70,8 @@ void Battle_SetCameraAngles(Battle *b, float f, float g, float h, float i);
         (p) = p_ + ((n_ + 3) & ~3) / 4;                                                                                \
     } while (0)
 
+extern "C" Battle *Battle_Get(void);
+
 int *ScriptOp_Battle(Script *s)
 {
     int *a;

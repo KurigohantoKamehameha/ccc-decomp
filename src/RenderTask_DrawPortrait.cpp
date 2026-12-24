@@ -4,6 +4,7 @@
 #include "game/render_task_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/layout_res_funcs.h"
+#include "game/layout_funcs.h"
 
 struct Entry88 {
     char pad0[0xC];

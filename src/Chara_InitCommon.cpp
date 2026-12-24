@@ -21,7 +21,7 @@ void Chara_InitCommon(void)
         }
         g_CharaTask = r;
         ScriptTask_LoadFile((ScriptTask *)r, s_chr_cmn_proc_dat_2);
-        Task_SetPriority((Backlog *)g_CharaTask, 5);
+        Task_SetPriority((Task *)g_CharaTask, 5);
         Model_Load((unsigned int *)g_CommonModelA, (unsigned int)s_chr_cmn_base00_psp_Im_2, 0, 0);
         Model_Load((unsigned int *)g_CommonModelB, (unsigned int)s_chr_cmn_base01_psp_Im_2, 0, 0);
         DList_Init((DListNode *)g_HiddenRequests);

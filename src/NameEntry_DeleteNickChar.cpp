@@ -1,4 +1,7 @@
 #include "game/name_request.h"
+#include "game/libc_funcs.h"
+#include "game/name_entry_funcs.h"
+#include "game/se_funcs.h"
 
 extern "C" {
 void NameEntry_DeleteNickChar(NameScreen *screen)
@@ -23,7 +26,7 @@ void NameEntry_DeleteNickChar(NameScreen *screen)
             memcpy(&request.nick[screen->nick * 2], g_NameEntryBlankChar, 2);
             --screen->nick;
         }
-        NameEntry_SetParam(screen->state, &request);
+        NameEntry_SetParam((NameEntryView *)screen->state, &request);
         Se_Play(5);
     }
 }

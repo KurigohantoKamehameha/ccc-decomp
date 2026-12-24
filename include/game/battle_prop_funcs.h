@@ -10,6 +10,7 @@ BattleProp *BattleProp_Ctor(BattleProp *prop);
 void BattleProp_Draw(BattleProp *prop);
 void BattleProp_Dtor(void *p, int flag);
 void BattleProp_FreeModel(BattleProp *prop);
+void BattleProp_FreeMotions(BattleProp *prop);
 int BattleProp_IsMotionDone(BattleProp *prop);
 int BattleProp_LoadModel(BattleProp *prop, int name, float speed);
 int BattleProp_LoadMotions(BattleProp *prop, int file);

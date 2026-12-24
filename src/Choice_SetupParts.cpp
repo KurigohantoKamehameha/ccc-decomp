@@ -44,7 +44,7 @@ void Choice_SetupParts(Choice *s0, int s1, int arg2)
     Choice_PositionCursor(s0);
     s0->step = 0;
     s0->flags &= ~1;
-    Task_SetEnabled((Bpt *)s0, 1);
+    Task_SetEnabled((Task *)s0, 1);
     MenuIndicator_Init((Layout *)s0->surface);
     Layout_SetPriority((Layout *)s0->surface, 0xC);
     Layout_SetLayer((Layout *)s0->surface, 0);

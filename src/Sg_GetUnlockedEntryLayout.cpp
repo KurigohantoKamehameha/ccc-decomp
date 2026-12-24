@@ -3,13 +3,12 @@
 #include "game/sg_entry_funcs.h"
 #include "game/sg_funcs.h"
 extern "C" {
-typedef struct Item
-{
+typedef struct Item {
     char pad[0x30];
     int flag;
 } Item;
 
-Item *Sg_GetUnlockedEntryLayout(Sg *state, int id, int arg2, int arg3)
+Item *Sg_GetUnlockedEntryLayout(Sg *state, int id)
 {
     Item *item = (Item *)Sg_GetEntryLayout(state, id);
     if (!item) {

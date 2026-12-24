@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int DemoState_Close(int a, int b, int c, int d);
+void DemoState_Close(int a, int b, int c, int d);
 int **DemoState_Ctor(int **arg0);
 void DemoState_Dtor(void *tArg, int f);
 void *DemoState_New(void);

@@ -2,7 +2,7 @@
 
 extern "C" int g_TriggerZone;
 
-void AreaTrigger_SetZone(int x, int arg1, int arg2, int arg3)
+void AreaTrigger_SetZone(int x)
 {
     g_TriggerZone = x;
 }

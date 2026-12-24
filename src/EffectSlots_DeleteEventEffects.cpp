@@ -5,7 +5,7 @@
 
 extern "C" EffectSlot g_EffectSlots[1];
 
-void EffectSlots_DeleteEventEffects(int arg0, int arg1, int arg2, int arg3)
+void EffectSlots_DeleteEventEffects(void)
 {
     int i;
     EffectSlot *e;

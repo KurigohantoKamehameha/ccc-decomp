@@ -17,6 +17,8 @@ struct Color {
 
 extern "C" {
 extern int g_ModeEasyParts[2], g_ModeNormalParts[2], g_ModeManiacParts[2];
+void Mob_Draw(Script *script, float x, float y, int a);
+int Mob_FindPart(Script *script, const char *name);
 int Mob_GetPartColor(void *, int);
 void Mob_SetPartColor(void *, int, int);
 void MenuIndicator_Draw(void *);

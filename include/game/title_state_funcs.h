@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int TitleState_Close(int a, int b, int c, int d);
+void TitleState_Close(int a, int b, int c, int d);
 int **TitleState_Ctor(int **arg0);
 void TitleState_Dtor(void *tArg, int f);
 void *TitleState_New(void);

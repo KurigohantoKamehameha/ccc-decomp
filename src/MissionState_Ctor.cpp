@@ -1,7 +1,7 @@
 #include "game/screen_state.h"
 #include "game/mission_state_funcs.h"
 
-extern "C" MethodPtr D_089B7DB4;
+extern "C" ScreenStateFunc D_089B7DB4;
 
 ScreenState *MissionState_Ctor(ScreenState *screenState)
 {

@@ -8,6 +8,6 @@ void DungeonHud_Enable(void)
     if (g_DungeonHud == 0) {
         return;
     }
-    Task_SetEnabled((Bpt *)g_DungeonHud, 0x1);
+    Task_SetEnabled((Task *)g_DungeonHud, 0x1);
     return;
 }

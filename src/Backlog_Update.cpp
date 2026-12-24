@@ -9,6 +9,7 @@
 #include "game/pad_funcs.h"
 #include "game/scroll_bar_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/layout_funcs.h"
 
 struct It {
     unsigned flags;

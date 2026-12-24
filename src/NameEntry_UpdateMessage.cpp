@@ -1,11 +1,11 @@
+#include "game/screen_state.h"
 #include "game/vec.h"
 #include "game/name_entry_funcs.h"
 #include "game/popup_dialog_funcs.h"
 #include "game/string_list_funcs.h"
 
 extern "C" {
-typedef struct CursorScreen
-{
+typedef struct CursorScreen {
     char pad00[0xC0];
     char panel[0xD0];
     Vec2A origin;
@@ -21,14 +21,14 @@ typedef struct CursorScreen
     unsigned char nextField, active;
 } CursorScreen;
 
-extern const char NameEntry_UpdateName_method[1], NameEntry_UpdateNick_method[1];
-extern int NameEntry_IsPrevState(void *, const char *);
+extern const ScreenStateFunc NameEntry_UpdateName_method;
+extern const ScreenStateFunc NameEntry_UpdateNick_method;
 
 void NameEntry_UpdateMessage(void *screen)
 {
     int step = ((CursorScreen *)screen)->step;
     ((CursorScreen *)screen)->y = 0.0f;
-    if (NameEntry_IsPrevState(((CursorScreen *)screen)->state, NameEntry_UpdateName_method)) {
+    if (NameEntry_IsPrevState((ScreenState *)(((CursorScreen *)screen)->state), NameEntry_UpdateName_method)) {
         if (!((CursorScreen *)screen)->nextField) {
             ((CursorScreen *)screen)->x = (float)(((CursorScreen *)screen)->first * 18);
         } else {
@@ -37,7 +37,8 @@ void NameEntry_UpdateMessage(void *screen)
                 last = 3;
             ((CursorScreen *)screen)->x = (float)(last * 18 + 80);
         }
-    } else if (NameEntry_IsPrevState(((CursorScreen *)screen)->state, NameEntry_UpdateNick_method) == 1) {
+    } else if (NameEntry_IsPrevState((ScreenState *)(((CursorScreen *)screen)->state), NameEntry_UpdateNick_method) ==
+               1) {
         ((CursorScreen *)screen)->x = (float)(((CursorScreen *)screen)->nick * 18);
     }
     ((CursorScreen *)screen)->active = 1;

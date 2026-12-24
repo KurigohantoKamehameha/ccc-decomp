@@ -7,7 +7,7 @@ typedef struct StringList StringList;
 extern "C" {
 #endif
 const char *StringList_Find(void *l, int k);
-int StringList_Free(int ptr, int b, int c, int d);
+void StringList_Free(int ptr);
 char *StringList_Get(StringList *list, int index);
 void StringList_Load(char *name);
 #ifdef __cplusplus

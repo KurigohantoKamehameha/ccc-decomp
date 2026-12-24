@@ -9,7 +9,6 @@ struct P2 {
 
 extern "C" T *g_ItemMenu;
 extern "C" P2 g_ItemMenuText;
-extern "C" void ItemMenu_Ctor(T *);
 
 bool ItemMenu_Open(void)
 {
@@ -17,7 +16,7 @@ bool ItemMenu_Open(void)
         T *r = 0;
         T *p = (T *)Mem_New(0xAD0);
         if (p) {
-            ItemMenu_Ctor(p);
+            ItemMenu_Ctor((ItemMenu *)p);
             r = p;
         }
         g_ItemMenu = r;

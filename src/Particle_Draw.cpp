@@ -3,8 +3,6 @@
 #include "game/particle_funcs.h"
 
 extern "C" {
-void Particle_DrawPoint(Particle *, Emitter *, int);
-
 void Particle_Draw(Particle *o, Emitter *x, int a)
 {
     if (o->flags & 8) {
@@ -13,7 +11,7 @@ void Particle_Draw(Particle *o, Emitter *x, int a)
             Particle_DrawQuad(o, x, (void *)a);
             break;
         case 1:
-            Particle_DrawPoint(o, x, a);
+            Particle_DrawPoint(o, (int)x, a);
             break;
         case 2:
             Particle_DrawModel(o, x, a);

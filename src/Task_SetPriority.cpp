@@ -1,7 +1,7 @@
 struct Task;
 extern "C" {
 
-void Task_UpdatePriorityMask(Task *task, int id, bool on);
+void Task_UpdatePriorityMask(Task *task, int id, int on);
 
 void Task_SetPriority(Task *task, int arg1)
 {

@@ -12,14 +12,13 @@ struct T {
 };
 
 extern "C" char D_08A2CEF0[1];
-extern "C" void Layout_Dtor(void *, int);
 
 void MyRoomTask_Dtor(void *t, int f)
 {
     if ((T *)t) {
         ((T *)t)->vtable = (void *)D_08A2CEF0;
         FileBuf_Dtor((int)((char *)((T *)t) + 0x1A0), 2);
-        Layout_Dtor(((char *)((T *)t) + 0x140), 2);
+        Layout_Dtor((Layout *)((char *)((T *)t) + 0x140), 2);
         MyRoomState_Dtor(((char *)((T *)t) + 0x110), 2);
         Layout_Delete((Layout *)((char *)((T *)t) + 0xB0), 2);
         Layout_Delete((Layout *)((char *)((T *)t) + 0x50), 2);

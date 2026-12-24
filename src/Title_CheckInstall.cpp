@@ -10,6 +10,8 @@ extern "C" {
 #include "game/install_funcs.h"
 #include "game/se_funcs.h"
 #include "game/save_dialog_task_funcs.h"
+#include "game/install_task_funcs.h"
+#include "game/layout_funcs.h"
 
 struct Dlg {
     char p[0x48];
@@ -24,12 +26,6 @@ extern Dlg *g_SystemDialog;
 extern void *g_Sound;
 extern int g_TitleGameId, g_TitleUserIdKey, g_TitleGameName, D_08A2970C, D_08A29710;
 extern char s_GAME_DNS[1];
-int InstallTask_Create(int, int, int, int, int, int, int, unsigned short);
-void *InstallTask_Get(void);
-void InstallTask_Start(void *);
-int InstallTask_IsInstalled(void *);
-int InstallTask_GetResult(void *);
-void InstallTask_Destroy(void);
 
 inline bool Hit(int i)
 {
@@ -60,7 +56,7 @@ void Title_CheckInstall(Title *title)
             void *p;
             p = InstallTask_Get();
             if (p)
-                InstallTask_Start(p);
+                InstallTask_Start((InstallTask *)p);
             self->installState = 11;
             Sound_StopVoiceById((int)g_Sound, 0, 30);
             Se_Play(3);
@@ -75,8 +71,8 @@ void Title_CheckInstall(Title *title)
         void *p = InstallTask_Get();
         if (!p) {
             self->installState = 10;
-        } else if (InstallTask_IsInstalled(p)) {
-            int r = InstallTask_GetResult(p);
+        } else if (InstallTask_IsInstalled((InstallTask *)p)) {
+            int r = InstallTask_GetResult((InstallTask *)p);
             if (r == 2) {
                 self->installState = 30;
             } else {

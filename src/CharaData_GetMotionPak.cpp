@@ -3,8 +3,6 @@
 #include "game/motion_pak_funcs.h"
 
 extern "C" {
-int MotionPak_Load(int, int);
-
 int CharaData_GetMotionPak(CharacterData *data, int i, int *out, int name, unsigned char flag, unsigned char pooled)
 {
     int r = 1;
@@ -12,7 +10,7 @@ int CharaData_GetMotionPak(CharacterData *data, int i, int *out, int name, unsig
         *out = (int)MotionPak_AddRef((MotionPak *)data->motionPaks[i]);
         return r;
     }
-    *out = MotionPak_Load(name, pooled);
+    *out = (int)MotionPak_Load((const char *)name, pooled);
     return r;
 }
 }

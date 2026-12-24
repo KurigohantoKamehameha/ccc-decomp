@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/save.h"
 #include "game/named_id.h"
 #include "game/vec.h"
@@ -6,7 +7,6 @@
 #include "game/chara_viewer_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/menu_indicator_funcs.h"
-#include "game/selection_parts.h"
 
 struct PMF {
     short d;
@@ -98,10 +98,9 @@ struct C {
 
 extern "C" {
 extern Save g_Save;
-extern const PMF MyRoom_UpdateSelect_method;
+extern const ScreenStateFunc MyRoom_UpdateSelect_method;
 extern const char D_089BD0E4[], D_089BD0F0[], D_089BD0C8[], D_089BD0F8[], D_089BD100[], D_089BCF48[], D_089BCEE8[],
     D_089BCF00[], D_089BCF18[], D_089BCF30[], D_089BD108[], D_089BD110[];
-void MyRoom_SetState(SM *, PMF, bool);
 }
 
 extern "C" void MyRoom_UpdateOpen(C *c)
@@ -161,7 +160,7 @@ extern "C" void MyRoom_UpdateOpen(C *c)
     case 1:
         if (Layout_IsMotionStop(&c->a)) {
             c->ready = 1;
-            MyRoom_SetState(&c->sm, MyRoom_UpdateSelect_method, 0);
+            MyRoom_SetState((ScreenState *)&c->sm, MyRoom_UpdateSelect_method, 0);
         }
         break;
     }

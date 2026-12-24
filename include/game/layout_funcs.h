@@ -197,7 +197,6 @@ void LayoutMob_SetPartColorNamed(Mob *mob, const char *name, LayoutColor color);
 Layout *Layout_Ctor(Layout *layout);
 void Layout_Dtor(Layout *layout, int flags);
 void Layout_InitGlobals(void);
-void Layout_ReadPartPosColor(Layout *layout, int part, void *pos, Color *color);
 int Layout_DrawFrame(MobLayout *layout, MobPart *part, int a2, int a3, float f0, float f1);
 int Layout_DrawPart(MobLayout *layout, MobPart *part, int color, int no, float x, float y);
 int Layout_DrawPartA(MobLayout *layout, MobPart *part, int color, int no, float x, float y);

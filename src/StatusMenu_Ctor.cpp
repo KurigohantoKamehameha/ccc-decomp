@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/file_buf_funcs.h"
 #include "game/gauge_funcs.h"
@@ -8,14 +9,11 @@
 
 extern "C" {
 struct List;
-extern char StatusMenu_vtable[1], StatusMenu_LoadPack_method[1];
+extern char StatusMenu_vtable[1];
+extern const ScreenStateFunc StatusMenu_LoadPack_method;
 extern void *g_RootTask;
-void *Task_Ctor(void *, int);
-void *Layout_Ctor(void *);
 void *__vec_new(void *, int, int, void *(*)(void *));
 void *StatusMenuState_Ctor(void *);
-void Task_AddChild(void *, void *);
-void StatusMenu_SetState(void *, const void *, int);
 
 struct T {
     char l[0x44];
@@ -28,7 +26,7 @@ struct T {
 
 char *StatusMenu_Ctor(char *s)
 {
-    Task_Ctor(s, 0);
+    Task_Ctor((Task *)s, 0);
     ((T *)s)->v44 = StatusMenu_vtable;
     Layout_Init((Layout *)(0x50 + s));
     __vec_new(s + 0xB0, 2, 0x50, (void *(*)(void *))Surface_Ctor);
@@ -61,9 +59,9 @@ char *StatusMenu_Ctor(char *s)
     t->column = x;
     int y = 0;
     t->row = y;
-    Task_AddChild(g_RootTask, s);
-    Task_SetPriority((Backlog *)s, 7);
-    StatusMenu_SetState(0xF8C + s, StatusMenu_LoadPack_method, 0);
+    Task_AddChild((Task *)g_RootTask, (Task *)s);
+    Task_SetPriority((Task *)s, 7);
+    StatusMenu_SetState((ScreenState *)(0xF8C + s), StatusMenu_LoadPack_method, 0);
     return s;
 }
 }

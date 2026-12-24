@@ -1,4 +1,3 @@
-#include "game/funcs.h"
 #include "game/script.h"
 #include "game/script_task.h"
 #include "game/render_task_funcs.h"
@@ -7,6 +6,7 @@
 #include "game/script_funcs.h"
 #include "game/list_link_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/task_funcs.h"
 
 extern "C" {
 typedef struct Scr {
@@ -28,7 +28,7 @@ ScriptTask *ScriptTask_Ctor(ScriptTask *scriptTask, int count, int nscr, int nta
 {
     int i;
     int j;
-    Task_Ctor(scriptTask, 0);
+    Task_Ctor((Task *)scriptTask, 0);
     scriptTask->vtable = ScriptTask_vtable;
     Script_Init((Script *)scriptTask->script);
     ListLink_Init(scriptTask->link);

@@ -5,7 +5,7 @@
 extern "C" int g_StatusPool;
 extern "C" char g_StatusList[];
 
-void StatusList_Create(int arg0, int arg1, int arg2, int arg3)
+void StatusList_Create(void)
 {
     if (g_StatusPool != 0) {
         return;

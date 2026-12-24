@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/sg.h"
 #include "game/sg_asset_funcs.h"
@@ -5,10 +6,10 @@
 #include "game/layout_funcs.h"
 
 extern "C" {
-extern const char Sg_UpdateClose_method[1], s_chr_img[1];
+extern const char s_chr_img[1];
+extern const ScreenStateFunc Sg_UpdateClose_method;
 int MenuInput_IsCrossPressed(unsigned int);
 int MenuInput_IsCirclePressed(int);
-void Sg_SetState(void *, const char *, int);
 void Pak_Request(char *, int, int, int, int);
 int MenuInput_SelectUpDownWrap(SgParams *, int, int);
 int Pak_PendingCount(void);

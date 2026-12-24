@@ -34,8 +34,6 @@ struct Packet {
     }
 };
 
-extern "C" void Actor_ApplyFieldEffect(Packet *);
-
 int Player_UseItem(int category, int index)
 {
     ItemParam *item = (ItemParam *)(Item_Find(category, index));
@@ -47,7 +45,7 @@ int Player_UseItem(int category, int index)
         p.b = 0;
         p.c = category;
         p.d = index;
-        Actor_ApplyFieldEffect(&p);
+        Actor_ApplyFieldEffect((Actor *)&p);
         return 1;
     }
     return 0;

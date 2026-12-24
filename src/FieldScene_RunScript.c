@@ -1,5 +1,6 @@
-#include "game/funcs.h"
 #include "game/script.h"
+#include "game/field_scene_funcs.h"
+#include "game/script_funcs.h"
 
 unsigned int FieldScene_RunScript(int param_1, int param_2)
 {

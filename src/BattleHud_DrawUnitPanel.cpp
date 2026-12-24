@@ -1,7 +1,6 @@
 #include "game/battle.h"
 #include "game/vec.h"
 #include "game/layout.h"
-#include "game/battle_hud_funcs.h"
 #include "game/flag_funcs.h"
 #include "game/selection_parts.h"
 #include "game/battle_unit_funcs.h"
@@ -82,6 +81,13 @@ struct S {
 extern "C" {
 void Layout_GetPartPos3(Layout *, int, Vec4 *);
 Tint Layout_GetPartColorNamed(Layout *, const char *);
+void BattleHud_DrawPercentBar(int origin, int y, unsigned int color, int texture, int right, int mode, int priority,
+    unsigned int overlay, float percent, float change);
+int BattleHud_DrawSprite(float x, float y, float sx, float sy, float angle, unsigned int color, int a, int b, int id,
+    int layer, int priority, unsigned char right, unsigned char down);
+void BattleHud_DrawStatusIcons(BattleHud *hud, int who);
+void BattleHud_DrawUnitName(BattleUnitView *view, int which, int pri);
+void BattleHud_DrawUnitPanel(void *sArg, int side);
 void BattleHud_DrawNumber4(int, int, int, unsigned int, int, int, int);
 int Layout_SetPartNamed(Layout *, const char *, int);
 extern const char s_hp_no_pc[12], s_hp_no_enm[12], s_hp_gage_pc[12], s_hp_gage_enm[12], s_mp_no_pc[12],

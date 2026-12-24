@@ -141,7 +141,7 @@ is a `BattleHud` (`game/battle_hud.h`, 0xAF0 bytes, built by `BattleHud_Init`), 
 A `Layout` is 0x60 bytes: a `Mob` followed by the parts, the running motion and the position. `game/layout.h` has the struct,
 its `LayoutPart` (0x30) and `LayoutBind`; `game/mob.h` the `Mob` base, whose `layout` member is a `Script` because motions are
 scripts; `game/mob_part.h` the script task seen as a layout part. `game/layout_funcs.h` has the real prototypes of the
-framework. It conflicts with `funcs.h` and `protos.h`, so files that need those include `layout.h` and declare what they call.
+framework.
 Its three `bool` functions are only declared as such after `#define LAYOUT_BOOL`, since the old C++ dialect has no `bool`.
 The byte at 0x50 is `shared`, not a visibility flag. `tools/adopt_layout.py` converts private copies.
 Still private: `ItemMenu_Update` and `BattleHud_DrawSupport` (the indicator's position copy needs its own type).

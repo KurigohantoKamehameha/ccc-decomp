@@ -33,8 +33,6 @@ struct Packet {
     }
 };
 
-extern "C" void Actor_ApplyFieldEffect(Packet *);
-
 int Player_UseSkill(void *skill, int arg)
 {
     Actor_FindByKind(0);
@@ -44,6 +42,6 @@ int Player_UseSkill(void *skill, int arg)
     p.skill = skill;
     if (FieldStatus_IsKnownType(SkillData_Get12((int)(skill))))
         FieldStatus_Add((int)skill, SkillData_Get12((int)(skill)), arg, 1);
-    Actor_ApplyFieldEffect(&p);
+    Actor_ApplyFieldEffect((Actor *)&p);
     return one;
 }

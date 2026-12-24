@@ -1,9 +1,11 @@
-#include "game/funcs.h"
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/my_room.h"
 #include "game/file_buf_funcs.h"
 #include "game/my_room_item_funcs.h"
 #include "game/my_room_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/task_funcs.h"
 
 struct MyRoomItemView : MyRoomItem {
     void clear()
@@ -20,8 +22,7 @@ struct MyRoomItemView : MyRoomItem {
 };
 
 extern "C" {
-typedef struct Menu
-{
+typedef struct Menu {
     char pad00[0x44];
     void *vtable;
     char pad48[0x8];
@@ -58,13 +59,9 @@ typedef struct Menu
 
 extern char D_08A2CEF0[1];
 extern void *g_RootTask;
-extern char D_089BCDB0[1];
-extern void Layout_Init(void *);
+extern const ScreenStateFunc D_089BCDB0;
 extern void MyRoomState_Ctor(void *);
-extern void Layout_Ctor(void *);
 extern void *__vec_new(void *, int, int, void *);
-extern void Task_SetPriority(Menu *, int);
-extern void MyRoom_SetState(void *, const char *, int);
 #define CLEAR_ITEMS(arr, n)                                                                                            \
     for (unsigned int i = 0; i < (n); i++) {                                                                           \
         (arr)[i].clear();                                                                                              \
@@ -73,13 +70,13 @@ extern void MyRoom_SetState(void *, const char *, int);
 Menu *MyRoom_Ctor(MyRoom *myRoom)
 {
     Menu *s = (Menu *)myRoom;
-    Task_Ctor(s, 0);
+    Task_Ctor((Task *)s, 0);
     s->vtable = D_08A2CEF0;
-    Layout_Init(s->background);
-    Layout_Init(s->main);
+    Layout_Init((Layout *)s->background);
+    Layout_Init((Layout *)s->main);
     void *p110 = s->state;
     MyRoomState_Ctor(p110);
-    Layout_Ctor(s->popup);
+    Layout_Ctor((Layout *)s->popup);
     FileBuf_Ctor((FileRef *)s->file);
     s->view = 0;
     s->mode = 0;
@@ -119,9 +116,9 @@ Menu *MyRoom_Ctor(MyRoom *myRoom)
     MyRoom_BuildItems3((MyRoom *)s);
     MyRoom_BuildItemsMale((MyRoom *)s);
     MyRoom_BuildItemsFemale((MyRoom *)s);
-    Task_AddChild((int)(g_RootTask), (int)(s));
-    Task_SetPriority(s, 2);
-    MyRoom_SetState(p110, D_089BCDB0, 0);
+    Task_AddChild((Task *)g_RootTask, (Task *)s);
+    Task_SetPriority((Task *)s, 2);
+    MyRoom_SetState((ScreenState *)p110, D_089BCDB0, 0);
     return s;
 }
 }

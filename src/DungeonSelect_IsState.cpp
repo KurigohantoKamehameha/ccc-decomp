@@ -1,11 +1,10 @@
 #include "game/screen_state.h"
-struct O;
-extern "C" bool DungeonSelect_StateRefEquals(struct O *, const struct MethodPtr *);
+#include "game/dungeon_select_funcs.h"
 
-extern "C" bool DungeonSelect_IsState(void *s, MethodPtr v)
+bool DungeonSelect_IsState(ScreenState *state, ScreenStateFunc method)
 {
-    struct MethodPtr x, y;
-    y = v;
-    x = v;
-    return DungeonSelect_StateRefEquals((O *)s, &x);
+    ScreenStateFunc copy, unused;
+    unused = method;
+    copy = method;
+    return DungeonSelect_StateRefEquals(state, &copy);
 }

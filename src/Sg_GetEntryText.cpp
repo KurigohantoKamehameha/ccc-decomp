@@ -5,9 +5,9 @@ struct S {
     char v[4];
 };
 
-void *Sg_GetEntryText(int sg, int row, int column, int d)
+void *Sg_GetEntryText(int sg, int row, int column)
 {
-    S *p = (S *)Sg_GetAvailableEntry((Sg *)sg, row, column, d);
+    S *p = (S *)Sg_GetAvailableEntry((Sg *)sg, row, column);
     if (!p)
         return 0;
     return p->v;

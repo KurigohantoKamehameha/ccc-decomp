@@ -1,12 +1,10 @@
 #include "game/mob.h"
 #include "game/event_model.h"
 #include "game/mob_funcs.h"
+#include "game/event_model_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
-void EventModel_RequestPak(EventModel *);
-int EventModel_IsPakReady(EventModel *);
-void EventModel_FreePak(EventModel *);
-
 void EventModel_Update(EventModel *eventModel)
 {
     switch (eventModel->state) {

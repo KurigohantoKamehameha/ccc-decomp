@@ -9,6 +9,6 @@ void DungeonMenu_Close(DungeonMenu *dungeonMenu)
     int p0 = (int)dungeonMenu;
     MenuIndicator_Release((Layout *)(p0 + 80));
     ScrollBar_Release((void *)(p0 + 256));
-    Task_SetEnabled((Bpt *)p0, 0);
+    Task_SetEnabled((Task *)p0, 0);
     GameState_Set(0);
 }

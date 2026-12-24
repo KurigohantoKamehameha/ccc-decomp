@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/info_matrix.h"
 #include "game/file_funcs.h"
@@ -19,8 +20,7 @@ struct G {
 };
 
 extern struct G g_InfoMatrixFiles;
-extern char InfoMatrix_ReleasePack_method[1];
-void InfoMatrix_SetState(void *, char *, unsigned int);
+extern const ScreenStateFunc InfoMatrix_ReleasePack_method;
 
 void InfoMatrix_Unload(InfoMatrix *matrix)
 {
@@ -52,6 +52,6 @@ void InfoMatrix_Unload(InfoMatrix *matrix)
         g_InfoMatrixFiles.images[j] = 0;
     }
     FileRef_Free((FileRef *)&g_InfoMatrixFiles);
-    InfoMatrix_SetState(((char *)&matrix->state), InfoMatrix_ReleasePack_method, 0);
+    InfoMatrix_SetState(&matrix->state, InfoMatrix_ReleasePack_method, 0);
 }
 }

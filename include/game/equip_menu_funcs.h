@@ -1,10 +1,12 @@
 #ifndef GAME_EQUIP_MENU_FUNCS_H
 #define GAME_EQUIP_MENU_FUNCS_H
 
+#include "game/screen_state.h"
+
 typedef struct EquipMenu EquipMenu;
+typedef struct EquipMenuParams EquipMenuParams;
 typedef struct EquipMenuView EquipMenuView;
 typedef struct EquipParam EquipParam;
-typedef struct MethodPtr MethodPtr;
 typedef struct Vec2 Vec2;
 
 #ifdef __cplusplus
@@ -25,16 +27,18 @@ int EquipMenu_IsFirstListSelected(EquipMenu *menu);
 unsigned char EquipMenu_IsReady(void);
 int EquipMenu_IsSecondListSelected(EquipMenu *menu);
 void EquipMenu_LoadPack(EquipMenu *menu);
-int EquipMenu_ReleasePack(EquipMenu *menu);
-int EquipMenu_StateRefEquals(void *arg0, const MethodPtr *methodPtr);
+void EquipMenu_ReleasePack(EquipMenu *menu);
+void EquipMenu_SetParam(ScreenState *state, const EquipMenuParams *equipMenuParams);
+void EquipMenu_Start(void);
 void EquipMenu_StaticInit(void);
 void EquipMenu_Trap(void);
 void EquipMenu_Update(EquipMenuView *menu);
 void EquipMenu_UpdateMain(EquipMenuView *menu);
 void EquipMenu_UpdateTab(EquipMenu *menu);
 #ifdef __cplusplus
-bool EquipMenu_IsState(int *s, MethodPtr v);
+bool EquipMenu_IsState(ScreenState *state, ScreenStateFunc method);
 bool EquipMenu_Open(int a, int b);
+bool EquipMenu_StateRefEquals(const ScreenState *state, const ScreenStateFunc *method);
 }
 #endif
 

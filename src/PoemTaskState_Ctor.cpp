@@ -1,7 +1,7 @@
 #include "game/screen_state.h"
 #include "game/poem_task_state_funcs.h"
 
-extern "C" MethodPtr D_089BD664;
+extern "C" ScreenStateFunc D_089BD664;
 
 ScreenState *PoemTaskState_Ctor(ScreenState *screenState)
 {

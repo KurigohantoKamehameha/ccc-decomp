@@ -6,14 +6,14 @@
 #include "game/mob_funcs.h"
 #include "game/res_table_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
-typedef struct Mob
-{
+typedef struct MobHead {
     unsigned int flags;
     char p[0x18];
     int *f1C;
-} Mob;
+} MobHead;
 
 extern char *g_IfModelNames[1];
 extern const char s_interface_ifmodel_s_txb[1], s_interface_ifmodel_s_dat[1], s_interface_ifmodel_s_mob[1];
@@ -23,7 +23,7 @@ static __inline int G58(IfModel **p)
     return (*p)->priority;
 }
 
-static __inline void SetK(Mob *m, int k)
+static __inline void SetK(MobHead *m, int k)
 {
     *m->f1C = k;
 }
@@ -69,13 +69,13 @@ void IfModel_LoadAssets(IfModel *model)
     Mob_MoveRootParts(LayoutRes_Get(0x44, 1), (const Vec3A *)q);
     Mob_SetFrame(LayoutRes_Get(0x44, 1), 0x10C);
     Mob_SetPriority(LayoutRes_Get(0x44, 1), t->priority);
-    Mob *m = Mob_CreateOrFail(1, LayoutRes_Get(0x44, 1), -1, 0, 0);
+    MobHead *m = (MobHead *)Mob_CreateOrFail(1, LayoutRes_Get(0x44, 1), -1, 0, 0);
     model = t;
     IfModel *sValue = model;
     model->mob = (int)m;
     *m->f1C = 0x1C;
     if (sValue->hidden != 0)
-        ((Mob *)model->mob)->flags |= 1;
+        ((MobHead *)model->mob)->flags |= 1;
     Mob_Play(((Mob *)model->mob), -1, 0, 0);
 }
 }

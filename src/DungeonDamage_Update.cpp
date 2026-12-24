@@ -2,6 +2,7 @@
 #include "game/dungeon_damage.h"
 #include "game/dungeon_damage_funcs.h"
 #include "game/mob_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
 struct Obj {

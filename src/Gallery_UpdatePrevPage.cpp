@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 extern "C" {
 #include "game/layout_funcs.h"
 #include "game/gallery_funcs.h"
@@ -31,8 +32,7 @@ struct Gallery {
 };
 
 extern "C" {
-extern const StateHandler Gallery_UpdateSelect_method;
-extern void Gallery_SetState(Sequence *, const StateHandler *, unsigned char);
+extern const ScreenStateFunc Gallery_UpdateSelect_method;
 }
 
 namespace {
@@ -70,7 +70,7 @@ void Gallery_UpdatePrevPage(Gallery *gallery)
         selection.variant = gallery->sequence.selection.variant;
         selection.active = 0;
         Sequence *sequence = &gallery->sequence;
-        Gallery_SetParam(sequence, (const GalleryScreenParams *)&selection);
+        Gallery_SetParam((ScreenState *)sequence, (const GalleryScreenParams *)&selection);
         Layout_PlayMotion(&gallery->layout, 5, 1, 0);
         Gallery_SetPhase((ScreenState *)sequence, 1);
         break;
@@ -89,15 +89,15 @@ void Gallery_UpdatePrevPage(Gallery *gallery)
             selection.second = selection.motion;
             selection.option = selection.index;
             Gallery_SetPage((GalleryScreen *)gallery, selection.index);
-            Gallery_SetParam(&gallery->sequence, (const GalleryScreenParams *)&selection);
+            Gallery_SetParam((ScreenState *)&gallery->sequence, (const GalleryScreenParams *)&selection);
         }
         if (Layout_IsMotionStop(layout)) {
             TransitionSelection next(gallery->sequence.selection);
             next.selection.active = 1;
             Sequence *sequence = &gallery->sequence;
-            Gallery_SetParam(sequence, (const GalleryScreenParams *)&next.selection);
+            Gallery_SetParam((ScreenState *)sequence, (const GalleryScreenParams *)&next.selection);
             Layout_TryPlayMotion(layout, 1, 1, 0);
-            Gallery_SetState(sequence, &Gallery_UpdateSelect_method, 0);
+            Gallery_SetState((ScreenState *)sequence, Gallery_UpdateSelect_method, 0);
         }
         break;
     }

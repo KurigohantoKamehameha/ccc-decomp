@@ -20,7 +20,7 @@ os.chdir(ROOT)
 import lm
 import lmrun
 
-FIRST = ['types.h', 'stl.h', 'save.h', 'pad.h', 'layout.h', 'actor.h', 'funcs.h', 'protos.h']
+FIRST = ['types.h', 'stl.h', 'save.h', 'pad.h', 'layout.h', 'actor.h']
 
 
 def headers():

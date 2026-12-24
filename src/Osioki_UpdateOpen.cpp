@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/osioki.h"
 #include "game/part_id.h"
@@ -5,9 +6,9 @@
 #include "game/osioki_funcs.h"
 
 extern "C" {
-extern const char s_os_hp_00[1], s_sg_bg[1], s_bg_00[1], Osioki_UpdateMain_method[1];
+extern const char s_os_hp_00[1], s_sg_bg[1], s_bg_00[1];
+extern const ScreenStateFunc Osioki_UpdateMain_method;
 extern const char *g_LayoutHidden;
-void Osioki_SetState(void *, const char *, int);
 
 void Osioki_UpdateOpen(Osioki *osioki)
 {
@@ -40,7 +41,7 @@ void Osioki_UpdateOpen(Osioki *osioki)
         break;
     case 1:
         if (Layout_IsMotionStop(&osioki->sgLayout))
-            Osioki_SetState(((char *)&osioki->state), Osioki_UpdateMain_method, 0);
+            Osioki_SetState(&osioki->state, Osioki_UpdateMain_method, 0);
         break;
     }
 }

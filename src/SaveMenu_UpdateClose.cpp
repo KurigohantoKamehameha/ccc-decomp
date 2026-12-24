@@ -1,11 +1,11 @@
+#include "game/screen_state.h"
 #include "game/layout_funcs.h"
 #include "game/save_menu.h"
 #include "game/fade_rect_funcs.h"
 #include "game/save_menu_funcs.h"
 
 extern "C" {
-extern void SaveMenu_SetState(void *, const char *, int);
-extern const char SaveMenu_Unload_method[1];
+extern const ScreenStateFunc SaveMenu_Unload_method;
 
 void SaveMenu_UpdateClose(SaveMenu *menu)
 {
@@ -19,7 +19,7 @@ void SaveMenu_UpdateClose(SaveMenu *menu)
         break;
     case 1:
         if (Layout_IsMotionStop(&menu->layout)) {
-            SaveMenu_SetState(((char *)&menu->state), SaveMenu_Unload_method, 0);
+            SaveMenu_SetState(&menu->state, SaveMenu_Unload_method, 0);
         }
         break;
     }

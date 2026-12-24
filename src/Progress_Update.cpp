@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 extern "C" {
 #include "game/layout.h"
 #include "game/progress.h"
@@ -9,14 +10,13 @@ struct C {
     unsigned char st;
 };
 
-extern "C" int Progress_IsState(Progress *, const char *);
-extern "C" char Progress_UpdateMain_method[1];
+extern "C" const ScreenStateFunc Progress_UpdateMain_method;
 
 void Progress_Update(Progress *progress)
 {
     Progress *m = ((Progress *)&progress->state);
     Progress_CallState(m, progress);
-    if (Progress_IsState(m, Progress_UpdateMain_method) != 0) {
+    if (Progress_IsState((ScreenState *)m, Progress_UpdateMain_method) != 0) {
         Layout_Update(&progress->layout);
     }
     C *c = ((C *)&progress->params);

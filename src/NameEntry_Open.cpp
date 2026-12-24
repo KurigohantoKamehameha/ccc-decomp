@@ -5,7 +5,6 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int NameEntry_Init(int);
 extern int g_NameEntry;
 
 int NameEntry_Open(void)
@@ -20,7 +19,7 @@ int NameEntry_Open(void)
         var_s1 = 0;
         temp_v0 = (int)Mem_New(0x350);
         if (temp_v0 != 0) {
-            NameEntry_Init(temp_v0);
+            NameEntry_Init((NameEntryView *)temp_v0);
             var_s1 = temp_v0;
         }
         g_NameEntry = var_s1;

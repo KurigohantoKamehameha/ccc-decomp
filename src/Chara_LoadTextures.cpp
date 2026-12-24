@@ -5,8 +5,7 @@
 #include "game/tex_pack_funcs.h"
 
 extern "C" {
-typedef struct CharacterTexture
-{
+typedef struct CharacterTexture {
     int slot;
     char texture[0x14];
     int character;
@@ -14,7 +13,6 @@ typedef struct CharacterTexture
 } CharacterTexture;
 
 extern char s_chr_s_0004_d0_txb[1], s_chr_s_0004_txb[1], s_chr_s_0006_d0_txb[1], s_chr_s_0006_txb[1];
-extern const char *Chara_GetSlot(int);
 
 void *Chara_LoadTextures(int character, int variant, int kind, Model *slot, unsigned char mode)
 {

@@ -3,14 +3,15 @@
 #include "game/mob_funcs.h"
 #include "game/selection_parts.h"
 #include "game/shop_funcs.h"
+#include "game/layout_funcs.h"
 extern int g_ShopBgParts[3], g_ShopMenuFontParts[3];
 
 static inline void BindPart(Shop *s, const int *ids, int slot, int index)
 {
     int id = ids[index];
-    int a = Layout_FindPart(((char *)&s->layout), ids[slot]);
-    int b = Layout_FindPart(((char *)&s->layout), id);
-    Layout_BindSwapX(((char *)&s->layout), a, b);
+    int a = Layout_FindPart(&s->layout, (const char *)ids[slot]);
+    int b = Layout_FindPart(&s->layout, (const char *)id);
+    Layout_BindSwapX(&s->layout, a, b);
 }
 
 extern "C" char D_089BBAF8[1];

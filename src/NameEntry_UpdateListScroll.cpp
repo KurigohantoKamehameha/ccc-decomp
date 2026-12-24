@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/char_table_funcs.h"
 #include "game/layout_funcs.h"
@@ -33,8 +34,8 @@ struct NameEntryView {
 };
 
 extern Pad g_Pad;
-extern const char NameEntry_UpdateMessage_method[1], s_tab_add[1], s_select_base_add[1];
-int NameEntry_IsState(void *, const char *);
+extern const char s_tab_add[1], s_select_base_add[1];
+extern const ScreenStateFunc NameEntry_UpdateMessage_method;
 }
 
 inline int Abs(int x)
@@ -50,9 +51,9 @@ inline bool Same(const Pos &a, const Pos &b)
     return a.row == b.row && a.col == b.col;
 }
 
-extern "C" void NameEntry_UpdateListScroll(NameEntryView *entry)
+void NameEntry_UpdateListScroll(NameEntryView *entry)
 {
-    if (NameEntry_IsState(entry->seq, NameEntry_UpdateMessage_method))
+    if (NameEntry_IsState((ScreenState *)entry->seq, NameEntry_UpdateMessage_method))
         return;
     if (entry->scrollLocked)
         return;

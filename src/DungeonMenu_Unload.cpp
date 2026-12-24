@@ -2,6 +2,7 @@
 #include "game/dungeon_menu_funcs.h"
 #include "game/layout_res_funcs.h"
 #include "game/mob_funcs.h"
+#include "game/layout_funcs.h"
 
 struct C : Task {
     int mob;

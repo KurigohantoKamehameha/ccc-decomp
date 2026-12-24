@@ -9,7 +9,6 @@
 extern "C" {
 extern void *g_Sound;
 extern char D_089BD888[];
-void EventRes_AddModel(EventRes *, char *, int);
 
 void Event_LoadFilesById(EventRes *eventRes, int id)
 {
@@ -43,7 +42,7 @@ void Event_LoadFilesById(EventRes *eventRes, int id)
                 continue;
             switch (c->type) {
             case 0:
-                EventRes_AddModel(eventRes, c->data, key);
+                EventRes_AddModel(eventRes, (int)c->data, key);
                 break;
             case 2:
                 EventRes_AddPicture(eventRes, c->data, key);

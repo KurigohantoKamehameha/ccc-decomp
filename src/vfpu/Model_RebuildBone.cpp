@@ -1,5 +1,5 @@
-#include "game/protos.h"
 #include "game/types.h"
+#include "game/vfpu_funcs.h"
 
 struct MaterialUpdate {
     int id;
@@ -109,7 +109,6 @@ static inline void ApplyBoneCorrection(Mat4 *matrix, const Bone *bone)
 extern "C" int Model_FindBone(ModelTransform *, int);
 extern "C" int Model_FindBoneIndex(ModelTransform *, int);
 extern "C" Vec3 Model_GetBoneOffset(ModelTransform *, int);
-extern "C" void sceVfpuMemcpy(void *, const void *, int);
 
 extern "C" void Model_RebuildBone(ModelTransform *model, int id)
 {
@@ -130,7 +129,7 @@ extern "C" void Model_RebuildBone(ModelTransform *model, int id)
         matrix->m[13] += offset.y;
         matrix->m[14] += offset.z;
         if (bone->parent == -1) {
-            sceVfpuMemcpy(&model->boneTransforms[index], matrix, sizeof(Mat4));
+            sceVfpuMemcpy((unsigned int *)&model->boneTransforms[index], (const unsigned int *)matrix, sizeof(Mat4));
             ApplyBoneCorrection(matrix, &model->skeleton->bones[index]);
             break;
         }

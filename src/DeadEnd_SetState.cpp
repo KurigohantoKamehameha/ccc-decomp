@@ -1,11 +1,10 @@
 #include "game/screen_state.h"
 #include "game/dead_end_funcs.h"
-struct O;
 
-extern "C" void DeadEnd_SetState(ScreenState *screenState, MethodPtr v, bool b)
+extern "C" void DeadEnd_SetState(ScreenState *state, ScreenStateFunc method, bool force)
 {
-    struct MethodPtr x, y;
-    y = v;
-    x = v;
-    DeadEnd_SetStateRef((ScreenStateRef *)((O *)screenState), &x, b);
+    ScreenStateFunc copy, unused;
+    unused = method;
+    copy = method;
+    DeadEnd_SetStateRef(state, &copy, force);
 }

@@ -1,7 +1,7 @@
 #include "game/gallery_screen.h"
 #include "game/state_of.h"
 
-extern "C" MethodPtr D_089B6298;
+extern "C" ScreenStateFunc D_089B6298;
 
 extern "C" StateOf<GalleryScreenParams> *GalleryState_Ctor(StateOf<GalleryScreenParams> *s)
 {

@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int GameOverState_Close(int a, int b, int c, int d);
+void GameOverState_Close(int a, int b, int c, int d);
 int **GameOverState_Ctor(int **arg0);
 void GameOverState_Dtor(void *tArg, int f);
 void *GameOverState_NewNextState(void);

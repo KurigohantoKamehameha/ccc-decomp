@@ -6,7 +6,6 @@
 #include "game/popup_dialog_funcs.h"
 
 extern "C" {
-extern void Layout_Ctor(Layout *);
 extern int g_DialogText, g_DialogTextSize;
 
 PopupDialog *PopupDialog_CtorEx(PopupDialog *self, int mode, int arg)

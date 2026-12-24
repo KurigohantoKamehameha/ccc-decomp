@@ -3,7 +3,6 @@
 
 struct T;
 extern "C" struct T *g_Progress;
-extern "C" void Progress_Ctor(struct T *, int);
 
 bool Progress_Open(int a)
 {
@@ -11,7 +10,7 @@ bool Progress_Open(int a)
         struct T *r = 0;
         struct T *p = (struct T *)Mem_New(0xD0);
         if (p) {
-            Progress_Ctor(p, a);
+            Progress_Ctor((Progress *)p, a);
             r = p;
         }
         g_Progress = r;

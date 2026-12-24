@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/save_menu.h"
 #include "game/layout_funcs.h"
@@ -7,7 +8,6 @@
 #include "game/save_funcs.h"
 #include "game/save_menu_funcs.h"
 #include "game/se_funcs.h"
-#include "game/selection_parts.h"
 #include "game/system_dialog_funcs.h"
 
 struct Dlg {
@@ -16,9 +16,9 @@ struct Dlg {
 };
 
 extern "C" {
-extern const char SaveMenu_UpdateClose_method[1], SaveMenu_Unload_method[1];
+extern const ScreenStateFunc SaveMenu_UpdateClose_method;
+extern const ScreenStateFunc SaveMenu_Unload_method;
 extern Dlg *g_SystemDialog;
-void SaveMenu_SetState(void *, const char *, int);
 
 void SaveMenu_UpdateTwoEntryMain(SaveMenu *saveMenu)
 {

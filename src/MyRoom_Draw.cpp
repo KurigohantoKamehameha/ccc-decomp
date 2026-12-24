@@ -1,14 +1,10 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/save.h"
 #include "game/vec_copy.h"
 #include "game/my_room_funcs.h"
 #include "game/tex_bank_funcs.h"
-#include "game/selection_parts.h"
-
-union Color {
-    int word;
-    unsigned char rgba[4];
-};
+#include "game/menu_indicator_funcs.h"
 
 struct Item {
     int kind;
@@ -48,22 +44,22 @@ struct MyRoomView {
 };
 
 extern "C" {
-extern const char D_089BCD98[1], MyRoom_UpdateSelect_method[1], MyRoom_StartOpen_method[1], D_089BD0B0[1],
-    D_089BD0DC[1];
+extern const char D_089BD0B0[1], D_089BD0DC[1];
+extern const ScreenStateFunc D_089BCD98;
+extern const ScreenStateFunc MyRoom_UpdateSelect_method;
+extern const ScreenStateFunc MyRoom_StartOpen_method;
 extern const char *D_08A29618;
-int MyRoom_IsState(const char *, const char *);
 void Layout_SetPartNamed(void *, const char *, int);
 void Layout_ShowPartNamed(void *, const char *, unsigned char);
 void Layout_GetPartPos(void *, int, Pos2W *);
-Color Layout_GetPartColorNamed(void *, const char *);
+LayoutColor Layout_GetPartColorNamed(void *, const char *);
 void Layout_SetPartColor(void *, int, int);
 void Layout_NegatePriorities(void *);
 void Layout_Draw(void *);
 void Layout_RestorePriorities(void *);
-void MenuIndicator_Draw(void *);
 }
 
-static inline void SetColor(Ind *d, Color c)
+static inline void SetColor(Ind *d, LayoutColor c)
 {
     for (int i = 0; i < d->count; i++)
         Layout_SetPartColor(d, i, c.word);
@@ -102,12 +98,15 @@ static inline void SetPos(Ind *d, const Pos2W &pos)
         }                                                                                                              \
     }
 
-extern "C" void MyRoom_Draw(MyRoomView *o)
+extern "C" int Layout_FindPart(Layout *layout, const char *name);
+
+void MyRoom_Draw(MyRoomView *o)
 {
     Off off = o->off;
     const char *name = o->name;
-    if (!MyRoom_IsState(name, D_089BCD98) && !MyRoom_IsState(name, MyRoom_UpdateSelect_method) &&
-        !MyRoom_IsState(name, MyRoom_StartOpen_method))
+    if (!MyRoom_IsState((ScreenState *)name, D_089BCD98) &&
+        !MyRoom_IsState((ScreenState *)name, MyRoom_UpdateSelect_method) &&
+        !MyRoom_IsState((ScreenState *)name, MyRoom_StartOpen_method))
         return;
     int part = -1;
     int cur = off.row;
@@ -156,7 +155,7 @@ extern "C" void MyRoom_Draw(MyRoomView *o)
     else
         Layout_ShowPartNamed(o->layout, D_08A29618, 0);
     Pos2W pos(0.0f, 0.0f);
-    Layout_GetPartPos(o->layout, Layout_FindPart(o->layout, (int)D_089BD0DC), &pos);
+    Layout_GetPartPos(o->layout, Layout_FindPart((Layout *)o->layout, D_089BD0DC), &pos);
     if (o->glassPickerActive == 1) {
         pos.x += off.x5 * 145.0f;
         pos.y += off.y5 * 21.0f;
@@ -169,7 +168,7 @@ extern "C" void MyRoom_Draw(MyRoomView *o)
         pos.y += off.row * 21.0f;
         SetPos(&o->ind, pos);
     }
-    Color color = Layout_GetPartColorNamed(o->layout, D_089BD0DC);
+    LayoutColor color = Layout_GetPartColorNamed(o->layout, D_089BD0DC);
     SetColor(&o->ind, color);
     switch (o->mode) {
     case 0:
@@ -211,5 +210,5 @@ extern "C" void MyRoom_Draw(MyRoomView *o)
         Layout_Draw(o->layout);
     }
     Layout_Draw(o->layout2);
-    MenuIndicator_Draw(&o->ind);
+    MenuIndicator_Draw((Layout *)&o->ind);
 }

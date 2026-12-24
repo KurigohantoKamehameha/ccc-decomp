@@ -1,5 +1,5 @@
-#include "game/funcs.h"
 #include "game/dungeon_select.h"
+#include "game/flag_funcs.h"
 
 struct S0 {
     char pad0[0x7C];

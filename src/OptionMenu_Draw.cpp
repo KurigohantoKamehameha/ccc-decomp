@@ -1,7 +1,9 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
 #include "game/selection_parts.h"
 #include "game/chunk_funcs.h"
+#include "game/option_menu_funcs.h"
 
 extern "C" {
 union Color {
@@ -35,15 +37,16 @@ struct OptionMenu {
 extern const float g_SmallDigitWidth, D_089B85DC;
 extern float g_DefaultTextSize;
 extern int g_SurfaceHidden, g_OptionDigitImages[1];
-extern const char OptionMenu_UpdateOpen_method[1], OptionMenu_UpdateMain_method[1], OptionMenu_UpdateClose_method[1],
-    s_font_00_5[1], s_opt_help_00[1];
+extern const char s_font_00_5[1], s_opt_help_00[1];
+extern const ScreenStateFunc OptionMenu_UpdateOpen_method;
+extern const ScreenStateFunc OptionMenu_UpdateMain_method;
+extern const ScreenStateFunc OptionMenu_UpdateClose_method;
 extern const char *g_OptionMenuOptCsr01Part, *g_OptionMenuOptCsr02Part, *g_OptionMenuSharNo0101Part,
     *g_OptionMenuSharNo0100Part, *g_OptionMenuSharNo0103Part, *g_OptionMenuSharNo0102Part, *g_OptionMenuOptCgr00Part,
     *g_OptionMenuOptStg00Part, *g_OptionMenuOptCgr01Part, *g_OptionMenuOptStg03Part, *g_OptionMenuOptCgr02Part,
     *g_OptionMenuOptStg01Part, *g_OptionMenuOptCgr03Part, *g_OptionMenuOptStg02Part, *g_OptionMenuOptCgr04Part,
     *g_OptionMenuOptStg05Part, *g_OptionMenuOptCgr05Part, *g_OptionMenuOptStg06Part, *g_OptionMenuOptCgr07Part,
     *g_OptionMenuOptStg07Part, *g_OptionMenuOptCgr06Part;
-int OptionMenu_IsState(void *, const char *);
 int Number_CountDigits(int);
 void Layout_GetPartPos(void *, int, Pos2W *);
 Color Layout_GetPartColorNamed(void *, const char *);
@@ -126,23 +129,26 @@ inline void Dark(Color &c)
     c.rgba[2] = 72;
 }
 
-extern "C" void OptionMenu_Draw(OptionMenu *optionMenu)
+void OptionMenu_Draw(OptionMenu *optionMenu)
 {
-    if (OptionMenu_IsState(optionMenu->state, OptionMenu_UpdateOpen_method) ||
-        OptionMenu_IsState(optionMenu->state, OptionMenu_UpdateMain_method) ||
-        OptionMenu_IsState(optionMenu->state, OptionMenu_UpdateClose_method)) {
+    if (OptionMenu_IsState((ScreenState *)optionMenu->state, OptionMenu_UpdateOpen_method) ||
+        OptionMenu_IsState((ScreenState *)optionMenu->state, OptionMenu_UpdateMain_method) ||
+        OptionMenu_IsState((ScreenState *)optionMenu->state, OptionMenu_UpdateClose_method)) {
         {
             int v1 = optionMenu->bgmVolume;
             Pos2W p1(0.0f, 0.0f);
             int d1 = Number_CountDigits(v1);
             if (d1 == 2) {
-                Layout_GetPartPos(optionMenu->lay, Layout_FindPart(optionMenu->lay, (int)g_OptionMenuSharNo0101Part), &p1);
+                Layout_GetPartPos(
+                    optionMenu->lay, Layout_FindPart(optionMenu->lay, (int)g_OptionMenuSharNo0101Part), &p1);
             } else if (d1 == 1) {
                 Pos2W t;
                 Pos2W a(0.0f, 0.0f);
-                Layout_GetPartPos(optionMenu->lay, Layout_FindPart(optionMenu->lay, (int)g_OptionMenuSharNo0100Part), &a);
+                Layout_GetPartPos(
+                    optionMenu->lay, Layout_FindPart(optionMenu->lay, (int)g_OptionMenuSharNo0100Part), &a);
                 Pos2W b(0.0f, 0.0f);
-                Layout_GetPartPos(optionMenu->lay, Layout_FindPart(optionMenu->lay, (int)g_OptionMenuSharNo0101Part), &b);
+                Layout_GetPartPos(
+                    optionMenu->lay, Layout_FindPart(optionMenu->lay, (int)g_OptionMenuSharNo0101Part), &b);
                 p1 = Scale(t = Add(a, b), 0.5f);
             }
             Color c1 = Layout_GetPartColorNamed(optionMenu->lay, g_OptionMenuSharNo0101Part);
@@ -159,7 +165,8 @@ extern "C" void OptionMenu_Draw(OptionMenu *optionMenu)
                 optionMenu->s750[0].flags |= g_SurfaceHidden;
             } else {
                 optionMenu->s750[0].flags &= ~g_SurfaceHidden;
-                Layout_GetPartPos(optionMenu->lay, Layout_FindPart(optionMenu->lay, (int)g_OptionMenuSharNo0100Part), &p1);
+                Layout_GetPartPos(
+                    optionMenu->lay, Layout_FindPart(optionMenu->lay, (int)g_OptionMenuSharNo0100Part), &p1);
                 p1 += Pos2W(-10.0f, 0.0f);
                 optionMenu->s750[0].pos = p1;
                 SetFade(optionMenu->s750[0], c1.word);
@@ -170,13 +177,16 @@ extern "C" void OptionMenu_Draw(OptionMenu *optionMenu)
             Pos2W p2(0.0f, 0.0f);
             int d2 = Number_CountDigits(v2);
             if (d2 == 2) {
-                Layout_GetPartPos(optionMenu->lay, Layout_FindPart(optionMenu->lay, (int)g_OptionMenuSharNo0103Part), &p2);
+                Layout_GetPartPos(
+                    optionMenu->lay, Layout_FindPart(optionMenu->lay, (int)g_OptionMenuSharNo0103Part), &p2);
             } else if (d2 == 1) {
                 Pos2W t;
                 Pos2W a(0.0f, 0.0f);
-                Layout_GetPartPos(optionMenu->lay, Layout_FindPart(optionMenu->lay, (int)g_OptionMenuSharNo0102Part), &a);
+                Layout_GetPartPos(
+                    optionMenu->lay, Layout_FindPart(optionMenu->lay, (int)g_OptionMenuSharNo0102Part), &a);
                 Pos2W b(0.0f, 0.0f);
-                Layout_GetPartPos(optionMenu->lay, Layout_FindPart(optionMenu->lay, (int)g_OptionMenuSharNo0103Part), &b);
+                Layout_GetPartPos(
+                    optionMenu->lay, Layout_FindPart(optionMenu->lay, (int)g_OptionMenuSharNo0103Part), &b);
                 p2 = Scale(t = Add(a, b), 0.5f);
             }
             Color c2 = Layout_GetPartColorNamed(optionMenu->lay, g_OptionMenuSharNo0103Part);
@@ -193,7 +203,8 @@ extern "C" void OptionMenu_Draw(OptionMenu *optionMenu)
                 optionMenu->s750[1].flags |= g_SurfaceHidden;
             } else {
                 optionMenu->s750[1].flags &= ~g_SurfaceHidden;
-                Layout_GetPartPos(optionMenu->lay, Layout_FindPart(optionMenu->lay, (int)g_OptionMenuSharNo0102Part), &p2);
+                Layout_GetPartPos(
+                    optionMenu->lay, Layout_FindPart(optionMenu->lay, (int)g_OptionMenuSharNo0102Part), &p2);
                 p2 += Pos2W(-10.0f, 0.0f);
                 optionMenu->s750[1].pos = p2;
                 SetFade(optionMenu->s750[1], c2.word);

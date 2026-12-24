@@ -1,5 +1,6 @@
 #include "game/battle.h"
 #include "game/battle_unit_funcs.h"
+#include "game/battle_funcs.h"
 
 struct BattleActionInput {
     int type;
@@ -26,8 +27,6 @@ struct BattleActionRequest {
     BattleActionRequest();
 };
 
-extern "C" void BattleUnit_StartSupport(BattleUnit *, BattleActionRequest);
-
 inline BattleActionRequest::BattleActionRequest()
 {
     mode = 0;
@@ -45,7 +44,7 @@ inline BattleActionRequest::BattleActionRequest()
     duration = 0.0f;
 }
 
-extern "C" void Battle_StartSupport(Battle *battle, int index, BattleActionInput input)
+void Battle_StartSupport(Battle *battle, int index, BattleActionInput input)
 {
     BattleActionRequest request;
     request.input = input;

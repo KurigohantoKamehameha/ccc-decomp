@@ -1,13 +1,12 @@
+#include "game/screen_state.h"
 #include "game/equip_menu.h"
 #include "game/state_prop.h"
 #include "game/task_funcs.h"
 #include "game/equip_menu_funcs.h"
+#include "game/pak_funcs.h"
 
 extern "C" char s_pack_equip[1];
-extern "C" MethodPtr Equip_LoadAssets_method;
-extern "C" void Pak_Request(const char *, int, int, int, int);
-extern "C" int Pak_PendingCount(void);
-extern "C" void Task_SetState(void *, const MethodPtr *, bool);
+extern "C" const ScreenStateFunc Equip_LoadAssets_method;
 
 void EquipMenu_LoadPack(EquipMenu *menu)
 {
@@ -18,7 +17,7 @@ void EquipMenu_LoadPack(EquipMenu *menu)
         break;
     case 1:
         if (!Pak_PendingCount())
-            Task_SetState(((char *)&menu->state), &Equip_LoadAssets_method, false);
+            Task_SetState(&menu->state, Equip_LoadAssets_method, false);
         break;
     }
 }

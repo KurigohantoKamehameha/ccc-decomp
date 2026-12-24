@@ -3,9 +3,8 @@
 
 extern "C" int Camera_SetFov(void *);
 
-int GameCamera_SetFov(GameCamera *camera, float fov)
+void GameCamera_SetFov(GameCamera *camera, float fov)
 {
     camera->fov = fov;
-    int result = Camera_SetFov(((char *)&camera->camera));
-    return result;
+    Camera_SetFov(((char *)&camera->camera));
 }

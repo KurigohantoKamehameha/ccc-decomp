@@ -4,9 +4,10 @@
 #include "game/number_funcs.h"
 #include "game/surface_funcs.h"
 #include "game/item_funcs.h"
-#include "game/selection_parts.h"
 #include "game/text_funcs.h"
 #include "game/chunk_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/shop_funcs.h"
 extern "C" {
 struct __attribute__((aligned(16))) VZ : Pos2W {
     VZ()
@@ -14,11 +15,6 @@ struct __attribute__((aligned(16))) VZ : Pos2W {
         x = 0.0f;
         y = 0.0f;
     }
-};
-
-union Color {
-    int word;
-    unsigned char rgba[4];
 };
 
 struct Sel {
@@ -34,8 +30,6 @@ extern int g_SurfaceHidden;
 extern const float g_SmallDigitWidth, D_089B85DC;
 extern int g_ShopDigitImages[1];
 void Layout_DrawTextNamed(Layout *, const char *, Pos2W *, const char *, Pos2W *, int, int, int, unsigned char);
-void Layout_GetPartPos(Layout *, int, Pos2W *);
-Color Layout_GetPartColorNamed(Layout *, const char *);
 }
 
 inline Pos2W DigitSize()
@@ -44,7 +38,7 @@ inline Pos2W DigitSize()
     return r;
 }
 
-extern "C" void Shop_DrawConfirmText(Shop *s, int val, int b, int c, int d, int id, const char *extra)
+void Shop_DrawConfirmText(Shop *s, int val, int b, int c, int d, int id, const char *extra)
 {
     const char *text = (const char *)Chunk_Find(((char *)&s->text), id);
     Pos2W size;
@@ -60,31 +54,31 @@ extern "C" void Shop_DrawConfirmText(Shop *s, int val, int b, int c, int d, int 
         Layout_DrawTextNamed(l, n, &g_LayoutTextScale, extra, &e, 0, 3, -1, 0);
     }
     VZ r;
-    Layout_GetPartPos(l, Layout_FindPart(l, (int)g_ShopItemIcon02Part), &r);
-    Color cr = Layout_GetPartColorNamed(l, g_ShopItemIcon02Part);
+    Layout_GetPartPos(l, Layout_FindPart(l, g_ShopItemIcon02Part), (Vec2 *)&r);
+    LayoutColor cr = Layout_GetPartColorNamed(l, g_ShopItemIcon02Part);
     s->confirmIcon.flags &= ~g_SurfaceHidden;
     s->confirmIcon.pos = r;
     s->confirmIcon.color = cr.word;
     Sel *sel = ((Sel *)&s->params);
     Surface_SetResource(&s->confirmIcon, Item_GetIconImage(sel->itemCategory, sel->itemId));
     VZ t;
-    Layout_GetPartPos(l, Layout_FindPart(l, (int)g_ShopSharNo0100Part), &t);
+    Layout_GetPartPos(l, Layout_FindPart(l, g_ShopSharNo0100Part), (Vec2 *)&t);
     t.x += 8.0f;
     t.y += -2.0f;
-    Color k = Layout_GetPartColorNamed(l, g_ShopSharNo0100Part);
+    LayoutColor k = Layout_GetPartColorNamed(l, g_ShopSharNo0100Part);
     Number_DrawEx(g_ShopDigitImages, (Vec2A *)(&(size = DigitSize())), (Vec2A *)&t, val, 1, 1, k.word, 1, 15, 0, 0);
-    Layout_GetPartPos(l, Layout_FindPart(l, (int)g_ShopSharNo0101Part), &t);
+    Layout_GetPartPos(l, Layout_FindPart(l, g_ShopSharNo0101Part), (Vec2 *)&t);
     t.x += 8.0f;
     t.y += -2.0f;
     k = Layout_GetPartColorNamed(l, g_ShopSharNo0101Part);
     Number_DrawEx(g_ShopDigitImages, (Vec2A *)(&(size = DigitSize())), (Vec2A *)&t, b, 1, 1, k.word, 1, 15, 0, 0);
-    Layout_GetPartPos(l, Layout_FindPart(l, (int)g_ShopSharNo0104Part), &t);
+    Layout_GetPartPos(l, Layout_FindPart(l, g_ShopSharNo0104Part), (Vec2 *)&t);
     t.x -= g_DigitWidth * 7.0f + g_DigitWidth;
     t.x -= 2.0f;
     t.y -= 2.0f;
     k = Layout_GetPartColorNamed(l, g_ShopSharNo0104Part);
     Number_DrawEx(g_ShopDigitImages, (Vec2A *)(&(size = DigitSize())), (Vec2A *)&t, c, 6, 1, k.word, 1, 15, 0, 0);
-    Layout_GetPartPos(l, Layout_FindPart(l, (int)g_ShopSharNo0105Part), &t);
+    Layout_GetPartPos(l, Layout_FindPart(l, g_ShopSharNo0105Part), (Vec2 *)&t);
     t.x -= g_DigitWidth * 7.0f + g_DigitWidth;
     t.x -= 2.0f;
     t.y -= 2.0f;

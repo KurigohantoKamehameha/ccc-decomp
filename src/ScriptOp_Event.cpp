@@ -21,14 +21,12 @@ struct GameCameraView : GameCamera {
     void Set561(bool v) { camAnimLoop = v; }
 };
 
-typedef struct Obj
-{
+typedef struct Obj {
     char p[0x20];
     Vec3A pos;
 } Obj;
 
-typedef struct Anim
-{
+typedef struct Anim {
     char p[0x14];
     int eventPak;
 } Anim;
@@ -38,14 +36,12 @@ typedef struct Item {
     unsigned int assetFlags;
 } Item;
 
-typedef struct List
-{
+typedef struct List {
     DListNode head;
     char rest[0x1C10 - 0xC];
 } List;
 
-typedef struct ActorMgr
-{
+typedef struct ActorMgr {
     char p[0x91C];
     List lists[4];
 } ActorMgr;
@@ -55,8 +51,6 @@ extern "C" GameCameraView *g_Camera;
 
 extern "C" GameState g_GameState;
 extern "C" char D_08A1F270[1], D_08A1F284[1];
-extern "C" char *Chara_GetSlot(int a);
-extern "C" int MotionPak_Load(char *b, int a);
 #define SKIP_STR1()                                                                                                    \
     do {                                                                                                               \
         int n_;                                                                                                        \
@@ -145,7 +139,7 @@ int *ScriptOp_Event(Script *s)
                 sprintf(buf, D_08A1F284, Chara_GetSlot(a->id));
             CharaData_Find(a->id);
             {
-                int h = MotionPak_Load(buf, 0);
+                int h = (int)MotionPak_Load(buf, 0);
                 MotionSet_SetPak(((MotionSet *)a->motionSet), 5, h);
             }
         }

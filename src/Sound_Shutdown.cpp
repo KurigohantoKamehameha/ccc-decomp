@@ -1,7 +1,7 @@
 #include "game/sound_funcs.h"
 #include "game/sound_system_funcs.h"
 
-void Sound_Shutdown(Sound *sound, int b, int c, int d)
+void Sound_Shutdown(Sound *sound)
 {
-    SoundSystem_Shutdown((int)sound, b, c, d);
+    SoundSystem_Shutdown((int)sound);
 }

@@ -1,19 +1,19 @@
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/day_funcs.h"
+#include "game/day_result_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/load_screen_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/sg_pack_funcs.h"
+#include "game/task_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern char D_089BC508[1];
 extern char D_089BC530[1];
 extern char D_089BC554[1];
 extern int g_DayResult;
-int Day_GetRound();
-int LoadScreen_SetMode();
-int SgPack_Request();
 int LayoutScript_SetLayer();
-int DayResult_Ctor();
-int DayResult_SetupMob();
-int Mob_SetPriority();
-void Mob_MoveRootParts(int param_1, float *param_2);
-int Task_SetEnabled();
 
 void DayResult_LoadAssets(void)
 

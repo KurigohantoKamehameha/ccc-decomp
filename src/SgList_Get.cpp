@@ -22,7 +22,6 @@ struct GalleryList {
     int count;
 };
 
-extern "C" GalleryList *SgList_Ctor(GalleryList *);
 extern "C" int SgEntry_ToIndex(int);
 extern "C" int SgEntry_GetNameImage(int);
 extern "C" int SgEntry_GetVariant(int);

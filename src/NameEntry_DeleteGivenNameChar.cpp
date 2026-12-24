@@ -1,8 +1,9 @@
 #include "game/name_request.h"
+#include "game/libc_funcs.h"
+#include "game/name_entry_funcs.h"
+#include "game/se_funcs.h"
 
 extern "C" {
-extern void NameEntry_DeleteFamilyNameChar(NameScreen *);
-
 void NameEntry_DeleteGivenNameChar(NameScreen *screen)
 {
     if (screen->last == 0) {
@@ -27,12 +28,12 @@ void NameEntry_DeleteGivenNameChar(NameScreen *screen)
         --screen->last;
         if (screen->last < 0) {
             screen->last = 0;
-            NameEntry_DeleteFamilyNameChar(screen);
+            NameEntry_DeleteFamilyNameChar((NameEntry *)screen);
         } else if (screen->last == 3 && memcmp(&request.last[3], g_NameEntryBlankChar, 2) != 0) {
             memcpy(&request.last[screen->last * 2], g_NameEntryBlankChar, 2);
             --screen->last;
         }
-        NameEntry_SetParam(screen->state, &request);
+        NameEntry_SetParam((NameEntryView *)screen->state, &request);
         Se_Play(5);
     }
 }

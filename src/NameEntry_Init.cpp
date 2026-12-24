@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 
 extern "C" {
@@ -12,6 +13,8 @@ extern "C" {
 #include "game/libc_funcs.h"
 #include "game/char_table_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/name_entry_res_funcs.h"
+#include "game/scroll_bar_funcs.h"
 
 struct F2 {
     float x, y;
@@ -56,19 +59,12 @@ struct NameEntryView {
 extern char NameEntry_vtable[1];
 extern void *g_RootTask;
 extern int g_PartPulse;
-extern const char s_select_base_add[1], NameEntry_UpdateOpen_method[1];
+extern const char s_select_base_add[1];
+extern const ScreenStateFunc NameEntry_UpdateOpen_method;
 extern const Ent g_NameEntryTable[70];
 extern const char *g_NameEntryBlankChar;
 extern const char g_NameEntryScrollBarPos[1];
-void Task_Ctor(void *, int);
-void NameEntryRes_Ctor(void *);
-void ScrollBar_Ctor(void *);
 void NameEntryState_Ctor(void *);
-void Task_AddChild(void *, NameEntryView *);
-void ScrollBar_SetupEx(void *, float, float, int, float, int, int, int);
-void ScrollBar_SetPos(void *, const char *);
-void ScrollBar_SetAdditive(void *);
-void NameEntry_SetState(void *, const char *, int);
 }
 
 inline int Len(char ch)
@@ -89,14 +85,14 @@ enum {
     OK
 };
 
-extern "C" NameEntryView *NameEntry_Init(NameEntryView *s)
+NameEntryView *NameEntry_Init(NameEntryView *s)
 {
-    Task_Ctor(s, 0);
+    Task_Ctor((Task *)s, 0);
     s->vt = NameEntry_vtable;
     NameEntryRes_Ctor(s->files);
     Layout_Init((Layout *)s->lay);
     PopupDialog_Ctor((PopupDialog *)s->dialog);
-    ScrollBar_Ctor(s->scrollBar);
+    ScrollBar_Ctor((ScrollBar *)s->scrollBar);
     FileBuf_Ctor((FileRef *)s->text);
     CharTable_Ctor(s->kanjiTable);
     s->kanjiRow = -1;
@@ -136,8 +132,8 @@ extern "C" NameEntryView *NameEntry_Init(NameEntryView *s)
     s->tableOpen = 0;
     s->scrollLocked = 0;
     NameEntry_LoadAssets((NameEntry *)s);
-    Task_AddChild(g_RootTask, s);
-    Task_SetPriority((Backlog *)s, 7);
+    Task_AddChild((Task *)g_RootTask, (Task *)s);
+    Task_SetPriority((Task *)s, 7);
     Layout_Setup((Layout *)s->lay, 0x401, 0x401, 0x12D, 1, 1);
     Layout_SetPartFlagsNamed((Layout *)s->lay, s_select_base_add, g_PartPulse);
     Layout_SetPartPulseStepNamed((Layout *)s->lay, s_select_base_add, 0x20);
@@ -185,10 +181,10 @@ extern "C" NameEntryView *NameEntry_Init(NameEntryView *s)
         memcpy(&r.last[i * 2], g_NameEntryBlankChar, 2);
         memcpy(&r.nick[i * 2], g_NameEntryBlankChar, 2);
     }
-    NameEntry_SetParam(s->seq, &r);
-    ScrollBar_SetupEx(s->scrollBar, 101.0f, 0.0f, 0xFFB2E463, 0.0f, 0xFF323800, 0, 8);
+    NameEntry_SetParam((NameEntryView *)s->seq, &r);
+    ScrollBar_SetupEx((ScrollBar *)s->scrollBar, 101.0f, 0.0f, 0xFFB2E463, 0xFF323800, 0.0f, 0, 8);
     ScrollBar_SetPos(s->scrollBar, g_NameEntryScrollBarPos);
-    ScrollBar_SetAdditive(s->scrollBar);
-    NameEntry_SetState(s->seq, NameEntry_UpdateOpen_method, 0);
+    ScrollBar_SetAdditive((ScrollBar *)s->scrollBar);
+    NameEntry_SetState((ScreenState *)s->seq, NameEntry_UpdateOpen_method, 0);
     return s;
 }

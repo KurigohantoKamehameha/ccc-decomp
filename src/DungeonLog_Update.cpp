@@ -4,6 +4,7 @@
 #include "game/dungeon_log_funcs.h"
 #include "game/mob_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/layout_funcs.h"
 extern "C" {
 extern void *g_Sound;
 }
@@ -36,7 +37,8 @@ void DungeonLog_Update(DungeonHud *dungeonHud)
     case 2: {
         bool waiting = false;
         int playing = Sound_GetAt3State(1);
-        if (dungeonHud->lineTime == -3 || dungeonHud->lineTime == -2 || dungeonHud->lineTime == -1 || dungeonHud->logLineTime >= dungeonHud->lineTime) {
+        if (dungeonHud->lineTime == -3 || dungeonHud->lineTime == -2 || dungeonHud->lineTime == -1 ||
+            dungeonHud->logLineTime >= dungeonHud->lineTime) {
             if (dungeonHud->lineTimer == -1) {
                 if (dungeonHud->lineTime == -1 && Sound_IsChannelStarted(g_Sound, 1))
                     break;

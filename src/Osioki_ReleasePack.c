@@ -1,6 +1,7 @@
+#include "game/screen_state.h"
 #include "game/osioki.h"
 
-extern int Osioki_Finish_method;
+extern const ScreenStateFunc Osioki_Finish_method;
 extern char s_pack_osioki_pak[1];
 int Osioki_MakePakPath();
 int ObjFile_FindEntry();
@@ -17,6 +18,6 @@ void Osioki_ReleasePack(Osioki *osioki)
     if (iVar2 != 0) {
         Pak_Release(uVar1);
     }
-    Osioki_SetState((char *)&osioki->state, &Osioki_Finish_method, 0);
+    Osioki_SetState((char *)&osioki->state, Osioki_Finish_method, 0);
     return;
 }

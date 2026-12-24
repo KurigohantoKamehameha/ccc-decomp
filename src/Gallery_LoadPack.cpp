@@ -1,12 +1,11 @@
+#include "game/screen_state.h"
 #include "game/gallery_screen.h"
 #include "game/state_prop.h"
 #include "game/gallery_funcs.h"
+#include "game/pak_funcs.h"
 
 extern "C" char s_pack_gallery[1];
-extern "C" MethodPtr Gallery_LoadAssets_method;
-extern "C" void Pak_Request(const char *, int, int, int, int);
-extern "C" int Pak_PendingCount(void);
-extern "C" void Gallery_SetState(void *, const MethodPtr *, bool);
+extern "C" const ScreenStateFunc Gallery_LoadAssets_method;
 
 void Gallery_LoadPack(GalleryScreen *screen)
 {
@@ -17,7 +16,7 @@ void Gallery_LoadPack(GalleryScreen *screen)
         break;
     case 1:
         if (!Pak_PendingCount())
-            Gallery_SetState(((char *)&screen->state), &Gallery_LoadAssets_method, false);
+            Gallery_SetState(&screen->state, Gallery_LoadAssets_method, false);
         break;
     }
 }

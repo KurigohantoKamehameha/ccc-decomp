@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/file_ref_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/layout_res_funcs.h"
@@ -8,8 +9,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int SvtSelect_SetState(int, int *, int);
-extern int SvtSelect_Finish_method;
+extern const ScreenStateFunc SvtSelect_Finish_method;
 extern int g_SvtSelectText;
 
 void SvtSelect_Unload(int arg0)
@@ -21,7 +21,7 @@ void SvtSelect_Unload(int arg0)
     FileRef_Free((FileRef *)&g_SvtSelectText);
     (*(int *)((char *)(&g_SvtSelectText) + 0)) = 0;
     (*(int *)((char *)(&g_SvtSelectText) + 4)) = 0;
-    SvtSelect_SetState(arg0 + 0xB0, &SvtSelect_Finish_method, 0);
+    SvtSelect_SetState((ScreenState *)(arg0 + 0xB0), SvtSelect_Finish_method, 0);
 }
 
 #ifdef __cplusplus

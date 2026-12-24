@@ -1,4 +1,3 @@
-#include "game/funcs.h"
 #include "game/chara_pack_funcs.h"
 #include "game/file_sys_funcs.h"
 #include "game/game_funcs.h"
@@ -18,16 +17,17 @@
 #include "game/effect_system_funcs.h"
 #include "game/edram_funcs.h"
 #include "game/game_flow_funcs.h"
+#include "game/field_obj_funcs.h"
+#include "game/file_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/system_dialog_funcs.h"
+#include "game/task_funcs.h"
 extern "C" {
 void sceKernelChangeCurrentThreadAttr(int, int);
 int sceKernelCreateCallback(const char *, void (*)(void), void *);
 void sceKernelRegisterExitCallback(int);
 void sceImposeSetLanguageMode(int, int);
-void File_SetHeapPicker(int (*)(void *));
-void Sound_Ctor(void *);
-void LayoutRes_InitTable(void);
-void SystemDialog_Ctor(void *);
-void FieldObj_InitLists(void);
 void sceRtcGetCurrentClockLocalTime(void *);
 extern char D_08A21158[1];
 extern char D_08A21160[1];
@@ -40,19 +40,19 @@ extern char g_GameRunning;
 struct S1 {
     char pad[0x19C90];
 
-    S1() { Sound_Ctor(this); }
+    S1() { Sound_Ctor((Sound *)this); }
 };
 
 struct S2 {
     char pad[0x48];
 
-    S2() { Task_Ctor(this, 0); }
+    S2() { Task_Ctor((Task *)this, 0); }
 };
 
 struct S3 {
     char pad[0x50];
 
-    S3() { SystemDialog_Ctor(this); }
+    S3() { SystemDialog_Ctor((SystemDialog *)this); }
 };
 
 struct S4 {

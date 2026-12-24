@@ -1,11 +1,10 @@
 #include "game/screen_state.h"
-struct O;
-extern "C" bool DayEnd_StateRefEquals(struct O *, const struct MethodPtr *);
+#include "game/day_end_funcs.h"
 
-extern "C" bool DayEnd_IsState(void *s, MethodPtr v)
+bool DayEnd_IsState(ScreenState *state, ScreenStateFunc method)
 {
-    struct MethodPtr x, y;
-    y = v;
-    x = v;
-    return DayEnd_StateRefEquals((O *)s, &x);
+    ScreenStateFunc copy, unused;
+    unused = method;
+    copy = method;
+    return DayEnd_StateRefEquals(state, &copy);
 }

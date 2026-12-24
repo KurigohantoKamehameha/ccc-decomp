@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int Heap_Create(int a, int b, int c);
+void Heap_Create(int a, int b, int c);
 void Heap_FreeOrFail(void *h, void *p);
 void *Heap_Get(int i);
 int Heap_GetFreeSize(void *h);

@@ -1,7 +1,7 @@
-#include "game/funcs.h"
 #include "game/heap3_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/pack_file_funcs.h"
+#include "game/file_funcs.h"
 
 struct H {
     void *p;
@@ -21,7 +21,7 @@ void *PackFile_Load(const char *a, int b, void *c, int d, void *e, int f, unsign
     else
         h = new H;
     if (h) {
-        h->p = File_Load((void *)a, b, (int)(c), d, (int)(e), f);
+        h->p = File_Load(a, b, (int *)c, d, (void *(*)(int, int))e, (void (*)(void *))f);
         if (h->p)
             return h;
         Mem_Free(h);

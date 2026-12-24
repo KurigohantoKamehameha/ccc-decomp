@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/panel_surface.h"
 #include "game/part_id.h"
@@ -17,6 +18,7 @@
 #include "game/layout_funcs.h"
 #include "game/file_ref_funcs.h"
 #include "game/file_funcs.h"
+#include "game/list_cursor_funcs.h"
 extern "C" {
 struct Ref {
     int a, b;
@@ -59,21 +61,16 @@ struct S {
 extern int Shop_vtable[1];
 extern const char s_interface_shop_shop_00_all_dat[1], s_interface_shop_shop_01_all_dat[1],
     s_interface_shop_0000_mob[1], s_interface_shop_0001_mob[1], s_interface_shop_shop_00_txb[1],
-    s_interface_shop_msg_bin[1], s_interface_shop_shopList_bin[1], Shop_UpdateTopMenu_method[1];
+    s_interface_shop_msg_bin[1], s_interface_shop_shopList_bin[1];
+extern const ScreenStateFunc Shop_UpdateTopMenu_method;
 extern Ref g_ShopFiles;
 extern void *g_Sound, *g_RootTask;
 extern PartId D_089BA690[2], D_089BA818[29];
 extern const char *g_ShopCursorPart[1], *g_ShopHiddenParts[16];
 extern int g_LayoutHidden, D_08A2933C, D_089BB8A8;
-void *Task_Ctor(S *, int);
-void *Layout_Ctor(void *);
-void *ListCursor_Ctor(void *);
 void *__vec_new(void *, int, int, void *(*)(void *));
 void *ShopState_Ctor(void *);
 int LayoutRes_Load(const char *, int, int);
-int LayoutRes_CenterScripts(int);
-void Task_AddChild(void *, S *);
-void Shop_SetState(void *, const char *, int);
 }
 
 inline int NoAlpha(int c)
@@ -100,9 +97,9 @@ inline void SetupB(Surface *v, int id, int layer, bool vis = true)
 void *Shop_LoadAssets(void *menuArg)
 {
     S *menu = (S *)menuArg;
-    Task_Ctor(menu, 0);
+    Task_Ctor((Task *)menu, 0);
     menu->vt = Shop_vtable;
-    Layout_Ctor(menu->ind);
+    Layout_Ctor((Layout *)menu->ind);
     FadeRect_Ctor((FadeRect *)menu->fade, 0xC0000000, 6, 0, 0);
     PopupDialog_Ctor((PopupDialog *)menu->dialog);
     ListCursor_Ctor(menu->cursor);
@@ -156,8 +153,8 @@ void *Shop_LoadAssets(void *menuArg)
         g_ShopFiles.entries = buf;
         g_ShopFiles.entryCount = size / 0x1C;
     }
-    Task_AddChild(g_RootTask, menu);
-    Task_SetPriority((Backlog *)menu, 7);
+    Task_AddChild((Task *)g_RootTask, (Task *)menu);
+    Task_SetPriority((Task *)menu, 7);
     FileRef_Set((PopupDialog *)menu->text, g_ShopFiles.a, g_ShopFiles.b);
     Layout_Setup((Layout *)menu->l240, 0x403, 0x402, 0x130, 0, 1);
     Layout_Setup((Layout *)menu->l2A0, 0x404, 0x403, 0x130, 0, 1);
@@ -193,6 +190,6 @@ void *Shop_LoadAssets(void *menuArg)
     MenuIndicator_Init((Layout *)menu->ind);
     menu->shopkeeper = Var_Get(1);
     Shop_PlayFirstVoice((Shop *)menu);
-    Shop_SetState(menu->seq, Shop_UpdateTopMenu_method, 0);
+    Shop_SetState((ScreenState *)menu->seq, Shop_UpdateTopMenu_method, 0);
     return menu;
 }

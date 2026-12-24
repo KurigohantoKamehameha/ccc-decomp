@@ -2,6 +2,7 @@
 #include "game/layout_res_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/mob_funcs.h"
+#include "game/layout_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {

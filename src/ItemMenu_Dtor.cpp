@@ -11,7 +11,6 @@
 #include "game/scroll_bar_funcs.h"
 #include "game/task_funcs.h"
 extern "C" char ItemMenu_vtable[1];
-extern "C" void Layout_Dtor(void *, int);
 extern "C" void __vec_delete(void *, int, int, void *, int, int);
 
 void ItemMenu_Dtor(ItemMenu *menu, int f)
@@ -23,7 +22,7 @@ void ItemMenu_Dtor(ItemMenu *menu, int f)
         ScrollBar_Dtor(((char *)&menu->scrollBar), 2);
         ListCursor_Dtor(((char *)&menu->equipCursor), 2);
         ListCursor_Dtor(((char *)&menu->itemCursor), 2);
-        Layout_Dtor(((char *)&menu->indicator), 2);
+        Layout_Dtor(&menu->indicator, 2);
         __vec_delete(((char *)&menu->icons), 2, 0xA0, ItemMenuIcon_Dtor, 0, 0);
         __vec_delete(((char *)&menu->rows), 6, 0x140, ItemMenuRow_Dtor, 0, 0);
         Layout_Delete(&menu->layout, 2);

@@ -16,10 +16,11 @@ void Backlog_ClearLines(Backlog *s);
 void Backlog_Create(void);
 Backlog *Backlog_Ctor(Backlog *o);
 void Backlog_Destroy(void);
-void Backlog_DestroyInstance(int arg0, int arg1, int arg2, int arg3);
+void Backlog_DestroyInstance(void);
 void Backlog_DestroyInstanceTrap(void);
 void Backlog_Draw(Backlog *o);
-void Backlog_EndBlock(void);
+void Backlog_Dtor(int param_1, unsigned int param_2);
+void Backlog_EndBlock(int a);
 int Backlog_Get(void);
 int Backlog_IsOpen(void);
 int Backlog_IsShown(int arg0);
@@ -31,7 +32,7 @@ void Backlog_SetBuffer(Backlog *p0, int p1);
 void Backlog_SetCurrentBuffer(int a);
 void Backlog_Update(Backlog *s);
 #ifdef __cplusplus
-bool Backlog_CreateInstance(int arg0, int arg1, int arg2, int arg3);
+bool Backlog_CreateInstance(void);
 }
 #endif
 

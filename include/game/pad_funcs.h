@@ -15,7 +15,7 @@ unsigned char Pad_IsFastRepeat(PadRepeat *padRepeat, int i);
 unsigned char Pad_IsMenuRepeat(PadRepeat *padRepeat, int i);
 unsigned char Pad_IsRepeat(PadRepeat *padRepeat, int i, int mod, unsigned int th);
 void Pad_SetEnabled(PadRepeat *padRepeat, unsigned char a, unsigned char b);
-void Pad_Update(Pad *pad);
+void Pad_Update(Pad *p);
 #ifdef __cplusplus
 }
 #endif

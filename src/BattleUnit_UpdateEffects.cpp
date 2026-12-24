@@ -10,7 +10,7 @@ void BattleUnit_UpdateEffects(BattleUnit *unit)
             UnitEffectHandle e = *it;
             if ((unsigned int)e.flags & 2)
                 BattleUnit_PlaceEffect(unit, (BattleObject *)e.effect, e.c, -1, e.b);
-            if (!EffectSystem_IsAlive((BattleObject *)e.effect))
+            if (!EffectSystem_IsAlive((int)((BattleObject *)e.effect)))
                 it = unit->effectHandles.erase(it);
             else
                 ++it;

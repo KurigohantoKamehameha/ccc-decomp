@@ -6,6 +6,7 @@
 #include "game/game_flags.h"
 #include "game/dungeon_log_funcs.h"
 #include "game/mob_funcs.h"
+#include "game/layout_funcs.h"
 #ifdef __cplusplus
 extern "C" {
 #endif

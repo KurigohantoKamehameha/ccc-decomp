@@ -14,6 +14,7 @@
 #include "game/sound_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/title_funcs.h"
+#include "game/layout_funcs.h"
 extern "C" GameCamera *g_Camera;
 extern "C" {
 extern void *g_Title;
@@ -22,7 +23,6 @@ extern void *g_TitleEffectPack;
 extern void *g_Sound;
 extern char s_interface_title_title_main_dat[1], s_interface_title_title_bg_dat[1], s_interface_title_0000_txb[1],
     s_interface_title_0001_mob[1], s_interface_title_msg_bin[1], s_effect_field_ef_title_efp[1];
-void EffectSystem_AddPack(void *, int, int);
 
 inline unsigned char Se()
 {
@@ -64,7 +64,7 @@ void Title_LoadAssets(void)
         Mob_SetPriority(LayoutRes_Get(0x42, 1), 0);
         FileRef_Load((int)s_interface_title_msg_bin, (FileRef *)&g_TitleText, (int)&g_TitleTextSize);
         g_TitleEffectPack = File_Load(s_effect_field_ef_title_efp, 0, 0, -1, 0, 0);
-        EffectSystem_AddPack(g_TitleEffectPack, 1, 0);
+        EffectSystem_AddPack((int)g_TitleEffectPack, 1, 0);
         if (g_Camera) {
             GameCamera_SetMode(g_Camera, 5, 0);
             Pos3W a;

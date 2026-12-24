@@ -2,7 +2,7 @@
 
 extern "C" int GfxCmd_FlushBack(int, int, int, int);
 
-int PrimTask_Draw(int a, int b, int c, int d)
+void PrimTask_Draw(int a, int b, int c, int d)
 {
-    return GfxCmd_FlushBack(a, b, c, d);
+    GfxCmd_FlushBack(a, b, c, d);
 }

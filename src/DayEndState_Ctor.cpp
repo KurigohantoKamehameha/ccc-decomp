@@ -1,7 +1,7 @@
 #include "game/screen_state.h"
 #include "game/day_end_state_funcs.h"
 
-extern "C" MethodPtr D_089BBC50;
+extern "C" ScreenStateFunc D_089BBC50;
 
 ScreenState *DayEndState_Ctor(ScreenState *screenState)
 {

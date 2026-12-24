@@ -23,7 +23,7 @@ void EffectModel_SetRotation(EffectModel *effectModel, Mat44A *p1);
 void EffectModel_SetScale(EffectModel *effectModel, float x, float y, float z);
 void EffectModel_SetSpeed(EffectModel *effectModel, float x0, float arg2);
 void EffectModel_SetVisible(EffectModel *effectModel, unsigned char x);
-int EffectModel_StartMotion(EffectModel *effectModel, int arg1);
+void EffectModel_StartMotion(EffectModel *effectModel, int arg1);
 void EffectModel_UpdateMatrix(EffectModel *effectModel);
 #ifdef __cplusplus
 bool EffectModel_AddTexAnim(EffectModel *effectModel, int id, int unused, int *out, bool hi);

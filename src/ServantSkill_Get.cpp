@@ -1,7 +1,7 @@
 #include "game/skill_set.h"
 extern "C" {
-#include "game/funcs.h"
 #include "game/servant_skill_funcs.h"
+#include "game/flag_funcs.h"
 }
 
 struct SkillEntry {

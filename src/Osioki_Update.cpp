@@ -5,7 +5,6 @@
 #include "game/layout_funcs.h"
 #include "game/layout_mob_funcs.h"
 #include "game/osioki_funcs.h"
-#include "game/selection_parts.h"
 
 extern "C" {
 struct Msg {
@@ -76,7 +75,7 @@ inline void Apply(void *h, Slot *t, const char *&name)
     }
 }
 
-extern "C" void Osioki_Update(Osioki *osioki)
+void Osioki_Update(Osioki *osioki)
 {
     if (!Backlog_IsOpen())
         Osioki_CallState(osioki->seq, osioki);
@@ -123,8 +122,8 @@ extern "C" void Osioki_Update(Osioki *osioki)
         Apply(h, &osioki->slot[2], g_OsiokiOsHp03Part);
     }
     Msg cur(osioki->msg);
-    if (osioki->mode == 4 || osioki->mode == 5 || osioki->mode == 6 || osioki->mode == 7 || osioki->mode == 8 || osioki->mode == 13 ||
-        osioki->mode == 14) {
+    if (osioki->mode == 4 || osioki->mode == 5 || osioki->mode == 6 || osioki->mode == 7 || osioki->mode == 8 ||
+        osioki->mode == 13 || osioki->mode == 14) {
         Layout *l = (Layout *)osioki->lB0;
         Pos2W p(0.0f, 0.0f);
         Layout_GetPartPos(l, Layout_FindPart(l, s_cursor00), (Vec2 *)&p);

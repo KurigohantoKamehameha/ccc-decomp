@@ -1,7 +1,6 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/vec.h"
 #include "game/render_task.h"
+#include "game/vfpu_funcs.h"
 
 typedef struct Cam {
     float scale;

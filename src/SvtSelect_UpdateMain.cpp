@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/save.h"
 #include "game/layout.h"
 #include "game/svt_select.h"
@@ -13,8 +14,7 @@ struct Info {
     unsigned char b;
 };
 
-extern const char SvtSelect_UpdateClose_method[1];
-void SvtSelect_SetState(void *, const char *, int);
+extern const ScreenStateFunc SvtSelect_UpdateClose_method;
 
 inline void Serv(int v)
 {

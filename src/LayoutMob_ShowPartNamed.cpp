@@ -1,9 +1,9 @@
 #include "game/mob.h"
 
-extern "C" int LayoutMob_FindPart(Mob *, int);
-extern "C" void LayoutMob_ShowPart(Mob *, int, unsigned char);
+#include "game/layout_mob_funcs.h"
+#include "game/layout_funcs.h"
 
-extern "C" void LayoutMob_ShowPartNamed(Mob *mob, int id, unsigned char on)
+bool LayoutMob_ShowPartNamed(Mob *mob, int id, bool on)
 {
-    LayoutMob_ShowPart(mob, LayoutMob_FindPart(mob, id), on);
+    return LayoutMob_ShowPart(mob, (void *)LayoutMob_FindPart(mob, (const char *)id), on);
 }

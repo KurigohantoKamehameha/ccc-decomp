@@ -1,15 +1,14 @@
 #include "game/load_screen.h"
 #include "game/load_screen_funcs.h"
 #include "game/mob_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/pak_funcs.h"
 
 extern "C" {
-typedef struct Entry
-{
+typedef struct Entry {
     int f0;
     void *ptr;
 } Entry;
-
-extern int Pak_PendingCount(void);
 
 void LoadScreen_Update(LoadScreen *screen)
 {

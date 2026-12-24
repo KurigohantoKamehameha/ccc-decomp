@@ -1,15 +1,11 @@
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/part_id.h"
 #include "game/event_ui.h"
-extern char s_left[1], s_right[1], s_left2[1], s_right2[1], EventUI_UpdateMain_method[1];
-extern void Layout_Setup(Layout *, int, int, int, void *, int);
-extern void Layout_SetLayer(Layout *, int);
-extern void EventUI_PlayMotion(EventUI *);
-extern void EventUI_SetPhase(void *, int);
-extern void EventUI_SetParam(void *, EventUIParams *, int);
-extern void EventUI_SetState(void *, char *, void *);
+#include "game/event_ui_funcs.h"
+#include "game/layout_funcs.h"
+extern char s_left[1], s_right[1], s_left2[1], s_right2[1];
+extern const ScreenStateFunc EventUI_UpdateMain_method;
 
 static inline int ReadStep(const EventUI *s, EventUIParams *request)
 {
@@ -51,7 +47,7 @@ void EventUI_UpdateOpen(EventUI *s)
             int active = 1;
             EventUIParams *out = &next;
             next.shown = active;
-            EventUI_SetParam(&s->state, out, active);
+            EventUI_SetParam(&s->state, out);
             EventUI_SetState(&s->state, EventUI_UpdateMain_method, 0);
         }
         break;

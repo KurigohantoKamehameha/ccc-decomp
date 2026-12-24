@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void Flag_GetSwitch(int arg0)
+int Flag_GetSwitch(int arg0)
 {
     int var_a0;
 
@@ -14,7 +14,7 @@ void Flag_GetSwitch(int arg0)
     if (g_GameState.area == 0x6E) {
         var_a0 = arg0 + 0x12BF;
     }
-    Flag_Get(var_a0);
+    return Flag_Get(var_a0);
 }
 
 #ifdef __cplusplus

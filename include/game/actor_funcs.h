@@ -268,7 +268,6 @@ void Actor_DeleteLookPose(Actor *actor);
 void Actor_UpdateLookPose(Actor *actor, unsigned char force);
 void Actor_ClearRotationList(Actor *actor);
 void Actor_ApplyFieldEffect(Actor *actor);
-void Actor_GetWorldMatrix(Mat4 *out, Actor *actor);
 
 #ifdef __cplusplus
 }

@@ -6,9 +6,9 @@
 extern "C" {
 #endif
 
-void Flag_GetShield(int arg0)
+int Flag_GetShield(int arg0)
 {
-    Flag_Get((Area_GetSaveIndex(g_GameState.area) * 0xA) + arg0 + 0x1019);
+    return Flag_Get((Area_GetSaveIndex(g_GameState.area) * 0xA) + arg0 + 0x1019);
 }
 
 #ifdef __cplusplus

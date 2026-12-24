@@ -2,7 +2,7 @@
 
 extern "C" int g_FieldDialog;
 
-int FieldDialog_Get(int arg0, int arg1, int arg2, int arg3)
+int FieldDialog_Get(void)
 {
     return g_FieldDialog;
 }

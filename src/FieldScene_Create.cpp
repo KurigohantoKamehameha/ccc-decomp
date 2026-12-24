@@ -4,7 +4,6 @@
 
 struct T;
 extern "C" struct T *g_FieldScene;
-extern "C" void FieldScene_Init(struct T *);
 
 bool FieldScene_Create(unsigned char a)
 {
@@ -16,7 +15,7 @@ bool FieldScene_Create(unsigned char a)
             r = p;
         }
         g_FieldScene = r;
-        FieldScene_Init(g_FieldScene);
+        FieldScene_Init((FieldScene *)g_FieldScene);
         Field_SetSkipNext(a);
     }
     return g_FieldScene != 0;

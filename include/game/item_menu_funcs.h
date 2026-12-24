@@ -1,19 +1,19 @@
 #ifndef GAME_ITEM_MENU_FUNCS_H
 #define GAME_ITEM_MENU_FUNCS_H
 
+#include "game/screen_state.h"
+
 typedef struct ItemMenu ItemMenu;
 typedef struct ItemMenuParams ItemMenuParams;
-typedef struct MethodPtr MethodPtr;
-typedef struct ScreenState ScreenState;
-typedef struct ScreenStateRef ScreenStateRef;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 void ItemMenu_CallState(const void *f, void *o);
 void ItemMenu_Close(void);
-int ItemMenu_CountEquips(ItemMenu *itemMenu, int b, int c, int d);
+int ItemMenu_CountEquips(ItemMenu *itemMenu);
 int ItemMenu_CountItems(ItemMenu *itemMenu);
+int ItemMenu_Ctor(ItemMenu *menu);
 void ItemMenu_Draw(ItemMenu *itemMenu);
 void ItemMenu_DrawDetail(ItemMenu *itemMenu);
 void ItemMenu_DrawList(ItemMenu *itemMenu);
@@ -25,22 +25,22 @@ int ItemMenu_IsDone(void);
 int ItemMenu_IsReady(void);
 void ItemMenu_LoadAssets(ItemMenu *menu);
 void ItemMenu_LoadPack(ItemMenu *menu);
-int ItemMenu_ReleasePack(ItemMenu *menu);
+void ItemMenu_ReleasePack(ItemMenu *menu);
 void ItemMenu_SetParam(void *state, const ItemMenuParams *itemMenuParams);
 void ItemMenu_SetPhase(ScreenState *screenState, int x);
 void ItemMenu_Start(void);
-int ItemMenu_StateRefEquals(void *arg0, const MethodPtr *methodPtr);
 void ItemMenu_StaticInit(void);
-int ItemMenu_Unload(ItemMenu *menu);
+void ItemMenu_Unload(ItemMenu *menu);
 void ItemMenu_Update(ItemMenu *itemMenu);
 void ItemMenu_UpdateClose(void *sArg);
 void ItemMenu_UpdateMain(ItemMenu *menu);
 void ItemMenu_UpdateOpen(void *sArg);
 #ifdef __cplusplus
-bool ItemMenu_IsState(void *s, MethodPtr v);
+bool ItemMenu_IsState(ScreenState *state, ScreenStateFunc method);
 bool ItemMenu_Open(void);
-void ItemMenu_SetState(void *s, MethodPtr v, bool b);
-void ItemMenu_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force);
+void ItemMenu_SetState(ScreenState *state, ScreenStateFunc method, bool force);
+void ItemMenu_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force);
+bool ItemMenu_StateRefEquals(const ScreenState *state, const ScreenStateFunc *method);
 }
 #endif
 

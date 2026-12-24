@@ -4,7 +4,7 @@
 #include "game/model_funcs.h"
 
 extern "C" {
-void GameCamera_TestModel(char *s, void *actor)
+int GameCamera_TestModel(char *s, void *actor)
 {
     Vec4 pos;
     Mat4 mat;
@@ -19,6 +19,6 @@ void GameCamera_TestModel(char *s, void *actor)
     pos.x += mat.m[12];
     pos.y += mat.m[13];
     pos.z += mat.m[14];
-    Camera_TestSphere((Camera *)dst, &pos, scale);
+    return Camera_TestSphere((Camera *)dst, &pos, scale);
 }
 }

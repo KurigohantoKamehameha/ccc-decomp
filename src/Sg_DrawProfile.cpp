@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
 #include "game/scroll_bar_funcs.h"
@@ -7,11 +8,6 @@
 #include "game/text_funcs.h"
 
 extern "C" {
-union Color {
-    int word;
-    unsigned char rgba[4];
-};
-
 struct Info {
     int a, b, c, d, e;
     unsigned char f, g, h, i;
@@ -62,17 +58,18 @@ struct SgView {
     unsigned char profileReady;
 };
 
-extern const char Sg_UpdateOpen_method[1], Sg_UpdateMain_method[1], Sg_UpdateClose_method[1], s_select[1],
-    D_089B9BF4[1], s_font_00_7[1], s_font_01_2[1];
+extern const char s_select[1], D_089B9BF4[1], s_font_00_7[1], s_font_01_2[1];
+extern const ScreenStateFunc Sg_UpdateOpen_method;
+extern const ScreenStateFunc Sg_UpdateMain_method;
+extern const ScreenStateFunc Sg_UpdateClose_method;
 extern const char *g_SgSelect00Part, *g_SgCursol00Part, *g_SgFont00Part, *g_LayoutHidden, *g_SgFrameParts[9],
     *g_SgProfileParts[10], *g_SgProfileFontParts[11], *g_SgProfileUnderParts[11], *g_SgProfileTitleParts[11];
 extern float g_DefaultTextSize;
 extern int D_08A2E070, D_08A2E074;
 extern Pos2W D_08A2E080, D_08A2E090;
-int Sg_IsState(void *, const char *);
 void Layout_GetPartPos(void *, int, Pos2W *);
 void Layout_SetPartPos(void *, int, Pos2W *);
-Color Layout_GetPartColorNamed(void *, const char *);
+LayoutColor Layout_GetPartColorNamed(void *, const char *);
 void Layout_SetPartColor(void *, int, int);
 void MenuIndicator_Draw(Ind *);
 void Layout_ShowPartNamed(void *, const char *, int);
@@ -105,7 +102,7 @@ inline Info GetInfo(SgView *s)
     return s->info;
 }
 
-inline void SetCol(Ind *d, Color c)
+inline void SetCol(Ind *d, LayoutColor c)
 {
     for (int i = 0; i < d->count; i++)
         Layout_SetPartColor(d, i, c.word);
@@ -123,12 +120,13 @@ inline void Center(Pos2W &p, const char *t)
     p.x += g_DefaultTextSize;
 }
 
-extern "C" void Sg_DrawProfile(SgView *screen)
+void Sg_DrawProfile(SgView *screen)
 {
     if (!GetInfo(screen).f)
         return;
-    if (!Sg_IsState(screen->seq, Sg_UpdateOpen_method) && !Sg_IsState(screen->seq, Sg_UpdateMain_method) &&
-        !Sg_IsState(screen->seq, Sg_UpdateClose_method))
+    if (!Sg_IsState((ScreenState *)screen->seq, Sg_UpdateOpen_method) &&
+        !Sg_IsState((ScreenState *)screen->seq, Sg_UpdateMain_method) &&
+        !Sg_IsState((ScreenState *)screen->seq, Sg_UpdateClose_method))
         return;
     Info cur = screen->info;
     int n = screen->entryCount;
@@ -149,7 +147,7 @@ extern "C" void Sg_DrawProfile(SgView *screen)
         p.y -= g_DefaultTextSize * 0.5f;
         p.y -= off;
         p.y += cur.a * 21.0f;
-        Color c = Layout_GetPartColorNamed(&screen->l0, g_SgCursol00Part);
+        LayoutColor c = Layout_GetPartColorNamed(&screen->l0, g_SgCursol00Part);
         SetPos(&screen->ind, p);
         SetCol(&screen->ind, c);
         MenuIndicator_Draw(&screen->ind);
@@ -161,7 +159,7 @@ extern "C" void Sg_DrawProfile(SgView *screen)
         Layout_GetPartPos(&screen->l0, Layout_FindPart(&screen->l0, (int)g_SgFont00Part), &p);
         p.y += g_DefaultTextSize * 0.5f;
         p.y -= off;
-        Color c = Layout_GetPartColorNamed(&screen->l0, g_SgFont00Part);
+        LayoutColor c = Layout_GetPartColorNamed(&screen->l0, g_SgFont00Part);
         int sel = c.rgba[3] << 24 | 0x48300D;
         int norm = c.rgba[3] << 24 | 0xF0F0E1;
         for (unsigned int i = 0; i < 9; i++)
@@ -194,7 +192,7 @@ extern "C" void Sg_DrawProfile(SgView *screen)
         Layout_ShowPartNamed(&screen->l3, g_SgProfileParts[i], 1);
     Layout_ClearFlags(&screen->l4, g_LayoutHidden);
     if (screen->mode == 1) {
-        Color c = Layout_GetPartColorNamed(&screen->l1, g_SgProfileFontParts[0]);
+        LayoutColor c = Layout_GetPartColorNamed(&screen->l1, g_SgProfileFontParts[0]);
         if (c.rgba[3] && !cur.b) {
             for (unsigned int i = 0; i < 10; i++)
                 Layout_ShowPartNamed(&screen->l3, g_SgProfileParts[i], 0);
@@ -204,7 +202,7 @@ extern "C" void Sg_DrawProfile(SgView *screen)
             Pos2W r;
             if (cur.c == i) {
                 const char *nm = g_SgProfileUnderParts[i];
-                Color k = Layout_GetPartColorNamed(&screen->l1, nm);
+                LayoutColor k = Layout_GetPartColorNamed(&screen->l1, nm);
                 k.rgba[0] = 0xA7;
                 k.rgba[1] = 0x46;
                 k.rgba[2] = 0x1E;
@@ -257,8 +255,9 @@ extern "C" void Sg_DrawProfile(SgView *screen)
             Pos2W p(0.0f, 0.0f);
             Layout_GetPartPos(&screen->l2, Layout_FindPart(&screen->l2, (int)n2), &p);
             p.y -= in->d * D_08A2E090.y;
-            Color k = Layout_GetPartColorNamed(&screen->l2, n2);
-            Text_DrawFormattedVec((const Vec2 *)&p, (const Vec2 *)&D_08A2E080, (const Vec2 *)&D_08A2E090, body, 28, k.word, 1, 14, 0);
+            LayoutColor k = Layout_GetPartColorNamed(&screen->l2, n2);
+            Text_DrawFormattedVec(
+                (const Vec2 *)&p, (const Vec2 *)&D_08A2E080, (const Vec2 *)&D_08A2E090, body, 28, k.word, 1, 14, 0);
             ScrollBar_SetBarColor((ScrollBar *)screen->scrollBar, k.word);
             ScrollBar_Draw((ScrollBar *)screen->scrollBar);
             Gfx_PushScreenScissor(1, 14);
@@ -270,8 +269,9 @@ extern "C" void Sg_DrawProfile(SgView *screen)
             Pos2W p(0.0f, 0.0f);
             Layout_GetPartPos(&screen->l2, Layout_FindPart(&screen->l2, (int)n2), &p);
             p.y -= in->d * D_08A2E090.y;
-            Color k = Layout_GetPartColorNamed(&screen->l2, n2);
-            Text_DrawFormattedVec((const Vec2 *)&p, (const Vec2 *)&D_08A2E080, (const Vec2 *)&D_08A2E090, body, 28, k.word, 1, 14, 0);
+            LayoutColor k = Layout_GetPartColorNamed(&screen->l2, n2);
+            Text_DrawFormattedVec(
+                (const Vec2 *)&p, (const Vec2 *)&D_08A2E080, (const Vec2 *)&D_08A2E090, body, 28, k.word, 1, 14, 0);
             ScrollBar_SetBarColor((ScrollBar *)screen->scrollBar, k.word);
             ScrollBar_Draw((ScrollBar *)screen->scrollBar);
             Gfx_PushScreenScissor(1, 14);
@@ -284,8 +284,9 @@ extern "C" void Sg_DrawProfile(SgView *screen)
             Pos2W p(0.0f, 0.0f);
             Layout_GetPartPos(&screen->l2, Layout_FindPart(&screen->l2, (int)n2), &p);
             p.y -= in->d * D_08A2E090.y;
-            Color k = Layout_GetPartColorNamed(&screen->l2, n2);
-            Text_DrawFormattedVec((const Vec2 *)&p, (const Vec2 *)&D_08A2E080, (const Vec2 *)&D_08A2E090, body, 28, k.word, 1, 14, 0);
+            LayoutColor k = Layout_GetPartColorNamed(&screen->l2, n2);
+            Text_DrawFormattedVec(
+                (const Vec2 *)&p, (const Vec2 *)&D_08A2E080, (const Vec2 *)&D_08A2E090, body, 28, k.word, 1, 14, 0);
             ScrollBar_SetBarColor((ScrollBar *)screen->scrollBar, k.word);
             ScrollBar_Draw((ScrollBar *)screen->scrollBar);
             Gfx_PushScreenScissor(1, 14);
@@ -298,8 +299,9 @@ extern "C" void Sg_DrawProfile(SgView *screen)
             Pos2W p(0.0f, 0.0f);
             Layout_GetPartPos(&screen->l2, Layout_FindPart(&screen->l2, (int)n2), &p);
             p.y -= in->d * D_08A2E090.y;
-            Color k = Layout_GetPartColorNamed(&screen->l2, n2);
-            Text_DrawFormattedVec((const Vec2 *)&p, (const Vec2 *)&D_08A2E080, (const Vec2 *)&D_08A2E090, body, 28, k.word, 1, 14, 0);
+            LayoutColor k = Layout_GetPartColorNamed(&screen->l2, n2);
+            Text_DrawFormattedVec(
+                (const Vec2 *)&p, (const Vec2 *)&D_08A2E080, (const Vec2 *)&D_08A2E090, body, 28, k.word, 1, 14, 0);
             ScrollBar_SetBarColor((ScrollBar *)screen->scrollBar, k.word);
             ScrollBar_Draw((ScrollBar *)screen->scrollBar);
             Gfx_PushScreenScissor(1, 14);

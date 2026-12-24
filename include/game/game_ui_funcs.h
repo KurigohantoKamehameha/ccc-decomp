@@ -6,9 +6,9 @@ extern "C" {
 #endif
 int GameUi_GetDialogFrameLayer(void);
 int GameUi_GetNamePlateLayer(void);
-int GameUi_SetDialogFrameLayer(int a);
-int GameUi_SetDialogTextLayer(int a);
-int GameUi_SetNamePlateLayer(int a);
+void GameUi_SetDialogFrameLayer(int a);
+void GameUi_SetDialogTextLayer(int a);
+void GameUi_SetNamePlateLayer(int a);
 #ifdef __cplusplus
 }
 #endif

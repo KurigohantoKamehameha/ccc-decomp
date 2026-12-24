@@ -5,7 +5,6 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int EffectRender_Begin();
 extern int g_EffectSystem;
 
 void EffectSystem_DrawFront(void)

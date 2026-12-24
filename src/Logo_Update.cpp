@@ -1,11 +1,10 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/vec.h"
 #include "game/logo_funcs.h"
+#include "game/surface_funcs.h"
+#include "game/task_funcs.h"
 
 extern "C" {
-typedef struct Surface
-{
+typedef struct Surface {
     Vec2A position;
     char pad10[16];
     unsigned int color;
@@ -15,8 +14,7 @@ typedef struct Surface
     char pad3C[20];
 } Surface;
 
-typedef struct Logo
-{
+typedef struct Logo {
     char pad[0x44];
     void *table;
     char gap[8];
@@ -27,11 +25,10 @@ typedef struct Logo
 extern void *g_RootTask;
 extern char Logo_vtable[1];
 extern int g_LogoImages[1];
-void Task_SetPriority(void *, int);
 
 Logo *Logo_Update(Logo *logo)
 {
-    Task_Ctor(logo, 0);
+    Task_Ctor((Task *)logo, 0);
     logo->table = Logo_vtable;
     Surface *surface = &logo->surface;
     Surface_Ctor(surface);
@@ -52,8 +49,8 @@ Logo *Logo_Update(Logo *logo)
     logo->surface.mode = 1;
     logo->surface.flags = 0;
     logo->surface.active = 1;
-    Task_AddChild((int)g_RootTask, (int)logo);
-    Task_SetPriority(logo, 7);
+    Task_AddChild((Task *)g_RootTask, (Task *)logo);
+    Task_SetPriority((Task *)logo, 7);
     return logo;
 }
 }

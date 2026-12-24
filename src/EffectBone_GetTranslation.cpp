@@ -1,6 +1,6 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/bone_model.h"
+#include "game/effect_bone_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 void EffectBone_GetTranslation(Mat4 *out, BoneModel *model)

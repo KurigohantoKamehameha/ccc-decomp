@@ -19,14 +19,6 @@
 #include "game/item_funcs.h"
 #include "game/level_funcs.h"
 
-union LocalColor {
-    struct {
-        unsigned char r, g, b, a;
-    };
-
-    int v;
-};
-
 struct Units {
     BattleUnit *u[4];
 
@@ -49,7 +41,8 @@ struct Stat {
     }
 };
 struct Named;
-inline int Bgr(LocalColor c)
+
+inline int Bgr(LayoutColor c)
 {
     int v = (c.g << 8) | c.r;
     v |= c.a << 24;
@@ -66,8 +59,8 @@ extern "C" {
 extern int g_ResultParts[36];
 extern const char *g_ResultPartNames[36];
 void Layout_ReadPartPos3(Layout *, int, Pos3 *);
-LocalColor Layout_GetPartColor(Layout *, int);
-LocalColor Layout_GetPartColorNamed(Layout *, const char *);
+LayoutColor Layout_GetPartColor(Layout *, int);
+LayoutColor Layout_GetPartColorNamed(Layout *, const char *);
 extern const char s_fmt_s_s_2[1], s_fmt_s_2[1], D_089B204C[1];
 void Text_Draw(
     float, float, float, float, int, int, const char *, int, unsigned int, int, unsigned int, int, int, int, int);
@@ -149,7 +142,7 @@ void BattleHud_DrawResult(BattleHud *hud)
     BattleHud_SetResultLevels(hud, hud->resultLevel, hud->prevLevel);
     Layout *l = &hud->resultLayout;
     Layout_ReadPartPos3(l, g_ResultParts[4], &p);
-    LocalColor c = Layout_GetPartColor(l, g_ResultParts[4]);
+    LayoutColor c = Layout_GetPartColor(l, g_ResultParts[4]);
     char name[0x100];
     sprintf(name, s_fmt_s_s_2, g_Save.familyName, ((char *)&g_Save.givenName));
     Text_Draw(p.x - 8.0f, p.y, 1.0f, 1.0f, 15, 15, name, 0, (c.a << 24) | 0xFFFFFF, 0, 0x200000, 0, 13, 0, 0);
@@ -230,8 +223,8 @@ void BattleHud_DrawResult(BattleHud *hud)
             int tex = Skill_GetIcon(hud->newSkill);
             Pos2 q(0.0f, 0.0f);
             Layout_GetPartPos(l, Layout_FindPart(l, (int)nm), &q);
-            LocalColor t = Layout_GetPartColorNamed(l, nm);
-            BattleHud_DrawSprite(q.x, q.y, 1.0f, 1.0f, 0.0f, t.v, 0, 0, tex, 0, 13, true, true);
+            LayoutColor t = Layout_GetPartColorNamed(l, nm);
+            BattleHud_DrawSprite(q.x, q.y, 1.0f, 1.0f, 0.0f, t.word, 0, 0, tex, 0, 13, true, true);
         }
         nm = g_ResultPartNames[32];
         if (nm) {

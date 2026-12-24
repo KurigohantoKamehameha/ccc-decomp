@@ -3,6 +3,8 @@
 #include "game/scroll_bar_funcs.h"
 #include "game/mob_funcs.h"
 #include "game/dungeon_menu_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/menu_indicator_funcs.h"
 
 struct Model;
 
@@ -11,20 +13,17 @@ struct LayoutData {
     Model *model;
 };
 
-struct Layout {
+struct DungeonMenuLayout {
     LayoutData *data;
 };
 
 extern "C" char D_089BBAE8[1];
-extern "C" void MenuIndicator_Update(Layout *);
-extern "C" LayoutColor Mob_GetPartColor(Model *, int);
-extern "C" void Layout_SetPartAlpha(Layout *, int, LayoutColor);
 
 struct Card {
     char pad[0x48];
-    Layout frame;
+    DungeonMenuLayout frame;
     char pad1[4];
-    Layout layout;
+    DungeonMenuLayout layout;
     char pad2[0x74 - 0x54];
     int iconCount;
     char pad3[0x90 - 0x78];
@@ -41,7 +40,7 @@ struct Card {
     void tint(LayoutColor c)
     {
         for (int i = 0; i < iconCount; i++) {
-            Layout_SetPartAlpha(&layout, i, c);
+            Layout_SetPartAlpha((Layout *)&layout, i, c);
         }
     }
 };
@@ -51,7 +50,7 @@ extern "C" char D_089BBABC[1];
 void DungeonMenu_Update(Card *card)
 {
     DungeonMenu_UpdateOpen((DungeonMenu *)card);
-    MenuIndicator_Update(&card->layout);
+    MenuIndicator_Update((Layout *)&card->layout);
     int part;
     if ((part = Mob_FindPart((Script *)card->frame.data->model, D_089BBAE8)) != -1) {
         int row = 0;
@@ -63,7 +62,7 @@ void DungeonMenu_Update(Card *card)
             row = card->second;
             break;
         }
-        LayoutColor color = Mob_GetPartColor(card->frame.data->model, part);
+        LayoutColor color = Mob_GetPartColor((Script *)card->frame.data->model, part);
         card->tint(color);
         Vec2A pos, at;
         Mob_GetPartPos((Script *)card->frame.data->model, part, &pos);
@@ -77,7 +76,7 @@ void DungeonMenu_Update(Card *card)
     part = Mob_FindPart((Script *)card->frame.data->model, D_089BBABC);
     if (part != -1) {
         Vec2A pos, at;
-        LayoutColor labelColor = Mob_GetPartColor(card->frame.data->model, part);
+        LayoutColor labelColor = Mob_GetPartColor((Script *)card->frame.data->model, part);
         Mob_GetPartPos((Script *)card->frame.data->model, part, &pos);
         ScrollBar_SetAlpha((ScrollBar *)card->label, labelColor.rgba[3]);
         at.x = pos.x + 353.0f;

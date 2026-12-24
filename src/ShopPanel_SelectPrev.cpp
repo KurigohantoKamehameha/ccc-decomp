@@ -1,16 +1,15 @@
 #include "game/selection_parts.h"
 #include "game/shop_panel_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
 extern int g_ShopPanelParts[3];
 
-typedef struct Slots
-{
+typedef struct Slots {
     int first, current;
 } Slots;
 
-typedef union Panel
-{
+typedef union Panel {
     SelectScreen screen;
 
     struct {
@@ -28,7 +27,7 @@ void ShopPanel_SelectPrev(Shop *shop)
     int candidate = current - 1;
     if (candidate >= 0)
         next = candidate;
-    Layout_ResetParts(panel->screen.layout);
+    Layout_ResetParts((Layout *)panel->screen.layout);
     if (current == 2) {
         BindPart(&panel->screen, g_ShopBgParts, 1, current);
         BindPart(&panel->screen, g_ShopBgParts, 0, next);

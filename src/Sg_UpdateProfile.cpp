@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/byte_flag.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
@@ -14,6 +15,7 @@
 #include "game/se_funcs.h"
 #include "game/layout_res_funcs.h"
 #include "game/file_funcs.h"
+#include "game/sg_funcs.h"
 
 extern "C" {
 enum E4 {
@@ -71,29 +73,22 @@ struct Sg {
 };
 
 extern const char s_sg01_b[1], s_sg02_b[1], s_sg03_b[1], s_sg04_a[1], s_sg04_b[1], s_point4[1], s_help[1],
-    Sg_UpdateClose_method[1], s_fmt_s_s_3[1], s_pak_2[1];
+    s_fmt_s_s_3[1], s_pak_2[1];
+extern const ScreenStateFunc Sg_UpdateClose_method;
 extern const char *g_LayoutHidden;
 extern Pool g_SgFiles;
 extern Snd *g_Sound;
 extern float g_DefaultTextSize;
 extern unsigned int D_08A2E0A0, D_08A2E0C0, D_08A2E0E0, D_08A2E100;
 extern Pos2W D_08A2E0B0, D_08A2E0D0, D_08A2E0F0, D_08A2E110;
-int Sg_GetSelectedEntry(Sg *);
 G SgEntry_Get(int);
 int SgEntry_IsUnlockedByFlag71(int);
 void Layout_ShowPartNamed(Layout *, const char *, int);
-int Sg_GetSelectedUnlockedIndex(Sg *);
 void Layout_PlayMotion(Layout *, int, unsigned char, unsigned char);
-void Sg_SetPhase(void *, int);
 int Layout_IsMotionStop(Layout *);
-void Sg_SetState(void *, const char *, int);
 void Layout_Release(Layout *);
-const char *Sg_GetCharaPakName(Sg *, int);
 void Layout_SetFlags(Layout *, const char *);
 void Layout_ClearFlags(Layout *, const char *);
-int Sg_GetEntryText(Sg *, int, int);
-void Sg_PlayVoice(Sg *, int);
-void Sg_SetParam(void *, Q *);
 void SgEntry_Dtor(G *, int);
 }
 
@@ -131,7 +126,7 @@ inline void Help(Q &q, signed char n)
     q.e = n;
 }
 
-extern "C" void Sg_UpdateProfile(Sg *sg, int arg1)
+void Sg_UpdateProfile(Sg *sg, int arg1)
 {
     Q q = sg->q;
     G g = SgEntry_Get(Sg_GetSelectedEntry(sg));
@@ -166,12 +161,12 @@ extern "C" void Sg_UpdateProfile(Sg *sg, int arg1)
     case 0:
         if (MenuInput_IsCrossPressed(1)) {
             Layout_PlayMotion(&sg->profileLayout, 1, 1, 0);
-            Sg_SetPhase(sg->seq, 1);
+            Sg_SetPhase((ScreenState *)sg->seq, 1);
         } else if (MenuInput_IsCirclePressed(-1)) {
             Se_Play(3);
             switch (q.b) {
             case 0:
-                Sg_SetPhase(sg->seq, 3);
+                Sg_SetPhase((ScreenState *)sg->seq, 3);
                 break;
             case 1: {
                 if (!D_08A2E0A0) {
@@ -182,14 +177,15 @@ extern "C" void Sg_UpdateProfile(Sg *sg, int arg1)
                     D_08A2E0B0.y = h;
                 }
                 int n = TextField_CalcHeight((int)sg->text0, 0x1C);
-                ScrollBar_SetupEx((ScrollBar *)sg->scrollBar, 177.0f, n * D_08A2E0B0.y, 0xFFBEB450, 0xFF323232, n - 7, 1, 8);
+                ScrollBar_SetupEx(
+                    (ScrollBar *)sg->scrollBar, 177.0f, n * D_08A2E0B0.y, 0xFFBEB450, 0xFF323232, n - 7, 1, 8);
                 Pos2W o;
                 o.x = 452.0f;
                 o.y = 58.0f;
                 ScrollBar_SetPos(sg->scrollBar, &o);
                 ScrollBar_SetAdditive((ScrollBar *)sg->scrollBar);
                 q.d = 0;
-                Sg_SetPhase(sg->seq, 8);
+                Sg_SetPhase((ScreenState *)sg->seq, 8);
                 break;
             }
             case 2: {
@@ -201,13 +197,14 @@ extern "C" void Sg_UpdateProfile(Sg *sg, int arg1)
                     D_08A2E0D0.y = h;
                 }
                 int n = TextField_CalcHeight((int)sg->text1, 0x1C);
-                ScrollBar_SetupEx((ScrollBar *)sg->scrollBar, 177.0f, n * D_08A2E0D0.y, 0xFFBEB450, 0xFF323232, n - 7, 1, 8);
+                ScrollBar_SetupEx(
+                    (ScrollBar *)sg->scrollBar, 177.0f, n * D_08A2E0D0.y, 0xFFBEB450, 0xFF323232, n - 7, 1, 8);
                 Pos2W o;
                 o.x = 452.0f;
                 o.y = 58.0f;
                 ScrollBar_SetPos(sg->scrollBar, &o);
                 ScrollBar_SetAdditive((ScrollBar *)sg->scrollBar);
-                Sg_SetPhase(sg->seq, 13);
+                Sg_SetPhase((ScreenState *)sg->seq, 13);
                 q.d = 0;
                 break;
             }
@@ -220,13 +217,14 @@ extern "C" void Sg_UpdateProfile(Sg *sg, int arg1)
                     D_08A2E0F0.y = h;
                 }
                 int n = TextField_CalcHeight((int)sg->text2, 0x1C);
-                ScrollBar_SetupEx((ScrollBar *)sg->scrollBar, 177.0f, n * D_08A2E0F0.y, 0xFFBEB450, 0xFF323232, n - 7, 1, 8);
+                ScrollBar_SetupEx(
+                    (ScrollBar *)sg->scrollBar, 177.0f, n * D_08A2E0F0.y, 0xFFBEB450, 0xFF323232, n - 7, 1, 8);
                 Pos2W o;
                 o.x = 452.0f;
                 o.y = 58.0f;
                 ScrollBar_SetPos(sg->scrollBar, &o);
                 ScrollBar_SetAdditive((ScrollBar *)sg->scrollBar);
-                Sg_SetPhase(sg->seq, 18);
+                Sg_SetPhase((ScreenState *)sg->seq, 18);
                 q.d = 0;
                 break;
             }
@@ -239,13 +237,14 @@ extern "C" void Sg_UpdateProfile(Sg *sg, int arg1)
                     D_08A2E110.y = h;
                 }
                 int n = TextField_CalcHeight((int)sg->text3, 0x1C);
-                ScrollBar_SetupEx((ScrollBar *)sg->scrollBar, 177.0f, n * D_08A2E110.y, 0xFFBEB450, 0xFF323232, n - 7, 1, 8);
+                ScrollBar_SetupEx(
+                    (ScrollBar *)sg->scrollBar, 177.0f, n * D_08A2E110.y, 0xFFBEB450, 0xFF323232, n - 7, 1, 8);
                 Pos2W o;
                 o.x = 452.0f;
                 o.y = 58.0f;
                 ScrollBar_SetPos(sg->scrollBar, &o);
                 ScrollBar_SetAdditive((ScrollBar *)sg->scrollBar);
-                Sg_SetPhase(sg->seq, 23);
+                Sg_SetPhase((ScreenState *)sg->seq, 23);
                 q.d = 0;
                 break;
             }
@@ -263,10 +262,10 @@ extern "C" void Sg_UpdateProfile(Sg *sg, int arg1)
     case 1:
         if (Layout_IsMotionStop(&sg->profileLayout)) {
             if (sg->openMode == 1) {
-                Sg_SetState(sg->seq, Sg_UpdateClose_method, 0);
+                Sg_SetState((ScreenState *)sg->seq, Sg_UpdateClose_method, 0);
             } else {
                 Layout_PlayMotion(&sg->layout, 0, 1, 0);
-                Sg_SetPhase(sg->seq, 2);
+                Sg_SetPhase((ScreenState *)sg->seq, 2);
             }
             Layout_Release(&sg->profileBarLayout);
             Layout_Release(&sg->profileLayout);
@@ -285,7 +284,7 @@ extern "C" void Sg_UpdateProfile(Sg *sg, int arg1)
         if (Layout_IsMotionStop(&sg->layout)) {
             sg->mode = 0;
             Layout_SetFlags(&sg->profileBarLayout, g_LayoutHidden);
-            Sg_SetPhase(sg->seq, 0);
+            Sg_SetPhase((ScreenState *)sg->seq, 0);
         }
         break;
     case 3:
@@ -296,7 +295,7 @@ extern "C" void Sg_UpdateProfile(Sg *sg, int arg1)
         Layout_PlayMotion(&sg->layoutB0, 0, 1, 0);
         Layout_ClearFlags(&sg->layoutB0, g_LayoutHidden);
         FadeRect_FadeIn((FadeRect *)sg->fade);
-        Sg_SetPhase(sg->seq, 4);
+        Sg_SetPhase((ScreenState *)sg->seq, 4);
         {
             Voc *v = &g_Sound->stream;
             sg->savedVoice = v->voice;
@@ -305,14 +304,14 @@ extern "C" void Sg_UpdateProfile(Sg *sg, int arg1)
         break;
     case 4:
         if (Layout_IsMotionStop(&sg->layoutB0))
-            Sg_SetPhase(sg->seq, 5);
+            Sg_SetPhase((ScreenState *)sg->seq, 5);
         break;
     case 5:
         if (MenuInput_IsCrossPressed(1)) {
-            Sg_SetPhase(sg->seq, 6);
+            Sg_SetPhase((ScreenState *)sg->seq, 6);
         } else if (MenuInput_IsCirclePressed(-1)) {
             int n = q.c;
-            if (Sg_GetEntryText(sg, n, 0))
+            if (Sg_GetEntryText((int)sg, n, 0))
                 Sg_PlayVoice(sg, n);
             else
                 Se_Play(7);
@@ -323,7 +322,7 @@ extern "C" void Sg_UpdateProfile(Sg *sg, int arg1)
     case 6:
         Layout_PlayMotion(&sg->layoutB0, 1, 1, 0);
         FadeRect_FadeOut((FadeRect *)sg->fade);
-        Sg_SetPhase(sg->seq, 7);
+        Sg_SetPhase((ScreenState *)sg->seq, 7);
         break;
     case 7: {
         {
@@ -331,7 +330,7 @@ extern "C" void Sg_UpdateProfile(Sg *sg, int arg1)
             int e = Layout_IsMotionStop(l);
             if (e) {
                 Layout_SetFlags(l, g_LayoutHidden);
-                Sg_SetPhase(sg->seq, 0);
+                Sg_SetPhase((ScreenState *)sg->seq, 0);
                 int v = sg->savedVoice;
                 if (v >= 0)
                     Voice(g_Sound, v, 0, 1, 0x1E, 0x7F);
@@ -344,26 +343,26 @@ extern "C" void Sg_UpdateProfile(Sg *sg, int arg1)
         Layout_ClearFlags(&sg->layout110, g_LayoutHidden);
         FadeRect_FadeIn((FadeRect *)sg->fade);
         q.e = 0;
-        Sg_SetPhase(sg->seq, 9);
+        Sg_SetPhase((ScreenState *)sg->seq, 9);
         break;
     case 9:
         if (Layout_IsMotionStop(&sg->layout110))
-            Sg_SetPhase(sg->seq, 10);
+            Sg_SetPhase((ScreenState *)sg->seq, 10);
         break;
     case 10:
         if (MenuInput_IsCrossPressed(1))
-            Sg_SetPhase(sg->seq, 11);
+            Sg_SetPhase((ScreenState *)sg->seq, 11);
         break;
     case 11:
         Layout_PlayMotion(&sg->layout110, 1, 1, 0);
         FadeRect_FadeOut((FadeRect *)sg->fade);
-        Sg_SetPhase(sg->seq, 12);
+        Sg_SetPhase((ScreenState *)sg->seq, 12);
         break;
     case 12:
         if (Layout_IsMotionStop(&sg->layout110)) {
             Layout_SetFlags(&sg->layout110, g_LayoutHidden);
             q.e = -1;
-            Sg_SetPhase(sg->seq, 0);
+            Sg_SetPhase((ScreenState *)sg->seq, 0);
         }
         break;
     case 13:
@@ -371,26 +370,26 @@ extern "C" void Sg_UpdateProfile(Sg *sg, int arg1)
         Layout_ClearFlags(&sg->layout110, g_LayoutHidden);
         FadeRect_FadeIn((FadeRect *)sg->fade);
         Help(q, 1);
-        Sg_SetPhase(sg->seq, 14);
+        Sg_SetPhase((ScreenState *)sg->seq, 14);
         break;
     case 14:
         if (Layout_IsMotionStop(&sg->layout110))
-            Sg_SetPhase(sg->seq, 15);
+            Sg_SetPhase((ScreenState *)sg->seq, 15);
         break;
     case 15:
         if (MenuInput_IsCrossPressed(1))
-            Sg_SetPhase(sg->seq, 16);
+            Sg_SetPhase((ScreenState *)sg->seq, 16);
         break;
     case 16:
         Layout_PlayMotion(&sg->layout110, 1, 1, 0);
         FadeRect_FadeOut((FadeRect *)sg->fade);
-        Sg_SetPhase(sg->seq, 17);
+        Sg_SetPhase((ScreenState *)sg->seq, 17);
         break;
     case 17:
         if (Layout_IsMotionStop(&sg->layout110)) {
             Layout_SetFlags(&sg->layout110, g_LayoutHidden);
             q.e = -1;
-            Sg_SetPhase(sg->seq, 0);
+            Sg_SetPhase((ScreenState *)sg->seq, 0);
         }
         break;
     case 18:
@@ -398,26 +397,26 @@ extern "C" void Sg_UpdateProfile(Sg *sg, int arg1)
         Layout_ClearFlags(&sg->layout110, g_LayoutHidden);
         FadeRect_FadeIn((FadeRect *)sg->fade);
         Help(q, 2);
-        Sg_SetPhase(sg->seq, 19);
+        Sg_SetPhase((ScreenState *)sg->seq, 19);
         break;
     case 19:
         if (Layout_IsMotionStop(&sg->layout110))
-            Sg_SetPhase(sg->seq, 20);
+            Sg_SetPhase((ScreenState *)sg->seq, 20);
         break;
     case 20:
         if (MenuInput_IsCrossPressed(1))
-            Sg_SetPhase(sg->seq, 21);
+            Sg_SetPhase((ScreenState *)sg->seq, 21);
         break;
     case 21:
         Layout_PlayMotion(&sg->layout110, 1, 1, 0);
         FadeRect_FadeOut((FadeRect *)sg->fade);
-        Sg_SetPhase(sg->seq, 22);
+        Sg_SetPhase((ScreenState *)sg->seq, 22);
         break;
     case 22:
         if (Layout_IsMotionStop(&sg->layout110)) {
             Layout_SetFlags(&sg->layout110, g_LayoutHidden);
             q.e = -1;
-            Sg_SetPhase(sg->seq, 0);
+            Sg_SetPhase((ScreenState *)sg->seq, 0);
         }
         break;
     case 23:
@@ -425,29 +424,29 @@ extern "C" void Sg_UpdateProfile(Sg *sg, int arg1)
         Layout_ClearFlags(&sg->layout110, g_LayoutHidden);
         FadeRect_FadeIn((FadeRect *)sg->fade);
         Help(q, 3);
-        Sg_SetPhase(sg->seq, 24);
+        Sg_SetPhase((ScreenState *)sg->seq, 24);
         break;
     case 24:
         if (Layout_IsMotionStop(&sg->layout110))
-            Sg_SetPhase(sg->seq, 25);
+            Sg_SetPhase((ScreenState *)sg->seq, 25);
         break;
     case 25:
         if (MenuInput_IsCrossPressed(1))
-            Sg_SetPhase(sg->seq, 26);
+            Sg_SetPhase((ScreenState *)sg->seq, 26);
         break;
     case 26:
         Layout_PlayMotion(&sg->layout110, 1, 1, 0);
         FadeRect_FadeOut((FadeRect *)sg->fade);
-        Sg_SetPhase(sg->seq, 27);
+        Sg_SetPhase((ScreenState *)sg->seq, 27);
         break;
     case 27:
         if (Layout_IsMotionStop(&sg->layout110)) {
             Layout_SetFlags(&sg->layout110, g_LayoutHidden);
             q.e = -1;
-            Sg_SetPhase(sg->seq, 0);
+            Sg_SetPhase((ScreenState *)sg->seq, 0);
         }
         break;
     }
-    Sg_SetParam(sg->seq, &q);
+    Sg_SetParam(sg->seq, (const SgParams *)&q);
     SgEntry_Dtor(&g, 2);
 }

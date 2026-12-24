@@ -5,6 +5,7 @@ typedef struct Actor Actor;
 typedef struct BattleParam BattleParam;
 typedef struct BgField BgField;
 typedef struct FieldMapPack FieldMapPack;
+typedef struct FieldView FieldView;
 typedef struct Script Script;
 
 #ifdef __cplusplus
@@ -14,9 +15,10 @@ void Field_ChangeArea(int a);
 void Field_ClearFade(void);
 void Field_ClearFlag(int p0);
 void Field_CopyScript(Script *script);
-int Field_Destroy(void);
+void Field_Destroy(void);
 int Field_EscapedLastBattle(void);
 int Field_Exit(void);
+int Field_FindParam(int id, FieldView *out);
 int Field_FindPoint(int arg0);
 int Field_Get(void);
 BattleParam Field_GetBattleParam(BattleParam *battleParam);
@@ -68,7 +70,7 @@ void Field_RequestSubMapPak(int p0, int p1, int p2);
 void Field_ResetSceneFlags(void);
 int Field_RunScript(int arg0);
 void Field_SetArea(int arg0);
-void Field_SetBattleParam(BattleParam *battleParam, int b, int c, int d);
+void Field_SetBattleParam(BattleParam *battleParam);
 void Field_SetEnabled(int arg0, int arg1);
 void Field_SetFlag(int p0);
 void Field_SetPointNames(int p0);

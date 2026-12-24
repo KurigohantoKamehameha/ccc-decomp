@@ -6,7 +6,6 @@
 #include "game/flag_funcs.h"
 #include "game/item_funcs.h"
 #include "game/layout_funcs.h"
-#include "game/selection_parts.h"
 
 struct __attribute__((aligned(16))) P2 {
     float x, y;
@@ -48,8 +47,8 @@ void BattleHud_DrawItemList(BattleHud *hud)
             col = c.a << 24 | 0x969696;
         void *it = Item_GetOwnedInCategory((int)((unsigned)top + i), 0, &count);
         if (it) {
-            BattleHud_DrawItemRow(a.x, a.y, b.x, b.y, d.x, d.y, e.x, e.y, (Item *)it, i, hud->supportKind[hud->supportRow] == i,
-                count, col, *(int *)&c);
+            BattleHud_DrawItemRow(a.x, a.y, b.x, b.y, d.x, d.y, e.x, e.y, (Item *)it, i,
+                hud->supportKind[hud->supportRow] == i, count, col, *(int *)&c);
             none = 0;
         }
     }

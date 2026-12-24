@@ -10,7 +10,7 @@ void BattleUnit_DeleteAllEffects(BattleUnit *unit)
         List<UnitEffectHandle>::iterator it;
         for (it = unit->effectHandles.begin(); it != unit->effectHandles.end(); it++) {
             UnitEffectHandle e = *it;
-            if (EffectSystem_IsAlive((BattleObject *)e.effect))
+            if (EffectSystem_IsAlive((int)((BattleObject *)e.effect)))
                 Effect_Delete((Effect *)e.effect);
         }
         List_ClearNoFail_0899FEF8((ListHead *)&unit->effectHandles);

@@ -1,10 +1,10 @@
+#include "game/screen_state.h"
 #include "game/dead_end.h"
 #include "game/dead_end_funcs.h"
 #include "game/menu_input_funcs.h"
 
 extern "C" {
-extern int DeadEnd_Unload_method;
-extern void DeadEnd_SetState(ScreenState *, void *, int);
+extern const ScreenStateFunc DeadEnd_Unload_method;
 
 void DeadEnd_UpdateImage(DeadEnd *end)
 {
@@ -37,7 +37,7 @@ void DeadEnd_UpdateImage(DeadEnd *end)
         }
         break;
     case 4:
-        DeadEnd_SetState(&end->state, &DeadEnd_Unload_method, 0);
+        DeadEnd_SetState(&end->state, DeadEnd_Unload_method, 0);
         break;
     }
     signed char a = end->alpha & 0xFF;

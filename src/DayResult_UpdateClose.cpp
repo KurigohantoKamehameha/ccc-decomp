@@ -13,7 +13,7 @@ void DayResult_UpdateClose(DayResult *dayResult)
         return;
 
     case 10:
-        Task_SetEnabled((Bpt *)dayResult, 0);
+        Task_SetEnabled((Task *)dayResult, 0);
         *((int *)(((signed char *)dayResult) + 0xA0)) = (int)((*((int *)(((signed char *)dayResult) + 0xA0))) | 1);
     }
 }

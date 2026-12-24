@@ -7,6 +7,7 @@ extern "C" {
 #include "game/save_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/title_funcs.h"
+#include "game/layout_funcs.h"
 
 struct S {
     char p[0x48];

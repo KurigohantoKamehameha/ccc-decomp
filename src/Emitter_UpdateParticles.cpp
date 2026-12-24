@@ -3,8 +3,6 @@
 #include "game/particle_list_funcs.h"
 
 extern "C" {
-void ParticleList_RemoveCurrent(short *param_1);
-
 void Emitter_UpdateParticles(Emitter *emitter)
 {
     int iVar1;
@@ -16,7 +14,7 @@ void Emitter_UpdateParticles(Emitter *emitter)
         do {
             Particle_Update((void *)iVar1, emitter);
             if ((*(char *)(iVar1 + 0x23c) & 2) != 0) {
-                ParticleList_RemoveCurrent((short *)iVar2);
+                ParticleList_RemoveCurrent((ParticleListView *)((short *)iVar2));
             }
             iVar1 = (int)ParticleList_Next((ParticleList *)((unsigned short *)iVar2));
         } while (iVar1 != 0);

@@ -6,7 +6,8 @@ typedef struct Advice Advice;
 #ifdef __cplusplus
 extern "C" {
 #endif
-int Bbc_Unload(Advice *advice);
+void Bbc_LoadAssets(Advice *menu);
+void Bbc_Unload(Advice *advice);
 #ifdef __cplusplus
 }
 #endif

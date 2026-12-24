@@ -1,9 +1,9 @@
 #ifndef GAME_DAY_END_FUNCS_H
 #define GAME_DAY_END_FUNCS_H
 
+#include "game/screen_state.h"
+
 typedef struct DayEnd DayEnd;
-typedef struct MethodPtr MethodPtr;
-typedef struct ScreenStateRef ScreenStateRef;
 
 #ifdef __cplusplus
 extern "C" {
@@ -20,15 +20,15 @@ void DayEnd_OpenedStub(void);
 void DayEnd_SetDone(DayEnd *dayEnd);
 void DayEnd_SetPhase(DayEnd *dayEnd, int x);
 void DayEnd_StartOpen(DayEnd *dayEnd);
-int DayEnd_StateRefEquals(void *arg0, const MethodPtr *methodPtr);
-int DayEnd_Unload(int p0);
+void DayEnd_Unload(int p0);
 void DayEnd_Update(DayEnd *dayEnd);
 void DayEnd_UpdateOpen(DayEnd *dayEnd);
 #ifdef __cplusplus
-bool DayEnd_IsState(void *s, MethodPtr v);
+bool DayEnd_IsState(ScreenState *state, ScreenStateFunc method);
 bool DayEnd_Open(void);
-void DayEnd_SetState(void *s, MethodPtr v, bool b);
-void DayEnd_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force);
+void DayEnd_SetState(ScreenState *state, ScreenStateFunc method, bool force);
+void DayEnd_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force);
+bool DayEnd_StateRefEquals(const ScreenState *state, const ScreenStateFunc *method);
 }
 #endif
 

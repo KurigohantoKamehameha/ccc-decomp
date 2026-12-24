@@ -2,7 +2,7 @@
 
 extern "C" int BattleEffect_StartLoad();
 
-int Battle_StartEffectLoad(void)
+void Battle_StartEffectLoad(void)
 {
-    return BattleEffect_StartLoad();
+    BattleEffect_StartLoad();
 }

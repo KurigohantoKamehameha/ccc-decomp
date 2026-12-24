@@ -12,7 +12,7 @@ struct S1 {
 extern char g_Pad[];
 extern int Pad_SetEnabled(void *, int, int);
 
-extern int SaveDialogTask_End(void *p0Arg)
+extern void SaveDialogTask_End(void *p0Arg)
 {
     S1 *p0 = (S1 *)p0Arg;
     int new_var;
@@ -22,7 +22,6 @@ extern int SaveDialogTask_End(void *p0Arg)
     new_var = 0x0 ^ 0;
     p0->locked = 0;
     new_var2 = Pad_SetEnabled(&g_Pad, new_var3, new_var);
-    int r0 = new_var2;
-    return r0;
+    new_var2;
 }
 }

@@ -6,6 +6,7 @@
 #include "game/se_funcs.h"
 #include "game/sg_pack_funcs.h"
 #include "game/task_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
 void DayResult_UpdateAnimation(DayResult *dayResult)
@@ -27,7 +28,7 @@ void DayResult_UpdateAnimation(DayResult *dayResult)
         if (((Mob *)dayResult->mob)->flags & 2) {
             if (Day_GetRound() == -1) {
                 dayResult->animFlags |= 2;
-                Task_SetEnabled((Bpt *)dayResult, 0);
+                Task_SetEnabled((Task *)dayResult, 0);
                 dayResult->state = 21;
             } else {
                 DayResult_SetState(dayResult, 2);

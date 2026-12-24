@@ -3,17 +3,9 @@
 #include "game/layout.h"
 #include "game/vec_copy.h"
 #include "game/battle_hud_funcs.h"
-#include "game/selection_parts.h"
 #include "game/battle_funcs.h"
 #include "game/chara_funcs.h"
-
-union LocalColor {
-    struct {
-        unsigned char r, g, b, a;
-    };
-
-    int v;
-};
+#include "game/layout_funcs.h"
 
 struct BattleUnitView : BattleUnit {
     int Id() const { return kind; }
@@ -23,30 +15,28 @@ struct BattleUnitView : BattleUnit {
 
 extern "C" {
 extern const char s_btl_name_00[1], s_btl_name_01[1];
-void Layout_ReadPartPos3(Layout *, int, Pos3 *);
-LocalColor Layout_GetPartColorNamed(Layout *, const char *);
 }
 
 void BattleHud_DrawUnitName(BattleUnitView *view, int which, int pri)
 {
     Pos3 pos;
-    LocalColor c;
+    LayoutColor c;
     pos.x = 0.0f;
     pos.y = 0.0f;
     pos.z = 0.0f;
-    c.v = 0;
+    c.word = 0;
     Battle *b = Battle_Get();
     int v = 0, u = 0, w = 80;
     if (b) {
         if (which == 0) {
             Layout *l = (Layout *)b->hud;
-            Layout_ReadPartPos3(l, Layout_FindPart(l, (int)s_btl_name_00), &pos);
+            Layout_ReadPartPos3(l, Layout_FindPart(l, s_btl_name_00), (Vec4 *)&pos);
             c = Layout_GetPartColorNamed((Layout *)b->hud, s_btl_name_00);
             u = 0;
             v = 0x30;
         } else if (which == 1) {
             Layout *l = (Layout *)b->hud;
-            Layout_ReadPartPos3(l, Layout_FindPart(l, (int)s_btl_name_01), &pos);
+            Layout_ReadPartPos3(l, Layout_FindPart(l, s_btl_name_01), (Vec4 *)&pos);
             c = Layout_GetPartColorNamed((Layout *)b->hud, s_btl_name_01);
             u = 0;
             v = 0x40;

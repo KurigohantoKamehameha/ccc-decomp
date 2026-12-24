@@ -1,9 +1,8 @@
 #include "game/item_param.h"
-#include "game/funcs.h"
+#include "game/equip_funcs.h"
 
 #define true 1
 #define false 0
-int Equip_GetOwnedAt(int param_1, unsigned int *param_2);
 
 unsigned int Equip_GetOwnedCount(EquipParam *equip)
 {

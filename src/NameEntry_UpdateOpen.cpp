@@ -1,11 +1,12 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/name_entry.h"
 #include "game/layout_funcs.h"
 #include "game/name_entry_funcs.h"
 
 extern "C" {
-extern char s_select_base_add[1], NameEntry_UpdateGender_method[1];
-void NameEntry_SetState(void *, void *, int);
+extern char s_select_base_add[1];
+extern const ScreenStateFunc NameEntry_UpdateGender_method;
 
 void NameEntry_UpdateOpen(NameEntry *nameEntry)
 {

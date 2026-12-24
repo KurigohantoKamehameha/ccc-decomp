@@ -2,7 +2,7 @@
 
 extern "C" char g_SavedFieldState[];
 
-int FieldSettings_InitStatic(void)
+void FieldSettings_InitStatic(void)
 {
-    return (int)FieldSettings_Ctor(g_SavedFieldState);
+    FieldSettings_Ctor(g_SavedFieldState);
 }

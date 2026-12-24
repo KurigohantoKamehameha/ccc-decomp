@@ -1,11 +1,10 @@
 #include "game/screen_state.h"
-struct O;
-extern "C" bool Osioki_StateRefEquals(struct O *, const struct MethodPtr *);
+#include "game/osioki_funcs.h"
 
-extern "C" bool Osioki_IsState(void *s, MethodPtr v)
+bool Osioki_IsState(ScreenState *state, ScreenStateFunc method)
 {
-    struct MethodPtr x, y;
-    y = v;
-    x = v;
-    return Osioki_StateRefEquals((O *)s, &x);
+    ScreenStateFunc copy, unused;
+    unused = method;
+    copy = method;
+    return Osioki_StateRefEquals(state, &copy);
 }

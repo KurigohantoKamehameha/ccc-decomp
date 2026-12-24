@@ -34,7 +34,7 @@ struct Ent {
 struct Ind;
 extern "C" {
 extern int D_08A2933C;
-extern const MethodPtr DungeonSelect_UpdateSelect_method;
+extern const ScreenStateFunc DungeonSelect_UpdateSelect_method;
 extern const char D_089BCA10[], D_089BCA20[], D_089BCA40[], D_089BCA90[], D_089BCAA0[];
 void Layout_Setup(void *, int, int, int, int, bool);
 void Layout_SetFlags(void *, int);
@@ -49,7 +49,6 @@ void Layout_OverridePartColor(void *, int, Color);
 void Layout_SetAllPartOffsets(void *, Vec2A *);
 void Layout_SetLayer(void *, int);
 void Layout_SetPriority(void *, int);
-void DungeonSelect_SetState(SM *, MethodPtr, bool);
 }
 
 struct Ind {
@@ -149,7 +148,7 @@ extern "C" void DungeonSelect_UpdateIntro(C *c)
                 DungeonSelect_SetPhase((DungeonSelect *)&c->sm, 2);
             } else {
                 Layout_TryPlayMotion(&c->b, 5, 0, 0);
-                DungeonSelect_SetState(&c->sm, DungeonSelect_UpdateSelect_method, 0);
+                DungeonSelect_SetState((ScreenState *)&c->sm, DungeonSelect_UpdateSelect_method, 0);
             }
         }
         break;
@@ -159,7 +158,7 @@ extern "C" void DungeonSelect_UpdateIntro(C *c)
             if (e)
                 Flag_Set(e->seenFlag, 1);
             Layout_TryPlayMotion(&c->b, 5, 0, 0);
-            DungeonSelect_SetState(&c->sm, DungeonSelect_UpdateSelect_method, 0);
+            DungeonSelect_SetState((ScreenState *)&c->sm, DungeonSelect_UpdateSelect_method, 0);
         }
         break;
     }

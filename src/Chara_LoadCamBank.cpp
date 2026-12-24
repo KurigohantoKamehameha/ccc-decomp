@@ -5,7 +5,6 @@
 
 extern "C" {
 extern char s_chr_s_cam_bnk[1];
-char *Chara_GetSlot(int);
 
 void Chara_LoadCamBank(BattleUnit *unit)
 {

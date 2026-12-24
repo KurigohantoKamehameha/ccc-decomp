@@ -2,6 +2,7 @@
 #include "game/mob.h"
 #include "game/mob_funcs.h"
 #include "game/trigger_use_funcs.h"
+#include "game/layout_funcs.h"
 
 void TriggerUse_Draw(TriggerUse *triggerUse)
 {

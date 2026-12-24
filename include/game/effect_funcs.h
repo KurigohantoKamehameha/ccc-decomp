@@ -12,10 +12,10 @@ extern "C" {
 void Effect_AddLight(Effect *o, Vec3 *a, Vec3 *b, float f);
 void Effect_ApplySpawnParams(Effect *a0);
 int Effect_ClearTracks(Effect *p0);
-void Effect_ClearTracksOf(EffectView *effectView, int b, int c, int d);
+void Effect_ClearTracksOf(EffectView *effectView);
 void Effect_CreateTracks(Effect *effect);
 Effect *Effect_CreateWithRange(int kind, int mode, Vec2 *v);
-int Effect_Delete(Effect *p0);
+void Effect_Delete(Effect *p0);
 void Effect_Draw(Effect *o);
 void Effect_FreeTracks(Effect *effect);
 float Effect_GetMaxLife(void *actorEffect);

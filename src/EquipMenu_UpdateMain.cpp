@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/item_param.h"
 #include "game/vec_copy.h"
@@ -12,7 +13,6 @@
 #include "game/popup_dialog_funcs.h"
 #include "game/scroll_bar_funcs.h"
 #include "game/se_funcs.h"
-#include "game/selection_parts.h"
 #include "game/surface_funcs.h"
 #include "game/task_funcs.h"
 
@@ -97,12 +97,10 @@ extern const char *D_08A29364, *g_EquipMenuEqpColonPart, *g_EquipFontParts[13];
 extern const PartId D_089B51E4[13];
 extern int g_EquipMenuPartsReady;
 extern const unsigned int g_SurfaceHidden;
-extern const Handler Equip_Unload_method;
-void Task_SetState(Phase *, const Handler *, int);
-int Equip_IsSame(EquipEntry *, int);
+extern const ScreenStateFunc Equip_Unload_method;
 }
 
-extern "C" void EquipMenu_UpdateMain(EquipMenuView *menu)
+void EquipMenu_UpdateMain(EquipMenuView *menu)
 {
     switch (menu->t.phase) {
     case 0: {
@@ -181,7 +179,7 @@ extern "C" void EquipMenu_UpdateMain(EquipMenuView *menu)
         }
         Layout_PlayMotion(&menu->l50, 0, 1, 0);
         p.initialized = true;
-        EquipMenu_SetParam(&menu->t, (const EquipMenuParams *)&p);
+        EquipMenu_SetParam((ScreenState *)&menu->t, (const EquipMenuParams *)&p);
         Task_SetPhase((ScreenState *)&menu->t, 1);
         break;
     }
@@ -194,7 +192,7 @@ extern "C" void EquipMenu_UpdateMain(EquipMenuView *menu)
             Args p = menu->t.args;
             p.page = 0;
             p.cur = 0;
-            EquipMenu_SetParam(&menu->t, (const EquipMenuParams *)&p);
+            EquipMenu_SetParam((ScreenState *)&menu->t, (const EquipMenuParams *)&p);
             ListCursor_Reset((ListCursor *)&menu->cursor);
             Task_SetPhase((ScreenState *)&menu->t, 5);
         } else if (MenuInput_IsTrianglePressed(0)) {
@@ -225,7 +223,7 @@ extern "C" void EquipMenu_UpdateMain(EquipMenuView *menu)
                 else
                     Layout_PlayMotion(&menu->l50, 3, 1, 0);
             }
-            EquipMenu_SetParam(&menu->t, (const EquipMenuParams *)&p);
+            EquipMenu_SetParam((ScreenState *)&menu->t, (const EquipMenuParams *)&p);
         }
         break;
     case 3:
@@ -235,7 +233,7 @@ extern "C" void EquipMenu_UpdateMain(EquipMenuView *menu)
         break;
     case 4:
         if (Layout_IsMotionStop(&menu->l50))
-            Task_SetState(&menu->t, &Equip_Unload_method, 0);
+            Task_SetState((ScreenState *)&menu->t, Equip_Unload_method, 0);
         break;
     case 5:
         EquipMenu_BindMotionParts((char *)menu);
@@ -318,10 +316,10 @@ extern "C" void EquipMenu_UpdateMain(EquipMenuView *menu)
                     EquipEntry *it = &items[a->cur];
                     int e0 = Equip_GetSlot0();
                     int e1 = Equip_GetSlot1();
-                    if (Equip_IsSame(it, e0)) {
+                    if (Equip_IsSame((EquipParam *)it, (int *)e0)) {
                         Equip_ClearSlot0();
                         se = 5;
-                    } else if (Equip_IsSame(it, e1)) {
+                    } else if (Equip_IsSame((EquipParam *)it, (int *)e1)) {
                         Equip_ClearSlot1();
                         se = 5;
                     }
@@ -361,7 +359,7 @@ extern "C" void EquipMenu_UpdateMain(EquipMenuView *menu)
                         }
                     }
                 }
-                EquipMenu_SetParam(&menu->t, (const EquipMenuParams *)&p);
+                EquipMenu_SetParam((ScreenState *)&menu->t, (const EquipMenuParams *)&p);
             }
         }
         break;

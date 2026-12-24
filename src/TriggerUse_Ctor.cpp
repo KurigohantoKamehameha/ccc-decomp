@@ -1,5 +1,6 @@
-#include "game/funcs.h"
 #include "game/save.h"
+#include "game/task_funcs.h"
+#include "game/trigger_use_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -10,11 +11,11 @@ extern int TriggerUse_vtable;
 
 void *TriggerUse_Ctor(void *arg0)
 {
-    Task_Ctor(arg0, 0);
+    Task_Ctor((Task *)arg0, 0);
     (*(int **)((char *)arg0 + 0x44)) = &TriggerUse_vtable;
     (*(int *)((char *)arg0 + 0x48)) = 0;
-    Task_AddChild(g_RootTask, (int)(arg0));
-    TriggerUse_RequestPack(arg0);
+    Task_AddChild((Task *)g_RootTask, (Task *)arg0);
+    TriggerUse_RequestPack((TriggerUse *)arg0);
     g_TriggerUse = arg0;
     g_GameState.flags = (int)(g_GameState.flags | 0x100000);
     return arg0;

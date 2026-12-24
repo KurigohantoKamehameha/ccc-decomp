@@ -8,14 +8,13 @@
 #include "game/surface_funcs.h"
 #include "game/task_funcs.h"
 extern "C" char Gallery_vtable[1];
-extern "C" void Layout_Dtor(void *, int);
 
 void Gallery_Dtor(GalleryScreen *screen, int f)
 {
     if (screen) {
         screen->vtable = (void *)Gallery_vtable;
         FileBuf_Dtor((int)((char *)&screen->text), 2);
-        Layout_Dtor(((char *)&screen->indicator), 2);
+        Layout_Dtor(&screen->indicator, 2);
         GalleryState_Dtor(((char *)&screen->state), 2);
         Surface_Dtor(&screen->image, 2);
         Layout_Delete(&screen->layout, 2);

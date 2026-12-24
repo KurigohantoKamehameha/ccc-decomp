@@ -33,7 +33,6 @@ struct Bg {
 };
 
 extern "C" {
-int Chara_GetSlot(int);
 void EffectSystem_AddPack(int, int, int);
 extern const char s_battle_Script_chr_s_chrAct_dat[1], s_effect_battle_eb_s_efp[1], s_chr_kia_kia_skull_psp_Im[1],
     s_chr_kia_kia_skull_mob[1], s_chr_kia_kia_skull_Imta[1];

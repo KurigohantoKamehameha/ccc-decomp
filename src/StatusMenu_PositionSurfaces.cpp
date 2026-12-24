@@ -11,11 +11,6 @@ struct __attribute__((aligned(16))) V : Vec2WA {
     }
 };
 
-union Color {
-    int word;
-    unsigned char rgba[4];
-};
-
 struct Surf {
     Vec2WA pos;
     char p[0x10];
@@ -26,7 +21,7 @@ struct Surf {
 };
 
 struct Ind : Layout {
-    void Tint(Color c);
+    void Tint(LayoutColor c);
 };
 
 struct StatusMenu {
@@ -46,14 +41,14 @@ extern const char *g_StatusMenuPositionSurfacesShar32x3200Part, *g_StatusMenuPos
 extern int g_SurfaceHidden;
 extern float g_LayoutTextOffsetY;
 void Layout_GetPartPos(Layout *, int, V *);
-Color Layout_GetPartColorNamed(Layout *, const char *);
+LayoutColor Layout_GetPartColorNamed(Layout *, const char *);
 void Layout_ShowPartNamed(Layout *, const char *, int);
-void Layout_SetPartAlpha(Layout *, int, Color);
+void Layout_SetPartAlpha(Layout *, int, LayoutColor);
 void Vfpu_Vec2Add(Vec2WA *, Vec2WA *, Vec2WA *);
 void Layout_SetAllPartOffsets(Layout *, V *);
 void MenuIndicator_Update(void *);
 
-inline void Ind::Tint(Color c)
+inline void Ind::Tint(LayoutColor c)
 {
     for (int i = 0; i < partCount; i++)
         Layout_SetPartAlpha(this, i, c);
@@ -85,7 +80,7 @@ void StatusMenu_PositionSurfaces(StatusMenu *statusMenu)
     Layout *l = (Layout *)statusMenu->lay;
     V a;
     Layout_GetPartPos(l, Layout_FindPart(l, (int)g_StatusMenuPositionSurfacesShar32x3200Part), &a);
-    Color c = Layout_GetPartColorNamed(l, g_StatusMenuPositionSurfacesShar32x3200Part);
+    LayoutColor c = Layout_GetPartColorNamed(l, g_StatusMenuPositionSurfacesShar32x3200Part);
     for (int i = 0; i < 10; i++)
         Alpha(&statusMenu->a[i], c.word);
     Alpha3(&statusMenu->b, c.word);

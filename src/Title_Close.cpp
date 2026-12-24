@@ -1,4 +1,3 @@
-#include "game/funcs.h"
 #include "game/vec.h"
 #include "game/title_screen.h"
 #include "game/game_camera.h"
@@ -7,6 +6,12 @@
 #include "game/res_table_funcs.h"
 #include "game/title_funcs.h"
 #include "game/file_ref_funcs.h"
+#include "game/effect_system_funcs.h"
+#include "game/file_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/tex_bank_funcs.h"
 extern "C" GameCamera *g_Camera;
 
 extern "C" Title *g_Title;
@@ -14,11 +19,6 @@ extern "C" void *g_Sound;
 extern "C" int g_TitleEffectPack;
 extern "C" int g_TitleText;
 extern "C" int g_TitleTextSize;
-extern "C" void Sound_StopStream(void *);
-extern "C" int EffectSystem_IsOpen(void);
-extern "C" void EffectSystem_Close(void);
-extern "C" void EffectSystem_RemovePack(void);
-extern "C" void Mob_Delete(Mob *);
 
 void Title_Close(void)
 {
@@ -34,12 +34,12 @@ void Title_Close(void)
     v.y = 10000.0f;
     v.z = 0.0f;
     (*(Vec3W *)&g_Camera->target) = v;
-    Sound_StopStream(g_Sound);
+    Sound_StopStream((Sound *)g_Sound);
     if (EffectSystem_IsOpen())
         EffectSystem_Close();
     if (g_TitleEffectPack) {
-        EffectSystem_RemovePack();
-        File_Free(g_TitleEffectPack);
+        EffectSystem_RemovePack(g_TitleEffectPack);
+        File_Free((void *)g_TitleEffectPack);
         g_TitleEffectPack = 0;
     }
     FileRef_Free((FileRef *)&g_TitleText);

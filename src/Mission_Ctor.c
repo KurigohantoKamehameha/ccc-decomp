@@ -1,14 +1,14 @@
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/mission.h"
+#include "game/layout_funcs.h"
+#include "game/mission_funcs.h"
+#include "game/mission_state_funcs.h"
+#include "game/task_funcs.h"
 
-extern int Mission_LoadAssets_method;
+extern const ScreenStateFunc Mission_LoadAssets_method;
 extern int g_RootTask;
 extern int Mission_vtable;
-void Task_SetPriority(int param_1, int param_2);
-unsigned int *MissionState_Ctor(unsigned int *param_1);
-void Mission_SetState(unsigned int param_1, unsigned int *param_2, unsigned char param_3);
 
 int Mission_Ctor(Mission *mission, unsigned int kind)
 {
@@ -21,6 +21,6 @@ int Mission_Ctor(Mission *mission, unsigned int kind)
     mission->finished = 0;
     Task_AddChild(g_RootTask, mission);
     Task_SetPriority(mission, 7);
-    Mission_SetState((char *)&mission->state, &Mission_LoadAssets_method, 0);
+    Mission_SetState((char *)&mission->state, Mission_LoadAssets_method, 0);
     return mission;
 }

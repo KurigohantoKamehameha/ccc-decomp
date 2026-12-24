@@ -1,11 +1,10 @@
 #include "game/screen_state.h"
-struct O;
-extern "C" bool SvtSelect_StateRefEquals(struct O *, const struct MethodPtr *);
+#include "game/svt_select_funcs.h"
 
-extern "C" bool SvtSelect_IsState(ScreenState *screenState, MethodPtr v)
+bool SvtSelect_IsState(ScreenState *state, ScreenStateFunc method)
 {
-    struct MethodPtr x, y;
-    y = v;
-    x = v;
-    return SvtSelect_StateRefEquals((O *)screenState, &x);
+    ScreenStateFunc copy, unused;
+    unused = method;
+    copy = method;
+    return SvtSelect_StateRefEquals(state, &copy);
 }

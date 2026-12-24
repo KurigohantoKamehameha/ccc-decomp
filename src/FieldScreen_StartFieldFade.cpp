@@ -16,7 +16,7 @@ struct T {
     struct MobLayout s;
 };
 
-void FieldScreen_StartFieldFade(int a, int b, int c, int arg3)
+void FieldScreen_StartFieldFade(int a, int b, int c)
 {
     struct FieldScene *f = (FieldScene *)Field_Get();
     struct MobLayout *s;

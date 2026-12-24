@@ -26,6 +26,4 @@ typedef union BoneTransform {
     } parts;
 } BoneTransform;
 
-extern void EffectBone_GetMatrix(Mat4 *, BoneModel *);
-
 #endif

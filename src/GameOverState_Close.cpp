@@ -2,7 +2,7 @@
 
 extern "C" int GameOver_Close(int, int, int, int);
 
-int GameOverState_Close(int a, int b, int c, int d)
+void GameOverState_Close(int a, int b, int c, int d)
 {
-    return GameOver_Close(a, b, c, d);
+    GameOver_Close(a, b, c, d);
 }

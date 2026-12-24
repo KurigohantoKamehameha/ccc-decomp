@@ -1,12 +1,11 @@
 #ifndef GAME_SHOP_FUNCS_H
 #define GAME_SHOP_FUNCS_H
 
+#include "game/screen_state.h"
+
 typedef struct EquipParam EquipParam;
 typedef struct ItemParam ItemParam;
 typedef struct Menu Menu;
-typedef struct MethodPtr MethodPtr;
-typedef struct ScreenState ScreenState;
-typedef struct ScreenStateRef ScreenStateRef;
 typedef struct Shop Shop;
 typedef struct ShopMenu ShopMenu;
 typedef struct ShopParams ShopParams;
@@ -54,8 +53,8 @@ void Shop_PlayCategoryVoice(Shop *shop);
 void Shop_PlayCharacterVoice(Shop *shop);
 void Shop_PlayFirstVoice(Shop *menu);
 void Shop_PlayRandomVoice3(Shop *shop);
-int Shop_PrevStateRefEquals(void *arg0, const MethodPtr *methodPtr);
-int Shop_ReleasePack(void);
+void Shop_PlayRandomVoice5(Shop *shop);
+void Shop_ReleasePack(void);
 int Shop_RequestPack(void);
 void Shop_SelectNext(Shop *shop);
 void Shop_SelectPrev(Shop *shop);
@@ -65,7 +64,6 @@ void Shop_SetPhase(ScreenState *screenState, int x);
 void Shop_SetSoldOut(int arg0, int arg1);
 void Shop_SetupEquipList(Shop *s, int motion);
 void Shop_SetupItemList(Shop *s, int motion);
-int Shop_StateRefEquals(void *arg0, const MethodPtr *methodPtr);
 void Shop_StaticInit(void);
 void Shop_Update(Menu *menu);
 void Shop_UpdateCategoryMenu(Shop *shop);
@@ -75,10 +73,12 @@ void Shop_UpdateItemList(Shop *shop);
 void Shop_UpdateTabAndHelpIcons(Shop *shop);
 void Shop_UpdateTopMenu(Shop *s);
 #ifdef __cplusplus
-bool Shop_IsPrevState(void *s, MethodPtr v);
-bool Shop_IsState(void *s, MethodPtr v);
-void Shop_SetState(void *s, MethodPtr v, bool b);
-void Shop_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force);
+bool Shop_IsPrevState(ScreenState *state, ScreenStateFunc method);
+bool Shop_IsState(ScreenState *state, ScreenStateFunc method);
+bool Shop_PrevStateRefEquals(const ScreenState *state, const ScreenStateFunc *method);
+void Shop_SetState(ScreenState *state, ScreenStateFunc method, bool force);
+void Shop_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force);
+bool Shop_StateRefEquals(const ScreenState *state, const ScreenStateFunc *method);
 }
 #endif
 

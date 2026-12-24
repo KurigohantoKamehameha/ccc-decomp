@@ -22,7 +22,6 @@ typedef struct O {
 } O;
 
 unsigned char func_089560A4(int);
-void Effect_CreateTracks(O *);
 
 int Effect_Setup(Effect *effect, int a, int b, int c, int d)
 {
@@ -39,7 +38,7 @@ int Effect_Setup(Effect *effect, int a, int b, int c, int d)
     o->u.f.f8 = (unsigned short)d;
     o->u.f.f11 = 0;
     o->u.f.f10 = 1;
-    Effect_CreateTracks(o);
+    Effect_CreateTracks((Effect *)o);
     return 1;
 }
 }

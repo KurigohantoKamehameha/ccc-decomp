@@ -1,12 +1,12 @@
-#include "game/funcs.h"
 #include "game/save.h"
 #include "game/title_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/pak_funcs.h"
 extern "C" char D_08A1FB48[];
 
-int Title_RequestPack(void)
+void Title_RequestPack(void)
 {
     Pak_Request((char *)((&D_08A1FB48)), 0, -1, 0, 0);
     g_GameState.flags = 0;
-    int r1 = Flag_Set(0x1B, 0);
-    return r1;
+    Flag_Set(0x1B, 0);
 }

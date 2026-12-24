@@ -119,10 +119,11 @@ def report():
         k = len(par[n])
         while k and (n, k - 1) not in need:
             k -= 1
-        given = max([len(a) for _, a, _ in sites[n] if a is not None], default=0)
+        own = {f: {x for _, x in par.get(f, [])} for f, _, _ in sites[n]}
+        given = max([i + 1 for f, a, _ in sites[n] for i, x in enumerate(a or []) if x not in own[f]], default=0)
         least = [len(a) for _, a, _ in sites[n] if a is not None]
-        if k < len(par[n]) and least and min(least) < len(par[n]):
-            out['fewer'].append((n, len(par[n]), max(k, min(least))))
+        if k < len(par[n]) and least and max(k, given, min(least)) < len(par[n]):
+            out['fewer'].append((n, len(par[n]), max(k, given, min(least))))
     return out, ret, par, sites, need
 
 

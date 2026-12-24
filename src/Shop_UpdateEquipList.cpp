@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/byte_flag.h"
 #include "game/layout.h"
 #include "game/save.h"
@@ -24,16 +25,13 @@ extern int g_SurfaceHidden;
 extern const char *g_ShopShar32x3212Part, *g_ShopSharCsr02Part, *g_ShopSlot01Part, *g_ShopSlot02Part,
     *g_ShopShar32x3203Part, *g_ShopSharCsr01Part, *g_ShopSharCsr00Part, *g_ShopEquipListShar32x3200Part,
     *g_ShopEquipListShar32x3200Part2;
-extern const char Shop_UpdateCategoryMenu_method[1];
+extern const ScreenStateFunc Shop_UpdateCategoryMenu_method;
 int MenuInput_IsUpDownPressed(void);
-void Shop_DrawEquipSlots(Shop *);
 int MenuInput_IsCirclePressed(int);
 int MenuInput_IsCrossPressed(unsigned char);
 int MenuInput_IsSquarePressed(unsigned char);
 void MenuInput_ScrollList(int *, int *, int, int);
-void Shop_SetState(void *, const char *, int);
 void PopupDialog_SetSelection(void *, int);
-void Shop_PlayRandomVoice5(Shop *);
 }
 
 inline void Off(Surface *p)

@@ -3,25 +3,18 @@
 #include "game/vec_copy.h"
 #include "game/command_funcs.h"
 #include "game/surface_funcs.h"
-#include "game/selection_parts.h"
 #include "game/libc_funcs.h"
 #include "game/equip_funcs.h"
+#include "game/item_menu_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
 extern unsigned int g_SurfaceHidden;
 }
 
-union Color {
-    struct {
-        unsigned char r, g, b, a;
-    };
-
-    int v;
-};
-
 struct Surface {
     char p[0x20];
-    Color col;
+    LayoutColor col;
     int layer, priority, image, f30, flags, enabled;
     char q[0x14];
 
@@ -61,22 +54,13 @@ struct ItemMenu {
 };
 
 extern "C" {
-char *ItemMenu_GetEquipAt(ItemMenu *, int, int *);
-char *ItemMenu_GetItemAt(ItemMenu *, int, int *);
 extern const char *g_ItemMenuFont01Part, *g_ItemMenuFont02Part, *g_ItemMenuMpNoPart, *g_ItemMenuItemHelp00Part;
 extern const Vec2 g_LayoutTextScale;
 void Layout_DrawTextNamed(
     void *, const char *, const Vec2 *, const char *, const Pos2 *, int, unsigned int, unsigned int, unsigned int);
-int ItemMenu_CountEquips(ItemMenu *);
-int ItemMenu_CountItems(ItemMenu *);
 extern unsigned int g_SurfaceHidden;
-void Layout_ShowPart(void *, int, bool);
-void Layout_GetPartPos(void *, int, Pos2 *);
-Color Layout_GetPartColorNamed(void *, const char *);
 extern char g_ItemDetailMpText[0x40];
 extern const char s_fmt_02d_2[1];
-void Layout_DrawText(void *, const Pos2 *, const Vec2 *, const char *, int, int, int);
-void Layout_SetPartNamed(void *, const char *, int);
 }
 
 inline int Res(int m)
@@ -89,7 +73,7 @@ inline int Res(int m)
     return r;
 }
 
-extern "C" void ItemMenu_DrawDetail(ItemMenu *itemMenu)
+void ItemMenu_DrawDetail(ItemMenu *itemMenu)
 {
     Data *d = &itemMenu->d;
     Pos2 pos;
@@ -103,7 +87,7 @@ extern "C" void ItemMenu_DrawDetail(ItemMenu *itemMenu)
             Surface_SetResource(&itemMenu->pr[i].icon, -1);
     } else {
         int e = 0;
-        char *h = ItemMenu_GetEquipAt(itemMenu, idx, &e);
+        char *h = (char *)ItemMenu_GetEquipAt((int)itemMenu, idx, (int)&e);
         int a = -1, b = -1;
         Equip_GetSkillIcons((EquipParam *)h, itemMenu->helpTab, (unsigned int *)&a, (unsigned int *)&b);
         Surface_SetResource(&itemMenu->pr[0].icon, a);
@@ -114,7 +98,7 @@ extern "C" void ItemMenu_DrawDetail(ItemMenu *itemMenu)
     pos.y = 0.0f;
     if (itemMenu->tab == 0) {
         int e = 0;
-        char *h = ItemMenu_GetItemAt(itemMenu, idx, &e);
+        char *h = (char *)ItemMenu_GetItemAt((int)itemMenu, idx, &e);
         if (h) {
             if (itemMenu->helpTab == 0)
                 Layout_DrawTextNamed(
@@ -130,7 +114,7 @@ extern "C" void ItemMenu_DrawDetail(ItemMenu *itemMenu)
         mp = -1;
     } else {
         int e = 0;
-        char *h = ItemMenu_GetEquipAt(itemMenu, idx, &e);
+        char *h = (char *)ItemMenu_GetEquipAt((int)itemMenu, idx, (int)&e);
         if (h) {
             if (itemMenu->helpTab == 0) {
                 const char *t = (const char *)Command_FormatBoostMp((EquipParam *)h);
@@ -158,7 +142,7 @@ extern "C" void ItemMenu_DrawDetail(ItemMenu *itemMenu)
             mp = -1;
     }
     if (mp < 0) {
-        Layout_ShowPart(itemMenu->l50, 0x1B, false);
+        Layout_ShowPart((Layout *)itemMenu->l50, 0x1B, false);
         for (int i = 0; i < 2; i++)
             itemMenu->pr[i].frame.Hide();
         if (itemMenu->tab == 0 && ItemMenu_CountItems(itemMenu) > 0) {
@@ -174,7 +158,7 @@ extern "C" void ItemMenu_DrawDetail(ItemMenu *itemMenu)
         if (itemMenu->tab == 1) {
             int j = d->c + d->d;
             int e = 0;
-            char *h = ItemMenu_GetEquipAt(itemMenu, j, &e);
+            char *h = (char *)ItemMenu_GetEquipAt((int)itemMenu, j, (int)&e);
             int a = -1, b = -1;
             Equip_GetEffectIcons((EquipParam *)h, itemMenu->helpTab, &a, &b);
             if (itemMenu->helpTab == 1) {
@@ -186,20 +170,22 @@ extern "C" void ItemMenu_DrawDetail(ItemMenu *itemMenu)
             }
         }
         if (itemMenu->helpTab == 0 && itemMenu->pr[1].icon.image >= 0) {
-            Layout_ShowPart(itemMenu->l50, 0x1B, true);
+            Layout_ShowPart((Layout *)itemMenu->l50, 0x1B, true);
             Pos2 p(0.0f, 0.0f);
-            Layout_GetPartPos(itemMenu->l50, Layout_FindPart(itemMenu->l50, (int)g_ItemMenuMpNoPart), &p);
+            Layout_GetPartPos(
+                (Layout *)itemMenu->l50, Layout_FindPart((Layout *)itemMenu->l50, g_ItemMenuMpNoPart), (Vec2 *)&p);
             p.x -= g_LayoutTextScale.x * 0.5f;
             p.y += g_LayoutTextScale.y * 0.75f;
-            Color c = Layout_GetPartColorNamed(itemMenu->l50, g_ItemMenuMpNoPart);
+            LayoutColor c = Layout_GetPartColorNamed((Layout *)itemMenu->l50, g_ItemMenuMpNoPart);
             memset(g_ItemDetailMpText, 0, 0x40);
             sprintf(g_ItemDetailMpText, s_fmt_02d_2, mp);
-            Layout_DrawText(itemMenu->l50, &p, &g_LayoutTextScale, g_ItemDetailMpText, c.v, 16, 3);
+            Layout_DrawText(
+                (Layout *)itemMenu->l50, (const Vec2 *)&p, &g_LayoutTextScale, g_ItemDetailMpText, c.word, 16, 3);
         } else
-            Layout_ShowPart(itemMenu->l50, 0x1B, false);
+            Layout_ShowPart((Layout *)itemMenu->l50, 0x1B, false);
     }
     if (itemMenu->helpTab == 0)
-        Layout_SetPartNamed(itemMenu->l50, g_ItemMenuItemHelp00Part, 0x1350005);
+        Layout_SetPartNamed((Layout *)itemMenu->l50, g_ItemMenuItemHelp00Part, 0x1350005);
     else if (itemMenu->helpTab == 1)
-        Layout_SetPartNamed(itemMenu->l50, g_ItemMenuItemHelp00Part, 0x1350006);
+        Layout_SetPartNamed((Layout *)itemMenu->l50, g_ItemMenuItemHelp00Part, 0x1350006);
 }

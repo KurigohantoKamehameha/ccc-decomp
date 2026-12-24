@@ -32,6 +32,7 @@ void Particle_DrawBurst(Particle *e, Emitter *o, int arg2);
 void Particle_DrawKind6(Particle *o, Emitter *emitter, int arg2);
 void Particle_DrawKind9(Particle *o, Emitter *emitter, int arg2);
 void Particle_DrawModel(Particle *p0, Emitter *emitter, int arg2);
+void Particle_DrawPoint(Particle *p0, int p1, int p2);
 void Particle_DrawPointShape(int a, int k, unsigned short id);
 void Particle_DrawQuad(Particle *p0, Emitter *p1, void *p2);
 void Particle_DrawScreen(void *o, Emitter *x, int a);

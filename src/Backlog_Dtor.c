@@ -1,7 +1,9 @@
-#include "game/funcs.h"
+#include "game/backlog_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/scroll_bar_funcs.h"
+#include "game/task_funcs.h"
 
 extern int Backlog_vtable;
-int ScrollBar_Dtor();
 int Mob_Delete();
 
 void Backlog_Dtor(int param_1, unsigned int param_2)

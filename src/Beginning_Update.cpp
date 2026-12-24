@@ -5,9 +5,10 @@
 #include "game/day_funcs.h"
 #include "game/mob_funcs.h"
 #include "game/beginning_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/pak_funcs.h"
 extern "C" {
 extern void *g_Sound;
-extern int Pak_PendingCount(void);
 }
 
 static inline void PlaySeB(int id, bool b)

@@ -6,15 +6,9 @@
 #include "game/script_funcs.h"
 #include "game/field_effect_funcs.h"
 #include "game/event_res_funcs.h"
+#include "game/event_funcs.h"
 
 extern "C" {
-int Event_IsPakReady(Event *);
-void Event_LoadFiles(void *);
-void Event_StartMotions(Event *);
-void Event_PrepareScript(Event *);
-void Event_RestoreActors(Event *);
-void Event_Close(void);
-
 void Event_Update(Event *s)
 {
     switch (s->state) {

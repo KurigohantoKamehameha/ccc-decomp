@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/name_entry.h"
 #include "game/popup_dialog_funcs.h"
@@ -11,11 +12,11 @@ struct F {
     bool Done() { return done; }
 };
 
-void NameEntry_UpdateListScroll(NameEntry *);
-int NameEntry_IsState(void *, const char *);
 void Layout_ShowPartNamed(void *, const char *, int);
 void Layout_Update(void *);
-extern const char NameEntry_UpdateName_method[1], NameEntry_UpdateNick_method[1], s_select_base_add[1];
+extern const char s_select_base_add[1];
+extern const ScreenStateFunc NameEntry_UpdateName_method;
+extern const ScreenStateFunc NameEntry_UpdateNick_method;
 
 inline bool Done(F *f)
 {
@@ -25,11 +26,11 @@ inline bool Done(F *f)
 void NameEntry_Update(NameEntry *entry)
 {
     NameEntry_CallState(((char *)&entry->state), entry);
-    NameEntry_UpdateListScroll(entry);
+    NameEntry_UpdateListScroll((NameEntryView *)entry);
     NameEntry_UpdateTextColors(entry);
     int show = 0;
-    if (NameEntry_IsState(((char *)&entry->state), NameEntry_UpdateName_method) ||
-        NameEntry_IsState(((char *)&entry->state), NameEntry_UpdateNick_method)) {
+    if (NameEntry_IsState(&entry->state, NameEntry_UpdateName_method) ||
+        NameEntry_IsState(&entry->state, NameEntry_UpdateNick_method)) {
         NameEntry_SetDefaultNames((NameScreen *)entry);
         if (entry->layout.motion != 14)
             show = 1;

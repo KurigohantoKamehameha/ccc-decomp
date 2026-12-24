@@ -1,8 +1,19 @@
-#include "game/funcs.h"
 #include "game/save.h"
+#include "game/battle_bgm_funcs.h"
+#include "game/chara_table_funcs.h"
+#include "game/dialog_funcs.h"
+#include "game/field_funcs.h"
+#include "game/file_funcs.h"
+#include "game/game_funcs.h"
+#include "game/game_state_funcs.h"
+#include "game/main_menu_funcs.h"
+#include "game/number_funcs.h"
+#include "game/param_tables_funcs.h"
+#include "game/save_funcs.h"
+#include "game/script_context_funcs.h"
+#include "game/script_funcs.h"
 
-typedef struct Init
-{
+typedef struct Init {
     void *persistent, *save, *state;
     char pad0C[0x10];
     int f1C;
@@ -14,10 +25,6 @@ typedef struct Init
 extern Init g_ScriptContext;
 extern const char s_cmn_init_dat[1];
 extern void *g_CameraParams;
-extern void Save_Reset(void), GameState_Reset(void), ScriptContext_GetVarPtr(void);
-extern void Script_SetMemRefHandler(void (*)(void));
-extern void ParamTables_Load(void), MainMenu_LoadAssets(void), Number_Create(void), Dialog_LoadAssets(void),
-    Game_LoadInitDataStub(void);
 
 void Game_LoadInitData(void)
 {

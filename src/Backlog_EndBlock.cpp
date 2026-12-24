@@ -1,9 +1,8 @@
-extern "C" void *Backlog_Get(int, int, int, int);
-extern "C" void Backlog_AddBreak(void *, int);
+#include "game/backlog_funcs.h"
 
-extern "C" void Backlog_EndBlock(int a, int b, int c, int d)
+void Backlog_EndBlock(int a)
 {
-    void *p = Backlog_Get(a, b, c, d);
+    void *p = (void *)Backlog_Get();
     if (p)
-        Backlog_AddBreak(p, a);
+        Backlog_AddBreak((Backlog *)p, a);
 }

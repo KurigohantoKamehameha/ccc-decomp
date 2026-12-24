@@ -1,11 +1,13 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/layout.h"
 #include "game/save_menu_state_funcs.h"
 #include "game/fade_rect_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/game_flag_guard_funcs.h"
 #include "game/popup_dialog_funcs.h"
+#include "game/file_buf_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/save_menu_funcs.h"
+#include "game/task_funcs.h"
 
 extern "C" {
 typedef int code();
@@ -25,9 +27,9 @@ void SaveMenu_Dtor(int param_1, unsigned int param_2)
         SaveMenuState_Dtor((void *)(param_1 + 0x14c), 2);
         FileBuf_Dtor(param_1 + 0x140, 2);
         FadeRect_Dtor((void *)(param_1 + 0x110), 2);
-        Layout_Dtor((int)(Layout *)(param_1 + 0xb0), 2);
-        Layout_Delete((int)(Layout *)(param_1 + 0x50), 2);
-        Task_Dtor((void *)param_1, 0);
+        Layout_Dtor((Layout *)(int)(Layout *)(param_1 + 0xb0), 2);
+        Layout_Delete((Layout *)(int)(Layout *)(param_1 + 0x50), 2);
+        Task_Dtor((Task *)param_1, 0);
         if ((param_2 & 1) != 0) {
             Mem_Free((void *)param_1);
         }

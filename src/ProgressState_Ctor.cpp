@@ -1,7 +1,7 @@
 #include "game/progress.h"
 #include "game/state_of.h"
 
-extern "C" MethodPtr D_089B8A44;
+extern "C" ScreenStateFunc D_089B8A44;
 
 extern "C" StateOf<ProgressParams> *ProgressState_Ctor(StateOf<ProgressParams> *s)
 {

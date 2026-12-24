@@ -63,7 +63,7 @@ void LookAt_StaticInit(void);
 void LookAt_StaticInitTables(void);
 void LookAt_Suspend(void *p);
 void LookAt_SyncBody(ActorMotion *motion);
-int LookAt_SyncToPose(ActorMotion *motion);
+void LookAt_SyncToPose(ActorMotion *motion);
 void LookAt_Unhold(ActorMotion *motion);
 void LookAt_Update(ActorMotion *motion, const Vec3WA *pos, const Vec3WA *rot, float spd);
 void LookAt_UpdateBones(ActorMotion *motion, Model *model);

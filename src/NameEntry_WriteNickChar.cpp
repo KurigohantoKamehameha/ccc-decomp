@@ -27,7 +27,7 @@ void NameEntry_WriteNickChar(NameEntry *screen, const char *ch)
         NameEntryParams *fullPtr = &full;
         full.nickName[offset] = lead;
         full.nickName[1 + offset] = trail;
-        NameEntry_SetParam(((char *)&screen->state), (NameRequest *)fullPtr);
+        NameEntry_SetParam((NameEntryView *)&screen->state, (NameRequest *)fullPtr);
         return;
     }
     r.index = screen->params.index;
@@ -43,6 +43,6 @@ void NameEntry_WriteNickChar(NameEntry *screen, const char *ch)
     r.nickName[2 * screen->nickCursor] = lead;
     r.nickName[2 * screen->nickCursor + 1] = trail;
     screen->nickCursor = next;
-    NameEntry_SetParam(((char *)&screen->state), (NameRequest *)&r);
+    NameEntry_SetParam((NameEntryView *)&screen->state, (NameRequest *)&r);
 }
 }

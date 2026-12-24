@@ -2,7 +2,6 @@
 #include "game/layout.h"
 #include "game/scroll_bar_funcs.h"
 #include "game/gfx_funcs.h"
-#include "game/selection_parts.h"
 #include "game/text_funcs.h"
 #include "game/info_matrix_funcs.h"
 
@@ -42,6 +41,8 @@ void Layout_GetPartPos(Layout *, int, Vec2 *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
 }
 
+extern "C" int Layout_FindPart(Layout *layout, const char *name);
+
 void InfoMatrix_DrawHeader(void *s, const char *t0, const char *t1, const char *n0, const char *n1)
 {
     if (&((S *)s)->texts) {
@@ -74,14 +75,14 @@ void InfoMatrix_DrawHeader(void *s, const char *t0, const char *t1, const char *
         A2 pos;
         pos.x = 0.0f;
         pos.y = 0.0f;
-        Layout_GetPartPos(&((S *)s)->layout, Layout_FindPart(&((S *)s)->layout, (int)n0), &pos);
+        Layout_GetPartPos(&((S *)s)->layout, Layout_FindPart(&((S *)s)->layout, n0), &pos);
         pos.x -= D_08A2D8F0.x * 0.5f;
         Color c, d;
         c = Layout_GetPartColorNamed(&((S *)s)->layout, n0);
         Text_DrawFormattedVec(&pos, &D_08A2D8D0, &D_08A2D8F0, t0, 0x1C, c.V(), 1, 0xE, 0);
         Sub *sub = &((S *)s)->sub;
         Gfx_PushScissorRect(1, 0xE, 15.0f, 47.0f, 190.0f, 429.0f);
-        Layout_GetPartPos(&((S *)s)->layout, Layout_FindPart(&((S *)s)->layout, (int)n1), &pos);
+        Layout_GetPartPos(&((S *)s)->layout, Layout_FindPart(&((S *)s)->layout, n1), &pos);
         pos.x -= D_08A2D910.x * 0.5f;
         pos.y -= sub->scroll * D_08A2D910.y;
         c = Layout_GetPartColorNamed(&((S *)s)->layout, n1);

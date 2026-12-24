@@ -29,16 +29,11 @@ struct R {
 
 extern "C" R SgList_GetCurrent(void);
 
-union Color {
-    int word;
-    unsigned char rgba[4];
-};
-
 extern "C" {
 void Layout_SetPartNamed(Layout *, const char *, int);
 void Layout_Draw(Layout *);
 void Layout_GetPartPos(Layout *, void *, Pos2W *);
-Color Layout_GetPartColorNamed(Layout *, const char *);
+LayoutColor Layout_GetPartColorNamed(Layout *, const char *);
 extern const char s_0[1], s_day_no[1];
 extern const char *g_TimeIconPart;
 }
@@ -69,7 +64,7 @@ void TimeIcon_Draw(void *sArg)
     Layout_Draw(lay);
     Pos2W pos(0.0f, 0.0f);
     Layout_GetPartPos(lay, (void *)Layout_FindPart(lay, (int)g_TimeIconPart), &pos);
-    Color c = Layout_GetPartColorNamed(lay, g_TimeIconPart);
+    LayoutColor c = Layout_GetPartColorNamed(lay, g_TimeIconPart);
     int v = c.word;
     for (unsigned int i = 0; i < 3; i++) {
         if ((int)i < n)

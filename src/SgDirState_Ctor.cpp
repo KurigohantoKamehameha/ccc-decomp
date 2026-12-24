@@ -1,7 +1,7 @@
 #include "game/screen_state.h"
 #include "game/sg_dir_state_funcs.h"
 
-extern "C" MethodPtr D_089B9FA4;
+extern "C" ScreenStateFunc D_089B9FA4;
 
 ScreenState *SgDirState_Ctor(ScreenState *screenState)
 {

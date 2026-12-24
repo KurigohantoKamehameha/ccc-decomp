@@ -111,6 +111,8 @@ def fix(text, log):
             continue
         done.add((i, c))
         line = lines[i]
+        if line.startswith('#'):
+            continue
         m = re.search(r'(?:of type|entity of type) "([^"]+)"$', msg.strip())
         if code in ('1297', '0145', '0515') and m:
             c += len(re.match(r'\s*(?:=(?!=)\s*)?', line[c:]).group(0))

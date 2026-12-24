@@ -2,7 +2,7 @@
 
 extern "C" int BattleEffect_RequestVs();
 
-int BattleHud_RequestVs(void)
+void BattleHud_RequestVs(void)
 {
-    return BattleEffect_RequestVs();
+    BattleEffect_RequestVs();
 }

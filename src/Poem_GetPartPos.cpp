@@ -2,7 +2,6 @@
 #include "game/layout.h"
 #include "game/layout_funcs.h"
 #include "game/poem_funcs.h"
-#include "game/selection_parts.h"
 
 extern "C" {
 struct O {
@@ -18,7 +17,7 @@ void Poem_GetPartPos(Vec2W *out, void *oArg, int name)
     q.x = 0.0f;
     q.y = 0.0f;
     l = (Layout *)o->poem;
-    Layout_GetPartPos(l, Layout_FindPart(l, name), (Vec2 *)&q);
+    Layout_GetPartPos(l, Layout_FindPart(l, (const char *)name), (Vec2 *)&q);
     *out = q;
 }
 }

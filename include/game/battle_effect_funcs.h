@@ -2,11 +2,14 @@
 #define GAME_BATTLE_EFFECT_FUNCS_H
 
 typedef struct BattleEffects BattleEffects;
+typedef struct Config Config;
+typedef struct Owner Owner;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 void BattleEffect_Close(void);
+Owner *BattleEffect_Ctor(Owner *owner, Config *config);
 void BattleEffect_Dtor(BattleEffects *effects, int flags);
 int BattleEffect_GetBaseFieldSlot(void);
 int BattleEffect_GetField(int p0);
@@ -23,7 +26,7 @@ void BattleEffect_ReopenPacks(void);
 void BattleEffect_RequestCommon(void);
 void BattleEffect_RequestField(int map);
 void BattleEffect_RequestHouguFields(void);
-void BattleEffect_RequestVs(int arg0, int arg1, int arg2, int arg3);
+void BattleEffect_RequestVs(void);
 void BattleEffect_RestoreFieldBloom(int p0);
 void BattleEffect_SetBaseFieldSlot(int p0);
 void BattleEffect_SetFieldSlot(int p0);

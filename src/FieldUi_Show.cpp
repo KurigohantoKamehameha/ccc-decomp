@@ -1,12 +1,11 @@
-#include "game/funcs.h"
 #include "game/dungeon_hud_funcs.h"
 #include "game/time_icon_funcs.h"
 #include "game/field_ui_funcs.h"
+#include "game/bg_field_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-int BgField_IsDungeon(int);
 
 void FieldUi_Show(void)
 {
@@ -16,7 +15,7 @@ void FieldUi_Show(void)
     temp_v0 = BgField_Get();
     if (temp_v0 != 0) {
         temp_s0 = TimeIcon_Get();
-        if (BgField_IsDungeon(temp_v0) != 0) {
+        if (BgField_IsDungeon((BgField *)temp_v0) != 0) {
             DungeonHud_Show();
             DungeonHud_PlayMotion2();
             if (temp_s0 != 0) {

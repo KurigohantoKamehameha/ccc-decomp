@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/save_menu.h"
 #include "game/part_id.h"
@@ -6,7 +7,6 @@
 #include "game/popup_dialog_funcs.h"
 #include "game/save_menu_funcs.h"
 #include "game/se_funcs.h"
-#include "game/selection_parts.h"
 
 struct Color {
     unsigned char r, g, b, a;
@@ -21,7 +21,8 @@ struct Color {
 extern "C" {
 extern const char *D_08A2933C, *g_MenuCursorPart;
 extern const PartId D_089B90B8[4], D_089B90D8[3];
-extern const char s_stm_cgr_00_00[1], s_stm_cgr_01_00[1], SaveMenu_Update_method[1];
+extern const char s_stm_cgr_00_00[1], s_stm_cgr_01_00[1];
+extern const ScreenStateFunc SaveMenu_Update_method;
 void Layout_Setup(Layout *, int, int, int, int, int);
 void Layout_SetFlags(Layout *, const char *);
 void Layout_SetPartPriorityNamed(Layout *, const char *, int);
@@ -32,7 +33,8 @@ void Layout_OverridePartRgb(Layout *, int, int);
 void Layout_PlayMotion(Layout *, int, int, int);
 void Layout_SetPriority(Layout *, int);
 int Layout_IsMotionStop(Layout *);
-void SaveMenu_SetState(void *, const char *, int);
+
+extern "C" int Layout_FindPart(Layout *layout, const char *name);
 
 void SaveMenu_UpdateOpen(SaveMenu *menu)
 {
@@ -62,10 +64,10 @@ void SaveMenu_UpdateOpen(SaveMenu *menu)
         }
         if (!SaveMenu_CanSaveHere(menu)) {
             Color c(0xFF969696);
-            int part = Layout_FindPart(&menu->layout, (int)s_stm_cgr_00_00);
+            int part = Layout_FindPart(&menu->layout, s_stm_cgr_00_00);
             int v = c.V();
             Layout_OverridePartRgb(&menu->layout, part, v);
-            Layout_OverridePartRgb(&menu->layout, Layout_FindPart(&menu->layout, (int)s_stm_cgr_01_00), v);
+            Layout_OverridePartRgb(&menu->layout, Layout_FindPart(&menu->layout, s_stm_cgr_01_00), v);
         }
         Layout_PlayMotion(&menu->layout, 0, 1, 0);
         MenuIndicator_Init(&menu->indicator);
@@ -75,7 +77,7 @@ void SaveMenu_UpdateOpen(SaveMenu *menu)
         break;
     case 2:
         if (Layout_IsMotionStop(&menu->layout) == 1)
-            SaveMenu_SetState(((char *)&menu->state), SaveMenu_Update_method, 0);
+            SaveMenu_SetState(&menu->state, SaveMenu_Update_method, 0);
         break;
     }
 }

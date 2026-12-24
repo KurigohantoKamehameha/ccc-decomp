@@ -14,7 +14,7 @@ void Shop_DrawItemConfirm(ShopMenu *menu)
     ShopRequest request = menu->request;
     ShopItem *entry = 0;
     int count = 0;
-    Item_FindOwned(request.item, request.kind, (const Entry **)&entry, &count);
+    Item_FindOwned(request.item, request.kind, (const ItemView **)&entry, &count);
     if (entry) {
         int total = 0;
         int balance = 0;
@@ -28,6 +28,6 @@ void Shop_DrawItemConfirm(ShopMenu *menu)
             balance = g_Save.money + total;
             message = 6;
         }
-        Shop_DrawConfirmText(menu, request.quantity, count, total, balance, message, entry->name);
+        Shop_DrawConfirmText((Shop *)menu, request.quantity, count, total, balance, message, entry->name);
     }
 }

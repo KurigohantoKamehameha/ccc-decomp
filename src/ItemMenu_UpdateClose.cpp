@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/state_prop.h"
 #include "game/item_menu_funcs.h"
 #include "game/layout_funcs.h"
@@ -9,8 +10,7 @@ struct S {
     int st;
 };
 
-extern "C" MethodPtr ItemMenu_Unload_method;
-extern "C" void ItemMenu_SetState(void *, const MethodPtr *, bool);
+extern "C" const ScreenStateFunc ItemMenu_Unload_method;
 
 void ItemMenu_UpdateClose(void *sArg)
 {
@@ -22,7 +22,7 @@ void ItemMenu_UpdateClose(void *sArg)
         break;
     case 1:
         if (Layout_IsMotionStop((Layout *)s->m50))
-            ItemMenu_SetState(s->m100, &ItemMenu_Unload_method, false);
+            ItemMenu_SetState((ScreenState *)s->m100, ItemMenu_Unload_method, false);
         break;
     }
 }

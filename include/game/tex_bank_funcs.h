@@ -10,6 +10,7 @@ extern "C" {
 #endif
 Texture *TexBank_CreateResource(Texture *a0);
 void TexBank_DeleteResource(Texture *o);
+void TexBank_Destroy(TexBankEntry *arg0);
 void TexBank_DestroyStub(void);
 TexBankEntry *TexBank_FindFree(int *out);
 void TexBank_Free(int x);

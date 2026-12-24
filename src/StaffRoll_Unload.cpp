@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/staff_roll.h"
 #include "game/effect_funcs.h"
 #include "game/effect_system_funcs.h"
@@ -11,8 +12,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int StaffRoll_SetState(void *, int *, int);
-extern int StaffRoll_ReleasePack_method;
+extern const ScreenStateFunc StaffRoll_ReleasePack_method;
 extern int g_StaffRollEffectPack;
 
 void StaffRoll_Unload(StaffRoll *roll)
@@ -47,7 +47,7 @@ void StaffRoll_Unload(StaffRoll *roll)
     ResTable_Remove(0x445);
     LayoutRes_Unload(0x449);
     LayoutRes_Unload(0x446);
-    StaffRoll_SetState(((void *)((char *)&roll->state)), &StaffRoll_ReleasePack_method, 0);
+    StaffRoll_SetState((ScreenState *)(void *)((char *)&roll->state), StaffRoll_ReleasePack_method, 0);
 }
 
 #ifdef __cplusplus

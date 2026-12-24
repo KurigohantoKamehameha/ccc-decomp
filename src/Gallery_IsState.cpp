@@ -1,11 +1,10 @@
 #include "game/screen_state.h"
-struct O;
-extern "C" bool Gallery_StateRefEquals(struct O *, const struct MethodPtr *);
+#include "game/gallery_funcs.h"
 
-extern "C" bool Gallery_IsState(void *s, MethodPtr v)
+bool Gallery_IsState(ScreenState *state, ScreenStateFunc method)
 {
-    struct MethodPtr x, y;
-    y = v;
-    x = v;
-    return Gallery_StateRefEquals((O *)s, &x);
+    ScreenStateFunc copy, unused;
+    unused = method;
+    copy = method;
+    return Gallery_StateRefEquals(state, &copy);
 }

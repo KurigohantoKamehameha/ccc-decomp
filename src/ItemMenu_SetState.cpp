@@ -1,11 +1,10 @@
 #include "game/screen_state.h"
 #include "game/item_menu_funcs.h"
-struct O;
 
-extern "C" void ItemMenu_SetState(void *s, MethodPtr v, bool b)
+extern "C" void ItemMenu_SetState(ScreenState *state, ScreenStateFunc method, bool force)
 {
-    struct MethodPtr x, y;
-    y = v;
-    x = v;
-    ItemMenu_SetStateRef((ScreenStateRef *)((O *)s), &x, b);
+    ScreenStateFunc copy, unused;
+    unused = method;
+    copy = method;
+    ItemMenu_SetStateRef(state, &copy, force);
 }

@@ -2,7 +2,7 @@
 #include "game/event_ui_funcs.h"
 #include "game/layout_funcs.h"
 
-void EventUI_IsMotionDone(EventUI *event)
+int EventUI_IsMotionDone(EventUI *event)
 {
-    Layout_IsMotionStop(&event->layout);
+    return Layout_IsMotionStop(&event->layout);
 }

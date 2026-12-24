@@ -4,14 +4,10 @@
 extern "C" {
 #include "game/actor.h"
 #include "game/battle_unit.h"
-#include "game/funcs.h"
-extern void Chara_AddHp(Actor *, int);
-extern void Chara_AddMp(Actor *, int);
+#include "game/flag_funcs.h"
 }
 
 struct Effects { EffectGroup groups[7]; };
-
-extern "C" int BattleUnit_RunSkillScript(BattleUnit *, int);
 
 static inline bool HasFlag(EffectGroup *group, int word, int bit)
 {

@@ -1,3 +1,4 @@
+#include "game/mob.h"
 #include "game/mob_layout.h"
 #include "game/render_task.h"
 #include "game/libc_funcs.h"
@@ -5,16 +6,8 @@
 #include "game/render_task_funcs.h"
 #include "game/text_task_funcs.h"
 
-union Color {
-    int rgba;
-
-    struct {
-        unsigned char r, g, b, a;
-    };
-};
-
 struct ColorTrack {
-    Color cur, from, to;
+    LayoutColor cur, from, to;
     int flags, time, dur;
 };
 
@@ -101,7 +94,7 @@ void RenderTask_UpdateAll(MobLayout *o)
                         RenderTask_Clear(e);
                         continue;
                     } else {
-                        c->cur.rgba = c->to.rgba;
+                        c->cur.word = c->to.word;
                         c->flags &= ~1;
                     }
                     break;
@@ -113,7 +106,7 @@ void RenderTask_UpdateAll(MobLayout *o)
                         LERP4(from, to)
                     } else {
                         c->time = 0;
-                        c->cur.rgba = c->to.rgba;
+                        c->cur.word = c->to.word;
                         c->flags &= ~2;
                         c->flags |= 4;
                     }
@@ -126,7 +119,7 @@ void RenderTask_UpdateAll(MobLayout *o)
                         LERP4(to, from)
                     } else {
                         c->time = 0;
-                        c->cur.rgba = c->from.rgba;
+                        c->cur.word = c->from.word;
                         c->flags &= ~4;
                         c->flags |= 2;
                     }

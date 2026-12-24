@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/mission.h"
 #include "game/layout_funcs.h"
@@ -8,8 +9,7 @@ typedef struct StateHandler StateHandler;
 
 extern const char s_bg01[1];
 extern const char s_font01[1];
-extern const StateHandler Mission_Unload_method;
-extern void Mission_SetState(ScreenState *, const StateHandler *, unsigned char);
+extern const ScreenStateFunc Mission_Unload_method;
 
 void Mission_UpdateMotion(Mission *menu)
 {
@@ -31,7 +31,7 @@ void Mission_UpdateMotion(Mission *menu)
         }
         break;
     case 2:
-        Mission_SetState(&menu->state, &Mission_Unload_method, 0);
+        Mission_SetState(&menu->state, Mission_Unload_method, 0);
         break;
     }
 }

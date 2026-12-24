@@ -107,7 +107,6 @@ struct GameState {
 extern "C" {
 extern Save g_Save;
 extern GameState g_GameState;
-Actor *Chara_GetSlot(int);
 
 void CharaPack_SetAliasById(int, int *);
 extern ActorMgr g_ActorMgr;
@@ -264,8 +263,8 @@ int *ScriptOp_Chara(Script *s)
                 azan = 1;
             }
             Actor *act;
-            act =
-                Chara_LoadModel(1, *a, azid, *b, CharaParam_FindIndex(azid), 1, (int)((void *)0), azan, 0, -1, 1, 0, 0, 0, 0);
+            act = Chara_LoadModel(
+                1, *a, azid, *b, CharaParam_FindIndex(azid), 1, (int)((void *)0), azan, 0, -1, 1, 0, 0, 0, 0);
             if (act != 0) {
                 act->flags = 0x800141 | act->flags;
                 if (0x40 & g_GameState.flags) {
@@ -431,7 +430,7 @@ int *ScriptOp_Chara(Script *s)
                 Chara_FillMp(act2, 0, 0);
             act2->flags = act2->flags | 0x801000;
         } else {
-            Actor *o = Chara_GetSlot(id2);
+            Actor *o = (Actor *)Chara_GetSlot(id2);
             Chara_FillMp(act2, 0, 0);
             if (o != 0) {
                 Actor_ShowByName((const char *)o, 0);
@@ -621,7 +620,9 @@ int *ScriptOp_Chara(Script *s)
                 V3 pos;
                 V3 *pk_pos = &pos;
                 Actor_GetPos(act, &pos);
-                int d = NavGrid_GetDistance((NavGrid *)BgField_GetNavigation(), &pos, (const void *)(*(int *)&e->shape)) - *b;
+                int d =
+                    NavGrid_GetDistance((NavGrid *)BgField_GetNavigation(), &pos, (const void *)(*(int *)&e->shape)) -
+                    *b;
                 s->res = d;
                 s->res2 = d;
             } else {
@@ -2122,7 +2123,8 @@ int *ScriptOp_Chara(Script *s)
     case 145:
         g_Save.charaId = g_Save.chosenServantId;
         g_Save.servantCostume = g_Save.chosenServantCostume;
-        ServantParam_Copy((ServantParam *)g_Save.servantParam, CharaParam_FindIndex(g_Save.charaId), g_Save.servantLevel);
+        ServantParam_Copy(
+            (ServantParam *)g_Save.servantParam, CharaParam_FindIndex(g_Save.charaId), g_Save.servantLevel);
         s->pc += 1;
         break;
     case 146: {

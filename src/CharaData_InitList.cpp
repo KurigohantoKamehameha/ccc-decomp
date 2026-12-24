@@ -3,7 +3,7 @@
 extern "C" char g_CharaDataList[];
 extern "C" int DList_Init(void *);
 
-int CharaData_InitList(int arg0, int arg1, int arg2, int arg3)
+void CharaData_InitList(void)
 {
-    return DList_Init(g_CharaDataList);
+    DList_Init(g_CharaDataList);
 }

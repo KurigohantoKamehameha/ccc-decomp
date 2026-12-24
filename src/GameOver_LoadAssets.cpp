@@ -4,6 +4,7 @@
 #include "game/mob_funcs.h"
 #include "game/res_table_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
 extern char s_interface_gameover_gov_00_txb[1];

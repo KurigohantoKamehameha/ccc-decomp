@@ -1,12 +1,12 @@
 #ifndef GAME_MY_ROOM_FUNCS_H
 #define GAME_MY_ROOM_FUNCS_H
 
+#include "game/screen_state.h"
+
 typedef struct Menu Menu;
-typedef struct MethodPtr MethodPtr;
 typedef struct MyRoom MyRoom;
 typedef struct MyRoomParam MyRoomParam;
 typedef struct MyRoomView MyRoomView;
-typedef struct ScreenStateRef ScreenStateRef;
 
 #ifdef __cplusplus
 extern "C" {
@@ -21,7 +21,7 @@ void MyRoom_BuildTopItems(MyRoom *myRoom);
 void MyRoom_CallState(const void *f, void *o);
 void MyRoom_CheckMotionStop(int arg0);
 void MyRoom_ClearChanged(MyRoom *myRoom);
-int MyRoom_Close(void);
+void MyRoom_Close(void);
 void MyRoom_CommitParam(MyRoom *myRoom);
 int MyRoom_CountCostumes(int mode);
 int MyRoom_CountExtraItems(int mode);
@@ -72,15 +72,15 @@ void MyRoom_SetPhase(MyRoom *myRoom, int x);
 void MyRoom_SetViewerActive(MyRoom *myRoom, unsigned char on);
 void MyRoom_StartClose(int p0);
 void MyRoom_StartOpen(MyRoom *myRoom);
-int MyRoom_StateRefEquals(void *arg0, const MethodPtr *methodPtr);
 void MyRoom_Unload(MyRoom *myRoom);
 void MyRoom_UnloadTrap(void);
 void MyRoom_Update(MyRoom *myRoom);
 #ifdef __cplusplus
-bool MyRoom_IsState(const char *s, MethodPtr v);
+bool MyRoom_IsState(ScreenState *state, ScreenStateFunc method);
 bool MyRoom_Open(void);
-void MyRoom_SetState(void *s, MethodPtr v, bool b);
-void MyRoom_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force);
+void MyRoom_SetState(ScreenState *state, ScreenStateFunc method, bool force);
+void MyRoom_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force);
+bool MyRoom_StateRefEquals(const ScreenState *state, const ScreenStateFunc *method);
 }
 #endif
 

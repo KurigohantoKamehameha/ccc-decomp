@@ -1,6 +1,6 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/event.h"
+#include "game/event_funcs.h"
+#include "game/surface_funcs.h"
 
 extern "C" {
 typedef struct Slot {
@@ -21,7 +21,7 @@ void Event_ShowPicture(Event *e, int id)
         for (i = 0; i < 10; i++) {
             Slot *sl0 = EventRes_GetPicture(e->res, i);
             if (sl0->id == id && sl0->id >= 0) {
-                Surface_SetResource(EventRes_GetPicture(e->res, i)->surface, id << 16);
+                Surface_SetResource((Surface *)(EventRes_GetPicture(e->res, i)->surface), id << 16);
                 {
                     Slot *sl = EventRes_GetPicture(e->res, i);
                     sl->flags &= ~g_SurfaceHidden;

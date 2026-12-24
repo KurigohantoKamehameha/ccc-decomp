@@ -1,15 +1,15 @@
-#include "game/funcs.h"
 #include "game/layout.h"
 #include "game/choice_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/task_funcs.h"
 
 extern "C" {
 extern int Choice_vtable;
-unsigned int Layout_Ctor(Layout *param_1);
 
 int Choice_Ctor(int param_1)
 {
-    Task_Ctor((void *)param_1, 0);
+    Task_Ctor((Task *)param_1, 0);
     *(unsigned char **)(param_1 + 0x44) = (unsigned char *)&Choice_vtable;
     Layout_Ctor((Layout *)(param_1 + 0x50));
     *(unsigned int *)(param_1 + 0xb0) = 0;

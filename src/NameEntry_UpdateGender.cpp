@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 
 extern "C" {
@@ -16,8 +17,7 @@ struct NameEntry {
     NameRequest req;
 };
 
-extern const char NameEntry_UpdateName_method[1];
-void NameEntry_SetState(void *, const char *, int);
+extern const ScreenStateFunc NameEntry_UpdateName_method;
 
 void NameEntry_UpdateGender(NameEntry *nameEntry)
 {
@@ -38,7 +38,7 @@ void NameEntry_UpdateGender(NameEntry *nameEntry)
             if (r.index == 1) {
                 r.index = 0;
                 Layout_PlayMotion(&nameEntry->lay, 3, 1, 0);
-                NameEntry_SetParam(nameEntry->seq, &r);
+                NameEntry_SetParam((NameEntryView *)nameEntry->seq, &r);
                 NameEntry_SetPhase((ScreenState *)nameEntry->seq, 2);
                 Se_Play(2);
             }
@@ -47,7 +47,7 @@ void NameEntry_UpdateGender(NameEntry *nameEntry)
             if (r.index == 0) {
                 r.index = 1;
                 Layout_PlayMotion(&nameEntry->lay, 2, 1, 0);
-                NameEntry_SetParam(nameEntry->seq, &r);
+                NameEntry_SetParam((NameEntryView *)nameEntry->seq, &r);
                 NameEntry_SetPhase((ScreenState *)nameEntry->seq, 2);
                 Se_Play(2);
             }
@@ -84,12 +84,12 @@ void NameEntry_UpdateGender(NameEntry *nameEntry)
         }
         if (!moved && Layout_IsMotionStop(&nameEntry->lay) == 1)
             NameEntry_SetPhase((ScreenState *)nameEntry->seq, 1);
-        NameEntry_SetParam(nameEntry->seq, &r);
+        NameEntry_SetParam((NameEntryView *)nameEntry->seq, &r);
         break;
     }
     case 3:
         if (Layout_IsMotionStop(&nameEntry->lay) == 1)
-            NameEntry_SetState(nameEntry->seq, NameEntry_UpdateName_method, 0);
+            NameEntry_SetState((ScreenState *)nameEntry->seq, NameEntry_UpdateName_method, 0);
         break;
     }
 }

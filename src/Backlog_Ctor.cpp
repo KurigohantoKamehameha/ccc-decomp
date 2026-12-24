@@ -6,12 +6,10 @@
 extern "C" {
 extern char Backlog_vtable[1];
 extern void *g_RootTask;
-void Task_Ctor(struct Backlog *, int);
-void Task_AddChild(void *, struct Backlog *);
 
 Backlog *Backlog_Ctor(Backlog *o)
 {
-    Task_Ctor(o, 0);
+    Task_Ctor((Task *)o, 0);
     o->vtable = Backlog_vtable;
     ScrollBar_Ctor((ScrollBar *)o->bar);
     o->log = 0;
@@ -20,8 +18,8 @@ Backlog *Backlog_Ctor(Backlog *o)
     o->scrollOffset = 0.0f;
     o->state = 0;
     o->lastLineKind = -1;
-    Task_AddChild(g_RootTask, o);
-    Task_SetPriority(o, 4);
+    Task_AddChild((Task *)g_RootTask, (Task *)o);
+    Task_SetPriority((Task *)o, 4);
     return o;
 }
 }

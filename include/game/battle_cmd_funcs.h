@@ -1,6 +1,7 @@
 #ifndef GAME_BATTLE_CMD_FUNCS_H
 #define GAME_BATTLE_CMD_FUNCS_H
 
+typedef struct BattleCmdView BattleCmdView;
 typedef struct BattleHud BattleHud;
 
 #ifdef __cplusplus
@@ -25,6 +26,7 @@ int BattleCmd_IsReadWinOrLose(int p0);
 int BattleCmd_IsSkill(int p0);
 unsigned int BattleCmd_MatchesFilter(int param_1, int param_2);
 int BattleCmd_PickRandom(int any, int skip);
+int BattleCmd_ReadInput(int *out, BattleCmdView *s);
 #ifdef __cplusplus
 }
 #endif

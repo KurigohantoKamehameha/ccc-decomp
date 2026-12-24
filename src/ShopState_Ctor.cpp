@@ -2,7 +2,7 @@
 #include "game/state_of.h"
 #include "game/libc_funcs.h"
 
-extern "C" MethodPtr D_089BA590;
+extern "C" ScreenStateFunc D_089BA590;
 
 extern "C" StateOf<ShopParams> *ShopState_Ctor(StateOf<ShopParams> *s)
 {

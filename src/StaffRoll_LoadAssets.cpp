@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/staff_roll.h"
 #include "game/effect_system_funcs.h"
@@ -19,9 +20,9 @@ extern Ent g_StaffRollEffects[7];
 extern char s_interface_staffroll_staffroll_dat[1], s_interface_staffroll_staffroll_font_dat[1],
     s_interface_staffroll_staffroll_mob[1], s_interface_staffroll_staffroll_01_txb[1],
     s_interface_staffroll_staffroll_02_txb[1], s_interface_staffroll_staffroll_03_txb[1],
-    s_effect_field_ef_staffroll_efp[1], StaffRoll_Unload_method[1], StaffRoll_UpdateMain_method[1];
-void StaffRoll_SetState(void *, void *, int);
-void EffectSystem_AddPack(void *, int, int);
+    s_effect_field_ef_staffroll_efp[1];
+extern const ScreenStateFunc StaffRoll_Unload_method;
+extern const ScreenStateFunc StaffRoll_UpdateMain_method;
 
 void StaffRoll_LoadAssets(StaffRoll *roll)
 {
@@ -30,22 +31,22 @@ void StaffRoll_LoadAssets(StaffRoll *roll)
         g_StaffRollEffectPack = 0;
         if (!LayoutRes_Load(s_interface_staffroll_staffroll_dat, 0x446, (void *)1) ||
             !LayoutRes_Load(s_interface_staffroll_staffroll_font_dat, 0x449, (void *)1)) {
-            StaffRoll_SetState(((char *)&roll->state), StaffRoll_Unload_method, 0);
+            StaffRoll_SetState(&roll->state, StaffRoll_Unload_method, 0);
             return;
         }
         if (!ResTable_Add(s_interface_staffroll_staffroll_mob, 0x445)) {
-            StaffRoll_SetState(((char *)&roll->state), StaffRoll_Unload_method, 0);
+            StaffRoll_SetState(&roll->state, StaffRoll_Unload_method, 0);
             return;
         }
         if (!TexBank_Load(s_interface_staffroll_staffroll_01_txb, 0x196, 0) ||
             !TexBank_Load(s_interface_staffroll_staffroll_02_txb, 0x197, 0) ||
             !TexBank_Load(s_interface_staffroll_staffroll_03_txb, 0x198, 0)) {
-            StaffRoll_SetState(((char *)&roll->state), StaffRoll_Unload_method, 0);
+            StaffRoll_SetState(&roll->state, StaffRoll_Unload_method, 0);
             return;
         }
         g_StaffRollEffectPack = File_Load(s_effect_field_ef_staffroll_efp, 0, 0, -1, 0, 0);
         if (g_StaffRollEffectPack)
-            EffectSystem_AddPack(g_StaffRollEffectPack, 1, 0);
+            EffectSystem_AddPack((int)g_StaffRollEffectPack, 1, 0);
         if (!EffectSystem_IsOpen())
             EffectSystem_Open();
         StaffRoll_SetPhase(&roll->state, 1);
@@ -65,7 +66,7 @@ void StaffRoll_LoadAssets(StaffRoll *roll)
         }
         ScreenFx_StartFade(0, 0, 0, 0);
         ScreenFx_StartFieldFade(0, 0, 0);
-        StaffRoll_SetState(((char *)&roll->state), StaffRoll_UpdateMain_method, 0);
+        StaffRoll_SetState(&roll->state, StaffRoll_UpdateMain_method, 0);
         break;
     }
 }

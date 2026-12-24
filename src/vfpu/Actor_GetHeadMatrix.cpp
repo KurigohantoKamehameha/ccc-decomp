@@ -1,5 +1,5 @@
-#include "game/protos.h"
 #include "game/types.h"
+#include "game/vfpu_funcs.h"
 
 struct Attachment {
     Mat4 transforms[2];

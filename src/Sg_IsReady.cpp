@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/sg_funcs.h"
 
 extern "C" {
@@ -17,8 +18,7 @@ struct T {
 };
 
 extern T *g_Sg;
-extern int Sg_IsState(int *, const char *);
-extern char Sg_UpdateOpen_method[1];
+extern const ScreenStateFunc Sg_UpdateOpen_method;
 
 extern unsigned char Sg_IsReady(void)
 {
@@ -27,7 +27,7 @@ extern unsigned char Sg_IsReady(void)
         return 0;
     Q *q = &t->q;
     int r = 0;
-    if (Sg_IsState(&t->m, Sg_UpdateOpen_method) != 0 && q->b18 == 0)
+    if (Sg_IsState((ScreenState *)&t->m, Sg_UpdateOpen_method) != 0 && q->b18 == 0)
         r = 1;
     return r;
 }

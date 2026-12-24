@@ -1,5 +1,5 @@
-#include "game/protos.h"
 #include "game/types.h"
+#include "game/vfpu_funcs.h"
 
 struct MaterialUpdate {
     int id;
@@ -33,8 +33,6 @@ struct ModelTransform {
     unsigned materialBytes;
 };
 
-extern "C" void *Vfpu_Mat4Scale(void *, void *, float);
-
 static inline void TranslateMatrix(Mat4 *out, Mat4 *matrix, Vec4 *position)
 {
     _asm {
@@ -52,8 +50,6 @@ static inline void TranslateMatrix(Mat4 *out, Mat4 *matrix, Vec4 *position)
         sv.q C100, 48(out)
     }
 }
-
-extern "C" void sceVfpuMatrix4RotY(Mat4 *, Mat4 *, float);
 
 extern "C" void Model_BuildYawMatrix(ModelTransform *model, float angle)
 {

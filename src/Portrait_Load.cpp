@@ -2,15 +2,12 @@
 #include "game/portrait_funcs.h"
 
 extern "C" {
-typedef struct Entry
-{
+typedef struct Entry {
     int f0;
     void *context;
     const char *format;
 } Entry;
 
-extern Entry *Portrait_FindEx(int);
-extern Entry *Portrait_Find(int);
 extern char s_fmt_s[1];
 
 int Portrait_Load(int id, void *data, int n, unsigned char alternate, unsigned char option)
@@ -18,9 +15,9 @@ int Portrait_Load(int id, void *data, int n, unsigned char alternate, unsigned c
     char path[128];
     Entry *entry;
     if (alternate)
-        entry = Portrait_FindEx(id);
+        entry = (Entry *)Portrait_FindEx(id);
     else
-        entry = Portrait_Find(id);
+        entry = (Entry *)Portrait_Find(id);
     if (entry) {
         void *context;
         memset(path, 0, 128);

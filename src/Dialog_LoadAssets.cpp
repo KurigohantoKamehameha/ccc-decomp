@@ -2,6 +2,7 @@
 #include "game/file_ref_funcs.h"
 #include "game/layout_res_funcs.h"
 #include "game/res_table_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" int g_DialogMotionCount;
 extern "C" char s_interface_dialog_0000_dat[];

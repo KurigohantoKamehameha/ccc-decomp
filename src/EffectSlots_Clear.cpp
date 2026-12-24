@@ -8,7 +8,7 @@ extern "C" EffectSlot g_EffectSlots[1];
 extern "C" int D_08B6CA70[1];
 extern "C" int D_08A2B550;
 
-void EffectSlots_Clear(int arg0, int arg1, int arg2, int arg3)
+void EffectSlots_Clear(void)
 {
     int i;
     EffectSlot *e;

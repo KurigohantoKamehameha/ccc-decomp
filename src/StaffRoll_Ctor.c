@@ -1,14 +1,14 @@
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/staff_roll.h"
+#include "game/layout_funcs.h"
+#include "game/staff_roll_funcs.h"
+#include "game/task_funcs.h"
 
-extern int StaffRoll_LoadPack_method;
+extern const ScreenStateFunc StaffRoll_LoadPack_method;
 extern int g_RootTask;
 extern int StaffRoll_vtable;
-void Task_SetPriority(int param_1, int param_2);
 unsigned int *StaffRollState_Ctor(unsigned int *param_1);
-void StaffRoll_SetState(unsigned int param_1, unsigned int *param_2, unsigned char param_3);
 
 int StaffRoll_Ctor(StaffRoll *roll)
 {
@@ -32,6 +32,6 @@ int StaffRoll_Ctor(StaffRoll *roll)
     } while (uVar2 < 7);
     Task_AddChild(g_RootTask, roll);
     Task_SetPriority(roll, 2);
-    StaffRoll_SetState((char *)&roll->state, &StaffRoll_LoadPack_method, 0);
+    StaffRoll_SetState((char *)&roll->state, StaffRoll_LoadPack_method, 0);
     return roll;
 }

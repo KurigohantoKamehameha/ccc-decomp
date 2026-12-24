@@ -65,9 +65,9 @@ differing instructions of the best variant K and the first differences are liste
 
 Headers usable via #include "game/xxx.h" (inlined automatically): save.h (g_Save, g_GameState), types.h,
 task.h (Task base class; C++ TASK_BEGIN), battle.h (Battle, BattleSide, BattleUnit, inline Battle_UnitAt),
-layout.h (Layout, Layout_PlayMotion), actor.h (Actor), pad.h (g_Pad), script.h, funcs.h (238 prototypes).
-Read them in include/game/. If a prototype there conflicts with what you need,
-don't include funcs.h; declare locally.
+layout.h (Layout, Layout_PlayMotion), actor.h (Actor), pad.h (g_Pad), script.h and one
+`<module>_funcs.h` per module with its prototypes. Read them in include/game/. If a prototype there
+conflicts with what you need, leave that header out and declare locally.
 
 Matched sources of neighbours are in src/ (grep them for struct layouts, globals,
 prototypes and idioms of the same subsystem — very useful). symbols/symbol_addrs.txt has names.

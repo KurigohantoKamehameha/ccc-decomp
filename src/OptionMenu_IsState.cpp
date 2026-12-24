@@ -1,11 +1,10 @@
 #include "game/screen_state.h"
-struct O;
-extern "C" bool OptionMenu_StateRefEquals(struct O *, const struct MethodPtr *);
+#include "game/option_menu_funcs.h"
 
-extern "C" bool OptionMenu_IsState(void *s, MethodPtr v)
+bool OptionMenu_IsState(ScreenState *state, ScreenStateFunc method)
 {
-    struct MethodPtr x, y;
-    y = v;
-    x = v;
-    return OptionMenu_StateRefEquals((O *)s, &x);
+    ScreenStateFunc copy, unused;
+    unused = method;
+    copy = method;
+    return OptionMenu_StateRefEquals(state, &copy);
 }

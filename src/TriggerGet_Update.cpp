@@ -3,7 +3,8 @@
 #include "game/trigger_get.h"
 #include "game/trigger_get_funcs.h"
 #include "game/mob_funcs.h"
-extern "C" int Pak_PendingCount(void);
+#include "game/layout_funcs.h"
+#include "game/pak_funcs.h"
 
 inline bool Idle()
 {

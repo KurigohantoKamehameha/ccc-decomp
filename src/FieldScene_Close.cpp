@@ -1,6 +1,6 @@
-extern "C" int FieldScene_Destroy(int);
+extern "C" int FieldScene_Destroy();
 
 extern "C" void FieldScene_Close(int a)
 {
-    FieldScene_Destroy(a);
+    FieldScene_Destroy();
 }

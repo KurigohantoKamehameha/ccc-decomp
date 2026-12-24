@@ -13,7 +13,7 @@ int TriggerUse_IsOpen(void);
 void TriggerUse_LoadAssets(TriggerUse *triggerUse);
 void TriggerUse_Open(void);
 void TriggerUse_PlaySe(TriggerUse *triggerUse);
-int TriggerUse_ReleasePack(TriggerUse *triggerUse);
+void TriggerUse_ReleasePack(TriggerUse *triggerUse);
 void TriggerUse_RequestPack(TriggerUse *triggerUse);
 void TriggerUse_Update(TriggerUse *triggerUse);
 #ifdef __cplusplus

@@ -12,13 +12,13 @@ void BattleUnit_ShowEffects(EventState *state, int mask, int on)
             if (!mask) {
                 selected = 1;
             } else {
-                if ((mask & 1) && (event.flags & 1) && EffectSystem_IsAlive(event.object))
+                if ((mask & 1) && (event.flags & 1) && EffectSystem_IsAlive((int)event.object))
                     selected = 1;
-                if ((mask & 4) && (event.flags & 4) && EffectSystem_IsAlive(event.object))
+                if ((mask & 4) && (event.flags & 4) && EffectSystem_IsAlive((int)event.object))
                     selected = 1;
-                if ((mask & 8) && (event.flags & 8) && EffectSystem_IsAlive(event.object))
+                if ((mask & 8) && (event.flags & 8) && EffectSystem_IsAlive((int)event.object))
                     selected = 1;
-                if ((mask & 0x100) && (event.flags & 0x100) && EffectSystem_IsAlive(event.object))
+                if ((mask & 0x100) && (event.flags & 0x100) && EffectSystem_IsAlive((int)event.object))
                     selected = 1;
             }
             if (selected)

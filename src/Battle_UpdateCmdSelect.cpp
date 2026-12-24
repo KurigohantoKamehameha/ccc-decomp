@@ -124,7 +124,7 @@ int Battle_UpdateCmdSelect(Battle *battle)
         if (P54(g_Pad) && !((BattleHudView *)battle->hud)->On()) {
             BattleHud_OpenCmdPanel(((BattleHudView *)battle->hud), 3, 1, 0, 1);
             for (int i = 0; i < 6; i++)
-                Battle_ResolveFoeCmd(battle, ((int *)&battle->side), (Cmds *)&battle->side[1].cmd[0], i);
+                Battle_ResolveFoeCmd(battle, ((int *)&battle->side), (BattleCmds *)&battle->side[1].cmd[0], i);
             Se(4);
         } else
             ok = 1;

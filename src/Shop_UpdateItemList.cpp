@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/byte_flag.h"
 #include "game/layout.h"
 #include "game/save.h"
@@ -21,14 +22,12 @@ struct Item {
 
 extern int g_SurfaceHidden;
 extern const char *g_ShopShar32x3212Part, *g_ShopSharCsr02Part;
-extern const char Shop_UpdateCategoryMenu_method[1];
+extern const ScreenStateFunc Shop_UpdateCategoryMenu_method;
 int MenuInput_IsCirclePressed(int);
 int MenuInput_IsCrossPressed(unsigned char);
 int MenuInput_IsSquarePressed(unsigned char);
 void MenuInput_ScrollList(int *, int *, int, int);
-void Shop_SetState(void *, const char *, int);
 void PopupDialog_SetSelection(void *, int);
-void Shop_PlayRandomVoice5(Shop *);
 }
 
 inline void Off(Surface *p)
@@ -77,7 +76,7 @@ void Shop_UpdateItemList(Shop *shop)
                 } else if (Shop_CanBuyItem((ItemParam *)it, r.quantity, 0) == 1) {
                     Item *e = 0;
                     int n = 0;
-                    Item_FindOwned(it->a, it->b, (const Entry **)&e, &n);
+                    Item_FindOwned(it->a, it->b, (const ItemView **)&e, &n);
                     if (n < 99) {
                         r.itemCategory = it->a;
                         r.itemId = it->b;
@@ -243,7 +242,7 @@ void Shop_UpdateItemList(Shop *shop)
         ShopParams *q = &shop->params;
         Item *e = 0;
         int n = 0;
-        Item_FindOwned(q->itemCategory, q->itemId, (const Entry **)&e, &n);
+        Item_FindOwned(q->itemCategory, q->itemId, (const ItemView **)&e, &n);
         bool done = false;
         bool cancel = false;
         if (MenuInput_IsCirclePressed(-1)) {
@@ -286,7 +285,7 @@ void Shop_UpdateItemList(Shop *shop)
         ShopParams *q = &shop->params;
         Item *e = 0;
         int n = 0;
-        Item_FindOwned(q->itemCategory, q->itemId, (const Entry **)&e, &n);
+        Item_FindOwned(q->itemCategory, q->itemId, (const ItemView **)&e, &n);
         bool done = false;
         bool cancel = false;
         if (MenuInput_IsCirclePressed(3)) {

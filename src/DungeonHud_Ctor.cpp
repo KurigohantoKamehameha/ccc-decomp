@@ -1,4 +1,3 @@
-#include "game/funcs.h"
 #include "game/vec.h"
 #include "game/panel_surface.h"
 #include "game/file_buf_funcs.h"
@@ -6,6 +5,7 @@
 #include "game/surface_funcs.h"
 #include "game/popup_dialog_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/task_funcs.h"
 
 struct Obj {
     char pad0[0x44];
@@ -61,7 +61,7 @@ void __vec_new(void *, int, int, void (*)(void *));
 void *DungeonHud_Ctor(void *o)
 {
     unsigned int i;
-    Task_Ctor((Obj *)o, 0);
+    Task_Ctor((Task *)((Obj *)o), 0);
     ((Obj *)o)->vptr = DungeonHud_vtable;
     __vec_new(((Obj *)o)->items, 3, 0x50, (void (*)(void *))Surface_Ctor);
     FileBuf_Ctor((FileRef *)(((Obj *)o)->file));

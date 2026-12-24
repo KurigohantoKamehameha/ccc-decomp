@@ -1,6 +1,7 @@
 #include "game/choice.h"
 #include "game/choice_funcs.h"
 #include "game/mob_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" Choice *g_Choice;
 

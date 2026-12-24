@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int FieldState_Close(int a, int b, int c, int d);
+void FieldState_Close(int a, int b, int c, int d);
 void *FieldState_Ctor(void *arg0, int arg1);
 void FieldState_Dtor(void *tArg, int f);
 void *FieldState_NewNextState(void);

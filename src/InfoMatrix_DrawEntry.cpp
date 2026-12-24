@@ -3,35 +3,27 @@
 #include "game/selection_parts.h"
 #include "game/info_matrix_funcs.h"
 
-union Color {
-    struct {
-        unsigned char r, g, b, a;
-    };
-
-    int v;
-};
-
 struct Surface {
     Pos2 pos;
     char p[0x10];
 
     union {
         int col;
-        Color c;
+        LayoutColor c;
     };
 
     int layer, priority, image, f30, flags;
     void Show();
 
-    void SetCol(Color k) { col = k.v; }
+    void SetCol(LayoutColor k) { col = k.word; }
 
-    void SetCol2(const Color &k) { col = k.v; }
+    void SetCol2(const LayoutColor &k) { col = k.word; }
 
-    void SetC(Color k) { c = k; }
+    void SetC(LayoutColor k) { c = k; }
 
-    void SetCR(const Color &k) { c = k; }
+    void SetCR(const LayoutColor &k) { c = k; }
 
-    void SetCP(const Color *k) { c = *k; }
+    void SetCP(const LayoutColor *k) { c = *k; }
 
     void SetPos(const Pos2 &p) { pos = p; }
 
@@ -52,8 +44,8 @@ extern Pos2 D_08A2D980, D_08A2D990, D_08A2D9A0, D_08A2D9B0, D_08A2D9C0;
 extern float g_DefaultTextSize;
 extern int g_SurfaceHidden;
 void Layout_GetPartPos(Layout *, int, Pos2 *);
-Color Layout_GetPartColorNamed(Layout *, const char *);
-void Text_DrawFormattedVec(Pos2 *, Pos2 *, Pos2 *, const char *, int, Color, int, int, int);
+LayoutColor Layout_GetPartColorNamed(Layout *, const char *);
+void Text_DrawFormattedVec(Pos2 *, Pos2 *, Pos2 *, const char *, int, LayoutColor, int, int, int);
 }
 
 inline void Surface::Show()
@@ -74,7 +66,9 @@ inline Pos2 &operator+=(Pos2 &a, const Pos2 &b)
     return a;
 }
 
-void InfoMatrix_DrawEntry(void *s, const char *text1, const char *text2, const char *part1, const char *part2, const char *part3, const Pos2 &off1, const Pos2 &off2, const Pos2 &off3, int unused, Surface *surf, bool icon, bool sel)
+void InfoMatrix_DrawEntry(void *s, const char *text1, const char *text2, const char *part1, const char *part2,
+    const char *part3, const Pos2 &off1, const Pos2 &off2, const Pos2 &off3, int unused, Surface *surf, bool icon,
+    bool sel)
 {
     if (!D_08A2D960) {
         D_08A2D960 = 1;
@@ -109,7 +103,7 @@ void InfoMatrix_DrawEntry(void *s, const char *text1, const char *text2, const c
     }
     if (text1 && text2 && part1 && part2 && part3) {
         Pos2 pos(0.0f, 0.0f);
-        Color c;
+        LayoutColor c;
         Layout_GetPartPos(&((S *)s)->lB0, Layout_FindPart(&((S *)s)->lB0, (int)part1), &pos);
         pos += off1;
         pos.x -= 8.0f;

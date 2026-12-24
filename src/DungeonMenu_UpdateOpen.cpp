@@ -9,6 +9,7 @@ extern "C" {
 #include "game/scroll_bar_funcs.h"
 #include "game/shop_funcs.h"
 #include "game/sound_funcs.h"
+#include "game/layout_funcs.h"
 
 extern DungeonMenu *g_DungeonMenu;
 extern void *g_Sound;

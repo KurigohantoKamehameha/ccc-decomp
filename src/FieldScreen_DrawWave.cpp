@@ -56,7 +56,7 @@ static inline int Back(void)
     return Off(Index());
 }
 
-void FieldScreen_DrawWave(int arg0, int arg1, int arg2, int arg3)
+void FieldScreen_DrawWave(void)
 {
     FieldWave *w = (FieldWave *)BgField_GetWave();
     int st, phase, scroll;

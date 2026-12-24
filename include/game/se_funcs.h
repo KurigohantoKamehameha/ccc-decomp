@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int Se_IsPlaying(int id, int b, int c, int d);
+int Se_IsPlaying(int id);
 int Se_Play(int se);
 #ifdef __cplusplus
 }

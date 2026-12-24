@@ -22,6 +22,8 @@
 #include "game/treasure_funcs.h"
 #include "game/script_op_funcs.h"
 #include "game/motion_funcs.h"
+#include "game/vfpu_funcs.h"
+#include "game/angle_funcs.h"
 
 struct __attribute__((aligned(16))) VA {
     float x, y, z;
@@ -110,21 +112,8 @@ extern "C" void BgField_LoadCurrentFld(FO *, int);
 extern "C" void FieldObj_IsBarrier(FO *);
 extern "C" void FieldObj_SetFlagsByName(int *, int);
 extern "C" void FieldObj_ClearFlagsByName(int *, int);
-extern "C" int FieldModel_New(int *, int, int, int, float);
-extern "C" void Vfpu_Vec3Sub(Vec3A *, const Vec3WA *, const Vec3WA *);
-extern "C" float Vfpu_Sqrtf(float);
-extern "C" void Vfpu_Mat4Identity(Mat4A *);
-extern "C" void Vfpu_Mat4Translate(Mat4A *, Mat4A *, Vec4A *);
 extern "C" float GameCamera_GetYaw(GameCamera *);
 extern "C" Mat4A *GameCamera_GetInverseRotation(GameCamera *);
-extern "C" void sceVfpuMatrix4RotY(Mat4A *, float, Mat4A *);
-extern "C" void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *);
-extern "C" float sceVfpuScalarAtan2(float, float);
-extern "C" float Angle_AbsDiffRad(float, float);
-extern "C" void sceVfpuMatrix4RotX(Mat4A *, float, Mat4A *);
-extern "C" void Vfpu_Mat4TransformVec4(Vec4A *, Mat4A *, Vec4A *);
-extern "C" void Vfpu_Vec4Normalize3(Vec4A *, const Vec4A *);
-extern "C" void Vfpu_Vec4Scale(Vec4A *, const Vec4A *, float);
 extern "C" void FieldObj_UpdateAll(void);
 extern "C" void FieldObj_UpdateManual(void);
 extern "C" void FieldObj_SetRadiusByName(int *, float);
@@ -257,14 +246,15 @@ int *ScriptOp_FieldObj(Script *s)
             int i;
             int n = DesignData_GetModelCount((DesignData *)BgField_GetDesign());
             for (i = 0; i < n; i++) {
-                if (strstr((const char *)DesignData_GetModel((DesignData *)BgField_GetDesign(), i), (char *)s->pc + 0x18))
+                if (strstr(
+                        (const char *)DesignData_GetModel((DesignData *)BgField_GetDesign(), i), (char *)s->pc + 0x18))
                     break;
             }
             if (i != n) {
                 void **l = BgField_GetMap();
                 if (l && *l) {
-                    o = FieldObj_New(
-                        g_FieldObjLists[*a], 0, 0, &pos, ps, &rot, 0, FieldModel_AcquireInstance((int *)(((void **)*l)[i])));
+                    o = FieldObj_New(g_FieldObjLists[*a], 0, 0, &pos, ps, &rot, 0,
+                        FieldModel_AcquireInstance((int *)(((void **)*l)[i])));
                     BgField_LoadCurrentFld(o, i);
                     strcpy(o->name, (char *)s->pc + 0x18);
                     FieldObj_IsBarrier(o);
@@ -346,7 +336,7 @@ int *ScriptOp_FieldObj(Script *s)
     }
     case 10: {
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        int r = FieldModel_New(s->pc, *a, (short)*b, 0, 1.0f);
+        int r = (int)FieldModel_New((char *)s->pc, *a, (short)*b, 0, 1.0f);
         s->res2 = s->res = r;
         SKIPSTR();
         break;
@@ -450,7 +440,7 @@ int *ScriptOp_FieldObj(Script *s)
         } else if (G->flags & 0x4000) {
             Mat4A *dst = ((Mat4A *)&r->matrix);
             Vfpu_Mat4Identity(&m);
-            sceVfpuMatrix4RotY(&m, -GameCamera_GetYaw(g_Camera), &m);
+            sceVfpuMatrix4RotY(&m, &m, -GameCamera_GetYaw(g_Camera));
             Model_BuildMatrix(r);
             Vfpu_Mat4Mul(dst, dst, &m);
         }
@@ -534,8 +524,8 @@ int *ScriptOp_FieldObj(Script *s)
         if (diff < *fc * -0.017453292f)
             apitch = G->rx - lim;
         Vfpu_Mat4Identity(&m);
-        sceVfpuMatrix4RotX(&m, apitch, &m);
-        sceVfpuMatrix4RotY(&m, yaw, &m);
+        sceVfpuMatrix4RotX(&m, &m, apitch);
+        sceVfpuMatrix4RotY(&m, &m, yaw);
         Vfpu_Mat4TransformVec4(pq, &m, pq);
         G->rx = apitch;
         G->ry = yaw;
@@ -707,7 +697,7 @@ int *ScriptOp_FieldObj(Script *s)
         Vec4A t;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         Vfpu_Mat4Identity(&m);
-        sceVfpuMatrix4RotY(&m, G->ry, &m);
+        sceVfpuMatrix4RotY(&m, &m, G->ry);
         t.x = G->pos.x;
         t.y = G->pos.y;
         t.z = G->pos.z;

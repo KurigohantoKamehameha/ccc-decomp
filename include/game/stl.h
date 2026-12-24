@@ -1,8 +1,8 @@
 #ifndef GAME_STL_H
 #define GAME_STL_H
 
-extern "C" void *Mem_New(unsigned int);
-extern "C" void Mem_Free(void *);
+#include "game/mem_funcs.h"
+
 inline void *operator new(unsigned int, void *p) { return p; }
 
 struct input_iterator_tag {};

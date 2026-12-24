@@ -1,3 +1,4 @@
+#include "game/screen_state.h"
 #include "game/layout.h"
 #include "game/shop.h"
 #include "game/vec_copy.h"
@@ -13,10 +14,10 @@ struct Color4 {
 };
 
 extern "C" {
-extern const char Shop_UpdateTopMenu_method[1], s_shop_cgr_05[1], s_shop_cgr_07[1], s_shop_cgr_09_00[1];
+extern const char s_shop_cgr_05[1], s_shop_cgr_07[1], s_shop_cgr_09_00[1];
+extern const ScreenStateFunc Shop_UpdateTopMenu_method;
 extern const char *g_ShopTopMenuFont00Part, *g_ShopTopMenuFont01Part, *g_ShopTopMenuFont02Part;
 extern Size2 g_LayoutTextScale;
-int Shop_IsState(void *, const char *);
 void Layout_DrawTextNamed(
     Layout *, const char *, const Size2 *, const char *, const Pos2 *, int, unsigned int, unsigned int, unsigned char);
 void Layout_SetPartRgbNamed(Layout *, const char *, Color4);
@@ -42,7 +43,7 @@ inline void Item2(Layout *lay, const char *const &name, const Size2 *size, const
 
 void Shop_DrawTopMenu(Shop *shop)
 {
-    if (Shop_IsState(((char *)&shop->state), Shop_UpdateTopMenu_method)) {
+    if (Shop_IsState(&shop->state, Shop_UpdateTopMenu_method)) {
         int *sel = ((int *)&shop->params);
         const char *text = (const char *)Chunk_Find(((char *)&shop->text), 0);
         if (text)

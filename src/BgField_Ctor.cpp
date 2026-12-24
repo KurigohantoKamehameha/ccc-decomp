@@ -43,7 +43,6 @@ struct Obj {
 
 extern "C" {
 void *__vec_new(void *, int, int, void (*)(void *));
-void BgField_ClearParts(void *);
 }
 
 void *BgField_Ctor(BgField *bgField)
@@ -136,7 +135,7 @@ void *BgField_Ctor(BgField *bgField)
     }
     BgField_ResetState((Obj *)bgField);
     BgField_ReserveParts((int)((Obj *)bgField));
-    BgField_ClearParts((Obj *)bgField);
+    BgField_ClearParts((BgFieldView *)((Obj *)bgField));
     ((Obj *)bgField)->soundBanksEnd = ((Obj *)bgField)->soundBanks;
     BgSoundBankList_Reserve(p168, 10);
     BgModelList_Reserve(p138, 5);

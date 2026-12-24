@@ -1,4 +1,3 @@
-#include "game/funcs.h"
 extern "C" {
 #include "game/battle.h"
 #include "game/script_funcs.h"
@@ -7,15 +6,14 @@ extern "C" {
 #include "game/battle_funcs.h"
 #include "game/game_camera_funcs.h"
 #include "game/battle_fade_funcs.h"
+#include "game/battle_menu_funcs.h"
+#include "game/field_funcs.h"
+#include "game/file_funcs.h"
+#include "game/sound_funcs.h"
 
 extern void *g_BattleFadeEffect;
 extern void *g_Camera;
 extern int g_Sound;
-void BattleMenu_Dtor(struct BattleHud *, int);
-void Sound_StopVoice(int, int, int);
-void Field_SetBattleParam(void *);
-void Field_RecordPerfectBattle(void *);
-void Field_SetEnabled(int, int);
 
 void Battle_Cleanup(Battle *battle)
 {
@@ -28,7 +26,7 @@ void Battle_Cleanup(Battle *battle)
         battle->hud = 0;
     }
     if (battle->savedTrack != -1)
-        Sound_StopVoice(g_Sound, 0, 0);
+        Sound_StopVoice((Sound *)g_Sound, 0, 0);
     for (int i = 0; i < 4; ++i) {
         if (battle->units[i]) {
             BattleUnit_Dtor(battle->units[i], 3);
@@ -39,10 +37,10 @@ void Battle_Cleanup(Battle *battle)
         Script_Dtor(battle->script, 3);
         battle->script = 0;
     }
-    File_Free((int)battle->camera);
+    File_Free(battle->camera);
     Battle_CleanupStub(battle);
     Battle_CloseEffects(battle);
-    Field_SetBattleParam(&battle->battleId);
+    Field_SetBattleParam((BattleParam *)&battle->battleId);
     Field_RecordPerfectBattle(&battle->outcome);
     Field_SetEnabled(1, 0);
     GameCamera_SetRoll((GameCamera *)g_Camera, 0.0f);
@@ -50,10 +48,10 @@ void Battle_Cleanup(Battle *battle)
     if (!(battle->flags & 4)) {
         if (battle->savedTrack != -1) {
             int play = 1;
-            Sound_PlayVoice((void *)(g_Sound), (char *)(battle->savedTrack), 0, play, (void *)(30), 127);
+            Sound_PlayVoice((SoundView *)g_Sound, (int)(char *)(battle->savedTrack), 0, play, (int)(void *)(30), 127);
         }
     } else {
-        Sound_StopVoice(g_Sound, 0, 0);
+        Sound_StopVoice((Sound *)g_Sound, 0, 0);
         CharaData_FreeAll();
     }
 }

@@ -1,11 +1,10 @@
 #include "game/screen_state.h"
-struct O;
-extern "C" bool NameEntry_PrevStateRefEquals(struct O *, const struct MethodPtr *);
+#include "game/name_entry_funcs.h"
 
-extern "C" bool NameEntry_IsPrevState(void *s, MethodPtr v)
+bool NameEntry_IsPrevState(ScreenState *state, ScreenStateFunc method)
 {
-    struct MethodPtr x, y;
-    y = v;
-    x = v;
-    return NameEntry_PrevStateRefEquals((O *)s, &x);
+    ScreenStateFunc copy, unused;
+    unused = method;
+    copy = method;
+    return NameEntry_PrevStateRefEquals(state, &copy);
 }

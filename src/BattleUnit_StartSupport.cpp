@@ -9,15 +9,15 @@ extern "C" {
 #include "game/battle_unit_funcs.h"
 #include "game/battle_funcs.h"
 #include "game/inventory_funcs.h"
+#include "game/cha_data_funcs.h"
+#include "game/item_funcs.h"
 
-struct Action {
+struct BattleActionRequest {
     int f0, type, kind, item, skill;
     int data[12];
 };
 
-int Item_GetScriptIndex(unsigned, int);
-
-void BattleUnit_StartSupport(BattleUnit *unit, Action action)
+void BattleUnit_StartSupport(BattleUnit *unit, BattleActionRequest action)
 {
     if (action.type == -1)
         return;
@@ -25,7 +25,7 @@ void BattleUnit_StartSupport(BattleUnit *unit, Action action)
         return;
     if (action.type == 1 && action.skill == -1)
         return;
-    *(Action *)&unit->supportPreview = action;
+    *(BattleActionRequest *)&unit->supportPreview = action;
     switch (action.type) {
     case 0: {
         BattleUnit_StartAction(unit, 33);

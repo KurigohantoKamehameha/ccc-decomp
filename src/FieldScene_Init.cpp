@@ -1,4 +1,3 @@
-#include "game/funcs.h"
 #include "game/stl.h"
 #include "game/screen_fx_funcs.h"
 #include "game/field_trigger_funcs.h"
@@ -11,6 +10,8 @@
 #include "game/chara_funcs.h"
 #include "game/bg_field_funcs.h"
 #include "game/bpt_funcs.h"
+#include "game/field_scene_funcs.h"
+#include "game/task_funcs.h"
 struct Item;
 
 struct FieldScene {
@@ -23,12 +24,9 @@ struct FieldScene {
     int f1EC;
 };
 
-extern "C" void *Task_GetChild(FieldScene *, int);
-extern "C" void Task_SetEnabled(void *, unsigned char);
-extern "C" void Task_SetPriority(void *, int);
 extern "C" void *g_RootTask;
 
-extern "C" void FieldScene_Init(FieldScene *fieldScene)
+void FieldScene_Init(FieldScene *fieldScene)
 {
     Choice_Open();
     Select_Open();
@@ -45,8 +43,8 @@ extern "C" void FieldScene_Init(FieldScene *fieldScene)
     ScreenFx_Reset();
     Chara_InitCommon();
     for (int i = 0; i < (int)fieldScene->l.size(); i++)
-        Task_SetEnabled(Task_GetChild(fieldScene, i), 0);
+        Task_SetEnabled((Task *)Task_GetChild((Task *)fieldScene, i), 0);
     fieldScene->f1EC = 0;
-    Task_AddChild((int)(g_RootTask), (int)(fieldScene));
-    Task_SetPriority(fieldScene, 3);
+    Task_AddChild((Task *)g_RootTask, (Task *)fieldScene);
+    Task_SetPriority((Task *)fieldScene, 3);
 }
