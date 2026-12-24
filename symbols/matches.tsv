@@ -6712,6 +6712,7 @@ src/libs/func_0899C7D4.c	0899C7D4	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mab
 src/libs/func_0899CAD8.c	0899CAD8	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
 src/libs/func_0899CB28.c	0899CB28	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
 src/libs/func_0899CC20.c	0899CC20	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
+src/libs/func_0899CE68.c	0899CE68	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -frename-registers -mno-check-zero-division
 src/libs/func_0899D2F0.c	0899D2F0	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
 src/libs/func_0899DF5C.c	0899DF5C	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
 src/libs/func_0899DFC4.c	0899DFC4	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers

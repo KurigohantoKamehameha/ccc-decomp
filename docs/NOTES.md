@@ -1435,10 +1435,12 @@ patch there first (`git checkout gcc-3.3.3 -- gcc`, then `git apply` the new one
 
 - **Rebuild cc1 after pulling** (undo the old patch first). The extra cycle that session 45 gave to the `mfhi` of a high-part multiply
   was wrong and is gone from gcc33-psp.patch. Everything that names our build in symbols/matches.tsv verifies without it (src/cri 201,
-  src/gu 42, src/libs 16, src/libc 5).
+  src/gu 42, src/libs 17, src/libc 5).
 - func_0899CC20 matches with our build too now; before it was 74 off. The other five that need Sony's compiler still do.
 - _sceSsSndp_calcAddPitch matches with `-frename-registers`; before the fix its best draft was 46 off. `pitch = 0` has to stand in both
   branches, and the scaled bend of the lower half is computed into its own variable before the fine tune is added.
-- func_0899CE68 goes from 47 to 4 off. The loop that is left has to hide its count from the compiler:
-  `for (i = 0; ; ) { ...; if (++i >= 32) break; }`. What differs is the register of one table address (v1, the target has a1), twice.
+- func_0899CE68 (the MIDI control change handler) matches with `-frename-registers`. Its loops have to hide their count from the
+  compiler: `for (i = 0;;) { ...; if (++i >= 32) break; }`. The table byte needs its own variable, and `left` and `right` are
+  reused for every step. The last difference was the register of the table address: which variables are shared decides which
+  argument register an address prefers. For such a difference, try every way of sharing variables between the steps.
 - Drafts tuned with the old timing are misleading: start again from the plainest source.

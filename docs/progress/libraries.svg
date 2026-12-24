@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 240" width="1000" height="240">
 <rect width="1000" height="240" fill="#0d1117"/>
-<text x="8" y="26" font-size="17" font-family="sans-serif" fill="#ffffff">Libraries: 97.71% of code (1,059 / 1,063 functions)</text>
+<text x="8" y="26" font-size="17" font-family="sans-serif" fill="#ffffff">Libraries: 98.29% of code (1,060 / 1,063 functions)</text>
 <g><title>CRI middleware: 648 / 648 functions, 100.00% of code</title>
 <clipPath id="c0"><rect x="1.00" y="41.00" width="486.28" height="198.00"/></clipPath>
 <rect x="1.00" y="41.00" width="490.28" height="198.00" fill="#6e7681"/>
@@ -15,12 +15,12 @@
 <text x="500.28" y="60.00" font-size="13" font-family="sans-serif" fill="#ffffff" clip-path="url(#c1)">libc, libm, libgcc</text>
 <text x="500.28" y="76.00" font-size="13" font-family="sans-serif" fill="#ffffff" clip-path="url(#c1)">98.10%</text>
 </g>
-<g><title>libsas and other SDK: 112 / 114 functions, 86.20% of code</title>
+<g><title>libsas and other SDK: 113 / 114 functions, 91.00% of code</title>
 <clipPath id="c2"><rect x="817.14" y="41.00" width="177.86" height="129.89"/></clipPath>
 <rect x="817.14" y="41.00" width="181.86" height="129.89" fill="#6e7681"/>
-<rect x="817.14" y="41.00" width="181.86" height="111.98" fill="#2ea043"/>
+<rect x="817.14" y="41.00" width="181.86" height="118.21" fill="#2ea043"/>
 <text x="824.14" y="60.00" font-size="13" font-family="sans-serif" fill="#ffffff" clip-path="url(#c2)">libsas and other SDK</text>
-<text x="824.14" y="76.00" font-size="13" font-family="sans-serif" fill="#ffffff" clip-path="url(#c2)">86.20%</text>
+<text x="824.14" y="76.00" font-size="13" font-family="sans-serif" fill="#ffffff" clip-path="url(#c2)">91%</text>
 </g>
 <g><title>libgu: 122 / 122 functions, 100.00% of code</title>
 <clipPath id="c3"><rect x="817.14" y="172.89" width="177.86" height="66.11"/></clipPath>
