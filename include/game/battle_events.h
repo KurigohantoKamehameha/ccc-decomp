@@ -8,9 +8,9 @@ struct BattleObject {
     short flags;
     char pad92[0xDC - 0x92];
     int (*callback)(void *);
-    int fE0, fE4, fE8;
-    int fEC;
-    int fF0;
+    int drawCallback, updateArg, drawArg;
+    int bone;
+    int target;
     unsigned short fF4, fF6;
     char padF8[0x108 - 0xF8];
     float x, y, z;
@@ -25,13 +25,13 @@ struct EventState;
 struct BattleEvent {
     BattleObject *object;
     int flags;
-    int f08, f0C;
+    int soundHandle, bone;
     EventState *owner;
 
     BattleEvent() {
         flags = 0;
-        f0C = -1;
-        f08 = -1;
+        bone = -1;
+        soundHandle = -1;
     }
 };
 

@@ -145,7 +145,7 @@ extern "C" int *ScriptOp_14(Script *s)
         v.x = ((float *)s->pc)[1];
         v.y = ((float *)s->pc)[2];
         v.z = ((float *)s->pc)[3];
-        u->fD0 = v;
+        u->turnPoint = v;
         s->pc += 4;
         break;
     }
@@ -168,7 +168,7 @@ extern "C" int *ScriptOp_14(Script *s)
     case 11:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         int ol2282 = *a;
-        u->f10C |= ol2282;
+        u->actionFlags |= ol2282;
         break;
     case 12:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);

@@ -15,7 +15,7 @@ inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; re
 void Battle_StartExtraAttack(Battle *battle)
 {
     BattleUnit *unit = At(battle->units, battle->extraAttacker);
-    unit->f124C = 0;
+    unit->hitCount = 0;
     unit->damageTotal = 0;
     unit->hitFlags = 0;
     int f4 = ((int)unit->foe);

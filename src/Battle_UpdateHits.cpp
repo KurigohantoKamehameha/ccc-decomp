@@ -4,7 +4,7 @@
 #include "game/battle_hud.h"
 struct P { int a, b, c, d, e, f, g, h; };
 struct BattleUnitView : BattleUnit {
-    void Inc() { int v = ++f124C; int r = 0; bool n = v < r; if (!n) { r = 99; if (!(r < v)) r = v; } f124C = r; }
+    void Inc() { int v = ++hitCount; int r = 0; bool n = v < r; if (!n) { r = 99; if (!(r < v)) r = v; } hitCount = r; }
 };
 struct BattleHudView : BattleHud { void Set1(int i, int v) { logSlots[i].a = v; logSlots[i].b = -1; logSlots[i].c = 0; logSlots[i].d = 0; logSlots[i].e = 0; }     void Set2(int i, int v, int u) { logSlots[i].a = v; logSlots[i].b = u; logSlots[i].c = 0; logSlots[i].d = 1; }     void Set3(int i) { logSlots[i].b = -1; logSlots[i].c = 0; logSlots[i].d = 2; }     void Set5(int i, int v) { if (logSlots[i].e == 0) { logSlots[i].a = v; logSlots[i].b = -1; logSlots[i].c = 0; logSlots[i].d = 0; logSlots[i].e = 1; } } };
 struct T { int a, b, c; };
@@ -38,7 +38,7 @@ extern "C" void Battle_UpdateHits(Battle *battle)
                     {
                         if (!(battle->unitFlags[i] & 8))
                         {
-                            P p = (*(P *)&u->fEC);
+                            P p = (*(P *)&u->hitDamage);
                             id[i] = BattleUnit_ApplyHit(t, p, Has(battle->unitFlags[i], 0x10));
                             b[i] = 1;
                         }
@@ -53,7 +53,7 @@ extern "C" void Battle_UpdateHits(Battle *battle)
                     }
                     else
                     {
-                        P p = (*(P *)&u->fEC);
+                        P p = (*(P *)&u->hitDamage);
                         id[i] = BattleUnit_ApplyHit(t, p, Has(battle->unitFlags[i], 0x10));
                         P x, y;
                         P *px = &x, *py = &y;
@@ -77,7 +77,7 @@ extern "C" void Battle_UpdateHits(Battle *battle)
                 }
                 if (!m)
                 {
-                    if (!(battle->unitFlags[i] & 8) && !(battle->unitFlags[i] & 0x10)) { u->Inc(); t->f124C = 0; t->damageTotal = 0; t->hitFlags = 0;  } else { if (u->f124C == 0) u->f124C = 1; }
+                    if (!(battle->unitFlags[i] & 8) && !(battle->unitFlags[i] & 0x10)) { u->Inc(); t->hitCount = 0; t->damageTotal = 0; t->hitFlags = 0;  } else { if (u->hitCount == 0) u->hitCount = 1; }
                 }
                 if (battle->logRequests[i].kind != 0 && !(battle->unitFlags[o] & 0x20))
                 {
@@ -89,7 +89,7 @@ extern "C" void Battle_UpdateHits(Battle *battle)
                     else
                         if (battle->logRequests[i].kind == 2)
                         {
-                            ((BattleHudView *)battle->hud)->Set2(i, battle->logRequests[i].chain, battle->logRequests[i].f8);
+                            ((BattleHudView *)battle->hud)->Set2(i, battle->logRequests[i].chain, battle->logRequests[i].chainIndex);
                         }
                         else
                             if (battle->logRequests[i].kind == 3)

@@ -21,7 +21,7 @@ extern "C" void BattleUnit_Load(BattleUnit *unit, int id, int a2, int a3, int a4
     if (m) {
         unit->actor = m; Chara_LoadAtk(m); Chara_LoadMotion(unit->actor);
         if (unit->side < 2) unit->role = unit->kind < 0x2F ? 1 : 3; else if (unit->side < 4) unit->role = 2;
-        unit->f24 = Chara_GetBaseId(unit->actor);
+        unit->baseId = Chara_GetBaseId(unit->actor);
         unit->visible = unit->role != 2;
         unit->script = new Sc;
         char buf[0x100];

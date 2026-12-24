@@ -57,7 +57,7 @@ void BattleUnit_Update(BattleUnit *unit)
                     t = Lerp(0.0f, 1.0f, k);
                 else if (unit->fadeFlags & 2)
                     t = Lerp(1.0f, 0.0f, k);
-                switch (unit->f11C) {
+                switch (unit->fadeKind) {
                 case 0:
                     Model *m = (Model *)&((Base *)unit->actor)->m0;
                     m->f144 = (int)(t * 255.0f);

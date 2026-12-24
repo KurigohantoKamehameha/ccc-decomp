@@ -16,7 +16,7 @@ extern "C" bool Battle_CanUseHougu(int i)
             int turn = b->turn + 1;
             bool lock = b->Flag(0x80) || b->Flag(0x100);
             BattleSide *sd = b->side; int busy = (i + sd)->houguCount != 0;
-            bool idle = !(u->f12A0 | busy);
+            bool idle = !(u->houguUses | busy);
             BattleUnitArray &l = b->units; BattleUnit *e = l.u[1];
 
             switch (u->kind) {

@@ -9,10 +9,10 @@ extern "C" short Chara_GetMoney(Actor *actor)
     if (actor->data) {
         switch (Chara_GetKind(actor)) {
         case 1:
-            result = ((ActorParams *)actor->data)->f30;
+            result = ((ServantParam *)actor->data)->money;
             break;
         case 2:
-            result = ((ActorParams *)actor->data)->f20;
+            result = ((EnemyParam *)actor->data)->money;
             break;
         }
     }

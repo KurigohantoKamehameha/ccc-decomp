@@ -1,8 +1,8 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
 struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
-struct R { int f0; BattleUnit *f4; int f8, fC, f10, f14, f18; V v; unsigned char f30, f31; R(const R &o) : f0(o.f0), f4(o.f4), f8(o.f8), fC(o.fC), f10(o.f10), f14(o.f14), f18(o.f18), v(o.v), f30(o.f30), f31(o.f31) {} R() {} };
-struct Bb { unsigned char f0; int f4, f8, fC, f10, f14, f18, f1C; unsigned char f20; int f24, f28, f2C, f30, f34, f38; float f3C; int f40; int Is20() const { return f20; } };
+struct R { int frame; BattleUnit *source; int sound, bone, effect, addsEffect, action; V v; unsigned char applies, mode; R(const R &o) : frame(o.frame), source(o.source), sound(o.sound), bone(o.bone), effect(o.effect), addsEffect(o.addsEffect), action(o.action), v(o.v), applies(o.applies), mode(o.mode) {} R() {} };
+struct Bb { unsigned char preview; int kind, category, item, skill, hp, mp, reduction; unsigned char recovery; int effect0, effect1, effect2, effect3, effect4, effect5; float resistance; int defense; int Is20() const { return recovery; } };
 
 extern "C" { float BattleUnit_GetMagicDefenseMod(BattleUnit *); int BattleUnit_GetDamageCut(BattleUnit *); unsigned char Action_Apply(int, int, Bb *, int *); int BattleUnit_ApplyCure(BattleUnit *, int, int); void BattleHud_ShowDamage(struct BattleHud *, int, int, int, int, int, int); int BattleUnit_TryAddEffect(BattleUnit *, int, int, int, int, int, int, int, int); int BattleUnit_IsServant(BattleUnit *); void BattleUnit_PlayVoice(BattleUnit *, int, int);
 void BattleHud_ShowRecovery(struct BattleHud *, int, int, int, int, int, int, int); void BattleUnit_RefreshIdle(BattleUnit *); int Skill_GetMpCost(int, Actor *, int); void Chara_AddMp(Actor *, int); void BattleUnit_PlayHitEffect(BattleUnit *); void BattleUnit_StartHitEffect(BattleUnit *, R); void Flag_Split(int, int *, int *); }
@@ -14,14 +14,14 @@ inline int Pos(int v) { int r = -1; if (v > 0) r = v; return r; }
 extern "C" void BattleUnit_ApplySupport(BattleUnit *unit, BattleUnit *battle, R r, Bb b)
 {
     unsigned int kv2801 = 1u;
-    if (r.f30)
+    if (r.applies)
     {
         int x = (int)unit->actor, y = (int)battle->actor;
-        b.f3C = BattleUnit_GetMagicDefenseMod(battle);
-        b.f40 = BattleUnit_GetDamageCut(battle);
+        b.resistance = BattleUnit_GetMagicDefenseMod(battle);
+        b.defense = BattleUnit_GetDamageCut(battle);
         int aid = -1;
         unsigned char ok = Action_Apply(x, y, &b, &aid);
-        if (BattleUnit_ApplyCure(battle, aid, b.f38))
+        if (BattleUnit_ApplyCure(battle, aid, b.effect5))
         {
             int side = 0;
             if (battle->side == 0 || battle->side == 2)
@@ -31,11 +31,11 @@ extern "C" void BattleUnit_ApplySupport(BattleUnit *unit, BattleUnit *battle, R 
                 BattleHud_ShowDamage(bt->hud, side, -1, 0xC, 0, 0, 0x4000);
         }
         if (battle->hitFlags)
-            b.f20 = 1;
-        if (r.f14)
+            b.recovery = 1;
+        if (r.addsEffect)
         {
-            int zkd = b.f24;
-            if (BattleUnit_TryAddEffect(battle, zkd, b.f28, b.f2C, b.f30, b.f34, b.f38, unit->side, kv2801) && zkd == 9 && BattleUnit_IsServant(unit->servant))
+            int zkd = b.effect0;
+            if (BattleUnit_TryAddEffect(battle, zkd, b.effect1, b.effect2, b.effect3, b.effect4, b.effect5, unit->side, kv2801) && zkd == 9 && BattleUnit_IsServant(unit->servant))
                 BattleUnit_PlayVoice(unit->servant, 0x16, 0);
             if (aid == 0xB)
             {
@@ -48,40 +48,40 @@ extern "C" void BattleUnit_ApplySupport(BattleUnit *unit, BattleUnit *battle, R 
             }
         }
         if (!ok)
-            r.f18 = -1;
+            r.action = -1;
         else
             if (!((Bv *)&b)->v[0x20] && Any(battle, 0x18))
-                b.f14 = 0;
+                b.hp = 0;
         if (aid == 0x22)
         {
-            unit->damageTotal += b.f18;
+            unit->damageTotal += b.mp;
             unit->hitFlags |= 0x20000;
         }
         else
-            unit->damageTotal += b.f14;
+            unit->damageTotal += b.hp;
         if (!((Bv *)&b)->v[0x20])
-            AddC(unit->turnDamage, b.f14);
+            AddC(unit->turnDamage, b.hp);
         if (((Bv *)&b)->v[0x20])
         {
-            int d = Pos(b.f14), e = Pos(b.f18);
+            int d = Pos(b.hp), e = Pos(b.mp);
             Battle *bt = Battle_Get();
             if (bt)
                 BattleHud_ShowRecovery(bt->hud, battle->side, d, e, 0xC, 0, 0, battle->hitFlags);
-            battle->f124C = 0;
+            battle->hitCount = 0;
             battle->damageTotal = 0;
             battle->hitFlags = 0;
             if (d > 0)
                 BattleUnit_RefreshIdle(battle);
         }
         else
-            if (ok && b.f4 == 1 && Any(battle, 0x16))
+            if (ok && b.kind == 1 && Any(battle, 0x16))
             {
-                int v = Skill_GetMpCost(b.f10, unit->actor, 1);
+                int v = Skill_GetMpCost(b.skill, unit->actor, 1);
                 Chara_AddMp(battle->actor, v);
                 Battle *bt = Battle_Get();
                 if (bt)
                     BattleHud_ShowRecovery(bt->hud, battle->side, -1, v, 0xC, 0, 0, 0);
-                r.f18 = 8;
+                r.action = 8;
                 BattleUnit_PlayHitEffect(battle);
                 unit->hitFlags |= 1;
             }

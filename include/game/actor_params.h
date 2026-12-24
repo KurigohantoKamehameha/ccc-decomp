@@ -1,22 +1,46 @@
 #ifndef GAME_ACTOR_PARAMS_H
 #define GAME_ACTOR_PARAMS_H
 
-typedef struct ActorParams {
-    short f0, baseId, alternateId;
-    short f6, f8, fA, fC;
-    char padE[6];
-    short f14, f16, f18, f1A, f1C, f1E;
-    short f20, f22, ailmentResist, effectResist2, effectResist3, effectResist4, effectResist5, f2E;
-    short f30, f32, f34, f36, f38, f3A, f3C, f3E;
-    short f40;
+typedef struct MasterParam {
+    short id, level;
+    char pad4[0xE];
+    short maxMp, mp;
+} MasterParam;
+
+typedef struct ServantParam {
+    short id, baseId, level;
+    short baseStrength, baseEndurance, baseAgility, baseMagic, baseLuck;
+    int baseHp;
+    short baseMp;
+    short strengthGrowth, enduranceGrowth, agilityGrowth, magicGrowth, luckGrowth;
+    short hpGrowth, mpGrowth;
+    short ailmentResist, effectResist2, effectResist3, effectResist4, effectResist5;
+    short exp, money;
+    short dropKind, dropId;
+    char pad36[2];
+    short otherDropKind, otherDropId;
+    char pad3C[2];
+    short rareDropRate, dropRate;
     char pad42[6];
-    int max;
-    int f4C;
-    int current;
-    char pad54[4];
-    int f58, f5C, f60, f64;
-    char pad68[2];
-    short flags;
-} ActorParams;
+    int maxHp, maxMp, hp, mp;
+    int strength, endurance, agility, magic;
+    short luck, flags;
+} ServantParam;
+
+typedef struct EnemyParam {
+    short id, baseId, level;
+    short strength, endurance, agility, magic, luck;
+    short baseHp, baseMp;
+    short ailmentResist, effectResist2, effectResist3, effectResist4, effectResist5;
+    short exp, money;
+    short dropKind, dropId;
+    char pad26[2];
+    short otherDropKind, otherDropId;
+    char pad2C[2];
+    short rareDropRate, dropRate;
+    short killRanks[9];
+    char pad44[4];
+    int maxHp, maxMp, hp, mp;
+} EnemyParam;
 
 #endif

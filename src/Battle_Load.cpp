@@ -38,8 +38,8 @@ extern "C" int Battle_Load(BattleView *view)
             if (h2) { u = view->units.At(i); u->fieldLink = h2->f74; }
             u = view->units.At(i); u->position = pos[i];
             BattleUnit_Update(view->units.At(i));
-            if (i == 0 || i == 2) { u = view->units.At(i); u->fE4 = 1; BattleUnit_SetFoe(u, 1); }
-            else { u = view->units.At(i); u->fE4 = 0; BattleUnit_SetFoe(u, 0); }
+            if (i == 0 || i == 2) { u = view->units.At(i); u->foeIndex = 1; BattleUnit_SetFoe(u, 1); }
+            else { u = view->units.At(i); u->foeIndex = 0; BattleUnit_SetFoe(u, 0); }
             if (i == 0) { BattleUnit_SetMaster(view->units.At(i), 2); if (view->units.At(2)) { int a = (int)view->units.At(2)->actor; u = view->units.At(i); u->actor->leader = (Actor *)a; } }
             else if (i == 1) { BattleUnit_SetMaster(view->units.At(i), 3); if (view->units.At(3)) { int a = (int)view->units.At(3)->actor; u = view->units.At(i); u->actor->leader = (Actor *)a; } }
             if (i == 2) BattleUnit_SetServant(view->units.At(i), 0); else if (i == 3) BattleUnit_SetServant(view->units.At(i), 1);

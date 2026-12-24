@@ -39,11 +39,11 @@ extern "C" int Battle_UpdateUnitActions(Battle *battle)
                         int v = BattleCmd_GetHitKind(battle->side[i].cmd[battle->actionIdx]);
                         battle->side[i].skillUsed[battle->actionIdx] = 1; battle->side[i].chainCount++; battle->side[i].chainPos++;
                         Battle_PrepareUnitHit(battle, i, v, battle->side[i].chainPos);
-                        battle->logRequests[i].kind = 1; battle->logRequests[i].chain = 1; battle->logRequests[i].f8 = -1;
+                        battle->logRequests[i].kind = 1; battle->logRequests[i].chain = 1; battle->logRequests[i].chainIndex = -1;
                     } else battle->side[i].skillUsed[battle->actionIdx] = 1;
                 } else b4 = true;
             }
-        } else if (u->f113C & 1) battle->unitFlags[i] = fl | 4;
+        } else if (u->reactFlags & 1) battle->unitFlags[i] = fl | 4;
         else if (fl & 0x20) {
             bool k = 0;
             if (!(fl & 8)) if (!(fl & 0x100)) if (battle->helpKinds[i] == 8) { k = 1; BattleUnit_ShowDamageNumber(t, 0xC, 0, 0, 0); Kill(t); t->condFlags &= ~0x10; }

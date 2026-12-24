@@ -23,11 +23,11 @@ void BattleUnit_CreateEffect(EventState *state, int id, int slot, int target, in
     BattleObject *object = 0;
     if (id != -1) object = EffectSystem_Create(id, 1);
     if (object) {
-        object->fEC = slot;
-        object->fF0 = state->id;
+        object->bone = slot;
+        object->target = state->id;
         BattleEvent event;
         event.object = object;
-        event.f0C = slot;
+        event.bone = slot;
         event.owner = state;
         if (state->kind == 31 || state->kind == 32) event.flags |= 1;
         if (mode == 1) {
@@ -36,19 +36,19 @@ void BattleUnit_CreateEffect(EventState *state, int id, int slot, int target, in
             event.flags |= 0x10;
             object->fF6 |= D_08A1FA48;
             object->callback = EffectBone_MoveParticles;
-            object->fE4 = 0;
+            object->updateArg = 0;
         } else if (mode == 3) {
             event.flags |= 0x20;
             object->callback = EffectBone_FollowActor;
-            object->fE4 = 0;
+            object->updateArg = 0;
         } else if (mode == 4) {
             event.flags |= 0x40;
             object->callback = EffectBone_Follow;
-            object->fE4 = 0;
+            object->updateArg = 0;
         } else if (mode == 5) {
             event.flags |= 0x80;
             object->callback = EffectBone_Place;
-            object->fE4 = 0;
+            object->updateArg = 0;
         }
         Battle *battle = Battle_Get();
         object = event.object;
@@ -61,7 +61,7 @@ void BattleUnit_CreateEffect(EventState *state, int id, int slot, int target, in
             }
         }
         event.flags |= flags;
-        event.f08 = BattleUnit_PlaceEffect(state, object, slot, target, -1);
+        event.soundHandle = BattleUnit_PlaceEffect(state, object, slot, target, -1);
         state->events.push_back(event);
     } else if (target != -1) {
         BattleUnit_PlaceEffect(state, 0, slot, target, -1);

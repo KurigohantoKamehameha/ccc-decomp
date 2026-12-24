@@ -9,10 +9,10 @@ extern "C" short Chara_GetDropRate(Actor *actor)
     if (actor->data) {
         switch (Chara_GetKind(actor)) {
         case 1:
-            result = ((ActorParams *)actor->data)->f40;
+            result = ((ServantParam *)actor->data)->dropRate;
             break;
         case 2:
-            result = ((ActorParams *)actor->data)->f30;
+            result = ((EnemyParam *)actor->data)->dropRate;
             break;
         }
     }

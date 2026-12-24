@@ -9,10 +9,10 @@ extern "C" short Chara_GetRareDropRate(Actor *actor)
     if (actor->data) {
         switch (Chara_GetKind(actor)) {
         case 1:
-            result = ((ActorParams *)actor->data)->f3E;
+            result = ((ServantParam *)actor->data)->rareDropRate;
             break;
         case 2:
-            result = ((ActorParams *)actor->data)->f2E;
+            result = ((EnemyParam *)actor->data)->rareDropRate;
             break;
         }
     }

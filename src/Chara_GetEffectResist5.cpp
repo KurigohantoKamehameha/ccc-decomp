@@ -9,10 +9,10 @@ extern "C" short Chara_GetEffectResist5(Actor *actor)
     if (actor->data) {
         switch (Chara_GetKind(actor)) {
         case 1:
-            result = ((ActorParams *)actor->data)->effectResist5;
+            result = ((ServantParam *)actor->data)->effectResist5;
             break;
         case 2:
-            result = ((ActorParams *)actor->data)->f1C;
+            result = ((EnemyParam *)actor->data)->effectResist5;
             break;
         }
     }

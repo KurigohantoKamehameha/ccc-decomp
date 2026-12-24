@@ -13,7 +13,7 @@ void GameCamera_SetMode(void *, int, int); void GameCamera_StartKeyShot(void *, 
 struct Hv { BattleHudView *v[256]; }; struct Hw { BattleHudView *h; };
 inline void St(Battle *s, int i, int v) { BattleHudView *h = ((BattleHudView *)s->hud); h->logTurns[i].id = v; h->logTurns[i].state = 0; h->logTurns[i].time = 0; }
 inline unsigned char Lk(const BattleSide *q, int i, int t) { return q[i].paralyzed[t]; }
-inline void SetT(Battle *s, int i, int a, int b, int c) { s->logRequests[i].kind = a; s->logRequests[i].chain = b; s->logRequests[i].f8 = c; }
+inline void SetT(Battle *s, int i, int a, int b, int c) { s->logRequests[i].kind = a; s->logRequests[i].chain = b; s->logRequests[i].chainIndex = c; }
 inline void Se2(int n, bool c) { Sound_PlaySeIndex(g_Sound, n, c, 0, 0x7F, 0x40); }
 inline void Se(int n) { Se2(n, 1); }
 inline void Draw(Battle *s) { for (int j = 0; j < 2; j++) { s->helpKinds[j] = 0xF; s->unitFlags[j] |= 0x20; s->unitFlags[j] |= 0x100; } GameCamera_SetMode(g_Camera, 0xE, 0); }
@@ -34,7 +34,7 @@ extern "C" void Battle_ResolveAction(Battle *battle)
     if (!b4) { if (battle->actionIdx == 0) ((BattleHudView *)battle->hud)->One(1, 0, 0); else ((BattleHudView *)battle->hud)->One(battle->actionIdx + 1, 0, 0); }
     for (int i = 0; i < 2; i++) {
         BattleUnit *u = battle->units.At(i);
-        if (u) { BattleUnit_ClearHits(u); u->f113C = 0; u->condFlags = 0; }
+        if (u) { BattleUnit_ClearHits(u); u->reactFlags = 0; u->condFlags = 0; }
         battle->side[i].acting = 0; battle->unitFlags[i] = 0; battle->helpKinds[i] = 0;
     }
     bool done[2]; unsigned char any = 0;
@@ -156,7 +156,7 @@ extern "C" void Battle_ResolveAction(Battle *battle)
         if (best == i && !(battle->unitFlags[i] & 0x100)) {
             int n = battle->side[i].chainCount % 6 + 1; battle->side[i].chainPos = n; int k = n - 1;
             if (n == 1) { SetT(battle, i, 1, n, -1); hit = 1; if (((BattleHudView *)battle->hud)->Ge(o).d != -1 && ((BattleHudView *)battle->hud)->Ge(o).a != -1) SetT(battle, o, 3, -1, -1); }
-            else if (n >= 2) { battle->logRequests[i].kind = 2; battle->logRequests[i].chain = n; hit = 1; battle->logRequests[i].f8 = k; }
+            else if (n >= 2) { battle->logRequests[i].kind = 2; battle->logRequests[i].chain = n; hit = 1; battle->logRequests[i].chainIndex = k; }
             battle->side[i].skillUsed[battle->actionIdx] = 1; battle->side[i].chainCount++;
         } else {bool w = 0; if (best == i) if (battle->unitFlags[i] & 0x100) w = 1; battle->side[i].skillUsed[battle->actionIdx] = w; battle->side[i].chainPos = 0; battle->side[i].chainCount = 0;
         }

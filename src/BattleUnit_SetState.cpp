@@ -13,7 +13,7 @@ inline void Nrm(V &o, const V &a) { V r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r);
 struct Fl { int w[3]; };
 
 struct BattleUnitView : BattleUnit {
-    void Up() { int *p = &f12A0; *p = *p + 1; }
+    void Up() { int *p = &houguUses; *p = *p + 1; }
     void PutPos(V *r) const { r->x = position.x; r->y = position.y; r->z = position.z; }
 };
 

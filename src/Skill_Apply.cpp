@@ -1,18 +1,18 @@
 struct Req;
 inline int RF14(Req *);
-struct Hit { unsigned char f0; int skill; unsigned char f8; int fC, f10, f14; float f18, f1C, f20; unsigned char f24; float f28; int f2C, f30;
-    void Set(Req *r, int) { f14 = RF14(r) ? 2 : 0; }
+struct Hit { unsigned char preview; int skill; unsigned char crit; int hp, mp, reduction; float attackMod, defenseMod, critMod; unsigned char canCrit; float multiplier; int damageCut, critBonus;
+    void Set(Req *r, int) { reduction = RF14(r) ? 2 : 0; }
     void Fill(Req *r);
-    Hit() { f0 = 0; skill = 0; f8 = 0; f10 = 0; fC = 0; f14 = 0; f20 = 0.0f; f1C = 0.0f; f18 = 0.0f; f2C = 0; f24 = 1; f28 = -1.0f; f30 = 0; } };
-struct Req { unsigned char f0; int skill; unsigned char f8; int fC, f10, f14; char p18[8]; float f20, f24, f28; int f2C_; float f30; int f34, f38; };
-inline int RF14(Req *r) { return r->f14; }
+    Hit() { preview = 0; skill = 0; crit = 0; mp = 0; hp = 0; reduction = 0; critMod = 0.0f; defenseMod = 0.0f; attackMod = 0.0f; damageCut = 0; canCrit = 1; multiplier = -1.0f; critBonus = 0; } };
+struct Req { unsigned char preview; int skill; unsigned char crit; int hp, mp, reduction; char p18[8]; float attackMod, defenseMod, critMod; int f2C_; float multiplier; int damageCut, startHp; };
+inline int RF14(Req *r) { return r->reduction; }
 extern "C" { int SkillData_Get0E(int); int SkillData_Get10(int); void *Chara_GetParamId(void *); int EnemyId_IsSkill21Target(void *); int Damage_CalcPhysical(void *, void *, Hit *); void Chara_AddHp(void *, int); void Chara_AddMp(void *, int); int Damage_CalcMagic(void *, void *, Req *, bool); int Chara_GetLuck(void *); int Chara_GetHp(void *); int Chara_GetMp(void *); int Chara_GetMaxHp(void *); void Chara_SetHp(void *, int); int rand(void); }
 struct Rng { int pad[2]; unsigned int s; int e[2]; unsigned short next(unsigned int v) { s = v * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 inline int AtLeast(const int &a, const int &b) { return a < b ? b : a; }
 inline int ClampR(const int &v, const int &lo, const int &hi) { return v < lo ? lo : (hi < v ? hi : v); }
-inline void Hit::Fill(Req *r) { f14 = r->f14 ? 2 : 0; f0 = r->f0; f24 = 0; f18 = r->f20; f1C = r->f24; f20 = r->f28; f28 = r->f30; f2C = r->f34; skill = SkillData_Get10(r->skill); }
-inline void Set(Hit &h, int v, Req *r, int t, void *c) { h.skill = v; h.f14 = r->f14 ? 2 : 0; h.f0 = r->f0; h.f24 = 0; h.f18 = r->f20; h.f1C = r->f24; h.f20 = r->f28; h.f28 = r->f30; h.f2C = r->f34;
- if (t == 0x21) h.f24 = (unsigned char)EnemyId_IsSkill21Target(Chara_GetParamId(c));
+inline void Hit::Fill(Req *r) { reduction = r->reduction ? 2 : 0; preview = r->preview; canCrit = 0; attackMod = r->attackMod; defenseMod = r->defenseMod; critMod = r->critMod; multiplier = r->multiplier; damageCut = r->damageCut; skill = SkillData_Get10(r->skill); }
+inline void Set(Hit &h, int v, Req *r, int t, void *c) { h.skill = v; h.reduction = r->reduction ? 2 : 0; h.preview = r->preview; h.canCrit = 0; h.attackMod = r->attackMod; h.defenseMod = r->defenseMod; h.critMod = r->critMod; h.multiplier = r->multiplier; h.damageCut = r->damageCut;
+ if (t == 0x21) h.canCrit = (unsigned char)EnemyId_IsSkill21Target(Chara_GetParamId(c));
  }
 extern "C" int Skill_Apply(void *self, void *actor, Req *zzr, int *type)
 {
@@ -30,22 +30,22 @@ extern "C" int Skill_Apply(void *self, void *actor, Req *zzr, int *type)
     case 33:
     case 37:
         {
-            int want = 0x21; Hit h; int *tp = type; h.skill = SkillData_Get10(zzr->skill); int fl = zzr->f14; unsigned char f0 = zzr->f0; int kind = *tp; int md = 0; if (fl) md = 2; h.f14 = md; h.f0 = zzr->f0; h.f24 = 0; h.f18 = zzr->f20; h.f1C = zzr->f24; h.f20 = zzr->f28; h.f28 = zzr->f30; h.f2C = zzr->f34;
+            int want = 0x21; Hit h; int *tp = type; h.skill = SkillData_Get10(zzr->skill); int fl = zzr->reduction; unsigned char f0 = zzr->preview; int kind = *tp; int md = 0; if (fl) md = 2; h.reduction = md; h.preview = zzr->preview; h.canCrit = 0; h.attackMod = zzr->attackMod; h.defenseMod = zzr->defenseMod; h.critMod = zzr->critMod; h.multiplier = zzr->multiplier; h.damageCut = zzr->damageCut;
 if (kind == want)
             {
-                h.f24 = (unsigned char)EnemyId_IsSkill21Target(Chara_GetParamId(actor));
-                if (h.f24 == 1)
+                h.canCrit = (unsigned char)EnemyId_IsSkill21Target(Chara_GetParamId(actor));
+                if (h.canCrit == 1)
                 {
-                    h.f30 = 100;
-                    zzr->f8 = 1;
+                    h.critBonus = 100;
+                    zzr->crit = 1;
                 }
             }
             int v = Damage_CalcPhysical(self, actor, &h);
-            int a = h.fC, b = h.f10;
-            zzr->fC = a;
-            zzr->f10 = b;
+            int a = h.hp, b = h.mp;
+            zzr->hp = a;
+            zzr->mp = b;
             ret = v;
-            if (h.f0)
+            if (h.preview)
             {
                 a = 0;
                 b = 0;
@@ -69,13 +69,13 @@ if (kind == want)
         break;
     case 20:
         {
-            float atk = (float)(zzr->f38 * SkillData_Get10(zzr->skill)) / 100.0f;
+            float atk = (float)(zzr->startHp * SkillData_Get10(zzr->skill)) / 100.0f;
             float eva = -*(float *)&zzr->f2C_;
             int lo = ClampR((int)(256.0f - (float)Chara_GetLuck(actor) * 0.5f + eva), 0, 256);
             int span = 257 - lo;
             Rng g;
             int n = ClampR(lo + g.next(rand()) % span, 0, 256);
-            int q = AtLeast((int)(atk * n * 0.00390625f * ((256 - zzr->f34) * 0.00390625f)), 0); zzr->fC = q; d = zzr->fC; ret = q > 0; if (zzr->f0)
+            int q = AtLeast((int)(atk * n * 0.00390625f * ((256 - zzr->damageCut) * 0.00390625f)), 0); zzr->hp = q; d = zzr->hp; ret = q > 0; if (zzr->preview)
                 d = 0;
             Chara_AddHp(actor, -d);
             break;
@@ -90,14 +90,14 @@ if (kind == want)
             float y = zero;
             if (*type == k)
                 y = (float)(Chara_GetMp(actor) * SkillData_Get10(zzr->skill)) / hund;
-            float z = (256 - zzr->f34) * 0.00390625f;
+            float z = (256 - zzr->damageCut) * 0.00390625f;
             int a = AtLeast((int)(x * z), 0);
             int b = AtLeast((int)(y * z), 0); int hit = a > 0;
-            zzr->fC = a;
-            zzr->f10 = b;
+            zzr->hp = a;
+            zzr->mp = b;
             d = b;
 ret = *type == k ? (a > 0) | (b > 0) : (a > 0);
-            if (zzr->f0)
+            if (zzr->preview)
             {
                 a = 0;
                 d = 0;
@@ -111,12 +111,12 @@ ret = *type == k ? (a > 0) | (b > 0) : (a > 0);
     case 38:
         {
             float x = (float)(Chara_GetMaxHp(actor) * SkillData_Get10(zzr->skill)) / 100.0f;
-            float z = (256 - zzr->f34) * 0.00390625f;
-            float k = zzr->f14 ? 0.5f : 1.0f;
+            float z = (256 - zzr->damageCut) * 0.00390625f;
+            float k = zzr->reduction ? 0.5f : 1.0f;
             int a = AtLeast((int)(x * z * k), 0);
-            zzr->fC = a;
-            d = a; ret = zzr->fC > 0;
-            if (zzr->f0)
+            zzr->hp = a;
+            d = a; ret = zzr->hp > 0;
+            if (zzr->preview)
                 d = 0;
             Chara_AddHp(actor, -d);
             break;
@@ -125,7 +125,7 @@ ret = *type == k ? (a > 0) | (b > 0) : (a > 0);
         Chara_SetHp(actor, 0);
         break;
     case 24:
-        zzr->fC = 99999;
+        zzr->hp = 99999;
         ret = 1;
         Chara_AddHp(actor, -99999);
         break;

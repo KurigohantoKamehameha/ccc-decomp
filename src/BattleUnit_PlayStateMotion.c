@@ -4,7 +4,7 @@ int BattleUnit_IsHealthy(struct BattleUnit *);
 int BattleUnit_PlayStateMotion(struct BattleUnit *unit, unsigned int k)
 {
     int r;
-    unit->f10C = 0;
+    unit->actionFlags = 0;
     switch (k) {
     case 0:
         r = BattleUnit_IsHealthy(unit) ? 0x3E9 : 0x3EA;

@@ -36,7 +36,7 @@ void Battle_StartSupportAction(Battle *battle)
                 BattleUnit_Show(u, 1, 4, 0);
             if (i >= 2 && i < 4)
                 Battle_PlaceSupportUnit(battle, i);
-            u->f124C = 0;
+            u->hitCount = 0;
             u->damageTotal = 0;
             u->hitFlags = 0;
         }

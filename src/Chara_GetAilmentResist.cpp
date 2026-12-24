@@ -9,10 +9,10 @@ extern "C" short Chara_GetAilmentResist(Actor *actor)
     if (actor->data) {
         switch (Chara_GetKind(actor)) {
         case 1:
-            result = ((ActorParams *)actor->data)->ailmentResist;
+            result = ((ServantParam *)actor->data)->ailmentResist;
             break;
         case 2:
-            result = ((ActorParams *)actor->data)->f14;
+            result = ((EnemyParam *)actor->data)->ailmentResist;
             break;
         }
     }

@@ -56,7 +56,7 @@ extern "C" int BattleUnit_GetTurnTargetPos(BattleUnit *unit, int k, V *o)
             break;
         }
     case 3:
-        *o = *(V *)&unit->fD0;
+        *o = *(V *)&unit->turnPoint;
         r = 1;
         break;
     case 4:

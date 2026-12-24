@@ -21,7 +21,7 @@ void BattleUnit_StartSupport(BattleUnit *unit, Action action)
     if (action.type == -1) return;
     if (action.type == 0 && (action.kind == -1 || action.item == -1)) return;
     if (action.type == 1 && action.skill == -1) return;
-    *(Action *)&unit->f12A4 = action;
+    *(Action *)&unit->supportPreview = action;
     switch (action.type) {
     case 0: {
         BattleUnit_StartAction(unit, 33);

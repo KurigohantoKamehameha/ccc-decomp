@@ -267,9 +267,9 @@ struct __attribute__((aligned(16))) UnitMessageVec {
 
 struct UnitMessage {
     int frame;
-    int f4, f8, fC, f10, f14, f18;
+    int source, sound, bone, effect, addsEffect, action;
     UnitMessageVec position;
-    unsigned char f30, f31;
+    unsigned char applies, mode;
 };
 
 typedef struct BattleFile *BattleFilePtr;

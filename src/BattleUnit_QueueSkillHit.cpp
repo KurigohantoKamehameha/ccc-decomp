@@ -12,17 +12,17 @@ extern "C" void BattleUnit_QueueSkillHit(BattleUnit *unit, int kind, int a, int 
     z.y = 0;
     z.z = 0;
     m.position = z;
-    m.f31 = 0;
+    m.mode = 0;
     m.frame = kind;
-    m.f4 = (int)unit;
-    m.f8 = a;
-    m.fC = b;
-    m.f10 = c;
-    m.f14 = e;
-    m.f18 = d;
-    m.f30 = f;
+    m.source = (int)unit;
+    m.sound = a;
+    m.bone = b;
+    m.effect = c;
+    m.addsEffect = e;
+    m.action = d;
+    m.applies = f;
     if (kind <= 0) {
-        *(UnitMessage *)&unit->f1260 = m;
+        *(UnitMessage *)&unit->skillHitFrame = m;
         Battle *bt = Battle_Get();
         if (bt)
             Battle_ApplySkillHit(bt, unit);

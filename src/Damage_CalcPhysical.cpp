@@ -1,5 +1,5 @@
 struct A;
-struct D { int f0, power; bool crit; int damage, f10, type; float f18, f1C, f20; unsigned char canCrit; char p25[3]; float f28; int f2C, f30; };
+struct D { int preview, power; bool crit; int damage, mp, reduction; float attackMod, defenseMod, critMod; unsigned char canCrit; char p25[3]; float multiplier; int damageCut, critBonus; };
 extern "C" {
 int rand(void);
 int Chara_GetStrength(A *);
@@ -26,17 +26,17 @@ extern "C" int Damage_CalcPhysical(A *actor, A *b, D *d)
     atk = lv * Chara_GetLevel(actor) * 0.125f + atk;
     float def = Def(b) * 0.001953125f;
     float total = atk * def;
-    float rate = d->f28;
+    float rate = d->multiplier;
     if (rate == -1.0f)
         rate = d->power / 100.0f;
     else
-        rate = d->f28;
-    float guard = (d->f18 + 16.0f) * 0.0625f * (16.0f - d->f1C) * 0.0625f * (0x100 - d->f2C) * 0.00390625f;
+        rate = d->multiplier;
+    float guard = (d->attackMod + 16.0f) * 0.0625f * (16.0f - d->defenseMod) * 0.0625f * (0x100 - d->damageCut) * 0.00390625f;
     Floor(guard, 0.0f);
     float crit = 1.0f;
-    if (d->canCrit && !d->type) {
+    if (d->canCrit && !d->reduction) {
         float k = (Chara_GetLuck(actor) - Chara_GetAgility(b) + 100) * 25.0f;
-        int c = Clamp((int)(k / (0x200 - Chara_GetLuck(actor)) + d->f20) + d->f30, 0, 100);
+        int c = Clamp((int)(k / (0x200 - Chara_GetLuck(actor)) + d->critMod) + d->critBonus, 0, 100);
         if (c > 0) {
             if (Roll() <= c) {
                 d->crit = true;
@@ -57,13 +57,13 @@ extern "C" int Damage_CalcPhysical(A *actor, A *b, D *d)
     int r = Range(low, bot, top);
     int dmg = AtLeast((int)(rate * total * guard * crit * r * 0.00390625f), 0);
     int v = dmg;
-    if (d->type == 1)
+    if (d->reduction == 1)
         v = (int)(dmg / 10.0f);
-    else if (d->type == 2)
+    else if (d->reduction == 2)
         v = (int)(dmg * 0.5f);
     d->damage = v;
     int hit = v > 0;
-    if (d->type)
+    if (d->reduction)
         hit = 0;
     return hit;
 }

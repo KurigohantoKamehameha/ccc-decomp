@@ -19,14 +19,14 @@ extern "C" int Chara_GetLevel(Actor *actor)
     if (actor->data) {
         switch (Chara_GetKind(actor)) {
         case 0:
-            id = ((ActorParams *)actor->data)->baseId;
+            id = ((MasterParam *)actor->data)->level;
             break;
         case 1: {
             if (IsSavedServantKind(actor->id)) {
                 id = g_Save.servantLevel;
                 break;
             }
-            id = ((ActorParams *)actor->data)->alternateId;
+            id = ((ServantParam *)actor->data)->level;
             int setting = Save_GetDifficulty();
             if (setting > 0 && setting == 2) {
                 id += 3;
@@ -34,7 +34,7 @@ extern "C" int Chara_GetLevel(Actor *actor)
             break;
         }
         case 2: {
-            id = ((ActorParams *)actor->data)->alternateId;
+            id = ((EnemyParam *)actor->data)->level;
             int setting = Save_GetDifficulty();
             if (setting > 0 && setting == 2) {
                 id += 3;

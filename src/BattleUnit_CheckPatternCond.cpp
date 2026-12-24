@@ -83,7 +83,7 @@ extern "C" bool BattleUnit_CheckPatternCond(BattleUnitView *unit, int type, int 
     case 0x28: r = !BattleUnit_HasEffectOp(unit, kind); break;
     case 0x29: { int id = UnitPattern_GetPriority(kind); for (int i = 0; i < 6; i++) { if (b->At(unit->side).Id(i) == id && b->At(unit->side).On(i)) { r = true; break; } } } break;
     case 0x2a: { r = true; int id = UnitPattern_GetPriority(kind); for (int i = 0; i < 6; i++) { if (b->At(unit->side).Id(i) == id && b->At(unit->side).On(i)) { r = false; break; } } } break;
-    case 0x2b: r = unit->f12A0 == 0; break;
+    case 0x2b: r = unit->houguUses == 0; break;
     case 0x2c: r = Chara_GetHpPercent(ta) <= (float)kind; break;
     case 0x2d: r = Chara_GetHpPercent(ta) > (float)kind; break;
     case 0x2e: { int c = t->CntA(); r = c >= kind; } break;
@@ -93,9 +93,9 @@ extern "C" bool BattleUnit_CheckPatternCond(BattleUnitView *unit, int type, int 
     case 0x3b: case 0x3c: case 0x3d: { unsigned int c = 0; if (BattleUnit_HasEffectOp(t, 5)) c = 1; if (BattleUnit_HasEffectOp(t, 6)) c++; if (BattleUnit_HasEffectOp(t, 7)) c++; if (BattleUnit_HasEffectOp(t, 8)) c++; if (type == 0x3b) r = (int)c >= kind; else if (type == 0x3c) r = (int)c <= kind; else if (type == 0x3d) r = kind == c; break; }
     case 0x32: for (int i = 0; i < 6; i++) { if (b->At(t->side).Id(i) == 0x20) { r = true; break; } } break;
     case 0x33: r = BattleUnit_HasEffectOp(t, 5) && BattleUnit_HasEffectOp(t, 6) && BattleUnit_HasEffectOp(t, 7) && BattleUnit_HasEffectOp(t, 8); break;
-    case 0x38: r = unit->f12A0 >= kind; break;
-    case 0x39: r = unit->f12A0 <= kind; break;
-    case 0x3a: r = unit->f12A0 == kind; break;
+    case 0x38: r = unit->houguUses >= kind; break;
+    case 0x39: r = unit->houguUses <= kind; break;
+    case 0x3a: r = unit->houguUses == kind; break;
     case 0x3e: r = unit->chargeLevel <= kind; break;
     case 0x3f: r = unit->chargeLevel > kind; break;
     default: r = false; break;

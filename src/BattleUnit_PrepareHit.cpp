@@ -3,8 +3,8 @@ struct BattleUnitView;
 struct Group { unsigned int flags[3]; };
 struct Tab { char p[0x5C]; int r[7]; };
 struct BattleUnitView;
-struct Res { int dmg, f4; BattleUnitView *src; int a, b, c, slot, f1C; Res() { dmg = 0; src = 0; f4 = -1; a = b = c = -1; slot = 0; f1C = 0; } };
-struct Info { bool Hit() const { return f8; } int Dmg() const { return fC; } bool crit; int f4; bool f8; int fC, f10, f14; float f18, f1C, f20; bool f24; float f28; int f2C, f30; Info() { crit = false; f4 = 0; f8 = false; fC = f10 = 0; f14 = 0; f18 = f1C = f20 = 0.0f; f2C = 0; f24 = true; f28 = -1.0f; f30 = 0; } };
+struct Res { int dmg, action; BattleUnitView *src; int sound, bone, effect, slot, extra; Res() { dmg = 0; src = 0; action = -1; sound = bone = effect = -1; slot = 0; extra = 0; } };
+struct Info { bool Hit() const { return isCrit; } int Dmg() const { return damage; } bool crit; int power; bool isCrit; int damage, mp, reduction; float attackMod, defenseMod, critMod; bool canCrit; float multiplier; int damageCut, critBonus; Info() { crit = false; power = 0; isCrit = false; damage = mp = 0; reduction = 0; attackMod = defenseMod = critMod = 0.0f; damageCut = 0; canCrit = true; multiplier = -1.0f; critBonus = 0; } };
 struct BattleUnitView : BattleUnit {
     BattleUnitView *Foe() const { return ((BattleUnitView *)foe); }
     int F1124() const { return actionAtk; }
@@ -34,46 +34,46 @@ extern "C" void BattleUnit_PrepareHit(BattleUnitView *unit, int unused, unsigned
     PendingEntry e;
     Res r;
     if (!BattleUnit_FindNextHit(unit, &e)) {
-        (*(Res *)&unit->fEC) = r;
+        (*(Res *)&unit->hitDamage) = r;
         return;
     }
     r.src = unit;
     BattleUnitView *foe = unit->Foe();
     if (!foe) {
-        (*(Res *)&unit->fEC) = r;
+        (*(Res *)&unit->hitDamage) = r;
         return;
     }
     Info info;
-    info.f4 = AtkData_Get00(unit->F1124());
-    info.f14 = flag != 0;
+    info.power = AtkData_Get00(unit->F1124());
+    info.reduction = flag != 0;
     if (AnyAt(((Group *)foe->effects), 0x18))
         info.crit = true;
-    info.f20 = BattleUnit_GetCritMod(unit);
-    info.f18 = BattleUnit_GetAttackMod(unit, slot);
-    info.f1C = BattleUnit_GetDefenseMod(foe);
-    info.f2C = BattleUnit_GetDamageCut(foe);
+    info.critMod = BattleUnit_GetCritMod(unit);
+    info.attackMod = BattleUnit_GetAttackMod(unit, slot);
+    info.defenseMod = BattleUnit_GetDefenseMod(foe);
+    info.damageCut = BattleUnit_GetDamageCut(foe);
     if (unit->F18() == 0x6F) {
         int m = Chara_GetMaxHp(unit->actor);
         int lost = m - Chara_GetHp(unit->actor);
-        info.f28 = ((float)info.f4 + (float)(info.f4 * lost) / (float)m) / 100.0f;
+        info.multiplier = ((float)info.power + (float)(info.power * lost) / (float)m) / 100.0f;
     }
     Damage_CalcPhysical(unit->actor, foe->actor, &info);
-    bool hit = info.f8;
-    int dmg = info.fC;
+    bool hit = info.isCrit;
+    int dmg = info.damage;
     int f4 = 4;
     if (flag)
         f4 = -1;
     Tab *TValue = unit->T();
     if (hit) {
         unit->condFlags |= 0x40;
-        r.a = e.first[1];
-        r.b = e.second[1];
-        r.c = e.third[1];
+        r.sound = e.first[1];
+        r.bone = e.second[1];
+        r.effect = e.third[1];
         unit->hitFlags |= 4;
     } else {
-        r.a = e.first[0];
-        r.b = e.second[0];
-        r.c = e.third[0];
+        r.sound = e.first[0];
+        r.bone = e.second[0];
+        r.effect = e.third[0];
     }
     if (flag)
         unit->hitFlags |= 1;
@@ -90,8 +90,8 @@ extern "C" void BattleUnit_PrepareHit(BattleUnitView *unit, int unused, unsigned
         dmg = Mul(dmg, who, unit->ailmentValue, false);
     }
     r.dmg = dmg;
-    r.f4 = f4;
+    r.action = f4;
     r.slot = slot;
-    r.f1C = flag ? 0 : e.extra;
-    (*(Res *)&unit->fEC) = r;
+    r.extra = flag ? 0 : e.extra;
+    (*(Res *)&unit->hitDamage) = r;
 }

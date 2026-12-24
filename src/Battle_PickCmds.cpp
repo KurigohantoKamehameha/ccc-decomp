@@ -23,10 +23,10 @@ void Battle_PickCmds(Battle *battle, int idx)
     int cmd = 0, v1 = -1, rate = 0, v3 = -1;
     BattleUnit **us;
     battle->side[idx].pattern = BattleUnit_PickPattern(At(us = battle->units, idx), &battle->side[idx], &cmd, &v1, &rate, &v3);
-    battle->side[idx].f4C = 6;
+    battle->side[idx].cmdCount = 6;
     BattleUnit *u = At(us, idx);
     if (u)
-        u->f1384 = v3;
+        u->patternIndex = v3;
     if (!Battle_IsAutoBattle())
         Battle_RollHiddenCmds(battle, idx);
     BattleUnit *t = idx == 0 ? us[2] : us[3];

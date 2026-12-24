@@ -15,7 +15,7 @@ extern "C" int Battle_SetUnitAction(Battle *battle, int i, int kind, bool effect
     if (ok) { BattleUnit_StartAction(u, kind); BattleUnit_UpdateScript(u); }
     if (mark) battle->unitFlags[i] |= 1;
     if (effect) { if (now) r = 1; else if (!(battle->unitFlags[i] & 8)) List_ClearNoFail_0899EFF8(&u->pendingEntries); }
-    if (kind == 8) u->f113C |= 2;
+    if (kind == 8) u->reactFlags |= 2;
     if ((battle->unitFlags[i] & 8) || (battle->unitFlags[i] & 0x10) || u->Down()) {
         List_ClearNoFail_0899F058(&u->cameraEvents);
         List_ClearNoFail_0899F0B8(&u->events11DC);

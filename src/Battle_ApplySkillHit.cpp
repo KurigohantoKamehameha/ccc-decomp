@@ -5,12 +5,12 @@ extern "C" {
 void Vfpu_Vec3Sub(V *, const V *, const V *); void Vfpu_Vec3Add(V *, const V *, const V *); void Vfpu_Vec3Scale(V *, const V *, float); void Vfpu_Vec3Normalize(V *, const V *);
 }
 
-struct R { int f0; BattleUnit *f4; int f8, fC, f10, f14, f18; V v; unsigned char f30, f31; R(const R &o) : f0(o.f0), f4(o.f4), f8(o.f8), fC(o.fC), f10(o.f10), f14(o.f14), f18(o.f18), v(o.v), f30(o.f30), f31(o.f31) {} R() {} };
-struct A { unsigned char f0; int f4, f8, fC, f10, f14; float f18, f1C, f20, f24, f28, f2C, f30; int f34, f38; };
-struct Bb { unsigned char f0; int v[16]; };
+struct R { int frame; BattleUnit *source; int sound, bone, effect, addsEffect, action; V v; unsigned char applies, mode; R(const R &o) : frame(o.frame), source(o.source), sound(o.sound), bone(o.bone), effect(o.effect), addsEffect(o.addsEffect), action(o.action), v(o.v), applies(o.applies), mode(o.mode) {} R() {} };
+struct A { unsigned char preview; int skill, crit, hp, mp, reduction; float magicAttackMod, magicDefenseMod, attackMod, defenseMod, critMod, targetCritMod, multiplier; int damageCut, startHp; };
+struct Bb { unsigned char preview; int v[16]; };
 
 struct BattleUnitView : BattleUnit {
-    void Rd(R *a) const { a->f0 = f1260; a->f4 = (BattleUnit *)f1264; a->f8 = f1268; a->fC = f126C; a->f10 = f1270; a->f14 = f1274; a->f18 = f1278; a->v.x = f1280.x; a->v.y = f1280.y; a->v.z = f1280.z; a->f30 = f1290; a->f31 = f1291; }
+    void Rd(R *a) const { a->frame = skillHitFrame; a->source = (BattleUnit *)skillHitSource; a->sound = skillHitSound; a->bone = skillHitBone; a->effect = skillHitEffect; a->addsEffect = skillHitAddsEffect; a->action = skillHitAction; a->v.x = skillHitPosition.x; a->v.y = skillHitPosition.y; a->v.z = skillHitPosition.z; a->applies = skillHitApplies; a->mode = skillHitMode; }
 };
 struct Rq { A a; Bb b; Rq() {} Rq(A x, Bb y) : a(x), b(y) {} };
 extern "C" { int SkillData_Get0A(int); int SkillData_Get0C(int); void Action_GetTargets(int *, int *, int *); BattleUnit *BattleUnit_GetMasterOrServant(BattleUnit *, int); void Flag_Split(int, int *, int *);
@@ -23,11 +23,11 @@ extern "C" void Battle_ApplySkillHit(Battle *battle, BattleUnitView *view)
 {
     R r;
     view->Rd(&r);
-    BattleUnit *u = r.f4;
+    BattleUnit *u = r.source;
     int id = u->skill;
     Rq rq;
     rq.a = (*(A *)&u->params);
-    rq.b = (*(Bb *)&u->f12A4);
+    rq.b = (*(Bb *)&u->supportPreview);
     int kind = -1, sub = -1;
     int mode = u->pending;
     switch (mode) {
@@ -95,8 +95,8 @@ extern "C" void Battle_ApplySkillHit(Battle *battle, BattleUnitView *view)
         }
         if (g) {
             if (Any(g)) {
-                rq.b.f0 = 1;
-                rq.a.f0 = 1;
+                rq.b.preview = 1;
+                rq.a.preview = 1;
             }
             if (mode == 1)
                 BattleUnit_ApplySkill(u, g, r, &rq.a);

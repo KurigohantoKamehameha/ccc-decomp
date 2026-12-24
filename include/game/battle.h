@@ -23,7 +23,7 @@ typedef struct BattleSide {
     unsigned char paralyzed[6];
     unsigned char freeCmds[6];
     int pickedCmd;
-    int f4C;
+    int cmdCount;
     int mpUsed;
     BattlePattern pattern;
     int houguCount;
@@ -47,7 +47,7 @@ typedef struct BattleSide {
 typedef struct BattleLogRequest {
     int kind;
     int chain;
-    int f8;
+    int chainIndex;
 } BattleLogRequest;
 
 typedef TASK_BEGIN(Battle)

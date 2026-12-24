@@ -6,7 +6,7 @@ extern "C" int BattleUnit_TakeSkillHit(BattleUnit *unit)
         it = unit->messages.begin();
         while (it != unit->messages.end()) {
             if ((*it).frame == unit->frame) {
-                *(UnitMessage *)&unit->f1260 = UnitMessage(*it);
+                *(UnitMessage *)&unit->skillHitFrame = UnitMessage(*it);
                 it = unit->messages.erase(it);
                 return 1;
             } else if ((*it).frame < unit->frame)

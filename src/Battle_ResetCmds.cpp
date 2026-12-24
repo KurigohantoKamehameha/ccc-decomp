@@ -30,7 +30,7 @@ extern "C" void Battle_ResetCmds(Battle *battle)
         }
         battle->side[i].startHp = n;
         battle->side[i].pickedCmd = 0;
-        battle->side[i].f4C = 6;
+        battle->side[i].cmdCount = 6;
         battle->side[i].mpUsed = 0;
         battle->side[i].houguCount = 0;
         battle->side[i].supportKind = -1;

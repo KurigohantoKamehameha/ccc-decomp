@@ -9,13 +9,13 @@ extern "C" int Chara_GetParamId(Actor *actor)
     if (actor->data) {
         switch (Chara_GetKind(actor)) {
         case 0:
-            result = ((ActorParams *)actor->data)->f0;
+            result = ((MasterParam *)actor->data)->id;
             break;
         case 1:
-            result = ((ActorParams *)actor->data)->f0;
+            result = ((ServantParam *)actor->data)->id;
             break;
         case 2:
-            result = ((ActorParams *)actor->data)->f0;
+            result = ((EnemyParam *)actor->data)->id;
             break;
         }
     }

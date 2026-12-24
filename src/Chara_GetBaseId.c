@@ -1,6 +1,6 @@
+#include "game/actor_params.h"
 #include "game/actor.h"
 
-struct B { short f0; short f2; };
 
 int Chara_GetKind(struct Actor *);
 int Chara_GetBaseId(struct Actor *actor)
@@ -12,10 +12,10 @@ int Chara_GetBaseId(struct Actor *actor)
             r = 0x1F;
             break;
         case 1:
-            r = ((struct B *)actor->data)->f2;
+            r = ((ServantParam *)actor->data)->baseId;
             break;
         case 2:
-            r = ((struct B *)actor->data)->f2;
+            r = ((EnemyParam *)actor->data)->baseId;
             break;
         }
     }

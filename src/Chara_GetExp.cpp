@@ -9,10 +9,10 @@ extern "C" short Chara_GetExp(Actor *actor)
     if (actor->data) {
         switch (Chara_GetKind(actor)) {
         case 1:
-            result = ((ActorParams *)actor->data)->f2E;
+            result = ((ServantParam *)actor->data)->exp;
             break;
         case 2:
-            result = ((ActorParams *)actor->data)->f1E;
+            result = ((EnemyParam *)actor->data)->exp;
             break;
         }
     }

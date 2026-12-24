@@ -9,10 +9,10 @@ extern "C" int Chara_GetStrength(Actor *actor)
     if (actor->data) {
         switch (Chara_GetKind(actor)) {
         case 1:
-            result = ((ActorParams *)actor->data)->f58;
+            result = ((ServantParam *)actor->data)->strength;
             break;
         case 2:
-            result = ((ActorParams *)actor->data)->f6;
+            result = ((EnemyParam *)actor->data)->strength;
             break;
         }
     }

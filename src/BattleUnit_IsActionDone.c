@@ -6,15 +6,15 @@ extern int BattleUnit_IsStateDone(BattleUnit *);
 int BattleUnit_IsActionDone(BattleUnit *unit)
 {
     int result = 1;
-    if (unit->f10C) {
-        result = (unit->f10C & 4) != 0;
+    if (unit->actionFlags) {
+        result = (unit->actionFlags & 4) != 0;
     } else {
         switch (unit->state) {
         case 6: {
             int allowed = 0;
             if (BattleMotion_IsLoop(unit->motionId)) {
                 allowed = 1;
-                if (unit->f11C == 1) allowed = unit->fadeFlags == 0;
+                if (unit->fadeKind == 1) allowed = unit->fadeFlags == 0;
             }
             result = allowed;
             break;

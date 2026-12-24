@@ -9,10 +9,10 @@ extern "C" int Chara_GetMagic(Actor *actor)
     if (actor->data) {
         switch (Chara_GetKind(actor)) {
         case 1:
-            result = ((ActorParams *)actor->data)->f64;
+            result = ((ServantParam *)actor->data)->magic;
             break;
         case 2:
-            result = ((ActorParams *)actor->data)->fC;
+            result = ((EnemyParam *)actor->data)->magic;
             break;
         }
     }

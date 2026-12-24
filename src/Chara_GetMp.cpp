@@ -1,6 +1,6 @@
+#include "game/actor_params.h"
 #include "game/actor.h"
 
-struct P { char pad[0x14]; short h; char p[0x50 - 0x16]; int w50; int w54; };
 
 extern "C" int Chara_GetKind(struct Actor *);
 extern "C" int Chara_GetMp(struct Actor *actor)
@@ -9,13 +9,13 @@ extern "C" int Chara_GetMp(struct Actor *actor)
     if (actor->data) {
         switch (Chara_GetKind(actor)) {
         case 0:
-            r = ((struct P *)actor->data)->h;
+            r = ((MasterParam *)actor->data)->mp;
             break;
         case 1:
-            r = ((struct P *)actor->data)->w54;
+            r = ((ServantParam *)actor->data)->mp;
             break;
         case 2:
-            r = ((struct P *)actor->data)->w54;
+            r = ((EnemyParam *)actor->data)->mp;
             break;
         }
     }

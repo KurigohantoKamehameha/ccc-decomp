@@ -9,8 +9,8 @@ int Chara_GetScaledMaxHp(Actor *actor)
     if (actor->data) {
         switch (Chara_GetKind(actor)) {
         case 1: {
-            ActorParams *p = (ActorParams *)actor->data;
-            result = p->max;
+            ServantParam *p = (ServantParam *)actor->data;
+            result = p->maxHp;
             if (Save_GetDifficulty() == 2 && !(p->flags & 1)) {
                 p->flags |= 1;
                 result = (int)((float)result * 1.25f);
@@ -18,7 +18,7 @@ int Chara_GetScaledMaxHp(Actor *actor)
             break;
         }
         case 2:
-            result = ((ActorParams *)actor->data)->max;
+            result = ((EnemyParam *)actor->data)->maxHp;
             break;
         }
     }

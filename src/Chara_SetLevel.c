@@ -1,20 +1,20 @@
+#include "game/actor_params.h"
 #include "game/actor.h"
 
-struct B { short f0; short f2; short f4; };
 
 int Chara_GetKind(struct Actor *);
 void Chara_SetLevel(struct Actor *actor, int v)
 {
-    if (!((struct B *)actor->data)) return;
+    if (!actor->data) return;
     switch (Chara_GetKind(actor)) {
     case 0:
-        ((struct B *)actor->data)->f2 = v;
+        ((MasterParam *)actor->data)->level = v;
         break;
     case 1:
-        ((struct B *)actor->data)->f4 = v;
+        ((ServantParam *)actor->data)->level = v;
         break;
     case 2:
-        ((struct B *)actor->data)->f4 = v;
+        ((EnemyParam *)actor->data)->level = v;
         break;
     }
 }

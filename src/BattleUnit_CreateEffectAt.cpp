@@ -16,8 +16,8 @@ void BattleUnit_CreateEffectAt(EventState *state, int id, int, int flags, float 
     BattleObject *object = 0;
     if (id != -1) object = EffectSystem_Create(id, 1);
     if (object) {
-        object->fEC = -1;
-        object->fF0 = 0;
+        object->bone = -1;
+        object->target = 0;
         object->x = x;
         object->y = y;
         object->z = z;
@@ -35,7 +35,7 @@ void BattleUnit_CreateEffectAt(EventState *state, int id, int, int flags, float 
             }
         }
         event.flags |= flags;
-        event.f08 = -1;
+        event.soundHandle = -1;
         state->events.push_back(event);
     }
 }

@@ -9,10 +9,10 @@ extern "C" int Chara_GetAgility(Actor *actor)
     if (actor->data) {
         switch (Chara_GetKind(actor)) {
         case 1:
-            result = ((ActorParams *)actor->data)->f60;
+            result = ((ServantParam *)actor->data)->agility;
             break;
         case 2:
-            result = ((ActorParams *)actor->data)->fA;
+            result = ((EnemyParam *)actor->data)->agility;
             break;
         }
     }

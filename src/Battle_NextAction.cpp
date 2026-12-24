@@ -43,7 +43,7 @@ int Battle_NextAction(Battle *battle)
             BattleUnit_TickEffects(u, 0);
             if (next)
                 BattleUnit_EndTurn(u);
-            u->f124C = 0;
+            u->hitCount = 0;
             u->damageTotal = 0;
             u->hitFlags = 0;
             battle->side[i].startHp = Chara_GetHp(u->actor);

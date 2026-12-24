@@ -9,10 +9,10 @@ extern "C" int Chara_GetEndurance(Actor *actor)
     if (actor->data) {
         switch (Chara_GetKind(actor)) {
         case 1:
-            result = ((ActorParams *)actor->data)->f5C;
+            result = ((ServantParam *)actor->data)->endurance;
             break;
         case 2:
-            result = ((ActorParams *)actor->data)->f8;
+            result = ((EnemyParam *)actor->data)->endurance;
             break;
         }
     }

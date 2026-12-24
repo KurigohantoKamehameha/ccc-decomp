@@ -1,6 +1,6 @@
-struct S1 { char pad0[0x6A]; short f6A; };
-extern "C" S1 *ServantParam_Ctor(S1 *p0)
+#include "game/actor_params.h"
+extern "C" ServantParam *ServantParam_Ctor(ServantParam *param)
 {
-    p0->f6A = 0;
-    return p0;
+    param->flags = 0;
+    return param;
 }
