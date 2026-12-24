@@ -13,7 +13,7 @@ extern "C" void DungeonMenu_DrawHelp(DungeonMenu *shop)
 {
     int part = Mob_FindPart(((Mob *)shop->mob)->layout, D_089BBAEC);
     if (part == -1) return;
-    switch (shop->fC0) {
+    switch (shop->helpMode) {
     case 1: {
         ItemParam *item = Item_GetOwnedInCategory(shop->itemRow, 1, 0);
         if (!item) return;
@@ -21,7 +21,7 @@ extern "C" void DungeonMenu_DrawHelp(DungeonMenu *shop)
         break;
     }
     case 2: {
-        int id = Master_GetEquipSkill(Actor_FindByKind(0), shop->chara, 1);
+        int id = Master_GetEquipSkill(Actor_FindByKind(0), shop->skillRow, 1);
         DungeonMenu_DrawTextAtPart(shop, ((Mob *)shop->mob), -1, part, 0.0f, 0.0f, ChaData_Text4(id), -1, 0);
         break;
     }

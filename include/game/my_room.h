@@ -6,11 +6,11 @@
 typedef struct MyRoomItem {
     const char *name;
     int part;
-    int f8;
-    int fC;
+    int part2;
+    int part3;
     int textId;
     int helpTextId;
-    float f18;
+    float offsetY;
     int costumeId;
 } MyRoomItem;
 
@@ -29,14 +29,14 @@ typedef struct MyRoom {
     char state[0x10];
     int step;
     int param[6];
-    unsigned char f13C;
+    unsigned char finished;
     char pad13D[0x3];
     Layout popup;
     char file[0xC];
     void *view;
     int mode;
     int page;
-    int f1B8;
+    int pendingResult;
     int result;
     MyRoomItem topItems[5];
     int topCount;
@@ -52,11 +52,11 @@ typedef struct MyRoom {
     int femaleItemCount;
     int params[11];
     unsigned char changed;
-    unsigned char f5E5;
-    unsigned char f5E6;
+    unsigned char glassPickerActive;
+    unsigned char legPickerActive;
     unsigned char viewerActive;
     unsigned char ready;
-    unsigned char f5E9;
+    unsigned char iconVisible;
     char pad5EA[0x2];
 } MyRoom;
 

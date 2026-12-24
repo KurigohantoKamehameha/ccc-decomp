@@ -9,20 +9,20 @@ extern "C" void MyRoom_SetPhase(void *, int);
 extern "C" void MyRoom_OpenCostumePage(struct MyRoom *s)
 {
     struct MyRoomParam r;
-    r.page = s->param[0];
-    r.f4 = s->param[1];
-    r.f8 = s->param[2];
-    r.fC = s->param[3];
-    r.f10 = s->param[4];
-    r.f14 = s->param[5];
-    r.f18 = s->f13C;
+    r.cursor = s->param[0];
+    r.nextCursor = s->param[1];
+    r.glassColumn = s->param[2];
+    r.glassRow = s->param[3];
+    r.legColumn = s->param[4];
+    r.legRow = s->param[5];
+    r.finished = s->finished;
     switch (g_Save.playerId) {
     case 0:
-        r.f4 = s->params[7];
+        r.nextCursor = s->params[7];
         s->page = 7;
         break;
     case 1:
-        r.f4 = s->params[9];
+        r.nextCursor = s->params[9];
         s->page = 9;
         break;
     }

@@ -9,10 +9,10 @@ struct Task {
     int bone;
     int target;
     unsigned short fF4;
-    unsigned short fF6;
+    unsigned short callbackFlags;
 };
 
-extern unsigned short D_08A1FA48;
+extern unsigned short g_EffectCallbackAfterFlag;
 void EffectBone_MoveParticles(void);
 void FieldEffect_Add(void);
 void FieldEffect_UpdateMode3(void);
@@ -39,7 +39,7 @@ struct Task *EffectSlots_Attach(int p0, int p1, int p2, int p3, float f0) {
         t->target = p0;
         switch (p3) {
         case 2:
-            t->fF6 |= D_08A1FA48;
+            t->callbackFlags |= g_EffectCallbackAfterFlag;
             t->updateCallback = (void *)EffectBone_MoveParticles;
             t->updateArg = 0;
             break;
@@ -60,7 +60,7 @@ struct Task *EffectSlots_Attach(int p0, int p1, int p2, int p3, float f0) {
             else { t->updateCallback = (void *)FieldEffect_UpdateMode6; t->updateArg = 0; }
             break;
         case 7:
-            t->fF6 |= D_08A1FA48;
+            t->callbackFlags |= g_EffectCallbackAfterFlag;
             if (sub) { t->updateCallback = (void *)FieldEffect_UpdateMode7; t->updateArg = &sub->time; }
             else { t->updateCallback = (void *)FieldEffect_UpdateMode7; t->updateArg = 0; }
             break;

@@ -6,8 +6,8 @@
 typedef struct DungeonHud {
     char pad0[0x44];
     void *vtable;
-    void *layout;
-    void *mob;
+    void *statusMob;
+    void *logMob;
     char pad50[0x100];
     int minimapFlags;
     char pad154[0x8];
@@ -38,7 +38,7 @@ typedef struct DungeonHud {
     int messageIds[32];
     int currentMessageId;
     int messageWrite;
-    int f2698;
+    int messageTimer;
     int messageCount;
     int messageTime;
     int state;

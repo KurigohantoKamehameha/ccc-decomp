@@ -309,6 +309,7 @@ src/AreaRoute_Open.cpp	088BD5BC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/AreaRoute_ReleasePack.cpp	088BD868	SNC 1.2.7503.0	-O2 -Xc=cp
 src/AreaRoute_RequestPack.cpp	088BD728	SNC 1.2.7503.0	-O2 CPP
 src/AreaRoute_Update.cpp	088BD904	SNC 1.2.7503.0	-O2 CPP
+src/AreaRoute_UpdateStub.cpp	088BD8C0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/AreaShape_Add.cpp	088DB238	SNC 1.2.7503.0	-O2 -Xc=cp
 src/AreaShape_Delete.cpp	088DB2B4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/AreaShape_DeleteAll.cpp	088DB264	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -1524,6 +1525,7 @@ src/DayEnd_IsDone.cpp	088BFEB8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/DayEnd_IsState.cpp	089A4400	SNC 1.2.7503.0	-O2 CPP
 src/DayEnd_LoadAssets.c	088C007C	SNC 1.2.7503.0	-O2
 src/DayEnd_Open.cpp	088BFE20	SNC 1.2.7503.0	-O2 CPP
+src/DayEnd_OpenedStub.cpp	088C0220	SNC 1.2.7503.0	-O2 -Xc=cp
 src/DayEnd_SetDone.cpp	088C02BC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/DayEnd_SetPhase.cpp	089A43BC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/DayEnd_SetState.cpp	089A437C	SNC 1.2.7503.0	-O2 CPP
@@ -3045,12 +3047,17 @@ src/HuntingGet_RequestPack.c	088C49C8	SNC 1.2.7503.0	-O2
 src/HuntingGet_SetFlag2.cpp	088C485C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/HuntingGet_Unload.cpp	088C4A54	SNC 1.2.7503.0	-O2 -Xc=cp
 src/HuntingGet_Update.cpp	088C4E5C	SNC 1.2.7503.0	-O2 CPP
+src/HuntingHud_ClearHidden.cpp	088C4104	SNC 1.2.7503.0	-O2 -Xc=cp
 src/HuntingHud_Close.cpp	088C4058	SNC 1.2.7503.0	-O2 CPP
 src/HuntingHud_Ctor.cpp	088C4150	SNC 1.2.7503.0	-O2 -Xc=cp
 src/HuntingHud_Draw.cpp	088C422C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/HuntingHud_DrawCounts.cpp	088C4248	SNC 1.2.7503.0	-O2 CPP
 src/HuntingHud_Dtor.cpp	088C418C	SNC 1.2.7503.0	-O2 CPP
+src/HuntingHud_Hide.cpp	088C40DC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/HuntingHud_SetHidden.cpp	088C412C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/HuntingHud_Show.cpp	088C40B8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/HuntingHud_Start.cpp	088C41E8	SNC 1.2.7503.0	-O2 -Xc=cp
+src/HuntingHud_UpdateStub.cpp	088C4224	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Hunting_LoadAssets.cpp	088C3F48	SNC 1.2.7503.0	-O2 CPP
 src/Hunting_LoadAssets2.c	088C4BC0	SNC 1.2.7503.0	-O2
 src/Hunting_RequestPack.cpp	088C4880	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -4166,6 +4173,7 @@ src/MyRoom_OpenPage5.cpp	088CE328	SNC 1.2.7503.0	-O2 CPP
 src/MyRoom_PlayMotion.c	088CD828	SNC 1.2.7503.0	-O2
 src/MyRoom_ReturnToPage4.cpp	088CE3C0	SNC 1.2.7503.0	-O2 CPP
 src/MyRoom_ReturnToPage4Alt.cpp	088CE458	SNC 1.2.7503.0	-O2 CPP
+src/MyRoom_SetIconVisible.cpp	088CD81C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/MyRoom_SetParam.cpp	089A4908	SNC 1.2.7503.0	-O2 CPP
 src/MyRoom_SetPhase.cpp	089A4900	SNC 1.2.7503.0	-O2 -Xc=cp
 src/MyRoom_SetState.cpp	089A48C0	SNC 1.2.7503.0	-O2 CPP
@@ -4175,6 +4183,7 @@ src/MyRoom_StartClose.cpp	088CDFEC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/MyRoom_StartOpen.cpp	088CDDB0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/MyRoom_StateRefEquals.cpp	089A49D4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/MyRoom_Unload.cpp	088CDDE0	SNC 1.2.7503.0	-O2 CPP
+src/MyRoom_UnloadTrap.cpp	088CDEE4	SNC 1.2.7503.0	-O0 -Xc=cp
 src/MyRoom_Update.cpp	088CFCD4	SNC 1.2.7503.0	-O2 CPP
 src/MyRoom_UpdateOpen.cpp	088D0EC0	SNC 1.2.7503.0	-O2 CPP
 src/MyRoom_UpdateSelect.cpp	088D1330	SNC 1.2.7503.0	-O2 CPP
@@ -6397,15 +6406,6 @@ src/func_08806D18.c	08806D18	SNC 1.2.7503.0	-O2
 src/func_0881037C.cpp	0881037C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0881F7B8.cpp	0881F7B8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08821E40.cpp	08821E40	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088BD8C0.cpp	088BD8C0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088C0220.cpp	088C0220	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088C40B8.cpp	088C40B8	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088C40DC.cpp	088C40DC	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088C4104.cpp	088C4104	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088C412C.cpp	088C412C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088C4224.cpp	088C4224	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088CD81C.cpp	088CD81C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088CDEE4.cpp	088CDEE4	SNC 1.2.7503.0	-O0 -Xc=cp
 src/func_088D92B4.cpp	088D92B4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088DAA60.cpp	088DAA60	SNC 1.2.7503.0	-O0 -Xc=cp
 src/func_088DAF94.cpp	088DAF94	SNC 1.2.7503.0	-O0 -Xc=cp

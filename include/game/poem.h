@@ -10,24 +10,22 @@ typedef struct Poem {
     unsigned char done;
     char pad35[0xF];
     void *vtable;
-    char pad48[0x8];
-    Layout layout;
-    char state[0x10];
-    int fC0;
-    char padC4[0x9];
-    unsigned char fCD;
-    char padCE[0x2];
-    void * file;
-    char padD4[0x3C];
-    char voicePlayer[0x30];
+    char lightSource[8];
+    Layout title;
+    Layout poem;
+    char fade[0x30];
     int phase;
     int kind;
-    char pad148[0x10];
+    void *effectPacks[2];
+    void *startEffect;
+    char pad154[0x4];
     int step;
     int count;
     int voice;
     int delay;
-    char pad168[0x4];
+    unsigned char finished;
+    unsigned char ownsEffects;
+    char pad16A[0x2];
 } Poem;
 
 #endif

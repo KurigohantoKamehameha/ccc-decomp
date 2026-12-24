@@ -52,6 +52,6 @@ if (img2) Gfx_DrawSprite(q.x - 240.0f + 136.0f + 240.0f + 123.0f + (float)img2->
         part = Mob_FindPart((((Mob *)s->mob)->layout), D_089BBB0C);
         if (part != -1) DungeonMenu_DrawTextAtPart(s, ((Mob *)s->mob), 15, part, 0.0f, 0.0f, D_089A7898, 0xFFF0F0F0, 16);
     }
-    if (s->itemCount) ScrollBar_Draw(s->f100);
+    if (s->itemCount) ScrollBar_Draw(s->scrollBar);
 }
 }

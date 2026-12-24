@@ -7,7 +7,7 @@
 
 typedef struct DayEnd {
     char pad0[0x10];
-    int f10;
+    int phase;
     char pad14[0x20];
     unsigned char done;
     char pad35[0xF];
@@ -17,8 +17,8 @@ typedef struct DayEnd {
     char state[0x10];
     int step;
     char padC4[0x4];
-    int fC8;
-    unsigned char fCC;
+    int seHandle;
+    unsigned char finished;
     char padCD[0x3];
 } DayEnd;
 

@@ -1,4 +1,4 @@
-typedef struct S { char p[0x48]; void *f48; char p4C[0xB0 - 0x4C]; void *fB0; int fB4, fB8; } S;
+typedef struct S { char p[0x48]; void *step; char p4C[0xB0 - 0x4C]; void *targetRow; int row, previousRow; } S;
 extern void *D_08A29524;
 extern void FieldUi_Disable(int);
 extern void Field_RunScript(int);
@@ -11,10 +11,10 @@ int Select_Show(void)
     FieldUi_Disable(0);
     Field_RunScript(2);
     Task_SetEnabled(D_08A29524, 1);
-    ((S *)D_08A29524)->f48 = 0;
-    ((S *)D_08A29524)->fB0 = Select_GetCurrentArea(D_08A29524);
-    ((S *)D_08A29524)->fB4 = 0;
-    ((S *)D_08A29524)->fB8 = 0;
+    ((S *)D_08A29524)->step = 0;
+    ((S *)D_08A29524)->targetRow = Select_GetCurrentArea(D_08A29524);
+    ((S *)D_08A29524)->row = 0;
+    ((S *)D_08A29524)->previousRow = 0;
     Select_PositionCursor(D_08A29524, 0);
     return 1;
 }

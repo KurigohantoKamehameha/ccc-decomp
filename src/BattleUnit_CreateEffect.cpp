@@ -6,7 +6,7 @@ void Effect_Delete(BattleObject *);
 BattleObject *EffectSystem_Create(int, int);
 
 int BattleUnit_PlaceEffect(EventState *, BattleObject *, int, int, int);
-extern unsigned short D_08A1FA48;
+extern unsigned short g_EffectCallbackAfterFlag;
 int EffectBone_MoveParticles(void *);
 int EffectBone_FollowActor(void *);
 int EffectBone_Follow(void *);
@@ -34,7 +34,7 @@ void BattleUnit_CreateEffect(EventState *state, int id, int slot, int target, in
             event.flags |= 2;
         } else if (mode == 2) {
             event.flags |= 0x10;
-            object->fF6 |= D_08A1FA48;
+            object->callbackFlags |= g_EffectCallbackAfterFlag;
             object->callback = EffectBone_MoveParticles;
             object->updateArg = 0;
         } else if (mode == 3) {

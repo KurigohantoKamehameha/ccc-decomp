@@ -4,7 +4,7 @@
 
 typedef struct {
     char pad00[0x54];
-    int f54;
+    int circlePressed;
 } Pad;
 extern "C" {
 extern void *g_Sound;
@@ -16,7 +16,7 @@ extern void Task_SetEnabled(Choice *, int);
 extern void MenuIndicator_Release(void *);
 }
 static inline bool Pad_Check(Pad *p) {
-    return p->f54 == 0;
+    return p->circlePressed == 0;
 }
 static inline void PlaySe(int id, int b) {
     Sound_PlaySeIndex(g_Sound, id, b, 0, 0x7F, 0x40);

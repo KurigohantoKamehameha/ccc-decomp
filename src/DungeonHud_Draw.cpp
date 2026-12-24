@@ -1,7 +1,7 @@
 #include "game/asset_selection.h"
 #include "game/save.h"
 #include "game/dungeon_hud.h"
-struct Layout { int f0; void *f4; };
+struct Layout { int flags; void *layout; };
 
 extern "C" {
 extern char D_089BBD48[];
@@ -28,11 +28,11 @@ void DungeonHud_Draw(DungeonHud *m)
     if (m->flags & 0x20)
         return;
     if (!(m->flags & 4)) {
-        int idx = LayoutMob_FindPart(((Layout *)m->layout), D_089BBD48);
+        int idx = LayoutMob_FindPart(((Layout *)m->statusMob), D_089BBD48);
         AssetSelection sel;
         sel = SgList_GetCurrent();
-        LayoutMob_ShowPart(((Layout *)m->layout), idx, sel.unlocked);
-        Mob_Draw(((Layout *)m->layout)->f4, 0, 0.0f, 0.0f);
+        LayoutMob_ShowPart(((Layout *)m->statusMob), idx, sel.unlocked);
+        Mob_Draw(((Layout *)m->statusMob)->layout, 0, 0.0f, 0.0f);
         DungeonHud_DrawCounters(m);
         SgEntry_Dtor(&sel, 2);
     }

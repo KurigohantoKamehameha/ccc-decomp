@@ -15,11 +15,11 @@ void DayEnd_UpdateOpen(DayEnd *o)
         Layout_Setup(&o->layout, 0x43D, 0x43D, 0x271, 1, 1);
         Layout_SetPartNamed(&o->layout, D_089BBC48, 0x134000C);
         Layout_PlayMotion(&o->layout, 0, 1, 0);
-        o->fC8 = Se_Play(0x1BE);
+        o->seHandle = Se_Play(0x1BE);
         DayEnd_SetPhase(o->state, 1);
         break;
     case 1:
-        if (Layout_IsMotionStop(&o->layout) == 1 && !Se_IsPlaying(o->fC8))
+        if (Layout_IsMotionStop(&o->layout) == 1 && !Se_IsPlaying(o->seHandle))
             DayEnd_SetState(o->state, D_089BBBD0, 0);
         break;
     }

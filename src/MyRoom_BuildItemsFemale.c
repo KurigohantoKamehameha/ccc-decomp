@@ -1,9 +1,9 @@
 #include "game/my_room.h"
 #include "game/save.h"
 struct EntryC {
-    int f0;
-    int f4;
-    int f8;
+    int part;
+    int part2;
+    int part3;
 };
 
 extern const char *D_08A295A0[6];
@@ -23,10 +23,10 @@ void MyRoom_BuildItemsFemale(struct MyRoom *s) {
             s->femaleItems[idx].textId = id1;
             s->femaleItems[idx].helpTextId = id2;
             s->femaleItems[idx].name = D_08A295A0[0];
-            s->femaleItems[idx].part = D_089BCF78[0].f0;
-            s->femaleItems[idx].f8 = D_089BCF78[0].f4;
-            s->femaleItems[idx].fC = D_089BCF78[0].f8;
-            s->femaleItems[idx].f18 = y;
+            s->femaleItems[idx].part = D_089BCF78[0].part;
+            s->femaleItems[idx].part2 = D_089BCF78[0].part2;
+            s->femaleItems[idx].part3 = D_089BCF78[0].part3;
+            s->femaleItems[idx].offsetY = y;
             s->femaleItems[idx].costumeId = 0x20;
             idx++;
         } else {
@@ -38,10 +38,10 @@ void MyRoom_BuildItemsFemale(struct MyRoom *s) {
             s->femaleItems[idx].textId = id1;
             s->femaleItems[idx].helpTextId = id2;
             s->femaleItems[idx].name = D_08A295A0[1];
-            s->femaleItems[idx].part = D_089BCF78[1].f0;
-            s->femaleItems[idx].f8 = D_089BCF78[1].f4;
-            s->femaleItems[idx].fC = D_089BCF78[1].f8;
-            s->femaleItems[idx].f18 = y;
+            s->femaleItems[idx].part = D_089BCF78[1].part;
+            s->femaleItems[idx].part2 = D_089BCF78[1].part2;
+            s->femaleItems[idx].part3 = D_089BCF78[1].part3;
+            s->femaleItems[idx].offsetY = y;
             s->femaleItems[idx].costumeId = 0x21;
             idx++;
         } else {
@@ -53,10 +53,10 @@ void MyRoom_BuildItemsFemale(struct MyRoom *s) {
             s->femaleItems[idx].textId = id1;
             s->femaleItems[idx].helpTextId = id2;
             s->femaleItems[idx].name = D_08A295A0[2];
-            s->femaleItems[idx].part = D_089BCF78[2].f0;
-            s->femaleItems[idx].f8 = D_089BCF78[2].f4;
-            s->femaleItems[idx].fC = D_089BCF78[2].f8;
-            s->femaleItems[idx].f18 = y;
+            s->femaleItems[idx].part = D_089BCF78[2].part;
+            s->femaleItems[idx].part2 = D_089BCF78[2].part2;
+            s->femaleItems[idx].part3 = D_089BCF78[2].part3;
+            s->femaleItems[idx].offsetY = y;
             s->femaleItems[idx].costumeId = 0x22;
             idx++;
         } else {
@@ -68,10 +68,10 @@ void MyRoom_BuildItemsFemale(struct MyRoom *s) {
             s->femaleItems[idx].textId = id1;
             s->femaleItems[idx].helpTextId = id2;
             s->femaleItems[idx].name = D_08A295A0[3];
-            s->femaleItems[idx].part = D_089BCF78[3].f0;
-            s->femaleItems[idx].f8 = D_089BCF78[3].f4;
-            s->femaleItems[idx].fC = D_089BCF78[3].f8;
-            s->femaleItems[idx].f18 = y;
+            s->femaleItems[idx].part = D_089BCF78[3].part;
+            s->femaleItems[idx].part2 = D_089BCF78[3].part2;
+            s->femaleItems[idx].part3 = D_089BCF78[3].part3;
+            s->femaleItems[idx].offsetY = y;
             s->femaleItems[idx].costumeId = 0x23;
             idx++;
         } else {
@@ -83,10 +83,10 @@ void MyRoom_BuildItemsFemale(struct MyRoom *s) {
             s->femaleItems[idx].textId = id1;
             s->femaleItems[idx].helpTextId = id2;
             s->femaleItems[idx].name = D_08A295A0[4];
-            s->femaleItems[idx].part = D_089BCF78[4].f0;
-            s->femaleItems[idx].f8 = D_089BCF78[4].f4;
-            s->femaleItems[idx].fC = D_089BCF78[4].f8;
-            s->femaleItems[idx].f18 = y;
+            s->femaleItems[idx].part = D_089BCF78[4].part;
+            s->femaleItems[idx].part2 = D_089BCF78[4].part2;
+            s->femaleItems[idx].part3 = D_089BCF78[4].part3;
+            s->femaleItems[idx].offsetY = y;
             s->femaleItems[idx].costumeId = 0x24;
             idx++;
         } else {
@@ -98,10 +98,10 @@ void MyRoom_BuildItemsFemale(struct MyRoom *s) {
     s->femaleItems[idx].textId = id1;
     s->femaleItems[idx].helpTextId = id2;
     s->femaleItems[idx].name = D_08A295A0[5];
-    s->femaleItems[idx].part = D_089BCF78[5].f0;
-    s->femaleItems[idx].f8 = D_089BCF78[5].f4;
-    s->femaleItems[idx].fC = D_089BCF78[5].f8;
-    s->femaleItems[idx].f18 = y;
+    s->femaleItems[idx].part = D_089BCF78[5].part;
+    s->femaleItems[idx].part2 = D_089BCF78[5].part2;
+    s->femaleItems[idx].part3 = D_089BCF78[5].part3;
+    s->femaleItems[idx].offsetY = y;
     s->femaleItems[idx].costumeId = 0x25;
     s->femaleItemCount = idx + 1;
 }

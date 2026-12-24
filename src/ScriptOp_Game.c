@@ -133,10 +133,10 @@ void DungeonHud_PushLog(int a, char *b, int c, int d, int e);
 int AreaTitle_Open();
 int AreaTitle_Get();
 int HuntingHud_Close();
-int func_088C40B8();
-int func_088C40DC();
-int func_088C4104();
-int func_088C412C();
+int HuntingHud_Show();
+int HuntingHud_Hide();
+int HuntingHud_ClearHidden();
+int HuntingHud_SetHidden();
 int HuntingGet_Open();
 int HuntingGet_IsOpen();
 int HuntingGet_IsWaiting();
@@ -163,7 +163,7 @@ void *MyRoom_Get(void);
 int MyRoom_GetResult();
 int MyRoom_IsChanged();
 int MyRoom_ClearChanged();
-void func_088CD81C(void *o, unsigned char a);
+void MyRoom_SetIconVisible(void *o, unsigned char a);
 void MyRoom_PlayMotion(void *o, int a, unsigned char b, unsigned char c);
 int MyRoom_CheckMotionStop();
 int Poem_Start();
@@ -436,7 +436,7 @@ int *ScriptOp_Game(Script *s)
         {
             int v = s->pc[1];
             void *o = MyRoom_Get();
-            if (o) func_088CD81C(o, v != 0);
+            if (o) MyRoom_SetIconVisible(o, v != 0);
         }
         s->pc += 2;
         break;
@@ -636,11 +636,11 @@ int *ScriptOp_Game(Script *s)
         s->pc += 1;
         break;
     case 103:
-        func_088C4104();
+        HuntingHud_ClearHidden();
         s->pc += 1;
         break;
     case 104:
-        func_088C412C();
+        HuntingHud_SetHidden();
         s->pc += 1;
         break;
     case 105:
@@ -652,11 +652,11 @@ int *ScriptOp_Game(Script *s)
         s->pc += 1;
         break;
     case 107:
-        func_088C40B8();
+        HuntingHud_Show();
         s->pc += 1;
         break;
     case 108:
-        func_088C40DC();
+        HuntingHud_Hide();
         s->pc += 1;
         break;
     case 110:

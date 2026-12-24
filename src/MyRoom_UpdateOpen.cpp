@@ -13,7 +13,7 @@ extern "C" { void *Mem_New(unsigned); void *CharaViewer_Ctor(void *); }
 struct Obj { char p[0x80]; Obj() { CharaViewer_Ctor(this); } static void *operator new(unsigned n) { return Mem_New(n); } };
 struct Info { int a, b, c, d, e, f; unsigned char g; Info(const Info &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), f(o.f), g(o.g) {} };
 struct SM { char p[16]; int v; Info m; };
-struct C { char p[80]; L a, b; SM sm; Ind ind; char q[0xC]; Obj *f1AC; char r[0x438]; char f5E8; };
+struct C { char p[80]; L a, b; SM sm; Ind ind; char q[0xC]; Obj *view; char r[0x438]; char ready; };
 
 extern "C" { extern Save g_Save; extern const PMF MyRoom_UpdateSelect_method; extern const char D_089BD0E4[], D_089BD0F0[], D_089BD0C8[], D_089BD0F8[], D_089BD100[], D_089BCF48[], D_089BCEE8[], D_089BCF00[], D_089BCF18[], D_089BCF30[], D_089BD108[], D_089BD110[]; void MyRoom_SetPhase(SM *, int); void MyRoom_SetState(SM *, PMF, bool); }
 extern "C" void MyRoom_UpdateOpen(C *c)
@@ -22,7 +22,7 @@ extern "C" void MyRoom_UpdateOpen(C *c)
     switch (c->sm.v) {
     case 0: {
         Vec2A p;
-        c->f1AC = new Obj;
+        c->view = new Obj;
         Layout_Setup(&c->a, 0x442, 0x442, 0x299, 0, true);
         Layout_PlayMotion(&c->a, 0, 1, 0);
         NamedId t[5] = { { D_089BD0E4, 0x134000C }, { D_089BD0F0, 0x134000C }, { D_089BD0C8, 0x134000C }, { D_089BD0F8, 0x1340011 }, { D_089BD100, 0x134000C } };
@@ -58,7 +58,7 @@ extern "C" void MyRoom_UpdateOpen(C *c)
     }
     case 1:
         if (Layout_IsMotionStop(&c->a)) {
-            c->f5E8 = 1;
+            c->ready = 1;
             MyRoom_SetState(&c->sm, MyRoom_UpdateSelect_method, 0);
         }
         break;

@@ -15,7 +15,7 @@ struct Obj {
     int drawCallback;
     void *updateArg;
     char padE8[0xE];
-    unsigned short fF6;
+    unsigned short callbackFlags;
     char padF8[0xC];
     float timeScale;
 };
@@ -29,7 +29,7 @@ int EffectTrack_Update(struct EffectTrack *, unsigned int, int, float);
 void Effect_FreeTracks(struct Obj *);
 void Effect_Delete(struct Obj *);
 void Effect_Update(struct Obj *o, float dt) {
-    if (o->cb && !(o->fF6 & 1)) {
+    if (o->cb && !(o->callbackFlags & 1)) {
         if (!o->cb(o, o->updateArg)) return;
     }
     if (o->trackCount && !(o->flags & 0x2000)) {
@@ -63,7 +63,7 @@ void Effect_Update(struct Obj *o, float dt) {
         }
         o->time += dt;
     }
-    if (o->cb && (o->fF6 & 1)) {
+    if (o->cb && (o->callbackFlags & 1)) {
         o->cb(o, o->updateArg);
     }
 }

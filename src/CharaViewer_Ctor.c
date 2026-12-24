@@ -11,11 +11,11 @@ CharaViewer *CharaViewer_Ctor(CharaViewer *o)
     o->scaleX = 1.5f;
     o->scaleY = 1.5f;
     o->scaleZ = 1.5f;
-    o->f5C = 1.0f;
+    o->scaleW = 1.0f;
     o->x = 350.0f;
     o->y = 10.0f;
     o->z = 0.0f;
-    o->f6C = 1.0f;
+    o->w = 1.0f;
     o->angle = 0.0f;
     o->active = 0;
     List_PushBack(g_TaskList, o);

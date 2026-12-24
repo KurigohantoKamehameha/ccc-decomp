@@ -4,8 +4,8 @@
 struct Msg { int a; int b; unsigned char c; Msg(const Msg &o) : a(o.a), b(o.b), c(o.c) {} };
 struct SM { char p[16]; int v; Msg m; };
 
-struct Ent { char p[96]; int f60, f64, f68, f6C, f70, f74, f78; char q[16]; int f8C; };
-struct C { char p[80]; Layout a, b; SM sm; char q[0x2F0 - 0x130]; float f2F0, f2F4; char r[20]; int f30C, f310, f314; };
+struct Ent { char p[96]; int chapter, area, clearedArea, altArea, altClearedArea, entry, clearedEntry; char q[16]; int altFlag; };
+struct C { char p[80]; Layout a, b; SM sm; char q[0x2F0 - 0x130]; float scrollX, scrollY; char r[20]; int requestArea, requestEntry, chapter; };
 extern "C" {
 extern const MethodPtr DungeonSelect_UpdateOpen_method;
 extern const char D_089BCAA0[1];
@@ -46,11 +46,11 @@ extern "C" void DungeonSelect_UpdateSelect(C *c)
                 Ent *e = DungeonSelect_GetFloor(c, g.a);
                 if (e) {
                     DungeonSelect_RefreshFloors(c, g.a);
-                    if (c->f314 != e->f60) {
+                    if (c->chapter != e->chapter) {
                         int back = 0;
-                        if (e->f60 < c->f314) back = 1;
-                        c->f314 = e->f60;
-                        if (back == 1) c->f2F4 = c->f314 * -40.0f;
+                        if (e->chapter < c->chapter) back = 1;
+                        c->chapter = e->chapter;
+                        if (back == 1) c->scrollY = c->chapter * -40.0f;
                         Layout_PlayMotion(&c->a, 1, 1, back);
                         Layout_ResetStep(&c->a);
                         DungeonSelect_SetPhase(&c->sm, 4);
@@ -63,8 +63,8 @@ extern "C" void DungeonSelect_UpdateSelect(C *c)
         if (Layout_IsMotionStopAt(&c->a, 1)) {
             Layout_PlayMotion(&c->a, 1, 1, 0);
             Layout_SetStep(&c->a, 0);
-            if (c->f314 > 0) c->f2F4 = c->f314 * -40.0f;
-            else if (c->f314 == 0) c->f2F4 = 0.0f;
+            if (c->chapter > 0) c->scrollY = c->chapter * -40.0f;
+            else if (c->chapter == 0) c->scrollY = 0.0f;
             DungeonSelect_SetPhase(&c->sm, 0);
         }
         break;
@@ -78,10 +78,10 @@ extern "C" void DungeonSelect_UpdateSelect(C *c)
         } else if (MenuInput_IsCirclePressed(3)) {
             Ent *e = DungeonSelect_GetFloor(c, g.a);
             if (e) {
-                int v = g.b == 0 ? e->f64 : e->f68;
-                if (Flag_Get(e->f8C)) v = g.b == 0 ? e->f6C : e->f70;
-                c->f30C = v;
-                c->f310 = g.b == 0 ? e->f74 : e->f78;
+                int v = g.b == 0 ? e->area : e->clearedArea;
+                if (Flag_Get(e->altFlag)) v = g.b == 0 ? e->altArea : e->altClearedArea;
+                c->requestArea = v;
+                c->requestEntry = g.b == 0 ? e->entry : e->clearedEntry;
                 DungeonSelect_SetState(&c->sm, DungeonSelect_UpdateOpen_method, 0);
             }
             DungeonSelect_SetState(&c->sm, DungeonSelect_UpdateOpen_method, 0);
@@ -96,6 +96,6 @@ extern "C" void DungeonSelect_UpdateSelect(C *c)
         }
         break;
     }
-    Layout_SetPartOffsetNamed(&c->a, D_089BCAA0, &c->f2F0);
+    Layout_SetPartOffsetNamed(&c->a, D_089BCAA0, &c->scrollX);
     DungeonSelect_SetParam(&c->sm, &g);
 }

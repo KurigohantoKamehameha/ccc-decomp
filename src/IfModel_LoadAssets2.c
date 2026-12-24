@@ -5,7 +5,7 @@ typedef struct O O;
 struct X
 {
   char p[0x1C];
-  int *f1C;
+  int *packs;
 };
 struct O
 {
@@ -51,9 +51,9 @@ void IfModel_LoadAssets2(struct O *o)
   Mob_SetFrame(LayoutRes_Get(o->layoutId, 1), o->bank);
   Mob_SetPriority(LayoutRes_Get(o->layoutId, 1), o->priority);
   o->mob = Mob_CreateOrFail(1, LayoutRes_Get(o->layoutId, 1), -1, 0, 0);
-  *o->mob->f1C = 0x1C;
+  *o->mob->packs = 0x1C;
   if (o->mob)
   {
-    *o->mob->f1C = 0x1C;
+    *o->mob->packs = 0x1C;
   }
 }

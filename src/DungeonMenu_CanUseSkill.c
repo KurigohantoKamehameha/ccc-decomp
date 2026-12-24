@@ -7,7 +7,7 @@ extern int DungeonMenu_CanApplyEffect(DungeonMenu *, int, int);
 int DungeonMenu_CanUseSkill(DungeonMenu *s, int id)
 {
     void *actor = Actor_FindByKind(0);
-    int selected = s->chara;
+    int selected = s->skillRow;
     void *skill;
     int first, second;
     if (id >= 0)

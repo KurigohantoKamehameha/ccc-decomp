@@ -5,7 +5,7 @@ extern "C" void AreaRoute_LoadAssets(AreaRoute *);
 extern "C" void Mob_Play(Mob *, int, int, int);
 extern "C" void Mob_Update(Mob *);
 extern "C" void Mob_UpdateParts(void *, int, int, int);
-extern "C" void func_088BD8C0(AreaRoute *);
+extern "C" void AreaRoute_UpdateStub(AreaRoute *);
 
 extern "C" void AreaRoute_Update(AreaRoute *a)
 {
@@ -36,7 +36,7 @@ extern "C" void AreaRoute_Update(AreaRoute *a)
         }
         Mob_Update(((Mob *)a->mob));
         Mob_UpdateParts(((Mob *)a->mob)->layout, 0, 0, 0);
-        if (a->step == 11) func_088BD8C0(a);
+        if (a->step == 11) AreaRoute_UpdateStub(a);
         break;
     }
 }

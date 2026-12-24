@@ -4,13 +4,13 @@
 #include "game/vec.h"
 
 typedef struct MyRoomParam {
-    int page;
-    int f4;
-    int f8;
-    int fC;
-    int f10;
-    int f14;
-    unsigned char f18;
+    int cursor;
+    int nextCursor;
+    int glassColumn;
+    int glassRow;
+    int legColumn;
+    int legRow;
+    unsigned char finished;
     char pad19[0x3];
 } MyRoomParam;
 

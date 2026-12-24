@@ -9,8 +9,8 @@ typedef struct DungeonMenu {
     void *mob;
     char pad4C[0x4];
     char indicator[108];
-    int fBC;
-    int fC0;
+    int tab;
+    int helpMode;
     char padC4[0x4];
     int itemCount;
     char padCC[0x4];
@@ -19,10 +19,10 @@ typedef struct DungeonMenu {
     char padD8[0x10];
     int skillCount;
     char padEC[0x4];
-    int chara;
+    int skillRow;
     int skillCursor;
     char padF8[0x8];
-    char f100[4];
+    char scrollBar[4];
     char pad104[0x8C];
     int area;
     int f194;

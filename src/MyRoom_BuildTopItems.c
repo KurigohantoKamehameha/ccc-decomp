@@ -18,9 +18,9 @@ void MyRoom_BuildTopItems(struct MyRoom *o) {
     o->topItems[n].helpTextId = 0x3E8;
     o->topItems[n].name = D_08A295A0[0];
     o->topItems[n].part = D_089BCF78[0].a;
-    o->topItems[n].f8 = D_089BCF78[0].b;
-    o->topItems[n].fC = D_089BCF78[0].c;
-    o->topItems[n].f18 = y;
+    o->topItems[n].part2 = D_089BCF78[0].b;
+    o->topItems[n].part3 = D_089BCF78[0].c;
+    o->topItems[n].offsetY = y;
     o->topItems[n].costumeId = 0;
     n++;
     if (MyRoom_HasFlag4A(o)) {
@@ -28,9 +28,9 @@ void MyRoom_BuildTopItems(struct MyRoom *o) {
         o->topItems[n].helpTextId = 0x3E9;
         o->topItems[n].name = D_08A295A0[1];
         o->topItems[n].part = D_089BCF78[1].a;
-        o->topItems[n].f8 = D_089BCF78[1].b;
-        o->topItems[n].fC = D_089BCF78[1].c;
-        o->topItems[n].f18 = y;
+        o->topItems[n].part2 = D_089BCF78[1].b;
+        o->topItems[n].part3 = D_089BCF78[1].c;
+        o->topItems[n].offsetY = y;
         o->topItems[n].costumeId = 1;
         n++;
     } else {
@@ -41,9 +41,9 @@ void MyRoom_BuildTopItems(struct MyRoom *o) {
         o->topItems[n].helpTextId = 0x3EA;
         o->topItems[n].name = D_08A295A0[2];
         o->topItems[n].part = D_089BCF78[2].a;
-        o->topItems[n].f8 = D_089BCF78[2].b;
-        o->topItems[n].fC = D_089BCF78[2].c;
-        o->topItems[n].f18 = y;
+        o->topItems[n].part2 = D_089BCF78[2].b;
+        o->topItems[n].part3 = D_089BCF78[2].c;
+        o->topItems[n].offsetY = y;
         o->topItems[n].costumeId = 2;
         n++;
     } else {
@@ -54,9 +54,9 @@ void MyRoom_BuildTopItems(struct MyRoom *o) {
         o->topItems[n].helpTextId = 0x3EB;
         o->topItems[n].name = D_08A295A0[3];
         o->topItems[n].part = D_089BCF78[3].a;
-        o->topItems[n].f8 = D_089BCF78[3].b;
-        o->topItems[n].fC = D_089BCF78[3].c;
-        o->topItems[n].f18 = y;
+        o->topItems[n].part2 = D_089BCF78[3].b;
+        o->topItems[n].part3 = D_089BCF78[3].c;
+        o->topItems[n].offsetY = y;
         o->topItems[n].costumeId = 3;
         n++;
     } else {
@@ -69,9 +69,9 @@ void MyRoom_BuildTopItems(struct MyRoom *o) {
     int f2 = flag & 0xFF; o->topItems[n].textId = f2 ? 5 : 4; o->topItems[n].helpTextId = f2 ? 0x3ED : 0x3EC;
     o->topItems[n].name = D_08A295A0[4];
     o->topItems[n].part = D_089BCF78[4].a;
-    o->topItems[n].f8 = D_089BCF78[4].b;
-    o->topItems[n].fC = D_089BCF78[4].c;
-    o->topItems[n].f18 = y;
+    o->topItems[n].part2 = D_089BCF78[4].b;
+    o->topItems[n].part3 = D_089BCF78[4].c;
+    o->topItems[n].offsetY = y;
     o->topItems[n].costumeId = 4;
     n++;
     o->topCount = n;

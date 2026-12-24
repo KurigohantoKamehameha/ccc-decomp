@@ -2,30 +2,30 @@
 #include "game/protos.h"
 struct Entry88 {
     char pad0[0x10];
-    int f10;
+    int priority;
     char pad14[0x173];
-    unsigned char f187;
+    unsigned char alpha;
     char pad188[0x48];
-    float f1D0;
-    float f1D4;
+    float x;
+    float y;
     char pad1D8[8];
 };
 struct Sub04 {
     char pad0[0x88];
-    struct Entry88 *f88;
+    struct Entry88 *parts;
 };
 struct Sub50 {
-    int f00;
-    struct Sub04 *f04;
+    int flags;
+    struct Sub04 *layout;
 };
 struct Slot {
-    struct Sub50 *f50;
-    int f54;
-    int f58;
-    int f5C;
+    struct Sub50 *mob;
+    int flags;
+    int amount;
+    int color;
     char pad60[0x10];
-    float f70;
-    float f74;
+    float x;
+    float y;
     char pad78[8];
 };
 struct Obj8C0 {
@@ -53,11 +53,11 @@ void DungeonDamage_Draw(struct Obj8C0 *a0) {
     for (i = 0; i < 5; i++) {
         int len, idx, j;
         int *tbl;
-        if ((a0->slots[i].f54 & 3) != 3) continue;
-        len = sprintf(buf, D_089BBC84, abs(a0->slots[i].f58));
-        if (a0->slots[i].f58 < 0) {
+        if ((a0->slots[i].flags & 3) != 3) continue;
+        len = sprintf(buf, D_089BBC84, abs(a0->slots[i].amount));
+        if (a0->slots[i].amount < 0) {
             tbl = t2;
-        } else if (a0->slots[i].f54 & 4) {
+        } else if (a0->slots[i].flags & 4) {
             tbl = t1;
         } else {
             tbl = t0;
@@ -65,8 +65,8 @@ void DungeonDamage_Draw(struct Obj8C0 *a0) {
         if (len > 4) len = 4;
         j = 0;
         for (idx = 4 - len; idx < 4; idx++) {
-            struct Entry88 *s = &a0->slots[i].f50->f04->f88[idx];
-            float x = a0->slots[i].f70 + s->f1D0 + 16.0f; float y = a0->slots[i].f74 + s->f1D4 + 16.0f - 32.0f; unsigned int col = (s->f187 << 24) | (((a0->slots[i].f5C >> 16) & 0xFF) << 16) | (((a0->slots[i].f5C >> 8) & 0xFF) << 8) | (a0->slots[i].f5C & 0xFF); Gfx_DrawSprite(col, 0, 0, tbl[buf[j] - '0'], 0, s->f10, x, y, 1.0f, 1.0f, 0.0f);
+            struct Entry88 *s = &a0->slots[i].mob->layout->parts[idx];
+            float x = a0->slots[i].x + s->x + 16.0f; float y = a0->slots[i].y + s->y + 16.0f - 32.0f; unsigned int col = (s->alpha << 24) | (((a0->slots[i].color >> 16) & 0xFF) << 16) | (((a0->slots[i].color >> 8) & 0xFF) << 8) | (a0->slots[i].color & 0xFF); Gfx_DrawSprite(col, 0, 0, tbl[buf[j] - '0'], 0, s->priority, x, y, 1.0f, 1.0f, 0.0f);
             j++;
         }
     }

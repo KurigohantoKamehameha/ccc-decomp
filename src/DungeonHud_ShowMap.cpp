@@ -4,8 +4,8 @@ struct S2;
 struct S3;
 struct S4;
 
-struct S2 { char pad0[0x4]; S3* f4; };
-struct S3 { char pad0[0x88]; S4* f88; };
-struct S4 { char pad0[0x14A0]; int f14A0; };
+struct S2 { char pad0[0x4]; S3* layout; };
+struct S3 { char pad0[0x88]; S4* parts; };
+struct S4 { char pad0[0x14A0]; int mapPartFlags; };
 extern "C" DungeonHud* g_DungeonHud;
-extern "C" void DungeonHud_ShowMap(void){ if (g_DungeonHud == 0) { return; } g_DungeonHud->flags = (g_DungeonHud->flags & -3); if ((g_DungeonHud->flags & 0x8) != 0) { return; } ((S2 *)g_DungeonHud->layout)->f4->f88->f14A0 = (((S2 *)g_DungeonHud->layout)->f4->f88->f14A0 & -5); return; }
+extern "C" void DungeonHud_ShowMap(void){ if (g_DungeonHud == 0) { return; } g_DungeonHud->flags = (g_DungeonHud->flags & -3); if ((g_DungeonHud->flags & 0x8) != 0) { return; } ((S2 *)g_DungeonHud->statusMob)->layout->parts->mapPartFlags = (((S2 *)g_DungeonHud->statusMob)->layout->parts->mapPartFlags & -5); return; }

@@ -2,7 +2,7 @@
 #include "game/mob.h"
 
 struct Sel {
-    int f0, f4, f8, fC;
+    int group, level, value, flags;
     ~Sel();
 };
 extern "C" {
@@ -47,7 +47,7 @@ extern "C" void DayResult_SetupMob(DayResult *o)
     DayResult_SetNumberDigits(o);
     Sel s = SgList_GetCurrent();
     int a = -1, b = -1, c = -1, d = -1;
-    switch (s.f8) {
+    switch (s.value) {
         case -1: a = 0x11B0001;
         d = 0x11B0033;
         b = 0x11B001B;
@@ -145,7 +145,7 @@ extern "C" void DayResult_SetupMob(DayResult *o)
     Set(o, D_089BC624, b);
     Set(o, D_089BC62C, c);
     int e = -1;
-    switch (s.f0) {
+    switch (s.group) {
         case 0: e = 0x11B0013;
         break;
         case 1: e = 0x11B0014;
@@ -164,7 +164,7 @@ extern "C" void DayResult_SetupMob(DayResult *o)
     }
     Set(o, D_089BC634, e);
     int g = -1, f = -1;
-    switch (s.f4) {
+    switch (s.level) {
         case 1: g = 0x11B002E;
         f = 0x11B002F;
         break;

@@ -26,18 +26,18 @@ void DungeonHud_Update(DungeonHud *h)
     if (g_GameState.pauseMode == 0) {
         if (!Event_IsActive() && Pad_NoPress()) {
             h->flags ^= 8;
-            ((Holder *)((Model *)g_DungeonHud->layout))->map->data->flags ^= 4;
+            ((Holder *)((Model *)g_DungeonHud->statusMob))->map->data->flags ^= 4;
         }
-        Mob_Update(((Model *)h->mob));
+        Mob_Update(((Model *)h->logMob));
         DungeonLog_Update(h);
         DungeonHud_UpdateMessage(h);
     }
     if ((h->flags & 4) == 0) {
-        Mob_Update(((Model *)h->layout));
+        Mob_Update(((Model *)h->statusMob));
         DungeonHud_UpdateGauges(h);
-        Mob_UpdateParts(((Model *)h->layout)->handle, 0, 0, 0);
+        Mob_UpdateParts(((Model *)h->statusMob)->handle, 0, 0, 0);
     }
-    Mob_UpdateParts(((Model *)h->mob)->handle, 0, 0, 0);
+    Mob_UpdateParts(((Model *)h->logMob)->handle, 0, 0, 0);
 }
 
 }

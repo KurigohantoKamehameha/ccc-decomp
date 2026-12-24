@@ -4,9 +4,9 @@
 #include "game/select.h"
 typedef struct {
     char pad00[0x54];
-    int f54;
-    int f58;
-    int f5C;
+    int circlePressed;
+    int pad58;
+    int crossPressed;
 } Pad;
 extern void *g_Sound;
 extern Pad g_Pad;
@@ -42,7 +42,7 @@ void Select_Update(Select *s) {
         break;
     case 0xA: {
         int moved = 0;
-        if ((unsigned char)(g_Pad.f54 == 0)) {
+        if ((unsigned char)(g_Pad.circlePressed == 0)) {
             int r = Select_GetSelectedAreaId(s);
             if (s->targetRow != s->row && r >= 0) {
                 s->step = 0x14;
@@ -52,7 +52,7 @@ void Select_Update(Select *s) {
             } else {
                 play_se(7, 1);
             }
-        } else if ((unsigned char)(g_Pad.f5C == 0)) {
+        } else if ((unsigned char)(g_Pad.crossPressed == 0)) {
             play_se(5, 0);
             Mob_Play(((Mob *)s->mob), -1, 2, 0);
             s->step = 0x1E;

@@ -22,12 +22,12 @@ extern "C" void DungeonLog_Update(DungeonHud *s)
         if (!DungeonLog_Pop(s)) break;
         if (s->lineVoice != -1 && g_Save.config.voiceEnabled) PlayVoice(s->lineVoice, 0);
         if (!g_Save.config.voiceEnabled && s->lineTime < 0) s->lineTimer = 90;
-        Mob_Play(((Mob *)s->mob), -1, 4, 0);
+        Mob_Play(((Mob *)s->logMob), -1, 4, 0);
         s->lineVisible++;
     case 1:
-        Mob_Update(((Mob *)s->mob));
-        Mob_UpdateParts(((Mob *)s->mob)->layout, 0, 0, 0);
-        if (((Mob *)s->mob)->flags & 2) {
+        Mob_Update(((Mob *)s->logMob));
+        Mob_UpdateParts(((Mob *)s->logMob)->layout, 0, 0, 0);
+        if (((Mob *)s->logMob)->flags & 2) {
             s->logLineTime = 0;
             s->lineVisible++;
         }
@@ -59,7 +59,7 @@ extern "C" void DungeonLog_Update(DungeonHud *s)
             int held = 1;
             if (waiting == held) break;
             if (playing) break;
-            Mob_Play(((Mob *)s->mob), -1, 5, 0);
+            Mob_Play(((Mob *)s->logMob), -1, 5, 0);
             s->lineVisible++;
         } else {
             int done = 0;
@@ -79,9 +79,9 @@ extern "C" void DungeonLog_Update(DungeonHud *s)
         break;
     }
     case 3:
-        Mob_Update(((Mob *)s->mob));
-        Mob_UpdateParts(((Mob *)s->mob)->layout, 0, 0, 0);
-        if (((Mob *)s->mob)->flags & 2) {
+        Mob_Update(((Mob *)s->logMob));
+        Mob_UpdateParts(((Mob *)s->logMob)->layout, 0, 0, 0);
+        if (((Mob *)s->logMob)->flags & 2) {
             s->lineVisible = 0;
             s->lineIndex = 0;
             s->lineCount = 0;

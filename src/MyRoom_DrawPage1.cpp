@@ -4,9 +4,9 @@
 #include "game/my_room.h"
 #include "game/layout.h"
 struct EntryC {
-    int f0;
-    int f4;
-    int f8;
+    int part;
+    int part2;
+    int part3;
 };
 
 extern "C" {
@@ -43,7 +43,7 @@ void MyRoom_DrawPage1(struct MyRoom *s) {
                     col2 = Layout_GetPartColorNamed(((char *)&s->background), D_089BD0A8);
                     Layout_DrawText(((char *)&s->background), &pos2, &g_LayoutTextScale, txt2, col2.word, 0x10, 3);
                 }
-                MyRoom_HighlightPart(s, D_089BCF78[i].f0, false);
+                MyRoom_HighlightPart(s, D_089BCF78[i].part, false);
             }
             Layout_DrawText(((char *)&s->background), &pos, &g_LayoutTextScale, txt, col.word, 0x10, 3);
         }

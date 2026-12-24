@@ -11,11 +11,11 @@ void DungeonSelect_UpdateOpen(DungeonSelect *menu)
     case 0:
         Layout_PlayMotion(&menu->background, 2, 0, 0);
         Layout_ResetStep(&menu->background);
-        if (menu->cursor >= 0)
+        if (menu->requestArea >= 0)
             Layout_PlayMotion(&menu->main, 6, 0, 0);
         else
             Layout_PlayMotion(&menu->main, 7, 0, 0);
-        FadeRect_FadeOut(menu->surface);
+        FadeRect_FadeOut(menu->fade);
         DungeonSelect_SetPhase(menu->state, 1);
         break;
     case 1:

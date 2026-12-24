@@ -5,13 +5,13 @@
 extern "C" {
 
 typedef struct {
-    int f00;
+    int flags;
     char pad04[0x1DC];
 } Part;
 
 typedef struct {
-    int f00;
-    MobLayout *f04;
+    int flags;
+    MobLayout *layout;
 } Holder;
 
 extern const char *D_08A29554[1];
@@ -25,19 +25,19 @@ extern void Layout_SetPriority(void *, int);
 extern void Layout_SetLayer(void *, int);
 void Choice_SetupParts(Choice *s0, int s1) {
     for (int zi = 0; zi < s0->rowCount; zi++) {
-        int idx = Mob_FindPart(((Holder *)s0->mob)->f04, D_08A29554[zi]);
+        int idx = Mob_FindPart(((Holder *)s0->mob)->layout, D_08A29554[zi]);
         if (idx >= 0) {
-            ((Part *)((Holder *)s0->mob)->f04->parts)[idx].f00 = ((Part *)((Holder *)s0->mob)->f04->parts)[idx].f00 & ~4;
+            ((Part *)((Holder *)s0->mob)->layout->parts)[idx].flags = ((Part *)((Holder *)s0->mob)->layout->parts)[idx].flags & ~4;
         }
     }
     for (int zi = s0->rowCount; zi < 6; zi++) {
-        int idx = Mob_FindPart(((Holder *)s0->mob)->f04, D_08A29554[zi]);
+        int idx = Mob_FindPart(((Holder *)s0->mob)->layout, D_08A29554[zi]);
         if (idx >= 0) {
-            ((Part *)((Holder *)s0->mob)->f04->parts)[idx].f00 |= 4;
+            ((Part *)((Holder *)s0->mob)->layout->parts)[idx].flags |= 4;
         }
     }
-    int root = Mob_FindPart(((Holder *)s0->mob)->f04, D_089BCD20);
-    for (int zi = 0; zi < ((Holder *)s0->mob)->f04->count; zi++) {
+    int root = Mob_FindPart(((Holder *)s0->mob)->layout, D_089BCD20);
+    for (int zi = 0; zi < ((Holder *)s0->mob)->layout->count; zi++) {
         if (root == zi) {
             continue;
         }
@@ -46,7 +46,7 @@ void Choice_SetupParts(Choice *s0, int s1) {
         Vec3A *pk_v = &v;
         v.y = (float)(s0->rowCount * -21 / 2);
         v.z = 0.0f;
-        Mob_SetPartOffset(((Holder *)s0->mob)->f04, zi, &v);
+        Mob_SetPartOffset(((Holder *)s0->mob)->layout, zi, &v);
     }
     s0->row = s1;
     Choice_PositionCursor(s0);

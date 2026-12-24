@@ -1,34 +1,34 @@
 extern "C" {
 #include "game/pad.h"
 #include "game/mob.h"
-struct Actor { char p[0x8DC]; void *f8DC; char q[0x54]; Actor *f934; char r[0x1B84 - 0x938]; void *f1B84; int f1B88; void SetSk(void *k, int c) { f1B88 = c; f1B84 = k; } void Set(void *k) { f1B84 = k; if (f934) f934->f1B84 = k; } void SetC(int c, void *k) { f1B88 = c; f1B84 = k; if (f934) f934->f1B84 = k; } };
-struct S { char p[0x48]; Mob *mob; char q[0x68]; int fB4, fB8, fBC, fC0, fC4, fC8, fCC, fD0, fD4; char r[0x10]; int fE8, fEC, fF0, fF4; };
+struct Actor { char p[0x8DC]; void *model; char q[0x54]; Actor *link; char r[0x1B84 - 0x938]; void *usedSkill; int usedSkillCost; void SetSk(void *k, int c) { usedSkillCost = c; usedSkill = k; } void Set(void *k) { usedSkill = k; if (link) link->usedSkill = k; } void SetC(int c, void *k) { usedSkillCost = c; usedSkill = k; if (link) link->usedSkill = k; } };
+struct S { char p[0x48]; Mob *mob; char q[0x68]; int step, listStep, tab, helpMode, tabCursor, itemCount, visibleItems, itemRow, itemCursor; char r[0x10]; int skillCount, visibleSkills, skillRow, skillCursor; };
 extern void *g_Sound;
 void Sound_PlaySeIndex(void *, int, bool, int, int, int); int DungeonMenu_CanUseSkill(S *, int); Actor *Actor_FindByKind(int); void *Master_GetEquipSkill(Actor *, int, int); int Skill_GetMpCost(void *, Actor *, int); int Chara_GetMp(Actor *);
 void DungeonMenu_ScrollList(S *, int); void Chara_AddMp(Actor *, int); short SkillData_Get18(void *); float MotionSet_GetLength(void *, int, int); void Actor_SetAction(Actor *, int, int); void ActorMgr_RequestHidden(Actor *, int, int); void DungeonMenu_Close(S *);
 inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
 inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
 inline int Max0(int v) { int r = 0; if (v >= 0) r = v; return r; }
-inline void Set(Actor *a, void *sk) { a->f1B84 = sk; if (a->f934) a->f934->f1B84 = sk; }
-inline void SetC(Actor *a, int c, void *sk) { a->f1B88 = c; a->f1B84 = sk; if (a->f934) a->f934->f1B84 = sk; }
+inline void Set(Actor *a, void *sk) { a->usedSkill = sk; if (a->link) a->link->usedSkill = sk; }
+inline void SetC(Actor *a, int c, void *sk) { a->usedSkillCost = c; a->usedSkill = sk; if (a->link) a->link->usedSkill = sk; }
 void DungeonMenu_UpdateSkillList(S *s)
 {
-    switch (s->fB8)
+    switch (s->listStep)
     {
     case 10:
         {
-            int count = s->fE8;
+            int count = s->skillCount;
             int ok = Hit(9);
             if (count)
             {
                 int moved = 0;
-                int prev = s->fF0;
+                int prev = s->skillRow;
                 if (ok)
                 {
                     if (DungeonMenu_CanUseSkill(s, -1))
                     {
                         Actor *a = Actor_FindByKind(0);
-                        int cost = Skill_GetMpCost(Master_GetEquipSkill(a, s->fF0, 1), a, 0);
+                        int cost = Skill_GetMpCost(Master_GetEquipSkill(a, s->skillRow, 1), a, 0);
                         int have = Chara_GetMp(a);
                         if (have < cost)
                         {
@@ -36,7 +36,7 @@ void DungeonMenu_UpdateSkillList(S *s)
                             break;
                         }
                         Play(3, false);
-                        s->fB8 = 30;
+                        s->listStep = 30;
                     }
                     else
                     {
@@ -46,36 +46,36 @@ void DungeonMenu_UpdateSkillList(S *s)
                 else
                     if (Hit(2))
                     {
-                        if (--s->fF0 < 0)
+                        if (--s->skillRow < 0)
                         {
-                            s->fF0 = count - 1;
-                            s->fF4 = s->fEC - 1;
+                            s->skillRow = count - 1;
+                            s->skillCursor = s->visibleSkills - 1;
                         }
                         else
                         {
-                            s->fF4 = Max0(--s->fF4);
+                            s->skillCursor = Max0(--s->skillCursor);
                         }
                         moved = 1;
                     }
                     else
                         if (Hit(4))
                         {
-                            if (++s->fF0 >= count)
+                            if (++s->skillRow >= count)
                             {
-                                s->fF0 = 0;
-                                s->fF4 = 0;
+                                s->skillRow = 0;
+                                s->skillCursor = 0;
                             }
                             else
                             {
-                                if (++s->fF4 >= s->fEC)
-                                    s->fF4 = s->fEC - 1;
+                                if (++s->skillCursor >= s->visibleSkills)
+                                    s->skillCursor = s->visibleSkills - 1;
                             }
                             moved = 1;
                         }
-                if (moved && prev != s->fF0)
+                if (moved && prev != s->skillRow)
                 {
                     Play(2, true);
-                    DungeonMenu_ScrollList(s, s->fF4);
+                    DungeonMenu_ScrollList(s, s->skillCursor);
                 }
             }
             else
@@ -86,22 +86,22 @@ void DungeonMenu_UpdateSkillList(S *s)
             break;
         }
     case 30:
-        s->fB8 = 31;
+        s->listStep = 31;
         break;
     case 31:
         if (s->mob->flags & 2)
         {
             Actor *a = Actor_FindByKind(0);
-            void *sk = Master_GetEquipSkill(a, s->fF0, 1);
+            void *sk = Master_GetEquipSkill(a, s->skillRow, 1);
             int cost = Skill_GetMpCost(sk, a, 0);
             if (!(Chara_GetMp(a) < cost) && a)
             {
                 Chara_AddMp(a, -cost);
-                a->f1B84 = sk;
-                a->f1B88 = cost;
-                if (a->f934)
-                    a->f934->f1B84 = sk;
-                void *eff = a->f8DC;
+                a->usedSkill = sk;
+                a->usedSkillCost = cost;
+                if (a->link)
+                    a->link->usedSkill = sk;
+                void *eff = a->model;
                 int n = (int)(MotionSet_GetLength(eff, -1, SkillData_Get18(sk)) * 0.5f);
                 if (n == 0)
                     n = 45;

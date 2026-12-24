@@ -9,7 +9,7 @@ void DungeonMenu_Draw(DungeonMenu *t)
 {
     int m;
     Mob_Draw(((Mob *)t->mob)->layout, 0.0f, 0.0f, 0);
-    m = t->fBC;
+    m = t->tab;
     if (m < 2) {
         if (m > 0) DungeonMenu_DrawItemList(t);
     } else if (m < 3) {

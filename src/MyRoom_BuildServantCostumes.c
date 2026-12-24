@@ -42,9 +42,9 @@ void MyRoom_BuildServantCostumes(struct MyRoom *o) {
         o->servantCostumes[n].helpTextId = id2;
         o->servantCostumes[n].name = D_08A295A0[0];
         o->servantCostumes[n].part = D_089BCF78[0].a;
-        o->servantCostumes[n].f8 = D_089BCF78[0].b;
-        o->servantCostumes[n].fC = D_089BCF78[0].c;
-        o->servantCostumes[n].f18 = y;
+        o->servantCostumes[n].part2 = D_089BCF78[0].b;
+        o->servantCostumes[n].part3 = D_089BCF78[0].c;
+        o->servantCostumes[n].offsetY = y;
         o->servantCostumes[n].costumeId = 0xE;
         n++;
     } else {
@@ -57,9 +57,9 @@ void MyRoom_BuildServantCostumes(struct MyRoom *o) {
         o->servantCostumes[n].helpTextId = id2;
         o->servantCostumes[n].name = D_08A295A0[1];
         o->servantCostumes[n].part = D_089BCF78[1].a;
-        o->servantCostumes[n].f8 = D_089BCF78[1].b;
-        o->servantCostumes[n].fC = D_089BCF78[1].c;
-        o->servantCostumes[n].f18 = y;
+        o->servantCostumes[n].part2 = D_089BCF78[1].b;
+        o->servantCostumes[n].part3 = D_089BCF78[1].c;
+        o->servantCostumes[n].offsetY = y;
         o->servantCostumes[n].costumeId = 0xF;
         n++;
     } else {
@@ -72,9 +72,9 @@ void MyRoom_BuildServantCostumes(struct MyRoom *o) {
         o->servantCostumes[n].helpTextId = id2;
         o->servantCostumes[n].name = D_08A295A0[2];
         o->servantCostumes[n].part = D_089BCF78[2].a;
-        o->servantCostumes[n].f8 = D_089BCF78[2].b;
-        o->servantCostumes[n].fC = D_089BCF78[2].c;
-        o->servantCostumes[n].f18 = y;
+        o->servantCostumes[n].part2 = D_089BCF78[2].b;
+        o->servantCostumes[n].part3 = D_089BCF78[2].c;
+        o->servantCostumes[n].offsetY = y;
         o->servantCostumes[n].costumeId = 0x10;
         n++;
     } else {
@@ -87,9 +87,9 @@ void MyRoom_BuildServantCostumes(struct MyRoom *o) {
         o->servantCostumes[n].helpTextId = id2;
         o->servantCostumes[n].name = D_08A295A0[3];
         o->servantCostumes[n].part = D_089BCF78[3].a;
-        o->servantCostumes[n].f8 = D_089BCF78[3].b;
-        o->servantCostumes[n].fC = D_089BCF78[3].c;
-        o->servantCostumes[n].f18 = y;
+        o->servantCostumes[n].part2 = D_089BCF78[3].b;
+        o->servantCostumes[n].part3 = D_089BCF78[3].c;
+        o->servantCostumes[n].offsetY = y;
         o->servantCostumes[n].costumeId = 0x11;
         n++;
     } else {
@@ -102,9 +102,9 @@ void MyRoom_BuildServantCostumes(struct MyRoom *o) {
         o->servantCostumes[n].helpTextId = id2;
         o->servantCostumes[n].name = D_08A295A0[4];
         o->servantCostumes[n].part = D_089BCF78[4].a;
-        o->servantCostumes[n].f8 = D_089BCF78[4].b;
-        o->servantCostumes[n].fC = D_089BCF78[4].c;
-        o->servantCostumes[n].f18 = y;
+        o->servantCostumes[n].part2 = D_089BCF78[4].b;
+        o->servantCostumes[n].part3 = D_089BCF78[4].c;
+        o->servantCostumes[n].offsetY = y;
         o->servantCostumes[n].costumeId = 0x12;
         n++;
     } else {
@@ -116,9 +116,9 @@ void MyRoom_BuildServantCostumes(struct MyRoom *o) {
     o->servantCostumes[n].helpTextId = id2;
     o->servantCostumes[n].name = D_08A295A0[5];
     o->servantCostumes[n].part = D_089BCF78[5].a;
-    o->servantCostumes[n].f8 = D_089BCF78[5].b;
-    o->servantCostumes[n].fC = D_089BCF78[5].c;
-    o->servantCostumes[n].f18 = y;
+    o->servantCostumes[n].part2 = D_089BCF78[5].b;
+    o->servantCostumes[n].part3 = D_089BCF78[5].c;
+    o->servantCostumes[n].offsetY = y;
     o->servantCostumes[n].costumeId = 0x13;
     n++;
     o->servantCostumeCount = n;

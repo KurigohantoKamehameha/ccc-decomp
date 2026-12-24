@@ -25,7 +25,7 @@ struct Obj {
     int f3E4;
     int count;
     char p3EC[0x5E5 - 0x3EC];
-    unsigned char f5E5, f5E6, f5E7, f5E8, f5E9;
+    unsigned char glassPickerActive, legPickerActive, viewerActive, ready, iconVisible;
 };
 extern "C" {
 extern const char D_089BCD98[1], MyRoom_UpdateSelect_method[1], MyRoom_StartOpen_method[1], D_089BD0B0[1], D_089BD0DC[1];
@@ -107,11 +107,11 @@ extern "C" void MyRoom_Draw(Obj *o)
     else Layout_ShowPartNamed(o->layout, D_08A29618, 0);
     V pos(0.0f, 0.0f);
     Layout_GetPartPos(o->layout, Layout_FindPart(o->layout, D_089BD0DC), &pos);
-    if (o->f5E5 == 1) {
+    if (o->glassPickerActive == 1) {
         pos.x += off.x5 * 145.0f;
         pos.y += off.y5 * 21.0f;
         SetPos(&o->ind, pos);
-    } else if (o->f5E6 == 1) {
+    } else if (o->legPickerActive == 1) {
         pos.x += off.x6 * 145.0f;
         pos.y += off.y6 * 21.0f;
         SetPos(&o->ind, pos);
@@ -134,8 +134,8 @@ extern "C" void MyRoom_Draw(Obj *o)
     case 8:
     case 10: MyRoom_DrawPage10(o); break;
     }
-    Layout_ShowPartNamed(o->layout, D_089BD0B0, o->f5E9);
-    if (o->f5E7) {
+    Layout_ShowPartNamed(o->layout, D_089BD0B0, o->iconVisible);
+    if (o->viewerActive) {
         Layout_NegatePriorities(o->layout);
         Layout_Draw(o->layout);
         Layout_RestorePriorities(o->layout);

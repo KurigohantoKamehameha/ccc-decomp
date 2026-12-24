@@ -2,11 +2,11 @@
 
 struct __attribute__((aligned(16))) V { float x, y; int z, w; V() {} V(float a, float b) { x = a; y = b; } };
 struct Off { int a, b, c, d, e, f; unsigned char g; Off(const Off &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), f(o.f), g(o.g) {} };
-struct Item { int f0; const char *name[3]; int f10, f14; float f18; int f1C; };
+struct Item { int f0; const char *name[3]; int f10, f14; float offsetY; int f1C; };
 template <int N> struct List { Item items[N]; int count; Item *Get(int i) { return &items[i]; } };
 struct Obj {
     char p0[0x50]; char layout[0x60]; char layout2[0x60]; char seq[0x14]; Off off;
-    char ind[0x70]; int mode; char p1B4[0xC]; List<5> l0; List<6> l1; List<6> l2; List<2> l3; List<6> l4; List<6> l5; char p5B8[0x2D]; unsigned char f5E5, f5E6, f5E7, f5E8, f5E9;
+    char ind[0x70]; int mode; char p1B4[0xC]; List<5> l0; List<6> l1; List<6> l2; List<2> l3; List<6> l4; List<6> l5; char p5B8[0x2D]; unsigned char glassPickerActive, legPickerActive, viewerActive, ready, iconVisible;
 };
 struct Names { const char *n[3]; };
 extern "C" {
@@ -33,7 +33,7 @@ inline void HideAll(Obj *o) {
 inline void Show(Obj *o, const char *n, const V &p) { Layout_ShowPartNamed(o->layout, n, 1); Layout_SetPartOffsetNamed(o->layout, n, &p); }
 template <int N> inline void ShowList(Obj *o, List<N> &l) {
     Item *b = l.items; for (int i = 0; i < l.count; i++) { Item *it = &b[i];
-        V p(0.0f, it->f18);
+        V p(0.0f, it->offsetY);
         Layout_ShowPartNamed(o->layout, it->name[0], 1);
         Layout_SetPartOffsetNamed(o->layout, it->name[0], &p);
         Layout_ShowPartNamed(o->layout, it->name[1], 1);
@@ -47,10 +47,10 @@ void MyRoom_Update(Obj *o)
     if (!Backlog_IsOpen()) MyRoom_CallState(o->seq, o);
     Off off = o->off;
     if (MyRoom_IsState(o->seq, D_089BCD98) || MyRoom_IsState(o->seq, MyRoom_UpdateSelect_method) || MyRoom_IsState(o->seq, MyRoom_StartOpen_method)) {
-        if (o->f5E5 == 1) {
+        if (o->glassPickerActive == 1) {
             V p(off.c * 145.0f, off.d * 21.0f);
             Layout_SetPartOffsetNamed(o->layout, D_089BD0C8, &p);
-        } else if (o->f5E6 == 1) {
+        } else if (o->legPickerActive == 1) {
             V p(off.e * 145.0f, off.f * 21.0f);
             Layout_SetPartOffsetNamed(o->layout, D_089BD0C8, &p);
         } else {

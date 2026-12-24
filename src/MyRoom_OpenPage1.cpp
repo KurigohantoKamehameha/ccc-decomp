@@ -5,4 +5,4 @@
 
 extern "C" void MyRoom_SetParam(void *, struct MyRoomParam *);
 extern "C" void MyRoom_SetPhase(void *, int);
-extern "C" void MyRoom_OpenPage1(struct MyRoom *s){ struct MyRoomParam r; r.page = s->param[0]; r.f8 = s->param[2]; r.fC = s->param[3]; r.f10 = s->param[4]; r.f14 = s->param[5]; r.f18 = s->f13C; r.f4 = s->params[1]; MyRoom_SetParam(s->state, &r); s->page = 1; Layout_PlayMotion(((char *)&s->background), 3, 1, 0); MyRoom_SetPhase(s->state, 1); }
+extern "C" void MyRoom_OpenPage1(struct MyRoom *s){ struct MyRoomParam r; r.cursor = s->param[0]; r.glassColumn = s->param[2]; r.glassRow = s->param[3]; r.legColumn = s->param[4]; r.legRow = s->param[5]; r.finished = s->finished; r.nextCursor = s->params[1]; MyRoom_SetParam(s->state, &r); s->page = 1; Layout_PlayMotion(((char *)&s->background), 3, 1, 0); MyRoom_SetPhase(s->state, 1); }

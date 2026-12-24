@@ -16,7 +16,7 @@ void PoemTask_UpdateOpen(PoemTask *o)
     case 0:
         Layout_Setup(&o->layout, 0x410, 0x41A, 0x18F, 1, 1);
         Layout_PlayMotion(&o->layout, 0, 1, 0);
-        EffectFollow_SetTarget(o->f48);
+        EffectFollow_SetTarget(o->lightSource);
         PoemTask_SetPhase(o->state, 1);
         break;
     case 1:

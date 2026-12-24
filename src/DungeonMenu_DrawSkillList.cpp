@@ -27,7 +27,7 @@ void DungeonMenu_DrawSkillList(DungeonMenu *s)
     Vec2A t, p, q;
     int part, text;
     void *act = Actor_FindByKind(0);
-    int first = s->chara - s->skillCursor;
+    int first = s->skillRow - s->skillCursor;
     if (s->skillCount != 0) {
         int n = s->skillCount < 7 ? s->skillCount : 7;
         part = Mob_FindPart(((Mob *)s->mob)->layout, D_089BBAD4);

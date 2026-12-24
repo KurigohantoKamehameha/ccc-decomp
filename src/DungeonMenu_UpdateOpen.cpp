@@ -2,7 +2,7 @@ extern "C" {
 #include "game/pad.h"
 #include "game/mob.h"
 #include "game/dungeon_menu.h"
-struct S { char p[0x48]; Mob *mob; char q[0x68]; int fB4, fB8, fBC, fC0, fC4, fC8, fCC, fD0, fD4; char r[0x10]; int fE8, fEC, fF0, fF4; char t[8]; char f100[4]; };
+struct S { char p[0x48]; Mob *mob; char q[0x68]; int step, listStep, tab, helpMode, tabCursor, itemCount, visibleItems, itemRow, itemCursor; char r[0x10]; int skillCount, visibleSkills, skillRow, skillCursor; char t[8]; char scrollBar[4]; };
 
 extern DungeonMenu *g_DungeonMenu; extern void *g_Sound;
 int Mob_Play(Mob *, int, int, int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); int Player_GetSkillCount(void); int Item_CountOwnedInCategory(int);
@@ -15,80 +15,80 @@ inline int Min(int a, int b) { if (a < b) return a; return b; }
 void DungeonMenu_UpdateOpen(S *s)
 {
     int n;
-    switch (s->fB4)
+    switch (s->step)
     {
     case 0:
         Play(0x21);
         Mob_Play(((Mob *)g_DungeonMenu->mob), -1, 7, 0);
-        s->fB4 = 1;
-        s->fF0 = s->fC4 = 0;
-        s->fF4 = 0;
-        s->fE8 = Player_GetSkillCount();
-        s->fEC = 6;
-        s->fEC = Min(s->fE8, 6);
-        s->fD4 = s->fD0 = 0;
-        s->fC8 = Item_CountOwnedInCategory(1);
-        s->fCC = 6;
-        n = s->fC8;
-        s->fCC = Min(n, 6);
+        s->step = 1;
+        s->skillRow = s->tabCursor = 0;
+        s->skillCursor = 0;
+        s->skillCount = Player_GetSkillCount();
+        s->visibleSkills = 6;
+        s->visibleSkills = Min(s->skillCount, 6);
+        s->itemCursor = s->itemRow = 0;
+        s->itemCount = Item_CountOwnedInCategory(1);
+        s->visibleItems = 6;
+        n = s->itemCount;
+        s->visibleItems = Min(n, 6);
         float w = 126.0f, h = n * 21;
-        ScrollBar_Setup(s->f100, 0xFF92C928, 0xFF293E00, w, h, n);
-        ScrollBar_SetLayer(s->f100, 1);
-        ScrollBar_SetPriority(s->f100, 5);
-        ScrollBar_SetAdditive(s->f100);
+        ScrollBar_Setup(s->scrollBar, 0xFF92C928, 0xFF293E00, w, h, n);
+        ScrollBar_SetLayer(s->scrollBar, 1);
+        ScrollBar_SetPriority(s->scrollBar, 5);
+        ScrollBar_SetAdditive(s->scrollBar);
         Shop_UpdateTabAndHelpIcons(s);
         DungeonMenu_ScrollList(s, 0);
-        s->fB8 = 10;
+        s->listStep = 10;
         break;
     case 1:
         if (((Mob *)s->mob)->flags & 2)
-            s->fB4 = 10;
+            s->step = 10;
         break;
     case 10:
         n = 0;
-        if (s->fB8 == 10)
+        if (s->listStep == 10)
         {
             if (Hit(10))
             {
                 Play(5);
                 Mob_Play(((Mob *)s->mob), -1, 8, 0);
-                s->fB4 = 20;
+                s->step = 20;
             }
             else
                 if (Hit(5) || Hit(6))
                 {
-                    if (--s->fC4 <= -1)
-                        s->fC4 = 1;
+                    if (--s->tabCursor <= -1)
+                        s->tabCursor = 1;
                     n = 1;
                 }
                 else
                     if (Hit(3) || Hit(7))
                     {
-                        if (++s->fC4 > 1)
+                        if (++s->tabCursor > 1)
                         {
-                            s->fC4 = 0;
+                            s->tabCursor = 0;
                         }
                         n = 1;
                     }
             if (n)
             {
-                switch (s->fC4)
+                switch (s->tabCursor)
                 {
                 case 0:
-                    s->fC0 = s->fBC = 1;
-                    DungeonMenu_ScrollList(s, s->fD4);
+                    s->helpMode = s->tab = 1;
+                    DungeonMenu_ScrollList(s, s->itemCursor);
                     break;
                 case 1:
-                    s->fBC = 2;
-                    s->fC0 = 2;
-                    DungeonMenu_ScrollList(s, s->fF4);
+                    s->tab = 2;
+                    s->helpMode = 2;
+                    DungeonMenu_ScrollList(s, s->skillCursor);
                     break;
                 }
                 Shop_UpdateTabAndHelpIcons(s);
                 Play(15);
             }
         }
-        switch (s->fBC)
+        switch (s->tab)
         {
         case 1:
             DungeonMenu_UpdateItemList(s);

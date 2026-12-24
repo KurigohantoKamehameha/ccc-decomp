@@ -10,11 +10,11 @@ typedef struct CharaViewer {
     float scaleX;
     float scaleY;
     float scaleZ;
-    float f5C;
+    float scaleW;
     float x;
     float y;
     float z;
-    float f6C;
+    float w;
     float angle;
     unsigned char active;
     char pad75[0xB];

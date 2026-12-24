@@ -19,9 +19,9 @@ void MyRoom_BuildItems3(struct MyRoom *o) {
             o->items3[0].helpTextId = 0x42E;
             o->items3[0].name = D_08A295A0[0];
             o->items3[0].part = D_089BCF78[0].a;
-            o->items3[0].f8 = D_089BCF78[0].b;
-            o->items3[0].fC = D_089BCF78[0].c;
-            o->items3[0].f18 = y;
+            o->items3[0].part2 = D_089BCF78[0].b;
+            o->items3[0].part3 = D_089BCF78[0].c;
+            o->items3[0].offsetY = y;
             o->items3[0].costumeId = 0x14;
             n = 1;
         } else {
@@ -32,9 +32,9 @@ void MyRoom_BuildItems3(struct MyRoom *o) {
             o->items3[n].helpTextId = 0x42F;
             o->items3[n].name = D_08A295A0[1];
             o->items3[n].part = D_089BCF78[1].a;
-            o->items3[n].f8 = D_089BCF78[1].b;
-            o->items3[n].fC = D_089BCF78[1].c;
-            o->items3[n].f18 = y;
+            o->items3[n].part2 = D_089BCF78[1].b;
+            o->items3[n].part3 = D_089BCF78[1].c;
+            o->items3[n].offsetY = y;
             o->items3[n].costumeId = 0x15;
             n++;
         }
@@ -45,9 +45,9 @@ void MyRoom_BuildItems3(struct MyRoom *o) {
             o->items3[0].helpTextId = 0x42E;
             o->items3[0].name = D_08A295A0[0];
             o->items3[0].part = D_089BCF78[0].a;
-            o->items3[0].f8 = D_089BCF78[0].b;
-            o->items3[0].fC = D_089BCF78[0].c;
-            o->items3[0].f18 = y;
+            o->items3[0].part2 = D_089BCF78[0].b;
+            o->items3[0].part3 = D_089BCF78[0].c;
+            o->items3[0].offsetY = y;
             o->items3[0].costumeId = 0x14;
             n = 1;
         } else {
@@ -58,9 +58,9 @@ void MyRoom_BuildItems3(struct MyRoom *o) {
             o->items3[n].helpTextId = 0x430;
             o->items3[n].name = D_08A295A0[1];
             o->items3[n].part = D_089BCF78[1].a;
-            o->items3[n].f8 = D_089BCF78[1].b;
-            o->items3[n].fC = D_089BCF78[1].c;
-            o->items3[n].f18 = y;
+            o->items3[n].part2 = D_089BCF78[1].b;
+            o->items3[n].part3 = D_089BCF78[1].c;
+            o->items3[n].offsetY = y;
             o->items3[n].costumeId = 0x16;
             n++;
         }

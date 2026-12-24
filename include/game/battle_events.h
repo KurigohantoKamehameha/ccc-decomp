@@ -11,7 +11,7 @@ struct BattleObject {
     int drawCallback, updateArg, drawArg;
     int bone;
     int target;
-    unsigned short fF4, fF6;
+    unsigned short fF4, callbackFlags;
     char padF8[0x108 - 0xF8];
     float x, y, z;
 

@@ -1,16 +1,16 @@
 #include "game/save.h"
 typedef struct {
-    int f00;
-    void *f04;
+    int flags;
+    void *layout;
     char pad08[0x14];
-    int *f1C;
+    int *packs;
 } Mob;
 typedef struct {
     char pad00[0x48];
-    Mob *f48;
-    Mob *f4C;
+    Mob *statusMob;
+    Mob *logMob;
     char pad50[0x114];
-    char f164[0x10];
+    char file[0x10];
 } Obj;
 
 extern void *g_TaskList;
@@ -36,38 +36,38 @@ extern void Task_SetEnabled(Obj *, int);
 void DungeonHud_SetupLayout(Obj *s) {
     int p;
     int texId;
-    FileBuf_Load(s->f164, D_089BBD98);
-    s->f48 = Mob_CreateOrFail(1, LayoutRes_Get(0x29, 1), -1, 0, 0);
-    *s->f48->f1C = 0x14;
-    p = Mob_FindPart(s->f48->f04, D_089BBDBC);
+    FileBuf_Load(s->file, D_089BBD98);
+    s->statusMob = Mob_CreateOrFail(1, LayoutRes_Get(0x29, 1), -1, 0, 0);
+    *s->statusMob->packs = 0x14;
+    p = Mob_FindPart(s->statusMob->layout, D_089BBDBC);
     if (p != -1) {
-        Mob_SetPartFrame(s->f48->f04, p, 0x134);
-        Mob_SetPartImage(s->f48->f04, p, 0, 0x134000C);
+        Mob_SetPartFrame(s->statusMob->layout, p, 0x134);
+        Mob_SetPartImage(s->statusMob->layout, p, 0, 0x134000C);
     }
-    p = Mob_FindPart(s->f48->f04, D_089BBDCC);
+    p = Mob_FindPart(s->statusMob->layout, D_089BBDCC);
     if (p != -1) {
-        Mob_SetPartFrame(s->f48->f04, p, 0x134);
-        Mob_SetPartImage(s->f48->f04, p, 0, 0x134000C);
+        Mob_SetPartFrame(s->statusMob->layout, p, 0x134);
+        Mob_SetPartImage(s->statusMob->layout, p, 0, 0x134000C);
     }
-    p = Mob_FindPart(s->f48->f04, D_089BBDDC);
+    p = Mob_FindPart(s->statusMob->layout, D_089BBDDC);
     if (p != -1) {
-        Mob_SetPartFrame(s->f48->f04, p, 0x134);
-        Mob_SetPartImage(s->f48->f04, p, 0, 0x134000C);
+        Mob_SetPartFrame(s->statusMob->layout, p, 0x134);
+        Mob_SetPartImage(s->statusMob->layout, p, 0, 0x134000C);
     }
-    p = Mob_FindPart(s->f48->f04, D_089BBDEC);
+    p = Mob_FindPart(s->statusMob->layout, D_089BBDEC);
     if (p != -1) {
-        Mob_SetPartFrame(s->f48->f04, p, 0x134);
-        Mob_SetPartImage(s->f48->f04, p, 0, 0x134000C);
+        Mob_SetPartFrame(s->statusMob->layout, p, 0x134);
+        Mob_SetPartImage(s->statusMob->layout, p, 0, 0x134000C);
     }
-    p = Mob_FindPart(s->f48->f04, D_089BBDFC);
+    p = Mob_FindPart(s->statusMob->layout, D_089BBDFC);
     if (p != -1) {
-        Mob_SetPartFrame(s->f48->f04, p, 0x134);
-        Mob_SetPartImage(s->f48->f04, p, 0, 0x134000C);
+        Mob_SetPartFrame(s->statusMob->layout, p, 0x134);
+        Mob_SetPartImage(s->statusMob->layout, p, 0, 0x134000C);
     }
-    p = Mob_FindPart(s->f48->f04, D_089BBD48);
+    p = Mob_FindPart(s->statusMob->layout, D_089BBD48);
     if (p != -1) {
-        Mob_SetPartFrame(s->f48->f04, p, 0x10);
-        Mob_SetPartImage(s->f48->f04, p, 0, 0x10001E);
+        Mob_SetPartFrame(s->statusMob->layout, p, 0x10);
+        Mob_SetPartImage(s->statusMob->layout, p, 0, 0x10001E);
     }
     texId = -1;
     switch (g_Save.servantId) {
@@ -87,20 +87,20 @@ void DungeonHud_SetupLayout(Obj *s) {
         texId = 0x1900AE;
         break;
     }
-    p = Mob_FindPart(s->f48->f04, D_089BBE0C);
+    p = Mob_FindPart(s->statusMob->layout, D_089BBE0C);
     if (texId != -1 && p != -1) {
-        Mob_SetPartImage(s->f48->f04, p, 0, texId);
+        Mob_SetPartImage(s->statusMob->layout, p, 0, texId);
     }
-    p = Mob_FindPart(s->f48->f04, D_089BBE18);
+    p = Mob_FindPart(s->statusMob->layout, D_089BBE18);
     if (p != -1) {
-        Mob_SetPartImage(s->f48->f04, p, 0, 0x190094);
+        Mob_SetPartImage(s->statusMob->layout, p, 0, 0x190094);
     }
-    s->f4C = Mob_CreateOrFail(1, LayoutRes_Get(0x2A, 1), -1, 0, 0);
-    *s->f4C->f1C = 0x14;
-    p = Mob_FindPart(s->f4C->f04, D_089BBE24);
+    s->logMob = Mob_CreateOrFail(1, LayoutRes_Get(0x2A, 1), -1, 0, 0);
+    *s->logMob->packs = 0x14;
+    p = Mob_FindPart(s->logMob->layout, D_089BBE24);
     if (p != -1) {
-        Mob_SetPartFrame(s->f4C->f04, p, 0x134);
-        Mob_SetPartImage(s->f4C->f04, p, 0, 0x134000C);
+        Mob_SetPartFrame(s->logMob->layout, p, 0x134);
+        Mob_SetPartImage(s->logMob->layout, p, 0, 0x134000C);
     }
     List_PushBack(g_TaskList, s);
     Task_SetPriority(s, 7);

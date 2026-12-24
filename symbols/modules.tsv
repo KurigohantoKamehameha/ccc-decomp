@@ -2645,7 +2645,7 @@
 088BD728	AreaRoute_RequestPack	?
 088BD76C	AreaRoute_LoadAssets	ui/arearoute
 088BD868	AreaRoute_ReleasePack	ui/arearoute
-088BD8C0	func_088BD8C0	?
+088BD8C0	AreaRoute_UpdateStub	?
 088BD8C8	AreaRoute_Draw	?
 088BD904	AreaRoute_Update	?
 088BDA54	DungeonMenu_Open	ui/dungeon
@@ -2681,7 +2681,7 @@
 088C0008	DayEnd_Dtor	?
 088C007C	DayEnd_LoadAssets	ui/dayend
 088C0140	DayEnd_UpdateOpen	?
-088C0220	func_088C0220	?
+088C0220	DayEnd_OpenedStub	?
 088C0228	DayEnd_StartOpen	?
 088C0258	DayEnd_Unload	?
 088C02BC	DayEnd_SetDone	?
@@ -2749,14 +2749,14 @@
 088C3EB4	AreaTitle_Dtor	?
 088C3F48	Hunting_LoadAssets	ui/hunting
 088C4058	HuntingHud_Close	?
-088C40B8	func_088C40B8	?
-088C40DC	func_088C40DC	?
-088C4104	func_088C4104	?
-088C412C	func_088C412C	?
+088C40B8	HuntingHud_Show	?
+088C40DC	HuntingHud_Hide	?
+088C4104	HuntingHud_ClearHidden	?
+088C412C	HuntingHud_SetHidden	?
 088C4150	HuntingHud_Ctor	?
 088C418C	HuntingHud_Dtor	?
 088C41E8	HuntingHud_Start	?
-088C4224	func_088C4224	?
+088C4224	HuntingHud_UpdateStub	?
 088C422C	HuntingHud_Draw	?
 088C4248	HuntingHud_DrawCounts	?
 088C47CC	HuntingGet_Open	?
@@ -2912,7 +2912,7 @@
 088CD804	MyRoom_GetResult	?
 088CD80C	MyRoom_IsChanged	?
 088CD814	MyRoom_ClearChanged	?
-088CD81C	func_088CD81C	?
+088CD81C	MyRoom_SetIconVisible	?
 088CD828	MyRoom_PlayMotion	?
 088CD960	MyRoom_CheckMotionStop	?
 088CD9BC	MyRoom_LoadAssets	ui/myroom
@@ -2921,7 +2921,7 @@
 088CDB90	MyRoom_LoadAssets2	ui/myroom
 088CDDB0	MyRoom_StartOpen	?
 088CDDE0	MyRoom_Unload	?
-088CDEE4	func_088CDEE4	?
+088CDEE4	MyRoom_UnloadTrap	?
 088CDEEC	MyRoom_CommitParam	?
 088CDF44	MyRoom_HasFlag4A	?
 088CDF7C	MyRoom_HasFlag4B	?

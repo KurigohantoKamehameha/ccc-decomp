@@ -1,9 +1,9 @@
 #include "game/my_room.h"
 #include "game/save.h"
 struct EntryC {
-    int f0;
-    int f4;
-    int f8;
+    int part;
+    int part2;
+    int part3;
 };
 
 extern const char *D_08A295A0[6];
@@ -23,10 +23,10 @@ void MyRoom_BuildItemsMale(struct MyRoom *s) {
             s->maleItems[idx].textId = id1;
             s->maleItems[idx].helpTextId = id2;
             s->maleItems[idx].name = D_08A295A0[0];
-            s->maleItems[idx].part = D_089BCF78[0].f0;
-            s->maleItems[idx].f8 = D_089BCF78[0].f4;
-            s->maleItems[idx].fC = D_089BCF78[0].f8;
-            s->maleItems[idx].f18 = y;
+            s->maleItems[idx].part = D_089BCF78[0].part;
+            s->maleItems[idx].part2 = D_089BCF78[0].part2;
+            s->maleItems[idx].part3 = D_089BCF78[0].part3;
+            s->maleItems[idx].offsetY = y;
             s->maleItems[idx].costumeId = 0x1A;
             idx++;
         } else {
@@ -38,10 +38,10 @@ void MyRoom_BuildItemsMale(struct MyRoom *s) {
             s->maleItems[idx].textId = id1;
             s->maleItems[idx].helpTextId = id2;
             s->maleItems[idx].name = D_08A295A0[1];
-            s->maleItems[idx].part = D_089BCF78[1].f0;
-            s->maleItems[idx].f8 = D_089BCF78[1].f4;
-            s->maleItems[idx].fC = D_089BCF78[1].f8;
-            s->maleItems[idx].f18 = y;
+            s->maleItems[idx].part = D_089BCF78[1].part;
+            s->maleItems[idx].part2 = D_089BCF78[1].part2;
+            s->maleItems[idx].part3 = D_089BCF78[1].part3;
+            s->maleItems[idx].offsetY = y;
             s->maleItems[idx].costumeId = 0x1B;
             idx++;
         } else {
@@ -53,10 +53,10 @@ void MyRoom_BuildItemsMale(struct MyRoom *s) {
             s->maleItems[idx].textId = id1;
             s->maleItems[idx].helpTextId = id2;
             s->maleItems[idx].name = D_08A295A0[2];
-            s->maleItems[idx].part = D_089BCF78[2].f0;
-            s->maleItems[idx].f8 = D_089BCF78[2].f4;
-            s->maleItems[idx].fC = D_089BCF78[2].f8;
-            s->maleItems[idx].f18 = y;
+            s->maleItems[idx].part = D_089BCF78[2].part;
+            s->maleItems[idx].part2 = D_089BCF78[2].part2;
+            s->maleItems[idx].part3 = D_089BCF78[2].part3;
+            s->maleItems[idx].offsetY = y;
             s->maleItems[idx].costumeId = 0x1C;
             idx++;
         } else {
@@ -68,10 +68,10 @@ void MyRoom_BuildItemsMale(struct MyRoom *s) {
             s->maleItems[idx].textId = id1;
             s->maleItems[idx].helpTextId = id2;
             s->maleItems[idx].name = D_08A295A0[3];
-            s->maleItems[idx].part = D_089BCF78[3].f0;
-            s->maleItems[idx].f8 = D_089BCF78[3].f4;
-            s->maleItems[idx].fC = D_089BCF78[3].f8;
-            s->maleItems[idx].f18 = y;
+            s->maleItems[idx].part = D_089BCF78[3].part;
+            s->maleItems[idx].part2 = D_089BCF78[3].part2;
+            s->maleItems[idx].part3 = D_089BCF78[3].part3;
+            s->maleItems[idx].offsetY = y;
             s->maleItems[idx].costumeId = 0x1D;
             idx++;
         } else {
@@ -83,10 +83,10 @@ void MyRoom_BuildItemsMale(struct MyRoom *s) {
             s->maleItems[idx].textId = id1;
             s->maleItems[idx].helpTextId = id2;
             s->maleItems[idx].name = D_08A295A0[4];
-            s->maleItems[idx].part = D_089BCF78[4].f0;
-            s->maleItems[idx].f8 = D_089BCF78[4].f4;
-            s->maleItems[idx].fC = D_089BCF78[4].f8;
-            s->maleItems[idx].f18 = y;
+            s->maleItems[idx].part = D_089BCF78[4].part;
+            s->maleItems[idx].part2 = D_089BCF78[4].part2;
+            s->maleItems[idx].part3 = D_089BCF78[4].part3;
+            s->maleItems[idx].offsetY = y;
             s->maleItems[idx].costumeId = 0x1E;
             idx++;
         } else {
@@ -96,10 +96,10 @@ void MyRoom_BuildItemsMale(struct MyRoom *s) {
     s->maleItems[idx].textId = 0x5F;
     s->maleItems[idx].helpTextId = 0x447;
     s->maleItems[idx].name = D_08A295A0[5];
-    s->maleItems[idx].part = D_089BCF78[5].f0;
-    s->maleItems[idx].f8 = D_089BCF78[5].f4;
-    s->maleItems[idx].fC = D_089BCF78[5].f8;
-    s->maleItems[idx].f18 = y;
+    s->maleItems[idx].part = D_089BCF78[5].part;
+    s->maleItems[idx].part2 = D_089BCF78[5].part2;
+    s->maleItems[idx].part3 = D_089BCF78[5].part3;
+    s->maleItems[idx].offsetY = y;
     s->maleItems[idx].costumeId = 0x1F;
     s->maleItemCount = idx + 1;
 }

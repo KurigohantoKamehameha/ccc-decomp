@@ -11,21 +11,21 @@ struct C {
     Layout a, b;
     SM sm;
     char p140[0x1B0 - 0x140];
-    int f1B0, f1B4, f1B8, f1BC;
-    Item f1C0[5];
-    int f260;
-    Item f264[6];
-    int f324;
-    Item f328[6];
-    int f3E8;
-    Item f3EC[2];
-    int f42C;
-    Item f430[6];
-    int f4F0;
-    Item f4F4[6];
-    int f5B4;
-    int f5B8[11];
-    unsigned char f5E4, f5E5, f5E6;
+    int mode, page, pendingResult, result;
+    Item topItems[5];
+    int topCount;
+    Item playerCostumes[6];
+    int playerCostumeCount;
+    Item servantCostumes[6];
+    int servantCostumeCount;
+    Item items3[2];
+    int items3Count;
+    Item maleItems[6];
+    int maleItemCount;
+    Item femaleItems[6];
+    int femaleItemCount;
+    int params[11];
+    unsigned char changed, glassPickerActive, legPickerActive;
 };
 extern "C" {
 extern const PMF MyRoom_StartOpen_method;
@@ -83,11 +83,11 @@ void Actor_SetCostumeTextures3(Actor *, int, int, int);
     MenuInput_SelectUpDownWrap(&t.a, n, 0); \
     MyRoom_SetParam(&c->sm, &t)
 #define ENTER() \
-    c->f1B0 = c->f1B4; \
+    c->mode = c->page; \
     Info t = c->sm.m; \
     t.a = t.b; \
     MyRoom_SetParam(&c->sm, &t); \
-    c->f1BC = c->f1B8
+    c->result = c->pendingResult
 #define DRESS() \
     Actor_ApplyGlassColor(g_Save.glassColor, act); \
     Actor_ApplyLegColor(g_Save.legColor, act)
@@ -110,22 +110,22 @@ void Actor_SetCostumeTextures3(Actor *, int, int, int);
     Se_Play(0x2EC)
 #define COLOR(k) \
     if (MyRoom_HasOtherCostume(c)) { \
-        c->f1B4 = k; \
+        c->page = k; \
         PLAY(0x12, 0); \
         STATE(0x18); \
-        c->f1B8 = 0x1F; \
-        c->f5B8[9] = t.a; \
+        c->pendingResult = 0x1F; \
+        c->params[9] = t.a; \
         Se_Play(3); \
     } else { \
         Se_Play(7); \
     }
 extern "C" void MyRoom_UpdateSelect(C *c)
 {
-    c->f1BC = -1;
+    c->result = -1;
     switch (c->sm.v) {
     case 0:
         if (MenuInput_IsCrossPressed(1)) {
-            switch (c->f1B0) {
+            switch (c->mode) {
             case 0: MyRoom_StartClose(c); break;
             case 1: MyRoom_BackToTop(c); break;
             case 2: MyRoom_OpenPage1(c); break;
@@ -134,18 +134,18 @@ extern "C" void MyRoom_UpdateSelect(C *c)
         } else if (MenuInput_IsCirclePressed(-1)) {
             MyRoom_GetItemCount(c);
             Info t = c->sm.m;
-            switch (c->f1B0) {
+            switch (c->mode) {
             case 0: {
-                int cmd = c->f1C0[t.a].cmd;
+                int cmd = c->topItems[t.a].cmd;
                 if (cmd == 0) {
                     PLAY(5, 0);
                     STATE(3);
                 } else if (cmd == 1) {
-                    c->f5B8[0] = t.a;
-                    c->f1B4 = 1;
+                    c->params[0] = t.a;
+                    c->page = 1;
                     PLAY(1, 0);
                     STATE(1);
-                    t.b = c->f5B8[1];
+                    t.b = c->params[1];
                     MyRoom_SetParam(&c->sm, &t);
                 } else if (cmd == 2) {
                     PLAY(5, 0);
@@ -156,27 +156,27 @@ extern "C" void MyRoom_UpdateSelect(C *c)
                     PLAY(5, 0);
                     STATE(5);
                 }
-                c->f1B8 = cmd;
+                c->pendingResult = cmd;
                 Se_Play(3);
                 break;
             }
             case 1:
                 if (t.a == 0) {
-                    c->f5B8[1] = t.a;
-                    c->f1B4 = 2;
-                    c->f1B8 = 5;
+                    c->params[1] = t.a;
+                    c->page = 2;
+                    c->pendingResult = 5;
                     PLAY(2, 0);
                     STATE(1);
-                    t.b = c->f5B8[2];
+                    t.b = c->params[2];
                     MyRoom_SetParam(&c->sm, &t);
                 } else if (t.a == 1) {
-                    c->f5B8[1] = t.a;
-                    c->f1B4 = 3;
-                    c->f1B8 = 6;
+                    c->params[1] = t.a;
+                    c->page = 3;
+                    c->pendingResult = 6;
                     PLAY(2, 0);
                     Layout_SetPartSlotNamed(&c->a, D_089BCF48, 0x2990000, 2);
                     STATE(1);
-                    t.b = c->f5B8[3];
+                    t.b = c->params[3];
                     MyRoom_SetParam(&c->sm, &t);
                 } else if (t.a == 2) {
                     MyRoom_BackToTop(c);
@@ -184,7 +184,7 @@ extern "C" void MyRoom_UpdateSelect(C *c)
                 Se_Play(3);
                 break;
             case 2: {
-                int cmd = c->f264[t.a].cmd;
+                int cmd = c->playerCostumes[t.a].cmd;
                 if (MyRoom_IsPlayerCostume(c, cmd)) {
                     Se_Play(7);
                     return;
@@ -192,10 +192,10 @@ extern "C" void MyRoom_UpdateSelect(C *c)
                 switch (cmd) {
                 case 0xC: {
                     Info u = c->sm.m;
-                    c->f5B8[2] = u.a;
-                    u.b = c->f5B8[4];
+                    c->params[2] = u.a;
+                    u.b = c->params[4];
                     MyRoom_SetParam(&c->sm, &u);
-                    c->f1B4 = 4;
+                    c->page = 4;
                     PLAY(0xA, 0);
                     STATE(0xC);
                     break;
@@ -207,12 +207,12 @@ extern "C" void MyRoom_UpdateSelect(C *c)
                     STATE(0xA);
                     break;
                 }
-                c->f1B8 = cmd;
+                c->pendingResult = cmd;
                 Se_Play(3);
                 break;
             }
             case 3: {
-                int cmd = c->f328[t.a].cmd;
+                int cmd = c->servantCostumes[t.a].cmd;
                 if (MyRoom_IsServantCostume(c, cmd)) {
                     Se_Play(7);
                     return;
@@ -220,11 +220,11 @@ extern "C" void MyRoom_UpdateSelect(C *c)
                 if (cmd == 0x13) {
                     MyRoom_OpenPage1Alt(c);
                 } else {
-                    c->f5E4 = 1;
+                    c->changed = 1;
                     PLAY(6, 0);
                     STATE(7);
                 }
-                c->f1B8 = cmd;
+                c->pendingResult = cmd;
                 Se_Play(3);
                 break;
             }
@@ -238,9 +238,9 @@ extern "C" void MyRoom_UpdateSelect(C *c)
             Info t = c->sm.m;
             t.a = t.b;
             MyRoom_SetParam(&c->sm, &t);
-            c->f1B0 = c->f1B4;
-            if (c->f1B0 == 0) Layout_SetPartNamed(&c->a, D_089BCF48, 0x2990001);
-            c->f1BC = c->f1B8;
+            c->mode = c->page;
+            if (c->mode == 0) Layout_SetPartNamed(&c->a, D_089BCF48, 0x2990001);
+            c->result = c->pendingResult;
         }
         if (Layout_IsMotionStop(&c->a)) STATE(0);
         break;
@@ -249,13 +249,13 @@ extern "C" void MyRoom_UpdateSelect(C *c)
         break;
     case 3:
         if (Layout_IsMotionStop(&c->a)) {
-            c->f5E4 = 1;
+            c->changed = 1;
             STATE(4);
-            c->f1BC = c->f1B8;
+            c->result = c->pendingResult;
         }
         break;
     case 4:
-        if (!c->f5E4) {
+        if (!c->changed) {
             PLAY(0, 0);
             STATE(1);
         }
@@ -272,25 +272,25 @@ extern "C" void MyRoom_UpdateSelect(C *c)
         break;
     case 7:
         if (Layout_IsMotionStop(&c->a)) {
-            c->f1BC = c->f1B8;
+            c->result = c->pendingResult;
             STATE(8);
         }
         break;
     case 8:
-        if (!c->f5E4) {
+        if (!c->changed) {
             PLAY(6, 1);
             STATE(9);
         }
         break;
     case 9:
         if (Layout_IsMotionStop(&c->a)) {
-            c->f1B8 = -1;
+            c->pendingResult = -1;
             STATE(0);
         }
         break;
     case 10: {
         const Info &t = c->sm.m;
-        switch (c->f264[t.a].cmd) {
+        switch (c->playerCostumes[t.a].cmd) {
         case 8: if (NpcPack_Request(0)) STATE(0xB); break;
         case 9: if (NpcPack_Request(1)) STATE(0xB); break;
         case 10: if (NpcPack_Request(2)) STATE(0xB); break;
@@ -301,7 +301,7 @@ extern "C" void MyRoom_UpdateSelect(C *c)
     case 11:
         if (Pak_IsIdle()) {
             const Info &t = c->sm.m;
-            switch (c->f264[t.a].cmd) {
+            switch (c->playerCostumes[t.a].cmd) {
             case 8: Player_LoadModel(0); break;
             case 9: Player_LoadModel(1); break;
             case 10: Player_LoadModel(2); break;
@@ -332,28 +332,28 @@ extern "C" void MyRoom_UpdateSelect(C *c)
         } else if (MenuInput_IsCirclePressed(-1)) {
             MyRoom_GetItemCount(c);
             Info t = c->sm.m;
-            int cmd = c->f3EC[t.a].cmd;
+            int cmd = c->items3[t.a].cmd;
             if (cmd == 0x14) {
-                c->f1B4 = 5;
+                c->page = 5;
                 PLAY(0xC, 0);
                 STATE(0xF);
-                c->f5B8[4] = t.a;
-                t.b = c->f5B8[5];
+                c->params[4] = t.a;
+                t.b = c->params[5];
             } else if (cmd == 0x15) {
-                c->f1B4 = 7;
+                c->page = 7;
                 PLAY(0x10, 0);
                 STATE(0x15);
-                c->f5B8[4] = t.a;
-                t.b = c->f5B8[7];
+                c->params[4] = t.a;
+                t.b = c->params[7];
             } else if (cmd == 0x16) {
-                c->f1B4 = 9;
+                c->page = 9;
                 PLAY(0x10, 0);
                 STATE(0x15);
-                c->f5B8[4] = t.a;
-                t.b = c->f5B8[9];
+                c->params[4] = t.a;
+                t.b = c->params[9];
             }
             MyRoom_SetParam(&c->sm, &t);
-            c->f1B8 = cmd;
+            c->pendingResult = cmd;
             Se_Play(3);
         } else {
             MOVE();
@@ -375,32 +375,32 @@ extern "C" void MyRoom_UpdateSelect(C *c)
             Info t = c->sm.m;
             switch (t.a) {
             case 0: {
-                c->f1B4 = 5;
+                c->page = 5;
                 g_Save.accessoryFlags |= 1;
                 Actor *act = Actor_FindById(g_Save.playerId);
                 if (act) Actor_SetAccessoryFlags(act, g_Save.accessoryFlags, g_Save.accessoryFlags2);
-                c->f1B8 = 0x17;
-                c->f5B8[5] = t.a;
+                c->pendingResult = 0x17;
+                c->params[5] = t.a;
                 Se_Play(0x18);
                 break;
             }
             case 1: {
-                c->f1B4 = 5;
+                c->page = 5;
                 g_Save.accessoryFlags &= ~1;
                 Actor *act = Actor_FindById(g_Save.playerId);
                 if (act) Actor_SetAccessoryFlags(act, g_Save.accessoryFlags, g_Save.accessoryFlags2);
-                c->f1B8 = 0x18;
-                c->f5B8[5] = t.a;
+                c->pendingResult = 0x18;
+                c->params[5] = t.a;
                 Se_Play(0x18);
                 break;
             }
             case 2:
                 if (MyRoom_HasAccessory(c)) {
-                    c->f1B4 = 6;
+                    c->page = 6;
                     PLAY(0xE, 0);
                     STATE(0x12);
-                    c->f1B8 = 0x19;
-                    c->f5B8[5] = t.a;
+                    c->pendingResult = 0x19;
+                    c->params[5] = t.a;
                     Se_Play(3);
                 } else {
                     Se_Play(7);
@@ -418,11 +418,11 @@ extern "C" void MyRoom_UpdateSelect(C *c)
         break;
     case 18:
         if (Layout_GetFrame(&c->a) == 5) {
-            c->f1B0 = c->f1B4;
+            c->mode = c->page;
             Info t = c->sm.m;
             MyRoom_SetParam(&c->sm, &t);
-            c->f1BC = c->f1B8;
-            c->f5E5 = 1;
+            c->result = c->pendingResult;
+            c->glassPickerActive = 1;
         }
         if (Layout_IsMotionStop(&c->a)) STATE(0x13);
         break;
@@ -448,7 +448,7 @@ extern "C" void MyRoom_UpdateSelect(C *c)
         }
         break;
     case 20:
-        if (Layout_GetFrame(&c->a) == 5) { ENTER(); c->f5E5 = 0; }
+        if (Layout_GetFrame(&c->a) == 5) { ENTER(); c->glassPickerActive = 0; }
         if (Layout_IsMotionStop(&c->a)) STATE(0x10);
         break;
     case 21:
@@ -465,13 +465,13 @@ extern "C" void MyRoom_UpdateSelect(C *c)
             Info t = c->sm.m;
             switch (g_Save.playerId) {
             case 0:
-                if (MyRoom_IsPlayerItem(c, c->f430[t.a].cmd)) {
+                if (MyRoom_IsPlayerItem(c, c->maleItems[t.a].cmd)) {
                     Se_Play(7);
                     return;
                 }
                 break;
             case 1:
-                if (MyRoom_IsPlayerItem(c, c->f4F4[t.a].cmd)) {
+                if (MyRoom_IsPlayerItem(c, c->femaleItems[t.a].cmd)) {
                     Se_Play(7);
                     return;
                 }
@@ -481,7 +481,7 @@ extern "C" void MyRoom_UpdateSelect(C *c)
             Actor *act = Actor_FindById(g_Save.playerId);
             switch (g_Save.playerId) {
             case 0:
-                switch (c->f430[t.a].cmd) {
+                switch (c->maleItems[t.a].cmd) {
                 case 0x1A: SET2(0); break;
                 case 0x1B: SET2(1); break;
                 case 0x1C: SET2(2); break;
@@ -491,7 +491,7 @@ extern "C" void MyRoom_UpdateSelect(C *c)
                 }
                 break;
             case 1:
-                switch (c->f4F4[t.a].cmd) {
+                switch (c->femaleItems[t.a].cmd) {
                 case 0x20: SET3(0); break;
                 case 0x21: SET3(1); break;
                 case 0x22: SET3(2); break;
@@ -511,11 +511,11 @@ extern "C" void MyRoom_UpdateSelect(C *c)
         break;
     case 24:
         if (Layout_GetFrame(&c->a) == 5) {
-            c->f1B0 = c->f1B4;
+            c->mode = c->page;
             Info t = c->sm.m;
             MyRoom_SetParam(&c->sm, &t);
-            c->f1BC = c->f1B8;
-            c->f5E6 = 1;
+            c->result = c->pendingResult;
+            c->legPickerActive = 1;
         }
         if (Layout_IsMotionStop(&c->a)) STATE(0x19);
         break;
@@ -541,7 +541,7 @@ extern "C" void MyRoom_UpdateSelect(C *c)
         }
         break;
     case 26:
-        if (Layout_GetFrame(&c->a) == 5) { ENTER(); c->f5E6 = 0; }
+        if (Layout_GetFrame(&c->a) == 5) { ENTER(); c->legPickerActive = 0; }
         if (Layout_IsMotionStop(&c->a)) STATE(0x16);
         break;
     }

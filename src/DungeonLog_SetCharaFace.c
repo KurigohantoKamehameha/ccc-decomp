@@ -81,9 +81,9 @@ void DungeonLog_SetCharaFace(struct DungeonHud *a0, int a1) {
     }
     if (s2 != -1) {
         int packed = (s2 << 16) | s1;
-        Mob_SetPartFrame(((struct Mob *)a0->mob)->layout, 1, packed >> 16);
-        Mob_SetPartFrame(((struct Mob *)a0->mob)->layout, 2, packed >> 16);
-        Mob_SetPartImage(((struct Mob *)a0->mob)->layout, 1, 0, packed);
-        Mob_SetPartImage(((struct Mob *)a0->mob)->layout, 2, 0, packed);
+        Mob_SetPartFrame(((struct Mob *)a0->logMob)->layout, 1, packed >> 16);
+        Mob_SetPartFrame(((struct Mob *)a0->logMob)->layout, 2, packed >> 16);
+        Mob_SetPartImage(((struct Mob *)a0->logMob)->layout, 1, 0, packed);
+        Mob_SetPartImage(((struct Mob *)a0->logMob)->layout, 2, 0, packed);
     }
 }

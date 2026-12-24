@@ -8,7 +8,7 @@ extern "C" {
 
 struct Actor {
     char pad00[0x430];
-    Mat44A f430;
+    Mat44A matrix;
     char pad470[0x1794];
     virtual void v0();
     virtual void v1();
@@ -65,7 +65,7 @@ void CharaViewer_Draw(CharaViewer *s) {
     Vfpu_Mat4Mul(&world, &world, &scale);
     sceVfpuMatrix4RotY(&world, &world, s->angle);
     func_08998CAC(&world, &world, ((Vec3WA *)&s->x));
-    a->f430 = world;
+    a->matrix = world;
     a->v1();
 }
 

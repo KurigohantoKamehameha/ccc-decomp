@@ -7,22 +7,22 @@ struct Rect {
 };
 struct Sub14A0 {
     char pad0[0x187];
-    unsigned char f187;
+    unsigned char alpha;
     char pad1[0x48];
-    float f1D0;
-    float f1D4;
+    float x;
+    float y;
 };
 struct Sub88 {
     char pad[0x14A0];
-    struct Sub14A0 f14A0;
+    struct Sub14A0 mapPart;
 };
 struct Sub4 {
     char pad[0x88];
-    struct Sub88 *f88;
+    struct Sub88 *parts;
 };
 struct Sub48 {
-    int f0;
-    struct Sub4 *f4;
+    int flags;
+    struct Sub4 *layout;
 };
 
 
@@ -35,21 +35,21 @@ void Minimap_Draw(void *map, void *marks, float x, float y, struct Vec3A *c, int
 void DungeonHud_DrawMinimap(struct DungeonHud *o) {
     if (BgField_GetMap()) {
         void *actor = Actor_FindByKind(0);
-        struct Sub14A0 *sub = &((struct Sub48 *)o->layout)->f4->f88->f14A0;
+        struct Sub14A0 *sub = &((struct Sub48 *)o->statusMob)->layout->parts->mapPart;
         struct Vec3A pos;
         struct Rect r;
         pos.x = 0.0f;
         pos.y = 0.0f;
         pos.z = 0.0f;
         if (actor) Actor_GetPos(actor, &pos);
-        float fade = sub->f187 * 255.0f / 128.0f;
-        r.x0 = (int)(sub->f1D0 + 4.0f);
-        r.y0 = (int)(sub->f1D4 + 4.0f);
+        float fade = sub->alpha * 255.0f / 128.0f;
+        r.x0 = (int)(sub->x + 4.0f);
+        r.y0 = (int)(sub->y + 4.0f);
         int alpha = (int)fade;
-        r.x1 = (int)(sub->f1D0 + 65.0f);
-        r.y1 = (int)(sub->f1D4 + 65.0f);
+        r.x1 = (int)(sub->x + 65.0f);
+        r.y1 = (int)(sub->y + 65.0f);
         GfxCmd_PushScissor(0.0f, 0.0f, &r, 0, 6);
-        Minimap_Draw(BgField_GetMap(), ((char *)&g_DungeonHud->minimapFlags), sub->f1D0 + 35.0f, sub->f1D4 + 35.0f, &pos, g_GameState.area, 4.0f, 5, alpha, 6, 0);
+        Minimap_Draw(BgField_GetMap(), ((char *)&g_DungeonHud->minimapFlags), sub->x + 35.0f, sub->y + 35.0f, &pos, g_GameState.area, 4.0f, 5, alpha, 6, 0);
         r.x0 = 0;
         r.y0 = 0;
         r.x1 = 480;

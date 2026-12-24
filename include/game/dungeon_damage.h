@@ -4,8 +4,15 @@
 #include "game/vec.h"
 
 typedef struct DungeonDamageSlot {
-    int state;
-    char pad4[0x2C];
+    struct Mob *mob;
+    int flags;
+    int amount;
+    int color;
+    int delay;
+    char pad14[0xC];
+    float x;
+    float y;
+    char pad28[0x8];
 } DungeonDamageSlot;
 
 typedef struct DungeonDamage {

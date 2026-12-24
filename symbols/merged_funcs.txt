@@ -15,7 +15,7 @@ BattleEffect_Dtor: BattleEffect_Trap
 BattleUnit_Dtor: BattleUnit_DtorTrap
 BattleUnit_PlayActionVoice: BattleUnit_PlayActionVoiceTrap
 IfModel_Close: IfModel_Trap
-MyRoom_Unload: func_088CDEE4
+MyRoom_Unload: MyRoom_UnloadTrap
 EventRes_ReleaseAll: func_088DAA60
 EventRes_ReleaseById: func_088DAF94
 Particle_BuildMatrix: Particle_BuildMatrixTrap

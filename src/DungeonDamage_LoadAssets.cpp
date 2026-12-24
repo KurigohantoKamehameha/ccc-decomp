@@ -1,6 +1,6 @@
 #include "game/mob.h"
 
-struct E { struct Mob *mob; int f4; int p[2]; int f10; int q[7]; };
+struct E { struct Mob *mob; int flags; int p[2]; int delay; int q[7]; };
 struct S { char p[0x50]; struct E e[5]; };
 #ifdef __cplusplus
 extern "C" {
@@ -14,8 +14,8 @@ extern void *g_TaskList;
 void DungeonDamage_LoadAssets(struct S *s) {
     int i;
     for (i = 0; i < 5; i++) {
-        s->e[i].f4 = 0;
-        s->e[i].f10 = 0;
+        s->e[i].flags = 0;
+        s->e[i].delay = 0;
         s->e[i].mob = Mob_CreateOrFail(1, LayoutRes_Get(0x3F, 0), -1, 0, 0);
         *s->e[i].mob->packs = 0x14;
         Mob_SetPriority(s->e[i].mob->layout, 0);
