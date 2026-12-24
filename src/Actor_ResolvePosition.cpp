@@ -1,5 +1,6 @@
 #include "game/vec.h"
 #include "game/actor.h"
+#include "game/save.h"
 struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" {
 void Vfpu_Vec3Sub(V *, const V *, const V *);
@@ -14,12 +15,10 @@ inline V operator*(const V &a, float k) { V o; V r; const V *q = &a; Vfpu_Vec3Sc
 inline void operator+=(V &a, const V &b) { V n; V *p = &n; Add(n, a, b); a = n; }
 struct Mat { V a, b, c, pos; };
 
-struct GS { char p[0x10]; int door; };
 extern "C" {
-extern GS g_GameState;
 void Actor_GetPos(Actor *, V *); float Actor_GetYaw(Actor *); float func_08988F74(float); float func_08988E4C(float);
 void *BgField_GetDesign(void); V *DesignData_FindStartMarker(void *, int); void Model_GetWorldMatrixById(void *, int, Mat *); Actor *Actor_FindByKind(int); void *BgField_GetNavigation(void); int NavGrid_FindNearbyCell(void *, V *, int, V *);
-inline int Id2(const int &side) { int id = 0; switch (side) { case 0: id = g_GameState.door; break; case 1: id = 1; break; } return id; }
+inline int Id2(const int &side) { int id = 0; switch (side) { case 0: id = g_GameState.f10; break; case 1: id = 1; break; } return id; }
 V *Actor_ResolvePosition(Actor *a, int kind, V *out, float x, float y, float z)
 {
     V t, p;

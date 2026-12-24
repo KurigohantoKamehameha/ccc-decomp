@@ -1,9 +1,9 @@
 #include "game/layout.h"
+#include "game/save.h"
 
 struct __attribute__((aligned(16))) V { float x, y; int z, w; V() {} V(float a, float b) : x(a), y(b) {} };
 union Color { int word; unsigned char rgba[4]; };
 struct Item { int kind; int f[7]; };
-struct Save { int a[9]; int state; };
 struct Off {
     int row, count, x5, y5, x6, y6;
     bool g;
@@ -29,7 +29,6 @@ struct Obj {
 };
 extern "C" {
 extern const char D_089BCD98[1], MyRoom_UpdateSelect_method[1], MyRoom_StartOpen_method[1], D_089BD0B0[1], D_089BD0DC[1];
-extern Save g_Save;
 extern const char *D_08A29618;
 int MyRoom_IsState(const char *, const char *);
 int TexBank_Get(int);
@@ -77,7 +76,7 @@ extern "C" void MyRoom_Draw(Obj *o)
     if (!MyRoom_IsState(name, D_089BCD98) && !MyRoom_IsState(name, MyRoom_UpdateSelect_method) && !MyRoom_IsState(name, MyRoom_StartOpen_method)) return;
     int part = -1;
     int cur = off.row;
-    int page = g_Save.state;
+    int page = g_Save.servantId;
     int bank = -1;
     switch (page) {
     case 17:

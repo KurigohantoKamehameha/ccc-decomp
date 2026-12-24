@@ -1,9 +1,8 @@
+#include "game/save.h"
 struct Ent { const char *pak; const char *tex; };
 struct S { const char *f0, *f4; int f8, fC, f10, f14; void Set(const Ent *e, int id) { f0 = e->pak; f4 = e->tex; f14 = id; } };
-struct Save { char p[0x38]; int f38; };
 extern "C" {
 extern const Ent D_089B9460[8], D_089B92E0[4];
-extern Save g_Save;
 void Pak_ReleaseByName(const char *);
 void Pak_Release(const char *);
 void SgAsset_Release(S *);

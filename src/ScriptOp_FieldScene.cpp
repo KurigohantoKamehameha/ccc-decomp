@@ -1,7 +1,8 @@
 #include "game/field_model.h"
 #include "game/vec.h"
 #include "game/script.h"
-struct GameState { int f0; unsigned int f4; int f8; };
+#include "game/save.h"
+#include "game/actor.h"
 struct Field { char p[0x80]; Script sub[2]; };
 struct Sub { char p[0x1C0]; unsigned char b0, b1, b2, b3; void Set0(bool v) { b0 = v; } void Set1(bool v) { b1 = v; } void Set2(bool v) { b2 = v; } void Set3(bool v) { b3 = v; } };
 struct Ent { unsigned int f0; char p4[0xC]; Sub sub; char rest[0x4EC]; };
@@ -9,9 +10,8 @@ struct Ent { unsigned int f0; char p4[0xC]; Sub sub; char rest[0x4EC]; };
 struct ObjList { FieldModel **items; char p4[4]; void *f8; };
 struct Copy4 { float a, b, c; int d; };
 struct Shape { char p[0xC]; int fC; };
-struct Actor { char p[0x2C]; int f2C; char p30[0x960]; char name[1]; };
+
 struct Pos { char p[0x10]; float x, y, z; char p1C[4]; float f20, f24, f28; char p2C[4]; int f30; };
-extern "C" GameState g_GameState;
 extern "C" unsigned int strlen(const char *s);
 extern "C" int strcmp(const char *a, const char *b);
 extern "C" void Field_SetArea(int a);
@@ -95,7 +95,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
     switch ((s->pc[0] >> 8) & 0xFF) {
     case 0:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        if (!(g_GameState.f4 & 0x280000)) Field_SetArea(*a);
+        if (!(g_GameState.flags & 0x280000)) Field_SetArea(*a);
         break;
     case 1:
         Field_Destroy();
@@ -459,7 +459,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         Actor *ac = Actor_FindByKind(0);
         s->res = 0;
         s->res2 = 0;
-        if (ac && g_GameState.f0 == 0 && (ac->f2C == 1 || ac->f2C == 2)) {
+        if (ac && g_GameState.f0 == 0 && (ac->action == 1 || ac->action == 2)) {
             s->res = 1;
             s->res2 = 1;
         }
@@ -506,7 +506,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
             int *p;
             int n;
             s->pc = Script_ReadOpOperand(s, s->pc, &a);
-            if (ObjFile_FindDataByName(s->pc, 0, 0) || (g_GameState.f4 & 0x40)) TexBank_Load(s->pc, *a, 0);
+            if (ObjFile_FindDataByName(s->pc, 0, 0) || (g_GameState.flags & 0x40)) TexBank_Load(s->pc, *a, 0);
             p = s->pc;
             n = strlen(s->str) + 1;
             s->pc = p + ((n + 3) & ~3) / 4;
@@ -555,7 +555,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         break;
     case 81:
         if (!Dialog_StopScript()) {
-            g_GameState.f4 &= ~0x100000;
+            g_GameState.flags &= ~0x100000;
             s->pc += 1;
         }
         return 0;

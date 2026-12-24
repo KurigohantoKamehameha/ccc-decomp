@@ -1,10 +1,9 @@
 #include "game/script.h"
+#include "game/save.h"
 
 typedef struct { char p[0x20]; int id; char t[0x40 - 0x24]; } Ch;
 typedef struct { int f0; Ch ch[8]; } Snd;
 extern Snd *g_Sound;
-typedef struct { char p[0x44]; int f44; } Save;
-extern Save g_Save;
 int Sound_PlayVoice(Snd *, int, int, unsigned char, int, int);
 int Sound_PlaySe(Snd *, int, int, int, unsigned char, int, int, int);
 int Sound_PlaySeIndex(Snd *, int, unsigned char, int, int, int);
@@ -195,7 +194,7 @@ int *ScriptOp_Sound(Script *s)
         break;
     }
     case 35:
-        if (g_Save.f44 != 0) {
+        if (g_Save.config.voiceEnabled != 0) {
             int off = s->pc[1];
             int v = *(int *)(s->base + off);
             if (v != -1) {

@@ -1,7 +1,7 @@
 typedef struct Ent { int id; int v; } Ent;
 extern Ent *g_CharaFlagTbl;
 extern int g_CharaFlagCount;
-Ent *func_0882397C(int id)
+Ent *CharaFlag_Find(int id)
 {
     int i;
     if (g_CharaFlagTbl) {

@@ -1,16 +1,16 @@
+#include "game/save.h"
 #define BATTLE_UNIT_ARRAY
 #include "game/battle.h"
 struct BattleUnitView : BattleUnit {
     void Ad(int n) { totalDamage += n; }
-    bool Sv() const { return Id() == 0x11 || Id() == 0x13 || Id() == 0x12 || Id() == 0x14; }
+    bool Save() const { return Id() == 0x11 || Id() == 0x13 || Id() == 0x12 || Id() == 0x14; }
     int Id() const { return kind; }
     bool Is(int k) const { return kind == k; }
 };
 
 template<class T> inline const T &ClT(const T &v, const T &lo, const T &hi) { return v < lo ? lo : hi < v ? hi : v; }
-struct Sv { char _0[0xCE4]; int fCE4[64]; void Inc(int i) { fCE4[i]++; fCE4[i] = ClT<int>(fCE4[i], 0, 255); } };
 struct Rs { int a, b, c, d, e, f, g; };
-extern "C" { extern Sv g_Save; int rand(void); int SkillData_Get0E(int); int SkillData_Get10(int); int SkillData_Get12(int); void BattleHud_SetHelpText(struct BattleHud *, int, int); void ScreenFx_SetFilterOn(int); int Chara_GetExtraSkill(int, int, int); int Chara_GetMaxMp(int); int Chara_GetMaxHp(int); void Chara_AddMp(int, int); void Chara_AddHp(int, int); int Chara_GetLevel(int); void Master_GetEquipMpEffects(int, int *, int *, int);
+extern "C" { int rand(void); int SkillData_Get0E(int); int SkillData_Get10(int); int SkillData_Get12(int); void BattleHud_SetHelpText(struct BattleHud *, int, int); void ScreenFx_SetFilterOn(int); int Chara_GetExtraSkill(int, int, int); int Chara_GetMaxMp(int); int Chara_GetMaxHp(int); void Chara_AddMp(int, int); void Chara_AddHp(int, int); int Chara_GetLevel(int); void Master_GetEquipMpEffects(int, int *, int *, int);
 int Chara_GetExp(int); int Chara_GetMoney(int); int Save_GetDifficulty(void); int Chara_GetDropRate(int); int Chara_GetLuck(int); int Chara_GetRareDropRate(int); int Chara_GetDropKind(int, int); int Chara_GetDropId(int, int); void Inventory_Add(int, int, int); int EnemyId_GetIndex(int); void Var_AddClamp(int, int, int, int); float Chara_GetHpPercent(int); int func_088267CC(int); int Chara_GetKind(int); int func_08821E40(int); void BattleUnit_PlayVoice(BattleUnitView *, int, int); void BattleHud_StartResult(struct BattleHud *, Rs *); }
 struct Rn { unsigned seed; Rn() { seed = rand(); } unsigned short Next() { seed = seed * 0x343FD + 0x269EC3; return (seed >> 16) & 0x7FFF; } int Pct() { return Next() % 100 + 1; } };
 inline int Max(const int &a, const int &b) { return a < b ? b : a; }
@@ -77,7 +77,7 @@ int aa, zz, mm; mm = 0; aa = 0; zz = 0; BattleUnitArray &l = s->units;
         if (s->dropCategory != -1 && s->dropItem != -1 && s->dropCount > 0) Inventory_Add(s->dropCategory, s->dropItem, s->dropCount);
     } }
     int m1 = EnemyId_GetIndex(l.u[1]->kind);
-    if (m1 != -1) { g_Save.fCE4[m1]++; g_Save.fCE4[m1] = Clamp(g_Save.fCE4[m1], 0, 255); }
+    if (m1 != -1) { ((int *)&g_Save.enemyKills)[m1]++; ((int *)&g_Save.enemyKills)[m1] = Clamp(((int *)&g_Save.enemyKills)[m1], 0, 255); }
     for (int i = 0; i < 4; i++) { BattleUnitView *u = (BattleUnitView *)l.At(i); if (u) u->Ad(u->turnDamage); }
     int k;
     if (s->fC8 & 1) { if (l.u[1]->kind != 0x2F) Var_AddClamp(0x25, 1, 0, 9999999); k = 0; }

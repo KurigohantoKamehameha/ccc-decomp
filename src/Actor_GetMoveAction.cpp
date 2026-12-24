@@ -1,8 +1,9 @@
 #include "game/actor.h"
+#include "game/game_camera.h"
+extern "C" GameCamera *g_Camera;
 
-struct Cam { char p[0x3D8]; int f3D8; };
 struct Pad { char p[0x5C]; int f5C; bool Off() const { return f5C == 0; } };
-extern "C" { extern Pad g_Pad; extern Cam *g_Camera; extern void *g_Sound; int Event_IsActive(void); int Flag_Get(int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); float Motion_GetLength(void *); double fabs(double); extern const double D_089AF428; }
+extern "C" { extern Pad g_Pad; extern void *g_Sound; int Event_IsActive(void); int Flag_Get(int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); float Motion_GetLength(void *); double fabs(double); extern const double D_089AF428; }
 struct V2 { float x, y; float Sq() const { return x * x + y * y; } } __attribute__((aligned(16)));
 
 extern "C" float Actor_GetStickTurn(Actor *, int *);

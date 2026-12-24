@@ -1,9 +1,9 @@
 #include "game/vec.h"
-
+#include "game/actor.h"
 struct Shape { int type; Vec3 pts[8]; };
 struct Obj { char pad0[0x170]; Vec3 pos; char pad17C[0x18]; float yaw; char pad198[8]; Shape *shape; };
 struct ActorSub { char pad0[0x10]; float radius; };
-struct Actor { char pad0[0x948]; ActorSub *sub; };
+
 extern "C" {
 void Actor_GetPos(Actor *, Vec4A *);
 void Vfpu_Mat4Identity(Mat44A *);
@@ -59,7 +59,7 @@ extern "C" int FieldObj_IsActorInside(Obj *o, Actor *actor)
         case 2: {
             Shape *s = o->shape;
             pos.y += 0.75f;
-            if (Sphere_Overlaps(&pos, &o->pos, actor->sub->radius, s->pts[0].x))
+            if (Sphere_Overlaps(&pos, &o->pos, actor->settings->radius, s->pts[0].x))
                 return 1;
             break;
         }

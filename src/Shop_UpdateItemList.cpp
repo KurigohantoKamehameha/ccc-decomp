@@ -1,4 +1,5 @@
 #include "game/layout.h"
+#include "game/save.h"
 
 extern "C" {
 struct __attribute__((aligned(16))) V { float x, y; V() {} V(float a, float b) { x = a; y = b; } };
@@ -7,9 +8,8 @@ struct Req { int v0, v1, v2, v3, v4, v5, v6, v7, v8, v9; signed char list[0x30];
 struct Surf { char p[0x34]; int f34; char q[0x18]; };
 struct Item { int a, b; char name[0x54]; int f5C, f60; };
 struct Scroll { int a, b, c; };
-struct Save { char p[0x70]; int f70; };
 struct S { char p[0xE0]; char fE0[0x100]; int f1E0; char q0[0x2C]; Scroll f210; char q1[0xC]; char f228[0x78]; char lay[0x1F0]; Surf a490[7], a6C0[7], a8F0[7]; char q[0x190]; char seq[0x10]; int state; Req req; char fD24[0xC]; char fD30[0x90]; const char *fDC0; int fDC4, fDC8, fDCC; char r2[6]; unsigned char fDD6, fDD7, fDD8, fDD9; };
-extern int g_SurfaceHidden; extern Save g_Save; extern const char *g_ShopShar32x3212Part, *g_ShopSharCsr02Part; extern const char Shop_UpdateCategoryMenu_method[1];
+extern int g_SurfaceHidden; extern const char *g_ShopShar32x3212Part, *g_ShopSharCsr02Part; extern const char Shop_UpdateCategoryMenu_method[1];
 void Shop_SetupItemList(S *, int); void Shop_SetPhase(void *, int); void Shop_ApplyTransaction(void *); int Layout_IsMotionStop(void *); int MenuInput_IsCirclePressed(int); Item *Shop_GetItemAt(S *, int); int Shop_IsItemEntryKind2(S *, Item *); void Se_Play(int); int Shop_CanBuyItem(Item *, int, int *); void Item_FindOwned(int, int, Item **, int *); int Shop_IsStockFull(int, int); int Shop_IsSoldOut(int, int); void Shop_PlayCharacterVoice(S *); int MenuInput_IsCrossPressed(unsigned char); int MenuInput_IsSquarePressed(unsigned char); void Shop_SetModeImage(S *); int Shop_CountOwnedItems(S *); void MenuInput_ScrollList(int *, int *, int, int); unsigned int ListCursor_Update(void *, int, int, unsigned char *); void ScrollBar_ToTop(void *); void ScrollBar_ScrollDown(void *, bool); void ScrollBar_ToEnd(void *); void ScrollBar_ScrollUp(void *, bool); void Shop_SetParam(void *, Req *); void Layout_SetPartOffsetNamed(void *, const char *, V *); int Item_GetOwned(int, Item **, int *); int Shop_CanSellItem(Item *); int Item_CountOwned(void); void Layout_PlayMotion(void *, int, unsigned char, int); void Shop_SetState(void *, const char *, int); void PopupDialog_SetNoPause(void *, int); void PopupDialog_SetSelection(void *, int); void PopupDialog_SetMode(void *, int); const char *Chunk_Find(void *, int); void PopupDialog_SetText(void *, const char *, int); void Shop_PlayRandomVoice3(S *); void Shop_PlayRandomVoice5(S *); void Shop_SetSoldOut(int, int); void ShopSlot_Set(void *, int, int, int, int); void Shop_UpdateCount(S *, int, int, int, int);
 }
 inline void Off(Surf *p) { p->f34 |= g_SurfaceHidden; }
@@ -224,7 +224,7 @@ extern "C" void Shop_UpdateItemList(S *s)
             Shop_UpdateCount(s, n, e->f5C, e->a, e->b);
             Req r = s->req;
             int cnt = r.v6;
-            if (g_Save.f70 - e->f5C * cnt < 0) r.v6 = old;
+            if (g_Save.money - e->f5C * cnt < 0) r.v6 = old;
             Shop_SetParam(s->seq, &r);
             s->fDD8 = 1;
             }
@@ -255,7 +255,7 @@ extern "C" void Shop_UpdateItemList(S *s)
             int c = e->f60;
             c *= k;
             Save *g = &g_Save;
-            c = g->f70 + c;
+            c = g->money + c;
             ShopSlot_Set(s->f228, c, q->v7, q->v8, -k);
         } else if (MenuInput_IsCrossPressed(1)) {
             done = true;

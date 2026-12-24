@@ -24,7 +24,7 @@ void MainMenu_DrawTextAtPart(S *, int, int, const char *); int Layout_FindPart(L
 int SgPack_IsLoaded(void); int SgPack_GetImage(void); void Surface_SetResource(Surf *, int); void Layout_GetPartPos(Layout *, int, Pos *); Color Layout_GetPartColorNamed(Layout *, const char *); void Surface_Draw(Surf *);
 int MainMenuPacks_IsLoaded(void); int MainMenuPacks_GetPartnerImage(void); int MainMenuPacks_GetPlayerImage(void); int Number_CountDigits(int); void Layout_SetPartOffsetNamed(Layout *, const char *, Pos *); const char *Chunk_Find(void *, int); void Layout_DrawText(Layout *, Pos *, Pos *, const char *, int, int, int);
 void Number_DrawEx(int *, Pos *, Pos *, int, int, int, int, int, int, bool, int);
-void Gauge_SetRate(Gauge *, float); void Gauge_SetPos(Gauge *, Pos *); void Gauge_SetColor(Gauge *, int); void Gauge_Draw(Gauge *); void func_0888CF8C(void);
+void Gauge_SetRate(Gauge *, float); void Gauge_SetPos(Gauge *, Pos *); void Gauge_SetColor(Gauge *, int); void Gauge_Draw(Gauge *); void MainMenu_PollPacks(void);
 }
 struct Info : R { Info() {} ~Info() { SgEntry_Dtor(this, 2); } };
 inline int Shade(Color &c) { return c.rgba[1] << 8 | c.rgba[0] | c.rgba[2] << 16 | (c.rgba[3] < 0x96 ? c.rgba[3] << 24 : 0x96000000); }
@@ -271,5 +271,5 @@ extern "C" void MainMenu_Draw(S *s)
             Gauge_Draw(&s->g440);
         }
     }
-    func_0888CF8C();
+    MainMenu_PollPacks();
 }

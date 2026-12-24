@@ -1,12 +1,8 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/layout.h"
-typedef struct {
-    char pad[0xCC4];
-    short stats[2];
-} SaveView;
+#include "game/save.h"
 
-extern SaveView g_Save;
 
 typedef union {
     unsigned int word;
@@ -33,7 +29,7 @@ void MainMenu_UpdateDigits(unsigned char *screen)
     Layout_Update((Layout *)(screen + 0x180));
     MainMenu_UpdateWidgets(screen);
     if (screen[0x49C] == 1) {
-        short *stats = g_Save.stats;
+        short *stats = ((short *)&g_Save.fCC4);
         int value = stats[1];
         Layout *layout = screen + 0x120;
         int part = Layout_FindPart(layout, s_main_no_00_01);

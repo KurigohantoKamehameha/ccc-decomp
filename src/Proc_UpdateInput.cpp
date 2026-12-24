@@ -1,13 +1,14 @@
 #include "game/vec.h"
 #include "game/actor.h"
+#include "game/save.h"
+#include "game/game_camera.h"
+extern "C" GameCamera *g_Camera;
 struct V4 { float x, y, z, r; } __attribute__((aligned(16)));
 struct Actor; extern "C" Actor *Actor_FindNearestTarget(Actor *, float, int);
 
 struct Node { Actor *a; Node *next; };
-struct Cam { char p0[0x50]; int view; char p54[0x2DC]; float x, y, z; char p33C[0x80]; int who; };
 struct List { char p0[0x910]; Node head; char p918[4]; Node head2; char p924[0x12EC]; };
-struct State { int f0, f4; };
-extern "C" { extern List g_ActorMgr[4]; extern State g_GameState; extern Cam *g_Camera; int CharaRes_AllReady(void); void ActorMgr_ApplyHiddenRequest(void); void Actor_UpdateAutoBattle(Actor *); void Actor_UpdateRespawn(Actor *); int Event_IsActive(void); void Actor_DeleteEffect(Actor *); void ActorMgr_Unlink(Actor *); Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Vec3A *); Actor *Actor_FindNearestTarget(Actor *, float, int); int Field_GetFlags(void); void Vfpu_Vec3Sub(Vec3A *, const Vec3A *, const Vec3A *); void Model_GetBoundSphere(int *, V4 *, float *); int Camera_TestSphere(int *, V4 *, float); void Actor_UpdateButtons(Actor *); }
+extern "C" { extern List g_ActorMgr[4]; int CharaRes_AllReady(void); void ActorMgr_ApplyHiddenRequest(void); void Actor_UpdateAutoBattle(Actor *); void Actor_UpdateRespawn(Actor *); int Event_IsActive(void); void Actor_DeleteEffect(Actor *); void ActorMgr_Unlink(Actor *); Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Vec3A *); Actor *Actor_FindNearestTarget(Actor *, float, int); int Field_GetFlags(void); void Vfpu_Vec3Sub(Vec3A *, const Vec3A *, const Vec3A *); void Model_GetBoundSphere(int *, V4 *, float *); int Camera_TestSphere(int *, V4 *, float); void Actor_UpdateButtons(Actor *); }
 inline void Sub(Vec3A &o, const Vec3A &a, const Vec3A &b) { Vec3A r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
 extern "C" void Proc_UpdateInput(void)
 {
@@ -58,16 +59,16 @@ extern "C" void Proc_UpdateInput(void)
         }
     }
     Vec3A eye;
-    Actor *who = Actor_FindByKind(g_Camera->who);
+    Actor *who = Actor_FindByKind(g_Camera->actorKind);
     if (who)
         Actor_GetPos(who, &eye);
     else
     {
         Vec3A t;
         Vec3A *pt = &t;
-        t.x = g_Camera->x;
-        t.y = g_Camera->y;
-        t.z = g_Camera->z;
+        t.x = g_Camera->target.x;
+        t.y = g_Camera->target.y;
+        t.z = g_Camera->target.z;
         eye = t;
     }
     for (i = 0; i < 4; i++)
@@ -99,9 +100,9 @@ extern "C" void Proc_UpdateInput(void)
                 else
                     if (!(a->stateFlags & 0x8000000))
                     {
-                        int *zview = &g_Camera->view;
+                        int *zview = &(*(int *)&g_Camera->camera.dirty);
                         int vis = 1;
-                        if (g_GameState.f4 & 0x40)
+                        if ((*(int *)&g_GameState.flags) & 0x40)
                         {
                             Vec3A d;
                             Sub(d, eye, (*(Vec3A *)&a->position));

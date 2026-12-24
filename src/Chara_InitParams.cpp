@@ -1,8 +1,7 @@
 #include "game/actor.h"
+#include "game/save.h"
 
-struct Save { char p[0xCC6]; short fCC6; };
 extern "C" {
-extern Save g_Save;
 int Chara_GetKind(Actor *);
 void *Heap3_NewTagged(unsigned int, int);
 void *Mem_New(unsigned int);
@@ -32,7 +31,7 @@ if (!own || !data) {
 if (s->async) s->data = new(1) Param; else s->data = new Param;
 s->flags |= 0x40000;
 } else s->data = data;
-ServantParam_Copy(s->data, (void *)s->charaId, g_Save.fCC6);
+ServantParam_Copy(s->data, (void *)s->charaId, g_Save.servantLevel);
 }
 }
 inline void Set2(Actor *s, int id, void *data, int own) {

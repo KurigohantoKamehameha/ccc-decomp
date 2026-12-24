@@ -1,14 +1,13 @@
 #include "game/vec.h"
 #include "game/actor.h"
+#include "game/save.h"
 
 struct ActorClass { char pad[0x1C04]; virtual void v0(); virtual void Draw(); };
 struct Node { Actor *actor; Node *next; };
 struct Group { char p[0x910]; Node head; char q[0x12F8]; };
 struct Cmd { int op; void *fn; void *arg; };
-struct GS { int f0, flags; };
 struct Ge { Cmd *cur; };
 extern "C" {
-extern GS g_GameState;
 extern Group g_ActorMgr[4];
 extern Ge *g_RenderQueue;
 int CharaRes_AllReady(void); int BgField_GetShadowCollision(void); void RenderQueue_Select(int);
@@ -25,7 +24,7 @@ extern "C" void Proc_Render3D(void)
     Node *n;
     if (!CharaRes_AllReady())
         return;
-    if ((!(g_GameState.flags & 0x40) || (g_GameState.flags & 0x80)) && BgField_GetShadowCollision()) {
+    if ((!((*(int *)&g_GameState.flags) & 0x40) || ((*(int *)&g_GameState.flags) & 0x80)) && BgField_GetShadowCollision()) {
         Callback(ActorMgr_BeginShadows, 0);
         for (i = 0; i < 4; i++) {
             Node *head = &g_ActorMgr[i].head;

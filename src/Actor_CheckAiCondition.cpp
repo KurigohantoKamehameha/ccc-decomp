@@ -1,10 +1,9 @@
 #include "game/vec.h"
 #include "game/actor.h"
-struct Save { char p0[8]; int f8; char pC[0x18]; int f24; char p28[0x40]; int f68; char p6C[0xC]; int f78; };
-struct State { char p0[0x1C]; int f1C; char p20[8]; int f28; };
+#include "game/save.h"
 struct Fld { char p0[0x74]; int f74; };
 extern "C" {
-extern Save g_Save; extern State g_GameState; extern const char s_hunt_e[1], s_mll[1];
+extern const char s_hunt_e[1], s_mll[1];
 float Chara_GetHpPercent(Actor *); float Chara_GetMpPercent(Actor *); Actor *Actor_GetPartnerOrLeader(Actor *); int ActorMgr_CountEnemies(void); int FieldObj_CountByFlags(int, int);
 int Flag_Get(int); void Flag_Set(int, int); Actor *Actor_FindByKind(int); Actor *Actor_FindByName(const char *); void *BgField_GetNavigation(void); int NavGrid_GetDistance(void *, const Vec3WA *, const Vec3WA *);
 void Vfpu_Vec3Sub(void *, const void *, const void *); float Vfpu_Sqrtf(float); Actor *Actor_FindNearestByLevel(Actor *, float *, int, const char *); void *FieldObj_FindNearest(Vec3WA *, int, int, float *);
@@ -115,9 +114,9 @@ extern "C" int Actor_CheckAiCondition(Actor *s, int op, int v)
     case 0x40: case 0x41: case 0x42: case 0x4F: return 0;
     case 0x50: break;
     case 0x51: if (Day_GetRound() == v) return 1; break;
-    case 0x52: if (g_Save.f68 == v) return 1; break;
+    case 0x52: if (g_Save.chapter == v) return 1; break;
     case 0x53: if (FieldObj_CountByFlags(0x1000, 0x1010020) == v) return 1; break;
-    case 0x54: if (g_Save.f78 == v) return 1; break;
+    case 0x54: if (g_Save.battleCount == v) return 1; break;
     case 0x55: {
         float d;
         Actor *t = Actor_FindNearestByLevel(s, &d, 0, 0);
@@ -134,12 +133,12 @@ extern "C" int Actor_CheckAiCondition(Actor *s, int op, int v)
     case 0x57: if (s->f3EC == v) return 1; break;
     case 0x58: if (!DungeonHud_IsTalking()) return 1; break;
     case 0x59: if (s->f340 != v) return 1; break;
-    case 0x5A: if (g_Save.f8 == v) return 1; break;
+    case 0x5A: if (g_Save.playerId == v) return 1; break;
     case 0x5B: if (!s->aiTimer) return 1; break;
     case 0x5C: if (!s->aiRandomTimer) return 1; break;
     case 0x5D: { float d; if (!Actor_FindNearestByLevel(s, &d, -1, s_hunt_e)) break; if (d <= v) return 1; break; }
     case 0x5E: {
-        switch (g_Save.f24) {
+        switch (g_Save.servantId) {
         case 17: if (Flag_Get(0x8B5)) return v; break;
         case 18: if (Flag_Get(0x8BD)) return v; break;
         case 19: if (Flag_Get(0x8C5)) return v; break;
@@ -147,8 +146,8 @@ extern "C" int Actor_CheckAiCondition(Actor *s, int op, int v)
         return v ^ 1;
     }
     case 0x5F: break;
-    case 0x60: if (g_GameState.f1C != v) return 1; break;
-    case 0x61: if (Area_GetFloor(g_GameState.f1C) == Area_GetFloor(v)) return 1; break;
+    case 0x60: if (g_GameState.area != v) return 1; break;
+    case 0x61: if (Area_GetFloor(g_GameState.area) == Area_GetFloor(v)) return 1; break;
     case 0x62: if (Field_GetFlags() & v) return 1; break;
     case 0x63: if (!(Field_GetFlags() & v)) return 1; break;
     case 0x64: { Actor *t = Foe(s); if (!t) break; if (t->f4C & v) return 1; break; }
@@ -174,7 +173,7 @@ extern "C" int Actor_CheckAiCondition(Actor *s, int op, int v)
     case 0x6E: { Fld *t = Field_Get(); if (!t) break; if (t->f74 == v) return 1; break; }
     case 0x6F: if (((int *)s->model) && s->action == v && !(*((int *)s->model) & 2)) return 1; break;
     case 0x70: if (Var_Get(0x64) == v) return 1; break;
-    case 0x71: if (g_GameState.f1C == v) return 1; break;
+    case 0x71: if (g_GameState.area == v) return 1; break;
     case 0x72: if (!Flag_Get(0x11DA)) break; Flag_Set(0x11DA, 0); Field_SetFlag(0x1000000); return 1;
     }
     return 0;

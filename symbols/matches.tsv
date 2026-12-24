@@ -21,6 +21,7 @@ src/ActorMgr_DestroyActors.cpp	08818138	SNC 1.2.7503.0	-O2 -Xc=cp
 src/ActorMgr_DisableLookAt.c	0881F828	SNC 1.2.7503.0	-O2
 src/ActorMgr_DrawBlobShadows.c	08817378	SNC 1.2.7503.0	-O2
 src/ActorMgr_EndShadows.cpp	08817224	SNC 1.2.7503.0	-O2 -Xc=cp
+src/ActorMgr_ExpireTimers.c	08829A1C	SNC 1.2.7503.0	-O2
 src/ActorMgr_InitGlobal.cpp	0881A8EC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/ActorMgr_Link.c	08808CC4	SNC 1.2.7503.0	-O2
 src/ActorMgr_MakeGray.cpp	088222E0	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -57,6 +58,7 @@ src/Actor_CheckAiCondition.cpp	0881C4E8	SNC 1.2.7503.0	-O2 CPP
 src/Actor_CheckMasterMpHalf.c	0881B9B0	SNC 1.2.7503.0	-O2
 src/Actor_ChooseAction.cpp	0881AF08	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Actor_ClearButtons.cpp	088237E8	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Actor_ClearFollow.cpp	0880BA80	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Actor_ClearInvisible.c	0880AAF8	SNC 1.2.7503.0	-O2
 src/Actor_ClearLookAtHold.cpp	0881FC30	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Actor_ClearRotationList.cpp	08808F14	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -127,6 +129,7 @@ src/Actor_InitAiScript.cpp	0882A1A0	SNC 1.2.7503.0	-O2 CPP
 src/Actor_InitCostume.cpp	08808A6C	SNC 1.2.7503.0	-O2 CPP
 src/Actor_InitLookAt.cpp	08808EB4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Actor_InitLookAtNpc.c	08808E2C	SNC 1.2.7503.0	-O2
+src/Actor_IsFollowDone.cpp	0880BA88	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Actor_IsLookAtDone.cpp	0881FB6C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Actor_IsMoveDone.cpp	0880A730	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Actor_IsOnPath.cpp	0882A994	SNC 1.2.7503.0	-O2 CPP
@@ -816,6 +819,14 @@ src/Battle_Ctor.cpp	08853334	SNC 1.2.7503.0	-O2 CPP
 src/Battle_DecideResult.c	0884F828	SNC 1.2.7503.0	-O2
 src/Battle_Draw.cpp	08850208	SNC 1.2.7503.0	-O2 CPP
 src/Battle_DrawPhase.c	0884EC6C	SNC 1.2.7503.0	-O2
+src/Battle_DrawPhase2.cpp	0884ED8C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Battle_DrawPhase3.cpp	0884EDB8	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Battle_DrawPhase4.cpp	08834DAC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Battle_DrawPhase5.cpp	0884EDC0	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Battle_DrawPhase6.cpp	0884EDC8	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Battle_DrawPhase7.cpp	0884EDD0	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Battle_DrawPhase8.cpp	0884EDD8	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Battle_DrawPhase9.cpp	0884EDE0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Battle_DrawTask.cpp	0884C85C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Battle_DrawVs.cpp	0884ED5C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Battle_EndHouguField.cpp	08838408	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -845,6 +856,7 @@ src/Battle_HadHouguCmd.cpp	0884BC48	SNC 1.2.7503.0	-O2 CPP
 src/Battle_HandleSuspend.cpp	0883FCB0	SNC 1.2.7503.0	-O2
 src/Battle_HasDeadUnit.cpp	088379B8	SNC 1.2.7503.0	-O2 CPP
 src/Battle_HasExtraSkillAt.cpp	0884DFA4	SNC 1.2.7503.0	-O2 CPP
+src/Battle_HasFoeCharaFlag.c	088501A4	SNC 1.2.7503.0	-O2
 src/Battle_HasFoeSkill10.cpp	08838AF4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Battle_HasHouguCmd.cpp	0884BB68	SNC 1.2.7503.0	-O2 CPP
 src/Battle_HasRevive.cpp	088384D8	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -1239,6 +1251,7 @@ src/CharaData_InitList.cpp	0881E150	SNC 1.2.7503.0	-O2 -Xc=cp
 src/CharaData_ReleaseModel.cpp	0881EAF8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/CharaData_ReleaseMotionPak.cpp	0881EB14	SNC 1.2.7503.0	-O2 -Xc=cp
 src/CharaData_ReleaseUvAnimPak.cpp	0881EB30	SNC 1.2.7503.0	-O2 -Xc=cp
+src/CharaFlag_Find.c	0882397C	SNC 1.2.7503.0	-O2
 src/CharaId_FreeSoundBank.cpp	0884BA10	SNC 1.2.7503.0	-O2 -Xc=cp
 src/CharaId_GetBase.c	08821F2C	SNC 1.2.7503.0	-O2
 src/CharaId_GetClass.c	08824664	SNC 1.2.7503.0	-O2
@@ -1319,9 +1332,15 @@ src/Chara_FindIdByName.c	08820D2C	SNC 1.2.7503.0	-O2
 src/Chara_FreeDungeonIcon.cpp	0881E82C	SNC 1.2.7503.0	-O2 CPP
 src/Chara_FreeTextures.cpp	0881F174	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Chara_GetAgility.cpp	08827F0C	SNC 1.2.7503.0	-O2 CPP
+src/Chara_GetAilmentResist.cpp	08828068	SNC 1.2.7503.0	-O2 CPP
+src/Chara_GetBaseId.c	0882771C	SNC 1.2.7503.0	-O2
 src/Chara_GetDropId.cpp	08827A2C	SNC 1.2.7503.0	-O2 CPP
 src/Chara_GetDropKind.cpp	08827980	SNC 1.2.7503.0	-O2 CPP
 src/Chara_GetDropRate.cpp	0882790C	SNC 1.2.7503.0	-O2 CPP
+src/Chara_GetEffectResist2.cpp	088280DC	SNC 1.2.7503.0	-O2 CPP
+src/Chara_GetEffectResist3.cpp	08828150	SNC 1.2.7503.0	-O2 CPP
+src/Chara_GetEffectResist4.cpp	088281C4	SNC 1.2.7503.0	-O2 CPP
+src/Chara_GetEffectResist5.cpp	08828238	SNC 1.2.7503.0	-O2 CPP
 src/Chara_GetEndurance.cpp	08827E98	SNC 1.2.7503.0	-O2 CPP
 src/Chara_GetExp.cpp	08827824	SNC 1.2.7503.0	-O2 CPP
 src/Chara_GetExtraSkill.c	088283DC	SNC 1.2.7503.0	-O2
@@ -3450,6 +3469,8 @@ src/LookAt_SetRange.cpp	08810CDC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/LookAt_SetTurning.cpp	08810DC0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/LookAt_StartActorTarget.c	08810C50	SNC 1.2.7503.0	-O2
 src/LookAt_StartMode.c	08810BB4	SNC 1.2.7503.0	-O2
+src/LookAt_StaticInit.cpp	08812FAC	SNC 1.2.7503.0	-O2 CPP
+src/LookAt_StaticInitTables.cpp	0880E6CC	SNC 1.2.7503.0	-O2 CPP
 src/LookAt_Suspend.c	08810A30	SNC 1.2.7503.0	-O2
 src/LookAt_SyncBody.cpp	088113F0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/LookAt_SyncToPose.cpp	08810E9C	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -3487,6 +3508,7 @@ src/MainMenuPacks_GetPlayerId.cpp	0888D424	SNC 1.2.7503.0	-O2 -Xc=cp
 src/MainMenuPacks_GetPlayerImage.cpp	0888D098	SNC 1.2.7503.0	-O2 -Xc=cp
 src/MainMenuPacks_IsLoaded.cpp	0888D020	SNC 1.2.7503.0	-O2 -Xc=cp
 src/MainMenuPacks_IsReady.cpp	0888D40C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/MainMenuPacks_Poll.cpp	0888D288	SNC 1.2.7503.0	-O2 -Xc=cp
 src/MainMenuPacks_Release.cpp	0888CFF4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/MainMenuPacks_Request.cpp	0888CFB8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/MainMenuPacks_StartLoad.c	0888D42C	SNC 1.2.7503.0	-O2
@@ -3520,11 +3542,13 @@ src/MainMenu_InitGlobal.cpp	0888C95C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/MainMenu_InitWidgets.c	0888CA24	SNC 1.2.7503.0	-O2
 src/MainMenu_IsLeaveDone.cpp	0888AE84	SNC 1.2.7503.0	-O2 -Xc=cp
 src/MainMenu_IsReturnDone.cpp	0888AEA4	SNC 1.2.7503.0	-O2 -Xc=cp
+src/MainMenu_IsSaveFinished.cpp	08889D70	SNC 1.2.7503.0	-O2 -Xc=cp
 src/MainMenu_LoadAssets.c	08889AAC	SNC 1.2.7503.0	-O2
 src/MainMenu_MakeSgPakName.cpp	088A41B4	SNC 1.2.7503.0	-O2 CPP
 src/MainMenu_MakeSgTxbPath.cpp	088A4258	SNC 1.2.7503.0	-O2 CPP
 src/MainMenu_PlayLeave.c	0888AD7C	SNC 1.2.7503.0	-O2
 src/MainMenu_PlayReturn.c	0888ADC8	SNC 1.2.7503.0	-O2
+src/MainMenu_PollPacks.cpp	0888CF8C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/MainMenu_Release.c	0888A518	SNC 1.2.7503.0	-O2
 src/MainMenu_RequestEquip.cpp	08889F3C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/MainMenu_ResetAndReleaseEquip.c	08889CB4	SNC 1.2.7503.0	-O2
@@ -6044,10 +6068,7 @@ src/cri/func_089876B0.c	089876B0	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/func_08806800.cpp	08806800	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08806D18.c	08806D18	SNC 1.2.7503.0	-O2
 src/func_0880B2B0.cpp	0880B2B0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0880BA80.cpp	0880BA80	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0880BA88.cpp	0880BA88	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0880BBD0.cpp	0880BBD0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0880E6CC.cpp	0880E6CC	SNC 1.2.7503.0	-O2 CPP
 src/func_0880F784.cpp	0880F784	SNC 1.2.7503.0	-O0 -Xc=cp
 src/func_0880F78C.cpp	0880F78C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0881037C.cpp	0881037C	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -6058,28 +6079,18 @@ src/func_08810E08.cpp	08810E08	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088113E8.cpp	088113E8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088115E0.cpp	088115E0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088115E8.cpp	088115E8	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_08812FAC.cpp	08812FAC	SNC 1.2.7503.0	-O2 CPP
 src/func_08815014.cpp	08815014	SNC 1.2.7503.0	-O2 CPP
 src/func_08815060.cpp	08815060	SNC 1.2.7503.0	-O2 CPP
 src/func_088150AC.cpp	088150AC	SNC 1.2.7503.0	-O2 CPP
 src/func_0881F7B8.cpp	0881F7B8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08821E40.cpp	08821E40	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0882397C.c	0882397C	SNC 1.2.7503.0	-O2
 src/func_088267CC.cpp	088267CC	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0882771C.c	0882771C	SNC 1.2.7503.0	-O2
-src/func_08828068.cpp	08828068	SNC 1.2.7503.0	-O2 CPP
-src/func_088280DC.cpp	088280DC	SNC 1.2.7503.0	-O2 CPP
-src/func_08828150.cpp	08828150	SNC 1.2.7503.0	-O2 CPP
-src/func_088281C4.cpp	088281C4	SNC 1.2.7503.0	-O2 CPP
-src/func_08828238.cpp	08828238	SNC 1.2.7503.0	-O2 CPP
 src/func_088287B0.cpp	088287B0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_08829A1C.c	08829A1C	SNC 1.2.7503.0	-O2
 src/func_0882A3C0.cpp	0882A3C0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0882A5C8.cpp	0882A5C8	SNC 1.2.7503.0	-O2 CPP
 src/func_0882C17C.cpp	0882C17C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0882C4E0.cpp	0882C4E0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0882C4E8.cpp	0882C4E8	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_08834DAC.cpp	08834DAC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0883D0FC.cpp	0883D0FC	SNC 1.2.7503.0	-O0 -Xc=cp
 src/func_0883FAEC.cpp	0883FAEC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0883FAF4.cpp	0883FAF4	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -6090,14 +6101,6 @@ src/func_0884954C.cpp	0884954C	SNC 1.2.7503.0	-O0 -Xc=cp
 src/func_0884E748.cpp	0884E748	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0884EBA8.cpp	0884EBA8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0884EBB0.cpp	0884EBB0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0884ED8C.cpp	0884ED8C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0884EDB8.cpp	0884EDB8	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0884EDC0.cpp	0884EDC0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0884EDC8.cpp	0884EDC8	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0884EDD0.cpp	0884EDD0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0884EDD8.cpp	0884EDD8	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0884EDE0.cpp	0884EDE0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088501A4.c	088501A4	SNC 1.2.7503.0	-O2
 src/func_0885605C.cpp	0885605C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08861A78.cpp	08861A78	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08877300.cpp	08877300	SNC 1.2.7503.0	-O0 -Xc=cp
@@ -6105,11 +6108,8 @@ src/func_0887A35C.c	0887A35C	SNC 1.2.7503.0	-O2
 src/func_0887B7F0.cpp	0887B7F0	SNC 1.2.7503.0	-O0 -Xc=cp
 src/func_0887BCB0.cpp	0887BCB0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0887D654.cpp	0887D654	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_08889D70.cpp	08889D70	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0888B2F0.cpp	0888B2F0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0888B300.cpp	0888B300	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0888CF8C.cpp	0888CF8C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_0888D288.cpp	0888D288	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0888EBA0.cpp	0888EBA0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088A46A4.cpp	088A46A4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088B97E8.cpp	088B97E8	SNC 1.2.7503.0	-O2 -Xc=cp

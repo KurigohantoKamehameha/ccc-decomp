@@ -1,4 +1,5 @@
 #include "game/actor.h"
+#include "game/save.h"
 
 extern "C" int rand(void);
 struct Random {
@@ -7,9 +8,7 @@ struct Random {
     unsigned short Next() { state = state * 0x343FDu + 0x269EC3u; return (state >> 16) & 0x7FFF; }
 };
 
-struct Save { char p[0x24]; int f24; };
 extern "C" {
-extern Save g_Save;
 Actor *Actor_FindByKind(int); int Actor_CheckAiCondition(Actor *, int, int); int ActorMgr_CountEnemies(void); int FieldObj_CountByFlags(int, int); int Actor_IsTargetable(Actor *, int);
 void Flag_Set(int, int); int Flag_Get(int); void DungeonHud_PushLog(int, int, int, int, int); void DungeonHud_ClearLog(void); int Field_Get(void); void FieldScene_RunSubScript(int);
 }
@@ -120,7 +119,7 @@ extern "C" void Actor_RunAiScript(Actor *s, int *prog, int hold)
                 int *m = p + 2;
                 if (!Flag_Get(0x41) && !p[1]) {
                     int k = 0;
-                    switch (g_Save.f24) { case 17: k = 0; break; case 18: k = 1; break; case 19: k = 2; break; default: k = 0; break; }
+                    switch (g_Save.servantId) { case 17: k = 0; break; case 18: k = 1; break; case 19: k = 2; break; default: k = 0; break; }
                     if (m[k * 4] != -1) { int txt = (m + 3)[k * 4]; int *q = (int *)((int)s->script.base + txt); DungeonHud_PushLog((m + 0)[k * 4], (int)s->script.base + (m + 1)[k * 4], *q, (m + 2)[k * 4], 0); }
                     p[1] = 1;
                 }
@@ -131,7 +130,7 @@ extern "C" void Actor_RunAiScript(Actor *s, int *prog, int hold)
                 int *m = p + 1;
                 if (!Flag_Get(0x41)) {
                     int k = 0;
-                    switch (g_Save.f24) { case 17: k = 0; break; case 18: k = 1; break; case 19: k = 2; break; case 20: k = 3; break; default: k = 0; break; }
+                    switch (g_Save.servantId) { case 17: k = 0; break; case 18: k = 1; break; case 19: k = 2; break; case 20: k = 3; break; default: k = 0; break; }
                     if (m[k * 4] != -1) { int txt = (m + 3)[k * 4]; int *q = (int *)((int)s->script.base + txt); DungeonHud_PushLog((m + 0)[k * 4], (int)s->script.base + (m + 1)[k * 4], *q, (m + 2)[k * 4], 0); }
                 }
                 p += 13;

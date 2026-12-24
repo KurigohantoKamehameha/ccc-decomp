@@ -1,14 +1,11 @@
 #include "game/vec.h"
 #include "game/actor.h"
+#include "game/save.h"
 extern "C" {
 struct AVec { float x, y, z; int w; AVec() {} AVec &operator=(const Vec3 &o) { x = o.x; y = o.y; z = o.z; return *this; } AVec(float a, float b, float c) { x = a; y = b; z = c; } } __attribute__((aligned(16)));
 
 struct S { int f0; Actor *actor; char slot[0x40]; int kind; char p[4]; Vec3W pos, rot; char q[0xC]; int f7C; char r[0x14]; int f94; char t[0x14]; unsigned char fAC, fAD; };
-struct GS { int f0, flags, f8, fC, f10; };
-struct Sv { char p[0xEA0]; float x, y, z, yaw; };
 struct Pt { float x, y, z; int w; int f10; float yaw; };
-extern GS g_GameState;
-extern Sv g_Save;
 void *BgField_GetDesign(void);
 Pt *DesignData_FindStartMarker(void *, int);
 void Actor_SetPosVec(Actor *, const void *);
@@ -32,16 +29,16 @@ void CharaPackEntry_SetupMaster(S *s)
     s->actor->flags |= 0x5000;
     if (s->kind == 2)
         s->actor->flags |= 0x800000;
-    if (s->kind == 0 && (g_GameState.flags & 0x800)) {
+    if (s->kind == 0 && ((*(int *)&g_GameState.flags) & 0x800)) {
         AVec p;
-        float x = g_Save.x, y = g_Save.y;
+        float x = g_Save.resumeX, y = g_Save.resumeY;
         AVec *pPtr = &p;
         pPtr->x = x;
-        float z = g_Save.z;
+        float z = g_Save.resumeZ;
         pPtr->y = y;
         p.z = z;
         Actor_SetPosVec(s->actor, pPtr);
-        Actor_SetRotY(s->actor, g_Save.yaw);
+        Actor_SetRotY(s->actor, g_Save.resumeYaw);
     } else if (m) {
         int id = g_GameState.f10;
         if (s->f94 != -1)
@@ -79,7 +76,7 @@ void CharaPackEntry_SetupMaster(S *s)
     }
     Actor_SyncLookAt(s->actor);
     s->actor->f958 = 4;
-    if (g_GameState.flags & 0x40) {
+    if ((*(int *)&g_GameState.flags) & 0x40) {
         AVec p;
         Actor_GetPos(s->actor, &p);
         BgField_UpdateCurrentVisibility(&p);

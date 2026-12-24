@@ -1,9 +1,8 @@
+#include "game/save.h"
 struct Model { int id, f4, flags, variant, f10; char p14[8]; void *f1C; char f20[0x230]; void *tex[8]; void *f270, *f274; };
 struct Link { Model *obj; Link *next; };
-struct GS { int f0, f4; };
 extern "C" {
-extern char g_CharaNames[1][5]; extern Link g_CharaDataList; extern GS g_GameState;
-extern const char s_chr_s_04d_1d_1d_psp_ex_Im_2[1];
+extern char g_CharaNames[1][5]; extern Link g_CharaDataList; extern const char s_chr_s_04d_1d_1d_psp_ex_Im_2[1];
 extern const char s_chr_s_04d_1d_1d_psp_Im_2[1];
 extern const char s_chr_s_04d_psp_Im_2[1];
 extern const char s_chr_s_0002_d_ex_mob_2[1];
@@ -67,7 +66,7 @@ extern "C" void Chara_LoadModelFiles(Model *o, int flags, int unused, int motion
                 else o->f274 = Mem_New(0x10);
                 TexPack_Load(path, o->f274, async);
             }
-            if ((g_GameState.f4 & 0x40) && (o->flags & 0x20)) {
+            if (((*(int *)&g_GameState.flags) & 0x40) && (o->flags & 0x20)) {
                 if (o->flags & 0x1000) sprintf(path, s_effect_field_ef_s_ex_efp, base);
                 else sprintf(path, s_effect_field_ef_s_efp, base);
                 o->f1C = File_Load(path, 0, 0, -1, 0, 0);

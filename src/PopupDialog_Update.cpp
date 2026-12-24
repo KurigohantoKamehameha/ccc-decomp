@@ -1,12 +1,12 @@
 #include "game/layout.h"
 #include "game/popup_dialog.h"
+#include "game/save.h"
 struct PopupDialogView : PopupDialog {
     int Se() const { return choice == 0 ? (yesSound >= 0 ? yesSound : 3) : (noSound >= 0 ? noSound : 3); }
 };
 
 
 
-struct GameState { int f0, f4; };
 
 extern "C" {
 void Layout_PlayMotion(void *, int, int, int);
@@ -16,7 +16,6 @@ bool MenuInput_IsCrossPressed(int);
 bool MenuInput_IsCirclePressed(int);
 void Se_Play(int);
 int Layout_IsMotionStop(void *);
-extern GameState g_GameState;
 void MenuIndicator_Release(void *);
 void Layout_Release(void *);
 void PopupDialog_PositionIcons(PopupDialogView *);

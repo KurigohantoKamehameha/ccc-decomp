@@ -11,11 +11,11 @@ extern "C" {
 int Chara_GetKind(void *);
 int BattleCmd_MatchesFilter(int, int);
 void Flag_Split(unsigned, int *, int *);
-int func_08828068(void *);
-int func_088280DC(void *);
-int func_08828150(void *);
-int func_088281C4(void *);
-int func_08828238(void *);
+int Chara_GetAilmentResist(void *);
+int Chara_GetEffectResist2(void *);
+int Chara_GetEffectResist3(void *);
+int Chara_GetEffectResist4(void *);
+int Chara_GetEffectResist5(void *);
 int Chara_GetLuck(void *);
 int BattleUnit_GetDamageCut(BattleUnit *);
 int rand(void);
@@ -32,7 +32,7 @@ inline bool Bit(BattleUnit *u, unsigned int m) { return (u->ailmentFlags & m) !=
 inline BattleUnit *At(Units *p, int i) { if (i < 0 || i >= 4) return 0; return p->u[i]; }
 inline BattleUnit *AtP(BattleUnit **p, int i) { return i < 0 || i >= 4 ? 0 : p[i]; }
 inline float Boost(int n) { return ((float)(n * n) + 100.0f) / 100.0f; }
-inline int Resist(BattleUnit *u, int k) { int r = 0; switch (k) { case 1: r = func_08828068(u->actor); break; case 2: r = func_088280DC(u->actor); break; case 3: r = func_08828150(u->actor); break; case 4: r = func_088281C4(u->actor); break; case 5: { int x = func_08828238(u->actor); if (x == 1) r = 0; else r = 255; break; } } return r; }
+inline int Resist(BattleUnit *u, int k) { int r = 0; switch (k) { case 1: r = Chara_GetAilmentResist(u->actor); break; case 2: r = Chara_GetEffectResist2(u->actor); break; case 3: r = Chara_GetEffectResist3(u->actor); break; case 4: r = Chara_GetEffectResist4(u->actor); break; case 5: { int x = Chara_GetEffectResist5(u->actor); if (x == 1) r = 0; else r = 255; break; } } return r; }
 extern "C" int BattleUnit_TryAddEffect(BattleUnit *u, int kind, int power, int cmd, int a4, int turns, int a6, int side, bool snd)
 {
     if (kind > 0 || kind < 0x3A) {

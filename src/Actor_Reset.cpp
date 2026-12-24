@@ -66,7 +66,7 @@ void Actor_Reset(Actor *s)
     s->hiShapeShown = 0;
     s->tintMode = 0;
     s->f1BA4 = 0;
-    s->f1BC4 = -1;
+    s->battleEnemyId = -1;
     s->f1BC8 = -1;
     s->scriptEntry = -1;
     s->overlayState = 0;

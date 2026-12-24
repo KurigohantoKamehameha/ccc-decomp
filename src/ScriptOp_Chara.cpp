@@ -75,8 +75,8 @@ struct Pt { int f0; V3 *pos; };
 Pt *AreaShape_FindById(void *);
 void Chara_SetParamLevel(Actor *, int);
 void Actor_SuspendLookAt(Actor *);
-void func_0880BA80(Actor *);
-int func_0880BA88(Actor *);
+void Actor_ClearFollow(Actor *);
+int Actor_IsFollowDone(Actor *);
 void Actor_SetPosByName(Actor *, int *, float, int);
 void Vec3_AddTo(V3 *, V3 *);
 void ActorMgr_ClearInvisible(void);
@@ -1158,11 +1158,11 @@ extern "C" int *ScriptOp_Chara(Script *s)
         int n = strlen((const char *)(pc + 1)) + 1;
         pc += ((n + 3) & ~3) / 4 + 1;
         s->pc = pc;
-        if (act) func_0880BA80(act);
+        if (act) Actor_ClearFollow(act);
         break;
     }
     case 86: {
-        if (!func_0880BA88(Actor_FindByName((const char *)(pc + 1)))) return 0;
+        if (!Actor_IsFollowDone(Actor_FindByName((const char *)(pc + 1)))) return 0;
         pc = s->pc;
         int n = strlen((const char *)(pc + 1)) + 1;
         pc += ((n + 3) & ~3) / 4 + 1;

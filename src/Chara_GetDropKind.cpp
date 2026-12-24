@@ -17,7 +17,7 @@ extern "C" int Chara_GetDropKind(Actor *actor, int alternate)
         case 2: {
             ActorParams *params = (ActorParams *)actor->data;
             if (!alternate) result = params->f22;
-            else result = params->f28;
+            else result = params->effectResist3;
             break;
         }
         }

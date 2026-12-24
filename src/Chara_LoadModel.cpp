@@ -3,11 +3,10 @@
 #include "game/script_state.h"
 #include "game/actor.h"
 #include "game/script.h"
+#include "game/save.h"
 struct Actor;
 struct Node { Actor *a; Node *next; int f8; };
 struct Group { char p[0x910]; Node head; Node tail; char q[0x12E8]; };
-struct GS { int f0, f4; char p8[0x14]; int f1C; };
-struct SaveD { char p[0x10]; int f10, f14, f18; short f1C, f1E, f20, f22; };
 struct Mat { Vec4A x, y, z, w; };
 
 struct Shp { int f0; };
@@ -15,7 +14,7 @@ struct Eq { int f0, f4, f8, fC, f10; float f14; };
 struct ScriptS;
 
 extern "C" {
-extern Group g_ActorMgr[4]; extern GS g_GameState; extern SaveD g_Save; extern char g_CharaNames[1][5]; extern char *g_ArrayHeaderSize; extern char g_CommonModelA[1], g_CommonModelB[1];
+extern Group g_ActorMgr[4]; extern char g_CharaNames[1][5]; extern char *g_ArrayHeaderSize; extern char g_CommonModelA[1], g_CommonModelB[1];
 extern const char s_chr_s_0000_ex_dat[1];
 extern const char s_chr_s_0000_dat[1];
 extern const char s_chr_s_04d_1d_1d_psp_ex_Im[1];
@@ -60,7 +59,7 @@ inline Script *Scripts(int n) { Script *s = 0; int k = n; int off = Heap3_NewArr
 extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4, bool player, int arg6, int arg7, int arg8, int num, int variant, bool quiet, bool force, bool alt, bool async)
 {
     int mode = 0, flags = 0;
-    GS *gs = &g_GameState;
+    GameState *gs = &g_GameState;
     char path[0x40];
     char *pp = path;
     Eq *tab[4];
@@ -92,7 +91,7 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
     a->f20 = 0;
     a->linkId = slot;
     a->f20 |= flags;
-    if (g_GameState.f4 & 0x40)
+    if ((*(int *)&g_GameState.flags) & 0x40)
         Actor_SetDrawDistance(a, 23.0f);
     else
         Actor_SetDrawDistance(a, 16.0f);
@@ -125,7 +124,7 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
     tab[1] = (Eq *)((int)a->script.base + ((int *)a->script.base)[7]);
     tab[2] = (Eq *)((int)a->script.base + ((int *)a->script.base)[8]);
     tab[3] = (Eq *)((int)a->script.base + ((int *)a->script.base)[9]);
-    int st = Area_GetFloor(g_GameState.f1C);
+    int st = Area_GetFloor(g_GameState.area);
     { int *h = (int *)a->script.base;
     if (!st) { a->f950 = (int)h + h[11]; h = (int *)a->script.base; } else { a->f950 = (int)h + h[12]; h = (int *)a->script.base; }
     int p = h[13]; a->aiScript = (int)h + p; }
@@ -219,7 +218,7 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
     }
     if (variant == 2 || variant == 3)
         a->textures = (void *)Chara_LoadTextures(id, num, variant, &a->resource, async);
-    if (!(g_GameState.f4 & 0x40) || (g_GameState.f4 & 0x80))
+    if (!((*(int *)&g_GameState.flags) & 0x40) || ((*(int *)&g_GameState.flags) & 0x80))
         a->effect = (void *)Shadow_Create(&a->resource);
     a->resource.position.x = 0.0f;
     a->resource.position.y = 0.0f;
@@ -291,7 +290,7 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
     Model_GetWorldMatrixById(&a->resource, 0x10, &m);
     a->fA90 = m.w.y;
     Actor_ShowCheek(a, 0);
-    int scene = g_GameState.f1C;
+    int scene = g_GameState.area;
     if (a->id == 15)
     {
         if (scene == 0x1F)
@@ -394,7 +393,7 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
         }
     if (player && (a->settings->flags & 0x2000))
         Chara_LoadDungeonIcon(a->id, a->variant, (a->f20 & 2) != 0, async);
-    Actor_InitCostume(a, id, g_Save.f10, g_Save.f14, g_Save.f18, g_Save.f1C, g_Save.f1E, g_Save.f20, g_Save.f22);
+    Actor_InitCostume(a, id, g_Save.costumePart0, g_Save.costumePart1, g_Save.costumePart2, g_Save.glassColor, g_Save.legColor, g_Save.accessoryFlags, g_Save.f22);
     Actor_AttachDefaultEffect(a, id, num);
     return a;
 }

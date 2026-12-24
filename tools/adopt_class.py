@@ -36,7 +36,7 @@ SCALAR = {'undefined4': 'int', 'undefined2': 'unsigned short', 'undefined1': 'un
 def private_types(text, prefixes, globs):
     bodies = Layout(text).bodies
     if FORCED:
-        return [p for p in FORCED if p in bodies]
+        return [q for p in FORCED for q in (p, p + 'View') if q in bodies]
     pre = '|'.join(map(re.escape, prefixes))
     found = {}
     for m in re.finditer(r'\b(?:%s)\w*\s*\(\s*(?:const\s+)?(?:struct\s+)?(\w+)\s*\*' % pre, text):

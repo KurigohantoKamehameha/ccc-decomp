@@ -1,18 +1,19 @@
 #include "game/vec.h"
 #include "game/actor.h"
+#include "game/save.h"
+#include "game/game_camera.h"
+extern "C" GameCamera *g_Camera;
 struct Eff { int f0; };
 struct Node { Actor *a; Node *next; };
 struct Group { char p[0x910]; Node head; char q[0x12F8]; };
-struct State { int f0, f4; char p8[0x14]; int f1C; };
-struct Cam { char p[0x330]; Vec3WA f330, f340; char p350[0x6C]; int f3BC; };
 extern "C" {
-extern Group g_ActorMgr[4]; extern State g_GameState; extern Cam *g_Camera; extern int g_FrameIndex; extern const double D_089AF150;
+extern Group g_ActorMgr[4]; extern int g_FrameIndex; extern const double D_089AF150;
 bool CharaRes_AllReady(void); void FieldObj_UpdateAll(void); void ActorMgr_CollideActors(void); void ActorMgr_CollideFieldObjs(void); int Event_IsActive(void);
 void Actor_UpdateGround(Actor *); void FieldObj_CollideActor(Actor *); void FieldObj_CollidePairs(void); void FieldObj_CollideActors(void); void ActorMgr_UpdateReactions(void);
 Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Vec3WA *); void Shadow_BeginPass(void); void Shadow_EndPass(void); void Actor_Reappear(Actor *);
 int Event_Get(void); float Actor_GetFadeRate(Actor *); void MotionSet_Update(void *, int); void Actor_UpdateWorldMatrix(Actor *); void Actor_UpdateLookPose(Actor *, int);
 int Field_HasFlag(int); void Actor_UpdateFootsteps(Actor *, int); void Actor_UpdateBlink(Actor *); void PaletteAnim_Update(ActorSlot *); int BgField_GetShadowCollision(void);
-void Shadow_RenderModel(Eff *, Vec3WA *, unsigned int); void GameCamera_ApplyViewport(Cam *, int); void Actor_UpdateTriggerZone(Actor *, int); int BgField_GetMap(void); void Minimap_RevealAround(int, Vec3WA *, int);
+void Shadow_RenderModel(Eff *, Vec3WA *, unsigned int); void GameCamera_ApplyViewport(GameCamera *, int); void Actor_UpdateTriggerZone(Actor *, int); int BgField_GetMap(void); void Minimap_RevealAround(int, Vec3WA *, int);
 void Vfpu_Vec3Sub(Vec3WA *, const Vec3WA *, const Vec3WA *);
 }
 inline void Copy(Vec3WA &o, const Vec3WA &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
@@ -30,7 +31,7 @@ extern "C" void Proc_UpdateCollisions(void)
         for (n = h->next; n != h; n = n->next) {
             a = n->a;
             if (a->stateFlags & 0x4000) continue;
-            if (!(g_GameState.f4 & 0x40)) { if (!(a->flags & 0x1000) && (a->flags & 4) && !Event_IsActive()) continue; }
+            if (!((*(int *)&g_GameState.flags) & 0x40)) { if (!(a->flags & 0x1000) && (a->flags & 4) && !Event_IsActive()) continue; }
             else if (!(a->flags & 0x1000) && (a->flags & 4)) continue;
             if (!(a->flags & 0x1000) && a->f70 == 5) continue;
             Actor_UpdateGround(a); FieldObj_CollideActor(a);
@@ -38,11 +39,11 @@ extern "C" void Proc_UpdateCollisions(void)
     }
     FieldObj_CollidePairs(); FieldObj_CollideActors(); ActorMgr_UpdateReactions();
     Vec3WA t, pos, center, look; Vec3WA *pt = &t;
-    { t.x = g_Camera->f340.x; t.y = g_Camera->f340.y; t.z = g_Camera->f340.z; look = t; }
-    Actor *p = Actor_FindByKind(g_Camera->f3BC);
+    { t.x = g_Camera->eye.x; t.y = g_Camera->eye.y; t.z = g_Camera->eye.z; look = t; }
+    Actor *p = Actor_FindByKind(g_Camera->actorKind);
     if (p) Actor_GetPos(p, &center);
-    else { Vec3WA t; Vec3WA *pt = &t; t.x = g_Camera->f330.x; t.y = g_Camera->f330.y; t.z = g_Camera->f330.z; center = t; }
-    if (!(g_GameState.f4 & 0x40) || (g_GameState.f4 & 0x80)) Shadow_BeginPass();
+    else { Vec3WA t; Vec3WA *pt = &t; t.x = g_Camera->target.x; t.y = g_Camera->target.y; t.z = g_Camera->target.z; center = t; }
+    if (!((*(int *)&g_GameState.flags) & 0x40) || ((*(int *)&g_GameState.flags) & 0x80)) Shadow_BeginPass();
     for (i = 0; i < 4; i++) {
         h = &g_ActorMgr[i].head;
         for (n = h->next; n != h; n = n->next) {
@@ -62,7 +63,7 @@ extern "C" void Proc_UpdateCollisions(void)
             { Vec3WA s; Vec3WA *ps = &s; Sub(s, pos, look); pos = s; }
             bool fade = false;
             if (!Event_Get()) { ActorSettings *sh = a->settings; float r = sh->radius; float d = r / 0.35; if (!(d <= r * 2.0f)) d = r * 2.0f; if (Sq(pos) < d * d) { a->stateFlags |= 0x40000000; hide = true; } else a->stateFlags &= ~0x40000000; }
-            if (a->kind != 0 && !(g_GameState.f4 & 0x1000000)) {
+            if (a->kind != 0 && !((*(int *)&g_GameState.flags) & 0x1000000)) {
                 Vec3WA s; Vec3WA *ps = &s; Sub(s, a->position, center); pos = s;
                 if (Sq(pos) > a->drawDistance * a->drawDistance) hide = true;
             }
@@ -80,7 +81,7 @@ extern "C" void Proc_UpdateCollisions(void)
                 float al = (1.0f - a->f70 / 5.0f) * Actor_GetFadeRate(a);
                 SetAlpha(a, al);
             }
-            if (!(g_GameState.f4 & 0x40)) { if (!(a->flags & 0x1000) && (a->flags & 4) && !Event_IsActive()) continue; }
+            if (!((*(int *)&g_GameState.flags) & 0x40)) { if (!(a->flags & 0x1000) && (a->flags & 4) && !Event_IsActive()) continue; }
             else if (!(a->flags & 0x1000) && (a->flags & 4)) continue;
             bool gone = false;
             if (!(a->flags & 0x2000) && a->f70 == 5) gone = true;
@@ -93,7 +94,7 @@ extern "C" void Proc_UpdateCollisions(void)
             if (a->flags & 4) continue;
             Actor_UpdateBlink(a);
             for (int k = 0; k < 4; k++) PaletteAnim_Update(&a->slots[k]);
-            if ((g_GameState.f4 & 0x40) && !(g_GameState.f4 & 0x80)) continue;
+            if (((*(int *)&g_GameState.flags) & 0x40) && !((*(int *)&g_GameState.flags) & 0x80)) continue;
             if (a->flags & 0x8000) continue;
             if (a->f70 == 5) continue;
             if (!BgField_GetShadowCollision()) continue;
@@ -111,7 +112,7 @@ extern "C" void Proc_UpdateCollisions(void)
         }
     }
     GameCamera_ApplyViewport(g_Camera, 0);
-    if (!(g_GameState.f4 & 0x40) || (g_GameState.f4 & 0x80)) Shadow_EndPass();
+    if (!((*(int *)&g_GameState.flags) & 0x40) || ((*(int *)&g_GameState.flags) & 0x80)) Shadow_EndPass();
     for (i = 0; i < 4; i++) {
         h = &g_ActorMgr[i].head;
         for (n = h->next; n != h; n = n->next) {
@@ -122,8 +123,8 @@ extern "C" void Proc_UpdateCollisions(void)
             if (a->f958) a->f958--;
         }
     }
-    if (g_GameState.f4 & 0x40) {
+    if ((*(int *)&g_GameState.flags) & 0x40) {
         Actor *q = Actor_FindByKind(0);
-        if (q) Minimap_RevealAround(BgField_GetMap(), &q->position, g_GameState.f1C);
+        if (q) Minimap_RevealAround(BgField_GetMap(), &q->position, g_GameState.area);
     }
 }

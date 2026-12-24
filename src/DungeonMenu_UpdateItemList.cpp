@@ -1,7 +1,8 @@
 extern "C" {
 #include "game/pad.h"
+#include "game/actor.h"
 struct Item { int a, b; };
-struct Actor { char p[0x8DC]; void *f8DC; char q[0x1294]; int f1B74, f1B78; };
+
 struct S { char p[0x48]; int *mob; char q[0x64]; int fB0, fB4, fB8; char r[0xC]; int fC8, fCC, fD0, fD4; char t[0x28]; char f100[4]; };
 extern void *g_Sound;
 void Sound_PlaySeIndex(void *, int, bool, int, int, int); bool Pad_IsFastRepeat(Pad *, int); int DungeonMenu_CanUseItem(S *); void ScrollBar_ToEnd(void *); void ScrollBar_ScrollUp(void *, int); void ScrollBar_ToTop(void *); void ScrollBar_ScrollDown(void *, int); void DungeonMenu_ScrollList(S *, int);
@@ -101,9 +102,9 @@ void DungeonMenu_UpdateItemList(S *s)
             if (item) {
                 Actor *a = Actor_FindByKind(0);
                 if (a) {
-                    a->f1B74 = item->a;
-                    a->f1B78 = item->b;
-                    int v = (int)(0.5f * MotionSet_GetLength(a->f8DC, -1, 0x5DC));
+                    a->usedItemCategory = item->a;
+                    a->usedItemId = item->b;
+                    int v = (int)(0.5f * MotionSet_GetLength(a->model, -1, 0x5DC));
                     Actor_SetAction(a, 10, 1);
                     if (v == 0)
                         v = 45;

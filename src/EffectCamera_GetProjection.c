@@ -1,11 +1,11 @@
 #include "game/vec.h"
+#include "game/game_camera.h"
+extern GameCamera *g_Camera;
 
-typedef struct C { char pad[0xB0]; Mat4 m; } C;
-extern C *g_Camera;
 Mat4 *EffectCamera_GetProjection(Mat4 *out)
 {
     if (out && g_Camera) {
-        Mat4 *s = &g_Camera->m;
+        Mat4 *s = &(*(Mat4 *)&g_Camera->camera.projection);
         out->m[0] = s->m[0];
         out->m[1] = s->m[1];
         out->m[2] = s->m[2];

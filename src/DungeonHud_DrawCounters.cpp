@@ -1,13 +1,12 @@
 #include "game/color.h"
 #include "game/dungeon_hud.h"
+#include "game/save.h"
 
 extern "C" {
 struct Part { int f0; char p4[0xC]; int f10; char p14[0x170]; union { Rgba color; unsigned int rgba; }; char p188[0x24]; float f1AC; char p1B0[0x20]; float x, y; char p1D8[8]; };
 struct Mdl { char p0[0x50]; Part *f50; char p54[0x34]; Part *parts; };
 struct Layout { int f0; Mdl *mdl; char p8[0xC]; int f14; };
 
-struct Save { char p0[0xCD8]; short fCD8; char pCDA[0x226]; int fF00, fF04; };
-extern Save g_Save;
 extern const char D_089BBDBC[1], D_089BBDCC[1], D_089BBE40[1], D_089BBE4C[1], D_089BBE58[1], D_089BBDDC[1], D_089BBDEC[1], D_089BBDFC[1], D_089BBE64[1], D_089BBE70[1], D_089BBE7C[1], D_089BBE0C[1], D_089BBE18[1], D_089BBE88[1];
 extern const double D_089BBE38;
 extern const char *D_08A29418[3];
@@ -73,9 +72,9 @@ extern "C" void DungeonHud_DrawCounters(DungeonHud *o)
         float n = 16.0f;
         scale = Clamp01(Ratio(e->f1AC, n));
     }
-    vals[0] = (int)(g_Save.fF00 * scale);
-    vals[1] = (int)(g_Save.fF04 * scale);
-    vals[2] = (int)(g_Save.fCD8 * scale);
+    vals[0] = (int)(g_Save.servantHp * scale);
+    vals[1] = (int)(g_Save.servantMp * scale);
+    vals[2] = (int)(g_Save.masterMp * scale);
     memset(buf, 0, 0x20);
     for (unsigned int k = 0; k < 3; k++) {
         Part *p = &((Layout *)o->layout)->mdl->parts[parts[k]];

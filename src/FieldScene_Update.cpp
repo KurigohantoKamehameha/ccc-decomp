@@ -1,6 +1,6 @@
 #include "game/save.h"
 #include "game/script.h"
-
+#include "game/actor.h"
 extern "C" {
 struct Pad {
     char p0[0x14];
@@ -14,10 +14,7 @@ struct Pad {
     bool C() const { return f14 == 0; }
 };
 
-struct Actor {
-    char p0[0x40];
-    int f40;
-};
+
 
 struct Field {
     char p0[0x48];
@@ -131,7 +128,7 @@ void FieldScene_Update(Field *s) {
                     if (!(s->f48 & 1)) return;
                     if (!(g_GameState.flags & 0x4000)) {
                         Actor *a = Actor_FindByKind(0);
-                        if (a && !(a->f40 & 2)) {
+                        if (a && !(a->stateFlags & 2)) {
                             if (Flag_Get(0x1E)) {
                                 Field_HideObjective();
                                 SaveMenu_Open(4, -1, -1);
@@ -149,7 +146,7 @@ void FieldScene_Update(Field *s) {
                             Field_HideObjective();
                             if (!(g_GameState.flags & 0x8000)) {
                                 Actor *a = Actor_FindByKind(0);
-                                if (a && !(a->f40 & 2) && DungeonMenu_Show()) GameState_Set(1);
+                                if (a && !(a->stateFlags & 2) && DungeonMenu_Show()) GameState_Set(1);
                             }
                         }
                     } else if (!Flag_Get(0x40)) {

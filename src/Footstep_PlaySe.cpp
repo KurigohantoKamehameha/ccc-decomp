@@ -1,22 +1,21 @@
 #include "game/vec.h"
+#include "game/save.h"
 
-struct GS { int f0, flags; char p[0x14]; int scene; };
 extern "C" {
-extern GS g_GameState;
 extern void *g_Sound;
 int Footstep_GetEffectId(void); int BgField_CheckCurrentWalkable(const Vec3WA *); void Sound_PlaySeAtPos(void *, int, Vec3WA *, float, float, float, float);
 }
 extern "C" void Footstep_PlaySe(void *self, int k, int mask, const Vec3WA *pos)
 {
     int id = -1;
-    if (g_GameState.flags & 0x80000000) return;
-    if (g_GameState.flags & 0x40) {
+    if ((*(int *)&g_GameState.flags) & 0x80000000) return;
+    if ((*(int *)&g_GameState.flags) & 0x40) {
         if (Footstep_GetEffectId() == 0x222600D) { switch (k) { case 0: id = 0x8B; break; case 1: id = 0x8B; break; } }
-        else if (g_GameState.scene == 0x6C) id = 0x213;
+        else if (g_GameState.area == 0x6C) id = 0x213;
         else if (!BgField_CheckCurrentWalkable(pos)) { switch (k) { case 0: id = 0x1C; break; case 1: id = 0x1D; break; } }
         else { switch (k) { case 0: id = 0x10; break; case 1: id = 0x24; break; } }
     } else {
-        int scene = g_GameState.scene;
+        int scene = g_GameState.area;
         if (scene == 2 || scene == 0x18 || scene == 0x22) {
             if (mask & 0x8) { { switch (k) { case 0: id = 0x10; break; case 1: id = 0x24; break; } } } else if (mask & 0x10) { { switch (k) { case 0: id = 0x11; break; case 1: id = 0x25; break; } } } else if (mask & 0x20) { { switch (k) { case 0: id = 0x12; break; case 1: id = 0x26; break; } } } else if (mask & 0x40) { { switch (k) { case 0: id = 0x13; break; case 1: id = 0x27; break; } } } else if (mask & 0x80) { { switch (k) { case 0: id = 0x14; break; case 1: id = 0x28; break; } } } else if (mask & 0x100) { { switch (k) { case 0: id = 0x15; break; case 1: id = 0x29; break; } } }
         } else {

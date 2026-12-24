@@ -3,13 +3,13 @@
 #include "game/battle.h"
 #include "game/layout.h"
 #include "game/battle_hud.h"
+#include "game/save.h"
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 struct __attribute__((aligned(16))) P3 { float x, y, z; P3(float a, float b, float c) { x = a; y = b; z = c; } };
 union LocalColor { struct { unsigned char r, g, b, a; }; int v; };
 
 struct Units { BattleUnit *u[4]; BattleUnit *At(int i) { BattleUnit **p = u; return p[i]; } };
 
-struct LocalSave { char p[0x70]; int f70; char q[0x14]; char f88[12], f94[0xC38]; short fCCC; char r[0x12]; int fCE0; };
 struct Stat { int a, b; Stat() {} Stat(int x, int y) { a = x; b = y; } };
 struct Named;
 extern "C" { Named *Item_Find(int, int); Named *Equip_Find(int, int); }
@@ -24,7 +24,6 @@ extern const char *g_ResultPartNames[36];
 void Layout_ReadPartPos3(Layout *, int, P3 *);
 LocalColor Layout_GetPartColor(Layout *, int);
 LocalColor Layout_GetPartColorNamed(Layout *, const char *);
-extern LocalSave g_Save;
 int sprintf(char *, const char *, ...);
 extern const char s_fmt_s_s_2[1], s_fmt_s_2[1], D_089B204C[1];
 void Text_Draw(float, float, float, float, int, int, const char *, int, unsigned int, int, unsigned int, int, int, int, int);
@@ -55,11 +54,11 @@ int Chara_GetMaxHp(void *);
 void BattleHud_DrawResultRow(BattleHud *, Stat *, int);
 void Layout_Draw(Layout *);
 }
-inline float Ratio(BattleHud *s) { float r = 1.0f; if (g_Save.fCE0 > 0 && s->resultState != 3 && s->resultLevel < 99) { int need = Level_GetNextExp(s->resultLevel); int left = need - g_Save.fCE0; r = left <= 0 ? 0.0f : (float)left / (float)need; } return r; }
-inline float R0(const BattleHud *s) { if (g_Save.fCE0 <= 0 || s->resultState == 3 || s->resultLevel >= 99) return 1.0f; int need = Level_GetNextExp(s->resultLevel); int left = need - g_Save.fCE0; if (left <= 0) return 0.0f; return (float)left / (float)need; }
-inline float R1(const BattleHud *s) { if (g_Save.fCE0 <= 0 || s->resultState == 3 || s->resultLevel >= 99) return 1.0f; int need = Level_GetNextExp(s->resultLevel); int left = need - g_Save.fCE0; return left <= 0 ? 0.0f : (float)left / (float)need; }
-inline float R2(const BattleHud *s) { float r = 1.0f; if (g_Save.fCE0 <= 0 || s->resultState == 3 || s->resultLevel >= 99) return r; int need = Level_GetNextExp(s->resultLevel); int left = need - g_Save.fCE0; r = left <= 0 ? 0.0f : (float)left / (float)need; return r; }
-inline float R3(const BattleHud *s) { float r = 1.0f; if (!(g_Save.fCE0 <= 0 || s->resultState == 3 || s->resultLevel >= 99)) { int need = Level_GetNextExp(s->resultLevel); int left = need - g_Save.fCE0; if (left <= 0) r = 0.0f; else r = (float)left / (float)need; } return r; }
+inline float Ratio(BattleHud *s) { float r = 1.0f; if (g_Save.nextExp > 0 && s->resultState != 3 && s->resultLevel < 99) { int need = Level_GetNextExp(s->resultLevel); int left = need - g_Save.nextExp; r = left <= 0 ? 0.0f : (float)left / (float)need; } return r; }
+inline float R0(const BattleHud *s) { if (g_Save.nextExp <= 0 || s->resultState == 3 || s->resultLevel >= 99) return 1.0f; int need = Level_GetNextExp(s->resultLevel); int left = need - g_Save.nextExp; if (left <= 0) return 0.0f; return (float)left / (float)need; }
+inline float R1(const BattleHud *s) { if (g_Save.nextExp <= 0 || s->resultState == 3 || s->resultLevel >= 99) return 1.0f; int need = Level_GetNextExp(s->resultLevel); int left = need - g_Save.nextExp; return left <= 0 ? 0.0f : (float)left / (float)need; }
+inline float R2(const BattleHud *s) { float r = 1.0f; if (g_Save.nextExp <= 0 || s->resultState == 3 || s->resultLevel >= 99) return r; int need = Level_GetNextExp(s->resultLevel); int left = need - g_Save.nextExp; r = left <= 0 ? 0.0f : (float)left / (float)need; return r; }
+inline float R3(const BattleHud *s) { float r = 1.0f; if (!(g_Save.nextExp <= 0 || s->resultState == 3 || s->resultLevel >= 99)) { int need = Level_GetNextExp(s->resultLevel); int left = need - g_Save.nextExp; if (left <= 0) r = 0.0f; else r = (float)left / (float)need; } return r; }
 extern "C" void BattleHud_DrawResult(BattleHud *s)
 {
     if (s->resultState <= 0) return;
@@ -70,7 +69,7 @@ extern "C" void BattleHud_DrawResult(BattleHud *s)
     Layout_ReadPartPos3(l, g_ResultParts[4], &p);
     LocalColor c = Layout_GetPartColor(l, g_ResultParts[4]);
     char name[0x100];
-    sprintf(name, s_fmt_s_s_2, g_Save.f88, g_Save.f94);
+    sprintf(name, s_fmt_s_s_2, g_Save.familyName, ((char *)&g_Save.givenName));
     Text_Draw(p.x - 8.0f, p.y, 1.0f, 1.0f, 15, 15, name, 0, (c.a << 24) | 0xFFFFFF, 0, 0x200000, 0, 13, 0, 0);
     int r = CharaAssets_GetPlayerImage();
     if (r != -1) {
@@ -86,13 +85,13 @@ extern "C" void BattleHud_DrawResult(BattleHud *s)
     } else Layout_ShowPart(l, g_ResultParts[3], false);
     Layout_ReadPartPos3(l, g_ResultParts[9], &p);
     c = Layout_GetPartColor(l, g_ResultParts[9]);
-    BattleHud_DrawFiveDigits(g_Save.fCE0, (int)p.x, (int)p.y, (c.a << 24) | 0xFFFFFF, 0);
+    BattleHud_DrawFiveDigits(g_Save.nextExp, (int)p.x, (int)p.y, (c.a << 24) | 0xFFFFFF, 0);
     Layout_ReadPartPos3(l, g_ResultParts[10], &p);
     c = Layout_GetPartColor(l, g_ResultParts[10]);
     BattleHud_DrawFiveDigits(s->resultExp, (int)p.x, (int)p.y, (c.a << 24) | 0xFFFFFF, 1);
     Layout_ReadPartPos3(l, g_ResultParts[7], &p);
     c = Layout_GetPartColor(l, g_ResultParts[7]);
-    BattleHud_DrawSevenDigits(g_Save.f70, (int)p.x, (int)p.y, (c.a << 24) | (c.b << 16) | (c.g << 8) | c.r, 0);
+    BattleHud_DrawSevenDigits(g_Save.money, (int)p.x, (int)p.y, (c.a << 24) | (c.b << 16) | (c.g << 8) | c.r, 0);
     Layout_ReadPartPos3(l, g_ResultParts[8], &p);
     c = Layout_GetPartColor(l, g_ResultParts[8]);
     BattleHud_DrawSevenDigits(s->resultMoney, (int)p.x, (int)p.y, (c.a << 24) | 0xFFFFFF, 1);
@@ -162,7 +161,7 @@ float rate = R1(s) * 86.0f;
         st.a = s->prevMaxMp; st.b = 0;
         { Battle *b = Battle_Get(); if (b) st.b = Chara_GetMaxMp(((Units *)b->units)->At(0)->actor); }
         BattleHud_DrawResultRow(s, &st, 2);
-        st.a = s->f888; st.b = g_Save.fCCC;
+        st.a = s->f888; st.b = g_Save.paramPoints;
         BattleHud_DrawResultRow(s, &st, 3);
     }
     if (s->resultState == 4 || s->resultState == 5) {

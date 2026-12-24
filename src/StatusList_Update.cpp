@@ -1,6 +1,5 @@
 #include "game/vec.h"
-
-struct Actor { char p[0x40]; int f40, f44; char q[0x9C]; int fE4; char r[0x938]; Vec3WA pos; };
+#include "game/actor.h"
 struct Task { int kind; int f4; int count; int fC; int timer; };
 struct Node { Task *data; Node *next; };
 extern "C" { extern int g_StatusPool; extern Node g_StatusList; extern void *g_Sound; extern double D_08A202F8;
@@ -21,9 +20,9 @@ inline void HitB(int dmg, int col)
 inline void HitA(Actor *a, int dmg, int col)
 {
     Chara_AddMp(a, -dmg);
-    Vec3WA p = a->pos;
+    Vec3WA p = a->position;
     p.y += 0.35;
-    DungeonDamage_Show(&a->pos, -dmg, -1, 0, 0);
+    DungeonDamage_Show(&a->position, -dmg, -1, 0, 0);
     Se(0x50);
     Actor_StartTint(a, 2, col, 0xFF969696, 0x18);
 }
@@ -80,12 +79,12 @@ extern "C" void StatusList_Update(void)
                 if (a) {
                     int id = 0x22C3000;
                     Se(0x210);
-                    Vec3WA *q = &a->pos;
+                    Vec3WA *q = &a->position;
                     FieldEffect_SpawnAt(id, q);
                     FieldEffect_SpawnAt(0x200005A, q);
                     a->fE4 = 0x3C;
-                    a->f40 |= 0x20;
-                    a->f44 |= 0x400;
+                    a->stateFlags |= 0x20;
+                    a->reactions |= 0x400;
                     t->timer = 0;
                 }
             }

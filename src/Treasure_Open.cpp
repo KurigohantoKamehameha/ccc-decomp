@@ -1,5 +1,6 @@
 #include "game/field_obj.h"
 #include "game/item_param.h"
+#include "game/actor.h"
 struct TreasureEntry {
     short f00;
     short f02;
@@ -22,12 +23,7 @@ struct Obj {
     FieldObj *f08;
 };
 
-struct Actor {
-    char pad0[0x4C];
-    int f4C;
-    char pad50[0x394];
-    int f3E4;
-};
+
 
 
 

@@ -6,7 +6,7 @@ typedef struct ActorParams {
     short f6, f8, fA, fC;
     char padE[6];
     short f14, f16, f18, f1A, f1C, f1E;
-    short f20, f22, f24, f26, f28, f2A, f2C, f2E;
+    short f20, f22, ailmentResist, effectResist2, effectResist3, effectResist4, effectResist5, f2E;
     short f30, f32, f34, f36, f38, f3A, f3C, f3E;
     short f40;
     char pad42[6];

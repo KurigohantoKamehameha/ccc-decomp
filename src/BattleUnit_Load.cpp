@@ -8,7 +8,7 @@ struct Sc : Script { Sc() { Script_Init(this); } void *operator new(unsigned int
 
 
 struct Bg { char pad0[0x104]; float f104[3]; };
-extern "C" { Actor *Chara_LoadModel(int, int, int, int, int, bool, int, int, int, int, int, bool, bool, bool, bool); void Chara_LoadAtk(Actor *); void Chara_LoadMotion(Actor *); int func_0882771C(Actor *); int CharaId_GetBase(int); int Chara_GetSlot(int); int sprintf(char *, const char *, ...);  void BattleUnit_StartAction(BattleUnit *, int);  int Chara_GetKind(Actor *); int CharaId_GetResourceIndex(int); void BattleUnit_SetTurnTarget(BattleUnit *, int, int); void BattleUnit_InitHp(BattleUnit *); void BattleUnit_InitMp(BattleUnit *); void BattleUnit_ResetWeapons(BattleUnit *, int); void List_ClearNoFail_0899FE98(List<BattleFilePtr> *); int File_Load(const char *, int, int, int, int, int); void EffectSystem_AddPack(int, int, int); void Chara_LoadCamBank(BattleUnit *); void Actor_SetPos(Actor *, float, float, float); Bg *BgField_Get(void); void BattleUnit_ClearAilment(BattleUnit *); void BattleUnit_LoadProp(BattleUnit *, float, const char *, const char *); void BattleProp_LoadUvAnim(int, const char *); void BattleProp_PlayMotion(int, int, int); void BattleUnit_CreateEffect(BattleUnit *, int, int, int, int, int); void Chara_SetDeathTextures(void *, int);
+extern "C" { Actor *Chara_LoadModel(int, int, int, int, int, bool, int, int, int, int, int, bool, bool, bool, bool); void Chara_LoadAtk(Actor *); void Chara_LoadMotion(Actor *); int Chara_GetBaseId(Actor *); int CharaId_GetBase(int); int Chara_GetSlot(int); int sprintf(char *, const char *, ...);  void BattleUnit_StartAction(BattleUnit *, int);  int Chara_GetKind(Actor *); int CharaId_GetResourceIndex(int); void BattleUnit_SetTurnTarget(BattleUnit *, int, int); void BattleUnit_InitHp(BattleUnit *); void BattleUnit_InitMp(BattleUnit *); void BattleUnit_ResetWeapons(BattleUnit *, int); void List_ClearNoFail_0899FE98(List<BattleFilePtr> *); int File_Load(const char *, int, int, int, int, int); void EffectSystem_AddPack(int, int, int); void Chara_LoadCamBank(BattleUnit *); void Actor_SetPos(Actor *, float, float, float); Bg *BgField_Get(void); void BattleUnit_ClearAilment(BattleUnit *); void BattleUnit_LoadProp(BattleUnit *, float, const char *, const char *); void BattleProp_LoadUvAnim(int, const char *); void BattleProp_PlayMotion(int, int, int); void BattleUnit_CreateEffect(BattleUnit *, int, int, int, int, int); void Chara_SetDeathTextures(void *, int);
 extern const char s_battle_Script_chr_s_chrAct_dat[1], s_effect_battle_eb_s_efp[1], s_chr_kia_kia_skull_psp_Im[1], s_chr_kia_kia_skull_mob[1], s_chr_kia_kia_skull_Imta[1]; }
 inline void SetHd(BattleUnit *s, const Hd *p) { s->f11B0 = p->a; s->f11B4 = p->b; s->f11B8 = p->c; s->f11BC = p->d; s->f11C0 = p->e; s->f11C4 = p->f; s->f11C8 = p->g; s->f11CC = p->h; s->f11D0 = p->i; }
 inline void Mv(BattleUnit *s, int bit, int v) { int k = s->side; int o = s->ailmentStacks; BattleUnit_ClearAilment(s); s->ailmentStacks = o; s->ailmentFlags |= bit; s->ailmentKind = 3; s->ailmentTurns = -1; s->ailmentValue = v; s->ailmentSource = k; }
@@ -21,7 +21,7 @@ extern "C" void BattleUnit_Load(BattleUnit *s, int id, int a2, int a3, int a4, i
     if (m) {
         s->actor = m; Chara_LoadAtk(m); Chara_LoadMotion(s->actor);
         if (s->side < 2) s->f20 = s->kind < 0x2F ? 1 : 3; else if (s->side < 4) s->f20 = 2;
-        s->f24 = func_0882771C(s->actor);
+        s->f24 = Chara_GetBaseId(s->actor);
         s->visible = s->f20 != 2;
         s->script = new Sc;
         char buf[0x100];

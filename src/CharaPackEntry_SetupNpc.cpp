@@ -38,7 +38,7 @@ void CharaPackEntry_SetupNpc(E *e)
         if (strlen(e->name))
             strcpy(e->obj->name, e->name);
         if (e->f9C != -1)
-            e->obj->f1BC4 = e->f9C;
+            e->obj->battleEnemyId = e->f9C;
         if (e->fA0 != -1)
             e->obj->f1BC8 = e->fA0;
         Actor_ResetAi(e->obj);

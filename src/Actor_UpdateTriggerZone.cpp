@@ -1,5 +1,6 @@
 #include "game/vec.h"
 #include "game/actor.h"
+#include "game/save.h"
 struct Shape { char p[0x28]; int f28, f2C; short Id() const { return f28 & 0xFFFF; } };
 struct Obj { int f0; Shape *shape; Actor *f8; Actor *fC; };
 struct Node { Obj *obj; Node *next; };
@@ -7,10 +8,9 @@ struct Tab { char p[0x44]; int *f44; };
 struct Tab2 { char p[0x1C0]; Tab t; };
 struct Scr { char p[0x44]; int *f44; char q[0x34]; Tab2 *f7C; };
 
-struct State { int f0, f4; };
 struct Pad { char p[0x54]; int f54; int Idle() const { return (unsigned char)(f54 == 0); } };
 extern "C" {
-extern Node g_AreaShapeList; extern State g_GameState; extern Pad g_Pad;
+extern Node g_AreaShapeList; extern Pad g_Pad;
 void Vfpu_Vec3Sub(Vec3A *, const Vec3A *, const Vec3A *); float Vfpu_Sqrtf(float);
 Scr *Field_GetScript(void);
 int BgField_GetDesign(void);
@@ -53,7 +53,7 @@ extern "C" void Actor_UpdateTriggerZone(Actor *s, int force)
         return;
     if (Event_IsActive() == 1 && !force)
         return;
-    if (g_GameState.f4 & 2)
+    if ((*(int *)&g_GameState.flags) & 2)
         return;
     if (!Field_IsActive())
         return;

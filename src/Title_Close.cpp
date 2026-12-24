@@ -1,19 +1,15 @@
 #include "game/funcs.h"
 #include "game/vec.h"
 #include "game/title_screen.h"
-struct Camera {
-    char pad0[0x330];
-    Vec3W near;
-    Vec3W far;
-};
+#include "game/game_camera.h"
+extern "C" GameCamera *g_Camera;
 
 extern "C" Title *g_Title;
-extern "C" Camera *g_Camera;
 extern "C" void *g_Sound;
 extern "C" int g_TitleEffectPack;
 extern "C" int g_TitleText;
 extern "C" int g_TitleTextSize;
-extern "C" void GameCamera_SetMode(Camera *, int, int);
+extern "C" void GameCamera_SetMode(GameCamera *, int, int);
 extern "C" void Sound_StopStream(void *);
 extern "C" int EffectSystem_IsOpen(void);
 extern "C" void EffectSystem_Close(void);
@@ -31,11 +27,11 @@ extern "C" void Title_Close(void)
     v.x = 0.0f;
     v.y = 100000.0f;
     v.z = 10.0f;
-    g_Camera->far = v;
+    (*(Vec3W *)&g_Camera->eye) = v;
     v.x = 0.0f;
     v.y = 10000.0f;
     v.z = 0.0f;
-    g_Camera->near = v;
+    (*(Vec3W *)&g_Camera->target) = v;
     Sound_StopStream(g_Sound);
     if (EffectSystem_IsOpen()) EffectSystem_Close();
     if (g_TitleEffectPack) {

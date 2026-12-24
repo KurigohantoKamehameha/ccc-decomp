@@ -73,7 +73,10 @@ typedef struct Save {
     int enemyKills[1];
     char padCE8[0xE9C - 0xCE8];
     int fE9C;
-    float fEA0[4];
+    float resumeX;
+    float resumeY;
+    float resumeZ;
+    float resumeYaw;
     char servantParam[0xEF8 - 0xEB0];
     int servantMaxHp;
     int servantMaxMp;

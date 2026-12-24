@@ -1,11 +1,7 @@
 #include "game/field_obj_list.h"
 #include "game/script.h"
 #include "game/field_obj.h"
-struct GameState {
-    int f00;
-    unsigned int flags;
-};
-extern struct GameState g_GameState;
+#include "game/save.h"
 extern Script g_FieldObjScripts[0x20];
 extern char *g_FieldObjLists[4];
 int Field_HasFlag(int);

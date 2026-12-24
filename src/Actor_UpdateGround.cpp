@@ -1,5 +1,6 @@
 #include "game/vec.h"
 #include "game/actor.h"
+#include "game/save.h"
 struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" {
 void Vfpu_Vec3Sub(V *, const V *, const V *);
@@ -15,9 +16,7 @@ inline void operator+=(V &a, const V &b) { V n; V *p = &n; Add(n, a, b); a = n; 
 struct Mat { Vec4A r[4]; };
 extern "C" { void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotX(Mat *, Mat *, float); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998CAC(Mat *, Mat *, Vec4A *); void func_08998BD4(Vec4A *, Mat *, Vec4A *); void *memcpy(void *, const void *, unsigned); double fabs(double); float sceVfpuScalarAtan2(float, float); }
 
-struct GS { char p[0x1C]; int scene; };
 extern "C" {
-extern GS g_GameState;
 void *BgField_GetCollision(void); void *BgField_GetCollisionList(void); int Field_HasFlag(int); int Event_Get(void);
 int CollisionData_RayCast(void *, V *, V *, int, int, Vec4A *, V *, int *, int);
 int CollisionGroup_RayCast(void *, V *, V *, int, Vec4A *, V *, int);
@@ -47,7 +46,7 @@ extern "C" void Actor_UpdateGround(Actor *a)
     Set(to, a->pos.x, a->pos.y - 100.0f, a->pos.z);
     a->onGround = CollisionData_RayCast(map, &from, &to, 1, 1, &hit, (V *)((Vec3WA *)&a->groundNormal), &a->groundAttr, 0);
     if (a->onGround) {
-        if (!Event_Get() && (g_GameState.scene != 0x20 || g_GameState.scene != 0x21))
+        if (!Event_Get() && (g_GameState.area != 0x20 || g_GameState.area != 0x21))
             a->pos.y = hit.y;
     }
     a->stateFlags &= ~0x100;

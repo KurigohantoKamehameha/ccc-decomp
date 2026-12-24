@@ -1,8 +1,7 @@
 #include "game/script.h"
+#include "game/save.h"
 
 typedef struct { char p0[0x1C]; char *text; char tail[480 - 0x20]; } Row;
-typedef struct { char p[0x1C]; int f1C; } GameState;
-extern GameState g_GameState;
 int Advice_IsDone();
 int Advice_Open();
 int Backlog_Clear();
@@ -1041,7 +1040,7 @@ int *ScriptOp_Game(Script *s)
         s->pc += 1;
         break;
     case 248:
-        Minimap_RevealAll(BgField_GetMap(), g_GameState.f1C);
+        Minimap_RevealAll(BgField_GetMap(), g_GameState.area);
         s->pc += 1;
         break;
     case 249:

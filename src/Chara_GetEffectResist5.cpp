@@ -3,16 +3,16 @@
 
 extern "C" int Chara_GetKind(Actor *);
 
-extern "C" short func_088280DC(Actor *actor)
+extern "C" short Chara_GetEffectResist5(Actor *actor)
 {
     short result = 0;
     if (actor->data) {
         switch (Chara_GetKind(actor)) {
         case 1:
-            result = ((ActorParams *)actor->data)->f26;
+            result = ((ActorParams *)actor->data)->effectResist5;
             break;
         case 2:
-            result = ((ActorParams *)actor->data)->f16;
+            result = ((ActorParams *)actor->data)->f1C;
             break;
         }
     }

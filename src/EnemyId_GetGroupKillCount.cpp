@@ -1,6 +1,5 @@
+#include "game/save.h"
 extern "C" {
-struct Save { char p[0xCE4]; int fCE4[64]; };
-extern Save g_Save;
 int EnemyId_GetIndex(int);
 int EnemyId_GetGroupKillCount(int id)
 {
@@ -27,7 +26,7 @@ int EnemyId_GetGroupKillCount(int id)
     case 0x97: a[0] = EnemyId_GetIndex(0x93); a[1] = EnemyId_GetIndex(0x94); a[2] = EnemyId_GetIndex(0x95); a[3] = EnemyId_GetIndex(0x96); break;
     }
     int sum = 0;
-    for (unsigned int i = 0; i < 4; i++) { if (a[i] != -1) sum += g_Save.fCE4[a[i]]; }
+    for (unsigned int i = 0; i < 4; i++) { if (a[i] != -1) sum += ((int *)&g_Save.enemyKills)[a[i]]; }
     return sum;
 }
 }

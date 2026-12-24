@@ -3,13 +3,13 @@
 
 extern "C" int Chara_GetKind(Actor *);
 
-extern "C" short func_08828068(Actor *actor)
+extern "C" short Chara_GetAilmentResist(Actor *actor)
 {
     short result = 0;
     if (actor->data) {
         switch (Chara_GetKind(actor)) {
         case 1:
-            result = ((ActorParams *)actor->data)->f24;
+            result = ((ActorParams *)actor->data)->ailmentResist;
             break;
         case 2:
             result = ((ActorParams *)actor->data)->f14;

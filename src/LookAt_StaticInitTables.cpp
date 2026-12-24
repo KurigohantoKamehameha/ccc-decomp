@@ -16,7 +16,7 @@ extern Entry D_08A280C0[8];
 extern Entry D_08A281C0[5];
 extern Entry D_08A28260[3];
 }
-extern "C" void func_0880E6CC(void)
+extern "C" void LookAt_StaticInitTables(void)
 {
     D_08A274C0[0].v.Set(0.0f, 0.0f, 0.0f, 3.14f);
     V4 *v = &D_08A274C0[1].v;

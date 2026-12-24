@@ -1,8 +1,7 @@
 #include "game/mob.h"
 #include "game/dungeon_hud.h"
-typedef struct Save { char pad00[0x44]; int f44; } Save;
+#include "game/save.h"
 extern "C" {
-extern Save g_Save;
 extern void *g_Sound;
 int DungeonLog_Pop(DungeonHud *);
 void Sound_PlayVoice(void *, int, int, int, int, int);
@@ -21,8 +20,8 @@ extern "C" void DungeonLog_Update(DungeonHud *s)
     switch (s->lineVisible) {
     case 0:
         if (!DungeonLog_Pop(s)) break;
-        if (s->lineVoice != -1 && g_Save.f44) PlayVoice(s->lineVoice, 0);
-        if (!g_Save.f44 && s->lineTime < 0) s->lineTimer = 90;
+        if (s->lineVoice != -1 && g_Save.config.voiceEnabled) PlayVoice(s->lineVoice, 0);
+        if (!g_Save.config.voiceEnabled && s->lineTime < 0) s->lineTimer = 90;
         Mob_Play(((Mob *)s->mob), -1, 4, 0);
         s->lineVisible++;
     case 1:
@@ -53,8 +52,8 @@ extern "C" void DungeonLog_Update(DungeonHud *s)
             }
             if (DungeonLog_Pop(s)) {
                 s->logLineTime = 0;
-                if (s->lineVoice != -1 && g_Save.f44) PlayVoice(s->lineVoice, 0);
-                if (!g_Save.f44 && s->lineTime < 0) s->lineTimer = 90;
+                if (s->lineVoice != -1 && g_Save.config.voiceEnabled) PlayVoice(s->lineVoice, 0);
+                if (!g_Save.config.voiceEnabled && s->lineTime < 0) s->lineTimer = 90;
                 break;
             }
             int held = 1;

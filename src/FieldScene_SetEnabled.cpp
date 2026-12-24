@@ -1,8 +1,10 @@
 #include "game/field_scene.h"
 #include "game/game_camera.h"
+#include "game/save.h"
+#include "game/actor.h"
 extern "C" {
 typedef unsigned int u32;
-typedef struct Actor { char p0[0x14]; int f14; char p18[4]; u32 f1C; u32 f20; char p24[0x10]; int f34; char p38[8]; u32 f40; char p44[8]; u32 f4C; char p50[0x84]; int fD4; char pD8[0xC]; int fE4; char pE8[0x2E4]; int f3CC; char p3D0[0x10]; int f3E0; char p3E4[0x550]; struct Actor *f934; char p938[0x20]; int f958; char p95C[0x34]; char name[0x1200]; int f1B90; } Actor;
+
 typedef struct Node { struct Node *next; int f4; void *obj; } Node;
 struct Iter {
     Node *n;
@@ -13,11 +15,7 @@ struct Iter {
     bool operator!=(const Iter &b) const { return n != b.n; }
 };
 
-typedef struct State { int f0; u32 flags; } State;
-typedef struct Sv { char p[0xF00]; int fF00; } Sv;
 
-extern State g_GameState;
-extern Sv g_Save;
 extern GameCamera *g_Camera;
 extern char D_08A20358[1], D_08A20364[1], D_08A20370[1], D_08A2037C[1];
 void Task_SetEnabled(void *, int);
@@ -37,7 +35,7 @@ void Event_StartLoad(int);
 void GameCamera_SetRoll(GameCamera *, float);
 void GameCamera_SetFov(GameCamera *, float);
 void GameCamera_HaltShake(GameCamera *);
-void func_08829A1C(void);
+void ActorMgr_ExpireTimers(void);
 int FieldTrap_IsPoisonOn(void);
 int FieldTrap_IsZoneOn(void);
 int BgField_Get(void);
@@ -53,19 +51,19 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
     ScreenFx_SaveOrRestore(mode);
     if (skip) {
         if (mode == 0) {
-            State *g = &g_GameState;
-            g->flags &= ~0x10;
-            g->flags |= 8;
+            GameState *g = &g_GameState;
+            (*(u32 *)&g->flags) &= ~0x10;
+            (*(u32 *)&g->flags) |= 8;
             Event_SetActive(1);
-            if (g->flags & 0x2000) ScreenFx_StartFade(0, 0xFF000000, 1, 0);
+            if ((*(u32 *)&g->flags) & 0x2000) ScreenFx_StartFade(0, 0xFF000000, 1, 0);
         }
         return;
     }
     if (mode == 0) {
-        g_GameState.flags &= ~0x10;
-        g_GameState.flags |= 8;
+        (*(u32 *)&g_GameState.flags) &= ~0x10;
+        (*(u32 *)&g_GameState.flags) |= 8;
         Event_SetActive(1);
-        if (g_GameState.flags & 0x2000) ScreenFx_StartFade(0, 0xFF000000, 1, 0);
+        if ((*(u32 *)&g_GameState.flags) & 0x2000) ScreenFx_StartFade(0, 0xFF000000, 1, 0);
         return;
     }
     {
@@ -73,20 +71,20 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
         if (me) {
             int anim = 0;
             if (self->f1D0 == 1) {
-                if (g_GameState.flags & 0x2000) {
-                    if (g_Save.fF00 <= 0) g_Save.fF00 = 1;
+                if ((*(u32 *)&g_GameState.flags) & 0x2000) {
+                    if (g_Save.servantHp <= 0) g_Save.servantHp = 1;
                 } else {
-                    me->fD4 = 150;
+                    me->blinkTime = 150;
                     anim = 0x11;
                     FieldStatus_Remove(3);
                 }
             } else if (self->f1D0 == 2) {
                 Actor *o;
-                me->fD4 = 150;
-                if (!(g_GameState.flags & 0x2000)) me->f4C |= 0x40000000;
+                me->blinkTime = 150;
+                if (!((*(u32 *)&g_GameState.flags) & 0x2000)) me->f4C |= 0x40000000;
                 o = Actor_FindByKind(self->enemyKind);
                 if (o) {
-                    o->fD4 = 150;
+                    o->blinkTime = 150;
                     Actor_ResetAiDash(o);
                 }
             } else {
@@ -97,7 +95,7 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
                         Actor *t;
                         int hit;
                         me->f3E0++;
-                        if (!me->f934) t = me; else t = me->f934;
+                        if (!me->partner) t = me; else t = me->partner;
                         hit = 0;
                         if (strcmp(o->name, D_08A20358) == 0) {
                             me->f4C |= 0x10000000;
@@ -133,13 +131,13 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
                     me->f4C |= 0x10;
                 }
             }
-            me->f1C |= 2;
-            me->f34 = anim;
+            me->flags |= 2;
+            me->primaryAction = anim;
             me->f958 = 4;
-            if (me->f934) {
-                me->f934->f1C |= 2;
-                me->f934->f34 = anim;
-                me->f934->f958 = 4;
+            if (me->partner) {
+                me->partner->flags |= 2;
+                me->partner->primaryAction = anim;
+                me->partner->f958 = 4;
             }
             me->f3CC += 3;
         }
@@ -153,34 +151,34 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
             if (o) {
                 if (!self->f1D0) {
                     anim = 0x11;
-                    if (!(g_GameState.flags & 0x2000)) hp = 150;
+                    if (!((*(u32 *)&g_GameState.flags) & 0x2000)) hp = 150;
                 } else {
                     o->f4C |= 0x10;
                 }
-                if (hp) o->fD4 = hp;
-                o->f1C |= 2;
-                o->f34 = anim;
-                if (o->f934) {
-                    if (hp) o->f934->fD4 = hp;
-                    o->f934->f1C |= 2;
-                    o->f934->f34 = anim;
+                if (hp) o->blinkTime = hp;
+                o->flags |= 2;
+                o->primaryAction = anim;
+                if (o->partner) {
+                    if (hp) o->partner->blinkTime = hp;
+                    o->partner->flags |= 2;
+                    o->partner->primaryAction = anim;
                 }
             }
         } else {
             Actor *o = Actor_FindByKind(kind);
             if (o) {
                 if (self->f1D0) o->fE4 = 0;
-                if (!(o->f1C & 0x20000000) && !self->f1D0) {
+                if (!(o->flags & 0x20000000) && !self->f1D0) {
                     int id;
                     if (o->f20 & 1) {
-                        o->f40 |= 0x200;
+                        o->stateFlags |= 0x200;
                         Actor_SetAction(o, 0x17, 0);
                     } else {
-                        o->f1C |= 0x80;
+                        o->flags |= 0x80;
                         Actor_SetAction(o, 0x11, 0);
                     }
                     id = self->f64;
-                    if (id != EnemyId_GetRank(o->f1B90, o->f14)) {
+                    if (id != EnemyId_GetRank(o->charaId, o->id)) {
                         Actor *m = Actor_FindByKind(0);
                         if (m) m->f4C |= 0x4000;
                     }
@@ -188,18 +186,18 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
             }
         }
     }
-    g_GameState.flags &= ~8;
-    g_GameState.flags &= ~2;
-    if (g_GameState.flags & 0x2000) {
+    (*(u32 *)&g_GameState.flags) &= ~8;
+    (*(u32 *)&g_GameState.flags) &= ~2;
+    if ((*(u32 *)&g_GameState.flags) & 0x2000) {
         int ev;
-        g_GameState.flags |= 0x10;
+        (*(u32 *)&g_GameState.flags) |= 0x10;
         ev = Event_Get();
         if (ev) {
             Event_StartLoad(ev);
             ScreenFx_StartFade(0xFF000000, 0xFF000000, 1, 0);
         }
     } else {
-        g_GameState.flags |= 0x30;
+        (*(u32 *)&g_GameState.flags) |= 0x30;
     }
     if (g_Camera) {
         g_Camera->flags |= 2;
@@ -211,7 +209,7 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
         g_Camera->mode = 1;
         GameCamera_HaltShake(g_Camera);
     }
-    func_08829A1C();
+    ActorMgr_ExpireTimers();
     if (!FieldTrap_IsPoisonOn()) FieldStatus_Remove(3);
     if (!FieldTrap_IsZoneOn()) {
         int bg = BgField_Get();

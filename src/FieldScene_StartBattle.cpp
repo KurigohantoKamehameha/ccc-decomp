@@ -1,28 +1,6 @@
 #include "game/funcs.h"
 #include "game/field_scene.h"
-typedef struct Actor {
-    char pad00[0xC];
-    int f0C;
-    char pad10[4];
-    int f14;
-    char pad18[0x2C];
-    int f44;
-    char pad48[0x9C];
-    int fE4;
-    char padE8[0x848];
-    struct Actor *f930;
-    struct Actor *f934;
-    char pad938[0x164];
-    int fA9C;
-    int fAA0;
-    char padAA4[0x10E8];
-    int f1B8C;
-    int f1B90;
-    char pad1B94[0x2C];
-    int f1BC0;
-    int f1BC4;
-} Actor;
-
+#include "game/actor.h"
 typedef struct {
     int f00;
     int f04;
@@ -50,9 +28,9 @@ extern "C" void FieldScene_StartBattle(FieldScene *a0, Actor *a1, Actor *a2, int
     }
     Sound_StopStream(g_Sound);
     ActorMgr_DeleteStepEffects();
-    if (a2->f1BC0) {
+    if (a2->fx) {
         FieldEffect_Delete();
-        a2->f1BC0 = 0;
+        a2->fx = 0;
     }
     a0->trapFlags &= ~0x4200;
     a0->f1CC = 0;
@@ -68,68 +46,68 @@ extern "C" void FieldScene_StartBattle(FieldScene *a0, Actor *a1, Actor *a2, int
     }
     func_08967D0C(a0);
     if (a2->fE4) {
-        if (a2->f44 & 0x40) {
+        if ((*(int *)&a2->reactions) & 0x40) {
             a0->trapFlags |= 0x4000;
         } else {
             a0->trapFlags |= 0x200;
         }
     }
     a0->f160 = -1;
-    if (a1->f934) {
-        a0->f1DC[0] = a1->f934->f1B8C;
-        a0->f178[0] = a1->f934->f1B90;
-        a0->f1A8[0] = a1->f934->fA9C;
-        a0->f1B8[0] = a1->f934->fAA0;
-        a0->enemyIds[0] = a1->f934->f14;
+    if (a1->partner) {
+        a0->f1DC[0] = (*(int *)&a1->partner->data);
+        a0->f178[0] = a1->partner->charaId;
+        a0->f1A8[0] = a1->partner->fA9C;
+        a0->f1B8[0] = a1->partner->variant;
+        a0->enemyIds[0] = a1->partner->id;
     }
-    if (a2->f934) {
-        a0->f1DC[1] = a2->f934->f1B8C;
-        a0->f178[1] = a2->f934->f1B90;
-        a0->f1A8[1] = a2->f934->fA9C;
-        a0->f1B8[1] = a2->f934->fAA0;
+    if (a2->partner) {
+        a0->f1DC[1] = (*(int *)&a2->partner->data);
+        a0->f178[1] = a2->partner->charaId;
+        a0->f1A8[1] = a2->partner->fA9C;
+        a0->f1B8[1] = a2->partner->variant;
     } else {
-        a0->f1DC[1] = a2->f1B8C;
+        a0->f1DC[1] = (*(int *)&a2->data);
         a0->f1A8[1] = a2->fA9C;
-        a0->f1B8[1] = a2->fAA0;
-        if (a2->f1BC4 != -1) {
+        a0->f1B8[1] = a2->variant;
+        if (a2->battleEnemyId != -1) {
             int r = CharaParam_FindIndex();
-            a2->f1B90 = r;
+            a2->charaId = r;
             Chara_InitParams(a2, 1, 0, 0);
-            int m = a2->f1B8C;
+            int m = (*(int *)&a2->data);
             a0->f178[1] = r;
             a0->f1DC[1] = m;
-            a0->enemyIds[1] = a2->f1BC4;
+            a0->enemyIds[1] = a2->battleEnemyId;
         } else {
-            a0->f178[1] = a2->f1B90;
-            a0->enemyIds[1] = a2->f14;
+            a0->f178[1] = a2->charaId;
+            a0->enemyIds[1] = a2->id;
         }
     }
-    if (a1->f930) {
-        a0->f1DC[2] = a1->f930->f1B8C;
-        a0->f178[2] = a1->f930->f1B90;
-        a0->f1A8[2] = a1->f930->fA9C;
-        a0->f1B8[2] = a1->f930->fAA0;
-    } else if (a1->f934) {
-        a0->f1DC[2] = a1->f1B8C;
-        a0->f178[2] = a1->f1B90;
+    if (a1->leader) {
+        a0->f1DC[2] = (*(int *)&a1->leader->data);
+        a0->f178[2] = a1->leader->charaId;
+        a0->f1A8[2] = a1->leader->fA9C;
+        a0->f1B8[2] = a1->leader->variant;
+    } else if (a1->partner) {
+        a0->f1DC[2] = (*(int *)&a1->data);
+        a0->f178[2] = a1->charaId;
         a0->f1A8[2] = a1->fA9C;
-        a0->f1B8[2] = a1->fAA0;
+        a0->f1B8[2] = a1->variant;
     } else {
         a0->f1DC[2] = 0;
         a0->f178[2] = -1;
         a0->f1A8[2] = 1;
         a0->f1B8[2] = -1;
     }
-    if (a2->f930) {
-        a0->f1DC[3] = a2->f930->f1B8C;
-        a0->f178[3] = a2->f930->f1B90;
-        a0->f1A8[3] = a2->f930->fA9C;
-        a0->f1B8[3] = a2->f930->fAA0;
-    } else if (a2->f934) {
-        a0->f1DC[3] = a2->f1B8C;
-        a0->f178[3] = a2->f1B90;
+    if (a2->leader) {
+        a0->f1DC[3] = (*(int *)&a2->leader->data);
+        a0->f178[3] = a2->leader->charaId;
+        a0->f1A8[3] = a2->leader->fA9C;
+        a0->f1B8[3] = a2->leader->variant;
+    } else if (a2->partner) {
+        a0->f1DC[3] = (*(int *)&a2->data);
+        a0->f178[3] = a2->charaId;
         a0->f1A8[3] = a2->fA9C;
-        a0->f1B8[3] = a2->fAA0;
+        a0->f1B8[3] = a2->variant;
     } else {
         a0->f1DC[3] = 0;
         a0->f178[3] = -1;
@@ -143,9 +121,9 @@ extern "C" void FieldScene_StartBattle(FieldScene *a0, Actor *a1, Actor *a2, int
         }
     }
     a0->f160 = -1;
-    a0->f64 = EnemyId_GetRank(a2->f1B90, a2->f14);
-    a0->enemyKind = a2->f0C;
-    if (a1->f0C == 0 || a1->f0C == 1) {
+    a0->f64 = EnemyId_GetRank(a2->charaId, a2->id);
+    a0->enemyKind = a2->kind;
+    if (a1->kind == 0 || a1->kind == 1) {
         g_Save.f78++;
         g_Save.f78 = g_Save.f78 > 999999 ? 999999 : g_Save.f78;
     }

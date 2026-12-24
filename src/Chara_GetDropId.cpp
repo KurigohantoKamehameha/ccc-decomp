@@ -16,8 +16,8 @@ extern "C" int Chara_GetDropId(Actor *actor, int alternate)
         }
         case 2: {
             ActorParams *params = (ActorParams *)actor->data;
-            if (!alternate) result = params->f24;
-            else result = params->f2A;
+            if (!alternate) result = params->ailmentResist;
+            else result = params->effectResist4;
             break;
         }
         }

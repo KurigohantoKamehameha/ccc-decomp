@@ -3,8 +3,7 @@
 #include "game/block_cell.h"
 #include "game/vec.h"
 #include "game/bg_field.h"
-struct Actor { char p[0x40]; int f40, f44; char q[0x9C]; int fE4; char r[0x938]; Vec3WA pos; };
-
+#include "game/actor.h"
 struct Ref { char p[0x24]; int f24; };
 struct Ent { char p[24]; Ref *ref; };
 
@@ -16,10 +15,10 @@ extern "C" void BgField_CheckTrapsAt(BgField *o, Actor *a, float size)
     if (!(Field_Get() + 0x160)) return;
     DungeonMapGrid *g = ((DungeonMapGrid *)((DungeonMap *)o->map)->grid);
     float ox = g->originX, oz = g->originZ;
-    int c1 = (int)((a->pos.x - ox) / size);
+    int c1 = (int)((a->position.x - ox) / size);
     int h = g->height;
     int c0 = g->width;
-    int c2 = (int)((a->pos.z - oz) / size);
+    int c2 = (int)((a->position.z - oz) / size);
     DesignData_GetPartCount(((DungeonMap *)o->map)->design);
     if (c1 < 0 || c1 >= c0 || c2 < 0 || c2 >= h) return;
     DungeonMap *m = ((DungeonMap *)o->map);
@@ -33,30 +32,30 @@ extern "C" void BgField_CheckTrapsAt(BgField *o, Actor *a, float size)
             if (FieldTrap_IsPoisonOn()) continue;
             int fx = 0x22C3000;
             Se(0x20F);
-            FieldEffect_SpawnAt(fx, &a->pos);
-            FieldEffect_SpawnAt(0x2000050, &a->pos);
+            FieldEffect_SpawnAt(fx, &a->position);
+            FieldEffect_SpawnAt(0x2000050, &a->position);
             FieldStatus_Add(-1, 3, 0, 0);
             FieldTrap_SpawnPoison(a);
             FieldTrap_SetPoisonOn();
-            a->f40 |= 0x20;
-            a->f44 |= 0x80;
+            a->stateFlags |= 0x20;
+            a->reactions |= 0x80;
         } else if (fl & 0x2000000) {
             if (FieldTrap_IsStanOn()) continue;
             int fx = 0x22C3000;
             Se(0x210);
-            FieldEffect_SpawnAt(fx, &a->pos);
-            FieldEffect_SpawnAt(0x200005A, &a->pos);
+            FieldEffect_SpawnAt(fx, &a->position);
+            FieldEffect_SpawnAt(0x200005A, &a->position);
             a->fE4 = 0x3C;
             FieldTrap_SpawnStanTrap(a);
-            a->f40 |= 0x20;
-            a->f44 |= 0x100;
+            a->stateFlags |= 0x20;
+            a->reactions |= 0x100;
             FieldTrap_SetStanOn();
             FieldStatus_Add(-1, 4, 0, 0);
         } else if (fl & 0x4000000) {
             if (FieldTrap_IsZoneOn()) continue;
             int fx = 0x22C300A;
             Se(0x211);
-            FieldEffect_SpawnAt(fx, &a->pos);
+            FieldEffect_SpawnAt(fx, &a->position);
             BgField_SpawnGroundEffect(o);
             FieldTrap_SetZoneOn();
             FieldStatus_Add(-1, 0x2E, 0, 0);

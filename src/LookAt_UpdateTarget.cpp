@@ -1,4 +1,5 @@
 #include "game/actor_motion.h"
+#include "game/save.h"
 
 struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" {
@@ -12,11 +13,9 @@ inline V operator+(const V &a, const V &b) { V o; V r; Vfpu_Vec3Add(&r, &a, &b);
 inline V operator*(const V &a, float k) { V o; V r; Vfpu_Vec3Scale(&r, &a, k); Copy(o, r); return o; }
 struct A;
 
-struct Sv { char p[8]; int f8; };
 struct Ev { char p[0x28]; int f28; short Id() const { return f28 & 0xFFFF; } };
 struct Eo { char p[0xC]; A *actor; };
 extern "C" {
-extern Sv g_Save;
 float Angle_AbsDiff(float, float);
 int Field_IsActive(void);
 Ev *FieldTrigger_GetCurrent(void);
@@ -62,7 +61,7 @@ extern "C" void LookAt_UpdateTarget(ActorMotion *o, const V *pos, const V *rot)
             *dst = u;
             o->f23D = 1;
         } else {
-            A *a = Actor_FindById(g_Save.f8);
+            A *a = Actor_FindById(g_Save.playerId);
             if (a) {
                 V u, t;
                 V *dst = ((V *)&o->position);

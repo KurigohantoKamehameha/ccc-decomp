@@ -1,10 +1,9 @@
 #include "game/actor.h"
 #include "game/script.h"
+#include "game/save.h"
 struct Par { char p[0x24]; int f24, f28, f2C, f30; };
 
-struct GS { int f0, f4; };
 extern "C" {
-extern GS g_GameState;
 int rand(void);
 int Party_IsDown(void);
 void ScriptContext_SetActor(Actor *);
@@ -21,7 +20,7 @@ struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s 
 inline int Range(int hi, int lo) { int n = hi - lo; if (n == 0) return lo; return lo + rand() % n; }
 extern "C" void Actor_UpdateAi(Actor *s)
 {
-    if (!(g_GameState.f4 & 0x40))
+    if (!((*(int *)&g_GameState.flags) & 0x40))
         return;
     if (!(s->flags & 0x1000) && (s->f70 == 5 || (s->flags & 4)))
         return;

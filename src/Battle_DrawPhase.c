@@ -1,14 +1,14 @@
 #include "game/battle.h"
 
 extern void Battle_DrawVs(Battle *);
-extern void func_0884ED8C(Battle *);
-extern void func_0884EDB8(Battle *);
-extern void func_08834DAC(Battle *);
-extern void func_0884EDC0(Battle *);
-extern void func_0884EDC8(Battle *);
-extern void func_0884EDD0(Battle *);
-extern void func_0884EDD8(Battle *);
-extern void func_0884EDE0(Battle *);
+extern void Battle_DrawPhase2(Battle *);
+extern void Battle_DrawPhase3(Battle *);
+extern void Battle_DrawPhase4(Battle *);
+extern void Battle_DrawPhase5(Battle *);
+extern void Battle_DrawPhase6(Battle *);
+extern void Battle_DrawPhase7(Battle *);
+extern void Battle_DrawPhase8(Battle *);
+extern void Battle_DrawPhase9(Battle *);
 
 void Battle_DrawPhase(Battle *battle)
 {
@@ -19,28 +19,28 @@ void Battle_DrawPhase(Battle *battle)
         Battle_DrawVs(battle);
         return;
     case 2:
-        func_0884ED8C(battle);
+        Battle_DrawPhase2(battle);
         return;
     case 3:
-        func_0884EDB8(battle);
+        Battle_DrawPhase3(battle);
         return;
     case 4:
-        func_08834DAC(battle);
+        Battle_DrawPhase4(battle);
         return;
     case 5:
-        func_0884EDC0(battle);
+        Battle_DrawPhase5(battle);
         return;
     case 6:
-        func_0884EDC8(battle);
+        Battle_DrawPhase6(battle);
         return;
     case 7:
-        func_0884EDD0(battle);
+        Battle_DrawPhase7(battle);
         return;
     case 8:
-        func_0884EDD8(battle);
+        Battle_DrawPhase8(battle);
         return;
     case 9:
-        func_0884EDE0(battle);
+        Battle_DrawPhase9(battle);
         break;
     }
 }

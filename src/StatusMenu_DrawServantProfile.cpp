@@ -1,13 +1,13 @@
 #include "game/layout.h"
+#include "game/save.h"
 
 extern "C" {
 struct __attribute__((aligned(16))) V { float x, y; int z, w; V() {} V(float a, float b) { x = a; y = b; } };
 union Color { int word; unsigned char rgba[4]; };
 struct Surf { V pos; char p[0x10]; int color; char q[0x10]; int f34; char r[0x18]; };
 struct Para { char p[0x48]; int f48, f4C, f50, f54, f58, f5C, f60, f64; short f68; };
-struct Save { char p[8]; int f8, fC; char q[0x14]; int f24, f28; char r[0xE84]; Para fEB0; };
 struct S { char p[0x50]; char lay[0x630]; Surf s680[5]; char q[0x190]; Surf s9A0, s9F0, sA40; char gA90[0x40], gAD0[0x4B0]; char fF80[0x28]; int fFA8; };
-extern Save g_Save; extern int D_08A2E280; extern V D_08A2E290, g_LayoutTextScale; extern int g_RankImages[9], g_StatusDigitImages[1], g_ServantClassImages[1];
+extern int D_08A2E280; extern V D_08A2E290, g_LayoutTextScale; extern int g_RankImages[9], g_StatusDigitImages[1], g_ServantClassImages[1];
 extern const char *g_StatusMenuStHpGage00Part, *g_StatusMenuSharNo0001Part, *g_StatusMenuSharNo0010Part, *g_StatusMenuSharNo0000Part, *g_StatusMenuStMpGage00Part, *g_StatusMenuSharNo0011Part, *g_StatusMenuSharNo0003Part, *g_StatusMenuSharNo0002Part, *g_StatusMenuStNo00Part, *g_StatusMenuIcon03Part, *g_StatusMenuFont03Part;
 int StatusMenu_GetServantTextId(S *, int, int); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void Number_DrawEx(int *, V *, V *, int, int, int, int, int, int, bool, int); void Gauge_SetPos(void *, V *); void Gauge_SetColor(void *, Color); void Gauge_SetRate(void *, float); int EnemyId_GetBand(int); void Surface_SetResource(Surf *, int); const char *Chunk_Find(void *, int); void Layout_DrawText(void *, V *, V *, const char *, int, int, int);
 }
@@ -19,8 +19,8 @@ extern "C" void StatusMenu_DrawServantProfile(S *s)
 {
 S *o = s;
 Save *g = &g_Save;
-StatusMenu_GetServantTextId(s, g->f24, g->f28);
-Para *t = &g->fEB0;
+StatusMenu_GetServantTextId(s, g->servantId, g->servantCostume);
+Para *t = &(*(Para *)&g->servantParam);
     if (!D_08A2E280) {
         D_08A2E280 = 1;
         D_08A2E290.x = 12.0f;
@@ -138,27 +138,27 @@ Para *t = &g->fEB0;
         c.rgba[2] = 0xF0;
         int id = -1;
         if (o->fFA8 == 0) {
-            switch (g->f8) {
+            switch (g->playerId) {
             case 0:
-                id = g->fC + 0x64;
+                id = g->playerOutfit + 0x64;
                 break;
             case 1:
-                id = g->fC + 0x68;
+                id = g->playerOutfit + 0x68;
                 break;
             }
         } else if (o->fFA8 == 1) {
-            switch (g->f24) {
+            switch (g->servantId) {
             case 17:
-                id = g->f28;
+                id = g->servantCostume;
                 break;
             case 18:
-                id = g->f28 + 5;
+                id = g->servantCostume + 5;
                 break;
             case 19:
-                id = g->f28 + 10;
+                id = g->servantCostume + 10;
                 break;
             case 20:
-                id = g->f28 + 15;
+                id = g->servantCostume + 15;
                 break;
             case 38:
                 id = 20;

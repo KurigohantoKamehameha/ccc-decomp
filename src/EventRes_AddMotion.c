@@ -2,8 +2,7 @@
 #include "game/event_file.h"
 #include "game/funcs.h"
 #include "game/protos.h"
-
-typedef struct Actor { char p0[0x14]; int id; char p18[0x8C4]; void *f8DC; } Actor;
+#include "game/actor.h"
 extern char D_089BD708[];
 extern char D_089BD710[];
 extern char D_089BD718[];
@@ -38,7 +37,7 @@ int EventRes_AddMotion(EventRes *m, const char *name, int arg)
         m->motions[idx].actorId = a->id;
         m->motions[idx].id = arg;
         CharaData_GetMotionPak(CharaData_Find(a->id), kind, &t, name, 0, 1);
-        MotionSet_SetPak(a->f8DC, kind, t);
+        MotionSet_SetPak(a->model, kind, t);
         sprintf(m->motions[idx].name, D_089BD720, name);
         m->motionCount++;
         return 1;

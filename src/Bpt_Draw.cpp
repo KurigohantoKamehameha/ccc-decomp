@@ -1,14 +1,11 @@
 #include "game/actor.h"
 #include "game/bpt.h"
+#include "game/save.h"
 struct Image { int f0, f4, f8, fC, f10; };
 
 
-struct GameState { int f0, f4; };
-struct Save { int f0, f4, f8; };
 extern "C" {
 bool Event_IsActive(void);
-extern GameState g_GameState;
-extern Save g_Save;
 Actor *Actor_FindById(int);
 Image *TexBank_GetImage(int);
 void Gfx_DrawSprite(float, float, float, float, float, unsigned int, int, int, int, int, int);
@@ -19,8 +16,8 @@ extern "C" void Bpt_Draw(Bpt *s)
 {
     int tex = -1; Image *im = 0;
     if (!((const char *)s->f5C) || Event_IsActive()) return;
-    if (!(g_GameState.f4 & 0x10) || g_GameState.f0 != 0) return;
-    Actor *a = Actor_FindById(g_Save.f8);
+    if (!((*(int *)&g_GameState.flags) & 0x10) || g_GameState.f0 != 0) return;
+    Actor *a = Actor_FindById(g_Save.playerId);
     if (a && a->action == 0x18) return;
 
     int w = TexBank_GetImage(0x1210000)->f4 - 5;

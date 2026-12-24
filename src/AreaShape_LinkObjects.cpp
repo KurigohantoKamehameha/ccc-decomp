@@ -1,8 +1,7 @@
+#include "game/actor.h"
+
 extern "C" {
-struct Actor {
-    char pad00[0x24];
-    int f24;
-};
+
 
 struct FieldObj {
     char pad00[0xF4];
@@ -53,8 +52,8 @@ void AreaShape_LinkObjects(void) {
     for (int i = 0; i < 4; i++) {
         for (it = g_ActorMgr.lists[i].Begin(); it != g_ActorMgr.lists[i].End(); it = it->next) {
             Actor *a = (Actor *)it->data;
-            if (a->f24 != -1) {
-                Target *t = AreaShape_FindById(a->f24);
+            if (a->linkId != -1) {
+                Target *t = AreaShape_FindById(a->linkId);
                 if (t) t->f0C = a;
             }
         }

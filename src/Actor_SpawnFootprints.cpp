@@ -1,11 +1,11 @@
 #include "game/vec.h"
 #include "game/actor.h"
+#include "game/save.h"
 struct Mat { Vec4A x, y, z, w; };
-struct State { int f0, f4; char p8[0x14]; int f1C; };
 
-extern "C" { extern State g_GameState; void *BgField_Get(void); int BgField_IsHidden(void *); int Chara_GetKind(Actor *); int Event_IsActive(void); void Actor_GetPos(Actor *, Vec3A *); int Field_HasFlag(int); int BgField_CheckCurrentWalkable(Vec3A *); void Model_GetWorldMatrixById(ActorModel *, int, Mat *); int Flag_Get(int); void Vfpu_Mat4Identity(Mat *); int Footstep_GetEffectId(void); float sceVfpuScalarAtan2(float, float); float Vec3_GetPitch(Vec3A *); void sceVfpuMatrix4RotX(Mat *, Mat *, float); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998CAC(Mat *, Mat *, Vec4A *); float Actor_GetYaw(Actor *); void Vfpu_Mat4Mul(Mat *, Mat *, Mat *); void Actor_SpawnStepEffect(Actor *, Mat *); extern char D_2002050[], D_200206E[]; }
+extern "C" { void *BgField_Get(void); int BgField_IsHidden(void *); int Chara_GetKind(Actor *); int Event_IsActive(void); void Actor_GetPos(Actor *, Vec3A *); int Field_HasFlag(int); int BgField_CheckCurrentWalkable(Vec3A *); void Model_GetWorldMatrixById(ActorModel *, int, Mat *); int Flag_Get(int); void Vfpu_Mat4Identity(Mat *); int Footstep_GetEffectId(void); float sceVfpuScalarAtan2(float, float); float Vec3_GetPitch(Vec3A *); void sceVfpuMatrix4RotX(Mat *, Mat *, float); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998CAC(Mat *, Mat *, Vec4A *); float Actor_GetYaw(Actor *); void Vfpu_Mat4Mul(Mat *, Mat *, Mat *); void Actor_SpawnStepEffect(Actor *, Mat *); extern char D_2002050[], D_200206E[]; }
 inline float Fabs(float v) { return __builtin_allegrex_abs_s(v); }
-inline bool Room(State *s) { return s->f1C != 0x9C && s->f1C != 0x9D; }
+inline bool Room(GameState *s) { return s->area != 0x9C && s->area != 0x9D; }
 extern "C" void Actor_SpawnFootprints(Actor *a, int air, bool on)
 {
     bool fld = true, hit = false, chr = true;
@@ -21,7 +21,7 @@ extern "C" void Actor_SpawnFootprints(Actor *a, int air, bool on)
     void *bg = BgField_Get();
     if (bg && BgField_IsHidden(bg))
         return;
-    if ((g_GameState.f4 & 0x40) && Chara_GetKind(a) == 2)
+    if (((*(int *)&g_GameState.flags) & 0x40) && Chara_GetKind(a) == 2)
         return;
     if (!Event_IsActive() && a->kind >= 4)
         chr = false;
@@ -61,7 +61,7 @@ extern "C" void Actor_SpawnFootprints(Actor *a, int air, bool on)
             }
         }
         if (lim > zh) {
-            if (chr && !a->f958 && (g_GameState.f4 & 0x40) && fld) {
+            if (chr && !a->f958 && ((*(int *)&g_GameState.flags) & 0x40) && fld) {
                 if (air || (a->onGround && !hit)) {
                     Vfpu_Mat4Identity(&m);
                     if (a->onGround) {

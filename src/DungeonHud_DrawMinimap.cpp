@@ -1,5 +1,6 @@
 #include "game/vec.h"
 #include "game/dungeon_hud.h"
+#include "game/save.h"
 extern "C" {
 struct Rect {
     int x0, y0, x1, y1;
@@ -24,12 +25,7 @@ struct Sub48 {
     struct Sub4 *f4;
 };
 
-struct GameState {
-    char pad[0x1C];
-    int f1C;
-};
 
-extern struct GameState g_GameState;
 extern struct DungeonHud *g_DungeonHud;
 void *BgField_GetMap(void);
 void *Actor_FindByKind(int);
@@ -53,7 +49,7 @@ void DungeonHud_DrawMinimap(struct DungeonHud *o) {
         r.x1 = (int)(sub->f1D0 + 65.0f);
         r.y1 = (int)(sub->f1D4 + 65.0f);
         GfxCmd_PushScissor(0.0f, 0.0f, &r, 0, 6);
-        Minimap_Draw(BgField_GetMap(), ((char *)&g_DungeonHud->minimapFlags), sub->f1D0 + 35.0f, sub->f1D4 + 35.0f, &pos, g_GameState.f1C, 4.0f, 5, alpha, 6, 0);
+        Minimap_Draw(BgField_GetMap(), ((char *)&g_DungeonHud->minimapFlags), sub->f1D0 + 35.0f, sub->f1D4 + 35.0f, &pos, g_GameState.area, 4.0f, 5, alpha, 6, 0);
         r.x0 = 0;
         r.y0 = 0;
         r.x1 = 480;

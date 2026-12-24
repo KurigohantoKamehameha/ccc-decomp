@@ -1,11 +1,11 @@
 #include "game/vec.h"
 #include "game/actor.h"
-struct Save { char p0[3268]; char fCC4[492]; char fEB0[1]; };
+#include "game/save.h"
 
 struct E { int id, lv, who; E() {} E(int a, int b, int c) : id(a), lv(b), who(c) {} };
 struct Q { char p[8]; E e[10]; int n; unsigned char f84; };
 struct Pack { char p[136]; int f88, f8C; };
-extern "C" { extern Save g_Save; Actor *Actor_FindById(int); int CharaParam_FindIndex(int); int Chara_GetLevel(Actor *); Vec3WA *Actor_BackupPos(Actor *); Vec3WA *Actor_GetRotation(Actor *); void Chara_ReleaseResources(Actor *, unsigned char); int CharaData_Find(int); void CharaData_Free(int); void Var_Set(int, int); unsigned char func_088150AC(int); void CharaPack_ResetBySecondaryId(int);
+extern "C" { Actor *Actor_FindById(int); int CharaParam_FindIndex(int); int Chara_GetLevel(Actor *); Vec3WA *Actor_BackupPos(Actor *); Vec3WA *Actor_GetRotation(Actor *); void Chara_ReleaseResources(Actor *, unsigned char); int CharaData_Find(int); void CharaData_Free(int); void Var_Set(int, int); unsigned char func_088150AC(int); void CharaPack_ResetBySecondaryId(int);
 void CharaPack_Spawn(int, int, int, int, int, int, unsigned char, void *, int, int, int, int, int, int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char);
 void Actor_SetPosVec(Actor *, Vec3WA *); void Actor_SetRotationVec(Actor *, Vec3WA *); const char *Chara_GetSlot(int); void Actor_ShowByName(const char *, int); Pack *CharaPack_FindByCharaId(int); void CharaPack_Release2ByCharaId(int); }
 extern "C" void Event_RestoreActors(Q *q)
@@ -33,8 +33,8 @@ extern "C" void Event_RestoreActors(Q *q)
             Chara_ReleaseResources(a, 1);
             int h = CharaData_Find(id);
             if (h) CharaData_Free(h);
-            if (k == 0) { w = g_Save.fCC4; Var_Set(0x12, who); x = 0; }
-            else if (k == 1) { w = g_Save.fEB0; Var_Set(0x13, who); x = 1; }
+            if (k == 0) { w = ((char *)&g_Save.fCC4); Var_Set(0x12, who); x = 0; }
+            else if (k == 1) { w = ((char *)&g_Save.servantParam); Var_Set(0x13, who); x = 1; }
             else if (k == 2) x = 2;
             else if (k == 3) x = 3;
             else if (k >= 4) x = 4;
