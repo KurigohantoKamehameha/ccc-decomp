@@ -6536,6 +6536,7 @@ src/libc/__0FKerror_text6Nan_error_code.c	08987F8C	SNC 1.2.7503.0	-O2 -g
 src/libc/__0FKfree_arrayPvUiPFPvi_vPFPv_viTC.c	08988290	SNC 1.2.7503.0	-O2 -g
 src/libc/__abort_execution.c	08988094	SNC 1.2.7503.0	-O2 -g
 src/libc/__already_marked_for_destruction.c	08987F1C	SNC 1.2.7503.0	-O2
+src/libc/__do_global_ctors.c	08988104	SNC 1.2.7503.0	-O2 -g
 src/libc/__errno.cpp	0898C338	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/__ieee754_asinf.c	0898A3FC	SNC 1.2.7503.0	-O2
 src/libc/__kernel_cosf.c	0898B114	SNC 1.2.7503.0	-O2

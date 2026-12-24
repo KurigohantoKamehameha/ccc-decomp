@@ -1387,3 +1387,10 @@ patch there first (`git checkout gcc-3.3.3 -- gcc`, then `git apply` the new one
 - `__0FUarray_delete_general...` (0x089885D8): 12 off, same length. Only the parameters `release_fn` and `sized` differ: the target
   spills them before the first call and stores each one twice, ours keeps them in s0 and s1 until after it. Helper functions,
   other loop shapes, early returns and extra tests around the body do not change that.
+
+## __do_global_ctors (2026-12-25)
+
+- Matches with SNC `-O2 -g`. The last 8 differences were two swapped registers in the bubble sort's outer loop. The counter has to be
+  copied from the entry count first and the bound computed from it in the loop condition:
+  `for (remaining = count; last = remaining - 1, remaining = last, remaining >= 0;)`. Computing the bound from the count directly
+  gives the bound the count's register.
