@@ -1301,3 +1301,6 @@ patch there first (`git checkout gcc-3.3.3 -- gcc`, then `git apply` the new one
   changed.
 - To find such a difference, compile a few small test functions with Sony's compiler and with our build and compare the output and
   the `-da` dumps; `unspec` insns and their clobbers are visible there.
+- sceGuCopyImage: reading `D_08AF2C84.ctx` into a local before the first test, and giving the buffers their real type (`void *`),
+  fixed 50 of 58 words. The pointer-to-int conversion makes one more pseudo register, which changes the order of the whole
+  schedule. Write library functions with the real prototypes first.
