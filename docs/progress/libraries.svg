@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 240" width="1000" height="240">
 <rect width="1000" height="240" fill="#0d1117"/>
-<text x="8" y="26" font-size="17" font-family="sans-serif" fill="#ffffff">Libraries: 78.24% of code (1,005 / 1,063 functions)</text>
-<g><title>CRI middleware: 628 / 648 functions, 89.67% of code</title>
+<text x="8" y="26" font-size="17" font-family="sans-serif" fill="#ffffff">Libraries: 79.08% of code (1,007 / 1,063 functions)</text>
+<g><title>CRI middleware: 629 / 648 functions, 90.40% of code</title>
 <clipPath id="c0"><rect x="1.00" y="41.00" width="486.28" height="198.00"/></clipPath>
 <rect x="1.00" y="41.00" width="490.28" height="198.00" fill="#6e7681"/>
-<rect x="1.00" y="41.00" width="490.28" height="177.56" fill="#2ea043"/>
+<rect x="1.00" y="41.00" width="490.28" height="179.00" fill="#2ea043"/>
 <text x="8.00" y="60.00" font-size="13" font-family="sans-serif" fill="#ffffff" clip-path="url(#c0)">CRI middleware</text>
-<text x="8.00" y="76.00" font-size="13" font-family="sans-serif" fill="#ffffff" clip-path="url(#c0)">89.67%</text>
+<text x="8.00" y="76.00" font-size="13" font-family="sans-serif" fill="#ffffff" clip-path="url(#c0)">90.40%</text>
 </g>
-<g><title>libc, libm, libgcc: 157 / 179 functions, 60.62% of code</title>
+<g><title>libc, libm, libgcc: 158 / 179 functions, 62.12% of code</title>
 <clipPath id="c1"><rect x="493.28" y="41.00" width="317.86" height="198.00"/></clipPath>
 <rect x="493.28" y="41.00" width="321.86" height="198.00" fill="#6e7681"/>
-<rect x="493.28" y="41.00" width="321.86" height="120.03" fill="#2ea043"/>
+<rect x="493.28" y="41.00" width="321.86" height="123.00" fill="#2ea043"/>
 <text x="500.28" y="60.00" font-size="13" font-family="sans-serif" fill="#ffffff" clip-path="url(#c1)">libc, libm, libgcc</text>
-<text x="500.28" y="76.00" font-size="13" font-family="sans-serif" fill="#ffffff" clip-path="url(#c1)">60.62%</text>
+<text x="500.28" y="76.00" font-size="13" font-family="sans-serif" fill="#ffffff" clip-path="url(#c1)">62.12%</text>
 </g>
 <g><title>libsas and other SDK: 103 / 114 functions, 74.61% of code</title>
 <clipPath id="c2"><rect x="817.14" y="41.00" width="177.86" height="129.89"/></clipPath>
