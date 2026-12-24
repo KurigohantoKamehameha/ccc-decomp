@@ -1,0 +1,70 @@
+#ifndef GAME_EVENT_FUNCS_H
+#define GAME_EVENT_FUNCS_H
+
+struct Actor;
+struct Event;
+struct EventRes;
+struct Vec3W;
+
+extern "C" {
+void Event_AddActor(Event *p0, int p1, int p2);
+void Event_AddActorRestore(int param_1, int param_2, unsigned int param_3, unsigned int param_4);
+void Event_AddHiddenActor(Event *p0, Actor *p1);
+int Event_AreModelsDone(int *arg0);
+void Event_AttachMotions(Event *s, Actor *actor);
+void Event_ClearBusy(Event *s);
+void Event_ClearCurrentBusy(void);
+void Event_Close(void);
+void Event_CloseCurrent(int a, int b, int c, int d);
+void *Event_Ctor(void *o, int a);
+void Event_DisableActors(Event *s);
+void Event_Draw(int p0);
+void Event_DrawPictures(Event *o);
+void Event_Dtor(int p0, int p1);
+int *Event_FindPicture(Event *o, int id);
+void Event_FormatPakName(Event *e, int kind);
+int Event_Get(void);
+int Event_HasEffectFile(Event *o, int id);
+void Event_HideActors(int arg0);
+void Event_HidePicture(Event *e, int id);
+unsigned char Event_IsActive(void);
+int Event_IsCurrentNotLoading(void);
+int Event_IsNotLoading(Event *p0);
+int Event_IsPakReady(Event *event, int b, int c, int d);
+void Event_LoadFiles(EventRes *eventRes);
+void Event_LoadFiles2(EventRes *eventRes);
+void Event_LoadFilesById(EventRes *eventRes, int id);
+int Event_LoadMapTextures(int *arg0);
+void Event_LoadPak(Event *e, int *arg);
+void Event_Open(int a, int arg1, int arg2, int arg3);
+void Event_PlayCamera(Event *o, int idx);
+void Event_PlayCameraAt(Event *o, int idx, Vec3W *pos, float yaw);
+void Event_PlayModels(int *arg0);
+void Event_PrepareScript(Event *o);
+void Event_RefreshCurrentPaks(int a, int b, int c, int d);
+int Event_RefreshPaks(Event *p0, int arg1);
+void Event_ReleaseModels(int *arg0);
+void Event_ReleaseRes(Event *p0);
+void Event_ReloadServant(Event *o, int kind);
+void Event_ReloadServantEx(Event *o, int kind);
+void Event_RequestCharaPak(Event *a0, int a1, unsigned char a2, int a3, unsigned char a4);
+void Event_RequestPlayerPak(Event *o, int k);
+void Event_RequestSakuraPak(Event *e, int kind);
+void Event_RequestServantExPak(Event *o, int lvl);
+void Event_RequestServantPak(Event *o, int k);
+void Event_RestoreActors(Event *event);
+void Event_SetActive(int p0);
+void Event_SetBusy(Event *s);
+void Event_SetCurrentBusy(void);
+void Event_SetKeepActorsVisible(Event *s, unsigned char x);
+void Event_SetPictureNegatePriority(int *arg0, int arg1);
+void Event_SetReplaceNextPak(Event *s);
+int Event_Setup(int a, int b, int c, int d);
+void Event_ShowActors(int *o);
+void Event_ShowPicture(Event *e, int id);
+int Event_StartLoad(Event *p0);
+void Event_StartMotions(Event *x);
+void Event_Update(Event *s);
+}
+
+#endif

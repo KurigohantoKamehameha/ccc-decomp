@@ -6,7 +6,7 @@ typedef struct Vec3 Vec3;
 typedef struct Vec4 Vec4;
 extern void Vfpu_Vec3Normalize(struct Vec4 *, int);
 
-extern void Vec3_Normalize(int a, struct Vec3 *o)
+extern void Vec3_Normalize(int a, Vec3 *o)
 {
     struct Vec4 t;
     struct Vec3 *new_var;

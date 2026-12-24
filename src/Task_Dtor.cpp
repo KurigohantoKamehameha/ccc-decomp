@@ -20,31 +20,31 @@ extern "C" int D_08A29A4C;
 extern "C" void Task_DeleteChildren(Task *);
 extern "C" void TaskList_Clear(List<int> *);
 
-extern "C" void Task_Dtor(Task *o, int flags)
+extern "C" void Task_Dtor(Task *task, int flags)
 {
-    if (o) {
-        o->vt = &Task_vtable;
+    if (task) {
+        task->vt = &Task_vtable;
         D_08A29A4C++;
-        Task_DeleteChildren(o);
-        if (o->parent) {
+        Task_DeleteChildren(task);
+        if (task->parent) {
             List<Task *>::iterator it;
-            it = o->parent->l.begin();
-            while (it != o->parent->l.end()) {
-                if (*it == o) {
-                    o->parent->l.erase(it);
+            it = task->parent->l.begin();
+            while (it != task->parent->l.end()) {
+                if (*it == task) {
+                    task->parent->l.erase(it);
                     break;
                 }
                 ++it;
             }
         }
         D_08A29A4C--;
-        o->magic = 0;
-        if (&o->l) {
-            TaskList_Clear(&o->l);
-            if (o->l.head)
-                Mem_Free(o->l.head);
+        task->magic = 0;
+        if (&task->l) {
+            TaskList_Clear(&task->l);
+            if (task->l.head)
+                Mem_Free(task->l.head);
         }
         if (flags & 1)
-            Mem_Free(o);
+            Mem_Free(task);
     }
 }

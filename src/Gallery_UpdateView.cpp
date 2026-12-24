@@ -83,20 +83,20 @@ void Pak_Release(char *);
 void Gallery_SetState(void *, const MethodValue &, bool);
 }
 
-extern "C" void Gallery_UpdateView(S *s)
+extern "C" void Gallery_UpdateView(void *s)
 {
-    Info *cur = &s->info;
-    switch (s->f110) {
+    Info *cur = &((S *)s)->info;
+    switch (((S *)s)->f110) {
     case 0:
-        Layout_PlayMotion(s->l50, 3, 1, 0);
-        const char *path = Gallery_GetEntryPath(s, cur->e, cur->a * 2 + cur->b);
+        Layout_PlayMotion(((S *)s)->l50, 3, 1, 0);
+        const char *path = Gallery_GetEntryPath((S *)s, cur->e, cur->a * 2 + cur->b);
         if (path)
             Pak_Request(path, 0, -1, 0, 0);
-        Gallery_SetPhase(s->state, 1);
+        Gallery_SetPhase(((S *)s)->state, 1);
         break;
     case 1:
-        if (Layout_IsMotionStop(s->l50) && Pak_PendingCount() == 0) {
-            Rec *r = Gallery_GetEntry(s, cur->e, cur->a * 2 + cur->b);
+        if (Layout_IsMotionStop(((S *)s)->l50) && Pak_PendingCount() == 0) {
+            Rec *r = Gallery_GetEntry((S *)s, cur->e, cur->a * 2 + cur->b);
             if (r) {
                 for (int i = 0; i < r->count; i++) {
                     const char *path = r->list[i].path;
@@ -104,51 +104,51 @@ extern "C" void Gallery_UpdateView(S *s)
                         int tex = r->list[i].tex;
                         if (TexBank_Load(path, tex, 0)) {
                             tex <<= 16;
-                            GalleryTexList_Add(&s->tex, tex, r->list[i].kind);
-                            if (s->sB0.image < 0) {
-                                Surface_SetResource(&s->sB0, tex);
-                                s->sB0.flags &= ~g_SurfaceHidden;
+                            GalleryTexList_Add(&((S *)s)->tex, tex, r->list[i].kind);
+                            if (((S *)s)->sB0.image < 0) {
+                                Surface_SetResource(&((S *)s)->sB0, tex);
+                                ((S *)s)->sB0.flags &= ~g_SurfaceHidden;
                             }
                         }
                     }
                 }
             }
-            Gallery_SetPhase(s->state, 2);
+            Gallery_SetPhase(((S *)s)->state, 2);
         }
         break;
     case 2:
         if (MenuInput_IsCrossPressed(1))
-            Gallery_SetPhase(s->state, 3);
+            Gallery_SetPhase(((S *)s)->state, 3);
         else if (MenuInput_IsCirclePressed(-1)) {
-            if (s->tex.n >= 2) {
-                s->tex.Next();
+            if (((S *)s)->tex.n >= 2) {
+                ((S *)s)->tex.Next();
                 Se_Play(6);
-                Surface_SetResource(&s->sB0, GalleryTexList_GetCurrent(&s->tex));
+                Surface_SetResource(&((S *)s)->sB0, GalleryTexList_GetCurrent(&((S *)s)->tex));
             }
         }
         break;
     case 3:
-        Layout_PlayMotion(s->l50, 6, 1, 0);
-        Surface_SetResource(&s->sB0, -1);
-        s->sB0.flags |= g_SurfaceHidden;
-        Gallery_SetPhase(s->state, 4);
+        Layout_PlayMotion(((S *)s)->l50, 6, 1, 0);
+        Surface_SetResource(&((S *)s)->sB0, -1);
+        ((S *)s)->sB0.flags |= g_SurfaceHidden;
+        Gallery_SetPhase(((S *)s)->state, 4);
         break;
     case 4:
-        if (Layout_IsMotionStop(s->l50)) {
+        if (Layout_IsMotionStop(((S *)s)->l50)) {
             int e = cur->e, idx = cur->a * 2 + cur->b;
-            Rec *r = Gallery_GetEntry(s, e, idx);
+            Rec *r = Gallery_GetEntry((S *)s, e, idx);
             if (r)
                 for (int i = 0; i < r->count; i++)
                     TexBank_Free(r->list[i].tex);
-            const char *path = Gallery_GetEntryPath(s, e, idx);
+            const char *path = Gallery_GetEntryPath((S *)s, e, idx);
             if (path) {
                 char buf[128];
                 memset(buf, 0, 128);
                 sprintf(buf, s_s_pak, path);
                 Pak_Release(buf);
             }
-            GalleryTexList_Clear(&s->tex);
-            Gallery_SetState(s->state, Gallery_UpdateSelect_method, false);
+            GalleryTexList_Clear(&((S *)s)->tex);
+            Gallery_SetState(((S *)s)->state, Gallery_UpdateSelect_method, false);
         }
         break;
     }

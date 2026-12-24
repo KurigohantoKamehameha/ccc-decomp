@@ -1,11 +1,13 @@
 extern "C" {
-typedef struct {
+typedef struct ServantParam
+{
     char pad00[0x42];
     short resourceIndex;
     char pad44[0x28];
 } ServantParam;
 
-typedef struct {
+typedef struct EnemyParam
+{
     char pad00[0x44];
     short resourceIndex;
     char pad46[0x12];

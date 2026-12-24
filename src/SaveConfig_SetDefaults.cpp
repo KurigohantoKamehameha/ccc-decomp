@@ -1,3 +1,4 @@
+struct SaveConfig;
 extern "C" {
 
 typedef struct P P;
@@ -12,8 +13,9 @@ struct P {
     int g;
 };
 
-extern void SaveConfig_SetDefaults(struct P *p)
+extern void SaveConfig_SetDefaults(SaveConfig *saveConfig)
 {
+    P *p = (P *)saveConfig;
     volatile unsigned int new_var;
     unsigned long new_var2;
     int new_var3;

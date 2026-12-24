@@ -1,9 +1,9 @@
 #include "game/design_parts.h"
 #include "game/design_data.h"
 
-extern "C" DesignPart *DesignData_GetPart(DesignData *m, int i)
+extern "C" DesignPart *DesignData_GetPart(DesignData *designData, int i)
 {
-    if (i < m->partCount)
-        return &m->parts[i];
+    if (i < designData->partCount)
+        return &designData->parts[i];
     return 0;
 }

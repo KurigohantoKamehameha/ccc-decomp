@@ -1,6 +1,6 @@
 #include "game/int_ring.h"
 
-extern "C" int IntRing_GetSize(IntRing *s)
+extern "C" int IntRing_GetSize(IntRing *intRing)
 {
-    return s->size;
+    return intRing->size;
 }

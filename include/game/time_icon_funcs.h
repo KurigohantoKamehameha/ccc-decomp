@@ -1,0 +1,19 @@
+#ifndef GAME_TIME_ICON_FUNCS_H
+#define GAME_TIME_ICON_FUNCS_H
+
+struct Menu;
+struct TimeIcon;
+
+extern "C" {
+bool TimeIcon_Create(void);
+Menu *TimeIcon_Ctor(TimeIcon *menu);
+void TimeIcon_Draw(void *sArg);
+void TimeIcon_Dtor(TimeIcon *icon, int f);
+int TimeIcon_Get(void);
+void TimeIcon_Hide(TimeIcon *icon);
+void TimeIcon_HideNow(int arg0);
+void TimeIcon_Show(int arg0);
+void TimeIcon_Update(void *arg0);
+}
+
+#endif

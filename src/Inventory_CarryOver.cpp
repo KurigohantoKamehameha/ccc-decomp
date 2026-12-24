@@ -1,9 +1,11 @@
 extern "C" {
-typedef struct {
+typedef struct Item
+{
     int flags, count;
 } Item;
 
-typedef struct {
+typedef struct Equip
+{
     int count;
 } Equip;
 

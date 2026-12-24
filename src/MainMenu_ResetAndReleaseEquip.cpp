@@ -1,12 +1,14 @@
 #include "game/funcs.h"
 
 extern "C" {
-typedef struct {
+typedef struct Request
+{
     int id;
     float time;
 } Request;
 
-typedef struct {
+typedef struct State
+{
     char pad[0x49C];
     unsigned char ready;
     char gap49D[0x17];

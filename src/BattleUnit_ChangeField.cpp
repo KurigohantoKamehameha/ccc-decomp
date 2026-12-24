@@ -48,9 +48,9 @@ void Battle_BindFieldTint(Battle *);
 void BattleEffect_SetBaseFieldSlot(int);
 }
 
-extern "C" int BattleUnit_ChangeField(BattleUnitView *unit, int a, int b)
+extern "C" int BattleUnit_ChangeField(BattleUnit *unit, int a, int b)
 {
-    if (BattleUnit_CheckCond(unit, b)) {
+    if (BattleUnit_CheckCond((BattleUnitView *)unit, b)) {
         Battle *bt = Battle_Get();
         if (bt) {
             int cur = BattleEffect_GetBaseFieldSlot();
@@ -63,30 +63,30 @@ extern "C" int BattleUnit_ChangeField(BattleUnitView *unit, int a, int b)
             if (BattleEffect_GetFieldSlot() != 3) {
                 if ((k == 1 || k == 2) && a != -1) {
                     int v = 3;
-                    if (unit->kind == 0x13 || unit->kind == 0x2D)
+                    if (((BattleUnitView *)unit)->kind == 0x13 || ((BattleUnitView *)unit)->kind == 0x2D)
                         v = 1;
                     bt->houguFieldTurns = v;
-                    if (unit->kind == 0x12 || unit->kind == 0x21) {
-                        unit->chargeLevel = 10;
-                        if (unit->K() == 0x21 && unit->side == 1) {
+                    if (((BattleUnitView *)unit)->kind == 0x12 || ((BattleUnitView *)unit)->kind == 0x21) {
+                        ((BattleUnitView *)unit)->chargeLevel = 10;
+                        if (((BattleUnitView *)unit)->K() == 0x21 && ((BattleUnitView *)unit)->side == 1) {
                             Battle *q = Battle_Get();
                             if (q)
                                 q->timeFlags |= 8;
                         }
                     }
-                    if (unit->Has(0, 0x19))
-                        unit->Clear(0, 0x19);
-                    if (unit->foe) {
-                        if (unit->foe->chargeLevel >= 10) {
-                            unit->foe->chargeLevel = 0;
-                            if (unit->side == 0) {
+                    if (((BattleUnitView *)unit)->Has(0, 0x19))
+                        ((BattleUnitView *)unit)->Clear(0, 0x19);
+                    if (((BattleUnitView *)unit)->foe) {
+                        if (((BattleUnitView *)unit)->foe->chargeLevel >= 10) {
+                            ((BattleUnitView *)unit)->foe->chargeLevel = 0;
+                            if (((BattleUnitView *)unit)->side == 0) {
                                 Battle *q = Battle_Get();
                                 if (q)
                                     q->timeFlags |= 0x10;
                             }
                         }
-                        if (((BattleUnitView *)unit->foe)->Has(0, 0x1B))
-                            ((BattleUnitView *)unit->foe)->Clear(0, 0x1B);
+                        if (((BattleUnitView *)((BattleUnitView *)unit)->foe)->Has(0, 0x1B))
+                            ((BattleUnitView *)((BattleUnitView *)unit)->foe)->Clear(0, 0x1B);
                     }
                 }
                 void *p = BattleEffect_GetField(kk);
@@ -94,9 +94,9 @@ extern "C" int BattleUnit_ChangeField(BattleUnitView *unit, int a, int b)
                     FieldMap_RestoreBloom(p);
                 Battle_BindFieldTint(bt);
                 if (a != -1) {
-                    if (unit->side == 0 && k == 1)
+                    if (((BattleUnitView *)unit)->side == 0 && k == 1)
                         BattleEffect_SetBaseFieldSlot(0);
-                    else if (unit->side == 1 && k == 2)
+                    else if (((BattleUnitView *)unit)->side == 1 && k == 2)
                         BattleEffect_SetBaseFieldSlot(0);
                 }
             } else

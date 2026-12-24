@@ -74,76 +74,76 @@ extern P2 g_EquipDetailTextSize;
 void Layout_DrawText(void *, P2 *, P2 *, const char *, int, int, int);
 }
 
-extern "C" void EquipMenu_DrawDetail(EquipMenu *s, EquipParam *it)
+extern "C" void EquipMenu_DrawDetail(EquipMenu *equipMenu, EquipParam *equipParam)
 {
     int ok = 1;
-    if (!it)
+    if (!equipParam)
         ok = 0;
     EquipEntry slots[5];
-    int n = Equip_ListOwned(slots, 5, ((Cur *)&s->params)[0].Id());
-    const char *text = Equip_GetSkillName(it);
-    const char *mp = Command_FormatBoostMp(it);
-    if (n <= 0 || (!text && !mp && s->helpTab == 0))
+    int n = Equip_ListOwned(slots, 5, ((Cur *)&equipMenu->params)[0].Id());
+    const char *text = Equip_GetSkillName(equipParam);
+    const char *mp = Command_FormatBoostMp(equipParam);
+    if (n <= 0 || (!text && !mp && equipMenu->helpTab == 0))
         ok = 0;
     int a = -1, b = -1;
-    Equip_GetSkillIcons(it, s->helpTab, &a, &b);
-    Surface_SetResource(&s->skillIcons[0], a);
-    Surface_SetResource(&s->skillIcons[1], b);
+    Equip_GetSkillIcons(equipParam, equipMenu->helpTab, &a, &b);
+    Surface_SetResource(&equipMenu->skillIcons[0], a);
+    Surface_SetResource(&equipMenu->skillIcons[1], b);
     if (ok) {
         for (int i = 0; i < 2; i++) {
-            Surface *p = &s->effectIcons[i];
+            Surface *p = &equipMenu->effectIcons[i];
             p->flags &= ~g_SurfaceHidden;
         }
         int c = -1, d = -1;
-        Equip_GetEffectIcons(it, s->helpTab, &c, &d);
-        Surface_SetResource(&s->effectIcons[0], c);
-        Surface_SetResource(&s->effectIcons[1], d);
-        if (s->helpTab == 0) {
+        Equip_GetEffectIcons(equipParam, equipMenu->helpTab, &c, &d);
+        Surface_SetResource(&equipMenu->effectIcons[0], c);
+        Surface_SetResource(&equipMenu->effectIcons[1], d);
+        if (equipMenu->helpTab == 0) {
             int e = -1, f = -1;
-            Equip_GetEffectIcons(it, s->helpTab, &e, &f);
+            Equip_GetEffectIcons(equipParam, equipMenu->helpTab, &e, &f);
             P2 pos(-8.0f, 0.0f);
             Texts t;
-            Equip_FormatEffectText(it, &t.a, &t.b, &t.c);
+            Equip_FormatEffectText(equipParam, &t.a, &t.b, &t.c);
             Layout_DrawTextNamed(
-                ((char *)&s->layout), g_EquipMenuFont04Part, &g_LayoutTextScale, mp, &pos, 16, 3, -1, false);
+                ((char *)&equipMenu->layout), g_EquipMenuFont04Part, &g_LayoutTextScale, mp, &pos, 16, 3, -1, false);
             Layout_DrawTextNamed(
-                ((char *)&s->layout), g_EquipMenuFont05Part, &g_LayoutTextScale, t.a, &pos, 16, 3, -1, false);
-            Surface_SetResource(&s->effectIcons[0], f);
+                ((char *)&equipMenu->layout), g_EquipMenuFont05Part, &g_LayoutTextScale, t.a, &pos, 16, 3, -1, false);
+            Surface_SetResource(&equipMenu->effectIcons[0], f);
             pos.y = 21.0f;
-            Equip_GetSkillTexts(it, &t.a, &t.b, &t.c);
+            Equip_GetSkillTexts(equipParam, &t.a, &t.b, &t.c);
             Layout_DrawTextNamed(
-                ((char *)&s->layout), g_EquipMenuFont04Part, &g_LayoutTextScale, text, &pos, 16, 3, -1, false);
+                ((char *)&equipMenu->layout), g_EquipMenuFont04Part, &g_LayoutTextScale, text, &pos, 16, 3, -1, false);
             Layout_DrawTextNamed(
-                ((char *)&s->layout), g_EquipMenuFont05Part, &g_LayoutTextScale, t.a, &pos, 16, 3, -1, false);
-            Surface_SetResource(&s->effectIcons[1], e);
+                ((char *)&equipMenu->layout), g_EquipMenuFont05Part, &g_LayoutTextScale, t.a, &pos, 16, 3, -1, false);
+            Surface_SetResource(&equipMenu->effectIcons[1], e);
         } else {
             P2 pos(-8.0f, 0.0f);
-            const char *t1 = it->help, *t2 = it->help2;
+            const char *t1 = equipParam->help, *t2 = equipParam->help2;
             Layout_DrawTextNamed(
-                ((char *)&s->layout), g_EquipMenuFont04Part, &g_LayoutTextScale, t1, &pos, 16, 3, -1, false);
+                ((char *)&equipMenu->layout), g_EquipMenuFont04Part, &g_LayoutTextScale, t1, &pos, 16, 3, -1, false);
             pos.y += 21.0f;
             Layout_DrawTextNamed(
-                ((char *)&s->layout), g_EquipMenuFont04Part, &g_LayoutTextScale, t2, &pos, 16, 3, -1, false);
+                ((char *)&equipMenu->layout), g_EquipMenuFont04Part, &g_LayoutTextScale, t2, &pos, 16, 3, -1, false);
         }
-        if (s->helpTab == 0 && text) {
-            Layout_ShowPart(((char *)&s->layout), 0x2A, true);
-            int v = Equip_GetSkillData08(it);
+        if (equipMenu->helpTab == 0 && text) {
+            Layout_ShowPart(((char *)&equipMenu->layout), 0x2A, true);
+            int v = Equip_GetSkillData08(equipParam);
             P2 pos(0.0f, 0.0f);
-            Layout_GetPartPos(((char *)&s->layout), Layout_FindPart(((char *)&s->layout), g_EquipMenuMpNoPart), &pos);
+            Layout_GetPartPos(((char *)&equipMenu->layout), Layout_FindPart(((char *)&equipMenu->layout), g_EquipMenuMpNoPart), &pos);
             pos.x -= g_LayoutTextScale.x * 0.5f;
             pos.y += g_LayoutTextScale.y * 0.75f;
             pos.Down(2.0f);
-            Color col = Layout_GetPartColorNamed(((char *)&s->layout), g_EquipMenuMpNoPart);
+            Color col = Layout_GetPartColorNamed(((char *)&equipMenu->layout), g_EquipMenuMpNoPart);
             memset(g_EquipDetailMpText, 0, 64);
             sprintf(g_EquipDetailMpText, s_fmt_02d, v);
-            Layout_DrawText(((char *)&s->layout), &pos, &g_EquipDetailTextSize, g_EquipDetailMpText, col.v, 16, 3);
+            Layout_DrawText(((char *)&equipMenu->layout), &pos, &g_EquipDetailTextSize, g_EquipDetailMpText, col.v, 16, 3);
         } else
-            Layout_ShowPart(((char *)&s->layout), 0x2A, false);
+            Layout_ShowPart(((char *)&equipMenu->layout), 0x2A, false);
     } else {
         for (int i = 0; i < 2; i++) {
-            Surface *p = &s->effectIcons[i];
+            Surface *p = &equipMenu->effectIcons[i];
             p->flags |= g_SurfaceHidden;
         }
-        Layout_ShowPart(((char *)&s->layout), 0x2A, false);
+        Layout_ShowPart(((char *)&equipMenu->layout), 0x2A, false);
     }
 }

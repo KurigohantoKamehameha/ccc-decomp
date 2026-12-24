@@ -2,11 +2,11 @@
 #include "game/panel_surface.h"
 extern "C" char Surface_vtable[1];
 
-extern "C" void Surface_Dtor(struct Surface *t, int f)
+extern "C" void Surface_Dtor(Surface *surface, int f)
 {
-    if (t) {
-        t->vtable = Surface_vtable;
+    if (surface) {
+        surface->vtable = Surface_vtable;
         if (f & 1)
-            Mem_Free(t);
+            Mem_Free(surface);
     }
 }

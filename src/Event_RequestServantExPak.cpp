@@ -10,7 +10,7 @@ int EventRes_HasPakId(void *res, int id);
 int EventRes_GetServantPakGroup(void *res, int id);
 void Event_RequestCharaPak(struct Event *o, int id, unsigned char a, int n, unsigned char b);
 
-void Event_RequestServantExPak(struct Event *o, int lvl)
+void Event_RequestServantExPak(Event *o, int lvl)
 {
     char buf[128];
     Save *sv;

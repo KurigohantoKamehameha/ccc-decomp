@@ -5,8 +5,9 @@ struct S1 {
 
 extern "C" int FieldMap_ReleasePak(int);
 
-extern "C" void BattleEffectLoader_ReleaseField(S1 *p0)
+extern "C" void BattleEffectLoader_ReleaseField(void *p0Arg)
 {
+    S1 *p0 = (S1 *)p0Arg;
     if (p0->fields == 0) {
         return;
     }

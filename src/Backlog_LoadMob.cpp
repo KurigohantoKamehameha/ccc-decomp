@@ -12,7 +12,7 @@ struct MobLayout *LayoutRes_Get(int, int);
 void Mob_SetPriority(struct MobLayout *, int);
 struct Mob *Mob_CreateOrFail(int, struct MobLayout *, int, int, void *);
 
-void Backlog_LoadMob(struct Backlog *o)
+void Backlog_LoadMob(Backlog *o)
 {
     struct MobLayout *l = LayoutRes_Get(0x25, 1);
     struct Mob *x;

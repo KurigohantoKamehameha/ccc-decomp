@@ -9,11 +9,11 @@ struct M {
 extern "C" char MsgDialogTask_vtable[];
 extern "C" void MsgDialog_Ctor(M *);
 
-extern "C" MsgDialogTask *MsgDialogTask_Ctor(MsgDialogTask *w)
+extern "C" MsgDialogTask *MsgDialogTask_Ctor(MsgDialogTask *msgDialogTask)
 {
-    Task_Ctor(w, 0);
-    w->vtable = MsgDialogTask_vtable;
-    MsgDialog_Ctor(((M *)&w->dialog));
-    w->busy = 0;
-    return w;
+    Task_Ctor(msgDialogTask, 0);
+    msgDialogTask->vtable = MsgDialogTask_vtable;
+    MsgDialog_Ctor(((M *)&msgDialogTask->dialog));
+    msgDialogTask->busy = 0;
+    return msgDialogTask;
 }

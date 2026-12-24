@@ -42,22 +42,22 @@ inline void Se(int id, bool f = false)
     Sound_PlaySeIndex(g_Sound, id, f, 0, 0x7F, 0x40);
 }
 
-extern "C" void BgField_CheckTrapsAt(BgField *o, Actor *a, float size)
+extern "C" void BgField_CheckTrapsAt(BgField *bgField, Actor *a, float size)
 {
-    if (!(o->flags & 4) || !(((int)g_GameState.flags) & GAME_DUNGEON) || !(o->flags & 1) || !((DungeonMap *)o->map))
+    if (!(bgField->flags & 4) || !(((int)g_GameState.flags) & GAME_DUNGEON) || !(bgField->flags & 1) || !((DungeonMap *)bgField->map))
         return;
     if (!(Field_Get() + 0x160))
         return;
-    DungeonMapGrid *g = ((DungeonMapGrid *)((DungeonMap *)o->map)->grid);
+    DungeonMapGrid *g = ((DungeonMapGrid *)((DungeonMap *)bgField->map)->grid);
     float ox = g->originX, oz = g->originZ;
     int c1 = (int)((a->position.x - ox) / size);
     int h = g->height;
     int c0 = g->width;
     int c2 = (int)((a->position.z - oz) / size);
-    DesignData_GetPartCount(((DungeonMap *)o->map)->design);
+    DesignData_GetPartCount(((DungeonMap *)bgField->map)->design);
     if (c1 < 0 || c1 >= c0 || c2 < 0 || c2 >= h)
         return;
-    DungeonMap *m = ((DungeonMap *)o->map);
+    DungeonMap *m = ((DungeonMap *)bgField->map);
     Ent *ents = ((Ent *)m->entries);
     BlockCell *cells = ((BlockCell *)m->cells);
     if (!ents)
@@ -96,14 +96,14 @@ extern "C" void BgField_CheckTrapsAt(BgField *o, Actor *a, float size)
             int fx = 0x22C300A;
             Se(0x211);
             FieldEffect_SpawnAt(fx, &a->position);
-            BgField_SpawnGroundEffect(o);
+            BgField_SpawnGroundEffect(bgField);
             FieldTrap_SetZoneOn();
             FieldStatus_Add(-1, 0x2E, 0, 0);
         } else {
             if (!FieldTrap_IsZoneOn())
                 continue;
             FieldTrap_ClearZoneOn();
-            BgField_DeleteGroundEffect(o);
+            BgField_DeleteGroundEffect(bgField);
         }
     }
 }

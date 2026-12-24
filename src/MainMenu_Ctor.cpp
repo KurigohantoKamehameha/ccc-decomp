@@ -21,7 +21,7 @@ void MainMenuSgPage_Ctor(void *);
 void MainMenuState_Ctor(void *);
 void MainMenu_SetStateRef(void *, struct P *, void *);
 
-struct MainMenu *MainMenu_Ctor(struct MainMenu *menu)
+MainMenu *MainMenu_Ctor(MainMenu *menu)
 {
     struct P t, u;
     LayoutSet_Ctor(menu);

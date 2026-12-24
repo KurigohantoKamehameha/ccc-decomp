@@ -2,7 +2,6 @@ extern "C" {
 int strcmp(...);
 
 int MaterialAnim_FindTrack(int *param_1, char *param_2)
-
 {
     int iVar1;
     int *piVar2;

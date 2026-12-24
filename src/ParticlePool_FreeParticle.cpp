@@ -1,3 +1,4 @@
+struct Particle;
 template <class T> struct R {
     T *p;
 
@@ -23,8 +24,9 @@ struct O {
 extern "C" G g_ParticlePool;
 extern "C" void Slot_ClearNoFail_089498A8(Ent *);
 
-extern "C" void ParticlePool_FreeParticle(O *o)
+extern "C" void ParticlePool_FreeParticle(Particle *particle)
 {
+    O *o = (O *)particle;
     int i = o->slot;
     R<G> r(&g_ParticlePool);
     g_ParticlePool.cur = i;

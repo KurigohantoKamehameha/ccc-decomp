@@ -1,6 +1,7 @@
 #include "game/gfx_vertex.h"
 #include "game/vec.h"
 #include "game/particle.h"
+struct Emitter;
 
 extern "C" {
 typedef struct Img {
@@ -18,7 +19,7 @@ void *memcpy(void *, const void *, unsigned int);
 extern Img *ParticlePool_GetMatrix(int);
 void Vfpu_Mat4TransformVec4(Vec4 *, void *, Vec4 *);
 
-void Particle_BuildQuad(Particle *s, Mesh *m, unsigned int idx)
+void Particle_BuildQuad(Particle *s, Emitter *emitter, unsigned int idx)
 {
     Vec4 q[4];
     Img *img;
@@ -27,18 +28,18 @@ void Particle_BuildQuad(Particle *s, Mesh *m, unsigned int idx)
     img = ParticlePool_GetMatrix(s->node);
     for (; i < 4; i++) {
         Vfpu_Mat4TransformVec4(&q[i], img, &q[i]);
-        m->v[idx + i].x = q[i].x;
-        m->v[idx + i].y = q[i].y;
-        m->v[idx + i].z = q[i].z;
-        m->v[idx + i].color = (img->c[1] << 8 | img->c[0]) | (img->c[3] << 24 | img->c[2] << 16);
+        ((Mesh *)emitter)->v[idx + i].x = q[i].x;
+        ((Mesh *)emitter)->v[idx + i].y = q[i].y;
+        ((Mesh *)emitter)->v[idx + i].z = q[i].z;
+        ((Mesh *)emitter)->v[idx + i].color = (img->c[1] << 8 | img->c[0]) | (img->c[3] << 24 | img->c[2] << 16);
     }
-    m->v[idx].u = 0.0f;
-    m->v[idx].v = 0.0f;
-    m->v[idx + 1].u = 0.0f;
-    m->v[idx + 1].v = 1.0f;
-    m->v[idx + 2].u = 1.0f;
-    m->v[idx + 2].v = 0.0f;
-    m->v[idx + 3].u = 1.0f;
-    m->v[idx + 3].v = 1.0f;
+    ((Mesh *)emitter)->v[idx].u = 0.0f;
+    ((Mesh *)emitter)->v[idx].v = 0.0f;
+    ((Mesh *)emitter)->v[idx + 1].u = 0.0f;
+    ((Mesh *)emitter)->v[idx + 1].v = 1.0f;
+    ((Mesh *)emitter)->v[idx + 2].u = 1.0f;
+    ((Mesh *)emitter)->v[idx + 2].v = 0.0f;
+    ((Mesh *)emitter)->v[idx + 3].u = 1.0f;
+    ((Mesh *)emitter)->v[idx + 3].v = 1.0f;
 }
 }

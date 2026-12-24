@@ -2,7 +2,7 @@
 #include "game/vec.h"
 
 extern "C" {
-void CamAnim_SamplePosition(Vec3 *out, CamTrack *tr, float t)
+void CamAnim_SamplePosition(Vec3 *out, CamTrack *camTrack, float t)
 {
     float v[3];
     CamKey *next = 0;
@@ -12,8 +12,8 @@ void CamAnim_SamplePosition(Vec3 *out, CamTrack *tr, float t)
     v[2] = 0.0f;
     v[1] = 0.0f;
     v[0] = 0.0f;
-    if (tr) {
-        for (c = 0, p = tr, o = v; c < 3; c++, p++, o++) {
+    if (camTrack) {
+        for (c = 0, p = camTrack, o = v; c < 3; c++, p++, o++) {
             float time = t;
             CamKey *prev = 0;
             int i;

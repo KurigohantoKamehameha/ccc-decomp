@@ -21,7 +21,7 @@ void EventRes_AddSoundBank(EventRes *, char *, int);
 void EventRes_AddCamBank(EventRes *, char *, int);
 void EventRes_AddActor(EventRes *, int, int, int);
 
-void Event_LoadFilesById(EventRes *m, int id)
+void Event_LoadFilesById(EventRes *eventRes, int id)
 {
     char name[128];
     char base[128];
@@ -31,52 +31,52 @@ void Event_LoadFilesById(EventRes *m, int id)
         int key, j;
         EventLoadCmd *c;
         EventLoadList *f;
-        if (!strlen(m->files2[i].name))
+        if (!strlen(eventRes->files2[i].name))
             continue;
-        if (m->files2[i].id != id)
+        if (eventRes->files2[i].id != id)
             continue;
         memset(name, 0, sizeof(name));
         memset(base, 0, sizeof(base));
         memset(path, 0, sizeof(path));
-        memcpy(name, m->files2[i].name, strlen(m->files2[i].name) + 1);
+        memcpy(name, eventRes->files2[i].name, strlen(eventRes->files2[i].name) + 1);
         Path_GetFileName(name, base);
         Path_StripExt(base, base);
         sprintf(path, D_089BD888, base);
-        key = m->files2[i].id;
+        key = eventRes->files2[i].id;
         f = (EventLoadList *)File_Load(path, 0, 0, -1, 0, 0);
         if (!f)
             continue;
-        EventRes_AddPak(m, f, key);
+        EventRes_AddPak(eventRes, f, key);
         c = f->cmds;
         for (j = 0; j < f->count; j++, c++) {
             if (!c)
                 continue;
             switch (c->type) {
             case 0:
-                EventRes_AddModel(m, c->data, key);
+                EventRes_AddModel(eventRes, c->data, key);
                 break;
             case 2:
-                EventRes_AddPicture(m, c->data, key);
+                EventRes_AddPicture(eventRes, c->data, key);
                 break;
             case 1:
-                EventRes_AddTexture(m, c->data, key);
+                EventRes_AddTexture(eventRes, c->data, key);
                 break;
             case 3:
-                EventRes_AddMotion(m, c->data, key);
+                EventRes_AddMotion(eventRes, c->data, key);
                 break;
             case 4:
-                EventRes_AddEffectFile(m, c->data, key);
+                EventRes_AddEffectFile(eventRes, c->data, key);
                 break;
             case 5:
                 if (g_Sound)
-                    EventRes_AddSoundBank(m, c->data, key);
+                    EventRes_AddSoundBank(eventRes, c->data, key);
                 break;
             case 6:
-                EventRes_AddCamBank(m, c->data, key);
+                EventRes_AddCamBank(eventRes, c->data, key);
                 break;
             case 7:
-                if (m->ready)
-                    EventRes_AddActor(m, c->charaId, c->variant, key);
+                if (eventRes->ready)
+                    EventRes_AddActor(eventRes, c->charaId, c->variant, key);
                 break;
             }
         }

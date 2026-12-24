@@ -1,0 +1,48 @@
+#ifndef GAME_DUNGEON_HUD_FUNCS_H
+#define GAME_DUNGEON_HUD_FUNCS_H
+
+struct DungeonHud;
+struct Vec3WA;
+
+extern "C" {
+void DungeonHud_ClearAllMessages(void);
+void DungeonHud_ClearLog(void);
+void DungeonHud_ClearMessages(void *arg0);
+void DungeonHud_Close(void);
+void *DungeonHud_Ctor(void *o);
+void DungeonHud_Disable(void);
+void DungeonHud_Draw(DungeonHud *dungeonHud);
+void DungeonHud_DrawCounters(DungeonHud *o);
+void DungeonHud_DrawFloorNumber(DungeonHud *dungeonHud);
+void DungeonHud_DrawMessage(DungeonHud *dungeonHud);
+void DungeonHud_DrawMinimap(DungeonHud *dungeonHud);
+void DungeonHud_DrawNumberAt(float param_1, float *param_2, unsigned int param_3, unsigned int param_4, int param_5, unsigned int param_6, void *param_7, int param_8);
+void DungeonHud_DrawOverlay(DungeonHud *dungeonHud);
+void DungeonHud_DrawWorldNumber(int a, Vec3WA *pos, int c, int d, int e, int f, int num, int alpha, float range);
+void DungeonHud_Dtor(DungeonHud *dungeonHud, int f);
+void DungeonHud_Enable(void);
+void DungeonHud_Hide(void);
+void DungeonHud_HideCounters(void);
+void DungeonHud_HideMap(void);
+void DungeonHud_HideStatus(void);
+int DungeonHud_IsTalking(void);
+void DungeonHud_LoadMinimap(void);
+void DungeonHud_Open(void);
+void DungeonHud_PlayMotion2(void);
+void DungeonHud_PlayMotion3(void);
+int DungeonHud_PopMessage(DungeonHud *dungeonHud);
+void DungeonHud_PushCharaMsg(int p0);
+void DungeonHud_PushLog(int p0, int p1, int p2, int p3, int p4);
+void DungeonHud_SetEnemyFlag(int a, unsigned char b);
+void DungeonHud_SetMinimapEnemyFlag(DungeonHud *dungeonHud, int a, unsigned char b);
+void DungeonHud_SetupLayout(void *s);
+void DungeonHud_Show(void);
+void DungeonHud_ShowCounters(void);
+void DungeonHud_ShowMap(void);
+void DungeonHud_ShowStatus(void);
+void DungeonHud_Update(DungeonHud *dungeonHud);
+void DungeonHud_UpdateGauges(DungeonHud *dungeonHud);
+void DungeonHud_UpdateMessage(DungeonHud *dungeonHud);
+}
+
+#endif

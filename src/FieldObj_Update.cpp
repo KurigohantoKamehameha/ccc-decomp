@@ -16,21 +16,21 @@ struct Sub168 {
 
 extern struct ScriptContext g_ScriptContext;
 
-int FieldObj_Update(struct FieldObj *s)
+int FieldObj_Update(FieldObj *fieldObj)
 {
     int res;
-    if ((s->flags & 0x10) && !(g_GameState.flags & GAME_FIELD_ACTIVE)) {
+    if ((fieldObj->flags & 0x10) && !(g_GameState.flags & GAME_FIELD_ACTIVE)) {
         return 1;
     }
-    g_ScriptContext.object = s;
-    g_ScriptContext.actor = (Actor *)s->actor;
-    res = Script_Update((Script *)s, 0);
-    if (s->attachActorId >= 0) {
-        Actor *p = Actor_FindById(s->attachActorId);
+    g_ScriptContext.object = fieldObj;
+    g_ScriptContext.actor = (Actor *)fieldObj->actor;
+    res = Script_Update((Script *)fieldObj, 0);
+    if (fieldObj->attachActorId >= 0) {
+        Actor *p = Actor_FindById(fieldObj->attachActorId);
         if (p) {
             struct Mat44A mat;
-            if (Actor_GetBoneMatrix(p, s->attachBone, &mat)) {
-                struct Sub168 *sub = (Sub168 *)s->model;
+            if (Actor_GetBoneMatrix(p, fieldObj->attachBone, &mat)) {
+                struct Sub168 *sub = (Sub168 *)fieldObj->model;
                 if (sub) {
                     struct Vec4A sc;
                     struct Mat44A m2;

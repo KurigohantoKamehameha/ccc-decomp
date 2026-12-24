@@ -1,3 +1,3 @@
-extern "C" void GameCamera_DtorStub(void)
+extern "C" void GameCamera_DtorStub(void *arg0)
 {
 }

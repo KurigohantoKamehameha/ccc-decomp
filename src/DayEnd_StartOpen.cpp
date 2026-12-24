@@ -3,10 +3,10 @@
 extern "C" char D_089BBBE0[];
 extern "C" int DayEnd_SetState(void *, void *, int);
 
-extern "C" void DayEnd_StartOpen(DayEnd *p0)
+extern "C" void DayEnd_StartOpen(DayEnd *dayEnd)
 {
-    if (!(p0->step != 0)) {
-        DayEnd_SetState(((char *)p0 + 176), (&D_089BBBE0), 0);
+    if (!(dayEnd->step != 0)) {
+        DayEnd_SetState(((char *)dayEnd + 176), (&D_089BBBE0), 0);
     }
     return;
 }

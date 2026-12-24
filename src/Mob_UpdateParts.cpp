@@ -8,13 +8,13 @@ extern "C" {
 void *memcpy(void *, const void *, unsigned int);
 void RenderTask_BuildMatrix(MobLayout *, int, RenderTask *, int);
 
-void Mob_UpdateParts(MobLayout *l, int u, Mat4 *m, Mat4 *out)
+void Mob_UpdateParts(MobLayout *mobLayout, int u, Mat4 *m, Mat4 *out)
 {
     int i;
-    for (i = 0; i < l->count; i++) {
-        RenderTask *it = &((RenderTask *)l->parts)[i];
+    for (i = 0; i < mobLayout->count; i++) {
+        RenderTask *it = &((RenderTask *)mobLayout->parts)[i];
         if (it->flags & 1) {
-            RenderTask_BuildMatrix(l, i, it, 0);
+            RenderTask_BuildMatrix(mobLayout, i, it, 0);
             if (i == 0) {
                 if (out)
                     memcpy(out, &it->matrix, 0x40);

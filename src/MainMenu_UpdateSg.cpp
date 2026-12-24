@@ -25,7 +25,7 @@ int Sg_IsReady(void);
 void Sg_Start(void);
 int Sg_IsDone(void);
 
-void MainMenu_UpdateSg(struct MainMenu *menu)
+void MainMenu_UpdateSg(MainMenu *menu)
 {
     MainMenuParams p;
     switch (menu->state.phase) {

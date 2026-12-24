@@ -7,7 +7,6 @@ int sceMpegAtracDecode(...);
 int sceMpegGetAtracAu(...);
 
 int Movie_DecodeAudio(unsigned int param_1, int param_2, int param_3, int param_4)
-
 {
     int iVar1;
     unsigned char auStack_20[4];

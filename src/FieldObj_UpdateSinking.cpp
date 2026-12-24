@@ -9,10 +9,10 @@ void Model_GetBoneWorldMatrix(void *, int, Mat44A *);
 Effect *EffectSystem_Create(int, int);
 }
 
-extern "C" void FieldObj_UpdateSinking(FieldObj *o)
+extern "C" void FieldObj_UpdateSinking(FieldObj *fieldObj)
 {
     Mat44A m;
-    void *mdl = o->model;
+    void *mdl = fieldObj->model;
     int ids[3] = {5, 6, 7};
     int one[1] = {9};
     Vec3 a, b;
@@ -20,7 +20,7 @@ extern "C" void FieldObj_UpdateSinking(FieldObj *o)
     int *p;
     if (mdl && !Field_HasFlag(0x100)) {
         Vfpu_Mat4Identity(&m);
-        switch (o->kind) {
+        switch (fieldObj->kind) {
         case 0x17:
             id = 0x222600B;
             Model_GetBoneWorldMatrix(mdl, 4, &m);
@@ -36,17 +36,17 @@ extern "C" void FieldObj_UpdateSinking(FieldObj *o)
         default:
             return;
         }
-        switch (o->state) {
+        switch (fieldObj->state) {
         case 0:
-            if (m.m[3][1] - o->position.y > 0.0f) {
-                o->state = 1;
-                if (o->kind == 0x18) {
+            if (m.m[3][1] - fieldObj->position.y > 0.0f) {
+                fieldObj->state = 1;
+                if (fieldObj->kind == 0x18) {
                     for (int i = 0; i < n; i++) {
                         Effect *e = EffectSystem_Create(id, 1);
                         if (e) {
                             Model_GetBoneWorldMatrix(mdl, p[i], &m);
                             a.x = m.m[3][0];
-                            a.y = o->position.y;
+                            a.y = fieldObj->position.y;
                             a.z = m.m[3][2];
                             e->position = a;
                         }
@@ -55,14 +55,14 @@ extern "C" void FieldObj_UpdateSinking(FieldObj *o)
             }
             break;
         case 1:
-            if (m.m[3][1] - o->position.y < 0.0f) {
-                o->state = 0;
+            if (m.m[3][1] - fieldObj->position.y < 0.0f) {
+                fieldObj->state = 0;
                 for (int i = 0; i < n; i++) {
                     Effect *e = EffectSystem_Create(id, 1);
                     if (e) {
                         Model_GetBoneWorldMatrix(mdl, p[i], &m);
                         b.x = m.m[3][0];
-                        b.y = o->position.y;
+                        b.y = fieldObj->position.y;
                         b.z = m.m[3][2];
                         e->position = b;
                     }

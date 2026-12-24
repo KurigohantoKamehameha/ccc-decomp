@@ -1,8 +1,8 @@
 #include "game/dlist.h"
 
-extern "C" void DList_Init(DListNode *l)
+extern "C" void DList_Init(DListNode *dListNode)
 {
-    l->data = 0;
-    l->next = l;
-    l->prev = l;
+    dListNode->data = 0;
+    dListNode->next = dListNode;
+    dListNode->prev = dListNode;
 }

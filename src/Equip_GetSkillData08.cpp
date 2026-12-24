@@ -1,7 +1,8 @@
 #include "game/funcs.h"
+struct EquipParam;
 extern "C" int Equip_GetSkillId();
 
-extern "C" int Equip_GetSkillData08(void)
+extern "C" int Equip_GetSkillData08(EquipParam *equipParam)
 {
     int r0 = Equip_GetSkillId();
     if (r0 < 0) {

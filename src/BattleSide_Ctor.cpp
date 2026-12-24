@@ -1,5 +1,6 @@
 extern "C" {
-typedef struct {
+typedef struct Side
+{
     int cmd[6], lastCmds[6];
     unsigned char used[6], hiddenRolls[6], paralyzed[6], freeCmds[6];
     int pickedCmd, cmdCount, mpUsed, supportCmd, supportCmdAction, supportRate, commands[6], rates[6], condA, condB,

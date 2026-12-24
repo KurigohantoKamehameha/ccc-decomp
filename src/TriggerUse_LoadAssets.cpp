@@ -17,7 +17,7 @@ void Mob_SetPartImage(void *, int, int, int);
 extern int g_Sound;
 void Sound_LoadBank(int, int);
 
-void TriggerUse_LoadAssets(struct TriggerUse *o)
+void TriggerUse_LoadAssets(TriggerUse *triggerUse)
 {
     float v[4];
     int k;
@@ -31,17 +31,17 @@ void TriggerUse_LoadAssets(struct TriggerUse *o)
     Mob_MoveRootParts(LayoutRes_Get(0x48, 1), v);
     Mob_SetFrame(LayoutRes_Get(0x48, 1), 0x107);
     Mob_SetPriority(LayoutRes_Get(0x48, 1), 0xB);
-    o->mob = Mob_CreateOrFail(1, LayoutRes_Get(0x48, 1), -1, 0, 0);
-    *((struct Mob *)o->mob)->packs = 0x20;
-    k = Mob_FindPart(((struct Mob *)o->mob)->layout, D_089BC2F0);
+    triggerUse->mob = Mob_CreateOrFail(1, LayoutRes_Get(0x48, 1), -1, 0, 0);
+    *((struct Mob *)triggerUse->mob)->packs = 0x20;
+    k = Mob_FindPart(((struct Mob *)triggerUse->mob)->layout, D_089BC2F0);
     if (k != -1) {
-        Mob_SetPartFrame(((struct Mob *)o->mob)->layout, k, 0x134);
-        Mob_SetPartImage(((struct Mob *)o->mob)->layout, k, 0, 0x134000C);
+        Mob_SetPartFrame(((struct Mob *)triggerUse->mob)->layout, k, 0x134);
+        Mob_SetPartImage(((struct Mob *)triggerUse->mob)->layout, k, 0, 0x134000C);
     }
-    k = Mob_FindPart(((struct Mob *)o->mob)->layout, D_089BC300);
+    k = Mob_FindPart(((struct Mob *)triggerUse->mob)->layout, D_089BC300);
     if (k != -1) {
-        Mob_SetPartFrame(((struct Mob *)o->mob)->layout, k, 0x134);
-        Mob_SetPartImage(((struct Mob *)o->mob)->layout, k, 0, 0x134000C);
+        Mob_SetPartFrame(((struct Mob *)triggerUse->mob)->layout, k, 0x134);
+        Mob_SetPartImage(((struct Mob *)triggerUse->mob)->layout, k, 0, 0x134000C);
     }
 }
 }

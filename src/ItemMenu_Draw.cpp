@@ -13,26 +13,26 @@ void ScrollBar_Draw(void *);
 void ItemMenu_DrawList(struct ItemMenu *);
 void Surface_Draw(struct L *);
 
-void ItemMenu_Draw(struct ItemMenu *o)
+void ItemMenu_Draw(ItemMenu *itemMenu)
 {
     int i;
     ItemMenu_DrawDetail();
-    Layout_Draw(&o->layout);
-    MenuIndicator_Draw(((char *)&o->indicator));
-    ScrollBar_Draw(((char *)&o->scrollBar));
-    ItemMenu_DrawList(o);
+    Layout_Draw(&itemMenu->layout);
+    MenuIndicator_Draw(((char *)&itemMenu->indicator));
+    ScrollBar_Draw(((char *)&itemMenu->scrollBar));
+    ItemMenu_DrawList(itemMenu);
     {
         int j;
         for (j = 0; j < 6; j++) {
-            Surface_Draw((L *)&o->rows[j].icon);
-            Surface_Draw((L *)&o->rows[j].surfaceF0);
-            Surface_Draw((L *)&o->rows[j].icon2);
-            Surface_Draw((L *)&o->rows[j].equippedMark);
+            Surface_Draw((L *)&itemMenu->rows[j].icon);
+            Surface_Draw((L *)&itemMenu->rows[j].surfaceF0);
+            Surface_Draw((L *)&itemMenu->rows[j].icon2);
+            Surface_Draw((L *)&itemMenu->rows[j].equippedMark);
         }
     }
     for (i = 0; i < 2; i++) {
-        Surface_Draw((L *)&o->icons[i].surface0);
-        Surface_Draw((L *)&o->icons[i].surface50);
+        Surface_Draw((L *)&itemMenu->icons[i].surface0);
+        Surface_Draw((L *)&itemMenu->icons[i].surface50);
     }
 }
 }

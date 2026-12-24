@@ -43,8 +43,7 @@ inline float Len(const Vec3WA &v)
     return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
 }
 
-extern "C" int Geom_SegmentVsPolygon(
-    Vec3Copy *out, const Vec3WA *a, const Vec3WA *b, const Vec3WA *tri, const Vec3WA *n, int cnt)
+extern "C" int Geom_SegmentVsPolygon(Vec3Copy *out, const Vec3WA *a, const Vec3WA *b, const Vec3WA *tri, const Vec3WA *n, int cnt)
 {
     Vec3WA ac, pt, ab, dir, hit, c, e, f;
     Vec3WA *pp = &pt;

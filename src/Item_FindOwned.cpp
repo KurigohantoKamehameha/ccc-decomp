@@ -1,7 +1,8 @@
 #include "game/funcs.h"
 
 extern "C" {
-typedef struct {
+typedef struct Entry
+{
     int group;
     int id;
 } Entry;

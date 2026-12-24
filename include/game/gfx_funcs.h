@@ -1,0 +1,57 @@
+#ifndef GAME_GFX_FUNCS_H
+#define GAME_GFX_FUNCS_H
+
+struct GfxLight;
+struct Mat4;
+struct TexColorVertex;
+struct TexRef;
+struct Vec3;
+struct Vec3WA;
+
+extern "C" {
+void Gfx_BindTexture(TexRef *texRef, int mode, int arg2);
+void Gfx_ClearLostFrames(void);
+void Gfx_ClearRecolorMode(void);
+void Gfx_CountLostFrames(void);
+int Gfx_DrawCircle(int a, int b, int c, int d, int layer, int pri, float x0, float y0, float x1, float y1, float x2);
+int Gfx_DrawCircleGradient(int a, int b, int c, int d, int e, int layer, int pri, float x0, float y0, float x1, float y1, float x2);
+void Gfx_DrawDisc(void *a0, Vec3 *a1, Vec3WA *segsArg, unsigned int centerCol, unsigned int edgeCol, float radius);
+int Gfx_DrawPoly(TexColorVertex *src, int a, int b, int c, int layer, int pri, float dx, float dy);
+int Gfx_DrawRing(int a, int b, int c, int d, int layer, int pri, float x0, float y0, float x1, float y1, float x2, float y2);
+int Gfx_DrawRingGradient(int a, int b, int c, int d, int e, int layer, int pri, float x0, float y0, float x1, float y1, float x2, float y2);
+int Gfx_DrawSprite(int color, int a, int b, int tex, int layer, int pri, float x, float y, float sx, float sy, float rot);
+int Gfx_DrawTiledImage(float x, float y, TexColorVertex *src, int a, int b, int id, int c, int d);
+int Gfx_DrawTriangle(TexColorVertex *src, int a, TexColorVertex *texColorVertex, int c, int layer, int pri, float dx, float dy);
+void Gfx_EnableLight(unsigned char n, unsigned char on);
+void Gfx_FinishList(void);
+void Gfx_FlipQuad(TexColorVertex *texColorVertex, int mode);
+void Gfx_FlushDisplayLists(void);
+int Gfx_GetLostFrames(void);
+void Gfx_Init(void);
+void Gfx_InitMatrixStack(void);
+void Gfx_OnVblank(void);
+void Gfx_PopMatrix(void);
+void Gfx_PushMatrix(Mat4 *m);
+void Gfx_PushScissorRect(int layer, int pri, float dx, float dy, float h, float w);
+void Gfx_PushScreenScissor(void *a, void *b);
+void Gfx_RecolorClut(void *tex, int mode, void *dst, void *src);
+void Gfx_ResetState(void);
+void Gfx_RotatePoint(float *x, float *y, float t);
+void Gfx_SetClearValues(int a, int b, int c);
+void Gfx_SetLight(GfxLight *gfxLight);
+void Gfx_SetLinearFilter(void);
+void Gfx_SetNearestFilter(void);
+void Gfx_SetPerspective(float fov, float width, float height, float znear, float zfar);
+void Gfx_SetProjectionMatrix(const float *m);
+void Gfx_SetRecolorMode1(void);
+void Gfx_SetRecolorMode2(void);
+void Gfx_SetRecolorMode3(void);
+void Gfx_SetViewMatrix(const float *m);
+void Gfx_SetWorldMatrix(const void *m);
+void Gfx_StartList(void);
+void Gfx_SwapBuffers(void);
+void *Gfx_UseTexture(unsigned int id);
+void Gfx_WaitVblank(int n);
+}
+
+#endif

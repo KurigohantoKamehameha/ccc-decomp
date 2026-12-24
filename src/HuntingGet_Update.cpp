@@ -17,48 +17,48 @@ extern "C" void Mob_Update(Mob *);
 extern "C" void Mob_UpdateParts(void *, int, int, int);
 extern "C" void HuntingGet_PlaySe(HuntingGet *);
 
-extern "C" void HuntingGet_Update(HuntingGet *a)
+extern "C" void HuntingGet_Update(HuntingGet *huntingGet)
 {
-    switch (a->phase) {
+    switch (huntingGet->phase) {
     case 0:
         if (Pak_PendingCount())
             return;
-        Hunting_LoadAssets2(a);
-        a->phase = 10;
+        Hunting_LoadAssets2(huntingGet);
+        huntingGet->phase = 10;
     case 10:
-        switch (a->step) {
+        switch (huntingGet->step) {
         case 10:
-            Mob_Play(((Mob *)a->mob), -1, HuntingGet_GetMotion(a, 0), 0);
-            a->step = 11;
+            Mob_Play(((Mob *)huntingGet->mob), -1, HuntingGet_GetMotion(huntingGet, 0), 0);
+            huntingGet->step = 11;
             break;
         case 11:
-            if (((Mob *)a->mob)->flags & 2)
-                a->step = 12;
+            if (((Mob *)huntingGet->mob)->flags & 2)
+                huntingGet->step = 12;
             break;
         case 12: {
             bool go = false;
-            if (Idle() && !(a->flags & 1))
+            if (Idle() && !(huntingGet->flags & 1))
                 go = true;
             if (g_HuntingGet->flags & 2)
                 go = true;
             if (go) {
-                Mob_Play(((Mob *)a->mob), -1, HuntingGet_GetMotion(a, 1), 0);
-                a->step = 13;
+                Mob_Play(((Mob *)huntingGet->mob), -1, HuntingGet_GetMotion(huntingGet, 1), 0);
+                huntingGet->step = 13;
             }
             break;
         }
         case 13:
-            if (((Mob *)a->mob)->flags & 2) {
-                a->done = 1;
-                a->phase = 20;
+            if (((Mob *)huntingGet->mob)->flags & 2) {
+                huntingGet->done = 1;
+                huntingGet->phase = 20;
                 return;
             }
             break;
         }
-        Mob_Update(((Mob *)a->mob));
-        Mob_UpdateParts(((Mob *)a->mob)->layout, 0, 0, 0);
-        if (a->step == 11)
-            HuntingGet_PlaySe(a);
+        Mob_Update(((Mob *)huntingGet->mob));
+        Mob_UpdateParts(((Mob *)huntingGet->mob)->layout, 0, 0, 0);
+        if (huntingGet->step == 11)
+            HuntingGet_PlaySe(huntingGet);
         break;
     }
 }

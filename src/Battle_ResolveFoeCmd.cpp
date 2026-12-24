@@ -1,3 +1,4 @@
+struct Battle;
 extern "C" {
 struct Cmds {
     int cmd[6];
@@ -36,7 +37,7 @@ inline int Pick3(int id, Cmds *c, int i)
     return 4;
 }
 
-void Battle_ResolveFoeCmd(void *, int *foe, Cmds *cmds, int i)
+void Battle_ResolveFoeCmd(Battle *, int *foe, Cmds *cmds, int i)
 {
     if (At(i, cmds)->used[0]) {
         int flags = 0;

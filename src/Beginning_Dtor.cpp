@@ -3,7 +3,7 @@
 extern "C" char Beginning_vtable[1];
 extern "C" void *g_Beginning;
 
-extern "C" void Beginning_Dtor(struct Beginning *t, int f)
+extern "C" void Beginning_Dtor(Beginning *t, int f)
 {
     if (t) {
         t->vtable = Beginning_vtable;

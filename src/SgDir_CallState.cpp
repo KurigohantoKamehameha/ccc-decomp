@@ -1,8 +1,9 @@
+struct SgDir;
 struct O;
 typedef void (O::*Fn)();
 
-extern "C" void SgDir_CallState(const Fn *f, O *o)
+extern "C" void SgDir_CallState(const SgDir *sgDir, SgDir *sgDir2)
 {
-    if (*f)
-        (o->**f)();
+    if (*((const Fn *)sgDir))
+        (((O *)sgDir2)->**((const Fn *)sgDir))();
 }

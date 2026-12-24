@@ -12,13 +12,13 @@ struct Info {
 
 int sceKernelReferEventFlagStatus(int, struct Info *);
 
-int MovieVideo_IsPaused(struct MovieVideo *o)
+int MovieVideo_IsPaused(MovieVideo *movieVideo)
 {
     struct Info info;
     int r;
     info.size = sizeof(info);
     r = 0;
-    sceKernelReferEventFlagStatus(o->event, &info);
+    sceKernelReferEventFlagStatus(movieVideo->event, &info);
     if (info.cur == 1)
         r = 1;
     return r;

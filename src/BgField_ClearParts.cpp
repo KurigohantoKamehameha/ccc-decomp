@@ -92,15 +92,15 @@ struct Fld {
 extern "C" E2 *BgField_AnimPartsBegin(Fld *);
 extern "C" E2 *BgField_AnimPartsEnd(Fld *);
 
-extern "C" void BgField_ClearParts(Fld *o)
+extern "C" void BgField_ClearParts(Fld *bgField)
 {
-    if (o->v1.size())
-        o->v1.clear();
-    if (o->v2.size()) {
-        E2 *it = BgField_AnimPartsBegin(o);
-        E2 *end = BgField_AnimPartsEnd(o);
+    if (bgField->v1.size())
+        bgField->v1.clear();
+    if (bgField->v2.size()) {
+        E2 *it = BgField_AnimPartsBegin(bgField);
+        E2 *end = BgField_AnimPartsEnd(bgField);
         for (; it != end; ++it)
             Model_Unload(&it->v[6]);
-        o->v2.clear();
+        bgField->v2.clear();
     }
 }

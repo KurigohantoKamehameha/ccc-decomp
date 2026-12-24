@@ -2,8 +2,7 @@
 #include "game/protos.h"
 #include "game/gfx_cmds.h"
 
-extern "C" int GfxCmd_PushSprite(
-    int a, int b, int c, int d, int layer, int pri, float x0, float y0, float x1, float y1, float x2)
+extern "C" int GfxCmd_PushSprite(int a, int b, int c, int d, int layer, int pri, float x0, float y0, float x1, float y1, float x2)
 {
     GfxSpriteCmd *cmd = (GfxSpriteCmd *)GfxCmd_New(0x2C);
     if (!cmd)

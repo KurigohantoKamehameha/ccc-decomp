@@ -2,7 +2,8 @@
 #include "game/save_menu.h"
 
 extern "C" {
-typedef struct {
+typedef struct Resource
+{
     char pad[0x48];
     char *task;
 } Resource;

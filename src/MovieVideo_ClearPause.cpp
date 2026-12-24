@@ -2,8 +2,7 @@
 
 extern "C" int sceKernelClearEventFlag(int, int);
 
-extern "C" int MovieVideo_ClearPause(MovieVideo *p0)
+extern "C" void MovieVideo_ClearPause(MovieVideo *movieVideo)
 {
-    int r0 = sceKernelClearEventFlag(p0->event, 0);
-    return r0;
+    sceKernelClearEventFlag(movieVideo->event, 0);
 }

@@ -8,7 +8,7 @@ void ScrollBar_Ctor(void *);
 void Task_AddChild(void *, struct Backlog *);
 void Task_SetPriority(struct Backlog *, int);
 
-struct Backlog *Backlog_Ctor(struct Backlog *o)
+Backlog *Backlog_Ctor(Backlog *o)
 {
     Task_Ctor(o, 0);
     o->vtable = Backlog_vtable;

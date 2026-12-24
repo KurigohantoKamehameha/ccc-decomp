@@ -3,7 +3,7 @@
 extern "C" {
 void Vfpu_Mat4TransformVec4(struct Vec4 *, void *, struct Vec4 *);
 
-struct Vec3 *Vec3_Transform(struct Vec3 *o, void *m, struct Vec3 *v)
+Vec3 *Vec3_Transform(Vec3 *o, Mat4 *m, Vec3 *v)
 {
     struct Vec4 r, t;
     t.x = v->x;

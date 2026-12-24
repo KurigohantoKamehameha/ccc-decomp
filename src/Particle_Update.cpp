@@ -154,57 +154,57 @@ static __inline void Disp4(Q *q, Emitter *o, int kind)
     }
 }
 
-void Particle_Update(Q *q, Emitter *o)
+void Particle_Update(void *q, Emitter *o)
 {
     int kind;
-    if (!(q->state & 2)) {
-        Particle *t = ParticlePool_Get(q->parent);
+    if (!(((Q *)q)->state & 2)) {
+        Particle *t = ParticlePool_Get(((Q *)q)->parent);
         if (t && t->node < 0)
-            q->parent = -1;
+            ((Q *)q)->parent = -1;
         kind = o->kind;
-        EffectTime_SetParticleStep(EffectTime_GetStep() * q->timeScale);
-        if (EffectTime_GetTag() && KeyAnim_IsConstant(q->colorAnim) && !q->alpha)
-            q->state &= ~1;
+        EffectTime_SetParticleStep(EffectTime_GetStep() * ((Q *)q)->timeScale);
+        if (EffectTime_GetTag() && KeyAnim_IsConstant(((Q *)q)->colorAnim) && !((Q *)q)->alpha)
+            ((Q *)q)->state &= ~1;
         if (o->flags2 & 6 && PositionKeys_GetAttachKind((char *)o->positionKeys) == 6) {
             void *p = EmitterPool_Get(o->parentEmitter);
-            if (!p || !Emitter_HasParticle(p, q->parent)) {
-                q->state &= ~1;
-                q->life = 0.0f;
+            if (!p || !Emitter_HasParticle(p, ((Q *)q)->parent)) {
+                ((Q *)q)->state &= ~1;
+                ((Q *)q)->life = 0.0f;
             }
         }
-        if (!(q->state & 1)) {
-            q->life -= EffectTime_GetParticleStep();
-            if (q->life < 0.0f && q->time != 0.0f) {
-                if (kind == 5 && q->alpha && !Trail_IsDone(q->model)) {
-                    Trail_DropOldest(q->model, 1.0f);
+        if (!(((Q *)q)->state & 1)) {
+            ((Q *)q)->life -= EffectTime_GetParticleStep();
+            if (((Q *)q)->life < 0.0f && ((Q *)q)->time != 0.0f) {
+                if (kind == 5 && ((Q *)q)->alpha && !Trail_IsDone(((Q *)q)->model)) {
+                    Trail_DropOldest(((Q *)q)->model, 1.0f);
                     goto end;
                 }
-                q->state |= 2;
+                ((Q *)q)->state |= 2;
                 goto end;
             }
         }
-        if (KeyAnim_IsActive(q->textureAnim))
-            TextureAnim_Update(q->textureAnim, (char *)o->textureKeys);
-        if (KeyAnim_IsActive(q->sCC))
-            UvAnim_Update(q->sCC, (char *)o->uvKeys);
-        if (KeyAnim_IsActive(q->sDC))
-            UvAnim_Update(q->sDC, (char *)o->uvKeys2);
-        if (KeyAnim_IsActive(q->scaleAnim))
-            ScaleAnim_Update(q->scaleAnim, (char *)o->scaleKeys);
-        if (KeyAnim_IsActive(q->speedAnim))
-            SpeedAnim_Update(q->speedAnim, (char *)o->speedKeys);
-        if (KeyAnim_IsActive(q->rotationAnim))
-            RotAnim_Update(q->rotationAnim, (char *)o->rotationKeys);
-        if (KeyAnim_IsActive(q->colorAnim))
-            ColorAnim_Update(q->colorAnim, (char *)o->colorKeys);
-        if (KeyAnim_IsActive(q->forceAnim) || KeyAnim_IsFlag4(q->forceAnim))
-            ForceAnim_Update(q->forceAnim, (char *)o->forceKeys);
-        if (KeyAnim_IsActive(q->offsetAnim))
-            OffsetAnim_Update(q->offsetAnim, (char *)o->offsetKeys);
-        Particle_UpdateMove(q, o);
+        if (KeyAnim_IsActive(((Q *)q)->textureAnim))
+            TextureAnim_Update(((Q *)q)->textureAnim, (char *)o->textureKeys);
+        if (KeyAnim_IsActive(((Q *)q)->sCC))
+            UvAnim_Update(((Q *)q)->sCC, (char *)o->uvKeys);
+        if (KeyAnim_IsActive(((Q *)q)->sDC))
+            UvAnim_Update(((Q *)q)->sDC, (char *)o->uvKeys2);
+        if (KeyAnim_IsActive(((Q *)q)->scaleAnim))
+            ScaleAnim_Update(((Q *)q)->scaleAnim, (char *)o->scaleKeys);
+        if (KeyAnim_IsActive(((Q *)q)->speedAnim))
+            SpeedAnim_Update(((Q *)q)->speedAnim, (char *)o->speedKeys);
+        if (KeyAnim_IsActive(((Q *)q)->rotationAnim))
+            RotAnim_Update(((Q *)q)->rotationAnim, (char *)o->rotationKeys);
+        if (KeyAnim_IsActive(((Q *)q)->colorAnim))
+            ColorAnim_Update(((Q *)q)->colorAnim, (char *)o->colorKeys);
+        if (KeyAnim_IsActive(((Q *)q)->forceAnim) || KeyAnim_IsFlag4(((Q *)q)->forceAnim))
+            ForceAnim_Update(((Q *)q)->forceAnim, (char *)o->forceKeys);
+        if (KeyAnim_IsActive(((Q *)q)->offsetAnim))
+            OffsetAnim_Update(((Q *)q)->offsetAnim, (char *)o->offsetKeys);
+        Particle_UpdateMove((Q *)q, o);
         {
             int k = kind;
-            Disp(q, o, k);
+            Disp((Q *)q, o, k);
         }
         int n = 4;
         int k, m;
@@ -212,15 +212,15 @@ void Particle_Update(Q *q, Emitter *o)
             n = RotationKeys_GetMode((char *)o->rotationKeys);
         k = n;
         m = func_08956138((char *)o->rotationKeys);
-        if (q->time == 0.0f) {
-            Particle_UpdateRotation(q, k, m);
+        if (((Q *)q)->time == 0.0f) {
+            Particle_UpdateRotation((Q *)q, k, m);
         } else if (n == 7) {
-            if (q->x != q->ox || q->y != q->oy || q->z != q->oz)
-                Particle_UpdateRotation(q, k, m);
-        } else if (KeyAnim_IsActive(q->rotationAnim)) {
-            Particle_UpdateRotation(q, k, m);
+            if (((Q *)q)->x != ((Q *)q)->ox || ((Q *)q)->y != ((Q *)q)->oy || ((Q *)q)->z != ((Q *)q)->oz)
+                Particle_UpdateRotation((Q *)q, k, m);
+        } else if (KeyAnim_IsActive(((Q *)q)->rotationAnim)) {
+            Particle_UpdateRotation((Q *)q, k, m);
         }
-        q->time += EffectTime_GetParticleStep();
+        ((Q *)q)->time += EffectTime_GetParticleStep();
     }
 end:;
 }

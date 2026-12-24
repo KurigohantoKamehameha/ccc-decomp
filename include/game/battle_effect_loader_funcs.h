@@ -1,0 +1,30 @@
+#ifndef GAME_BATTLE_EFFECT_LOADER_FUNCS_H
+#define GAME_BATTLE_EFFECT_LOADER_FUNCS_H
+
+struct BattleEffectLoader;
+
+extern "C" {
+short BattleEffectLoader_FindHouguFieldId(int unused, int slot);
+int BattleEffectLoader_GetBaseFieldSlot(void *sArg);
+int BattleEffectLoader_GetField(void *p0Arg, int p1, int arg2);
+unsigned int BattleEffectLoader_GetFieldId(int unused);
+int BattleEffectLoader_GetFieldSlot(void *sArg);
+unsigned char BattleEffectLoader_IsCommonLoaded(void *sArg);
+int BattleEffectLoader_IsUnitPacksLoaded(BattleEffectLoader *loader);
+int BattleEffectLoader_IsVsLoaded(int a, int b, int c, int d);
+void BattleEffectLoader_LoadHouguFields(void *s);
+void BattleEffectLoader_ReleaseField(void *p0Arg);
+void BattleEffectLoader_ReleaseHouguFields(int arg0);
+void BattleEffectLoader_ReleaseVs(BattleEffectLoader *loader);
+void BattleEffectLoader_ReopenPacks(BattleEffectLoader *loader);
+void BattleEffectLoader_RequestCommon(BattleEffectLoader *loader);
+void BattleEffectLoader_RequestField(void *p0Arg, int map, int arg2);
+void BattleEffectLoader_RequestHouguFields(void *loader);
+void BattleEffectLoader_RestoreFieldBloom(int arg0, int arg1, int arg2);
+void BattleEffectLoader_SetBaseFieldSlot(void *sArg, int x, int arg2);
+void BattleEffectLoader_SetFieldSlot(void *sArg, int x, int arg2);
+void BattleEffectLoader_SetHouguFieldIds(int param_1, unsigned int *param_2, unsigned int param_3, int arg3);
+void BattleEffectLoader_UpdateUnitPacks(BattleEffectLoader *loader);
+}
+
+#endif

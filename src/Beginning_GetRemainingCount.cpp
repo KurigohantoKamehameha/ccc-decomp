@@ -1,10 +1,11 @@
+struct Beginning;
 extern "C" {
 typedef struct T {
     int pad[3];
     int v[9];
 } T;
 
-int Beginning_GetRemainingCount(void *self, int i)
+int Beginning_GetRemainingCount(Beginning *self, int i)
 {
     T t;
     int neg, r;

@@ -3,7 +3,7 @@
 extern "C" {
 void GameCamera_StartShake(GameCamera *, float, float);
 
-void GameCamera_StartShakeEx(GameCamera *camera, float a, float b, float c, float d, float e, float f)
+void GameCamera_StartShakeEx(GameCamera *camera, float a, float b, float c, float d, float e, float f, float arg7, float arg8)
 {
     GameCamera_StartShake(camera, a, b);
     camera->f514 = e;

@@ -31,7 +31,7 @@ void MovieTime_Pop(MovieTime *c, int *out);
 void MovieVideo_SetTime(void *b, int v);
 void MovieVideo_Push(void *b);
 
-int Movie_DecodeVideo(void *mpeg, Stream *st, MovieTime *c)
+int Movie_DecodeVideo(void *mpeg, void *st, MovieTime *movieTime)
 {
     int buf;
     int x;
@@ -39,25 +39,25 @@ int Movie_DecodeVideo(void *mpeg, Stream *st, MovieTime *c)
     int attr;
     Detail d;
     int r;
-    if (MovieVideo_GetFreeCount((void *)c->video) == 0) {
+    if (MovieVideo_GetFreeCount((void *)movieTime->video) == 0) {
         r = 1;
-    } else if ((r = sceMpegGetAvcAu(mpeg, st->stream, st->au, &attr)) == 0) {
-        MovieVideo_GetWriteBuffer((void *)c->video, &buf);
+    } else if ((r = sceMpegGetAvcAu(mpeg, ((Stream *)st)->stream, ((Stream *)st)->au, &attr)) == 0) {
+        MovieVideo_GetWriteBuffer((void *)movieTime->video, &buf);
         g_MovieDecodeTarget = buf;
-        r = sceMpegAvcDecodeYCbCr(mpeg, st->au, &g_MovieDecodeTarget, &init);
+        r = sceMpegAvcDecodeYCbCr(mpeg, ((Stream *)st)->au, &g_MovieDecodeTarget, &init);
         if (r == 0) {
             if (init != 0) {
                 r = sceMpegAvcDecodeDetail(mpeg, &d);
                 if (r != 0)
                     goto end;
             }
-            MovieVideo_SetWindow((void *)c->video, d.w, d.h);
-            MovieTime_Push(c, st->au->pts);
+            MovieVideo_SetWindow((void *)movieTime->video, d.w, d.h);
+            MovieTime_Push(movieTime, ((Stream *)st)->au->pts);
             r = 0;
             if (init == 1) {
-                MovieTime_Pop(c, &x);
-                MovieVideo_SetTime((void *)c->video, x);
-                MovieVideo_Push((void *)c->video);
+                MovieTime_Pop(movieTime, &x);
+                MovieVideo_SetTime((void *)movieTime->video, x);
+                MovieVideo_Push((void *)movieTime->video);
                 r = 0;
             }
         }

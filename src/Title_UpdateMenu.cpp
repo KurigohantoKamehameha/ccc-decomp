@@ -34,8 +34,9 @@ inline void Play(int id, bool ch)
     Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
 }
 
-void Title_UpdateMenu(S *title)
+void Title_UpdateMenu(void *titleArg)
 {
+    S *title = (S *)titleArg;
     switch (title->step) {
     case 0: {
         Mob_Play(title->mob, -1, 1, 0);

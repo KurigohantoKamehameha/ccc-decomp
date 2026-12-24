@@ -3,12 +3,14 @@
 #include "game/script.h"
 
 extern "C" {
-typedef struct {
+typedef struct Btn
+{
     int f0;
     int state;
 } Btn;
 
-typedef struct {
+typedef struct Pad
+{
     char p[8];
     Btn btn[1];
 } Pad;

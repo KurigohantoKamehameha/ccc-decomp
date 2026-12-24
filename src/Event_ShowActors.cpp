@@ -12,15 +12,15 @@ struct O {
     int n;
 };
 
-extern "C" void Event_ShowActors(O *o)
+extern "C" void Event_ShowActors(int *o)
 {
     int i;
-    for (i = 0; i < o->n; i++) {
-        if (o->ids[i].v >= 0) {
-            Actor *a = Actor_FindByKind(o->ids[i].v);
+    for (i = 0; i < ((O *)o)->n; i++) {
+        if (((O *)o)->ids[i].v >= 0) {
+            Actor *a = Actor_FindByKind(((O *)o)->ids[i].v);
             a->stateFlags = a->stateFlags & ~0x4000;
         }
-        o->ids[i] = H();
+        ((O *)o)->ids[i] = H();
     }
-    o->n = 0;
+    ((O *)o)->n = 0;
 }

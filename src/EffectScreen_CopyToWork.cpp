@@ -1,5 +1,6 @@
 extern "C" {
-typedef struct {
+typedef struct Vtx
+{
     short u;
     short v;
     short x;

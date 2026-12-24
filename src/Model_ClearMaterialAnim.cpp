@@ -5,7 +5,7 @@
 extern "C" {
 void TexRef_SetTexture(struct TexRef *);
 
-void Model_ClearMaterialAnim(struct Model *o)
+void Model_ClearMaterialAnim(Model *o)
 {
     int i;
     if (((struct ModelData *)o->data)) {

@@ -1,0 +1,22 @@
+#ifndef GAME_BPT_FUNCS_H
+#define GAME_BPT_FUNCS_H
+
+struct Bpt;
+
+extern "C" {
+void Bpt_Create(void);
+void *Bpt_Ctor(Bpt *bpt);
+void Bpt_Delete(void);
+void Bpt_Disable(void);
+void Bpt_Draw(Bpt *bpt);
+void Bpt_Dtor(Bpt *bpt, int f);
+void Bpt_Init(Bpt *bpt);
+void Bpt_IsDone(void);
+void Bpt_Open(int p0, int p1);
+void Bpt_Reset(Bpt *bpt);
+void Bpt_Start(Bpt *bpt, unsigned int src, unsigned int param_3, int arg3);
+void Bpt_StartClose(Bpt *bpt);
+void Bpt_Update(Bpt *fade);
+}
+
+#endif

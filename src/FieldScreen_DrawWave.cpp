@@ -73,7 +73,7 @@ static inline int Back(void)
     return Off(Index());
 }
 
-void FieldScreen_DrawWave(void)
+void FieldScreen_DrawWave(int arg0, int arg1, int arg2, int arg3)
 {
     FieldWave *w = BgField_GetWave();
     int st, phase, scroll;

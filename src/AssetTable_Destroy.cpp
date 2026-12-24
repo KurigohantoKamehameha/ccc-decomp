@@ -6,7 +6,7 @@ int AssetTable_Clear();
 extern int g_AssetModels;
 extern int g_AssetCollisions;
 
-void AssetTable_Destroy(void)
+void AssetTable_Destroy(int arg0, int arg1, int arg2, int arg3)
 {
     AssetTable_Clear();
     if (g_AssetCollisions != 0) {

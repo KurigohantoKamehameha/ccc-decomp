@@ -2,10 +2,10 @@
 struct O;
 extern "C" bool Sg_StateRefEquals(struct O *, const struct MethodPtr *);
 
-extern "C" bool Sg_IsState(struct O *s, struct MethodPtr v)
+extern "C" bool Sg_IsState(int *s, MethodPtr v)
 {
     struct MethodPtr x, y;
     y = v;
     x = v;
-    return Sg_StateRefEquals(s, &x);
+    return Sg_StateRefEquals((O *)s, &x);
 }

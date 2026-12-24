@@ -59,48 +59,48 @@ inline void Del2(Task *p)
         delete p;
 }
 
-extern "C" void EventRes_ReleaseAll(EventRes *r, unsigned char ev)
+extern "C" void EventRes_ReleaseAll(EventRes *eventRes, unsigned char ev)
 {
-    if (r->camBankCount > 0) {
+    if (eventRes->camBankCount > 0) {
         g_Camera->camAnim = 0;
         for (int i = 0; i < 10; i++) {
-            if (r->camBanks[i].handle) {
-                CamBank_Delete(r->camBanks[i].handle);
-                r->camBanks[i].handle = 0;
+            if (eventRes->camBanks[i].handle) {
+                CamBank_Delete(eventRes->camBanks[i].handle);
+                eventRes->camBanks[i].handle = 0;
             }
         }
-        r->camBankCount = 0;
+        eventRes->camBankCount = 0;
     }
-    if (r->soundBankCount > 0) {
+    if (eventRes->soundBankCount > 0) {
         for (int i = 0; i < 20; i++) {
-            if (r->soundBanks[i].handle >= 0) {
-                Sound_FreeBank(g_Sound, r->soundBanks[i].handle);
-                r->soundBanks[i].handle = -1;
+            if (eventRes->soundBanks[i].handle >= 0) {
+                Sound_FreeBank(g_Sound, eventRes->soundBanks[i].handle);
+                eventRes->soundBanks[i].handle = -1;
             }
         }
-        r->soundBankCount = 0;
+        eventRes->soundBankCount = 0;
     }
-    if (r->effectFileCount > 0) {
+    if (eventRes->effectFileCount > 0) {
         for (int i = 0; i < 15; i++) {
-            if (r->effectFiles[i].data) {
-                EffectSystem_RemovePack(r->effectFiles[i].data);
-                File_Free(r->effectFiles[i].data);
-                r->effectFiles[i].data = 0;
+            if (eventRes->effectFiles[i].data) {
+                EffectSystem_RemovePack(eventRes->effectFiles[i].data);
+                File_Free(eventRes->effectFiles[i].data);
+                eventRes->effectFiles[i].data = 0;
             }
         }
-        r->effectFileCount = 0;
+        eventRes->effectFileCount = 0;
     }
-    if (r->motionCount > 0) {
+    if (eventRes->motionCount > 0) {
         for (int i = 0; i < 15; i++) {
-            int n = r->motions[i].actorId;
+            int n = eventRes->motions[i].actorId;
             if (n >= 0) {
                 A *a = (A *)Actor_FindById(n);
                 if (a && CharaData_Find(a->id)) {
-                    int k = r->motions[i].slot;
+                    int k = eventRes->motions[i].slot;
                     if (ev) {
                         for (int j = 0; j < ((MotionPak *)a->motionSet->paks[k])->count; j++) {
                             if (Mid(a) == ((Motion *)((MotionPak *)a->motionSet->paks[k])->motions)[j].id) {
-                                EventRes_AddMotionStart(r, a->id, k, Mid(a), a->b535 != 0);
+                                EventRes_AddMotionStart(eventRes, a->id, k, Mid(a), a->b535 != 0);
                                 Model_RemoveMotion(a->s3F0, a->motion);
                             }
                         }
@@ -109,67 +109,67 @@ extern "C" void EventRes_ReleaseAll(EventRes *r, unsigned char ev)
                     a->motionSet->paks[k] = 0;
                 }
             }
-            r->motions[i].actorId = -1;
-            memset(r->motions[i].name, 0, 0x40);
-            r->motions[i].slot = -1;
-            r->motions[i].id = -1;
+            eventRes->motions[i].actorId = -1;
+            memset(eventRes->motions[i].name, 0, 0x40);
+            eventRes->motions[i].slot = -1;
+            eventRes->motions[i].id = -1;
         }
-        r->motionCount = 0;
+        eventRes->motionCount = 0;
     }
-    if (r->textureCount > 0) {
+    if (eventRes->textureCount > 0) {
         for (int i = 0; i < 15; i++) {
-            if (r->textures[i].handle >= 0) {
-                TexBank_Free(r->textures[i].handle);
-                r->textures[i].handle = -1;
+            if (eventRes->textures[i].handle >= 0) {
+                TexBank_Free(eventRes->textures[i].handle);
+                eventRes->textures[i].handle = -1;
             }
         }
-        r->textureCount = 0;
+        eventRes->textureCount = 0;
     }
-    if (r->pictureCount > 0) {
+    if (eventRes->pictureCount > 0) {
         for (int i = 0; i < 10; i++) {
-            if (r->pictures[i].bank >= 0) {
-                TexBank_Free(r->pictures[i].bank);
-                r->pictures[i].bank = -1;
+            if (eventRes->pictures[i].bank >= 0) {
+                TexBank_Free(eventRes->pictures[i].bank);
+                eventRes->pictures[i].bank = -1;
             }
         }
-        r->pictureCount = 0;
+        eventRes->pictureCount = 0;
     }
-    if (r->modelCount > 0) {
+    if (eventRes->modelCount > 0) {
         for (int i = 0; i < 10; i++) {
-            if (((Task *)r->models[i].model)) {
-                if (((Task *)r->models[i].model))
-                    delete ((Task *)r->models[i].model);
-                r->models[i].model = (void *)0;
-                r->models[i].f0 = -1;
+            if (((Task *)eventRes->models[i].model)) {
+                if (((Task *)eventRes->models[i].model))
+                    delete ((Task *)eventRes->models[i].model);
+                eventRes->models[i].model = (void *)0;
+                eventRes->models[i].f0 = -1;
             }
         }
-        r->modelCount = 0;
+        eventRes->modelCount = 0;
     }
-    if (r->actorCount > 0) {
+    if (eventRes->actorCount > 0) {
         for (int i = 0; i < 7; i++) {
-            if (r->actors[i].handle >= 0) {
-                A *a = (A *)Actor_FindById(r->actors[i].handle);
+            if (eventRes->actors[i].handle >= 0) {
+                A *a = (A *)Actor_FindById(eventRes->actors[i].handle);
                 if (a)
                     Chara_ReleaseResources(a, 1);
-                void *d = CharaData_Find(r->actors[i].handle);
+                void *d = CharaData_Find(eventRes->actors[i].handle);
                 if (d)
                     CharaData_Free(d);
-                CharaPack_ReleaseByCharaId(r->actors[i].handle);
-                r->actors[i].handle = -1;
+                CharaPack_ReleaseByCharaId(eventRes->actors[i].handle);
+                eventRes->actors[i].handle = -1;
             }
         }
-        r->actorCount = 0;
+        eventRes->actorCount = 0;
     }
     for (int i = 0; i < 15; i++) {
-        if (r->paks[i].handle) {
-            File_Free((void *)r->paks[i].handle);
-            r->paks[i].handle = 0;
-            r->paks[i].id = -1;
+        if (eventRes->paks[i].handle) {
+            File_Free((void *)eventRes->paks[i].handle);
+            eventRes->paks[i].handle = 0;
+            eventRes->paks[i].id = -1;
         }
     }
-    r->pakCount = 0;
+    eventRes->pakCount = 0;
     for (int i = 0; i < 15; i++) {
-        memset(r->pakNames[i].name, 0, 0x80);
-        r->pakNames[i].id = -1;
+        memset(eventRes->pakNames[i].name, 0, 0x80);
+        eventRes->pakNames[i].id = -1;
     }
 }

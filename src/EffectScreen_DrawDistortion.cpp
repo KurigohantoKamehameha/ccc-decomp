@@ -60,7 +60,7 @@ static inline void Setup(void)
     n++;                                                                                                               \
     q++
 
-void EffectScreen_DrawDistortion(Vec3 pp, Vec3 ps, int col)
+void EffectScreen_DrawDistortion(Vec3 pp, Vec3 ps, int col, int arg3)
 {
     float px, py, wx, wy, w, h, cx, cy, xs, ys, t, r, u, tv, x, y;
     int ny, n;

@@ -20,26 +20,26 @@ void Layout_DrawText(Layout *, Vec2Zero *, Vec2Zero *, void *, unsigned int, int
 void MyRoom_HighlightPart(MyRoom *, int, bool);
 }
 
-extern "C" void MyRoom_DrawPage10(MyRoom *s)
+extern "C" void MyRoom_DrawPage10(MyRoom *myRoom)
 {
-    Cur *c = ((Cur *)&s->param);
+    Cur *c = ((Cur *)&myRoom->param);
     for (unsigned i = 0; i < 12; i++) {
-        void *txt = Chunk_Find((int *)&s->file, i + 110);
+        void *txt = Chunk_Find((int *)&myRoom->file, i + 110);
         if (txt) {
             Vec2Zero pos;
             ColorValue col;
-            Layout_GetPartPos(&s->background, Layout_FindPart(&s->background, (int)D_08A295B8[i]), &pos);
+            Layout_GetPartPos(&myRoom->background, Layout_FindPart(&myRoom->background, (int)D_08A295B8[i]), &pos);
             pos.y += g_LayoutTextScale.y * 0.5f;
-            col = Layout_GetPartColorNamed(&s->background, D_08A295B8[i]);
+            col = Layout_GetPartColorNamed(&myRoom->background, D_08A295B8[i]);
             int sel = 0;
-            if (s->glassPickerActive)
+            if (myRoom->glassPickerActive)
                 sel = c->glassColumn * 6 + c->glassRow;
-            else if (s->legPickerActive)
+            else if (myRoom->legPickerActive)
                 sel = c->legColumn * 6 + c->legRow;
             bool off = false;
             int r = (int)Actor_FindById(g_Save.playerId);
             if (r) {
-                switch (s->mode) {
+                switch (myRoom->mode) {
                 case 6:
                     if (i + 1 == Actor_GetGlassColorId((Actor *)r))
                         off = true;
@@ -59,20 +59,20 @@ extern "C" void MyRoom_DrawPage10(MyRoom *s)
                 col.c.r = 0xD;
                 col.c.g = 0x30;
                 col.c.b = 0x48;
-                MyRoom_HighlightPart(s, D_08A295E8[i], false);
+                MyRoom_HighlightPart(myRoom, D_08A295E8[i], false);
             }
             if (i == sel) {
-                void *txt2 = Chunk_Find((int *)&s->file, i + 1110);
+                void *txt2 = Chunk_Find((int *)&myRoom->file, i + 1110);
                 if (txt2) {
                     Vec2Zero pos2;
                     ColorValue col2;
-                    Layout_GetPartPos(&s->background, Layout_FindPart(&s->background, (int)D_089BD0A8), &pos2);
+                    Layout_GetPartPos(&myRoom->background, Layout_FindPart(&myRoom->background, (int)D_089BD0A8), &pos2);
                     pos2.y += g_LayoutTextScale.y * 0.5f;
-                    col2 = Layout_GetPartColorNamed(&s->background, D_089BD0A8);
-                    Layout_DrawText(&s->background, &pos2, &g_LayoutTextScale, txt2, col2.word, 0x10, 3);
+                    col2 = Layout_GetPartColorNamed(&myRoom->background, D_089BD0A8);
+                    Layout_DrawText(&myRoom->background, &pos2, &g_LayoutTextScale, txt2, col2.word, 0x10, 3);
                 }
             }
-            Layout_DrawText(&s->background, &pos, &g_LayoutTextScale, txt, col.word, 0x10, 3);
+            Layout_DrawText(&myRoom->background, &pos, &g_LayoutTextScale, txt, col.word, 0x10, 3);
         }
     }
 }

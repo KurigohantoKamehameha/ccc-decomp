@@ -1,3 +1,4 @@
+struct Item;
 struct S1;
 
 struct S1 {
@@ -33,8 +34,9 @@ struct S1 {
 extern "C" int EffectHeap_Free(int, float);
 extern "C" int ParticleList_Free(void *);
 
-extern "C" int Elem_ClearNoFail(S1 *p0)
+extern "C" void Elem_ClearNoFail(Item *item)
 {
+    S1 *p0 = (S1 *)item;
     p0->positionKeys = 0;
     p0->shapeKeys = 0;
     p0->directionKeys = 0;
@@ -61,6 +63,5 @@ extern "C" int Elem_ClearNoFail(S1 *p0)
         EffectHeap_Free(p0->quads, 0.0f);
         p0->quads = 0;
     }
-    int r1 = ParticleList_Free(((char *)p0 + 224));
-    return r1;
+    ParticleList_Free(((char *)p0 + 224));
 }

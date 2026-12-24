@@ -32,8 +32,9 @@ void Mob_UpdateParts(void *, int, int, int);
 void Title_DrawPressStart(S *);
 }
 
-extern "C" void Title_Update(S *title)
+extern "C" void Title_Update(void *titleArg)
 {
+    S *title = (S *)titleArg;
     switch (title->state) {
     case 0:
         Title_UpdateMenu(title);

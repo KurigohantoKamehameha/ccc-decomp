@@ -1,6 +1,7 @@
 #include "game/save.h"
+struct MyRoom;
 
-extern "C" int MyRoom_IsPlayerCostume(void *o, int x)
+extern "C" int MyRoom_IsPlayerCostume(MyRoom *myRoom, int x)
 {
     unsigned int v = -1;
     switch (g_Save.playerOutfit) {

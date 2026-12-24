@@ -10,19 +10,19 @@ typedef struct Grp {
 
 float Motion_GetLength(Motion *);
 
-float MotionSet_GetLength(MotionSet *o, int idx, int id)
+float MotionSet_GetLength(MotionSet *motionSet, int idx, int id)
 {
     Motion *found = 0;
     int i, j, end;
     if (idx == -1) {
         i = 0;
-        end = o->count;
+        end = motionSet->count;
     } else {
         i = idx;
         end = idx + 1;
     }
     for (; i < end; i++) {
-        Grp *g = (Grp *)o->paks[i];
+        Grp *g = (Grp *)motionSet->paks[i];
         if (g == 0)
             continue;
         for (j = 0; j < g->n; j++) {

@@ -1,6 +1,7 @@
 #include "game/vec.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
+struct ItemMenu;
 
 extern "C" {
 extern unsigned int g_SurfaceHidden;
@@ -90,45 +91,45 @@ inline Pos2 Scale()
     return r;
 }
 
-extern "C" void ItemMenu_DrawList(S *s)
+extern "C" void ItemMenu_DrawList(ItemMenu *itemMenu)
 {
-    Data *d = &s->d;
-    int n = Count(s);
+    Data *d = &((S *)itemMenu)->d;
+    int n = Count((S *)itemMenu);
     if (n > 6)
         n = 6;
     for (int i = 0; i < 6; i++)
-        s->rows[i].c.Hide();
+        ((S *)itemMenu)->rows[i].c.Hide();
     Pos2 p0(0.0f, 0.0f);
-    Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, g_ItemMenuFont00Part), &p0);
+    Layout_GetPartPos(((S *)itemMenu)->l50, Layout_FindPart(((S *)itemMenu)->l50, g_ItemMenuFont00Part), &p0);
     p0.x -= 8.0f;
-    Color c0 = Layout_GetPartColorNamed(s->l50, g_ItemMenuFont00Part);
+    Color c0 = Layout_GetPartColorNamed(((S *)itemMenu)->l50, g_ItemMenuFont00Part);
     Pos2 p1(0.0f, 0.0f);
-    Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, g_ItemMenuListSharCsr00Part), &p1);
-    Color c1 = Layout_GetPartColorNamed(s->l50, g_ItemMenuListSharCsr00Part);
+    Layout_GetPartPos(((S *)itemMenu)->l50, Layout_FindPart(((S *)itemMenu)->l50, g_ItemMenuListSharCsr00Part), &p1);
+    Color c1 = Layout_GetPartColorNamed(((S *)itemMenu)->l50, g_ItemMenuListSharCsr00Part);
     Pos2 p2(0.0f, 0.0f);
-    Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, g_ItemMenuSharX00Part), &p2);
-    Color c2 = Layout_GetPartColorNamed(s->l50, g_ItemMenuSharX00Part);
+    Layout_GetPartPos(((S *)itemMenu)->l50, Layout_FindPart(((S *)itemMenu)->l50, g_ItemMenuSharX00Part), &p2);
+    Color c2 = Layout_GetPartColorNamed(((S *)itemMenu)->l50, g_ItemMenuSharX00Part);
     Pos2 p3(0.0f, 0.0f);
-    Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, g_ItemMenuSharNo01Part), &p3);
+    Layout_GetPartPos(((S *)itemMenu)->l50, Layout_FindPart(((S *)itemMenu)->l50, g_ItemMenuSharNo01Part), &p3);
     p3.x += g_SmallDigitWidth;
     p3.y -= 2.0f;
-    Color c3 = Layout_GetPartColorNamed(s->l50, g_ItemMenuSharNo01Part);
+    Color c3 = Layout_GetPartColorNamed(((S *)itemMenu)->l50, g_ItemMenuSharNo01Part);
     Pos2 p4(0.0f, 0.0f);
-    Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, g_ItemMenuItemIcon00Part), &p4);
+    Layout_GetPartPos(((S *)itemMenu)->l50, Layout_FindPart(((S *)itemMenu)->l50, g_ItemMenuItemIcon00Part), &p4);
     p4.x -= 2.0f;
-    Color c4 = Layout_GetPartColorNamed(s->l50, g_ItemMenuItemIcon00Part);
+    Color c4 = Layout_GetPartColorNamed(((S *)itemMenu)->l50, g_ItemMenuItemIcon00Part);
     for (int i = 0; i < 6; i++) {
-        s->rows[i].a.Hide();
-        s->rows[i].b.Hide();
-        s->rows[i].c.Hide();
-        s->rows[i].d.Hide();
+        ((S *)itemMenu)->rows[i].a.Hide();
+        ((S *)itemMenu)->rows[i].b.Hide();
+        ((S *)itemMenu)->rows[i].c.Hide();
+        ((S *)itemMenu)->rows[i].d.Hide();
     }
     if (n == 0)
-        Layout_DrawText(s->l50, &p0, &g_LayoutTextScale, D_089A7898, c0.v, 16, 3);
-    else if (s->tab == 0) {
+        Layout_DrawText(((S *)itemMenu)->l50, &p0, &g_LayoutTextScale, D_089A7898, c0.v, 16, 3);
+    else if (((S *)itemMenu)->tab == 0) {
         for (int i = 0; i < n; i++) {
             int e = 0;
-            Item *h = ItemMenu_GetItemAt(s, d->a + i, &e);
+            Item *h = ItemMenu_GetItemAt((S *)itemMenu, d->a + i, &e);
             if (!h)
                 continue;
             int k0 = c0.v, k1 = c2.v, k2 = c3.v;
@@ -137,29 +138,29 @@ extern "C" void ItemMenu_DrawList(S *s)
                 k1 = (c2.a << 24) | 0x4C4C06;
                 k2 = (c3.a << 24) | 0x4C4C06;
             }
-            Layout_DrawText(s->l50, &p0, &g_LayoutTextScale, h->name, k0, 0, 3);
+            Layout_DrawText(((S *)itemMenu)->l50, &p0, &g_LayoutTextScale, h->name, k0, 0, 3);
             p0.y += 21.0f;
-            s->rows[i].a.pos = p1;
-            s->rows[i].a.SetAlpha(c1);
-            s->rows[i].a.Show();
+            ((S *)itemMenu)->rows[i].a.pos = p1;
+            ((S *)itemMenu)->rows[i].a.SetAlpha(c1);
+            ((S *)itemMenu)->rows[i].a.Show();
             p1.y += 21.0f;
-            s->rows[i].d.pos = p2;
-            s->rows[i].d.SetCol(k1);
-            s->rows[i].d.Show();
+            ((S *)itemMenu)->rows[i].d.pos = p2;
+            ((S *)itemMenu)->rows[i].d.SetCol(k1);
+            ((S *)itemMenu)->rows[i].d.Show();
             p2.y += 21.0f;
-            s->rows[i].b.SetRes(Item_GetIconImage(h->category, h->id));
-            s->rows[i].b.pos = p4;
-            s->rows[i].b.SetAlpha(c4);
-            s->rows[i].b.Show();
+            ((S *)itemMenu)->rows[i].b.SetRes(Item_GetIconImage(h->category, h->id));
+            ((S *)itemMenu)->rows[i].b.pos = p4;
+            ((S *)itemMenu)->rows[i].b.SetAlpha(c4);
+            ((S *)itemMenu)->rows[i].b.Show();
             p4.y += 21.0f;
             Pos2 sc = Scale();
             Number_DrawEx(g_ItemDigitImages, &sc, &p3, e, 1, 1, k2, 1, 15, 0, 0);
             p3.y += 21.0f;
         }
-    } else if (s->tab == 1) {
+    } else if (((S *)itemMenu)->tab == 1) {
         for (int i = 0; i < n; i++) {
             int e = 0;
-            Item *h = ItemMenu_GetEquipAt(s, d->c + i, &e);
+            Item *h = ItemMenu_GetEquipAt((S *)itemMenu, d->c + i, &e);
             if (!h)
                 continue;
             int k0 = c0.v, k1 = c2.v, k2 = c3.v;
@@ -168,25 +169,25 @@ extern "C" void ItemMenu_DrawList(S *s)
                 k1 = (c2.a << 24) | 0x4C4C06;
                 k2 = (c3.a << 24) | 0x4C4C06;
             }
-            Layout_DrawText(s->l50, &p0, &g_LayoutTextScale, h->name, k0, 0, 3);
+            Layout_DrawText(((S *)itemMenu)->l50, &p0, &g_LayoutTextScale, h->name, k0, 0, 3);
             p0.y += 21.0f;
-            s->rows[i].a.pos = p1;
-            s->rows[i].a.SetAlpha(c1);
-            s->rows[i].a.Show();
+            ((S *)itemMenu)->rows[i].a.pos = p1;
+            ((S *)itemMenu)->rows[i].a.SetAlpha(c1);
+            ((S *)itemMenu)->rows[i].a.Show();
             p1.y += 21.0f;
-            s->rows[i].d.pos = p2;
-            s->rows[i].d.SetCol(k1);
-            s->rows[i].d.Show();
+            ((S *)itemMenu)->rows[i].d.pos = p2;
+            ((S *)itemMenu)->rows[i].d.SetCol(k1);
+            ((S *)itemMenu)->rows[i].d.Show();
             p2.y += 21.0f;
-            s->rows[i].b.SetRes(0x1340005);
-            s->rows[i].b.pos = p4;
-            s->rows[i].b.SetAlpha(c4);
-            s->rows[i].b.Show();
+            ((S *)itemMenu)->rows[i].b.SetRes(0x1340005);
+            ((S *)itemMenu)->rows[i].b.pos = p4;
+            ((S *)itemMenu)->rows[i].b.SetAlpha(c4);
+            ((S *)itemMenu)->rows[i].b.Show();
             if (Equip_IsEquipped(h)) {
-                s->rows[i].c.Show();
-                s->rows[i].c.pos = p4;
-                s->rows[i].c.SetAlpha(c4);
-                s->rows[i].c.Show();
+                ((S *)itemMenu)->rows[i].c.Show();
+                ((S *)itemMenu)->rows[i].c.pos = p4;
+                ((S *)itemMenu)->rows[i].c.SetAlpha(c4);
+                ((S *)itemMenu)->rows[i].c.Show();
             }
             p4.y += 21.0f;
             Pos2 sc = Scale();

@@ -4,7 +4,7 @@
 extern "C" {
 extern GameCamera *g_Camera;
 
-struct Vec4 *EffectCamera_GetVec2B0(struct Vec4 *out)
+Vec4 *EffectCamera_GetVec2B0(Vec4 *out)
 {
     if (out && g_Camera) {
         struct Vec4 *s = &(*(Vec4 *)&g_Camera->camera.viewportX);

@@ -2,7 +2,6 @@
 
 extern "C" {
 void BgField_SetShapeVisible(int param_1, int param_2, unsigned int param_3, unsigned char param_4)
-
 {
     unsigned int *puVar1;
 

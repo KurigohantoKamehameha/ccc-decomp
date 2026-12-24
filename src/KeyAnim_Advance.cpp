@@ -5,32 +5,32 @@ extern "C" {
 extern int g_EffectTag;
 struct FloatKey *KeyAnim_GetKey(void *, unsigned char, int);
 
-struct FloatKey *KeyAnim_Advance(struct KeyAnim *a, void *p1, unsigned char p2, float dt)
+FloatKey *KeyAnim_Advance(KeyAnim *keyAnim, void *p1, unsigned char p2, float dt)
 {
     struct FloatKey *ret = 0;
-    if ((a->flags & 1) && !(a->flags & 0x10) && a->time < 16384.0f) {
-        struct FloatKey *k = KeyAnim_GetKey(p1, p2, a->key + 1);
+    if ((keyAnim->flags & 1) && !(keyAnim->flags & 0x10) && keyAnim->time < 16384.0f) {
+        struct FloatKey *k = KeyAnim_GetKey(p1, p2, keyAnim->key + 1);
         float t;
-        if (!(a->time < (float)k->frame)) {
+        if (!(keyAnim->time < (float)k->frame)) {
             if (k->jump >= 0 && k->tag == 0 && k->tag == g_EffectTag) {
                 struct FloatKey *k2 = KeyAnim_GetKey(p1, p2, k->jump);
-                a->time = (float)k2->frame;
-                t = a->time + dt;
-                a->key = k->jump;
+                keyAnim->time = (float)k2->frame;
+                t = keyAnim->time + dt;
+                keyAnim->key = k->jump;
             } else {
-                t = a->time + dt;
-                a->key++;
+                t = keyAnim->time + dt;
+                keyAnim->key++;
             }
-            a->flags |= 2;
+            keyAnim->flags |= 2;
         } else {
-            t = a->time + dt;
-            a->flags &= ~2;
+            t = keyAnim->time + dt;
+            keyAnim->flags &= ~2;
             if (k->frame == 0x4000) {
-                a->flags |= 0x10;
+                keyAnim->flags |= 0x10;
             }
         }
-        a->time = t;
-        ret = KeyAnim_GetKey(p1, p2, a->key);
+        keyAnim->time = t;
+        ret = KeyAnim_GetKey(p1, p2, keyAnim->key);
     }
     return ret;
 }

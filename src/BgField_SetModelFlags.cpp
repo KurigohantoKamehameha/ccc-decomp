@@ -5,8 +5,8 @@ struct BE {
     char pad[0x6BC];
 };
 
-extern "C" void BgField_SetModelFlags(struct BgField *s, int i, int v)
+extern "C" void BgField_SetModelFlags(BgField *bgField, int i, int v)
 {
-    if (((struct BE *)s->models))
-        ((struct BE *)s->models)[i].v = v;
+    if (((struct BE *)bgField->models))
+        ((struct BE *)bgField->models)[i].v = v;
 }

@@ -25,14 +25,14 @@ static inline void SetPrio(Surface *s, int p)
     s->layer = p;
 }
 
-int RenderTask_DrawNameIcon(MobLayout *res, RenderTask *s)
+int RenderTask_DrawNameIcon(MobLayout *res, RenderTask *renderTask)
 {
-    const char *name = (const char *)s->data;
+    const char *name = (const char *)renderTask->data;
     int r = 1;
-    if (!name || ((MobPart *)res->parts)[(int)s->param].frame == -1)
+    if (!name || ((MobPart *)res->parts)[(int)renderTask->param].frame == -1)
         return r;
     {
-        MobPart *p = &((MobPart *)LayoutRes_Get(0x20, 1)->parts)[s->param2];
+        MobPart *p = &((MobPart *)LayoutRes_Get(0x20, 1)->parts)[renderTask->param2];
         if (!p->color.rgba[3])
             return r;
         {

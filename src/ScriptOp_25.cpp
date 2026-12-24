@@ -2,12 +2,14 @@
 #include "game/script.h"
 
 extern "C" {
-typedef struct {
+typedef struct Cell
+{
     int v;
     char p[20];
 } Cell;
 
-typedef struct {
+typedef struct Grid
+{
     char pad[0x150];
     Cell c[1][20];
 } Grid;

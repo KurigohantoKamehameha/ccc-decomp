@@ -12,59 +12,59 @@ int MyRoom_HasFlag4A(struct MyRoom *);
 int MyRoom_HasFlag4B(struct MyRoom *);
 int MyRoom_HasFlag7D(struct MyRoom *);
 
-void MyRoom_BuildTopItems(struct MyRoom *o)
+void MyRoom_BuildTopItems(MyRoom *myRoom)
 {
     float y;
     int n;
     unsigned char flag;
-    if (o->topCount > 0)
+    if (myRoom->topCount > 0)
         return;
     y = 0.0f;
     n = 0;
-    o->topItems[n].textId = 0;
-    o->topItems[n].helpTextId = 0x3E8;
-    o->topItems[n].name = (const char *)D_08A295A0[0];
-    o->topItems[n].part = D_089BCF78[0].a;
-    o->topItems[n].part2 = D_089BCF78[0].b;
-    o->topItems[n].part3 = D_089BCF78[0].c;
-    o->topItems[n].offsetY = y;
-    o->topItems[n].costumeId = 0;
+    myRoom->topItems[n].textId = 0;
+    myRoom->topItems[n].helpTextId = 0x3E8;
+    myRoom->topItems[n].name = (const char *)D_08A295A0[0];
+    myRoom->topItems[n].part = D_089BCF78[0].a;
+    myRoom->topItems[n].part2 = D_089BCF78[0].b;
+    myRoom->topItems[n].part3 = D_089BCF78[0].c;
+    myRoom->topItems[n].offsetY = y;
+    myRoom->topItems[n].costumeId = 0;
     n++;
-    if (MyRoom_HasFlag4A(o)) {
-        o->topItems[n].textId = 1;
-        o->topItems[n].helpTextId = 0x3E9;
-        o->topItems[n].name = (const char *)D_08A295A0[1];
-        o->topItems[n].part = D_089BCF78[1].a;
-        o->topItems[n].part2 = D_089BCF78[1].b;
-        o->topItems[n].part3 = D_089BCF78[1].c;
-        o->topItems[n].offsetY = y;
-        o->topItems[n].costumeId = 1;
+    if (MyRoom_HasFlag4A(myRoom)) {
+        myRoom->topItems[n].textId = 1;
+        myRoom->topItems[n].helpTextId = 0x3E9;
+        myRoom->topItems[n].name = (const char *)D_08A295A0[1];
+        myRoom->topItems[n].part = D_089BCF78[1].a;
+        myRoom->topItems[n].part2 = D_089BCF78[1].b;
+        myRoom->topItems[n].part3 = D_089BCF78[1].c;
+        myRoom->topItems[n].offsetY = y;
+        myRoom->topItems[n].costumeId = 1;
         n++;
     } else {
         y -= 21.0f;
     }
-    if (MyRoom_HasFlag4B(o)) {
-        o->topItems[n].textId = 2;
-        o->topItems[n].helpTextId = 0x3EA;
-        o->topItems[n].name = (const char *)D_08A295A0[2];
-        o->topItems[n].part = D_089BCF78[2].a;
-        o->topItems[n].part2 = D_089BCF78[2].b;
-        o->topItems[n].part3 = D_089BCF78[2].c;
-        o->topItems[n].offsetY = y;
-        o->topItems[n].costumeId = 2;
+    if (MyRoom_HasFlag4B(myRoom)) {
+        myRoom->topItems[n].textId = 2;
+        myRoom->topItems[n].helpTextId = 0x3EA;
+        myRoom->topItems[n].name = (const char *)D_08A295A0[2];
+        myRoom->topItems[n].part = D_089BCF78[2].a;
+        myRoom->topItems[n].part2 = D_089BCF78[2].b;
+        myRoom->topItems[n].part3 = D_089BCF78[2].c;
+        myRoom->topItems[n].offsetY = y;
+        myRoom->topItems[n].costumeId = 2;
         n++;
     } else {
         y -= 21.0f;
     }
-    if (MyRoom_HasFlag7D(o)) {
-        o->topItems[n].textId = 3;
-        o->topItems[n].helpTextId = 0x3EB;
-        o->topItems[n].name = (const char *)D_08A295A0[3];
-        o->topItems[n].part = D_089BCF78[3].a;
-        o->topItems[n].part2 = D_089BCF78[3].b;
-        o->topItems[n].part3 = D_089BCF78[3].c;
-        o->topItems[n].offsetY = y;
-        o->topItems[n].costumeId = 3;
+    if (MyRoom_HasFlag7D(myRoom)) {
+        myRoom->topItems[n].textId = 3;
+        myRoom->topItems[n].helpTextId = 0x3EB;
+        myRoom->topItems[n].name = (const char *)D_08A295A0[3];
+        myRoom->topItems[n].part = D_089BCF78[3].a;
+        myRoom->topItems[n].part2 = D_089BCF78[3].b;
+        myRoom->topItems[n].part3 = D_089BCF78[3].c;
+        myRoom->topItems[n].offsetY = y;
+        myRoom->topItems[n].costumeId = 3;
         n++;
     } else {
         y -= 21.0f;
@@ -74,15 +74,15 @@ void MyRoom_BuildTopItems(struct MyRoom *o)
         flag = 1;
     }
     int f2 = flag & 0xFF;
-    o->topItems[n].textId = f2 ? 5 : 4;
-    o->topItems[n].helpTextId = f2 ? 0x3ED : 0x3EC;
-    o->topItems[n].name = (const char *)D_08A295A0[4];
-    o->topItems[n].part = D_089BCF78[4].a;
-    o->topItems[n].part2 = D_089BCF78[4].b;
-    o->topItems[n].part3 = D_089BCF78[4].c;
-    o->topItems[n].offsetY = y;
-    o->topItems[n].costumeId = 4;
+    myRoom->topItems[n].textId = f2 ? 5 : 4;
+    myRoom->topItems[n].helpTextId = f2 ? 0x3ED : 0x3EC;
+    myRoom->topItems[n].name = (const char *)D_08A295A0[4];
+    myRoom->topItems[n].part = D_089BCF78[4].a;
+    myRoom->topItems[n].part2 = D_089BCF78[4].b;
+    myRoom->topItems[n].part3 = D_089BCF78[4].c;
+    myRoom->topItems[n].offsetY = y;
+    myRoom->topItems[n].costumeId = 4;
     n++;
-    o->topCount = n;
+    myRoom->topCount = n;
 }
 }

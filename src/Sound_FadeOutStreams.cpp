@@ -5,7 +5,7 @@ extern "C" {
 #endif
 void Sound_StopAt3(int);
 
-void Sound_FadeOutStreams(struct Sound *s, int frames)
+void Sound_FadeOutStreams(Sound *s, int frames)
 {
     int i;
     for (i = 0; i < 2; i++) {

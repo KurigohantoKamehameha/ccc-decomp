@@ -1,13 +1,13 @@
 #include "game/model.h"
 #include "game/effect_model.h"
 
-extern "C" void EffectModel_SetSpeed(EffectModel *p0, float x0)
+extern "C" void EffectModel_SetSpeed(EffectModel *effectModel, float x0, float arg2)
 {
-    if (p0 == 0) {
+    if (effectModel == 0) {
         return;
     }
-    ((Model *)p0->model)->speed = (x0 * 2.0f);
-    ((Model *)p0->model)->uvSpeed = (x0 * 2.0f);
-    ((Model *)p0->model)->materialSpeed = (x0 * 2.0f);
+    ((Model *)effectModel->model)->speed = (x0 * 2.0f);
+    ((Model *)effectModel->model)->uvSpeed = (x0 * 2.0f);
+    ((Model *)effectModel->model)->materialSpeed = (x0 * 2.0f);
     return;
 }

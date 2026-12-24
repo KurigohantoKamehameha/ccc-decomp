@@ -8,13 +8,13 @@ typedef struct S {
 
 int Sphere_Overlaps(float *, float *, float, float);
 
-int FieldObj_IsTouching(FieldObj *a, FieldObj *b)
+int FieldObj_IsTouching(FieldObj *fieldObj, FieldObj *fieldObj2)
 {
-    S *s = ((S *)a->shape);
+    S *s = ((S *)fieldObj->shape);
     S *t;
     if (s == 0)
         return 0;
-    t = ((S *)b->shape);
+    t = ((S *)fieldObj2->shape);
     if (t == 0)
         return 0;
     switch (s->type) {
@@ -22,7 +22,7 @@ int FieldObj_IsTouching(FieldObj *a, FieldObj *b)
     case 1:
         break;
     case 2:
-        if (Sphere_Overlaps(((float *)&a->position), ((float *)&b->position), s->r, t->r))
+        if (Sphere_Overlaps(((float *)&fieldObj->position), ((float *)&fieldObj2->position), s->r, t->r))
             return 1;
         break;
     case 3:

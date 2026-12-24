@@ -1,8 +1,9 @@
+struct Actor;
 extern "C" {
 int Random_Range(unsigned char, int, int);
 void Chara_AddMp(void *, int);
 
-int Recovery_HealMp(void *unused, void *state, int a, int b, unsigned char random)
+int Recovery_HealMp(Actor *unused, Actor *state, int a, int b, unsigned char random)
 {
     float scaled = (float)((int)((unsigned)b * (unsigned)a)) / 100.0f;
     int factor = Random_Range(random, 240, 271);

@@ -15,22 +15,22 @@ void EffectSystem_AddPack(void *, int, int);
 int EffectSystem_IsOpen(void);
 void EffectSystem_Open(void);
 
-void Poem_LoadAssets2(struct PoemTask *o)
+void Poem_LoadAssets2(PoemTask *poemTask)
 {
-    if (o->step == 0) {
+    if (poemTask->step == 0) {
         g_PoemPos.a = 0;
         g_PoemPos.b = 0;
         if (!LayoutRes_Load(D_089BD5F0, 0x410, 1) || !ResTable_Add(D_089BD60C, 0x41A) ||
             !TexBank_Load(D_089BD628, 399, 0)) {
-            PoemTask_SetState(o->state, D_089BD5D8, 0);
+            PoemTask_SetState(poemTask->state, D_089BD5D8, 0);
         } else {
-            o->effectPack = (int)File_Load(D_089BD648, 0, 0, -1, 0, 0);
-            EffectSystem_AddPack((void *)o->effectPack, 1, 0);
+            poemTask->effectPack = (int)File_Load(D_089BD648, 0, 0, -1, 0, 0);
+            EffectSystem_AddPack((void *)poemTask->effectPack, 1, 0);
             if (!EffectSystem_IsOpen()) {
                 EffectSystem_Open();
-                o->ownsEffects = 1;
+                poemTask->ownsEffects = 1;
             }
-            PoemTask_SetState(o->state, D_089BD5C8, 0);
+            PoemTask_SetState(poemTask->state, D_089BD5C8, 0);
         }
     }
 }

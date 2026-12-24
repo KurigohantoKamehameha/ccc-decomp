@@ -11,8 +11,9 @@ struct O {
     void *buf;
 };
 
-extern "C" int MovieTime_Release(O *o)
+extern "C" int MovieTime_Release(void *oArg)
 {
+    O *o = (O *)oArg;
     if (o->buf) {
         R<O> r(o);
         Heap_FreeOrFail(Heap_Get(3), r.p->buf);

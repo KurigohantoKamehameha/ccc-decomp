@@ -17,8 +17,9 @@ struct O {
 
 extern "C" void Surface_Draw(Surface *);
 
-extern "C" void StatusMenu_DrawExtraPanel(O *o)
+extern "C" void StatusMenu_DrawExtraPanel(void *oArg)
 {
+    O *o = (O *)oArg;
     Surface_Draw(&o->a);
     Surface_Draw(&o->b);
     Surface_Draw(&o->c);

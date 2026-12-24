@@ -1,3 +1,4 @@
+struct MyRoomParam;
 struct T {
     int a;
     int b;
@@ -20,10 +21,10 @@ struct O {
     T cur;
 };
 
-extern "C" void MyRoom_SetParam(O *o, const T *v)
+extern "C" void MyRoom_SetParam(void *o, const MyRoomParam *myRoomParam)
 {
-    if (*v != o->cur) {
-        T *c = &o->cur;
-        *c = *v;
+    if (*((const T *)myRoomParam) != ((O *)o)->cur) {
+        T *c = &((O *)o)->cur;
+        *c = *((const T *)myRoomParam);
     }
 }

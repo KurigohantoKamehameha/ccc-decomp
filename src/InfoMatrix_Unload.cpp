@@ -21,7 +21,7 @@ void File_Free(void *);
 void FileRef_Free(struct G *);
 void InfoMatrix_SetState(void *, char *, unsigned int);
 
-void InfoMatrix_Unload(struct InfoMatrix *matrix)
+void InfoMatrix_Unload(InfoMatrix *matrix)
 {
     int i, j;
     if (matrix->openedFromGame == 1)

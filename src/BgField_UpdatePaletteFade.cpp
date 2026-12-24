@@ -16,21 +16,21 @@ static inline int Alpha(int color)
     return color >> 24 & 0xFF;
 }
 
-void BgField_UpdatePaletteFade(BgField *p)
+void BgField_UpdatePaletteFade(BgField *bgField)
 {
     int i, j, k;
     int from, to;
-    if (!p->paletteFadeActive)
+    if (!bgField->paletteFadeActive)
         return;
-    if (p->paletteTime >= p->paletteDuration) {
-        p->paletteFadeActive = 0;
+    if (bgField->paletteTime >= bgField->paletteDuration) {
+        bgField->paletteFadeActive = 0;
         return;
     }
-    from = p->paletteFrom;
-    to = p->paletteTo;
-    p->paletteTime++;
+    from = bgField->paletteFrom;
+    to = bgField->paletteTo;
+    bgField->paletteTime++;
     for (i = 0; i < 5; i++) {
-        BgFieldModel *e = &((BgFieldModel *)p->models)[i];
+        BgFieldModel *e = &((BgFieldModel *)bgField->models)[i];
         if (e && ((int)e->flags) & 1) {
             Group *group = ((Group *)e->model.data);
             TexRef *slots = ((TexRef *)e->model.textures);
@@ -41,8 +41,8 @@ void BgField_UpdatePaletteFade(BgField *p)
                         Rgba *c = (Rgba *)(((Palette *)r->palette)->colors);
                         for (k = 0; k < ((Palette *)r->palette)->count; k++) {
                             c[k].a = (int)((float)(unsigned int)Alpha(from) + (float)(Alpha(to) - Alpha(from)) /
-                                                                                  (float)p->paletteDuration *
-                                                                                  (float)p->paletteTime) &
+                                                                                  (float)bgField->paletteDuration *
+                                                                                  (float)bgField->paletteTime) &
                                      0xFF;
                         }
                     }

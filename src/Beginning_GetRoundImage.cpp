@@ -1,10 +1,11 @@
+struct Beginning;
 extern "C" {
 typedef struct T {
     int pad[3];
     int v[8];
 } T;
 
-int Beginning_GetRoundImage(void *self, int i)
+int Beginning_GetRoundImage(Beginning *self, int i)
 {
     T t;
     int neg, r;

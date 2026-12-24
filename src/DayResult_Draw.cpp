@@ -33,23 +33,23 @@ void Surface_Draw(Inner *);
 void Mob_Draw(void *, int, float, float);
 void DayResult_DrawStats(Obj *);
 
-void DayResult_Draw(Obj *o)
+void DayResult_Draw(void *o)
 {
-    if (SgPack_IsLoaded(o)) {
-        Surface_SetResource(&o->surface, SgPack_GetImage());
+    if (SgPack_IsLoaded((Obj *)o)) {
+        Surface_SetResource(&((Obj *)o)->surface, SgPack_GetImage());
         Vec2W v;
-        LayoutMob_GetPartPosNamed(o->mob, D_08A294C4, &v);
+        LayoutMob_GetPartPosNamed(((Obj *)o)->mob, D_08A294C4, &v);
         v.x -= 136.0f;
-        o->surface.pos = v;
-        Color c = LayoutMob_GetPartColorNamed(o->mob, D_08A294C4);
-        int cur = o->surface.color;
-        o->surface.color =
+        ((Obj *)o)->surface.pos = v;
+        Color c = LayoutMob_GetPartColorNamed(((Obj *)o)->mob, D_08A294C4);
+        int cur = ((Obj *)o)->surface.color;
+        ((Obj *)o)->surface.color =
             (((c.c >> 24) & 0xFF) << 24) | (((cur >> 16) & 0xFF) << 16) | (((cur >> 8) & 0xFF) << 8) | (cur & 0xFF);
-        Surface_Draw(&o->surface);
+        Surface_Draw(&((Obj *)o)->surface);
     }
-    Mob_Draw(((void *)o->mob->layout), 0, 0.0f, 0.0f);
-    if (o->activeState > 0 && o->activeState < 2) {
-        DayResult_DrawStats(o);
+    Mob_Draw(((void *)((Obj *)o)->mob->layout), 0, 0.0f, 0.0f);
+    if (((Obj *)o)->activeState > 0 && ((Obj *)o)->activeState < 2) {
+        DayResult_DrawStats((Obj *)o);
     }
 }
 }

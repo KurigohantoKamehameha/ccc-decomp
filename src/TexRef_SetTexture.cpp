@@ -12,12 +12,13 @@ struct Tex {
     TexHdr *hdr;
 };
 
-extern "C" void TexRef_SetTexture(TexRef *s, Tex *t)
+extern "C" void TexRef_SetTexture(TexRef *texRef, void *tArg)
 {
-    s->texture = t;
-    s->width = t->hdr->w;
-    s->height = t->hdr->h;
-    s->halfWidth = s->width >> 1;
-    s->halfHeight = s->height >> 1;
-    s->flags = 4;
+    Tex *t = (Tex *)tArg;
+    texRef->texture = t;
+    texRef->width = t->hdr->w;
+    texRef->height = t->hdr->h;
+    texRef->halfWidth = texRef->width >> 1;
+    texRef->halfHeight = texRef->height >> 1;
+    texRef->flags = 4;
 }

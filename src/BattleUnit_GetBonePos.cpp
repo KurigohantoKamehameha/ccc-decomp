@@ -1,9 +1,10 @@
 extern "C" {
 #include "game/types.h"
+struct BattleUnit;
 
 extern void BattleUnit_GetEffectMatrix(Mat4 *m, void *a);
 
-void BattleUnit_GetBonePos(void *unit, Vec3 *out)
+void BattleUnit_GetBonePos(BattleUnit *unit, Vec3 *out, int arg2, void *arg3)
 {
     Mat4 m;
     BattleUnit_GetEffectMatrix(&m, unit);

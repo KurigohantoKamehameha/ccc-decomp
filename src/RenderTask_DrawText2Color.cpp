@@ -36,20 +36,20 @@ void RenderTask_ApplyCamera(Mat4A *, B *);
 void Text_DrawTwoColor(float, float, float, float, int, int, const char *, int, unsigned int, unsigned int, int,
     unsigned int, int, int, int, int);
 
-int RenderTask_DrawText2Color(MobLayout *a, B *b)
+int RenderTask_DrawText2Color(MobLayout *mobLayout, void *b)
 {
     int r = 1;
-    if (b->color.b.a) {
+    if (((B *)b)->color.b.a) {
         C c1, c2;
         Mat4A m;
-        memcpy(&m, &b->matrix, sizeof(Mat4A));
-        RenderTask_ApplyCamera(&m, b);
-        c1.u = b->c24.u;
-        c2.u = b->c28.u;
-        c1.b.a = b->color.b.a;
-        c2.b.a = b->color.b.a;
-        Text_DrawTwoColor(m.m[12], m.m[13], b->baseScaleX, b->baseScaleY, -1, -1, b->data, 0, c1.u, c2.u, b->blend,
-            0x200000, a->layer, b->priority, 0, 0);
+        memcpy(&m, &((B *)b)->matrix, sizeof(Mat4A));
+        RenderTask_ApplyCamera(&m, (B *)b);
+        c1.u = ((B *)b)->c24.u;
+        c2.u = ((B *)b)->c28.u;
+        c1.b.a = ((B *)b)->color.b.a;
+        c2.b.a = ((B *)b)->color.b.a;
+        Text_DrawTwoColor(m.m[12], m.m[13], ((B *)b)->baseScaleX, ((B *)b)->baseScaleY, -1, -1, ((B *)b)->data, 0, c1.u, c2.u, ((B *)b)->blend,
+            0x200000, mobLayout->layer, ((B *)b)->priority, 0, 0);
     }
     return r;
 }

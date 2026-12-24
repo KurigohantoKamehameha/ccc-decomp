@@ -9,17 +9,17 @@ extern "C" void TexBank_Free(int);
 extern "C" void Task_Dtor(void *, int);
 extern "C" void Mem_Free(void *);
 
-extern "C" void AreaTitle_Dtor(struct AreaTitle *t, int f)
+extern "C" void AreaTitle_Dtor(AreaTitle *areaTitle, int f)
 {
-    if (t) {
-        t->vtable = (void *)AreaTitle_vtable;
-        Layout_Release(((char *)t + 0x50));
+    if (areaTitle) {
+        areaTitle->vtable = (void *)AreaTitle_vtable;
+        Layout_Release(((char *)areaTitle + 0x50));
         TexBank_Free(0x115);
         ResTable_Remove(0x15);
         LayoutRes_Unload(0x3C);
-        Layout_Delete(((char *)t + 0x50), 2);
-        Task_Dtor(t, 0);
+        Layout_Delete(((char *)areaTitle + 0x50), 2);
+        Task_Dtor(areaTitle, 0);
         if (f & 1)
-            Mem_Free(t);
+            Mem_Free(areaTitle);
     }
 }

@@ -48,15 +48,15 @@ inline Motion *NewPool(int c)
     return r;
 }
 
-extern "C" Res *MotionPak_Load(void *name, unsigned char pooled)
+extern "C" Res *MotionPak_Load(const char *name, unsigned char pooled)
 {
     Res *r;
     if (pooled) {
         r = new (1) Res;
-        r->file = PackFile_Load(name, 0, 0, -1, 0, 0, pooled);
+        r->file = PackFile_Load((void *)name, 0, 0, -1, 0, 0, pooled);
     } else {
         r = new Res;
-        r->file = PackFile_Load(name, 0, 0, -1, 0, 0, 0);
+        r->file = PackFile_Load((void *)name, 0, 0, -1, 0, 0, 0);
     }
     r->n = PackFile_GetCount(r->file);
     if (pooled)

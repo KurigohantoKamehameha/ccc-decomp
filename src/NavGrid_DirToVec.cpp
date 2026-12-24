@@ -1,7 +1,7 @@
 #include "game/vec.h"
 
 extern "C" {
-void NavGrid_DirToVec(struct Vec3 *v, short d)
+void NavGrid_DirToVec(Vec3 *v, short d)
 {
     v->x = 0.0f;
     v->y = 0.0f;

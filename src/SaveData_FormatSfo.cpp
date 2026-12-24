@@ -3,7 +3,6 @@ void SaveData_FormatDetail(unsigned int param_1, unsigned int param_2, unsigned 
 void SaveData_FormatTitle(unsigned int param_1, unsigned int param_2, int param_3);
 
 void SaveData_FormatSfo(int *param_1, int param_2)
-
 {
     int iVar1;
     unsigned char auStack_10[4];

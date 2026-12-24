@@ -5,7 +5,7 @@ extern "C" {
 int LayoutMob_FindPart(struct Mob *, int);
 void Mob_GetPartPos(int, int, struct Vec4 *);
 
-int LayoutMob_GetPartPosNamed(struct Mob *mob, int name, struct Vec4 *out)
+int LayoutMob_GetPartPosNamed(Mob *mob, int name, Vec4 *out)
 {
     struct Vec4 v;
     int i = LayoutMob_FindPart(mob, name);

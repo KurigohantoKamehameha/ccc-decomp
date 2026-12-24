@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+struct LoadWait;
 
 #ifdef __cplusplus
 extern "C" {
@@ -7,13 +8,13 @@ void Task_SetPriority(void *, int);
 extern int g_RootTask;
 extern int LoadWait_vtable;
 
-void *LoadWait_Ctor(void *arg0)
+void *LoadWait_Ctor(LoadWait *loadWait)
 {
-    Task_Ctor(arg0, 0);
-    (*(int **)((char *)arg0 + 0x44)) = &LoadWait_vtable;
-    Task_AddChild(g_RootTask, (int)(arg0));
-    Task_SetPriority(arg0, 7);
-    return arg0;
+    Task_Ctor(loadWait, 0);
+    (*(int **)((char *)loadWait + 0x44)) = &LoadWait_vtable;
+    Task_AddChild(g_RootTask, (int)(loadWait));
+    Task_SetPriority(loadWait, 7);
+    return loadWait;
 }
 
 #ifdef __cplusplus

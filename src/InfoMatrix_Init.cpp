@@ -26,7 +26,7 @@ extern int InfoMatrix_LoadPack_method;
 extern int g_RootTask;
 extern int InfoMatrix_vtable;
 
-void *InfoMatrix_Init(struct InfoMatrix *matrix, int openedFromGame, int arg2)
+void *InfoMatrix_Init(InfoMatrix *matrix, int openedFromGame, int arg2)
 {
     int temp_a2;
     int var_a1;

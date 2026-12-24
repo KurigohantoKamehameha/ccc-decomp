@@ -37,12 +37,12 @@ Sys *BgField_GetLight(void);
 void Shadow_DrawTriangle(Vec3WA *, int, unsigned int);
 }
 
-extern "C" void Shadow_DrawOnGround(Shadow *o, CollisionMesh *g, int *seen, int unused, Act *a, float alpha)
+extern "C" void Shadow_DrawOnGround(Shadow *o, CollisionMesh *collisionMesh, int *seen, int unused, void *a, float alpha)
 {
     Vec3WA v[3];
     Mat4A m;
     Mat4A bias;
-    Vec3WA *pts = ((Vec3WA *)g->vertices);
+    Vec3WA *pts = ((Vec3WA *)collisionMesh->vertices);
     int gx, gz;
     int i, k;
     if (o->texture) {
@@ -60,24 +60,24 @@ extern "C" void Shadow_DrawOnGround(Shadow *o, CollisionMesh *g, int *seen, int 
         Vfpu_Mat4Identity(&m);
         sceGuSetMatrix(2, &m);
         sceGuTexImage(0, 0x40, 0x20, 0x40, o->texture);
-        int px = (int)a->x;
-        int pz = (int)a->z;
-        gx = (int)((float)px - g->originX);
-        gz = (int)((float)pz - g->originZ);
+        int px = (int)((Act *)a)->x;
+        int pz = (int)((Act *)a)->z;
+        gx = (int)((float)px - collisionMesh->originX);
+        gz = (int)((float)pz - collisionMesh->originZ);
         for (i = 0; i < 21; i++) {
             int x = gx + D_08A29888[i].x;
             int z;
             Cell *c;
             if (x < 0)
                 continue;
-            if (x > g->width - 1)
+            if (x > collisionMesh->width - 1)
                 continue;
             z = gz + D_08A29888[i].z;
             if (z < 0)
                 continue;
-            if (z > g->depth - 1)
+            if (z > collisionMesh->depth - 1)
                 continue;
-            c = &((Cell *)g->cells)[z * g->width + gx + D_08A29888[i].x];
+            c = &((Cell *)collisionMesh->cells)[z * collisionMesh->width + gx + D_08A29888[i].x];
             for (k = 0; k < c->n; k++)
                 seen[c->idx[k]] = 0;
         }
@@ -88,17 +88,17 @@ extern "C" void Shadow_DrawOnGround(Shadow *o, CollisionMesh *g, int *seen, int 
                 Cell *c;
                 if (x < 0)
                     continue;
-                if (x > g->width - 1)
+                if (x > collisionMesh->width - 1)
                     continue;
                 z = gz + D_08A29888[i].z;
                 if (z < 0)
                     continue;
-                if (z > g->depth - 1)
+                if (z > collisionMesh->depth - 1)
                     continue;
-                c = &((Cell *)g->cells)[z * g->width + gx + D_08A29888[i].x];
+                c = &((Cell *)collisionMesh->cells)[z * collisionMesh->width + gx + D_08A29888[i].x];
                 for (k = 0; k < c->n; k++) {
                     int id = c->idx[k];
-                    Tri *t = &((Tri *)g->triangles)[id];
+                    Tri *t = &((Tri *)collisionMesh->triangles)[id];
                     if (seen[id] == 0) {
                         int col;
                         seen[id] = 1;

@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+struct IMat;
 
 struct V4 {
     float v[4];
@@ -19,8 +20,9 @@ struct M {
 
 extern "C" float sceVfpuScalarAtan2(float, float);
 
-extern "C" float Mat4_GetPitch(M *m)
+extern "C" float Mat4_GetPitch(IMat *iMat)
 {
+    M *m = (M *)iMat;
     float r;
     float v = m->row(1).z() * m->row(2).y();
     if (v != 1.0f && v != -1.0f)

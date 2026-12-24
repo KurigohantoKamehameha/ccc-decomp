@@ -1,7 +1,8 @@
+struct GalleryScreen;
 extern "C" {
 int Gallery_GetEntry();
 
-unsigned int Gallery_IsEntryAlwaysShown(void)
+unsigned int Gallery_IsEntryAlwaysShown(GalleryScreen *galleryScreen, int arg1, int arg2)
 {
     int iVar1;
 

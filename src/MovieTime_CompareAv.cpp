@@ -20,16 +20,16 @@ inline int GetRange(int d)
     return r;
 }
 
-extern "C" int MovieTime_CompareAv(struct MovieTime *s)
+extern "C" int MovieTime_CompareAv(MovieTime *movieTime)
 {
     int x, y, r;
-    if (!((void *)s->audio))
+    if (!((void *)movieTime->audio))
         r = 1;
-    else if (!MovieAudio_GetCount(((void *)s->audio)) || !MovieVideo_GetCount(((void *)s->video)))
+    else if (!MovieAudio_GetCount(((void *)movieTime->audio)) || !MovieVideo_GetCount(((void *)movieTime->video)))
         r = 1;
     else {
-        MovieAudio_GetTime(((void *)s->audio), &x);
-        MovieVideo_GetTime(((void *)s->video), &y);
+        MovieAudio_GetTime(((void *)movieTime->audio), &x);
+        MovieVideo_GetTime(((void *)movieTime->video), &y);
         r = GetRange(x - y);
     }
     return r;

@@ -40,7 +40,7 @@ Color LayoutMob_GetPartColorNamed(void *, const char *);
 void Surface_SetResource(Surf *, int);
 }
 
-extern "C" void DungeonHud_DrawSgIcons(Obj *o)
+extern "C" void DungeonHud_DrawSgIcons(Obj *dungeonHud)
 {
     R s;
     s = SgList_GetCurrent();
@@ -54,17 +54,17 @@ extern "C" void DungeonHud_DrawSgIcons(Obj *o)
     }
     int n = s.n;
     Pos2W p(0.0f, 0.0f);
-    LayoutMob_GetPartPosNamed(o->statusMob, D_08A29414, &p);
-    Color c = LayoutMob_GetPartColorNamed(o->statusMob, D_08A29414);
+    LayoutMob_GetPartPosNamed(dungeonHud->statusMob, D_08A29414, &p);
+    Color c = LayoutMob_GetPartColorNamed(dungeonHud->statusMob, D_08A29414);
 
-    for (int i = 0; i < sizeof(o->items) / sizeof(o->items[0]); i++) {
+    for (int i = 0; i < sizeof(dungeonHud->items) / sizeof(dungeonHud->items[0]); i++) {
         if (i < n)
-            Surface_SetResource(&o->items[i], 0x100015);
+            Surface_SetResource(&dungeonHud->items[i], 0x100015);
         else
-            Surface_SetResource(&o->items[i], 0x100014);
-        o->items[i].SetPos(p);
-        o->items[i].SetColor(c.word);
-        o->items[i].v1();
+            Surface_SetResource(&dungeonHud->items[i], 0x100014);
+        dungeonHud->items[i].SetPos(p);
+        dungeonHud->items[i].SetColor(c.word);
+        dungeonHud->items[i].v1();
         p.x += 13.0f;
     }
     SgEntry_Dtor(&s, 2);

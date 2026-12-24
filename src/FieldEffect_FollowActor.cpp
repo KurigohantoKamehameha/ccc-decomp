@@ -27,7 +27,7 @@ static inline int check_flags(struct Effect *a0, struct Actor *p1)
     return flag;
 }
 
-int FieldEffect_FollowActor(struct Effect *a0, struct Actor *a1)
+int FieldEffect_FollowActor(Effect *a0, Actor *a1)
 {
     struct Actor *p1 = a1;
     int flag = check_flags(a0, p1);

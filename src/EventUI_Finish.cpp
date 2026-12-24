@@ -7,7 +7,7 @@ struct V {
 
 extern "C" void EventUI_SetParam(void *, struct V *);
 
-extern "C" void EventUI_Finish(struct EventUI *event)
+extern "C" void EventUI_Finish(EventUI *event)
 {
     struct V t;
     t.v = event->params.shown;

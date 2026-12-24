@@ -26,8 +26,7 @@ template <class T> static inline T *KeyAt(void *keys, unsigned int i)
     return (T *)keys + i;
 }
 
-extern "C" void Mob_FindKeys(
-    Mob *s, Track *track, int idx, void **prev, void **next, int time, int *prevOffset, int *nextOffset)
+extern "C" void Mob_FindKeys(Mob *s, Track *track, int idx, void *prev, void *next, int time, int *prevOffset, int *nextOffset)
 {
     int i;
     void *a = 0, *b = 0;
@@ -75,8 +74,8 @@ extern "C" void Mob_FindKeys(
             a = k;
         }
     }
-    *prev = a;
-    *next = b;
+    *((void **)prev) = a;
+    *((void **)next) = b;
     *prevOffset = a0;
     *nextOffset = b0;
 }

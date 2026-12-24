@@ -6,7 +6,7 @@ struct S1 {
 extern "C" S1 *Gallery_GetEntry();
 extern "C" int Gallery_CheckEntryFlags(int, S1 *);
 
-extern "C" int Gallery_GetEntryPath(int p0)
+extern "C" int Gallery_GetEntryPath(int p0, int arg1, int arg2)
 {
     S1 *r0 = Gallery_GetEntry();
     int r1 = Gallery_CheckEntryFlags(p0, r0);

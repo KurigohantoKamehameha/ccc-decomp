@@ -4,8 +4,7 @@ int At3_Shutdown();
 int SeVoice_Shutdown();
 int sceWaveExit();
 
-int SoundSystem_Shutdown(void)
-
+int SoundSystem_Shutdown(int arg0, int arg1, int arg2, int arg3)
 {
     int iVar1;
 

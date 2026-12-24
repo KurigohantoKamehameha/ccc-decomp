@@ -4,7 +4,8 @@ extern "C" {
 #include "game/chara_pack_entry.h"
 #include "game/game_flags.h"
 
-typedef struct {
+typedef struct Link
+{
     char p[0xC];
     Actor *actor;
 } Link;

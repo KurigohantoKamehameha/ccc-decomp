@@ -17,7 +17,6 @@ void sceGuTexOffset(float u, float v);
 int sceGuTexWrap(...);
 
 void Gfx_ResetState(void)
-
 {
     sceGuEnable(4);
     sceGuScissor(0, 0, 0x1e0, 0x110);

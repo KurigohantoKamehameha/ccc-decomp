@@ -6,8 +6,9 @@ struct S1 {
     float value;
 };
 
-extern "C" int FieldEffect_UpdateTimeScale(Effect *p0, S1 *p1)
+extern "C" int FieldEffect_UpdateTimeScale(Effect *p0, void *p1Arg)
 {
+    S1 *p1 = (S1 *)p1Arg;
     p0->timeScale = p1->value;
     return 0x1;
 }

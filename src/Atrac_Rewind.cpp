@@ -1,6 +1,7 @@
 #include "game/atrac.h"
 
-typedef struct {
+typedef struct BufInfo
+{
     unsigned char *writePos;
     unsigned int writableByte;
     unsigned int minWriteByte;

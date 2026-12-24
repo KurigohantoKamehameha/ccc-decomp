@@ -1,3 +1,3 @@
-extern "C" void MainMenu_CloseStub(void)
+extern "C" void MainMenu_CloseStub(void *arg0)
 {
 }

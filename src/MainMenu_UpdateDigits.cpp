@@ -4,7 +4,8 @@
 #include "game/save.h"
 
 extern "C" {
-typedef union {
+typedef union Opacity
+{
     unsigned int word;
 
     struct {

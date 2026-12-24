@@ -4,7 +4,7 @@ extern "C" char Title_vtable[1];
 extern "C" void FileBuf_Dtor(void *, int);
 extern "C" void Title_DeleteEffects(void *);
 
-extern "C" void Title_Dtor(struct Title *title, int f)
+extern "C" void Title_Dtor(Title *title, int f)
 {
     if (title) {
         title->vtable = (void *)Title_vtable;

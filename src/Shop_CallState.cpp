@@ -1,8 +1,9 @@
+struct Menu;
 struct O;
 typedef void (O::*Fn)();
 
-extern "C" void Shop_CallState(const Fn *f, O *o)
+extern "C" void Shop_CallState(const void *f, Menu *o)
 {
-    if (*f)
-        (o->**f)();
+    if (*((const Fn *)f))
+        (((O *)o)->**((const Fn *)f))();
 }

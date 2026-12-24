@@ -3,7 +3,7 @@ extern "C" {
 #endif
 int FieldMap_RestoreBloom(int, int, int);
 
-void BattleEffectLoader_RestoreFieldBloom(int arg0, int arg1)
+void BattleEffectLoader_RestoreFieldBloom(int arg0, int arg1, int arg2)
 {
     int temp_a0;
     int temp_a1;

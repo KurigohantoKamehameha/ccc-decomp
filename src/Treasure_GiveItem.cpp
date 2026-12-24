@@ -8,7 +8,6 @@ int Treasure_SetTextVars(...);
 int Treasure_GetMessageKind(...);
 
 unsigned int Treasure_GiveItem(unsigned int param_1, unsigned int param_2, unsigned int param_3)
-
 {
     int zv_ = 0;
     int iVar1;

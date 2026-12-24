@@ -1,7 +1,8 @@
 #include "game/save.h"
+struct EventRes;
 
 extern "C" {
-int EventRes_GetServantPakId(int unused, int base, int n)
+int EventRes_GetServantPakId(EventRes *unused, int base, int n)
 {
     int r = -1;
     int k = n;

@@ -9,24 +9,24 @@ void Pak_ReleaseByName(char *);
 void Pak_Release(char *);
 void EventRes_ClearName(EventRes *, char *);
 
-void EventRes_ReleaseAllPaks(EventRes *o)
+void EventRes_ReleaseAllPaks(EventRes *eventRes)
 {
     char p1[256], p2[256];
     int i;
     for (i = 0; i < 15; i++) {
-        if (strlen(o->files2[i].name)) {
+        if (strlen(eventRes->files2[i].name)) {
             memset(p1, 0, 0xFF);
-            sprintf(p1, D_089BD700, o->files2[i].name);
+            sprintf(p1, D_089BD700, eventRes->files2[i].name);
             Pak_ReleaseByName(p1);
             Pak_Release(p1);
-            EventRes_ClearName(o, o->files2[i].name);
+            EventRes_ClearName(eventRes, eventRes->files2[i].name);
         }
-        if (strlen(o->files[i].name)) {
+        if (strlen(eventRes->files[i].name)) {
             memset(p2, 0, 0xFF);
-            sprintf(p2, D_089BD700, o->files[i].name);
+            sprintf(p2, D_089BD700, eventRes->files[i].name);
             Pak_ReleaseByName(p2);
             Pak_Release(p2);
-            EventRes_ClearName(o, o->files[i].name);
+            EventRes_ClearName(eventRes, eventRes->files[i].name);
         }
     }
 }

@@ -15,7 +15,7 @@ void Task_AddChild(void *, struct OptionMenu *);
 void Task_SetPriority(struct OptionMenu *, int);
 void OptionMenu_SetState(void *, char *, void *);
 
-struct OptionMenu *OptionMenu_Ctor(struct OptionMenu *menu, int k)
+OptionMenu *OptionMenu_Ctor(OptionMenu *menu, int k)
 {
     Task_Ctor(menu, 0);
     menu->vtable = OptionMenu_vtable;

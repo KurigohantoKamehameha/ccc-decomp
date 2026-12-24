@@ -5,9 +5,9 @@ extern "C" float Motion_GetLength(int);
 extern "C" void Model_Update(void *);
 #define MIN(a, b) ((a) <= (b) ? (a) : (b))
 
-extern "C" void BgField_PlayModel(BgField *m, int i, bool on)
+extern "C" void BgField_PlayModel(BgField *bgField, int i, bool on)
 {
-    BgFieldModel *e = &((BgFieldModel *)m->models)[i];
+    BgFieldModel *e = &((BgFieldModel *)bgField->models)[i];
     if (e == 0 || !(e->flags & 1))
         return;
     if (((int)e->model.motion) != 0) {

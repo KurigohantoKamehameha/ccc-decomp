@@ -36,14 +36,14 @@ static inline void SetPos(Model *m, const Vec3View *v)
     }
 }
 
-extern "C" void FieldObj_SetPos(FieldObj *o, Vec3View v)
+extern "C" void FieldObj_SetPos(FieldObj *fieldObj, Vec3View v)
 {
-    if (((Handle *)o->vars)->model) {
-        (*(Vec3View *)&o->moveFrom) = (*(Vec3View *)&o->moveTo) = Vec3View(0.0f, 0.0f, 0.0f);
-        o->moveTime = 0;
-        o->moveDuration = 0;
-        Model *m = ((Handle *)o->vars)->model;
-        (*(Vec3View *)&o->position) = v;
+    if (((Handle *)fieldObj->vars)->model) {
+        (*(Vec3View *)&fieldObj->moveFrom) = (*(Vec3View *)&fieldObj->moveTo) = Vec3View(0.0f, 0.0f, 0.0f);
+        fieldObj->moveTime = 0;
+        fieldObj->moveDuration = 0;
+        Model *m = ((Handle *)fieldObj->vars)->model;
+        (*(Vec3View *)&fieldObj->position) = v;
         SetPos(m, &v);
         Model_BuildMatrix(m);
     }

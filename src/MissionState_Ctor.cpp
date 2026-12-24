@@ -2,10 +2,10 @@
 
 extern "C" MethodPtr D_089B7DB4;
 
-extern "C" struct ScreenState *MissionState_Ctor(struct ScreenState *s)
+extern "C" ScreenState *MissionState_Ctor(ScreenState *screenState)
 {
-    s->current = D_089B7DB4;
-    s->previous = D_089B7DB4;
-    s->phase = 0;
-    return s;
+    screenState->current = D_089B7DB4;
+    screenState->previous = D_089B7DB4;
+    screenState->phase = 0;
+    return screenState;
 }

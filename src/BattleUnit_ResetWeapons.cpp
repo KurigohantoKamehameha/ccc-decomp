@@ -7,7 +7,7 @@ void Actor_SetHands(Actor *, int, int, int);
 void Actor_SelectFace(Actor *, int);
 int Chara_GetKind(Actor *);
 
-void BattleUnit_ResetWeapons(BattleUnit *unit)
+void BattleUnit_ResetWeapons(BattleUnit *unit, int arg1)
 {
     BattleUnit *unitValue = unit;
     BattleUnit *unitValueValue = unitValue;

@@ -1,6 +1,6 @@
 extern "C" int LoadScreen_SetMode(int);
 
-extern "C" int LoadWait_ShowScreen(void)
+extern "C" void LoadWait_ShowScreen(void *arg0)
 {
-    return LoadScreen_SetMode(1);
+    LoadScreen_SetMode(1);
 }

@@ -2,16 +2,19 @@
 #include "game/layout.h"
 
 extern "C" {
-typedef struct {
+typedef struct Request
+{
     int a, b, c, d, e, f, g;
     unsigned char mode, active;
 } Request;
 
-typedef struct {
+typedef struct Pair
+{
     int a, b;
 } Pair;
 
-typedef struct {
+typedef struct State
+{
     char pad[0x50];
     Layout layout;
     Vec2A point;

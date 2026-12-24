@@ -1,8 +1,9 @@
+struct SvtSelect;
 struct O;
 typedef void (O::*Fn)();
 
-extern "C" void SvtSelect_CallState(const Fn *f, O *o)
+extern "C" void SvtSelect_CallState(const SvtSelect *svtSelect, SvtSelect *svtSelect2)
 {
-    if (*f)
-        (o->**f)();
+    if (*((const Fn *)svtSelect))
+        (((O *)svtSelect2)->**((const Fn *)svtSelect))();
 }

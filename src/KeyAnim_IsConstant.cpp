@@ -1,6 +1,6 @@
 #include "game/key_anim.h"
 
-extern "C" int KeyAnim_IsConstant(KeyAnim *p0)
+extern "C" int KeyAnim_IsConstant(KeyAnim *keyAnim)
 {
-    return ((unsigned int)(p0->flags & 0x10) >> 4);
+    return ((unsigned int)(keyAnim->flags & 0x10) >> 4);
 }

@@ -6,7 +6,7 @@
 extern "C" {
 extern EffectSlot g_EffectSlots[0x24];
 
-Effect *EffectSlots_GetByActor(int a, int nth)
+Effect *EffectSlots_GetByActor(int a, int nth, int arg2, int arg3)
 {
     int n = 0;
     Effect *r = 0;

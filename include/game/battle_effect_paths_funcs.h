@@ -1,0 +1,19 @@
+#ifndef GAME_BATTLE_EFFECT_PATHS_FUNCS_H
+#define GAME_BATTLE_EFFECT_PATHS_FUNCS_H
+
+struct BattleEffectPath;
+struct BattleEffectPaths;
+
+extern "C" {
+BattleEffectPaths *BattleEffectPaths_Ctor(BattleEffectPaths *paths);
+BattleEffectPath *BattleEffectPaths_GetCommon(BattleEffectPaths *paths);
+const char *BattleEffectPaths_GetCommonPak(void *sArg);
+char *BattleEffectPaths_GetUnit(BattleEffectPaths *paths, int index);
+void *BattleEffectPaths_GetVsPak(void *sArg);
+BattleEffectPath *BattleEffectPaths_GetVsPath(BattleEffectPaths *paths);
+int BattleEffectPaths_SetCommon(BattleEffectPaths *paths, const char *name);
+void BattleEffectPaths_SetUnit(BattleEffectPaths *battleEffectPaths, int p1, int p2);
+int BattleEffectPaths_SetVs(BattleEffectPaths *paths, const char *name);
+}
+
+#endif

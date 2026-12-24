@@ -3,13 +3,13 @@
 #include "game/bg_field.h"
 extern "C" int BgField_DrawFadedParts(int);
 
-extern "C" void BgField_DrawFadedPass(BgField *p0)
+extern "C" void BgField_DrawFadedPass(BgField *bgField)
 {
     int r0 = CharaRes_AllReady();
     if (r0 == 0) {
         return;
     }
-    if (p0->map == 0) {
+    if (bgField->map == 0) {
         return;
     }
     int r1 = Field_HasFlag(0x8000);

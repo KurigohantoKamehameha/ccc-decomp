@@ -3,7 +3,7 @@
 #include "game/logo.h"
 extern "C" char Logo_vtable[1];
 
-extern "C" void Logo_Dtor(struct Logo *logo, int f)
+extern "C" void Logo_Dtor(Logo *logo, int f)
 {
     if (logo) {
         logo->vtable = Logo_vtable;

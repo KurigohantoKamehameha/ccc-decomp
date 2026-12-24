@@ -1,19 +1,19 @@
 #include "game/layout_funcs.h"
 
-extern "C" LayoutPart *LayoutPart_Ctor(LayoutPart *p)
+extern "C" LayoutPart *LayoutPart_Ctor(LayoutPart *layoutPart)
 {
     int none = -1;
-    p->x = 0.0f;
-    p->y = 0.0f;
-    p->z = 0.0f;
-    p->image = none;
-    p->flags = 0;
-    p->f24 = none;
-    p->alphaStep = 0;
-    p->startColor.word = none;
-    p->color.word = none;
-    p->targetColor.word = none;
-    p->maxAlpha = 0xFF;
-    p->minAlpha = 0;
-    return p;
+    layoutPart->x = 0.0f;
+    layoutPart->y = 0.0f;
+    layoutPart->z = 0.0f;
+    layoutPart->image = none;
+    layoutPart->flags = 0;
+    layoutPart->f24 = none;
+    layoutPart->alphaStep = 0;
+    layoutPart->startColor.word = none;
+    layoutPart->color.word = none;
+    layoutPart->targetColor.word = none;
+    layoutPart->maxAlpha = 0xFF;
+    layoutPart->minAlpha = 0;
+    return layoutPart;
 }

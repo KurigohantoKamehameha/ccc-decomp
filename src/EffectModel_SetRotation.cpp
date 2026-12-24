@@ -2,8 +2,7 @@
 
 extern "C" int sceVfpuMemcpy(int, int, int);
 
-extern "C" int EffectModel_SetRotation(EffectModel *p0, int p1)
+extern "C" void EffectModel_SetRotation(EffectModel *effectModel, Mat44A *p1)
 {
-    int r0 = sceVfpuMemcpy((((int)p0->model) + 576), p1, 0x40);
-    return r0;
+    sceVfpuMemcpy((((int)effectModel->model) + 576), (int)p1, 0x40);
 }

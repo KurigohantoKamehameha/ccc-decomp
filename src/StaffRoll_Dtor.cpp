@@ -6,7 +6,7 @@ extern "C" void Task_Dtor(void *, int);
 extern "C" void StaffRollState_Dtor(void *, int);
 extern "C" void Mem_Free(void *);
 
-extern "C" void StaffRoll_Dtor(struct StaffRoll *roll, int f)
+extern "C" void StaffRoll_Dtor(StaffRoll *roll, int f)
 {
     if (roll) {
         roll->vtable = (void *)StaffRoll_vtable;

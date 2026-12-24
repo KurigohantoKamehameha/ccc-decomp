@@ -1,6 +1,6 @@
 #include "game/poem_task.h"
 
-extern "C" void PoemTask_SetPhase(PoemTask *s, int x)
+extern "C" void PoemTask_SetPhase(PoemTask *poemTask, int x)
 {
-    s->phase = x;
+    poemTask->phase = x;
 }

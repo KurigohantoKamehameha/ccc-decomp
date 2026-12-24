@@ -1,0 +1,80 @@
+#ifndef GAME_OSIOKI_FUNCS_H
+#define GAME_OSIOKI_FUNCS_H
+
+struct MethodPtr;
+struct Osioki;
+struct OsiokiProperty;
+struct OsiokiScreen;
+struct OsiokiValue;
+struct Screen;
+struct ScreenState;
+struct ScreenStateRef;
+struct SelectionScreen;
+
+extern "C" {
+void Osioki_ApplyDamage(Osioki *osioki, int n, int arg2);
+void Osioki_CallState(const void *f, void *o);
+void Osioki_Close(int arg0, int arg1, int arg2, int arg3);
+void Osioki_CreateEffect(Osioki *osioki, int kind, int arg2);
+void *Osioki_Ctor(void *oArg, int k);
+void Osioki_Damage(int p0);
+void Osioki_DeleteEffect(Osioki *osioki);
+void Osioki_Draw(Osioki *osioki);
+void Osioki_Dtor(Osioki *osioki, int f);
+void Osioki_EndEffect(void);
+int Osioki_Finish(int a, int b, int c, int d);
+void Osioki_GetCharaCode(Osioki *osioki, int arg1);
+int Osioki_GetChoice(void);
+int Osioki_GetHp(void);
+int Osioki_GetModeDone(void *sArg);
+int Osioki_IsBusy(void);
+int Osioki_IsDamageDone(void);
+void Osioki_IsDamageMotionDone(Osioki *osioki);
+void Osioki_IsHpMotionDone(Osioki *osioki);
+int Osioki_IsModeDone(void);
+int Osioki_IsMotionDone(void);
+int Osioki_IsReady(void);
+int Osioki_IsValidMode(int p0);
+int Osioki_IsValidStage(int k);
+void Osioki_LoadAssets(Osioki *osioki);
+void Osioki_LoadPack(Osioki *osioki);
+void *Osioki_MakeDatPath(Osioki *osioki, int arg1);
+char *Osioki_MakePakPath(Osioki *osioki, int unused, unsigned char alternate);
+void *Osioki_MakeTxbPath(Osioki *osioki, int arg1);
+bool Osioki_Open(int a);
+void Osioki_PlayEffect(int kind);
+void Osioki_PlayMotion12(Osioki *osioki);
+void Osioki_PlayMotion14(Osioki *osioki);
+void Osioki_SetMode(int kind, int p1, int p2, int p3);
+void Osioki_SetParam(OsiokiProperty *osiokiProperty, const OsiokiValue *osiokiValue);
+void Osioki_SetPhase(ScreenState *screenState, int x);
+void Osioki_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force);
+void Osioki_ShowLayouts(unsigned char a);
+void Osioki_ShowOneChoice(Osioki *osioki);
+void Osioki_ShowTwoChoices(Osioki *osioki);
+void Osioki_Start(void);
+void Osioki_StartClose(Osioki *osioki);
+void Osioki_StartMode(Osioki *osioki, int kind, int modeStep, int b, int c, int arg5, int arg6);
+void Osioki_StartMotion12(void);
+void Osioki_StartMotion14(void);
+int Osioki_StateRefEquals(void *arg0, const MethodPtr *methodPtr);
+void Osioki_StaticInit(void);
+int Osioki_ToggleLayoutFlags(Osioki *osioki, int p1);
+int Osioki_UpdateChoice(Osioki *osioki);
+void Osioki_UpdateClose(Osioki *osioki);
+void Osioki_UpdateMain(Osioki *menu);
+void Osioki_UpdateMode0(OsiokiScreen *screen);
+void Osioki_UpdateMode1(OsiokiScreen *screen);
+void Osioki_UpdateMode10(OsiokiScreen *screen);
+void Osioki_UpdateMode11(Osioki *osioki);
+void Osioki_UpdateMode12(OsiokiScreen *screen);
+void Osioki_UpdateMode2(OsiokiScreen *screen);
+void Osioki_UpdateMode3(OsiokiScreen *screen);
+void Osioki_UpdateMode4(Osioki *screen, int b, int c, int d);
+void Osioki_UpdateMode9(OsiokiScreen *screen);
+void Osioki_UpdateOneChoice(Screen *screen);
+void Osioki_UpdateOpen(Osioki *osioki);
+void Osioki_UpdateTwoChoices(SelectionScreen *screen);
+}
+
+#endif

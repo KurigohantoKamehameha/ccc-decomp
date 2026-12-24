@@ -5,7 +5,7 @@ void *memcpy(void *, const void *, unsigned int);
 void Vfpu_Mat4Identity(struct Mat4 *);
 void Vfpu_Mat4Mul(struct Mat4 *, struct Mat4 *, struct Mat4 *);
 
-void Actor_GetWorldMatrix(struct Mat4 *out, Actor *actor)
+void Actor_GetWorldMatrix(Mat4 *out, Actor *actor)
 {
     struct Mat4 m;
     struct Vec4 s;

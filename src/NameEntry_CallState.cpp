@@ -1,8 +1,9 @@
+struct NameEntry;
 struct O;
 typedef void (O::*Fn)();
 
-extern "C" void NameEntry_CallState(const Fn *f, O *o)
+extern "C" void NameEntry_CallState(const void *f, NameEntry *nameEntry)
 {
-    if (*f)
-        (o->**f)();
+    if (*((const Fn *)f))
+        (((O *)nameEntry)->**((const Fn *)f))();
 }

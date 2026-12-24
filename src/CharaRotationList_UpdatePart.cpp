@@ -2,14 +2,16 @@
 #include "game/chara_rotation_list.h"
 
 extern "C" {
-typedef struct {
+typedef struct RotationList
+{
     int id;
     CharaRotation *entries;
     int count;
     unsigned char active;
 } RotationList;
 
-typedef struct {
+typedef struct Part
+{
     char pad[0xE0];
     short id;
 } Part;

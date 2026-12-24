@@ -1,11 +1,13 @@
 extern "C" {
-typedef struct {
+typedef struct Group
+{
     short offset;
     signed char last;
     signed char group;
 } Group;
 
-typedef struct {
+typedef struct Cue
+{
     short flags;
     short id;
     short cue;

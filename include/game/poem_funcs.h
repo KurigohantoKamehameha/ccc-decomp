@@ -1,0 +1,31 @@
+#ifndef GAME_POEM_FUNCS_H
+#define GAME_POEM_FUNCS_H
+
+struct Poem;
+struct PoemTask;
+struct Vec2W;
+
+extern "C" {
+void Poem_Close(void);
+void Poem_Detach(void);
+int Poem_Draw(int p0);
+void Poem_Dtor(void *s, unsigned int flags);
+void Poem_GetLightPos(Vec2W *out, int a);
+void Poem_GetPartPos(Vec2W *out, void *oArg, int name);
+int Poem_GetTextId(Poem *poem);
+void Poem_InitGlobal(void);
+int Poem_IsDone(void);
+int Poem_IsOpen(void);
+void Poem_LoadAssets(Poem *o);
+void Poem_LoadAssets2(PoemTask *poemTask);
+void *Poem_MakeDatPath(Poem *p0);
+void *Poem_MakeMobPath(Poem *p0);
+void *Poem_MakeTxbPath(Poem *p0);
+bool Poem_Open(void);
+void Poem_Start(int a);
+void Poem_Unload(void *arg0);
+void Poem_Update(Poem *o);
+void Poem_UpdateLight(Poem *o);
+}
+
+#endif

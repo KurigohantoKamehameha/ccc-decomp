@@ -7,7 +7,7 @@ unsigned int Table_NewRowOrFail(int *param_1, unsigned int param_2, int param_3)
     int new_var;
     void *pvVar1;
     if ((((*param_1) == 0) || (((unsigned int)param_1[1]) <= param_2)) ||
-        ((pvVar1 = Mem_NewArray(param_3 << 2), pvVar1 == ((void *)0x0)))) {
+        ((pvVar1 = Mem_NewArray(param_3 << 2), pvVar1 == (void *)0x0))) {
         return 0;
     }
     *((void **)((*param_1) + (param_2 * 8))) = pvVar1;

@@ -2,8 +2,7 @@
 
 extern "C" int sceVfpuMemcpy(int, int, int);
 
-extern "C" int EffectModel_SetPosition(EffectModel *p0, int p1)
+extern "C" void EffectModel_SetPosition(EffectModel *effectModel, Vec3 *p1)
 {
-    int r0 = sceVfpuMemcpy((((int)p0->model) + 640), p1, 0xC);
-    return r0;
+    sceVfpuMemcpy((((int)effectModel->model) + 640), (int)p1, 0xC);
 }

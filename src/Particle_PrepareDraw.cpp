@@ -1,4 +1,5 @@
 #include "game/color.h"
+struct Particle;
 
 union Color {
     int value;
@@ -37,13 +38,13 @@ int ColorAnim_GetColor(Mat *, V4 *);
 float Particle_BuildMatrix(Obj *, Sub *, int);
 void EffectModel_SetVisible(int, int);
 
-void Particle_PrepareDraw(Obj *o)
+void Particle_PrepareDraw(Particle *particle)
 {
     Sub *s = 0;
-    s = ParticlePool_GetMatrix(o->node);
+    s = ParticlePool_GetMatrix(((Obj *)particle)->node);
     Color c;
     signed char x, y, z;
-    c.value = ColorAnim_GetColor((Mat *)o->colorAnim, g_EffectRenderContext.color);
+    c.value = ColorAnim_GetColor((Mat *)((Obj *)particle)->colorAnim, g_EffectRenderContext.color);
     signed char *d = 0;
     d = (signed char *)&s->color;
     x = c.c[0];
@@ -54,14 +55,14 @@ void Particle_PrepareDraw(Obj *o)
     d[2] = z;
     x = c.c[3];
     d[3] = x;
-    o->visible = s->color.a != 0;
-    if (g_EffectRenderContext.forceVisible || o->visible)
-        s->radius = Particle_BuildMatrix(o, s, 0);
-    if (g_EffectRenderContext.mode == 2 && o->model) {
-        if (!o->hidden)
-            EffectModel_SetVisible(o->model, o->visible);
+    ((Obj *)particle)->visible = s->color.a != 0;
+    if (g_EffectRenderContext.forceVisible || ((Obj *)particle)->visible)
+        s->radius = Particle_BuildMatrix((Obj *)particle, s, 0);
+    if (g_EffectRenderContext.mode == 2 && ((Obj *)particle)->model) {
+        if (!((Obj *)particle)->hidden)
+            EffectModel_SetVisible(((Obj *)particle)->model, ((Obj *)particle)->visible);
         else
-            EffectModel_SetVisible(o->model, 0);
+            EffectModel_SetVisible(((Obj *)particle)->model, 0);
     }
 }
 }

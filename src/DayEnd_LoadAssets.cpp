@@ -15,7 +15,6 @@ int DayEnd_SetState(...);
 extern int g_DayEndPos[2];
 
 void DayEnd_LoadAssets(int param_1)
-
 {
     int iVar1;
 

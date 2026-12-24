@@ -46,7 +46,7 @@ static inline void Pos(TexColorVertex *v, float x, float y, float z)
     v->z = z;
 }
 
-void Particle_DrawBurst(Particle *e, Emitter *o)
+void Particle_DrawBurst(Particle *e, Emitter *o, int arg2)
 {
     Mat44A m0, m1, m2, world;
     Vec3 size, pos, scr, half;

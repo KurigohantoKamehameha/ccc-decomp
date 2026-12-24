@@ -5,7 +5,8 @@ struct S {
     char v[4];
 };
 
-extern "C" void Flag_GetObject(S *s)
+extern "C" void Flag_GetObject(void *sArg)
 {
+    S *s = (S *)sArg;
     Flag_Get((int)(s->v));
 }

@@ -2,8 +2,7 @@ extern "C" {
 void Model_GetWorldMatrixById(int param_1, unsigned int param_2, unsigned int param_3);
 unsigned int *sceVfpuMemcpy(unsigned int *param_1, unsigned int *param_2, unsigned int param_3);
 
-unsigned int Bone_GetPosition(unsigned int *param_1, unsigned int param_2, unsigned int param_3)
-
+unsigned int Bone_GetPosition(unsigned int *param_1, unsigned int param_2, unsigned int param_3, int arg3)
 {
     unsigned char auStack_50[48];
     unsigned char auStack_20[16];

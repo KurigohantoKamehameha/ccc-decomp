@@ -5,7 +5,7 @@ int KeyAnim_IsConstant(void *);
 void Emitter_SpawnFromParent(struct Emitter *);
 void Emitter_SpawnParticles(struct Emitter *);
 
-void Emitter_UpdateSpawn(struct Emitter *o)
+void Emitter_UpdateSpawn(Emitter *o)
 {
     if (KeyAnim_IsConstant(((char *)&o->rate)) && o->rate.count == 0) {
         o->flags &= ~2;

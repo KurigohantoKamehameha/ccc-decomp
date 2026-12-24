@@ -1,0 +1,11 @@
+#ifndef GAME_FRAME_FUNCS_H
+#define GAME_FRAME_FUNCS_H
+
+extern "C" {
+int Frame_Begin(void);
+void Frame_End(void);
+void Frame_Run(void);
+void Frame_SetEffectsBeforeUi(unsigned char x);
+}
+
+#endif

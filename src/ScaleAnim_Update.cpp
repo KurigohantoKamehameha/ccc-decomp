@@ -11,19 +11,19 @@ void ScaleAnim_Interpolate(struct ScaleKeyAnim *, struct Vec3 *, int, int, void 
 void Vfpu_Vec3Mul(struct Vec3 *, struct Vec3 *, struct Vec3 *);
 float ScaleKeys_GetScale(int);
 
-void ScaleAnim_Update(struct ScaleKeyAnim *o, int k)
+void ScaleAnim_Update(ScaleKeyAnim *scaleKeyAnim, int k)
 {
-    void *e = KeyAnim_Advance(o, k, 0x14, g_ParticleStep);
+    void *e = KeyAnim_Advance(scaleKeyAnim, k, 0x14, g_ParticleStep);
     float f;
     if (!e)
         return;
-    f = KeyAnim_GetRatio(o, k, 0x14);
+    f = KeyAnim_GetRatio(scaleKeyAnim, k, 0x14);
     if (f == 0.0f)
         return;
-    ScaleAnim_Interpolate(o, &o->baseScale, k, 0x14, e, f);
-    if (o->flags & 8)
-        Vfpu_Vec3Mul(&o->baseScale, &o->baseScale, &o->scale);
-    if (o->flags & 4)
-        Vfpu_Vec3Scale(&o->baseScale, &o->baseScale, ScaleKeys_GetScale(k));
+    ScaleAnim_Interpolate(scaleKeyAnim, &scaleKeyAnim->baseScale, k, 0x14, e, f);
+    if (scaleKeyAnim->flags & 8)
+        Vfpu_Vec3Mul(&scaleKeyAnim->baseScale, &scaleKeyAnim->baseScale, &scaleKeyAnim->scale);
+    if (scaleKeyAnim->flags & 4)
+        Vfpu_Vec3Scale(&scaleKeyAnim->baseScale, &scaleKeyAnim->baseScale, ScaleKeys_GetScale(k));
 }
 }

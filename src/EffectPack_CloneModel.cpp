@@ -2,7 +2,6 @@ extern "C" {
 int EffectModel_Clone();
 
 unsigned int EffectPack_CloneModel(int param_1, int param_2)
-
 {
     unsigned int uVar1;
 

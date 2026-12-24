@@ -43,7 +43,7 @@ enum {
     PREV
 };
 
-void Sg_UpdateSelect(Sg *menu)
+void Sg_UpdateSelect(Sg *menu, int arg1)
 {
     SgParams cur = menu->params;
     switch (menu->state.phase) {

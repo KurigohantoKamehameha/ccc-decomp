@@ -3,7 +3,7 @@
 extern "C" struct LoadWait *g_LoadWait;
 extern "C" void LoadWait_Ctor(struct LoadWait *);
 
-extern "C" bool LoadWait_Create(void)
+extern "C" bool LoadWait_Create(int *arg0)
 {
     if (!g_LoadWait) {
         struct LoadWait *r = 0;

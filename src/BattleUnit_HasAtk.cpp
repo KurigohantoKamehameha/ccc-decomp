@@ -1,9 +1,10 @@
+struct BattleUnit;
 #ifdef __cplusplus
 extern "C" {
 #endif
 int BattleUnit_GetAtkId();
 
-int BattleUnit_HasAtk(void)
+int BattleUnit_HasAtk(BattleUnit *battleUnit, int arg1)
 {
     int var_s0;
 

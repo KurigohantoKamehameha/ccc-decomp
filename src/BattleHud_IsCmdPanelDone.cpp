@@ -1,4 +1,5 @@
 #include "game/layout.h"
+struct BattleHudView;
 
 extern "C" {
 
@@ -16,15 +17,15 @@ inline int inline_fn(S1 *arg0)
     return arg0->cmdPanelKind;
 }
 
-extern int BattleHud_IsCmdPanelDone(S1 *p0)
+extern int BattleHud_IsCmdPanelDone(BattleHudView *p0)
 {
     int new_var;
     volatile char pad;
     new_var = 0x3;
-    if (inline_fn(p0) != new_var) {
+    if (inline_fn((S1 *)p0) != new_var) {
         return 0;
     }
-    int result = Layout_IsMotionStop(p0, inline_fn(p0), new_var);
+    int result = Layout_IsMotionStop(p0, inline_fn((S1 *)p0), new_var);
     if (result == 0) {
         return 0;
     }

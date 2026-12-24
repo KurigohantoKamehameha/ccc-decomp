@@ -4,7 +4,6 @@ extern "C" {
 int Area_GetSaveIndex(...);
 
 void Minimap_RevealAll(int param_1, unsigned int param_2)
-
 {
     int p0;
     int iVar1;

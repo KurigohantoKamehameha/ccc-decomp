@@ -19,8 +19,10 @@ inline bool Diff(const T *a, const T *b)
     return !Same(a, b);
 }
 
-extern "C" void StatusMenu_SetParam(S *o, const T *v)
+extern "C" void StatusMenu_SetParam(void *oArg, const void *vArg)
 {
+    S *o = (S *)oArg;
+    const T *v = (const T *)vArg;
     T *c = &o->params;
     if (Diff(v, c)) {
         signed char x = v->started;

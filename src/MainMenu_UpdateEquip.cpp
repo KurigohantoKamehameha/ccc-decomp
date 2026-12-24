@@ -25,7 +25,7 @@ int EquipMenu_IsReady(void);
 void EquipMenu_Start(void);
 int EquipMenu_IsDone(void);
 
-void MainMenu_UpdateEquip(struct MainMenu *menu)
+void MainMenu_UpdateEquip(MainMenu *menu)
 {
     MainMenuParams p;
     switch (menu->state.phase) {

@@ -108,12 +108,12 @@ static inline int On(Ent *x)
     return x && x->info && (*x->info & 0x1000);
 }
 
-void BgField_DrawDungeon(BgField *o)
+void BgField_DrawDungeon(BgField *bgField)
 {
     GameCamera_ApplyViewport(g_Camera, 0);
-    BgField_ApplyFog(o);
+    BgField_ApplyFog(bgField);
     if (BgField_IsDrawStep()) {
-        Act **it = ((Act **)o->mainModels), **end = ((Act **)o->mainModelsEnd);
+        Act **it = ((Act **)bgField->mainModels), **end = ((Act **)bgField->mainModelsEnd);
         int fl = 0;
         ModelData *m = 0;
         Act *a = 0;
@@ -141,12 +141,12 @@ void BgField_DrawDungeon(BgField *o)
             PaletteAnim_Restore(a->prof);
             it = next;
         }
-        if (((DungeonMap *)o->map)) {
+        if (((DungeonMap *)bgField->map)) {
             int n, i;
             Ent **e;
-            FieldAsset_ApplyPropColors((DungeonMap *)o->map);
-            n = DesignData_GetModelCount(((DungeonMap *)o->map)->design);
-            e = ((Ent **)((DungeonMap *)o->map)->models);
+            FieldAsset_ApplyPropColors((DungeonMap *)bgField->map);
+            n = DesignData_GetModelCount(((DungeonMap *)bgField->map)->design);
+            e = ((Ent **)((DungeonMap *)bgField->map)->models);
             for (i = 0; i < n; i++)
                 if (On(e[i]))
                     PaletteAnim_Apply(e[i]->prof);

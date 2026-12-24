@@ -26,8 +26,9 @@ struct Obj {
 
 void CollisionGroup_Init(void *);
 
-void BgField_ResetState(Obj *o)
+void BgField_ResetState(void *oArg)
 {
+    Obj *o = (Obj *)oArg;
     o->lightOn = 1;
     o->lightDirection = Pos3W(0.0f, 0.93969297f, 0.34202f);
     o->lightPosition = Pos3W(0.0f, 0.0f, 0.0f);

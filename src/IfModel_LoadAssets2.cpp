@@ -31,8 +31,9 @@ void *memset(void *, int, unsigned int);
 void Mob_MoveRootParts(void *, float *);
 void Mob_SetPriority(void *, int);
 
-void IfModel_LoadAssets2(struct O *o)
+void IfModel_LoadAssets2(void *oArg)
 {
+    O *o = (O *)oArg;
     float *pos;
     char name[256];
     char path[256];

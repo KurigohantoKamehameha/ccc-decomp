@@ -6,7 +6,7 @@ typedef struct Vec3 Vec3;
 typedef struct Vec4 Vec4;
 extern void Vfpu_Vec3Scale(struct Vec4 *, int);
 
-extern void Vec3_Scale(int a, struct Vec3 *o)
+extern void Vec3_Scale(int a, Vec3 *o, float arg2)
 {
     struct Vec4 t;
     struct Vec3 *new_var;

@@ -24,7 +24,7 @@ void Emitter_ApplyDepthFade(struct Emitter *, unsigned char *, float);
 int EffectContext_IsOutsideView(float, float, float, float);
 void Particle_CheckVisibleStub(struct Particle *, unsigned char *, float, float, float);
 
-int Particle_CheckVisibleBillboard(struct Particle *a0, struct Emitter *a1, struct Mtx4 *a2, float *a3)
+int Particle_CheckVisibleBillboard(Particle *a0, Emitter *a1, Mtx4 *a2, float *a3)
 {
     struct Ctx *ctx = ParticlePool_GetMatrix(a0->node);
     struct Mtx4 tmp;

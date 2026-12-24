@@ -31,7 +31,7 @@ template <class T> struct R {
     R(T *q) { p = q; }
 };
 
-int EffectModel_AddMotion(EffectModel *h, void *data, int unused, int *out)
+int EffectModel_AddMotion(EffectModel *effectModel, void *data, int unused, int *out)
 {
     Anim *z = 0;
     R<Anim> r(z);
@@ -50,7 +50,7 @@ int EffectModel_AddMotion(EffectModel *h, void *data, int unused, int *out)
         a->index = 0;
         if (out)
             *out = a->index;
-        h->motion = a;
+        effectModel->motion = a;
         return 1;
     }
     return 0;

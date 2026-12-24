@@ -3,7 +3,8 @@ extern "C" {
 #include "game/surface_setup.h"
 #include "game/vec.h"
 
-typedef struct {
+typedef struct Panel
+{
     Surface surfaces[7];
 
     struct Control {

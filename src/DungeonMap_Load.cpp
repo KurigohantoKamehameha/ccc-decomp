@@ -5,8 +5,7 @@ int FileBuffer_Ctor(...);
 int FileBuffer_Dtor(...);
 int DungeonMap_Relocate(...);
 
-void *DungeonMap_Load(void *param_1)
-
+void *DungeonMap_Load(char *param_1)
 {
     void *pvVar1;
     unsigned char auStack_30[28];

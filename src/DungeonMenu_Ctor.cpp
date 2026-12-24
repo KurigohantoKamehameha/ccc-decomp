@@ -1,14 +1,15 @@
 #include "game/funcs.h"
 #include "game/layout.h"
+struct DungeonMenu;
 
 extern "C" {
 extern int DungeonMenu_vtable;
 unsigned int Layout_Ctor(Layout *param_1);
 int ScrollBar_Ctor(int param_1);
 
-int DungeonMenu_Ctor(int param_1)
-
+int DungeonMenu_Ctor(DungeonMenu *dungeonMenu)
 {
+    int param_1 = (int)dungeonMenu;
     Task_Ctor((void *)param_1, 0);
     *(unsigned char **)(param_1 + 0x44) = (unsigned char *)&DungeonMenu_vtable;
     Layout_Ctor((Layout *)(param_1 + 0x50));

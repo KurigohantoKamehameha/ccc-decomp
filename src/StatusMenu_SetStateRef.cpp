@@ -1,14 +1,14 @@
 #include "game/screen_state.h"
 
-extern "C" void StatusMenu_SetStateRef(ScreenStateRef *h, const ScreenStateFunc *f, bool force)
+extern "C" void StatusMenu_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force)
 {
-    bool eq = h->current == *f;
+    bool eq = screenStateRef->current == *((const ScreenStateFunc *)methodPtr);
     bool ch = !eq;
     if (force)
         ch = true;
     if (ch) {
-        h->previous = h->current;
-        h->current = *f;
-        h->phase = 0;
+        screenStateRef->previous = screenStateRef->current;
+        screenStateRef->current = *((const ScreenStateFunc *)methodPtr);
+        screenStateRef->phase = 0;
     }
 }

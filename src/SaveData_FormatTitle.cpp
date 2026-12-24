@@ -28,7 +28,7 @@ void sceVfpuMemset(void *, int, int);
 void sceVfpuMemcpy(void *, const void *, int);
 void GlyphMap_GetUtf8(void *, short, char *, int *);
 
-void SaveData_FormatTitle(int unused, char *out, Obj *o)
+void SaveData_FormatTitle(int unused, char *out, void *o)
 {
     const char *fc, *fa, *fb, *fd;
     const char *names[9];
@@ -58,7 +58,7 @@ void SaveData_FormatTitle(int unused, char *out, Obj *o)
     names[7] = D_08A1D1EC;
     names[8] = D_08A1D1F4;
     no = Var_Get(1);
-    id = o->id;
+    id = ((Obj *)o)->id;
     name = D_08A1D1FC;
     found = 0;
     unsigned int k = 0;
@@ -81,18 +81,18 @@ void SaveData_FormatTitle(int unused, char *out, Obj *o)
             no = 5;
         else if (no != 7)
             no++;
-        if (o->flags & 4)
+        if (((Obj *)o)->flags & 4)
             sprintf(buf, fd, names[no]);
         else
             sprintf(buf, fc, names[no]);
     } else {
         if (found) {
-            if (o->flags & 4)
+            if (((Obj *)o)->flags & 4)
                 sprintf(buf, fb, names[no], name);
             else
                 sprintf(buf, fa, names[no], name);
         } else {
-            if (o->flags & 4)
+            if (((Obj *)o)->flags & 4)
                 sprintf(buf, fd, names[no]);
             else
                 sprintf(buf, fc, names[no]);

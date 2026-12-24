@@ -1,22 +1,23 @@
+struct EffectPack;
 extern "C" {
 
 int EffectModel_Prepare(...);
 
-void EffectPack_PrepareModels(int param_1)
+void EffectPack_PrepareModels(EffectPack *effectPack)
 {
     unsigned char bVar1;
     void *p0;
     int iVar2;
     int new_var;
-    if (param_1 != 0) {
-        bVar1 = *((unsigned char *)(param_1 + 0x20));
+    if (((int)effectPack) != 0) {
+        bVar1 = *((unsigned char *)(((int)effectPack) + 0x20));
         new_var = (new_var < ((int)((unsigned int)bVar1))) * 0;
         new_var = new_var;
         iVar2 = new_var;
         if (new_var < bVar1) {
             do {
-                p0 = *((void **)((*((int *)(param_1 + 0x10))) + iVar2));
-                if (p0 != ((void *)0x0)) {
+                p0 = *((void **)((*((int *)(((int)effectPack) + 0x10))) + iVar2));
+                if (p0 != (void *)0x0) {
                     EffectModel_Prepare(p0);
                 }
                 new_var = new_var + 1;

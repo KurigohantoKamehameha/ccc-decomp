@@ -3,7 +3,8 @@
 #include "game/shop.h"
 
 extern "C" {
-typedef struct {
+typedef struct ScreenResources
+{
     char pad00[8];
     int file;
 } ScreenResources;

@@ -25,7 +25,7 @@ int SaveMenu_IsReady(void);
 void SaveMenu_Start(void);
 int SaveMenu_IsDone(void);
 
-void MainMenu_UpdateSave(struct MainMenu *menu)
+void MainMenu_UpdateSave(MainMenu *menu)
 {
     MainMenuParams p;
     if (!g_SystemDialog)

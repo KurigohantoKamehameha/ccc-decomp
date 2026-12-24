@@ -1,19 +1,19 @@
 #include "game/palette_anim.h"
 
-extern "C" PaletteAnim *PaletteAnim_Ctor(PaletteAnim *o)
+extern "C" PaletteAnim *PaletteAnim_Ctor(PaletteAnim *paletteAnim)
 {
     int i;
-    o->index = -1;
-    o->savedClut = 0;
-    o->originalPalette = 0;
-    o->texture = 0;
-    o->row = 1;
-    o->start = 1;
-    o->backwards = 0;
-    o->count = 0xF;
-    o->speed = 0.1f;
-    o->time = 0.0f;
+    paletteAnim->index = -1;
+    paletteAnim->savedClut = 0;
+    paletteAnim->originalPalette = 0;
+    paletteAnim->texture = 0;
+    paletteAnim->row = 1;
+    paletteAnim->start = 1;
+    paletteAnim->backwards = 0;
+    paletteAnim->count = 0xF;
+    paletteAnim->speed = 0.1f;
+    paletteAnim->time = 0.0f;
     for (i = 0; i < 256; i++)
-        o->colors[i] = 0;
-    return o;
+        paletteAnim->colors[i] = 0;
+    return paletteAnim;
 }

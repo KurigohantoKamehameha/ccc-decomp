@@ -1,7 +1,8 @@
 #include "game/save.h"
 #include "game/actor_funcs.h"
+struct MyRoom;
 
-extern "C" int MyRoom_HasOtherCostume(void)
+extern "C" int MyRoom_HasOtherCostume(MyRoom *myRoom)
 {
     int r0 = (int)Actor_FindById(g_Save.playerId);
     if (r0 == 0) {

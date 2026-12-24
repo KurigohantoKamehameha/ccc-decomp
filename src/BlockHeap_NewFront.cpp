@@ -10,10 +10,10 @@ static inline char *Al(char *a, int al)
     return (char *)((int)(a + al + 0x58 + al - 1) & -al);
 }
 
-void *BlockHeap_NewFront(BlockHeap *h, int size0, int unit, const char *file, int line)
+void *BlockHeap_NewFront(BlockHeap *blockHeap, int size0, int unit, const char *file, int line)
 {
     int sz = (int)Al((char *)size0, unit);
-    BlockHeapBlock *b = h->current;
+    BlockHeapBlock *b = blockHeap->current;
     do {
         if (!(b->flags & 1) && b->size >= sz) {
             unsigned int rem = b->size - sz;
@@ -35,21 +35,21 @@ void *BlockHeap_NewFront(BlockHeap *h, int size0, int unit, const char *file, in
             } else {
                 b->flags = 1;
             }
-            b->owner = h;
+            b->owner = blockHeap;
             int len = strlen(file);
             if (len > 16)
                 len = 16;
             sprintf(b->name, D_089BE6A0, &file[strlen(file) - len], line, size0);
-            h->current = b;
+            blockHeap->current = b;
             int off = (((int)b + unit + 87) & -unit) - (int)b - 88;
             char *p = (char *)b + off + 88;
             p[-4] = off;
             memset(p, 0xCD, size0);
-            h->freeSize -= b->size;
+            blockHeap->freeSize -= b->size;
             return p;
         }
         b = b->next;
-    } while (b != h->current);
+    } while (b != blockHeap->current);
     return 0;
 }
 }

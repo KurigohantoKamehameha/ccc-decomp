@@ -11,7 +11,7 @@ struct A {
 int BattleMotion_IsLoop(int);
 void MotionSet_Play(unsigned int *, int, int, int, int, float);
 
-void BattleUnit_PlayMotion(struct BattleUnit *unit, int id, int mode)
+void BattleUnit_PlayMotion(BattleUnit *unit, int id, int mode)
 {
     int flip = BattleMotion_IsLoop(id);
     int prev = unit->motionId;

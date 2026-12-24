@@ -1,6 +1,7 @@
 #include "game/vec.h"
 #include "game/battle.h"
 #include "game/game_camera.h"
+struct Pos3W;
 
 struct Cfg {
     int f0, idx, f8;
@@ -38,7 +39,7 @@ inline float Flip(int k, float v)
     return v;
 }
 
-extern "C" bool GameCamera_PlaceForShot(GameCamera *camera, int a, Vec3W *target, Cfg c)
+extern "C" bool GameCamera_PlaceForShot(GameCamera *camera, Pos3W *a, Vec3W *target, Cfg c)
 {
     Battle *b = Battle_Get();
     if (b == 0)
@@ -47,7 +48,7 @@ extern "C" bool GameCamera_PlaceForShot(GameCamera *camera, int a, Vec3W *target
     target->y = MaxR(target->y, 0.0f);
     int kind = ((Turn *)b->shotUnit)->kind;
     float z = c.f14, x = c.fC, y = Mirror(kind, c.f10), w = c.f18;
-    GameCamera_PlaceAround(camera, a, target, &camera->shotForward, z, x, y, w);
+    GameCamera_PlaceAround(camera, (int)a, target, &camera->shotForward, z, x, y, w);
     if (c.f1C != 0.0f || c.f20 != 0.0f || c.f24 != 0.0f)
         GameCamera_AddShotOffset(camera, c.idx, target, Flip(kind, c.f1C), c.f20, c.f24);
     return true;

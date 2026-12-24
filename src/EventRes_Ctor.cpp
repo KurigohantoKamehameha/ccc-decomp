@@ -18,45 +18,45 @@ extern void EventMotionStart_Ctor(void);
 extern void EventRes_ClearName(EventRes *, EventFile *);
 extern void *memset(void *, int, unsigned int);
 
-EventRes *EventRes_Ctor(EventRes *s)
+EventRes *EventRes_Ctor(EventRes *eventRes)
 {
-    __vec_new(s->files, 0xF, 0x88, (void *)EventPakRequest_Ctor);
-    __vec_new(s->files2, 0xF, 0x88, (void *)EventPakRequest_Ctor);
-    __vec_new(s->files3, 0xF, 0x88, (void *)EventPakRequest_Ctor);
-    __vec_new(s->pakNames, 0xF, 0x84, (void *)EventPakName_Ctor);
-    __vec_new(s->paks, 0xF, 0x8, (void *)EventPak_Ctor);
-    __vec_new(((char *)&s->soundBanks), 0x14, 0x8, (void *)EventSoundBank_Ctor);
-    __vec_new(((char *)&s->textures), 0xF, 0x8, (void *)EventTexture_Ctor);
-    __vec_new(((char *)&s->pictures), 0xA, 0x70, (void *)EventPicture_Ctor);
-    __vec_new(((char *)&s->effectFiles), 0xF, 0xC, (void *)EventEffectFile_Ctor);
-    __vec_new(((char *)&s->models), 0xA, 0xC, (void *)EventModelSlot_Ctor);
-    __vec_new(((char *)&s->motions), 0xF, 0x4C, (void *)EventMotion_Ctor);
-    __vec_new(((char *)&s->camBanks), 0xA, 0x8, (void *)EventCamBank_Ctor);
-    __vec_new(((char *)&s->actors), 0xA, 0x8, (void *)EventActor_Ctor);
-    __vec_new(s->motionStarts, 0xF, 0x10, (void *)EventMotionStart_Ctor);
-    s->pakCount = 0;
-    s->soundBankCount = 0;
-    s->textureCount = 0;
-    s->pictureCount = 0;
-    s->effectFileCount = 0;
-    s->modelCount = 0;
-    s->motionCount = 0;
-    s->camBankCount = 0;
-    s->actorCount = 0;
-    s->motionStartCount = 0;
-    s->ready = 1;
+    __vec_new(eventRes->files, 0xF, 0x88, (void *)EventPakRequest_Ctor);
+    __vec_new(eventRes->files2, 0xF, 0x88, (void *)EventPakRequest_Ctor);
+    __vec_new(eventRes->files3, 0xF, 0x88, (void *)EventPakRequest_Ctor);
+    __vec_new(eventRes->pakNames, 0xF, 0x84, (void *)EventPakName_Ctor);
+    __vec_new(eventRes->paks, 0xF, 0x8, (void *)EventPak_Ctor);
+    __vec_new(((char *)&eventRes->soundBanks), 0x14, 0x8, (void *)EventSoundBank_Ctor);
+    __vec_new(((char *)&eventRes->textures), 0xF, 0x8, (void *)EventTexture_Ctor);
+    __vec_new(((char *)&eventRes->pictures), 0xA, 0x70, (void *)EventPicture_Ctor);
+    __vec_new(((char *)&eventRes->effectFiles), 0xF, 0xC, (void *)EventEffectFile_Ctor);
+    __vec_new(((char *)&eventRes->models), 0xA, 0xC, (void *)EventModelSlot_Ctor);
+    __vec_new(((char *)&eventRes->motions), 0xF, 0x4C, (void *)EventMotion_Ctor);
+    __vec_new(((char *)&eventRes->camBanks), 0xA, 0x8, (void *)EventCamBank_Ctor);
+    __vec_new(((char *)&eventRes->actors), 0xA, 0x8, (void *)EventActor_Ctor);
+    __vec_new(eventRes->motionStarts, 0xF, 0x10, (void *)EventMotionStart_Ctor);
+    eventRes->pakCount = 0;
+    eventRes->soundBankCount = 0;
+    eventRes->textureCount = 0;
+    eventRes->pictureCount = 0;
+    eventRes->effectFileCount = 0;
+    eventRes->modelCount = 0;
+    eventRes->motionCount = 0;
+    eventRes->camBankCount = 0;
+    eventRes->actorCount = 0;
+    eventRes->motionStartCount = 0;
+    eventRes->ready = 1;
     for (int i = 0; i < 0xF; i++) {
-        EventRes_ClearName(s, &s->files[i]);
-        EventRes_ClearName(s, &s->files2[i]);
-        EventRes_ClearName(s, &s->files3[i]);
+        EventRes_ClearName(eventRes, &eventRes->files[i]);
+        EventRes_ClearName(eventRes, &eventRes->files2[i]);
+        EventRes_ClearName(eventRes, &eventRes->files3[i]);
     }
     for (int i = 0; i < 0xF; i++) {
-        memset(&s->pakNames[i], 0, 0x80);
+        memset(&eventRes->pakNames[i], 0, 0x80);
     }
     for (int i = 0; i < 0xF; i++) {
-        s->paks[i].handle = 0;
-        s->paks[i].id = -1;
+        eventRes->paks[i].handle = 0;
+        eventRes->paks[i].id = -1;
     }
-    return s;
+    return eventRes;
 }
 }

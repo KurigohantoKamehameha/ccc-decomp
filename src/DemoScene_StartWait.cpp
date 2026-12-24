@@ -1,6 +1,6 @@
 #include "game/scenes.h"
 
-extern "C" void DemoScene_StartWait(DemoScene *s)
+extern "C" void DemoScene_StartWait(DemoScene *demoScene)
 {
-    s->step = 10;
+    demoScene->step = 10;
 }

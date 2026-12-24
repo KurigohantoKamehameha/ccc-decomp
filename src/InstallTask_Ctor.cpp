@@ -13,8 +13,7 @@ void Install_SetSaveTitle(int param_1, char *param_2);
 void Install_SetDetail(int param_1, char *param_2);
 void Install_SetParentalLevel(int param_1, volatile unsigned int param_2);
 
-int InstallTask_Ctor(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4,
-    unsigned int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned short uStackX_0)
+int InstallTask_Ctor(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned short uStackX_0)
 {
     int iVar1;
     Task_Ctor((void *)param_1, 0);

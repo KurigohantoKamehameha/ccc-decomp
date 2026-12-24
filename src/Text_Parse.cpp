@@ -28,8 +28,7 @@ int Flag_Get(int);
     if (time)                                                                                                          \
     *time += k
 
-int Text_Parse(const char *src, int w, int h, int wrap, int maxLine, int *width, int *lines, int adv, int *time,
-    int *length, int space)
+int Text_Parse(const char *src, int w, int h, int wrap, int maxLine, int *width, int *lines, int adv, int *time, int *length, int space)
 {
     const char *p = src;
     int count = 0;

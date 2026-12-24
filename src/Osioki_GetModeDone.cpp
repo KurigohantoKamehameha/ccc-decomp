@@ -7,8 +7,9 @@ struct B {
     unsigned char b;
 };
 
-extern int Osioki_GetModeDone(struct B *s)
+extern int Osioki_GetModeDone(void *sArg)
 {
+    B *s = (B *)sArg;
     struct B *new_var2;
     volatile unsigned char new_var;
     new_var2 = &(*s);

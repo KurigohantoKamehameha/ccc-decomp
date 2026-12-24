@@ -28,15 +28,15 @@ int DesignData_GetModelCount(int);
 void PaletteAnim_Update(void *);
 void Model_Update(Sub *);
 
-void BgField_UpdateDungeonModels(BgField *s)
+void BgField_UpdateDungeonModels(BgField *bgField)
 {
     int i;
     if (g_GameState.pauseMode)
         return;
     FieldAsset_UpdatePropColors();
-    if (((DungeonMap *)s->map)) {
-        int n = DesignData_GetModelCount((int)(((DungeonMap *)s->map)->design));
-        FieldModel **list = (FieldModel **)(((DungeonMap *)s->map)->models);
+    if (((DungeonMap *)bgField->map)) {
+        int n = DesignData_GetModelCount((int)(((DungeonMap *)bgField->map)->design));
+        FieldModel **list = (FieldModel **)(((DungeonMap *)bgField->map)->models);
         int j;
         for (j = 0; j < n; j++) {
             FieldModel *z = list[j];
@@ -45,26 +45,26 @@ void BgField_UpdateDungeonModels(BgField *s)
         }
     }
     for (i = 0; i < 5; i++) {
-        if (!(((E *)((unsigned int *)s->models))[i].flags & 1) || (((E *)((unsigned int *)s->models))[i].flags & 0x20))
+        if (!(((E *)((unsigned int *)bgField->models))[i].flags & 1) || (((E *)((unsigned int *)bgField->models))[i].flags & 0x20))
             continue;
-        if (((E *)((unsigned int *)s->models))[i].active) {
+        if (((E *)((unsigned int *)bgField->models))[i].active) {
             float v;
-            ((E *)((unsigned int *)s->models))[i].cnt++;
-            if (((E *)((unsigned int *)s->models))[i].cnt < ((E *)((unsigned int *)s->models))[i].max)
-                v = ((E *)((unsigned int *)s->models))[i].a +
-                    (((E *)((unsigned int *)s->models))[i].b - ((E *)((unsigned int *)s->models))[i].a) /
-                        ((E *)((unsigned int *)s->models))[i].max * ((E *)((unsigned int *)s->models))[i].cnt;
+            ((E *)((unsigned int *)bgField->models))[i].cnt++;
+            if (((E *)((unsigned int *)bgField->models))[i].cnt < ((E *)((unsigned int *)bgField->models))[i].max)
+                v = ((E *)((unsigned int *)bgField->models))[i].a +
+                    (((E *)((unsigned int *)bgField->models))[i].b - ((E *)((unsigned int *)bgField->models))[i].a) /
+                        ((E *)((unsigned int *)bgField->models))[i].max * ((E *)((unsigned int *)bgField->models))[i].cnt;
             else
-                v = ((E *)((unsigned int *)s->models))[i].b;
+                v = ((E *)((unsigned int *)bgField->models))[i].b;
             {
-                Sub *sub = &((E *)((unsigned int *)s->models))[i].sub;
+                Sub *sub = &((E *)((unsigned int *)bgField->models))[i].sub;
                 sub->flags |= 0x40;
                 sub->alpha = v * 255.0f;
             }
         }
-        Model_Update(&((E *)((unsigned int *)s->models))[i].sub);
+        Model_Update(&((E *)((unsigned int *)bgField->models))[i].sub);
     }
     if (!g_GameState.pauseMode)
-        s->dungeonAnimTime += s->dungeonAnimStep;
+        bgField->dungeonAnimTime += bgField->dungeonAnimStep;
 }
 }

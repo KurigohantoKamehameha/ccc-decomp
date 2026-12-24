@@ -5,10 +5,10 @@ struct Y {
     Y *link;
 };
 
-extern "C" void PaletteAnim_Apply(PaletteAnim *o)
+extern "C" void PaletteAnim_Apply(PaletteAnim *paletteAnim)
 {
-    if (((Y *)o->texture) && ((Y *)o->texture)->link) {
-        o->savedClut = ((Y *)o->texture)->link->link;
-        ((Y *)o->texture)->link->link = (Y *)o;
+    if (((Y *)paletteAnim->texture) && ((Y *)paletteAnim->texture)->link) {
+        paletteAnim->savedClut = ((Y *)paletteAnim->texture)->link->link;
+        ((Y *)paletteAnim->texture)->link->link = (Y *)paletteAnim;
     }
 }

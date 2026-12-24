@@ -13,11 +13,11 @@ void GfxCmd_PushScissor(float x, float y, struct Rect *r, int a, int b);
 void Minimap_Draw(void *map, void *marks, float x, float y, struct Vec3A *c, int field, float scale, int radius,
     int alpha, int pri, int mode);
 
-void DungeonHud_DrawMinimap(struct DungeonHud *o)
+void DungeonHud_DrawMinimap(DungeonHud *dungeonHud)
 {
     if (BgField_GetMap()) {
         void *actor = Actor_FindByKind(0);
-        MobPart *sub = &((MobPart *)((MobLayout *)((Mob *)o->statusMob)->layout)->parts)[11];
+        MobPart *sub = &((MobPart *)((MobLayout *)((Mob *)dungeonHud->statusMob)->layout)->parts)[11];
         struct Vec3A pos;
         struct Rect r;
         pos.x = 0.0f;

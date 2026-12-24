@@ -16,7 +16,7 @@ extern void MenuIndicator_Init(void *);
 extern void Layout_SetPriority(void *, int);
 extern void Layout_SetLayer(void *, int);
 
-void Choice_SetupParts(Choice *s0, int s1)
+void Choice_SetupParts(Choice *s0, int s1, int arg2)
 {
     for (int zi = 0; zi < s0->rowCount; zi++) {
         int idx = Mob_FindPart(((MobLayout *)((Mob *)s0->mob)->layout), D_08A29554[zi]);

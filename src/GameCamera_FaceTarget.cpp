@@ -4,7 +4,8 @@
 #include "game/game_flags.h"
 
 extern "C" {
-typedef struct {
+typedef struct CameraParameters
+{
     char pad00[0x10];
     float fieldFov;
     char pad14[0x10];

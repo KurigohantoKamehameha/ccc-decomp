@@ -1,13 +1,15 @@
 extern "C" {
 #include "game/battle.h"
 
-typedef struct {
+typedef struct ServantParams
+{
     char pad00[0x44];
     short flags;
     char pad46[0x26];
 } ServantParams;
 
-typedef struct {
+typedef struct EnemyParams
+{
     char pad00[0x46];
     short flags;
     char pad48[0x10];

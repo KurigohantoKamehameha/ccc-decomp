@@ -1,0 +1,26 @@
+#ifndef GAME_IF_MODEL_FUNCS_H
+#define GAME_IF_MODEL_FUNCS_H
+
+struct IfModel;
+
+extern "C" {
+void IfModel_BeginLoad(IfModel *menu, int index);
+void IfModel_Close(void);
+void *IfModel_Ctor(IfModel *model, int index, int arg2, int arg3);
+void IfModel_Draw(IfModel *model);
+void IfModel_Dtor(IfModel *model, int f);
+int IfModel_IsLoaded(void);
+int IfModel_IsMotionDone(void);
+int IfModel_IsOpen(void);
+void IfModel_LoadAssets(IfModel *model);
+void IfModel_LoadAssets2(void *oArg);
+void IfModel_Open(int a, int b, int c);
+void IfModel_ReleaseAllPacks(void);
+void IfModel_RequestPack(int i);
+void IfModel_Trap(void);
+void IfModel_Unload(IfModel *model);
+void IfModel_Update(void *model);
+void IfModel_UpdateStub(void *arg0);
+}
+
+#endif

@@ -5,7 +5,7 @@ extern "C" void FileBuf_Dtor(void *, int);
 extern "C" void FileBuf_Release(void *);
 extern "C" void PopupDialog_Dtor(void *, int);
 
-extern "C" void GameOver_Dtor(struct GameOver *over, int f)
+extern "C" void GameOver_Dtor(GameOver *over, int f)
 {
     if (over) {
         over->vtable = (void *)GameOver_vtable;

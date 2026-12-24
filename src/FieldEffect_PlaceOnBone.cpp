@@ -10,7 +10,7 @@ extern float *Mat4_Set(float *, float, float, float, float, float, float, float,
 extern void Mat4_NormalizeAxes(Mat4 *);
 extern void Effect_SetMatrix(Effect *, Mat4 *);
 
-int FieldEffect_PlaceOnBone(Effect *o)
+int FieldEffect_PlaceOnBone(Effect *o, int arg1)
 {
     Mat4 m;
     Vfpu_Mat4Identity(&m);

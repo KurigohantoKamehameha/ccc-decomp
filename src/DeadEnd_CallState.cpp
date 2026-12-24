@@ -1,8 +1,9 @@
+struct DeadEnd;
 struct O;
 typedef void (O::*Fn)();
 
-extern "C" void DeadEnd_CallState(const Fn *f, O *o)
+extern "C" void DeadEnd_CallState(const void *f, DeadEnd *deadEnd)
 {
-    if (*f)
-        (o->**f)();
+    if (*((const Fn *)f))
+        (((O *)deadEnd)->**((const Fn *)f))();
 }

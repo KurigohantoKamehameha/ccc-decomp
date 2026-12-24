@@ -1,4 +1,5 @@
 #include "game/vec.h"
+struct ActorMotion;
 
 struct Mat {
     Vec4A a, b, c, d;
@@ -48,40 +49,40 @@ inline void UpdR(Bone *o, float &dst, float &out, float v)
     }
 }
 
-extern "C" void LookAt_ReadHeadPose(Bone *bone, int on)
+extern "C" void LookAt_ReadHeadPose(ActorMotion *bone, int on)
 {
     if (!on)
         return;
     Mat t;
-    Mat *w = &bone->world;
+    Mat *w = &((Bone *)bone)->world;
     Vfpu_Mat4Identity(w);
-    if (bone->actor && !(bone->flags & 4))
-        *(IMat *)w = Actor_GetHeadMatrix(bone->actor);
+    if (((Bone *)bone)->actor && !(((Bone *)bone)->flags & 4))
+        *(IMat *)w = Actor_GetHeadMatrix(((Bone *)bone)->actor);
     else
-        Model_GetWorldMatrixById(bone->model, 4, w);
+        Model_GetWorldMatrixById(((Bone *)bone)->model, 4, w);
     if (w) {
         t.a = w->a;
-        t.b = bone->world.b;
-        t.c = bone->world.c;
-        t.d = bone->world.d;
+        t.b = ((Bone *)bone)->world.b;
+        t.c = ((Bone *)bone)->world.c;
+        t.d = ((Bone *)bone)->world.d;
     }
     float a = Angle_Wrap360(Angle_ToDeg(Mat4_GetPitch(&t)));
-    UpdR(bone, bone->offsetX, bone->xOrigin, a);
+    UpdR((Bone *)bone, ((Bone *)bone)->offsetX, ((Bone *)bone)->xOrigin, a);
     if (w) {
         t.a = w->a;
-        t.b = bone->world.b;
-        t.c = bone->world.c;
-        t.d = bone->world.d;
+        t.b = ((Bone *)bone)->world.b;
+        t.c = ((Bone *)bone)->world.c;
+        t.d = ((Bone *)bone)->world.d;
     }
     a = Angle_Wrap360(Angle_ToDeg(Mat4_GetYaw(&t)));
-    UpdR(bone, bone->offsetY, bone->yOrigin, a);
+    UpdR((Bone *)bone, ((Bone *)bone)->offsetY, ((Bone *)bone)->yOrigin, a);
     if (w) {
         t.a = w->a;
-        t.b = bone->world.b;
-        t.c = bone->world.c;
-        t.d = bone->world.d;
+        t.b = ((Bone *)bone)->world.b;
+        t.c = ((Bone *)bone)->world.c;
+        t.d = ((Bone *)bone)->world.d;
     }
     float v = func_089952BC(Angle_ToDeg(Mat4_GetRoll(&t)));
-    if (!(Angle_AbsDiff(v, bone->offsetZ) < 1.5f) || (bone->flags & 4) || bone->force)
-        bone->offsetZ = v;
+    if (!(Angle_AbsDiff(v, ((Bone *)bone)->offsetZ) < 1.5f) || (((Bone *)bone)->flags & 4) || ((Bone *)bone)->force)
+        ((Bone *)bone)->offsetZ = v;
 }

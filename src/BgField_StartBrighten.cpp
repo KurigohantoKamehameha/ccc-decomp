@@ -19,21 +19,21 @@ typedef struct Own6 {
 
 extern void BgField_SetModelsColor(BgField *, int);
 
-void BgField_StartBrighten(BgField *p, int n)
+void BgField_StartBrighten(BgField *bgField, int n)
 {
-    Own *o = (Own *)p->models;
+    Own *o = (Own *)bgField->models;
     if (o) {
         if (n == 0) {
-            BgField_SetModelsColor(p, ((Own6 *)o)->last);
+            BgField_SetModelsColor(bgField, ((Own6 *)o)->last);
             return;
         }
-        p->colorTime = 0;
-        p->colorDuration = n;
+        bgField->colorTime = 0;
+        bgField->colorDuration = n;
         {
             Key *k = o->k;
-            p->colorFrom = k->v;
+            bgField->colorFrom = k->v;
         }
-        p->colorTo = ((Own6 *)o)->last;
+        bgField->colorTo = ((Own6 *)o)->last;
     }
 }
 }

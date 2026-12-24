@@ -11,16 +11,16 @@ extern "C" void Battle_Cleanup(void *);
 extern "C" void Task_Dtor(void *, void *);
 extern "C" void Mem_Free(void *);
 
-extern "C" void Battle_Exit(struct T *battle, int f)
+extern "C" void Battle_Exit(void *battle, int f)
 {
-    if (battle) {
-        battle->vt = (void *)Battle_vtable;
-        Battle_Cleanup(battle);
+    if ((T *)battle) {
+        ((T *)battle)->vt = (void *)Battle_vtable;
+        Battle_Cleanup((T *)battle);
         BattleEffect_Close();
         Battle_ReleaseMemory();
         Battle_ClearGlobal();
-        Task_Dtor(battle, 0);
+        Task_Dtor((T *)battle, 0);
         if (f & 1)
-            Mem_Free(battle);
+            Mem_Free((T *)battle);
     }
 }

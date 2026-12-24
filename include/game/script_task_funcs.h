@@ -1,0 +1,20 @@
+#ifndef GAME_SCRIPT_TASK_FUNCS_H
+#define GAME_SCRIPT_TASK_FUNCS_H
+
+struct ScriptTask;
+
+extern "C" {
+ScriptTask *ScriptTask_Ctor(ScriptTask *scriptTask, int count, int nscr, int ntask);
+void ScriptTask_Dtor(int param_1, unsigned int param_2);
+void *ScriptTask_FindById(int arg0);
+int ScriptTask_HandleEvent(void *p0Arg, int p1);
+void *ScriptTask_Init(ScriptTask *scriptTask);
+int ScriptTask_InitGlobal(void);
+int ScriptTask_LoadFile(ScriptTask *scriptTask, const char *path);
+int ScriptTask_NewId(void);
+int ScriptTask_Release(ScriptTask *scriptTask);
+void ScriptTask_RunAt(void *arg0);
+void ScriptTask_Update(void *p0);
+}
+
+#endif

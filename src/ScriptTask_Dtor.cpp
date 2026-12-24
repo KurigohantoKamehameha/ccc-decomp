@@ -7,7 +7,6 @@ int ListLink_Remove(...);
 int Script_Dtor(...);
 
 void ScriptTask_Dtor(int param_1, unsigned int param_2)
-
 {
     int iVar1;
 

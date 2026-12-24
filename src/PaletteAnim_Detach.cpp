@@ -5,10 +5,10 @@ struct Y {
     Y *link;
 };
 
-extern "C" void PaletteAnim_Detach(PaletteAnim *o)
+extern "C" void PaletteAnim_Detach(PaletteAnim *paletteAnim)
 {
-    if (((Y *)o->texture) && ((Y *)o->texture)->link)
-        ((Y *)o->texture)->link->link = ((Y *)o->originalPalette);
-    o->texture = 0;
-    o->time = 0.0f;
+    if (((Y *)paletteAnim->texture) && ((Y *)paletteAnim->texture)->link)
+        ((Y *)paletteAnim->texture)->link->link = ((Y *)paletteAnim->originalPalette);
+    paletteAnim->texture = 0;
+    paletteAnim->time = 0.0f;
 }

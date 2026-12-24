@@ -1,0 +1,20 @@
+#ifndef GAME_BEGINNING_FUNCS_H
+#define GAME_BEGINNING_FUNCS_H
+
+struct Beginning;
+
+extern "C" {
+void *Beginning_Ctor(void *arg0);
+void Beginning_Draw(Beginning *s);
+void Beginning_Dtor(Beginning *t, int f);
+int Beginning_GetRemainingCount(Beginning *self, int i);
+int Beginning_GetRoundImage(Beginning *self, int i);
+int Beginning_IsOpen(void);
+void Beginning_LoadAssets(Beginning *o);
+void Beginning_Open(void);
+int Beginning_ReleasePack(Beginning *p0);
+void Beginning_RequestPack(Beginning *s);
+void Beginning_Update(Beginning *a0);
+}
+
+#endif

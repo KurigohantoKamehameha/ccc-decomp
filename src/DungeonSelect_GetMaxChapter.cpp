@@ -3,7 +3,6 @@ int DungeonSelect_CountOpenFloors(...);
 int DungeonSelect_GetFloor(...);
 
 int DungeonSelect_GetMaxChapter(int param_1)
-
 {
     int iVar1;
     int iVar2;

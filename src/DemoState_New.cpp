@@ -21,7 +21,7 @@ struct R {
     R(A *q) : p(q) {}
 };
 
-extern "C" A *DemoState_New(void)
+extern "C" void *DemoState_New(void)
 {
     g_GameState.nextState = 0;
     A *z = 0;

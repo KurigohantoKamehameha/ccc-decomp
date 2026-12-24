@@ -12,7 +12,7 @@ typedef struct Tbl {
 Tbl *GlyphMap_GetTable(int);
 void sceVfpuMemcpy(void *, const void *, int);
 
-void GlyphMap_GetUtf8(int a, short id, void *out, int *len)
+void GlyphMap_GetUtf8(int a, short id, char *out, int *len)
 {
     Tbl *t = GlyphMap_GetTable(a);
     int n = 0;

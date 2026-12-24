@@ -1,6 +1,6 @@
 #include "game/vec.h"
 
-extern "C" struct Vec3 *Vec3_Set(struct Vec3 *v, float x, float y, float z)
+extern "C" Vec3 *Vec3_Set(Vec3 *v, float x, float y, float z)
 {
     v->x = x;
     v->y = y;

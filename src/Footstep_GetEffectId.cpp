@@ -1,5 +1,6 @@
 extern "C" {
-typedef struct {
+typedef struct BgField
+{
     int id;
 } BgField;
 

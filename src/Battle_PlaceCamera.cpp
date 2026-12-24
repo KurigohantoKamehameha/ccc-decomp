@@ -12,7 +12,8 @@ struct __attribute__((aligned(16))) CameraVector {
     CameraVector(const CameraVector &other) : x(other.x), y(other.y), z(other.z) {}
 };
 
-typedef struct {
+typedef struct Camera
+{
     char pad00[0x48];
     unsigned int flags;
     char pad4C[0x2E4];

@@ -8,14 +8,14 @@ struct __attribute__((aligned(16))) Mtx4 {
 void Mat4_Inverse(struct Mtx4 *, void *);
 void Vfpu_Mat4TransformVec4(struct Vec4A *, struct Mtx4 *, struct Vec4A *);
 
-int Box_ContainsPoint(struct Vec3 *a0, struct Vec3 *a1, struct Vec3 *a2, void *a3)
+int Box_ContainsPoint(Vec3 *a0, Vec3 *a1, Vec3 *a2, const Mat44A *a3)
 {
     struct Mtx4 m2;
     struct Vec3 p;
     struct Mtx4 m1;
     struct Vec4A r;
     struct Vec4A v;
-    Mat4_Inverse(&m1, a3);
+    Mat4_Inverse(&m1, (void *)a3);
     m2 = m1;
     v.x = a0->x;
     v.y = a0->y;

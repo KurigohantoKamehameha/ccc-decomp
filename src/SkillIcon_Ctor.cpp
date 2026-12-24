@@ -17,7 +17,7 @@ void Layout_SetPartOffset(Layout *, void *, float *);
 void Layout_SetPriority(Layout *, int);
 void SkillIcon_SetState(void *, char *, void *);
 
-struct SkillIcon *SkillIcon_Ctor(struct SkillIcon *icon)
+SkillIcon *SkillIcon_Ctor(SkillIcon *icon)
 {
     float v[4];
     Task_Ctor(icon, 0);

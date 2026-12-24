@@ -2,7 +2,7 @@
 #include "game/battle_param.h"
 
 extern "C" {
-BattleParam Field_GetBattleParam(void)
+BattleParam Field_GetBattleParam(BattleParam *battleParam)
 {
     BattleParam s;
     int p = Field_Get();

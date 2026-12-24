@@ -6,7 +6,7 @@ struct VE {
     char p[3];
 };
 
-extern "C" int Trail_CountActive(struct Trail *v)
+extern "C" int Trail_CountActive(Trail *v)
 {
     int c = 0;
     for (unsigned i = 0; i < v->count; i++)

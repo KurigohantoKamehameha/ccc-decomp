@@ -7,7 +7,7 @@ struct V {
 
 extern "C" void StaffRoll_SetParam(void *, struct V *);
 
-extern "C" void StaffRoll_Finish(struct StaffRoll *roll)
+extern "C" void StaffRoll_Finish(StaffRoll *roll)
 {
     struct V t;
     t.v = roll->params.f0;

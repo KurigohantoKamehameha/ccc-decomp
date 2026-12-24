@@ -15,7 +15,7 @@ int Mob_FindPart(void *, char *);
 void Mob_SetPartFrame(void *, int, int);
 void Mob_SetPartImage(void *, int, int, int);
 
-void TriggerGet_LoadAssets(struct TriggerGet *o)
+void TriggerGet_LoadAssets(TriggerGet *triggerGet)
 {
     float v[4];
     int k;
@@ -28,17 +28,17 @@ void TriggerGet_LoadAssets(struct TriggerGet *o)
     Mob_MoveRootParts(LayoutRes_Get(0x47, 1), v);
     Mob_SetFrame(LayoutRes_Get(0x47, 1), 0x108);
     Mob_SetPriority(LayoutRes_Get(0x47, 1), 0xB);
-    o->mob = Mob_CreateOrFail(1, LayoutRes_Get(0x47, 1), -1, 0, 0);
-    *((struct Mob *)o->mob)->packs = 0x1F;
-    k = Mob_FindPart(((struct Mob *)o->mob)->layout, D_089BC218);
+    triggerGet->mob = Mob_CreateOrFail(1, LayoutRes_Get(0x47, 1), -1, 0, 0);
+    *((struct Mob *)triggerGet->mob)->packs = 0x1F;
+    k = Mob_FindPart(((struct Mob *)triggerGet->mob)->layout, D_089BC218);
     if (k != -1) {
-        Mob_SetPartFrame(((struct Mob *)o->mob)->layout, k, 0x134);
-        Mob_SetPartImage(((struct Mob *)o->mob)->layout, k, 0, 0x134000C);
+        Mob_SetPartFrame(((struct Mob *)triggerGet->mob)->layout, k, 0x134);
+        Mob_SetPartImage(((struct Mob *)triggerGet->mob)->layout, k, 0, 0x134000C);
     }
-    k = Mob_FindPart(((struct Mob *)o->mob)->layout, D_089BC228);
+    k = Mob_FindPart(((struct Mob *)triggerGet->mob)->layout, D_089BC228);
     if (k != -1) {
-        Mob_SetPartFrame(((struct Mob *)o->mob)->layout, k, 0x134);
-        Mob_SetPartImage(((struct Mob *)o->mob)->layout, k, 0, 0x134000C);
+        Mob_SetPartFrame(((struct Mob *)triggerGet->mob)->layout, k, 0x134);
+        Mob_SetPartImage(((struct Mob *)triggerGet->mob)->layout, k, 0, 0x134000C);
     }
 }
 }

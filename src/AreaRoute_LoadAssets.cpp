@@ -3,7 +3,8 @@
 #include "game/area_route.h"
 
 extern "C" {
-typedef struct {
+typedef struct Task
+{
     char pad[0x1C];
     int *mode;
 } Task;
@@ -11,7 +12,7 @@ typedef struct {
 extern char D_089BB9E8[1], D_089BBA0C[1], D_089BBA34[1];
 extern void Mob_MoveRootParts(void *, float *), Mob_SetFrame(void *, int), Mob_SetPriority(void *, int);
 
-void AreaRoute_LoadAssets(AreaRoute *s)
+void AreaRoute_LoadAssets(AreaRoute *areaRoute)
 {
     float pos[4];
     int mode;
@@ -26,7 +27,7 @@ void AreaRoute_LoadAssets(AreaRoute *s)
     Mob_SetFrame((void *)LayoutRes_Get(0x4D, 1), 0xFF);
     Mob_SetPriority((void *)LayoutRes_Get(0x4D, 1), 1);
     Task *task = (Task *)Mob_CreateOrFail(1, (void *)LayoutRes_Get(0x4D, 1), -1, 0, 0);
-    s->mob = task;
+    areaRoute->mob = task;
     *task->mode = mode;
 }
 }

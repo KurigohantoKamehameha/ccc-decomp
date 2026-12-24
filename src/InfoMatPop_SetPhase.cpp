@@ -1,6 +1,6 @@
 #include "game/screen_state.h"
 
-extern "C" void InfoMatPop_SetPhase(ScreenState *s, int x)
+extern "C" void InfoMatPop_SetPhase(ScreenState *screenState, int x)
 {
-    s->phase = x;
+    screenState->phase = x;
 }

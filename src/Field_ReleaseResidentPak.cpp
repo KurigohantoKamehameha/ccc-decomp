@@ -7,7 +7,6 @@ extern char D_08A2026C[1];
 int sprintf(...);
 
 void Field_ReleaseResidentPak(void)
-
 {
     int iVar1;
     unsigned char auStack_110[256];

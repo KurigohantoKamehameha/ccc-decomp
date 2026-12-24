@@ -1,14 +1,15 @@
+struct MovieFlags;
 extern "C" {
 int sceKernelDeleteMutex(int);
 
-int MovieFlags_Release(int *m)
+int MovieFlags_Release(MovieFlags *movieFlags)
 {
     int r = 0;
-    if (m[0] > 0) {
-        sceKernelDeleteMutex(m[0]);
-        m[0] = 0;
+    if (((int *)movieFlags)[0] > 0) {
+        sceKernelDeleteMutex(((int *)movieFlags)[0]);
+        ((int *)movieFlags)[0] = 0;
     }
-    m[1] = 0;
+    ((int *)movieFlags)[1] = 0;
     return r;
 }
 }

@@ -4,7 +4,7 @@ extern "C" {
 
 extern int Item_GetIconKind(void);
 
-int Item_GetIconImage(void)
+int Item_GetIconImage(int arg0, int arg1)
 {
     int r = -1;
     switch (Item_GetIconKind()) {

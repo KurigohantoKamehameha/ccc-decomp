@@ -1,5 +1,6 @@
 #include "game/particle.h"
 #include "game/effect_render.h"
+struct Emitter;
 
 extern "C" {
 struct Obj {
@@ -42,45 +43,45 @@ static __inline int HasFlag(struct Res *r)
     return ((unsigned int)r->flags & 0x10) >> 4;
 }
 
-void Emitter_PrepareDraw(struct Obj *a0, void *a1)
+void Emitter_PrepareDraw(Emitter *a0, void *a1)
 {
     struct EffectRenderContext *s;
     struct Particle *p;
-    if (a0->particleCount == 0) {
+    if (((Obj *)a0)->particleCount == 0) {
         return;
     }
     s = EffectRender_GetContext();
-    s->emitter = a0;
+    s->emitter = (Obj *)a0;
     s->pack = a1;
-    s->mode = a0->kind;
-    s->kind = PositionKeys_GetAttachKind(a0->positionKeys);
-    if (a0->kind == 1) {
+    s->mode = ((Obj *)a0)->kind;
+    s->kind = PositionKeys_GetAttachKind(((Obj *)a0)->positionKeys);
+    if (((Obj *)a0)->kind == 1) {
         s->space = 4;
     } else {
-        s->space = RotationKeys_GetMode(a0->rotationKeys);
+        s->space = RotationKeys_GetMode(((Obj *)a0)->rotationKeys);
     }
-    s->follow = ((unsigned int)a0->flags2 & 6) >> 1;
+    s->follow = ((unsigned int)((Obj *)a0)->flags2 & 6) >> 1;
     s->noScale =
-        (PositionKeys_GetAttachKind(a0->positionKeys) == 0x10 || PositionKeys_GetAttachKind(a0->positionKeys) == 0x11)
+        (PositionKeys_GetAttachKind(((Obj *)a0)->positionKeys) == 0x10 || PositionKeys_GetAttachKind(((Obj *)a0)->positionKeys) == 0x11)
             ? 1
             : 0;
-    s->useScale = ((unsigned int)a0->flags & 0x10) >> 4;
-    if (a0->offsetKeys) {
-        s->ofsScale = OffsetKeys_IsScaled(a0->offsetKeys);
+    s->useScale = ((unsigned int)((Obj *)a0)->flags & 0x10) >> 4;
+    if (((Obj *)a0)->offsetKeys) {
+        s->ofsScale = OffsetKeys_IsScaled(((Obj *)a0)->offsetKeys);
     } else {
         s->ofsScale = 0;
     }
-    s->forceVisible = ((a0->flags & 8) || a0->kind == 5) ? 1 : 0;
+    s->forceVisible = ((((Obj *)a0)->flags & 8) || ((Obj *)a0)->kind == 5) ? 1 : 0;
     s->color = HasFlag(EffectContext_GetEffect()) ? EffectContext_GetEffect()->color : 0;
-    a0->quadCount = 0;
-    p = ParticleList_First(a0->particles);
+    ((Obj *)a0)->quadCount = 0;
+    p = ParticleList_First(((Obj *)a0)->particles);
     while (p) {
         Particle_PrepareDraw(p);
-        Particle_CheckVisible(p, a0, 0);
+        Particle_CheckVisible(p, (Obj *)a0, 0);
         if (p->flags & 8) {
-            a0->quadCount++;
+            ((Obj *)a0)->quadCount++;
         }
-        p = ParticleList_Next(a0->particles);
+        p = ParticleList_Next(((Obj *)a0)->particles);
     }
 }
 }

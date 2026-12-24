@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+struct Shop;
 extern "C" {
 
 extern int rand(void);
@@ -11,7 +12,7 @@ inline unsigned short rnd()
     return (s >> 16) & 0x7FFF;
 }
 
-extern void Shop_PlayRandomVoice3(void)
+extern void Shop_PlayRandomVoice3(Shop *shop)
 {
     int new_var;
     int new_var2;

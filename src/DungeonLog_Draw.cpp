@@ -15,24 +15,24 @@ extern GameState g_GameState;
 
 void Mob_Draw(MobLayout *, float, float, int);
 
-void DungeonLog_Draw(DungeonHud *o)
+void DungeonLog_Draw(DungeonHud *dungeonHud)
 {
-    if ((((int)g_GameState.flags) & GAME_FIELD_ACTIVE) && o->lineVisible) {
+    if ((((int)g_GameState.flags) & GAME_FIELD_ACTIVE) && dungeonHud->lineVisible) {
         int i, n;
         MobPart *p;
-        Mob_Draw(((MobLayout *)((Mob *)o->logMob)->layout), 0.0f, 0.0f, 0);
-        p = ((MobPart *)((MobLayout *)((Mob *)o->logMob)->layout)->parts);
+        Mob_Draw(((MobLayout *)((Mob *)dungeonHud->logMob)->layout), 0.0f, 0.0f, 0);
+        p = ((MobPart *)((MobLayout *)((Mob *)dungeonHud->logMob)->layout)->parts);
         p[3].frame = -1;
         p += 3;
-        n = o->lineSpeaker != -1 ? 1 : 2;
+        n = dungeonHud->lineSpeaker != -1 ? 1 : 2;
         for (i = 0; i < n; i++) {
             int j = i;
-            if (o->lineCount == 3)
-                j = (o->lineIndex - i) & 1;
-            if (o->lines[j][0]) {
+            if (dungeonHud->lineCount == 3)
+                j = (dungeonHud->lineIndex - i) & 1;
+            if (dungeonHud->lines[j][0]) {
                 Text_Draw(p->mtx[12], p->mtx[13] + (float)(i * 17) + 8.0f, p->baseScaleX, p->baseScaleY, 0xF, 0x16,
-                    (const char *)o->lines[j], 0, p->color.word, p->blend, 0x200000,
-                    ((MobLayout *)((Mob *)o->logMob)->layout)->layer, p->priority, 0, 0);
+                    (const char *)dungeonHud->lines[j], 0, p->color.word, p->blend, 0x200000,
+                    ((MobLayout *)((Mob *)dungeonHud->logMob)->layout)->layer, p->priority, 0, 0);
             }
         }
     }

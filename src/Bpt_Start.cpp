@@ -4,7 +4,7 @@
 extern "C" {
 int Task_SetEnabled(...);
 
-void Bpt_Start(Bpt *bpt, unsigned int src, unsigned int param_3)
+void Bpt_Start(Bpt *bpt, unsigned int src, unsigned int param_3, int arg3)
 {
     unsigned int uVar1;
 

@@ -1,3 +1,4 @@
+struct BgField;
 inline void *operator new(unsigned int, void *p)
 {
     return p;
@@ -38,8 +39,9 @@ struct O {
 
 extern "C" int BgField_HasPart(O *, const E &);
 
-extern "C" void BgField_AddPart(O *o, const E &x)
+extern "C" void BgField_AddPart(BgField *bgField, const E &x)
 {
+    O *o = (O *)bgField;
     if (!BgField_HasPart(o, x))
         o->v.push_back(x);
 }

@@ -7,7 +7,7 @@ struct S1 {
 
 extern "C" S1 *Portrait_Find();
 
-extern "C" void Portrait_Free(void)
+extern "C" void Portrait_Free(void *arg0)
 {
     S1 *result = Portrait_Find();
     if (result == 0) {

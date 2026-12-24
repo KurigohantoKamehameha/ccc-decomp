@@ -1,8 +1,8 @@
 #include "game/uv_anim_pak.h"
 
-extern "C" UvAnimPak *UvAnimPak_AddRef(UvAnimPak *o)
+extern "C" UvAnimPak *UvAnimPak_AddRef(UvAnimPak *uvAnimPak)
 {
-    if (o)
-        o->refCount++;
-    return o;
+    if (uvAnimPak)
+        uvAnimPak->refCount++;
+    return uvAnimPak;
 }

@@ -9,7 +9,7 @@ void *memcpy(void *, const void *, unsigned int);
 void Pak_ReleaseByName(char *);
 void Pak_Release(char *);
 
-void MainMenuPacks_Unload(struct CharacterAssets *assets)
+void MainMenuPacks_Unload(CharacterAssets *assets)
 {
     char a[128], b[128];
     int n;

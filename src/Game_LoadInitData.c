@@ -1,7 +1,8 @@
 #include "game/funcs.h"
 #include "game/save.h"
 
-typedef struct {
+typedef struct Init
+{
     void *persistent, *save, *state;
     char pad0C[0x10];
     int f1C;

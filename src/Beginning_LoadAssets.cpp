@@ -20,7 +20,7 @@ int Beginning_GetRemainingCount(struct Beginning *, int);
 void Hud_SetRemainingDigits(struct Beginning *, int);
 int Beginning_GetRoundImage(struct Beginning *, int);
 
-void Beginning_LoadAssets(struct Beginning *o)
+void Beginning_LoadAssets(Beginning *o)
 {
     float v[4];
     int k;

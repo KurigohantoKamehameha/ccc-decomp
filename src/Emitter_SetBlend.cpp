@@ -13,7 +13,7 @@ void EffectRender_ResetDepth(void);
 void EffectRender_ResetTexCount(void);
 void sceGuDepthMask(int);
 
-void Emitter_SetBlend(struct Emitter *a)
+void Emitter_SetBlend(Emitter *a)
 {
     int one = 1;
     int c;

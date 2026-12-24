@@ -4,7 +4,7 @@
 extern "C" char Advice_vtable[1];
 extern "C" void AdviceState_Dtor(void *, int);
 
-extern "C" void Advice_Dtor(struct Advice *advice, int f)
+extern "C" void Advice_Dtor(Advice *advice, int f)
 {
     if (advice) {
         advice->vtable = Advice_vtable;

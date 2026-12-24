@@ -12,7 +12,7 @@ struct State {
 extern "C" int CharaId_Kind(int);
 extern "C" EquipParam *Equip_Find(int, int);
 
-extern "C" void MasterParam_CalcMaxMp(State *s)
+extern "C" void MasterParam_CalcMaxMp(State *s, int arg1)
 {
     State unused;
     State *pu = &unused;

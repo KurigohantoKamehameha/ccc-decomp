@@ -1,3 +1,5 @@
+struct OsiokiProperty;
+struct OsiokiValue;
 struct Msg {
     int a;
     int b;
@@ -19,8 +21,8 @@ inline bool operator!=(const Msg &x, const Msg &y)
     return !(x == y);
 }
 
-extern "C" void Osioki_SetParam(S *s, const Msg *m)
+extern "C" void Osioki_SetParam(OsiokiProperty *osiokiProperty, const OsiokiValue *osiokiValue)
 {
-    if (*m != s->m)
-        s->m = *m;
+    if (*((const Msg *)osiokiValue) != ((S *)osiokiProperty)->m)
+        ((S *)osiokiProperty)->m = *((const Msg *)osiokiValue);
 }

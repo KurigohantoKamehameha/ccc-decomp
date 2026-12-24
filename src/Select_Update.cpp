@@ -4,7 +4,8 @@
 #include "game/select.h"
 
 extern "C" {
-typedef struct {
+typedef struct Pad
+{
     char pad00[0x54];
     int circlePressed;
     int pad58;

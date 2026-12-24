@@ -22,12 +22,12 @@ int CharaId_GetBase(int);
 int FieldObj_FindScriptEntry(int, const char *, int *, int *);
 O *FieldObj_New(char *, int, int, Vec3W *, Vec4 *, Vec4 *, int, int);
 
-void FieldTrap_SpawnStan(X *x)
+void FieldTrap_SpawnStan(X *actor)
 {
     O *o;
     o = 0;
-    if (!(x->flags & 0x8000)) {
-        Vec3W pos = x->pos;
+    if (!(actor->flags & 0x8000)) {
+        Vec3W pos = actor->pos;
         Vec4 scale;
         Vec4 rot;
         int a, b;
@@ -37,7 +37,7 @@ void FieldTrap_SpawnStan(X *x)
         rot.x = 0.0f;
         rot.y = 0.0f;
         rot.z = 0.0f;
-        if (CharaId_GetBase(x->chara) == 0x61) {
+        if (CharaId_GetBase(actor->chara) == 0x61) {
             if (FieldObj_FindScriptEntry(-1, D_08A211A4, &a, &b))
                 o = FieldObj_New(g_FieldObjLists[1], a, b, &pos, &scale, &rot, 0, 0);
         } else {
@@ -45,7 +45,7 @@ void FieldTrap_SpawnStan(X *x)
                 o = FieldObj_New(g_FieldObjLists[1], a, b, &pos, &scale, &rot, 0, 0);
         }
         if (o)
-            o->owner = x;
+            o->owner = actor;
     }
 }
 }

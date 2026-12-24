@@ -1,7 +1,7 @@
 #include "game/vec.h"
 
 extern "C" {
-void Mat4_InverseTransform(struct Mat44 *dst, const struct Mat44 *src)
+void Mat4_InverseTransform(Mat44 *dst, const Mat44 *src)
 {
     float c00 = src->m[1][1] * src->m[2][2] - src->m[2][1] * src->m[1][2];
     float c01 = src->m[2][1] * src->m[0][2] - src->m[0][1] * src->m[2][2];

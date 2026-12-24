@@ -115,8 +115,9 @@ inline int Count(S *s)
     return s->tab == 0 ? ItemMenu_CountItems(s) : ItemMenu_CountEquips(s);
 }
 
-extern "C" void ItemMenu_UpdateOpen(S *s)
+extern "C" void ItemMenu_UpdateOpen(void *sArg)
 {
+    S *s = (S *)sArg;
     switch (s->phase) {
     case 0: {
         Data *d = &s->d;

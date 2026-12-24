@@ -8,10 +8,10 @@ struct L {
     struct E *e;
 };
 
-extern "C" void *StringList_Find(struct L *l, int k)
+extern "C" const char *StringList_Find(void *l, int k)
 {
-    for (int i = 0; i < l->n; i++)
-        if (l->e[i].key == k)
-            return l->e[i].data;
+    for (int i = 0; i < ((L *)l)->n; i++)
+        if (((L *)l)->e[i].key == k)
+            return ((L *)l)->e[i].data;
     return 0;
 }

@@ -8,8 +8,9 @@ struct H {
     int cells;
 };
 
-void DungeonMap_Relocate(struct H *h)
+void DungeonMap_Relocate(void *hArg)
 {
+    H *h = (H *)hArg;
     if (!h || (h->flags & 1))
         return;
     h->entries = h->entries ? h->entries + (int)&h->entries : 0;

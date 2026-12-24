@@ -1,15 +1,15 @@
 #include "game/file_buffer.h"
 extern "C" char FileBuffer_vtable[];
 
-extern "C" FileBuffer *FileBuffer_Ctor(FileBuffer *h)
+extern "C" FileBuffer *FileBuffer_Ctor(FileBuffer *fileBuffer)
 {
-    h->vtable = FileBuffer_vtable;
-    h->data = 0;
-    h->f4 = 0;
-    h->flags = 0;
-    h->fC = 0;
-    h->fD = 0;
-    h->heapId = 3;
-    h->alignment = 0x10;
-    return h;
+    fileBuffer->vtable = FileBuffer_vtable;
+    fileBuffer->data = 0;
+    fileBuffer->f4 = 0;
+    fileBuffer->flags = 0;
+    fileBuffer->fC = 0;
+    fileBuffer->fD = 0;
+    fileBuffer->heapId = 3;
+    fileBuffer->alignment = 0x10;
+    return fileBuffer;
 }

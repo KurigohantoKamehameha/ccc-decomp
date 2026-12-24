@@ -1,7 +1,8 @@
 #include "game/save.h"
 #include "game/actor_funcs.h"
+struct MyRoom;
 
-extern "C" int MyRoom_IsPlayerItem(void *o, int x)
+extern "C" int MyRoom_IsPlayerItem(MyRoom *myRoom, int x)
 {
     Actor *a = Actor_FindById(g_Save.playerId);
     if (!a)

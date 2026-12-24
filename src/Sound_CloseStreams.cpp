@@ -1,3 +1,4 @@
+struct Sound;
 extern "C" void Atrac_CloseFile(void *);
 
 struct Elem {
@@ -20,8 +21,9 @@ struct Holder {
     }
 };
 
-extern "C" void Sound_CloseStreams(Owner *o)
+extern "C" void Sound_CloseStreams(Sound *sound)
 {
+    Owner *o = (Owner *)sound;
     int i = 0;
     Elem *p = o->e;
     do {

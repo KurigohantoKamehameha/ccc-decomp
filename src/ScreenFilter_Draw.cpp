@@ -3,7 +3,8 @@
 
 extern "C" {
 
-typedef struct {
+typedef struct Obj
+{
     int enabled;
     int blend;
     unsigned int colors[12];

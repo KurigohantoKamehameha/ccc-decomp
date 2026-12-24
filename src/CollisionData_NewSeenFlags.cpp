@@ -1,9 +1,9 @@
 #include "game/funcs.h"
 #include "game/design_data.h"
 
-extern "C" void *CollisionData_NewSeenFlags(DesignData *m)
+extern "C" void *CollisionData_NewSeenFlags(DesignData *designData)
 {
-    if (m)
-        return Mem_NewArray(m->partCount * 4);
+    if (designData)
+        return Mem_NewArray(designData->partCount * 4);
     return 0;
 }

@@ -4,7 +4,6 @@ int EffectName_FromId(...);
 int EffectSystem_CreateByName(...);
 
 void *EffectSystem_CreateWithCallback(unsigned int param_1, int param_2, unsigned char *param_3)
-
 {
     char *pcVar1;
     void *pvVar2;

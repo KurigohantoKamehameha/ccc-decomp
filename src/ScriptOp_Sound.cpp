@@ -2,13 +2,15 @@
 #include "game/save.h"
 
 extern "C" {
-typedef struct {
+typedef struct Ch
+{
     char p[0x20];
     int id;
     char t[0x40 - 0x24];
 } Ch;
 
-typedef struct {
+typedef struct Snd
+{
     int f0;
     Ch ch[8];
 } Snd;

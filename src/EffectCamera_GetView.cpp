@@ -42,30 +42,30 @@ struct S1 {
 extern "C" int g_Camera;
 extern "C" S1 *Camera_GetView(int);
 
-extern "C" void *EffectCamera_GetView(S2 *p0)
+extern "C" void *EffectCamera_GetView(void *p0)
 {
-    if (p0 == 0) {
+    if (((S2 *)p0) == 0) {
         return 0;
     }
     if (g_Camera == 0) {
         return 0;
     }
     S1 *r0 = Camera_GetView((g_Camera + 80));
-    p0->m00 = r0->m00;
-    p0->m01 = r0->m01;
-    p0->m02 = r0->m02;
-    p0->m03 = r0->m03;
-    p0->m10 = r0->m10;
-    p0->m11 = r0->m11;
-    p0->m12 = r0->m12;
-    p0->m13 = r0->m13;
-    p0->m20 = r0->m20;
-    p0->m21 = r0->m21;
-    p0->m22 = r0->m22;
-    p0->m23 = r0->m23;
-    p0->m30 = r0->m30;
-    p0->m31 = r0->m31;
-    p0->m32 = r0->m32;
-    p0->m33 = r0->m33;
-    return p0;
+    ((S2 *)p0)->m00 = r0->m00;
+    ((S2 *)p0)->m01 = r0->m01;
+    ((S2 *)p0)->m02 = r0->m02;
+    ((S2 *)p0)->m03 = r0->m03;
+    ((S2 *)p0)->m10 = r0->m10;
+    ((S2 *)p0)->m11 = r0->m11;
+    ((S2 *)p0)->m12 = r0->m12;
+    ((S2 *)p0)->m13 = r0->m13;
+    ((S2 *)p0)->m20 = r0->m20;
+    ((S2 *)p0)->m21 = r0->m21;
+    ((S2 *)p0)->m22 = r0->m22;
+    ((S2 *)p0)->m23 = r0->m23;
+    ((S2 *)p0)->m30 = r0->m30;
+    ((S2 *)p0)->m31 = r0->m31;
+    ((S2 *)p0)->m32 = r0->m32;
+    ((S2 *)p0)->m33 = r0->m33;
+    return ((S2 *)p0);
 }

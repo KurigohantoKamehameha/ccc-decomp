@@ -7,19 +7,19 @@ void Motion_Relocate(Motion *);
 const char *PackFile_GetName(void *, int);
 int atoi(const char *);
 
-void MotionPak_Relocate(MotionPak *s)
+void MotionPak_Relocate(MotionPak *motionPak)
 {
     int i;
-    if (s == 0)
+    if (motionPak == 0)
         return;
-    for (i = 0; i < s->count; i++) {
-        int k = PackFile_GetData(s->file, i);
+    for (i = 0; i < motionPak->count; i++) {
+        int k = PackFile_GetData(motionPak->file, i);
         if (k) {
             Motion *e;
-            ((Motion *)s->motions)[i].data = (void *)k;
-            Motion_Relocate(&((Motion *)s->motions)[i]);
-            e = &((Motion *)s->motions)[i];
-            e->id = atoi(PackFile_GetName(s->file, i));
+            ((Motion *)motionPak->motions)[i].data = (void *)k;
+            Motion_Relocate(&((Motion *)motionPak->motions)[i]);
+            e = &((Motion *)motionPak->motions)[i];
+            e->id = atoi(PackFile_GetName(motionPak->file, i));
         }
     }
 }

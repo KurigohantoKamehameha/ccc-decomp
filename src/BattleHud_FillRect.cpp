@@ -8,8 +8,7 @@ struct BattleVertex {
 void *memset(void *, int, unsigned);
 int Gfx_DrawPoly(BattleVertex *, float, float, int, int, int, int, int);
 
-void BattleHud_FillRect(
-    unsigned color, int texture, int mode, int priority, float x, float y, float width, float height)
+void BattleHud_FillRect(unsigned int color, int texture, int mode, int priority, float x, float y, float width, float height)
 {
     BattleVertex quad[4];
     memset(quad, 0, sizeof(quad));

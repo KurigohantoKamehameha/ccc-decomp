@@ -40,7 +40,7 @@ void Layout_ShowPartNamed(Layout *, char *, int);
 void Task_AddChild(void *, void *);
 void Task_SetPriority(void *, int);
 
-void Poem_LoadAssets(struct Poem *o)
+void Poem_LoadAssets(Poem *o)
 {
     char *lay;
     char *anm;

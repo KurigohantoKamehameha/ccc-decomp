@@ -17,7 +17,7 @@ struct B {
 extern "C" {
 int Size_Align16OrFail(int);
 
-int TexBank_GetResourceSize(struct Texture *p)
+int TexBank_GetResourceSize(Texture *p)
 {
     if (!p)
         return 0;

@@ -8,7 +8,7 @@ extern "C" MethodPtr SgDir_Unload_method;
 extern "C" void SgDir_SetPhase(void *, int);
 extern "C" void SgDir_SetState(void *, const MethodPtr *, bool);
 
-extern "C" void SgDir_UpdateClose(struct SgDir *dir)
+extern "C" void SgDir_UpdateClose(SgDir *dir)
 {
     switch (dir->state.phase) {
     case 0:

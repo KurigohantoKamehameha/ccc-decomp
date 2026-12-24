@@ -28,19 +28,19 @@ struct Model {
 
 extern "C" float Motion_GetLength(Motion *);
 
-extern "C" void Model_PlayMotion(Model *o, int kind, int key, unsigned char loop, unsigned char fade, float time)
+extern "C" void Model_PlayMotion(Model *model, int kind, int key, unsigned char loop, unsigned char fade, float time)
 {
     Motion *m = 0;
-    o->loop = loop;
+    model->loop = loop;
     int idx = -1;
     if (kind == 0) {
         if (key < 0 || key >= 32)
             return;
-        m = o->motions[key];
+        m = model->motions[key];
         idx = key;
     } else if (kind == 1) {
-        for (int i = 0; i < o->count; i++) {
-            Motion *a = o->motions[i];
+        for (int i = 0; i < model->count; i++) {
+            Motion *a = model->motions[i];
             if (a && a->id == key) {
                 m = a;
                 idx = i;
@@ -49,29 +49,29 @@ extern "C" void Model_PlayMotion(Model *o, int kind, int key, unsigned char loop
         }
     }
     if (m) {
-        if (fade == 1 && o->cur && o->prev != o->cur && o->cur != m) {
-            o->prev = o->cur;
-            if (o->flags & 1) {
-                o->t0 = o->time;
-                if (o->t0 > Motion_GetLength(o->prev))
-                    o->t0 = Motion_GetLength(o->prev);
-                o->t1 = 1.0f / o->speed;
-                if (o->t1 > Motion_GetLength(m))
-                    o->t1 = Motion_GetLength(m);
+        if (fade == 1 && model->cur && model->prev != model->cur && model->cur != m) {
+            model->prev = model->cur;
+            if (model->flags & 1) {
+                model->t0 = model->time;
+                if (model->t0 > Motion_GetLength(model->prev))
+                    model->t0 = Motion_GetLength(model->prev);
+                model->t1 = 1.0f / model->speed;
+                if (model->t1 > Motion_GetLength(m))
+                    model->t1 = Motion_GetLength(m);
             } else {
-                o->t0 = o->time;
-                o->t1 = 0.0f;
+                model->t0 = model->time;
+                model->t1 = 0.0f;
             }
-            o->blend = 0.0f;
-            o->time = 0.0f;
+            model->blend = 0.0f;
+            model->time = 0.0f;
         } else {
-            o->blend = 1.0f;
+            model->blend = 1.0f;
         }
-        o->cur = m;
-        o->time = time < 0.0f ? 0.0f : time;
+        model->cur = m;
+        model->time = time < 0.0f ? 0.0f : time;
     }
-    o->rangeStart = -1.0f;
-    o->rangeEnd = -1.0f;
-    if (o->listener)
-        o->listener->OnMotion(o, o->cur, kind, idx);
+    model->rangeStart = -1.0f;
+    model->rangeEnd = -1.0f;
+    if (model->listener)
+        model->listener->OnMotion(model, model->cur, kind, idx);
 }

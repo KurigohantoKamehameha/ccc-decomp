@@ -1,9 +1,10 @@
+struct Actor;
 extern "C" {
 extern int Chara_GetLevel(void *);
 extern int Random_Range(unsigned char, int, int);
 extern void Chara_AddHp(void *, int);
 
-int Recovery_HealHp(void *source, void *target, int amount, unsigned char kind)
+int Recovery_HealHp(Actor *source, Actor *target, int amount, unsigned char kind)
 {
     int base = Chara_GetLevel(source);
     float value = ((float)((int)((unsigned int)base + (unsigned int)amount + 32u)) * 0.5f) * (float)amount;

@@ -1,9 +1,10 @@
 #include "game/funcs.h"
+struct InfoMatrix;
 
 extern "C" {
 unsigned int InfoMatPop_GetFlagTables(unsigned int param_1, unsigned int *param_2, unsigned int *param_3);
 
-unsigned int InfoMatrix_IsCharaKnown(unsigned int param_1, unsigned int param_2)
+unsigned int InfoMatrix_IsCharaKnown(InfoMatrix *infoMatrix, unsigned int param_2)
 {
     int iVar1;
     int iVar2;

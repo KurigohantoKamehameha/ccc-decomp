@@ -13,7 +13,7 @@ extern "C" void ItemMenuRow_Dtor(void);
 extern "C" void ItemMenuIcon_Dtor(void);
 extern "C" void Mem_Free(void *);
 
-extern "C" void ItemMenu_Dtor(struct ItemMenu *menu, int f)
+extern "C" void ItemMenu_Dtor(ItemMenu *menu, int f)
 {
     if (menu) {
         menu->vtable = (void *)ItemMenu_vtable;

@@ -3,7 +3,7 @@
 extern "C" {
 extern int EnemyId_GetIndex(void);
 
-int EnemyId_GetKillCount(void)
+int EnemyId_GetKillCount(int arg0)
 {
     int r = -1;
     int i = EnemyId_GetIndex();

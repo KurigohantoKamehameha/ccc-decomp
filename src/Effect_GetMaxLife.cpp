@@ -4,7 +4,7 @@ extern "C" {
 float EffectTrack_GetMaxLife(int);
 int EffectTrackPool_Get(short);
 
-float Effect_GetMaxLife(void *arg0)
+float Effect_GetMaxLife(void *actorEffect)
 {
     float temp_f0;
     float var_f20;
@@ -13,9 +13,9 @@ float Effect_GetMaxLife(void *arg0)
     void *var_s0;
 
     var_f20 = 0.0f;
-    if ((int)(*(unsigned char *)((char *)arg0 + 0xD2)) > 0) {
+    if ((int)(*(unsigned char *)((char *)actorEffect + 0xD2)) > 0) {
         var_s1 = 0;
-        var_s0 = arg0;
+        var_s0 = actorEffect;
         do {
             temp_v0 = EffectTrackPool_Get((*(short *)((char *)var_s0 + 0x92)));
             if (temp_v0 != 0) {

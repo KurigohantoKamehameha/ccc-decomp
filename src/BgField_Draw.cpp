@@ -8,14 +8,14 @@ void GameCamera_ApplyViewport(void *, int);
 void BgField_DrawModels(struct BgField *);
 void BgField_DrawDungeon(struct BgField *);
 
-void BgField_Draw(struct BgField *o)
+void BgField_Draw(BgField *bgField)
 {
     GameCamera_ApplyViewport(g_Camera, 0);
-    if (!(o->flags & 1))
-        BgField_DrawModels(o);
+    if (!(bgField->flags & 1))
+        BgField_DrawModels(bgField);
     else if (g_GameState.flags & GAME_DUNGEON)
-        BgField_DrawDungeon(o);
+        BgField_DrawDungeon(bgField);
     else
-        BgField_DrawModels(o);
+        BgField_DrawModels(bgField);
 }
 }

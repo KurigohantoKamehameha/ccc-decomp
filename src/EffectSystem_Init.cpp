@@ -17,7 +17,7 @@ void EffectHeap_Init(char *, int);
 int EffectSystem_InitStub(void);
 int EffectScreen_Init(void);
 
-char *EffectSystem_Init(void)
+char *EffectSystem_Init(int arg0, int arg1)
 {
     unsigned int limit = 0x80000;
     char *base = g_HeapsReady;

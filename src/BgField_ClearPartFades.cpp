@@ -15,12 +15,12 @@ struct E {
 
 int DesignData_GetPartCount(int);
 
-void BgField_ClearPartFades(struct BgField *o)
+void BgField_ClearPartFades(BgField *bgField)
 {
     struct DungeonMap *x;
     if (!(g_GameState.flags & GAME_DUNGEON))
         return;
-    if (!(x = (DungeonMap *)o->map))
+    if (!(x = (DungeonMap *)bgField->map))
         return;
     {
         struct E *e = (E *)x->entries;

@@ -1,12 +1,12 @@
 #include "game/dead_end.h"
 #include "game/state_of.h"
 
-extern "C" void DeadEnd_SetParam(StateOf<DeadEndParams> *state, const DeadEndParams *v)
+extern "C" void DeadEnd_SetParam(void *state, const DeadEndParams *deadEndParams)
 {
-    if (*v != state->params) {
-        DeadEndParams *params = &state->params;
-        signed char busy = v->busy;
-        signed char finished = v->finished;
+    if (*deadEndParams != ((StateOf<DeadEndParams> *)state)->params) {
+        DeadEndParams *params = &((StateOf<DeadEndParams> *)state)->params;
+        signed char busy = deadEndParams->busy;
+        signed char finished = deadEndParams->finished;
         params->busy = busy;
         params->finished = finished;
     }

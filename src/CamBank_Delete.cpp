@@ -7,15 +7,15 @@ struct In {
 
 extern "C" void Mem_FreeHeap3(void *);
 
-extern "C" void CamBank_Delete(CamBank *o)
+extern "C" void CamBank_Delete(CamBank *camBank)
 {
-    if (o) {
-        if (o->items)
-            Mem_FreeHeap3(o->items);
-        if (((In *)o->file)) {
-            File_Free((int)(((In *)o->file)->r));
-            Mem_Free(((In *)o->file));
+    if (camBank) {
+        if (camBank->items)
+            Mem_FreeHeap3(camBank->items);
+        if (((In *)camBank->file)) {
+            File_Free((int)(((In *)camBank->file)->r));
+            Mem_Free(((In *)camBank->file));
         }
-        Mem_Free(o);
+        Mem_Free(camBank);
     }
 }

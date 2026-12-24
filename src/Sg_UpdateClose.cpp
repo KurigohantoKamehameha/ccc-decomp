@@ -14,8 +14,9 @@ void Sg_SetState(void *, void *, int);
 void Sg_SetPhase(void *, int);
 extern char Sg_Unload_method[1];
 
-void Sg_UpdateClose(O *o)
+void Sg_UpdateClose(void *oArg)
 {
+    O *o = (O *)oArg;
     switch (o->phase) {
     case 0:
         Layout_PlayMotion(&o->l, 5, 0, 0);

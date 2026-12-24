@@ -1,4 +1,5 @@
-extern "C" int InfoMatrix_GetRulesId(int p0, int p1)
+struct InfoMatrix;
+extern "C" int InfoMatrix_GetRulesId(InfoMatrix *infoMatrix, int p1)
 {
     return p1;
 }

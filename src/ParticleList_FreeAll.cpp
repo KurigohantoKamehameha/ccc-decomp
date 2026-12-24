@@ -3,7 +3,7 @@ extern "C" {
 int ParticlePool_Free(int);
 int ParticlePool_Get(int);
 
-void ParticleList_FreeAll(void *arg0)
+void ParticleList_FreeAll(void *arg0, int arg1, int arg2, int arg3)
 {
     short var_s1;
     int new_var;

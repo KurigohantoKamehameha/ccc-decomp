@@ -7,7 +7,6 @@ void sceGuTexFilter(unsigned int param_1, int param_2);
 void sceGuTexFunc(unsigned int param_1, int param_2);
 
 void EffectScreen_SetWorkTexture(unsigned int param_1, unsigned int param_2)
-
 {
     if (g_EffectWorkBuffer != 0) {
         sceGuTexFunc(0, 0);

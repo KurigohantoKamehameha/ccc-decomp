@@ -1,16 +1,19 @@
 #include "game/battle_unit.h"
 
 extern "C" {
-typedef struct {
+typedef struct Record
+{
     void *model, *resource;
 } Record;
 
-typedef struct {
+typedef struct Holder
+{
     char pad[8];
     Record *record;
 } Holder;
 
-typedef struct {
+typedef struct Unit
+{
     char pad[0x3F0];
     int state;
     char gap[0x4E8];

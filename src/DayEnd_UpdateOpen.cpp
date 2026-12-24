@@ -10,19 +10,19 @@ int Se_IsPlaying(int);
 void DayEnd_SetPhase(void *, int);
 void DayEnd_SetState(void *, const char *, int);
 
-void DayEnd_UpdateOpen(DayEnd *o)
+void DayEnd_UpdateOpen(DayEnd *dayEnd)
 {
-    switch (o->step) {
+    switch (dayEnd->step) {
     case 0:
-        Layout_Setup(&o->layout, 0x43D, 0x43D, 0x271, 1, 1);
-        Layout_SetPartNamed(&o->layout, (int)D_089BBC48, 0x134000C);
-        Layout_PlayMotion(&o->layout, 0, 1, 0);
-        o->seHandle = Se_Play(0x1BE);
-        DayEnd_SetPhase(o->state, 1);
+        Layout_Setup(&dayEnd->layout, 0x43D, 0x43D, 0x271, 1, 1);
+        Layout_SetPartNamed(&dayEnd->layout, (int)D_089BBC48, 0x134000C);
+        Layout_PlayMotion(&dayEnd->layout, 0, 1, 0);
+        dayEnd->seHandle = Se_Play(0x1BE);
+        DayEnd_SetPhase(dayEnd->state, 1);
         break;
     case 1:
-        if (Layout_IsMotionStop(&o->layout) == 1 && !Se_IsPlaying(o->seHandle))
-            DayEnd_SetState(o->state, D_089BBBD0, 0);
+        if (Layout_IsMotionStop(&dayEnd->layout) == 1 && !Se_IsPlaying(dayEnd->seHandle))
+            DayEnd_SetState(dayEnd->state, D_089BBBD0, 0);
         break;
     }
 }

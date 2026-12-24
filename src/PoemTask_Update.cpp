@@ -13,12 +13,12 @@ extern "C" char D_089BD5C8[1];
 extern "C" void Layout_Update(Layout *);
 extern "C" void Poem_Close(void);
 
-extern "C" void PoemTask_Update(PoemTask *s)
+extern "C" void PoemTask_Update(PoemTask *poemTask)
 {
-    M *m = ((M *)&s->state);
-    PoemTask_CallState(m, s);
+    M *m = ((M *)&poemTask->state);
+    PoemTask_CallState(m, poemTask);
     if (PoemTask_IsState(m, D_089BD5C8))
-        Layout_Update(&s->layout);
-    if (s->finished == 1)
+        Layout_Update(&poemTask->layout);
+    if (poemTask->finished == 1)
         Poem_Close();
 }

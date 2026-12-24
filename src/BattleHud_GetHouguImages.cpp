@@ -1,8 +1,7 @@
 extern "C" {
 extern const char s_name_02[1];
 
-void BattleHud_GetHouguImages(
-    int index, int unused, int kind, int action, int *first, int *second, int *third, const char **label)
+void BattleHud_GetHouguImages(int index, int unused, int kind, int action, int *first, int *second, int *third, const char **label)
 {
     *first = -1;
     *third = -1;

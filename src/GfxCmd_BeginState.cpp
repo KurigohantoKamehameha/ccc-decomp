@@ -14,7 +14,6 @@ int sceGuTexFunc(...);
 int sceGuTexWrap(...);
 
 void GfxCmd_BeginState(void)
-
 {
     sceGuDisable(3);
     sceGuDisable(1);

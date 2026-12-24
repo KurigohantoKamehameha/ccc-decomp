@@ -1,3 +1,4 @@
+struct SaveDialog;
 struct S1;
 
 struct S1 {
@@ -5,7 +6,9 @@ struct S1 {
     int mode;
 };
 
-extern "C" void SaveDialog_SetupDelete(int p0, S1 *p1)
+extern "C" void SaveDialog_SetupDelete(SaveDialog *saveDialog, void *p1Arg)
 {
+    int p0 = (int)saveDialog;
+    S1 *p1 = (S1 *)p1Arg;
     p1->mode = 0x7;
 }

@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+struct Effect;
 
 extern "C" {
 typedef int int3;
@@ -49,9 +50,9 @@ typedef struct S_func_08954330_p0 {
 
 void *Vfpu_Vec3Set(void *, float, float, float);
 
-void Effect_ResetTransform(S_func_08954330_p0 *p0)
-
+void Effect_ResetTransform(Effect *effect)
 {
+    S_func_08954330_p0 *p0 = (S_func_08954330_p0 *)effect;
     p0->time = 0.0;
     p0->flags = 0;
     p0->skeleton = 0;

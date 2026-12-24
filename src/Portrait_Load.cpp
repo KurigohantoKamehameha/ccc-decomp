@@ -1,5 +1,6 @@
 extern "C" {
-typedef struct {
+typedef struct Entry
+{
     int f0;
     void *context;
     const char *format;

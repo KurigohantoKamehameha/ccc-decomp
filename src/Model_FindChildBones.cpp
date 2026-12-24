@@ -12,7 +12,7 @@ typedef struct Hit {
     int i;
 } Hit;
 
-int Model_FindChildBones(Model *o, ModelBone *e, Hit *out, int *cnt)
+int Model_FindChildBones(Model *o, ModelBone *modelBone, void *out, int *cnt)
 {
     List *l;
     ModelBone *ents;
@@ -26,9 +26,9 @@ int Model_FindChildBones(Model *o, ModelBone *e, Hit *out, int *cnt)
     if (n <= 0 || n >= 0x100)
         return 0;
     for (i = 0; i < n; i++) {
-        if (ents[i].parent >= 0 && ents[ents[i].parent].id == e->id) {
-            out[*cnt].e = &ents[i];
-            out[*cnt].i = i;
+        if (ents[i].parent >= 0 && ents[ents[i].parent].id == modelBone->id) {
+            ((Hit *)out)[*cnt].e = &ents[i];
+            ((Hit *)out)[*cnt].i = i;
             (*cnt)++;
         }
     }

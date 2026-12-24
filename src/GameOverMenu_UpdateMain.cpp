@@ -44,74 +44,74 @@ inline void Start(Mob *m, int k)
     Mob_Play(m, -1, k, 0);
 }
 
-extern "C" void GameOverMenu_UpdateMain(GameOver *s)
+extern "C" void GameOverMenu_UpdateMain(GameOver *gameOver)
 {
-    switch (s->step) {
+    switch (gameOver->step) {
     case 0:
-        Mob_Play(s->mob, -1, 2, 0);
+        Mob_Play(gameOver->mob, -1, 2, 0);
         if (!Sound_IsVoicePlaying(g_Sound, 0x2E)) {
             unsigned char z = 0;
             Sound_PlayVoice(g_Sound, 0x2E, 0, z, 0, 0x7F);
         }
-        s->step = 1;
+        gameOver->step = 1;
         break;
     case 1:
-        if (s->mob->flags & 2) {
-            int p = Mob_FindPart(s->mob->layout, s_csr_01);
+        if (gameOver->mob->flags & 2) {
+            int p = Mob_FindPart(gameOver->mob->layout, s_csr_01);
             if (p != -1)
-                Mob_SetPartImage(s->mob->layout, p, 0, -1);
-            s->mob->flags |= 1;
-            Mob_Play(s->mob, -1, 0, 0);
-            s->loadMob->flags |= 1;
-            Mob_Play(s->loadMob, -1, 3, 0);
-            s->step = 10;
+                Mob_SetPartImage(gameOver->mob->layout, p, 0, -1);
+            gameOver->mob->flags |= 1;
+            Mob_Play(gameOver->mob, -1, 0, 0);
+            gameOver->loadMob->flags |= 1;
+            Mob_Play(gameOver->loadMob, -1, 3, 0);
+            gameOver->step = 10;
         }
         break;
     case 10: {
         int ch = 0;
-        int old = s->choice;
+        int old = gameOver->choice;
         Pad *pad = &g_Pad;
 
         if (pad->Hit()) {
             switch (old) {
             case 0:
-                s->loadStep = 0;
-                s->state = 1;
+                gameOver->loadStep = 0;
+                gameOver->state = 1;
                 Play(3, false);
-                g_GameOverResult = s->choice;
+                g_GameOverResult = gameOver->choice;
                 break;
             case 1:
-                PopupDialog_SetText(&s->dialog, Chunk_Find(&s->text, 0), 0);
-                PopupDialog_SetMode(&s->dialog, 4);
-                s->state = 2;
-                PopupDialog_Update(&s->dialog);
+                PopupDialog_SetText(&gameOver->dialog, Chunk_Find(&gameOver->text, 0), 0);
+                PopupDialog_SetMode(&gameOver->dialog, 4);
+                gameOver->state = 2;
+                PopupDialog_Update(&gameOver->dialog);
                 Play(3, false);
-                g_GameOverResult = s->choice;
+                g_GameOverResult = gameOver->choice;
                 break;
             }
         } else if (Pad_IsMenuRepeat(pad, 2)) {
-            if (--s->choice < 0)
-                s->choice = 1;
+            if (--gameOver->choice < 0)
+                gameOver->choice = 1;
             ch = 1;
         } else if (Pad_IsMenuRepeat(pad, 4)) {
-            if (++s->choice >= 2)
-                s->choice = 0;
+            if (++gameOver->choice >= 2)
+                gameOver->choice = 0;
             ch = 1;
         }
-        if (ch && s->choice != old)
+        if (ch && gameOver->choice != old)
             Play(2, true);
         break;
     }
     case 20:
-        s->step = 0x15;
-        s->mob->flags &= ~1;
-        Mob_Play(s->mob, -1, 1, 0);
-        int n = Mob_GetLength(s->mob);
+        gameOver->step = 0x15;
+        gameOver->mob->flags &= ~1;
+        Mob_Play(gameOver->mob, -1, 1, 0);
+        int n = Mob_GetLength(gameOver->mob);
         Sound_StopVoice(g_Sound, 0, n);
         break;
     case 21:
-        if (s->mob->flags & 2)
-            s->flags |= 1;
+        if (gameOver->mob->flags & 2)
+            gameOver->flags |= 1;
         break;
     }
 }

@@ -53,19 +53,19 @@ static inline int GetCase3(void)
     return r;
 }
 
-extern "C" int MyRoom_GetItemCount(MyRoom *a0)
+extern "C" int MyRoom_GetItemCount(MyRoom *myRoom)
 {
     int r = 0;
-    switch (a0->mode) {
+    switch (myRoom->mode) {
     case 0:
         r = 1;
-        if (MyRoom_HasFlag4A(a0)) {
+        if (MyRoom_HasFlag4A(myRoom)) {
             r++;
         }
-        if (MyRoom_HasFlag4B(a0)) {
+        if (MyRoom_HasFlag4B(myRoom)) {
             r++;
         }
-        if (MyRoom_HasFlag7D(a0)) {
+        if (MyRoom_HasFlag7D(myRoom)) {
             r++;
         }
         break;
@@ -107,13 +107,13 @@ extern "C" int MyRoom_GetItemCount(MyRoom *a0)
         r = 11;
         break;
     case 7:
-        r = a0->maleItemCount - 1;
+        r = myRoom->maleItemCount - 1;
         break;
     case 8:
         r = 11;
         break;
     case 9:
-        r = a0->femaleItemCount - 1;
+        r = myRoom->femaleItemCount - 1;
         break;
     case 10:
         r = 11;

@@ -19,7 +19,7 @@ struct H {
 
 extern "C" H *File_Load(void *, int, void *, int, void *, int);
 
-extern "C" H *NavGrid_Load(void *name)
+extern "C" void *NavGrid_Load(char *name)
 {
     Hp hp;
     H *h = File_Load(name, 0, 0, -1, 0, 0);

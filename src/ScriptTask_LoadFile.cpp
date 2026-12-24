@@ -7,16 +7,16 @@ extern "C" int ListLink_InsertAfter(void *, void *);
 extern "C" int ScriptTask_NewId();
 extern "C" int Task_AddChild(int, ScriptTask *);
 
-extern "C" int ScriptTask_LoadFile(ScriptTask *p0, const char *path)
+extern "C" int ScriptTask_LoadFile(ScriptTask *scriptTask, const char *path)
 {
-    int r0 = Script_LoadFile((Script *)((char *)p0 + 80), path);
+    int r0 = Script_LoadFile((Script *)((char *)scriptTask + 80), path);
     if (!(r0 != 0)) {
         return -1;
     }
-    ListLink_InsertAfter((&g_ScriptTaskList), ((char *)p0 + 304));
-    p0->linkTask = p0;
+    ListLink_InsertAfter((&g_ScriptTaskList), ((char *)scriptTask + 304));
+    scriptTask->linkTask = scriptTask;
     int r2 = ScriptTask_NewId();
-    p0->id = r2;
-    Task_AddChild(g_RootTask, p0);
-    return p0->id;
+    scriptTask->id = r2;
+    Task_AddChild(g_RootTask, scriptTask);
+    return scriptTask->id;
 }

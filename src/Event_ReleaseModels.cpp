@@ -4,7 +4,7 @@ extern "C" {
 int EventModel_Release(int);
 int *EventRes_GetModel(int, int);
 
-void Event_ReleaseModels(void *arg0)
+void Event_ReleaseModels(int *arg0)
 {
     int var_s1;
 

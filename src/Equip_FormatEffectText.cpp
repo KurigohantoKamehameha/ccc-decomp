@@ -14,10 +14,10 @@ void memmove(char *, const short *, unsigned int);
 const char *ChaData_Text3(int);
 const char *ChaData_Text4(int);
 
-void Equip_FormatEffectText(EquipParam *it, char **number, const char **a, const char **b)
+void Equip_FormatEffectText(EquipParam *equipParam, char **number, const char **a, const char **b)
 {
-    if (it) {
-        int n = it->maxMp;
+    if (equipParam) {
+        int n = equipParam->maxMp;
         memset(g_EquipEffectText, 0, 0x100);
         memset(g_EquipEffectDigits, 0, 8);
         memset(g_EquipEffectWideDigits, 0, 8);
@@ -43,8 +43,8 @@ void Equip_FormatEffectText(EquipParam *it, char **number, const char **a, const
         }
         sprintf(g_EquipEffectText, D_089BB90C, g_EquipEffectWideDigits);
         *number = g_EquipEffectText;
-        *a = ChaData_Text3(it->skill2);
-        *b = ChaData_Text4(it->skill2);
+        *a = ChaData_Text3(equipParam->skill2);
+        *b = ChaData_Text4(equipParam->skill2);
     }
 }
 }

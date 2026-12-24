@@ -3,7 +3,8 @@ struct S {
     int v;
 };
 
-extern "C" int ListLink_GetNext(S *s)
+extern "C" int ListLink_GetNext(void *sArg)
 {
+    S *s = (S *)sArg;
     return s->v;
 }

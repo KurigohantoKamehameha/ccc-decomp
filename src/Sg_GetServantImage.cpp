@@ -1,7 +1,8 @@
 #include "game/save.h"
+struct Sg;
 
 extern "C" {
-int Sg_GetServantImage(void)
+int Sg_GetServantImage(Sg *sg)
 {
     int r = -1;
     switch (g_Save.chosenServantId) {

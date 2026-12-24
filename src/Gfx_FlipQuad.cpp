@@ -10,20 +10,20 @@ extern "C" {
         (b).v = tv;                                                                                                    \
     }
 
-void Gfx_FlipQuad(TexColorVertex *q, int mode)
+void Gfx_FlipQuad(TexColorVertex *texColorVertex, int mode)
 {
     switch (mode) {
     case 1:
-        SWAP(q[0], q[1]);
-        SWAP(q[2], q[3]);
+        SWAP(texColorVertex[0], texColorVertex[1]);
+        SWAP(texColorVertex[2], texColorVertex[3]);
         break;
     case 2:
-        SWAP(q[0], q[2]);
-        SWAP(q[1], q[3]);
+        SWAP(texColorVertex[0], texColorVertex[2]);
+        SWAP(texColorVertex[1], texColorVertex[3]);
         break;
     case 3:
-        SWAP(q[0], q[3]);
-        SWAP(q[1], q[2]);
+        SWAP(texColorVertex[0], texColorVertex[3]);
+        SWAP(texColorVertex[1], texColorVertex[2]);
         break;
     }
 }

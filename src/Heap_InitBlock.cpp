@@ -1,6 +1,6 @@
 extern "C" int BlockHeap_Init(int, int, int, int);
 
-extern "C" int Heap_InitBlock(int a, int b, int c, int d)
+extern "C" void Heap_InitBlock(int a, int b, int c, int d, int arg4)
 {
-    return BlockHeap_Init(b, a, d, 1);
+    BlockHeap_Init(b, a, d, 1);
 }

@@ -39,8 +39,9 @@ void Task_AddChild(void *, struct O *);
 void Task_SetPriority(struct O *, int);
 void Osioki_SetState(void *, char *, void *);
 
-struct O *Osioki_Ctor(struct O *o, int k)
+void *Osioki_Ctor(void *oArg, int k)
 {
+    O *o = (O *)oArg;
     int i;
     Task_Ctor(o, 0);
     o->vt = Osioki_vtable;

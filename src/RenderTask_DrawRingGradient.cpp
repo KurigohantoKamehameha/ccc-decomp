@@ -49,7 +49,7 @@ void *memcpy(void *, const void *, unsigned int);
 void RenderTask_ApplyCamera(Mat4A *, B *);
 int Gfx_DrawRingGradient(float, float, float, float, float, float, int, int, int, int, int, int, int);
 
-int RenderTask_DrawRingGradient(MobLayout *a, B *b)
+int RenderTask_DrawRingGradient(MobLayout *mobLayout, B *b)
 {
     C *c = b->data;
     int r = 1;
@@ -63,7 +63,7 @@ int RenderTask_DrawRingGradient(MobLayout *a, B *b)
         k0.c.a = c->color1.c.a * (float)b->color.b.on / 255.0f;
         k1.c.a = c->color2.c.a * (float)b->color.b.on / 255.0f;
         Gfx_DrawRingGradient(m.m[12], m.m[13], b->baseScaleX, b->baseScaleY, c->radius, c->radius2, c->segments, k0.i,
-            k1.i, b->blend, b->frame, a->layer, b->priority);
+            k1.i, b->blend, b->frame, mobLayout->layer, b->priority);
     }
     return r;
 }

@@ -5,7 +5,7 @@ extern "C" {
 int Model_SetPartVisibleByName(struct Model *, const char *, int);
 int strcmp(const char *, const char *);
 
-void Model_ShowMesh(struct Model *m, const char *name, unsigned char show)
+void Model_ShowMesh(Model *m, const char *name, unsigned char show)
 {
     struct ModelMesh *s = 0;
     int i;

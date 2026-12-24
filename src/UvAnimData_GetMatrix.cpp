@@ -29,9 +29,9 @@ void Vfpu_Mat2Identity(Mat2 *);
 void sceVfpuMatrix2RotZ(Mat2 *, float, Mat2 *);
 void Vfpu_Mat2TransformVec2(Vec2 *, Mat2 *, Vec2 *);
 
-int UvAnimData_GetMatrix(UvAnimData *o, int id, Mat *m, float t)
+int UvAnimData_GetMatrix(UvAnimData *uvAnimData, int id, Mat *m, float t)
 {
-    Track *tr = (Track *)o->data;
+    Track *tr = (Track *)uvAnimData->data;
     if (!tr)
         return 0;
     {
@@ -41,7 +41,7 @@ int UvAnimData_GetMatrix(UvAnimData *o, int id, Mat *m, float t)
         float rot = z;
         Key *a = 0;
         Key *b = 0;
-        UvAnimData_FindKeys(o, id, &a, &b, t);
+        UvAnimData_FindKeys(uvAnimData, id, &a, &b, t);
         Vfpu_Mat4Identity(m);
         if (!a || !b)
             return 0;

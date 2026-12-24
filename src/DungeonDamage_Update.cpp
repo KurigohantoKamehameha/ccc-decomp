@@ -10,8 +10,9 @@ struct Obj {
 void Mob_Update(struct Mob *);
 void Mob_UpdateParts(void *, int, int, int);
 
-void DungeonDamage_Update(struct Obj *o)
+void DungeonDamage_Update(void *oArg)
 {
+    Obj *o = (Obj *)oArg;
     int i;
     for (i = 0; i < 5; i++) {
         if (o->slots[i].delay) {

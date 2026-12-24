@@ -6,12 +6,12 @@ void KeyAnim_Clear(struct PosKeyAnim *);
 char *KeyAnim_GetKey(int, int, void *);
 void KeyAnim_CheckKeys(struct PosKeyAnim *, int, int);
 
-void EmitterPosAnim_Init(struct PosKeyAnim *o, int k)
+void EmitterPosAnim_Init(PosKeyAnim *posKeyAnim, int k)
 {
-    KeyAnim_Clear(o);
+    KeyAnim_Clear(posKeyAnim);
     if (k) {
-        o->position = *(struct Vec3 *)(KeyAnim_GetKey(k, 0x14, 0) + 8);
-        KeyAnim_CheckKeys(o, k, 0x14);
+        posKeyAnim->position = *(struct Vec3 *)(KeyAnim_GetKey(k, 0x14, 0) + 8);
+        KeyAnim_CheckKeys(posKeyAnim, k, 0x14);
     }
 }
 }

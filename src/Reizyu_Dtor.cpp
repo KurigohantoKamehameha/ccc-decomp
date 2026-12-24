@@ -3,7 +3,7 @@
 extern "C" char Reizyu_vtable[1];
 extern "C" void ResTable_Remove(int);
 
-extern "C" void Reizyu_Dtor(struct Reizyu *reizyu, int f)
+extern "C" void Reizyu_Dtor(Reizyu *reizyu, int f)
 {
     if (reizyu) {
         reizyu->vtable = Reizyu_vtable;

@@ -1,6 +1,6 @@
 #include "game/bg_field.h"
 
-extern "C" void BgField_SetTrapLeaveSub(BgField *s, int x)
+extern "C" void BgField_SetTrapLeaveSub(BgField *bgField, int x)
 {
-    s->trapLeaveSub = x;
+    bgField->trapLeaveSub = x;
 }

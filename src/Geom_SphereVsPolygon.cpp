@@ -66,8 +66,7 @@ inline float Dot(const Vec3WA &a, const Vec3WA &b)
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
-extern "C" int Geom_SphereVsPolygon(
-    Vec4A *out, const Vec3WA *c, const Vec3WA *tri, Vec3WA *n, int num, int flag, float rad)
+extern "C" int Geom_SphereVsPolygon(Vec4A *out, const Vec3WA *c, const Vec3WA *tri, Vec3WA *n, int num, int flag, float rad)
 {
     Vec3WA dir, hit, pt, t, cr, e, f, nn;
     Vec3WA *pp = &pt;

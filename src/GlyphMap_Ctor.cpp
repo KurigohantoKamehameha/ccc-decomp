@@ -1,7 +1,7 @@
 #include "game/glyph_map.h"
 
-extern "C" GlyphMap *GlyphMap_Ctor(GlyphMap *h)
+extern "C" GlyphMap *GlyphMap_Ctor(GlyphMap *glyphMap)
 {
-    h->cellHeight = 0;
-    return h;
+    glyphMap->cellHeight = 0;
+    return glyphMap;
 }

@@ -14,41 +14,41 @@ float RotationKeys_GetRandomX(int);
 float RotationKeys_GetRandomY(int);
 float RotationKeys_GetRandomZ(int);
 
-void RotAnim_Init(RotKeyAnim *o, int e)
+void RotAnim_Init(RotKeyAnim *rotKeyAnim, int e)
 {
     VecKey *k;
-    KeyAnim_Clear(o);
+    KeyAnim_Clear(rotKeyAnim);
     if (!e)
         return;
     k = KeyAnim_GetKey(e, 0x14, 0);
     switch (RotationKeys_GetMode(e)) {
     case 0:
-        o->velocity.x = 0.0f;
-        o->velocity.y = 0.0f;
-        o->velocity.z = Random_FloatSigned() * RotationKeys_GetRandomZ(e);
+        rotKeyAnim->velocity.x = 0.0f;
+        rotKeyAnim->velocity.y = 0.0f;
+        rotKeyAnim->velocity.z = Random_FloatSigned() * RotationKeys_GetRandomZ(e);
         break;
     case 2:
-        o->velocity.x = Random_FloatSigned() * RotationKeys_GetRandomX(e);
-        o->velocity.y = 0.0f;
-        o->velocity.z = Random_FloatSigned() * RotationKeys_GetRandomZ(e);
+        rotKeyAnim->velocity.x = Random_FloatSigned() * RotationKeys_GetRandomX(e);
+        rotKeyAnim->velocity.y = 0.0f;
+        rotKeyAnim->velocity.z = Random_FloatSigned() * RotationKeys_GetRandomZ(e);
         break;
     default:
-        o->velocity.x = Random_FloatSigned() * RotationKeys_GetRandomX(e);
-        o->velocity.y = Random_FloatSigned() * RotationKeys_GetRandomY(e);
-        o->velocity.z = Random_FloatSigned() * RotationKeys_GetRandomZ(e);
+        rotKeyAnim->velocity.x = Random_FloatSigned() * RotationKeys_GetRandomX(e);
+        rotKeyAnim->velocity.y = Random_FloatSigned() * RotationKeys_GetRandomY(e);
+        rotKeyAnim->velocity.z = Random_FloatSigned() * RotationKeys_GetRandomZ(e);
         break;
     }
-    o->angles = k->value;
-    if (o->velocity.x != 0.0f || o->velocity.y != 0.0f || o->velocity.z != 0.0f) {
-        Vfpu_Vec3Add(&o->angles, &o->angles, &o->velocity);
-        o->flags |= 8;
+    rotKeyAnim->angles = k->value;
+    if (rotKeyAnim->velocity.x != 0.0f || rotKeyAnim->velocity.y != 0.0f || rotKeyAnim->velocity.z != 0.0f) {
+        Vfpu_Vec3Add(&rotKeyAnim->angles, &rotKeyAnim->angles, &rotKeyAnim->velocity);
+        rotKeyAnim->flags |= 8;
     }
     if (RotationKeys_HasRandomScale(e)) {
-        o->scale = Random_FloatSigned();
-        Vfpu_Vec3Scale(&o->angles, &o->angles, o->scale);
+        rotKeyAnim->scale = Random_FloatSigned();
+        Vfpu_Vec3Scale(&rotKeyAnim->angles, &rotKeyAnim->angles, rotKeyAnim->scale);
     } else {
-        o->scale = 0.0f;
+        rotKeyAnim->scale = 0.0f;
     }
-    KeyAnim_CheckKeys(o, e, 0x14);
+    KeyAnim_CheckKeys(rotKeyAnim, e, 0x14);
 }
 }

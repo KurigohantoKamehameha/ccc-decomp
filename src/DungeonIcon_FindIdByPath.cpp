@@ -2,7 +2,8 @@
 #include "game/protos.h"
 
 extern "C" {
-typedef struct {
+typedef struct Asset
+{
     int kind;
     int id;
     const char *filename;

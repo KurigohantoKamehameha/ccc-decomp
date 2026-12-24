@@ -12,23 +12,23 @@ void func_08988788(void *, int, int, void *, void *, int);
 void File_Free(void *);
 void Mem_Free(void *);
 
-void UvAnimPak_Release(struct UvAnimPak *t)
+void UvAnimPak_Release(UvAnimPak *uvAnimPak)
 {
-    if (!t)
+    if (!uvAnimPak)
         return;
-    if (t->refCount == 1) {
-        if (t->anims) {
+    if (uvAnimPak->refCount == 1) {
+        if (uvAnimPak->anims) {
             int i;
-            for (i = 0; i < t->count; i++)
-                ((struct El *)t->anims)[i].data = 0;
-            func_08988788(t->anims, -1, 0x24, UvAnimData_Dtor, CharaModelPak_ArrayDelete, 0);
+            for (i = 0; i < uvAnimPak->count; i++)
+                ((struct El *)uvAnimPak->anims)[i].data = 0;
+            func_08988788(uvAnimPak->anims, -1, 0x24, UvAnimData_Dtor, CharaModelPak_ArrayDelete, 0);
         }
-        if (t->file) {
-            File_Free(*(void **)t->file);
-            Mem_Free(t->file);
+        if (uvAnimPak->file) {
+            File_Free(*(void **)uvAnimPak->file);
+            Mem_Free(uvAnimPak->file);
         }
-        Mem_Free(t);
-    } else if (t->refCount > 1)
-        t->refCount--;
+        Mem_Free(uvAnimPak);
+    } else if (uvAnimPak->refCount > 1)
+        uvAnimPak->refCount--;
 }
 }

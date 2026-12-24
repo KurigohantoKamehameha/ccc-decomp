@@ -52,17 +52,17 @@ inline Elem *NewPool(int c)
     return r;
 }
 
-extern "C" Res *UvAnimPak_Load(void *name, unsigned char pooled)
+extern "C" void *UvAnimPak_Load(const char *name, unsigned char pooled)
 {
     Res *r;
     if (pooled) {
         r = new (1) Res;
-        r->file = PackFile_Load(name, 0, 0, -1, 0, 0, pooled);
+        r->file = PackFile_Load((void *)name, 0, 0, -1, 0, 0, pooled);
         r->count = PackFile_GetCount(r->file);
         r->anims = NewPool(r->count);
     } else {
         r = new Res;
-        r->file = PackFile_Load(name, 0, 0, -1, 0, 0, 0);
+        r->file = PackFile_Load((void *)name, 0, 0, -1, 0, 0, 0);
         r->count = PackFile_GetCount(r->file);
         r->anims = (Elem *)func_089884F8(r->count, sizeof(Elem), UvAnimData_Ctor, 0, CharaModelPak_ArrayNew, 0, 0);
     }

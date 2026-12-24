@@ -2,7 +2,8 @@
 #include "game/save_menu.h"
 
 extern "C" {
-typedef struct {
+typedef struct Field
+{
     char pad[0x50];
     int area;
 } Field;

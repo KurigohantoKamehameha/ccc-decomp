@@ -1,8 +1,8 @@
 #include "game/list_node.h"
 
-extern "C" ListLink *ListLink_Ctor(ListLink *n)
+extern "C" ListLink *ListLink_Ctor(ListLink *listLink)
 {
-    n->prev = 0;
-    n->next = 0;
-    return n;
+    listLink->prev = 0;
+    listLink->next = 0;
+    return listLink;
 }

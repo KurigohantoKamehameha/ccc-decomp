@@ -1,0 +1,22 @@
+#ifndef GAME_CHARA_ID_FUNCS_H
+#define GAME_CHARA_ID_FUNCS_H
+
+extern "C" {
+int CharaId_FreeSoundBank(int arg0);
+int CharaId_GetBase(int);
+int CharaId_GetClass(int kind);
+int CharaId_GetClassName(int arg0);
+int CharaId_GetHouguMotion(int id);
+int CharaId_GetResourceIndex(int id);
+int CharaId_GetSoundBank(int id);
+void CharaId_GetVsImage(int kind, int *out);
+int CharaId_IsEnemy(int p0);
+int CharaId_IsMaster(int p0);
+int CharaId_IsNpc(int p0);
+int CharaId_IsServant(int arg0);
+int CharaId_IsServantModel(int p0);
+int CharaId_Kind(int id);
+int CharaId_LoadSoundBank(int arg0);
+}
+
+#endif

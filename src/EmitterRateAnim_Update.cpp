@@ -16,22 +16,22 @@ extern float g_EffectStep;
 struct E *KeyAnim_Advance(struct RateKeyAnim *, int, int, float);
 float KeyAnim_GetRatio(struct RateKeyAnim *, int, int);
 
-void EmitterRateAnim_Update(struct RateKeyAnim *o, int k)
+void EmitterRateAnim_Update(RateKeyAnim *rateKeyAnim, int k)
 {
-    struct E *e = KeyAnim_Advance(o, k, 0x10, g_EffectStep);
+    struct E *e = KeyAnim_Advance(rateKeyAnim, k, 0x10, g_EffectStep);
     float f;
     if (!e)
         return;
-    f = KeyAnim_GetRatio(o, k, 0x10);
+    f = KeyAnim_GetRatio(rateKeyAnim, k, 0x10);
     if (f == 0.0f)
         return;
     {
         float lo = e->count;
-        o->count = (short)(((float)e->nextCount - lo) * f + lo);
+        rateKeyAnim->count = (short)(((float)e->nextCount - lo) * f + lo);
     }
     {
         float lo2 = e->interval;
-        o->interval = (e->nextInterval - lo2) * f + lo2;
+        rateKeyAnim->interval = (e->nextInterval - lo2) * f + lo2;
     }
 }
 }

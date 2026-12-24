@@ -1,10 +1,11 @@
+struct BarData;
 struct V {
     int a, b, c, d;
     float e, f, g, h, i, j;
     int k, l, m, n, o, p;
 };
 
-extern "C" void ScrollBarState_Assign(V *d, const V *s)
+extern "C" void ScrollBarState_Assign(BarData *d, const BarData *s)
 {
-    *d = *s;
+    *((V *)d) = *((const V *)s);
 }

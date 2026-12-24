@@ -7,7 +7,7 @@ typedef struct Entry {
     char pad[60];
 } Entry;
 
-Entry *Sg_GetAvailableEntry(Sg *menu, int row, int column)
+Entry *Sg_GetAvailableEntry(Sg *menu, int row, int column, int arg3)
 {
     Entry *entry;
     int flag;

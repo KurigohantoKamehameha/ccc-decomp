@@ -1,6 +1,6 @@
 #include "game/material_anim.h"
 
-extern "C" void MaterialAnim_ClearFlag(MaterialAnim *f, unsigned int m)
+extern "C" void MaterialAnim_ClearFlag(MaterialAnim *materialAnim, unsigned int m)
 {
-    f->flags &= ~m;
+    materialAnim->flags &= ~m;
 }

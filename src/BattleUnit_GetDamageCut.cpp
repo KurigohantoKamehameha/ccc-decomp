@@ -1,7 +1,8 @@
 extern "C" {
 typedef struct Actor Actor;
 
-typedef struct {
+typedef struct Contributions
+{
     int count;
     int values[2];
     int sources[2];

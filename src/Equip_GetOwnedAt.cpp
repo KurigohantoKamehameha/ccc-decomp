@@ -1,7 +1,8 @@
 #include "game/save.h"
 
 extern "C" {
-typedef struct {
+typedef struct Equip
+{
     int count;
 } Equip;
 

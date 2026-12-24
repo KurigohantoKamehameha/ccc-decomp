@@ -4,7 +4,6 @@ extern int g_VolatileMemSize;
 int sceKernelVolatileMemLock(...);
 
 unsigned int VolatileMem_Lock(unsigned int *param_1, unsigned int *param_2)
-
 {
     int iVar1;
 

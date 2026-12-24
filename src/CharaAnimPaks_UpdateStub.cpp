@@ -1,3 +1,4 @@
-extern "C" void CharaAnimPaks_UpdateStub(void)
+struct CharaAnimPaks;
+extern "C" void CharaAnimPaks_UpdateStub(CharaAnimPaks *charaAnimPaks)
 {
 }

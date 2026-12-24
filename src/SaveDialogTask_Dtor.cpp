@@ -4,13 +4,13 @@
 extern "C" char SaveDialogTask_vtable[1];
 extern "C" void SaveDialog_Dtor(SaveDialog *, int);
 
-extern "C" void SaveDialogTask_Dtor(SaveDialogTask *w, int flag)
+extern "C" void SaveDialogTask_Dtor(SaveDialogTask *saveDialogTask, int flag)
 {
-    if (w) {
-        w->vtable = SaveDialogTask_vtable;
-        SaveDialog_Dtor(((SaveDialog *)&w->dialog), 2);
-        Task_Dtor(w, 0);
+    if (saveDialogTask) {
+        saveDialogTask->vtable = SaveDialogTask_vtable;
+        SaveDialog_Dtor(((SaveDialog *)&saveDialogTask->dialog), 2);
+        Task_Dtor(saveDialogTask, 0);
         if (flag & 1)
-            Mem_Free(w);
+            Mem_Free(saveDialogTask);
     }
 }

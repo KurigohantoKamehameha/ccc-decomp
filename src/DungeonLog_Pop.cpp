@@ -6,31 +6,31 @@ extern int Event_IsActive(void);
 extern void DungeonLog_SetCharaFace(DungeonHud *, int, int);
 extern int Save_SelectByPlayer(int);
 
-int DungeonLog_Pop(DungeonHud *m)
+int DungeonLog_Pop(DungeonHud *dungeonHud)
 {
     int i;
-    if (!m->logCount)
+    if (!dungeonHud->logCount)
         return 0;
-    i = (m->logWrite - m->logCount) & 31;
-    if (m->logTimes[i] == -3 && Event_IsActive())
+    i = (dungeonHud->logWrite - dungeonHud->logCount) & 31;
+    if (dungeonHud->logTimes[i] == -3 && Event_IsActive())
         return 0;
-    if (m->logSpeakers[i] == -1) {
-        strcpy(m->lines[m->lineIndex], m->logText[i]);
-        m->lineIndex = (m->lineIndex + 1) & 1;
-        m->lineCount++;
-        m->lineCount = m->lineCount < 4 ? m->lineCount : 3;
+    if (dungeonHud->logSpeakers[i] == -1) {
+        strcpy(dungeonHud->lines[dungeonHud->lineIndex], dungeonHud->logText[i]);
+        dungeonHud->lineIndex = (dungeonHud->lineIndex + 1) & 1;
+        dungeonHud->lineCount++;
+        dungeonHud->lineCount = dungeonHud->lineCount < 4 ? dungeonHud->lineCount : 3;
     } else {
-        m->lineIndex = 0;
-        m->lineCount = 1;
-        strcpy(m->lines[0], m->logText[i]);
+        dungeonHud->lineIndex = 0;
+        dungeonHud->lineCount = 1;
+        strcpy(dungeonHud->lines[0], dungeonHud->logText[i]);
     }
-    m->lineSpeaker = m->logSpeakers[i];
-    m->lineFace = m->logFaces[i];
-    DungeonLog_SetCharaFace(m, m->lineSpeaker, m->lineFace);
-    m->lineTime = m->logTimes[i];
-    m->lineTimer = -1;
-    m->lineVoice = Save_SelectByPlayer(m->logVoices[i]);
-    m->logCount--;
+    dungeonHud->lineSpeaker = dungeonHud->logSpeakers[i];
+    dungeonHud->lineFace = dungeonHud->logFaces[i];
+    DungeonLog_SetCharaFace(dungeonHud, dungeonHud->lineSpeaker, dungeonHud->lineFace);
+    dungeonHud->lineTime = dungeonHud->logTimes[i];
+    dungeonHud->lineTimer = -1;
+    dungeonHud->lineVoice = Save_SelectByPlayer(dungeonHud->logVoices[i]);
+    dungeonHud->logCount--;
     return 1;
 }
 }

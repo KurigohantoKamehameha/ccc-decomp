@@ -6,7 +6,7 @@ struct R0 {
 extern "C" void BustTexEntry_Ctor(void *);
 extern "C" const R0 g_BustTextures[43];
 
-extern "C" R0 BustTex_FindById(int id)
+extern "C" R0 BustTex_FindById(int id, int arg1)
 {
     R0 r;
     BustTexEntry_Ctor(&r);

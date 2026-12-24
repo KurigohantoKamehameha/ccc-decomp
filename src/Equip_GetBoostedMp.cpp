@@ -4,7 +4,7 @@
 extern "C" {
 int Chara_GetMaxMp(Actor *);
 
-int Equip_GetBoostedMp(EquipParam *equip, EquipParam *b)
+int Equip_GetBoostedMp(EquipParam *equip, EquipParam *equipParam)
 {
     Actor *ac = Actor_FindByKind(0);
     int v;
@@ -13,8 +13,8 @@ int Equip_GetBoostedMp(EquipParam *equip, EquipParam *b)
     v = Chara_GetMaxMp(ac);
     if (equip == 0)
         return v;
-    if (b)
-        v -= b->maxMp < 0 ? 0 : b->maxMp;
+    if (equipParam)
+        v -= equipParam->maxMp < 0 ? 0 : equipParam->maxMp;
     return v + equip->maxMp;
 }
 }

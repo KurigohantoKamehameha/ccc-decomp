@@ -1,6 +1,7 @@
 #include "game/vec.h"
 #include "game/emitter.h"
 #include "game/effect.h"
+struct Particle;
 
 extern "C" {
 typedef struct Joint {
@@ -21,33 +22,33 @@ void sceVfpuMatrix4Rot(Mat4A *, Mat4A *, Vec3 *);
 void Mat4_TransformDir(Mat4A *, Mat4A *, Mat4A *);
 void Bone_LoadRotation(Mat4A *, void *, int);
 
-void Emitter_GetSpawnOffset(Emitter *n, Mat4A *out, Joint *j, float *val, Mat4A *m)
+void Emitter_GetSpawnOffset(Emitter *n, Mat4A *out, Particle *particle, Vec3 *val, Mat4A *m)
 {
     Effect *c = EffectContext_GetEffect();
     int id;
     switch (ShapeKeys_GetShape((void *)n->shapeKeys)) {
     case 0:
-        Random_VecOnSphere(out, Random_Float01() * *val);
+        Random_VecOnSphere(out, Random_Float01() * *((float *)val));
         break;
     case 1:
-        Random_VecOnSphere(out, *val);
+        Random_VecOnSphere(out, *((float *)val));
         break;
     case 2:
-        Random_VecInBox(out, val);
+        Random_VecInBox(out, (float *)val);
         break;
     case 3:
-        Random_VecOnCircle(out, val);
+        Random_VecOnCircle(out, (float *)val);
         break;
     case 4:
-        Random_VecInSphere(out, val);
+        Random_VecInSphere(out, (float *)val);
         break;
     }
     if (ShapeKeys_IsAttachRotated((void *)n->shapeKeys)) {
         id = PositionKeys_GetAttachKind((void *)n->positionKeys);
         switch (id) {
         case 6:
-            if (j) {
-                sceVfpuMatrix4Rot(m, m, &j->rot);
+            if ((Joint *)particle) {
+                sceVfpuMatrix4Rot(m, m, &((Joint *)particle)->rot);
                 Mat4_TransformDir(out, out, m);
             }
             break;

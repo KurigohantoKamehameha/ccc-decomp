@@ -3,8 +3,9 @@ struct S1 {
     int fields[1];
 };
 
-extern "C" int BattleEffectLoader_GetField(S1 *p0, int p1)
+extern "C" int BattleEffectLoader_GetField(void *p0Arg, int p1, int arg2)
 {
+    S1 *p0 = (S1 *)p0Arg;
     if (p1 < 0) {
         return 0;
     }

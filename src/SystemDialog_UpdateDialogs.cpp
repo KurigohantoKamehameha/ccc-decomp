@@ -3,9 +3,8 @@
 extern "C" int SaveDialogTask_UpdateDialog(int);
 extern "C" int MsgDialogTask_UpdateDialog(int);
 
-extern "C" int SystemDialog_UpdateDialogs(SystemDialog *p0)
+extern "C" void SystemDialog_UpdateDialogs(SystemDialog *systemDialog)
 {
-    SaveDialogTask_UpdateDialog(((int)p0->saveDialog));
-    int r1 = MsgDialogTask_UpdateDialog(((int)p0->msgDialog));
-    return r1;
+    SaveDialogTask_UpdateDialog(((int)systemDialog->saveDialog));
+    MsgDialogTask_UpdateDialog(((int)systemDialog->msgDialog));
 }

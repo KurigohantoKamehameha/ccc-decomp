@@ -2,18 +2,17 @@
 
 extern "C" int EffectTexture_ClearCurrent();
 
-extern "C" int EffectPack_Clear(EffectPack *p0)
+extern "C" void EffectPack_Clear(EffectPack *effectPack)
 {
-    p0->id = 0;
-    p0->name = 0;
-    p0->effects = 0;
-    p0->textures = 0;
-    p0->models = 0;
-    p0->f14 = 0;
-    p0->refCount = 0;
-    p0->effectCount = 0;
-    p0->textureCount = 0;
-    p0->modelCount = 0;
-    int r0 = EffectTexture_ClearCurrent();
-    return r0;
+    effectPack->id = 0;
+    effectPack->name = 0;
+    effectPack->effects = 0;
+    effectPack->textures = 0;
+    effectPack->models = 0;
+    effectPack->f14 = 0;
+    effectPack->refCount = 0;
+    effectPack->effectCount = 0;
+    effectPack->textureCount = 0;
+    effectPack->modelCount = 0;
+    EffectTexture_ClearCurrent();
 }

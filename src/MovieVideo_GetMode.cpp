@@ -1,6 +1,6 @@
 #include "game/movie_video.h"
 
-extern "C" int MovieVideo_GetMode(MovieVideo *s)
+extern "C" int MovieVideo_GetMode(MovieVideo *movieVideo)
 {
-    return s->mode;
+    return movieVideo->mode;
 }

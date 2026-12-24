@@ -23,10 +23,10 @@ struct B {
     char *p;
 };
 
-extern "C" CollisionMesh *CollisionData_Load(void *name, int mode)
+extern "C" CollisionMesh *CollisionData_Load(const void *name, int mode)
 {
     Hp hp;
-    CollisionMesh *h = (CollisionMesh *)(File_Load(name, mode, 0, -1, 0, 0));
+    CollisionMesh *h = (CollisionMesh *)(File_Load((void *)name, mode, 0, -1, 0, 0));
     char *p;
     int i;
     if (h == 0)

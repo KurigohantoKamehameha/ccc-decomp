@@ -20,9 +20,9 @@ typedef struct Anim {
     Track *tracks;
 } Anim;
 
-void UvAnimData_FindKeys(UvAnimData *o, int id, Key **prev, Key **next, float t)
+void UvAnimData_FindKeys(UvAnimData *uvAnimData, int id, void *prev, void *next, float t)
 {
-    Anim *a = (Anim *)o->data;
+    Anim *a = (Anim *)uvAnimData->data;
     Track *tr = 0;
     float rate = a->rate;
     Key *k;
@@ -39,11 +39,11 @@ void UvAnimData_FindKeys(UvAnimData *o, int id, Key **prev, Key **next, float t)
     for (i = 0; i < tr->n; i++, k++) {
         if (!(rate * k->t < t)) {
             if (i != 0) {
-                *prev = k - 1;
-                *next = k;
+                *((Key **)prev) = k - 1;
+                *((Key **)next) = k;
             } else {
-                *next = k;
-                *prev = k;
+                *((Key **)next) = k;
+                *((Key **)prev) = k;
             }
             return;
         }

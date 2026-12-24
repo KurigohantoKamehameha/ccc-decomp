@@ -18,32 +18,32 @@ static inline float Lerp(float a, float b, float t)
     return (b - a) * t + a;
 }
 
-void ForceAnim_Update(ForceKeyAnim *a, void *t)
+void ForceAnim_Update(ForceKeyAnim *forceKeyAnim, char *t)
 {
-    ForceKey *k = KeyAnim_Advance(a, t, 0x18, g_ParticleStep);
+    ForceKey *k = KeyAnim_Advance(forceKeyAnim, t, 0x18, g_ParticleStep);
     float f;
     if (k) {
-        f = KeyAnim_GetRatio(a, t, 0x18);
+        f = KeyAnim_GetRatio(forceKeyAnim, t, 0x18);
         if (f != 0.0f)
-            ForceAnim_Interpolate(a, ((char *)&a->force), t, 0x18, k, f);
-        if (!(a->flags & 4))
-            a->strength = Lerp(k->strength, k[1].strength, f);
-        if (ForceKeys_GetKind(t) == 2 && KeyAnim_IsFlag2(a))
-            a->angle = Random_FloatHalf() * D_08A1F750 * 2.0f;
+            ForceAnim_Interpolate(forceKeyAnim, ((char *)&forceKeyAnim->force), t, 0x18, k, f);
+        if (!(forceKeyAnim->flags & 4))
+            forceKeyAnim->strength = Lerp(k->strength, k[1].strength, f);
+        if (ForceKeys_GetKind(t) == 2 && KeyAnim_IsFlag2(forceKeyAnim))
+            forceKeyAnim->angle = Random_FloatHalf() * D_08A1F750 * 2.0f;
     }
-    if (a->flags & 4) {
-        f = a->time - g_ParticleStep;
-        if (f != a->time) {
+    if (forceKeyAnim->flags & 4) {
+        f = forceKeyAnim->time - g_ParticleStep;
+        if (f != forceKeyAnim->time) {
             if (!k)
-                k = KeyAnim_GetKey(t, 0x18, a->key);
+                k = KeyAnim_GetKey(t, 0x18, forceKeyAnim->key);
             if (k[1].frame < 0x4000) {
-                float g = KeyAnim_GetRatio(a, t, 0x18);
+                float g = KeyAnim_GetRatio(forceKeyAnim, t, 0x18);
                 float v = Lerp(k->strength, k[1].strength, g);
-                a->strength = func_089948A0(a->strength, v * fabs(a->time - f));
-                if (!(a->strength <= k[1].strength))
-                    a->strength = k[1].strength;
+                forceKeyAnim->strength = func_089948A0(forceKeyAnim->strength, v * fabs(forceKeyAnim->time - f));
+                if (!(forceKeyAnim->strength <= k[1].strength))
+                    forceKeyAnim->strength = k[1].strength;
             } else {
-                a->strength = func_089948A0(a->strength, k->strength * fabs(a->time - f));
+                forceKeyAnim->strength = func_089948A0(forceKeyAnim->strength, k->strength * fabs(forceKeyAnim->time - f));
             }
         }
     }

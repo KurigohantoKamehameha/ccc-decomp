@@ -1,11 +1,11 @@
 #include "game/battle_unit.h"
 
 extern "C" {
-int BattleUnit_IsGroup65Or74Or7E(struct BattleUnit *o)
+int BattleUnit_IsGroup65Or74Or7E(BattleUnit *battleUnit)
 {
     int r = 0;
-    if (o->foe) {
-        switch (o->foe->kind) {
+    if (battleUnit->foe) {
+        switch (battleUnit->foe->kind) {
         case 0x61:
         case 0x62:
         case 0x63:

@@ -1,9 +1,9 @@
 #include "game/event_file.h"
 
-extern "C" EventEffectFile *EventEffectFile_Ctor(EventEffectFile *p0)
+extern "C" EventEffectFile *EventEffectFile_Ctor(EventEffectFile *eventEffectFile)
 {
-    p0->pak = -1;
-    p0->data = 0;
-    p0->id = -1;
-    return p0;
+    eventEffectFile->pak = -1;
+    eventEffectFile->data = 0;
+    eventEffectFile->id = -1;
+    return eventEffectFile;
 }

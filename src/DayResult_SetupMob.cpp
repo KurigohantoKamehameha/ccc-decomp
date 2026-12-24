@@ -37,26 +37,26 @@ inline void Set(DayResult *o, const char *n, int v)
     Layout_SetMobPartImage(((Mob **)&o->mob), LayoutMob_FindPart(((Mob *)o->mob), n), v);
 }
 
-extern "C" void DayResult_SetupMob(DayResult *o)
+extern "C" void DayResult_SetupMob(DayResult *dayResult)
 {
     int i, p;
-    FileBuf_Load(&o->file, D_089BC5E4);
-    o->mob = (void *)(Mob_CreateOrFail(1, LayoutRes_Get(0x36, 1), -1, 0, 0));
-    ((Mob *)((Mob *)o->mob)->packs)->flags = 0x17;
-    Task_AddChild(g_RootTask, o);
-    Task_SetPriority(o, 7);
-    p = Mob_FindPart(((Mob *)o->mob)->layout, D_089BC608);
+    FileBuf_Load(&dayResult->file, D_089BC5E4);
+    dayResult->mob = (void *)(Mob_CreateOrFail(1, LayoutRes_Get(0x36, 1), -1, 0, 0));
+    ((Mob *)((Mob *)dayResult->mob)->packs)->flags = 0x17;
+    Task_AddChild(g_RootTask, dayResult);
+    Task_SetPriority(dayResult, 7);
+    p = Mob_FindPart(((Mob *)dayResult->mob)->layout, D_089BC608);
     if (p != -1) {
-        Mob_SetPartFrame(((Mob *)o->mob)->layout, p, 0x134);
-        Mob_SetPartImage(((Mob *)o->mob)->layout, p, 0, 0x134000C);
+        Mob_SetPartFrame(((Mob *)dayResult->mob)->layout, p, 0x134);
+        Mob_SetPartImage(((Mob *)dayResult->mob)->layout, p, 0, 0x134000C);
     }
     for (i = 0; i < 2; i++) {
-        p = Mob_FindPart(((Mob *)o->mob)->layout, D_08A294BC[i]);
+        p = Mob_FindPart(((Mob *)dayResult->mob)->layout, D_08A294BC[i]);
         if (p != -1)
-            Mob_SetPartImage(((Mob *)o->mob)->layout, p, 0, -1);
+            Mob_SetPartImage(((Mob *)dayResult->mob)->layout, p, 0, -1);
     }
-    DayResult_SetCharaFaces(o);
-    DayResult_SetNumberDigits(o);
+    DayResult_SetCharaFaces(dayResult);
+    DayResult_SetNumberDigits(dayResult);
     Sel s = SgList_GetCurrent();
     int a = -1, b = -1, c = -1, d = -1;
     switch (s.value) {
@@ -171,10 +171,10 @@ extern "C" void DayResult_SetupMob(DayResult *o)
         d = 0x11B0035;
         break;
     }
-    Set(o, D_089BC614, a);
-    Set(o, D_089BC61C, d);
-    Set(o, D_089BC624, b);
-    Set(o, D_089BC62C, c);
+    Set(dayResult, D_089BC614, a);
+    Set(dayResult, D_089BC61C, d);
+    Set(dayResult, D_089BC624, b);
+    Set(dayResult, D_089BC62C, c);
     int e = -1;
     switch (s.group) {
     case 0:
@@ -201,7 +201,7 @@ extern "C" void DayResult_SetupMob(DayResult *o)
     case 8:
         break;
     }
-    Set(o, D_089BC634, e);
+    Set(dayResult, D_089BC634, e);
     int g = -1, f = -1;
     switch (s.level) {
     case 1:
@@ -217,6 +217,6 @@ extern "C" void DayResult_SetupMob(DayResult *o)
         f = 0x11B0031;
         break;
     }
-    Set(o, D_089BC63C, g);
-    Set(o, D_089BC644, f);
+    Set(dayResult, D_089BC63C, g);
+    Set(dayResult, D_089BC644, f);
 }

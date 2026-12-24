@@ -16,7 +16,7 @@ extern "C" void FieldAsset_Clear(void);
 extern "C" void Bpt_Delete(void);
 extern "C" void FieldScene_DestroyStub(void);
 
-extern "C" void FieldScene_Destroy(void)
+extern "C" void FieldScene_Destroy(int arg0, int arg1, int arg2, int arg3)
 {
     if (g_FieldScene) {
         FieldScene_Unload(g_FieldScene);

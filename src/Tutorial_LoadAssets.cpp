@@ -1,7 +1,8 @@
 #include "game/tutorial.h"
 
 extern "C" {
-typedef struct {
+typedef struct Bank
+{
     char pad[12];
     void *data;
 } Bank;

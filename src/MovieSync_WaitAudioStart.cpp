@@ -2,8 +2,7 @@
 
 extern "C" int sceKernelWaitEventFlag(int, int, int, int, int);
 
-extern "C" int MovieSync_WaitAudioStart(MovieSync *p0)
+extern "C" void MovieSync_WaitAudioStart(MovieSync *movieSync)
 {
-    int r0 = sceKernelWaitEventFlag(p0->flag, 0x8, 0x1, 0, 0);
-    return r0;
+    sceKernelWaitEventFlag(movieSync->flag, 0x8, 0x1, 0, 0);
 }

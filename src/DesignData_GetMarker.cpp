@@ -1,9 +1,9 @@
 #include "game/design_parts.h"
 #include "game/design_data.h"
 
-extern "C" DesignMarker *DesignData_GetMarker(DesignData *m, int i)
+extern "C" DesignMarker *DesignData_GetMarker(DesignData *designData, int i)
 {
-    if (i < m->markerCount)
-        return &m->markers[i];
+    if (i < designData->markerCount)
+        return &designData->markers[i];
     return 0;
 }

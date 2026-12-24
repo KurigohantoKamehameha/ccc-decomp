@@ -2,7 +2,8 @@
 #include "game/layout.h"
 #include "game/vec_copy.h"
 
-typedef union {
+typedef union Color
+{
     unsigned int word;
     unsigned char rgba[4];
 } Color;
@@ -18,8 +19,7 @@ inline Pos2 operator+(const Pos2 &a, const Pos2 &b)
     return r;
 }
 
-extern "C" void Layout_DrawTextNamed(Layout *layout, const char *part, const Size2 *size, const char *text,
-    const Pos2 *offset, int limit, unsigned int base, unsigned int color, unsigned char tint)
+extern "C" void Layout_DrawTextNamed(Layout *layout, const char *part, const Size2 *size, const char *text, const Pos2 *offset, int limit, unsigned int base, unsigned int color, unsigned char tint)
 {
     int index = Layout_FindPart(layout, (int)(part));
     if (index < 0) {

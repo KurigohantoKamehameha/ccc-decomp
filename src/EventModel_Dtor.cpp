@@ -3,13 +3,13 @@
 extern "C" char EventModel_vtable[1];
 extern "C" void EventModel_ReleasePak(void *);
 
-extern "C" void EventModel_Dtor(struct EventModel *t, int f)
+extern "C" void EventModel_Dtor(EventModel *eventModel, int f)
 {
-    if (t) {
-        t->vtable = (void *)EventModel_vtable;
-        EventModel_ReleasePak(t);
-        Task_Dtor(t, 0);
+    if (eventModel) {
+        eventModel->vtable = (void *)EventModel_vtable;
+        EventModel_ReleasePak(eventModel);
+        Task_Dtor(eventModel, 0);
         if (f & 1)
-            Mem_Free(t);
+            Mem_Free(eventModel);
     }
 }

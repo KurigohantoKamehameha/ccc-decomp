@@ -41,7 +41,7 @@ inline Vec3WA GPos(GameCamera *g)
     return r;
 }
 
-extern "C" int FieldEffect_UpdateDistanceFade(O *o, int kind, float dist)
+extern "C" int FieldEffect_UpdateDistanceFade(void *o, int kind, float dist)
 {
     C c;
     Vec3WA d;
@@ -52,7 +52,7 @@ extern "C" int FieldEffect_UpdateDistanceFade(O *o, int kind, float dist)
     void *act;
     int ret = 1;
     void *a = Actor_FindByKind(g_Camera->actorKind);
-    act = o->act;
+    act = ((O *)o)->act;
     if (dist < 0.0f || !act)
         return 0;
     switch (kind) {
@@ -66,9 +66,9 @@ extern "C" int FieldEffect_UpdateDistanceFade(O *o, int kind, float dist)
         pos = t;
     } break;
     case 5:
-        pos.x = o->pos.x;
-        pos.y = o->pos.y;
-        pos.z = o->pos.z;
+        pos.x = ((O *)o)->pos.x;
+        pos.y = ((O *)o)->pos.y;
+        pos.z = ((O *)o)->pos.z;
         break;
     }
     float x = pos.x, y = pos.y, z = pos.z;
@@ -93,11 +93,11 @@ extern "C" int FieldEffect_UpdateDistanceFade(O *o, int kind, float dist)
     c.g = 1.0f;
     c.b = 1.0f;
     c.a = k;
-    o->col = c;
+    ((O *)o)->col = c;
     if (k == 0.0f) {
-        o->cb = FieldEffect_IsVisible;
+        ((O *)o)->cb = FieldEffect_IsVisible;
         ret = 0;
     } else
-        o->cb = 0;
+        ((O *)o)->cb = 0;
     return ret;
 }

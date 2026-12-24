@@ -36,19 +36,19 @@ int Sphere_Overlaps(Vec4A *, Vec3 *, float, float);
             return 1;                                                                                                  \
     }
 
-extern "C" int FieldObj_IsActorInside(Obj *o, Actor *actor)
+extern "C" int FieldObj_IsActorInside(Obj *fieldObj, Actor *actor)
 {
     Vec4A pos;
     Actor_GetPos(actor, &pos);
-    if (o->shape) {
-        switch (o->shape->type) {
+    if (fieldObj->shape) {
+        switch (fieldObj->shape->type) {
         case 0: {
-            Shape *s = o->shape;
+            Shape *s = fieldObj->shape;
             Vec4A a, b, t;
             Mat44A m;
             Vfpu_Mat4Identity(&m);
-            sceVfpuMatrix4RotY(&m, &m, DEG2RAD(o->yaw));
-            SET_VEC(t, o->pos)
+            sceVfpuMatrix4RotY(&m, &m, DEG2RAD(fieldObj->yaw));
+            SET_VEC(t, fieldObj->pos)
             t.w = 1.0f;
             Vfpu_Mat4Translate(&m, &m, &t);
             SET_VEC(a, s->pts[0])
@@ -58,33 +58,33 @@ extern "C" int FieldObj_IsActorInside(Obj *o, Actor *actor)
             break;
         }
         case 1: {
-            Shape *s = o->shape;
+            Shape *s = fieldObj->shape;
             Mat44A m;
             Vec4A a, b, t;
             Vfpu_Mat4Identity(&m);
             Gfx_SetWorldMatrix(&m);
-            sceVfpuMatrix4RotY(&m, &m, DEG2RAD(o->yaw));
-            SET_VEC(t, o->pos)
+            sceVfpuMatrix4RotY(&m, &m, DEG2RAD(fieldObj->yaw));
+            SET_VEC(t, fieldObj->pos)
             t.w = 1.0f;
             Vfpu_Mat4Translate(&m, &m, &t);
             TEST_EDGES(4)
             break;
         }
         case 2: {
-            Shape *s = o->shape;
+            Shape *s = fieldObj->shape;
             pos.y += 0.75f;
-            if (Sphere_Overlaps(&pos, &o->pos, actor->settings->radius, s->pts[0].x))
+            if (Sphere_Overlaps(&pos, &fieldObj->pos, actor->settings->radius, s->pts[0].x))
                 return 1;
             break;
         }
         case 3: {
-            Shape *s = o->shape;
+            Shape *s = fieldObj->shape;
             Mat44A m;
             Vec4A a, b, t;
             Vfpu_Mat4Identity(&m);
             Gfx_SetWorldMatrix(&m);
-            sceVfpuMatrix4RotY(&m, &m, DEG2RAD(o->yaw));
-            SET_VEC(t, o->pos)
+            sceVfpuMatrix4RotY(&m, &m, DEG2RAD(fieldObj->yaw));
+            SET_VEC(t, fieldObj->pos)
             t.w = 1.0f;
             Vfpu_Mat4Translate(&m, &m, &t);
             TEST_EDGES(8)

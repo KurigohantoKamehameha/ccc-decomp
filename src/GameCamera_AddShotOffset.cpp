@@ -1,4 +1,5 @@
 #include "game/battle.h"
+struct GameCamera;
 
 extern "C" {
 typedef struct Participant {
@@ -12,7 +13,7 @@ typedef struct Participant {
 
 extern void GameCamera_GetUnitPoint(void *, int, int, int, float, float, float);
 
-void GameCamera_AddShotOffset(void *context, int target, int mode, float x, float y, float z)
+void GameCamera_AddShotOffset(GameCamera *context, int target, Vec3W *mode, float x, float y, float z)
 {
     Battle *battle = Battle_Get();
     if (!battle)
@@ -34,46 +35,46 @@ void GameCamera_AddShotOffset(void *context, int target, int mode, float x, floa
 
     switch (target) {
     case 0:
-        GameCamera_GetUnitPoint(context, firstId, 0, mode, x, y, z);
+        GameCamera_GetUnitPoint(context, firstId, 0, (int)mode, x, y, z);
         break;
     case 1:
-        GameCamera_GetUnitPoint(context, firstId, 1, mode, x, y, z);
+        GameCamera_GetUnitPoint(context, firstId, 1, (int)mode, x, y, z);
         break;
     case 2:
-        GameCamera_GetUnitPoint(context, firstId, 2, mode, x, y, z);
+        GameCamera_GetUnitPoint(context, firstId, 2, (int)mode, x, y, z);
         break;
     case 3:
-        GameCamera_GetUnitPoint(context, secondId, 0, mode, x, y, z);
+        GameCamera_GetUnitPoint(context, secondId, 0, (int)mode, x, y, z);
         break;
     case 4:
-        GameCamera_GetUnitPoint(context, secondId, 1, mode, x, y, z);
+        GameCamera_GetUnitPoint(context, secondId, 1, (int)mode, x, y, z);
         break;
     case 5:
-        GameCamera_GetUnitPoint(context, secondId, 2, mode, x, y, z);
+        GameCamera_GetUnitPoint(context, secondId, 2, (int)mode, x, y, z);
         break;
     case 6:
         if (leftValue != -1)
-            GameCamera_GetUnitPoint(context, leftId, 0, mode, x, y, z);
+            GameCamera_GetUnitPoint(context, leftId, 0, (int)mode, x, y, z);
         break;
     case 7:
         if (leftValue != -1)
-            GameCamera_GetUnitPoint(context, leftId, 1, mode, x, y, z);
+            GameCamera_GetUnitPoint(context, leftId, 1, (int)mode, x, y, z);
         break;
     case 8:
         if (leftValue != -1)
-            GameCamera_GetUnitPoint(context, leftId, 2, mode, x, y, z);
+            GameCamera_GetUnitPoint(context, leftId, 2, (int)mode, x, y, z);
         break;
     case 9:
         if (rightValue != -1)
-            GameCamera_GetUnitPoint(context, rightId, 0, mode, x, y, z);
+            GameCamera_GetUnitPoint(context, rightId, 0, (int)mode, x, y, z);
         break;
     case 10:
         if (rightValue != -1)
-            GameCamera_GetUnitPoint(context, rightId, 1, mode, x, y, z);
+            GameCamera_GetUnitPoint(context, rightId, 1, (int)mode, x, y, z);
         break;
     case 11:
         if (rightValue != -1)
-            GameCamera_GetUnitPoint(context, rightId, 2, mode, x, y, z);
+            GameCamera_GetUnitPoint(context, rightId, 2, (int)mode, x, y, z);
         break;
     }
 }

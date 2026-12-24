@@ -5,7 +5,7 @@ extern "C" {
 extern int Chara_GetKind(Actor *);
 extern int Save_GetDifficulty(void);
 
-int Chara_GetScaledMaxHp(Actor *actor)
+int Chara_GetScaledMaxHp(Actor *actor, int arg1)
 {
     int result = -1;
     if (actor->data) {

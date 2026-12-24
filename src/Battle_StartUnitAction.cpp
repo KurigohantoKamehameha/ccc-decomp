@@ -62,7 +62,7 @@ int Battle_StartUnitAction(BattleView *view, int idx, int arg)
             if (idx == 0)
                 Var_AddClamp(0x2B, 1, 0, 0x98967F);
         }
-        Battle_StartSkill(((BattleView *)g_Battle), idx, r);
+        Battle_StartSkill((BattleView *)g_Battle, idx, r);
         view->unitFlags[idx] |= 1;
         if (!Battle_IsSkillClashFor(idx, 1)) {
             char *t = ChaData_Text0(r);

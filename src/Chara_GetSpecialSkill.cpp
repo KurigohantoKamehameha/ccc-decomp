@@ -5,7 +5,7 @@ extern int Chara_GetKind(Actor *);
 extern int ServantSkill_Get(int, int, int, int, unsigned char);
 extern int Skill_TryPayMp(int, void *, unsigned char);
 
-int Chara_GetSpecialSkill(Actor *actor, unsigned char skipCheck, unsigned char variant)
+int Chara_GetSpecialSkill(Actor *actor, unsigned char skipCheck, unsigned char variant, int arg3)
 {
     int skill = -1;
     if (actor->skillTable) {

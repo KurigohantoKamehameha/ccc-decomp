@@ -4,13 +4,13 @@
 extern "C" void *g_FileTaskPool;
 extern "C" void FixedPool_Return(void *, FileTask *);
 
-extern "C" void FileTask_Remove(FileTask *f)
+extern "C" void FileTask_Remove(FileTask *fileTask)
 {
-    if (f) {
-        if (!(f->flags & 0x10) && f->data)
-            Heap_FreeOrFail(Heap_Get(f->heap), f->data);
-        f->data = 0;
-        DList_Remove(&f->link);
-        FixedPool_Return(g_FileTaskPool, f);
+    if (fileTask) {
+        if (!(fileTask->flags & 0x10) && fileTask->data)
+            Heap_FreeOrFail(Heap_Get(fileTask->heap), fileTask->data);
+        fileTask->data = 0;
+        DList_Remove(&fileTask->link);
+        FixedPool_Return(g_FileTaskPool, fileTask);
     }
 }

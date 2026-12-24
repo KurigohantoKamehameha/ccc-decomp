@@ -1,7 +1,8 @@
 #include "game/layout.h"
 #include "game/vec_copy.h"
 
-typedef union {
+typedef union Color
+{
     unsigned int word;
     unsigned char rgba[4];
 } Color;

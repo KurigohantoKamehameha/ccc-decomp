@@ -11,11 +11,11 @@ template <class T> static inline T Clamp(const T &v, const T &lo, const T &hi)
     return v < lo ? lo : (hi < v ? hi : v);
 }
 
-extern "C" int MovieAudio_Output(MovieAudio *r, void *src)
+extern "C" int MovieAudio_Output(MovieAudio *movieAudio, void *src, void *arg2)
 {
     int vol;
-    memcpy(g_MovieAudioOutput[D_08A2A170], src, r->bufferSize);
-    r->readIndex = (r->readIndex + 1) % r->bufferCount;
+    memcpy(g_MovieAudioOutput[D_08A2A170], src, movieAudio->bufferSize);
+    movieAudio->readIndex = (movieAudio->readIndex + 1) % movieAudio->bufferCount;
     vol = 0x2500;
     if (g_MoviePlayback.skipping) {
         float t = (float)g_MoviePlayback.fadeFrame / 5.0f;

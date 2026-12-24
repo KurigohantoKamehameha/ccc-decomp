@@ -1,3 +1,4 @@
+struct Param;
 struct S1;
 
 struct S1 {
@@ -10,8 +11,9 @@ struct S1 {
     int soundThread;
 };
 
-extern "C" void SaveData_SetSystemParams(int p0, S1 *p1)
+extern "C" void SaveData_SetSystemParams(int p0, Param *param)
 {
+    S1 *p1 = (S1 *)param;
     p1->language = 0;
     p1->buttonSwap = 0;
     p1->graphicsThread = 0x12;

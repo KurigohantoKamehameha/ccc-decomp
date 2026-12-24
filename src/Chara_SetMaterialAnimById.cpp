@@ -2,7 +2,8 @@
 #include "game/material_anim.h"
 
 extern "C" {
-typedef struct {
+typedef struct MaterialAnimRequest
+{
     int f0;
     int id;
 } MaterialAnimRequest;
@@ -14,15 +15,15 @@ extern void MaterialAnim_SetFlag(MaterialAnim *, unsigned int);
 extern void Model_SetMaterialAnim(Model *, MaterialAnim *);
 extern void Model_ClearMaterialAnim(Model *);
 
-void Chara_SetMaterialAnimById(Actor *owner, Model *model, MaterialAnimRequest *request)
+void Chara_SetMaterialAnimById(Actor *owner, Model *model, void *request)
 {
     MaterialAnim *anim;
     unsigned int mask;
     unsigned char loop;
 
-    if (!owner || !model || !request)
+    if (!owner || !model || !((MaterialAnimRequest *)request))
         return;
-    anim = CharaAnimPaks_Find(&owner->animPaks, request->id);
+    anim = CharaAnimPaks_Find(&owner->animPaks, ((MaterialAnimRequest *)request)->id);
     if (anim) {
         loop = model->loop != 0;
         mask = D_089BE5A8;

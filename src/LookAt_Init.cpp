@@ -1,13 +1,14 @@
+struct Actor;
 extern "C" {
 #define F(T, o) (*(T *)((char *)p + (o)))
 void LookAt_ReadHeadPose(void *);
 void LookAt_SetRange(void *, float);
 void LookAt_SetMode(void *, int);
 
-void LookAt_Init(void *p, float f, int a, int b, int c)
+void LookAt_Init(void *p, float f, Actor *actor, int b, int c)
 {
     float x, y;
-    F(int, 4) = a;
+    F(int, 4) = (int)actor;
     F(int, 8) = b;
     LookAt_ReadHeadPose(p);
     x = F(float, 0x1D0);

@@ -1,3 +1,4 @@
-extern "C" void LookAt_Release(void)
+struct ActorMotion;
+extern "C" void LookAt_Release(ActorMotion *motion)
 {
 }

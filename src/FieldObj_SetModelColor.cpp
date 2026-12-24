@@ -10,9 +10,9 @@ struct FT {
     struct FU *u;
 };
 
-extern "C" void FieldObj_SetModelColor(struct FieldObj *s, int v)
+extern "C" void FieldObj_SetModelColor(FieldObj *fieldObj, int v)
 {
-    struct FT *t = ((struct FT *)s->vars);
+    struct FT *t = ((struct FT *)fieldObj->vars);
     if (t) {
         struct FU *u = t->u;
         if (u) {

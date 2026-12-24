@@ -2,7 +2,8 @@
 #include "game/item_param.h"
 
 extern "C" {
-typedef struct {
+typedef struct Source
+{
     int type;
     int category;
     int item;

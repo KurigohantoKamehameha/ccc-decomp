@@ -11,7 +11,7 @@ struct G {
 extern "C" G g_Save;
 extern "C" int ItemParam_IndexOf(void);
 
-extern "C" int Inventory_GetFreeSpace(void)
+extern "C" int Inventory_GetFreeSpace(int arg0, int arg1)
 {
     int i = ItemParam_IndexOf();
     if (i != -1)

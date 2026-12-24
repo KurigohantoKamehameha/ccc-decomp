@@ -1,3 +1,3 @@
-extern "C" void MainMenuEquipPage_Enter(void)
+extern "C" void MainMenuEquipPage_Enter(void *arg0)
 {
 }

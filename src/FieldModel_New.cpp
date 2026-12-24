@@ -77,7 +77,7 @@ void ColorAnim_Load(void *, char *);
 void Model_SetColorAnim(Mdl *, void *);
 }
 
-extern "C" Obj *FieldModel_New(char *name, int n, short flags, unsigned fl, float f)
+extern "C" Obj *FieldModel_New(char *name, int n, short flags, unsigned int fl, float f)
 {
     Obj *o = new Obj;
     o->models = (Mdl *)__vec_new(0, n, 0x240, FieldModelInstance_Ctor);

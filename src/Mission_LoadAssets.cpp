@@ -3,7 +3,8 @@
 #include "game/mission.h"
 
 extern "C" {
-typedef struct {
+typedef struct Assets
+{
     void *a, *b;
 } Assets;
 

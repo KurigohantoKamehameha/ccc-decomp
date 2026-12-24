@@ -1,3 +1,4 @@
+struct MenuGroups;
 extern "C" int Flag_Get(int);
 
 struct G {
@@ -35,25 +36,25 @@ int InfoMatPop_IndexToId(int);
 int InfoMatPop_GetLastFlag(int, int *);
 }
 
-extern "C" void InfoMatrixGroups_Setup(G *g, int *a, int *b, int id)
+extern "C" void InfoMatrixGroups_Setup(MenuGroups *g, int *a, int *b, int id)
 {
-    g->f8C = 0;
+    ((G *)g)->f8C = 0;
     for (int i = 0; i < 6; i++)
-        g->f0[i] = a[i];
-    g->Add(0, b);
-    g->Add(1, b);
-    g->Add(2, b);
-    g->Add(3, b);
-    g->Add(4, b);
-    g->Add(5, b);
-    g->flagCount = 0;
-    g->lastFlag = -1;
-    if (InfoMatPop_GetLastFlag(InfoMatPop_IndexToId(id), &g->lastFlag) && !Flag_Get(g->lastFlag)) {
-        g->Copy(0, &g->flagCount);
-        g->Copy(1, &g->flagCount);
-        g->Copy(2, &g->flagCount);
-        g->Copy(3, &g->flagCount);
-        g->Copy(4, &g->flagCount);
-        g->Copy(5, &g->flagCount);
+        ((G *)g)->f0[i] = a[i];
+    ((G *)g)->Add(0, b);
+    ((G *)g)->Add(1, b);
+    ((G *)g)->Add(2, b);
+    ((G *)g)->Add(3, b);
+    ((G *)g)->Add(4, b);
+    ((G *)g)->Add(5, b);
+    ((G *)g)->flagCount = 0;
+    ((G *)g)->lastFlag = -1;
+    if (InfoMatPop_GetLastFlag(InfoMatPop_IndexToId(id), &((G *)g)->lastFlag) && !Flag_Get(((G *)g)->lastFlag)) {
+        ((G *)g)->Copy(0, &((G *)g)->flagCount);
+        ((G *)g)->Copy(1, &((G *)g)->flagCount);
+        ((G *)g)->Copy(2, &((G *)g)->flagCount);
+        ((G *)g)->Copy(3, &((G *)g)->flagCount);
+        ((G *)g)->Copy(4, &((G *)g)->flagCount);
+        ((G *)g)->Copy(5, &((G *)g)->flagCount);
     }
 }

@@ -1,3 +1,4 @@
+struct CharaPackInfo;
 struct Entry {
     char pad00[0x7C];
     int kind;
@@ -18,50 +19,50 @@ extern const char s_pack_chara_pack_s_1d[1], s_pack_chara_pack_s_1d_1d[1], s_pac
     s_pack_chara_pack_emi_3[1], s_pack_chara_pack_tam_2[1], s_pack_chara_pack_tam_3[1], s_pack_chara_pack_rin_2[1],
     s_pack_chara_pack_gil_2[1], s_pack_chara_pack_gaw_2[1], s_pack_chara_pack_rob_2[1];
 
-void CharaPack_Request(Entry *e)
+void CharaPack_Request(CharaPackInfo *charaPackInfo)
 {
     char name[0x100];
     char extra[0x80];
     memset(name, 0, 0xFF);
     memset(extra, 0, 0x80);
-    if (e->id != -1) {
-        sprintf(name, s_pack_chara_pack_s_1d, e->kind[g_CharaNames], e->id);
-        if (e->kind == 0 || e->kind == 1) {
-            if (e->sub != 1)
-                sprintf(extra, s_pack_chara_pack_s_1d_1d, e->kind[g_CharaNames], e->id, e->sub);
+    if (((Entry *)charaPackInfo)->id != -1) {
+        sprintf(name, s_pack_chara_pack_s_1d, ((Entry *)charaPackInfo)->kind[g_CharaNames], ((Entry *)charaPackInfo)->id);
+        if (((Entry *)charaPackInfo)->kind == 0 || ((Entry *)charaPackInfo)->kind == 1) {
+            if (((Entry *)charaPackInfo)->sub != 1)
+                sprintf(extra, s_pack_chara_pack_s_1d_1d, ((Entry *)charaPackInfo)->kind[g_CharaNames], ((Entry *)charaPackInfo)->id, ((Entry *)charaPackInfo)->sub);
         }
-    } else if (e->kind == 0x2A) {
+    } else if (((Entry *)charaPackInfo)->kind == 0x2A) {
         sprintf(name, s_pack_chara_pack_ner_2);
-    } else if (e->kind == 0x2B) {
+    } else if (((Entry *)charaPackInfo)->kind == 0x2B) {
         sprintf(name, s_pack_chara_pack_emi_2);
-    } else if (e->kind == 0x21) {
+    } else if (((Entry *)charaPackInfo)->kind == 0x21) {
         sprintf(name, s_pack_chara_pack_emi_3);
-    } else if (e->kind == 0x2C) {
+    } else if (((Entry *)charaPackInfo)->kind == 0x2C) {
         sprintf(name, s_pack_chara_pack_tam_2);
-    } else if (e->kind == 0x2D) {
+    } else if (((Entry *)charaPackInfo)->kind == 0x2D) {
         sprintf(name, s_pack_chara_pack_tam_3);
-    } else if (e->kind == 0xA) {
+    } else if (((Entry *)charaPackInfo)->kind == 0xA) {
         sprintf(name, s_pack_chara_pack_rin_2);
-    } else if (e->kind == 0x2E) {
+    } else if (((Entry *)charaPackInfo)->kind == 0x2E) {
         sprintf(name, s_pack_chara_pack_gil_2);
-    } else if (e->kind == 0x1F) {
+    } else if (((Entry *)charaPackInfo)->kind == 0x1F) {
         sprintf(name, s_pack_chara_pack_gaw_2);
-    } else if (e->kind == 0x1A) {
+    } else if (((Entry *)charaPackInfo)->kind == 0x1A) {
         sprintf(name, s_pack_chara_pack_rob_2);
-    } else if (e->kind == 0x18) {
-        if (e->sub != 1)
-            sprintf(name, s_pack_chara_pack_s_d, e->kind[g_CharaNames], e->sub);
+    } else if (((Entry *)charaPackInfo)->kind == 0x18) {
+        if (((Entry *)charaPackInfo)->sub != 1)
+            sprintf(name, s_pack_chara_pack_s_d, ((Entry *)charaPackInfo)->kind[g_CharaNames], ((Entry *)charaPackInfo)->sub);
         else
-            sprintf(name, s_pack_chara_pack_s, e->kind[g_CharaNames]);
+            sprintf(name, s_pack_chara_pack_s, ((Entry *)charaPackInfo)->kind[g_CharaNames]);
     } else {
-        if (e->sub != 1)
-            sprintf(name, s_pack_chara_pack_s_d_2, e->kind[g_CharaNames], e->sub);
+        if (((Entry *)charaPackInfo)->sub != 1)
+            sprintf(name, s_pack_chara_pack_s_d_2, ((Entry *)charaPackInfo)->kind[g_CharaNames], ((Entry *)charaPackInfo)->sub);
         else
-            sprintf(name, s_pack_chara_pack_s, e->kind[g_CharaNames]);
+            sprintf(name, s_pack_chara_pack_s, ((Entry *)charaPackInfo)->kind[g_CharaNames]);
     }
-    if (e->kind == 1 || e->kind == 0 || e->kind == 0x11 || e->kind == 0x12 || e->kind == 0x13 || e->kind == 0x14)
+    if (((Entry *)charaPackInfo)->kind == 1 || ((Entry *)charaPackInfo)->kind == 0 || ((Entry *)charaPackInfo)->kind == 0x11 || ((Entry *)charaPackInfo)->kind == 0x12 || ((Entry *)charaPackInfo)->kind == 0x13 || ((Entry *)charaPackInfo)->kind == 0x14)
         Pak_Request(name, 0, -1, 0, 0);
-    else if (e->async)
+    else if (((Entry *)charaPackInfo)->async)
         Pak_Request(name, 4, -1, 0, 0);
     else
         Pak_Request(name, 0, -1, 0, 0);

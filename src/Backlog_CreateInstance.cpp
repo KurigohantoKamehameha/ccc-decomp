@@ -4,7 +4,7 @@ extern "C" T *g_Backlog;
 extern "C" void Backlog_Ctor(T *);
 extern "C" void Backlog_LoadMob(T *);
 
-extern "C" bool Backlog_CreateInstance(void)
+extern "C" bool Backlog_CreateInstance(int arg0, int arg1, int arg2, int arg3)
 {
     if (!g_Backlog) {
         T *r = 0;

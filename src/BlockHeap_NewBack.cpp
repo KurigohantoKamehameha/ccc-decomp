@@ -22,10 +22,10 @@ static inline void Init(BlockHeapBlock *q, int size, int flags)
     q->guard[3] = 0xCDCDCDCD;
 }
 
-void *BlockHeap_NewBack(BlockHeap *h, int size0, int unit, const char *file, int line)
+void *BlockHeap_NewBack(BlockHeap *blockHeap, int size0, int unit, const char *file, int line)
 {
     int sz = (int)Al((char *)size0, unit);
-    BlockHeapBlock *end = ((BlockHeapBlock *)&h->head);
+    BlockHeapBlock *end = ((BlockHeapBlock *)&blockHeap->head);
     BlockHeapBlock *b = end->prev;
     while (b != end) {
         if (!(b->flags & 1) && b->size >= sz) {
@@ -42,7 +42,7 @@ void *BlockHeap_NewBack(BlockHeap *h, int size0, int unit, const char *file, int
             } else {
                 b->flags = 3;
             }
-            b->owner = h;
+            b->owner = blockHeap;
             int len = strlen(file);
             if (len > 16)
                 len = 16;
@@ -50,7 +50,7 @@ void *BlockHeap_NewBack(BlockHeap *h, int size0, int unit, const char *file, int
             int off = (((int)b + unit + 87) & -unit) - (int)b - 88;
             char *p = (char *)b + off + 88;
             p[-4] = off;
-            h->freeSize -= b->size;
+            blockHeap->freeSize -= b->size;
             return p;
         }
         b = b->prev;

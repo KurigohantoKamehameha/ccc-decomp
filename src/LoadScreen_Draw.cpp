@@ -9,7 +9,7 @@ struct H {
 int Pak_PendingCount(void);
 void Mob_Draw(int, float, float, void *);
 
-void LoadScreen_Draw(struct LoadScreen *screen)
+void LoadScreen_Draw(LoadScreen *screen)
 {
     if (!(screen->flags & 2)) {
         if (!Pak_PendingCount())

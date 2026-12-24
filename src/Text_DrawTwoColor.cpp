@@ -6,8 +6,7 @@
 extern "C" {
 struct TexColorVertex *sceGuGetMemory(int);
 
-int Text_DrawTwoColor(float x, float y, int w, int h, const char *str, int align, unsigned int col1, unsigned int col2,
-    float sx, float sy, int blend, unsigned int f1C, int s7, int s6, int s5, int s4)
+int Text_DrawTwoColor(float x, float y, int w, int h, const char *str, int align, unsigned int col1, unsigned int col2, float sx, float sy, int blend, unsigned int f1C, int s7, int s6, int s5, int s4)
 {
     struct GfxTextCmd *o = (GfxTextCmd *)GfxCmd_New(0x58);
     if (o) {

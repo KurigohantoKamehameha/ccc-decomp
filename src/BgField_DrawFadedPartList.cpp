@@ -42,13 +42,13 @@ static inline unsigned int MakeColor(unsigned char a)
     return ((unsigned int)a << 24) | 0x9B9B9B;
 }
 
-void BgField_DrawFadedPartList(BgField *o)
+void BgField_DrawFadedPartList(BgField *bgField, int arg1, float arg2)
 {
     if (!(g_GameState.flags & GAME_DUNGEON))
         return;
-    if (o->flags & 2)
+    if (bgField->flags & 2)
         return;
-    if (!o->map)
+    if (!bgField->map)
         return;
     int st = sceGuGetAllStatus();
     sceGuBlendFunc(0, 2, 10, 0, -1);
@@ -62,8 +62,8 @@ void BgField_DrawFadedPartList(BgField *o)
     sceGuTexWrap(0, 0);
     sceGuSetStatus(0x15, 1);
     ModelClip_UpdatePlanes();
-    BgPartEntry *it = BgField_PartsBegin(o);
-    BgPartEntry *end = BgField_PartsEnd(o);
+    BgPartEntry *it = BgField_PartsBegin(bgField);
+    BgPartEntry *end = BgField_PartsEnd(bgField);
     while (it != end) {
         if (it) {
             Holder *h = ((Holder *)it->model);

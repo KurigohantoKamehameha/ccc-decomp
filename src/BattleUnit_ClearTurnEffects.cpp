@@ -40,7 +40,7 @@ static inline int AnyEffects(Unit *unit)
     return 0;
 }
 
-extern "C" void BattleUnit_ClearTurnEffects(Unit *unit)
+extern "C" void BattleUnit_ClearTurnEffects(Unit *unit, int arg1, int arg2, int arg3)
 {
     if (unit->active && (unit->type == 1 || unit->type == 2)) {
         BattleUnit_ClearAilment(unit);

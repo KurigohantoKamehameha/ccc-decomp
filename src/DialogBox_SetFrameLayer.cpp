@@ -4,7 +4,7 @@ extern "C" {
 
 extern int g_DialogWindowLayer;
 
-void DialogBox_SetFrameLayer(int param_1)
+void DialogBox_SetFrameLayer(int param_1, int arg1, int arg2, int arg3)
 {
     int iVar1;
     g_DialogWindowLayer = param_1;

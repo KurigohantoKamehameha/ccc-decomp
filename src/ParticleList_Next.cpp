@@ -4,15 +4,15 @@
 extern "C" {
 struct Particle *ParticlePool_Get(int);
 
-struct Particle *ParticleList_Next(struct ParticleList *p)
+Particle *ParticleList_Next(ParticleList *particleList)
 {
     struct Particle *r;
-    if (p->nextIndex < 0)
+    if (particleList->nextIndex < 0)
         return 0;
-    p->current = p->previous;
-    p->previous = p->nextIndex;
-    r = ParticlePool_Get(p->previous);
-    p->nextIndex = r->next;
+    particleList->current = particleList->previous;
+    particleList->previous = particleList->nextIndex;
+    r = ParticlePool_Get(particleList->previous);
+    particleList->nextIndex = r->next;
     return r;
 }
 }

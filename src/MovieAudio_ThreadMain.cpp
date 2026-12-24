@@ -20,8 +20,9 @@ int func_0899A090(int);
 void MovieSync_SetFlag(int, int);
 int sceKernelExitThread(int);
 
-int MovieAudio_ThreadMain(unsigned int argc, X **argp)
+int MovieAudio_ThreadMain(unsigned int argc, void *argpArg)
 {
+    X **argp = (X **)argpArg;
     MovieAudio *c = (*argp)->c;
     MovieSync_WaitAudioStart(c->sync);
     MovieSync_WaitVblank(c->sync);

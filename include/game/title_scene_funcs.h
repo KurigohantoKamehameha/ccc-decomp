@@ -1,0 +1,22 @@
+#ifndef GAME_TITLE_SCENE_FUNCS_H
+#define GAME_TITLE_SCENE_FUNCS_H
+
+struct TitleScene;
+
+extern "C" {
+void TitleScene_Close(int arg0, int arg1, int arg2, int arg3);
+bool TitleScene_Create(void);
+void *TitleScene_Ctor(TitleScene *titleScene);
+void TitleScene_Destroy(void);
+void TitleScene_DestroyTrap(void);
+void TitleScene_Draw(void);
+void TitleScene_Dtor(TitleScene *titleScene, int f);
+int TitleScene_IsPackReady(TitleScene *titleScene);
+int TitleScene_IsReleased(void *arg0);
+void TitleScene_Open(void);
+void TitleScene_Update(TitleScene *titleScene);
+int TitleScene_UpdateClose(void);
+int TitleScene_UpdateOpen(int arg0, int arg1, int arg2, int arg3);
+}
+
+#endif

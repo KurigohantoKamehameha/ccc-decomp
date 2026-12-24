@@ -20,7 +20,7 @@ struct Global211 {
 extern struct Global211 g_ScriptContext;
 void Effect_SetMatrix(struct Effect *, struct Mtx4 *);
 
-void Effect_ApplySpawnParams(struct Effect *a0)
+void Effect_ApplySpawnParams(Effect *a0)
 {
     struct Vec3W z;
     struct Mtx4 m;

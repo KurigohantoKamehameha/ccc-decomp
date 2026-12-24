@@ -21,8 +21,9 @@ struct It {
     void inc() { p = p->next; }
 };
 
-extern "C" int Task_GetChild(struct L *l, int n)
+extern "C" int Task_GetChild(void *lArg, int n)
 {
+    L *l = (L *)lArg;
     It it(l->h->first);
     for (int i = 0; i < n; i++)
         it.inc();

@@ -14,8 +14,9 @@ struct S {
 
 extern "C" int InfoMatrix_GetText(S *, int, int, int);
 
-extern "C" int InfoMatrix_GetCurrentText(S *s)
+extern "C" int InfoMatrix_GetCurrentText(void *sArg)
 {
+    S *s = (S *)sArg;
     if (s->viewMode == 1) {
         T *t = &s->t;
         return InfoMatrix_GetText(s, t->chara, s->tab, t->slot);

@@ -8,7 +8,7 @@ extern "C" void Layout_Dtor(void *, int);
 extern "C" void ModeSelect_Unload(void *);
 extern "C" int g_ModeSelect;
 
-extern "C" void ModeSelect_Dtor(struct ModeSelect *select, int f)
+extern "C" void ModeSelect_Dtor(ModeSelect *select, int f)
 {
     if (select) {
         select->vtable = (void *)ModeSelect_vtable;

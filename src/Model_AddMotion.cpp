@@ -1,18 +1,19 @@
 #include "game/model.h"
+struct Motion;
 
 extern "C" {
 
-void Model_AddMotion(Model *s, void *p)
+void Model_AddMotion(Model *s, Motion *motion)
 {
-    if (p) {
+    if (motion) {
         for (int i = 0; i < s->motionCount; i++) {
-            if (s->motions[i] == p)
+            if (s->motions[i] == motion)
                 return;
         }
         for (int i = 0; i < 32; i++) {
             if (s->motions[i])
                 continue;
-            s->motions[i] = p;
+            s->motions[i] = motion;
             s->motionCount++;
             break;
         }

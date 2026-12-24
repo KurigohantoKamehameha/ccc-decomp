@@ -1,3 +1,4 @@
+struct DungeonMap;
 struct FL {
     unsigned f;
 };
@@ -12,7 +13,7 @@ extern "C" int g_PropCount;
 extern "C" struct T *PropTable_Get(int);
 extern "C" void PaletteAnim_Apply(void *);
 
-extern "C" void FieldAsset_ApplyPropColors(void)
+extern "C" void FieldAsset_ApplyPropColors(DungeonMap *dungeonMap)
 {
     for (int i = 0; i < g_PropCount; i++) {
         struct T *t = PropTable_Get(i);

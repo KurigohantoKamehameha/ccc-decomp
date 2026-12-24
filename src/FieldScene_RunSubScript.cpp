@@ -2,11 +2,11 @@
 #include "game/script.h"
 #include "game/field_scene.h"
 
-extern "C" void FieldScene_RunSubScript(FieldScene *p0)
+extern "C" void FieldScene_RunSubScript(FieldScene *fieldScene)
 {
-    if (!(p0->subScript == -1)) {
-        Script_PrepareSub((Script *)(((char *)p0 + 128)), p0->subScript);
-        Script_RunAt((Script *)(((char *)p0 + 128)), (int *)((unsigned int *)(p0->script.pc)));
+    if (!(fieldScene->subScript == -1)) {
+        Script_PrepareSub((Script *)(((char *)fieldScene + 128)), fieldScene->subScript);
+        Script_RunAt((Script *)(((char *)fieldScene + 128)), (int *)((unsigned int *)(fieldScene->script.pc)));
     }
     return;
 }

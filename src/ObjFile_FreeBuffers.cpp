@@ -4,21 +4,21 @@ extern "C" {
 void *Heap_Get(int);
 void Heap_FreeOrFail(void *, void *);
 
-void ObjFile_FreeBuffers(ObjFileEntry *o)
+void ObjFile_FreeBuffers(ObjFileEntry *objFileEntry)
 {
-    if (!o)
+    if (!objFileEntry)
         return;
-    if (o->source.data) {
-        if (o->freeFn)
-            o->freeFn(o->source.data);
+    if (objFileEntry->source.data) {
+        if (objFileEntry->freeFn)
+            objFileEntry->freeFn(objFileEntry->source.data);
         else
-            Heap_FreeOrFail(Heap_Get(o->heap), o->source.data);
+            Heap_FreeOrFail(Heap_Get(objFileEntry->heap), objFileEntry->source.data);
     }
-    if (o->packRefs) {
-        if (o->freeFn)
-            o->freeFn(o->packRefs);
+    if (objFileEntry->packRefs) {
+        if (objFileEntry->freeFn)
+            objFileEntry->freeFn(objFileEntry->packRefs);
         else
-            Heap_FreeOrFail(Heap_Get(o->heap), o->packRefs);
+            Heap_FreeOrFail(Heap_Get(objFileEntry->heap), objFileEntry->packRefs);
     }
 }
 }

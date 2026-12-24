@@ -46,7 +46,7 @@ inline int Fv(BattleUnitView *u)
     return v;
 }
 
-extern "C" int BattleUnit_PlayVoice(BattleUnitView *unit, int kind, int x)
+extern "C" int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
 {
     int r = -1;
     int v = r;
@@ -190,7 +190,7 @@ extern "C" int BattleUnit_PlayVoice(BattleUnitView *unit, int kind, int x)
                     v = a[g.Next() % n];
                 }
             } else {
-                v = Fv(unit);
+                v = Fv((BattleUnitView *)unit);
             }
             break;
         case 0xF:

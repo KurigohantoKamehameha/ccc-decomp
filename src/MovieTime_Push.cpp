@@ -1,9 +1,11 @@
+struct MovieTime;
 extern "C" {
 
 extern int g_MovieFrameTicks;
 
-unsigned int MovieTime_Push(int param_1, int param_2)
+unsigned int MovieTime_Push(MovieTime *movieTime, int param_2)
 {
+    int param_1 = (int)movieTime;
     unsigned int new_var;
     new_var = 0;
     if (param_2 == (-1)) {

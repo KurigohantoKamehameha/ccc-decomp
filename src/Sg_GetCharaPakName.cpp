@@ -1,4 +1,5 @@
 #include "game/save.h"
+struct Sg;
 
 extern "C" {
 extern char s_pack_sg_chr_kia[1];
@@ -16,9 +17,9 @@ extern char s_pack_sg_chr_rin[1];
 struct MenuState;
 extern int Sg_IsUnlocked(struct MenuState *menu, int entry);
 
-char *Sg_GetCharaPakName(struct MenuState *menu, int entry)
+char *Sg_GetCharaPakName(Sg *menu, int entry)
 {
-    if (Sg_IsUnlocked(menu, entry) != 0) {
+    if (Sg_IsUnlocked((MenuState *)menu, entry) != 0) {
         switch (entry) {
         case 8:
             return s_pack_sg_chr_kia;

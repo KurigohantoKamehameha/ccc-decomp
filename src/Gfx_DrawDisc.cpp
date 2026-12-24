@@ -8,8 +8,9 @@ float sinf(float);
 void Vfpu_Mat4TransformVec4(struct Vec4A *, void *, struct Vec4A *);
 void sceGuDrawArray(int, int, int, void *, void *);
 
-void Gfx_DrawDisc(void *a0, struct Vec3 *a1, int segs, unsigned int centerCol, unsigned int edgeCol, float radius)
+void Gfx_DrawDisc(void *a0, Vec3 *a1, Vec3WA *segsArg, unsigned int centerCol, unsigned int edgeCol, float radius)
 {
+    int segs = (int)segsArg;
     float theta = 0.0f;
     struct TexColorVertex *v = (struct TexColorVertex *)sceGuGetMemory((segs + 2) * sizeof(struct TexColorVertex));
     float da;

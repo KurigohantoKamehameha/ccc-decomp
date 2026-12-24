@@ -1,6 +1,7 @@
+struct InfoMatrix;
 extern "C" {
 
-extern void InfoMatrix_GetCharaTexture(void *t, int i, int *out)
+extern void InfoMatrix_GetCharaTexture(InfoMatrix *infoMatrix, int i, int *out)
 {
     int new_var;
     int v = -1;

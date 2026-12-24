@@ -3,7 +3,7 @@
 extern "C" {
 void ScrollBar_DrawRect(struct ScrollBar *, float, float, float, float, int);
 
-void ScrollBar_Draw(struct ScrollBar *bar)
+void ScrollBar_Draw(ScrollBar *bar)
 {
     if (!bar->current.visible)
         return;

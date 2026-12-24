@@ -1,4 +1,5 @@
 #include "game/stl.h"
+struct Sound;
 
 struct P {
     int f0, f4;
@@ -21,8 +22,9 @@ char *strcat(char *, const char *);
 extern char D_08A1BF94[1], D_08A1BF9C[1];
 }
 
-extern "C" int Sound_LoadPbd(Snd *s, const char *n)
+extern "C" int Sound_LoadPbd(Sound *sound, const char *n)
 {
+    Snd *s = (Snd *)sound;
     char a[256], b[256];
     strcpy(a, n);
     strcat(a, D_08A1BF94);

@@ -3,7 +3,6 @@ int BgField_AnimPartsBegin(int param_1);
 int BgField_AnimPartsEnd(int param_1);
 
 unsigned int BgField_HasAnimPart(int param_1, int param_2)
-
 {
     int iVar1;
     int iVar2;

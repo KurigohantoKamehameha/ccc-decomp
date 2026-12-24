@@ -35,23 +35,23 @@ inline void Setup(Model *m, int v)
     m->flags |= 0x40;
 }
 
-extern "C" void BgField_LoadParts(BgField *o, const char *dir)
+extern "C" void BgField_LoadParts(BgField *bgField, const char *dir, int arg2)
 {
-    if (!((DungeonMap *)o->map))
+    if (!((DungeonMap *)bgField->map))
         return;
     char path[128];
     char base[128];
     const char *keys[3] = {D_08A2018C, D_08A20194, D_08A201A8};
-    int n = DesignData_GetModelCount(((DungeonMap *)o->map)->design);
+    int n = DesignData_GetModelCount(((DungeonMap *)bgField->map)->design);
     if (!n)
         return;
-    o->modelCount = n;
-    ((DungeonMap *)o->map)->models = (void **)((Obj **)Mem_NewArray(n * 4));
-    Obj **objs = ((Obj **)((DungeonMap *)o->map)->models);
+    bgField->modelCount = n;
+    ((DungeonMap *)bgField->map)->models = (void **)((Obj **)Mem_NewArray(n * 4));
+    Obj **objs = ((Obj **)((DungeonMap *)bgField->map)->models);
     for (int i = 0; i < n; i++) {
-        char *nm = DesignData_GetModel(((DungeonMap *)o->map)->design, i);
-        int cnt = DesignData_GetModelInstances(((DungeonMap *)o->map)->design, i);
-        short fl = DesignData_GetModelFlags(((DungeonMap *)o->map)->design, i);
+        char *nm = DesignData_GetModel(((DungeonMap *)bgField->map)->design, i);
+        int cnt = DesignData_GetModelInstances(((DungeonMap *)bgField->map)->design, i);
+        short fl = DesignData_GetModelFlags(((DungeonMap *)bgField->map)->design, i);
         if (cnt == 0)
             cnt = 1;
         if (*nm) {
@@ -119,13 +119,13 @@ extern "C" void BgField_LoadParts(BgField *o, const char *dir)
             objs[i] = 0;
         }
     }
-    if (o->modelCount)
-        o->partCollisions = (int)(__vec_new(0, o->modelCount, 12, PartCollision_Ctor));
-    ((DungeonMap *)o->map)->grid = o->collision;
-    BgField_InitParts(o);
+    if (bgField->modelCount)
+        bgField->partCollisions = (int)(__vec_new(0, bgField->modelCount, 12, PartCollision_Ctor));
+    ((DungeonMap *)bgField->map)->grid = bgField->collision;
+    BgField_InitParts(bgField);
     Vec3WA pos;
     pos.x = 0.0f;
     pos.y = 0.0f;
     pos.z = 0.0f;
-    BgField_UpdatePartFades(o, &pos, 4.0f);
+    BgField_UpdatePartFades(bgField, &pos, 4.0f);
 }

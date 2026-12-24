@@ -2,7 +2,7 @@
 #include "game/load_screen.h"
 extern "C" char LoadScreen_vtable[1];
 
-extern "C" void LoadScreen_Dtor(struct LoadScreen *screen, int f)
+extern "C" void LoadScreen_Dtor(LoadScreen *screen, int f)
 {
     if (screen) {
         screen->vtable = LoadScreen_vtable;

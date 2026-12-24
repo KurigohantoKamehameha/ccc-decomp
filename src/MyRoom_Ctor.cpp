@@ -18,7 +18,8 @@ struct MyRoomItemView : MyRoomItem {
 
 extern "C" {
 
-typedef struct {
+typedef struct Menu
+{
     char pad00[0x44];
     void *vtable;
     char pad48[0x8];
@@ -75,8 +76,9 @@ extern void MyRoom_SetState(void *, const char *, int);
         (arr)[i].clear();                                                                                              \
     }
 
-Menu *MyRoom_Ctor(Menu *s)
+Menu *MyRoom_Ctor(MyRoom *myRoom)
 {
+    Menu *s = (Menu *)myRoom;
     Task_Ctor(s, 0);
     s->vtable = D_08A2CEF0;
     Layout_Init(s->background);

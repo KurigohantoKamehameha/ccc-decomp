@@ -1,3 +1,3 @@
-extern "C" void Gauge_Release(void)
+extern "C" void Gauge_Release(void *arg0)
 {
 }

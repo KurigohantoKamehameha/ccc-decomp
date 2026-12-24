@@ -6,7 +6,7 @@ int func_0899B8AC(int, int);
 int func_0899B9CC(int, int);
 extern int g_SeVoices;
 
-void SeVoice_SetPan(int arg0, int arg1)
+void SeVoice_SetPan(int arg0, int arg1, int arg2, int arg3)
 {
     int temp_s1;
     int temp_v0;

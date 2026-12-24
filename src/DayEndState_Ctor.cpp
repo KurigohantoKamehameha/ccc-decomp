@@ -2,10 +2,10 @@
 
 extern "C" MethodPtr D_089BBC50;
 
-extern "C" struct ScreenState *DayEndState_Ctor(struct ScreenState *s)
+extern "C" ScreenState *DayEndState_Ctor(ScreenState *screenState)
 {
-    s->current = D_089BBC50;
-    s->previous = D_089BBC50;
-    s->phase = 0;
-    return s;
+    screenState->current = D_089BBC50;
+    screenState->previous = D_089BBC50;
+    screenState->phase = 0;
+    return screenState;
 }

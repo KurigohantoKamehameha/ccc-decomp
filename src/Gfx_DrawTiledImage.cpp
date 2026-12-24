@@ -18,7 +18,7 @@ void GfxCmd_Push(struct GfxQuadCmd *, int, int);
 void *memcpy(void *, const void *, unsigned int);
 void Gfx_FlipQuad(void *, int);
 
-int Gfx_DrawTiledImage(float x, float y, void *src, int a, int b, int id, int c, int d)
+int Gfx_DrawTiledImage(float x, float y, TexColorVertex *src, int a, int b, int id, int c, int d)
 {
     struct TexRef *o = TexBank_GetImage(id);
     struct GfxQuadCmd *e;

@@ -19,7 +19,7 @@ typedef struct Vtx {
 
 void sceVfpuMemcpy(void *, const void *, int);
 
-int Trail_BuildVertices(Trail *t, Vtx *v, Rgba *c)
+int Trail_BuildVertices(Trail *t, Vtx *v, Rgba *rgba)
 {
     float inv = 0.0f;
     int cnt = 0;
@@ -35,7 +35,7 @@ int Trail_BuildVertices(Trail *t, Vtx *v, Rgba *c)
             unsigned char a;
             sceVfpuMemcpy(&v[cnt], ((Seg *)t->segments)[i].a, 12);
             Vfpu_Vec3Sub(&v[cnt + 1], ((Seg *)t->segments)[i].a, ((Seg *)t->segments)[i].b);
-            a = c->a * (1.0f - ((Seg *)t->segments)[i].len * inv);
+            a = rgba->a * (1.0f - ((Seg *)t->segments)[i].len * inv);
             v[cnt].a = a;
             v[cnt + 1].a = a;
             cnt += 2;

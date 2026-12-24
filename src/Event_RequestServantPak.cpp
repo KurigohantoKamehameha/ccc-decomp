@@ -7,7 +7,7 @@ void *memset(void *, int, unsigned int);
 int sprintf(char *, const char *, ...);
 void EventRes_RequestPak(void *, char *, int, int, int);
 
-void Event_RequestServantPak(struct Event *o, int k)
+void Event_RequestServantPak(Event *o, int k)
 {
     if (k == 2) {
         char buf[128];

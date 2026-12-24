@@ -16,24 +16,24 @@ void sceGuTexWrap(int, int);
 void sceGuTexFilter(int, int);
 void sceGuMaterial(int, int);
 
-void EffectPack_BindTexture(EffectPack *t, int id, int unused, int wrap)
+void EffectPack_BindTexture(EffectPack *effectPack, int id, int unused, int wrap)
 {
     int i;
     C *c;
-    if (t == 0)
+    if (effectPack == 0)
         return;
     c = &D_08AF0C9C;
-    if (c->t == t && c->id == id && c->wrap == wrap)
+    if (c->t == effectPack && c->id == id && c->wrap == wrap)
         return;
-    for (i = 0; i < t->textureCount; i++) {
-        if (EffectTexture_GetId(((void **)t->textures)[i]) == id) {
+    for (i = 0; i < effectPack->textureCount; i++) {
+        if (EffectTexture_GetId(((void **)effectPack->textures)[i]) == id) {
             sceGuTexFunc(0, 1);
             sceGuTexMapMode(0, 0, 0);
             sceGuTexWrap(wrap, wrap);
             sceGuTexFilter(1, 1);
             sceGuMaterial(1, -1);
-            EffectTexture_Bind(((void **)t->textures)[i], id);
-            c->t = t;
+            EffectTexture_Bind(((void **)effectPack->textures)[i], id);
+            c->t = effectPack;
             c->id = id;
             c->wrap = wrap;
             break;

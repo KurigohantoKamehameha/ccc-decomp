@@ -5,7 +5,7 @@
 extern "C" EffectSlot g_EffectSlots[36];
 extern "C" void Effect_Delete(Effect *);
 
-extern "C" void EffectSlots_DeleteFirstByActor(char *name)
+extern "C" void EffectSlots_DeleteFirstByActor(char *name, int arg1, int arg2, int arg3)
 {
     void *a = Actor_FindByName(name);
     EffectSlot *s = g_EffectSlots;

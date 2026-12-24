@@ -3,7 +3,8 @@
 #include "game/option_menu.h"
 
 extern "C" {
-typedef struct {
+typedef struct AssetBuffer
+{
     void *data;
     unsigned int size;
 } AssetBuffer;

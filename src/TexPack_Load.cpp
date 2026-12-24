@@ -1,6 +1,7 @@
 #include "game/palette.h"
 #include "game/tex_ref.h"
 #include "game/texture.h"
+struct ActorTextures;
 extern "C" {
 struct Img;
 struct Pal;
@@ -45,8 +46,9 @@ inline TexRef *NewItems(int n)
     return r;
 }
 
-extern "C" Set *TexPack_Load(const char *name, Set *set, unsigned char tmp)
+extern "C" void *TexPack_Load(const char *name, ActorTextures *actorTextures, unsigned char tmp)
 {
+    Set *set = (Set *)actorTextures;
     void *buf;
     int n, i, j;
     if (tmp)

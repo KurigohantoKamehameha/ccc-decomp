@@ -1,4 +1,4 @@
-extern "C" int FieldScene_IsClosed(void)
+extern "C" int FieldScene_IsClosed(int arg0)
 {
     return 1;
 }

@@ -1,9 +1,9 @@
 #include "game/part_collision.h"
 
-extern "C" PartCollision *PartCollision_Ctor(PartCollision *p0)
+extern "C" PartCollision *PartCollision_Ctor(PartCollision *partCollision)
 {
-    p0->owner = 0;
-    p0->data = 0;
-    p0->collision = 0;
-    return p0;
+    partCollision->owner = 0;
+    partCollision->data = 0;
+    partCollision->collision = 0;
+    return partCollision;
 }

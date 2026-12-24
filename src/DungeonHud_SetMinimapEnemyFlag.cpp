@@ -2,7 +2,7 @@
 
 extern "C" void Minimap_SetEnemyFlag(void *, int, unsigned char);
 
-extern "C" void DungeonHud_SetMinimapEnemyFlag(struct DungeonHud *s, int a, unsigned char b)
+extern "C" void DungeonHud_SetMinimapEnemyFlag(DungeonHud *dungeonHud, int a, unsigned char b)
 {
-    Minimap_SetEnemyFlag(&s->minimapFlags, a, b);
+    Minimap_SetEnemyFlag(&dungeonHud->minimapFlags, a, b);
 }

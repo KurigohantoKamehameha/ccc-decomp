@@ -18,8 +18,7 @@ extern "C" TexRef *TexBank_GetImage(int tex);
 extern "C" void Gfx_RotatePoint(float *x, float *y, float rot);
 extern "C" void Gfx_FlipQuad(TexColorVertex *v, int b);
 
-extern "C" int Gfx_DrawSprite(
-    int color, int a, int b, int tex, int layer, int pri, float x, float y, float sx, float sy, float rot)
+extern "C" int Gfx_DrawSprite(int color, int a, int b, int tex, int layer, int pri, float x, float y, float sx, float sy, float rot)
 {
     TexRef *t = TexBank_GetImage(tex);
     GfxQuadCmd *cmd;

@@ -20,7 +20,7 @@ int Mob_FindPart(void *, const char *);
 void Mob_SetPartFrame(void *, int, int);
 void Mob_SetPartImage(void *, int, int, int);
 
-void DayResult_SetNumberDigits(DayResult *o)
+void DayResult_SetNumberDigits(DayResult *dayResult)
 {
     char buf[16];
     int n = Day_GetRound();
@@ -32,15 +32,15 @@ void DayResult_SetNumberDigits(DayResult *o)
             i = 7;
     }
     sprintf(&buf[8], D_089BC5BC, g_CameraParams->e[i].a);
-    i = Mob_FindPart(((Mob *)o->mob)->layout, D_089BC5C4);
+    i = Mob_FindPart(((Mob *)dayResult->mob)->layout, D_089BC5C4);
     if (i != -1) {
-        Mob_SetPartFrame(((Mob *)o->mob)->layout, i, 0x134);
-        Mob_SetPartImage(((Mob *)o->mob)->layout, i, 0, buf[8] + 0x133FFFE);
+        Mob_SetPartFrame(((Mob *)dayResult->mob)->layout, i, 0x134);
+        Mob_SetPartImage(((Mob *)dayResult->mob)->layout, i, 0, buf[8] + 0x133FFFE);
     }
-    i = Mob_FindPart(((Mob *)o->mob)->layout, D_089BC5D4);
+    i = Mob_FindPart(((Mob *)dayResult->mob)->layout, D_089BC5D4);
     if (i != -1) {
-        Mob_SetPartFrame(((Mob *)o->mob)->layout, i, 0x134);
-        Mob_SetPartImage(((Mob *)o->mob)->layout, i, 0, buf[9] + 0x133FFFE);
+        Mob_SetPartFrame(((Mob *)dayResult->mob)->layout, i, 0x134);
+        Mob_SetPartImage(((Mob *)dayResult->mob)->layout, i, 0, buf[9] + 0x133FFFE);
     }
 }
 }

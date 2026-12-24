@@ -7,14 +7,14 @@ int DialogBox_GetFrameLayer();
 void Mob_Draw(MobLayout *, int, float, float);
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
 
-int RenderTask_DrawDialogMob(void *o, RenderTask *e)
+int RenderTask_DrawDialogMob(void *o, RenderTask *renderTask)
 {
-    MobLayout *l = (MobLayout *)e->data;
+    MobLayout *l = (MobLayout *)renderTask->data;
     int r = 1;
     int i;
     int w;
     int a, b;
-    if (e->frame == -1)
+    if (renderTask->frame == -1)
         return r;
     w = 0;
     a = DialogBox_GetTextLayer();

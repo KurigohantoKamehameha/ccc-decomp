@@ -2,12 +2,12 @@
 
 extern "C" {
 
-bool MinimapFlags_Get(EnemyFlag *e, int id, unsigned char *out)
+bool MinimapFlags_Get(EnemyFlag *enemyFlag, int id, unsigned char *out)
 {
     int i;
     for (i = 0; i < 16; i++) {
-        if (e[i].used == 1 && e[i].id == id) {
-            *out = e[i].value;
+        if (enemyFlag[i].used == 1 && enemyFlag[i].id == id) {
+            *out = enemyFlag[i].value;
             return 1;
         }
     }

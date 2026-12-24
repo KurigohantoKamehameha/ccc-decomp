@@ -4,19 +4,18 @@
 
 extern "C" int CollisionData_SphereCast(void *, Vec3WA *, int, void *, Vec4A *, Vec3WA *, int, Mat4 *, float);
 
-extern "C" int CollisionGroup_SphereCast(
-    CollisionGroup *g, Vec3WA *a, int m, int, Vec4A *out, Vec3WA *on, int id, float rad)
+extern "C" int CollisionGroup_SphereCast(CollisionGroup *collisionGroup, Vec3WA *a, int m, int, Vec4A *out, Vec3WA *on, Vec3WA *id, float rad)
 {
     Vec3WA n;
     Vec4A hit;
     Vec4A best;
     int ret = 0;
     best.w = -999999.9f;
-    for (DListNode *it = g->list.next; it != &g->list; it = it->next) {
+    for (DListNode *it = collisionGroup->list.next; it != &collisionGroup->list; it = it->next) {
         Collision *s = (Collision *)it->data;
         if (s->flags & 2) {
             if (s->flags & 1) {
-                int r = CollisionData_SphereCast(s->data, a, m, s->useGrid, &hit, &n, id, &s->matrix, rad);
+                int r = CollisionData_SphereCast(s->data, a, m, s->useGrid, &hit, &n, (int)id, &s->matrix, rad);
                 if (r && best.w <= hit.w) {
                     ret = r;
                     if (on)
@@ -24,7 +23,7 @@ extern "C" int CollisionGroup_SphereCast(
                     best = hit;
                 }
             } else {
-                int r = CollisionData_SphereCast(s->data, a, m, s->useGrid, &hit, &n, id, 0, rad);
+                int r = CollisionData_SphereCast(s->data, a, m, s->useGrid, &hit, &n, (int)id, 0, rad);
                 if (r && best.w <= hit.w) {
                     ret = r;
                     if (on)

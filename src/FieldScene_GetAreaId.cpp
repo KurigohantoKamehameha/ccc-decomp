@@ -1,6 +1,6 @@
 #include "game/field_scene.h"
 
-extern "C" int FieldScene_GetAreaId(FieldScene *s)
+extern "C" int FieldScene_GetAreaId(FieldScene *fieldScene)
 {
-    return s->areaId;
+    return fieldScene->areaId;
 }

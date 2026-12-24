@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/layout.h"
+struct EquipMenu;
 
 extern "C" {
 extern int EquipMenu_LoadPack_method;
@@ -19,8 +20,9 @@ int Task_SetPriority(...);
 int __vec_new(...);
 int EquipMenuState_Ctor(...);
 
-int EquipMenu_Ctor(int param_1, unsigned int param_2, unsigned int param_3)
+int EquipMenu_Ctor(EquipMenu *equipMenu, unsigned int param_2, unsigned int param_3)
 {
+    int param_1 = (int)equipMenu;
     int iVar1;
 
     Task_Ctor((void *)param_1, 0);

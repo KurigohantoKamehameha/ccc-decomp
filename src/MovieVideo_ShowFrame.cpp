@@ -7,16 +7,16 @@ void sceGuSync(int, int);
 int MovieSync_WaitVblank(int);
 void Gfx_SwapBuffers(void);
 
-int MovieVideo_ShowFrame(MovieVideo *m)
+int MovieVideo_ShowFrame(MovieVideo *movieVideo)
 {
-    if (MovieVideo_GetMode(m) == 1 || MovieVideo_GetMode(m) == 0xFF) {
-        Movie_ConvertFrame(m, ((int *)m->frames)[m->readIndex]);
+    if (MovieVideo_GetMode(movieVideo) == 1 || MovieVideo_GetMode(movieVideo) == 0xFF) {
+        Movie_ConvertFrame(movieVideo, ((int *)movieVideo->frames)[movieVideo->readIndex]);
         sceGuSync(0, 0);
-        m->readIndex = (m->readIndex + 1) % m->frameCount;
-        MovieSync_WaitVblank(m->thread);
+        movieVideo->readIndex = (movieVideo->readIndex + 1) % movieVideo->frameCount;
+        MovieSync_WaitVblank(movieVideo->thread);
         Gfx_SwapBuffers();
     } else {
-        m->readIndex = (m->readIndex + 1) % m->frameCount;
+        movieVideo->readIndex = (movieVideo->readIndex + 1) % movieVideo->frameCount;
     }
     return 0;
 }

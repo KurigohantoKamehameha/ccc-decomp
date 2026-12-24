@@ -8,7 +8,6 @@ void Script_Release(unsigned int *param_1);
 void FieldEffect_DeleteEventEffects(void);
 
 void Event_Close(void)
-
 {
     if (g_Event != 0) {
         FieldEffect_DeleteEventEffects();

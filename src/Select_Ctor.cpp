@@ -6,7 +6,6 @@ extern int Select_vtable;
 unsigned int Layout_Ctor(Layout *param_1);
 
 int Select_Ctor(int param_1)
-
 {
     Task_Ctor((void *)param_1, 0);
     *(unsigned char **)(param_1 + 0x44) = (unsigned char *)&Select_vtable;

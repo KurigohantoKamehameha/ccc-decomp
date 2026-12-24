@@ -17,8 +17,9 @@ void *memset(void *, int, unsigned int);
 void FieldDirectory_Dtor(struct FieldDirectory *, int);
 extern char D_08A1FE04[1], D_08A1FE1C[1];
 
-void Field_ReleaseMapPak(struct O *o)
+void Field_ReleaseMapPak(void *oArg)
 {
+    O *o = (O *)oArg;
     char buf[0x100];
     struct FieldDirectory info;
     char buf2[0x80];

@@ -2,7 +2,7 @@
 
 extern "C" void PopupDialog_Update(void *);
 
-extern "C" void FieldDialog_Update(FieldDialog *s)
+extern "C" void FieldDialog_Update(FieldDialog *fieldDialog)
 {
-    PopupDialog_Update(s->popup);
+    PopupDialog_Update(fieldDialog->popup);
 }

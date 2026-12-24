@@ -58,46 +58,46 @@ void *memset(void *, int, int);
 void Surface_SetResource(void *, int);
 }
 
-extern "C" Obj *DungeonHud_Ctor(Obj *o)
+extern "C" void *DungeonHud_Ctor(void *o)
 {
     unsigned int i;
-    Task_Ctor(o, 0);
-    o->vptr = DungeonHud_vtable;
-    __vec_new(o->items, 3, 0x50, Surface_Ctor);
-    FileBuf_Ctor(o->file);
-    PopupDialog_CtorEx(o->messagePopup, 0, 1);
-    memset(o->minimapFlags, 0, 0xC);
-    o->f50 = 0;
-    memset(o->logText, -1, 0x1020);
-    memset(o->logSpeakers, -1, 0x80);
-    memset(o->logFaces, 0, 0x80);
-    memset(o->lines, 0, 0x102);
-    memset(o->logVoices, -1, 0x80);
-    o->flags = 0;
-    o->logWrite = 0;
-    o->logLineTime = 0;
-    o->lineVisible = 0;
-    o->logCount = 0;
-    o->lineSpeaker = 0;
-    o->lineFace = 0;
-    o->lineIndex = 0;
-    o->lineCount = 0;
-    o->lineTime = -1;
-    o->lineTimer = -1;
-    o->f2734 = -1;
-    memset(o->message, 0, 0x1020);
-    memset(o->messageIds, -1, 0x80);
-    memset(o->currentMessage, 0, 0x81);
-    o->currentMessageId = -1;
-    o->messageWrite = 0;
-    o->messageTimer = 0;
-    o->state = 0;
-    o->messageCount = 0;
-    o->f26A8 = 0;
-    o->messageSide = 0;
-    o->visible = true;
+    Task_Ctor((Obj *)o, 0);
+    ((Obj *)o)->vptr = DungeonHud_vtable;
+    __vec_new(((Obj *)o)->items, 3, 0x50, Surface_Ctor);
+    FileBuf_Ctor(((Obj *)o)->file);
+    PopupDialog_CtorEx(((Obj *)o)->messagePopup, 0, 1);
+    memset(((Obj *)o)->minimapFlags, 0, 0xC);
+    ((Obj *)o)->f50 = 0;
+    memset(((Obj *)o)->logText, -1, 0x1020);
+    memset(((Obj *)o)->logSpeakers, -1, 0x80);
+    memset(((Obj *)o)->logFaces, 0, 0x80);
+    memset(((Obj *)o)->lines, 0, 0x102);
+    memset(((Obj *)o)->logVoices, -1, 0x80);
+    ((Obj *)o)->flags = 0;
+    ((Obj *)o)->logWrite = 0;
+    ((Obj *)o)->logLineTime = 0;
+    ((Obj *)o)->lineVisible = 0;
+    ((Obj *)o)->logCount = 0;
+    ((Obj *)o)->lineSpeaker = 0;
+    ((Obj *)o)->lineFace = 0;
+    ((Obj *)o)->lineIndex = 0;
+    ((Obj *)o)->lineCount = 0;
+    ((Obj *)o)->lineTime = -1;
+    ((Obj *)o)->lineTimer = -1;
+    ((Obj *)o)->f2734 = -1;
+    memset(((Obj *)o)->message, 0, 0x1020);
+    memset(((Obj *)o)->messageIds, -1, 0x80);
+    memset(((Obj *)o)->currentMessage, 0, 0x81);
+    ((Obj *)o)->currentMessageId = -1;
+    ((Obj *)o)->messageWrite = 0;
+    ((Obj *)o)->messageTimer = 0;
+    ((Obj *)o)->state = 0;
+    ((Obj *)o)->messageCount = 0;
+    ((Obj *)o)->f26A8 = 0;
+    ((Obj *)o)->messageSide = 0;
+    ((Obj *)o)->visible = true;
     for (i = 0; i < 3; i++) {
-        Surface *it = &o->items[i];
+        Surface *it = &((Obj *)o)->items[i];
         Vec2W p;
         p.x = 0.0f;
         p.y = 0.0f;
@@ -106,5 +106,5 @@ extern "C" Obj *DungeonHud_Ctor(Obj *o)
         Surface_SetResource(it, 0x100014);
         it->enabled = 1;
     }
-    return o;
+    return ((Obj *)o);
 }

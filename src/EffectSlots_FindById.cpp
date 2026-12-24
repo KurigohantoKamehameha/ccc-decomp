@@ -5,7 +5,7 @@ extern "C" {
 #endif
 extern int g_EffectSlots;
 
-void *EffectSlots_FindById(int arg0)
+void *EffectSlots_FindById(int arg0, int arg1, int arg2, int arg3)
 {
     int *var_a1;
     int var_a2;

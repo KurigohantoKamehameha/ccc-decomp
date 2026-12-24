@@ -12,11 +12,11 @@ void *Heap_Get(int);
 void Heap_FreeOrFail(void *, void *);
 void EffectHeap_Free(void *);
 
-void EffectModel_Delete(struct EffectModel *h)
+void EffectModel_Delete(EffectModel *effectModel)
 {
-    if (h) {
-        if (((struct UvAnimData *)h->uvAnim)) {
-            struct UvAnimData *c = ((struct UvAnimData *)h->uvAnim);
+    if (effectModel) {
+        if (((struct UvAnimData *)effectModel->uvAnim)) {
+            struct UvAnimData *c = ((struct UvAnimData *)effectModel->uvAnim);
             c->vtable = FileBuffer_vtable;
             if (c->data) {
                 c->data = 0;
@@ -25,20 +25,20 @@ void EffectModel_Delete(struct EffectModel *h)
             UvAnimData_Dtor(c, 0);
             Heap_FreeOrFail(Heap_Get(3), c);
         }
-        if (((struct Motion *)h->motion)) {
-            struct Motion *b = ((struct Motion *)h->motion);
+        if (((struct Motion *)effectModel->motion)) {
+            struct Motion *b = ((struct Motion *)effectModel->motion);
             if (b->data)
                 b->data = 0;
             Motion_Dtor(b, 0);
             Heap_FreeOrFail(Heap_Get(3), b);
         }
-        struct Model *a = ((struct Model *)h->model);
+        struct Model *a = ((struct Model *)effectModel->model);
         if (a) {
             a->data = 0;
             Model_Dtor(a, 0);
             Heap_FreeOrFail(Heap_Get(3), a);
         }
-        EffectHeap_Free(h);
+        EffectHeap_Free(effectModel);
     }
 }
 }

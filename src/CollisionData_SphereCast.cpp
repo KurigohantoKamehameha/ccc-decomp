@@ -66,35 +66,34 @@ inline void Xform(Vec3WA *v, const M4 *m)
     }
 }
 
-extern "C" CollisionTriangle *CollisionData_SphereCast(
-    CollisionMesh *m, Vec3WA *a, int mask, int grid, Vec4A *out, Vec3WA *on, int *count, M4 *xf, float rad)
+extern "C" CollisionTriangle *CollisionData_SphereCast(CollisionMesh *collisionMesh, Vec3WA *a, int mask, int grid, Vec4A *out, Vec3WA *on, int *count, Mat4 *xf, float rad)
 {
     Vec4A hit;
     Vec3WA tri[3];
     int j;
     int mode = 2;
-    Vec3WA *verts = ((Vec3WA *)m->vertices);
+    Vec3WA *verts = ((Vec3WA *)collisionMesh->vertices);
     CollisionTriangle *ret = 0;
     out->w = -99999.9f;
     if (grid) {
-        int cx = (int)(a->x - m->originX) / 3;
-        int cz = (int)(a->z - m->originZ) / 3;
+        int cx = (int)(a->x - collisionMesh->originX) / 3;
+        int cz = (int)(a->z - collisionMesh->originZ) / 3;
         for (int k = 0; k < 9; k++) {
             int x = cx + D_08A29840[k].x;
             int z = cz + D_08A29840[k].z;
-            if (x >= 0 && x <= m->width - 1 && z >= 0 && z <= m->depth - 1) {
-                Cell *cell = &((Cell *)m->cells)[z * m->width + cx + D_08A29840[k].x];
+            if (x >= 0 && x <= collisionMesh->width - 1 && z >= 0 && z <= collisionMesh->depth - 1) {
+                Cell *cell = &((Cell *)collisionMesh->cells)[z * collisionMesh->width + cx + D_08A29840[k].x];
                 for (j = 0; j < cell->n; j++) {
-                    CollisionTriangle *t = &((CollisionTriangle *)m->triangles)[cell->tris[j]];
+                    CollisionTriangle *t = &((CollisionTriangle *)collisionMesh->triangles)[cell->tris[j]];
                     Vec3WA n, cr, e, f;
-                    if ((((Group *)m->groups)[t->group].attrs[t->attributes] & mask) == mask || !mask) {
+                    if ((((Group *)collisionMesh->groups)[t->group].attrs[t->attributes] & mask) == mask || !mask) {
                         tri[0] = verts[t->vertices[0]];
                         tri[1] = verts[t->vertices[1]];
                         tri[2] = verts[t->vertices[2]];
-                        n = ((Vec3WA *)m->normals)[cell->tris[j]];
+                        n = ((Vec3WA *)collisionMesh->normals)[cell->tris[j]];
                         if (xf) {
                             for (int i = 0; i < 3; i++)
-                                Xform(&tri[i], xf);
+                                Xform(&tri[i], (const M4 *)xf);
                             Sub(e, tri[0], tri[1]);
                             Vec3WA *pe = &e;
                             Sub(f, tri[0], tri[2]);
@@ -130,17 +129,17 @@ extern "C" CollisionTriangle *CollisionData_SphereCast(
             }
         }
     } else {
-        for (j = 0; j < m->triCount; j++) {
-            CollisionTriangle *t = &((CollisionTriangle *)m->triangles)[j];
+        for (j = 0; j < collisionMesh->triCount; j++) {
+            CollisionTriangle *t = &((CollisionTriangle *)collisionMesh->triangles)[j];
             Vec3WA n, cr, e, f;
-            if ((((Group *)m->groups)[t->group].attrs[t->attributes] & mask) == mask || !mask) {
+            if ((((Group *)collisionMesh->groups)[t->group].attrs[t->attributes] & mask) == mask || !mask) {
                 tri[0] = verts[t->vertices[0]];
                 tri[1] = verts[t->vertices[1]];
                 tri[2] = verts[t->vertices[2]];
-                n = ((Vec3WA *)m->normals)[j];
+                n = ((Vec3WA *)collisionMesh->normals)[j];
                 if (xf) {
                     for (int i = 0; i < 3; i++)
-                        Xform(&tri[i], xf);
+                        Xform(&tri[i], (const M4 *)xf);
                     Sub(e, tri[0], tri[1]);
                     Vec3WA *pe = &e;
                     Sub(f, tri[0], tri[2]);

@@ -30,7 +30,7 @@ int SoundSystem_Init(void);
 void List_ClearNoFail_089A51C0(struct SoundView *);
 extern char g_SoundChannelStarted[2];
 
-void Sound_Init(struct SoundView *s)
+void Sound_Init(SoundView *s)
 {
     int i;
     SoundSystem_Init();

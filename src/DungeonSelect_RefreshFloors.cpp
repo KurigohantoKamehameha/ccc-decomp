@@ -3,7 +3,8 @@
 #include "game/layout.h"
 
 extern "C" {
-typedef struct {
+typedef struct Ent
+{
     int a;
     int b;
 } Ent;

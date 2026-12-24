@@ -4,13 +4,15 @@
 extern "C" {
 typedef struct Camera Camera;
 
-typedef struct {
+typedef struct Display
+{
     unsigned int flags;
     char pad04[0x140];
     unsigned char alpha;
 } Display;
 
-typedef struct {
+typedef struct BattleOwner
+{
     char pad00[0x3F0];
     Display display;
 } BattleOwner;
@@ -59,7 +61,7 @@ extern void List_ClearNoFail_0899F9B8(int *);
 extern void List_ClearNoFail_0899FA18(int *);
 extern void List_ClearNoFail_0899FA78(int *);
 
-void BattleUnit_ClearEvents(BattleUnit *action)
+void BattleUnit_ClearEvents(BattleUnit *action, int arg1)
 {
     BattleUnit_ReleaseHougu(action);
     List_ClearNoFail_0899EFF8(&action->pendingEntries);

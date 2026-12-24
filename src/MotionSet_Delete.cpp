@@ -2,11 +2,11 @@
 #include "game/protos.h"
 #include "game/motion_set.h"
 
-extern "C" void MotionSet_Delete(MotionSet *o)
+extern "C" void MotionSet_Delete(MotionSet *motionSet)
 {
-    if (o) {
-        if (o->paks)
-            Mem_FreeHeap3(o->paks);
-        Mem_Free(o);
+    if (motionSet) {
+        if (motionSet->paks)
+            Mem_FreeHeap3(motionSet->paks);
+        Mem_Free(motionSet);
     }
 }

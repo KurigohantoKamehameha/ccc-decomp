@@ -15,21 +15,21 @@ X *EmitterPool_Get(int);
 void Emitter_Update(X *, float);
 void EffectTrack_FreeEmitter(EffectTrack *, int);
 
-void EffectTrack_UpdateEmitters(EffectTrack *o, float t)
+void EffectTrack_UpdateEmitters(EffectTrack *effectTrack, float t)
 {
     int i;
     for (i = 0; i < 32; i++) {
-        X *x = EmitterPool_Get(o->emitterIds[i]);
+        X *x = EmitterPool_Get(effectTrack->emitterIds[i]);
         if (x == 0)
             continue;
-        if ((o->flags & 4) && x->parentEmitter < 0) {
+        if ((effectTrack->flags & 4) && x->parentEmitter < 0) {
             x->b1 = 0;
             x->endTime = x->time;
             x->b0 = 0;
         }
         Emitter_Update(x, t);
         if (x->b2)
-            EffectTrack_FreeEmitter(o, i);
+            EffectTrack_FreeEmitter(effectTrack, i);
     }
 }
 }

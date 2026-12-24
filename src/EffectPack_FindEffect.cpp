@@ -8,16 +8,16 @@ struct P {
 extern "C" int strlen(const char *);
 extern "C" int strncasecmp(const char *, const char *, int);
 
-extern "C" int EffectPack_FindEffect(EffectPack *e, const char *s)
+extern "C" int EffectPack_FindEffect(EffectPack *effectPack, const char *s)
 {
-    int n = e->effectCount;
+    int n = effectPack->effectCount;
     int len = strlen(s);
-    if (!e->id || !n || !s)
+    if (!effectPack->id || !n || !s)
         return 0;
     for (int i = 0; i < n; i++) {
-        const char *nm = ((P *)e->effects)[i].name;
+        const char *nm = ((P *)effectPack->effects)[i].name;
         if (nm && strncasecmp(s, nm, len) == 0)
-            return ((P *)e->effects)[i].val;
+            return ((P *)effectPack->effects)[i].val;
     }
     return 0;
 }

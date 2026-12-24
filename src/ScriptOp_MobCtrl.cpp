@@ -5,7 +5,8 @@
 #include "game/mob.h"
 
 extern "C" {
-typedef struct {
+typedef struct Res
+{
     char p[0x84];
     int count;
 } Res;

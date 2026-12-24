@@ -3,7 +3,6 @@ int *EffectHeap_New(int param_1);
 unsigned char *sceVfpuMemset(unsigned char *param_1, unsigned int param_2, unsigned int param_3);
 
 void EffectList_Create(unsigned int *param_1, int param_2)
-
 {
     unsigned int uVar1;
 

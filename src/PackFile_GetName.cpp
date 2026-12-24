@@ -1,8 +1,10 @@
+struct ObjFilePack;
 extern "C" unsigned int PackFile_GetCount(unsigned int **pp);
 extern "C" int PackFile_HasNames(unsigned int **pp);
 
-extern "C" char *PackFile_GetName(unsigned int **pp, int i)
+extern "C" char *PackFile_GetName(ObjFilePack *objFilePack, int i)
 {
+    unsigned int **pp = (unsigned int **)objFilePack;
     unsigned int *hdr = *pp;
     int j;
     int n;

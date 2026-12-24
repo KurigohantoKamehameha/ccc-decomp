@@ -1,8 +1,8 @@
 #include "game/gfx_cmds.h"
 extern "C" void sceGuScissor(int, int, int, int);
 
-extern "C" int GfxCmd_RunScissor(GfxRectCmd *r)
+extern "C" int GfxCmd_RunScissor(GfxRectCmd *gfxRectCmd)
 {
-    sceGuScissor(r->x0, r->y0, r->x1 - r->x0, r->y1 - r->y0);
+    sceGuScissor(gfxRectCmd->x0, gfxRectCmd->y0, gfxRectCmd->x1 - gfxRectCmd->x0, gfxRectCmd->y1 - gfxRectCmd->y0);
     return 1;
 }

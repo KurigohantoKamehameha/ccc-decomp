@@ -7,7 +7,6 @@ void sceGuSetAllStatus(unsigned int param_1);
 void sceGuSetMatrix(unsigned int param_1, unsigned int param_2);
 
 void EffectRender_End(void)
-
 {
     unsigned int uVar1;
     unsigned char auStack_90[64];

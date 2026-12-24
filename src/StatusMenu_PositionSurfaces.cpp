@@ -80,27 +80,27 @@ inline void Alpha3(Surf *s, int c)
                (s->color & 0xFF);
 }
 
-void StatusMenu_PositionSurfaces(S *s)
+void StatusMenu_PositionSurfaces(S *statusMenu)
 {
-    Layout *l = (Layout *)s->lay;
+    Layout *l = (Layout *)statusMenu->lay;
     V a;
     Layout_GetPartPos(l, Layout_FindPart(l, g_StatusMenuPositionSurfacesShar32x3200Part), &a);
     Color c = Layout_GetPartColorNamed(l, g_StatusMenuPositionSurfacesShar32x3200Part);
     for (int i = 0; i < 10; i++)
-        Alpha(&s->a[i], c.word);
-    Alpha3(&s->b, c.word);
-    Alpha3(&s->c, c.word);
+        Alpha(&statusMenu->a[i], c.word);
+    Alpha3(&statusMenu->b, c.word);
+    Alpha3(&statusMenu->c, c.word);
     Vec2WA p;
     p.x = a.x + 36.0f + g_LayoutTextOffsetY;
     p.y = a.y + 129.0f;
     V q;
     Layout_GetPartPos(l, Layout_FindPart(l, g_StatusMenuPositionSurfacesStBg01Part), &q);
-    bool last = s->row == 5;
+    bool last = statusMenu->row == 5;
     V r;
     Layout_GetPartPos(l, Layout_FindPart(l, g_StatusMenuPositionSurfacesSharCsr00Part), &r);
     if (!last) {
         Vec2WA off;
-        float x = s->column, y = s->row;
+        float x = statusMenu->column, y = statusMenu->row;
         off.x = x * 217.0f;
         off.y = y * 21.0f;
         (Vec2WA &)r = Add(r, off);
@@ -111,8 +111,8 @@ void StatusMenu_PositionSurfaces(S *s)
         Layout_ShowPartNamed(l, g_StatusMenuPositionSurfacesShar32x3201Part, 0);
         Layout_ShowPartNamed(l, g_StatusMenuPositionSurfacesShar32x3202Part, 1);
     }
-    Layout_SetAllPartOffsets(&s->ind, &r);
-    MenuIndicator_Update(&s->ind);
-    s->ind.Tint(c);
+    Layout_SetAllPartOffsets(&statusMenu->ind, &r);
+    MenuIndicator_Update(&statusMenu->ind);
+    statusMenu->ind.Tint(c);
 }
 }

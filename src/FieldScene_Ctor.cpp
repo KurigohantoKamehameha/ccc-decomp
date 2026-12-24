@@ -5,44 +5,44 @@
 extern "C" {
 extern void *FieldScene_vtable[];
 
-FieldScene *FieldScene_Ctor(FieldScene *o, unsigned char k)
+FieldScene *FieldScene_Ctor(FieldScene *fieldScene, unsigned char k)
 {
     int i;
-    Task_Ctor(o, 0);
-    o->vtable = FieldScene_vtable;
-    o->flags = 0;
-    o->state = 0;
-    o->areaId = -1;
-    o->pointTable = 0;
-    o->pointNames = 0;
-    o->scriptTable = 0;
-    o->subScript = -1;
-    o->redEnemyWins = 0;
-    o->screenTask = 0;
-    Script_Init(&o->script);
-    o->battle.outcome = 0;
-    o->battle.actionCount = 0;
-    o->battle.perfectFlags = 0;
-    o->battle.battleId = -1;
-    o->battle.flags = 0;
+    Task_Ctor(fieldScene, 0);
+    fieldScene->vtable = FieldScene_vtable;
+    fieldScene->flags = 0;
+    fieldScene->state = 0;
+    fieldScene->areaId = -1;
+    fieldScene->pointTable = 0;
+    fieldScene->pointNames = 0;
+    fieldScene->scriptTable = 0;
+    fieldScene->subScript = -1;
+    fieldScene->redEnemyWins = 0;
+    fieldScene->screenTask = 0;
+    Script_Init(&fieldScene->script);
+    fieldScene->battle.outcome = 0;
+    fieldScene->battle.actionCount = 0;
+    fieldScene->battle.perfectFlags = 0;
+    fieldScene->battle.battleId = -1;
+    fieldScene->battle.flags = 0;
     for (i = 0; i < 4; i++) {
-        o->battle.slotIds[i] = -1;
-        o->battle.paramIds[i] = -1;
-        o->battle.unitParams[i] = 0;
-        o->battle.f38[i] = -1;
-        o->battle.modelVariants[i] = 1;
-        o->battle.costumes[i] = -1;
-        o->battle.paramOffsets[i] = 0;
+        fieldScene->battle.slotIds[i] = -1;
+        fieldScene->battle.paramIds[i] = -1;
+        fieldScene->battle.unitParams[i] = 0;
+        fieldScene->battle.f38[i] = -1;
+        fieldScene->battle.modelVariants[i] = 1;
+        fieldScene->battle.costumes[i] = -1;
+        fieldScene->battle.paramOffsets[i] = 0;
     }
-    o->battle.battleArea = 0x82;
-    o->battle.turnLimit = 0;
-    o->f1EC = 0;
-    o->skipNext = k;
-    o->padToggle = 0;
-    o->fadeOutFrames = 0;
-    o->fadeInFrames = 0;
-    o->whiteFade = 0;
-    o->scriptFlag = 0;
-    return o;
+    fieldScene->battle.battleArea = 0x82;
+    fieldScene->battle.turnLimit = 0;
+    fieldScene->f1EC = 0;
+    fieldScene->skipNext = k;
+    fieldScene->padToggle = 0;
+    fieldScene->fadeOutFrames = 0;
+    fieldScene->fadeInFrames = 0;
+    fieldScene->whiteFade = 0;
+    fieldScene->scriptFlag = 0;
+    return fieldScene;
 }
 }

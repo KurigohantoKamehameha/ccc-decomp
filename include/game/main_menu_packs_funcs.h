@@ -1,0 +1,26 @@
+#ifndef GAME_MAIN_MENU_PACKS_FUNCS_H
+#define GAME_MAIN_MENU_PACKS_FUNCS_H
+
+struct CharacterAssets;
+
+extern "C" {
+bool MainMenuPacks_Create(void);
+void *MainMenuPacks_Ctor(CharacterAssets *assets);
+void MainMenuPacks_Delete(void);
+void MainMenuPacks_Dtor(void *p, int flag);
+int MainMenuPacks_GetPartnerId(CharacterAssets *assets);
+int MainMenuPacks_GetPartnerImage(void);
+int MainMenuPacks_GetPlayerId(CharacterAssets *assets);
+int MainMenuPacks_GetPlayerImage(void);
+int MainMenuPacks_IsLoaded(void);
+int MainMenuPacks_IsReady(CharacterAssets *assets);
+void MainMenuPacks_Poll(int assets, int b, int c, int d);
+void MainMenuPacks_Release(void);
+int MainMenuPacks_Request(void);
+int MainMenuPacks_StartLoad(CharacterAssets *assets);
+void MainMenuPacks_Unload(CharacterAssets *assets);
+void MainMenuPacks_Update(void);
+void MainMenuPacks_UpdateLoad(CharacterAssets *assets);
+}
+
+#endif

@@ -11,7 +11,7 @@ struct H {
     static void *operator new(unsigned n, int k) { return Heap3_NewTagged(n, k); }
 };
 
-extern "C" H *PackFile_Load(void *a, int b, void *c, int d, void *e, int f, unsigned char tmp)
+extern "C" void *PackFile_Load(const char *a, int b, void *c, int d, void *e, int f, unsigned char tmp)
 {
     H *h;
     if (tmp)
@@ -19,7 +19,7 @@ extern "C" H *PackFile_Load(void *a, int b, void *c, int d, void *e, int f, unsi
     else
         h = new H;
     if (h) {
-        h->p = File_Load(a, b, (int)(c), d, (int)(e), f);
+        h->p = File_Load((void *)a, b, (int)(c), d, (int)(e), f);
         if (h->p)
             return h;
         Mem_Free(h);

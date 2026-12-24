@@ -1,7 +1,8 @@
+struct NameEntry;
 extern "C" {
 extern char s_tab_font00[1], s_tab_font01[1], s_tab_font02[1], s_tab_font03[1], s_tab_font04[1];
 
-char *NameEntry_GetTabPart(void *o, int i)
+char *NameEntry_GetTabPart(NameEntry *nameEntry, int i)
 {
     char *r = 0;
     switch (i) {

@@ -64,11 +64,11 @@ void Vfpu_Mat4TransformVec4(Vec4A *, void *, Vec4A *);
 void Gfx_DrawTiledImage(TexColorVertex *, int, int, int, int, int, float, float);
 void Gfx_DrawPoly(TexColorVertex *, int, int, int, int, int, float, float);
 
-void RenderTask_Draw(MobLayout *c, Elem *e)
+void RenderTask_Draw(MobLayout *mobLayout, Elem *e)
 {
     int r = 0;
     if (e->cb != -1)
-        r = D_08A2A178[e->cb & 0xFFFF](c, e);
+        r = D_08A2A178[e->cb & 0xFFFF](mobLayout, e);
     if (!r) {
         Vec4A v;
         Mat m;
@@ -135,9 +135,9 @@ void RenderTask_Draw(MobLayout *c, Elem *e)
                 vt[3].u = img->width;
                 vt[3].v = img->height;
                 if (((Tex *)img->texture) && (((Tex *)img->texture)->sub->flags & 1))
-                    Gfx_DrawTiledImage(vt, e->blend, e->flip, e->icon, c->layer, e->priority, 0.0f, 0.0f);
+                    Gfx_DrawTiledImage(vt, e->blend, e->flip, e->icon, mobLayout->layer, e->priority, 0.0f, 0.0f);
                 else
-                    Gfx_DrawPoly(vt, e->blend, e->flip, e->icon, c->layer, e->priority, 0.0f, 0.0f);
+                    Gfx_DrawPoly(vt, e->blend, e->flip, e->icon, mobLayout->layer, e->priority, 0.0f, 0.0f);
             }
         }
     }

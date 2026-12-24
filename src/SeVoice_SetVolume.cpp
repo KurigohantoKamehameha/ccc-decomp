@@ -8,7 +8,6 @@ int func_0899B81C(...);
 int func_0899B93C(...);
 
 void SeVoice_SetVolume(int param_1, unsigned int param_2)
-
 {
     int iVar1;
 

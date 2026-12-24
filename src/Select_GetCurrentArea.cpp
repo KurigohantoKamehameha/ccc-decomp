@@ -1,7 +1,8 @@
 #include "game/save.h"
+struct Select;
 
 extern "C" {
-int Select_GetCurrentArea(void)
+int Select_GetCurrentArea(Select *select)
 {
     switch (g_GameState.area) {
     case 0x19:

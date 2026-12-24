@@ -49,7 +49,7 @@ void At3_SetVolume(int, int);
 void Sound_StopAt3(int);
 }
 
-extern "C" int Sound_PlayVoice(struct SoundView *s, int id, int ch, unsigned char resume, int fade, int vol)
+extern "C" int Sound_PlayVoice(SoundView *s, int id, int ch, unsigned char resume, int fade, int vol)
 {
     if (id < 0 || id >= 0x32F6)
         return 0x270F;

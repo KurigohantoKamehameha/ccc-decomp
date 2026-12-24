@@ -12,10 +12,10 @@ void sceGuTexFilter(int, int);
 int UvAnimData_GetMatrix(int, int, float *, float);
 void Model_DrawLists(Model *);
 
-void EffectModel_Draw(EffectModel *x)
+void EffectModel_Draw(EffectModel *effectModel)
 {
-    if (x->visible) {
-        Model *y = (Model *)x->model;
+    if (effectModel->visible) {
+        Model *y = (Model *)effectModel->model;
         int st = sceGuGetAllStatus();
         float m[16];
         if (y->alpha / 255.0f == 1.0f) {

@@ -4,7 +4,8 @@
 #include "game/game_flags.h"
 extern "C" {
 
-typedef struct {
+typedef struct Scene
+{
     char pad00[0x48];
     unsigned int flags;
     int state;
@@ -31,7 +32,8 @@ typedef struct {
     int battleArea;
 } Scene;
 
-typedef struct {
+typedef struct GameState
+{
     int pauseMode;
     unsigned int flags;
     int nextArea;
@@ -45,7 +47,8 @@ typedef struct {
     int screenParams[3];
 } GameState;
 
-typedef struct {
+typedef struct Save
+{
     char pad00[0x64];
     int checkpointArea;
     char pad68[0xC5E];

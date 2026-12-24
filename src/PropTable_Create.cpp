@@ -5,7 +5,7 @@ int memset(int, int, int);
 extern int g_PropModels;
 extern int g_PropCount;
 
-int PropTable_Create(int arg0)
+int PropTable_Create(int arg0, int arg1, int arg2, int arg3)
 {
     int temp_s1;
     int new_var2;

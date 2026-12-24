@@ -54,84 +54,84 @@ inline void Blink(DungeonMenu *s, int dir)
     }
 }
 
-void DungeonMenu_UpdateItemList(DungeonMenu *s)
+void DungeonMenu_UpdateItemList(DungeonMenu *dungeonMenu)
 {
-    switch (s->listStep) {
+    switch (dungeonMenu->listStep) {
     case 10:
-        if (s->itemCount) {
+        if (dungeonMenu->itemCount) {
             int dir = 0;
-            int old = s->itemRow;
+            int old = dungeonMenu->itemRow;
             if (!Held(2) && !Held(4))
-                s->scrollFlags &= ~1;
+                dungeonMenu->scrollFlags &= ~1;
             if (Hit(9)) {
-                if (!DungeonMenu_CanUseItem(s)) {
+                if (!DungeonMenu_CanUseItem(dungeonMenu)) {
                     Play(7, true);
                 } else {
                     Play(3, false);
-                    s->listStep = 30;
+                    dungeonMenu->listStep = 30;
                 }
             } else if (Pad_IsFastRepeat(&g_Pad, 2)) {
-                int fl = s->scrollFlags;
-                s->itemRow--;
+                int fl = dungeonMenu->scrollFlags;
+                dungeonMenu->itemRow--;
                 int nf = 1 | fl;
-                if (s->itemRow <= -1) {
+                if (dungeonMenu->itemRow <= -1) {
                     if (fl & 1) {
-                        s->itemRow = 0;
-                        s->itemCursor = 0;
+                        dungeonMenu->itemRow = 0;
+                        dungeonMenu->itemCursor = 0;
                     } else {
-                        s->itemRow = s->itemCount - 1;
-                        s->itemCursor = s->visibleItems - 1;
+                        dungeonMenu->itemRow = dungeonMenu->itemCount - 1;
+                        dungeonMenu->itemCursor = dungeonMenu->visibleItems - 1;
                     }
                 } else {
-                    s->itemCursor--;
-                    if (s->itemRow <= 0) {
-                        s->itemRow = 0;
-                        s->itemCursor = 0;
+                    dungeonMenu->itemCursor--;
+                    if (dungeonMenu->itemRow <= 0) {
+                        dungeonMenu->itemRow = 0;
+                        dungeonMenu->itemCursor = 0;
                     } else {
-                        s->itemCursor = s->itemCursor < 1 ? 1 : s->itemCursor;
+                        dungeonMenu->itemCursor = dungeonMenu->itemCursor < 1 ? 1 : dungeonMenu->itemCursor;
                     }
                 }
-                s->scrollFlags = nf;
+                dungeonMenu->scrollFlags = nf;
                 dir = -1;
             } else if (Pad_IsFastRepeat(&g_Pad, 4)) {
-                s->itemRow++;
-                bool ov = s->itemRow >= s->itemCount;
-                int nf = s->scrollFlags | 1;
-                if (s->itemRow >= s->itemCount) {
-                    if (s->scrollFlags & 1) {
-                        s->itemRow = s->itemCount - 1;
-                        s->itemCursor = s->visibleItems - 1;
+                dungeonMenu->itemRow++;
+                bool ov = dungeonMenu->itemRow >= dungeonMenu->itemCount;
+                int nf = dungeonMenu->scrollFlags | 1;
+                if (dungeonMenu->itemRow >= dungeonMenu->itemCount) {
+                    if (dungeonMenu->scrollFlags & 1) {
+                        dungeonMenu->itemRow = dungeonMenu->itemCount - 1;
+                        dungeonMenu->itemCursor = dungeonMenu->visibleItems - 1;
                     } else {
-                        s->itemRow = 0;
-                        s->itemCursor = 0;
+                        dungeonMenu->itemRow = 0;
+                        dungeonMenu->itemCursor = 0;
                     }
                 } else {
-                    s->itemCursor++;
-                    if (s->itemRow >= s->itemCount - 1) {
-                        s->itemRow = s->itemCount - 1;
-                        s->itemCursor = s->visibleItems - 1;
-                    } else if (s->itemCursor >= s->visibleItems - 1) {
-                        s->itemCursor = s->visibleItems - 2;
+                    dungeonMenu->itemCursor++;
+                    if (dungeonMenu->itemRow >= dungeonMenu->itemCount - 1) {
+                        dungeonMenu->itemRow = dungeonMenu->itemCount - 1;
+                        dungeonMenu->itemCursor = dungeonMenu->visibleItems - 1;
+                    } else if (dungeonMenu->itemCursor >= dungeonMenu->visibleItems - 1) {
+                        dungeonMenu->itemCursor = dungeonMenu->visibleItems - 2;
                     }
                 }
-                s->scrollFlags = nf;
+                dungeonMenu->scrollFlags = nf;
                 dir = 1;
             }
-            if (dir && old != s->itemRow) {
-                Blink(s, dir);
+            if (dir && old != dungeonMenu->itemRow) {
+                Blink(dungeonMenu, dir);
                 Play(2, true);
-                DungeonMenu_ScrollList(s, s->itemCursor);
+                DungeonMenu_ScrollList(dungeonMenu, dungeonMenu->itemCursor);
             }
         } else if (Hit(9)) {
             Play(7, true);
         }
         break;
     case 30:
-        s->listStep = 31;
+        dungeonMenu->listStep = 31;
         break;
     case 31:
-        if (*((int *)s->mob) & 2) {
-            Item *item = Item_GetOwnedInCategory(s->itemRow, 1, 0);
+        if (*((int *)dungeonMenu->mob) & 2) {
+            Item *item = Item_GetOwnedInCategory(dungeonMenu->itemRow, 1, 0);
             int ok = 1;
             if (item) {
                 Actor *a = Actor_FindByKind(0);
@@ -151,7 +151,7 @@ void DungeonMenu_UpdateItemList(DungeonMenu *s)
                     Var_CountItemUse(1);
                 }
             }
-            DungeonMenu_Close(s);
+            DungeonMenu_Close(dungeonMenu);
         }
         break;
     }

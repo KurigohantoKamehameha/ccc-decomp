@@ -1,17 +1,20 @@
 #include "game/save.h"
 
 extern "C" {
-typedef struct {
+typedef struct First
+{
     short id;
     char pad[0x16];
 } First;
 
-typedef struct {
+typedef struct Servant
+{
     short id;
     char pad[0x6A];
 } Servant;
 
-typedef struct {
+typedef struct Other
+{
     short id;
     char pad[0x56];
 } Other;

@@ -4,7 +4,7 @@ extern "C" char Tutorial_vtable[1];
 extern "C" void *g_Tutorial;
 extern "C" void Tutorial_Unload(struct Tutorial *);
 
-extern "C" void Tutorial_Dtor(struct Tutorial *tutorial, int f)
+extern "C" void Tutorial_Dtor(Tutorial *tutorial, int f)
 {
     if (tutorial) {
         tutorial->vtable = Tutorial_vtable;

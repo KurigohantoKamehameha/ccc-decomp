@@ -14,25 +14,25 @@ struct Holder {
     }
 };
 
-extern "C" void EffectList_Destroy(EffectList *s)
+extern "C" void EffectList_Destroy(EffectList *effectList)
 {
     int i, off;
-    if (s->effects) {
+    if (effectList->effects) {
         i = 0;
-        if (i < s->count) {
+        if (i < effectList->count) {
             off = 0;
             do {
                 Holder h(off, i);
-                Effect_Release((Effect *)((char *)s->effects + off));
+                Effect_Release((Effect *)((char *)effectList->effects + off));
                 i = h.i;
                 off = h.off;
                 i++;
                 off += 0x170;
-            } while (i < s->count);
+            } while (i < effectList->count);
         }
-        if (s->effects) {
-            EffectHeap_Free(s->effects);
-            s->effects = 0;
+        if (effectList->effects) {
+            EffectHeap_Free(effectList->effects);
+            effectList->effects = 0;
         }
     }
 }

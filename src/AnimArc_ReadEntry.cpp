@@ -17,11 +17,11 @@ struct R8 {
     int w[6];
 };
 
-extern "C" int AnimArc_ReadEntry(Blk *b, R8 *r, B80 *out, int idx)
+extern "C" int AnimArc_ReadEntry(char *b, void *r, void *out, int idx)
 {
-    if (b && idx >= 0 && idx < r->n) {
-        B80 *blocks = b->b;
-        *out = blocks[idx];
+    if (((Blk *)b) && idx >= 0 && idx < ((R8 *)r)->n) {
+        B80 *blocks = ((Blk *)b)->b;
+        *((B80 *)out) = blocks[idx];
         return 1;
     }
     return 0;

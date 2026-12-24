@@ -21,43 +21,43 @@ void DungeonMenu_DrawTextAtPart(DungeonMenu *, Mob *, float, float, int, int, co
 void Number_Draw(Vec2A *, int, int, int, int, int, int);
 void Gfx_DrawSprite(float, float, float, float, float, int, int, int, int, int, int);
 
-void DungeonMenu_DrawSkillList(DungeonMenu *s)
+void DungeonMenu_DrawSkillList(DungeonMenu *dungeonMenu)
 {
     LayoutColor c;
     Vec2A t, p, q;
     int part, text;
     void *act = Actor_FindByKind(0);
-    int first = s->skillRow - s->skillCursor;
-    if (s->skillCount != 0) {
-        int n = s->skillCount < 7 ? s->skillCount : 7;
-        part = Mob_FindPart(((Mob *)s->mob)->layout, D_089BBAD4);
+    int first = dungeonMenu->skillRow - dungeonMenu->skillCursor;
+    if (dungeonMenu->skillCount != 0) {
+        int n = dungeonMenu->skillCount < 7 ? dungeonMenu->skillCount : 7;
+        part = Mob_FindPart(((Mob *)dungeonMenu->mob)->layout, D_089BBAD4);
         if (part == -1)
             return;
-        text = Mob_FindPart(((Mob *)s->mob)->layout, D_089BBB04);
+        text = Mob_FindPart(((Mob *)dungeonMenu->mob)->layout, D_089BBB04);
         if (text == -1)
             return;
-        c = Mob_GetPartColor(((Mob *)s->mob)->layout, text);
-        Mob_GetPartPos(((Mob *)s->mob)->layout, text, &t);
+        c = Mob_GetPartColor(((Mob *)dungeonMenu->mob)->layout, text);
+        Mob_GetPartPos(((Mob *)dungeonMenu->mob)->layout, text, &t);
         q.x = t.x;
         q.y = t.y;
-        int layer = Mob_GetPartPriority(((Mob *)s->mob)->layout, text);
-        text = Mob_FindPart(((Mob *)s->mob)->layout, D_089BBB0C);
+        int layer = Mob_GetPartPriority(((Mob *)dungeonMenu->mob)->layout, text);
+        text = Mob_FindPart(((Mob *)dungeonMenu->mob)->layout, D_089BBB0C);
         if (text == -1)
             return;
-        Mob_GetPartPos(((Mob *)s->mob)->layout, part, &t);
+        Mob_GetPartPos(((Mob *)dungeonMenu->mob)->layout, part, &t);
         p.x = t.x + 8.0f;
         p.y = t.y - 2.0f;
         Vec2A off;
         off.x = 0.0f;
         off.y = 0.0f;
-        LayoutMob_GetPartPosNamed(((Mob *)s->mob), D_089BBAE0, &off);
+        LayoutMob_GetPartPosNamed(((Mob *)dungeonMenu->mob), D_089BBAE0, &off);
         for (int i = 0; i < n; i++) {
             int col, col2;
             int idx = first + i;
             int id = Master_GetEquipSkill(act, idx, 1);
             int cost = Skill_GetMpCost(id, act, 0);
             int dy = 21 * i;
-            if (!DungeonMenu_CanUseSkill(s, idx)) {
+            if (!DungeonMenu_CanUseSkill(dungeonMenu, idx)) {
                 col = (c.rgba[3] << 24) | 0x808080;
                 col2 = col;
             } else if (Chara_GetMp(act) < cost) {
@@ -66,10 +66,10 @@ void DungeonMenu_DrawSkillList(DungeonMenu *s)
             } else {
                 col = (c.rgba[3] << 24) | 0xF0F0F0;
                 col2 = c.word;
-                if (i == s->skillCursor)
+                if (i == dungeonMenu->skillCursor)
                     col = (c.rgba[3] << 24) | 0x48300D;
             }
-            DungeonMenu_DrawTextAtPart(s, ((Mob *)s->mob), 0.0f, dy, 15, text, ChaData_Text0(id), col, 16);
+            DungeonMenu_DrawTextAtPart(dungeonMenu, ((Mob *)dungeonMenu->mob), 0.0f, dy, 15, text, ChaData_Text0(id), col, 16);
             Number_Draw(&p, cost, 1, 1, col, 1, 15);
             int res = 0x1090020;
             TexRef *img = TexBank_GetImage(res);
@@ -88,9 +88,9 @@ void DungeonMenu_DrawSkillList(DungeonMenu *s)
             p.y += 21.0f;
         }
     } else {
-        int e = Mob_FindPart(((Mob *)s->mob)->layout, D_089BBB0C);
+        int e = Mob_FindPart(((Mob *)dungeonMenu->mob)->layout, D_089BBB0C);
         if (e != -1)
-            DungeonMenu_DrawTextAtPart(s, ((Mob *)s->mob), 0.0f, 0.0f, 15, e, D_089A7898, 0xFFF0F0F0, 16);
+            DungeonMenu_DrawTextAtPart(dungeonMenu, ((Mob *)dungeonMenu->mob), 0.0f, 0.0f, 15, e, D_089A7898, 0xFFF0F0F0, 16);
     }
 }
 }

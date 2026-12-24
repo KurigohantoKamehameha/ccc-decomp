@@ -1,12 +1,12 @@
 #include "game/save_dialog.h"
 
-extern "C" int SaveDialog_GetResult(SaveDialog *a, bool raw)
+extern "C" int SaveDialog_GetResult(SaveDialog *saveDialog, bool raw)
 {
     int m;
     if (raw) {
-        m = a->result;
+        m = saveDialog->result;
     } else {
-        m = a->result == 2 ? a->cancelResult : a->result;
+        m = saveDialog->result == 2 ? saveDialog->cancelResult : saveDialog->result;
     }
     return m;
 }

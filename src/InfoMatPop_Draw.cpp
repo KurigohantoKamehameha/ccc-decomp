@@ -33,18 +33,18 @@ extern "C" void Layout_Draw(void *);
 extern "C" unsigned char *Chunk_Find(void *, int);
 extern "C" void Layout_DrawTextNamed(void *, char *, float *, unsigned char *, C *, int, int, int, int);
 
-extern "C" void InfoMatPop_Draw(O *o)
+extern "C" void InfoMatPop_Draw(void *o)
 {
-    if (o->phase != 4) {
+    if (((O *)o)->phase != 4) {
         int i;
         unsigned char *ch;
         C c;
-        Layout_Draw(o->layout);
-        for (i = 0; i < o->iconCount; i++)
-            o->b[i].v1();
-        ch = Chunk_Find(o->text, 0);
+        Layout_Draw(((O *)o)->layout);
+        for (i = 0; i < ((O *)o)->iconCount; i++)
+            ((O *)o)->b[i].v1();
+        ch = Chunk_Find(((O *)o)->text, 0);
         c.a = 0;
         c.b = g_LayoutTextOffsetY;
-        Layout_DrawTextNamed(o->layout, s_font_00_2, g_LayoutTextScale, ch, &c, 0, 3, -1, 0);
+        Layout_DrawTextNamed(((O *)o)->layout, s_font_00_2, g_LayoutTextScale, ch, &c, 0, 3, -1, 0);
     }
 }

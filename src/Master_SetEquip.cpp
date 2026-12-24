@@ -1,7 +1,8 @@
 #include "game/actor.h"
 
 extern "C" {
-typedef struct {
+typedef struct Param
+{
     char pad[0xA];
     short a, b, c, d;
 } Param;

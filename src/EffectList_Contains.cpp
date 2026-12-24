@@ -21,12 +21,12 @@ static inline int Ok(E *e)
     return r;
 }
 
-extern "C" int EffectList_Contains(G *g, E *p)
+extern "C" int EffectList_Contains(void *g, void *p)
 {
     int i;
-    if (g->tab) {
-        for (i = 0; i < g->n; i++) {
-            if (&g->tab[i] == p && Ok(&g->tab[i]))
+    if (((G *)g)->tab) {
+        for (i = 0; i < ((G *)g)->n; i++) {
+            if (&((G *)g)->tab[i] == ((E *)p) && Ok(&((G *)g)->tab[i]))
                 return 1;
         }
     }

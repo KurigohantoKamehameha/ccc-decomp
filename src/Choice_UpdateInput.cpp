@@ -2,7 +2,8 @@
 #include "game/funcs.h"
 #include "game/mob.h"
 
-typedef struct {
+typedef struct Pad
+{
     char pad00[0x54];
     int circlePressed;
 } Pad;

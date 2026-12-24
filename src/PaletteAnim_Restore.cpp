@@ -5,8 +5,8 @@ struct Y {
     Y *link;
 };
 
-extern "C" void PaletteAnim_Restore(PaletteAnim *o)
+extern "C" void PaletteAnim_Restore(PaletteAnim *paletteAnim)
 {
-    if (((Y *)o->texture) && ((Y *)o->texture)->link)
-        ((Y *)o->texture)->link->link = ((Y *)o->savedClut);
+    if (((Y *)paletteAnim->texture) && ((Y *)paletteAnim->texture)->link)
+        ((Y *)paletteAnim->texture)->link->link = ((Y *)paletteAnim->savedClut);
 }

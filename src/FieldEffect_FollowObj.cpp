@@ -25,8 +25,9 @@ static inline void SetWhite(Vec4 *out, const Src *s)
     *out = c;
 }
 
-int FieldEffect_FollowObj(Effect *d, Src *s)
+int FieldEffect_FollowObj(Effect *d, void *sArg)
 {
+    Src *s = (Src *)sArg;
     d->position = s->pos1;
     d->rotation = s->pos2;
     SetWhite(&d->color, s);

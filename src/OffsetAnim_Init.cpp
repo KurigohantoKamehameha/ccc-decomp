@@ -13,8 +13,9 @@ void KeyAnim_Clear(struct O *);
 char *KeyAnim_GetKey(int, int, void *);
 void KeyAnim_CheckKeys(struct O *, int, int);
 
-void OffsetAnim_Init(struct O *o, int k)
+void OffsetAnim_Init(void *oArg, int k)
 {
+    O *o = (O *)oArg;
     KeyAnim_Clear(o);
     if (k) {
         struct Vec3 *src = (struct Vec3 *)(KeyAnim_GetKey(k, 0x14, 0) + 8);

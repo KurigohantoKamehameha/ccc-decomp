@@ -20,9 +20,9 @@ void BgField_UpdateModels(struct BgField *);
 void BgField_UpdatePaletteFade(struct BgField *);
 void BgField_UpdateColorFade(struct BgField *);
 
-void BgField_Update(struct BgField *s)
+void BgField_Update(BgField *bgField)
 {
-    if (((struct DungeonMap *)s->map)) {
+    if (((struct DungeonMap *)bgField->map)) {
         struct Vec3WA pos;
         void *act = Actor_FindByKind(g_Camera->actorKind);
         int n, i;
@@ -36,26 +36,26 @@ void BgField_Update(struct BgField *s)
             tmp.z = g_Camera->target.z;
             pos = tmp;
         }
-        BgField_CollectParts(s, &pos, 4.0f);
-        n = DesignData_GetModelCount(((struct DungeonMap *)s->map)->design);
+        BgField_CollectParts(bgField, &pos, 4.0f);
+        n = DesignData_GetModelCount(((struct DungeonMap *)bgField->map)->design);
         for (i = 0; i < n; i++) {
-            struct FieldModel *e = ((struct FieldModel **)((struct DungeonMap *)s->map)->models)[i];
+            struct FieldModel *e = ((struct FieldModel **)((struct DungeonMap *)bgField->map)->models)[i];
             if (e && (e->flags & 2)) {
                 Model_UpdateMaterialAnim(e->models);
             }
         }
     }
     FieldObj_UpdateIfRunning();
-    if (((int)s->flags) & 1) {
+    if (((int)bgField->flags) & 1) {
         if (g_GameState.flags & GAME_DUNGEON) {
-            BgField_UpdateDungeonModels(s);
+            BgField_UpdateDungeonModels(bgField);
         } else {
-            BgField_UpdateModels(s);
+            BgField_UpdateModels(bgField);
         }
     } else {
-        BgField_UpdateModels(s);
+        BgField_UpdateModels(bgField);
     }
-    BgField_UpdatePaletteFade(s);
-    BgField_UpdateColorFade(s);
+    BgField_UpdatePaletteFade(bgField);
+    BgField_UpdateColorFade(bgField);
 }
 }

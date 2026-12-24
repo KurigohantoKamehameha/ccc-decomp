@@ -7,13 +7,13 @@ typedef struct O {
 extern int BattleEffectLoader_FindHouguFieldId(O *, int);
 extern void FieldMap_RequestPak(void *, int);
 
-void BattleEffectLoader_RequestHouguFields(O *loader)
+void BattleEffectLoader_RequestHouguFields(void *loader)
 {
     int i;
     int k;
     for (i = 1; i < 3; i++) {
-        if (loader->slot[i] && (k = BattleEffectLoader_FindHouguFieldId(loader, i != 1)) != -1)
-            FieldMap_RequestPak(loader->slot[i], k);
+        if (((O *)loader)->slot[i] && (k = BattleEffectLoader_FindHouguFieldId((O *)loader, i != 1)) != -1)
+            FieldMap_RequestPak(((O *)loader)->slot[i], k);
     }
 }
 }

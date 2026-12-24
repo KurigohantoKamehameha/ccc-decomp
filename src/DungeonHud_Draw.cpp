@@ -19,36 +19,36 @@ void DungeonHud_DrawMinimap(DungeonHud *);
 void DungeonHud_DrawFloorNumber(DungeonHud *);
 void DungeonHud_DrawSgIcons(DungeonHud *);
 
-void DungeonHud_Draw(DungeonHud *m)
+void DungeonHud_Draw(DungeonHud *dungeonHud)
 {
     if (!(g_GameState.flags & GAME_FIELD_ACTIVE))
         return;
-    if (!(m->flags & 1))
+    if (!(dungeonHud->flags & 1))
         return;
-    if (m->flags & 0x20)
+    if (dungeonHud->flags & 0x20)
         return;
-    if (!(m->flags & 4)) {
-        int idx = LayoutMob_FindPart(((Mob *)m->statusMob), D_089BBD48);
+    if (!(dungeonHud->flags & 4)) {
+        int idx = LayoutMob_FindPart(((Mob *)dungeonHud->statusMob), D_089BBD48);
         AssetSelection sel;
         sel = SgList_GetCurrent();
-        LayoutMob_ShowPart(((Mob *)m->statusMob), idx, sel.unlocked);
-        Mob_Draw(((Mob *)m->statusMob)->layout, 0, 0.0f, 0.0f);
-        DungeonHud_DrawCounters(m);
+        LayoutMob_ShowPart(((Mob *)dungeonHud->statusMob), idx, sel.unlocked);
+        Mob_Draw(((Mob *)dungeonHud->statusMob)->layout, 0, 0.0f, 0.0f);
+        DungeonHud_DrawCounters(dungeonHud);
         SgEntry_Dtor(&sel, 2);
     }
-    if (!(m->flags & 0x10)) {
-        DungeonLog_Draw(m);
-        DungeonHud_DrawMessage(m);
+    if (!(dungeonHud->flags & 0x10)) {
+        DungeonLog_Draw(dungeonHud);
+        DungeonHud_DrawMessage(dungeonHud);
     }
-    if (m->flags & 4)
+    if (dungeonHud->flags & 4)
         return;
-    if (m->flags & 8) {
-        if (!Event_IsActive() && !(m->flags & 2))
-            DungeonHud_DrawOverlay(m);
-    } else if (!(m->flags & 2)) {
-        DungeonHud_DrawMinimap(m);
+    if (dungeonHud->flags & 8) {
+        if (!Event_IsActive() && !(dungeonHud->flags & 2))
+            DungeonHud_DrawOverlay(dungeonHud);
+    } else if (!(dungeonHud->flags & 2)) {
+        DungeonHud_DrawMinimap(dungeonHud);
     }
-    DungeonHud_DrawFloorNumber(m);
-    DungeonHud_DrawSgIcons(m);
+    DungeonHud_DrawFloorNumber(dungeonHud);
+    DungeonHud_DrawSgIcons(dungeonHud);
 }
 }

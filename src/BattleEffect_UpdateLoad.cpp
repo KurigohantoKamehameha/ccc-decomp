@@ -11,8 +11,9 @@ extern "C" int BattleEffect_RequestHouguFields();
 extern "C" int CharaAssets_Request();
 extern "C" int CharaAssets_Update();
 
-extern "C" void BattleEffect_UpdateLoad(S1 *p0)
+extern "C" void BattleEffect_UpdateLoad(void *p0Arg)
 {
+    S1 *p0 = (S1 *)p0Arg;
     int r0 = Pak_PendingCount();
     if (!(r0 != 0)) {
         int r1 = ObjFile_FindDataByName((&s_effect_battle_eb_cmn_efp), 0, 0);

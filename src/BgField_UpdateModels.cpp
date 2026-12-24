@@ -1,10 +1,11 @@
+struct BgField;
 #ifdef __cplusplus
 extern "C" {
 #endif
 void PaletteAnim_Update(void *);
 void Model_Update(void *);
 
-void BgField_UpdateModels(void *arg0)
+void BgField_UpdateModels(BgField *bgField)
 {
     int *temp_a1;
     int temp_a0;
@@ -14,11 +15,11 @@ void BgField_UpdateModels(void *arg0)
     var_s2 = 0;
     var_s1 = 0;
     do {
-        temp_a1 = (int *)((*(int *)((char *)arg0 + 8)) + var_s1);
+        temp_a1 = (int *)((*(int *)((char *)bgField + 8)) + var_s1);
         temp_a0 = *temp_a1;
         if ((temp_a0 & 1) && !(temp_a0 & 0x20)) {
             PaletteAnim_Update(((int *)((signed char *)temp_a1 + 0x280)));
-            Model_Update((void *)((*(int *)((char *)arg0 + 8)) + var_s1 + 0x10));
+            Model_Update((void *)((*(int *)((char *)bgField + 8)) + var_s1 + 0x10));
         }
         var_s2 += 1;
         var_s1 += 0x6C0;

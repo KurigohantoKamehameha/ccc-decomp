@@ -26,7 +26,7 @@ template <class T> struct Tbl {
 extern "C" Tbl<ItemEnt> *g_ItemTable;
 extern "C" Tbl<EquipEnt> *g_EquipTable;
 
-extern "C" void *ItemParam_FindData(int kind, int id)
+extern "C" char *ItemParam_FindData(int kind, int id)
 {
     for (int i = 0; i < g_ItemTable->n; i++)
         if (g_ItemTable->e[i].kind == kind && g_ItemTable->e[i].id == id)

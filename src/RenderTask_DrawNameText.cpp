@@ -10,14 +10,14 @@ void Text_Draw(
 
 MobLayout *LayoutRes_Get(int, int);
 
-int RenderTask_DrawNameText(MobLayout *r, RenderTask *a)
+int RenderTask_DrawNameText(MobLayout *mobLayout, RenderTask *renderTask)
 {
-    const char *text = ((const char *)a->data);
-    if (text && ((MobPart *)r->parts)[(int)a->param].frame != -1) {
-        MobPart *p = &((MobPart *)LayoutRes_Get(0x24, 1)->parts)[a->param2];
+    const char *text = ((const char *)renderTask->data);
+    if (text && ((MobPart *)mobLayout->parts)[(int)renderTask->param].frame != -1) {
+        MobPart *p = &((MobPart *)LayoutRes_Get(0x24, 1)->parts)[renderTask->param2];
         if (p->color.rgba[3]) {
             Text_Draw(p->mtx[12], p->mtx[13] + 17.0f, p->baseScaleX, p->baseScaleY, -1, -1, text, 5, p->color.word,
-                p->blend, 0x200000, r->layer, p->priority + 1, 0, 0);
+                p->blend, 0x200000, mobLayout->layer, p->priority + 1, 0, 0);
         }
     }
     return 1;

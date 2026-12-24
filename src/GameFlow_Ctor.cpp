@@ -1,12 +1,12 @@
 #include "game/game_flow.h"
 
-extern "C" GameFlow *GameFlow_Ctor(GameFlow *p0)
+extern "C" GameFlow *GameFlow_Ctor(GameFlow *gameFlow)
 {
-    p0->scene = 0;
-    p0->phase = 0;
-    p0->onClose = 0;
-    p0->onOpened = 0;
-    p0->loadScene = 0;
-    p0->loadPhase = 0;
-    return p0;
+    gameFlow->scene = 0;
+    gameFlow->phase = 0;
+    gameFlow->onClose = 0;
+    gameFlow->onOpened = 0;
+    gameFlow->loadScene = 0;
+    gameFlow->loadPhase = 0;
+    return gameFlow;
 }

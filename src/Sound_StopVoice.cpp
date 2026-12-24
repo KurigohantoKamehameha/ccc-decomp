@@ -1,3 +1,4 @@
+struct Sound;
 extern "C" {
 typedef struct Ch {
     int state;
@@ -24,8 +25,9 @@ typedef union Snd {
 int Sound_IsStreamPlaying(void *, int);
 void Sound_StopAt3(int);
 
-void Sound_StopVoice(Snd *s, int i, int n)
+void Sound_StopVoice(Sound *sound, int i, int n)
 {
+    Snd *s = (Snd *)sound;
     if (Sound_IsStreamPlaying(s, i)) {
         if (n == 0) {
             Sound_StopAt3(i);

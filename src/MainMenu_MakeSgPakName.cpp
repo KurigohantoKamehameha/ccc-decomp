@@ -1,3 +1,4 @@
+struct AssetSelection;
 struct Q {
     int a;
     int b;
@@ -9,8 +10,9 @@ extern "C" char s_pack_mainmenu_sg_s_02d[1];
 extern "C" void memset(void *, int, int);
 extern "C" int sprintf(char *, const char *, ...);
 
-extern "C" char *MainMenu_MakeSgPakName(Q *q)
+extern "C" char *MainMenu_MakeSgPakName(AssetSelection *assetSelection)
 {
+    Q *q = (Q *)assetSelection;
     int v = SgEntry_GetCharaCode(q->a);
     if (v) {
         int b = q->b;

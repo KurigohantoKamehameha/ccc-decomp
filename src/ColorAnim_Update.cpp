@@ -28,24 +28,24 @@ static inline void SetColor(Obj *s, float r, float g, float b, float a)
     s->a = ToByte(a);
 }
 
-void ColorAnim_Update(Obj *s, int frame)
+void ColorAnim_Update(void *s, int frame)
 {
-    ColorKey *k = KeyAnim_Advance(s, frame, 0x10, g_ParticleStep);
+    ColorKey *k = KeyAnim_Advance((Obj *)s, frame, 0x10, g_ParticleStep);
     float t;
     unsigned char r, g, b, a;
     if (!k)
         return;
-    t = KeyAnim_GetRatio(s, frame, 0x10);
+    t = KeyAnim_GetRatio((Obj *)s, frame, 0x10);
     if (t == 0.0f)
         return;
-    s->r = (int)Lerp(k[0].r, k[1].r, t);
-    s->g = (int)Lerp(k[0].g, k[1].g, t);
-    s->b = (int)Lerp(k[0].b, k[1].b, t);
-    s->a = (int)Lerp(k[0].a, k[1].a, t);
-    r = s->r;
-    g = s->g;
-    b = s->b;
-    a = s->a;
-    SetColor(s, r, g, b, a);
+    ((Obj *)s)->r = (int)Lerp(k[0].r, k[1].r, t);
+    ((Obj *)s)->g = (int)Lerp(k[0].g, k[1].g, t);
+    ((Obj *)s)->b = (int)Lerp(k[0].b, k[1].b, t);
+    ((Obj *)s)->a = (int)Lerp(k[0].a, k[1].a, t);
+    r = ((Obj *)s)->r;
+    g = ((Obj *)s)->g;
+    b = ((Obj *)s)->b;
+    a = ((Obj *)s)->a;
+    SetColor((Obj *)s, r, g, b, a);
 }
 }

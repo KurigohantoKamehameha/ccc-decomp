@@ -7,14 +7,14 @@ void EventRes_CopyName(struct EventRes *, struct EventFile *, char *);
 void Pak_Request(void *, int, int, int, void *);
 void EventRes_ClearName(struct EventRes *, char *);
 
-void EventRes_RequestPaks(struct EventRes *o)
+void EventRes_RequestPaks(EventRes *eventRes)
 {
     int i;
     for (i = 0; i < 15; i++) {
-        if (strlen(o->files3[i].name)) {
-            EventRes_CopyName(o, &o->files[i], o->files3[i].name);
-            Pak_Request(&o->files[i], 0, -1, 0, 0);
-            EventRes_ClearName(o, o->files3[i].name);
+        if (strlen(eventRes->files3[i].name)) {
+            EventRes_CopyName(eventRes, &eventRes->files[i], eventRes->files3[i].name);
+            Pak_Request(&eventRes->files[i], 0, -1, 0, 0);
+            EventRes_ClearName(eventRes, eventRes->files3[i].name);
         }
     }
 }

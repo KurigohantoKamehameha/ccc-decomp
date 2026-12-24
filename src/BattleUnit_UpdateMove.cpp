@@ -1,10 +1,11 @@
+struct BattleUnit;
 extern "C" {
 
 int CharaId_HasAdvanceCam(int);
 int CharaId_HasReturnCam(int);
 int BattleUnit_StepMove(void *, int, int);
 
-void BattleUnit_UpdateMove(void *unit)
+void BattleUnit_UpdateMove(BattleUnit *unit)
 {
     long long new_var;
     int temp_a0;

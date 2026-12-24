@@ -9,16 +9,16 @@ extern void Gfx_DrawPoly(float, float, TexColorVertex *, int, int, int, int, int
 extern void *SkillIcon_Get(void);
 extern void SkillIcon_RequestFromFrame(void *);
 
-int RenderTask_DrawScreenFrame(MobLayout *a0, MobPart *a1)
+int RenderTask_DrawScreenFrame(MobLayout *mobLayout, MobPart *mobPart)
 {
     TexColorVertex v[4];
-    if (a1->color.rgba[3] == 0) {
+    if (mobPart->color.rgba[3] == 0) {
         return 1;
     }
     int layer = 0;
     unsigned int bgB, bgG, bgR;
     unsigned int brdB, brdG, brdR;
-    if (a1->childOffsetY == 0) {
+    if (mobPart->childOffsetY == 0) {
         bgB = 0xA0000;
         bgG = 0x600;
         bgR = 0x3;
@@ -33,7 +33,7 @@ int RenderTask_DrawScreenFrame(MobLayout *a0, MobPart *a1)
         brdG = 0x2800;
         brdR = 0xBC;
     }
-    layer = a0->layer;
+    layer = mobLayout->layer;
     if (g_DialogWindowLayer >= 0) {
         layer = g_DialogWindowLayer;
     }
@@ -44,7 +44,7 @@ int RenderTask_DrawScreenFrame(MobLayout *a0, MobPart *a1)
         v[i].z = 0.0f;
     }
     for (i = 0; i < 4; i++) {
-        v[i].color = (((unsigned int)(int)((float)a1->color.rgba[3] * 204.0f / 255.0f) << 24) | bgB) | (bgG | bgR);
+        v[i].color = (((unsigned int)(int)((float)mobPart->color.rgba[3] * 204.0f / 255.0f) << 24) | bgB) | (bgG | bgR);
     }
     v[0].x = 3.0f;
     v[0].y = 3.0f;
@@ -54,9 +54,9 @@ int RenderTask_DrawScreenFrame(MobLayout *a0, MobPart *a1)
     v[2].y = 269.0f;
     v[3].x = 477.0f;
     v[3].y = 269.0f;
-    Gfx_DrawPoly(0.0f, 0.0f, v, a1->blend, a1->flip, -1, layer, a1->priority);
+    Gfx_DrawPoly(0.0f, 0.0f, v, mobPart->blend, mobPart->flip, -1, layer, mobPart->priority);
     for (i = 0; i < 4; i++) {
-        v[i].color = (((unsigned int)(int)((float)a1->color.rgba[3] * 255.0f / 255.0f) << 24) | brdB) | (brdG | brdR);
+        v[i].color = (((unsigned int)(int)((float)mobPart->color.rgba[3] * 255.0f / 255.0f) << 24) | brdB) | (brdG | brdR);
     }
     v[0].x = 0.0f;
     v[0].y = 0.0f;
@@ -66,7 +66,7 @@ int RenderTask_DrawScreenFrame(MobLayout *a0, MobPart *a1)
     v[2].y = 272.0f;
     v[3].x = 3.0f;
     v[3].y = 272.0f;
-    Gfx_DrawPoly(0.0f, 0.0f, v, 0x100, a1->flip, -1, layer, a1->priority);
+    Gfx_DrawPoly(0.0f, 0.0f, v, 0x100, mobPart->flip, -1, layer, mobPart->priority);
     v[0].x = 3.0f;
     v[0].y = 0.0f;
     v[1].x = 477.0f;
@@ -75,7 +75,7 @@ int RenderTask_DrawScreenFrame(MobLayout *a0, MobPart *a1)
     v[2].y = 3.0f;
     v[3].x = 477.0f;
     v[3].y = 3.0f;
-    Gfx_DrawPoly(0.0f, 0.0f, v, 0x100, a1->flip, -1, layer, a1->priority);
+    Gfx_DrawPoly(0.0f, 0.0f, v, 0x100, mobPart->flip, -1, layer, mobPart->priority);
     v[0].x = 477.0f;
     v[0].y = 0.0f;
     v[1].x = 480.0f;
@@ -84,7 +84,7 @@ int RenderTask_DrawScreenFrame(MobLayout *a0, MobPart *a1)
     v[2].y = 272.0f;
     v[3].x = 480.0f;
     v[3].y = 272.0f;
-    Gfx_DrawPoly(0.0f, 0.0f, v, 0x100, a1->flip, -1, layer, a1->priority);
+    Gfx_DrawPoly(0.0f, 0.0f, v, 0x100, mobPart->flip, -1, layer, mobPart->priority);
     v[0].x = 3.0f;
     v[0].y = 269.0f;
     v[1].x = 477.0f;
@@ -93,7 +93,7 @@ int RenderTask_DrawScreenFrame(MobLayout *a0, MobPart *a1)
     v[2].y = 272.0f;
     v[3].x = 477.0f;
     v[3].y = 272.0f;
-    Gfx_DrawPoly(0.0f, 0.0f, v, 0x100, a1->flip, -1, layer, a1->priority);
+    Gfx_DrawPoly(0.0f, 0.0f, v, 0x100, mobPart->flip, -1, layer, mobPart->priority);
     void *p = SkillIcon_Get();
     if (p) {
         SkillIcon_RequestFromFrame(p);

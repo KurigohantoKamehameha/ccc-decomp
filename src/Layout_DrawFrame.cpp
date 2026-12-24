@@ -1,4 +1,5 @@
 #include "game/mob_part.h"
+struct MobLayout;
 
 extern "C" {
 struct Obj3CE {
@@ -11,15 +12,16 @@ struct Obj3CE {
 
 void Layout_DrawPart(struct Obj3CE *, struct MobPart *, int, int, float, float);
 
-int Layout_DrawFrame(struct Obj3CE *a0, struct MobPart *a1, int a2, int a3, float f0, float f1)
+int Layout_DrawFrame(MobLayout *mobLayout, MobPart *mobPart, int a2, int a3, float f0, float f1)
 {
+    Obj3CE *a0 = (Obj3CE *)mobLayout;
     int i, count;
     void (**cbs)(struct Obj3CE *, struct MobPart *, int, int);
     int *p;
-    if (!a1->images) {
+    if (!mobPart->images) {
         return 1;
     }
-    p = a1->images;
+    p = mobPart->images;
     {
         int off = p[1] * 3 + 2;
         p += off;

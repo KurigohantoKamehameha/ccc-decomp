@@ -53,8 +53,9 @@ inline int Level(int r)
     return 0;
 }
 
-void SvtSelect_UpdateClose(S *s)
+void SvtSelect_UpdateClose(void *sArg)
 {
+    S *s = (S *)sArg;
     T t;
     switch (s->state) {
     case 0:

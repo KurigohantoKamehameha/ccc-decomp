@@ -9,7 +9,7 @@ void *Mem_NewArray(int);
 void DList_Init(void *);
 void DList_InsertBefore(void *, void *);
 
-struct Pool *FixedPool_New(int elem_size, int count)
+Pool *FixedPool_New(int elem_size, int count)
 {
     char *e = 0;
     struct Pool *p;

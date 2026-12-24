@@ -13,15 +13,15 @@ void KeyAnim_Clear(struct DirKeyAnim *);
 struct P *KeyAnim_GetKey(int, int, void *);
 void KeyAnim_CheckKeys(struct DirKeyAnim *, int, int);
 
-void EmitterDirAnim_Init(struct DirKeyAnim *o, int k)
+void EmitterDirAnim_Init(DirKeyAnim *dirKeyAnim, int k)
 {
-    KeyAnim_Clear(o);
+    KeyAnim_Clear(dirKeyAnim);
     if (k) {
         struct P *p = KeyAnim_GetKey(k, 0x1C, 0);
-        o->direction = p->direction;
-        o->spreadAngle = p->spreadAngle;
-        o->spreadRandom = p->spreadRandom;
-        KeyAnim_CheckKeys(o, k, 0x1C);
+        dirKeyAnim->direction = p->direction;
+        dirKeyAnim->spreadAngle = p->spreadAngle;
+        dirKeyAnim->spreadRandom = p->spreadRandom;
+        KeyAnim_CheckKeys(dirKeyAnim, k, 0x1C);
     }
 }
 }

@@ -3,14 +3,16 @@
 #include "game/vec.h"
 
 extern "C" {
-typedef struct {
+typedef struct Sequence
+{
     char pad00[0x10];
     int step;
 } Sequence;
 
 typedef struct StateHandler StateHandler;
 
-typedef struct {
+typedef struct Surface
+{
     Vec2A position;
     char pad10[0x10];
     unsigned int color;
@@ -20,7 +22,8 @@ typedef struct {
     char pad3C[0x14];
 } Surface;
 
-typedef struct {
+typedef struct Menu
+{
     char pad00[0x50];
     Surface surface;
     Sequence sequence;

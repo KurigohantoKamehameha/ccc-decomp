@@ -1,7 +1,7 @@
 #include "game/funcs.h"
 extern "C" int Shop_GetSoldOutFlag();
 
-extern "C" int Shop_IsSoldOut(void)
+extern "C" int Shop_IsSoldOut(int arg0, int arg1)
 {
     int r0 = Shop_GetSoldOutFlag();
     if (r0 < 0) {

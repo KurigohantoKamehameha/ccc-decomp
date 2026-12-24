@@ -1,10 +1,10 @@
 #include "game/funcs.h"
 #include "game/material_anim.h"
 
-extern "C" void MaterialAnim_Release(MaterialAnim *r)
+extern "C" void MaterialAnim_Release(MaterialAnim *materialAnim)
 {
-    if (r->data) {
-        File_Free((int)(r->data));
-        r->data = 0;
+    if (materialAnim->data) {
+        File_Free((int)(materialAnim->data));
+        materialAnim->data = 0;
     }
 }

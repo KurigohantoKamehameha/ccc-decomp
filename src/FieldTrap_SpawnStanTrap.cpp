@@ -1,4 +1,5 @@
 #include "game/vec.h"
+struct Actor;
 
 extern "C" {
 typedef struct O {
@@ -18,12 +19,12 @@ extern char D_08A211BC[];
 int FieldObj_FindScriptEntry(int, const char *, int *, int *);
 O *FieldObj_New(char *, int, int, Vec3W *, Vec4 *, Vec4 *, int, int);
 
-void FieldTrap_SpawnStanTrap(X *x)
+void FieldTrap_SpawnStanTrap(Actor *actor)
 {
     O *o;
     o = 0;
-    if (!(x->flags & 0x8000)) {
-        Vec3W pos = x->pos;
+    if (!(((X *)actor)->flags & 0x8000)) {
+        Vec3W pos = ((X *)actor)->pos;
         Vec4 scale;
         Vec4 rot;
         int a, b;
@@ -36,7 +37,7 @@ void FieldTrap_SpawnStanTrap(X *x)
         if (FieldObj_FindScriptEntry(-1, D_08A211BC, &a, &b))
             o = FieldObj_New(g_FieldObjLists[1], a, b, &pos, &scale, &rot, 0, 0);
         if (o)
-            o->owner = x;
+            o->owner = (X *)actor;
     }
 }
 }

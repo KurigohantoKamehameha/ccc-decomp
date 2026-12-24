@@ -2,12 +2,12 @@
 #include "game/hunting_hud.h"
 extern "C" char HuntingHud_vtable[1];
 
-extern "C" void HuntingHud_Dtor(struct HuntingHud *t, int f)
+extern "C" void HuntingHud_Dtor(HuntingHud *huntingHud, int f)
 {
-    if (t) {
-        t->vtable = HuntingHud_vtable;
-        Task_Dtor(t, 0);
+    if (huntingHud) {
+        huntingHud->vtable = HuntingHud_vtable;
+        Task_Dtor(huntingHud, 0);
         if (f & 1)
-            Mem_Free(t);
+            Mem_Free(huntingHud);
     }
 }

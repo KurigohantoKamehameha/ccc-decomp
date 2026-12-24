@@ -2,7 +2,7 @@ extern "C" {
 
 int memcpy(...);
 
-unsigned int MemFile_Read(int param_1, unsigned int param_2, void *param_3, int param_4, unsigned int param_5)
+unsigned int MemFile_Read(int param_1, unsigned int param_2, unsigned char *param_3, int param_4, unsigned int param_5)
 {
     unsigned int new_var;
     void *new_var2;

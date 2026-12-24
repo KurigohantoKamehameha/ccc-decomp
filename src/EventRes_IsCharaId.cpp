@@ -1,6 +1,7 @@
+struct EventRes;
 extern "C" {
 
-extern int EventRes_IsCharaId(void *t, int x)
+extern int EventRes_IsCharaId(EventRes *eventRes, int x)
 {
     int r = 0;
     int new_var;

@@ -31,11 +31,11 @@ extern "C" G *g_Camera;
 extern "C" int BgField_IsDrawStep(void);
 extern "C" void BgField_DrawOpaquePartList(BgField *, V *);
 
-extern "C" void BgField_DrawOpaquePass(BgField *o)
+extern "C" void BgField_DrawOpaquePass(BgField *bgField)
 {
     if (!CharaRes_AllReady())
         return;
-    if (!o->map)
+    if (!bgField->map)
         return;
     if (Field_HasFlag(0x8000))
         return;
@@ -46,5 +46,5 @@ extern "C" void BgField_DrawOpaquePass(BgField *o)
     else
         v = V(g_Camera->pos);
     if (BgField_IsDrawStep())
-        BgField_DrawOpaquePartList(o, &v);
+        BgField_DrawOpaquePartList(bgField, &v);
 }

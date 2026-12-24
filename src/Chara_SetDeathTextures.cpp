@@ -1,11 +1,13 @@
 #include "game/tex_bank.h"
 
 extern "C" {
-typedef struct {
+typedef struct Texture
+{
     char data[24];
 } Texture;
 
-typedef struct {
+typedef struct DeathTextures
+{
     void *model;
     TexBankEntry bank;
     char pad14[8];
@@ -20,13 +22,13 @@ extern char *strstr(const char *, const char *);
 extern const char *PackFile_GetName(void *, int);
 extern void Model_ReplaceTexture(void *, const char *, Texture *);
 
-void Chara_SetDeathTextures(DeathTextures *set, int index)
+void Chara_SetDeathTextures(void *set, int index)
 {
     char name[256];
     int part, i;
-    if (!set)
+    if (!((DeathTextures *)set))
         return;
-    switch (set->variant) {
+    switch (((DeathTextures *)set)->variant) {
     case 2:
         for (part = 0; part < 4; ++part) {
             switch (part) {
@@ -43,20 +45,20 @@ void Chara_SetDeathTextures(DeathTextures *set, int index)
                 sprintf(name, s_death_leg_02d, index + 1);
                 break;
             }
-            for (i = 0; i < set->bank.count; ++i) {
-                if (strstr(PackFile_GetName(set->bank.file, i), name)) {
+            for (i = 0; i < ((DeathTextures *)set)->bank.count; ++i) {
+                if (strstr(PackFile_GetName(((DeathTextures *)set)->bank.file, i), name)) {
                     switch (part) {
                     case 0:
-                        Model_ReplaceTexture(set->model, s_death_arm, &((Texture *)set->bank.textures)[i]);
+                        Model_ReplaceTexture(((DeathTextures *)set)->model, s_death_arm, &((Texture *)((DeathTextures *)set)->bank.textures)[i]);
                         break;
                     case 1:
-                        Model_ReplaceTexture(set->model, s_death_body, &((Texture *)set->bank.textures)[i]);
+                        Model_ReplaceTexture(((DeathTextures *)set)->model, s_death_body, &((Texture *)((DeathTextures *)set)->bank.textures)[i]);
                         break;
                     case 2:
-                        Model_ReplaceTexture(set->model, s_death_face, &((Texture *)set->bank.textures)[i]);
+                        Model_ReplaceTexture(((DeathTextures *)set)->model, s_death_face, &((Texture *)((DeathTextures *)set)->bank.textures)[i]);
                         break;
                     case 3:
-                        Model_ReplaceTexture(set->model, s_death_leg, &((Texture *)set->bank.textures)[i]);
+                        Model_ReplaceTexture(((DeathTextures *)set)->model, s_death_leg, &((Texture *)((DeathTextures *)set)->bank.textures)[i]);
                         break;
                     }
                     break;
@@ -66,9 +68,9 @@ void Chara_SetDeathTextures(DeathTextures *set, int index)
         break;
     case 3:
         sprintf(name, s_heart_02d, index + 1);
-        for (i = 0; i < set->bank.count; ++i) {
-            if (strstr(PackFile_GetName(set->bank.file, i), name)) {
-                Model_ReplaceTexture(set->model, s_heart, &((Texture *)set->bank.textures)[i]);
+        for (i = 0; i < ((DeathTextures *)set)->bank.count; ++i) {
+            if (strstr(PackFile_GetName(((DeathTextures *)set)->bank.file, i), name)) {
+                Model_ReplaceTexture(((DeathTextures *)set)->model, s_heart, &((Texture *)((DeathTextures *)set)->bank.textures)[i]);
                 break;
             }
         }

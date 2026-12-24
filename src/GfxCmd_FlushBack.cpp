@@ -5,7 +5,7 @@ extern "C" void GfxCmd_FlushStub(void);
 extern "C" void sceGuSetAllStatus(int);
 extern "C" int g_GfxLayerCount;
 
-extern "C" void GfxCmd_FlushBack(void)
+extern "C" void GfxCmd_FlushBack(int arg0, int arg1, int arg2, int arg3)
 {
     int i;
     int s = sceGuGetAllStatus();

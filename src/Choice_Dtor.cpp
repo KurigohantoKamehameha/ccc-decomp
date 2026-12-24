@@ -4,7 +4,7 @@
 extern "C" char Choice_vtable[1];
 extern "C" void Layout_Dtor(void *, int);
 
-extern "C" void Choice_Dtor(struct Choice *t, int f)
+extern "C" void Choice_Dtor(Choice *t, int f)
 {
     if (t) {
         t->vtable = Choice_vtable;

@@ -12,7 +12,7 @@ typedef struct Save {
 extern Save g_Save;
 extern int ItemParam_IndexOf(int, int);
 
-Inv *Item_GetInv(int kind, int id)
+void *Item_GetInv(int kind, int id)
 {
     int i = ItemParam_IndexOf(kind, id);
     if (i != -1)

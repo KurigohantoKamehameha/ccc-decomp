@@ -2,7 +2,7 @@
 #include "game/select.h"
 
 extern "C" {
-int Select_GetEntryPoint(struct Select *o)
+int Select_GetEntryPoint(Select *o)
 {
     switch (o->row) {
     case 0:

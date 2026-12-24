@@ -7,7 +7,7 @@ struct V {
 
 extern "C" void SvtSelect_SetParam(void *, struct V *);
 
-extern "C" void SvtSelect_Finish(struct SvtSelect *select)
+extern "C" void SvtSelect_Finish(SvtSelect *select)
 {
     struct V t;
     t.v = select->params.cursor;

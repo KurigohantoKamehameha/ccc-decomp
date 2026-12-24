@@ -1,7 +1,7 @@
 #include "game/tex_ref.h"
 #include "game/texture.h"
 
-extern "C" Texture *TexRef_GetTexture(TexRef *s)
+extern "C" Texture *TexRef_GetTexture(TexRef *texRef)
 {
-    return ((Texture *)s->texture);
+    return ((Texture *)texRef->texture);
 }

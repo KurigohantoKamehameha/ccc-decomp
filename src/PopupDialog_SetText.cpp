@@ -13,7 +13,7 @@ extern void MenuIndicator_Init(void *);
 extern void Layout_ClearFlags(Layout *, int);
 extern void Layout_SetFlags(Layout *, int);
 
-void PopupDialog_SetText(PopupDialog *dialog, void *item, int index)
+void PopupDialog_SetText(PopupDialog *dialog, const char *item, int index)
 {
     if (item && index >= 0 && index < 6) {
         dialog->messages[index] = (char *)item;

@@ -1,0 +1,26 @@
+#ifndef GAME_DESIGN_DATA_FUNCS_H
+#define GAME_DESIGN_DATA_FUNCS_H
+
+struct DesignData;
+struct DesignMarker;
+struct DesignModel;
+struct DesignPart;
+
+extern "C" {
+DesignMarker *DesignData_FindMarker(DesignData *designData, int id);
+DesignMarker *DesignData_FindMarkerByData(DesignData *designData, int id);
+DesignMarker *DesignData_FindScriptMarker(DesignData *designData, int id);
+DesignMarker *DesignData_FindStartMarker(DesignData *designData, int id);
+void DesignData_Free(void *h);
+DesignMarker *DesignData_GetMarker(DesignData *designData, int i);
+int DesignData_GetMarkerCount(DesignData *designData);
+DesignModel *DesignData_GetModel(DesignData *designData, int i);
+int DesignData_GetModelCount(DesignData *designData);
+int DesignData_GetModelFlags(DesignData *designData, int i);
+int DesignData_GetModelInstances(DesignData *designData, int i);
+DesignPart *DesignData_GetPart(DesignData *designData, int i);
+int DesignData_GetPartCount(DesignData *designData);
+void *DesignData_Load(char *src);
+}
+
+#endif

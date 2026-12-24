@@ -8,7 +8,7 @@ struct Plane {
 void Frustum_GetFace(struct Vec4A *, void *, int);
 int Geom_SphereVsFrustumFace(struct Vec4A *, struct Vec3 *, struct Vec4A *, struct Vec4A *, int, float);
 
-int Frustum_TestSphere(struct Vec3 *a0, struct Plane *a1, void *a2, int a3, float f0)
+int Frustum_TestSphere(Vec3 *a0, Plane *a1, void *a2, int a3, float f0)
 {
     float dists[6];
     struct Vec4A normal;

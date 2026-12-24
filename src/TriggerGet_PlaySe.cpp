@@ -1,13 +1,15 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+struct TriggerGet;
 
 extern "C" {
 
 extern int g_Sound;
 int Day_GetRound();
 
-void TriggerGet_PlaySe(int param_1)
+void TriggerGet_PlaySe(TriggerGet *triggerGet)
 {
+    int param_1 = (int)triggerGet;
     unsigned int uVar1;
     int iVar2;
     iVar2 = -1;

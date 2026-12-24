@@ -13,9 +13,9 @@ void sceGuClutLoad(int, void *);
 void sceGuTexMode(int, int, int, int);
 void sceGuTexImage(int, int, int, int, void *);
 
-void EffectTexture_Bind(struct EffectTexture *o)
+void EffectTexture_Bind(EffectTexture *effectTexture, signed char arg1)
 {
-    struct Texture *t = (Texture *)o->data;
+    struct Texture *t = (Texture *)effectTexture->data;
     if (t && ((struct TexImage *)t->image)) {
         if (((struct TexImage *)t->image)->format >= 4) {
             int n;

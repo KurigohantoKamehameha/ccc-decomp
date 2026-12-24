@@ -5,7 +5,7 @@ struct S1 {
 extern "C" S1 g_ServantClassNames;
 extern "C" int CharaId_GetClass();
 
-extern "C" int CharaId_GetClassName(void)
+extern "C" int CharaId_GetClassName(int arg0)
 {
     int result = CharaId_GetClass();
     if (result == -1) {

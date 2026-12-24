@@ -1,3 +1,4 @@
+struct ScreenBuffers;
 extern "C" {
 int ScreenFx_DrawToBuffer(...);
 int ScreenFx_BlurInto(...);
@@ -6,9 +7,9 @@ int sceGuColor(...);
 int sceGuBlendFunc(...);
 int sceGuSetStatus(...);
 
-void ScreenFx_DrawBloom(int param_1, unsigned int param_2, unsigned int param_3, int param_4)
-
+void ScreenFx_DrawBloom(ScreenBuffers *screenBuffers, unsigned int param_2, unsigned int param_3, int param_4)
 {
+    int param_1 = (int)screenBuffers;
     sceGuSetStatus(9, 1);
     sceGuColor(param_2 << 0x10 | param_2 << 8 | param_2);
     ScreenFx_DrawToBuffer(*(unsigned int *)(param_1 + 8), 0x100, *(unsigned int *)(param_1 + 4), 0x200, 0, 0);

@@ -5,7 +5,7 @@ void Slot_StopById(int);
 void EffectSystem_InitStub(void);
 void EffectSystem_CloseBattle(void);
 
-void EffectSystem_OpenBattle(void)
+void EffectSystem_OpenBattle(int arg0, int arg1, int arg2, int arg3)
 {
     if (g_EffectSystem & 1) {
         EffectSystem_CloseBattle();

@@ -1,8 +1,10 @@
 #include "game/funcs.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
+struct NameEntry;
 
-typedef union {
+typedef union Color
+{
     unsigned int word;
     unsigned char rgba[4];
 } Color;
@@ -31,16 +33,16 @@ extern "C" float g_LayoutTextOffsetY;
 extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);
 extern "C" void Layout_DrawText(Layout *, const Pos2 *, const Pos2 *, const char *, Color, int, unsigned int);
 
-extern "C" void NameEntry_DrawGender(Menu *menu)
+extern "C" void NameEntry_DrawGender(NameEntry *menu)
 {
-    Color color = Layout_GetPartColorNamed(&menu->layout, g_NameEntryFont01Part);
+    Color color = Layout_GetPartColorNamed(&((Menu *)menu)->layout, g_NameEntryFont01Part);
     Pos2 pos(0.0f, 0.0f);
-    Layout_GetPartPos(&menu->layout, Layout_FindPart(&menu->layout, (int)(g_NameEntryFont01Part)), &pos);
+    Layout_GetPartPos(&((Menu *)menu)->layout, Layout_FindPart(&((Menu *)menu)->layout, (int)(g_NameEntryFont01Part)), &pos);
     pos.y += g_LayoutTextOffsetY;
     Pos2 size(19.0f, 19.0f);
-    Label *label = &menu->label;
-    const char *text = menu->text(label->count == 0 ? -10 : -11);
+    Label *label = &((Menu *)menu)->label;
+    const char *text = ((Menu *)menu)->text(label->count == 0 ? -10 : -11);
     if (text) {
-        Layout_DrawText(&menu->layout, &pos, &size, text, color, 0, 3);
+        Layout_DrawText(&((Menu *)menu)->layout, &pos, &size, text, color, 0, 3);
     }
 }

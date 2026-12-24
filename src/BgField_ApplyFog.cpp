@@ -26,12 +26,12 @@ inline void Put(BgField *o)
     *(int *)*g_RenderQueue = 0;
 }
 
-void BgField_ApplyFog(BgField *o)
+void BgField_ApplyFog(BgField *bgField)
 {
     RenderQueue_Select(1);
-    Put(o);
+    Put(bgField);
     RenderQueue_Select(0);
-    Put(o);
+    Put(bgField);
     RenderQueue_Flush();
 }
 }

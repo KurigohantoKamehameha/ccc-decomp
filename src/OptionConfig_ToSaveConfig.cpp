@@ -1,3 +1,4 @@
+struct OptionConfig;
 extern "C" {
 struct In {
     int messageSpeed;
@@ -15,8 +16,10 @@ struct Out {
     int messageSpeed, voiceEnabled, bgmVolume, voiceVolume, cameraReversed, difficulty, useSavedData;
 };
 
-void OptionConfig_ToSaveConfig(struct Out *o, struct In *in)
+void OptionConfig_ToSaveConfig(OptionConfig *optionConfig, void *inArg)
 {
+    Out *o = (Out *)optionConfig;
+    In *in = (In *)inArg;
     int a = in->messageSpeed;
     int b = in->voiceEnabled != 0;
     int c = in->bgmVolume;

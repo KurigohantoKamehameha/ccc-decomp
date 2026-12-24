@@ -14,11 +14,11 @@ struct T {
     static void *operator new(unsigned int n) { return Mem_New(n); }
 };
 
-extern "C" void FieldScene_Open(FieldScene *o)
+extern "C" void FieldScene_Open(FieldScene *fieldScene)
 {
     g_GameState.startArea = g_GameState.nextArea != -1 ? g_GameState.nextArea : 0x47;
     T *t = new T(0x20, 1, 1);
-    o->screenTask = t;
+    fieldScene->screenTask = t;
     if (t)
         ScriptTask_LoadFile(t, D_08A20338);
 }

@@ -45,13 +45,13 @@ int DesignData_GetPartCount(void *);
 void BgField_ClearPartFades(BgField *);
 }
 
-extern "C" void BgField_UpdatePartFades(BgField *o, Vec3WA *pos, float size)
+extern "C" void BgField_UpdatePartFades(BgField *bgField, Vec3WA *pos, float size)
 {
     Vec3WA d;
     Vec3WA t;
     Vec3WA *pt = &t;
-    if ((((int)g_GameState.flags) & GAME_DUNGEON) && pos && ((DungeonMap *)o->map) && ((DungeonMap *)o->map)->design) {
-        DungeonMapGrid *g = ((DungeonMapGrid *)((DungeonMap *)o->map)->grid);
+    if ((((int)g_GameState.flags) & GAME_DUNGEON) && pos && ((DungeonMap *)bgField->map) && ((DungeonMap *)bgField->map)->design) {
+        DungeonMapGrid *g = ((DungeonMapGrid *)((DungeonMap *)bgField->map)->grid);
         int cx = (int)((pos->x - g->originX) / size);
         float oz = g->originZ;
         int cz = (int)((pos->z - oz) / size);
@@ -61,8 +61,8 @@ extern "C" void BgField_UpdatePartFades(BgField *o, Vec3WA *pos, float size)
         int x0, x1, z0, z1;
         if (Field_HasFlag(0x80000))
             r = 16;
-        int cnt = DesignData_GetPartCount(((DungeonMap *)o->map)->design);
-        BgField_ClearPartFades(o);
+        int cnt = DesignData_GetPartCount(((DungeonMap *)bgField->map)->design);
+        BgField_ClearPartFades(bgField);
         if (cnt >= 11) {
             x0 = cx - r;
             if (x0 < 0)
@@ -83,10 +83,10 @@ extern "C" void BgField_UpdatePartFades(BgField *o, Vec3WA *pos, float size)
             z0 = 0;
             z1 = 1;
         }
-        BlockCell *cells = ((BlockCell *)((DungeonMap *)o->map)->cells);
-        Ent *ents = ((Ent *)((DungeonMap *)o->map)->entries);
+        BlockCell *cells = ((BlockCell *)((DungeonMap *)bgField->map)->cells);
+        Ent *ents = ((Ent *)((DungeonMap *)bgField->map)->entries);
         if (cells && ents) {
-            int n = DesignData_GetPartCount(((DungeonMap *)o->map)->design);
+            int n = DesignData_GetPartCount(((DungeonMap *)bgField->map)->design);
             float zero = 0.0f;
             float dist = 15.0f;
             if (Field_HasFlag(0x80000))

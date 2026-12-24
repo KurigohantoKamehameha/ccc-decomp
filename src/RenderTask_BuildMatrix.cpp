@@ -24,7 +24,7 @@ inline void Scale(Mat4A *o, Mat4A *a, Vec4A *v)
 
 extern "C" int Layout_GetPartOffset(MobLayout *, int, RenderTask *, float *, float *, float *);
 
-extern "C" void RenderTask_BuildMatrix(MobLayout *l, int i, RenderTask *it, Mat4A *par)
+extern "C" void RenderTask_BuildMatrix(MobLayout *mobLayout, int i, RenderTask *renderTask, Mat4A *par)
 {
     Vec4A v;
     Mat4A m;
@@ -32,18 +32,18 @@ extern "C" void RenderTask_BuildMatrix(MobLayout *l, int i, RenderTask *it, Mat4
     int k;
     Vfpu_Mat4Identity(&m);
     for (k = 0; k < 3; k++) {
-        r[k] = it->position[k].current;
-        s[k] = it->scale[k].current / 100.0f;
-        t[k] = it->rotation[k].current;
+        r[k] = renderTask->position[k].current;
+        s[k] = renderTask->scale[k].current / 100.0f;
+        t[k] = renderTask->rotation[k].current;
     }
-    if ((it->type & 0xFFFF) == 8) {
-        it->flags &= ~0x100;
-        if (!Layout_GetPartOffset(l, i, it, r, s, t))
+    if ((renderTask->type & 0xFFFF) == 8) {
+        renderTask->flags &= ~0x100;
+        if (!Layout_GetPartOffset(mobLayout, i, renderTask, r, s, t))
             return;
-        it->flags |= 0x100;
+        renderTask->flags |= 0x100;
     }
     for (k = 0; k < 3; k++) {
-        TaskWave *w = &it->wave[k];
+        TaskWave *w = &renderTask->wave[k];
         int fl = w->flags;
         for (int j = 0; j < 3; j++, fl >>= 1) {
             if (!(fl & 1))
@@ -61,13 +61,13 @@ extern "C" void RenderTask_BuildMatrix(MobLayout *l, int i, RenderTask *it, Mat4
             }
         }
     }
-    if (it->rotation[1].flags & 0x80000000)
+    if (renderTask->rotation[1].flags & 0x80000000)
         sceVfpuMatrix4RotY(&m, &m, t[1] * 0.017453292f);
-    if (it->rotation[0].flags & 0x80000000)
+    if (renderTask->rotation[0].flags & 0x80000000)
         sceVfpuMatrix4RotX(&m, &m, t[0] * 0.017453292f);
-    if (it->rotation[2].flags & 0x80000000)
+    if (renderTask->rotation[2].flags & 0x80000000)
         sceVfpuMatrix4RotZ(&m, &m, t[2] * 0.017453292f);
-    if ((it->scale[0].flags | it->scale[1].flags | it->scale[2].flags) & 0x80000000) {
+    if ((renderTask->scale[0].flags | renderTask->scale[1].flags | renderTask->scale[2].flags) & 0x80000000) {
         v.x = s[0];
         v.y = s[1];
         v.z = s[2];
@@ -84,21 +84,21 @@ extern "C" void RenderTask_BuildMatrix(MobLayout *l, int i, RenderTask *it, Mat4
         memcpy(&c, par, 0x40);
         Vfpu_Mat4Mul(&m, &m, &c);
     }
-    if (it->parent != -1) {
+    if (renderTask->parent != -1) {
         Mat4A c;
-        RenderTask *p = &((RenderTask *)l->parts)[it->parent];
+        RenderTask *p = &((RenderTask *)mobLayout->parts)[renderTask->parent];
         memcpy(&c, ((Mat4A *)&p->matrix), 0x40);
         Vfpu_Mat4Mul(&m, &c, &m);
-    } else if ((l->flags & 4) && !(it->flags & 0x40)) {
+    } else if ((mobLayout->flags & 4) && !(renderTask->flags & 0x40)) {
         Mat4A c;
-        memcpy(&c, ((Mat4A *)&l->matrix), 0x40);
+        memcpy(&c, ((Mat4A *)&mobLayout->matrix), 0x40);
         Vfpu_Mat4Mul(&m, &c, &m);
     }
-    memcpy(((Mat4A *)&it->matrix), &m, 0x40);
-    it->position[0].base = it->matrix.m[12];
-    it->position[1].base = it->matrix.m[13];
-    it->position[2].base = it->matrix.m[14];
-    it->scale[0].base = s[0];
-    it->scale[1].base = s[1];
-    it->scale[2].base = s[2];
+    memcpy(((Mat4A *)&renderTask->matrix), &m, 0x40);
+    renderTask->position[0].base = renderTask->matrix.m[12];
+    renderTask->position[1].base = renderTask->matrix.m[13];
+    renderTask->position[2].base = renderTask->matrix.m[14];
+    renderTask->scale[0].base = s[0];
+    renderTask->scale[1].base = s[1];
+    renderTask->scale[2].base = s[2];
 }

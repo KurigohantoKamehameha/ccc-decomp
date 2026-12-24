@@ -7,9 +7,9 @@ extern char D_089BD0B0[1];
 extern LayoutColor Layout_GetPartColorNamed(Layout *, const char *);
 extern void Layout_SetPartColorNamed(Layout *, const char *, LayoutColor);
 
-void MyRoom_HighlightPart(MyRoom *o, const char *name, unsigned char both)
+void MyRoom_HighlightPart(MyRoom *myRoom, const char *name, unsigned char both)
 {
-    Layout *l = &o->background;
+    Layout *l = &myRoom->background;
     LayoutColor c = Layout_GetPartColorNamed(l, name);
     c.rgba[0] = 0xD;
     c.rgba[1] = 0x30;

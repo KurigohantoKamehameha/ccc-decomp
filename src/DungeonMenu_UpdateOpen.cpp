@@ -41,82 +41,82 @@ inline int Min(int a, int b)
     return b;
 }
 
-void DungeonMenu_UpdateOpen(DungeonMenu *s)
+void DungeonMenu_UpdateOpen(DungeonMenu *dungeonMenu)
 {
     int n;
-    switch (s->step) {
+    switch (dungeonMenu->step) {
     case 0:
         Play(0x21);
         Mob_Play(((Mob *)g_DungeonMenu->mob), -1, 7, 0);
-        s->step = 1;
-        s->skillRow = s->tabCursor = 0;
-        s->skillCursor = 0;
-        s->skillCount = Player_GetSkillCount();
-        s->visibleSkills = 6;
-        s->visibleSkills = Min(s->skillCount, 6);
-        s->itemCursor = s->itemRow = 0;
-        s->itemCount = Item_CountOwnedInCategory(1);
-        s->visibleItems = 6;
-        n = s->itemCount;
-        s->visibleItems = Min(n, 6);
+        dungeonMenu->step = 1;
+        dungeonMenu->skillRow = dungeonMenu->tabCursor = 0;
+        dungeonMenu->skillCursor = 0;
+        dungeonMenu->skillCount = Player_GetSkillCount();
+        dungeonMenu->visibleSkills = 6;
+        dungeonMenu->visibleSkills = Min(dungeonMenu->skillCount, 6);
+        dungeonMenu->itemCursor = dungeonMenu->itemRow = 0;
+        dungeonMenu->itemCount = Item_CountOwnedInCategory(1);
+        dungeonMenu->visibleItems = 6;
+        n = dungeonMenu->itemCount;
+        dungeonMenu->visibleItems = Min(n, 6);
         float w = 126.0f, h = n * 21;
-        ScrollBar_Setup(s->scrollBar, 0xFF92C928, 0xFF293E00, w, h, n);
-        ScrollBar_SetLayer(s->scrollBar, 1);
-        ScrollBar_SetPriority(s->scrollBar, 5);
-        ScrollBar_SetAdditive(s->scrollBar);
-        Shop_UpdateTabAndHelpIcons(s);
-        DungeonMenu_ScrollList(s, 0);
-        s->listStep = 10;
+        ScrollBar_Setup(dungeonMenu->scrollBar, 0xFF92C928, 0xFF293E00, w, h, n);
+        ScrollBar_SetLayer(dungeonMenu->scrollBar, 1);
+        ScrollBar_SetPriority(dungeonMenu->scrollBar, 5);
+        ScrollBar_SetAdditive(dungeonMenu->scrollBar);
+        Shop_UpdateTabAndHelpIcons(dungeonMenu);
+        DungeonMenu_ScrollList(dungeonMenu, 0);
+        dungeonMenu->listStep = 10;
         break;
     case 1:
-        if (((Mob *)s->mob)->flags & 2)
-            s->step = 10;
+        if (((Mob *)dungeonMenu->mob)->flags & 2)
+            dungeonMenu->step = 10;
         break;
     case 10:
         n = 0;
-        if (s->listStep == 10) {
+        if (dungeonMenu->listStep == 10) {
             if (Hit(10)) {
                 Play(5);
-                Mob_Play(((Mob *)s->mob), -1, 8, 0);
-                s->step = 20;
+                Mob_Play(((Mob *)dungeonMenu->mob), -1, 8, 0);
+                dungeonMenu->step = 20;
             } else if (Hit(5) || Hit(6)) {
-                if (--s->tabCursor <= -1)
-                    s->tabCursor = 1;
+                if (--dungeonMenu->tabCursor <= -1)
+                    dungeonMenu->tabCursor = 1;
                 n = 1;
             } else if (Hit(3) || Hit(7)) {
-                if (++s->tabCursor > 1) {
-                    s->tabCursor = 0;
+                if (++dungeonMenu->tabCursor > 1) {
+                    dungeonMenu->tabCursor = 0;
                 }
                 n = 1;
             }
             if (n) {
-                switch (s->tabCursor) {
+                switch (dungeonMenu->tabCursor) {
                 case 0:
-                    s->helpMode = s->tab = 1;
-                    DungeonMenu_ScrollList(s, s->itemCursor);
+                    dungeonMenu->helpMode = dungeonMenu->tab = 1;
+                    DungeonMenu_ScrollList(dungeonMenu, dungeonMenu->itemCursor);
                     break;
                 case 1:
-                    s->tab = 2;
-                    s->helpMode = 2;
-                    DungeonMenu_ScrollList(s, s->skillCursor);
+                    dungeonMenu->tab = 2;
+                    dungeonMenu->helpMode = 2;
+                    DungeonMenu_ScrollList(dungeonMenu, dungeonMenu->skillCursor);
                     break;
                 }
-                Shop_UpdateTabAndHelpIcons(s);
+                Shop_UpdateTabAndHelpIcons(dungeonMenu);
                 Play(15);
             }
         }
-        switch (s->tab) {
+        switch (dungeonMenu->tab) {
         case 1:
-            DungeonMenu_UpdateItemList(s);
+            DungeonMenu_UpdateItemList(dungeonMenu);
             break;
         case 2:
-            DungeonMenu_UpdateSkillList(s);
+            DungeonMenu_UpdateSkillList(dungeonMenu);
             break;
         }
         break;
     case 20:
-        if (((Mob *)s->mob)->flags & 2)
-            DungeonMenu_Close(s);
+        if (((Mob *)dungeonMenu->mob)->flags & 2)
+            DungeonMenu_Close(dungeonMenu);
         break;
     }
 }

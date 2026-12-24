@@ -1,7 +1,8 @@
+struct Sound;
 extern "C" {
 void SeVoice_SetPan(int, int, int, int);
 
-void Sound_SetSePan(int a, int ch, int vol)
+void Sound_SetSePan(Sound *sound, int ch, int vol)
 {
     int v = vol;
     if (ch) {

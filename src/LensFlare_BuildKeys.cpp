@@ -26,7 +26,7 @@ extern float D_08A1F750;
 void LensFlare_GetEndPoint(Vec3 *, Vec3 *);
 Key *KeyAnim_GetKey(void *, int, int);
 
-int LensFlare_BuildKeys(Vec3 *out, int n, Trail *tr, Vec3 *from, Vec3 *to)
+int LensFlare_BuildKeys(Vec3 *out, int n, Trail *trail, Vec3 *from, Vec3 *to)
 {
     Vec3 d;
     Vec3 s;
@@ -46,10 +46,10 @@ int LensFlare_BuildKeys(Vec3 *out, int n, Trail *tr, Vec3 *from, Vec3 *to)
     }
     g_EffectWorkBuffer.shift = k;
     for (i = 0; i < n; i++) {
-        key = KeyAnim_GetKey(tr->keys, 0x20, i);
+        key = KeyAnim_GetKey(trail->keys, 0x20, i);
         Vfpu_Vec3Scale(&s, &d, key->f);
         Vfpu_Vec3Add(&out[i], from, &s);
-        if ((float)key->t >= tr->limit)
+        if ((float)key->t >= trail->limit)
             return i + 1;
     }
     return 0;

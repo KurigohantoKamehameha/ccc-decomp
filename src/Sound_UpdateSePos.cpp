@@ -41,8 +41,7 @@ inline void Set(Vec4A &v, float x, float y, float z, float w)
     v.w = w;
 }
 
-extern "C" void Sound_UpdateSePos(
-    Sound *mgr, int h, const Vec3 *pos, float near, float far, float volNear, float volFar)
+extern "C" void Sound_UpdateSePos(Sound *mgr, int h, const Vec3 *pos, float near, float far, float volNear, float volFar)
 {
     if (!h)
         return;

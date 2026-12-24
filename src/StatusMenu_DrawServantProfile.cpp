@@ -83,11 +83,11 @@ inline void SetA(Surf *s, int c)
     s->color = (((c >> 24) & 0xFF) << 24) | (((k >> 16) & 0xFF) << 16) | (((k >> 8) & 0xFF) << 8) | (k & 0xFF);
 }
 
-extern "C" void StatusMenu_DrawServantProfile(S *menu)
+extern "C" void StatusMenu_DrawServantProfile(void *menu)
 {
-    S *o = menu;
+    S *o = (S *)menu;
     Save *g = &g_Save;
-    StatusMenu_GetServantTextId(menu, g->servantId, g->servantCostume);
+    StatusMenu_GetServantTextId((S *)menu, g->servantId, g->servantCostume);
     Para *t = &(*(Para *)&g->servantParam);
     if (!D_08A2E280) {
         D_08A2E280 = 1;

@@ -6,7 +6,7 @@ float UvAnimData_GetLength(void *);
 float ColorAnim_GetLength(void *);
 void Model_UpdateMaterialAnim(struct Model *);
 
-void Model_UpdateAnims(struct Model *o)
+void Model_UpdateAnims(Model *o)
 {
     if (!o->motionPaused)
         Model_UpdateMotion(o);

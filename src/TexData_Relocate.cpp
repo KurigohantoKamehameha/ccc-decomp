@@ -24,13 +24,13 @@ void Palette_ClearKeyColor(void *, int, int, int);
 }
 #define R(p) (p) = (p) ? (p) + (int)&(p) : 0
 
-extern "C" void TexData_Relocate(Obj *o)
+extern "C" void TexData_Relocate(void *o)
 {
     B *b = 0;
     int i;
     Hdr *h;
-    R(o->hdr);
-    h = (Hdr *)o->hdr;
+    R(((Obj *)o)->hdr);
+    h = (Hdr *)((Obj *)o)->hdr;
     if (h->na) {
         R(h->a);
         {

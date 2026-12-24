@@ -149,57 +149,57 @@ inline int Clamp(const int &v, const int &lo, const int &hi)
     return v < lo ? lo : hi < v ? hi : v;
 }
 
-extern "C" void BattleHud_UpdateSupport(S *s)
+extern "C" void BattleHud_UpdateSupport(S *battleHud)
 {
     g_HudMpDrain = 0.0f;
-    int n = s->supportKind;
-    if (s->l60.motion == 6) {
-        if (Layout_IsMotionStop(&s->l60)) {
+    int n = battleHud->supportKind;
+    if (battleHud->l60.motion == 6) {
+        if (Layout_IsMotionStop(&battleHud->l60)) {
             if (Hit(9)) {
-                Layout_PlayMotion(&s->l60, 7, 1, 0);
+                Layout_PlayMotion(&battleHud->l60, 7, 1, 0);
                 Pad_Clear(&g_Pad);
                 Play(5, true);
             } else if (Hit(5) || Hit(6) || Hit(4) || Hit(2)) {
-                BarData *old = &s->bars[n];
+                BarData *old = &battleHud->bars[n];
                 if (Hit(5) || Hit(4)) {
-                    if (--s->supportKind < 0)
-                        s->supportKind = 2;
+                    if (--battleHud->supportKind < 0)
+                        battleHud->supportKind = 2;
                 } else if (Hit(6) || Hit(2)) {
-                    if (++s->supportKind >= 3)
-                        s->supportKind = 0;
+                    if (++battleHud->supportKind >= 3)
+                        battleHud->supportKind = 0;
                 }
                 g_BattleHelpVisible = 0;
                 Play(15, false);
                 Vec2A p;
                 p.x = 0.0f;
-                p.y = s->supportRow[s->supportKind] * 21;
-                Layout_SetPartOffset(&s->l60, 2, &p);
-                if (!s->bars[s->supportKind].q.b) {
+                p.y = battleHud->supportRow[battleHud->supportKind] * 21;
+                Layout_SetPartOffset(&battleHud->l60, 2, &p);
+                if (!battleHud->bars[battleHud->supportKind].q.b) {
                     BarData t, r;
-                    ScrollBarState_Assign(&r, &s->bar);
+                    ScrollBarState_Assign(&r, &battleHud->bar);
                     t = r;
                     *old = t;
                     ScrollBarState_Dtor(&t, 2);
-                    int c = BattleHud_CountSupport(s->supportKind);
-                    ScrollBar_SetupEx(&s->bar, 126.0f, c * 21, 0xFF92C928, 0xFF293E00, c, 0, 14);
+                    int c = BattleHud_CountSupport(battleHud->supportKind);
+                    ScrollBar_SetupEx(&battleHud->bar, 126.0f, c * 21, 0xFF92C928, 0xFF293E00, c, 0, 14);
                 } else {
                     BarData t, r;
-                    ScrollBarState_Assign(&r, &s->bar);
+                    ScrollBarState_Assign(&r, &battleHud->bar);
                     t = r;
                     *old = t;
                     ScrollBarState_Dtor(&t, 2);
-                    ScrollBarState_Copy(&s->bar, &s->bars[s->supportKind]);
+                    ScrollBarState_Copy(&battleHud->bar, &battleHud->bars[battleHud->supportKind]);
                 }
             } else if (Hit(8)) {
                 bool err = false, ok = false;
-                if (BattleHud_CountSupport(s->supportKind) > 0) {
+                if (BattleHud_CountSupport(battleHud->supportKind) > 0) {
                     bool done = false;
-                    if (s->supportKind == 0) {
+                    if (battleHud->supportKind == 0) {
                         BattleView *b = ((BattleView *)Battle_Get());
                         if (b) {
                             BattleUnit *u = At(b->units, 0);
-                            int id = Chara_GetSkill((int)u->actor, s->supportSkillSlot, 1, 0);
-                            if (s->supportCursor[s->supportKind] != -1 && id != -1) {
+                            int id = Chara_GetSkill((int)u->actor, battleHud->supportSkillSlot, 1, 0);
+                            if (battleHud->supportCursor[battleHud->supportKind] != -1 && id != -1) {
                                 bool over = false;
                                 int cost = Skill_GetMpCost(id, (int)u->actor, false);
                                 int can = 1;
@@ -218,7 +218,7 @@ extern "C" void BattleHud_UpdateSupport(S *s)
                                 if (can) {
                                     int kind = 0x20;
                                     if (SkillData_Get04(id) != 3)
-                                        kind = BattleCmd_FromSkillSlot(s->supportSkillSlot);
+                                        kind = BattleCmd_FromSkillSlot(battleHud->supportSkillSlot);
                                     b->Push(kind, over);
                                     done = true;
                                     b->Add(cost);
@@ -231,12 +231,12 @@ extern "C" void BattleHud_UpdateSupport(S *s)
                                 }
                             }
                         }
-                    } else if (s->supportKind == 1) {
+                    } else if (battleHud->supportKind == 1) {
                         BattleView *b = ((BattleView *)Battle_Get());
                         if (b) {
                             BattleUnit *u = At(b->units, 2);
                             if (u) {
-                                int id = Master_GetEquipSkill((int)u->actor, s->supportCursor[s->supportKind], 0);
+                                int id = Master_GetEquipSkill((int)u->actor, battleHud->supportCursor[battleHud->supportKind], 0);
                                 if (id != -1 && Skill_TryPayMp(id, (int)u->actor, false) && !Skill_IsBlocked(id)) {
                                     b->Act(1, -1, -1, id);
                                     done = true;
@@ -246,11 +246,11 @@ extern "C" void BattleHud_UpdateSupport(S *s)
                                 }
                             }
                         }
-                    } else if (s->supportKind == 2) {
+                    } else if (battleHud->supportKind == 2) {
                         if (Flag_Get(0x42)) {
                             err = true;
                         } else {
-                            ItemParam *it = Item_GetOwnedInCategory(s->supportCursor[s->supportKind], 0, 0);
+                            ItemParam *it = Item_GetOwnedInCategory(battleHud->supportCursor[battleHud->supportKind], 0, 0);
                             if (it) {
                                 BattleView *b = ((BattleView *)Battle_Get());
                                 if (b)
@@ -261,7 +261,7 @@ extern "C" void BattleHud_UpdateSupport(S *s)
                         }
                     }
                     if (done) {
-                        Layout_PlayMotion(&s->l60, 7, 1, 0);
+                        Layout_PlayMotion(&battleHud->l60, 7, 1, 0);
                         Pad_Clear(&g_Pad);
                     }
                 } else {
@@ -272,10 +272,10 @@ extern "C" void BattleHud_UpdateSupport(S *s)
                 else if (err)
                     Play(7, true);
             } else {
-                int old = s->supportCursor[s->supportKind];
+                int old = battleHud->supportCursor[battleHud->supportKind];
                 BattleHud_UpdateListCursor(
-                    s->supportKind, &s->supportCursor[s->supportKind], &s->supportRow[s->supportKind]);
-                if (s->supportKind == 0) {
+                    battleHud->supportKind, &battleHud->supportCursor[battleHud->supportKind], &battleHud->supportRow[battleHud->supportKind]);
+                if (battleHud->supportKind == 0) {
                     int rows = Clamp(Battle_CountUnitSkills(0), 0, 6);
                     unsigned int bj = 0;
                     BattleUnit *u = 0;
@@ -284,59 +284,59 @@ extern "C" void BattleHud_UpdateSupport(S *s)
                         u = At(b->units, 0);
                     const int act = u ? (int)u->actor : 0;
                     for (int i = 0; i < rows; bj++) {
-                        int top = s->supportCursor[s->supportKind] - s->supportRow[s->supportKind];
+                        int top = battleHud->supportCursor[battleHud->supportKind] - battleHud->supportRow[battleHud->supportKind];
                         int id = -1;
                         if (act)
                             id = Chara_GetSkill(act, top + bj, 1, 0);
                         if (id != -1) {
-                            if (s->supportRow[s->supportKind] == i) {
-                                s->supportSkillSlot = top + bj;
+                            if (battleHud->supportRow[battleHud->supportKind] == i) {
+                                battleHud->supportSkillSlot = top + bj;
                                 break;
                             }
                             i += 1;
                         }
                     }
                 }
-                int last = BattleHud_CountSupport(s->supportKind) - 1;
-                int cur = s->supportCursor[s->supportKind];
+                int last = BattleHud_CountSupport(battleHud->supportKind) - 1;
+                int cur = battleHud->supportCursor[battleHud->supportKind];
                 if (cur != old) {
                     if (old < cur) {
                         if (cur == last)
-                            ScrollBar_ToEnd(&s->bar);
+                            ScrollBar_ToEnd(&battleHud->bar);
                         else
-                            ScrollBar_ScrollDown(&s->bar, 1);
+                            ScrollBar_ScrollDown(&battleHud->bar, 1);
                     } else if (cur == 0)
-                        ScrollBar_ToTop(&s->bar);
+                        ScrollBar_ToTop(&battleHud->bar);
                     else
-                        ScrollBar_ScrollUp(&s->bar, 1);
+                        ScrollBar_ScrollUp(&battleHud->bar, 1);
                 }
             }
         }
-    } else if (s->l60.motion == 7) {
-        if (Layout_IsMotionStop(&s->l60)) {
-            BattleHud_OpenSupport(s, false);
+    } else if (battleHud->l60.motion == 7) {
+        if (Layout_IsMotionStop(&battleHud->l60)) {
+            BattleHud_OpenSupport(battleHud, false);
             for (int i = 0; i < 3; i++)
-                s->bars[i].q.b = 0;
+                battleHud->bars[i].q.b = 0;
         }
     }
-    if (BattleHud_CountSupport(s->supportKind) > 0) {
+    if (BattleHud_CountSupport(battleHud->supportKind) > 0) {
         Vec2A p;
         p.x = 0.0f;
-        p.y = s->supportRow[s->supportKind] * 21;
-        Layout_SetPartOffset(&s->l60, 2, &p);
+        p.y = battleHud->supportRow[battleHud->supportKind] * 21;
+        Layout_SetPartOffset(&battleHud->l60, 2, &p);
     }
     int ia = 0x1F40072;
     int ib = 0x1F400BA;
-    if (s->supportKind == 0) {
+    if (battleHud->supportKind == 0) {
         ia = 0x1F40070;
         ib = 0x1F400B8;
-    } else if (s->supportKind == 1) {
+    } else if (battleHud->supportKind == 1) {
         ia = 0x1F40071;
         ib = 0x1F400B9;
     }
-    Layout_SetPartNamed(&s->l60, s_btl_spt_00, ia);
-    Layout_SetPartNamed(&s->l60, s_btl_spt_01, ib);
-    Layout_Update(&s->l60);
-    MenuIndicator_Update(&s->l920);
-    ScrollBar_Update(&s->bar);
+    Layout_SetPartNamed(&battleHud->l60, s_btl_spt_00, ia);
+    Layout_SetPartNamed(&battleHud->l60, s_btl_spt_01, ib);
+    Layout_Update(&battleHud->l60);
+    MenuIndicator_Update(&battleHud->l920);
+    ScrollBar_Update(&battleHud->bar);
 }

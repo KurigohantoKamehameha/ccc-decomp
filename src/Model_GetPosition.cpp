@@ -11,7 +11,7 @@ struct B {
 
 extern void sceVfpuMemcpy(void *, const void *, unsigned);
 
-extern void *Model_GetPosition(struct Model *s, void *dst)
+extern void *Model_GetPosition(Model *s, void *dst)
 {
     int new_var;
     new_var = 0x40;

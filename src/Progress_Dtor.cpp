@@ -4,7 +4,7 @@
 extern "C" char Progress_vtable[1];
 extern "C" void ProgressState_Dtor(void *, int);
 
-extern "C" void Progress_Dtor(struct Progress *progress, int f)
+extern "C" void Progress_Dtor(Progress *progress, int f)
 {
     if (progress) {
         progress->vtable = Progress_vtable;

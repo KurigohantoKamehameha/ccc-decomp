@@ -10,7 +10,7 @@ extern float ScaleKeys_GetRandomX(void *);
 extern float ScaleKeys_GetRandomY(void *);
 extern void EffectScreen_DrawZoomBlur(ZoomBlur *);
 
-void Particle_DrawBlur(Particle *a, Emitter *b)
+void Particle_DrawBlur(Particle *a, Emitter *b, int arg2)
 {
     if (!b || !a) {
         return;

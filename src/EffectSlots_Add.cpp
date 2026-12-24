@@ -4,7 +4,7 @@ extern "C" {
 extern EffectSlot g_EffectSlots[1];
 int EffectSlots_IsEventEffect(void);
 
-void EffectSlots_Add(void *p)
+void EffectSlots_Add(void *p, int arg1, int arg2, int arg3)
 {
     int i;
     EffectSlot *s = g_EffectSlots;

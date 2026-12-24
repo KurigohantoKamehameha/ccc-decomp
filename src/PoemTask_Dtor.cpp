@@ -24,17 +24,17 @@ typedef struct T {
     char mB0[4];
 } T;
 
-void PoemTask_Dtor(T *s, unsigned int flags)
+void PoemTask_Dtor(void *s, unsigned int flags)
 {
-    if (s) {
-        s->vt = PoemTask_vtable;
-        s->i.vt = PoemTask_ifaceVtable;
-        PoemTaskState_Dtor(s->mB0, 2);
-        Layout_Delete((int)(&s->m50), 2);
-        Iface_Dtor(&s->i);
-        Task_Dtor(s, 0);
+    if ((T *)s) {
+        ((T *)s)->vt = PoemTask_vtable;
+        ((T *)s)->i.vt = PoemTask_ifaceVtable;
+        PoemTaskState_Dtor(((T *)s)->mB0, 2);
+        Layout_Delete((int)(&((T *)s)->m50), 2);
+        Iface_Dtor(&((T *)s)->i);
+        Task_Dtor((T *)s, 0);
         if (flags & 1)
-            Mem_Free(s);
+            Mem_Free((T *)s);
     }
 }
 }

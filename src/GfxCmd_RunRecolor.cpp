@@ -2,8 +2,8 @@
 
 extern "C" int g_RecolorColor;
 
-extern "C" int GfxCmd_RunRecolor(GfxCmd *c)
+extern "C" int GfxCmd_RunRecolor(GfxCmd *gfxCmd)
 {
-    g_RecolorColor = c->value;
+    g_RecolorColor = gfxCmd->value;
     return 1;
 }

@@ -1,3 +1,4 @@
+struct Font;
 struct E {
     short id;
     short a, b;
@@ -10,7 +11,7 @@ struct T {
 
 extern "C" T *GlyphMap_GetTable(void *);
 
-extern "C" int GlyphMap_FindIndex(void *a, short id)
+extern "C" int GlyphMap_FindIndex(Font *a, short id)
 {
     T *t = GlyphMap_GetTable(a);
     if (t) {

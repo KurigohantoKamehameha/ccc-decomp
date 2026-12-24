@@ -2,7 +2,7 @@
 #include "game/camera.h"
 extern "C" void Camera_BuildView(Camera *);
 
-extern "C" float *Camera_GetView(Camera *c)
+extern "C" void *Camera_GetView(Camera *c)
 {
     if (c->dirty & 2) {
         Camera_BuildView(c);

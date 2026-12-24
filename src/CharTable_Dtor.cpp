@@ -3,12 +3,12 @@
 extern "C" char CharTable_vtable[1];
 extern "C" void CharTable_Clear(void *);
 
-extern "C" void CharTable_Dtor(struct CharTable *t, int f)
+extern "C" void CharTable_Dtor(CharTable *charTable, int f)
 {
-    if (t) {
-        t->vtable = (void *)CharTable_vtable;
-        CharTable_Clear(t);
+    if (charTable) {
+        charTable->vtable = (void *)CharTable_vtable;
+        CharTable_Clear(charTable);
         if (f & 1)
-            Mem_Free(t);
+            Mem_Free(charTable);
     }
 }

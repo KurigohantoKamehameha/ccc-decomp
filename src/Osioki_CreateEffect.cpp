@@ -1,7 +1,8 @@
 #include "game/osioki.h"
 
 extern "C" {
-typedef struct {
+typedef struct M
+{
     char p[0x90];
     short flags;
 } M;
@@ -9,7 +10,7 @@ typedef struct {
 extern void Osioki_DeleteEffect(Osioki *);
 extern M *EffectSystem_Create(int, int);
 
-void Osioki_CreateEffect(Osioki *osioki, int kind)
+void Osioki_CreateEffect(Osioki *osioki, int kind, int arg2)
 {
     int id = -1;
     M *m;

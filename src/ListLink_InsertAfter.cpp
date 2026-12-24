@@ -1,11 +1,11 @@
 #include "game/list_node.h"
 
-extern "C" void ListLink_InsertAfter(ListLink *n, ListLink *m)
+extern "C" void ListLink_InsertAfter(ListLink *listLink, ListLink *listLink2)
 {
-    if (n->next) {
-        n->next->prev = m;
-        m->next = n->next;
+    if (listLink->next) {
+        listLink->next->prev = listLink2;
+        listLink2->next = listLink->next;
     }
-    n->next = m;
-    m->prev = n;
+    listLink->next = listLink2;
+    listLink2->prev = listLink;
 }

@@ -1,0 +1,46 @@
+#ifndef GAME_EQUIP_FUNCS_H
+#define GAME_EQUIP_FUNCS_H
+
+struct EquipEntry;
+struct EquipMenu;
+struct EquipParam;
+
+extern "C" {
+void Equip_ClearSlot0(void);
+void Equip_ClearSlot1(void);
+int Equip_CountOwned(void);
+int Equip_CountOwnedAll(int a, int b, int c, int d);
+int Equip_CountOwnedValid(void);
+EquipParam *Equip_Find(int a, int b);
+int Equip_FindOwned(int group, int id, const EquipParam **entry, int *quantity);
+void Equip_FormatEffectText(EquipParam *equipParam, char **number, const char **a, const char **b);
+int Equip_GetBoostedMp(EquipParam *equip, EquipParam *equipParam);
+int Equip_GetBoostedMpSlot0(EquipEntry *equipEntry, int b, int c, int d);
+int Equip_GetBoostedMpSlot1(EquipEntry *equipEntry, int b, int c, int d);
+EquipParam *Equip_GetByIndex(unsigned int id);
+void Equip_GetEffectIcons(EquipParam *equip, int flag, int *a, int *b);
+int Equip_GetOwned(int p0, const EquipParam **equipParam, int count);
+void *Equip_GetOwnedAt(int n, int *count);
+int Equip_GetSkillData08(EquipParam *equipParam);
+void Equip_GetSkillIcons(EquipParam *equip, int param_2, unsigned int *param_3, unsigned int *param_4);
+int Equip_GetSkillId(EquipParam *equip);
+int Equip_GetSkillName(EquipParam *equip);
+void Equip_GetSkillTexts(EquipParam *equip, const char **p1, const void *p2, const void *p3);
+int Equip_GetSlot0(void);
+int Equip_GetSlot1(void);
+int Equip_IsEquipped(EquipEntry *equipEntry);
+int Equip_IsNotEquipped(EquipEntry *equipEntry);
+int Equip_IsSlot0Locked(void);
+int Equip_IsSlot1Locked(void);
+int Equip_ListOwned(EquipEntry *out, int max, int skip);
+void Equip_LoadAssets(EquipMenu *menu);
+int Equip_ReleasePack(void);
+void Equip_RequestPack(void);
+int Equip_SetSlot0(int equip0Category, int equip0Id);
+int Equip_SetSlot1(int equip1Category, int equip1Id);
+int Equip_TrySetSlot0(EquipParam *equip);
+int Equip_TrySetSlot1(EquipParam *equip);
+int Equip_Unload(EquipMenu *menu);
+}
+
+#endif

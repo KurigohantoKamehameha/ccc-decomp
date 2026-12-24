@@ -15,7 +15,7 @@ typedef struct Item {
 
 void GfxCmd_PushScissor(Rect *r, int a, int b, float x, float y);
 
-int RenderTask_SetScissor(MobLayout *v, Item *it)
+int RenderTask_SetScissor(MobLayout *mobLayout, Item *it)
 {
     Rect r;
     Rect *src = it->rect;
@@ -25,7 +25,7 @@ int RenderTask_SetScissor(MobLayout *v, Item *it)
     r.h = src->h;
     float x = it->baseX;
     float y = it->baseY;
-    GfxCmd_PushScissor(&r, v->layer, it->priority, x, y);
+    GfxCmd_PushScissor(&r, mobLayout->layer, it->priority, x, y);
     return 1;
 }
 }

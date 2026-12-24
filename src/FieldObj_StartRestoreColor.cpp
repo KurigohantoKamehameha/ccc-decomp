@@ -4,18 +4,18 @@
 extern "C" {
 void FieldObj_SetModelColor(struct FieldObj *, int);
 
-void FieldObj_StartRestoreColor(struct FieldObj *o, int a)
+void FieldObj_StartRestoreColor(FieldObj *fieldObj, int a)
 {
-    if (((struct Model **)o->vars) && *((struct Model **)o->vars)) {
-        struct Model *q = *((struct Model **)o->vars);
+    if (((struct Model **)fieldObj->vars) && *((struct Model **)fieldObj->vars)) {
+        struct Model *q = *((struct Model **)fieldObj->vars);
         if (!a) {
-            FieldObj_SetModelColor(o, o->originalColor);
+            FieldObj_SetModelColor(fieldObj, fieldObj->originalColor);
             return;
         }
-        o->colorTime = 0;
-        o->colorDuration = a;
-        o->colorFrom = q->color;
-        o->colorTo = o->originalColor;
+        fieldObj->colorTime = 0;
+        fieldObj->colorDuration = a;
+        fieldObj->colorFrom = q->color;
+        fieldObj->colorTo = fieldObj->originalColor;
     }
 }
 }

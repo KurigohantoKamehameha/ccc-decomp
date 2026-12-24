@@ -12,7 +12,7 @@ void Portrait_Free(void *);
 void DList_Remove(void *);
 void Model_Dtor(void *, int);
 
-void CharaData_Free(struct CharacterData *data)
+void CharaData_Free(CharacterData *data)
 {
     int i;
     File_Free(data->file);

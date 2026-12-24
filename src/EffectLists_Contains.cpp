@@ -3,7 +3,7 @@ extern "C" char g_BattleEffectList[];
 extern "C" int EffectSystem_IsBattle();
 extern "C" int EffectList_Contains(void *, int);
 
-extern "C" int EffectLists_Contains(int p0)
+extern "C" int EffectLists_Contains(int p0, int arg1, int arg2, int arg3)
 {
     if (!(p0 == 0)) {
         int r0 = EffectSystem_IsBattle();

@@ -1,3 +1,4 @@
+struct BattleView;
 struct S1 {
     char pad0[0x88C];
     int logLevel;
@@ -9,7 +10,7 @@ extern "C" int Battle_ResetCmds();
 extern "C" S1 *Battle_GetHud();
 extern "C" int BattleHud_ShowTurnCount(S1 *);
 
-extern "C" void Battle_ResetTurn(void)
+extern "C" void Battle_ResetTurn(BattleView *arg0)
 {
     Battle_ResetCmds();
     S1 *result = Battle_GetHud();

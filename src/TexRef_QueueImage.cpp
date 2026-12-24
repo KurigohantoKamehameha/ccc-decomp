@@ -45,16 +45,16 @@ static inline void Cmd6(int a, int b)
     *g_RenderQueue->cur = 0;
 }
 
-void TexRef_QueueImage(TexRef *o)
+void TexRef_QueueImage(TexRef *texRef, int arg1)
 {
-    if ((o->flags & 4) && !(((Texture *)o->texture)->image->flags & 1)) {
-        Cmd16(((Texture *)o->texture)->image->format, 0, 0, ((Texture *)o->texture)->image->swizzled);
-        Cmd17(0, ((Texture *)o->texture)->image->width, ((Texture *)o->texture)->image->height,
-            ((Texture *)o->texture)->image->bufferWidth, (int)(((Texture *)o->texture)->image->data));
-        if ((unsigned)((Texture *)o->texture)->image->format == 4 ||
-            (unsigned)((Texture *)o->texture)->image->format == 5 ||
-            (unsigned)((Texture *)o->texture)->image->format == 6 ||
-            (unsigned)((Texture *)o->texture)->image->format == 7)
+    if ((texRef->flags & 4) && !(((Texture *)texRef->texture)->image->flags & 1)) {
+        Cmd16(((Texture *)texRef->texture)->image->format, 0, 0, ((Texture *)texRef->texture)->image->swizzled);
+        Cmd17(0, ((Texture *)texRef->texture)->image->width, ((Texture *)texRef->texture)->image->height,
+            ((Texture *)texRef->texture)->image->bufferWidth, (int)(((Texture *)texRef->texture)->image->data));
+        if ((unsigned)((Texture *)texRef->texture)->image->format == 4 ||
+            (unsigned)((Texture *)texRef->texture)->image->format == 5 ||
+            (unsigned)((Texture *)texRef->texture)->image->format == 6 ||
+            (unsigned)((Texture *)texRef->texture)->image->format == 7)
             Cmd6(0, 1);
         else
             Cmd6(0, 1);

@@ -1,6 +1,6 @@
 #include "game/key_anim.h"
 
-extern "C" int KeyAnim_IsFlag2(KeyAnim *p0)
+extern "C" int KeyAnim_IsFlag2(KeyAnim *keyAnim)
 {
-    return ((unsigned int)(p0->flags & 0x2) >> 1);
+    return ((unsigned int)(keyAnim->flags & 0x2) >> 1);
 }

@@ -23,20 +23,20 @@ inline void *&At(void **t, int off)
     return *(void **)((char *)t + off);
 }
 
-extern "C" int MovieVideo_Release(MovieVideo *s)
+extern "C" int MovieVideo_Release(MovieVideo *movieVideo)
 {
     int i, off;
-    sceKernelDeleteSema(s->sema);
-    sceKernelDeleteEventFlag(s->event);
-    if (((void **)s->frames)) {
+    sceKernelDeleteSema(movieVideo->sema);
+    sceKernelDeleteEventFlag(movieVideo->event);
+    if (((void **)movieVideo->frames)) {
         i = 0;
-        if (i < s->frameCount) {
+        if (i < movieVideo->frameCount) {
             off = 0;
             do {
-                if (At(((void **)s->frames), off)) {
+                if (At(((void **)movieVideo->frames), off)) {
                     Holder h(off, i);
-                    Heap_FreeOrFail(Heap_Get(3), At(((void **)s->frames), h.off));
-                    void **t = ((void **)s->frames);
+                    Heap_FreeOrFail(Heap_Get(3), At(((void **)movieVideo->frames), h.off));
+                    void **t = ((void **)movieVideo->frames);
                     int o = h.off;
                     i = h.i;
                     At(t, o) = 0;
@@ -44,14 +44,14 @@ extern "C" int MovieVideo_Release(MovieVideo *s)
                 }
                 i++;
                 off += 4;
-            } while (i < s->frameCount);
+            } while (i < movieVideo->frameCount);
         }
-        Heap_FreeOrFail(Heap_Get(3), ((void **)s->frames));
-        s->frames = (void *)(0);
+        Heap_FreeOrFail(Heap_Get(3), ((void **)movieVideo->frames));
+        movieVideo->frames = (void *)(0);
     }
-    if (((void *)s->times)) {
-        Heap_FreeOrFail(Heap_Get(3), ((void *)s->times));
-        s->times = (void *)(0);
+    if (((void *)movieVideo->times)) {
+        Heap_FreeOrFail(Heap_Get(3), ((void *)movieVideo->times));
+        movieVideo->times = (void *)(0);
     }
     return 0;
 }

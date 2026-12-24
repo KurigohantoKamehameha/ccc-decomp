@@ -12,7 +12,8 @@ struct Node {
     Node *end() { return this; }
 };
 
-typedef struct {
+typedef struct FieldList
+{
     char pad00[0x230];
     Node list;
 } FieldList;

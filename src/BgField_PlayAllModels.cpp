@@ -19,12 +19,12 @@ static inline void SetPos(BgFieldModel *e, float v)
     e->model.speedScale = v;
 }
 
-void BgField_PlayAllModels(BgField *c, bool back)
+void BgField_PlayAllModels(BgField *bgField, bool back)
 {
     int i;
     BgFieldModel *e = 0;
     for (i = 0; i < 5; i++) {
-        e = &((BgFieldModel *)c->models)[i];
+        e = &((BgFieldModel *)bgField->models)[i];
         if (!e)
             continue;
         if (!(e->flags & 1))

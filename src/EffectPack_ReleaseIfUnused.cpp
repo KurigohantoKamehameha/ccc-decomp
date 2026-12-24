@@ -2,14 +2,14 @@
 
 extern "C" int EffectPack_Release(EffectPack *, int);
 
-extern "C" void EffectPack_ReleaseIfUnused(EffectPack *p0)
+extern "C" void EffectPack_ReleaseIfUnused(EffectPack *effectPack)
 {
-    if ((p0->flags & 0x1) == 0) {
+    if ((effectPack->flags & 0x1) == 0) {
         return;
     }
-    if (p0->refCount > 0) {
+    if (effectPack->refCount > 0) {
         return;
     }
-    EffectPack_Release(p0, p0->refCount);
+    EffectPack_Release(effectPack, effectPack->refCount);
     return;
 }

@@ -6,7 +6,7 @@ extern "C" {
 #endif
 int Chara_GetKind();
 
-void Master_GetEquipMpEffects(Actor *actor, int *arg1, int *arg2)
+void Master_GetEquipMpEffects(Actor *actor, int *arg1, int *arg2, int arg3)
 {
     short temp_a0;
     short temp_a0_2;

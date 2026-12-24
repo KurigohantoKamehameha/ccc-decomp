@@ -8,7 +8,7 @@ extern "C" MethodPtr Gallery_Unload_method;
 extern "C" void Gallery_SetPhase(void *, int);
 extern "C" void Gallery_SetState(void *, const MethodPtr *, bool);
 
-extern "C" void Gallery_UpdateClose(struct GalleryScreen *screen)
+extern "C" void Gallery_UpdateClose(GalleryScreen *screen)
 {
     switch (screen->state.phase) {
     case 0:

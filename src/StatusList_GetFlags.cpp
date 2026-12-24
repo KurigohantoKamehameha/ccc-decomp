@@ -12,7 +12,7 @@ inline void *inline_fn()
     return *((void **)(((signed char *)(&g_StatusList)) + 4));
 }
 
-int StatusList_GetFlags(void)
+int StatusList_GetFlags(int arg0, int arg1, int arg2, int arg3)
 {
     int temp_s0;
     int temp_v0;

@@ -9,8 +9,7 @@ struct BattleVertex {
 
 void *memset(void *, int, unsigned);
 
-int BattleHud_DrawImageRect(unsigned color, int texture, int, int mode, int priority, float x, float y, float width,
-    float height, float u, float v)
+int BattleHud_DrawImageRect(unsigned int color, int texture, int, int mode, int priority, float x, float y, float width, float height, float u, float v)
 {
     BattleVertex quad[4];
     memset(quad, 0, sizeof(quad));

@@ -14,16 +14,16 @@ extern void Layout_Update(Layout *);
 extern void MenuIndicator_Update(void *);
 extern void DungeonSelect_Detach(void);
 
-void DungeonSelect_Update(DungeonSelect *o)
+void DungeonSelect_Update(DungeonSelect *dungeonSelect)
 {
     Sub *s;
-    DungeonSelect_CallState((char *)o + 0x110, o);
-    FadeRect_Update((char *)o + 0x2C0);
-    PopupDialog_Update((char *)o + 0x190);
-    Layout_Update((Layout *)((char *)o + 0x50));
-    Layout_Update((Layout *)((char *)o + 0xB0));
-    MenuIndicator_Update((char *)o + 0x130);
-    s = ((Sub *)&o->cursor);
+    DungeonSelect_CallState((char *)dungeonSelect + 0x110, dungeonSelect);
+    FadeRect_Update((char *)dungeonSelect + 0x2C0);
+    PopupDialog_Update((char *)dungeonSelect + 0x190);
+    Layout_Update((Layout *)((char *)dungeonSelect + 0x50));
+    Layout_Update((Layout *)((char *)dungeonSelect + 0xB0));
+    MenuIndicator_Update((char *)dungeonSelect + 0x130);
+    s = ((Sub *)&dungeonSelect->cursor);
     if (s->on == 1)
         DungeonSelect_Detach();
 }

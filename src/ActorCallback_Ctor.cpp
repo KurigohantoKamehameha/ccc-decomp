@@ -5,7 +5,7 @@ extern "C" {
 #endif
 extern int ActorCallback_vtable;
 
-void *ActorCallback_Ctor(ActorCallback *callback)
+ActorCallback *ActorCallback_Ctor(ActorCallback *callback)
 {
     callback->vtable = &ActorCallback_vtable;
     callback->owner = 0;

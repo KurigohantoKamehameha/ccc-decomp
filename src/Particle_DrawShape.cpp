@@ -1,13 +1,16 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/vec.h"
+struct Particle;
 
 extern "C" {
-typedef struct {
+typedef struct Quad0
+{
     char b[0x30];
 } Quad0;
 
-typedef struct {
+typedef struct Quad1
+{
     char b[0x50];
 } Quad1;
 
@@ -29,16 +32,16 @@ void sceGuDrawArray(int, int, int, const void *, const void *);
 void sceGuEnable(int);
 void sceGuDisable(int);
 
-void Particle_DrawShape(int a, int mode, int b, Src *s)
+void Particle_DrawShape(Particle *particle, int mode, int b, void *s)
 {
     Mat4 m;
     void *p;
-    g_EffectColor = (s->c[1] << 8 | s->c[0]) | (s->c[3] << 24 | s->c[2] << 16);
+    g_EffectColor = (((Src *)s)->c[1] << 8 | ((Src *)s)->c[0]) | (((Src *)s)->c[3] << 24 | ((Src *)s)->c[2] << 16);
     sceGuColor();
     Vfpu_Mat4Identity(&m);
     sceGuSetMatrix(3, &m);
     sceGuTexOffset(0.0f, 0.0f);
-    sceGuSetMatrix(2, s);
+    sceGuSetMatrix(2, (Src *)s);
     switch (mode) {
     case 0: {
         Quad0 q;

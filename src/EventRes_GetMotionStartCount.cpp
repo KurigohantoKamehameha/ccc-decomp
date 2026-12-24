@@ -1,6 +1,6 @@
 #include "game/event_res.h"
 
-extern "C" int EventRes_GetMotionStartCount(EventRes *s)
+extern "C" int EventRes_GetMotionStartCount(EventRes *eventRes)
 {
-    return s->motionStartCount;
+    return eventRes->motionStartCount;
 }

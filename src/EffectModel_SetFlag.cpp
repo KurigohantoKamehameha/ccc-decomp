@@ -21,10 +21,10 @@ static inline void sd(struct EffectModel *s, unsigned char v)
     ((struct Model *)s->model)->materialPaused = v;
 }
 
-extern "C" void EffectModel_SetFlag(struct EffectModel *s, unsigned char v)
+extern "C" void EffectModel_SetFlag(EffectModel *effectModel, unsigned char v)
 {
-    sa(s, v);
-    sb(s, v);
-    sc(s, v);
-    sd(s, v);
+    sa(effectModel, v);
+    sb(effectModel, v);
+    sc(effectModel, v);
+    sd(effectModel, v);
 }

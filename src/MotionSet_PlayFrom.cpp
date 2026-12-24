@@ -16,12 +16,12 @@ void Model_AddMotion(void *, struct Motion *);
 void Model_PlayMotion(void *, int, int, int, unsigned char, float);
 void UvAnimPak_Play(void *, void *, int, float);
 
-int MotionSet_PlayFrom(struct MotionSet *s, struct MotionSet *tbl, int idx, int id, int unused4, int flag5, float f12)
+int MotionSet_PlayFrom(MotionSet *motionSet, MotionSet *tbl, int idx, int id, int unused4, int flag5, float f12)
 {
     struct Motion *found = 0;
     int ret;
     int i, end;
-    if (!s || !tbl)
+    if (!motionSet || !tbl)
         return 0;
     ret = 1;
     if (idx == -1) {
@@ -47,24 +47,24 @@ int MotionSet_PlayFrom(struct MotionSet *s, struct MotionSet *tbl, int idx, int 
     }
     if (found) {
         if (i == 2 || i == 3 || flag5) {
-            Model_EnableBoneOffsets(s->model);
-            Model_SetRootMode(s->model, 0xD);
+            Model_EnableBoneOffsets(motionSet->model);
+            Model_SetRootMode(motionSet->model, 0xD);
         } else {
-            Model_DisableBoneOffsets(s->model);
-            Model_SetRootMode(s->model, -1);
+            Model_DisableBoneOffsets(motionSet->model);
+            Model_SetRootMode(motionSet->model, -1);
         }
-        Model_ClearMotions(s->model);
-        Model_AddMotion(s->model, found);
-        Model_PlayMotion(s->model, 0, 0, s->flags & 1, (s->flags & 4) != 0, f12);
-        if (s->uvAnims)
+        Model_ClearMotions(motionSet->model);
+        Model_AddMotion(motionSet->model, found);
+        Model_PlayMotion(motionSet->model, 0, 0, motionSet->flags & 1, (motionSet->flags & 4) != 0, f12);
+        if (motionSet->uvAnims)
             goto do_fc;
         goto do_clear;
     }
     return ret;
 do_fc:
-    UvAnimPak_Play(s->uvAnims, s->model, id, f12);
+    UvAnimPak_Play(motionSet->uvAnims, motionSet->model, id, f12);
 do_clear:
-    s->flags &= ~2;
+    motionSet->flags &= ~2;
     return ret;
 }
 }

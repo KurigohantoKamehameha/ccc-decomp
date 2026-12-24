@@ -17,7 +17,7 @@ struct T {
     T() { Model_Ctor(this); }
 };
 
-extern "C" T *FieldModel_NewInstance(int **arg0)
+extern "C" void *FieldModel_NewInstance(int **arg0)
 {
     T *p = new (Heap_NewOrFail(Heap_Get(3), 0x230, 0x23, 0x10, D_089BDAE0, 0x9D)) T;
     Model_InitFrom(p, *arg0, **arg0, 0);

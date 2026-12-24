@@ -1,4 +1,5 @@
 #include "game/vec.h"
+struct Camera;
 
 extern "C" {
 void Vfpu_Vec3Scale(Vec3WA *, const Vec3WA *, float);
@@ -47,8 +48,7 @@ inline void AddTo(Vec3WA &h, const Vec3WA &b)
     h = t;
 }
 
-extern "C" void GameCamera_PlaceAround(
-    void *cam, Vec3WA *out, const Vec3WA *at, const Vec3WA *dir, float dist, float pitch, float yaw, float roll)
+extern "C" void GameCamera_PlaceAround(Camera *cam, Vec3WA *out, const Vec3WA *at, const Vec3WA *dir, float dist, float pitch, float yaw, float roll)
 {
     Vec3WA a, d, e, f;
     Vec3WA up, g, h;

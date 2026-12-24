@@ -11,7 +11,7 @@ extern const E g_DungeonIcons[36], g_DungeonIconsEx[4];
 void DungeonIconEntry_Ctor(E *);
 }
 
-extern "C" E DungeonIcon_Find(int id, int key, bool alt)
+extern "C" E DungeonIcon_Find(int id, int key, bool alt, unsigned char arg3)
 {
     E r;
     DungeonIconEntry_Ctor(&r);

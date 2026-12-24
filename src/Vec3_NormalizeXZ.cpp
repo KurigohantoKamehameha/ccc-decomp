@@ -2,7 +2,7 @@
 #include "game/protos.h"
 extern "C" {
 
-void Vec3_NormalizeXZ(void *arg0, void *arg1)
+void Vec3_NormalizeXZ(const void *arg0, void *arg1)
 {
     float new_var2;
     float temp_f12;

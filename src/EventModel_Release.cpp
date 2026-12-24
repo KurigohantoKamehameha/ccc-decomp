@@ -3,14 +3,14 @@
 extern "C" int ResTable_Remove(int);
 extern "C" int Mob_Delete(int);
 
-extern "C" void EventModel_Release(EventModel *p0)
+extern "C" void EventModel_Release(EventModel *eventModel)
 {
-    LayoutRes_Unload(p0->layoutRes);
-    TexBank_Free(p0->texBank);
-    ResTable_Remove(p0->resTable);
-    if (((int)p0->obj) == 0) {
+    LayoutRes_Unload(eventModel->layoutRes);
+    TexBank_Free(eventModel->texBank);
+    ResTable_Remove(eventModel->resTable);
+    if (((int)eventModel->obj) == 0) {
         return;
     }
-    Mob_Delete(((int)p0->obj));
+    Mob_Delete(((int)eventModel->obj));
     return;
 }

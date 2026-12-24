@@ -4,7 +4,7 @@
 extern "C" {
 int Chara_GetKind(struct Actor *);
 
-void Chara_SetLevel(struct Actor *actor, int v)
+void Chara_SetLevel(Actor *actor, int v)
 {
     if (!actor->data)
         return;

@@ -8,7 +8,7 @@ struct Vec4View : Vec4 {
 struct Material;
 extern Rgba D_08AEFEE0;
 
-extern "C" Rgba ColorAnim_GetColor(Material *m, Vec4View *t)
+extern "C" Rgba ColorAnim_GetColor(void *m, Vec4View *t)
 {
     Vec4View c;
     if (t) {

@@ -6,8 +6,9 @@ struct S1 {
     int perfectFlags;
 };
 
-extern "C" void Field_RecordPerfectBattle(S1 *p0)
+extern "C" void Field_RecordPerfectBattle(void *p0Arg)
 {
+    S1 *p0 = (S1 *)p0Arg;
     if ((p0->perfectFlags & 0x1) == 0) {
         return;
     }

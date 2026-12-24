@@ -2,8 +2,7 @@ extern "C" {
 int Flag_Get();
 int DungeonSelect_GetFloor();
 
-unsigned int DungeonSelect_IsFloorCleared(void)
-
+unsigned int DungeonSelect_IsFloorCleared(void *arg0, int arg1)
 {
     int iVar1;
 

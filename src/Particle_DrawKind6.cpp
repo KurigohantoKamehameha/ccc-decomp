@@ -31,14 +31,14 @@ void sceGuBlendFunc(int, int, int, int, int);
 void EffectScreen_DrawDistortion(Vec3 *, Vec3 *, unsigned, int);
 }
 
-extern "C" void Particle_DrawKind6(Particle *o, E *e)
+extern "C" void Particle_DrawKind6(Particle *o, E *emitter)
 {
     Vec3 size = o->scale;
     Vec3 scr;
     if ((int)size.x == 0)
         return;
     D *d = ParticlePool_GetMatrix(o->node);
-    if (!(e->flags & 0x10)) {
+    if (!(emitter->flags & 0x10)) {
         Mat4A m3, m1, m2;
         Vec3 p;
         Vfpu_Mat4Identity(&m1);
@@ -62,8 +62,8 @@ extern "C" void Particle_DrawKind6(Particle *o, E *e)
         scr.y = d->pos.y;
         scr.z = d->pos.z;
     }
-    if (e->z())
-        scr.z = -e->z()->x;
+    if (emitter->z())
+        scr.z = -emitter->z()->x;
     if (scr.x < 0.0f)
         scr.x = 0.0f;
     else if (scr.x > 480.0f)
@@ -72,7 +72,7 @@ extern "C" void Particle_DrawKind6(Particle *o, E *e)
         scr.y = 0.0f;
     else if (scr.y > 272.0f)
         scr.y = 272.0f;
-    int mode = ColorKeys_GetBlend(e->tex);
+    int mode = ColorKeys_GetBlend(emitter->tex);
     if (mode == 0)
         sceGuBlendFunc(0, 2, 3, 0, 0);
     else if (mode == 1)

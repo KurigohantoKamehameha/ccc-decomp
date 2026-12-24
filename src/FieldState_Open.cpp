@@ -8,8 +8,9 @@ struct S1 {
 extern "C" int FieldScene_Create(int);
 extern "C" int FieldScene_OpenCurrent();
 
-extern "C" int FieldState_Open(S1 *p0)
+extern "C" int FieldState_Open(void *p0Arg)
 {
+    S1 *p0 = (S1 *)p0Arg;
     int r0 = FieldScene_Create(p0->f4);
     if (r0 == 0) {
         return 0;

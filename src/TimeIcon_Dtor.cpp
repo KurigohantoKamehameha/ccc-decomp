@@ -9,7 +9,7 @@ extern "C" void __vec_delete(void *, int, int, void *, int, int);
 extern "C" void Surface_Dtor(void);
 extern "C" void Mem_Free(void *);
 
-extern "C" void TimeIcon_Dtor(struct TimeIcon *icon, int f)
+extern "C" void TimeIcon_Dtor(TimeIcon *icon, int f)
 {
     if (icon) {
         icon->vtable = (void *)TimeIcon_vtable;

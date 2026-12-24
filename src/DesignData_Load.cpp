@@ -21,7 +21,7 @@ struct Mdl {
 
 extern "C" Mdl *File_Load(void *, int, int, int, int, int);
 
-extern "C" Mdl *DesignData_Load(void *src)
+extern "C" void *DesignData_Load(char *src)
 {
     Mdl *m = File_Load(src, 0, 0, -1, 0, 0);
     if (!m)

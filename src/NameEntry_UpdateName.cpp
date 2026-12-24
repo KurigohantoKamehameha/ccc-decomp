@@ -81,89 +81,89 @@ inline void Edit(S *s, bool &first)
     }
 }
 
-extern "C" void NameEntry_UpdateName(S *entry)
+extern "C" void NameEntry_UpdateName(void *entry)
 {
-    entry->tableOpen = 1;
-    bool first = !entry->edited;
-    switch (entry->state) {
+    ((S *)entry)->tableOpen = 1;
+    bool first = !((S *)entry)->edited;
+    switch (((S *)entry)->state) {
     case 0:
-        if (NameEntry_IsPrevState(entry->seq, NameEntry_UpdateNick_method) == 1 ||
-            NameEntry_IsPrevState(entry->seq, NameEntry_UpdateMessage_method) == 1) {
-            NameEntry_SetPhase(entry->seq, 2);
+        if (NameEntry_IsPrevState(((S *)entry)->seq, NameEntry_UpdateNick_method) == 1 ||
+            NameEntry_IsPrevState(((S *)entry)->seq, NameEntry_UpdateMessage_method) == 1) {
+            NameEntry_SetPhase(((S *)entry)->seq, 2);
         } else {
-            Layout *l = &entry->lay;
+            Layout *l = &((S *)entry)->lay;
             Layout_PlayMotion(l, 11, 1, 0);
-            NameRequest *r = &entry->req;
+            NameRequest *r = &((S *)entry)->req;
             if (r->index == 0)
                 Layout_SetPartNamed(l, s_enter_chara, 0x12D0001);
             else
                 Layout_SetPartNamed(l, s_enter_chara, 0x12D0002);
             Layout_ShowPartNamed(l, s_select_base_add, 1);
-            NameEntry_SetPhase(entry->seq, 1);
+            NameEntry_SetPhase(((S *)entry)->seq, 1);
         }
         break;
     case 1:
-        if (Layout_IsMotionStop(&entry->lay) == 1)
-            NameEntry_SetPhase(entry->seq, 2);
+        if (Layout_IsMotionStop(&((S *)entry)->lay) == 1)
+            NameEntry_SetPhase(((S *)entry)->seq, 2);
         break;
     case 2:
-        if (NameEntry_UpdateCursor(entry))
+        if (NameEntry_UpdateCursor((S *)entry))
             break;
-        if (entry->tableMode != 3) {
-            if (MenuInput_IsCirclePressed(-1) && entry->cursor) {
+        if (((S *)entry)->tableMode != 3) {
+            if (MenuInput_IsCirclePressed(-1) && ((S *)entry)->cursor) {
                 if (first)
-                    NameEntry_WriteFamilyNameChar(entry, NameEntry_GetTableChar(entry, entry->tableMode));
+                    NameEntry_WriteFamilyNameChar((S *)entry, NameEntry_GetTableChar((S *)entry, ((S *)entry)->tableMode));
                 else
-                    NameEntry_WriteGivenNameChar(entry, NameEntry_GetTableChar(entry, entry->tableMode));
+                    NameEntry_WriteGivenNameChar((S *)entry, NameEntry_GetTableChar((S *)entry, ((S *)entry)->tableMode));
             } else {
-                Edit(entry, first);
+                Edit((S *)entry, first);
             }
         } else {
-            char *t = NameEntry_GetPressedKanji(entry);
+            char *t = NameEntry_GetPressedKanji((S *)entry);
             if (t) {
                 if (first)
-                    NameEntry_WriteFamilyNameChar(entry, t);
+                    NameEntry_WriteFamilyNameChar((S *)entry, t);
                 else
-                    NameEntry_WriteGivenNameChar(entry, t);
+                    NameEntry_WriteGivenNameChar((S *)entry, t);
             } else {
-                Edit(entry, first);
+                Edit((S *)entry, first);
             }
         }
         break;
     case 5: {
-        NameRequest *r = &entry->req;
+        NameRequest *r = &((S *)entry)->req;
         if (r->index == 0) {
-            Layout_PlayMotion(&entry->lay, 1, 1, 1);
-            entry->scrollLocked = 1;
+            Layout_PlayMotion(&((S *)entry)->lay, 1, 1, 1);
+            ((S *)entry)->scrollLocked = 1;
         } else {
-            Layout_PlayMotion(&entry->lay, 4, 1, 1);
-            entry->scrollLocked = 1;
+            Layout_PlayMotion(&((S *)entry)->lay, 4, 1, 1);
+            ((S *)entry)->scrollLocked = 1;
         }
-        NameEntry_SetPhase(entry->seq, 6);
+        NameEntry_SetPhase(((S *)entry)->seq, 6);
         break;
     }
     case 6:
-        if (Layout_IsMotionStop(&entry->lay) == 1) {
-            NameEntry_SetState(entry->seq, NameEntry_UpdateGender_method, 0);
-            entry->tableOpen = 0;
-            entry->scrollLocked = 0;
+        if (Layout_IsMotionStop(&((S *)entry)->lay) == 1) {
+            NameEntry_SetState(((S *)entry)->seq, NameEntry_UpdateGender_method, 0);
+            ((S *)entry)->tableOpen = 0;
+            ((S *)entry)->scrollLocked = 0;
         }
         break;
     case 4:
-        NameEntry_SetState(entry->seq, NameEntry_UpdateNick_method, 0);
+        NameEntry_SetState(((S *)entry)->seq, NameEntry_UpdateNick_method, 0);
         break;
     case 3:
-        NameEntry_SetState(entry->seq, NameEntry_UpdateMessage_method, 0);
+        NameEntry_SetState(((S *)entry)->seq, NameEntry_UpdateMessage_method, 0);
         break;
     }
     if (first) {
-        entry->cursorOffset = entry->familyCursor * 18.0f;
-        entry->cursorOffsetY = 0.0f;
+        ((S *)entry)->cursorOffset = ((S *)entry)->familyCursor * 18.0f;
+        ((S *)entry)->cursorOffsetY = 0.0f;
     } else {
-        int n = entry->givenCursor;
+        int n = ((S *)entry)->givenCursor;
         if (n >= 4)
             n = 3;
-        entry->cursorOffset = n * 18 + 80;
-        entry->cursorOffsetY = 0.0f;
+        ((S *)entry)->cursorOffset = n * 18 + 80;
+        ((S *)entry)->cursorOffsetY = 0.0f;
     }
 }

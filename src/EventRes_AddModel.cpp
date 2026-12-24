@@ -25,19 +25,19 @@ struct O {
 
 extern "C" void EventModel_SetPath(W *, int);
 
-extern "C" void EventRes_AddModel(O *o, int a, int b)
+extern "C" void EventRes_AddModel(O *eventRes, int a, int b)
 {
-    if (o->n < 10) {
+    if (eventRes->n < 10) {
         int i, idx = 0;
         for (i = 0; i < 10; i++) {
-            if (!o->s[o->n].w)
+            if (!eventRes->s[eventRes->n].w)
                 break;
             idx++;
         }
         W *w = new W(0x10C, 0x44, 0x1C, 1);
-        o->s[idx].w = w;
+        eventRes->s[idx].w = w;
         EventModel_SetPath(w, a);
-        o->s[idx].v = b;
-        o->n++;
+        eventRes->s[idx].v = b;
+        eventRes->n++;
     }
 }

@@ -5,8 +5,7 @@ extern char D_089BDF68[1], D_089BDF70[1], D_089BDF78[1], D_089BDF80[1], D_089BDF
 void Heap_Create(char *, const char *, int, int);
 int sprintf(char *, const char *, ...);
 
-void Heap_InitAll(
-    int sysSize, int gameSize, int soundSize, int masterSize, int servantSize, int newWorkSize, int criSize)
+void Heap_InitAll(int sysSize, int gameSize, int soundSize, int masterSize, int servantSize, int newWorkSize, int criSize, int arg7)
 {
     char buf[128];
     if (0 < soundSize)

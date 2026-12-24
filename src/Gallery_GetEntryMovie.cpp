@@ -4,7 +4,7 @@ extern "C" {
 void *Gallery_GetEntry();
 int Gallery_CheckEntryFlags(int, void *);
 
-int Gallery_GetEntryMovie(int arg0)
+int Gallery_GetEntryMovie(int arg0, int arg1, int arg2)
 {
     void *temp_v0;
 

@@ -5,12 +5,12 @@ extern "C" {
 extern int *g_RenderQueue;
 int TexRef_GetClutBlocks(struct TexRef *);
 
-void TexRef_QueueClut(struct TexRef *o)
+void TexRef_QueueClut(TexRef *texRef)
 {
-    if (o->flags & 4) {
-        unsigned short f = ((struct TexImage *)((struct Texture *)o->texture)->image)->format;
+    if (texRef->flags & 4) {
+        unsigned short f = ((struct TexImage *)((struct Texture *)texRef->texture)->image)->format;
         if (f == 4 || f == 5 || f == 6 || f == 7) {
-            unsigned short id = ((struct Palette *)((struct Texture *)o->texture)->palette)->format;
+            unsigned short id = ((struct Palette *)((struct Texture *)texRef->texture)->palette)->format;
             int *c = (int *)*g_RenderQueue;
             int k, v;
             c[0] = 0xD;
@@ -20,9 +20,9 @@ void TexRef_QueueClut(struct TexRef *o)
             c[4] = 0;
             *g_RenderQueue += 0x14;
             *(int *)*g_RenderQueue = 0;
-            k = TexRef_GetClutBlocks(o);
+            k = TexRef_GetClutBlocks(texRef);
             c = (int *)*g_RenderQueue;
-            v = (int)(((struct Palette *)((struct Texture *)o->texture)->palette)->colors);
+            v = (int)(((struct Palette *)((struct Texture *)texRef->texture)->palette)->colors);
             c[0] = 0xC;
             c[1] = k;
             c[2] = v;

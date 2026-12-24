@@ -8,7 +8,7 @@ extern "C" void StatusMenu_SetPhase(void *, int);
 extern "C" int Pak_PendingCount(void);
 extern "C" void StatusMenu_SetState(void *, const MethodPtr *, bool);
 
-extern "C" void StatusMenu_LoadPack(struct StatusMenu *menu)
+extern "C" void StatusMenu_LoadPack(StatusMenu *menu)
 {
     switch (menu->state.phase) {
     case 0:

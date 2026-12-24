@@ -1,3 +1,4 @@
+struct Args;
 struct S1 {
     int source;
     char pad4[0x4];
@@ -19,8 +20,9 @@ struct S1 {
 
 extern "C" int BattleUnit_GetEffects(int, void *, void *, int, int);
 
-extern "C" int HitEffects_Collect(S1 *p0)
+extern "C" int HitEffects_Collect(Args *args)
 {
+    S1 *p0 = (S1 *)args;
     int r0 = BattleUnit_GetEffects(p0->source, ((char *)p0 + 16), ((char *)p0 + 24), p0->mode, 0xC);
     p0->hpDrainCount = r0;
     int r1 = BattleUnit_GetEffects(p0->source, ((char *)p0 + 36), ((char *)p0 + 44), p0->mode, 0xD);

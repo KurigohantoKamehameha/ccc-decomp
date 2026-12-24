@@ -9,7 +9,7 @@ extern "C" void SgDirState_Dtor(void *, int);
 extern "C" void Surface_Dtor(void);
 extern "C" void Mem_Free(void *);
 
-extern "C" void SgDir_Dtor(struct SgDir *dir, int f)
+extern "C" void SgDir_Dtor(SgDir *dir, int f)
 {
     if (dir) {
         dir->vtable = (void *)SgDir_vtable;

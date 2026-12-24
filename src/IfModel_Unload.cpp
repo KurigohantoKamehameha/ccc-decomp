@@ -10,7 +10,7 @@ void Mob_Delete(int);
 int sprintf(char *, const char *, ...);
 void Pak_Release(char *);
 
-void IfModel_Unload(struct IfModel *model)
+void IfModel_Unload(IfModel *model)
 {
     char buf[256];
     LayoutRes_Unload(0x44);

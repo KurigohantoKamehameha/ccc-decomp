@@ -1,0 +1,54 @@
+#ifndef GAME_EVENT_RES_FUNCS_H
+#define GAME_EVENT_RES_FUNCS_H
+
+struct Actor;
+struct EventFile;
+struct EventLoadList;
+struct EventRes;
+
+extern "C" {
+void EventRes_AddActor(EventRes *eventRes, int kind, int a2, int a3);
+void EventRes_AddCamBank(EventRes *eventRes, int param_2, unsigned int param_3);
+void EventRes_AddEffectFile(EventRes *eventRes, char *name, int x);
+int EventRes_AddMotion(EventRes *eventRes, const char *name, int arg);
+void EventRes_AddPak(EventRes *eventRes, EventLoadList *eventLoadList, int b);
+void EventRes_AddPicture(EventRes *eventRes, char *path, int x);
+void EventRes_AddSoundBank(EventRes *eventRes, int id, int tag);
+void EventRes_AddTexture(EventRes *eventRes, unsigned int param_2, unsigned int param_3);
+void EventRes_AttachMotions(EventRes *eventRes, Actor *a);
+void EventRes_ClearMotionStarts(EventRes *eventRes);
+int EventRes_ClearName(EventRes *eventRes, EventFile *eventFile);
+int EventRes_CopyName(EventRes *eventRes, EventFile *eventFile, EventFile *eventFile2);
+EventRes *EventRes_Ctor(EventRes *eventRes);
+void EventRes_DisableActors(EventRes *eventRes);
+void EventRes_Dtor(int p0, int p1);
+int EventRes_GetCamBank(int p0, int p1);
+int EventRes_GetCount(EventRes *eventRes, unsigned int kind);
+int EventRes_GetEffectFile(int p0, int p1);
+int EventRes_GetModel(int p0, int p1);
+int EventRes_GetMotionStart(int p0, int p1);
+int EventRes_GetMotionStartCount(EventRes *eventRes);
+int EventRes_GetPicture(int p0, int p1);
+int EventRes_GetServantPakGroup(EventRes *eventRes, int x);
+int EventRes_GetServantPakId(EventRes *unused, int base, int n);
+int EventRes_GetServantPakIndex(void *t, int x);
+int EventRes_HasPakId(EventRes *eventRes, int v);
+int EventRes_IsCharaId(EventRes *eventRes, int x);
+void EventRes_LoadPendingMotions(EventRes *eventRes);
+int EventRes_RefreshCharaPaks(EventRes *eventRes, int arg);
+void EventRes_ReleaseActors(void *arg0);
+void EventRes_ReleaseAll(EventRes *eventRes, unsigned char ev);
+void EventRes_ReleaseAllPaks(EventRes *eventRes);
+void EventRes_ReleaseAllTrap(void);
+void EventRes_ReleaseById(EventRes *eventRes, int id, unsigned char ev);
+void EventRes_ReleaseByIdTrap(void);
+void EventRes_ReleasePakById(EventRes *eventRes, int id);
+void EventRes_ReleasePaks(EventRes *eventRes);
+void EventRes_ReleaseServantExPak(void *o);
+void EventRes_ReplacePak(EventRes *eventRes, const char *name);
+void EventRes_RequestPak(EventRes *eventRes, const char *name, int value, unsigned char type, unsigned char load);
+void EventRes_RequestPaks(EventRes *eventRes);
+void EventRes_SetName(void *owner, EventFile *entry, const char *name, unsigned char type, int value);
+}
+
+#endif

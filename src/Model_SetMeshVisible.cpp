@@ -4,7 +4,7 @@
 extern "C" {
 void Model_SetPartVisible(struct Model *, int);
 
-void Model_SetMeshVisible(struct Model *o, int i, unsigned char on)
+void Model_SetMeshVisible(Model *o, int i, unsigned char on)
 {
     struct ModelData *t = (ModelData *)o->data;
     if (!t || i >= t->meshCount || i < 0)

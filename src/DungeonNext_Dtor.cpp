@@ -10,7 +10,7 @@ extern "C" void LayoutRes_Unload(int);
 extern "C" void Task_Dtor(void *, int);
 extern "C" void Mem_Free(void *);
 
-extern "C" void DungeonNext_Dtor(struct DungeonNext *next, int f)
+extern "C" void DungeonNext_Dtor(DungeonNext *next, int f)
 {
     if (next) {
         next->vtable = (void *)DungeonNext_vtable;

@@ -2,7 +2,7 @@
 #include "game/actor_callback.h"
 extern "C" char D_08A2D488[1];
 
-extern "C" void ActorCallback_Dtor(struct ActorCallback *callback, int f)
+extern "C" void ActorCallback_Dtor(ActorCallback *callback, int f)
 {
     if (callback) {
         callback->vtable = D_08A2D488;

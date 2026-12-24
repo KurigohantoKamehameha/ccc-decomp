@@ -41,8 +41,9 @@ void GameCamera_SetFov(void *, float);
 void GameCamera_SetMode(void *, int, int);
 }
 
-extern "C" void GameCamera_Reset(Cam *cam)
+extern "C" void GameCamera_Reset(void *camArg)
 {
+    Cam *cam = (Cam *)camArg;
     cam->eye = Pos3W(0, 0, 0);
     cam->target = Pos3W(0, 0, 0);
     cam->angles = Pos3W(0, 0, 0);

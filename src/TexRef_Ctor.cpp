@@ -1,7 +1,7 @@
 #include "game/tex_ref.h"
 
-extern "C" TexRef *TexRef_Ctor(TexRef *q)
+extern "C" TexRef *TexRef_Ctor(TexRef *texRef)
 {
-    q->texture = 0;
-    return q;
+    texRef->texture = 0;
+    return texRef;
 }

@@ -2,15 +2,15 @@
 
 extern "C" void Pad_Clear(PadRepeat *);
 
-extern "C" void Pad_SetEnabled(PadRepeat *p, unsigned char a, unsigned char b)
+extern "C" void Pad_SetEnabled(PadRepeat *padRepeat, unsigned char a, unsigned char b)
 {
-    if (p->enabled != a) {
-        p->enabled = a;
+    if (padRepeat->enabled != a) {
+        padRepeat->enabled = a;
         if (!b) {
             if (!a)
-                Pad_Clear(p);
+                Pad_Clear(padRepeat);
             else
-                p->masked = 0xFFFF;
+                padRepeat->masked = 0xFFFF;
         }
     }
 }

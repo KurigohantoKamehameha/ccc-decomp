@@ -8,10 +8,10 @@ struct S2 {
 
 extern "C" GameCamera *g_Camera;
 
-extern "C" float EffectCamera_LoadNear(S2 *p0)
+extern "C" float EffectCamera_LoadNear(float *p0)
 {
     if (!(g_Camera == 0)) {
-        p0->nearPlane = g_Camera->camera.zNear;
+        ((S2 *)p0)->nearPlane = g_Camera->camera.zNear;
     }
-    return p0->nearPlane;
+    return ((S2 *)p0)->nearPlane;
 }

@@ -9,7 +9,7 @@ extern "C" void Task_Dtor(void *, int);
 extern "C" void GalleryState_Dtor(void *, int);
 extern "C" void Mem_Free(void *);
 
-extern "C" void Gallery_Dtor(struct GalleryScreen *screen, int f)
+extern "C" void Gallery_Dtor(GalleryScreen *screen, int f)
 {
     if (screen) {
         screen->vtable = (void *)Gallery_vtable;

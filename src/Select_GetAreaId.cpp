@@ -1,7 +1,8 @@
 #include "game/funcs.h"
+struct Select;
 extern "C" {
 
-int Select_GetAreaId(int p0, int p1)
+int Select_GetAreaId(Select *select, int p1)
 {
     switch (p1) {
     case 0:

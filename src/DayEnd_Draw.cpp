@@ -2,7 +2,7 @@
 #include "game/protos.h"
 #include "game/day_end.h"
 
-extern "C" void DayEnd_Draw(DayEnd *s)
+extern "C" void DayEnd_Draw(DayEnd *dayEnd)
 {
-    Layout_Draw(((char *)&s->layout));
+    Layout_Draw(((char *)&dayEnd->layout));
 }

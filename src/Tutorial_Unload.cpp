@@ -1,9 +1,9 @@
 #include "game/funcs.h"
+struct Tutorial;
 extern "C" int ObjFile_ReleaseByFlags(int, int);
 
-extern "C" int Tutorial_Unload(void)
+extern "C" void Tutorial_Unload(Tutorial *tutorial)
 {
     TexBank_Free(0x13A);
-    int result = ObjFile_ReleaseByFlags(0x400, 0);
-    return result;
+    ObjFile_ReleaseByFlags(0x400, 0);
 }

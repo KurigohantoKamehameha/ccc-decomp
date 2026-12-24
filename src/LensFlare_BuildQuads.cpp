@@ -38,7 +38,7 @@ void Vfpu_Mat4Identity(struct Mat4 *);
 void sceVfpuMatrix4RotZ(struct Mat4 *, struct Mat4 *, float);
 void sceKernelDcacheWritebackRange(void *, int);
 
-void LensFlare_BuildQuads(struct Quad *a0, unsigned int *a1, int a2, struct Vec3 *a3, struct Obj4EF *t0)
+void LensFlare_BuildQuads(Quad *a0, unsigned int *a1, int a2, Vec3 *a3, Obj4EF *t0)
 {
     int i;
     float half = 0.5f;

@@ -3,12 +3,12 @@
 extern "C" int g_MovieAudioPlayed;
 extern "C" int g_MovieAudioMissed;
 
-extern "C" int MovieAudio_Reset(MovieAudio *p0)
+extern "C" int MovieAudio_Reset(MovieAudio *movieAudio)
 {
     g_MovieAudioPlayed = 0;
     g_MovieAudioMissed = 0;
-    p0->writeIndex = 0;
-    p0->readIndex = 0;
-    p0->filledCount = 0;
+    movieAudio->writeIndex = 0;
+    movieAudio->readIndex = 0;
+    movieAudio->filledCount = 0;
     return 0;
 }

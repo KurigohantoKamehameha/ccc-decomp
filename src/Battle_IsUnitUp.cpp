@@ -7,7 +7,7 @@ typedef struct UnitState {
     int state;
 } UnitState;
 
-int Battle_IsUnitUp(Battle *battle, int index)
+int Battle_IsUnitUp(Battle *battle, int index, int arg2)
 {
     int result = 1;
     UnitState *unit = (UnitState *)Battle_UnitAt(battle->units, index);

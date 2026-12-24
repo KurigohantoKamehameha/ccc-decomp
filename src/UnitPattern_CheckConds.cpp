@@ -1,8 +1,8 @@
+struct BattleUnit;
 extern "C" {
 unsigned int BattleUnit_CheckPatternCond(unsigned int *param_1, unsigned int param_2, unsigned int param_3);
 
-unsigned int UnitPattern_CheckConds(unsigned int unit, unsigned int cond1, int param_3, unsigned int cond2, int param_5,
-    unsigned int type, unsigned int value1, unsigned int value2, unsigned int uStackX_0)
+unsigned int UnitPattern_CheckConds(BattleUnit *unit, unsigned int cond1, int param_3, unsigned int cond2, int param_5, unsigned int type, unsigned int value1, unsigned int value2, unsigned int uStackX_0)
 {
     int iVar1;
     int iVar2;

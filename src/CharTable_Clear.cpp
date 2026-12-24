@@ -5,14 +5,14 @@
 extern "C" {
 void CharTable_ClearRow(CharTable *, int);
 
-void CharTable_Clear(CharTable *h)
+void CharTable_Clear(CharTable *charTable)
 {
     long long i;
-    if (!h->entries)
+    if (!charTable->entries)
         return;
-    for (i = ((unsigned int)h->count) - 1; i >= 0; i--)
-        CharTable_ClearRow(h, i);
-    Mem_FreeHeap3(h->entries);
-    h->entries = 0;
+    for (i = ((unsigned int)charTable->count) - 1; i >= 0; i--)
+        CharTable_ClearRow(charTable, i);
+    Mem_FreeHeap3(charTable->entries);
+    charTable->entries = 0;
 }
 }

@@ -3,12 +3,14 @@
 #include "game/gfx_cmd.h"
 
 extern "C" {
-typedef struct {
+typedef struct Sub18
+{
     int flags;
     char pad04[0x14];
 } Sub18;
 
-typedef struct {
+typedef struct Obj08
+{
     int id;
     int count;
     Sub18 *textures;

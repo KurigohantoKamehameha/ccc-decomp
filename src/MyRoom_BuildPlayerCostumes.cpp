@@ -11,12 +11,12 @@ extern struct Str3 D_089BCF78[6];
 int Item_IsOwned(int, int);
 int MyRoom_CountOwnedCostumes(int);
 
-void MyRoom_BuildPlayerCostumes(struct MyRoom *o)
+void MyRoom_BuildPlayerCostumes(MyRoom *myRoom)
 {
     int kind, id1, id2;
     float y;
     int n;
-    if (o->playerCostumeCount > 0)
+    if (myRoom->playerCostumeCount > 0)
         return;
     kind = -1;
     id1 = -1;
@@ -36,14 +36,14 @@ void MyRoom_BuildPlayerCostumes(struct MyRoom *o)
     y = 0.0f;
     n = 0;
     if (Item_IsOwned(kind, 0)) {
-        o->playerCostumes[n].textId = id1;
-        o->playerCostumes[n].helpTextId = id2;
-        o->playerCostumes[n].name = (const char *)D_08A295A0[0];
-        o->playerCostumes[n].part = D_089BCF78[0].a;
-        o->playerCostumes[n].part2 = D_089BCF78[0].b;
-        o->playerCostumes[n].part3 = D_089BCF78[0].c;
-        o->playerCostumes[n].offsetY = y;
-        o->playerCostumes[n].costumeId = 8;
+        myRoom->playerCostumes[n].textId = id1;
+        myRoom->playerCostumes[n].helpTextId = id2;
+        myRoom->playerCostumes[n].name = (const char *)D_08A295A0[0];
+        myRoom->playerCostumes[n].part = D_089BCF78[0].a;
+        myRoom->playerCostumes[n].part2 = D_089BCF78[0].b;
+        myRoom->playerCostumes[n].part3 = D_089BCF78[0].c;
+        myRoom->playerCostumes[n].offsetY = y;
+        myRoom->playerCostumes[n].costumeId = 8;
         n++;
     } else {
         y -= 21.0f;
@@ -51,14 +51,14 @@ void MyRoom_BuildPlayerCostumes(struct MyRoom *o)
     id1++;
     id2++;
     if (Item_IsOwned(kind, 1)) {
-        o->playerCostumes[n].textId = id1;
-        o->playerCostumes[n].helpTextId = id2;
-        o->playerCostumes[n].name = (const char *)D_08A295A0[1];
-        o->playerCostumes[n].part = D_089BCF78[1].a;
-        o->playerCostumes[n].part2 = D_089BCF78[1].b;
-        o->playerCostumes[n].part3 = D_089BCF78[1].c;
-        o->playerCostumes[n].offsetY = y;
-        o->playerCostumes[n].costumeId = 9;
+        myRoom->playerCostumes[n].textId = id1;
+        myRoom->playerCostumes[n].helpTextId = id2;
+        myRoom->playerCostumes[n].name = (const char *)D_08A295A0[1];
+        myRoom->playerCostumes[n].part = D_089BCF78[1].a;
+        myRoom->playerCostumes[n].part2 = D_089BCF78[1].b;
+        myRoom->playerCostumes[n].part3 = D_089BCF78[1].c;
+        myRoom->playerCostumes[n].offsetY = y;
+        myRoom->playerCostumes[n].costumeId = 9;
         n++;
     } else {
         y -= 21.0f;
@@ -66,14 +66,14 @@ void MyRoom_BuildPlayerCostumes(struct MyRoom *o)
     id1++;
     id2++;
     if (Item_IsOwned(kind, 2)) {
-        o->playerCostumes[n].textId = id1;
-        o->playerCostumes[n].helpTextId = id2;
-        o->playerCostumes[n].name = (const char *)D_08A295A0[2];
-        o->playerCostumes[n].part = D_089BCF78[2].a;
-        o->playerCostumes[n].part2 = D_089BCF78[2].b;
-        o->playerCostumes[n].part3 = D_089BCF78[2].c;
-        o->playerCostumes[n].offsetY = y;
-        o->playerCostumes[n].costumeId = 0xA;
+        myRoom->playerCostumes[n].textId = id1;
+        myRoom->playerCostumes[n].helpTextId = id2;
+        myRoom->playerCostumes[n].name = (const char *)D_08A295A0[2];
+        myRoom->playerCostumes[n].part = D_089BCF78[2].a;
+        myRoom->playerCostumes[n].part2 = D_089BCF78[2].b;
+        myRoom->playerCostumes[n].part3 = D_089BCF78[2].c;
+        myRoom->playerCostumes[n].offsetY = y;
+        myRoom->playerCostumes[n].costumeId = 0xA;
         n++;
     } else {
         y -= 21.0f;
@@ -81,14 +81,14 @@ void MyRoom_BuildPlayerCostumes(struct MyRoom *o)
     id1++;
     id2++;
     if (Item_IsOwned(kind, 3)) {
-        o->playerCostumes[n].textId = id1;
-        o->playerCostumes[n].helpTextId = id2;
-        o->playerCostumes[n].name = (const char *)D_08A295A0[3];
-        o->playerCostumes[n].part = D_089BCF78[3].a;
-        o->playerCostumes[n].part2 = D_089BCF78[3].b;
-        o->playerCostumes[n].part3 = D_089BCF78[3].c;
-        o->playerCostumes[n].offsetY = y;
-        o->playerCostumes[n].costumeId = 0xB;
+        myRoom->playerCostumes[n].textId = id1;
+        myRoom->playerCostumes[n].helpTextId = id2;
+        myRoom->playerCostumes[n].name = (const char *)D_08A295A0[3];
+        myRoom->playerCostumes[n].part = D_089BCF78[3].a;
+        myRoom->playerCostumes[n].part2 = D_089BCF78[3].b;
+        myRoom->playerCostumes[n].part3 = D_089BCF78[3].c;
+        myRoom->playerCostumes[n].offsetY = y;
+        myRoom->playerCostumes[n].costumeId = 0xB;
         n++;
     } else {
         y -= 21.0f;
@@ -98,14 +98,14 @@ void MyRoom_BuildPlayerCostumes(struct MyRoom *o)
     switch (g_Save.playerId) {
     case 0:
         if (MyRoom_CountOwnedCostumes(g_Save.playerId) > 0) {
-            o->playerCostumes[n].textId = id1;
-            o->playerCostumes[n].helpTextId = id2;
-            o->playerCostumes[n].name = (const char *)D_08A295A0[4];
-            o->playerCostumes[n].part = D_089BCF78[4].a;
-            o->playerCostumes[n].part2 = D_089BCF78[4].b;
-            o->playerCostumes[n].part3 = D_089BCF78[4].c;
-            o->playerCostumes[n].offsetY = y;
-            o->playerCostumes[n].costumeId = 0xC;
+            myRoom->playerCostumes[n].textId = id1;
+            myRoom->playerCostumes[n].helpTextId = id2;
+            myRoom->playerCostumes[n].name = (const char *)D_08A295A0[4];
+            myRoom->playerCostumes[n].part = D_089BCF78[4].a;
+            myRoom->playerCostumes[n].part2 = D_089BCF78[4].b;
+            myRoom->playerCostumes[n].part3 = D_089BCF78[4].c;
+            myRoom->playerCostumes[n].offsetY = y;
+            myRoom->playerCostumes[n].costumeId = 0xC;
             n++;
         } else {
             y -= 21.0f;
@@ -115,14 +115,14 @@ void MyRoom_BuildPlayerCostumes(struct MyRoom *o)
         break;
     case 1:
         if (MyRoom_CountOwnedCostumes(g_Save.playerId) > 0) {
-            o->playerCostumes[n].textId = id1;
-            o->playerCostumes[n].helpTextId = id2;
-            o->playerCostumes[n].name = (const char *)D_08A295A0[4];
-            o->playerCostumes[n].part = D_089BCF78[4].a;
-            o->playerCostumes[n].part2 = D_089BCF78[4].b;
-            o->playerCostumes[n].part3 = D_089BCF78[4].c;
-            o->playerCostumes[n].offsetY = y;
-            o->playerCostumes[n].costumeId = 0xC;
+            myRoom->playerCostumes[n].textId = id1;
+            myRoom->playerCostumes[n].helpTextId = id2;
+            myRoom->playerCostumes[n].name = (const char *)D_08A295A0[4];
+            myRoom->playerCostumes[n].part = D_089BCF78[4].a;
+            myRoom->playerCostumes[n].part2 = D_089BCF78[4].b;
+            myRoom->playerCostumes[n].part3 = D_089BCF78[4].c;
+            myRoom->playerCostumes[n].offsetY = y;
+            myRoom->playerCostumes[n].costumeId = 0xC;
             n++;
         } else {
             y -= 21.0f;
@@ -131,15 +131,15 @@ void MyRoom_BuildPlayerCostumes(struct MyRoom *o)
         id2++;
         break;
     }
-    o->playerCostumes[n].textId = id1;
-    o->playerCostumes[n].helpTextId = id2;
-    o->playerCostumes[n].name = (const char *)D_08A295A0[5];
-    o->playerCostumes[n].part = D_089BCF78[5].a;
-    o->playerCostumes[n].part2 = D_089BCF78[5].b;
-    o->playerCostumes[n].part3 = D_089BCF78[5].c;
-    o->playerCostumes[n].offsetY = y;
-    o->playerCostumes[n].costumeId = 0xD;
+    myRoom->playerCostumes[n].textId = id1;
+    myRoom->playerCostumes[n].helpTextId = id2;
+    myRoom->playerCostumes[n].name = (const char *)D_08A295A0[5];
+    myRoom->playerCostumes[n].part = D_089BCF78[5].a;
+    myRoom->playerCostumes[n].part2 = D_089BCF78[5].b;
+    myRoom->playerCostumes[n].part3 = D_089BCF78[5].c;
+    myRoom->playerCostumes[n].offsetY = y;
+    myRoom->playerCostumes[n].costumeId = 0xD;
     n++;
-    o->playerCostumeCount = n;
+    myRoom->playerCostumeCount = n;
 }
 }

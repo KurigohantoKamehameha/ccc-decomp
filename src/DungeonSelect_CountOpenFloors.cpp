@@ -2,7 +2,6 @@ extern "C" {
 int DungeonSelect_GetFloor(...);
 
 int DungeonSelect_CountOpenFloors(int param_1)
-
 {
     int iVar3;
     int iVar1;

@@ -6,8 +6,9 @@ struct S1 {
 
 extern "C" int memset(S1 *, int, int);
 
-extern "C" void *OsiokiPaths_Ctor(S1 *p0)
+extern "C" void *OsiokiPaths_Ctor(void *p0Arg)
 {
+    S1 *p0 = (S1 *)p0Arg;
     p0->f1E0 = 0;
     p0->f1E1 = 0;
     memset(p0, 0, 0x1E0);

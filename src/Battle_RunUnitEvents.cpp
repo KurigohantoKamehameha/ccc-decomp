@@ -30,7 +30,8 @@ extern void BattleUnit_RunTextEvents(BattleUnit *);
 extern void BattleUnit_RunPropShowEvents(BattleUnit *);
 extern void BattleUnit_RunEffectEvents(BattleUnit *);
 
-typedef struct {
+typedef struct UnitStep
+{
     BattleUnit *unit;
     BattleUnit **slots;
     int index;

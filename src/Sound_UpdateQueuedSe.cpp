@@ -3,7 +3,7 @@
 #include "game/sound.h"
 
 extern "C" {
-void Sound_UpdateQueuedSe(struct Sound *o)
+void Sound_UpdateQueuedSe(Sound *o)
 {
     if (o->queueDelay > 0)
         o->queueDelay--;

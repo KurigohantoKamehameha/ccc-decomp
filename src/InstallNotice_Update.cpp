@@ -8,22 +8,22 @@ inline bool Idle()
     return g_Pad.btn[9].pressed == 0;
 }
 
-extern "C" void InstallNotice_Update(InstallNotice *o)
+extern "C" void InstallNotice_Update(InstallNotice *installNotice)
 {
-    switch (o->state) {
+    switch (installNotice->state) {
     case 0:
         break;
     case 1:
-        o->state = 2;
+        installNotice->state = 2;
         break;
     case 2:
         if (Idle()) {
             Se_Play(3);
-            o->state = 3;
+            installNotice->state = 3;
         }
         break;
     case 3:
-        InstallNotice_Close(o);
+        InstallNotice_Close(installNotice);
         break;
     }
 }

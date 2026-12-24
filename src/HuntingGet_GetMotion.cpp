@@ -1,9 +1,9 @@
 #include "game/hunting_get.h"
 
 extern "C" {
-int HuntingGet_GetMotion(HuntingGet *o, int k)
+int HuntingGet_GetMotion(HuntingGet *huntingGet, int k)
 {
-    switch (o->state) {
+    switch (huntingGet->state) {
     case 0:
         switch (k) {
         case 0:

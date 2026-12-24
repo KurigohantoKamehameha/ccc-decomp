@@ -8,7 +8,7 @@ extern "C" void InfoMatrix_SetPhase(void *, int);
 extern "C" int Pak_PendingCount(void);
 extern "C" void InfoMatrix_SetState(void *, const MethodPtr *, bool);
 
-extern "C" void InfoMatrix_LoadPack(struct InfoMatrix *matrix)
+extern "C" void InfoMatrix_LoadPack(InfoMatrix *matrix)
 {
     switch (matrix->state.phase) {
     case 0:

@@ -1,11 +1,12 @@
 #include "game/advice.h"
 #include "game/state_of.h"
 
-extern "C" void Advice_SetParam(StateOf<AdviceParams> *state, const AdviceParams *v)
+extern "C" void Advice_SetParam(void *stateArg, const AdviceParams *adviceParams)
 {
-    if (*v != state->params) {
+    StateOf<AdviceParams> *state = (StateOf<AdviceParams> *)stateArg;
+    if (*adviceParams != state->params) {
         AdviceParams *params = &state->params;
-        signed char finished = v->finished;
+        signed char finished = adviceParams->finished;
         params->finished = finished;
     }
 }

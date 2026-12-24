@@ -29,7 +29,7 @@ inline void Copy(V &o, const V &r)
     o.z = r.z;
 }
 
-extern "C" int BattleUnit_GetTurnTargetPos(BattleUnit *unit, int k, V *o)
+extern "C" int BattleUnit_GetTurnTargetPos(BattleUnit *unit, int k, void *o)
 {
     V *pa;
     int r = 0;
@@ -42,7 +42,7 @@ extern "C" int BattleUnit_GetTurnTargetPos(BattleUnit *unit, int k, V *o)
         BattleUnit *u = unit->foe;
         if (u) {
             V t(u->position);
-            *o = t;
+            *((V *)o) = t;
             r = 1;
         }
         break;
@@ -65,13 +65,13 @@ extern "C" int BattleUnit_GetTurnTargetPos(BattleUnit *unit, int k, V *o)
             BattleUnit *u;
             u = b->units.At(j);
             V t(u->position);
-            *o = t;
+            *((V *)o) = t;
             r = 1;
         }
         break;
     }
     case 3:
-        *o = *(V *)&unit->turnPoint;
+        *((V *)o) = *(V *)&unit->turnPoint;
         r = 1;
         break;
     case 4: {
@@ -82,19 +82,19 @@ extern "C" int BattleUnit_GetTurnTargetPos(BattleUnit *unit, int k, V *o)
         V b(w->position);
         V *pb = &b;
         if (!(a.x == b.x && a.y == b.y && a.z == b.z)) {
-            *o = b;
+            *((V *)o) = b;
             r = 1;
         }
         break;
     }
     case 5:
         Copy(c, g_Camera->eye);
-        *o = c;
+        *((V *)o) = c;
         r = 1;
         break;
     case 6:
         Copy(c, g_Camera->target);
-        *o = c;
+        *((V *)o) = c;
         r = 1;
         break;
     }

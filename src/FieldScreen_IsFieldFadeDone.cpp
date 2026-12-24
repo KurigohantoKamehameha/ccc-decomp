@@ -24,7 +24,7 @@ typedef struct P {
     Sub sub;
 } P;
 
-int FieldScreen_IsFieldFadeDone(void)
+int FieldScreen_IsFieldFadeDone(int arg0, int arg1, int arg2, int arg3)
 {
     FieldScene *f = (FieldScene *)Field_Get();
     P *p;

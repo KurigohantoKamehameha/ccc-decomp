@@ -3,7 +3,8 @@ struct S {
     int v;
 };
 
-extern "C" int BattleEffectLoader_GetBaseFieldSlot(S *s)
+extern "C" int BattleEffectLoader_GetBaseFieldSlot(void *sArg)
 {
+    S *s = (S *)sArg;
     return s->v;
 }

@@ -163,8 +163,9 @@ inline void Icon(int side, int a, int tex, int z)
     BattleHud_DrawSprite(px, 2.0f, 1.0f, 1.0f, 0.0f, (a << 24) | 0xFFFFFF, 0, 0, tex, 0, z, 1, 1);
 }
 
-extern "C" void BattleHud_DrawUnitPanel(S *s, int side)
+extern "C" void BattleHud_DrawUnitPanel(void *sArg, int side)
 {
+    S *s = (S *)sArg;
     BattleView *b = ((BattleView *)Battle_Get());
     if (!b)
         return;

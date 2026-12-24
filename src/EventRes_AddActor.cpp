@@ -7,12 +7,12 @@ int CharaParam_FindIndex(int);
 void CharaPack_Spawn(
     int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, unsigned char, int, int, unsigned char);
 
-void EventRes_AddActor(EventRes *m, int kind, int a2, int a3)
+void EventRes_AddActor(EventRes *eventRes, int kind, int a2, int a3)
 {
     int val;
     int id;
     int i;
-    if (m->actorCount >= 10)
+    if (eventRes->actorCount >= 10)
         return;
     switch (kind) {
     case 0x98:
@@ -44,15 +44,15 @@ void EventRes_AddActor(EventRes *m, int kind, int a2, int a3)
         val = -1;
         break;
     }
-    id = m->actorCount + 100;
+    id = eventRes->actorCount + 100;
     for (i = 0; i < 10; i++) {
-        if (m->actors[i].handle < 0) {
-            m->actors[i].handle = kind;
-            m->actors[i].id = a3;
+        if (eventRes->actors[i].handle < 0) {
+            eventRes->actors[i].handle = kind;
+            eventRes->actors[i].id = a3;
             break;
         }
     }
     CharaPack_Spawn(1, id, kind, 4, -1, CharaParam_FindIndex(kind), 1, 0, 1, 0, val, a2, -1, 0, 0, 1, 0, 0, 1);
-    m->actorCount++;
+    eventRes->actorCount++;
 }
 }

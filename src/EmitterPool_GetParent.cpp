@@ -5,7 +5,6 @@ typedef int code(...);
 int EmitterPool_Get(...);
 
 int EmitterPool_GetParent(short param_1)
-
 {
     int iVar1;
 

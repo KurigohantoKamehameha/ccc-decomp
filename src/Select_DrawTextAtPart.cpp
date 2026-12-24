@@ -1,6 +1,7 @@
 #include "game/mob_part.h"
 #include "game/mob_layout.h"
 #include "game/mob.h"
+struct Select;
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -8,7 +9,7 @@ extern "C" {
 int Text_Draw(float, float, float, float, int, int, const char *, int, int, int, int, int, int, int, int);
 int Mob_FindPart(MobLayout *, const char *);
 
-void Select_DrawTextAtPart(int id, Mob *o, int x, int y, const char *name, const char *text, int rgb)
+void Select_DrawTextAtPart(Select *select, Mob *o, int x, int y, const char *name, const char *text, int rgb)
 {
     int i = Mob_FindPart(((MobLayout *)o->layout), name);
     if (i == -1)

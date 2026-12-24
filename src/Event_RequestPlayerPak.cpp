@@ -7,7 +7,7 @@ void *memset(void *, int, unsigned int);
 int sprintf(char *, const char *, ...);
 void EventRes_RequestPak(void *, char *, int, int, int);
 
-void Event_RequestPlayerPak(struct Event *o, int k)
+void Event_RequestPlayerPak(Event *o, int k)
 {
     if (k == 2) {
         int id = -1;

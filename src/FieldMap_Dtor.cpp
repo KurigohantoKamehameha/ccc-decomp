@@ -4,7 +4,7 @@ extern "C" char FieldMap_vtable[1];
 extern "C" void FieldMap_DeleteModels(void *);
 extern "C" void FieldSettings_Dtor(void *, int);
 
-extern "C" void FieldMap_Dtor(struct FieldMap *map, int f)
+extern "C" void FieldMap_Dtor(FieldMap *map, int f)
 {
     if (map) {
         map->vtable = (void *)FieldMap_vtable;

@@ -3,12 +3,12 @@
 extern "C" char IntRing_vtable[1];
 extern "C" void IntRing_Clear(void *);
 
-extern "C" void IntRing_Dtor(struct IntRing *t, int f)
+extern "C" void IntRing_Dtor(IntRing *intRing, int f)
 {
-    if (t) {
-        t->vtable = (int)((void *)IntRing_vtable);
-        IntRing_Clear(t);
+    if (intRing) {
+        intRing->vtable = (int)((void *)IntRing_vtable);
+        IntRing_Clear(intRing);
         if (f & 1)
-            Mem_Free(t);
+            Mem_Free(intRing);
     }
 }

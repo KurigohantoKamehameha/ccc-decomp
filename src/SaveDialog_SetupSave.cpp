@@ -1,3 +1,4 @@
+struct SaveDialog;
 extern "C" {
 typedef struct FileData {
     void *buf;
@@ -54,8 +55,9 @@ void sceVfpuMemset(void *, int, int);
 void SaveData_FormatSfo(Ctx *, Param *);
 void *SaveData_LoadIconFile(Ctx *, int, int *);
 
-void SaveDialog_SetupSave(Ctx *c, Param *p)
+void SaveDialog_SetupSave(SaveDialog *saveDialog, Param *p)
 {
+    Ctx *c = (Ctx *)saveDialog;
     p->mode = 5;
     sceVfpuMemcpy(c->info->data, &g_Save, (int)D_67418);
     SaveData_FormatSfo(c, p);

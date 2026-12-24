@@ -7,23 +7,23 @@ typedef struct Ent {
     int off;
 } Ent;
 
-void UvAnimData_Relocate(UvAnimData *o)
+void UvAnimData_Relocate(UvAnimData *uvAnimData)
 {
-    if (!(((AnimTiming *)o->data)->flags & 1)) {
+    if (!(((AnimTiming *)uvAnimData->data)->flags & 1)) {
         Ent *e;
         int i;
         int p = 0;
-        if (((AnimTiming *)o->data)->tracks)
-            p = (int)((AnimTiming *)o->data)->tracks + (int)&((AnimTiming *)o->data)->tracks;
-        ((AnimTiming *)o->data)->tracks = (void *)p;
-        e = (Ent *)((AnimTiming *)o->data)->tracks;
-        for (i = 0; i < ((AnimTiming *)o->data)->trackCount; i++) {
+        if (((AnimTiming *)uvAnimData->data)->tracks)
+            p = (int)((AnimTiming *)uvAnimData->data)->tracks + (int)&((AnimTiming *)uvAnimData->data)->tracks;
+        ((AnimTiming *)uvAnimData->data)->tracks = (void *)p;
+        e = (Ent *)((AnimTiming *)uvAnimData->data)->tracks;
+        for (i = 0; i < ((AnimTiming *)uvAnimData->data)->trackCount; i++) {
             int q = 0;
             if (e[i].off)
                 q = e[i].off + (int)&e[i].off;
             e[i].off = q;
         }
-        ((AnimTiming *)o->data)->flags |= 1;
+        ((AnimTiming *)uvAnimData->data)->flags |= 1;
     }
 }
 }

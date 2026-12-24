@@ -5,8 +5,9 @@ struct S1 {
     int f378;
 };
 
-extern "C" void MainMenu_ResetSelection(S1 *p0)
+extern "C" void MainMenu_ResetSelection(void *p0Arg)
 {
+    S1 *p0 = (S1 *)p0Arg;
     p0->selection = 0;
     p0->f378 = -1;
 }

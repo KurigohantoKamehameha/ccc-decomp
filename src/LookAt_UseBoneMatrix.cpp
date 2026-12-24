@@ -1,6 +1,6 @@
 #include "game/actor_motion.h"
 
-extern "C" void LookAt_UseBoneMatrix(ActorMotion *s)
+extern "C" void LookAt_UseBoneMatrix(ActorMotion *actorMotion)
 {
-    s->flags |= 0x40;
+    actorMotion->flags |= 0x40;
 }

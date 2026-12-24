@@ -3,7 +3,7 @@
 
 extern "C" int Chara_GetKind(struct Actor *);
 
-extern "C" int Chara_GetMaxMp(struct Actor *actor)
+extern "C" int Chara_GetMaxMp(Actor *actor)
 {
     int r = -1;
     if (actor->data) {

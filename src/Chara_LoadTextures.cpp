@@ -1,7 +1,9 @@
 #include "game/funcs.h"
+struct Model;
 
 extern "C" {
-typedef struct {
+typedef struct CharacterTexture
+{
     int slot;
     char texture[0x14];
     int character;
@@ -14,7 +16,7 @@ extern const char *Chara_GetSlot(int);
 extern int sprintf(char *, const char *, ...);
 extern int TexPack_Load(const char *, void *, unsigned char);
 
-CharacterTexture *Chara_LoadTextures(int character, int variant, int kind, int slot, unsigned char mode)
+void *Chara_LoadTextures(int character, int variant, int kind, Model *slot, unsigned char mode)
 {
     char path[256];
     CharacterTexture *entry;
@@ -24,7 +26,7 @@ CharacterTexture *Chara_LoadTextures(int character, int variant, int kind, int s
         entry = (CharacterTexture *)Mem_New(sizeof(CharacterTexture));
     entry->kind = kind;
     entry->character = character;
-    entry->slot = slot;
+    entry->slot = (int)slot;
 
     switch (kind) {
     case 2:

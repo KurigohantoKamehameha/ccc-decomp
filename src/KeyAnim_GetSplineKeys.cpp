@@ -1,9 +1,7 @@
 extern "C" {
 int KeyAnim_GetKey(int param_1, unsigned int param_2, int param_3);
 
-void KeyAnim_GetSplineKeys(int param_1, unsigned int param_2, unsigned char param_3, unsigned int *param_4,
-    unsigned int *param_5, unsigned int *param_6, unsigned int *param_7)
-
+void KeyAnim_GetSplineKeys(int param_1, unsigned int param_2, unsigned char param_3, unsigned int *param_4, unsigned int *param_5, unsigned int *param_6, unsigned int *param_7)
 {
     unsigned int uVar1;
 

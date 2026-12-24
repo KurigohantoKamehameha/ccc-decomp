@@ -1,4 +1,5 @@
 #include "game/script.h"
+struct Battle;
 
 struct NewScript : Script {
     NewScript();
@@ -40,19 +41,19 @@ inline void *operator new(unsigned n)
 extern "C" char s_battle_Script_camSp_dat[1], s_battle_Script_battleSeq_dat[1];
 extern "C" void *File_Load(char *, int, int, int, int, void *);
 
-extern "C" void Battle_Enter(B *b)
+extern "C" void Battle_Enter(Battle *b)
 {
-    b->camera = File_Load(s_battle_Script_camSp_dat, 0, 0, -1, 0, 0);
-    b->script = new NewScript;
-    Script_LoadFile(b->script, s_battle_Script_battleSeq_dat);
-    Script_PrepareSub(b->script, ((int *)b->script->base)[0]);
-    Script_Update(b->script, 1);
-    b->hud = new Hud;
+    ((B *)b)->camera = File_Load(s_battle_Script_camSp_dat, 0, 0, -1, 0, 0);
+    ((B *)b)->script = new NewScript;
+    Script_LoadFile(((B *)b)->script, s_battle_Script_battleSeq_dat);
+    Script_PrepareSub(((B *)b)->script, ((int *)((B *)b)->script->base)[0]);
+    Script_Update(((B *)b)->script, 1);
+    ((B *)b)->hud = new Hud;
     for (int i = 0; i < 2; i++) {
-        b->sub[i].a = 0;
-        b->sub[i].c = -1;
-        b->sub[i].b = -1;
+        ((B *)b)->sub[i].a = 0;
+        ((B *)b)->sub[i].c = -1;
+        ((B *)b)->sub[i].b = -1;
     }
     new X18;
-    b->startVoice = -1;
+    ((B *)b)->startVoice = -1;
 }

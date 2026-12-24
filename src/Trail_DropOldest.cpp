@@ -9,7 +9,7 @@ typedef struct E {
 
 int Trail_CountActive(Trail *);
 
-void Trail_DropOldest(Trail *s)
+void Trail_DropOldest(Trail *s, float arg1)
 {
     unsigned int i;
     if (!(s->flags & 4))

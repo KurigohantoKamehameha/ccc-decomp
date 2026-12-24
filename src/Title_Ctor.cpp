@@ -1,7 +1,8 @@
 #include "game/funcs.h"
 #include "game/rng.h"
 
-typedef struct {
+typedef struct State
+{
     char pad[0x44];
     const void *type;
     int field48, field4C, field50, field54, time, field5C, field60, field64;

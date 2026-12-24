@@ -18,61 +18,61 @@ void PopupDialog_SetHideDim(void *, unsigned char);
 int PopupDialog_IsOpen(void *);
 void PopupDialog_SetText(void *, void *, int);
 
-void NameEntry_UpdateConfirm(NameEntry *s)
+void NameEntry_UpdateConfirm(NameEntry *nameEntry)
 {
-    switch ((*(unsigned int *)&s->state.phase)) {
+    switch ((*(unsigned int *)&nameEntry->state.phase)) {
     case 0:
-        Layout *l = (Layout *)((char *)&s->layout);
+        Layout *l = (Layout *)((char *)&nameEntry->layout);
         Layout_ShowPartNamed(l, s_select_base_add, 0);
-        void *t = StringList_Find(s->strings, -1);
-        char *w = ((char *)&s->dialog);
+        void *t = StringList_Find(nameEntry->strings, -1);
+        char *w = ((char *)&nameEntry->dialog);
         PopupDialog_SetMode(w, 4);
         PopupDialog_SetNoPause(w, 0);
         PopupDialog_SetLayer(w, 1);
         PopupDialog_SetText(w, t, 0);
         Pos2W v(-96.0f, 35.0f);
-        (*(Pos2W *)&s->dialog.offset) = v;
+        (*(Pos2W *)&nameEntry->dialog.offset) = v;
         PopupDialog_SetHideDim(w, 1);
-        s->dialog.yesSound = 4;
-        s->dialog.noSound = 3;
+        nameEntry->dialog.yesSound = 4;
+        nameEntry->dialog.noSound = 3;
         Layout_PlayMotion(l, 5, 1, 0);
-        NameEntry_SetPhase(((char *)&s->state), 1);
+        NameEntry_SetPhase(((char *)&nameEntry->state), 1);
         break;
     case 1:
-        if (Layout_IsMotionStop(((char *)&s->layout)) == 1)
-            NameEntry_SetPhase(((char *)&s->state), 2);
+        if (Layout_IsMotionStop(((char *)&nameEntry->layout)) == 1)
+            NameEntry_SetPhase(((char *)&nameEntry->state), 2);
         break;
     case 2:
-        if (!PopupDialog_IsOpen(((char *)&s->dialog))) {
-            if (s->dialog.choice == 1) {
-                Layout_PlayMotion(((char *)&s->layout), 13, 0, 0);
-                NameEntry_SetPhase(((char *)&s->state), 4);
+        if (!PopupDialog_IsOpen(((char *)&nameEntry->dialog))) {
+            if (nameEntry->dialog.choice == 1) {
+                Layout_PlayMotion(((char *)&nameEntry->layout), 13, 0, 0);
+                NameEntry_SetPhase(((char *)&nameEntry->state), 4);
             } else {
-                NameEntry_SetPhase(((char *)&s->state), 3);
+                NameEntry_SetPhase(((char *)&nameEntry->state), 3);
             }
         }
         break;
     case 3:
-        char *seq = ((char *)&s->state);
+        char *seq = ((char *)&nameEntry->state);
         NameEntry_SetPhase(seq, 5);
-        NameRequest r = (*(NameRequest *)&s->params);
+        NameRequest r = (*(NameRequest *)&nameEntry->params);
         r.x = 1;
         NameEntry_SetParam(seq, &r);
         break;
     case 4:
-        if (Layout_IsMotionStop(((char *)&s->layout)) == 1)
-            NameEntry_SetPhase(((char *)&s->state), 5);
+        if (Layout_IsMotionStop(((char *)&nameEntry->layout)) == 1)
+            NameEntry_SetPhase(((char *)&nameEntry->state), 5);
         break;
     case 5: {
-        NameRequest r = (*(NameRequest *)&s->params);
+        NameRequest r = (*(NameRequest *)&nameEntry->params);
         if (r.x) {
-            Layout_ShowPartNamed(((char *)&s->layout), s_select_base_add, 0);
-            NameEntry_SetState(((char *)&s->state), NameEntry_UpdateFinish_method, 0);
+            Layout_ShowPartNamed(((char *)&nameEntry->layout), s_select_base_add, 0);
+            NameEntry_SetState(((char *)&nameEntry->state), NameEntry_UpdateFinish_method, 0);
         } else {
-            Layout_ShowPartNamed(((char *)&s->layout), s_select_base_add, 1);
-            NameEntry_SetState(((char *)&s->state), NameEntry_UpdateNick_method, 0);
+            Layout_ShowPartNamed(((char *)&nameEntry->layout), s_select_base_add, 1);
+            NameEntry_SetState(((char *)&nameEntry->state), NameEntry_UpdateNick_method, 0);
         }
-        NameEntry_SetParam(((char *)&s->state), &r);
+        NameEntry_SetParam(((char *)&nameEntry->state), &r);
         break;
     }
     }

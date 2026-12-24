@@ -8,11 +8,11 @@ struct V {
 
 extern "C" void DungeonSelect_SetParam(void *, struct V *);
 
-extern "C" void DungeonSelect_CommitSelection(struct DungeonSelect *s)
+extern "C" void DungeonSelect_CommitSelection(DungeonSelect *dungeonSelect)
 {
     struct V t;
-    t.a = s->cursor;
-    t.b = s->choice;
+    t.a = dungeonSelect->cursor;
+    t.b = dungeonSelect->choice;
     t.f = true;
-    DungeonSelect_SetParam(s->state, &t);
+    DungeonSelect_SetParam(dungeonSelect->state, &t);
 }

@@ -1,8 +1,8 @@
 #include "game/field_dialog.h"
 
-extern "C" int FieldDialog_IsYes(FieldDialog *p0)
+extern "C" int FieldDialog_IsYes(FieldDialog *fieldDialog)
 {
-    if (p0->choice != 0) {
+    if (fieldDialog->choice != 0) {
         return 0;
     }
     return 0x1;

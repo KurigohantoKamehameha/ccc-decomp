@@ -7,7 +7,7 @@ extern "C" int Osioki_GetCharaCode(Osioki *, int);
 extern "C" int memset(void *, int, int);
 extern "C" int sprintf(void *, void *, void *, int);
 
-extern "C" void *Osioki_MakeDatPath(Osioki *osioki)
+extern "C" void *Osioki_MakeDatPath(Osioki *osioki, int arg1)
 {
     int result = Osioki_GetCharaCode(osioki, osioki->charaId);
     if (result == 0) {

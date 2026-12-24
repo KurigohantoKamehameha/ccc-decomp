@@ -16,8 +16,9 @@ void StatusMenu_SetState(void *, void *, int);
 void StatusMenu_SetPhase(void *, int);
 extern char StatusMenu_Unload_method[1];
 
-void StatusMenu_UpdateClose(O *o)
+void StatusMenu_UpdateClose(void *oArg)
 {
+    O *o = (O *)oArg;
     switch (o->phase) {
     case 0: {
         int m = 6;

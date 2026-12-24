@@ -4,7 +4,7 @@
 extern "C" char Mission_vtable[1];
 extern "C" void MissionState_Dtor(void *, int);
 
-extern "C" void Mission_Dtor(struct Mission *mission, int f)
+extern "C" void Mission_Dtor(Mission *mission, int f)
 {
     if (mission) {
         mission->vtable = Mission_vtable;

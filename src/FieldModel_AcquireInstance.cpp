@@ -2,7 +2,6 @@ extern "C" {
 int Model_ResetPlayback(...);
 
 int FieldModel_AcquireInstance(int *param_1)
-
 {
     int iVar1;
     int iVar2;

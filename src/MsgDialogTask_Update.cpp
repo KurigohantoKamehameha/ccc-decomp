@@ -2,11 +2,11 @@
 #include "game/funcs.h"
 extern "C" void MsgDialogTask_End(MsgDialogTask *);
 
-extern "C" void MsgDialogTask_Update(MsgDialogTask *w)
+extern "C" void MsgDialogTask_Update(MsgDialogTask *msgDialogTask)
 {
-    if (w->busy) {
-        MsgDialog_Finish(&w->dialog);
-        if (!w->dialog.active)
-            MsgDialogTask_End(w);
+    if (msgDialogTask->busy) {
+        MsgDialog_Finish(&msgDialogTask->dialog);
+        if (!msgDialogTask->dialog.active)
+            MsgDialogTask_End(msgDialogTask);
     }
 }

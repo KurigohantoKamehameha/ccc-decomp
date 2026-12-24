@@ -1,6 +1,6 @@
 #include "game/glyph_map.h"
 
-extern "C" void *GlyphMap_GetTable(GlyphMap *h)
+extern "C" void *GlyphMap_GetTable(GlyphMap *glyphMap)
 {
-    return ((void *)h->cellHeight);
+    return ((void *)glyphMap->cellHeight);
 }

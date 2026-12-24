@@ -1,7 +1,8 @@
 #include "game/funcs.h"
+struct AssetSelection;
 
-extern "C" void SgEntry_Dtor(void *p, int flag)
+extern "C" void SgEntry_Dtor(AssetSelection *assetSelection, int flag)
 {
-    if (p && (flag & 1))
-        Mem_Free(p);
+    if (assetSelection && (flag & 1))
+        Mem_Free(assetSelection);
 }

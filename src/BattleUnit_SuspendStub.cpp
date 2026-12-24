@@ -1,3 +1,4 @@
-extern "C" void BattleUnit_SuspendStub(void)
+struct BattleUnit;
+extern "C" void BattleUnit_SuspendStub(BattleUnit *battleUnit)
 {
 }

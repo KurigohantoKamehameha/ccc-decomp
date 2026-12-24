@@ -29,9 +29,9 @@ void Mat4_TransformPoint(Vec3 *, Vec3 *, Mat4A *);
 void Bone_LoadPositionOrZero(Vec3A *, void *, int);
 void Bone_LoadRotation(Mat4A *, void *, int);
 
-void Particle_GetAttachPos(Particle *o, Vec3 *out, Key *k, int unused, Model *m)
+void Particle_GetAttachPos(Particle *o, Vec3 *out, Key *emitter, int unused, Model *m)
 {
-    unsigned char mode = k->mode;
+    unsigned char mode = emitter->mode;
     Model *md;
     Vec3 v;
     void *w;
@@ -44,7 +44,7 @@ void Particle_GetAttachPos(Particle *o, Vec3 *out, Key *k, int unused, Model *m)
     }
     md = EffectContext_GetEffect();
     v = m ? o->previousPosition : o->position;
-    id = PositionKeys_GetAttachKind(k->name);
+    id = PositionKeys_GetAttachKind(emitter->name);
     switch (id) {
     case 6: {
         Particle *q = ParticlePool_Get(o->parent);

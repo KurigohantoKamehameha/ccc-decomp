@@ -21,7 +21,7 @@ unsigned int TexBank_Load(char *param_1, int param_2, unsigned int param_3)
         return 1;
     }
     piVar2 = (int *)TexBank_FindFree(&local_20);
-    if (piVar2 == ((int *)0x0)) {
+    if (piVar2 == (int *)0x0) {
         return 0;
     }
     TexPack_Load(param_1, piVar2, new_var2);

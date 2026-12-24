@@ -13,13 +13,13 @@ struct T {
 
 extern "C" void Model_SetUvAnim(Model *, E *);
 
-extern "C" int UvAnimPak_Play(T *t, Model *x, int id, float f)
+extern "C" int UvAnimPak_Play(void *t, Model *x, int id, float f)
 {
     E *e = 0;
-    if (t) {
+    if ((T *)t) {
         int i;
-        for (i = 0; i < t->count; i++) {
-            E *q = &t->anims[i];
+        for (i = 0; i < ((T *)t)->count; i++) {
+            E *q = &((T *)t)->anims[i];
             if (q->id2 == id) {
                 e = q;
                 break;

@@ -11,14 +11,14 @@ struct T {
 extern "C" char AreaRoute_vtable[1];
 extern "C" void *g_AreaRoute;
 
-extern "C" void AreaRoute_Dtor(struct T *t, int f)
+extern "C" void AreaRoute_Dtor(void *t, int f)
 {
-    if (t) {
-        t->vt = AreaRoute_vtable;
-        AreaRoute_ReleasePack(t);
+    if ((T *)t) {
+        ((T *)t)->vt = AreaRoute_vtable;
+        AreaRoute_ReleasePack((T *)t);
         g_AreaRoute = 0;
-        Task_Dtor(t, 0);
+        Task_Dtor((T *)t, 0);
         if (f & 1)
-            Mem_Free(t);
+            Mem_Free((T *)t);
     }
 }

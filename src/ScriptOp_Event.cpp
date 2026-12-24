@@ -11,12 +11,14 @@ struct GameCameraView : GameCamera {
     void Set561(bool v) { camAnimLoop = v; }
 };
 
-typedef struct {
+typedef struct Obj
+{
     char p[0x20];
     Vec3A pos;
 } Obj;
 
-typedef struct {
+typedef struct Anim
+{
     char p[0x14];
     int eventPak;
 } Anim;
@@ -26,12 +28,14 @@ typedef struct Item {
     unsigned int assetFlags;
 } Item;
 
-typedef struct {
+typedef struct List
+{
     DListNode head;
     char rest[0x1C10 - 0xC];
 } List;
 
-typedef struct {
+typedef struct ActorMgr
+{
     char p[0x91C];
     List lists[4];
 } ActorMgr;

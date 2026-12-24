@@ -75,23 +75,23 @@ static inline void DestroyRange(int *, int *)
         }                                                                                                              \
     }
 
-extern "C" void BgField_Dtor(Obj *o, int flags)
+extern "C" void BgField_Dtor(void *o, int flags)
 {
-    if (o) {
-        BgField_Unload(o);
-        Field_ReleaseMapPak(o);
-        if (o->cells) {
-            __vec_delete(o->cells, -1, 0x6C0, (void *)FieldModelSlot_Dtor, 1, 0);
-            o->cells = 0;
+    if ((Obj *)o) {
+        BgField_Unload((Obj *)o);
+        Field_ReleaseMapPak((Obj *)o);
+        if (((Obj *)o)->cells) {
+            __vec_delete(((Obj *)o)->cells, -1, 0x6C0, (void *)FieldModelSlot_Dtor, 1, 0);
+            ((Obj *)o)->cells = 0;
         }
         g_BgField = 0;
-        FREE_VECTOR(o->soundBanks);
-        FREE_VECTOR(o->items);
-        FREE_VECTOR(o->blocks);
-        FREE_VECTOR(o->frontModels);
-        FREE_VECTOR(o->mainModels);
-        __vec_delete(o->slots, 5, 8, (void *)PaletteList_Dtor, 0, 0);
+        FREE_VECTOR(((Obj *)o)->soundBanks);
+        FREE_VECTOR(((Obj *)o)->items);
+        FREE_VECTOR(((Obj *)o)->blocks);
+        FREE_VECTOR(((Obj *)o)->frontModels);
+        FREE_VECTOR(((Obj *)o)->mainModels);
+        __vec_delete(((Obj *)o)->slots, 5, 8, (void *)PaletteList_Dtor, 0, 0);
         if (flags & 1)
-            Mem_Free(o);
+            Mem_Free((Obj *)o);
     }
 }

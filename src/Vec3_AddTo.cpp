@@ -3,7 +3,7 @@
 #include "game/vec.h"
 
 extern "C" {
-struct Vec3W *Vec3_AddTo(struct Vec3W *a, struct Vec3W *b)
+Vec3W *Vec3_AddTo(Vec3W *a, Vec3W *b)
 {
     struct Vec3W r, t;
     Vfpu_Vec3Add(&t, a, b);

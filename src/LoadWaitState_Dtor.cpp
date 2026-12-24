@@ -7,7 +7,6 @@ int LoadWait_Destroy();
 int LoadWait_Close();
 
 void LoadWaitState_Dtor(unsigned int *param_1, unsigned int param_2)
-
 {
     unsigned int uVar1;
 

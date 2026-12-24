@@ -18,11 +18,11 @@ static inline float Clamp(float x)
     return x > 1.0f ? 1.0f : x < 0.0f ? 0.0f : x;
 }
 
-void ColorAnim_Init(ColorKeyAnim *o, void *t)
+void ColorAnim_Init(ColorKeyAnim *colorKeyAnim, void *t)
 {
     float r, g, b, a;
     ColorKey *k;
-    KeyAnim_Clear(o);
+    KeyAnim_Clear(colorKeyAnim);
     r = ColorKeys_GetRandomR(t);
     g = ColorKeys_GetRandomG(t);
     b = ColorKeys_GetRandomB(t);
@@ -36,22 +36,22 @@ void ColorAnim_Init(ColorKeyAnim *o, void *t)
         if (ColorKeys_GetRandomR(t) != 0.0f || ColorKeys_GetRandomG(t) != 0.0f || ColorKeys_GetRandomB(t) != 0.0f ||
             ColorKeys_GetRandomA(t) != 0.0f) {
             if (ColorKeys_GetRandomR(t) != 0.0f && ColorKeys_GetRandomG(t) < 0.0f && ColorKeys_GetRandomB(t) < 0.0f) {
-                o->r = o->g = o->b = 1.0f - Random_FloatHalf() * r;
+                colorKeyAnim->r = colorKeyAnim->g = colorKeyAnim->b = 1.0f - Random_FloatHalf() * r;
             } else {
-                o->r = 1.0f - Random_FloatHalf() * r;
-                o->g = 1.0f - Random_FloatHalf() * g;
-                o->b = 1.0f - Random_FloatHalf() * b;
+                colorKeyAnim->r = 1.0f - Random_FloatHalf() * r;
+                colorKeyAnim->g = 1.0f - Random_FloatHalf() * g;
+                colorKeyAnim->b = 1.0f - Random_FloatHalf() * b;
             }
-            o->a = 1.0f - Random_FloatHalf() * a;
-            o->flags |= 8;
+            colorKeyAnim->a = 1.0f - Random_FloatHalf() * a;
+            colorKeyAnim->flags |= 8;
         } else {
-            o->r = o->g = o->b = o->a = 1.0f;
+            colorKeyAnim->r = colorKeyAnim->g = colorKeyAnim->b = colorKeyAnim->a = 1.0f;
         }
-        o->red = k->r;
-        o->green = k->g;
-        o->blue = k->b;
-        o->alpha = k->a;
-        KeyAnim_CheckKeys(o, t, 0x10);
+        colorKeyAnim->red = k->r;
+        colorKeyAnim->green = k->g;
+        colorKeyAnim->blue = k->b;
+        colorKeyAnim->alpha = k->a;
+        KeyAnim_CheckKeys(colorKeyAnim, t, 0x10);
     }
 }
 #ifdef __cplusplus

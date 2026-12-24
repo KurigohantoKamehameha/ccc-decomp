@@ -8,7 +8,7 @@ extern "C" void Gallery_SetPhase(void *, int);
 extern "C" int Pak_PendingCount(void);
 extern "C" void Gallery_SetState(void *, const MethodPtr *, bool);
 
-extern "C" void Gallery_LoadPack(struct GalleryScreen *screen)
+extern "C" void Gallery_LoadPack(GalleryScreen *screen)
 {
     switch (screen->state.phase) {
     case 0:

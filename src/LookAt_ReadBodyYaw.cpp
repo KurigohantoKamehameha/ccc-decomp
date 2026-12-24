@@ -5,7 +5,7 @@ int Model_FindBoneIndex(int, int);
 void Model_GetBoneWorldMatrix(int, int, float *);
 float Mat4_GetYaw(float *);
 
-void LookAt_ReadBodyYaw(struct ActorMotion *motion)
+void LookAt_ReadBodyYaw(ActorMotion *motion)
 {
     float m[16];
     int k = Model_FindBoneIndex(motion->model, 2);

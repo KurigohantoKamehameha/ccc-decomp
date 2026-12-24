@@ -28,7 +28,7 @@ int Field_FindParam(int, Info *);
 ScreenFilter *ScreenFilter_Get(void);
 void *memcpy(void *, const void *, unsigned int);
 
-void BgField_ApplyParam(BgField *o, int id)
+void BgField_ApplyParam(BgField *bgField, int id)
 {
     Info info;
     ScreenFilter *x;
@@ -46,19 +46,19 @@ void BgField_ApplyParam(BgField *o, int id)
         memcpy(x->colors, info.filterColors, sizeof(x->colors));
     }
     if (info.lightOn) {
-        o->lightOn = info.lightOn;
-        o->lightDirection.x = info.lightDirection.x;
-        o->lightDirection.y = info.lightDirection.y;
-        o->lightDirection.z = info.lightDirection.z;
-        o->lightPosition.x = info.lightPosition.x;
-        o->lightPosition.y = info.lightPosition.y;
-        o->lightPosition.z = info.lightPosition.z;
-        o->shadowColor = info.shadowColor;
+        bgField->lightOn = info.lightOn;
+        bgField->lightDirection.x = info.lightDirection.x;
+        bgField->lightDirection.y = info.lightDirection.y;
+        bgField->lightDirection.z = info.lightDirection.z;
+        bgField->lightPosition.x = info.lightPosition.x;
+        bgField->lightPosition.y = info.lightPosition.y;
+        bgField->lightPosition.z = info.lightPosition.z;
+        bgField->shadowColor = info.shadowColor;
     }
     if (info.poisonOn) {
-        o->poisonRate.x = info.poisonRate.x;
-        o->poisonRate.y = info.poisonRate.y;
-        o->poisonRate.z = info.poisonRate.z;
+        bgField->poisonRate.x = info.poisonRate.x;
+        bgField->poisonRate.y = info.poisonRate.y;
+        bgField->poisonRate.z = info.poisonRate.z;
     }
 }
 }

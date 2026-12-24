@@ -1,0 +1,21 @@
+#ifndef GAME_HUNTING_GET_FUNCS_H
+#define GAME_HUNTING_GET_FUNCS_H
+
+struct HuntingGet;
+
+extern "C" {
+void *HuntingGet_Ctor(void *arg0, int arg1);
+void HuntingGet_Draw(HuntingGet *huntingGet);
+void HuntingGet_Dtor(HuntingGet *huntingGet, int f);
+int HuntingGet_GetMotion(HuntingGet *huntingGet, int k);
+int HuntingGet_IsOpen(void);
+int HuntingGet_IsWaiting(void);
+void HuntingGet_Open(int a);
+void HuntingGet_PlaySe(HuntingGet *huntingGet);
+void HuntingGet_RequestPack(HuntingGet *huntingGet);
+void HuntingGet_SetFlag2(void);
+void HuntingGet_Unload(HuntingGet *huntingGet);
+void HuntingGet_Update(HuntingGet *huntingGet);
+}
+
+#endif

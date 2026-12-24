@@ -39,18 +39,18 @@ extern void Model_SetScale(Mdl *, float);
 extern void Model_BuildYawMatrix(Mdl *, float);
 extern void Model_DrawLists(Mdl *);
 
-void BgField_DrawAnimatedPartList(BgField *m)
+void BgField_DrawAnimatedPartList(BgField *bgField, int arg1, float arg2)
 {
     Ent *e;
     Ent *end;
     if (!(g_GameState.flags & GAME_DUNGEON))
         return;
-    if (m->flags & 2)
+    if (bgField->flags & 2)
         return;
-    if (!m->map)
+    if (!bgField->map)
         return;
-    e = BgField_AnimPartsBegin(m);
-    end = BgField_AnimPartsEnd(m);
+    e = BgField_AnimPartsBegin(bgField);
+    end = BgField_AnimPartsEnd(bgField);
     for (; e != end; e++) {
         if (e) {
             Res *r = e->res;

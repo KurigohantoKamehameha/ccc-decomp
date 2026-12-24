@@ -21,36 +21,36 @@ int Chara_GetHp(Actor *);
 void Chara_SetHp(Actor *, int);
 void FieldObj_HitActor(FieldObj *b, Actor *a);
 
-void FieldObj_HitActor(FieldObj *b, Actor *a)
+void FieldObj_HitActor(FieldObj *fieldObj, Actor *a)
 {
     int st = 0, fl = 0;
     if (((int)a->flags) & 0x10000)
         return;
-    if (Actor_HasHitId(a, b->serial))
+    if (Actor_HasHitId(a, fieldObj->serial))
         return;
     if (a->kind && !CharaId_IsEnemy(a->id))
         return;
     if (strstr(a->name, D_089BDBCC))
         return;
-    if ((b->flags & 0x400000) && a->group)
+    if ((fieldObj->flags & 0x400000) && a->group)
         return;
-    if (!(b->flags & 0x4000000)) {
+    if (!(fieldObj->flags & 0x4000000)) {
         if (!Actor_IsTargetable(a, 1))
             return;
         if (a->id == 0x72)
             return;
     }
-    if (b->effectKind != -1) {
-        int d = Actor_ApplyHpMpEffect(a, b->effectKind, b->effectAmount, b->effectParam);
+    if (fieldObj->effectKind != -1) {
+        int d = Actor_ApplyHpMpEffect(a, fieldObj->effectKind, fieldObj->effectAmount, fieldObj->effectParam);
         DungeonDamage_Show(((char *)&a->position), d, -1, 0, 0);
         if ((((int)a->flags) & 0x4000) && a->partner) {
-            d = Actor_ApplyHpMpEffect(a->partner, b->effectKind, b->effectAmount, b->effectParam);
+            d = Actor_ApplyHpMpEffect(a->partner, fieldObj->effectKind, fieldObj->effectAmount, fieldObj->effectParam);
             DungeonDamage_Show(((char *)&a->partner->position), d, -1, 0, 0);
         }
     }
-    switch (b->effectKind) {
+    switch (fieldObj->effectKind) {
     case -1:
-        if (((Actor *)b->actor)) {
+        if (((Actor *)fieldObj->actor)) {
             if (!Actor_RollPartnerGuard(a)) {
                 if (!a->kind) {
                     Chara_AddMpRatio(a, -0.13f);
@@ -66,7 +66,7 @@ void FieldObj_HitActor(FieldObj *b, Actor *a)
                 st = 9;
                 fl = 0x20;
             } else {
-                Actor_SwapWithPartner(((char *)&b->position), ((char *)&((Actor *)b->actor)->position), a);
+                Actor_SwapWithPartner(((char *)&fieldObj->position), ((char *)&((Actor *)fieldObj->actor)->position), a);
                 FieldTrap_ShowHit(a);
                 fl = 0x8000;
             }
@@ -76,7 +76,7 @@ void FieldObj_HitActor(FieldObj *b, Actor *a)
     case 0x1D:
         st = 1;
         fl = 0x20;
-        switch (b->hitKind) {
+        switch (fieldObj->hitKind) {
         case 0:
             st = 0x11;
             break;
@@ -103,7 +103,7 @@ void FieldObj_HitActor(FieldObj *b, Actor *a)
                 }
             }
         }
-        if (b->flags & 0x400000) {
+        if (fieldObj->flags & 0x400000) {
             GameCamera_StartShakeEx(g_Camera, 0.0f, 4, 0x1E, 1.25f, 0.75f, 0.75f, 100.0f, 100.0f);
         } else if (a->kind) {
             Actor *p = Actor_FindByKind(0);
@@ -114,7 +114,7 @@ void FieldObj_HitActor(FieldObj *b, Actor *a)
                         Actor_SetAction(a, 17, 0);
                     }
                     goto end;
-                } else if (((Actor *)b->actor) && !((Actor *)b->actor)->group && (FieldStatus_GetFlags() & 0x80)) {
+                } else if (((Actor *)fieldObj->actor) && !((Actor *)fieldObj->actor)->group && (FieldStatus_GetFlags() & 0x80)) {
                     a->safeTime = 0xE1;
                     st |= 0x40;
                     FieldTrap_SpawnStan(a);
@@ -138,11 +138,11 @@ void FieldObj_HitActor(FieldObj *b, Actor *a)
         if ((((int)a->flags) & 0x4000) && a->partner && Chara_GetHp(a->partner) <= 0)
             Chara_SetHp(a->partner, 1);
     }
-    if (b->flags & 0x4000000)
+    if (fieldObj->flags & 0x4000000)
         a->aiEvents |= 0x80;
-    else if (b->flags & 0x400000)
+    else if (fieldObj->flags & 0x400000)
         a->aiEvents |= 0x40;
-    b->flags |= 0x200;
-    Actor_AddHitId(a, b->serial);
+    fieldObj->flags |= 0x200;
+    Actor_AddHitId(a, fieldObj->serial);
 }
 }

@@ -2,7 +2,8 @@
 #include "game/osioki.h"
 
 extern "C" {
-typedef struct {
+typedef struct Request
+{
     int a, b;
     unsigned char c, d;
 } Request;

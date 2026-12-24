@@ -8,7 +8,7 @@ void Gfx_SetViewMatrix(void *);
 void sceGuViewport(int, int, int, int);
 void sceGuClear(int);
 
-void Camera_ApplyViewport(struct Camera *c)
+void Camera_ApplyViewport(Camera *c)
 {
     int dx, dy;
     Gfx_SetProjectionMatrix(Camera_GetProjection(c));

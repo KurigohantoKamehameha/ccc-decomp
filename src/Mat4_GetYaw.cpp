@@ -16,8 +16,9 @@ struct M {
 
 extern "C" float sceVfpuScalarAtan2(float, float);
 
-extern "C" float Mat4_GetYaw(M *m)
+extern "C" float Mat4_GetYaw(void *mArg)
 {
+    M *m = (M *)mArg;
     float v = m->row(1).z() * m->row(2).y();
     if (v != 1.0f && v != -1.0f)
         return sceVfpuScalarAtan2(m->row(2).x(), m->row(2).z());

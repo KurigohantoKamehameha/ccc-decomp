@@ -28,19 +28,19 @@ extern Sound *g_Sound;
 void bzero(void *, int);
 void Sound_Init(Sound *);
 
-Sound *Sound_Ctor(Sound *s)
+Sound *Sound_Ctor(Sound *sound)
 {
     Node *n;
 
-    s->vt = Sound_vtable;
-    s->list = 0;
+    sound->vt = Sound_vtable;
+    sound->list = 0;
     n = (Node *)Mem_New(sizeof(Node));
     n->next = n;
     n->prev = n;
-    s->list = n;
-    bzero(s->channels, sizeof(s->channels));
+    sound->list = n;
+    bzero(sound->channels, sizeof(sound->channels));
     {
-        int *p = s->fades;
+        int *p = sound->fades;
         p[0] = 0;
         p[1] = 0;
         p[2] = 0;
@@ -50,14 +50,14 @@ Sound *Sound_Ctor(Sound *s)
         p[6] = 0;
         p[7] = 0;
     }
-    bzero(s->banks, sizeof(s->banks));
-    bzero(s->voiceIds, sizeof(s->voiceIds));
-    bzero(s->voiceTimes, sizeof(s->voiceTimes));
-    s->bgmVolume = 10;
-    s->seVolume = 10;
-    s->index = 0;
-    g_Sound = s;
-    Sound_Init(s);
-    return s;
+    bzero(sound->banks, sizeof(sound->banks));
+    bzero(sound->voiceIds, sizeof(sound->voiceIds));
+    bzero(sound->voiceTimes, sizeof(sound->voiceTimes));
+    sound->bgmVolume = 10;
+    sound->seVolume = 10;
+    sound->index = 0;
+    g_Sound = sound;
+    Sound_Init(sound);
+    return sound;
 }
 }

@@ -5,28 +5,28 @@ int sceUtilitySavedataGetStatus(void);
 int sceUtilitySavedataShutdownStart(void);
 void SaveDialog_FreeIcons(struct SaveDialog *d);
 
-void SaveDialog_Finish(struct SaveDialog *d)
+void SaveDialog_Finish(SaveDialog *saveDialog)
 {
-    if (!d->active)
+    if (!saveDialog->active)
         return;
-    if (d->mode == -1 || d->mode == 4)
+    if (saveDialog->mode == -1 || saveDialog->mode == 4)
         return;
     switch (sceUtilitySavedataGetStatus()) {
     case 1:
         break;
     case 2:
-        d->done = 1;
+        saveDialog->done = 1;
         break;
     case 3:
-        d->done = 0;
+        saveDialog->done = 0;
         sceUtilitySavedataShutdownStart();
         break;
     case 4:
         break;
     case 0:
-        d->mode = -1;
-        d->active = 0;
-        SaveDialog_FreeIcons(d);
+        saveDialog->mode = -1;
+        saveDialog->active = 0;
+        SaveDialog_FreeIcons(saveDialog);
         break;
     }
 }

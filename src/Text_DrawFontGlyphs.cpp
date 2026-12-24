@@ -15,8 +15,7 @@ void sceKernelDcacheWritebackRange(void *, int);
 void sceGuDrawArray(int, int, int, void *, void *);
 }
 
-extern "C" int Text_DrawFontGlyphs(GfxTextCmd *o, Font *font, int perRow, int unused, int perPage, const char *str,
-    const char *end, int n, int first, int width, float x, float y)
+extern "C" int Text_DrawFontGlyphs(GfxTextCmd *gfxTextCmd, Font *font, int perRow, int unused, int perPage, const char *str, const char *end, int n, int first, int width, float x, float y)
 {
     int offset = 0;
     int count = 0;
@@ -36,7 +35,7 @@ extern "C" int Text_DrawFontGlyphs(GfxTextCmd *o, Font *font, int perRow, int un
     step = (width / count + width - 8) / count;
     if (step < 8)
         step = 8;
-    if ((o->align & 0x80) && n < 4)
+    if ((gfxTextCmd->align & 0x80) && n < 4)
         offset = width / 2 - ((count - 1) * step + 8) / 2;
     pos = (float)first;
     y += 2.0f;
@@ -45,16 +44,16 @@ extern "C" int Text_DrawFontGlyphs(GfxTextCmd *o, Font *font, int perRow, int un
         int i = (int)pos;
         int time, color, c, high, a, alpha, g;
         short code;
-        if (i >= o->glyphCount)
+        if (i >= gfxTextCmd->glyphCount)
             break;
-        time = o->time;
+        time = gfxTextCmd->time;
         c = (unsigned char)*p;
-        alpha = o->color >> 24 & 0xFF;
+        alpha = gfxTextCmd->color >> 24 & 0xFF;
         high = c << 8;
         if (time != -1) {
-            int t = o->charTimes[i];
-            a = (o->time - t) * 255 / o->fadeSpan;
-            if (o->time >= t + o->fadeSpan)
+            int t = gfxTextCmd->charTimes[i];
+            a = (gfxTextCmd->time - t) * 255 / gfxTextCmd->fadeSpan;
+            if (gfxTextCmd->time >= t + gfxTextCmd->fadeSpan)
                 a = 255;
         } else
             a = 255;
@@ -74,7 +73,7 @@ extern "C" int Text_DrawFontGlyphs(GfxTextCmd *o, Font *font, int perRow, int un
             TexColorVertex *v = sceGuGetMemory(4 * sizeof(TexColorVertex));
             if (!v)
                 break;
-            Gfx_UseTexture(((o->image >> 16) + 1) << 16 | g / perPage);
+            Gfx_UseTexture(((gfxTextCmd->image >> 16) + 1) << 16 | g / perPage);
             index = g % perPage;
             col = index % perRow;
             row = index / perRow;

@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 
-typedef struct {
+typedef struct Assets
+{
     void *a, *b;
 } Assets;
 

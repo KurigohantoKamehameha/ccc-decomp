@@ -1,5 +1,6 @@
+struct EventRes;
 extern "C" {
-int EventRes_GetServantPakGroup(void *o, int x)
+int EventRes_GetServantPakGroup(EventRes *eventRes, int x)
 {
     int r = -1;
     switch (x) {

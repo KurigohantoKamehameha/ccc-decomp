@@ -2,22 +2,22 @@
 #include "game/model.h"
 
 extern "C" {
-void FieldObj_UpdateFade(struct FieldObj *o)
+void FieldObj_UpdateFade(FieldObj *fieldObj)
 {
     float lo, step, v;
     struct Model *x;
-    if (o->fadeFrames <= 0 || o->fadeFrame >= o->fadeFrames)
+    if (fieldObj->fadeFrames <= 0 || fieldObj->fadeFrame >= fieldObj->fadeFrames)
         return;
-    lo = o->alphaFrom;
-    step = (o->alphaTo - lo) / (float)o->fadeFrames;
-    o->fadeFrame++;
-    o->alpha = lo + step * (float)o->fadeFrame;
-    if (!((struct Model **)o->vars))
+    lo = fieldObj->alphaFrom;
+    step = (fieldObj->alphaTo - lo) / (float)fieldObj->fadeFrames;
+    fieldObj->fadeFrame++;
+    fieldObj->alpha = lo + step * (float)fieldObj->fadeFrame;
+    if (!((struct Model **)fieldObj->vars))
         return;
-    x = *((struct Model **)o->vars);
+    x = *((struct Model **)fieldObj->vars);
     if (!x)
         return;
-    v = o->alpha * 255.0f;
+    v = fieldObj->alpha * 255.0f;
     x->flags |= 0x40;
     x->alpha = (int)v;
 }

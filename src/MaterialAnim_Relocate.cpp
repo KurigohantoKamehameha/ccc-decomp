@@ -1,3 +1,4 @@
+struct MaterialAnim;
 extern "C" {
 typedef struct A {
     char pad[0x28];
@@ -21,8 +22,9 @@ typedef struct H {
 void TexData_Relocate(B *);
 #define FIX(f) ((f) = (f) ? (f) + (int)&(f) : 0)
 
-void MaterialAnim_Relocate(H **pp)
+void MaterialAnim_Relocate(MaterialAnim *ppArg)
 {
+    H **pp = (H **)ppArg;
     if (!((*pp)->flags & 1)) {
         B *b;
         A *a;

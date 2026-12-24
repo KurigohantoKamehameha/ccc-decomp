@@ -15,23 +15,23 @@ void MaterialAnim_Dtor(void *, int);
 void ColorAnim_Dtor(void *, int);
 void UvAnimData_Dtor(void *, int);
 
-void FieldModel_Delete(FieldModel *o)
+void FieldModel_Delete(FieldModel *fieldModel)
 {
-    if (o == 0)
+    if (fieldModel == 0)
         return;
-    ColorAnim_Unload(&o->colorAnim);
-    MaterialAnim_Release(&o->materialAnim);
-    Motion_Release(&o->motion);
-    ColorAnim_Unload(&o->colorAnim);
-    if (o->motions)
-        func_08988788(o->motions, -1, 8, Motion_Dtor, Heap3_Delete, 0);
-    if (o->models)
-        __vec_delete(o->models, -1, 0x240, FieldModelInstance_Dtor, 1, 0);
-    PaletteAnim_Dtor(&o->paletteAnim, 2);
-    MaterialAnim_Dtor(&o->materialAnim, 2);
-    Motion_Dtor(&o->motion, 2);
-    ColorAnim_Dtor(&o->colorAnim, 2);
-    UvAnimData_Dtor(&o->uvAnim, 2);
-    Mem_Free(o);
+    ColorAnim_Unload(&fieldModel->colorAnim);
+    MaterialAnim_Release(&fieldModel->materialAnim);
+    Motion_Release(&fieldModel->motion);
+    ColorAnim_Unload(&fieldModel->colorAnim);
+    if (fieldModel->motions)
+        func_08988788(fieldModel->motions, -1, 8, Motion_Dtor, Heap3_Delete, 0);
+    if (fieldModel->models)
+        __vec_delete(fieldModel->models, -1, 0x240, FieldModelInstance_Dtor, 1, 0);
+    PaletteAnim_Dtor(&fieldModel->paletteAnim, 2);
+    MaterialAnim_Dtor(&fieldModel->materialAnim, 2);
+    Motion_Dtor(&fieldModel->motion, 2);
+    ColorAnim_Dtor(&fieldModel->colorAnim, 2);
+    UvAnimData_Dtor(&fieldModel->uvAnim, 2);
+    Mem_Free(fieldModel);
 }
 }

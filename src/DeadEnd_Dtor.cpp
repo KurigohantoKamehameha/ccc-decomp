@@ -4,7 +4,7 @@
 extern "C" char DeadEnd_vtable[1];
 extern "C" void DeadEndState_Dtor(void *, int);
 
-extern "C" void DeadEnd_Dtor(struct DeadEnd *end, int f)
+extern "C" void DeadEnd_Dtor(DeadEnd *end, int f)
 {
     if (end) {
         end->vtable = DeadEnd_vtable;

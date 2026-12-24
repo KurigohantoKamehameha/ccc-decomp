@@ -4,7 +4,7 @@ extern "C" {
 
 extern int g_NamePlateLayer;
 
-void NamePlate_SetLayer(int param_1)
+void NamePlate_SetLayer(int param_1, int arg1, int arg2, int arg3)
 {
     int iVar1;
     g_NamePlateLayer = param_1;

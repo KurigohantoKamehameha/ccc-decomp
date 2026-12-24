@@ -2,10 +2,10 @@
 
 extern "C" MethodPtr D_089BD664;
 
-extern "C" struct ScreenState *PoemTaskState_Ctor(struct ScreenState *s)
+extern "C" ScreenState *PoemTaskState_Ctor(ScreenState *screenState)
 {
-    s->current = D_089BD664;
-    s->previous = D_089BD664;
-    s->phase = 0;
-    return s;
+    screenState->current = D_089BD664;
+    screenState->previous = D_089BD664;
+    screenState->phase = 0;
+    return screenState;
 }

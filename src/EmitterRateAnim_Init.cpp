@@ -13,15 +13,15 @@ extern "C" int KeyAnim_Clear(RateKeyAnim *);
 extern "C" S1 *KeyAnim_GetKey(int, int, int);
 extern "C" int KeyAnim_CheckKeys(RateKeyAnim *, int, int, float);
 
-extern "C" void EmitterRateAnim_Init(RateKeyAnim *p0, int p1)
+extern "C" void EmitterRateAnim_Init(RateKeyAnim *rateKeyAnim, int p1)
 {
-    KeyAnim_Clear(p0);
+    KeyAnim_Clear(rateKeyAnim);
     if (p1 == 0) {
         return;
     }
     S1 *r1 = KeyAnim_GetKey(p1, 0x10, 0);
-    p0->count = r1->count;
-    p0->interval = r1->interval;
-    KeyAnim_CheckKeys(p0, p1, 0x10, r1->interval);
+    rateKeyAnim->count = r1->count;
+    rateKeyAnim->interval = r1->interval;
+    KeyAnim_CheckKeys(rateKeyAnim, p1, 0x10, r1->interval);
     return;
 }

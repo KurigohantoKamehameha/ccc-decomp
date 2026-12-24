@@ -6,13 +6,13 @@ struct R {
     Palette *palette;
 };
 
-extern "C" int TexRef_GetClutBlocks(TexRef *o)
+extern "C" int TexRef_GetClutBlocks(TexRef *texRef)
 {
     Palette *h;
     int n;
-    if (!(o->flags & 4))
+    if (!(texRef->flags & 4))
         return 0;
-    h = ((R *)o->texture)->palette;
+    h = ((R *)texRef->texture)->palette;
     n = h->count / 16;
     if (h->format == 3)
         n *= 2;

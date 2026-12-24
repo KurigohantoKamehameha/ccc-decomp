@@ -1,3 +1,4 @@
+struct Item;
 extern "C" {
 typedef union F {
     short s;
@@ -16,18 +17,18 @@ typedef struct O {
 extern void EffectModel_Delete(void *);
 extern void Trail_Delete(void *);
 
-void Slot_ClearNoFail_089498A8(O *o)
+void Slot_ClearNoFail_089498A8(Item *o)
 {
-    if (o->f.c & 4) {
-        EffectModel_Delete(o->h);
-        o->h = 0;
+    if (((O *)o)->f.c & 4) {
+        EffectModel_Delete(((O *)o)->h);
+        ((O *)o)->h = 0;
     }
-    if (o->f.c & 8)
-        Trail_Delete(o->h);
-    o->f.s = 0;
-    o->a = -1;
-    o->b = -1;
-    o->c = -1;
-    o->st = 2;
+    if (((O *)o)->f.c & 8)
+        Trail_Delete(((O *)o)->h);
+    ((O *)o)->f.s = 0;
+    ((O *)o)->a = -1;
+    ((O *)o)->b = -1;
+    ((O *)o)->c = -1;
+    ((O *)o)->st = 2;
 }
 }

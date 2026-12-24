@@ -36,11 +36,11 @@ extern GameState g_GameState;
             r = c->v[i];                                                                                               \
     }
 
-int DungeonMap_IsBetween(Own *o, Vec3 *p, Vec3 *a, Vec3 *b)
+int DungeonMap_IsBetween(void *o, Vec3 *p, Vec3 *a, Vec3 *b)
 {
     if (!(((int)g_GameState.flags) & GAME_DUNGEON))
         return 0;
-    Grid *grid = o->grid;
+    Grid *grid = ((Own *)o)->grid;
     if (!grid)
         return 0;
     CollisionMesh *map = grid->map;

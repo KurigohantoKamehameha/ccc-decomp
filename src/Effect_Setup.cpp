@@ -1,3 +1,4 @@
+struct Effect;
 extern "C" {
 typedef struct F {
     unsigned short lo : 7, f7 : 1, f8 : 1, f9 : 1, f10 : 1, f11 : 1, hi : 4;
@@ -22,8 +23,9 @@ typedef struct O {
 unsigned char func_089560A4(int);
 void Effect_CreateTracks(O *);
 
-int Effect_Setup(O *o, int a, int b, int c, int d)
+int Effect_Setup(Effect *effect, int a, int b, int c, int d)
 {
+    O *o = (O *)effect;
     if (a == 0 || b == 0)
         return 0;
     o->a = a;

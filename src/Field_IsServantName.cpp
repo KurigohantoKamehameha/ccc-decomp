@@ -11,8 +11,9 @@ extern char D_08A1FE64[1];
 int strlen(const char *s);
 char *strstr(const char *s, const char *t);
 
-unsigned char Field_IsServantName(Obj *o)
+unsigned char Field_IsServantName(void *oArg)
 {
+    Obj *o = (Obj *)oArg;
     char *s = o->name;
     int r;
     if (strlen(s) == 0)

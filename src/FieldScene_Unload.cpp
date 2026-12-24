@@ -30,7 +30,7 @@ void ScreenFilter_Clear(void);
 void EffectSystem_Close(void);
 void GameCamera_Reset(int a);
 
-void FieldScene_Unload(FieldScene *m)
+void FieldScene_Unload(FieldScene *fieldScene)
 {
     void *e;
     int i;
@@ -52,7 +52,7 @@ void FieldScene_Unload(FieldScene *m)
     BgField_Close();
     FieldAsset_ClearCollisions();
     FieldAsset_DestroyProps();
-    Script_Release(((char *)&m->script));
+    Script_Release(((char *)&fieldScene->script));
     e = (void *)Event_Get();
     if (e != 0)
         Event_RestoreActors(e);
@@ -64,23 +64,23 @@ void FieldScene_Unload(FieldScene *m)
     EffectSystem_Close();
     GameState_Set(0);
     GameCamera_Reset(g_Camera);
-    m->flags = 0;
-    m->redEnemyWins = 0;
-    m->battle.battleId = -1;
-    m->battle.flags = 0;
+    fieldScene->flags = 0;
+    fieldScene->redEnemyWins = 0;
+    fieldScene->battle.battleId = -1;
+    fieldScene->battle.flags = 0;
     for (i = 0; i < 4; i++) {
-        m->battle.slotIds[i] = -1;
-        m->battle.paramIds[i] = -1;
-        m->battle.unitParams[i] = 0;
-        m->battle.f38[i] = -1;
-        m->battle.modelVariants[i] = 1;
-        m->battle.costumes[i] = -1;
-        m->battle.paramOffsets[i] = 0;
+        fieldScene->battle.slotIds[i] = -1;
+        fieldScene->battle.paramIds[i] = -1;
+        fieldScene->battle.unitParams[i] = 0;
+        fieldScene->battle.f38[i] = -1;
+        fieldScene->battle.modelVariants[i] = 1;
+        fieldScene->battle.costumes[i] = -1;
+        fieldScene->battle.paramOffsets[i] = 0;
     }
-    m->battle.battleArea = 0x82;
-    m->battle.turnLimit = 0;
-    m->battle.outcome = 0;
-    m->battle.actionCount = 0;
-    m->battle.perfectFlags = 0;
+    fieldScene->battle.battleArea = 0x82;
+    fieldScene->battle.turnLimit = 0;
+    fieldScene->battle.outcome = 0;
+    fieldScene->battle.actionCount = 0;
+    fieldScene->battle.perfectFlags = 0;
 }
 }

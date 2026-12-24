@@ -1,6 +1,6 @@
 #include "game/movie_ring.h"
 
-extern "C" int MovieRing_GetState(MovieRing *s)
+extern "C" int MovieRing_GetState(MovieRing *movieRing)
 {
-    return s->state;
+    return movieRing->state;
 }

@@ -7,7 +7,7 @@ extern "C" void Task_Dtor(void *, int);
 extern "C" void OsiokiState_Dtor(void *, int);
 extern "C" void Mem_Free(void *);
 
-extern "C" void Osioki_Dtor(struct Osioki *osioki, int f)
+extern "C" void Osioki_Dtor(Osioki *osioki, int f)
 {
     if (osioki) {
         osioki->vtable = (void *)Osioki_vtable;

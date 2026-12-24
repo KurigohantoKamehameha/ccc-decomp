@@ -13,8 +13,9 @@ struct O {
 };
 extern "C" struct PMF D_089BCA00;
 
-extern "C" struct O *DungeonSelectState_Ctor(struct O *s)
+extern "C" void *DungeonSelectState_Ctor(void *sArg)
 {
+    O *s = (O *)sArg;
     s->current = D_089BCA00;
     s->previous = D_089BCA00;
     s->phase = 0;

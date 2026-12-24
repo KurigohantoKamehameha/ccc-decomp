@@ -1,8 +1,9 @@
+struct Advice;
 struct O;
 typedef void (O::*Fn)();
 
-extern "C" void Advice_CallState(const Fn *f, O *o)
+extern "C" void Advice_CallState(const Advice *advice, Advice *advice2)
 {
-    if (*f)
-        (o->**f)();
+    if (*((const Fn *)advice))
+        (((O *)advice2)->**((const Fn *)advice))();
 }

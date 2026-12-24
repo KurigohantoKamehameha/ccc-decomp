@@ -1,3 +1,4 @@
+struct EffectTrack;
 struct W {
     int data;
     unsigned short created : 1;
@@ -6,12 +7,12 @@ struct W {
     unsigned short startFrame;
 };
 
-extern "C" void EffectTrack_Setup(struct W *s, int base, unsigned short *p)
+extern "C" void EffectTrack_Setup(EffectTrack *effectTrack, int base, unsigned short *p)
 {
-    s->startFrame = p[0];
+    ((W *)effectTrack)->startFrame = p[0];
     int o = 0;
     if (p[1])
         o = base + p[1];
-    s->data = o;
-    s->f1 = p[2] & 1;
+    ((W *)effectTrack)->data = o;
+    ((W *)effectTrack)->f1 = p[2] & 1;
 }

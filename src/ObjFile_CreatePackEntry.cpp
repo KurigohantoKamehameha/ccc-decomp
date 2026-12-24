@@ -11,8 +11,7 @@ int PackFile_GetCount(ObjFilePack *);
 void *memset(void *, int, unsigned int);
 char *strcpy(char *, const char *);
 
-ObjFileEntry *ObjFile_CreatePackEntry(const char *name, void *data, unsigned int flags, int size, int heap,
-    void *(*create)(int, int), void (*release)(void *))
+ObjFileEntry *ObjFile_CreatePackEntry(const char *name, void *data, unsigned int flags, int size, int heap, void *(*create)(int, int), void (*release)(void *))
 {
     ObjFileEntry *r = 0;
     ObjFileEntry *n;

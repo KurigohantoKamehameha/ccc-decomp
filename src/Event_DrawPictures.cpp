@@ -14,7 +14,7 @@ void Surface_NegatePriority(float *);
 void Surface_Draw(float *);
 void Surface_RestorePriority(float *);
 
-void Event_DrawPictures(struct Event *o)
+void Event_DrawPictures(Event *o)
 {
     int i;
     if (EventRes_GetCount(o->res, 2) > 0) {

@@ -1,17 +1,20 @@
 #include "game/panel_surface.h"
 
 extern "C" {
-typedef struct {
+typedef struct Tile
+{
     char pad[0x14];
     unsigned int flags;
 } Tile;
 
-typedef struct {
+typedef struct Image
+{
     char pad[8];
     Tile *tile;
 } Image;
 
-typedef struct {
+typedef struct Resource
+{
     char pad[4];
     int width;
     int height;

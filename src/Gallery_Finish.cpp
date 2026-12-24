@@ -9,7 +9,7 @@ struct P {
 
 void Gallery_SetParam(void *, struct P *);
 
-void Gallery_Finish(struct GalleryScreen *screen)
+void Gallery_Finish(GalleryScreen *screen)
 {
     struct P p;
     p.a[0] = screen->params.column;

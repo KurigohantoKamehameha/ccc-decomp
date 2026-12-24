@@ -7,7 +7,7 @@ struct V {
 
 extern "C" void OptionMenu_SetParam(void *, struct V *);
 
-extern "C" void OptionMenu_Finish(struct OptionMenu *menu)
+extern "C" void OptionMenu_Finish(OptionMenu *menu)
 {
     struct V t;
     t.v = menu->params.started;

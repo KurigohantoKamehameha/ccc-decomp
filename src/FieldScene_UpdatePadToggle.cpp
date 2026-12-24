@@ -1,4 +1,5 @@
 #include "game/pad.h"
+struct Field;
 
 #ifdef __cplusplus
 extern "C" {
@@ -6,7 +7,7 @@ extern "C" {
 int Ui_AreAllDone();
 int FieldScene_ClearPadToggle(void *);
 
-void FieldScene_UpdatePadToggle(void *arg0)
+void FieldScene_UpdatePadToggle(Field *arg0)
 {
     if (Ui_AreAllDone() != 0) {
         if ((g_Pad.btn[1].pressed == 0) & 0xFF) {

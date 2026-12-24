@@ -8,8 +8,9 @@ struct C {
 
 extern "C" void FileBuffer_Ctor(C *);
 
-extern "C" C *UvAnimData_Ctor(C *c)
+extern "C" void *UvAnimData_Ctor(void *cArg)
 {
+    C *c = (C *)cArg;
     FileBuffer_Ctor(c);
     c->data = 0;
     return c;

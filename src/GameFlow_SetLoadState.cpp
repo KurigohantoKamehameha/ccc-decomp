@@ -1,7 +1,7 @@
 #include "game/screen_state.h"
 
-extern "C" void GameFlow_SetLoadState(struct ScreenState *s, int (*fn)(void))
+extern "C" void GameFlow_SetLoadState(ScreenState *screenState, int (*fn)(void))
 {
-    if (s->phase == 0 && fn)
-        s->phase = fn();
+    if (screenState->phase == 0 && fn)
+        screenState->phase = fn();
 }

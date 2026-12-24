@@ -1,7 +1,8 @@
 #include "game/funcs.h"
 
 extern "C" {
-typedef struct {
+typedef struct Cache
+{
     void *data;
     int size;
     int used;

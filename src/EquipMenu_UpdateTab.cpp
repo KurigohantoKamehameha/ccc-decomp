@@ -6,7 +6,7 @@
 extern "C" {
 extern int g_EquipMenuEqpHelp02Part;
 
-void EquipMenu_UpdateTab(struct EquipMenu *menu)
+void EquipMenu_UpdateTab(EquipMenu *menu)
 {
     if (menu->helpTab == 0)
         Layout_SetPartNamed(&menu->layout, g_EquipMenuEqpHelp02Part, 0x1320008);

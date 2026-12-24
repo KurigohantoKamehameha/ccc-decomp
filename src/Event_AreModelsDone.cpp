@@ -5,7 +5,7 @@ int EventModel_IsDone(int);
 int EventRes_GetCount(int, int);
 int *EventRes_GetModel(int, int);
 
-int Event_AreModelsDone(void *arg0)
+int Event_AreModelsDone(int *arg0)
 {
     int var_s1;
     int var_s2;

@@ -3,7 +3,8 @@ struct S {
     char v[4];
 };
 
-extern "C" void *BattleCmd_FromSkillSlot(S *s)
+extern "C" void *BattleCmd_FromSkillSlot(void *sArg)
 {
+    S *s = (S *)sArg;
     return s->v;
 }

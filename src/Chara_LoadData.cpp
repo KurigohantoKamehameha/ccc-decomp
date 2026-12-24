@@ -18,7 +18,7 @@ inline void *operator new(unsigned, void *p)
     return p;
 }
 
-extern "C" CharacterData *Chara_LoadData(int id, unsigned flags, int arg10, int arg0C, unsigned char mode)
+extern "C" CharacterData *Chara_LoadData(int id, unsigned int flags, int arg10, int arg0C, unsigned char mode)
 {
     char path[64];
     if (id == -1)

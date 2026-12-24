@@ -2,12 +2,12 @@
 #include "game/dungeon_damage.h"
 extern "C" char DungeonDamage_vtable[1];
 
-extern "C" void DungeonDamage_Dtor(struct DungeonDamage *t, int f)
+extern "C" void DungeonDamage_Dtor(DungeonDamage *dungeonDamage, int f)
 {
-    if (t) {
-        t->vtable = DungeonDamage_vtable;
-        Task_Dtor(t, 0);
+    if (dungeonDamage) {
+        dungeonDamage->vtable = DungeonDamage_vtable;
+        Task_Dtor(dungeonDamage, 0);
         if (f & 1)
-            Mem_Free(t);
+            Mem_Free(dungeonDamage);
     }
 }

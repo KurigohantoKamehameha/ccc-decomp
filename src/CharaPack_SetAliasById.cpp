@@ -21,7 +21,7 @@ struct E {
 extern struct E *g_CharaPackEntries;
 extern void CharaPackEntry_SetAlias(struct E *, void *);
 
-extern void CharaPack_SetAliasById(int id, void *a)
+extern void CharaPack_SetAliasById(int id, int *a)
 {
     for (int i = 0; i < 50; i++) {
         struct E *e = &g_CharaPackEntries[i];

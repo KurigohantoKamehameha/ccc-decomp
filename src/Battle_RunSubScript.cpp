@@ -21,8 +21,9 @@ struct S {
     struct B *b;
 };
 
-extern void Battle_RunSubScript(struct S *s, int i)
+extern void Battle_RunSubScript(void *sArg, int i)
 {
+    S *s = (S *)sArg;
     int *new_var;
     Script_PrepareSub((Script *)s->b, (new_var = s->b->c->a)[i]);
 }

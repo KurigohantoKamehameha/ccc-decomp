@@ -21,7 +21,7 @@ struct X *CharaData_Find(int);
 void CharaId_FreeSoundBank(int);
 void MotionPak_Release(int);
 
-void Chara_ReleaseMotion(struct Actor *actor)
+void Chara_ReleaseMotion(Actor *actor)
 {
     struct X *x;
     if (!actor)

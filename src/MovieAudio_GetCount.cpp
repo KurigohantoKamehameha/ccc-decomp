@@ -1,6 +1,6 @@
 #include "game/movie_audio.h"
 
-extern "C" int MovieAudio_GetCount(MovieAudio *s)
+extern "C" int MovieAudio_GetCount(MovieAudio *movieAudio)
 {
-    return s->filledCount;
+    return movieAudio->filledCount;
 }

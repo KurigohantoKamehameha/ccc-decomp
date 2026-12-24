@@ -22,32 +22,32 @@ void Number_Draw(Vec2A *, int, int, int, int, int, int);
 void Gfx_DrawSprite(float, float, float, float, float, int, int, int, int, int, int);
 void ScrollBar_Draw(void *);
 
-void DungeonMenu_DrawItemList(DungeonMenu *s)
+void DungeonMenu_DrawItemList(DungeonMenu *dungeonMenu)
 {
     LayoutColor c, c2;
     int n;
     Vec2A t, p, q;
     int part;
-    int first = s->itemRow - s->itemCursor;
-    if (s->itemCount != 0) {
-        part = Mob_FindPart((((Mob *)s->mob)->layout), D_089BBAD4);
+    int first = dungeonMenu->itemRow - dungeonMenu->itemCursor;
+    if (dungeonMenu->itemCount != 0) {
+        part = Mob_FindPart((((Mob *)dungeonMenu->mob)->layout), D_089BBAD4);
         if (part == -1)
             return;
-        c = Mob_GetPartColor(((Mob *)s->mob)->layout, part);
-        Mob_GetPartPos(((Mob *)s->mob)->layout, part, &t);
+        c = Mob_GetPartColor(((Mob *)dungeonMenu->mob)->layout, part);
+        Mob_GetPartPos(((Mob *)dungeonMenu->mob)->layout, part, &t);
         p.x = t.x + 8.0f;
         p.y = t.y - 2.0f;
-        part = Mob_FindPart(((Mob *)s->mob)->layout, D_089BBB04);
+        part = Mob_FindPart(((Mob *)dungeonMenu->mob)->layout, D_089BBB04);
         if (part == -1)
             return;
-        c2 = Mob_GetPartColor(((Mob *)s->mob)->layout, part);
-        Mob_GetPartPos(((Mob *)s->mob)->layout, part, &t);
+        c2 = Mob_GetPartColor(((Mob *)dungeonMenu->mob)->layout, part);
+        Mob_GetPartPos(((Mob *)dungeonMenu->mob)->layout, part, &t);
         q.x = t.x;
         q.y = t.y;
-        int layer = Mob_GetPartPriority(((Mob *)s->mob)->layout, part);
+        int layer = Mob_GetPartPriority(((Mob *)dungeonMenu->mob)->layout, part);
         TexRef *img1 = TexBank_GetImage(0x1340006);
         TexRef *img2 = TexBank_GetImage(0x1340044);
-        part = Mob_FindPart(((Mob *)s->mob)->layout, D_089BBB0C);
+        part = Mob_FindPart(((Mob *)dungeonMenu->mob)->layout, D_089BBB0C);
         if (part != -1) {
             int normal = (c.rgba[3] << 24) | 0xF0F0F0;
             int sel = (c.rgba[3] << 24) | 0x48300D;
@@ -57,11 +57,11 @@ void DungeonMenu_DrawItemList(DungeonMenu *s)
                 if (e) {
                     int col = normal;
                     float dy = (float)(21 * i);
-                    if (i == s->itemCursor)
+                    if (i == dungeonMenu->itemCursor)
                         col = sel;
-                    if (DungeonMenu_IsItemBlocked(s, e->a, e->b))
+                    if (DungeonMenu_IsItemBlocked(dungeonMenu, e->a, e->b))
                         col = dis;
-                    DungeonMenu_DrawTextAtPart(s, ((Mob *)s->mob), 15, part, 0.0f, dy, e->name, col, 0);
+                    DungeonMenu_DrawTextAtPart(dungeonMenu, ((Mob *)dungeonMenu->mob), 15, part, 0.0f, dy, e->name, col, 0);
                     Number_Draw(&p, n, 1, 1, col, 1, 15);
                     if (img1) {
                         float sx = 1.0f, sy = 1.0f, r = 0.0f;
@@ -78,11 +78,11 @@ void DungeonMenu_DrawItemList(DungeonMenu *s)
             }
         }
     } else {
-        part = Mob_FindPart((((Mob *)s->mob)->layout), D_089BBB0C);
+        part = Mob_FindPart((((Mob *)dungeonMenu->mob)->layout), D_089BBB0C);
         if (part != -1)
-            DungeonMenu_DrawTextAtPart(s, ((Mob *)s->mob), 15, part, 0.0f, 0.0f, D_089A7898, 0xFFF0F0F0, 16);
+            DungeonMenu_DrawTextAtPart(dungeonMenu, ((Mob *)dungeonMenu->mob), 15, part, 0.0f, 0.0f, D_089A7898, 0xFFF0F0F0, 16);
     }
-    if (s->itemCount)
-        ScrollBar_Draw(s->scrollBar);
+    if (dungeonMenu->itemCount)
+        ScrollBar_Draw(dungeonMenu->scrollBar);
 }
 }

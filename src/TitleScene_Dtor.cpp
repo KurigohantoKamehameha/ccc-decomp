@@ -2,12 +2,12 @@
 #include "game/scenes.h"
 extern "C" char TitleScene_vtable[1];
 
-extern "C" void TitleScene_Dtor(struct TitleScene *t, int f)
+extern "C" void TitleScene_Dtor(TitleScene *titleScene, int f)
 {
-    if (t) {
-        t->vtable = TitleScene_vtable;
-        Task_Dtor(t, 0);
+    if (titleScene) {
+        titleScene->vtable = TitleScene_vtable;
+        Task_Dtor(titleScene, 0);
         if (f & 1)
-            Mem_Free(t);
+            Mem_Free(titleScene);
     }
 }

@@ -2,7 +2,6 @@ extern "C" {
 int strcmp(char *, char *);
 
 char *Model_FindMesh(int param_1, char *param_2)
-
 {
     int iVar1;
     char *__s1;

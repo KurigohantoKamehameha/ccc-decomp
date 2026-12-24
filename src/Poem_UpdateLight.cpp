@@ -15,7 +15,7 @@ int Layout_GetFrame(Layout *);
 struct R Layout_GetPartColorNamed(Layout *, char *);
 Effect *EffectSystem_Create(int, int);
 
-void Poem_UpdateLight(struct Poem *o)
+void Poem_UpdateLight(Poem *o)
 {
     if (Layout_GetFrame(&o->poem) % 5 == 0) {
         struct R r;

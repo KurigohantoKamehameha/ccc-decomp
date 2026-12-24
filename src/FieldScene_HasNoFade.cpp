@@ -1,6 +1,6 @@
 #include "game/field_scene.h"
 
-extern "C" int FieldScene_HasNoFade(FieldScene *p0)
+extern "C" int FieldScene_HasNoFade(FieldScene *fieldScene)
 {
-    return (p0->fadeOutFrames < 1);
+    return (fieldScene->fadeOutFrames < 1);
 }

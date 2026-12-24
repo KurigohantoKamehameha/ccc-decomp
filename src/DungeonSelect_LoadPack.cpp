@@ -8,16 +8,16 @@ extern "C" void DungeonSelect_SetPhase(void *, int);
 extern "C" int Pak_PendingCount(void);
 extern "C" void DungeonSelect_SetState(void *, const struct MethodPtr *, bool);
 
-extern "C" void DungeonSelect_LoadPack(struct DungeonSelect *s)
+extern "C" void DungeonSelect_LoadPack(DungeonSelect *dungeonSelect)
 {
-    switch (s->step) {
+    switch (dungeonSelect->step) {
     case 0:
         Pak_Request(D_089BC8C8, 0, -1, 0, 0);
-        DungeonSelect_SetPhase(s->state, 1);
+        DungeonSelect_SetPhase(dungeonSelect->state, 1);
         break;
     case 1:
         if (!Pak_PendingCount())
-            DungeonSelect_SetState(s->state, &DungeonSelect_LoadAssets_method, false);
+            DungeonSelect_SetState(dungeonSelect->state, &DungeonSelect_LoadAssets_method, false);
         break;
     }
 }

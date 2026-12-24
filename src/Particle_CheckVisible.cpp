@@ -1,4 +1,5 @@
 #include "game/emitter.h"
+struct Particle;
 
 typedef struct Obj {
     char pad00[0x23D];
@@ -15,8 +16,9 @@ unsigned char Particle_CheckVisibleModel(Obj *, Emitter *, int *);
 unsigned char Particle_CheckVisibleTrail(Obj *, Emitter *, int *, int);
 unsigned char Particle_GetDepth(Obj *, Emitter *, int *, int);
 
-unsigned char Particle_CheckVisible(Obj *o, Emitter *s, int z)
+unsigned char Particle_CheckVisible(Particle *particle, Emitter *s, int z)
 {
+    Obj *o = (Obj *)particle;
     int *a = ParticlePool_GetMatrixOrNull(o->node);
     unsigned char r = 0;
     if (!(s->flags & 1)) {

@@ -1,4 +1,4 @@
-extern "C" int GameOver_IsReleased(void)
+extern "C" int GameOver_IsReleased(void *arg0)
 {
     return 1;
 }

@@ -1,7 +1,8 @@
 #include "game/types.h"
 
 extern "C" {
-typedef union {
+typedef union PackedColor
+{
     Color channels;
     unsigned int value;
 } PackedColor;

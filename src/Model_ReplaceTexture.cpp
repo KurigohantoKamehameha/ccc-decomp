@@ -7,13 +7,13 @@ extern "C" {
 char *strstr(const char *, const char *);
 void TexRef_SetTexture(void *, void *);
 
-void Model_ReplaceTexture(struct Model *o, char *s, struct TexRef *q)
+void Model_ReplaceTexture(Model *o, char *s, TexRef *texRef)
 {
     int i, j;
-    if (((ModelData *)o->data) && s && q) {
+    if (((ModelData *)o->data) && s && texRef) {
         for (i = 0; i < ((ModelData *)o->data)->textureCount; i++) {
             if (strstr(((struct ModelTexture *)((ModelData *)o->data)->textures)[i].name, s)) {
-                TexRef_SetTexture(((char *)o->textures) + i * 0x18, q->texture);
+                TexRef_SetTexture(((char *)o->textures) + i * 0x18, texRef->texture);
                 for (j = 0; j < ((ModelData *)o->data)->materialCount; j++) {
                     if (((struct ModelMaterial *)((ModelData *)o->data)->materials)[j].texture == i)
                         ((ModelMaterialCmds *)o->materials)[j].flags |= 4;

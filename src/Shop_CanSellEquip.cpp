@@ -7,7 +7,7 @@ unsigned char Shop_CanSellEquip(int *param_1)
     int iVar1;
     unsigned int local_10;
     int local_c;
-    if (param_1 == ((int *)0x0)) {
+    if (param_1 == (int *)0x0) {
         return 0;
     }
     iVar1 = Equip_IsEquipped((int)param_1);

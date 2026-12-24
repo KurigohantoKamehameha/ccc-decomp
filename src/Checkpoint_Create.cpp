@@ -6,7 +6,7 @@ extern unsigned char g_Save;
 extern int g_Checkpoint;
 extern int D_339D8;
 
-void Checkpoint_Create(void)
+void Checkpoint_Create(int arg0)
 {
     int *new_var;
     Save_SetResumePoint(0, -1, -1);

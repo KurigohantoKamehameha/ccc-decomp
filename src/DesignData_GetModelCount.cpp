@@ -1,8 +1,8 @@
 #include "game/design_data.h"
 
-extern "C" int DesignData_GetModelCount(DesignData *m)
+extern "C" int DesignData_GetModelCount(DesignData *designData)
 {
-    if (m)
-        return m->modelCount;
+    if (designData)
+        return designData->modelCount;
     return 0;
 }

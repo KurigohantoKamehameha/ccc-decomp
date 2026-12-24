@@ -4,7 +4,7 @@ extern "C" {
 extern void *g_MovieFile;
 long long func_0897EF9C(void *, long long, void *, long long);
 
-int Movie_ReadSectors(void *buf, int sectors)
+int Movie_ReadSectors(void *buf, int sectors, void *arg2)
 {
     int size = 0x800;
 

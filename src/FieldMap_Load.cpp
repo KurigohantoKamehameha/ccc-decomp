@@ -104,8 +104,9 @@ inline Script *NewScript()
     return r;
 }
 
-extern "C" void FieldMap_Load(S *map, int id)
+extern "C" void FieldMap_Load(void *mapArg, int id, int arg2, int arg3)
 {
+    S *map = (S *)mapArg;
     int idValue = id;
     char b0[0x100], b1[0x100];
     map->mapId = id;

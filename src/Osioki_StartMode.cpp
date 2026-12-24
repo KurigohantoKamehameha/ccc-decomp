@@ -15,7 +15,7 @@ void Osioki_PlayMotion12(Osioki *);
 void Osioki_ShowOneChoice(Osioki *);
 void Osioki_ShowTwoChoices(Osioki *);
 
-void Osioki_StartMode(Osioki *osioki, int kind, int modeStep, int b, int c)
+void Osioki_StartMode(Osioki *osioki, int kind, int modeStep, int b, int c, int arg5, int arg6)
 {
     if (!Osioki_IsValidMode(kind))
         return;

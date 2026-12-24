@@ -2,10 +2,10 @@
 
 extern "C" MethodPtr D_089B71F0;
 
-extern "C" struct ScreenState *InfoMatPopState_Ctor(struct ScreenState *s)
+extern "C" ScreenState *InfoMatPopState_Ctor(ScreenState *screenState)
 {
-    s->current = D_089B71F0;
-    s->previous = D_089B71F0;
-    s->phase = 0;
-    return s;
+    screenState->current = D_089B71F0;
+    screenState->previous = D_089B71F0;
+    screenState->phase = 0;
+    return screenState;
 }

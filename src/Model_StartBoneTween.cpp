@@ -5,8 +5,7 @@
 extern "C" {
 struct BoneTweens *Model_GetBoneTween(struct Model *, int);
 
-void Model_StartBoneTween(
-    struct Model *s, int a1, int idx, int a3, int a4, struct Vec3W *v1, struct Vec3W *v2, struct Vec3W *v3)
+void Model_StartBoneTween(Model *s, int a1, int idx, int a3, int a4, Vec3W *v1, Vec3W *v2, Vec3W *v3)
 {
     struct BoneTween *slot = 0;
     struct BoneTweens *e;

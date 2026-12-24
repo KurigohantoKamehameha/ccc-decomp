@@ -1,0 +1,13 @@
+#ifndef GAME_FLOW_STATE_FUNCS_H
+#define GAME_FLOW_STATE_FUNCS_H
+
+extern "C" {
+void FlowState_CloseDefault(void);
+void FlowState_Dtor(void *tArg, int f);
+int FlowState_OpenDefault(void);
+int FlowState_ReturnFalse(void);
+int FlowState_UpdateCloseDefault(void);
+int FlowState_UpdateOpenDefault(void);
+}
+
+#endif

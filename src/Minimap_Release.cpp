@@ -4,13 +4,13 @@ extern "C" unsigned char g_MinimapLoaded;
 extern "C" int __vec_delete(int, int, int, int, int, int);
 extern "C" int Minimap_ClearEnemyFlags();
 
-extern "C" int Minimap_Release(MinimapMarks *p0)
+extern "C" int Minimap_Release(MinimapMarks *minimapMarks)
 {
-    if (!(((int)p0->marks) == 0)) {
-        __vec_delete(((int)p0->marks), -1, 0x30, 0, 0x1, 0);
-        p0->marks = 0;
+    if (!(((int)minimapMarks->marks) == 0)) {
+        __vec_delete(((int)minimapMarks->marks), -1, 0x30, 0, 0x1, 0);
+        minimapMarks->marks = 0;
     }
-    File_Free(((int)p0->offsets));
+    File_Free(((int)minimapMarks->offsets));
     int r2 = Minimap_ClearEnemyFlags();
     g_MinimapLoaded = 0;
     return r2;

@@ -6,7 +6,7 @@ void Vfpu_QuatToMat4(float *, void *);
 void Mat4_TransformDir(struct Vec3 *, struct Vec3 *, float *);
 void Vfpu_Vec3Scale(struct Vec3 *, struct Vec3 *, float);
 
-void Particle_GetForceLocal(struct Particle *o, struct Vec3 *out, float s)
+void Particle_GetForceLocal(Particle *o, Vec3 *out, float s)
 {
     float m[16];
     struct Vec3 v;

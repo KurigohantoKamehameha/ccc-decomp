@@ -7,7 +7,7 @@ extern int g_AssetCollisions;
 extern int g_AssetModelCount;
 int FieldModel_Delete(...);
 
-void AssetTable_Clear(void)
+void AssetTable_Clear(int arg0, int arg1, int arg2, int arg3)
 {
     int iVar1;
     int iVar2;
@@ -15,11 +15,11 @@ void AssetTable_Clear(void)
     if (iVar2 < g_AssetModelCount) {
         iVar1 = 0;
         do {
-            if ((*((void **)(g_AssetCollisions + iVar1))) != ((void *)0x0)) {
+            if ((*((void **)(g_AssetCollisions + iVar1))) != (void *)0x0) {
                 File_Free((int)(*((void **)(g_AssetCollisions + iVar1))));
                 *((unsigned int *)(g_AssetCollisions + iVar1)) = 0;
             }
-            if ((*((int **)(g_AssetModels + iVar1))) != ((int *)0x0)) {
+            if ((*((int **)(g_AssetModels + iVar1))) != (int *)0x0) {
                 FieldModel_Delete(*((int **)(g_AssetModels + iVar1)));
                 *((unsigned int *)(g_AssetModels + iVar1)) = 0;
             }

@@ -15,10 +15,10 @@ struct Link {
     }
 };
 
-void EventRes_ClearMotionStarts(EventRes *p)
+void EventRes_ClearMotionStarts(EventRes *eventRes)
 {
-    for (int i = 0; i < p->motionStartCount; i++)
-        ((Link *)&p->motionStarts)[i] = Link();
-    p->motionStartCount = 0;
+    for (int i = 0; i < eventRes->motionStartCount; i++)
+        ((Link *)&eventRes->motionStarts)[i] = Link();
+    eventRes->motionStartCount = 0;
 }
 }

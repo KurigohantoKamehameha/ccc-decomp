@@ -106,8 +106,9 @@ inline void SetupB(Surface *v, int id, int layer, bool vis = true)
     v->color = NoAlpha(v->color);
 }
 
-extern "C" S *Shop_LoadAssets(S *menu)
+extern "C" void *Shop_LoadAssets(void *menuArg)
 {
+    S *menu = (S *)menuArg;
     Task_Ctor(menu, 0);
     menu->vt = Shop_vtable;
     Layout_Ctor(menu->ind);

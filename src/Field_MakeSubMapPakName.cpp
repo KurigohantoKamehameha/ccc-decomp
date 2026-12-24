@@ -9,7 +9,7 @@ int FieldDirectory_Find(int path, FieldDirectory *d);
 void FieldDirectory_Dtor(FieldDirectory *d, int a);
 int sprintf(char *buf, const char *fmt, ...);
 
-void Field_MakeSubMapPakName(FieldMapPack *o, int path, char *out, int a, int sel)
+void Field_MakeSubMapPakName(FieldMapPack *fieldMapPack, int path, char *out, int a, int sel)
 {
     FieldDirectory d;
     int area;

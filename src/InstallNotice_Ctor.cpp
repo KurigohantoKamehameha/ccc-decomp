@@ -27,8 +27,9 @@ typedef struct O {
     int enabled;
 } O;
 
-O *InstallNotice_Ctor(O *o)
+void *InstallNotice_Ctor(void *oArg)
 {
+    O *o = (O *)oArg;
     Vec2W t;
     Task_Ctor(o, 0);
     o->vt = InstallNotice_vtable;

@@ -14,8 +14,7 @@ void sceGuTexMapMode(unsigned int param_1, unsigned int param_2, int param_3);
 void sceGuTexProjMapMode(unsigned int param_1);
 void sceGuTexWrap(unsigned int param_1, int param_2);
 
-void Shadow_BeginDraw(void)
-
+void Shadow_BeginDraw(void *arg)
 {
     g_ShadowSavedState = sceGuGetAllStatus();
     sceGuEnable(1);

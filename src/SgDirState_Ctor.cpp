@@ -2,10 +2,10 @@
 
 extern "C" MethodPtr D_089B9FA4;
 
-extern "C" struct ScreenState *SgDirState_Ctor(struct ScreenState *s)
+extern "C" ScreenState *SgDirState_Ctor(ScreenState *screenState)
 {
-    s->current = D_089B9FA4;
-    s->previous = D_089B9FA4;
-    s->phase = 0;
-    return s;
+    screenState->current = D_089B9FA4;
+    screenState->previous = D_089B9FA4;
+    screenState->phase = 0;
+    return screenState;
 }

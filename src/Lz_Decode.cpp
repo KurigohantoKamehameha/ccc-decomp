@@ -9,7 +9,7 @@ static inline void ReadByte(const unsigned char *p, int *out)
     *out = *p;
 }
 
-unsigned char *Lz_Decode(unsigned char *src, int size, int *outSize, void *(*create)(int, int))
+unsigned char *Lz_Decode(unsigned char *src, int size, int *outSize, void *(*create)(int, int), int arg4)
 {
     int i, j, k, r, c;
     unsigned int flags;

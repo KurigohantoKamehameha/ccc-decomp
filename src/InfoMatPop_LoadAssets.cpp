@@ -2,7 +2,8 @@
 #include "game/protos.h"
 
 extern "C" {
-typedef struct {
+typedef struct Assets
+{
     void *left, *right;
 } Assets;
 

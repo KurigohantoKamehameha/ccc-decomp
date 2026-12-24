@@ -1,7 +1,8 @@
 #include "game/osioki.h"
 
 extern "C" {
-typedef struct {
+typedef struct Buffer
+{
     void *data;
     unsigned int size;
 } Buffer;

@@ -5,14 +5,14 @@ extern void *g_Sound;
 int SoundBank_FindByName(int);
 int Sound_LoadBank(void *, int);
 
-void EventRes_AddSoundBank(EventRes *o, int id, int tag)
+void EventRes_AddSoundBank(EventRes *eventRes, int id, int tag)
 {
     int i;
     char *q;
     int b;
-    if (o->soundBankCount < 20) {
+    if (eventRes->soundBankCount < 20) {
         i = 0;
-        q = (char *)o;
+        q = (char *)eventRes;
         do {
             i++;
             if (((EventRes *)q)->soundBanks[0].handle < 0) {
@@ -21,10 +21,10 @@ void EventRes_AddSoundBank(EventRes *o, int id, int tag)
                     return;
                 if (!Sound_LoadBank(g_Sound, b))
                     return;
-                i = o->soundBankCount;
+                i = eventRes->soundBankCount;
                 ((EventRes *)q)->soundBanks[0].handle = b;
                 ((EventRes *)q)->soundBanks[0].id = tag;
-                o->soundBankCount = i + 1;
+                eventRes->soundBankCount = i + 1;
                 break;
             }
             q += 8;

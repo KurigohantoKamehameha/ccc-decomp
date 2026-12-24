@@ -1,5 +1,6 @@
 #include "game/vec.h"
 #include "game/particle.h"
+struct Emitter;
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -10,7 +11,7 @@ void Effect_AddLight(void *, Vec3 *, Vec3 *, float);
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
-void Particle_AddLight(Particle *o)
+void Particle_AddLight(Particle *o, Emitter *emitter)
 {
     Vec3 v, c;
     float s = o->scale.x;

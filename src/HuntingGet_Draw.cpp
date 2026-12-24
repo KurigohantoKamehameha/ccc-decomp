@@ -2,8 +2,8 @@
 #include "game/mob.h"
 extern "C" void Mob_Draw(void *, float, float, int);
 
-extern "C" void HuntingGet_Draw(struct HuntingGet *s)
+extern "C" void HuntingGet_Draw(HuntingGet *huntingGet)
 {
-    if (s->phase == 10)
-        Mob_Draw(((struct Mob *)s->mob)->layout, 0.0f, 0.0f, 0);
+    if (huntingGet->phase == 10)
+        Mob_Draw(((struct Mob *)huntingGet->mob)->layout, 0.0f, 0.0f, 0);
 }

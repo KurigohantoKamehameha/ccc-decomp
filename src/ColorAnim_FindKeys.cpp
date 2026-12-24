@@ -21,9 +21,9 @@ typedef struct Anim {
     Track *tracks;
 } Anim;
 
-Track *ColorAnim_FindKeys(ColorAnim *o, int id, Key **prev, Key **next, float t)
+Track *ColorAnim_FindKeys(ColorAnim *colorAnim, int id, void *prev, void *next, float t)
 {
-    Anim *a = (Anim *)o->data;
+    Anim *a = (Anim *)colorAnim->data;
     Track *tr = 0;
     float rate = a->rate;
     Key *k;
@@ -40,11 +40,11 @@ Track *ColorAnim_FindKeys(ColorAnim *o, int id, Key **prev, Key **next, float t)
     for (i = 0; i < tr->n; i++, k++) {
         if (!(rate * k->t < t)) {
             if (i != 0) {
-                *prev = k - 1;
-                *next = k;
+                *((Key **)prev) = k - 1;
+                *((Key **)next) = k;
             } else {
-                *next = k;
-                *prev = k;
+                *((Key **)next) = k;
+                *((Key **)prev) = k;
             }
             return tr;
         }

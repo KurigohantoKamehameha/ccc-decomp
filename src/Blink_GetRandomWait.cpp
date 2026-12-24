@@ -1,3 +1,4 @@
+struct Actor;
 extern "C" {
 int rand(void);
 
@@ -7,7 +8,7 @@ static inline unsigned short NextRandom(void)
     return (seed >> 16) & 0x7FFF;
 }
 
-int Blink_GetRandomWait(void)
+int Blink_GetRandomWait(Actor *actor)
 {
     return NextRandom() % 30 + 90;
 }

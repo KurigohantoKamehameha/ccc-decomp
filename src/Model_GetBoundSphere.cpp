@@ -3,7 +3,7 @@
 #include "game/model_data.h"
 
 extern "C" {
-void Model_GetBoundSphere(struct Model *o, struct Vec3 *outPos, float *outW)
+void Model_GetBoundSphere(Model *o, Vec3 *outPos, float *outW)
 {
     struct Vec3 pos;
     float w;

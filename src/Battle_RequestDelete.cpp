@@ -3,7 +3,8 @@ struct S {
     unsigned char v;
 };
 
-extern "C" void Battle_RequestDelete(S *s)
+extern "C" void Battle_RequestDelete(void *sArg)
 {
+    S *s = (S *)sArg;
     s->v = 1;
 }

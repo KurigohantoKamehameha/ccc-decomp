@@ -4,7 +4,7 @@
 extern "C" char EventUI_vtable[1];
 extern "C" void EventUIState_Dtor(void *, int);
 
-extern "C" void EventUI_Dtor(struct EventUI *event, int f)
+extern "C" void EventUI_Dtor(EventUI *event, int f)
 {
     if (event) {
         event->vtable = EventUI_vtable;

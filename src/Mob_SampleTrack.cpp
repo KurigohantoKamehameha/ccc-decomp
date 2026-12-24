@@ -41,20 +41,20 @@ inline void Sc2(K &v, float m)
     v.y *= m;
 }
 
-extern "C" K *Mob_SampleTrack(Mob *s, K *o, H *h, int k, int t)
+extern "C" K *Mob_SampleTrack(Mob *s, K *mobKey, H *mobAnim, int k, int t)
 {
     K *a;
     K *b;
     int i0 = 0;
     int i1 = 0;
     K kk;
-    if (!(k < h->trackCount))
+    if (!(k < mobAnim->trackCount))
         return 0;
     if (((int *)s->trackEnabled) && ((int *)s->trackEnabled)[k] == 0)
         return 0;
-    int len = Mob_GetTrackLength(s, h, k) << 8;
+    int len = Mob_GetTrackLength(s, mobAnim, k) << 8;
     t = len < t ? len : t;
-    Mob_FindKeys(s, h, k, &a, &b, t, &i0, &i1);
+    Mob_FindKeys(s, mobAnim, k, &a, &b, t, &i0, &i1);
     if (!a)
         a = b;
     if (a && b) {
@@ -65,7 +65,7 @@ extern "C" K *Mob_SampleTrack(Mob *s, K *o, H *h, int k, int t)
             dur = 1.0f;
         dur *= 256.0f;
         float rem = t - (t0 << 8);
-        if (h->flags & 2)
+        if (mobAnim->flags & 2)
             Mob_LerpKey(s, &kk, a, b, dur, rem);
         else
             Mob_LerpWideKey(s, &kk, a, b, dur, rem);
@@ -82,19 +82,19 @@ extern "C" K *Mob_SampleTrack(Mob *s, K *o, H *h, int k, int t)
             kk.x *= s->scale;
             kk.y *= s->scale;
         }
-        if (kk.x == o->x && kk.y == o->y && kk.scaleX == o->scaleX && kk.scaleY == o->scaleY && kk.rotX == o->rotX &&
-            kk.rotY == o->rotY && kk.rotZ == o->rotZ) {
-            o->flags = kk.flags | (o->flags & 0x10000);
-            o->color = kk.color;
-            o->color2 = kk.color2;
-            o->drawOrder = kk.drawOrder;
-            o->imageIndex = kk.imageIndex;
+        if (kk.x == mobKey->x && kk.y == mobKey->y && kk.scaleX == mobKey->scaleX && kk.scaleY == mobKey->scaleY && kk.rotX == mobKey->rotX &&
+            kk.rotY == mobKey->rotY && kk.rotZ == mobKey->rotZ) {
+            mobKey->flags = kk.flags | (mobKey->flags & 0x10000);
+            mobKey->color = kk.color;
+            mobKey->color2 = kk.color2;
+            mobKey->drawOrder = kk.drawOrder;
+            mobKey->imageIndex = kk.imageIndex;
         } else {
-            *o = kk;
-            o->flags |= 0x10000;
+            *mobKey = kk;
+            mobKey->flags |= 0x10000;
         }
     } else {
-        o->flags |= 0x10000;
+        mobKey->flags |= 0x10000;
     }
     return a;
 }

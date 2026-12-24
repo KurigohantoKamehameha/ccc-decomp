@@ -1,10 +1,11 @@
 #include "game/funcs.h"
 #include "game/save.h"
+struct Shop;
 
 extern "C" {
 extern void *g_Sound;
 
-void Shop_PlayCharacterVoice(void)
+void Shop_PlayCharacterVoice(Shop *shop)
 {
     int id = 0x2A61;
     int z = 0;

@@ -3,12 +3,12 @@ extern "C" {
 
 typedef struct InstallNotice InstallNotice;
 
-int InstallNotice_IsOpen(InstallNotice *s)
+int InstallNotice_IsOpen(InstallNotice *installNotice)
 {
     int new_var;
     int r;
     r = 0;
-    new_var = s->state;
+    new_var = installNotice->state;
     switch (new_var) {
     case 0:
         new_var = r;

@@ -9,40 +9,40 @@ void SaveDialog_SetupDelete(SaveDialog *d, void *params);
 int sceUtilitySavedataInitStart(void *params);
 void SaveDialog_FreeIcons(SaveDialog *d);
 
-int SaveDialog_Start(SaveDialog *d, int mode)
+int SaveDialog_Start(SaveDialog *saveDialog, int mode)
 {
-    d->mode = mode;
-    if (d->active)
+    saveDialog->mode = mode;
+    if (saveDialog->active)
         return 0;
-    if (d->mode == -1 || d->mode == 4)
+    if (saveDialog->mode == -1 || saveDialog->mode == 4)
         return 0;
     if (mode == 3)
-        SaveData_InitExtraParams(d, d->params, mode);
+        SaveData_InitExtraParams(saveDialog, saveDialog->params, mode);
     else
-        SaveData_InitParams(d, d->params);
+        SaveData_InitParams(saveDialog, saveDialog->params);
     switch (mode) {
     case 0:
-        SaveDialog_SetupSave(d, d->params);
+        SaveDialog_SetupSave(saveDialog, saveDialog->params);
         break;
     case 1:
-        SaveDialog_SetupLoad(d, d->params);
+        SaveDialog_SetupLoad(saveDialog, saveDialog->params);
         break;
     case 2:
-        SaveDialog_SetupDelete(d, d->params);
+        SaveDialog_SetupDelete(saveDialog, saveDialog->params);
         break;
     case 3:
-        SaveDialog_SetupLoad(d, d->params);
+        SaveDialog_SetupLoad(saveDialog, saveDialog->params);
         break;
     default:
         return 0;
     }
-    if (sceUtilitySavedataInitStart(d->params) != 0) {
-        SaveDialog_FreeIcons(d);
+    if (sceUtilitySavedataInitStart(saveDialog->params) != 0) {
+        SaveDialog_FreeIcons(saveDialog);
         return 0;
     }
     {
         int r = 1;
-        d->active = r;
+        saveDialog->active = r;
         return r;
     }
 }

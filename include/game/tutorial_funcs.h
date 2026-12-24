@@ -1,0 +1,22 @@
+#ifndef GAME_TUTORIAL_FUNCS_H
+#define GAME_TUTORIAL_FUNCS_H
+
+struct Tutorial;
+
+extern "C" {
+void *Tutorial_Ctor(Tutorial *tutorial, int page);
+void Tutorial_Draw(Tutorial *state);
+void Tutorial_Dtor(Tutorial *tutorial, int f);
+int Tutorial_IsLoaded(void);
+int Tutorial_IsOpen(void);
+int Tutorial_IsReady(Tutorial *tutorial);
+int Tutorial_LoadAssets(Tutorial *self);
+void Tutorial_LoadPack(Tutorial *tutorial, int id);
+void Tutorial_Open(int p0);
+void Tutorial_RequestPack(int i);
+void Tutorial_SetPage(Tutorial *tutorial, int page);
+void Tutorial_Unload(Tutorial *tutorial);
+void Tutorial_Update(Tutorial *tutorial);
+}
+
+#endif

@@ -9,7 +9,7 @@ extern char EventUI_UpdateLoading_method[1];
 void EventUI_SetParam(void *, B2 *);
 void EventUI_SetState(void *, void *, int);
 
-void EventUI_StartOpen(EventUI *event, int image, int partImage)
+void EventUI_StartOpen(EventUI *event, int image, int partImage, int arg3)
 {
     B2 t;
     event->image = image;

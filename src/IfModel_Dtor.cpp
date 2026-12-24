@@ -4,7 +4,7 @@ extern "C" char IfModel_vtable[1];
 extern "C" void *g_IfModel;
 extern "C" void IfModel_Unload(struct IfModel *);
 
-extern "C" void IfModel_Dtor(struct IfModel *model, int f)
+extern "C" void IfModel_Dtor(IfModel *model, int f)
 {
     if (model) {
         model->vtable = IfModel_vtable;

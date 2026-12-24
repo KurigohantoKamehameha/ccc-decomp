@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 #include "game/stl.h"
 #include "game/vec.h"
+struct Model;
 
 extern "C" {
 struct CameraHead {
@@ -38,7 +39,7 @@ int Size_Align16OrFail(int);
 int Edram_GetFreeSize(void);
 void *Edram_New(int, const char *, int);
 
-Fx *Shadow_Create(int owner)
+void *Shadow_Create(Model *owner)
 {
     Vec4 up;
     up.x = 0.0f;
@@ -49,9 +50,9 @@ Fx *Shadow_Create(int owner)
     if (!fx)
         return 0;
     fx->flags = 0;
-    fx->model = owner;
-    fx->mesh = Model_FindMesh(owner, D_089BE4D8);
-    fx->copyList = Shadow_BuildCopyList(owner);
+    fx->model = (int)owner;
+    fx->mesh = Model_FindMesh((int)owner, D_089BE4D8);
+    fx->copyList = Shadow_BuildCopyList((int)owner);
     if (Size_Align16OrFail(0x4000) < Edram_GetFreeSize())
         big = 1;
     if (big == 1 && (fx->texture = Edram_New(0x4000, D_089BE4E4, 0xB2)) != 0)

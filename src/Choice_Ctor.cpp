@@ -7,7 +7,6 @@ unsigned int Layout_Ctor(Layout *param_1);
 unsigned int *memset(unsigned int *param_1, unsigned char param_2, unsigned int param_3);
 
 int Choice_Ctor(int param_1)
-
 {
     Task_Ctor((void *)param_1, 0);
     *(unsigned char **)(param_1 + 0x44) = (unsigned char *)&Choice_vtable;

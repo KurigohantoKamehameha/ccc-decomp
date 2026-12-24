@@ -1,7 +1,8 @@
 #include "game/script.h"
 #include "game/save.h"
 
-typedef struct {
+typedef struct Row
+{
     char p0[0x1C];
     char *text;
     char tail[480 - 0x20];

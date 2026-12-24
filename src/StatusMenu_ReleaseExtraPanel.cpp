@@ -1,3 +1,3 @@
-extern "C" void StatusMenu_ReleaseExtraPanel(void)
+extern "C" void StatusMenu_ReleaseExtraPanel(int arg0)
 {
 }

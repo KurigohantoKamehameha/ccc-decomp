@@ -23,8 +23,9 @@ void Pak_ReleaseByName(const char *);
 void Pak_Release(const char *);
 void SgAsset_Release(S *);
 
-bool SgAsset_Request(S *asset, int kind, int who)
+bool SgAsset_Request(void *assetArg, int kind, int who)
 {
+    S *asset = (S *)assetArg;
     if (asset->kind == kind || kind < 0 || kind >= 9 || who > 8)
         return 0;
     if (asset->step == 2 && asset->kind != kind) {

@@ -35,7 +35,7 @@ void sceGuDrawArray(int, int, int, const void *, const void *);
     cw = (int)((float)bw * k);                                                                                         \
     ch = (int)((float)bh * k)
 
-int Text_DrawGlyphs(struct GfxTextCmd *o)
+int Text_DrawGlyphs(GfxTextCmd *o)
 {
     const char *ruby = 0;
     float rx = 0.0f, ry = 0.0f;

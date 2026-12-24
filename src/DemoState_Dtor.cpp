@@ -25,8 +25,9 @@ struct T {
     static void operator delete(void *p) { Heap_FreeOrFail(Heap_Get(3), p); }
 };
 
-extern "C" void DemoState_Dtor(T *t, int f)
+extern "C" void DemoState_Dtor(void *tArg, int f)
 {
+    T *t = (T *)tArg;
     if (t) {
         t->vt = FlowState_vtable;
         if (f & 1) {

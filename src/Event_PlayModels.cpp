@@ -4,7 +4,7 @@ extern "C" {
 int EventModel_Play(int);
 int *EventRes_GetModel(int, int);
 
-void Event_PlayModels(void *arg0)
+void Event_PlayModels(int *arg0)
 {
     int var_s1;
 

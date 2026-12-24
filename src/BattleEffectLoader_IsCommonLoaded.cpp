@@ -3,7 +3,8 @@ struct S {
     unsigned char v;
 };
 
-extern "C" unsigned char BattleEffectLoader_IsCommonLoaded(S *s)
+extern "C" unsigned char BattleEffectLoader_IsCommonLoaded(void *sArg)
 {
+    S *s = (S *)sArg;
     return s->v;
 }

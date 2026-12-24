@@ -6,7 +6,7 @@ int Field_LoadMapTextures(int);
 int BgField_IsCurrentServantName();
 int BgField_GetId();
 
-int Event_LoadMapTextures(void)
+int Event_LoadMapTextures(int *arg0)
 {
     if (Event_IsPakReady() != 0) {
         if (BgField_IsCurrentServantName() != 0) {

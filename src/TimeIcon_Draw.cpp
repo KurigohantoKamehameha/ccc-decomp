@@ -51,8 +51,9 @@ struct Info {
     ~Info() { SgEntry_Dtor(this, 2); }
 };
 
-extern "C" void TimeIcon_Draw(S *s)
+extern "C" void TimeIcon_Draw(void *sArg)
 {
+    S *s = (S *)sArg;
     Info st;
     *(R *)&st = SgList_GetCurrent();
     if (!st.ok)

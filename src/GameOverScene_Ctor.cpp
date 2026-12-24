@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+struct GameOverScene;
 
 #ifdef __cplusplus
 extern "C" {
@@ -7,13 +8,13 @@ void Task_SetPriority(void *, int);
 extern int g_RootTask;
 extern int GameOverScene_vtable;
 
-void *GameOverScene_Ctor(void *arg0)
+void *GameOverScene_Ctor(GameOverScene *gameOverScene)
 {
-    Task_Ctor(arg0, 0);
-    (*(int **)((char *)arg0 + 0x44)) = &GameOverScene_vtable;
-    Task_AddChild(g_RootTask, (int)(arg0));
-    Task_SetPriority(arg0, 7);
-    return arg0;
+    Task_Ctor(gameOverScene, 0);
+    (*(int **)((char *)gameOverScene + 0x44)) = &GameOverScene_vtable;
+    Task_AddChild(g_RootTask, (int)(gameOverScene));
+    Task_SetPriority(gameOverScene, 7);
+    return gameOverScene;
 }
 
 #ifdef __cplusplus

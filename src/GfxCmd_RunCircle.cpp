@@ -11,33 +11,33 @@ void sceGuEnable(int);
 float cosf(float);
 float sinf(float);
 
-int GfxCmd_RunCircle(GfxCircleCmd *o)
+int GfxCmd_RunCircle(GfxCircleCmd *gfxCircleCmd)
 {
-    TexColorVertex *v = sceGuGetMemory((o->segments + 2) * sizeof(TexColorVertex));
+    TexColorVertex *v = sceGuGetMemory((gfxCircleCmd->segments + 2) * sizeof(TexColorVertex));
     int t;
     float da, theta;
     int i;
     TexColorVertex *p;
-    v[0].color = o->centerColor;
-    t = Gfx_UseTexture(o->texture);
-    Gfx_BindTexture(t, o->blend, o->texture);
+    v[0].color = gfxCircleCmd->centerColor;
+    t = Gfx_UseTexture(gfxCircleCmd->texture);
+    Gfx_BindTexture(t, gfxCircleCmd->blend, gfxCircleCmd->texture);
     if (!t)
         sceGuDisable(9);
-    v[0].x = o->centerX;
-    v[0].y = o->centerY;
+    v[0].x = gfxCircleCmd->centerX;
+    v[0].y = gfxCircleCmd->centerY;
     v[0].z = 0.0f;
     theta = 0.0f;
-    da = 6.2831855f / (float)o->segments;
-    for (i = 0; i < o->segments + 1; i++) {
-        v[i + 1].x = cosf(theta) * o->radius * o->scaleX;
-        v[i + 1].y = sinf(theta) * o->radius * o->scaleY;
+    da = 6.2831855f / (float)gfxCircleCmd->segments;
+    for (i = 0; i < gfxCircleCmd->segments + 1; i++) {
+        v[i + 1].x = cosf(theta) * gfxCircleCmd->radius * gfxCircleCmd->scaleX;
+        v[i + 1].y = sinf(theta) * gfxCircleCmd->radius * gfxCircleCmd->scaleY;
         v[i + 1].z = 0.0f;
-        v[i + 1].x += o->centerX;
+        v[i + 1].x += gfxCircleCmd->centerX;
         theta += da;
-        v[i + 1].y += o->centerY;
-        v[i + 1].color = o->edgeColor;
+        v[i + 1].y += gfxCircleCmd->centerY;
+        v[i + 1].color = gfxCircleCmd->edgeColor;
     }
-    sceGuDrawArray(5, 0x80019F, o->segments + 2, 0, v);
+    sceGuDrawArray(5, 0x80019F, gfxCircleCmd->segments + 2, 0, v);
     if (!t)
         sceGuEnable(9);
     return 1;

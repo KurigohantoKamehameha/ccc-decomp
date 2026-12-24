@@ -1,6 +1,7 @@
 extern "C" {
 #include "game/battle.h"
 #include "game/vec.h"
+struct HudMarker;
 
 struct Marker {
     int f0, index, kind, x, y;
@@ -10,7 +11,7 @@ struct Marker {
 void BattleHud_ProjectBone(void *, BattleUnit *, int, int, int, Vec3A *);
 void BattleHud_ClampPos(int *, int *);
 
-void BattleHud_GetMarkerPos(Vec2A *out, void *context, Marker marker)
+void BattleHud_GetMarkerPos(Vec2A *out, HudMarker *context, Marker marker)
 {
     Vec3A pos;
     pos.x = 0.0f;

@@ -3,7 +3,7 @@
 extern "C" char SkillIcon_vtable[1];
 extern "C" void SkillIconState_Dtor(void *, int);
 
-extern "C" void SkillIcon_Dtor(struct SkillIcon *icon, int f)
+extern "C" void SkillIcon_Dtor(SkillIcon *icon, int f)
 {
     if (icon) {
         icon->vtable = (void *)SkillIcon_vtable;

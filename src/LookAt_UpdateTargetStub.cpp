@@ -1,3 +1,4 @@
-extern "C" void LookAt_UpdateTargetStub(void)
+struct ActorMotion;
+extern "C" void LookAt_UpdateTargetStub(ActorMotion *actorMotion)
 {
 }

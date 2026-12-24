@@ -1,8 +1,9 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-unsigned short TextureKeys_GetUvOffset(void *arg0)
+unsigned short TextureKeys_GetUvOffset(char *arg0Arg)
 {
+    void *arg0 = (void *)arg0Arg;
     return (*(unsigned short *)((char *)arg0 + -4));
 }
 

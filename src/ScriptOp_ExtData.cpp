@@ -11,7 +11,8 @@ typedef struct Layout {
     RenderTask *rows;
 } Layout;
 
-typedef struct {
+typedef struct Row
+{
     char p0[0x1C];
     Layout *layout;
     int type;
@@ -19,7 +20,8 @@ typedef struct {
     char tail[0x1B8];
 } Row;
 
-typedef struct {
+typedef struct Names
+{
     char p[0x10];
     char *names;
 } Names;

@@ -20,28 +20,28 @@ extern void ListLink_Init(void *);
 extern void *__vec_new(void *, int, int, void *);
 extern void *memset(void *, int, unsigned int);
 
-ScriptTask *ScriptTask_Ctor(ScriptTask *m, int count, int nscr, int ntask)
+ScriptTask *ScriptTask_Ctor(ScriptTask *scriptTask, int count, int nscr, int ntask)
 {
     int i;
     int j;
-    Task_Ctor(m, 0);
-    m->vtable = ScriptTask_vtable;
-    Script_Init((Script *)m->script);
-    ListLink_Init(m->link);
-    m->id = 0x100;
-    m->scriptCount = nscr;
-    m->scripts = __vec_new(0, nscr, sizeof(Scr), Script_Init);
-    for (i = 0; i < m->scriptCount; i++) {
-        ((Scr *)m->scripts)[i].parent = m->script;
-        ((Scr *)m->scripts)[i].owner = m->owner;
+    Task_Ctor(scriptTask, 0);
+    scriptTask->vtable = ScriptTask_vtable;
+    Script_Init((Script *)scriptTask->script);
+    ListLink_Init(scriptTask->link);
+    scriptTask->id = 0x100;
+    scriptTask->scriptCount = nscr;
+    scriptTask->scripts = __vec_new(0, nscr, sizeof(Scr), Script_Init);
+    for (i = 0; i < scriptTask->scriptCount; i++) {
+        ((Scr *)scriptTask->scripts)[i].parent = scriptTask->script;
+        ((Scr *)scriptTask->scripts)[i].owner = scriptTask->owner;
     }
-    m->varCount = count;
-    m->vars = Mem_NewArray(m->varCount * 4);
-    memset(m->vars, 0, m->varCount * 4);
-    m->taskCount = ntask;
-    m->tasks = __vec_new(0, ntask, sizeof(Task), 0);
-    for (j = 0; j < m->taskCount; j++)
-        RenderTask_Clear(&((Task *)m->tasks)[j]);
-    return m;
+    scriptTask->varCount = count;
+    scriptTask->vars = Mem_NewArray(scriptTask->varCount * 4);
+    memset(scriptTask->vars, 0, scriptTask->varCount * 4);
+    scriptTask->taskCount = ntask;
+    scriptTask->tasks = __vec_new(0, ntask, sizeof(Task), 0);
+    for (j = 0; j < scriptTask->taskCount; j++)
+        RenderTask_Clear(&((Task *)scriptTask->tasks)[j]);
+    return scriptTask;
 }
 }

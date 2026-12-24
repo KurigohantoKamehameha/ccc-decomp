@@ -1,4 +1,5 @@
-typedef union {
+typedef union Color
+{
     unsigned int word;
     unsigned char rgba[4];
 } Color;

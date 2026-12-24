@@ -2,6 +2,7 @@
 #include "game/protos.h"
 #include "game/vec.h"
 #include "game/effect.h"
+struct Actor;
 
 extern "C" {
 extern void *g_Sound;
@@ -10,14 +11,14 @@ Effect *EffectSystem_Create(int, int);
 void Model_GetWorldMatrixById(void *, int, float *);
 void GameCamera_StartShakeEx(int, int, int, float, float, float, float, float, float);
 
-void FieldTrap_ShowBlast(char *o)
+void FieldTrap_ShowBlast(Actor *actor)
 {
     Effect *t = EffectSystem_Create(0x1001001, 1);
     unsigned char z;
     if (t) {
         float m[16];
         Vec3 p, s;
-        Model_GetWorldMatrixById(o + 0x3F0, 0, m);
+        Model_GetWorldMatrixById(((char *)actor) + 0x3F0, 0, m);
         p.x = m[12];
         p.z = m[14];
         p.y = m[13] + 1.5f;

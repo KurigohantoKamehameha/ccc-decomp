@@ -2,7 +2,8 @@
 #include "game/if_model.h"
 
 extern "C" {
-typedef struct {
+typedef struct Mob
+{
     unsigned int flags;
     char p[0x18];
     int *f1C;

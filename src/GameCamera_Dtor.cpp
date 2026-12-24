@@ -4,7 +4,7 @@ extern "C" char GameCamera_vtable[1];
 extern "C" void GameCamera_DtorStub(void *);
 extern "C" void Camera_Dtor(void *, int);
 
-extern "C" void GameCamera_Dtor(struct GameCamera *camera, int f)
+extern "C" void GameCamera_Dtor(GameCamera *camera, int f)
 {
     if (camera) {
         camera->vtable = (void *)GameCamera_vtable;

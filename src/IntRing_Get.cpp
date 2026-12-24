@@ -1,9 +1,9 @@
 #include "game/int_ring.h"
 
-extern "C" int IntRing_Get(struct IntRing *v, int *out, unsigned i)
+extern "C" int IntRing_Get(IntRing *intRing, int *out, unsigned int i)
 {
-    if (v->data && i < v->size) {
-        *out = v->data[i];
+    if (intRing->data && i < intRing->size) {
+        *out = intRing->data[i];
         return 1;
     }
     return 0;

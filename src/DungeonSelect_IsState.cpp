@@ -2,10 +2,10 @@
 struct O;
 extern "C" bool DungeonSelect_StateRefEquals(struct O *, const struct MethodPtr *);
 
-extern "C" bool DungeonSelect_IsState(struct O *s, struct MethodPtr v)
+extern "C" bool DungeonSelect_IsState(void *s, MethodPtr v)
 {
     struct MethodPtr x, y;
     y = v;
     x = v;
-    return DungeonSelect_StateRefEquals(s, &x);
+    return DungeonSelect_StateRefEquals((O *)s, &x);
 }

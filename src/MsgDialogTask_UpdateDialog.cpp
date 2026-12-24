@@ -6,8 +6,8 @@ static inline unsigned char Ready(MsgDialog *m)
     return m->active && m->finished;
 }
 
-extern "C" void MsgDialogTask_UpdateDialog(MsgDialogTask *w)
+extern "C" void MsgDialogTask_UpdateDialog(MsgDialogTask *msgDialogTask)
 {
-    if (w->busy && Ready(&w->dialog))
-        MsgDialog_Update(&w->dialog);
+    if (msgDialogTask->busy && Ready(&msgDialogTask->dialog))
+        MsgDialog_Update(&msgDialogTask->dialog);
 }

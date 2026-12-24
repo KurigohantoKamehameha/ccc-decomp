@@ -69,11 +69,11 @@ static inline int Num2()
     return Hp(2);
 }
 
-extern "C" void HuntingHud_DrawCounts(HuntingHud *o)
+extern "C" void HuntingHud_DrawCounts(HuntingHud *huntingHud, int arg1, int arg2, int arg3)
 {
-    if (!(o->flags & 2))
+    if (!(huntingHud->flags & 2))
         return;
-    if (o->flags & 4)
+    if (huntingHud->flags & 4)
         return;
     if (Event_IsActive())
         return;

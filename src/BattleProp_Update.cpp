@@ -1,7 +1,8 @@
 #include "game/battle_prop.h"
 
 extern "C" {
-typedef struct {
+typedef struct Info
+{
     char *items;
     char pad[0x490];
     int count;

@@ -1,4 +1,5 @@
 #include "game/layout.h"
+struct Shop;
 
 extern "C" {
 struct S {
@@ -22,8 +23,9 @@ inline void Swap(Layout *l, const char *a, const char *b)
     Layout_BindSwapX(l, x, y);
 }
 
-void ShopPanel_SelectNext(S *s)
+void ShopPanel_SelectNext(Shop *shop)
 {
+    S *s = (S *)shop;
     S::Sub *q = &s->sub;
     int cur = q->cur;
     int nx = cur + 1;

@@ -6,7 +6,7 @@ unsigned int CharTable_GetRowCount(void *);
 unsigned int CharTable_GetRowLength(void *, unsigned int);
 int CharTable_Get(void *, char **, unsigned int, unsigned int);
 
-unsigned int NameEntry_FindKanjiRow(struct NameEntry *entry, const char *key, unsigned int *out)
+unsigned int NameEntry_FindKanjiRow(NameEntry *entry, const char *key, unsigned int *out)
 {
     unsigned int n;
     char want[2], got[2];

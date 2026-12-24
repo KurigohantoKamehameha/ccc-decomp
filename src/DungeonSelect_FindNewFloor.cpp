@@ -10,13 +10,13 @@ typedef struct E {
     char p2[0x90 - 0x88];
 } E;
 
-E *DungeonSelect_FindNewFloor(DungeonSelect *o)
+void *DungeonSelect_FindNewFloor(DungeonSelect *dungeonSelect)
 {
     int i;
-    for (i = 0; i < o->entryCount; i++) {
-        E *e = &((E *)o->entries)[i];
+    for (i = 0; i < dungeonSelect->entryCount; i++) {
+        E *e = &((E *)dungeonSelect->entries)[i];
         if (Flag_Get(e->openFlag) && !Flag_Get(e->seenFlag))
-            return &((E *)o->entries)[i];
+            return &((E *)dungeonSelect->entries)[i];
     }
     return 0;
 }

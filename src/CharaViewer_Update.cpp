@@ -10,17 +10,17 @@ struct ViewerActor {
 extern "C" int MenuInput_IsLHeld(void);
 extern "C" int MenuInput_IsRHeld(void);
 
-extern "C" void CharaViewer_Update(CharaViewer *u)
+extern "C" void CharaViewer_Update(CharaViewer *charaViewer)
 {
-    if (u->active) {
+    if (charaViewer->active) {
         int id = g_Save.playerId;
         if (id != -1) {
             Actor *a = Actor_FindById(id);
             if (a) {
                 if (MenuInput_IsLHeld())
-                    u->angle += 0.2f;
+                    charaViewer->angle += 0.2f;
                 else if (MenuInput_IsRHeld())
-                    u->angle -= 0.2f;
+                    charaViewer->angle -= 0.2f;
                 ((ViewerActor *)a)->Refresh();
                 Actor_SetShapeEnabled(a, 0);
             }

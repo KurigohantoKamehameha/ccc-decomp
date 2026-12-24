@@ -54,7 +54,7 @@ static inline void Uv(Vtx *v, float a, float b)
 
 #define COL ((alpha << 24 | b << 16) | (g << 8 | r))
 
-void EffectScreen_DrawZoomBlur(ZoomBlur *s)
+void EffectScreen_DrawZoomBlur(ZoomBlur *zoomBlur)
 {
     Mat44A proj, view, world;
     Vec3WA at, eye, up;
@@ -74,7 +74,7 @@ void EffectScreen_DrawZoomBlur(ZoomBlur *s)
     sceGuSetMatrix(2, &world);
     sceGuEnable(4);
     sceGuDisable(1);
-    sceGuTexScale(s->textureScale, s->textureScale);
+    sceGuTexScale(zoomBlur->textureScale, zoomBlur->textureScale);
     sceGuTexOffset(0.0f, 0.0f);
     sceGuTexFunc(0, 0);
     sceGuTexFilter(1, 1);
@@ -83,50 +83,50 @@ void EffectScreen_DrawZoomBlur(ZoomBlur *s)
     sceGuEnable(9);
     sceGuDepthMask(1);
     EffectScreen_SetWorkTexture(0x100, 0x80);
-    if (s->startScaleX > 1.0f) {
-        s->startScaleX = 1.0f;
-    } else if (s->startScaleX < 0.0f) {
-        s->startScaleX = 0.0f;
+    if (zoomBlur->startScaleX > 1.0f) {
+        zoomBlur->startScaleX = 1.0f;
+    } else if (zoomBlur->startScaleX < 0.0f) {
+        zoomBlur->startScaleX = 0.0f;
     }
-    if (s->startScaleY > 1.0f) {
-        s->startScaleY = 1.0f;
-    } else if (s->startScaleY < 0.0f) {
-        s->startScaleY = 0.0f;
+    if (zoomBlur->startScaleY > 1.0f) {
+        zoomBlur->startScaleY = 1.0f;
+    } else if (zoomBlur->startScaleY < 0.0f) {
+        zoomBlur->startScaleY = 0.0f;
     }
-    int a0 = s->alphaStart, a1 = s->alphaEnd, r = s->red, g = s->green, b = s->blue;
-    int a = s->alpha;
+    int a0 = zoomBlur->alphaStart, a1 = zoomBlur->alphaEnd, r = zoomBlur->red, g = zoomBlur->green, b = zoomBlur->blue;
+    int a = zoomBlur->alpha;
     a0 = (int)(a0 * ((float)a / 255.0f));
     a1 = (int)(a1 * ((float)a / 255.0f));
     step = 0;
     dx = 0.0f;
     dy = dx;
-    n = s->count - 1;
+    n = zoomBlur->count - 1;
     if (n > 0) {
         step = (a1 - a0) / n;
-        dx = (1.0f - s->startScaleX) / n;
-        dy = (1.0f - s->startScaleY) / n;
+        dx = (1.0f - zoomBlur->startScaleX) / n;
+        dy = (1.0f - zoomBlur->startScaleY) / n;
     }
-    sx = s->startScaleX;
-    sy = s->startScaleY;
-    for (i = 0; i < s->count; i++) {
+    sx = zoomBlur->startScaleX;
+    sy = zoomBlur->startScaleY;
+    for (i = 0; i < zoomBlur->count; i++) {
         int alpha = a + i * step;
         float zx = sx + i * dx, zy = sy + i * dy;
         float w = 480.0f, h = 272.0f;
         w *= zx;
         h *= zy;
         float x0 = w * -0.5f, y0 = h * -0.5f, x1 = w * 0.5f, y1 = h * 0.5f;
-        x0 = x0 * s->scaleX;
-        y0 = y0 * s->scaleY;
-        x1 = x1 * s->scaleX;
-        y1 = y1 * s->scaleY;
+        x0 = x0 * zoomBlur->scaleX;
+        y0 = y0 * zoomBlur->scaleY;
+        x1 = x1 * zoomBlur->scaleX;
+        y1 = y1 * zoomBlur->scaleY;
         x0 += 240.0f;
         y0 += 136.0f;
         x1 += 240.0f;
         y1 += 136.0f;
-        x0 += s->offsetX;
-        y0 += s->offsetY;
-        x1 += s->offsetX;
-        y1 += s->offsetY;
+        x0 += zoomBlur->offsetX;
+        y0 += zoomBlur->offsetY;
+        x1 += zoomBlur->offsetX;
+        y1 += zoomBlur->offsetY;
         float c = x1 - x0;
         Vtx *v;
         cnt = ceilf(c * 0.015625f);

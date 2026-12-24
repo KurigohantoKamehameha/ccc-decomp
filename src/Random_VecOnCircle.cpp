@@ -6,7 +6,7 @@ float Math_DegToRad(float);
 float Vfpu_Cosf(float);
 float Vfpu_Sinf(float);
 
-void Random_VecOnCircle(struct Vec3 *out, float *len)
+void Random_VecOnCircle(Vec3 *out, float *len)
 {
     float r = Math_DegToRad(Random_Float01() * 360.0f);
     out->x = Vfpu_Cosf(r) * *len;

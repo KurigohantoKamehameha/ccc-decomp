@@ -9,8 +9,9 @@ typedef struct Hdr {
     int size;
 } Hdr;
 
-void *Chunk_Find(Blk *b, int id)
+const void *Chunk_Find(void *bArg, int id)
 {
+    Blk *b = (Blk *)bArg;
     Blk *blk;
     unsigned int off = 0;
     char *p = b->data;

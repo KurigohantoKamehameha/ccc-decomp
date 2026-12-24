@@ -35,18 +35,18 @@ inline Vec2A Sub2(const Vec2A &a, const Cam *b)
     return r;
 }
 
-extern "C" int MobTask_Update(MobLayout *l, MobPart *o)
+extern "C" int MobTask_Update(MobLayout *mobLayout, MobPart *mobPart)
 {
-    MobLayout *s = ((MobLayout *)o->images);
-    if (o->frame == -1)
+    MobLayout *s = ((MobLayout *)mobPart->images);
+    if (mobPart->frame == -1)
         return 1;
     Mat4A a, b;
     MobKey *kf = ((MobKey *)s->keys);
-    char *mob = (*(char **)&o->childOffsetY);
-    Mat4A *mat = ((Mat4A *)&o->mtx);
+    char *mob = (*(char **)&mobPart->childOffsetY);
+    Mat4A *mat = ((Mat4A *)&mobPart->mtx);
     if (mob) {
         memcpy(&b, mat, 0x40);
-        if (o->flags & 0x20) {
+        if (mobPart->flags & 0x20) {
             Vec2A p;
             p.x = b.m[12];
             p.y = b.m[13];
@@ -68,7 +68,7 @@ extern "C" int MobTask_Update(MobLayout *l, MobPart *o)
             continue;
         Mat4A *pm;
         if (it->link != -1) {
-            RenderTask *par = &((RenderTask *)l->parts)[it->link];
+            RenderTask *par = &((RenderTask *)mobLayout->parts)[it->link];
             pm = ((Mat4A *)&par->matrix);
             if (it->flags & 0x400)
                 it->frame = par->frame;
@@ -78,7 +78,7 @@ extern "C" int MobTask_Update(MobLayout *l, MobPart *o)
             pm = 0;
         }
         RenderTask_BuildMatrix(s, i, it, pm);
-        if (o->flags & 0x800) {
+        if (mobPart->flags & 0x800) {
             Mat4A c;
             memcpy(&c, mat, 0x40);
             memcpy(&a, ((Mat4A *)&it->matrix), 0x40);
@@ -86,13 +86,13 @@ extern "C" int MobTask_Update(MobLayout *l, MobPart *o)
             memcpy(((Mat4A *)&it->matrix), &a, 0x40);
         }
         if (it->link != -1) {
-            ((RenderTask *)l->parts)[it->link].position[0].base = a.m[12];
-            ((RenderTask *)l->parts)[it->link].position[1].base = a.m[13];
-            ((RenderTask *)l->parts)[it->link].position[2].base = a.m[14];
+            ((RenderTask *)mobLayout->parts)[it->link].position[0].base = a.m[12];
+            ((RenderTask *)mobLayout->parts)[it->link].position[1].base = a.m[13];
+            ((RenderTask *)mobLayout->parts)[it->link].position[2].base = a.m[14];
         }
     }
-    o->baseX = a.m[12];
-    o->baseY = a.m[13];
-    o->baseZ = a.m[14];
+    mobPart->baseX = a.m[12];
+    mobPart->baseY = a.m[13];
+    mobPart->baseZ = a.m[14];
     return 1;
 }

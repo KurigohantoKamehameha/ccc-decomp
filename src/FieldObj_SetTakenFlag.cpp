@@ -5,14 +5,14 @@ typedef struct FieldObj FieldObj;
 
 extern int Flag_SetObjTaken(int, int);
 
-extern void FieldObj_SetTakenFlag(FieldObj *p0)
+extern void FieldObj_SetTakenFlag(FieldObj *fieldObj)
 {
     int new_var;
     new_var = -1;
-    if (p0->id == new_var) {
+    if (fieldObj->id == new_var) {
         return;
     }
-    Flag_SetObjTaken(p0->id, new_var);
+    Flag_SetObjTaken(fieldObj->id, new_var);
     return;
 }
 }

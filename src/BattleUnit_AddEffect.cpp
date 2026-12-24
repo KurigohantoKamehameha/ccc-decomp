@@ -73,39 +73,39 @@ struct BattleUnitView : BattleUnit {
     }
 };
 
-extern "C" bool BattleUnit_AddEffect(BattleUnitView *unit, int op, int a, int slot, int b, int c, int threshold, int e)
+extern "C" bool BattleUnit_AddEffect(BattleUnit *unit, int op, int a, int slot, int b, int c, int threshold, int e)
 {
     if (op <= 0 && op >= 0x3A)
         return false;
-    if (!Chara_GetKind(unit->actor))
+    if (!Chara_GetKind(((BattleUnitView *)unit)->actor))
         return false;
     switch (op) {
     case 0x34:
-        unit->Buff(0x40, b, c, threshold, e);
-        if (unit->side == 0) {
+        ((BattleUnitView *)unit)->Buff(0x40, b, c, threshold, e);
+        if (((BattleUnitView *)unit)->side == 0) {
             Battle *t = Battle_Get();
             if (t)
                 Battle_RollExtraSkills(t, threshold);
         }
         break;
     case 0x1:
-        unit->Buff(1, b, c, threshold, e);
+        ((BattleUnitView *)unit)->Buff(1, b, c, threshold, e);
         break;
     case 0x2:
-        unit->Buff(2, b, c, threshold, e);
+        ((BattleUnitView *)unit)->Buff(2, b, c, threshold, e);
         break;
     case 0x2F:
-        unit->Buff(32, b, c, threshold, e);
+        ((BattleUnitView *)unit)->Buff(32, b, c, threshold, e);
         break;
     case 0x3:
-        unit->Buff(4, b, c, threshold, e);
+        ((BattleUnitView *)unit)->Buff(4, b, c, threshold, e);
         break;
     case 0x4:
-        unit->Buff(8, b, c, threshold, e);
-        if (unit->side == 0 || unit->side == 1) {
+        ((BattleUnitView *)unit)->Buff(8, b, c, threshold, e);
+        if (((BattleUnitView *)unit)->side == 0 || ((BattleUnitView *)unit)->side == 1) {
             Battle *t = Battle_Get();
             if (t) {
-                int n = unit->side;
+                int n = ((BattleUnitView *)unit)->side;
                 Rng r;
                 for (int i = 0; i < 6; i++)
                     t->side[n].paralyzed[i] = r.Next() % 100 <= threshold;
@@ -113,175 +113,175 @@ extern "C" bool BattleUnit_AddEffect(BattleUnitView *unit, int op, int a, int sl
         }
         break;
     case 0x2E:
-        unit->Buff(0x10, b, c, threshold, e);
+        ((BattleUnitView *)unit)->Buff(0x10, b, c, threshold, e);
         break;
     case 0x5:
-        unit->Part(0, b, c);
+        ((BattleUnitView *)unit)->Part(0, b, c);
         break;
     case 0x6:
-        unit->Part(1, b, c);
+        ((BattleUnitView *)unit)->Part(1, b, c);
         break;
     case 0x7:
-        unit->Part(2, b, c);
+        ((BattleUnitView *)unit)->Part(2, b, c);
         break;
     case 0x8:
-        unit->Part(3, b, c);
+        ((BattleUnitView *)unit)->Part(3, b, c);
         break;
     case 0x9: {
-        unit->stunTurns = c;
-        BattleUnit_DeleteEffects(unit, 4);
+        ((BattleUnitView *)unit)->stunTurns = c;
+        BattleUnit_DeleteEffects((BattleUnitView *)unit, 4);
         int k = 0x206A000;
-        if (CharaId_GetBase(unit->kind) == 0x61)
+        if (CharaId_GetBase(((BattleUnitView *)unit)->kind) == 0x61)
             k = 0x206A00A;
-        BattleUnit_CreateEffect(unit, k, 0, -1, 1, 4);
+        BattleUnit_CreateEffect((BattleUnitView *)unit, k, 0, -1, 1, 4);
     } break;
     case 0xA:
-        Chara_SetHp(unit->actor, 0);
+        Chara_SetHp(((BattleUnitView *)unit)->actor, 0);
         break;
     case 0xB:
-        if (slot == 0 && HasAt(unit->effects, 5))
-            unit->Clear(0, 5);
+        if (slot == 0 && HasAt(((BattleUnitView *)unit)->effects, 5))
+            ((BattleUnitView *)unit)->Clear(0, 5);
         else
-            unit->Set(slot, 0, a, b, c, threshold);
+            ((BattleUnitView *)unit)->Set(slot, 0, a, b, c, threshold);
         break;
     case 0xC:
-        if (slot == 0 && HasAt(unit->effects, 5))
-            unit->Clear(0, 5);
+        if (slot == 0 && HasAt(((BattleUnitView *)unit)->effects, 5))
+            ((BattleUnitView *)unit)->Clear(0, 5);
         else
-            unit->Set(slot, 1, a, b, c, threshold);
+            ((BattleUnitView *)unit)->Set(slot, 1, a, b, c, threshold);
         break;
     case 0xD:
-        if (slot == 0 && HasAt(unit->effects, 6))
-            unit->Clear(0, 6);
+        if (slot == 0 && HasAt(((BattleUnitView *)unit)->effects, 6))
+            ((BattleUnitView *)unit)->Clear(0, 6);
         else
-            unit->Set(slot, 2, a, b, c, threshold);
+            ((BattleUnitView *)unit)->Set(slot, 2, a, b, c, threshold);
         break;
     case 0xE:
-        if (slot == 0 && HasAt(unit->effects, 7))
-            unit->Clear(0, 7);
+        if (slot == 0 && HasAt(((BattleUnitView *)unit)->effects, 7))
+            ((BattleUnitView *)unit)->Clear(0, 7);
         else
-            unit->Set(slot, 3, a, b, c, threshold);
+            ((BattleUnitView *)unit)->Set(slot, 3, a, b, c, threshold);
         break;
     case 0xF:
-        if (slot == 0 && HasAt(unit->effects, 8))
-            unit->Clear(0, 8);
+        if (slot == 0 && HasAt(((BattleUnitView *)unit)->effects, 8))
+            ((BattleUnitView *)unit)->Clear(0, 8);
         else
-            unit->Set(slot, 4, a, b, c, threshold);
+            ((BattleUnitView *)unit)->Set(slot, 4, a, b, c, threshold);
         break;
     case 0x14:
-        unit->Set(slot, 9, a, b, c, threshold);
+        ((BattleUnitView *)unit)->Set(slot, 9, a, b, c, threshold);
         break;
     case 0x15:
-        if (slot == 0 && HasAt(unit->effects, 11))
-            unit->Clear(0, 11);
+        if (slot == 0 && HasAt(((BattleUnitView *)unit)->effects, 11))
+            ((BattleUnitView *)unit)->Clear(0, 11);
         else
-            unit->Set(slot, 10, a, b, c, threshold);
+            ((BattleUnitView *)unit)->Set(slot, 10, a, b, c, threshold);
         break;
     case 0x17:
-        unit->Set(slot, 12, a, b, c, threshold);
+        ((BattleUnitView *)unit)->Set(slot, 12, a, b, c, threshold);
         break;
     case 0x18:
-        unit->Set(slot, 13, a, b, c, threshold);
+        ((BattleUnitView *)unit)->Set(slot, 13, a, b, c, threshold);
         break;
     case 0x19:
-        unit->Set(slot, 14, a, b, c, threshold);
+        ((BattleUnitView *)unit)->Set(slot, 14, a, b, c, threshold);
         break;
     case 0x1A:
-        unit->Set(slot, 15, a, b, c, threshold);
+        ((BattleUnitView *)unit)->Set(slot, 15, a, b, c, threshold);
         break;
     case 0x1B:
-        unit->Set(slot, 16, a, b, c, threshold);
+        ((BattleUnitView *)unit)->Set(slot, 16, a, b, c, threshold);
         break;
     case 0x27:
-        unit->Set(slot, 17, a, b, c, threshold);
+        ((BattleUnitView *)unit)->Set(slot, 17, a, b, c, threshold);
         break;
     case 0x1C:
-        if (slot == 0 && HasAt(unit->effects, 5))
-            unit->Clear(0, 5);
+        if (slot == 0 && HasAt(((BattleUnitView *)unit)->effects, 5))
+            ((BattleUnitView *)unit)->Clear(0, 5);
         else
-            unit->Set(slot, 0, a, b, c, threshold);
-        if (slot == 0 && HasAt(unit->effects, 6))
-            unit->Clear(0, 6);
+            ((BattleUnitView *)unit)->Set(slot, 0, a, b, c, threshold);
+        if (slot == 0 && HasAt(((BattleUnitView *)unit)->effects, 6))
+            ((BattleUnitView *)unit)->Clear(0, 6);
         else
-            unit->Set(slot, 2, a, b, c, threshold);
-        unit->Set(slot, 20, a, b, c, threshold);
+            ((BattleUnitView *)unit)->Set(slot, 2, a, b, c, threshold);
+        ((BattleUnitView *)unit)->Set(slot, 20, a, b, c, threshold);
         break;
     case 0x1D:
-        unit->Set(slot, 19, a, b, c, threshold);
+        ((BattleUnitView *)unit)->Set(slot, 19, a, b, c, threshold);
         break;
     case 0x1E:
-        unit->Set(slot, 20, a, b, c, threshold);
+        ((BattleUnitView *)unit)->Set(slot, 20, a, b, c, threshold);
         break;
     case 0x1F:
-        unit->Set(slot, 21, a, b, c, threshold);
+        ((BattleUnitView *)unit)->Set(slot, 21, a, b, c, threshold);
         break;
     case 0x20:
-        unit->Set(slot, 22, a, b, c, threshold);
+        ((BattleUnitView *)unit)->Set(slot, 22, a, b, c, threshold);
         break;
     case 0x21:
-        unit->Set(slot, 23, a, b, c, threshold);
+        ((BattleUnitView *)unit)->Set(slot, 23, a, b, c, threshold);
         break;
     case 0x22:
-        unit->Set(slot, 24, a, b, c, threshold);
+        ((BattleUnitView *)unit)->Set(slot, 24, a, b, c, threshold);
         break;
     case 0x23:
-        unit->Set(slot, 25, a, b, c, threshold);
+        ((BattleUnitView *)unit)->Set(slot, 25, a, b, c, threshold);
         break;
     case 0x24:
-        unit->Set(slot, 26, a, b, c, threshold);
+        ((BattleUnitView *)unit)->Set(slot, 26, a, b, c, threshold);
         break;
     case 0x25:
-        unit->Set(slot, 27, a, b, c, threshold);
+        ((BattleUnitView *)unit)->Set(slot, 27, a, b, c, threshold);
         break;
     case 0x26:
-        unit->Set(slot, 28, a, b, c, threshold);
+        ((BattleUnitView *)unit)->Set(slot, 28, a, b, c, threshold);
         break;
     case 0x31:
-        unit->Set(slot, 30, a, b, c, threshold);
+        ((BattleUnitView *)unit)->Set(slot, 30, a, b, c, threshold);
         break;
     case 0x33:
-        unit->Set(slot, 31, a, b, c, threshold);
+        ((BattleUnitView *)unit)->Set(slot, 31, a, b, c, threshold);
         break;
     case 0x35:
-        unit->Set(slot, 32, a, b, c, threshold);
+        ((BattleUnitView *)unit)->Set(slot, 32, a, b, c, threshold);
         break;
     case 0x38:
-        unit->Set(slot, 33, a, b, c, threshold);
+        ((BattleUnitView *)unit)->Set(slot, 33, a, b, c, threshold);
         break;
     case 0x32:
-        unit->Set(slot, 34, a, b, c, threshold);
+        ((BattleUnitView *)unit)->Set(slot, 34, a, b, c, threshold);
         break;
     case 0x10:
-        if (slot == 0 && HasAt(unit->effects, 0))
-            unit->Clear(0, 0);
-        else if (slot == 0 && HasAt(unit->effects, 1))
-            unit->Clear(0, 1);
+        if (slot == 0 && HasAt(((BattleUnitView *)unit)->effects, 0))
+            ((BattleUnitView *)unit)->Clear(0, 0);
+        else if (slot == 0 && HasAt(((BattleUnitView *)unit)->effects, 1))
+            ((BattleUnitView *)unit)->Clear(0, 1);
         else
-            unit->Set(slot, 5, a, b, c, threshold);
+            ((BattleUnitView *)unit)->Set(slot, 5, a, b, c, threshold);
         break;
     case 0x11:
-        if (slot == 0 && HasAt(unit->effects, 2))
-            unit->Clear(0, 2);
+        if (slot == 0 && HasAt(((BattleUnitView *)unit)->effects, 2))
+            ((BattleUnitView *)unit)->Clear(0, 2);
         else
-            unit->Set(slot, 6, a, b, c, threshold);
+            ((BattleUnitView *)unit)->Set(slot, 6, a, b, c, threshold);
         break;
     case 0x12:
-        if (slot == 0 && HasAt(unit->effects, 3))
-            unit->Clear(0, 3);
+        if (slot == 0 && HasAt(((BattleUnitView *)unit)->effects, 3))
+            ((BattleUnitView *)unit)->Clear(0, 3);
         else
-            unit->Set(slot, 7, a, b, c, threshold);
+            ((BattleUnitView *)unit)->Set(slot, 7, a, b, c, threshold);
         break;
     case 0x13:
-        if (slot == 0 && HasAt(unit->effects, 4))
-            unit->Clear(0, 4);
+        if (slot == 0 && HasAt(((BattleUnitView *)unit)->effects, 4))
+            ((BattleUnitView *)unit)->Clear(0, 4);
         else
-            unit->Set(slot, 8, a, b, c, threshold);
+            ((BattleUnitView *)unit)->Set(slot, 8, a, b, c, threshold);
         break;
     case 0x16:
-        if (slot == 0 && HasAt(unit->effects, 10))
-            unit->Clear(0, 10);
+        if (slot == 0 && HasAt(((BattleUnitView *)unit)->effects, 10))
+            ((BattleUnitView *)unit)->Clear(0, 10);
         else
-            unit->Set(slot, 11, a, b, c, threshold);
+            ((BattleUnitView *)unit)->Set(slot, 11, a, b, c, threshold);
         break;
     }
     return true;

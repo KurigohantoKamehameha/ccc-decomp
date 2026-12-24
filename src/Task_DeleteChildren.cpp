@@ -12,15 +12,15 @@ struct S {
     unsigned char used[16];
 };
 
-extern "C" void Task_DeleteChildren(S *s)
+extern "C" void Task_DeleteChildren(S *task)
 {
     int i;
-    while (s->l.size()) {
-        List<Obj *>::iterator it = s->l.end();
+    while (task->l.size()) {
+        List<Obj *>::iterator it = task->l.end();
         --it;
         if (*it)
             (*it)->v0(3);
     }
     for (i = 0; i < 8; i++)
-        s->used[i * 2] = 0;
+        task->used[i * 2] = 0;
 }

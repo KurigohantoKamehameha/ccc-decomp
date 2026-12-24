@@ -10,7 +10,7 @@ extern "C" void OptionMenuState_Dtor(void *, int);
 extern "C" void Surface_Dtor(void);
 extern "C" void Mem_Free(void *);
 
-extern "C" void OptionMenu_Dtor(struct OptionMenu *menu, int f)
+extern "C" void OptionMenu_Dtor(OptionMenu *menu, int f)
 {
     if (menu) {
         menu->vtable = (void *)OptionMenu_vtable;

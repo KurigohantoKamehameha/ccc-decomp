@@ -20,14 +20,14 @@ void LayoutSet_Release(struct O *);
 void Gauge_Release(struct L *);
 void Layout_Release(Layout *);
 
-void MainMenu_Release(struct O *menu)
+void MainMenu_Release(int *menu)
 {
     int i;
-    FileBuf_Release((char *)menu + 0x480);
-    LayoutSet_Release(menu);
+    FileBuf_Release((char *)((O *)menu) + 0x480);
+    LayoutSet_Release((O *)menu);
     for (i = 2; i >= 0; i--)
-        Gauge_Release(&menu->s.l[i]);
-    Layout_Release((Layout *)&menu->s.p[256]);
-    Layout_Release((Layout *)&menu->s.p[160]);
+        Gauge_Release(&((O *)menu)->s.l[i]);
+    Layout_Release((Layout *)&((O *)menu)->s.p[256]);
+    Layout_Release((Layout *)&((O *)menu)->s.p[160]);
 }
 }

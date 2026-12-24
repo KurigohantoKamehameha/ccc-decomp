@@ -50,50 +50,50 @@ inline void SetC(Actor *a, int c, void *sk)
         a->partner->usedSkill = (int)sk;
 }
 
-void DungeonMenu_UpdateSkillList(DungeonMenu *s)
+void DungeonMenu_UpdateSkillList(DungeonMenu *dungeonMenu)
 {
-    switch (s->listStep) {
+    switch (dungeonMenu->listStep) {
     case 10: {
-        int count = s->skillCount;
+        int count = dungeonMenu->skillCount;
         int ok = Hit(9);
         if (count) {
             int moved = 0;
-            int prev = s->skillRow;
+            int prev = dungeonMenu->skillRow;
             if (ok) {
-                if (DungeonMenu_CanUseSkill(s, -1)) {
+                if (DungeonMenu_CanUseSkill(dungeonMenu, -1)) {
                     Actor *a = Actor_FindByKind(0);
-                    int cost = Skill_GetMpCost(Master_GetEquipSkill(a, s->skillRow, 1), a, 0);
+                    int cost = Skill_GetMpCost(Master_GetEquipSkill(a, dungeonMenu->skillRow, 1), a, 0);
                     int have = Chara_GetMp(a);
                     if (have < cost) {
                         Play(7, true);
                         break;
                     }
                     Play(3, false);
-                    s->listStep = 30;
+                    dungeonMenu->listStep = 30;
                 } else {
                     Play(7, true);
                 }
             } else if (Hit(2)) {
-                if (--s->skillRow < 0) {
-                    s->skillRow = count - 1;
-                    s->skillCursor = s->visibleSkills - 1;
+                if (--dungeonMenu->skillRow < 0) {
+                    dungeonMenu->skillRow = count - 1;
+                    dungeonMenu->skillCursor = dungeonMenu->visibleSkills - 1;
                 } else {
-                    s->skillCursor = Max0(--s->skillCursor);
+                    dungeonMenu->skillCursor = Max0(--dungeonMenu->skillCursor);
                 }
                 moved = 1;
             } else if (Hit(4)) {
-                if (++s->skillRow >= count) {
-                    s->skillRow = 0;
-                    s->skillCursor = 0;
+                if (++dungeonMenu->skillRow >= count) {
+                    dungeonMenu->skillRow = 0;
+                    dungeonMenu->skillCursor = 0;
                 } else {
-                    if (++s->skillCursor >= s->visibleSkills)
-                        s->skillCursor = s->visibleSkills - 1;
+                    if (++dungeonMenu->skillCursor >= dungeonMenu->visibleSkills)
+                        dungeonMenu->skillCursor = dungeonMenu->visibleSkills - 1;
                 }
                 moved = 1;
             }
-            if (moved && prev != s->skillRow) {
+            if (moved && prev != dungeonMenu->skillRow) {
                 Play(2, true);
-                DungeonMenu_ScrollList(s, s->skillCursor);
+                DungeonMenu_ScrollList(dungeonMenu, dungeonMenu->skillCursor);
             }
         } else if (ok) {
             Play(7, true);
@@ -101,12 +101,12 @@ void DungeonMenu_UpdateSkillList(DungeonMenu *s)
         break;
     }
     case 30:
-        s->listStep = 31;
+        dungeonMenu->listStep = 31;
         break;
     case 31:
-        if (((Mob *)s->mob)->flags & 2) {
+        if (((Mob *)dungeonMenu->mob)->flags & 2) {
             Actor *a = Actor_FindByKind(0);
-            void *sk = Master_GetEquipSkill(a, s->skillRow, 1);
+            void *sk = Master_GetEquipSkill(a, dungeonMenu->skillRow, 1);
             int cost = Skill_GetMpCost(sk, a, 0);
             if (!(Chara_GetMp(a) < cost) && a) {
                 Chara_AddMp(a, -cost);
@@ -121,7 +121,7 @@ void DungeonMenu_UpdateSkillList(DungeonMenu *s)
                 Actor_SetAction(a, ACTION_USE_SKILL, 1);
                 ActorMgr_RequestHidden(a, n, 1);
             }
-            DungeonMenu_Close(s);
+            DungeonMenu_Close(dungeonMenu);
         }
         break;
     }

@@ -2,7 +2,7 @@
 
 extern "C" void sceMpegRingbufferAvailableSize(void *);
 
-extern "C" void Movie_RingFree(MovieRing *s)
+extern "C" void Movie_RingFree(MovieRing *movieRing)
 {
-    sceMpegRingbufferAvailableSize(s->ring);
+    sceMpegRingbufferAvailableSize(movieRing->ring);
 }

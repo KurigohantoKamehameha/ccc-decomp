@@ -8,10 +8,10 @@ struct S2 {
 
 extern "C" GameCamera *g_Camera;
 
-extern "C" float EffectCamera_LoadFar(S2 *p0)
+extern "C" float EffectCamera_LoadFar(float *p0)
 {
     if (!(g_Camera == 0)) {
-        p0->farPlane = g_Camera->camera.zFar;
+        ((S2 *)p0)->farPlane = g_Camera->camera.zFar;
     }
-    return p0->farPlane;
+    return ((S2 *)p0)->farPlane;
 }

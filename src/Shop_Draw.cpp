@@ -79,8 +79,9 @@ void ScrollBar_Draw(void *);
 void MenuIndicator_Draw(void *);
 void Surface_Draw(void *);
 
-void Shop_Draw(S *shop)
+void Shop_Draw(void *shopArg)
 {
+    S *shop = (S *)shopArg;
     Layout *l = (Layout *)shop->listLayout;
     Layout_ShowPart(l, 0x55, 0);
     if (!shop->helpTab) {

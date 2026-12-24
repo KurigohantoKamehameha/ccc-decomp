@@ -1,6 +1,7 @@
 #include "game/battle.h"
 #include "game/vec.h"
 #include "game/vec_copy.h"
+struct BattleObject;
 
 extern "C" {
 void Vfpu_Vec3Sub(Pos3W *, const Pos3W *, const Pos3W *);
@@ -59,7 +60,7 @@ inline void Ang(Out *o, const Vec3 &p)
         o->rotation = p;
 }
 
-extern "C" int BattleUnit_PlaceEffect(BattleUnit *unit, Out *o, int st, int snd, int mask)
+extern "C" int BattleUnit_PlaceEffect(BattleUnit *unit, BattleObject *battleObject, int st, int snd, int mask)
 {
     int ret = -1;
     if (st == 0x21)
@@ -95,8 +96,8 @@ extern "C" int BattleUnit_PlaceEffect(BattleUnit *unit, Out *o, int st, int snd,
         Sc(t, sc);
         t.d = pos;
         Mi c = t;
-        if (o)
-            Effect_SetMatrix(o, &c);
+        if (battleObject)
+            Effect_SetMatrix((Out *)battleObject, &c);
     } else if (p) {
         Pos3W rot, pos;
         Pos3W *pp = &pos, *pr = &rot;
@@ -135,9 +136,9 @@ extern "C" int BattleUnit_PlaceEffect(BattleUnit *unit, Out *o, int st, int snd,
             }
         }
         Vec3 a = *(Vec3 *)pp;
-        Pos(o, a);
+        Pos((Out *)battleObject, a);
         Vec3 b = *(Vec3 *)pr;
-        Ang(o, b);
+        Ang((Out *)battleObject, b);
     }
     int v = mask;
     v &= snd;

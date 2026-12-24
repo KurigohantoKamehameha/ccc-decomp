@@ -14,7 +14,7 @@ struct Cam {
 extern struct Cam *g_Camera;
 void Vfpu_Vec3Cross(struct Vec3 *, void *, void *);
 
-struct Mat44 *EffectCamera_GetBasis(struct Mat44 *a0)
+Mat44 *EffectCamera_GetBasis(Mat44 *a0)
 {
     struct Vec3 tmp;
     struct Vec4A target;

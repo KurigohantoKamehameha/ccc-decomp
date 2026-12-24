@@ -14,8 +14,9 @@ void Gfx_BindTexture(int, int, int);
 void sceGuDrawArray(int, int, int, void *, void *);
 void sceGuEnable(int);
 
-int GfxCmd_RunLine(struct O *o)
+int GfxCmd_RunLine(void *oArg)
 {
+    O *o = (O *)oArg;
     struct ColorVertex *v = sceGuGetMemory(0x20);
     int r;
     sceGuDisable(9);

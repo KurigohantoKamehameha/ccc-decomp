@@ -15,7 +15,7 @@ struct Out {
 };
 struct Out *EffectHeap_New(int);
 
-struct Out *EffectTexture_New(int a, signed char b, struct Texture *t0)
+void *EffectTexture_New(int a, signed char b, Texture *t0)
 {
     struct Out *o = EffectHeap_New(0x30);
     struct Texture *t;

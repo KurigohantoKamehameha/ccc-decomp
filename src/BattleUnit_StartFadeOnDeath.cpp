@@ -1,3 +1,4 @@
+struct BattleUnit;
 extern "C" {
 
 typedef struct F F;
@@ -10,20 +11,20 @@ struct F {
     int i;
 };
 
-extern void BattleUnit_StartFadeOnDeath(struct F *s, unsigned char on, int v)
+extern void BattleUnit_StartFadeOnDeath(BattleUnit *battleUnit, unsigned char on, int v)
 {
     int new_var;
     int new_var2;
     if (on) {
-        s->f |= 1;
+        ((F *)battleUnit)->f |= 1;
     } else {
         new_var2 = 2;
-        s->f |= new_var2;
+        ((F *)battleUnit)->f |= new_var2;
     }
-    new_var = s->f;
-    s->f = new_var;
-    s->h = v;
-    s->g = 0;
-    s->i = 1;
+    new_var = ((F *)battleUnit)->f;
+    ((F *)battleUnit)->f = new_var;
+    ((F *)battleUnit)->h = v;
+    ((F *)battleUnit)->g = 0;
+    ((F *)battleUnit)->i = 1;
 }
 }

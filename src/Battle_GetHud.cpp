@@ -1,6 +1,6 @@
 #include "game/battle.h"
 
-extern "C" struct BattleHud *Battle_GetHud(void)
+extern "C" BattleHud *Battle_GetHud(void)
 {
     Battle *battle = Battle_Get();
     if (!battle)

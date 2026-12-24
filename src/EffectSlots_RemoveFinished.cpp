@@ -10,7 +10,7 @@ struct P {
 
 extern "C" EffectSlot g_EffectSlots[0x24];
 
-extern "C" void EffectSlots_RemoveFinished(void)
+extern "C" void EffectSlots_RemoveFinished(int arg0, int arg1, int arg2, int arg3)
 {
     EffectSlot *e;
     int i;

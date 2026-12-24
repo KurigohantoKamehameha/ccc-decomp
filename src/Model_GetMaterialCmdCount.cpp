@@ -5,7 +5,7 @@
 extern "C" {
 int TexRef_GetClutCmdCount(struct TexRef *);
 
-int Model_GetMaterialCmdCount(struct Model *o, int i)
+int Model_GetMaterialCmdCount(Model *o, int i)
 {
     int j = ((struct ModelData *)o->data)->materials[i].texture;
     int n = 9;

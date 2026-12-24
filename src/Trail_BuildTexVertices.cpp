@@ -22,7 +22,7 @@ struct Vtx {
 
 void sceVfpuMemcpy(void *, void *, int);
 
-int Trail_BuildTexVertices(struct Trail *s, struct Vtx *out, struct Rgba *col)
+int Trail_BuildTexVertices(Trail *s, Vtx *out, Rgba *col)
 {
     float inv8 = 1.0f / s->length;
     float inv18 = 0.0f;

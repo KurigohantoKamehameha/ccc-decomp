@@ -28,7 +28,7 @@ void EffectCamera_GetProjection(struct Mat44A *);
 struct Mat44A *EffectCamera_GetView(struct Mat44A *);
 void EffectScreen_DrawNoise(unsigned char);
 
-void ScreenBreak_DrawShards(void)
+void ScreenBreak_DrawShards(int arg0)
 {
     unsigned int rgb = 0x00FFFF00;
     int st;

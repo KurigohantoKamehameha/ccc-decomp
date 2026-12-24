@@ -1,5 +1,6 @@
 #include "game/save.h"
 #include "game/layout.h"
+struct StatusMenu;
 extern "C" {
 struct __attribute__((aligned(16))) V {
     float x, y;
@@ -50,8 +51,9 @@ inline void Alpha(Surf *s, int c)
     s->color = (((c >> 24) & 0xFF) << 24) | (((k >> 16) & 0xFF) << 16) | (((k >> 8) & 0xFF) << 8) | (k & 0xFF);
 }
 
-void StatusMenu_UpdateServantPanel(S *s)
+void StatusMenu_UpdateServantPanel(StatusMenu *statusMenu)
 {
+    S *s = (S *)statusMenu;
     int id = -1;
     Layout *l = (Layout *)s->lay;
     switch (g_Save.servantId) {

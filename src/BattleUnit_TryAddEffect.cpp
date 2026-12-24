@@ -137,8 +137,7 @@ inline int Resist(BattleUnit *u, int k)
     return r;
 }
 
-extern "C" int BattleUnit_TryAddEffect(
-    BattleUnit *unit, int kind, int power, int cmd, int a4, int turns, int a6, int side, bool snd)
+extern "C" int BattleUnit_TryAddEffect(BattleUnit *unit, int kind, int power, int cmd, int a4, int turns, int a6, int side, bool snd)
 {
     if (kind > 0 || kind < 0x3A) {
         Battle *b = Battle_Get();

@@ -6,7 +6,7 @@ struct Count {
 
 extern "C" EffectSlot g_EffectSlots[0x24];
 
-extern "C" int EffectSlots_CountById(int id)
+extern "C" int EffectSlots_CountById(int id, int arg1, int arg2, int arg3)
 {
     int n = 0;
     for (int i = 0; i < 0x24; i++) {

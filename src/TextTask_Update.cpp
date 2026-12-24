@@ -1,5 +1,7 @@
 #include "game/funcs.h"
 #include "game/text_scroll.h"
+struct MobLayout;
+struct RenderTask;
 
 extern "C" {
 typedef struct Item {
@@ -19,9 +21,9 @@ typedef struct View {
     Clock *owner;
 } View;
 
-int TextTask_Update(View *v, Item *it)
+int TextTask_Update(MobLayout *mobLayout, RenderTask *renderTask)
 {
-    TextScroll *sc = it->scroll;
+    TextScroll *sc = ((Item *)renderTask)->scroll;
     int r = 1;
     int m;
     int n;
@@ -29,9 +31,9 @@ int TextTask_Update(View *v, Item *it)
     char *text;
     if (sc == 0 || sc->position == -1)
         return r;
-    sc->position += v->owner->speed;
-    n = Text_Parse(it->text, sc->width, sc->height, -1, -1, 0, 0, 0, 0, &n, 10);
-    text = it->text;
+    sc->position += ((View *)mobLayout)->owner->speed;
+    n = Text_Parse(((Item *)renderTask)->text, sc->width, sc->height, -1, -1, 0, 0, 0, 0, &n, 10);
+    text = ((Item *)renderTask)->text;
     buf = TextBuf_Reserve(n + 1);
     buf = Text_Expand(text, buf, n + 1);
     Text_Parse(buf, sc->width, sc->height, -1, -1, 0, 0, sc->charDelay, (int)&m, 0, 10);

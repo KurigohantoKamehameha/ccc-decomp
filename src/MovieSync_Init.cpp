@@ -23,25 +23,25 @@ inline void *operator new(unsigned int n, void *h, int l)
     return Heap_NewOrFail(h, n, 2, 0x10, D_08A1D300, l);
 }
 
-int MovieSync_Init(MovieSync *o)
+int MovieSync_Init(MovieSync *movieSync)
 {
     int r;
-    o->buffer = 0;
-    o->buffer = new (3) MovieFlags;
-    if (!((MovieFlags *)o->buffer))
+    movieSync->buffer = 0;
+    movieSync->buffer = new (3) MovieFlags;
+    if (!((MovieFlags *)movieSync->buffer))
         r = -1;
     else {
-        r = Mutex_Init(((MovieFlags *)o->buffer));
+        r = Mutex_Init(((MovieFlags *)movieSync->buffer));
         if (r >= 0) {
-            o->flag = sceKernelCreateEventFlag(D_08A1D334, 0x200, 0, 0);
+            movieSync->flag = sceKernelCreateEventFlag(D_08A1D334, 0x200, 0, 0);
             goto done;
         }
     }
-    sceKernelDeleteEventFlag(o->flag);
-    if (((MovieFlags *)o->buffer)) {
-        MovieFlags_Release(((MovieFlags *)o->buffer));
-        Heap_FreeOrFail(Heap_Get(3), ((MovieFlags *)o->buffer));
-        o->buffer = 0;
+    sceKernelDeleteEventFlag(movieSync->flag);
+    if (((MovieFlags *)movieSync->buffer)) {
+        MovieFlags_Release(((MovieFlags *)movieSync->buffer));
+        Heap_FreeOrFail(Heap_Get(3), ((MovieFlags *)movieSync->buffer));
+        movieSync->buffer = 0;
     }
 done:
     return r;

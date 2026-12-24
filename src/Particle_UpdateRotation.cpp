@@ -87,7 +87,7 @@ static inline void Rot(Particle *o, int mode)
     Sw(o, &c, &d, k);
 }
 
-void Particle_UpdateRotation(Particle *o, int mode)
+void Particle_UpdateRotation(Particle *o, int mode, int arg2)
 {
     if (o->flags & 0x20)
         return;

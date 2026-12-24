@@ -23,7 +23,7 @@ extern "C" void Vfpu_Mat4Identity(float *);
 extern "C" void *memcpy(void *, const void *, unsigned int);
 extern "C" void DList_InsertBefore(void *, DListNode *);
 
-extern "C" T *CollisionGroup_Add(int a, char *list, int c, void *mat)
+extern "C" void *CollisionGroup_Add(int a, char *list, int c, void *mat)
 {
     T *t = new T;
     if (t) {

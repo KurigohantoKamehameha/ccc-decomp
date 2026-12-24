@@ -1,7 +1,9 @@
 #include "game/vec.h"
 #include "game/layout.h"
+struct ModeSelect;
 
-typedef union {
+typedef union Color
+{
     unsigned int word;
     unsigned char rgba[4];
 } Color;
@@ -31,19 +33,19 @@ struct Card {
     }
 };
 
-extern "C" void ModeSelect_DrawText(Card *card)
+extern "C" void ModeSelect_DrawText(ModeSelect *card)
 {
-    int part = Mob_FindPart(card->frame->layout, s_font_00_3);
+    int part = Mob_FindPart(((Card *)card)->frame->layout, s_font_00_3);
     if (part == -1) {
         return;
     }
-    Color color = Mob_GetPartColor(card->frame->layout, part);
-    card->tint(color);
+    Color color = Mob_GetPartColor(((Card *)card)->frame->layout, part);
+    ((Card *)card)->tint(color);
     Vec2A pos;
-    Mob_GetPartPos(card->frame->layout, part, &pos);
+    Mob_GetPartPos(((Card *)card)->frame->layout, part, &pos);
     float x = pos.x;
     float y = pos.y;
     const float scale = 1.0f;
     Text_Draw(
-        x, y, 15, 0x12, Chunk_Find(card->chunk, card->textId), 0, color.word, scale, scale, 0, 0x200000, 0, 0xB, 0, 0);
+        x, y, 15, 0x12, Chunk_Find(((Card *)card)->chunk, ((Card *)card)->textId), 0, color.word, scale, scale, 0, 0x200000, 0, 0xB, 0, 0);
 }

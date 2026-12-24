@@ -1,9 +1,10 @@
+struct Sg;
 #ifdef __cplusplus
 extern "C" {
 #endif
 int Sg_IsUnlocked(int, int);
 
-int Sg_CountUnlocked(int state)
+int Sg_CountUnlocked(Sg *state)
 {
     int var_s1;
     int var_s2;
@@ -11,7 +12,7 @@ int Sg_CountUnlocked(int state)
     var_s2 = 0;
     var_s1 = 0;
     do {
-        if (Sg_IsUnlocked(state, var_s1) != 0) {
+        if (Sg_IsUnlocked((int)state, var_s1) != 0) {
             var_s2 += 1;
         }
         var_s1 += 1;

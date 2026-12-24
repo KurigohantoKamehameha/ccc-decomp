@@ -20,26 +20,26 @@ int TexRef_GetClutBlocks(TexRef *);
 void sceGuClutLoad(int, const void *);
 void sceGuBlendFunc(int, int, int, int, int);
 
-void Gfx_BindTexture(TexRef *o, int mode)
+void Gfx_BindTexture(TexRef *texRef, int mode, int arg2)
 {
     int *cur = &g_CurrentBlend;
     int newBlend = mode & 0xFF00;
-    if (o) {
-        if (o->flags & 4) {
+    if (texRef) {
+        if (texRef->flags & 4) {
             if (g_RecolorMode != -1) {
-                void *p = func_089966EC(0x10, TexRef_GetClutSize(o));
+                void *p = func_089966EC(0x10, TexRef_GetClutSize(texRef));
                 if (p) {
-                    if (o->flags & 4)
-                        Gfx_RecolorClut(((Tex *)o->texture), 0xFF, p, ((Tex *)o->texture)->clut->colors);
-                    sceGuClutMode(((Tex *)o->texture)->clut->format, 0, 0xFF, 0);
-                    sceGuClutLoad(TexRef_GetClutBlocks(o), p);
+                    if (texRef->flags & 4)
+                        Gfx_RecolorClut(((Tex *)texRef->texture), 0xFF, p, ((Tex *)texRef->texture)->clut->colors);
+                    sceGuClutMode(((Tex *)texRef->texture)->clut->format, 0, 0xFF, 0);
+                    sceGuClutLoad(TexRef_GetClutBlocks(texRef), p);
                 }
             } else {
-                sceGuClutMode(((Tex *)o->texture)->clut->format, 0, 0xFF, mode & 0xFF);
-                sceGuClutLoad(TexRef_GetClutBlocks(o), ((Tex *)o->texture)->clut->colors);
+                sceGuClutMode(((Tex *)texRef->texture)->clut->format, 0, 0xFF, mode & 0xFF);
+                sceGuClutLoad(TexRef_GetClutBlocks(texRef), ((Tex *)texRef->texture)->clut->colors);
             }
-        } else if (!(o->flags & 2)) {
-            if (o->flags & 1) {
+        } else if (!(texRef->flags & 2)) {
+            if (texRef->flags & 1) {
                 sceGuClutMode(2, 0, 0xFF, 0);
                 sceGuClutLoad(1, D_08A29810);
             }

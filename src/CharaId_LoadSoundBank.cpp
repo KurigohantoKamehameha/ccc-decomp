@@ -2,7 +2,7 @@
 extern "C" int g_Sound;
 extern "C" int CharaId_GetSoundBank();
 
-extern "C" int CharaId_LoadSoundBank(void)
+extern "C" int CharaId_LoadSoundBank(int arg0)
 {
     int ret = 0;
     int r0 = CharaId_GetSoundBank();

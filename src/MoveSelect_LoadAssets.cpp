@@ -9,7 +9,6 @@ int Mob_SetPriority(...);
 void Mob_MoveRootParts(int param_1, float *param_2);
 
 void MoveSelect_LoadAssets(void)
-
 {
     int iVar1;
     void *pvVar2;

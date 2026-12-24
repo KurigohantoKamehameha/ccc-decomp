@@ -2,7 +2,7 @@
 #include "game/effect.h"
 extern "C" Effect *FieldEffect_FindById(void);
 
-extern "C" void FieldEffect_SetScaleById(float f)
+extern "C" void FieldEffect_SetScaleById(float f, float arg1)
 {
     Effect *o = FieldEffect_FindById();
     if (o) {

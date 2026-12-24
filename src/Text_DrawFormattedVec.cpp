@@ -4,8 +4,7 @@ extern "C" {
 extern void Text_DrawFormatted(int, int, void *, void *, void *, int, const char *, int, int, void *, unsigned int, int,
     int, int, int, float, float, float, float);
 
-void Text_DrawFormattedVec(const Vec2 *origin, const Vec2 *scale, const Vec2 *clip, const char *format, int align,
-    int color, int font, int style, int limit)
+void Text_DrawFormattedVec(const Vec2 *origin, const Vec2 *scale, const Vec2 *clip, const char *format, int align, int color, int font, int style, int limit)
 {
     float left = origin->x;
     float top = origin->y;

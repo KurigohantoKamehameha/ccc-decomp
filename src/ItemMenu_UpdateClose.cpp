@@ -13,8 +13,9 @@ extern "C" MethodPtr ItemMenu_Unload_method;
 extern "C" void ItemMenu_SetPhase(void *, int);
 extern "C" void ItemMenu_SetState(void *, const MethodPtr *, bool);
 
-extern "C" void ItemMenu_UpdateClose(struct S *s)
+extern "C" void ItemMenu_UpdateClose(void *sArg)
 {
+    S *s = (S *)sArg;
     switch (s->st) {
     case 0:
         Layout_PlayMotion(s->m50, 1, 1, 0);

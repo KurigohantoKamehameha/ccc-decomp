@@ -16,12 +16,12 @@ struct M {
 
 extern "C" float sceVfpuScalarAtan2(float, float);
 
-extern "C" float Mat4_GetRoll(M *m)
+extern "C" float Mat4_GetRoll(void *m)
 {
-    float v = m->row(1).z() * m->row(2).y();
+    float v = ((M *)m)->row(1).z() * ((M *)m)->row(2).y();
     if (v != 1.0f && v != -1.0f) {
-        const float &a = m->row(0).y();
-        return sceVfpuScalarAtan2(a, m->row(1).y());
+        const float &a = ((M *)m)->row(0).y();
+        return sceVfpuScalarAtan2(a, ((M *)m)->row(1).y());
     }
     return 0.0f;
 }

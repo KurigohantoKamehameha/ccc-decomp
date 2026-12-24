@@ -21,14 +21,14 @@ typedef struct Src {
 extern char MsgDialog_vtable[1];
 void MsgDialog_Dtor(Req *, int);
 
-int SystemDialog_IsBusy(SystemDialog *m)
+int SystemDialog_IsBusy(SystemDialog *systemDialog)
 {
     Req q;
     int r = 0;
     int a;
-    if (((SaveDialogTask *)m->saveDialog)->busy)
+    if (((SaveDialogTask *)systemDialog->saveDialog)->busy)
         r = 1;
-    Src *s = ((Src *)m->msgDialog);
+    Src *s = ((Src *)systemDialog->msgDialog);
     q.vt = MsgDialog_vtable;
     q.a = s->a;
     q.b = s->b;

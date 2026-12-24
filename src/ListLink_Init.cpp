@@ -7,8 +7,9 @@ struct S1 {
 
 extern "C" int ListLink_Ctor();
 
-extern "C" void *ListLink_Init(S1 *p0)
+extern "C" void *ListLink_Init(void *p0Arg)
 {
+    S1 *p0 = (S1 *)p0Arg;
     ListLink_Ctor();
     p0->data = 0;
     return p0;

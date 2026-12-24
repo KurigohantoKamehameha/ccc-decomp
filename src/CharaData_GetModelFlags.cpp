@@ -1,10 +1,12 @@
+struct ActorSettings;
 #ifdef __cplusplus
 extern "C" {
 #endif
 int Area_UsesMotionPak4(int, int);
 
-int CharaData_GetModelFlags(int *arg0)
+int CharaData_GetModelFlags(ActorSettings *actorSettings, int arg1)
 {
+    int *arg0 = (int *)actorSettings;
     int temp_a0;
     int temp_a0_2;
     int temp_a1;

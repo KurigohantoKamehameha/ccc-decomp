@@ -1,6 +1,5 @@
 extern "C" {
 void BgField_SetModelFlag145(int param_1, int param_2, unsigned char param_3)
-
 {
     unsigned int *puVar1;
 

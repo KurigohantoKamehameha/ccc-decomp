@@ -4,7 +4,6 @@ unsigned int Gfx_DrawPoly(float param_1, float param_2, void *param_3, unsigned 
     unsigned int param_6, int param_7, int param_8);
 
 void SaveDialogTask_Draw(int param_1)
-
 {
     if (*(unsigned char *)(param_1 + 0x690) != '\0') {
         Gfx_DrawPoly(0.0, 0.0, &D_08A29AB0, 0, 0, 0xffffffff, 2, 0);

@@ -2,7 +2,7 @@
 
 extern "C" EventPicture *Event_FindPicture();
 
-extern "C" void Event_SetPictureNegatePriority(void)
+extern "C" void Event_SetPictureNegatePriority(int *arg0, int arg1)
 {
     EventPicture *r0 = Event_FindPicture();
     if (r0 == 0) {

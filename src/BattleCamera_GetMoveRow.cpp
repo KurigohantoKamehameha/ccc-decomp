@@ -1,3 +1,4 @@
+struct BattleUnit;
 extern "C" {
 int Chara_GetKind(int);
 
@@ -6,15 +7,15 @@ typedef struct O {
     int kind;
 } O;
 
-int BattleCamera_GetMoveRow(O *o, int *p)
+int BattleCamera_GetMoveRow(BattleUnit *battleUnit, BattleUnit *battleUnit2)
 {
     int r = 2;
-    if (Chara_GetKind(*p) == 1)
+    if (Chara_GetKind(*((int *)battleUnit2)) == 1)
         r = 0;
     {
         int v = r;
-        if (o) {
-            if (o->kind == 0x12 || o->kind == 0x14)
+        if ((O *)battleUnit) {
+            if (((O *)battleUnit)->kind == 0x12 || ((O *)battleUnit)->kind == 0x14)
                 v = r + 1;
         }
         return v;

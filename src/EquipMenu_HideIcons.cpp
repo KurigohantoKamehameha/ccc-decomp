@@ -16,8 +16,9 @@ struct V {
 
 extern int g_SurfaceHidden;
 
-extern void EquipMenu_HideIcons(struct V *s)
+extern void EquipMenu_HideIcons(void *sArg)
 {
+    V *s = (V *)sArg;
     for (int i = 0; i < 5; i++) {
         (*(s->e - (-i))).f |= g_SurfaceHidden;
     }

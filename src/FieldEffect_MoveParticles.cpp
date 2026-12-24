@@ -26,16 +26,16 @@ void EffectModel_SetRotation(void *, Mat44A *);
 void EffectModel_UpdateMatrix(void *);
 void Emitter_BuildQuads(Emitter *);
 
-int FieldEffect_MoveParticles(Mdl *mdl)
+int FieldEffect_MoveParticles(void *mdl, int arg1)
 {
-    if (!mdl)
+    if (!((Mdl *)mdl))
         return 1;
-    Mat44A a = EffectBone_GetTranslation(mdl);
+    Mat44A a = EffectBone_GetTranslation((Mdl *)mdl);
     EffectContext_UpdateFrustum();
-    EffectContext_BeginUpdate(mdl);
+    EffectContext_BeginUpdate((Mdl *)mdl);
     int changed = 0;
     for (int i = 0; i < 32; i++) {
-        EffectTrack *g = EffectTrackPool_Get(mdl->ids[i]);
+        EffectTrack *g = EffectTrackPool_Get(((Mdl *)mdl)->ids[i]);
         if (!g)
             continue;
         for (int j = 0; j < g->emitterCount; j++) {
@@ -54,9 +54,9 @@ int FieldEffect_MoveParticles(Mdl *mdl)
                 Vfpu_Mat4Copy(&b, &q->attachMatrix);
                 Mat44A *n = ParticlePool_GetMatrix(q->node);
                 if (n && (q->flags & 0x40)) {
-                    n->m[3][0] = n->m[3][0] - mdl->x + b.m[3][0];
-                    n->m[3][1] = n->m[3][1] - mdl->y + b.m[3][1];
-                    n->m[3][2] = n->m[3][2] - mdl->z + b.m[3][2];
+                    n->m[3][0] = n->m[3][0] - ((Mdl *)mdl)->x + b.m[3][0];
+                    n->m[3][1] = n->m[3][1] - ((Mdl *)mdl)->y + b.m[3][1];
+                    n->m[3][2] = n->m[3][2] - ((Mdl *)mdl)->z + b.m[3][2];
                     if (q->model) {
                         EffectModel_SetScale(q->model, n->m[3][0], n->m[3][1], n->m[3][2]);
                         EffectModel_SetRotation(q->model, n);
@@ -69,10 +69,10 @@ int FieldEffect_MoveParticles(Mdl *mdl)
                 Emitter_BuildQuads(o);
         }
     }
-    mdl->x = a.m[3][0];
-    mdl->y = a.m[3][1];
-    mdl->z = a.m[3][2];
-    mdl->flags |= 0x40;
+    ((Mdl *)mdl)->x = a.m[3][0];
+    ((Mdl *)mdl)->y = a.m[3][1];
+    ((Mdl *)mdl)->z = a.m[3][2];
+    ((Mdl *)mdl)->flags |= 0x40;
     return 1;
 }
 }

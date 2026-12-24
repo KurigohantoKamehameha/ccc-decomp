@@ -38,7 +38,7 @@ static __inline void Draw(MobLayout *o, Item *e, TexColorVertex *v)
         Gfx_DrawPoly(v, e->a, e->b, e->tex, g_DialogTextLayer, e->pri, 0.0f, 0.0f);
 }
 
-extern "C" int RenderTask_DrawImage(MobLayout *o, Item *e)
+extern "C" int RenderTask_DrawImage(MobLayout *mobLayout, Item *e)
 {
     Vec4A p;
     Mat4A m;
@@ -75,7 +75,7 @@ extern "C" int RenderTask_DrawImage(MobLayout *o, Item *e)
                 vt[2].v = 128.0f;
                 vt[3].u = vt[2].u + step;
                 vt[3].v = 128.0f;
-                Draw(o, e, vt);
+                Draw(mobLayout, e, vt);
             }
         } else {
             float w = (float)(e->w >> 1);
@@ -122,7 +122,7 @@ extern "C" int RenderTask_DrawImage(MobLayout *o, Item *e)
             vt[2].v = 272.0f;
             vt[3].u = 480.0f;
             vt[3].v = 272.0f;
-            Draw(o, e, vt);
+            Draw(mobLayout, e, vt);
         }
     }
     return r;

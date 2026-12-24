@@ -1,7 +1,7 @@
 extern "C" int DungeonSelect_GetFloor();
 extern "C" int strlen(int);
 
-extern "C" int DungeonSelect_GetFloorName(void)
+extern "C" int DungeonSelect_GetFloorName(void *arg0, int arg1)
 {
     int r0 = DungeonSelect_GetFloor();
     if (r0 == 0) {

@@ -1,6 +1,6 @@
 #include "game/poem_task.h"
 
-extern "C" void PoemTask_SetDone(PoemTask *s)
+extern "C" void PoemTask_SetDone(PoemTask *poemTask)
 {
-    s->finished = 1;
+    poemTask->finished = 1;
 }

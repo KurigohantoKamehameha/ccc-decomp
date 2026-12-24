@@ -3,11 +3,11 @@
 
 extern "C" void MaterialAnim_Relocate(MaterialAnim *);
 
-extern "C" int MaterialAnim_SetData(MaterialAnim *r, MaterialAnimData *k)
+extern "C" int MaterialAnim_SetData(MaterialAnim *materialAnim, MaterialAnimData *materialAnimData)
 {
-    if (!k)
+    if (!materialAnimData)
         return 0;
-    r->data = k;
-    MaterialAnim_Relocate(r);
+    materialAnim->data = materialAnimData;
+    MaterialAnim_Relocate(materialAnim);
     return 1;
 }

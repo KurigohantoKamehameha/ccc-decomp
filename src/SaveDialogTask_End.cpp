@@ -11,8 +11,9 @@ struct S1 {
 extern char g_Pad[];
 extern int Pad_SetEnabled(void *, int, int);
 
-extern int SaveDialogTask_End(S1 *p0)
+extern int SaveDialogTask_End(void *p0Arg)
 {
+    S1 *p0 = (S1 *)p0Arg;
     int new_var;
     int new_var2;
     int new_var3;

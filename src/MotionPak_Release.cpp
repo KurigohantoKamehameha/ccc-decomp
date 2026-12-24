@@ -7,24 +7,24 @@ void func_08988788(void *, int, int, void *, void *, int);
 void File_Free(void *);
 void Mem_Free(void *);
 
-void MotionPak_Release(struct MotionPak *t)
+void MotionPak_Release(MotionPak *motionPak)
 {
-    if (!t)
+    if (!motionPak)
         return;
-    if (t->refCount == 1) {
-        if (((char *)t->motions)) {
+    if (motionPak->refCount == 1) {
+        if (((char *)motionPak->motions)) {
             int i;
-            for (i = 0; i < t->count; i++)
-                ((struct Motion *)((char *)t->motions))[i].data = 0;
-            func_08988788(((char *)t->motions), -1, 8, Motion_Dtor, Heap3_Delete, 0);
-            t->motions = (void *)0;
+            for (i = 0; i < motionPak->count; i++)
+                ((struct Motion *)((char *)motionPak->motions))[i].data = 0;
+            func_08988788(((char *)motionPak->motions), -1, 8, Motion_Dtor, Heap3_Delete, 0);
+            motionPak->motions = (void *)0;
         }
-        if (t->file) {
-            File_Free(*(void **)t->file);
-            Mem_Free(t->file);
+        if (motionPak->file) {
+            File_Free(*(void **)motionPak->file);
+            Mem_Free(motionPak->file);
         }
-        Mem_Free(t);
-    } else if (t->refCount > 1)
-        t->refCount--;
+        Mem_Free(motionPak);
+    } else if (motionPak->refCount > 1)
+        motionPak->refCount--;
 }
 }

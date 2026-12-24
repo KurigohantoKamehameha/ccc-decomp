@@ -57,19 +57,19 @@ struct V {
     }
 };
 
-extern "C" void BgSoundBankList_Reserve(V *v, unsigned n)
+extern "C" void BgSoundBankList_Reserve(void *v, unsigned int n)
 {
-    if (v->capacity() < n) {
-        const unsigned old = v->size();
+    if (((V *)v)->capacity() < n) {
+        const unsigned old = ((V *)v)->size();
         E *t;
-        if (v->start) {
-            t = v->NewCopy(n, v->start, v->finish);
-            if (v->start)
-                Mem_Free(v->start);
+        if (((V *)v)->start) {
+            t = ((V *)v)->NewCopy(n, ((V *)v)->start, ((V *)v)->finish);
+            if (((V *)v)->start)
+                Mem_Free(((V *)v)->start);
         } else
             t = Get(n);
-        v->start = t;
-        v->finish = t + old;
-        v->eos = t + n;
+        ((V *)v)->start = t;
+        ((V *)v)->finish = t + old;
+        ((V *)v)->eos = t + n;
     }
 }

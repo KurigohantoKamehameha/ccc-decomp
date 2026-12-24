@@ -7,38 +7,38 @@ extern "C" void Mob_Update(Mob *);
 extern "C" void Mob_UpdateParts(void *, int, int, int);
 extern "C" void AreaRoute_UpdateStub(AreaRoute *);
 
-extern "C" void AreaRoute_Update(AreaRoute *a)
+extern "C" void AreaRoute_Update(AreaRoute *areaRoute)
 {
-    switch (a->state) {
+    switch (areaRoute->state) {
     case 0:
         if (Pak_PendingCount())
             return;
-        AreaRoute_LoadAssets(a);
-        a->state = 10;
+        AreaRoute_LoadAssets(areaRoute);
+        areaRoute->state = 10;
     case 10:
-        switch (a->step) {
+        switch (areaRoute->step) {
         case 10:
-            Mob_Play(((Mob *)a->mob), -1, 0, 0);
-            a->step = 11;
+            Mob_Play(((Mob *)areaRoute->mob), -1, 0, 0);
+            areaRoute->step = 11;
             break;
         case 11:
             break;
         case 12:
-            Mob_Play(((Mob *)a->mob), -1, 1, 0);
-            a->step = 13;
+            Mob_Play(((Mob *)areaRoute->mob), -1, 1, 0);
+            areaRoute->step = 13;
             break;
         case 13:
-            if (((Mob *)a->mob)->flags & 2) {
-                a->done = 1;
-                a->state = 20;
+            if (((Mob *)areaRoute->mob)->flags & 2) {
+                areaRoute->done = 1;
+                areaRoute->state = 20;
                 return;
             }
             break;
         }
-        Mob_Update(((Mob *)a->mob));
-        Mob_UpdateParts(((Mob *)a->mob)->layout, 0, 0, 0);
-        if (a->step == 11)
-            AreaRoute_UpdateStub(a);
+        Mob_Update(((Mob *)areaRoute->mob));
+        Mob_UpdateParts(((Mob *)areaRoute->mob)->layout, 0, 0, 0);
+        if (areaRoute->step == 11)
+            AreaRoute_UpdateStub(areaRoute);
         break;
     }
 }

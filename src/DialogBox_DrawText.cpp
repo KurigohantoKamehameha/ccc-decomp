@@ -38,7 +38,7 @@ void Text_DrawFormatted(
 void *SkillIcon_Get(void);
 void SkillIcon_RequestFromDialog(void *);
 
-int DialogBox_DrawText(struct MobLayout *a0, struct Sub1 *a1)
+int DialogBox_DrawText(MobLayout *mobLayout, Sub1 *a1)
 {
     struct TextScroll *info = a1->scroll;
     void *p;
@@ -54,14 +54,14 @@ int DialogBox_DrawText(struct MobLayout *a0, struct Sub1 *a1)
                         Text_DrawFormatted(a1->baseX + (float)(x * 2), a1->baseY + (float)(y * 2), a1->baseScaleX,
                             a1->baseScaleY, info->width, info->height, info->fadeSpan << 8, info->charDelay << 8,
                             info->position, info->wrap, a1->data, info->align | 0x40, (unsigned int)a1->u.c.a << 24, 0,
-                            a1->frame, a0->layer, a1->priority, 0, 0);
+                            a1->frame, mobLayout->layer, a1->priority, 0, 0);
                     }
                 }
             }
         }
         Text_DrawFormatted(a1->baseX, a1->baseY, a1->baseScaleX, a1->baseScaleY, info->width, info->height,
             info->fadeSpan << 8, info->charDelay << 8, info->position, info->wrap, a1->data, info->align | 0x80,
-            a1->u.color, 0, a1->frame, a0->layer, a1->priority, 0, 0);
+            a1->u.color, 0, a1->frame, mobLayout->layer, a1->priority, 0, 0);
     } else {
         int lim;
         if (g_DialogTextLayer < g_DialogWindowLayer) {

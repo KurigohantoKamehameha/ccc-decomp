@@ -6,7 +6,7 @@ void sceVfpuMatrix4RotX(struct Mat4 *, struct Mat4 *, float);
 void sceVfpuMatrix4RotZ(struct Mat4 *, struct Mat4 *, float);
 void Vfpu_Mat4Mul(struct Mat4 *, struct Mat4 *, struct Mat4 *);
 
-struct Mat4 *Mat4_RotateYXZ(struct Mat4 *out, struct Mat4 *in, float x, float y, float z)
+Mat4 *Mat4_RotateYXZ(Mat4 *out, Mat4 *in, float x, float y, float z)
 {
     struct Mat4 mx, my, mz, t1, t2;
     sceVfpuMatrix4RotY(&my, 0, y);

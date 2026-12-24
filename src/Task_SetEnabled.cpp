@@ -1,3 +1,4 @@
+struct Bpt;
 struct E8 {
     int a;
     unsigned char b;
@@ -9,8 +10,9 @@ struct O {
     E8 e[2];
 };
 
-extern "C" void Task_SetEnabled(O *o, unsigned char v)
+extern "C" void Task_SetEnabled(Bpt *bpt, unsigned char v)
 {
+    O *o = (O *)bpt;
     int i;
     for (i = 0; i < 2; i++)
         o->e[i].b = v;

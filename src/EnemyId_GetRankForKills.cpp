@@ -1,5 +1,6 @@
 extern "C" {
-typedef struct {
+typedef struct Param
+{
     char p[0x32];
     short v[9];
     char q[0x14];

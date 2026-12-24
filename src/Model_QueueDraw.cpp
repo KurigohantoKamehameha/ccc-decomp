@@ -14,7 +14,7 @@ void sceGuSetMatrix(int, void *);
 void sceGuCallMode(int);
 void sceGuCallList(void *);
 
-void Model_QueueDraw(struct Model *a0)
+void Model_QueueDraw(Model *a0)
 {
     int i;
     unsigned int *p;

@@ -17,8 +17,9 @@ struct O {
 extern unsigned char g_PlayerHouguStarted;
 int Chara_GetSkill(int, int, int, void *);
 
-unsigned char Battle_PlayerCanUseHougu(struct O *o)
+unsigned char Battle_PlayerCanUseHougu(void *oArg)
 {
+    O *o = (O *)oArg;
     int r;
     g_PlayerHouguStarted = 0;
     r = 0;

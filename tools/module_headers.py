@@ -154,16 +154,21 @@ class Scan:
         self.rows = matches.load()
         self.tags = tags()
         self.vecs = {t for t, (k, h) in self.tags.items() if h.startswith('vec') or h == 'mat4_axes.h'}
-        self.names = {}
+        self.names, seen = {}, set()
         for p, r in self.rows.items():
             n = os.path.basename(p).rsplit('.', 1)[0]
             if readability.is_game(p, r[0]) and re.match(r'[A-Z]\w*_\w', n):
                 self.names[n] = p
+                for m in re.finditer(r'(?m)^(struct|union)(?: __attribute__\(\(.*?\)\)\))? ([A-Z]\w{3,})[^;(\n]*\{', open(ROOT + '/' + p).read()):
+                    if m[2] not in self.tags and re.search('[a-z]', m[2]):
+                        seen.add((m[2], m[1]))
+        self.private = {n for n, _ in seen}
+        self.tags.update({n: (k, '') for n, k in sorted(seen)})
         self.libs = {os.path.basename(p).rsplit('.', 1)[0] for p, r in self.rows.items() if not readability.is_game(p, r[0])}
         self.libs = {n for n in self.libs if not n.startswith(('func_', 'D_', '__'))}
 
     def shared(self, t):
-        return t.endswith('*') and base(t) in self.tags
+        return t.endswith('*') and base(t) in self.tags and base(t) not in self.private
 
     def known(self, t):
         if t.startswith('fp:'):
@@ -178,26 +183,29 @@ class Scan:
         if own and not own.endswith('*') and own not in ('int', 'unsigned int'):
             return own
         ptr = collections.Counter({t: n for t, n in votes.items() if t.endswith('*')})
-        if own and own.endswith('*'):
-            ptr[own] += 1
-        if not ptr:
-            return own or (votes.most_common(1)[0][0] if votes else 'int')
-        const = 'const ' if any(t.startswith('const ') for t in ptr) else ''
         named = collections.Counter()
         for t, n in ptr.items():
             if self.shared(t):
                 named[base(t) + ' ' + '*' * t.count('*')] += n
-        if own and self.shared(own) and base(own) not in self.vecs:
-            return own
+        plain = {t.replace('const ', '') for t in ptr if self.known(t) and base(t) != 'void'}
+        if own and not own.endswith('*'):
+            if not named or sum(named.values()) <= sum(n for t, n in votes.items() if not t.endswith('*')):
+                return own
+        if own and own.endswith('*'):
+            ptr[own] += 1
+            if own.startswith('const char ') or self.shared(own):
+                return own
+            if not named and self.known(own) and base(own) != 'void':
+                return own
+        if not ptr:
+            return own or (votes.most_common(1)[0][0] if votes else 'int')
+        const = 'const ' if any(t.startswith('const ') for t in ptr) else ''
         if named:
             if len(named) > 1 and all(base(t) in self.vecs for t in named):
                 return const + 'void *'
-            top = named.most_common(1)[0][0]
-            return const + top
-        plain = [(n, t) for t, n in ptr.items() if self.known(t) and base(t) != 'void']
-        kinds = {base(t) for _, t in plain}
-        if len(kinds) == 1 and not any(not self.known(t) for t in ptr):
-            return const + max(plain)[1].replace('const ', '')
+            return const + named.most_common(1)[0][0]
+        if len(plain) == 1:
+            return const + plain.pop()
         return const + 'void *'
 
 
@@ -228,14 +236,17 @@ def collect(sc):
 def signature(sc, name, votes, own):
     known = [v for v in votes if v[1] is not None]
     n = len(own[1]) if own else (collections.Counter(len(v[1]) for v in known).most_common(1)[0][0] if known else 0)
+    have = n
+    if own and known:
+        n = max(n, min(len(v[1]) for v in known))
     out, used = [], set()
     for i in range(n):
         c = collections.Counter(v[1][i][0] for v in known if i < len(v[1]))
-        t = sc.pick(c, own[1][i][0] if own else None)
-        names = [own[1][i][1]] if own else []
-        names += [v[1][i][1] for v in known if i < len(v[1])]
+        t = sc.pick(c, own[1][i][0] if i < have and own else None)
+        names = [own[1][i][1]] if own and i < have else []
+        names += [v[1][i][1] for v in known if i < len(v[1])] if not own or i >= have else []
         names = [x for x in names if len(x) > 2 and not re.match(r'(arg|param|p|a|unk|temp)_?\d+$', x)]
-        nice = names[0] if names else (camel(base(t)) if sc.shared(t) and base(t) not in sc.vecs else (own[1][i][1] if own else ''))
+        nice = names[0] if names else (camel(base(t)) if sc.shared(t) and base(t) not in sc.vecs else (own[1][i][1] if own and i < have else 'arg%d' % i if own else ''))
         while nice in used:
             nice += '2'
         if nice:
@@ -281,6 +292,13 @@ def forwards(sc_tags, ps, ret, text):
     return out
 
 
+def nice_name(t, old, text):
+    for n in (camel(base(t)) if base(t) not in PRIM and not re.match('Vec|Pos|Mat', t) else '', old + 'Arg', old + 'Param'):
+        if n and n != old and not re.search(r'\b%s\b' % n, text):
+            return n
+    return old + '_'
+
+
 def def_job(job):
     name, path, flags, sig, own, tg = job
     ret, ps, void = sig
@@ -288,19 +306,27 @@ def def_job(job):
     m = re.search(HEAD % re.escape(name) + r'(?=\{)', text)
     if not m:
         return name, None, None
+    if not void and [ret, ps] == [own[0], own[1]]:
+        return name, [ret, ps], ''
     a, b = body_of(text, m.start())
     body = text[a:b]
     ownret, ownps = own
     plan = []
 
     def add(r, types, nice, casts, b0):
-        ps2, b1 = [], b0
+        ps2, b1, local = [], b0, ''
         for (t, n), (ot, on) in zip(types, ownps):
             new = n if nice and n and (n == on or not re.search(r'\b%s\b' % n, text)) else on
-            if on:
+            if on and casts == 2 and t != ot:
+                new = nice_name(t, on, text)
+                local += '    %s = (%s)%s;\n' % (join(ot, on), ot, new)
+            elif on:
                 repl = '((%s)%s)' % (ot, new) if casts and t != ot else new
                 b1 = re.sub(r'(?<!->)(?<!\.)\b%s\b' % re.escape(on), repl, b1)
             ps2.append([t, new or n])
+        ps2 += [list(x) for x in types[len(ownps):]] if nice else []
+        b1 = re.sub(r'(?<=[(,=!&] )\((\([\w *]+\)\w+)\)(?=[,;)])|(?<=[(])\((\([\w *]+\)\w+)\)(?=[,)])', lambda m: m[1] or m[2], b1)
+        b1 = b1.replace('{\n', '{\n' + local, 1) if local else b1
         if r and b1:
             plan.append((r, ps2, b1))
     vb = voidify(body) if void else None
@@ -309,6 +335,7 @@ def def_job(job):
         if not b0:
             continue
         add(r, ps, True, False, b0)
+        add(r, ps, True, 2, b0)
         add(r, ps, True, True, b0)
         add(r, same, False, False, b0)
         add(r, same, False, True, b0)
@@ -341,6 +368,8 @@ def def_job(job):
 
 def module_of(name, sc):
     if name in sc.names:
+        return name.split('_')[0]
+    if re.match(r'[A-Z][a-z]\w*_\w', name) and not name.startswith('Vfpu_'):
         return name.split('_')[0]
     if name.startswith('Vfpu_') or name.startswith('sceVfpu'):
         return 'Vfpu'

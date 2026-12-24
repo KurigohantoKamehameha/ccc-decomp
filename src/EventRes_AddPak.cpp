@@ -1,16 +1,16 @@
 #include "game/event_res.h"
 
 extern "C" {
-void EventRes_AddPak(struct EventRes *o, int a, int b)
+void EventRes_AddPak(EventRes *eventRes, EventLoadList *eventLoadList, int b)
 {
     int i;
-    int n = o->pakCount;
+    int n = eventRes->pakCount;
     if (n < 15) {
         for (i = 0; i < 15; i++) {
-            if (o->paks[i].handle == 0) {
-                o->paks[i].handle = a;
-                o->paks[i].id = b;
-                o->pakCount = n + 1;
+            if (eventRes->paks[i].handle == 0) {
+                eventRes->paks[i].handle = (int)eventLoadList;
+                eventRes->paks[i].id = b;
+                eventRes->pakCount = n + 1;
                 break;
             }
         }

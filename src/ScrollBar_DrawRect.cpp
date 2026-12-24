@@ -1,7 +1,8 @@
 #include "game/scroll_bar.h"
 
 extern "C" {
-typedef struct {
+typedef struct Vertex
+{
     int f0, f4, color;
     float x, y, z;
 } Vertex;

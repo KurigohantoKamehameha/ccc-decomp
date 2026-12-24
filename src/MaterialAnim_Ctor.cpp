@@ -1,9 +1,9 @@
 #include "game/material_anim.h"
 
-extern "C" MaterialAnim *MaterialAnim_Ctor(MaterialAnim *f)
+extern "C" MaterialAnim *MaterialAnim_Ctor(MaterialAnim *materialAnim)
 {
-    f->data = 0;
-    f->f4 = -1;
-    f->flags = 0;
-    return f;
+    materialAnim->data = 0;
+    materialAnim->f4 = -1;
+    materialAnim->flags = 0;
+    return materialAnim;
 }

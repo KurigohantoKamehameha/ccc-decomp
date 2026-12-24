@@ -3,7 +3,8 @@ struct S {
     char v[4];
 };
 
-extern "C" void *BattleEffectPaths_GetVsPak(S *s)
+extern "C" void *BattleEffectPaths_GetVsPak(void *sArg)
 {
+    S *s = (S *)sArg;
     return s->v;
 }

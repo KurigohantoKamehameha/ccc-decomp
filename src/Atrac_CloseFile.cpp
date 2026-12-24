@@ -1,3 +1,4 @@
+struct Atrac;
 struct S {
     char pad[0x34];
     void *binder;
@@ -13,8 +14,9 @@ template <class T> struct R {
     R(T *q) : p(q) {}
 };
 
-extern "C" void Atrac_CloseFile(S *s)
+extern "C" void Atrac_CloseFile(Atrac *atrac)
 {
+    S *s = (S *)atrac;
     if (!s->memFile) {
         R<S> r(s);
         File_WaitClose(r.p->binder);

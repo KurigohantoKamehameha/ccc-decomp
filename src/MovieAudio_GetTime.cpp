@@ -11,10 +11,11 @@ struct S3 {
     int value;
 };
 
-extern "C" int MovieAudio_GetTime(MovieAudio *p0, S3 *p1)
+extern "C" int MovieAudio_GetTime(MovieAudio *movieAudio, int *p1Arg)
 {
+    S3 *p1 = (S3 *)p1Arg;
     int ret;
-    p1->value = ((S2 *)p0->times)->times[p0->readIndex];
+    p1->value = ((S2 *)movieAudio->times)->times[movieAudio->readIndex];
     ret = 0x0;
     return ret;
 }

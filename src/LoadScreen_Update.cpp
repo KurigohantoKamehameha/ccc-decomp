@@ -1,7 +1,8 @@
 #include "game/load_screen.h"
 
 extern "C" {
-typedef struct {
+typedef struct Entry
+{
     int f0;
     void *ptr;
 } Entry;

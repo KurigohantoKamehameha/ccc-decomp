@@ -13,7 +13,7 @@ static inline int HasUnit(BattleUnit **units, int i)
     return units[i] != 0;
 }
 
-int Battle_GetPairVoice(Battle *battle)
+int Battle_GetPairVoice(Battle *battle, int arg1)
 {
     int result = -1;
     int kind[2], character[2];

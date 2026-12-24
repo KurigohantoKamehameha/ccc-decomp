@@ -47,8 +47,7 @@ inline void Nrm(Vec3WA &o, const Vec3WA &a)
     Copy(o, r);
 }
 
-extern "C" int Geom_SphereVsFrustumFace(
-    Vec3Copy *out, const Vec3WA *a, const Vec3WA *tri, Vec3WA *n, float radius, int num)
+extern "C" int Geom_SphereVsFrustumFace(Vec3Copy *out, const Vec3WA *a, const Vec3WA *tri, Vec3WA *n, float radius, int num)
 {
     Vec3WA dir, hit, pt, st, c, e, f, q;
     float d = -(n->x * tri->x + n->y * tri->y + n->z * tri->z);

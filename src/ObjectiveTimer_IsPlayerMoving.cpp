@@ -4,7 +4,6 @@ extern "C" {
 extern int g_GameState;
 
 unsigned int ObjectiveTimer_IsPlayerMoving(void)
-
 {
     int iVar1;
 

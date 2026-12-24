@@ -1,5 +1,6 @@
 #include "game/vec.h"
 #include "game/particle.h"
+struct Emitter;
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -29,13 +30,13 @@ void Mat4_TransformPoint(Vec3 *, Vec3 *, Mat *);
 void Vfpu_Vec3Scale(Vec3 *, Vec3 *, float);
 void EffectScreen_DrawKind9(Spr *);
 
-void Particle_DrawKind9(Particle *o, Node *n)
+void Particle_DrawKind9(Particle *o, Emitter *emitter, int arg2)
 {
     Spr d;
     float x = 0.0f, y = x, z = y;
-    if (o && n) {
+    if (o && (Node *)emitter) {
         Node *p = ParticlePool_GetMatrix(o->node);
-        if (!(n->flags & 0x10)) {
+        if (!(((Node *)emitter)->flags & 0x10)) {
             Mat a, m, b;
             Vec3 v;
             float s;

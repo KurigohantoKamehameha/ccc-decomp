@@ -7,16 +7,16 @@ extern "C" {
 extern char TriggerUse_vtable[1];
 extern int g_TriggerUse;
 
-void TriggerUse_Dtor(TriggerUse *o, int f)
+void TriggerUse_Dtor(TriggerUse *triggerUse, int f)
 {
-    if (o) {
-        o->vtable = TriggerUse_vtable;
-        TriggerUse_ReleasePack(o);
+    if (triggerUse) {
+        triggerUse->vtable = TriggerUse_vtable;
+        TriggerUse_ReleasePack(triggerUse);
         g_TriggerUse = 0;
         g_GameState.flags &= ~GAME_SCREEN_OPEN;
-        Task_Dtor(o, 0);
+        Task_Dtor(triggerUse, 0);
         if (f & 1)
-            Mem_Free(o);
+            Mem_Free(triggerUse);
     }
 }
 }

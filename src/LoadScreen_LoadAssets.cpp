@@ -7,7 +7,8 @@ extern char s_interface_cmn_i_load_txb[1];
 extern char s_interface_cmn_i_load_dat[1];
 extern char s_interface_cmn_i_load_mob[1];
 
-typedef struct {
+typedef struct LoadingMob
+{
     unsigned int flags;
     char pad04[0x18];
     unsigned int *animation;
@@ -21,7 +22,6 @@ extern int Mob_SetPriority(...);
 extern int Mob_MoveRootParts(...);
 
 void LoadScreen_LoadAssets(void)
-
 {
     int layoutId;
     void *resource;

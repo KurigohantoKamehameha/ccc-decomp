@@ -5,15 +5,15 @@ extern "C" {
 void LoadScreen_SetMode(int);
 extern char D_089BC030[1], D_089BC044[1];
 
-void HuntingGet_RequestPack(HuntingGet *o)
+void HuntingGet_RequestPack(HuntingGet *huntingGet)
 {
-    o->phase = 0;
-    o->step = 10;
+    huntingGet->phase = 0;
+    huntingGet->step = 10;
     LoadScreen_SetMode(0);
-    if (o->state < 2) {
-        if (o->state >= 0)
+    if (huntingGet->state < 2) {
+        if (huntingGet->state >= 0)
             Pak_Request(D_089BC030, 0, -1, 0, 0);
-    } else if (o->state < 4)
+    } else if (huntingGet->state < 4)
         Pak_Request(D_089BC044, 0, -1, 0, 0);
 }
 }

@@ -15,9 +15,9 @@ struct B {
     struct A *a;
 };
 
-void MaterialAnim_FindKey(struct MaterialAnim *o, int i, float t, struct MaterialKey **out)
+void MaterialAnim_FindKey(MaterialAnim *materialAnim, int i, float t, MaterialKey **out)
 {
-    struct A *a = &((struct B *)o->data)->a[i];
+    struct A *a = &((struct B *)materialAnim->data)->a[i];
     int j;
     struct MaterialKey *k;
     if (!a)

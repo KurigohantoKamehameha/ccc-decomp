@@ -2,8 +2,8 @@
 
 extern "C" void Game_SetSuspended(int);
 
-extern "C" void InstallNotice_Close(InstallNotice *p)
+extern "C" void InstallNotice_Close(InstallNotice *installNotice)
 {
-    p->state = 0;
+    installNotice->state = 0;
     Game_SetSuspended(0);
 }

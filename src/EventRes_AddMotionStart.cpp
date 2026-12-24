@@ -7,14 +7,14 @@ struct T2 {
     int n;
 };
 
-extern "C" void EventRes_AddMotionStart(struct T2 *s, int a, int b, int c, unsigned char d)
+extern "C" void EventRes_AddMotionStart(T2 *eventRes, int a, int b, int c, unsigned char d)
 {
-    int n = s->n;
+    int n = eventRes->n;
     if (n < 15) {
-        s->e[n].actorId = a;
-        s->e[n].slot = b;
-        s->e[n].motionId = c;
-        s->e[n].loop = d;
-        s->n = n + 1;
+        eventRes->e[n].actorId = a;
+        eventRes->e[n].slot = b;
+        eventRes->e[n].motionId = c;
+        eventRes->e[n].loop = d;
+        eventRes->n = n + 1;
     }
 }

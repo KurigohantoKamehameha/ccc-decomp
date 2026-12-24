@@ -1,3 +1,4 @@
+struct BattleHud;
 extern "C" {
 
 struct Counter;
@@ -23,7 +24,7 @@ static inline void Clamp(int &value, const int &low, const int &high)
         value = high;
 }
 
-void BattleHud_SetResultLevels(Counter *counter, int first, int second)
+void BattleHud_SetResultLevels(BattleHud *counter, int first, int second)
 {
     Clamp(first, 0, 99);
     Clamp(second, 0, 99);
@@ -32,7 +33,7 @@ void BattleHud_SetResultLevels(Counter *counter, int first, int second)
     labels.secondOnes = g_ResultPartNames.pairs.secondOnes;
     labels.firstTens = g_ResultPartNames.pairs.firstTens;
     labels.firstOnes = g_ResultPartNames.pairs.firstOnes;
-    BattleHud_SetTwoDigits(counter, first, labels.firstTens, labels.firstOnes);
-    BattleHud_SetTwoDigits(counter, second, labels.secondTens, labels.secondOnes);
+    BattleHud_SetTwoDigits((Counter *)counter, first, labels.firstTens, labels.firstOnes);
+    BattleHud_SetTwoDigits((Counter *)counter, second, labels.secondTens, labels.secondOnes);
 }
 }

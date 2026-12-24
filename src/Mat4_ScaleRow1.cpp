@@ -10,8 +10,9 @@ struct S1 {
     float m13;
 };
 
-extern "C" Mat4 *Mat4_ScaleRow1(Mat4 *p0, S1 *p1, float x0)
+extern "C" Mat4 *Mat4_ScaleRow1(Mat4 *p0, const void *p1Arg, float x0)
 {
+    S1 *p1 = (S1 *)p1Arg;
     p0->m[4] = (p1->m10 * x0);
     p0->m[5] = (p1->m11 * x0);
     p0->m[6] = (p1->m12 * x0);

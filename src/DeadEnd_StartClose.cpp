@@ -7,7 +7,7 @@ struct V {
 
 extern "C" void DeadEnd_SetParam(void *, struct V *);
 
-extern "C" void DeadEnd_StartClose(struct DeadEnd *end)
+extern "C" void DeadEnd_StartClose(DeadEnd *end)
 {
     struct V t;
     t.v = 0;

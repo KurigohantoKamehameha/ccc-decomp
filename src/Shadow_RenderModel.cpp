@@ -165,7 +165,7 @@ void Model_DrawMesh(void *, void *);
 void Shadow_RenderModelStub(Camera *);
 }
 
-extern "C" void Shadow_RenderModel(Shadow *r, Mx *m, unsigned color)
+extern "C" void Shadow_RenderModel(Shadow *r, Mx *m, unsigned int color)
 {
     Vec3WA t;
     Vec3WA *pt = &t;

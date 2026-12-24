@@ -9,16 +9,17 @@ struct TT {
     int b;
 };
 
-extern int Script_AttachFile(struct Script *s, struct TT *t)
+extern int Script_AttachFile(Script *script, int *tArg)
 {
+    TT *t = (TT *)tArg;
     int *new_var2;
     volatile unsigned long new_var5;
     struct Script *new_var3;
     struct Script *new_var;
     struct Script *new_var4;
     int new_var6;
-    s->owner = s;
-    new_var = s;
+    script->owner = script;
+    new_var = script;
     new_var->base = (char *)t;
     new_var2 = &t->a;
     new_var5 = 0;

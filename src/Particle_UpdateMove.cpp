@@ -37,44 +37,44 @@ static __inline int Flip(Emitter *p)
     return ((unsigned)(p->flags & 0x10)) >> 4;
 }
 
-void Particle_UpdateMove(O *o, Emitter *p)
+void Particle_UpdateMove(void *o, Emitter *p)
 {
     Vec3 v;
     Vec3 d;
     float dt = EffectTime_GetParticleStep();
     int flip = Flip(p);
-    if (o->flags & 4) {
-        o->state &= ~0x40;
+    if (((O *)o)->flags & 4) {
+        ((O *)o)->state &= ~0x40;
         return;
     }
     {
         float s, r, k;
-        o->previousPosition = o->pos;
-        r = o->forceStrength;
-        s = o->speed;
-        int c = KeyAnim_IsFlag4(o->forceAnim);
-        int f = o->state;
+        ((O *)o)->previousPosition = ((O *)o)->pos;
+        r = ((O *)o)->forceStrength;
+        s = ((O *)o)->speed;
+        int c = KeyAnim_IsFlag4(((O *)o)->forceAnim);
+        int f = ((O *)o)->state;
         if (!c)
             r = dt * r;
         k = p->gravity;
         if (dt != 1.0f)
             s = dt * s;
         if (f & 0x20)
-            v = o->velocity;
+            v = ((O *)o)->velocity;
         else if (s != 0.0f)
-            Vfpu_Vec3Scale(&v, &o->velocity, s);
+            Vfpu_Vec3Scale(&v, &((O *)o)->velocity, s);
         else
             sceVfpuMemset(&v, 0, sizeof(Vec3));
         if (r != 0.0f) {
             switch (ForceKeys_GetKind(p->forceKeys)) {
             case 0:
-                Particle_GetForceWorld(o, &d, r);
+                Particle_GetForceWorld((O *)o, &d, r);
                 break;
             case 1:
-                Particle_GetForceLocal(o, &d, r);
+                Particle_GetForceLocal((O *)o, &d, r);
                 break;
             case 2:
-                Particle_GetForceRotated(o, &d, r);
+                Particle_GetForceRotated((O *)o, &d, r);
                 break;
             }
             if (flip)
@@ -83,19 +83,19 @@ void Particle_UpdateMove(O *o, Emitter *p)
         }
         if (k != 0.0f) {
             float de = EffectTime_GetParticleStep();
-            float ca = o->time;
-            int fl = o->state;
+            float ca = ((O *)o)->time;
+            int fl = ((O *)o)->state;
             float bb = ca + de;
             float y = v.y;
             if (bb != ca)
-                o->fallSpeed = func_08994908(o->fallSpeed, k * fabs(bb - ca));
+                ((O *)o)->fallSpeed = func_08994908(((O *)o)->fallSpeed, k * fabs(bb - ca));
             if (!(fl & 0x80))
-                v.y = y + o->fallSpeed * dt;
+                v.y = y + ((O *)o)->fallSpeed * dt;
             else
                 v.y = y - dt * k;
         }
         if (s != 0.0f || r != 0.0f || k != 0.0f)
-            Vfpu_Vec3Add(&o->pos, &o->pos, &v);
+            Vfpu_Vec3Add(&((O *)o)->pos, &((O *)o)->pos, &v);
     }
 }
 }

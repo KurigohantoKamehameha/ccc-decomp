@@ -16,10 +16,10 @@ struct P2 {
     char *b;
 };
 
-extern "C" int Mob_GetTrackLength(Mob *o, MobAnim *h, int k)
+extern "C" int Mob_GetTrackLength(Mob *o, MobAnim *mobAnim, int k)
 {
-    int fl = h->flags & 2;
-    P2 *p = &((P2 *)h->tracks)[k];
+    int fl = mobAnim->flags & 2;
+    P2 *p = &((P2 *)mobAnim->tracks)[k];
     char *b = p->b;
     int a = p->a;
     if (fl)

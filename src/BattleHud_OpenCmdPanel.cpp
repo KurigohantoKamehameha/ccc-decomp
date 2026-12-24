@@ -21,8 +21,7 @@ extern "C" {
 void Battle_PlayTurnVoice(Battle *);
 }
 
-extern "C" void BattleHud_OpenCmdPanel(
-    BattleHud *hud, int kind, unsigned char restart, unsigned char skip, unsigned char on)
+extern "C" void BattleHud_OpenCmdPanel(BattleHud *hud, int kind, unsigned char restart, unsigned char skip, unsigned char on)
 {
     Battle *b = Battle_Get();
     if (b) {

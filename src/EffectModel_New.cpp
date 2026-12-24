@@ -57,15 +57,15 @@ inline Model *NewTaggedModel()
     return r;
 }
 
-extern "C" EffectModel *EffectModel_New(EffectModel *h, void *data, int size, unsigned char tagged)
+extern "C" EffectModel *EffectModel_New(EffectModel *effectModel, void *data, int size, unsigned char tagged)
 {
-    if (!h) {
-        h = (EffectModel *)EffectHeap_New(0x14);
-        h->model = 0;
-        h->motion = 0;
-        h->uvAnim = 0;
-        h->visible = 0;
-        h->isClone = 0;
+    if (!effectModel) {
+        effectModel = (EffectModel *)EffectHeap_New(0x14);
+        effectModel->model = 0;
+        effectModel->motion = 0;
+        effectModel->uvAnim = 0;
+        effectModel->visible = 0;
+        effectModel->isClone = 0;
     }
     Model *m;
     if (tagged)
@@ -79,7 +79,7 @@ extern "C" EffectModel *EffectModel_New(EffectModel *h, void *data, int size, un
         Model_CreateInstanceData(m, tagged);
         m->size = size;
         sceKernelDcacheWritebackRange(m->data, size);
-        h->model = m;
+        effectModel->model = m;
     }
-    return h;
+    return effectModel;
 }

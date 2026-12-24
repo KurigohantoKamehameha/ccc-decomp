@@ -11,18 +11,18 @@ struct S3 {
     int value;
 };
 
-extern "C" void EffectTexture_GetSize(EffectTexture *p0, S2 *p1, S3 *p2)
+extern "C" void EffectTexture_GetSize(EffectTexture *effectTexture, int *p1, int *p2)
 {
-    if (p0 == 0) {
+    if (effectTexture == 0) {
         return;
     }
-    if (p1 == 0) {
+    if (((S2 *)p1) == 0) {
         return;
     }
-    if (p2 == 0) {
+    if (((S3 *)p2) == 0) {
         return;
     }
-    p1->value = p0->width;
-    p2->value = p0->height;
+    ((S2 *)p1)->value = effectTexture->width;
+    ((S3 *)p2)->value = effectTexture->height;
     return;
 }

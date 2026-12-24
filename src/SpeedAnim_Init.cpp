@@ -7,16 +7,16 @@ float Random_FloatHalf(void);
 float SpeedKeys_GetRandom(int);
 void KeyAnim_CheckKeys(struct SpeedKeyAnim *, int, int);
 
-void SpeedAnim_Init(struct SpeedKeyAnim *o, int k)
+void SpeedAnim_Init(SpeedKeyAnim *speedKeyAnim, int k)
 {
-    KeyAnim_Clear(o);
+    KeyAnim_Clear(speedKeyAnim);
     if (k) {
         struct FloatKey *p = KeyAnim_GetKey(k, 0xC, 0);
         float f = Random_FloatHalf();
         float v = 1.0f - f * SpeedKeys_GetRandom(k);
-        o->speed = v;
-        o->baseSpeed = p->value * v;
-        KeyAnim_CheckKeys(o, k, 0xC);
+        speedKeyAnim->speed = v;
+        speedKeyAnim->baseSpeed = p->value * v;
+        KeyAnim_CheckKeys(speedKeyAnim, k, 0xC);
     }
 }
 }

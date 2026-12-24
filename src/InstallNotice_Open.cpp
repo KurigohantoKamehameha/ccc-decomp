@@ -3,11 +3,11 @@
 #include "game/install_notice.h"
 extern "C" void Game_SetSuspended(int);
 
-extern "C" void InstallNotice_Open(InstallNotice *o, int skip)
+extern "C" void InstallNotice_Open(InstallNotice *installNotice, int skip)
 {
     if (!skip)
-        Surface_SetResource(((char *)&o->surface), 0x1340059);
-    o->state = 1;
+        Surface_SetResource(((char *)&installNotice->surface), 0x1340059);
+    installNotice->state = 1;
     Game_SetSuspended(1);
     Se_Play(7);
 }

@@ -7,7 +7,7 @@ void sceGuBlendFunc(int op, int src, int dst, int srcfix, int dstfix);
 void sceGuColor(int color);
 void ScreenFx_DrawRect(int dst, int dstw, int src, int srcw, Rect *to, Rect *from);
 
-void ScreenFx_DrawZoom(ScreenBuffers *b, int alpha, float scale)
+void ScreenFx_DrawZoom(ScreenBuffers *screenBuffers, int alpha, float scale)
 {
     Rect from;
     Rect to;
@@ -29,7 +29,7 @@ void ScreenFx_DrawZoom(ScreenBuffers *b, int alpha, float scale)
     to.y = 136.0f - hh;
     to.w = hw + 240.0f;
     to.h = hh + 136.0f;
-    ScreenFx_DrawRect((int)b->frame, 0x200, b->shownOffset, 0x200, &to, &from);
+    ScreenFx_DrawRect((int)screenBuffers->frame, 0x200, screenBuffers->shownOffset, 0x200, &to, &from);
     sceGuSetStatus(9, 0);
     sceGuSetStatus(4, 0);
 }

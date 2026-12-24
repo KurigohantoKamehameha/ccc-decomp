@@ -2,7 +2,7 @@
 #include "game/bpt.h"
 extern "C" char Bpt_vtable[1];
 
-extern "C" void Bpt_Dtor(struct Bpt *bpt, int f)
+extern "C" void Bpt_Dtor(Bpt *bpt, int f)
 {
     if (bpt) {
         bpt->vtable = Bpt_vtable;

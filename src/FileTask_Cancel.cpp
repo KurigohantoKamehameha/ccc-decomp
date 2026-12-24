@@ -2,14 +2,14 @@
 
 extern "C" void FileTask_Remove(FileTask *);
 
-extern "C" int FileTask_Cancel(FileTask *f)
+extern "C" int FileTask_Cancel(FileTask *fileTask)
 {
-    if (f) {
-        if (f->state != 0x32 && f->state != 0x33) {
-            if (f->state == 0x14)
-                f->state = 0x32;
+    if (fileTask) {
+        if (fileTask->state != 0x32 && fileTask->state != 0x33) {
+            if (fileTask->state == 0x14)
+                fileTask->state = 0x32;
             else
-                FileTask_Remove(f);
+                FileTask_Remove(fileTask);
             return 1;
         }
     }

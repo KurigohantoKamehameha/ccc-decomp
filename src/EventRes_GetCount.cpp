@@ -1,28 +1,28 @@
 #include "game/event_res.h"
 
 extern "C" {
-int EventRes_GetCount(EventRes *o, unsigned int kind)
+int EventRes_GetCount(EventRes *eventRes, unsigned int kind)
 {
     int r = 0;
     switch (kind) {
     case 8:
-        return o->pakCount;
+        return eventRes->pakCount;
     case 0:
-        return o->modelCount;
+        return eventRes->modelCount;
     case 1:
-        return o->textureCount;
+        return eventRes->textureCount;
     case 2:
-        return o->pictureCount;
+        return eventRes->pictureCount;
     case 3:
-        return o->motionCount;
+        return eventRes->motionCount;
     case 4:
-        return o->effectFileCount;
+        return eventRes->effectFileCount;
     case 5:
-        return o->soundBankCount;
+        return eventRes->soundBankCount;
     case 6:
-        return o->camBankCount;
+        return eventRes->camBankCount;
     case 7:
-        r = o->actorCount;
+        r = eventRes->actorCount;
         break;
     }
     return r;

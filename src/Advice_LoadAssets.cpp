@@ -3,7 +3,8 @@
 #include "game/advice.h"
 
 extern "C" {
-typedef struct {
+typedef struct Task
+{
     char pad[0x1C];
     int *mode;
 } Task;

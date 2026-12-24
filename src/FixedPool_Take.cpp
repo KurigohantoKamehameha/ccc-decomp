@@ -9,8 +9,9 @@ struct P {
     DListNode *first;
 };
 
-extern "C" void *FixedPool_Take(P *p)
+extern "C" void *FixedPool_Take(void *pArg)
 {
+    P *p = (P *)pArg;
     if (p != 0 && p->first != (DListNode *)&p->s8) {
         DListNode *n = p->first;
         void *d = n->data;

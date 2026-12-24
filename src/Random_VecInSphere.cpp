@@ -11,9 +11,9 @@ void Random_VecInBox(Vec3 *, Vec3 *);
 float Vec3_LengthSq(Vec3 *);
 float Random_Float01(void);
 
-void Random_VecInSphere(Vec3 *out, RandBox *in)
+void Random_VecInSphere(Vec3 *out, float *in)
 {
-    float r = in->radius;
+    float r = ((RandBox *)in)->radius;
     float d = r * 2.0f;
     Vec3 box;
     float r2;
@@ -24,6 +24,6 @@ void Random_VecInSphere(Vec3 *out, RandBox *in)
     do {
         Random_VecInBox(out, &box);
     } while (Vec3_LengthSq(out) > r2);
-    out->y = Random_Float01() * in->height;
+    out->y = Random_Float01() * ((RandBox *)in)->height;
 }
 }

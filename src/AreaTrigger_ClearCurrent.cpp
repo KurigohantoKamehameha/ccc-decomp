@@ -5,7 +5,7 @@ extern "C" int g_TriggerLastId;
 extern "C" int g_TriggerScriptValue;
 extern "C" int g_TriggerScripts;
 
-extern "C" void AreaTrigger_ClearCurrent(void)
+extern "C" void AreaTrigger_ClearCurrent(int arg0, int arg1, int arg2, int arg3)
 {
     g_TriggerCurrent = 0;
     g_TriggerLeaveScript = 0;

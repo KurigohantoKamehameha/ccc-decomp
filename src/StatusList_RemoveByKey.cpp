@@ -5,7 +5,7 @@ int StatusList_Remove(int);
 extern int g_StatusPool;
 extern int g_StatusList;
 
-void StatusList_RemoveByKey(int arg0)
+void StatusList_RemoveByKey(int arg0, int arg1, int arg2, int arg3)
 {
     int *temp_a0;
     void *var_s1;

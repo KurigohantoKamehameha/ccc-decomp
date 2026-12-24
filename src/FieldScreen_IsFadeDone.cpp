@@ -3,7 +3,7 @@ extern "C" {
 #endif
 int Field_GetScript(void);
 
-int FieldScreen_IsFadeDone(void)
+int FieldScreen_IsFadeDone(int arg0, int arg1, int arg2, int arg3)
 {
     int temp_v0;
     void *temp_a0;

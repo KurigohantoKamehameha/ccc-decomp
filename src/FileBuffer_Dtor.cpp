@@ -2,13 +2,13 @@
 #include "game/funcs.h"
 extern "C" char FileBuffer_vtable[];
 
-extern "C" void FileBuffer_Dtor(FileBuffer *h, int flag)
+extern "C" void FileBuffer_Dtor(FileBuffer *fileBuffer, int flag)
 {
-    if (h) {
-        h->vtable = FileBuffer_vtable;
-        h->data = 0;
-        h->f4 = 0;
+    if (fileBuffer) {
+        fileBuffer->vtable = FileBuffer_vtable;
+        fileBuffer->data = 0;
+        fileBuffer->f4 = 0;
         if (flag & 1)
-            Mem_Free(h);
+            Mem_Free(fileBuffer);
     }
 }

@@ -1,7 +1,7 @@
 #include "game/game_camera.h"
 
 extern "C" {
-void GameCamera_SetShotBlend(struct GameCamera *camera, int i, float blendRates, int blendShots)
+void GameCamera_SetShotBlend(GameCamera *camera, int i, float blendRates, int blendShots)
 {
     if (i < 0 || (unsigned int)i >= 8)
         return;

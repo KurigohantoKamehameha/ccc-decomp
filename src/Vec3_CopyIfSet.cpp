@@ -3,9 +3,9 @@ struct T {
     int d;
 };
 
-extern "C" struct T *Vec3_CopyIfSet(struct T *d, const struct T *s)
+extern "C" void *Vec3_CopyIfSet(void *d, const void *s)
 {
-    if (s)
-        *d = *s;
-    return d;
+    if ((const T *)s)
+        *((T *)d) = *((const T *)s);
+    return ((T *)d);
 }

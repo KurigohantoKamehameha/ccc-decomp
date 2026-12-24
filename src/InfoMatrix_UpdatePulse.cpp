@@ -5,8 +5,9 @@ struct O {
     float pulseStep;
 };
 
-void InfoMatrix_UpdatePulse(struct O *o)
+void InfoMatrix_UpdatePulse(void *oArg)
 {
+    O *o = (O *)oArg;
     float v;
     o->pulse += o->pulseStep;
     v = o->pulse;

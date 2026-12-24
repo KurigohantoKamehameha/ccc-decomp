@@ -2,9 +2,9 @@
 
 extern "C" int MovieTime_ClearRing();
 
-extern "C" int MovieTime_Reset(MovieTime *p0)
+extern "C" int MovieTime_Reset(MovieTime *movieTime)
 {
-    p0->time = 0;
+    movieTime->time = 0;
     MovieTime_ClearRing();
     return 0;
 }

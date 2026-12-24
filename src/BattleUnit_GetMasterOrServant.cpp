@@ -3,7 +3,7 @@
 extern "C" {
 int Chara_GetKind(int);
 
-void *BattleUnit_GetMasterOrServant(struct BattleUnit *unit, int i)
+void *BattleUnit_GetMasterOrServant(BattleUnit *unit, int i)
 {
     int k = (int)unit->actor;
     void *r = 0;

@@ -7,7 +7,7 @@ void *EffectPack_CloneModel(int, int);
 void EffectModel_ClearVisible(void *);
 int Particle_InitModelStub(int, int);
 
-void Particle_InitModel(struct Particle *o)
+void Particle_InitModel(Particle *o, void *arg1)
 {
     int s;
     void *p;

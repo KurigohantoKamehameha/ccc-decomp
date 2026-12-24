@@ -3,7 +3,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-typedef struct {
+typedef struct Sub80
+{
     char pad00[8];
     int namesOffset;
 } Sub80;

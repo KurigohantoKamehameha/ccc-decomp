@@ -2,7 +2,8 @@
 #include "game/mode_select.h"
 
 extern "C" {
-typedef struct {
+typedef struct Display
+{
     int field0;
     void *mob;
     char pad8[0x14];

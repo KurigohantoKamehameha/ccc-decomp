@@ -19,8 +19,8 @@ inline bool operator!=(const Msg &x, const Msg &y)
     return !(x == y);
 }
 
-extern "C" void DungeonSelect_SetParam(S *s, const Msg *m)
+extern "C" void DungeonSelect_SetParam(void *s, const void *m)
 {
-    if (*m != s->m)
-        s->m = *m;
+    if (*((const Msg *)m) != ((S *)s)->m)
+        ((S *)s)->m = *((const Msg *)m);
 }

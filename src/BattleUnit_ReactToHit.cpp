@@ -1,4 +1,5 @@
 #include "game/vec_copy.h"
+struct BattleUnit;
 
 struct A {
     int f0, f4, f8, fC, f10, f14, f18;
@@ -23,9 +24,9 @@ struct A {
 extern "C" void BattleUnit_StartHitEffect(int, A);
 extern "C" void BattleUnit_PlayActionVoice(int, int);
 
-extern "C" void BattleUnit_ReactToHit(int state)
+extern "C" void BattleUnit_ReactToHit(BattleUnit *state)
 {
     A a;
-    BattleUnit_StartHitEffect(state, a);
-    BattleUnit_PlayActionVoice(state, 6);
+    BattleUnit_StartHitEffect((int)state, a);
+    BattleUnit_PlayActionVoice((int)state, 6);
 }

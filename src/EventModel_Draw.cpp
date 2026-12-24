@@ -7,8 +7,8 @@ struct B {
 
 extern "C" void Mob_Draw(void *, float, float, int);
 
-extern "C" void EventModel_Draw(struct EventModel *s)
+extern "C" void EventModel_Draw(EventModel *eventModel)
 {
-    if (s->state == 3)
-        Mob_Draw(((struct B *)s->obj)->p, 0.0f, 0.0f, 0);
+    if (eventModel->state == 3)
+        Mob_Draw(((struct B *)eventModel->obj)->p, 0.0f, 0.0f, 0);
 }

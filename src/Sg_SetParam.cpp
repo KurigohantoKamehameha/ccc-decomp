@@ -1,10 +1,10 @@
 #include "game/sg.h"
 #include "game/state_of.h"
 
-extern "C" void Sg_SetParam(StateOf<SgParams> *state, const SgParams *v)
+extern "C" void Sg_SetParam(void *state, const SgParams *sgParams)
 {
-    if (*v != state->params) {
-        SgParams *params = &state->params;
-        *params = *v;
+    if (*sgParams != ((StateOf<SgParams> *)state)->params) {
+        SgParams *params = &((StateOf<SgParams> *)state)->params;
+        *params = *sgParams;
     }
 }

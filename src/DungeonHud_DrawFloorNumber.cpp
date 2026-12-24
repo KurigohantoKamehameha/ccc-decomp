@@ -25,14 +25,14 @@ extern "C" GameState g_GameState;
 extern "C" const int D_089BBD58[10];
 extern "C" void Number_DrawEx(const int *, const Pos2 *, const Pos2 *, int, int, int, int, int, int, int, int);
 
-extern "C" void DungeonHud_DrawFloorNumber(DungeonHud *o)
+extern "C" void DungeonHud_DrawFloorNumber(DungeonHud *dungeonHud)
 {
-    Part *p = LayoutMob_GetPartNamed(o->statusMob, D_08A2940C);
+    Part *p = LayoutMob_GetPartNamed(dungeonHud->statusMob, D_08A2940C);
     if (p) {
-        LayoutMob_ShowPartNamed(o->statusMob, D_08A29410, 0);
+        LayoutMob_ShowPartNamed(dungeonHud->statusMob, D_08A29410, 0);
         int n = g_GameState.area;
         if (n != 0x3B) {
-            LayoutMob_ShowPartNamed(o->statusMob, D_08A29410, 1);
+            LayoutMob_ShowPartNamed(dungeonHud->statusMob, D_08A29410, 1);
             Color c = p->col;
             int v;
             if (n == 0x70 || n == 0x6E || n == 0x49)

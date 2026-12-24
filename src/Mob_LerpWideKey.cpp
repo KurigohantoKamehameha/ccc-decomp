@@ -1,14 +1,14 @@
 #include "game/mob.h"
 
-extern "C" void Mob_LerpWideKey(void *self, MobKey *o, const MobKey *a, const MobKey *b, float dur, float t)
+extern "C" void Mob_LerpWideKey(Mob *self, MobKey *mobKey, const MobKey *mobKey2, const MobKey *mobKey22, float dur, float t)
 {
     float D = dur * (1.0f / 256);
     float T = t * (1.0f / 256);
-    o->x = a->x + (b->x - a->x) / D * T;
-    o->y = a->y + (b->y - a->y) / D * T;
-    o->scaleX = a->scaleX + (b->scaleX - a->scaleX) / D * T;
-    o->scaleY = a->scaleY + (b->scaleY - a->scaleY) / D * T;
-    o->rotZ = a->rotZ + (b->rotZ - a->rotZ) / D * T;
-    o->color.word = -1;
-    o->color2 = 0;
+    mobKey->x = mobKey2->x + (mobKey22->x - mobKey2->x) / D * T;
+    mobKey->y = mobKey2->y + (mobKey22->y - mobKey2->y) / D * T;
+    mobKey->scaleX = mobKey2->scaleX + (mobKey22->scaleX - mobKey2->scaleX) / D * T;
+    mobKey->scaleY = mobKey2->scaleY + (mobKey22->scaleY - mobKey2->scaleY) / D * T;
+    mobKey->rotZ = mobKey2->rotZ + (mobKey22->rotZ - mobKey2->rotZ) / D * T;
+    mobKey->color.word = -1;
+    mobKey->color2 = 0;
 }

@@ -9,7 +9,7 @@ extern "C" void InfoMatPopState_Dtor(void *, int);
 extern "C" void Surface_Dtor(void);
 extern "C" void Mem_Free(void *);
 
-extern "C" void InfoMatPop_Dtor(struct InfoMatPop *pop, int f)
+extern "C" void InfoMatPop_Dtor(InfoMatPop *pop, int f)
 {
     if (pop) {
         pop->vtable = (void *)InfoMatPop_vtable;

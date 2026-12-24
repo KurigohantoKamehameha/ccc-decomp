@@ -3,14 +3,14 @@
 #include "game/script_state.h"
 
 extern "C" {
-void RenderTask_StartWave(Script *o, int i, int j, int to, int t, int a, int b, int bit)
+void RenderTask_StartWave(Script *script, int i, int j, int to, int t, int a, int b, int bit)
 {
-    ((RenderTask *)((MobLayout *)o->owner)->parts)[i].wave[j].amplitude = to;
-    ((RenderTask *)((MobLayout *)o->owner)->parts)[i].wave[j].damping = t / 100.0f;
-    ((RenderTask *)((MobLayout *)o->owner)->parts)[i].wave[j].speed = a;
-    ((RenderTask *)((MobLayout *)o->owner)->parts)[i].wave[j].angle = b;
-    ((RenderTask *)((MobLayout *)o->owner)->parts)[i].wave[j].flags &= ~0x7;
-    ((RenderTask *)((MobLayout *)o->owner)->parts)[i].wave[j].flags |= (1 << bit) | 0x80000000;
-    ((RenderTask *)((MobLayout *)o->owner)->parts)[i].flags |= 1;
+    ((RenderTask *)((MobLayout *)script->owner)->parts)[i].wave[j].amplitude = to;
+    ((RenderTask *)((MobLayout *)script->owner)->parts)[i].wave[j].damping = t / 100.0f;
+    ((RenderTask *)((MobLayout *)script->owner)->parts)[i].wave[j].speed = a;
+    ((RenderTask *)((MobLayout *)script->owner)->parts)[i].wave[j].angle = b;
+    ((RenderTask *)((MobLayout *)script->owner)->parts)[i].wave[j].flags &= ~0x7;
+    ((RenderTask *)((MobLayout *)script->owner)->parts)[i].wave[j].flags |= (1 << bit) | 0x80000000;
+    ((RenderTask *)((MobLayout *)script->owner)->parts)[i].flags |= 1;
 }
 }

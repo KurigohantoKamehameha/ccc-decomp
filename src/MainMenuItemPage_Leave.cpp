@@ -1,3 +1,3 @@
-extern "C" void MainMenuItemPage_Leave(void)
+extern "C" void MainMenuItemPage_Leave(void *arg0)
 {
 }

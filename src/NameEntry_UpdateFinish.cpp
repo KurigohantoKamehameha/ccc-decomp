@@ -56,8 +56,9 @@ inline void Trim(char *s)
         s[i + 1] = 0;                                                                                                  \
     }
 
-extern "C" void NameEntry_UpdateFinish(S *s)
+extern "C" void NameEntry_UpdateFinish(void *sArg)
 {
+    S *s = (S *)sArg;
     NameRequest r;
     switch (s->state) {
     case 0:

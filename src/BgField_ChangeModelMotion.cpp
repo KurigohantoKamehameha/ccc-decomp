@@ -10,13 +10,13 @@ void Motion_LoadFileMode4(void *, char *);
 void Model_AddMotion(void *, void *);
 void Model_PlayMotion(float, void *, int, int, int, int);
 
-void BgField_ChangeModelMotion(struct BgField *o, int i, int n)
+void BgField_ChangeModelMotion(BgField *bgField, int i, int n)
 {
     char buf[256];
-    struct BgFieldModel *e = &((struct BgFieldModel *)o->models)[i];
+    struct BgFieldModel *e = &((struct BgFieldModel *)bgField->models)[i];
     if (e && (e->flags & 1)) {
         memset(buf, 0, 0xFF);
-        sprintf(buf, D_08A1FFE4, o->id, n);
+        sprintf(buf, D_08A1FFE4, bgField->id, n);
         Motion_Release(((char *)&e->motion));
         Motion_LoadFileMode4(((char *)&e->motion), buf);
         e->motionId = 0;

@@ -1,7 +1,8 @@
 #include "game/funcs.h"
+struct DayResult;
 
 extern "C" {
-unsigned int DayResult_GetStatColor(int p0, int p1)
+unsigned int DayResult_GetStatColor(DayResult *dayResult, int p1)
 {
     unsigned int r = 0xFFFFFFFF;
     switch (p1) {

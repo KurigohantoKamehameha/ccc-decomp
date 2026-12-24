@@ -7,8 +7,9 @@ struct S1 {
     int scriptFlags;
 };
 
-extern "C" int ScriptTask_HandleEvent(S1 *p0, int p1)
+extern "C" int ScriptTask_HandleEvent(void *p0Arg, int p1)
 {
+    S1 *p0 = (S1 *)p0Arg;
     if (p1 != 0) {
         return 0;
     }

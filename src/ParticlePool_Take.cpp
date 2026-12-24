@@ -12,7 +12,7 @@ static inline void SetId(Particle *e, short id)
     e->node = id;
 }
 
-Particle *ParticlePool_Take(void)
+Particle *ParticlePool_Take(int arg0)
 {
     if (g_ParticlePool.count < g_ParticlePool.capacity) {
         int start = g_ParticlePool.last;

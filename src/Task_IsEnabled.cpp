@@ -9,8 +9,9 @@ struct O {
     E8 e[2];
 };
 
-extern "C" unsigned char Task_IsEnabled(O *o)
+extern "C" unsigned char Task_IsEnabled(void *oArg)
 {
+    O *o = (O *)oArg;
     unsigned char r = 0;
     int i;
     for (i = 0; i < 2; i++)

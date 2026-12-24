@@ -6,7 +6,7 @@ extern "C" {
 char *strstr(const char *, const char *);
 void TexRef_SetTexture(void *, void *);
 
-void Model_RestoreTexture(struct Model *o, char *s)
+void Model_RestoreTexture(Model *o, char *s)
 {
     int i, j;
     if (((ModelData *)o->data)) {

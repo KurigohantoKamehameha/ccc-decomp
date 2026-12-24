@@ -1,7 +1,8 @@
 #include "game/game_over.h"
 
 extern "C" {
-typedef struct {
+typedef struct Entry
+{
     int f0;
     void *data;
 } Entry;

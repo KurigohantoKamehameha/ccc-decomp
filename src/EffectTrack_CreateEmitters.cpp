@@ -14,20 +14,20 @@ static inline int Get(struct EffectTrack *o, struct EmitterEntry *e)
     return h;
 }
 
-void EffectTrack_CreateEmitters(struct EffectTrack *o, int a)
+void EffectTrack_CreateEmitters(EffectTrack *effectTrack, int a)
 {
     int i = 0;
-    EmitterEntry *e = ((struct EmitterEntry *)o->data);
+    EmitterEntry *e = ((struct EmitterEntry *)effectTrack->data);
     if (e) {
         while (e->startTime < 0x4000) {
             if (e) {
-                int h = Get(o, e);
+                int h = Get(effectTrack, e);
                 int g = h;
-                int r = EmitterPool_New(a, e, g, i, (unsigned int)(o->flags & 2) >> 1);
+                int r = EmitterPool_New(a, e, g, i, (unsigned int)(effectTrack->flags & 2) >> 1);
                 if (r >= 0) {
-                    o->emitterIds[i] = r;
-                    o->liveCount++;
-                    o->emitterCount++;
+                    effectTrack->emitterIds[i] = r;
+                    effectTrack->liveCount++;
+                    effectTrack->emitterCount++;
                     if (e->hidesParent && h >= 0) {
                         Emitter *p = EmitterPool_Get(g);
                         if (p)
@@ -39,6 +39,6 @@ void EffectTrack_CreateEmitters(struct EffectTrack *o, int a)
             i++;
         }
     }
-    o->flags |= 1;
+    effectTrack->flags |= 1;
 }
 }

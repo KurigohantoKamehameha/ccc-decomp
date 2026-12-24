@@ -1,14 +1,16 @@
 #include "game/title_screen.h"
 
 extern "C" {
-typedef union {
+typedef union Color
+{
     unsigned int word;
     unsigned char channel[4];
 } Color;
 
 typedef struct Mob Mob;
 
-typedef struct {
+typedef struct Scene
+{
     char pad00[4];
     Mob *mob;
 } Scene;

@@ -25,7 +25,7 @@ int ItemMenu_IsReady(void);
 void ItemMenu_Start(void);
 int ItemMenu_IsDone(void);
 
-void MainMenu_UpdateItem(struct MainMenu *menu)
+void MainMenu_UpdateItem(MainMenu *menu)
 {
     MainMenuParams p;
     switch (menu->state.phase) {

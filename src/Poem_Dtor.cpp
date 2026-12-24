@@ -28,21 +28,21 @@ typedef struct S {
     char m110[4];
 } S;
 
-void Poem_Dtor(S *s, unsigned int flags)
+void Poem_Dtor(void *s, unsigned int flags)
 {
-    if (s) {
-        s->vt = Poem_vtable;
-        s->i.vt = Poem_ifaceVtable;
-        Poem_Unload(s);
+    if ((S *)s) {
+        ((S *)s)->vt = Poem_vtable;
+        ((S *)s)->i.vt = Poem_ifaceVtable;
+        Poem_Unload((S *)s);
         g_PoemCurrent = 0;
         Event_ClearCurrentBusy();
-        FadeRect_Dtor(s->m110, 2);
-        Layout_Delete((int)(&s->mB0), 2);
-        Layout_Delete((int)(&s->m50), 2);
-        Iface_Dtor(&s->i);
-        Task_Dtor(s, 0);
+        FadeRect_Dtor(((S *)s)->m110, 2);
+        Layout_Delete((int)(&((S *)s)->mB0), 2);
+        Layout_Delete((int)(&((S *)s)->m50), 2);
+        Iface_Dtor(&((S *)s)->i);
+        Task_Dtor((S *)s, 0);
         if (flags & 1)
-            Mem_Free(s);
+            Mem_Free((S *)s);
     }
 }
 }

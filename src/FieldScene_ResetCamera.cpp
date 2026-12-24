@@ -2,9 +2,11 @@
 #include "game/game_camera.h"
 #include "game/actor_funcs.h"
 #include "game/game_flags.h"
+struct FieldScene;
 
 extern "C" {
-typedef struct {
+typedef struct Data967
+{
     float fieldDistance;
     float fieldEyeHeight;
     float fieldTargetHeight;
@@ -27,7 +29,7 @@ extern GameCamera *g_Camera;
 void GameCamera_SetFov(float, GameCamera *);
 void GameCamera_SetRoll(GameCamera *, float);
 
-void FieldScene_ResetCamera(int *obj)
+void FieldScene_ResetCamera(FieldScene *obj)
 {
     Vec3WA rot;
     void *actor;
@@ -57,6 +59,6 @@ void FieldScene_ResetCamera(int *obj)
     g_Camera->angles = rot;
     GameCamera_SetRoll(g_Camera, 0.0f);
     g_Camera->flags = 2;
-    obj[0x6C / 4] = 0;
+    ((int *)obj)[0x6C / 4] = 0;
 }
 }

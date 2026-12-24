@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+struct FieldDialog;
 
 #ifdef __cplusplus
 extern "C" {
@@ -8,14 +9,14 @@ void Task_SetPriority(void *, int);
 extern int g_RootTask;
 extern int FieldDialog_vtable;
 
-void *FieldDialog_Ctor(void *arg0)
+void *FieldDialog_Ctor(FieldDialog *fieldDialog)
 {
-    Task_Ctor(arg0, 0);
-    (*(int **)((char *)arg0 + 0x44)) = &FieldDialog_vtable;
-    PopupDialog_Ctor(((void *)((signed char *)arg0 + 0x50)));
-    Task_AddChild(g_RootTask, (int)(arg0));
-    Task_SetPriority(arg0, 4);
-    return arg0;
+    Task_Ctor(fieldDialog, 0);
+    (*(int **)((char *)fieldDialog + 0x44)) = &FieldDialog_vtable;
+    PopupDialog_Ctor(((void *)((signed char *)fieldDialog + 0x50)));
+    Task_AddChild(g_RootTask, (int)(fieldDialog));
+    Task_SetPriority(fieldDialog, 4);
+    return fieldDialog;
 }
 
 #ifdef __cplusplus

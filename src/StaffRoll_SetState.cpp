@@ -2,10 +2,10 @@
 struct O;
 extern "C" void StaffRoll_SetStateRef(struct O *, const struct MethodPtr *, bool);
 
-extern "C" void StaffRoll_SetState(struct O *s, struct MethodPtr v, bool b)
+extern "C" void StaffRoll_SetState(void *s, MethodPtr v, bool b)
 {
     struct MethodPtr x, y;
     y = v;
     x = v;
-    StaffRoll_SetStateRef(s, &x, b);
+    StaffRoll_SetStateRef((O *)s, &x, b);
 }

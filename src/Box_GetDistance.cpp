@@ -6,7 +6,7 @@ void Vfpu_Mat4TransformVec4(Vec4 *, Mat4 *, Vec4 *);
 void *memcpy(void *, const void *, unsigned int);
 double sqrt(double);
 
-float Box_GetDistance(Vec4 *pos, Vec4 *mn, Vec4 *mx, void *obj)
+float Box_GetDistance(Vec4 *pos, Vec4 *mn, Vec4 *mx, Mat4A *obj)
 {
     float d = 0.0f;
     Mat4 m;

@@ -6,22 +6,22 @@ void *Heap_Get(int);
 void *Heap_NewOrFail(void *, int, int, int, char *, int);
 void *memset(void *, int, unsigned int);
 
-struct SaveDialog *SaveDialog_Ctor(struct SaveDialog *o)
+SaveDialog *SaveDialog_Ctor(SaveDialog *saveDialog)
 {
-    o->info = Heap_NewOrFail(Heap_Get(3), 0x67418, 2, 4, D_08A1D050, 0x9D);
-    memset(o->info, 0, 0x67418);
-    o->mode = -1;
-    o->active = 0;
-    o->done = 0;
-    o->icon0Buffer = 0;
-    o->icon0Size = 0;
-    o->icon1Buffer = 0;
-    o->icon1Size = 0;
-    o->pictureBuffer = 0;
-    o->pictureSize = 0;
-    o->soundBuffer = 0;
-    o->soundSize = 0;
-    o->dataSize = 0;
-    return o;
+    saveDialog->info = Heap_NewOrFail(Heap_Get(3), 0x67418, 2, 4, D_08A1D050, 0x9D);
+    memset(saveDialog->info, 0, 0x67418);
+    saveDialog->mode = -1;
+    saveDialog->active = 0;
+    saveDialog->done = 0;
+    saveDialog->icon0Buffer = 0;
+    saveDialog->icon0Size = 0;
+    saveDialog->icon1Buffer = 0;
+    saveDialog->icon1Size = 0;
+    saveDialog->pictureBuffer = 0;
+    saveDialog->pictureSize = 0;
+    saveDialog->soundBuffer = 0;
+    saveDialog->soundSize = 0;
+    saveDialog->dataSize = 0;
+    return saveDialog;
 }
 }

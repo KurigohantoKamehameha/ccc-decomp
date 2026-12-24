@@ -1,12 +1,14 @@
 #include "game/gallery.h"
 
 extern "C" {
-typedef struct {
+typedef struct VoiceBank
+{
     char pad00[0x20];
     int id;
 } VoiceBank;
 
-typedef struct {
+typedef struct GallerySound
+{
     int f0;
     VoiceBank bank;
 } GallerySound;

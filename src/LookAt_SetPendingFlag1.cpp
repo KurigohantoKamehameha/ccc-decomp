@@ -1,6 +1,6 @@
 #include "game/actor_motion.h"
 
-extern "C" void LookAt_SetPendingFlag1(ActorMotion *s)
+extern "C" void LookAt_SetPendingFlag1(ActorMotion *actorMotion)
 {
-    s->pendingFlags |= 1;
+    actorMotion->pendingFlags |= 1;
 }

@@ -8,7 +8,7 @@ void Vfpu_Mat4Mul(float *, float *, float *);
 void Mat4_TransformDir(struct Vec3 *, struct Vec3 *, float *);
 void Vfpu_Vec3Scale(struct Vec3 *, struct Vec3 *, float);
 
-void Particle_GetForceRotated(struct Particle *o, struct Vec3 *out, float s)
+void Particle_GetForceRotated(Particle *o, Vec3 *out, float s)
 {
     float m[16], r[16];
     struct Vec3 v;

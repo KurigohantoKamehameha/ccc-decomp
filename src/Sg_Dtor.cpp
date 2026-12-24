@@ -13,7 +13,7 @@ extern "C" void SgState_Dtor(void *, int);
 extern "C" void IntRing_Dtor(void *, int);
 extern "C" void Mem_Free(void *);
 
-extern "C" void Sg_Dtor(struct Sg *sg, int f)
+extern "C" void Sg_Dtor(Sg *sg, int f)
 {
     if (sg) {
         sg->vtable = (void *)Sg_vtable;

@@ -1,6 +1,6 @@
 #include "game/movie_video.h"
 
-extern "C" int MovieVideo_GetCount(MovieVideo *s)
+extern "C" int MovieVideo_GetCount(MovieVideo *movieVideo)
 {
-    return s->queued;
+    return movieVideo->queued;
 }

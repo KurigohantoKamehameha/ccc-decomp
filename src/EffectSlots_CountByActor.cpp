@@ -6,7 +6,7 @@
 extern "C" {
 extern EffectSlot g_EffectSlots[0x24];
 
-int EffectSlots_CountByActor(int a)
+int EffectSlots_CountByActor(int a, int arg1, int arg2, int arg3)
 {
     int n = 0;
     int id = (int)Actor_FindByName((const char *)a);

@@ -2,11 +2,11 @@
 #include "game/color_anim.h"
 extern "C" void ColorAnim_Unload(ColorAnim *);
 
-extern "C" void ColorAnim_Dtor(ColorAnim *r, int flag)
+extern "C" void ColorAnim_Dtor(ColorAnim *colorAnim, int flag)
 {
-    if (r) {
-        ColorAnim_Unload(r);
+    if (colorAnim) {
+        ColorAnim_Unload(colorAnim);
         if (flag & 1)
-            Heap_FreeOrFail(Heap_Get(3), r);
+            Heap_FreeOrFail(Heap_Get(3), colorAnim);
     }
 }

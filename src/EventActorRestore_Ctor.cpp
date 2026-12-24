@@ -6,8 +6,9 @@ struct S1 {
     int who;
 };
 
-extern "C" S1 *EventActorRestore_Ctor(S1 *p0)
+extern "C" void *EventActorRestore_Ctor(void *p0Arg)
 {
+    S1 *p0 = (S1 *)p0Arg;
     p0->actorId = -1;
     p0->level = 0;
     p0->who = -1;

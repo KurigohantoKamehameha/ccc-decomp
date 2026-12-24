@@ -8,12 +8,12 @@ typedef struct Slot {
     int v;
 } Slot;
 
-void CharTable_ClearRow(CharTable *t, unsigned int i)
+void CharTable_ClearRow(CharTable *charTable, unsigned int i)
 {
-    if (((Slot *)t->entries) && i < t->count && ((Slot *)t->entries)[i].p) {
-        Mem_FreeHeap3(((Slot *)t->entries)[i].p);
-        ((Slot *)t->entries)[i].p = 0;
-        ((Slot *)t->entries)[i].v = 0;
+    if (((Slot *)charTable->entries) && i < charTable->count && ((Slot *)charTable->entries)[i].p) {
+        Mem_FreeHeap3(((Slot *)charTable->entries)[i].p);
+        ((Slot *)charTable->entries)[i].p = 0;
+        ((Slot *)charTable->entries)[i].v = 0;
     }
 }
 }

@@ -7,13 +7,13 @@ void PaletteAnim_Apply(void *);
 void Model_Draw(void *);
 void PaletteAnim_Restore(void *);
 
-void BgField_DrawModels(BgField *s)
+void BgField_DrawModels(BgField *bgField)
 {
     BgFieldModel **it;
     BgFieldModel **end;
-    BgField_ApplyFog(s);
-    it = (BgFieldModel **)s->mainModels;
-    end = (BgFieldModel **)s->mainModelsEnd;
+    BgField_ApplyFog(bgField);
+    it = (BgFieldModel **)bgField->mainModels;
+    end = (BgFieldModel **)bgField->mainModelsEnd;
     while (it != end) {
         BgFieldModel **next = it + 1;
         if (!((*it)->flags & 1) || (*it)->flags & 0x20) {

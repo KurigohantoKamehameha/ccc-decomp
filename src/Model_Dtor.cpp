@@ -1,11 +1,12 @@
 #include "game/funcs.h"
+struct Model;
 extern "C" void Model_Unload(void *);
 
-extern "C" void Model_Dtor(void *r, int flag)
+extern "C" void Model_Dtor(Model *model, int flag)
 {
-    if (r) {
-        Model_Unload(r);
+    if (model) {
+        Model_Unload(model);
         if (flag & 1)
-            Heap_FreeOrFail(Heap_Get(3), r);
+            Heap_FreeOrFail(Heap_Get(3), model);
     }
 }

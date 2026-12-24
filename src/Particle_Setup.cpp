@@ -65,52 +65,52 @@ int func_08956138(char *);
 void Particle_UpdateRotation(A *, int, int);
 }
 
-extern "C" bool Particle_Setup(A *o, ParticleSpawn *p)
+extern "C" bool Particle_Setup(A *particle, ParticleSpawn *particleSpawn)
 {
-    E *e = ((E *)p->emitter);
+    E *e = ((E *)particleSpawn->emitter);
     Mat4A m;
-    o->time = 0.0f;
-    o->both = 0;
+    particle->time = 0.0f;
+    particle->both = 0;
     if (e->particleLife) {
-        o->life = e->particleLife;
+        particle->life = e->particleLife;
     } else {
-        o->life = 0.0f;
-        o->state |= 1;
+        particle->life = 0.0f;
+        particle->state |= 1;
     }
     bool b = !(e->flags2 & 6) && !(e->fC0 < 0.0f);
-    o->state = (o->state & ~16) | ((b & 1) << 4);
+    particle->state = (particle->state & ~16) | ((b & 1) << 4);
     unsigned t = ((unsigned)(e->flags2 & 0x18) >> 3) & 3;
-    o->flags = (o->flags & ~3) | t;
-    o->timeScale = 1.0f;
+    particle->flags = (particle->flags & ~3) | t;
+    particle->timeScale = 1.0f;
     if (e->timeScaleRandom)
-        o->timeScale += Random_FloatSigned() * 0.01f * e->timeScaleRandom;
-    o->fallSpeed = 0.0f;
-    o->origin = p->origin;
-    o->position = p->position;
-    o->velocity = p->velocity;
-    o->parent = p->parent;
-    sceVfpuMemset(o->spawnTimes, 0, 0x80);
-    o->spawnTimes[p->index] = p->time;
-    o->flags |= 0x10;
+        particle->timeScale += Random_FloatSigned() * 0.01f * e->timeScaleRandom;
+    particle->fallSpeed = 0.0f;
+    particle->origin = particleSpawn->origin;
+    particle->position = particleSpawn->position;
+    particle->velocity = particleSpawn->velocity;
+    particle->parent = particleSpawn->parent;
+    sceVfpuMemset(particle->spawnTimes, 0, 0x80);
+    particle->spawnTimes[particleSpawn->index] = particleSpawn->time;
+    particle->flags |= 0x10;
     int each = 1;
     if (e->kind == 8)
         each = 0;
-    TextureAnim_Init(o->textureAnim, e->textureKeys);
-    ScaleAnim_Init(o->scaleAnim, e->scaleKeys, each);
-    SpeedAnim_Init(o->speedAnim, e->speedKeys);
-    ColorAnim_Init(o->colorAnim, e->colorKeys);
-    ForceAnim_Init(o->forceAnim, e->forceKeys);
-    RotAnim_Init(o->rotationAnim, e->rotationKeys);
-    OffsetAnim_Init(o->offsetAnim, e->offsetKeys);
+    TextureAnim_Init(particle->textureAnim, e->textureKeys);
+    ScaleAnim_Init(particle->scaleAnim, e->scaleKeys, each);
+    SpeedAnim_Init(particle->speedAnim, e->speedKeys);
+    ColorAnim_Init(particle->colorAnim, e->colorKeys);
+    ForceAnim_Init(particle->forceAnim, e->forceKeys);
+    RotAnim_Init(particle->rotationAnim, e->rotationKeys);
+    OffsetAnim_Init(particle->offsetAnim, e->offsetKeys);
     switch (e->kind) {
     case 2:
-        Particle_InitModel(o, e);
+        Particle_InitModel(particle, e);
         break;
     case 4:
-        Particle_InitBurst(o, e);
+        Particle_InitBurst(particle, e);
         break;
     case 5:
-        Particle_InitTrail(o, e);
+        Particle_InitTrail(particle, e);
         break;
     case 3:
     case 6:
@@ -120,13 +120,13 @@ extern "C" bool Particle_Setup(A *o, ParticleSpawn *p)
         break;
     }
     Vfpu_Mat4Identity(&m);
-    sceVfpuMatrix4RotX(&m, &m, o->velocity.x);
-    sceVfpuMatrix4RotY(&m, &m, o->velocity.y);
-    sceVfpuMatrix4RotZ(&m, &m, o->velocity.z);
-    sceVfpuQuaternionFromMatrix(o->quaternion, &m);
+    sceVfpuMatrix4RotX(&m, &m, particle->velocity.x);
+    sceVfpuMatrix4RotY(&m, &m, particle->velocity.y);
+    sceVfpuMatrix4RotZ(&m, &m, particle->velocity.z);
+    sceVfpuQuaternionFromMatrix(particle->quaternion, &m);
     int n = e->kind == 1 ? 4 : RotationKeys_GetMode(e->rotationKeys);
     int r = func_08956138(e->rotationKeys);
-    o->f244 = r;
-    Particle_UpdateRotation(o, n, r);
+    particle->f244 = r;
+    Particle_UpdateRotation(particle, n, r);
     return true;
 }

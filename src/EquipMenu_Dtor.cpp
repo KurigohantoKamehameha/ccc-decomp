@@ -13,7 +13,7 @@ extern "C" void EquipMenuState_Dtor(void *, int);
 extern "C" void Surface_Dtor(void);
 extern "C" void Mem_Free(void *);
 
-extern "C" void EquipMenu_Dtor(struct EquipMenu *menu, int f)
+extern "C" void EquipMenu_Dtor(EquipMenu *menu, int f)
 {
     if (menu) {
         menu->vtable = (void *)EquipMenu_vtable;

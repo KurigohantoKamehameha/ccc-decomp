@@ -1,3 +1,4 @@
+struct BgField;
 inline void *operator new(unsigned int, void *p)
 {
     return p;
@@ -47,8 +48,9 @@ struct O {
 
 extern "C" int BgField_HasAnimPart(O *, const E &);
 
-extern "C" void BgField_AddAnimPart(O *o, const E &x)
+extern "C" void BgField_AddAnimPart(BgField *bgField, const E &x)
 {
+    O *o = (O *)bgField;
     if (!BgField_HasAnimPart(o, x))
         o->v.push_back(x);
 }

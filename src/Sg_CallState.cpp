@@ -1,8 +1,9 @@
+struct Sg;
 struct O;
 typedef void (O::*Fn)();
 
-extern "C" void Sg_CallState(const Fn *f, O *o)
+extern "C" void Sg_CallState(const void *f, Sg *sg)
 {
-    if (*f)
-        (o->**f)();
+    if (*((const Fn *)f))
+        (((O *)sg)->**((const Fn *)f))();
 }

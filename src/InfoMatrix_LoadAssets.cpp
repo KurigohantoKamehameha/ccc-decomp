@@ -2,7 +2,8 @@
 #include "game/info_matrix.h"
 extern "C" {
 
-typedef struct {
+typedef struct AssetBuffer
+{
     void *data;
     unsigned int size;
 } AssetBuffer;

@@ -3,12 +3,14 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-typedef struct {
+typedef struct Sub8E5
+{
     int keyCount;
     int keys;
 } Sub8E5;
 
-typedef struct {
+typedef struct Entry8E5
+{
     int id;
     MobAnim *item;
 } Entry8E5;
@@ -24,29 +26,29 @@ int MobAnim_GetTrackKeys(MobAnim *, int);
 const char *PackFile_GetName(ResTableEntry *, int);
 int atoi(const char *);
 
-int ResTable_LoadFile(const char *path, ResTableEntry *o, int a2)
+int ResTable_LoadFile(const char *path, ResTableEntry *resTableEntry, int a2)
 {
     int i;
     Entry8E5 *x;
     int *flags;
-    o->data = (void *)File_Load(path, 0, 0, -1, 0, 0);
-    if (!o->data)
+    resTableEntry->data = (void *)File_Load(path, 0, 0, -1, 0, 0);
+    if (!resTableEntry->data)
         return 0;
-    o->count = PackFile_GetCount(o);
-    x = (Entry8E5 *)Mem_NewArray(o->count * 8);
-    memset(x, 0, o->count * 8);
-    flags = PackFile_GetSizes(o);
-    for (i = 0; i < o->count; i++) {
+    resTableEntry->count = PackFile_GetCount(resTableEntry);
+    x = (Entry8E5 *)Mem_NewArray(resTableEntry->count * 8);
+    memset(x, 0, resTableEntry->count * 8);
+    flags = PackFile_GetSizes(resTableEntry);
+    for (i = 0; i < resTableEntry->count; i++) {
         if (flags[i]) {
             int j, id;
             const char *s;
-            x[i].item = PackFile_GetData(o, i);
+            x[i].item = PackFile_GetData(resTableEntry, i);
             x[i].item->tracks = (MobAnimTrack *)MobAnim_GetTracks(x[i].item);
             for (j = 0; j < x[i].item->trackCount; j++) {
                 x[i].item->tracks[j].keys = (void *)MobAnim_GetTrackKeys(x[i].item, j);
             }
             id = i;
-            s = PackFile_GetName(o, i);
+            s = PackFile_GetName(resTableEntry, i);
             if (s)
                 id = atoi(s);
             x[i].id = id;
@@ -54,8 +56,8 @@ int ResTable_LoadFile(const char *path, ResTableEntry *o, int a2)
             x[i].item = 0;
         }
     }
-    o->id = a2;
-    o->resource = x;
+    resTableEntry->id = a2;
+    resTableEntry->resource = x;
     return 1;
 }
 #ifdef __cplusplus

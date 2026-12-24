@@ -61,42 +61,42 @@ inline void Alpha(Surf *s, int c)
     s->color = (((c >> 24) & 0xFF) << 24) | (((k >> 16) & 0xFF) << 16) | (((k >> 8) & 0xFF) << 8) | (k & 0xFF);
 }
 
-void StatusMenu_UpdatePlayerPanel(S *s)
+void StatusMenu_UpdatePlayerPanel(S *statusMenu)
 {
     Stat *st = (Stat *)&g_Save.masterId;
     int max = st->max;
     int cur = st->cur;
     V a;
-    Layout *l = (Layout *)s->lay;
+    Layout *l = (Layout *)statusMenu->lay;
     Layout_GetPartPos(l, Layout_FindPart(l, s_st_hp_01), &a);
     a.y += 12.0f;
     Color ca = Layout_GetPartColorNamed(l, g_StatusMenuPlayerPanelSharNo0004Part);
     {
         V e;
         Layout_GetPartPos(l, Layout_FindPart(l, s_shar_no_00_12), &e);
-        s->c.pos = e;
-        s->c.color = ca.word;
+        statusMenu->c.pos = e;
+        statusMenu->c.color = ca.word;
     }
     V b;
     Layout_GetPartPos(l, Layout_FindPart(l, g_StatusMenuStHpGage01Part), &b);
     Color cb = Layout_GetPartColorNamed(l, g_StatusMenuStHpGage01Part);
-    Gauge_SetPos(s->g1, &b);
-    Gauge_SetColor(s->g1, cb.word);
-    Gauge_SetRate(s->g1, max <= 0 ? 0.0f : (float)cur / (float)max);
+    Gauge_SetPos(statusMenu->g1, &b);
+    Gauge_SetColor(statusMenu->g1, cb.word);
+    Gauge_SetRate(statusMenu->g1, max <= 0 ? 0.0f : (float)cur / (float)max);
     V c;
     Layout_GetPartPos(l, Layout_FindPart(l, g_StatusMenuShar32x3212Part), &c);
     Color cc = Layout_GetPartColorNamed(l, g_StatusMenuShar32x3212Part);
-    Gauge_SetPos(s->g2, &c);
+    Gauge_SetPos(statusMenu->g2, &c);
     int col = 0xC8FFFFFF;
     if (cc.rgba[3] < 0xC8)
         col = (cc.rgba[3] << 24) | 0xFFFFFF;
-    Gauge_SetColor(s->g2, col);
+    Gauge_SetColor(statusMenu->g2, col);
     int need = Level_GetNextExp(g_Save.servantLevel);
     int rest = need - g_Save.nextExp;
     float rate = 0.0f;
     if (rest > 0)
         rate = (float)rest / (float)need;
-    Gauge_SetRate(s->g2, rate);
+    Gauge_SetRate(statusMenu->g2, rate);
     int lv = st->lv;
     int tens = lv / 10;
     if (tens < 0)
@@ -109,18 +109,18 @@ void StatusMenu_UpdatePlayerPanel(S *s)
         Color cd = Layout_GetPartColorNamed(l, g_StatusMenuSharNo0501Part);
         if (tens == 0 && cd.rgba[3] > 0x96)
             cd.rgba[3] = 0x96;
-        s->a.pos = d;
-        Alpha(&s->a, cd.word);
-        Surface_SetResource(&s->a, g_StatusRoundDigitImages[tens]);
+        statusMenu->a.pos = d;
+        Alpha(&statusMenu->a, cd.word);
+        Surface_SetResource(&statusMenu->a, g_StatusRoundDigitImages[tens]);
     }
     int ones = lv % 10;
     {
         V f;
         Layout_GetPartPos(l, Layout_FindPart(l, g_StatusMenuSharNo0500Part), &f);
         Color cf = Layout_GetPartColorNamed(l, g_StatusMenuSharNo0500Part);
-        s->b.pos = f;
-        Alpha(&s->b, cf.word);
-        Surface_SetResource(&s->b, g_StatusRoundDigitImages[ones]);
+        statusMenu->b.pos = f;
+        Alpha(&statusMenu->b, cf.word);
+        Surface_SetResource(&statusMenu->b, g_StatusRoundDigitImages[ones]);
     }
 }
 }

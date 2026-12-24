@@ -1,7 +1,8 @@
 #include "game/save.h"
 
 extern "C" {
-typedef struct {
+typedef struct Item
+{
     char p[0x54];
     int kind;
 } Item;

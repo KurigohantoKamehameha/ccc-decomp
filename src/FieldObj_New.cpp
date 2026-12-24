@@ -64,8 +64,7 @@ struct Obj8E0 *FixedPool_Take(void *);
 void *memset(void *, int, unsigned int);
 int GameState_NextSerial(void);
 
-struct Obj8E0 *FieldObj_New(
-    struct Obj8E0 *a0, int a1, int a2, struct Vec3W *a3, struct Vec3W *t0, struct Vec3W *t1, int t2, int t3)
+Obj8E0 *FieldObj_New(Obj8E0 *a0, int a1, int a2, Vec3W *a3, Vec3W *t0, Vec3W *t1, int t2, int t3)
 {
     struct Obj8E0 *o = FixedPool_Take(g_FieldObjPool);
     struct Script *subs;

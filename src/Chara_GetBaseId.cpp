@@ -4,7 +4,7 @@
 extern "C" {
 int Chara_GetKind(struct Actor *);
 
-int Chara_GetBaseId(struct Actor *actor)
+int Chara_GetBaseId(Actor *actor)
 {
     int r = 0x22;
     if (actor->data) {

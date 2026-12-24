@@ -13,10 +13,10 @@ struct Unit {
     void SetVisible(int v) { visible = v; }
 };
 
-void BgField_SetModelsVisible(BgField *o, bool visible)
+void BgField_SetModelsVisible(BgField *bgField, bool visible)
 {
     for (int i = 0; i < 5; i++) {
-        Unit *u = &((Unit *)o->models)[i];
+        Unit *u = &((Unit *)bgField->models)[i];
         if (u && u->Active())
             u->SetVisible(visible);
     }

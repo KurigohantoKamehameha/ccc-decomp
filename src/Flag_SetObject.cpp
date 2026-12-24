@@ -5,7 +5,8 @@ struct S {
 
 extern "C" void Flag_Set(void *);
 
-extern "C" void Flag_SetObject(S *s)
+extern "C" void Flag_SetObject(void *sArg)
 {
+    S *s = (S *)sArg;
     Flag_Set(s->v);
 }

@@ -120,8 +120,7 @@ inline Script *Scripts(int n)
     return s;
 }
 
-extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool player, int arg6, int arg7,
-    int arg8, int num, int variant, bool quiet, bool force, bool alt, bool async)
+extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool player, int arg6, int arg7, int arg8, int num, int variant, bool quiet, bool force, bool alt, bool async)
 {
     int mode = 0, flags = 0;
     GameState *gs = &g_GameState;

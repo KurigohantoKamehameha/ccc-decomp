@@ -8,7 +8,7 @@ struct Particle *ParticleList_First(void *);
 struct Particle *ParticleList_Next(void *);
 void Particle_BuildQuad(struct Particle *, struct Emitter *, int);
 
-void Emitter_BuildQuads(struct Emitter *o)
+void Emitter_BuildQuads(Emitter *o)
 {
     unsigned short i = 0;
     struct Particle *u;

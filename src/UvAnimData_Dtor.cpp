@@ -5,13 +5,13 @@ extern "C" char FileBuffer_vtable[];
 extern "C" void UvAnimData_Release(UvAnimData *);
 extern "C" void FileBuffer_Dtor(UvAnimData *, int);
 
-extern "C" void UvAnimData_Dtor(UvAnimData *c, int flag)
+extern "C" void UvAnimData_Dtor(UvAnimData *uvAnimData, int flag)
 {
-    if (c) {
-        c->vtable = FileBuffer_vtable;
-        UvAnimData_Release(c);
-        FileBuffer_Dtor(c, 0);
+    if (uvAnimData) {
+        uvAnimData->vtable = FileBuffer_vtable;
+        UvAnimData_Release(uvAnimData);
+        FileBuffer_Dtor(uvAnimData, 0);
         if (flag & 1)
-            Heap_FreeOrFail(Heap_Get(3), c);
+            Heap_FreeOrFail(Heap_Get(3), uvAnimData);
     }
 }

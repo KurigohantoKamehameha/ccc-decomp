@@ -4,11 +4,13 @@
 #include "game/emitter.h"
 
 extern "C" {
-typedef struct {
+typedef struct Strip
+{
     char pad00[0x50];
 } Strip;
 
-typedef struct {
+typedef struct Global
+{
     char pad00[0x40];
     unsigned char count;
     unsigned char pad41[3];

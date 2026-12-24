@@ -10,15 +10,15 @@ void PaletteAnim_SetParams(void *, float, unsigned char, unsigned char, unsigned
 void PaletteAnim_SetTexture(void *, int);
 void Model_SetFlags(void *, int);
 
-void FieldModel_SetPaletteAnim(FieldModel *o, int id, int r, int g, int b, int a, float t)
+void FieldModel_SetPaletteAnim(FieldModel *fieldModel, int id, int r, int g, int b, int a, float t)
 {
     int i;
-    int k = Model_GetTexture(((Mdl *)o->models), id);
+    int k = Model_GetTexture(((Mdl *)fieldModel->models), id);
     if (k == 0)
         return;
-    PaletteAnim_SetParams(o->paletteAnim, t, r, g, b, a);
-    PaletteAnim_SetTexture(o->paletteAnim, k);
-    for (i = 0; i < o->modelCount; i++)
-        Model_SetFlags(&((Mdl *)o->models)[i], 0x1000);
+    PaletteAnim_SetParams(fieldModel->paletteAnim, t, r, g, b, a);
+    PaletteAnim_SetTexture(fieldModel->paletteAnim, k);
+    for (i = 0; i < fieldModel->modelCount; i++)
+        Model_SetFlags(&((Mdl *)fieldModel->models)[i], 0x1000);
 }
 }

@@ -21,13 +21,13 @@ void Vfpu_Mat4Translate(void *, struct Mat4 *, void *);
 void Model_UpdateTweens(struct P *);
 void Model_UpdateAnims(struct P *);
 
-void EffectModel_UpdateMatrix(struct EffectModel *o)
+void EffectModel_UpdateMatrix(EffectModel *effectModel)
 {
     struct P *p;
     struct Mat4 m;
-    if (!o)
+    if (!effectModel)
         return;
-    p = (P *)o->model;
+    p = (P *)effectModel->model;
     if (!p->data)
         return;
     Vfpu_Mat4Identity(&m);

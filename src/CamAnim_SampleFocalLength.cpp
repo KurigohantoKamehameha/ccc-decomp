@@ -7,20 +7,20 @@ typedef struct T {
     CamKey *p;
 } T;
 
-float CamAnim_SampleFocalLength(T *t, float x)
+float CamAnim_SampleFocalLength(CamTrack *camTrack, float x)
 {
     CamKey *lo = 0, *hi = 0;
     float r = 35.0f;
     int i;
-    if (t) {
-        if (t->max < x)
-            x = t->max;
-        for (i = 0; i < t->n; i++) {
-            if (!(t->p[i].time <= x)) {
-                hi = &t->p[i];
+    if ((T *)camTrack) {
+        if (((T *)camTrack)->max < x)
+            x = ((T *)camTrack)->max;
+        for (i = 0; i < ((T *)camTrack)->n; i++) {
+            if (!(((T *)camTrack)->p[i].time <= x)) {
+                hi = &((T *)camTrack)->p[i];
                 break;
             }
-            lo = &t->p[i];
+            lo = &((T *)camTrack)->p[i];
         }
         if (!lo)
             lo = hi;

@@ -10,8 +10,9 @@ struct O {
 int Layout_FindPart(Layout *, int);
 void Layout_GetPartPos(Layout *, int, struct Vec2W *);
 
-void Poem_GetPartPos(struct Vec2W *out, struct O *o, int name)
+void Poem_GetPartPos(Vec2W *out, void *oArg, int name)
 {
+    O *o = (O *)oArg;
     struct Vec2W q;
     Layout *l;
     q.x = 0.0f;

@@ -6,7 +6,8 @@ extern void *memset(void *, int, unsigned int);
 extern int strcmp(const char *, const char *);
 extern void Path_GetFileName(char *, char *);
 
-typedef struct {
+typedef struct Entry
+{
     int f0;
     const char *name;
     int id;

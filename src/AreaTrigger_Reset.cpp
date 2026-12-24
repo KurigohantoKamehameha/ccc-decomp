@@ -7,7 +7,7 @@ extern "C" int g_TriggerLastId;
 extern "C" int g_TriggerScriptValue;
 extern "C" int g_TriggerScripts;
 
-extern "C" void AreaTrigger_Reset(void)
+extern "C" void AreaTrigger_Reset(int arg0, int arg1, int arg2, int arg3)
 {
     g_TriggerZone = 0;
     g_TriggerZoneLeaveScript = 0;

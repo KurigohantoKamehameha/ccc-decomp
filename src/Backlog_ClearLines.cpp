@@ -6,7 +6,7 @@ struct EE {
     int c;
 };
 
-extern "C" void Backlog_ClearLines(struct Backlog *s)
+extern "C" void Backlog_ClearLines(Backlog *s)
 {
     struct EE *e = ((struct EE *)s->log);
     if (e) {

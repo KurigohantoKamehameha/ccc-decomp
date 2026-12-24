@@ -2,6 +2,7 @@
 #include "game/actor_funcs.h"
 #include "game/save.h"
 #include "game/chara_pack_entry.h"
+struct Event;
 
 struct E {
     int id, lv, who;
@@ -34,12 +35,12 @@ CharaPackInfo *CharaPack_FindByCharaId(int);
 void CharaPack_Release2ByCharaId(int);
 }
 
-extern "C" void Event_RestoreActors(Q *q)
+extern "C" void Event_RestoreActors(Event *event)
 {
-    for (int i = 0; i < q->n; i++) {
-        int who = q->e[i].who;
-        int lv = q->e[i].lv;
-        Actor *a = Actor_FindById(q->e[i].id);
+    for (int i = 0; i < ((Q *)event)->n; i++) {
+        int who = ((Q *)event)->e[i].who;
+        int lv = ((Q *)event)->e[i].lv;
+        Actor *a = Actor_FindById(((Q *)event)->e[i].id);
         if (a) {
             Vec3WA pos, rot;
             int s = a->scriptEntry;
@@ -83,23 +84,23 @@ extern "C" void Event_RestoreActors(Q *q)
             unsigned char g = CharaPack_GetAltData(id);
             CharaPack_ResetBySecondaryId(id);
             CharaPack_Spawn(f18, k, id, x, f24, n, 1, w, m, 0, who, lv, -1, 0, 0, g, 0, 0, b);
-            a = Actor_FindById(q->e[i].id);
+            a = Actor_FindById(((Q *)event)->e[i].id);
             if (a) {
                 a->scriptEntry = s;
                 Actor_SetPosVec(a, &pos);
                 Actor_SetRotationVec(a, &rot);
-                if (!q->keepActorsVisible)
-                    Actor_ShowByName(Chara_GetSlot(q->e[i].id), 0);
+                if (!((Q *)event)->keepActorsVisible)
+                    Actor_ShowByName(Chara_GetSlot(((Q *)event)->e[i].id), 0);
             }
         } else {
-            CharaPackInfo *t = CharaPack_FindByCharaId(q->e[i].id);
+            CharaPackInfo *t = CharaPack_FindByCharaId(((Q *)event)->e[i].id);
             if (t) {
                 t->costume = who;
                 t->variant = lv;
-                CharaPack_Release2ByCharaId(q->e[i].id);
+                CharaPack_Release2ByCharaId(((Q *)event)->e[i].id);
             }
         }
-        q->e[i] = E(-1, 0, -1);
+        ((Q *)event)->e[i] = E(-1, 0, -1);
     }
-    q->n = 0;
+    ((Q *)event)->n = 0;
 }

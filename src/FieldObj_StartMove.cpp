@@ -2,11 +2,11 @@
 #include "game/field_obj.h"
 
 extern "C" {
-void FieldObj_StartMove(struct FieldObj *o, struct Vec3W *v, int x)
+void FieldObj_StartMove(FieldObj *fieldObj, Vec3W *v, int x)
 {
-    (*(Vec3W *)&o->moveFrom) = (*(Vec3W *)&o->position);
-    (*(Vec3W *)&o->moveTo) = *v;
-    o->moveTime = 0;
-    o->moveDuration = x;
+    (*(Vec3W *)&fieldObj->moveFrom) = (*(Vec3W *)&fieldObj->position);
+    (*(Vec3W *)&fieldObj->moveTo) = *v;
+    fieldObj->moveTime = 0;
+    fieldObj->moveDuration = x;
 }
 }

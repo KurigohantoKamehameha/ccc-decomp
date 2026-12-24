@@ -7,23 +7,23 @@ typedef struct Ent {
     int off;
 } Ent;
 
-void ColorAnim_Relocate(ColorAnim *o)
+void ColorAnim_Relocate(ColorAnim *colorAnim)
 {
-    if (!(((AnimTiming *)o->data)->flags & 1)) {
+    if (!(((AnimTiming *)colorAnim->data)->flags & 1)) {
         Ent *e;
         int i;
         int p = 0;
-        if (((AnimTiming *)o->data)->tracks)
-            p = (int)((AnimTiming *)o->data)->tracks + (int)&((AnimTiming *)o->data)->tracks;
-        ((AnimTiming *)o->data)->tracks = (void *)p;
-        e = (Ent *)((AnimTiming *)o->data)->tracks;
-        for (i = 0; i < ((AnimTiming *)o->data)->trackCount; i++) {
+        if (((AnimTiming *)colorAnim->data)->tracks)
+            p = (int)((AnimTiming *)colorAnim->data)->tracks + (int)&((AnimTiming *)colorAnim->data)->tracks;
+        ((AnimTiming *)colorAnim->data)->tracks = (void *)p;
+        e = (Ent *)((AnimTiming *)colorAnim->data)->tracks;
+        for (i = 0; i < ((AnimTiming *)colorAnim->data)->trackCount; i++) {
             int q = 0;
             if (e[i].off)
                 q = e[i].off + (int)&e[i].off;
             e[i].off = q;
         }
-        ((AnimTiming *)o->data)->flags |= 1;
+        ((AnimTiming *)colorAnim->data)->flags |= 1;
     }
 }
 }

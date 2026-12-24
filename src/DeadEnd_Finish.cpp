@@ -7,7 +7,7 @@ struct V {
 
 extern "C" void DeadEnd_SetParam(void *, struct V *);
 
-extern "C" void DeadEnd_Finish(struct DeadEnd *end)
+extern "C" void DeadEnd_Finish(DeadEnd *end)
 {
     struct V t;
     t.v = end->params.busy;

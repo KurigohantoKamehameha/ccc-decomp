@@ -5,7 +5,7 @@ extern "C" {
 extern int g_OsiokiHp;
 extern void Layout_PlayMotion(Layout *, int, int, int);
 
-void Osioki_ApplyDamage(Osioki *osioki, int n)
+void Osioki_ApplyDamage(Osioki *osioki, int n, int arg2)
 {
     if (osioki->hp > 0) {
         int left = osioki->hp - n;

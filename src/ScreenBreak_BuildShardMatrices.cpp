@@ -15,7 +15,7 @@ Vec4A *Vfpu_Vec4Set(Vec4A *, float, float, float, float);
 Mat44A *Vfpu_Mat4Translate(Mat44A *, const Mat44A *, const Vec4A *);
 }
 
-extern "C" void ScreenBreak_BuildShardMatrices()
+extern "C" void ScreenBreak_BuildShardMatrices(int arg0)
 {
     Vec4A center;
     Vec3 pts[6];

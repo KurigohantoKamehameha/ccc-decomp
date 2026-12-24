@@ -2,7 +2,8 @@
 #include "game/protos.h"
 
 extern "C" {
-typedef struct {
+typedef struct State
+{
     char pad[0x7CD];
     unsigned char active;
     char gap7CE[0xA];

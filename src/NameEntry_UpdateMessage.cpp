@@ -1,7 +1,8 @@
 #include "game/vec.h"
 
 extern "C" {
-typedef struct {
+typedef struct CursorScreen
+{
     char pad00[0xC0];
     char panel[0xD0];
     Vec2A origin;
@@ -26,41 +27,41 @@ extern void NameEntry_SetPhase(void *, int);
 extern int PopupDialog_IsOpen(void *);
 extern void NameEntry_RestoreState(void *);
 
-void NameEntry_UpdateMessage(CursorScreen *screen)
+void NameEntry_UpdateMessage(void *screen)
 {
-    int step = screen->step;
-    screen->y = 0.0f;
-    if (NameEntry_IsPrevState(screen->state, NameEntry_UpdateName_method)) {
-        if (!screen->nextField) {
-            screen->x = (float)(screen->first * 18);
+    int step = ((CursorScreen *)screen)->step;
+    ((CursorScreen *)screen)->y = 0.0f;
+    if (NameEntry_IsPrevState(((CursorScreen *)screen)->state, NameEntry_UpdateName_method)) {
+        if (!((CursorScreen *)screen)->nextField) {
+            ((CursorScreen *)screen)->x = (float)(((CursorScreen *)screen)->first * 18);
         } else {
-            int last = screen->last;
+            int last = ((CursorScreen *)screen)->last;
             if (last >= 4)
                 last = 3;
-            screen->x = (float)(last * 18 + 80);
+            ((CursorScreen *)screen)->x = (float)(last * 18 + 80);
         }
-    } else if (NameEntry_IsPrevState(screen->state, NameEntry_UpdateNick_method) == 1) {
-        screen->x = (float)(screen->nick * 18);
+    } else if (NameEntry_IsPrevState(((CursorScreen *)screen)->state, NameEntry_UpdateNick_method) == 1) {
+        ((CursorScreen *)screen)->x = (float)(((CursorScreen *)screen)->nick * 18);
     }
-    screen->active = 1;
+    ((CursorScreen *)screen)->active = 1;
     switch (step) {
     case 0: {
-        void *entry = StringList_Find(screen->table, screen->index);
-        PopupDialog_SetMode(screen->panel, 1);
-        PopupDialog_SetText(screen->panel, entry, 0);
+        void *entry = StringList_Find(((CursorScreen *)screen)->table, ((CursorScreen *)screen)->index);
+        PopupDialog_SetMode(((CursorScreen *)screen)->panel, 1);
+        PopupDialog_SetText(((CursorScreen *)screen)->panel, entry, 0);
         Vec2A origin;
         origin.x = 0.0f;
         origin.y = 0.0f;
-        screen->origin = origin;
-        NameEntry_SetPhase(screen->state, 1);
+        ((CursorScreen *)screen)->origin = origin;
+        NameEntry_SetPhase(((CursorScreen *)screen)->state, 1);
         break;
     }
     case 1:
-        if (!PopupDialog_IsOpen(screen->panel))
-            NameEntry_SetPhase(screen->state, 2);
+        if (!PopupDialog_IsOpen(((CursorScreen *)screen)->panel))
+            NameEntry_SetPhase(((CursorScreen *)screen)->state, 2);
         break;
     case 2:
-        NameEntry_RestoreState(screen->state);
+        NameEntry_RestoreState(((CursorScreen *)screen)->state);
         break;
     }
 }

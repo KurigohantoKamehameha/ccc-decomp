@@ -1,3 +1,4 @@
+struct Osioki;
 struct S1 {
     char pad0[0x92C];
     int effect;
@@ -5,8 +6,9 @@ struct S1 {
 
 extern "C" int Effect_RequestEnd(int);
 
-extern "C" void Osioki_DeleteEffect(S1 *p0)
+extern "C" void Osioki_DeleteEffect(Osioki *osioki)
 {
+    S1 *p0 = (S1 *)osioki;
     if (p0->effect == 0) {
         return;
     }

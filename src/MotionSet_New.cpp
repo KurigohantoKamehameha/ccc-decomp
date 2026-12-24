@@ -1,11 +1,12 @@
 #include "game/funcs.h"
 #include "game/motion_set.h"
+struct Model;
 
 extern "C" {
 void *Heap3_NewTagged(int, int);
 void *Heap3_NewArrayTagged(int, int);
 
-MotionSet *MotionSet_New(int owner, int n, unsigned char pooled)
+MotionSet *MotionSet_New(Model *owner, int n, unsigned char pooled)
 {
     MotionSet *a;
     int i;

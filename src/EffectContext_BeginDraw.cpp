@@ -1,9 +1,9 @@
+struct Effect;
 extern "C" int EffectContext_SetEffect();
 extern "C" int EffectContext_UpdateWorldView();
 
-extern "C" int EffectContext_BeginDraw(void)
+extern "C" void EffectContext_BeginDraw(Effect *effect)
 {
     EffectContext_SetEffect();
-    int r1 = EffectContext_UpdateWorldView();
-    return r1;
+    EffectContext_UpdateWorldView();
 }

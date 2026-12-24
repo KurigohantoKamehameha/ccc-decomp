@@ -1,7 +1,8 @@
+struct Mat4A;
 extern "C" {
-float *Mat4_Set(float *m, float a, float b, float c, float d, float e, float f, float g, float h, float i, float j,
-    float k, float l, float n, float o, float p, float q)
+float *Mat4_Set(Mat4A *mArg, float a, float b, float c, float d, float e, float f, float g, float h, float i, float j, float k, float l, float n, float o, float p, float q)
 {
+    float *m = (float *)mArg;
     m[0] = a;
     m[1] = b;
     m[2] = c;

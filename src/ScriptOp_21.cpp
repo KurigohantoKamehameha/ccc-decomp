@@ -2,7 +2,8 @@
 #include "game/script.h"
 
 extern "C" {
-typedef struct {
+typedef struct Cell
+{
     float a;
     float b;
     float x;
@@ -12,7 +13,8 @@ typedef struct {
     char p[8];
 } Cell;
 
-typedef struct {
+typedef struct Row
+{
     unsigned int flags;
     char pad[0x34 - 4];
     Cell c[13];

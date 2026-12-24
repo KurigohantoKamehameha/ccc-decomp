@@ -16,7 +16,7 @@ inline int Lim(int v)
     return Clamp<int>(v, 0, 99999);
 }
 
-extern "C" void BattleHud_ShowActionHelp(void *self, BattleUnit *unit)
+extern "C" void BattleHud_ShowActionHelp(BattleHud *self, BattleUnit *unit)
 {
     int kind, value;
     g_BattleHelpVisible = 1;

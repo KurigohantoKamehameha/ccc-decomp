@@ -28,7 +28,7 @@ template <class X> struct R {
     R(X *q) : p(q) {}
 };
 
-extern "C" bool EffectModel_AddTexAnim(EffectModel *s, int id, int unused, int *out, bool hi)
+extern "C" bool EffectModel_AddTexAnim(EffectModel *effectModel, int id, int unused, int *out, bool hi)
 {
     R<T> ra;
     R<T> rb;
@@ -39,7 +39,7 @@ extern "C" bool EffectModel_AddTexAnim(EffectModel *s, int id, int unused, int *
         T *res = rb.p;
         if (m)
             res = new (m) T;
-        s->uvAnim = (void *)res;
+        effectModel->uvAnim = (void *)res;
     } else {
         T *z = 0;
         ra.p = z;
@@ -47,15 +47,15 @@ extern "C" bool EffectModel_AddTexAnim(EffectModel *s, int id, int unused, int *
         T *res = ra.p;
         if (m)
             res = new (m) T;
-        s->uvAnim = (void *)res;
+        effectModel->uvAnim = (void *)res;
     }
-    if (((T *)s->uvAnim) && id) {
-        ((T *)s->uvAnim)->data = id;
-        UvAnimData_Relocate((T *)s->uvAnim);
-        ((T *)s->uvAnim)->index = 1;
-        Model_SetUvAnim(s->model, ((T *)s->uvAnim));
+    if (((T *)effectModel->uvAnim) && id) {
+        ((T *)effectModel->uvAnim)->data = id;
+        UvAnimData_Relocate((T *)effectModel->uvAnim);
+        ((T *)effectModel->uvAnim)->index = 1;
+        Model_SetUvAnim(effectModel->model, ((T *)effectModel->uvAnim));
         if (out)
-            *out = ((T *)s->uvAnim)->index;
+            *out = ((T *)effectModel->uvAnim)->index;
         return true;
     }
     return 0;

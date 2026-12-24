@@ -57,51 +57,51 @@ inline struct TexRef *NewPool(int m)
     return r;
 }
 
-extern "C" void Model_CreateInstanceData(struct Model *m, unsigned char tagged)
+extern "C" void Model_CreateInstanceData(Model *model, unsigned char tagged)
 {
-    m->tagged = tagged;
-    if (m->local) {
-        Model_FreeMemory(m, m->local);
-        m->local = 0;
+    model->tagged = tagged;
+    if (model->local) {
+        Model_FreeMemory(model, model->local);
+        model->local = 0;
     }
-    if (m->world) {
-        Model_FreeMemory(m, m->world);
-        m->world = 0;
+    if (model->world) {
+        Model_FreeMemory(model, model->world);
+        model->world = 0;
     }
-    int size = m->data->bones * sizeof(struct Mat44);
+    int size = model->data->bones * sizeof(struct Mat44);
     if (tagged) {
-        m->local = (struct Mat44 *)Model_NewTaggedMemoryOrFail(m, size);
-        m->world = (struct Mat44 *)Model_NewTaggedMemoryOrFail(m, size);
+        model->local = (struct Mat44 *)Model_NewTaggedMemoryOrFail(model, size);
+        model->world = (struct Mat44 *)Model_NewTaggedMemoryOrFail(model, size);
     } else {
-        m->local = (struct Mat44 *)Model_NewMemoryOrFail(m, size);
-        m->world = (struct Mat44 *)Model_NewMemoryOrFail(m, size);
+        model->local = (struct Mat44 *)Model_NewMemoryOrFail(model, size);
+        model->world = (struct Mat44 *)Model_NewMemoryOrFail(model, size);
     }
-    for (int i = 0; i < m->data->bones; i++) {
-        Vfpu_Mat4Identity(&m->local[i]);
-        Vfpu_Mat4Identity(&m->world[i]);
+    for (int i = 0; i < model->data->bones; i++) {
+        Vfpu_Mat4Identity(&model->local[i]);
+        Vfpu_Mat4Identity(&model->world[i]);
     }
     if (tagged)
-        m->track = NewPool(m->data->nodes);
+        model->track = NewPool(model->data->nodes);
     else
-        m->track = (struct TexRef *)__vec_new(0, m->data->nodes, sizeof(struct TexRef), TexRef_Ctor);
-    if (!(m->data->flags & 4)) {
-        for (int i = 0; i < m->data->nodes; i++) {
-            void *t = m->data->node[i].track;
+        model->track = (struct TexRef *)__vec_new(0, model->data->nodes, sizeof(struct TexRef), TexRef_Ctor);
+    if (!(model->data->flags & 4)) {
+        for (int i = 0; i < model->data->nodes; i++) {
+            void *t = model->data->node[i].track;
             if (t)
-                TexRef_SetTexture(&m->track[i], t);
+                TexRef_SetTexture(&model->track[i], t);
         }
     } else {
-        for (int i = 0; i < m->data->nodes; i++) {
-            void *t = m->data->node[i].track;
+        for (int i = 0; i < model->data->nodes; i++) {
+            void *t = model->data->node[i].track;
             if (t) {
-                if (m->data->names[i])
-                    TexRef_SetTexture(&m->track[i], m->data->names[i]);
+                if (model->data->names[i])
+                    TexRef_SetTexture(&model->track[i], model->data->names[i]);
                 else
-                    TexRef_SetTexture(&m->track[i], t);
+                    TexRef_SetTexture(&model->track[i], t);
             }
         }
     }
-    Model_BuildBindPose(m);
-    if (m->data->flags & 1)
-        Model_BuildDrawLists(m);
+    Model_BuildBindPose(model);
+    if (model->data->flags & 1)
+        Model_BuildDrawLists(model);
 }

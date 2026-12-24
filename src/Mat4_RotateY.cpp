@@ -1,7 +1,7 @@
+struct Mat4;
 extern "C" int sceVfpuMatrix4RotY(int, int);
 
-extern "C" int Mat4_RotateY(int p0)
+extern "C" void Mat4_RotateY(Mat4 *p0, float arg1)
 {
-    int r0 = sceVfpuMatrix4RotY(p0, p0);
-    return r0;
+    sceVfpuMatrix4RotY((int)p0, (int)p0);
 }

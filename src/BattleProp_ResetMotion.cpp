@@ -8,9 +8,9 @@ struct Y {
     unsigned char b;
 };
 
-extern "C" void BattleProp_ResetMotion(struct BattleProp **p)
+extern "C" void BattleProp_ResetMotion(BattleProp **battleProp)
 {
-    struct BattleProp *z = *p;
+    struct BattleProp *z = *battleProp;
     if (z) {
         struct Y *y = ((struct Y *)z->model);
         if (y) {

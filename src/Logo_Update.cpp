@@ -3,7 +3,8 @@
 #include "game/vec.h"
 
 extern "C" {
-typedef struct {
+typedef struct Surface
+{
     Vec2A position;
     char pad10[16];
     unsigned int color;
@@ -13,7 +14,8 @@ typedef struct {
     char pad3C[20];
 } Surface;
 
-typedef struct {
+typedef struct Logo
+{
     char pad[0x44];
     void *table;
     char gap[8];

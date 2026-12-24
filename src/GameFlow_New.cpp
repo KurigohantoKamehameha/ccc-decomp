@@ -20,7 +20,7 @@ struct R {
     R(A *q) : p(q) {}
 };
 
-extern "C" A *GameFlow_New(void)
+extern "C" void *GameFlow_New(void)
 {
     A *z = 0;
     R r(z);

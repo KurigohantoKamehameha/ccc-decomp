@@ -14,8 +14,7 @@ extern char g_BattleHelpText[1];
 extern char s_fmt_s_2[1];
 int sprintf(char *, const char *, ...);
 
-void BattleHud_DrawSkillRow(int iconX, int iconY, int nameX, int nameY, int costX, int costY, int skill, unsigned color,
-    int row, Actor *actor, unsigned char selected, unsigned iconColor)
+void BattleHud_DrawSkillRow(int iconX, int iconY, int nameX, int nameY, int costX, int costY, int skill, unsigned int color, int row, Actor *actor, unsigned char selected, unsigned int iconColor)
 {
     int icon = Skill_GetIcon(skill);
     int offset = row * 21;

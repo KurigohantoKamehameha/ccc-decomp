@@ -7,7 +7,7 @@ long long func_0897EF9C(void *, long long, void *, long long);
 int sceMpegQueryStreamOffset(void *, void *, void *);
 int sceMpegQueryStreamSize(void *, void *);
 
-int Movie_QueryStream(void *mpeg, int p1, void *size, void *offset)
+int Movie_QueryStream(void *mpeg, int p1, int *size, int *offset)
 {
     char buf[0x800];
     int r = 0;

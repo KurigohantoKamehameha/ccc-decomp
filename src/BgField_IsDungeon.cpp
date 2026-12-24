@@ -2,7 +2,7 @@
 
 extern "C" void Area_IsDungeon(void *);
 
-extern "C" void BgField_IsDungeon(BgField *s)
+extern "C" void BgField_IsDungeon(BgField *bgField)
 {
-    Area_IsDungeon(((void *)s->id));
+    Area_IsDungeon(((void *)bgField->id));
 }

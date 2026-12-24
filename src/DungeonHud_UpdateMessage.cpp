@@ -7,34 +7,34 @@ void PopupDialog_SetState(void *, int);
 int PopupDialog_IsOpen(void *);
 void PopupDialog_Update(void *);
 
-void DungeonHud_UpdateMessage(struct DungeonHud *o)
+void DungeonHud_UpdateMessage(DungeonHud *dungeonHud)
 {
     int t;
-    switch (o->state) {
+    switch (dungeonHud->state) {
     case 0:
-        if (!DungeonHud_PopMessage(o))
+        if (!DungeonHud_PopMessage(dungeonHud))
             break;
-        PopupDialog_SetText(o->messagePopup, o->currentMessage, 0);
-        o->shownMessageId = o->currentMessageId;
-        o->state++;
-        o->messageTimer = 0;
+        PopupDialog_SetText(dungeonHud->messagePopup, dungeonHud->currentMessage, 0);
+        dungeonHud->shownMessageId = dungeonHud->currentMessageId;
+        dungeonHud->state++;
+        dungeonHud->messageTimer = 0;
     case 1:
-        t = o->messageTimer;
-        if ((t >= 0x1F && o->messageCount) || o->messageTime < t) {
-            PopupDialog_SetState(o->messagePopup, 3);
-            o->state++;
+        t = dungeonHud->messageTimer;
+        if ((t >= 0x1F && dungeonHud->messageCount) || dungeonHud->messageTime < t) {
+            PopupDialog_SetState(dungeonHud->messagePopup, 3);
+            dungeonHud->state++;
         } else {
-            o->messageTimer = t + 1;
+            dungeonHud->messageTimer = t + 1;
             break;
         }
     case 2:
-        if (!PopupDialog_IsOpen(o->messagePopup)) {
-            o->state = 0;
-            o->messageSide = 0;
+        if (!PopupDialog_IsOpen(dungeonHud->messagePopup)) {
+            dungeonHud->state = 0;
+            dungeonHud->messageSide = 0;
         }
         break;
     }
-    if (o->state)
-        PopupDialog_Update(o->messagePopup);
+    if (dungeonHud->state)
+        PopupDialog_Update(dungeonHud->messagePopup);
 }
 }

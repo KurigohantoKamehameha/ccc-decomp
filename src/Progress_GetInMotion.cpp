@@ -1,7 +1,7 @@
 #include "game/progress.h"
 
 extern "C" {
-int Progress_GetInMotion(struct Progress *progress)
+int Progress_GetInMotion(Progress *progress)
 {
     switch (progress->kind) {
     case 0:

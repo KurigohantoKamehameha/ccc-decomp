@@ -4,8 +4,9 @@ struct S1 {
     int f8;
 };
 
-extern "C" void BustTexEntry_Ctor(S1 *p0)
+extern "C" void BustTexEntry_Ctor(void *p0Arg)
 {
+    S1 *p0 = (S1 *)p0Arg;
     p0->f0 = -1;
     p0->id = -1;
     p0->f8 = 0;

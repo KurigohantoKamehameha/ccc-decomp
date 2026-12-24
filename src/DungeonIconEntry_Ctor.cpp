@@ -6,8 +6,9 @@ struct S1 {
     int f10;
 };
 
-extern "C" void DungeonIconEntry_Ctor(S1 *p0)
+extern "C" void DungeonIconEntry_Ctor(void *p0Arg)
 {
+    S1 *p0 = (S1 *)p0Arg;
     p0->id = -1;
     p0->f4 = -1;
     p0->f8 = 0;

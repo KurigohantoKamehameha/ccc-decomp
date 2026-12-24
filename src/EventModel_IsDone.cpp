@@ -6,12 +6,12 @@ struct S2 {
     int flags;
 };
 
-extern "C" int EventModel_IsDone(EventModel *p0)
+extern "C" int EventModel_IsDone(EventModel *eventModel)
 {
-    if (p0->state != 0x3) {
+    if (eventModel->state != 0x3) {
         return 0;
     }
-    if ((((S2 *)p0->obj)->flags & 0x2) == 0) {
+    if ((((S2 *)eventModel->obj)->flags & 0x2) == 0) {
         return 0;
     }
     return 0x1;

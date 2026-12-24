@@ -7,7 +7,7 @@ extern "C" int D_08A2B550;
 extern "C" void Effect_Delete(Effect *);
 extern "C" void EffectSystem_RemovePack(int);
 
-extern "C" void EffectSlots_Clear(void)
+extern "C" void EffectSlots_Clear(int arg0, int arg1, int arg2, int arg3)
 {
     int i;
     EffectSlot *e;

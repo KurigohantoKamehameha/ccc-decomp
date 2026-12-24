@@ -1,9 +1,11 @@
 extern "C" {
-typedef struct {
+typedef struct Block
+{
     int words[2];
 } Block;
 
-typedef union {
+typedef union Entry
+{
     struct {
         void *data;
         char pad[0x74];

@@ -3,11 +3,11 @@
 extern "C" {
 extern void ScreenFx_StartFieldFade(unsigned int, unsigned int, int);
 
-void FieldScene_StartFadeIn(FieldScene *o)
+void FieldScene_StartFadeIn(FieldScene *fieldScene)
 {
-    int t = o->fadeInFrames;
+    int t = fieldScene->fadeInFrames;
     if (t > 0) {
-        if (!o->whiteFade) {
+        if (!fieldScene->whiteFade) {
             ScreenFx_StartFieldFade(0xFF000000, 0, t);
             return;
             return;

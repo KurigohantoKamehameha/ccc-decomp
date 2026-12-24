@@ -3,14 +3,14 @@
 extern "C" char TriggerGet_vtable[1];
 extern "C" void *g_TriggerGet;
 
-extern "C" void TriggerGet_Dtor(struct TriggerGet *t, int f)
+extern "C" void TriggerGet_Dtor(TriggerGet *triggerGet, int f)
 {
-    if (t) {
-        t->vtable = TriggerGet_vtable;
-        TriggerGet_ReleasePack(t);
+    if (triggerGet) {
+        triggerGet->vtable = TriggerGet_vtable;
+        TriggerGet_ReleasePack(triggerGet);
         g_TriggerGet = 0;
-        Task_Dtor(t, 0);
+        Task_Dtor(triggerGet, 0);
         if (f & 1)
-            Mem_Free(t);
+            Mem_Free(triggerGet);
     }
 }

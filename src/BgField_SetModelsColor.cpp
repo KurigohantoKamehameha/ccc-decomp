@@ -1,17 +1,18 @@
+struct BgField;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void BgField_SetModelsColor(void *arg0, int arg1)
+void BgField_SetModelsColor(BgField *bgField, int arg1)
 {
     int var_a3;
     int var_t0;
     void *temp_a2;
 
     var_t0 = 0;
-    if ((*(int *)((char *)arg0 + 8)) != 0) {
+    if ((*(int *)((char *)bgField + 8)) != 0) {
         var_a3 = 0;
         do {
-            temp_a2 = (void *)((*(int *)((char *)arg0 + 8)) + var_a3);
+            temp_a2 = (void *)((*(int *)((char *)bgField + 8)) + var_a3);
             if ((*(int *)((char *)temp_a2 + 0)) & 1) {
                 (*(int *)((char *)temp_a2 + 0x1F0)) = arg1;
                 (*(int *)((char *)temp_a2 + 0x10)) = (int)((*(int *)((char *)temp_a2 + 0x10)) | 0x80);

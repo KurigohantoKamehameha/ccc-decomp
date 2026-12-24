@@ -2,10 +2,10 @@
 struct O;
 extern "C" bool EventUI_StateRefEquals(struct O *, const struct MethodPtr *);
 
-extern "C" bool EventUI_IsState(struct O *s, struct MethodPtr v)
+extern "C" bool EventUI_IsState(void *s, MethodPtr v)
 {
     struct MethodPtr x, y;
     y = v;
     x = v;
-    return EventUI_StateRefEquals(s, &x);
+    return EventUI_StateRefEquals((O *)s, &x);
 }

@@ -4,7 +4,7 @@
 extern "C" {
 int strcmp(const char *, const char *);
 
-int Model_FindTextureIndex(struct Model *o, const char *s)
+int Model_FindTextureIndex(Model *o, const char *s)
 {
     int i, n;
     if (((struct ModelData *)o->data)) {

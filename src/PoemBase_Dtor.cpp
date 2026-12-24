@@ -6,8 +6,9 @@ struct T {
 
 extern "C" char D_08A2D498[1];
 
-extern "C" void PoemBase_Dtor(struct T *t, int f)
+extern "C" void PoemBase_Dtor(void *tArg, int f)
 {
+    T *t = (T *)tArg;
     if (t) {
         t->vt = D_08A2D498;
         if (f & 1)

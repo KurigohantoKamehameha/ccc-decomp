@@ -5,9 +5,9 @@ extern "C" void sceGuDrawBufferList(int, void *, int);
 extern "C" void sceGuSetAllStatus(void *);
 extern "C" void sceGuColor(int);
 
-extern "C" void ScreenFx_End(ScreenBuffers *d)
+extern "C" void ScreenFx_End(ScreenBuffers *screenBuffers)
 {
-    sceGuDrawBufferList(g_GuPixelFormat, d->frame, 0x200);
-    sceGuSetAllStatus(d->allStatus);
+    sceGuDrawBufferList(g_GuPixelFormat, screenBuffers->frame, 0x200);
+    sceGuSetAllStatus(screenBuffers->allStatus);
     sceGuColor(0);
 }

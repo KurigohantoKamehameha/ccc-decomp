@@ -11,7 +11,7 @@ struct P {
 
 void Sg_SetParam(void *, struct P *);
 
-void Sg_Finish(struct Sg *sg)
+void Sg_Finish(Sg *sg)
 {
     struct P p;
     p.a[0] = sg->params.entry;

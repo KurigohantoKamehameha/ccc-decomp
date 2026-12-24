@@ -1,8 +1,9 @@
+struct PoemTask;
 struct O;
 typedef void (O::*Fn)();
 
-extern "C" void PoemTask_CallState(const Fn *f, O *o)
+extern "C" void PoemTask_CallState(const void *f, PoemTask *poemTask)
 {
-    if (*f)
-        (o->**f)();
+    if (*((const Fn *)f))
+        (((O *)poemTask)->**((const Fn *)f))();
 }

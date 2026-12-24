@@ -1,13 +1,16 @@
 #include "game/funcs.h"
 #include "game/save.h"
+struct OptionMenu;
 
 extern "C" {
-typedef struct {
+typedef struct MessageSpeedRates
+{
     int first;
     int second;
 } MessageSpeedRates;
 
-typedef struct {
+typedef struct ConfigScreen
+{
     char pad00[0x874];
     char controls[0x24];
     MessageSpeedRates rates[4];
@@ -20,22 +23,22 @@ extern void *memset(void *, int, unsigned int);
 extern void SaveConfig_SetDefaults(SaveConfig *);
 extern void OptionConfig_Set(void *, int, int, int, int, int, int, int);
 
-void OptionMenu_LoadConfig(ConfigScreen *screen)
+void OptionMenu_LoadConfig(OptionMenu *screen)
 {
     int saved = g_Save.config.messageSpeed;
-    memset(screen->rates, 0, sizeof(screen->rates));
+    memset(((ConfigScreen *)screen)->rates, 0, sizeof(((ConfigScreen *)screen)->rates));
     int i;
     for (i = 0; i < 4; ++i) {
         g_Save.config.messageSpeed = i;
-        MessageSpeed_GetRates(&screen->rates[i].first, &screen->rates[i].second);
+        MessageSpeed_GetRates(&((ConfigScreen *)screen)->rates[i].first, &((ConfigScreen *)screen)->rates[i].second);
     }
     g_Save.config.messageSpeed = saved;
-    screen->current = g_Save.config;
+    ((ConfigScreen *)screen)->current = g_Save.config;
     SaveConfig defaults;
     SaveConfig_SetDefaults(&defaults);
-    screen->defaults = defaults;
-    OptionConfig_Set(screen->controls, screen->current.messageSpeed, screen->current.voiceEnabled,
-        screen->current.bgmVolume, screen->current.voiceVolume, screen->current.cameraReversed,
-        screen->current.difficulty, screen->current.useSavedData);
+    ((ConfigScreen *)screen)->defaults = defaults;
+    OptionConfig_Set(((ConfigScreen *)screen)->controls, ((ConfigScreen *)screen)->current.messageSpeed, ((ConfigScreen *)screen)->current.voiceEnabled,
+        ((ConfigScreen *)screen)->current.bgmVolume, ((ConfigScreen *)screen)->current.voiceVolume, ((ConfigScreen *)screen)->current.cameraReversed,
+        ((ConfigScreen *)screen)->current.difficulty, ((ConfigScreen *)screen)->current.useSavedData);
 }
 }

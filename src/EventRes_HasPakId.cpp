@@ -1,3 +1,4 @@
+struct EventRes;
 struct R {
     char pad[0x84];
 
@@ -7,8 +8,9 @@ struct R {
     } a[15], b[15];
 };
 
-extern "C" int EventRes_HasPakId(struct R *s, int v)
+extern "C" int EventRes_HasPakId(EventRes *eventRes, int v)
 {
+    R *s = (R *)eventRes;
     for (int i = 0; i < 15; i++) {
         if (s->a[i].k == v)
             return 1;

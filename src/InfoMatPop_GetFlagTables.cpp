@@ -2,7 +2,7 @@ extern "C" {
 unsigned int InfoMatPop_GetFlagTables(unsigned int param_1, unsigned int *param_2, unsigned int *param_3)
 {
     unsigned int uVar1;
-    if ((param_2 != ((unsigned int *)0x0)) && (param_3 != ((unsigned int *)0x0))) {
+    if ((param_2 != (unsigned int *)0x0) && (param_3 != (unsigned int *)0x0)) {
         *param_2 = 0xffffffff;
         param_2[1] = 0xffffffff;
         param_2[2] = 0xffffffff;

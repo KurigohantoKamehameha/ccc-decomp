@@ -3,11 +3,13 @@ extern "C" {
 #include "game/actor_motion.h"
 #include "game/game_flags.h"
 
-typedef struct {
+typedef struct R
+{
     int f0, id;
 } R;
 
-typedef struct {
+typedef struct Model
+{
     char p[0x80];
     R *motion;
 } Model;

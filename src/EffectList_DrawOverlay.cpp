@@ -14,13 +14,13 @@ struct E {
 
 void Effect_Draw(struct E *);
 
-void EffectList_DrawOverlay(struct EffectList *o)
+void EffectList_DrawOverlay(EffectList *effectList)
 {
     int i;
-    if (!((struct E *)o->effects))
+    if (!((struct E *)effectList->effects))
         return;
-    for (i = 0; i < o->count; i++) {
-        struct E *e = &((struct E *)o->effects)[i];
+    for (i = 0; i < effectList->count; i++) {
+        struct E *e = &((struct E *)effectList->effects)[i];
         int ok = e ? (e->a && e->b && e->c) : 0;
         if (ok && e->off == 1)
             Effect_Draw(e);

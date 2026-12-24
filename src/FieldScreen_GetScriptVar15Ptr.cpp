@@ -2,7 +2,7 @@ extern "C" {
 
 extern char g_ScreenBars;
 
-void *FieldScreen_GetScriptVar15Ptr(void)
+void *FieldScreen_GetScriptVar15Ptr(int arg0, int arg1, int arg2, int arg3)
 {
     return (&g_ScreenBars) + 8;
 }

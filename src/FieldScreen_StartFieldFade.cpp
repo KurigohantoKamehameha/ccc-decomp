@@ -17,7 +17,7 @@ struct FieldScene *Field_Get(void);
 void RenderTask_Clear(struct RenderTask *);
 void RenderTask_BuildMatrix(struct MobLayout *, int, struct RenderTask *, void *);
 
-void FieldScreen_StartFieldFade(int a, int b, int c)
+void FieldScreen_StartFieldFade(int a, int b, int c, int arg3)
 {
     struct FieldScene *f = Field_Get();
     struct MobLayout *s;

@@ -3,12 +3,14 @@
 #include "game/battle.h"
 
 extern "C" {
-typedef struct {
+typedef struct SoundTrack
+{
     char pad[0x20];
     int track;
 } SoundTrack;
 
-typedef struct {
+typedef struct Sound
+{
     int field0;
     SoundTrack stream;
 } Sound;

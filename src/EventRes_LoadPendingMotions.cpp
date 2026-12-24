@@ -7,14 +7,14 @@ void *memset(void *, int, size_t);
 
 int EventRes_AddMotion(EventRes *, char *, int);
 
-void EventRes_LoadPendingMotions(EventRes *o)
+void EventRes_LoadPendingMotions(EventRes *eventRes)
 {
     int i;
     for (i = 0; i < 15; i++) {
-        if (strlen(o->pakNames[i].name)) {
-            if (EventRes_AddMotion(o, o->pakNames[i].name, o->pakNames[i].id)) {
-                memset(o->pakNames[i].name, 0, 0x80);
-                o->pakNames[i].id = -1;
+        if (strlen(eventRes->pakNames[i].name)) {
+            if (EventRes_AddMotion(eventRes, eventRes->pakNames[i].name, eventRes->pakNames[i].id)) {
+                memset(eventRes->pakNames[i].name, 0, 0x80);
+                eventRes->pakNames[i].id = -1;
             }
         }
     }

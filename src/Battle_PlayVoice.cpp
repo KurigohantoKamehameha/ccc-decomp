@@ -6,7 +6,7 @@ extern void *g_Sound;
 int Battle_GetStoryVoice(struct Battle *);
 void Sound_PlayVoice(void *, char *, unsigned char, int, void *, int);
 
-void Battle_PlayVoice(struct Battle *battle)
+void Battle_PlayVoice(Battle *battle, int arg1, int arg2)
 {
     int v;
     battle->startVoice = -1;

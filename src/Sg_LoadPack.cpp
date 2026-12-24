@@ -8,7 +8,7 @@ extern "C" void Sg_SetPhase(void *, int);
 extern "C" int Pak_PendingCount(void);
 extern "C" void Sg_SetState(void *, const MethodPtr *, bool);
 
-extern "C" void Sg_LoadPack(struct Sg *sg)
+extern "C" void Sg_LoadPack(Sg *sg)
 {
     switch (sg->state.phase) {
     case 0:

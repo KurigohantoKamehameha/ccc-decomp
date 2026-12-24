@@ -9,7 +9,7 @@ void *memcpy(void *, const void *, unsigned int);
 void Pak_ReleaseByName(char *);
 void Pak_Release(char *);
 
-void CharaAssets_FreeAll(struct CharacterAssets *assets)
+void CharaAssets_FreeAll(CharacterAssets *assets)
 {
     char a[128], b[128];
     int n;

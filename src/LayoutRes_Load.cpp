@@ -2,7 +2,7 @@
 extern "C" LayoutResEntry g_LayoutRes[256];
 extern "C" void *LayoutRes_LoadScripts(void *, LayoutResEntry *, int, void *);
 
-extern "C" void *LayoutRes_Load(void *a, int id, void *b)
+extern "C" void *LayoutRes_Load(const char *a, int id, void *b)
 {
     int i;
     LayoutResEntry *e;
@@ -14,5 +14,5 @@ extern "C" void *LayoutRes_Load(void *a, int id, void *b)
     }
     if (i == 256)
         return 0;
-    return LayoutRes_LoadScripts(a, e, id, b);
+    return LayoutRes_LoadScripts((void *)a, e, id, b);
 }

@@ -3,7 +3,7 @@
 extern "C" EffectSlot g_EffectSlots[1];
 extern "C" void Effect_Delete(void *);
 
-extern "C" void EffectSlots_Delete(void *o)
+extern "C" void EffectSlots_Delete(void *o, int arg1, int arg2, int arg3)
 {
     int i;
     EffectSlot *e;

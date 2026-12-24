@@ -20,9 +20,9 @@ extern void Vfpu_Mat4LookAt(Mat44A *, Vec3WA *, Vec3WA *, Vec3WA *);
 extern void sceVfpuMatrix4RotY(Mat44A *, Mat44A *, float);
 extern void Vfpu_Mat4Translate(Mat44A *, Mat44A *, Vec3WA *);
 
-void CharaViewer_Draw(CharaViewer *s)
+void CharaViewer_Draw(CharaViewer *charaViewer)
 {
-    if (!s->active) {
+    if (!charaViewer->active) {
         return;
     }
     int id = g_Save.playerId;
@@ -60,12 +60,12 @@ void CharaViewer_Draw(CharaViewer *s)
     sceGuSetMatrix(1, &view);
     Vfpu_Mat4Identity(&world);
     Vfpu_Mat4Identity(&scale);
-    scale.m[0][0] = s->scaleX;
-    scale.m[1][1] = s->scaleY;
-    scale.m[2][2] = s->scaleZ;
+    scale.m[0][0] = charaViewer->scaleX;
+    scale.m[1][1] = charaViewer->scaleY;
+    scale.m[2][2] = charaViewer->scaleZ;
     Vfpu_Mat4Mul(&world, &world, &scale);
-    sceVfpuMatrix4RotY(&world, &world, s->angle);
-    Vfpu_Mat4Translate(&world, &world, ((Vec3WA *)&s->x));
+    sceVfpuMatrix4RotY(&world, &world, charaViewer->angle);
+    Vfpu_Mat4Translate(&world, &world, ((Vec3WA *)&charaViewer->x));
     ((ViewerActor *)a)->matrix = world;
     ((ViewerActor *)a)->v1();
 }

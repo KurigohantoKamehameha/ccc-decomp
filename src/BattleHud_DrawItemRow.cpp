@@ -13,8 +13,7 @@ extern const char s_fmt_s_2[1];
 int Text_Draw(float, float, int, int, const char *, int, unsigned, float, float, int, unsigned, int, int, int, int);
 int sprintf(char *, const char *, ...);
 
-void BattleHud_DrawItemRow(int iconX, int iconY, int nameX, int nameY, int numX, int numY, int markX, int markY,
-    Item *item, int row, bool selected, int number, int color, int iconColor)
+void BattleHud_DrawItemRow(int iconX, int iconY, int nameX, int nameY, int numX, int numY, int markX, int markY, Item *item, int row, bool selected, int number, int color, int iconColor)
 {
     int sprite = 0x1340006;
     BattleHud_DrawSprite(iconX, iconY + row * 21, 1.0f, 1.0f, 0.0f, iconColor, 0, 0, sprite, 0, 15, 1, 1);

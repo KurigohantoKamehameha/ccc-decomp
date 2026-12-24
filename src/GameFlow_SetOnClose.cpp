@@ -1,6 +1,6 @@
 #include "game/game_flow.h"
 
-extern "C" void GameFlow_SetOnClose(GameFlow *s, int x)
+extern "C" void GameFlow_SetOnClose(GameFlow *gameFlow, int x)
 {
-    s->onClose = x;
+    gameFlow->onClose = x;
 }

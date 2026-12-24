@@ -5,18 +5,18 @@ extern "C" {
 extern int D_08A29648;
 void FieldObj_SetModelColor(struct FieldObj *, int);
 
-void FieldObj_StartDarken(struct FieldObj *o, int a)
+void FieldObj_StartDarken(FieldObj *fieldObj, int a)
 {
-    if (((struct Model **)o->vars) && *((struct Model **)o->vars)) {
-        struct Model *q = *((struct Model **)o->vars);
+    if (((struct Model **)fieldObj->vars) && *((struct Model **)fieldObj->vars)) {
+        struct Model *q = *((struct Model **)fieldObj->vars);
         if (!a) {
-            FieldObj_SetModelColor(o, D_08A29648);
+            FieldObj_SetModelColor(fieldObj, D_08A29648);
             return;
         }
-        o->colorTime = 0;
-        o->colorDuration = a;
-        o->colorFrom = q->color;
-        o->colorTo = D_08A29648;
+        fieldObj->colorTime = 0;
+        fieldObj->colorDuration = a;
+        fieldObj->colorFrom = q->color;
+        fieldObj->colorTo = D_08A29648;
     }
 }
 }

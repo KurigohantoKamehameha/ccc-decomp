@@ -1,8 +1,9 @@
 extern "C" {
 void sceVfpuMemcpy(void *, const void *, int);
 
-float *Model_GetRotation(char **p, float *out)
+float *Model_GetRotation(char **p, void *outArg)
 {
+    float *out = (float *)outArg;
     float m[16];
     sceVfpuMemcpy(out, *p + 0x40, 0x40);
     sceVfpuMemcpy(out, m, 0x40);

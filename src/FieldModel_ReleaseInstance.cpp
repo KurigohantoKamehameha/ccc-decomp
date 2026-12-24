@@ -14,15 +14,15 @@ struct O {
 void Model_FreeBoneTweens(struct E *);
 void Model_FreeMaterialTweens(struct E *);
 
-void FieldModel_ReleaseInstance(struct O *o, struct E *p)
+void FieldModel_ReleaseInstance(void *o, void *p)
 {
     int i;
-    for (i = 0; i < o->modelCount; i++) {
-        if (&o->models[i] != p)
+    for (i = 0; i < ((O *)o)->modelCount; i++) {
+        if (&((O *)o)->models[i] != (E *)p)
             continue;
-        o->models[i].used = 0;
-        Model_FreeBoneTweens(&o->models[i]);
-        Model_FreeMaterialTweens(&o->models[i]);
+        ((O *)o)->models[i].used = 0;
+        Model_FreeBoneTweens(&((O *)o)->models[i]);
+        Model_FreeMaterialTweens(&((O *)o)->models[i]);
         break;
     }
 }

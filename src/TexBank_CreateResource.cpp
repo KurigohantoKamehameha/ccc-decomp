@@ -1,7 +1,8 @@
 #include "game/texture.h"
 
 extern "C" {
-typedef struct {
+typedef struct SubB
+{
     int format;
     int size;
     int f08;

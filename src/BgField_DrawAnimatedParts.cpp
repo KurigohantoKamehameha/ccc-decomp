@@ -28,7 +28,7 @@ extern "C" G *g_Camera;
 extern "C" int BgField_IsDrawStep(void);
 extern "C" void BgField_DrawCurrentAnimated(V *);
 
-extern "C" void BgField_DrawAnimatedParts(void)
+extern "C" void BgField_DrawAnimatedParts(int arg0)
 {
     V v(0.0f, 0.0f, 0.0f);
     A *a = (A *)Actor_FindByKind(g_Camera->kind);

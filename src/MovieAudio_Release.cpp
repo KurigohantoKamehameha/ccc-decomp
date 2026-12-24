@@ -8,23 +8,23 @@ void Heap_FreeOrFail(void *, void *);
 int sceKernelDeleteSema(int);
 extern void *g_MovieAudioOutput[2];
 
-int MovieAudio_Release(struct MovieAudio *s)
+int MovieAudio_Release(MovieAudio *movieAudio)
 {
     int i;
-    sceKernelDeleteSema(s->sema);
-    if (((void **)s->buffers)) {
-        for (i = 0; i < s->bufferCount; i++) {
-            if (((void **)s->buffers)[i]) {
-                Heap_FreeOrFail(Heap_Get(3), ((void **)s->buffers)[i]);
-                ((void **)s->buffers)[i] = 0;
+    sceKernelDeleteSema(movieAudio->sema);
+    if (((void **)movieAudio->buffers)) {
+        for (i = 0; i < movieAudio->bufferCount; i++) {
+            if (((void **)movieAudio->buffers)[i]) {
+                Heap_FreeOrFail(Heap_Get(3), ((void **)movieAudio->buffers)[i]);
+                ((void **)movieAudio->buffers)[i] = 0;
             }
         }
-        Heap_FreeOrFail(Heap_Get(3), ((void **)s->buffers));
-        s->buffers = (void *)(0);
+        Heap_FreeOrFail(Heap_Get(3), ((void **)movieAudio->buffers));
+        movieAudio->buffers = (void *)(0);
     }
-    if (((void *)s->times)) {
-        Heap_FreeOrFail(Heap_Get(3), ((void *)s->times));
-        s->times = (void *)(0);
+    if (((void *)movieAudio->times)) {
+        Heap_FreeOrFail(Heap_Get(3), ((void *)movieAudio->times));
+        movieAudio->times = (void *)(0);
     }
     for (i = 0; i < 2; i++) {
         if (g_MovieAudioOutput[i]) {

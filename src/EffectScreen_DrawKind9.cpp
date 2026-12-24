@@ -65,7 +65,7 @@ static inline int Ceil(float f)
     n++;                                                                                                               \
     q++
 
-void EffectScreen_DrawKind9(Arg *s)
+void EffectScreen_DrawKind9(void *s)
 {
     Mat44A proj, view, world;
     Vec3WA at, eye, up;
@@ -97,18 +97,18 @@ void EffectScreen_DrawKind9(Arg *s)
     w = 512.0f;
     h = w;
     wx = 3.0f;
-    zoom = s->zoom;
+    zoom = ((Arg *)s)->zoom;
     Vec3 pos;
-    pos.x = s->pos.x;
-    pos.y = s->pos.y;
-    pos.z = s->pos.z;
-    r = s->r;
-    g = s->g;
-    b = s->b;
+    pos.x = ((Arg *)s)->pos.x;
+    pos.y = ((Arg *)s)->pos.y;
+    pos.z = ((Arg *)s)->pos.z;
+    r = ((Arg *)s)->r;
+    g = ((Arg *)s)->g;
+    b = ((Arg *)s)->b;
     hx = w * 0.5f;
     hy = h * 0.5f;
     wy = h * wx / w;
-    a = s->a;
+    a = ((Arg *)s)->a;
     t = w / wx;
     zy = w * zoom / h;
     int nx = Ceil(t) * 2 + 2;
@@ -123,28 +123,28 @@ void EffectScreen_DrawKind9(Arg *s)
     n = 1;
     q = v + 1;
     for (t = 0.0f; t < w; t += wx) {
-        u = t / w - s->amount * zoom * ((t - v->x) / hx);
-        tv = 1.0f - s->amount * zy * ((h - v->y) / hy);
+        u = t / w - ((Arg *)s)->amount * zoom * ((t - v->x) / hx);
+        tv = 1.0f - ((Arg *)s)->amount * zy * ((h - v->y) / hy);
         VTX(q, u, tv, (float)(int)t, (float)(int)h);
     }
     for (t = 0.0f; t < h; t += wy) {
         tv = 1.0f - t / h;
-        u = 1.0f - s->amount * zoom * ((w - v->x) / hx);
+        u = 1.0f - ((Arg *)s)->amount * zoom * ((w - v->x) / hx);
         y = h - t;
-        tv -= s->amount * zy * ((y - v->y) / hy);
+        tv -= ((Arg *)s)->amount * zy * ((y - v->y) / hy);
         VTX(q, u, tv, (float)(int)w, (float)(int)y);
     }
     for (t = 0.0f; t < w; t += wx) {
         x = w - t;
-        u = 1.0f - t / w - s->amount * zoom * ((x - v->x) / hx);
+        u = 1.0f - t / w - ((Arg *)s)->amount * zoom * ((x - v->x) / hx);
         tv = 0.0f;
-        tv += s->amount * zy * v->y / hy;
+        tv += ((Arg *)s)->amount * zy * v->y / hy;
         VTX(q, u, tv, (float)(int)x, 0.0f);
     }
     for (t = 0.0f; t < h; t += wy) {
         u = 0.0f;
-        u += s->amount * zoom * pos.x / hx;
-        tv = t / h - s->amount * zy * ((t - pos.y) / hy);
+        u += ((Arg *)s)->amount * zoom * pos.x / hx;
+        tv = t / h - ((Arg *)s)->amount * zy * ((t - pos.y) / hy);
         VTX(q, u, tv, 0.0f, (float)(int)t);
     }
     q->u = v[1].u;

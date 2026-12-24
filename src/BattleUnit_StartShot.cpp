@@ -67,7 +67,7 @@ struct Camera {
     }
 };
 
-extern "C" int BattleUnit_StartShot(BattleUnitView *unit, int id, int pri, int c, int d)
+extern "C" int BattleUnit_StartShot(BattleUnit *unit, int id, int pri, int c, int d)
 {
     BattleView *b = ((BattleView *)Battle_Get());
     if (b) {
@@ -76,7 +76,7 @@ extern "C" int BattleUnit_StartShot(BattleUnitView *unit, int id, int pri, int c
             return 0;
     }
     int cur = g_Camera->shotPriority;
-    int r = BattleUnit_CheckCond(unit, c);
+    int r = BattleUnit_CheckCond((BattleUnitView *)unit, c);
     if (cur == -1 || cur >= pri) {
         if (r) {
             g_Camera->shotPriority = pri;
@@ -85,10 +85,10 @@ extern "C" int BattleUnit_StartShot(BattleUnitView *unit, int id, int pri, int c
                 Pos3 v(0.0f, 0.0f, 1.0f);
                 Camera *cam = g_Camera;
                 int n = CamBank_Find(unit->camBank, id);
-                BattleUnit_GetForward(unit, &dir);
+                BattleUnit_GetForward((BattleUnitView *)unit, &dir);
                 cam->Set(n, false, *(Vec3W *)&unit->position, Vec3_YawDiff(&v, &dir));
                 if (unit->side >= 2)
-                    BattleUnit_SetTurnTarget(unit, 0, 0);
+                    BattleUnit_SetTurnTarget((BattleUnitView *)unit, 0, 0);
             } else {
                 BattleView *q = ((BattleView *)Battle_Get());
                 if (q) {

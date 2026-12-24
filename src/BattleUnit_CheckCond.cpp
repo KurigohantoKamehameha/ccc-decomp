@@ -4,8 +4,9 @@ struct BattleUnitView : BattleUnit {
     bool has(unsigned int m) { return (condFlags & m) != 0; }
 };
 
-extern "C" int BattleUnit_CheckCond(BattleUnitView *unit, int k)
+extern "C" int BattleUnit_CheckCond(BattleUnit *battleUnit, int k)
 {
+    BattleUnitView *unit = (BattleUnitView *)battleUnit;
     int r = 0;
     if (k == 0) {
         r = 1;

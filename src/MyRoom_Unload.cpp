@@ -27,28 +27,28 @@ extern "C" void LayoutRes_Unload(int);
 extern "C" char D_089BCDC0[1];
 extern "C" void MyRoom_SetState(void *, void *, int);
 
-extern "C" void MyRoom_Unload(MyRoom *s)
+extern "C" void MyRoom_Unload(MyRoom *myRoom)
 {
-    if (((B *)s->view))
-        ((B *)s->view)->done = 1;
-    if (((B *)s->view)) {
-        delete ((B *)s->view);
-        s->view = 0;
+    if (((B *)myRoom->view))
+        ((B *)myRoom->view)->done = 1;
+    if (((B *)myRoom->view)) {
+        delete ((B *)myRoom->view);
+        myRoom->view = 0;
     }
     Player_ReleaseModel();
     NpcPack_Release();
-    Layout_Release((char *)s + 0xB0);
-    Layout_Release((char *)s + 0x50);
+    Layout_Release((char *)myRoom + 0xB0);
+    Layout_Release((char *)myRoom + 0x50);
     FileRef_Free(&g_MyRoomPos);
     g_MyRoomPos.a = 0;
     g_MyRoomPos.b = 0;
     FileRef_Free(&g_MyRoomPos);
     Sound_FreeBank(g_Sound, 4);
     Sound_FreeBank(g_Sound, 0x58);
-    MyRoom_FreeTexBank(s);
+    MyRoom_FreeTexBank(myRoom);
     TexBank_Free(0x299);
     ResTable_Remove(0x442);
     LayoutRes_Unload(0x445);
     LayoutRes_Unload(0x442);
-    MyRoom_SetState((char *)s + 0x110, D_089BCDC0, 0);
+    MyRoom_SetState((char *)myRoom + 0x110, D_089BCDC0, 0);
 }

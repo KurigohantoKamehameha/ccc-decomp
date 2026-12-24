@@ -1,6 +1,7 @@
 #include "game/vec_copy.h"
 
-typedef struct {
+typedef struct OrbitState
+{
     char pad00[0x48];
     unsigned flags;
     char pad4C[0x330 - 0x4C];

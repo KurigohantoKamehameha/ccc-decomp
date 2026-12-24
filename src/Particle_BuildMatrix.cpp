@@ -135,7 +135,7 @@ static inline Mat44A *CopyMat(Mat44A *d, const Mat44A *src)
     return 0;
 }
 
-extern "C" float Particle_BuildMatrix(Particle *o, Mat44A *out)
+extern "C" float Particle_BuildMatrix(Particle *o, Mat44A *out, int arg2)
 {
     float r = 0.0f;
     if (!(o->flags & 0x20)) {

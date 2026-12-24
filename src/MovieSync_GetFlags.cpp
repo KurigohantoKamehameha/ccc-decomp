@@ -2,7 +2,7 @@
 
 extern "C" void MovieFlags_Get(void *);
 
-extern "C" void MovieSync_GetFlags(MovieSync *s)
+extern "C" void MovieSync_GetFlags(MovieSync *movieSync, int *arg1)
 {
-    MovieFlags_Get(s->buffer);
+    MovieFlags_Get(movieSync->buffer);
 }

@@ -1,6 +1,6 @@
 extern "C" int StatusList_Destroy(int, int, int, int);
 
-extern "C" int FieldStatus_Exit(int a, int b, int c, int d)
+extern "C" void FieldStatus_Exit(int a, int b, int c, int d)
 {
-    return StatusList_Destroy(a, b, c, d);
+    StatusList_Destroy(a, b, c, d);
 }

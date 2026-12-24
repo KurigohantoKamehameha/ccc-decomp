@@ -15,45 +15,45 @@ extern int ModeSelect_IsOpen(void);
 extern void TitleAdvice_Open(void);
 extern int TitleAdvice_IsOpen(void);
 
-void TitleScene_Update(TitleScene *b)
+void TitleScene_Update(TitleScene *titleScene)
 {
-    switch (b->step) {
+    switch (titleScene->step) {
     case 0:
         Logo_LoadAssets();
-        b->step++;
+        titleScene->step++;
         break;
     case 1:
         if (Logo_IsDone()) {
             Logo_Close();
-            b->step++;
+            titleScene->step++;
         }
         break;
     case 2:
         Title_LoadAssets();
-        b->step++;
+        titleScene->step++;
         break;
     case 3:
         if (Title_IsDone()) {
             Title_Close();
             if (!Title_GetResult()) {
-                b->step++;
+                titleScene->step++;
                 ModeSelect_Open();
             } else {
                 GameFlow_RequestNext(GameFlow_Get());
-                b->step = -1;
+                titleScene->step = -1;
             }
         }
         break;
     case 4:
         if (!ModeSelect_IsOpen()) {
             TitleAdvice_Open();
-            b->step++;
+            titleScene->step++;
         }
         break;
     case 5:
         if (!TitleAdvice_IsOpen()) {
             GameFlow_RequestNext(GameFlow_Get());
-            b->step = -1;
+            titleScene->step = -1;
         }
         break;
     }

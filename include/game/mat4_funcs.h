@@ -1,0 +1,37 @@
+#ifndef GAME_MAT4_FUNCS_H
+#define GAME_MAT4_FUNCS_H
+
+struct IMat;
+struct Mat4;
+struct Mat44;
+struct Mat4A;
+struct Vec4;
+
+extern "C" {
+int Mat4_Determinant(Mat4 *a, int b, int c, int d);
+Mat4 *Mat4_FromAxisAngle(Mat4 *out, const void *unused, Vec4 *q, float a);
+float Mat4_GetPitch(IMat *iMat);
+float Mat4_GetRoll(void *m);
+float Mat4_GetYaw(void *mArg);
+void Mat4_Identity(Mat4 *a, int b, int c, int d);
+void Mat4_InitGlobalIdentity(void);
+void Mat4_InverseTransform(Mat44 *dst, const Mat44 *src);
+int Mat4_NormalizeAxes(Mat4 *a0);
+void Mat4_RotateLocalXYZ(Mat4 *out, Mat4 *b, float x, float y, float z);
+void Mat4_RotateLocalXZY(Mat4 *out, Mat4 *b, float x, float y, float z);
+void Mat4_RotateLocalYXZ(Mat4 *out, Mat4 *b, float x, float y, float z);
+void Mat4_RotateLocalYZX(Mat4 *out, Mat4 *b, float x, float y, float z);
+void Mat4_RotateLocalZXY(Mat4 *out, Mat4 *b, float x, float y, float z);
+void Mat4_RotateLocalZYX(Mat4 *out, Mat4 *b, float x, float y, float z);
+void Mat4_RotateY(Mat4 *p0, float arg1);
+Mat4 *Mat4_RotateYXZ(Mat4 *out, Mat4 *in, float x, float y, float z);
+Mat4 *Mat4_ScaleRow0(Mat4 *p0, const void *p1Arg, float x0);
+Mat4 *Mat4_ScaleRow1(Mat4 *p0, const void *p1Arg, float x0);
+Mat4 *Mat4_ScaleRow2(Mat4 *p0, const void *p1Arg, float x0);
+float *Mat4_Set(Mat4A *mArg, float a, float b, float c, float d, float e, float f, float g, float h, float i, float j, float k, float l, float n, float o, float p, float q);
+void Mat4_SetScale(float *m, float x, float y, float z);
+float *Mat4_TransformDir(float *out, const float *in, const float *m);
+float *Mat4_TransformPoint(float *out, const float *in, const float *m);
+}
+
+#endif

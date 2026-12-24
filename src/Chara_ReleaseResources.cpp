@@ -4,7 +4,8 @@
 #include "game/motion_set.h"
 
 extern "C" {
-typedef struct {
+typedef struct AreaShapeOwner
+{
     char pad00[12];
     void *owner;
 } AreaShapeOwner;

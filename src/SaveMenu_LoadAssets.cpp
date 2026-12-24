@@ -3,12 +3,14 @@
 #include "game/save_menu.h"
 
 extern "C" {
-typedef struct {
+typedef struct AssetBuffer
+{
     void *data;
     unsigned int size;
 } AssetBuffer;
 
-typedef struct {
+typedef struct MenuFiles
+{
     const char *layout;
     const char *motion;
     const char *textures;

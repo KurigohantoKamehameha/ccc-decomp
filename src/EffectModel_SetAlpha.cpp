@@ -1,10 +1,10 @@
 #include "game/model.h"
 #include "game/effect_model.h"
 
-extern "C" void EffectModel_SetAlpha(struct EffectModel *s, float v)
+extern "C" void EffectModel_SetAlpha(EffectModel *effectModel, float v)
 {
-    if (s) {
-        struct Model *t = ((struct Model *)s->model);
+    if (effectModel) {
+        struct Model *t = ((struct Model *)effectModel->model);
         t->flags |= 0x40;
         t->alpha = (int)(v * 255.0f);
     }

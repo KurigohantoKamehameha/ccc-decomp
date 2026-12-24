@@ -18,18 +18,18 @@ void sceGuLogicalOp(int);
 void *sceGuGetMemory(int);
 void sceGuDrawArray(int, int, int, void *, void *);
 
-void ScreenFx_Begin(struct ScreenBuffers *s)
+void ScreenFx_Begin(ScreenBuffers *screenBuffers)
 {
     int f = (g_FrameIndex & 1) ? 1 : 0;
     struct Vtx *v;
-    s->allStatus = sceGuGetAllStatus();
-    s->shownOffset = f ? 0 : 0x44000;
-    s->frame = (void *)(f ? 0x44000 : 0);
+    screenBuffers->allStatus = sceGuGetAllStatus();
+    screenBuffers->shownOffset = f ? 0 : 0x44000;
+    screenBuffers->frame = (void *)(f ? 0x44000 : 0);
     sceGuTexFilter(1, 1);
     sceGuTexFunc(0, 0);
     sceGuTexMode(g_GuPixelFormat, 0, 0, 0);
     sceGuTexWrap(1, 1);
-    sceGuDrawBufferList(g_GuPixelFormat, (void *)s->work2, 0x100);
+    sceGuDrawBufferList(g_GuPixelFormat, (void *)screenBuffers->work2, 0x100);
     sceGuSetAllStatus(0x40000);
     sceGuLogicalOp(0);
     v = (struct Vtx *)sceGuGetMemory(sizeof(struct Vtx) * 2);

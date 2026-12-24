@@ -9,15 +9,15 @@ struct S {
 
 extern "C" void BattleUnit_DeleteEffects(S *, int);
 
-extern "C" void BattleUnit_TickStun(S *unit, unsigned char all)
+extern "C" void BattleUnit_TickStun(void *unit, unsigned char all)
 {
     int r = 0;
-    if (unit->n > 0) {
+    if (((S *)unit)->n > 0) {
         r = 1;
-        unit->u--;
+        ((S *)unit)->u--;
         if (all)
-            unit->n = 0;
+            ((S *)unit)->n = 0;
     }
-    if (r && unit->n == 0)
-        BattleUnit_DeleteEffects(unit, 4);
+    if (r && ((S *)unit)->n == 0)
+        BattleUnit_DeleteEffects((S *)unit, 4);
 }

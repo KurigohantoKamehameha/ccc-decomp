@@ -58,7 +58,7 @@ void EffectModel_SetRotation(void *, Node *);
 void EffectModel_UpdateMatrix(void *);
 void Emitter_BuildQuads(Group *);
 
-int EffectFollow_Update(Eff *eff)
+int EffectFollow_Update(void *eff)
 {
     Mat m;
     Vfpu_Mat4Identity(&m);
@@ -71,9 +71,9 @@ int EffectFollow_Update(Eff *eff)
         m.t.y = pos.y;
     }
     EffectContext_UpdateFrustum();
-    EffectContext_BeginUpdate(eff);
+    EffectContext_BeginUpdate((Eff *)eff);
     for (int i = 0; i < 32; i++) {
-        Ent *ent = EffectTrackPool_Get(eff->trackIds[i]);
+        Ent *ent = EffectTrackPool_Get(((Eff *)eff)->trackIds[i]);
         if (!ent)
             continue;
         for (int j = 0; j < ent->emitterCount; j++) {

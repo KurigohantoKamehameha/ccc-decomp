@@ -1,10 +1,10 @@
 #include "game/main_menu.h"
 #include "game/state_of.h"
 
-extern "C" void MainMenu_SetParam(StateOf<MainMenuParams> *state, const MainMenuParams *v)
+extern "C" void MainMenu_SetParam(void *state, const MainMenuParams *mainMenuParams)
 {
-    if (*v != state->params) {
-        MainMenuParams *params = &state->params;
-        *params = *v;
+    if (*mainMenuParams != ((StateOf<MainMenuParams> *)state)->params) {
+        MainMenuParams *params = &((StateOf<MainMenuParams> *)state)->params;
+        *params = *mainMenuParams;
     }
 }

@@ -9,7 +9,7 @@ extern "C" void TexBank_Free(int);
 extern "C" void Task_Dtor(void *, int);
 extern "C" void Mem_Free(void *);
 
-extern "C" void ReizyuLeo_Dtor(struct ReizyuLeo *leo, int f)
+extern "C" void ReizyuLeo_Dtor(ReizyuLeo *leo, int f)
 {
     if (leo) {
         leo->vtable = (void *)ReizyuLeo_vtable;

@@ -3,8 +3,7 @@
 extern "C" void Text_Draw(
     float, float, int, int, const char *, int, unsigned int, float, float, int, unsigned int, int, int, int, int);
 
-extern "C" void Text_DrawVec(const Vec2 *origin, const Vec2 *scale, const Vec2 *clip, const char *text,
-    unsigned int color, int font, int style, int align)
+extern "C" void Text_DrawVec(const Vec2 *origin, const Vec2 *scale, const Vec2 *clip, const char *text, unsigned int color, int font, int style, int align)
 {
     Vec2 at = *clip;
     Vec2 pos = *origin;

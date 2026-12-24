@@ -26,14 +26,14 @@ Vec3 *EffectCamera_ProjectPoint(Vec3 *, Vec3 *);
 int LensFlare_BuildKeys(void *, int, O *, Vec3 *, Vec3 *);
 void LensFlare_BuildQuads(void *, void *, int, void *, O *);
 
-void LensFlare_Build(O *o)
+void LensFlare_Build(void *o)
 {
     D *d = &g_EffectWorkBuffer;
     Vec3 s = {0.0f, 0.0f, 0.0f};
     Vec3 t;
     char buf[0x78];
     float x, y;
-    sceVfpuMemcpy(&d->pos, &o->pos, sizeof(Vec3));
+    sceVfpuMemcpy(&d->pos, &((O *)o)->pos, sizeof(Vec3));
     EffectCamera_ProjectPoint(&s, &d->pos);
     x = s.x;
     y = s.y;
@@ -43,8 +43,8 @@ void LensFlare_Build(O *o)
     if (x < 0.0f || !(x <= 480.0f) || y < 0.0f || !(y <= 272.0f))
         return;
     sceVfpuMemset(buf, 0, sizeof(buf));
-    d->n = LensFlare_BuildKeys(buf, 10, o, &s, &t);
-    LensFlare_BuildQuads(d->list, d->tbl, d->n, buf, o);
+    d->n = LensFlare_BuildKeys(buf, 10, (O *)o, &s, &t);
+    LensFlare_BuildQuads(d->list, d->tbl, d->n, buf, (O *)o);
     d->flags |= 1;
 }
 }

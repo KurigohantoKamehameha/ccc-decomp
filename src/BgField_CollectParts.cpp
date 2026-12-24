@@ -111,13 +111,13 @@ void BgField_AddPart(BgField *, const E1 &);
 void BgField_AddAnimPart(BgField *, const E2 &);
 }
 
-extern "C" void BgField_CollectParts(BgField *o, Vec3WA *pos, float size)
+extern "C" void BgField_CollectParts(BgField *bgField, Vec3WA *pos, float size)
 {
     Vec3WA d;
     Vec3WA t;
     Vec3WA *pt = &t;
-    if ((((int)g_GameState.flags) & GAME_DUNGEON) && !(((int)o->flags) & 2) && ((DungeonMap *)o->map)) {
-        DungeonMapGrid *g = ((DungeonMapGrid *)((DungeonMap *)o->map)->grid);
+    if ((((int)g_GameState.flags) & GAME_DUNGEON) && !(((int)bgField->flags) & 2) && ((DungeonMap *)bgField->map)) {
+        DungeonMapGrid *g = ((DungeonMapGrid *)((DungeonMap *)bgField->map)->grid);
         if (!g)
             return;
         float ox = g->originX, oz = g->originZ;
@@ -128,7 +128,7 @@ extern "C" void BgField_CollectParts(BgField *o, Vec3WA *pos, float size)
         int r = 8;
         int x0, x1, z0, z1;
         int big = Field_HasFlag(0x80000);
-        void *res = ((DungeonMap *)o->map)->design;
+        void *res = ((DungeonMap *)bgField->map)->design;
         if (big)
             r = 16;
         if (DesignData_GetPartCount(res) >= 11) {
@@ -151,19 +151,19 @@ extern "C" void BgField_CollectParts(BgField *o, Vec3WA *pos, float size)
             z0 = 0;
             z1 = 1;
         }
-        Cell *cells = ((Cell *)((DungeonMap *)o->map)->cells);
-        Ent *ents = ((Ent *)((DungeonMap *)o->map)->entries);
+        Cell *cells = ((Cell *)((DungeonMap *)bgField->map)->cells);
+        Ent *ents = ((Ent *)((DungeonMap *)bgField->map)->entries);
         if (cells && ents) {
             float zero = 0.0f;
             float dist = 15.0f;
             int far1 = Field_HasFlag(0x80000);
-            DungeonMap *m = ((DungeonMap *)o->map);
+            DungeonMap *m = ((DungeonMap *)bgField->map);
             void *res = m->design;
             if (far1)
                 dist = 30.0f;
             FieldModel **objs = ((FieldModel **)m->models);
             int n = DesignData_GetPartCount(res);
-            BgField_ClearParts(o);
+            BgField_ClearParts(bgField);
             if (n < 11) {
                 for (int i = 0; i < n; i++)
                     ents[i].alpha = 0.9f;
@@ -211,12 +211,12 @@ extern "C" void BgField_CollectParts(BgField *o, Vec3WA *pos, float size)
                                         a.pos = f->pos;
                                         if (!((*p)->flags & 1)) {
                                             if (e->alpha != 0.0f)
-                                                BgField_AddPart(o, a);
+                                                BgField_AddPart(bgField, a);
                                         } else {
                                             if (e->alpha != 0.0f) {
                                                 E2 b;
                                                 (E1 &)b = a;
-                                                BgField_AddAnimPart(o, b);
+                                                BgField_AddAnimPart(bgField, b);
                                             }
                                         }
                                     }

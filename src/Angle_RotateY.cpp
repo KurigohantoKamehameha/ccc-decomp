@@ -5,7 +5,7 @@ float Angle_ToRad(void);
 float cosf(float);
 float sinf(float);
 
-void Angle_RotateY(struct Vec3 *out, struct Vec3 *in)
+void Angle_RotateY(Vec3 *out, Vec3 *in)
 {
     struct Vec3 r;
     float a = Angle_ToRad();

@@ -3,7 +3,7 @@ extern "C" {
 int Trail_New(...);
 int sceVfpuMemcpy(...);
 
-void Particle_InitTrail(int param_1)
+void Particle_InitTrail(int param_1, void *arg1)
 {
     unsigned int uVar1;
     int new_var;

@@ -11,7 +11,7 @@ static inline int ilog2(int x)
     return 31 - __builtin_allegrex_clz(x);
 }
 
-void *Shadow_BuildCopyList(void)
+void *Shadow_BuildCopyList(int arg0)
 {
     unsigned int edram = (unsigned int)sceGeEdramGetAddr();
     unsigned int size = 0xA8;

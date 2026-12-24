@@ -1,4 +1,5 @@
 #include "game/vec.h"
+struct Emitter;
 
 struct V3 {
     union {
@@ -31,27 +32,27 @@ void Mat4_RotateLocalZXY(Mat4A *, Mat4A *, float, float, float);
 void Mat4_RotateLocalZYX(Mat4A *, Mat4A *, float, float, float);
 }
 
-extern "C" Mat4A *Emitter_BuildRotation(O *o, V3 *r)
+extern "C" Mat4A *Emitter_BuildRotation(Emitter *emitter, void *r)
 {
     Vfpu_Mat4Identity(&D_08AEFE80);
-    if (!((-0.00001f < r->v[0] < 0.00001f) && (-0.00001f < r->v[1] < 0.00001f) && (-0.00001f < r->v[2] < 0.00001f))) {
-        if (r->x != 0.0f && r->y == 0.0f && r->z == 0.0f) {
-            sceVfpuMatrix4RotX(&D_08AEFE80, r->x, &D_08AEFE80);
+    if (!((-0.00001f < ((V3 *)r)->v[0] < 0.00001f) && (-0.00001f < ((V3 *)r)->v[1] < 0.00001f) && (-0.00001f < ((V3 *)r)->v[2] < 0.00001f))) {
+        if (((V3 *)r)->x != 0.0f && ((V3 *)r)->y == 0.0f && ((V3 *)r)->z == 0.0f) {
+            sceVfpuMatrix4RotX(&D_08AEFE80, ((V3 *)r)->x, &D_08AEFE80);
             return &D_08AEFE80;
         }
-        if (r->x == 0.0f && r->y != 0.0f && r->z == 0.0f) {
-            sceVfpuMatrix4RotY(&D_08AEFE80, r->y, &D_08AEFE80);
+        if (((V3 *)r)->x == 0.0f && ((V3 *)r)->y != 0.0f && ((V3 *)r)->z == 0.0f) {
+            sceVfpuMatrix4RotY(&D_08AEFE80, ((V3 *)r)->y, &D_08AEFE80);
             return &D_08AEFE80;
         }
-        if (r->x == 0.0f && r->y == 0.0f && r->z != 0.0f) {
-            sceVfpuMatrix4RotZ(&D_08AEFE80, r->z, &D_08AEFE80);
+        if (((V3 *)r)->x == 0.0f && ((V3 *)r)->y == 0.0f && ((V3 *)r)->z != 0.0f) {
+            sceVfpuMatrix4RotZ(&D_08AEFE80, ((V3 *)r)->z, &D_08AEFE80);
             return &D_08AEFE80;
         }
         float z, y, x;
-        x = o->rot.x;
-        y = o->rot.y;
-        z = o->rot.z;
-        switch (o->order) {
+        x = ((O *)emitter)->rot.x;
+        y = ((O *)emitter)->rot.y;
+        z = ((O *)emitter)->rot.z;
+        switch (((O *)emitter)->order) {
         case 0: {
             Mat4A t;
             Mat4_RotateLocalXYZ(&t, &D_08AEFE80, x, y, z);

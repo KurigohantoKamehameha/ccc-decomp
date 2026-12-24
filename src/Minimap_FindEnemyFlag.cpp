@@ -1,14 +1,14 @@
 #include "game/minimap.h"
 
 extern "C" {
-MinimapMark *Minimap_FindEnemyFlag(MinimapMarks *t, int key)
+MinimapMark *Minimap_FindEnemyFlag(MinimapMarks *minimapMarks, int key)
 {
     int i;
-    if (!t)
+    if (!minimapMarks)
         return 0;
-    for (i = 0; i < t->count; i++) {
-        if (t->marks[i].kind == 8 && t->marks[i].flagId == key)
-            return &t->marks[i];
+    for (i = 0; i < minimapMarks->count; i++) {
+        if (minimapMarks->marks[i].kind == 8 && minimapMarks->marks[i].flagId == key)
+            return &minimapMarks->marks[i];
     }
     return 0;
 }

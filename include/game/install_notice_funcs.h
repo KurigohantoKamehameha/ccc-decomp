@@ -1,0 +1,18 @@
+#ifndef GAME_INSTALL_NOTICE_FUNCS_H
+#define GAME_INSTALL_NOTICE_FUNCS_H
+
+struct InstallNotice;
+
+extern "C" {
+void InstallNotice_Close(InstallNotice *installNotice);
+void InstallNotice_Create(void);
+void *InstallNotice_Ctor(void *oArg);
+void InstallNotice_Draw(char *p);
+void InstallNotice_Dtor(InstallNotice *installNotice, int flag);
+int InstallNotice_Get(void);
+int InstallNotice_IsOpen(InstallNotice *installNotice);
+void InstallNotice_Open(InstallNotice *installNotice, int skip);
+void InstallNotice_Update(InstallNotice *installNotice);
+}
+
+#endif

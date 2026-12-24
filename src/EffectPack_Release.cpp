@@ -12,25 +12,25 @@ void EffectModel_Delete(void *);
 void EffectPack_Clear(EffectPack *);
 void Slot_StopById(EffectPack *);
 
-void EffectPack_Release(EffectPack *o)
+void EffectPack_Release(EffectPack *effectPack)
 {
     int i;
-    for (i = 0; i < o->effectCount; i++)
-        EffectHeap_Free(&((P *)o->effects)[i]);
-    o->effects = (void *)0;
-    for (i = o->textureCount - 1; i >= 0; i--) {
-        EffectTexture_Delete(((void **)o->textures)[i]);
-        ((void **)o->textures)[i] = 0;
+    for (i = 0; i < effectPack->effectCount; i++)
+        EffectHeap_Free(&((P *)effectPack->effects)[i]);
+    effectPack->effects = (void *)0;
+    for (i = effectPack->textureCount - 1; i >= 0; i--) {
+        EffectTexture_Delete(((void **)effectPack->textures)[i]);
+        ((void **)effectPack->textures)[i] = 0;
     }
-    EffectHeap_Free((void **)o->textures);
-    o->textures = (void *)0;
-    for (i = o->modelCount - 1; i >= 0; i--) {
-        EffectModel_Delete(((void **)o->models)[i]);
-        ((void **)o->models)[i] = 0;
+    EffectHeap_Free((void **)effectPack->textures);
+    effectPack->textures = (void *)0;
+    for (i = effectPack->modelCount - 1; i >= 0; i--) {
+        EffectModel_Delete(((void **)effectPack->models)[i]);
+        ((void **)effectPack->models)[i] = 0;
     }
-    EffectHeap_Free((void **)o->models);
-    o->models = (void *)0;
-    EffectPack_Clear(o);
-    Slot_StopById(o);
+    EffectHeap_Free((void **)effectPack->models);
+    effectPack->models = (void *)0;
+    EffectPack_Clear(effectPack);
+    Slot_StopById(effectPack);
 }
 }

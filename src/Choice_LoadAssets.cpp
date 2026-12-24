@@ -7,7 +7,6 @@ void Task_SetPriority(int param_1, int param_2);
 void Task_SetEnabled(int param_1, unsigned char param_2);
 
 void Choice_LoadAssets(int param_1)
-
 {
     unsigned int uVar1;
     int iVar2;

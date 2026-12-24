@@ -1,4 +1,5 @@
 #include "game/save.h"
+struct MyRoom;
 
 extern "C" {
 extern char D_089BCFC0[1], D_089BCFC8[1], D_089BCFDC[1], D_089BCFE8[1], D_089BCFF4[1], D_089BD000[1];
@@ -6,7 +7,7 @@ void *memset(void *, int, unsigned int);
 int sprintf(char *, const char *, ...);
 int TexBank_Load(char *, int, int);
 
-int MyRoom_LoadAssets(void)
+int MyRoom_LoadAssets(MyRoom *myRoom)
 {
     char buf[64];
     int id;

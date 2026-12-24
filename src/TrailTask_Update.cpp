@@ -11,8 +11,9 @@ struct O {
 extern "C" int g_GameState;
 extern "C" void TrailStrip_AddPoint(TrailStrip *, const Vec3W *);
 
-extern "C" void TrailTask_Update(O *o)
+extern "C" void TrailTask_Update(void *oArg)
 {
+    O *o = (O *)oArg;
     if (!g_GameState)
         TrailStrip_AddPoint(&o->strip, o->target);
 }

@@ -3,14 +3,14 @@
 extern "C" {
 int ScreenFx_IsFieldFadeDone(void);
 
-int FieldScene_UpdateFade(struct FieldScene *o)
+int FieldScene_UpdateFade(FieldScene *fieldScene)
 {
-    if (o->fadeInFrames <= 0)
+    if (fieldScene->fadeInFrames <= 0)
         return 1;
     if (ScreenFx_IsFieldFadeDone()) {
-        o->fadeInFrames = 0;
-        o->fadeOutFrames = 0;
-        o->whiteFade = 0;
+        fieldScene->fadeInFrames = 0;
+        fieldScene->fadeOutFrames = 0;
+        fieldScene->whiteFade = 0;
         return 1;
     }
     return 0;

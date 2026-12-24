@@ -2,7 +2,8 @@
 #include "game/svt_select.h"
 
 extern "C" {
-typedef struct {
+typedef struct Pair
+{
     int a, b;
 } Pair;
 
@@ -13,11 +14,11 @@ extern void Layout_Setup(Layout *, int, int, int, void *, int), Layout_SetPartNa
     SvtSelect_SetState(void *, char *, void *);
 extern int Layout_IsMotionStop(Layout *);
 
-void SvtSelect_UpdateOpen(SvtSelect *s)
+void SvtSelect_UpdateOpen(SvtSelect *svtSelect)
 {
-    switch (s->state.phase) {
+    switch (svtSelect->state.phase) {
     case 0: {
-        Layout *layout = &s->layout;
+        Layout *layout = &svtSelect->layout;
         Layout_Setup(layout, 0x402, 0x400, 0x296, 0, 1);
         unsigned int i = 0;
         Pair *entry = D_089BA344;
@@ -27,12 +28,12 @@ void SvtSelect_UpdateOpen(SvtSelect *s)
             ++entry;
         } while (i < 7);
         Layout_PlayMotion(layout, 0, 1, 0);
-        SvtSelect_SetPhase(&s->state, 1);
+        SvtSelect_SetPhase(&svtSelect->state, 1);
         break;
     }
     case 1:
-        if (Layout_IsMotionStop(&s->layout))
-            SvtSelect_SetState(&s->state, SvtSelect_UpdateMain_method, 0);
+        if (Layout_IsMotionStop(&svtSelect->layout))
+            SvtSelect_SetState(&svtSelect->state, SvtSelect_UpdateMain_method, 0);
         break;
     }
 }

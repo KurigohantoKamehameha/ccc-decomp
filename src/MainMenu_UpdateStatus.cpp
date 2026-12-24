@@ -23,7 +23,7 @@ void MainMenu_SetState(void *, char *, int);
 void MainMenuStatusPage_Leave(void *);
 void Layout_Update(Layout *);
 
-void MainMenu_UpdateStatus(struct MainMenu *menu)
+void MainMenu_UpdateStatus(MainMenu *menu)
 {
     struct P p;
     switch (menu->state.phase) {

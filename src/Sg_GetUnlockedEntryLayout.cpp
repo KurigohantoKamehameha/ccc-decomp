@@ -2,7 +2,8 @@
 #include "game/sg.h"
 extern "C" {
 
-typedef struct {
+typedef struct Item
+{
     char pad[0x30];
     int flag;
 } Item;
@@ -10,7 +11,7 @@ typedef struct {
 extern Item *Sg_GetEntryLayout(Sg *, int);
 extern int SgEntry_IsUnlockedByFlag71(int);
 
-Item *Sg_GetUnlockedEntryLayout(Sg *state, int id)
+Item *Sg_GetUnlockedEntryLayout(Sg *state, int id, int arg2, int arg3)
 {
     Item *item = Sg_GetEntryLayout(state, id);
     if (!item) {

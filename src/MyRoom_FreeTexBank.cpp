@@ -2,9 +2,10 @@
 extern "C" {
 
 #include "game/save.h"
+struct MyRoom;
 extern Save g_Save;
 
-void MyRoom_FreeTexBank(void)
+void MyRoom_FreeTexBank(MyRoom *myRoom)
 {
     int id;
     if (g_Save.servantId == 0x11)

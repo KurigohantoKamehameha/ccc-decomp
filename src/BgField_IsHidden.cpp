@@ -1,6 +1,6 @@
 #include "game/bg_field.h"
 
-extern "C" int BgField_IsHidden(BgField *p0)
+extern "C" int BgField_IsHidden(BgField *bgField)
 {
-    return ((p0->flags & 0x2) != 0);
+    return ((bgField->flags & 0x2) != 0);
 }

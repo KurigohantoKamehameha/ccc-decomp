@@ -2,7 +2,8 @@
 #include "game/camera.h"
 
 extern "C" {
-typedef struct __attribute__((aligned(16))) {
+typedef struct __attribute__((aligned(16))) Mat4V
+{
     Vec4A r0, r1, r2, r3;
 } Mat4V;
 

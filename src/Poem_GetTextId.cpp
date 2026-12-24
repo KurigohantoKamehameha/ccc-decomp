@@ -1,11 +1,12 @@
+struct Poem;
 #ifdef __cplusplus
 extern "C" {
 #endif
-int Poem_GetTextId(void *arg0)
+int Poem_GetTextId(Poem *poem)
 {
     int temp_a0;
 
-    temp_a0 = (*(int *)((char *)arg0 + 0x144));
+    temp_a0 = (*(int *)((char *)poem + 0x144));
     if ((temp_a0 >= 0) && (temp_a0 < 9)) {
         return temp_a0 + 0x186;
     }

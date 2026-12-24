@@ -4,14 +4,14 @@
 
 extern "C" int CollisionData_RayCast(void *, Vec3WA *, Vec3WA *, int, void *, Vec4A *, Vec3WA *, int, Mat4 *);
 
-extern "C" int CollisionGroup_RayCast(CollisionGroup *g, Vec3WA *a, Vec3WA *b, int m, Vec4A *out, Vec3WA *on, int id)
+extern "C" int CollisionGroup_RayCast(CollisionGroup *collisionGroup, Vec3WA *a, Vec3WA *b, int m, Vec4A *out, Vec3WA *on, int id)
 {
     Vec3WA n;
     Vec4A hit;
     Vec4A best;
     int ret = 0;
     best.w = -999999.9f;
-    for (DListNode *it = g->list.next; it != &g->list; it = it->next) {
+    for (DListNode *it = collisionGroup->list.next; it != &collisionGroup->list; it = it->next) {
         Collision *s = (Collision *)it->data;
         if (s->flags & 2) {
             if (s->flags & 1) {

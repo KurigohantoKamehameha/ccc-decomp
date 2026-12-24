@@ -4,7 +4,7 @@ extern "C" {
 int CharaPack_IsRequestComplete(struct CharaPackInfo *);
 void CharaPackEntry_CreateActor(struct CharaPackInfo *);
 
-void CharaPackEntry_Update(struct CharaPackInfo *info)
+void CharaPackEntry_Update(CharaPackInfo *info)
 {
     switch (info->state) {
     case 0:

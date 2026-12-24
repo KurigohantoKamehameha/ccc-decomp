@@ -4,7 +4,7 @@ extern "C" char CharaRotationList_vtable[1];
 extern "C" char D_08A2D460[1];
 extern "C" void CharaRotationList_Clear(void *);
 
-extern "C" void CharaRotationList_Dtor(struct CharaRotationList *list, int f)
+extern "C" void CharaRotationList_Dtor(CharaRotationList *list, int f)
 {
     if (list) {
         list->vtable = (void *)CharaRotationList_vtable;

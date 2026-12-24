@@ -4,7 +4,6 @@ int memcpy(...);
 int strlen(...);
 
 void *InstallEntry_Ctor(void *param_1, char *param_2, unsigned char param_3)
-
 {
     unsigned int sVar1;
 

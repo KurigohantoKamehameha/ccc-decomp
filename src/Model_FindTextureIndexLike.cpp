@@ -4,7 +4,7 @@
 extern "C" {
 char *strstr(const char *, const char *);
 
-int Model_FindTextureIndexLike(struct Model *o, const char *s)
+int Model_FindTextureIndexLike(Model *o, const char *s)
 {
     int i, n;
     if (((struct ModelData *)o->data)) {

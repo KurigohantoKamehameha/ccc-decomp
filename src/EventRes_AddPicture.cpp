@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/vec.h"
+struct EventRes;
 
 extern "C" {
 extern char D_FFFFFF[];
@@ -40,22 +41,22 @@ typedef struct O {
     int count;
 } O;
 
-void EventRes_AddPicture(O *o, char *path, int x)
+void EventRes_AddPicture(EventRes *eventRes, char *path, int x)
 {
-    if (o->count < 10) {
+    if (((O *)eventRes)->count < 10) {
         int i, j = 0;
         int id;
         Spr *s;
         Vec2A v;
         for (i = 0; i < 10; i++) {
-            if (o->slots[i].id < 0)
+            if (((O *)eventRes)->slots[i].id < 0)
                 break;
             j++;
         }
-        id = o->count + 1000;
-        o->slots[j].id = id;
-        o->slots[j].x = x;
-        s = &o->slots[j].spr;
+        id = ((O *)eventRes)->count + 1000;
+        ((O *)eventRes)->slots[j].id = id;
+        ((O *)eventRes)->slots[j].x = x;
+        s = &((O *)eventRes)->slots[j].spr;
         TexBank_Load(path, id, 0);
         v.x = 0.0f;
         v.y = 0.0f;
@@ -65,7 +66,7 @@ void EventRes_AddPicture(O *o, char *path, int x)
         s->priority = 0;
         s->enabled = 1;
         s->flags |= g_SurfaceHidden;
-        o->count++;
+        ((O *)eventRes)->count++;
     }
 }
 }

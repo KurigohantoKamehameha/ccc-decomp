@@ -1,6 +1,6 @@
 #include "game/char_table.h"
 
-extern "C" int CharTable_GetRowCount(CharTable *s)
+extern "C" int CharTable_GetRowCount(CharTable *charTable)
 {
-    return s->count;
+    return charTable->count;
 }

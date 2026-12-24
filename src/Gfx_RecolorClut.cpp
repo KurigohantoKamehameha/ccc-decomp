@@ -16,16 +16,16 @@ extern Rgba g_RecolorColor;
 #define P565(r, g, b) (((b) >> 3) << 11 | ((g) >> 2) << 5 | (r) >> 3)
 #define P4444(r, g, b, a) (((a) >> 4) << 12 | ((b) >> 4) << 8 | ((g) >> 4) << 4 | (r) >> 4)
 
-void Gfx_RecolorClut(Tex *tex, int mode, void *dst, void *src)
+void Gfx_RecolorClut(void *tex, int mode, void *dst, void *src)
 {
     int r, g, b;
-    switch (tex->clut->format) {
+    switch (((Tex *)tex)->clut->format) {
     case 3: {
         Rgba *s = (Rgba *)src;
         Rgba *d = (Rgba *)dst;
         switch (g_RecolorMode) {
         case 1:
-            for (int i = 0; i < tex->clut->count; i++) {
+            for (int i = 0; i < ((Tex *)tex)->clut->count; i++) {
                 if (s[i].r == 0 && s[i].g == 0xFF && s[i].b == 0) {
                     ((int *)d)[i] = 0;
                 } else {
@@ -37,7 +37,7 @@ void Gfx_RecolorClut(Tex *tex, int mode, void *dst, void *src)
             }
             break;
         case 2:
-            for (int i = 0; i < tex->clut->count; i++) {
+            for (int i = 0; i < ((Tex *)tex)->clut->count; i++) {
                 r = s[i].r;
                 g = s[i].g;
                 b = s[i].b;
@@ -57,7 +57,7 @@ void Gfx_RecolorClut(Tex *tex, int mode, void *dst, void *src)
             break;
         case 3: {
             Rgba c;
-            for (int i = 0; i < tex->clut->count; i++) {
+            for (int i = 0; i < ((Tex *)tex)->clut->count; i++) {
                 r = s[i].r;
                 g = s[i].g;
                 b = s[i].b;
@@ -81,14 +81,14 @@ void Gfx_RecolorClut(Tex *tex, int mode, void *dst, void *src)
         short *d = (short *)dst;
         switch (g_RecolorMode) {
         case 1:
-            for (int i = 0; i < tex->clut->count; i++) {
+            for (int i = 0; i < ((Tex *)tex)->clut->count; i++) {
                 d[i] = (s[i] == 0x83E0 || s[i] == 0x3E0)
                            ? 0
                            : P5551(g_RecolorColor.b, g_RecolorColor.g, g_RecolorColor.r, s[i] >> 15 & 1);
             }
             break;
         case 2:
-            for (int i = 0; i < tex->clut->count; i++) {
+            for (int i = 0; i < ((Tex *)tex)->clut->count; i++) {
                 if (s[i] == 0x83E0 || s[i] == 0x3E0) {
                     d[i] = 0;
                 } else {
@@ -107,7 +107,7 @@ void Gfx_RecolorClut(Tex *tex, int mode, void *dst, void *src)
             }
             break;
         case 3:
-            for (int i = 0; i < tex->clut->count; i++) {
+            for (int i = 0; i < ((Tex *)tex)->clut->count; i++) {
                 if (s[i] == 0x83E0 || s[i] == 0x3E0) {
                     d[i] = 0;
                 } else {
@@ -127,12 +127,12 @@ void Gfx_RecolorClut(Tex *tex, int mode, void *dst, void *src)
         short *d = (short *)dst;
         switch (g_RecolorMode) {
         case 1:
-            for (int i = 0; i < tex->clut->count; i++) {
+            for (int i = 0; i < ((Tex *)tex)->clut->count; i++) {
                 d[i] = (s[i] == 0x7E0) ? 0 : P565(g_RecolorColor.b, g_RecolorColor.g, g_RecolorColor.r);
             }
             break;
         case 2:
-            for (int i = 0; i < tex->clut->count; i++) {
+            for (int i = 0; i < ((Tex *)tex)->clut->count; i++) {
                 if (s[i] == 0x7E0) {
                     d[i] = 0;
                 } else {
@@ -151,7 +151,7 @@ void Gfx_RecolorClut(Tex *tex, int mode, void *dst, void *src)
             }
             break;
         case 3:
-            for (int i = 0; i < tex->clut->count; i++) {
+            for (int i = 0; i < ((Tex *)tex)->clut->count; i++) {
                 if (s[i] == 0x7E0) {
                     d[i] = 0;
                 } else {
@@ -171,14 +171,14 @@ void Gfx_RecolorClut(Tex *tex, int mode, void *dst, void *src)
         unsigned short *d = (unsigned short *)dst;
         switch (g_RecolorMode) {
         case 1:
-            for (int i = 0; i < tex->clut->count; i++) {
+            for (int i = 0; i < ((Tex *)tex)->clut->count; i++) {
                 d[i] = (s[i] == 0xF0F0 || s[i] == 0xF0)
                            ? 0
                            : P4444(g_RecolorColor.r, g_RecolorColor.g, g_RecolorColor.b, (s[i] >> 12 & 0xF) << 4);
             }
             break;
         case 2:
-            for (int i = 0; i < tex->clut->count; i++) {
+            for (int i = 0; i < ((Tex *)tex)->clut->count; i++) {
                 if (s[i] == 0xF0F0 || s[i] == 0xF0) {
                     d[i] = 0;
                 } else {
@@ -197,7 +197,7 @@ void Gfx_RecolorClut(Tex *tex, int mode, void *dst, void *src)
             }
             break;
         case 3:
-            for (int i = 0; i < tex->clut->count; i++) {
+            for (int i = 0; i < ((Tex *)tex)->clut->count; i++) {
                 if (s[i] == 0xF0F0 || s[i] == 0xF0) {
                     d[i] = 0;
                 } else {

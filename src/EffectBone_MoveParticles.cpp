@@ -64,14 +64,14 @@ void EffectModel_SetRotation(int *, Yv *);
 void EffectModel_UpdateMatrix(int *);
 void Emitter_BuildQuads(Tg *);
 
-int EffectBone_MoveParticles(Obj *o)
+int EffectBone_MoveParticles(void *o)
 {
-    if (o) {
-        Mi m = EffectBone_GetTranslation(o);
+    if ((Obj *)o) {
+        Mi m = EffectBone_GetTranslation((Obj *)o);
         EffectContext_UpdateFrustum();
-        EffectContext_BeginUpdate(o);
+        EffectContext_BeginUpdate((Obj *)o);
         for (int i = 0; i < 32; i++) {
-            Nd *n = EffectTrackPool_Get(o->trackIds[i]);
+            Nd *n = EffectTrackPool_Get(((Obj *)o)->trackIds[i]);
             if (!n)
                 continue;
             for (int j = 0; j < n->emitterCount; j++) {

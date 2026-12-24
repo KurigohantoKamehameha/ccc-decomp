@@ -8,16 +8,16 @@ struct L {
 
 int strcmp(const char *, const char *);
 
-int FieldScene_FindPoint(struct FieldScene *o, char *name)
+int FieldScene_FindPoint(FieldScene *fieldScene, char *name)
 {
-    struct L *l = (L *)o->pointNames;
+    struct L *l = (L *)fieldScene->pointNames;
     int i, n;
     if (!l)
         return 0;
     n = l->n;
     for (i = 0; i < n; i++) {
         int k = l->off[i];
-        if (strcmp(name, o->script.base + k) == 0)
+        if (strcmp(name, fieldScene->script.base + k) == 0)
             return i;
     }
     return -1;

@@ -3,10 +3,10 @@
 extern "C" int sceKernelClearEventFlag(int, int);
 extern "C" int MovieFlags_Clear(int);
 
-extern "C" int MovieSync_Clear(MovieSync *p0)
+extern "C" int MovieSync_Clear(MovieSync *movieSync)
 {
     int ret = 0x0;
-    sceKernelClearEventFlag(p0->flag, 0);
-    MovieFlags_Clear(((int)p0->buffer));
+    sceKernelClearEventFlag(movieSync->flag, 0);
+    MovieFlags_Clear(((int)movieSync->buffer));
     return ret;
 }

@@ -1,3 +1,4 @@
+struct MsgDialog;
 extern "C" {
 typedef struct Info {
     int hasMessage, error;
@@ -28,7 +29,7 @@ void *memset(void *, int, unsigned int);
 char *strcpy(char *, const char *);
 void SaveData_SetSystemParams(int, Param *);
 
-void MsgDialog_SetupParams(int unused, Param *p, Info info)
+void MsgDialog_SetupParams(MsgDialog *unused, Param *p, Info info)
 {
     int size = sizeof(Param);
     memset(p, 0, sizeof(Param));

@@ -11,7 +11,7 @@ extern "C" int sceAtracSetLoopNum(int, int);
 extern "C" int Atrac_Rewind(Atrac *, int *, int, int);
 extern "C" void Atrac_Close(Atrac *);
 
-extern "C" int Atrac_Open(Atrac *a)
+extern "C" int Atrac_Open(Atrac *a, int arg1)
 {
     int ok, n;
     a->heapBuffer = g_At3StreamBuffers[a->channel];

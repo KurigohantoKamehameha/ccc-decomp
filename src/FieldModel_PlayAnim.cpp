@@ -4,7 +4,6 @@ void Model_PlayMotion(
     float param_1, unsigned int *param_2, int param_3, int param_4, unsigned char param_5, char param_6);
 
 void FieldModel_PlayAnim(int *param_1, int param_2, int param_3)
-
 {
     unsigned int *puVar1;
 

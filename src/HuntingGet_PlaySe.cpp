@@ -10,15 +10,15 @@ static inline void Se(int id, char v = 0)
     Sound_PlaySeIndex(g_Sound, id, v, 0, 0x7F, 0x40);
 }
 
-extern "C" void HuntingGet_PlaySe(HuntingGet *o)
+extern "C" void HuntingGet_PlaySe(HuntingGet *huntingGet)
 {
-    switch (o->state) {
+    switch (huntingGet->state) {
     case 0:
-        if (((Mob *)o->mob)->time == 0x1B00)
+        if (((Mob *)huntingGet->mob)->time == 0x1B00)
             Se(0x4D);
         break;
     case 1:
-        if (((Mob *)o->mob)->time == 0x1E00)
+        if (((Mob *)huntingGet->mob)->time == 0x1E00)
             Se(0x22);
         break;
     }

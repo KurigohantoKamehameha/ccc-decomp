@@ -16,7 +16,7 @@ float Vfpu_Sqrtf(float);
 int Camera_TestSphere(void *, Vec3 *, float);
 void FieldEffect_IsVisible(void);
 
-int FieldEffect_UpdateFadeRange(Effect *o, void *arg)
+int FieldEffect_UpdateFadeRange(Effect *o, void *arg, int arg2, int arg3)
 {
     FadeRange *range = (FadeRange *)arg;
     Vec4A col;

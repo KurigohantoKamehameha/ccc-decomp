@@ -6,11 +6,11 @@ extern "C" {
 Emitter *EmitterPool_Get(int);
 void Emitter_Draw(Emitter *, int);
 
-void EffectTrack_Draw(struct EffectTrack *o, Effect *p)
+void EffectTrack_Draw(EffectTrack *effectTrack, Effect *p)
 {
     int i;
-    for (i = 0; i < o->emitterCount; i++) {
-        Emitter *u = EmitterPool_Get(o->emitterIds[i]);
+    for (i = 0; i < effectTrack->emitterCount; i++) {
+        Emitter *u = EmitterPool_Get(effectTrack->emitterIds[i]);
         if (!u)
             continue;
         if (u->particles.count == 0)

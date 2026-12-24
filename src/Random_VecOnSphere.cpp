@@ -1,11 +1,11 @@
+struct Mat4A;
 extern "C" int Random_VecHalf(int);
 extern "C" int Vfpu_Vec3Normalize(int, int);
 extern "C" int Vfpu_Vec3Scale(int, int, float);
 
-extern "C" int Random_VecOnSphere(int p0, float x0)
+extern "C" void Random_VecOnSphere(Mat4A *p0, float x0)
 {
-    Random_VecHalf(p0);
-    Vfpu_Vec3Normalize(p0, p0);
-    int r2 = Vfpu_Vec3Scale(p0, p0, x0);
-    return r2;
+    Random_VecHalf((int)p0);
+    Vfpu_Vec3Normalize((int)p0, (int)p0);
+    Vfpu_Vec3Scale((int)p0, (int)p0, x0);
 }

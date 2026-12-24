@@ -4,7 +4,7 @@ extern "C" char LookAt_vtable[1];
 extern "C" char D_08A2D478[1];
 extern "C" void MotionKeys_Dtor(void *, int);
 
-extern "C" void LookAt_Dtor(struct ActorMotion *motion, int f)
+extern "C" void LookAt_Dtor(ActorMotion *motion, int f)
 {
     if (motion) {
         motion->vtable = (void *)LookAt_vtable;

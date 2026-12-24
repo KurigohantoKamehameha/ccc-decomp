@@ -15,18 +15,18 @@ int Layout_GetFrame(Layout *);
 struct R Layout_GetPartColorNamed(Layout *, char *);
 Effect *EffectSystem_Create(int, int);
 
-void PoemTask_SpawnLight(struct PoemTask *o)
+void PoemTask_SpawnLight(PoemTask *poemTask)
 {
-    if (Layout_GetFrame(&o->layout) % 2 == 0) {
+    if (Layout_GetFrame(&poemTask->layout) % 2 == 0) {
         struct R r;
         Effect *t;
-        r = Layout_GetPartColorNamed(&o->layout, D_089BD5E8);
+        r = Layout_GetPartColorNamed(&poemTask->layout, D_089BD5E8);
         if (r.ok && (t = EffectSystem_Create(0x20C8032, 1))) {
             t->flags |= 0x4000;
             t->updateCallback = EffectFollow_Update;
-            t->updateArg = o;
+            t->updateArg = poemTask;
             t->drawCallback = EffectFollow_Init;
-            t->drawArg = (int)o;
+            t->drawArg = (int)poemTask;
             t->callbackFlags |= g_EffectCallbackAfterFlag;
         }
     }

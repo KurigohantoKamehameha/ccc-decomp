@@ -102,8 +102,9 @@ inline bool Any(BattleUnit *u)
     return n > 0;
 }
 
-extern "C" void Battle_ApplySkillHit(Battle *battle, BattleUnitView *view)
+extern "C" void Battle_ApplySkillHit(Battle *battle, BattleUnit *battleUnit)
 {
+    BattleUnitView *view = (BattleUnitView *)battleUnit;
     R r;
     view->Rd(&r);
     BattleUnit *u = r.source;

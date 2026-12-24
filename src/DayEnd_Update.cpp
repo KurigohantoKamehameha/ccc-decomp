@@ -17,13 +17,13 @@ extern char D_089BBBC0[1], D_089BBBC8[1], D_089BBBD0[1];
 extern void Layout_Update(Layout *);
 extern void DayEnd_Detach(void);
 
-extern void DayEnd_Update(DayEnd *s)
+extern void DayEnd_Update(DayEnd *dayEnd)
 {
-    M *m = ((M *)&s->state);
-    DayEnd_CallState(m, s);
+    M *m = ((M *)&dayEnd->state);
+    DayEnd_CallState(m, dayEnd);
     if (DayEnd_IsState(m, D_089BBBC0) || DayEnd_IsState(m, D_089BBBC8) || DayEnd_IsState(m, D_089BBBD0))
-        Layout_Update(&s->layout);
-    if (s->finished == 1)
+        Layout_Update(&dayEnd->layout);
+    if (dayEnd->finished == 1)
         DayEnd_Detach();
 }
 }

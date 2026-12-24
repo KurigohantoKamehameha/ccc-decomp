@@ -1,13 +1,16 @@
 #include "game/selection_parts.h"
+struct Shop;
 
 extern "C" {
 extern int g_ShopPanelParts[3];
 
-typedef struct {
+typedef struct Slots
+{
     int first, current;
 } Slots;
 
-typedef union {
+typedef union Panel
+{
     SelectScreen screen;
 
     struct {
@@ -16,8 +19,9 @@ typedef union {
     } data;
 } Panel;
 
-void ShopPanel_SelectPrev(Panel *panel)
+void ShopPanel_SelectPrev(Shop *shop)
 {
+    Panel *panel = (Panel *)shop;
     Slots *slots = &panel->data.slots;
     int current = slots->current;
     int next = 2;

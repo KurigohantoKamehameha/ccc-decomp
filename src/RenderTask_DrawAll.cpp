@@ -2,7 +2,6 @@ extern "C" {
 int RenderTask_Draw(...);
 
 void RenderTask_DrawAll(int param_1)
-
 {
     unsigned int *puVar1;
     int iVar2;

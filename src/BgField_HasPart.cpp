@@ -9,12 +9,12 @@ struct E {
 extern "C" E *BgField_PartsBegin(BgField *);
 extern "C" E *BgField_PartsEnd(BgField *);
 
-extern "C" int BgField_HasPart(BgField *v, E *k)
+extern "C" int BgField_HasPart(BgField *bgField, void *k)
 {
-    if (((E *)v->partListEnd) - ((E *)v->partList)) {
+    if (((E *)bgField->partListEnd) - ((E *)bgField->partList)) {
         E *end;
-        for (E *it = BgField_PartsBegin(v), *x = (end = BgField_PartsEnd(v), (E *)0); it != end; it++) {
-            if (it && it->id == k->id)
+        for (E *it = BgField_PartsBegin(bgField), *x = (end = BgField_PartsEnd(bgField), (E *)0); it != end; it++) {
+            if (it && it->id == ((E *)k)->id)
                 return 1;
         }
     }

@@ -85,7 +85,7 @@ struct V {
     }
 };
 
-extern "C" void BgPartList_InsertGrow(V *v, E *pos, const E &x, const F &, unsigned n, bool atend)
+extern "C" void BgPartList_InsertGrow(V *v, E *pos, const E &x, const F &, unsigned int n, bool atend)
 {
     const unsigned old = v->size();
     const unsigned len = old + Max(old, n);

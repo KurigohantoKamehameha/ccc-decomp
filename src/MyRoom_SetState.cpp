@@ -2,10 +2,10 @@
 struct O;
 extern "C" void MyRoom_SetStateRef(struct O *, const struct MethodPtr *, bool);
 
-extern "C" void MyRoom_SetState(struct O *s, struct MethodPtr v, bool b)
+extern "C" void MyRoom_SetState(void *s, MethodPtr v, bool b)
 {
     struct MethodPtr x, y;
     y = v;
     x = v;
-    MyRoom_SetStateRef(s, &x, b);
+    MyRoom_SetStateRef((O *)s, &x, b);
 }

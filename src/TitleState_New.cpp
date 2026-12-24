@@ -20,7 +20,7 @@ struct R {
     R(A *q) : p(q) {}
 };
 
-extern "C" A *TitleState_New(void)
+extern "C" void *TitleState_New(void)
 {
     A *z = 0;
     R r(z);

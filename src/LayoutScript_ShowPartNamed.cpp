@@ -1,3 +1,4 @@
+struct Layout;
 struct E60 {
     int w[11];
     int f2C;
@@ -37,7 +38,7 @@ struct O {
 extern "C" int LayoutScript_FindPart(O *, int);
 extern "C" void LayoutScript_ShowPart(O *, int, unsigned char);
 
-extern "C" void LayoutScript_ShowPartNamed(O *script, int id, unsigned char on)
+extern "C" void LayoutScript_ShowPartNamed(Layout *script, int id, unsigned char on)
 {
-    LayoutScript_ShowPart(script, LayoutScript_FindPart(script, id), on);
+    LayoutScript_ShowPart((O *)script, LayoutScript_FindPart((O *)script, id), on);
 }

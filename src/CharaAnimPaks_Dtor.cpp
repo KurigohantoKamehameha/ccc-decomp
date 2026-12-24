@@ -1,14 +1,15 @@
 #include "game/funcs.h"
+struct CharaAnimPaks;
 extern "C" int CharaAnimPaks_Release(int);
 
-extern "C" void CharaAnimPaks_Dtor(int p0, int p1)
+extern "C" void CharaAnimPaks_Dtor(CharaAnimPaks *charaAnimPaks, int p1)
 {
-    if (p0 == 0) {
+    if (charaAnimPaks == 0) {
         return;
     }
-    CharaAnimPaks_Release(p0);
+    CharaAnimPaks_Release((int)charaAnimPaks);
     if ((p1 & 1) == 0) {
         return;
     }
-    Mem_Free((void *)(p0));
+    Mem_Free((void *)(charaAnimPaks));
 }

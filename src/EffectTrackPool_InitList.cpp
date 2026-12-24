@@ -4,7 +4,7 @@ extern "C" {
 extern struct EffectTrackPool g_EffectTrackPool;
 void EffectTrack_Clear(struct EffectTrack *);
 
-char *EffectTrackPool_InitList(char *base, int n)
+char *EffectTrackPool_InitList(char *base, int n, int arg2, int arg3)
 {
     int i;
     char *end;

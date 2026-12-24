@@ -9,12 +9,12 @@ void __vec_delete(void *, int, int, void (*)(void *), int, int);
 void PaletteList_Clear(PaletteList *);
 }
 
-void PaletteList_Clear(PaletteList *v)
+void PaletteList_Clear(PaletteList *paletteList)
 {
     int i;
-    for (i = v->count - 1; i >= 0; i--) {
-        int type = ((PaletteListEntry *)v->entries)[i].kind;
-        void *p = ((PaletteListEntry *)v->entries)[i].palette;
+    for (i = paletteList->count - 1; i >= 0; i--) {
+        int type = ((PaletteListEntry *)paletteList->entries)[i].kind;
+        void *p = ((PaletteListEntry *)paletteList->entries)[i].palette;
         if (p) {
             switch (type) {
             case 0:
@@ -30,13 +30,13 @@ void PaletteList_Clear(PaletteList *v)
                 Palette256x32_Dtor((void *)p, 3);
                 break;
             }
-            ((PaletteListEntry *)v->entries)[i].palette = 0;
+            ((PaletteListEntry *)paletteList->entries)[i].palette = 0;
         }
-        ((PaletteListEntry *)v->entries)[i].kind = -1;
+        ((PaletteListEntry *)paletteList->entries)[i].kind = -1;
     }
-    if (((PaletteListEntry *)v->entries)) {
-        __vec_delete(((PaletteListEntry *)v->entries), -1, 8, 0, 1, 0);
-        v->entries = 0;
+    if (((PaletteListEntry *)paletteList->entries)) {
+        __vec_delete(((PaletteListEntry *)paletteList->entries), -1, 8, 0, 1, 0);
+        paletteList->entries = 0;
     }
-    v->count = 0;
+    paletteList->count = 0;
 }

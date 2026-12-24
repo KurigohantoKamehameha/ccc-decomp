@@ -1,0 +1,60 @@
+#ifndef GAME_SCRIPT_OP_FUNCS_H
+#define GAME_SCRIPT_OP_FUNCS_H
+
+struct RenderTask;
+struct Script;
+struct ScriptView;
+
+extern "C" {
+int *ScriptOp_05(Script *s);
+int *ScriptOp_0C(Script *s);
+int *ScriptOp_0D(Script *s);
+int *ScriptOp_0E(Script *s);
+int *ScriptOp_0F(Script *s);
+int *ScriptOp_10(Script *s);
+int *ScriptOp_12(Script *s);
+int *ScriptOp_14(Script *s);
+int *ScriptOp_19(Script *s);
+int *ScriptOp_1B(Script *s);
+int *ScriptOp_1C(Script *s);
+int *ScriptOp_1E(Script *s);
+int *ScriptOp_21(Script *s);
+int *ScriptOp_22(Script *s);
+int *ScriptOp_23(Script *s);
+int *ScriptOp_25(Script *s);
+int *ScriptOp_31(Script *s);
+int *ScriptOp_33(Script *s);
+int *ScriptOp_Battle(Script *s);
+int *ScriptOp_Chara(Script *s);
+int *ScriptOp_Compare(Script *s);
+int *ScriptOp_Control(ScriptView *s);
+int *ScriptOp_Event(Script *s);
+int *ScriptOp_ExtData(Script *s);
+int *ScriptOp_Field(Script *s);
+int *ScriptOp_FieldObj(Script *s);
+void ScriptOp_FieldObjStub(void *arg0);
+int *ScriptOp_FieldScene(Script *s);
+int ScriptOp_FieldSceneStub(int *arg0, int arg1, int arg2);
+int *ScriptOp_Flow(Script *s);
+int *ScriptOp_Memory(Script *s);
+int *ScriptOp_MobCtrl(Script *s);
+int *ScriptOp_Money(Script *s);
+int *ScriptOp_Motion(Script *s);
+void ScriptOp_Motion59Stub(char *arg0, char *arg1);
+int ScriptOp_Motion60Stub(char *arg0);
+void ScriptOp_Motion61Stub(Script *script, RenderTask *renderTask, int arg2, int arg3, int arg4);
+void ScriptOp_Motion62Stub(Script *script, char *arg1, int arg2, int arg3);
+void ScriptOp_Motion67Stub(Script *script, RenderTask *renderTask);
+int *ScriptOp_Pak(Script *s);
+int *ScriptOp_Params(Script *s);
+void ScriptOp_PlayMotionOf(Script *s, int on, int keep, int two);
+int *ScriptOp_Proc(Script *s);
+int *ScriptOp_RenderAnim(Script *s);
+int *ScriptOp_RenderTask(Script *s);
+int ScriptOp_RenderTaskStub2(void);
+int ScriptOp_RenderTaskStub5(void);
+int *ScriptOp_Sound(Script *s);
+int *ScriptOp_Vars(Script *s);
+}
+
+#endif

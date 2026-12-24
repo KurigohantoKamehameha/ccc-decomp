@@ -2,7 +2,8 @@
 #include "game/sg.h"
 extern "C" {
 
-typedef struct {
+typedef struct AssetBuffer
+{
     void *data;
     unsigned int size;
 } AssetBuffer;
@@ -12,7 +13,8 @@ typedef struct StateHandler StateHandler;
 extern int ResTable_Add(const char *, int);
 extern int LayoutRes_CenterScripts(int);
 
-typedef struct {
+typedef struct CachedAssets
+{
     AssetBuffer general;
     AssetBuffer records;
     AssetBuffer extra;

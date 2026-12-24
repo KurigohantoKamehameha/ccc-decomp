@@ -1,8 +1,10 @@
+struct BattleEffectPaths;
 extern "C" char s_pak[];
 extern "C" int BattleEffectPath_Set(int, int, void *, int);
 
-extern "C" void BattleEffectPaths_SetUnit(int p0, int p1, int p2)
+extern "C" void BattleEffectPaths_SetUnit(BattleEffectPaths *battleEffectPaths, int p1, int p2)
 {
+    int p0 = (int)battleEffectPaths;
     if (p2 < 0) {
         return;
     }

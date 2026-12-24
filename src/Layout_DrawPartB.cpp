@@ -73,27 +73,27 @@ inline Vec2WA ToCam(float x, float y)
     uv[i].x = U;                                                                                                       \
     uv[i].y = V;
 
-int Layout_DrawPartB(MobLayout *o, MobPart *e, int color, int no, float x, float y)
+int Layout_DrawPartB(MobLayout *mobLayout, MobPart *mobPart, int color, int no, float x, float y)
 {
     Mat44A m, w, pm, r, q;
-    if (e->parent == -1)
+    if (mobPart->parent == -1)
         return 1;
-    int *anim = e->images;
-    int k = e->imageIndex * 3;
+    int *anim = mobPart->images;
+    int k = mobPart->imageIndex * 3;
     k += 2;
     Frame *fr = (Frame *)&anim[k];
     int id = anim[k];
-    memcpy(&m, ((Mat44A *)&e->mtx), sizeof(Mat44A));
-    TOVIEW(e, m)
-    MobPart *par = &((MobPart *)o->parts)[e->parent];
+    memcpy(&m, ((Mat44A *)&mobPart->mtx), sizeof(Mat44A));
+    TOVIEW(mobPart, m)
+    MobPart *par = &((MobPart *)mobLayout->parts)[mobPart->parent];
     if (par) {
         memcpy(&pm, ((Mat44A *)&par->mtx), sizeof(Mat44A));
         TOVIEW(par, pm)
     } else {
-        memcpy(&pm, ((Mat44A *)&e->mtx), sizeof(Mat44A));
+        memcpy(&pm, ((Mat44A *)&mobPart->mtx), sizeof(Mat44A));
     }
     if (id != -1) {
-        id = e->frame >> 16 << 16 | (id & 0xFFFF);
+        id = mobPart->frame >> 16 << 16 | (id & 0xFFFF);
         TexRef *img = TexBank_GetImage(id);
         if (img) {
             Vec4A uv[11];
@@ -150,7 +150,7 @@ int Layout_DrawPartB(MobLayout *o, MobPart *e, int color, int no, float x, float
                 pos[7].y = pos[10].y;
             for (i = 0; i < 11; i++)
                 pos[i].w = 1.0f;
-            if (e) {
+            if (mobPart) {
                 for (i = 0; i < 6; i++) {
                     Vfpu_Mat4TransformVec4(&t, &m, &pos[i]);
                     out[i].x = t.x + p.x;
@@ -174,22 +174,22 @@ int Layout_DrawPartB(MobLayout *o, MobPart *e, int color, int no, float x, float
             }
             SPOS(0, 4)
             SPOS(1, 5) SPOS(2, 7) SUV(0, 4) SUV(1, 5) SUV(2, 7)
-                Gfx_DrawTriangle(x, y, v, e->blend, e->flip, id, o->layer, e->priority);
+                Gfx_DrawTriangle(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
             SPOS(0, 3)
             SPOS(1, 4) SPOS(2, 6) SUV(0, 3) SUV(1, 4) SUV(2, 6)
-                Gfx_DrawTriangle(x, y, v, e->blend, e->flip, id, o->layer, e->priority);
+                Gfx_DrawTriangle(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
             SPOS(0, 0)
             SPOS(1, 1) SPOS(2, 3) SPOS(3, 4) SUV(0, 0) SUV(1, 1) SUV(2, 3) SUV(3, 4)
-                Gfx_DrawPoly(x, y, v, e->blend, e->flip, id, o->layer, e->priority);
+                Gfx_DrawPoly(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
             SPOS(0, 1)
             SPOS(1, 2) SPOS(2, 4) SPOS(3, 5) SUV(0, 1) SUV(1, 2) SUV(2, 4) SUV(3, 5)
-                Gfx_DrawPoly(x, y, v, e->blend, e->flip, id, o->layer, e->priority);
+                Gfx_DrawPoly(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
             SPOS(0, 6)
             SPOS(1, 4) SPOS(2, 8) SPOS(3, 9) SUV(0, 6) SUV(1, 4) SUV(2, 8) SUV(3, 9)
-                Gfx_DrawPoly(x, y, v, e->blend, e->flip, id, o->layer, e->priority);
+                Gfx_DrawPoly(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
             SPOS(0, 4)
             SPOS(1, 7) SPOS(2, 9) SPOS(3, 10) SUV(0, 4) SUV(1, 7) SUV(2, 9) SUV(3, 10)
-                Gfx_DrawPoly(x, y, v, e->blend, e->flip, id, o->layer, e->priority);
+                Gfx_DrawPoly(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
         }
     }
     return 1;

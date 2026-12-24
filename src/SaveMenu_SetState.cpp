@@ -2,10 +2,10 @@
 struct O;
 extern "C" void SaveMenu_SetStateRef(struct O *, const struct MethodPtr *, bool);
 
-extern "C" void SaveMenu_SetState(struct O *s, struct MethodPtr v, bool b)
+extern "C" void SaveMenu_SetState(void *s, MethodPtr v, bool b)
 {
     struct MethodPtr x, y;
     y = v;
     x = v;
-    SaveMenu_SetStateRef(s, &x, b);
+    SaveMenu_SetStateRef((O *)s, &x, b);
 }

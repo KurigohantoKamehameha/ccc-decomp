@@ -30,17 +30,17 @@ struct S {
 
 extern "C" void Task_UpdatePriorityMask(S *, int, unsigned char);
 
-extern "C" void Task_AddChild(S *s, T *x)
+extern "C" void Task_AddChild(S *s, T *backlog)
 {
     int i, j;
-    s->l.push_back(x);
+    s->l.push_back(backlog);
     s->i1 = s->l.end();
     s->i2 = s->l.end();
-    x->parent = s;
+    backlog->parent = s;
     for (i = 0; i < 2; i++) {
-        x->e[i].a = s->e[i].a;
+        backlog->e[i].a = s->e[i].a;
         for (j = 0; j < 8; j++) {
-            s->flags[j].b = s->flags[j].b | (j == x->e[i].a);
+            s->flags[j].b = s->flags[j].b | (j == backlog->e[i].a);
             Task_UpdatePriorityMask(s, j, s->flags[j].b);
         }
     }

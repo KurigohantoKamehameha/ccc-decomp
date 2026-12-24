@@ -1,14 +1,15 @@
+struct TexRef;
 #ifdef __cplusplus
 extern "C" {
 #endif
-int TexRef_GetClutSize(void *arg0)
+int TexRef_GetClutSize(TexRef *texRef)
 {
     unsigned short temp_a0;
     unsigned short temp_a1;
     void *temp_a0_2;
 
-    if ((*(int *)((char *)arg0 + 0)) & 4) {
-        temp_a0_2 = (*(void **)((char *)((*(void **)((char *)arg0 + 0x14))) + 0xC));
+    if ((*(int *)((char *)texRef + 0)) & 4) {
+        temp_a0_2 = (*(void **)((char *)((*(void **)((char *)texRef + 0x14))) + 0xC));
         temp_a1 = (*(unsigned short *)((char *)temp_a0_2 + 0));
         temp_a0 = (*(unsigned short *)((char *)temp_a0_2 + 2));
         if ((int)temp_a1 < 2) {

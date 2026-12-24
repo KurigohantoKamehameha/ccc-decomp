@@ -3,8 +3,9 @@ struct S1 {
     int layer;
 };
 
-extern "C" void LayoutScript_SetLayer(S1 *p0, int p1)
+extern "C" void LayoutScript_SetLayer(void *p0Arg, int p1, int arg2)
 {
+    S1 *p0 = (S1 *)p0Arg;
     if (p0 != 0) {
         p0->layer = p1;
         return;

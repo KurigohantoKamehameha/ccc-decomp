@@ -1,7 +1,8 @@
 #include "game/field_map.h"
 
 extern "C" {
-typedef struct {
+typedef struct Entry
+{
     unsigned int flags;
     char pad[0xC];
     char data[0x6B0];

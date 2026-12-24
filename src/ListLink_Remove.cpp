@@ -1,11 +1,11 @@
 #include "game/list_node.h"
 
-extern "C" void ListLink_Remove(ListLink *n)
+extern "C" void ListLink_Remove(ListLink *listLink)
 {
-    if (n->prev)
-        n->prev->next = n->next;
-    if (n->next)
-        n->next->prev = n->prev;
-    n->next = 0;
-    n->prev = 0;
+    if (listLink->prev)
+        listLink->prev->next = listLink->next;
+    if (listLink->next)
+        listLink->next->prev = listLink->prev;
+    listLink->next = 0;
+    listLink->prev = 0;
 }

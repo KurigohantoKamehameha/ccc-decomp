@@ -14,13 +14,13 @@ struct Slot {
 int DesignData_GetPartCount(void *);
 int DesignData_GetPart(void *, int);
 
-void BgField_InitParts(BgField *o)
+void BgField_InitParts(BgField *bgField)
 {
-    if (((DungeonMap *)o->map)) {
-        int n = DesignData_GetPartCount(((DungeonMap *)o->map)->design);
-        Slot *t = ((Slot *)((DungeonMap *)o->map)->entries);
+    if (((DungeonMap *)bgField->map)) {
+        int n = DesignData_GetPartCount(((DungeonMap *)bgField->map)->design);
+        Slot *t = ((Slot *)((DungeonMap *)bgField->map)->entries);
         for (int i = 0; i < n; i++) {
-            t[i].id = DesignData_GetPart(((DungeonMap *)o->map)->design, i);
+            t[i].id = DesignData_GetPart(((DungeonMap *)bgField->map)->design, i);
             t[i].state = 0;
             t[i].a = 0;
             t[i].b = 0;

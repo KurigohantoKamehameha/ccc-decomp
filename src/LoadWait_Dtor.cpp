@@ -2,12 +2,12 @@
 #include "game/scenes.h"
 extern "C" char LoadWait_vtable[1];
 
-extern "C" void LoadWait_Dtor(struct LoadWait *t, int f)
+extern "C" void LoadWait_Dtor(LoadWait *loadWait, int f)
 {
-    if (t) {
-        t->vtable = LoadWait_vtable;
-        Task_Dtor(t, 0);
+    if (loadWait) {
+        loadWait->vtable = LoadWait_vtable;
+        Task_Dtor(loadWait, 0);
         if (f & 1)
-            Mem_Free(t);
+            Mem_Free(loadWait);
     }
 }

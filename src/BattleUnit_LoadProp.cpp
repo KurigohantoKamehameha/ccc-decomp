@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+struct BattleUnit;
 
 struct Data {
     char bytes[16];
@@ -27,23 +28,23 @@ inline Data::Data()
     BattleProp_Ctor(this);
 }
 
-extern "C" int BattleUnit_LoadProp(State *state, int first, int second, float speed)
+extern "C" int BattleUnit_LoadProp(BattleUnit *state, int first, int second, float speed)
 {
     if (!(first | second)) {
         return 0;
     }
 
     Data *data = new Data;
-    state->data = data;
+    ((State *)state)->data = data;
     if (!data) {
         return 0;
     }
     if (!BattleProp_LoadModel(data, first, speed)) {
-        BattleUnit_DeleteProp(state);
+        BattleUnit_DeleteProp((State *)state);
         return 0;
     }
-    if (second && !BattleProp_LoadMotions(state->data, second)) {
-        BattleUnit_DeleteProp(state);
+    if (second && !BattleProp_LoadMotions(((State *)state)->data, second)) {
+        BattleUnit_DeleteProp((State *)state);
         return 0;
     }
     return 1;

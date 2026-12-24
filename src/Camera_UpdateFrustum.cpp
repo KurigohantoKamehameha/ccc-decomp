@@ -1,4 +1,5 @@
 #include "game/vec.h"
+struct Camera;
 
 struct Cam {
     int dirty;
@@ -42,40 +43,40 @@ inline void Xf(Vec3WA &o, Mat4A *m, const Vec3WA &a)
     }
 }
 
-extern "C" void Camera_UpdateFrustum(Cam *c)
+extern "C" void Camera_UpdateFrustum(Camera *camera)
 {
-    if (!(c->dirty & 0x40))
+    if (!(((Cam *)camera)->dirty & 0x40))
         return;
     Mat4A m;
     Vec3WA t;
     Vec3WA *pt = &t;
-    Mat4A pr = *Camera_GetProjection(c);
-    Mat4A vw = *Camera_GetView(c);
+    Mat4A pr = *Camera_GetProjection((Cam *)camera);
+    Mat4A vw = *Camera_GetView((Cam *)camera);
     Vfpu_Mat4Mul(&m, &pr, &vw);
     m = Mat4_Inverse(&m);
     Set(t, -1.0f, -1.0f, 0.0f);
-    c->v[0] = t;
+    ((Cam *)camera)->v[0] = t;
     Set(t, 1.0f, -1.0f, 0.0f);
-    c->v[1] = t;
+    ((Cam *)camera)->v[1] = t;
     Set(t, -1.0f, 1.0f, 0.0f);
-    c->v[2] = t;
+    ((Cam *)camera)->v[2] = t;
     Set(t, 1.0f, 1.0f, 0.0f);
-    c->v[3] = t;
+    ((Cam *)camera)->v[3] = t;
     Set(t, -1.0f, -1.0f, 1.0f);
-    c->v[4] = t;
+    ((Cam *)camera)->v[4] = t;
     Set(t, 1.0f, -1.0f, 1.0f);
-    c->v[5] = t;
+    ((Cam *)camera)->v[5] = t;
     Set(t, -1.0f, 1.0f, 1.0f);
-    c->v[6] = t;
+    ((Cam *)camera)->v[6] = t;
     Set(t, 1.0f, 1.0f, 1.0f);
-    c->v[7] = t;
+    ((Cam *)camera)->v[7] = t;
     for (int i = 0; i < 8; i++)
-        Xf(c->v[i], &m, c->v[i]);
-    Plane_FromPoints(&c->pl[0], &c->v[1], &c->v[0], &c->v[2]);
-    Plane_FromPoints(&c->pl[1], &c->v[7], &c->v[6], &c->v[5]);
-    Plane_FromPoints(&c->pl[2], &c->v[6], &c->v[2], &c->v[4]);
-    Plane_FromPoints(&c->pl[3], &c->v[3], &c->v[7], &c->v[5]);
-    Plane_FromPoints(&c->pl[4], &c->v[3], &c->v[2], &c->v[6]);
-    Plane_FromPoints(&c->pl[5], &c->v[0], &c->v[1], &c->v[4]);
-    c->dirty &= ~0x40;
+        Xf(((Cam *)camera)->v[i], &m, ((Cam *)camera)->v[i]);
+    Plane_FromPoints(&((Cam *)camera)->pl[0], &((Cam *)camera)->v[1], &((Cam *)camera)->v[0], &((Cam *)camera)->v[2]);
+    Plane_FromPoints(&((Cam *)camera)->pl[1], &((Cam *)camera)->v[7], &((Cam *)camera)->v[6], &((Cam *)camera)->v[5]);
+    Plane_FromPoints(&((Cam *)camera)->pl[2], &((Cam *)camera)->v[6], &((Cam *)camera)->v[2], &((Cam *)camera)->v[4]);
+    Plane_FromPoints(&((Cam *)camera)->pl[3], &((Cam *)camera)->v[3], &((Cam *)camera)->v[7], &((Cam *)camera)->v[5]);
+    Plane_FromPoints(&((Cam *)camera)->pl[4], &((Cam *)camera)->v[3], &((Cam *)camera)->v[2], &((Cam *)camera)->v[6]);
+    Plane_FromPoints(&((Cam *)camera)->pl[5], &((Cam *)camera)->v[0], &((Cam *)camera)->v[1], &((Cam *)camera)->v[4]);
+    ((Cam *)camera)->dirty &= ~0x40;
 }

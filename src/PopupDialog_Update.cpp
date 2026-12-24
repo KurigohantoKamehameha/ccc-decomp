@@ -1,6 +1,7 @@
 #include "game/layout.h"
 #include "game/popup_dialog.h"
 #include "game/save.h"
+struct SvtSelect;
 
 struct PopupDialogView : PopupDialog {
     int Se() const { return choice == 0 ? (yesSound >= 0 ? yesSound : 3) : (noSound >= 0 ? noSound : 3); }
@@ -27,8 +28,9 @@ inline int Pressed(int n)
     return r;
 }
 
-extern "C" void PopupDialog_Update(PopupDialogView *view)
+extern "C" void PopupDialog_Update(SvtSelect *svtSelect)
 {
+    PopupDialogView *view = (PopupDialogView *)svtSelect;
     if (view->mode != -1) {
         switch (view->state) {
         case 1:

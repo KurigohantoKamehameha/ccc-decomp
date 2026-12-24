@@ -5,13 +5,13 @@ struct P {
     int key;
 };
 
-extern "C" void *CamBank_Find(CamBank *m, int key)
+extern "C" void *CamBank_Find(CamBank *camBank, int key)
 {
     int i;
-    if (m) {
-        for (i = 0; i < m->count; i++) {
-            if (((P *)m->items)[i].key == key)
-                return ((P *)m->items)[i].v;
+    if (camBank) {
+        for (i = 0; i < camBank->count; i++) {
+            if (((P *)camBank->items)[i].key == key)
+                return ((P *)camBank->items)[i].v;
         }
     }
     return 0;

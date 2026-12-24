@@ -1,6 +1,6 @@
 #include "game/movie_video.h"
 
-extern "C" int MovieVideo_GetFreeCount(MovieVideo *p0)
+extern "C" int MovieVideo_GetFreeCount(MovieVideo *movieVideo)
 {
-    return (p0->frameCount - p0->queued);
+    return (movieVideo->frameCount - movieVideo->queued);
 }

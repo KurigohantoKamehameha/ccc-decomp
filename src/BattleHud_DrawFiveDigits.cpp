@@ -3,7 +3,7 @@
 extern "C" {
 void Digits_Split5(int, int *);
 
-void BattleHud_DrawFiveDigits(int value, int origin, int y, unsigned color, bool prefix)
+void BattleHud_DrawFiveDigits(int value, int origin, int y, unsigned int color, bool prefix)
 {
     value = ClampDisplayValue(value, 0, 99999);
     int digits[5] = {0};

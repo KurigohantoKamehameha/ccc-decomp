@@ -15,21 +15,21 @@ void EventRes_ReleaseById(EventRes *, int, int);
 int EventRes_GetServantPakId(EventRes *, int, int);
 int EventRes_HasPakId(EventRes *, int);
 
-int EventRes_RefreshCharaPaks(EventRes *m, int arg)
+int EventRes_RefreshCharaPaks(EventRes *eventRes, int arg)
 {
     char buf[128];
     int found = 0;
     int i;
     for (i = 0; i < 15; i++) {
         int k, v;
-        if (!strlen(m->files2[i].name))
+        if (!strlen(eventRes->files2[i].name))
             continue;
-        k = EventRes_GetServantPakGroup(m, m->files2[i].id);
+        k = EventRes_GetServantPakGroup(eventRes, eventRes->files2[i].id);
         if (k == -1)
             continue;
-        EventRes_ReleaseById(m, m->files2[i].id, 0);
-        EventRes_ReleasePakById(m, m->files2[i].id);
-        v = EventRes_GetServantPakId(m, arg, k);
+        EventRes_ReleaseById(eventRes, eventRes->files2[i].id, 0);
+        EventRes_ReleasePakById(eventRes, eventRes->files2[i].id);
+        v = EventRes_GetServantPakId(eventRes, arg, k);
         if (k < 6 || k >= 9)
             continue;
         if (g_Save.chosenServantId == 0x11)
@@ -40,10 +40,10 @@ int EventRes_RefreshCharaPaks(EventRes *m, int arg)
             sprintf(buf, D_089BD74C, k, arg);
         else
             sprintf(buf, D_089BD760, k, arg);
-        if (EventRes_HasPakId(m, v))
+        if (EventRes_HasPakId(eventRes, v))
             continue;
         found = 1;
-        EventRes_RequestPak(m, buf, v, 0, 0);
+        EventRes_RequestPak(eventRes, buf, v, 0, 0);
     }
     return found;
 }

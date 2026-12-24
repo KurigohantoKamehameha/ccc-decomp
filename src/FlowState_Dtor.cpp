@@ -6,8 +6,9 @@ struct T {
 
 extern "C" char FlowState_vtable[1];
 
-extern "C" void FlowState_Dtor(struct T *t, int f)
+extern "C" void FlowState_Dtor(void *tArg, int f)
 {
+    T *t = (T *)tArg;
     if (t) {
         t->vt = FlowState_vtable;
         if (f & 1)

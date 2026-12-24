@@ -38,16 +38,16 @@ void *memcpy(void *, const void *, unsigned int);
 void RenderTask_ApplyCamera(Mat4 *, B *);
 void Gfx_DrawCircle(float, float, float, float, float, int, int, int, int, int, int);
 
-int RenderTask_DrawCircle(MobLayout *a, B *b)
+int RenderTask_DrawCircle(MobLayout *mobLayout, void *b)
 {
-    C *c = b->data;
+    C *c = ((B *)b)->data;
     int r = 1;
-    if (b->color.b.on) {
+    if (((B *)b)->color.b.on) {
         Mat4 m;
-        memcpy(&m, &b->matrix, sizeof(Mat4));
-        RenderTask_ApplyCamera(&m, b);
-        Gfx_DrawCircle(m.m[12], m.m[13], b->baseScaleX, b->baseScaleY, c->radius, c->segments, b->color.i, b->blend,
-            b->frame, a->layer, b->priority);
+        memcpy(&m, &((B *)b)->matrix, sizeof(Mat4));
+        RenderTask_ApplyCamera(&m, (B *)b);
+        Gfx_DrawCircle(m.m[12], m.m[13], ((B *)b)->baseScaleX, ((B *)b)->baseScaleY, c->radius, c->segments, ((B *)b)->color.i, ((B *)b)->blend,
+            ((B *)b)->frame, mobLayout->layer, ((B *)b)->priority);
     }
     return r;
 }

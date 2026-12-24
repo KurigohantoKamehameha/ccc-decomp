@@ -1,8 +1,9 @@
+struct GalleryScreen;
 struct O;
 typedef void (O::*Fn)();
 
-extern "C" void Gallery_CallState(const Fn *f, O *o)
+extern "C" void Gallery_CallState(const void *f, GalleryScreen *galleryScreen)
 {
-    if (*f)
-        (o->**f)();
+    if (*((const Fn *)f))
+        (((O *)galleryScreen)->**((const Fn *)f))();
 }

@@ -5,7 +5,8 @@
 extern "C" {
 void Layout_SetFlags(Layout *, unsigned int);
 
-typedef struct {
+typedef struct AssetBuffer
+{
     void *data;
     unsigned int size;
 } AssetBuffer;

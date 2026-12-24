@@ -5,8 +5,9 @@ struct Arr {
     char data[1];
 };
 
-extern "C" char *Table_GetRow(Arr *p, int i)
+extern "C" char *Table_GetRow(void *pArg, int i)
 {
+    Arr *p = (Arr *)pArg;
     char *base = p->data;
     return base + p->stride * i;
 }

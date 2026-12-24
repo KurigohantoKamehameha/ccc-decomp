@@ -8,7 +8,7 @@ extern "C" void Event_Ctor(struct T *, int);
 extern "C" void FieldEffect_DeleteById(void *);
 extern "C" void FieldEffect_DeleteById(void *);
 
-extern "C" void Event_Open(int a)
+extern "C" void Event_Open(int a, int arg1, int arg2, int arg3)
 {
     ActorMgr_DeleteStepEffects();
     FieldEffect_DeleteById(D_11F4004);
