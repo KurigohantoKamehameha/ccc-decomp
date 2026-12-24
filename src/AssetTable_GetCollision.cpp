@@ -1,5 +1,5 @@
 struct S1;
-struct S1 { int f0[1]; };
+struct S1 { int collisions[1]; };
 extern "C" int g_AssetCollisionCount;
 extern "C" S1* g_AssetCollisions;
-extern "C" int AssetTable_GetCollision(int p0){ int ret; if ((p0 < g_AssetCollisionCount) == 0) { ret = 0x0; } else { ret = g_AssetCollisions->f0[p0]; } return ret; }
+extern "C" int AssetTable_GetCollision(int p0){ int ret; if ((p0 < g_AssetCollisionCount) == 0) { ret = 0x0; } else { ret = g_AssetCollisions->collisions[p0]; } return ret; }

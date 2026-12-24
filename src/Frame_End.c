@@ -32,16 +32,16 @@ void Frame_End(void)
         EffectSystem_DrawOverlay();
     }
     BgField_DrawCurrentModelShadows();
-    if (g_GameState.ev[0] | g_GameState.ev[4] | g_GameState.ev[7]) {
+    if (g_GameState.screenParams[0] | g_GameState.screenParams[4] | g_GameState.screenParams[7]) {
         ScreenBuffers fx;
         ScreenFx_Ctor(&fx);
         ScreenFx_Begin(&fx);
-        if (g_GameState.ev[0])
-            ScreenFx_DrawBloom(&fx, g_GameState.ev[1], g_GameState.ev[2], g_GameState.ev[3]);
-        if (g_GameState.ev[4])
-            ScreenFx_DrawZoom(&fx, g_GameState.ev[6], (float)g_GameState.ev[5]);
-        if (g_GameState.ev[7])
-            ScreenFx_DrawShifted(&fx, g_GameState.ev[8], g_GameState.ev[9]);
+        if (g_GameState.screenParams[0])
+            ScreenFx_DrawBloom(&fx, g_GameState.screenParams[1], g_GameState.screenParams[2], g_GameState.screenParams[3]);
+        if (g_GameState.screenParams[4])
+            ScreenFx_DrawZoom(&fx, g_GameState.screenParams[6], (float)g_GameState.screenParams[5]);
+        if (g_GameState.screenParams[7])
+            ScreenFx_DrawShifted(&fx, g_GameState.screenParams[8], g_GameState.screenParams[9]);
         ScreenFx_End(&fx);
     }
     ScreenFilter_Draw(0);

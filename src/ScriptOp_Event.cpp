@@ -239,9 +239,9 @@ extern "C" int *ScriptOp_Event(Script *s)
             int x = p[1];
             int y = p[2];
             int z = p[3];
-            g_GameState.ev[7] = x;
-            g_GameState.ev[8] = y;
-            g_GameState.ev[9] = z;
+            g_GameState.screenParams[7] = x;
+            g_GameState.screenParams[8] = y;
+            g_GameState.screenParams[9] = z;
         }
         s->pc += 4;
         break;
@@ -251,9 +251,9 @@ extern "C" int *ScriptOp_Event(Script *s)
             int x = p[1];
             float y = ((float *)p)[2];
             int z = p[3];
-            g_GameState.ev[4] = x;
-            g_GameState.ev[5] = (int)y;
-            g_GameState.ev[6] = z;
+            g_GameState.screenParams[4] = x;
+            g_GameState.screenParams[5] = (int)y;
+            g_GameState.screenParams[6] = z;
         }
         s->pc += 4;
         break;
@@ -264,10 +264,10 @@ extern "C" int *ScriptOp_Event(Script *s)
             int y = p[2];
             int z = p[3];
             int w = p[4];
-            g_GameState.ev[0] = x;
-            g_GameState.ev[1] = y;
-            g_GameState.ev[2] = z;
-            g_GameState.ev[3] = w;
+            g_GameState.screenParams[0] = x;
+            g_GameState.screenParams[1] = y;
+            g_GameState.screenParams[2] = z;
+            g_GameState.screenParams[3] = w;
         }
         s->pc += 5;
         break;

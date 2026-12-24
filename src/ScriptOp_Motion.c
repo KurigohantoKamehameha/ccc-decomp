@@ -62,7 +62,7 @@ int *ScriptOp_Motion(Script *s)
         v = Script_Arg(s, s->pc[4]);
         ((RenderTask *)s->owner->tasks)[i].type = x;
         ((RenderTask *)s->owner->tasks)[i].param = (TextScroll *)y;
-        ((RenderTask *)s->owner->tasks)[i].f28 = v;
+        ((RenderTask *)s->owner->tasks)[i].param2 = v;
         s->pc += 5;
         break;
     }
@@ -76,7 +76,7 @@ int *ScriptOp_Motion(Script *s)
     case 5: {
         int i = Script_Arg(s, s->pc[1]);
         x = Script_Arg(s, s->pc[2]);
-        ((RenderTask *)s->owner->tasks)[i].f28 = x;
+        ((RenderTask *)s->owner->tasks)[i].param2 = x;
         s->pc += 3;
         break;
     }
@@ -100,7 +100,7 @@ int *ScriptOp_Motion(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         {
             int off = s->pc[2];
-            ((RenderTask *)s->owner->tasks)[i].f28 = (int)(s->base + off);
+            ((RenderTask *)s->owner->tasks)[i].param2 = (int)(s->base + off);
         }
         s->pc += 3;
         break;

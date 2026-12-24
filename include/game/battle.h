@@ -62,7 +62,7 @@ typedef TASK_BEGIN(Battle)
     int f88[4];
     int modelVariants[4];
     int costumes[4];
-    int bgmId;
+    int battleArea;
     int turnLimit;
     int outcome;
     int actionCount;

@@ -8,8 +8,8 @@ void PaletteAnim_Restore(void *);
 
 void BgField_DrawModelShadows(BgField *s)
 {
-    Actor **it = s->animPartsBegin;
-    Actor **end = s->animPartsEnd;
+    Actor **it = s->frontModels;
+    Actor **end = s->frontModelsEnd;
     while (it != end) {
         Actor **next = it + 1;
         if (!((*it)->flags & 1) || (*it)->flags & 0x20) {

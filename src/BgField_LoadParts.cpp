@@ -3,7 +3,7 @@
 #include "game/dungeon_map.h"
 #include "game/vec.h"
 
-struct Obj { Model *f0; char name[1164]; int f490, f494, f498; };
+struct Obj { Model *model; char name[1164]; int category, modelCount, flags; };
 
 extern "C" { extern const char D_08A2018C[], D_08A20194[], D_08A201A8[], D_08A201B0[], D_08A201C0[], D_08A201C8[], D_08A201D8[]; int DesignData_GetModelCount(void *); void *Mem_NewArray(unsigned); char *DesignData_GetModel(void *, int); int DesignData_GetModelInstances(void *, int); short DesignData_GetModelFlags(void *, int); void Path_StripExt(const char *, char *); int sprintf(char *, const char *, ...); char *strstr(const char *, const char *); Obj *FieldModel_New(char *, int, short, unsigned, float); void Model_EnableClip(Model *); char *strcpy(char *, const char *); int atoi(const char *); void *__vec_new(int, int, int, void (*)(void)); void func_089A5B0C(void); void BgField_InitParts(BgField *); void BgField_UpdatePartFades(BgField *, Vec3WA *, float); }
 inline void Setup(Model *m, int v) { m->alpha = v; m->flags |= 0x40; }
@@ -15,7 +15,7 @@ extern "C" void BgField_LoadParts(BgField *o, const char *dir)
     const char *keys[3] = { D_08A2018C, D_08A20194, D_08A201A8 };
     int n = DesignData_GetModelCount(((DungeonMap *)o->map)->design);
     if (!n) return;
-    o->f1A0 = n;
+    o->modelCount = n;
     ((DungeonMap *)o->map)->models = (void **)((Obj **)Mem_NewArray(n * 4));
     Obj **objs = ((Obj **)((DungeonMap *)o->map)->models);
     for (int i = 0; i < n; i++) {
@@ -30,34 +30,34 @@ extern "C" void BgField_LoadParts(BgField *o, const char *dir)
                 int add = 0;
                 if (strstr(nm, D_08A201C8)) { fl |= 2; add = 2; }
                 objs[i] = FieldModel_New(path, cnt, fl, 0x110, 0.1f);
-                Setup((objs[i])->f0, 0x19);
-                Model_EnableClip((objs[i])->f0);
-                (objs[i])->f498 |= add;
+                Setup((objs[i])->model, 0x19);
+                Model_EnableClip((objs[i])->model);
+                (objs[i])->flags |= add;
                 strcpy((objs[i])->name, nm);
                 for (int j = 0; j < 3; j++) {
                     char *p = strstr(nm, keys[j]);
                     if (!p) continue;
                     switch (j) {
-                    case 0: (objs[i])->f490 = 0; break;
+                    case 0: (objs[i])->category = 0; break;
                     case 1: {
                         int t = atoi(p + 17);
                         switch (t) {
-                        case 0: (objs[i])->f490 = 0; break;
-                        case 1: (objs[i])->f490 = 1; break;
-                        case 2: (objs[i])->f490 = 2; break;
-                        case 3: (objs[i])->f490 = 3; break;
-                        case 4: (objs[i])->f490 = 4; break;
+                        case 0: (objs[i])->category = 0; break;
+                        case 1: (objs[i])->category = 1; break;
+                        case 2: (objs[i])->category = 2; break;
+                        case 3: (objs[i])->category = 3; break;
+                        case 4: (objs[i])->category = 4; break;
                         }
                         break;
                     }
-                    case 2: (objs[i])->f490 = atoi(p + 5); break;
+                    case 2: (objs[i])->category = atoi(p + 5); break;
                     }
                 }
             } else if (strstr(nm, D_08A201D8)) {
                 objs[i] = FieldModel_New(path, cnt, fl, 0x10, 0.1f);
-                Setup((objs[i])->f0, 0xFF);
-                (objs[i])->f498 |= 1;
-                (objs[i])->f490 = 2;
+                Setup((objs[i])->model, 0xFF);
+                (objs[i])->flags |= 1;
+                (objs[i])->category = 2;
                 strcpy((objs[i])->name, nm);
             } else {
                 objs[i] = FieldModel_New(path, cnt, fl, 0, 0.1f);
@@ -69,7 +69,7 @@ extern "C" void BgField_LoadParts(BgField *o, const char *dir)
             objs[i] = 0;
         }
     }
-    if (o->f1A0) o->f10 = (int)(__vec_new(0, o->f1A0, 12, func_089A5B0C));
+    if (o->modelCount) o->partCollisions = (int)(__vec_new(0, o->modelCount, 12, func_089A5B0C));
     ((DungeonMap *)o->map)->grid = o->collision;
     BgField_InitParts(o);
     Vec3WA pos;

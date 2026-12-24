@@ -1,9 +1,9 @@
 #include "game/palette_list.h"
 extern "C" {
 
-struct Trip { int f0; void *a, *b; };
-struct Set { void **items; int f4; void *f8; };
-struct Ent { int f0; char p4[0xC]; char f10[0x230]; char f240[0x24]; char f264[8]; char f26C[8]; char f274[0xC]; char f280[0x420]; int f6A0; char p6A4[0x1C]; };
+struct Trip { int owner; void *data, *collision; };
+struct Set { void **models; int grid; void *design; };
+struct Ent { int flags; char p4[0xC]; char model[0x230]; char uvAnim[0x24]; char colorAnim[8]; char motion[8]; char materialAnim[0xC]; char paletteAnim[0x420]; int fadeActive; char p6A4[0x1C]; };
 void PaletteList_Clear(PaletteList *);
 void BgField_ClearParts(void *);
 void Collision_Delete(void *);
@@ -49,50 +49,50 @@ struct Vec { int *begin, *end, *cap;
     static void Clr2(Vec *a, Vec *b) { int *x = a->begin, *y = b->begin; D0(x, a->end, F()); a->end = x; D0(y, b->end, F()); b->end = y; }
     static int *E(int *a, int *b) { D0(a, b, F()); return a; }
     void clear() { D2(begin, end, F(), F()); end = begin; } };
-struct Obj { int f0, f4; Ent *f8; Set *fC; Trip *f10; void *f14, *f18, *f1C; char f20[0x60]; void *f80, *f84; char p88[0x18]; void *fA0; char pA4[0x6C]; PaletteList f110[5]; Vec f138, f144, f150, f15C, f168; int f174, f178, f17C, f180; char f184; char p185[0x1B]; int f1A0; };
+struct Obj { int id, flags; Ent *models; Set *map; Trip *partCollisions; void *collision, *shadowCollision, *shadowSeen; char collisionList[0x60]; void *design, *navigation; char p88[0x18]; void *lightBox; char pA4[0x6C]; PaletteList palettes[5]; Vec mainModels, frontModels, partList, animPartList, soundBanks; int paletteFrom, paletteTo, paletteTime, paletteDuration; char paletteFadeActive; char p185[0x1B]; int modelCount; };
 extern "C" void BgField_Unload(Obj *o) {
-    if (o->f0 == -1) return;
-    for (int i = 0; i < 5; i++) PaletteList_Clear(&o->f110[i]);
-    o->f174 = -1; o->f178 = -1; o->f17C = 0; o->f180 = 0; o->f184 = 0;
+    if (o->id == -1) return;
+    for (int i = 0; i < 5; i++) PaletteList_Clear(&o->palettes[i]);
+    o->paletteFrom = -1; o->paletteTo = -1; o->paletteTime = 0; o->paletteDuration = 0; o->paletteFadeActive = 0;
     BgField_ClearParts(o);
-    if (o->f10) {
-        for (int i = 0; i < o->f1A0; i++) {
-            if (o->f10[i].b) Collision_Delete(o->f10[i].b);
-            if (o->f10[i].a) CollisionData_Free(o->f10[i].a);
+    if (o->partCollisions) {
+        for (int i = 0; i < o->modelCount; i++) {
+            if (o->partCollisions[i].collision) Collision_Delete(o->partCollisions[i].collision);
+            if (o->partCollisions[i].data) CollisionData_Free(o->partCollisions[i].data);
         }
-        __vec_delete(o->f10, -1, 0xC, 0, 1, 0);
-        o->f10 = 0;
+        __vec_delete(o->partCollisions, -1, 0xC, 0, 1, 0);
+        o->partCollisions = 0;
     }
-    if (o->f18) { CollisionData_Free(o->f18); o->f18 = 0; }
-    if (o->f1C) { CollisionData_DeleteSeenFlags(o->f1C); o->f1C = 0; }
-    if (o->f168.size()) {
-        for (int *p = o->f168.begin, *e = o->f168.end; p != e; ++p) Sound_FreeBank(g_Sound, *p);
-        o->f168.clear();
+    if (o->shadowCollision) { CollisionData_Free(o->shadowCollision); o->shadowCollision = 0; }
+    if (o->shadowSeen) { CollisionData_DeleteSeenFlags(o->shadowSeen); o->shadowSeen = 0; }
+    if (o->soundBanks.size()) {
+        for (int *p = o->soundBanks.begin, *e = o->soundBanks.end; p != e; ++p) Sound_FreeBank(g_Sound, *p);
+        o->soundBanks.clear();
     }
-    if (o->fA0) { File_Free(o->fA0); o->fA0 = 0; }
-    CollisionGroup_Clear(o->f20);
-    if (o->f84) { NavGrid_Free(o->f84); o->f84 = 0; }
-    if (o->fC) {
-        int n = DesignData_GetModelCount(o->fC->f8);
-        if (n > 0 && o->fC->items) for (int i = 0; i < n; i++) FieldModel_Delete(o->fC->items[i]);
-        if (o->fC->items) { Mem_FreeHeap3(o->fC->items); o->fC->items = 0; }
-        File_Free(o->fC);
-        o->fC = 0;
+    if (o->lightBox) { File_Free(o->lightBox); o->lightBox = 0; }
+    CollisionGroup_Clear(o->collisionList);
+    if (o->navigation) { NavGrid_Free(o->navigation); o->navigation = 0; }
+    if (o->map) {
+        int n = DesignData_GetModelCount(o->map->design);
+        if (n > 0 && o->map->models) for (int i = 0; i < n; i++) FieldModel_Delete(o->map->models[i]);
+        if (o->map->models) { Mem_FreeHeap3(o->map->models); o->map->models = 0; }
+        File_Free(o->map);
+        o->map = 0;
     }
-    if (o->f80) { DesignData_Free(o->f80); o->f80 = 0; }
-    if (o->f14) { CollisionData_Free(o->f14); o->f14 = 0; }
-    { int *a = o->f138.begin, *b = o->f144.begin; o->f138.end = Vec::E(a, o->f138.end); o->f144.end = Vec::E(b, o->f144.end); }
+    if (o->design) { DesignData_Free(o->design); o->design = 0; }
+    if (o->collision) { CollisionData_Free(o->collision); o->collision = 0; }
+    { int *a = o->mainModels.begin, *b = o->frontModels.begin; o->mainModels.end = Vec::E(a, o->mainModels.end); o->frontModels.end = Vec::E(b, o->frontModels.end); }
     for (int i = 0; i < 5; i++) {
-        Ent *p = &o->f8[i];
+        Ent *p = &o->models[i];
         if (p) {
-            ColorAnim_Unload(p->f264); Motion_Release(p->f26C); MaterialAnim_Release(p->f274); UvAnimData_Release(p->f240); PaletteAnim_Clear(p->f280);
-            Model_Unload(p->f10); Model_Reset(p->f10); Model_ClearMotions(p->f10);
-            p->f6A0 = 0; p->f0 = 0;
+            ColorAnim_Unload(p->colorAnim); Motion_Release(p->motion); MaterialAnim_Release(p->materialAnim); UvAnimData_Release(p->uvAnim); PaletteAnim_Clear(p->paletteAnim);
+            Model_Unload(p->model); Model_Reset(p->model); Model_ClearMotions(p->model);
+            p->fadeActive = 0; p->flags = 0;
         }
     }
     {
         D2 dir;
-        if (FieldDirectory_Find(o->f0, &dir)) {
+        if (FieldDirectory_Find(o->id, &dir)) {
             for (int i = 0; i < dir.n; i++) {
                 char *name = dir.e[i];
                 char *ext = Path_GetExt(name);
@@ -102,7 +102,7 @@ extern "C" void BgField_Unload(Obj *o) {
                 }
             }
         }
-        o->f0 = -1;
-        o->f4 = 0;
+        o->id = -1;
+        o->flags = 0;
     }
 }

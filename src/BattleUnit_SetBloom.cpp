@@ -7,9 +7,9 @@ extern "C" int BattleUnit_SetBloom(int unit, int ev, int p2, int p3, int p4, int
     if (result == 0) {
         return 0;
     }
-    g_GameState.ev[0] = ev;
-    g_GameState.ev[1] = p2;
-    g_GameState.ev[2] = p3;
-    g_GameState.ev[3] = p4;
+    g_GameState.screenParams[0] = ev;
+    g_GameState.screenParams[1] = p2;
+    g_GameState.screenParams[2] = p3;
+    g_GameState.screenParams[3] = p4;
     return 1;
 }

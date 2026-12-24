@@ -14,7 +14,7 @@ typedef struct E {
     float b;
     char p6B4[0x6C0 - 0x6B4];
 } E;
-typedef struct Z { unsigned int *f0; char p4[0x6C]; char f70[4]; } Z;
+typedef struct Z { unsigned int *model; char p4[0x6C]; char paletteAnim[4]; } Z;
 
 
 
@@ -33,7 +33,7 @@ void BgField_UpdateDungeonModels(BgField *s)
         int j;
         for (j = 0; j < n; j++) {
             Z *z = list[j];
-            if (z && z->f0 && (*z->f0 & 0x1000)) PaletteAnim_Update(z->f70);
+            if (z && z->model && (*z->model & 0x1000)) PaletteAnim_Update(z->paletteAnim);
         }
     }
     for (i = 0; i < 5; i++) {

@@ -5,7 +5,7 @@ extern "C" {
 
 struct FieldObj {
     char pad00[0xF4];
-    int fF4;
+    int linkId;
 };
 
 struct Node {
@@ -37,10 +37,10 @@ struct FieldList {
 };
 
 struct Target {
-    int f00;
-    int f04;
-    FieldObj *f08;
-    Actor *f0C;
+    int flags;
+    void *shape;
+    FieldObj *fieldObj;
+    Actor *owner;
 };
 
 extern ActorMgr g_ActorMgr;
@@ -54,16 +54,16 @@ void AreaShape_LinkObjects(void) {
             Actor *a = (Actor *)it->data;
             if (a->linkId != -1) {
                 Target *t = AreaShape_FindById(a->linkId);
-                if (t) t->f0C = a;
+                if (t) t->owner = a;
             }
         }
     }
     for (int j = 0; j < 4; j++) {
         for (it = g_FieldObjLists[j]->list.Begin(); it != g_FieldObjLists[j]->list.End(); it = it->next) {
             FieldObj *o = (FieldObj *)it->data;
-            if (o->fF4 != -1) {
-                Target *t = AreaShape_FindById(o->fF4);
-                if (t) t->f08 = o;
+            if (o->linkId != -1) {
+                Target *t = AreaShape_FindById(o->linkId);
+                if (t) t->fieldObj = o;
             }
         }
     }

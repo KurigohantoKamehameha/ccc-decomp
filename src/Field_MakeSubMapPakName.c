@@ -17,7 +17,7 @@ void Field_MakeSubMapPakName(FieldMapPack *o, int path, char *out, int a, int se
     v = sel;
     if (sel < 0)
         v = g_Save.chosenServantCostume;
-    if (d.f3808) {
+    if (d.hasServantVariant) {
         if (area == 0x11)
             sprintf(out, D_08A1FFF8, path, v);
         else if (area == 0x12)
@@ -26,7 +26,7 @@ void Field_MakeSubMapPakName(FieldMapPack *o, int path, char *out, int a, int se
             sprintf(out, D_08A20040, path, v);
         else
             sprintf(out, D_08A20064, path, v);
-    } else if (d.f3809) {
+    } else if (d.hasVarVariant) {
         sprintf(out, D_08A20088, path, Var_Get(0xD));
     } else {
         sprintf(out, D_08A200AC, path);

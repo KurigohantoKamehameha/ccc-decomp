@@ -15,7 +15,7 @@ void BgField_ReleaseSubMapPak(FieldMapPack *o)
     FieldDirectory d;
     char path[0x80];
     FieldDirectory_Ctor(&d);
-    if (FieldDirectory_Find(g_GameState.area, &d) != 0 && d.count > 0 && strlen(o->pak) != 0) {
+    if (FieldDirectory_Find(g_GameState.area, &d) != 0 && d.nameCount > 0 && strlen(o->pak) != 0) {
         sprintf(path, D_08A1FE1C, o->pak);
         Pak_ReleaseByName(path);
         Pak_Release(path);

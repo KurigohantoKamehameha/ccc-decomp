@@ -17,9 +17,9 @@ struct LevelFile {
 };
 
 struct Item8 {
-    int f00;
-    void *f04;
-    Item8() : f00(-1), f04(0) {}
+    int id;
+    void *pack;
+    Item8() : id(-1), pack(0) {}
 };
 
 struct List8 {
@@ -103,8 +103,8 @@ extern "C" void Field_LoadLevelData(void) {
         switch (e->type) {
         case 0:
             g_LevelEffects.arr[idx] = new Item8;
-            g_LevelEffects.arr[idx]->f04 = File_Load(e->name, 0, 0, -1, 0, 0);
-            EffectSystem_AddPack(g_LevelEffects.arr[idx]->f04, 1, 0);
+            g_LevelEffects.arr[idx]->pack = File_Load(e->name, 0, 0, -1, 0, 0);
+            EffectSystem_AddPack(g_LevelEffects.arr[idx]->pack, 1, 0);
             idx++;
             break;
         case 1:

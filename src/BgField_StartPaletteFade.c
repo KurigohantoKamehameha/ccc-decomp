@@ -1,6 +1,6 @@
 #include "game/bg_field.h"
 #include "game/bg_field_model.h"
-typedef struct M { int pad[2]; int f8; } M;
+typedef struct M { int pad[2]; int textureCount; } M;
 
 
 
@@ -14,7 +14,7 @@ void BgField_StartPaletteFade(BgField *o, int a, int b, int c)
             M *m = e->model.data;
             int x = e->model.textures;
             if (m == 0 || x == 0) continue;
-            PaletteList_CopyFromTextures(&o->palettes[i], x, m->f8, 0);
+            PaletteList_CopyFromTextures(&o->palettes[i], x, m->textureCount, 0);
         }
     }
     o->paletteFrom = a;

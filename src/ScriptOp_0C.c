@@ -12,7 +12,7 @@ int *ScriptOp_0C(Script *s)
         int b = pc[2];
         int c = pc[3];
         g_GameState.nextState = 2;
-        g_GameState.f30 = a;
+        g_GameState.demoId = a;
         g_GameState.nextArea = b;
         g_GameState.entryPoint = c;
         }

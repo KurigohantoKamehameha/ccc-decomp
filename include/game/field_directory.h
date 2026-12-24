@@ -2,12 +2,12 @@
 #define GAME_FIELD_DIRECTORY_H
 
 typedef struct FieldDirectory {
-    int f0;
+    int fileCount;
     char entries[0x1800];
     char names[64][0x80];
-    int count;
-    unsigned char f3808;
-    unsigned char f3809;
+    int nameCount;
+    unsigned char hasServantVariant;
+    unsigned char hasVarVariant;
     char pad380A[2];
 } FieldDirectory;
 

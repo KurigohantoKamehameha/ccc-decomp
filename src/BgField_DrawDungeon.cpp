@@ -58,7 +58,7 @@ void BgField_DrawDungeon(BgField *o) {
     GameCamera_ApplyViewport(g_Camera, 0);
     BgField_ApplyFog(o);
     if (func_089620A8()) {
-        Act **it = ((Act **)o->partsBegin), **end = ((Act **)o->partsEnd); int fl = 0; ModelData *m = 0; Act *a = 0; Part *p = 0;
+        Act **it = ((Act **)o->mainModels), **end = ((Act **)o->mainModelsEnd); int fl = 0; ModelData *m = 0; Act *a = 0; Part *p = 0;
         while (it != end) {
             Act **next;
             a = *it; next = it + 1; fl = a->flags;

@@ -1,6 +1,6 @@
 #include "game/vec_copy.h"
 extern "C" {
-struct Cam { char p[0x48]; int flags; int f4C; char cam[0x2E0]; Pos3W target, eye, up; char q[0x20]; Pos3W angles; float distance, smoothDistance, f398; int f39C, f3A0; float followRate, yawMin, yawMax, smoothYaw, smoothYawGoal; int smoothFrame, actorKind; Pos3W eyeOffset; int pathId, approachFrames, modeFrames, battleMode, prevBattleMode; float aroundAngle; int viewMode, f3EC, viewKind, shotId; char r[0x48]; int shotPriority, lastRandomShot, blendShots[8]; float blendRates[8]; char t[0x50]; int moveEase; char u[0x24]; int shakeFrame; char v[0x20]; unsigned char shakeForever; char w[0x1B]; float roll, rollStep; int rollFrames; char x[0xC]; float camAnimTime; int camAnim; unsigned char camAnimPaused, camAnimLoop; };
+struct Cam { char p[0x48]; int flags; int f4C; char cam[0x2E0]; Pos3W target, eye, up; char q[0x20]; Pos3W angles; float distance, smoothDistance, eyeHeight; int f39C, f3A0; float followRate, yawMin, yawMax, smoothYaw, smoothYawGoal; int smoothFrame, actorKind; Pos3W eyeOffset; int pathId, approachFrames, modeFrames, battleMode, prevBattleMode; float aroundAngle; int viewMode, f3EC, viewKind, shotId; char r[0x48]; int shotPriority, lastRandomShot, blendShots[8]; float blendRates[8]; char t[0x50]; int moveEase; char u[0x24]; int shakeFrame; char v[0x20]; unsigned char shakeForever; char w[0x1B]; float roll, rollStep; int rollFrames; char x[0xC]; float camAnimTime; int camAnim; unsigned char camAnimPaused, camAnimLoop; };
 void Camera_SetUp(void *, const Pos3W *);
 void Camera_SetNear(void *, float);
 void Camera_SetFar(void *, float);
@@ -21,7 +21,7 @@ extern "C" void GameCamera_Reset(Cam *cam)
     cam->flags = 0;
     cam->distance = 8.0f;
     cam->smoothDistance = 8.0f;
-    cam->f398 = 5.0f;
+    cam->eyeHeight = 5.0f;
     cam->yawMin = 0;
     cam->yawMax = 360.0f;
     cam->smoothYaw = 0;

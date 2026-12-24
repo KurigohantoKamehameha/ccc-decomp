@@ -11,7 +11,7 @@ Res *LayoutRes_Get(int, int);
 int RenderTask_DrawNameText(Res *r, RenderTask *a) {
     const char *text = ((const char *)a->data);
     if (text && r->parts[((int)a->param)].frame != -1) {
-        Part *p = &LayoutRes_Get(0x24, 1)->parts[a->f28];
+        Part *p = &LayoutRes_Get(0x24, 1)->parts[a->param2];
         if (p->c[3]) {
             Text_Draw(p->matrixX, p->matrixY + 17.0f, p->baseScaleX, p->baseScaleY, -1, -1, text, 5, p->color, p->blend, 0x200000, r->layer, p->priority + 1, 0, 0);
         }

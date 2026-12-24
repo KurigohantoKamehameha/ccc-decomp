@@ -53,7 +53,7 @@ typedef struct RenderTask {
     void *data;
     int type;
     void *param;
-    int f28;
+    int param2;
     int f2C;
     int link;
     TaskPosTrack position[3];

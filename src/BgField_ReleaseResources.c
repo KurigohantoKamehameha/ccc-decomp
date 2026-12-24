@@ -16,8 +16,8 @@ void BgField_ReleaseResources(int *path)
     FieldDirectory d;
     int i;
     FieldDirectory_Ctor(&d);
-    if (FieldDirectory_Find(*path, &d) != 0 && d.count > 0) {
-        for (i = 0; i < d.count; i++) {
+    if (FieldDirectory_Find(*path, &d) != 0 && d.nameCount > 0) {
+        for (i = 0; i < d.nameCount; i++) {
             char *name = d.names[i];
             char *ext = Path_GetExt(name);
             int id;

@@ -2,11 +2,11 @@
 #include "game/protos.h"
 struct Arr1 {
     int count;
-    struct E1 { int f0; } **data;
+    struct E1 { int bankId; } **data;
 };
 struct Arr2 {
     int count;
-    struct E2 { int f0; void *f4; } **data;
+    struct E2 { int id; void *pack; } **data;
 };
 extern struct Arr1 g_LevelSoundBanks;
 extern struct Arr2 g_LevelEffects;
@@ -19,8 +19,8 @@ void Field_ReleaseLevelData(void) {
         int i;
         for (i = 0; i < g_LevelSoundBanks.count; i++) {
             if (g_LevelSoundBanks.data[i]) {
-                if (g_LevelSoundBanks.data[i]->f0 >= 0) {
-                    Sound_FreeBank(g_Sound, g_LevelSoundBanks.data[i]->f0);
+                if (g_LevelSoundBanks.data[i]->bankId >= 0) {
+                    Sound_FreeBank(g_Sound, g_LevelSoundBanks.data[i]->bankId);
                 }
                 if (g_LevelSoundBanks.data[i]) {
                     Mem_Free(g_LevelSoundBanks.data[i]);
@@ -39,10 +39,10 @@ void Field_ReleaseLevelData(void) {
         int i;
         for (i = 0; i < g_LevelEffects.count; i++) {
             if (g_LevelEffects.data[i]) {
-                if (g_LevelEffects.data[i]->f4) {
-                    EffectSystem_RemovePack(g_LevelEffects.data[i]->f4);
-                    File_Free(g_LevelEffects.data[i]->f4);
-                    g_LevelEffects.data[i]->f4 = 0;
+                if (g_LevelEffects.data[i]->pack) {
+                    EffectSystem_RemovePack(g_LevelEffects.data[i]->pack);
+                    File_Free(g_LevelEffects.data[i]->pack);
+                    g_LevelEffects.data[i]->pack = 0;
                 }
                 if (g_LevelEffects.data[i]) {
                     Mem_Free(g_LevelEffects.data[i]);

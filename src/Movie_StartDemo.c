@@ -11,7 +11,7 @@ void Movie_StartDemo(O *o)
 {
     if (!o->done) {
         char buf[0x80];
-        int v = g_GameState.f30;
+        int v = g_GameState.demoId;
         memset(buf, 0, sizeof(buf));
         sprintf(buf, D_08A21108, v);
         Movie_Play(buf);

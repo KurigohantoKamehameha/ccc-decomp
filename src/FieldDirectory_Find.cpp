@@ -1,7 +1,7 @@
 extern "C" {
 typedef struct Rec { int id; unsigned int items[4]; unsigned int text[2]; } Rec;
 typedef struct Item { char b[0x30]; } Item;
-typedef struct Out { int n; Item items[128]; char text[64][0x80]; int m; unsigned char f3808, f3809; } Out;
+typedef struct Out { int n; Item items[128]; char text[64][0x80]; int m; unsigned char hasServantVariant, hasVarVariant; } Out;
 extern int *g_FieldDirList;
 extern int *g_FieldFileList;
 void *memcpy(void *, const void *, unsigned int);
@@ -51,8 +51,8 @@ bool FieldDirectory_Find(int id, Out *out) {
             }
             out->m = m;
             out->n = n;
-            out->f3808 = (v[i].text[0] & 1) || (v[i].text[1] & 0x100) || (v[i].text[1] & 0x200);
-            out->f3809 = (v[i].text[0] & 2) != 0;
+            out->hasServantVariant = (v[i].text[0] & 1) || (v[i].text[1] & 0x100) || (v[i].text[1] & 0x200);
+            out->hasVarVariant = (v[i].text[0] & 2) != 0;
             break;
         }
     }

@@ -13,7 +13,7 @@ struct T {
 
 extern "C" void FieldScene_Open(FieldScene *o)
 {
-    g_GameState.f18 = g_GameState.nextArea != -1 ? g_GameState.nextArea : 0x47;
+    g_GameState.startArea = g_GameState.nextArea != -1 ? g_GameState.nextArea : 0x47;
     T *t = new T(0x20, 1, 1);
     o->screenTask = t;
     if (t) ScriptTask_LoadFile(t, D_08A20338);

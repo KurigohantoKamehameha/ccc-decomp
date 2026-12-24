@@ -1,20 +1,20 @@
 #include "game/vec.h"
 #include "game/game_camera.h"
 typedef struct {
-    float f0;
-    float f4;
-    float f8;
-    float fC;
-    float f10;
-    float f14;
-    float f18;
-    float f1C;
-    float f20;
-    float f24;
+    float fieldDistance;
+    float fieldEyeHeight;
+    float fieldTargetHeight;
+    float fieldTurnSpeed;
+    float fieldFov;
+    float dungeonDistance;
+    float dungeonEyeHeight;
+    float dungeonTargetHeight;
+    float dungeonTurnSpeed;
+    float dungeonFov;
 } Data967;
 extern struct {
-    int f0;
-    int f4;
+    int pauseMode;
+    int flags;
 } g_GameState;
 extern Data967 *g_CameraParams;
 extern GameCamera *g_Camera;
@@ -28,16 +28,16 @@ void FieldScene_ResetCamera(int *obj) {
     rot.x = 0.0f;
     rot.y = 0.0f;
     rot.z = 0.0f;
-    if (g_GameState.f4 & 0x40) {
-        g_Camera->smoothDistance = g_Camera->distance = g_CameraParams->f14;
-        g_Camera->f398 = g_CameraParams->f18;
-        g_Camera->f39C = g_CameraParams->f1C;
-        GameCamera_SetFov(g_CameraParams->f24 * 0.017453292f, g_Camera);
+    if (g_GameState.flags & 0x40) {
+        g_Camera->smoothDistance = g_Camera->distance = g_CameraParams->dungeonDistance;
+        g_Camera->eyeHeight = g_CameraParams->dungeonEyeHeight;
+        g_Camera->targetHeight = g_CameraParams->dungeonTargetHeight;
+        GameCamera_SetFov(g_CameraParams->dungeonFov * 0.017453292f, g_Camera);
     } else {
-        g_Camera->smoothDistance = g_Camera->distance = g_CameraParams->f0;
-        g_Camera->f398 = g_CameraParams->f4;
-        g_Camera->f39C = g_CameraParams->f8;
-        GameCamera_SetFov(g_CameraParams->f10 * 0.017453292f, g_Camera);
+        g_Camera->smoothDistance = g_Camera->distance = g_CameraParams->fieldDistance;
+        g_Camera->eyeHeight = g_CameraParams->fieldEyeHeight;
+        g_Camera->targetHeight = g_CameraParams->fieldTargetHeight;
+        GameCamera_SetFov(g_CameraParams->fieldFov * 0.017453292f, g_Camera);
     }
     g_Camera->actorKind = 0;
     g_Camera->flags |= 0x20;

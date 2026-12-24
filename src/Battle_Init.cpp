@@ -39,7 +39,7 @@ void Battle_Init(Battle *battle, Arg *arg)
         battle->costumes[i] = -1;
         battle->paramOffsets[i] = 0;
     }
-    battle->bgmId = 0x82;
+    battle->battleArea = 0x82;
     battle->turnLimit = 0;
     *(Arg *)&battle->battleId = *arg;
     battle->outcome = 0;

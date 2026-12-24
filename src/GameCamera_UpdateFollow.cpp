@@ -3,7 +3,7 @@
 #include "game/save.h"
 #include "game/vec_copy.h"
 
-struct Cam { char p00[0x48]; int flags; char p4C[0x24]; Pos3W viewEye, viewTarget; char p90[0x290]; int mode; char p324[0xC]; Pos3W target, eye; char p350[0x34]; float smoothYaw; char p388[8]; float distance, smoothDistance, f398, f39C, goalYaw, followRate; char p3A8[0x14]; int actorKind; char p3C0[0x10]; int pathId, approachFrames; const float &H() const { return f39C; } float F398() const { return f398; } };
+struct Cam { char p00[0x48]; int flags; char p4C[0x24]; Pos3W viewEye, viewTarget; char p90[0x290]; int mode; char p324[0xC]; Pos3W target, eye; char p350[0x34]; float smoothYaw; char p388[8]; float distance, smoothDistance, eyeHeight, targetHeight, goalYaw, followRate; char p3A8[0x14]; int actorKind; char p3C0[0x10]; int pathId, approachFrames; const float &TargetHeight() const { return targetHeight; } float EyeHeight() const { return eyeHeight; } };
 struct Pd { char pad0[0x3C]; int pressed6; char pad40[0x4]; int pressed7; };
 struct Tm { char pad0[0xC]; float fC; };
 extern "C" { void Vfpu_Vec3Sub(Pos3W *, const Pos3W *, const Pos3W *); void Vfpu_Vec3Add(Pos3W *, const Pos3W *, const Pos3W *); void Vfpu_Vec3Scale(Pos3W *, const Pos3W *, float); void Vfpu_Vec3Normalize(Pos3W *, const Pos3W *); float Vfpu_Sqrtf(float);
@@ -129,7 +129,7 @@ extern "C" void GameCamera_UpdateFollow(Cam *cam)
         }
         const Pos3W &pp = pos;
         at.x = pp.x;
-        at.y = pp.y + cam->H();
+        at.y = pp.y + cam->TargetHeight();
         at.z = pp.z;
         eye.x = pp.x + func_08999470(cam->smoothYaw) * cam->distance;
         eye.y = pp.y;
@@ -148,7 +148,7 @@ extern "C" void GameCamera_UpdateFollow(Cam *cam)
                     eye.y = y;
             }
         }
-        eye.y += cam->F398();
+        eye.y += cam->EyeHeight();
         Sub(n, eye, at);
         pos = n;
         Add(n, at, MulP(Nrm(pos), cam->smoothDistance));

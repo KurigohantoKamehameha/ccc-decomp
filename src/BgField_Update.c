@@ -6,9 +6,9 @@
 #include "game/vec.h"
 #include "game/game_camera.h"
 struct Ent {
-    void *f0;
+    void *models;
     char pad[0x494];
-    int f498;
+    int flags;
 };
 
 extern struct GameCamera *g_Camera;
@@ -40,8 +40,8 @@ void BgField_Update(struct BgField *s) {
         n = DesignData_GetModelCount(((struct DungeonMap *)s->map)->design);
         for (i = 0; i < n; i++) {
             struct Ent *e = ((struct Ent **)((struct DungeonMap *)s->map)->models)[i];
-            if (e && (e->f498 & 2)) {
-                Model_UpdateMaterialAnim(e->f0);
+            if (e && (e->flags & 2)) {
+                Model_UpdateMaterialAnim(e->models);
             }
         }
     }

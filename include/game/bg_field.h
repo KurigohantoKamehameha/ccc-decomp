@@ -4,8 +4,8 @@
 #include "game/vec.h"
 
 typedef struct BgFieldPalette {
-    void *f0;
-    int f4;
+    void *entries;
+    int count;
 } BgFieldPalette;
 
 typedef struct BgField {
@@ -13,7 +13,7 @@ typedef struct BgField {
     unsigned int flags;
     void *models;
     void *map;
-    int f10;
+    int partCollisions;
     void *collision;
     void *shadowCollision;
     int *shadowSeen;
@@ -26,26 +26,26 @@ typedef struct BgField {
     float fogFar;
     char pad98[0x8];
     char light[4];
-    int fA4;
+    int lightOn;
     char padA8[0x8];
-    Vec3 fB0;
+    Vec3 lightDirection;
     char padBC[0x4];
-    Vec3 fC0;
+    Vec3 lightPosition;
     char padCC[0x4];
-    int fD0;
+    int shadowColor;
     char padD4[0xC];
     char wave[4];
     char padE4[0x8];
     int dungeonAnimTime;
     int dungeonAnimStep;
     char padF4[0x10];
-    Vec3 f104;
+    Vec3 poisonRate;
     BgFieldPalette palettes[5];
-    void *partsBegin;
-    void *partsEnd;
+    void *mainModels;
+    void *mainModelsEnd;
     char pad140[0x4];
-    void *animPartsBegin;
-    void *animPartsEnd;
+    void *frontModels;
+    void *frontModelsEnd;
     char pad14C[0x4];
     int partList;
     int partListEnd;
@@ -64,8 +64,8 @@ typedef struct BgField {
     int colorTime;
     int colorDuration;
     char pad198[0x4];
-    int f19C;
-    int f1A0;
+    int baseAmbient;
+    int modelCount;
     int dungeonLevel;
     int fieldLevel;
     int residentKind;

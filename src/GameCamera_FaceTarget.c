@@ -3,9 +3,9 @@
 #include "game/game_camera.h"
 typedef struct {
     char pad00[0x10];
-    float normalFov;
+    float fieldFov;
     char pad14[0x10];
-    float specialFov;
+    float dungeonFov;
 } CameraParameters;
 
 typedef struct CameraSystem CameraSystem;
@@ -23,9 +23,9 @@ void GameCamera_FaceTarget(GameCamera *controller)
         controller->angles.y = Actor_GetYaw(target) + 3.14159265f;
     }
     if (g_GameState.flags & 0x40) {
-        GameCamera_SetFov(g_Camera, g_CameraParams->specialFov * degreesToRadians);
+        GameCamera_SetFov(g_Camera, g_CameraParams->dungeonFov * degreesToRadians);
     } else {
-        GameCamera_SetFov(g_Camera, g_CameraParams->normalFov * degreesToRadians);
+        GameCamera_SetFov(g_Camera, g_CameraParams->fieldFov * degreesToRadians);
     }
     controller->flags |= 0x22;
 }

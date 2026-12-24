@@ -1,7 +1,7 @@
 #include "game/funcs.h"
 #include "game/stl.h"
 struct Item;
-struct Obj { int f0; List<Item *> l; char p8[0x54 - 8]; int f54; int f58; char p5C[0x1EC - 0x5C]; int f1EC; };
+struct Obj { int f0; List<Item *> l; char p8[0x54 - 8]; int pointTable; int pointNames; char p5C[0x1EC - 0x5C]; int f1EC; };
 extern "C" void Choice_Open(void);
 extern "C" void Select_Open(void);
 extern "C" void Bpt_Create(void);
@@ -22,8 +22,8 @@ extern "C" void FieldScene_Init(Obj *o)
     Choice_Open();
     Select_Open();
     Bpt_Create();
-    o->f54 = 0;
-    o->f58 = 0;
+    o->pointTable = 0;
+    o->pointNames = 0;
     BgField_Create();
     FieldTrigger_Init();
     FieldAsset_InitCollisions();

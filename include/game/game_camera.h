@@ -22,8 +22,8 @@ typedef struct GameCamera {
     Vec3WA angles;
     float distance;
     float smoothDistance;
-    float f398;
-    float f39C;
+    float eyeHeight;
+    float targetHeight;
     char pad3A0[0x8];
     float yawMin;
     float yawMax;

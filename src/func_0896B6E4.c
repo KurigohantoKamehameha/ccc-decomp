@@ -1,11 +1,11 @@
 extern struct {
     int pad0[7];
-    int f1C;
+    int area;
 } g_GameState;
 int Var_Get(int);
 int func_0896B6E4(void) {
     int v = Var_Get(0);
-    switch (g_GameState.f1C) {
+    switch (g_GameState.area) {
     case 0x5A: return v >= 0x4BB;
     case 0x5B: return v >= 0x50B;
     case 0x5C: return v >= 0x7D1;

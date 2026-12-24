@@ -20,7 +20,7 @@ Battle *Battle_Ctor(Battle *battle, int arg)
     for (int i = 0; i < 4; i++) {
         battle->slotIds[i] = -1; battle->paramIds[i] = -1; battle->unitParams[i] = 0; battle->f88[i] = -1; battle->modelVariants[i] = 1; battle->costumes[i] = -1; battle->paramOffsets[i] = 0;
     }
-    battle->bgmId = 0x82;
+    battle->battleArea = 0x82;
     battle->turnLimit = 0; battle->phase = 0; battle->script = 0; battle->loadState = 0; battle->turn = 0; battle->resultFlags = 0;
     __vec_new(battle->side, 2, 0x10C, BattleSide_Ctor);
     battle->savedTrack = -1; battle->track = -1; battle->voiceFlags = 0; battle->stateFlags = 0; battle->f340 = 0; battle->f344 = 0; battle->timeFlags = 0; battle->freezeFrames = 0; battle->slowFrames = 0; battle->slowRate = 0;

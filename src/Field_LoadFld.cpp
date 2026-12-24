@@ -7,33 +7,33 @@ extern "C" {
 
 typedef struct {
     char pad00[0x14];
-    void *f14;
+    void *collision;
 } Sub4C;
 typedef struct {
     char pad00[0x4C];
-    Sub4C *f4C;
+    Sub4C *shapeLink;
     char pad50[0x120];
-    float f170;
-    float f174;
-    float f178;
+    float x;
+    float y;
+    float z;
     char pad17C[0x18];
-    float f194;
+    float yaw;
     char pad198[0x44];
-    void *f1DC;
-    void *f1E0;
+    void *collisionData;
+    void *collision;
 } Actor;
 typedef struct {
-    Actor *f00;
-    void *f04;
-    void *f08;
+    Actor *owner;
+    void *data;
+    void *collision;
 } Slot;
 typedef struct {
     char pad00[0x10];
-    Slot *f10;
+    Slot *partCollisions;
     char pad14[0x6C];
-    void *f80;
+    void *design;
     char pad84[0x11C];
-    int f1A0;
+    int modelCount;
 } Mgr;
 
 extern const char *D_08A2B584[0x1A];
@@ -61,7 +61,7 @@ void Field_LoadFld(Mgr *s, Actor *a, int id) {
         return;
     }
     memcpy(tbl, D_08A2B584, sizeof(tbl));
-    name = DesignData_GetModel(s->f80, id);
+    name = DesignData_GetModel(s->design, id);
     for (int i = 0; i < 0x1A; i++) {
         hit = strstr(name, tbl[i]);
         if (hit) {
@@ -74,29 +74,29 @@ found:
     sprintf(buf1, D_08A1FFC8, g_GameState.area);
     Path_StripExt(hit, buf2);
     sprintf(buf0, D_08A1FFD8, buf1, buf2);
-    for (int i = 0; i < s->f1A0; i++) {
-        if (!s->f10[i].f04) {
-            s->f10[i].f04 = CollisionData_Load(buf0, 0);
-            a->f1DC = s->f10[i].f04;
-            s->f10[i].f00 = a;
+    for (int i = 0; i < s->modelCount; i++) {
+        if (!s->partCollisions[i].data) {
+            s->partCollisions[i].data = CollisionData_Load(buf0, 0);
+            a->collisionData = s->partCollisions[i].data;
+            s->partCollisions[i].owner = a;
             idx = i;
             break;
         }
     }
-    if (idx < 0 || idx >= s->f1A0) {
+    if (idx < 0 || idx >= s->modelCount) {
         return;
     }
     Vfpu_Mat4Identity(&m);
-    sceVfpuMatrix4RotY(&m, &m, a->f194);
-    pos.x = a->f170;
-    pos.y = a->f174;
-    pos.z = a->f178;
+    sceVfpuMatrix4RotY(&m, &m, a->yaw);
+    pos.x = a->x;
+    pos.y = a->y;
+    pos.z = a->z;
     pos.w = 1.0f;
     func_08998CAC(&m, &m, &pos);
-    if (a->f1DC) {
-        a->f1E0 = FieldAsset_AddCollision(a->f1DC, 0, &m);
-        s->f10[idx].f08 = FieldAsset_AddCollision(a->f1DC, 0, &m);
-        a->f4C->f14 = s->f10[idx].f08;
+    if (a->collisionData) {
+        a->collision = FieldAsset_AddCollision(a->collisionData, 0, &m);
+        s->partCollisions[idx].collision = FieldAsset_AddCollision(a->collisionData, 0, &m);
+        a->shapeLink->collision = s->partCollisions[idx].collision;
     }
 }
 

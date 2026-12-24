@@ -18,16 +18,16 @@ struct Pad {
 
 struct Field {
     char p0[0x48];
-    int f48;
+    int flags;
     int state;
-    int level;
+    int areaId;
     char p54[0x14];
-    int f68;
+    int enemyKind;
     char p6C[0x14];
     char script[0xE0];
-    char f160[0x94];
-    int f1F4;
-    bool Is80() const { return (f48 & 0x80) != 0; }
+    char battleParam[0x94];
+    int fadeOutFrames;
+    bool Is80() const { return (flags & 0x80) != 0; }
 };
 
 extern Pad g_Pad;
@@ -85,7 +85,7 @@ void FieldScene_Update(Field *s) {
         break;
     case 1: {
         int n = 3;
-        if (Field_RequestResidentPak(s->level)) n = 2;
+        if (Field_RequestResidentPak(s->areaId)) n = 2;
         s->state = n;
         break;
     }
@@ -97,7 +97,7 @@ void FieldScene_Update(Field *s) {
         break;
     case 3: {
         int n = 5;
-        if (Field_RequestLevelPak(s->level)) n = 4;
+        if (Field_RequestLevelPak(s->areaId)) n = 4;
         s->state = n;
         break;
     }
@@ -108,13 +108,13 @@ void FieldScene_Update(Field *s) {
         }
         break;
     case 5:
-        BgField_RequestMapPak(s->level);
-        Field_RequestSubMapPak(s->level, -1, -1);
+        BgField_RequestMapPak(s->areaId);
+        Field_RequestSubMapPak(s->areaId, -1, -1);
         s->state = 6;
         break;
     case 6:
         if (Field_IsMapPakReady() && Field_IsSubMapPakReady()) {
-            FieldScene_Load(s, s->level);
+            FieldScene_Load(s, s->areaId);
             s->state = 7;
         }
         break;
@@ -125,7 +125,7 @@ void FieldScene_Update(Field *s) {
             if (ScreenFx_IsFadeDone() && ScreenFx_IsFieldFadeDone() && g_GameState.pauseMode == 0 && !Event_Get()) {
                 Field_UpdateObjectiveTimer();
                 if (!(g_GameState.flags & 2) && g_Pad.A()) {
-                    if (!(s->f48 & 1)) return;
+                    if (!(s->flags & 1)) return;
                     if (!(g_GameState.flags & 0x4000)) {
                         Actor *a = Actor_FindByKind(0);
                         if (a && !(a->stateFlags & 2)) {
@@ -140,7 +140,7 @@ void FieldScene_Update(Field *s) {
                         }
                     }
                 } else if (!(g_GameState.flags & 2) && g_Pad.B()) {
-                    if (!(s->f48 & 1)) return;
+                    if (!(s->flags & 1)) return;
                     if (g_GameState.flags & 0x40) {
                         if (!Flag_Get(0x44)) {
                             Field_HideObjective();
@@ -154,7 +154,7 @@ void FieldScene_Update(Field *s) {
                         if (Select_Show()) GameState_Set(1);
                     }
                 } else if (!(g_GameState.flags & 2) && g_Pad.C()) {
-                    if (!(s->f48 & 1)) return;
+                    if (!(s->flags & 1)) return;
                     Field_ShowObjective();
                 }
             }
@@ -172,15 +172,15 @@ void FieldScene_Update(Field *s) {
                 g_GameState.pauseMode = 0;
                 g_GameState.flags = f & ~4;
                 v = 0;
-                if (s->f68 == 2 || s->f68 == 3) v = 0x20000000;
+                if (s->enemyKind == 2 || s->enemyKind == 3) v = 0x20000000;
                 FieldObj_DeleteByFlags(v);
                 DungeonHud_ClearLog();
                 DungeonNext_Hide(DungeonNext_Get());
-                Battle_New(s->f160);
+                Battle_New(s->battleParam);
                 FieldScene_SetEnabled(s, 0, 1);
                 return;
             }
-            if (!(s->f48 & 0x80) && !(f & 0x20000000)) {
+            if (!(s->flags & 0x80) && !(f & 0x20000000)) {
                 func_08967CB0(s);
                 if (!Event_Get()) {
                     if (g_GameState.pauseMode == 0) Script_Update((Script *)s->script, 0);
@@ -214,7 +214,7 @@ void FieldScene_Update(Field *s) {
         BgField_UpdateCurrent();
         if (ScreenFx_IsFieldFadeDone()) {
             s->state = 8;
-            s->f1F4 = 0;
+            s->fadeOutFrames = 0;
         }
         break;
     }

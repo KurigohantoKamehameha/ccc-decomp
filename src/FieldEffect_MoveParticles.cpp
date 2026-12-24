@@ -35,9 +35,9 @@ int FieldEffect_MoveParticles(Mdl *mdl) {
                 if (q->state & 2) continue;
                 if (q->flags & 0x10) {
                     q->flags |= 0x40;
-                    q->f40 = a;
+                    q->attachMatrix = a;
                 }
-                func_08998B90(&b, &q->f40);
+                func_08998B90(&b, &q->attachMatrix);
                 Mat44A *n = ParticlePool_GetMatrix(q->node);
                 if (n && (q->flags & 0x40)) {
                     n->m[3][0] = n->m[3][0] - mdl->x + b.m[3][0];

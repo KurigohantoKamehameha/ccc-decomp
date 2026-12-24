@@ -95,7 +95,7 @@ int *ScriptOp_Field(Script *s)
         s->pc += 1;
         break;
     case 3:
-        Field_SetArea(g_GameState.f18);
+        Field_SetArea(g_GameState.startArea);
         s->pc += 1;
         break;
     case 4:
@@ -402,8 +402,8 @@ int *ScriptOp_Field(Script *s)
         Field_RequestArea(*p1, *p2);
         f = Field_Get();
         if (f) {
-            f->fadeState = *p4;
-            f->fadeTime = *p5;
+            f->fadeOutFrames = *p4;
+            f->fadeInFrames = *p5;
             f->whiteFade = *p3;
         }
         break;

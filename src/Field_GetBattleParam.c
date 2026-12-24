@@ -1,10 +1,10 @@
 #include "game/funcs.h"
 typedef struct S {
-    int f0, f4;
-    int a[4], b[4], c[4], d[4], e[4], f[4];
-    int g, h;
-    int i[3];
-    int j[4];
+    int battleId, flags;
+    int slotIds[4], paramIds[4], paramOffsets[4], f38[4], modelVariants[4], costumes[4];
+    int battleArea, turnLimit;
+    int outcome[3];
+    int unitParams[4];
 } S;
 S Field_GetBattleParam(void)
 {
@@ -12,22 +12,22 @@ S Field_GetBattleParam(void)
     int p = Field_Get();
     int k;
     if (p == 0) {
-        s.i[0] = 0;
-        s.i[1] = 0;
-        s.i[2] = 0;
-        s.f0 = -1;
-        s.f4 = 0;
+        s.outcome[0] = 0;
+        s.outcome[1] = 0;
+        s.outcome[2] = 0;
+        s.battleId = -1;
+        s.flags = 0;
         for (k = 0; k < 4; k++) {
-            s.a[k] = -1;
-            s.b[k] = -1;
-            s.j[k] = 0;
-            s.d[k] = -1;
-            s.e[k] = 1;
-            s.f[k] = -1;
-            s.c[k] = 0;
+            s.slotIds[k] = -1;
+            s.paramIds[k] = -1;
+            s.unitParams[k] = 0;
+            s.f38[k] = -1;
+            s.modelVariants[k] = 1;
+            s.costumes[k] = -1;
+            s.paramOffsets[k] = 0;
         }
-        s.g = 0x82;
-        s.h = 0;
+        s.battleArea = 0x82;
+        s.turnLimit = 0;
         return s;
     }
     return *(S *)(p + 0x160);

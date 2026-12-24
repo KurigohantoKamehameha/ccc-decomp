@@ -1,6 +1,6 @@
 #include "game/vec.h"
 #include "game/actor.h"
-struct Task { int kind; int f4; int count; int fC; int timer; };
+struct Task { int kind; int charaMsg; int count; int flags; int timer; };
 struct Node { Task *data; Node *next; };
 extern "C" { extern int g_StatusPool; extern Node g_StatusList; extern void *g_Sound; extern double D_08A202F8;
 Actor *Actor_FindByKind(int); float *func_08961C5C(void); int Chara_GetMaxMp(Actor *); void Chara_AddMp(Actor *, int); void DungeonDamage_Show(Vec3WA *, int, int, int, int);
@@ -96,7 +96,7 @@ extern "C" void StatusList_Update(void)
         default:
             if (t->count != -1 && --t->count <= 0) {
                 Se(0x6D);
-                DungeonHud_PushCharaMsg(t->f4);
+                DungeonHud_PushCharaMsg(t->charaMsg);
                 StatusList_Remove(t);
             }
             break;

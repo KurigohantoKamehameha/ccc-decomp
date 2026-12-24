@@ -1,7 +1,7 @@
 extern "C" {
-struct Mo { int f0; char _4[0x1DC]; int f1E0; };
-struct Md { int f0; char _4[0xC]; Mo f10; char _1[0x4C]; int f240; char _2[0x20]; int f264; char _3[4]; int f26C, f270, f274; char _5[0x43C]; int f6B4; char _6[8]; };
-struct Set { void **items; int f4; void *f8; int fC; };
+struct Mo { int flags; char _4[0x1DC]; int color; };
+struct Md { int flags; char _4[0xC]; Mo model; char _1[0x4C]; int uvAnim; char _2[0x20]; int colorAnim; char _3[4]; int motion, motionId, materialAnim; char _5[0x43C]; int color; char _6[8]; };
+struct Set { void **models; int grid; void *design; int flags; };
 struct Dir { int n; char e[288][0x30]; char pad[0x208]; };
 void *Mem_New(unsigned);
 void Mem_Free(void *);
@@ -84,7 +84,7 @@ template<class T> struct Vector {
         else Overflow(finish, x, TrueType(), 1u);
     }
 };
-struct Obj { int f0, f4; Md *f8; Set *fC; void *f10, *f14, *f18, *f1C; char f20[0x60]; void *f80, *f84; char p88[0x18]; void *fA0; char pA4[0x50]; int fF4, fF8; float fFC, f100; char p104[0x34]; Vector<Md *> f138, f144; char p150[0x18]; Vector<int> f168; char p174[0x28]; int f19C; };
+struct Obj { int id, flags; Md *models; Set *map; void *partCollisions, *collision, *shadowCollision, *shadowSeen; char collisionList[0x60]; void *design, *navigation; char p88[0x18]; void *lightBox; char pA4[0x50]; int waveColor, waveFlash; float waveFade, waveSteps; char p104[0x34]; Vector<Md *> mainModels, frontModels; char p150[0x18]; Vector<int> soundBanks; char p174[0x28]; int baseAmbient; };
 extern "C" {
 void BgField_ResetState(Obj *);
 void BgField_AddAreaShapes(Obj *);
@@ -98,7 +98,7 @@ void BgField_Load(Obj *o, int id)
     int i;
     sprintf(path, D_08A200C8, id);
     Path_GetDir(path, base);
-    o->f0 = id;
+    o->id = id;
     BgField_ResetState(o);
     if (FieldDirectory_Find(id, &dir)) {
         int nm = 0, n1 = 0, n2 = 0, n3 = 0, n4 = 0;
@@ -110,63 +110,63 @@ void BgField_Load(Obj *o, int id)
                 memset(file, 0, 0xFF);
                 sprintf(file, D_08A200E0, base, name);
                 if (!strcmp(ext, D_08A200E8)) {
-                    o->f80 = DesignData_Load(file);
+                    o->design = DesignData_Load(file);
                     BgField_AddAreaShapes(o);
                 } else if (!strcmp(ext, D_08A200EC)) {
                     if (strstr(name, D_08A200F0)) {
-                        o->f18 = CollisionData_Load(file, 0);
-                        o->f1C = CollisionData_NewSeenFlags(o->f18);
+                        o->shadowCollision = CollisionData_Load(file, 0);
+                        o->shadowSeen = CollisionData_NewSeenFlags(o->shadowCollision);
                     } else {
-                        o->f14 = CollisionData_Load(file, 0);
-                        CollisionGroup_Init(o->f20);
-                        CollisionGroup_Add(o->f14, o->f20, 1, 0);
+                        o->collision = CollisionData_Load(file, 0);
+                        CollisionGroup_Init(o->collisionList);
+                        CollisionGroup_Add(o->collision, o->collisionList, 1, 0);
                     }
                 } else if (!strcmp(ext, D_08A200FC)) {
-                    o->fC = DungeonMap_Load(file);
-                    o->fC->f8 = o->f80;
-                    if (Field_HasFlag(0x100)) o->fC->fC &= ~2;
-                    else o->fC->fC |= 2;
-                    o->f4 |= 1;
+                    o->map = DungeonMap_Load(file);
+                    o->map->design = o->design;
+                    if (Field_HasFlag(0x100)) o->map->flags &= ~2;
+                    else o->map->flags |= 2;
+                    o->flags |= 1;
                 } else if (!strcmp(ext, D_08A20100)) {
-                    o->f84 = NavGrid_Load(file);
+                    o->navigation = NavGrid_Load(file);
                 } else if (!strcmp(ext, D_08A20104) && strstr(name, D_08A20108)) {
                     if (nm <= mx) {
-                        Md *d = &o->f8[nm];
-                        if (nm == 0) Model_Load(&d->f10, file, 0x12, 0);
-                        else Model_Load(&d->f10, file, 2, 0);
-                        Model_SetScale(&d->f10, 0.1f);
-                        d->f0 |= 1;
-                        d->f6B4 = d->f10.f1E0;
+                        Md *d = &o->models[nm];
+                        if (nm == 0) Model_Load(&d->model, file, 0x12, 0);
+                        else Model_Load(&d->model, file, 2, 0);
+                        Model_SetScale(&d->model, 0.1f);
+                        d->flags |= 1;
+                        d->color = d->model.color;
                         nm++;
                     }
                 } else if (!strcmp(ext, D_08A20110) && strstr(name, D_08A20108)) {
                     if (n2 <= mx) {
-                        Md *d = &o->f8[nm - 1];
-                        Motion_LoadFile(&d->f26C, file);
-                        d->f270 = 0;
-                        Model_AddMotion(&d->f10, &d->f26C);
-                        Model_PlayMotion(&d->f10, 0.0f, 0, 0, 1, 0);
+                        Md *d = &o->models[nm - 1];
+                        Motion_LoadFile(&d->motion, file);
+                        d->motionId = 0;
+                        Model_AddMotion(&d->model, &d->motion);
+                        Model_PlayMotion(&d->model, 0.0f, 0, 0, 1, 0);
                         n2++;
                     }
                 } else if (!strcmp(ext, D_08A20114) && strstr(name, D_08A20108)) {
                     if (n1 <= mx) {
-                        Md *d = &o->f8[nm - 1];
-                        UvAnimData_LoadFile(&d->f240, file);
-                        Model_SetUvAnim(&d->f10, &d->f240);
+                        Md *d = &o->models[nm - 1];
+                        UvAnimData_LoadFile(&d->uvAnim, file);
+                        Model_SetUvAnim(&d->model, &d->uvAnim);
                         n1++;
                     }
                 } else if (!strcmp(ext, D_08A2011C) && strstr(name, D_08A20108)) {
                     if (n3 <= mx) {
-                        Md *d = &o->f8[nm - 1];
-                        MaterialAnim_LoadFile(&d->f274, file);
-                        Model_SetMaterialAnim(&d->f10, &d->f274);
+                        Md *d = &o->models[nm - 1];
+                        MaterialAnim_LoadFile(&d->materialAnim, file);
+                        Model_SetMaterialAnim(&d->model, &d->materialAnim);
                         n3++;
                     }
                 } else if (!strcmp(ext, D_08A20124) && strstr(name, D_08A20108)) {
                     if (n4 <= mx) {
-                        Md *d = &o->f8[nm - 1];
-                        ColorAnim_Load(&d->f264, file);
-                        Model_SetColorAnim(&d->f10, &d->f264);
+                        Md *d = &o->models[nm - 1];
+                        ColorAnim_Load(&d->colorAnim, file);
+                        Model_SetColorAnim(&d->model, &d->colorAnim);
                         n4++;
                     }
                 } else if (!strcmp(ext, D_08A2012C)) {
@@ -176,14 +176,14 @@ void BgField_Load(Obj *o, int id)
                         sprintf(list, D_08A2013C, id);
                         Treasure_Load(list);
                     } else if (strstr(name, D_08A20154)) {
-                        o->fA0 = 0;
-                        o->fA0 = File_Load(file, 0, 0, -1, 0, 0);
+                        o->lightBox = 0;
+                        o->lightBox = File_Load(file, 0, 0, -1, 0, 0);
                     }
                 } else if (!strcmp(ext, D_08A20160) || !strcmp(ext, D_08A20164)) {
                     for (i = 0; i < 0xF1; i++) {
                         if (!strcmp(g_SoundBankFiles[i], name)) {
                             Sound_LoadBank(g_Sound, i);
-                            o->f168.push_back(i);
+                            o->soundBanks.push_back(i);
                         }
                     }
                 } else if (!strcmp(ext, D_08A1FE54)) {
@@ -211,7 +211,7 @@ void BgField_Load(Obj *o, int id)
                 for (int j = 0; j < 0xF1; j++) {
                     if (!strcmp(g_SoundBankFiles[j], name) && j >= 0) {
                         Sound_LoadBank(g_Sound, j);
-                        o->f168.push_back(j);
+                        o->soundBanks.push_back(j);
                         break;
                     }
                 }
@@ -219,25 +219,25 @@ void BgField_Load(Obj *o, int id)
         }
     }
     BgField_ApplyParam(o, id);
-    if ((o->f4 & 1) && o->fC) BgField_LoadParts(o, base, id);
+    if ((o->flags & 1) && o->map) BgField_LoadParts(o, base, id);
     for (i = 0; i < 5; i++) {
         switch (id) {
         case 0x3B:
-            if (i == 3 || i == 4) o->f144.push_back(&o->f8[i]);
-            else o->f138.push_back(&o->f8[i]);
+            if (i == 3 || i == 4) o->frontModels.push_back(&o->models[i]);
+            else o->mainModels.push_back(&o->models[i]);
             break;
         case 0x3C:
-            if (i == 1) o->f144.push_back(&o->f8[i]);
-            else o->f138.push_back(&o->f8[i]);
+            if (i == 1) o->frontModels.push_back(&o->models[i]);
+            else o->mainModels.push_back(&o->models[i]);
             break;
         default:
-            o->f138.push_back(&o->f8[i]);
+            o->mainModels.push_back(&o->models[i]);
             break;
         }
     }
-    o->fF4 = o->f19C = 0xFF9B9B9B;
-    o->f100 = o->fFC = 1.0f;
-    o->fF8 = 0;
+    o->waveColor = o->baseAmbient = 0xFF9B9B9B;
+    o->waveSteps = o->waveFade = 1.0f;
+    o->waveFlash = 0;
     FieldDirectory_Dtor(&dir, 2);
 }
 }

@@ -2,25 +2,25 @@
 #include "game/item_param.h"
 #include "game/actor.h"
 struct TreasureEntry {
-    short f00;
-    short f02;
-    int f04;
-    int f08;
-    int f0C;
-    int f10;
+    short silent;
+    short flagId;
+    int valid;
+    int itemKind;
+    int itemId;
+    int amount;
 };
 
 struct ObjSub4 {
     char pad0[0x28];
-    int f28;
+    int id;
 };
 
 
 
 struct Obj {
-    int f00;
-    ObjSub4 *f04;
-    FieldObj *f08;
+    int flags;
+    ObjSub4 *shape;
+    FieldObj *fieldObj;
 };
 
 
@@ -57,45 +57,45 @@ extern "C" int Treasure_Open(int unused, int a1) {
     TreasureEntry *tbl = g_TreasureTable;
     Obj *obj = AreaShape_FindById(a1);
     if (!tbl) return 0;
-    int idx = obj->f04->f28 >> 16;
+    int idx = obj->shape->id >> 16;
     if (idx == -1) return 0;
     TreasureEntry *e = &tbl[idx];
-    if (!e->f04) return 0;
+    if (!e->valid) return 0;
     int res;
-    if (e->f08 == -1 && e->f0C == -1) {
-        Money_Add(e->f10);
+    if (e->itemKind == -1 && e->itemId == -1) {
+        Money_Add(e->amount);
         res = 2;
     } else {
-        int r = Inventory_Add(e->f08, e->f0C, e->f10);
-        if (r == 2) res = Treasure_GetMessageKind(e->f08, e->f0C, 1);
-        else res = Treasure_GetMessageKind(e->f08, e->f0C, 0);
+        int r = Inventory_Add(e->itemKind, e->itemId, e->amount);
+        if (r == 2) res = Treasure_GetMessageKind(e->itemKind, e->itemId, 1);
+        else res = Treasure_GetMessageKind(e->itemKind, e->itemId, 0);
     }
-    FieldObj *fo = obj->f08;
+    FieldObj *fo = obj->fieldObj;
     if (FieldObj_IsRareTreasure(fo)) {
-        Flag_SetRareTreasure(e->f02);
+        Flag_SetRareTreasure(e->flagId);
         Var_AddClamp(0x4F, 1, 0, 9999999);
     } else {
-        Flag_SetTreasure(e->f02);
+        Flag_SetTreasure(e->flagId);
     }
-    Treasure_SetTextVars(e->f08, e->f0C, e->f10);
-    obj->f08->flags |= 0x40020;
+    Treasure_SetTextVars(e->itemKind, e->itemId, e->amount);
+    obj->fieldObj->flags |= 0x40020;
     AreaShape_Delete(obj);
     Actor *act = Actor_FindByKind(0);
-    eq = Equip_Find(e->f08, e->f0C);
-    if (!e->f00) {
-        ItemParam *it = Item_Find(e->f08, e->f0C);
+    eq = Equip_Find(e->itemKind, e->itemId);
+    if (!e->silent) {
+        ItemParam *it = Item_Find(e->itemKind, e->itemId);
         int val = 0;
-        if (((e->f08 << 16) | e->f0C) == 0xC0005) res = 10;
+        if (((e->itemKind << 16) | e->itemId) == 0xC0005) res = 10;
         if (res != 2) {
             if (it) val = it->price;
             else if (eq) val = eq->price;
         } else {
-            val = e->f10;
+            val = e->amount;
         }
         if (FieldObj_IsRareTreasure(fo) && eq) act->aiEvents |= 0x200000;
         else if (FieldObj_IsRareTreasure(fo)) act->aiEvents |= 0x1000;
         else if (val < 100) act->aiEvents |= 0x100000;
-        else if (((e->f08 << 16) | e->f0C) == 0xC0005) act->aiEvents |= 0x2000000;
+        else if (((e->itemKind << 16) | e->itemId) == 0xC0005) act->aiEvents |= 0x2000000;
         else act->aiEvents |= 8;
         act->treasureCount++;
     }

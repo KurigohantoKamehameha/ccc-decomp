@@ -94,15 +94,15 @@ typedef struct GameState {
     int nextArea;
     int fC;
     int entryPoint;
-    int f14;
-    int f18;
+    int fieldId;
+    int startArea;
     int area;
     int f20;
     int serial;
     int aiValue;
     int nextState;
-    int f30;
-    int ev[10];
+    int demoId;
+    int screenParams[10];
 } GameState;
 
 extern GameState g_GameState;

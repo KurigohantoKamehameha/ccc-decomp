@@ -12,8 +12,8 @@ void BgField_DrawModels(BgField *s)
     Actor **it;
     Actor **end;
     BgField_ApplyFog(s);
-    it = s->partsBegin;
-    end = s->partsEnd;
+    it = s->mainModels;
+    end = s->mainModelsEnd;
     while (it != end) {
         Actor **next = it + 1;
         if (!((*it)->flags & 1) || (*it)->flags & 0x20) {

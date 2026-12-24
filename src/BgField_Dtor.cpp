@@ -6,11 +6,11 @@ struct Obj {
     void *cells;
     char padC[0x104];
     char slots[0x28];
-    Vector<int> f138;
-    Vector<int> f144;
+    Vector<int> mainModels;
+    Vector<int> frontModels;
     Vector<Block> blocks;
     Vector<Item> items;
-    Vector<int> f168;
+    Vector<int> soundBanks;
 };
 extern "C" {
 void BgField_Unload(Obj *);
@@ -61,11 +61,11 @@ extern "C" void BgField_Dtor(Obj *o, int flags)
             o->cells = 0;
         }
         g_BgField = 0;
-        FREE_VECTOR(o->f168);
+        FREE_VECTOR(o->soundBanks);
         FREE_VECTOR(o->items);
         FREE_VECTOR(o->blocks);
-        FREE_VECTOR(o->f144);
-        FREE_VECTOR(o->f138);
+        FREE_VECTOR(o->frontModels);
+        FREE_VECTOR(o->mainModels);
         __vec_delete(o->slots, 5, 8, (void *)PaletteList_Dtor, 0, 0);
         if (flags & 1) Mem_Free(o);
     }
