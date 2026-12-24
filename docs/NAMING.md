@@ -66,7 +66,7 @@ changes the compiled code, so the two are not interchangeable. The aligned types
 moves private copies onto it, and `tools/rename_field.py game/actor.h Actor f14=id` renames a field in the header and in
 every source that uses it. Both compile what they change and keep only exact matches. They work for the other shared types too.
 Range A is converted. Still private there: `Chara_SetDeathTextures` (a texture set, not an actor), `BattleEvent_UpdateDisplay` (needs
-virtual functions), and `func_0880970C`, `func_0880BC98`, `func_0881FE50` and `func_0882A074`, whose own constructors or value
+virtual functions), and `Actor_UpdateWorldMatrix`, `Actor_PruneStepEffects`, `Actor_UpdateLookPose` and `Actor_ResetAi`, whose own constructors or value
 methods are part of the match. In range B, `Field_LoadFld` and the `ScriptOp_*` files still define their own `Actor`; run the tool with
 `--from 088BD700` for those that are really actors.
 
@@ -75,8 +75,8 @@ methods are part of the match. In range B, `Field_LoadFld` and the `ScriptOp_*` 
 Equal offsets do not prove that a struct is an actor: cameras and battle units have fields at the same places. Check what the
 callers pass.
 
-`Battle` is 0x45C bytes (built by `func_08853334`), a `BattleUnit` 0x1390 (`func_08844AE8`) and a `BattleSide` 0x10C
-(`func_08850520`). `tools/adopt_battle.py` converts the three together, because they point to each other. A private struct whose inline
+`Battle` is 0x45C bytes (built by `Battle_Ctor`), a `BattleUnit` 0x1390 (`BattleUnit_Ctor`) and a `BattleSide` 0x10C
+(`BattleSide_Ctor`). `tools/adopt_battle.py` converts the three together, because they point to each other. A private struct whose inline
 methods are part of the match becomes a view, `struct BattleView : Battle { ... }`, that adds methods and no fields.
 
 The unit's lists (0xE8, 0x11D4-0x1244, 0x125C, 0x1378, 0x137C) have one event struct each in `game/unit_events.h`; the
@@ -86,11 +86,11 @@ constructor allocates every list's first node, and those sizes confirm all 32 st
 and write shared fields by name: a cast to a private struct at the field's address (`(*(T *)&s->f3E4).a`) often makes the
 compiler keep that address in a register and no longer matches.
 
-Still private, because their own unions, operators or constructors decide the match: `func_0883E43C`, `func_0884C44C`,
-`func_0884D960`, `func_0885C038`, `func_088645F0`, `func_0886AE1C`, `func_0886CC24`, `func_0886D178`. `Battle.hud`
+Still private, because their own unions, operators or constructors decide the match: `BattleUnit_ApplySkill`, `Battle_GetSide`,
+`Battle_GetAxis`, `BattleHud_DrawCmdPanel`, `BattleUnit_ApplyHit`, `BattleUnit_MoveTo`, `BattleUnit_ClearTurnEffects`, `BattleUnit_TickStun`. `Battle.hud`
 is a `BattleHud` (`game/battle_hud.h`, 0xAF0 bytes, built by `BattleHud_Init`), the 2D layouts and counters of the battle screen.
 `Battle.camera` (formerly `table`) is a `BattleCameraData` (`game/battle_camera.h`), the camera data file that
-`Battle_Enter` loads: default views, single keys, two-key moves and the shot list. `func_0885E098` and `func_08859388` only match with a private view of the HUD.
+`Battle_Enter` loads: default views, single keys, two-key moves and the shot list. `BattleHud_DrawUnitPanel` and `BattleHud_DrawHelp` only match with a private view of the HUD.
 
 A `Layout` is 0x60 bytes: a `Mob` followed by the parts, the running motion and the position. `game/layout.h` has the struct,
 its `LayoutPart` (0x30) and `LayoutBind`; `game/mob.h` the `Mob` base, whose `layout` member is a `Script` because motions are
@@ -98,7 +98,7 @@ scripts; `game/mob_part.h` the script task seen as a layout part. `game/layout_f
 framework. It conflicts with `funcs.h` and `protos.h`, so files that need those include `layout.h` and declare what they call.
 Its three `bool` functions are only declared as such after `#define LAYOUT_BOOL`, since the old C++ dialect has no `bool`.
 The byte at 0x50 is `shared`, not a visibility flag. `tools/adopt_layout.py` converts private copies.
-Still private: `func_08887150` and `func_0885FFC0` (the indicator's position copy needs its own type).
+Still private: `ItemMenu_Update` and `BattleHud_DrawSupport` (the indicator's position copy needs its own type).
 `Layout_PlayMotion` still needs a `volatile` read of `motion`.
 
 ## Working rules
