@@ -1412,3 +1412,13 @@ patch there first (`git checkout gcc-3.3.3 -- gcc`, then `git apply` the new one
   where the constants are loaded.
 - One pointer is used for both loops. With `e--` in the second loop every instruction is right, but the temporaries are numbered
   differently. If only temporaries differ, check whether two loops share a variable.
+
+## gccverify.py counted a missing compiler as a match (2026-12-25)
+
+- `tools/gccverify.py` now counts a function only when lmrun reports `M0` for it. Before, a compiler that could not start gave no output,
+  and every file was reported as matching. Results of older runs for gcc131 and gcc171 only count where those compilers are installed.
+- With our GCC build all files that name it in symbols/matches.tsv verify (src/cri 201, src/gu 42, src/libs 15, src/libc 5).
+- In src/gu and src/libs six files match with Sony's 1.7.1 compiler and not with ours: __pack_f, func_0899C328, func_0899C3B8,
+  func_0899C448, func_0899CB28 and func_0899CC20. func_0899CC20 is 74 off with ours.
+- func_0899CE68 follows directly after those. With ours the best draft is 47 off with the right length, only temporaries differ, and it
+  needs `-fno-strength-reduce`, which no neighbour uses. Test it with Sony's 1.7.1 `-O2 -G0 -frename-registers` before more work on it.

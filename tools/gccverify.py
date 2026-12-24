@@ -32,5 +32,6 @@ for cc in os.environ.get('VERIFY_CCS', 'gcc171 gcc131 gcc33').split():
     env = dict(os.environ, WORK='/tmp/gccv', GCC_DIR=os.environ.get('GCC_DIR', '/tmp/pspgcc'))
     out = subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), 'lmrun.py')], input=job,
                          capture_output=True, text=True, env=env).stdout.splitlines()
-    bad = [l.split(':')[0] for l in out if not l.endswith(': M0')]
+    good = {l.split(':')[0] for l in out if l.endswith(': M0')}
+    bad = [j['f'] for j in jobs if j['f'] not in good]
     print(cc, len(jobs) - len(bad), '/', len(jobs), 'match', ('; differ: ' + ' '.join(bad[:12])) if bad else '')
