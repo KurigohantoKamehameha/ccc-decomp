@@ -3,7 +3,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ASM_OK = ('src/vfpu/', 'src/gu/guSetMatrix_internal.c', 'src/gu/sceGuBoneMatrix.c')
+ASM_OK = ('src/vfpu/', 'src/gu/guSetMatrix_internal.c', 'src/gu/sceGuBoneMatrix.c', 'src/libc/func_089933E4.c')
 LIB = ('src/libc/', 'src/cri/', 'src/gu/', 'src/libm/', 'src/sas/', 'src/sdk/', 'src/vfpu/', 'src/libgcc/', 'src/libs/')
 SDK_NAMES = re.compile(r'\bsceMpegMallocAvcEsBuf\b')
 RULES = (

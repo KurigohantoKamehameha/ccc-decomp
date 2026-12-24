@@ -6608,6 +6608,7 @@ src/libc/func_08993290.cpp	08993290	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/func_089933C4.cpp	089933C4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/func_089933CC.cpp	089933CC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/func_089933D8.c	089933D8	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
+src/libc/func_089933E4.c	089933E4	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -fno-if-conversion
 src/libc/isnanf.cpp	0898BF38	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/itoa.c	0898D7C4	SNC 1.2.7503.0	-O2
 src/libc/localeconv.cpp	08992014	SNC 1.2.7503.0	-O2 -Xc=cp

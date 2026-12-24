@@ -1345,3 +1345,7 @@ patch there first (`git checkout gcc-3.3.3 -- gcc`, then `git apply` the new one
 - Reload hands out spill registers in turn, so one more spill register anywhere shifts the later ones, and a shifted register changes
   the dependency counts the second scheduler uses. The `Using reg` lines in the `.greg` dump of `cc1 -da` show the set.
 - A target branch that jumps to the middle of the other branch's tail is a hint that this tail is shared code in the source.
+
+## func_089933E4 (2026-12-24)
+- `return p ? -1 : 0` plus two `nop`s before the return that no C gives; tools/guard.py allows inline asm in this file for those two
+  words only. `-fno-if-conversion` keeps the branch that GCC would turn into `movz`.
