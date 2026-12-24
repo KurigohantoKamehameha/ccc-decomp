@@ -1380,10 +1380,11 @@ patch there first (`git checkout gcc-3.3.3 -- gcc`, then `git apply` the new one
 ## The two C++ array functions (2026-12-24)
 
 - Both compile with SNC `-O2 -g`; `-O2` and `-O4` and up are further off, and C, C++ and `-Xc=cp` give the same result.
-- `__0FRarray_new_general...` (0x089882EC): 3 instructions off, all registers match. A small inline helper that calls the allocator
-  and adds the prefix gives the branch-likely form (`bnel; addu`), written inline it stays a normal branch. A status variable (0 when
-  the allocation fails, 1 after the header is written, tested once after both) gives the right blocks and registers. Our build still
-  loads the 0 and the 1 and tests them; the target has only `b +3` and a dead second jump to the exit there.
+- `__0FRarray_new_general...` (0x089882EC): 2 instructions off, all registers match. A small inline helper that calls the allocator
+  and adds the prefix gives the branch-likely form (`bnel; addu`), written inline it stays a normal branch. A status variable (`ok =
+  (int)block` when the allocation fails, 1 after the header is written, tested once after both) gives the right blocks and registers.
+  Our build still loads the 1 and tests it; the target has only `b +3` and a dead second jump to the exit there. Testing `array`
+  instead puts one branch there, but swaps s6 and s7. Other types, constants, loop and switch forms and callee names did not help.
 - `__0FUarray_delete_general...` (0x089885D8) matches now, see the entry of 2026-12-25 below.
 
 ## __do_global_ctors (2026-12-25)
