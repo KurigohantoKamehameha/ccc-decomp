@@ -1424,3 +1424,10 @@ patch there first (`git checkout gcc-3.3.3 -- gcc`, then `git apply` the new one
   needs `-fno-strength-reduce`, which no neighbour uses. Test it with Sony's 1.7.1 `-O2 -G0 -frename-registers` before more work on it.
 - _sceSsSndp_calcAddPitch is 46 off with our build (`n2 = fine * 127 / 100 + n;`), registers only. Two variables for the scaled bend in
   the two halves give the right instruction order in both, but cost one more saved register. Also worth a test with Sony's compiler.
+
+## fftoa (2026-12-25)
+- Matches with `-O2`. SNC orders the operands of `addu` by variable name, so `an`, `cdigit`, `dp`, `ei`, `elen` and `fpos` keep
+  their alphabetical order; renaming one can break the match.
+- `double t = v;` inside the digit loop keeps SNC from moving the `(int)t` conversion out of the loop, and `eps = eps * 10.0` has to
+  stay inside the loop or it is folded into a constant.
+- The position of `int elen = m;` (just before `eps` is set) decides the whole stack frame.

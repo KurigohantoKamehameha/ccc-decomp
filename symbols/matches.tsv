@@ -6575,6 +6575,7 @@ src/libc/cosf.c	08988E4C	SNC 1.2.7503.0	-O5
 src/libc/exit.cpp	0898C750	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/fabs.cpp	089887D0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/fabsf.cpp	08988F5C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/libc/fftoa.c	0898D860	SNC 1.2.7503.0	-O2
 src/libc/floor.c	08988808	SNC 1.2.7503.0	-O2
 src/libc/fmod.c	0898911C	SNC 1.2.7503.0	-O2
 src/libc/fprintf.c	0898C4C8	SNC 1.2.7503.0	-O2
