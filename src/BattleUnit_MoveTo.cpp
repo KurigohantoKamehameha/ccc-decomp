@@ -1,5 +1,5 @@
 struct __attribute__((aligned(16))) Vec { float x, y, z; Vec() {} void Cp(const Vec &o) { *this = o; } void Set(const Vec &o) { x = o.x; y = o.y; z = o.z; } Vec(float a, float b, float c) { x = a; y = b; z = c; } };
-struct Unit { int f0; Unit *f4, *f8, *fC; int f10, f14, f18, f1C, f20; char p[0xC]; Vec pos; void SetP(const Vec &v) { pos = v; } int K() const { return f20; } Unit *F4() const { return f4; } };
+struct Unit { int actor; Unit *f4, *master, *servant; int prop, f14, f18, charaId, f20; char p[0xC]; Vec pos; void SetP(const Vec &v) { pos = v; } int K() const { return f20; } Unit *F4() const { return f4; } };
 struct Battle { char p[0xF4]; Unit *side[2]; char q[0x228]; int f324; char r[0xE0]; int f408[1]; int At(int i) { int *t = f408; return t[i]; } Unit *Side(int i) { Unit **t = side; return t[i]; } };
 extern "C" {
 Battle *Battle_Get(void);
@@ -50,13 +50,13 @@ extern "C" int BattleUnit_MoveTo(Unit *unit, int mode, int kind, int id, float x
             pos.y += y;
             int kk = unit->K();
             if (kk == 1) {
-                Unit *t = unit->f8;
+                Unit *t = unit->master;
                 if (t) {
                     t->pos = pos;
                     BattleUnit_Update(t);
                 }
             } else if (kk == 2) {
-                Unit *t = unit->fC;
+                Unit *t = unit->servant;
                 if (t) {
                     t->pos = pos;
                     BattleUnit_Update(t);

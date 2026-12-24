@@ -2,7 +2,7 @@ extern "C" {
 struct Track { char p[0xC]; int fC; };
 struct E { char p[24]; };
 struct Set { E a[5], b[5], c[5]; };
-struct S { char p[0x3F0]; char anim[0x5F4]; void *f9E4; char q[8]; Set *set; int f9F4, a, b, c, mode; };
+struct S { char p[0x3F0]; char anim[0x5F4]; void *costumePack; char q[8]; Set *set; int f9F4, a, b, c, mode; };
 extern const char s_leg[1], s_pants[1], s_glass[1], s_ankle[1], s_hand[1];
 void Model_ReplaceTexture(void *, const char *, void *);
 Track *Model_FindTextureLike(void *, const char *);
@@ -23,8 +23,8 @@ void Actor_ApplyCostumeTextures(S *s)
             Track *k1 = Model_FindTextureLike(s->anim, s_glass);
             Track *k2 = Model_FindTextureLike(s->anim, s_leg);
             Track *k3 = Model_FindTextureLike(s->anim, s_pants);
-            if (s->f9E4)
-                CostumePalettes_Copy(s->f9E4, Val(k1), Val(k2), Val(k3));
+            if (s->costumePack)
+                CostumePalettes_Copy(s->costumePack, Val(k1), Val(k2), Val(k3));
         }
         break;
     case 1:
@@ -36,8 +36,8 @@ void Actor_ApplyCostumeTextures(S *s)
             int zero = 0;
             Track *k1 = Model_FindTextureLike(s->anim, s_glass);
             Track *k2 = Model_FindTextureLike(s->anim, s_hand);
-            if (s->f9E4)
-                CostumePalettes_Copy(s->f9E4, Val(k1), Val(k2), zero);
+            if (s->costumePack)
+                CostumePalettes_Copy(s->costumePack, Val(k1), Val(k2), zero);
         }
         break;
     }

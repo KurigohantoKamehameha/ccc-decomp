@@ -8,7 +8,7 @@ struct PMF { int off; void *fn; };
 struct Data { int a, b, c, d, e, f; unsigned char g; Data(const Data &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), f(o.f), g(o.g) {} };
 struct Pair { Surface a, b; };
 struct Ind { char p[0x24]; int n; char q[0x18]; P2 pos; void SetPos(P2 v) { pos = v; } void SetColor(Color c); };
-struct S { char p[0x50]; char l50[0x7E0]; Pair pair[2]; Ind ind; char pad[0x30]; char f9F0[0x9C]; char fA8C[0x14]; Data d; int fABC, fAC0; unsigned char fAC4; };
+struct S { char p[0x50]; char l50[0x7E0]; Pair pair[2]; Ind ind; char pad[0x30]; char scrollBar[0x9C]; char state[0x14]; Data d; int tab, helpTab; unsigned char finished; };
 extern "C" {
 void ItemMenu_CallState(void *, S *);
 bool ItemMenu_IsState(void *, const PMF &);
@@ -30,8 +30,8 @@ inline P2 operator+(const P2 &a, const P2 &b) { return func_089986A8(a, b); }
 inline void Ind::SetColor(Color c) { for (int i = 0; i < n; i++) Layout_SetPartAlpha(this, i, c); }
 extern "C" void ItemMenu_Update(S *s)
 {
-    ItemMenu_CallState(s->fA8C, s);
-    if (ItemMenu_IsState(s->fA8C, ItemMenu_UpdateOpen_method) || ItemMenu_IsState(s->fA8C, ItemMenu_UpdateMain_method) || ItemMenu_IsState(s->fA8C, ItemMenu_UpdateClose_method))
+    ItemMenu_CallState(s->state, s);
+    if (ItemMenu_IsState(s->state, ItemMenu_UpdateOpen_method) || ItemMenu_IsState(s->state, ItemMenu_UpdateMain_method) || ItemMenu_IsState(s->state, ItemMenu_UpdateClose_method))
         Layout_Update(s->l50);
     MenuIndicator_Update(&s->ind);
     P2 out;
@@ -39,7 +39,7 @@ extern "C" void ItemMenu_Update(S *s)
     Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, g_ItemMenuSharCsr00Part), &pos);
     Color c = Layout_GetPartColorNamed(s->l50, g_ItemMenuSharCsr00Part);
     Data t = s->d;
-    int row = s->fABC == 0 ? t.b : t.d;
+    int row = s->tab == 0 ? t.b : t.d;
     P2 off(-1.0f, (float)row * 21.0f);
     P2 at = func_089986A8(pos, off);
     out = at;
@@ -63,11 +63,11 @@ extern "C" void ItemMenu_Update(S *s)
         s->pair[i].b.SetAlpha(c2.v);
     }
     Color c3 = Layout_GetPartColorNamed(s->l50, g_ItemMenuShar32x3206Part);
-    ScrollBar_SetAlphaFromColor(s->f9F0, c3.v);
+    ScrollBar_SetAlphaFromColor(s->scrollBar, c3.v);
     P2 p3(0.0f, 0.0f);
     Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, g_ItemMenuShar32x3206Part), &p3);
-    ScrollBar_SetPos(s->f9F0, &p3);
-    ScrollBar_Update(s->f9F0);
-    if (s->fAC4 == 1)
+    ScrollBar_SetPos(s->scrollBar, &p3);
+    ScrollBar_Update(s->scrollBar);
+    if (s->finished == 1)
         ItemMenu_Close();
 }

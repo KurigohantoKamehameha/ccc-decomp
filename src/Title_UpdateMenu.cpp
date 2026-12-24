@@ -2,7 +2,7 @@ extern "C" {
 #include "game/pad.h"
 struct Eff { char p[0x90]; short flags; };
 struct Mob { int flags; void *f4; };
-struct S { char p[0x48]; int f48, f4C, f50, f54, f58, f5C; Mob *f60, *f64; char q[0x24]; Eff *f8C; int f90, f94, f98, f9C; };
+struct S { char p[0x48]; int state, f4C, installState, f54, f58, f5C; Mob *mob, *menuMob; char q[0x24]; Eff *f8C; int f90, f94, fadeFrame, fadeFrames; };
 extern void *g_Sound; extern int g_TitleResult;
 int Mob_Play(Mob *, int, int, int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); void Sound_PlayVoice(void *, int, int, int, int, int); Eff *EffectSystem_Create(int, int);
 void Save_InitNew(void); void Title_StartFade(S *, int, int, int); void Sound_StopVoiceById(void *, int, int); void Sound_ReleaseSe(void *, int, int); int Pad_IsMenuRepeat(void *, int); void Title_PlayCursorMotion(S *, int, int);
@@ -12,9 +12,9 @@ void Title_UpdateMenu(S *title)
 {
     switch (title->f4C) {
     case 0: {
-        Mob_Play(title->f60, -1, 1, 0);
-        Mob_Play(title->f64, -1, 3, 0);
-        title->f64->flags |= 1;
+        Mob_Play(title->mob, -1, 1, 0);
+        Mob_Play(title->menuMob, -1, 3, 0);
+        title->menuMob->flags |= 1;
         int z = 0;
         title->f4C = 1;
         Sound_PlayVoice(g_Sound, 0, 0, z, 0, 0x7F);
@@ -28,12 +28,12 @@ void Title_UpdateMenu(S *title)
     case 10:
         if (Hit(9) || Hit(1)) {
             Play(3, false);
-            Mob_Play(title->f60, -1, 5, 0);
+            Mob_Play(title->mob, -1, 5, 0);
             title->f4C = 11;
         }
         break;
     case 11:
-        if (title->f60->flags & 2) title->f4C = 20;
+        if (title->mob->flags & 2) title->f4C = 20;
         break;
     case 20: {
         int moved = 0;
@@ -52,13 +52,13 @@ void Title_UpdateMenu(S *title)
             }
             case 1:
                 Play(3, false);
-                title->f48 = 1;
-                title->f50 = 0;
+                title->state = 1;
+                title->installState = 0;
                 break;
             case 2:
                 Play(3, false);
-                title->f48 = 2;
-                title->f50 = 0;
+                title->state = 2;
+                title->installState = 0;
                 break;
             }
             g_TitleResult = title->f90;
@@ -76,7 +76,7 @@ void Title_UpdateMenu(S *title)
         break;
     }
     case 50:
-        if (++title->f98 == title->f9C) title->f54 |= 1;
+        if (++title->fadeFrame == title->fadeFrames) title->f54 |= 1;
         break;
     }
 }

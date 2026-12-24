@@ -3,7 +3,7 @@
 struct Mo { int f0; int *P() { return &f0; } char _4[0x84]; int f88; char _8[0x154]; int f1E0; };
 struct Md { int f0; char _4[0xC]; Mo f10; char _1[0x4C]; int f240; char _2[0x20]; int f264; char _3[4]; int f26C, f270, f274; char _5[0x448]; int F10() { return f10.f0; } };
 struct Dir { int n; char e[288][0x30]; char pad[0x208]; };
-struct S { Md* f0; Script* f4; unsigned char f8; char pad9[0x4B]; int f54[8]; int f74; int f78; };
+struct S { Md* f0; Script* f4; unsigned char hideEffects; char pad9[0x4B]; int modelColors[8]; int extraFile; int mapId; };
 extern "C" { extern const char s_field_new_03d[1]; extern const char s_field_new_03d_1000_dat[1]; extern const char s_field_new_03d_0000_dat[1]; extern const char s_fmt_s_s[1]; extern const char s_Im[1]; extern const char s_floor00Shape[1]; extern const char s_Imm[1]; extern const char s_Imta[1]; extern const char s_Impt[1]; extern const char s_Imma[1]; extern const char s_bin[1]; extern const char s_ev_hasu_waterShape[1]; extern const char s_ev_hasu_under10Shape[1]; extern const char s_ev_water_AShape[1]; extern const char s_ev_water_BShape[1]; extern const char s_ev_hasu_bg01Shape[1]; extern const char s_ev_hasuShape[1]; extern const char s_ev_hasu_lightShape[1];
 int sprintf(char *, const char *, ...); void *Mem_New(int); int func_0896B24C(int); void FieldDirectory_Ctor(Dir *); void FieldDirectory_Dtor(Dir *, int); int BgField_GetId(void); Md *BgField_GetModels(void);
 void Model_InitFrom(Mo *, Mo *, int, int); void Model_CopyAnims(Mo *, Mo *); void Model_SetScale(Mo *, float); void Model_PlayMotion(Mo *, float, int, int, int, int); int FieldDirectory_Find(int, Dir *); void Path_GetDir(char *, char *); char *Path_GetExt(char *); void *memset(void *, int, unsigned); int strcmp(const char *, const char *);
@@ -14,8 +14,8 @@ extern "C" void FieldMap_Load(S *map, int id)
 {
     int idValue = id;
     char b0[0x100], b1[0x100];
-    map->f78 = id;
-    sprintf(b0, s_field_new_03d, (map->f8 = 0, idValue));
+    map->mapId = id;
+    sprintf(b0, s_field_new_03d, (map->hideEffects = 0, idValue));
     map->f4 = NewScript();
     if (func_0896B24C(idValue))
         sprintf(b1, s_field_new_03d_1000_dat, idValue);
@@ -62,7 +62,7 @@ extern "C" void FieldMap_Load(S *map, int id)
                             Model_ShowMesh(&d->f10, s_floor00Shape, 0);
                         Model_SetScale(&d->f10, 0.1f);
                         d->f0 |= 1;
-                        map->f54[i] = d->f10.f1E0;
+                        map->modelColors[i] = d->f10.f1E0;
                         nm++;
                     }
                 } else if (!strcmp(ext, s_Imm)) {
@@ -96,8 +96,8 @@ extern "C" void FieldMap_Load(S *map, int id)
                         n4++;
                     }
                 } else if (!strcmp(ext, s_bin)) {
-                    map->f74 = 0;
-                    map->f74 = File_Load(b3, 0, 0, -1, 0, 0);
+                    map->extraFile = 0;
+                    map->extraFile = File_Load(b3, 0, 0, -1, 0, 0);
                 }
             }
         }

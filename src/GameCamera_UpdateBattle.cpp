@@ -9,10 +9,10 @@ inline V operator-(const V &a, const V &b) { V o; V r; Vfpu_Vec3Sub(&r, &a, &b);
 inline V operator+(const V &a, const V &b) { V o; V r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); return o; }
 inline V operator*(const V &a, float k) { V o; V r; { const V *q = &a; Vfpu_Vec3Scale(&r, q, k); } Copy(o, r); return o; }
 inline void Add(V &o, const V &a, const V &b) { V r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); }
-struct Cam { char p00[0x70]; V f70, f80; char p90[0x2A0]; V f330, f340; char p350[0x8C]; int mode; char p3E0[4]; float f3E4; char p3E8[8]; int f3F0;
+struct Cam { char p00[0x70]; V f70, f80; char p90[0x2A0]; V target, f340; char p350[0x8C]; int mode; char p3E0[4]; float f3E4; char p3E8[8]; int f3F0;
     void PutEye(V *r) const { r->x = f340.x; r->y = f340.y; r->z = f340.z; }
     int Mode() const { return mode; }
-    void PutAt(V *r) const { r->x = f330.x; r->y = f330.y; r->z = f330.z; } };
+    void PutAt(V *r) const { r->x = target.x; r->y = target.y; r->z = target.z; } };
 extern "C" {
 void GameCamera_GetBattleView(Cam *, V *, V *, int);
 void GameCamera_SetBattleMode(Cam *, int);
@@ -51,7 +51,7 @@ void GameCamera_UpdateBattle(Cam *cam)
     }
     if (active) {
         cam->f340 = eye;
-        cam->f330 = at;
+        cam->target = at;
     }
 }
 }

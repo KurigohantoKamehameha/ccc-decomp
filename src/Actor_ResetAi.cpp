@@ -19,7 +19,7 @@ struct ActorState {
     int ids[3], timer;
     float distance;
     char pad3B4[8];
-    int f3BC, f3C0, f3C4, f3C8, f3CC, f3D0, delay;
+    int pauseTime, f3C0, f3C4, f3C8, f3CC, aiTimer, delay;
     char pad3D8[8];
 };
 
@@ -49,13 +49,13 @@ extern "C" void Actor_ResetAi(ActorState *actor)
     actor->state = 0;
     actor->range = 5.0f;
     actor->distance = 15.0f;
-    actor->f3BC = 0;
+    actor->pauseTime = 0;
     actor->timer = 0;
     actor->f3C0 = 0;
     actor->f3C4 = 0;
     actor->f3C8 = 0;
     actor->f3CC = 0;
-    actor->f3D0 = 0;
+    actor->aiTimer = 0;
     Random random;
     actor->delay = random.Next() % 900 + 900;
     Actor_InitAiScript(actor);

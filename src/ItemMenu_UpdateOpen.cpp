@@ -7,7 +7,7 @@ struct PartRef { const char *name; int id; };
 struct Row { Surface a, b, c, d; };
 struct Pair { Surface a, b; };
 struct Data { int a, b, c, d, e, f; unsigned char g; };
-struct S { char p[0x50]; char l50[0x60]; Row row[6]; Pair pair[2]; char f970[0x80]; char f9F0[0x9C]; char fA8C[0x10]; int fA9C; Data d; int fABC; };
+struct S { char p[0x50]; char l50[0x60]; Row row[6]; Pair pair[2]; char indicator[0x80]; char scrollBar[0x9C]; char state[0x10]; int fA9C; Data d; int tab; };
 extern "C" {
 void ItemMenu_SetPhase(void *, int);
 void Layout_Setup(void *, int, int, int, bool, bool);
@@ -35,13 +35,13 @@ inline void Rs(Surface *f, int id) { Surface_SetResource(f, id); f->f38 = 1; }
 inline void K2(Surface *f, int id, int k) { Rs(f, id); Kd(f, k); f->Dark(); }
 inline void Kl(Surface *f, int id) { int k = 13; Surface_SetResource(f, id); f->f38 = 1; f->f28 = k; f->Dark(); }
 inline void Fl(Surface *f, int k) { f->f34 |= k; }
-inline int Count(S *s) { return s->fABC == 0 ? ItemMenu_CountItems(s) : ItemMenu_CountEquips(s); }
+inline int Count(S *s) { return s->tab == 0 ? ItemMenu_CountItems(s) : ItemMenu_CountEquips(s); }
 extern "C" void ItemMenu_UpdateOpen(S *s)
 {
     switch (s->fA9C) {
     case 0: {
         Data *d = &s->d;
-        if (d->g == 1) ItemMenu_SetPhase(s->fA8C, 1);
+        if (d->g == 1) ItemMenu_SetPhase(s->state, 1);
         break;
     }
     case 1: {
@@ -59,17 +59,17 @@ extern "C" void ItemMenu_UpdateOpen(S *s)
             I14(&s->pair[i].a, 0x1340000);
             I14(&s->pair[i].b, 0x134000E);
         }
-        MenuIndicator_Init(s->f970);
-        Layout_SetPriority(s->f970, 14);
+        MenuIndicator_Init(s->indicator);
+        Layout_SetPriority(s->indicator, 14);
         int n = Count(s);
         float h = (float)n;
-        ScrollBar_SetupEx(s->f9F0, 126.0f, h * 21.0f, 0xFFBA8914, 0xFF293E00, h, 1, 14);
-        ScrollBar_SetAdditive(s->f9F0);
-        ItemMenu_SetPhase(s->fA8C, 2);
+        ScrollBar_SetupEx(s->scrollBar, 126.0f, h * 21.0f, 0xFFBA8914, 0xFF293E00, h, 1, 14);
+        ScrollBar_SetAdditive(s->scrollBar);
+        ItemMenu_SetPhase(s->state, 2);
         break;
     }
     case 2:
-        if (Layout_IsMotionStop(s->l50) == 1) ItemMenu_SetState(s->fA8C, ItemMenu_UpdateMain_method, false);
+        if (Layout_IsMotionStop(s->l50) == 1) ItemMenu_SetState(s->state, ItemMenu_UpdateMain_method, false);
         break;
     }
 }

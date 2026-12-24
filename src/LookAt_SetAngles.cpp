@@ -1,5 +1,5 @@
 struct Ax { float cur; char p4[8]; int time, f10; float from, to, off; int mode; char p24[0xC]; };
-struct S0 { char p[0x10]; struct Ax a[2]; char q[0x160]; float d[2]; char p1D8[0x38]; float f210, f214, f218; int f21C, f220; char p224[0x1D]; unsigned char f241; };
+struct S0 { char p[0x10]; struct Ax a[2]; char q[0x160]; float d[2]; char p1D8[0x38]; float f210, f214, f218; int f21C, state; char p224[0x1D]; unsigned char active; };
 inline void Start(struct Ax *a, float to, int time, int mode, const float &d) { a->f10 = 0; a->time = time; a->mode = mode; a->from = a->cur; a->to = to; a->off = d + a->cur; }
 extern "C" void LookAt_SetAngles(struct S0 *s, int time, int mode, float x, float y, float z)
 {
@@ -7,8 +7,8 @@ extern "C" void LookAt_SetAngles(struct S0 *s, int time, int mode, float x, floa
     s->f210 = x;
     s->f214 = y;
     s->f218 = z;
-    s->f220 = k;
-    s->f241 = 1;
+    s->state = k;
+    s->active = 1;
     float tx = x;
     Start(&s->a[0], tx, time, mode, s->d[0]);
     float ty = y;

@@ -57,16 +57,16 @@ struct Battle
 struct S
 {
     char p0[0x7CC];
-    bool f7CC, f7CD;
+    bool blinkOn, f7CD;
     char p7CE[6];
-    float f7D4;
+    float blinkTimer;
     Osc f7D8;
     char p7DC[0xC];
-    int f7E8, f7EC;
+    int lastActionIdx, supportFlags;
     char p7F0[0x2C];
-    int f81C;
+    int revealIndex;
     char p820[0x18];
-    bool f838;
+    bool revealing;
 };
 struct MsgTable { int a[5]; };
 struct MsgTail { int a[3]; int v[2]; };
@@ -178,7 +178,7 @@ extern "C" void BattleHud_DrawCmdPanel(S *hud)
     for (unsigned int i = 0; i < 6; i++) Layout_SetPartNamed(hud, g_PlayerCmdParts[i], -1);
     for (unsigned int i = 0; i < 6; i++) Layout_SetPartNamed(hud, g_EnemyCmdIconParts[i], -1);
     for (unsigned int i = 0; i < 6; i++) Layout_SetPartNamed(hud, g_EnemyCmdParts[i], -1);
-    int idx = hud->f7E8;
+    int idx = hud->lastActionIdx;
     if (idx < 0) idx = 0;
     else if (idx >= sizeof(g_CmdPanelCountImages) / sizeof(g_CmdPanelCountImages[0])) idx = 5;
     Layout_SetPartNamed(hud, s_btl_no_03_00, g_CmdPanelCountImages[idx]);
@@ -208,13 +208,13 @@ extern "C" void BattleHud_DrawCmdPanel(S *hud)
                 if (ty == 0) hit[k] = true;
                 else if (ty == 1) miss[k] = true;
             }
-            if (hud->f838 && k == 1 && !hid[k]) {
-                if (hud->f81C < cnt) hid[k] = true;
+            if (hud->revealing && k == 1 && !hid[k]) {
+                if (hud->revealIndex < cnt) hid[k] = true;
                 cnt++;
             }
         }
         const Act *last = q;
-        if (cur && !(hud->f7EC & 1) && BattleHud_IsCmdPanelReady(hud)) {
+        if (cur && !(hud->supportFlags & 1) && BattleHud_IsCmdPanelReady(hud)) {
             P2 p; p.x = 0.0f; p.y = 0.0f;
             Layout_GetPartPos(hud, Layout_FindPart(hud, s_btl_csr_00), &p);
             p.y += n * 32.0f;

@@ -2,7 +2,7 @@
 
 struct Info { int a, b; unsigned char c, d; Info(const Info &o) : a(o.a), b(o.b), c(o.c), d(o.d) {} };
 struct Dlg { char p[0x48]; void *f48; };
-struct S { char p[0x50]; char lay[0xFC]; char seq[0x10]; unsigned int state; Info info; char q[0x134]; int f2A0, f2A4, f2A8, f2AC, f2B0, f2B4; };
+struct S { char p[0x50]; char lay[0xFC]; char seq[0x10]; unsigned int state; Info info; char q[0x134]; int mode, f2A4, f2A8, f2AC, f2B0, f2B4; };
 extern "C" {
 extern const char SaveMenu_UpdateClose_method[1], SaveMenu_Unload_method[1]; extern Dlg *g_SystemDialog;
 void SaveMenu_SetParam(void *, Info *); void SaveMenu_SetPhase(void *, int); void SaveMenu_SetState(void *, const char *, int); void SaveMenu_MoveCursorPart(S *); int SaveMenu_GetDecideMotion(S *); int MenuInput_IsCirclePressed(int); int MenuInput_IsCrossPressed(int); int MenuInput_SelectUpDownWrap(Info *, int, int);
@@ -38,7 +38,7 @@ void SaveMenu_UpdateTwoEntryMain(S *s)
                 case 0:
                     {
                         SaveMenu_SetPhase(s->seq, 2);
-                        int eqzqk = s->f2A0;
+                        int eqzqk = s->mode;
                         int m = 1;
                         int three = 3;
                         if (2 == eqzqk)

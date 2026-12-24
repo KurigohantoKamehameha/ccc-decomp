@@ -6,7 +6,7 @@ struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(float a, 
 struct __attribute__((aligned(16))) V2 { float x, y; int z, w; V2() {} V2(float a, float b) { x = a; y = b; } };
 union Color { int word; unsigned char rgba[4]; };
 struct Ind : Layout { void Tint(Color c); };
-struct S { char p[0x34]; unsigned char f34; char q[0x13]; Mob *mob; int f4C; Ind ind; char fB0[0x10]; char fC0[0x130]; int f1F0, f1F4; };
+struct S { char p[0x34]; unsigned char done; char q[0x13]; Mob *mob; int f4C; Ind ind; char fB0[0x10]; char fC0[0x130]; int f1F0, f1F4; };
 extern void *g_Sound; extern const char s_shar_csr[1], s_shar_32x32[1];
 void Mob_Play(Mob *, int, int, int); void PopupDialog_SetMode(void *, int); void *Chunk_Find(void *, int); void PopupDialog_SetText(void *, void *, int); void Save_SetDifficulty(int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); bool Pad_IsMenuRepeat(Pad *, int); int PopupDialog_IsOpen(void *); void Mob_Update(Mob *); void Mob_UpdateParts(void *, int, int, int);
 int Mob_FindPart(void *, const char *); void Mob_GetPartPos(void *, int, V *); void Mob_SetPartPos(void *, int, V *); void Vfpu_Vec3Add(V *, V *, V *); void MenuIndicator_Update(void *); void PopupDialog_Update(void *); Color Mob_GetPartColor(void *, int); void Layout_SetPartAlpha(Layout *, int, Color);
@@ -51,7 +51,7 @@ extern "C" void ModeSelect_Update(S *s)
         break;
     case 12:
         if (s->mob->flags & 2) {
-            s->f34 = 1;
+            s->done = 1;
             s->f1F0 = 30;
             return;
         }

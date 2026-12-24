@@ -6,7 +6,7 @@ union Color { int word; unsigned char rgba[4]; };
 struct Surf { V pos; char p[0x10]; int color; char q[0x10]; int f34; char r[0x18]; };
 struct Lay { char p[0x24]; int count; char q[0x18]; V pos; char r[0x10]; };
 struct Flag { unsigned char a, b; };
-struct S { char p[0x50]; Lay l50, lB0; Surf s110[10], s430[10]; char q[0xA0]; Lay ind; char r[0xC]; char seq[0x14]; Flag f870; char t[0xA]; int f87C, f880, f884, f888, f88C, f890; };
+struct S { char p[0x50]; Lay l50, lB0; Surf s110[10], s430[10]; char q[0xA0]; Lay ind; char r[0xC]; char seq[0x14]; Flag params; char t[0xA]; int f87C, f880, f884, f888, f88C, f890; };
 extern const char *g_OptionBgParts[8], *g_OptionMenuShar32x3201Part, *g_OptionMenuOptCsr01Part, *g_OptionMenuOptCsr02Part; extern const char s_shar_csr_00_3[1], s_opt_csr_l[1]; extern int g_LayoutHidden, g_SurfaceHidden;
 void OptionMenu_CallState(void *, S *); void Layout_Update(void *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); V func_089986A8(const V *, const V *); void Layout_SetPartPos(void *, int, V *); Color Layout_GetPartColor(void *, int); void MenuIndicator_Update(Lay *); void Layout_SetPartAlpha(void *, int, Color); void Layout_SetAllPartOffsets(void *, V *); void Layout_SetFlags(void *, int); void Layout_ClearFlags(void *, int); Color Layout_GetPartColorNamed(void *, const char *); void Layout_SetPartColor(void *, int, Color); void OptionMenu_Close(void);
 }
@@ -87,7 +87,7 @@ extern "C" void OptionMenu_Update(S *s)
         v->pos = g2;
         g2.x += 11.0f;
     }
-    Flag *ff = &s->f870;
+    Flag *ff = &s->params;
     if (ff->b == 1)
         OptionMenu_Close();
 }

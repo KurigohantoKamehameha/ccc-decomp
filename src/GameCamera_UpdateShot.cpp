@@ -28,7 +28,7 @@ inline float LenQ(const V &d) { float x = d.x * d.x, y = d.y * d.y, z = d.z * d.
 inline V Dir(const V &a, const V &b) { V d = a - b; return Nrm(d); }
 inline float Len(const V &d) { return Vfpu_Sqrtf(d.x * d.x + d.y * d.y + d.z * d.z); }
 
-struct Cam { char p00[0x70]; V f70, f80; char p90[0x2A0]; V f330, f340; char p350[0xA4]; int f3F4; char p3F8[0x18]; int f410; char p414[0xC]; V f420, f430; char p440[8]; int f448[8]; float f468[8]; void PutAt(V *r) const { r->x = f330.x; r->y = f330.y; r->z = f330.z; } };
+struct Cam { char p00[0x70]; V f70, f80; char p90[0x2A0]; V target, eye; char p350[0xA4]; int shotId; char p3F8[0x18]; int shotFrame; char p414[0xC]; V f420, f430; char p440[8]; int blendShots[8]; float blendRates[8]; void PutAt(V *r) const { r->x = target.x; r->y = target.y; r->z = target.z; } };
 extern "C" { int GameCamera_PlaceForShot(Cam *, V *, V *, BattleCameraShot *); }
 inline void EaseA(float &r, const int &mode, int d, int tot, const float &a, const float &b)
 {
@@ -71,19 +71,19 @@ extern "C" void GameCamera_UpdateShot(Cam *cam)
     Battle *b = Battle_Get();
     if (!b) return;
     V t; V *pt = &t;
-    BattleCameraData *c = b->camera; int id = cam->f3F4; BattleCameraShot e = c->shots[id];
+    BattleCameraData *c = b->camera; int id = cam->shotId; BattleCameraShot e = c->shots[id];
     V p, q, n;
     V *pn = &n;
-    Copy(t, cam->f340); p = t; cam->PutAt(&t); q = t;
+    Copy(t, cam->eye); p = t; cam->PutAt(&t); q = t;
     int wp = 1, wq = 1;
-    if (e.kind == 0 && cam->f410 > 0) { wq = 0; wp = 0; }
+    if (e.kind == 0 && cam->shotFrame > 0) { wq = 0; wp = 0; }
     else {
         float k = 0.25f;
-        for (unsigned int i = 0; i < 8; i++) if (id == cam->f448[i]) { k = cam->f468[i]; break; }
+        for (unsigned int i = 0; i < 8; i++) if (id == cam->blendShots[i]) { k = cam->blendRates[i]; break; }
         int go = 1;
-        if (e.kind == 2 && cam->f410 > 0) wp = 0;
-        else if (e.kind == 3 && cam->f410 > 0) { go = 0; wp = 0; wq = 0; }
-        else if (e.kind == 4 && e.frames < cam->f410) { go = 0; wp = 0; wq = 0; }
+        if (e.kind == 2 && cam->shotFrame > 0) wp = 0;
+        else if (e.kind == 3 && cam->shotFrame > 0) { go = 0; wp = 0; wq = 0; }
+        else if (e.kind == 4 && e.frames < cam->shotFrame) { go = 0; wp = 0; wq = 0; }
         if (go && GameCamera_PlaceForShot(cam, &p, &q, &e)) {
             cam->f420 = p; cam->f430 = q;
             if (e.kind != 0 && e.kind != 2 && e.kind != 4) {
@@ -92,17 +92,17 @@ extern "C" void GameCamera_UpdateShot(Cam *cam)
         }
     }
     if (e.dollyStart > 0) {
-        int d = cam->f410 - e.dollyStart;
+        int d = cam->shotFrame - e.dollyStart;
         if (d >= 0) { float v = 0.0f; EaseA(v, e.mode, d, e.dollyFrames, e.dist, e.endDist); { const V &d = p - q; p = PlusQ(q, Nrm(d) * v); } { V x; V *px = &x; } wp = 1; }
     }
     if (e.orbitStart > 0) {
-        int d = cam->f410 - e.orbitStart;
+        int d = cam->shotFrame - e.orbitStart;
         if (d >= 0) {
             float a = 0.0f; float w = a; EaseB(w, e.mode, d, e.orbitFrames, a, e.orbitAngle);
             { V df, m, up; V *pf = &df; V *pm = &m; const V *pu = &up; up.x = a; up.y = 1.0f; up.z = a; V dir = NrmQ(p - q); V r; const V *pd = &dir; Sub3(df, p, q); float len = LenB(df); Vec3_RotateAxis(&r, pd, pu, w * 0.017453292f); Mul3(df, r, len); Add3(m, q, df); p = m; }
         }
     }
-    if (wp) cam->f340 = p;
-    if (wq) cam->f330 = q;
-    cam->f410++;
+    if (wp) cam->eye = p;
+    if (wq) cam->target = q;
+    cam->shotFrame++;
 }

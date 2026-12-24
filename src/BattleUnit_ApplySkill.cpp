@@ -9,17 +9,17 @@ struct A { unsigned char f0; int f4; unsigned char f8; int fC, f10, f14; float f
 struct Q { char _0[0xDC]; int fDC[6]; int fF4; int r[5]; };
 inline int Min(const int &v, const int &hi) { int r = v; if (hi < v) r = hi; return r; }
 inline int Clamp(const int &v, const int &lo, const int &hi) { int r = lo; if (!(v < lo)) { r = hi; if (!(r < v)) r = v; } return r; }
-struct Unit { int f0; Unit* f4; char pad8[0xC]; int f14; char pad18[0x38]; int f50; char pad54[0xE8]; int f13C; int f140; char pad144[0x4]; int f148; char pad14C[0x4]; int f150; char pad154[0x2C]; Fg f180; int a1D4[7][35], a5A8[7][35], a97C[7][35], aD50[7][35]; char pad1124[0x18]; int f113C; char pad1140[0x4]; int f1144; char pad1148[0x108]; int f1250; int f1254; void Clear(int i, int j); void AddDamage(const int &v) { f1250 += v; f13C += v; } void AddGauge(int v) { f1250 += v; f1254 |= 0x20000; } void Mark(int m) { f1254 |= m; } void AddCombo(int v) { if (f1144 < 10) { f1144 += v; f1144 = Clamp(f1144, 0, 6); } } void GrowStack() { if (f150 <= 0) f150 = 1; f150 += f150; f148++; } bool Is(int m) const { return (f1254 & m) != 0; } };
+struct Unit { int f0; Unit* f4; char pad8[0xC]; int f14; char pad18[0x38]; int state; char pad54[0xE8]; int turnDamage; int ailmentFlags; char pad144[0x4]; int ailmentTurns; char pad14C[0x4]; int f150; char pad154[0x2C]; Fg effects; int a1D4[7][35], a5A8[7][35], a97C[7][35], aD50[7][35]; char pad1124[0x18]; int f113C; char pad1140[0x4]; int f1144; char pad1148[0x108]; int damageTotal; int hitFlags; void Clear(int i, int j); void AddDamage(const int &v) { damageTotal += v; turnDamage += v; } void AddGauge(int v) { damageTotal += v; hitFlags |= 0x20000; } void Mark(int m) { hitFlags |= m; } void AddCombo(int v) { if (f1144 < 10) { f1144 += v; f1144 = Clamp(f1144, 0, 6); } } void GrowStack() { if (f150 <= 0) f150 = 1; f150 += f150; ailmentTurns++; } bool Is(int m) const { return (hitFlags & m) != 0; } };
 struct Sides { Q q[2]; int Get(int i, int j) const { return q[i].fDC[j]; } int F4(int i) const { return q[i].fF4; } };
 
 extern "C" { int SkillData_Get04(int); int SkillData_Get0E(int); int SkillData_Get10(int); int SkillData_Get12(int); int SkillData_Get14(int); int SkillData_Get1E(int); int SkillData_Get20(int); int SkillData_Get22(int); int SkillData_Get24(int); float BattleUnit_GetMagicAttackMod(Unit *); float BattleUnit_GetMagicDefenseMod(Unit *); float BattleUnit_GetAttackMod(Unit *, int); float BattleUnit_GetDefenseMod(Unit *); float BattleUnit_GetCritMod(Unit *); int BattleUnit_GetDamageCut(Unit *); int Chara_GetMagic(int); int Chara_GetMaxHp(int); int Chara_GetHp(int);
 void Flag_Split(int, int *, int *); unsigned char Skill_Apply(int, int, A *, int *); void Chara_AddHp(int, int); void BattleHud_ShowRecovery(struct BattleHud *, int, int, int, int, int, int, int); int BattleUnit_StealBuffs(Unit *, Unit *); int BattleUnit_ApplyCure(Unit *, int, int); void BattleHud_ShowDamage(struct BattleHud *, int, int, int, int, int, int);
 void BattleUnit_TryAddEffect(Unit *, int, int, int, int, int, int, int, bool); void BattleUnit_ReactToHit(Unit *); void BattleUnit_StartHitEffect(Unit *, R); int Skill_GetMpCost(int, int, int); void Chara_AddMp(int, int); void BattleUnit_PlayHitEffect(Unit *); }
 inline bool Bt(const int (*f)[3], int i, int n) { int w, k; Flag_Split(n, &w, &k); return (f[i][w] & (1 << k)) != 0; }
-inline bool Any(Unit *u, int f) { int n = 0; for (int i = 0; i < 7; i++) if (Bt(u->f180.v, i, f)) n++; return n > 0; }
-inline void Unit::Clear(int i, int j) { int w, k; Flag_Split(j, &w, &k); f180.v[i][w] &= ~(1 << k); aD50[i][j] = 0; a97C[i][j] = 0; a5A8[i][j] = 0; a1D4[i][j] = 0; }
+inline bool Any(Unit *u, int f) { int n = 0; for (int i = 0; i < 7; i++) if (Bt(u->effects.v, i, f)) n++; return n > 0; }
+inline void Unit::Clear(int i, int j) { int w, k; Flag_Split(j, &w, &k); effects.v[i][w] &= ~(1 << k); aD50[i][j] = 0; a97C[i][j] = 0; a5A8[i][j] = 0; a1D4[i][j] = 0; }
 inline bool Has(int f, int m) { return (f & m) != 0; }
-inline void SetCrit(A *p, const Unit *t) { p->f14 = t->f50 == 8 ? 2 : 0; }
+inline void SetCrit(A *p, const Unit *t) { p->f14 = t->state == 8 ? 2 : 0; }
 extern "C" void BattleUnit_ApplySkill(Unit *unit, Unit *target, R r, A a)
 {
     SetCrit(&a, target);
@@ -63,8 +63,8 @@ extern "C" void BattleUnit_ApplySkill(Unit *unit, Unit *target, R r, A a)
         if (r.f14) {
             int c1 = SkillData_Get12(a.f4), c2 = SkillData_Get14(a.f4), c3 = SkillData_Get1E(a.f4), c4 = SkillData_Get20(a.f4), c5 = SkillData_Get22(a.f4);
             BattleUnit_TryAddEffect(target, c1, c2, c3, c4, c5, SkillData_Get24(a.f4), unit->f14, true);
-            if (kind == 0xB && a.f4 != 0x24) { int side = 0; if (target->f14 == 0 || target->f14 == 2) side = 1; Battle *b = Battle_Get(); if (b) BattleHud_ShowDamage(b->hud, side, -1, 0xC, 0, 0, unit->f1254); }
-            if (a.f4 == 0x24) unit->f4->f1254 |= 0x10000;
+            if (kind == 0xB && a.f4 != 0x24) { int side = 0; if (target->f14 == 0 || target->f14 == 2) side = 1; Battle *b = Battle_Get(); if (b) BattleHud_ShowDamage(b->hud, side, -1, 0xC, 0, 0, unit->hitFlags); }
+            if (a.f4 == 0x24) unit->f4->hitFlags |= 0x10000;
         }
         if (!ok) r.f18 = -1;
         if (Any(target, 0x18) && !b2) { a.fC = 0; if (!unit->Is(0x800) && !unit->Is(0x1000) && !unit->Is(0x2000)) unit->Mark(0x10000); }
@@ -72,7 +72,7 @@ extern "C" void BattleUnit_ApplySkill(Unit *unit, Unit *target, R r, A a)
         if (a.f14 && !b0) { BattleUnit_ReactToHit(target); unit->Mark(1); }
         else if (b1) { R q; q.f8 = -1; q.fC = 7; q.f10 = 0x100700A; BattleUnit_StartHitEffect(target, q); target->f113C &= ~2; unit->Mark(2); }
         if (a.f8) unit->Mark(4);
-        if (a.f4 == 0x199 && Has(target->f140, 4)) { target->GrowStack(); }
+        if (a.f4 == 0x199 && Has(target->ailmentFlags, 4)) { target->GrowStack(); }
         if (ok && Any(target, 0x16)) {
             int v = Skill_GetMpCost(a.f4, unit->f0, 1); Chara_AddMp(target->f0, v);
             Battle *b = Battle_Get(); if (b) BattleHud_ShowRecovery(b->hud, target->f14, -1, v, 0xC, 0, 0, 0);

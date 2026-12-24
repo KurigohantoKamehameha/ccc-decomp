@@ -37,7 +37,7 @@ void Layout_Draw(void *);
 }
 struct Ind { char p[0x24]; int n; char q[0x18]; P2 pos; char r[0x10];
     void SetC(LocalColor c) { for (int i = 0; i < n; i++) Layout_SetPartAlpha(this, i, c); } };
-struct S { char p[0x60]; char l60[0x794]; int f7F4; int f7F8[3]; int f804[3]; char q[0x110]; Ind ind; char f980[0x40]; };
+struct S { char p[0x60]; char l60[0x794]; int supportKind; int supportCursor[3]; int supportRow[3]; char q[0x110]; Ind ind; char scrollBar[0x40]; };
 extern "C" { void BattleHud_DrawSkillList(S *); void BattleHud_DrawItemList(S *); }
 inline int Clamp(int v, const int &lo, const int &hi) { return v < lo ? lo : hi < v ? hi : v; }
 extern "C" void BattleHud_DrawSupport(S *s)
@@ -51,7 +51,7 @@ extern "C" void BattleHud_DrawSupport(S *s)
     Layout_ShowPartNamed(s->l60, s_mst_mpgage, false);
     Layout_ShowPartNamed(s->l60, s_master_2, false);
     Layout_ShowPartNamed(s->l60, s_mst_mp, false);
-    if (0 == s->f7F4)
+    if (0 == s->supportKind)
     {
         Node *nd = 0;
         Battle*b = 0;
@@ -81,7 +81,7 @@ extern "C" void BattleHud_DrawSupport(S *s)
         Layout_GetPartPos(s->l60, Layout_FindPart(s->l60, s_list_font), &p90);
         for (int i = 0; n > i; z++)
         {
-            int top = s->f7F8[s->f7F4] - s->f804[s->f7F4];
+            int top = s->supportCursor[s->supportKind] - s->supportRow[s->supportKind];
             int id = -1;
             if (a)
                 id = Chara_GetSkill(me, top + z, 1, 0);
@@ -90,7 +90,7 @@ extern "C" void BattleHud_DrawSupport(S *s)
             int col = (c.a << 24) | 0xF0F0F0, col2 = (c.a << 24) | 0xFFFFFF;
             int hp = BattleUnit_Mp(0);
             int cost = Skill_GetMpCost(id, me, false);
-            if (s->f804[s->f7F4] == i)
+            if (s->supportRow[s->supportKind] == i)
                 col = (c.a << 24) | 0x48300D;
             if (hp - cost < 0)
                 col = (c.a << 24) | 0x6464E1;
@@ -101,7 +101,7 @@ extern "C" void BattleHud_DrawSupport(S *s)
                     col = col2;
                 }
             BattleHud_DrawSprite(p60.x, p60.y + (float)(i * 21), 1.0f, 1.0f, 0.0f, col, 0, 0, 0x1090020, 0, 15, true, true);
-            BattleHud_DrawSkillRow((int)p80.x, (int)p80.y, (int)p90.x, (int)p90.y, (int)p70.x, (int)p70.y, id, col, i, me, s->f804[s->f7F4] == i, col2);
+            BattleHud_DrawSkillRow((int)p80.x, (int)p80.y, (int)p90.x, (int)p90.y, (int)p70.x, (int)p70.y, id, col, i, me, s->supportRow[s->supportKind] == i, col2);
             i++;
             empty = false;
         }
@@ -113,11 +113,11 @@ extern "C" void BattleHud_DrawSupport(S *s)
         }
     }
     else
-        if (s->f7F4 == 1)
+        if (s->supportKind == 1)
             BattleHud_DrawSkillList(s);
         else
             BattleHud_DrawItemList(s);
-    if (BattleHud_CountSupport(s->f7F4) <= 0)
+    if (BattleHud_CountSupport(s->supportKind) <= 0)
     {
         P3 w(0.0f, 0.0f, 0.0f);
         LocalColor d;
@@ -128,21 +128,21 @@ extern "C" void BattleHud_DrawSupport(S *s)
     {
         P2 cur(0.0f, 0.0f);
         Layout_GetPartPos(s->l60, Layout_FindPart(s->l60, s_csr), &cur);
-        cur.y += (float)(s->f804[s->f7F4] * 21);
+        cur.y += (float)(s->supportRow[s->supportKind] * 21);
         s->ind.SetC(c);
         s->ind.pos = cur;
     }
     MenuIndicator_Draw(&s->ind);
-    if ((s->f7F4 == 0 || s->f7F4 == 2) && BattleHud_CountSupport(s->f7F4) >= 1)
+    if ((s->supportKind == 0 || s->supportKind == 2) && BattleHud_CountSupport(s->supportKind) >= 1)
     {
         P3 w(0.0f, 0.0f, 0.0f);
         LocalColor d;
         Layout_ReadPartPosColor(s->l60, 4, &w, &d);
-        ScrollBar_SetAlpha(s->f980, d.a);
+        ScrollBar_SetAlpha(s->scrollBar, d.a);
         P2 q(0.0f, 0.0f);
         Layout_GetPartPos(s->l60, Layout_FindPart(s->l60, s_shar_32x32_02), &q);
-        ScrollBar_SetPos(s->f980, &q);
-        ScrollBar_Draw(s->f980);
+        ScrollBar_SetPos(s->scrollBar, &q);
+        ScrollBar_Draw(s->scrollBar);
     }
     Layout_Draw(s->l60);
 }

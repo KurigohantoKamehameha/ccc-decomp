@@ -3,7 +3,7 @@
 #include "game/save.h"
 struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
 
-struct Cam { char p00[0x48]; int f48; char p4C[0x24]; V f70, f80; char p90[0x290]; int f320; char p324[0xC]; V f330, f340; char p350[0x34]; float f384; char p388[8]; float f390, f394, f398, f39C, f3A0, f3A4; char p3A8[0x14]; int f3BC; char p3C0[0x10]; int f3D0, f3D4; const float &H() const { return f39C; } float F398() const { return f398; } };
+struct Cam { char p00[0x48]; int f48; char p4C[0x24]; V f70, f80; char p90[0x290]; int mode; char p324[0xC]; V target, f340; char p350[0x34]; float f384; char p388[8]; float f390, f394, f398, f39C, f3A0, f3A4; char p3A8[0x14]; int actorKind; char p3C0[0x10]; int pathId, f3D4; const float &H() const { return f39C; } float F398() const { return f398; } };
 struct Pd { char pad0[0x3C]; int f3C; char pad40[0x4]; int f44; };
 struct Tm { char pad0[0xC]; float fC; };
 extern "C" { void Vfpu_Vec3Sub(V *, const V *, const V *); void Vfpu_Vec3Add(V *, const V *, const V *); void Vfpu_Vec3Scale(V *, const V *, float); void Vfpu_Vec3Normalize(V *, const V *); float Vfpu_Sqrtf(float);
@@ -25,17 +25,17 @@ inline unsigned char Off(int v) { int r = 0; if (v == 0 || v == 1) r = true; ret
 extern "C" void GameCamera_UpdateFollow(Cam *cam)
 {
     float k = cam->f3A4;
-    Actor *a = Actor_FindByKind(cam->f3BC);
+    Actor *a = Actor_FindByKind(cam->actorKind);
     V n;
     if (a) {
         V pos, best, from, pts[2], hit;
         int cnt;
         V eye, at;
-        if (cam->f320 != 0xD)
+        if (cam->mode != 0xD)
             Actor_GetPos(a, &pos);
         else {
             Actor_GetPos(a, &from);
-            float *p = Field_GetPoint(cam->f3D0, &cnt);
+            float *p = Field_GetPoint(cam->pathId, &cnt);
             if (p) {
                 float best_d = 999999.9f;
                 int m = 0;
@@ -66,7 +66,7 @@ extern "C" void GameCamera_UpdateFollow(Cam *cam)
             ((Fv *)&pos)->v[1] = from.y;
         }
         float yaw = Actor_GetYaw(a);
-        if (cam->f320 != 0xF && !(Event_IsActive() | g_GameState.f0)) {
+        if (cam->mode != 0xF && !(Event_IsActive() | g_GameState.f0)) {
             int dir = 1;
             if (g_Save.config.f50)
                 dir = -1;
@@ -163,7 +163,7 @@ extern "C" void GameCamera_UpdateFollow(Cam *cam)
                 float t = 1.0f - Len(df) / cam->f394;
                 if (t < z)
                     t = z;
-                if (cam->f320 != 0xD) {
+                if (cam->mode != 0xD) {
                     float u = t * 0.3f;
                     eye.y += u;
                     at.y += u;
@@ -190,6 +190,6 @@ extern "C" void GameCamera_UpdateFollow(Cam *cam)
         Add(n, cam->f80, (at - cam->f80) * k);
         at = n;
         cam->f340 = eye;
-        cam->f330 = at;
+        cam->target = at;
     }
 }

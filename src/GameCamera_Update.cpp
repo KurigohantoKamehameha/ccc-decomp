@@ -9,7 +9,7 @@ inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 inline V operator-(const V &a, const V &b) { V o; V r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); return o; }
 inline V operator+(const V &a, const V &b) { V o; V r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); return o; }
 inline V operator*(const V &a, float k) { V o; V r; Vfpu_Vec3Scale(&r, &a, k); Copy(o, r); return o; }
-struct Cam { char p00[0x48]; int f48; char p4C[4]; char f50[0x14]; float f64; char p68[8]; V f70, f80; char p90[0x10]; float fA0; char pA4[0x27C]; int kind; char p324[0xC]; V f330, f340; char p350[0x88]; int f3D8; char p3DC[0x104]; V f4E0, f4F0; char p500[0x58]; float f558; void *f55C; unsigned char f560, f561; char p562[0xE]; char f570[0x10]; float f580, f584;
+struct Cam { char p00[0x48]; int flags; char p4C[4]; char camera[0x14]; float f64; char p68[8]; V f70, f80; char p90[0x10]; float fA0; char pA4[0x27C]; int kind; char p324[0xC]; V f330, f340; char p350[0x88]; int f3D8; char p3DC[0x104]; V shakeEye, shakeTarget; char p500[0x58]; float camAnimTime; void *camAnim; unsigned char camAnimPaused, f561; char p562[0xE]; char moveTarget[0x10]; float moveYaw, moveScale;
     V At() const { return f330; } V Eye() const { return f340; } void PutAt(V *r) const { r->x = f330.x; r->y = f330.y; r->z = f330.z; } void PutEye(V *r) const { r->x = f340.x; r->y = f340.y; r->z = f340.z; }
     void SetEye(V &t, const V *v) { if (v) t = *v; f340 = t; } void SetAt(V &t, const V *v) { if (v) t = *v; f330 = t; } };
 extern "C" {
@@ -34,9 +34,9 @@ void GameCamera_Update(Cam *cam)
     case 11: GameCamera_UpdateKeyMove(cam); break;
     case 12: {
 
-        if (cam->f55C && !cam->f560) {
-            cam->f558 += cam->f584;
-            CamAnim_Apply(cam->f55C, cam->f50, &cam->f558, cam->f570, cam->f580, cam->f561);
+        if (cam->camAnim && !cam->camAnimPaused) {
+            cam->camAnimTime += cam->moveScale;
+            CamAnim_Apply(cam->camAnim, cam->camera, &cam->camAnimTime, cam->moveTarget, cam->moveYaw, cam->f561);
         }
         g_Camera->SetEye(t, &cam->f70);
         g_Camera->SetAt(t, &cam->f80);
@@ -49,13 +49,13 @@ void GameCamera_Update(Cam *cam)
     case 10: GameCamera_ApplyViewport(cam, 0); break;
     }
     if (upd) {
-        Copy(u, cam->f340); cam->f4E0 = u;
-        cam->PutAt(&u); cam->f4F0 = u;
+        Copy(u, cam->f340); cam->shakeEye = u;
+        cam->PutAt(&u); cam->shakeTarget = u;
     }
     GameCamera_UpdateShake(cam);
     GameCamera_StepRoll(cam);
     GameCamera_StepFov(cam);
     GameCamera_ApplyToCamera(cam);
-    if (++cam->f3D8 >= 4) cam->f48 &= ~0x100;
+    if (++cam->f3D8 >= 4) cam->flags &= ~0x100;
 }
 }

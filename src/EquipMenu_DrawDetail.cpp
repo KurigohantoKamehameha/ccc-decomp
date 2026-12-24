@@ -8,7 +8,7 @@ struct Surface { P2 pos; char p[0x10]; int col; int f24, f28, f2C, f30, f34, f38
 
 struct Texts { const char *a, *b, *c; Texts() { a = 0; b = 0; c = 0; } };
 struct Cur { int id; int Id() const { const Cur *t = this; return t->id; } Cur Cp() const { return *this; } };
-struct S { char p[0x50]; char l50[0x330]; Surface s380[2]; char q[0x3C0]; Surface s7E0[2]; char r[0x80]; Cur f900[1]; char t[0x1EC]; int fAF0; int CurId() { Cur *t = f900; int k = 0; return t[k].id; } Cur &Cu() { return f900[0]; } Surface *P(int i) { Surface *q = s380; return q + i; } };
+struct S { char p[0x50]; char l50[0x330]; Surface s380[2]; char q[0x3C0]; Surface s7E0[2]; char r[0x80]; Cur f900[1]; char t[0x1EC]; int helpTab; int CurId() { Cur *t = f900; int k = 0; return t[k].id; } Cur &Cu() { return f900[0]; } Surface *P(int i) { Surface *q = s380; return q + i; } };
 extern "C" {
 int Equip_ListOwned(EquipEntry *, int, int);
 const char *Equip_GetSkillName(EquipParam *);
@@ -43,10 +43,10 @@ extern "C" void EquipMenu_DrawDetail(S *s, EquipParam *it)
     int n = Equip_ListOwned(slots, 5, s->f900[0].Id());
     const char *text = Equip_GetSkillName(it);
     const char *mp = Command_FormatBoostMp(it);
-    if (n <= 0 || (!text && !mp && s->fAF0 == 0))
+    if (n <= 0 || (!text && !mp && s->helpTab == 0))
         ok = 0;
     int a = -1, b = -1;
-    Equip_GetSkillIcons(it, s->fAF0, &a, &b);
+    Equip_GetSkillIcons(it, s->helpTab, &a, &b);
     Surface_SetResource(&s->s7E0[0], a);
     Surface_SetResource(&s->s7E0[1], b);
     if (ok) {
@@ -55,12 +55,12 @@ extern "C" void EquipMenu_DrawDetail(S *s, EquipParam *it)
             p->f34 &= ~g_SurfaceHidden;
         }
         int c = -1, d = -1;
-        Equip_GetEffectIcons(it, s->fAF0, &c, &d);
+        Equip_GetEffectIcons(it, s->helpTab, &c, &d);
         Surface_SetResource(&s->s380[0], c);
         Surface_SetResource(&s->s380[1], d);
-        if (s->fAF0 == 0) {
+        if (s->helpTab == 0) {
             int e = -1, f = -1;
-            Equip_GetEffectIcons(it, s->fAF0, &e, &f);
+            Equip_GetEffectIcons(it, s->helpTab, &e, &f);
             P2 pos(-8.0f, 0.0f);
             Texts t;
             Equip_FormatEffectText(it, &t.a, &t.b, &t.c);
@@ -79,7 +79,7 @@ extern "C" void EquipMenu_DrawDetail(S *s, EquipParam *it)
             pos.y += 21.0f;
             Layout_DrawTextNamed(s->l50, g_EquipMenuFont04Part, &g_LayoutTextScale, t2, &pos, 16, 3, -1, false);
         }
-        if (s->fAF0 == 0 && text) {
+        if (s->helpTab == 0 && text) {
             Layout_ShowPart(s->l50, 0x2A, true);
             int v = Equip_GetSkillData08(it);
             P2 pos(0.0f, 0.0f);

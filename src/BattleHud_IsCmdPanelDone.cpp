@@ -6,12 +6,12 @@ typedef struct S1 S1;
 struct S1
 {
   char pad0[0x740];
-  int f740;
+  int cmdPanelKind;
 };
 extern int Layout_IsMotionStop(void *, int, int);
 inline int inline_fn(S1 *arg0)
 {
-  return arg0->f740;
+  return arg0->cmdPanelKind;
 }
 
 extern int BattleHud_IsCmdPanelDone(S1 *p0)
