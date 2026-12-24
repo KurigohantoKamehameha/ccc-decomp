@@ -5608,6 +5608,7 @@ src/cri/crifsioutil_UnregisterCallbacks.c	08979E58	GCC 3.3.3 PSP build (tools/gc
 src/cri/func_0896DDD4.c	0896DDD4	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/cri/func_0896DF80.c	0896DF80	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/cri/func_0896E1CC.c	0896E1CC	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
+src/cri/func_0896E1EC.c	0896E1EC	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -fforce-addr
 src/cri/func_0896E498.cpp	0896E498	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/cri/func_0896E4EC.c	0896E4EC	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/cri/func_0896E5AC.c	0896E5AC	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
@@ -5783,6 +5784,7 @@ src/cri/func_08976310.c	08976310	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi
 src/cri/func_089763C0.c	089763C0	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/cri/func_0897642C.c	0897642C	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/cri/func_089765B8.c	089765B8	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
+src/cri/func_089766A8.c	089766A8	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -fpsp-stack-align16 -fforce-addr -fpsp-store-order
 src/cri/func_089768B0.c	089768B0	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/cri/func_089769B8.cpp	089769B8	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/cri/func_089769D0.c	089769D0	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
