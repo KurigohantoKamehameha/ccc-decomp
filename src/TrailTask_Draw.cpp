@@ -5,7 +5,6 @@
 extern "C" {
 #endif
 extern int **g_RenderQueue;
-extern int D_FF9B9B9B;
 extern int TrailStrip_DrawNow;
 
 void TrailTask_Draw(int arg0)
@@ -16,7 +15,7 @@ void TrailTask_Draw(int arg0)
     RenderQueue_Select(1);
     temp_a2 = *g_RenderQueue;
     (*(int *)((char *)temp_a2 + 0)) = 0x1C;
-    (*(int **)((char *)temp_a2 + 4)) = &D_FF9B9B9B;
+    (*(int **)((char *)temp_a2 + 4)) = (int *)0xFF9B9B9B;
     *g_RenderQueue += 2;
     **g_RenderQueue = 0;
     temp_a0 = *g_RenderQueue;

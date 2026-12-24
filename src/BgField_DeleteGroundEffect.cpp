@@ -2,11 +2,10 @@
 #include "game/effect_funcs.h"
 #include "game/field_effect_funcs.h"
 
-extern "C" char D_22C300B[];
 
 void BgField_DeleteGroundEffect(BgField *bgField)
 {
-    int r0 = FieldEffect_FindById((int)(&D_22C300B));
+    int r0 = FieldEffect_FindById(0x22C300B);
     if (r0 == 0) {
         return;
     }

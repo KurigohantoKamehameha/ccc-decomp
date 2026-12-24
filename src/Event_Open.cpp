@@ -2,16 +2,14 @@
 #include "game/event_funcs.h"
 #include "game/field_effect_funcs.h"
 #include "game/mem_funcs.h"
-extern "C" char D_11F4004[];
-extern "C" char D_11F4005[];
 struct T;
 extern "C" struct T *g_Event;
 
 void Event_Open(int a)
 {
     ActorMgr_DeleteStepEffects();
-    FieldEffect_DeleteById((int)D_11F4004);
-    FieldEffect_DeleteById((int)D_11F4005);
+    FieldEffect_DeleteById(0x11F4004);
+    FieldEffect_DeleteById(0x11F4005);
     if (!g_Event) {
         struct T *r = 0;
         struct T *p = (struct T *)Mem_New(0x1D0);

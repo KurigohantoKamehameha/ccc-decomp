@@ -4,7 +4,6 @@
 
 extern "C" {
 extern void *g_BattleFadeEffect;
-extern int D_FFFFFF;
 
 void Battle_EndHouguField(Battle *battle)
 {
@@ -28,7 +27,7 @@ void Battle_EndHouguField(Battle *battle)
         *((int *)(((signed char *)g_BattleFadeEffect) + 4)) = 0;
         *((int *)(((signed char *)g_BattleFadeEffect) + 0)) = 5;
         *((int *)(((signed char *)g_BattleFadeEffect) + 8)) = -1;
-        *((int **)(((signed char *)g_BattleFadeEffect) + 0xC)) = &D_FFFFFF;
+        *((int **)(((signed char *)g_BattleFadeEffect) + 0xC)) = (int *)0xFFFFFF;
         *((int *)(((signed char *)g_BattleFadeEffect) + 0x14)) = -1;
     }
 }

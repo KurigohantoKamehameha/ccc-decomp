@@ -14,7 +14,6 @@ typedef struct D {
     MatList *mats;
 } D;
 
-extern int D_FFFFFF;
 int Model_GetVertexFormat(Model *, int, int);
 
 void Model_RelocateMorph(Model *c)
@@ -45,14 +44,14 @@ void Model_RelocateMorph(Model *c)
                 int base = Model_GetVertexFormat(c, item->format, item->type);
                 for (x = 0; item->count > x; x++) {
                     if (src->strip) {
-                        *cmd++ = (base & (int)&D_FFFFFF) | 0x12000000;
+                        *cmd++ = (base & 0xFFFFFF) | 0x12000000;
                         *cmd++ = (0xF & (((unsigned int)src->vertices) >> 24)) << 16 | 0x10000000;
-                        *cmd++ = (((unsigned int)src->vertices) & (int)&D_FFFFFF) | 0x1000000;
+                        *cmd++ = (((unsigned int)src->vertices) & 0xFFFFFF) | 0x1000000;
                         *cmd++ = src->count | 0x4040000;
                     } else {
-                        *cmd++ = 0x12000000 | (base & (int)&D_FFFFFF);
+                        *cmd++ = 0x12000000 | (base & 0xFFFFFF);
                         *cmd++ = (int)((((unsigned int)src->vertices) >> 24) & 0xF) << (unsigned)16 | 0x10000000;
-                        *cmd++ = (((unsigned int)src->vertices) & (int)&D_FFFFFF) | 0x1000000;
+                        *cmd++ = (((unsigned int)src->vertices) & 0xFFFFFF) | 0x1000000;
                         *cmd++ = src->count | 0x4030000;
                     }
                     src++;

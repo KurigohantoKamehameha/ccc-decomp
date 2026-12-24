@@ -3,7 +3,6 @@
 #include "game/tex_bank_funcs.h"
 
 extern "C" {
-extern char D_FFFFFF[];
 extern unsigned int g_SurfaceHidden;
 
 typedef struct Spr {
@@ -61,7 +60,7 @@ void EventRes_AddPicture(EventRes *eventRes, char *path, int x)
         v.x = 0.0f;
         v.y = 0.0f;
         s->pos = v;
-        s->u.k.c = (int)D_FFFFFF;
+        s->u.k.c = 0xFFFFFF;
         s->u.color = -1;
         s->priority = 0;
         s->enabled = 1;

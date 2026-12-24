@@ -51,7 +51,6 @@ typedef struct Ctx {
 } Ctx;
 struct Save;
 extern struct Save g_Save;
-extern char D_67418[];
 void SaveData_FormatSfo(Ctx *, Param *);
 void *SaveData_LoadIconFile(Ctx *, int, int *);
 
@@ -59,7 +58,7 @@ void SaveDialog_SetupSave(SaveDialog *saveDialog, Param *p)
 {
     Ctx *c = (Ctx *)saveDialog;
     p->mode = 5;
-    sceVfpuMemcpy((unsigned int *)c->info->data, (const unsigned int *)&g_Save, (int)D_67418);
+    sceVfpuMemcpy((unsigned int *)c->info->data, (const unsigned int *)&g_Save, 0x67418);
     SaveData_FormatSfo(c, p);
     sceVfpuMemset((unsigned char *)&c->data, 0, sizeof(Data));
     c->data.buf = SaveData_LoadIconFile(c, 2, &c->dataSize);

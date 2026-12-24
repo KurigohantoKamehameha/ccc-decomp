@@ -14,7 +14,6 @@ struct S {
 };
 
 extern "C" void __vec_new(void *, int, int, void (*)(void *));
-extern "C" char D_2580001[];
 
 extern "C" GalleryList *SgList_Ctor(void *s)
 {
@@ -23,7 +22,7 @@ extern "C" GalleryList *SgList_Ctor(void *s)
     for (int i = 0; i < 9; i++) {
         ((S *)s)->f90[i] = 9;
         ((S *)s)->fB4[i] = 0xC;
-        ((S *)s)->fD8[i] = D_2580001;
+        ((S *)s)->fD8[i] = (void *)0x2580001;
     }
     return (GalleryList *)((S *)s);
 }

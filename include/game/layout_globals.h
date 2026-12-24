@@ -1,0 +1,29 @@
+#ifndef GAME_LAYOUT_GLOBALS_H
+#define GAME_LAYOUT_GLOBALS_H
+
+#include "game/vec.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern void *g_LayoutCamera;
+extern Mat44A g_LayoutCameraMatrix;
+extern unsigned int g_LayoutFadeActive;
+extern unsigned int g_LayoutFadedOut;
+extern unsigned int g_LayoutFadingOut;
+extern unsigned int g_LayoutHidden;
+extern float g_LayoutTextOffsetY;
+extern Vec2 g_LayoutTextScale;
+extern unsigned int g_PartOffset;
+extern unsigned int g_PartOverrideColor;
+extern unsigned int g_PartOverrideRgb;
+extern unsigned int g_PartPulse;
+extern Vec3A g_ScreenCenter;
+extern unsigned int D_08A2933C;
+extern const char *D_08A29364;
+extern unsigned int D_08A29368;
+#ifdef __cplusplus
+}
+#endif
+
+#endif

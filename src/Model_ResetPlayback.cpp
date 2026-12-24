@@ -1,7 +1,6 @@
 #include "game/model_funcs.h"
 
 extern "C" {
-extern int D_FF9B9B9B;
 
 void Model_ResetPlayback(void *arg0)
 {
@@ -17,7 +16,7 @@ void Model_ResetPlayback(void *arg0)
         *((signed char *)(((signed char *)arg0) + 0x1C3)) = 0;
         *((float *)(((signed char *)arg0) + 0x128)) = 0.0f;
         *((float *)(((signed char *)arg0) + 0x12C)) = 0.0f;
-        *((int **)(((signed char *)arg0) + 0x1E0)) = &D_FF9B9B9B;
+        *((int **)(((signed char *)arg0) + 0x1E0)) = (int *)0xFF9B9B9B;
         new_var = 0xFF;
         *((signed char *)(((signed char *)arg0) + 0x144)) = new_var;
         *((int *)(((signed char *)arg0) + 0)) = (int)((*((int *)(((signed char *)arg0) + 0))) | 0x40);

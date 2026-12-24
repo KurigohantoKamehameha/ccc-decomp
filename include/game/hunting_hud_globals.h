@@ -1,0 +1,16 @@
+#ifndef GAME_HUNTING_HUD_GLOBALS_H
+#define GAME_HUNTING_HUD_GLOBALS_H
+
+typedef struct HuntingHud HuntingHud;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern HuntingHud *g_HuntingHud;
+extern int D_089BBFF0[];
+extern int D_089BBFF4[];
+#ifdef __cplusplus
+}
+#endif
+
+#endif

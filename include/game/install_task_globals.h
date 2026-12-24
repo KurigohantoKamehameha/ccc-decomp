@@ -1,0 +1,14 @@
+#ifndef GAME_INSTALL_TASK_GLOBALS_H
+#define GAME_INSTALL_TASK_GLOBALS_H
+
+typedef struct InstallTask InstallTask;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern InstallTask *g_InstallTask;
+#ifdef __cplusplus
+}
+#endif
+
+#endif

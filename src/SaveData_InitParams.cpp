@@ -13,7 +13,6 @@ extern int D_08A1D084;
 extern int D_08A1D090;
 extern int *D_08A29A50;
 extern int g_SystemDialog;
-extern int D_67418;
 
 void SaveData_InitParams(int *saveDialog, void *arg1)
 {
@@ -26,8 +25,8 @@ void SaveData_InitParams(int *saveDialog, void *arg1)
     (*(int **)((char *)arg1 + 0x60)) = &D_08A1C858;
     strcpy(((void *)((signed char *)arg1 + 0x64)), &D_08A1D090);
     (*(int *)((char *)arg1 + 0x74)) = (int)*saveDialog;
-    (*(int **)((char *)arg1 + 0x78)) = &D_67418;
-    (*(int **)((char *)arg1 + 0x7C)) = &D_67418;
+    (*(int **)((char *)arg1 + 0x78)) = (int *)0x67418;
+    (*(int **)((char *)arg1 + 0x7C)) = (int *)0x67418;
     strcpy(((void *)((signed char *)arg1 + 0x80)), D_08A29A50);
     (*(signed char *)((char *)arg1 + 0x580)) = 8;
     memcpy(((void *)((signed char *)arg1 + 0x5DC)), &D_08A1C838, 0x10);

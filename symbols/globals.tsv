@@ -1,0 +1,69 @@
+g_RootTask	Task *	task
+g_FieldObjLists	FieldObjList *[4]	field_obj
+g_LayoutTextScale	Vec2	layout
+g_LayoutHidden	unsigned int	layout
+g_SurfaceHidden	unsigned int	surface
+g_EffectSlots	EffectSlot[36]	
+g_SkillDataTbl	unsigned char *	skill_data
+g_DefaultTextSize	float	text
+g_DigitWidth	float	text
+g_SmallDigitWidth	float	text
+g_RenderQueue	char **	render_queue
+g_EffectContext	EffectView	effect_context
+g_ShopFiles	ShopFiles	shop
+g_SgFiles	SgFiles	sg
+g_AreaShapeList	DListNode	area_shape
+g_BattleFadeEffect	Effect *	battle_fade
+g_ArrayHeaderSize	int	mem
+g_CameraParams	CameraParams *	camera
+g_EquipTable	EquipTable *	equip
+g_ItemTable	ItemTable *	item
+g_TreasureTable	TreasureEntry *	treasure
+g_BattleBgmTable	BattleBgmEntry *	battle_bgm
+g_CharaFlagTbl	CharaFlagEntry *	chara_flag
+g_SeTable	SoundEffect[849]	se
+g_DungeonIcons	DungeonIcon[36]	dungeon_icon
+g_DungeonIconsEx	DungeonIcon[4]	dungeon_icon
+g_ServantSkillTables	SkillTable *[26]	servant_skill
+g_BustNames	BustName[]	bust_tex
+g_BattleMem	BattleMem	battle_mem
+g_InfoMatrixFiles	InfoMatrixFiles	info_matrix
+g_LevelSoundBanks	SoundBankList	level
+g_LevelEffects	FieldPackList	level
+g_ResidentSoundBanks	SoundBankList	field
+g_ResidentEffects	FieldPackList	field
+g_IdentityMatrix	Mat4	mat4
+g_GlyphMap0	GlyphMap	font
+g_GlyphMap1	GlyphMap	font
+g_GlyphMap2	GlyphMap	font
+g_At3OutputBuffers	void *[2]	at3
+g_CharaDataList	DListNode	chara_data
+g_ScreenCenter	Vec3A	layout
+g_TriggerCurrentId		field_trigger
+g_TriggerScriptValue		field_trigger
+g_TriggerScripts		field_trigger
+g_TriggerZone		field_trigger
+g_PropCount		prop_table
+g_HeapsReady	char *	heap
+g_EdramHeapBase		edram
+g_HasResumePoint		save
+g_BattleHelpVisible	unsigned char	battle_hud
+g_BattleHelpMode	int	battle_hud
+g_BattleHelpText		battle_hud
+g_BattleHelpImage		battle_hud
+g_BattleHelpSide		battle_hud
+g_StatusPool		status_menu
+g_FieldSkipNext		field
+g_OptionMenuText	AssetBuffer	
+g_EquipText	AssetBuffer	
+g_ItemMenuText	AssetBuffer	
+g_SaveMenuText	AssetBuffer	
+g_StatusMenuText	AssetBuffer	
+g_InfoMatPopText	AssetBuffer	
+g_OsiokiText	AssetBuffer	
+g_GalleryText	AssetBuffer	
+g_MissionText	AssetBuffer	
+g_SvtSelectText	AssetBuffer	
+g_SgDirText	AssetBuffer	
+g_ProgressText	AssetBuffer	
+g_SkillIconText	AssetBuffer	

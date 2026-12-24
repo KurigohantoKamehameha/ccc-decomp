@@ -67,16 +67,16 @@ def compile_gcc(src, flags, tag):
     if cxx:
         cc1 += 'plus'
     p = subprocess.run([cc1, '-quiet'] + rest.split() + [c, '-o', s],
-                       capture_output=True, text=True, timeout=60)
+                       capture_output=True, text=True, timeout=300)
     if p.returncode != 0 or not os.path.exists(s):
         return None, p.stdout + p.stderr
     fix_lwlr(s)
     q = subprocess.run([os.path.join(GCC_DIR, '1.3.1/bin/psp-as'), s, '-o', o],
-                       capture_output=True, text=True, timeout=60)
+                       capture_output=True, text=True, timeout=300)
     if not os.path.exists(o) and 'unrecognized opcode' in q.stdout + q.stderr:
         # psp-as 1.3.1 lacks some VFPU instructions (vsync2); SNC's assembler has them
         q = subprocess.run([WIBO, os.path.join(os.path.dirname(SNC), 'pspas.exe'), '--undef-as-extern', s, '-o', o],
-                           capture_output=True, text=True, timeout=60, cwd=WORK, env=dict(os.environ, TMPDIR=WORK, TMP=WORK, TEMP=WORK))
+                           capture_output=True, text=True, timeout=300, cwd=WORK, env=dict(os.environ, TMPDIR=WORK, TMP=WORK, TEMP=WORK))
     if not os.path.exists(o):
         return None, (q.stdout + q.stderr)[-600:]
     return o, p.stdout + p.stderr
@@ -92,7 +92,7 @@ def compile_src(src, flags, tag):
     if os.path.exists(o):
         os.remove(o)
     p = subprocess.run([WIBO, SNC] + flags.split() + ['-c', c, '-o', o],
-                       capture_output=True, text=True, timeout=60, cwd=WORK, env=dict(os.environ, TMPDIR=WORK, TMP=WORK, TEMP=WORK))
+                       capture_output=True, text=True, timeout=300, cwd=WORK, env=dict(os.environ, TMPDIR=WORK, TMP=WORK, TEMP=WORK))
     if not os.path.exists(o):
         return None, p.stdout + p.stderr
     return o, p.stdout + p.stderr

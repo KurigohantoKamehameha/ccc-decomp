@@ -6,12 +6,11 @@
 
 extern "C" {
 extern int g_Save;
-extern int D_67410;
 
 void Save_Reset(void)
 {
     int new_var;
-    memset(&g_Save, 0, (unsigned int)&D_67410);
+    memset(&g_Save, 0, 0x67410);
     Config_SetDefaults();
     *((int *)(((signed char *)(&g_Save)) + 0x7C)) = 1;
     *((int *)(((signed char *)(&g_Save)) + 0x6C)) = -1;

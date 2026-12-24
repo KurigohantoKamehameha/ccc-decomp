@@ -54,7 +54,7 @@ def main():
             if p in rows and readability.is_game(p, rows[p][0])]
     adopt_vectors.start()
     count = {}
-    with ProcessPoolExecutor(8, mp_context=mp.get_context('fork'), initializer=adopt_vectors.start) as ex:
+    with ProcessPoolExecutor(int(os.environ.get('JOBS', 8)), mp_context=mp.get_context('fork'), initializer=adopt_vectors.start) as ex:
         for path, state, why in ex.map(work, jobs, chunksize=4):
             count[state] = count.get(state, 0) + 1
             if state in ('miss', 'error', 'open'):

@@ -1,0 +1,19 @@
+#ifndef GAME_OSIOKI_GLOBALS_H
+#define GAME_OSIOKI_GLOBALS_H
+
+#include "game/asset_buffer.h"
+
+typedef struct Osioki Osioki;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern Osioki *g_Osioki;
+extern int g_OsiokiChoice;
+extern int g_OsiokiHp;
+extern AssetBuffer g_OsiokiText;
+#ifdef __cplusplus
+}
+#endif
+
+#endif

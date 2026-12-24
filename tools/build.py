@@ -28,7 +28,7 @@ def main():
         objs.append(o)
         if not os.path.exists(o) or os.path.getmtime(o) < os.path.getmtime(s):
             jobs.append(AS + [s, '-o', o])
-    with ThreadPoolExecutor() as ex:
+    with ThreadPoolExecutor(int(os.environ.get("JOBS", 0)) or None) as ex:
         list(ex.map(run, jobs))
     undef = [a for a in ('linker/undefined_syms_auto.txt', 'linker/undefined_funcs_auto.txt') if os.path.exists(a)]
     ld = [LD, '-EL', '-T', 'linker/fate_main.ld', '-Map', 'build/fate_main.map', '--no-check-sections', '-o', 'build/fate_main.elf']

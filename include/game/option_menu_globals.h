@@ -1,0 +1,19 @@
+#ifndef GAME_OPTION_MENU_GLOBALS_H
+#define GAME_OPTION_MENU_GLOBALS_H
+
+#include "game/asset_buffer.h"
+
+typedef struct OptionMenu OptionMenu;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern OptionMenu *g_OptionMenu;
+extern const char *g_OptionMenuOptCsr01Part;
+extern const char *g_OptionMenuOptCsr02Part;
+extern AssetBuffer g_OptionMenuText;
+#ifdef __cplusplus
+}
+#endif
+
+#endif

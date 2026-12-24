@@ -1,0 +1,17 @@
+#ifndef GAME_INFO_MAT_POP_GLOBALS_H
+#define GAME_INFO_MAT_POP_GLOBALS_H
+
+#include "game/asset_buffer.h"
+
+typedef struct InfoMatPop InfoMatPop;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern InfoMatPop *g_InfoMatPop;
+extern AssetBuffer g_InfoMatPopText;
+#ifdef __cplusplus
+}
+#endif
+
+#endif

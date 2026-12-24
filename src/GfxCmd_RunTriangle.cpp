@@ -3,7 +3,6 @@
 #include "game/gfx_funcs.h"
 #include "game/psp_funcs.h"
 
-extern "C" char D_80019F[];
 
 int GfxCmd_RunTriangle(GfxPolyCmd *gfxPolyCmd)
 {
@@ -15,7 +14,7 @@ int GfxCmd_RunTriangle(GfxPolyCmd *gfxPolyCmd)
     if (!(gfxPolyCmd->texture != 0x10000)) {
         sceGuTexFunc(0, 0);
     }
-    sceGuDrawArray(0x4, (&D_80019F), 0x3, 0, (const void *)(*(int *)&gfxPolyCmd->vertices));
+    sceGuDrawArray(0x4, (void *)(0x80019F), 0x3, 0, (const void *)(*(int *)&gfxPolyCmd->vertices));
     if (!(gfxPolyCmd->texture != 0x10000)) {
         sceGuTexFunc(0, 0x1);
     }

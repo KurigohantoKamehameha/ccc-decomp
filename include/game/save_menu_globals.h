@@ -1,0 +1,17 @@
+#ifndef GAME_SAVE_MENU_GLOBALS_H
+#define GAME_SAVE_MENU_GLOBALS_H
+
+#include "game/asset_buffer.h"
+
+typedef struct SaveMenu SaveMenu;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern SaveMenu *g_SaveMenu;
+extern AssetBuffer g_SaveMenuText;
+#ifdef __cplusplus
+}
+#endif
+
+#endif

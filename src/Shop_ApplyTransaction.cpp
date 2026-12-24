@@ -7,7 +7,6 @@
 #include "game/var_funcs.h"
 
 extern "C" {
-extern int D_7FFFFFFE;
 }
 
 void Shop_ApplyTransaction(ShopSlot *slot)
@@ -16,7 +15,7 @@ void Shop_ApplyTransaction(ShopSlot *slot)
         int change = slot->money - g_Save.money;
         Money_Add(change);
         Inventory_Add(slot->category, slot->id, slot->count);
-        Var_AddClamp(0x50, abs(change), 0, (int)&D_7FFFFFFE);
+        Var_AddClamp(0x50, abs(change), 0, 0x7FFFFFFE);
         slot->category = -1;
         slot->id = -1;
         slot->count = 0;
