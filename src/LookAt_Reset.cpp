@@ -17,11 +17,11 @@ void LookAt_Reset(ActorMotion *arg0) {
 
     temp_f13 = arg0->offset.x;
     temp_f14 = arg0->offset.y;
-    arg0->x.f0 = temp_f13;
-    arg0->x.value = temp_f13;
+    arg0->x.origin = temp_f13;
+    arg0->x.goal = temp_f13;
     arg0->x.current = 0.0f;
-    arg0->y.f0 = temp_f14;
-    arg0->y.value = temp_f14;
+    arg0->y.origin = temp_f14;
+    arg0->y.goal = temp_f14;
     arg0->y.current = 0.0f;
     LookAt_SetRange(arg0, 3.0f);
     LookAt_SetMode(arg0, -1);

@@ -10,23 +10,44 @@ typedef struct {
     unsigned int words[2];
 } CharaPackBlock;
 
+typedef struct CharaPackInfo {
+    void *data;
+    void *obj;
+    char name[32];
+    char alias[32];
+    int role;
+    char pad4C[4];
+    CharaPackVector position;
+    CharaPackVector rotation;
+    int state;
+    int side;
+    int id;
+    int secondaryId;
+    int linkId;
+    int f84;
+    int costume;
+    int variant;
+    int f90;
+    int spawn;
+    int f98;
+    int battleEnemyId;
+    int fA0;
+    int fA4;
+    unsigned char player;
+    unsigned char quiet;
+    unsigned char force;
+    unsigned char ready;
+    unsigned char positionDirty;
+    unsigned char rotationDirty;
+    unsigned char immediate;
+    unsigned char fAF;
+    unsigned char altData;
+    unsigned char async;
+    char padB2[0xE];
+} CharaPackInfo;
+
 typedef union {
-    struct {
-        void *data;
-        void *obj;
-        char name[32];
-        char alias[32];
-        char pad48[8];
-        CharaPackVector position;
-        CharaPackVector rotation;
-        char pad70[8];
-        int id;
-        int secondaryId;
-        char pad80[0xAB - 0x80];
-        unsigned char ready;
-        unsigned char positionDirty;
-        unsigned char rotationDirty;
-    } fields;
+    CharaPackInfo fields;
     CharaPackBlock blocks[24];
 } CharaPackEntry;
 

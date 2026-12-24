@@ -1,2 +1,3 @@
-struct S { char pad[0x200]; int v; };
-extern "C" int CharaAssets_GetPlayerId(S* s){ return s->v; }
+#include "game/character_assets.h"
+
+extern "C" int CharaAssets_GetPlayerId(CharacterAssets* s){ return s->playerId; }

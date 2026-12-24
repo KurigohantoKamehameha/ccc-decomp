@@ -1,7 +1,7 @@
 #ifndef GAME_CHARACTER_ASSETS_H
 #define GAME_CHARACTER_ASSETS_H
 
-typedef struct {
+typedef struct CharacterAssets {
     char playerPack[128];
     char playerTexture[128];
     char partnerPack[128];

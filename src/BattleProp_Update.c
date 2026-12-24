@@ -1,3 +1,5 @@
+#include "game/battle_prop.h"
+
 typedef struct {
     char *items;
     char pad[0x490];
@@ -6,36 +8,31 @@ typedef struct {
 typedef struct {
     int f0, f4, count;
 } List;
-typedef struct {
-    Info *info;
-    List *list;
-    int index;
-    unsigned char active;
-} State;
-extern void Model_Update(void *), BattleProp_ResetMotion(State *), BattleProp_PlayNextMotion(State *, int, void *);
+
+extern void Model_Update(void *), BattleProp_ResetMotion(BattleProp *), BattleProp_PlayNextMotion(BattleProp *, int, void *);
 extern int Model_IsMotionDone(void *);
-void BattleProp_Update(State *s)
+void BattleProp_Update(BattleProp *s)
 {
-    Info *info = s->info;
+    Info *info = s->model;
     if (info) {
         int i = 0, offset = 0;
         for (; i < info->count; ++i, offset += 0x240) {
             void *item = info->items + offset;
             if (item) {
                 Model_Update(item);
-                info = s->info;
+                info = s->model;
             }
         }
-        if (s->list && s->index >= 0 && Model_IsMotionDone(info->items)) {
-            int next = s->index + 1;
-            int count = s->list->count;
-            s->index = next;
+        if (s->motions && s->motionIndex >= 0 && Model_IsMotionDone(info->items)) {
+            int next = s->motionIndex + 1;
+            int count = s->motions->count;
+            s->motionIndex = next;
             if (next >= count) {
-                s->index = -1;
+                s->motionIndex = -1;
                 BattleProp_ResetMotion(s);
             } else
-                BattleProp_PlayNextMotion(s, s->index, 0);
+                BattleProp_PlayNextMotion(s, s->motionIndex, 0);
         }
-        s->active = 1;
+        s->updated = 1;
     }
 }

@@ -1,16 +1,15 @@
 #include "game/vec.h"
-
-struct State {int f0;void *actor;char gap[0x48];Vec3W position,angles;};
+#include "game/chara_pack_entry.h"
 extern "C" Vec3W *Actor_BackupPos(void *),*Actor_GetRotation(void *);
-extern "C" void CharaPackEntry_SaveTransform(State *s)
+extern "C" void CharaPackEntry_SaveTransform(CharaPackInfo *s)
 {
-    if(s->actor) {
+    if(s->obj) {
         Vec3W copy;
-        Vec3W *v=Actor_BackupPos(s->actor);
+        Vec3W *v=Actor_BackupPos(s->obj);
         if(v)copy=*v;
-        s->position=copy;
-        v=Actor_GetRotation(s->actor);
+        (*(Vec3W *)&s->position)=copy;
+        v=Actor_GetRotation(s->obj);
         if(v)copy=*v;
-        s->angles=copy;
+        (*(Vec3W *)&s->rotation)=copy;
     }
 }

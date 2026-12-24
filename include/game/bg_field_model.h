@@ -9,7 +9,9 @@ typedef struct BgFieldModel {
     unsigned int flags;
     char pad4[0xC];
     Model model;
-    char pad240[0x2C];
+    char uvAnim[0x24];
+    void *colorAnim;
+    int f268;
     void *motion;
     int motionId;
     char pad274[0xC];

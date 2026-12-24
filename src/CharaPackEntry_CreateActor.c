@@ -1,12 +1,13 @@
-typedef struct { int f0; void *obj; char p8[0x40]; int kind; char p4C[0x24]; int f70, f74, f78, f7C, f80, f84, f88, f8C, f90, f94, f98, f9C, fA0, fA4; unsigned char fA8, fA9, fAA, fAB; int fAC; unsigned char fB0, fB1; } E;
+#include "game/chara_pack_entry.h"
+
 extern void *Chara_LoadModel(int, int, int, int, int, int, int, int, int, int, int, int, int, int, int);
-extern void CharaPackEntry_SetupMaster(E *);
-extern void CharaPackEntry_SetupServant(E *);
-extern void CharaPackEntry_SetupNpc(E *);
-void CharaPackEntry_CreateActor(E *e)
+extern void CharaPackEntry_SetupMaster(CharaPackInfo *);
+extern void CharaPackEntry_SetupServant(CharaPackInfo *);
+extern void CharaPackEntry_SetupNpc(CharaPackInfo *);
+void CharaPackEntry_CreateActor(CharaPackInfo *e)
 {
-    e->obj = Chara_LoadModel(e->f74, e->f78, e->f7C, e->f80, e->f84, e->fA8, e->fA4, e->f90, e->f98, e->f88, e->f8C, e->fA9, e->fAA, e->fB0, e->fB1);
-    switch (e->kind) {
+    e->obj = Chara_LoadModel(e->side, e->id, e->secondaryId, e->linkId, e->f84, e->player, e->fA4, e->f90, e->f98, e->costume, e->variant, e->quiet, e->force, e->altData, e->async);
+    switch (e->role) {
     case 0:
     case 2:
         if (e->obj)
@@ -22,6 +23,6 @@ void CharaPackEntry_CreateActor(E *e)
             CharaPackEntry_SetupNpc(e);
         break;
     }
-    e->fAB = 1;
-    e->f70 = 3;
+    e->ready = 1;
+    e->state = 3;
 }

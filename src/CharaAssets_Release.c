@@ -1,17 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/save.h"
-
-typedef struct {
-    char playerPack[128];
-    char playerTexture[128];
-    char partnerPack[128];
-    char partnerTexture[128];
-    unsigned int playerId;
-    unsigned int partnerId;
-    int state;
-} CharacterAssets;
-
+#include "game/character_assets.h"
 extern const char s_pack_sta_chara_pack_02d_02d[1], s_interface_chara_sta_cha_02d_02d_txb[1];
 extern void CharaAssets_Free(void);
 extern int sprintf(char *, const char *, ...);

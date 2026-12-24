@@ -1,4 +1,14 @@
-struct Y { char pad[0x1C0]; unsigned char b; };
-struct Z { struct Y *y; };
-static inline void set(struct Y *y, unsigned char v){ if (y) y->b = v; }
-extern "C" void BattleProp_SetMotionFlag(struct Z **p, unsigned char v){ if (*p) set((*p)->y, v); }
+#include "game/battle_prop.h"
+#include "game/model.h"
+
+static inline void SetPaused(Model *model, unsigned char paused)
+{
+    if (model)
+        model->motionPaused = paused;
+}
+
+extern "C" void BattleProp_SetMotionFlag(BattleProp *prop, unsigned char paused)
+{
+    if (prop->model)
+        SetPaused((Model *)prop->model->models, paused);
+}

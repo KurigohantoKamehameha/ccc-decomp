@@ -1,16 +1,9 @@
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-void Model_PlayMotion(float param_1, uint *param_2, int param_3, int param_4, volatile int param_5, char param_6);
-void BattleProp_PlayNextMotion(unsigned int *param_1, int param_2, unsigned char param_3)
+#include "game/battle_prop.h"
+
+void Model_PlayMotion(float, void *, int, int, int, int);
+
+void BattleProp_PlayNextMotion(BattleProp *prop, int motion, unsigned char loop)
 {
-  uint *puVar1;
-  if (((undefined4 *) (*param_1)) != ((undefined4 *) 0x0))
-  {
-    puVar1 = *((uint **) (*param_1));
-    if (puVar1 != ((uint *) 0x0))
-    {
-      Model_PlayMotion(0.0, puVar1, 0, param_2, param_3 != '\0', '\x01');
-    }
-  }
-  return;
+    if (prop->model && prop->model->models)
+        Model_PlayMotion(0.0f, prop->model->models, 0, motion, loop != 0, 1);
 }

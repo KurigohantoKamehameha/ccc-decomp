@@ -1,9 +1,10 @@
-typedef struct { char p[0x80]; char path[0x80]; int pak, state; } S;
-extern int Pak_Request(S *, int, int, int, int);
+#include "game/sg_pack.h"
+
+extern int Pak_Request(SgPack *, int, int, int, int);
 extern int Pak_PendingCount(void);
 extern int TexBank_Load(char *, int, int);
 extern void SgPack_Release(void);
-void SgPack_UpdateLoad(S *s)
+void SgPack_UpdateLoad(SgPack *s)
 {
     switch (s->state) {
     case 4:
@@ -20,7 +21,7 @@ void SgPack_UpdateLoad(S *s)
             s->state++;
         break;
     case 3:
-        if (TexBank_Load(s->path, s->pak >> 16, 0))
+        if (TexBank_Load(s->texturePath, s->imageId >> 16, 0))
             s->state++;
         break;
     }

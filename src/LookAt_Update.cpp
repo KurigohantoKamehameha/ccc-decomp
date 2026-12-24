@@ -99,12 +99,12 @@ extern "C" void LookAt_Update(ActorMotion *o, const Vec3WA *pos, const Vec3WA *r
         }
     }
     if (o->state != 3) {
-        if (Angle_IsFar(o->x.value, yaw, 1.0f) && en)
-            o->x.value = yaw;
+        if (Angle_IsFar(o->x.goal, yaw, 1.0f) && en)
+            o->x.goal = yaw;
     } else
-        o->x.value = yaw;
+        o->x.goal = yaw;
     bool keep = !(o->flags & 4);
-    float dd = Angle_Diff(Angle_Wrap360(o->x.f0 + o->x.current), o->x.value);
+    float dd = Angle_Diff(Angle_Wrap360(o->x.origin + o->x.current), o->x.goal);
     if (o->state != 3) {
         if (fabs(dd) > D_089A8560 || !en) {
             bool neg = dd < 0.0f;
@@ -114,7 +114,7 @@ extern "C" void LookAt_Update(ActorMotion *o, const Vec3WA *pos, const Vec3WA *r
         bool c = o->x.start > o->x.target;
         LookTurn_EasePitch(((Turn *)&o->x), !c, en);
     }
-    o->y.value = pitch;
+    o->y.goal = pitch;
     {
         Vec3 a, b;
         a.x = 0.0f;
@@ -122,7 +122,7 @@ extern "C" void LookAt_Update(ActorMotion *o, const Vec3WA *pos, const Vec3WA *r
         a.z = -1.0f;
         if (o->state == 3) {
             a = Angle_RotateY(&a, o->y.base);
-            b = Angle_RotateY(&a, Angle_Diff(o->y.value, o->y.base));
+            b = Angle_RotateY(&a, Angle_Diff(o->y.goal, o->y.base));
         } else {
             a = Angle_RotateY(&a, o->ownerRot.y);
             b.x = o->position.x - o->ownerPos.x;

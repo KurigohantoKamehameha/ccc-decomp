@@ -1,17 +1,7 @@
-struct AngleInterpolation {
-    float originAngle;
-    float value;
-    int f8;
-    float targetAngle;
-    int limit;
-    int frame;
-    char pad18[0x10];
-    int firstMode;
-    int secondMode;
-};
+#include "game/actor_motion.h"
 
 extern "C" float Angle_Diff(float, float);
-extern "C" float LookTurn_Ease(AngleInterpolation *);
+extern "C" float LookTurn_Ease(MotionAxis *);
 
 static inline int NextFrame(const int &current, const int &limit)
 {
@@ -24,24 +14,24 @@ static inline int NextFrame(const int &current, const int &limit)
     return frame;
 }
 
-extern "C" void LookTurn_EasePitch(AngleInterpolation *object, int mode, unsigned char enabled)
+extern "C" void LookTurn_EasePitch(MotionAxis *object, int mode, unsigned char enabled)
 {
-    if (enabled && object->frame < object->limit) {
-        float sample = Angle_Diff(object->targetAngle, object->originAngle);
-        object->secondMode = mode;
+    if (enabled && object->elapsed < object->duration) {
+        float sample = Angle_Diff(object->goal, object->origin);
+        object->pitchDir = mode;
         if (mode == 1) {
             float bound = LookTurn_Ease(object);
-            object->value = bound;
-            if (sample <= object->value) {
-                object->value = sample;
+            object->current = bound;
+            if (sample <= object->current) {
+                object->current = sample;
             }
         } else if (mode == 0) {
             float bound = LookTurn_Ease(object);
-            object->value = bound;
-            if (!(sample < object->value)) {
-                object->value = sample;
+            object->current = bound;
+            if (!(sample < object->current)) {
+                object->current = sample;
             }
         }
-        object->frame = NextFrame(object->frame, object->limit);
+        object->elapsed = NextFrame(object->elapsed, object->duration);
     }
 }

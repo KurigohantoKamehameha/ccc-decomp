@@ -24,9 +24,9 @@ void LookAt_ApplyHead(ActorMotion *o)
         Model_GetBoneWorldMatrix((*(void * *)&o->model), bone, &m);
         pos = m.pos;
         Vfpu_Mat4Identity(&m);
-        if (!((*(int *)&o->flags) & 1)) sceVfpuMatrix4RotX(&m, &m, (o->x.f0 + o->x.current) * 0.017453292f);
+        if (!((*(int *)&o->flags) & 1)) sceVfpuMatrix4RotX(&m, &m, (o->x.origin + o->x.current) * 0.017453292f);
         else sceVfpuMatrix4RotX(&m, &m, o->offset.x * 0.017453292f);
-        if (!((*(int *)&o->flags) & 2)) sceVfpuMatrix4RotY(&m, &m, (o->y.f0 + o->y.current) * 0.017453292f);
+        if (!((*(int *)&o->flags) & 2)) sceVfpuMatrix4RotY(&m, &m, (o->y.origin + o->y.current) * 0.017453292f);
         else sceVfpuMatrix4RotY(&m, &m, o->offset.y * 0.017453292f);
         sceVfpuMatrix4RotZ(&m, &m, o->offset.z * 0.017453292f);
         func_08998C3C(&m, &m, 0.01f);

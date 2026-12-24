@@ -4,10 +4,10 @@
 #include "game/vec.h"
 
 typedef struct MotionAxis {
-    float f0, current, f8, value;
+    float origin, current, f8, goal;
     int duration, elapsed;
     float start, target, base;
-    int mode, f28, f2C;
+    int mode, yawDir, pitchDir;
 } MotionAxis;
 
 typedef struct ActorMotion {
