@@ -1,8 +1,6 @@
 #include "game/save.h"
 #include "game/actor.h"
-typedef struct Node { Actor *actor; struct Node *next; } Node;
-typedef struct { char p[0x910]; Node head; char q[0x12F8]; } Group;
-extern Group g_ActorMgr[4];
+extern Actor g_ActorMgr[4];
 extern void *g_Camera;
 extern int CharaRes_AllReady(void);
 extern void GameCamera_SmoothYaw(void *);
@@ -11,11 +9,11 @@ extern void Actor_UpdatePathFollow(Actor *), Actor_UpdateMovement(Actor *), Acto
 void Proc_UpdatePositions(void)
 {
     int i;
-    Node *n;
+    ActorLink *n;
     if (CharaRes_AllReady()) {
         GameCamera_SmoothYaw(g_Camera);
         for (i = 0; i < 4; i++) {
-            Node *head = &g_ActorMgr[i].head;
+            ActorLink *head = &g_ActorMgr[i].node;
             for (n = head->next; n != head; n = n->next) {
                 Actor *a = n->actor;
                 if (a->stateFlags & 0x4000)

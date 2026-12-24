@@ -1,8 +1,8 @@
+#include "game/byte_flag.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
 #include "game/shop.h"
 extern "C" {
-struct Uc { unsigned char v; Uc() {} Uc(const Uc &o) { v = o.v; } };
 
 
 extern const char *g_ShopShopCgr02Part, *g_ShopSharCsr00Part; extern int g_LayoutHidden; extern const char Shop_UpdateCategoryMenu_method[1], s_shar_32x32_00_6[1];

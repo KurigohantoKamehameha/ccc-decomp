@@ -11,7 +11,7 @@ typedef struct Mission {
     void *vtable;
     char pad48[0x8];
     Layout layout;
-    StateProp state;
+    ScreenState state;
     char padC4[0x4];
     int kind;
     int fCC;

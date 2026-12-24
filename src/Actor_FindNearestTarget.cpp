@@ -1,9 +1,7 @@
 #include "game/vec.h"
 #include "game/actor.h"
-struct Node { Actor *actor; Node *next; };
-struct Group { char p[0x910]; Node head; char q[0x12F8]; };
 extern "C" {
-extern Group g_ActorMgr[4];
+extern Actor g_ActorMgr[4];
 int Actor_IsTargetable(Actor *, int);
 void Vfpu_Vec3Sub(Vec3A *, const Vec3WA *, const Vec3WA *);
 float Vfpu_Sqrtf(float);
@@ -18,8 +16,8 @@ extern "C" Actor *Actor_FindNearestTarget(Actor *self, float range)
     for (int i = 0; i < 4; i++) {
         if (self->group == i)
             continue;
-        Node *head = &g_ActorMgr[i].head;
-        for (Node *n = head->next; n != head; n = n->next) {
+        ActorLink *head = &g_ActorMgr[i].node;
+        for (ActorLink *n = head->next; n != head; n = n->next) {
             Actor *a = n->actor;
             if (a->actionFlags & 2)
                 continue;

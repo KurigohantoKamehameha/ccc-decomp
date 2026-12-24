@@ -19,7 +19,7 @@ typedef struct SkillIcon {
     void *vtable;
     char pad48[0x8];
     Layout layout;
-    StateProp state;
+    ScreenState state;
     SkillIconParams params;
     int flags;
     char padCC[0x4];

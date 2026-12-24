@@ -490,13 +490,13 @@ def one(job):
         return path, tname, 'skip: %s %s' % (type(e).__name__, e)
 
 
-def many(listing):
+def many(listing, lo, hi):
     """One line per class: HEADER TYPE PREFIX GLOBAL. Headers stay as they are, so the sources are independent."""
     rows, jobs = matches.load(), []
     for line in open(listing):
         h, tname, prefix, *globs = line.split()
         for p in sorted(rows):
-            if p.count('/') == 1 and os.path.basename(p).startswith(prefix) and re.search(r'\bstruct\b[^;(){}]*(?:\(\([^{}]*\)\)[^;(){}]*)?\{', open(os.path.join(ROOT, p)).read()):
+            if lo <= rows[p][0] < hi and p.count('/') == 1 and os.path.basename(p).startswith(prefix) and re.search(r'\bstruct\b[^;(){}]*(?:\(\([^{}]*\)\)[^;(){}]*)?\{', open(os.path.join(ROOT, p)).read()):
                 jobs.append((p, matches.flagset(*rows[p][1:]), [prefix], globs, [], tname, 'game/%s.h' % h))
     n = 0
     with ProcessPoolExecutor(min(8, os.cpu_count() or 1), mp_context=mp.get_context('fork'), initializer=adopt_vectors.start) as ex:
@@ -507,8 +507,8 @@ def many(listing):
 
 
 def main():
-    if len(sys.argv) == 3 and sys.argv[1] == '--list':
-        return many(sys.argv[2])
+    if len(sys.argv) in (3, 5) and sys.argv[1] == '--list':
+        return many(sys.argv[2], *([int(x, 16) for x in sys.argv[3:]] or (0x08804000, 0x089A67AC)))
     ap = argparse.ArgumentParser()
     ap.add_argument('header')
     ap.add_argument('type')

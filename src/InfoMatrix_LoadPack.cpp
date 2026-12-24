@@ -3,11 +3,11 @@
 
 
 extern "C" char s_pack_infomatrixex[1];
-extern "C" Pmf InfoMatrix_LoadAssets_method;
+extern "C" MethodPtr InfoMatrix_LoadAssets_method;
 extern "C" void Pak_Request(const char *, int, int, int, int);
 extern "C" void InfoMatrix_SetPhase(void *, int);
 extern "C" int Pak_PendingCount(void);
-extern "C" void InfoMatrix_SetState(void *, const Pmf *, bool);
+extern "C" void InfoMatrix_SetState(void *, const MethodPtr *, bool);
 extern "C" void InfoMatrix_LoadPack(struct InfoMatrix *matrix)
 {
     switch (matrix->state.phase) {

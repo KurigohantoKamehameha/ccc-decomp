@@ -3,14 +3,14 @@ struct Info { int a, b, c, d, e, f, g; bool h, i; Info(const Info &o) : a(o.a), 
     int Index() const { return a * 2 + b; } };
 struct S { char p[0x100]; char state[0x14]; Info info; };
 extern "C" {
-extern const MethodPtr Gallery_UpdatePrevPage_method, Gallery_UpdateNextPage_method, Gallery_UpdateView_method, Gallery_UpdateMovie_method, Gallery_UpdateClose_method;
+extern const MethodValue Gallery_UpdatePrevPage_method, Gallery_UpdateNextPage_method, Gallery_UpdateView_method, Gallery_UpdateMovie_method, Gallery_UpdateClose_method;
 bool MenuInput_IsCrossPressed(int);
 bool MenuInput_IsCirclePressed(int);
 bool MenuInput_IsLPressed(int);
 bool MenuInput_IsRPressed(int);
 bool MenuInput_SelectLeftRightRepeat(int *, int, int, int);
 bool MenuInput_SelectUpDownWrap(int *, int, int);
-void Gallery_SetState(void *, const MethodPtr &, bool);
+void Gallery_SetState(void *, const MethodValue &, bool);
 void Gallery_SetParam(void *, const Info *);
 const char *Gallery_GetEntryPath(S *, int, int);
 int Gallery_GetEntryMovie(S *, int, int);

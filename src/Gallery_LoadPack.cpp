@@ -3,11 +3,11 @@
 
 
 extern "C" char s_pack_gallery[1];
-extern "C" Pmf Gallery_LoadAssets_method;
+extern "C" MethodPtr Gallery_LoadAssets_method;
 extern "C" void Pak_Request(const char *, int, int, int, int);
 extern "C" void Gallery_SetPhase(void *, int);
 extern "C" int Pak_PendingCount(void);
-extern "C" void Gallery_SetState(void *, const Pmf *, bool);
+extern "C" void Gallery_SetState(void *, const MethodPtr *, bool);
 extern "C" void Gallery_LoadPack(struct GalleryScreen *screen)
 {
     switch (screen->state.phase) {

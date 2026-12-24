@@ -12,13 +12,13 @@ extern "C" Size2 g_LayoutTextScale;
 extern "C" char SvtSelect_UpdateOpen_method[1];
 extern "C" char SvtSelect_UpdateMain_method[1];
 extern "C" char SvtSelect_UpdateClose_method[1];
-extern "C" int SvtSelect_IsState(StateProp *, const char *);
+extern "C" int SvtSelect_IsState(ScreenState *, const char *);
 extern "C" void Layout_Draw(Layout *);
 extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);
 extern "C" void Layout_DrawText(Layout *, const Pos2 *, const Size2 *, const char *, unsigned int, int, unsigned int);
 extern "C" void SvtSelect_Draw(SvtSelect *dialog)
 {
-    StateProp *state = &dialog->state;
+    ScreenState *state = &dialog->state;
     if (SvtSelect_IsState(state, SvtSelect_UpdateOpen_method) || SvtSelect_IsState(state, SvtSelect_UpdateMain_method) || SvtSelect_IsState(state, SvtSelect_UpdateClose_method)) {
         Layout_Draw(&dialog->layout);
         PopupDialog_Draw(((char *)&dialog->dialog));

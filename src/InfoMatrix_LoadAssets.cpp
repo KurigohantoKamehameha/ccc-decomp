@@ -22,8 +22,8 @@ struct InfoMatrixCache {
 extern InfoMatrixCache g_InfoMatrixFiles;
 extern StateHandler InfoMatrix_Unload_method, InfoMatrix_UpdateOpen_method;
 extern const char *g_InfoMatrixDataPaths[8], *g_InfoMatrixTextPaths[8], *g_InfoMatrixTexPaths[8];
-extern void InfoMatrix_SetState(StateProp *, StateHandler *, int);
-extern void InfoMatrix_SetPhase(StateProp *, int);
+extern void InfoMatrix_SetState(ScreenState *, StateHandler *, int);
+extern void InfoMatrix_SetPhase(ScreenState *, int);
 extern int FileRef_Load(const char *, AssetBuffer *, unsigned int *);
 extern void FileRef_Set(void *, void *, unsigned int);
 extern const char s_interface_infomatrixex_0001_dat[1];
@@ -72,7 +72,7 @@ void InfoMatrix_LoadAssets(InfoMatrix *menu)
             InfoMatrix_SetState(&menu->state, &InfoMatrix_Unload_method, 0);
             break;
         }
-        StateProp *sequence = &menu->state;
+        ScreenState *sequence = &menu->state;
         FileRef_Set(((char *)&menu->text), g_InfoMatrixFiles.records.data, g_InfoMatrixFiles.records.size);
         for (int i = 0; i < 8; ++i) {
             g_InfoMatrixFiles.models[i] = File_Load((void *)(g_InfoMatrixDataPaths[i]), 0, 0, -1, 0, 0);

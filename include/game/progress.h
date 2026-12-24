@@ -20,7 +20,7 @@ typedef struct Progress {
     void *vtable;
     char pad48[0x8];
     Layout layout;
-    StateProp state;
+    ScreenState state;
     ProgressParams params;
     char padC5[0x3];
     int kind;

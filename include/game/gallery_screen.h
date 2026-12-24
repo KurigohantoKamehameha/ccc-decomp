@@ -31,7 +31,7 @@ typedef struct GalleryScreen {
     char pad48[0x8];
     Layout layout;
     Surface image;
-    StateProp state;
+    ScreenState state;
     GalleryScreenParams params;
     char pad134[0xC];
     Layout indicator;

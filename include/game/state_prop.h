@@ -1,21 +1,11 @@
 #ifndef GAME_STATE_PROP_H
 #define GAME_STATE_PROP_H
 
-typedef struct Pmf {
-    short delta;
-    short index;
-    void *fn;
-} Pmf;
+#include "game/screen_state.h"
 
-typedef struct MethodPtr {
+typedef struct MethodValue {
     int offset;
-    void *fn;
-} MethodPtr;
-
-typedef struct StateProp {
-    Pmf cur;
-    Pmf prev;
-    int phase;
-} StateProp;
+    void *func;
+} MethodValue;
 
 #endif

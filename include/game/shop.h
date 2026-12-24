@@ -56,7 +56,7 @@ typedef struct Shop {
     Surface effectIcons[2];
     Surface skillIcons[2];
     Surface confirmIcon;
-    StateProp state;
+    ScreenState state;
     ShopParams params;
     FileRef text;
     ScrollBar scrollBar;

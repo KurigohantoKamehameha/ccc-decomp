@@ -34,7 +34,7 @@ typedef struct Osioki {
     Layout sgLayout;
     Layout hpLayout;
     FileRef text;
-    StateProp state;
+    ScreenState state;
     OsiokiParams params;
     int mode;
     int modeStep;

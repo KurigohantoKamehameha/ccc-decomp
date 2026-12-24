@@ -50,7 +50,7 @@ typedef struct ItemMenu {
     char pad9E8[0x8];
     ScrollBar scrollBar;
     FileRef text;
-    StateProp state;
+    ScreenState state;
     ItemMenuParams params;
     int tab;
     int helpTab;

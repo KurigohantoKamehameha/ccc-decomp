@@ -63,7 +63,7 @@ typedef struct Sg {
     Layout layout110;
     Layout profileLayout;
     Layout profileBarLayout;
-    StateProp state;
+    ScreenState state;
     SgParams params;
     char pad25C[0x4];
     Layout indicator;

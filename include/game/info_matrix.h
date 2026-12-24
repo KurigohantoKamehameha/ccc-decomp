@@ -40,7 +40,7 @@ typedef struct InfoMatrix {
     Surface surfacesFE0[3];
     Surface matrixIcon;
     Surface surfaces1120[3];
-    StateProp state;
+    ScreenState state;
     InfoMatrixParams params;
     char pad1234[0xC];
     Layout indicator1240;

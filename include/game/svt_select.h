@@ -22,7 +22,7 @@ typedef struct SvtSelect {
     void *vtable;
     char pad48[0x8];
     Layout layout;
-    StateProp state;
+    ScreenState state;
     SvtSelectParams params;
     FileRef text;
     char padD8[0x8];

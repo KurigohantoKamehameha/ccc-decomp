@@ -15,8 +15,8 @@ extern void Layout_SetPartNamed(Layout *, const char *, int);
 extern const char s_bg01[1];
 extern const char s_font01[1];
 extern const StateHandler Mission_Unload_method;
-extern void Mission_SetPhase(StateProp *, int);
-extern void Mission_SetState(StateProp *, const StateHandler *, unsigned char);
+extern void Mission_SetPhase(ScreenState *, int);
+extern void Mission_SetState(ScreenState *, const StateHandler *, unsigned char);
 
 void Mission_UpdateMotion(Mission *menu)
 {

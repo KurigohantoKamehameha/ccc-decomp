@@ -9,12 +9,12 @@ struct Mgr { char p[0x114]; Info info; };
 
 extern "C" {
 extern Mgr *g_Gallery;
-extern const MethodPtr Gallery_UpdateOpen_method, Gallery_UpdateSelect_method, Gallery_UpdatePrevPage_method, Gallery_UpdateNextPage_method, Gallery_UpdateView_method, Gallery_UpdateMovie_method, Gallery_UpdateClose_method;
+extern const MethodValue Gallery_UpdateOpen_method, Gallery_UpdateSelect_method, Gallery_UpdatePrevPage_method, Gallery_UpdateNextPage_method, Gallery_UpdateView_method, Gallery_UpdateMovie_method, Gallery_UpdateClose_method;
 extern const char *const g_GallerySampleParts[6];
 extern const char *g_GalleryHelp00Part, *g_GalleryHelp01Part;
 extern float g_LayoutTextOffsetY;
 extern Pos2 g_LayoutTextScale;
-bool Gallery_IsState(void *, const MethodPtr &);
+bool Gallery_IsState(void *, const MethodValue &);
 void Layout_SetPartAlphaNamed(Layout *, const char *, unsigned int);
 void Layout_Draw(Layout *);
 bool Gallery_IsEntryUnlocked(GalleryScreen *, int, int);

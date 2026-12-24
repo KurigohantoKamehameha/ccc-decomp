@@ -7,8 +7,8 @@ typedef struct StateHandler StateHandler;
 extern unsigned int g_LayoutHidden;
 extern int Layout_IsMotionStop(Layout *);
 extern int Layout_GetFrame(Layout *);
-extern void Advice_SetPhase(StateProp *, int);
-extern void Advice_SetState(StateProp *, const StateHandler *, unsigned char);
+extern void Advice_SetPhase(ScreenState *, int);
+extern void Advice_SetState(ScreenState *, const StateHandler *, unsigned char);
 extern const StateHandler Bbc_Unload_method;
 
 void Advice_UpdateMotion(Advice *menu)

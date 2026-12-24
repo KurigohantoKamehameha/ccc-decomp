@@ -4,10 +4,8 @@
 #include "game/game_camera.h"
 extern "C" GameCamera *g_Camera;
 struct Eff { int flags; };
-struct Node { Actor *a; Node *next; };
-struct Group { char p[0x910]; Node head; char q[0x12F8]; };
 extern "C" {
-extern Group g_ActorMgr[4]; extern int g_FrameIndex; extern const double D_089AF150;
+extern Actor g_ActorMgr[4]; extern int g_FrameIndex; extern const double D_089AF150;
 bool CharaRes_AllReady(void); void FieldObj_UpdateAll(void); void ActorMgr_CollideActors(void); void ActorMgr_CollideFieldObjs(void); int Event_IsActive(void);
 void Actor_UpdateGround(Actor *); void FieldObj_CollideActor(Actor *); void FieldObj_CollidePairs(void); void FieldObj_CollideActors(void); void ActorMgr_UpdateReactions(void);
 Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Vec3WA *); void Shadow_BeginPass(void); void Shadow_EndPass(void); void Actor_Reappear(Actor *);
@@ -23,13 +21,13 @@ inline void SetAlpha(Actor *a, float f) { a->resource.flags |= 0x40; a->resource
 extern "C" void Proc_UpdateCollisions(void)
 {
     if (!CharaRes_AllReady()) return;
-    int i; Node *h, *n;
+    int i; ActorLink *h, *n;
     Actor *a;
     FieldObj_UpdateAll(); ActorMgr_CollideActors(); ActorMgr_CollideFieldObjs();
     for (i = 0; i < 4; i++) {
-        h = &g_ActorMgr[i].head;
+        h = &g_ActorMgr[i].node;
         for (n = h->next; n != h; n = n->next) {
-            a = n->a;
+            a = n->actor;
             if (a->stateFlags & 0x4000) continue;
             if (!((*(int *)&g_GameState.flags) & 0x40)) { if (!(a->flags & 0x1000) && (a->flags & 4) && !Event_IsActive()) continue; }
             else if (!(a->flags & 0x1000) && (a->flags & 4)) continue;
@@ -45,9 +43,9 @@ extern "C" void Proc_UpdateCollisions(void)
     else { Vec3WA t; Vec3WA *pt = &t; t.x = g_Camera->target.x; t.y = g_Camera->target.y; t.z = g_Camera->target.z; center = t; }
     if (!((*(int *)&g_GameState.flags) & 0x40) || ((*(int *)&g_GameState.flags) & 0x80)) Shadow_BeginPass();
     for (i = 0; i < 4; i++) {
-        h = &g_ActorMgr[i].head;
+        h = &g_ActorMgr[i].node;
         for (n = h->next; n != h; n = n->next) {
-            a = n->a;
+            a = n->actor;
             if (!a->hidden) {
                 if (a->blinkTime && !(a->options & 0x580)) a->blinkTime--;
                 if (a->firstLock && !(a->options & 0x40)) a->firstLock--;
@@ -114,9 +112,9 @@ extern "C" void Proc_UpdateCollisions(void)
     GameCamera_ApplyViewport(g_Camera, 0);
     if (!((*(int *)&g_GameState.flags) & 0x40) || ((*(int *)&g_GameState.flags) & 0x80)) Shadow_EndPass();
     for (i = 0; i < 4; i++) {
-        h = &g_ActorMgr[i].head;
+        h = &g_ActorMgr[i].node;
         for (n = h->next; n != h; n = n->next) {
-            Actor *a = n->a;
+            Actor *a = n->actor;
             if (a->stateFlags & 0x4000) continue;
             if (a->hidden) a->hidden--;
             if (!g_GameState.pauseMode) Actor_UpdateTriggerZone(a, 0);

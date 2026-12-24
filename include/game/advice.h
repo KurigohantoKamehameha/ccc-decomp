@@ -21,7 +21,7 @@ typedef struct Advice {
     void * mob;
     char pad4C[0x4];
     Layout layout;
-    StateProp state;
+    ScreenState state;
     AdviceParams params;
     char padC5[0xB];
 } Advice;

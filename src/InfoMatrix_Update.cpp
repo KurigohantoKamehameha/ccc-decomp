@@ -16,12 +16,12 @@ struct Ind : Layout {
 struct Matrix { char p[0x214]; float pulse; char q[0x5F8]; };
 struct S { char p[0x50]; Layout l50, lB0, l110, l170; Surface s1D0[8], s450[8], s6D0[5], s860[8], sAE0[13], sEF0[3], sFE0[3], s10D0, s1120[3]; char seq[0x14]; Sel sel; char p1234[0xC]; Ind i1240, i12A0; int f1300, tab, f1308, f130C, f1310; char textRef[0xC]; char rules[0x64]; char head[4][0x20]; char text[10][0x80]; char p1904[0x28]; Matrix current; Matrix f213C[8]; };
 extern "C" {
-extern const MethodPtr InfoMatrix_UpdateOpen_method, InfoMatrix_UpdateMain_method, InfoMatrix_UpdateClose_method;
+extern const MethodValue InfoMatrix_UpdateOpen_method, InfoMatrix_UpdateMain_method, InfoMatrix_UpdateClose_method;
 extern const char s_shar_32x32_00_3[1], s_shar_csr_00_2[1], s_font_00[1], s_mtx_slt_02[1], s_mtx_no_01[1];
 extern const int g_InfoMatrixCharaImages[8];
 extern const char *g_InfoMatrixSharCsr01Part, *g_InfoMatrixShar32x3201Part, *g_InfoMatrixSharCsr02Part, *g_InfoMatrixShar32x3202Part, *g_InfoMatrixMtxWiseup00Part, *g_InfoMatrixFont01Part2, *g_InfoMatrixFont02Part, *g_InfoMatrixFont06Part, *g_InfoMatrixFont03Part, *g_InfoMatrixFont04Part, *g_InfoMatrixFont05Part, *g_InfoMatrixMtxRank00Part, *g_InfoMatrixMtxCls00Part, *g_InfoMatrixMtxWiseup01Part, *g_InfoMatrixMtxSkill00Part;
 extern Pos2 g_InfoMatrixTextSize;
-void InfoMatrix_CallState(void *, S *); bool InfoMatrix_IsState(void *, const MethodPtr &);
+void InfoMatrix_CallState(void *, S *); bool InfoMatrix_IsState(void *, const MethodValue &);
 void Layout_SetPartOffsetNamed(Layout *, const char *, const Pos2 *); void Layout_Update(Layout *); void InfoMatrix_UpdatePulse(void *);
 int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, Pos2 *); Color Layout_GetPartColor(Layout *, int); Color Layout_GetPartColorNamed(Layout *, const char *);
 void Layout_SetAllPartOffsets(Layout *, const Pos2 *); bool InfoMatrix_HasAnyGroup(void *, int); const char *InfoMatrix_GetCharaName(S *, int); const char *Chunk_Find(void *, int);

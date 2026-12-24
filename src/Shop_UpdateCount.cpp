@@ -1,6 +1,6 @@
+#include "game/byte_flag.h"
 #include "game/save.h"
 #include "game/shop.h"
-struct Uc { unsigned char v; Uc() {} Uc(const Uc &o) { v = o.v; } };
 
 
 extern "C" {

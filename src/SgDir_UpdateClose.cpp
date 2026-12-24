@@ -4,9 +4,9 @@
 #include "game/sg_dir.h"
 #include "game/state_prop.h"
 
-extern "C" Pmf SgDir_Unload_method;
+extern "C" MethodPtr SgDir_Unload_method;
 extern "C" void SgDir_SetPhase(void *, int);
-extern "C" void SgDir_SetState(void *, const Pmf *, bool);
+extern "C" void SgDir_SetState(void *, const MethodPtr *, bool);
 extern "C" void SgDir_UpdateClose(struct SgDir *dir)
 {
     switch (dir->state.phase) {

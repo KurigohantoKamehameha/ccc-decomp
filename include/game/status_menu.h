@@ -53,7 +53,7 @@ typedef struct StatusMenu {
     StatusExtraPanel extra;
     Layout indicator;
     FileRef text;
-    StateProp state;
+    ScreenState state;
     StatusMenuParams params;
     char padFA1[0x3];
     int page;

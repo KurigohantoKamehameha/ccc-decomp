@@ -1,27 +1,18 @@
 #include "game/actor.h"
 
-typedef struct Node { Actor *actor; struct Node *next; } Node;
-typedef struct { Node head; char gap[0x1C08]; } Group;
-typedef struct { char pad[0x91C]; Group groups[4]; } Manager;
-extern Manager g_ActorMgr;
+extern Actor g_ActorMgr[4];
 extern int strcmp(const char *, const char *);
 Actor *Actor_FindByExactName(const char *name)
 {
-    int i = 0;
-    Group *group = g_ActorMgr.groups + i;
-    do {
-        Node *head = &group->head;
-        Node *node = head->next;
-        if (node != head) {
-            do {
-                Actor *actor = node->actor;
-                if (strcmp(actor->name, name) == 0)
-                    return actor;
-                node = node->next;
-            } while (node != head);
+    int i;
+    for (i = 0; i < 4; i++) {
+        ActorLink *head = &g_ActorMgr[i].link;
+        ActorLink *node;
+        for (node = head->next; node != head; node = node->next) {
+            Actor *actor = node->actor;
+            if (strcmp(actor->name, name) == 0)
+                return actor;
         }
-        ++i;
-        ++group;
-    } while (i < 4);
+    }
     return 0;
 }

@@ -5,8 +5,6 @@
 #include "game/script.h"
 #include "game/save.h"
 struct Actor;
-struct Node { Actor *a; Node *next; int f8; };
-struct Group { char p[0x910]; Node head; Node tail; char q[0x12E8]; };
 struct Mat { Vec4A x, y, z, w; };
 
 struct Shp { int flags; };
@@ -14,7 +12,7 @@ struct Eq { int texture, row, start, backwards, count; float speed; };
 struct ScriptS;
 
 extern "C" {
-extern Group g_ActorMgr[4]; extern char g_CharaNames[1][5]; extern char *g_ArrayHeaderSize; extern char g_CommonModelA[1], g_CommonModelB[1];
+extern Actor g_ActorMgr[4]; extern char g_CharaNames[1][5]; extern char *g_ArrayHeaderSize; extern char g_CommonModelA[1], g_CommonModelB[1];
 extern const char s_chr_s_0000_ex_dat[1];
 extern const char s_chr_s_0000_dat[1];
 extern const char s_chr_s_04d_1d_1d_psp_ex_Im[1];
@@ -40,7 +38,7 @@ extern const char s_chr_s_0010_d_txb[1];
 extern const char s_chr_s_0010_txb[1];
 extern const char s_chr_s_0011_d_txb[1];
 extern const char s_chr_s_0011_txb[1];
-Actor *Chara_LoadData(int, int, int, int, int); void *Heap3_NewTagged(int, int); void Actor_Ctor(Actor *); void *Mem_New(int); void DList_InsertAfter(Node *, Node *);
+Actor *Chara_LoadData(int, int, int, int, int); void *Heap3_NewTagged(int, int); void Actor_Ctor(Actor *); void *Mem_New(int); void DList_InsertAfter(ActorLink *, ActorLink *);
 void Actor_SetDrawDistance(Actor *, float); void *memset(void *, int, unsigned); void *memcpy(void *, const void *, unsigned); int sprintf(char *, const char *, ...); void CharaData_GetScript(Actor *, void *, char *);
 int Heap3_NewArrayTagged(char *, int); Script *func_0898854C(void *, int, int, Script *(*)(Script *), int); Script *__vec_new(void *, int, int, Script *(*)(Script *)); int Area_GetFloor(int);
 void Actor_ResetAiScript(Actor *, int); void Chara_InitParams(Actor *, int, int, int); void Chara_InitMp(Actor *); int CharaData_GetModelFlags(ActorSettings *, int); void Chara_LoadModelFiles(Actor *, int, int, int, unsigned char);
@@ -79,8 +77,8 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int char
         a->async = async;
     if (player)
     {
-        DList_InsertAfter(&g_ActorMgr[side].head, ((Node *)&a->node));
-        DList_InsertAfter(&g_ActorMgr[side].tail, ((Node *)&a->link));
+        DList_InsertAfter(&g_ActorMgr[side].node, &a->node);
+        DList_InsertAfter(&g_ActorMgr[side].link, &a->link);
         a->owner = &g_ActorMgr[side];
     }
     a->id = id;
@@ -230,8 +228,8 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int char
     if (player)
     {
         Actor_ClearButtons(a);
-        Node *h = &g_ActorMgr[side].head;
-        Actor *b = h->next->a;
+        ActorLink *h = &g_ActorMgr[side].node;
+        Actor *b = h->next->actor;
         a->owner = b;
         a->nearestTarget = 0;
         Actor_CreateLookPose(a, b);

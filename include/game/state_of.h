@@ -5,7 +5,7 @@
 
 template <class T>
 struct StateOf {
-    StateProp state;
+    ScreenState state;
     T params;
 };
 

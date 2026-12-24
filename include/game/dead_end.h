@@ -21,7 +21,7 @@ typedef struct DeadEnd {
     void *vtable;
     char pad48[0x8];
     Surface image;
-    StateProp state;
+    ScreenState state;
     DeadEndParams params;
     char padB6[0x2];
     int alpha;

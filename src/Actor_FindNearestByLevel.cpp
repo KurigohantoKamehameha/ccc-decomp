@@ -2,9 +2,7 @@
 #include "game/actor.h"
 extern "C" {
 
-struct N { Actor *data; N *next; };
-struct Mgr { char p[0x2520]; N head; };
-extern Mgr g_ActorMgr;
+extern Actor g_ActorMgr[4];
 void Actor_GetPos(Actor *, Vec3WA *);
 int strcmp(const char *, const char *);
 int Actor_IsTargetable(Actor *, int);
@@ -23,8 +21,8 @@ extern "C" Actor *Actor_FindNearestByLevel(Actor *self, float *out, int team, co
     float bestDist = 99999.9f;
     Vec3WA pos, p, d;
     Actor_GetPos(self, &pos);
-    for (N *n = g_ActorMgr.head.next; n != &g_ActorMgr.head; n = n->next) {
-        Actor *b_a = n->data;
+    for (ActorLink *n = g_ActorMgr[1].node.next; n != &g_ActorMgr[1].node; n = n->next) {
+        Actor *b_a = n->actor;
         if (self->group == 1 && (b_a->kind == 2 || b_a->kind == 3))
             continue;
         if (name && strcmp(b_a->name, name))

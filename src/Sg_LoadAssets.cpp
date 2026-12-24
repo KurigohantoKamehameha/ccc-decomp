@@ -28,8 +28,8 @@ extern void *memcpy(void *, const void *, unsigned int);
 extern CachedAssets g_SgFiles;
 extern const StateHandler Sg_Unload_method;
 extern const StateHandler Sg_UpdateOpen_method;
-extern void Sg_SetState(StateProp *, const StateHandler *, unsigned char);
-extern void Sg_SetPhase(StateProp *, int);
+extern void Sg_SetState(ScreenState *, const StateHandler *, unsigned char);
+extern void Sg_SetPhase(ScreenState *, int);
 extern const char s_interface_sg_sgselect_dat[1];
 extern const char s_interface_sg_sg_prof_dat[1];
 extern const char s_interface_sg_sg_details_dat[1];
@@ -82,7 +82,7 @@ void Sg_LoadAssets(Sg *menu)
     case 1: {
         g_SgFiles.records.size = 0;
         g_SgFiles.records.data = File_Load((void *)(s_interface_sg_0000_bin), 0, (int)(&g_SgFiles.records.size), -1, 0, 0);
-        StateProp *sequence = &menu->state;
+        ScreenState *sequence = &menu->state;
         const unsigned char *file = static_cast<const unsigned char *>(g_SgFiles.records.data);
         if (!file || !g_SgFiles.records.size) {
             Sg_SetState(sequence, &Sg_Unload_method, 0);

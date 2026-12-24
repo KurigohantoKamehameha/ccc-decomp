@@ -17,13 +17,10 @@ inline void Sub(Pos3W &o, const Pos3W &a, const Pos3W &b) { Pos3W r; Vfpu_Vec3Su
 inline void Nrm(Pos3W &o, const Pos3W &a) { Pos3W r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
 
 struct Fobj { char p00[0xEC]; int flags; char pF0[0x80]; Pos3W pos; char p180[0x24]; float radius; };
-struct Node { Actor *actor; Node *next; };
 struct FNode { Fobj *obj; FNode *next; };
-struct Group { char p[0x910]; Node head; char q[0x12F8]; };
 struct FList { char p[0x230]; FNode head; };
-struct FNode;
 extern "C" {
-extern Group g_ActorMgr[4];
+extern Actor g_ActorMgr[4];
 extern FList *g_FieldObjLists[4];
 int Field_HasFlag(int);
 void Actor_GetPos(Actor *, Pos3W *);
@@ -42,8 +39,8 @@ void ActorMgr_CollideFieldObjs(void)
             if (!(o->flags & 4))
                 continue;
             for (int j = 0; j < 4; j++) {
-                Node *head = &g_ActorMgr[j].head;
-                for (Node *k = head->next; k != head; k = k->next) {
+                ActorLink *head = &g_ActorMgr[j].node;
+                for (ActorLink *k = head->next; k != head; k = k->next) {
                     Actor *a = k->actor;
                     if (a->stateFlags & 0x4000)
                         continue;

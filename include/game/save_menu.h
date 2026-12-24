@@ -29,7 +29,7 @@ typedef struct SaveMenu {
     Layout indicator;
     FadeRect fade;
     FileRef text;
-    StateProp state;
+    ScreenState state;
     SaveMenuParams params;
     char pad16C[0x4];
     PopupDialog dialog;

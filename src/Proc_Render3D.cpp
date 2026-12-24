@@ -3,12 +3,10 @@
 #include "game/save.h"
 
 struct ActorClass { char pad[0x1C04]; virtual void v0(); virtual void Draw(); };
-struct Node { Actor *actor; Node *next; };
-struct Group { char p[0x910]; Node head; char q[0x12F8]; };
 struct Cmd { int op; void *fn; void *arg; };
 struct Ge { Cmd *cur; };
 extern "C" {
-extern Group g_ActorMgr[4];
+extern Actor g_ActorMgr[4];
 extern Ge *g_RenderQueue;
 int CharaRes_AllReady(void); int BgField_GetShadowCollision(void); void RenderQueue_Select(int);
 void ActorMgr_BeginShadows(void *); void Actor_DrawShadow(void *); void ActorMgr_EndShadows(void *);
@@ -21,13 +19,13 @@ inline void Callback(void (*fn)(void *), void *arg) { RenderQueue_Select(1); Cmd
 extern "C" void Proc_Render3D(void)
 {
     int i;
-    Node *n;
+    ActorLink *n;
     if (!CharaRes_AllReady())
         return;
     if ((!((*(int *)&g_GameState.flags) & 0x40) || ((*(int *)&g_GameState.flags) & 0x80)) && BgField_GetShadowCollision()) {
         Callback(ActorMgr_BeginShadows, 0);
         for (i = 0; i < 4; i++) {
-            Node *head = &g_ActorMgr[i].head;
+            ActorLink *head = &g_ActorMgr[i].node;
             for (n = head->next; n != head; n = n->next) {
                 Actor *a = n->actor;
                 if (!((int *)a->effect))
@@ -48,7 +46,7 @@ extern "C" void Proc_Render3D(void)
     int m8 = FieldStatus_GetFlags();
     i = 0;
     for (; i < 4; i++) {
-        Node *head = &g_ActorMgr[i].head;
+        ActorLink *head = &g_ActorMgr[i].node;
         for (n = head->next; n != head; n = n->next) {
             Actor *a = n->actor;
             if (a->stateFlags & 0x54000)

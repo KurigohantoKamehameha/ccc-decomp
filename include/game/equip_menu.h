@@ -40,7 +40,7 @@ typedef struct EquipMenu {
     Surface skillIcons[2];
     Layout indicator;
     ListCursor cursor;
-    StateProp state;
+    ScreenState state;
     EquipMenuParams params;
     FileRef text;
     char pad928[0x8];

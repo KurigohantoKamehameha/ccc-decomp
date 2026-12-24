@@ -1,7 +1,7 @@
-typedef struct Grp { char d[0x1C10]; } Grp;
-typedef struct Mgr { char pad[0x910]; Grp g[4]; } Mgr;
-extern Mgr g_ActorMgr;
-int DList_Count(Grp *);
+#include "game/actor.h"
+
+extern Actor g_ActorMgr[4];
+int DList_Count(ActorLink *);
 int ActorMgr_Count(int idx)
 {
     int i, end, sum;
@@ -14,6 +14,6 @@ int ActorMgr_Count(int idx)
     }
     sum = 0;
     for (; i < end; i++)
-        sum += DList_Count(&g_ActorMgr.g[i]);
+        sum += DList_Count(&g_ActorMgr[i].node);
     return sum;
 }

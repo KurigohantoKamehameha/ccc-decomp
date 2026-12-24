@@ -18,8 +18,8 @@ extern const char s_interface_bbc_bbc_mot_mob[1];
 extern const char s_interface_bbc_bbc_00_txb[1];
 extern const StateHandler Bbc_Unload_method;
 extern const StateHandler Advice_UpdateMotion_method;
-extern void Advice_SetState(StateProp *, const StateHandler *, unsigned char);
-extern void Advice_SetPhase(StateProp *, int);
+extern void Advice_SetState(ScreenState *, const StateHandler *, unsigned char);
+extern void Advice_SetPhase(ScreenState *, int);
 
 void Bbc_LoadAssets(Advice *menu)
 {

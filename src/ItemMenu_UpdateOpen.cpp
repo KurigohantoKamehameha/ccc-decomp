@@ -25,8 +25,8 @@ int ItemMenu_CountEquips(S *);
 void ScrollBar_SetupEx(void *, float, float, int, int, float, int, int);
 void ScrollBar_SetAdditive(void *);
 int Layout_IsMotionStop(void *);
-extern const MethodPtr ItemMenu_UpdateMain_method;
-void ItemMenu_SetState(void *, const MethodPtr &, bool);
+extern const MethodValue ItemMenu_UpdateMain_method;
+void ItemMenu_SetState(void *, const MethodValue &, bool);
 }
 inline void I13(Surface *f, int id) { Surface_SetResource(f, id); f->enabled = 1; f->priority = 13; f->Dark(); }
 inline void I14(Surface *f, int id) { Surface_SetResource(f, id); f->enabled = 1; f->priority = 14; f->Dark(); }

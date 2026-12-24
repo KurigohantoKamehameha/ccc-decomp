@@ -4,10 +4,8 @@
 #include "game/save.h"
 struct __attribute__((aligned(16))) Mat { Vec3WA x, y, z, w; };
 
-struct Node { Actor *a; Node *next; };
-struct Group { char p[0x910]; Node head; char q[0x12F8]; };
 extern "C" {
-extern Group g_ActorMgr[4]; int Field_HasFlag(int); int Event_IsActive(void); int Actor_GetCollisionNode(Actor *); void Model_GetWorldMatrixById(ActorModel *, int, Mat *); void Actor_GetPos(Actor *, Vec3WA *);
+extern Actor g_ActorMgr[4]; int Field_HasFlag(int); int Event_IsActive(void); int Actor_GetCollisionNode(Actor *); void Model_GetWorldMatrixById(ActorModel *, int, Mat *); void Actor_GetPos(Actor *, Vec3WA *);
 int Sphere_GetOverlap(Vec3WA *, Vec3WA *, float, float, float *); int Actor_IsTargetable(Actor *, int); int CharaId_IsEnemy(int); void Field_StartBattle(Actor *, Actor *, int, int, float);
 Script *Field_GetScript(void);   void Actor_SetPosVec(Actor *, Vec3WA *);
 void Vfpu_Vec3Sub(Vec3WA *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Add(Vec3WA *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Scale(Vec3WA *, const Vec3WA *, float); void Vfpu_Vec3Normalize(Vec3WA *, const Vec3WA *);
@@ -24,18 +22,18 @@ extern "C" void ActorMgr_CollideActors(void)
         return;
     if (Event_IsActive())
         return;
-    Node *n;
-    Node *h;
+    ActorLink *n;
+    ActorLink *h;
     int i;
     for (i = 0; i < 4; i++) {
-        h = &g_ActorMgr[i].head;
+        h = &g_ActorMgr[i].node;
         for (n = h->next; n != h; n = n->next)
-            n->a->stateFlags &= ~0x1000000;
+            n->actor->stateFlags &= ~0x1000000;
     }
     for (i = 0; i < 4; i++) {
-        h = &g_ActorMgr[i].head;
+        h = &g_ActorMgr[i].node;
         for (n = h->next; n != h; n = n->next) {
-            Actor *a = n->a;
+            Actor *a = n->actor;
             if (!(a->stateFlags & 0x40000000) && !(a->flags & 0x1000) && a->fadeStep == 5)
                 continue;
             if (a->actionFlags & 4)
@@ -47,9 +45,9 @@ extern "C" void ActorMgr_CollideActors(void)
             if (a->nextHidden)
                 continue;
             for (int j = i; j < 4; j++) {
-                Node *k = &g_ActorMgr[j].head;
-                for (Node *m = k->next; m != k; m = m->next) {
-                    Actor *b = m->a;
+                ActorLink *k = &g_ActorMgr[j].node;
+                for (ActorLink *m = k->next; m != k; m = m->next) {
+                    Actor *b = m->actor;
                     if (a == b)
                         continue;
                     if (b->stateFlags & 0x14000)

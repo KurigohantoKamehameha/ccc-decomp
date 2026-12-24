@@ -3,18 +3,16 @@
 extern "C" {
 
 struct Req { Actor *actor; int value; int mode; char node[0xC]; };
-struct N { void *data; N *next; };
-struct Mgr { char p[0x910]; struct { N head; char rest[0x1C10 - 8]; } l[4]; };
-extern N g_HiddenRequests;
-extern Mgr g_ActorMgr;
+extern ActorLink g_HiddenRequests;
+extern Actor g_ActorMgr[4];
 void DList_Remove(void *);
 void Mem_Free(void *);
 void ActorMgr_ApplyHiddenRequest(void)
 {
     Actor *t = 0;
-    N *n = g_HiddenRequests.next;
+    ActorLink *n = g_HiddenRequests.next;
     if (n != &g_HiddenRequests) {
-        Req *r = (Req *)n->data;
+        Req *r = (Req *)n->actor;
         if (r->mode == 1) {
             Actor *a = r->actor;
             if (a) {
@@ -29,9 +27,9 @@ void ActorMgr_ApplyHiddenRequest(void)
             }
         }
         for (int i = 0; i < 4; i++) {
-            N *h = &g_ActorMgr.l[i].head;
+            ActorLink *h = &g_ActorMgr[i].node;
             for (n = h->next; n != h; n = n->next) {
-                Actor *a = (Actor *)n->data;
+                Actor *a = n->actor;
                 if (r->mode == 0 || (a != r->actor && a != t)) {
                     if (!(a->flags & 0x80))
                         a->nextHidden = r->value;

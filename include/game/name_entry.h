@@ -35,7 +35,7 @@ typedef struct NameEntry {
     int kanjiScroll;
     int kanjiKey;
     void * strings;
-    StateProp state;
+    ScreenState state;
     NameEntryParams params;
     char pad2E8[0x8];
     Vec2A cursorOffset;

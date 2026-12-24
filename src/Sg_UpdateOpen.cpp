@@ -1,9 +1,9 @@
+#include "game/byte_flag.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
 
 extern "C" {
-struct Uc { unsigned char v; Uc() {} Uc(const Uc &o) { v = o.v; } };
-struct Info { int a, b, c, d, e; unsigned char f, g, h; Uc i; };
+struct Info { int a, b, c, d, e; unsigned char f, g, h; ByteFlag i; };
 struct T { int w[0x40]; };
 union Color { int word; unsigned char rgba[4]; };
 

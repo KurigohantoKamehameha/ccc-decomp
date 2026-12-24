@@ -11,8 +11,8 @@ struct Ind { char p[0x24]; int n; char q[0x18]; Pos2 pos; void SetPos(Pos2 v) { 
 struct S { char p[0x50]; char l50[0x7E0]; Pair pair[2]; Ind ind; char pad[0x30]; char scrollBar[0x9C]; char state[0x14]; Data d; int tab, helpTab; unsigned char finished; };
 extern "C" {
 void ItemMenu_CallState(void *, S *);
-bool ItemMenu_IsState(void *, const MethodPtr &);
-extern const MethodPtr ItemMenu_UpdateOpen_method, ItemMenu_UpdateMain_method, ItemMenu_UpdateClose_method;
+bool ItemMenu_IsState(void *, const MethodValue &);
+extern const MethodValue ItemMenu_UpdateOpen_method, ItemMenu_UpdateMain_method, ItemMenu_UpdateClose_method;
 void Layout_Update(void *);
 void MenuIndicator_Update(void *);
 extern const char *g_ItemMenuSharCsr00Part, *g_ItemMenuCodeIcon01Part, *g_ItemMenuSharColonPart, *g_ItemMenuShar32x3206Part;

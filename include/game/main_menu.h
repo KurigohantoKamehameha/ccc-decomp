@@ -42,7 +42,7 @@ typedef struct MainMenu {
     char equipPage;
     char sgPage;
     char pad4B2[0x2];
-    StateProp state;
+    ScreenState state;
     MainMenuParams params;
     unsigned char saveFinished;
     unsigned char f4D1;

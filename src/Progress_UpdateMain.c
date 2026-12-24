@@ -13,8 +13,8 @@ typedef struct StateHandler StateHandler;
 extern unsigned int g_LayoutHidden;
 extern int Layout_IsMotionStop(Layout *);
 extern int Layout_GetFrame(Layout *);
-extern void Progress_SetPhase(StateProp *, int);
-extern void Progress_SetState(StateProp *, const StateHandler *, unsigned char);
+extern void Progress_SetPhase(ScreenState *, int);
+extern void Progress_SetState(ScreenState *, const StateHandler *, unsigned char);
 extern const StateHandler Progress_Unload_method;
 extern int Progress_GetInMotion(Progress *);
 extern int Progress_GetNextMotion(Progress *);
@@ -38,7 +38,7 @@ void Progress_UpdateMain(Progress *menu)
     }
     case 2: {
         int motion = Progress_GetNextMotion(menu);
-        StateProp *sequence = &menu->state;
+        ScreenState *sequence = &menu->state;
         if (motion >= 0) {
             Layout_PlayMotion(&menu->layout, motion, 1, 0);
             Progress_SetPhase(sequence, 3);

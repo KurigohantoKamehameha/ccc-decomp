@@ -1,9 +1,9 @@
+#include "game/byte_flag.h"
 #include "game/layout.h"
 #include "game/save.h"
 #include "game/vec_copy.h"
 #include "game/shop.h"
 extern "C" {
-struct Uc { unsigned char v; Uc() {} Uc(const Uc &o) { v = o.v; } };
 
 
 struct Item { int a, b; char name[0x54]; int buyPrice, sellPrice; };

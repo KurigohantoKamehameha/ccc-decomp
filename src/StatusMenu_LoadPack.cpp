@@ -3,11 +3,11 @@
 
 
 extern "C" char s_pack_statusmenu[1];
-extern "C" Pmf StatusMenu_LoadAssets_method;
+extern "C" MethodPtr StatusMenu_LoadAssets_method;
 extern "C" void Pak_Request(const char *, int, int, int, int);
 extern "C" void StatusMenu_SetPhase(void *, int);
 extern "C" int Pak_PendingCount(void);
-extern "C" void StatusMenu_SetState(void *, const Pmf *, bool);
+extern "C" void StatusMenu_SetState(void *, const MethodPtr *, bool);
 extern "C" void StatusMenu_LoadPack(struct StatusMenu *menu)
 {
     switch (menu->state.phase) {

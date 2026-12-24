@@ -14,7 +14,7 @@ typedef struct SgDir {
     char pad48[0x8];
     Layout layout;
     Surface icons[4];
-    StateProp state;
+    ScreenState state;
     char pad204[0x4];
     FileRef text;
     int kind;

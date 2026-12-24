@@ -9,7 +9,7 @@ struct Tex { int id[4]; unsigned char kind[4]; int n, cur; bool f1C; void Next()
 struct Surface { char p[0x2C]; int image, f30, flags; char q[0x18]; };
 struct S { char p[0x50]; char l50[0x60]; Surface sB0; char state[0x10]; int f110; Info info; char q[0x70]; Tex tex; };
 extern "C" {
-extern const MethodPtr Gallery_UpdateSelect_method;
+extern const MethodValue Gallery_UpdateSelect_method;
 extern int g_SurfaceHidden;
 extern const char s_s_pak[1];
 void Layout_PlayMotion(void *, int, int, int);
@@ -32,7 +32,7 @@ void TexBank_Free(int);
 void *memset(void *, int, unsigned int);
 int sprintf(char *, const char *, ...);
 void Pak_Release(char *);
-void Gallery_SetState(void *, const MethodPtr &, bool);
+void Gallery_SetState(void *, const MethodValue &, bool);
 }
 extern "C" void Gallery_UpdateView(S *s)
 {

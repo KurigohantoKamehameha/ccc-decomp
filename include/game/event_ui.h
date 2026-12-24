@@ -21,7 +21,7 @@ typedef struct EventUI {
     void *vtable;
     char pad48[0x8];
     Layout layout;
-    StateProp state;
+    ScreenState state;
     EventUIParams params;
     char padC6[0x2];
     int image;

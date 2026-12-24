@@ -22,7 +22,7 @@ typedef struct StaffRoll {
     char pad48[0x8];
     Layout layout;
     Layout layoutB0;
-    StateProp state;
+    ScreenState state;
     StaffRollParams params;
     char pad126[0x2];
     int page;

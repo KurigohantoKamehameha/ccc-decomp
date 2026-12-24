@@ -4,9 +4,9 @@
 #include "game/gallery_screen.h"
 #include "game/state_prop.h"
 
-extern "C" Pmf Gallery_Unload_method;
+extern "C" MethodPtr Gallery_Unload_method;
 extern "C" void Gallery_SetPhase(void *, int);
-extern "C" void Gallery_SetState(void *, const Pmf *, bool);
+extern "C" void Gallery_SetState(void *, const MethodPtr *, bool);
 extern "C" void Gallery_UpdateClose(struct GalleryScreen *screen)
 {
     switch (screen->state.phase) {

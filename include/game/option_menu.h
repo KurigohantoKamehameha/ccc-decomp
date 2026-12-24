@@ -31,7 +31,7 @@ typedef struct OptionMenu {
     Surface surfaces750[2];
     Layout indicator;
     FileRef text;
-    StateProp state;
+    ScreenState state;
     OptionMenuParams params;
     char pad872[0x2];
     OptionConfig config;

@@ -1,16 +1,13 @@
 #include "game/actor.h"
 #include "game/script.h"
-typedef struct Node { Actor *actor; struct Node *next, *prev; } Node;
-typedef struct { Node head; char gap[0x1C04]; } Group;
-typedef struct { char pad[0x910]; Group groups[4]; } Manager;
-extern Manager g_ActorMgr;
+extern Actor g_ActorMgr[4];
 int Actor_GetReactionAction(Actor *); int Actor_GetForcedAction(Actor *); void ScriptContext_SetActor(Actor *); void Actor_ApplyAction(Actor *);  void Actor_UpdateSteering(Actor *);
 void ActorMgr_UpdateReactions(void)
 {
     int i;
     for (i = 0; i < 4; i++) {
-        Node *h = &g_ActorMgr.groups[i].head;
-        Node *n = h->next;
+        ActorLink *h = &g_ActorMgr[i].node;
+        ActorLink *n = h->next;
         if (n != h) {
             do {
                 Actor *a = n->actor;

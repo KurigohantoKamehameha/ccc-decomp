@@ -1,10 +1,10 @@
+#include "game/byte_flag.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
 
 extern "C" {
 enum E4 { E40, E41 };
-struct Uc { unsigned char v; Uc() {} Uc(const Uc &o) { v = o.v; } };
-struct Q { int a, b, c, d, e; unsigned char f, g, h; Uc i; };
+struct Q { int a, b, c, d, e; unsigned char f, g, h; ByteFlag i; };
 struct Fl { unsigned char d, e; }; struct G { int a, b, c; Fl f; };
 struct Pool { int files[4]; int lines, linesSize; int texts[5], textSizes[5]; };
 

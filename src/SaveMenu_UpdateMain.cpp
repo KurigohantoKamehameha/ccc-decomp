@@ -1,8 +1,8 @@
+#include "game/byte_flag.h"
 #include "game/layout.h"
 #include "game/save.h"
 #include "game/save_menu.h"
 extern "C" {
-struct Uc { unsigned char v; Uc() {} Uc(const Uc &o) { v = o.v; } };
 
 struct Menu { char p[0x48]; char *saveTask; };
 

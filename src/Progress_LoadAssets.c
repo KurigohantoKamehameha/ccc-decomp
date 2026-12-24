@@ -25,8 +25,8 @@ extern const char s_interface_progress_pgst_mot_mob[1];
 extern const char s_interface_progress_0000_txb[1];
 extern const StateHandler Progress_Unload_method;
 extern const StateHandler Progress_UpdateMain_method;
-extern void Progress_SetState(StateProp *, const StateHandler *, unsigned char);
-extern void Progress_SetPhase(StateProp *, int);
+extern void Progress_SetState(ScreenState *, const StateHandler *, unsigned char);
+extern void Progress_SetPhase(ScreenState *, int);
 
 void Progress_LoadAssets(Progress *menu)
 {
