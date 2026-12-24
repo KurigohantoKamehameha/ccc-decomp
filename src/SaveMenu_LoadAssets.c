@@ -31,12 +31,12 @@ void SaveMenu_LoadAssets(SaveMenu *menu)
         const char *layout = g_SaveMenuFiles0.layout;
         const char *motion = g_SaveMenuFiles0.motion;
         const char *textures = g_SaveMenuFiles0.textures;
-        menu->f2A8 = 4;
+        menu->entryCount = 4;
         if (SaveMenu_HasTwoEntries(menu)) {
             layout = g_SaveMenuFiles1.layout;
             motion = g_SaveMenuFiles1.motion;
             textures = g_SaveMenuFiles1.textures;
-            menu->f2A8 = 1;
+            menu->entryCount = 1;
         }
         if (!LayoutRes_Load(layout, 0x405, 1) ||
             !ResTable_Add(motion, 0x405) ||

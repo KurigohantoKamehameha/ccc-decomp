@@ -6,7 +6,7 @@ struct __attribute__((aligned(16))) V { float x, y; int z, w; V() {} V(float a, 
 union Color { int word; unsigned char rgba[4]; };
 struct Surf { V pos; char p[0x10]; int color; char q[0x10]; int f34; char r[0x18]; };
 struct Para { char p[0x48]; int f48, f4C, current, f54, f58, f5C, f60, f64; short f68; };
-struct S { char p[0x50]; char lay[0x630]; Surf s680[5]; char q[0x190]; Surf s9A0, s9F0, sA40; char gA90[0x40], gAD0[0x4B0]; char fF80[0x28]; int fFA8; };
+struct S { char p[0x50]; char lay[0x630]; Surf s680[5]; char q[0x190]; Surf s9A0, s9F0, sA40; char gA90[0x40], gAD0[0x4B0]; char fF80[0x28]; int shownPage; };
 extern int D_08A2E280; extern V D_08A2E290, g_LayoutTextScale; extern int g_RankImages[9], g_StatusDigitImages[1], g_ServantClassImages[1];
 extern const char *g_StatusMenuStHpGage00Part, *g_StatusMenuSharNo0001Part, *g_StatusMenuSharNo0010Part, *g_StatusMenuSharNo0000Part, *g_StatusMenuStMpGage00Part, *g_StatusMenuSharNo0011Part, *g_StatusMenuSharNo0003Part, *g_StatusMenuSharNo0002Part, *g_StatusMenuStNo00Part, *g_StatusMenuIcon03Part, *g_StatusMenuFont03Part;
 int StatusMenu_GetServantTextId(S *, int, int); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void Number_DrawEx(int *, V *, V *, int, int, int, int, int, int, bool, int); void Gauge_SetPos(void *, V *); void Gauge_SetColor(void *, Color); void Gauge_SetRate(void *, float); int EnemyId_GetBand(int); void Surface_SetResource(Surf *, int); const char *Chunk_Find(void *, int); void Layout_DrawText(void *, V *, V *, const char *, int, int, int);
@@ -137,7 +137,7 @@ Para *t = &(*(Para *)&g->servantParam);
         c.rgba[1] = 0xF0;
         c.rgba[2] = 0xF0;
         int id = -1;
-        if (o->fFA8 == 0) {
+        if (o->shownPage == 0) {
             switch (g->playerId) {
             case 0:
                 id = g->playerOutfit + 0x64;
@@ -146,7 +146,7 @@ Para *t = &(*(Para *)&g->servantParam);
                 id = g->playerOutfit + 0x68;
                 break;
             }
-        } else if (o->fFA8 == 1) {
+        } else if (o->shownPage == 1) {
             switch (g->servantId) {
             case 17:
                 id = g->servantCostume;

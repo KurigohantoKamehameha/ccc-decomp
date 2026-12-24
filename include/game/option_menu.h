@@ -32,10 +32,10 @@ typedef struct OptionMenu {
     OptionMenuParams params;
     char pad872[0x2];
     char config[28];
-    int f890;
-    int f894;
+    int cursor;
+    int helpChars;
     char pad898[0x20];
-    int f8B8;
+    int layer;
     char pad8BC[0x44];
 } OptionMenu;
 

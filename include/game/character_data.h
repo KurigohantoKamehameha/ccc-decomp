@@ -17,12 +17,12 @@ extern CharacterData *CharaData_Find(int);
 struct CharacterData {
     int id, group;
     unsigned flags;
-    int f0C, f10;
+    int f0C, costume;
     void *file;
-    int f18, f1C;
+    int f18, effectPack;
     char resource[0x230];
     void *motionPaks[8];
-    int uvAnimPak, f274;
+    int uvAnimPak, texBank;
     CharacterData *owner;
     char pad27C[0x14];
 

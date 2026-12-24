@@ -9,12 +9,12 @@ struct Fl { unsigned char d, e; }; struct G { int a, b, c; Fl f; };
 struct Pool { int f0[4]; int f10, f14; int f18[5], f2C[5]; };
 
 struct Voc { char p[0x20]; int f20; }; struct Snd { int a; Voc f4; };
-struct S { char p[0x50]; Layout l50, lB0, l110, l170, l1D0; char f230[0x10]; int state; Q q; char r[0x84]; char f2E0[0x30]; char f310[0xAC0]; char fDD0[0x800], f15D0[0x800], f1DD0[0x800], f25D0[0x1060]; int f3630[27]; int f369C; char t[0x40]; int f36E0; unsigned int f36E4; int f36E8, f36EC; };
+struct S { char p[0x50]; Layout l50, lB0, l110, l170, l1D0; char f230[0x10]; int state; Q q; char r[0x84]; char f2E0[0x30]; char f310[0xAC0]; char fDD0[0x800], f15D0[0x800], f1DD0[0x800], f25D0[0x1060]; int entryIds[27]; int entryCount; char t[0x40]; int f36E0; unsigned int openMode; int f36E8, f36EC; };
 extern const char s_sg01_b[1], s_sg02_b[1], s_sg03_b[1], s_sg04_a[1], s_sg04_b[1], s_point4[1], s_help[1], Sg_UpdateClose_method[1], s_fmt_s_s_3[1], s_pak_2[1]; extern const char *g_LayoutHidden; extern Pool g_SgFiles; extern Snd *g_Sound; extern float g_DefaultTextSize;
 extern unsigned int D_08A2E0A0, D_08A2E0C0, D_08A2E0E0, D_08A2E100; extern V D_08A2E0B0, D_08A2E0D0, D_08A2E0F0, D_08A2E110;
 int Sg_GetSelectedEntry(S *); G SgEntry_Get(int); int Flag_Get(int); int SgEntry_IsUnlockedByFlag71(int); void Layout_ShowPartNamed(Layout *, const char *, int); int Sg_GetSelectedUnlockedIndex(S *); int MenuInput_IsCrossPressed(int); int MenuInput_IsCirclePressed(int); void Layout_PlayMotion(Layout *, int, unsigned char, unsigned char); void Sg_SetPhase(void *, int); void Se_Play(int); int TextField_CalcHeight(void *, int); void ScrollBar_SetupEx(void *, float, float, int, int, float, int, int); void ScrollBar_SetPos(void *, V *); void ScrollBar_SetAdditive(void *); void MenuInput_SelectUpDownWrap(int *, int, int); int Layout_IsMotionStop(Layout *); void Sg_SetState(void *, const char *, int); void Layout_Release(Layout *); void File_Free(int); void TexBank_Free(int); void ResTable_Remove(int); void LayoutRes_Unload(int); const char *Sg_GetCharaPakName(S *, int); void *memset(void *, int, unsigned int); int sprintf(char *, const char *, ...); void Pak_Release(char *); void Layout_SetFlags(Layout *, const char *); void Layout_ClearFlags(Layout *, const char *); void FadeRect_FadeIn(void *); void FadeRect_FadeOut(void *); void Sound_StopVoice(Snd *, int, int); int Sg_GetEntryText(S *, int, int); void Sg_PlayVoice(S *, int); void Sound_PlayVoice(Snd *, int, int, bool, int, int); void Sg_SetParam(void *, Q *); void SgEntry_Dtor(G *, int);
 }
-inline int Current(S *s) { int r = 9; Q *q = &s->q; int i = q->a; if (i >= 0 && i < s->f369C) r = s->f3630[i]; return r; }
+inline int Current(S *s) { int r = 9; Q *q = &s->q; int i = q->a; if (i >= 0 && i < s->entryCount) r = s->entryIds[i]; return r; }
 inline void FreePool(Pool *p) { for (int i = 4; i >= 0; i--) { File_Free(p->f18[i]); p->f18[i] = 0; p->f2C[i] = 0; } if (p->f10) { File_Free(p->f10); p->f10 = 0; p->f14 = 0; } }
 inline void Voice(Snd *p, int v, int a, bool b, int c, int d) { Sound_PlayVoice(p, v, a, b, c, d); }
 inline void Help(Q &q, signed char n) { q.e = n; }
@@ -145,7 +145,7 @@ extern "C" void Sg_UpdateProfile(S *sg)
         break;
     case 1:
         if (Layout_IsMotionStop(&sg->l170)) {
-            if (sg->f36E4 == 1) {
+            if (sg->openMode == 1) {
                 Sg_SetState(sg->f230, Sg_UpdateClose_method, 0);
             } else {
                 Layout_PlayMotion(&sg->l50, 0, 1, 0);

@@ -60,7 +60,7 @@ typedef struct Shop {
     FileRef text;
     ScrollBar scrollBar;
     char padDC0[0x4];
-    int fDC4;
+    int shopkeeper;
     char padDC8[0x4];
     int helpTab;
     char padDD0[0x8];

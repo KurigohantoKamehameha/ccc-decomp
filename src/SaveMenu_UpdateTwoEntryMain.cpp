@@ -1,8 +1,8 @@
 #include "game/layout.h"
 
 struct Info { int a, b; unsigned char c, d; Info(const Info &o) : a(o.a), b(o.b), c(o.c), d(o.d) {} };
-struct Dlg { char p[0x48]; void *f48; };
-struct S { char p[0x50]; char lay[0xFC]; char seq[0x10]; unsigned int state; Info info; char q[0x134]; int mode, f2A4, f2A8, f2AC, f2B0, f2B4; };
+struct Dlg { char p[0x48]; void *saveTask; };
+struct S { char p[0x50]; char lay[0xFC]; char seq[0x10]; unsigned int state; Info info; char q[0x134]; int mode, f2A4, entryCount, f2AC, resumeArea, resumeEntry; };
 extern "C" {
 extern const char SaveMenu_UpdateClose_method[1], SaveMenu_Unload_method[1]; extern Dlg *g_SystemDialog;
 void SaveMenu_SetParam(void *, Info *); void SaveMenu_SetPhase(void *, int); void SaveMenu_SetState(void *, const char *, int); void SaveMenu_MoveCursorPart(S *); int SaveMenu_GetDecideMotion(S *); int MenuInput_IsCirclePressed(int); int MenuInput_IsCrossPressed(int); int MenuInput_SelectUpDownWrap(Info *, int, int);
@@ -32,7 +32,7 @@ void SaveMenu_UpdateTwoEntryMain(S *s)
                     int m1 = SaveMenu_GetDecideMotion(s);
                     Layout_PlayMotion(s->lay, m1, 1, 0);
                     SaveMenu_SetPhase(s->seq, 4);
-                    SaveDialogTask_Request(g_SystemDialog->f48, 2);
+                    SaveDialogTask_Request(g_SystemDialog->saveTask, 2);
                     Se_Play(3);
                     break;
                 case 0:
@@ -53,8 +53,8 @@ void SaveMenu_UpdateTwoEntryMain(S *s)
                         int m2 = SaveMenu_GetDecideMotion(s);
                         Layout_PlayMotion(s->lay, m2, 1, 0);
                         Se_Play(3);
-                        Save_SetResumePoint(m, s->f2B0, s->f2B4);
-                        SaveDialogTask_Request(g_SystemDialog->f48, 0);
+                        Save_SetResumePoint(m, s->resumeArea, s->resumeEntry);
+                        SaveDialogTask_Request(g_SystemDialog->saveTask, 0);
                         SaveData_SetIsClearData(0);
                         break;
                     }
@@ -68,7 +68,7 @@ void SaveMenu_UpdateTwoEntryMain(S *s)
                     Se_Play(5);
                 }
                 else
-                    if (MenuInput_SelectUpDownWrap(&i, s->f2A8, 0))
+                    if (MenuInput_SelectUpDownWrap(&i, s->entryCount, 0))
                     {
                         if (0 == i.a)
                         {

@@ -37,8 +37,8 @@ void TitleAdvice_Update(TitleAdvice *advice)
             if (((Animation *)advice->mob)->flags & 2) advice->step = 12;
             break;
         case 12:
-            ++advice->f54;
-            if (Advance() || advice->f54 == 90) {
+            ++advice->stepFrames;
+            if (Advance() || advice->stepFrames == 90) {
                 Mob_Play(((Animation *)advice->mob), -1, 1, 0);
                 advice->step = 13;
             }
@@ -52,12 +52,12 @@ void TitleAdvice_Update(TitleAdvice *advice)
         case 14:
             if (((Animation *)advice->mob)->flags & 2) {
                 advice->step = 15;
-                advice->f54 = 0;
+                advice->stepFrames = 0;
             }
             break;
         case 15:
-            ++advice->f54;
-            if (Advance() || advice->f54 == 90) {
+            ++advice->stepFrames;
+            if (Advance() || advice->stepFrames == 90) {
                 Mob_Play(((Animation *)advice->mob), -1, 3, 0);
                 advice->step = 16;
             }

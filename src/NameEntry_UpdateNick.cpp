@@ -2,7 +2,7 @@
 
 extern "C" {
 #include "game/pad.h"
-struct S { char p[0x60]; Layout lay; char padC0[0x1E8]; char seq[0x10]; int state; char q[0x34]; float f2F0, f2F4; char r[0x18]; int f310; char t[0x1C]; int f330, f334, f338, f33C; char f340; bool f341; };
+struct S { char p[0x60]; Layout lay; char padC0[0x1E8]; char seq[0x10]; int state; char q[0x34]; float cursorOffset, f2F4; char r[0x18]; int cursor; char t[0x1C]; int f330, error, f338, tableMode; char f340; bool tableOpen; };
 extern const char NameEntry_UpdateMessage_method[1], NameEntry_UpdateConfirm_method[1], NameEntry_UpdateName_method[1];
 int NameEntry_IsPrevState(void *, const char *); void NameEntry_SetPhase(void *, int); void NameEntry_SetState(void *, const char *, int); void Layout_PlayMotion(Layout *, int, int, int); int Layout_IsMotionStop(Layout *); int NameEntry_UpdateCursor(S *); int MenuInput_IsCirclePressed(int);
 char *NameEntry_GetTableChar(S *, int); void NameEntry_WriteNickChar(S *, char *); void NameEntry_DeleteNickChar(S *); void NameEntry_MoveNickCursorRight(S *); void NameEntry_MoveNickCursorLeft(S *); int NameEntry_UpdateButtons(S *, int, int); char *NameEntry_GetPressedKanji(S *);
@@ -14,7 +14,7 @@ inline bool Edit(S *s)
     if (Hit(6) == true) { NameEntry_MoveNickCursorLeft(s); return true; }
     { int k = NameEntry_UpdateButtons(s, 1, 3); if (k) {
         if (k > 0) {
-            if (s->f334 < 0) { NameEntry_SetPhase(s->seq, 4); }
+            if (s->error < 0) { NameEntry_SetPhase(s->seq, 4); }
             else { Layout_PlayMotion(&s->lay, 12, 1, 0); NameEntry_SetPhase(s->seq, 5); }
         } else { Layout_PlayMotion(&s->lay, 14, 1, 1); NameEntry_SetPhase(s->seq, 3); } return true; } return false; }
 }
@@ -37,9 +37,9 @@ void NameEntry_UpdateNick(S *menu)
     case 2:
         if (NameEntry_UpdateCursor(menu))
             break;
-        if (menu->f33C != 3) {
-            if (MenuInput_IsCirclePressed(-1) && menu->f310) {
-                NameEntry_WriteNickChar(menu, NameEntry_GetTableChar(menu, menu->f33C));
+        if (menu->tableMode != 3) {
+            if (MenuInput_IsCirclePressed(-1) && menu->cursor) {
+                NameEntry_WriteNickChar(menu, NameEntry_GetTableChar(menu, menu->tableMode));
             } else {
                 Edit(menu);
             }
@@ -67,8 +67,8 @@ void NameEntry_UpdateNick(S *menu)
     int n = menu->f330;
     if (n >= 4)
         n = 3;
-    menu->f2F0 = n * 18.0f;
+    menu->cursorOffset = n * 18.0f;
     menu->f2F4 = 0.0f;
-    menu->f341 = (estate >= 0) & (estate < 5);
+    menu->tableOpen = (estate >= 0) & (estate < 5);
 }
 }

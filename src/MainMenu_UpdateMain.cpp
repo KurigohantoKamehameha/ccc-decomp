@@ -3,7 +3,7 @@
 struct PMF { int off; void *fn; };
 struct Pair { int a; float b; };
 struct St { char p[0x10]; int f10; Pair f14; bool f1C, f1D; };
-struct S { char p[0x120]; char l120[0x60]; char l180[0x30C]; int f48C, f490, f494, f498; bool f49C; bool Is(int k) const { return f48C == k; } char q[0x17]; St st; };
+struct S { char p[0x120]; char l120[0x60]; char l180[0x30C]; int selection, f490, moveDir, f498; bool f49C; bool Is(int k) const { return selection == k; } char q[0x17]; St st; };
 extern "C" {
 void MainMenu_DisableFieldUi(void);
 void MainMenu_ResetState(void *);
@@ -98,7 +98,7 @@ extern "C" void MainMenu_UpdateMain(S *menu)
         bool ok = MenuInput_IsCirclePressed(-1);
         if (ok) {
             int unit = 1;
-            if (menu->f48C == unit && Flag_Get(0x43))
+            if (menu->selection == unit && Flag_Get(0x43))
                 ok = false;
             if (ok)
                 Se_Play(3);
@@ -106,7 +106,7 @@ extern "C" void MainMenu_UpdateMain(S *menu)
                 Se_Play(7);
         }
         if (ok) {
-            switch (menu->f48C) {
+            switch (menu->selection) {
             case 0:
                 MainMenu_SetState(&menu->st, MainMenu_UpdateStatus_method, false);
                 break;
@@ -130,9 +130,9 @@ extern "C" void MainMenu_UpdateMain(S *menu)
             MainMenu_SetPhase(&menu->st, 4);
             Se_Play(5);
         } else {
-            int sel = menu->f48C;
+            int sel = menu->selection;
             int r = MenuInput_SelectUpDownWrap(&sel, 4, 0);
-            if (sel != menu->f48C) {
+            if (sel != menu->selection) {
                 unsigned int limit = 1;
                 int dir = -1, m = -1;
                 if (r == limit)
@@ -157,9 +157,9 @@ extern "C" void MainMenu_UpdateMain(S *menu)
                     m = 6;
                     break;
                 }
-                menu->f48C = now;
+                menu->selection = now;
                 Layout_PlayMotion(menu->l120, m, 1, 0);
-                menu->f494 = dir;
+                menu->moveDir = dir;
             }
         }
         break;

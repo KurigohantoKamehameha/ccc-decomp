@@ -6,7 +6,7 @@ struct __attribute__((aligned(16))) V : Vec2WA { V() { x = 0.0f; y = 0.0f; } };
 union Color { int word; unsigned char rgba[4]; };
 struct Surf { Vec2WA pos; char p[0x10]; int color; char p2[0x10]; int f34; char q[0x18]; };
 struct Ind : Layout { void Tint(Color c); };
-struct S { char p[0x50]; char lay[0xAC0]; Surf a[10]; Surf b, c; char pad[0x50]; Ind ind; char q[0x30]; int fFB0, fFB4; };
+struct S { char p[0x50]; char lay[0xAC0]; Surf a[10]; Surf b, c; char pad[0x50]; Ind ind; char q[0x30]; int column, row; };
 extern const char *g_StatusMenuPositionSurfacesShar32x3200Part, *g_StatusMenuPositionSurfacesStBg01Part, *g_StatusMenuPositionSurfacesShar32x3201Part, *g_StatusMenuPositionSurfacesShar32x3202Part, *g_StatusMenuPositionSurfacesSharCsr00Part; extern int g_SurfaceHidden; extern float g_LayoutTextOffsetY;
 int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, V *); Color Layout_GetPartColorNamed(Layout *, const char *); void Layout_ShowPartNamed(Layout *, const char *, int); void Layout_SetPartAlpha(Layout *, int, Color);
 void func_089986A8(Vec2WA *, Vec2WA *, Vec2WA *); void Layout_SetAllPartOffsets(Layout *, V *); void MenuIndicator_Update(void *);
@@ -29,12 +29,12 @@ void StatusMenu_PositionSurfaces(S *s)
     p.y = a.y + 129.0f;
     V q;
     Layout_GetPartPos(l, Layout_FindPart(l, g_StatusMenuPositionSurfacesStBg01Part), &q);
-    bool last = s->fFB4 == 5;
+    bool last = s->row == 5;
     V r;
     Layout_GetPartPos(l, Layout_FindPart(l, g_StatusMenuPositionSurfacesSharCsr00Part), &r);
     if (!last) {
         Vec2WA off;
-        float x = s->fFB0, y = s->fFB4;
+        float x = s->column, y = s->row;
         off.x = x * 217.0f;
         off.y = y * 21.0f;
         (Vec2WA &)r = Add(r, off);

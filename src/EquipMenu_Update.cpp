@@ -21,7 +21,7 @@ struct Surface { P2 pos; char p[0x10]; Color col; int f24, f28, f2C, f30, f34, f
     void SetAlphaI(int a) { int v = col.v; col.v = ((a & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF); } };
 
 struct Cur { int f0, f4, f8, fC, f10; };
-struct S { char p[0x50]; char l50[0x60]; Surface surf[25]; char l880[0x6C]; char f8EC[0x14]; Cur cur; char q[0x1C]; char f930[0x90]; char f9C0[0x140]; bool fB00; };
+struct S { char p[0x50]; char l50[0x60]; Surface surf[25]; char l880[0x6C]; char state[0x14]; Cur cur; char q[0x1C]; char scrollBar[0x90]; char dialog[0x140]; bool fB00; };
 extern "C" {
 void EquipMenu_CallState(void *, S *);
 int EquipMenu_IsSecondListSelected(S *);
@@ -41,7 +41,7 @@ void EquipMenu_Close(void);
 }
 extern "C" void EquipMenu_Update(S *menu)
 {
-    EquipMenu_CallState(menu->f8EC, menu);
+    EquipMenu_CallState(menu->state, menu);
     Cur *cur = &menu->cur;
     EquipEntry slots[5];
     if (!EquipMenu_IsSecondListSelected(menu)) {
@@ -55,7 +55,7 @@ extern "C" void EquipMenu_Update(S *menu)
     }
     Layout_Update(menu->l50);
     MenuIndicator_Update(menu->l880);
-    PopupDialog_Update(menu->f9C0);
+    PopupDialog_Update(menu->dialog);
     Equip_ListOwned(slots, 5, cur->f0);
     {
         P2 p(0.0f, 0.0f);
@@ -107,7 +107,7 @@ extern "C" void EquipMenu_Update(S *menu)
     {
         P2 p(0.0f, 0.0f);
         Layout_GetPartPos(menu->l50, Layout_FindPart(menu->l50, g_EquipMenuScrollbarPart), &p);
-        ScrollBar_SetPos(menu->f930, &p);
+        ScrollBar_SetPos(menu->scrollBar, &p);
     }
     if (menu->fB00 == 1)
         EquipMenu_Close();

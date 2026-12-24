@@ -69,15 +69,15 @@ typedef struct Sg {
     SgItem items[12];
     SgLine lines[22];
     SgText texts[5];
-    char f35A0[4];
+    char list[4];
     char pad35A4[0x8C];
     int entryIds[18];
     int entryImages[9];
     int entryCount;
     IntRing rings[4];
     int mode;
-    int f36E4;
-    int f36E8;
+    int openMode;
+    int openChara;
     int f36EC;
     unsigned char f36F0;
     char pad36F1[0xF];

@@ -6,7 +6,7 @@ struct Surf0 { Pos pos; char p[0x10]; int color; int f24, f28; char q[0x10]; int
 struct Surf : Surf0 { };
 
 struct Gauge { char p[0x40]; };
-struct S { char p[0x120]; Layout l120, l180; Surf s1E0, s230, s280, s2D0, s320, s370; Gauge g3C0, g400, g440; char chunk[0xC]; int f48C; char q[0xC]; unsigned char f49C; };
+struct S { char p[0x120]; Layout l120, l180; Surf s1E0, s230, s280, s2D0, s320, s370; Gauge g3C0, g400, g440; char chunk[0xC]; int selection; char q[0xC]; unsigned char f49C; };
 struct R { int a, n, c; unsigned char ok, busy, x, y; };
 struct Info;
 struct Stat { char p[0x48]; int f48, f4C, f50, f54; };
@@ -164,7 +164,7 @@ extern "C" void MainMenu_Draw(S *menu)
             Layout_GetPartPos(l2, Layout_FindPart(l2, g_MainMenuFont00Part), &p);
             p.x -= 8.0f;
             Pos size(15.0f, 15.0f);
-            int id = menu->f48C;
+            int id = menu->selection;
             if (id == 1 && Flag_Get(0x43))
                 id = 5;
             Layout_DrawText(l2, &p, &size, Chunk_Find(menu->chunk, id), c.word, 0, 3);

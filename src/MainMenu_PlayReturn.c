@@ -6,7 +6,7 @@ extern void Layout_ClearFade(Layout *);
 void MainMenu_PlayReturn(MainMenu *menu)
 {
     int motion = 2;
-    switch (menu->f48C) {
+    switch (menu->selection) {
     case 0:
         motion = 2;
         break;

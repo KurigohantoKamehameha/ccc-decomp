@@ -10,7 +10,7 @@ struct BattleView : Battle {
 };
 
 struct Cam {
-    char pad0[0x48]; int f48; char pad4C[0x2E4]; V f330, f340; char pad350[0xB0]; V f400; int f410; char pad414[0x30]; int f444; char pad448[0x48]; V f490, f4A0, f4B0, f4C0; char pad4D0[4]; int f4D4, f4D8;
+    char pad0[0x48]; int f48; char pad4C[0x2E4]; V target, f340; char pad350[0xB0]; V f400; int f410; char pad414[0x30]; int f444; char pad448[0x48]; V f490, f4A0, f4B0, f4C0; char pad4D0[4]; int f4D4, f4D8;
 };
 struct CamM : Cam {
     void S4(int v) { f4D8 = v; f48 |= 0x20; }
@@ -38,7 +38,7 @@ extern "C" void GameCamera_UpdateKeyMove(CamN *cam)
 {
     BattleView *b = (BattleView *)Battle_Get();
     if (!b) return;
-    V t, eye, at; V *pt = &t; Copy(t, cam->f340); eye = t; CamN *c2 = cam; t.x = c2->f330.x; t.y = c2->f330.y; t.z = c2->f330.z; at = t;
+    V t, eye, at; V *pt = &t; Copy(t, cam->f340); eye = t; CamN *c2 = cam; t.x = c2->target.x; t.y = c2->target.y; t.z = c2->target.z; at = t;
     if (cam->f410 == 0) {
         GameCamera_SetRoll(cam, 0.0f);
         GameCamera_StartRollStep(cam, 0, 0.0f);
@@ -70,6 +70,6 @@ extern "C" void GameCamera_UpdateKeyMove(CamN *cam)
         }
         GameCamera_SetRoll(cam, k0.cameraRoll);
     }
-    cam->f340 = eye; cam->f330 = at;
+    cam->f340 = eye; cam->target = at;
     cam->f410++;
 }

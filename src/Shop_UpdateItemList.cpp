@@ -8,7 +8,7 @@ struct Req { int v0, v1, v2, v3, v4, v5, v6, v7, v8, v9; signed char list[0x30];
 struct Surf { char p[0x34]; int flags; char q[0x18]; };
 struct Item { int a, b; char name[0x54]; int f5C, f60; };
 struct Scroll { int a, b, c; };
-struct S { char p[0xE0]; char fE0[0x100]; int f1E0; char q0[0x2C]; Scroll f210; char q1[0xC]; char f228[0x78]; char lay[0x1F0]; Surf a490[7], a6C0[7], a8F0[7]; char q[0x190]; char seq[0x10]; int state; Req req; char fD24[0xC]; char fD30[0x90]; const char *fDC0; int fDC4, fDC8, fDCC; char r2[6]; unsigned char fDD6, fDD7, fDD8, fDD9; };
+struct S { char p[0xE0]; char dialog[0x100]; int f1E0; char q0[0x2C]; Scroll f210; char q1[0xC]; char f228[0x78]; char lay[0x1F0]; Surf a490[7], a6C0[7], a8F0[7]; char q[0x190]; char seq[0x10]; int state; Req req; char text[0xC]; char scrollBar[0x90]; const char *cursorPart; int fDC4, fDC8, helpTab; char r2[6]; unsigned char itemListReady, fDD7, confirmOpen, fDD9; };
 extern int g_SurfaceHidden; extern const char *g_ShopShar32x3212Part, *g_ShopSharCsr02Part; extern const char Shop_UpdateCategoryMenu_method[1];
 void Shop_SetupItemList(S *, int); void Shop_SetPhase(void *, int); void Shop_ApplyTransaction(void *); int Layout_IsMotionStop(void *); int MenuInput_IsCirclePressed(int); Item *Shop_GetItemAt(S *, int); int Shop_IsItemEntryKind2(S *, Item *); void Se_Play(int); int Shop_CanBuyItem(Item *, int, int *); void Item_FindOwned(int, int, Item **, int *); int Shop_IsStockFull(int, int); int Shop_IsSoldOut(int, int); void Shop_PlayCharacterVoice(S *); int MenuInput_IsCrossPressed(unsigned char); int MenuInput_IsSquarePressed(unsigned char); void Shop_SetModeImage(S *); int Shop_CountOwnedItems(S *); void MenuInput_ScrollList(int *, int *, int, int); unsigned int ListCursor_Update(void *, int, int, unsigned char *); void ScrollBar_ToTop(void *); void ScrollBar_ScrollDown(void *, bool); void ScrollBar_ToEnd(void *); void ScrollBar_ScrollUp(void *, bool); void Shop_SetParam(void *, Req *); void Layout_SetPartOffsetNamed(void *, const char *, V *); int Item_GetOwned(int, Item **, int *); int Shop_CanSellItem(Item *); int Item_CountOwned(void); void Layout_PlayMotion(void *, int, unsigned char, int); void Shop_SetState(void *, const char *, int); void PopupDialog_SetNoPause(void *, int); void PopupDialog_SetSelection(void *, int); void PopupDialog_SetMode(void *, int); const char *Chunk_Find(void *, int); void PopupDialog_SetText(void *, const char *, int); void Shop_PlayRandomVoice3(S *); void Shop_PlayRandomVoice5(S *); void Shop_SetSoldOut(int, int); void ShopSlot_Set(void *, int, int, int, int); void Shop_UpdateCount(S *, int, int, int, int);
 }
@@ -20,8 +20,8 @@ extern "C" void Shop_UpdateItemList(S *shop)
         Off(&shop->a6C0[i]);
         Off(&shop->a8F0[i]);
     }
-    shop->fDD6 = 0;
-    shop->fDD8 = 0;
+    shop->itemListReady = 0;
+    shop->confirmOpen = 0;
     switch (shop->state) {
     case 0:
         Shop_SetupItemList(shop, 0);
@@ -33,7 +33,7 @@ extern "C" void Shop_UpdateItemList(S *shop)
         Shop_ApplyTransaction(shop->f228);
         break;
     case 2:
-        shop->fDD6 = 1;
+        shop->itemListReady = 1;
         if (Layout_IsMotionStop(shop->lay)) {
             Req *q = &shop->req;
             if (q->v0 == 0) Shop_SetPhase(shop->seq, 3);
@@ -41,7 +41,7 @@ extern "C" void Shop_UpdateItemList(S *shop)
         }
         break;
     case 3: {
-        shop->fDD6 = 1;
+        shop->itemListReady = 1;
         Req r = shop->req;
         if (MenuInput_IsCirclePressed(-1)) {
             Item *it = Shop_GetItemAt(shop, r.v4 + r.v5);
@@ -70,7 +70,7 @@ extern "C" void Shop_UpdateItemList(S *shop)
             r.v7 = -1;
             r.v8 = -1;
         } else if (MenuInput_IsSquarePressed(1)) {
-            shop->fDCC = !shop->fDCC;
+            shop->helpTab = !shop->helpTab;
             Shop_SetModeImage(shop);
         } else {
             int n = Shop_CountOwnedItems(shop);
@@ -85,11 +85,11 @@ extern "C" void Shop_UpdateItemList(S *shop)
                     r.v4 = shop->f210.a - shop->f210.b;
                     r.v5 = shop->f210.b;
                     if (k == 2) {
-                        if (hit) ScrollBar_ToTop(shop->fD30);
-                        else ScrollBar_ScrollDown(shop->fD30, 1);
+                        if (hit) ScrollBar_ToTop(shop->scrollBar);
+                        else ScrollBar_ScrollDown(shop->scrollBar, 1);
                     } else if (k == 1) {
-                        if (hit) ScrollBar_ToEnd(shop->fD30);
-                        else ScrollBar_ScrollUp(shop->fD30, 1);
+                        if (hit) ScrollBar_ToEnd(shop->scrollBar);
+                        else ScrollBar_ScrollUp(shop->scrollBar, 1);
                     }
                 }
             }
@@ -97,11 +97,11 @@ extern "C" void Shop_UpdateItemList(S *shop)
         Shop_SetParam(shop->seq, &r);
         V p(0.0f, r.v5 * 19.0f);
         Layout_SetPartOffsetNamed(shop->lay, g_ShopShar32x3212Part, &p);
-        Layout_SetPartOffsetNamed(shop->lay, shop->fDC0, &p);
+        Layout_SetPartOffsetNamed(shop->lay, shop->cursorPart, &p);
         break;
     }
     case 4: {
-        shop->fDD6 = 1;
+        shop->itemListReady = 1;
         Req r = shop->req;
         if (MenuInput_IsCirclePressed(-1)) {
             Item *it = 0;
@@ -122,7 +122,7 @@ extern "C" void Shop_UpdateItemList(S *shop)
             r.v7 = -1;
             r.v8 = -1;
         } else if (MenuInput_IsSquarePressed(1)) {
-            shop->fDCC = !shop->fDCC;
+            shop->helpTab = !shop->helpTab;
             Shop_SetModeImage(shop);
         } else {
             int n = Item_CountOwned();
@@ -137,11 +137,11 @@ extern "C" void Shop_UpdateItemList(S *shop)
                     r.v4 = shop->f210.a - shop->f210.b;
                     r.v5 = shop->f210.b;
                     if (k == 2) {
-                        if (hit) ScrollBar_ToTop(shop->fD30);
-                        else ScrollBar_ScrollDown(shop->fD30, 1);
+                        if (hit) ScrollBar_ToTop(shop->scrollBar);
+                        else ScrollBar_ScrollDown(shop->scrollBar, 1);
                     } else if (k == 1) {
-                        if (hit) ScrollBar_ToEnd(shop->fD30);
-                        else ScrollBar_ScrollUp(shop->fD30, 1);
+                        if (hit) ScrollBar_ToEnd(shop->scrollBar);
+                        else ScrollBar_ScrollUp(shop->scrollBar, 1);
                     }
                 }
             }
@@ -149,21 +149,21 @@ extern "C" void Shop_UpdateItemList(S *shop)
         Shop_SetParam(shop->seq, &r);
         V p(0.0f, r.v5 * 19.0f);
         Layout_SetPartOffsetNamed(shop->lay, g_ShopShar32x3212Part, &p);
-        Layout_SetPartOffsetNamed(shop->lay, shop->fDC0, &p);
+        Layout_SetPartOffsetNamed(shop->lay, shop->cursorPart, &p);
         break;
     }
     case 5:
-        shop->fDD6 = 1;
+        shop->itemListReady = 1;
         Layout_PlayMotion(shop->lay, 9, 1, 0);
         Shop_SetPhase(shop->seq, 7);
         break;
     case 6:
-        shop->fDD6 = 1;
+        shop->itemListReady = 1;
         Layout_PlayMotion(shop->lay, 5, 1, 0);
         Shop_SetPhase(shop->seq, 7);
         break;
     case 7:
-        shop->fDD6 = 1;
+        shop->itemListReady = 1;
         if (Layout_IsMotionStop(shop->lay)) {
             Req *q = &shop->req;
             if (q->v7 < 0 && q->v8 < 0) Shop_SetState(shop->seq, Shop_UpdateCategoryMenu_method, 0);
@@ -171,16 +171,16 @@ extern "C" void Shop_UpdateItemList(S *shop)
         }
         break;
     case 8:
-        shop->fDD6 = 1;
-        PopupDialog_SetNoPause(shop->fE0, 0);
-        PopupDialog_SetSelection(shop->fE0, 1);
+        shop->itemListReady = 1;
+        PopupDialog_SetNoPause(shop->dialog, 0);
+        PopupDialog_SetSelection(shop->dialog, 1);
         int id = 10;
-        PopupDialog_SetMode(shop->fE0, 1);
-        PopupDialog_SetText(shop->fE0, Chunk_Find(shop->fD24, id), 0);
+        PopupDialog_SetMode(shop->dialog, 1);
+        PopupDialog_SetText(shop->dialog, Chunk_Find(shop->text, id), 0);
         Shop_SetPhase(shop->seq, 9);
         break;
     case 9:
-        shop->fDD6 = 1;
+        shop->itemListReady = 1;
         if (!shop->f1E0) Shop_SetPhase(shop->seq, 3);
         break;
     case 10:
@@ -188,7 +188,7 @@ extern "C" void Shop_UpdateItemList(S *shop)
         Shop_SetPhase(shop->seq, 11);
         const char *mark = g_ShopSharCsr02Part;
         shop->fDD9 = 0;
-        shop->fDC0 = mark;
+        shop->cursorPart = mark;
         break;
     case 11:
         if (Layout_IsMotionStop(shop->lay)) {
@@ -196,7 +196,7 @@ extern "C" void Shop_UpdateItemList(S *shop)
             if (q->v0 == 0) Shop_SetPhase(shop->seq, 12);
             else Shop_SetPhase(shop->seq, 13);
         }
-        shop->fDD8 = 1;
+        shop->confirmOpen = 1;
         break;
     case 12: {
         Req *q = &shop->req;
@@ -226,7 +226,7 @@ extern "C" void Shop_UpdateItemList(S *shop)
             int cnt = r.v6;
             if (g_Save.money - e->f5C * cnt < 0) r.v6 = old;
             Shop_SetParam(shop->seq, &r);
-            shop->fDD8 = 1;
+            shop->confirmOpen = 1;
             }
         }
         if (done) {
@@ -263,7 +263,7 @@ extern "C" void Shop_UpdateItemList(S *shop)
         } else {
             if (e) {
                 Shop_UpdateCount(shop, n, e->f60, e->a, e->b);
-                shop->fDD8 = 1;
+                shop->confirmOpen = 1;
             }
         }
         if (done) {
@@ -278,12 +278,12 @@ extern "C" void Shop_UpdateItemList(S *shop)
         break;
     }
     case 14:
-        shop->fDD8 = 1;
+        shop->confirmOpen = 1;
         Layout_PlayMotion(shop->lay, 6, 1, 0);
         Shop_SetPhase(shop->seq, 15);
         break;
     case 15:
-        shop->fDD8 = 1;
+        shop->confirmOpen = 1;
         if (Layout_IsMotionStop(shop->lay)) {
             Req r = shop->req;
             r.v7 = -1;

@@ -7,7 +7,7 @@ struct T { int w[0x40]; };
 struct __attribute__((aligned(16))) V { float x, y; V() {} V(float a, float b) { x = a; y = b; } };
 union Color { int word; unsigned char rgba[4]; };
 
-struct S { char p[0x50]; char l50[0x60], lB0[0x60], l110[0x60], l170[0x60], l1D0[0x60]; char seq[0x10]; int state; Info info; char f25C[4]; Layout ind; char f2C0[0x32E0]; T t; char q[0x44]; int f36E4, f36E8, f36EC; char f36F0; };
+struct S { char p[0x50]; char l50[0x60], lB0[0x60], l110[0x60], l170[0x60], l1D0[0x60]; char seq[0x10]; int state; Info info; char f25C[4]; Layout ind; char f2C0[0x32E0]; T t; char q[0x44]; int openMode, openChara, f36EC; char f36F0; };
 extern int g_LayoutHidden; extern const char Sg_UpdateMain_method[1], Sg_Unload_method[1];
 T SgList_Get(void); void SgList_Dtor(T *, int); void Layout_Setup(void *, int, int, int, unsigned char, unsigned char); void Layout_SetLayer(void *, int); void Layout_SetFlags(void *, int); void Layout_ClearFlags(void *, int); void Sg_SetupListParts(S *); void SgAsset_Request(void *, int, int); void MenuIndicator_Init(Layout *); void Layout_OverridePartColor(void *, int, Color); void Layout_SetAllPartOffsets(void *, V *); void Layout_SetPriority(void *, int); void Layout_PlayMotion(void *, int, unsigned char, unsigned char); void Sg_SetPhase(void *, int); const char *Sg_GetCharaPakName(S *, int); void Pak_Request(const char *, int, int, int, int); void Layout_SkipToEnd(void *); void Sg_SetParam(void *, Info *); int Layout_IsMotionStop(void *); void Sg_SetState(void *, const char *, int); int Pak_PendingCount(void); bool Sg_LoadChara(S *, int);
 }
@@ -45,11 +45,11 @@ extern "C" void Sg_UpdateOpen(S *menu)
         Layout_SetAllPartOffsets(&menu->ind, &p);
         Layout_SetLayer(&menu->ind, 2);
         Layout_SetPriority(&menu->ind, 14);
-        if (menu->f36E4 == 0) {
+        if (menu->openMode == 0) {
             Layout_PlayMotion(menu->l50, 0, 0, 0);
             Sg_SetPhase(menu->seq, 1);
         } else {
-            int id = menu->f36E8;
+            int id = menu->openChara;
             const char *name = Sg_GetCharaPakName(menu, id);
             if (name) {
                 Pak_Request(name, 0, -1, 0, 0);
@@ -70,7 +70,7 @@ extern "C" void Sg_UpdateOpen(S *menu)
         break;
     case 2:
         if (Layout_IsMotionStop(menu->l50) && Pak_PendingCount() == 0) {
-            if (Sg_LoadChara(menu, menu->f36E8)) {
+            if (Sg_LoadChara(menu, menu->openChara)) {
                 menu->f36F0 = 0;
                 Layout_SetFlags(menu->l170, g_LayoutHidden);
                 Sg_SetPhase(menu->seq, 3);

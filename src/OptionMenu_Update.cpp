@@ -6,7 +6,7 @@ union Color { int word; unsigned char rgba[4]; };
 struct Surf { V pos; char p[0x10]; int color; char q[0x10]; int f34; char r[0x18]; };
 struct Lay { char p[0x24]; int count; char q[0x18]; V pos; char r[0x10]; };
 struct Flag { unsigned char a, b; };
-struct S { char p[0x50]; Lay l50, lB0; Surf s110[10], s430[10]; char q[0xA0]; Lay ind; char r[0xC]; char seq[0x14]; Flag params; char t[0xA]; int f87C, f880, f884, f888, f88C, f890; };
+struct S { char p[0x50]; Lay l50, lB0; Surf s110[10], s430[10]; char q[0xA0]; Lay ind; char r[0xC]; char seq[0x14]; Flag params; char t[0xA]; int bgmVolume, voiceVolume, f884, f888, f88C, cursor; };
 extern const char *g_OptionBgParts[8], *g_OptionMenuShar32x3201Part, *g_OptionMenuOptCsr01Part, *g_OptionMenuOptCsr02Part; extern const char s_shar_csr_00_3[1], s_opt_csr_l[1]; extern int g_LayoutHidden, g_SurfaceHidden;
 void OptionMenu_CallState(void *, S *); void Layout_Update(void *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); V func_089986A8(const V *, const V *); void Layout_SetPartPos(void *, int, V *); Color Layout_GetPartColor(void *, int); void MenuIndicator_Update(Lay *); void Layout_SetPartAlpha(void *, int, Color); void Layout_SetAllPartOffsets(void *, V *); void Layout_SetFlags(void *, int); void Layout_ClearFlags(void *, int); Color Layout_GetPartColorNamed(void *, const char *); void Layout_SetPartColor(void *, int, Color); void OptionMenu_Close(void);
 }
@@ -21,7 +21,7 @@ extern "C" void OptionMenu_Update(S *s)
     Layout_Update(l);
     V a(0.0f, 0.0f);
     Layout_GetPartPos(l, Layout_FindPart(l, g_OptionBgParts[0]), &a);
-    const char *name = s->f890[g_OptionBgParts];
+    const char *name = s->cursor[g_OptionBgParts];
     V b(0.0f, 0.0f);
     Layout_GetPartPos(l, Layout_FindPart(l, name), &b);
     V d(b.x, b.y - a.y);
@@ -36,12 +36,12 @@ extern "C" void OptionMenu_Update(S *s)
     MenuIndicator_Update(&s->ind);
     s->ind.pos = f;
     Tint(&s->ind, c);
-    int row = Min(6, s->f890);
+    int row = Min(6, s->cursor);
     V g(0.0f, 0.0f);
     Layout_GetPartPos(l, Layout_FindPart(l, s_opt_csr_l), &g);
     g.y += row * 21.0f;
     Layout_SetAllPartOffsets(&s->lB0, &g);
-    if (s->f890 >= 7)
+    if (s->cursor >= 7)
         Layout_SetFlags(&s->lB0, g_LayoutHidden);
     else
         Layout_ClearFlags(&s->lB0, g_LayoutHidden);
@@ -49,7 +49,7 @@ extern "C" void OptionMenu_Update(S *s)
     Color k = Layout_GetPartColorNamed(l, s_opt_csr_l);
     for (int i = 0; i < s->lB0.count; i++)
         Layout_SetPartColor(&s->lB0, i, k);
-    int n = s->f87C;
+    int n = s->bgmVolume;
     int i = 0;
     Surf *v = s->s430;
     do {
@@ -67,7 +67,7 @@ extern "C" void OptionMenu_Update(S *s)
         v->pos = h;
         h.x += 11.0f;
     }
-    n = s->f880;
+    n = s->voiceVolume;
     {
         int i = 0;
         Surf *v = s->s110;

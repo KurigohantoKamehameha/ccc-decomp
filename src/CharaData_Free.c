@@ -10,13 +10,13 @@ void CharaData_Free(struct CharacterData *data)
     for (i = 0; i < 8; i++) if (((void * *)&data->motionPaks)[i]) MotionPak_Release(((void * *)&data->motionPaks)[i]);
     if ((*(void * *)&data->uvAnimPak)) UvAnimPak_Release((*(void * *)&data->uvAnimPak));
     if (!(data->flags & 4)) {
-        if ((*(void * *)&data->f274)) {
-            TexBank_Destroy((*(void * *)&data->f274));
-            Mem_Free((*(void * *)&data->f274));
+        if ((*(void * *)&data->texBank)) {
+            TexBank_Destroy((*(void * *)&data->texBank));
+            Mem_Free((*(void * *)&data->texBank));
         }
-        if (data->f1C) {
-            EffectSystem_RemovePack(data->f1C);
-            File_Free((void *)data->f1C);
+        if (data->effectPack) {
+            EffectSystem_RemovePack(data->effectPack);
+            File_Free((void *)data->effectPack);
         }
     }
     if (data->flags & 0x80) Portrait_Free((*(void * *)&data->id));

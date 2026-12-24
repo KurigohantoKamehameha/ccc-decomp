@@ -6,7 +6,7 @@ extern void *g_Sound;
 void Shop_PlayFirstVoice(Shop *menu)
 {
     int voice = -1;
-    switch (menu->fDC4) {
+    switch (menu->shopkeeper) {
     case 1:
         if (!Flag_Get(105)) {
             Flag_Set(105, 1);

@@ -3,7 +3,7 @@
 extern "C" {
 #include "game/name_request.h"
 struct V { float x, y; int z, w; V() {} V(float a, float b) : x(a), y(b) {} } __attribute__((aligned(16)));
-struct S { char p[0x60]; char lay[0x60]; char fC0[0xD0]; V f190; char q[0x24]; int f1C4, f1C8, f1CC; char r[0xD4]; void *f2A4; char seq[0x10]; unsigned int state; NameRequest req; };
+struct S { char p[0x60]; char lay[0x60]; char fC0[0xD0]; V f190; char q[0x24]; int f1C4, f1C8, f1CC; char r[0xD4]; void *strings; char seq[0x10]; unsigned int state; NameRequest req; };
 extern const char s_select_base_add[1], NameEntry_UpdateFinish_method[1], NameEntry_UpdateNick_method[1];
 void Layout_PlayMotion(void *, int, int, int); int Layout_IsMotionStop(void *); void Layout_ShowPartNamed(void *, const char *, int); void NameEntry_SetPhase(void *, int); void NameEntry_SetState(void *, const char *, int);
 void *StringList_Find(void *, int); void PopupDialog_SetMode(void *, int); void PopupDialog_SetNoPause(void *, int); void PopupDialog_SetLayer(void *, int); void PopupDialog_SetHideDim(void *, unsigned char); int PopupDialog_IsOpen(void *); void PopupDialog_SetText(void *, void *, int);
@@ -13,7 +13,7 @@ void NameEntry_UpdateConfirm(S *s)
     case 0:
         Layout *l = (Layout *)s->lay;
         Layout_ShowPartNamed(l, s_select_base_add, 0);
-        void *t = StringList_Find(s->f2A4, -1);
+        void *t = StringList_Find(s->strings, -1);
         char *w = s->fC0;
         PopupDialog_SetMode(w, 4);
         PopupDialog_SetNoPause(w, 0);

@@ -2,7 +2,7 @@ extern "C" {
 #include "game/pad.h"
 struct Eff { char p[0x90]; short flags; };
 struct Mob { int flags; void *f4; };
-struct S { char p[0x48]; int state, f4C, installState, f54, f58, f5C; Mob *mob, *menuMob; char q[0x24]; Eff *f8C; int f90, f94, fadeFrame, fadeFrames; };
+struct S { char p[0x48]; int state, f4C, installState, f54, f58, f5C; Mob *mob, *menuMob; char q[0x24]; Eff *startEffect; int cursor, stateFrame, fadeFrame, fadeFrames; };
 extern void *g_Sound; extern int g_TitleResult;
 int Mob_Play(Mob *, int, int, int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); void Sound_PlayVoice(void *, int, int, int, int, int); Eff *EffectSystem_Create(int, int);
 void Save_InitNew(void); void Title_StartFade(S *, int, int, int); void Sound_StopVoiceById(void *, int, int); void Sound_ReleaseSe(void *, int, int); int Pad_IsMenuRepeat(void *, int); void Title_PlayCursorMotion(S *, int, int);
@@ -18,12 +18,12 @@ void Title_UpdateMenu(S *title)
         int z = 0;
         title->f4C = 1;
         Sound_PlayVoice(g_Sound, 0, 0, z, 0, 0x7F);
-        Eff *e = title->f8C = EffectSystem_Create(0x2032348, 1);
+        Eff *e = title->startEffect = EffectSystem_Create(0x2032348, 1);
         if (e) e->flags |= 0x8000;
         break;
     }
     case 1:
-        title->f94++; if (title->f94 == 30) title->f4C = 10;
+        title->stateFrame++; if (title->stateFrame == 30) title->f4C = 10;
         break;
     case 10:
         if (Hit(9) || Hit(1)) {
@@ -37,7 +37,7 @@ void Title_UpdateMenu(S *title)
         break;
     case 20: {
         int moved = 0;
-        int prev = title->f90;
+        int prev = title->cursor;
         if (Hit(9) || Hit(1)) {
             switch (prev) {
             case 0: {
@@ -61,17 +61,17 @@ void Title_UpdateMenu(S *title)
                 title->installState = 0;
                 break;
             }
-            g_TitleResult = title->f90;
+            g_TitleResult = title->cursor;
         } else if (Pad_IsMenuRepeat(&g_Pad, 2)) {
-            if (--title->f90 < 0) title->f90 = 2;
+            if (--title->cursor < 0) title->cursor = 2;
             moved = 1;
         } else if (Pad_IsMenuRepeat(&g_Pad, 4)) {
-            if (++title->f90 >= 3) title->f90 = 0;
+            if (++title->cursor >= 3) title->cursor = 0;
             moved = 1;
         }
         if (moved) {
             Play(2, true);
-            Title_PlayCursorMotion(title, prev, title->f90);
+            Title_PlayCursorMotion(title, prev, title->cursor);
         }
         break;
     }

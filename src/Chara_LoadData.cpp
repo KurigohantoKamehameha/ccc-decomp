@@ -24,14 +24,14 @@ extern "C" CharacterData *Chara_LoadData(int id, unsigned flags, int arg10, int 
     entry->owner = entry;
     entry->id = id;
     entry->flags = flags;
-    entry->f10 = arg10;
+    entry->costume = arg10;
     entry->f0C = arg0C;
     entry->group = -1;
     for (int i = 0; i < 8; ++i) entry->motionPaks[i] = 0;
     entry->uvAnimPak = 0;
-    entry->f274 = 0;
+    entry->texBank = 0;
     entry->f18 = 0;
-    entry->f1C = 0;
+    entry->effectPack = 0;
     entry->group = CharaId_GetBase(id);
     DList_InsertAfter(g_CharaDataList, &entry->owner);
     if (entry->flags & 0x1000)

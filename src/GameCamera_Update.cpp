@@ -9,9 +9,9 @@ inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 inline V operator-(const V &a, const V &b) { V o; V r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); return o; }
 inline V operator+(const V &a, const V &b) { V o; V r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); return o; }
 inline V operator*(const V &a, float k) { V o; V r; Vfpu_Vec3Scale(&r, &a, k); Copy(o, r); return o; }
-struct Cam { char p00[0x48]; int flags; char p4C[4]; char camera[0x14]; float f64; char p68[8]; V f70, f80; char p90[0x10]; float fA0; char pA4[0x27C]; int kind; char p324[0xC]; V f330, f340; char p350[0x88]; int modeFrames; char p3DC[0x104]; V shakeEye, shakeTarget; char p500[0x58]; float camAnimTime; void *camAnim; unsigned char camAnimPaused, f561; char p562[0xE]; char moveTarget[0x10]; float moveYaw, moveScale;
-    V At() const { return f330; } V Eye() const { return f340; } void PutAt(V *r) const { r->x = f330.x; r->y = f330.y; r->z = f330.z; } void PutEye(V *r) const { r->x = f340.x; r->y = f340.y; r->z = f340.z; }
-    void SetEye(V &t, const V *v) { if (v) t = *v; f340 = t; } void SetAt(V &t, const V *v) { if (v) t = *v; f330 = t; } };
+struct Cam { char p00[0x48]; int flags; char p4C[4]; char camera[0x14]; float f64; char p68[8]; V f70, f80; char p90[0x10]; float fA0; char pA4[0x27C]; int kind; char p324[0xC]; V f330, eye; char p350[0x88]; int modeFrames; char p3DC[0x104]; V shakeEye, shakeTarget; char p500[0x58]; float camAnimTime; void *camAnim; unsigned char camAnimPaused, f561; char p562[0xE]; char moveTarget[0x10]; float moveYaw, moveScale;
+    V At() const { return f330; } V Eye() const { return eye; } void PutAt(V *r) const { r->x = f330.x; r->y = f330.y; r->z = f330.z; } void PutEye(V *r) const { r->x = eye.x; r->y = eye.y; r->z = eye.z; }
+    void SetEye(V &t, const V *v) { if (v) t = *v; eye = t; } void SetAt(V &t, const V *v) { if (v) t = *v; f330 = t; } };
 extern "C" {
 extern Cam *g_Camera;
 void GameCamera_UpdateFollow(Cam *); void GameCamera_UpdateBattle(Cam *); void GameCamera_UpdateFixed(Cam *); void GameCamera_UpdateMove(Cam *); void GameCamera_UpdateOnPath(Cam *); void GameCamera_UpdateShot(Cam *);
@@ -49,7 +49,7 @@ void GameCamera_Update(Cam *cam)
     case 10: GameCamera_ApplyViewport(cam, 0); break;
     }
     if (upd) {
-        Copy(u, cam->f340); cam->shakeEye = u;
+        Copy(u, cam->eye); cam->shakeEye = u;
         cam->PutAt(&u); cam->shakeTarget = u;
     }
     GameCamera_UpdateShake(cam);

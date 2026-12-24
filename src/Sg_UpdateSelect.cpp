@@ -2,7 +2,7 @@
 
 struct Info { int a, b, c, d, e; unsigned char f, g, h; unsigned char i; void Reset() { b = 0; } void Mark() { i = 1; } Info(const Info &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), f(o.f), g(o.g), h(o.h), i(o.i) {} };
 
-struct S { char p[0x50]; Layout lay; char q[0x180]; char seq[0x10]; int state; Info info; char r[0x64]; char f2C0[0x14]; int f2D4; char t[0x3630 - 0x2D8]; int f3630[27]; int f369C; };
+struct S { char p[0x50]; Layout lay; char q[0x180]; char seq[0x10]; int state; Info info; char r[0x64]; char f2C0[0x14]; int f2D4; char t[0x3630 - 0x2D8]; int entryIds[27]; int entryCount; };
 extern "C" {
 extern const char Sg_UpdateClose_method[1], s_chr_img[1];
 int MenuInput_IsCrossPressed(unsigned int); int MenuInput_IsCirclePressed(int); void Sg_SetState(void *, const char *, int); void Sg_SetPhase(void *, int); void Sg_SetParam(void *, Info *); char *Sg_GetCharaPakName(S *, int); void Pak_Request(char *, int, int, int, int);
@@ -27,17 +27,17 @@ void Sg_UpdateSelect(S *menu)
         if (MenuInput_IsCrossPressed(1)) {
             Sg_SetState(menu->seq, Sg_UpdateClose_method, 0);
         } else if (MenuInput_IsCirclePressed(3)) {
-            char *name = Sg_GetCharaPakName(menu, menu->f3630[cur.a]);
+            char *name = Sg_GetCharaPakName(menu, menu->entryIds[cur.a]);
             if (name) {
                 Pak_Request(name, 0, -1, 0, 0);
                 Layout_PlayMotion(&menu->lay, 5, 1, 0);
                 Sg_SetPhase(menu->seq, 2);
             }
         } else {
-            int n = menu->f369C; if (n >= 2) { int cur0 = cur.a; int old = n - 1;
+            int n = menu->entryCount; if (n >= 2) { int cur0 = cur.a; int old = n - 1;
                 int r = MenuInput_SelectUpDownWrap(&cur, old, 0);
                 if (r) {
-                    SgAsset_Request(menu->f2C0, cur.a, menu->f3630[cur.a]);
+                    SgAsset_Request(menu->f2C0, cur.a, menu->entryIds[cur.a]);
                     if (r == 1) {
                         if (Sg_IsAllUnlocked(menu) == 1) {
                             Layout_PlayMotion(&menu->lay, 2, 1, 0);
@@ -79,7 +79,7 @@ void Sg_UpdateSelect(S *menu)
     case 2:
         if (Layout_IsMotionStop(&menu->lay) && !Pak_PendingCount()) {
             Sg_SetPhase(menu->seq, 0);
-            Sg_LoadChara(menu, menu->f3630[cur.a]);
+            Sg_LoadChara(menu, menu->entryIds[cur.a]);
             cur.b = 0;
         }
         break;

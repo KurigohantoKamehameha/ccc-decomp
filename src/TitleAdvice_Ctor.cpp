@@ -14,7 +14,7 @@ void *TitleAdvice_Ctor(TitleAdvice *advice)
     List_Init(advice, 0);
     advice->vtable = &TitleAdvice_vtable;
     advice->mob = 0;
-    advice->f54 = 0;
+    advice->stepFrames = 0;
     List_PushBack(g_TaskList, (int)(advice));
     TitleAdvice_Start(advice);
     g_TitleAdvice = advice;

@@ -3,7 +3,7 @@
 #include "game/save.h"
 struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
 
-struct Cam { char p00[0x48]; int f48; char p4C[0x24]; V f70, f80; char p90[0x290]; int mode; char p324[0xC]; V target, f340; char p350[0x34]; float f384; char p388[8]; float f390, f394, f398, f39C, f3A0, f3A4; char p3A8[0x14]; int actorKind; char p3C0[0x10]; int pathId, f3D4; const float &H() const { return f39C; } float F398() const { return f398; } };
+struct Cam { char p00[0x48]; int f48; char p4C[0x24]; V f70, f80; char p90[0x290]; int mode; char p324[0xC]; V target, f340; char p350[0x34]; float smoothYaw; char p388[8]; float distance, smoothDistance, f398, f39C, goalYaw, f3A4; char p3A8[0x14]; int actorKind; char p3C0[0x10]; int pathId, f3D4; const float &H() const { return f39C; } float F398() const { return f398; } };
 struct Pd { char pad0[0x3C]; int f3C; char pad40[0x4]; int f44; };
 struct Tm { char pad0[0xC]; float fC; };
 extern "C" { void Vfpu_Vec3Sub(V *, const V *, const V *); void Vfpu_Vec3Add(V *, const V *, const V *); void Vfpu_Vec3Scale(V *, const V *, float); void Vfpu_Vec3Normalize(V *, const V *); float Vfpu_Sqrtf(float);
@@ -71,50 +71,50 @@ extern "C" void GameCamera_UpdateFollow(Cam *cam)
             if (g_Save.config.cameraReversed)
                 dir = -1;
             if (Off(g_Pad.f44) && Off(g_Pad.f3C)) {
-                cam->f3A0 = yaw + 3.1415927f;
+                cam->goalYaw = yaw + 3.1415927f;
                 cam->f48 |= 4;
                 cam->f48 |= 0x200;
             } else {
                 if (Off(g_Pad.f44)) {
-                    cam->f384 -= g_CameraParams->fC * 0.017453292f * (float)dir;
-                    if (cam->f384 <= -6.2831855f)
-                        cam->f384 += 6.2831855f;
+                    cam->smoothYaw -= g_CameraParams->fC * 0.017453292f * (float)dir;
+                    if (cam->smoothYaw <= -6.2831855f)
+                        cam->smoothYaw += 6.2831855f;
                     cam->f48 &= ~4;
                     cam->f48 |= 0x200;
                 }
                 if (Off(g_Pad.f3C)) {
-                    cam->f384 += g_CameraParams->fC * 0.017453292f * (float)dir;
-                    if (cam->f384 >= 6.2831855f)
-                        cam->f384 -= 6.2831855f;
+                    cam->smoothYaw += g_CameraParams->fC * 0.017453292f * (float)dir;
+                    if (cam->smoothYaw >= 6.2831855f)
+                        cam->smoothYaw -= 6.2831855f;
                     cam->f48 &= ~4;
                     cam->f48 |= 0x200;
                 }
             }
         }
         if (cam->f48 & 0x80) {
-            cam->f394 = cam->f390;
-            cam->f384 = cam->f3A0 = yaw + 3.1415927f;
+            cam->smoothDistance = cam->distance;
+            cam->smoothYaw = cam->goalYaw = yaw + 3.1415927f;
             cam->f48 &= ~0x80;
         }
         if (cam->f48 & 8) {
-            if (cam->f390 != cam->f394) {
-                cam->f394 += 0.1f;
-                if (cam->f390 < cam->f394) {
-                    cam->f394 = cam->f390;
+            if (cam->distance != cam->smoothDistance) {
+                cam->smoothDistance += 0.1f;
+                if (cam->distance < cam->smoothDistance) {
+                    cam->smoothDistance = cam->distance;
                     cam->f48 &= ~8;
                 } else
                     k = 1.0f;
             }
         }
         if (cam->f48 & 4) {
-            float d = Angle_AbsDiffRad(cam->f3A0, cam->f384) * 57.29578f;
+            float d = Angle_AbsDiffRad(cam->goalYaw, cam->smoothYaw) * 57.29578f;
             k = 1.0f;
             if (d > 15.0f)
-                cam->f384 += 0.2617994f;
+                cam->smoothYaw += 0.2617994f;
             else if (d < -15.0f)
-                cam->f384 -= 0.2617994f;
+                cam->smoothYaw -= 0.2617994f;
             else {
-                cam->f384 = cam->f3A0;
+                cam->smoothYaw = cam->goalYaw;
                 cam->f48 &= ~4;
             }
         }
@@ -131,9 +131,9 @@ extern "C" void GameCamera_UpdateFollow(Cam *cam)
         at.x = pp.x;
         at.y = pp.y + cam->H();
         at.z = pp.z;
-        eye.x = pp.x + func_08999470(cam->f384) * cam->f390;
+        eye.x = pp.x + func_08999470(cam->smoothYaw) * cam->distance;
         eye.y = pp.y;
-        eye.z = pp.z + func_08999448(cam->f384) * cam->f390;
+        eye.z = pp.z + func_08999448(cam->smoothYaw) * cam->distance;
         {
             V ra, rb, hit;
             ra.x = eye.x;
@@ -151,7 +151,7 @@ extern "C" void GameCamera_UpdateFollow(Cam *cam)
         eye.y += cam->F398();
         Sub(n, eye, at);
         pos = n;
-        Add(n, at, MulP(Nrm(pos), cam->f394));
+        Add(n, at, MulP(Nrm(pos), cam->smoothDistance));
         eye = n;
         if (BgField_GetCollision() && ((*(int *)&g_GameState.flags) & 0x40)) {
             V o2, o1;
@@ -160,7 +160,7 @@ extern "C" void GameCamera_UpdateFollow(Cam *cam)
                 k = 1.0f;
                 V df = eye - at;
                 float z = 0.0f;
-                float t = 1.0f - Len(df) / cam->f394;
+                float t = 1.0f - Len(df) / cam->smoothDistance;
                 if (t < z)
                     t = z;
                 if (cam->mode != 0xD) {

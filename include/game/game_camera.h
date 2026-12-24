@@ -20,8 +20,8 @@ typedef struct GameCamera {
     Vec3WA f360;
     Vec3WA f370;
     Vec3WA angles;
-    float f390;
-    float f394;
+    float distance;
+    float smoothDistance;
     float f398;
     float f39C;
     char pad3A0[0x8];

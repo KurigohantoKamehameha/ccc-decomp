@@ -3,7 +3,7 @@
 extern "C" {
 typedef unsigned char T;
 struct Opt { int f0; unsigned char f4; char p5[3]; int f8; int fC; unsigned char f10; char p11[3]; int f14; unsigned char f18; };
-struct S { char p[0xB0]; Layout l1; char pad110[0x74C]; char seq[0x18]; Opt opt; int f890, f894; char q[0x24]; SaveConfig def; SaveConfig cur; };
+struct S { char p[0xB0]; Layout l1; char pad110[0x74C]; char seq[0x18]; Opt opt; int cursor, helpChars; char q[0x24]; SaveConfig def; SaveConfig cur; };
 extern const char OptionMenu_UpdateClose_method[1];
 int MenuInput_IsCrossPressed(unsigned char); int MenuInput_IsSquarePressed(unsigned char); void OptionMenu_SetState(void *, const char *, int); void OptionMenu_ApplyVolume(S *, SaveConfig *); void OptionConfig_Set(Opt *, int, int, int, int, int, int, int); SaveConfig OptionConfig_ToSaveConfig(Opt *); int MenuInput_SelectUpDown(int *, int, int, T); int MenuInput_SelectLeftRight(int *, int, int, T, T); int MenuInput_SelectLeftRightRepeat(int *, int, int, T); int MenuInput_IsLeftPressed(unsigned char); int MenuInput_IsRightPressed(unsigned char); int MenuInput_IsCirclePressed(int); void Layout_PlayMotion(Layout *, int, int, int); void Se_Play(int); void OptionMenu_SetStageParts(S *);
 }
@@ -22,10 +22,10 @@ inline void Pick(S *s, int *v, int n)
     int r = MenuInput_SelectLeftRight(v, n, 0, 1, 1);
     if (r == 3) {
         Layout_PlayMotion(&s->l1, 0, 1, 0);
-        s->f894 = 0;
+        s->helpChars = 0;
     } else if (r == 4) {
         Layout_PlayMotion(&s->l1, 1, 1, 0);
-        s->f894 = 0;
+        s->helpChars = 0;
     }
 }
 extern "C" void OptionMenu_UpdateMain(S *s)
@@ -42,11 +42,11 @@ extern "C" void OptionMenu_UpdateMain(S *s)
             OptionMenu_ApplyVolume(s, &c);
         }
     } else {
-        int old = s->f890;
-        if (MenuInput_SelectUpDown(&s->f890, 7, 0, 1) && old != s->f890) s->f894 = 0;
+        int old = s->cursor;
+        if (MenuInput_SelectUpDown(&s->cursor, 7, 0, 1) && old != s->cursor) s->helpChars = 0;
         Opt *o;
         int prev;
-        switch (s->f890) {
+        switch (s->cursor) {
         case 0:
             Pick(s, &s->opt.f0, 3);
             break;

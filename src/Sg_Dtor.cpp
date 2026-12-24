@@ -21,7 +21,7 @@ extern "C" void Sg_Dtor(struct Sg *sg, int f)
         IntRing_Dtor(((char *)&sg->rings[2]), 2);
         IntRing_Dtor(((char *)&sg->rings[1]), 2);
         IntRing_Dtor(((char *)&sg->rings), 2);
-        SgList_Dtor(((char *)&sg->f35A0), 2);
+        SgList_Dtor(((char *)&sg->list), 2);
         ScrollBar_Dtor(((char *)&sg->scrollBar), 2);
         FadeRect_Dtor(((char *)&sg->fade), 2);
         SgScreen_Dtor(((char *)&sg->asset), 2);

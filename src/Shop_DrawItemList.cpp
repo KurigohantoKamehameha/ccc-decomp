@@ -7,7 +7,7 @@ union Color { int word; unsigned char rgba[4]; };
 struct Surf { V pos; char p[0x10]; int color; char q[0x10]; int f34; char r[0x18]; };
 
 struct Req { int v0, v1, v2, v3, v4, v5, v6, v7, v8, v9; signed char name[0x30]; unsigned char a, b, c, d, e; };
-struct S { char p[0x2A0]; char lay[0x1F0]; Surf a490[7], a6C0[7], a8F0[7]; char q[0x190]; char seq[0x14]; Req req; char r[0xB2]; unsigned char fDD6, fDD7; };
+struct S { char p[0x2A0]; char lay[0x1F0]; Surf a490[7], a6C0[7], a8F0[7]; char q[0x190]; char seq[0x14]; Req req; char r[0xB2]; unsigned char itemListReady, fDD7; };
 extern const char Shop_UpdateItemList_method[1], D_089A7898[1]; extern const char *g_ShopItemListSharPpt03Part, *g_ShopItemListItemIcon03Part, *g_ShopItemListSharNo0108Part, *g_ShopItemListSharCsr03Part2, *g_ShopItemListFont06Part, *g_ShopItemListSharNo0108Part2, *g_ShopItemListSharCsr03Part3, *g_ShopItemListFont06Part2; extern V g_LayoutTextScale; extern float g_DigitWidth; extern const float g_SmallDigitWidth, D_089B85DC; extern int g_ShopDigitImages[1], g_SurfaceHidden; extern unsigned int g_ShopDisabledColor;
 bool Shop_IsState(void *, const char *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void Layout_GetPartOffset3Named(void *, const char *, V3 *); int Shop_CountOwnedItems(S *); int Item_CountOwned(void); void Layout_DrawText(void *, V *, V *, const char *, int, int, int); ItemParam *Shop_GetItemAt(S *, int); int Item_GetOwned(int, ItemParam **, int *); int Shop_CanBuyItem(ItemParam *, int, int); int Shop_CanSellItem(ItemParam *); int Shop_IsItemEntryKind2(S *, ItemParam *); int Item_GetIconImage(int, int); void Surface_SetResource(Surf *, int); V func_089986A8(const V *, const V *); void Number_DrawEx(int *, V *, V *, int, int, int, int, int, int, bool, int);
 }
@@ -22,7 +22,7 @@ extern "C" void Shop_DrawItemList(S *shop)
 {
     if (!Shop_IsState(shop->seq, Shop_UpdateItemList_method))
         return;
-    if (!shop->fDD6)
+    if (!shop->itemListReady)
         return;
     V cur(0.0f, 0.0f);
     Layout_GetPartPos(shop->lay, Layout_FindPart(shop->lay, g_ShopItemListSharPpt03Part), &cur);

@@ -1,7 +1,7 @@
 struct Ent { int id, start, end; unsigned char stop; int f10; };
 struct Eff { char p[0x90]; short flags; };
 struct Obj { int flags; void *f4; };
-struct S { char p[0x48]; int state, f4C; char q[8]; int f58, f5C; Obj *mob, *menuMob; char r[0xC]; Eff *effects[6]; char t[0x1C]; int blinkFrame, fAC; };
+struct S { char p[0x48]; int state, f4C; char q[8]; int f58, f5C; Obj *mob, *menuMob; char r[0xC]; Eff *effects[6]; char t[0x1C]; int blinkFrame, effectFrame; };
 extern "C" {
 extern const Ent g_TitleEffects[6];
 int rand(void);
@@ -30,10 +30,10 @@ extern "C" void Title_Update(S *title)
         break;
     }
     if (title->state == 0) {
-        if (title->fAC == 0)
+        if (title->effectFrame == 0)
             EffectSystem_Create(0x203234E, 1);
         for (unsigned int i = 0; i < 6; i++) {
-            if (title->fAC == g_TitleEffects[i].start && !title->effects[i]) {
+            if (title->effectFrame == g_TitleEffects[i].start && !title->effects[i]) {
                 title->effects[i] = EffectSystem_Create(g_TitleEffects[i].id, 1);
                 if (i == 5)
                     title->effects[i]->flags |= 0x4000;
@@ -41,7 +41,7 @@ extern "C" void Title_Update(S *title)
             }
         }
         for (unsigned int i = 0; i < 6; i++) {
-            if (title->fAC == g_TitleEffects[i].end && title->effects[i]) {
+            if (title->effectFrame == g_TitleEffects[i].end && title->effects[i]) {
                 if (g_TitleEffects[i].stop) {
                     Effect_RequestEnd(title->effects[i]);
                     title->effects[i] = 0;
@@ -51,7 +51,7 @@ extern "C" void Title_Update(S *title)
                 }
             }
         }
-        title->fAC++;
+        title->effectFrame++;
     }
     if (title->f4C != 0x32 && title->f58 && --title->f58 == 0) {
         Rng g;
@@ -67,5 +67,5 @@ extern "C" void Title_Update(S *title)
     if (++title->blinkFrame == 0x28)
         title->blinkFrame = 0;
     if (title->menuMob && (title->menuMob->flags & 0x40))
-        title->fAC = 0;
+        title->effectFrame = 0;
 }

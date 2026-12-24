@@ -38,15 +38,15 @@ int Sg_Ctor(Sg *sg, unsigned int param_2, unsigned int param_3)
   __vec_new( (char *)sg->items, 0xc, 0x60, SgItem_Ctor);
   SgLines_Ctor((char *)sg->lines);
   __vec_new( (char *)sg->texts, 5, 0x800, SgText_Ctor);
-  SgList_Ctor((char *)sg->f35A0);
+  SgList_Ctor((char *)sg->list);
   IntRing_Ctor((char *)sg->rings);
   IntRing_Ctor((char *)&sg->rings[1]);
   g_TaskList = g_TaskList;
   IntRing_Ctor((char *)&sg->rings[2]);
   IntRing_Ctor((char *)&sg->rings[3]);
   sg->mode = 0;
-  sg->f36E4 = param_2;
-  sg->f36E8 = param_3;
+  sg->openMode = param_2;
+  sg->openChara = param_3;
   sg->f36EC = 0xffffffff;
   sg->f36F0 = 1;
   Event_SetCurrentBusy();

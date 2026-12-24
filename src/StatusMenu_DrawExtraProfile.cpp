@@ -5,7 +5,7 @@ struct __attribute__((aligned(16))) V { float x, y; int z, w; V() {} V(float a, 
 union Color { int word; unsigned char rgba[4]; };
 struct Surf { V pos; char p[0x10]; int color; char q[0x10]; int f34; char r[0xC]; virtual void f8(); virtual void Draw(); };
 struct Ind { char p[0x24]; int count; };
-struct S { char p[0x50]; char lay[0xAC0]; Surf surf[10]; Surf icon; char q[0xA0]; Ind ind; char q2[0x68]; int fFB0, fFB4; };
+struct S { char p[0x50]; char lay[0xAC0]; Surf surf[10]; Surf icon; char q[0xA0]; Ind ind; char q2[0x68]; int column, fFB4; };
 extern const char *g_StatusMenuExtraProfileShar32x3200Part, *g_StatusMenuExtraProfileShar32x3202Part, *g_StatusMenuPositionSurfacesSharCsr00Part; extern float g_LayoutTextOffsetY; extern int g_SurfaceHidden; extern V g_LayoutTextScale;
 int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); int ServantSkill_Count(int, unsigned char); int ServantSkill_GetNth(int, int); const char *ChaData_Text0(int); const char *ChaData_Text1(int); int SkillData_Get04(int); int Skill_GetIcon(int); void Surface_SetResource(Surf *, int); void Layout_DrawText(void *, V *, V *, const char *, int, int, int); int Text_HasRuby(const char *); void Layout_DrawFormattedText(void *, V *, V *, const char *, int, int, int, int); void Layout_SetPartAlpha(void *, int, Color); void MenuIndicator_Draw(Ind *);
 }
@@ -36,7 +36,7 @@ extern "C" void StatusMenu_DrawExtraProfile(S *s)
         else
             Place(&s->surf[i], &b);
     }
-    unsigned int cur = s->fFB0 + s->fFB4 * 2;
+    unsigned int cur = s->column + s->fFB4 * 2;
     int skill = -1;
     int row = 0;
     int count = ServantSkill_Count(0, 1);

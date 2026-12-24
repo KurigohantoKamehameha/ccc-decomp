@@ -16,7 +16,7 @@ struct Status {
     unsigned char ready;
     char padFA1[3];
     int fFA4;
-    int fFA8;
+    int shownPage;
     int fFAC;
 };
 extern "C" PartFlag D_089BAF1C[18];
@@ -56,7 +56,7 @@ extern "C" void StatusMenu_UpdateOpen(Status *status)
     case 2:
         if (Layout_IsMotionStop(&status->layout) == 1) {
             status->fFA4 = 0;
-            status->fFA8 = 0;
+            status->shownPage = 0;
             status->fFAC = 0;
             StatusMenu_SetState(status->task, StatusMenu_UpdateMain_method, 0);
         }

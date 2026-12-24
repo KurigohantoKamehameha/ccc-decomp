@@ -14,10 +14,10 @@ int MenuInput_IsCirclePressed(int); int MenuInput_IsCrossPressed(bool); int Info
 }
 struct Ind : Layout {
     void SetC(Color c) { for (int i = 0; i < partCount; i++) Layout_OverridePartColor(this, i, c); } void Fill(Color c) { SetC(c); } };
-struct S { char p[0x50]; Layout l50, lB0, l110, l170; char p1D0[0x500]; Surface s6D0[5]; char p860[0x9B0]; State st; Ind i1240, i12A0; int f1300, f1304, f1308, f130C, f1310; char p1314[0xC]; char f1320[0x5EC]; char f190C[0x20]; char f192C[0x4894]; Bar f61C0; bool f6258; int Txt(int k, const Sel *t); };
+struct S { char p[0x50]; Layout l50, lB0, l110, l170; char p1D0[0x500]; Surface s6D0[5]; char p860[0x9B0]; State st; Ind i1240, i12A0; int f1300, tab, viewMode, f130C, f1310; char p1314[0xC]; char rules[0x5EC]; char texts[0x20]; char current[0x4894]; Bar f61C0; bool f6258; int Txt(int k, const Sel *t); };
 extern "C" { void InfoMatrix_PlayPanelMotion(S *, int); int InfoMatrixEx_IsMotionStop(S *, int); int InfoMatrix_GetText(S *, int, int, int); void InfoMatrix_UpdateCharaPanel(S *); void InfoMatrix_SetTabImages(S *); void InfoMatrixEx_UpdateIcons(S *); int InfoMatrix_GetCurrentText(S *); }
-inline int Txt(S *s, int k, const Sel *t) { return InfoMatrix_GetText(s, k, s->f1304, t->c); }
-inline int S::Txt(int k, const Sel *t) { return InfoMatrix_GetText(this, k, f1304, t->c); }
+inline int Txt(S *s, int k, const Sel *t) { return InfoMatrix_GetText(s, k, s->tab, t->c); }
+inline int S::Txt(int k, const Sel *t) { return InfoMatrix_GetText(this, k, tab, t->c); }
 extern "C" void InfoMatrix_UpdateDetail(S *matrix)
 {
     switch (matrix->st.st) {
@@ -44,54 +44,54 @@ extern "C" void InfoMatrix_UpdateDetail(S *matrix)
         break;
     case 2: {
         if (matrix->f6258 == true) {
-            if (matrix->f1304 == 0) {
+            if (matrix->tab == 0) {
                 if (InfoMatrixEx_IsMotionStop(matrix, 5)) matrix->f6258 = false;
             }
-            else if (matrix->f1304 == 1) {
+            else if (matrix->tab == 1) {
                 if (InfoMatrixEx_IsMotionStop(matrix, 10)) matrix->f6258 = false;
             }
-            else if (matrix->f1304 == 2) {
+            else if (matrix->tab == 2) {
                 if (InfoMatrixEx_IsMotionStop(matrix, 10)) matrix->f6258 = false;
             }
-            else if (matrix->f1304 == 3) {
+            else if (matrix->tab == 3) {
                 if (InfoMatrixEx_IsMotionStop(matrix, 11)) matrix->f6258 = false;
             }
         } else if (MenuInput_IsCirclePressed(-1)) {
             int se = 7;
-            void *obj = matrix->f190C;
+            void *obj = matrix->texts;
             if (obj) {
-                if (matrix->f1308 == 0) {
-                    if (matrix->f1304 != 0) {
+                if (matrix->viewMode == 0) {
+                    if (matrix->tab != 0) {
                         bool ok = false;
                         Sel *g = &matrix->st.sel;
                         int k = g->a;
-                        switch (matrix->f1304) {
+                        switch (matrix->tab) {
                         case 1:
                             switch (g->c) {
-                            case 0: if (InfoMatrix_CheckRule(matrix->f1320, 6, k) || InfoMatrix_CheckRule(matrix->f1320, 7, k)) ok = true; break;
-                            case 1: if (InfoMatrix_CheckRule(matrix->f1320, 8, k) || InfoMatrix_CheckRule(matrix->f1320, 9, k)) ok = true; break;
-                            case 2: if (InfoMatrix_CheckRule(matrix->f1320, 10, k) || InfoMatrix_CheckRule(matrix->f1320, 11, k)) ok = true; break;
+                            case 0: if (InfoMatrix_CheckRule(matrix->rules, 6, k) || InfoMatrix_CheckRule(matrix->rules, 7, k)) ok = true; break;
+                            case 1: if (InfoMatrix_CheckRule(matrix->rules, 8, k) || InfoMatrix_CheckRule(matrix->rules, 9, k)) ok = true; break;
+                            case 2: if (InfoMatrix_CheckRule(matrix->rules, 10, k) || InfoMatrix_CheckRule(matrix->rules, 11, k)) ok = true; break;
                             }
                             break;
                         case 2:
                             switch (g->c) {
-                            case 0: if (InfoMatrix_CheckRule(matrix->f1320, 0x15, k)) ok = true; if (InfoMatrix_CheckRule(matrix->f1320, 0x16, k)) ok = true; break;
-                            case 1: if (InfoMatrix_CheckRule(matrix->f1320, 0x17, k)) ok = true; if (InfoMatrix_CheckRule(matrix->f1320, 0x18, k)) ok = true; break;
-                            case 2: if (InfoMatrix_CheckRule(matrix->f1320, 0x19, k)) ok = true; if (InfoMatrix_CheckRule(matrix->f1320, 0x1A, k)) ok = true; break;
+                            case 0: if (InfoMatrix_CheckRule(matrix->rules, 0x15, k)) ok = true; if (InfoMatrix_CheckRule(matrix->rules, 0x16, k)) ok = true; break;
+                            case 1: if (InfoMatrix_CheckRule(matrix->rules, 0x17, k)) ok = true; if (InfoMatrix_CheckRule(matrix->rules, 0x18, k)) ok = true; break;
+                            case 2: if (InfoMatrix_CheckRule(matrix->rules, 0x19, k)) ok = true; if (InfoMatrix_CheckRule(matrix->rules, 0x1A, k)) ok = true; break;
                             }
                             break;
                         case 3:
                             switch (g->c) {
-                            case 0: if (InfoMatrix_CheckRule(matrix->f1320, 12, k) || InfoMatrix_CheckRule(matrix->f1320, 13, k)) ok = true; break;
-                            case 1: if (InfoMatrix_CheckRule(matrix->f1320, 14, k) || InfoMatrix_CheckRule(matrix->f1320, 15, k)) ok = true; break;
+                            case 0: if (InfoMatrix_CheckRule(matrix->rules, 12, k) || InfoMatrix_CheckRule(matrix->rules, 13, k)) ok = true; break;
+                            case 1: if (InfoMatrix_CheckRule(matrix->rules, 14, k) || InfoMatrix_CheckRule(matrix->rules, 15, k)) ok = true; break;
                             }
                             break;
                         }
                         if (ok) {
-                            matrix->f1308 = 1;
+                            matrix->viewMode = 1;
                             InfoMatrix_SetPhase(&matrix->st, 5);
                             se = 0x2C;
-                            const Sel *t = g; if (!D_08A2D920) { D_08A2D920 = 1; D_08A2D930.x = g_DefaultTextSize; D_08A2D930.y = g_DefaultTextSize + 12.0f; } int h1 = TextField_CalcHeight(InfoMatrix_GetText(matrix, k, matrix->f1304, t->c), 28);
+                            const Sel *t = g; if (!D_08A2D920) { D_08A2D920 = 1; D_08A2D930.x = g_DefaultTextSize; D_08A2D930.y = g_DefaultTextSize + 12.0f; } int h1 = TextField_CalcHeight(InfoMatrix_GetText(matrix, k, matrix->tab, t->c), 28);
                             ScrollBar_SetupEx(&matrix->f61C0, 177.0f, h1 * D_08A2D930.y, 0xFFBEB450, 0xFF323232, h1 - 7, 1, 8);
                             P2 pos(452.0f, 58.0f);
                             ScrollBar_SetPos(&matrix->f61C0, &pos);
@@ -106,44 +106,44 @@ extern "C" void InfoMatrix_UpdateDetail(S *matrix)
             InfoMatrix_SetPhase(&matrix->st, 3);
         } else {
             InfoMatrix_UpdateCharaPanel(matrix);
-            if (matrix->f1308 == 0) {
+            if (matrix->viewMode == 0) {
                 int mv = 0;
-                if (!matrix->f6258) mv = MenuInput_SelectLeftRightShoulder(&matrix->f1304, 3, 0, 1, 0);
+                if (!matrix->f6258) mv = MenuInput_SelectLeftRightShoulder(&matrix->tab, 3, 0, 1, 0);
                 if (mv) {
                     Se_Play(15);
                     Sel h = matrix->st.sel;
                     h.b = 0;
                     h.c = 0;
                     InfoMatrix_SetTabImages(matrix);
-                    if (matrix->f1304 == 0) {
+                    if (matrix->tab == 0) {
                         InfoMatrix_PlayPanelMotion(matrix, 5);
                         matrix->f6258 = true;
                     }
-                    else if (matrix->f1304 == 1) {
+                    else if (matrix->tab == 1) {
                         InfoMatrix_PlayPanelMotion(matrix, 10);
                         matrix->f6258 = true;
                     }
-                    else if (matrix->f1304 == 2) {
+                    else if (matrix->tab == 2) {
                         InfoMatrix_PlayPanelMotion(matrix, 10);
                         matrix->f6258 = true;
                     }
-                    else if (matrix->f1304 == 3) {
+                    else if (matrix->tab == 3) {
                         InfoMatrix_PlayPanelMotion(matrix, 11);
                         matrix->f6258 = true;
                     }
                     InfoMatrix_SetParam(&matrix->st, &h);
                 }
-                if (matrix->f1304 != 0) {
+                if (matrix->tab != 0) {
                     const char *nm = g_InfoMatrixDetailSharCsr02Part;
                     int cnt = 2;
-                    if (matrix->f1304 == 3) {
+                    if (matrix->tab == 3) {
                         nm = g_InfoMatrixDetailSharCsr01Part;
                         cnt = 1;
                     }
                     Sel h = matrix->st.sel;
                     if (MenuInput_SelectUpDown(&h.c, cnt, 0, true)) {
                         if (!D_08A2D940) { D_08A2D940 = 1; D_08A2D950.x = g_DefaultTextSize; D_08A2D950.y = g_DefaultTextSize + 12.0f; }
-                        int h1 = TextField_CalcHeight(InfoMatrix_GetText(matrix, h.a, matrix->f1304, h.c), 28);
+                        int h1 = TextField_CalcHeight(InfoMatrix_GetText(matrix, h.a, matrix->tab, h.c), 28);
                             ScrollBar_SetupEx(&matrix->f61C0, 177.0f, h1 * D_08A2D950.y, 0xFFBEB450, 0xFF323232, h1 - 7, 1, 8);
                             P2 pos(452.0f, 58.0f);
                             ScrollBar_SetPos(&matrix->f61C0, &pos);
@@ -160,22 +160,22 @@ extern "C" void InfoMatrix_UpdateDetail(S *matrix)
         }
         }
         for (int i = 0; i < 5; i++) Surface_SetResource(&matrix->s6D0[i], -1);
-        if (matrix->f1304 == 0) InfoMatrixEx_UpdateIcons(matrix);
+        if (matrix->tab == 0) InfoMatrixEx_UpdateIcons(matrix);
         break;
     }
     case 3: {
         State *t = &matrix->st;
-        if (matrix->f1304 == 0) InfoMatrix_PlayPanelMotion(matrix, 6);
-        else if (matrix->f1304 == 1 || matrix->f1304 == 2) InfoMatrix_PlayPanelMotion(matrix, 8);
-        else if (matrix->f1304 == 3) InfoMatrix_PlayPanelMotion(matrix, 7);
-        InfoMatrixGroups_MarkSeen(matrix->f192C);
+        if (matrix->tab == 0) InfoMatrix_PlayPanelMotion(matrix, 6);
+        else if (matrix->tab == 1 || matrix->tab == 2) InfoMatrix_PlayPanelMotion(matrix, 8);
+        else if (matrix->tab == 3) InfoMatrix_PlayPanelMotion(matrix, 7);
+        InfoMatrixGroups_MarkSeen(matrix->current);
         InfoMatrix_SetPhase(t, 4);
         break;
     }
     case 4:
-        if (matrix->f1304 == 0) { if (InfoMatrixEx_IsMotionStop(matrix, 6)) { matrix->f1300 = 1; matrix->f1304 = 0; InfoMatrix_SetPhase(&matrix->st, 2); } }
-        else if (matrix->f1304 == 1 || matrix->f1304 == 2) { if (InfoMatrixEx_IsMotionStop(matrix, 8)) { matrix->f1300 = 1; matrix->f1304 = 0; InfoMatrix_SetPhase(&matrix->st, 2); } }
-        else if (matrix->f1304 == 3) { if (InfoMatrixEx_IsMotionStop(matrix, 7)) { matrix->f1300 = 1; matrix->f1304 = 0; InfoMatrix_SetPhase(&matrix->st, 2); } }
+        if (matrix->tab == 0) { if (InfoMatrixEx_IsMotionStop(matrix, 6)) { matrix->f1300 = 1; matrix->tab = 0; InfoMatrix_SetPhase(&matrix->st, 2); } }
+        else if (matrix->tab == 1 || matrix->tab == 2) { if (InfoMatrixEx_IsMotionStop(matrix, 8)) { matrix->f1300 = 1; matrix->tab = 0; InfoMatrix_SetPhase(&matrix->st, 2); } }
+        else if (matrix->tab == 3) { if (InfoMatrixEx_IsMotionStop(matrix, 7)) { matrix->f1300 = 1; matrix->tab = 0; InfoMatrix_SetPhase(&matrix->st, 2); } }
         break;
     case 5: {
         Sel h = matrix->st.sel;
@@ -217,7 +217,7 @@ extern "C" void InfoMatrix_UpdateDetail(S *matrix)
     case 9: {
         if (Layout_IsMotionStop(&matrix->l170)) {
             Layout_SetFlags(&matrix->l170, g_LayoutHidden);
-            matrix->f1308 = 0;
+            matrix->viewMode = 0;
             InfoMatrix_SetPhase(&matrix->st, 2);
         }
         break;

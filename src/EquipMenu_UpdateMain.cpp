@@ -13,7 +13,7 @@ struct List { int a, b, c; };
 struct Chunk { char p[0x14]; };
 
 struct Name { const char *n; int id; };
-struct S { char p[0x50]; Layout l50; Surface sB0[5], s240[2], s2E0[2], s380[2], s420[6], s600[6], s7E0[2]; char f880[0x60]; List f8E0; Phase t; Chunk f91C; Scroll f930; char f9C0[0x130]; int fAF0, fAF4, fAF8, fAFC; };
+struct S { char p[0x50]; Layout l50; Surface sB0[5], s240[2], s2E0[2], s380[2], s420[6], s600[6], s7E0[2]; char indicator[0x60]; List f8E0; Phase t; Chunk f91C; Scroll scrollBar; char dialog[0x130]; int fAF0, fAF4, fAF8, fAFC; };
 struct Handler { int a, b, c; };
 extern "C" {
 extern const char *D_08A29364, *g_EquipMenuEqpColonPart, *g_EquipFontParts[13]; extern const Name D_089B51E4[13]; extern int g_EquipMenuPartsReady; extern const unsigned int g_SurfaceHidden; extern const Handler Equip_Unload_method;
@@ -37,7 +37,7 @@ extern "C" void EquipMenu_UpdateMain(S *menu)
                 g_EquipFontParts[12] = g_EquipMenuEqpColonPart;
             }
             for (unsigned int i = 0; i < 13; i++) Layout_ShowPartImageNamed(&menu->l50, g_EquipFontParts[i], 0);
-            MenuIndicator_Init(menu->f880);
+            MenuIndicator_Init(menu->indicator);
             for (int i = 0; i < 5; i++) {
                 Point p0; p0.y = p0.x = 0.0f;
                 menu->sB0[i].pos = p0;
@@ -86,7 +86,7 @@ extern "C" void EquipMenu_UpdateMain(S *menu)
                 Surface_SetResource(&menu->s600[i], 0x1340004);
                 menu->s600[i].On();
             }
-            ScrollBar_SetAdditive(&menu->f930);
+            ScrollBar_SetAdditive(&menu->scrollBar);
             EquipMenu_UpdateTab(menu);
         }
         Layout_PlayMotion(&menu->l50, 0, 1, 0);
@@ -173,14 +173,14 @@ extern "C" void EquipMenu_UpdateMain(S *menu)
         Task_SetPhase(&menu->t, 10);
         EquipMenu_HideIcons(menu);
         float n = Equip_CountOwnedValid();
-        ScrollBar_SetupEx(&menu->f930, 105.0f, n * 23.0f, 0xFFBA8914, 0xFF252117, n, 1, 14);
+        ScrollBar_SetupEx(&menu->scrollBar, 105.0f, n * 23.0f, 0xFFBA8914, 0xFF252117, n, 1, 14);
         break;
     }
     case 10:
         if (Layout_IsMotionStop(&menu->l50)) Task_SetPhase(&menu->t, 11);
         break;
     case 11:
-        if (!PopupDialog_IsOpen(menu->f9C0)) {
+        if (!PopupDialog_IsOpen(menu->dialog)) {
             if (MenuInput_IsCirclePressed(-1) == 1) {
                 const Args *a = &menu->t.args;
                 EquipEntry items[5];
@@ -192,7 +192,7 @@ extern "C" void EquipMenu_UpdateMain(S *menu)
                         if (a->tab == 0) {
                             if (Equip_IsSlot0Locked()) {
                                 void *c = Chunk_Find(&menu->f91C, 10);
-                                if (c) PopupDialog_SetText(menu->f9C0, c, 0);
+                                if (c) PopupDialog_SetText(menu->dialog, c, 0);
                             } else if (Equip_TrySetSlot0(it)) {
                                 se = 24;
                                 Task_SetPhase(&menu->t, 12);
@@ -200,7 +200,7 @@ extern "C" void EquipMenu_UpdateMain(S *menu)
                         } else if (a->tab == 1) {
                             if (Equip_IsSlot1Locked()) {
                                 void *c = Chunk_Find(&menu->f91C, 11);
-                                if (c) PopupDialog_SetText(menu->f9C0, c, 0);
+                                if (c) PopupDialog_SetText(menu->dialog, c, 0);
                             } else if (Equip_TrySetSlot1(it)) {
                                 se = 24;
                                 Task_SetPhase(&menu->t, 12);
@@ -248,11 +248,11 @@ extern "C" void EquipMenu_UpdateMain(S *menu)
                     p.page = menu->f8E0.a - menu->f8E0.b;
                     p.cur = menu->f8E0.b;
                     if (r == 2) {
-                        if (wrap) ScrollBar_ToTop(&menu->f930);
-                        else ScrollBar_ScrollDown(&menu->f930, 1);
+                        if (wrap) ScrollBar_ToTop(&menu->scrollBar);
+                        else ScrollBar_ScrollDown(&menu->scrollBar, 1);
                     } else if (r == 1) {
-                        if (wrap) ScrollBar_ToEnd(&menu->f930);
-                        else ScrollBar_ScrollUp(&menu->f930, 1);
+                        if (wrap) ScrollBar_ToEnd(&menu->scrollBar);
+                        else ScrollBar_ScrollUp(&menu->scrollBar, 1);
                     }
                 }
             }

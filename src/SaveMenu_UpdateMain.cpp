@@ -4,8 +4,8 @@
 extern "C" {
 struct Uc { unsigned char v; Uc() {} Uc(const Uc &o) { v = o.v; } };
 struct Req { int a, b; unsigned char c; Uc d; };
-struct Menu { char p[0x48]; char *f48; };
-struct S { char p[0x50]; char lay[0x60], indicator[0x60], fade[0x30]; char text[0xC]; char seq[0x10]; int state; Req req; char q[4]; char dialog[0x104]; int f274; char r[0x28]; int mode, f2A4, f2A8; void (*f2AC)(void); int f2B0, f2B4; unsigned char finished, f2B9; };
+struct Menu { char p[0x48]; char *saveTask; };
+struct S { char p[0x50]; char lay[0x60], indicator[0x60], fade[0x30]; char text[0xC]; char seq[0x10]; int state; Req req; char q[4]; char dialog[0x104]; int f274; char r[0x28]; int mode, f2A4, entryCount; void (*finishCallback)(void); int resumeArea, resumeEntry; unsigned char finished, f2B9; };
 extern const char SaveMenu_UpdateClose_method[1], SaveMenu_Unload_method[1]; extern Menu *g_SystemDialog; extern void *g_Sound; extern int g_LayoutHidden;
 void SaveMenu_SetParam(void *, const Req *); void SaveMenu_MoveCursorPart(S *); void SaveMenu_SetPhase(void *, int); int MenuInput_IsCirclePressed(int); int MenuInput_IsCrossPressed(int); int SaveMenu_CanSaveHere(S *); void SaveData_SetIsClearData(unsigned char); int SaveMenu_GetDecideMotion(S *); void Layout_PlayMotion(void *, int, int, int); void Save_SetResumePoint(int, int, int); void SaveDialogTask_Request(void *, int); void Se_Play(int); void SaveMenu_SetState(void *, const char *, int); int MenuInput_SelectUpDownWrap(int *, int, int); int SystemDialog_IsBusy(Menu *); int Layout_IsMotionStopAt(void *, int); int SaveDialog_GetMode(void *, int); void ScreenFx_StartFade(int, int, int, int); void Sound_FadeOutStreams(void *, int); int Layout_IsMotionStop(void *); int ScreenFx_IsFadeDone(void); void Sound_StopStream(void *); void MainMenu_ResetAndReleaseEquip(void); void Save_LoadFromDialog(void); void Field_RequestArea(int, int); int MainMenu_IsSaveFinished(void); void GameState_SetLoadFlag(void); void GameState_SetTitleFlag(void); const char *Chunk_Find(void *, int); void PopupDialog_SetText(void *, const char *, int); int PopupDialog_IsOpen(void *); int Layout_GetLayer(void *); void *GameFlow_Get(void); void GameFlow_RequestNext(void *); int OptionMenu_Open(int); void Layout_SetFlags(void *, int); void Layout_ClearFlags(void *, int); int OptionMenu_IsReady(void); void OptionMenu_Start(void); int OptionMenu_IsDone(void); void Layout_ResetParts(void *);
 }
@@ -33,8 +33,8 @@ extern "C" void SaveMenu_UpdateMain(S *menu)
                     if (menu->mode == 2) m = 0;
                     else if (menu->mode == 3) { m = 2; SaveData_SetIsClearData(1); }
                     Layout_PlayMotion(menu->lay, SaveMenu_GetDecideMotion(menu), 1, 0);
-                    Save_SetResumePoint(m, menu->f2B0, menu->f2B4);
-                    SaveDialogTask_Request(g_SystemDialog->f48, 0);
+                    Save_SetResumePoint(m, menu->resumeArea, menu->resumeEntry);
+                    SaveDialogTask_Request(g_SystemDialog->saveTask, 0);
                     SaveData_SetIsClearData(0);
                     Se_Play(3);
                 } else {
@@ -44,13 +44,13 @@ extern "C" void SaveMenu_UpdateMain(S *menu)
             case 1:
                 Play(menu, SaveMenu_GetDecideMotion(menu), 0);
                 SaveMenu_SetPhase(menu->seq, 4);
-                SaveDialogTask_Request(g_SystemDialog->f48, 1);
+                SaveDialogTask_Request(g_SystemDialog->saveTask, 1);
                 Se_Play(3);
                 break;
             case 2:
                 Play(menu, SaveMenu_GetDecideMotion(menu), 0);
                 SaveMenu_SetPhase(menu->seq, 8);
-                SaveDialogTask_Request(g_SystemDialog->f48, 2);
+                SaveDialogTask_Request(g_SystemDialog->saveTask, 2);
                 Se_Play(3);
                 break;
             case 3:
@@ -68,7 +68,7 @@ extern "C" void SaveMenu_UpdateMain(S *menu)
             Se_Play(5);
         } else {
             int old = r.a;
-            int k = MenuInput_SelectUpDownWrap(&r.a, menu->f2A8, 0);
+            int k = MenuInput_SelectUpDownWrap(&r.a, menu->entryCount, 0);
             if (old != r.a) {
                 if (k == 1) Layout_PlayMotion(menu->lay, 2, 1, 0);
                 else if (k == 2) Layout_PlayMotion(menu->lay, 1, 1, 0);
@@ -89,7 +89,7 @@ extern "C" void SaveMenu_UpdateMain(S *menu)
         break;
     case 4:
         if (!SystemDialog_IsBusy(g_SystemDialog)) {
-            if (!SaveDialog_GetMode(g_SystemDialog->f48 + 0x48, 0)) {
+            if (!SaveDialog_GetMode(g_SystemDialog->saveTask + 0x48, 0)) {
                 ScreenFx_StartFade(0, 0xFF000000, 0x10, 0);
                 Sound_FadeOutStreams(g_Sound, 0x10);
                 SaveMenu_SetPhase(menu->seq, 6);
@@ -120,7 +120,7 @@ extern "C" void SaveMenu_UpdateMain(S *menu)
             ok = true;
         }
         if (ok == true) {
-            menu->f2AC = GameState_SetLoadFlag;
+            menu->finishCallback = GameState_SetLoadFlag;
             SaveMenu_SetState(menu->seq, SaveMenu_Unload_method, 0);
         }
         break;
@@ -159,7 +159,7 @@ extern "C" void SaveMenu_UpdateMain(S *menu)
             if (menu->mode == 4) ok = true;
             else if (!MainMenu_IsSaveFinished()) ok = true;
             if (ok == true) {
-                menu->f2AC = GameState_SetTitleFlag;
+                menu->finishCallback = GameState_SetTitleFlag;
                 SaveMenu_SetState(menu->seq, SaveMenu_Unload_method, 0);
             }
         }

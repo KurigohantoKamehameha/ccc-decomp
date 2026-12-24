@@ -11,7 +11,7 @@ struct Scroll { char p[0x90]; };
 struct List { int a, b, c; };
 struct Chunk { char p[0x14]; };
 
-struct S { char p[0x50]; Layout l50; Surface sB0[5], s240[2], s2E0[2], s380[2], s420[6], s600[6], s7E0[2]; LayoutView f880; List f8E0; Phase t; Chunk f91C; Scroll f930; char f9C0[0x130]; int fAF0, fAF4, fAF8, fAFC; };
+struct S { char p[0x50]; Layout l50; Surface sB0[5], s240[2], s2E0[2], s380[2], s420[6], s600[6], s7E0[2]; LayoutView indicator; List f8E0; Phase t; Chunk f91C; Scroll scrollBar; char dialog[0x130]; int fAF0, fAF4, fAF8, fAFC; };
 struct Handler { int a, b, c; };
 struct Actor;
 extern "C" {
@@ -165,12 +165,12 @@ extern "C" void EquipMenu_Draw(S *menu)
     Point r(0.0f, 0.0f);
     Layout_GetPartPos(&menu->l50, Layout_FindPart(&menu->l50, name), &r);
     Color rc = Layout_GetPartColorNamed(&menu->l50, name);
-    menu->f880.SetPos(r);
-    menu->f880.SetC(rc);
-    MenuIndicator_Draw(&menu->f880);
+    menu->indicator.SetPos(r);
+    menu->indicator.SetC(rc);
+    MenuIndicator_Draw(&menu->indicator);
     Color bc = Layout_GetPartColorNamed(&menu->l50, g_EquipMenuScrollbarPart);
-    ScrollBar_SetAlphaFromColor(&menu->f930, bc.v);
-    ScrollBar_Draw(&menu->f930);
+    ScrollBar_SetAlphaFromColor(&menu->scrollBar, bc.v);
+    ScrollBar_Draw(&menu->scrollBar);
     }
     for (int i = 0; i < 5; i++) menu->sB0[i].Draw();
     for (int i = 0; i < 2; i++) {
@@ -183,5 +183,5 @@ extern "C" void EquipMenu_Draw(S *menu)
         menu->s600[i].Draw();
     }
     for (int i = 0; i < 2; i++) menu->s7E0[i].Draw();
-    PopupDialog_Draw(menu->f9C0);
+    PopupDialog_Draw(menu->dialog);
 }

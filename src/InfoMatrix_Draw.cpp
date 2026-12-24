@@ -8,7 +8,7 @@ struct Surf : Base { char q[8]; };
 struct Sf { char p[0x34]; int f34; char q[0x18]; };
 struct Pic { int f0; char big[16][0x1800]; char small[16][0x44]; };
 struct Sel { int id, f4, slot; };
-struct S { char p00[0x50]; Layout l50, lB0, l110, l170; Surf f1D0[8], f450[8], f6D0[5], f860[8], fAE0[13], fEF0[3], fFE0[3]; char f10D0[0x50]; Surf f1120[3]; char seq[0x14]; Sel sel; char p1230[0x10]; Layout f1240, f12A0; int f1300, f1304, f1308, f130C, f1310; char f1314[0xC]; char f1320[0xE4]; char text[10][0x80]; char p1904[8]; Pic *pics[8]; char f192C[0x810]; };
+struct S { char p00[0x50]; Layout l50, lB0, l110, l170; Surf f1D0[8], f450[8], f6D0[5], f860[8], fAE0[13], fEF0[3], fFE0[3]; char f10D0[0x50]; Surf f1120[3]; char seq[0x14]; Sel sel; char p1230[0x10]; Layout f1240, f12A0; int f1300, tab, viewMode, f130C, f1310; char f1314[0xC]; char rules[0xE4]; char text[10][0x80]; char p1904[8]; Pic *pics[8]; char current[0x810]; };
 extern "C" {
 extern const PMF InfoMatrix_UpdateOpen_method, InfoMatrix_UpdateMain_method, InfoMatrix_UpdateClose_method; extern const float g_DefaultTextSize; extern const int g_SurfaceHidden;
 extern const char s_mtx_a03[1], s_mtx_a04[1], s_mtx_a05[1], s_mtx_a01[1], s_mtx_a02[1];
@@ -33,17 +33,17 @@ extern "C" void InfoMatrix_Draw(S *s)
                 ((Sf *)&s->fEF0[i])->f34 |= g_SurfaceHidden;
             Sel *sel = &s->sel;
             int slot = sel->slot;
-            if (s->f1304 == 1) {
+            if (s->tab == 1) {
                 int id = sel->id;
                 Sel &q = s->sel;
-                int h6 = InfoMatrix_CheckRule(s->f1320, 6, id);
-                int h7 = InfoMatrix_CheckRule(s->f1320, 7, id);
+                int h6 = InfoMatrix_CheckRule(s->rules, 6, id);
+                int h7 = InfoMatrix_CheckRule(s->rules, 7, id);
                 if (h6) {
-                    if (s->f1308 == 0) {
+                    if (s->viewMode == 0) {
                         char *t = s->text[0];
                         const char *n0 = Text_HasRuby(t) ? g_InfoMatrixFont10Part : g_InfoMatrixFont11Part;
-                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[4], n0, g_InfoMatrixFont12Part, g_InfoMatrixMtxWiseup10Part, V(0.0f, 0.0f), V(0.0f, 0.0f), V(0.0f, 0.0f), 0, &s->fEF0[0], InfoMatrixEx_SelectAvailableGroup(s->f192C, 6, q.id), slot == 0);
-                    } else if (s->f1308 == 1) {
+                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[4], n0, g_InfoMatrixFont12Part, g_InfoMatrixMtxWiseup10Part, V(0.0f, 0.0f), V(0.0f, 0.0f), V(0.0f, 0.0f), 0, &s->fEF0[0], InfoMatrixEx_SelectAvailableGroup(s->current, 6, q.id), slot == 0);
+                    } else if (s->viewMode == 1) {
                         if (q.slot == 0) {
                             if (s->pics) {
                                 InfoMatrix_DrawHeader(s, s->text[0], s->pics[id]->big[4], g_InfoMatrixFont00Part, g_InfoMatrixFont01Part);
@@ -51,11 +51,11 @@ extern "C" void InfoMatrix_Draw(S *s)
                         }
                     }
                 } else if (h7) {
-                    if (s->f1308 == 0) {
+                    if (s->viewMode == 0) {
                         char *t = s->text[1];
                         const char *n0 = Text_HasRuby(t) ? g_InfoMatrixFont10Part : g_InfoMatrixFont11Part;
-                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[5], n0, g_InfoMatrixFont12Part, g_InfoMatrixMtxWiseup10Part, V(0.0f, 0.0f), V(0.0f, 0.0f), V(0.0f, 0.0f), 0, &s->fEF0[0], InfoMatrixEx_SelectAvailableGroup(s->f192C, 7, q.id), slot == 0);
-                    } else if (s->f1308 == 1) {
+                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[5], n0, g_InfoMatrixFont12Part, g_InfoMatrixMtxWiseup10Part, V(0.0f, 0.0f), V(0.0f, 0.0f), V(0.0f, 0.0f), 0, &s->fEF0[0], InfoMatrixEx_SelectAvailableGroup(s->current, 7, q.id), slot == 0);
+                    } else if (s->viewMode == 1) {
                         if (q.slot == 0) {
                             if (s->pics) {
                                 InfoMatrix_DrawHeader(s, s->text[1], s->pics[id]->big[5], g_InfoMatrixFont00Part, g_InfoMatrixFont01Part);
@@ -63,24 +63,24 @@ extern "C" void InfoMatrix_Draw(S *s)
                         }
                     }
                 }
-                if (InfoMatrix_CheckRule(s->f1320, 8, q.id)) {
-                    if (s->f1308 == 0) {
+                if (InfoMatrix_CheckRule(s->rules, 8, q.id)) {
+                    if (s->viewMode == 0) {
                         char *t = s->text[2];
                         const char *n0 = Text_HasRuby(t) ? g_InfoMatrixFont10Part : g_InfoMatrixFont11Part;
-                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[0], n0, g_InfoMatrixFont12Part, g_InfoMatrixMtxWiseup11Part, V(0.0f, 55.0f), V(0.0f, 55.0f), V(0.0f, 0.0f), 1, &s->fEF0[1], InfoMatrixEx_SelectAvailableGroup(s->f192C, 8, q.id), slot == 1);
-                    } else if (s->f1308 == 1) {
+                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[0], n0, g_InfoMatrixFont12Part, g_InfoMatrixMtxWiseup11Part, V(0.0f, 55.0f), V(0.0f, 55.0f), V(0.0f, 0.0f), 1, &s->fEF0[1], InfoMatrixEx_SelectAvailableGroup(s->current, 8, q.id), slot == 1);
+                    } else if (s->viewMode == 1) {
                         if (q.slot == 1) {
                             if (s->pics) {
                                 InfoMatrix_DrawHeader(s, s->text[2], s->pics[id]->big[0], g_InfoMatrixFont00Part, g_InfoMatrixFont01Part);
                             }
                         }
                     }
-                } else if (InfoMatrix_CheckRule(s->f1320, 9, q.id)) {
-                    if (s->f1308 == 0) {
+                } else if (InfoMatrix_CheckRule(s->rules, 9, q.id)) {
+                    if (s->viewMode == 0) {
                         char *t = s->text[3];
                         const char *n0 = Text_HasRuby(t) ? g_InfoMatrixFont10Part : g_InfoMatrixFont11Part;
-                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[1], n0, g_InfoMatrixFont12Part, g_InfoMatrixMtxWiseup11Part, V(0.0f, 55.0f), V(0.0f, 55.0f), V(0.0f, 0.0f), 1, &s->fEF0[1], InfoMatrixEx_SelectAvailableGroup(s->f192C, 9, q.id), slot == 1);
-                    } else if (s->f1308 == 1) {
+                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[1], n0, g_InfoMatrixFont12Part, g_InfoMatrixMtxWiseup11Part, V(0.0f, 55.0f), V(0.0f, 55.0f), V(0.0f, 0.0f), 1, &s->fEF0[1], InfoMatrixEx_SelectAvailableGroup(s->current, 9, q.id), slot == 1);
+                    } else if (s->viewMode == 1) {
                         if (q.slot == 1) {
                             if (s->pics) {
                                 InfoMatrix_DrawHeader(s, s->text[3], s->pics[id]->big[1], g_InfoMatrixFont00Part, g_InfoMatrixFont01Part);
@@ -88,24 +88,24 @@ extern "C" void InfoMatrix_Draw(S *s)
                         }
                     }
                 }
-                if (InfoMatrix_CheckRule(s->f1320, 10, q.id)) {
-                    if (s->f1308 == 0) {
+                if (InfoMatrix_CheckRule(s->rules, 10, q.id)) {
+                    if (s->viewMode == 0) {
                         char *t = s->text[4];
                         const char *n0 = Text_HasRuby(t) ? g_InfoMatrixFont10Part : g_InfoMatrixFont11Part;
-                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[2], n0, g_InfoMatrixFont12Part, g_InfoMatrixMtxWiseup12Part, V(0.0f, 110.0f), V(0.0f, 110.0f), V(0.0f, 0.0f), 2, &s->fEF0[2], InfoMatrixEx_SelectAvailableGroup(s->f192C, 10, q.id), slot == 2);
-                    } else if (s->f1308 == 1) {
+                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[2], n0, g_InfoMatrixFont12Part, g_InfoMatrixMtxWiseup12Part, V(0.0f, 110.0f), V(0.0f, 110.0f), V(0.0f, 0.0f), 2, &s->fEF0[2], InfoMatrixEx_SelectAvailableGroup(s->current, 10, q.id), slot == 2);
+                    } else if (s->viewMode == 1) {
                         if (q.slot == 2) {
                             if (s->pics) {
                                 InfoMatrix_DrawHeader(s, s->text[4], s->pics[id]->big[2], g_InfoMatrixFont00Part, g_InfoMatrixFont01Part);
                             }
                         }
                     }
-                } else if (InfoMatrix_CheckRule(s->f1320, 11, q.id)) {
-                    if (s->f1308 == 0) {
+                } else if (InfoMatrix_CheckRule(s->rules, 11, q.id)) {
+                    if (s->viewMode == 0) {
                         char *t = s->text[5];
                         const char *n0 = Text_HasRuby(t) ? g_InfoMatrixFont10Part : g_InfoMatrixFont11Part;
-                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[3], n0, g_InfoMatrixFont12Part, g_InfoMatrixMtxWiseup12Part, V(0.0f, 110.0f), V(0.0f, 110.0f), V(0.0f, 0.0f), 2, &s->fEF0[2], InfoMatrixEx_SelectAvailableGroup(s->f192C, 11, q.id), slot == 2);
-                    } else if (s->f1308 == 1) {
+                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[3], n0, g_InfoMatrixFont12Part, g_InfoMatrixMtxWiseup12Part, V(0.0f, 110.0f), V(0.0f, 110.0f), V(0.0f, 0.0f), 2, &s->fEF0[2], InfoMatrixEx_SelectAvailableGroup(s->current, 11, q.id), slot == 2);
+                    } else if (s->viewMode == 1) {
                         if (q.slot == 2) {
                             if (s->pics) {
                                 InfoMatrix_DrawHeader(s, s->text[5], s->pics[id]->big[3], g_InfoMatrixFont00Part, g_InfoMatrixFont01Part);
@@ -133,27 +133,27 @@ extern "C" void InfoMatrix_Draw(S *s)
                     c.b = 0x48;
                     Layout_SetPartColorNamed(&s->lB0, name, c.V());
                 }
-            } else if (s->f1304 == 3) {
+            } else if (s->tab == 3) {
                 int id = sel->id;
-                if (InfoMatrix_CheckRule(s->f1320, 12, sel->id)) {
-                    if (s->f1308 == 0) {
+                if (InfoMatrix_CheckRule(s->rules, 12, sel->id)) {
+                    if (s->viewMode == 0) {
                         char *t = s->text[6];
                         const char *n0 = Text_HasRuby(t) ? g_InfoMatrixFont07Part : g_InfoMatrixFont08Part;
-                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[12], n0, g_InfoMatrixFont09Part, g_InfoMatrixMtxWiseup08Part, V(0.0f, 0.0f), V(0.0f, 0.0f), V(0.0f, 0.0f), 0, &s->fEF0[0], InfoMatrixEx_SelectAvailableGroup(s->f192C, 12, sel->id), slot == 0);
-                    } else if (s->f1308 == 1) {
+                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[12], n0, g_InfoMatrixFont09Part, g_InfoMatrixMtxWiseup08Part, V(0.0f, 0.0f), V(0.0f, 0.0f), V(0.0f, 0.0f), 0, &s->fEF0[0], InfoMatrixEx_SelectAvailableGroup(s->current, 12, sel->id), slot == 0);
+                    } else if (s->viewMode == 1) {
                         if (sel->slot == 0) {
                             if (s->pics) {
                                 InfoMatrix_DrawHeader(s, s->text[6], s->pics[id]->big[12], g_InfoMatrixFont00Part, g_InfoMatrixFont01Part);
                             }
                         }
                     }
-                } else if (InfoMatrix_CheckRule(s->f1320, 13, sel->id)) {
+                } else if (InfoMatrix_CheckRule(s->rules, 13, sel->id)) {
                     int id = sel->id;
-                    if (s->f1308 == 0) {
+                    if (s->viewMode == 0) {
                         char *t = s->text[7];
                         const char *n0 = Text_HasRuby(t) ? g_InfoMatrixFont07Part : g_InfoMatrixFont08Part;
-                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[13], n0, g_InfoMatrixFont09Part, g_InfoMatrixMtxWiseup08Part, V(0.0f, 0.0f), V(0.0f, 0.0f), V(0.0f, 0.0f), 0, &s->fEF0[0], InfoMatrixEx_SelectAvailableGroup(s->f192C, 13, sel->id), slot == 0);
-                    } else if (s->f1308 == 1) {
+                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[13], n0, g_InfoMatrixFont09Part, g_InfoMatrixMtxWiseup08Part, V(0.0f, 0.0f), V(0.0f, 0.0f), V(0.0f, 0.0f), 0, &s->fEF0[0], InfoMatrixEx_SelectAvailableGroup(s->current, 13, sel->id), slot == 0);
+                    } else if (s->viewMode == 1) {
                         if (sel->slot == 0) {
                             if (s->pics) {
                                 InfoMatrix_DrawHeader(s, s->text[7], s->pics[id]->big[13], g_InfoMatrixFont00Part, g_InfoMatrixFont01Part);
@@ -161,26 +161,26 @@ extern "C" void InfoMatrix_Draw(S *s)
                         }
                     }
                 }
-                if (InfoMatrix_CheckRule(s->f1320, 14, sel->id)) {
+                if (InfoMatrix_CheckRule(s->rules, 14, sel->id)) {
                     int id = sel->id;
-                    if (s->f1308 == 0) {
+                    if (s->viewMode == 0) {
                         char *t = s->text[8];
                         const char *n0 = Text_HasRuby(t) ? g_InfoMatrixFont07Part : g_InfoMatrixFont08Part;
-                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[14], n0, g_InfoMatrixFont09Part, g_InfoMatrixMtxWiseup09Part, V(0.0f, 71.0f), V(0.0f, 71.0f), V(0.0f, 0.0f), 1, &s->fEF0[1], InfoMatrixEx_SelectAvailableGroup(s->f192C, 14, sel->id), slot == 1);
-                    } else if (s->f1308 == 1) {
+                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[14], n0, g_InfoMatrixFont09Part, g_InfoMatrixMtxWiseup09Part, V(0.0f, 71.0f), V(0.0f, 71.0f), V(0.0f, 0.0f), 1, &s->fEF0[1], InfoMatrixEx_SelectAvailableGroup(s->current, 14, sel->id), slot == 1);
+                    } else if (s->viewMode == 1) {
                         if (sel->slot == 1) {
                             if (s->pics) {
                                 InfoMatrix_DrawHeader(s, s->text[8], s->pics[id]->big[14], g_InfoMatrixFont00Part, g_InfoMatrixFont01Part);
                             }
                         }
                     }
-                } else if (InfoMatrix_CheckRule(s->f1320, 15, sel->id)) {
+                } else if (InfoMatrix_CheckRule(s->rules, 15, sel->id)) {
                     int id = sel->id;
-                    if (s->f1308 == 0) {
+                    if (s->viewMode == 0) {
                         char *t = s->text[9];
                         const char *n0 = Text_HasRuby(t) ? g_InfoMatrixFont07Part : g_InfoMatrixFont08Part;
-                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[15], n0, g_InfoMatrixFont09Part, g_InfoMatrixMtxWiseup09Part, V(0.0f, 71.0f), V(0.0f, 71.0f), V(0.0f, 0.0f), 1, &s->fEF0[1], InfoMatrixEx_SelectAvailableGroup(s->f192C, 15, sel->id), slot == 1);
-                    } else if (s->f1308 == 1) {
+                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[15], n0, g_InfoMatrixFont09Part, g_InfoMatrixMtxWiseup09Part, V(0.0f, 71.0f), V(0.0f, 71.0f), V(0.0f, 0.0f), 1, &s->fEF0[1], InfoMatrixEx_SelectAvailableGroup(s->current, 15, sel->id), slot == 1);
+                    } else if (s->viewMode == 1) {
                         if (sel->slot == 1) {
                             if (s->pics) {
                                 InfoMatrix_DrawHeader(s, s->text[9], s->pics[id]->big[15], g_InfoMatrixFont00Part, g_InfoMatrixFont01Part);
@@ -205,15 +205,15 @@ extern "C" void InfoMatrix_Draw(S *s)
                     c.b = 0x48;
                     Layout_SetPartColorNamed(&s->lB0, name, c.V());
                 }
-            } else if (s->f1304 == 2) {
+            } else if (s->tab == 2) {
                 int id = sel->id;
-                if (InfoMatrix_CheckRule(s->f1320, 21, sel->id)) {
-                    if (s->f1308 == 0) {
+                if (InfoMatrix_CheckRule(s->rules, 21, sel->id)) {
+                    if (s->viewMode == 0) {
                         int h = InfoMatrix_GetEntryState(s, 0);
                         char *t = Chunk_Find(s->f1314, h + 1000);
                         const char *n0 = Text_HasRuby(t) ? g_InfoMatrixFont10Part : g_InfoMatrixFont11Part;
-                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[6], n0, g_InfoMatrixFont12Part, g_InfoMatrixMtxWiseup10Part, V(0.0f, 0.0f), V(0.0f, 0.0f), V(0.0f, 0.0f), 0, &s->fEF0[0], InfoMatrixEx_SelectAvailableGroup(s->f192C, 21, sel->id), slot == 0);
-                    } else if (s->f1308 == 1) {
+                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[6], n0, g_InfoMatrixFont12Part, g_InfoMatrixMtxWiseup10Part, V(0.0f, 0.0f), V(0.0f, 0.0f), V(0.0f, 0.0f), 0, &s->fEF0[0], InfoMatrixEx_SelectAvailableGroup(s->current, 21, sel->id), slot == 0);
+                    } else if (s->viewMode == 1) {
                         if (sel->slot == 0) {
                             if (s->pics) {
                                 int h = InfoMatrix_GetEntryState(s, 0);
@@ -221,13 +221,13 @@ extern "C" void InfoMatrix_Draw(S *s)
                             }
                         }
                     }
-                } else if (InfoMatrix_CheckRule(s->f1320, 22, sel->id)) {
-                    if (s->f1308 == 0) {
+                } else if (InfoMatrix_CheckRule(s->rules, 22, sel->id)) {
+                    if (s->viewMode == 0) {
                         int h = InfoMatrix_GetEntryState(s, 0);
                         char *t = Chunk_Find(s->f1314, h + 1000);
                         const char *n0 = Text_HasRuby(t) ? g_InfoMatrixFont10Part : g_InfoMatrixFont11Part;
-                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[7], n0, g_InfoMatrixFont12Part, g_InfoMatrixMtxWiseup10Part, V(0.0f, 0.0f), V(0.0f, 0.0f), V(0.0f, 0.0f), 0, &s->fEF0[0], InfoMatrixEx_SelectAvailableGroup(s->f192C, 22, sel->id), slot == 0);
-                    } else if (s->f1308 == 1) {
+                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[7], n0, g_InfoMatrixFont12Part, g_InfoMatrixMtxWiseup10Part, V(0.0f, 0.0f), V(0.0f, 0.0f), V(0.0f, 0.0f), 0, &s->fEF0[0], InfoMatrixEx_SelectAvailableGroup(s->current, 22, sel->id), slot == 0);
+                    } else if (s->viewMode == 1) {
                         if (sel->slot == 0) {
                             if (s->pics) {
                                 int h = InfoMatrix_GetEntryState(s, 0);
@@ -236,13 +236,13 @@ extern "C" void InfoMatrix_Draw(S *s)
                         }
                     }
                 }
-                if (InfoMatrix_CheckRule(s->f1320, 23, sel->id)) {
-                    if (s->f1308 == 0) {
+                if (InfoMatrix_CheckRule(s->rules, 23, sel->id)) {
+                    if (s->viewMode == 0) {
                         int h = InfoMatrix_GetEntryState(s, 1);
                         char *t = Chunk_Find(s->f1314, h + 1000);
                         const char *n0 = Text_HasRuby(t) ? g_InfoMatrixFont10Part : g_InfoMatrixFont11Part;
-                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[8], n0, g_InfoMatrixFont12Part, g_InfoMatrixMtxWiseup11Part, V(0.0f, 55.0f), V(0.0f, 55.0f), V(0.0f, 0.0f), 1, &s->fEF0[1], InfoMatrixEx_SelectAvailableGroup(s->f192C, 23, sel->id), slot == 1);
-                    } else if (s->f1308 == 1) {
+                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[8], n0, g_InfoMatrixFont12Part, g_InfoMatrixMtxWiseup11Part, V(0.0f, 55.0f), V(0.0f, 55.0f), V(0.0f, 0.0f), 1, &s->fEF0[1], InfoMatrixEx_SelectAvailableGroup(s->current, 23, sel->id), slot == 1);
+                    } else if (s->viewMode == 1) {
                         if (sel->slot == 1) {
                             if (s->pics) {
                                 int h = InfoMatrix_GetEntryState(s, 1);
@@ -250,13 +250,13 @@ extern "C" void InfoMatrix_Draw(S *s)
                             }
                         }
                     }
-                } else if (InfoMatrix_CheckRule(s->f1320, 24, sel->id)) {
-                    if (s->f1308 == 0) {
+                } else if (InfoMatrix_CheckRule(s->rules, 24, sel->id)) {
+                    if (s->viewMode == 0) {
                         int h = InfoMatrix_GetEntryState(s, 1);
                         char *t = Chunk_Find(s->f1314, h + 1000);
                         const char *n0 = Text_HasRuby(t) ? g_InfoMatrixFont10Part : g_InfoMatrixFont11Part;
-                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[9], n0, g_InfoMatrixFont12Part, g_InfoMatrixMtxWiseup11Part, V(0.0f, 55.0f), V(0.0f, 55.0f), V(0.0f, 0.0f), 1, &s->fEF0[1], InfoMatrixEx_SelectAvailableGroup(s->f192C, 24, sel->id), slot == 1);
-                    } else if (s->f1308 == 1) {
+                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[9], n0, g_InfoMatrixFont12Part, g_InfoMatrixMtxWiseup11Part, V(0.0f, 55.0f), V(0.0f, 55.0f), V(0.0f, 0.0f), 1, &s->fEF0[1], InfoMatrixEx_SelectAvailableGroup(s->current, 24, sel->id), slot == 1);
+                    } else if (s->viewMode == 1) {
                         if (sel->slot == 1) {
                             if (s->pics) {
                                 int h = InfoMatrix_GetEntryState(s, 1);
@@ -265,13 +265,13 @@ extern "C" void InfoMatrix_Draw(S *s)
                         }
                     }
                 }
-                if (InfoMatrix_CheckRule(s->f1320, 25, sel->id)) {
-                    if (s->f1308 == 0) {
+                if (InfoMatrix_CheckRule(s->rules, 25, sel->id)) {
+                    if (s->viewMode == 0) {
                         int h = InfoMatrix_GetEntryState(s, 2);
                         char *t = Chunk_Find(s->f1314, h + 1000);
                         const char *n0 = Text_HasRuby(t) ? g_InfoMatrixFont10Part : g_InfoMatrixFont11Part;
-                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[10], n0, g_InfoMatrixFont12Part, g_InfoMatrixMtxWiseup12Part, V(0.0f, 110.0f), V(0.0f, 110.0f), V(0.0f, 0.0f), 2, &s->fEF0[2], InfoMatrixEx_SelectAvailableGroup(s->f192C, 25, sel->id), slot == 2);
-                    } else if (s->f1308 == 1) {
+                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[10], n0, g_InfoMatrixFont12Part, g_InfoMatrixMtxWiseup12Part, V(0.0f, 110.0f), V(0.0f, 110.0f), V(0.0f, 0.0f), 2, &s->fEF0[2], InfoMatrixEx_SelectAvailableGroup(s->current, 25, sel->id), slot == 2);
+                    } else if (s->viewMode == 1) {
                         if (sel->slot == 2) {
                             if (s->pics) {
                                 int h = InfoMatrix_GetEntryState(s, 2);
@@ -279,13 +279,13 @@ extern "C" void InfoMatrix_Draw(S *s)
                             }
                         }
                     }
-                } else if (InfoMatrix_CheckRule(s->f1320, 26, sel->id)) {
-                    if (s->f1308 == 0) {
+                } else if (InfoMatrix_CheckRule(s->rules, 26, sel->id)) {
+                    if (s->viewMode == 0) {
                         int h = InfoMatrix_GetEntryState(s, 2);
                         char *t = Chunk_Find(s->f1314, h + 1000);
                         const char *n0 = Text_HasRuby(t) ? g_InfoMatrixFont10Part : g_InfoMatrixFont11Part;
-                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[11], n0, g_InfoMatrixFont12Part, g_InfoMatrixMtxWiseup12Part, V(0.0f, 110.0f), V(0.0f, 110.0f), V(0.0f, 0.0f), 2, &s->fEF0[2], InfoMatrixEx_SelectAvailableGroup(s->f192C, 26, sel->id), slot == 2);
-                    } else if (s->f1308 == 1) {
+                        InfoMatrix_DrawEntry(s, t, s->pics[id]->small[11], n0, g_InfoMatrixFont12Part, g_InfoMatrixMtxWiseup12Part, V(0.0f, 110.0f), V(0.0f, 110.0f), V(0.0f, 0.0f), 2, &s->fEF0[2], InfoMatrixEx_SelectAvailableGroup(s->current, 26, sel->id), slot == 2);
+                    } else if (s->viewMode == 1) {
                         if (sel->slot == 2) {
                             if (s->pics) {
                                 int h = InfoMatrix_GetEntryState(s, 2);

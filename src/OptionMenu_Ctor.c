@@ -15,9 +15,9 @@ struct OptionMenu *OptionMenu_Ctor(struct OptionMenu *menu, int k)
     FileBuf_Ctor(((char *)&menu->text));
     OptionMenuState_Ctor(((char *)&menu->state));
     OptionConfig_Ctor(menu->config);
-    menu->f890 = 0;
-    menu->f894 = 0;
-    menu->f8B8 = k;
+    menu->cursor = 0;
+    menu->helpChars = 0;
+    menu->layer = k;
     List_PushBack(g_TaskList, menu);
     Task_SetPriority(menu, 7);
     OptionMenu_SetState(((char *)&menu->state), OptionMenu_LoadPack_method, 0);

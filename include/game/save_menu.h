@@ -34,7 +34,7 @@ typedef struct SaveMenu {
     PopupDialog dialog;
     int mode;
     int f2A4;
-    int f2A8;
+    int entryCount;
     char pad2AC[0xC];
     unsigned char finished;
     unsigned char f2B9;

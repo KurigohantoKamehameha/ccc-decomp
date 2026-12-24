@@ -16,9 +16,9 @@ struct MainMenu *MainMenu_Ctor(struct MainMenu *menu)
     Surface_Ctor(((char *)&menu->sgImage));
     __vec_new(((char *)&menu->gauges), 3, 0x40, (void *)Gauge_Ctor);
     FileBuf_Ctor(((char *)&menu->text));
-    menu->f48C = 0;
+    menu->selection = 0;
     menu->f490 = 0;
-    menu->f494 = -1;
+    menu->moveDir = -1;
     menu->f498 = -1;
     menu->equipRequested = 0;
     MainMenuItemPage_Ctor(menu->itemPage);

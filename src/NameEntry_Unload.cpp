@@ -9,7 +9,7 @@ extern "C" int NameEntry_Unload(NameEntry *entry)
     ResTable_Remove(0x401);
     LayoutRes_Unload(0x401);
     FileRef_Free(((char*)entry + 76));
-    StringList_Free(entry->f48);
-    int result = NameEntryRes_Release(((char *)&entry->f48));
+    StringList_Free(entry->files);
+    int result = NameEntryRes_Release(((char *)&entry->files));
     return result;
 }

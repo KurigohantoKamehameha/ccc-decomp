@@ -18,7 +18,7 @@ void ModeSelect_Draw(ModeSelect *select)
         Color xc;
         int *tbl = 0;
         int n = 0, i;
-        switch (select->f1F4) {
+        switch (select->difficulty) {
         case 0:
             tbl = g_ModeEasyParts;
             n = 2;

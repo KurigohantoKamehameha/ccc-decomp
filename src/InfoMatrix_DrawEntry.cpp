@@ -3,7 +3,7 @@
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 union Color { struct { unsigned char r, g, b, a; }; int v; };
 struct Surface { P2 pos; char p[0x10]; union { int col; Color c; }; int f24, f28, f2C, f30, f34; void Show(); void SetCol(Color k) { col = k.v; } void SetCol2(const Color &k) { col = k.v; } void SetC(Color k) { c = k; } void SetCR(const Color &k) { c = k; } void SetCP(const Color *k) { c = *k; } void SetPos(const P2 &p) { pos = p; } void SetPos2(P2 p) { pos = p; } };
-struct S { char p[0xB0]; Layout lB0; char pad110[0x17FC]; char f190C[0x234]; float f1B40; };
+struct S { char p[0xB0]; Layout lB0; char pad110[0x17FC]; char texts[0x234]; float f1B40; };
 extern "C" {
 extern int D_08A2D960, D_08A2D964, D_08A2D968, D_08A2D96C, D_08A2D970;
 extern P2 D_08A2D980, D_08A2D990, D_08A2D9A0, D_08A2D9B0, D_08A2D9C0;
@@ -100,7 +100,7 @@ extern "C" void InfoMatrix_DrawEntry(S *s, const char *text1, const char *text2,
             c.g = 240;
             c.b = 240;
         }
-        if (s->f190C)
+        if (s->texts)
             Text_DrawFormattedVec(&pos, &D_08A2D990, &D_08A2D9B0, text2, 16, c, 1, 14, 0);
     }
 }

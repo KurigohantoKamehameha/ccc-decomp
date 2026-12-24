@@ -10,7 +10,7 @@ typedef struct TitleAdvice {
     int mob;
     int state;
     int step;
-    int f54;
+    int stepFrames;
 } TitleAdvice;
 
 #endif

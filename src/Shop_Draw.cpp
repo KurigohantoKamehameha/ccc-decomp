@@ -6,7 +6,7 @@ struct Surf : SurfB { char q[8]; };
 struct Color { int V() const { return *(const int *)this; } unsigned char r, g, b, a; Color() {} Color(int x) { *(int *)this = x; } Color(const Color &o) { *(int *)this = *(const int *)&o; } };
 struct Size { float w, h; };
 struct Sub { int kind, cur, f8, fC, f10, f14; char p[0x42]; unsigned char f5A; };
-struct S { char p[0x50]; char f50[0x60]; char fB0[0x30]; char fE0[0x160]; char f240[0x60]; char f2A0[0x60]; Surf a[3], b[2], c[7], d[7], e[7], f[2], g[2]; char fC60[0x64]; Sub sub; char gap[0xD30 - 0xCC4 - 0x5C]; char fD30[0x9C]; int fDCC; };
+struct S { char p[0x50]; char f50[0x60]; char fade[0x30]; char dialog[0x160]; char f240[0x60]; char listLayout[0x60]; Surf a[3], b[2], c[7], d[7], e[7], f[2], g[2]; char confirmIcon[0x64]; Sub sub; char gap[0xD30 - 0xCC4 - 0x5C]; char scrollBar[0x9C]; int helpTab; };
 extern "C" {
 extern const char *g_ShopMpNoPart; extern Size g_LayoutTextScale; extern char g_ShopNumberText[0x40]; extern const char s_fmt_02d_3[1];
 void Layout_ShowPart(void *, int, int); int Equip_GetSlot0(void); int Equip_GetSlot1(void); int Shop_GetEquipAt(S *, int); void Equip_GetOwned(int, int *, int *); int Equip_GetSkillName(int); const char *Equip_GetSkillData08(int);
@@ -15,9 +15,9 @@ void Shop_DrawMoney(S *); void Shop_DrawOwnedCount(S *); void Shop_DrawCenteredT
 void FadeRect_Draw(void *); void Layout_Draw(void *); void PopupDialog_Draw(void *); void ScrollBar_Draw(void *); void MenuIndicator_Draw(void *); void Surface_Draw(void *);
 void Shop_Draw(S *shop)
 {
-    Layout *l = (Layout *)shop->f2A0;
+    Layout *l = (Layout *)shop->listLayout;
     Layout_ShowPart(l, 0x55, 0);
-    if (!shop->fDCC) {
+    if (!shop->helpTab) {
         int item = 0;
         Sub *q = &shop->sub;
         if (q->cur == 1) {
@@ -66,11 +66,11 @@ void Shop_Draw(S *shop)
     Shop_DrawItemList(shop);
     Shop_DrawEquipList(shop);
     Shop_DrawConfirm(shop);
-    FadeRect_Draw(shop->fB0);
+    FadeRect_Draw(shop->fade);
     Layout_Draw(shop->f240);
     Layout_Draw(l);
-    PopupDialog_Draw(shop->fE0);
-    ScrollBar_Draw(shop->fD30);
+    PopupDialog_Draw(shop->dialog);
+    ScrollBar_Draw(shop->scrollBar);
     MenuIndicator_Draw(shop->f50);
     for (int i = 0; i < 3; i++)
         shop->a[i].Draw();
@@ -85,6 +85,6 @@ void Shop_Draw(S *shop)
         shop->f[i].Draw();
         shop->g[i].Draw();
     }
-    Surface_Draw(shop->fC60);
+    Surface_Draw(shop->confirmIcon);
 }
 }

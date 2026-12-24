@@ -3,7 +3,7 @@
 extern "C" {
 struct Pad { int f[0x20]; };
 struct Pos { int row, col; };
-struct S { char p[0x60]; Layout lay; char padC0[0x130]; char bar[0x9C]; char f28C[0x10]; int f29C, f2A0, f2A4; char seq[0x48]; char f2F0[0x20]; Pos cur, prev; char q[0x18]; int f338, f33C; unsigned char f340; unsigned char f341; unsigned char f342; };
+struct S { char p[0x60]; Layout lay; char padC0[0x130]; char bar[0x9C]; char kanjiTable[0x10]; int kanjiScroll, kanjiKey, f2A4; char seq[0x48]; char cursorOffset[0x20]; Pos cur, prev; char q[0x18]; int f338, tableMode; unsigned char f340; unsigned char tableOpen; unsigned char f342; };
 extern Pad g_Pad; extern const char NameEntry_UpdateMessage_method[1], s_tab_add[1], s_select_base_add[1];
 int NameEntry_IsState(void *, const char *); int Pad_IsMenuRepeat(Pad *, int); void Se_Play(int); int NameEntry_FindKanjiRow(S *, int, int *); void ScrollBar_ScrollDown(void *, int); void ScrollBar_ScrollUp(void *, int); void ScrollBar_ToTop(void *); void ScrollBar_ToEnd(void *); int CharTable_GetRowLength(void *, int); int NameEntry_GetScrollRows(S *); void Layout_ShowPartNamed(Layout *, const char *, int); void Layout_SetPartOffsetNamed(Layout *, const char *, void *);
 }
@@ -15,7 +15,7 @@ extern "C" void NameEntry_UpdateListScroll(S *entry)
         return;
     if (entry->f342)
         return;
-    if (entry->f341 != 1)
+    if (entry->tableOpen != 1)
         return;
     int up = g_Pad.f[9] == 0;
     int upR = Pad_IsMenuRepeat(&g_Pad, 3);
@@ -42,28 +42,28 @@ extern "C" void NameEntry_UpdateListScroll(S *entry)
     int col = entry->cur.col;
     int moved = 0;
     if (right | rightR) {
-        if (entry->f33C == 3 && entry->cur.row != 0) {
+        if (entry->tableMode == 3 && entry->cur.row != 0) {
             int r[2];
             r[0] = 0;
             r[1] = 0;
-            if (NameEntry_FindKanjiRow(entry, entry->f2A0, r) == 1) {
+            if (NameEntry_FindKanjiRow(entry, entry->kanjiKey, r) == 1) {
                 char *bar = entry->bar;
                 ScrollBar_ScrollDown(bar, 1);
                 entry->cur.col++;
                 moved = 1;
                 if (entry->cur.col >= 5) {
                     entry->cur.col = 4;
-                    if (CharTable_GetRowLength(entry->f28C, r[0]) >= 100) {
+                    if (CharTable_GetRowLength(entry->kanjiTable, r[0]) >= 100) {
                         if (entry->cur.col >= 4) {
-                            entry->f29C++;
+                            entry->kanjiScroll++;
                             int max = NameEntry_GetScrollRows(entry);
-                            if (max < entry->f29C) {
+                            if (max < entry->kanjiScroll) {
                                 if (right) {
                                     entry->cur.col = 0;
-                                    entry->f29C = 0;
+                                    entry->kanjiScroll = 0;
                                     ScrollBar_ToTop(bar);
                                 } else if (rightR) {
-                                    entry->f29C = max;
+                                    entry->kanjiScroll = max;
                                     ScrollBar_ToEnd(bar);
                                     moved = 0;
                                 }
@@ -71,7 +71,7 @@ extern "C" void NameEntry_UpdateListScroll(S *entry)
                         }
                     } else if (right) {
                         entry->cur.col = 0;
-                        entry->f29C = 0;
+                        entry->kanjiScroll = 0;
                         ScrollBar_ToTop(bar);
                     } else {
                         moved = 0;
@@ -84,7 +84,7 @@ extern "C" void NameEntry_UpdateListScroll(S *entry)
                 entry->cur.col = right ? 0 : 4;
         }
     } else if (left | leftR) {
-        if (entry->f33C == 3 && entry->cur.row != 0) {
+        if (entry->tableMode == 3 && entry->cur.row != 0) {
             char *bar = entry->bar;
             ScrollBar_ScrollUp(bar, 1);
             entry->cur.col--;
@@ -92,14 +92,14 @@ extern "C" void NameEntry_UpdateListScroll(S *entry)
             if (entry->cur.col < 0) {
                 entry->cur.col = 0;
                 if (entry->cur.col <= 0) {
-                    entry->f29C--;
-                    if (entry->f29C < 0) {
+                    entry->kanjiScroll--;
+                    if (entry->kanjiScroll < 0) {
                         if (left) {
                             entry->cur.col = 4;
-                            entry->f29C = NameEntry_GetScrollRows(entry);
+                            entry->kanjiScroll = NameEntry_GetScrollRows(entry);
                             ScrollBar_ToEnd(bar);
                         } else {
-                            entry->f29C = 0;
+                            entry->kanjiScroll = 0;
                             ScrollBar_ToTop(bar);
                             moved = 0;
                         }
@@ -130,5 +130,5 @@ extern "C" void NameEntry_UpdateListScroll(S *entry)
         Layout_ShowPartNamed(&entry->lay, s_tab_add, 0);
     else
         Layout_ShowPartNamed(&entry->lay, s_tab_add, 1);
-    Layout_SetPartOffsetNamed(&entry->lay, s_select_base_add, entry->f2F0);
+    Layout_SetPartOffsetNamed(&entry->lay, s_select_base_add, entry->cursorOffset);
 }

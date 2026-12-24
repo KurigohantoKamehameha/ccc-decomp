@@ -26,9 +26,9 @@ typedef struct MainMenu {
     Surface sgImage;
     Gauge gauges[3];
     FileRef text;
-    int f48C;
+    int selection;
     int f490;
-    int f494;
+    int moveDir;
     int f498;
     unsigned char equipRequested;
     char pad49D[0x3];

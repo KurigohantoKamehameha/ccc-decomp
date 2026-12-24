@@ -1,6 +1,6 @@
 #include "game/layout.h"
 #include "game/info_matrix.h"
-struct S1 { char pad0[0x190C]; int f190C; };
+struct S1 { char pad0[0x190C]; int texts; };
 int Layout_Init(Layout *);
 int List_Init(void *, int);
 int List_PushBack(int, void *, int);
@@ -48,7 +48,7 @@ void *InfoMatrix_Init(struct InfoMatrix *matrix, int openedFromGame, int arg2)
     Layout_Ctor(&matrix->indicator12A0);
     matrix->f1300 = 0;
     matrix->tab = 0;
-    matrix->f1308 = 0;
+    matrix->viewMode = 0;
     matrix->charaPanelState = 0;
     matrix->openedFromGame = openedFromGame;
     FileBuf_Ctor(((char *)&matrix->text));
@@ -62,7 +62,7 @@ void *InfoMatrix_Init(struct InfoMatrix *matrix, int openedFromGame, int arg2)
     var_a1 = 0;
     var_a0 = matrix;
     do {
-        var_a0->f190C = 0;
+        var_a0->texts = 0;
         var_a1 += 1;
         temp_a2 = var_a1 < 8;
         var_a0 = (void *)((signed char *)var_a0 + 4);

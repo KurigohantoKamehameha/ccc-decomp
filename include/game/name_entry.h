@@ -24,7 +24,7 @@ typedef struct NameEntry {
     unsigned char done;
     char pad35[0xF];
     void *vtable;
-    int f48;
+    int files;
     char pad4C[0x14];
     Layout layout;
     PopupDialog dialog;
@@ -38,7 +38,7 @@ typedef struct NameEntry {
     StateProp state;
     NameEntryParams params;
     char pad2E8[0x8];
-    char f2F0[32];
+    char cursorOffset[32];
     int column;
     int tab;
     char pad318[0x4];
@@ -51,7 +51,7 @@ typedef struct NameEntry {
     char pad338[0x4];
     int tableMode;
     unsigned char f340;
-    unsigned char f341;
+    unsigned char tableOpen;
     char pad342[0xE];
 } NameEntry;
 

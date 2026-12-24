@@ -8,7 +8,7 @@ struct Lay { char p[0x60]; };
 struct Ind { char p[0x24]; int count; char q[0x18]; V pos; };
 struct Text { char head[0x30]; char body[0x7D0]; };
 struct Ent { int id; char p[0xC]; };
-struct S { char p[0x50]; Lay l0, l1, l2, l3, l4; char seq[0x10]; int state; Info info; char q0[4]; Ind ind; char q1[0x30]; char fade[0x30]; char scrollBar[0xA90]; Text texts[4]; char q2[0x800]; Ent f35A0[0xF]; char q3[0xC]; int entryCount; char q4[0x40]; int mode; char q5[0xC]; unsigned char f36F0; };
+struct S { char p[0x50]; Lay l0, l1, l2, l3, l4; char seq[0x10]; int state; Info info; char q0[4]; Ind ind; char q1[0x30]; char fade[0x30]; char scrollBar[0xA90]; Text texts[4]; char q2[0x800]; Ent list[0xF]; char q3[0xC]; int entryCount; char q4[0x40]; int mode; char q5[0xC]; unsigned char f36F0; };
 extern const char Sg_UpdateOpen_method[1], Sg_UpdateMain_method[1], Sg_UpdateClose_method[1], s_select[1], D_089B9BF4[1], s_font_00_7[1], s_font_01_2[1];
 extern const char *g_SgSelect00Part, *g_SgCursol00Part, *g_SgFont00Part, *g_LayoutHidden, *g_SgFrameParts[9], *g_SgProfileParts[10], *g_SgProfileFontParts[11], *g_SgProfileUnderParts[11], *g_SgProfileTitleParts[11];
 extern float g_DefaultTextSize; extern int D_08A2E070, D_08A2E074; extern V D_08A2E080, D_08A2E090;
@@ -64,7 +64,7 @@ extern "C" void Sg_DrawProfile(S *screen)
             Layout_ShowPartNamed(&screen->l0, g_SgFrameParts[i], 0);
         int row = 0;
         for (int i = 0; i < n; i++) {
-            int id = screen->f35A0[i].id;
+            int id = screen->list[i].id;
             const char *t = Sg_GetEntryLayout(screen, id);
             if (t) {
                 int col = norm;

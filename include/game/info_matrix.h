@@ -46,7 +46,7 @@ typedef struct InfoMatrix {
     Layout indicator12A0;
     int f1300;
     int tab;
-    int f1308;
+    int viewMode;
     int charaPanelState;
     int openedFromGame;
     FileRef text;

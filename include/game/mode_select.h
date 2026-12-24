@@ -16,7 +16,7 @@ typedef struct ModeSelect {
     char padBC[0x4];
     PopupDialog dialog;
     int state;
-    int f1F4;
+    int difficulty;
     char pad1F8[0x8];
 } ModeSelect;
 
