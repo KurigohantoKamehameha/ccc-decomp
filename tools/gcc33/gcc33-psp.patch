@@ -1142,6 +1142,29 @@ index cd936e7..1dc0e0e 100644
      return FALSE;
  
    /* Registers set are dead, or are predicable.  */
+diff --git a/gcc/loop.c b/gcc/loop.c
+index 5e42d61..4db8f43 100644
+--- a/gcc/loop.c
++++ b/gcc/loop.c
+@@ -684,7 +684,8 @@ scan_loop (loop, flags)
+ 
+   /* Set up variables describing this loop.  */
+   prescan_loop (loop);
+-  threshold = (loop_info->has_call ? 1 : 2) * (1 + n_non_fixed_regs);
++  /* Sony's GCC has 32 more registers here, probably the VFPU's.  */
++  threshold = (loop_info->has_call ? 1 : 2) * (1 + n_non_fixed_regs + 32);
+ 
+   /* If loop has a jump before the first label,
+      the true entry is the target of that jump.
+@@ -5092,7 +5093,7 @@ strength_reduce (loop, flags)
+      since in that case saving an insn makes more difference
+      and more registers are available.  */
+   /* ??? could set this to last value of threshold in move_movables */
+-  int threshold = (loop_info->has_call ? 1 : 2) * (3 + n_non_fixed_regs);
++  int threshold = (loop_info->has_call ? 1 : 2) * (3 + n_non_fixed_regs + 32);
+   /* Map of pseudo-register replacements.  */
+   rtx *reg_map = NULL;
+   int reg_map_size;
 diff --git a/gcc/optabs.c b/gcc/optabs.c
 index d4eb640..36d679c 100644
 --- a/gcc/optabs.c

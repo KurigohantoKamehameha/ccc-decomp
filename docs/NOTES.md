@@ -1444,3 +1444,16 @@ patch there first (`git checkout gcc-3.3.3 -- gcc`, then `git apply` the new one
   reused for every step. The last difference was the register of the table address: which variables are shared decides which
   argument register an address prefers. For such a difference, try every way of sharing variables between the steps.
 - Drafts tuned with the old timing are misleading: start again from the plainest source.
+
+## The loop threshold in tools/gcc33, and func_0899A0CC (2026-12-25)
+
+- **Rebuild cc1 after pulling** (undo the old patch first). The threshold that decides what loop.c moves out of a loop now counts 32
+  more registers, in scan_loop and strength_reduce. func_0899A0CC only matches with 32 or 33 extra; 0, 16, 24, 28, 30, 31, 34 and
+  higher values tested all fail. That the extra 32 are the VFPU registers is a guess. All files that verified before still do.
+- func_0899A0CC is the sceWave output thread: it decodes or copies 28 samples per voice, steps the fade and mixes 8 voices.
+  It needs `-frename-registers -finline-limit=20000`.
+- The ADPCM state has to be an array (`short history[2]`). With two named fields the second scheduling pass orders the half-word
+  copies differently, which looks like a wrong load timing in the compiler but is not.
+- Both channels of the mixer share one temporary for the sum, with the load and the add as separate statements. Two temporaries
+  leave a few registers different whatever the clamp looks like.
+- copyLooped has to be a macro: as an inline function it advances its own copy of `out`, and the code comes out 6 instructions short.
