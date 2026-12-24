@@ -1,6 +1,6 @@
 #include "game/actor.h"
 
-struct X { int f0; int p; int f8; };
+struct X { int id; int p; int flags; };
 struct Q { int a; int f4; };
 struct R { int a, b; struct Q *f8; };
 
@@ -10,7 +10,7 @@ void Chara_ReleaseMotion(struct Actor *actor)
     struct X *x;
     if (!actor) return;
     x = CharaData_Find(actor->id);
-    if (x && (x->f8 & 0x200)) CharaId_FreeSoundBank(x->f0);
+    if (x && (x->flags & 0x200)) CharaId_FreeSoundBank(x->id);
     {
         int *q = &((struct R *)actor->model)->f8->f4;
         MotionPak_Release(*q);

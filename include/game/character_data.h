@@ -17,7 +17,7 @@ extern CharacterData *CharaData_Find(int);
 struct CharacterData {
     int id, group;
     unsigned flags;
-    int f0C, costume;
+    int variant, costume;
     void *file;
     int f18, effectPack;
     char resource[0x230];

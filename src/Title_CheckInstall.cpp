@@ -1,9 +1,9 @@
 extern "C" {
 #include "game/pad.h"
 #include "game/title_screen.h"
-struct Mob { int flags; void *f4; };
+struct Mob { int flags; void *mob; };
 
-struct Dlg { char p[0x48]; void *f48; };
+struct Dlg { char p[0x48]; void *saveDialog; };
 struct Buf { int a[4]; };
 extern Dlg *g_SystemDialog; extern void *g_Sound; extern int g_TitleGameId, g_TitleUserIdKey, g_TitleGameName, D_08A2970C, D_08A29710; extern char s_GAME_DNS[1];
 int Mob_Play(Mob *, int, int, int); int Se_Play(int); void InstallEntry_Ctor(Buf *, void *, int); void InstallEntry_Dtor(Buf *, int);
@@ -49,7 +49,7 @@ InstallEntry_Dtor(&b, 2);
 else
 if (Hit(11))
 {
-SaveDialogTask_Request(g_SystemDialog->f48, 2);
+SaveDialogTask_Request(g_SystemDialog->saveDialog, 2);
 Se_Play(3);
 self->installState = 80;
 }

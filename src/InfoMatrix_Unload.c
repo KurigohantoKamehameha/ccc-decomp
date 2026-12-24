@@ -1,6 +1,6 @@
 #include "game/layout.h"
 #include "game/info_matrix.h"
-struct G { int a, b; void *f8[8]; void *f28[8]; };
+struct G { int a, b; void *rules[8]; void *images[8]; };
 
 extern struct G g_InfoMatrixFiles; extern char InfoMatrix_ReleasePack_method[1];
 void GameState_Set(int); void ScrollBar_Release(void *); void MenuIndicator_Release(void *); void Layout_Release(Layout *); void TexBank_Free(int); void ResTable_Remove(int); void LayoutRes_Unload(int); void File_Free(void *); void FileRef_Free(struct G *); void InfoMatrix_SetState(void *, char *, unsigned int);
@@ -26,10 +26,10 @@ void InfoMatrix_Unload(struct InfoMatrix *matrix)
     LayoutRes_Unload(0x420);
     LayoutRes_Unload(0x41F);
     for (j = 7; j >= 0; j--) {
-        File_Free(g_InfoMatrixFiles.f8[j]);
-        g_InfoMatrixFiles.f8[j] = 0;
-        File_Free(g_InfoMatrixFiles.f28[j]);
-        g_InfoMatrixFiles.f28[j] = 0;
+        File_Free(g_InfoMatrixFiles.rules[j]);
+        g_InfoMatrixFiles.rules[j] = 0;
+        File_Free(g_InfoMatrixFiles.images[j]);
+        g_InfoMatrixFiles.images[j] = 0;
     }
     FileRef_Free(&g_InfoMatrixFiles);
     InfoMatrix_SetState(((char *)&matrix->state), InfoMatrix_ReleasePack_method, 0);

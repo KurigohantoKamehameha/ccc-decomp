@@ -1,4 +1,4 @@
-struct S1 { char pad0[0x3AC]; unsigned char f3AC; };
+struct S1 { char pad0[0x3AC]; unsigned char loaded; };
 extern "C" char s_effect_battle_eb_cmn_efp[];
 extern "C" int Pak_PendingCount();
 extern "C" int ObjFile_FindDataByName(void*, int, int);
@@ -17,6 +17,6 @@ extern "C" void BattleEffect_UpdateLoad(S1 *p0)
         BattleEffect_RequestHouguFields();
         CharaAssets_Request();
         CharaAssets_Update();
-        p0->f3AC = 1;
+        p0->loaded = 1;
     }
 }

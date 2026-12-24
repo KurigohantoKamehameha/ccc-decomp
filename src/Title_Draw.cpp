@@ -1,5 +1,5 @@
 extern "C" {
-struct Mob { int f0, f4; };
+struct Mob { int flags, mob; };
 union Color { int word; unsigned char rgba[4]; };
 struct __attribute__((aligned(16))) Pos { float x, y; Pos() {} Pos(float a, float b) { x = a; y = b; } };
 struct S { char p[0x54]; int flags; char q[8]; Mob *mob, *menuMob; char chunk[4]; };
@@ -21,10 +21,10 @@ void Title_Draw(S *title)
 {
     if (title->flags & 1)
         return;
-    Mob_NegatePriorities(title->menuMob->f4);
-    Mob_Draw(title->menuMob->f4, 0, 0, 0);
-    Mob_RestorePriorities(title->menuMob->f4);
-    Mob_Draw(title->mob->f4, 0, 0, 0);
+    Mob_NegatePriorities(title->menuMob->mob);
+    Mob_Draw(title->menuMob->mob, 0, 0, 0);
+    Mob_RestorePriorities(title->menuMob->mob);
+    Mob_Draw(title->mob->mob, 0, 0, 0);
     Pos pos(0.0f, 0.0f);
     LayoutMob_GetPartPosNamed(title->mob, s_font, &pos);
     Color color = LayoutMob_GetPartColorNamed(title->mob, s_font);

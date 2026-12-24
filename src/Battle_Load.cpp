@@ -9,9 +9,9 @@ struct BattleView : Battle {
 
 
 
-struct H { char pad0[0x74]; int f74; };
+struct H { char pad0[0x74]; int link; };
 
-struct Gs { char pad0[0x4]; int f4; };
+struct Gs { char pad0[0x4]; int flags; };
 extern "C" { extern Gs g_GameState; void BattleEffect_SetFieldSlot(int); void BattleEffect_SetBaseFieldSlot(int); H *BattleEffect_GetField(int); void FieldMap_Load(H *, int, bool, bool); void *Mem_New(int); void BattleUnit_Ctor(void *, int); void BattleUnit_Load(BattleUnit *, int, int, int, int, int, int);
 void BattleEffect_SetHouguFieldIds(int *, int); void Battle_LoadStub(BattleView *); void Battle_GetUnitPositions(BattleView *, int, Vec3WA *); void BattleUnit_Update(BattleUnit *); void BattleUnit_SetFoe(BattleUnit *, int); void BattleUnit_SetMaster(BattleUnit *, int); void BattleUnit_SetServant(BattleUnit *, int); void Chara_FillMp(Actor *, int, int); int Chara_GetExtraSkill(Actor *, int, int);
 int SkillData_Get0E(int); int SkillData_Get12(int); int SkillData_Get10(int); void BattleUnit_TryAddEffect(BattleUnit *, int, int, int, int, int, int, int, int); void Battle_ResetCmds(BattleView *); void Battle_StartBgm(BattleView *); int Flag_Get(int); void Flag_Set(int, int); int EffectSystem_Create(int, int); int Battle_GetVsType(BattleView *);
@@ -21,7 +21,7 @@ inline int Cl6(int v) { int r = 0; bool n = v < 0; if (!n) { r = 6; if (!(r < v)
 inline void Heal(Actor *a) { Chara_SetHp(a, Chara_GetMaxHp(a)); Chara_SetMp(a, Chara_GetMaxMp(a)); }
 extern "C" int Battle_Load(BattleView *view)
 {
-    int res = 0; g_GameState.f4 |= 0x40; bool q = view->Has(0x10), p = (view->flags & 8) != 0; BattleEffect_SetFieldSlot(0); BattleEffect_SetBaseFieldSlot(0); H *h = BattleEffect_GetField(0); if (h) FieldMap_Load(h, view->bgmId, q, p);
+    int res = 0; g_GameState.flags |= 0x40; bool q = view->Has(0x10), p = (view->flags & 8) != 0; BattleEffect_SetFieldSlot(0); BattleEffect_SetBaseFieldSlot(0); H *h = BattleEffect_GetField(0); if (h) FieldMap_Load(h, view->bgmId, q, p);
     unsigned char ok[4]; int snd[2]; Vec3WA pos[4]; snd[0] = -1; snd[1] = -1; int n = 0;
     for (int i = 0; i < 4; i++) {
         if (view->slotIds[i] != -1) {
@@ -35,7 +35,7 @@ extern "C" int Battle_Load(BattleView *view)
     for (int i = 0; i < 4; i++) {
         int has = view->units.At(i) != 0; if (has) {
             BattleUnit *u;
-            if (h2) { u = view->units.At(i); u->fieldLink = h2->f74; }
+            if (h2) { u = view->units.At(i); u->fieldLink = h2->link; }
             u = view->units.At(i); u->position = pos[i];
             BattleUnit_Update(view->units.At(i));
             if (i == 0 || i == 2) { u = view->units.At(i); u->foeIndex = 1; BattleUnit_SetFoe(u, 1); }

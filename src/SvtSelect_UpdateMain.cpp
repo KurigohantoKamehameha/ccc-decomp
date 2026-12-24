@@ -2,7 +2,7 @@
 #include "game/layout.h"
 extern "C" {
 struct Info { int a; unsigned char b; };
-struct S { char p[0x50]; Layout lay; char seq[0x10]; int state; Info info; char fCC[0x14]; char fE0[0x100]; int f1E0, f1E4, f1E8; };
+struct S { char p[0x50]; Layout lay; char seq[0x10]; int state; Info info; char text[0x14]; char dialog[0x100]; int dialogState, dialogChoice, dialogYesSound; };
 extern const char SvtSelect_UpdateClose_method[1];
 void Layout_PlayMotion(Layout *, int, int, int); void SvtSelect_SetPhase(void *, int); void SvtSelect_SetState(void *, const char *, int); void SvtSelect_SetParam(void *, Info *);
 int MenuInput_IsCirclePressed(int); int MenuInput_SelectUpDownWrap(int *, int, int); void Var_Set(int, int); void PopupDialog_SetMode(void *, int); void PopupDialog_SetNoPause(void *, int); void PopupDialog_SetLayer(void *, int); void PopupDialog_SetText(void *, void *, int); void *Chunk_Find(void *, int);
@@ -32,16 +32,16 @@ void SvtSelect_UpdateMain(S *s)
                 break;
             }
             Var_Set(0x15, g_Save.servantId);
-            PopupDialog_SetNoPause(s->fE0, 0);
-            PopupDialog_SetLayer(s->fE0, 1);
-            PopupDialog_SetMode(s->fE0, 4);
-            s->f1E8 = 0x2D9;
+            PopupDialog_SetNoPause(s->dialog, 0);
+            PopupDialog_SetLayer(s->dialog, 1);
+            PopupDialog_SetMode(s->dialog, 4);
+            s->dialogYesSound = 0x2D9;
             int id = 10;
             if (g_Save.servantId == 0x12 && g_Save.playerId == 0) {
-                PopupDialog_SetMode(s->fE0, 6);
+                PopupDialog_SetMode(s->dialog, 6);
                 id = 11;
             }
-            PopupDialog_SetText(s->fE0, Chunk_Find(s->fCC, id), 0);
+            PopupDialog_SetText(s->dialog, Chunk_Find(s->text, id), 0);
             SvtSelect_SetPhase(s->seq, 1);
         } else {
             int r = MenuInput_SelectUpDownWrap(&cur, 3, 0);
@@ -71,9 +71,9 @@ void SvtSelect_UpdateMain(S *s)
         }
         break;
     case 1:
-        int r = s->f1E0;
+        int r = s->dialogState;
         if (r == 3) {
-            if (s->f1E4 == 0)
+            if (s->dialogChoice == 0)
                 SvtSelect_SetState(s->seq, SvtSelect_UpdateClose_method, 0);
             else
                 SvtSelect_SetPhase(s->seq, 0);

@@ -101,7 +101,7 @@ typedef struct BattleHud {
     int prevMaxHp;
     int prevMaxMp;
     int oldParamPoints;
-    int f88C;
+    int logLevel;
     int logFrame;
     int logId;
     HudSlot logSlots[2];

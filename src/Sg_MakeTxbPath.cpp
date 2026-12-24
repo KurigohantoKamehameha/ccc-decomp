@@ -1,4 +1,4 @@
-struct S1 { char pad0[0x324]; int f324; };
+struct S1 { char pad0[0x324]; int charaId; };
 extern "C" char g_SgTxbPath[];
 extern "C" char s_ssg_s_txb[];
 extern "C" char s_interface_sg[];
@@ -7,7 +7,7 @@ extern "C" int memset(void*, int, int);
 extern "C" int sprintf(void*, void*, void*, int);
 extern "C" void *Sg_MakeTxbPath(S1 *sg)
 {
-    int result = Osioki_GetCharaCode(sg, sg->f324);
+    int result = Osioki_GetCharaCode(sg, sg->charaId);
     if (result == 0) {
         return 0;
     }

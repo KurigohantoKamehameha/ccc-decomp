@@ -1,6 +1,6 @@
 struct __attribute__((aligned(16))) Vec { float x, y, z; Vec() {} void Cp(const Vec &o) { *this = o; } void Set(const Vec &o) { x = o.x; y = o.y; z = o.z; } Vec(float a, float b, float c) { x = a; y = b; z = c; } };
-struct Unit { int actor; Unit *f4, *master, *servant; int prop, f14, f18, charaId, f20; char p[0xC]; Vec pos; void SetP(const Vec &v) { pos = v; } int K() const { return f20; } Unit *F4() const { return f4; } };
-struct Battle { char p[0xF4]; Unit *side[2]; char q[0x228]; int f324; char r[0xE0]; int f408[1]; int At(int i) { int *t = f408; return t[i]; } Unit *Side(int i) { Unit **t = side; return t[i]; } };
+struct Unit { int actor; Unit *foe, *master, *servant; int prop, side, kind, charaId, state; char p[0xC]; Vec pos; void SetP(const Vec &v) { pos = v; } int K() const { return state; } Unit *F4() const { return foe; } };
+struct Battle { char p[0xF4]; Unit *side[2]; char q[0x228]; int actionIdx; char r[0xE0]; int actions[1]; int At(int i) { int *t = actions; return t[i]; } Unit *Side(int i) { Unit **t = side; return t[i]; } };
 extern "C" {
 Battle *Battle_Get(void);
 bool BattleUnit_CheckCond(Unit *, int);
@@ -19,8 +19,8 @@ extern "C" int BattleUnit_MoveTo(Unit *unit, int mode, int kind, int id, float x
 {
     Battle *b = Battle_Get();
     if (b) {
-        int k = b->At(b->f324);
-        if ((k == 0xB || k == 0xC) && ((k == 0xB && unit->f14 == 0) || (k == 0xC && unit->f14 == 1)))
+        int k = b->At(b->actionIdx);
+        if ((k == 0xB || k == 0xC) && ((k == 0xB && unit->side == 0) || (k == 0xC && unit->side == 1)))
             return 0;
     }
     if (!BattleUnit_CheckCond(unit, id))
@@ -79,7 +79,7 @@ extern "C" int BattleUnit_MoveTo(Unit *unit, int mode, int kind, int id, float x
             Add(pos, *pp, n);
             pos.y += y;
             unit->F4()->pos = pos;
-            BattleUnit_Update(unit->f4);
+            BattleUnit_Update(unit->foe);
         }
     } else if (mode == 1 || mode == 2) {
         Vec p0, p1;

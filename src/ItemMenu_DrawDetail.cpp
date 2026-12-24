@@ -4,15 +4,15 @@
 extern "C" { extern unsigned int g_SurfaceHidden; void Surface_SetResource(void *, int); }
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 union Color { struct { unsigned char r, g, b, a; }; int v; };
-struct Surface { char p[0x20]; Color col; int f24, f28, f2C, f30, f34, f38; char q[0x14];
+struct Surface { char p[0x20]; Color col; int layer, priority, image, f30, flags, enabled; char q[0x14];
     void SetRes(int r) { Surface_SetResource(this, r); }
-    void Show() { f34 &= ~g_SurfaceHidden; }
-    void Hide() { f34 |= g_SurfaceHidden; } };
+    void Show() { flags &= ~g_SurfaceHidden; }
+    void Hide() { flags |= g_SurfaceHidden; } };
 struct Pair { Surface frame, icon; };
 struct Eq { char p[0x64]; char a[0x30], b[0x30], c[0x30]; };
 struct It { char p[0x58]; char a[0x30], b[0x30]; };
 struct Data { int a, b, c, d, e, f; bool g; };
-struct S { char p[0x50]; char l50[0x7E0]; Pair pr[2]; char x[0x130]; Data d; int fABC, fAC0; };
+struct S { char p[0x50]; char l50[0x7E0]; Pair pr[2]; char x[0x130]; Data d; int tab, helpTab; };
 extern "C" {
 void Surface_SetResource(void *, int);
 char *ItemMenu_GetEquipAt(S *, int, int *);
@@ -48,28 +48,28 @@ extern "C" void ItemMenu_DrawDetail(S *s)
     P2 pos;
     P2 *pp = &pos;
     int x, y;
-    x = s->fABC == 0 ? d->a : d->c;
-    y = s->fABC == 0 ? d->b : d->d;
+    x = s->tab == 0 ? d->a : d->c;
+    y = s->tab == 0 ? d->b : d->d;
     int idx = x + y;
-    if (s->fABC == 0) {
+    if (s->tab == 0) {
         for (int i = 0; i < 2; i++)
             Surface_SetResource(&s->pr[i].icon, -1);
     } else {
         int e = 0;
         char *h = ItemMenu_GetEquipAt(s, idx, &e);
         int a = -1, b = -1;
-        Equip_GetSkillIcons(h, s->fAC0, &a, &b);
+        Equip_GetSkillIcons(h, s->helpTab, &a, &b);
         Surface_SetResource(&s->pr[0].icon, a);
         Surface_SetResource(&s->pr[1].icon, b);
     }
     int mp = 0;
     pos.x = -8.0f;
     pos.y = 0.0f;
-    if (s->fABC == 0) {
+    if (s->tab == 0) {
         int e = 0;
         char *h = ItemMenu_GetItemAt(s, idx, &e);
         if (h) {
-            if (s->fAC0 == 0)
+            if (s->helpTab == 0)
                 Layout_DrawTextNamed(s->l50, g_ItemMenuFont01Part, &g_LayoutTextScale, ((Eq *)h)->a, &pos, 16, 3, -1, 0);
             else {
                 const char *t1 = h + 0x94;
@@ -84,7 +84,7 @@ extern "C" void ItemMenu_DrawDetail(S *s)
         int e = 0;
         char *h = ItemMenu_GetEquipAt(s, idx, &e);
         if (h) {
-            if (s->fAC0 == 0) {
+            if (s->helpTab == 0) {
                 const char *t = Command_FormatBoostMp(h);
                 const char *u = 0;
                 int v = 0, w = 0;
@@ -102,7 +102,7 @@ extern "C" void ItemMenu_DrawDetail(S *s)
                 pos.y += 21.0f;
                 Layout_DrawTextNamed(s->l50, g_ItemMenuFont01Part, &g_LayoutTextScale, t3, &pos, 16, 3, -1, 0);
             }
-            if (s->fAC0 == 0)
+            if (s->helpTab == 0)
                 mp = Equip_GetSkillData08(h);
         }
         if (ItemMenu_CountEquips(s) <= 0)
@@ -112,23 +112,23 @@ extern "C" void ItemMenu_DrawDetail(S *s)
         Layout_ShowPart(s->l50, 0x1B, false);
         for (int i = 0; i < 2; i++)
             s->pr[i].frame.Hide();
-        if (s->fABC == 0 && ItemMenu_CountItems(s) > 0) {
-            s->pr[0].frame.SetRes(Res(s->fAC0));
-            s->pr[0].frame.f34 &= ~g_SurfaceHidden;
+        if (s->tab == 0 && ItemMenu_CountItems(s) > 0) {
+            s->pr[0].frame.SetRes(Res(s->helpTab));
+            s->pr[0].frame.flags &= ~g_SurfaceHidden;
         }
     } else {
         for (int i = 0; i < 2; i++) {
             s->pr[i].frame.Show();
-            if (s->fABC == 0)
-                s->pr[i].frame.SetRes(Res(s->fAC0));
+            if (s->tab == 0)
+                s->pr[i].frame.SetRes(Res(s->helpTab));
         }
-        if (s->fABC == 1) {
+        if (s->tab == 1) {
             int j = d->c + d->d;
             int e = 0;
             char *h = ItemMenu_GetEquipAt(s, j, &e);
             int a = -1, b = -1;
-            Equip_GetEffectIcons(h, s->fAC0, &a, &b);
-            if (s->fAC0 == 1) {
+            Equip_GetEffectIcons(h, s->helpTab, &a, &b);
+            if (s->helpTab == 1) {
                 Surface_SetResource(&s->pr[0].frame, a);
                 Surface_SetResource(&s->pr[1].frame, b);
             } else {
@@ -136,7 +136,7 @@ extern "C" void ItemMenu_DrawDetail(S *s)
                 Surface_SetResource(&s->pr[1].frame, a);
             }
         }
-        if (s->fAC0 == 0 && s->pr[1].icon.f2C >= 0) {
+        if (s->helpTab == 0 && s->pr[1].icon.image >= 0) {
             Layout_ShowPart(s->l50, 0x1B, true);
             P2 p(0.0f, 0.0f);
             Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, g_ItemMenuMpNoPart), &p);
@@ -149,8 +149,8 @@ extern "C" void ItemMenu_DrawDetail(S *s)
         } else
             Layout_ShowPart(s->l50, 0x1B, false);
     }
-    if (s->fAC0 == 0)
+    if (s->helpTab == 0)
         Layout_SetPartNamed(s->l50, g_ItemMenuItemHelp00Part, 0x1350005);
-    else if (s->fAC0 == 1)
+    else if (s->helpTab == 1)
         Layout_SetPartNamed(s->l50, g_ItemMenuItemHelp00Part, 0x1350006);
 }

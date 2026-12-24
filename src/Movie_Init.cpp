@@ -1,5 +1,5 @@
 extern "C" {
-struct Mode { int f0, f4; };
+struct Mode { int f0, pixelMode; };
 extern int g_MovieHasAudio, g_MovieInitFlags, g_MovieVideoThread, g_MovieReadThread, g_MovieAudioThread, g_MovieAudioFirst, D_08A2A160;
 extern void *g_MovieStreams[2];
 extern void *g_MovieVideo, *g_MovieRing, *g_MovieAudio, *g_MovieTime, *g_MovieSync, *g_MovieAccessUnits, *g_MovieAvcEsBuffer, *g_MovieRingBuffer, *g_MovieMpegWork, *g_MovieAtracEsBuffer;
@@ -44,7 +44,7 @@ extern "C" int Movie_Init(const char *name)
     if (sceMpegCreate(&g_MovieMpeg, g_MovieMpegWork, memSize, &g_MovieMpegRing, 0x200, 0, 0)) goto fail;
     g_MovieInitFlags |= 4;
     D_08ADFD44.f0 = -1;
-    D_08ADFD44.f4 = 3;
+    D_08ADFD44.pixelMode = 3;
     sceMpegAvcDecodeMode(&g_MovieMpeg, &D_08ADFD44);
     memset(path, 0, sizeof(path));
     memset(upper, 0, sizeof(upper));
@@ -75,7 +75,7 @@ extern "C" int Movie_Init(const char *name)
     MovieSync_Init(state);
     frames = g_MovieVideo = Heap_NewOrFail(Heap_Get(3), 0x40, 2, 0x10, D_08A1D240, 0x9D);
     if (!frames) goto fail;
-    if (Movie_InitFrameBuffer(frames, &g_MovieMpeg, 4, D_08ADFD44.f4, g_MovieSync) < 0) goto fail;
+    if (Movie_InitFrameBuffer(frames, &g_MovieMpeg, 4, D_08ADFD44.pixelMode, g_MovieSync) < 0) goto fail;
     if (g_MovieHasAudio == 1) {
         audio = g_MovieAudio = Heap_NewOrFail(Heap_Get(3), 0x28, 2, 0x10, D_08A1D240, 0x9D);
         if (!audio) goto fail;

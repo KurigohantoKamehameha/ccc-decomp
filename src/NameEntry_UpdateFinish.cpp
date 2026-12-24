@@ -69,7 +69,7 @@ extern "C" void NameEntry_UpdateFinish(S *s)
             break;
         }
         int t = CharaParam_FindIndex(idx);
-        MasterParam_Copy(&sv->fCC4, t);
+        MasterParam_Copy(&sv->masterId, t);
         break;
     }
 }

@@ -6,9 +6,9 @@ typedef struct SceCtrlData {
     unsigned char Rsrv[6];
 } SceCtrlData;
 typedef struct MovieState {
-    unsigned char f0;
+    unsigned char skipping;
     char pad1[3];
-    int f4;
+    int fadeFrame;
 } MovieState;
 extern unsigned int D_08A2A168;
 extern unsigned int D_08A2A16C;
@@ -19,10 +19,10 @@ int Movie_ReadPad(void) {
     D_08A2A168 = D_08A2A16C;
     sceCtrlReadBufferPositive(&pad, 1);
     D_08A2A16C = pad.Buttons;
-    if (g_MoviePlayback.f0 == 0) {
+    if (g_MoviePlayback.skipping == 0) {
         if ((D_08A2A16C & ~D_08A2A168) & 8) {
-            g_MoviePlayback.f0 = 1;
-            g_MoviePlayback.f4 = 0;
+            g_MoviePlayback.skipping = 1;
+            g_MoviePlayback.fadeFrame = 0;
         }
     }
     return 0;

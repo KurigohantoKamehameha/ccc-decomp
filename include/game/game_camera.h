@@ -41,7 +41,7 @@ typedef struct GameCamera {
     int viewMode;
     unsigned char viewSide;
     char pad3ED[0x3];
-    int f3F0;
+    int viewKind;
     int shotId;
     char pad3F8[0x8];
     Vec3W shotForward;

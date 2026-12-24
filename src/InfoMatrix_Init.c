@@ -57,7 +57,7 @@ void *InfoMatrix_Init(struct InfoMatrix *matrix, int openedFromGame, int arg2)
     __vec_new(((char *)&matrix->groups), 8, 0x810, InfoMatrixGroups_Ctor);
     ScrollBar_Ctor(((char *)&matrix->scrollBar));
     matrix->level = 0;
-    matrix->f6254 = arg2;
+    matrix->startChara = arg2;
     matrix->tabMoving = 0;
     var_a1 = 0;
     var_a0 = matrix;

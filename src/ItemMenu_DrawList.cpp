@@ -4,16 +4,16 @@
 extern "C" { extern unsigned int g_SurfaceHidden; void Surface_SetResource(void *, int); }
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 union Color { struct { unsigned char r, g, b, a; }; int v; };
-struct Surface { P2 pos; char p[0x10]; Color col; int f24, f28, f2C, f30, f34, f38; char q[0x14];
+struct Surface { P2 pos; char p[0x10]; Color col; int layer, priority, image, f30, flags, enabled; char q[0x14];
     void SetRes(int r) { Surface_SetResource(this, r); }
     void SetAlpha(const Color &c) { int v = col.v; col.v = (((c.v >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF); }
     void SetCol(int c) { col.v = c; }
-    void Show() { f34 &= ~g_SurfaceHidden; }
-    void Hide() { f34 |= g_SurfaceHidden; } };
+    void Show() { flags &= ~g_SurfaceHidden; }
+    void Hide() { flags |= g_SurfaceHidden; } };
 struct Row { Surface a, b, c, d; };
 struct Data { int a, b, c, d, e, f; bool g; };
-struct Item { int f0, f4; char name[1]; };
-struct S { char p[0x50]; char l50[0x60]; Row rows[6]; char x[0x270]; Data d; int fABC, fAC0; };
+struct Item { int category, id; char name[1]; };
+struct S { char p[0x50]; char l50[0x60]; Row rows[6]; char x[0x270]; Data d; int tab, helpTab; };
 extern "C" {
 int ItemMenu_CountItems(S *);
 int ItemMenu_CountEquips(S *);
@@ -31,7 +31,7 @@ int Item_GetIconImage(int, int);
 void Number_DrawEx(const char *, const P2 *, const P2 *, int, int, int, unsigned int, int, int, int, int);
 int Equip_IsEquipped(Item *);
 }
-inline int Count(S *s) { return s->fABC == 0 ? ItemMenu_CountItems(s) : ItemMenu_CountEquips(s); }
+inline int Count(S *s) { return s->tab == 0 ? ItemMenu_CountItems(s) : ItemMenu_CountEquips(s); }
 inline P2 Scale() { P2 r(g_SmallDigitWidth, D_089B85DC); return r; }
 extern "C" void ItemMenu_DrawList(S *s)
 {
@@ -68,7 +68,7 @@ extern "C" void ItemMenu_DrawList(S *s)
     }
     if (n == 0)
         Layout_DrawText(s->l50, &p0, &g_LayoutTextScale, D_089A7898, c0.v, 16, 3);
-    else if (s->fABC == 0) {
+    else if (s->tab == 0) {
         for (int i = 0; i < n; i++) {
             int e = 0;
             Item *h = ItemMenu_GetItemAt(s, d->a + i, &e);
@@ -90,7 +90,7 @@ extern "C" void ItemMenu_DrawList(S *s)
             s->rows[i].d.SetCol(k1);
             s->rows[i].d.Show();
             p2.y += 21.0f;
-            s->rows[i].b.SetRes(Item_GetIconImage(h->f0, h->f4));
+            s->rows[i].b.SetRes(Item_GetIconImage(h->category, h->id));
             s->rows[i].b.pos = p4;
             s->rows[i].b.SetAlpha(c4);
             s->rows[i].b.Show();
@@ -99,7 +99,7 @@ extern "C" void ItemMenu_DrawList(S *s)
             Number_DrawEx(g_ItemDigitImages, &sc, &p3, e, 1, 1, k2, 1, 15, 0, 0);
             p3.y += 21.0f;
         }
-    } else if (s->fABC == 1) {
+    } else if (s->tab == 1) {
         for (int i = 0; i < n; i++) {
             int e = 0;
             Item *h = ItemMenu_GetEquipAt(s, d->c + i, &e);

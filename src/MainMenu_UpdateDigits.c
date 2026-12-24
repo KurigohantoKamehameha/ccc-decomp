@@ -29,7 +29,7 @@ void MainMenu_UpdateDigits(unsigned char *screen)
     Layout_Update((Layout *)(screen + 0x180));
     MainMenu_UpdateWidgets(screen);
     if (screen[0x49C] == 1) {
-        short *stats = ((short *)&g_Save.fCC4);
+        short *stats = ((short *)&g_Save.masterId);
         int value = stats[1];
         Layout *layout = screen + 0x120;
         int part = Layout_FindPart(layout, s_main_no_00_01);

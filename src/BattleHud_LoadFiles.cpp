@@ -112,7 +112,7 @@ extern "C" void BattleHud_LoadFiles(BattleHud *hud)
     hud->revealIndex = 0;
     hud->foeCmdCount = 0;
     hud->revealing = 0;
-    hud->f88C = -1;
+    hud->logLevel = -1;
     hud->logFrame = 0;
     hud->logId = -1;
     for (int xi = 0; xi < 2; xi++)

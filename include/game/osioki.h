@@ -12,11 +12,11 @@ typedef struct OsiokiPaths {
 typedef struct OsiokiParams {
     int cursor;
     int cursorState;
-    unsigned char f8;
+    unsigned char ready;
     unsigned char f9;
 #ifdef __cplusplus
     OsiokiParams() {}
-    OsiokiParams(const OsiokiParams &o) { cursor = o.cursor; cursorState = o.cursorState; f8 = o.f8; f9 = o.f9; }
+    OsiokiParams(const OsiokiParams &o) { cursor = o.cursor; cursorState = o.cursorState; ready = o.ready; f9 = o.f9; }
 #endif
 } OsiokiParams;
 

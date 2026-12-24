@@ -50,7 +50,7 @@ void Chara_ReleaseResources(Actor *actor, unsigned char full)
     Actor_FreeCostumePalettes(actor, actor->id);
     ReleaseChannels(actor);
     if (actor) {
-        actor->resource.f1F0 = 0;
+        actor->resource.boneListener = 0;
         ActorCallback_Clear(actor->materialAnimCallback);
         CharaAnimPaks_Release(actor->animPaks);
     }
@@ -91,7 +91,7 @@ void Chara_ReleaseResources(Actor *actor, unsigned char full)
     MotionSet_Delete(((CharacterModel *)actor->model));
     if (actor->attachment) CharaData_ReleaseUvAnimPak(entry, actor->attachment);
     if ((actor->settings->flags & 2) && full) {
-        int channel = actor->f10 + 10;
+        int channel = actor->scriptSlot + 10;
         if (channel < 32) FieldObj_LoadScript(0, channel);
     }
     Script_Release(((char *)&actor->script));

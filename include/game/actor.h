@@ -28,13 +28,13 @@ typedef struct ActorModel {
     char pad128[0x1C];
     unsigned char alpha;
     char pad145[0x7B];
-    unsigned char f1C0;
+    unsigned char motionPaused;
     char pad1C1[0x1F];
     int color;
     void *rotations;
     int f1E8;
     void *shapeMotion;
-    int f1F0;
+    int boneListener;
     char pad1F4[0x3C];
 } ActorModel;
 
@@ -52,14 +52,14 @@ typedef struct ActorFade {
 } ActorFade;
 
 typedef struct ActorTextures {
-    int f0;
+    int id;
     int count;
     void *textures;
     int fC;
     int current;
-    int f14;
-    int f18;
-    void *f1C;
+    int part1;
+    int part2;
+    void *mode;
 } ActorTextures;
 
 typedef struct ActorSlot {
@@ -67,20 +67,20 @@ typedef struct ActorSlot {
 } ActorSlot;
 
 typedef struct ActorEffect {
-    int f0, f4, f8;
+    int data, list, tracks;
 } ActorEffect;
 
 typedef struct ActorSettings {
     unsigned int flags;
     float pushWeight;
     float modelScale;
-    float fC;
+    float scale;
     float radius;
     float width;
-    int f18;
+    int hasHands;
     int f1C;
-    int f20;
-    int f24;
+    int blobShadow;
+    int baseModel;
 } ActorSettings;
 
 typedef struct Actor {
@@ -88,7 +88,7 @@ typedef struct Actor {
     int f4;
     int f8;
     int kind;
-    int f10;
+    int scriptSlot;
     int id;
     int group;
     unsigned int flags;

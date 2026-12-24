@@ -3,15 +3,15 @@
 union Color { unsigned int v; struct { unsigned char r, g, b, a; }; };
 struct Point { float x; float y; Point() {} Point(float px, float py) : x(px), y(py) {} } __attribute__((aligned(16)));
 struct LayoutView : Layout { void SetC(Color c); void SetPos(const Point &a) { *(Point *)&pos = a; } };
-struct Surface { Point pos; char p10[0x10]; Color c; int f24, f28; char p2C[8]; unsigned int f34; int f38; char p3C[8];
+struct Surface { Point pos; char p10[0x10]; Color c; int layer, priority; char p2C[8]; unsigned int flags; int enabled; char p3C[8];
     virtual void V0(); virtual void Draw(); void Hide(); void Show(); void SetC(unsigned int v) { c.v = v; } };
-struct Args { int page, cur; int c, d; int tab; int f14; unsigned char f18; bool f19; Args(const Args &o) : page(o.page), cur(o.cur), c(o.c), d(o.d), tab(o.tab), f14(o.f14), f18(o.f18), f19(o.f19) {} };
+struct Args { int page, cur; int c, d; int tab; int f14; unsigned char started; bool initialized; Args(const Args &o) : page(o.page), cur(o.cur), c(o.c), d(o.d), tab(o.tab), f14(o.f14), started(o.started), initialized(o.initialized) {} };
 struct Phase { char p[0x10]; int phase; Args args; };
 struct Scroll { char p[0x90]; };
 struct List { int a, b, c; };
 struct Chunk { char p[0x14]; };
 
-struct S { char p[0x50]; Layout l50; Surface sB0[5], s240[2], s2E0[2], s380[2], s420[6], s600[6], s7E0[2]; LayoutView indicator; List f8E0; Phase t; Chunk f91C; Scroll scrollBar; char dialog[0x130]; int fAF0, fAF4, fAF8, fAFC; };
+struct S { char p[0x50]; Layout l50; Surface sB0[5], s240[2], s2E0[2], s380[2], s420[6], s600[6], s7E0[2]; LayoutView indicator; List cursor; Phase t; Chunk text; Scroll scrollBar; char dialog[0x130]; int helpTab, savedScroll, savedRow, repeatDelay; };
 struct Handler { int a, b, c; };
 struct Actor;
 extern "C" {
@@ -20,8 +20,8 @@ extern const char *g_EquipMenuFont00Part, *g_EquipMenuEquioIcon00Part, *g_EquipS
 int EquipMenu_IsState(Phase *, const Handler &); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, Point *); Color Layout_GetPartColorNamed(Layout *, const char *); EquipEntry *Equip_GetSlot0(void); EquipEntry *Equip_GetSlot1(void); int Equip_IsEquipped(EquipEntry *); void Layout_DrawText(Layout *, const Point *, const Point *, const char *, unsigned int, int, int); int Equip_ListOwned(EquipEntry *, int, int); int Equip_IsNotEquipped(EquipEntry *); void Number_DrawEx(const int *, const Point *, const Point *, int, int, int, unsigned int, int, int, int, int); int EquipMenu_IsSecondListSelected(S *); int EquipMenu_IsFirstListSelected(S *); void EquipMenu_DrawDetail(S *, EquipEntry *); void Layout_DrawTextNamed(Layout *, const char *, const Point *, const char *, const Point *, int, int, unsigned int, bool); Actor *Actor_FindByKind(int); int Chara_GetMaxMp(Actor *); void EquipMenu_DrawNumber(S *, const Point *, int, unsigned int); int Equip_GetBoostedMpSlot0(EquipEntry *); int Equip_GetBoostedMpSlot1(EquipEntry *); void Layout_Draw(Layout *); void Layout_SetPartAlpha(Layout *, int, Color); void MenuIndicator_Draw(Layout *); void ScrollBar_SetAlphaFromColor(Scroll *, unsigned int); void ScrollBar_Draw(Scroll *); void PopupDialog_Draw(void *);
 }
 inline void LayoutView::SetC(Color c) { for (int i = 0; i < partCount; i++) Layout_SetPartAlpha(this, i, c); }
-inline void Surface::Hide() { f34 |= g_SurfaceHidden; }
-inline void Surface::Show() { f34 &= ~g_SurfaceHidden; }
+inline void Surface::Hide() { flags |= g_SurfaceHidden; }
+inline void Surface::Show() { flags &= ~g_SurfaceHidden; }
 inline void Rgb4(Color &c, int r, int g, int b) { c.r = r; c.g = g; c.b = b; }
 inline void Rgb(Color &c, unsigned int v) { Rgb4(c, v & 0xFF, (v >> 8) & 0xFF, (v >> 16) & 0xFF); }
 inline bool Tab(const Args &a, int k) { return a.tab == k; }

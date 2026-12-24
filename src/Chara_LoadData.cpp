@@ -25,7 +25,7 @@ extern "C" CharacterData *Chara_LoadData(int id, unsigned flags, int arg10, int 
     entry->id = id;
     entry->flags = flags;
     entry->costume = arg10;
-    entry->f0C = arg0C;
+    entry->variant = arg0C;
     entry->group = -1;
     for (int i = 0; i < 8; ++i) entry->motionPaks[i] = 0;
     entry->uvAnimPak = 0;

@@ -30,11 +30,11 @@ void Sg_Update(Sg *sg)
     if (sg->mode == 1) {
         Layout_Update(((char *)&sg->profileLayout));
         SgParams st = sg->params;
-        if (st.f10 >= 0) {
-            int h = TextField_CalcHeight((char *)sg + st.f10 * 0x800 + 0xDD0, 0x1C) - 7;
+        if (st.textPage >= 0) {
+            int h = TextField_CalcHeight((char *)sg + st.textPage * 0x800 + 0xDD0, 0x1C) - 7;
             if (h < 0)
                 h = 0;
-            int r = MenuInput_SelectUpDown(&st.fC, h, 0, 0);
+            int r = MenuInput_SelectUpDown(&st.scroll, h, 0, 0);
             if (r) {
                 Sg_SetParam(((char *)&sg->state), &st);
                 if (r == 1)
@@ -46,7 +46,7 @@ void Sg_Update(Sg *sg)
     }
     SgAsset_Update(((char *)&sg->asset));
     SgParams st2 = g_Sg->params;
-    if (st2.f15 == 1)
+    if (st2.finished == 1)
         Sg_Close();
 }
 }

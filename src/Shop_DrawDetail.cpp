@@ -3,7 +3,7 @@
 extern "C" {
 struct __attribute__((aligned(16))) V { float x, y; int z, w; V() {} V(float a, float b) { x = a; y = b; } };
 union Color { int word; unsigned char rgba[4]; };
-struct Surf { V pos; char p[0x10]; int color; char q[0x10]; int f34; char r[0x18]; };
+struct Surf { V pos; char p[0x10]; int color; char q[0x10]; int flags; char r[0x18]; };
 struct Req { int v0, v1, v2, v3, v4, v5, v6, v7, v8, v9; signed char name[0x30]; unsigned char a, b, c, d, e; };
 struct S { char p[0x2A0]; char lay[0x880]; Surf aB20[2], aBC0[2]; char q[0x50]; char seq[0x14]; Req req; char r[0xA8]; int helpTab; };
 extern const char Shop_UpdateItemList_method[1], Shop_UpdateEquipList_method[1]; extern const char *g_ShopItemIcon04Part, *g_ShopEqpColonPart, *g_ShopFont08Part, *g_ShopFont09Part; extern V g_LayoutTextScale;

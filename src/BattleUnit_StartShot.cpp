@@ -26,8 +26,8 @@ void GameCamera_StartShot(Camera *, int);
 void GameCamera_SetViewMode(Camera *, int, int);
 void GameCamera_SetBattleMode(Camera *, int);
 }
-struct Camera { char p[0x48]; int f48; char q[0x3F4]; int f440; char r[0x114]; float f558; int f55C; bool f560, f561; char t[0xE]; Vec3W f570; float f580, f584;
-    void Set(int id, bool a, const Vec3W &pos, float ang) { GameCamera_SetMode(this, 12, 0); f55C = id; f558 = 0.0f; f560 = false; f561 = a; f570 = pos; f580 = ang; f584 = 1.0f; f48 |= 0x20; } };
+struct Camera { char p[0x48]; int flags; char q[0x3F4]; int shotPriority; char r[0x114]; float motionTime; int motionId; bool f560, motionFlag; char t[0xE]; Vec3W f570; float f580, motionRate;
+    void Set(int id, bool a, const Vec3W &pos, float ang) { GameCamera_SetMode(this, 12, 0); motionId = id; motionTime = 0.0f; f560 = false; motionFlag = a; f570 = pos; f580 = ang; motionRate = 1.0f; flags |= 0x20; } };
 extern "C" int BattleUnit_StartShot(BattleUnitView *unit, int id, int pri, int c, int d)
 {
     BattleView *b = ((BattleView *)Battle_Get());
@@ -36,11 +36,11 @@ extern "C" int BattleUnit_StartShot(BattleUnitView *unit, int id, int pri, int c
         if ((k == 0xB || k == 0xC) && ((k == 0xB && unit->side == 0) || (k == 0xC && unit->side == 1)))
             return 0;
     }
-    int cur = g_Camera->f440;
+    int cur = g_Camera->shotPriority;
     int r = BattleUnit_CheckCond(unit, c);
     if (cur == -1 || cur >= pri) {
         if (r) {
-            g_Camera->f440 = pri;
+            g_Camera->shotPriority = pri;
             if (d) {
                 A3 dir;
                 A3 v(0.0f, 0.0f, 1.0f);

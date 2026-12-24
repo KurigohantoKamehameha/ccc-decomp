@@ -31,7 +31,7 @@ typedef struct Save {
     short glassColor;
     short legColor;
     short accessoryFlags;
-    short f22;
+    short accessoryFlags2;
     int servantId;
     int servantCostume;
     int clearCount;
@@ -57,7 +57,7 @@ typedef struct Save {
     int playerProfile;
     char padB0[0xC4 - 0xB0];
     InvSlot inv[0x180];
-    short fCC4;
+    short masterId;
     short servantLevel;
     char padCC8[0xCCC - 0xCC8];
     short paramPoints;
@@ -72,7 +72,7 @@ typedef struct Save {
     int nextExp;
     int enemyKills[1];
     char padCE8[0xE9C - 0xCE8];
-    int fE9C;
+    int newParamPoints;
     float resumeX;
     float resumeY;
     float resumeZ;

@@ -12,7 +12,7 @@ void Gauge_SetPos(void *, V *); void Gauge_SetColor(void *, int); void Gauge_Set
 inline void Alpha(Surf *s, int c) { int k = s->color; s->color = (((c >> 24) & 0xFF) << 24) | (((k >> 16) & 0xFF) << 16) | (((k >> 8) & 0xFF) << 8) | (k & 0xFF); }
 void StatusMenu_UpdatePlayerPanel(S *s)
 {
-    Stat *st = (Stat *)&g_Save.fCC4;
+    Stat *st = (Stat *)&g_Save.masterId;
     int max = st->max;
     int cur = st->cur;
     V a;

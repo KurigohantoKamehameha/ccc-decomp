@@ -2,8 +2,8 @@
 
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 union Color { struct { unsigned char r, g, b, a; }; int v; };
-struct Surface { P2 pos; char p[0x10]; union { int col; Color c; }; int f24, f28, f2C, f30, f34; void Show(); void SetCol(Color k) { col = k.v; } void SetCol2(const Color &k) { col = k.v; } void SetC(Color k) { c = k; } void SetCR(const Color &k) { c = k; } void SetCP(const Color *k) { c = *k; } void SetPos(const P2 &p) { pos = p; } void SetPos2(P2 p) { pos = p; } };
-struct S { char p[0xB0]; Layout lB0; char pad110[0x17FC]; char texts[0x234]; float f1B40; };
+struct Surface { P2 pos; char p[0x10]; union { int col; Color c; }; int layer, priority, image, f30, flags; void Show(); void SetCol(Color k) { col = k.v; } void SetCol2(const Color &k) { col = k.v; } void SetC(Color k) { c = k; } void SetCR(const Color &k) { c = k; } void SetCP(const Color *k) { c = *k; } void SetPos(const P2 &p) { pos = p; } void SetPos2(P2 p) { pos = p; } };
+struct S { char p[0xB0]; Layout lB0; char pad110[0x17FC]; char texts[0x234]; float pulse; };
 extern "C" {
 extern int D_08A2D960, D_08A2D964, D_08A2D968, D_08A2D96C, D_08A2D970;
 extern P2 D_08A2D980, D_08A2D990, D_08A2D9A0, D_08A2D9B0, D_08A2D9C0;
@@ -14,7 +14,7 @@ void Layout_GetPartPos(Layout *, int, P2 *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
 void Text_DrawFormattedVec(P2 *, P2 *, P2 *, const char *, int, Color, int, int, int);
 }
-inline void Surface::Show() { f34 &= ~g_SurfaceHidden; }
+inline void Surface::Show() { flags &= ~g_SurfaceHidden; }
 extern "C" P2 func_089986A8(const P2 &, const P2 &);
 inline P2 operator+(const P2 &a, const P2 &b) { return func_089986A8(a, b); }
 inline P2 &operator+=(P2 &a, const P2 &b) { a = a + b; return a; }
@@ -82,7 +82,7 @@ extern "C" void InfoMatrix_DrawEntry(S *s, const char *text1, const char *text2,
         {
             Layout_GetPartPos(&s->lB0, Layout_FindPart(&s->lB0, part3), &pos);
             pos += off3;
-            c = Layout_GetPartColorNamed(&s->lB0, part3); surf->Show(); surf->pos = pos; if (c.a >= 255) c.a = (int)s->f1B40; surf->SetCol2(c);
+            c = Layout_GetPartColorNamed(&s->lB0, part3); surf->Show(); surf->pos = pos; if (c.a >= 255) c.a = (int)s->pulse; surf->SetCol2(c);
         }
         Layout_GetPartPos(&s->lB0, Layout_FindPart(&s->lB0, part2), &pos);
         pos += off2;

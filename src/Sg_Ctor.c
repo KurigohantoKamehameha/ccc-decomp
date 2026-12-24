@@ -47,8 +47,8 @@ int Sg_Ctor(Sg *sg, unsigned int param_2, unsigned int param_3)
   sg->mode = 0;
   sg->openMode = param_2;
   sg->openChara = param_3;
-  sg->f36EC = 0xffffffff;
-  sg->f36F0 = 1;
+  sg->savedVoice = 0xffffffff;
+  sg->profileReady = 1;
   Event_SetCurrentBusy();
   List_PushBack(g_TaskList, sg);
   Task_SetPriority(sg, 7);

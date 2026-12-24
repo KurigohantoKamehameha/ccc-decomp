@@ -1,4 +1,4 @@
-struct S1 { char pad0[0x88C]; int f88C; int f890; int f894; };
+struct S1 { char pad0[0x88C]; int logLevel; int logFrame; int logId; };
 extern "C" int Battle_ResetCmds();
 extern "C" S1* Battle_GetHud();
 extern "C" int BattleHud_ShowTurnCount(S1*);
@@ -9,11 +9,11 @@ extern "C" void Battle_ResetTurn(void)
     if (result == 0) {
         return;
     }
-    result->f88C = 1;
-    result->f890 = 0;
-    result->f894 = 0;
+    result->logLevel = 1;
+    result->logFrame = 0;
+    result->logId = 0;
     BattleHud_ShowTurnCount(result);
-    result->f88C = -1;
-    result->f890 = 0;
-    result->f894 = -1;
+    result->logLevel = -1;
+    result->logFrame = 0;
+    result->logId = -1;
 }

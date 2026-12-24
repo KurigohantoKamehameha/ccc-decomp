@@ -1,8 +1,8 @@
 extern "C" {
 #include "game/save.h"
 #include "game/actor_motion.h"
-typedef struct { int f0, f4; } R;
-typedef struct { char p[0x80]; R *f80; } Model;
+typedef struct { int f0, id; } R;
+typedef struct { char p[0x80]; R *motion; } Model;
 
 extern void LookAt_ApplyPendingSync(ActorMotion *);
 extern int Model_FindBone(Model *, int);
@@ -18,15 +18,15 @@ void LookAt_UpdateBones(ActorMotion *motion, Model *model)
     LookAt_ApplyPendingSync(motion);
     if (model) {
         void *a, *b, *c;
-        if (model->f80)
-            motion->motionId = model->f80->f4;
+        if (model->motion)
+            motion->motionId = model->motion->id;
         a = Model_GetBoneMatrix(model, Model_FindBone(model, 4));
         b = Model_GetBoneMatrix(model, Model_FindBone(model, 2));
         c = Model_GetBoneMatrix(model, Model_FindBone(model, 3));
         if (a && b && c) {
-            memcpy(((char *)&motion->fD0), a, 0x40);
-            memcpy(((char *)&motion->f110), b, 0x40);
-            memcpy(((char *)&motion->f150), c, 0x40);
+            memcpy(((char *)&motion->headBone), a, 0x40);
+            memcpy(((char *)&motion->bone2), b, 0x40);
+            memcpy(((char *)&motion->bone3), c, 0x40);
         }
     }
     if (!(g_GameState.flags & 8)) {

@@ -4,7 +4,7 @@ extern "C" {
 struct __attribute__((aligned(16))) V { float x, y; int z, w; V() {} V(float a, float b) { x = a; y = b; } };
 struct __attribute__((aligned(16))) V3 { float x, y, z; V3() { x = 0.0f; y = 0.0f; z = 0.0f; } };
 union Color { int word; unsigned char rgba[4]; };
-struct Surf { V pos; char p[0x10]; int color; char q[0x10]; int f34; char r[0x18]; };
+struct Surf { V pos; char p[0x10]; int color; char q[0x10]; int flags; char r[0x18]; };
 
 struct Req { int v0, v1, v2, v3, v4, v5, v6, v7, v8, v9; signed char name[0x30]; unsigned char a, b, c, d, e; };
 struct S { char p[0x2A0]; char lay[0x1F0]; Surf a490[7], a6C0[7], a8F0[7]; char q[0x190]; char seq[0x14]; Req req; char r[0xB2]; unsigned char itemListReady, fDD7; };
@@ -13,7 +13,7 @@ bool Shop_IsState(void *, const char *); int Layout_FindPart(void *, const char 
 }
 inline void Col(Surf *p, int c) { p->color = c; }
 inline void Pos(Surf *p, const V &v) { p->pos = v; }
-inline void Off(Surf *p) { p->f34 &= ~g_SurfaceHidden; }
+inline void Off(Surf *p) { p->flags &= ~g_SurfaceHidden; }
 inline V DigitSize() { V r(g_SmallDigitWidth, D_089B85DC); return r; }
 inline V Add(const V &a, const V &b) { V r = func_089986A8(&a, &b); return r; }
 inline void Rgb2(Color &c, int r, int g, int b) { c.rgba[0] = r; c.rgba[1] = g; c.rgba[2] = b; }

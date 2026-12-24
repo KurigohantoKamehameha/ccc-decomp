@@ -1,9 +1,9 @@
-struct S1 { char pad0[0xE8]; int fE8; int fEC; int fF0; char padF4[0x4]; int fF8; int fFC; };
+struct S1 { char pad0[0xE8]; int fadeState; int fadeFrom; int fadeTo; char padF4[0x4]; int fadeTime; int fadeLength; };
 extern "C" void Actor_StartFadeFrom(S1 *p0, int p1, int p2, int p3, int p4)
 {
-    p0->fE8 = p1;
-    p0->fEC = p2;
-    p0->fF0 = p3;
-    p0->fFC = p4;
-    p0->fF8 = 0;
+    p0->fadeState = p1;
+    p0->fadeFrom = p2;
+    p0->fadeTo = p3;
+    p0->fadeLength = p4;
+    p0->fadeTime = 0;
 }

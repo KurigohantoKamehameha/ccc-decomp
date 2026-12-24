@@ -2,8 +2,8 @@
 
 struct PMF { int off; void *fn; };
 struct Pair { int a; float b; };
-struct St { char p[0x10]; int f10; Pair f14; bool f1C, f1D; };
-struct S { char p[0x120]; char l120[0x60]; char l180[0x30C]; int selection, f490, moveDir, f498; bool f49C; bool Is(int k) const { return selection == k; } char q[0x17]; St st; };
+struct St { char p[0x10]; int phase; Pair params; bool saveFinished, f1D; };
+struct S { char p[0x120]; char l120[0x60]; char l180[0x30C]; int selection, f490, moveDir, f498; bool equipRequested; bool Is(int k) const { return selection == k; } char q[0x17]; St st; };
 extern "C" {
 void MainMenu_DisableFieldUi(void);
 void MainMenu_ResetState(void *);
@@ -36,12 +36,12 @@ void MainMenu_UpdateLayout(void *);
 }
 extern "C" void MainMenu_UpdateMain(S *menu)
 {
-    switch (menu->st.f10) {
+    switch (menu->st.phase) {
     case 0:
         int one = 1;
-        if (menu->f49C == one) {
+        if (menu->equipRequested == one) {
             MainMenu_DisableFieldUi();
-            Pair t = menu->st.f14;
+            Pair t = menu->st.params;
             if (t.a == -1) {
                 MainMenu_ResetState(menu->l120);
                 Layout_ResetParts(menu->l120);
@@ -74,7 +74,7 @@ extern "C" void MainMenu_UpdateMain(S *menu)
                 MainMenu_SetParam(&menu->st, &t);
                 MainMenu_SetPhase(&menu->st, 1);
                 Se_Play(0);
-            } else if (menu->st.f1C == one)
+            } else if (menu->st.saveFinished == one)
                 MainMenu_ResetAndReleaseEquip();
             else {
                 t.a = 0;
@@ -165,11 +165,11 @@ extern "C" void MainMenu_UpdateMain(S *menu)
         break;
     case 4:
         if (Layout_IsFadedOut(menu->l120) == 1) {
-            menu->f49C = false;
+            menu->equipRequested = false;
             MainMenu_SetPhase(&menu->st, 0);
             Layout_ClearFade(menu->l120);
             Layout_ClearFade(menu->l180);
-            Pair t = menu->st.f14;
+            Pair t = menu->st.params;
             t.a = -1;
             MainMenu_SetParam(&menu->st, &t);
             MainMenu_CloseStub(menu->l120);

@@ -6,7 +6,7 @@ struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b
 union LocalColor { struct { unsigned char r, g, b, a; }; int v; };
 extern "C" int BattleHud_DrawSprite(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
 struct Actor; struct Hand { Actor *a; };
-struct Side { int f0, f4; Hand *f8; };
+struct Side { int actor, foe; Hand *master; };
 
 
 union Flags { int v; struct { int k; } b; };
@@ -33,7 +33,7 @@ extern "C" void BattleHud_DrawSkillList(BattleHud *hud)
     if (!b)
         return;
     Side *sd = ((Side *)b->units);
-    Hand *h = sd->f8;
+    Hand *h = sd->master;
     if (!h)
         return;
     Vec3A v;

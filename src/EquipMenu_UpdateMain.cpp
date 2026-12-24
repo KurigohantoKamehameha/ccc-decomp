@@ -4,16 +4,16 @@ struct Point { float x; float y; Point() {} Point(float px, float py) : x(px), y
 struct V2 { float x, y; V2(float a, float b) : x(a), y(b) {} };
 inline unsigned int Rgba(int r, int g, int b, int a) { return (a << 24) | (b << 16) | (g << 8) | r; }
 
-struct Surface { Point pos; char p10[0x10]; int c; int f24, f28; char p2C[8]; unsigned int f34; int f38; char p3C[0x14];
-    void SetPos(const Point &p) { pos = p; } void SetF28(int a) { f28 = a; } void On() { f38 = 1; } void Or(unsigned int m) { f34 |= m; } void Alpha(int a) { c = (a << 24) | (((c >> 16) & 0xFF) << 16) | (((c >> 8) & 0xFF) << 8) | (c & 0xFF); } };
-struct Args { int page, cur; int c, d; int tab; int f14; unsigned char f18; bool f19; Args(const Args &o) : page(o.page), cur(o.cur), c(o.c), d(o.d), tab(o.tab), f14(o.f14), f18(o.f18), f19(o.f19) {} };
+struct Surface { Point pos; char p10[0x10]; int c; int layer, priority; char p2C[8]; unsigned int flags; int enabled; char p3C[0x14];
+    void SetPos(const Point &p) { pos = p; } void SetF28(int a) { priority = a; } void On() { enabled = 1; } void Or(unsigned int m) { flags |= m; } void Alpha(int a) { c = (a << 24) | (((c >> 16) & 0xFF) << 16) | (((c >> 8) & 0xFF) << 8) | (c & 0xFF); } };
+struct Args { int page, cur; int c, d; int tab; int f14; unsigned char started; bool initialized; Args(const Args &o) : page(o.page), cur(o.cur), c(o.c), d(o.d), tab(o.tab), f14(o.f14), started(o.started), initialized(o.initialized) {} };
 struct Phase { char p[0x10]; int phase; Args args; };
 struct Scroll { char p[0x90]; };
 struct List { int a, b, c; };
 struct Chunk { char p[0x14]; };
 
 struct Name { const char *n; int id; };
-struct S { char p[0x50]; Layout l50; Surface sB0[5], s240[2], s2E0[2], s380[2], s420[6], s600[6], s7E0[2]; char indicator[0x60]; List f8E0; Phase t; Chunk f91C; Scroll scrollBar; char dialog[0x130]; int fAF0, fAF4, fAF8, fAFC; };
+struct S { char p[0x50]; Layout l50; Surface sB0[5], s240[2], s2E0[2], s380[2], s420[6], s600[6], s7E0[2]; char indicator[0x60]; List cursor; Phase t; Chunk text; Scroll scrollBar; char dialog[0x130]; int helpTab, savedScroll, savedRow, repeatDelay; };
 struct Handler { int a, b, c; };
 extern "C" {
 extern const char *D_08A29364, *g_EquipMenuEqpColonPart, *g_EquipFontParts[13]; extern const Name D_089B51E4[13]; extern int g_EquipMenuPartsReady; extern const unsigned int g_SurfaceHidden; extern const Handler Equip_Unload_method;
@@ -24,9 +24,9 @@ extern "C" void EquipMenu_UpdateMain(S *menu)
     switch (menu->t.phase) {
     case 0: {
         Args p = menu->t.args;
-        p.c = menu->fAF4;
-        p.d = menu->fAF8;
-        if (!p.f19) {
+        p.c = menu->savedScroll;
+        p.d = menu->savedRow;
+        if (!p.initialized) {
             Layout_Setup(&menu->l50, 0x413, 0x413, 0x132, 1, 1);
             Layout_SetFlags(&menu->l50, D_08A29364);
             Point v(0.0f, -2.0f);
@@ -90,7 +90,7 @@ extern "C" void EquipMenu_UpdateMain(S *menu)
             EquipMenu_UpdateTab(menu);
         }
         Layout_PlayMotion(&menu->l50, 0, 1, 0);
-        p.f19 = true;
+        p.initialized = true;
         EquipMenu_SetParam(&menu->t, &p);
         Task_SetPhase(&menu->t, 1);
         break;
@@ -104,7 +104,7 @@ extern "C" void EquipMenu_UpdateMain(S *menu)
             p.page = 0;
             p.cur = 0;
             EquipMenu_SetParam(&menu->t, &p);
-            ListCursor_Reset(&menu->f8E0);
+            ListCursor_Reset(&menu->cursor);
             Task_SetPhase(&menu->t, 5);
         } else if (MenuInput_IsTrianglePressed(0)) {
             int se = 7;
@@ -118,7 +118,7 @@ extern "C" void EquipMenu_UpdateMain(S *menu)
             }
             Se_Play(se);
         } else if (MenuInput_IsSquarePressed(0)) {
-            menu->fAF0 = menu->fAF0 == 0;
+            menu->helpTab = menu->helpTab == 0;
             EquipMenu_UpdateTab(menu);
             Se_Play(31);
         } else if (MenuInput_IsCrossPressed(0) == 1) {
@@ -191,7 +191,7 @@ extern "C" void EquipMenu_UpdateMain(S *menu)
                     if (!Equip_IsEquipped(it)) {
                         if (a->tab == 0) {
                             if (Equip_IsSlot0Locked()) {
-                                void *c = Chunk_Find(&menu->f91C, 10);
+                                void *c = Chunk_Find(&menu->text, 10);
                                 if (c) PopupDialog_SetText(menu->dialog, c, 0);
                             } else if (Equip_TrySetSlot0(it)) {
                                 se = 24;
@@ -199,7 +199,7 @@ extern "C" void EquipMenu_UpdateMain(S *menu)
                             }
                         } else if (a->tab == 1) {
                             if (Equip_IsSlot1Locked()) {
-                                void *c = Chunk_Find(&menu->f91C, 11);
+                                void *c = Chunk_Find(&menu->text, 11);
                                 if (c) PopupDialog_SetText(menu->dialog, c, 0);
                             } else if (Equip_TrySetSlot1(it)) {
                                 se = 24;
@@ -228,7 +228,7 @@ extern "C" void EquipMenu_UpdateMain(S *menu)
                 }
                 Se_Play(se);
             } else if (MenuInput_IsSquarePressed(0)) {
-                menu->fAF0 = menu->fAF0 == 0;
+                menu->helpTab = menu->helpTab == 0;
                 EquipMenu_UpdateTab(menu);
                 Se_Play(31);
             } else if (MenuInput_IsCrossPressed(1) == 1) {
@@ -243,10 +243,10 @@ extern "C" void EquipMenu_UpdateMain(S *menu)
                 MenuInput_ScrollList(&p.page, &p.cur, n, m);
             } else {
                 bool wrap = false;
-                int r = ListCursor_Update(&menu->f8E0, n, m, &wrap);
+                int r = ListCursor_Update(&menu->cursor, n, m, &wrap);
                 if (r) {
-                    p.page = menu->f8E0.a - menu->f8E0.b;
-                    p.cur = menu->f8E0.b;
+                    p.page = menu->cursor.a - menu->cursor.b;
+                    p.cur = menu->cursor.b;
                     if (r == 2) {
                         if (wrap) ScrollBar_ToTop(&menu->scrollBar);
                         else ScrollBar_ScrollDown(&menu->scrollBar, 1);
@@ -261,10 +261,10 @@ extern "C" void EquipMenu_UpdateMain(S *menu)
         }
         break;
     case 12:
-        if (--menu->fAFC < 0) {
+        if (--menu->repeatDelay < 0) {
             Layout_PlayMotion(&menu->l50, 7, 1, 0);
             Task_SetPhase(&menu->t, 13);
-            menu->fAFC = 4;
+            menu->repeatDelay = 4;
         }
         break;
     case 13:

@@ -1,5 +1,5 @@
 #include "game/save.h"
-struct Model { int id, f4, flags, variant, f10; char p14[8]; void *f1C; char f20[0x230]; void *tex[8]; void *f270, *f274; };
+struct Model { int id, group, flags, variant, costume; char p14[8]; void *effectPack; char resource[0x230]; void *tex[8]; void *uvAnimPak, *texBank; };
 struct Link { Model *obj; Link *next; };
 extern "C" {
 extern char g_CharaNames[1][5]; extern Link g_CharaDataList; extern const char s_chr_s_04d_1d_1d_psp_ex_Im_2[1];
@@ -24,58 +24,58 @@ extern "C" void Chara_LoadModelFiles(Model *model, int flags, int unused, int mo
     char path[0x40];
     Model *same = 0;
     if (!(model->flags & 2)) {
-        model->flags |= flags; if (model->f10 >= 0) {
-            if (model->flags & 0x1000) sprintf(path, s_chr_s_04d_1d_1d_psp_ex_Im_2, g_CharaNames[model->id], model->variant, model->f10, 0);
-            else sprintf(path, s_chr_s_04d_1d_1d_psp_Im_2, g_CharaNames[model->id], model->variant, model->f10, 0);
+        model->flags |= flags; if (model->costume >= 0) {
+            if (model->flags & 0x1000) sprintf(path, s_chr_s_04d_1d_1d_psp_ex_Im_2, g_CharaNames[model->id], model->variant, model->costume, 0);
+            else sprintf(path, s_chr_s_04d_1d_1d_psp_Im_2, g_CharaNames[model->id], model->variant, model->costume, 0);
         } else sprintf(path, s_chr_s_04d_psp_Im_2, g_CharaNames[model->id], model->variant);
-        if (async) Model_Load(model->f20, path, 0x400A, async);
-        else Model_Load(model->f20, path, 0xA, 0);
-        int id = model->f4;
+        if (async) Model_Load(model->resource, path, 0x400A, async);
+        else Model_Load(model->resource, path, 0xA, 0);
+        int id = model->group;
         if (id != -1) {
             for (Link *n = g_CharaDataList.next; n != &g_CharaDataList; n = n->next) {
                 Model *m = n->obj;
-                if (m != model && m->f4 == id) { same = m; break; }
+                if (m != model && m->group == id) { same = m; break; }
             }
         }
         if (same) {
             for (int i = 0; i < 8; i++) model->tex[i] = MotionPak_AddRef(same->tex[i]);
-            model->f270 = UvAnimPak_AddRef(same->f270);
+            model->uvAnimPak = UvAnimPak_AddRef(same->uvAnimPak);
             model->flags |= 4;
         } else {
-            int num2 = model->f10; const char *base = g_CharaNames[id];
+            int num2 = model->costume; const char *base = g_CharaNames[id];
             if (num2 >= 0) {
                 if (model->flags & 0x1000) sprintf(path, s_chr_s_0002_d_ex_mob_2, base, num2);
                 else sprintf(path, s_chr_s_0002_d_mob_2, base, num2);
             } else sprintf(path, s_chr_s_0002_mob_2, base);
             model->tex[0] = MotionPak_Load(path, async);
             if (model->flags & 0x100) {
-                if (model->f10 >= 0) sprintf(path, s_chr_s_0005_d_mob_2, base, model->f10);
+                if (model->costume >= 0) sprintf(path, s_chr_s_0005_d_mob_2, base, model->costume);
                 else sprintf(path, s_chr_s_0005_mob_2, base);
                 model->tex[2] = MotionPak_Load(path, async);
             }
             if (model->flags & 8) {
                 sprintf(path, s_chr_s_0004_tab_2, base);
-                model->f270 = UvAnimPak_Load(path, 0);
+                model->uvAnimPak = UvAnimPak_Load(path, 0);
             }
             if (model->flags & 0x10) {
-                if (model->f10 >= 0) {
-                    if (model->flags & 0x1000) sprintf(path, s_chr_s_0001_d_ex_txb, base, model->f10);
-                    else sprintf(path, s_chr_s_0001_d_txb, base, model->f10);
+                if (model->costume >= 0) {
+                    if (model->flags & 0x1000) sprintf(path, s_chr_s_0001_d_ex_txb, base, model->costume);
+                    else sprintf(path, s_chr_s_0001_d_txb, base, model->costume);
                 } else sprintf(path, s_chr_s_0001_txb, base);
-                if (async) model->f274 = Heap3_NewTagged(0x10, 1);
-                else model->f274 = Mem_New(0x10);
-                TexPack_Load(path, model->f274, async);
+                if (async) model->texBank = Heap3_NewTagged(0x10, 1);
+                else model->texBank = Mem_New(0x10);
+                TexPack_Load(path, model->texBank, async);
             }
             if (((*(int *)&g_GameState.flags) & 0x40) && (model->flags & 0x20)) {
                 if (model->flags & 0x1000) sprintf(path, s_effect_field_ef_s_ex_efp, base);
                 else sprintf(path, s_effect_field_ef_s_efp, base);
-                model->f1C = File_Load(path, 0, 0, -1, 0, 0);
-                if (async) EffectSystem_AddPack(model->f1C, 1, 1);
-                else EffectSystem_AddPack(model->f1C, 1, 0);
+                model->effectPack = File_Load(path, 0, 0, -1, 0, 0);
+                if (async) EffectSystem_AddPack(model->effectPack, 1, 1);
+                else EffectSystem_AddPack(model->effectPack, 1, 0);
             }
         }
         if (motion) {
-            int zero = 0; bool on = (model->flags & 0x1000) != 0; if (Portrait_Load(model->id, zero, model->f10, on, async)) model->flags |= 0x80;
+            int zero = 0; bool on = (model->flags & 0x1000) != 0; if (Portrait_Load(model->id, zero, model->costume, on, async)) model->flags |= 0x80;
         }
         model->flags |= 2;
     }

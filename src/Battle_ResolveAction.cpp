@@ -3,7 +3,7 @@
 #include "game/battle_hud.h"
 
 struct Turns { HudTurn v[2]; int At(int i) const { if (i < 0 || (unsigned int)i >= 2) return 0; return v[i].id; } };
-struct BattleHudView : BattleHud { const HudSlot &Ge(int i) const { return logSlots[i]; } int Gv(int i) const { if (i < 0 || (unsigned int)i >= 2) return 0; const HudTurn &p = logTurns[i]; return p.id; } int Gw(int i) const { return ((const Turns *)logTurns)->At(i); } int Gx(int i) const { return i < 0 || (unsigned int)i >= 2 ? 0 : logTurns[i].id; } void St(int i, int s) { logTurns[i].id = s; logTurns[i].state = 0; logTurns[i].time = 0; } void Hit(int i) { logSlots[i].b = -1; logSlots[i].c = 0; logSlots[i].d = 2; } void One(int a, int b, int c) { f88C = a; logFrame = b; logId = c; } };
+struct BattleHudView : BattleHud { const HudSlot &Ge(int i) const { return logSlots[i]; } int Gv(int i) const { if (i < 0 || (unsigned int)i >= 2) return 0; const HudTurn &p = logTurns[i]; return p.id; } int Gw(int i) const { return ((const Turns *)logTurns)->At(i); } int Gx(int i) const { return i < 0 || (unsigned int)i >= 2 ? 0 : logTurns[i].id; } void St(int i, int s) { logTurns[i].id = s; logTurns[i].state = 0; logTurns[i].time = 0; } void Hit(int i) { logSlots[i].b = -1; logSlots[i].c = 0; logSlots[i].d = 2; } void One(int a, int b, int c) { logLevel = a; logFrame = b; logId = c; } };
 
 inline bool Bt(unsigned int v, unsigned int b) { return (v & b) != 0; }
 extern "C" int rand(void);

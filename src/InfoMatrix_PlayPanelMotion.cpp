@@ -1,6 +1,6 @@
 #include "game/layout.h"
 #include "game/info_matrix.h"
-struct Sub { int f0; };
+struct Sub { int chara; };
 
 extern "C" {
 void Layout_PlayMotion(Layout *, int, int, int);
@@ -23,7 +23,7 @@ extern "C" void InfoMatrix_PlayPanelMotion(InfoMatrix *matrix, int step)
         Layout_SetFlags(&matrix->layout, g_LayoutHidden);
         Layout_SetPartNamed(&matrix->mainLayout, s_main_bg, 0x134000B);
         Sub *b = ((Sub *)&matrix->params); int img = -1;
-        InfoMatrix_GetCharaTexture(matrix, b->f0, &img);
+        InfoMatrix_GetCharaTexture(matrix, b->chara, &img);
         InfoMatrixEx_SetCharacterImage(matrix, img);
         matrix->charaPanelState = 3;
         InfoMatrix_UpdateCharaPanel(matrix);
@@ -42,7 +42,7 @@ extern "C" void InfoMatrix_PlayPanelMotion(InfoMatrix *matrix, int step)
     }
     case 2: {
         Sub *b = ((Sub *)&matrix->params);
-        int id = b->f0;
+        int id = b->chara;
         int img = -1;
         InfoMatrix_GetCharaTexture(matrix, id, &img);
         if (!InfoMatrix_IsCharaKnown(matrix, id)) img = -1;

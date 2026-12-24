@@ -1,11 +1,11 @@
-struct S1 { char pad0[0x10]; int f10; int f14; int f18; int f1C; };
+struct S1 { char pad0[0x10]; int current; int part1; int part2; int mode; };
 extern "C" int TexBankEntry_Reset(S1*);
 extern "C" void *ActorTextures_Ctor(S1 *p0)
 {
-    p0->f10 = -1;
-    p0->f14 = -1;
-    p0->f18 = -1;
-    p0->f1C = 0;
+    p0->current = -1;
+    p0->part1 = -1;
+    p0->part2 = -1;
+    p0->mode = 0;
     TexBankEntry_Reset(p0);
     return p0;
 }

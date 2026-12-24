@@ -2,7 +2,7 @@
 
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {}  P2(float a, float b) { x = a; y = b; } };
 union Color { struct { unsigned char r, g, b, a; }; int v; };
-struct Surface { P2 pos; char p[0x10]; int col; int f24, f28, f2C, f30, f34, f38; char q[0x14];
+struct Surface { P2 pos; char p[0x10]; int col; int layer, priority, image, f30, flags, enabled; char q[0x14];
     void SetAlpha(int c) { int v = col; col = (((c >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF); } };
 struct PMF { int off; void *fn; };
 struct Data { int a, b, c, d, e, f; unsigned char g; Data(const Data &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), f(o.f), g(o.g) {} };

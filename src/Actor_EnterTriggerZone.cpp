@@ -1,11 +1,11 @@
 #include "game/vec.h"
 #include "game/actor.h"
-struct Shape { char p[0x28]; int f28, f2C; short Id() const { return f28 & 0xFFFF; } };
-struct Obj { int f0; Shape *shape; Actor *f8; Actor *fC; };
+struct Shape { char p[0x28]; int id, flags; short Id() const { return id & 0xFFFF; } };
+struct Obj { int flags; Shape *shape; Actor *fieldObj; Actor *owner; };
 struct Node { Obj *obj; Node *next; };
-struct Tab { char p[0x44]; int *f44; };
+struct Tab { char p[0x44]; int *base; };
 struct Tab2 { char p[0x1C0]; Tab t; };
-struct Scr { char p[0x44]; int *f44; char q[0x34]; Tab2 *f7C; int Get(int i) { int r = (int)(f44 + i); return ((int *)r)[2]; } };
+struct Scr { char p[0x44]; int *base; char q[0x34]; Tab2 *subs; int Get(int i) { int r = (int)(base + i); return ((int *)r)[2]; } };
 
 extern "C" {
 extern Node g_AreaShapeList;
@@ -41,35 +41,35 @@ void Actor_EnterTriggerZone(Actor *actor)
     p.z = actor->pos.z;
     for (Node *n = g_AreaShapeList.next; n != &g_AreaShapeList; n = n->next) {
         Obj *o = n->obj;
-        if (o->f0 & 1)
+        if (o->flags & 1)
             continue;
-        if (!o->shape && !o->f8 && !o->fC)
+        if (!o->shape && !o->fieldObj && !o->owner)
             continue;
         Shape *sh = o->shape;
-        Vec3A *pos = o->fC ? ((Vec3A *)&o->fC->position) : (Vec3A *)sh;
+        Vec3A *pos = o->owner ? ((Vec3A *)&o->owner->position) : (Vec3A *)sh;
         short id = sh->Id();
         if (id == -1)
             continue;
-        if ((actor->flags & 0x800000) && !(sh->f2C & 0x8000))
+        if ((actor->flags & 0x800000) && !(sh->flags & 0x8000))
             continue;
-        if (!(actor->flags & 0x800000) && (sh->f2C & 0x8000))
+        if (!(actor->flags & 0x800000) && (sh->flags & 0x8000))
             continue;
-        if (o->f8 && (o->f8->fade.from.v & 0x10000))
+        if (o->fieldObj && (o->fieldObj->fade.from.v & 0x10000))
             continue;
-        if (!(0x80 & sh->f2C)) {
+        if (!(0x80 & sh->flags)) {
             if (!Sphere_Overlaps(&p, pos, 0.0f, 15.0f))
                 continue;
         }
         if (!Shape_ContainsPoint(pos, sh, &p))
             continue;
-        if (sh->f2C & 0x80) {
+        if (sh->flags & 0x80) {
             Shape *cur = FieldTrigger_GetZone();
             if (sh == cur)
                 continue;
-            int *q = scr->f44 + id;
+            int *q = scr->base + id;
             if (cur) {
-                Tab *t = &scr->f7C->t;
-                if ((char *)t->f44 + q[2] == (char *)t->f44 + scr->f44[cur->Id() + 2]) {
+                Tab *t = &scr->subs->t;
+                if ((char *)t->base + q[2] == (char *)t->base + scr->base[cur->Id() + 2]) {
                     FieldTrigger_SetZone(sh);
                     continue;
                 }

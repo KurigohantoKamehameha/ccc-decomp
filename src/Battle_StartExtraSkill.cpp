@@ -24,7 +24,7 @@ void Layout_ShowPartNamed(void *, const char *, bool);
 void Layout_SetPartNamed(void *, const char *, int);
 extern const char s_skl_name_pc[1], s_skl_name_enm[1];
 }
-struct BattleHudView : BattleHud { void Go(int k, int side, int res) { HudHelp_Set(&helpFrame, k, side, res); }     void Turn(int n) { f88C = n; logFrame = 0; logId = 0; }     int D(int i) { return logSlots[i].d; }     int A(int i) { return logSlots[i].a; }     HudSlot *At(int i) { HudSlot *s = logSlots; s += i; return s; }     bool Busy(int i) { return logSlots[i].d != -1 && logSlots[i].a != -1; }     void Set(int i) { logSlots[i].b = -1; logSlots[i].c = 0; logSlots[i].d = 2; }     void Show(int side, int res) { if (side != -1 && res != -1) { HudHelp_Set(&helpFrame, 4, side, res);         if (side == 0) { Layout_ShowPartNamed(&helpLayout, s_skl_name_pc, 1); } } } };
+struct BattleHudView : BattleHud { void Go(int k, int side, int res) { HudHelp_Set(&helpFrame, k, side, res); }     void Turn(int n) { logLevel = n; logFrame = 0; logId = 0; }     int D(int i) { return logSlots[i].d; }     int A(int i) { return logSlots[i].a; }     HudSlot *At(int i) { HudSlot *s = logSlots; s += i; return s; }     bool Busy(int i) { return logSlots[i].d != -1 && logSlots[i].a != -1; }     void Set(int i) { logSlots[i].b = -1; logSlots[i].c = 0; logSlots[i].d = 2; }     void Show(int side, int res) { if (side != -1 && res != -1) { HudHelp_Set(&helpFrame, 4, side, res);         if (side == 0) { Layout_ShowPartNamed(&helpLayout, s_skl_name_pc, 1); } } } };
 
 
 inline void Learn(BattleView *b, int id, bool on)

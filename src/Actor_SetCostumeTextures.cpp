@@ -10,9 +10,9 @@ void Actor_SetCostumeTextures(Actor *actor, int current, int arg2)
         actor->costumeTextures.current = current;
     }
     if ((arg2 >= 0) && (arg2 < 5)) {
-        actor->costumeTextures.f14 = arg2;
+        actor->costumeTextures.part1 = arg2;
     }
-    actor->costumeTextures.f18 = -1;
+    actor->costumeTextures.part2 = -1;
     Actor_ApplyCostumeTextures(actor);
 }
 

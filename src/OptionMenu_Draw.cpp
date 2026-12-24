@@ -3,8 +3,8 @@
 extern "C" {
 struct __attribute__((aligned(16))) V { float x, y; int z, w; V() {} V(float a, float b) { x = a; y = b; } };
 union Color { int word; unsigned char rgba[4]; };
-struct Surf { V pos; char p[0x10]; Color color; char q[0x10]; int f34; char r[0xC]; virtual ~Surf(); virtual void Draw(); };
-struct S { char p[0x50]; char lay[0x60], layB[0x60]; Surf s110[10], s430[10], s750[2]; char ind[0x60]; char f850[0xC]; char state[0x18]; int messageSpeed, f878, bgmVolume, voiceVolume; char q[0xC]; int cursor, helpChars, rates[2]; };
+struct Surf { V pos; char p[0x10]; Color color; char q[0x10]; int flags; char r[0xC]; virtual ~Surf(); virtual void Draw(); };
+struct S { char p[0x50]; char lay[0x60], layB[0x60]; Surf s110[10], s430[10], s750[2]; char ind[0x60]; char text[0xC]; char state[0x18]; int messageSpeed, voiceEnabled, bgmVolume, voiceVolume; char q[0xC]; int cursor, helpChars, rates[2]; };
 extern const float g_SmallDigitWidth, D_089B85DC; extern float g_DefaultTextSize; extern int g_SurfaceHidden, g_OptionDigitImages[1];
 extern const char OptionMenu_UpdateOpen_method[1], OptionMenu_UpdateMain_method[1], OptionMenu_UpdateClose_method[1], s_font_00_5[1], s_opt_help_00[1];
 extern const char *g_OptionMenuOptCsr01Part, *g_OptionMenuOptCsr02Part, *g_OptionMenuSharNo0101Part, *g_OptionMenuSharNo0100Part, *g_OptionMenuSharNo0103Part, *g_OptionMenuSharNo0102Part, *g_OptionMenuOptCgr00Part, *g_OptionMenuOptStg00Part, *g_OptionMenuOptCgr01Part, *g_OptionMenuOptStg03Part, *g_OptionMenuOptCgr02Part, *g_OptionMenuOptStg01Part, *g_OptionMenuOptCgr03Part, *g_OptionMenuOptStg02Part, *g_OptionMenuOptCgr04Part, *g_OptionMenuOptStg05Part, *g_OptionMenuOptCgr05Part, *g_OptionMenuOptStg06Part, *g_OptionMenuOptCgr07Part, *g_OptionMenuOptStg07Part, *g_OptionMenuOptCgr06Part;
@@ -48,9 +48,9 @@ extern "C" void OptionMenu_Draw(S *s)
             k.word = c1.word;
             if (s->cursor == 2) SetRgb(k, 13, 48, 72);
             Number_DrawEx(g_OptionDigitImages, &(z = DigitSize()), &p1, v1, d1 - 1, 1, k.word, 1, 15, 0, 0);
-            s->s750[0].f34 |= g_SurfaceHidden;
+            s->s750[0].flags |= g_SurfaceHidden;
         } else {
-            s->s750[0].f34 &= ~g_SurfaceHidden;
+            s->s750[0].flags &= ~g_SurfaceHidden;
             Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, g_OptionMenuSharNo0100Part), &p1);
             p1 += V(-10.0f, 0.0f);
             s->s750[0].pos = p1;
@@ -81,9 +81,9 @@ extern "C" void OptionMenu_Draw(S *s)
             k.word = c2.word;
             if (s->cursor == 3) SetRgb(k, 13, 48, 72);
             Number_DrawEx(g_OptionDigitImages, &(z = DigitSize()), &p2, v2, d2 - 1, 1, k.word, 1, 15, 0, 0);
-            s->s750[1].f34 |= g_SurfaceHidden;
+            s->s750[1].flags |= g_SurfaceHidden;
         } else {
-            s->s750[1].f34 &= ~g_SurfaceHidden;
+            s->s750[1].flags &= ~g_SurfaceHidden;
             Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, g_OptionMenuSharNo0102Part), &p2);
             p2 += V(-10.0f, 0.0f);
             s->s750[1].pos = p2;
@@ -97,7 +97,7 @@ extern "C" void OptionMenu_Draw(S *s)
         int b = s->rates[i + 1];
         V pt(0.0f, 0.0f);
         V sz(g_DefaultTextSize, g_DefaultTextSize);
-        const char *text = Chunk_Find(s->f850, s->cursor);
+        const char *text = Chunk_Find(s->text, s->cursor);
         Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, s_font_00_5), &pt);
         pt.x -= 8.0f;
         Layout_DrawWrappedText(s->lay, &pt, &sz, text, a, b, s->helpChars, 0x50, -1, 0, 3);

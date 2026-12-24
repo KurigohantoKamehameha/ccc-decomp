@@ -2,28 +2,28 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 struct TextObj {
-    int f0;
-    int f4;
-    float f8;
-    float fC;
-    float f10;
-    float f14;
+    int type;
+    int next;
+    float x;
+    float y;
+    float scaleX;
+    float scaleY;
     int f18;
-    unsigned int f1C;
-    int f20;
-    int f24;
-    int f28;
-    unsigned int f2C;
-    int f30;
-    int f34;
-    int f38;
-    int f3C;
-    int f40;
-    int f44;
-    void *f48;
-    struct TexColorVertex *f4C;
-    int f50;
-    int f54;
+    unsigned int image;
+    int glyphCount;
+    int wrap;
+    int align;
+    unsigned int color;
+    int fadeSpan;
+    int charDelay;
+    int time;
+    int charWidth;
+    int charHeight;
+    int charTimes;
+    void *text;
+    struct TexColorVertex *vertices;
+    int font;
+    int rubyFont;
 };
 struct TexColorVertex *sceGuGetMemory(int);
 int Text_DrawTwoColor(float x, float y, int w, int h, const char *str, int align, unsigned int col1, unsigned int col2, float sx, float sy, int f18, unsigned int f1C, int s7, int s6, int s5, int s4) {
@@ -32,27 +32,27 @@ int Text_DrawTwoColor(float x, float y, int w, int h, const char *str, int align
         int len;
         int i;
         GfxCmd_Push(o, s7, s6);
-        o->f0 = 4;
-        { o->f8 = (float)(int)x; o->fC = (float)(int)y; o->f10 = sx; o->f14 = sy; o->f18 = f18; o->f1C = f1C; }
-        o->f28 = align;
-        o->f24 = -1;
-        o->f30 = 0;
-        o->f34 = 0;
-        o->f38 = -1;
-        o->f2C = col1;
-        o->f44 = 0;
-        o->f50 = s5;
-        o->f54 = s4;
-        if (w == -1) o->f3C = 0x10; else o->f3C = w;
-        if (h == -1) o->f40 = 0x18; else o->f40 = h;
-        o->f20 = Text_Parse(str, 0x10, 0x18, -1, -1, 0, 0, 0, 0, &len, 10);
-        o->f48 = Text_Expand(str, 0, len + 1);
-        o->f4C = sceGuGetMemory(o->f20 * 0x60);
-        for (i = 0; i < o->f20 * 4; i += 4) {
-            o->f4C[i].color = col1;
-            o->f4C[i + 1].color = col1;
-            o->f4C[i + 2].color = col2;
-            o->f4C[i + 3].color = col2;
+        o->type = 4;
+        { o->x = (float)(int)x; o->y = (float)(int)y; o->scaleX = sx; o->scaleY = sy; o->f18 = f18; o->image = f1C; }
+        o->align = align;
+        o->wrap = -1;
+        o->fadeSpan = 0;
+        o->charDelay = 0;
+        o->time = -1;
+        o->color = col1;
+        o->charTimes = 0;
+        o->font = s5;
+        o->rubyFont = s4;
+        if (w == -1) o->charWidth = 0x10; else o->charWidth = w;
+        if (h == -1) o->charHeight = 0x18; else o->charHeight = h;
+        o->glyphCount = Text_Parse(str, 0x10, 0x18, -1, -1, 0, 0, 0, 0, &len, 10);
+        o->text = Text_Expand(str, 0, len + 1);
+        o->vertices = sceGuGetMemory(o->glyphCount * 0x60);
+        for (i = 0; i < o->glyphCount * 4; i += 4) {
+            o->vertices[i].color = col1;
+            o->vertices[i + 1].color = col1;
+            o->vertices[i + 2].color = col2;
+            o->vertices[i + 3].color = col2;
         }
         return 1;
     }

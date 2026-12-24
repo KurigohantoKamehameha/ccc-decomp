@@ -4,10 +4,10 @@
 extern "C" {
 struct __attribute__((aligned(16))) V { float x, y; int z, w; V() {} V(float a, float b) { x = a; y = b; } };
 union Color { int word; unsigned char rgba[4]; };
-struct Surf { V pos; char p[0x10]; int color; char q[0x10]; int f34; char r[0x18]; };
+struct Surf { V pos; char p[0x10]; int color; char q[0x10]; int flags; char r[0x18]; };
 
 struct Name { char a[0xC], b[0xC], c[0xC]; };
-struct Para { char p[8]; short f8; char q[8]; short f12, f14; int f18, f1C; };
+struct Para { char p[8]; short paramPoints; char q[8]; short masterMaxMp, masterMp; int totalExp, nextExp; };
 struct S { char p[0x50]; char lay[0x150]; Surf s1A0, s1F0, s240, s290; char q[0xBA0]; Surf sE80, sED0; char r[0x90]; int column, row; };
 extern int D_08A2E260, D_08A2E268; extern float D_08A2E264, g_DefaultTextSize, g_LayoutTextOffsetY; extern V D_08A2E270, g_LayoutTextScale; extern const float g_SmallDigitWidth, D_089B85DC; extern int g_SurfaceHidden, g_StatusProfileDigitImages[1], g_StatusDigitImages[1], g_StatusProfileDigitImages2[1];
 extern const char *g_StatusMenuProfileStBg01Part, *g_StatusMenuProfileShar32x3200Part, *g_StatusMenuFont00Part, *g_StatusMenuFont04Part, *g_StatusMenuIcon00Part, *g_StatusMenuFont01Part, *g_StatusMenuIcon01Part, *g_StatusMenuFont02Part, *D_08A291A8, *g_StatusMenuSharNo0101Part, *g_StatusMenuSharNo0102Part, *g_StatusMenuSharNo0005Part, *g_StatusMenuProfileSharNo0004Part, *g_StatusMenuProfileStBg01Part2, *g_EquipSlotEmptyText;
@@ -28,7 +28,7 @@ extern "C" void StatusMenu_DrawProfile(S *s)
         D_08A2E264 = g_DefaultTextSize - 6.0f;
     }
     Name *nm = &(*(Name *)&g_Save.familyName);
-    Para *t = &(*(Para *)&g_Save.fCC4);
+    Para *t = &(*(Para *)&g_Save.masterId);
     {
         V p(0.0f, 0.0f);
         Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, g_StatusMenuFont00Part), &p);
@@ -59,10 +59,10 @@ extern "C" void StatusMenu_DrawProfile(S *s)
     EquipParam *it = Equip_GetSlot0();
     if (it) {
         Layout_DrawTextNamed(s->lay, g_StatusMenuFont01Part, &g_LayoutTextScale, it->name, &V(-8.0f, 0.0f), 16, 3, -1, 0);
-        s->s240.f34 &= ~g_SurfaceHidden;
+        s->s240.flags &= ~g_SurfaceHidden;
     } else {
         Layout_DrawTextNamed(s->lay, g_StatusMenuFont01Part, &g_LayoutTextScale, g_EquipSlotEmptyText, &V(-8.0f, 0.0f), 16, 3, -1, 0);
-        s->s240.f34 |= g_SurfaceHidden;
+        s->s240.flags |= g_SurfaceHidden;
     }
     {
         V p(0.0f, 0.0f);
@@ -77,10 +77,10 @@ extern "C" void StatusMenu_DrawProfile(S *s)
         EquipParam *it = Equip_GetSlot1();
         if (it) {
             Layout_DrawTextNamed(s->lay, g_StatusMenuFont02Part, &g_LayoutTextScale, it->name, &V(-8.0f, 0.0f), 16, 3, -1, 0);
-            s->s290.f34 &= ~g_SurfaceHidden;
+            s->s290.flags &= ~g_SurfaceHidden;
         } else {
             Layout_DrawTextNamed(s->lay, g_StatusMenuFont02Part, &g_LayoutTextScale, g_EquipSlotEmptyText, &V(-8.0f, 0.0f), 16, 3, -1, 0);
-            s->s290.f34 |= g_SurfaceHidden;
+            s->s290.flags |= g_SurfaceHidden;
         }
     }
     {
@@ -88,7 +88,7 @@ extern "C" void StatusMenu_DrawProfile(S *s)
         V p1(0.0f, 0.0f);
         Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, D_08A291A8), &p1);
         Color c1 = Layout_GetPartColorNamed(s->lay, D_08A291A8);
-        int n1 = t->f8;
+        int n1 = t->paramPoints;
         p1.x -= (Number_CountDigits(n1) - 1) * g_SmallDigitWidth;
         p1.x += 8.0f;
         p1.y -= 2.0f;
@@ -96,7 +96,7 @@ extern "C" void StatusMenu_DrawProfile(S *s)
         V p2(0.0f, 0.0f);
         Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, g_StatusMenuSharNo0101Part), &p2);
         Color c2 = Layout_GetPartColorNamed(s->lay, g_StatusMenuSharNo0101Part);
-        int n2 = t->f18;
+        int n2 = t->totalExp;
         p2.x -= (Number_CountDigits(n2) - 1) * g_SmallDigitWidth;
         p2.x += 8.0f;
         p2.y -= 2.0f;
@@ -105,7 +105,7 @@ extern "C" void StatusMenu_DrawProfile(S *s)
         V p3(0.0f, 0.0f);
         Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, g_StatusMenuSharNo0102Part), &p3);
         Color c3 = Layout_GetPartColorNamed(s->lay, g_StatusMenuSharNo0102Part);
-        int n3 = t->f1C;
+        int n3 = t->nextExp;
         p3.x -= (Number_CountDigits(n3) - 1) * g_SmallDigitWidth;
         p3.x += 8.0f;
         p3.y -= 2.0f;
@@ -118,8 +118,8 @@ extern "C" void StatusMenu_DrawProfile(S *s)
             D_08A2E270.x = 12.0f;
             D_08A2E270.y = 12.0f;
         }
-        int m = t->f12;
-        int n = t->f14;
+        int m = t->masterMaxMp;
+        int n = t->masterMp;
         V z;
         V p(0.0f, 0.0f);
         Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, g_StatusMenuSharNo0005Part), &p);
@@ -178,7 +178,7 @@ extern "C" void StatusMenu_DrawProfile(S *s)
             int res = Skill_GetIcon(best);
             Surface_SetResource(&s->sE80, res);
             s->sE80.pos = p1;
-            s->sE80.f34 &= ~g_SurfaceHidden;
+            s->sE80.flags &= ~g_SurfaceHidden;
         }
         sel = best;
     } else {
@@ -195,7 +195,7 @@ extern "C" void StatusMenu_DrawProfile(S *s)
                 int res = Skill_GetIcon(id);
                 Surface_SetResource(&s->sE80, res);
                 s->sE80.pos = p1;
-                s->sE80.f34 &= ~g_SurfaceHidden;
+                s->sE80.flags &= ~g_SurfaceHidden;
             }
             sel = id;
         }
@@ -211,7 +211,7 @@ extern "C" void StatusMenu_DrawProfile(S *s)
         s->sED0.color = col = s->sE80.color;
     }
     if (sel >= 0) {
-        s->sED0.f34 &= ~g_SurfaceHidden;
+        s->sED0.flags &= ~g_SurfaceHidden;
         int v = SkillData_Get08(sel);
         V z;
         V p(0.0f, 0.0f);
@@ -231,6 +231,6 @@ extern "C" void StatusMenu_DrawProfile(S *s)
         int cc = c.word;
         Number_DrawEx(g_StatusProfileDigitImages2, &z, &p, v, 1, 1, cc, 1, 15, 0, 0);
     } else {
-        s->sED0.f34 |= g_SurfaceHidden;
+        s->sED0.flags |= g_SurfaceHidden;
     }
 }

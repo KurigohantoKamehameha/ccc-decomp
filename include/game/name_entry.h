@@ -50,7 +50,7 @@ typedef struct NameEntry {
     int error;
     char pad338[0x4];
     int tableMode;
-    unsigned char f340;
+    unsigned char edited;
     unsigned char tableOpen;
     char pad342[0xE];
 } NameEntry;

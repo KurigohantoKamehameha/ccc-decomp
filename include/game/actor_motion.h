@@ -16,7 +16,7 @@ typedef struct ActorMotion {
     MotionAxis x, y, z;
     char pad9C[4];
     Vec4 ownerPos, ownerRot, fC0;
-    Mat4 fD0, f110, f150, f190;
+    Mat4 headBone, bone2, bone3, headMatrix;
     Vec4 offset, position, rotation, targetPoint, target;
     int state, savedState, mode, bodyTurned;
     float rangeSq, savedRangeSq;

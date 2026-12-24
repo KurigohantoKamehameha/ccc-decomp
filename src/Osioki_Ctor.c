@@ -1,6 +1,6 @@
 #include "game/layout.h"
 
-struct O { char p[0x44]; void *vt; char q[0x50 - 0x48]; char l[7][0x60]; char text[0xC]; char state[0x20]; int mode; int modeStep; int charaId; char r[0x330 - 0x328]; float f330; float f334; char s[0x340 - 0x338]; int f340; int hpAnim; int hp; int damage; char hearts[0x5D0]; int effectPack; int f924; int f928; int effect; unsigned char openedEffects; };
+struct O { char p[0x44]; void *vt; char q[0x50 - 0x48]; char l[7][0x60]; char text[0xC]; char state[0x20]; int mode; int modeStep; int charaId; char r[0x330 - 0x328]; float offsetX; float offsetY; char s[0x340 - 0x338]; int f340; int hpAnim; int hp; int damage; char hearts[0x5D0]; int effectPack; int f924; int f928; int effect; unsigned char openedEffects; };
 extern char Osioki_vtable[1], Osioki_LoadPack_method[1], OsiokiPaths_Ctor[]; extern void *g_TaskList; extern int g_OsiokiHp;
 void List_Init(struct O *, int); void Layout_Init(Layout *); void __vec_new(void *, int, int, void *); void FileBuf_Ctor(void *); void OsiokiState_Ctor(void *); void List_PushBack(void *, struct O *); void Task_SetPriority(struct O *, int); void Osioki_SetState(void *, char *, void *);
 struct O *Osioki_Ctor(struct O *o, int k)
@@ -20,8 +20,8 @@ struct O *Osioki_Ctor(struct O *o, int k)
     o->mode = -1;
     o->modeStep = 0;
     o->charaId = k;
-    o->f330 = 0.0f;
-    o->f334 = 0.0f;
+    o->offsetX = 0.0f;
+    o->offsetY = 0.0f;
     o->f340 = 0;
     o->hpAnim = -1;
     o->hp = 3;

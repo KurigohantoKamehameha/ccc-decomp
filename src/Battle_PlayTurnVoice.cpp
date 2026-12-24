@@ -6,7 +6,7 @@ struct BattleUnitView : BattleUnit {
     BattleUnitView *Sub() const { return (BattleUnitView *)master; }
 };
 struct W4 { int v; };
-struct Bt { char pad0[0xA8]; W4 fA8; char padAC[0x4]; };
+struct Bt { char pad0[0xA8]; W4 costumes; char padAC[0x4]; };
 extern "C" { float Chara_GetHpPercent(Actor *); int Chara_GetKind(Actor *); unsigned char Story_IsEarly(void); int rand(void); void Battle_PlayVoice(Battle *, int, int); int Battle_IsHouguComing(void); int Battle_HadHouguCmd(int); int Battle_IsHouguForeseen(void); int Battle_CanUnitUseHougu(int); int Actor_CompareLevel(Actor *, Actor *);  int Flag_Get(int); void Sound_PlayVoice(void *, int, int, int, int, int); int func_08821E40(int); int Battle_GetInfoRank(Battle *, int, int, int); void BattleUnit_PlayVoice(BattleUnitView *, int, int); extern void *g_Sound; }
 struct Rn { unsigned int s; Rn() : s(rand()) {} unsigned short Next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 inline int Is4(int id) { if (id == 0x11 || id == 0x12 || id == 0x13 || id == 0x14) return 1; return 0; }
@@ -89,7 +89,7 @@ extern "C" void Battle_PlayTurnVoice(Battle *battle)
             Bt *b = (Bt *)Battle_Get();
             int mode = 0;
             if (b) {
-                W4 *p = &b->fA8;
+                W4 *p = &b->costumes;
                 mode = p->v;
             }
             if (u) {

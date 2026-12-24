@@ -1,19 +1,19 @@
-struct In { int f0; unsigned char f4; char p5[3]; int f8; int fC; unsigned char f10; char p11[3]; int f14; unsigned char f18; };
-struct Out { int f0, f4, f8, fC, f10, f14, f18; };
+struct In { int messageSpeed; unsigned char voiceEnabled; char p5[3]; int bgmVolume; int voiceVolume; unsigned char cameraReversed; char p11[3]; int difficulty; unsigned char useSavedData; };
+struct Out { int messageSpeed, voiceEnabled, bgmVolume, voiceVolume, cameraReversed, difficulty, useSavedData; };
 void OptionConfig_ToSaveConfig(struct Out *o, struct In *in)
 {
-    int a = in->f0;
-    int b = in->f4 != 0;
-    int c = in->f8;
-    int d = in->fC;
-    int e = in->f10 != 0;
-    int f = in->f14;
-    int g = in->f18 != 0;
-    o->f0 = a;
-    o->f4 = b;
-    o->f8 = c;
-    o->fC = d;
-    o->f10 = e;
-    o->f14 = f;
-    o->f18 = g;
+    int a = in->messageSpeed;
+    int b = in->voiceEnabled != 0;
+    int c = in->bgmVolume;
+    int d = in->voiceVolume;
+    int e = in->cameraReversed != 0;
+    int f = in->difficulty;
+    int g = in->useSavedData != 0;
+    o->messageSpeed = a;
+    o->voiceEnabled = b;
+    o->bgmVolume = c;
+    o->voiceVolume = d;
+    o->cameraReversed = e;
+    o->difficulty = f;
+    o->useSavedData = g;
 }

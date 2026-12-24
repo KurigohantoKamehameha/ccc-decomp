@@ -1,13 +1,13 @@
 #include "game/layout.h"
 
-struct Surface { char p[0x20]; int f20; int f24, f28, f2C, f30, f34, f38; char q[0x14];
-    void Dark() { int c = f20; f20 = (((c >> 16) & 0xFF) << 16) | (((c >> 8) & 0xFF) << 8) | (c & 0xFF); } };
+struct Surface { char p[0x20]; int color; int layer, priority, image, f30, flags, enabled; char q[0x14];
+    void Dark() { int c = color; color = (((c >> 16) & 0xFF) << 16) | (((c >> 8) & 0xFF) << 8) | (c & 0xFF); } };
 struct PMF { int off; void *fn; };
 struct PartRef { const char *name; int id; };
 struct Row { Surface a, b, c, d; };
 struct Pair { Surface a, b; };
 struct Data { int a, b, c, d, e, f; unsigned char g; };
-struct S { char p[0x50]; char l50[0x60]; Row row[6]; Pair pair[2]; char indicator[0x80]; char scrollBar[0x9C]; char state[0x10]; int fA9C; Data d; int tab; };
+struct S { char p[0x50]; char l50[0x60]; Row row[6]; Pair pair[2]; char indicator[0x80]; char scrollBar[0x9C]; char state[0x10]; int phase; Data d; int tab; };
 extern "C" {
 void ItemMenu_SetPhase(void *, int);
 void Layout_Setup(void *, int, int, int, bool, bool);
@@ -28,17 +28,17 @@ int Layout_IsMotionStop(void *);
 extern const PMF ItemMenu_UpdateMain_method;
 void ItemMenu_SetState(void *, const PMF &, bool);
 }
-inline void I13(Surface *f, int id) { Surface_SetResource(f, id); f->f38 = 1; f->f28 = 13; f->Dark(); }
-inline void I14(Surface *f, int id) { Surface_SetResource(f, id); f->f38 = 1; f->f28 = 14; f->Dark(); }
-inline void Kd(Surface *f, int k) { f->f28 = k; }
-inline void Rs(Surface *f, int id) { Surface_SetResource(f, id); f->f38 = 1; }
+inline void I13(Surface *f, int id) { Surface_SetResource(f, id); f->enabled = 1; f->priority = 13; f->Dark(); }
+inline void I14(Surface *f, int id) { Surface_SetResource(f, id); f->enabled = 1; f->priority = 14; f->Dark(); }
+inline void Kd(Surface *f, int k) { f->priority = k; }
+inline void Rs(Surface *f, int id) { Surface_SetResource(f, id); f->enabled = 1; }
 inline void K2(Surface *f, int id, int k) { Rs(f, id); Kd(f, k); f->Dark(); }
-inline void Kl(Surface *f, int id) { int k = 13; Surface_SetResource(f, id); f->f38 = 1; f->f28 = k; f->Dark(); }
-inline void Fl(Surface *f, int k) { f->f34 |= k; }
+inline void Kl(Surface *f, int id) { int k = 13; Surface_SetResource(f, id); f->enabled = 1; f->priority = k; f->Dark(); }
+inline void Fl(Surface *f, int k) { f->flags |= k; }
 inline int Count(S *s) { return s->tab == 0 ? ItemMenu_CountItems(s) : ItemMenu_CountEquips(s); }
 extern "C" void ItemMenu_UpdateOpen(S *s)
 {
-    switch (s->fA9C) {
+    switch (s->phase) {
     case 0: {
         Data *d = &s->d;
         if (d->g == 1) ItemMenu_SetPhase(s->state, 1);

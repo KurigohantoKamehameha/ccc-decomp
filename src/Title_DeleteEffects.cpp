@@ -18,11 +18,11 @@ void Title_DeleteEffects(Title *title)
         var_s2 -= 1;
         var_s1 = (void *)((signed char *)var_s1 - 4);
     } while (var_s2 >= 0);
-    temp_a0 = title->f8C;
-    title->fAC = 0;
+    temp_a0 = title->startEffect;
+    title->effectFrame = 0;
     if (temp_a0 != 0) {
         Effect_Delete(temp_a0);
-        title->f8C = 0;
+        title->startEffect = 0;
     }
 }
 

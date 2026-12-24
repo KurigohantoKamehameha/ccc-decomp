@@ -1,13 +1,13 @@
 #include "game/battle.h"
 #include "game/battle_hud.h"
 
-struct Pd { char _0[0x3C]; int f3C; char _1[0x14]; int f54; };
+struct Pd { char _0[0x3C]; int pressed6; char _1[0x14]; int pressed9; };
 struct Snd; struct Ie { int v; }; struct Ix2 { char p[0x104]; union { int f104[7]; Ie w[7]; struct { int v[7]; } a; }; }; struct Iv { int v[256]; }; struct Iw { int v[2]; };
 struct BattleHudView : BattleHud { void Clr(int i) { supportMarks[i].on = 0; supportMarks[i].time = 0; }     bool On() const { return supportFlags & 1; } };
 extern "C" { extern Pd g_Pad; extern Snd *g_Sound; int BattleHud_IsCmdPanelDone(BattleHudView *); int Battle_IsFoeFlagged(void); void BattleHud_OpenDialog(BattleHudView *); int BattleHud_GetDialogResult(BattleHudView *); void Battle_Finish(Battle *); void Sound_PlaySeIndex(Snd *, int, bool, void *, int, int);
 void BattleHud_OpenCmdPanel(BattleHudView *, int, int, int, int); void Battle_ResolveFoeCmd(Battle *, int *, int *, int); int Battle_TryChangeCmd(Battle *, int, int *, int); int Pad_IsFastRepeat(Pd *, int); int BattleCmd_IsHougu(int); int Battle_GetCmdMpCost(Battle *, int, int); }
-inline bool P3C(const Pd &p) { return p.f3C == 0; }
-inline bool P54(const Pd &p) { return p.f54 == 0; }
+inline bool P3C(const Pd &p) { return p.pressed6 == 0; }
+inline bool P54(const Pd &p) { return p.pressed9 == 0; }
 inline void Se(int n, bool c = true) { Sound_PlaySeIndex(g_Sound, n, c, 0, 0x7F, 0x40); }
 inline void Ad(int &a, int v) { a += v; }
 inline int Low(int v) { int r = 0; bool n = v < 0; if (!n) r = v; return r; }

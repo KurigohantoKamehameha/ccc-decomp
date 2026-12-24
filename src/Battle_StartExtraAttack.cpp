@@ -33,7 +33,7 @@ void Battle_StartExtraAttack(Battle *battle)
     int z = 0;
     Sound_PlaySeIndex(g_Sound, 0x22, z, 0, 0x7F, 0x40);
     BattleHudView *h = ((BattleHudView *)battle->hud);
-    h->f88C = 7;
+    h->logLevel = 7;
     h->logFrame = 0;
     h->logId = 0;
     if (battle->extraAttacker == 0) {

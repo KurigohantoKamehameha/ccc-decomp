@@ -3,7 +3,7 @@
 extern "C" {
 #include "game/pad.h"
 #include "game/name_request.h"
-struct S { char p[0x60]; Layout lay; char padC0[0x1E8]; char seq[0x10]; int state; NameRequest req; int pad2E8[2]; float cursorOffset, f2F4; char r[0x18]; int cursor; char t[0x14]; int f328, f32C, f330, error, f338, tableMode; unsigned char f340, tableOpen, f342; };
+struct S { char p[0x60]; Layout lay; char padC0[0x1E8]; char seq[0x10]; int state; NameRequest req; int pad2E8[2]; float cursorOffset, cursorOffsetY; char r[0x18]; int cursor; char t[0x14]; int familyCursor, givenCursor, nickCursor, error, f338, tableMode; unsigned char edited, tableOpen, scrollLocked; };
 extern const char NameEntry_UpdateNick_method[1], NameEntry_UpdateMessage_method[1], NameEntry_UpdateGender_method[1], s_enter_chara[1], s_select_base_add[1];
 int NameEntry_IsPrevState(void *, const char *); void NameEntry_SetPhase(void *, int); void NameEntry_SetState(void *, const char *, int); void Layout_PlayMotion(Layout *, int, int, int); int Layout_IsMotionStop(Layout *); bool NameEntry_UpdateCursor(S *); int MenuInput_IsCirclePressed(int); void Layout_SetPartNamed(Layout *, const char *, int); void Layout_ShowPartNamed(Layout *, const char *, int);
 char *NameEntry_GetTableChar(S *, int); void NameEntry_WriteFamilyNameChar(S *, char *); void NameEntry_WriteGivenNameChar(S *, char *); void NameEntry_DeleteFamilyNameChar(S *); void NameEntry_DeleteGivenNameChar(S *); void NameEntry_MoveFamilyNameCursorLeft(S *); void NameEntry_MoveGivenNameCursorLeft(S *); void NameEntry_MoveFamilyNameCursorRight(S *); void NameEntry_MoveGivenNameCursorRight(S *); int NameEntry_UpdateButtons(S *, int, int); char *NameEntry_GetPressedKanji(S *);
@@ -35,7 +35,7 @@ inline void Edit(S *s, bool &first)
 extern "C" void NameEntry_UpdateName(S *entry)
 {
     entry->tableOpen = 1;
-    bool first = !entry->f340;
+    bool first = !entry->edited;
     switch (entry->state) {
     case 0:
         if (NameEntry_IsPrevState(entry->seq, NameEntry_UpdateNick_method) == 1 || NameEntry_IsPrevState(entry->seq, NameEntry_UpdateMessage_method) == 1) {
@@ -76,10 +76,10 @@ extern "C" void NameEntry_UpdateName(S *entry)
         NameRequest *r = &entry->req;
         if (r->index == 0) {
             Layout_PlayMotion(&entry->lay, 1, 1, 1);
-            entry->f342 = 1;
+            entry->scrollLocked = 1;
         } else {
             Layout_PlayMotion(&entry->lay, 4, 1, 1);
-            entry->f342 = 1;
+            entry->scrollLocked = 1;
         }
         NameEntry_SetPhase(entry->seq, 6);
         break;
@@ -88,7 +88,7 @@ extern "C" void NameEntry_UpdateName(S *entry)
         if (Layout_IsMotionStop(&entry->lay) == 1) {
             NameEntry_SetState(entry->seq, NameEntry_UpdateGender_method, 0);
             entry->tableOpen = 0;
-            entry->f342 = 0;
+            entry->scrollLocked = 0;
         }
         break;
     case 4:
@@ -99,12 +99,12 @@ extern "C" void NameEntry_UpdateName(S *entry)
         break;
     }
     if (first) {
-        entry->cursorOffset = entry->f328 * 18.0f;
-        entry->f2F4 = 0.0f;
+        entry->cursorOffset = entry->familyCursor * 18.0f;
+        entry->cursorOffsetY = 0.0f;
     } else {
-        int n = entry->f32C;
+        int n = entry->givenCursor;
         if (n >= 4) n = 3;
         entry->cursorOffset = n * 18 + 80;
-        entry->f2F4 = 0.0f;
+        entry->cursorOffsetY = 0.0f;
     }
 }

@@ -6,11 +6,11 @@ void Sg_SetParam(void *, struct P *);
 void Sg_Finish(struct Sg *sg)
 {
     struct P p;
-    p.a[0] = sg->params.f0;
+    p.a[0] = sg->params.entry;
     p.a[1] = sg->params.f4;
-    p.a[2] = sg->params.f8;
-    p.a[3] = sg->params.fC;
-    p.a[4] = sg->params.f10;
+    p.a[2] = sg->params.voiceRow;
+    p.a[3] = sg->params.scroll;
+    p.a[4] = sg->params.textPage;
     p.b = sg->params.started;
     p.c = sg->params.f16;
     p.d = sg->params.f17;

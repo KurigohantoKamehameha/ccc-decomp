@@ -14,7 +14,7 @@ int MenuInput_IsCirclePressed(int); int MenuInput_IsCrossPressed(bool); int Info
 }
 struct Ind : Layout {
     void SetC(Color c) { for (int i = 0; i < partCount; i++) Layout_OverridePartColor(this, i, c); } void Fill(Color c) { SetC(c); } };
-struct S { char p[0x50]; Layout l50, lB0, l110, l170; char p1D0[0x500]; Surface s6D0[5]; char p860[0x9B0]; State st; Ind i1240, i12A0; int f1300, tab, viewMode, f130C, f1310; char p1314[0xC]; char rules[0x5EC]; char texts[0x20]; char current[0x4894]; Bar f61C0; bool f6258; int Txt(int k, const Sel *t); };
+struct S { char p[0x50]; Layout l50, lB0, l110, l170; char p1D0[0x500]; Surface s6D0[5]; char p860[0x9B0]; State st; Ind i1240, i12A0; int openStep, tab, viewMode, charaPanelState, openedFromGame; char p1314[0xC]; char rules[0x5EC]; char texts[0x20]; char current[0x4894]; Bar scrollBar; bool tabMoving; int Txt(int k, const Sel *t); };
 extern "C" { void InfoMatrix_PlayPanelMotion(S *, int); int InfoMatrixEx_IsMotionStop(S *, int); int InfoMatrix_GetText(S *, int, int, int); void InfoMatrix_UpdateCharaPanel(S *); void InfoMatrix_SetTabImages(S *); void InfoMatrixEx_UpdateIcons(S *); int InfoMatrix_GetCurrentText(S *); }
 inline int Txt(S *s, int k, const Sel *t) { return InfoMatrix_GetText(s, k, s->tab, t->c); }
 inline int S::Txt(int k, const Sel *t) { return InfoMatrix_GetText(this, k, tab, t->c); }
@@ -38,23 +38,23 @@ extern "C" void InfoMatrix_UpdateDetail(S *matrix)
     }
     case 1:
         if (InfoMatrixEx_IsMotionStop(matrix, 0)) {
-            matrix->f130C = 4;
+            matrix->charaPanelState = 4;
             InfoMatrix_SetPhase(&matrix->st, 2);
         }
         break;
     case 2: {
-        if (matrix->f6258 == true) {
+        if (matrix->tabMoving == true) {
             if (matrix->tab == 0) {
-                if (InfoMatrixEx_IsMotionStop(matrix, 5)) matrix->f6258 = false;
+                if (InfoMatrixEx_IsMotionStop(matrix, 5)) matrix->tabMoving = false;
             }
             else if (matrix->tab == 1) {
-                if (InfoMatrixEx_IsMotionStop(matrix, 10)) matrix->f6258 = false;
+                if (InfoMatrixEx_IsMotionStop(matrix, 10)) matrix->tabMoving = false;
             }
             else if (matrix->tab == 2) {
-                if (InfoMatrixEx_IsMotionStop(matrix, 10)) matrix->f6258 = false;
+                if (InfoMatrixEx_IsMotionStop(matrix, 10)) matrix->tabMoving = false;
             }
             else if (matrix->tab == 3) {
-                if (InfoMatrixEx_IsMotionStop(matrix, 11)) matrix->f6258 = false;
+                if (InfoMatrixEx_IsMotionStop(matrix, 11)) matrix->tabMoving = false;
             }
         } else if (MenuInput_IsCirclePressed(-1)) {
             int se = 7;
@@ -92,10 +92,10 @@ extern "C" void InfoMatrix_UpdateDetail(S *matrix)
                             InfoMatrix_SetPhase(&matrix->st, 5);
                             se = 0x2C;
                             const Sel *t = g; if (!D_08A2D920) { D_08A2D920 = 1; D_08A2D930.x = g_DefaultTextSize; D_08A2D930.y = g_DefaultTextSize + 12.0f; } int h1 = TextField_CalcHeight(InfoMatrix_GetText(matrix, k, matrix->tab, t->c), 28);
-                            ScrollBar_SetupEx(&matrix->f61C0, 177.0f, h1 * D_08A2D930.y, 0xFFBEB450, 0xFF323232, h1 - 7, 1, 8);
+                            ScrollBar_SetupEx(&matrix->scrollBar, 177.0f, h1 * D_08A2D930.y, 0xFFBEB450, 0xFF323232, h1 - 7, 1, 8);
                             P2 pos(452.0f, 58.0f);
-                            ScrollBar_SetPos(&matrix->f61C0, &pos);
-                            ScrollBar_SetAdditive(&matrix->f61C0);
+                            ScrollBar_SetPos(&matrix->scrollBar, &pos);
+                            ScrollBar_SetAdditive(&matrix->scrollBar);
                         }
                         Se_Play(se);
                     }
@@ -108,7 +108,7 @@ extern "C" void InfoMatrix_UpdateDetail(S *matrix)
             InfoMatrix_UpdateCharaPanel(matrix);
             if (matrix->viewMode == 0) {
                 int mv = 0;
-                if (!matrix->f6258) mv = MenuInput_SelectLeftRightShoulder(&matrix->tab, 3, 0, 1, 0);
+                if (!matrix->tabMoving) mv = MenuInput_SelectLeftRightShoulder(&matrix->tab, 3, 0, 1, 0);
                 if (mv) {
                     Se_Play(15);
                     Sel h = matrix->st.sel;
@@ -117,19 +117,19 @@ extern "C" void InfoMatrix_UpdateDetail(S *matrix)
                     InfoMatrix_SetTabImages(matrix);
                     if (matrix->tab == 0) {
                         InfoMatrix_PlayPanelMotion(matrix, 5);
-                        matrix->f6258 = true;
+                        matrix->tabMoving = true;
                     }
                     else if (matrix->tab == 1) {
                         InfoMatrix_PlayPanelMotion(matrix, 10);
-                        matrix->f6258 = true;
+                        matrix->tabMoving = true;
                     }
                     else if (matrix->tab == 2) {
                         InfoMatrix_PlayPanelMotion(matrix, 10);
-                        matrix->f6258 = true;
+                        matrix->tabMoving = true;
                     }
                     else if (matrix->tab == 3) {
                         InfoMatrix_PlayPanelMotion(matrix, 11);
-                        matrix->f6258 = true;
+                        matrix->tabMoving = true;
                     }
                     InfoMatrix_SetParam(&matrix->st, &h);
                 }
@@ -144,10 +144,10 @@ extern "C" void InfoMatrix_UpdateDetail(S *matrix)
                     if (MenuInput_SelectUpDown(&h.c, cnt, 0, true)) {
                         if (!D_08A2D940) { D_08A2D940 = 1; D_08A2D950.x = g_DefaultTextSize; D_08A2D950.y = g_DefaultTextSize + 12.0f; }
                         int h1 = TextField_CalcHeight(InfoMatrix_GetText(matrix, h.a, matrix->tab, h.c), 28);
-                            ScrollBar_SetupEx(&matrix->f61C0, 177.0f, h1 * D_08A2D950.y, 0xFFBEB450, 0xFF323232, h1 - 7, 1, 8);
+                            ScrollBar_SetupEx(&matrix->scrollBar, 177.0f, h1 * D_08A2D950.y, 0xFFBEB450, 0xFF323232, h1 - 7, 1, 8);
                             P2 pos(452.0f, 58.0f);
-                            ScrollBar_SetPos(&matrix->f61C0, &pos);
-                            ScrollBar_SetAdditive(&matrix->f61C0);
+                            ScrollBar_SetPos(&matrix->scrollBar, &pos);
+                            ScrollBar_SetAdditive(&matrix->scrollBar);
                     }
                     Color c = Layout_GetPartColorNamed(&matrix->lB0, nm);
                     matrix->i12A0.SetC(c);
@@ -173,9 +173,9 @@ extern "C" void InfoMatrix_UpdateDetail(S *matrix)
         break;
     }
     case 4:
-        if (matrix->tab == 0) { if (InfoMatrixEx_IsMotionStop(matrix, 6)) { matrix->f1300 = 1; matrix->tab = 0; InfoMatrix_SetPhase(&matrix->st, 2); } }
-        else if (matrix->tab == 1 || matrix->tab == 2) { if (InfoMatrixEx_IsMotionStop(matrix, 8)) { matrix->f1300 = 1; matrix->tab = 0; InfoMatrix_SetPhase(&matrix->st, 2); } }
-        else if (matrix->tab == 3) { if (InfoMatrixEx_IsMotionStop(matrix, 7)) { matrix->f1300 = 1; matrix->tab = 0; InfoMatrix_SetPhase(&matrix->st, 2); } }
+        if (matrix->tab == 0) { if (InfoMatrixEx_IsMotionStop(matrix, 6)) { matrix->openStep = 1; matrix->tab = 0; InfoMatrix_SetPhase(&matrix->st, 2); } }
+        else if (matrix->tab == 1 || matrix->tab == 2) { if (InfoMatrixEx_IsMotionStop(matrix, 8)) { matrix->openStep = 1; matrix->tab = 0; InfoMatrix_SetPhase(&matrix->st, 2); } }
+        else if (matrix->tab == 3) { if (InfoMatrixEx_IsMotionStop(matrix, 7)) { matrix->openStep = 1; matrix->tab = 0; InfoMatrix_SetPhase(&matrix->st, 2); } }
         break;
     case 5: {
         Sel h = matrix->st.sel;
@@ -205,8 +205,8 @@ extern "C" void InfoMatrix_UpdateDetail(S *matrix)
             int r = MenuInput_SelectUpDown(&h.b, m, 0, false);
             if (r) {
                 InfoMatrix_SetParam(&matrix->st, &h);
-                if (r == 1) ScrollBar_ScrollUp(&matrix->f61C0, 1);
-                else if (r == 2) ScrollBar_ScrollDown(&matrix->f61C0, 1);
+                if (r == 1) ScrollBar_ScrollUp(&matrix->scrollBar, 1);
+                else if (r == 2) ScrollBar_ScrollDown(&matrix->scrollBar, 1);
             }
         }
         break;

@@ -8,15 +8,15 @@ struct BattleView : Battle {
     BattleCameraData *Tab() const { return camera; }
 };
 struct Cam {
-    char pad0[0x48]; int f48; char pad4C[0x2E4]; V target, f340; char pad350[0xB0]; V f400; int f410; char pad414[0x30]; int f444; char pad448[0x48]; V f490, f4A0, f4B0, f4C0; char pad4D0[4]; int f4D4, f4D8;
+    char pad0[0x48]; int flags; char pad4C[0x2E4]; V target, eye; char pad350[0xB0]; V shotForward; int shotFrame; char pad414[0x30]; int lastRandomShot; char pad448[0x48]; V moveFromEye, moveFromTarget, moveToEye, moveToTarget; char pad4D0[4]; int moveFrames, moveEase;
 };
 struct CamM : Cam {
-    void S4(int v) { f4D8 = v; f48 |= 0x20; }
-    void S3(int v) { f4D4 = v; f48 |= 0x20; }
-    void Pa(const V &v) { f490 = v; f48 |= 0x20; }
-    void Pb(const V &v) { f4A0 = v; f48 |= 0x20; }
-    void Pc(const V &v) { f4B0 = v; f48 |= 0x20; }
-    void Pd(const V &v) { f4C0 = v; f48 |= 0x20; }
+    void S4(int v) { moveEase = v; flags |= 0x20; }
+    void S3(int v) { moveFrames = v; flags |= 0x20; }
+    void Pa(const V &v) { moveFromEye = v; flags |= 0x20; }
+    void Pb(const V &v) { moveFromTarget = v; flags |= 0x20; }
+    void Pc(const V &v) { moveToEye = v; flags |= 0x20; }
+    void Pd(const V &v) { moveToTarget = v; flags |= 0x20; }
 };
 struct CamN : CamM { };
 extern "C" {
@@ -34,10 +34,10 @@ inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; re
 inline void ClampLo(V *p) { p->y = MaxR(p->y, 0.0f); }
 extern "C" void GameCamera_StartKeyMove(CamN *cam, int alt)
 {
-    cam->f410 = 0;
+    cam->shotFrame = 0;
     BattleView *b = ((BattleView *)Battle_Get());
     if (!b) return;
-    V t, eye, at; V *pt = &t; Copy(t, cam->f340); eye = t; CamN *c2 = cam; t.x = c2->target.x; t.y = c2->target.y; t.z = c2->target.z; at = t;
+    V t, eye, at; V *pt = &t; Copy(t, cam->eye); eye = t; CamN *c2 = cam; t.x = c2->target.x; t.y = c2->target.y; t.z = c2->target.z; at = t;
     {
         GameCamera_SetRoll(cam, 0.0f);
         GameCamera_StartRollStep(cam, 0, 0.0f);
@@ -53,10 +53,10 @@ extern "C" void GameCamera_StartKeyMove(CamN *cam, int alt)
             V *pa, *pe;
             if (i == 0) { pa = &ea; pe = &eb; } else { pa = &ta; pe = &tb; }
             BattleUnit_GetForward(u, &dir);
-            cam->f400 = dir;
+            cam->shotForward = dir;
             GameCamera_GetUnitPoint(cam, e.unit, e.part, pe, 0.0f, 0.0f, 0.0f);
             ClampLo(pe);
-            GameCamera_PlaceAround(cam, pa, pe, &cam->f400, e.dist, e.pitch, e.yaw, e.roll);
+            GameCamera_PlaceAround(cam, pa, pe, &cam->shotForward, e.dist, e.pitch, e.yaw, e.roll);
             if (e.offsetX != 0.0f || e.offsetY != 0.0f || e.offsetZ != 0.0f) GameCamera_GetUnitPoint(cam, e.unit, e.part, pe, e.offsetX, e.offsetY, e.offsetZ);
         }
         eye = ea; at = eb;
@@ -68,6 +68,6 @@ extern "C" void GameCamera_StartKeyMove(CamN *cam, int alt)
         }
         GameCamera_SetRoll(cam, k0.cameraRoll);
     }
-    cam->f340 = eye; cam->target = at;
-    cam->f410++;
+    cam->eye = eye; cam->target = at;
+    cam->shotFrame++;
 }

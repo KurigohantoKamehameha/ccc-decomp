@@ -6,7 +6,7 @@ struct Info { int a, b, c, d, e, f, g; bool h, i; Info(const Info &o) : a(o.a), 
 struct Ent { int flag; int f4; int tex; const char *path; unsigned char kind; };
 struct Rec { int f0, f4; Ent *list; int count; };
 struct Tex { int id[4]; unsigned char kind[4]; int n, cur; bool f1C; void Next() { int k = n; if (++cur >= k) cur = 0; f1C = false; } };
-struct Surface { char p[0x2C]; int f2C, f30, f34; char q[0x18]; };
+struct Surface { char p[0x2C]; int image, f30, flags; char q[0x18]; };
 struct S { char p[0x50]; char l50[0x60]; Surface sB0; char state[0x10]; int f110; Info info; char q[0x70]; Tex tex; };
 extern "C" {
 extern const PMF Gallery_UpdateSelect_method;
@@ -56,9 +56,9 @@ extern "C" void Gallery_UpdateView(S *s)
                         if (TexBank_Load(path, tex, 0)) {
                             tex <<= 16;
                             GalleryTexList_Add(&s->tex, tex, r->list[i].kind);
-                            if (s->sB0.f2C < 0) {
+                            if (s->sB0.image < 0) {
                                 Surface_SetResource(&s->sB0, tex);
-                                s->sB0.f34 &= ~g_SurfaceHidden;
+                                s->sB0.flags &= ~g_SurfaceHidden;
                             }
                         }
                     }
@@ -81,7 +81,7 @@ extern "C" void Gallery_UpdateView(S *s)
     case 3:
         Layout_PlayMotion(s->l50, 6, 1, 0);
         Surface_SetResource(&s->sB0, -1);
-        s->sB0.f34 |= g_SurfaceHidden;
+        s->sB0.flags |= g_SurfaceHidden;
         Gallery_SetPhase(s->state, 4);
         break;
     case 4:

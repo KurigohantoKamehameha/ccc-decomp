@@ -8,7 +8,7 @@ union Color { struct { unsigned char r, g, b, a; }; int v; };
 
 struct Texts { const char *a, *b, *c; Texts() { a = 0; b = 0; c = 0; } };
 struct Cur { int id; int Id() const { const Cur *t = this; return t->id; } Cur Cp() const { return *this; } };
-struct S { char p[0x50]; char l50[0x330]; Surface s380[2]; char q[0x3C0]; Surface s7E0[2]; char r[0x80]; Cur f900[1]; char t[0x1EC]; int helpTab; int CurId() { Cur *t = f900; int k = 0; return t[k].id; } Cur &Cu() { return f900[0]; } Surface *P(int i) { Surface *q = s380; return q + i; } };
+struct S { char p[0x50]; char l50[0x330]; Surface s380[2]; char q[0x3C0]; Surface s7E0[2]; char r[0x80]; Cur scroll[1]; char t[0x1EC]; int helpTab; int CurId() { Cur *t = scroll; int k = 0; return t[k].id; } Cur &Cu() { return scroll[0]; } Surface *P(int i) { Surface *q = s380; return q + i; } };
 extern "C" {
 int Equip_ListOwned(EquipEntry *, int, int);
 const char *Equip_GetSkillName(EquipParam *);
@@ -40,7 +40,7 @@ extern "C" void EquipMenu_DrawDetail(S *s, EquipParam *it)
     if (!it)
         ok = 0;
     EquipEntry slots[5];
-    int n = Equip_ListOwned(slots, 5, s->f900[0].Id());
+    int n = Equip_ListOwned(slots, 5, s->scroll[0].Id());
     const char *text = Equip_GetSkillName(it);
     const char *mp = Command_FormatBoostMp(it);
     if (n <= 0 || (!text && !mp && s->helpTab == 0))

@@ -1,5 +1,5 @@
 #include "game/battle_unit.h"
-struct Act { char pad0[0x1B90]; int f1B90; char pad1B94[0x6C]; };
+struct Act { char pad0[0x1B90]; int charaId; char pad1B94[0x6C]; };
 struct BattleUnitView : BattleUnit {
     BattleUnitView *Sub() const { return (BattleUnitView *)master; }
 };
@@ -51,18 +51,18 @@ extern "C" int BattleUnit_PlayVoice(BattleUnitView *unit, int kind, int x)
         break;
     case 0xF:
         if (p) { if (bd) { if (unit->kind == 0x12 && unit->master && unit->master->kind == 1) { int a[3]; a[0] = 0x4E; a[1] = 0x4F; a[2] = 0xBF; n = 3; v = a[g.Next() % n]; } else { int a[3]; a[0] = 0x4E; a[1] = 0x4F; a[2] = 0x50; n = 3; v = a[g.Next() % n]; } } else { int a[3]; a[0] = 0x51; a[1] = 0x52; a[2] = 0x53; n = 3; v = a[g.Next() % n]; } }
-        else if (((Act *)unit->actor)->f1B90 == 0x67) {
+        else if (((Act *)unit->actor)->charaId == 0x67) {
             if (!g_UnitVoicesPlayed) { int a[2]; a[0] = 0x57; a[1] = 0x58; n = 2; int i = g.Next() % n; v = a[i]; if (i == 0) g_UnitVoicesPlayed |= 1; else g_UnitVoicesPlayed |= 2; }
             else if (!(g_UnitVoicesPlayed & 1)) { v = 0x57; g_UnitVoicesPlayed |= 1; }
             else if (!(g_UnitVoicesPlayed & 2)) { v = 0x58; g_UnitVoicesPlayed |= 2; }
         } else v = 0x4E;
         break;
-    case 0x1D: v = ((Act *)unit->actor)->f1B90 == 0x44 ? 0x9A : 0x60; break;
-    case 0x1E: v = ((Act *)unit->actor)->f1B90 == 0x44 ? 0x9B : 0x61; break;
+    case 0x1D: v = ((Act *)unit->actor)->charaId == 0x44 ? 0x9A : 0x60; break;
+    case 0x1E: v = ((Act *)unit->actor)->charaId == 0x44 ? 0x9B : 0x61; break;
     case 0x10: v = 0x54; break;
     case 0x11: v = g.Next() % 2 == 0 ? 0x55 : 0x56; break;
-    case 0x1F: v = ((Act *)unit->actor)->f1B90 == 0x44 ? 0x9D : 0x63; break;
-    case 0x20: v = ((Act *)unit->actor)->f1B90 == 0x44 ? 0x9C : 0x62; break;
+    case 0x1F: v = ((Act *)unit->actor)->charaId == 0x44 ? 0x9D : 0x63; break;
+    case 0x20: v = ((Act *)unit->actor)->charaId == 0x44 ? 0x9C : 0x62; break;
     case 0x13: if (p) { if (bd) { int a[4]; a[0] = 0x14; a[1] = 0x17; a[2] = 0x16; a[3] = 0x19; n = 4; v = a[g.Next() % n]; } else { int a[4]; a[0] = 0x15; a[1] = 0x18; a[2] = 0x16; a[3] = 0x19; n = 4; v = a[g.Next() % n]; } } else v = Cn(g, 0x14, 0x15); break;
     case 0x14: if (p) { v = bd ? 0x1A : 0x1B; } else { if (id == 0x24) { v = Cn(g, 0x1A, 0xB5); break; } v = 0x1A; } break;
     case 0x15: v = 0x20; break;

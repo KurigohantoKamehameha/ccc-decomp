@@ -1,10 +1,10 @@
-struct I { char p[0x18]; int f18; };
+struct I { char p[0x18]; int kind; };
 struct O { int actor; struct I *foe; };
 int BattleUnit_IsGroup65Or74Or7E(struct O *o)
 {
     int r = 0;
     if (o->foe) {
-        switch (o->foe->f18) {
+        switch (o->foe->kind) {
         case 0x61:
         case 0x62:
         case 0x63:

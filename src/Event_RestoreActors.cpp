@@ -33,7 +33,7 @@ extern "C" void Event_RestoreActors(Q *q)
             Chara_ReleaseResources(a, 1);
             int h = CharaData_Find(id);
             if (h) CharaData_Free(h);
-            if (k == 0) { w = ((char *)&g_Save.fCC4); Var_Set(0x12, who); x = 0; }
+            if (k == 0) { w = ((char *)&g_Save.masterId); Var_Set(0x12, who); x = 0; }
             else if (k == 1) { w = ((char *)&g_Save.servantParam); Var_Set(0x13, who); x = 1; }
             else if (k == 2) x = 2;
             else if (k == 3) x = 3;

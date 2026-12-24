@@ -1,6 +1,6 @@
-struct S1 { int f0; };
+struct S1 { int count; };
 extern "C" S1* g_ItemTable;
 extern "C" int Item_Count(void)
 {
-    return g_ItemTable->f0;
+    return g_ItemTable->count;
 }

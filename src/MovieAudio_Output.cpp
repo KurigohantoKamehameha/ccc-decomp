@@ -1,6 +1,6 @@
 #include "game/movie_audio.h"
 
-struct MovieState { unsigned char f0; char pad1[3]; int f4; };
+struct MovieState { unsigned char skipping; char pad1[3]; int fadeFrame; };
 
 extern "C" MovieState g_MoviePlayback;
 extern "C" int D_08A2A170;
@@ -14,8 +14,8 @@ extern "C" int MovieAudio_Output(MovieAudio *r, void *src)
     memcpy(g_MovieAudioOutput[D_08A2A170], src, r->bufferSize);
     r->readIndex = (r->readIndex + 1) % r->bufferCount;
     vol = 0x2500;
-    if (g_MoviePlayback.f0) {
-        float t = (float)g_MoviePlayback.f4 / 5.0f;
+    if (g_MoviePlayback.skipping) {
+        float t = (float)g_MoviePlayback.fadeFrame / 5.0f;
         float v = Clamp(t, 0.0f, 1.0f);
         vol = (int)(v * -9472.0f + 9472.0f);
     }

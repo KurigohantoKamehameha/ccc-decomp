@@ -4,17 +4,17 @@ struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b
 union Color { struct { unsigned char r, g, b, a; }; int v; };
 struct PMF { int off; void *fn; };
 extern "C" { extern int g_SurfaceHidden; void Surface_SetResource(void *, int); void Layout_OverridePartColor(Layout *, int, int); }
-struct Surface { P2 pos; char p10[0x10]; Color col; int f24, f28, f2C, f30, f34, f38; char q[0x14];
-    void Show() { f34 &= ~g_SurfaceHidden; }
-    void Hide() { f34 |= g_SurfaceHidden; }
+struct Surface { P2 pos; char p10[0x10]; Color col; int layer, priority, image, f30, flags, enabled; char q[0x14];
+    void Show() { flags &= ~g_SurfaceHidden; }
+    void Hide() { flags |= g_SurfaceHidden; }
     void SetCol(int c) { col.v = c; }
     void SetAlpha(const Color &c) { col.v = (((c.v >> 24) & 0xFF) << 24) | (((col.v >> 16) & 0xFF) << 16) | (((col.v >> 8) & 0xFF) << 8) | (col.v & 0xFF); } };
 
-struct Sel { int id, f4, slot; bool fC, fD; Sel(const Sel &o) : id(o.id), f4(o.f4), slot(o.slot), fC(o.fC), fD(o.fD) {} };
+struct Sel { int id, f4, slot; bool finished, fD; Sel(const Sel &o) : id(o.id), f4(o.f4), slot(o.slot), finished(o.finished), fD(o.fD) {} };
 struct Ind : Layout {
     void Fill(Color c) { for (int i = 0; i < partCount; i++) Layout_OverridePartColor(this, i, c.v); } };
 struct Matrix { char p[0x214]; float pulse; char q[0x5F8]; };
-struct S { char p[0x50]; Layout l50, lB0, l110, l170; Surface s1D0[8], s450[8], s6D0[5], s860[8], sAE0[13], sEF0[3], sFE0[3], s10D0, s1120[3]; char seq[0x14]; Sel sel; char p1234[0xC]; Ind i1240, i12A0; int f1300, tab, f1308, f130C, f1310; char f1314[0xC]; char rules[0x64]; char head[4][0x20]; char text[10][0x80]; char p1904[0x28]; Matrix current; Matrix f213C[8]; };
+struct S { char p[0x50]; Layout l50, lB0, l110, l170; Surface s1D0[8], s450[8], s6D0[5], s860[8], sAE0[13], sEF0[3], sFE0[3], s10D0, s1120[3]; char seq[0x14]; Sel sel; char p1234[0xC]; Ind i1240, i12A0; int f1300, tab, f1308, f130C, f1310; char textRef[0xC]; char rules[0x64]; char head[4][0x20]; char text[10][0x80]; char p1904[0x28]; Matrix current; Matrix f213C[8]; };
 extern "C" {
 extern const PMF InfoMatrix_UpdateOpen_method, InfoMatrix_UpdateMain_method, InfoMatrix_UpdateClose_method;
 extern const char s_shar_32x32_00_3[1], s_shar_csr_00_2[1], s_font_00[1], s_mtx_slt_02[1], s_mtx_no_01[1];
@@ -91,7 +91,7 @@ extern "C" void InfoMatrix_Update(S *s)
                 int col = c.v;
                 if (i == sb->id) col = Rgba(0x0D, 0x30, 0x48, c.a);
                 const char *t = InfoMatrix_GetCharaName(s, k);
-                if (!t) t = Chunk_Find(s->f1314, 0);
+                if (!t) t = Chunk_Find(s->textRef, 0);
                 Layout_DrawText(&s->lB0, &p, &g_InfoMatrixTextSize, t, col, 0, 3);
                 p.y += 21.0f;
                 q.y += 21.0f;
@@ -238,5 +238,5 @@ extern "C" void InfoMatrix_Update(S *s)
     }
     MenuIndicator_Update(&s->i1240);
     MenuIndicator_Update(&s->i12A0);
-    if (sb->fC == 1) InfoMatrix_Close();
+    if (sb->finished == 1) InfoMatrix_Close();
 }

@@ -5,7 +5,7 @@ struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b
 union LocalColor { struct { unsigned char r, g, b, a; }; int v; };
 struct __attribute__((aligned(16))) P3 { float x, y, z; P3(float a, float b, float c) { x = a; y = b; z = c; } };
 struct LocalSurface { P2 pos; char p[0x10]; LocalColor col; char q[0x20]; void Set(LocalColor k) { col.v = k.v; } virtual ~LocalSurface(); virtual void Draw(); };
-struct Msg { int f0, f4, f8, fC; };
+struct Msg { int frame, side, part, fC; };
 struct Hud { void *L60() { return l60; } char p[0x60]; char l60[0x420]; char l480[0x60]; LocalSurface surf[7]; char q[0x10]; Msg msg; };
 
 extern "C" {
@@ -108,28 +108,28 @@ extern "C" void BattleHud_DrawHelp(void)
         f->col.v = c.v;
         s->surf[z].Draw();
     }
-    switch (s->msg.f0)
+    switch (s->msg.frame)
     {
     case 0:
         Layout_ClearFlags(l480, g_LayoutHidden);
         Layout_PlayMotion(l480, 0x11, 1, 0);
-        s->msg.f0++;
+        s->msg.frame++;
         break;
     case 1:
         if (Layout_IsMotionStop(l480))
-            s->msg.f0++;
+            s->msg.frame++;
         break;
     case 2:
         HudHelp_Clear(&s->msg);
         Layout_SetFlags(l480, g_LayoutHidden);
         break;
     }
-    if (s->msg.f0 >= 0 && s->msg.fC != 2)
+    if (s->msg.frame >= 0 && s->msg.fC != 2)
     {
-        int part = Layout_FindPart(l480, s->msg.f4 == 0 ? s_skl_font_pc : s_skl_font_enm);
+        int part = Layout_FindPart(l480, s->msg.side == 0 ? s_skl_font_pc : s_skl_font_enm);
         P2 p(0.0f, 0.0f);
         Layout_GetPartPos(l480, part, &p);
-        if (s->msg.f4 == 1)
+        if (s->msg.side == 1)
         {
             int tw = Text_Measure(g_BattleHelpText, 15, -1);
             p.x -= (float)tw;

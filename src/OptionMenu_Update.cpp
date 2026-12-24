@@ -3,7 +3,7 @@
 extern "C" {
 struct __attribute__((aligned(16))) V { float x, y; int z, w; V() {} V(float a, float b) { x = a; y = b; } };
 union Color { int word; unsigned char rgba[4]; };
-struct Surf { V pos; char p[0x10]; int color; char q[0x10]; int f34; char r[0x18]; };
+struct Surf { V pos; char p[0x10]; int color; char q[0x10]; int flags; char r[0x18]; };
 struct Lay { char p[0x24]; int count; char q[0x18]; V pos; char r[0x10]; };
 struct Flag { unsigned char a, b; };
 struct S { char p[0x50]; Lay l50, lB0; Surf s110[10], s430[10]; char q[0xA0]; Lay ind; char r[0xC]; char seq[0x14]; Flag params; char t[0xA]; int bgmVolume, voiceVolume, f884, f888, f88C, cursor; };
@@ -53,7 +53,7 @@ extern "C" void OptionMenu_Update(S *s)
     int i = 0;
     Surf *v = s->s430;
     do {
-        v->f34 |= g_SurfaceHidden;
+        v->flags |= g_SurfaceHidden;
         i++;
         v++;
     } while (i < 10);
@@ -62,7 +62,7 @@ extern "C" void OptionMenu_Update(S *s)
     Color hc = Layout_GetPartColorNamed(l, g_OptionMenuOptCsr01Part);
     for (int i = 0; i < n; i++) {
         Surf *v = &s->s430[i];
-        v->f34 &= ~g_SurfaceHidden;
+        v->flags &= ~g_SurfaceHidden;
         v->color = Fade(v->color, hc.word);
         v->pos = h;
         h.x += 11.0f;
@@ -72,7 +72,7 @@ extern "C" void OptionMenu_Update(S *s)
         int i = 0;
         Surf *v = s->s110;
         do {
-            v->f34 |= g_SurfaceHidden;
+            v->flags |= g_SurfaceHidden;
             i++;
             v++;
         } while (i < 10);
@@ -82,7 +82,7 @@ extern "C" void OptionMenu_Update(S *s)
     Color hd = Layout_GetPartColorNamed(l, g_OptionMenuOptCsr02Part);
     for (int i = 0; i < n; i++) {
         Surf *v = &s->s110[i];
-        v->f34 &= ~g_SurfaceHidden;
+        v->flags &= ~g_SurfaceHidden;
         v->color = Fade(v->color, hd.word);
         v->pos = g2;
         g2.x += 11.0f;

@@ -8,14 +8,14 @@ void Vfpu_Vec3Sub(V *, const V *, const V *); void Vfpu_Vec3Add(V *, const V *, 
 struct __attribute__((aligned(16))) Mat { Vec4A a, b, c, d; };
 typedef Mat Mi;
 
-struct Out { char pad0[0x108]; Vec3 f108; Vec3 f114; };
+struct Out { char pad0[0x108]; Vec3 position; Vec3 rotation; };
 extern "C" {
 extern int *g_Sound; int Sound_PlaySeIndex(int *, int, int, int, int, int); Mi BattleUnit_GetEffectMatrix(BattleUnit *, int, int); void Vfpu_Mat4Identity(Mat *); void Vfpu_Mat4Mul(Mi *, Mi *, Mat *);
 void Effect_SetMatrix(Out *, Mi *); void BattleUnit_GetBonePos(BattleUnit *, V *, int, V *); }
 inline void Sc(Mi &m, Vec4A &s) { Mat r; Vfpu_Mat4Identity(&r); r.a.x = s.x; r.b.y = s.y; r.c.z = s.z; Vfpu_Mat4Mul(&m, &m, &r); }
 inline int Se(int id) { int a = 0; return Sound_PlaySeIndex(g_Sound, id, a, 0, 0x7F, 0x40); }
-inline void Pos(Out *o, const Vec3 &p) { if (o) o->f108 = p; }
-inline void Ang(Out *o, const Vec3 &p) { if (o) o->f114 = p; }
+inline void Pos(Out *o, const Vec3 &p) { if (o) o->position = p; }
+inline void Ang(Out *o, const Vec3 &p) { if (o) o->rotation = p; }
 extern "C" int BattleUnit_PlaceEffect(BattleUnit *unit, Out *o, int st, int snd, int mask)
 {
     int ret = -1;

@@ -1,7 +1,7 @@
-struct Mob { int flags; void *f4; };
+struct Mob { int flags; void *mob; };
 struct Btn { int held, count; };
-struct Pad { int f[21]; int f54; bool Hit() const { return f54 == 0; } };
-struct S { char p[0x48]; Mob *mob, *loadMob; int f50, f54, f58, state, loadStep; char p64[0xC]; char dialog[0x130]; char text[4]; };
+struct Pad { int f[21]; int pressed9; bool Hit() const { return pressed9 == 0; } };
+struct S { char p[0x48]; Mob *mob, *loadMob; int flags, step, choice, state, loadStep; char p64[0xC]; char dialog[0x130]; char text[4]; };
 extern "C" {
 extern Pad g_Pad;
 extern void *g_Sound;
@@ -26,30 +26,30 @@ inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 
 inline void Start(Mob *m, int k) { m->flags |= 1; Mob_Play(m, -1, k, 0); }
 extern "C" void GameOverMenu_UpdateMain(S *s)
 {
-    switch (s->f54) {
+    switch (s->step) {
     case 0:
         Mob_Play(s->mob, -1, 2, 0);
         if (!Sound_IsVoicePlaying(g_Sound, 0x2E)) { unsigned char z = 0; Sound_PlayVoice(g_Sound, 0x2E, 0, z, 0, 0x7F); }
-        s->f54 = 1;
+        s->step = 1;
         break;
     case 1:
         if (s->mob->flags & 2) {
-            int p = Mob_FindPart(s->mob->f4, s_csr_01);
-            if (p != -1) Mob_SetPartImage(s->mob->f4, p, 0, -1);
+            int p = Mob_FindPart(s->mob->mob, s_csr_01);
+            if (p != -1) Mob_SetPartImage(s->mob->mob, p, 0, -1);
             s->mob->flags |= 1; Mob_Play(s->mob, -1, 0, 0);
             s->loadMob->flags |= 1; Mob_Play(s->loadMob, -1, 3, 0);
-            s->f54 = 10;
+            s->step = 10;
         }
         break;
     case 10: {
-        int ch = 0; int old = s->f58; Pad *pad = &g_Pad;
+        int ch = 0; int old = s->choice; Pad *pad = &g_Pad;
 
         if (pad->Hit()) {
             switch (old) {
             case 0:
                 s->loadStep = 0; s->state = 1;
                 Play(3, false);
-                g_GameOverResult = s->f58;
+                g_GameOverResult = s->choice;
                 break;
             case 1:
                 PopupDialog_SetText(s->dialog, Chunk_Find(s->text, 0), 0);
@@ -57,27 +57,27 @@ extern "C" void GameOverMenu_UpdateMain(S *s)
                 s->state = 2;
                 PopupDialog_Update(s->dialog);
                 Play(3, false);
-                g_GameOverResult = s->f58;
+                g_GameOverResult = s->choice;
                 break;
             }
         } else if (Pad_IsMenuRepeat(pad, 2)) {
-            if (--s->f58 < 0) s->f58 = 1;
+            if (--s->choice < 0) s->choice = 1;
             ch = 1;
         } else if (Pad_IsMenuRepeat(pad, 4)) {
-            if (++s->f58 >= 2) s->f58 = 0;
+            if (++s->choice >= 2) s->choice = 0;
             ch = 1;
         }
-        if (ch && s->f58 != old) Play(2, true);
+        if (ch && s->choice != old) Play(2, true);
         break;
     }
     case 20:
-        s->f54 = 0x15;
+        s->step = 0x15;
         s->mob->flags &= ~1;
         Mob_Play(s->mob, -1, 1, 0);
         int n = Mob_GetLength(s->mob); Sound_StopVoice(g_Sound, 0, n);
         break;
     case 21:
-        if (s->mob->flags & 2) s->f50 |= 1;
+        if (s->mob->flags & 2) s->flags |= 1;
         break;
     }
 }

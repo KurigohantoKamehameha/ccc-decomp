@@ -66,7 +66,7 @@ extern "C" void GameCamera_SetMode(GameCamera *camera, int mode, bool force)
             GameCamera_SetBattleMode(camera, 0);
         }
         camera->f440 = -1;
-        camera->f3F0 = 0;
+        camera->viewKind = 0;
         break;
     case 7:
     case 11:

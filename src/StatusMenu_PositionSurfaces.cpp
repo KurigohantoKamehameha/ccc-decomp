@@ -4,7 +4,7 @@
 extern "C" {
 struct __attribute__((aligned(16))) V : Vec2WA { V() { x = 0.0f; y = 0.0f; } };
 union Color { int word; unsigned char rgba[4]; };
-struct Surf { Vec2WA pos; char p[0x10]; int color; char p2[0x10]; int f34; char q[0x18]; };
+struct Surf { Vec2WA pos; char p[0x10]; int color; char p2[0x10]; int flags; char q[0x18]; };
 struct Ind : Layout { void Tint(Color c); };
 struct S { char p[0x50]; char lay[0xAC0]; Surf a[10]; Surf b, c; char pad[0x50]; Ind ind; char q[0x30]; int column, row; };
 extern const char *g_StatusMenuPositionSurfacesShar32x3200Part, *g_StatusMenuPositionSurfacesStBg01Part, *g_StatusMenuPositionSurfacesShar32x3201Part, *g_StatusMenuPositionSurfacesShar32x3202Part, *g_StatusMenuPositionSurfacesSharCsr00Part; extern int g_SurfaceHidden; extern float g_LayoutTextOffsetY;
@@ -12,8 +12,8 @@ int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, in
 void func_089986A8(Vec2WA *, Vec2WA *, Vec2WA *); void Layout_SetAllPartOffsets(Layout *, V *); void MenuIndicator_Update(void *);
 inline void Ind::Tint(Color c) { for (int i = 0; i < partCount; i++) Layout_SetPartAlpha(this, i, c); }
 inline Vec2WA Add(Vec2WA &a, Vec2WA &b) { Vec2WA r; func_089986A8(&r, &a, &b); return r; }
-inline void Alpha(Surf *s, int c) { int k = s->color; s->color = (((c >> 24) & 0xFF) << 24) | (((k >> 16) & 0xFF) << 16) | (((k >> 8) & 0xFF) << 8) | (k & 0xFF); s->f34 |= g_SurfaceHidden; }
-inline void Alpha3(Surf *s, int c) { s->f34 |= g_SurfaceHidden; s->color = (((c >> 24) & 0xFF) << 24) | (((s->color >> 16) & 0xFF) << 16) | (((s->color >> 8) & 0xFF) << 8) | (s->color & 0xFF); }
+inline void Alpha(Surf *s, int c) { int k = s->color; s->color = (((c >> 24) & 0xFF) << 24) | (((k >> 16) & 0xFF) << 16) | (((k >> 8) & 0xFF) << 8) | (k & 0xFF); s->flags |= g_SurfaceHidden; }
+inline void Alpha3(Surf *s, int c) { s->flags |= g_SurfaceHidden; s->color = (((c >> 24) & 0xFF) << 24) | (((s->color >> 16) & 0xFF) << 16) | (((s->color >> 8) & 0xFF) << 8) | (s->color & 0xFF); }
 void StatusMenu_PositionSurfaces(S *s)
 {
     Layout *l = (Layout *)s->lay;

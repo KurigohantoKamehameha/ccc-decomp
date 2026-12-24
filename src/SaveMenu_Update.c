@@ -5,7 +5,7 @@ extern void SaveMenu_UpdateTwoEntryMain(SaveMenu *);
 extern void SaveMenu_UpdateAutoSave(SaveMenu *);
 void SaveMenu_Update(SaveMenu *menu)
 {
-    int m = menu->f2A4;
+    int m = menu->view;
     if (m == 1) SaveMenu_UpdateMain(menu);
     else if (m == 0) SaveMenu_UpdateTwoEntryMain(menu);
     else if (m == 2) SaveMenu_UpdateAutoSave(menu);

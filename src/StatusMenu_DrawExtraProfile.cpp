@@ -3,15 +3,15 @@
 extern "C" {
 struct __attribute__((aligned(16))) V { float x, y; int z, w; V() {} V(float a, float b) { x = a; y = b; } };
 union Color { int word; unsigned char rgba[4]; };
-struct Surf { V pos; char p[0x10]; int color; char q[0x10]; int f34; char r[0xC]; virtual void f8(); virtual void Draw(); };
+struct Surf { V pos; char p[0x10]; int color; char q[0x10]; int flags; char r[0xC]; virtual void f8(); virtual void Draw(); };
 struct Ind { char p[0x24]; int count; };
-struct S { char p[0x50]; char lay[0xAC0]; Surf surf[10]; Surf icon; char q[0xA0]; Ind ind; char q2[0x68]; int column, fFB4; };
+struct S { char p[0x50]; char lay[0xAC0]; Surf surf[10]; Surf icon; char q[0xA0]; Ind ind; char q2[0x68]; int column, row; };
 extern const char *g_StatusMenuExtraProfileShar32x3200Part, *g_StatusMenuExtraProfileShar32x3202Part, *g_StatusMenuPositionSurfacesSharCsr00Part; extern float g_LayoutTextOffsetY; extern int g_SurfaceHidden; extern V g_LayoutTextScale;
 int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); int ServantSkill_Count(int, unsigned char); int ServantSkill_GetNth(int, int); const char *ChaData_Text0(int); const char *ChaData_Text1(int); int SkillData_Get04(int); int Skill_GetIcon(int); void Surface_SetResource(Surf *, int); void Layout_DrawText(void *, V *, V *, const char *, int, int, int); int Text_HasRuby(const char *); void Layout_DrawFormattedText(void *, V *, V *, const char *, int, int, int, int); void Layout_SetPartAlpha(void *, int, Color); void MenuIndicator_Draw(Ind *);
 }
 inline void Tint2(S *s, Color c) { for (int i = 0; i < s->ind.count; i++) Layout_SetPartAlpha(&s->ind, i, c); }
-inline void Show(Surf *v) { v->f34 &= ~g_SurfaceHidden; }
-inline void Place(Surf *v, V *p) { v->f34 |= g_SurfaceHidden; v->pos = *p; p->y += 21.0f; }
+inline void Show(Surf *v) { v->flags &= ~g_SurfaceHidden; }
+inline void Place(Surf *v, V *p) { v->flags |= g_SurfaceHidden; v->pos = *p; p->y += 21.0f; }
 extern "C" void StatusMenu_DrawExtraProfile(S *s)
 {
     V p(0.0f, 0.0f);
@@ -36,7 +36,7 @@ extern "C" void StatusMenu_DrawExtraProfile(S *s)
         else
             Place(&s->surf[i], &b);
     }
-    unsigned int cur = s->column + s->fFB4 * 2;
+    unsigned int cur = s->column + s->row * 2;
     int skill = -1;
     int row = 0;
     int count = ServantSkill_Count(0, 1);
@@ -72,14 +72,14 @@ extern "C" void StatusMenu_DrawExtraProfile(S *s)
         const char *text = ChaData_Text1(skill);
         if (Text_HasRuby(text) == 1)
             t.y += 4.0f;
-        int on = s->fFB4 == 5;
+        int on = s->row == 5;
         int k = white.word;
         if (on)
             k = sel.word;
         Layout_DrawFormattedText(l, &t, &g_LayoutTextScale, text, 0x50, k, 16, 3);
         int res = Skill_GetIcon(skill);
         Surface_SetResource(&s->icon, res);
-        s->icon.f34 &= ~g_SurfaceHidden;
+        s->icon.flags &= ~g_SurfaceHidden;
         s->icon.pos = u;
     }
     Color g = Layout_GetPartColorNamed(l, g_StatusMenuPositionSurfacesSharCsr00Part);

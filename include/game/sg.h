@@ -33,18 +33,18 @@ typedef struct SgText {
 } SgText;
 
 typedef struct SgParams {
-    int f0;
+    int entry;
     int f4;
-    int f8;
-    int fC;
-    int f10;
+    int voiceRow;
+    int scroll;
+    int textPage;
     unsigned char started;
-    unsigned char f15;
+    unsigned char finished;
     unsigned char f16;
     unsigned char f17;
 #ifdef __cplusplus
     SgParams() {}
-    SgParams(const SgParams &o) { f0 = o.f0; f4 = o.f4; f8 = o.f8; fC = o.fC; f10 = o.f10; started = o.started; f15 = o.f15; f16 = o.f16; f17 = o.f17; }
+    SgParams(const SgParams &o) { entry = o.entry; f4 = o.f4; voiceRow = o.voiceRow; scroll = o.scroll; textPage = o.textPage; started = o.started; finished = o.finished; f16 = o.f16; f17 = o.f17; }
 #endif
 } SgParams;
 
@@ -78,8 +78,8 @@ typedef struct Sg {
     int mode;
     int openMode;
     int openChara;
-    int f36EC;
-    unsigned char f36F0;
+    int savedVoice;
+    unsigned char profileReady;
     char pad36F1[0xF];
 } Sg;
 

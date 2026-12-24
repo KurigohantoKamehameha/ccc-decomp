@@ -4,9 +4,9 @@
 #include "game/vec.h"
 
 typedef struct AreaShape {
-    int f0;
-    void *f4;
-    int f8;
+    int flags;
+    void *shape;
+    int fieldObj;
     void *owner;
 } AreaShape;
 

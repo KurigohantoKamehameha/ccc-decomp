@@ -1,5 +1,5 @@
 #include "game/funcs.h"
-struct S1 { char pad0[0x4]; int f4; };
+struct S1 { char pad0[0x4]; int bank; };
 extern "C" S1* Portrait_Find();
 extern "C" void Portrait_Free(void)
 {
@@ -7,5 +7,5 @@ extern "C" void Portrait_Free(void)
     if (result == 0) {
         return;
     }
-    TexBank_Free(result->f4);
+    TexBank_Free(result->bank);
 }

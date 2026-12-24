@@ -4,7 +4,7 @@ struct Mat { Vec3A x, y, z, w; };
 union Cu { struct { unsigned char r, g, b, a; } c; int v; };
 struct Area { int type, color; char p8[8]; Vec3A lo, hi, pos; float rot; };
 struct Areas { int n; char p4[0xC]; Area l[1]; };
-struct Obj { char p0[0xEC]; int fEC; };
+struct Obj { char p0[0xEC]; int flags; };
 
 extern "C" { int Field_IsActive(void); Areas *BgField_GetLightBox(void); void Actor_GetPos(Actor *, Vec3A *); void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998CAC(Mat *, Mat *, Vec3A *); int Box_ContainsPoint(Vec3A *, Vec3A *, Vec3A *, Mat *); int Event_IsActive(void); Obj *FieldObj_FindNearest(Vec3A *, int, int, float *); int func_08961C98(void); }
 inline void SetColor(Actor *a, int color) { a->resource.flags |= 0x80; a->resource.color = color; }
@@ -59,7 +59,7 @@ extern "C" void Actor_UpdateLightTint(Actor *actor)
         int ok = 1;
         Obj *o = FieldObj_FindNearest(((Vec3A *)&actor->position), 0x40001000, 0x10000, &dist);
         if (o) {
-            int fl = o->fEC;
+            int fl = o->flags;
             if ((fl & 0x1000) && (fl & 0x20)) ok = 0;
             else if ((fl & 0x40000000) && !(fl & 0x20)) ok = 0;
             if (dist < 1.25f && ok) {

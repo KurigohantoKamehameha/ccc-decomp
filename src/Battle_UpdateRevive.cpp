@@ -1,7 +1,7 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
 struct V { float x, y, z; int w; V() {} V(float a, float b, float c) : x(a), y(b), z(c) {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} } __attribute__((aligned(16)));
-struct Hit { int f0, f4, f8, fC, f10, f14, f18; V v; unsigned char b30, b31; Hit() { f18 = -1; f14 = -1; f10 = -1; fC = -1; f0 = -1; f4 = 0; v = V(0.0f, 0.0f, 0.0f); b30 = 1; b31 = 0; f8 = 100;  } };
+struct Hit { int frame, source, sound, bone, effect, addsEffect, action; V v; unsigned char applies, mode; Hit() { action = -1; addsEffect = -1; effect = -1; bone = -1; frame = -1; source = 0; v = V(0.0f, 0.0f, 0.0f); applies = 1; mode = 0; sound = 100;  } };
 extern "C" {
 struct Hud;
 
@@ -45,8 +45,8 @@ int Battle_UpdateRevive(Battle *battle)
                         int act = 0;
                         if (u->kind == 0x16)
                             act = 4;
-                        hit.fC = act;
-                        hit.f10 = 0x103401E;
+                        hit.bone = act;
+                        hit.effect = 0x103401E;
                         BattleUnit_StartHitEffect(u, hit);
                     }
                 } else if (u->state != 7)

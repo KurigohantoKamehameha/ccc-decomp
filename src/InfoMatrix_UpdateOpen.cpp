@@ -3,10 +3,10 @@
 extern "C" { extern unsigned int g_SurfaceHidden; void Surface_SetResource(void *, int); }
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 union Color { struct { unsigned char r, g, b, a; }; int v; Color() {} Color(int c) { v = c; } };
-struct Surface { char p[0x20]; Color col; int f24, f28, f2C, f30, f34, f38; char q[0x14];
+struct Surface { char p[0x20]; Color col; int layer, priority, image, f30, flags, enabled; char q[0x14];
     void SetRes(int r) { Surface_SetResource(this, r); }
     void SetFirst(int i) { if (i == 0) Surface_SetResource(this, 0x13D006F); else Surface_SetResource(this, 0x13D0070); }
-    void Init() { f28 = 14; f38 = 1; f34 |= g_SurfaceHidden; }
+    void Init() { priority = 14; enabled = 1; flags |= g_SurfaceHidden; }
     void SetAlphaI(int a) { int v = col.v; col.v = ((a & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF); } };
 
 struct Part { const char *name; int id; };
@@ -44,7 +44,7 @@ struct Ind : Layout {
     void SetPos(float x, float y) { P2 p(x, y); Layout_SetAllPartOffsets(this, &p); }
     void Fill(Color c) { SetC(c); } };
 struct Group { char p[0x810]; };
-struct S { char p[0x50]; Layout l50, lB0, l110, l170; Surface s1D0[8], s450[8], s6D0[5], s860[8], sAE0[13], sEF0[3], sFE0[3], s10D0, s1120[3]; State st; Ind i1240, i12A0; int f1300; char r[8]; int f130C, f1310; char t[0xE28]; Group g[8]; char w[0x98]; int f6254; };
+struct S { char p[0x50]; Layout l50, lB0, l110, l170; Surface s1D0[8], s450[8], s6D0[5], s860[8], sAE0[13], sEF0[3], sFE0[3], s10D0, s1120[3]; State st; Ind i1240, i12A0; int openStep; char r[8]; int charaPanelState, openedFromGame; char t[0xE28]; Group g[8]; char w[0x98]; int startChara; };
 extern "C" void InfoMatrix_UpdateOpen(S *matrix)
 {
     Layout_Setup(&matrix->l50, 0x41F, 0x420, 0x13D, 0, true);
@@ -88,71 +88,71 @@ extern "C" void InfoMatrix_UpdateOpen(S *matrix)
     }
     for (int i = 0; i < 8; i++) {
         Surface *f = &matrix->s450[i];
-        f->f28 = 14;
-        f->f38 = 1;
-        f->f34 |= g_SurfaceHidden;
+        f->priority = 14;
+        f->enabled = 1;
+        f->flags |= g_SurfaceHidden;
         Surface_SetResource(f, -1);
     }
     for (int i = 0; i < sizeof(g_InfoMatrixNumberImages) / sizeof(g_InfoMatrixNumberImages[0]); i++)
         Surface_SetResource(&matrix->s450[i], g_InfoMatrixNumberImages[i]);
     for (int i = 0; i < 5; i++) {
         Surface *f = &matrix->s6D0[i];
-        f->f28 = 14;
-        f->f38 = 1;
+        f->priority = 14;
+        f->enabled = 1;
         Surface_SetResource(f, 0x134004B);
     }
     for (int i = 0; i < 8; i++) {
         Surface *f = &matrix->s860[i];
-        f->f28 = 14;
-        f->f38 = 1;
-        f->f34 |= g_SurfaceHidden;
+        f->priority = 14;
+        f->enabled = 1;
+        f->flags |= g_SurfaceHidden;
         Surface_SetResource(f, 0x13D007E);
     }
     for (int i = 0; i < 13; i++) {
         Surface *f = &matrix->sAE0[i];
-        f->f28 = 14;
-        f->f38 = 1;
-        f->f34 |= g_SurfaceHidden;
+        f->priority = 14;
+        f->enabled = 1;
+        f->flags |= g_SurfaceHidden;
         Surface_SetResource(f, 0x13D007E);
     }
     for (int i = 0; i < 3; i++) {
         Surface *f = &matrix->sEF0[i];
-        f->f28 = 14;
-        f->f38 = 1;
-        f->f34 |= g_SurfaceHidden;
+        f->priority = 14;
+        f->enabled = 1;
+        f->flags |= g_SurfaceHidden;
         Surface_SetResource(f, 0x13D007E);
     }
     for (int i = 0; i < 3; i++) {
         Surface *f = &matrix->sFE0[i];
-        f->f28 = 14;
-        f->f38 = 1;
-        f->f34 |= g_SurfaceHidden;
+        f->priority = 14;
+        f->enabled = 1;
+        f->flags |= g_SurfaceHidden;
         Surface_SetResource(f, 0x13D007D);
     }
-    matrix->s10D0.f28 = 14;
-    matrix->s10D0.f38 = 1;
+    matrix->s10D0.priority = 14;
+    matrix->s10D0.enabled = 1;
     Surface_SetResource(&matrix->s10D0, 0x13D0019);
     matrix->s10D0.SetAlphaI(0);
-    matrix->s10D0.f34 &= ~g_SurfaceHidden;
+    matrix->s10D0.flags &= ~g_SurfaceHidden;
     for (int i = 0; i < 3; i++) {
         Surface *f = &matrix->s1120[i];
-        f->f28 = 13;
-        f->f38 = 1;
+        f->priority = 13;
+        f->enabled = 1;
         Surface_SetResource(f, -1);
         f->SetAlphaI(0);
     }
-    if (matrix->f1310 == 0) {
-        matrix->f1300 = 1;
+    if (matrix->openedFromGame == 0) {
+        matrix->openStep = 1;
         InfoMatrix_SelectChara(matrix, 0);
         InfoMatrix_UpdateLevel(matrix);
-        matrix->f130C = 3;
+        matrix->charaPanelState = 3;
         InfoMatrix_UpdateCharaPanel(matrix);
     } else {
-        matrix->f1300 = 2;
+        matrix->openStep = 2;
         Sel sel = matrix->st.sel;
-        if (InfoMatPop_IndexToId(matrix->f6254) != -1) {
-            InfoMatrix_SelectChara(matrix, matrix->f6254);
-            sel.a = matrix->f6254;
+        if (InfoMatPop_IndexToId(matrix->startChara) != -1) {
+            InfoMatrix_SelectChara(matrix, matrix->startChara);
+            sel.a = matrix->startChara;
         } else
             InfoMatrix_SelectChara(matrix, 0);
         sel.e = true;

@@ -21,7 +21,7 @@ extern "C" int Save_StepLevelUp(int *exp, int *level)
     if (up) {
         ++*level;
         g_Save.paramPoints += 3;
-        g_Save.fE9C += 3;
+        g_Save.newParamPoints += 3;
         g_Save.nextExp = Level_GetNextExp(*level);
         Battle *b = Battle_Get();
         if (b) {

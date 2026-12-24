@@ -1,7 +1,7 @@
 #include "game/actor.h"
 #include "game/script.h"
 #include "game/save.h"
-struct Par { char p[0x24]; int f24, f28, f2C, f30; };
+struct Par { char p[0x24]; int attackRate, pauseRate, pauseMax, pauseMin; };
 
 extern "C" {
 int rand(void);
@@ -41,7 +41,7 @@ extern "C" void Actor_UpdateAi(Actor *actor)
     if (!(actor->options & 0x180)) {
         if (actor->dashTimer && --actor->dashTimer == 0) {
             int r = rand() % 100 + 1;
-            if (r <= ((Par *)actor->aiParams)->f24)
+            if (r <= ((Par *)actor->aiParams)->attackRate)
                 actor->aiFlags |= 8;
             else
                 Actor_ResetAiDash(actor);
@@ -55,8 +55,8 @@ extern "C" void Actor_UpdateAi(Actor *actor)
         } else if (actor->pauseTimer && --actor->pauseTimer == 0) {
             int r = rand() % 100 + 1;
             Par *p = ((Par *)actor->aiParams);
-            if (r <= p->f28) {
-                actor->pauseTime = Range(p->f30, p->f2C) << 8;
+            if (r <= p->pauseRate) {
+                actor->pauseTime = Range(p->pauseMin, p->pauseMax) << 8;
                 Actor_HaltMove(actor);
             } else
                 Actor_ResetAiPause(actor);

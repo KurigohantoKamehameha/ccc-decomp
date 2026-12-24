@@ -1,4 +1,4 @@
-struct S1 { int f0; };
+struct S1 { int value; };
 extern "C" int Equip_GetOwnedAt(int, int);
 extern "C" int Equip_GetOwned(int p0, S1 *p1, int count)
 {
@@ -6,6 +6,6 @@ extern "C" int Equip_GetOwned(int p0, S1 *p1, int count)
     if (result == 0) {
         return 0;
     }
-    p1->f0 = result;
+    p1->value = result;
     return 1;
 }

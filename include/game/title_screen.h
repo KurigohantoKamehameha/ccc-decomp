@@ -17,14 +17,14 @@ typedef struct Title {
     int menuMob;
     FileRef text;
     int effects[6];
-    int f8C;
+    int startEffect;
     char pad90[0x8];
     int fadeFrame;
     int fadeFrames;
     int fadeFrom;
     int fadeTo;
     int blinkFrame;
-    int fAC;
+    int effectFrame;
 } Title;
 
 #endif

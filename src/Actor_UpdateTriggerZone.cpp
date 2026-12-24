@@ -1,14 +1,14 @@
 #include "game/vec.h"
 #include "game/actor.h"
 #include "game/save.h"
-struct Shape { char p[0x28]; int f28, f2C; short Id() const { return f28 & 0xFFFF; } };
-struct Obj { int f0; Shape *shape; Actor *f8; Actor *fC; };
+struct Shape { char p[0x28]; int id, flags; short Id() const { return id & 0xFFFF; } };
+struct Obj { int flags; Shape *shape; Actor *fieldObj; Actor *owner; };
 struct Node { Obj *obj; Node *next; };
-struct Tab { char p[0x44]; int *f44; };
+struct Tab { char p[0x44]; int *base; };
 struct Tab2 { char p[0x1C0]; Tab t; };
-struct Scr { char p[0x44]; int *f44; char q[0x34]; Tab2 *f7C; };
+struct Scr { char p[0x44]; int *base; char q[0x34]; Tab2 *subs; };
 
-struct Pad { char p[0x54]; int f54; int Idle() const { return (unsigned char)(f54 == 0); } };
+struct Pad { char p[0x54]; int pressed9; int Idle() const { return (unsigned char)(pressed9 == 0); } };
 extern "C" {
 extern Node g_AreaShapeList; extern Pad g_Pad;
 void Vfpu_Vec3Sub(Vec3A *, const Vec3A *, const Vec3A *); float Vfpu_Sqrtf(float);
@@ -27,7 +27,7 @@ int *func_0895BCA0(void); void FieldTrigger_SetCurrent(Shape *, int); void Field
 Shape *FieldTrigger_GetCurrentAndScript(Vec3A *); Obj *AreaShape_FindByShape(Shape *); int FieldTrigger_GetLeaveScript(void); void Script_RunAt(Scr *, int); void FieldTrigger_ClearCurrent(void);
 int FieldTrigger_GetLastId(void); void *Field_Get(void); void func_08967D0C(void *); void func_0895BB2C(int); int FieldTrigger_GetZoneLeaveScript(void); void FieldTrigger_SetZoneLeaveScript(int);
 }
-inline int Inside(Obj *o, Shape *s, const Vec3A *p) { const Vec3A *b = o->fC ? ((Vec3A *)&o->fC->position) : (Vec3A *)o->shape; return Shape_ContainsPoint(b, s, p); }
+inline int Inside(Obj *o, Shape *s, const Vec3A *p) { const Vec3A *b = o->owner ? ((Vec3A *)&o->owner->position) : (Vec3A *)o->shape; return Shape_ContainsPoint(b, s, p); }
 inline void Leave() { void *f = Field_Get(); if (f) func_08967D0C(f); }
 inline void Copy(Vec3A &o, const Vec3A &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 inline Vec3A operator-(const Vec3A &a, const Vec3A &b) { Vec3A r; Vfpu_Vec3Sub(&r, &a, &b); Vec3A o; Copy(o, r); return o; }
@@ -93,38 +93,38 @@ extern "C" void Actor_UpdateTriggerZone(Actor *actor, int force)
     for (Node *n = g_AreaShapeList.next; n != &g_AreaShapeList; n = n->next)
     {
         Obj *o = n->obj;
-        if (o->f0 & 1)
+        if (o->flags & 1)
             continue;
-        if (!o->shape && !o->f8 && !o->fC)
+        if (!o->shape && !o->fieldObj && !o->owner)
             continue;
         Shape *sh = o->shape;
-        Vec3A *pos = o->fC ? ((Vec3A *)&o->fC->position) : (Vec3A *)sh;
+        Vec3A *pos = o->owner ? ((Vec3A *)&o->owner->position) : (Vec3A *)sh;
         short id = sh->Id();
         if (id == -1)
             continue;
-        if ((actor->flags & 0x800000) && !(sh->f2C & 0x8000))
+        if ((actor->flags & 0x800000) && !(sh->flags & 0x8000))
             continue;
-        if (!(actor->flags & 0x800000) && (sh->f2C & 0x8000))
+        if (!(actor->flags & 0x800000) && (sh->flags & 0x8000))
             continue;
-        if (o->f8 && (o->f8->fade.from.v & 0x10000))
+        if (o->fieldObj && (o->fieldObj->fade.from.v & 0x10000))
             continue;
-        if (!(0x80 & sh->f2C))
+        if (!(0x80 & sh->flags))
         {
             if (!Sphere_Overlaps(&p, pos, 0.0f, 15.0f))
                 continue;
         }
         if (!Shape_ContainsPoint(pos, sh, &p))
             continue;
-        if (sh->f2C & 0x80)
+        if (sh->flags & 0x80)
         {
             Shape *cur = FieldTrigger_GetZone();
             if (sh == cur)
                 continue;
-            int *q = scr->f44 + id;
+            int *q = scr->base + id;
             if (cur && !force)
             {
-                Tab *st = &scr->f7C->t;
-                if ((char *)st->f44 + q[2] == (char *)st->f44 + scr->f44[cur->Id() + 2])
+                Tab *st = &scr->subs->t;
+                if ((char *)st->base + q[2] == (char *)st->base + scr->base[cur->Id() + 2])
                 {
                     FieldTrigger_SetZone(sh);
                     continue;
@@ -137,24 +137,24 @@ extern "C" void Actor_UpdateTriggerZone(Actor *actor, int force)
         }
         if (force)
             continue;
-        if (sh->f2C & 2)
+        if (sh->flags & 2)
         {
             if (!g_Pad.Idle())
             {
-                if (!(sh->f2C & 4))
+                if (!(sh->flags & 4))
                     continue;
             }
             else
                 FieldTrigger_SetLastId(-1);
         }
         else
-            if (!(sh->f2C & 4))
+            if (!(sh->flags & 4))
                 continue;
         float pri = 0.0f;
         if (best)
         {
-            int bf = best->f2C & 6;
-            int af = sh->f2C & 6;
+            int bf = best->flags & 6;
+            int af = sh->flags & 6;
             if (bf == 6 && af == 4)
                 continue;
             if (af == 6 && bf == 4)
@@ -184,7 +184,7 @@ extern "C" void Actor_UpdateTriggerZone(Actor *actor, int force)
         {
             Leave();
             FieldTrigger_SetCurrent(best, id);
-            Script_PrepareSubAt(scr, 1, scr->f44[id + 2]);
+            Script_PrepareSubAt(scr, 1, scr->base[id + 2]);
             Script_UpdateSub(scr, 1);
             if (Event_IsActive())
             {

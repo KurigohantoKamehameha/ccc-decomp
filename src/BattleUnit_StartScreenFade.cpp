@@ -3,7 +3,7 @@ extern "C" {
 #include "game/battle_unit.h"
 }
 
-struct G { int f0; int f4; int f8; int fC; int f10; int f14; };
+struct G { int length; int time; int from; int to; int color; int blend; };
 extern "C" G *g_BattleFadeEffect;
 extern "C" int BattleUnit_CheckCond(BattleUnit *, int); extern "C" void PrimFilter_SetFlags(int);
 extern "C" int BattleUnit_StartScreenFade(BattleUnit *unit, int a, int b, int c, int mode, int k)
@@ -19,18 +19,18 @@ extern "C" int BattleUnit_StartScreenFade(BattleUnit *unit, int a, int b, int c,
     if (!BattleUnit_CheckCond(unit, k)) return 0;
     if (!g_BattleFadeEffect) return 0;
     if (mode == 0) {
-        g_BattleFadeEffect->f4 = 0;
-        g_BattleFadeEffect->f0 = c;
-        g_BattleFadeEffect->f8 = a;
-        g_BattleFadeEffect->fC = b;
-        g_BattleFadeEffect->f14 = -1;
+        g_BattleFadeEffect->time = 0;
+        g_BattleFadeEffect->length = c;
+        g_BattleFadeEffect->from = a;
+        g_BattleFadeEffect->to = b;
+        g_BattleFadeEffect->blend = -1;
     } else if (mode == 1) {
         PrimFilter_SetFlags(2);
-        g_BattleFadeEffect->f4 = 0;
-        g_BattleFadeEffect->f0 = c;
-        g_BattleFadeEffect->f8 = -1;
-        g_BattleFadeEffect->fC = 0xFFFFFF;
-        g_BattleFadeEffect->f14 = 0x10003;
+        g_BattleFadeEffect->time = 0;
+        g_BattleFadeEffect->length = c;
+        g_BattleFadeEffect->from = -1;
+        g_BattleFadeEffect->to = 0xFFFFFF;
+        g_BattleFadeEffect->blend = 0x10003;
     }
     return 0;
 }

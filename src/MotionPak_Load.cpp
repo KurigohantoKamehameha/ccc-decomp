@@ -17,7 +17,7 @@ const char *PackFile_GetName(void *, int);
 int atoi(const char *);
 }
 struct Elem { void *data; int id; };
-struct Res { void *file; Elem *e; int n; int f0C; static void *operator new(unsigned n) { return Mem_New(n); } static void *operator new(unsigned n, int k) { return Heap3_NewTagged(n, k); } };
+struct Res { void *file; Elem *e; int n; int refCount; static void *operator new(unsigned n) { return Mem_New(n); } static void *operator new(unsigned n, int k) { return Heap3_NewTagged(n, k); } };
 inline void *New(unsigned size) { unsigned n = size; return Heap_NewTaggedOrFail(Heap_Get(3), n, 0x24, 0x10, D_089BE4A0, 0x9E); }
 inline Elem *NewPool(int c) { Elem *r = 0; int n; int p = (int)New((n = c) * sizeof(Elem) + g_ArrayHeaderSize); if (p) { int zd = g_ArrayHeaderSize; r = (Elem *)func_0898854C((char *)(p + zd), n, sizeof(Elem), Motion_Ctor, 0); } return r; }
 extern "C" Res *MotionPak_Load(void *name, unsigned char pooled) {
@@ -41,6 +41,6 @@ extern "C" Res *MotionPak_Load(void *name, unsigned char pooled) {
             e->id = atoi(PackFile_GetName(r->file, i));
         }
     }
-    r->f0C = 1;
+    r->refCount = 1;
     return r;
 }

@@ -1,7 +1,7 @@
 #include "game/layout.h"
 #include "game/name_entry.h"
 extern "C" {
-struct Pad2 { char p[0x14]; int f14; bool Off() { return f14 == 0; } };
+struct Pad2 { char p[0x14]; int pressed1; bool Off() { return pressed1 == 0; } };
 extern Pad2 g_Pad;
 
 int MenuInput_IsCrossPressed(bool);

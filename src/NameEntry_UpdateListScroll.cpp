@@ -3,7 +3,7 @@
 extern "C" {
 struct Pad { int f[0x20]; };
 struct Pos { int row, col; };
-struct S { char p[0x60]; Layout lay; char padC0[0x130]; char bar[0x9C]; char kanjiTable[0x10]; int kanjiScroll, kanjiKey, f2A4; char seq[0x48]; char cursorOffset[0x20]; Pos cur, prev; char q[0x18]; int f338, tableMode; unsigned char f340; unsigned char tableOpen; unsigned char f342; };
+struct S { char p[0x60]; Layout lay; char padC0[0x130]; char bar[0x9C]; char kanjiTable[0x10]; int kanjiScroll, kanjiKey, f2A4; char seq[0x48]; char cursorOffset[0x20]; Pos cur, prev; char q[0x18]; int lastColumn, tableMode; unsigned char edited; unsigned char tableOpen; unsigned char scrollLocked; };
 extern Pad g_Pad; extern const char NameEntry_UpdateMessage_method[1], s_tab_add[1], s_select_base_add[1];
 int NameEntry_IsState(void *, const char *); int Pad_IsMenuRepeat(Pad *, int); void Se_Play(int); int NameEntry_FindKanjiRow(S *, int, int *); void ScrollBar_ScrollDown(void *, int); void ScrollBar_ScrollUp(void *, int); void ScrollBar_ToTop(void *); void ScrollBar_ToEnd(void *); int CharTable_GetRowLength(void *, int); int NameEntry_GetScrollRows(S *); void Layout_ShowPartNamed(Layout *, const char *, int); void Layout_SetPartOffsetNamed(Layout *, const char *, void *);
 }
@@ -13,7 +13,7 @@ extern "C" void NameEntry_UpdateListScroll(S *entry)
 {
     if (NameEntry_IsState(entry->seq, NameEntry_UpdateMessage_method))
         return;
-    if (entry->f342)
+    if (entry->scrollLocked)
         return;
     if (entry->tableOpen != 1)
         return;
@@ -117,15 +117,15 @@ extern "C" void NameEntry_UpdateListScroll(S *entry)
     if (moved == 1)
         Se_Play(2);
     if (old == 0 && entry->cur.row != 0) {
-        int d = entry->f338 - entry->cur.col;
+        int d = entry->lastColumn - entry->cur.col;
         if (d < 0)
             ScrollBar_ScrollDown(entry->bar, Abs(d));
         else if (d > 0)
             ScrollBar_ScrollUp(entry->bar, Abs(d));
-        entry->f338 = entry->cur.col;
+        entry->lastColumn = entry->cur.col;
     }
     if (old != 0 && entry->cur.row == 0)
-        entry->f338 = entry->cur.col;
+        entry->lastColumn = entry->cur.col;
     if (Same(entry->prev, entry->cur))
         Layout_ShowPartNamed(&entry->lay, s_tab_add, 0);
     else

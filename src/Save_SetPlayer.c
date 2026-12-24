@@ -27,7 +27,7 @@ void Save_SetPlayer(int profile)
     }
     g_Save.playerProfile = language;
     int paramIndex = CharaParam_FindIndex(g_Save.playerId);
-    MasterParam_Copy(&g_Save.fCC4, paramIndex);
+    MasterParam_Copy(&g_Save.masterId, paramIndex);
     if (g_Save.equip0Category != -1) {
         Inventory_SetCount(g_Save.equip0Category, g_Save.equip0Id, 1);
     }

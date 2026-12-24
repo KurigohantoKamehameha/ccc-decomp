@@ -1,27 +1,27 @@
 #include "game/gfx_vertex.h"
 struct TextObj {
-    int f0;
-    int f4;
-    float f8;
-    float fC;
-    float f10;
-    float f14;
+    int type;
+    int next;
+    float x;
+    float y;
+    float scaleX;
+    float scaleY;
     int f18;
-    int f1C;
-    int f20;
-    int f24;
-    int f28;
-    int f2C;
-    int f30;
-    int f34;
-    int f38;
-    int f3C;
-    int f40;
-    int *f44;
-    char *f48;
-    struct TexColorVertex *f4C;
-    int f50;
-    int f54;
+    int image;
+    int glyphCount;
+    int wrap;
+    int align;
+    int color;
+    int fadeSpan;
+    int charDelay;
+    int time;
+    int charWidth;
+    int charHeight;
+    int *charTimes;
+    char *text;
+    struct TexColorVertex *vertices;
+    int font;
+    int rubyFont;
 };
 int *GfxCmd_New(int);
 int GfxCmd_Push(struct TextObj *, int, int);
@@ -38,31 +38,31 @@ int Text_DrawFormatted(float x, float y, int w, int h, int speed, int adv, int t
             char buf[4];
             const char *p;
             GfxCmd_Push(o, a7, s5);
-            o->f0 = 4;
-            o->f8 = (float)(int)x;
-            o->fC = (float)(int)y;
-            o->f10 = sx;
-            o->f14 = sy;
-            o->f28 = align;
+            o->type = 4;
+            o->x = (float)(int)x;
+            o->y = (float)(int)y;
+            o->scaleX = sx;
+            o->scaleY = sy;
+            o->align = align;
             o->f18 = f18;
-            o->f1C = f1C;
-            o->f24 = f24;
-            o->f30 = speed;
-            o->f34 = adv;
-            o->f38 = time;
-            o->f2C = color;
-            o->f50 = s4;
-            o->f54 = s3;
-            if (w == -1) o->f3C = 0x10; else o->f3C = w;
-            if (h == -1) o->f40 = 0x18; else o->f40 = h;
-            o->f20 = Text_Parse(str, o->f3C, o->f40, f24, -1, 0, 0, 0, 0, &len, 10);
-            o->f48 = Text_Expand(str, 0, len + 1);
-            o->f4C = sceGuGetMemory(o->f20 * 0x60);
-            o->f44 = (int *)GfxCmd_New(o->f20 * 4);
-            p = o->f48;
+            o->image = f1C;
+            o->wrap = f24;
+            o->fadeSpan = speed;
+            o->charDelay = adv;
+            o->time = time;
+            o->color = color;
+            o->font = s4;
+            o->rubyFont = s3;
+            if (w == -1) o->charWidth = 0x10; else o->charWidth = w;
+            if (h == -1) o->charHeight = 0x18; else o->charHeight = h;
+            o->glyphCount = Text_Parse(str, o->charWidth, o->charHeight, f24, -1, 0, 0, 0, 0, &len, 10);
+            o->text = Text_Expand(str, 0, len + 1);
+            o->vertices = sceGuGetMemory(o->glyphCount * 0x60);
+            o->charTimes = (int *)GfxCmd_New(o->glyphCount * 4);
+            p = o->text;
             {
                 int col = color;
-                int n = o->f20;
+                int n = o->glyphCount;
                 int i = 0;
                 float ratio = (float)(unsigned int)((color >> 24) & 0xFF) / 255.0f;
                 int cur = (color >> 24) & 0xFF;
@@ -70,11 +70,11 @@ int Text_DrawFormatted(float x, float y, int w, int h, int speed, int adv, int t
                 int span = speed;
                 int wait = adv;
                 int at = 0;
-                for (i = 0; i < o->f20 * 4;) {
+                for (i = 0; i < o->glyphCount * 4;) {
                     char c;
                     if (time != -1) {
                         cur = (time - at) * 255 / span;
-                        o->f44[count] = at;
+                        o->charTimes[count] = at;
                         if (time >= at + span) cur = 255;
                         else if (cur < 0) break;
                     }
@@ -87,7 +87,7 @@ int Text_DrawFormatted(float x, float y, int w, int h, int speed, int adv, int t
                         case '#':
                             if (p[1] == 'C') {
                                 if (p[2] == 'D' && p[3] == 'E' && p[4] == 'F') { col = color; p += 5; continue; }
-                                if (!(o->f28 & 0x20)) {
+                                if (!(o->align & 0x20)) {
                                     int r, g, b;
                                     buf[0] = p[2]; buf[1] = p[3]; buf[2] = p[4]; buf[3] = 0;
                                     r = atoi(buf) & 0xFF;
@@ -147,16 +147,16 @@ int Text_DrawFormatted(float x, float y, int w, int h, int speed, int adv, int t
                     }
                     {
                         unsigned int k = ((int)(cur * ratio) & 0xFF) << 24 | (col >> 16 & 0xFF) << 16 | (col >> 8 & 0xFF) << 8 | (col & 0xFF);
-                        o->f4C[i].color = k;
-                        o->f4C[i + 1].color = k;
-                        o->f4C[i + 2].color = k;
-                        o->f4C[i + 3].color = k;
+                        o->vertices[i].color = k;
+                        o->vertices[i + 1].color = k;
+                        o->vertices[i + 2].color = k;
+                        o->vertices[i + 3].color = k;
                     }
                     at += wait;
                     i += 4;
                     count++;
                 }
-                o->f20 = count;
+                o->glyphCount = count;
             }
             return 1;
         }

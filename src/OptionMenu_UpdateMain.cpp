@@ -2,7 +2,7 @@
 #include "game/layout.h"
 extern "C" {
 typedef unsigned char T;
-struct Opt { int f0; unsigned char f4; char p5[3]; int f8; int fC; unsigned char f10; char p11[3]; int f14; unsigned char f18; };
+struct Opt { int messageSpeed; unsigned char voiceEnabled; char p5[3]; int bgmVolume; int voiceVolume; unsigned char cameraReversed; char p11[3]; int difficulty; unsigned char useSavedData; };
 struct S { char p[0xB0]; Layout l1; char pad110[0x74C]; char seq[0x18]; Opt opt; int cursor, helpChars; char q[0x24]; SaveConfig def; SaveConfig cur; };
 extern const char OptionMenu_UpdateClose_method[1];
 int MenuInput_IsCrossPressed(unsigned char); int MenuInput_IsSquarePressed(unsigned char); void OptionMenu_SetState(void *, const char *, int); void OptionMenu_ApplyVolume(S *, SaveConfig *); void OptionConfig_Set(Opt *, int, int, int, int, int, int, int); SaveConfig OptionConfig_ToSaveConfig(Opt *); int MenuInput_SelectUpDown(int *, int, int, T); int MenuInput_SelectLeftRight(int *, int, int, T, T); int MenuInput_SelectLeftRightRepeat(int *, int, int, T); int MenuInput_IsLeftPressed(unsigned char); int MenuInput_IsRightPressed(unsigned char); int MenuInput_IsCirclePressed(int); void Layout_PlayMotion(Layout *, int, int, int); void Se_Play(int); void OptionMenu_SetStageParts(S *);
@@ -48,15 +48,15 @@ extern "C" void OptionMenu_UpdateMain(S *s)
         int prev;
         switch (s->cursor) {
         case 0:
-            Pick(s, &s->opt.f0, 3);
+            Pick(s, &s->opt.messageSpeed, 3);
             break;
         case 1:
-            Toggle(s, s->opt.f4);
+            Toggle(s, s->opt.voiceEnabled);
             break;
         case 2: {
-            prev = s->opt.f8;
-            int r = MenuInput_SelectLeftRightRepeat(&s->opt.f8, 10, 0, 0);
-            if (prev != s->opt.f8) {
+            prev = s->opt.bgmVolume;
+            int r = MenuInput_SelectLeftRightRepeat(&s->opt.bgmVolume, 10, 0, 0);
+            if (prev != s->opt.bgmVolume) {
                 if (r == 3) {
                     Se_Play(10);
                     Layout_PlayMotion(&s->l1, 0, 1, 0);
@@ -73,9 +73,9 @@ extern "C" void OptionMenu_UpdateMain(S *s)
             break;
         }
         case 3: {
-                        prev = s->opt.fC;
-            int r = MenuInput_SelectLeftRightRepeat(&s->opt.fC, 10, 0, 0);
-            if (prev != s->opt.fC) {
+                        prev = s->opt.voiceVolume;
+            int r = MenuInput_SelectLeftRightRepeat(&s->opt.voiceVolume, 10, 0, 0);
+            if (prev != s->opt.voiceVolume) {
                 int up = 0, down = 0;
                 if (r == 3) {
                     down = 1;
@@ -95,13 +95,13 @@ extern "C" void OptionMenu_UpdateMain(S *s)
             break;
         }
         case 4:
-            Toggle(s, s->opt.f10);
+            Toggle(s, s->opt.cameraReversed);
             break;
         case 5:
-            Pick(s, &s->opt.f14, 2);
+            Pick(s, &s->opt.difficulty, 2);
             break;
         case 6:
-            Toggle(s, s->opt.f18);
+            Toggle(s, s->opt.useSavedData);
             break;
         case 7:
             if (MenuInput_IsCirclePressed(-1)) {

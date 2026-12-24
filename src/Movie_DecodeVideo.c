@@ -1,7 +1,7 @@
 #include "game/movie_time.h"
 
-typedef struct Au { int f0; int f4; } Au;
-typedef struct Stream { void *f0; Au *au; } Stream;
+typedef struct Au { int f0; int pts; } Au;
+typedef struct Stream { void *stream; Au *au; } Stream;
 
 typedef struct Detail { int f0; int f4; int w; int h; int f10[12]; } Detail;
 extern int g_MovieDecodeTarget;
@@ -25,7 +25,7 @@ int Movie_DecodeVideo(void *mpeg, Stream *st, MovieTime *c)
     int r;
     if (MovieVideo_GetFreeCount(c->video) == 0) {
         r = 1;
-    } else if ((r = sceMpegGetAvcAu(mpeg, st->f0, st->au, &attr)) == 0) {
+    } else if ((r = sceMpegGetAvcAu(mpeg, st->stream, st->au, &attr)) == 0) {
         MovieVideo_GetWriteBuffer(c->video, &buf);
         g_MovieDecodeTarget = buf;
         r = sceMpegAvcDecodeYCbCr(mpeg, st->au, &g_MovieDecodeTarget, &init);
@@ -36,7 +36,7 @@ int Movie_DecodeVideo(void *mpeg, Stream *st, MovieTime *c)
                     goto end;
             }
             MovieVideo_SetWindow(c->video, d.w, d.h);
-            MovieTime_Push(c, st->au->f4);
+            MovieTime_Push(c, st->au->pts);
             r = 0;
             if (init == 1) {
                 MovieTime_Pop(c, &x);

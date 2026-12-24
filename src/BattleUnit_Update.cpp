@@ -3,8 +3,8 @@
 #include "game/layout.h"
 
 extern "C" {
-struct Model { int f0; char p4[0x140]; unsigned char f144; char p145[0x16C7]; };
-struct Base { char p0[0x3F0]; int m0; char p3F4[0x140]; unsigned char f534; char p535[0x16CF]; virtual void Tick(); };
+struct Model { int flags; char p4[0x140]; unsigned char alpha; char p145[0x16C7]; };
+struct Base { char p0[0x3F0]; int model; char p3F4[0x140]; unsigned char alpha; char p535[0x16CF]; virtual void Tick(); };
 struct __attribute__((aligned(16))) V4 { float x, y, z, w; V4() {} V4(float f) : x(f), y(f), z(f), w(f) {} };
 
 extern char s_e_shi_M[1], s_e_shi_M_IES_CULL_NONE[1];
@@ -42,13 +42,13 @@ void BattleUnit_Update(BattleUnit *unit)
             float t = 1.0f;
             if (unit->fadeFrames == 0) {
                 if (unit->fadeFlags & 1) {
-                    Model *m = (Model *)&((Base *)unit->actor)->m0;
-                    m->f144 = 0xFF;
-                    m->f0 |= 0x40;
+                    Model *m = (Model *)&((Base *)unit->actor)->model;
+                    m->alpha = 0xFF;
+                    m->flags |= 0x40;
                 } else if (unit->fadeFlags & 2) {
-                    Model *m = (Model *)&((Base *)unit->actor)->m0;
-                    m->f144 = 0;
-                    m->f0 |= 0x40;
+                    Model *m = (Model *)&((Base *)unit->actor)->model;
+                    m->alpha = 0;
+                    m->flags |= 0x40;
                 }
                 unit->fadeFlags = 0;
             } else {
@@ -59,9 +59,9 @@ void BattleUnit_Update(BattleUnit *unit)
                     t = Lerp(1.0f, 0.0f, k);
                 switch (unit->fadeKind) {
                 case 0:
-                    Model *m = (Model *)&((Base *)unit->actor)->m0;
-                    m->f144 = (int)(t * 255.0f);
-                    m->f0 |= 0x40;
+                    Model *m = (Model *)&((Base *)unit->actor)->model;
+                    m->alpha = (int)(t * 255.0f);
+                    m->flags |= 0x40;
                     break;
                 case 1:
                     unsigned char c = (int)(t * 255.0f);
@@ -71,8 +71,8 @@ void BattleUnit_Update(BattleUnit *unit)
                     case 0x95:
                     case 0x96:
                     case 0x97:
-                        Model_SetMaterialAlphaByName(&((Base *)unit->actor)->m0, s_e_shi_M, c);
-                        Model_SetMaterialAlphaByName(&((Base *)unit->actor)->m0, s_e_shi_M_IES_CULL_NONE, c);
+                        Model_SetMaterialAlphaByName(&((Base *)unit->actor)->model, s_e_shi_M, c);
+                        Model_SetMaterialAlphaByName(&((Base *)unit->actor)->model, s_e_shi_M_IES_CULL_NONE, c);
                     }
                     break;
                 }
@@ -96,7 +96,7 @@ void BattleUnit_Update(BattleUnit *unit)
         BattleProp_Update();
         if (unit->kind == 0x28) {
             Mat4A m;
-            Model_GetWorldMatrixById(&((Base *)unit->actor)->m0, 0x3E7, &m);
+            Model_GetWorldMatrixById(&((Base *)unit->actor)->model, 0x3E7, &m);
             Mat4A o;
             Mat4_Set(&o, m.m[0], m.m[1], m.m[2], m.m[3], m.m[4], m.m[5], m.m[6], m.m[7], m.m[8], m.m[9], m.m[10], m.m[11], m.m[12], m.m[13], m.m[14], m.m[15]);
             V4 v(10.0f);

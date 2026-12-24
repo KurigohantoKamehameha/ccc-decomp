@@ -5,7 +5,7 @@ extern "C" {
 struct F2 { float x, y; void Set(float a, float b) { x = a; y = b; } };
 struct P2 { int x, y; };
 struct Ent { int a, b, id; };
-struct S { char p[0x44]; void *vt; int files[6]; char lay[0x60]; char fC0[0x130]; char f1F0[0x90]; char f280[0xC]; char kanjiTable[0xC]; int f298, kanjiScroll, kanjiKey, strings; char seq[0x14]; NameRequest req; int pad2E8[2]; F2 cursorOffset; int f2F8[2]; F2 f300; int f308[2]; P2 cursor, prevCursor, savedCursor; int f328, f32C, f330, error, f338, tableMode; unsigned char f340, tableOpen, f342; };
+struct S { char p[0x44]; void *vt; int files[6]; char lay[0x60]; char dialog[0x130]; char scrollBar[0x90]; char text[0xC]; char kanjiTable[0xC]; int kanjiRow, kanjiScroll, kanjiKey, strings; char seq[0x14]; NameRequest req; int pad2E8[2]; F2 cursorOffset; int f2F8[2]; F2 f300; int f308[2]; P2 cursor, prevCursor, savedCursor; int familyCursor, givenCursor, nickCursor, error, f338, tableMode; unsigned char edited, tableOpen, scrollLocked; };
 extern char NameEntry_vtable[1]; extern void *g_TaskList; extern int g_PartPulse; extern const char s_select_base_add[1], NameEntry_UpdateOpen_method[1]; extern const Ent g_NameEntryTable[70]; extern const char *g_NameEntryBlankChar; extern const char g_NameEntryScrollBarPos[1];
 void List_Init(void *, int); void NameEntryRes_Ctor(void *); void Layout_Init(void *); void PopupDialog_Ctor(void *); void ScrollBar_Ctor(void *); void FileBuf_Ctor(void *); void CharTable_Ctor(void *); void NameEntryState_Ctor(void *); void NameEntry_LoadAssets(S *); void List_PushBack(void *, S *); void Task_SetPriority(S *, int);
 void Layout_Setup(void *, int, int, int, int, int); void Layout_SetPartFlagsNamed(void *, const char *, int); void Layout_SetPartPulseStepNamed(void *, const char *, int); void FileRef_Set(void *, int, int); void CharTable_Init(void *, int); char *Chunk_Find(void *, int); unsigned int strlen(const char *); int Table_NewRowOrFail(void *, int, int); void CharTable_Set(void *, char **, int, int); void *memcpy(void *, const void *, unsigned int);
@@ -20,11 +20,11 @@ extern "C" S *NameEntry_Init(S *s)
     s->vt = NameEntry_vtable;
     NameEntryRes_Ctor(s->files);
     Layout_Init(s->lay);
-    PopupDialog_Ctor(s->fC0);
-    ScrollBar_Ctor(s->f1F0);
-    FileBuf_Ctor(s->f280);
+    PopupDialog_Ctor(s->dialog);
+    ScrollBar_Ctor(s->scrollBar);
+    FileBuf_Ctor(s->text);
     CharTable_Ctor(s->kanjiTable);
-    s->f298 = -1;
+    s->kanjiRow = -1;
     s->kanjiScroll = 0;
     s->kanjiKey = 0;
     s->strings = 0;
@@ -34,15 +34,15 @@ extern "C" S *NameEntry_Init(S *s)
 P2 z0, z1, z2; P2 *q0 = &z0, *q1 = &z1, *q2 = &z2; { int a = 0; int b = 0; s->cursor.x = a; s->cursor.y = b; }
 { int a = 0; int b = 0; s->prevCursor.x = a; s->prevCursor.y = b; }
 { int a = 0; int b = 0; s->savedCursor.x = a; s->savedCursor.y = b; }
-    s->f328 = 0;
-    s->f32C = 0;
-    s->f330 = 0;
+    s->familyCursor = 0;
+    s->givenCursor = 0;
+    s->nickCursor = 0;
     s->error = 0;
     s->f338 = 0;
     s->tableMode = 0;
-    s->f340 = 0;
+    s->edited = 0;
     s->tableOpen = 0;
-    s->f342 = 0;
+    s->scrollLocked = 0;
     NameEntry_LoadAssets(s);
     List_PushBack(g_TaskList, s);
     Task_SetPriority(s, 7);
@@ -50,10 +50,10 @@ P2 z0, z1, z2; P2 *q0 = &z0, *q1 = &z1, *q2 = &z2; { int a = 0; int b = 0; s->cu
     Layout_SetPartFlagsNamed(s->lay, s_select_base_add, g_PartPulse);
     Layout_SetPartPulseStepNamed(s->lay, s_select_base_add, 0x20);
     s->strings = s->files[0];
-    FileRef_Set(s->f280, s->files[1], s->files[2]);
+    FileRef_Set(s->text, s->files[1], s->files[2]);
     CharTable_Init(s->kanjiTable, 70);
     for (unsigned int i = 0; i < 70; i++) {
-        char *text = Chunk_Find(s->f280, g_NameEntryTable[i].id);
+        char *text = Chunk_Find(s->text, g_NameEntryTable[i].id);
         if (text) {
             int len = strlen(text);
             if (len >= 3) {
@@ -83,9 +83,9 @@ if (Table_NewRowOrFail(s->kanjiTable, i, count) == 1) {
         memcpy(&r.nick[i * 2], g_NameEntryBlankChar, 2);
     }
     NameEntry_SetParam(s->seq, &r);
-    ScrollBar_SetupEx(s->f1F0, 101.0f, 0.0f, 0xFFB2E463, 0.0f, 0xFF323800, 0, 8);
-    ScrollBar_SetPos(s->f1F0, g_NameEntryScrollBarPos);
-    ScrollBar_SetAdditive(s->f1F0);
+    ScrollBar_SetupEx(s->scrollBar, 101.0f, 0.0f, 0xFFB2E463, 0.0f, 0xFF323800, 0, 8);
+    ScrollBar_SetPos(s->scrollBar, g_NameEntryScrollBarPos);
+    ScrollBar_SetAdditive(s->scrollBar);
     NameEntry_SetState(s->seq, NameEntry_UpdateOpen_method, 0);
     return s;
 }

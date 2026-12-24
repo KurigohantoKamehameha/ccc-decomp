@@ -22,7 +22,7 @@ extern "C" ActorMotion *LookAt_Ctor(ActorMotion *motion)
     LookTurn_Ctor(&motion->x);
     LookTurn_Ctor(&motion->y);
     LookTurn_Ctor(&motion->z);
-    Mat4 *a = &motion->fD0;
+    Mat4 *a = &motion->headBone;
     ClearXYZ(&motion->ownerPos);
     ClearXYZ(&motion->ownerRot);
     ClearXYZ(&motion->fC0);
@@ -30,9 +30,9 @@ extern "C" ActorMotion *LookAt_Ctor(ActorMotion *motion)
     ClearXYZ(&motion->position);
     ClearXYZ(&motion->rotation);
     ClearXYZ(&motion->targetPoint);
-    Mat4 *b = &motion->f110;
-    Mat4 *c = &motion->f150;
-    Mat4 *d = &motion->f190;
+    Mat4 *b = &motion->bone2;
+    Mat4 *c = &motion->bone3;
+    Mat4 *d = &motion->headMatrix;
     ClearXYZ(&motion->target);
     motion->state = -1;
     motion->savedState = -1;

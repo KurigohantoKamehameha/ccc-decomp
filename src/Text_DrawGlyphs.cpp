@@ -7,28 +7,28 @@ struct Font {
 };
 
 struct TextObj {
-    int f0;
-    int f4;
-    float f8;
-    float fC;
-    float f10;
-    float f14;
+    int type;
+    int next;
+    float x;
+    float y;
+    float scaleX;
+    float scaleY;
     int f18;
-    int f1C;
-    int f20;
-    int f24;
-    int f28;
-    int f2C;
-    int f30;
-    int f34;
-    int f38;
-    int f3C;
-    int f40;
-    int *f44;
-    char *f48;
-    struct TexColorVertex *f4C;
-    struct Font *f50;
-    struct Font *f54;
+    int image;
+    int glyphCount;
+    int wrap;
+    int align;
+    int color;
+    int fadeSpan;
+    int charDelay;
+    int time;
+    int charWidth;
+    int charHeight;
+    int *charTimes;
+    char *text;
+    struct TexColorVertex *vertices;
+    struct Font *font;
+    struct Font *rubyFont;
 };
 extern int g_TextCharIndex;
 extern int D_08A29794;
@@ -48,8 +48,8 @@ void *Gfx_UseTexture(unsigned int);
 void sceGuDrawArray(int, int, int, const void *, const void *);
 #define SJIS(c) (((c) >= 0x81 && (c) < 0xA0) || ((c) >= 0xE0 && (c) < 0xFD))
 #define CENTER(line) \
-    if (o->f28 & 2) { \
-        Text_Parse(o->f48, o->f3C, o->f40, o->f24, line, &width, 0, 0, 0, 0, 10); \
+    if (o->align & 2) { \
+        Text_Parse(o->text, o->charWidth, o->charHeight, o->wrap, line, &width, 0, 0, 0, 0, 10); \
         width >>= 1; \
         x -= (float)width; \
     }
@@ -69,47 +69,47 @@ int Text_DrawGlyphs(struct TextObj *o) {
     float x, y;
     int icon, col, drawn, i;
     D_08A29798 = D_08A29794;
-    img = TexBank_GetImage(o->f1C);
-    tex = TexBank_Get(o->f1C >> 16);
+    img = TexBank_GetImage(o->image);
+    tex = TexBank_Get(o->image >> 16);
     if (!tex || !img) return 0;
     Gfx_BindTexture(img, o->f18, -1);
-    p = o->f48;
+    p = o->text;
     line = 0;
-    bank = o->f1C >> 16;
+    bank = o->image >> 16;
     if (bank == 0) {
         font = &g_GlyphMap0;
         cols = img->width / font->w;
         total = img->height / font->h * cols;
-        bw = (int)((float)(font->w - 1) * o->f10);
-        bh = (int)((float)(font->h >> 1) * o->f14);
+        bw = (int)((float)(font->w - 1) * o->scaleX);
+        bh = (int)((float)(font->h >> 1) * o->scaleY);
     } else {
-        font = o->f50;
+        font = o->font;
         if (!font) font = &g_GlyphMap1;
         cols = img->width / font->w;
         total = img->height / font->h * cols;
-        bw = (int)((float)(font->w - 1) * o->f10);
-        bh = (int)((float)(font->h >> 1) * o->f14);
+        bw = (int)((float)(font->w - 1) * o->scaleX);
+        bh = (int)((float)(font->h >> 1) * o->scaleY);
     }
     cw = bw;
     ch = bh;
-    rfont = o->f54;
+    rfont = o->rubyFont;
     if (!rfont) rfont = &g_GlyphMap2;
     img = TexBank_GetImage((bank + 1) << 16);
     if (!img) return 0;
     rcols = img->width / rfont->w;
     rrows = img->height / rfont->h;
     rtotal = img->height / rfont->h * rcols;
-    y = o->fC;
-    if (o->f28 & 4) {
-        Text_Parse(o->f48, o->f3C, o->f40, o->f24, -1, 0, &lines, 0, 0, 0, 10);
+    y = o->y;
+    if (o->align & 4) {
+        Text_Parse(o->text, o->charWidth, o->charHeight, o->wrap, -1, 0, &lines, 0, 0, 0, 10);
         if (lines) {
             { int size = ch * 2; lines = lines * size; }
             y -= (float)(lines >> 1);
         }
     }
-    x = o->f8;
+    x = o->x;
     CENTER(0)
-    if (o->f10 != 1.0f || o->f14 != 1.0f) sceGuTexFilter(1, 1);
+    if (o->scaleX != 1.0f || o->scaleY != 1.0f) sceGuTexFilter(1, 1);
     g_TextCharIndex = 0;
     icon = -1;
 w = cw; h = ch;
@@ -177,7 +177,7 @@ w = cw; h = ch;
                             span += unit;
                         }
                     }
-                    if (!(o->f28 & 0x40)) Text_DrawFontGlyphs(o, rfont, rcols, rrows, rtotal, ruby, p - 1, n, rx, ry - (float)ch - 10.0f, drawn, span);
+                    if (!(o->align & 0x40)) Text_DrawFontGlyphs(o, rfont, rcols, rrows, rtotal, ruby, p - 1, n, rx, ry - (float)ch - 10.0f, drawn, span);
                     p = next;
                     ruby = 0;
                     draw = 0;
@@ -190,7 +190,7 @@ w = cw; h = ch;
                     p += 9;
                     draw = 0;
                 } else {
-                    if (!(o->f28 & 0x20)) {
+                    if (!(o->align & 0x20)) {
                         char num[4];
                         int r, g, b;
                         num[0] = p[2]; num[1] = p[3]; num[2] = p[4]; num[3] = 0;
@@ -229,8 +229,8 @@ w = cw; h = ch;
         case '\n':
         case '\r':
             line++;
-            y += (float)o->f40;
-            x = o->f8;
+            y += (float)o->charHeight;
+            x = o->x;
             CENTER(line)
             col = 0;
             if (p[1] == 0xD) p++;
@@ -240,7 +240,7 @@ w = cw; h = ch;
         case ' ':
             if (ruby) { p++; continue; }
             col++;
-            if (o->f28 & 0x10) x += 10.0f; else x += (float)o->f3C;
+            if (o->align & 0x10) x += 10.0f; else x += (float)o->charWidth;
             p++;
             draw = 0;
             break;
@@ -254,73 +254,73 @@ w = cw; h = ch;
 int c = (unsigned char)*p; code = c << 8; if (SJIS(c)) { code |= (unsigned char)p[1]; code = GlyphMap_FindIndex(font, code); } else { short k = code; code = GlyphMap_FindIndex(font, k); }
             }
             if (code != -1) {
-                if (drawn >= o->f20) break;
-                int page = code / total; if (Gfx_UseTexture(o->f1C >> 16 << 16 | page)) {
+                if (drawn >= o->glyphCount) break;
+                int page = code / total; if (Gfx_UseTexture(o->image >> 16 << 16 | page)) {
                     int cell = code % total;
                     int cx = cell % cols;
                     int cy = cell / cols;
                     int u = cx * font->w;
                     int v = cy * font->h;
-                    o->f4C[i].x = 0.0f;
-                    o->f4C[i].y = (float)-ch;
-                    o->f4C[i].z = 0.0f;
-                    o->f4C[i].x += x;
-                    o->f4C[i].y += y;
-                    o->f4C[i + 1].x = (float)cw;
-                    o->f4C[i + 1].y = (float)-ch;
-                    o->f4C[i + 1].z = 0.0f;
-                    o->f4C[i + 1].x += x;
-                    o->f4C[i + 1].y += y;
-                    o->f4C[i + 2].x = 0.0f;
-                    o->f4C[i + 2].y = (float)ch;
-                    o->f4C[i + 2].y -= 1.0f;
-                    o->f4C[i + 2].z = 0.0f;
-                    o->f4C[i + 2].x += x;
-                    o->f4C[i + 2].y += y;
-                    o->f4C[i + 3].x = (float)cw;
-                    o->f4C[i + 3].y = (float)ch;
-                    o->f4C[i + 3].y -= 1.0f;
-                    o->f4C[i + 3].z = 0.0f;
-                    o->f4C[i + 3].x += x;
-                    o->f4C[i + 3].y += y;
-                    o->f4C[i].u = (float)u;
-                    o->f4C[i].v = (float)v;
-                    o->f4C[i + 1].u = (float)(u + font->w - 1);
-                    o->f4C[i + 1].v = (float)v;
-                    o->f4C[i + 2].u = (float)u;
-                    o->f4C[i + 2].v = (float)(v + font->h - 1);
-                    o->f4C[i + 3].u = (float)(u + font->w - 1);
-                    o->f4C[i + 3].v = (float)(v + font->h - 1);
-                    sceGuDrawArray(4, 0x80019F, 4, 0, &o->f4C[i]);
+                    o->vertices[i].x = 0.0f;
+                    o->vertices[i].y = (float)-ch;
+                    o->vertices[i].z = 0.0f;
+                    o->vertices[i].x += x;
+                    o->vertices[i].y += y;
+                    o->vertices[i + 1].x = (float)cw;
+                    o->vertices[i + 1].y = (float)-ch;
+                    o->vertices[i + 1].z = 0.0f;
+                    o->vertices[i + 1].x += x;
+                    o->vertices[i + 1].y += y;
+                    o->vertices[i + 2].x = 0.0f;
+                    o->vertices[i + 2].y = (float)ch;
+                    o->vertices[i + 2].y -= 1.0f;
+                    o->vertices[i + 2].z = 0.0f;
+                    o->vertices[i + 2].x += x;
+                    o->vertices[i + 2].y += y;
+                    o->vertices[i + 3].x = (float)cw;
+                    o->vertices[i + 3].y = (float)ch;
+                    o->vertices[i + 3].y -= 1.0f;
+                    o->vertices[i + 3].z = 0.0f;
+                    o->vertices[i + 3].x += x;
+                    o->vertices[i + 3].y += y;
+                    o->vertices[i].u = (float)u;
+                    o->vertices[i].v = (float)v;
+                    o->vertices[i + 1].u = (float)(u + font->w - 1);
+                    o->vertices[i + 1].v = (float)v;
+                    o->vertices[i + 2].u = (float)u;
+                    o->vertices[i + 2].v = (float)(v + font->h - 1);
+                    o->vertices[i + 3].u = (float)(u + font->w - 1);
+                    o->vertices[i + 3].v = (float)(v + font->h - 1);
+                    sceGuDrawArray(4, 0x80019F, 4, 0, &o->vertices[i]);
                 }
             }
             drawn++;
             if (icon != -1) {
                 p += 5;
                 icon = -1;
-                x += (float)o->f3C;
+                x += (float)o->charWidth;
             } else {
                 int c = (unsigned char)*p;
                 if (SJIS(c)) {
-                    x += (float)o->f3C;
+                    x += (float)o->charWidth;
                     p += 2;
                 } else {
                     p++;
-                    { int step = 10; if (!(o->f28 & 0x10)) step = o->f3C; x += (float)step; }
+                    { int step = 10; if (!(o->align & 0x10)) step = o->charWidth; x += (float)step; }
                 }
             }
             col++;
             i += 4;
         }
-        if (o->f24 == col) {
+        if (o->wrap == col) {
             line++;
-            y += (float)o->f40;
-            x = o->f8;
+            y += (float)o->charHeight;
+            x = o->x;
             col = 0;
             CENTER(line)
         }
     }
-    if (o->f10 != 1.0f || o->f14 != 1.0f) sceGuTexFilter(0, 0);
+    if (o->scaleX != 1.0f || o->scaleY != 1.0f) sceGuTexFilter(0, 0);
     return 1;
 }
 }

@@ -9,9 +9,9 @@ void Osioki_StartMode(Osioki *osioki, int kind, int modeStep, int b, int c)
 {
     if (!Osioki_IsValidMode(kind)) return;
     OsiokiParams info = osioki->params;
-    if (!info.f8) return;
+    if (!info.ready) return;
     info.cursor = 0;
-    info.f8 = 0;
+    info.ready = 0;
     char *seq = ((char *)&osioki->state);
     Osioki_SetParam(seq, &info);
     Osioki_SetPhase(seq, 0);

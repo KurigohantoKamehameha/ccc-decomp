@@ -24,8 +24,8 @@ extern "C" void BattleHud_DrawLog(BattleHud *hud)
     A2 sc; Color c; Color c0, c1;
     if (hud->logId != -1) {
         int tex = -1;
-        if (hud->f88C >= 7) tex = 0x1F400C3;
-        else if (hud->f88C > 0) tex = hud->f88C + 0x1F4003D;
+        if (hud->logLevel >= 7) tex = 0x1F400C3;
+        else if (hud->logLevel > 0) tex = hud->logLevel + 0x1F4003D;
         int alpha = g_BattleLogAlpha[hud->logFrame];
         float k = g_BattleLogScale[hud->logFrame];
         int p = Layout_FindPart(hud, s_act_no_00);

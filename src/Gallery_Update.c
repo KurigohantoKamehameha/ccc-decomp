@@ -14,8 +14,8 @@ void Gallery_Update(GalleryScreen *screen)
     layout = &screen->layout;
     Layout_Update(layout);
     data = &screen->params;
-    float x = (float)data->f0;
-    float y = (float)data->f4;
+    float x = (float)data->column;
+    float y = (float)data->row;
     float px = x * 126.0f; float py = y * 74.0f;
     position[0] = px;
     position[1] = py;

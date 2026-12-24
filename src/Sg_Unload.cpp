@@ -1,6 +1,6 @@
 #include "game/layout.h"
 #include "game/sg.h"
-struct Res { int f0, f4, f8, fC, f10, f14; int ids[5]; int slots[5]; };
+struct Res { int general, generalSize, records, recordsSize, extra, extraSize; int ids[5]; int slots[5]; };
 
 extern "C" {
 extern Res g_SgFiles;
@@ -17,14 +17,14 @@ void Sg_Unload(Sg *sg)
     Layout_Release(&sg->layout110);
     Layout_Release(&sg->layoutB0);
     Layout_Release(&sg->layout);
-    File_Free(g_SgFiles.f8);
+    File_Free(g_SgFiles.records);
     FileRef_Free(&g_SgFiles);
-    g_SgFiles.f0 = 0;
-    g_SgFiles.f4 = 0;
-    g_SgFiles.f8 = 0;
-    g_SgFiles.fC = 0;
-    g_SgFiles.f10 = 0;
-    g_SgFiles.f14 = 0;
+    g_SgFiles.general = 0;
+    g_SgFiles.generalSize = 0;
+    g_SgFiles.records = 0;
+    g_SgFiles.recordsSize = 0;
+    g_SgFiles.extra = 0;
+    g_SgFiles.extraSize = 0;
     for (unsigned int i = 0; i < 5; i++)
         g_SgFiles.ids[i] = 0;
     for (unsigned int i = 0; i < 5; i++)

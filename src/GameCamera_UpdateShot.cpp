@@ -28,7 +28,7 @@ inline float LenQ(const V &d) { float x = d.x * d.x, y = d.y * d.y, z = d.z * d.
 inline V Dir(const V &a, const V &b) { V d = a - b; return Nrm(d); }
 inline float Len(const V &d) { return Vfpu_Sqrtf(d.x * d.x + d.y * d.y + d.z * d.z); }
 
-struct Cam { char p00[0x70]; V f70, f80; char p90[0x2A0]; V target, eye; char p350[0xA4]; int shotId; char p3F8[0x18]; int shotFrame; char p414[0xC]; V f420, f430; char p440[8]; int blendShots[8]; float blendRates[8]; void PutAt(V *r) const { r->x = target.x; r->y = target.y; r->z = target.z; } };
+struct Cam { char p00[0x70]; V viewEye, viewTarget; char p90[0x2A0]; V target, eye; char p350[0xA4]; int shotId; char p3F8[0x18]; int shotFrame; char p414[0xC]; V f420, f430; char p440[8]; int blendShots[8]; float blendRates[8]; void PutAt(V *r) const { r->x = target.x; r->y = target.y; r->z = target.z; } };
 extern "C" { int GameCamera_PlaceForShot(Cam *, V *, V *, BattleCameraShot *); }
 inline void EaseA(float &r, const int &mode, int d, int tot, const float &a, const float &b)
 {
@@ -48,7 +48,7 @@ inline void EaseB(float &r, const int &mode, int d, int tot, float a, const floa
     case 2: r = a + (b - a) * (float)((d - 1) * d / 2) / (float)((tot - 1) * tot / 2); break;
     }
 }
-inline void Mix(Cam *s, V &p, V &q, V &n, float k, int m) { if (m) { p = s->f70 + (p - s->f70) * k; q = s->f80 + (q - s->f80) * k; } else { Add3(n, s->f70, (p - s->f70) * k); p = n; Add3(n, s->f80, (q - s->f80) * k); q = n; } }
+inline void Mix(Cam *s, V &p, V &q, V &n, float k, int m) { if (m) { p = s->viewEye + (p - s->viewEye) * k; q = s->viewTarget + (q - s->viewTarget) * k; } else { Add3(n, s->viewEye, (p - s->viewEye) * k); p = n; Add3(n, s->viewTarget, (q - s->viewTarget) * k); q = n; } }
 inline void AddS(V &o, const V &a, const V &b) { V r; const V *p = &a; Vfpu_Vec3Add(&r, p, &b); Copy(o, r); }
 inline void AddT(V &o, const V &a, const V &b) { V r; const V *p = &a, *q = &b; Vfpu_Vec3Add(&r, p, q); Copy(o, r); }
 inline void AddU(V &o, const V &a, const V &b) { V r; const V *q = &b, *p = &a; V *z = &r; Vfpu_Vec3Add(z, p, q); Copy(o, r); }
@@ -87,7 +87,7 @@ extern "C" void GameCamera_UpdateShot(Cam *cam)
         if (go && GameCamera_PlaceForShot(cam, &p, &q, &e)) {
             cam->f420 = p; cam->f430 = q;
             if (e.kind != 0 && e.kind != 2 && e.kind != 4) {
-                if (go) { Add3(n, cam->f70, (p - cam->f70) * k); p = n; Add3(n, cam->f80, (q - cam->f80) * k); q = n; } else { p = cam->f70 + (p - cam->f70) * k; q = cam->f80 + (q - cam->f80) * k; }
+                if (go) { Add3(n, cam->viewEye, (p - cam->viewEye) * k); p = n; Add3(n, cam->viewTarget, (q - cam->viewTarget) * k); q = n; } else { p = cam->viewEye + (p - cam->viewEye) * k; q = cam->viewTarget + (q - cam->viewTarget) * k; }
             }
         }
     }

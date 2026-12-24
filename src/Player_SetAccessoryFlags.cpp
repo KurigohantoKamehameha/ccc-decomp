@@ -10,5 +10,5 @@ extern "C" void Player_SetAccessoryFlags(int accessoryFlags, int p1)
         Actor_SetAccessoryFlags(result, accessoryFlags, p1);
     }
     g_Save.accessoryFlags = accessoryFlags;
-    g_Save.f22 = p1;
+    g_Save.accessoryFlags2 = p1;
 }

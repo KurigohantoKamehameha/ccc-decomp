@@ -1,7 +1,7 @@
 #include "game/layout.h"
 #include "game/battle_hud.h"
 
-struct Pad { int f[21]; int f54; bool Hit() const { return f54 == 0; } };
+struct Pad { int f[21]; int pressed9; bool Hit() const { return pressed9 == 0; } };
 extern "C" {
 extern Pad g_Pad;
 extern void *g_Sound;

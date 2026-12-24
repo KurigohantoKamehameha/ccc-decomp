@@ -24,13 +24,13 @@ struct Side
 {
     int hand[6];
     char p18[0x18];
-    bool f30[6];
+    bool used[6];
     char p36[6];
-    bool f3C[6];
+    bool paralyzed[6];
     char p42[6];
-    int f48;
+    int pickedCmd;
     char p4C[0xAC];
-    int fF8;
+    int supportAction;
     Act act;
 };
 struct Unit
@@ -57,10 +57,10 @@ struct Battle
 struct S
 {
     char p0[0x7CC];
-    bool blinkOn, f7CD;
+    bool blinkOn, blinkOn1;
     char p7CE[6];
     float blinkTimer;
-    Osc f7D8;
+    Osc blinkTimer1;
     char p7DC[0xC];
     int lastActionIdx, supportFlags;
     char p7F0[0x2C];
@@ -96,8 +96,8 @@ Color BattleHud_GetCmdColor(void *, int, int);
 void Layout_SetPartColorNamed(void *, const char *, Color);
 }
 inline int IH(const Side *p, int k, int i) { return p[k].hand[i]; }
-inline bool II(const Side *p, int k, int i) { return p[k].f30[i]; }
-inline bool IU(const Side *p, int k, int i) { return p[k].f3C[i]; }
+inline bool II(const Side *p, int k, int i) { return p[k].used[i]; }
+inline bool IU(const Side *p, int k, int i) { return p[k].paralyzed[i]; }
 inline int TyP(const Act *a) { return a->type; }
 inline Act Vp(const Act *a) { return *a; }
 extern "C" void BattleHud_DrawCmdPanel(S *hud)
@@ -117,7 +117,7 @@ extern "C" void BattleHud_DrawCmdPanel(S *hud)
     for (int i = 0; i < 3; i++) {
         bool on = false, fl = false;
         if (i == 0) {
-            on = side[0].f48 == 1;
+            on = side[0].pickedCmd == 1;
             if (unit) {
                 fl = unit->Is(2);
                 Layout_ShowPartNamed(hud, s_seal_01_01, fl);
@@ -134,7 +134,7 @@ extern "C" void BattleHud_DrawCmdPanel(S *hud)
                 }
             }
         } else if (i == 1) {
-            on = side[0].f48 == 2;
+            on = side[0].pickedCmd == 2;
             if (unit) {
                 fl = unit->Is(1);
                 Layout_ShowPartNamed(hud, s_seal_01_02, fl);
@@ -151,7 +151,7 @@ extern "C" void BattleHud_DrawCmdPanel(S *hud)
                 }
             }
         } else if (i == 2) {
-            on = side[0].f48 == 3;
+            on = side[0].pickedCmd == 3;
             if (unit) {
                 fl = unit->Is(4);
                 Layout_ShowPartNamed(hud, s_seal_01_00, fl);
@@ -169,7 +169,7 @@ extern "C" void BattleHud_DrawCmdPanel(S *hud)
             }
         }
         if (on) {
-            int al = hud->f7D8.Val(hud->f7CD, 0.0f, 255.0f);
+            int al = hud->blinkTimer1.Val(hud->blinkOn1, 0.0f, 255.0f);
             if (fl) BattleHud_DrawSprite(base.x, base.y, 1.0f, 1.0f, 0.0f, al << 24 | 0xFF5D9C, 0x100, 0, 0x1F4006A, 0, 12, true, true);
             else BattleHud_DrawSprite(base.x, base.y, 1.0f, 1.0f, 0.0f, al << 24 | 0x9196FF, 0x100, 0, 0x1F4006A, 0, 12, true, true);
         }
@@ -201,7 +201,7 @@ extern "C" void BattleHud_DrawCmdPanel(S *hud)
             hit[k] = false;
             miss[k] = false;
             ex = Battle_HasExtraSkillAt(b, n);
-            if (sd[k].fF8 == n) {
+            if (sd[k].supportAction == n) {
                 q = &b->RA(k);
                 int ty = TyP(q);
                 Act act = Vp(q);

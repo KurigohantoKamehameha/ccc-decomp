@@ -7,8 +7,8 @@
 #include "game/file_ref.h"
 
 typedef struct GalleryScreenParams {
-    int f0;
-    int f4;
+    int column;
+    int row;
     int image;
     int motion;
     int option;
@@ -18,7 +18,7 @@ typedef struct GalleryScreenParams {
     unsigned char variant;
 #ifdef __cplusplus
     GalleryScreenParams() {}
-    GalleryScreenParams(const GalleryScreenParams &o) { f0 = o.f0; f4 = o.f4; image = o.image; motion = o.motion; option = o.option; index = o.index; voice = o.voice; active = o.active; variant = o.variant; }
+    GalleryScreenParams(const GalleryScreenParams &o) { column = o.column; row = o.row; image = o.image; motion = o.motion; option = o.option; index = o.index; voice = o.voice; active = o.active; variant = o.variant; }
 #endif
 } GalleryScreenParams;
 

@@ -6,9 +6,9 @@ struct __attribute__((aligned(16))) V { float x, y; V() {} V(float a, float b) {
 struct Uc { unsigned char v; Uc() {} Uc(const Uc &o) { v = o.v; } };
 struct Req { int v0, v1, v2, v3, v4, v5, v6, v7, v8, v9; signed char list[0x30]; unsigned char c0, c1, c2, c3; Uc c4; };
 struct Surf { char p[0x34]; int flags; char q[0x18]; };
-struct Item { int a, b; char name[0x54]; int f5C, f60; };
+struct Item { int a, b; char name[0x54]; int buyPrice, sellPrice; };
 struct Scroll { int a, b, c; };
-struct S { char p[0xE0]; char dialog[0x100]; int f1E0; char q0[0x2C]; Scroll f210; char q1[0xC]; char f228[0x78]; char lay[0x1F0]; Surf a490[7], a6C0[7], a8F0[7]; char q[0x190]; char seq[0x10]; int state; Req req; char text[0xC]; char scrollBar[0x90]; const char *cursorPart; int fDC4, fDC8, helpTab; char r2[6]; unsigned char itemListReady, fDD7, confirmOpen, fDD9; };
+struct S { char p[0xE0]; char dialog[0x100]; int dialogState; char q0[0x2C]; Scroll cursor; char q1[0xC]; char slot[0x78]; char lay[0x1F0]; Surf a490[7], a6C0[7], a8F0[7]; char q[0x190]; char seq[0x10]; int state; Req req; char text[0xC]; char scrollBar[0x90]; const char *cursorPart; int fDC4, fDC8, helpTab; char r2[6]; unsigned char itemListReady, fDD7, confirmOpen, limitBuzzed; };
 extern int g_SurfaceHidden; extern const char *g_ShopShar32x3212Part, *g_ShopSharCsr02Part; extern const char Shop_UpdateCategoryMenu_method[1];
 void Shop_SetupItemList(S *, int); void Shop_SetPhase(void *, int); void Shop_ApplyTransaction(void *); int Layout_IsMotionStop(void *); int MenuInput_IsCirclePressed(int); Item *Shop_GetItemAt(S *, int); int Shop_IsItemEntryKind2(S *, Item *); void Se_Play(int); int Shop_CanBuyItem(Item *, int, int *); void Item_FindOwned(int, int, Item **, int *); int Shop_IsStockFull(int, int); int Shop_IsSoldOut(int, int); void Shop_PlayCharacterVoice(S *); int MenuInput_IsCrossPressed(unsigned char); int MenuInput_IsSquarePressed(unsigned char); void Shop_SetModeImage(S *); int Shop_CountOwnedItems(S *); void MenuInput_ScrollList(int *, int *, int, int); unsigned int ListCursor_Update(void *, int, int, unsigned char *); void ScrollBar_ToTop(void *); void ScrollBar_ScrollDown(void *, bool); void ScrollBar_ToEnd(void *); void ScrollBar_ScrollUp(void *, bool); void Shop_SetParam(void *, Req *); void Layout_SetPartOffsetNamed(void *, const char *, V *); int Item_GetOwned(int, Item **, int *); int Shop_CanSellItem(Item *); int Item_CountOwned(void); void Layout_PlayMotion(void *, int, unsigned char, int); void Shop_SetState(void *, const char *, int); void PopupDialog_SetNoPause(void *, int); void PopupDialog_SetSelection(void *, int); void PopupDialog_SetMode(void *, int); const char *Chunk_Find(void *, int); void PopupDialog_SetText(void *, const char *, int); void Shop_PlayRandomVoice3(S *); void Shop_PlayRandomVoice5(S *); void Shop_SetSoldOut(int, int); void ShopSlot_Set(void *, int, int, int, int); void Shop_UpdateCount(S *, int, int, int, int);
 }
@@ -30,7 +30,7 @@ extern "C" void Shop_UpdateItemList(S *shop)
     case 1:
         Shop_SetupItemList(shop, 4);
         Shop_SetPhase(shop->seq, 2);
-        Shop_ApplyTransaction(shop->f228);
+        Shop_ApplyTransaction(shop->slot);
         break;
     case 2:
         shop->itemListReady = 1;
@@ -80,10 +80,10 @@ extern "C" void Shop_UpdateItemList(S *shop)
                 MenuInput_ScrollList(&r.v4, &r.v5, n, m);
             } else {
                 unsigned char hit = 0;
-                unsigned int k = ListCursor_Update(&shop->f210, n, m, &hit);
+                unsigned int k = ListCursor_Update(&shop->cursor, n, m, &hit);
                 if (k) {
-                    r.v4 = shop->f210.a - shop->f210.b;
-                    r.v5 = shop->f210.b;
+                    r.v4 = shop->cursor.a - shop->cursor.b;
+                    r.v5 = shop->cursor.b;
                     if (k == 2) {
                         if (hit) ScrollBar_ToTop(shop->scrollBar);
                         else ScrollBar_ScrollDown(shop->scrollBar, 1);
@@ -132,10 +132,10 @@ extern "C" void Shop_UpdateItemList(S *shop)
                 MenuInput_ScrollList(&r.v4, &r.v5, n, m);
             } else {
                 unsigned char hit = 0;
-                unsigned int k = ListCursor_Update(&shop->f210, n, m, &hit);
+                unsigned int k = ListCursor_Update(&shop->cursor, n, m, &hit);
                 if (k) {
-                    r.v4 = shop->f210.a - shop->f210.b;
-                    r.v5 = shop->f210.b;
+                    r.v4 = shop->cursor.a - shop->cursor.b;
+                    r.v5 = shop->cursor.b;
                     if (k == 2) {
                         if (hit) ScrollBar_ToTop(shop->scrollBar);
                         else ScrollBar_ScrollDown(shop->scrollBar, 1);
@@ -181,13 +181,13 @@ extern "C" void Shop_UpdateItemList(S *shop)
         break;
     case 9:
         shop->itemListReady = 1;
-        if (!shop->f1E0) Shop_SetPhase(shop->seq, 3);
+        if (!shop->dialogState) Shop_SetPhase(shop->seq, 3);
         break;
     case 10:
         Layout_PlayMotion(shop->lay, 1, 1, 0);
         Shop_SetPhase(shop->seq, 11);
         const char *mark = g_ShopSharCsr02Part;
-        shop->fDD9 = 0;
+        shop->limitBuzzed = 0;
         shop->cursorPart = mark;
         break;
     case 11:
@@ -213,7 +213,7 @@ extern "C" void Shop_UpdateItemList(S *shop)
                 Se_Play(0x1BC);
                 Shop_PlayRandomVoice3(shop);
                 Shop_SetSoldOut(q->v7, q->v8);
-                ShopSlot_Set(shop->f228, cost, q->v7, q->v8, q->v6);
+                ShopSlot_Set(shop->slot, cost, q->v7, q->v8, q->v6);
             }
         } else if (MenuInput_IsCrossPressed(1)) {
             done = true;
@@ -221,10 +221,10 @@ extern "C" void Shop_UpdateItemList(S *shop)
         } else {
             if (e) {
             int old = q->v6;
-            Shop_UpdateCount(shop, n, e->f5C, e->a, e->b);
+            Shop_UpdateCount(shop, n, e->buyPrice, e->a, e->b);
             Req r = shop->req;
             int cnt = r.v6;
-            if (g_Save.money - e->f5C * cnt < 0) r.v6 = old;
+            if (g_Save.money - e->buyPrice * cnt < 0) r.v6 = old;
             Shop_SetParam(shop->seq, &r);
             shop->confirmOpen = 1;
             }
@@ -252,17 +252,17 @@ extern "C" void Shop_UpdateItemList(S *shop)
             Se_Play(0x1BC);
             Shop_PlayRandomVoice5(shop);
             int k = q->v6;
-            int c = e->f60;
+            int c = e->sellPrice;
             c *= k;
             Save *g = &g_Save;
             c = g->money + c;
-            ShopSlot_Set(shop->f228, c, q->v7, q->v8, -k);
+            ShopSlot_Set(shop->slot, c, q->v7, q->v8, -k);
         } else if (MenuInput_IsCrossPressed(1)) {
             done = true;
             cancel = true;
         } else {
             if (e) {
-                Shop_UpdateCount(shop, n, e->f60, e->a, e->b);
+                Shop_UpdateCount(shop, n, e->sellPrice, e->a, e->b);
                 shop->confirmOpen = 1;
             }
         }

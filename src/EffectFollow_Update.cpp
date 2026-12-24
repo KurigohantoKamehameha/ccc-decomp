@@ -3,10 +3,10 @@
 struct Mat { float m[12]; Vec2WA t; };
 struct Src { virtual void f0(); virtual Vec2WA Get(); };
 struct Node { char p[0x30]; float x, y, z; };
-struct Unit { char p[0x40]; Mat f40; char q[0x124]; void *f1A4; char r[0x94]; signed char f23C, f23D; short f23E; };
+struct Unit { char p[0x40]; Mat matrix; char q[0x124]; void *model; char r[0x94]; signed char state, flags; short node; };
 struct Group { char p[0xE0]; char list[4]; };
-struct Ent { char p[8]; short f8[1]; char q[0x41]; unsigned char f4B; };
-struct Eff { char p[0x92]; short f92[32]; };
+struct Ent { char p[8]; short emitterIds[1]; char q[0x41]; unsigned char emitterCount; };
+struct Eff { char p[0x92]; short trackIds[32]; };
 extern "C" {
 extern Src *g_EffectFollowTarget;
 void Vfpu_Mat4Identity(Mat *); void EffectContext_UpdateFrustum(void); void EffectContext_BeginUpdate(Eff *); Ent *EffectTrackPool_Get(int); Group *EmitterPool_Get(int);
@@ -27,34 +27,34 @@ int EffectFollow_Update(Eff *eff)
     EffectContext_UpdateFrustum();
     EffectContext_BeginUpdate(eff);
     for (int i = 0; i < 32; i++) {
-        Ent *ent = EffectTrackPool_Get(eff->f92[i]);
+        Ent *ent = EffectTrackPool_Get(eff->trackIds[i]);
         if (!ent)
             continue;
-        for (int j = 0; j < ent->f4B; j++) {
-            Group *g = EmitterPool_Get(ent->f8[j]);
+        for (int j = 0; j < ent->emitterCount; j++) {
+            Group *g = EmitterPool_Get(ent->emitterIds[j]);
             if (!g)
                 continue;
             int n = 0;
             for (Unit *u = ParticleList_First(g->list); u; u = ParticleList_Next(g->list)) {
-                if (u->f23C & 2)
+                if (u->state & 2)
                     continue;
-                if (u->f23D & 0x10) {
-                    u->f23D |= 0x40;
-                    u->f40 = m;
+                if (u->flags & 0x10) {
+                    u->flags |= 0x40;
+                    u->matrix = m;
                 }
-                if (!(u->f23D & 0x40))
+                if (!(u->flags & 0x40))
                     continue;
                 Mat t;
-                func_08998B90(&t, &u->f40);
-                Node *q = ParticlePool_GetMatrix(u->f23E);
+                func_08998B90(&t, &u->matrix);
+                Node *q = ParticlePool_GetMatrix(u->node);
                 if (q) {
                     q->x += t.t.x;
                     q->y += t.t.y;
                     q->z += *(float *)&t.t.z;
-                    if (u->f1A4) {
-                        EffectModel_SetScale(u->f1A4, q->x, q->y, q->z);
-                        EffectModel_SetRotation(u->f1A4, q);
-                        EffectModel_UpdateMatrix(u->f1A4);
+                    if (u->model) {
+                        EffectModel_SetScale(u->model, q->x, q->y, q->z);
+                        EffectModel_SetRotation(u->model, q);
+                        EffectModel_UpdateMatrix(u->model);
                     }
                 }
                 n++;

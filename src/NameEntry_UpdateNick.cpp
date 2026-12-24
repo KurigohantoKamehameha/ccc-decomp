@@ -2,7 +2,7 @@
 
 extern "C" {
 #include "game/pad.h"
-struct S { char p[0x60]; Layout lay; char padC0[0x1E8]; char seq[0x10]; int state; char q[0x34]; float cursorOffset, f2F4; char r[0x18]; int cursor; char t[0x1C]; int f330, error, f338, tableMode; char f340; bool tableOpen; };
+struct S { char p[0x60]; Layout lay; char padC0[0x1E8]; char seq[0x10]; int state; char q[0x34]; float cursorOffset, cursorOffsetY; char r[0x18]; int cursor; char t[0x1C]; int nickCursor, error, f338, tableMode; char edited; bool tableOpen; };
 extern const char NameEntry_UpdateMessage_method[1], NameEntry_UpdateConfirm_method[1], NameEntry_UpdateName_method[1];
 int NameEntry_IsPrevState(void *, const char *); void NameEntry_SetPhase(void *, int); void NameEntry_SetState(void *, const char *, int); void Layout_PlayMotion(Layout *, int, int, int); int Layout_IsMotionStop(Layout *); int NameEntry_UpdateCursor(S *); int MenuInput_IsCirclePressed(int);
 char *NameEntry_GetTableChar(S *, int); void NameEntry_WriteNickChar(S *, char *); void NameEntry_DeleteNickChar(S *); void NameEntry_MoveNickCursorRight(S *); void NameEntry_MoveNickCursorLeft(S *); int NameEntry_UpdateButtons(S *, int, int); char *NameEntry_GetPressedKanji(S *);
@@ -64,11 +64,11 @@ void NameEntry_UpdateNick(S *menu)
             NameEntry_SetState(menu->seq, NameEntry_UpdateConfirm_method, 0);
         break;
     }
-    int n = menu->f330;
+    int n = menu->nickCursor;
     if (n >= 4)
         n = 3;
     menu->cursorOffset = n * 18.0f;
-    menu->f2F4 = 0.0f;
+    menu->cursorOffsetY = 0.0f;
     menu->tableOpen = (estate >= 0) & (estate < 5);
 }
 }

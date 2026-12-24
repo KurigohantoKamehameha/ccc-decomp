@@ -1,7 +1,7 @@
 struct Ent { int id, start, end; unsigned char stop; int f10; };
 struct Eff { char p[0x90]; short flags; };
-struct Obj { int flags; void *f4; };
-struct S { char p[0x48]; int state, f4C; char q[8]; int f58, f5C; Obj *mob, *menuMob; char r[0xC]; Eff *effects[6]; char t[0x1C]; int blinkFrame, effectFrame; };
+struct Obj { int flags; void *mob; };
+struct S { char p[0x48]; int state, step; char q[8]; int idleTimer, bgm; Obj *mob, *menuMob; char r[0xC]; Eff *effects[6]; char t[0x1C]; int blinkFrame, effectFrame; };
 extern "C" {
 extern const Ent g_TitleEffects[6];
 int rand(void);
@@ -53,15 +53,15 @@ extern "C" void Title_Update(S *title)
         }
         title->effectFrame++;
     }
-    if (title->f4C != 0x32 && title->f58 && --title->f58 == 0) {
+    if (title->step != 0x32 && title->idleTimer && --title->idleTimer == 0) {
         Rng g;
-        title->f58 = g.next() % 150 + 250;
+        title->idleTimer = g.next() % 150 + 250;
     }
     Mob_Update(title->mob);
-    Mob_UpdateParts(title->mob->f4, 0, 0, 0);
+    Mob_UpdateParts(title->mob->mob, 0, 0, 0);
     if (!(title->state == 1 || title->state == 2)) {
         Mob_Update(title->menuMob);
-        Mob_UpdateParts(title->menuMob->f4, 0, 0, 0);
+        Mob_UpdateParts(title->menuMob->mob, 0, 0, 0);
         Title_DrawPressStart(title);
     }
     if (++title->blinkFrame == 0x28)

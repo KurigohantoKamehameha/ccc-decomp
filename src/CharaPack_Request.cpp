@@ -1,4 +1,4 @@
-struct Entry { char pad00[0x7C]; int kind; char pad80[8]; int id, sub; char pad90[0x21]; unsigned char fB1; };
+struct Entry { char pad00[0x7C]; int kind; char pad80[8]; int id, sub; char pad90[0x21]; unsigned char async; };
 extern "C" {
 void *memset(void *, int, unsigned);
 int sprintf(char *, const char *, ...);
@@ -49,7 +49,7 @@ void CharaPack_Request(Entry *e)
     }
     if (e->kind == 1 || e->kind == 0 || e->kind == 0x11 || e->kind == 0x12 || e->kind == 0x13 || e->kind == 0x14)
         Pak_Request(name, 0, -1, 0, 0);
-    else if (e->fB1)
+    else if (e->async)
         Pak_Request(name, 4, -1, 0, 0);
     else
         Pak_Request(name, 0, -1, 0, 0);

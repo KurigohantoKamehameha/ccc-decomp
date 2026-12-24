@@ -16,7 +16,7 @@ void SaveMenu_Unload(SaveMenu *menu)
     void *job;
     if (menu->mode == 4) {
         Field_RunScript(0);
-        if (menu->f2B9 == 1)
+        if (menu->resetsState == 1)
             GameState_Set(0);
     }
     request.a = menu->params.cursor;

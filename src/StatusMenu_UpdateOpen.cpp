@@ -7,17 +7,17 @@ struct PartFlag {
 struct Status {
     char pad0[0x50];
     Layout layout;
-    char fB0[0x2B0];
-    char f360[0x7B0];
-    char fB10[0x410];
-    char fF20[0x6C];
+    char player[0x2B0];
+    char servant[0x7B0];
+    char extra[0x410];
+    char indicator[0x6C];
     char task[0x10];
     int state;
     unsigned char ready;
     char padFA1[3];
-    int fFA4;
+    int page;
     int shownPage;
-    int fFAC;
+    int skillsOpen;
 };
 extern "C" PartFlag D_089BAF1C[18];
 extern "C" const char *g_StatusMenuParts[24];
@@ -45,19 +45,19 @@ extern "C" void StatusMenu_UpdateOpen(Status *status)
         Layout_Setup(layout, 0x407, 0x407, 0x136, 1, 1);
         for (unsigned int i = 0; i < 18; i++) Layout_SetPartNamed(layout, D_089BAF1C[i].part, D_089BAF1C[i].flag);
         for (unsigned int i = 0; i < 24; i++) Layout_ShowPartNamed(layout, (int)(g_StatusMenuParts[i]), 0);
-        StatusMenu_SetupSurfaces(status->fB0);
-        StatusMenu_SetupServantSurfaces(status->f360);
-        StatusMenu_SetupExtraSurfaces(status->fB10);
-        MenuIndicator_Init(status->fF20);
+        StatusMenu_SetupSurfaces(status->player);
+        StatusMenu_SetupServantSurfaces(status->servant);
+        StatusMenu_SetupExtraSurfaces(status->extra);
+        MenuIndicator_Init(status->indicator);
         Layout_PlayMotion(layout, 4, 0, 0);
         StatusMenu_SetPhase(status->task, 2);
         break;
     }
     case 2:
         if (Layout_IsMotionStop(&status->layout) == 1) {
-            status->fFA4 = 0;
+            status->page = 0;
             status->shownPage = 0;
-            status->fFAC = 0;
+            status->skillsOpen = 0;
             StatusMenu_SetState(status->task, StatusMenu_UpdateMain_method, 0);
         }
         break;

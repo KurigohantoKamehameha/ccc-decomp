@@ -1,4 +1,4 @@
-struct S1 { int f0; };
+struct S1 { int value; };
 extern "C" int Item_GetOwnedInCategory(int, int);
 extern "C" int Item_GetOwned(int p0, S1 *p1)
 {
@@ -6,6 +6,6 @@ extern "C" int Item_GetOwned(int p0, S1 *p1)
     if (result == 0) {
         return 0;
     }
-    p1->f0 = result;
+    p1->value = result;
     return 1;
 }

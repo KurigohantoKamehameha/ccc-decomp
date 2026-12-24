@@ -9,8 +9,8 @@ struct Node { Actor *a; Node *next; int f8; };
 struct Group { char p[0x910]; Node head; Node tail; char q[0x12E8]; };
 struct Mat { Vec4A x, y, z, w; };
 
-struct Shp { int f0; };
-struct Eq { int f0, f4, f8, fC, f10; float f14; };
+struct Shp { int flags; };
+struct Eq { int texture, row, start, backwards, count; float speed; };
 struct ScriptS;
 
 extern "C" {
@@ -85,7 +85,7 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int char
     }
     a->id = id;
     a->kind = kind;
-    a->f10 = kind;
+    a->scriptSlot = kind;
     a->group = side;
     a->flags = 0;
     a->assetFlags = 0;
@@ -144,12 +144,12 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int char
     if (player && kind != 0 && kind != 1)
         Chara_InitMp(a);
     Chara_LoadModelFiles(data, CharaData_GetModelFlags(a->settings, id), 0, player, async);
-    if (data->f10 >= 0)
+    if (data->scriptSlot >= 0)
     {
         if (a->assetFlags & 2)
-            sprintf(path, s_chr_s_04d_1d_1d_psp_ex_Im, name, variant, data->f10, 0);
+            sprintf(path, s_chr_s_04d_1d_1d_psp_ex_Im, name, variant, data->scriptSlot, 0);
         else
-            sprintf(path, s_chr_s_04d_1d_1d_psp_Im, name, variant, data->f10, 0);
+            sprintf(path, s_chr_s_04d_1d_1d_psp_Im, name, variant, data->scriptSlot, 0);
     }
     else
         sprintf(path, s_chr_s_04d_psp_Im, name, variant);
@@ -159,29 +159,29 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int char
         Model_SetScale(&a->resource, a->settings->modelScale);
     else
     {
-        Actor_SetScale(a, a->settings->fC);
-        Model_SetScale(&a->resource, a->settings->fC);
+        Actor_SetScale(a, a->settings->scale);
+        Model_SetScale(&a->resource, a->settings->scale);
     }
     Model_SetFlags(&a->resource, 1);
     a->model = MotionSet_New(&a->resource, 8, async);
     if (player)
-        ((Shp *)a->model)->f0 |= 4;
-    if (data->f10 >= 0)
+        ((Shp *)a->model)->flags |= 4;
+    if (data->scriptSlot >= 0)
     {
         if (a->assetFlags & 2)
-            sprintf(path, s_chr_s_0002_d_ex_mob, name, data->f10);
+            sprintf(path, s_chr_s_0002_d_ex_mob, name, data->scriptSlot);
         else
-            sprintf(path, s_chr_s_0002_d_mob, name, data->f10);
+            sprintf(path, s_chr_s_0002_d_mob, name, data->scriptSlot);
     }
     else
         sprintf(path, s_chr_s_0002_mob, name);
     int out;
     CharaData_GetMotionPak(data, 0, &out, path, 0, async);
     MotionSet_SetPak((Shp *)a->model, 0, out);
-    if (a->settings->f24 == 0)
+    if (a->settings->baseModel == 0)
         MotionSet_SetPak((Shp *)a->model, 2, CommonUi_GetMotionPak(0));
     else
-        if (a->settings->f24 == 1)
+        if (a->settings->baseModel == 1)
             MotionSet_SetPak((Shp *)a->model, 2, CommonUi_GetMotionPak(1));
     bool second = false;
     if (force)
@@ -194,21 +194,21 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int char
             second = true;
     if (second)
     {
-        if (data->f10 >= 0)
-            sprintf(path, s_chr_s_0005_d_mob, name, data->f10);
+        if (data->scriptSlot >= 0)
+            sprintf(path, s_chr_s_0005_d_mob, name, data->scriptSlot);
         else
             sprintf(path, s_chr_s_0005_mob, name);
         CharaData_GetMotionPak(data, 4, &out, path, 0, async);
         MotionSet_SetPak((Shp *)a->model, 4, out);
     }
     a->variant = num;
-    if ((a->settings->flags & 2) && player && a->f10 + 10 < 32)
+    if ((a->settings->flags & 2) && player && a->scriptSlot + 10 < 32)
     {
         if (alt)
             sprintf(path, s_chr_s_obj_ex_dat, name);
         else
             sprintf(path, s_chr_s_obj_dat, name);
-        FieldObj_LoadScript(path, a->f10 + 10);
+        FieldObj_LoadScript(path, a->scriptSlot + 10);
     }
     if (a->settings->flags & 4)
     {
@@ -244,7 +244,7 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int char
             if (LookAtNpc_HasParams(id) == 1 && !func_08821E40(id))
                 Actor_InitLookAtNpc(a, id);
         }
-    if (a->settings->f18)
+    if (a->settings->hasHands)
     {
         Actor_SetHands(a, 0, 0, 0);
         Actor_SetHands(a, 1, 0, 0);
@@ -303,7 +303,7 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int char
             Actor_SelectAnkle(a, 1);
         else
             Actor_SelectAnkle(a, 0);
-    switch (a->settings->f24)
+    switch (a->settings->baseModel)
     {
     case 0:
         Model_SetBaseModel(&a->resource, g_CommonModelA);
@@ -317,13 +317,13 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int char
     a->groundNormal.z = 0.0f;
     for (int i = 0; i < 4; i++)
     {
-        if (tab[i]->f0 != -1)
+        if (tab[i]->texture != -1)
         {
-            int key = Model_GetTexture(&a->resource, tab[i]->f0);
+            int key = Model_GetTexture(&a->resource, tab[i]->texture);
             if (key)
             {
                 Eq *e = tab[i];
-                PaletteAnim_SetParams(a->slots + i, e->f4, e->f8, e->fC, e->f10, e->f14);
+                PaletteAnim_SetParams(a->slots + i, e->row, e->start, e->backwards, e->count, e->speed);
                 PaletteAnim_SetTexture(&a->slots[i], key);
                 Model_SetFlags(&a->resource, 0x1000);
             }
@@ -335,8 +335,8 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int char
     {
         char buf[0x80];
         memset(buf, 0, 0x80);
-        if (data->f10 >= 0)
-            sprintf(buf, s_chr_s_0000_d_fcb, Chara_GetSlot(id), data->f10);
+        if (data->scriptSlot >= 0)
+            sprintf(buf, s_chr_s_0000_d_fcb, Chara_GetSlot(id), data->scriptSlot);
         else
             sprintf(buf, s_chr_s_0000_fcb, Chara_GetSlot(id));
         int file = File_Load(buf, 0, 0, -1, 0, 0);
@@ -345,15 +345,15 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int char
             a->file = file;
             CharaAnimPaks_Load(a->animPaks, file, 0);
             ActorCallback_Set(a->materialAnimCallback, a, Chara_SetMaterialAnimById);
-            a->resource.f1F0 = (int)a->materialAnimCallback;
+            a->resource.boneListener = (int)a->materialAnimCallback;
         }
     }
     if (a->settings->flags & 0x200)
     {
         char buf[0x80];
         memset(buf, 0, 0x80);
-        if (data->f10 >= 0)
-            sprintf(buf, s_chr_s_0002_d_txb, Chara_GetSlot(id), data->f10);
+        if (data->scriptSlot >= 0)
+            sprintf(buf, s_chr_s_0002_d_txb, Chara_GetSlot(id), data->scriptSlot);
         else
             sprintf(buf, s_chr_s_0002_txb, Chara_GetSlot(id));
         ActorTextures_Load(((char *)&a->eyeTextures), buf);
@@ -362,8 +362,8 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int char
     {
         char buf[0x80];
         memset(buf, 0, 0x80);
-        if (data->f10 >= 0)
-            sprintf(buf, s_chr_s_0003_d_txb, Chara_GetSlot(id), data->f10);
+        if (data->scriptSlot >= 0)
+            sprintf(buf, s_chr_s_0003_d_txb, Chara_GetSlot(id), data->scriptSlot);
         else
             sprintf(buf, s_chr_s_0003_txb, Chara_GetSlot(id));
         ActorTextures_Load(((char *)&a->mouthTextures), buf);
@@ -372,28 +372,28 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int char
     {
         char buf[0x80];
         memset(buf, 0, 0x80);
-        if (data->f10 >= 0)
-            sprintf(buf, s_chr_s_0010_d_txb, Chara_GetSlot(id), data->f10);
+        if (data->scriptSlot >= 0)
+            sprintf(buf, s_chr_s_0010_d_txb, Chara_GetSlot(id), data->scriptSlot);
         else
             sprintf(buf, s_chr_s_0010_txb, Chara_GetSlot(id));
         ActorTextures_Load(((char *)&a->costumeTextures), buf);
-        a->costumeTextures.f1C = 0;
+        a->costumeTextures.mode = 0;
     }
     else
         if (a->settings->flags & 0x1000)
         {
             char buf[0x80];
             memset(buf, 0, 0x80);
-            if (data->f10 >= 0)
-                sprintf(buf, s_chr_s_0011_d_txb, Chara_GetSlot(id), data->f10);
+            if (data->scriptSlot >= 0)
+                sprintf(buf, s_chr_s_0011_d_txb, Chara_GetSlot(id), data->scriptSlot);
             else
                 sprintf(buf, s_chr_s_0011_txb, Chara_GetSlot(id));
             ActorTextures_Load(((char *)&a->costumeTextures), buf);
-            a->costumeTextures.f1C = (void *)1;
+            a->costumeTextures.mode = (void *)1;
         }
     if (player && (a->settings->flags & 0x2000))
         Chara_LoadDungeonIcon(a->id, a->variant, (a->assetFlags & 2) != 0, async);
-    Actor_InitCostume(a, id, g_Save.costumePart0, g_Save.costumePart1, g_Save.costumePart2, g_Save.glassColor, g_Save.legColor, g_Save.accessoryFlags, g_Save.f22);
+    Actor_InitCostume(a, id, g_Save.costumePart0, g_Save.costumePart1, g_Save.costumePart2, g_Save.glassColor, g_Save.legColor, g_Save.accessoryFlags, g_Save.accessoryFlags2);
     Actor_AttachDefaultEffect(a, id, num);
     return a;
 }

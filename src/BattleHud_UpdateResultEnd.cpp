@@ -1,7 +1,7 @@
 extern "C" {
 #include "game/battle.h"
 #include "game/battle_hud.h"
-typedef struct G64 { char p[0x54]; int f54; char p58[4]; int f5C; } G64;
+typedef struct G64 { char p[0x54]; int pressed9; char p58[4]; int pressed10; } G64;
 
 extern G64 g_Pad;
 inline bool IsZero(int v) { return v == 0; }
@@ -12,7 +12,7 @@ int BattleHud_UpdateResultEnd(BattleHud *hud)
 {
     if (hud->resultState == 4) {
         G64 *g = &g_Pad;
-        if (IsZero(g->f54) || IsZero(g->f5C)) {
+        if (IsZero(g->pressed9) || IsZero(g->pressed10)) {
             int on = 1;
             Sound_PlaySeIndex(g_Sound, 4, on, 0, 0x7F, 0x40);
             return 1;

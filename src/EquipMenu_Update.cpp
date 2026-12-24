@@ -3,7 +3,7 @@
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 union Color { struct { unsigned char r, g, b, a; }; int v; };
 inline int Pack(int r, int g, int b, int a) { return (a << 24) | (r << 16) | (g << 8) | b; }
-struct Surface { P2 pos; char p[0x10]; Color col; int f24, f28, f2C, f30, f34, f38; char q[0x14];
+struct Surface { P2 pos; char p[0x10]; Color col; int layer, priority, image, f30, flags, enabled; char q[0x14];
     void SetAlpha(const Color &c) { int v = col.v; col.v = (((c.v >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF); }
     void SetA(int a) { col.v = Pack((col.v >> 16) & 0xFF, (col.v >> 8) & 0xFF, col.v & 0xFF, a); }
     void SetIf(int on, const Color &c) { int v = col.v; int r = ((v >> 16) & 0xFF) << 16, g = ((v >> 8) & 0xFF) << 8, b = v & 0xFF; if (on) { int a = ((c.v >> 24) & 0xFF) << 24; a |= r; a |= g; a |= b; col.v = a; } else { int a = 0; a |= r; a |= g; a |= b; col.v = a; } }
@@ -20,8 +20,8 @@ struct Surface { P2 pos; char p[0x10]; Color col; int f24, f28, f2C, f30, f34, f
     void D8(const Color &c) { int v = col.v; Color t = c; col.v = (((t.v >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF); }
     void SetAlphaI(int a) { int v = col.v; col.v = ((a & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF); } };
 
-struct Cur { int f0, f4, f8, fC, f10; };
-struct S { char p[0x50]; char l50[0x60]; Surface surf[25]; char l880[0x6C]; char state[0x14]; Cur cur; char q[0x1C]; char scrollBar[0x90]; char dialog[0x140]; bool fB00; };
+struct Cur { int scroll, row, startScroll, startRow, slot; };
+struct S { char p[0x50]; char l50[0x60]; Surface surf[25]; char l880[0x6C]; char state[0x14]; Cur cur; char q[0x1C]; char scrollBar[0x90]; char dialog[0x140]; bool finished; };
 extern "C" {
 void EquipMenu_CallState(void *, S *);
 int EquipMenu_IsSecondListSelected(S *);
@@ -45,18 +45,18 @@ extern "C" void EquipMenu_Update(S *menu)
     Cur *cur = &menu->cur;
     EquipEntry slots[5];
     if (!EquipMenu_IsSecondListSelected(menu)) {
-        P2 p(0.0f, cur->f10 * 23.0f);
+        P2 p(0.0f, cur->slot * 23.0f);
         Layout_SetPartOffsetNamed(menu->l50, g_EquipMenuShar32x3210Part, &p);
         Layout_SetPartOffsetNamed(menu->l50, g_EquipMenuCsl01Part, &p);
     } else {
-        P2 p(0.0f, (float)cur->f4 * 21.0f);
+        P2 p(0.0f, (float)cur->row * 21.0f);
         Layout_SetPartOffsetNamed(menu->l50, g_EquipMenuShar32x3203Part, &p);
         Layout_SetPartOffsetNamed(menu->l50, g_EquipMenuSharCsr00Part, &p);
     }
     Layout_Update(menu->l50);
     MenuIndicator_Update(menu->l880);
     PopupDialog_Update(menu->dialog);
-    Equip_ListOwned(slots, 5, cur->f0);
+    Equip_ListOwned(slots, 5, cur->scroll);
     {
         P2 p(0.0f, 0.0f);
         Layout_GetPartPos(menu->l50, Layout_FindPart(menu->l50, g_EquipMenuEquipIcon01Part), &p);
@@ -109,6 +109,6 @@ extern "C" void EquipMenu_Update(S *menu)
         Layout_GetPartPos(menu->l50, Layout_FindPart(menu->l50, g_EquipMenuScrollbarPart), &p);
         ScrollBar_SetPos(menu->scrollBar, &p);
     }
-    if (menu->fB00 == 1)
+    if (menu->finished == 1)
         EquipMenu_Close();
 }

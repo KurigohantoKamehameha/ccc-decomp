@@ -1,7 +1,7 @@
 #include "game/vec.h"
 #include "game/actor.h"
 extern "C" {
-struct Sh { char p[0x13C]; float f13C; };
+struct Sh { char p[0x13C]; float alpha; };
 struct N2 { char p[0x24]; float h; };
 struct N1 { int f0; N2 *n; };
 
@@ -74,6 +74,6 @@ void Actor_UpdateMovement(Actor *actor)
     LookAt_Update(sub, &at, ((Vec3W *)&actor->rot), h);
     Sh *sh = ((Sh *)actor->fx);
     if (sh)
-        sh->f13C = actor->resource.alpha / 255.0f;
+        sh->alpha = actor->resource.alpha / 255.0f;
 }
 }

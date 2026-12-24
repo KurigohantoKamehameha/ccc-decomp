@@ -10,13 +10,13 @@
 
 typedef struct InfoMatrixParams {
     int chara;
-    int f4;
-    int f8;
+    int scroll;
+    int slot;
     unsigned char finished;
     unsigned char fD;
 #ifdef __cplusplus
     InfoMatrixParams() {}
-    InfoMatrixParams(const InfoMatrixParams &o) { chara = o.chara; f4 = o.f4; f8 = o.f8; finished = o.finished; fD = o.fD; }
+    InfoMatrixParams(const InfoMatrixParams &o) { chara = o.chara; scroll = o.scroll; slot = o.slot; finished = o.finished; fD = o.fD; }
 #endif
 } InfoMatrixParams;
 
@@ -59,7 +59,7 @@ typedef struct InfoMatrix {
     char pad61BC[0x4];
     ScrollBar scrollBar;
     int level;
-    int f6254;
+    int startChara;
     signed char tabMoving;
     char pad6259[0x7];
 } InfoMatrix;

@@ -1,6 +1,6 @@
 #include "game/battle_unit.h"
 
-struct A { char p[0x14]; int f14; char q[0x8DC - 0x18]; unsigned int *model; };
+struct A { char p[0x14]; int slot; char q[0x8DC - 0x18]; unsigned int *model; };
 
 int BattleMotion_IsLoop(int); void MotionSet_Play(unsigned int *, int, int, int, int, float);
 void BattleUnit_PlayMotion(struct BattleUnit *unit, int id, int mode)
@@ -31,6 +31,6 @@ void BattleUnit_PlayMotion(struct BattleUnit *unit, int id, int mode)
         else *a->model &= ~1;
         if (show) *a->model |= 4;
         else *a->model &= ~4;
-        MotionSet_Play(a->model, -1, id, a->f14, 0, 0.0f);
+        MotionSet_Play(a->model, -1, id, a->slot, 0, 0.0f);
     }
 }

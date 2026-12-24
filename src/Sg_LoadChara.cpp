@@ -4,7 +4,7 @@
 extern "C" {
 typedef bool T;
 
-struct Files { char p[0x10]; void *f10; int f14; void *text[5]; int size[5]; };
+struct Files { char p[0x10]; void *lines; int linesSize; void *text[5]; int size[5]; };
 
 extern Files g_SgFiles; extern int g_LayoutHidden;
 const char *SgChara_MakeDatPath(Sg *, int); const char *SgChara_MakeMobPath(Sg *, int); const char *SgChara_MakeTxbPath(Sg *, int); const char *SgChara_MakeBinPath(Sg *, int); const char *SgChara_MakeText1Path(Sg *, int); const char *SgChara_MakeText2Path(Sg *, int); const char *SgChara_MakeText3Path(Sg *, int); const char *SgChara_MakeText4Path(Sg *, int); const char *SgChara_MakeTextExPath(Sg *, int);
@@ -18,10 +18,10 @@ inline void Clear(Files *d)
         d->text[i] = 0;
         d->size[i] = 0;
     }
-    if (d->f10) {
-        File_Free(d->f10);
-        d->f10 = 0;
-        d->f14 = 0;
+    if (d->lines) {
+        File_Free(d->lines);
+        d->lines = 0;
+        d->linesSize = 0;
     }
 }
 extern "C" bool Sg_LoadChara(Sg *sg, int id)
@@ -39,7 +39,7 @@ extern "C" bool Sg_LoadChara(Sg *sg, int id)
         return 0;
     Files *d = &g_SgFiles;
     Clear(d);
-    d->f10 = File_Load(bin, 0, &d->f14, -1, 0, 0);
+    d->lines = File_Load(bin, 0, &d->linesSize, -1, 0, 0);
     d->text[0] = File_Load(t1, 0, &d->size[0], -1, 0, 0);
     d->text[1] = File_Load(t2, 0, &d->size[1], -1, 0, 0);
     d->text[2] = File_Load(t3, 0, &d->size[2], -1, 0, 0);
@@ -50,7 +50,7 @@ extern "C" bool Sg_LoadChara(Sg *sg, int id)
         d->text[4] = 0;
         d->size[4] = 0;
     }
-    if (LayoutRes_Load(dat, 0x42C, 1) && ResTable_Add(mob, 0x42C) && TexBank_Load(txb, 0x265, 0) && d->f10 && d->f14 == 0x580 && d->text[0] && d->size[0] == 0x800 && d->text[1] && d->size[1] == 0x800 && d->text[2] && d->size[2] == 0x800 && d->text[3] && d->size[3] == 0x800 && LayoutRes_CenterScripts(0x42C)) {
+    if (LayoutRes_Load(dat, 0x42C, 1) && ResTable_Add(mob, 0x42C) && TexBank_Load(txb, 0x265, 0) && d->lines && d->linesSize == 0x580 && d->text[0] && d->size[0] == 0x800 && d->text[1] && d->size[1] == 0x800 && d->text[2] && d->size[2] == 0x800 && d->text[3] && d->size[3] == 0x800 && LayoutRes_CenterScripts(0x42C)) {
         Vec2A pos;
         SgParams m(sg->params);
         m.f4 = 0;
@@ -65,7 +65,7 @@ extern "C" bool Sg_LoadChara(Sg *sg, int id)
         Layout_SetFlags(l, g_LayoutHidden);
         Layout_TryPlayMotion(l, 6, 1, 0);
         SgLines_Clear(((char *)&sg->lines));
-        memcpy(((char *)&sg->lines), d->f10, d->f14);
+        memcpy(((char *)&sg->lines), d->lines, d->linesSize);
         memcpy(((char *)&sg->texts), d->text[0], d->size[0]);
         memcpy(((char *)&sg->texts[1]), d->text[1], d->size[1]);
         memcpy(((char *)&sg->texts[2]), d->text[2], d->size[2]);

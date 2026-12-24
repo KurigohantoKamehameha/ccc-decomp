@@ -6,7 +6,7 @@ struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s 
 
 
 
-struct LocalPad { char p0[0x44]; int f44; char p48[0xC]; int f54; char p58[0xC]; int f64; };
+struct LocalPad { char p0[0x44]; int pressed7; char p48[0xC]; int pressed9; char p58[0xC]; int pressed11; };
 extern LocalPad g_Pad;
 extern void *g_Sound;
 extern int g_RollCmdActions[1];
@@ -50,18 +50,18 @@ int Battle_RollFoeCmd(Battle *battle, int side, int *act, int idx)
         }
     } else {
         BattleCmd_ChangeByInput(&battle->side[side].pickedCmd, ((BattleHud *)battle->hud));
-        if (Trig(g_Pad.f44)) {
+        if (Trig(g_Pad.pressed7)) {
             Battle_SetCmdRolling(battle, (void *)1);
             Battle_StartCmdRollTimer(battle, 2);
             back = 1;
-        } else if (Trig(g_Pad.f54)) {
+        } else if (Trig(g_Pad.pressed9)) {
             switch (battle->side[side].pickedCmd) {
             case 1: r = used = 1; *act = 1; break;
             case 3: r = used = 1; *act = 3; break;
             case 2: r = used = 1; *act = 2; break;
             default: if (*act) r = 1; break;
             }
-        } else if (Trig(g_Pad.f64)) {
+        } else if (Trig(g_Pad.pressed11)) {
             { int v = (((BattleHud *)battle->hud)->supportFlags & 1) ^ 1; BattleHud_OpenSupport(((BattleHud *)battle->hud), v != 0); }
             battle->side[side].pickedCmd = 0;
             Pad_Clear(&g_Pad);

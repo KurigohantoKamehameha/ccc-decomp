@@ -378,7 +378,7 @@ extern "C" void MyRoom_UpdateSelect(C *c)
                 c->f1B4 = 5;
                 g_Save.accessoryFlags |= 1;
                 Actor *act = Actor_FindById(g_Save.playerId);
-                if (act) Actor_SetAccessoryFlags(act, g_Save.accessoryFlags, g_Save.f22);
+                if (act) Actor_SetAccessoryFlags(act, g_Save.accessoryFlags, g_Save.accessoryFlags2);
                 c->f1B8 = 0x17;
                 c->f5B8[5] = t.a;
                 Se_Play(0x18);
@@ -388,7 +388,7 @@ extern "C" void MyRoom_UpdateSelect(C *c)
                 c->f1B4 = 5;
                 g_Save.accessoryFlags &= ~1;
                 Actor *act = Actor_FindById(g_Save.playerId);
-                if (act) Actor_SetAccessoryFlags(act, g_Save.accessoryFlags, g_Save.f22);
+                if (act) Actor_SetAccessoryFlags(act, g_Save.accessoryFlags, g_Save.accessoryFlags2);
                 c->f1B8 = 0x18;
                 c->f5B8[5] = t.a;
                 Se_Play(0x18);

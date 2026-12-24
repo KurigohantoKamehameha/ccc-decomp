@@ -8,10 +8,10 @@ void NameEntry_MoveGivenNameCursorLeft(NameEntry *entry)
   int iVar1;
 
   if (entry->givenCursor == 0) {
-    entry->f340 = 0;
+    entry->edited = 0;
   }
   else if (entry->givenCursor < 0) {
-    entry->f340 = 0;
+    entry->edited = 0;
     return;
   }
   Se_Play(10);

@@ -29,7 +29,7 @@ void List_ClearNoFail_0899EFF8(int *); void List_ClearNoFail_0899FA78(int *); vo
 inline bool Bt(const int (*f)[3], int i, int n) { int w, k; Flag_Split(n, &w, &k); return (f[i][w] & (1 << k)) != 0; }
 inline bool Any(BattleUnit *u) { int n = 0; for (int i = 0; i < 7; i++) if (Bt((const int (*)[3])((Fl *)u->effects), i, 0x18)) n++; return n > 0; }
 inline int Cmd(Battle *b, int i) { int *p = b->actions; p += i; return *p; }
-inline void Vis(Actor *a, unsigned char v) { a->resource.f1C0 = v; }
+inline void Vis(Actor *a, unsigned char v) { a->resource.motionPaused = v; }
 extern "C" void BattleUnit_SetState(BattleUnitView *unit, int st, int arg)
 {
     if (st < 0 || st >= 0x29) return;

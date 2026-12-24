@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Rename fields of one private struct in one source file, and nothing else in that file.
 
-The list has one struct per line: SOURCE STRUCT fXX=name ... An access is renamed only when its base
+The list has one struct per line: SOURCE STRUCT fXX=name ... (SOURCE may be a pattern such as Shop_*.cpp). An access is renamed only when its base
 is a variable, parameter or member declared with that struct type. When a name is declared
 with several types, the closest declaration above the access decides. Files that stop matching are kept as they were.
 
   python3 tools/rename_private.py list.txt
 """
 import collections
+import fnmatch
 import multiprocessing as mp
 import os
 import re
@@ -68,6 +69,9 @@ def rename(text, name, names):
         return text, 'no such fields in %s' % name
     if set(names.values()) & words:
         return text, '%s already has %s' % (name, ' '.join(set(names.values()) & words))
+    kin = [name]
+    for k in kin:
+        kin += [m[1] for m in re.finditer(r'\bstruct\s+(?:__attribute__\s*\(\(.*?\)\)\s*)?(\w+)\s*:\s*(?:public\s+)?%s\b' % k, text) if m[1] not in kin]
     pick = '|'.join(names)
     decl = declarations(text)
 
@@ -79,7 +83,7 @@ def rename(text, name, names):
         near = [t for at, t in decl.get(m[1], []) if at <= m.start() and (owned(at) if inner else at < m.start())]
         types = {t for at, t in decl.get(m[1], [])}
         owner = near[-1] if near else types.pop() if len(types) == 1 else None
-        return m[1] + m[2] + names[m[3]] if owner == name else m[0]
+        return m[1] + m[2] + names[m[3]] if owner in kin else m[0]
 
     edits = {}
     for m in re.finditer(r'(?<!\w)(\w+)(\s*(?:\[[^\]]*\]\s*)*\)*\s*(?:->|\.)\s*)(%s)\b' % pick, text):
@@ -87,7 +91,7 @@ def rename(text, name, names):
             edits[m.start(3)] = m[3]
     for m in re.finditer(r'\(\s*(?:struct\s+)?%s\s*\*\s*\)[^;,()]*(?:\([^()]*\))?[^;,()]*\)\s*->\s*(%s)\b' % (name, pick), text):
         edits[m.start(1)] = m[1]
-    for a, b in spans + methods(text, name):
+    for a, b in [s for k in kin for s in bodies(text, k) + methods(text, k)]:
         for m in re.finditer(r'(?:(?<=this->)|(?<![\w.])(?<!->))(%s)\b' % pick, text[a:b]):
             edits[a + m.start()] = m[1]
     for at in sorted(edits, reverse=True):
@@ -102,7 +106,7 @@ def work(job):
     notes = []
     for name, names in structs:
         text, note = rename(text, name, names)
-        notes += [note] if note else []
+        notes += [note] if note and not note.startswith('no ') else []
     if text == old:
         return path, None, '; '.join(notes) or 'nothing to rename'
     ok, why = adopt_types.compare(os.path.splitext(os.path.basename(path))[0], text, flags)
@@ -116,11 +120,11 @@ def main():
         p = line.split()
         if len(p) < 3 or p[0].startswith('#'):
             continue
-        path = 'src/' + p[0]
-        if path not in rows:
-            print('unknown source', path)
-            continue
-        jobs.setdefault(path, []).append((p[1], dict(x.split('=') for x in p[2:])))
+        paths = [r for r in rows if fnmatch.fnmatch(r, 'src/' + p[0])]
+        if not paths:
+            print('unknown source', p[0])
+        for path in paths:
+            jobs.setdefault(path, []).append((p[1], dict(x.split('=') for x in p[2:])))
     jobs = [(p, matches.flagset(*rows[p][1:]), s) for p, s in jobs.items()]
     n = 0
     with ProcessPoolExecutor(min(8, os.cpu_count() or 1), mp_context=mp.get_context('fork'), initializer=adopt_vectors.start) as ex:
@@ -129,7 +133,7 @@ def main():
                 n += 1
                 with open(os.path.join(ROOT, p), 'w') as f:
                     f.write(t)
-            if why:
+            if why and (t or why != 'nothing to rename' and not re.fullmatch(r'(no (struct|such fields in) \w+(; )?)+', why)):
                 print('ok  ' if t else 'kept', p, why)
     print('%d of %d sources renamed' % (n, len(jobs)))
 
