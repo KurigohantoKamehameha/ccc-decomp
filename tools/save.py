@@ -41,12 +41,12 @@ for d in sys.argv[1:]:
         name = lab + os.path.splitext(name)[1] if stem.startswith('func_') else name
         rel = os.path.join(dest, name)
         text = prune(rename_refs(open(os.path.join(d, stem + os.path.splitext(name)[1])).read()))
-        issues = [x for x in guard.problems(os.path.join(matches.ROOT, rel), text) if not x.endswith(': comment')]
+        issues = [x for x in guard.problems(os.path.join(matches.ROOT, rel), text) if ': comment (' not in x]
         if issues:
             print('REJECTED ' + '; '.join(issues), file=sys.stderr)
             continue
         open(os.path.join(matches.ROOT, rel), 'w').write(text)
-        if any(x.endswith(': comment') for x in guard.problems(os.path.join(matches.ROOT, rel), text)):
+        if any(': comment (' in x for x in guard.problems(os.path.join(matches.ROOT, rel), text)):
             subprocess.run([sys.executable, os.path.join(matches.ROOT, 'tools', 'strip_comments.py'), os.path.join(matches.ROOT, rel)])
         rows[rel] = (int(a, 16), comp, opts)
         have.add(stem)

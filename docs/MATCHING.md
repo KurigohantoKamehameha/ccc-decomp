@@ -7,7 +7,7 @@ Goal: write C/C++ that compiles to exactly the original instructions for functio
 ## Hard rules
 - Matches go to your own folder through the batch tester (BT_ACC); save them into src/ with
   `python3 tools/collect.py FOLDER` (dedupes, saves, verifies) or `python3 tools/save.py FOLDER`, check with `python3 tools/verify_changed.py`, then commit.
-- No comments in the C code at all (no // and no /* */). Sleek code.
+- Comments are rare, short `//` lines that say why (see "Comments" in [READABILITY.md](READABILITY.md)). Sleek code.
 - Never use the word "alloc" in any name. Allocators are Mem_New / Heap_NewOrFail. The one exception is Sony's own sceMpegMallocAvcEsBuf.
 - If several people or assistants work at once, give each a separate address range and BT_ID.
 - Prefer real struct types with named fields (fXXX by offset when unknown) over pointer casts, but casts are
@@ -15,7 +15,7 @@ Goal: write C/C++ that compiles to exactly the original instructions for functio
 
 ## The guard
 `tools/guard.py` (also run by save.py and verify_changed.py) rejects raw `.word`/`.byte`… directives,
-inline assembly outside src/vfpu/ and the one libgu file, comments (stripped on save) and "alloc" in
+inline assembly outside src/vfpu/ and the one libgu file, long or block comments (stripped on save) and "alloc" in
 game-code names. A match that only passes with any of those is not a match.
 
 ## Setup and tools

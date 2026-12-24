@@ -67,6 +67,7 @@ void Actor_SpawnFootprints(Actor *actor, int air, unsigned char step)
             Model_GetWorldMatrixById(&actor->model, 0x13, &bone);
             break;
         }
+        // The match depends on the name "offset"
         float limit, offset;
         offset = pos.y - bone.pos.y + actor->footRestHeight;
         limit = 0.025f;

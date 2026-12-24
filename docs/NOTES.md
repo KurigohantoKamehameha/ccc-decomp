@@ -620,6 +620,8 @@
 
 ## Session 34b — no comments
 
+(Changed on 2026-12-24: short `//` comments are allowed, see READABILITY.md.)
+
 - Owner's rule: no comments in sources or tools, ever. The compiler/flags header of each source moved to
   `symbols/matches.tsv` (path, address, compiler, flags); `tools/matches.py` reads it, `tools/save.py`
   adds new matches, `tools/gccmatch.py` strips comments from what it writes, `tools/verify_src.py`

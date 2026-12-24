@@ -9,9 +9,32 @@ SDK_NAMES = re.compile(r'\bsceMpegMallocAvcEsBuf\b')
 RULES = (
     (re.compile(r'\.(?:word|long|byte|half|hword|4byte|incbin)\b'), 'raw data directive (fake match)'),
     (re.compile(r'\b(?:__)?asm(?:__)?\s*(?:volatile\s*|__volatile__\s*)?\('), 'inline assembly outside the allowed list'),
-    (re.compile(r'//|/\*'), 'comment'),
     (re.compile(r'alloc', re.I), 'the word "alloc" in a name'),
 )
+
+COMMENT = re.compile(r'//[^\n]*')
+COMMENT_MAX = 100
+COMMENT_LINES = 2
+
+
+def comment_problem(code):
+    run = 0
+    for n, line in enumerate(code.split('\n'), 1):
+        if '/*' in line.split('//')[0]:
+            return n, 'block comment, use //'
+        m = COMMENT.search(line)
+        alone = m and not line[:m.start()].strip()
+        run = run + 1 if alone else 0
+        if not m:
+            continue
+        text = m[0][2:].strip()
+        if len(text) > COMMENT_MAX:
+            return n, 'over %d characters' % COMMENT_MAX
+        if run > COMMENT_LINES:
+            return n, 'over %d lines' % COMMENT_LINES
+        if not text or text[-1] in ';{}\\':
+            return n, 'empty or commented-out code'
+    return None
 
 
 def problems(path, text=None):
@@ -21,6 +44,10 @@ def problems(path, text=None):
     strings = ' '.join(re.findall(r'"(?:\\.|[^"\\\n])*"', text))
     code = re.sub(r'"(?:\\.|[^"\\\n])*"', '""', text)
     out = []
+    found = comment_problem(code)
+    if found:
+        out.append('%s:%d: comment (%s)' % (rel, *found))
+    code = COMMENT.sub('', code)
     for rx, why in RULES:
         src = strings if why.startswith('raw') else code
         if why.startswith('the word') and rel.startswith(LIB):

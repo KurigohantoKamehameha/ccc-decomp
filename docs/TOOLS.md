@@ -52,7 +52,7 @@ None of these are distributed here.
 | `rewrite.py DRAFTS` | Replace whole sources by new versions (with `<<<a\|\|\|b>>>` variants), only where they still match |
 | `insdiff.py NAME FILE C\|CPP` | Like `sdiff.py`, but aligned: shows only the instructions that really differ |
 | `verify_headers.py game/X.h` | Recompile every source that includes a header |
-| `guard.py` | Reject fake matches, comments in sources and "alloc" names |
+| `guard.py` | Reject fake matches, long or block comments and "alloc" names |
 | `progress.py --readme` | Refresh the README pictures and [PROGRESS.md](PROGRESS.md) |
 | `remaining.py` | Write [REMAINING.md](REMAINING.md), every unmatched function by size |
 

@@ -47,6 +47,7 @@ s32 StatusList_GetFlags(void)
         temp_v0 = SkillData_Get12(Master_GetEquipSkill(temp_s0, var_s2, 2));
         switch (temp_v0)
         {
+          // The dead checks in this switch are needed for the match
           if (1)
           {
             case 0x6A:

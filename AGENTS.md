@@ -7,7 +7,8 @@ docs/NOTES.md (findings per session) before the first function. The game code is
 readable, described in docs/READABILITY.md.
 
 ## Rules
-- No comments in C/C++ code, ever. tools/guard.py enforces this, and also rejects inline asm outside
+- Comments in C/C++ code are short `//` lines that say why, not what: at most 100 characters and two lines in a row, no block
+  comments, no commented-out code. Most functions need none. tools/guard.py enforces this, and also rejects inline asm outside
   src/vfpu/, raw `.word`/`.byte` data and the word "alloc" in game-code names (allocators are
   Mem_New / Heap_NewOrFail; the one exception is Sony's own sceMpegMallocAvcEsBuf). A function that only matches with any of these is not a match.
 - Never commit game data, ISOs, EBOOTs, generated asm, compilers, Sony SDK files, SN Systems docs or

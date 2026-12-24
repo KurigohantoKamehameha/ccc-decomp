@@ -99,6 +99,17 @@ Cut so that both halves have the same amount of work, and at points where few mo
 
 What the match forces stays, and is listed under "Left on purpose". Give up on a function after two or three tries and go on.
 
+## Comments
+
+A good name beats a comment, and most functions need none. Write one only for what the code cannot say itself:
+
+- why an odd line is there: `// The match depends on this name`
+- what a proven but unclear number or rule means in the game
+- a quirk or bug of the original that a port must keep, or should know about
+
+Keep them short: one `//` line, two at most, up to 100 characters. No block comments, banners, file headers, addresses, guesses or
+commented-out code, and nothing that repeats the code. `guard.py` checks the form.
+
 ## Checks before every push
 
 Run these side by side; together they take one to two minutes.
