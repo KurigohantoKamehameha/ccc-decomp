@@ -15,8 +15,8 @@ inline int Fix(int v) { int r = -1; if (v >= 0) r = v; return r; }
 inline int Clamp(const int &v, const int &lo, const int &hi) { return v < lo ? lo : hi < v ? hi : v; }
 extern "C" void Save_SetResumePoint(int mode, int a, int b)
 {
-    g_Save.f5C &= ~7;
-    g_Save.f30 = Fix(a);
+    g_Save.startFlags &= ~7;
+    g_Save.resumeArea = Fix(a);
     g_Save.resumeEntryPoint = Fix(b);
     switch (mode) {
     case 0:
@@ -28,7 +28,7 @@ extern "C" void Save_SetResumePoint(int mode, int a, int b)
         D_08B29654 = 0;
         g_ResumePosZ = 0;
         g_HasResumePoint = 0;
-        g_Save.f5C |= 2;
+        g_Save.startFlags |= 2;
         break;
     case 1:
         Actor *p = Actor_FindByKind(0);
@@ -38,7 +38,7 @@ extern "C" void Save_SetResumePoint(int mode, int a, int b)
             g_Save.resumeY = p->position.y;
             g_Save.resumeZ = p->position.z;
             g_Save.resumeYaw = Actor_GetYaw(p);
-            g_Save.f5C |= 1;
+            g_Save.startFlags |= 1;
         }
         if (q) {
             g_ResumePosX = q->position.x;
@@ -50,7 +50,7 @@ extern "C" void Save_SetResumePoint(int mode, int a, int b)
     case 2:
         g_Save.clearCount++;
         g_Save.clearCount = Clamp(g_Save.clearCount, 0, 9999);
-        g_Save.f5C |= 4;
+        g_Save.startFlags |= 4;
         Flag_Set(0x71, 1);
         Flag_Set(0x7F, 1);
         switch (*((short *)&g_Save.servantParam)) {

@@ -17,7 +17,7 @@ struct BattleUnitArray {
 
 typedef struct BattleSide {
     int cmd[6];
-    int f18[6];
+    int lastCmds[6];
     unsigned char used[6];
     unsigned char hiddenRolls[6];
     unsigned char paralyzed[6];
@@ -28,7 +28,7 @@ typedef struct BattleSide {
     BattlePattern pattern;
     int houguCount;
     int action;
-    unsigned char fC0;
+    unsigned char acting;
     unsigned char skillUsed[6];
     unsigned char prevSkillUsed[6];
     char padCD[0x3];
@@ -60,17 +60,17 @@ typedef TASK_BEGIN(Battle)
     int paramIds[4];
     int paramOffsets[4];
     int f88[4];
-    int f98[4];
-    int fA8[4];
-    int fB8;
+    int modelVariants[4];
+    int costumes[4];
+    int bgmId;
     int turnLimit;
-    int fC0;
+    int outcome;
     int actionCount;
-    int fC8;
-    int fCC[4];
+    int perfectFlags;
+    int unitParams[4];
     int phase;
     int script;
-    int fE4;
+    int loadState;
     int turn;
     int chain;
     int resultFlags;
@@ -90,7 +90,7 @@ typedef TASK_BEGIN(Battle)
     int slowFrames;
     int slowRate;
     unsigned char f358;
-    unsigned char f359;
+    unsigned char betweenActions;
     char pad35A[0x2];
     int supportSide;
     struct BattleCameraData *camera;

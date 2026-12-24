@@ -34,13 +34,13 @@ void Actor_MakeGray(Actor *actor)
         Model_MakePaletteGray(resource, i);
     }
 
-    Model *model = ((Model *)actor->f8E0);
+    Model *model = ((Model *)actor->textureSet);
     if (model) {
         int count = model->count;
         int j = 0;
         int offset = 0;
         if (j < count) do {
-            Part *part = ((Entry *)((char *)((Model *)actor->f8E0)->entries + offset))->part;
+            Part *part = ((Entry *)((char *)((Model *)actor->textureSet)->entries + offset))->part;
             if (part && part->mesh) {
                 Mesh *mesh = part->mesh;
                 int first = Palette_GetKind(mesh);

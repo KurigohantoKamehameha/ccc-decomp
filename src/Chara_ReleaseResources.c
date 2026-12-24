@@ -68,7 +68,7 @@ void Chara_ReleaseResources(Actor *actor, unsigned char full)
     }
     CharaData_ReleaseModel(entry, ((char *)&actor->resource));
     if (full && (actor->settings->flags & 0x2000))
-        Chara_FreeDungeonIcon(actor->id, actor->variant, (actor->f20 & 2) != 0);
+        Chara_FreeDungeonIcon(actor->id, actor->variant, (actor->assetFlags & 2) != 0);
 
     ActorTextures_Release(((char *)&actor->costumeTextures));
     ActorTextures_Release(((char *)&actor->mouthTextures));

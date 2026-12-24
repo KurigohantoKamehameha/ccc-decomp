@@ -10,8 +10,8 @@ void *LoadScreen_Ctor(LoadScreen *screen)
 {
     List_Init(screen, 0);
     screen->vtable = &LoadScreen_vtable;
-    screen->f4C = 0;
-    screen->f50 = 0;
+    screen->flags = 0;
+    screen->ticks = 0;
     return screen;
 }
 

@@ -51,9 +51,9 @@ void LoadScreen_LoadAssets(void)
     LoadScreen_AddTask((int)resource);
     layoutIdForMob = LayoutRes_Get(0x26, 1);
     mob = Mob_CreateOrFail(1, layoutIdForMob, -1, 0, 0);
-    g_LoadScreen->f48 = mob;
-    *((LoadingMob *)g_LoadScreen->f48)->animation = 0x11;
-    ((LoadingMob *)g_LoadScreen->f48)->flags |= 1;
-    Mob_Play(((LoadingMob *)g_LoadScreen->f48), -1, 0, 0);
-    LayoutMob_SetLayer(((LoadingMob *)g_LoadScreen->f48), 4);
+    g_LoadScreen->mob = mob;
+    *((LoadingMob *)g_LoadScreen->mob)->animation = 0x11;
+    ((LoadingMob *)g_LoadScreen->mob)->flags |= 1;
+    Mob_Play(((LoadingMob *)g_LoadScreen->mob), -1, 0, 0);
+    LayoutMob_SetLayer(((LoadingMob *)g_LoadScreen->mob), 4);
 }

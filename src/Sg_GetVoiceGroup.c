@@ -10,7 +10,7 @@ int Sg_GetVoiceGroup(int unused, int kind)
     case 4: return 0x24;
     case 5: return 0x23;
     case 6:
-        switch (g_Save.f38) {
+        switch (g_Save.chosenServantId) {
         case 0x11: return 0x11;
         case 0x12: return 0x12;
         case 0x13: return 0x13;

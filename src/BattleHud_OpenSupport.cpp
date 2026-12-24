@@ -48,7 +48,7 @@ void BattleHud_OpenSupport(BattleHud *hud, bool on)
         hud->supportRow[i] = 0;
         hud->supportCursor[i] = 0;
     }
-    hud->f810 = 0;
+    hud->supportSkillSlot = 0;
     hud->blinkOn[0] = 0;
     hud->blinkTimer[0] = 0;
 }

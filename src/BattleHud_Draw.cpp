@@ -73,7 +73,7 @@ extern "C" void BattleHud_Draw(BattleHud *hud)
     if (hud->cmdPanelKind == -1)
         vis = 0;
     else {
-        if (Battle_ShowsTurnLimit() && hud->f83C == 0)
+        if (Battle_ShowsTurnLimit() && hud->cmdPanelFlags == 0)
             Layout_Draw(&hud->turnLimitLayout);
         BattleHud_DrawCmdPanel(hud);
         BattleHud_DrawLog(hud);
@@ -104,7 +104,7 @@ extern "C" void BattleHud_Draw(BattleHud *hud)
             BattleHud_DrawHelp();
         if (hud->supportFlags & 1)
             BattleHud_DrawSupport(hud);
-        if (hud->f83C & 2)
+        if (hud->cmdPanelFlags & 2)
             Layout_Draw(&hud->l3C0);
         Layout_Draw(&hud->l420);
         Layout_Draw(&hud->helpLayout);

@@ -53,7 +53,7 @@ extern "C" int BattleUnit_TryAddEffect(BattleUnit *unit, int kind, int power, in
         break;
     case 9:
         if (BattleCmd_MatchesFilter(cmd, (*(Cmds *)b->side).Get(unit->side, b->actionIdx))) {
-            if (unit->f17C > 0) immune = true; else if (unit->f17C < turns) { pct = power; grp = 3; } else immune = true;
+            if (unit->stunTurns > 0) immune = true; else if (unit->stunTurns < turns) { pct = power; grp = 3; } else immune = true;
             stat = 1;
         } else immune = true;
         break;
@@ -76,7 +76,7 @@ extern "C" int BattleUnit_TryAddEffect(BattleUnit *unit, int kind, int power, in
                 if (unit->state == 8) rate = (int)((float)pct * 0.5f);
                 if (AnyAt(((Group *)unit->effects), 0x16) || AnyAt(((Group *)unit->effects), 0x17)) { float k = (256.0f - (float)BattleUnit_GetDamageCut(unit)) / 256.0f; rate = (int)((float)rate * k); }
             }
-            if (t->kind == 0x12) { float f = (float)rate; float k = Boost(t->f1144); rate = (int)(f * k); };
+            if (t->kind == 0x12) { float f = (float)rate; float k = Boost(t->chargeLevel); rate = (int)(f * k); };
             Rng g;
             res = rate >= g.next() % 100;
         }

@@ -7,9 +7,9 @@ typedef struct TitleAdvice {
     unsigned char done;
     char pad35[0xF];
     void *vtable;
-    int f48;
-    int f4C;
-    int f50;
+    int mob;
+    int state;
+    int step;
     int f54;
 } TitleAdvice;
 

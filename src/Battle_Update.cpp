@@ -44,12 +44,12 @@ inline void KillAll(Battle *s)
 }
 extern "C" void Battle_Update(Battle *battle)
 {
-    switch (battle->fE4) {
+    switch (battle->loadState) {
     case 0: break;
-    case 1: Battle_LockMemory(); BattleEffect_Open(&battle->battleId); battle->fE4 = 2; break;
-    case 2: BattleEffect_StartLoad(); battle->fE4 = 3; break;
-    case 3: BattleEffect_UpdateUnitPacks(); if (BattleEffect_IsUnitPacksLoaded()) { battle->fE4 = 4; BattleEffect_RequestCommon(); } break;
-    case 4: Battle_Enter(battle); battle->fE4 = 5; break;
+    case 1: Battle_LockMemory(); BattleEffect_Open(&battle->battleId); battle->loadState = 2; break;
+    case 2: BattleEffect_StartLoad(); battle->loadState = 3; break;
+    case 3: BattleEffect_UpdateUnitPacks(); if (BattleEffect_IsUnitPacksLoaded()) { battle->loadState = 4; BattleEffect_RequestCommon(); } break;
+    case 4: Battle_Enter(battle); battle->loadState = 5; break;
     case 5: {
         if (!BattleEffect_IsCommonLoaded()) BattleEffect_UpdateCurrentLoad();
         if (battle->trackPending && !Sound_IsStreamPlaying(g_Sound, 0)) { int id = battle->track; unsigned char play = 1; Sound_PlayVoice(g_Sound, id, 0, play, 0xF, 0x7F); battle->trackPending = 0; }

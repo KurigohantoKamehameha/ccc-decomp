@@ -13,9 +13,9 @@ int Tutorial_LoadAssets(Tutorial *self)
 {
     char path[256];
     if (Pak_PendingCount() == 0) {
-        sprintf(path, s_interface_tutorial_tutorial_s_txb, g_TutorialNames[self->f48]);
+        sprintf(path, s_interface_tutorial_tutorial_s_txb, g_TutorialNames[self->tutorialId]);
         TexBank_Load(path, 0x13A, 0);
-        self->f54 = PackFile_GetCount(TexBank_Get(0x13A)->data);
+        self->pageCount = PackFile_GetCount(TexBank_Get(0x13A)->data);
         LoadScreen_SetMode(0);
         return 1;
     }

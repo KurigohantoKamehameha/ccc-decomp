@@ -10,21 +10,21 @@ void Binder_UseSavedData(bool);
 void Save_ApplyLoaded(void)
 {
     g_GameState.flags = 0;
-    if (g_Save.f5C & 4) {
-        g_Save.f5C &= ~4;
+    if (g_Save.startFlags & 4) {
+        g_Save.startFlags &= ~4;
         Save_StartNewGamePlus();
-        g_GameState.f8 = 0x47;
-    } else if (2 & g_Save.f5C) {
-        g_GameState.f8 = g_Save.f30;
+        g_GameState.nextArea = 0x47;
+    } else if (2 & g_Save.startFlags) {
+        g_GameState.nextArea = g_Save.resumeArea;
         g_GameState.entryPoint = g_Save.resumeEntryPoint;
     } else
-        g_GameState.f8 = g_Save.f64;
+        g_GameState.nextArea = g_Save.checkpointArea;
     g_GameState.fC = -1;
     SetA(g_Sound, (unsigned char)g_Save.config.bgmVolume);
     SetB(g_Sound, g_Save.config.voiceVolume);
-    if (g_Save.f5C & 1)
+    if (g_Save.startFlags & 1)
         g_GameState.flags |= 0x800;
-    g_Save.f5C &= ~3;
-    Binder_UseSavedData(g_Save.config.f58 != 0);
+    g_Save.startFlags &= ~3;
+    Binder_UseSavedData(g_Save.config.useSavedData != 0);
 }
 }

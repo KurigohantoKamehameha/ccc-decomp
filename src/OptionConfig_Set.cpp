@@ -6,7 +6,7 @@ extern "C" void OptionConfig_Set(OptionConfig *config, int messageSpeed, int voi
     config->voiceEnabled = (voiceEnabled != 0);
     config->bgmVolume = bgmVolume;
     config->voiceVolume = voiceVolume;
-    config->f10 = (p5 != 0);
+    config->cameraReversed = (p5 != 0);
     config->difficulty = difficulty;
-    config->f18 = (p7 != 0);
+    config->useSavedData = (p7 != 0);
 }

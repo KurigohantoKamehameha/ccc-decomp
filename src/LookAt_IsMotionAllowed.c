@@ -6,7 +6,7 @@ int LookAt_IsMotionAllowed(ActorMotion *state)
         return 0;
     }
 
-    int mode = state->f27C;
+    int mode = state->motionId;
     int valid = 1;
     switch (mode) {
     case 0x36:
@@ -44,7 +44,7 @@ int LookAt_IsMotionAllowed(ActorMotion *state)
         break;
     }
 
-    if (state->f278 == 0x99 && mode >= 0xAB && mode < 0xAE) {
+    if (state->charaId == 0x99 && mode >= 0xAB && mode < 0xAE) {
         valid = 0;
     }
     return valid;

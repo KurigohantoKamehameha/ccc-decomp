@@ -13,7 +13,7 @@ int *ScriptOp_0C(Script *s)
         int c = pc[3];
         g_GameState.f2C = 2;
         g_GameState.f30 = a;
-        g_GameState.f8 = b;
+        g_GameState.nextArea = b;
         g_GameState.entryPoint = c;
         }
         GameFlow_RequestNext(GameFlow_Get());

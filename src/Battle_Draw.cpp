@@ -18,7 +18,7 @@ inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; re
 void Battle_Draw(Battle *battle)
 {
     int z = 0;
-    if (battle->fE4 == 5) {
+    if (battle->loadState == 5) {
         BattleHud_Draw(battle->hud);
         Battle_DrawPhase(battle);
         RenderTask_DrawAll(battle->script);

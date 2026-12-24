@@ -36,7 +36,7 @@ extern "C" void Proc_Render3D(void)
                     continue;
                 if (a->flags & 0x8004)
                     continue;
-                if (a->f70 == 5)
+                if (a->fadeStep == 5)
                     continue;
                 if (!(*((int *)a->effect) & 1))
                     continue;
@@ -59,7 +59,7 @@ extern "C" void Proc_Render3D(void)
                 if (a->blinkTime % 8 < 3)
                     continue;
             }
-            if (a->f70 == 5)
+            if (a->fadeStep == 5)
                 continue;
             Actor_ApplyOverlay(a);
             Actor_UpdateLightTint(a);
@@ -75,7 +75,7 @@ extern "C" void Proc_Render3D(void)
                 continue;
             if (Event_IsActive())
                 continue;
-            DungeonHud_DrawNumberAt(((Vec4 *)&a->position), a->settings->radius, Chara_GetHp(a), Chara_GetMaxHp(a), Chara_GetMp(a), Chara_GetMaxMp(a), Chara_GetLevel(a), (int)(255.0f - a->f70 / 5.0f * 255.0f));
+            DungeonHud_DrawNumberAt(((Vec4 *)&a->position), a->settings->radius, Chara_GetHp(a), Chara_GetMaxHp(a), Chara_GetMp(a), Chara_GetMaxMp(a), Chara_GetLevel(a), (int)(255.0f - a->fadeStep / 5.0f * 255.0f));
         }
     }
     BgField_RunAnimatedPass();

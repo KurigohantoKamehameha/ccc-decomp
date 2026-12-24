@@ -35,7 +35,7 @@ extern "C" void Battle_ResolveAction(Battle *battle)
     for (int i = 0; i < 2; i++) {
         BattleUnit *u = battle->units.At(i);
         if (u) { BattleUnit_ClearHits(u); u->f113C = 0; u->condFlags = 0; }
-        battle->side[i].fC0 = 0; battle->unitFlags[i] = 0; battle->helpKinds[i] = 0;
+        battle->side[i].acting = 0; battle->unitFlags[i] = 0; battle->helpKinds[i] = 0;
     }
     bool done[2]; unsigned char any = 0;
     for (int i = 0; i < 2; i++) {
@@ -43,7 +43,7 @@ extern "C" void Battle_ResolveAction(Battle *battle)
         BattleUnit *u = battle->units.At(i);
         if (!u) continue;
         void *c = (void *)battle->side[i].cmd[battle->actionIdx];
-        if (u->f17C > 0) Dn(battle, done, i, 2);
+        if (u->stunTurns > 0) Dn(battle, done, i, 2);
         else if (Bt(u->statusMask, 2) && BattleCmd_IsAttack(c)) Dn(battle, done, i, 3);
         else if ((u->statusMask & 1) && BattleCmd_IsBreak(c)) Dn(battle, done, i, 3);
         else if (Bt(u->statusMask, 4) && BattleCmd_IsGuard(c)) Dn(battle, done, i, 3);
@@ -172,12 +172,12 @@ extern "C" void Battle_ResolveAction(Battle *battle)
         }
     }
     if (best == 0) { battle->side[0].results[battle->actionIdx] = 2; battle->side[1].results[battle->actionIdx] = 1; }
-    else if (best == 1) { battle->side[0].results[battle->actionIdx] = 1; battle->side[1].results[battle->actionIdx] = 2; battle->fC8 &= ~1; }
-    else if (best == 2) { battle->side[0].results[battle->actionIdx] = 0; battle->side[1].results[battle->actionIdx] = 0; battle->fC8 &= ~1; }
+    else if (best == 1) { battle->side[0].results[battle->actionIdx] = 1; battle->side[1].results[battle->actionIdx] = 2; battle->perfectFlags &= ~1; }
+    else if (best == 2) { battle->side[0].results[battle->actionIdx] = 0; battle->side[1].results[battle->actionIdx] = 0; battle->perfectFlags &= ~1; }
     else if (best == 3) { battle->side[0].results[battle->actionIdx] = 2; battle->side[1].results[battle->actionIdx] = 2; }
     else if (best == 4) { battle->side[0].results[battle->actionIdx] = 2; battle->side[1].results[battle->actionIdx] = 2; }
     else if (best == 5) { battle->side[0].results[battle->actionIdx] = 2; battle->side[1].results[battle->actionIdx] = 1; }
-    else if (best == 6) { battle->side[0].results[battle->actionIdx] = 1; battle->side[1].results[battle->actionIdx] = 2; battle->fC8 &= ~1; }
+    else if (best == 6) { battle->side[0].results[battle->actionIdx] = 1; battle->side[1].results[battle->actionIdx] = 2; battle->perfectFlags &= ~1; }
     else { battle->side[0].results[battle->actionIdx] = 0; battle->side[1].results[battle->actionIdx] = 0; }
     battle->actions[battle->actionIdx] = best; battle->stateFlags |= 2;
     Battle_StartActions(battle);

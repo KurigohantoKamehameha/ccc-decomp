@@ -14,7 +14,7 @@ void PopupDialog_Draw(void *);
 void ModeSelect_DrawText(ModeSelect *);
 void ModeSelect_Draw(ModeSelect *select)
 {
-    if (select->f1F0 != 30) {
+    if (select->state != 30) {
         Color xc;
         int *tbl = 0;
         int n = 0, i;

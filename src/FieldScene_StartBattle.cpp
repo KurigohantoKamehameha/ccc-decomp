@@ -45,7 +45,7 @@ extern "C" void FieldScene_StartBattle(FieldScene *a0, Actor *a1, Actor *a2, int
         a0->trapFlags |= 0x20000;
     }
     func_08967D0C(a0);
-    if (a2->fE4) {
+    if (a2->safeTime) {
         if ((*(int *)&a2->reactions) & 0x40) {
             a0->trapFlags |= 0x4000;
         } else {
@@ -54,65 +54,65 @@ extern "C" void FieldScene_StartBattle(FieldScene *a0, Actor *a1, Actor *a2, int
     }
     a0->f160 = -1;
     if (a1->partner) {
-        a0->f1DC[0] = (*(int *)&a1->partner->data);
-        a0->f178[0] = a1->partner->charaId;
-        a0->f1A8[0] = a1->partner->modelVariant;
-        a0->f1B8[0] = a1->partner->variant;
+        a0->unitParams[0] = (*(int *)&a1->partner->data);
+        a0->charaIds[0] = a1->partner->charaId;
+        a0->modelVariants[0] = a1->partner->modelVariant;
+        a0->costumes[0] = a1->partner->variant;
         a0->enemyIds[0] = a1->partner->id;
     }
     if (a2->partner) {
-        a0->f1DC[1] = (*(int *)&a2->partner->data);
-        a0->f178[1] = a2->partner->charaId;
-        a0->f1A8[1] = a2->partner->modelVariant;
-        a0->f1B8[1] = a2->partner->variant;
+        a0->unitParams[1] = (*(int *)&a2->partner->data);
+        a0->charaIds[1] = a2->partner->charaId;
+        a0->modelVariants[1] = a2->partner->modelVariant;
+        a0->costumes[1] = a2->partner->variant;
     } else {
-        a0->f1DC[1] = (*(int *)&a2->data);
-        a0->f1A8[1] = a2->modelVariant;
-        a0->f1B8[1] = a2->variant;
+        a0->unitParams[1] = (*(int *)&a2->data);
+        a0->modelVariants[1] = a2->modelVariant;
+        a0->costumes[1] = a2->variant;
         if (a2->battleEnemyId != -1) {
             int r = CharaParam_FindIndex();
             a2->charaId = r;
             Chara_InitParams(a2, 1, 0, 0);
             int m = (*(int *)&a2->data);
-            a0->f178[1] = r;
-            a0->f1DC[1] = m;
+            a0->charaIds[1] = r;
+            a0->unitParams[1] = m;
             a0->enemyIds[1] = a2->battleEnemyId;
         } else {
-            a0->f178[1] = a2->charaId;
+            a0->charaIds[1] = a2->charaId;
             a0->enemyIds[1] = a2->id;
         }
     }
     if (a1->leader) {
-        a0->f1DC[2] = (*(int *)&a1->leader->data);
-        a0->f178[2] = a1->leader->charaId;
-        a0->f1A8[2] = a1->leader->modelVariant;
-        a0->f1B8[2] = a1->leader->variant;
+        a0->unitParams[2] = (*(int *)&a1->leader->data);
+        a0->charaIds[2] = a1->leader->charaId;
+        a0->modelVariants[2] = a1->leader->modelVariant;
+        a0->costumes[2] = a1->leader->variant;
     } else if (a1->partner) {
-        a0->f1DC[2] = (*(int *)&a1->data);
-        a0->f178[2] = a1->charaId;
-        a0->f1A8[2] = a1->modelVariant;
-        a0->f1B8[2] = a1->variant;
+        a0->unitParams[2] = (*(int *)&a1->data);
+        a0->charaIds[2] = a1->charaId;
+        a0->modelVariants[2] = a1->modelVariant;
+        a0->costumes[2] = a1->variant;
     } else {
-        a0->f1DC[2] = 0;
-        a0->f178[2] = -1;
-        a0->f1A8[2] = 1;
-        a0->f1B8[2] = -1;
+        a0->unitParams[2] = 0;
+        a0->charaIds[2] = -1;
+        a0->modelVariants[2] = 1;
+        a0->costumes[2] = -1;
     }
     if (a2->leader) {
-        a0->f1DC[3] = (*(int *)&a2->leader->data);
-        a0->f178[3] = a2->leader->charaId;
-        a0->f1A8[3] = a2->leader->modelVariant;
-        a0->f1B8[3] = a2->leader->variant;
+        a0->unitParams[3] = (*(int *)&a2->leader->data);
+        a0->charaIds[3] = a2->leader->charaId;
+        a0->modelVariants[3] = a2->leader->modelVariant;
+        a0->costumes[3] = a2->leader->variant;
     } else if (a2->partner) {
-        a0->f1DC[3] = (*(int *)&a2->data);
-        a0->f178[3] = a2->charaId;
-        a0->f1A8[3] = a2->modelVariant;
-        a0->f1B8[3] = a2->variant;
+        a0->unitParams[3] = (*(int *)&a2->data);
+        a0->charaIds[3] = a2->charaId;
+        a0->modelVariants[3] = a2->modelVariant;
+        a0->costumes[3] = a2->variant;
     } else {
-        a0->f1DC[3] = 0;
-        a0->f178[3] = -1;
-        a0->f1A8[3] = 1;
-        a0->f1B8[3] = -1;
+        a0->unitParams[3] = 0;
+        a0->charaIds[3] = -1;
+        a0->modelVariants[3] = 1;
+        a0->costumes[3] = -1;
     }
     if (a4) {
         void *ev = (void *)(Event_Get());

@@ -6,9 +6,9 @@ typedef struct SaveConfig {
     int voiceEnabled;
     int bgmVolume;
     int voiceVolume;
-    int f50;
+    int cameraReversed;
     int difficulty;
-    int f58;
+    int useSavedData;
 } SaveConfig;
 
 typedef struct InvSlot {
@@ -35,14 +35,14 @@ typedef struct Save {
     int servantId;
     int servantCostume;
     int clearCount;
-    int f30;
+    int resumeArea;
     int resumeEntryPoint;
-    int f38;
-    int f3C;
+    int chosenServantId;
+    int chosenServantCostume;
     SaveConfig config;
-    int f5C;
+    int startFlags;
     int checkpointRound;
-    int f64;
+    int checkpointArea;
     int chapter;
     int f6C;
     int money;
@@ -89,17 +89,17 @@ typedef struct Save {
 extern Save g_Save;
 
 typedef struct GameState {
-    int f0;
+    int pauseMode;
     unsigned int flags;
-    int f8;
+    int nextArea;
     int fC;
     int entryPoint;
     int f14;
     int f18;
     int area;
     int f20;
-    int f24;
-    int f28;
+    int serial;
+    int aiValue;
     int f2C;
     int f30;
     int ev[10];

@@ -13,10 +13,10 @@ void Field_MakeSubMapPakName(FieldMapPack *o, int path, char *out, int a, int se
     int v;
     FieldDirectory_Ctor(&d);
     FieldDirectory_Find(path, &d);
-    area = g_Save.f38;
+    area = g_Save.chosenServantId;
     v = sel;
     if (sel < 0)
-        v = g_Save.f3C;
+        v = g_Save.chosenServantCostume;
     if (d.f3808) {
         if (area == 0x11)
             sprintf(out, D_08A1FFF8, path, v);

@@ -39,7 +39,7 @@ void ActorMgr_DrawBlobShadows(void)
             int draw = 0;
             if (actor->stateFlags & 0x4000) continue;
             if (actor->flags & 0x8004) continue;
-            if (actor->f70 == 5) continue;
+            if (actor->fadeStep == 5) continue;
             if (actor->settings->f20 == 1) draw = 1;
             else if (Field_HasFlag(0x200)) draw = 1;
             else if (actor->onGround) {

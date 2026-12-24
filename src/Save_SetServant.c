@@ -7,7 +7,7 @@ void Save_SetServant(int id)
 {
     Save *s = &g_Save;
     s->servantId = id;
-    s->f38 = id;
+    s->chosenServantId = id;
     void *p = CharaParam_FindIndex(id);
     ServantParam_Copy(s->servantParam, p, s->servantLevel);
     Save_RecalcParams(s->servantLevel);

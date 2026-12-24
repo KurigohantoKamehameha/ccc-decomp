@@ -13,7 +13,7 @@ void Event_RequestServantExPak(struct Event *o, int lvl)
     memset(buf, 0, 0x80);
     sv = &g_Save;
     if (sv->servantId == 0x26)
-        area = sv->f38;
+        area = sv->chosenServantId;
     else
         area = sv->servantId;
     if (area == 0x11) {
@@ -37,7 +37,7 @@ void Event_RequestServantExPak(struct Event *o, int lvl)
         k = EventRes_GetServantPakGroup(o->res, k);
         if (k == -1)
             continue;
-        if (lvl != sv->f3C)
+        if (lvl != sv->chosenServantCostume)
             Event_RequestCharaPak(o, k, 1, lvl, 0);
     }
     o->busy = 2;

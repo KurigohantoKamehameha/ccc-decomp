@@ -1,6 +1,6 @@
 struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(float a, float b, float c) : x(a), y(b), z(c) {} };
 extern "C" {
-struct Cam { char p[0x48]; int flags; int f4C; char cam[0x2E0]; V target, eye, up; char q[0x20]; V angles; float f390, f394, f398; int f39C, f3A0; float f3A4, yawMin, yawMax, smoothYaw, smoothYawGoal; int smoothFrame, actorKind; V eyeOffset; int pathId, f3D4, f3D8, battleMode, prevBattleMode; float f3E4; int viewMode, f3EC, f3F0, shotId; char r[0x48]; int f440, lastRandomShot, blendShots[8]; float blendRates[8]; char t[0x50]; int moveEase; char u[0x24]; int shakeFrame; char v[0x20]; unsigned char shakeForever; char w[0x1B]; float roll, rollStep; int rollFrames; char x[0xC]; float camAnimTime; int camAnim; unsigned char camAnimPaused, f561; };
+struct Cam { char p[0x48]; int flags; int f4C; char cam[0x2E0]; V target, eye, up; char q[0x20]; V angles; float f390, f394, f398; int f39C, f3A0; float f3A4, yawMin, yawMax, smoothYaw, smoothYawGoal; int smoothFrame, actorKind; V eyeOffset; int pathId, f3D4, modeFrames, battleMode, prevBattleMode; float aroundAngle; int viewMode, f3EC, f3F0, shotId; char r[0x48]; int f440, lastRandomShot, blendShots[8]; float blendRates[8]; char t[0x50]; int moveEase; char u[0x24]; int shakeFrame; char v[0x20]; unsigned char shakeForever; char w[0x1B]; float roll, rollStep; int rollFrames; char x[0xC]; float camAnimTime; int camAnim; unsigned char camAnimPaused, f561; };
 void Camera_SetUp(void *, const V *);
 void Camera_SetNear(void *, float);
 void Camera_SetFar(void *, float);
@@ -38,7 +38,7 @@ extern "C" void GameCamera_Reset(Cam *cam)
     cam->eyeOffset = V(0, 0, 0);
     cam->pathId = 0;
     cam->viewMode = 0;
-    cam->f3E4 = 0;
+    cam->aroundAngle = 0;
     cam->lastRandomShot = -1;
     for (unsigned int i = 0; i < 8; ++i)
         cam->blendShots[i] = -1;
@@ -51,5 +51,5 @@ extern "C" void GameCamera_Reset(Cam *cam)
     cam->camAnim = 0;
     cam->f561 = 0;
     cam->shakeForever = 0;
-    cam->f3D8 = 0;
+    cam->modeFrames = 0;
 }

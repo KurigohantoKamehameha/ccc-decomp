@@ -30,7 +30,7 @@ static inline void RotateForward(Vec4 *direction, const Vec4 *rotation)
 
 void LookAt_RefreshTarget(ActorMotion *motion, const Vec4 *position, const Vec4 *rotation)
 {
-    if (motion->f278 >= 0) {
+    if (motion->charaId >= 0) {
         Vec4 forward __attribute__((aligned(16)));
         Vec4 angles;
         LookAt_UpdateTarget(motion, position, rotation);

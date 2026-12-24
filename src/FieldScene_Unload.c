@@ -68,11 +68,11 @@ void FieldScene_Unload(FieldScene *m)
     m->trapFlags = 0;
     for (i = 0; i < 4; i++) {
         m->enemyIds[i] = -1;
-        m->f178[i] = -1;
-        m->f1DC[i] = 0;
+        m->charaIds[i] = -1;
+        m->unitParams[i] = 0;
         m->f198[i] = -1;
-        m->f1A8[i] = 1;
-        m->f1B8[i] = -1;
+        m->modelVariants[i] = 1;
+        m->costumes[i] = -1;
         m->f188[i] = 0;
     }
     m->f1C8 = 0x82;

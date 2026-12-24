@@ -5,7 +5,7 @@ int EventRes_GetServantPakId(int unused, int base, int n)
     int r = -1;
     int k = n;
     if (k >= 6 && k < 9) {
-        int ch = g_Save.f38;
+        int ch = g_Save.chosenServantId;
         if (ch == 0x11) {
             if (n == 6) r = base + 25;
             else if (n == 7) r = base + 30;

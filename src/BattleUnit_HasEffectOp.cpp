@@ -25,7 +25,7 @@ extern "C" bool BattleUnit_HasEffectOp(BattleUnitView *unit, int kind)
     case 6: r = unit->B(1); break;
     case 7: r = unit->B(2); break;
     case 8: r = unit->B(3); break;
-    case 9: r = unit->f17C > 0; break;
+    case 9: r = unit->stunTurns > 0; break;
     case 10: break;
     case 11: r = unit->AnyF(0); break;
     case 12: r = unit->AnyF(1); break;

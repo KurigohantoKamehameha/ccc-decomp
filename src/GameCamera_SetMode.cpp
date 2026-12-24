@@ -19,7 +19,7 @@ extern "C" void GameCamera_SetMode(GameCamera *camera, int mode, bool force)
         return;
     camera->prevMode = camera->mode;
     camera->mode = mode;
-    camera->f3D8 = 0;
+    camera->modeFrames = 0;
     camera->flags |= 0x100;
     camera->flags &= ~0x200;
     if (!camera->shakeForever)

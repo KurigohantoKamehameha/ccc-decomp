@@ -71,17 +71,17 @@ typedef struct BattleHud {
     float blinkTimer[5];
     int lastActionIdx;
     int supportFlags;
-    unsigned char f7F0;
+    unsigned char cmdPanelShown;
     int supportKind;
     int supportCursor[3];
     int supportRow[3];
-    int f810;
+    int supportSkillSlot;
     unsigned char helpVisible;
     int foeCmdCount;
     int revealIndex;
     int revealFrames[6];
     unsigned char revealing;
-    int f83C;
+    int cmdPanelFlags;
     int resultLevel;
     int resultExp;
     int resultMoney;
@@ -107,7 +107,7 @@ typedef struct BattleHud {
     HudSlot logSlots[2];
     HudMark supportMarks[6];
     HudTurn logTurns[2];
-    unsigned char f908;
+    unsigned char cmdPanelOpen;
     char pad909[0x3];
     int vsStep;
     unsigned char vsLoaded;
@@ -115,11 +115,11 @@ typedef struct BattleHud {
     Layout indicator;
     char scrollBar[0x90];
     char scrollStates[0xC0];
-    int fAD0;
+    int cmdPanelRequest;
     int logFadeFrame;
     int logFadeState;
     unsigned char turnCountVisible;
-    int fAE0;
+    int resultTimer;
     char padAE4[0xC];
 } BattleHud;
 

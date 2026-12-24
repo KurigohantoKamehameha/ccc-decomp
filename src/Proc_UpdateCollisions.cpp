@@ -33,7 +33,7 @@ extern "C" void Proc_UpdateCollisions(void)
             if (a->stateFlags & 0x4000) continue;
             if (!((*(int *)&g_GameState.flags) & 0x40)) { if (!(a->flags & 0x1000) && (a->flags & 4) && !Event_IsActive()) continue; }
             else if (!(a->flags & 0x1000) && (a->flags & 4)) continue;
-            if (!(a->flags & 0x1000) && a->f70 == 5) continue;
+            if (!(a->flags & 0x1000) && a->fadeStep == 5) continue;
             Actor_UpdateGround(a); FieldObj_CollideActor(a);
         }
     }
@@ -53,8 +53,8 @@ extern "C" void Proc_UpdateCollisions(void)
                 if (a->firstLock && !(a->options & 0x40)) a->firstLock--;
                 if (a->secondLock && !(a->options & 0x2000)) a->secondLock--;
                 if ((a->stateFlags & 0x10000) && a->reappearDelay) { a->reappearDelay--; if (!a->reappearDelay) Actor_Reappear(a); }
-                if ((a->options & 0x8000) && a->fE4) a->fE4--;
-                if (a->f7C < 18000) a->f7C++;
+                if ((a->options & 0x8000) && a->safeTime) a->safeTime--;
+                if (a->frameCounter < 18000) a->frameCounter++;
             }
             if (a->stateFlags & 0x4000) continue;
             bool hide = false;
@@ -69,26 +69,26 @@ extern "C" void Proc_UpdateCollisions(void)
             }
             if (a->flags & 0x4000000) hide = false;
             if (hide) {
-                if (a->flags & 0x2000) { if (a->f70 < 5) a->f70++; }
-                else { a->flags |= 0x2000; a->f70 = 1; }
+                if (a->flags & 0x2000) { if (a->fadeStep < 5) a->fadeStep++; }
+                else { a->flags |= 0x2000; a->fadeStep = 1; }
                 fade = true;
             } else if (a->flags & 0x2000) {
                 fade = true;
-                a->f70--;
-                if (a->f70 == 0 || Event_IsActive()) { a->f70 = 0; a->flags &= ~0x2000; }
+                a->fadeStep--;
+                if (a->fadeStep == 0 || Event_IsActive()) { a->fadeStep = 0; a->flags &= ~0x2000; }
             }
             if (fade && !(a->flags & 0x80)) {
-                float al = (1.0f - a->f70 / 5.0f) * Actor_GetFadeRate(a);
+                float al = (1.0f - a->fadeStep / 5.0f) * Actor_GetFadeRate(a);
                 SetAlpha(a, al);
             }
             if (!((*(int *)&g_GameState.flags) & 0x40)) { if (!(a->flags & 0x1000) && (a->flags & 4) && !Event_IsActive()) continue; }
             else if (!(a->flags & 0x1000) && (a->flags & 4)) continue;
             bool gone = false;
-            if (!(a->flags & 0x2000) && a->f70 == 5) gone = true;
+            if (!(a->flags & 0x2000) && a->fadeStep == 5) gone = true;
             if (!a->hidden) MotionSet_Update(a->model, (a->flags & 4) | gone);
             Actor_UpdateWorldMatrix(a);
             { int z = 0; a->resource.f9 = z; }
-            if ((a->stateFlags & 8) && !a->motion.f23C) Actor_UpdateLookPose(a, 1);
+            if ((a->stateFlags & 8) && !a->motion.ignoreRange) Actor_UpdateLookPose(a, 1);
             else if (!a->hidden && !((a->flags & 4) | gone)) Actor_UpdateLookPose(a, 0);
             if (!gone && !Field_HasFlag(0x4000000)) Actor_UpdateFootsteps(a, 0);
             if (a->flags & 4) continue;
@@ -96,7 +96,7 @@ extern "C" void Proc_UpdateCollisions(void)
             for (int k = 0; k < 4; k++) PaletteAnim_Update(&a->slots[k]);
             if (((*(int *)&g_GameState.flags) & 0x40) && !((*(int *)&g_GameState.flags) & 0x80)) continue;
             if (a->flags & 0x8000) continue;
-            if (a->f70 == 5) continue;
+            if (a->fadeStep == 5) continue;
             if (!BgField_GetShadowCollision()) continue;
             if (!((Eff *)a->effect)) continue;
             bool draw = false;
@@ -119,7 +119,7 @@ extern "C" void Proc_UpdateCollisions(void)
             Actor *a = n->a;
             if (a->stateFlags & 0x4000) continue;
             if (a->hidden) a->hidden--;
-            if (!g_GameState.f0) Actor_UpdateTriggerZone(a, 0);
+            if (!g_GameState.pauseMode) Actor_UpdateTriggerZone(a, 0);
             if (a->footprintDelay) a->footprintDelay--;
         }
     }

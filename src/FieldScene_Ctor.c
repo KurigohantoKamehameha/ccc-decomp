@@ -24,11 +24,11 @@ FieldScene *FieldScene_Ctor(FieldScene *o, unsigned char k)
     o->trapFlags = 0;
     for (i = 0; i < 4; i++) {
         o->enemyIds[i] = -1;
-        o->f178[i] = -1;
-        o->f1DC[i] = 0;
+        o->charaIds[i] = -1;
+        o->unitParams[i] = 0;
         o->f198[i] = -1;
-        o->f1A8[i] = 1;
-        o->f1B8[i] = -1;
+        o->modelVariants[i] = 1;
+        o->costumes[i] = -1;
         o->f188[i] = 0;
     }
     o->f1C8 = 0x82;

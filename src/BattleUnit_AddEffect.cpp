@@ -27,7 +27,7 @@ extern "C" bool BattleUnit_AddEffect(BattleUnitView *unit, int op, int a, int sl
     case 0x6: unit->Part(1, b, c); break;
     case 0x7: unit->Part(2, b, c); break;
     case 0x8: unit->Part(3, b, c); break;
-    case 0x9: { unit->f17C = c; BattleUnit_DeleteEffects(unit, 4); int k = 0x206A000; if (CharaId_GetBase(unit->kind) == 0x61) k = 0x206A00A; BattleUnit_CreateEffect(unit, k, 0, -1, 1, 4); } break;
+    case 0x9: { unit->stunTurns = c; BattleUnit_DeleteEffects(unit, 4); int k = 0x206A000; if (CharaId_GetBase(unit->kind) == 0x61) k = 0x206A00A; BattleUnit_CreateEffect(unit, k, 0, -1, 1, 4); } break;
     case 0xA: Chara_SetHp(unit->actor, 0); break;
     case 0xB: if (slot == 0 && HasAt(unit->effects, 5)) unit->Clear(0, 5); else unit->Set(slot, 0, a, b, c, threshold); break;
     case 0xC: if (slot == 0 && HasAt(unit->effects, 5)) unit->Clear(0, 5); else unit->Set(slot, 1, a, b, c, threshold); break;

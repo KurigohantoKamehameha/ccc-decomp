@@ -34,7 +34,7 @@ extern "C" int Actor_GetMoveAction(Actor *actor)
             if (Left(actor) <= 22.0f)
                 done = true;
             if ((actor->buttons[0] & 0xF) || actor->stickX != 0.0f || actor->stickY != 0.0f) {
-                if (fabs(Actor_GetStickTurn(actor, 0) * 57.29578f) > D_089AF428 && !(actor->stateFlags & 0x2000) && g_Camera->f3D8 >= 4) {
+                if (fabs(Actor_GetStickTurn(actor, 0) * 57.29578f) > D_089AF428 && !(actor->stateFlags & 0x2000) && g_Camera->modeFrames >= 4) {
                     actor->stateFlags |= 2;
                     actor->stateFlags &= ~1;
                 }
@@ -43,7 +43,7 @@ extern "C" int Actor_GetMoveAction(Actor *actor)
             }
         } else if ((actor->buttons[0] & 0xF) || actor->stickX != 0.0f || actor->stickY != 0.0f) {
             if (fabs(Actor_GetStickTurn(actor, 0) * 57.29578f) > D_089AF428 && !(actor->stateFlags & 0x2000)) {
-                if (g_Camera->f3D8 >= 4) {
+                if (g_Camera->modeFrames >= 4) {
                     r = 3;
                     actor->stateFlags |= 2;
                     actor->stateFlags &= ~1;
@@ -54,7 +54,7 @@ extern "C" int Actor_GetMoveAction(Actor *actor)
             r = 0;
     } else if ((actor->buttons[0] & 0xF) || actor->stickX != 0.0f || actor->stickY != 0.0f) {
         if (fabs(Actor_GetStickTurn(actor, 0) * 57.29578f) > D_089AF428 && !(actor->stateFlags & 0x2000)) {
-            if (g_Camera->f3D8 >= 4) {
+            if (g_Camera->modeFrames >= 4) {
                 r = 3;
                 actor->stateFlags |= 2;
                 actor->stateFlags &= ~1;

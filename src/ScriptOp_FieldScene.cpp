@@ -377,7 +377,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         break;
     case 41:
-        Field_ChangeArea(g_GameState.f8);
+        Field_ChangeArea(g_GameState.nextArea);
         s->pc += 1;
         break;
     case 42:
@@ -459,7 +459,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         Actor *ac = Actor_FindByKind(0);
         s->res = 0;
         s->res2 = 0;
-        if (ac && g_GameState.f0 == 0 && (ac->action == 1 || ac->action == 2)) {
+        if (ac && g_GameState.pauseMode == 0 && (ac->action == 1 || ac->action == 2)) {
             s->res = 1;
             s->res2 = 1;
         }

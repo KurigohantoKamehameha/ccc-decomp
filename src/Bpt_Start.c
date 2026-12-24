@@ -7,13 +7,13 @@ void Bpt_Start(Bpt *bpt,unsigned int src,unsigned int param_3)
 {
   unsigned int uVar1;
 
-  bpt->f5C = src;
-  bpt->f48 = 0;
-  bpt->f50 = 0;
-  bpt->f54 = 0;
-  bpt->f58 = param_3;
+  bpt->text = src;
+  bpt->state = 0;
+  bpt->alpha = 0;
+  bpt->fadeFrame = 0;
+  bpt->icon = param_3;
   uVar1 = Text_Parse(src,0xffffffff,0xffffffff,0xffffffff,0xffffffff,0,0,0,0,0,10);
-  bpt->f4C = uVar1;
+  bpt->tileCount = uVar1;
   Task_SetEnabled(bpt,1);
   return;
 }

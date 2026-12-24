@@ -17,9 +17,9 @@ void CharaPackEntry_Setup(CharaPackInfo *request, int arg74, int arg78, int char
     request->secondaryId = character;
     request->role = kind;
     request->linkId = arg80;
-    request->f84 = arg84;
-    request->fA4 = argA4;
-    request->f90 = arg90;
+    request->paramIndex = arg84;
+    request->params = argA4;
+    request->level = arg90;
     request->f98 = arg98;
     request->costume = variant;
     request->variant = arg8C;
@@ -43,7 +43,7 @@ void CharaPackEntry_Setup(CharaPackInfo *request, int arg74, int arg78, int char
         g_Save.servantCostume = Var_Get(19);
         if (request->secondaryId == 20)
             g_Save.servantCostume = g_Save.servantCostume == 1 ? 0 : g_Save.servantCostume;
-        g_Save.f3C = g_Save.servantCostume;
+        g_Save.chosenServantCostume = g_Save.servantCostume;
         request->costume = g_Save.servantCostume;
         break;
     case 2: request->costume = Var_Get(14); break;

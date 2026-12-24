@@ -8,8 +8,8 @@ int Var_Get(int);
 static inline void GetFloor(int *mode, int *sub)
 {
     if (g_Save.servantId == 0x26) {
-        *mode = g_Save.f38;
-        *sub = g_Save.f3C;
+        *mode = g_Save.chosenServantId;
+        *sub = g_Save.chosenServantCostume;
     } else {
         *mode = g_Save.servantId;
         *sub = g_Save.servantCostume;

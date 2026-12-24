@@ -4,11 +4,11 @@ extern "C" { void Tutorial_LoadPack(Tutorial *, int);
 void Tutorial_SetPage(Tutorial *tutorial, int page)
 {
     int p = page;
-    tutorial->f48 = page;
+    tutorial->tutorialId = page;
     if (page < 0 || (int)p > 72) {
-        tutorial->f4C = 7;
+        tutorial->state = 7;
     } else {
-        tutorial->f4C = 0;
+        tutorial->state = 0;
         Tutorial_LoadPack(tutorial, p);
     }
 } }

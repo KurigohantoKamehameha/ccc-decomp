@@ -39,7 +39,7 @@ extern "C" int BattleUnit_ChangeField(BattleUnitView *unit, int a, int b)
                         v = 1;
                     bt->houguFieldTurns = v;
                     if (unit->kind == 0x12 || unit->kind == 0x21) {
-                        unit->f1144 = 10;
+                        unit->chargeLevel = 10;
                         if (unit->K() == 0x21 && unit->side == 1) {
                             Battle *q = Battle_Get();
                             if (q)
@@ -49,8 +49,8 @@ extern "C" int BattleUnit_ChangeField(BattleUnitView *unit, int a, int b)
                     if (unit->Has(0, 0x19))
                         unit->Clear(0, 0x19);
                     if (unit->foe) {
-                        if (unit->foe->f1144 >= 10) {
-                            unit->foe->f1144 = 0;
+                        if (unit->foe->chargeLevel >= 10) {
+                            unit->foe->chargeLevel = 0;
                             if (unit->side == 0) {
                                 Battle *q = Battle_Get();
                                 if (q)

@@ -7,15 +7,15 @@ typedef struct Tutorial {
     unsigned char done;
     char pad35[0xF];
     void *vtable;
-    int f48;
-    int f4C;
-    int f50;
-    int f54;
-    int f58;
-    int f5C;
-    int f60;
-    int f64;
-    int f68;
+    int tutorialId;
+    int state;
+    int page;
+    int pageCount;
+    int fadeMode;
+    int fadeTime;
+    int fadeFrom;
+    int fadeTo;
+    int fadeColor;
 } Tutorial;
 
 #endif

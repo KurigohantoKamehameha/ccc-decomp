@@ -14,8 +14,8 @@ void Event_RequestServantPak(struct Event *o, int k)
         sv = &g_Save;
         area = sv->servantId;
         if (area == 0x26) {
-            area = sv->f38;
-            n = sv->f3C;
+            area = sv->chosenServantId;
+            n = sv->chosenServantCostume;
         } else {
             n = sv->servantCostume;
         }

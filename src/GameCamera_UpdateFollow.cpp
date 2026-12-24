@@ -66,9 +66,9 @@ extern "C" void GameCamera_UpdateFollow(Cam *cam)
             ((Fv *)&pos)->v[1] = from.y;
         }
         float yaw = Actor_GetYaw(a);
-        if (cam->mode != 0xF && !(Event_IsActive() | g_GameState.f0)) {
+        if (cam->mode != 0xF && !(Event_IsActive() | g_GameState.pauseMode)) {
             int dir = 1;
-            if (g_Save.config.f50)
+            if (g_Save.config.cameraReversed)
                 dir = -1;
             if (Off(g_Pad.f44) && Off(g_Pad.f3C)) {
                 cam->f3A0 = yaw + 3.1415927f;

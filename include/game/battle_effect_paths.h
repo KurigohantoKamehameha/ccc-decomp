@@ -14,10 +14,10 @@ typedef struct BattleEffectPaths {
 
 typedef struct BattleEffectLoader {
     char pad00[8];
-    int f8[4];
+    int unitIds[4];
     char pad18[0x40];
-    int f58[4];
-    int f68;
+    int unitVariants[4];
+    int fieldId;
     char pad6C[0x20];
     BattleEffectPaths paths;
     int state;

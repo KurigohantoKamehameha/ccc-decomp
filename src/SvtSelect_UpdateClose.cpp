@@ -45,8 +45,8 @@ void SvtSelect_UpdateClose(S *s)
         if (r != -1) {
             g_Save.servantId = r;
             g_Save.servantCostume = 0;
-            g_Save.f38 = r;
-            g_Save.f3C = 0;
+            g_Save.chosenServantId = r;
+            g_Save.chosenServantCostume = 0;
             ServantParam_Copy(g_Save.servantParam, CharaParam_FindIndex(r), g_Save.servantLevel);
             Var_Set(0x15, r);
             int lv = 0;

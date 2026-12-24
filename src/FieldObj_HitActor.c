@@ -54,7 +54,7 @@ void FieldObj_HitActor(FieldObj *b, Actor *a)
             case 0: st = 0x11; break;
             case 1: st = 0x21; break;
         }
-        a->f3CC -= 2;
+        a->autoBattleTimer -= 2;
         break;
     }
     if (fl) {
@@ -83,14 +83,14 @@ void FieldObj_HitActor(FieldObj *b, Actor *a)
                     }
                     goto end;
                 } else if (((Actor *)b->actor) && !((Actor *)b->actor)->group && (FieldStatus_GetFlags() & 0x80)) {
-                    a->fE4 = 0xE1;
+                    a->safeTime = 0xE1;
                     st |= 0x40;
                     FieldTrap_SpawnStan(a);
                 } else {
-                    a->fE4 = 0x96;
+                    a->safeTime = 0x96;
                     FieldTrap_SpawnStan(a);
                 }
-                if ((((int)a->flags) & 0x4000) && a->partner) { a->partner->fE4 = a->fE4; FieldTrap_SpawnStan(a->partner); }
+                if ((((int)a->flags) & 0x4000) && a->partner) { a->partner->safeTime = a->safeTime; FieldTrap_SpawnStan(a->partner); }
             }
         }
         end:

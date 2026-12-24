@@ -34,7 +34,7 @@ void ModeSelect_LoadAssets(ModeSelect *menu)
     position[0] = 240.0f;
     position[1] = 136.0f;
     position[2] = 0.0f;
-    menu->f1F0 = 0;
+    menu->state = 0;
 
     FileBuf_Load(((char *)&menu->text), s_interface_modeselect_modeselect_bin);
     TexBank_Load(s_interface_modeselect_modeselect_txb, 0x105, 0);

@@ -7,15 +7,15 @@ extern void Mob_Update(Entry *);
 extern void Mob_UpdateParts(void *, void *, void *, void *);
 void LoadScreen_Update(LoadScreen *screen)
 {
-    if (!(screen->f4C & 2)) {
+    if (!(screen->flags & 2)) {
         int ticks;
         if (!Pak_PendingCount())
             return;
-        ticks = ++screen->f50;
-        screen->f50 = ticks <= 150 ? ticks : 150;
-        if (!(screen->f4C & 1) && screen->f50 < 150)
+        ticks = ++screen->ticks;
+        screen->ticks = ticks <= 150 ? ticks : 150;
+        if (!(screen->flags & 1) && screen->ticks < 150)
             return;
     }
-    Mob_Update(((Entry *)screen->f48));
-    Mob_UpdateParts(((Entry *)screen->f48)->ptr, 0, 0, 0);
+    Mob_Update(((Entry *)screen->mob));
+    Mob_UpdateParts(((Entry *)screen->mob)->ptr, 0, 0, 0);
 }

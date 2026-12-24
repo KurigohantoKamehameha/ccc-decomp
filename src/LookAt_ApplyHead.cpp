@@ -32,7 +32,7 @@ void LookAt_ApplyHead(ActorMotion *motion)
         func_08998C3C(&m, &m, 0.01f);
         m.pos = pos;
         Model_SetBoneWorldMatrix((*(void * *)&motion->model), bone, &m);
-        switch (motion->f278) {
+        switch (motion->charaId) {
         case 0x98: Model_RebuildBonesSkipping((*(void * *)&motion->model), part, D_089A85A8, 3); break;
         case 1: case 2:
             if (motion->y.current <= 5.0f && motion->y.current >= -5.0f && motion->x.current != 0.0f) Model_RebuildBonesSkipping((*(void * *)&motion->model), part, D_089A8584, 4);

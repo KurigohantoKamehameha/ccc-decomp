@@ -88,15 +88,15 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int char
     a->f10 = kind;
     a->group = side;
     a->flags = 0;
-    a->f20 = 0;
+    a->assetFlags = 0;
     a->linkId = slot;
-    a->f20 |= flags;
+    a->assetFlags |= flags;
     if ((*(int *)&g_GameState.flags) & 0x40)
         Actor_SetDrawDistance(a, 23.0f);
     else
         Actor_SetDrawDistance(a, 16.0f);
     memset(a->name, 0, 0x10);
-    if (a->f20 & 2)
+    if (a->assetFlags & 2)
         sprintf(path, s_chr_s_0000_ex_dat, name);
     else
         sprintf(path, s_chr_s_0000_dat, name);
@@ -126,12 +126,12 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int char
     tab[3] = (Eq *)((int)a->script.base + ((int *)a->script.base)[9]);
     int st = Area_GetFloor(g_GameState.area);
     { int *h = (int *)a->script.base;
-    if (!st) { a->f950 = (int)h + h[11]; h = (int *)a->script.base; } else { a->f950 = (int)h + h[12]; h = (int *)a->script.base; }
+    if (!st) { a->floorScript = (int)h + h[11]; h = (int *)a->script.base; } else { a->floorScript = (int)h + h[12]; h = (int *)a->script.base; }
     int p = h[13]; a->aiScript = (int)h + p; }
     a->f1BA4 = (int)a->script.base + ((int *)a->script.base)[14];
     if (player)
     {
-        Actor_ResetAiScript(a, a->f950);
+        Actor_ResetAiScript(a, a->floorScript);
         Actor_ResetAiScript(a, a->aiScript);
     }
     a->respawnTime = 0;
@@ -146,7 +146,7 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int char
     Chara_LoadModelFiles(data, CharaData_GetModelFlags(a->settings, id), 0, player, async);
     if (data->f10 >= 0)
     {
-        if (a->f20 & 2)
+        if (a->assetFlags & 2)
             sprintf(path, s_chr_s_04d_1d_1d_psp_ex_Im, name, variant, data->f10, 0);
         else
             sprintf(path, s_chr_s_04d_1d_1d_psp_Im, name, variant, data->f10, 0);
@@ -168,7 +168,7 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int char
         ((Shp *)a->model)->f0 |= 4;
     if (data->f10 >= 0)
     {
-        if (a->f20 & 2)
+        if (a->assetFlags & 2)
             sprintf(path, s_chr_s_0002_d_ex_mob, name, data->f10);
         else
             sprintf(path, s_chr_s_0002_d_mob, name, data->f10);
@@ -285,7 +285,7 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int char
         }
     }
     Actor_SelectFace(a, 0);
-    a->f8E0 = (void *)data->script2.frameCode;
+    a->textureSet = (void *)data->script2.frameCode;
     Actor_SetBlinkMode(a, 0);
     Model_GetWorldMatrixById(&a->resource, 0x10, &m);
     a->footRestHeight = m.w.y;
@@ -392,7 +392,7 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int char
             a->costumeTextures.f1C = (void *)1;
         }
     if (player && (a->settings->flags & 0x2000))
-        Chara_LoadDungeonIcon(a->id, a->variant, (a->f20 & 2) != 0, async);
+        Chara_LoadDungeonIcon(a->id, a->variant, (a->assetFlags & 2) != 0, async);
     Actor_InitCostume(a, id, g_Save.costumePart0, g_Save.costumePart1, g_Save.costumePart2, g_Save.glassColor, g_Save.legColor, g_Save.accessoryFlags, g_Save.f22);
     Actor_AttachDefaultEffect(a, id, num);
     return a;

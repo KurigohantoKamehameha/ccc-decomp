@@ -71,7 +71,7 @@ extern "C" void PopupDialog_Update(PopupDialogView *view)
                 view->motionStarted = true;
             } else if (Layout_IsMotionStop(((char *)&view->layout)) == 1) {
                 view->motionStarted = false;
-                if (view->noPause == 0) g_GameState.f0 = 0;
+                if (view->noPause == 0) g_GameState.pauseMode = 0;
                 for (int i = 5; i >= 0; i--) view->messages[i] = 0;
                 view->state = 0;
                 MenuIndicator_Release(((char *)&view->indicator));

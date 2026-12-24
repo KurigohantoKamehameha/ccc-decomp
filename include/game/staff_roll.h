@@ -24,10 +24,10 @@ typedef struct StaffRoll {
     StateProp state;
     StaffRollParams params;
     char pad126[0x2];
-    int f128;
-    int f12C;
-    void * f130[7];
-    int f14C;
+    int page;
+    int frame;
+    void * effects[7];
+    int effectCount;
 } StaffRoll;
 
 #endif

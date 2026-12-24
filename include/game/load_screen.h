@@ -7,9 +7,9 @@ typedef struct LoadScreen {
     unsigned char done;
     char pad35[0xF];
     void *vtable;
-    void * f48;
-    int f4C;
-    int f50;
+    void * mob;
+    int flags;
+    int ticks;
 } LoadScreen;
 
 #endif

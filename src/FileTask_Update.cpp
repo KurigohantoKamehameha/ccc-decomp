@@ -33,7 +33,7 @@ void FileTask_Update(void) {
     if (Binder_IsSwitching()) return;
     if (Binder_CheckLoader()) {
         Binder_FallBackToDisc();
-        g_Save.config.f58 = 0;
+        g_Save.config.useSavedData = 0;
         return;
     }
     struct ListNode *n = g_FileTaskList.next;

@@ -79,8 +79,8 @@ extern "C" void BattleUnit_PrepareHit(BattleUnitView *unit, int unused, unsigned
         unit->hitFlags |= 1;
     int rate = Rate(TValue, kind);
     int add = 0;
-    if (kind >= 2 && unit->f1258 > 0)
-        add = unit->f1258;
+    if (kind >= 2 && unit->chainRateBonus > 0)
+        add = unit->chainRateBonus;
     int z = add;
     dmg = (int)((float)dmg * ((float)(z + rate) / 100.0f));
     if (unit->ailmentFlags & 0x10) {

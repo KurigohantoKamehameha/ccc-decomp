@@ -28,10 +28,10 @@ extern "C" void Actor_UpdateFootsteps(Actor *actor, int arg)
             step = 1;
     } else {
         if (actor->id == 0x9B) {
-            if (((int *)actor->model) && actor->f1BD0 == 3 && Left(actor) == 0.0f)
+            if (((int *)actor->model) && actor->scriptMotion == 3 && Left(actor) == 0.0f)
                 step = 1;
         } else if (actor->id == 0x23) {
-            if (((int *)actor->model) && actor->f1BD0 == 0x13A && Left(actor) == 0.0f)
+            if (((int *)actor->model) && actor->scriptMotion == 0x13A && Left(actor) == 0.0f)
                 step = 1;
         }
         if (!step) {

@@ -11,7 +11,7 @@ void BattleEffectLoader_UpdateUnitPacks(BattleEffectLoader *loader)
 {
     switch (loader->state) {
     case 0: {
-        BattleEffect_RequestField(loader->f68);
+        BattleEffect_RequestField(loader->fieldId);
         unsigned flags = 0x10;
         int i = 0;
         for (; i < 4; ++i) {

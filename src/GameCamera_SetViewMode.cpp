@@ -26,11 +26,11 @@ extern "C" int GameCamera_SetViewMode(GameCamera *view, int mode, unsigned char 
     BattleCameraData *settings = battle->camera;
     switch (view->viewMode) {
     case 1:
-        view->f3E4 = settings->f10;
+        view->aroundAngle = settings->f10;
         view->viewSide = 1;
         break;
     case 2:
-        view->f3E4 = settings->f1C;
+        view->aroundAngle = settings->f1C;
         view->viewSide = 0;
         break;
     default:

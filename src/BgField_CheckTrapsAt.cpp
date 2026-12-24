@@ -45,7 +45,7 @@ extern "C" void BgField_CheckTrapsAt(BgField *o, Actor *a, float size)
             Se(0x210);
             FieldEffect_SpawnAt(fx, &a->position);
             FieldEffect_SpawnAt(0x200005A, &a->position);
-            a->fE4 = 0x3C;
+            a->safeTime = 0x3C;
             FieldTrap_SpawnStanTrap(a);
             a->stateFlags |= 0x20;
             a->reactions |= 0x100;

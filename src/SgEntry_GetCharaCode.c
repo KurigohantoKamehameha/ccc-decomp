@@ -14,7 +14,7 @@ const char *SgEntry_GetCharaCode(int selection)
     case 4: chapter = 0x24; break;
     case 5: chapter = 0x23; break;
     case 6:
-        switch (g_Save.f38) {
+        switch (g_Save.chosenServantId) {
         case 0x11: chapter = 0x11; break;
         case 0x12: chapter = 0x12; break;
         case 0x13: chapter = 0x13; break;

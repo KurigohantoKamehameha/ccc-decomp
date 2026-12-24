@@ -37,12 +37,12 @@ extern "C" ActorMotion *LookAt_Ctor(ActorMotion *motion)
     motion->state = -1;
     motion->savedState = -1;
     motion->mode = -1;
-    motion->f22C = 0;
+    motion->bodyTurned = 0;
     motion->rangeSq = 9.0f;
     motion->savedRangeSq = 9.0f;
     motion->flags = 0;
-    motion->f23C = 0;
-    motion->f23D = 1;
+    motion->ignoreRange = 0;
+    motion->hasTarget = 1;
     motion->disabled = 0;
     motion->savedDisabled = 0;
     motion->held = 0;
@@ -58,8 +58,8 @@ extern "C" ActorMotion *LookAt_Ctor(ActorMotion *motion)
     motion->f25C = 0.0f;
     motion->f260 = 0.0f;
     func_0881037C(motion->f264);
-    motion->f27C = -1;
+    motion->motionId = -1;
     motion->pendingFlags = 0;
-    MotionKeys_Ctor(motion->f284);
+    MotionKeys_Ctor(motion->motionKeys);
     return motion;
 }

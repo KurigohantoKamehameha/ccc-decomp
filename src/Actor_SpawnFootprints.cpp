@@ -95,7 +95,7 @@ extern "C" void Actor_SpawnFootprints(Actor *actor, int air, bool on)
                         m.w.y = actor->position.y;
                         m.w.z = actor->position.z;
                     }
-                    if (!(actor->f20 & 4))
+                    if (!(actor->assetFlags & 4))
                         Actor_SpawnStepEffect(actor, &m);
                 }
             }

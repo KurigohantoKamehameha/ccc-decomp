@@ -18,7 +18,7 @@ extern "C" void Proc_UpdateInput(void)
     if (!CharaRes_AllReady())
         return;
     ActorMgr_ApplyHiddenRequest();
-    if (!g_GameState.f0)
+    if (!g_GameState.pauseMode)
     {
         for (i = 0; i <= 3; i++)
         {
@@ -85,7 +85,7 @@ extern "C" void Proc_UpdateInput(void)
                 a->nearestTarget = Actor_FindNearestTarget(a, 99999.9f, 0);
             int was = a->flags;
             a->flags &= ~4;
-            if (!g_GameState.f0)
+            if (!g_GameState.pauseMode)
                 a->flags &= ~0x400;
             if (a->nextHidden)
             {
@@ -93,9 +93,9 @@ extern "C" void Proc_UpdateInput(void)
                 a->nextHidden = 0;
             }
             a->stateFlags &= ~8;
-            if (!(a->flags & 0x80) && !a->fE4)
+            if (!(a->flags & 0x80) && !a->safeTime)
             {
-                if (a->f70 == 5 && (!(0x800000 & Field_GetFlags()) || !Event_IsActive()))
+                if (a->fadeStep == 5 && (!(0x800000 & Field_GetFlags()) || !Event_IsActive()))
                     a->flags |= 4;
                 else
                     if (!(a->stateFlags & 0x8000000))
@@ -127,13 +127,13 @@ extern "C" void Proc_UpdateInput(void)
             }
             if ((was & 4) && !(a->flags & 4))
                 a->stateFlags |= 8;
-            if (a->flags & 0x200000) { if ((a->flags & 4) || a->f70 == 5) a->respawnTime++; else a->respawnTime = 0; }
-            if (!g_GameState.f0)
+            if (a->flags & 0x200000) { if ((a->flags & 4) || a->fadeStep == 5) a->respawnTime++; else a->respawnTime = 0; }
+            if (!g_GameState.pauseMode)
                 Actor_UpdateButtons(a);
             (*(Vec3A *)&a->prevPosition) = (*(Vec3A *)&a->position);
         }
     }
-    if (Event_IsActive() || g_GameState.f0)
+    if (Event_IsActive() || g_GameState.pauseMode)
         return;
     for (i = 0; i < 4; i++)
     {

@@ -22,7 +22,7 @@ int Battle_HadHouguCmd(int index)
     }
     int i = 0;
     BattleSide *sides = battle->side;
-    int *commands = sides[index].f18;
+    int *commands = sides[index].lastCmds;
     unsigned char *enabled = sides[index].prevSkillUsed;
     for (; i < 6; ++i, ++commands) {
         if (BattleCmd_IsHougu(*commands) && enabled[i]) {

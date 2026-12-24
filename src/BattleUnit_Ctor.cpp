@@ -66,7 +66,7 @@ BattleUnit *BattleUnit_Ctor(BattleUnit *unit, int arg)
     Li(&unit->events123C, 0x20);
     Li(&unit->textEvents, 0x74);
     Li(&unit->events1244, 0x18);
-unit->f1258 = 0; Li(&unit->messages, 0x50); Vec3WA *bq = &unit->f1280; unit->f1268 = unit->f126C = unit->f1270 = unit->f1274 = unit->f1278 = -1; unit->f1260 = -1; unit->f1264 = 0; Vs(bq);    unit->f1290 = 1;
+unit->chainRateBonus = 0; Li(&unit->messages, 0x50); Vec3WA *bq = &unit->f1280; unit->f1268 = unit->f126C = unit->f1270 = unit->f1274 = unit->f1278 = -1; unit->f1260 = -1; unit->f1264 = 0; Vs(bq);    unit->f1290 = 1;
     unit->f1291 = 0;
     unit->f12A8 = -1;
     unit->f12AC = unit->f12B0 = unit->f12B4 = -1;

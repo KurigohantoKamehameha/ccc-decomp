@@ -9,7 +9,7 @@ inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 inline V operator-(const V &a, const V &b) { V o; V r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); return o; }
 inline V operator+(const V &a, const V &b) { V o; V r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); return o; }
 inline V operator*(const V &a, float k) { V o; V r; Vfpu_Vec3Scale(&r, &a, k); Copy(o, r); return o; }
-struct Cam { char p00[0x48]; int flags; char p4C[4]; char camera[0x14]; float f64; char p68[8]; V f70, f80; char p90[0x10]; float fA0; char pA4[0x27C]; int kind; char p324[0xC]; V f330, f340; char p350[0x88]; int f3D8; char p3DC[0x104]; V shakeEye, shakeTarget; char p500[0x58]; float camAnimTime; void *camAnim; unsigned char camAnimPaused, f561; char p562[0xE]; char moveTarget[0x10]; float moveYaw, moveScale;
+struct Cam { char p00[0x48]; int flags; char p4C[4]; char camera[0x14]; float f64; char p68[8]; V f70, f80; char p90[0x10]; float fA0; char pA4[0x27C]; int kind; char p324[0xC]; V f330, f340; char p350[0x88]; int modeFrames; char p3DC[0x104]; V shakeEye, shakeTarget; char p500[0x58]; float camAnimTime; void *camAnim; unsigned char camAnimPaused, f561; char p562[0xE]; char moveTarget[0x10]; float moveYaw, moveScale;
     V At() const { return f330; } V Eye() const { return f340; } void PutAt(V *r) const { r->x = f330.x; r->y = f330.y; r->z = f330.z; } void PutEye(V *r) const { r->x = f340.x; r->y = f340.y; r->z = f340.z; }
     void SetEye(V &t, const V *v) { if (v) t = *v; f340 = t; } void SetAt(V &t, const V *v) { if (v) t = *v; f330 = t; } };
 extern "C" {
@@ -23,14 +23,14 @@ void GameCamera_Update(Cam *cam)
     int upd = 0;
     V t, u;V *pt = &t, *pu = &u;
     switch (cam->kind) {
-    case 1: case 15: if (!g_GameState.f0) GameCamera_UpdateFollow(cam); break;
+    case 1: case 15: if (!g_GameState.pauseMode) GameCamera_UpdateFollow(cam); break;
     case 2: GameCamera_UpdateBattle(cam); upd = 1; break;
-    case 3: if (!g_GameState.f0) GameCamera_UpdateFixed(cam); break;
-    case 4: if (g_GameState.f0) break; GameCamera_UpdateMove(cam); upd = 1;
+    case 3: if (!g_GameState.pauseMode) GameCamera_UpdateFixed(cam); break;
+    case 4: if (g_GameState.pauseMode) break; GameCamera_UpdateMove(cam); upd = 1;
     case 5: break;
     case 6: case 9: GameCamera_UpdateOnPath(cam); break;
     case 7: GameCamera_UpdateShot(cam); upd = 1; break;
-    case 8: if (!g_GameState.f0) GameCamera_UpdateOrbit(cam); break;
+    case 8: if (!g_GameState.pauseMode) GameCamera_UpdateOrbit(cam); break;
     case 11: GameCamera_UpdateKeyMove(cam); break;
     case 12: {
 
@@ -56,6 +56,6 @@ void GameCamera_Update(Cam *cam)
     GameCamera_StepRoll(cam);
     GameCamera_StepFov(cam);
     GameCamera_ApplyToCamera(cam);
-    if (++cam->f3D8 >= 4) cam->flags &= ~0x100;
+    if (++cam->modeFrames >= 4) cam->flags &= ~0x100;
 }
 }

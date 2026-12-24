@@ -22,12 +22,12 @@ extern "C" void func_0895D4AC(char *out, int n, int kind)
     case 26: Put(out, 0x2cc); break;
     case 27: Put(out, 0x2d8); break;
     case 0: {
-        int k = g_Save.f38;
-        if (k == 0x11) { Put(out, g_Save.f3C + 0x2CE); }
-        else if (k == 0x12) { Put(out, g_Save.f3C + 0x2BD); }
-        else if (k == 0x13) { Put(out, g_Save.f3C + 0x2DA); }
-        else if (k == 0x14) { Put(out, g_Save.f3C + 0x2C4); }
-        else { Put(out, g_Save.f3C + 0x2CE); }
+        int k = g_Save.chosenServantId;
+        if (k == 0x11) { Put(out, g_Save.chosenServantCostume + 0x2CE); }
+        else if (k == 0x12) { Put(out, g_Save.chosenServantCostume + 0x2BD); }
+        else if (k == 0x13) { Put(out, g_Save.chosenServantCostume + 0x2DA); }
+        else if (k == 0x14) { Put(out, g_Save.chosenServantCostume + 0x2C4); }
+        else { Put(out, g_Save.chosenServantCostume + 0x2CE); }
         break;
     }
     }

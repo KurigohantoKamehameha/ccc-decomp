@@ -26,7 +26,7 @@ void SgAsset_Release(SgAsset *asset)
         TexBank_Free(asset->bank);
     }
     asset->bank = none;
-    asset->f8 = none;
+    asset->kind = none;
     asset->step = 0;
     asset->txbName = 0;
     asset->pakName = 0;

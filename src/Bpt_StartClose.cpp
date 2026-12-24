@@ -2,5 +2,5 @@
 
 extern "C" void Bpt_StartClose(Bpt *bpt)
 {
-    bpt->f48 = 2;
+    bpt->state = 2;
 }

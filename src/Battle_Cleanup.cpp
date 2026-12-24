@@ -44,7 +44,7 @@ void Battle_Cleanup(Battle *battle)
     Battle_CleanupStub(battle);
     Battle_CloseEffects(battle);
     Field_SetBattleParam(&battle->battleId);
-    func_089688E8(&battle->fC0);
+    func_089688E8(&battle->outcome);
     Field_SetEnabled(1, 0);
     GameCamera_SetRoll(g_Camera, 0.0f);
     GameCamera_StartRollStep(g_Camera, 0.0f, 0);

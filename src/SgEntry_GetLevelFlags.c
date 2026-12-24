@@ -11,7 +11,7 @@ const int * SgEntry_GetLevelFlags(int id)
     case 4: return g_SgLevelFlags4;
     case 5: return g_SgLevelFlags5;
     case 6:
-        switch (g_Save.f38) {
+        switch (g_Save.chosenServantId) {
         case 17: return g_SgLevelFlags8;
         case 18: return g_SgLevelFlags9;
         case 19: return g_SgLevelFlags10;

@@ -15,7 +15,7 @@ extern "C" void BattleHud_OpenCmdPanel(BattleHud *hud, int kind, unsigned char r
     Battle *b = Battle_Get();
     if (b) {
         hud->helpVisible = 0;
-        hud->f7F0 = !on;
+        hud->cmdPanelShown = !on;
         if (kind == 0 || kind == 1 || kind == 4) {
             BattleSideView *sd = (BattleSideView *)b->side;
             hud->foeCmdCount = sd[1].Count();
@@ -23,8 +23,8 @@ extern "C" void BattleHud_OpenCmdPanel(BattleHud *hud, int kind, unsigned char r
             for (int i = 0; i < 6; i++)
                 hud->revealFrames[i] = 0;
             hud->revealing = hud->foeCmdCount > 0;
-            if (!hud->revealing && !hud->f7F0) {
-                hud->f7F0 = 1;
+            if (!hud->revealing && !hud->cmdPanelShown) {
+                hud->cmdPanelShown = 1;
                 Battle_PlayTurnVoice(b);
             }
         }
@@ -50,7 +50,7 @@ extern "C" void BattleHud_OpenCmdPanel(BattleHud *hud, int kind, unsigned char r
             break;
         case 3:
             Layout_PlayMotion(hud, 3, restart, skip);
-            hud->f908 = 1;
+            hud->cmdPanelOpen = 1;
             break;
         }
         hud->cmdPanelVisible = 1;

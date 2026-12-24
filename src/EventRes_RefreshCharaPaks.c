@@ -28,9 +28,9 @@ int EventRes_RefreshCharaPaks(EventRes *m, int arg)
         EventRes_ReleasePakById(m, m->files2[i].id);
         v = EventRes_GetServantPakId(m, arg, k);
         if (k < 6 || k >= 9) continue;
-        if (g_Save.f38 == 0x11) sprintf(buf, D_089BD724, k, arg);
-        else if (g_Save.f38 == 0x12) sprintf(buf, D_089BD738, k, arg);
-        else if (g_Save.f38 == 0x13) sprintf(buf, D_089BD74C, k, arg);
+        if (g_Save.chosenServantId == 0x11) sprintf(buf, D_089BD724, k, arg);
+        else if (g_Save.chosenServantId == 0x12) sprintf(buf, D_089BD738, k, arg);
+        else if (g_Save.chosenServantId == 0x13) sprintf(buf, D_089BD74C, k, arg);
         else sprintf(buf, D_089BD760, k, arg);
         if (EventRes_HasPakId(m, v)) continue;
         found = 1;

@@ -16,7 +16,7 @@ void Event_RequestCharaPak(Event *a0, int a1, unsigned char a2, int a3, unsigned
     int base;
     if (a3 == -1) {
         if (g_Save.servantId == 0x26) {
-            s5 = g_Save.f3C;
+            s5 = g_Save.chosenServantCostume;
         } else {
             s5 = g_Save.servantCostume;
         }
@@ -24,7 +24,7 @@ void Event_RequestCharaPak(Event *a0, int a1, unsigned char a2, int a3, unsigned
     k = a1;
     base = s5;
     if (k >= 6 && k < 9) {
-        int ch = g_Save.f38;
+        int ch = g_Save.chosenServantId;
         if (ch == 0x11) {
             sprintf(buf, D_089BD724, a1, base);
             if (a1 == 6) {

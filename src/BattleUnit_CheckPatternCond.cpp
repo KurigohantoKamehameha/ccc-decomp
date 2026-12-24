@@ -13,7 +13,7 @@ struct BattleUnitView : BattleUnit {
     bool AnyG(int k) const;
 };
 struct BattleSideView : BattleSide {
-    int Id(int i) const { const int *p = f18; return p[i]; }
+    int Id(int i) const { const int *p = lastCmds; return p[i]; }
     unsigned char On(unsigned int i) const { return prevSkillUsed[i]; }
 };
 struct BattleView : Battle {
@@ -96,8 +96,8 @@ extern "C" bool BattleUnit_CheckPatternCond(BattleUnitView *unit, int type, int 
     case 0x38: r = unit->f12A0 >= kind; break;
     case 0x39: r = unit->f12A0 <= kind; break;
     case 0x3a: r = unit->f12A0 == kind; break;
-    case 0x3e: r = unit->f1144 <= kind; break;
-    case 0x3f: r = unit->f1144 > kind; break;
+    case 0x3e: r = unit->chargeLevel <= kind; break;
+    case 0x3f: r = unit->chargeLevel > kind; break;
     default: r = false; break;
     }
     return r;

@@ -40,7 +40,7 @@ extern "C" void Actor_UpdateLightTint(Actor *actor)
     }
     if ((actor->options & 0x8000) && !Event_IsActive()) {
         Cu c;
-        int t = actor->fE4 % 40;
+        int t = actor->safeTime % 40;
         if (t < 20) {
             k = t / 20.0f;
             to = 0xFF969696;

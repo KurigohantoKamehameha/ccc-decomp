@@ -22,7 +22,7 @@ void OptionMenu_UpdateClose(OptionMenu *menu)
     case 0:
         Layout_PlayMotion(((void *)((char *)&menu->layout)), 1, 1, 0);
         OptionMenu_SetPhase(((void *)((char *)&menu->state)), 1);
-        Binder_UseSavedData((g_Save.config.f58 != 0) & 0xFF);
+        Binder_UseSavedData((g_Save.config.useSavedData != 0) & 0xFF);
         break;
     case 1:
         if ((Layout_IsMotionStop(((void *)((char *)&menu->layout))) != 0) && (Binder_IsSwitching() == 0)) {

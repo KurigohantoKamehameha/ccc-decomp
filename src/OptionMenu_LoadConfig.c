@@ -34,6 +34,6 @@ void OptionMenu_LoadConfig(ConfigScreen *screen)
     SaveConfig_SetDefaults(&defaults);
     screen->defaults = defaults;
     OptionConfig_Set(screen->controls, screen->current.messageSpeed, screen->current.voiceEnabled,
-                  screen->current.bgmVolume, screen->current.voiceVolume, screen->current.f50,
-                  screen->current.difficulty, screen->current.f58);
+                  screen->current.bgmVolume, screen->current.voiceVolume, screen->current.cameraReversed,
+                  screen->current.difficulty, screen->current.useSavedData);
 }

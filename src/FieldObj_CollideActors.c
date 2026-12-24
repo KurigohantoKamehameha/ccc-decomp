@@ -20,7 +20,7 @@ void FieldObj_CollideActors(void) {
         for (an = h->next; an != h; an = an->next) {
             struct Actor *a = an->a;
             if (a->stateFlags & 0x4000) continue;
-            if (!(a->flags & 0x1000) && a->f70 == 5) continue;
+            if (!(a->flags & 0x1000) && a->fadeStep == 5) continue;
             for (j = 0; j < 4; j++) {
                 FieldObjNode *n;
                 if (i == j) continue;

@@ -24,15 +24,15 @@ typedef struct CharaPackInfo {
     int id;
     int secondaryId;
     int linkId;
-    int f84;
+    int paramIndex;
     int costume;
     int variant;
-    int f90;
+    int level;
     int spawn;
     int f98;
     int battleEnemyId;
     int scriptMarker;
-    int fA4;
+    int params;
     unsigned char player;
     unsigned char quiet;
     unsigned char force;

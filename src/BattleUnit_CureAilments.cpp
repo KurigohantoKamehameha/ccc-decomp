@@ -21,9 +21,9 @@ extern "C" bool BattleUnit_CureAilments(BattleUnitView *unit, int kind)
         BattleUnit_ClearAilment(unit);
     }
     if (kind == 1 || kind == 2) {
-        if (!r && unit->f17C > 0)
+        if (!r && unit->stunTurns > 0)
             r = true;
-        unit->f17C = 0;
+        unit->stunTurns = 0;
         BattleUnit_DeleteEffects(unit, 4);
         if (kind == 1) {
             for (int i = 0, *st = unit->statusTypes; i < 4; i++) {

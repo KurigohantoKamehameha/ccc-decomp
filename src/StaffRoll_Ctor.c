@@ -20,9 +20,9 @@ int StaffRoll_Ctor(StaffRoll *roll)
   Layout_Init((Layout *)((char *)&roll->layout));
   Layout_Init((Layout *)((char *)&roll->layoutB0));
   StaffRollState_Ctor((char *)&roll->state);
-  roll->f128 = 0;
-  roll->f12C = 0;
-  roll->f14C = 0;
+  roll->page = 0;
+  roll->frame = 0;
+  roll->effectCount = 0;
   uVar2 = 0;
   iVar1 = roll;
   do {

@@ -15,65 +15,65 @@ return (a2 << 24 | b2 << 16) | (g2 << 8 | r2);
 }
 void Tutorial_Update(Tutorial *tutorial)
 {
-    if (tutorial->f4C == 7) {
+    if (tutorial->state == 7) {
         tutorial->done = 1;
         return;
     }
-    switch (tutorial->f4C) {
+    switch (tutorial->state) {
     case 1:
         if (Tutorial_LoadAssets(tutorial)) {
-            tutorial->f58 = 1;
-            tutorial->f68 = 0;
-            tutorial->f5C = 0;
-            tutorial->f60 = 0;
-            tutorial->f64 = -1;
-            tutorial->f4C = 3;
-            if (tutorial->f48 != 31) GameState_Set(1);
+            tutorial->fadeMode = 1;
+            tutorial->fadeColor = 0;
+            tutorial->fadeTime = 0;
+            tutorial->fadeFrom = 0;
+            tutorial->fadeTo = -1;
+            tutorial->state = 3;
+            if (tutorial->tutorialId != 31) GameState_Set(1);
         }
         break;
     case 3:
-        if (tutorial->f5C >= 10) {
-            tutorial->f4C = 4;
-            tutorial->f58 = 0;
+        if (tutorial->fadeTime >= 10) {
+            tutorial->state = 4;
+            tutorial->fadeMode = 0;
         }
         break;
     case 4:
         if (Hit(9)) {
-            if (tutorial->f48 != 31) Play(3, false);
-            if (++tutorial->f50 >= tutorial->f54) {
-                tutorial->f4C = 5;
-                tutorial->f50 = tutorial->f54 - 1;
-                tutorial->f58 = 1;
-                tutorial->f68 = 0;
-                tutorial->f5C = 0;
-                if (tutorial->f48 == 31) {
-                    tutorial->f58 = 2;
-                    tutorial->f60 = 0;
-                    tutorial->f64 = 0xFF000000;
+            if (tutorial->tutorialId != 31) Play(3, false);
+            if (++tutorial->page >= tutorial->pageCount) {
+                tutorial->state = 5;
+                tutorial->page = tutorial->pageCount - 1;
+                tutorial->fadeMode = 1;
+                tutorial->fadeColor = 0;
+                tutorial->fadeTime = 0;
+                if (tutorial->tutorialId == 31) {
+                    tutorial->fadeMode = 2;
+                    tutorial->fadeFrom = 0;
+                    tutorial->fadeTo = 0xFF000000;
                 } else {
-                    tutorial->f60 = -1;
-                    tutorial->f64 = 0xFFFFFF;
+                    tutorial->fadeFrom = -1;
+                    tutorial->fadeTo = 0xFFFFFF;
                 }
             }
-        } else if (Hit(10) && tutorial->f48 != 31) {
-            if (tutorial->f50 > 0) {
-                tutorial->f50--;
+        } else if (Hit(10) && tutorial->tutorialId != 31) {
+            if (tutorial->page > 0) {
+                tutorial->page--;
                 Play(5, false);
             }
         }
         break;
     case 5:
-        if (tutorial->f5C >= 10) {
-            tutorial->f4C = 7;
-            if (tutorial->f48 != 31) GameState_Set(0);
-            else if (tutorial->f48 == 31) ScreenFx_StartFade(0, 0xFF000000, 1, 0);
+        if (tutorial->fadeTime >= 10) {
+            tutorial->state = 7;
+            if (tutorial->tutorialId != 31) GameState_Set(0);
+            else if (tutorial->tutorialId == 31) ScreenFx_StartFade(0, 0xFF000000, 1, 0);
         }
         break;
     }
-    if (tutorial->f58) {
-        tutorial->f5C++;
-        tutorial->f5C = Clamp(tutorial->f5C, 0, 10);
-        tutorial->f68 = Lerp(tutorial->f60, tutorial->f64, 10, tutorial->f5C);
+    if (tutorial->fadeMode) {
+        tutorial->fadeTime++;
+        tutorial->fadeTime = Clamp(tutorial->fadeTime, 0, 10);
+        tutorial->fadeColor = Lerp(tutorial->fadeFrom, tutorial->fadeTo, 10, tutorial->fadeTime);
     }
 }
 }

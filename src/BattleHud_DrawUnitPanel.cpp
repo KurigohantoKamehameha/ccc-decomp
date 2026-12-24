@@ -95,7 +95,7 @@ x = (int)pos.x; y = (int)pos.y; float gm = g_HudMpDrain; alpha = c.a; if (gm != 
     BattleHud_DrawStatusIcons(s, side);
     int fade = s->Fade(alpha);
     if (u && (v->kind == 18 || v->kind == 33)) {
-        int n = v->f1144;
+        int n = v->chargeLevel;
         if (n > 0) {
             int px = Px(side); int al = n < 6 ? alpha : fade; bool few = n < 6;
             if (n < 7) { Ic(px, 2, Rgb(al, 0xFFFFFF), 0x1F4008A, z);  int tex = 0x1F40090; if (few) tex = n + 0x1F4008B; Ic(px, 22, Rgb(al, 0xFFFFFF), tex, z); } else Ic(px, 2, Rgb(al, 0xFFFFFF), 0x1F4008B, z);

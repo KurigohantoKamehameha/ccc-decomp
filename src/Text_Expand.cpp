@@ -66,7 +66,7 @@ char *Text_Expand(const char *src, char *out, int size) {
                 const char *end = strstr(p, D_089BE170);
                 if (end) {
                     const char *q;
-                    switch (g_Save.f38) {
+                    switch (g_Save.chosenServantId) {
                     case 0x11: q = p + 5; break;
                     case 0x12: q = strstr(p, D_089BE174) + 2; break;
                     case 0x13: q = strstr(p, D_089BE174) + 2; q = strstr(q, D_089BE174) + 2; break;
@@ -81,7 +81,7 @@ char *Text_Expand(const char *src, char *out, int size) {
                     p += 2;
                 }
             } else if (p[1] == 'S' && p[2] == 'V' && p[3] == 'T') {
-                const char *name = CharaId_GetClassName(g_Save.f38);
+                const char *name = CharaId_GetClassName(g_Save.chosenServantId);
                 if (name) { PUT(name); SKIP(ServantTag); continue; }
             } else if (p[1] == 'S' && p[2] == 'K') {
                 char num[4];

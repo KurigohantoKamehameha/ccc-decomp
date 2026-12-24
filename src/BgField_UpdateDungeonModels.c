@@ -25,7 +25,7 @@ void Model_Update(Sub *);
 void BgField_UpdateDungeonModels(BgField *s)
 {
     int i;
-    if (g_GameState.f0) return;
+    if (g_GameState.pauseMode) return;
     FieldAsset_UpdatePropColors();
     if (((DungeonMap *)s->map)) {
         int n = DesignData_GetModelCount(((DungeonMap *)s->map)->design);
@@ -51,5 +51,5 @@ void BgField_UpdateDungeonModels(BgField *s)
         }
         Model_Update(&((E *)s->models)[i].sub);
     }
-    if (!g_GameState.f0) s->dungeonAnimTime += s->dungeonAnimStep;
+    if (!g_GameState.pauseMode) s->dungeonAnimTime += s->dungeonAnimStep;
 }

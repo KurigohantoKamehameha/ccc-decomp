@@ -19,7 +19,7 @@ void LookAt_UpdateBones(ActorMotion *motion, Model *model)
     if (model) {
         void *a, *b, *c;
         if (model->f80)
-            motion->f27C = model->f80->f4;
+            motion->motionId = model->f80->f4;
         a = Model_GetBoneMatrix(model, Model_FindBone(model, 4));
         b = Model_GetBoneMatrix(model, Model_FindBone(model, 2));
         c = Model_GetBoneMatrix(model, Model_FindBone(model, 3));

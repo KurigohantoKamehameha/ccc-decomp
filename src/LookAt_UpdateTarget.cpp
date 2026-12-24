@@ -40,10 +40,10 @@ extern "C" void LookAt_UpdateTarget(ActorMotion *motion, const V *pos, const V *
     NearA(motion->ownerRot.x, deg.x);
     NearA(motion->ownerRot.y, deg.y);
     NearA(motion->ownerRot.z, deg.z);
-    motion->f23D = 0;
+    motion->hasTarget = 0;
     switch (motion->state) {
     case 0:
-        if (motion->f278 == 0 || motion->f278 == 1 || motion->f278 == 13) {
+        if (motion->charaId == 0 || motion->charaId == 1 || motion->charaId == 13) {
             if (!Field_IsActive())
                 break;
             Ev *e = FieldTrigger_GetCurrent();
@@ -59,7 +59,7 @@ extern "C" void LookAt_UpdateTarget(ActorMotion *motion, const V *pos, const V *
             Actor_GetHeadPos(q->actor, &t);
             LookAt_FilterTarget(&u, dst, &t);
             *dst = u;
-            motion->f23D = 1;
+            motion->hasTarget = 1;
         } else {
             A *a = Actor_FindById(g_Save.playerId);
             if (a) {
@@ -69,7 +69,7 @@ extern "C" void LookAt_UpdateTarget(ActorMotion *motion, const V *pos, const V *
                 LookAt_FilterTarget(&u, dst, &t);
                 *dst = u;
             }
-            motion->f23D = 1;
+            motion->hasTarget = 1;
         }
         break;
     case 1:
@@ -78,7 +78,7 @@ extern "C" void LookAt_UpdateTarget(ActorMotion *motion, const V *pos, const V *
             V *dst = ((V *)&motion->position);
             LookAt_FilterTarget(&u, dst, ((V *)&motion->targetPoint));
             *dst = u;
-            motion->f23D = 1;
+            motion->hasTarget = 1;
             break;
         }
     case 2:
@@ -89,7 +89,7 @@ extern "C" void LookAt_UpdateTarget(ActorMotion *motion, const V *pos, const V *
             Actor_GetHeadPos(a, &t);
             LookAt_FilterTarget(&u, dst, &t);
             *dst = u;
-            motion->f23D = 1;
+            motion->hasTarget = 1;
         }
         break;
     }

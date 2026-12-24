@@ -9,7 +9,7 @@ void LookAt_ApplyBones(ActorMotion *motion,int on)
 {
   LookAt_ReadHeadPose((int)motion,on);
   if ((((motion->flags & 2) == 0) && ((motion->flags & 8) == 0))
-     && (motion->f23D == '\x01')) {
+     && (motion->hasTarget == '\x01')) {
     LookAt_ApplyBody(motion);
   }
   else {

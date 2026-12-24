@@ -13,7 +13,7 @@ void Flag_Split(unsigned, int *, int *);
 void BattleUnit_DeleteEffects(void *, int);
 }
 struct BattleUnitView : BattleUnit {
-    void Done() { f17C = 0; BattleUnit_DeleteEffects(this, 4); }
+    void Done() { stunTurns = 0; BattleUnit_DeleteEffects(this, 4); }
     void Clear(int j) { int word, bit; Flag_Split(j, &word, &bit); effects[0].flags[word] &= ~(1 << bit); effectTurns[0][j] = 0; effectAmounts[0][j] = 0; effectTypes[0][j] = 0; effectIds[0][j] = 0; }
 };
 

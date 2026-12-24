@@ -8,7 +8,7 @@ int Battle_UpdateFoeAction(Battle *battle)
     if (BattleUnit_IsActionDone(units[1])) {
         r = 1;
         Battle_Finish(battle);
-        battle->fC0 = 1;
+        battle->outcome = 1;
     }
     return r;
 }

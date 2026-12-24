@@ -15,7 +15,7 @@ typedef struct ModeSelect {
     FileRef text;
     char padBC[0x4];
     PopupDialog dialog;
-    int f1F0;
+    int state;
     int f1F4;
     char pad1F8[0x8];
 } ModeSelect;

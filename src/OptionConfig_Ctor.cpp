@@ -6,8 +6,8 @@ extern "C" OptionConfig *OptionConfig_Ctor(OptionConfig *config)
     config->voiceEnabled = 1;
     config->bgmVolume = 0xA;
     config->voiceVolume = 0xA;
-    config->f10 = 1;
+    config->cameraReversed = 1;
     config->difficulty = 0;
-    config->f18 = 0;
+    config->useSavedData = 0;
     return config;
 }

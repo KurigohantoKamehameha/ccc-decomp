@@ -50,11 +50,11 @@ void BattleEffectLoader_StartLoad(BattleEffectLoader *loader)
     BattleEffectPaths *paths = &loader->paths;
     BattleEffectPaths_SetCommon(paths, s_pack_0000_btl_cmn_eft);
     for (i = 0; i < 4; ++i) {
-        int id = loader->f8[i];
+        int id = loader->unitIds[i];
         if (id < 0) continue;
         const char *name = Chara_GetSlot(id);
         if (!name) continue;
-        int variant = loader->f58[i];
+        int variant = loader->unitVariants[i];
         memset(path, 0, sizeof(path));
         if (SupportsVariant(id) && variant >= 0)
             sprintf(path, s_pack_0001_btl_s_d_mot, name, variant);

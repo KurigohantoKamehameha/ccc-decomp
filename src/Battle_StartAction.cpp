@@ -35,7 +35,7 @@ void Battle_StartAction(Battle *state)
     } else {
         state->stateFlags |= 1;
     }
-    state->f359 = 0;
+    state->betweenActions = 0;
     ActionDisplay *display = Battle_GetHud();
     if (display) {
         display->active = 1;

@@ -3,7 +3,7 @@
 struct IMat { int m[16]; } __attribute__((aligned(16)));
 struct Rows { Vec4A x, y, z, w; };
 union Mat { IMat i; Rows r; };
-struct Bone { char p00[4]; void *model, *actor; char pC[0x30]; float f3C, f40; char p44[0x20]; int f64; char p68[4]; float f6C, f70; char p74[4]; float f78; char p7C[0x1B0]; int f22C; char p230[8]; int flags; char p23C[0x3C]; int f278; inline void Aim(float cur, float turn, int arg, int free); };
+struct Bone { char p00[4]; void *model, *actor; char pC[0x30]; float f3C, f40; char p44[0x20]; int f64; char p68[4]; float f6C, f70; char p74[4]; float f78; char p7C[0x1B0]; int bodyTurned; char p230[8]; int flags; char p23C[0x3C]; int charaId; inline void Aim(float cur, float turn, int arg, int free); };
 extern "C" { int LookTurn_IsInRange(float *); void LookTurn_StepYaw(float *, int, int, int); int LookAt_IsMotionAllowed(Bone *); int LookAt_IsBodyAllowed(Bone *); void *Model_FindBoneIndex(void *, int); void Model_GetBoneWorldMatrix(void *, void *, Mat *); IMat Actor_GetBodyMatrix(void *); float LookAt_GetMatrixYawDeg(Bone *, Mat *); double func_08988808(double); float Angle_Diff(float, float);
 float Mat4_GetYaw(Mat *); int LookTurn_IsInRange(float *); void LookTurn_StepYaw(float *, int, int, int); float Mat4_GetPitch(Mat *); float Mat4_GetRoll(Mat *); void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotX(Mat *, Mat *, float); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void sceVfpuMatrix4RotZ(Mat *, Mat *, float); void func_08998C3C(Mat *, Mat *, float); void Model_SetBoneWorldMatrix(void *, void *, Mat *); void Model_RebuildBonesPruned(void *, int, const void *, int);
 extern const char D_089A8568[1], D_089A8580[1]; }
@@ -56,11 +56,11 @@ extern "C" void LookAt_ApplyBody(Bone *bone)
     bone->f78 = Aturn + cur;
     LookTurn_StepYaw(&bone->f6C, bone->f64, LookTurn_IsInRange(&bone->f3C), fr);
     if (Aturn != 0.0f) {
-        if (++bone->f22C > 0)
-            bone->f22C = 1;
+        if (++bone->bodyTurned > 0)
+            bone->bodyTurned = 1;
     } else
-        bone->f22C = 0;
-    if (bone->f22C > 0) {
+        bone->bodyTurned = 0;
+    if (bone->bodyTurned > 0) {
         float ry = (bone->f6C + bone->f70) * 0.017453292f;
         Vec4A pos = m.r.w;
         float rx = Mat4_GetPitch(&m);
@@ -72,7 +72,7 @@ extern "C" void LookAt_ApplyBody(Bone *bone)
         func_08998C3C(&m, &m, 0.01f);
         m.r.w = pos;
         Model_SetBoneWorldMatrix(bone->model, node, &m);
-        if (bone->f278 == 9)
+        if (bone->charaId == 9)
             Model_RebuildBonesPruned(bone->model, part, D_089A8568, 6);
         else
             Model_RebuildBonesPruned(bone->model, part, D_089A8580, 1);

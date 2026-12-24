@@ -18,15 +18,15 @@ typedef struct ActorMotion {
     Vec4 ownerPos, ownerRot, fC0;
     Mat4 fD0, f110, f150, f190;
     Vec4 offset, position, rotation, targetPoint, target;
-    int state, savedState, mode, f22C;
+    int state, savedState, mode, bodyTurned;
     float rangeSq, savedRangeSq;
     unsigned int flags;
-    unsigned char f23C, f23D, disabled, savedDisabled, held, active, suspended;
+    unsigned char ignoreRange, hasTarget, disabled, savedDisabled, held, active, suspended;
     char pad243[0xD];
     float f250, f254, f258, f25C, f260;
     char f264[0x14];
-    int f278, f27C, pendingFlags;
-    int f284[2];
+    int charaId, motionId, pendingFlags;
+    int motionKeys[2];
 } ActorMotion;
 
 #endif

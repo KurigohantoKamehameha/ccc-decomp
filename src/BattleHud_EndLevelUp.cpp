@@ -26,7 +26,7 @@ void BattleHud_EndLevelUp(BattleHud *hud)
         b = Battle_Get();
         if (b) {
             b->flags |= 0x200000;
-            hud->fAE0 = 0;
+            hud->resultTimer = 0;
             hud->supportFlags |= 4;
         }
     }

@@ -36,9 +36,9 @@ extern "C" void ActorMgr_CollideActors(void)
         h = &g_ActorMgr[i].head;
         for (n = h->next; n != h; n = n->next) {
             Actor *a = n->a;
-            if (!(a->stateFlags & 0x40000000) && !(a->flags & 0x1000) && a->f70 == 5)
+            if (!(a->stateFlags & 0x40000000) && !(a->flags & 0x1000) && a->fadeStep == 5)
                 continue;
-            if (a->f48 & 4)
+            if (a->actionFlags & 4)
                 continue;
             if (a->stateFlags & 0x14000)
                 continue;
@@ -54,9 +54,9 @@ extern "C" void ActorMgr_CollideActors(void)
                         continue;
                     if (b->stateFlags & 0x14000)
                         continue;
-                    if (!(b->stateFlags & 0x40000000) && !(b->flags & 0x1000) && b->f70 == 5)
+                    if (!(b->stateFlags & 0x40000000) && !(b->flags & 0x1000) && b->fadeStep == 5)
                         continue;
-                    if (b->f48 & 4)
+                    if (b->actionFlags & 4)
                         continue;
                     if (b->hidden)
                         continue;
@@ -98,9 +98,9 @@ extern "C" void ActorMgr_CollideActors(void)
                             done = true;
                         }
                     }
-                    if (a->f48 & 8)
+                    if (a->actionFlags & 8)
                         continue;
-                    if (b->f48 & 8)
+                    if (b->actionFlags & 8)
                         continue;
                     if (b->scriptEntry != -1 && a->kind == 0) {
                         Script *s = Field_GetScript();

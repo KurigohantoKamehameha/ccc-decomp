@@ -82,7 +82,7 @@ extern "C" void StatusList_Update(void)
                     Vec3WA *q = &a->position;
                     FieldEffect_SpawnAt(id, q);
                     FieldEffect_SpawnAt(0x200005A, q);
-                    a->fE4 = 0x3C;
+                    a->safeTime = 0x3C;
                     a->stateFlags |= 0x20;
                     a->reactions |= 0x400;
                     t->timer = 0;

@@ -76,7 +76,7 @@ int Text_Parse(const char *src, int w, int h, int wrap, int maxLine, int *width,
                 const char *end = strstr(p, D_089BE170);
                 if (end) {
                     const char *q;
-                    switch (g_Save.f38) {
+                    switch (g_Save.chosenServantId) {
                     case 0x11: q = p + 5; break;
                     case 0x12: q = strstr(p, D_089BE174) + 2; break;
                     case 0x13: q = strstr(p, D_089BE174) + 2; q = strstr(q, D_089BE174) + 2; break;
@@ -95,7 +95,7 @@ int Text_Parse(const char *src, int w, int h, int wrap, int maxLine, int *width,
                     p += 2;
                 }
             } else if (p[1] == 'S' && p[2] == 'V' && p[3] == 'T') {
-                const char *name = CharaId_GetClassName(g_Save.f38);
+                const char *name = CharaId_GetClassName(g_Save.chosenServantId);
                 if (name) {
                     int amount = strlen(name);
                     count += amount;

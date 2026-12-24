@@ -4,7 +4,7 @@
 struct Eq;
 
 
-struct GS { int f0, flags; char p[0x14]; int scene; };
+struct GS { int pauseMode, flags; char p[0x14]; int scene; };
 extern "C" {
 extern GS g_GameState;
 extern float g_ResumePosX, D_08B29654, g_ResumePosZ;

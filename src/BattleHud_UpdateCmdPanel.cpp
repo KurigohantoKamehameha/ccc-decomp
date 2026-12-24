@@ -40,11 +40,11 @@ extern "C" void BattleHud_UpdateCmdPanel(BattleHud *hud)
             }
         } else if (hud->cmdPanelKind == 0 || hud->cmdPanelKind == 1) {
             if (Layout_IsMotionStop(hud)) {
-                if (hud->f83C & 1) {
-                    hud->f83C &= ~1;
-                    hud->f83C |= 2;
+                if (hud->cmdPanelFlags & 1) {
+                    hud->cmdPanelFlags &= ~1;
+                    hud->cmdPanelFlags |= 2;
                     int m = -1;
-                    switch (hud->fAD0 - 1) {
+                    switch (hud->cmdPanelRequest - 1) {
                     case 1:
                         m = 0x12;
                         break;
@@ -59,16 +59,16 @@ extern "C" void BattleHud_UpdateCmdPanel(BattleHud *hud)
                         Layout_PlayMotion(&hud->l3C0, m, 1, 0);
                         D_08A286AC = 0;
                     } else
-                        hud->f83C = 0;
-                } else if (hud->f83C & 2) {
+                        hud->cmdPanelFlags = 0;
+                } else if (hud->cmdPanelFlags & 2) {
                     if (D_08A286AC == 0x62)
                         Play(0x77, false);
                     if (Layout_IsMotionStop(&hud->l3C0))
-                        hud->f83C = 0;
+                        hud->cmdPanelFlags = 0;
                     D_08A286AC++;
                 } else {
-                    if (!hud->f7F0) {
-                        hud->f7F0 = true;
+                    if (!hud->cmdPanelShown) {
+                        hud->cmdPanelShown = true;
                         Battle_PlayTurnVoice(b);
                     }
                     bool ch = false;

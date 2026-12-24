@@ -47,7 +47,7 @@ void ActorMgr_CollideFieldObjs(void)
                     Actor *a = k->actor;
                     if (a->stateFlags & 0x4000)
                         continue;
-                    if (!(a->flags & 0x1000) && a->f70 == 5)
+                    if (!(a->flags & 0x1000) && a->fadeStep == 5)
                         continue;
                     if (a->flags & 0x40)
                         continue;

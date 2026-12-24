@@ -33,28 +33,28 @@ void Battle_Init(Battle *battle, Arg *arg)
     for (int i = 0; i < 4; i++) {
         battle->slotIds[i] = -1;
         battle->paramIds[i] = -1;
-        battle->fCC[i] = 0;
+        battle->unitParams[i] = 0;
         battle->f88[i] = -1;
-        battle->f98[i] = 1;
-        battle->fA8[i] = -1;
+        battle->modelVariants[i] = 1;
+        battle->costumes[i] = -1;
         battle->paramOffsets[i] = 0;
     }
-    battle->fB8 = 0x82;
+    battle->bgmId = 0x82;
     battle->turnLimit = 0;
     *(Arg *)&battle->battleId = *arg;
-    battle->fC0 = 0;
+    battle->outcome = 0;
     battle->actionCount = 0;
-    battle->fC8 = 0;
+    battle->perfectFlags = 0;
     Battle_ResetCmds(battle);
     Battle_SetChain(battle, 0);
     for (int i = 0; i < 2; i++) {
         battle->revived[i] = 0;
         battle->reviveHpPercent[i] = 0;
         for (int j = 0; j < 6; j++) {
-            battle->side[i].f18[j] = 0;
+            battle->side[i].lastCmds[j] = 0;
             battle->side[i].prevSkillUsed[j] = 0;
         }
     }
-    battle->fC8 |= 1;
+    battle->perfectFlags |= 1;
 }
 }

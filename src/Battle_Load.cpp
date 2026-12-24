@@ -21,12 +21,12 @@ inline int Cl6(int v) { int r = 0; bool n = v < 0; if (!n) { r = 6; if (!(r < v)
 inline void Heal(Actor *a) { Chara_SetHp(a, Chara_GetMaxHp(a)); Chara_SetMp(a, Chara_GetMaxMp(a)); }
 extern "C" int Battle_Load(BattleView *view)
 {
-    int res = 0; g_GameState.f4 |= 0x40; bool q = view->Has(0x10), p = (view->flags & 8) != 0; BattleEffect_SetFieldSlot(0); BattleEffect_SetBaseFieldSlot(0); H *h = BattleEffect_GetField(0); if (h) FieldMap_Load(h, view->fB8, q, p);
+    int res = 0; g_GameState.f4 |= 0x40; bool q = view->Has(0x10), p = (view->flags & 8) != 0; BattleEffect_SetFieldSlot(0); BattleEffect_SetBaseFieldSlot(0); H *h = BattleEffect_GetField(0); if (h) FieldMap_Load(h, view->bgmId, q, p);
     unsigned char ok[4]; int snd[2]; Vec3WA pos[4]; snd[0] = -1; snd[1] = -1; int n = 0;
     for (int i = 0; i < 4; i++) {
         if (view->slotIds[i] != -1) {
             view->units.u[i] = new Un(i);
-            int c = view->fCC[i]; ok[i] = c != 0; BattleUnit_Load(view->units.At(i), view->slotIds[i], view->paramIds[i] + view->paramOffsets[i], c, -1, view->fA8[i], view->f98[i]);
+            int c = view->unitParams[i]; ok[i] = c != 0; BattleUnit_Load(view->units.At(i), view->slotIds[i], view->paramIds[i] + view->paramOffsets[i], c, -1, view->costumes[i], view->modelVariants[i]);
             if (view->slotIds[i] == 0x11) snd[n++] = 0xAA; else if (view->slotIds[i] == 0x12) snd[n++] = 0xAB; else if (view->slotIds[i] == 0x13) snd[n++] = 0xAC; else if (view->slotIds[i] == 0x14) snd[n++] = 0xAD; else if (view->slotIds[i] == 0x21) snd[n++] = 0xAE; else if (view->slotIds[i] == 0x2D) snd[n++] = 0xAF;
         } else view->units.u[i] = 0;
     }
@@ -47,10 +47,10 @@ extern "C" int Battle_Load(BattleView *view)
             if (i == 0) {
                 if ((u = view->units.At(i), u->kind) == 0x12) {
                     int z = 0;
-                    for (int j = 0; j < 6; j++) { u = view->units.At(i); int k = Chara_GetExtraSkill(u->actor, j, z); if (SkillData_Get0E(k) == 0x1B && SkillData_Get12(k) == 0x2D) { BattleUnit *a = view->units.At(i); if (a->f1144 < 0xA) { a->f1144++; a->f1144 = Cl6(a->f1144); } } }
+                    for (int j = 0; j < 6; j++) { u = view->units.At(i); int k = Chara_GetExtraSkill(u->actor, j, z); if (SkillData_Get0E(k) == 0x1B && SkillData_Get12(k) == 0x2D) { BattleUnit *a = view->units.At(i); if (a->chargeLevel < 0xA) { a->chargeLevel++; a->chargeLevel = Cl6(a->chargeLevel); } } }
                 } else if ((u = view->units.At(i), u->kind) == 0x11) {
                     int z = 0;
-                    for (int j = 0; j < 6; j++) { u = view->units.At(i); int k = Chara_GetExtraSkill(u->actor, j, z); if (SkillData_Get0E(k) == 0x1B && SkillData_Get12(k) == 0x30) { u = view->units.At(i); u->f1258 = SkillData_Get10(k); } }
+                    for (int j = 0; j < 6; j++) { u = view->units.At(i); int k = Chara_GetExtraSkill(u->actor, j, z); if (SkillData_Get0E(k) == 0x1B && SkillData_Get12(k) == 0x30) { u = view->units.At(i); u->chainRateBonus = SkillData_Get10(k); } }
                 }
             }
             if (i == 1) {

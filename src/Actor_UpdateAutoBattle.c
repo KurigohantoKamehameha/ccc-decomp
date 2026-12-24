@@ -26,5 +26,5 @@ void Actor_UpdateAutoBattle(Actor *actor)
     actor->targetActor->flags |= 0x80u;
     Actor_SetAction(actor->targetActor, 0x11, 0);
     actor->targetActor = 0;
-    --actor->f3CC;
+    --actor->autoBattleTimer;
 }

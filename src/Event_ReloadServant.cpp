@@ -10,7 +10,7 @@ void Actor_SetPosVec(Actor *, Vec3WA *); void Actor_SetRotationVec(Actor *, Vec3
 extern "C" void Event_ReloadServant(Event *o, int kind)
 {
     int who = kind;
-    int old = g_Save.f3C;
+    int old = g_Save.chosenServantCostume;
     Actor *a = Actor_FindByName(D_089BD878);
     if (a) {
         Vec3WA pos, rot;

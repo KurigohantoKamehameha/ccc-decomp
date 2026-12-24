@@ -25,7 +25,7 @@ void Save_InitNew(void)
     sprintf(g_Save.givenName, g_DefaultGivenName);
     sprintf(g_Save.nickName, D_089A7AF8);
     g_GameState.flags = 0;
-    g_GameState.f8 = -1;
+    g_GameState.nextArea = -1;
     g_GameState.fC = -1;
 }
 

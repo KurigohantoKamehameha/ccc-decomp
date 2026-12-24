@@ -9,6 +9,6 @@ void IfModel_Unload(struct IfModel *model)
     TexBank_Free(0x10C);
     ResTable_Remove(0x1C);
     if (model->mob) Mob_Delete(model->mob);
-    sprintf(buf, s_pack_s_pak, g_IfModelNames[model->f4C]);
+    sprintf(buf, s_pack_s_pak, g_IfModelNames[model->modelId]);
     Pak_Release(buf);
 }

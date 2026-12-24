@@ -17,7 +17,7 @@ extern "C" int Battle_UpdateUnitActions(Battle *battle)
         int fl = battle->unitFlags[i];
         if (fl & 4) continue;
         BattleUnit *u = Battle_UnitAt(battle->units, i); BattleUnit *t = u->foe;
-        if (u->f17C > 0) { battle->unitFlags[i] = fl | 4; continue; }
+        if (u->stunTurns > 0) { battle->unitFlags[i] = fl | 4; continue; }
         if (battle->helpKinds[i]) battle->helpKinds[i]--;
         if (fl & 0x400) { if (battle->helpKinds[i] <= 0) { battle->unitFlags[i] = fl & ~0x400; battle->unitFlags[i] |= 4; } }
         else if (fl & 0x200) {

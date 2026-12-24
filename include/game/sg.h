@@ -10,8 +10,8 @@
 typedef struct SgAsset {
     int pakName;
     int txbName;
-    int f8;
-    int fC;
+    int kind;
+    int chara;
     int step;
     int bank;
     unsigned char loaded;

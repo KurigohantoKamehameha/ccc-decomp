@@ -33,10 +33,10 @@ void Battle_StartFoeHougu(Battle *battle)
     }
     BattleUnit_StartAction(units[0], 0);
     BattleUnit *u = units[0];
-    u->f17C = 0;
+    u->stunTurns = 0;
     BattleUnit_DeleteEffects(u, 4);
     u = units[1];
-    u->f17C = 0;
+    u->stunTurns = 0;
     BattleUnit_DeleteEffects(u, 4);
     BattleHudView *hud = ((BattleHudView *)battle->hud);
     if (hud && hud->helpFrame < 0) {

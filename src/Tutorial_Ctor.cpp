@@ -14,11 +14,11 @@ void *Tutorial_Ctor(Tutorial *tutorial, int page)
 {
     List_Init(tutorial, 0);
     tutorial->vtable = &Tutorial_vtable;
-    tutorial->f48 = -1;
-    tutorial->f50 = 0;
-    tutorial->f54 = 0;
-    tutorial->f58 = 0;
-    tutorial->f68 = 0;
+    tutorial->tutorialId = -1;
+    tutorial->page = 0;
+    tutorial->pageCount = 0;
+    tutorial->fadeMode = 0;
+    tutorial->fadeColor = 0;
     g_Tutorial = tutorial;
     List_PushBack(g_TaskList, (int)(tutorial));
     Task_SetPriority(tutorial, 0);

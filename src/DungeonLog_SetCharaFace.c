@@ -11,7 +11,7 @@ void DungeonLog_SetCharaFace(struct DungeonHud *a0, int a1) {
     case 0x24: s2 = 0x2BC; break;
     case 0x26: s2 = 0x2BC; break;
     case 0x12:
-        switch (g_Save.f3C) {
+        switch (g_Save.chosenServantCostume) {
         case 0: s2 = 0x2BD; break;
         case 1: s2 = 0x2BE; break;
         case 2: s2 = 0x2BF; break;
@@ -22,7 +22,7 @@ void DungeonLog_SetCharaFace(struct DungeonHud *a0, int a1) {
     case 0x7: s2 = 0x2C2; break;
     case 0x1E: s2 = 0x2C3; break;
     case 0x14:
-        switch (g_Save.f3C) {
+        switch (g_Save.chosenServantCostume) {
         case 0: s2 = 0x2C4; break;
         case 1: s2 = 0x2C5; break;
         case 2: s2 = 0x2C6; break;
@@ -36,7 +36,7 @@ void DungeonLog_SetCharaFace(struct DungeonHud *a0, int a1) {
     case 0x6: s2 = 0x2CC; break;
     case 0x23: s2 = 0x2CD; break;
     case 0x11:
-        switch (g_Save.f3C) {
+        switch (g_Save.chosenServantCostume) {
         case 0: s2 = 0x2CE; break;
         case 1: s2 = 0x2CF; break;
         case 2: s2 = 0x2D0; break;
@@ -69,7 +69,7 @@ void DungeonLog_SetCharaFace(struct DungeonHud *a0, int a1) {
     case 0x19: s2 = 0x2D8; break;
     case 0x4: s2 = 0x2D9; break;
     case 0x13:
-        switch (g_Save.f3C) {
+        switch (g_Save.chosenServantCostume) {
         case 0: s2 = 0x2DA; break;
         case 1: s2 = 0x2DB; break;
         case 2: s2 = 0x2DC; break;

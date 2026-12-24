@@ -19,7 +19,7 @@ void ActorMgr_ClearFlags(int group, int field, unsigned int mask)
             case 0: actor->options &= ~mask; break;
             case 1: actor->stateFlags &= ~mask; break;
             case 2: actor->reactions &= ~mask; break;
-            case 3: actor->f48 &= ~mask; break;
+            case 3: actor->actionFlags &= ~mask; break;
             case 4: actor->flags &= ~mask; break;
             }
         }

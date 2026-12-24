@@ -82,7 +82,7 @@ int Battle_NextAction(Battle *battle)
         Battle_StartExtraSkill(battle);
     } else
         battle->stateFlags |= 1;
-    battle->f359 = 0;
+    battle->betweenActions = 0;
     if (next) {
         for (int i = 0; i < 2; i++) {
             BattleHud *d = battle->hud;
@@ -92,7 +92,7 @@ int Battle_NextAction(Battle *battle)
                 d->logSlots[i].d = 2;
             }
             for (int j = 0; j < 6; j++) {
-                battle->side[i].f18[j] = battle->side[i].cmd[j];
+                battle->side[i].lastCmds[j] = battle->side[i].cmd[j];
                 battle->side[i].prevSkillUsed[j] = battle->side[i].skillUsed[j];
             }
         }

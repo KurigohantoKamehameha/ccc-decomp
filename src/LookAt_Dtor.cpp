@@ -7,7 +7,7 @@ extern "C" void LookAt_Dtor(struct ActorMotion *motion, int f)
 {
     if (motion) {
         motion->vtable = (void *)LookAt_vtable;
-        MotionKeys_Dtor(((char *)&motion->f284), 2);
+        MotionKeys_Dtor(((char *)&motion->motionKeys), 2);
         motion->vtable = (void *)D_08A2D478;
         if (f & 1) Mem_Free(motion);
     }

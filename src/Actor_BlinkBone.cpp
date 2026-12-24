@@ -83,8 +83,8 @@ extern "C" void Actor_BlinkBone(Actor *actor)
                     m.f[14] = pos.z;
                     m.f[15] = pos.w;
                     Model_SetBoneMatrix((int *)&actor->resource.flags, bone, &m);
-                    actor->f900 = 1;
-                } else if (!actor->f900) {
+                    actor->blinkApplied = 1;
+                } else if (!actor->blinkApplied) {
                     Mat m = *src;
                     V4 pos(m.f[12], m.f[13], m.f[14], m.f[15]);
                     m.f[12] = m.f[13] = m.f[14] = m.f[15] = 0.0f;
@@ -94,10 +94,10 @@ extern "C" void Actor_BlinkBone(Actor *actor)
                     m.f[14] = pos.z;
                     m.f[15] = pos.w;
                     Model_SetBoneMatrix((int *)&actor->resource.flags, bone, &m);
-                    actor->f900 = 1;
+                    actor->blinkApplied = 1;
                 }
             } else
-                actor->f900 = 0;
+                actor->blinkApplied = 0;
             actor->hiShape = closed;
         }
     }

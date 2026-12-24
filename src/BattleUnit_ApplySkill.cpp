@@ -9,7 +9,7 @@ struct A { unsigned char f0; int f4; unsigned char f8; int fC, f10, f14; float f
 struct Q { char _0[0xDC]; int fDC[6]; int fF4; int r[5]; };
 inline int Min(const int &v, const int &hi) { int r = v; if (hi < v) r = hi; return r; }
 inline int Clamp(const int &v, const int &lo, const int &hi) { int r = lo; if (!(v < lo)) { r = hi; if (!(r < v)) r = v; } return r; }
-struct Unit { int f0; Unit* f4; char pad8[0xC]; int f14; char pad18[0x38]; int state; char pad54[0xE8]; int turnDamage; int ailmentFlags; char pad144[0x4]; int ailmentTurns; char pad14C[0x4]; int f150; char pad154[0x2C]; Fg effects; int a1D4[7][35], a5A8[7][35], a97C[7][35], aD50[7][35]; char pad1124[0x18]; int f113C; char pad1140[0x4]; int f1144; char pad1148[0x108]; int damageTotal; int hitFlags; void Clear(int i, int j); void AddDamage(const int &v) { damageTotal += v; turnDamage += v; } void AddGauge(int v) { damageTotal += v; hitFlags |= 0x20000; } void Mark(int m) { hitFlags |= m; } void AddCombo(int v) { if (f1144 < 10) { f1144 += v; f1144 = Clamp(f1144, 0, 6); } } void GrowStack() { if (f150 <= 0) f150 = 1; f150 += f150; ailmentTurns++; } bool Is(int m) const { return (hitFlags & m) != 0; } };
+struct Unit { int f0; Unit* f4; char pad8[0xC]; int f14; char pad18[0x38]; int state; char pad54[0xE8]; int turnDamage; int ailmentFlags; char pad144[0x4]; int ailmentTurns; char pad14C[0x4]; int f150; char pad154[0x2C]; Fg effects; int a1D4[7][35], a5A8[7][35], a97C[7][35], aD50[7][35]; char pad1124[0x18]; int f113C; char pad1140[0x4]; int chargeLevel; char pad1148[0x108]; int damageTotal; int hitFlags; void Clear(int i, int j); void AddDamage(const int &v) { damageTotal += v; turnDamage += v; } void AddGauge(int v) { damageTotal += v; hitFlags |= 0x20000; } void Mark(int m) { hitFlags |= m; } void AddCombo(int v) { if (chargeLevel < 10) { chargeLevel += v; chargeLevel = Clamp(chargeLevel, 0, 6); } } void GrowStack() { if (f150 <= 0) f150 = 1; f150 += f150; ailmentTurns++; } bool Is(int m) const { return (hitFlags & m) != 0; } };
 struct Sides { Q q[2]; int Get(int i, int j) const { return q[i].fDC[j]; } int F4(int i) const { return q[i].fF4; } };
 
 extern "C" { int SkillData_Get04(int); int SkillData_Get0E(int); int SkillData_Get10(int); int SkillData_Get12(int); int SkillData_Get14(int); int SkillData_Get1E(int); int SkillData_Get20(int); int SkillData_Get22(int); int SkillData_Get24(int); float BattleUnit_GetMagicAttackMod(Unit *); float BattleUnit_GetMagicDefenseMod(Unit *); float BattleUnit_GetAttackMod(Unit *, int); float BattleUnit_GetDefenseMod(Unit *); float BattleUnit_GetCritMod(Unit *); int BattleUnit_GetDamageCut(Unit *); int Chara_GetMagic(int); int Chara_GetMaxHp(int); int Chara_GetHp(int);
@@ -33,7 +33,7 @@ extern "C" void BattleUnit_ApplySkill(Unit *unit, Unit *target, R r, A a)
         bool b1 = false;
         if (kind == 0xF || kind == 0x20) {
             int p = SkillData_Get10(a.f4); int q = Chara_GetMagic(unit->f0);
-            float c = unit->f1144 < 7 ? (float)Min(unit->f1144, 5) : 10.0f;
+            float c = unit->chargeLevel < 7 ? (float)Min(unit->chargeLevel, 5) : 10.0f;
             a.f30 = (float)p * (c * ((float)q / 255.0f * 15.0f + 5.0f) + 100.0f) / 100.0f / 100.0f;
         } else if (kind == 0x10) {
             int p = SkillData_Get10(a.f4); int sd = unit->f14; int sum = 0;

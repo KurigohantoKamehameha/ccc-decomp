@@ -22,13 +22,13 @@ void Actor_Reset(Actor *actor)
     actor->action = 0;
     actor->currentAction = -1;
     actor->primaryAction = -1;
-    actor->f20 = 0;
+    actor->assetFlags = 0;
     actor->options = 1;
     actor->stateFlags = 0;
     actor->reactions = 0;
-    actor->f48 = 0;
+    actor->actionFlags = 0;
     actor->aiEvents = 0;
-    actor->f7C = 18000;
+    actor->frameCounter = 18000;
     actor->speed = 0;
     actor->acceleration = 0;
     actor->f54 = 0;
@@ -41,10 +41,10 @@ void Actor_Reset(Actor *actor)
     memset(actor->hitIds, -1, 0x40);
     actor->hitIdCount = 0;
     actor->f80 = 0;
-    actor->f70 = 0;
+    actor->fadeStep = 0;
     actor->f6C = 0;
     actor->blinkTime = 0;
-    actor->fE4 = 0;
+    actor->safeTime = 0;
     actor->footprintDelay = 0;
     actor->f28 = 1;
     actor->usedItemCategory = -1;
@@ -75,7 +75,7 @@ void Actor_Reset(Actor *actor)
     actor->speedScale = 1.0f;
     actor->f1BD8 = 1.0f;
     actor->cooldown = 0;
-    actor->f1BD0 = -1;
+    actor->scriptMotion = -1;
     Actor_DeleteStepEffects(actor);
 }
 }

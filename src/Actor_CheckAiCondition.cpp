@@ -25,11 +25,11 @@ extern "C" int Actor_CheckAiCondition(Actor *actor, int op, int id)
     case 0x7: if (actor->treasureCount >= id) return 1; break;
     case 0x8: if (actor->treasureCount <= id) return 1; break;
     case 0x9: if (actor->treasureCount == id) return 1; break;
-    case 0xA: if (g_GameState.f28 > id) return 1; break;
-    case 0xB: if (g_GameState.f28 < id) return 1; break;
-    case 0xC: if (g_GameState.f28 >= id) return 1; break;
-    case 0xD: if (g_GameState.f28 <= id) return 1; break;
-    case 0xE: if (g_GameState.f28 == id) return 1; break;
+    case 0xA: if (g_GameState.aiValue > id) return 1; break;
+    case 0xB: if (g_GameState.aiValue < id) return 1; break;
+    case 0xC: if (g_GameState.aiValue >= id) return 1; break;
+    case 0xD: if (g_GameState.aiValue <= id) return 1; break;
+    case 0xE: if (g_GameState.aiValue == id) return 1; break;
     case 0xF: if (Chara_GetHpPercent(actor) > id) return 1; break;
     case 0x10: if (Chara_GetHpPercent(actor) < id) return 1; break;
     case 0x11: if (Chara_GetHpPercent(actor) >= id) return 1; break;
@@ -101,8 +101,8 @@ extern "C" int Actor_CheckAiCondition(Actor *actor, int op, int id)
     case 0x3F: if (!actor->firstLock) return 1; break;
     case 0x43: if (actor->aiEvents & id) return 1; break;
     case 0x44: { Actor *t = actor->partner; if (!t) break; if (t->aiEvents & id) return 1; break; }
-    case 0x45: if (actor->f7C >= id) return 1; break;
-    case 0x46: if (actor->f7C <= id) return 1; break;
+    case 0x45: if (actor->frameCounter >= id) return 1; break;
+    case 0x46: if (actor->frameCounter <= id) return 1; break;
     case 0x47: { Actor *t = actor->leader; if (!t) break; if (t->aiEvents & id) return 1; break; }
     case 0x48: if (actor->stateFlags & id) return 1; break;
     case 0x49: if (!(actor->stateFlags & id)) return 1; break;

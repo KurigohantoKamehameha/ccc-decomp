@@ -36,15 +36,15 @@ extern "C" void BattleHud_Update(BattleHud *hud)
     if (hud->cmdPanelKind != -1) {
         if (Battle_ShowsTurnLimit()) {
             BattleView *b = (BattleView *)Battle_Get();
-            if (hud->cmdPanelKind == 3 && hud->cmdLayout.motion == 3 && Layout_IsMotionStop(&hud->cmdLayout) && hud->f83C == 0 && hud->f908)
-                hud->f908 = false;
+            if (hud->cmdPanelKind == 3 && hud->cmdLayout.motion == 3 && Layout_IsMotionStop(&hud->cmdLayout) && hud->cmdPanelFlags == 0 && hud->cmdPanelOpen)
+                hud->cmdPanelOpen = false;
             if (!(hud->supportFlags & 2)) {
-                if (hud->fAE0 >= 13) {
+                if (hud->resultTimer >= 13) {
                     Se(0x22, true);
-                    hud->fAE0 = 0;
+                    hud->resultTimer = 0;
                     hud->supportFlags |= 2;
                 } else
-                    hud->fAE0++;
+                    hud->resultTimer++;
             }
             Layout_Update(&hud->turnLimitLayout);
             int k = b->turn;
@@ -88,7 +88,7 @@ extern "C" void BattleHud_Update(BattleHud *hud)
     if (b && b->Ptr(0)->mpUsed > 0 && hud->cmdPanelKind != 3) {
         g_HudMpDrain += (Chara_GetMpPercent((*b->units)->actor)) - BattleUnit_MpPercent(0);
     }
-    if (hud->f83C & 2)
+    if (hud->cmdPanelFlags & 2)
         Layout_Update(&hud->l3C0);
     if (hud->logFadeState != -1 && hud->logFadeState == 0) {
         if (++hud->logFadeFrame > 5)

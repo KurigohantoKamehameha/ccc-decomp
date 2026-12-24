@@ -18,7 +18,7 @@ static inline int IsPlayerKind(int kind)
 
 extern "C" int Battle_IsMainPair(Battle *battle)
 {
-    if (battle->fC0 != 0) {
+    if (battle->outcome != 0) {
         return 0;
     }
     if (battle->resultFlags & 2) {

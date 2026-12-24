@@ -60,7 +60,7 @@ void Actor_UpdateMovement(Actor *actor)
     N1 *q = AreaShape_FindByActor(actor);
     if (q && q->n)
         h = q->n->h;
-    if (((actor->options & 1) && (actor->options & ~1) == 0) || actor->motion.f23C == 1)
+    if (((actor->options & 1) && (actor->options & ~1) == 0) || actor->motion.ignoreRange == 1)
         LookAt_Unhold(sub);
     else {
         LookAt_Hold(sub);

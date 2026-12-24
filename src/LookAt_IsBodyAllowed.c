@@ -10,7 +10,7 @@ int LookAt_IsBodyAllowed(ActorMotion *motion)
     return 0;
   }
   iVar1 = 1;
-  switch(motion->f27C) {
+  switch(motion->motionId) {
   case 0xd:
   case 0xe:
   case 0x28:

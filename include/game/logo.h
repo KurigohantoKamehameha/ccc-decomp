@@ -8,16 +8,16 @@ typedef struct Logo {
     char pad35[0xF];
     void *vtable;
     char pad48[0x8];
-    char f50[4];
+    char surface[4];
     char pad54[0x1C];
-    int f70;
+    int color;
     char pad74[0x30];
-    int fA4;
+    int flags;
     char padA8[0x4];
-    int fAC;
-    int fB0;
-    int fB4;
-    int fB8;
+    int fadeTime;
+    int fadeLength;
+    int fadeFrom;
+    int fadeTo;
     char padBC[0x4];
 } Logo;
 

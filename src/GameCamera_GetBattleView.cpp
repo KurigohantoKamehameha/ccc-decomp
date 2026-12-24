@@ -25,9 +25,9 @@ float dist = 0, angle = 0, lo = 0, hi = 0, da = 0, db = 0, dc = 0, y = 0, tilt =
         BattleCameraData *st = b->camera; BattleCameraData *a = st; BattleCameraView *b1 = &st->evenView, *b2 = &st->finishView;
         roll = 0; switch (mode)
         {
-        case 0: lo = a->minDist; hi = a->maxDist; da = a->angles[0]; db = a->angles[1]; dc = a->angles[2]; y = a->y; tilt = a->tilt; roll = a->roll; camera->f3E4 = 90.0f; break;
-        case 1: lo = b1->minDist; hi = b1->maxDist; da = b1->angles[0]; db = b1->angles[1]; dc = b1->angles[2]; y = b1->y; tilt = b1->tilt; roll = b1->roll; camera->f3E4 = 90.0f; break;
-        case 2: lo = b2->minDist; hi = b2->maxDist; da = b2->angles[0]; db = b2->angles[1]; dc = b2->angles[2]; y = b2->y; tilt = b2->tilt; roll = b2->roll; camera->f3E4 = 90.0f; break;
+        case 0: lo = a->minDist; hi = a->maxDist; da = a->angles[0]; db = a->angles[1]; dc = a->angles[2]; y = a->y; tilt = a->tilt; roll = a->roll; camera->aroundAngle = 90.0f; break;
+        case 1: lo = b1->minDist; hi = b1->maxDist; da = b1->angles[0]; db = b1->angles[1]; dc = b1->angles[2]; y = b1->y; tilt = b1->tilt; roll = b1->roll; camera->aroundAngle = 90.0f; break;
+        case 2: lo = b2->minDist; hi = b2->maxDist; da = b2->angles[0]; db = b2->angles[1]; dc = b2->angles[2]; y = b2->y; tilt = b2->tilt; roll = b2->roll; camera->aroundAngle = 90.0f; break;
         }
         switch (Battle_GetDistanceBand(b, len))
         {
@@ -45,7 +45,7 @@ float dist = 0, angle = 0, lo = 0, hi = 0, da = 0, db = 0, dc = 0, y = 0, tilt =
             break;
         }
         eye->y = y;
-        GameCamera_PlaceAround(camera, at, eye, &dir, dist, angle, camera->f3E4, tilt);
+        GameCamera_PlaceAround(camera, at, eye, &dir, dist, angle, camera->aroundAngle, tilt);
         GameCamera_SetFov(camera, 0.017453292f * tilt);
         GameCamera_SetRoll(camera, roll);
     }

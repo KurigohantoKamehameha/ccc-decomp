@@ -23,7 +23,7 @@ void DungeonHud_Update(DungeonHud *h)
         return;
     if ((h->flags & 1) == 0 || (h->flags & 0x20) != 0)
         return;
-    if (g_GameState.f0 == 0) {
+    if (g_GameState.pauseMode == 0) {
         if (!Event_IsActive() && Pad_NoPress()) {
             h->flags ^= 8;
             ((Holder *)((Model *)g_DungeonHud->layout))->map->data->flags ^= 4;

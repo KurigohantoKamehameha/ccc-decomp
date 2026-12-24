@@ -34,10 +34,10 @@ typedef struct GameCamera {
     Vec3W eyeOffset;
     int pathId;
     int f3D4;
-    int f3D8;
+    int modeFrames;
     int battleMode;
     int prevBattleMode;
-    float f3E4;
+    float aroundAngle;
     int viewMode;
     unsigned char viewSide;
     char pad3ED[0x3];

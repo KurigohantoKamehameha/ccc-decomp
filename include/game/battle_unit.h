@@ -50,7 +50,7 @@ typedef struct BattleUnit {
     int side;
     int kind;
     int charaId;
-    int f20;
+    int role;
     int f24;
     char pad28[0x8];
     Vec3WA position;
@@ -101,7 +101,7 @@ typedef struct BattleUnit {
     unsigned int statusMask;
     int statusTypes[4];
     int statusValues[4];
-    int f17C;
+    int stunTurns;
     EffectGroup effects[7];
     int effectIds[7][35];
     int effectTypes[7][35];
@@ -115,7 +115,7 @@ typedef struct BattleUnit {
     int actionTimes;
     int f113C;
     int condFlags;
-    int f1144;
+    int chargeLevel;
     char pad1148[0x8];
     Vec3WA savedPosition;
     unsigned char positionSaved;
@@ -168,7 +168,7 @@ typedef struct BattleUnit {
     int f124C;
     int damageTotal;
     int hitFlags;
-    int f1258;
+    int chainRateBonus;
     UNIT_LIST(UnitMessage, messages);
     int f1260;
     int f1264;

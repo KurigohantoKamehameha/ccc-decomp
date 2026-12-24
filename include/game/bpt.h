@@ -7,12 +7,12 @@ typedef struct Bpt {
     unsigned char done;
     char pad35[0xF];
     void *vtable;
-    int f48;
-    int f4C;
-    int f50;
-    int f54;
-    int f58;
-    void * f5C;
+    int state;
+    int tileCount;
+    int alpha;
+    int fadeFrame;
+    int icon;
+    void * text;
 } Bpt;
 
 #endif

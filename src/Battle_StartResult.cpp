@@ -27,7 +27,7 @@ extern "C" void Battle_StartResult(Battle *battle)
 {
     Rs z; int a, b; battle->phase = 8;
     BattleHud_SetHelpText(battle->hud, 0, 0); ScreenFx_SetFilterOn(0);
-    if (!battle->fC0) {
+    if (!battle->outcome) {
 int aa, zz, mm; mm = 0; aa = 0; zz = 0; BattleUnitArray &l = battle->units;
     if (((BattleUnitView *)l.u[0])->Id() == 0x11 || ((BattleUnitView *)l.u[0])->Id() == 0x13 || ((BattleUnitView *)l.u[0])->Id() == 0x12 || ((BattleUnitView *)l.u[0])->Id() == 0x14) {
         int z0 = 0;
@@ -80,7 +80,7 @@ int aa, zz, mm; mm = 0; aa = 0; zz = 0; BattleUnitArray &l = battle->units;
     if (m1 != -1) { ((int *)&g_Save.enemyKills)[m1]++; ((int *)&g_Save.enemyKills)[m1] = Clamp(((int *)&g_Save.enemyKills)[m1], 0, 255); }
     for (int i = 0; i < 4; i++) { BattleUnitView *u = (BattleUnitView *)l.At(i); if (u) u->Ad(u->turnDamage); }
     int k;
-    if (battle->fC8 & 1) { if (l.u[1]->kind != 0x2F) Var_AddClamp(0x25, 1, 0, 9999999); k = 0; }
+    if (battle->perfectFlags & 1) { if (l.u[1]->kind != 0x2F) Var_AddClamp(0x25, 1, 0, 9999999); k = 0; }
     else { if (Chara_GetHpPercent(((int)l.u[0]->actor)) <= 30.0f) k = 2; else k = 1; }
     if (EnemyId_IsGroup6FMember(((BattleUnitView *)l.u[1])->Id())) Var_AddClamp(0x26, 1, 0, 9999999);
     if (m1 != -1) Var_AddClamp(0x2A, 1, 0, 9999999);

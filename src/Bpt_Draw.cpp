@@ -11,17 +11,17 @@ Image *TexBank_GetImage(int);
 void Gfx_DrawSprite(float, float, float, float, float, unsigned int, int, int, int, int, int);
 void Text_Draw(float, float, int, int, const char *, int, unsigned int, float, float, int, unsigned int, int, int, int, int);
 }
-inline void Draw(Bpt *s, int tex, float x, float y) { Gfx_DrawSprite(x, y, 1.0f, 1.0f, 0.0f, (s->f50 << 24) | 0xFFFFFF, 0, 0, tex, 0, 0); }
+inline void Draw(Bpt *s, int tex, float x, float y) { Gfx_DrawSprite(x, y, 1.0f, 1.0f, 0.0f, (s->alpha << 24) | 0xFFFFFF, 0, 0, tex, 0, 0); }
 extern "C" void Bpt_Draw(Bpt *bpt)
 {
     int tex = -1; Image *im = 0;
-    if (!((const char *)bpt->f5C) || Event_IsActive()) return;
-    if (!((*(int *)&g_GameState.flags) & 0x10) || g_GameState.f0 != 0) return;
+    if (!((const char *)bpt->text) || Event_IsActive()) return;
+    if (!((*(int *)&g_GameState.flags) & 0x10) || g_GameState.pauseMode != 0) return;
     Actor *a = Actor_FindById(g_Save.playerId);
     if (a && a->action == 0x18) return;
 
     int w = TexBank_GetImage(0x1210000)->f4 - 5;
-    w += TexBank_GetImage(0x1210001)->f4 * bpt->f4C;
+    w += TexBank_GetImage(0x1210001)->f4 * bpt->tileCount;
     Image *c = TexBank_GetImage(0x1210002);
     w += c->f4; w -= 5; w /= 2;
     float x = (float)(c->fC - w + 240);
@@ -30,11 +30,11 @@ extern "C" void Bpt_Draw(Bpt *bpt)
     Draw(bpt, 0x1210000, x, y);
     int off = (int)((float)p->f4 * 0.75f - 2.0f);
     im = TexBank_GetImage(0x1210001);
-    for (int i = 0; i < bpt->f4C; i++) { Draw(bpt, 0x1210001, x + (float)off, y); off += im->f4; }
+    for (int i = 0; i < bpt->tileCount; i++) { Draw(bpt, 0x1210001, x + (float)off, y); off += im->f4; }
     Image *r = TexBank_GetImage(0x1210002);
     Draw(bpt, 0x1210002, (float)(off - w + r->fC + 240), (float)(r->f10 + 192));
-    Text_Draw(x + 20.0f, y + 5.0f, -1, -1, ((const char *)bpt->f5C), 0, (bpt->f50 << 24) | 0xD9FDFF, 1.0f, 1.0f, 0, 0x200000, 0, 0, 0, 0);
-    switch (bpt->f58) {
+    Text_Draw(x + 20.0f, y + 5.0f, -1, -1, ((const char *)bpt->text), 0, (bpt->alpha << 24) | 0xD9FDFF, 1.0f, 1.0f, 0, 0x200000, 0, 0, 0, 0);
+    switch (bpt->icon) {
     case 0: tex = 0x1210003; break;
     case 1: tex = 0x1210004; break;
     case 2: tex = 0x1210005; break;

@@ -19,16 +19,16 @@ int BattleUnit_CanUseSkill(BattleUnit *state, int skill, int slot)
         if (phase == 1) allowed = 1;
         break;
     case 4:
-        if (state->f1144 >= 2) allowed = 1;
+        if (state->chargeLevel >= 2) allowed = 1;
         break;
     case 5:
-        if (state->f1144 >= 1) allowed = 1;
+        if (state->chargeLevel >= 1) allowed = 1;
         break;
     case 6:
-        if (state->f1144 >= 3) allowed = 1;
+        if (state->chargeLevel >= 3) allowed = 1;
         break;
     case 7:
-        if (state->f1144 >= 5) allowed = 1;
+        if (state->chargeLevel >= 5) allowed = 1;
         break;
     case 8:
         if (Chara_GetHpPercent(state->actor) <= 30.0f) allowed = 1;

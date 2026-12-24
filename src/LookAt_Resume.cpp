@@ -27,7 +27,7 @@ void LookAt_Resume(ActorMotion *motion)
     temp_f12 = motion->savedRangeSq;
     motion->state = new_var;
     motion->rangeSq = temp_f12;
-    motion->f23C = 0;
+    motion->ignoreRange = 0;
     motion->suspended = 0U;
     LookAt_ReadHeadPose(temp_f12, motion, motion->model);
   }

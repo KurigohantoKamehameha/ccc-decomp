@@ -31,7 +31,7 @@ void Battle_StartBgm(Battle *battle)
         first = firstUnit->kind;
     }
 
-    int track = BattleBgm_Find(battle->fB8, second, first);
+    int track = BattleBgm_Find(battle->bgmId, second, first);
     if (battle->savedTrack != track) {
         int pan = 0;
         Sound_PlayVoice(g_Sound, track, 0, pan, 0, 0x7F);

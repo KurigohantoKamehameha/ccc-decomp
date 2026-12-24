@@ -57,8 +57,8 @@ void Actor_UpdateRespawn(Actor *actor)
     Actor_SetAction(actor, 0, 0);
     Chara_SetHp(actor, Chara_GetMaxHp(actor));
     Chara_SetMp(actor, Chara_GetMaxMp(actor));
-    actor->f70 = 5;
-    actor->fE4 = 0;
+    actor->fadeStep = 5;
+    actor->safeTime = 0;
     actor->flags |= 0x2000;
     *((unsigned *)actor->model) &= ~4u;
 }

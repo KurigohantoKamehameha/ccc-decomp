@@ -35,14 +35,14 @@ void StaffRoll_LoadAssets(StaffRoll *roll)
     case 1:
         Layout *l = &roll->layout;
         Layout_Setup(l, 0x446, 0x445, 0x196, 1, 1);
-        Layout_PlayMotion(l, roll->f128[g_StaffRollMotionsA], 1, 0);
+        Layout_PlayMotion(l, roll->page[g_StaffRollMotionsA], 1, 0);
         Layout *m = &roll->layoutB0;
         Layout_Setup(m, 0x449, 0x445, 0x196, 1, 1);
-        Layout_PlayMotion(m, roll->f128[g_StaffRollMotionsB], 1, 0);
+        Layout_PlayMotion(m, roll->page[g_StaffRollMotionsB], 1, 0);
         for (unsigned int i = 0; i < 7; i++) {
-            if (roll->f12C == g_StaffRollEffects[i].frame && !roll->f14C[roll->f130]) {
-                roll->f14C[roll->f130] = EffectSystem_Create(g_StaffRollEffects[i].id, 1);
-                roll->f14C++;
+            if (roll->frame == g_StaffRollEffects[i].frame && !roll->effectCount[roll->effects]) {
+                roll->effectCount[roll->effects] = EffectSystem_Create(g_StaffRollEffects[i].id, 1);
+                roll->effectCount++;
             }
         }
         ScreenFx_StartFade(0, 0, 0, 0);

@@ -22,7 +22,7 @@ extern "C" void Actor_UpdateAi(Actor *actor)
 {
     if (!((*(int *)&g_GameState.flags) & 0x40))
         return;
-    if (!(actor->flags & 0x1000) && (actor->f70 == 5 || (actor->flags & 4)))
+    if (!(actor->flags & 0x1000) && (actor->fadeStep == 5 || (actor->flags & 4)))
         return;
     if (actor->flags & 0x90000000)
         return;

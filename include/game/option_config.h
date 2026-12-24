@@ -7,10 +7,10 @@ typedef struct OptionConfig {
     char pad5[0x3];
     int bgmVolume;
     int voiceVolume;
-    unsigned char f10;
+    unsigned char cameraReversed;
     char pad11[0x3];
     int difficulty;
-    unsigned char f18;
+    unsigned char useSavedData;
 } OptionConfig;
 
 #endif

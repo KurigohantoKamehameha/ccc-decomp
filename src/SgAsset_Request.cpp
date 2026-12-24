@@ -1,6 +1,6 @@
 #include "game/save.h"
 struct Ent { const char *pak; const char *tex; };
-struct S { const char *pakName, *txbName; int f8, fC, step, bank; void Set(const Ent *e, int id) { pakName = e->pak; txbName = e->tex; bank = id; } };
+struct S { const char *pakName, *txbName; int f8, chara, step, bank; void Set(const Ent *e, int id) { pakName = e->pak; txbName = e->tex; bank = id; } };
 extern "C" {
 extern const Ent D_089B9460[8], D_089B92E0[4];
 void Pak_ReleaseByName(const char *);
@@ -50,7 +50,7 @@ bool SgAsset_Request(S *asset, int kind, int who)
         asset->bank = 0x25E;
         break;
     case 6:
-        switch (g_Save.f38)
+        switch (g_Save.chosenServantId)
         {
         case 0x11:
             asset->pakName = D_089B92E0[0].pak;

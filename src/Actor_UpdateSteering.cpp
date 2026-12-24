@@ -34,7 +34,7 @@ extern "C" void Actor_UpdateSteering(Actor *actor)
     float dt = actor->script.speed * 0.00390625f;
     if (!actor->kind) {
         int use = 1;
-        if (cam->f3D8 < 2) {
+        if (cam->modeFrames < 2) {
             g_StickSteerFlags = 0;
             if (cam->prevMode != 1 && cam->prevMode != 6)
                 g_StickSteerFlags |= 2;

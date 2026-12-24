@@ -22,56 +22,56 @@ static inline bool Advance()
 
 void TitleAdvice_Update(TitleAdvice *advice)
 {
-    switch (advice->f4C) {
+    switch (advice->state) {
     case 0:
         if (Pak_PendingCount()) break;
         Advice_LoadAssets(advice);
-        advice->f4C = 10;
+        advice->state = 10;
     case 10:
-        switch (advice->f50) {
+        switch (advice->step) {
         case 10:
-            Mob_Play(((Animation *)advice->f48), -1, 0, 0);
-            advice->f50 = 11;
+            Mob_Play(((Animation *)advice->mob), -1, 0, 0);
+            advice->step = 11;
             break;
         case 11:
-            if (((Animation *)advice->f48)->flags & 2) advice->f50 = 12;
+            if (((Animation *)advice->mob)->flags & 2) advice->step = 12;
             break;
         case 12:
             ++advice->f54;
             if (Advance() || advice->f54 == 90) {
-                Mob_Play(((Animation *)advice->f48), -1, 1, 0);
-                advice->f50 = 13;
+                Mob_Play(((Animation *)advice->mob), -1, 1, 0);
+                advice->step = 13;
             }
             break;
         case 13:
-            if (((Animation *)advice->f48)->flags & 2) {
-                Mob_Play(((Animation *)advice->f48), -1, 2, 0);
-                advice->f50 = 14;
+            if (((Animation *)advice->mob)->flags & 2) {
+                Mob_Play(((Animation *)advice->mob), -1, 2, 0);
+                advice->step = 14;
             }
             break;
         case 14:
-            if (((Animation *)advice->f48)->flags & 2) {
-                advice->f50 = 15;
+            if (((Animation *)advice->mob)->flags & 2) {
+                advice->step = 15;
                 advice->f54 = 0;
             }
             break;
         case 15:
             ++advice->f54;
             if (Advance() || advice->f54 == 90) {
-                Mob_Play(((Animation *)advice->f48), -1, 3, 0);
-                advice->f50 = 16;
+                Mob_Play(((Animation *)advice->mob), -1, 3, 0);
+                advice->step = 16;
             }
             break;
         case 16:
-            if (((Animation *)advice->f48)->flags & 2) {
+            if (((Animation *)advice->mob)->flags & 2) {
                 advice->done = 1;
-                advice->f4C = 20;
+                advice->state = 20;
                 return;
             }
             break;
         }
-        Mob_Update(((Animation *)advice->f48));
-        Mob_UpdateParts(((Animation *)advice->f48)->layout, 0, 0, 0);
+        Mob_Update(((Animation *)advice->mob));
+        Mob_UpdateParts(((Animation *)advice->mob)->layout, 0, 0, 0);
         break;
     }
 }

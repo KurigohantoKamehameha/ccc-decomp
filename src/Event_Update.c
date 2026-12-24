@@ -34,7 +34,7 @@ void Event_Update(Event *s)
         break;
     case 4: {
         Script *t;
-        if (g_GameState.f0) break;
+        if (g_GameState.pauseMode) break;
         if (Field_HasFlag(0x80)) break;
         if (g_GameState.flags & 0x20000000) break;
         s->script.pc = Script_RunAt(((char *)&s->script), s->script.pc);

@@ -20,7 +20,7 @@ extern "C" void Event_ReloadServantEx(Event *o, int kind)
         int n = Actor_GetModelVariant(a);
         int n2 = CharaParam_FindIndex(id);
         int m = Chara_GetLevel(a);
-        int f20 = a->f20;
+        int f20 = a->assetFlags;
         Vec3WA *p = Actor_BackupPos(a);
         if (p) pos = *p;
         Vec3WA *q = Actor_GetRotation(a);

@@ -12,7 +12,7 @@ void BattleUnit_Reset(BattleUnit *unit, int side)
     Vec3WA z;
     unit->side = side;
     unit->kind = -1;
-    unit->f20 = 0;
+    unit->role = 0;
     unit->f24 = 0x22;
     z.x = z.y = z.z = 0.0f;
     unit->position = z;
@@ -43,7 +43,7 @@ void BattleUnit_Reset(BattleUnit *unit, int side)
     unit->frames = 10;
     unit->f113C = unit->held = 0;
     unit->condFlags = 0;
-    unit->f1258 = unit->f1144 = 0;
+    unit->chainRateBonus = unit->chargeLevel = 0;
     unit->propVisible = 0;
     List_ClearNoFail_0899FE38(&unit->patterns);
     List_ClearNoFail_0899F058(&unit->cameraEvents);

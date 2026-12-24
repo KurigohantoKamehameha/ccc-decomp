@@ -6,8 +6,8 @@ extern "C" {
 void LoadScreen_SetMode(int);
 void TitleAdvice_Start(TitleAdvice *advice)
 {
-    advice->f4C = 0;
-    advice->f50 = 0xA;
+    advice->state = 0;
+    advice->step = 0xA;
     LoadScreen_SetMode(1);
 }
 

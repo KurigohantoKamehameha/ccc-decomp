@@ -139,7 +139,7 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
                 me->partner->primaryAction = anim;
                 me->partner->footprintDelay = 4;
             }
-            me->f3CC += 3;
+            me->autoBattleTimer += 3;
         }
     }
     {
@@ -167,10 +167,10 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
         } else {
             Actor *o = Actor_FindByKind(kind);
             if (o) {
-                if (self->f1D0) o->fE4 = 0;
+                if (self->f1D0) o->safeTime = 0;
                 if (!(o->flags & 0x20000000) && !self->f1D0) {
                     int id;
-                    if (o->f20 & 1) {
+                    if (o->assetFlags & 1) {
                         o->stateFlags |= 0x200;
                         Actor_SetAction(o, 0x17, 0);
                     } else {

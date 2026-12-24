@@ -21,7 +21,7 @@ extern "C" Actor *Actor_FindNearestTarget(Actor *self, float range)
         Node *head = &g_ActorMgr[i].head;
         for (Node *n = head->next; n != head; n = n->next) {
             Actor *a = n->actor;
-            if (a->f48 & 2)
+            if (a->actionFlags & 2)
                 continue;
             if (a->stateFlags & 0x400)
                 continue;

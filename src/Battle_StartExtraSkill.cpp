@@ -46,7 +46,7 @@ extern "C" void Battle_StartExtraSkill(BattleView *view)
     BattleUnit **units = view->units;
     BattleUnit_StartAction(units[0], 0);
     BattleUnit *u = units[1];
-    u->f17C = 0;
+    u->stunTurns = 0;
     BattleUnit_DeleteEffects(u, 4);
     Battle_SetChain(view, 0);
     view->winFlags = 0;

@@ -98,11 +98,11 @@ extern "C" void BattleHud_LoadFiles(BattleHud *hud)
     hud->resultState = -1;
     hud->vsStep = -1;
     hud->vsLoaded = 0;
-    hud->f83C = 0;
+    hud->cmdPanelFlags = 0;
     hud->logFadeFrame = 0;
     hud->logFadeState = -1;
     hud->turnCountVisible = 1;
-    hud->fAD0 = 0;
+    hud->cmdPanelRequest = 0;
     hud->newSkill = -1;
     hud->skillCount = ServantSkill_Count(0, 0);
     hud->levelUps = 0;
@@ -173,5 +173,5 @@ extern "C" void BattleHud_LoadFiles(BattleHud *hud)
     Layout_SetLayer(&hud->indicator, 0);
     Layout_SetPriority(&hud->indicator, 15);
     g_ResultSe = -1;
-    hud->fAE0 = 0;
+    hud->resultTimer = 0;
 }

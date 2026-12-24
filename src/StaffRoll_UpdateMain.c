@@ -11,14 +11,14 @@ void StaffRoll_UpdateMain(StaffRoll *roll)
     int ready = Layout_IsMotionStop(a);
     Layout *b = &roll->layoutB0;
     if (ready && Layout_IsMotionStop(b)) {
-        step = ++roll->f128;
+        step = ++roll->page;
         if (step >= 3)
             StaffRoll_SetState(((char *)&roll->state), StaffRoll_Unload_method, 0);
         else {
             Layout_PlayMotion(a, g_StaffRollMotionsA[step], 1, 0);
-            Layout_PlayMotion(b, roll->f128[g_StaffRollMotionsB], 1, 0);
-            Layout_SetImageBank(a, g_StaffRollTexBanks[roll->f128]);
-            Layout_SetImageBank(b, g_StaffRollTexBanks[roll->f128]);
+            Layout_PlayMotion(b, roll->page[g_StaffRollMotionsB], 1, 0);
+            Layout_SetImageBank(a, g_StaffRollTexBanks[roll->page]);
+            Layout_SetImageBank(b, g_StaffRollTexBanks[roll->page]);
         }
     }
 }

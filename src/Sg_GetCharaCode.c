@@ -15,7 +15,7 @@ char *Sg_GetCharaCode(int a, int k, int c, int d)
         r = s_ksk;
         break;
     case 6:
-        switch (g_Save.f38) {
+        switch (g_Save.chosenServantId) {
         case 0x11:
             r = s_ner;
             break;

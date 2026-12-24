@@ -22,7 +22,7 @@ inline void RotFwd(Vec3WA &dir, const Vec3WA *rot) {
 }
 extern "C" void LookAt_Update(ActorMotion *motion, const Vec3WA *pos, const Vec3WA *rot, float spd)
 {
-    if (motion->f278 < 0)
+    if (motion->charaId < 0)
         return;
     Vec3WA ang;
     ang.x = 0.0f;
@@ -88,12 +88,12 @@ extern "C" void LookAt_Update(ActorMotion *motion, const Vec3WA *pos, const Vec3
         d.y = 0.0f;
         d.z = dz;
         float size = Sq(d);
-        float lim = motion->f23C && motion->active ? 1000000.0f : motion->rangeSq;
-        if (size > lim || !motion->f23D) {
+        float lim = motion->ignoreRange && motion->active ? 1000000.0f : motion->rangeSq;
+        if (size > lim || !motion->hasTarget) {
             en = false;
             en2 = false;
         }
-        if (!LookTurn_IsInRange(((Turn *)&motion->y)) && !motion->f23C) {
+        if (!LookTurn_IsInRange(((Turn *)&motion->y)) && !motion->ignoreRange) {
             en = false;
             en2 = false;
         }

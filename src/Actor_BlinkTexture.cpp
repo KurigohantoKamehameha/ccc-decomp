@@ -12,7 +12,7 @@ void Model_ReplaceTexture(void *, const char *, void *);
 void Model_RestoreTexture(void *, const char *);
 void Actor_UpdateHiShape(Actor *, int);
 struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
-inline Key *Pick(Actor *a, int i) { return &((Set *)a->f8E0)->entries[i]; }
+inline Key *Pick(Actor *a, int i) { return &((Set *)a->textureSet)->entries[i]; }
 void Actor_BlinkTexture(Actor *actor)
 {
     int r = 0;

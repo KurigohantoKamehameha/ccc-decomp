@@ -16,7 +16,7 @@ int SgEntry_IsUnlocked(int k)
     case 5:
         return Flag_Get(0x2F) != 0;
     case 6:
-        switch (g_Save.f38) {
+        switch (g_Save.chosenServantId) {
         case 0x11:
             return Flag_Get(0x36) != 0;
         case 0x12:

@@ -9,7 +9,7 @@ int SgEntry_GetNameImage(int id)
     case 4: return 0x2580006;
     case 5: return 0x2580010;
     case 6:
-        switch (g_Save.f38) {
+        switch (g_Save.chosenServantId) {
         case 17: return 0x2580012;
         case 18: return 0x2580008;
         case 19: return 0x258001A;

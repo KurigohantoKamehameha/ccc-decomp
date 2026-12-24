@@ -20,9 +20,9 @@ extern "C" void BattleUnit_Load(BattleUnit *unit, int id, int a2, int a3, int a4
         if (unit->side == 0) kd = 0; else if (unit->side == 1) kd = 2; else if (unit->side == 2) kd = 1; else if (unit->side == 3) kd = 3; else kd = 4; Actor *m = Chara_LoadModel(0, kd, Rf(unit->kind), -1, Rf(unit->charaId), 0, a3, a4, 0, a5, a6, 0, 0, 0, 0);
     if (m) {
         unit->actor = m; Chara_LoadAtk(m); Chara_LoadMotion(unit->actor);
-        if (unit->side < 2) unit->f20 = unit->kind < 0x2F ? 1 : 3; else if (unit->side < 4) unit->f20 = 2;
+        if (unit->side < 2) unit->role = unit->kind < 0x2F ? 1 : 3; else if (unit->side < 4) unit->role = 2;
         unit->f24 = Chara_GetBaseId(unit->actor);
-        unit->visible = unit->f20 != 2;
+        unit->visible = unit->role != 2;
         unit->script = new Sc;
         char buf[0x100];
         sprintf(buf, s_battle_Script_chr_s_chrAct_dat, Chara_GetSlot(CharaId_GetBase(unit->kind)));

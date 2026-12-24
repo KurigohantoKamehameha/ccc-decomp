@@ -8,10 +8,10 @@ typedef struct IfModel {
     char pad35[0xF];
     void *vtable;
     int mob;
-    int f4C;
+    int modelId;
     int state;
-    int f54;
-    int f58;
+    int hidden;
+    int priority;
 } IfModel;
 
 #endif

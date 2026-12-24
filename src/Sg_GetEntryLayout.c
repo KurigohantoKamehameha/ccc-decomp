@@ -8,7 +8,7 @@ Layout *Sg_GetEntryLayout(Sg *screen, int kind)
 {
     if (!g_SgFiles[2]) return 0;
     if (kind == 6) {
-        switch (g_Save.f38) {
+        switch (g_Save.chosenServantId) {
         case 17: { Layout *base = ((Layout *)&screen->items); return base + 8; }
         case 18: { Layout *base = ((Layout *)&screen->items); return base + 9; }
         case 19: { Layout *base = ((Layout *)&screen->items); return base + 10; }

@@ -92,7 +92,7 @@ typedef struct Actor {
     int id;
     int group;
     unsigned int flags;
-    int f20;
+    int assetFlags;
     int linkId;
     int f28;
     int action;
@@ -102,7 +102,7 @@ typedef struct Actor {
     int options;
     unsigned int stateFlags;
     unsigned int reactions;
-    int f48;
+    int actionFlags;
     int aiEvents;
     float speed;
     float f54;
@@ -112,10 +112,10 @@ typedef struct Actor {
     int hidden;
     int nextHidden;
     int f6C;
-    int f70;
+    int fadeStep;
     int respawnTime;
     int respawnEvent;
-    int f7C;
+    int frameCounter;
     int f80;
     int f84;
     int hitIds[16];
@@ -126,7 +126,7 @@ typedef struct Actor {
     int firstLock;
     int secondLock;
     int reappearDelay;
-    int fE4;
+    int safeTime;
     ActorFade fade;
     Script script;
     Vec4A right;
@@ -160,7 +160,7 @@ typedef struct Actor {
     int aiCycleWait;
     int aiCycleActive;
     int f3C8;
-    unsigned int f3CC;
+    unsigned int autoBattleTimer;
     int aiTimer;
     int aiRandomTimer;
     char pad3D8[0x8];
@@ -176,7 +176,7 @@ typedef struct Actor {
     void *lookPose;
     char animPaks[12];
     void *model;
-    void *f8E0;
+    void *textureSet;
     void *attachment;
     void *textures;
     int hiShape;
@@ -184,7 +184,7 @@ typedef struct Actor {
     int hiMode;
     int hiStep;
     int hiWait;
-    int f900;
+    int blinkApplied;
     void *partFades;
     int partFadeCount;
     void *effect;
@@ -200,7 +200,7 @@ typedef struct Actor {
     void *altRules;
     ActorSettings *settings;
     void *aiParams;
-    int f950;
+    int floorScript;
     int aiScript;
     int footprintDelay;
     int groundAttr;
@@ -274,7 +274,7 @@ typedef struct Actor {
     int battleEnemyId;
     int scriptMarker;
     int scriptEntry;
-    int f1BD0;
+    int scriptMotion;
     float drawDistance;
     float f1BD8;
     float speedScale;
