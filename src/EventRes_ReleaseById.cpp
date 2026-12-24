@@ -4,13 +4,13 @@
 #include "game/game_camera.h"
 #include "game/task.h"
 extern "C" void File_Free(void *);
-struct Id { int f0, f4; };
+struct Id { int pad0, id; };
 
-struct T8 { int f0, f4; MotionPak **f8; };
-struct A { char p0[0x14]; int f14; char p18[0x3D8]; char s3F0[0x80]; Id *f470; char p474[0xC1]; unsigned char b535; char p536[0x3A6]; T8 *f8DC; };
+struct T8 { int flags, count; MotionPak **paks; };
+struct A { char p0[0x14]; int id; char p18[0x3D8]; char s3F0[0x80]; Id *motion; char p474[0xC1]; unsigned char b535; char p536[0x3A6]; T8 *motionSet; };
 
 extern "C" { extern GameCamera *g_Camera; extern int g_Sound; void CamBank_Delete(int); void Sound_FreeBank(int, int); void EffectSystem_RemovePack(void *); void File_Free(void *); A *Actor_FindById(int); void *CharaData_Find(int); void EventRes_AddEntry(EventRes *, int, int, int, bool); void Model_RemoveMotion(void *, Id *); void MotionPak_Release(MotionPak *); void *memset(void *, int, unsigned); void TexBank_Free(int); void Chara_ReleaseResources(A *, int); void CharaData_Free(void *); void CharaPack_ReleaseByCharaId(int); }
-inline int Mid(A *a) { if (a->f470) return a->f470->f4; return -1; }
+inline int Mid(A *a) { if (a->motion) return a->motion->id; return -1; }
 inline void Del(Task *&p) { if (p) { delete p; p = 0; } }
 inline void Del2(Task *p) { if (p) delete p; }
 extern "C" void EventRes_ReleaseById(EventRes *r, int id, unsigned char ev)
@@ -49,18 +49,18 @@ extern "C" void EventRes_ReleaseById(EventRes *r, int id, unsigned char ev)
             int n = r->motions[i].actorId;
             if (n >= 0 && r->motions[i].id == id) {
                 A *a = Actor_FindById(n);
-                if (a && CharaData_Find(a->f14)) {
+                if (a && CharaData_Find(a->id)) {
                     int k = r->motions[i].slot;
                     if (ev) {
-                        for (int j = 0; j < a->f8DC->f8[k]->count; j++) {
-                            if (Mid(a) == ((Id *)a->f8DC->f8[k]->motions)[j].f4) {
-                                EventRes_AddEntry(r, a->f14, k, Mid(a), a->b535 != 0);
-                                Model_RemoveMotion(a->s3F0, a->f470);
+                        for (int j = 0; j < a->motionSet->paks[k]->count; j++) {
+                            if (Mid(a) == ((Id *)a->motionSet->paks[k]->motions)[j].id) {
+                                EventRes_AddEntry(r, a->id, k, Mid(a), a->b535 != 0);
+                                Model_RemoveMotion(a->s3F0, a->motion);
                             }
                         }
                     }
-                    MotionPak_Release(a->f8DC->f8[k]);
-                    a->f8DC->f8[k] = 0;
+                    MotionPak_Release(a->motionSet->paks[k]);
+                    a->motionSet->paks[k] = 0;
                 }
                 r->motions[i].actorId = -1;
                 r->motions[i].slot = -1;

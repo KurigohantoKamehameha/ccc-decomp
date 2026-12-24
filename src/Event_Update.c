@@ -15,22 +15,22 @@ void Event_RestoreActors(Event *);
 void Event_Close(void);
 void Event_Update(Event *s)
 {
-    switch (s->busy) {
+    switch (s->state) {
     case 0:
         break;
     case 1:
-        s->busy = 2;
+        s->state = 2;
         break;
     case 2:
         if (Event_IsPakReady(s)) {
             Event_LoadFiles(s->res);
             Event_StartMotions(s);
-            s->busy = 4;
+            s->state = 4;
         }
         break;
     case 3:
         Event_PrepareScript(s);
-        s->busy = 4;
+        s->state = 4;
         break;
     case 4: {
         Script *t;
@@ -47,7 +47,7 @@ void Event_Update(Event *s)
             }
             RenderTask_UpdateAll(t);
         }
-        if (!s->script.pc) s->busy = 6;
+        if (!s->script.pc) s->state = 6;
         break;
     }
     case 5:

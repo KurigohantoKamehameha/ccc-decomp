@@ -110,8 +110,8 @@ extern "C" void PaletteAnim_Apply(void *);
 extern "C" void PaletteAnim_Restore(void *);
 extern "C" void FieldObj_UpdateAll(void);
 extern "C" void FieldObj_UpdateManual(void);
-extern "C" void func_088DB928(int *, float);
-extern "C" void func_088DF5EC(FO *);
+extern "C" void FieldObj_SetRadiusByName(int *, float);
+extern "C" void ScriptOp_FieldObjStub(FO *);
 extern "C" void FieldObj_SetTakenFlag(FO *);
 extern "C" void BgField_GetCollisionList(void);
 extern "C" int FieldAsset_GetCollision(int);
@@ -608,12 +608,12 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
     case 34: {
         float *f;
         s->pc = Script_ReadOpOperand(s, s->pc, (int **)&f);
-        func_088DB928(s->pc, *f);
+        FieldObj_SetRadiusByName(s->pc, *f);
         SKIPSTR();
         break;
     }
     case 35:
-        func_088DF5EC(G);
+        ScriptOp_FieldObjStub(G);
         s->pc += 1;
         break;
     case 36:

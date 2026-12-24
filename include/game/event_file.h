@@ -5,7 +5,7 @@
 
 typedef struct EventFile {
     char name[128];
-    unsigned char f80;
+    unsigned char deferred;
     char pad81[0x3];
     int id;
 } EventFile;
@@ -24,7 +24,8 @@ typedef struct EventPicture {
     int bank;
     char name[0x5C];
     int id;
-    char pad64[0xC];
+    unsigned char negatePriority;
+    char pad65[0xB];
 } EventPicture;
 
 typedef struct EventEffectFile {

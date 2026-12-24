@@ -3069,7 +3069,7 @@
 088D8AF8	Event_LoadMapTextures	?
 088D8B50	Event_ShowPicture	?
 088D8C04	Event_HidePicture	?
-088D8CAC	Event_SetPictureBlend	?
+088D8CAC	Event_SetPictureNegatePriority	?
 088D8CD8	Event_PlayCamera	?
 088D8DE0	Event_PlayCameraAt	?
 088D8EE8	Event_PlayModels	?
@@ -3079,10 +3079,10 @@
 088D90B4	Event_AddActor	?
 088D90E8	Event_AttachMotions	?
 088D9104	Event_AddActorRestore	?
-088D9168	Event_SetSkipSubs	?
+088D9168	Event_SetKeepActorsVisible	?
 088D9174	Event_HideActors	?
 088D9208	Event_ShowActors	?
-088D92B4	func_088D92B4	?
+088D92B4	Event_SetReplaceNextPak	?
 088D92C0	Event_RefreshPaks	?
 088D92F4	Event_IsNotLoading	?
 088D9304	Event_HasEffectFile	?
@@ -3107,9 +3107,9 @@
 088DA0D8	Event_LoadFiles2	event
 088DA388	Event_LoadFilesById	event
 088DA618	EventRes_ReleaseAll	event
-088DAA60	func_088DAA60	event
+088DAA60	EventRes_ReleaseAllTrap	event
 088DAA68	EventRes_ReleaseById	event
-088DAF94	func_088DAF94	event
+088DAF94	EventRes_ReleaseByIdTrap	event
 088DAF9C	Event_RequestCharaPak	event
 088DB1C4	AreaShape_InitList	?
 088DB1E4	AreaShape_New	?
@@ -3132,7 +3132,7 @@
 088DB760	FieldObj_FindByName	?
 088DB844	FieldObj_SetHidden	?
 088DB8BC	FieldObj_FindByFlags	?
-088DB928	func_088DB928	?
+088DB928	FieldObj_SetRadiusByName	?
 088DB9D0	FieldObj_DeleteByFlags	?
 088DBA64	FieldObj_FindNearest	?
 088DBC54	FieldObj_CountByFlags	?
@@ -3204,7 +3204,7 @@
 088DF478	FieldObj_StartRestoreColor	?
 088DF4D4	FieldObj_IsTouching	?
 088DF550	FieldObj_Draw	?
-088DF5EC	func_088DF5EC	?
+088DF5EC	ScriptOp_FieldObjStub	?
 088DF5F4	FieldObj_SetTakenFlag	?
 088DF620	FieldObj_IsBarrier	?
 088DF68C	FieldObj_DestroyScripts	?

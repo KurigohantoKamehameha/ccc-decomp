@@ -3,7 +3,7 @@
 
 extern char D_FFFFFF[];
 extern unsigned int g_SurfaceHidden;
-typedef struct Spr { Vec2A pos; char pad[0x10]; union { int color; struct { int c; } k; } u; int pad1; int f28; char pad2[8]; unsigned int flags; int f38; char pad3[0x14]; } Spr;
+typedef struct Spr { Vec2A pos; char pad[0x10]; union { int color; struct { int c; } k; } u; int pad1; int priority; char pad2[8]; unsigned int flags; int enabled; char pad3[0x14]; } Spr;
 typedef struct Slot { int id; char pad[0xC]; Spr spr; int x; char pad1[0xC]; } Slot;
 typedef struct O { char pad[0x2140]; Slot slots[10]; char pad2[0x2CDC - 0x2140 - 10 * 0x70]; int count; } O;
 void EventRes_AddPicture(O *o, char *path, int x)
@@ -27,8 +27,8 @@ void EventRes_AddPicture(O *o, char *path, int x)
         s->pos = v;
         s->u.k.c = (int)D_FFFFFF;
         s->u.color = -1;
-        s->f28 = 0;
-        s->f38 = 1;
+        s->priority = 0;
+        s->enabled = 1;
         s->flags |= g_SurfaceHidden;
         o->count++;
     }

@@ -54,13 +54,13 @@ extern "C" void Event_RequestServantExPak(int *e, int a);
 extern "C" void Event_ReloadServant(int *e, int a);
 extern "C" void Event_ReloadServantEx(int *e, int a);
 extern "C" int Event_LoadMapTextures(int *e);
-extern "C" void Event_SetPictureBlend(int *e, int a);
+extern "C" void Event_SetPictureNegatePriority(int *e, int a);
 extern "C" void Event_RequestPlayerPak(int *e, int a);
 extern "C" void Event_RequestServantPak(int *e, int a);
-extern "C" void Event_SetSkipSubs(int *e, unsigned char a);
+extern "C" void Event_SetKeepActorsVisible(int *e, unsigned char a);
 extern "C" void Event_ShowActors(int *e);
 extern "C" void Event_HideActors(int *e);
-extern "C" void func_088D92B4(int *e);
+extern "C" void Event_SetReplaceNextPak(int *e);
 #define SKIP_STR1() do { int n_; s->pc = (int *)((char *)s->pc + (((((n_ = strlen(s->str + 4) + 1) + 3) & ~3) / 4) * sizeof(int) + sizeof(int))); } while (0)
 extern "C" int *ScriptOp_Event(Script *s)
 {
@@ -372,7 +372,7 @@ extern "C" int *ScriptOp_Event(Script *s)
     case 32: {
         v = s->pc[2];
         e = Event_Get();
-        if (e) Event_SetPictureBlend(e, v);
+        if (e) Event_SetPictureNegatePriority(e, v);
         s->pc += 3;
         break;
     }
@@ -392,7 +392,7 @@ extern "C" int *ScriptOp_Event(Script *s)
     }
     case 35:
         e = Event_Get();
-        if (e) Event_SetSkipSubs(e, 1);
+        if (e) Event_SetKeepActorsVisible(e, 1);
         s->pc += 1;
         break;
     case 36: {
@@ -413,7 +413,7 @@ extern "C" int *ScriptOp_Event(Script *s)
     }
     case 38:
         e = Event_Get();
-        if (e) func_088D92B4(e);
+        if (e) Event_SetReplaceNextPak(e);
         s->pc += 1;
         break;
     case 39: {

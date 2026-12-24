@@ -3,8 +3,8 @@
 #include "game/save.h"
 
 struct E { int id, lv, who; E() {} E(int a, int b, int c) : id(a), lv(b), who(c) {} };
-struct Q { char p[8]; E e[10]; int n; unsigned char f84; };
-struct Pack { char p[136]; int f88, f8C; };
+struct Q { char p[8]; E e[10]; int n; unsigned char keepActorsVisible; };
+struct Pack { char p[136]; int costume, variant; };
 extern "C" { Actor *Actor_FindById(int); int CharaParam_FindIndex(int); int Chara_GetLevel(Actor *); Vec3WA *Actor_BackupPos(Actor *); Vec3WA *Actor_GetRotation(Actor *); void Chara_ReleaseResources(Actor *, unsigned char); int CharaData_Find(int); void CharaData_Free(int); void Var_Set(int, int); unsigned char CharaPack_GetAltData(int); void CharaPack_ResetBySecondaryId(int);
 void CharaPack_Spawn(int, int, int, int, int, int, unsigned char, void *, int, int, int, int, int, int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char);
 void Actor_SetPosVec(Actor *, Vec3WA *); void Actor_SetRotationVec(Actor *, Vec3WA *); const char *Chara_GetSlot(int); void Actor_ShowByName(const char *, int); Pack *CharaPack_FindByCharaId(int); void CharaPack_Release2ByCharaId(int); }
@@ -48,13 +48,13 @@ extern "C" void Event_RestoreActors(Q *q)
                 a->scriptEntry = s;
                 Actor_SetPosVec(a, &pos);
                 Actor_SetRotationVec(a, &rot);
-                if (!q->f84) Actor_ShowByName(Chara_GetSlot(q->e[i].id), 0);
+                if (!q->keepActorsVisible) Actor_ShowByName(Chara_GetSlot(q->e[i].id), 0);
             }
         } else {
             Pack *t = CharaPack_FindByCharaId(q->e[i].id);
             if (t) {
-                t->f88 = who;
-                t->f8C = lv;
+                t->costume = who;
+                t->variant = lv;
                 CharaPack_Release2ByCharaId(q->e[i].id);
             }
         }

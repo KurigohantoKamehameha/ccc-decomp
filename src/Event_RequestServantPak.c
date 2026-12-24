@@ -33,6 +33,6 @@ void Event_RequestServantPak(struct Event *o, int k)
             id = 0x70;
         }
         EventRes_RequestPak(o->res, buf, id, 1, 0);
-        o->busy = 2;
+        o->state = 2;
     }
 }

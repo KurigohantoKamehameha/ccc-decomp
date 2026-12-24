@@ -44,7 +44,8 @@ typedef struct FieldObj {
     Vec3WA scale;
     Vec3WA rotation;
     void *shape;
-    char pad1A4[0x8];
+    float radius;
+    float drawDistance;
     float alpha;
     float alphaFrom;
     float alphaTo;
@@ -53,7 +54,9 @@ typedef struct FieldObj {
     Vec3WA moveTarget;
     int fadeFrame;
     int fadeFrames;
-    char pad1D8[0xC];
+    char pad1D8[0x4];
+    int collisionData;
+    void *collision;
     int colorFrom;
     int colorTo;
     int colorTime;

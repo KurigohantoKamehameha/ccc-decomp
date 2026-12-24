@@ -60,6 +60,6 @@ extern "C" void Event_ReloadServantEx(Event *o, int kind)
                 if (EventRes_GetServantPakIndex(o->res, id) == kind) Event_RequestCharaPak(o, s, 0, kind, 0);
             }
         }
-        o->busy = 2;
+        o->state = 2;
     }
 }

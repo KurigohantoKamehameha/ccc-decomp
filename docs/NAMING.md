@@ -42,7 +42,7 @@ match and still be wrong, so check what each file's struct is first.
 | Packet | Range (end not included) | Contents | Unnamed functions | Files with their own structs | Unnamed fields | Status |
 |---|---|---|---|---|---|---|
 | B1 | 088BD700-088D5C00 | Dungeon UI | 234 | 239 | 682 | done: 0 / 110 / 6 left |
-| B2 | 088D5C00-088E0000 | Events and field gimmicks | 169 | 126 | 271 | second pass in progress: 5 / 64 / 142 left |
+| B2 | 088D5C00-088E0000 | Events and field gimmicks | 169 | 126 | 271 | done: 0 / 64 / 2 left |
 | B3 | 088E0000-08900000 | Engine: heaps, fonts, text, textures, camera, models | 420 | 327 | 747 | done: 0 / 154 / 17 left |
 | B4 | 08900000-0891A000 | Engine: files, pad, sound, movies, saves | 391 | 307 | 484 | done: 4 / 148 / 227 left |
 | B5 | 0891A000-0893AE00 | Script opcodes and script VM | 36 | 74 | 351 | done: 1 / 40 / 262 left |
@@ -51,8 +51,8 @@ match and still be wrong, so check what each file's struct is first.
 | B8 | 0899EFF8-089A67AC | List and Task template instances | 336 | 234 | 131 | done: 20 / 79 / 128 left |
 | | | **Total** | **2646** | **1842** | **3992** | |
 
-The counts in range B are from the start of the work; Status gives what is left in the same three columns (in total 33 functions,
-921 files and 831 field uses). What is left is there for a reason, and none of it blocks work on other packets:
+The counts in range B are from the start of the work; Status gives what is left in the same three columns (in total 28 functions,
+921 files and 691 field uses). What is left is there for a reason, and none of it blocks work on other packets:
 
 - Functions still called `func_...` have no string, caller or data that proves what they do.
 - Private structs stay where inline methods, constructors, bit-fields or templates decide the match, where the shared type gives
@@ -77,6 +77,8 @@ battle parameters are named as in `Battle`, and the effect functions `DeleteByKe
 `MyRoomParam.page` is `cursor`, `DungeonMenu.chara` is `skillRow`, `DungeonSelect.cursor` and `.requestFloor` are `requestArea` and
 `requestEntry`, `DungeonHud.layout` and `.mob` are `statusMob` and `logMob`, and `PoemTask.done` and `.effect` are `finished` and
 `ownsEffects`. `Poem` mixed up fields of `PoemTask` and is now laid out on its own; the minimap's icon list is `MinimapMarks`, not `Minimap`.
+`Event.busy` is `state` and `.skipSubs` is `keepActorsVisible` (the setter too), and `Event_SetPictureBlend` is
+`Event_SetPictureNegatePriority`.
 
 Range B skips the libraries (0896DDD4-0899EFF8). B8 is mostly copies of a few templates. The line between B3 and B4 is
 approximate: finish the file you are in.

@@ -40,5 +40,5 @@ void Event_RequestServantExPak(struct Event *o, int lvl)
         if (lvl != sv->chosenServantCostume)
             Event_RequestCharaPak(o, k, 1, lvl, 0);
     }
-    o->busy = 2;
+    o->state = 2;
 }

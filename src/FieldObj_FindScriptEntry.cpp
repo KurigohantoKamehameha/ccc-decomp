@@ -5,7 +5,7 @@ extern "C" {
 #endif
 typedef struct {
     char pad00[8];
-    int f08;
+    int namesOffset;
 } Sub80;
 
 extern Script g_FieldObjScripts[0x20];
@@ -15,7 +15,7 @@ int FieldObj_FindScriptEntry(int unused, const char *name, int *outSlot, int *ou
     Script *s = &g_FieldObjScripts[i];
     do {
         if (((Sub80 *)s->file)) {
-            int j; int *p = (int *)(((char *)s->base) + ((Sub80 *)s->file)->f08); for (j = 0; *p; j++) {
+            int j; int *p = (int *)(((char *)s->base) + ((Sub80 *)s->file)->namesOffset); for (j = 0; *p; j++) {
                 if (strcmp(((char *)s->base) + *p, name) == 0) {
                     if (outSlot) *outSlot = i;
                     if (outIndex) *outIndex = j;

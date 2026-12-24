@@ -15,8 +15,8 @@ typedef struct {
 } FieldList;
 typedef struct {
     char pad00[0x108];
-    Vec3 f108;
-    Vec3 f114;
+    Vec3 position;
+    Vec3 rotation;
 } Effect;
 extern FieldList *g_FieldObjLists[4];
 extern void *g_Sound;
@@ -85,8 +85,8 @@ void FieldObj_CollidePairs(void) {
                             rot.x = 0.0f;
                             rot.y = s3->rotation.y;
                             rot.z = 0.0f;
-                            s0->f108 = pos;
-                            s0->f114 = rot;
+                            s0->position = pos;
+                            s0->rotation = rot;
                         }
                         bool b = false;
                         Sound_PlaySeIndex(g_Sound, 0x60, b, 0, 0x7F, 0x40);

@@ -8,5 +8,5 @@ extern "C" void Event_PrepareScript(Event *o)
     o->script.base = s->base;
     o->script.exitCode = s->exitCode;
     o->script.owner = s->owner;
-    Script_PrepareSub(&o->script, o->f4);
+    Script_PrepareSub(&o->script, o->scriptOffset);
 }

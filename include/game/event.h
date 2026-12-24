@@ -8,14 +8,14 @@
 #include "game/script_state.h"
 
 typedef struct Event {
-    int busy;
-    int f4;
+    int state;
+    int scriptOffset;
     char pad8[0x7C];
-    unsigned char skipSubs;
+    unsigned char keepActorsVisible;
     char pad85[0x3];
     int hiddenActors[20];
     int hiddenActorCount;
-    unsigned char fDC;
+    unsigned char replaceNextPak;
     char padDD[0x3];
     Script script;
     EventRes *res;

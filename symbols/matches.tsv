@@ -2192,7 +2192,9 @@ src/EventRes_RefreshCharaPaks.c	088D7754	SNC 1.2.7503.0	-O2
 src/EventRes_ReleaseActors.cpp	088D68B0	SNC 1.2.7503.0	-O2
 src/EventRes_ReleaseAll.cpp	088DA618	SNC 1.2.7503.0	-O2 CPP
 src/EventRes_ReleaseAllPaks.c	088D6440	SNC 1.2.7503.0	-O2
+src/EventRes_ReleaseAllTrap.cpp	088DAA60	SNC 1.2.7503.0	-O0 -Xc=cp
 src/EventRes_ReleaseById.cpp	088DAA68	SNC 1.2.7503.0	-O2 CPP
+src/EventRes_ReleaseByIdTrap.cpp	088DAF94	SNC 1.2.7503.0	-O0 -Xc=cp
 src/EventRes_ReleasePakById.c	088D6548	SNC 1.2.7503.0	-O2
 src/EventRes_ReleasePaks.c	088D6278	SNC 1.2.7503.0	-O2
 src/EventRes_ReleaseServantExPak.c	088D6684	SNC 1.2.7503.0	-O2
@@ -2284,8 +2286,9 @@ src/Event_RestoreActors.cpp	088D93D0	SNC 1.2.7503.0	-O2 CPP
 src/Event_SetActive.cpp	08805710	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Event_SetBusy.cpp	088D7E34	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Event_SetCurrentBusy.cpp	088D9D40	SNC 1.2.7503.0	-O2 -Xc=cp
-src/Event_SetPictureBlend.cpp	088D8CAC	SNC 1.2.7503.0	-O2 -Xc=cp
-src/Event_SetSkipSubs.cpp	088D9168	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Event_SetKeepActorsVisible.cpp	088D9168	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Event_SetPictureNegatePriority.cpp	088D8CAC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Event_SetReplaceNextPak.cpp	088D92B4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Event_Setup.cpp	088D9BA8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Event_ShowActors.cpp	088D9208	SNC 1.2.7503.0	-O2 CPP
 src/Event_ShowPicture.c	088D8B50	SNC 1.2.7503.0	-O2
@@ -2461,6 +2464,7 @@ src/FieldObj_SetHiddenById.cpp	088DC8BC	SNC 1.2.7503.0	-O2
 src/FieldObj_SetModelColor.cpp	088DF3E8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/FieldObj_SetPos.cpp	088DF2EC	SNC 1.2.7503.0	-O2 CPP
 src/FieldObj_SetPosByName.cpp	088DCBA0	SNC 1.2.7503.0	-O2 CPP
+src/FieldObj_SetRadiusByName.c	088DB928	SNC 1.2.7503.0	-O2
 src/FieldObj_SetSwitch.c	088DCC9C	SNC 1.2.7503.0	-O2
 src/FieldObj_SetTakenFlag.cpp	088DF5F4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/FieldObj_StartDarken.c	088DF418	SNC 1.2.7503.0	-O2
@@ -4899,6 +4903,7 @@ src/ScriptOp_Event.cpp	089397B0	SNC 1.2.7503.0	-O2 CPP
 src/ScriptOp_ExtData.c	0891F238	SNC 1.2.7503.0	-O2
 src/ScriptOp_Field.c	0892D72C	SNC 1.2.7503.0	-O2
 src/ScriptOp_FieldObj.cpp	0892FEA8	SNC 1.2.7503.0	-O2 CPP
+src/ScriptOp_FieldObjStub.cpp	088DF5EC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/ScriptOp_FieldScene.cpp	0892B524	SNC 1.2.7503.0	-O2 CPP
 src/ScriptOp_FieldSceneStub.cpp	08965D58	SNC 1.2.7503.0	-O2 -Xc=cp
 src/ScriptOp_Flow.cpp	0891AEB4	SNC 1.2.7503.0	-O2 CPP
@@ -6406,11 +6411,6 @@ src/func_08806D18.c	08806D18	SNC 1.2.7503.0	-O2
 src/func_0881037C.cpp	0881037C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0881F7B8.cpp	0881F7B8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_08821E40.cpp	08821E40	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088D92B4.cpp	088D92B4	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088DAA60.cpp	088DAA60	SNC 1.2.7503.0	-O0 -Xc=cp
-src/func_088DAF94.cpp	088DAF94	SNC 1.2.7503.0	-O0 -Xc=cp
-src/func_088DB928.c	088DB928	SNC 1.2.7503.0	-O2
-src/func_088DF5EC.cpp	088DF5EC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890DA30.cpp	0890DA30	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890E804.cpp	0890E804	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890F158.cpp	0890F158	SNC 1.2.7503.0	-O0 -Xc=cp

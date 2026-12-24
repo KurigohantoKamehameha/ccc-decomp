@@ -6,7 +6,7 @@ struct Mat { Vec4A r[4]; };
 extern "C" { void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998CAC(Mat *, Mat *, Vec4A *); void *memcpy(void *, const void *, unsigned); float sceVfpuScalarAtan2(float, float); }
 struct Chr { char p[0x14]; float width; };
 
-struct Obj { char p00[0xEC]; int fEC; char pF0[0xEC]; void *f1DC, *f1E0; };
+struct Obj { char p00[0xEC]; int flags; char pF0[0xEC]; void *collisionData, *collision; };
 struct Node { Obj *data; Node *next; };
 struct List { Node head; Node *Begin() { return head.next; } Node *End() { return &head; } };
 struct Lists { char p[0x230]; List head; };
@@ -30,11 +30,11 @@ extern "C" void FieldObj_CollideActor(Actor *a)
             Obj *o = nd->data;
             if (!o)
                 continue;
-            if (o->fEC & 0x10008)
+            if (o->flags & 0x10008)
                 continue;
-            if (!o->f1DC)
+            if (!o->collisionData)
                 continue;
-            if (!o->f1E0)
+            if (!o->collision)
                 continue;
             Vec3A from, to, n;
             Vec4A hit;
@@ -53,14 +53,14 @@ extern "C" void FieldObj_CollideActor(Actor *a)
                 to = (*(Vec3A *)&a->prevPosition);
                 from.y += 0.5f;
                 to.y += 0.5f;
-                if (Collision_RayCast(o->f1E0, &from, &to, 2, &hit, &n, 0)) {
+                if (Collision_RayCast(o->collision, &from, &to, 2, &hit, &n, 0)) {
                     a->pos.x = hit.x + n.x * a->settings->width;
                     a->pos.z = hit.z + n.z * a->settings->width;
                     from.x = a->pos.x;
                     from.y = a->pos.y + 100.0f;
                     from.z = a->pos.z;
                     Set(to, a->pos.x, a->pos.y - 100.0f, a->pos.z);
-                    a->onGround = CollisionData_RayCast(o->f1DC, &from, &to, 1, 1, &hit, &a->groundNormal, &a->groundAttr, 0);
+                    a->onGround = CollisionData_RayCast(o->collisionData, &from, &to, 1, 1, &hit, &a->groundNormal, &a->groundAttr, 0);
                     if (a->onGround)
                         a->pos.y = hit.y;
                 }
@@ -71,7 +71,7 @@ extern "C" void FieldObj_CollideActor(Actor *a)
             for (int i = 0; i < 2; i++) {
                 count = 0;
                 hit.w = -99999.9f;
-                if (Collision_SphereCast(o->f1E0, &from, 2, 1, &hit, &n, &count, a->settings->width)) {
+                if (Collision_SphereCast(o->collision, &from, 2, 1, &hit, &n, &count, a->settings->width)) {
                     n *= hit.w;
                     from.x += n.x;
                     from.z += n.z;

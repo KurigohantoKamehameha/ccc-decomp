@@ -2,7 +2,7 @@
 #include "game/protos.h"
 #include "game/event_res.h"
 
-typedef struct Cmd { int type; char data[0x3C]; int f40; int f44; } Cmd;
+typedef struct Cmd { int type; char data[0x3C]; int charaId; int variant; } Cmd;
 typedef struct File { int count; char p4[0xC]; Cmd cmds[1]; } File;
 extern void *g_Sound;
 extern char D_089BD888[];
@@ -32,8 +32,8 @@ void Event_LoadFiles2(EventRes *m)
         File *f;
         if (!strlen(m->files2[i].name)) continue;
         if (m->files2[i].id < 25 || m->files2[i].id >= 85) continue;
-        if (!m->files2[i].f80) continue;
-        m->files2[i].f80 = 0;
+        if (!m->files2[i].deferred) continue;
+        m->files2[i].deferred = 0;
         memset(name, 0, 0xFF);
         memset(base, 0, 0xFF);
         memset(path, 0, 0xFF);
@@ -71,7 +71,7 @@ void Event_LoadFiles2(EventRes *m)
                 EventRes_AddCamBank(m, c->data, key);
                 break;
             case 7:
-                if (m->ready) EventRes_AddActor(m, c->f40, c->f44, key);
+                if (m->ready) EventRes_AddActor(m, c->charaId, c->variant, key);
                 break;
             }
         }

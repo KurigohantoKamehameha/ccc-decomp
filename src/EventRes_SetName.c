@@ -1,7 +1,7 @@
 typedef struct EventName {
     char name[128];
-    unsigned char f80;
-    int f84;
+    unsigned char deferred;
+    int id;
 } EventName;
 
 void *memset(void *, int, unsigned int);
@@ -12,6 +12,6 @@ void EventRes_SetName(void *owner, EventName *entry, const char *name, unsigned 
 {
     memset(entry->name, 0, sizeof(entry->name));
     sprintf(entry->name, D_089BD720, name);
-    entry->f80 = type;
-    entry->f84 = value;
+    entry->deferred = type;
+    entry->id = value;
 }

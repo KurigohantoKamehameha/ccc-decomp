@@ -1,7 +1,7 @@
 #include "game/field_obj_list.h"
 #include "game/field_obj.h"
-typedef struct Sub2 { char pad[0x28]; int f28; } Sub2;
-typedef struct Sub { int f0; Sub2 *f4; } Sub;
+typedef struct Sub2 { char pad[0x28]; int id; } Sub2;
+typedef struct Sub { int flags; Sub2 *shape; } Sub;
 extern char *g_FieldObjLists[4];
 Sub *AreaShape_FindByFieldObj(FieldObj *);
 Sub *AreaShape_FindByGroup(int id) {
@@ -15,7 +15,7 @@ Sub *AreaShape_FindByGroup(int id) {
             n = n->next;
             if (o->flags & 0x1000) {
                 s = AreaShape_FindByFieldObj(o);
-                if (s && (s->f4->f28 >> 16) == id) return s;
+                if (s && (s->shape->id >> 16) == id) return s;
             }
         }
     }
