@@ -6706,3 +6706,5 @@ src/cri/func_089839F8.c	089839F8	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -funroll
 src/cri/func_0898505C.c	0898505C	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/libc/func_08987B04.c	08987B04	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -fforce-addr
 src/libs/func_0899BF44.c	0899BF44	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers -fno-strict-aliasing
+src/cri/func_08981658.c	08981658	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -funroll-loops -fno-strict-aliasing
+src/cri/func_0898264C.c	0898264C	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -funroll-loops -fno-strict-aliasing
