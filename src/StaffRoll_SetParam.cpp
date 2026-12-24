@@ -6,8 +6,8 @@ extern "C" void StaffRoll_SetParam(StateOf<StaffRollParams> *state, const StaffR
     if (*v != state->params) {
         StaffRollParams *params = &state->params;
         signed char f0 = v->f0;
-        signed char f1 = v->f1;
+        signed char finished = v->finished;
         params->f0 = f0;
-        params->f1 = f1;
+        params->finished = finished;
     }
 }

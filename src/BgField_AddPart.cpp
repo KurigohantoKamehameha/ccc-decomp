@@ -9,7 +9,7 @@ struct E {
 };
 struct F {};
 struct V;
-extern "C" void func_089A5B20(V *, E *, const E &, const F &, unsigned, bool);
+extern "C" void BgPartList_InsertGrow(V *, E *, const E &, const F &, unsigned, bool);
 struct V {
     E *start, *finish, *eos;
     void push_back(const E &x)
@@ -18,7 +18,7 @@ struct V {
             new (finish) E(x);
             ++finish;
         } else {
-            func_089A5B20(this, finish, x, F(), 1, true);
+            BgPartList_InsertGrow(this, finish, x, F(), 1, true);
         }
     }
 };

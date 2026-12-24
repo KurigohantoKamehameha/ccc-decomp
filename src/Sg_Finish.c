@@ -13,7 +13,7 @@ void Sg_Finish(struct Sg *sg)
     p.a[4] = sg->params.textPage;
     p.b = sg->params.started;
     p.c = sg->params.f16;
-    p.d = sg->params.f17;
+    p.d = sg->params.imageShown;
     p.on = 1;
     Sg_SetParam(((char *)&sg->state), &p);
 }

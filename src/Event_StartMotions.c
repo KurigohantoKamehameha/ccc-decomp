@@ -1,6 +1,6 @@
 #include "game/event.h"
 
-typedef struct E { int id; int a; int b; } E;
+typedef struct E { int actorId; int slot; int motionId; } E;
 
 int EventRes_GetMotionStartCount(void *);
 E *EventRes_GetMotionStart(void *, int);
@@ -14,10 +14,10 @@ void Event_StartMotions(Event *x)
         for (i = 0; i < EventRes_GetMotionStartCount(x->res); i++) {
             E *e = EventRes_GetMotionStart(x->res, i);
             int h;
-            if (e->id < 0) continue;
-            h = Actor_FindById(e->id);
+            if (e->actorId < 0) continue;
+            h = Actor_FindById(e->actorId);
             if (h == 0) continue;
-            Actor_PlayMotion(h, e->a, e->b, 0.0f);
+            Actor_PlayMotion(h, e->slot, e->motionId, 0.0f);
         }
         EventRes_ClearMotionStarts(x->res);
     }

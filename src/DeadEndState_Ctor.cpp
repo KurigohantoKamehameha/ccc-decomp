@@ -1,4 +1,4 @@
 struct P { int a, b; };
 extern "C" const P D_089B4D8C;
-struct T { P x; P y; int f10; unsigned char b14; unsigned char b15; };
-extern "C" T *DeadEndState_Ctor(T *t){ t->x = D_089B4D8C; t->y = D_089B4D8C; t->f10 = 0; t->b14 = 1; t->b15 = 0; return t; }
+struct T { P current; P previous; int phase; unsigned char busy; unsigned char finished; };
+extern "C" T *DeadEndState_Ctor(T *t){ t->current = D_089B4D8C; t->previous = D_089B4D8C; t->phase = 0; t->busy = 1; t->finished = 0; return t; }

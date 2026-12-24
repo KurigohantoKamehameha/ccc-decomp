@@ -40,8 +40,8 @@ void FieldModelSlot_Ctor(void *);
 void BgField_ResetState(void *);
 void BgField_ReserveParts(void *);
 void BgField_ClearParts(void *);
-void func_089A616C(void *, int);
-void func_089A6670(void *, int);
+void BgSoundBankList_Reserve(void *, int);
+void BgModelList_Reserve(void *, int);
 }
 extern "C" Obj *BgField_Ctor(Obj *o) {
     const int none = -1; int *p138, *p144, *p168;
@@ -123,8 +123,8 @@ extern "C" Obj *BgField_Ctor(Obj *o) {
     BgField_ReserveParts(o);
     BgField_ClearParts(o);
     o->soundBanksEnd = o->soundBanks;
-    func_089A616C(p168, 10);
-    func_089A6670(p138, 5);
-    func_089A6670(p144, 5);
+    BgSoundBankList_Reserve(p168, 10);
+    BgModelList_Reserve(p138, 5);
+    BgModelList_Reserve(p144, 5);
     return o;
 }

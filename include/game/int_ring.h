@@ -7,7 +7,7 @@ typedef struct IntRing {
     int *data;
     int size;
     int index;
-    int fC;
+    int vtable;
 } IntRing;
 
 #endif

@@ -3,7 +3,7 @@ extern "C" {
 typedef int s32;
 typedef signed char s8;
 typedef float f32;
-void *func_089A5AE8(void *arg0)
+void *EffectSlot_Ctor(void *arg0)
 {
   s8 *new_var;
   *((s32 *) (new_var = ((s8 *) arg0) + 0)) = -1;

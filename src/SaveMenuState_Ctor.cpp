@@ -1,4 +1,4 @@
 struct PMF { int a; int b; };
-struct O { struct PMF p; struct PMF q; int f10; int f14; int f18; unsigned char f1C; unsigned char f1D; };
+struct O { struct PMF current; struct PMF previous; int phase; int cursor; int f4; unsigned char initialized; unsigned char f9; };
 extern "C" struct PMF D_089B9070;
-extern "C" struct O *SaveMenuState_Ctor(struct O *s){ s->p = D_089B9070; s->q = D_089B9070; s->f10 = 0; s->f14 = 0; s->f18 = 0; s->f1C = 0; s->f1D = 0; return s; }
+extern "C" struct O *SaveMenuState_Ctor(struct O *s){ s->current = D_089B9070; s->previous = D_089B9070; s->phase = 0; s->cursor = 0; s->f4 = 0; s->initialized = 0; s->f9 = 0; return s; }

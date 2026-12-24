@@ -97,7 +97,7 @@ extern ScriptContext g_ScriptContext;
 extern int D_08A2A248;
 extern int D_08A2A24C;
 void *Field_Get(void);
-int func_0899FCD8(void *);
+int FieldScene_GetAreaId(void *);
 void Actor_SetScale(Actor *, float);
 void MotionSet_PlayRange(unsigned int *, int, int, int, int, int, float, float, float, float);
 int CharaRes_AllReady(void);
@@ -1532,7 +1532,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             fl = Field_Get();
             if (fl == 0) {
                 CharaPack_Spawn(kind, kind * 2, azid1, mode1, -1, k1, 1, p1, 1, 1, m1, 1, zr1, 0, 0, 0, 0, 0, f);
-            } else if (func_0899FCD8(fl) == 0x45) {
+            } else if (FieldScene_GetAreaId(fl) == 0x45) {
                 CharaPack_Spawn(kind, 2 * kind, azid1, mode1, -1, k1, 1, p1, 1, 1, m1, 2, zr1, 0, 0, 0, 0, 0, f);
             } else {
                 CharaPack_Spawn(kind, 2 * kind, azid1, mode1, -1, k1, 1, p1, 1, 1, m1, 1, zr1, 0, 0, 0, 0, 0, f);

@@ -3,10 +3,10 @@ extern "C" void Mem_Free(void *);
 extern "C" void func_0898CFF8(void *, const void *, int);
 struct U { };
 struct F { char c; F() : c(0) {} };
-extern "C" int func_089A67A0();
+extern "C" int BgModelList_GetCopyTag();
 typedef int E;
 inline E *Copy2(E *first, E *last, E *out, const U &, const U &, const F &) { if (last == first) return out; func_0898CFF8(out, first, (char *)last - (char *)first); return out; }
-inline E *Copy1(E *first, E *last, E *out, const U &, const U &, const F &) { U u, w; F f; int k = func_089A67A0(); const int *pk = &k; return Copy2(first, last, out, u, w, f); }
+inline E *Copy1(E *first, E *last, E *out, const U &, const U &, const F &) { U u, w; F f; int k = BgModelList_GetCopyTag(); const int *pk = &k; return Copy2(first, last, out, u, w, f); }
 inline E *Copy0(E *first, E *last, E *out) { U u, w; F f; return Copy1(first, last, out, u, w, f); }
 inline E *Get(unsigned n) { return n ? (E *)Mem_New(n * sizeof(E)) : 0; }
 struct V { E *start, *finish, *eos;
@@ -14,7 +14,7 @@ struct V { E *start, *finish, *eos;
     unsigned capacity() const { return eos - start; }
     E *NewCopy(unsigned n, E *a, E *b) { E *r = Get(n); Copy0(a, b, r); return r; }
 };
-extern "C" void func_089A616C(V *v, unsigned n) {
+extern "C" void BgModelList_Reserve(V *v, unsigned n) {
     if (v->capacity() < n) {
         const unsigned old = v->size();
         E *t;

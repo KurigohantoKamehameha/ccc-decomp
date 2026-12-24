@@ -15,7 +15,7 @@ struct Vec {
     T *NewCopy(unsigned int n, T *first, T *last) { T *r = Get(n); UCopy(first, last, r, Tag()); return r; }
     void Set(T *s, T *f, T *e) { start = s; finish = f; eos = e; }
 };
-extern "C" void func_089A6290(Vec *v, unsigned int n) {
+extern "C" void BgPartList_Reserve(Vec *v, unsigned int n) {
     if (v->capacity() < n) {
         const unsigned int old = v->size();
         T *t;

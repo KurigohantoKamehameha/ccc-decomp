@@ -6,7 +6,7 @@
 typedef struct CharTable {
     void *entries;
     int count;
-    void *f8;
+    void *vtable;
 } CharTable;
 
 #endif

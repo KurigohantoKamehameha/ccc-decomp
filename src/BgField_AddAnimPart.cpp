@@ -12,7 +12,7 @@ struct E {
 };
 struct F {};
 struct V;
-extern "C" void func_089A5DBC(V *, E *, const E &, const F &, unsigned, bool);
+extern "C" void BgAnimPartList_InsertGrow(V *, E *, const E &, const F &, unsigned, bool);
 struct V {
     E *start, *finish, *eos;
     void push_back(const E &x)
@@ -21,7 +21,7 @@ struct V {
             new (finish) E(x);
             ++finish;
         } else {
-            func_089A5DBC(this, finish, x, F(), 1, true);
+            BgAnimPartList_InsertGrow(this, finish, x, F(), 1, true);
         }
     }
 };

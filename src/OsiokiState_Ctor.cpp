@@ -1,4 +1,4 @@
 struct PMF { int a; int b; };
-struct O { struct PMF p; struct PMF q; int f10; int f14; int f18; unsigned char f1C; };
+struct O { struct PMF current; struct PMF previous; int phase; int cursor; int cursorState; unsigned char ready; };
 extern "C" struct PMF D_089B8B88;
-extern "C" struct O *OsiokiState_Ctor(struct O *s){ s->p = D_089B8B88; s->q = D_089B8B88; s->f10 = 0; s->f14 = 0; s->f18 = 0; s->f1C = 1; return s; }
+extern "C" struct O *OsiokiState_Ctor(struct O *s){ s->current = D_089B8B88; s->previous = D_089B8B88; s->phase = 0; s->cursor = 0; s->cursorState = 0; s->ready = 1; return s; }

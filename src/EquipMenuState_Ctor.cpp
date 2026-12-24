@@ -1,4 +1,4 @@
 struct PMF { int a; int b; };
-struct O { struct PMF p; struct PMF q; int f10; int f14; int f18; int f1C; int f20; int f24; int f28; unsigned char f2C; unsigned char f2D; };
+struct O { struct PMF current; struct PMF previous; int phase; int scroll; int row; int startScroll; int startRow; int slot; int f14; unsigned char started; unsigned char initialized; };
 extern "C" struct PMF D_089B50FC;
-extern "C" struct O *EquipMenuState_Ctor(struct O *s){ s->p = D_089B50FC; s->q = D_089B50FC; s->f10 = 0; s->f14 = 0; s->f18 = 0; s->f1C = -1; s->f20 = -1; s->f24 = 0; s->f28 = 0; s->f2C = 0; s->f2D = 0; return s; }
+extern "C" struct O *EquipMenuState_Ctor(struct O *s){ s->current = D_089B50FC; s->previous = D_089B50FC; s->phase = 0; s->scroll = 0; s->row = 0; s->startScroll = -1; s->startRow = -1; s->slot = 0; s->f14 = 0; s->started = 0; s->initialized = 0; return s; }

@@ -3,7 +3,7 @@
 extern "C" {
 void Sg_GetServantImage(Sg *);
 void IntRing_Clear(void *);
-void PtrList_NewOrFail(void *, int);
+void IntRing_NewOrFail(void *, int);
 void IntRing_Set(void *, int *, int);
 }
 extern "C" void Sg_BuildRings(Sg *sg)
@@ -11,7 +11,7 @@ extern "C" void Sg_BuildRings(Sg *sg)
     int n, k;
     Sg_GetServantImage(sg);
     IntRing_Clear(((char *)&sg->rings));
-    PtrList_NewOrFail(((char *)&sg->rings), 9);
+    IntRing_NewOrFail(((char *)&sg->rings), 9);
     for (int i = 0; i < 9; i++) { int id = 0x2580001; IntRing_Set(((char *)&sg->rings), &id, i); }
     n = sg->entryCount;
     k = 0;
@@ -25,7 +25,7 @@ extern "C" void Sg_BuildRings(Sg *sg)
         }
     }
     IntRing_Clear(((char *)&sg->rings[1]));
-    PtrList_NewOrFail(((char *)&sg->rings[1]), 9);
+    IntRing_NewOrFail(((char *)&sg->rings[1]), 9);
     for (int i = 0; i < 9; i++) { int id = 0x2580001; IntRing_Set(((char *)&sg->rings[1]), &id, i); }
     int n2 = sg->entryCount;
     int k2 = 0;

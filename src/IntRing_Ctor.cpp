@@ -9,10 +9,10 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern M2C_UNK D_08A2CA48;
+extern M2C_UNK IntRing_vtable;
 
 void *IntRing_Ctor(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0xC) = &D_08A2CA48;
+    M2C_FIELD(arg0, M2C_UNK **, 0xC) = &IntRing_vtable;
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;

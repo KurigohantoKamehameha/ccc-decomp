@@ -56,7 +56,7 @@ int DeadEnd_Open();
 int DeadEnd_IsDone();
 int EventUI_Open();
 int EventUI_Close();
-int EventUI_IsShown();
+int EventUI_IsFinished();
 int EventUI_IsReady();
 void *EventUI_Get(void);
 void EventUI_SetMotion(void *o, int a, unsigned char b);
@@ -1032,7 +1032,7 @@ int *ScriptOp_Game(Script *s)
         s->pc += 1;
         break;
     case 246:
-        if (!EventUI_IsShown()) return 0;
+        if (!EventUI_IsFinished()) return 0;
         s->pc += 1;
         break;
     case 247:

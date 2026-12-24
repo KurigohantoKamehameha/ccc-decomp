@@ -10,12 +10,12 @@ void Layout_PlayMotion(Layout *, int, bool, bool); int Layout_IsMotionStop(Layou
 int Layout_GetFrame(Layout *); void Sg_RefreshListParts(Sg *); void Sg_RefreshUnlockedList(Sg *); int Pak_PendingCount(void); void Sg_LoadChara(Sg *, int); int SgAsset_IsLoaded(void *); void Layout_SetPartNamed(Layout *, const char *, int);
 inline void Finish(Sg *s, SgParams *cur, void *asset) {
     if (SgAsset_IsLoaded(&s->asset)) {
-        if (!cur->f17) {
+        if (!cur->imageShown) {
             Layout_SetPartNamed(&s->layout, s_chr_img, s->asset.bank << 16);
-            cur->f17 = 1;
+            cur->imageShown = 1;
         }
     } else {
-        cur->f17 = 0;
+        cur->imageShown = 0;
     }
 }
 enum { NONE, NEXT, PREV };

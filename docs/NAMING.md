@@ -48,11 +48,11 @@ match and still be wrong, so check what each file's struct is first.
 | B5 | 0891A000-0893AE00 | Script opcodes and script VM | 36 | 74 | 351 | done: 0 / 40 / 6 left |
 | B6 | 0893AE00-08959000 | Dialog box, 3D asset loaders, backlog | 581 | 327 | 768 | done: 2 / 213 / 34 left |
 | B7 | 08959000-0896DDD4 | Field and dungeon runtime, game flow | 479 | 208 | 558 | done: 1 / 113 / 15 left |
-| B8 | 0899EFF8-089A67AC | List and Task template instances | 336 | 234 | 131 | second pass in progress: 20 / 79 / 128 left |
+| B8 | 0899EFF8-089A67AC | List and Task template instances | 336 | 234 | 131 | done: 0 / 79 / 20 left |
 | | | **Total** | **2646** | **1842** | **3992** | |
 
-The counts in range B are from the start of the work; Status gives what is left in the same three columns (in total 23 functions,
-921 files and 225 field uses). What is left is there for a reason, and none of it blocks work on other packets:
+The counts in range B are from the start of the work; Status gives what is left in the same three columns (in total 3 functions,
+921 files and 117 field uses). What is left is there for a reason, and none of it blocks work on other packets:
 
 - Functions still called `func_...` have no string, caller or data that proves what they do.
 - Private structs stay where inline methods, constructors, bit-fields or templates decide the match, where the shared type gives
@@ -84,6 +84,8 @@ battle parameters are named as in `Battle`, and the effect functions `DeleteByKe
 root task: they are now `Task_Ctor`, `Task_Dtor`, `Task_AddChild` and `g_RootTask`. `SaveDialog_GetMode` and
 `Install_GetPhase` return the result of the PSP dialog (`..._GetResult`), `SaveDialog_SetupMode4/7` set up loading and deleting,
 and `Sound.masterVolume` only scales the music (`bgmVolume`).
+`EventUI_IsShown` tells whether the picture has closed (`EventUI_IsFinished`), `PtrList_NewOrFail` belongs to `IntRing`, and
+`EventRes_AddEntry` is `EventRes_AddMotionStart`. The common base of `FieldState`, `TitleState` and the other game states is `FlowState`.
 
 Range B skips the libraries (0896DDD4-0899EFF8). B8 is mostly copies of a few templates. The line between B3 and B4 is
 approximate: finish the file you are in.

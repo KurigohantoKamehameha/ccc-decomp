@@ -8,7 +8,7 @@ extern const Entry D_089B9518[10];
 extern const char s_chr_bg00_00[1];
 void Layout_SetPartNamed(Layout *, const char *, int);
 void Layout_GetPartImageNamed(Layout *, const char *, int *);
-void PtrList_NewOrFail(IntRing *, int);
+void IntRing_NewOrFail(IntRing *, int);
 void IntRing_Set(IntRing *, int *, int);
 unsigned int IntRing_GetSize(IntRing *);
 void Sg_BuildRings(Sg *);
@@ -37,13 +37,13 @@ void Sg_SetupListParts(Sg *sg)
             }
         }
     }
-    PtrList_NewOrFail(&sg->rings[2], 10);
+    IntRing_NewOrFail(&sg->rings[2], 10);
     for (unsigned int i = 0; i < 10; i++) {
         int v = -1;
         Layout_GetPartImageNamed(&sg->layout, D_089B9518[i].name, &v);
         IntRing_Set(&sg->rings[2], &v, i);
     }
-    PtrList_NewOrFail(&sg->rings[3], 9);
+    IntRing_NewOrFail(&sg->rings[3], 9);
     for (unsigned int i = 0; i < IntRing_GetSize(&sg->rings[3]); i++) {
         int v = 9;
         IntRing_Set(&sg->rings[3], &v, i);

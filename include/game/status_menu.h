@@ -40,9 +40,7 @@ typedef struct StatusMenuParams {
 } StatusMenuParams;
 
 typedef struct StatusMenu {
-    char pad0[0x14];
-    char f14[0x1];
-    char pad15[0x1F];
+    char pad0[0x34];
     unsigned char done;
     char pad35[0xF];
     void *vtable;

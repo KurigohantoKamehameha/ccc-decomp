@@ -1,2 +1,2 @@
-struct F { int f0, f4; };
-extern "C" F* EventPak_Ctor(F* f){ f->f0 = 0; f->f4 = -1; return f; }
+struct F { int handle, id; };
+extern "C" F* EventPak_Ctor(F* f){ f->handle = 0; f->id = -1; return f; }

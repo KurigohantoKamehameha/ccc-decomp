@@ -5,7 +5,7 @@
 
 struct Obj { Model *model; char name[1164]; int category, modelCount, flags; };
 
-extern "C" { extern const char D_08A2018C[], D_08A20194[], D_08A201A8[], D_08A201B0[], D_08A201C0[], D_08A201C8[], D_08A201D8[]; int DesignData_GetModelCount(void *); void *Mem_NewArray(unsigned); char *DesignData_GetModel(void *, int); int DesignData_GetModelInstances(void *, int); short DesignData_GetModelFlags(void *, int); void Path_StripExt(const char *, char *); int sprintf(char *, const char *, ...); char *strstr(const char *, const char *); Obj *FieldModel_New(char *, int, short, unsigned, float); void Model_EnableClip(Model *); char *strcpy(char *, const char *); int atoi(const char *); void *__vec_new(int, int, int, void (*)(void)); void func_089A5B0C(void); void BgField_InitParts(BgField *); void BgField_UpdatePartFades(BgField *, Vec3WA *, float); }
+extern "C" { extern const char D_08A2018C[], D_08A20194[], D_08A201A8[], D_08A201B0[], D_08A201C0[], D_08A201C8[], D_08A201D8[]; int DesignData_GetModelCount(void *); void *Mem_NewArray(unsigned); char *DesignData_GetModel(void *, int); int DesignData_GetModelInstances(void *, int); short DesignData_GetModelFlags(void *, int); void Path_StripExt(const char *, char *); int sprintf(char *, const char *, ...); char *strstr(const char *, const char *); Obj *FieldModel_New(char *, int, short, unsigned, float); void Model_EnableClip(Model *); char *strcpy(char *, const char *); int atoi(const char *); void *__vec_new(int, int, int, void (*)(void)); void PartCollision_Ctor(void); void BgField_InitParts(BgField *); void BgField_UpdatePartFades(BgField *, Vec3WA *, float); }
 inline void Setup(Model *m, int v) { m->alpha = v; m->flags |= 0x40; }
 extern "C" void BgField_LoadParts(BgField *o, const char *dir)
 {
@@ -69,7 +69,7 @@ extern "C" void BgField_LoadParts(BgField *o, const char *dir)
             objs[i] = 0;
         }
     }
-    if (o->modelCount) o->partCollisions = (int)(__vec_new(0, o->modelCount, 12, func_089A5B0C));
+    if (o->modelCount) o->partCollisions = (int)(__vec_new(0, o->modelCount, 12, PartCollision_Ctor));
     ((DungeonMap *)o->map)->grid = o->collision;
     BgField_InitParts(o);
     Vec3WA pos;

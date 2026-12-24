@@ -6,8 +6,8 @@ extern "C" void EventUI_SetParam(StateOf<EventUIParams> *state, const EventUIPar
     if (*v != state->params) {
         EventUIParams *params = &state->params;
         signed char finished = v->finished;
-        signed char f1 = v->f1;
+        signed char shown = v->shown;
         params->finished = finished;
-        params->f1 = f1;
+        params->shown = shown;
     }
 }

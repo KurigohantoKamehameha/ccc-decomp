@@ -1,4 +1,4 @@
 struct PMF { int a; int b; };
-struct O { struct PMF p; struct PMF q; int f10; int f14; int f18; unsigned char f1C; };
+struct O { struct PMF current; struct PMF previous; int phase; int cursor; int choice; unsigned char finished; };
 extern "C" struct PMF D_089BCA00;
-extern "C" struct O *DungeonSelectState_Ctor(struct O *s){ s->p = D_089BCA00; s->q = D_089BCA00; s->f10 = 0; s->f14 = 0; s->f18 = 0; s->f1C = 0; return s; }
+extern "C" struct O *DungeonSelectState_Ctor(struct O *s){ s->current = D_089BCA00; s->previous = D_089BCA00; s->phase = 0; s->cursor = 0; s->choice = 0; s->finished = 0; return s; }

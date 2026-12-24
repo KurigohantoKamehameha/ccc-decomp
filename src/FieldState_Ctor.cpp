@@ -9,10 +9,10 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern M2C_UNK D_08A2D1A8;
+extern M2C_UNK FieldState_vtable;
 
 void *FieldState_Ctor(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_08A2D1A8;
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &FieldState_vtable;
     M2C_FIELD(arg0, s8 *, 4) = (s8) (arg1 & 0xFF);
     return arg0;
 }

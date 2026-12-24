@@ -14,7 +14,7 @@ extern void EventUI_SetState(void *, char *, void *);
 static inline int ReadStep(const EventUI *s, EventUIParams *request)
 {
     request->finished = s->params.finished;
-    request->f1 = s->params.f1;
+    request->shown = s->params.shown;
     return s->state.phase;
 }
 
@@ -50,7 +50,7 @@ void EventUI_UpdateOpen(EventUI *s)
             next.finished = s->params.finished;
             int active = 1;
             EventUIParams *out = &next;
-            next.f1 = active;
+            next.shown = active;
             EventUI_SetParam(&s->state, out, active);
             EventUI_SetState(&s->state, EventUI_UpdateMain_method, 0);
         }

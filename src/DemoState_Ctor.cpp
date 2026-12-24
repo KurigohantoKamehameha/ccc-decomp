@@ -7,10 +7,10 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern M2C_UNK D_08A2D280;
+extern M2C_UNK DemoState_vtable;
 
 M2C_UNK **DemoState_Ctor(M2C_UNK **arg0) {
-    *arg0 = &D_08A2D280;
+    *arg0 = &DemoState_vtable;
     return arg0;
 }
 

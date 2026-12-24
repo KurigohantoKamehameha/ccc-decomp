@@ -7,10 +7,10 @@ typedef s32 M2C_UNK;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern M2C_UNK D_08A2D1F0;
+extern M2C_UNK GameOverState_vtable;
 
 M2C_UNK **GameOverState_Ctor(M2C_UNK **arg0) {
-    *arg0 = &D_08A2D1F0;
+    *arg0 = &GameOverState_vtable;
     return arg0;
 }
 

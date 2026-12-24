@@ -15,7 +15,7 @@ void Sg_Start(void)
         p.started = o->params.started;
         p.finished = o->params.finished;
         p.f16 = o->params.f16;
-        p.f17 = o->params.f17;
+        p.imageShown = o->params.imageShown;
         p.started = 1;
         Sg_SetParam(((char *)&o->state), &p);
     }
