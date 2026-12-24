@@ -35,9 +35,8 @@ void ScrollBar_SetPos(void *, const P2 *);
 void ScrollBar_Draw(void *);
 void Layout_Draw(void *);
 }
-struct Ind { char p[0x24]; int n; char q[0x18]; P2 pos; char r[0x10];
-    void SetC(LocalColor c) { for (int i = 0; i < n; i++) Layout_SetPartAlpha(this, i, c); } };
-struct S { char p[0x60]; char l60[0x794]; int supportKind; int supportCursor[3]; int supportRow[3]; char q[0x110]; Ind ind; char scrollBar[0x40]; };
+struct LayoutView : Layout { void SetC(LocalColor c) { for (int i = 0; i < partCount; i++) Layout_SetPartAlpha(this, i, c); } };
+struct S { char p[0x60]; char l60[0x794]; int supportKind; int supportCursor[3]; int supportRow[3]; char q[0x110]; LayoutView ind; char scrollBar[0x40]; };
 extern "C" { void BattleHud_DrawSkillList(S *); void BattleHud_DrawItemList(S *); }
 inline int Clamp(int v, const int &lo, const int &hi) { return v < lo ? lo : hi < v ? hi : v; }
 extern "C" void BattleHud_DrawSupport(S *s)
@@ -130,7 +129,7 @@ extern "C" void BattleHud_DrawSupport(S *s)
         Layout_GetPartPos(s->l60, Layout_FindPart(s->l60, s_csr), &cur);
         cur.y += (float)(s->supportRow[s->supportKind] * 21);
         s->ind.SetC(c);
-        s->ind.pos = cur;
+        (*(P2 *)&s->ind.pos) = cur;
     }
     MenuIndicator_Draw(&s->ind);
     if ((s->supportKind == 0 || s->supportKind == 2) && BattleHud_CountSupport(s->supportKind) >= 1)

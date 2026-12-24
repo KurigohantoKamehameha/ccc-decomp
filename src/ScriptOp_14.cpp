@@ -67,7 +67,7 @@ extern "C" void BattleUnit_ActionVoiceIf(BattleUnit *u, int a, int b);
 extern "C" void BattleUnit_PlayVoice(BattleUnit *u, int a, int b);
 extern "C" void BattleUnit_QueueMove(BattleUnit *u, int a, int b, int c, int d, float f, float g, float h);
 extern "C" void BattleUnit_MoveTo(BattleUnit *u, int a, int b, int c, float f, float g, float h);
-extern "C" int func_08843B1C(BattleUnit *u);
+extern "C" int BattleUnit_IsGroup65Or74Or7E(BattleUnit *u);
 extern "C" void BattleUnit_QueueNear(BattleUnit *u, int a, float f, int b);
 extern "C" void BattleUnit_QueueFar(BattleUnit *u, int a, float f, int b);
 extern "C" void BattleUnit_SetZoom(BattleUnit *u, int a, float f, int b, int c);
@@ -493,7 +493,7 @@ extern "C" int *ScriptOp_14(Script *s)
         s->pc += 1;
         break;
     case 83:
-        s->res2 = func_08843B1C(u);
+        s->res2 = BattleUnit_IsGroup65Or74Or7E(u);
         s->pc += 1;
         break;
     case 84:

@@ -26,7 +26,7 @@ extern unsigned char g_BattleHelpVisible; struct G1 { unsigned char on; void Set
 extern const char s_btl_spt_00[1], s_btl_spt_01[1];
  int Layout_IsMotionStop(Layout *); void Layout_PlayMotion(Layout *, int, int, int); void Pad_Clear(Pad *); void Sound_PlaySeIndex(void *, int, bool, bool, int, int);
 void Layout_SetPartOffset(Layout *, int, Vec2A *); int BattleHud_CountSupport(int); void ScrollBar_SetupEx(BarData *, float, float, int, int, float, int, int); void ScrollBarState_Copy(BarData *, const BarData *);
-int Chara_GetSkill(int, int, int, int); int Skill_GetMpCost(int, int, bool); short SkillData_Get04(int); int Battle_CanUseHougu(int); int Battle_GetCmdMpCost(BattleView *, int, int); int BattleCmd_IsHougu(int); int BattleUnit_Mp(int); int func_0885605C(int); void BattleHud_OpenCmdPanel(BattleHud *, int, int, int, int);
+int Chara_GetSkill(int, int, int, int); int Skill_GetMpCost(int, int, bool); short SkillData_Get04(int); int Battle_CanUseHougu(int); int Battle_GetCmdMpCost(BattleView *, int, int); int BattleCmd_IsHougu(int); int BattleUnit_Mp(int); int BattleCmd_FromSkillSlot(int); void BattleHud_OpenCmdPanel(BattleHud *, int, int, int, int);
 int Master_GetEquipSkill(int, int, int); int Skill_TryPayMp(int, int, bool); int Skill_IsBlocked(int); int Flag_Get(int); ItemParam *Item_GetOwnedInCategory(int, int, int *); void BattleHud_UpdateListCursor(int, int *, int *); int Battle_CountUnitSkills(int);
 void ScrollBar_ToEnd(BarData *); void ScrollBar_ScrollDown(BarData *, int); void ScrollBar_ToTop(BarData *); void ScrollBar_ScrollUp(BarData *, int); void BattleHud_OpenSupport(S *, bool); int Layout_SetPartNamed(Layout *, const char *, int); void Layout_Update(Layout *); void MenuIndicator_Update(Layout *); void ScrollBar_Update(BarData *);
 }
@@ -126,7 +126,7 @@ extern "C" void BattleHud_UpdateSupport(S *s)
                                         {
                                             int kind = 0x20;
                                             if (SkillData_Get04(id) != 3)
-                                                kind = func_0885605C(s->f810);
+                                                kind = BattleCmd_FromSkillSlot(s->f810);
                                             b->Push(kind, over);
                                             done = true;
                                             b->Add(cost);

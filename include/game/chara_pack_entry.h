@@ -31,7 +31,7 @@ typedef struct CharaPackInfo {
     int spawn;
     int f98;
     int battleEnemyId;
-    int fA0;
+    int scriptMarker;
     int fA4;
     unsigned char player;
     unsigned char quiet;

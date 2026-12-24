@@ -112,9 +112,9 @@ V3 *Vec3_CopyIfSet(V3 *, void *);
 void CharaPack_SetPosition(int, V3 *);
 void CharaPack_SetRotation(int, V3 *);
 void CharaPack_SetBattleEnemyId(int, int);
-void func_08815060(int, int);
+void CharaPack_SetScriptMarker(int, int);
 void Chara_SetDeathTextures(void *, int);
-int func_0880BBD0(Actor *);
+int Actor_GetModelVariant(Actor *);
 int Actor_GetVariant(Actor *);
 int Actor_FindByIdVariant(int, int, int);
 void *CharaData_FindExact(int, int, int);
@@ -123,7 +123,7 @@ int Chara_GetLevel(Actor *);
 void *memset(void *, int, unsigned int);
 int FieldEffect_CountByActor(int *);
 void *FieldEffect_GetByActor(int *, int);
-unsigned char func_088150AC(int);
+unsigned char CharaPack_GetAltData(int);
 void Var_Set(int, int);
 void *Event_Get(void);
 void CharaPack_ResetBySecondaryId(int);
@@ -1793,7 +1793,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         break;
     }
     case 130:
-        func_08815060(pc[1], pc[2]);
+        CharaPack_SetScriptMarker(pc[1], pc[2]);
         s->pc += 3;
         break;
     case 131: {
@@ -1824,7 +1824,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         Actor *act = Actor_FindByKind(kind);
         if (!act) break;
         int id = act->f14;
-        int x = func_0880BBD0(act);
+        int x = Actor_GetModelVariant(act);
         int y = Actor_GetVariant(act);
         Chara_ReleaseResources(act, 1);
         if (Actor_FindByIdVariant(id, x, y)) {
@@ -1878,8 +1878,8 @@ extern "C" int *ScriptOp_Chara(Script *s)
                 ents[cnt] = (Attach *)FieldEffect_GetByActor(zname, i);
                 cnt++;
             }
-            e = func_088150AC(aid);
-            zbx = func_0880BBD0(act);
+            e = CharaPack_GetAltData(aid);
+            zbx = Actor_GetModelVariant(act);
             by = Actor_GetVariant(act);
             Chara_ReleaseResources(act, 1);
             y = CharaData_Find(aid);

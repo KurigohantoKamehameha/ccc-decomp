@@ -11,8 +11,8 @@ extern void *memcpy(void *, const void *, unsigned int);
 extern int LookAt_IsActive(ActorMotion *);
 extern void LookAt_SyncBody(ActorMotion *);
 extern void LookAt_ApplyBones(ActorMotion *, Model *);
-extern void func_088115E0(ActorMotion *, Model *);
-extern void func_088115E8(ActorMotion *, Model *);
+extern void LookAt_SkipBonesStubA(ActorMotion *, Model *);
+extern void LookAt_SkipBonesStubB(ActorMotion *, Model *);
 void LookAt_UpdateBones(ActorMotion *motion, Model *model)
 {
     LookAt_ApplyPendingSync(motion);
@@ -35,8 +35,8 @@ void LookAt_UpdateBones(ActorMotion *motion, Model *model)
         else
             LookAt_ApplyBones(motion, model);
     } else {
-        func_088115E0(motion, model);
-        func_088115E8(motion, model);
+        LookAt_SkipBonesStubA(motion, model);
+        LookAt_SkipBonesStubB(motion, model);
     }
 }
 }

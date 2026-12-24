@@ -1,7 +1,7 @@
 struct __attribute__((aligned(16))) P { float x, y, z, w; P() {} P(float a, float b, float c) { x = a; y = b; z = c; } };
 struct Lay { int f0; void *mob; };
 struct Color { unsigned char b[4]; Color() {} Color(int v) { *(int *)this = v; } };
-struct S { char p[0x48]; Lay *lay, *list; int f50, state, mode, sub; char q[0x10]; char dlg[4]; };
+struct S { char p[0x48]; Lay *lay, *list; int flags, state, mode, sub; char q[0x10]; char dlg[4]; };
 extern "C" {
 extern char s_cgr_01[1], s_cgr_02[1], s_csr_00[1];
 int Mob_FindPart(void *, const char *);

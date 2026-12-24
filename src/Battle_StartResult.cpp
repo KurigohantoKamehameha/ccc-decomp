@@ -11,7 +11,7 @@ struct BattleUnitView : BattleUnit {
 template<class T> inline const T &ClT(const T &v, const T &lo, const T &hi) { return v < lo ? lo : hi < v ? hi : v; }
 struct Rs { int a, b, c, d, e, f, g; };
 extern "C" { int rand(void); int SkillData_Get0E(int); int SkillData_Get10(int); int SkillData_Get12(int); void BattleHud_SetHelpText(struct BattleHud *, int, int); void ScreenFx_SetFilterOn(int); int Chara_GetExtraSkill(int, int, int); int Chara_GetMaxMp(int); int Chara_GetMaxHp(int); void Chara_AddMp(int, int); void Chara_AddHp(int, int); int Chara_GetLevel(int); void Master_GetEquipMpEffects(int, int *, int *, int);
-int Chara_GetExp(int); int Chara_GetMoney(int); int Save_GetDifficulty(void); int Chara_GetDropRate(int); int Chara_GetLuck(int); int Chara_GetRareDropRate(int); int Chara_GetDropKind(int, int); int Chara_GetDropId(int, int); void Inventory_Add(int, int, int); int EnemyId_GetIndex(int); void Var_AddClamp(int, int, int, int); float Chara_GetHpPercent(int); int func_088267CC(int); int Chara_GetKind(int); int func_08821E40(int); void BattleUnit_PlayVoice(BattleUnitView *, int, int); void BattleHud_StartResult(struct BattleHud *, Rs *); }
+int Chara_GetExp(int); int Chara_GetMoney(int); int Save_GetDifficulty(void); int Chara_GetDropRate(int); int Chara_GetLuck(int); int Chara_GetRareDropRate(int); int Chara_GetDropKind(int, int); int Chara_GetDropId(int, int); void Inventory_Add(int, int, int); int EnemyId_GetIndex(int); void Var_AddClamp(int, int, int, int); float Chara_GetHpPercent(int); int EnemyId_IsGroup6FMember(int); int Chara_GetKind(int); int func_08821E40(int); void BattleUnit_PlayVoice(BattleUnitView *, int, int); void BattleHud_StartResult(struct BattleHud *, Rs *); }
 struct Rn { unsigned seed; Rn() { seed = rand(); } unsigned short Next() { seed = seed * 0x343FD + 0x269EC3; return (seed >> 16) & 0x7FFF; } int Pct() { return Next() % 100 + 1; } };
 inline int Max(const int &a, const int &b) { return a < b ? b : a; }
 inline int Clv(int v, int lo, int hi) { return v < lo ? lo : hi < v ? hi : v; }
@@ -82,7 +82,7 @@ int aa, zz, mm; mm = 0; aa = 0; zz = 0; BattleUnitArray &l = battle->units;
     int k;
     if (battle->fC8 & 1) { if (l.u[1]->kind != 0x2F) Var_AddClamp(0x25, 1, 0, 9999999); k = 0; }
     else { if (Chara_GetHpPercent(((int)l.u[0]->actor)) <= 30.0f) k = 2; else k = 1; }
-    if (func_088267CC(((BattleUnitView *)l.u[1])->Id())) Var_AddClamp(0x26, 1, 0, 9999999);
+    if (EnemyId_IsGroup6FMember(((BattleUnitView *)l.u[1])->Id())) Var_AddClamp(0x26, 1, 0, 9999999);
     if (m1 != -1) Var_AddClamp(0x2A, 1, 0, 9999999);
     Var_AddClamp(0x28, l.u[0]->totalDamage, 0, 9999999); Var_AddClamp(0x2E, l.u[1]->totalDamage, 0, 9999999);
     if (Chara_GetKind(((int)l.u[1]->actor)) != 1 || func_08821E40(l.u[1]->kind)) {

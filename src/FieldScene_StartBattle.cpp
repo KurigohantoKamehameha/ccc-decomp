@@ -56,18 +56,18 @@ extern "C" void FieldScene_StartBattle(FieldScene *a0, Actor *a1, Actor *a2, int
     if (a1->partner) {
         a0->f1DC[0] = (*(int *)&a1->partner->data);
         a0->f178[0] = a1->partner->charaId;
-        a0->f1A8[0] = a1->partner->fA9C;
+        a0->f1A8[0] = a1->partner->modelVariant;
         a0->f1B8[0] = a1->partner->variant;
         a0->enemyIds[0] = a1->partner->id;
     }
     if (a2->partner) {
         a0->f1DC[1] = (*(int *)&a2->partner->data);
         a0->f178[1] = a2->partner->charaId;
-        a0->f1A8[1] = a2->partner->fA9C;
+        a0->f1A8[1] = a2->partner->modelVariant;
         a0->f1B8[1] = a2->partner->variant;
     } else {
         a0->f1DC[1] = (*(int *)&a2->data);
-        a0->f1A8[1] = a2->fA9C;
+        a0->f1A8[1] = a2->modelVariant;
         a0->f1B8[1] = a2->variant;
         if (a2->battleEnemyId != -1) {
             int r = CharaParam_FindIndex();
@@ -85,12 +85,12 @@ extern "C" void FieldScene_StartBattle(FieldScene *a0, Actor *a1, Actor *a2, int
     if (a1->leader) {
         a0->f1DC[2] = (*(int *)&a1->leader->data);
         a0->f178[2] = a1->leader->charaId;
-        a0->f1A8[2] = a1->leader->fA9C;
+        a0->f1A8[2] = a1->leader->modelVariant;
         a0->f1B8[2] = a1->leader->variant;
     } else if (a1->partner) {
         a0->f1DC[2] = (*(int *)&a1->data);
         a0->f178[2] = a1->charaId;
-        a0->f1A8[2] = a1->fA9C;
+        a0->f1A8[2] = a1->modelVariant;
         a0->f1B8[2] = a1->variant;
     } else {
         a0->f1DC[2] = 0;
@@ -101,12 +101,12 @@ extern "C" void FieldScene_StartBattle(FieldScene *a0, Actor *a1, Actor *a2, int
     if (a2->leader) {
         a0->f1DC[3] = (*(int *)&a2->leader->data);
         a0->f178[3] = a2->leader->charaId;
-        a0->f1A8[3] = a2->leader->fA9C;
+        a0->f1A8[3] = a2->leader->modelVariant;
         a0->f1B8[3] = a2->leader->variant;
     } else if (a2->partner) {
         a0->f1DC[3] = (*(int *)&a2->data);
         a0->f178[3] = a2->charaId;
-        a0->f1A8[3] = a2->fA9C;
+        a0->f1A8[3] = a2->modelVariant;
         a0->f1B8[3] = a2->variant;
     } else {
         a0->f1DC[3] = 0;

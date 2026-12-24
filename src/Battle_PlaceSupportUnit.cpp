@@ -5,7 +5,7 @@ extern "C" {
 void Battle_OffsetSupportPos(Battle *, const UnitPosition *, UnitPosition *, int, int);
 void Vfpu_Vec3Sub(UnitPosition *, const UnitPosition *, const UnitPosition *);
 void BattleUnit_SetTurnTarget(BattleUnit *, int, int);
-void func_08810A1C(ActorMotion *);
+void LookAt_ClearPendingFlag1(ActorMotion *);
 void BattleUnit_Update(BattleUnit *);
 
 void Battle_PlaceSupportUnit(Battle *battle, int slot)
@@ -37,7 +37,7 @@ void Battle_PlaceSupportUnit(Battle *battle, int slot)
     BattleUnit_SetTurnTarget(unit, 1, 1);
     Actor *actor = unit->actor;
     if (actor) {
-        func_08810A1C(&actor->motion);
+        LookAt_ClearPendingFlag1(&actor->motion);
         unit->ready = 1;
     }
     BattleUnit_Update(unit);

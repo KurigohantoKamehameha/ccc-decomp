@@ -40,8 +40,8 @@ void CharaPackEntry_SetupNpc(CharaPackInfo *info)
             strcpy(((Actor *)info->obj)->name, info->alias);
         if (info->battleEnemyId != -1)
             ((Actor *)info->obj)->battleEnemyId = info->battleEnemyId;
-        if (info->fA0 != -1)
-            ((Actor *)info->obj)->f1BC8 = info->fA0;
+        if (info->scriptMarker != -1)
+            ((Actor *)info->obj)->scriptMarker = info->scriptMarker;
         Actor_ResetAi(((Actor *)info->obj));
     }
 }

@@ -18,7 +18,7 @@ extern void MainMenuStatusPage_Leave(void *);
 extern void MainMenuSavePage_Leave(void *);
 extern void MainMenuItemPage_Leave(void *);
 extern void MainMenu_SetParam(void *, Request *);
-extern void func_0888B300(void *);
+extern void MainMenu_CloseStub(void *);
 extern void SgPack_Release(void);
 extern void MainMenuPacks_Release(void);
 void MainMenu_ResetAndReleaseEquip(void)
@@ -39,7 +39,7 @@ void MainMenu_ResetAndReleaseEquip(void)
     request.id = -1;
     MainMenu_SetParam(task, &request);
     obj->done = 0;
-    func_0888B300(base + 0x120);
+    MainMenu_CloseStub(base + 0x120);
     SgPack_Release();
     MainMenuPacks_Release();
     Equip_ReleasePack();

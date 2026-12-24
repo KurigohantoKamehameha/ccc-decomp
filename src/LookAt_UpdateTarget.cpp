@@ -23,7 +23,7 @@ Eo *AreaShape_FindById(short);
 A *Actor_FindById(int);
 void Actor_GetHeadPos(A *, V *);
 void LookAt_FilterTarget(V *, const V *, const V *);
-void func_088113E8(ActorMotion *);
+void LookAt_UpdateTargetStub(ActorMotion *);
 }
 inline void Near2(float &v, const float &t) { if (!(__builtin_allegrex_abs_s(v - t) < 0.1f)) v = t; }
 inline void NearA(float &v, const float &t) { if (!(Angle_AbsDiff(v, t) < 2.0f)) v = t; }
@@ -93,5 +93,5 @@ extern "C" void LookAt_UpdateTarget(ActorMotion *motion, const V *pos, const V *
         }
         break;
     }
-    func_088113E8(motion);
+    LookAt_UpdateTargetStub(motion);
 }

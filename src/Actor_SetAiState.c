@@ -4,7 +4,7 @@
 
 void Actor_ResetAiDash(int param_1);
 void Actor_ResetAiPause(int param_1);
-void func_0882A5C8(int param_1);
+void Actor_RestartAiCycle(int param_1);
 
 void Actor_SetAiState(Actor *actor,int aiState)
 {
@@ -14,6 +14,6 @@ void Actor_SetAiState(Actor *actor,int aiState)
   actor->aiSubState = 0;
   Actor_ResetAiDash(actor);
   Actor_ResetAiPause(actor);
-  func_0882A5C8(actor);
+  Actor_RestartAiCycle(actor);
   return;
 }

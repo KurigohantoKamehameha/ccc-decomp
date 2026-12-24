@@ -7,18 +7,28 @@ code is on each side. "Unnamed fields" counts names such as `f1C`, once per file
 
 | Packet | Range (end not included) | Contents | Unnamed functions | Files with their own structs | Unnamed fields | Status |
 |---|---|---|---|---|---|---|
-| A1 | 08804000-08820C00 | Characters and models | 421 | 268 | 759 | done: 17 / 171 / 258 left |
-| A2 | 08820C00-08838D00 | Character and parameter tables, battle rules | 301 | 160 | 558 | done: 8 / 121 / 201 left |
-| A3 | 08838D00-08858000 | Battle | 380 | 204 | 1075 | done: 11 / 134 / 311 left |
-| A4 | 08858000-08871600 | Battle HUD and battle units | 176 | 132 | 380 | done: 1 / 53 / 106 left |
-| A5 | 08871600-0888D75C | Menu screens: advice to main menu | 281 | 180 | 454 | done: 7 / 117 / 253 left |
-| A6 | 0888D75C-088B6300 | Menu screens: mission to status menu | 373 | 272 | 657 | done: 2 / 202 / 449 left |
-| A7 | 088B6300-088BD700 | 2D layout framework | 218 | 122 | 182 | done: 1 / 37 / 30 left |
+| A1 | 08804000-08820C00 | Characters and models | 421 | 268 | 759 | done: 4 / 169 / 247 left |
+| A2 | 08820C00-08838D00 | Character and parameter tables, battle rules | 301 | 160 | 558 | done: 1 / 121 / 195 left |
+| A3 | 08838D00-08858000 | Battle | 380 | 204 | 1075 | done: 0 / 134 / 310 left |
+| A4 | 08858000-08871600 | Battle HUD and battle units | 176 | 132 | 380 | done: 0 / 52 / 104 left |
+| A5 | 08871600-0888D75C | Menu screens: advice to main menu | 281 | 180 | 454 | done: 0 / 117 / 252 left |
+| A6 | 0888D75C-088B6300 | Menu screens: mission to status menu | 373 | 272 | 657 | done: 0 / 202 / 448 left |
+| A7 | 088B6300-088BD700 | 2D layout framework | 218 | 122 | 182 | done: 0 / 37 / 30 left |
 | | | **Total** | **2150** | **1338** | **4065** | |
 
-The counts in range A are from the start of the work; Status gives what is left in the same three columns (in total 47 functions,
-835 files and 1608 field uses). The 47 functions are empty stubs, endless loops, small setters, getters and id tests; nothing found so
-far proves what they are for. About four fifths of the unnamed field uses are in files with private structs, which the tools below could
+The counts in range A are from the start of the work; Status gives what is left in the same three columns (in total 5 functions,
+832 files and 1586 field uses). The 5 functions:
+
+- `func_08806800` stores a script operand in `g_Save.f7C`, which nothing else reads.
+- `func_08806D18` answers one script opcode (field flags 0x400 and 0x40000, or the party is down).
+- `func_0881037C` fills five words of `LookAt` that no `LookAt` function reads.
+- `func_0881F7B8` only returns 1.
+- `func_08821E40` tests for character ids 47 to 56, which count as servants but are treated differently from them in battle.
+
+Names ending in `Stub` are empty functions, named after the function that calls them. Names ending in `Trap` are endless loops after the
+function they are named after. `Flag1`, `Group6F` and similar numbers mean that the code proves the test but not its meaning.
+
+About four fifths of the unnamed field uses are in files with private structs, which the tools below could
 not move to a shared type because the code changed, the layout did not fit or the shared type is unknown.
 
 Tools written for this pass, all of which keep only exact matches: `adopt_class.py` (a whole module onto one struct), `adopt_globals.py`

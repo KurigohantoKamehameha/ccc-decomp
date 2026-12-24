@@ -1,6 +1,6 @@
 #include "game/layout.h"
 #include "game/skill_icon.h"
-extern char SkillIcon_vtable[1], s_interface_cmn_i_con_ski_dat[1], D_089B7F70[1]; extern void *g_TaskList; extern int g_LayoutHidden;
+extern char SkillIcon_vtable[1], s_interface_cmn_i_con_ski_dat[1], g_SkillIconStateNone[1]; extern void *g_TaskList; extern int g_LayoutHidden;
 void List_Init(struct SkillIcon *, int); void Layout_Init(Layout *); void SkillIconState_Ctor(void *); void List_PushBack(void *, struct SkillIcon *); void Task_SetPriority(struct SkillIcon *, int); void LayoutRes_Load(char *, int, int); void Layout_Setup(Layout *, int, int, int, int, int); void Layout_SetFlags(Layout *, int); void Layout_SetPartOffset(Layout *, void *, float *); void Layout_SetPriority(Layout *, int); void SkillIcon_SetState(void *, char *, void *);
 struct SkillIcon *SkillIcon_Ctor(struct SkillIcon *icon)
 {
@@ -19,6 +19,6 @@ struct SkillIcon *SkillIcon_Ctor(struct SkillIcon *icon)
     v[1] = -168.0f;
     Layout_SetPartOffset(&icon->layout, 0, v);
     Layout_SetPriority(&icon->layout, 7);
-    SkillIcon_SetState(((char *)&icon->state), D_089B7F70, 0);
+    SkillIcon_SetState(((char *)&icon->state), g_SkillIconStateNone, 0);
     return icon;
 }

@@ -67,7 +67,7 @@ void Actor_Reset(Actor *actor)
     actor->tintMode = 0;
     actor->f1BA4 = 0;
     actor->battleEnemyId = -1;
-    actor->f1BC8 = -1;
+    actor->scriptMarker = -1;
     actor->scriptEntry = -1;
     actor->overlayState = 0;
     memset(&actor->followFlags, 0, 0x10);

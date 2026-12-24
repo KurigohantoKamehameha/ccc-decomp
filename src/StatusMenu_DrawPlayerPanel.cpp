@@ -1,3 +1,5 @@
+#include "game/panel_surface.h"
+
 struct Widget {
     char pad[0x44];
     virtual ~Widget();
@@ -7,21 +9,19 @@ struct Part : Widget {
     int f48;
     int f4C;
 };
-struct Sprite {
-    char pad[0x50];
-};
+
 struct Gauge {
     char pad[0x40];
 };
 struct Panel {
     Part top[2];
-    Sprite back;
+    Surface back;
     Part mid[2];
     Part low[2];
     Gauge left;
     Gauge right;
 };
-extern "C" void Surface_Draw(Sprite *);
+extern "C" void Surface_Draw(Surface *);
 extern "C" void Gauge_Draw(Gauge *);
 
 extern "C" void StatusMenu_DrawPlayerPanel(Panel *panel)

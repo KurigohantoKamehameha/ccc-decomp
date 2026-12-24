@@ -2,7 +2,7 @@
 extern "C" {
 #endif
 int IfModel_LoadAssets(void *);
-int func_0887BCB0(void *);
+int IfModel_UpdateStub(void *);
 int Mob_UpdateParts(int, int, int, int);
 int Mob_Update(void *);
 int Pak_PendingCount(int);
@@ -20,7 +20,7 @@ void IfModel_Update(void *model)
         case 10:
             Mob_Update((*(void **)((char *)model + 0x48)));
             Mob_UpdateParts((*(int *)((char *)((*(void **)((char *)model + 0x48))) + 4)), 0, 0, 0);
-            func_0887BCB0(model);
+            IfModel_UpdateStub(model);
         }
         return;
     }

@@ -11,7 +11,7 @@ struct SelectionTable {
 extern "C" AssetSelection *SgEntry_Ctor(AssetSelection *);
 extern "C" SelectionTable SgList_Get(void);
 extern "C" void SgList_Ctor(SelectionTable *);
-extern "C" int func_088A46A4(int);
+extern "C" int SgEntry_IsUnlockedByFlag71(int);
 
 extern "C" AssetSelection SgList_GetCurrent(void)
 {
@@ -22,7 +22,7 @@ extern "C" AssetSelection SgList_GetCurrent(void)
     SelectionTable available;
     SgList_Ctor(&available);
     for (int i = 0; i < source.count; ++i) {
-        if (func_088A46A4(source.keys[i])) {
+        if (SgEntry_IsUnlockedByFlag71(source.keys[i])) {
             int slot = available.count;
             available.flags[slot] = source.flags[i];
             available.keys[slot] = source.keys[i];

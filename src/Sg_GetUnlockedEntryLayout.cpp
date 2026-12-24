@@ -8,7 +8,7 @@ typedef struct {
 } Item;
 
 extern Item *Sg_GetEntryLayout(Sg *, int);
-extern int func_088A46A4(int);
+extern int SgEntry_IsUnlockedByFlag71(int);
 Item *Sg_GetUnlockedEntryLayout(Sg *state, int id)
 {
     Item *item = Sg_GetEntryLayout(state, id);
@@ -22,7 +22,7 @@ Item *Sg_GetUnlockedEntryLayout(Sg *state, int id)
             unsigned int offset = (unsigned int)id << 2;
             group = *(int *)(listAddress + offset);
         }
-        if (func_088A46A4(group)) {
+        if (SgEntry_IsUnlockedByFlag71(group)) {
             return item;
         }
     }

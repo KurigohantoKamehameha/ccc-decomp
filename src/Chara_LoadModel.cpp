@@ -154,7 +154,7 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int char
     else
         sprintf(path, s_chr_s_04d_psp_Im, name, variant);
     CharaData_GetModel(data, &a->resource, path, async);
-    a->fA9C = variant;
+    a->modelVariant = variant;
     if (player)
         Model_SetScale(&a->resource, a->settings->modelScale);
     else

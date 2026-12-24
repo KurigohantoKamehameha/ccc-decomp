@@ -18,7 +18,7 @@ bool Gallery_IsState(void *, const PMF &);
 void Layout_SetPartAlphaNamed(Layout *, const char *, unsigned int);
 void Layout_Draw(Layout *);
 bool Gallery_IsEntryUnlocked(GalleryScreen *, int, int);
-bool func_0887A35C(GalleryScreen *, int, int);
+bool Gallery_IsEntryAlwaysShown(GalleryScreen *, int, int);
 const char *Chunk_Find(void *, int);
 void Layout_ShowPartNamed(Layout *, const char *, bool);
 void Layout_DrawTextNamed(Layout *, const char *, const P2 *, const char *, const P2 *, int, unsigned int, unsigned int, unsigned char);
@@ -51,7 +51,7 @@ extern "C" void Gallery_Draw(GalleryScreen *screen)
         int idx = info.Index();
         id = 100;
         if (Gallery_IsEntryUnlocked(screen, e, idx)) id = info.e * 6 + info.a * 2 + info.b;
-        else if (func_0887A35C(screen, e, idx)) id = 0x65;
+        else if (Gallery_IsEntryAlwaysShown(screen, e, idx)) id = 0x65;
         const char *text = Chunk_Find(((char *)&screen->text), id);
         if (text) {
             Layout_ShowPartNamed(&screen->layout, g_GalleryHelp00Part, true);

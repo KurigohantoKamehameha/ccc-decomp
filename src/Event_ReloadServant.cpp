@@ -4,7 +4,7 @@
 #include "game/save.h"
 
 
-extern "C" { extern const char D_089BD878[]; Actor *Actor_FindByName(const char *); int func_0880BBD0(Actor *); int CharaParam_FindIndex(int); int Chara_GetLevel(Actor *); Vec3WA *Actor_BackupPos(Actor *); Vec3WA *Actor_GetRotation(Actor *); void Chara_ReleaseResources(Actor *, unsigned char); int CharaData_Find(int); void CharaData_Free(int); void Var_Set(int, int); void CharaPack_ReleaseByCharaId(int);
+extern "C" { extern const char D_089BD878[]; Actor *Actor_FindByName(const char *); int Actor_GetModelVariant(Actor *); int CharaParam_FindIndex(int); int Chara_GetLevel(Actor *); Vec3WA *Actor_BackupPos(Actor *); Vec3WA *Actor_GetRotation(Actor *); void Chara_ReleaseResources(Actor *, unsigned char); int CharaData_Find(int); void CharaData_Free(int); void Var_Set(int, int); void CharaPack_ReleaseByCharaId(int);
 void CharaPack_Spawn(int, int, int, int, int, int, unsigned char, void *, int, int, int, int, int, int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char);
 void Actor_SetPosVec(Actor *, Vec3WA *); void Actor_SetRotationVec(Actor *, Vec3WA *); int EventRes_HasPakId(void *, int); int EventRes_GetServantPakIndex(void *, int); void EventRes_ReleaseById(void *, int, int); void EventRes_ReleasePakById(void *, int); void Event_LoadFiles2(void *); void Event_LoadFilesById(void *, int); }
 extern "C" void Event_ReloadServant(Event *o, int kind)
@@ -18,7 +18,7 @@ extern "C" void Event_ReloadServant(Event *o, int kind)
         int k = a->kind;
         int id = a->id;
         int f24 = a->linkId;
-        int n84 = func_0880BBD0(a);
+        int n84 = Actor_GetModelVariant(a);
         int n80 = CharaParam_FindIndex(id);
         int m = Chara_GetLevel(a);
         Vec3WA *p = Actor_BackupPos(a);

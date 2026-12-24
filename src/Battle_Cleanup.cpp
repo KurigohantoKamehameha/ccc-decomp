@@ -10,7 +10,7 @@ void BattleMenu_Dtor(struct BattleHud *, int);
 void Sound_StopVoice(int, int, int);
 void BattleUnit_Dtor(BattleUnit *, int);
 void Script_Dtor(int, int);
-void func_0884EBB0(Battle *);
+void Battle_CleanupStub(Battle *);
 void Battle_CloseEffects(Battle *);
 void Field_SetBattleParam(void *);
 void func_089688E8(void *);
@@ -41,7 +41,7 @@ void Battle_Cleanup(Battle *battle)
         battle->script = 0;
     }
     File_Free((int)battle->camera);
-    func_0884EBB0(battle);
+    Battle_CleanupStub(battle);
     Battle_CloseEffects(battle);
     Field_SetBattleParam(&battle->battleId);
     func_089688E8(&battle->fC0);

@@ -13,7 +13,7 @@ struct H { char pad0[0x74]; int f74; };
 
 struct Gs { char pad0[0x4]; int f4; };
 extern "C" { extern Gs g_GameState; void BattleEffect_SetFieldSlot(int); void BattleEffect_SetBaseFieldSlot(int); H *BattleEffect_GetField(int); void FieldMap_Load(H *, int, bool, bool); void *Mem_New(int); void BattleUnit_Ctor(void *, int); void BattleUnit_Load(BattleUnit *, int, int, int, int, int, int);
-void BattleEffect_SetHouguFieldIds(int *, int); void func_0884EBA8(BattleView *); void Battle_GetUnitPositions(BattleView *, int, Vec3WA *); void BattleUnit_Update(BattleUnit *); void BattleUnit_SetFoe(BattleUnit *, int); void BattleUnit_SetMaster(BattleUnit *, int); void BattleUnit_SetServant(BattleUnit *, int); void Chara_FillMp(Actor *, int, int); int Chara_GetExtraSkill(Actor *, int, int);
+void BattleEffect_SetHouguFieldIds(int *, int); void Battle_LoadStub(BattleView *); void Battle_GetUnitPositions(BattleView *, int, Vec3WA *); void BattleUnit_Update(BattleUnit *); void BattleUnit_SetFoe(BattleUnit *, int); void BattleUnit_SetMaster(BattleUnit *, int); void BattleUnit_SetServant(BattleUnit *, int); void Chara_FillMp(Actor *, int, int); int Chara_GetExtraSkill(Actor *, int, int);
 int SkillData_Get0E(int); int SkillData_Get12(int); int SkillData_Get10(int); void BattleUnit_TryAddEffect(BattleUnit *, int, int, int, int, int, int, int, int); void Battle_ResetCmds(BattleView *); void Battle_StartBgm(BattleView *); int Flag_Get(int); void Flag_Set(int, int); int EffectSystem_Create(int, int); int Battle_GetVsType(BattleView *);
 int Chara_GetMaxHp(Actor *); int Chara_GetMaxMp(Actor *); void Chara_SetHp(Actor *, int); void Chara_SetMp(Actor *, int); void BattleUnit_StartAction(BattleUnit *, int); void BattleUnit_UpdateScript(BattleUnit *); }
 struct Un : BattleUnit { Un(int i) { BattleUnit_Ctor(this, i); } void *operator new(unsigned n) { return Mem_New(n); } };
@@ -30,7 +30,7 @@ extern "C" int Battle_Load(BattleView *view)
             if (view->slotIds[i] == 0x11) snd[n++] = 0xAA; else if (view->slotIds[i] == 0x12) snd[n++] = 0xAB; else if (view->slotIds[i] == 0x13) snd[n++] = 0xAC; else if (view->slotIds[i] == 0x14) snd[n++] = 0xAD; else if (view->slotIds[i] == 0x21) snd[n++] = 0xAE; else if (view->slotIds[i] == 0x2D) snd[n++] = 0xAF;
         } else view->units.u[i] = 0;
     }
-    BattleEffect_SetHouguFieldIds(snd, n); func_0884EBA8(view); Battle_GetUnitPositions(view, 3, pos);
+    BattleEffect_SetHouguFieldIds(snd, n); Battle_LoadStub(view); Battle_GetUnitPositions(view, 3, pos);
     H *h2 = BattleEffect_GetField(0);
     for (int i = 0; i < 4; i++) {
         int has = view->units.At(i) != 0; if (has) {

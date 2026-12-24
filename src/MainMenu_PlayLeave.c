@@ -2,6 +2,6 @@
 
 void MainMenu_PlayLeave(Layout *set)
 {
-    Layout_PlayMotion(set + 3, 1, 1, 0);
-    Layout_StartFadeOut(set + 4, 1.0f, 0.25f);
+    Layout_PlayMotion((Layout *)(set + 3), 1, 1, 0);
+    Layout_StartFadeOut((Layout *)(set + 4), 1.0f, 0.25f);
 }

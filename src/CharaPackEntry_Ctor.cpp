@@ -22,7 +22,7 @@ extern "C" CharaPackInfo *CharaPackEntry_Ctor(CharaPackInfo *info)
     info->spawn = invalid;
     info->f98 = invalid;
     info->battleEnemyId = invalid;
-    info->fA0 = invalid;
+    info->scriptMarker = invalid;
     info->fA4 = 0;
     info->player = 0;
     info->quiet = 0;

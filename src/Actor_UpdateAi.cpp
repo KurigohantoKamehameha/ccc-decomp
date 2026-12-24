@@ -7,14 +7,14 @@ extern "C" {
 int rand(void);
 int Party_IsDown(void);
 void ScriptContext_SetActor(Actor *);
-void func_0882A3C0(Actor *);
+void Actor_UpdateAiStub(Actor *);
 void Actor_RunAiScript(Actor *, int, int);
 int Event_IsActive(void);
 
 void Actor_ResetAiDash(Actor *);
 void Actor_ResetAiPause(Actor *);
 void Actor_HaltMove(Actor *);
-void func_0882A5C8(Actor *);
+void Actor_RestartAiCycle(Actor *);
 }
 struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 inline int Range(int hi, int lo) { int n = hi - lo; if (n == 0) return lo; return lo + rand() % n; }
@@ -31,7 +31,7 @@ extern "C" void Actor_UpdateAi(Actor *actor)
     if (actor->hidden)
         return;
     ScriptContext_SetActor(actor);
-    func_0882A3C0(actor);
+    Actor_UpdateAiStub(actor);
     Actor_RunAiScript(actor, actor->aiScript, 1);
     if (Event_IsActive())
         return;
@@ -62,12 +62,12 @@ extern "C" void Actor_UpdateAi(Actor *actor)
                 Actor_ResetAiPause(actor);
         }
         if (actor->flags & 0x1000) {
-            if (actor->f3C4) {
-                if (--actor->f3C4 == 0)
-                    func_0882A5C8(actor);
-            } else if (actor->f3C0 && --actor->f3C0 == 0) {
+            if (actor->aiCycleActive) {
+                if (--actor->aiCycleActive == 0)
+                    Actor_RestartAiCycle(actor);
+            } else if (actor->aiCycleWait && --actor->aiCycleWait == 0) {
                 Rng g;
-                actor->f3C4 = g.next() % 90 + 60;
+                actor->aiCycleActive = g.next() % 90 + 60;
             }
         }
     }

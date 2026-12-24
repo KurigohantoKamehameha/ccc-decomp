@@ -2,7 +2,7 @@
 extern "C" {
 void List_ClearNoFail_0899FE38(void *);
 int UnitPattern_CheckConds(BattleUnit *, int, int, int, int, int, int, int, int);
-int func_08861A78(int, int);
+int UnitPattern_IsCommandAllowed(int, int);
 int UnitPattern_GetPriority(int);
 int rand(void);
 }
@@ -31,7 +31,7 @@ extern "C" void BattleUnit_PickPattern(UnitPattern *ret, BattleUnit *unit, int *
                 any = true;
             } else if (UnitPattern_CheckConds(unit, e.cond.a, e.cond.b, e.cond.c, e.cond.d, e.cond.e, e.cond.f, e.cond.g, e.cond.h)) {
                 for (int i = 0; i < 6; i++)
-                    if (!func_08861A78(e.commands[i], unit->side)) {
+                    if (!UnitPattern_IsCommandAllowed(e.commands[i], unit->side)) {
                         ok = false;
                         break;
                     }

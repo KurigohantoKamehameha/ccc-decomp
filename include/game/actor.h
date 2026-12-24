@@ -157,8 +157,8 @@ typedef struct Actor {
     int dashTimer;
     int pauseTimer;
     int pauseTime;
-    int f3C0;
-    int f3C4;
+    int aiCycleWait;
+    int aiCycleActive;
     int f3C8;
     unsigned int f3CC;
     int aiTimer;
@@ -235,7 +235,7 @@ typedef struct Actor {
     char padA8C[0x4];
     float footRestHeight;
     char padA94[0x8];
-    int fA9C;
+    int modelVariant;
     int variant;
     char padAA4[0xC];
     Vec3WA goal;
@@ -272,7 +272,7 @@ typedef struct Actor {
     float overlayLength;
     int fx;
     int battleEnemyId;
-    int f1BC8;
+    int scriptMarker;
     int scriptEntry;
     int f1BD0;
     float drawDistance;

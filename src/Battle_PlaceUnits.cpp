@@ -3,7 +3,7 @@
 extern "C" {
 void Battle_GetUnitPositions(Battle *, int, UnitPosition *);
 void BattleUnit_SetTurnTarget(BattleUnit *, int, int);
-void func_08810A1C(void *);
+void LookAt_ClearPendingFlag1(void *);
 void BattleUnit_Update(BattleUnit *);
 
 void Battle_PlaceUnits(Battle *battle, int mode)
@@ -17,7 +17,7 @@ void Battle_PlaceUnits(Battle *battle, int mode)
             BattleUnit_SetTurnTarget(unit, 1, 1);
             int actor = (int)unit->actor;
             if (actor) {
-                func_08810A1C((char *)actor + 0x630);
+                LookAt_ClearPendingFlag1((char *)actor + 0x630);
                 unit->ready = 1;
             }
         }

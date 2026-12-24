@@ -5,7 +5,7 @@ extern "C" {
 struct __attribute__((aligned(16))) V { float x, y; int z, w; V() {} V(float a, float b) { x = a; y = b; } };
 union Color { int word; unsigned char rgba[4]; };
 struct Surf { V pos; char p[0x10]; int color; char q[0x10]; int f34; char r[0x18]; };
-struct Para { char p[0x48]; int f48, f4C, f50, f54, f58, f5C, f60, f64; short f68; };
+struct Para { char p[0x48]; int f48, f4C, current, f54, f58, f5C, f60, f64; short f68; };
 struct S { char p[0x50]; char lay[0x630]; Surf s680[5]; char q[0x190]; Surf s9A0, s9F0, sA40; char gA90[0x40], gAD0[0x4B0]; char fF80[0x28]; int fFA8; };
 extern int D_08A2E280; extern V D_08A2E290, g_LayoutTextScale; extern int g_RankImages[9], g_StatusDigitImages[1], g_ServantClassImages[1];
 extern const char *g_StatusMenuStHpGage00Part, *g_StatusMenuSharNo0001Part, *g_StatusMenuSharNo0010Part, *g_StatusMenuSharNo0000Part, *g_StatusMenuStMpGage00Part, *g_StatusMenuSharNo0011Part, *g_StatusMenuSharNo0003Part, *g_StatusMenuSharNo0002Part, *g_StatusMenuStNo00Part, *g_StatusMenuIcon03Part, *g_StatusMenuFont03Part;
@@ -27,7 +27,7 @@ Para *t = &(*(Para *)&g->servantParam);
         D_08A2E290.y = 12.0f;
     }
     {
-        int now = t->f50;
+        int now = t->current;
         {
             V p(0.0f, 0.0f);
             Layout_GetPartPos(o->lay, Layout_FindPart(o->lay, g_StatusMenuSharNo0001Part), &p);

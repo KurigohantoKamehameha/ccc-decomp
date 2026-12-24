@@ -1,14 +1,14 @@
 #include "game/vec.h"
 #include "game/actor.h"
 #include "game/save.h"
-struct Fld { char p0[0x74]; int f74; };
+
 extern "C" {
 extern const char s_hunt_e[1], s_mll[1];
 float Chara_GetHpPercent(Actor *); float Chara_GetMpPercent(Actor *); Actor *Actor_GetPartnerOrLeader(Actor *); int ActorMgr_CountEnemies(void); int FieldObj_CountByFlags(int, int);
 int Flag_Get(int); void Flag_Set(int, int); Actor *Actor_FindByKind(int); Actor *Actor_FindByName(const char *); void *BgField_GetNavigation(void); int NavGrid_GetDistance(void *, const Vec3WA *, const Vec3WA *);
 void Vfpu_Vec3Sub(void *, const void *, const void *); float Vfpu_Sqrtf(float); Actor *Actor_FindNearestByLevel(Actor *, float *, int, const char *); void *FieldObj_FindNearest(Vec3WA *, int, int, float *);
 int Actor_IsTargetable(Actor *, int); int Day_GetRound(void); int DungeonHud_IsTalking(void); int Area_GetFloor(int); int Field_GetFlags(void); int Actor_CheckMasterMpHalf(Actor *); int Var_Get(int);
-int func_0896B6E4(void); int func_0896B8A0(void); Fld *Field_Get(void); void Field_SetFlag(int);
+int func_0896B6E4(void); int func_0896B8A0(void); Actor *Field_Get(void); void Field_SetFlag(int);
 }
 inline Actor *Foe(Actor *s) { return Actor_FindByKind((s->group ^ 1) * 2); }
 inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec4A r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
@@ -170,7 +170,7 @@ extern "C" int Actor_CheckAiCondition(Actor *actor, int op, int id)
         } else if (c * 4 <= id) return 1;
         break;
     }
-    case 0x6E: { Fld *t = Field_Get(); if (!t) break; if (t->f74 == id) return 1; break; }
+    case 0x6E: { Actor *t = Field_Get(); if (!t) break; if (t->respawnTime == id) return 1; break; }
     case 0x6F: if (((int *)actor->model) && actor->action == id && !(*((int *)actor->model) & 2)) return 1; break;
     case 0x70: if (Var_Get(0x64) == id) return 1; break;
     case 0x71: if (g_GameState.area == id) return 1; break;

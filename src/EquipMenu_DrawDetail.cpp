@@ -1,9 +1,9 @@
 #include "game/layout.h"
 #include "game/item_param.h"
+#include "game/panel_surface.h"
 struct __attribute__((aligned(16))) P2 { float x, y; void Down(float d) { y -= d; } P2() {} P2(float a, float b) { x = a; y = b; } };
 union Color { struct { unsigned char r, g, b, a; }; int v; };
-struct Surface { P2 pos; char p[0x10]; int col; int f24, f28, f2C, f30, f34, f38; char q[0x14];
-    void SetAlpha(Color c) { int v = col; col = (c.a << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF); } };
+
 
 
 struct Texts { const char *a, *b, *c; Texts() { a = 0; b = 0; c = 0; } };
@@ -52,7 +52,7 @@ extern "C" void EquipMenu_DrawDetail(S *s, EquipParam *it)
     if (ok) {
         for (int i = 0; i < 2; i++) {
             Surface *p = &s->s380[i];
-            p->f34 &= ~g_SurfaceHidden;
+            p->flags &= ~g_SurfaceHidden;
         }
         int c = -1, d = -1;
         Equip_GetEffectIcons(it, s->helpTab, &c, &d);
@@ -96,7 +96,7 @@ extern "C" void EquipMenu_DrawDetail(S *s, EquipParam *it)
     } else {
         for (int i = 0; i < 2; i++) {
             Surface *p = &s->s380[i];
-            p->f34 |= g_SurfaceHidden;
+            p->flags |= g_SurfaceHidden;
         }
         Layout_ShowPart(s->l50, 0x2A, false);
     }

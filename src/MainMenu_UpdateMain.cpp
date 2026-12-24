@@ -6,7 +6,7 @@ struct St { char p[0x10]; int f10; Pair f14; bool f1C, f1D; };
 struct S { char p[0x120]; char l120[0x60]; char l180[0x30C]; int f48C, f490, f494, f498; bool f49C; bool Is(int k) const { return f48C == k; } char q[0x17]; St st; };
 extern "C" {
 void MainMenu_DisableFieldUi(void);
-void func_0888B2F0(void *);
+void MainMenu_ResetState(void *);
 void Layout_ResetParts(void *);
 void Layout_PlayMotion(void *, int, int, int);
 extern const char *g_MainMenuTriggerParts[4];
@@ -26,7 +26,7 @@ bool MenuInput_IsCrossPressed(int);
 void Layout_StartFadeOut(void *, float, float);
 int MenuInput_SelectUpDownWrap(int *, int, int);
 int Layout_IsFadedOut(void *);
-void func_0888B300(void *);
+void MainMenu_CloseStub(void *);
 void MainMenu_EnableFieldUi(void);
 void GameState_Set(int);
 void SgPack_Release(void);
@@ -43,7 +43,7 @@ extern "C" void MainMenu_UpdateMain(S *menu)
             MainMenu_DisableFieldUi();
             Pair t = menu->st.f14;
             if (t.a == -1) {
-                func_0888B2F0(menu->l120);
+                MainMenu_ResetState(menu->l120);
                 Layout_ResetParts(menu->l120);
                 Layout_PlayMotion(menu->l120, 0, 1, 0);
                 for (unsigned int i = 0; i < 4; i++)
@@ -172,7 +172,7 @@ extern "C" void MainMenu_UpdateMain(S *menu)
             Pair t = menu->st.f14;
             t.a = -1;
             MainMenu_SetParam(&menu->st, &t);
-            func_0888B300(menu->l120);
+            MainMenu_CloseStub(menu->l120);
             MainMenu_EnableFieldUi();
             GameState_Set(0);
             SgPack_Release();

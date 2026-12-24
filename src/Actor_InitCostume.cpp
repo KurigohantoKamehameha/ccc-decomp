@@ -40,6 +40,6 @@ extern "C" void Actor_InitCostume(Actor *actor, int mode, int a, int b, int extr
         Actor_ApplyLegColor(second, actor);
         break;
     }
-    if (actor->fA9C >= 2 && actor->fA9C < 4)
+    if (actor->modelVariant >= 2 && actor->modelVariant < 4)
         Chara_SetDeathTextures(actor->textures, 0);
 }

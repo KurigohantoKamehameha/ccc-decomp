@@ -2,7 +2,7 @@
 #include "game/actor.h"
 #include "game/battle_unit.h"
 extern "C" void BattleUnit_UpdateMove(BattleUnit *), BattleUnit_UpdateTurn(BattleUnit *), Actor_SetPosVec(Actor *, Vec3W *),
-    Actor_SetRotationVec(Actor *, Vec3W *), func_08810A0C(void *);
+    Actor_SetRotationVec(Actor *, Vec3W *), LookAt_SetPendingFlag1(void *);
 extern "C" void BattleUnit_UpdateTransform(BattleUnit *unit)
 {
     Vec3W *a = ((Vec3W *)&unit->position), *b = ((Vec3W *)&unit->rotation);
@@ -17,6 +17,6 @@ extern "C" void BattleUnit_UpdateTransform(BattleUnit *unit)
     if (unit->ready) {
         unit->ready = 0;
         if (unit->actor)
-            func_08810A0C(((char *)&unit->actor->motion));
+            LookAt_SetPendingFlag1(((char *)&unit->actor->motion));
     }
 }

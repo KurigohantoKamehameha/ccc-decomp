@@ -4,7 +4,7 @@
 
 int Chara_GetMp(AttackOwner *);
 int Chara_GetHp(AttackOwner *);
-int func_088287B0(AttackOwner *, int, int, int, int, int);
+int Actor_GetHpMpChange(AttackOwner *, int, int, int, int, int);
 void Chara_AddMp(AttackOwner *, int);
 void Chara_AddHp(AttackOwner *, int);
 
@@ -17,12 +17,12 @@ int Actor_ApplyHpMpEffect(AttackOwner *actor, int kind, int amount, int paramete
         if (CharaId_Kind(actor->identity) == 0) {
             int current = Chara_GetMp(actor);
             int maximum = Chara_GetMaxMp(actor);
-            change = func_088287B0(actor, kind, parameter, amount, current, maximum);
+            change = Actor_GetHpMpChange(actor, kind, parameter, amount, current, maximum);
             Chara_AddMp(actor, change);
         } else {
             int current = Chara_GetHp(actor);
             int maximum = Chara_GetMaxHp(actor);
-            change = func_088287B0(actor, kind, parameter, amount, current, maximum);
+            change = Actor_GetHpMpChange(actor, kind, parameter, amount, current, maximum);
             Chara_AddHp(actor, change);
         }
         break;
@@ -31,12 +31,12 @@ int Actor_ApplyHpMpEffect(AttackOwner *actor, int kind, int amount, int paramete
         if (CharaId_Kind(actor->identity) == 0) {
             int current = Chara_GetMp(actor);
             int maximum = Chara_GetMaxMp(actor);
-            change = (int)(0u - func_088287B0(actor, kind, parameter, amount, current, maximum));
+            change = (int)(0u - Actor_GetHpMpChange(actor, kind, parameter, amount, current, maximum));
             Chara_AddMp(actor, change);
         } else {
             int current = Chara_GetHp(actor);
             int maximum = Chara_GetMaxHp(actor);
-            change = (int)(0u - func_088287B0(actor, kind, parameter, amount, current, maximum));
+            change = (int)(0u - Actor_GetHpMpChange(actor, kind, parameter, amount, current, maximum));
             Chara_AddHp(actor, change);
         }
         break;
@@ -45,7 +45,7 @@ int Actor_ApplyHpMpEffect(AttackOwner *actor, int kind, int amount, int paramete
         {
             int current = Chara_GetMp(actor);
             int maximum = Chara_GetMaxMp(actor);
-            change = func_088287B0(actor, kind, parameter, amount, current, maximum);
+            change = Actor_GetHpMpChange(actor, kind, parameter, amount, current, maximum);
             Chara_AddMp(actor, change);
         }
         break;
@@ -54,13 +54,13 @@ int Actor_ApplyHpMpEffect(AttackOwner *actor, int kind, int amount, int paramete
         if (CharaId_Kind(actor->identity) != 0) {
             int current = Chara_GetHp(actor);
             int maximum = Chara_GetMaxHp(actor);
-            change = func_088287B0(actor, kind, parameter, amount, current, maximum);
+            change = Actor_GetHpMpChange(actor, kind, parameter, amount, current, maximum);
             Chara_AddHp(actor, change);
         }
         {
             int current = Chara_GetMp(actor);
             int maximum = Chara_GetMaxMp(actor);
-            change = func_088287B0(actor, kind, parameter, amount, current, maximum);
+            change = Actor_GetHpMpChange(actor, kind, parameter, amount, current, maximum);
             Chara_AddMp(actor, change);
         }
         break;
