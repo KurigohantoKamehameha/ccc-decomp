@@ -9,7 +9,7 @@ extern "C" {
 void Equip_ClearSlot0(void);
 void Equip_ClearSlot1(void);
 int Equip_CountOwned(void);
-int Equip_CountOwnedAll(int a, int b, int c, int d);
+int Equip_CountOwnedAll(void);
 int Equip_CountOwnedValid(void);
 EquipParam *Equip_Find(int a, int b);
 int Equip_FindOwned(int group, int id, const EquipParam **entry, int *quantity);

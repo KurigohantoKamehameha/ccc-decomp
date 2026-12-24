@@ -1,6 +1,6 @@
-extern "C" int DialogBox_GetFrameLayer(int, int, int, int);
+extern "C" int DialogBox_GetFrameLayer();
 
-extern "C" int GameUi_GetDialogFrameLayer(int a, int b, int c, int d)
+extern "C" int GameUi_GetDialogFrameLayer(void)
 {
-    return DialogBox_GetFrameLayer(a, b, c, d);
+    return DialogBox_GetFrameLayer();
 }

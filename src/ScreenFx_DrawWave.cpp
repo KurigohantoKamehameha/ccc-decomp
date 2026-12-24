@@ -1,6 +1,6 @@
-extern "C" int FieldScreen_DrawWave(int, int, int, int);
+extern "C" int FieldScreen_DrawWave();
 
-extern "C" void ScreenFx_DrawWave(int a, int b, int c, int d)
+extern "C" void ScreenFx_DrawWave(void)
 {
-    FieldScreen_DrawWave(a, b, c, d);
+    FieldScreen_DrawWave();
 }

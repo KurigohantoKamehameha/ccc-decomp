@@ -3,6 +3,7 @@
 
 struct DungeonHud;
 struct Vec3WA;
+struct Vec4;
 
 extern "C" {
 void DungeonHud_ClearAllMessages(void);
@@ -16,7 +17,7 @@ void DungeonHud_DrawCounters(DungeonHud *o);
 void DungeonHud_DrawFloorNumber(DungeonHud *dungeonHud);
 void DungeonHud_DrawMessage(DungeonHud *dungeonHud);
 void DungeonHud_DrawMinimap(DungeonHud *dungeonHud);
-void DungeonHud_DrawNumberAt(float param_1, float *param_2, unsigned int param_3, unsigned int param_4, int param_5, unsigned int param_6, void *param_7, int param_8);
+void DungeonHud_DrawNumberAt(float param_1, Vec4 *param_2, unsigned int param_3, unsigned int param_4, int param_5, unsigned int param_6, void *param_7, int param_8);
 void DungeonHud_DrawOverlay(DungeonHud *dungeonHud);
 void DungeonHud_DrawWorldNumber(int a, Vec3WA *pos, int c, int d, int e, int f, int num, int alpha, float range);
 void DungeonHud_Dtor(DungeonHud *dungeonHud, int f);

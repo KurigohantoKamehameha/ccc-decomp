@@ -1,6 +1,6 @@
-extern "C" int AssetTable_GetCollision(int, int, int, int);
+extern "C" int AssetTable_GetCollision(int);
 
-extern "C" int FieldAsset_GetCollision(int a, int b, int c, int d)
+extern "C" int FieldAsset_GetCollision(int a)
 {
-    return AssetTable_GetCollision(a, b, c, d);
+    return AssetTable_GetCollision(a);
 }

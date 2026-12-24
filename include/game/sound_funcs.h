@@ -15,7 +15,7 @@ void Sound_DtorTrap(void);
 void Sound_FadeOutStreams(Sound *s, int frames);
 void Sound_FadeSeVolume(Sound *s, void *ch, int vol, int arg);
 int Sound_FreeBank(Sound *s, int i);
-int Sound_GetAt3State(int a, int b, int c, int d);
+int Sound_GetAt3State(int a);
 int Sound_GetStopTimeAt3(int i);
 void Sound_Init(SoundView *s);
 int Sound_IsChannelStarted(void *o, int i);

@@ -1,8 +1,8 @@
-extern "C" int Game_IsCatchUpStep(int, int, int, int);
+extern "C" int Game_IsCatchUpStep();
 
-extern "C" int BgField_IsDrawStep(int a, int b, int c, int d)
+extern "C" int BgField_IsDrawStep(void)
 {
-    if (!Game_IsCatchUpStep(a, b, c, d))
+    if (!Game_IsCatchUpStep())
         return 1;
     return 0;
 }

@@ -1,6 +1,6 @@
-extern "C" int sceSsBindSoundData(int, int, int, int);
+extern "C" int sceSsBindSoundData(int, int, int);
 
-extern "C" int SeVoice_BindBank(int a, int b, int c, int d)
+extern "C" int SeVoice_BindBank(int a, int b, int c)
 {
-    return sceSsBindSoundData(a, b, c, d);
+    return sceSsBindSoundData(a, b, c);
 }

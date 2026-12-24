@@ -3,13 +3,13 @@
 
 extern "C" {
 void FieldStatus_Add(int a0, int a1, int a2, int a3);
-void FieldStatus_Exit(int a, int b, int c, int d);
+void FieldStatus_Exit(void);
 void *FieldStatus_GetDuration(void *p, int arg1, int arg2);
-int FieldStatus_GetFlags(int a, int b, int c, int d);
-void FieldStatus_Init(int a, int b, int c, int d);
+int FieldStatus_GetFlags(void);
+void FieldStatus_Init(void);
 int FieldStatus_IsKnownType(int a);
-void FieldStatus_Remove(int a, int b, int c, int d);
-void FieldStatus_Update(int a, int b, int c, int d);
+void FieldStatus_Remove(int a);
+void FieldStatus_Update(void);
 }
 
 #endif

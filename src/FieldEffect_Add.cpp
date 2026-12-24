@@ -1,6 +1,6 @@
-extern "C" int EffectSlots_Add(int, int, int, int);
+extern "C" int EffectSlots_Add(int);
 
-extern "C" void FieldEffect_Add(int a, int b, int c, int d)
+extern "C" void FieldEffect_Add(int a)
 {
-    EffectSlots_Add(a, b, c, d);
+    EffectSlots_Add(a);
 }

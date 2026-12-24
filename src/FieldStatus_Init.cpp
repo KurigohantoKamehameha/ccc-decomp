@@ -1,6 +1,6 @@
-extern "C" int StatusList_Create(int, int, int, int);
+extern "C" int StatusList_Create();
 
-extern "C" void FieldStatus_Init(int a, int b, int c, int d)
+extern "C" void FieldStatus_Init(void)
 {
-    StatusList_Create(a, b, c, d);
+    StatusList_Create();
 }

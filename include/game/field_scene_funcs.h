@@ -10,7 +10,7 @@ struct Scene;
 extern "C" {
 void FieldScene_ClearFade(FieldScene *fieldScene);
 void FieldScene_ClearPadToggle(FieldScene *fieldScene);
-void FieldScene_Close(int a, int b, int c, int d);
+void FieldScene_Close(int a);
 void FieldScene_CloseCurrent(int arg0, int arg1, int arg2, int arg3);
 bool FieldScene_Create(unsigned char a);
 FieldScene *FieldScene_Ctor(FieldScene *fieldScene, unsigned char k);

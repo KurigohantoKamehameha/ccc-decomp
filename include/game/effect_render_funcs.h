@@ -7,7 +7,7 @@ extern "C" {
 void EffectRender_Begin2D(void);
 void EffectRender_Begin3D(void);
 void EffectRender_BeginStub(void);
-int EffectRender_ClearTexture(int a, int b, int c, int d);
+int EffectRender_ClearTexture(void);
 void EffectRender_End(void);
 void *EffectRender_GetContext(void);
 void EffectRender_ResetColor(void);

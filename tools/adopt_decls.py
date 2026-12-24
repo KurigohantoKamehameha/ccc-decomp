@@ -116,11 +116,13 @@ def fix(text, log):
             c += len(re.match(r'\s*(?:=(?!=)\s*)?', line[c:]).group(0))
             end = arg_end(line, c)
             want = re.sub(r' C$', '', m.group(1))
-            if '(*)' in want or want in ('void',):
+            if want in ('void',) or '(*)' in want and not re.fullmatch(r'&?\w+', line[c:end].strip()):
                 return None
             lines[i] = line[:c] + cast(line[c:end], want) + line[end:]
         elif code == '1292':
             start = line.rfind(',', 0, c)
+            if line[:c].rstrip().endswith('('):
+                start = len(line[:c].rstrip())
             depth, j = 0, c
             while j < len(line) and not (line[j] == ')' and depth == 0):
                 depth += (line[j] == '(') - (line[j] == ')')

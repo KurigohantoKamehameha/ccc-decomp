@@ -1,6 +1,6 @@
-extern "C" int Event_Close(int, int, int, int);
+extern "C" int Event_Close();
 
-extern "C" void Event_CloseCurrent(int a, int b, int c, int d)
+extern "C" void Event_CloseCurrent(void)
 {
-    Event_Close(a, b, c, d);
+    Event_Close();
 }

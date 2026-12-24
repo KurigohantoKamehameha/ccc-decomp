@@ -1,6 +1,6 @@
-extern "C" int AssetTable_Destroy(int, int, int, int);
+extern "C" int AssetTable_Destroy();
 
-extern "C" void FieldAsset_Destroy(int a, int b, int c, int d)
+extern "C" void FieldAsset_Destroy(void)
 {
-    AssetTable_Destroy(a, b, c, d);
+    AssetTable_Destroy();
 }

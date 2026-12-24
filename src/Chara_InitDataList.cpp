@@ -1,6 +1,6 @@
-extern "C" int CharaData_InitList(int, int, int, int);
+extern "C" int CharaData_InitList();
 
-extern "C" void Chara_InitDataList(int a, int b, int c, int d)
+extern "C" void Chara_InitDataList(void)
 {
-    CharaData_InitList(a, b, c, d);
+    CharaData_InitList();
 }

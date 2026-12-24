@@ -1,6 +1,6 @@
-extern "C" int EffectSlots_Spawn(int, int, int, int);
+extern "C" int EffectSlots_Spawn(int);
 
-extern "C" int FieldEffect_Spawn(int a, int b, int c, int d)
+extern "C" int FieldEffect_Spawn(int a)
 {
-    return EffectSlots_Spawn(a, b, c, d);
+    return EffectSlots_Spawn(a);
 }

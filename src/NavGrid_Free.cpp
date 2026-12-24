@@ -1,6 +1,6 @@
-extern "C" int File_Free(int, int, int, int);
+extern "C" int File_Free(int);
 
-extern "C" void NavGrid_Free(int a, int b, int c, int d)
+extern "C" void NavGrid_Free(int a)
 {
-    File_Free(a, b, c, d);
+    File_Free(a);
 }

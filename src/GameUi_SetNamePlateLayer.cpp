@@ -1,6 +1,6 @@
-extern "C" int NamePlate_SetLayer(int, int, int, int);
+extern "C" int NamePlate_SetLayer(int);
 
-extern "C" int GameUi_SetNamePlateLayer(int a, int b, int c, int d)
+extern "C" int GameUi_SetNamePlateLayer(int a)
 {
-    return NamePlate_SetLayer(a, b, c, d);
+    return NamePlate_SetLayer(a);
 }

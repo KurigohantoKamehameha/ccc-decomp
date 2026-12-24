@@ -1,6 +1,6 @@
-extern "C" int Backlog_DestroyInstance(int, int, int, int);
+extern "C" int Backlog_DestroyInstance();
 
-extern "C" void Backlog_Destroy(int a, int b, int c, int d)
+extern "C" void Backlog_Destroy(void)
 {
-    Backlog_DestroyInstance(a, b, c, d);
+    Backlog_DestroyInstance();
 }

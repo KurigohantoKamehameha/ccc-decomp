@@ -53,7 +53,7 @@ void Chara_GetSkill(int actor, int index, int arg2, int arg3);
 int Chara_GetSpecialSkill(Actor *actor, unsigned char skipCheck, unsigned char variant, int arg3);
 int Chara_GetStrength(Actor *actor);
 void Chara_InitCommon(void);
-void Chara_InitDataList(int a, int b, int c, int d);
+void Chara_InitDataList(void);
 void Chara_InitMp(Actor *actor);
 void Chara_InitParams(Actor *actor, int id, void *data, bool own);
 void Chara_LoadAtk(AttackOwner *actor);

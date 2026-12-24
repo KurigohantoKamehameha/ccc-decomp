@@ -1,6 +1,6 @@
-extern "C" int FieldScreen_GetScriptVar14Ptr(int, int, int, int);
+extern "C" int FieldScreen_GetScriptVar14Ptr();
 
-extern "C" int ScreenFx_GetScriptVar14Ptr(int a, int b, int c, int d)
+extern "C" int ScreenFx_GetScriptVar14Ptr(void)
 {
-    return FieldScreen_GetScriptVar14Ptr(a, b, c, d);
+    return FieldScreen_GetScriptVar14Ptr();
 }

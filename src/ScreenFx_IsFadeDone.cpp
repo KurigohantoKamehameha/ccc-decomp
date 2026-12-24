@@ -1,6 +1,6 @@
-extern "C" int FieldScreen_IsFadeDone(int, int, int, int);
+extern "C" int FieldScreen_IsFadeDone();
 
-extern "C" int ScreenFx_IsFadeDone(int a, int b, int c, int d)
+extern "C" int ScreenFx_IsFadeDone(void)
 {
-    return FieldScreen_IsFadeDone(a, b, c, d);
+    return FieldScreen_IsFadeDone();
 }

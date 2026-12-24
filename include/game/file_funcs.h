@@ -4,7 +4,7 @@
 struct FileBuffer;
 
 extern "C" {
-void File_DecodeText(int a, int b, int c, int d);
+void File_DecodeText(void);
 int File_Free(void *ptr);
 void File_FreeBuffer(FileBuffer *fileBuffer, void *p);
 int File_GetReadSize(int x);

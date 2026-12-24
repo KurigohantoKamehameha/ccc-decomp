@@ -1,6 +1,6 @@
-extern "C" int NamePlate_GetLayer(int, int, int, int);
+extern "C" int NamePlate_GetLayer();
 
-extern "C" int GameUi_GetNamePlateLayer(int a, int b, int c, int d)
+extern "C" int GameUi_GetNamePlateLayer(void)
 {
-    return NamePlate_GetLayer(a, b, c, d);
+    return NamePlate_GetLayer();
 }

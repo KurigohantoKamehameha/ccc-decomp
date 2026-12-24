@@ -1,6 +1,6 @@
-extern "C" int EffectSlots_DeleteEventEffects(int, int, int, int);
+extern "C" int EffectSlots_DeleteEventEffects();
 
-extern "C" int FieldEffect_DeleteEventEffects(int a, int b, int c, int d)
+extern "C" int FieldEffect_DeleteEventEffects(void)
 {
-    return EffectSlots_DeleteEventEffects(a, b, c, d);
+    return EffectSlots_DeleteEventEffects();
 }

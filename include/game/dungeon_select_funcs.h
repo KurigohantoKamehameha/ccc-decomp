@@ -16,7 +16,7 @@ void *DungeonSelect_FindNewFloor(DungeonSelect *dungeonSelect);
 int DungeonSelect_Get(void);
 int DungeonSelect_GetFloorName(void *arg0, int arg1);
 int DungeonSelect_GetMaxChapter(int param_1);
-void *DungeonSelect_GetNewFloorChapter(int a, int b, int c, int d);
+void *DungeonSelect_GetNewFloorChapter(int a);
 unsigned int DungeonSelect_IsFloorCleared(void *arg0, int arg1);
 void DungeonSelect_LoadAssets(DungeonSelect *dungeonSelect);
 void DungeonSelect_LoadPack(DungeonSelect *dungeonSelect);

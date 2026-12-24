@@ -12,20 +12,20 @@ void ScreenFx_DrawBloom(ScreenBuffers *screenBuffers, unsigned int param_2, unsi
 void ScreenFx_DrawRect(int buf, int bw, int off, int size, Rect *dst, Rect *src);
 void ScreenFx_DrawShifted(ScreenBuffers *screenBuffers, int dx, int dy);
 void ScreenFx_DrawToBuffer(void *buf, int bw, int off, int size, int x, int y);
-void ScreenFx_DrawWave(int a, int b, int c, int d);
+void ScreenFx_DrawWave(void);
 void ScreenFx_DrawZoom(ScreenBuffers *screenBuffers, int alpha, float scale);
 void ScreenFx_End(ScreenBuffers *screenBuffers);
-int ScreenFx_GetBarModePtr(int a, int b, int c, int d);
-int ScreenFx_GetScriptVar14Ptr(int a, int b, int c, int d);
-int ScreenFx_GetScriptVar15Ptr(int a, int b, int c, int d);
-int ScreenFx_IsFadeDone(int a, int b, int c, int d);
-int ScreenFx_IsFieldFadeDone(int a, int b, int c, int d);
-void ScreenFx_Reset(int a, int b, int c, int d);
+int ScreenFx_GetBarModePtr(void);
+int ScreenFx_GetScriptVar14Ptr(void);
+int ScreenFx_GetScriptVar15Ptr(void);
+int ScreenFx_IsFadeDone(void);
+int ScreenFx_IsFieldFadeDone(void);
+void ScreenFx_Reset(void);
 void ScreenFx_SaveOrRestore(int p0);
 void ScreenFx_SetFilterOn(int p0);
 void ScreenFx_Smooth(int addr, int size, int count);
 int ScreenFx_StartFade(int a, int b, int c, int d);
-int ScreenFx_StartFieldFade(int a, int b, int c, int d);
+int ScreenFx_StartFieldFade(int a, int b, int c);
 void ScreenFx_Stop(void);
 }
 

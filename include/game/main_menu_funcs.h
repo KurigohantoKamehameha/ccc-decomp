@@ -20,7 +20,7 @@ int MainMenu_DrawCallback(int z, void *p);
 void MainMenu_DrawTextAtPart(MainMenu *hud, int id, int fallback, const char *part);
 void MainMenu_DrawWidgets(Layout *widgets);
 void MainMenu_Dtor(char *s, int flags);
-void MainMenu_EnableFieldUi(int a, int b, int c, int d);
+void MainMenu_EnableFieldUi(void);
 void *MainMenu_GetInstance(void);
 int MainMenu_InitGlobal(void);
 void MainMenu_InitWidgets(Layout *widgets);

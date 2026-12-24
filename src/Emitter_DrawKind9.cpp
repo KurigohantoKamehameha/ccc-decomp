@@ -1,6 +1,6 @@
-extern "C" int Emitter_DrawScreenParticles(int, int, int, int);
+extern "C" int Emitter_DrawScreenParticles(int, int);
 
-extern "C" int Emitter_DrawKind9(int a, int b, int c, int d)
+extern "C" int Emitter_DrawKind9(int a, int b)
 {
-    return Emitter_DrawScreenParticles(a, b, c, d);
+    return Emitter_DrawScreenParticles(a, b);
 }

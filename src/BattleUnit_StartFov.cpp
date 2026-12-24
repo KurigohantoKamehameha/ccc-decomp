@@ -1,10 +1,11 @@
+struct BattleUnit;
 extern "C" {
 extern int g_Camera;
 int GameCamera_SetFov(void *, float);
 void GameCamera_StartFovStep(void *, int, float);
 int BattleUnit_CheckCond(...);
 
-unsigned int BattleUnit_StartFov(float fov, int unit, int fovFrames, int param_4)
+unsigned int BattleUnit_StartFov(float fov, BattleUnit *unit, int fovFrames, int param_4)
 {
     int iVar1;
     int new_var;

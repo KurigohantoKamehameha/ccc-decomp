@@ -1,6 +1,6 @@
-extern "C" int ParticleList_FreeAll(int, int, int, int);
+extern "C" int ParticleList_FreeAll(int);
 
-extern "C" int ParticleList_Free(int a, int b, int c, int d)
+extern "C" int ParticleList_Free(int a)
 {
-    return ParticleList_FreeAll(a, b, c, d);
+    return ParticleList_FreeAll(a);
 }

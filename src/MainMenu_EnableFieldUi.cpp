@@ -1,6 +1,6 @@
-extern "C" int FieldUi_Enable(int, int, int, int);
+extern "C" int FieldUi_Enable();
 
-extern "C" void MainMenu_EnableFieldUi(int a, int b, int c, int d)
+extern "C" void MainMenu_EnableFieldUi(void)
 {
-    FieldUi_Enable(a, b, c, d);
+    FieldUi_Enable();
 }

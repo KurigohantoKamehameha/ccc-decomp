@@ -1,6 +1,6 @@
-extern "C" int PropTable_Destroy(int, int, int, int);
+extern "C" int PropTable_Destroy();
 
-extern "C" void FieldAsset_DestroyProps(int a, int b, int c, int d)
+extern "C" void FieldAsset_DestroyProps(void)
 {
-    PropTable_Destroy(a, b, c, d);
+    PropTable_Destroy();
 }

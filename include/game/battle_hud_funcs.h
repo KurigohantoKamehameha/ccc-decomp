@@ -59,7 +59,7 @@ void BattleHud_OpenSupport(BattleHud *hud, bool on);
 void BattleHud_PlayVs(BattleHud *hud, int vsStep);
 void BattleHud_ProjectBone(int unused, BattleUnit *battleUnit, int kind, int x, int y, Vec3W *out);
 int BattleHud_ReleaseVs(BattleHud *hud);
-int BattleHud_RequestVs(int a, int b, int c, int d);
+int BattleHud_RequestVs(void);
 void BattleHud_SetHelpText(BattleHud *battleHud, int p1, void *arg2);
 void BattleHud_SetHitIcons(Layout *layout, unsigned int mask);
 void BattleHud_SetLog(BattleHud *hud, int who, bool hide);

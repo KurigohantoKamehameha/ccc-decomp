@@ -1,6 +1,6 @@
-extern "C" int AssetTable_Clear(int, int, int, int);
+extern "C" int AssetTable_Clear();
 
-extern "C" void FieldAsset_Clear(int a, int b, int c, int d)
+extern "C" void FieldAsset_Clear(void)
 {
-    AssetTable_Clear(a, b, c, d);
+    AssetTable_Clear();
 }

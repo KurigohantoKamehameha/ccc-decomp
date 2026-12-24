@@ -22,7 +22,7 @@ int EffectSystem_IsOpen(void);
 int EffectSystem_IsPaused(void);
 void EffectSystem_Open(void);
 void EffectSystem_OpenBattle(int arg0, int arg1, int arg2, int arg3);
-void EffectSystem_PrepareModels(int a, int b, int c, int d);
+void EffectSystem_PrepareModels(void);
 void EffectSystem_RemovePack(int p0);
 void EffectSystem_ResetEffects(void);
 void EffectSystem_SetFlag10(int p0);

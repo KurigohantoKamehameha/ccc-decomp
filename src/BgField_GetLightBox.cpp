@@ -3,11 +3,11 @@ struct S {
     int v;
 };
 
-extern "C" S *BgField_Get(int, int, int, int);
+extern "C" S *BgField_Get();
 
-extern "C" int BgField_GetLightBox(int a, int b, int c, int d)
+extern "C" int BgField_GetLightBox(void)
 {
-    S *p = BgField_Get(a, b, c, d);
+    S *p = BgField_Get();
     if (!p)
         return 0;
     return p->v;

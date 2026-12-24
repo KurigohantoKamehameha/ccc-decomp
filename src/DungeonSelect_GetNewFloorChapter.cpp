@@ -3,11 +3,11 @@ struct S {
     char v[4];
 };
 
-extern "C" S *DungeonSelect_FindNewFloor(int, int, int, int);
+extern "C" S *DungeonSelect_FindNewFloor(int);
 
-extern "C" void *DungeonSelect_GetNewFloorChapter(int a, int b, int c, int d)
+extern "C" void *DungeonSelect_GetNewFloorChapter(int a)
 {
-    S *p = DungeonSelect_FindNewFloor(a, b, c, d);
+    S *p = DungeonSelect_FindNewFloor(a);
     if (!p)
         return 0;
     return p->v;

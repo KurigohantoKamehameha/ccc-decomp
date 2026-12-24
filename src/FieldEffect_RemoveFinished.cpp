@@ -1,6 +1,6 @@
-extern "C" int EffectSlots_RemoveFinished(int, int, int, int);
+extern "C" int EffectSlots_RemoveFinished();
 
-extern "C" void FieldEffect_RemoveFinished(int a, int b, int c, int d)
+extern "C" void FieldEffect_RemoveFinished(void)
 {
-    EffectSlots_RemoveFinished(a, b, c, d);
+    EffectSlots_RemoveFinished();
 }

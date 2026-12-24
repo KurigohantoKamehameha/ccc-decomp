@@ -33,7 +33,7 @@ void LookAt_FilterTarget(Vec3 *output, const Vec3 *from, const Vec3 *to);
 void LookAt_GetAngle(int mode, const Vec3 *a, const Vec3 *b, const void *unused, float *out);
 float LookAt_GetMatrixYawDeg(Bone *t, int a);
 void LookAt_Hold(ActorMotion *motion);
-void LookAt_Init(void *p, float f, Actor *actor, int b, int c);
+void LookAt_Init(ActorMotion *actorMotion, float f, Actor *actor, Actor *bArg, int c);
 int LookAt_IsActive(ActorMotion *motion);
 int LookAt_IsBodyAllowed(ActorMotion *motion);
 int LookAt_IsMotionAllowed(ActorMotion *state);

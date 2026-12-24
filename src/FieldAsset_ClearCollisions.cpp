@@ -1,6 +1,6 @@
-extern "C" int CollisionList_Clear(int, int, int, int);
+extern "C" int CollisionList_Clear();
 
-extern "C" void FieldAsset_ClearCollisions(int a, int b, int c, int d)
+extern "C" void FieldAsset_ClearCollisions(void)
 {
-    CollisionList_Clear(a, b, c, d);
+    CollisionList_Clear();
 }

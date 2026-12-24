@@ -162,6 +162,8 @@ class Scan:
                 for m in re.finditer(r'(?m)^(struct|union)(?: __attribute__\(\(.*?\)\)\))? ([A-Z]\w{3,})[^;(\n]*\{', open(ROOT + '/' + p).read()):
                     if m[2] not in self.tags and re.search('[a-z]', m[2]):
                         seen.add((m[2], m[1]))
+        both = {n for n, k in seen if k == 'struct'} & {n for n, k in seen if k == 'union'}
+        seen = {(n, k) for n, k in seen if n not in both}
         self.private = {n for n, _ in seen}
         self.tags.update({n: (k, '') for n, k in sorted(seen)})
         self.libs = {os.path.basename(p).rsplit('.', 1)[0] for p, r in self.rows.items() if not readability.is_game(p, r[0])}
@@ -233,12 +235,35 @@ def collect(sc):
     return votes, defs, fixed
 
 
+def kinds(ps):
+    return ''.join('f' if (t[0] if isinstance(t, (list, tuple)) else t) in ('float', 'double') else 'i' for t in ps)
+
+
+def order(have, want):
+    """Where each argument of kinds want sits among those of kinds have (floats and integers use separate registers)."""
+    if have == want or sorted(have) != sorted(want):
+        return None
+    spots = {k: [i for i, c in enumerate(have) if c == k] for k in 'fi'}
+    return [spots[c].pop(0) for c in want]
+
+
+FORWARD = [['int', x] for x in 'abcd']
+
+
 def signature(sc, name, votes, own):
     known = [v for v in votes if v[1] is not None]
+    if own and [list(x) for x in own[1]] == FORWARD:
+        real = [v for v in known if [t for t, _ in v[1]] != ['int'] * 4]
+        if real or votes and not known:
+            own = (own[0], own[1][:max([len(v[1]) for v in real], default=0)])
+            known = real
+    shape = kinds(own[1]) if own else (collections.Counter(kinds(v[1]) for v in known).most_common(1)[0][0] if known else '')
+    known = [(v[0], [v[1][i] for i in o]) if o else v for v in known for o in [order(kinds(v[1]), shape)]]
     n = len(own[1]) if own else (collections.Counter(len(v[1]) for v in known).most_common(1)[0][0] if known else 0)
     have = n
     if own and known:
-        n = max(n, min(len(v[1]) for v in known))
+        real = [len(v[1]) for v in known if [x for x, _ in v[1]] != ['int'] * 4]
+        n = max(n, min(real, default=0))
     out, used = [], set()
     for i in range(n):
         c = collections.Counter(v[1][i][0] for v in known if i < len(v[1]))
@@ -302,6 +327,8 @@ def nice_name(t, old, text):
 def def_job(job):
     name, path, flags, sig, own, tg = job
     ret, ps, void = sig
+    if len(ps) < len(own[1]):
+        own = (own[0], own[1])
     text = open(ROOT + '/' + path).read()
     m = re.search(HEAD % re.escape(name) + r'(?=\{)', text)
     if not m:
@@ -311,6 +338,16 @@ def def_job(job):
     a, b = body_of(text, m.start())
     body = text[a:b]
     ownret, ownps = own
+    if len(ps) < len(ownps):
+        k = len(ps)
+        drop = lambda m: '(' + ', '.join('abcd'[:k]) + ')'
+        body = body.replace('(a, b, c, d)', drop(0))
+        cut = text[:a].replace('(int, int, int, int);', '(%s);' % ', '.join(['int'] * k))
+        cut = cut.replace('(int a, int b, int c, int d)', '(%s)' % (', '.join('int ' + x for x in 'abcd'[:k]) or 'void'))
+        text = cut + body + text[b:]
+        ownps = ownps[:k]
+        m = re.search(HEAD % re.escape(name) + r'(?=\{)', text)
+        a, b = body_of(text, m.start())
     plan = []
 
     def add(r, types, nice, casts, b0):
@@ -415,17 +452,87 @@ def write(sc, sigs, fixed):
     return where
 
 
+def reorder(text, hit, sigs):
+    """Put the arguments of calls in the header's order where the local declaration had another one."""
+    for m in list(re.finditer(HEAD % hit + ';', text)):
+        ps, name = params(m[4]), m[3]
+        if not ps or name not in sigs:
+            continue
+        o = order(kinds(ps), kinds(sigs[name][1]))
+        if not o:
+            continue
+        out, pos = '', 0
+        for c in re.finditer(r'\b%s\(' % name, text):
+            end, depth = c.end(), 1
+            while depth:
+                depth += (text[end] == '(') - (text[end] == ')')
+                end += 1
+            args = split(text[c.end():end - 1])
+            if len(args) == len(o) and c.start() >= pos and not m.start() <= c.start() < m.end():
+                out += text[pos:c.end()] + ', '.join(args[i] for i in o) + ')'
+                pos = end
+        text = out + text[pos:]
+    return text
+
+
+def pass_on(text, name, log):
+    """Calls that relied on arguments already in the registers get the caller's own parameters."""
+    m = re.search(HEAD % re.escape(name) + r'(?=\{)', text)
+    own = [n for _, n in params(m[4]) or []] if m else []
+    lines = text.split('\n')
+    shift = lm.expand(text).count('\n') - text.count('\n')
+    done = False
+    for ln, col, code, msg in re.findall(r'\((\d+),(\d+)\): error (\d+): ([^\n]*)', log):
+        i, c = int(ln) - shift - 1, int(col)
+        if not 0 <= i < len(lines):
+            continue
+        line = lines[i]
+        f = re.search(r'call to "(\w+)"', msg)
+        if code == '1293' and f:
+            s = line.rfind(f[1] + '(', 0, c + 1)
+            if s < 0:
+                return None
+            s += len(f[1]) + 1
+            e = adopt_decls.arg_end(line, s)
+            while e < len(line) and line[e] == ',':
+                e = adopt_decls.arg_end(line, e + 1)
+            k = len(split(line[s:e]))
+            if k >= len(own) or not own[k]:
+                return None
+            lines[i] = line[:e] + (', ' if k else '') + own[k] + line[e:]
+            done = True
+        elif code == '0121' and m and re.search(r'\breturn\b', line):
+            r = squash(m[2])
+            s = re.search(r'\breturn\s+', line).end()
+            e = line.rfind(';')
+            if r in ('void', 'float') or e < s:
+                return None
+            lines[i] = line[:s] + adopt_decls.cast(line[s:e], r) + line[e:]
+            done = True
+        elif code not in ('1293', '0121'):
+            continue
+        else:
+            return None
+    return '\n'.join(lines) if done else None
+
+
 def adopt_text(text, name, use, where, sigs, tg):
     text = unsplit(text)
+    gone = set()
+    for h in use:
+        if os.path.exists(INC + h):
+            gone |= set(re.findall(r'(?m)^(?:struct|union) (\w+);$', open(INC + h).read()))
     names = {n for n in where if where[n] in use}
     hit = '|'.join(sorted({n for n in re.findall(r'\b\w+(?=\s*\()', text) if n in names}, key=len, reverse=True))
     if hit:
+        text = reorder(text, hit, sigs)
         text = re.sub(HEAD % hit + r';[ \t]*\n?', lambda m: '\n' if m[0].startswith('\n') else '', text)
+        text = re.sub(r'(?m)^extern (?:"C" )?\w+ \**(?:%s)(?:\[\w*\])?;\n' % hit, '', text)
     if name in names and name in sigs:
         text = re.sub(r'(?m)^extern "C" (?=[^\n;={]*\b%s\()' % name, '', text)
     if 'funcs.h' in use:
         text = re.sub(r'#include "game/(?:funcs|protos)\.h"\n', '', text)
-    text = re.sub(r'(?m)^(?:struct|union) (\w+);\n', lambda m: '' if m[1] in tg else m[0], text)
+    text = re.sub(r'(?m)^(?:struct|union) (\w+);\n', lambda m: '' if m[1] in gone else m[0], text)
     text = re.sub(r'(?:extern )?extern "C" \{\s*\}\n*|extern "C" \{\s*\}\n*', '', text)
     text = re.sub(r'(extern "C" \{)\n\n+', r'\1\n', text)
     inc = ''.join('#include "game/%s"\n' % h for h in sorted(use) if h != 'funcs.h' and '"game/%s"' % h not in text)
@@ -441,7 +548,8 @@ def settle(name, text, flags):
         ok, why = adopt_types.compare(name, text, flags)
         if ok or not why.startswith('compile'):
             break
-        f = adopt_decls.fix(text, lmrun.compile_src(lm.expand(text), flags, 'p')[1])
+        log = lmrun.compile_src(lm.expand(text), flags, 'p')[1]
+        f = pass_on(text, name, log) or adopt_decls.fix(text, log)
         if f is None:
             break
         text = f

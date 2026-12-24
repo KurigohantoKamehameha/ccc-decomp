@@ -1,6 +1,6 @@
-extern "C" int AssetTable_Create(int, int, int, int);
+extern "C" int AssetTable_Create(int);
 
-extern "C" void FieldAsset_Create(int a, int b, int c, int d)
+extern "C" void FieldAsset_Create(int a)
 {
-    AssetTable_Create(a, b, c, d);
+    AssetTable_Create(a);
 }

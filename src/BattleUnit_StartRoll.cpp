@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+struct BattleUnit;
 
 extern "C" {
 extern int g_Camera;
@@ -7,7 +8,7 @@ void GameCamera_SetRoll(void *p0, float p1);
 void GameCamera_StartRollStep(void *p0, int p1, float p2);
 int BattleUnit_CheckCond(...);
 
-int BattleUnit_StartRoll(float roll, int unit, int rollFrames, int param_4)
+int BattleUnit_StartRoll(float roll, BattleUnit *unit, int rollFrames, int param_4)
 {
     int iVar1;
 

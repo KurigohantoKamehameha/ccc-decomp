@@ -1,6 +1,6 @@
-extern "C" int EffectSlots_DeleteById(int, int, int, int);
+extern "C" int EffectSlots_DeleteById(int);
 
-extern "C" void FieldEffect_DeleteById(int a, int b, int c, int d)
+extern "C" void FieldEffect_DeleteById(int a)
 {
-    EffectSlots_DeleteById(a, b, c, d);
+    EffectSlots_DeleteById(a);
 }

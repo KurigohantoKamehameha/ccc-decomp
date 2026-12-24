@@ -1,6 +1,6 @@
-extern "C" int InfoMatPop_IdToIndex(int, int, int, int);
+extern "C" int InfoMatPop_IdToIndex(int);
 
-extern "C" int InfoMatPop_GetIndex(int a, int b, int c, int d)
+extern "C" int InfoMatPop_GetIndex(int a)
 {
-    return InfoMatPop_IdToIndex(a, b, c, d);
+    return InfoMatPop_IdToIndex(a);
 }

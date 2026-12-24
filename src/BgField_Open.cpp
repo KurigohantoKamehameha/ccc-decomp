@@ -1,9 +1,9 @@
-extern "C" void *BgField_Get(int, int, int, int);
+extern "C" void *BgField_Get(int);
 extern "C" void BgField_Load(void *, int);
 
-extern "C" void BgField_Open(int a, int b, int c, int d)
+extern "C" void BgField_Open(int a)
 {
-    void *p = BgField_Get(a, b, c, d);
+    void *p = BgField_Get(a);
     if (p)
         BgField_Load(p, a);
 }

@@ -18,7 +18,7 @@ void Emitter_DrawByKind(Emitter *emitter, int a);
 void Emitter_DrawFlares(Emitter *s0, void *s1);
 int Emitter_DrawKind4(int p0, int p1);
 int Emitter_DrawKind6(int p0, int p1);
-int Emitter_DrawKind9(int a, int b, int c, int d);
+int Emitter_DrawKind9(int a, int b);
 void Emitter_DrawScreenParticles(int arg0, int arg1);
 float Emitter_GetMaxLife(Emitter *o);
 void Emitter_GetSpawnBase(Emitter *o, Vec3 *out, Vec3 *d, Particle *q, Vec3 *src);

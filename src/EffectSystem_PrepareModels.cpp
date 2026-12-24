@@ -1,6 +1,6 @@
-extern "C" int EffectPackPool_PrepareModels(int, int, int, int);
+extern "C" int EffectPackPool_PrepareModels();
 
-extern "C" void EffectSystem_PrepareModels(int a, int b, int c, int d)
+extern "C" void EffectSystem_PrepareModels(void)
 {
-    EffectPackPool_PrepareModels(a, b, c, d);
+    EffectPackPool_PrepareModels();
 }

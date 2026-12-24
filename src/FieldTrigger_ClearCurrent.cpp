@@ -1,6 +1,6 @@
-extern "C" int AreaTrigger_ClearCurrent(int, int, int, int);
+extern "C" int AreaTrigger_ClearCurrent();
 
-extern "C" void FieldTrigger_ClearCurrent(int a, int b, int c, int d)
+extern "C" void FieldTrigger_ClearCurrent(void)
 {
-    AreaTrigger_ClearCurrent(a, b, c, d);
+    AreaTrigger_ClearCurrent();
 }

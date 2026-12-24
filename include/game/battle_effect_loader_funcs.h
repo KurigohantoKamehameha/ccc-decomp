@@ -11,7 +11,7 @@ unsigned int BattleEffectLoader_GetFieldId(int unused);
 int BattleEffectLoader_GetFieldSlot(void *sArg);
 unsigned char BattleEffectLoader_IsCommonLoaded(void *sArg);
 int BattleEffectLoader_IsUnitPacksLoaded(BattleEffectLoader *loader);
-int BattleEffectLoader_IsVsLoaded(int a, int b, int c, int d);
+int BattleEffectLoader_IsVsLoaded(int a);
 void BattleEffectLoader_LoadHouguFields(void *s);
 void BattleEffectLoader_ReleaseField(void *p0Arg);
 void BattleEffectLoader_ReleaseHouguFields(int arg0);

@@ -4,7 +4,7 @@
 struct Vec3WA;
 
 extern "C" {
-void FieldTrigger_ClearCurrent(int a, int b, int c, int d);
+void FieldTrigger_ClearCurrent(void);
 int FieldTrigger_GetCurrent(void);
 int FieldTrigger_GetCurrentActor(void);
 int FieldTrigger_GetCurrentAndScript(Vec3WA *p0Arg);
@@ -15,13 +15,13 @@ int FieldTrigger_GetScriptValue(void);
 int FieldTrigger_GetScripts(void);
 int FieldTrigger_GetZone(void);
 int FieldTrigger_GetZoneLeaveScript(void);
-void FieldTrigger_Init(int a, int b, int c, int d);
-void FieldTrigger_Reset(int a, int b, int c, int d);
+void FieldTrigger_Init(void);
+void FieldTrigger_Reset(void);
 void FieldTrigger_SetCurrent(int p0, int p1);
 void FieldTrigger_SetLastId(int x);
 void FieldTrigger_SetLeaveScript(int x);
 void FieldTrigger_SetScriptValue(int x);
-void FieldTrigger_SetZone(int a, int b, int c, int d);
+void FieldTrigger_SetZone(int a);
 void FieldTrigger_SetZoneLeaveScript(int x);
 }
 

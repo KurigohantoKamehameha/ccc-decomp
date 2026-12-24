@@ -185,11 +185,11 @@ int BattleUnit_StartEffectAt(BattleUnit *unit, int id, int b, int c, float x, fl
 void BattleUnit_StartFade(BattleUnit *unit, unsigned char on, int fadeFrames);
 void BattleUnit_StartFadeOnDeath(BattleUnit *battleUnit, unsigned char on, int v);
 int BattleUnit_StartFieldFade(BattleUnit *unit, int a, int b, int c);
-unsigned int BattleUnit_StartFov(float fov, int unit, int fovFrames, int param_4);
+unsigned int BattleUnit_StartFov(float fov, BattleUnit *unit, int fovFrames, int param_4);
 int BattleUnit_StartFreeze(BattleUnit *unit, int freezeFrames, int p2);
 void BattleUnit_StartHitEffect(BattleUnit *battleUnit, void *p1Arg);
 void BattleUnit_StartMotionCamera(BattleUnit *unit, int arg1);
-int BattleUnit_StartRoll(float roll, int unit, int rollFrames, int param_4);
+int BattleUnit_StartRoll(float roll, BattleUnit *unit, int rollFrames, int param_4);
 int BattleUnit_StartScreenFade(BattleUnit *unit, int a, int b, int c, int mode, int k);
 int BattleUnit_StartShake(BattleUnit *unit, int mode, int duration, int cond, float c, float d);
 int BattleUnit_StartShot(BattleUnit *unit, int id, int pri, int c, int d);

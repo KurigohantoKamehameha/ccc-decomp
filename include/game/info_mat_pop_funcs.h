@@ -13,7 +13,7 @@ InfoMatPop *InfoMatPop_Ctor(InfoMatPop *menu, int kind, int selection, int arg);
 void InfoMatPop_Draw(void *o);
 void InfoMatPop_Dtor(InfoMatPop *pop, int f);
 unsigned int InfoMatPop_GetFlagTables(unsigned int param_1, unsigned int *param_2, unsigned int *param_3);
-int InfoMatPop_GetIndex(int a, int b, int c, int d);
+int InfoMatPop_GetIndex(int a);
 unsigned int InfoMatPop_GetLastFlag(unsigned int param_1, unsigned int *param_2);
 int InfoMatPop_IdToIndex(int a);
 unsigned int InfoMatPop_IndexToId(unsigned int param_1);

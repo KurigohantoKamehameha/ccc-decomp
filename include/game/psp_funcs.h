@@ -71,7 +71,7 @@ void sceGuTexScale(float, float);
 void sceGuTexSync(void);
 void sceGuTexWrap(int, int);
 void sceGuViewport(int, int, int, int);
-int sceSsBindSoundData(int, int, int, int);
+int sceSsBindSoundData(int, int, int);
 int sceSsNoteOff(int, int, int);
 int sceSsNoteOnByTone(int, int, int, int, Tone *);
 int sceSsSetEffectParam(EffectParam *);

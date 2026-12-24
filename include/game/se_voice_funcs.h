@@ -2,7 +2,7 @@
 #define GAME_SE_VOICE_FUNCS_H
 
 extern "C" {
-int SeVoice_BindBank(int a, int b, int c, int d);
+int SeVoice_BindBank(int a, int b, int c);
 void SeVoice_Clear(void);
 int SeVoice_EndThread(void);
 void SeVoice_FadeVolume(int p0, int p1, int p2);
@@ -17,7 +17,7 @@ void SeVoice_SetPan(int arg0, int arg1, int arg2, int arg3);
 void SeVoice_SetVolume(int param_1, unsigned int param_2);
 int SeVoice_Shutdown(void);
 int SeVoice_ThreadMain(void);
-void SeVoice_UnbindBank(int a, int b, int c, int d);
+void SeVoice_UnbindBank(int a);
 void SeVoice_UpdateFinished(void);
 }
 

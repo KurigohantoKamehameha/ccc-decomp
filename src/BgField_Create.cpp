@@ -1,6 +1,6 @@
-extern "C" int BgField_CreateInstance(int, int, int, int);
+extern "C" int BgField_CreateInstance();
 
-extern "C" void BgField_Create(int a, int b, int c, int d)
+extern "C" void BgField_Create(void)
 {
-    BgField_CreateInstance(a, b, c, d);
+    BgField_CreateInstance();
 }

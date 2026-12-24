@@ -1,8 +1,8 @@
-extern "C" int Pak_PendingCount(int, int, int, int);
+extern "C" int Pak_PendingCount();
 
-extern "C" int Field_IsResidentPakReady(int a, int b, int c, int d)
+extern "C" int Field_IsResidentPakReady(void)
 {
-    if (!Pak_PendingCount(a, b, c, d))
+    if (!Pak_PendingCount())
         return 1;
     return 0;
 }

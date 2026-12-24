@@ -1,6 +1,6 @@
-extern "C" int EffectSystem_OpenBattle(int, int, int, int);
+extern "C" int EffectSystem_OpenBattle(int);
 
-extern "C" void Battle_OpenEffects(int a, int b, int c, int d)
+extern "C" void Battle_OpenEffects(int a)
 {
-    EffectSystem_OpenBattle(a, b, c, d);
+    EffectSystem_OpenBattle(a);
 }

@@ -1,6 +1,6 @@
-extern "C" int DialogBox_SetTextLayer(int, int, int, int);
+extern "C" int DialogBox_SetTextLayer(int);
 
-extern "C" int GameUi_SetDialogTextLayer(int a, int b, int c, int d)
+extern "C" int GameUi_SetDialogTextLayer(int a)
 {
-    return DialogBox_SetTextLayer(a, b, c, d);
+    return DialogBox_SetTextLayer(a);
 }

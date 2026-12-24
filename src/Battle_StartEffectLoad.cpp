@@ -1,6 +1,6 @@
-extern "C" int BattleEffect_StartLoad(int, int, int, int);
+extern "C" int BattleEffect_StartLoad();
 
-extern "C" int Battle_StartEffectLoad(int a, int b, int c, int d)
+extern "C" int Battle_StartEffectLoad(void)
 {
-    return BattleEffect_StartLoad(a, b, c, d);
+    return BattleEffect_StartLoad();
 }

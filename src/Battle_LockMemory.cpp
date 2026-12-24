@@ -1,6 +1,6 @@
-extern "C" int BattleMem_Lock(int, int, int, int);
+extern "C" int BattleMem_Lock();
 
-extern "C" void Battle_LockMemory(int a, int b, int c, int d)
+extern "C" void Battle_LockMemory(void)
 {
-    BattleMem_Lock(a, b, c, d);
+    BattleMem_Lock();
 }

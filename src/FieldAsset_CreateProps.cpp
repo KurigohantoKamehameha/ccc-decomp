@@ -1,6 +1,6 @@
-extern "C" int PropTable_Create(int, int, int, int);
+extern "C" int PropTable_Create(int);
 
-extern "C" void FieldAsset_CreateProps(int a, int b, int c, int d)
+extern "C" void FieldAsset_CreateProps(int a)
 {
-    PropTable_Create(a, b, c, d);
+    PropTable_Create(a);
 }
