@@ -6,7 +6,7 @@ extern float D_08A1F750;
 ForceKey *KeyAnim_Advance(ForceKeyAnim *, void *, int, float);
 float KeyAnim_GetRatio(ForceKeyAnim *, void *, int);
 void ForceAnim_Interpolate(ForceKeyAnim *, void *, void *, int, ForceKey *, float);
-int func_089561B4(void *);
+int ForceKeys_GetKind(void *);
 int KeyAnim_IsFlag2(ForceKeyAnim *);
 float Random_FloatHalf(void);
 ForceKey *KeyAnim_GetKey(void *, int, int);
@@ -26,7 +26,7 @@ void ForceAnim_Update(ForceKeyAnim *a, void *t)
             ForceAnim_Interpolate(a, ((char *)&a->force), t, 0x18, k, f);
         if (!(a->flags & 4))
             a->strength = Lerp(k->strength, k[1].strength, f);
-        if (func_089561B4(t) == 2 && KeyAnim_IsFlag2(a))
+        if (ForceKeys_GetKind(t) == 2 && KeyAnim_IsFlag2(a))
             a->angle = Random_FloatHalf() * D_08A1F750 * 2.0f;
     }
     if (a->flags & 4) {

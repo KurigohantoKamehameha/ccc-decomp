@@ -1,7 +1,7 @@
 extern int g_EffectSystem;
 void EffectLists_Destroy(int);
 void Slot_StopById(int);
-void func_08947B3C(void);
+void EffectSystem_InitStub(void);
 void EffectSystem_Close(void)
 {
     if (g_EffectSystem & 4) {
@@ -9,5 +9,5 @@ void EffectSystem_Close(void)
         Slot_StopById(0);
         g_EffectSystem &= ~4;
     }
-    func_08947B3C();
+    EffectSystem_InitStub();
 }

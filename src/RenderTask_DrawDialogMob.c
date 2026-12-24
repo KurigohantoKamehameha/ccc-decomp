@@ -9,7 +9,7 @@ void Mob_Draw(MobLayout *, int, float, float);
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
 int RenderTask_DrawDialogMob(void *o, RenderTask *e)
 {
-    MobLayout *l = e->text;
+    MobLayout *l = e->data;
     int r = 1;
     int i; int w; int a, b;
     if (e->frame == -1) return r;

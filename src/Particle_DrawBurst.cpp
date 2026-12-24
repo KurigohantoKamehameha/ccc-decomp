@@ -18,7 +18,7 @@ Node *ParticlePool_GetMatrix(short);
 float Math_DegToRad(float);
 float func_08999470(float);
 float func_08999448(float);
-int func_08956180(int);
+int ColorKeys_GetBlend(int);
 void sceVfpuOrthoMatrix(Mat44A *, float, float, float, float, float, float);
 void sceGuSetMatrix(int, Mat44A *);
 void func_089994E4(Mat44A *, Vec3WA *, Vec3WA *, Vec3WA *);
@@ -115,7 +115,7 @@ void Particle_DrawBurst(Particle *e, Emitter *o) {
     sceGuSetMatrix(1, &m1);
     Vfpu_Mat4Identity(&world);
     sceGuSetMatrix(2, &world);
-    blend = func_08956180(((int)o->colorKeys));
+    blend = ColorKeys_GetBlend(((int)o->colorKeys));
     if (blend == 0) sceGuBlendFunc(0, 2, 3, 0, 0);
     else if (blend == one) sceGuBlendFunc(0, 2, 10, 0, -1);
     else if (blend == two) sceGuBlendFunc(2, 2, 10, 0, -1);

@@ -11,7 +11,7 @@ char *ParticlePool_Init(char *, int);
 int Random_Init(void);
 int EffectContext_Init(void);
 void EffectHeap_Init(char *, int);
-int func_08947B3C(void);
+int EffectSystem_InitStub(void);
 int EffectScreen_Init(void);
 char *EffectSystem_Init(void) {
     unsigned int limit = 0x80000;
@@ -29,7 +29,7 @@ char *EffectSystem_Init(void) {
     g_EffectSystem.b0 = 1;
     g_EffectSystem.b4 = 1;
     EffectHeap_Init(end, size - used);
-    func_08947B3C();
+    EffectSystem_InitStub();
     EffectScreen_Init();
     return end;
 }

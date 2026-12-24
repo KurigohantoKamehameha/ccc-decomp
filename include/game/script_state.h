@@ -30,7 +30,7 @@ struct Script {
     void *tasks;
     char pad8C[0x4];
     float mtx[16];
-    int fD0;
+    int layer;
     Script *owner;
     char padD8[0x8];
 };

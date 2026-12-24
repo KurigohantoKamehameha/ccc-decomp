@@ -1,26 +1,26 @@
 #include "game/vec.h"
 #include "game/mob_layout.h"
 typedef union K { int i; struct { unsigned char r, g, b, a; } c; } K;
-typedef struct C { float f0; int f4; K f8; K fC; } C;
-typedef struct B { char p0[4]; int f4; int f8; char pC[4]; int f10; char p14[8]; C *f1C; char p20[0x78]; float f98; char p9C[0x18]; float fB4; char pB8[0xCC]; union { int i; struct { char p[3]; unsigned char on; } b; } f184; char p188[0x18]; Mat4 m1A0; } B;
+typedef struct C { float radius; int segments; K centerColor; K edgeColor; } C;
+typedef struct B { char p0[4]; int frame; int blend; char pC[4]; int priority; char p14[8]; C *data; char p20[0x78]; float baseScaleX; char p9C[0x18]; float baseScaleY; char pB8[0xCC]; union { int i; struct { char p[3]; unsigned char on; } b; } color; char p188[0x18]; Mat4 matrix; } B;
 
 void *memcpy(void *, const void *, unsigned int);
 void RenderTask_ApplyCamera(Mat4 *, B *);
 int Gfx_DrawCircleGradient(float, float, float, float, float, int, int, int, int, int, int, int);
 int RenderTask_DrawCircleGradient(MobLayout *a, B *b)
 {
-    C *c = b->f1C;
+    C *c = b->data;
     int r = 1;
-    if (b->f184.b.on) {
+    if (b->color.b.on) {
         Mat4 m;
         K k0, k1;
-        memcpy(&m, &b->m1A0, sizeof(Mat4));
+        memcpy(&m, &b->matrix, sizeof(Mat4));
         RenderTask_ApplyCamera(&m, b);
-        k0.i = c->f8.i;
-        k1.i = c->fC.i;
-        k0.c.a = c->f8.c.a * (float)b->f184.b.on / 255.0f;
-        k1.c.a = c->fC.c.a * (float)b->f184.b.on / 255.0f;
-        Gfx_DrawCircleGradient(m.m[12], m.m[13], b->f98, b->fB4, c->f0, c->f4, k0.i, k1.i, b->f8, b->f4, a->layer, b->f10);
+        k0.i = c->centerColor.i;
+        k1.i = c->edgeColor.i;
+        k0.c.a = c->centerColor.c.a * (float)b->color.b.on / 255.0f;
+        k1.c.a = c->edgeColor.c.a * (float)b->color.b.on / 255.0f;
+        Gfx_DrawCircleGradient(m.m[12], m.m[13], b->baseScaleX, b->baseScaleY, c->radius, c->segments, k0.i, k1.i, b->blend, b->frame, a->layer, b->priority);
     }
     return r;
 }

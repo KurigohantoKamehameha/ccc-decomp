@@ -1,7 +1,7 @@
 extern int g_EffectSystem;
 void EffectLists_Create(int);
 void Slot_StopById(int);
-void func_08947B3C(void);
+void EffectSystem_InitStub(void);
 void EffectSystem_CloseBattle(void);
 void EffectSystem_OpenBattle(void)
 {
@@ -12,5 +12,5 @@ void EffectSystem_OpenBattle(void)
         Slot_StopById(0);
         g_EffectSystem &= ~0x40;
     }
-    func_08947B3C();
+    EffectSystem_InitStub();
 }

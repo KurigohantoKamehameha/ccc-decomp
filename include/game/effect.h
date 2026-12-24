@@ -15,7 +15,7 @@ typedef struct Effect {
     unsigned char trackCount;
     char padD3[0x1];
     int tag;
-    void *camera;
+    void *lights;
     void *updateCallback;
     void *drawCallback;
     void *updateArg;

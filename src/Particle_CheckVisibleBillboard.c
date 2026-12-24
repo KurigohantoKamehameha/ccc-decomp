@@ -9,8 +9,8 @@ struct Mtx4 {
 struct Ctx {
     char pad00[0x40];
     unsigned char col[3];
-    unsigned char f43;
-    float f44;
+    unsigned char alpha;
+    float radius;
 };
 
 struct Ctx *ParticlePool_GetMatrix(short);
@@ -20,7 +20,7 @@ struct Mtx4 *EffectCamera_GetView(struct Mtx4 *);
 void Vfpu_Mat4Mul(struct Mtx4 *, struct Mtx4 *, struct Mtx4 *);
 void Emitter_ApplyDepthFade(struct Emitter *, unsigned char *, float);
 int EffectContext_IsOutsideView(float, float, float, float);
-void func_0894893C(struct Particle *, unsigned char *, float, float, float);
+void Particle_CheckVisibleStub(struct Particle *, unsigned char *, float, float, float);
 int Particle_CheckVisibleBillboard(struct Particle *a0, struct Emitter *a1, struct Mtx4 *a2, float *a3) {
     struct Ctx *ctx = ParticlePool_GetMatrix(a0->node);
     struct Mtx4 tmp;
@@ -33,15 +33,15 @@ int Particle_CheckVisibleBillboard(struct Particle *a0, struct Emitter *a1, stru
     m.t[2] = a2->t[2];
     Vfpu_Mat4Mul(&m, EffectCamera_GetView(&tmp), &m);
     if ((a1->flags & 0x40) || (a1->flags & 0x80)) {
-        Emitter_ApplyDepthFade(a1, &ctx->f43, a2->t[2]);
-        if (ctx->f43 == 0) {
+        Emitter_ApplyDepthFade(a1, &ctx->alpha, a2->t[2]);
+        if (ctx->alpha == 0) {
             return 0;
         }
     }
-    if (EffectContext_IsOutsideView(m.t[0], m.t[1], m.t[2], ctx->f44)) {
+    if (EffectContext_IsOutsideView(m.t[0], m.t[1], m.t[2], ctx->radius)) {
         return 0;
     }
-    if (a1->flags2 & 1) { float x = p.x; float y = p.y; float z = p.z; func_0894893C(a0, ctx->col, x, y, z); }
+    if (a1->flags2 & 1) { float x = p.x; float y = p.y; float z = p.z; Particle_CheckVisibleStub(a0, ctx->col, x, y, z); }
     if (a3) {
         *a3 = a2->t[2];
     }

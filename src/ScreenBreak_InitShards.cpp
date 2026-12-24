@@ -6,7 +6,7 @@ extern "C" {
 typedef struct Vtx { float u, v; int color; Vec3 pos; } Vtx;
 typedef struct Hex { Vtx v[8]; } Hex;
 typedef struct Work { Hex hex[126]; Mat44A m0[126]; Mat44A mat[126]; Vec3 pos[126]; Vec3 dir[126]; Vec3 rot[126]; Vec3 spin[126]; Vec3 scale[126]; unsigned char alpha[4][126]; unsigned char wait[126]; } Work;
-typedef struct Shatter { Work *w; int f4, f8; unsigned char fC, fD, fE, fF, f10, f11; } Shatter;
+typedef struct Shatter { Work *w; int flags, texture; unsigned char duration, holdFrames, frame, kind, totalFrames, noiseAlpha; } Shatter;
 typedef struct Corner { Vec3 v[6]; } Corner;
 extern Shatter g_ScreenBreak;
 extern Corner D_08A2B460;
@@ -87,9 +87,9 @@ void ScreenBreak_InitShards(void)
         for (j = 0; j < 11; j++) INIT_HEX(NEXT_B)
         pos.y += 32.0f;
     }
-    g_ScreenBreak.fD = 0;
-    g_ScreenBreak.fC = 30;
-    g_ScreenBreak.f11 = 255;
+    g_ScreenBreak.holdFrames = 0;
+    g_ScreenBreak.duration = 30;
+    g_ScreenBreak.noiseAlpha = 255;
 }
 #ifdef __cplusplus
 }

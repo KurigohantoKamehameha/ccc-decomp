@@ -8,7 +8,7 @@ int RenderTask_DrawMob(int a, RenderTask *s)
 {
   int r = 1;
   unsigned long new_var;
-  new_var = ((int)s->text);
+  new_var = ((int)s->data);
   if (s->frame != (-1))
   {
     if (1)

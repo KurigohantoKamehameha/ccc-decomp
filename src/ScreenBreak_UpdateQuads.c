@@ -15,7 +15,7 @@ typedef struct Pool {
     unsigned char b[126];
     unsigned char a[126];
 } Pool;
-typedef struct Fx { Pool *pool; signed char flags; char pad5[7]; unsigned char max; unsigned char cur; unsigned char step; char padF; unsigned char fade; unsigned char level; } Fx;
+typedef struct Fx { Pool *pool; signed char flags; char pad5[7]; unsigned char duration; unsigned char holdFrames; unsigned char frame; char kind; unsigned char totalFrames; unsigned char noiseAlpha; } Fx;
 extern Fx g_ScreenBreak;
 int Random_Next(void);
 void ScreenBreak_UpdateQuads(void)
@@ -24,24 +24,24 @@ void ScreenBreak_UpdateQuads(void)
     int n;
     int v;
     if (!(g_ScreenBreak.flags & 8)) {
-        g_ScreenBreak.level = Random_Next() & 0xFF;
+        g_ScreenBreak.noiseAlpha = Random_Next() & 0xFF;
     } else {
-        n = 20 - g_ScreenBreak.step;
+        n = 20 - g_ScreenBreak.frame;
         if (n < 1)
             n = 1;
-        v = g_ScreenBreak.level - g_ScreenBreak.level / n;
+        v = g_ScreenBreak.noiseAlpha - g_ScreenBreak.noiseAlpha / n;
         if (v < 0)
             v = 0;
-        g_ScreenBreak.level = v;
+        g_ScreenBreak.noiseAlpha = v;
     }
     for (i = 0; i < 126; i++) {
-        if (g_ScreenBreak.pool->a[i] < g_ScreenBreak.fade / 2) {
+        if (g_ScreenBreak.pool->a[i] < g_ScreenBreak.totalFrames / 2) {
             g_ScreenBreak.pool->r[i] -= 0x20;
             g_ScreenBreak.pool->g[i] -= 0x20;
             g_ScreenBreak.pool->b[i] -= 0x20;
         }
-        if (g_ScreenBreak.cur < g_ScreenBreak.step) {
-            v = g_ScreenBreak.pool->life[i] - g_ScreenBreak.pool->life[i] / (g_ScreenBreak.max - g_ScreenBreak.step);
+        if (g_ScreenBreak.holdFrames < g_ScreenBreak.frame) {
+            v = g_ScreenBreak.pool->life[i] - g_ScreenBreak.pool->life[i] / (g_ScreenBreak.duration - g_ScreenBreak.frame);
             if (v < 0)
                 v = 0;
             g_ScreenBreak.pool->life[i] = v;

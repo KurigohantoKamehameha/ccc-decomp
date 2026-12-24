@@ -1,5 +1,5 @@
 struct S1;
 struct S2;
-struct S1 { float f0; float f4; float f8; float fC; };
-struct S2 { float f0; float f4; float f8; float fC; };
-extern "C" S2* Mat4_ScaleRow0(S2* p0, S1* p1, float x0){ p0->f0 = (p1->f0 * x0); p0->f4 = (p1->f4 * x0); p0->f8 = (p1->f8 * x0); p0->fC = (p1->fC * x0); return p0; }
+struct S1 { float m00; float m01; float m02; float m03; };
+struct S2 { float m00; float m01; float m02; float m03; };
+extern "C" S2* Mat4_ScaleRow0(S2* p0, S1* p1, float x0){ p0->m00 = (p1->m00 * x0); p0->m01 = (p1->m01 * x0); p0->m02 = (p1->m02 * x0); p0->m03 = (p1->m03 * x0); return p0; }

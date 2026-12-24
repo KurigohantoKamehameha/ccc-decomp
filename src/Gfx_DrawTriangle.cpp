@@ -20,9 +20,9 @@ extern "C" int Gfx_DrawTriangle(TexColorVertex *src, int a, int b, int c, int la
         }
         cmd->dx = dx;
         cmd->dy = dy;
-        cmd->f18 = a;
-        cmd->f10 = b;
-        cmd->f14 = c;
+        cmd->blend = a;
+        cmd->flip = b;
+        cmd->texture = c;
         Gfx_FlipQuad(cmd->vertices, b);
         return 1;
     }

@@ -8,7 +8,7 @@ struct FloatKey *KeyAnim_AdvanceStep(struct KeyAnim *a, void *p1, unsigned char 
         struct FloatKey *k = KeyAnim_GetKey(p1, p2, a->key + 1);
         if (!(a->time < (float)k->frame)) {
             struct FloatKey *kcur = KeyAnim_GetKey(p1, p2, a->key);
-            if (kcur->jump >= 0 && kcur->f4 == 0 && kcur->f4 == g_EffectTag) {
+            if (kcur->jump >= 0 && kcur->tag == 0 && kcur->tag == g_EffectTag) {
                 struct FloatKey *k2 = KeyAnim_GetKey(p1, p2, kcur->jump);
                 a->time = (float)k2->frame;
                 a->key = kcur->jump;

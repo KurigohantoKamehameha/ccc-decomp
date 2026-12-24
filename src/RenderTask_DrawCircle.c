@@ -1,20 +1,20 @@
 #include "game/vec.h"
 #include "game/mob_layout.h"
-typedef struct C { float f0; int f4; } C;
-typedef struct B { char p0[4]; int f4; int f8; char pC[4]; int f10; char p14[8]; C *f1C; char p20[0x78]; float f98; char p9C[0x18]; float fB4; char pB8[0xCC]; union { int i; struct { char p[3]; unsigned char on; } b; } f184; char p188[0x18]; Mat4 m1A0; } B;
+typedef struct C { float radius; int segments; } C;
+typedef struct B { char p0[4]; int frame; int blend; char pC[4]; int priority; char p14[8]; C *data; char p20[0x78]; float baseScaleX; char p9C[0x18]; float baseScaleY; char pB8[0xCC]; union { int i; struct { char p[3]; unsigned char on; } b; } color; char p188[0x18]; Mat4 matrix; } B;
 
 void *memcpy(void *, const void *, unsigned int);
 void RenderTask_ApplyCamera(Mat4 *, B *);
 void Gfx_DrawCircle(float, float, float, float, float, int, int, int, int, int, int);
 int RenderTask_DrawCircle(MobLayout *a, B *b)
 {
-    C *c = b->f1C;
+    C *c = b->data;
     int r = 1;
-    if (b->f184.b.on) {
+    if (b->color.b.on) {
         Mat4 m;
-        memcpy(&m, &b->m1A0, sizeof(Mat4));
+        memcpy(&m, &b->matrix, sizeof(Mat4));
         RenderTask_ApplyCamera(&m, b);
-        Gfx_DrawCircle(m.m[12], m.m[13], b->f98, b->fB4, c->f0, c->f4, b->f184.i, b->f8, b->f4, a->layer, b->f10);
+        Gfx_DrawCircle(m.m[12], m.m[13], b->baseScaleX, b->baseScaleY, c->radius, c->segments, b->color.i, b->blend, b->frame, a->layer, b->priority);
     }
     return r;
 }

@@ -4,12 +4,12 @@ typedef struct Rec { unsigned short startTime, endTime, dataOffset; char p6; sig
 typedef struct Em { unsigned short particleLife, timeScaleRandom; float gravity; unsigned short kind, positionOffset, shapeOffset, directionOffset, rateOffset, textureOffset, scaleOffset, speedOffset, colorOffset, rotationOffset, forceOffset, offsetOffset; } Em;
 typedef struct O { Vec4 *depthFade; char *positionKeys, *shapeKeys, *directionKeys, *rateKeys, *textureKeys, *uvKeys, *uvKeys2, *scaleKeys, *speedKeys, *colorKeys, *rotationKeys, *forceKeys, *offsetKeys; char p38[0xC]; char positionAnim[0x14]; char shapeAnim[0x20]; char directionAnim[0x1C]; char rateAnim[0x10]; float gravity; int kind; int rotationOrder; float fadeInStart, fadeInRate, fadeOutEnd, fadeOutRate, fC0, startTime, endTime, time, lastSpawnTime; unsigned char firstUpdate : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; unsigned char c0 : 1, c1 : 2, c3 : 2, c5 : 3; short particleLife; short id; short parentEmitter; unsigned char index; signed char priority; char timeScaleRandom; char pdf[0xF4 - 0xDF]; int textureWrap, textureWrap2; } O;
 
-    Effect *EffectContext_GetEffect(void); int func_089560F8(char *); int func_08956100(char *); int func_08956108(char *); int func_089560BC(char *); unsigned func_089560B4(char *);
+    Effect *EffectContext_GetEffect(void); int TextureKeys_GetUvOffset(char *); int TextureKeys_GetUvOffset2(char *); int UvKeys_GetWrap(char *); int ShapeKeys_GetRotationOrder(char *); unsigned PositionKeys_GetAttachKind(char *);
     void EmitterPosAnim_Init(void *, char *); void EmitterShapeAnim_Init(void *, char *); void EmitterDirAnim_Init(void *, char *); void EmitterRateAnim_Init(void *, char *);
     float sqrtf(float);
 static __inline char *Off(char *b, int o) { char *r = 0; if (o) r = b + o; return r; }
 #define S(k, f) p = e->f ? base + e->f : 0; o->k = p;
-static __inline unsigned char Chk3(O *o) { return func_089560B4(o->positionKeys) >= 0xB && func_089560B4(o->positionKeys) < 0x10; }
+static __inline unsigned char Chk3(O *o) { return PositionKeys_GetAttachKind(o->positionKeys) >= 0xB && PositionKeys_GetAttachKind(o->positionKeys) < 0x10; }
 int Emitter_Setup(O *o, char *base, Rec *r, short id, unsigned char c, int fl)
 {
     Em *e;
@@ -17,7 +17,7 @@ int Emitter_Setup(O *o, char *base, Rec *r, short id, unsigned char c, int fl)
     int ret = 1;
     if (r->dataOffset) {
         e = (Em *)(base + r->dataOffset);
-        if (e->kind != 3 || EffectContext_GetEffect()->camera) {
+        if (e->kind != 3 || EffectContext_GetEffect()->lights) {
             o->startTime = r->startTime;
             o->endTime = r->endTime;
             o->lastSpawnTime = 0.0f;
@@ -42,16 +42,16 @@ int Emitter_Setup(O *o, char *base, Rec *r, short id, unsigned char c, int fl)
                 o->rotationKeys = Off(base, e->rotationOffset);
                 o->offsetKeys = Off(base, e->offsetOffset);
                 if (o->textureKeys) {
-                    p = 0; if (func_089560F8(o->textureKeys)) p = base + func_089560F8(o->textureKeys); o->uvKeys = p;
-                    p = 0; if (func_08956100(o->textureKeys)) p = base + func_08956100(o->textureKeys); o->uvKeys2 = p;
-                    o->textureWrap = o->uvKeys ? func_08956108(o->uvKeys) : 1;
-                    o->textureWrap2 = o->uvKeys2 ? func_08956108(o->uvKeys2) : 1;
+                    p = 0; if (TextureKeys_GetUvOffset(o->textureKeys)) p = base + TextureKeys_GetUvOffset(o->textureKeys); o->uvKeys = p;
+                    p = 0; if (TextureKeys_GetUvOffset2(o->textureKeys)) p = base + TextureKeys_GetUvOffset2(o->textureKeys); o->uvKeys2 = p;
+                    o->textureWrap = o->uvKeys ? UvKeys_GetWrap(o->uvKeys) : 1;
+                    o->textureWrap2 = o->uvKeys2 ? UvKeys_GetWrap(o->uvKeys2) : 1;
                 } else {
                     o->textureWrap = ret;
                     o->textureWrap2 = ret;
                 }
             }
-            o->rotationOrder = func_089560BC(o->shapeKeys);
+            o->rotationOrder = ShapeKeys_GetRotationOrder(o->shapeKeys);
             EmitterPosAnim_Init(o->positionAnim, o->positionKeys);
             EmitterShapeAnim_Init(o->shapeAnim, o->shapeKeys);
             EmitterDirAnim_Init(o->directionAnim, o->directionKeys);

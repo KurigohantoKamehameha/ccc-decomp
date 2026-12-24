@@ -27,7 +27,7 @@ Script *Script_Init(Script *s)
     s->file = 0;
     Vfpu_Mat4Identity(identity);
     memcpy(mtx, identity, 0x40);
-    s->fD0 = 0;
+    s->layer = 0;
     memset(s->regs, 0, 0x28);
     return s;
 }

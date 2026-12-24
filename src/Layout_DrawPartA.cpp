@@ -4,7 +4,7 @@
 
 struct Frame { int id; float x, y; };
 struct Ext { int f0, f4, f8; float sx, sy; int f14[6]; int tint; unsigned int flags; };
-struct Entry { unsigned int flags; int tex; int a, b; int pri; int parent; int f18; int *anim; int f20; int f24; int frame; int f2C[3]; float vx; int p3C[7]; float vy; int p5C[7]; float vz; char p7C[0x124]; Mat44A mtx; };
+struct Entry { unsigned int flags; int tex; int a, b; int pri; int parent; int f18; int *anim; int f20; int childOffsetY; int frame; int f2C[3]; float vx; int p3C[7]; float vy; int p5C[7]; float vz; char p7C[0x124]; Mat44A mtx; };
 struct Obj { char p0[0x50]; Ext *ext; char p54[0x34]; Entry *list; char p8C[0x44]; int layer; };
 struct Cam { float scale; float f4[3]; float x, y; };
 struct ImgC { char p[0x14]; unsigned int flags; };
@@ -67,7 +67,7 @@ int Layout_DrawPartA(Obj *o, Entry *e, int color, int no, float x, float y)
             int i;
             Vfpu_Mat4Identity(&r);
             t.x = 0.0f;
-            t.y = fr->y + (float)par->f24;
+            t.y = fr->y + (float)par->childOffsetY;
             t.z = 0.0f;
             t.w = 1.0f;
             func_08998CAC(&r, &r, &t);

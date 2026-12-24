@@ -3,24 +3,24 @@
 
 struct Entry88 {
     char pad0[0xC];
-    int f0C;
-    int f10;
+    int flip;
+    int priority;
     char pad14[0x170];
     union {
-        int f184;
+        int color;
         struct {
             unsigned char r, g, b, a;
         } c;
     } u;
     char pad188[0x48];
-    float f1D0;
-    float f1D4;
+    float matrixX;
+    float matrixY;
     char pad1D8[8];
 };
 
 struct LayoutRes {
     char pad0[0x88];
-    Entry88 *f88;
+    Entry88 *parts;
 };
 
 extern "C" {
@@ -33,7 +33,7 @@ void Gfx_DrawSprite(float, float, float, float, float, int, int, int, int, int, 
 extern "C" int RenderTask_DrawPortrait(void *a0, RenderTask *info) {
     if (info->frame != -1) {
         LayoutRes *res = LayoutRes_Get(0x20, 1);
-        Entry88 *e = &res->f88[((int)info->font)];
+        Entry88 *e = &res->parts[((int)info->param)];
         if (e->u.c.a) {
             int hi = info->frame >> 16;
             int lo = info->frame & 0xFFFF;
@@ -56,16 +56,16 @@ extern "C" int RenderTask_DrawPortrait(void *a0, RenderTask *info) {
             TexRef *img = TexBank_GetImage(bg << 16);
             if (img) {
                 if (g_NamePlateLayer < 0)
-                    Gfx_DrawSprite(e->f1D0 + (float)img->halfWidth, e->f1D4 + (float)img->halfHeight, 1.0f, 1.0f, 0.0f, e->u.f184, info->f8, e->f0C, bg << 16, 0, e->f10 + 5);
+                    Gfx_DrawSprite(e->matrixX + (float)img->halfWidth, e->matrixY + (float)img->halfHeight, 1.0f, 1.0f, 0.0f, e->u.color, info->blend, e->flip, bg << 16, 0, e->priority + 5);
                 else
-                    Gfx_DrawSprite(e->f1D0 + (float)img->halfWidth, e->f1D4 + (float)img->halfHeight, 1.0f, 1.0f, 0.0f, e->u.f184, info->f8, e->f0C, bg << 16, g_NamePlateLayer, e->f10 + 5);
+                    Gfx_DrawSprite(e->matrixX + (float)img->halfWidth, e->matrixY + (float)img->halfHeight, 1.0f, 1.0f, 0.0f, e->u.color, info->blend, e->flip, bg << 16, g_NamePlateLayer, e->priority + 5);
             }
             img = TexBank_GetImage((hi << 16) | lo);
             if (img) {
                 if (g_NamePlateLayer < 0)
-                    Gfx_DrawSprite(e->f1D0 + (float)img->halfWidth, e->f1D4 + (float)img->halfHeight, 1.0f, 1.0f, 0.0f, e->u.f184, info->f8, e->f0C, (hi << 16) | lo, 0, e->f10 + 5);
+                    Gfx_DrawSprite(e->matrixX + (float)img->halfWidth, e->matrixY + (float)img->halfHeight, 1.0f, 1.0f, 0.0f, e->u.color, info->blend, e->flip, (hi << 16) | lo, 0, e->priority + 5);
                 else
-                    Gfx_DrawSprite(e->f1D0 + (float)img->halfWidth, e->f1D4 + (float)img->halfHeight, 1.0f, 1.0f, 0.0f, e->u.f184, info->f8, e->f0C, (hi << 16) | lo, g_NamePlateLayer, e->f10 + 5);
+                    Gfx_DrawSprite(e->matrixX + (float)img->halfWidth, e->matrixY + (float)img->halfHeight, 1.0f, 1.0f, 0.0f, e->u.color, info->blend, e->flip, (hi << 16) | lo, g_NamePlateLayer, e->priority + 5);
             }
         }
     }

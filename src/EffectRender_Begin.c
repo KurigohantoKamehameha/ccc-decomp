@@ -6,7 +6,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typ
 extern int g_EffectSavedGuState;
 extern int g_EffectSystem;
 int EffectContext_ClearCounters();
-int func_08948600();
+int EffectRender_BeginStub();
 int func_08996A84();
 int func_08997078();
 int sceGuAlphaFunc();
@@ -39,7 +39,7 @@ void EffectRender_Begin(void)
   func_08997078(1);
   sceGuTexOffset(0,0);
   if ((g_EffectSystem & 0x10) != 0) {
-    func_08948600();
+    EffectRender_BeginStub();
   }
   return;
 }

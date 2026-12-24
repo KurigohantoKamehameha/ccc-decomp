@@ -2,7 +2,7 @@
 #include "game/particle.h"
 #include "game/emitter.h"
 typedef struct Cam { char pad[0x90]; short flags; char pad92[0x120 - 0x92]; float sx, sy; } Cam;
-typedef struct Img { char pad[0x40]; int f40; } Img;
+typedef struct Img { char pad[0x40]; int color; } Img;
 extern unsigned char g_EffectTexCount;
 extern void EffectPack_BindTexture(void *, int, int, int);
 extern int KeyAnim_IsFlag4(void *);
@@ -33,5 +33,5 @@ void Particle_DrawTrail(Particle *s, Emitter *c, void *dst)
         v.x *= EffectContext_GetEffect()->sx;
         v.y *= EffectContext_GetEffect()->sy;
     }
-    Trail_Draw(s->model, (int)v.z, img, n, &img->f40, v.y, v.x);
+    Trail_Draw(s->model, (int)v.z, img, n, &img->color, v.y, v.x);
 }

@@ -6,10 +6,10 @@ extern "C" {
 
 
 void KeyAnim_Clear(ColorKeyAnim *);
-float func_08956188(void *);
-float func_08956190(void *);
-float func_08956198(void *);
-float func_089561A0(void *);
+float ColorKeys_GetRandomR(void *);
+float ColorKeys_GetRandomG(void *);
+float ColorKeys_GetRandomB(void *);
+float ColorKeys_GetRandomA(void *);
 ColorKey *KeyAnim_GetKey(void *, int, int);
 float Random_FloatHalf(void);
 void KeyAnim_CheckKeys(ColorKeyAnim *, void *, int);
@@ -18,15 +18,15 @@ void ColorAnim_Init(ColorKeyAnim *o, void *t) {
     float r, g, b, a;
     ColorKey *k;
     KeyAnim_Clear(o);
-    r = func_08956188(t);
-    g = func_08956190(t);
-    b = func_08956198(t);
-    a = func_089561A0(t);
+    r = ColorKeys_GetRandomR(t);
+    g = ColorKeys_GetRandomG(t);
+    b = ColorKeys_GetRandomB(t);
+    a = ColorKeys_GetRandomA(t);
     r = Clamp(r); g = Clamp(g); b = Clamp(b); a = Clamp(a);
     if (t) {
         k = KeyAnim_GetKey(t, 0x10, 0);
-        if (func_08956188(t) != 0.0f || func_08956190(t) != 0.0f || func_08956198(t) != 0.0f || func_089561A0(t) != 0.0f) {
-            if (func_08956188(t) != 0.0f && func_08956190(t) < 0.0f && func_08956198(t) < 0.0f) {
+        if (ColorKeys_GetRandomR(t) != 0.0f || ColorKeys_GetRandomG(t) != 0.0f || ColorKeys_GetRandomB(t) != 0.0f || ColorKeys_GetRandomA(t) != 0.0f) {
+            if (ColorKeys_GetRandomR(t) != 0.0f && ColorKeys_GetRandomG(t) < 0.0f && ColorKeys_GetRandomB(t) < 0.0f) {
                 o->r = o->g = o->b = 1.0f - Random_FloatHalf() * r;
             } else {
                 o->r = 1.0f - Random_FloatHalf() * r;

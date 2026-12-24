@@ -8,9 +8,9 @@ extern "C" {
 typedef struct Head { short flags; int n; } Head;
 typedef struct Entry { int id; Head *head; } Entry;
 typedef struct Pack { void *p0; int id; int n; Entry *items; } Pack;
-typedef struct Part { int flags; char p4[0x24]; int f28, f2C; char p30[0x154]; int f184; char p188[0x58]; } Part;
+typedef struct Part { int flags; char p4[0x24]; int imageIndex, drawOrder; char p30[0x154]; int color; char p188[0x58]; } Part;
 
-typedef struct Key { int f0; float x, y, sx, sy, rx, ry, rz; int f20, f24, f28, f2C, flags; } Key;
+typedef struct Key { int time; float x, y, sx, sy, rx, ry, rz; int drawOrder, imageIndex, color, f2C, flags; } Key;
 
 Pack *ResTable_Get(int);
 Entry *ResTable_GetItem(int, int);
@@ -22,7 +22,7 @@ void sceVfpuMatrix4RotY(Mat44A *, const Mat44A *, float);
 void sceVfpuMatrix4RotZ(Mat44A *, const Mat44A *, float);
 void func_08998CAC(Mat44A *, const Mat44A *, const Vec4A *);
 void *memcpy(void *, const void *, unsigned int);
-static inline void Apply4(Mob *o, Part *p, Key *k, Head *h, int i, int t) { if (Mob_SampleTrack(o, &k[i], h, i, t, 0)) { p->f28 = ((Key *)o->keys)[i].f24; p->f2C = ((Key *)o->keys)[i].f20; p->f184 = ((Key *)o->keys)[i].f28; } }
+static inline void Apply4(Mob *o, Part *p, Key *k, Head *h, int i, int t) { if (Mob_SampleTrack(o, &k[i], h, i, t, 0)) { p->imageIndex = ((Key *)o->keys)[i].imageIndex; p->drawOrder = ((Key *)o->keys)[i].drawOrder; p->color = ((Key *)o->keys)[i].color; } }
 Entry *Mob_StartAnim(Mob *o, int pack, int id, int frame) {
     Script *m = o->layout;
     Entry *e = 0;

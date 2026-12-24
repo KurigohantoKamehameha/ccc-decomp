@@ -4,9 +4,9 @@
 typedef struct Joint { char pad[0x134]; Vec3 rot; } Joint;
 
 Effect *EffectContext_GetEffect(void);
-int func_089560C8(void *);
-int func_089560D4(void *);
-int func_089560B4(void *);
+int ShapeKeys_GetShape(void *);
+int ShapeKeys_IsAttachRotated(void *);
+int PositionKeys_GetAttachKind(void *);
 float Random_Float01(void);
 void Random_VecOnSphere(Mat4A *, float);
 void Random_VecInBox(Mat4A *, float *);
@@ -19,7 +19,7 @@ void Emitter_GetSpawnOffset(Emitter *n, Mat4A *out, Joint *j, float *val, Mat4A 
 {
     Effect *c = EffectContext_GetEffect();
     int id;
-    switch (func_089560C8(n->shapeKeys)) {
+    switch (ShapeKeys_GetShape(n->shapeKeys)) {
     case 0:
         Random_VecOnSphere(out, Random_Float01() * *val);
         break;
@@ -36,8 +36,8 @@ void Emitter_GetSpawnOffset(Emitter *n, Mat4A *out, Joint *j, float *val, Mat4A 
         Random_VecInSphere(out, val);
         break;
     }
-    if (func_089560D4(n->shapeKeys)) {
-        id = func_089560B4(n->positionKeys);
+    if (ShapeKeys_IsAttachRotated(n->shapeKeys)) {
+        id = PositionKeys_GetAttachKind(n->positionKeys);
         switch (id) {
         case 6:
             if (j) {

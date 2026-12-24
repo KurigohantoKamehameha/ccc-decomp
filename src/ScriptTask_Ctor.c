@@ -14,13 +14,13 @@ ScriptTask *ScriptTask_Ctor(ScriptTask *m, int count, int nscr, int ntask)
     int j;
     List_Init(m, 0);
     m->vtable = ScriptTask_vtable;
-    Script_Init(m->f50);
+    Script_Init(m->script);
     ListLink_Init(m->link);
-    m->f48 = 0x100;
+    m->id = 0x100;
     m->scriptCount = nscr;
     m->scripts = __vec_new(0, nscr, sizeof(Scr), Script_Init);
     for (i = 0; i < m->scriptCount; i++) {
-        ((Scr *)m->scripts)[i].parent = m->f50;
+        ((Scr *)m->scripts)[i].parent = m->script;
         ((Scr *)m->scripts)[i].owner = m->owner;
     }
     m->varCount = count;

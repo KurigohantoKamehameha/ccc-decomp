@@ -1,7 +1,7 @@
 #include "game/game_camera.h"
 
 struct S2;
-struct S2 { float f0; };
+struct S2 { float nearPlane; };
 
 extern "C" GameCamera* g_Camera;
-extern "C" float EffectCamera_LoadNear(S2* p0){ if (!(g_Camera == 0)) { p0->f0 = g_Camera->camera.zNear; } return p0->f0; }
+extern "C" float EffectCamera_LoadNear(S2* p0){ if (!(g_Camera == 0)) { p0->nearPlane = g_Camera->camera.zNear; } return p0->nearPlane; }

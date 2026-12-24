@@ -1,82 +1,82 @@
 struct Entry88 {
-    int f00;
+    int flags;
     char pad04[0x20];
-    int f24;
+    int childOffsetY;
     char pad28[0x1B8];
 };
 struct Entry50 {
-    int f00;
-    float f04;
-    float f08;
-    float f0C;
-    float f10;
-    float f14;
-    float f18;
-    float f1C;
+    int time;
+    float x;
+    float y;
+    float scaleX;
+    float scaleY;
+    float rotX;
+    float rotY;
+    float rotZ;
     char pad20[0x10];
-    int f30;
+    int flags;
 };
 struct Obj3D1 {
     char pad0[0x50];
-    struct Entry50 *f50;
+    struct Entry50 *keys;
     char pad54[0x34];
-    struct Entry88 *f88;
+    struct Entry88 *parts;
 };
 struct Sub3D1 {
-    int f00;
+    int flags;
     char pad04[0x10];
-    int f14;
+    int parent;
     int f18;
-    float *f1C;
+    float *images;
     char pad20[0x24];
-    float f44;
+    float offsetX;
     char pad48[0x1C];
-    float f64;
+    float offsetY;
     char pad68[0x3C];
-    unsigned int fA4;
+    unsigned int scaleXFlags;
     char padA8[0x18];
-    unsigned int fC0;
+    unsigned int scaleYFlags;
     char padC4[0x34];
-    unsigned int fF8;
+    unsigned int rotXFlags;
     char padFC[0x18];
-    unsigned int f114;
+    unsigned int rotYFlags;
     char pad118[0x18];
-    unsigned int f130;
+    unsigned int rotZFlags;
 };
 int Layout_GetPartOffset(struct Obj3D1 *a0, int a1, struct Sub3D1 *a2, float *a3, float *t0, float *t1) {
-    float *t2 = a2->f1C;
-    struct Entry50 *f50 = a0->f50;
+    float *t2 = a2->images;
+    struct Entry50 *f50 = a0->keys;
     int flag = 0;
-    if (a2->f14 != -1) {
-        a3[1] += (float)a0->f88[a2->f14].f24;
-        flag = a0->f88[a2->f14].f00 & 0x100;
+    if (a2->parent != -1) {
+        a3[1] += (float)a0->parts[a2->parent].childOffsetY;
+        flag = a0->parts[a2->parent].flags & 0x100;
     }
     if (f50) {
         struct Entry50 *p = &f50[a1];
-        if (((p->f30 & 0x10000) | flag) || (a2->f00 & 0x200)) {
-            if (p->f14 != 0.0f) {
-                t1[0] += p->f14;
-                a2->fF8 |= 0x80000000;
+        if (((p->flags & 0x10000) | flag) || (a2->flags & 0x200)) {
+            if (p->rotX != 0.0f) {
+                t1[0] += p->rotX;
+                a2->rotXFlags |= 0x80000000;
             }
-            if (p->f18 != 0.0f) {
-                t1[1] += p->f18;
-                a2->f114 |= 0x80000000;
+            if (p->rotY != 0.0f) {
+                t1[1] += p->rotY;
+                a2->rotYFlags |= 0x80000000;
             }
-            if (p->f1C != 0.0f) {
-                t1[2] += p->f1C;
-                a2->f130 |= 0x80000000;
+            if (p->rotZ != 0.0f) {
+                t1[2] += p->rotZ;
+                a2->rotZFlags |= 0x80000000;
             }
-            a3[0] += p->f04;
-            a3[1] += p->f08;
-            if (a2->f00 & 0x2000) {
-                a3[0] += a2->f44;
-                a3[1] += a2->f64;
+            a3[0] += p->x;
+            a3[1] += p->y;
+            if (a2->flags & 0x2000) {
+                a3[0] += a2->offsetX;
+                a3[1] += a2->offsetY;
             }
-            t0[0] += p->f0C;
-            t0[1] += p->f10;
-            a2->fA4 |= 0x80000000;
-            a2->fC0 |= 0x80000000;
-            p->f30 &= ~0x10000;
+            t0[0] += p->scaleX;
+            t0[1] += p->scaleY;
+            a2->scaleXFlags |= 0x80000000;
+            a2->scaleYFlags |= 0x80000000;
+            p->flags &= ~0x10000;
             flag = 1;
         }
     } else {
@@ -84,7 +84,7 @@ int Layout_GetPartOffset(struct Obj3D1 *a0, int a1, struct Sub3D1 *a2, float *a3
     }
     if (*t2 != 0.0f) {
         t1[2] += *t2;
-        a2->f130 |= 0x80000000;
+        a2->rotZFlags |= 0x80000000;
     }
     return flag;
 }

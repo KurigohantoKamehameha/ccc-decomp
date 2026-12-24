@@ -7,32 +7,32 @@ void KeyAnim_Clear(RotKeyAnim *);
 VecKey *KeyAnim_GetKey(int, int, void *);
 void KeyAnim_CheckKeys(RotKeyAnim *, int, int);
 float Random_FloatSigned(void);
-int func_08956144(int);
-int func_08956150(int);
-float func_0895615C(int);
-float func_08956168(int);
-float func_08956174(int);
+int RotationKeys_GetMode(int);
+int RotationKeys_HasRandomScale(int);
+float RotationKeys_GetRandomX(int);
+float RotationKeys_GetRandomY(int);
+float RotationKeys_GetRandomZ(int);
 void RotAnim_Init(RotKeyAnim *o, int e)
 {
     VecKey *k;
     KeyAnim_Clear(o);
     if (!e) return;
     k = KeyAnim_GetKey(e, 0x14, 0);
-    switch (func_08956144(e)) {
+    switch (RotationKeys_GetMode(e)) {
     case 0:
         o->velocity.x = 0.0f;
         o->velocity.y = 0.0f;
-        o->velocity.z = Random_FloatSigned() * func_08956174(e);
+        o->velocity.z = Random_FloatSigned() * RotationKeys_GetRandomZ(e);
         break;
     case 2:
-        o->velocity.x = Random_FloatSigned() * func_0895615C(e);
+        o->velocity.x = Random_FloatSigned() * RotationKeys_GetRandomX(e);
         o->velocity.y = 0.0f;
-        o->velocity.z = Random_FloatSigned() * func_08956174(e);
+        o->velocity.z = Random_FloatSigned() * RotationKeys_GetRandomZ(e);
         break;
     default:
-        o->velocity.x = Random_FloatSigned() * func_0895615C(e);
-        o->velocity.y = Random_FloatSigned() * func_08956168(e);
-        o->velocity.z = Random_FloatSigned() * func_08956174(e);
+        o->velocity.x = Random_FloatSigned() * RotationKeys_GetRandomX(e);
+        o->velocity.y = Random_FloatSigned() * RotationKeys_GetRandomY(e);
+        o->velocity.z = Random_FloatSigned() * RotationKeys_GetRandomZ(e);
         break;
     }
     o->angles = k->value;
@@ -40,7 +40,7 @@ void RotAnim_Init(RotKeyAnim *o, int e)
         Vfpu_Vec3Add(&o->angles, &o->angles, &o->velocity);
         o->flags |= 8;
     }
-    if (func_08956150(e)) {
+    if (RotationKeys_HasRandomScale(e)) {
         o->scale = Random_FloatSigned();
         Vfpu_Vec3Scale(&o->angles, &o->angles, o->scale);
     } else {

@@ -1,7 +1,7 @@
 #include "game/particle.h"
 
 struct Inner { char pad[0xD5]; char flags2; };
-struct Arg1 { struct Inner *f0; };
+struct Arg1 { struct Inner *emitter; };
 struct S1 { char pad[6]; short first; short next; unsigned short count; };
 
 int ParticlePool_New(struct Arg1 *);
@@ -19,7 +19,7 @@ void ParticleList_Spawn(struct S1 *s1, struct Arg1 *s0) {
         s1->next = id;
     }
     s1->count++;
-    if (s0->f0) {
-        s0->f0->flags2 |= 0x20;
+    if (s0->emitter) {
+        s0->emitter->flags2 |= 0x20;
     }
 }

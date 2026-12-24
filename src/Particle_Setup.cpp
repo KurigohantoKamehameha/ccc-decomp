@@ -3,7 +3,7 @@
 struct E { char p[20]; int textureKeys; char q[8]; int scaleKeys, speedKeys, colorKeys; char *rotationKeys; int forceKeys, offsetKeys; char r[168 - 56]; int kind; char s[192 - 172]; float fC0; char t[213 - 196]; signed char flags2; unsigned short particleLife; char u[222 - 216]; unsigned char timeScaleRandom; };
 struct P { E *emitter; Vec3 origin, position, velocity; float time; short parent; unsigned char index; };
 struct A { char p[128]; float quaternion[4]; Vec3 origin, position; char r[12]; Vec3 velocity; int textureAnim[11], scaleAnim[8], speedAnim[4], rotationAnim[9], colorAnim[12], forceAnim[8], offsetAnim[7]; float time, timeScale, life, fallSpeed; float spawnTimes[32]; union { struct { signed char state, flags; }; short both; }; char s[4]; short parent; int f244; };
-extern "C" { float Random_FloatSigned(void); void sceVfpuMemset(void *, int, int); void TextureAnim_Init(void *, int); void ScaleAnim_Init(void *, int, int); void SpeedAnim_Init(void *, int); void ColorAnim_Init(void *, int); void ForceAnim_Init(void *, int); void RotAnim_Init(void *, char *); void OffsetAnim_Init(void *, int); void Particle_InitModel(A *, E *); void Particle_InitBurst(A *, E *); void Particle_InitTrail(A *, E *); void Vfpu_Mat4Identity(Mat4A *); void sceVfpuMatrix4RotX(Mat4A *, Mat4A *, float); void sceVfpuMatrix4RotY(Mat4A *, Mat4A *, float); void sceVfpuMatrix4RotZ(Mat4A *, Mat4A *, float); void sceVfpuQuaternionFromMatrix(void *, Mat4A *); unsigned short func_08956144(char *); int func_08956138(char *); void Particle_UpdateRotation(A *, int, int); }
+extern "C" { float Random_FloatSigned(void); void sceVfpuMemset(void *, int, int); void TextureAnim_Init(void *, int); void ScaleAnim_Init(void *, int, int); void SpeedAnim_Init(void *, int); void ColorAnim_Init(void *, int); void ForceAnim_Init(void *, int); void RotAnim_Init(void *, char *); void OffsetAnim_Init(void *, int); void Particle_InitModel(A *, E *); void Particle_InitBurst(A *, E *); void Particle_InitTrail(A *, E *); void Vfpu_Mat4Identity(Mat4A *); void sceVfpuMatrix4RotX(Mat4A *, Mat4A *, float); void sceVfpuMatrix4RotY(Mat4A *, Mat4A *, float); void sceVfpuMatrix4RotZ(Mat4A *, Mat4A *, float); void sceVfpuQuaternionFromMatrix(void *, Mat4A *); unsigned short RotationKeys_GetMode(char *); int func_08956138(char *); void Particle_UpdateRotation(A *, int, int); }
 extern "C" bool Particle_Setup(A *o, P *p)
 {
     E *e = p->emitter;
@@ -51,7 +51,7 @@ extern "C" bool Particle_Setup(A *o, P *p)
     sceVfpuMatrix4RotY(&m, &m, o->velocity.y);
     sceVfpuMatrix4RotZ(&m, &m, o->velocity.z);
     sceVfpuQuaternionFromMatrix(o->quaternion, &m);
-    int n = e->kind == 1 ? 4 : func_08956144(e->rotationKeys);
+    int n = e->kind == 1 ? 4 : RotationKeys_GetMode(e->rotationKeys);
     int r = func_08956138(e->rotationKeys);
     o->f244 = r;
     Particle_UpdateRotation(o, n, r);

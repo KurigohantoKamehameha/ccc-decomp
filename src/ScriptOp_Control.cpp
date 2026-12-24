@@ -66,7 +66,7 @@ extern "C" int *ScriptOp_Control(Script *s)
         if (s->flags & 4) {
             t->f50 |= 4;
             memcpy(t->fE0, s->mtx, 0x40);
-            t->f120 = s->fD0;
+            t->f120 = s->layer;
         }
         SKIP_STR(s->pc);
         break;

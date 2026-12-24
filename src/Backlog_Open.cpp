@@ -10,9 +10,9 @@ struct Log {
 
 struct Res {
     char pad00[0x780];
-    unsigned int f780;
+    unsigned int part4Flags;
     char pad784[0x1DC];
-    unsigned int f960;
+    unsigned int part5Flags;
 };
 
 struct Lay {
@@ -124,10 +124,10 @@ extern "C" void Backlog_Open(Backlog *s) {
     s->lineHeight = 16.0f;
     s->scrollOffset = 0.0f;
     if (s->scrollMax <= 9.0f) {
-        ((Lo *)s->mob)->lay->res->f780 |= 4;
+        ((Lo *)s->mob)->lay->res->part4Flags |= 4;
     } else {
-        ((Lo *)s->mob)->lay->res->f780 &= ~4;
+        ((Lo *)s->mob)->lay->res->part4Flags &= ~4;
     }
-    ((Lo *)s->mob)->lay->res->f960 |= 4;
+    ((Lo *)s->mob)->lay->res->part5Flags |= 4;
     PlaySe(0, false);
 }

@@ -6,8 +6,8 @@
 typedef struct GameFlow {
     int scene;
     int phase;
-    int sceneFactory;
-    int phaseFactory;
+    int onClose;
+    int onOpened;
     int loadScene;
     int loadPhase;
 } GameFlow;

@@ -4,17 +4,17 @@
 typedef struct MobPart {
     unsigned int flags;
     int frame;
-    int f8;
-    int fC;
+    int blend;
+    int flip;
     int priority;
     int parent;
     int f18;
     int *images;
-    int f20;
-    int f24;
-    int f28;
-    int f2C;
-    int f30;
+    int type;
+    int childOffsetY;
+    int imageIndex;
+    int drawOrder;
+    int link;
     float x;
     float baseX;
     char pad3C[0x8];

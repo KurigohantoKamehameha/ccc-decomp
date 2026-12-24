@@ -7,7 +7,7 @@ extern "C" {
 extern int D_08AEFE70;
 extern unsigned int D_08AEFE74;
 void EffectRender_ResetColor(void);
-int func_08956180(int);
+int ColorKeys_GetBlend(int);
 void sceGuBlendFunc(int, int, int, int, int);
 void EffectRender_ResetDepth(void);
 void EffectRender_ResetTexCount(void);
@@ -21,7 +21,7 @@ void Emitter_SetBlend(struct Emitter *a) {
         }
         D_08AEFE70 = a->kind;
     }
-    c = func_08956180(a->colorKeys);
+    c = ColorKeys_GetBlend(a->colorKeys);
     if (c != D_08AEFE74) {
         if (c == 0) {
             sceGuBlendFunc(0, 2, 3, 0, 0);

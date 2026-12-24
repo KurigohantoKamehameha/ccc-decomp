@@ -5,7 +5,7 @@ typedef struct Part { char name[0x20]; } Part;
 int strcmp(const char *a, const char *b);
 int Mob_FindPart(MobLayout *m, const char *name)
 {
-    Part *p = m->f64;
+    Part *p = m->partNames;
     int i;
     if (p == 0)
         return -1;

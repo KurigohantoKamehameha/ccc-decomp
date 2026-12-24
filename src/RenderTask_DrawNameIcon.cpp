@@ -1,6 +1,6 @@
 #include "game/vec.h"
 
-struct Part { int f00, f04, f08, f0C, f10; char pad14[0x170]; union { int color; unsigned char c[4]; }; char pad188[0x48]; float x, y; char pad1D8[8]; };
+struct Part { int flags, frame, blend, flip, priority; char pad14[0x170]; union { int color; unsigned char c[4]; }; char pad188[0x48]; float x, y; char pad1D8[8]; };
 struct LayoutRes { char pad00[0x88]; Part *parts; };
 struct Slot { char pad00[0x1C]; const char *name; int f20, part, iconPart; };
 struct Sprite { Vec2W pos; int f10[4]; int color; int prio; };
@@ -24,7 +24,7 @@ static inline void SetPrio(Sprite *s, int p) { s->prio = p; }
 int RenderTask_DrawNameIcon(LayoutRes *res, Slot *s) {
     const char *name = s->name;
     int r = 1;
-    if (!name || res->parts[s->part].f04 == -1) return r;
+    if (!name || res->parts[s->part].frame == -1) return r;
     {
         Part *p = &LayoutRes_Get(0x20, 1)->parts[s->iconPart];
         if (!p->c[3]) return r;
@@ -37,7 +37,7 @@ int RenderTask_DrawNameIcon(LayoutRes *res, Slot *s) {
             float x = p->x, y = p->y; pos.x = x; pos.y = y;
             if (!D_08AEFE10) {
                 D_08AEFE10 = r;
-                Surface_CtorWithImage(&D_08AEFE20, &pos, D_08A2A388, p->color, p->f10 + 1, true);
+                Surface_CtorWithImage(&D_08AEFE20, &pos, D_08A2A388, p->color, p->priority + 1, true);
                 __record_needed_destruction(D_08A2A37C);
             }
             D_08AEFE20.pos = pos;

@@ -1,7 +1,7 @@
 #include "game/mob_layout.h"
 #include "game/mob.h"
 #include "game/backlog.h"
-struct It { unsigned flags; char p[387]; unsigned char f187; char q[88]; };
+struct It { unsigned flags; char p[387]; unsigned char alpha; char q[88]; };
 
 struct Btn { int held; int pressed; };
 struct Pad { int f0, f4; Btn btn[12]; };
@@ -76,5 +76,5 @@ extern "C" void Backlog_Update(Backlog *s)
     Mob_UpdateParts(((MobLayout *)((Mob *)s->mob)->layout), 0, 0, 0);
     ScrollBar_Update(s->bar);
     It *it = &((It *)((MobLayout *)((Mob *)s->mob)->layout)->parts)[3];
-    if (it) ScrollBar_SetAlpha(s->bar, it->f187);
+    if (it) ScrollBar_SetAlpha(s->bar, it->alpha);
 }

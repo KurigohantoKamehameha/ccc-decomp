@@ -4,9 +4,9 @@
 #include "game/vec.h"
 
 typedef struct TextScroll {
-    int f0;
-    int f4;
-    int f8;
+    int align;
+    int fadeSpan;
+    int charDelay;
     int position;
     int wrap;
     int width;

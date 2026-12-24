@@ -1,7 +1,7 @@
 #include "game/vec.h"
 #include "game/emitter.h"
 typedef struct O { char p0[0x9C]; Vec3 pos; Vec3 previousPosition; Vec3 velocity; char pC0[0x118 - 0xC0]; float speed; char p11C[0x170 - 0x11C]; char forceAnim[0x14]; float forceStrength; char p188[0x1AC - 0x188]; float time; char p1B0[8]; float fallSpeed; char p1BC[0x23C - 0x1BC]; signed char state, flags; } O;
-float EffectTime_GetParticleStep(void); int KeyAnim_IsFlag4(void *); void Vfpu_Vec3Scale(Vec3 *, const Vec3 *, float); void sceVfpuMemset(void *, int, int); unsigned short func_089561B4(void *);
+float EffectTime_GetParticleStep(void); int KeyAnim_IsFlag4(void *); void Vfpu_Vec3Scale(Vec3 *, const Vec3 *, float); void sceVfpuMemset(void *, int, int); unsigned short ForceKeys_GetKind(void *);
 void Particle_GetForceWorld(O *, Vec3 *, float); void Particle_GetForceLocal(O *, Vec3 *, float); void Particle_GetForceRotated(O *, Vec3 *, float); void Vfpu_Vec3Add(Vec3 *, const Vec3 *, const Vec3 *); double fabs(double); double func_08994908(double, double);
 static __inline int Flip(Emitter *p) { return ((unsigned)(p->flags & 0x10)) >> 4; }
 void Particle_UpdateMove(O *o, Emitter *p)
@@ -25,7 +25,7 @@ void Particle_UpdateMove(O *o, Emitter *p)
         else
         sceVfpuMemset(&v, 0, sizeof(Vec3));
         if (r != 0.0f) {
-            switch (func_089561B4(p->forceKeys)) {
+            switch (ForceKeys_GetKind(p->forceKeys)) {
                 case 0:
                 Particle_GetForceWorld(o, &d, r);
                 break;

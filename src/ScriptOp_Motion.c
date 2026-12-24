@@ -2,24 +2,24 @@
 #include "game/protos.h"
 #include "game/script.h"
 #include "game/render_task.h"
-typedef struct { char p[0xC]; int fC; int f10; int f14; int f18; } Font;
+#include "game/text_scroll.h"
 
 int Script_VarIndex(Script *s, int a);
 int TextTask_GetPos(RenderTask *r);
-void TextTask_SetF4(RenderTask *r, int a);
-void TextTask_SetF8(RenderTask *r, int a);
+void TextTask_SetFadeSpan(RenderTask *r, int a);
+void TextTask_SetCharDelay(RenderTask *r, int a);
 void TextTask_SetPos(RenderTask *r, int a);
 void TextTask_SetWrap(RenderTask *r, int a);
-void TextTask_SetF0(RenderTask *r, int a);
-void func_0893BBE8(char *a, char *b);
-int func_0893BBF0(char *p);
-void func_0893BC84(Script *s, RenderTask *r, int a, int b, int c);
-void func_0893BCAC(Script *s, char *t, int a, int b);
+void TextTask_SetAlign(RenderTask *r, int a);
+void ScriptOp_Motion59Stub(char *a, char *b);
+int ScriptOp_Motion60Stub(char *p);
+void ScriptOp_Motion61Stub(Script *s, RenderTask *r, int a, int b, int c);
+void ScriptOp_Motion62Stub(Script *s, char *t, int a, int b);
 int RenderTask_GetMobId(RenderTask *r);
 void DialogBox_DrawFullScreenArrow(Script *s, RenderTask *r, float *x, float *y);
 void TextTask_SetSize(RenderTask *r, int a, int b);
 void ScreenFilter_Set(char *p);
-void func_0893BC7C(Script *s, RenderTask *r);
+void ScriptOp_Motion67Stub(Script *s, RenderTask *r);
 void DialogBox_SetOutline(int a);
 int *ScriptOp_Motion(Script *s)
 {
@@ -40,7 +40,7 @@ int *ScriptOp_Motion(Script *s)
         ((RenderTask *)s->owner->tasks)[i].type = x;
         {
             int off = s->pc[3];
-            ((RenderTask *)s->owner->tasks)[i].text = (s->base + off);
+            ((RenderTask *)s->owner->tasks)[i].data = (s->base + off);
         }
         s->pc += 4;
         break;
@@ -50,7 +50,7 @@ int *ScriptOp_Motion(Script *s)
         x = Script_Arg(s, s->pc[2]);
         y = Script_Arg(s, s->pc[3]);
         ((RenderTask *)s->owner->tasks)[i].type = x;
-        ((RenderTask *)s->owner->tasks)[i].font = (Font *)y;
+        ((RenderTask *)s->owner->tasks)[i].param = (TextScroll *)y;
         s->pc += 4;
         break;
     }
@@ -61,7 +61,7 @@ int *ScriptOp_Motion(Script *s)
         y = Script_Arg(s, s->pc[3]);
         v = Script_Arg(s, s->pc[4]);
         ((RenderTask *)s->owner->tasks)[i].type = x;
-        ((RenderTask *)s->owner->tasks)[i].font = (Font *)y;
+        ((RenderTask *)s->owner->tasks)[i].param = (TextScroll *)y;
         ((RenderTask *)s->owner->tasks)[i].f28 = v;
         s->pc += 5;
         break;
@@ -69,7 +69,7 @@ int *ScriptOp_Motion(Script *s)
     case 4: {
         int i = Script_Arg(s, s->pc[1]);
         x = Script_Arg(s, s->pc[2]);
-        ((RenderTask *)s->owner->tasks)[i].font = (Font *)x;
+        ((RenderTask *)s->owner->tasks)[i].param = (TextScroll *)x;
         s->pc += 3;
         break;
     }
@@ -91,7 +91,7 @@ int *ScriptOp_Motion(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         {
             int off = s->pc[2];
-            ((RenderTask *)s->owner->tasks)[i].font = (Font *)(s->base + off);
+            ((RenderTask *)s->owner->tasks)[i].param = (TextScroll *)(s->base + off);
         }
         s->pc += 3;
         break;
@@ -118,7 +118,7 @@ int *ScriptOp_Motion(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         {
             int off = s->pc[2];
-            ((RenderTask *)s->owner->tasks)[i].text = (s->base + off);
+            ((RenderTask *)s->owner->tasks)[i].data = (s->base + off);
         }
         s->pc += 3;
         break;
@@ -129,34 +129,34 @@ int *ScriptOp_Motion(Script *s)
         i = Script_Arg(s, *s->pc);
         {
             int off = *a;
-            ((RenderTask *)s->owner->tasks)[i].text = s->base + off;
+            ((RenderTask *)s->owner->tasks)[i].data = s->base + off;
         }
         s->pc += 1;
         break;
     }
     case 12: {
         int i = Script_Arg(s, s->pc[1]);
-        ((RenderTask *)s->owner->tasks)[i].text = 0;
+        ((RenderTask *)s->owner->tasks)[i].data = 0;
         s->pc += 2;
         break;
     }
     case 50: {
         int i = Script_Arg(s, s->pc[1]);
         int n;
-        Font *f;
+        TextScroll *f;
         ((RenderTask *)s->owner->tasks)[i].type = 9;
         {
             int off = s->pc[2];
-            ((RenderTask *)s->owner->tasks)[i].text = (s->base + off);
+            ((RenderTask *)s->owner->tasks)[i].data = (s->base + off);
         }
         {
             int off = s->pc[3];
-            ((RenderTask *)s->owner->tasks)[i].font = (Font *)(s->base + off);
+            ((RenderTask *)s->owner->tasks)[i].param = (TextScroll *)(s->base + off);
         }
-        f = ((RenderTask *)s->owner->tasks)[i].font;
+        f = ((RenderTask *)s->owner->tasks)[i].param;
         n = 0;
-        f->fC = 0;
-        Text_Parse(((RenderTask *)s->owner->tasks)[i].text, f->f14, f->f18, f->f10, -1, 0, &n, 0, 0, 0, 10);
+        f->position = 0;
+        Text_Parse(((RenderTask *)s->owner->tasks)[i].data, f->width, f->height, f->wrap, -1, 0, &n, 0, 0, 0, 10);
         s->res = n;
         s->res2 = n;
         s->pc += 4;
@@ -173,14 +173,14 @@ int *ScriptOp_Motion(Script *s)
     case 52: {
         int i = Script_Arg(s, s->pc[1]);
         x = Script_Arg(s, s->pc[2]);
-        TextTask_SetF4(&((RenderTask *)s->owner->tasks)[i], x);
+        TextTask_SetFadeSpan(&((RenderTask *)s->owner->tasks)[i], x);
         s->pc += 3;
         break;
     }
     case 53: {
         int i = Script_Arg(s, s->pc[1]);
         x = Script_Arg(s, s->pc[2]);
-        TextTask_SetF8(&((RenderTask *)s->owner->tasks)[i], x);
+        TextTask_SetCharDelay(&((RenderTask *)s->owner->tasks)[i], x);
         s->pc += 3;
         break;
     }
@@ -201,15 +201,15 @@ int *ScriptOp_Motion(Script *s)
     case 56: {
         int i = Script_Arg(s, s->pc[1]);
         int n;
-        Font *f;
+        TextScroll *f;
         {
             int off = s->pc[2];
-            ((RenderTask *)s->owner->tasks)[i].font = (Font *)(s->base + off);
+            ((RenderTask *)s->owner->tasks)[i].param = (TextScroll *)(s->base + off);
         }
-        f = ((RenderTask *)s->owner->tasks)[i].font;
+        f = ((RenderTask *)s->owner->tasks)[i].param;
         n = 0;
-        f->fC = 0;
-        Text_Parse(((RenderTask *)s->owner->tasks)[i].text, f->f14, f->f18, f->f10, -1, 0, &n, 0, 0, 0, 10);
+        f->position = 0;
+        Text_Parse(((RenderTask *)s->owner->tasks)[i].data, f->width, f->height, f->wrap, -1, 0, &n, 0, 0, 0, 10);
         s->res = n;
         s->res2 = n;
         s->pc += 3;
@@ -231,20 +231,20 @@ int *ScriptOp_Motion(Script *s)
     case 58: {
         int i = Script_Arg(s, s->pc[1]);
         x = Script_Arg(s, s->pc[2]);
-        TextTask_SetF0(&((RenderTask *)s->owner->tasks)[i], x);
+        TextTask_SetAlign(&((RenderTask *)s->owner->tasks)[i], x);
         s->pc += 3;
         break;
     }
     case 59:
         {
             int o1 = s->pc[1];
-            func_0893BBE8(s->base + o1, s->base + s->pc[2]);
+            ScriptOp_Motion59Stub(s->base + o1, s->base + s->pc[2]);
         }
         s->pc += 3;
         break;
     case 60: {
         int off = s->pc[1];
-        int r = func_0893BBF0(s->base + off);
+        int r = ScriptOp_Motion60Stub(s->base + off);
         s->res = r;
         s->res2 = r;
         s->pc += 2;
@@ -256,7 +256,7 @@ int *ScriptOp_Motion(Script *s)
         x = Script_Arg(s, s->pc[2]);
         y = Script_Arg(s, s->pc[3]);
         v = Script_Arg(s, s->pc[4]);
-        func_0893BC84(s, &((RenderTask *)s->owner->tasks)[i], x, y, v);
+        ScriptOp_Motion61Stub(s, &((RenderTask *)s->owner->tasks)[i], x, y, v);
         s->pc += 5;
         break;
     }
@@ -264,7 +264,7 @@ int *ScriptOp_Motion(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         x = Script_Arg(s, s->pc[2]);
         y = Script_Arg(s, s->pc[3]);
-        func_0893BCAC(s, ((RenderTask *)s->owner->tasks)[i].text, x, y);
+        ScriptOp_Motion62Stub(s, ((RenderTask *)s->owner->tasks)[i].data, x, y);
         s->pc += 4;
         break;
     }
@@ -304,21 +304,21 @@ int *ScriptOp_Motion(Script *s)
         break;
     case 67: {
         int i = Script_Arg(s, s->pc[1]);
-        func_0893BC7C(s, &((RenderTask *)s->owner->tasks)[i]);
+        ScriptOp_Motion67Stub(s, &((RenderTask *)s->owner->tasks)[i]);
         s->pc += 2;
         break;
     }
     case 68: {
         int i = Script_Arg(s, s->pc[1]);
         MessageSpeed_GetRates(&x, &y);
-        TextTask_SetF4(&((RenderTask *)s->owner->tasks)[i], x);
+        TextTask_SetFadeSpan(&((RenderTask *)s->owner->tasks)[i], x);
         s->pc += 2;
         break;
     }
     case 69: {
         int i = Script_Arg(s, s->pc[1]);
         MessageSpeed_GetRates(&x, &y);
-        TextTask_SetF8(&((RenderTask *)s->owner->tasks)[i], y);
+        TextTask_SetCharDelay(&((RenderTask *)s->owner->tasks)[i], y);
         s->pc += 2;
         break;
     }
@@ -326,17 +326,17 @@ int *ScriptOp_Motion(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         RenderTask *rows;
         RenderTask *r;
-        Font *f, *g;
+        TextScroll *f, *g;
         int *p;
         x = Script_Arg(s, s->pc[2]);
         rows = ((RenderTask *)s->owner->tasks);
         r = &rows[i];
-        f = r->font;
-        g = rows[x].font;
+        f = r->param;
+        g = rows[x].param;
         if (f && g) {
             int w1, w2;
-            Text_Parse(r->text, f->f14, f->f18, f->f10, -1, &w1, 0, 0, 0, 0, 10);
-            Text_Parse(((RenderTask *)s->owner->tasks)[x].text, g->f14, g->f18, g->f10, -1, &w2, 0, 0, 0, 0, 10);
+            Text_Parse(r->data, f->width, f->height, f->wrap, -1, &w1, 0, 0, 0, 0, 10);
+            Text_Parse(((RenderTask *)s->owner->tasks)[x].data, g->width, g->height, g->wrap, -1, &w2, 0, 0, 0, 0, 10);
             int b = w2 < w1;
             p = s->pc + 3;
             s->res2 = b ? (s->res = w1) : (s->res = w2);

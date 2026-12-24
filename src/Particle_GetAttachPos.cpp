@@ -9,7 +9,7 @@ typedef struct Node { char pad0[0x30]; float x, y, z; } Node;
 
 typedef struct Key { int f0; int name; char pad8[0xCD]; unsigned char b0 : 1, mode : 2, b3 : 5; } Key;
 Model *EffectContext_GetEffect(void);
-int func_089560B4(int);
+int PositionKeys_GetAttachKind(int);
 Particle *ParticlePool_Get(int);
 Node *ParticlePool_GetMatrixOrNull(int);
 void func_08998788(Vec3 *, float, float, float);
@@ -28,7 +28,7 @@ void Particle_GetAttachPos(Particle *o, Vec3 *out, Key *k, int unused, Model *m)
     if (!mode) { out->x = 0.0f; out->y = 0.0f; out->z = 0.0f; return; }
     md = EffectContext_GetEffect();
     v = m ? o->previousPosition : o->position;
-    id = func_089560B4(k->name);
+    id = PositionKeys_GetAttachKind(k->name);
     switch (id) {
     case 6: {
         Particle *q = ParticlePool_Get(o->parent);

@@ -18,13 +18,13 @@ void RenderTask_UpdateAll(MobLayout *);
 #define LERPC(k, A, B) c->cur.k = c->A.k + (c->B.k - c->A.k) / (float)total * c->time;
 #define LERP4(A, B) LERPC(r, A, B) LERPC(g, A, B) LERPC(b, A, B) LERPC(a, A, B)
 #define LINEAR(t, bit) { \
-    t->time += o->id; \
+    t->time += o->speed; \
     int total = t->duration << 8; \
     if (t->time >= total) { t->current = t->to; t->flags &= ~(bit); } \
     else t->current = t->from + (t->to - t->from) / (float)total * (float)t->time; \
     e->flags |= 2; }
 #define EASEIN(t, bit) { \
-    t->time += o->id; \
+    t->time += o->speed; \
     int time = t->time, total = t->duration << 8; \
     if (time >= total) { t->current = t->to; t->flags &= ~(bit); } \
     else { \
@@ -33,7 +33,7 @@ void RenderTask_UpdateAll(MobLayout *);
         t->current = t->from + (t->to - t->from) * (float)time / (float)total; } \
     e->flags |= 2; }
 #define EASEOUT(t, bit) { \
-    t->time += o->id; \
+    t->time += o->speed; \
     int time = t->time, total = t->duration << 8; \
     if (time >= total) { t->current = t->to; t->flags &= ~(bit); } \
     else { \
@@ -54,7 +54,7 @@ void RenderTask_UpdateAll(MobLayout *o) {
             if (bits & 1) switch (j) {
             case 0:
             case 3: {
-                c->time += o->id;
+                c->time += o->speed;
                 int total = c->dur << 8;
                 if (c->time < total) { LERP4(from, to) }
                 else if (j == 3) { RenderTask_Clear(e); continue; }
@@ -62,14 +62,14 @@ void RenderTask_UpdateAll(MobLayout *o) {
                 break;
             }
             case 1: {
-                c->time += o->id;
+                c->time += o->speed;
                 int total = c->dur << 8;
                 if (c->time < total) { LERP4(from, to) }
                 else { c->time = 0; c->cur.rgba = c->to.rgba; c->flags &= ~2; c->flags |= 4; }
                 break;
             }
             case 2: {
-                c->time += o->id;
+                c->time += o->speed;
                 int total = c->dur << 8;
                 if (c->time < total) { LERP4(to, from) }
                 else { c->time = 0; c->cur.rgba = c->from.rgba; c->flags &= ~4; c->flags |= 2; }
@@ -87,13 +87,13 @@ void RenderTask_UpdateAll(MobLayout *o) {
                 case 1: EASEIN(t, 2) break;
                 case 2: EASEOUT(t, 4) break;
                 case 3:
-                    t->current += t->offset * Fix(o->id);
+                    t->current += t->offset * Fix(o->speed);
                     if (t->current <= t->from) t->current += t->to - t->from;
                     if (t->current > t->to) t->current += t->from - t->to;
                     e->flags |= 2;
                     break;
                 case 5:
-                    t->current += t->offset * Fix(o->id);
+                    t->current += t->offset * Fix(o->speed);
                     e->flags |= 2;
                     break;
                 }
@@ -118,7 +118,7 @@ void RenderTask_UpdateAll(MobLayout *o) {
             for (j = 0; j < 4; j++) {
                 if (bits & 1) switch (j) {
                 case 0:
-                    t->current += t->from * Fix(o->id);
+                    t->current += t->from * Fix(o->speed);
                     t->current = Wrap(t->current);
                     e->flags |= 2;
                     break;
@@ -137,7 +137,7 @@ void RenderTask_UpdateAll(MobLayout *o) {
                 case 0:
                 case 1:
                 case 2: {
-                    float dt = (float)o->id / 256.0f;
+                    float dt = (float)o->speed / 256.0f;
                     w->current = w->amplitude * func_08988F74(w->angle * 0.017453292f);
                     w->angle += w->speed * dt;
                     w->amplitude -= dt * (w->amplitude - w->amplitude * w->damping);

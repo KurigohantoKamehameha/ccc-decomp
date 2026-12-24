@@ -18,10 +18,10 @@ IfModel_Close: IfModel_Trap
 MyRoom_Unload: func_088CDEE4
 EventRes_ReleaseAll: func_088DAA60
 EventRes_ReleaseById: func_088DAF94
-Particle_BuildMatrix: func_0894BEA4
-GameFlow_Update: func_08957828
-TitleScene_Destroy: func_08957C54
-Backlog_DestroyInstance: func_089580C0
+Particle_BuildMatrix: Particle_BuildMatrixTrap
+GameFlow_Update: GameFlow_UpdateTrap
+TitleScene_Destroy: TitleScene_DestroyTrap
+Backlog_DestroyInstance: Backlog_DestroyInstanceTrap
 FieldDialog_Destroy: func_08959A70
 GameOver_Destroy: func_0896B9F0
 LoadWait_Destroy: func_0896BD08

@@ -10,9 +10,9 @@ typedef struct GfxPolyCmd {
     struct GfxPolyCmd *next;
     float dx;
     float dy;
-    int f10;
-    int f14;
-    int f18;
+    int flip;
+    int texture;
+    int blend;
     TexColorVertex *vertices;
 } GfxPolyCmd;
 

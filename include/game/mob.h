@@ -13,8 +13,8 @@ typedef struct MobKey {
     float x, y;
     float scaleX, scaleY;
     float rotX, rotY, rotZ;
-    int f20;
-    int f24;
+    int drawOrder;
+    int imageIndex;
     LayoutColor color;
     int f2C;
     int flags;
@@ -37,7 +37,7 @@ typedef struct Mob {
     char pad34[0xC];
     Mat4 matrix;
     int color[16];
-    void *f0C0;
+    void *trackEnabled;
     char padC4[0xC];
 } Mob;
 

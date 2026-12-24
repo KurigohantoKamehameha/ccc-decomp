@@ -11,7 +11,7 @@ int Mob_CreateVars(MobLayout *o)
     if (o->vars == 0) return 0;
     memset(o->vars, 0, ((E *)o->owner)->f84 * 4);
     ((E *)o->owner)->f60 = o->vars;
-    for (i = 1; i < o->id; i++) {
+    for (i = 1; i < o->speed; i++) {
         ((E *)o->owner)[i].f60 = ((E *)o->owner)[0].f60;
     }
     return 1;

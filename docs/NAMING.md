@@ -46,13 +46,13 @@ match and still be wrong, so check what each file's struct is first.
 | B3 | 088E0000-08900000 | Engine: heaps, fonts, text, textures, camera, models | 420 | 327 | 747 | done: 12 / 153 / 423 left |
 | B4 | 08900000-0891A000 | Engine: files, pad, sound, movies, saves | 391 | 307 | 484 | done: 4 / 148 / 227 left |
 | B5 | 0891A000-0893AE00 | Script opcodes and script VM | 36 | 74 | 351 | done: 1 / 40 / 262 left |
-| B6 | 0893AE00-08959000 | Dialog box, 3D asset loaders, backlog | 581 | 327 | 768 | second pass in progress: 66 / 214 / 555 left |
+| B6 | 0893AE00-08959000 | Dialog box, 3D asset loaders, backlog | 581 | 327 | 768 | done: 2 / 213 / 34 left |
 | B7 | 08959000-0896DDD4 | Field and dungeon runtime, game flow | 479 | 208 | 558 | done: 57 / 113 / 413 left |
 | B8 | 0899EFF8-089A67AC | List and Task template instances | 336 | 234 | 131 | done: 20 / 79 / 128 left |
 | | | **Total** | **2646** | **1842** | **3992** | |
 
-The counts in range B are from the start of the work; Status gives what is left in the same three columns (in total 175 functions,
-922 files and 2563 field uses). What is left is there for a reason, and none of it blocks work on other packets:
+The counts in range B are from the start of the work; Status gives what is left in the same three columns (in total 111 functions,
+921 files and 2042 field uses). What is left is there for a reason, and none of it blocks work on other packets:
 
 - Functions still called `func_...` have no string, caller or data that proves what they do.
 - Private structs stay where inline methods, constructors, bit-fields or templates decide the match, where the shared type gives
@@ -65,7 +65,10 @@ Shared types from range B that range A can use too: `game_camera.h` (`g_Camera` 
 `color.h`, `key_anim.h`, `value_anims.h` and `screen_state.h`.
 
 Names corrected on the way, in case old notes still use them: a model's *textures* were called materials and its *materials* shapes; an
-effect's rotation and scale were swapped; and five lists in `EventRes` were named after the wrong kind of file.
+effect's rotation and scale were swapped; and five lists in `EventRes` were named after the wrong kind of file. Also swapped: an emitter's
+shape and direction keys (types and functions too) and an effect model's motion and UV animation. `Effect.camera` is now `lights`,
+`EffectPack` files and textures are now `textures` and `effects`, `RenderTask.text` and `.font` are `data` and `param`, and `GameFlow`'s
+`sceneFactory` and `phaseFactory` are `onClose` and `onOpened`.
 
 Range B skips the libraries (0896DDD4-0899EFF8). B8 is mostly copies of a few templates. The line between B3 and B4 is
 approximate: finish the file you are in.

@@ -11,7 +11,7 @@ int *ScriptOp_0C(Script *s)
         int a = pc[1];
         int b = pc[2];
         int c = pc[3];
-        g_GameState.f2C = 2;
+        g_GameState.nextState = 2;
         g_GameState.f30 = a;
         g_GameState.nextArea = b;
         g_GameState.entryPoint = c;

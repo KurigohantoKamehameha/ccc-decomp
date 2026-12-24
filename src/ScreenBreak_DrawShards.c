@@ -17,7 +17,7 @@ struct Global970 {
     char pad[3];
     void *tex;
     char pad2[5];
-    unsigned char f11;
+    unsigned char noiseAlpha;
 };
 extern struct Global970 g_ScreenBreak;
 int func_08996A84(void);
@@ -126,6 +126,6 @@ void ScreenBreak_DrawShards(void) {
     EffectCamera_GetProjection(&m3);
     sceGuSetMatrix(0, &m3);
     sceGuSetMatrix(1, EffectCamera_GetView(&m4));
-    EffectScreen_DrawNoise(g_ScreenBreak.f11);
+    EffectScreen_DrawNoise(g_ScreenBreak.noiseAlpha);
     sceGuSetAllStatus(st);
 }

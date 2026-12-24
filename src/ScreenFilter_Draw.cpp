@@ -4,8 +4,8 @@
 extern "C" {
 
 typedef struct {
-    int f00;
-    int f04;
+    int enabled;
+    int blend;
     unsigned int colors[12];
 } Obj;
 extern Obj g_ScreenFilter;
@@ -39,7 +39,7 @@ void ScreenFilter_Draw(Obj *a0) {
     if (!a0) {
         a0 = &g_ScreenFilter;
     }
-    if (!a0->f00) {
+    if (!a0->enabled) {
         return;
     }
     int s1 = func_08996A84();
@@ -52,7 +52,7 @@ void ScreenFilter_Draw(Obj *a0) {
     sceGuTexFunc(0, 1);
     func_08997078(1);
     sceGuTexWrap(1, 1);
-    switch (a0->f04 & 0xFF00) {
+    switch (a0->blend & 0xFF00) {
     case 0x100:
         sceGuBlendFunc(0, 2, 10, 0, 0xFFFFFFFF);
         break;

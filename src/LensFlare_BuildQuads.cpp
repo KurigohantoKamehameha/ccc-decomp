@@ -4,9 +4,9 @@
 extern "C" {
 struct Sub10 {
     char pad0[0xA];
-    unsigned short f0A;
-    unsigned short f0C;
-    unsigned short f0E;
+    unsigned short g;
+    unsigned short b;
+    unsigned short a;
 };
 struct Sub20 {
     float f00;
@@ -17,16 +17,16 @@ struct Sub20 {
 struct Obj4EF {
     int f00;
     int f04;
-    void *f08;
+    void *shapeKeys;
     char pad0C[0x1C];
-    void *f28;
+    void *colorKeys;
 };
 struct Quad {
     struct TexVertex v[4];
 };
 struct Global4EF {
     char pad0[0x38C];
-    float f38C;
+    float rotation;
 };
 extern struct Global4EF g_EffectWorkBuffer;
 void *KeyAnim_GetKey(void *, int, int);
@@ -43,17 +43,17 @@ void LensFlare_BuildQuads(struct Quad *a0, unsigned int *a1, int a2, struct Vec3
         struct Quad *q = a0;
         struct Vec3 *w = a3;
         do {
-            struct Sub10 *p10 = (struct Sub10 *)KeyAnim_GetKey(t0->f28, 0x10, i);
-            struct Sub20 *p20 = (struct Sub20 *)KeyAnim_GetKey(t0->f08, 0x20, i);
+            struct Sub10 *p10 = (struct Sub10 *)KeyAnim_GetKey(t0->colorKeys, 0x10, i);
+            struct Sub20 *p20 = (struct Sub20 *)KeyAnim_GetKey(t0->shapeKeys, 0x20, i);
             float hw = half * p20->w;
             float hh = half * p20->h;
             struct Mat4 m;
             unsigned int col;
             Vfpu_Mat4Identity(&m);
-            sceVfpuMatrix4RotZ(&m, &m, d->f38C);
-            col = (p10->f0A << 8) | p10->f0E;
-            col |= (p10->f0E << 24);
-            col |= (p10->f0C << 16);
+            sceVfpuMatrix4RotZ(&m, &m, d->rotation);
+            col = (p10->g << 8) | p10->a;
+            col |= (p10->a << 24);
+            col |= (p10->b << 16);
             *c = col;
             q->v[0].u = 0.0f;
             q->v[0].v = 0.0f;

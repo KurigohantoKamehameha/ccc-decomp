@@ -5,9 +5,9 @@
 extern "C" {
 typedef struct Head { short flags; int n, length; } Head;
 typedef struct Entry { int id; Head *head; } Entry;
-typedef struct Part { int flags; char p4[0x24]; int f28, f2C; char p30[0x154]; int f184; char p188[0x18]; Mat44A mat; } Part;
+typedef struct Part { int flags; char p4[0x24]; int imageIndex, drawOrder; char p30[0x154]; int color; char p188[0x18]; Mat44A mat; } Part;
 
-typedef struct Key { int f0; float x, y, sx, sy, rx, ry, rz; int f20, f24, f28, f2C, flags; } Key;
+typedef struct Key { int time; float x, y, sx, sy, rx, ry, rz; int drawOrder, imageIndex, color, f2C, flags; } Key;
 
 int Mob_SampleTrack(Mob *, Key *, Head *, int, int, int);
 void Vfpu_Mat4Mul(Mat44A *, const Mat44A *, const Mat44A *);
@@ -15,9 +15,9 @@ void *memcpy(void *, const void *, unsigned int);
 static inline void Apply(Mob *o, Part *p, Head *h, int i, int t, Key *k)
 {
     if (Mob_SampleTrack(o, &k[i], h, i, t, 0)) {
-        p->f28 = ((Key *)o->keys)[i].f24;
-        p->f2C = ((Key *)o->keys)[i].f20;
-        p->f184 = ((Key *)o->keys)[i].f28;
+        p->imageIndex = ((Key *)o->keys)[i].imageIndex;
+        p->drawOrder = ((Key *)o->keys)[i].drawOrder;
+        p->color = ((Key *)o->keys)[i].color;
     }
 }
 void Mob_Update(Mob *o)

@@ -100,7 +100,7 @@ typedef struct GameState {
     int f20;
     int serial;
     int aiValue;
-    int f2C;
+    int nextState;
     int f30;
     int ev[10];
 } GameState;

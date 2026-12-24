@@ -11,7 +11,7 @@ typedef struct Sub { char p0[0x14]; int flags; } Sub;
 typedef struct Tex { char p0[8]; Sub *sub; } Tex;
 
 typedef struct Cam { float zoom; char p4[0xC]; float x, y; } Cam;
-typedef struct Elem { int flags; int icon; int f8, fC, f10; char p14[0xC]; int cb; char p24[0x14]; float x; char p3C[0x1C]; float y; char p5C[0x1C]; float z; char p7C[0x108]; union { int color; unsigned char c[4]; } u; char p188[0x18]; float mat[16]; } Elem;
+typedef struct Elem { int flags; int icon; int blend, flip, priority; char p14[0xC]; int cb; char p24[0x14]; float x; char p3C[0x1C]; float y; char p5C[0x1C]; float z; char p7C[0x108]; union { int color; unsigned char c[4]; } u; char p188[0x18]; float mat[16]; } Elem;
 
 extern int (*D_08A2A178[1])(MobLayout *, Elem *);
 extern Cam *g_LayoutCamera;
@@ -48,8 +48,8 @@ void RenderTask_Draw(MobLayout *c, Elem *e) {
                 vt[1].u = img->width; vt[1].v = 0.0f;
                 vt[2].u = 0.0f; vt[2].v = img->height;
                 vt[3].u = img->width; vt[3].v = img->height;
-                if (((Tex *)img->texture) && (((Tex *)img->texture)->sub->flags & 1)) Gfx_DrawTiledImage(vt, e->f8, e->fC, e->icon, c->layer, e->f10, 0.0f, 0.0f);
-                else Gfx_DrawPoly(vt, e->f8, e->fC, e->icon, c->layer, e->f10, 0.0f, 0.0f);
+                if (((Tex *)img->texture) && (((Tex *)img->texture)->sub->flags & 1)) Gfx_DrawTiledImage(vt, e->blend, e->flip, e->icon, c->layer, e->priority, 0.0f, 0.0f);
+                else Gfx_DrawPoly(vt, e->blend, e->flip, e->icon, c->layer, e->priority, 0.0f, 0.0f);
             }
         }
     }

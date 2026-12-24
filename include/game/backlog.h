@@ -12,7 +12,7 @@ typedef struct Backlog {
     void *log;
     int step;
     int state;
-    int fEC;
+    int lastLineKind;
     float lineHeight;
     float scroll;
     float scrollOffset;

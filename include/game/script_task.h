@@ -8,9 +8,9 @@ typedef struct ScriptTask {
     unsigned char done;
     char pad35[0xF];
     void *vtable;
-    int f48;
+    int id;
     char pad4C[0x4];
-    char f50[68];
+    char script[68];
     int owner;
     int varCount;
     void * vars;
@@ -23,7 +23,7 @@ typedef struct ScriptTask {
     char padDC[0x54];
     char link[1];
     char pad131[0x7];
-    void * f138;
+    void * linkTask;
     char pad13C[0x4];
 } ScriptTask;
 

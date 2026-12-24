@@ -1,7 +1,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-typedef struct Snap { int f0; union { signed char flags; struct { signed char busy : 1, ready : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 3; }; }; char p5[3]; void *data; char pC[2]; signed char fE, fF, f10; } Snap;
+typedef struct Snap { int work; union { signed char flags; struct { signed char busy : 1, ready : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 3; }; }; char p5[3]; void *data; char pC[2]; signed char frame, kind, totalFrames; } Snap;
 typedef struct Vtx { short u, v, x, y, z; } Vtx;
 extern Snap g_ScreenBreak;
 extern void *g_EffectWorkBuffer;
@@ -37,9 +37,9 @@ void ScreenBreak_Start(int kind) {
     if ((s->flags & 1) || !g_EffectWorkBuffer) return;
     ScreenFx_Stop();
     Random_Seed(0);
-    if (!g_ScreenBreak.f0) return;
+    if (!g_ScreenBreak.work) return;
     Step(kind);
-    s->fF = kind;
+    s->kind = kind;
     {
         void *tex = EffectScreen_GetDrawBuffer();
         char *vram = sceGeEdramGetAddr();
@@ -76,7 +76,7 @@ void ScreenBreak_Start(int kind) {
         sceGuTexSync();
         func_08997350();
         sceGuSetAllStatus(st);
-        s->busy = 1; s->b4 = 0; s->ready = 1; s->fE = 0; s->f10 = 0;
+        s->busy = 1; s->b4 = 0; s->ready = 1; s->frame = 0; s->totalFrames = 0;
     }
 }
 #ifdef __cplusplus

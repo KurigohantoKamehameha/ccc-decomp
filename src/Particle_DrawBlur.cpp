@@ -32,16 +32,16 @@ typedef struct {
     float offsetX;
     float offsetY;
 } Params;
-extern int func_08956180(int);
+extern int ColorKeys_GetBlend(int);
 extern void sceGuBlendFunc(int, int, int, unsigned int, unsigned int);
-extern float func_08956118(void *);
-extern float func_08956120(void *);
+extern float ScaleKeys_GetRandomX(void *);
+extern float ScaleKeys_GetRandomY(void *);
 extern void EffectScreen_DrawZoomBlur(Params *);
 void Particle_DrawBlur(Particle *a, Obj1 *b) {
     if (!b || !a) {
         return;
     }
-    int mode = func_08956180(b->colorKeys);
+    int mode = ColorKeys_GetBlend(b->colorKeys);
     if (mode == 0) {
         sceGuBlendFunc(0, 2, 3, 0, 0);
     } else if (mode == 1) {
@@ -68,8 +68,8 @@ void Particle_DrawBlur(Particle *a, Obj1 *b) {
     float sy = 1.0f;
     void *tex = b->scaleKeys;
     if (tex) {
-        sx = func_08956118(tex);
-        sy = func_08956120(tex);
+        sx = ScaleKeys_GetRandomX(tex);
+        sy = ScaleKeys_GetRandomY(tex);
     }
     float u0 = b->spawnPosition;
     float u1 = b->spawnPositionY;

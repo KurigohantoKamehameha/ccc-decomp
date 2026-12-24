@@ -45,14 +45,14 @@ typedef struct TaskColor {
 typedef struct RenderTask {
     unsigned int flags;
     int frame;
-    int f8;
-    int fC;
+    int blend;
+    int flip;
     int priority;
     int parent;
     int f18;
-    void *text;
+    void *data;
     int type;
-    void *font;
+    void *param;
     int f28;
     int f2C;
     int link;

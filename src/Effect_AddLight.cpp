@@ -14,12 +14,12 @@ typedef struct SubD8 {
 } SubD8;
 
 void Effect_AddLight(Effect *o, Vec3 *a, Vec3 *b, float f) {
-    if (((SubD8 *)o->camera)->count < 8) {
-        Ent28 *e = &((SubD8 *)o->camera)->lights[((SubD8 *)o->camera)->count];
+    if (((SubD8 *)o->lights)->count < 8) {
+        Ent28 *e = &((SubD8 *)o->lights)->lights[((SubD8 *)o->lights)->count];
         e->position = *a;
         e->color = *b;
         e->radiusSquared = f;
-        ((SubD8 *)o->camera)->count++;
+        ((SubD8 *)o->lights)->count++;
     }
 }
 

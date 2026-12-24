@@ -2,8 +2,8 @@
 #include "game/emitter.h"
 #include "game/effect.h"
 Effect *EffectContext_GetEffect(void);
-unsigned short func_089560EC(void *);
-int func_089560E0(void *);
+unsigned short DirectionKeys_GetAttachKind(void *);
+int DirectionKeys_GetMode(void *);
 Mat4A *Vfpu_Mat4Identity(Mat4A *);
 void Mat4_TransformDir(Vec3 *, const Vec3 *, Mat4A *);
 void Model_GetRotation(void *, Mat4A *);
@@ -26,8 +26,8 @@ void Emitter_GetSpawnDirection(Emitter *o, Vec3 *out, Mat4A *m, Vec3 *v, Vec3 *a
 {
     Mat4A t;
     Effect *c = EffectContext_GetEffect();
-    int kind = func_089560EC(o->directionKeys);
-    int mode = func_089560E0(o->directionKeys);
+    int kind = DirectionKeys_GetAttachKind(o->directionKeys);
+    int mode = DirectionKeys_GetMode(o->directionKeys);
     Vfpu_Mat4Identity(&t);
     switch (kind) {
         case 0:

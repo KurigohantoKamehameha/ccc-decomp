@@ -43,7 +43,7 @@ Mob *Mob_CreateOrFail(int n, Owner *owner, int cap, unsigned int flags, Src *src
     p->anim = 0;
     p->extraFromKey = -1;
     p->extraFrames = 0;
-    p->f0C0 = 0;
+    p->trackEnabled = 0;
     Vfpu_Mat4Identity(&m);
     memcpy(&p->matrix, &m, sizeof(m));
     return r;

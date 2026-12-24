@@ -27,7 +27,7 @@ extern "C" void *FieldState_NewNextState(void)
     R<A> ra1;
     R<A> ra0;
     if (g_GameState.flags & 0x40000000) return Make(ra0);
-    switch (g_GameState.f2C) {
+    switch (g_GameState.nextState) {
     case 1: return Make(ra1);
     case 2: return Make(rb);
     default: return Make(rc);

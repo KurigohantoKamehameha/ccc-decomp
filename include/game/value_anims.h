@@ -71,7 +71,7 @@ typedef struct VecKey {
     unsigned short frame;
     char jump;
     char curve;
-    int f4;
+    int tag;
     Vec3 value;
 } VecKey;
 
@@ -79,7 +79,7 @@ typedef struct FloatKey {
     unsigned short frame;
     char jump;
     char curve;
-    int f4;
+    int tag;
     float value;
 } FloatKey;
 
@@ -87,7 +87,7 @@ typedef struct ForceKey {
     unsigned short frame;
     char jump;
     char curve;
-    int f4;
+    int tag;
     Vec3 force;
     float strength;
 } ForceKey;
@@ -96,7 +96,7 @@ typedef struct ColorKey {
     unsigned short frame;
     char jump;
     char curve;
-    int f4;
+    int tag;
     unsigned short r;
     unsigned short g;
     unsigned short b;

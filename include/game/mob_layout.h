@@ -5,7 +5,7 @@
 
 typedef struct MobLayout {
     int flags;
-    int id;
+    int speed;
     void *f8;
     void *owner;
     char pad10[0x4];
@@ -15,16 +15,16 @@ typedef struct MobLayout {
     char pad20[0x10];
     int f30;
     char pad34[0x1C];
-    void * f50;
+    void * keys;
     char pad54[0x10];
-    void *f64;
+    void *partNames;
     char pad68[0x1C];
     int count;
     void *parts;
     char pad8C[0x4];
     Mat4 matrix;
     int layer;
-    void * fD4;
+    void * parentScript;
     char padD8[0x8];
 } MobLayout;
 
