@@ -1,21 +1,15 @@
-typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
-typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
-typedef long long s64; typedef unsigned long long u64;
-
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 InfoMatrix_GetIdEntryState(s8 *, s32, s32);
-s32 InfoMatPop_IndexToId(s32);
+int InfoMatrix_GetIdEntryState(signed char *, int, int);
+int InfoMatPop_IndexToId(int);
 
-s32 InfoMatrix_GetEntryState(s8 *arg0, s32 sub)
+int InfoMatrix_GetEntryState(signed char *arg0, int sub)
 {
     if ((sub < 0) || (sub >= 3)) {
         return 0x30;
     }
-    return InfoMatrix_GetIdEntryState(arg0, InfoMatPop_IndexToId(M2C_FIELD(arg0, s32 *, 0x1224)), sub);
+    return InfoMatrix_GetIdEntryState(arg0, InfoMatPop_IndexToId((*(int *)((char *)arg0 + 0x1224))), sub);
 }
 
 #ifdef __cplusplus

@@ -18,7 +18,7 @@ struct Mat { V a, b, c, pos; };
 extern "C" {
 void Actor_GetPos(Actor *, V *); float Actor_GetYaw(Actor *); float func_08988F74(float); float func_08988E4C(float);
 void *BgField_GetDesign(void); V *DesignData_FindStartMarker(void *, int); void Model_GetWorldMatrixById(void *, int, Mat *); Actor *Actor_FindByKind(int); void *BgField_GetNavigation(void); int NavGrid_FindNearbyCell(void *, V *, int, V *);
-inline int Id2(const int &side) { int id = 0; switch (side) { case 0: id = g_GameState.f10; break; case 1: id = 1; break; } return id; }
+inline int Id2(const int &side) { int id = 0; switch (side) { case 0: id = g_GameState.entryPoint; break; case 1: id = 1; break; } return id; }
 V *Actor_ResolvePosition(Actor *actor, int kind, V *out, float x, float y, float z)
 {
     V t, p;

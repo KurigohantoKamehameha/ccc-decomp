@@ -1,13 +1,12 @@
-typedef unsigned int uint;
 int Actor_BlinkTexture();
 int Actor_BlinkBone();
 int Actor_BlinkShape();
 void Actor_UpdateBlink(void *param_1)
 {
-  uint uVar1;
-  if ((*((uint **) (((int) param_1) + 0x948))) != ((uint *) 0x0))
+  unsigned int uVar1;
+  if ((*((unsigned int **) (((int) param_1) + 0x948))) != ((unsigned int *) 0x0))
   {
-    uVar1 = *(*((uint **) (((int) param_1) + 0x948)));
+    uVar1 = *(*((unsigned int **) (((int) param_1) + 0x948)));
     if ((uVar1 & 0x10) != 0)
     {
       Actor_BlinkTexture(param_1);

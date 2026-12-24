@@ -1,34 +1,27 @@
 #include "game/save.h"
-typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
-typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
-typedef long long s64; typedef unsigned long long u64;
-
-typedef s32 M2C_UNK;
-
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK Inventory_Add(s32, s32, s32);
-M2C_UNK Var_AddClamp(M2C_UNK, s32, M2C_UNK, M2C_UNK *);
-M2C_UNK Money_Add(s32, s32);
-s32 abs(s32);
-extern M2C_UNK D_7FFFFFFE;
+int Inventory_Add(int, int, int);
+int Var_AddClamp(int, int, int, int *);
+int Money_Add(int, int);
+int abs(int);
+extern int D_7FFFFFFE;
 
 void Shop_ApplyTransaction(void *arg0)
 {
-    s32 temp_s1;
+    int temp_s1;
 
-    if ((M2C_FIELD(arg0, s32 *, 4) >= 0) && (M2C_FIELD(arg0, s32 *, 8) >= 0)) {
-        temp_s1 = M2C_FIELD(arg0, s32 *, 0) - g_Save.money;
+    if (((*(int *)((char *)arg0 + 4)) >= 0) && ((*(int *)((char *)arg0 + 8)) >= 0)) {
+        temp_s1 = (*(int *)((char *)arg0 + 0)) - g_Save.money;
         Money_Add(temp_s1, g_Save.money);
-        Inventory_Add(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg0, s32 *, 0xC));
+        Inventory_Add((*(int *)((char *)arg0 + 4)), (*(int *)((char *)arg0 + 8)), (*(int *)((char *)arg0 + 0xC)));
         Var_AddClamp(0x50, abs(temp_s1), 0, &D_7FFFFFFE);
-        M2C_FIELD(arg0, s32 *, 4) = -1;
-        M2C_FIELD(arg0, s32 *, 8) = -1;
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
-        M2C_FIELD(arg0, s32 *, 0) = 0;
+        (*(int *)((char *)arg0 + 4)) = -1;
+        (*(int *)((char *)arg0 + 8)) = -1;
+        (*(int *)((char *)arg0 + 0xC)) = 0;
+        (*(int *)((char *)arg0 + 0)) = 0;
     }
 }
 

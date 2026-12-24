@@ -1,14 +1,11 @@
 extern "C" {
 
-typedef int s32;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-M2C_UNK __record_needed_destruction(M2C_UNK *, M2C_UNK *);
-extern M2C_UNK g_ShopGlobalDtorNode;
-extern M2C_UNK g_ShopFiles;
+int __record_needed_destruction(int *, int *);
+extern int g_ShopGlobalDtorNode;
+extern int g_ShopFiles;
 void Shop_StaticInit(void)
 {
-  *((s32 *) (((s8 *) (&g_ShopFiles)) + 0x10)) = (*((s32 *) (((s8 *) (&g_ShopFiles)) + 0xC)) = (*((s32 *) (((s8 *) (&g_ShopFiles)) + 8)) = (*((s32 *) (((s8 *) (&g_ShopFiles)) + 4)) = (*((s32 *) (((s8 *) (&g_ShopFiles)) + 0)) = 0))));
+  *((int *) (((signed char *) (&g_ShopFiles)) + 0x10)) = (*((int *) (((signed char *) (&g_ShopFiles)) + 0xC)) = (*((int *) (((signed char *) (&g_ShopFiles)) + 8)) = (*((int *) (((signed char *) (&g_ShopFiles)) + 4)) = (*((int *) (((signed char *) (&g_ShopFiles)) + 0)) = 0))));
   __record_needed_destruction(&g_ShopGlobalDtorNode, &g_ShopFiles);
 }
 

@@ -15,7 +15,7 @@ void Actor_Reset(Actor *actor)
     Set(actor->velocity, 0, 0, 0);
     actor->moveFlags = 0;
     actor->moving = 0;
-    actor->f340 = 0;
+    actor->aiGoal = 0;
     actor->aiPos.x = 0;
     actor->aiPos.y = 0;
     actor->aiPos.z = 0;
@@ -27,7 +27,7 @@ void Actor_Reset(Actor *actor)
     actor->stateFlags = 0;
     actor->reactions = 0;
     actor->f48 = 0;
-    actor->f4C = 0;
+    actor->aiEvents = 0;
     actor->f7C = 18000;
     actor->speed = 0;
     actor->acceleration = 0;
@@ -45,7 +45,7 @@ void Actor_Reset(Actor *actor)
     actor->f6C = 0;
     actor->blinkTime = 0;
     actor->fE4 = 0;
-    actor->f958 = 0;
+    actor->footprintDelay = 0;
     actor->f28 = 1;
     actor->usedItemCategory = -1;
     actor->usedItemId = -1;
@@ -53,8 +53,8 @@ void Actor_Reset(Actor *actor)
     actor->f1B88 = 0;
     actor->timer = 0;
     actor->targetActor = 0;
-    memset(&actor->f3E0, 0, 0x10);
-    actor->f3E8 = -1;
+    memset(&actor->autoWinCount, 0, 0x10);
+    actor->pendingTrigger = -1;
     actor->firstLock = 0;
     actor->secondLock = 0;
     actor->reappearDelay = 0;

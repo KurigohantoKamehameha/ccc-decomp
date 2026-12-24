@@ -1,8 +1,7 @@
-typedef unsigned int undefined4;
 extern int g_EnemyAtkTbl;
 int memset();
 int memcpy();
-undefined4 EnemyAtk_Get(undefined4 *param_1, int param_2)
+unsigned int EnemyAtk_Get(unsigned int *param_1, int param_2)
 {
   int new_var;
   if (param_2 < 0x96)

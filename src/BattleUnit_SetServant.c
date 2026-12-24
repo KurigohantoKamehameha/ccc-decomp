@@ -1,12 +1,12 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/battle_unit.h"
-typedef unsigned int undefined4;
+
 void BattleUnit_SetServant(BattleUnit *unit, int param_2)
 {
   int iVar1;
   int new_var;
-  undefined4 uVar2;
+  unsigned int uVar2;
   iVar1 = Battle_Get();
   if (iVar1 != 0)
   {
@@ -17,7 +17,7 @@ void BattleUnit_SetServant(BattleUnit *unit, int param_2)
     else
     {
       new_var = iVar1 + 0xf4;
-      uVar2 = *((undefined4 *) (new_var + (param_2 * 4)));
+      uVar2 = *((unsigned int *) (new_var + (param_2 * 4)));
     }
     unit->servant = uVar2;
   }

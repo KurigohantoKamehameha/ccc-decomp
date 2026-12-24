@@ -30,7 +30,7 @@ int Battle_NextAction(Battle *battle)
 {
     int res = 0;
     battle->actionIdx++;
-    battle->fC4++;
+    battle->actionCount++;
     int next = 0;
     if (battle->actionIdx >= 6) {
         res = next = 1;
@@ -63,12 +63,12 @@ int Battle_NextAction(Battle *battle)
         }
     }
     if (Battle_CheckDown(battle, 0))
-        battle->fF0 |= 1;
+        battle->resultFlags |= 1;
     if (next && battle->turnLimit > 0 && battle->turn >= battle->turnLimit) {
         if (Battle_IsAutoBattle() && !Battle_IsKind2FPair())
-            battle->fF0 |= 2;
+            battle->resultFlags |= 2;
         else {
-            battle->fF0 |= 2;
+            battle->resultFlags |= 2;
             EffectSystem_Create(0x22C3000, 1);
             Play(0x35, 0);
         }

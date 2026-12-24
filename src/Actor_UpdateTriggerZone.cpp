@@ -62,12 +62,12 @@ extern "C" void Actor_UpdateTriggerZone(Actor *actor, int force)
     p.x = actor->pos.x;
     p.y = actor->pos.y;
     p.z = actor->pos.z;
-    if (actor->f3E8 != -1 && !force)
+    if (actor->pendingTrigger != -1 && !force)
     {
         int *r = func_0895BCA0();
-        Script_PrepareSubAt(scr, 1, r[actor->f3E8]);
+        Script_PrepareSubAt(scr, 1, r[actor->pendingTrigger]);
         Script_UpdateSub(scr, 1);
-        actor->f3E8 = -1;
+        actor->pendingTrigger = -1;
         if (Event_IsActive())
         {
             FieldTrigger_SetCurrent(0, -1);

@@ -2,10 +2,8 @@
 
 extern "C" {
 
-typedef int s32;
-typedef signed char s8;
-extern s8 g_BattlePhase2Arg;
-s32 Battle_BeginPhase2(Battle *battle, s32 arg1)
+extern signed char g_BattlePhase2Arg;
+int Battle_BeginPhase2(Battle *battle, int arg1)
 {
   unsigned long new_var;
   int new_var2;

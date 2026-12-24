@@ -74,7 +74,7 @@ extern "C" void BattleUnit_Dtor(BattleUnit *unit, int f)
     DF118(&unit->events11E0);
     DF0B8(&unit->events11DC);
     DF058(&unit->cameraEvents);
-    if (&unit->f11B0) DFE38(&unit->patterns);
+    if (&unit->infoRank) DFE38(&unit->patterns);
     DEFF8(&unit->pendingEntries);
     if (f & 1) delete (Bk *)unit;
 

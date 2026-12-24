@@ -1,30 +1,24 @@
-typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
-typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
-typedef long long s64; typedef unsigned long long u64;
-
-typedef s32 M2C_UNK;
-
 #ifdef __cplusplus
 extern "C" {
 #endif
 int FieldTrigger_GetCurrentActor(void);
-s32 Actor_FindByKind(M2C_UNK);
-s32 Actor_FindById(s32);
-s32 Chara_FindIdByName(s32);
-s32 Actor_FindByExactName(s32);
-s32 strcmp(M2C_UNK *, s32);
-extern M2C_UNK s_player_2;
-extern M2C_UNK s_master;
-extern M2C_UNK s_servant;
-extern M2C_UNK s_tplayer;
-extern M2C_UNK s_tmaster;
-extern M2C_UNK s_tservant;
-extern M2C_UNK s_talkchar;
+int Actor_FindByKind(int);
+int Actor_FindById(int);
+int Chara_FindIdByName(int);
+int Actor_FindByExactName(int);
+int strcmp(int *, int);
+extern int s_player_2;
+extern int s_master;
+extern int s_servant;
+extern int s_tplayer;
+extern int s_tmaster;
+extern int s_tservant;
+extern int s_talkchar;
 
-s32 Actor_FindByName(s32 name)
+int Actor_FindByName(int name)
 {
-    s32 temp_v0;
-    s32 temp_v0_2;
+    int temp_v0;
+    int temp_v0_2;
 
     if (strcmp(&s_player_2, name) != 0) {
         if (strcmp(&s_master, name) != 0) {

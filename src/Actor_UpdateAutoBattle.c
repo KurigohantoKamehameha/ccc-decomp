@@ -18,7 +18,7 @@ void Actor_UpdateAutoBattle(Actor *actor)
 
     unsigned int clear = 0x7FFFFFFFu;
     actor->flags = flags & clear;
-    ++actor->f3E0;
+    ++actor->autoWinCount;
     if (actor->partner)
         actor->partner->flags &= clear;
 

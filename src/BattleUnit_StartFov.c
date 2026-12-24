@@ -1,9 +1,8 @@
-typedef unsigned int undefined4;
 extern int g_Camera;
 int GameCamera_SetFov(void *, float);
 void GameCamera_StartFovStep(void *, int, float);
 int BattleUnit_CheckCond();
-undefined4 BattleUnit_StartFov(float param_1, int unit, int fovFrames, int param_4)
+unsigned int BattleUnit_StartFov(float param_1, int unit, int fovFrames, int param_4)
 {
   int iVar1;
   int new_var;

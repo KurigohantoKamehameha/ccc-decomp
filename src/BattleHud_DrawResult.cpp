@@ -161,7 +161,7 @@ float rate = R1(hud) * 86.0f;
         st.a = hud->prevMaxMp; st.b = 0;
         { Battle *b = Battle_Get(); if (b) st.b = Chara_GetMaxMp(((Units *)b->units)->At(0)->actor); }
         BattleHud_DrawResultRow(hud, &st, 2);
-        st.a = hud->f888; st.b = g_Save.paramPoints;
+        st.a = hud->oldParamPoints; st.b = g_Save.paramPoints;
         BattleHud_DrawResultRow(hud, &st, 3);
     }
     if (hud->resultState == 4 || hud->resultState == 5) {

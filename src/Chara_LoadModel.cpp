@@ -135,7 +135,7 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int char
         Actor_ResetAiScript(a, a->aiScript);
     }
     a->respawnTime = 0;
-    a->f78 = -1;
+    a->respawnEvent = -1;
     a->leader = 0;
     a->partner = 0;
     a->charaId = charaId;
@@ -156,7 +156,7 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int char
     CharaData_GetModel(data, &a->resource, path, async);
     a->fA9C = variant;
     if (player)
-        Model_SetScale(&a->resource, a->settings->f8);
+        Model_SetScale(&a->resource, a->settings->modelScale);
     else
     {
         Actor_SetScale(a, a->settings->fC);
@@ -288,7 +288,7 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int char
     a->f8E0 = (void *)data->script2.frameCode;
     Actor_SetBlinkMode(a, 0);
     Model_GetWorldMatrixById(&a->resource, 0x10, &m);
-    a->fA90 = m.w.y;
+    a->footRestHeight = m.w.y;
     Actor_ShowCheek(a, 0);
     int scene = g_GameState.area;
     if (a->id == 15)

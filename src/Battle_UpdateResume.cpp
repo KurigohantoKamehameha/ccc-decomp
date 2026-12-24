@@ -4,13 +4,13 @@ extern "C" {
 extern "C" int BattleMem_Lock(void); extern "C" void BattleEffect_ReopenPacks(void); extern "C" void BattleUnit_RelocateModels(BattleUnit *); extern "C" void EffectSystem_PrepareModels(void); extern "C" void func_0896C314(void *);
 extern "C" void Battle_UpdateResume(Battle *battle)
 {
-    switch (battle->f430) {
+    switch (battle->resumeRequested) {
     case 1:
-        if (BattleMem_Lock()) battle->f430++;
+        if (BattleMem_Lock()) battle->resumeRequested++;
         break;
     case 2:
         BattleEffect_ReopenPacks();
-        battle->f430++;
+        battle->resumeRequested++;
         break;
     case 3:
         if (!battle->resuming) {

@@ -82,7 +82,7 @@ extern "C" bool Battle_CheckDown(Battle *battle, bool quick)
     bool q_any = n > 0;
     if (!quick && q_any)
     {
-        battle->fF0 |= 1;
+        battle->resultFlags |= 1;
         if (up)
         {
             BattleHud_SetHelpText(((void *)battle->hud), 0, 0);

@@ -16,9 +16,9 @@ extern "C" void Battle_ResetCmds(Battle *battle)
             battle->side[i].skillUsed[j] = 0;
             battle->side[i].used[j] = 0;
             battle->side[i].hiddenRolls[j] = 0;
-            battle->side[i].fDC[j] = 0;
-            battle->side[i].f3C[j] = 0;
-            battle->side[i].f42[j] = 0;
+            battle->side[i].results[j] = 0;
+            battle->side[i].paralyzed[j] = 0;
+            battle->side[i].freeCmds[j] = 0;
         }
         battle->side[i].extraAttackCount = 0;
         battle->side[i].chainCount = 0;
@@ -29,10 +29,10 @@ extern "C" void Battle_ResetCmds(Battle *battle)
             n = Chara_GetHp(u->actor);
         }
         battle->side[i].startHp = n;
-        battle->side[i].f48 = 0;
+        battle->side[i].pickedCmd = 0;
         battle->side[i].f4C = 6;
-        battle->side[i].f50 = 0;
-        battle->side[i].fB8 = 0;
+        battle->side[i].mpUsed = 0;
+        battle->side[i].houguCount = 0;
         battle->side[i].supportKind = -1;
         battle->side[i].supportCategory = -1;
         battle->side[i].supportItem = -1;
@@ -48,7 +48,7 @@ extern "C" void Battle_ResetCmds(Battle *battle)
                 int p = u->ailmentValue;
                 Rn g;
                 for (int j = 0; j < 6; j++)
-                    battle->side[i].f3C[j] = g.Next() % 100 <= p;
+                    battle->side[i].paralyzed[j] = g.Next() % 100 <= p;
             } else if (i == 0 && u->Has(0x40))
                 Battle_RollExtraSkills(battle, u->ailmentValue);
         }

@@ -1,11 +1,9 @@
-typedef unsigned int undefined4;
-typedef unsigned char bool;
 int Equip_IsEquipped();
 int Equip_FindOwned();
-bool Shop_CanSellEquip(int *param_1)
+unsigned char Shop_CanSellEquip(int *param_1)
 {
   int iVar1;
-  undefined4 local_10;
+  unsigned int local_10;
   int local_c;
   if (param_1 == ((int *) 0x0))
   {

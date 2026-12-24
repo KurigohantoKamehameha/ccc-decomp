@@ -1,29 +1,22 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/staff_roll.h"
-typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
-typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
-typedef long long s64; typedef unsigned long long u64;
-
-typedef s32 M2C_UNK;
-
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK Effect_Delete(s32);
-s32 EffectSystem_IsOpen();
-M2C_UNK EffectSystem_Close();
-M2C_UNK EffectSystem_RemovePack(s32);
-M2C_UNK StaffRoll_SetState(void *, M2C_UNK *, M2C_UNK);
-extern M2C_UNK StaffRoll_ReleasePack_method;
-extern s32 g_StaffRollEffectPack;
+int Effect_Delete(int);
+int EffectSystem_IsOpen();
+int EffectSystem_Close();
+int EffectSystem_RemovePack(int);
+int StaffRoll_SetState(void *, int *, int);
+extern int StaffRoll_ReleasePack_method;
+extern int g_StaffRollEffectPack;
 
 void StaffRoll_Unload(StaffRoll *roll)
 {
-    s32 temp_a0;
-    u32 var_s3;
+    int temp_a0;
+    unsigned int var_s3;
     void *var_s2;
 
     Layout_Release(((void *)((char *)&roll->layoutB0)));
@@ -34,13 +27,13 @@ void StaffRoll_Unload(StaffRoll *roll)
     var_s3 = 0;
     var_s2 = roll;
     do {
-        temp_a0 = M2C_FIELD(var_s2, s32 *, 0x130);
+        temp_a0 = (*(int *)((char *)var_s2 + 0x130));
         if (temp_a0 != 0) {
             Effect_Delete(temp_a0);
-            M2C_FIELD(var_s2, s32 *, 0x130) = 0;
+            (*(int *)((char *)var_s2 + 0x130)) = 0;
         }
         var_s3 += 1;
-        var_s2 = (void *)((s8 *)var_s2 + 4);
+        var_s2 = (void *)((signed char *)var_s2 + 4);
     } while (var_s3 < 7U);
     if (g_StaffRollEffectPack != 0) {
         EffectSystem_RemovePack(g_StaffRollEffectPack);

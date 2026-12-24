@@ -31,7 +31,7 @@ void Actor_UpdateRespawn(Actor *actor)
 {
     if (Flag_Get(73)) return;
     if (!(actor->flags & 0x40000000)) return;
-    if (actor->f78 == -1 || Event_IsActive(actor->f78)) return;
+    if (actor->respawnEvent == -1 || Event_IsActive(actor->respawnEvent)) return;
     if (--actor->respawnTime > 0) return;
     Actor *player = Actor_FindByKind(0);
     if (player) {

@@ -102,7 +102,7 @@ extern "C" void BattleHud_Draw(BattleHud *hud)
         BattleHud_DrawEven(hud);
         if (hud->helpVisible)
             BattleHud_DrawHelp();
-        if (hud->f7EC & 1)
+        if (hud->supportFlags & 1)
             BattleHud_DrawSupport(hud);
         if (hud->f83C & 2)
             Layout_Draw(&hud->l3C0);

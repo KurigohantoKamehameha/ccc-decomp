@@ -75,16 +75,16 @@ extern "C" void Battle_Update(Battle *battle)
         if (battle->phase == 5) Battle_JudgeNextCmds(battle);
         Battle_RunUnitEvents(battle);
         bool two = false;
-        if (battle->f3CC & 1) {
+        if (battle->endFlags & 1) {
             if (battle->endDelay <= 0) {
-                BattleHud_ShowEven(battle->hud); battle->f3CC = 0;
+                BattleHud_ShowEven(battle->hud); battle->endFlags = 0;
                 BattleCameraView b = g_Battle->camera->evenView; GameCamera_StartKeyMove1(g_Camera, 0);
                 if (b.freezeFrames > 0) { battle->freezeFrames = b.freezeFrames; battle->timeFlags |= 1; }
                 KillAll(battle);
             } else battle->endDelay--;
-        } else if (battle->f3CC & 2) {
+        } else if (battle->endFlags & 2) {
             if (battle->endDelay <= 0) {
-                BattleHud_ShowEven(battle->hud); battle->f3CC = 0;
+                BattleHud_ShowEven(battle->hud); battle->endFlags = 0;
                 BattleCameraView b = g_Battle->camera->finishView; GameCamera_StartKeyMove0(g_Camera, 0);
                 if (b.freezeFrames > 0) { battle->freezeFrames = b.freezeFrames; battle->timeFlags |= 1; }
                 {

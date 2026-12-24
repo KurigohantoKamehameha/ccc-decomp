@@ -1,11 +1,9 @@
 #include "game/funcs.h"
-typedef unsigned char undefined1;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-undefined4 BattleEffect_GetField(undefined4 param_1);
-void BattleField_ShowShape(int param_1, undefined4 name, undefined1 param_3)
+
+unsigned int BattleEffect_GetField(unsigned int param_1);
+void BattleField_ShowShape(int param_1, unsigned int name, unsigned char param_3)
 {
-  undefined4 new_var2;
+  unsigned int new_var2;
   int *new_var;
   int *piVar1;
   new_var2 = BattleEffect_GetField(0);

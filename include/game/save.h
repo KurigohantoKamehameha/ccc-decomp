@@ -36,7 +36,7 @@ typedef struct Save {
     int servantCostume;
     int clearCount;
     int f30;
-    int f34;
+    int resumeEntryPoint;
     int f38;
     int f3C;
     SaveConfig config;
@@ -93,7 +93,7 @@ typedef struct GameState {
     unsigned int flags;
     int f8;
     int fC;
-    int f10;
+    int entryPoint;
     int f14;
     int f18;
     int area;

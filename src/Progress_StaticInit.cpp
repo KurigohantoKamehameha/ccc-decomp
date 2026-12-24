@@ -1,14 +1,11 @@
 extern "C" {
 
-typedef int s32;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-M2C_UNK __record_needed_destruction(M2C_UNK *, M2C_UNK *);
-extern M2C_UNK g_OptionMenuGlobalDtorNode;
-extern M2C_UNK g_ProgressText;
+int __record_needed_destruction(int *, int *);
+extern int g_OptionMenuGlobalDtorNode;
+extern int g_ProgressText;
 void Progress_StaticInit(void)
 {
-  *((s32 *) (((s8 *) (&g_ProgressText)) + 4)) = (*((s32 *) (((s8 *) (&g_ProgressText)) + 0)) = 0);
+  *((int *) (((signed char *) (&g_ProgressText)) + 4)) = (*((int *) (((signed char *) (&g_ProgressText)) + 0)) = 0);
   __record_needed_destruction(&g_OptionMenuGlobalDtorNode, &g_ProgressText);
 }
 

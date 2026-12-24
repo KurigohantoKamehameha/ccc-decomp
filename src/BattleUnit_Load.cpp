@@ -10,7 +10,7 @@ struct Sc : Script { Sc() { Script_Init(this); } void *operator new(unsigned int
 struct Bg { char pad0[0x104]; float f104[3]; };
 extern "C" { Actor *Chara_LoadModel(int, int, int, int, int, bool, int, int, int, int, int, bool, bool, bool, bool); void Chara_LoadAtk(Actor *); void Chara_LoadMotion(Actor *); int Chara_GetBaseId(Actor *); int CharaId_GetBase(int); int Chara_GetSlot(int); int sprintf(char *, const char *, ...);  void BattleUnit_StartAction(BattleUnit *, int);  int Chara_GetKind(Actor *); int CharaId_GetResourceIndex(int); void BattleUnit_SetTurnTarget(BattleUnit *, int, int); void BattleUnit_InitHp(BattleUnit *); void BattleUnit_InitMp(BattleUnit *); void BattleUnit_ResetWeapons(BattleUnit *, int); void List_ClearNoFail_0899FE98(List<BattleFilePtr> *); int File_Load(const char *, int, int, int, int, int); void EffectSystem_AddPack(int, int, int); void Chara_LoadCamBank(BattleUnit *); void Actor_SetPos(Actor *, float, float, float); Bg *BgField_Get(void); void BattleUnit_ClearAilment(BattleUnit *); void BattleUnit_LoadProp(BattleUnit *, float, const char *, const char *); void BattleProp_LoadUvAnim(int, const char *); void BattleProp_PlayMotion(int, int, int); void BattleUnit_CreateEffect(BattleUnit *, int, int, int, int, int); void Chara_SetDeathTextures(void *, int);
 extern const char s_battle_Script_chr_s_chrAct_dat[1], s_effect_battle_eb_s_efp[1], s_chr_kia_kia_skull_psp_Im[1], s_chr_kia_kia_skull_mob[1], s_chr_kia_kia_skull_Imta[1]; }
-inline void SetHd(BattleUnit *s, const Hd *p) { s->f11B0 = p->a; s->f11B4 = p->b; s->f11B8 = p->c; s->f11BC = p->d; s->f11C0 = p->e; s->f11C4 = p->f; s->f11C8 = p->g; s->f11CC = p->h; s->f11D0 = p->i; }
+inline void SetHd(BattleUnit *s, const Hd *p) { s->infoRank = p->a; s->houguCond1 = p->b; s->houguJoin1 = p->c; s->houguCond2 = p->d; s->houguJoin2 = p->e; s->houguCond3 = p->f; s->houguValue1 = p->g; s->houguValue2 = p->h; s->houguValue3 = p->i; }
 inline void Mv(BattleUnit *s, int bit, int v) { int k = s->side; int o = s->ailmentStacks; BattleUnit_ClearAilment(s); s->ailmentStacks = o; s->ailmentFlags |= bit; s->ailmentKind = 3; s->ailmentTurns = -1; s->ailmentValue = v; s->ailmentSource = k; }
 inline const int &Rf(const int &x) { return x; }
 extern "C" void BattleUnit_Load(BattleUnit *unit, int id, int a2, int a3, int a4, int a5, int a6)
@@ -32,7 +32,7 @@ extern "C" void BattleUnit_Load(BattleUnit *unit, int id, int a2, int a3, int a4
         ((Script *)unit->script)->vars = (int *)Mem_NewArray(((Script *)unit->script)->varCount * 4);
         ((Script *)unit->script)->vars[0] = unit->side;
         unit->actions = (int *)(((Script *)unit->script)->base + ((int *)((Script *)unit->script)->base)[2]);
-        unit->f1138 = (int)(((Script *)unit->script)->base + ((int *)((Script *)unit->script)->base)[3]);
+        unit->actionTimes = (int)(((Script *)unit->script)->base + ((int *)((Script *)unit->script)->base)[3]);
         unit->skills = (int *)(((Script *)unit->script)->base + ((int *)((Script *)unit->script)->base)[4]);
         unit->items = (int *)(((Script *)unit->script)->base + ((int *)((Script *)unit->script)->base)[5]);
         ((Script *)unit->script)->subCount = 2;

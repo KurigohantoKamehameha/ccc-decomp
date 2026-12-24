@@ -107,7 +107,7 @@ extern "C" void SaveMenu_UpdateMain(S *menu)
             Sound_StopStream(g_Sound);
             MainMenu_ResetAndReleaseEquip();
             Save_LoadFromDialog();
-            Field_RequestArea(g_GameState.f8, g_GameState.f10);
+            Field_RequestArea(g_GameState.f8, g_GameState.entryPoint);
             SaveMenu_SetPhase(menu->seq, 7);
         }
         break;

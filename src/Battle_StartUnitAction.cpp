@@ -30,17 +30,17 @@ int Battle_StartUnitAction(BattleView *view, int idx, int arg)
     BattleUnit *u = At(view->units, idx);
     int res = 0; BattleUnit *t;
     view->skillSide = -1; view->f458 = 0;
-    if (BattleAction_IsSkill(view->side[idx].fBC) || view->side[idx].fBC == 0x1F) {
+    if (BattleAction_IsSkill(view->side[idx].action) || view->side[idx].action == 0x1F) {
         view->side[idx].chainPos = 0;
         view->side[idx].chainCount = 0;
         Battle_SetChain(view, 0);
         int r;
-        if (view->side[idx].fBC == 0x1F) {
+        if (view->side[idx].action == 0x1F) {
             r = Chara_GetSkill((int)u->actor, 10, 1, 0);
             if (idx == 0) Var_AddClamp(0x29, 1, 0, 0x98967F);
             view->f458 = 1;
         } else {
-            int kd = BattleAction_GetSkillSlot(view->side[idx].fBC); r = Chara_GetSkill((int)u->actor, kd, 1, 0);
+            int kd = BattleAction_GetSkillSlot(view->side[idx].action); r = Chara_GetSkill((int)u->actor, kd, 1, 0);
             if (idx == 0) Var_AddClamp(0x2B, 1, 0, 0x98967F);
         }
         Battle_StartSkill(((BattleView *)g_Battle), idx, r);
@@ -57,16 +57,16 @@ int Battle_StartUnitAction(BattleView *view, int idx, int arg)
         if (go) {
             bool x; if (Fl(u, 0x10) && !(fl & 8)) x = true; else x = false;
             bool y = true; if (arg != 0) y = w == 0;
-            cmd = view->side[idx].fBC; if (x && y && cmd == 8) {
+            cmd = view->side[idx].action; if (x && y && cmd == 8) {
                 int e = idx == 0;
-                int ck = view->side[e].fBC; t = At(view->units, e); int v = Battle_GetActionTime(ck, t->f1138);
+                int ck = view->side[e].action; t = At(view->units, e); int v = Battle_GetActionTime(ck, t->actionTimes);
                 switch ((view->side[idx].chainPos - 1) % 3) {
                 case 1: view->unitFlags[idx] |= 0x20; view->helpKinds[idx] = v + 9; break;
                 case 2: view->unitFlags[idx] |= 0x20; view->helpKinds[idx] = v + 9; break;
                 }
-                cmd = view->side[idx].fBC; view->side[idx].fBC = cmd;
+                cmd = view->side[idx].action; view->side[idx].action = cmd;
             }
-            res = Battle_SetUnitAction(view, idx, view->side[idx].fBC, 1, x, y);
+            res = Battle_SetUnitAction(view, idx, view->side[idx].action, 1, x, y);
         }
     }
     BattleHud *h = (BattleHud *)view->hud;

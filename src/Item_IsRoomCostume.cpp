@@ -1,20 +1,16 @@
-typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
-typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
-typedef long long s64; typedef unsigned long long u64;
-
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern s32 g_RoomCostumes0;
-extern s32 g_RoomCostumes1;
+extern int g_RoomCostumes0;
+extern int g_RoomCostumes1;
 
-s32 Item_IsRoomCostume(s32 arg0, s32 arg1, s32 arg2)
+int Item_IsRoomCostume(int arg0, int arg1, int arg2)
 {
-    s32 *var_a1;
-    s32 *var_a1_2;
-    s32 temp_a0;
-    u32 var_a2;
-    u32 var_a2_2;
+    int *var_a1;
+    int *var_a1_2;
+    int temp_a0;
+    unsigned int var_a2;
+    unsigned int var_a2_2;
 
     temp_a0 = (arg0 << 0x10) | arg1;
     if (arg2 == 0) {

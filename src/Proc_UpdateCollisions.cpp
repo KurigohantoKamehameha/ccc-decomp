@@ -120,7 +120,7 @@ extern "C" void Proc_UpdateCollisions(void)
             if (a->stateFlags & 0x4000) continue;
             if (a->hidden) a->hidden--;
             if (!g_GameState.f0) Actor_UpdateTriggerZone(a, 0);
-            if (a->f958) a->f958--;
+            if (a->footprintDelay) a->footprintDelay--;
         }
     }
     if ((*(int *)&g_GameState.flags) & 0x40) {

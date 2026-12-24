@@ -96,7 +96,7 @@ extern "C" void BattleHud_LoadFiles(BattleHud *hud)
         hud->blinkTimer[xi] = 0.0f;
         xi++;
     }
-    hud->f7EC = 0;
+    hud->supportFlags = 0;
     hud->evenVisible = 0;
     hud->resultState = -1;
     hud->vsStep = -1;
@@ -112,7 +112,7 @@ extern "C" void BattleHud_LoadFiles(BattleHud *hud)
     Layout_ShowPart(&hud->cmdLayout, g_BattleHudCmdParts[0], false);
     Layout_ShowPart(&hud->cmdLayout, g_BattleHudCmdParts[1], false);
     Layout_ShowPart(&hud->cmdLayout, g_BattleHudCmdParts[2], false);
-    hud->f81C = 0;
+    hud->revealIndex = 0;
     hud->foeCmdCount = 0;
     hud->revealing = 0;
     hud->f88C = -1;

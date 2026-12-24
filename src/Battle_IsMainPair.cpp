@@ -21,7 +21,7 @@ extern "C" int Battle_IsMainPair(Battle *battle)
     if (battle->fC0 != 0) {
         return 0;
     }
-    if (battle->fF0 & 2) {
+    if (battle->resultFlags & 2) {
         return 0;
     }
 

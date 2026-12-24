@@ -1,16 +1,15 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef unsigned char undefined;
-typedef unsigned char undefined1;
+
 extern char s_pack_s_pak[1];
 extern int g_IfModelNames;
 int sprintf();
 void IfModel_ReleaseAllPacks(void)
 {
-  undefined **ppuVar1;
+  unsigned char **ppuVar1;
   int iVar2;
   char *new_var;
-  undefined1 auStack_110[256];
+  unsigned char auStack_110[256];
   iVar2 = 0;
   new_var = s_pack_s_pak;
   ppuVar1 = &g_IfModelNames;

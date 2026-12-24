@@ -14,7 +14,7 @@ int *ScriptOp_0C(Script *s)
         g_GameState.f2C = 2;
         g_GameState.f30 = a;
         g_GameState.f8 = b;
-        g_GameState.f10 = c;
+        g_GameState.entryPoint = c;
         }
         GameFlow_RequestNext(GameFlow_Get());
         s->pc += 4;

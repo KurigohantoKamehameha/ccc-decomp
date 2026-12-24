@@ -15,16 +15,16 @@ inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec4A r; Vfpu_Vec
 extern "C" int Actor_CheckAiCondition(Actor *actor, int op, int id)
 {
     switch (op) {
-    case 0x0: if (actor->f3E0 > id) return 1; break;
-    case 0x1: if (actor->f3E0 < id) return 1; break;
-    case 0x2: if (actor->f3E0 >= id) return 1; break;
-    case 0x3: if (actor->f3E0 <= id) return 1; break;
-    case 0x4: if (actor->f3E0 == id) return 1; break;
-    case 0x5: if (actor->f3E4 > id) return 1; break;
-    case 0x6: if (actor->f3E4 < id) return 1; break;
-    case 0x7: if (actor->f3E4 >= id) return 1; break;
-    case 0x8: if (actor->f3E4 <= id) return 1; break;
-    case 0x9: if (actor->f3E4 == id) return 1; break;
+    case 0x0: if (actor->autoWinCount > id) return 1; break;
+    case 0x1: if (actor->autoWinCount < id) return 1; break;
+    case 0x2: if (actor->autoWinCount >= id) return 1; break;
+    case 0x3: if (actor->autoWinCount <= id) return 1; break;
+    case 0x4: if (actor->autoWinCount == id) return 1; break;
+    case 0x5: if (actor->treasureCount > id) return 1; break;
+    case 0x6: if (actor->treasureCount < id) return 1; break;
+    case 0x7: if (actor->treasureCount >= id) return 1; break;
+    case 0x8: if (actor->treasureCount <= id) return 1; break;
+    case 0x9: if (actor->treasureCount == id) return 1; break;
     case 0xA: if (g_GameState.f28 > id) return 1; break;
     case 0xB: if (g_GameState.f28 < id) return 1; break;
     case 0xC: if (g_GameState.f28 >= id) return 1; break;
@@ -84,26 +84,26 @@ extern "C" int Actor_CheckAiCondition(Actor *actor, int op, int id)
         } else if (c * 4 <= id) return 1;
         break;
     }
-    case 0x31: { Actor *t = Foe(actor); if (!t) break; if (actor->f3E0 - t->f3E0 > id) return 1; break; }
-    case 0x32: { Actor *t = Foe(actor); if (!t) break; if (actor->f3E0 - t->f3E0 < id) return 1; break; }
-    case 0x33: { Actor *t = Foe(actor); if (!t) break; if (actor->f3E0 - t->f3E0 >= id) return 1; break; }
-    case 0x34: { Actor *t = Foe(actor); if (!t) break; if (actor->f3E0 - t->f3E0 <= id) return 1; break; }
-    case 0x35: { Actor *t = Foe(actor); if (!t) break; if (actor->f3E0 - t->f3E0 == id) return 1; break; }
-    case 0x36: { Actor *t = Foe(actor); if (!t) break; if (actor->f3E4 - t->f3E4 > id) return 1; break; }
-    case 0x37: { Actor *t = Foe(actor); if (!t) break; if (actor->f3E4 - t->f3E4 < id) return 1; break; }
-    case 0x38: { Actor *t = Foe(actor); if (!t) break; if (actor->f3E4 - t->f3E4 >= id) return 1; break; }
-    case 0x39: { Actor *t = Foe(actor); if (!t) break; if (actor->f3E4 - t->f3E4 <= id) return 1; break; }
-    case 0x3A: { Actor *t = Foe(actor); if (!t) break; if (actor->f3E4 - t->f3E4 == id) return 1; break; }
+    case 0x31: { Actor *t = Foe(actor); if (!t) break; if (actor->autoWinCount - t->autoWinCount > id) return 1; break; }
+    case 0x32: { Actor *t = Foe(actor); if (!t) break; if (actor->autoWinCount - t->autoWinCount < id) return 1; break; }
+    case 0x33: { Actor *t = Foe(actor); if (!t) break; if (actor->autoWinCount - t->autoWinCount >= id) return 1; break; }
+    case 0x34: { Actor *t = Foe(actor); if (!t) break; if (actor->autoWinCount - t->autoWinCount <= id) return 1; break; }
+    case 0x35: { Actor *t = Foe(actor); if (!t) break; if (actor->autoWinCount - t->autoWinCount == id) return 1; break; }
+    case 0x36: { Actor *t = Foe(actor); if (!t) break; if (actor->treasureCount - t->treasureCount > id) return 1; break; }
+    case 0x37: { Actor *t = Foe(actor); if (!t) break; if (actor->treasureCount - t->treasureCount < id) return 1; break; }
+    case 0x38: { Actor *t = Foe(actor); if (!t) break; if (actor->treasureCount - t->treasureCount >= id) return 1; break; }
+    case 0x39: { Actor *t = Foe(actor); if (!t) break; if (actor->treasureCount - t->treasureCount <= id) return 1; break; }
+    case 0x3A: { Actor *t = Foe(actor); if (!t) break; if (actor->treasureCount - t->treasureCount == id) return 1; break; }
     case 0x3B: { float d; if (!Actor_FindNearestByLevel(actor, &d, -1, 0)) break; if (d >= id) return 1; break; }
     case 0x3C: { float d; if (!Actor_FindNearestByLevel(actor, &d, -1, 0)) break; if (d <= id) return 1; break; }
     case 0x3D: { float d; if (!FieldObj_FindNearest(&actor->position, 0x1000, 0x10020, &d)) break; if (d >= id) return 1; break; }
     case 0x3E: { float d; if (!FieldObj_FindNearest(&actor->position, 0x1000, 0x10020, &d)) break; if (d <= id) return 1; break; }
     case 0x3F: if (!actor->firstLock) return 1; break;
-    case 0x43: if (actor->f4C & id) return 1; break;
-    case 0x44: { Actor *t = actor->partner; if (!t) break; if (t->f4C & id) return 1; break; }
+    case 0x43: if (actor->aiEvents & id) return 1; break;
+    case 0x44: { Actor *t = actor->partner; if (!t) break; if (t->aiEvents & id) return 1; break; }
     case 0x45: if (actor->f7C >= id) return 1; break;
     case 0x46: if (actor->f7C <= id) return 1; break;
-    case 0x47: { Actor *t = actor->leader; if (!t) break; if (t->f4C & id) return 1; break; }
+    case 0x47: { Actor *t = actor->leader; if (!t) break; if (t->aiEvents & id) return 1; break; }
     case 0x48: if (actor->stateFlags & id) return 1; break;
     case 0x49: if (!(actor->stateFlags & id)) return 1; break;
     case 0x4A: if (!actor->secondLock) return 1; break;
@@ -122,17 +122,17 @@ extern "C" int Actor_CheckAiCondition(Actor *actor, int op, int id)
         Actor *t = Actor_FindNearestByLevel(actor, &d, 0, 0);
         if (!t || (t->stateFlags & 0x4000) || (t->flags & 0x20)) break;
         if (d < 12.0f) {
-            if (actor->f4C & 0x40000) break;
-            actor->f4C |= 0x40000;
+            if (actor->aiEvents & 0x40000) break;
+            actor->aiEvents |= 0x40000;
             return 1;
         }
-        actor->f4C &= ~0x40000;
+        actor->aiEvents &= ~0x40000;
         break;
     }
     case 0x56: { Actor *t = actor->leader; if (!t) break; if (t->id == id) return 1; break; }
     case 0x57: if (actor->f3EC == id) return 1; break;
     case 0x58: if (!DungeonHud_IsTalking()) return 1; break;
-    case 0x59: if (actor->f340 != id) return 1; break;
+    case 0x59: if (actor->aiGoal != id) return 1; break;
     case 0x5A: if (g_Save.playerId == id) return 1; break;
     case 0x5B: if (!actor->aiTimer) return 1; break;
     case 0x5C: if (!actor->aiRandomTimer) return 1; break;
@@ -150,9 +150,9 @@ extern "C" int Actor_CheckAiCondition(Actor *actor, int op, int id)
     case 0x61: if (Area_GetFloor(g_GameState.area) == Area_GetFloor(id)) return 1; break;
     case 0x62: if (Field_GetFlags() & id) return 1; break;
     case 0x63: if (!(Field_GetFlags() & id)) return 1; break;
-    case 0x64: { Actor *t = Foe(actor); if (!t) break; if (t->f4C & id) return 1; break; }
-    case 0x65: if (!Actor_CheckMasterMpHalf(actor)) { actor->f340 = 2; break; } return 1;
-    case 0x66: if (Var_Get(0) != id) { actor->f340 = 2; break; } return 1;
+    case 0x64: { Actor *t = Foe(actor); if (!t) break; if (t->aiEvents & id) return 1; break; }
+    case 0x65: if (!Actor_CheckMasterMpHalf(actor)) { actor->aiGoal = 2; break; } return 1;
+    case 0x66: if (Var_Get(0) != id) { actor->aiGoal = 2; break; } return 1;
     case 0x67: if (func_0896B6E4()) return 1; break;
     case 0x68: if (func_0896B8A0()) return 1; break;
     case 0x69: if (Flag_Get(id)) return 1; break;

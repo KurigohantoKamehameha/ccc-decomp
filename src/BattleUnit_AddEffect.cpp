@@ -21,7 +21,7 @@ extern "C" bool BattleUnit_AddEffect(BattleUnitView *unit, int op, int a, int sl
     case 0x2: unit->Buff(2, b, c, threshold, e); break;
     case 0x2F: unit->Buff(32, b, c, threshold, e); break;
     case 0x3: unit->Buff(4, b, c, threshold, e); break;
-    case 0x4: unit->Buff(8, b, c, threshold, e); if (unit->side == 0 || unit->side == 1) { Battle *t = Battle_Get(); if (t) { int n = unit->side; Rng r; for (int i = 0; i < 6; i++) t->side[n].f3C[i] = r.Next() % 100 <= threshold; } } break;
+    case 0x4: unit->Buff(8, b, c, threshold, e); if (unit->side == 0 || unit->side == 1) { Battle *t = Battle_Get(); if (t) { int n = unit->side; Rng r; for (int i = 0; i < 6; i++) t->side[n].paralyzed[i] = r.Next() % 100 <= threshold; } } break;
     case 0x2E: unit->Buff(0x10, b, c, threshold, e); break;
     case 0x5: unit->Part(0, b, c); break;
     case 0x6: unit->Part(1, b, c); break;

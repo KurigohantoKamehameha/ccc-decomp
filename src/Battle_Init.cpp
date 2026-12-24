@@ -26,24 +26,24 @@ void Battle_Init(Battle *battle, Arg *arg)
     g_Battle = battle;
     for (int i = 0; i < 4; i++) {
         battle->units[i] = 0;
-        battle->f3FC[i] = 0;
+        battle->undying[i] = 0;
     }
     battle->battleId = -1;
     battle->flags = 0;
     for (int i = 0; i < 4; i++) {
         battle->slotIds[i] = -1;
-        battle->f68[i] = -1;
+        battle->paramIds[i] = -1;
         battle->fCC[i] = 0;
         battle->f88[i] = -1;
         battle->f98[i] = 1;
         battle->fA8[i] = -1;
-        battle->f78[i] = 0;
+        battle->paramOffsets[i] = 0;
     }
     battle->fB8 = 0x82;
     battle->turnLimit = 0;
     *(Arg *)&battle->battleId = *arg;
     battle->fC0 = 0;
-    battle->fC4 = 0;
+    battle->actionCount = 0;
     battle->fC8 = 0;
     Battle_ResetCmds(battle);
     Battle_SetChain(battle, 0);

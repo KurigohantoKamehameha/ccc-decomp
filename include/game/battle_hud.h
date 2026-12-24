@@ -70,7 +70,7 @@ typedef struct BattleHud {
     unsigned char blinkOn[5];
     float blinkTimer[5];
     int lastActionIdx;
-    int f7EC;
+    int supportFlags;
     unsigned char f7F0;
     int supportKind;
     int supportCursor[3];
@@ -78,8 +78,8 @@ typedef struct BattleHud {
     int f810;
     unsigned char helpVisible;
     int foeCmdCount;
-    int f81C;
-    int f820[6];
+    int revealIndex;
+    int revealFrames[6];
     unsigned char revealing;
     int f83C;
     int resultLevel;
@@ -100,7 +100,7 @@ typedef struct BattleHud {
     int prevMasterMaxMp;
     int prevMaxHp;
     int prevMaxMp;
-    int f888;
+    int oldParamPoints;
     int f88C;
     int logFrame;
     int logId;

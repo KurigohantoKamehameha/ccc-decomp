@@ -39,7 +39,7 @@ extern "C" int Battle_UpdateUnitActions(Battle *battle)
                         int v = BattleCmd_GetHitKind(battle->side[i].cmd[battle->actionIdx]);
                         battle->side[i].skillUsed[battle->actionIdx] = 1; battle->side[i].chainCount++; battle->side[i].chainPos++;
                         Battle_PrepareUnitHit(battle, i, v, battle->side[i].chainPos);
-                        battle->f3E4[i].f0 = 1; battle->f3E4[i].f4 = 1; battle->f3E4[i].f8 = -1;
+                        battle->logRequests[i].kind = 1; battle->logRequests[i].chain = 1; battle->logRequests[i].f8 = -1;
                     } else battle->side[i].skillUsed[battle->actionIdx] = 1;
                 } else b4 = true;
             }
@@ -64,7 +64,7 @@ extern "C" int Battle_UpdateUnitActions(Battle *battle)
         } else if ((fl & 2) || (fl & 1)) { if (BattleUnit_IsActionDone(u)) battle->unitFlags[i] |= 4; } }
     }
     int n = 0; BattleUnit *a;
-    if (!(battle->f3CC & 1) && !(battle->f3CC & 2)) for (int i = 0; i < 2; i++) if ((battle->unitFlags[i] & 4) && !BattleUnit_IsTurning(Battle_UnitAt(battle->units, i)) && (a = Battle_UnitAt(battle->units, i), !Pos(a->f128))) n++;
+    if (!(battle->endFlags & 1) && !(battle->endFlags & 2)) for (int i = 0; i < 2; i++) if ((battle->unitFlags[i] & 4) && !BattleUnit_IsTurning(Battle_UnitAt(battle->units, i)) && (a = Battle_UnitAt(battle->units, i), !Pos(a->f128))) n++;
     int go = 0; if (n >= 2 || b4 || battle->winFlags) go = 1; if (go) {
         BattleHud_SetHelpText(battle->hud, 0, 0);
         if (b5) GameCamera_StartKeyShot(g_Camera, Battle_UnitAt(battle->units, 0)->kind);

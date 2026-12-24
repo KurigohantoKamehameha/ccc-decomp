@@ -1,8 +1,7 @@
-typedef unsigned int undefined4;
-undefined4 InfoMatPop_GetFlagTables(undefined4 param_1, undefined4 *param_2, undefined4 *param_3)
+unsigned int InfoMatPop_GetFlagTables(unsigned int param_1, unsigned int *param_2, unsigned int *param_3)
 {
-  undefined4 uVar1;
-  if ((param_2 != ((undefined4 *) 0x0)) && (param_3 != ((undefined4 *) 0x0)))
+  unsigned int uVar1;
+  if ((param_2 != ((unsigned int *) 0x0)) && (param_3 != ((unsigned int *) 0x0)))
   {
     *param_2 = 0xffffffff;
     param_2[1] = 0xffffffff;

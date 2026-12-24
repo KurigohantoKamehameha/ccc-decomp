@@ -1,18 +1,13 @@
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
-typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
-typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
-typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
-uint BattleUnit_CheckPatternCond(undefined4 *param_1,uint param_2,uint param_3);
+unsigned int BattleUnit_CheckPatternCond(unsigned int *param_1,unsigned int param_2,unsigned int param_3);
 
-undefined4
-UnitPattern_CheckConds(undefined4 unit,undefined4 cond1,int param_3,undefined4 cond2,int param_5,
-             undefined4 param_6,undefined4 value1,undefined4 value2,undefined4 uStackX_0)
+unsigned int
+UnitPattern_CheckConds(unsigned int unit,unsigned int cond1,int param_3,unsigned int cond2,int param_5,
+             unsigned int param_6,unsigned int value1,unsigned int value2,unsigned int uStackX_0)
 {
   int iVar1;
   int iVar2;
   int iVar3;
-  undefined4 uVar4;
+  unsigned int uVar4;
 
   iVar1 = BattleUnit_CheckPatternCond(unit,cond1,value1);
   iVar2 = BattleUnit_CheckPatternCond(unit,cond2,value2);

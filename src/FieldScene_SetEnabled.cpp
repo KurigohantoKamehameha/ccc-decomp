@@ -81,7 +81,7 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
             } else if (self->f1D0 == 2) {
                 Actor *o;
                 me->blinkTime = 150;
-                if (!((*(u32 *)&g_GameState.flags) & 0x2000)) me->f4C |= 0x40000000;
+                if (!((*(u32 *)&g_GameState.flags) & 0x2000)) me->aiEvents |= 0x40000000;
                 o = Actor_FindByKind(self->enemyKind);
                 if (o) {
                     o->blinkTime = 150;
@@ -94,50 +94,50 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
                     if (o) {
                         Actor *t;
                         int hit;
-                        me->f3E0++;
+                        me->autoWinCount++;
                         if (!me->partner) t = me; else t = me->partner;
                         hit = 0;
                         if (strcmp(o->name, D_08A20358) == 0) {
-                            me->f4C |= 0x10000000;
+                            me->aiEvents |= 0x10000000;
                             hit = 1;
                         } else if (strcmp(o->name, D_08A20364) == 0) {
                             self->f74++;
-                            me->f4C |= 0x20000000;
+                            me->aiEvents |= 0x20000000;
                             hit = 1;
                         } else if (strcmp(o->name, D_08A20370) == 0) {
                             self->f74++;
-                            me->f4C |= 0x20000000;
+                            me->aiEvents |= 0x20000000;
                             hit = 1;
                         } else if (strcmp(o->name, D_08A2037C) == 0) {
                             self->f74++;
-                            me->f4C |= 0x20000000;
+                            me->aiEvents |= 0x20000000;
                             hit = 1;
                         }
                         if (!hit) {
                             if (self->trapFlags & 0x8000) {
                                 self->trapFlags &= ~0x8000;
-                                me->f4C |= 0x4000000;
+                                me->aiEvents |= 0x4000000;
                             } else {
-                                if (!Actor_CompareLevel(t, o)) me->f4C |= 4;
-                                else me->f4C |= 1;
+                                if (!Actor_CompareLevel(t, o)) me->aiEvents |= 4;
+                                else me->aiEvents |= 1;
                             }
                             if (self->trapFlags & 0x200000) {
                                 self->trapFlags &= ~0x200000;
-                                me->f4C |= 0x8000000;
+                                me->aiEvents |= 0x8000000;
                             }
                         }
                     }
                 } else {
-                    me->f4C |= 0x10;
+                    me->aiEvents |= 0x10;
                 }
             }
             me->flags |= 2;
             me->primaryAction = anim;
-            me->f958 = 4;
+            me->footprintDelay = 4;
             if (me->partner) {
                 me->partner->flags |= 2;
                 me->partner->primaryAction = anim;
-                me->partner->f958 = 4;
+                me->partner->footprintDelay = 4;
             }
             me->f3CC += 3;
         }
@@ -153,7 +153,7 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
                     anim = 0x11;
                     if (!((*(u32 *)&g_GameState.flags) & 0x2000)) hp = 150;
                 } else {
-                    o->f4C |= 0x10;
+                    o->aiEvents |= 0x10;
                 }
                 if (hp) o->blinkTime = hp;
                 o->flags |= 2;
@@ -180,7 +180,7 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
                     id = self->f64;
                     if (id != EnemyId_GetRank(o->charaId, o->id)) {
                         Actor *m = Actor_FindByKind(0);
-                        if (m) m->f4C |= 0x4000;
+                        if (m) m->aiEvents |= 0x4000;
                     }
                 }
             }

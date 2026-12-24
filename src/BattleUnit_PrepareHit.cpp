@@ -9,7 +9,7 @@ struct BattleUnitView : BattleUnit {
     BattleUnitView *Foe() const { return ((BattleUnitView *)foe); }
     int F1124() const { return actionAtk; }
     int F18() const { return kind; }
-    Tab *T() const { return ((Tab *)f1138); }
+    Tab *T() const { return ((Tab *)actionTimes); }
     void *F0() const { return actor; }
 };
 extern "C" {

@@ -109,7 +109,7 @@ extern "C" void ActorMgr_CollideActors(void)
                             Script_RunAt(s, s->pc);
                         }
                     }
-                    float wa = a->settings->f4, wb = b->settings->f4;
+                    float wa = a->settings->pushWeight, wb = b->settings->pushWeight;
                     if (!done) {
                         Vec3WA t;
                         Vec3WA *pt = &t;

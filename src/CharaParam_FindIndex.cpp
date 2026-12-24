@@ -1,11 +1,10 @@
 extern "C" {
 
-typedef int s32;
-s32 CharaParam_GetId(s32);
-s32 CharaParam_FindIndex(s32 arg0)
+int CharaParam_GetId(int);
+int CharaParam_FindIndex(int arg0)
 {
-  s32 var_s1;
-  s32 var_s2;
+  int var_s1;
+  int var_s2;
   var_s2 = -(1 & 0xFFFFFFFFFFFFFFFF);
   var_s1 = 0;
   loop_1:

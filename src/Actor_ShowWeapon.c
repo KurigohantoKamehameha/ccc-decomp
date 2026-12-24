@@ -1,6 +1,6 @@
 #include "game/funcs.h"
 #include "game/actor.h"
-typedef unsigned int uint;
+
 extern char s_weapon_00Shape[1];
 extern char s_weapon_01Shape[1];
 extern char s_weapon_02Shape[1];
@@ -8,7 +8,7 @@ extern char s_weapon_03Shape[1];
 extern char s_weapon_04Shape[1];
 extern char s_weapon_05Shape[1];
 extern char s_weapon_06Shape[1];
-void Actor_ShowWeapon(Actor *actor, uint param_2, int param_3)
+void Actor_ShowWeapon(Actor *actor, unsigned int param_2, int param_3)
 {
   char *local_20[7];
   local_20[0] = s_weapon_00Shape;

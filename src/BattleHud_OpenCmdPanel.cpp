@@ -19,9 +19,9 @@ extern "C" void BattleHud_OpenCmdPanel(BattleHud *hud, int kind, unsigned char r
         if (kind == 0 || kind == 1 || kind == 4) {
             BattleSideView *sd = (BattleSideView *)b->side;
             hud->foeCmdCount = sd[1].Count();
-            hud->f81C = -1;
+            hud->revealIndex = -1;
             for (int i = 0; i < 6; i++)
-                hud->f820[i] = 0;
+                hud->revealFrames[i] = 0;
             hud->revealing = hud->foeCmdCount > 0;
             if (!hud->revealing && !hud->f7F0) {
                 hud->f7F0 = 1;

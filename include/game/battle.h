@@ -20,14 +20,14 @@ typedef struct BattleSide {
     int f18[6];
     unsigned char used[6];
     unsigned char hiddenRolls[6];
-    unsigned char f3C[6];
-    unsigned char f42[6];
-    int f48;
+    unsigned char paralyzed[6];
+    unsigned char freeCmds[6];
+    int pickedCmd;
     int f4C;
-    int f50;
+    int mpUsed;
     BattlePattern pattern;
-    int fB8;
-    int fBC;
+    int houguCount;
+    int action;
     unsigned char fC0;
     unsigned char skillUsed[6];
     unsigned char prevSkillUsed[6];
@@ -35,7 +35,7 @@ typedef struct BattleSide {
     int chainCount;
     int chainPos;
     int extraAttackCount;
-    int fDC[6];
+    int results[6];
     int startHp;
     int supportAction;
     int supportKind;
@@ -44,11 +44,11 @@ typedef struct BattleSide {
     int supportSkill;
 } BattleSide;
 
-typedef struct BattleTarget {
-    int f0;
-    int f4;
+typedef struct BattleLogRequest {
+    int kind;
+    int chain;
     int f8;
-} BattleTarget;
+} BattleLogRequest;
 
 typedef TASK_BEGIN(Battle)
     unsigned char active;
@@ -57,15 +57,15 @@ typedef TASK_BEGIN(Battle)
     int battleId;
     unsigned int flags;
     int slotIds[4];
-    int f68[4];
-    int f78[4];
+    int paramIds[4];
+    int paramOffsets[4];
     int f88[4];
     int f98[4];
     int fA8[4];
     int fB8;
     int turnLimit;
     int fC0;
-    int fC4;
+    int actionCount;
     int fC8;
     int fCC[4];
     int phase;
@@ -73,10 +73,10 @@ typedef TASK_BEGIN(Battle)
     int fE4;
     int turn;
     int chain;
-    int fF0;
+    int resultFlags;
     BATTLE_UNITS;
     BattleSide side[2];
-    int f31C;
+    int savedTrack;
     int track;
     int actionIdx;
     int voiceFlags;
@@ -121,14 +121,14 @@ typedef TASK_BEGIN(Battle)
     int f3C4;
     unsigned char endFadeStarted;
     char pad3C9[0x3];
-    int f3CC;
+    int endFlags;
     int endDelay;
     unsigned char revived[2];
     char pad3D6[0x2];
     int reviveHpPercent[2];
     struct BattleHud *hud;
-    BattleTarget f3E4[2];
-    unsigned char f3FC[4];
+    BattleLogRequest logRequests[2];
+    unsigned char undying[4];
     int vsType;
     int startVoice;
     int actions[6];
@@ -136,11 +136,11 @@ typedef TASK_BEGIN(Battle)
     char pad421[0x3];
     int trackFade;
     int cmdSelectStep;
-    int f42C;
-    int f430;
+    int suspended;
+    int resumeRequested;
     unsigned char resuming;
     char pad435[0x3];
-    int f438;
+    int effect;
     unsigned char cmdRolling;
     char pad43D[0x3];
     int cmdRollFrame;

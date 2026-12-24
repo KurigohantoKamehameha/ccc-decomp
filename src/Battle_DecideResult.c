@@ -3,7 +3,7 @@
 extern int BattleUnit_IsDead(void *);
 void Battle_DecideResult(Battle *battle)
 {
-    unsigned int flags = battle->fF0;
+    unsigned int flags = battle->resultFlags;
     if (flags & 1) {
         void **units = battle->units;
         if (units[0] && BattleUnit_IsDead(units[0])) {

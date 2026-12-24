@@ -2,20 +2,18 @@
 #include "game/protos.h"
 extern "C" {
 
-typedef int s32;
-typedef signed char s8;
-extern s32 g_LayoutHidden;
+extern int g_LayoutHidden;
 void SkillIcon_PlayIn(void *arg0)
 {
-  s32 temp_a1;
-  s8 *new_var2;
-  s32 new_var;
+  int temp_a1;
+  signed char *new_var2;
+  int new_var;
   void *temp_s0;
-  temp_a1 = *((s32 *) (((s8 *) arg0) - -0x58));
+  temp_a1 = *((int *) (((signed char *) arg0) - -0x58));
   new_var = temp_a1;
   if (new_var != 9)
   {
-    new_var2 = (s8 *) arg0;
+    new_var2 = (signed char *) arg0;
     ;
     if (new_var != 0xB)
     {

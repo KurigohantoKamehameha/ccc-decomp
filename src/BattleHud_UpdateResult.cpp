@@ -59,8 +59,8 @@ FadeRect_Update(hud->resultFade);
 Layout_Update(&hud->resultLayout);
 hud->blinkTimer[0] += 0.05f; if (hud->blinkTimer[0] > 1.0f) { *(bool *)&hud->blinkOn[0] ^= 1; hud->blinkTimer[0] = 0.0f; }
 CharaAssets_Update();
-if (hud->f7EC & 4) {
-if (hud->fAE0 >= 18) { Se(0x4C, false, 0x7F); hud->f7EC &= ~4; hud->fAE0 = 0; }
+if (hud->supportFlags & 4) {
+if (hud->fAE0 >= 18) { Se(0x4C, false, 0x7F); hud->supportFlags &= ~4; hud->fAE0 = 0; }
 else hud->fAE0++;
 }
 }

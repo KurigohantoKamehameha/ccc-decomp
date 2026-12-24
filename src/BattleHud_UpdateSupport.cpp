@@ -13,10 +13,10 @@ struct S { char p0[0x60]; Layout l60; char pC0[0x734]; int f7F4, f7F8[3], f804[3
 extern "C" void BattleHud_OpenCmdPanel(BattleHud *, int, int, int, int);
 struct BattleView : Battle {
     void Act(int t, int a, int b, int c) { int k = actionIdx; side[0].supportKind = t; side[0].supportCategory = a; side[0].supportItem = b; side[0].supportSkill = c; side[0].supportAction = k; }
-    void Add(int v) { side[0].f50 += v; }
-    void SetF(int i, bool v) { side[0].f42[i] = v; }
-    void SetG(unsigned int i, bool v) { side[0].f42[i] = v; }
-    void Push(int kind, bool over) { ((unsigned char *)this)[actionIdx + 0x146] = over; side[0].cmd[actionIdx] = kind; if (++actionIdx >= 6) { actionIdx = 6; side[0].f48 = 0; BattleHud_OpenCmdPanel(hud, 2, 1, 0, 1); } }
+    void Add(int v) { side[0].mpUsed += v; }
+    void SetF(int i, bool v) { side[0].freeCmds[i] = v; }
+    void SetG(unsigned int i, bool v) { side[0].freeCmds[i] = v; }
+    void Push(int kind, bool over) { ((unsigned char *)this)[actionIdx + 0x146] = over; side[0].cmd[actionIdx] = kind; if (++actionIdx >= 6) { actionIdx = 6; side[0].pickedCmd = 0; BattleHud_OpenCmdPanel(hud, 2, 1, 0, 1); } }
 };
 struct Btn { int state, pressed; };
 struct Pad { char p0[0x10]; Btn btn[16]; };
@@ -114,8 +114,8 @@ extern "C" void BattleHud_UpdateSupport(S *s)
                                         if (can)
                                         {
                                             b->Add(-Battle_GetCmdMpCost(b, 0, b->actionIdx));
-                                            if (BattleCmd_IsHougu(AtI(b->side[0].cmd, b->actionIdx)) && b->side[0].fB8 > 0)
-                                                b->side[0].fB8--;
+                                            if (BattleCmd_IsHougu(AtI(b->side[0].cmd, b->actionIdx)) && b->side[0].houguCount > 0)
+                                                b->side[0].houguCount--;
                                         }
                                         if (BattleUnit_Mp(0) - cost < 0)
                                         {
@@ -133,7 +133,7 @@ extern "C" void BattleHud_UpdateSupport(S *s)
                                             g_SupportOpenHeld.on = 1;
                                             ok = true;
                                             if (SkillData_Get04(id) == 3)
-                                                b->side[0].fB8++;
+                                                b->side[0].houguCount++;
                                         }
                                         else
                                         {

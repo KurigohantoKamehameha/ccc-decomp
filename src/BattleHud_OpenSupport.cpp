@@ -20,7 +20,7 @@ void BattleHud_OpenSupport(BattleHud *hud, bool on)
 {
     if (on) {
         Layout_PlayMotion(&hud->supportLayout, 6, 1, 0);
-        hud->f7EC |= 1;
+        hud->supportFlags |= 1;
         Play(0x1E, 1);
         int n = BattleHud_CountSupport(0);
         ScrollBar_SetupEx((BarData *)hud->scrollBar, 126.0f, n * 21, 0xFF92C928, 0xFF293E00, n, 0, 14);
@@ -31,7 +31,7 @@ void BattleHud_OpenSupport(BattleHud *hud, bool on)
         ScrollBarState_Dtor(&t, 2);
         hud->supportKind = 0;
     } else {
-        hud->f7EC &= ~1;
+        hud->supportFlags &= ~1;
         g_BattleHelpVisible = 0;
         if (g_SupportOpenHeld) {
             Battle *b = Battle_Get();

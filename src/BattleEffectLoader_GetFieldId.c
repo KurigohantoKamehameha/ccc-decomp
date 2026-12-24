@@ -1,13 +1,8 @@
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
-typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
-typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
-typedef unsigned char bool; typedef int code(); typedef unsigned short word; typedef unsigned int dword;
-undefined4 BattleEffectLoader_FindHouguFieldId(undefined4 param_1,int param_2);
+unsigned int BattleEffectLoader_FindHouguFieldId(unsigned int param_1,int param_2);
 
-undefined4 BattleEffectLoader_GetFieldId(int unused)
+unsigned int BattleEffectLoader_GetFieldId(int unused)
 {
-  undefined4 uVar1;
+  unsigned int uVar1;
   int iVar2;
 
   iVar2 = *(int *)(unused + 0x39c);
@@ -15,7 +10,7 @@ undefined4 BattleEffectLoader_GetFieldId(int unused)
     if (*(int *)(unused + 0x390) == 0) {
       return 0xffffffff;
     }
-    return *(undefined4 *)(*(int *)(unused + 0x390) + 0x78);
+    return *(unsigned int *)(*(int *)(unused + 0x390) + 0x78);
   }
   if (iVar2 == 1) {
     uVar1 = BattleEffectLoader_FindHouguFieldId(unused,0);

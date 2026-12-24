@@ -3,10 +3,6 @@
 #include "game/skill_icon.h"
 extern "C" {
 
-typedef int s32;
-typedef signed char s8;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
 void SkillIcon_FieldShow(void *);
 void SkillIcon_FieldHide(void *);
 void SkillIcon_PlayIn(void *);
@@ -14,13 +10,13 @@ void SkillIcon_PlayOut(void *);
 void Layout_TryPlayMotion(Layout *, int, int, int);
 int Layout_IsMotionStopAt(Layout *, int);
 void SkillIcon_CallState(void *, int);
-M2C_UNK Layout_Update(Layout *);
+int Layout_Update(Layout *);
 void SkillIcon_Update(SkillIcon *icon)
 {
   unsigned int temp_a0;
-  s32 temp_v0;
+  int temp_v0;
   Layout *temp_s1;
-  SkillIcon_CallState((void *) ((char *)&icon->state), (s32) icon);
+  SkillIcon_CallState((void *) ((char *)&icon->state), (int) icon);
   temp_s1 = (Layout *) ((char *)&icon->layout);
   if (Layout_IsMotionStopAt(temp_s1, 9) != 0)
   {
@@ -29,7 +25,7 @@ void SkillIcon_Update(SkillIcon *icon)
   temp_v0 = Field_Get();
   if (temp_v0 != 0)
   {
-    if ((*((u8 *) (((s8 *) temp_v0) + 0x1F1))) != 0)
+    if ((*((unsigned char *) (((signed char *) temp_v0) + 0x1F1))) != 0)
     {
       SkillIcon_FieldShow(icon);
     }

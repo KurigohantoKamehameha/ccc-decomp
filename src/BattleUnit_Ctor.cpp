@@ -37,7 +37,7 @@ BattleUnit *BattleUnit_Ctor(BattleUnit *unit, int arg)
     unit->fF8 = unit->fFC = unit->f100 = -1;
     unit->f104 = 0;
     unit->script = (void *)(unit->f108 = 0);
-    unit->f11B4 = unit->f11B8 = unit->f11BC = unit->f11C0 = unit->f11C4 = unit->f11C8 = unit->f11CC = unit->f11D0 = 0;
+    unit->houguCond1 = unit->houguJoin1 = unit->houguCond2 = unit->houguJoin2 = unit->houguCond3 = unit->houguValue1 = unit->houguValue2 = unit->houguValue3 = 0;
     Li(&unit->patterns, 0x6C);
     Li(&unit->cameraEvents, 0x1C);
     Li(&unit->events11DC, 0x20);

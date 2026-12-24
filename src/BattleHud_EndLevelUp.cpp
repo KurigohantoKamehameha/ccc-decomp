@@ -27,7 +27,7 @@ void BattleHud_EndLevelUp(BattleHud *hud)
         if (b) {
             b->flags |= 0x200000;
             hud->fAE0 = 0;
-            hud->f7EC |= 4;
+            hud->supportFlags |= 4;
         }
     }
     if (hud->levelUps <= 0) Layout_PlayMotion(l, 0xB, 1, 0);

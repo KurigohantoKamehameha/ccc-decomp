@@ -1,10 +1,8 @@
 #include "game/script.h"
 #include "game/character_data.h"
 
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-undefined4 Script_AttachFile(int param_1, int *param_2);
-undefined4 CharaData_GetScript(CharacterData *data, uint *param_2, undefined4 path)
+unsigned int Script_AttachFile(int param_1, int *param_2);
+unsigned int CharaData_GetScript(CharacterData *data, unsigned int *param_2, unsigned int path)
 {
   unsigned char new_var;
   if (data == 0)

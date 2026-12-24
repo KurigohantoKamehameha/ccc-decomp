@@ -67,51 +67,51 @@ extern "C" void Battle_UpdateHits(Battle *battle)
                 }
                 if ((battle->unitFlags[i] & 8) && !m)
                 {
-                    battle->f3CC |= 1;
+                    battle->endFlags |= 1;
                     battle->endDelay = g_Battle->camera->evenView.endDelay;
                 }
                 else if ((battle->unitFlags[i] & 0x10) && !m)
                 {
-                    battle->f3CC |= 2;
+                    battle->endFlags |= 2;
                     battle->endDelay = g_Battle->camera->finishView.endDelay;
                 }
                 if (!m)
                 {
                     if (!(battle->unitFlags[i] & 8) && !(battle->unitFlags[i] & 0x10)) { u->Inc(); t->f124C = 0; t->damageTotal = 0; t->hitFlags = 0;  } else { if (u->f124C == 0) u->f124C = 1; }
                 }
-                if (battle->f3E4[i].f0 != 0 && !(battle->unitFlags[o] & 0x20))
+                if (battle->logRequests[i].kind != 0 && !(battle->unitFlags[o] & 0x20))
                 {
                     BattleHud_SetLog(((BattleHudView *)battle->hud), i, 0);
-                    if (battle->f3E4[i].f0 == 1)
+                    if (battle->logRequests[i].kind == 1)
                     {
-                        ((BattleHudView *)battle->hud)->Set1(i, battle->f3E4[i].f4);
+                        ((BattleHudView *)battle->hud)->Set1(i, battle->logRequests[i].chain);
                     }
                     else
-                        if (battle->f3E4[i].f0 == 2)
+                        if (battle->logRequests[i].kind == 2)
                         {
-                            ((BattleHudView *)battle->hud)->Set2(i, battle->f3E4[i].f4, battle->f3E4[i].f8);
+                            ((BattleHudView *)battle->hud)->Set2(i, battle->logRequests[i].chain, battle->logRequests[i].f8);
                         }
                         else
-                            if (battle->f3E4[i].f0 == 3)
+                            if (battle->logRequests[i].kind == 3)
                             {
                                 ((BattleHudView *)battle->hud)->Set3(i);
                             }
-                    if (battle->f3E4[o].f0 == 3)
+                    if (battle->logRequests[o].kind == 3)
                     {
                         ((BattleHudView *)battle->hud)->Set3(o);
-                        battle->f3E4[o].f0 = 0;
+                        battle->logRequests[o].kind = 0;
                     }
-                    battle->f3E4[i].f0 = 0;
+                    battle->logRequests[i].kind = 0;
                 }
                 else
                     if (battle->stateFlags & 0x84)
                     {
-                        if (battle->f3E4[i].f0 == 0)
+                        if (battle->logRequests[i].kind == 0)
                         {
                             BattleHud_SetLog(((BattleHudView *)battle->hud), i, 1);
-                            ((BattleHudView *)battle->hud)->Set5(i, battle->f3E4[i].f4);
+                            ((BattleHudView *)battle->hud)->Set5(i, battle->logRequests[i].chain);
                         }
-                        battle->f3E4[i].f0 = 0;
+                        battle->logRequests[i].kind = 0;
                     }
             }
         }

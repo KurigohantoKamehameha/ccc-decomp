@@ -65,9 +65,9 @@ void FieldObj_HitActor(FieldObj *b, Actor *a)
             }
             if (((int)a->stateFlags) & 0x30000) {
                 if (((int)a->flags) & 0x10000) {
-                    if (a->leader) a->leader->f4C |= 0x200;
+                    if (a->leader) a->leader->aiEvents |= 0x200;
                 } else {
-                    a->f4C |= 0x200;
+                    a->aiEvents |= 0x200;
                 }
             }
         }
@@ -102,8 +102,8 @@ void FieldObj_HitActor(FieldObj *b, Actor *a)
         }
         if ((((int)a->flags) & 0x4000) && a->partner && Chara_GetHp(a->partner) <= 0) Chara_SetHp(a->partner, 1);
     }
-    if (b->flags & 0x4000000) a->f4C |= 0x80;
-    else if (b->flags & 0x400000) a->f4C |= 0x40;
+    if (b->flags & 0x4000000) a->aiEvents |= 0x80;
+    else if (b->flags & 0x400000) a->aiEvents |= 0x40;
     b->flags |= 0x200;
     Actor_AddHitId(a, b->serial);
 }

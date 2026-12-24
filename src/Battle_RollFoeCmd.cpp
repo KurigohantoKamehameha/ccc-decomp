@@ -25,7 +25,7 @@ void Pad_Clear(LocalPad *);
 int Battle_GetCmdMpCost(Battle *, int, int);
 void Sound_PlaySeIndex(void *, int, bool, void *, int, int);
 inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
-inline void AddMp(Battle *b, int i, int d) { b->side[i].f50 += d; }
+inline void AddMp(Battle *b, int i, int d) { b->side[i].mpUsed += d; }
 inline bool Trig(int v) { return v == 0; }
 int Battle_RollFoeCmd(Battle *battle, int side, int *act, int idx)
 {
@@ -49,21 +49,21 @@ int Battle_RollFoeCmd(Battle *battle, int side, int *act, int idx)
             r = 1;
         }
     } else {
-        BattleCmd_ChangeByInput(&battle->side[side].f48, ((BattleHud *)battle->hud));
+        BattleCmd_ChangeByInput(&battle->side[side].pickedCmd, ((BattleHud *)battle->hud));
         if (Trig(g_Pad.f44)) {
             Battle_SetCmdRolling(battle, (void *)1);
             Battle_StartCmdRollTimer(battle, 2);
             back = 1;
         } else if (Trig(g_Pad.f54)) {
-            switch (battle->side[side].f48) {
+            switch (battle->side[side].pickedCmd) {
             case 1: r = used = 1; *act = 1; break;
             case 3: r = used = 1; *act = 3; break;
             case 2: r = used = 1; *act = 2; break;
             default: if (*act) r = 1; break;
             }
         } else if (Trig(g_Pad.f64)) {
-            { int v = (((BattleHud *)battle->hud)->f7EC & 1) ^ 1; BattleHud_OpenSupport(((BattleHud *)battle->hud), v != 0); }
-            battle->side[side].f48 = 0;
+            { int v = (((BattleHud *)battle->hud)->supportFlags & 1) ^ 1; BattleHud_OpenSupport(((BattleHud *)battle->hud), v != 0); }
+            battle->side[side].pickedCmd = 0;
             Pad_Clear(&g_Pad);
             Play(0, true);
         }
@@ -74,7 +74,7 @@ int Battle_RollFoeCmd(Battle *battle, int side, int *act, int idx)
         int v = Battle_GetCmdMpCost(battle, side, idx);
         AddMp(g_Battle, side, -v);
         if (BattleCmd_IsHougu(battle->side[side].cmd[idx])) {
-            if (battle->side[0].fB8 > 0) battle->side[0].fB8--;
+            if (battle->side[0].houguCount > 0) battle->side[0].houguCount--;
         }
     }
     return r;

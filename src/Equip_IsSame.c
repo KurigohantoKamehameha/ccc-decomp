@@ -1,7 +1,6 @@
-typedef unsigned int undefined4;
 unsigned char Equip_IsSame(int *param_1, int *param_2)
 {
-  undefined4 uVar1;
+  unsigned int uVar1;
   if ((param_1 == ((int *) 0x0)) || ((long) (param_2 == ((int *) 0x0))))
   {
     return 0;

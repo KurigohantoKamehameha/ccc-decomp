@@ -16,7 +16,7 @@ extern "C" int BattleUnit_StartEffect(BattleUnit *unit, int id, int slot, int ta
         if (r2 == 0) {
             return r0;
         }
-        Model_GetWorldMatrixById(((char*)unit->actor + 1008), 0, ((char *)&unit->f1170));
+        Model_GetWorldMatrixById(((char*)unit->actor + 1008), 0, ((char *)&unit->effectMatrix));
         return r0;
     }
     return r0;

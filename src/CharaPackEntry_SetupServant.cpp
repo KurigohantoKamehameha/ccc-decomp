@@ -40,7 +40,7 @@ void CharaPackEntry_SetupServant(CharaPackInfo *info)
                 Actor_SetPosVec(((Actor *)info->obj), &p);
                 Actor_SetRotY(((Actor *)info->obj), yaw);
                 ((Actor *)info->obj)->flags |= 0x10000;
-                ((Actor *)info->obj)->f958 = 4;
+                ((Actor *)info->obj)->footprintDelay = 4;
             }
         }
         memcpy(info->name, Chara_GetSlot(info->secondaryId), 0x20);
@@ -68,7 +68,7 @@ void CharaPackEntry_SetupServant(CharaPackInfo *info)
                     ((Actor *)info->obj)->leader = o;
                     o->partner = ((Actor *)info->obj);
                     ((Actor *)info->obj)->flags |= 0x10000;
-                    ((Actor *)info->obj)->f958 = 4;
+                    ((Actor *)info->obj)->footprintDelay = 4;
                 }
                 Chara_FillMp(((Actor *)info->obj), 0, 0);
                 ((Actor *)info->obj)->flags |= 0x801000;

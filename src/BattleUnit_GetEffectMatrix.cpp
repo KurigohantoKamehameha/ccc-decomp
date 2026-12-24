@@ -105,7 +105,7 @@ if (out) { V z(0.0f, 0.0f, 0.0f); *out = z; }
     case 0xA: Bone(unit, 0xC, &m); fl = 1; break;
     case 0xD: case 0xE: case 0xF: case 0x10: {
         V t, n, d;
-        m = (*(M4 *)unit->f1170); Zx(d, m); if (out) { V e; Vec3_NormalizeXZ(&d, &e); out->y = Vec3_GetYaw(&e); }
+        m = (*(M4 *)unit->effectMatrix); Zx(d, m); if (out) { V e; Vec3_NormalizeXZ(&d, &e); out->y = Vec3_GetYaw(&e); }
         V p(m.w.x, m.w.y, m.w.z);
         float len = kind == 0xD || kind == 0x10 ? -0.717859983f : -0.752210021f;
         float h = kind == 0xD || kind == 0x10 ? 1.27844f : 1.63084996f;
@@ -120,7 +120,7 @@ if (out) { V z(0.0f, 0.0f, 0.0f); *out = z; }
         break; }
     case 0x11: case 0x12: case 0x13: {
         V t, n, d;
-        m = (*(M4 *)unit->f1170); Zx(d, m); if (out) { V e; Vec3_NormalizeXZ(&d, &e); out->y = Vec3_GetYaw(&e); }
+        m = (*(M4 *)unit->effectMatrix); Zx(d, m); if (out) { V e; Vec3_NormalizeXZ(&d, &e); out->y = Vec3_GetYaw(&e); }
         V p(m.w.x, m.w.y, m.w.z);
         float len = 0.0f, h = 0.0f, w = 0.0f;
         if (kind == 0x11) { w = 1.31355f; h = 1.75331998f; len = 28.7700195f; }

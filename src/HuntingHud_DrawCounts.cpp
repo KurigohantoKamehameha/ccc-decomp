@@ -25,7 +25,7 @@ static inline int Kind()
     for (unsigned int k = 0; k < 1; k++) if (D_089BBFF4[k] != -1 && D_089BBFF4[k] == g_GameState.area) return 2;
     return 0;
 }
-static inline int Hp(int kind) { Actor *a = Actor_FindByKind(kind); int hp = 0; if (a) hp = a->f3E4; return hp; }
+static inline int Hp(int kind) { Actor *a = Actor_FindByKind(kind); int hp = 0; if (a) hp = a->treasureCount; return hp; }
 static inline void Digits(TexRef *im, char *buf, int x, int y, int color, int n)
 {
     sprintf(buf, D_089BC024, n);

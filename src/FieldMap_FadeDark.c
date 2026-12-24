@@ -1,5 +1,4 @@
-typedef unsigned int uint;
-void FieldMap_SetColor(int *param_1, uint param_2);
+void FieldMap_SetColor(int *param_1, unsigned int param_2);
 typedef struct Sub { char p[0x1E0]; int v; } Sub;
 void FieldMap_FadeDark(unsigned int *map, int param_2)
 {

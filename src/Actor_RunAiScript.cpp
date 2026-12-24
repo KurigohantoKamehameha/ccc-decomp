@@ -34,16 +34,16 @@ extern "C" void Actor_RunAiScript(Actor *actor, int *prog, int hold)
                 case 0:
                     switch (p[2]) {
                     case 0: case 16:
-                        if (ActorMgr_CountEnemies()) { actor->f340 = p[2]; done = 1; } else run = 0;
+                        if (ActorMgr_CountEnemies()) { actor->aiGoal = p[2]; done = 1; } else run = 0;
                         break;
                     case 1:
-                        if (FieldObj_CountByFlags(0x1000, 0x10020)) { actor->f340 = p[2]; done = 1; } else run = 0;
+                        if (FieldObj_CountByFlags(0x1000, 0x10020)) { actor->aiGoal = p[2]; done = 1; } else run = 0;
                         break;
                     case 2: case 3: case 4: case 5: case 6: case 7:
-                        if (Actor_IsTargetable(Foe(actor), 0)) { actor->f340 = p[2]; done = 1; } else run = 0;
+                        if (Actor_IsTargetable(Foe(actor), 0)) { actor->aiGoal = p[2]; done = 1; } else run = 0;
                         break;
                     case 8: case 9: case 10: case 11: case 12: case 13: case 14: case 15:
-                        actor->f340 = p[2]; done = 1;
+                        actor->aiGoal = p[2]; done = 1;
                         break;
                     case -1: {
                         Actor *a = Foe(actor);
@@ -52,13 +52,13 @@ extern "C" void Actor_RunAiScript(Actor *actor, int *prog, int hold)
                             k = 1;
                             if (!Actor_CheckAiCondition(a, 0x28, 0)) k = Actor_IsTargetable(a, 0) ? 2 : -1;
                         }
-                        actor->f340 = k; done = 1;
+                        actor->aiGoal = k; done = 1;
                         break;
                     }
                     }
                     break;
                 case 1:
-                    if (p[3] == 0 && actor->f3E8 == -1) { actor->f3E8 = p[2]; done = 1; p[3] = 1; } else run = 0;
+                    if (p[3] == 0 && actor->pendingTrigger == -1) { actor->pendingTrigger = p[2]; done = 1; p[3] = 1; } else run = 0;
                     break;
                 }
                 p += 4;
@@ -174,17 +174,17 @@ extern "C" void Actor_RunAiScript(Actor *actor, int *prog, int hold)
             }
             case 20:
                 if (p[1] == 0 && p[2] == 3 && p[3] == 0) {
-                    if (Actor_IsTargetable(Foe(actor), 0)) { actor->f340 = 3; p[3] = 1; } else run = 0;
+                    if (Actor_IsTargetable(Foe(actor), 0)) { actor->aiGoal = 3; p[3] = 1; } else run = 0;
                 }
                 p += 4;
                 break;
             case 21:
-                actor->f340 = p[1];
+                actor->aiGoal = p[1];
                 p += 2;
                 break;
             }
         }
         if (done) break;
     }
-    if (!hold) actor->f4C &= ~8;
+    if (!hold) actor->aiEvents &= ~8;
 }

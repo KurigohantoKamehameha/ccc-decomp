@@ -1,13 +1,12 @@
 #include "game/funcs.h"
 #include "game/info_matrix.h"
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-undefined4 InfoMatPop_GetFlagTables(undefined4 param_1, undefined4 *param_2, undefined4 *param_3);
-undefined4 InfoMatrix_GetCharaName(InfoMatrix *matrix, int param_2)
+
+unsigned int InfoMatPop_GetFlagTables(unsigned int param_1, unsigned int *param_2, unsigned int *param_3);
+unsigned int InfoMatrix_GetCharaName(InfoMatrix *matrix, int param_2)
 {
   int iVar1;
   int iVar2;
-  undefined4 uVar3;
+  unsigned int uVar3;
   int local_50[12];
   local_50[0] = -1;
   local_50[1] = 0xffffffff;

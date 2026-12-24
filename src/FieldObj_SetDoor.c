@@ -25,7 +25,7 @@ void FieldObj_SetDoor(int id, int on) {
             if ((strcmp(o->name, D_089BD998) == 0 || strcmp(o->name, D_089BD9A0) == 0 || strcmp(o->name, D_089BD9B0) == 0 || strcmp(o->name, D_089BD9C0) == 0 || strcmp(o->name, D_089BD9D0) == 0) && id == o->id) {
                 if (on) {
                     Actor *a = Actor_FindByKind(1);
-                    if (a) a->f4C |= 0x2000;
+                    if (a) a->aiEvents |= 0x2000;
                     o->flags |= 0x20; Flag_SetDoor(o->id, 1);
                 } else { o->flags &= ~0x20; Flag_SetDoor(o->id, 0); }
             }

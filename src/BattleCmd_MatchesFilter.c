@@ -1,11 +1,9 @@
-typedef unsigned int undefined4;
-typedef unsigned char bool;
-bool BattleCmd_IsSkill(int param_1);
-bool BattleCmd_IsHougu(int param_1);
-undefined4 BattleCmd_MatchesFilter(int param_1, int param_2)
+unsigned char BattleCmd_IsSkill(int param_1);
+unsigned char BattleCmd_IsHougu(int param_1);
+unsigned int BattleCmd_MatchesFilter(int param_1, int param_2)
 {
   int iVar1;
-  undefined4 uVar2;
+  unsigned int uVar2;
   uVar2 = 0;
   if ((param_1 == 0) || (param_1 == 5))
   {

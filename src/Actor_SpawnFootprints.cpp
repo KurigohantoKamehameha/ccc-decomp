@@ -42,7 +42,7 @@ extern "C" void Actor_SpawnFootprints(Actor *actor, int air, bool on)
             break;
         }
         float lim, zh;
-        zh = pos.y - bone.w.y + *(float *)&actor->fA90;
+        zh = pos.y - bone.w.y + *(float *)&actor->footRestHeight;
         lim = 0.025f;
         zh = Fabs(zh);
         if (Flag_Get(0x62))
@@ -61,7 +61,7 @@ extern "C" void Actor_SpawnFootprints(Actor *actor, int air, bool on)
             }
         }
         if (lim > zh) {
-            if (chr && !actor->f958 && ((*(int *)&g_GameState.flags) & 0x40) && fld) {
+            if (chr && !actor->footprintDelay && ((*(int *)&g_GameState.flags) & 0x40) && fld) {
                 if (air || (actor->onGround && !hit)) {
                     Vfpu_Mat4Identity(&m);
                     if (actor->onGround) {

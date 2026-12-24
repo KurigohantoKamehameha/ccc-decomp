@@ -10,7 +10,7 @@ int BattleUnit_StartEffectAt(BattleUnit *unit, int id, int b, int c, float x, fl
     if (result) {
         BattleUnit_CreateEffectAt(unit, id, b, 0, x, y, z);
         if (Effect_NeedsUnitMatrix(id, unit->kind))
-            Model_GetWorldMatrixById(((char *)unit->actor) + 0x3F0, 0, unit->f1170);
+            Model_GetWorldMatrixById(((char *)unit->actor) + 0x3F0, 0, unit->effectMatrix);
     }
     return result;
 }

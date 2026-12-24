@@ -92,12 +92,12 @@ extern "C" int Treasure_Open(int unused, int a1) {
         } else {
             val = e->f10;
         }
-        if (FieldObj_IsRareTreasure(fo) && eq) act->f4C |= 0x200000;
-        else if (FieldObj_IsRareTreasure(fo)) act->f4C |= 0x1000;
-        else if (val < 100) act->f4C |= 0x100000;
-        else if (((e->f08 << 16) | e->f0C) == 0xC0005) act->f4C |= 0x2000000;
-        else act->f4C |= 8;
-        act->f3E4++;
+        if (FieldObj_IsRareTreasure(fo) && eq) act->aiEvents |= 0x200000;
+        else if (FieldObj_IsRareTreasure(fo)) act->aiEvents |= 0x1000;
+        else if (val < 100) act->aiEvents |= 0x100000;
+        else if (((e->f08 << 16) | e->f0C) == 0xC0005) act->aiEvents |= 0x2000000;
+        else act->aiEvents |= 8;
+        act->treasureCount++;
     }
     PlaySe(0x40);
     Var_AddClamp(0x2C, 1, 0, 9999999);

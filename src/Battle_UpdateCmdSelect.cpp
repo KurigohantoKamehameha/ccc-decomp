@@ -3,7 +3,7 @@
 
 struct Pd { char _0[0x3C]; int f3C; char _1[0x14]; int f54; };
 struct Snd; struct Ie { int v; }; struct Ix2 { char p[0x104]; union { int f104[7]; Ie w[7]; struct { int v[7]; } a; }; }; struct Iv { int v[256]; }; struct Iw { int v[2]; };
-struct BattleHudView : BattleHud { void Clr(int i) { supportMarks[i].on = 0; supportMarks[i].time = 0; }     bool On() const { return f7EC & 1; } };
+struct BattleHudView : BattleHud { void Clr(int i) { supportMarks[i].on = 0; supportMarks[i].time = 0; }     bool On() const { return supportFlags & 1; } };
 extern "C" { extern Pd g_Pad; extern Snd *g_Sound; int BattleHud_IsCmdPanelDone(BattleHudView *); int Battle_IsFoeFlagged(void); void BattleHud_OpenDialog(BattleHudView *); int BattleHud_GetDialogResult(BattleHudView *); void Battle_Finish(Battle *); void Sound_PlaySeIndex(Snd *, int, bool, void *, int, int);
 void BattleHud_OpenCmdPanel(BattleHudView *, int, int, int, int); void Battle_ResolveFoeCmd(Battle *, int *, int *, int); int Battle_TryChangeCmd(Battle *, int, int *, int); int Pad_IsFastRepeat(Pd *, int); int BattleCmd_IsHougu(int); int Battle_GetCmdMpCost(Battle *, int, int); }
 inline bool P3C(const Pd &p) { return p.f3C == 0; }
@@ -36,7 +36,7 @@ extern "C" int Battle_UpdateCmdSelect(Battle *battle)
     case 1:
         int r = BattleHud_GetDialogResult((BattleHudView *)battle->hud);
         if (r > 0) {
-            battle->fF0 |= 4;
+            battle->resultFlags |= 4;
             Battle_Finish(battle);
             return 1;
         }
@@ -77,13 +77,13 @@ extern "C" int Battle_UpdateCmdSelect(Battle *battle)
             } else
                 Se(5);
             if (BattleCmd_IsHougu(battle->side[0].cmd[*c])) {
-                if (battle->side[0].fB8 > 0)
-                    battle->side[0].fB8--;
+                if (battle->side[0].houguCount > 0)
+                    battle->side[0].houguCount--;
             }
             v = Battle_GetCmdMpCost(battle, v, *c);
             Battle *b = Battle_Get();
             if (b)
-                Ad(b->side[0].f50, -v);
+                Ad(b->side[0].mpUsed, -v);
             battle->side[0].cmd[*c] = 0;
             if (battle->side[0].supportAction == *c)
                 ((Iv *)battle)->v[0x7F] = -1;
@@ -98,7 +98,7 @@ extern "C" int Battle_UpdateCmdSelect(Battle *battle)
     }
     if (*c >= 6 && top) {
         *c = 6;
-        battle->side[0].f48 = 0;
+        battle->side[0].pickedCmd = 0;
     }
     return res;
 }

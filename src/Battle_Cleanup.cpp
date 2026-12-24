@@ -29,7 +29,7 @@ void Battle_Cleanup(Battle *battle)
         BattleMenu_Dtor(battle->hud, 3);
         battle->hud = 0;
     }
-    if (battle->f31C != -1) Sound_StopVoice(g_Sound, 0, 0);
+    if (battle->savedTrack != -1) Sound_StopVoice(g_Sound, 0, 0);
     for (int i = 0; i < 4; ++i) {
         if (battle->units[i]) {
             BattleUnit_Dtor(battle->units[i], 3);
@@ -49,9 +49,9 @@ void Battle_Cleanup(Battle *battle)
     GameCamera_SetRoll(g_Camera, 0.0f);
     GameCamera_StartRollStep(g_Camera, 0.0f, 0);
     if (!(battle->flags & 4)) {
-        if (battle->f31C != -1) {
+        if (battle->savedTrack != -1) {
             int play = 1;
-            Sound_PlayVoice((void *)(g_Sound), (char *)(battle->f31C), 0, play, (void *)(30), 127);
+            Sound_PlayVoice((void *)(g_Sound), (char *)(battle->savedTrack), 0, play, (void *)(30), 127);
         }
     } else {
         Sound_StopVoice(g_Sound, 0, 0);

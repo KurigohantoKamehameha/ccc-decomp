@@ -5,7 +5,7 @@ inline int Clamp(const int &v, const int &lo, const int &hi) { return v < lo ? l
 extern "C" int Battle_GetInfoRank(Battle *battle, int i, int maximum, int skipBonus)
 {
     BattleUnit *u = battle->units[i];
-    int id = u->f11B0;
+    int id = u->infoRank;
     int n;
     if (id != -1) {
         n = id;

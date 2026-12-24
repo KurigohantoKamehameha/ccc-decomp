@@ -51,7 +51,7 @@ extern "C" void Proc_UpdateInput(void)
             if (go)
             {
                 Actor_DeleteEffect(a);
-                a->respawnTime = a->f78;
+                a->respawnTime = a->respawnEvent;
                 a->flags |= 0x40000000;
                 a->flags = a->flags & (~0x2000000);
                 ActorMgr_Unlink(a);
@@ -113,10 +113,10 @@ extern "C" void Proc_UpdateInput(void)
                         {
                             V4 s;
                             Model_GetBoundSphere((int *)&a->resource.flags, &s, &s.r);
-                            s.r *= a->settings->f8;
-                            s.x *= a->settings->f8;
-                            s.y *= a->settings->f8;
-                            s.z *= a->settings->f8;
+                            s.r *= a->settings->modelScale;
+                            s.x *= a->settings->modelScale;
+                            s.y *= a->settings->modelScale;
+                            s.z *= a->settings->modelScale;
                             s.x += a->position.x;
                             s.y += a->position.y;
                             s.z += a->position.z;
@@ -141,9 +141,9 @@ extern "C" void Proc_UpdateInput(void)
         for (n = h->next; n != h; n = n->next)
         {
             if (n->a->kind == 0)
-                n->a->f4C &= 0x40000;
+                n->a->aiEvents &= 0x40000;
             else
-                n->a->f4C &= 0x40008;
+                n->a->aiEvents &= 0x40008;
         }
     }
 }

@@ -72,22 +72,22 @@ extern "C" void BattleHud_UpdateCmdPanel(BattleHud *hud)
                         Battle_PlayTurnVoice(b);
                     }
                     bool ch = false;
-                    if (hud->f81C < 0) {
-                        hud->f81C = 0;
+                    if (hud->revealIndex < 0) {
+                        hud->revealIndex = 0;
                         ch = true;
                     }
                     for (int i = 0; i < hud->foeCmdCount; i++) {
-                        bool ok = hud->f81C >= i;
-                        if (!ok && hud->f820[i - 1] >= 3) {
-                            if (hud->f820[i - 1] == 3) {
-                                hud->f81C++;
+                        bool ok = hud->revealIndex >= i;
+                        if (!ok && hud->revealFrames[i - 1] >= 3) {
+                            if (hud->revealFrames[i - 1] == 3) {
+                                hud->revealIndex++;
                                 ch = true;
                             }
                             ok = true;
                         }
                         if (ok) {
-                            if (++hud->f820[i] > 16) {
-                                hud->f820[i] = 17;
+                            if (++hud->revealFrames[i] > 16) {
+                                hud->revealFrames[i] = 17;
                                 if (i == hud->foeCmdCount - 1)
                                     hud->revealing = false;
                             }

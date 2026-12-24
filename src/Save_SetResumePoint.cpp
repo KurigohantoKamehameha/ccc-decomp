@@ -17,7 +17,7 @@ extern "C" void Save_SetResumePoint(int mode, int a, int b)
 {
     g_Save.f5C &= ~7;
     g_Save.f30 = Fix(a);
-    g_Save.f34 = Fix(b);
+    g_Save.resumeEntryPoint = Fix(b);
     switch (mode) {
     case 0:
         g_Save.resumeX = 0;

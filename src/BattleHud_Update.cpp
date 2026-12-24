@@ -38,11 +38,11 @@ extern "C" void BattleHud_Update(BattleHud *hud)
             BattleView *b = (BattleView *)Battle_Get();
             if (hud->cmdPanelKind == 3 && hud->cmdLayout.motion == 3 && Layout_IsMotionStop(&hud->cmdLayout) && hud->f83C == 0 && hud->f908)
                 hud->f908 = false;
-            if (!(hud->f7EC & 2)) {
+            if (!(hud->supportFlags & 2)) {
                 if (hud->fAE0 >= 13) {
                     Se(0x22, true);
                     hud->fAE0 = 0;
-                    hud->f7EC |= 2;
+                    hud->supportFlags |= 2;
                 } else
                     hud->fAE0++;
             }
@@ -82,10 +82,10 @@ extern "C" void BattleHud_Update(BattleHud *hud)
         *(bool *)&hud->blinkOn[4] ^= 1;
         hud->blinkTimer[4] = 0.0f;
     }
-    if (hud->f7EC & 1)
+    if (hud->supportFlags & 1)
         BattleHud_UpdateSupport(hud);
     BattleView *b = (BattleView *)Battle_Get();
-    if (b && b->Ptr(0)->f50 > 0 && hud->cmdPanelKind != 3) {
+    if (b && b->Ptr(0)->mpUsed > 0 && hud->cmdPanelKind != 3) {
         g_HudMpDrain += (Chara_GetMpPercent((*b->units)->actor)) - BattleUnit_MpPercent(0);
     }
     if (hud->f83C & 2)

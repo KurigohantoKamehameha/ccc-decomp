@@ -2,33 +2,28 @@
 
 extern "C" {
 
-typedef int s32;
-typedef signed char s8;
-typedef unsigned char u8;
-typedef float f32;
-typedef s32 M2C_UNK;
 void LookAt_SetRange(void *, float);
 void LookAt_EnablePitch(void *);
 void LookAt_EnableYaw(void *);
 void LookAt_ClearHold(void *);
 void LookAt_EnableBody(void *);
 int LookAt_SyncToPose(void *);
-M2C_UNK LookAt_ReadHeadPose(f32, void *, s32);
+int LookAt_ReadHeadPose(float, void *, int);
 void LookAt_Resume(ActorMotion *motion)
 {
-  s32 new_var;
-  f32 temp_f12;
+  int new_var;
+  float temp_f12;
   if (motion->suspended != 0)
   {
     motion->active = 0;
-    motion->disabled = (u8) motion->savedDisabled;
+    motion->disabled = (unsigned char) motion->savedDisabled;
     LookAt_SetRange(motion, 3.0f);
     LookAt_SyncToPose(motion);
     LookAt_ClearHold(motion);
     LookAt_EnablePitch(motion);
     LookAt_EnableYaw(motion);
     LookAt_EnableBody(motion);
-    new_var = (s32) motion->savedState;
+    new_var = (int) motion->savedState;
     temp_f12 = motion->savedRangeSq;
     motion->state = new_var;
     motion->rangeSq = temp_f12;

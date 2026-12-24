@@ -16,7 +16,7 @@ void Save_ApplyLoaded(void)
         g_GameState.f8 = 0x47;
     } else if (2 & g_Save.f5C) {
         g_GameState.f8 = g_Save.f30;
-        g_GameState.f10 = g_Save.f34;
+        g_GameState.entryPoint = g_Save.resumeEntryPoint;
     } else
         g_GameState.f8 = g_Save.f64;
     g_GameState.fC = -1;

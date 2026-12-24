@@ -57,10 +57,10 @@ extern "C" bool BattleUnit_CheckPatternCond(BattleUnitView *unit, int type, int 
     case 0xb: r = o && Chara_GetMpPercent(o) >= 25.0f; break;
     case 0xc: r = unit->ailmentFlags != 0; break;
     case 0xd: r = t->ailmentFlags != 0; break;
-    case 0xe: r = b->fC4 >= 0x48; break;
-    case 0xf: r = b->fC4 >= 0x24; break;
-    case 0x10: r = b->fC4 >= 0x12; break;
-    case 0x11: r = b->fC4 < 0x12; break;
+    case 0xe: r = b->actionCount >= 0x48; break;
+    case 0xf: r = b->actionCount >= 0x24; break;
+    case 0x10: r = b->actionCount >= 0x12; break;
+    case 0x11: r = b->actionCount < 0x12; break;
     case 0x19: r = !b->Is(8); break;
     case 0x1a: r = b->Is(8); break;
     case 0x1b: r = b->turn + 1 == kind; break;

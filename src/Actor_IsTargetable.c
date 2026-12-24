@@ -1,19 +1,17 @@
-typedef unsigned int undefined4;
-typedef unsigned int uint;
 int CharaId_IsNpc();
-undefined4 Actor_IsTargetable(int param_1, int param_2)
+unsigned int Actor_IsTargetable(int param_1, int param_2)
 {
   int iVar1;
-  uint uVar2;
-  uint uVar3;
-  if (((*((uint *) (param_1 + 0x1c))) & 0x80000080) != 0)
+  unsigned int uVar2;
+  unsigned int uVar3;
+  if (((*((unsigned int *) (param_1 + 0x1c))) & 0x80000080) != 0)
   {
     return 0;
   }
-  uVar2 = *((uint *) (param_1 + 0x40));
+  uVar2 = *((unsigned int *) (param_1 + 0x40));
   if ((uVar2 & 0x4000000) == 0)
   {
-    uVar3 = *((uint *) (param_1 + 0x48));
+    uVar3 = *((unsigned int *) (param_1 + 0x48));
   }
   else
   {
@@ -23,7 +21,7 @@ undefined4 Actor_IsTargetable(int param_1, int param_2)
     }
     ;
   }
-  if (((*((uint *) (param_1 + 0x48))) & 1) != 0)
+  if (((*((unsigned int *) (param_1 + 0x48))) & 1) != 0)
   {
     return 0;
   }

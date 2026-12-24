@@ -2,11 +2,7 @@
 #include "game/protos.h"
 #include "game/layout.h"
 #include "game/info_matrix.h"
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
-typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
-typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
-typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
+
 extern int InfoMatrix_vtable;
 int InfoMatrixRules_Dtor();
 int InfoMatrixGroups_Dtor();
@@ -14,7 +10,7 @@ int ScrollBar_Dtor();
 int __vec_delete();
 int InfoMatrixState_Dtor();
 
-void InfoMatrix_Dispose(InfoMatrix *matrix,uint param_2)
+void InfoMatrix_Dispose(InfoMatrix *matrix,unsigned int param_2)
 {
   if (matrix != 0) {
     matrix->vtable = &InfoMatrix_vtable;

@@ -12,7 +12,7 @@ struct BattleUnitView : BattleUnit {
 
 struct Hid { unsigned char v[4]; const unsigned char &Rf(int i) const { return v[i]; } unsigned char At(int i) const { return v[i]; } };
 struct BattleView : Battle {
-    const unsigned char *Hd(int i) const { return &(*(Hid *)f3FC).v[i]; }
+    const unsigned char *Hd(int i) const { return &(*(Hid *)undying).v[i]; }
     const BattleSide &At(int i) const { const BattleSide *p = side; return p[i]; }
     BattleUnitView *Get(int i) const { return (i < 0 || i >= 4) ? 0 : (BattleUnitView *)units[i]; }
 };
@@ -45,7 +45,7 @@ extern "C" void BattleHud_DrawUnitPanel(S *s, int side)
     int y = (int)pos.y;
     unsigned int col = c.v;
     if (act) val = Chara_GetHp(act);
-    if ((*(Hid *)b->f3FC).At(side) || (side == 1 && (b->flags & 0x400))) val = 10000;
+    if ((*(Hid *)b->undying).At(side) || (side == 1 && (b->flags & 0x400))) val = 10000;
     BattleHud_DrawNumber4(val, x, y, col, z, 0x1340016, 12);
     pos.x = pos.y = pos.z = 0.0f;
     c.v = 0;
@@ -53,7 +53,7 @@ extern "C" void BattleHud_DrawUnitPanel(S *s, int side)
     else if (side == 1) Part(&s->layout, s_hp_gage_enm, &pos, &c);
     int alpha; unsigned int white; float fx = pos.x; float fy = pos.y; alpha = c.a; white = (alpha << 24) | 0xFFFFFF; x = (int)fx; y = (int)fy;
     float pct = act ? Chara_GetHpPercent(act) : 0.0f;
-    if ((*(Hid *)b->f3FC).At(side) || (side == 1 && (b->flags & 0x400))) pct = 100.0f;
+    if ((*(Hid *)b->undying).At(side) || (side == 1 && (b->flags & 0x400))) pct = 100.0f;
     float sub = 0.0f;
     unsigned int glow = 0;
     if (alpha >= 0xFF) {
@@ -71,7 +71,7 @@ extern "C" void BattleHud_DrawUnitPanel(S *s, int side)
     if (side == 0) {
 int hp; int m; if (act) { hp = Chara_GetMp(act); m = Chara_GetMpPercent(act); } else { hp = 0; m = 0; } int md = s->f740; float mp = m; if (md != 3) hp = BattleUnit_Mp(0); else g_HudMpDrain = 0.0f;
         Part(&s->layout, s_mp_no_pc, &pos, &c);
-x = (int)pos.x; y = (int)pos.y; float gz = g_HudMpDrain; if (gz != 0.0f && b->At(0).f50 > 0) BattleHud_DrawNumber4(hp, x, y, *(unsigned int *)&c, z, 0x1340016, 12); else BattleHud_DrawNumber4(hp, x, y, *(unsigned int *)&c, z, 0x1340016, 12);
+x = (int)pos.x; y = (int)pos.y; float gz = g_HudMpDrain; if (gz != 0.0f && b->At(0).mpUsed > 0) BattleHud_DrawNumber4(hp, x, y, *(unsigned int *)&c, z, 0x1340016, 12); else BattleHud_DrawNumber4(hp, x, y, *(unsigned int *)&c, z, 0x1340016, 12);
         Part(&s->layout, s_mp_gage_pc, &pos, &c);
 x = (int)pos.x; y = (int)pos.y; float gm = g_HudMpDrain; alpha = c.a; if (gm != 0.0f) BattleHud_DrawPercentBar(x, y, Rgb(alpha, 0xFFFFFF), 0x1F40027, side == 1, side == 1, z, Rgb(s->f7D4.Val(s->f7CC, 128.0f, 255.0f) & 0xFF, 0xFF), mp, gm); else BattleHud_DrawPercentBar(x, y, Rgb(alpha, 0xFFFFFF), 0x1F40027, side == 1, side == 1, z, 0, mp, 0.0f);
     }

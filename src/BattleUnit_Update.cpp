@@ -20,7 +20,7 @@ void Mat4_Set(Mat4A *, float, float, float, float, float, float, float, float, f
 void Vfpu_Mat4Identity(Mat4A *); void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *);
 void BattleProp_SetMatrix(int, Mat4A *);
 inline float Lerp(const float &a, const float &b, const float &t) { return a + (b - a) * t; }
-inline int Flag(Battle *b, int i) { unsigned char *p = b->f3FC; p += i; return *p; }
+inline int Flag(Battle *b, int i) { unsigned char *p = b->undying; p += i; return *p; }
 void BattleUnit_Update(BattleUnit *unit)
 {
     int run = 0;

@@ -32,6 +32,6 @@ s->str = (char *)Script_ReadOpOperands2(s, s->pc, &a, &b);
         Actor_PlayMotionOf(act, tgt, *a, *b, 0.0f);
         *((unsigned int *)act->model) |= 4;
         act->f1BD0 = *b;
-        act->f958 = 4;
+        act->footprintDelay = 4;
     }
 }

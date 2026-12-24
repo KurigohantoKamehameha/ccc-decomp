@@ -1,9 +1,7 @@
 #include "game/funcs.h"
 #include "game/layout.h"
 #include "game/sg.h"
-typedef unsigned char undefined;
-typedef unsigned char undefined1;
-typedef unsigned int undefined4;
+
 extern int Sg_LoadPack_method;
 extern int g_TaskList;
 extern int Sg_vtable;
@@ -23,7 +21,7 @@ int __vec_new();
 int SgState_Ctor();
 int Sg_SetState();
 int IntRing_Ctor();
-int Sg_Ctor(Sg *sg, undefined4 param_2, undefined4 param_3)
+int Sg_Ctor(Sg *sg, unsigned int param_2, unsigned int param_3)
 {
   List_Init(sg, 0);
   sg->vtable = &Sg_vtable;

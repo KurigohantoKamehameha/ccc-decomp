@@ -37,7 +37,7 @@ extern "C" void Actor_UpdateFootsteps(Actor *actor, int arg)
         if (!step) {
             Model_GetWorldMatrixById(((char *)&actor->resource), 0x10, &m);
             int x400000 = actor->stateFlags & 0x400000;
-            h = __builtin_allegrex_abs_s(spos.y - (3 + m.r)->y + actor->fA90);
+            h = __builtin_allegrex_abs_s(spos.y - (3 + m.r)->y + actor->footRestHeight);
             if (!(x400000)) {
                 lim = 0.05f;
                 float next = h;
@@ -60,7 +60,7 @@ extern "C" void Actor_UpdateFootsteps(Actor *actor, int arg)
                 }
             }
             Model_GetWorldMatrixById(((char *)&actor->resource), 0x13, &m);
-            h = __builtin_allegrex_abs_s(spos.y - m.r[3].y + actor->fA90);
+            h = __builtin_allegrex_abs_s(spos.y - m.r[3].y + actor->footRestHeight);
             if (!(0x800000 & actor->stateFlags)) {
                 lim = 0.05f;
                 if (Flag_Get(0x62))

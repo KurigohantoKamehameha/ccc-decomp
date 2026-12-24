@@ -1,11 +1,10 @@
-typedef int s32;
 void PaletteAnim_Apply(void *);
 void PaletteAnim_Restore(void *);
 void Model_DrawSorted(void *);
-void Actor_Draw(s32 arg0)
+void Actor_Draw(int arg0)
 {
-  s32 var_s1_2;
-  s32 var_s2;
+  int var_s1_2;
+  int var_s2;
   void *var_s0;
   void *var_s1;
   var_s2 = 0;

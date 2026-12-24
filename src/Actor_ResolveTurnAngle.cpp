@@ -13,7 +13,7 @@ inline int Index(Actor *actor)
     int index = 0;
     switch (actor->group) {
     case 0:
-        index = g_GameState.f10;
+        index = g_GameState.entryPoint;
         break;
     case 1:
         index = 1;

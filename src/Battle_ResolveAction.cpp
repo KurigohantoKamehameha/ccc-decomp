@@ -12,14 +12,14 @@ extern "C" { extern void *g_Camera; extern void *g_Sound; int Sound_PlaySeIndex(
 void GameCamera_SetMode(void *, int, int); void GameCamera_StartKeyShot(void *, int); int Battle_GetActionTime(int, int); void Battle_SelectUnitAction(Battle *, int, int, int); void Battle_SetChain(Battle *, int); void BattleUnit_StartAction(BattleUnit *, int); int Battle_IsUnitUp(Battle *, int, int); int BattleAction_IsBreak(int); int BattleAction_IsGuard(int); int Battle_GetChain(Battle *); void BattleHud_ShowEven(void *); int BattleAction_IsSkill(int); void BattleUnit_ClearHits(BattleUnit *); int BattleCmd_IsAttack(void *); int BattleCmd_IsBreak(void *); int BattleCmd_IsGuard(void *); int BattleCmd_IsSkill(void *); int Battle_JudgeSkills(Battle *, void **, int, unsigned char *); int Battle_JudgeCmds(Battle *, void **); int Battle_GetUnitActionForCmd(Battle *, int, void *, int); void BattleUnit_UpdateScript(BattleUnit *); void BattleUnit_Update(BattleUnit *); void Battle_StartActions(Battle *); }
 struct Hv { BattleHudView *v[256]; }; struct Hw { BattleHudView *h; };
 inline void St(Battle *s, int i, int v) { BattleHudView *h = ((BattleHudView *)s->hud); h->logTurns[i].id = v; h->logTurns[i].state = 0; h->logTurns[i].time = 0; }
-inline unsigned char Lk(const BattleSide *q, int i, int t) { return q[i].f3C[t]; }
-inline void SetT(Battle *s, int i, int a, int b, int c) { s->f3E4[i].f0 = a; s->f3E4[i].f4 = b; s->f3E4[i].f8 = c; }
+inline unsigned char Lk(const BattleSide *q, int i, int t) { return q[i].paralyzed[t]; }
+inline void SetT(Battle *s, int i, int a, int b, int c) { s->logRequests[i].kind = a; s->logRequests[i].chain = b; s->logRequests[i].f8 = c; }
 inline void Se2(int n, bool c) { Sound_PlaySeIndex(g_Sound, n, c, 0, 0x7F, 0x40); }
 inline void Se(int n) { Se2(n, 1); }
 inline void Draw(Battle *s) { for (int j = 0; j < 2; j++) { s->helpKinds[j] = 0xF; s->unitFlags[j] |= 0x20; s->unitFlags[j] |= 0x100; } GameCamera_SetMode(g_Camera, 0xE, 0); }
 inline void Miss(Battle *s) { for (int j = 0; j < 2; j++) { s->helpKinds[j] = 0xF; s->unitFlags[j] |= 0x400; } GameCamera_SetMode(g_Camera, 0xE, 0); }
-inline int L39(BattleUnitArray &l, int i) { BattleUnit *u = l.At(i); return u->f1138; }
-inline int PI(Battle *s, BattleUnitArray &l, int i) { return Battle_GetActionTime(s->side[i].fBC, L39(l, i)); }
+inline int L39(BattleUnitArray &l, int i) { BattleUnit *u = l.At(i); return u->actionTimes; }
+inline int PI(Battle *s, BattleUnitArray &l, int i) { return Battle_GetActionTime(s->side[i].action, L39(l, i)); }
 inline void Dn(Battle *s, bool *done, int i, int v) { done[i] = 1; { BattleHudView *h = ((Hv *)s)->v[0xF8]; h->logTurns[i].id = v; h->logTurns[i].state = 0; h->logTurns[i].time = 0; } Se(0x72); }
 inline BattleUnit *Gr(BattleUnit **u, int i) { return u[i]; } inline BattleUnit *Gv(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; } inline BattleUnit *Gw(BattleUnitArray &l, int i) { return l.u[i]; } inline BattleUnit *Gx(BattleUnitArray *l, int i) { return l->At(i); }
 extern "C" void Battle_ResolveAction(Battle *battle)
@@ -61,14 +61,14 @@ extern "C" void Battle_ResolveAction(Battle *battle)
         if (done[0] && done[1]) { best = 2; battle->unitFlags[0] |= 2; battle->unitFlags[1] |= 2; }
         else for (int i = 0; i < 2; i++) {
             int o = i == 0; if (!done[i]) { int id;
-            if (i == 0 && (battle->winFlags & 1)) { Battle_SelectUnitAction(battle, 0, 0, 0); best = 0; id = battle->side[i].fBC; }
-            else if (i == 1 && (battle->winFlags & 2)) { Battle_SelectUnitAction(battle, 1, 0, 0); best = 1; id = battle->side[i].fBC; }
+            if (i == 0 && (battle->winFlags & 1)) { Battle_SelectUnitAction(battle, 0, 0, 0); best = 0; id = battle->side[i].action; }
+            else if (i == 1 && (battle->winFlags & 2)) { Battle_SelectUnitAction(battle, 1, 0, 0); best = 1; id = battle->side[i].action; }
             else {
                 void *cs[2]; cs[i] = (void *)battle->side[i].cmd[battle->actionIdx]; cs[o] = 0;
                 unsigned char t = 0; int r = Battle_JudgeSkills(battle, cs, battle->actionIdx - 1, &t);
                 if (r == -1) r = Battle_JudgeCmds(battle, cs);
-                if (r != -1) { Battle_SelectUnitAction(battle, i, 0, 1); best = r; id = battle->side[i].fBC; }
-                else { best = -1; Miss(battle); id = battle->side[i].fBC; }
+                if (r != -1) { Battle_SelectUnitAction(battle, i, 0, 1); best = r; id = battle->side[i].action; }
+                else { best = -1; Miss(battle); id = battle->side[i].action; }
             }
             if (id == 8) { battle->unitFlags[o] |= 0x400; Draw(battle); } }
         }
@@ -83,7 +83,7 @@ extern "C" void Battle_ResolveAction(Battle *battle)
             int r = Battle_GetChain(battle);
             BattleUnit *u = battle->units.At(i);
             if (q) { battle->chain = 0; r = battle->chain; int x = -1; if (u) x = u->state; if (x != 4 && x != 0xC && x != 0xD) r = 1; }
-            ids[i] = battle->side[i].fBC = Battle_GetUnitActionForCmd(battle, i, (void *)battle->side[i].cmd[battle->actionIdx], r);
+            ids[i] = battle->side[i].action = Battle_GetUnitActionForCmd(battle, i, (void *)battle->side[i].cmd[battle->actionIdx], r);
             if (!Battle_IsUnitUp(battle, i, battle->actionIdx)) { battle->unitFlags[i] |= 2; if (ok) ok = 0; }
         }
         int r = battle->judgeResult;
@@ -120,8 +120,8 @@ extern "C" void Battle_ResolveAction(Battle *battle)
         else if (r == 5) { { BattleUnitArray &l = battle->units; l.u[0]->condFlags |= 0x10; } BattleUnit_StartAction(Gr(battle->units.u, 0), 0); BattleUnit_UpdateScript(Gr(battle->units.u, 0)); BattleUnit_Update(Gr(battle->units.u, 0)); if (ids[1] != 8) { BattleUnit_StartAction(Gr(battle->units.u, 1), 0); battle->unitFlags[1] |= 2; battle->unitFlags[1] |= 4; } }
         else if (r == 4) { { BattleUnitArray &l = battle->units; l.u[1]->condFlags |= 0x10; } BattleUnit_StartAction(Gr(battle->units.u, 1), 0); BattleUnit_UpdateScript(Gr(battle->units.u, 1)); BattleUnit_Update(Gr(battle->units.u, 1)); if (ids[0] == 8) BattleUnit_StartAction(Gr(battle->units.u, 0), 8); else { BattleUnit_StartAction(Gr(battle->units.u, 0), 0); battle->unitFlags[0] |= 0x80; } }
         else if (r == 6) { { BattleUnitArray &l = battle->units; l.u[1]->condFlags |= 0x10; } BattleUnit_StartAction(Gr(battle->units.u, 1), 0); BattleUnit_UpdateScript(Gr(battle->units.u, 1)); BattleUnit_Update(Gr(battle->units.u, 1)); if (ids[0] != 8) { BattleUnit_StartAction(Gr(battle->units.u, 0), 0); battle->unitFlags[0] |= 2; battle->unitFlags[0] |= 4; } }
-        else if (r == 7) { battle->unitFlags[0] |= 0x200; { BattleUnitArray &l = battle->units; l.u[1]->condFlags |= 0x10; } battle->helpKinds[0] = Battle_GetActionTime(battle->side[1].fBC, Gr(battle->units.u, 1)->f1138); }
-        else if (r == 8) { battle->unitFlags[1] |= 0x200; { BattleUnitArray &l = battle->units; l.u[0]->condFlags |= 0x10; } battle->helpKinds[1] = Battle_GetActionTime(battle->side[0].fBC, Gr(battle->units.u, 0)->f1138); }
+        else if (r == 7) { battle->unitFlags[0] |= 0x200; { BattleUnitArray &l = battle->units; l.u[1]->condFlags |= 0x10; } battle->helpKinds[0] = Battle_GetActionTime(battle->side[1].action, Gr(battle->units.u, 1)->actionTimes); }
+        else if (r == 8) { battle->unitFlags[1] |= 0x200; { BattleUnitArray &l = battle->units; l.u[0]->condFlags |= 0x10; } battle->helpKinds[1] = Battle_GetActionTime(battle->side[0].action, Gr(battle->units.u, 0)->actionTimes); }
         else if (r == 9) { battle->unitFlags[0] |= 0x200; { BattleUnitArray &l = battle->units; l.u[1]->condFlags |= 0x10; } battle->helpKinds[0] = 0x270F; }
         else if (r == 10) { battle->unitFlags[1] |= 0x200; { BattleUnitArray &l = battle->units; l.u[0]->condFlags |= 0x10; } battle->helpKinds[1] = 0x270F; }
         else if (r == 11) { battle->unitFlags[0] |= 0x200; { BattleUnitArray &l = battle->units; l.u[1]->condFlags |= 0x10; } battle->helpKinds[0] = 0x270F; }
@@ -156,7 +156,7 @@ extern "C" void Battle_ResolveAction(Battle *battle)
         if (best == i && !(battle->unitFlags[i] & 0x100)) {
             int n = battle->side[i].chainCount % 6 + 1; battle->side[i].chainPos = n; int k = n - 1;
             if (n == 1) { SetT(battle, i, 1, n, -1); hit = 1; if (((BattleHudView *)battle->hud)->Ge(o).d != -1 && ((BattleHudView *)battle->hud)->Ge(o).a != -1) SetT(battle, o, 3, -1, -1); }
-            else if (n >= 2) { battle->f3E4[i].f0 = 2; battle->f3E4[i].f4 = n; hit = 1; battle->f3E4[i].f8 = k; }
+            else if (n >= 2) { battle->logRequests[i].kind = 2; battle->logRequests[i].chain = n; hit = 1; battle->logRequests[i].f8 = k; }
             battle->side[i].skillUsed[battle->actionIdx] = 1; battle->side[i].chainCount++;
         } else {bool w = 0; if (best == i) if (battle->unitFlags[i] & 0x100) w = 1; battle->side[i].skillUsed[battle->actionIdx] = w; battle->side[i].chainPos = 0; battle->side[i].chainCount = 0;
         }
@@ -167,18 +167,18 @@ extern "C" void Battle_ResolveAction(Battle *battle)
     }
     if (!hit) for (int i = 0; i < 2; i++) {
         if (((BattleHudView *)battle->hud)->Ge(i).d != -1 && ((BattleHudView *)battle->hud)->Ge(i).a != -1) {
-            if ((battle->side[0].fBC == 8 && battle->side[1].fBC != 0) || (best >= 3 && best < 7)) ((BattleHudView *)battle->hud)->Hit(i);
+            if ((battle->side[0].action == 8 && battle->side[1].action != 0) || (best >= 3 && best < 7)) ((BattleHudView *)battle->hud)->Hit(i);
             else SetT(battle, i, 3, -1, -1);
         }
     }
-    if (best == 0) { battle->side[0].fDC[battle->actionIdx] = 2; battle->side[1].fDC[battle->actionIdx] = 1; }
-    else if (best == 1) { battle->side[0].fDC[battle->actionIdx] = 1; battle->side[1].fDC[battle->actionIdx] = 2; battle->fC8 &= ~1; }
-    else if (best == 2) { battle->side[0].fDC[battle->actionIdx] = 0; battle->side[1].fDC[battle->actionIdx] = 0; battle->fC8 &= ~1; }
-    else if (best == 3) { battle->side[0].fDC[battle->actionIdx] = 2; battle->side[1].fDC[battle->actionIdx] = 2; }
-    else if (best == 4) { battle->side[0].fDC[battle->actionIdx] = 2; battle->side[1].fDC[battle->actionIdx] = 2; }
-    else if (best == 5) { battle->side[0].fDC[battle->actionIdx] = 2; battle->side[1].fDC[battle->actionIdx] = 1; }
-    else if (best == 6) { battle->side[0].fDC[battle->actionIdx] = 1; battle->side[1].fDC[battle->actionIdx] = 2; battle->fC8 &= ~1; }
-    else { battle->side[0].fDC[battle->actionIdx] = 0; battle->side[1].fDC[battle->actionIdx] = 0; }
+    if (best == 0) { battle->side[0].results[battle->actionIdx] = 2; battle->side[1].results[battle->actionIdx] = 1; }
+    else if (best == 1) { battle->side[0].results[battle->actionIdx] = 1; battle->side[1].results[battle->actionIdx] = 2; battle->fC8 &= ~1; }
+    else if (best == 2) { battle->side[0].results[battle->actionIdx] = 0; battle->side[1].results[battle->actionIdx] = 0; battle->fC8 &= ~1; }
+    else if (best == 3) { battle->side[0].results[battle->actionIdx] = 2; battle->side[1].results[battle->actionIdx] = 2; }
+    else if (best == 4) { battle->side[0].results[battle->actionIdx] = 2; battle->side[1].results[battle->actionIdx] = 2; }
+    else if (best == 5) { battle->side[0].results[battle->actionIdx] = 2; battle->side[1].results[battle->actionIdx] = 1; }
+    else if (best == 6) { battle->side[0].results[battle->actionIdx] = 1; battle->side[1].results[battle->actionIdx] = 2; battle->fC8 &= ~1; }
+    else { battle->side[0].results[battle->actionIdx] = 0; battle->side[1].results[battle->actionIdx] = 0; }
     battle->actions[battle->actionIdx] = best; battle->stateFlags |= 2;
     Battle_StartActions(battle);
     battle->judgeResult = -1;

@@ -8,7 +8,7 @@ void Actor_GetWorldMatrix(struct Mat4 *out, Actor *actor)
     struct Mat4 r;
     float k;
     memcpy(&m, &actor->right, 0x40);
-    k = actor->settings->f8 * actor->scale.x;
+    k = actor->settings->modelScale * actor->scale.x;
     s.w = 1.0f;
     s.x = k;
     s.y = k;

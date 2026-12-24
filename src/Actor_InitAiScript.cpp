@@ -1,12 +1,11 @@
 #include "game/script.h"
 
-typedef unsigned int size_t;
 extern "C" {
 extern int g_ArrayHeaderSize;
 void *BgField_GetDesign(void);
 int DesignData_FindScriptMarker(void *, int);
 Script *Field_GetScript(void);
-void *Heap3_NewArrayTagged(size_t, int);
+void *Heap3_NewArrayTagged(unsigned int, int);
 void Actor_SetAiState(void *, int);
 Script *__vec_new(int, int, int, Script *(*)(Script *));
 }

@@ -26,7 +26,7 @@ extern "C" int Battle_Load(BattleView *view)
     for (int i = 0; i < 4; i++) {
         if (view->slotIds[i] != -1) {
             view->units.u[i] = new Un(i);
-            int c = view->fCC[i]; ok[i] = c != 0; BattleUnit_Load(view->units.At(i), view->slotIds[i], view->f68[i] + view->f78[i], c, -1, view->fA8[i], view->f98[i]);
+            int c = view->fCC[i]; ok[i] = c != 0; BattleUnit_Load(view->units.At(i), view->slotIds[i], view->paramIds[i] + view->paramOffsets[i], c, -1, view->fA8[i], view->f98[i]);
             if (view->slotIds[i] == 0x11) snd[n++] = 0xAA; else if (view->slotIds[i] == 0x12) snd[n++] = 0xAB; else if (view->slotIds[i] == 0x13) snd[n++] = 0xAC; else if (view->slotIds[i] == 0x14) snd[n++] = 0xAD; else if (view->slotIds[i] == 0x21) snd[n++] = 0xAE; else if (view->slotIds[i] == 0x2D) snd[n++] = 0xAF;
         } else view->units.u[i] = 0;
     }
@@ -61,7 +61,7 @@ extern "C" int Battle_Load(BattleView *view)
     }
     Battle_ResetCmds(view); Battle_StartBgm(view);
     if (Flag_Get(0x14BA)) view->flags |= 0x1000;
-    if (g_Battle->flags & 0x100000) view->f438 = EffectSystem_Create(0x22C300B, 1);
+    if (g_Battle->flags & 0x100000) view->effect = EffectSystem_Create(0x22C300B, 1);
     if (view->flags & 0x200) BattleUnit_TryAddEffect(view->units.At(1), 9, 0xFF, 0, 1, 1, 0, 0, 0);
     if (view->flags & 0x4000) BattleUnit_TryAddEffect(view->units.At(1), 9, 0xFF, 0, 1, 2, 0, 0, 0);
     if (view->flags & 0x2000) {

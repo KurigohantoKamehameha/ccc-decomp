@@ -1,12 +1,7 @@
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
-typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
-typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
-typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
 extern char g_NumberDigitImages[1];
-void Number_DrawEx(int param_1, float * param_2, float * param_3, int param_4, int param_5, uint param_6, int param_7, int param_8, int iStackX_0, uint uStackX_4, int iStackX_8);
+void Number_DrawEx(int param_1, float * param_2, float * param_3, int param_4, int param_5, unsigned int param_6, int param_7, int param_8, int iStackX_0, unsigned int uStackX_4, int iStackX_8);
 
-void Number_Draw(float *pos,int value,int width,uint align,int color,int layer,
+void Number_Draw(float *pos,int value,int width,unsigned int align,int color,int layer,
                   int prio)
 {
   float local_20 [4];

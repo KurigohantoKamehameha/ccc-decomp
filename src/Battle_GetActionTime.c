@@ -1,5 +1,4 @@
-typedef unsigned int undefined4;
-undefined4 Battle_GetActionTime(undefined4 param_1, undefined4 *param_2)
+unsigned int Battle_GetActionTime(unsigned int param_1, unsigned int *param_2)
 {
   int new_var;
   new_var = 0;

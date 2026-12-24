@@ -45,14 +45,14 @@ extern "C" void BattleHud_DrawStatusIcons(BattleHud *hud, int who)
         Layout_ReadPartPos3(hud, Layout_FindPart(hud, s_bst_icon_00), &pos);
         c = Layout_GetPartColorNamed(hud, s_bst_icon_00);
         float fx = pos.x, fy = pos.y;
-        k = hud->f7EC & 1;
+        k = hud->supportFlags & 1;
         x = (int)fx;
         y = (int)fy;
     } else {
         Layout_ReadPartPos3(hud, Layout_FindPart(hud, s_bst_icon_01), &pos);
         c = Layout_GetPartColorNamed(hud, s_bst_icon_01);
         float fx = pos.x, fy = pos.y;
-        k = hud->f7EC & 1;
+        k = hud->supportFlags & 1;
         x = (int)fx;
         y = (int)fy;
     }

@@ -19,7 +19,7 @@ int BattleUnit_Mp(int index)
     int extra = Battle_GetCmdMpCost(battle, index, battle->actionIdx);
     int base = Chara_GetMp(character);
     BattleSide *sides = battle->side;
-    return extra + (base - sides[index].f50);
+    return extra + (base - sides[index].mpUsed);
 }
 
 }

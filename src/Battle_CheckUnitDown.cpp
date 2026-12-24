@@ -25,7 +25,7 @@ extern "C" {
 int BattleUnit_IsDead(BattleUnitView *);
 void BattleUnit_StartAction(BattleUnitView *, int);
 inline BattleUnitView *At(BattleUnitView **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
-inline unsigned char Locked(Battle *b, int i) { int r = 0; if ((i == 1 && (g_Battle->flags & 0x400)) || b->f3FC[i]) r = 1; return r; }
+inline unsigned char Locked(Battle *b, int i) { int r = 0; if ((i == 1 && (g_Battle->flags & 0x400)) || b->undying[i]) r = 1; return r; }
 int Battle_CheckUnitDown(Battle *battle, int i, unsigned char quick)
 {
     bool r = 0;

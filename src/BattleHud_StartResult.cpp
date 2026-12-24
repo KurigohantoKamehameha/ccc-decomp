@@ -43,7 +43,7 @@ void BattleHud_StartResult(BattleHud *hud, Arg arg)
         hud->prevMaxHp = Chara_GetMaxHp(((int)units[0]->actor));
         hud->prevMaxMp = Chara_GetMaxMp(((int)units[0]->actor));
     }
-    hud->f888 = g_Save.paramPoints;
+    hud->oldParamPoints = g_Save.paramPoints;
     int w = -1;
     if (hud->dropCategory != -1 && hud->dropItem != -1)
         w = 0;

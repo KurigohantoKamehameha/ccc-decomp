@@ -17,7 +17,7 @@ extern int BattleBgm_Find(void *context, int second, int first);
 void Battle_StartBgm(Battle *battle)
 {
     SoundTrack *stream = &g_Sound->stream;
-    battle->f31C = stream->track;
+    battle->savedTrack = stream->track;
 
     BattleUnit **units = battle->units;
     BattleUnit *secondUnit = units[1];
@@ -32,11 +32,11 @@ void Battle_StartBgm(Battle *battle)
     }
 
     int track = BattleBgm_Find(battle->fB8, second, first);
-    if (battle->f31C != track) {
+    if (battle->savedTrack != track) {
         int pan = 0;
         Sound_PlayVoice(g_Sound, track, 0, pan, 0, 0x7F);
     } else {
-        battle->f31C = -1;
+        battle->savedTrack = -1;
     }
     battle->track = track;
 }

@@ -72,8 +72,8 @@ typedef struct ActorEffect {
 
 typedef struct ActorSettings {
     unsigned int flags;
-    float f4;
-    float f8;
+    float pushWeight;
+    float modelScale;
     float fC;
     float radius;
     float width;
@@ -103,7 +103,7 @@ typedef struct Actor {
     unsigned int stateFlags;
     unsigned int reactions;
     int f48;
-    int f4C;
+    int aiEvents;
     float speed;
     float f54;
     float acceleration;
@@ -114,7 +114,7 @@ typedef struct Actor {
     int f6C;
     int f70;
     int respawnTime;
-    int f78;
+    int respawnEvent;
     int f7C;
     int f80;
     int f84;
@@ -141,7 +141,7 @@ typedef struct Actor {
     float stickY;
     char pad25C[0x4];
     Script script2;
-    int f340;
+    int aiGoal;
     int aiFlags;
     int aiState;
     int aiSubState;
@@ -164,9 +164,9 @@ typedef struct Actor {
     int aiTimer;
     int aiRandomTimer;
     char pad3D8[0x8];
-    int f3E0;
-    int f3E4;
-    int f3E8;
+    int autoWinCount;
+    int treasureCount;
+    int pendingTrigger;
     int f3EC;
     ActorModel resource;
     char rotations[0x10];
@@ -202,7 +202,7 @@ typedef struct Actor {
     void *aiParams;
     int f950;
     int aiScript;
-    int f958;
+    int footprintDelay;
     int groundAttr;
     int onGround;
     char pad964[0xC];
@@ -233,7 +233,7 @@ typedef struct Actor {
     float turnSpeed;
     float turnYaw;
     char padA8C[0x4];
-    float fA90;
+    float footRestHeight;
     char padA94[0x8];
     int fA9C;
     int variant;

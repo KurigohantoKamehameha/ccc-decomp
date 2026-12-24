@@ -41,7 +41,7 @@ void CharaPackEntry_SetupMaster(CharaPackInfo *info)
         Actor_SetPosVec(((Actor *)info->obj), pPtr);
         Actor_SetRotY(((Actor *)info->obj), g_Save.resumeYaw);
     } else if (m) {
-        int id = g_GameState.f10;
+        int id = g_GameState.entryPoint;
         if (info->spawn != -1)
             id = info->spawn;
         Pt *q = DesignData_FindStartMarker(m, id);
@@ -76,7 +76,7 @@ void CharaPackEntry_SetupMaster(CharaPackInfo *info)
         }
     }
     Actor_SyncLookAt(((Actor *)info->obj));
-    ((Actor *)info->obj)->f958 = 4;
+    ((Actor *)info->obj)->footprintDelay = 4;
     if ((*(int *)&g_GameState.flags) & 0x40) {
         AVec p;
         Actor_GetPos(((Actor *)info->obj), &p);

@@ -2,8 +2,8 @@
 
 extern "C" void Battle_OnResume(Battle *battle)
 {
-    if (battle->f430 != 0) {
+    if (battle->resumeRequested != 0) {
         return;
     }
-    battle->f430 = 1;
+    battle->resumeRequested = 1;
 }

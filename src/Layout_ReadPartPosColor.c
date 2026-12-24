@@ -1,16 +1,11 @@
 #include "game/layout.h"
 
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
-typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
-typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;
-typedef unsigned char bool; typedef int code(); typedef unsigned int size_t; typedef unsigned short word; typedef unsigned int dword;
 int Layout_ReadPartPos3();
 int Layout_GetPartColor();
 
-void Layout_ReadPartPosColor(Layout *layout,int part,int pos,undefined4 *param_4)
+void Layout_ReadPartPosColor(Layout *layout,int part,int pos,unsigned int *param_4)
 {
-  undefined4 uVar1;
+  unsigned int uVar1;
 
   Layout_ReadPartPos3(layout,part,pos);
   uVar1 = Layout_GetPartColor(layout,part);
