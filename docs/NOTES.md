@@ -1377,16 +1377,14 @@ patch there first (`git checkout gcc-3.3.3 -- gcc`, then `git apply` the new one
   allocator removes about half of the differences. The rest suggests the last argument of the second call is sign-extended later in
   the first scheduling pass than in our source. Types, inline helpers and compiler flags do not change it.
 
-## The two C++ array functions, not matched yet (2026-12-24)
+## The two C++ array functions (2026-12-24)
 
 - Both compile with SNC `-O2 -g`; `-O2` and `-O4` and up are further off, and C, C++ and `-Xc=cp` give the same result.
 - `__0FRarray_new_general...` (0x089882EC): 3 instructions off, all registers match. A small inline helper that calls the allocator
   and adds the prefix gives the branch-likely form (`bnel; addu`), written inline it stays a normal branch. A status variable (0 when
   the allocation fails, 1 after the header is written, tested once after both) gives the right blocks and registers. Our build still
   loads the 0 and the 1 and tests them; the target has only `b +3` and a dead second jump to the exit there.
-- `__0FUarray_delete_general...` (0x089885D8): 12 off, same length. Only the parameters `release_fn` and `sized` differ: the target
-  spills them before the first call and stores each one twice, ours keeps them in s0 and s1 until after it. Helper functions,
-  other loop shapes, early returns and extra tests around the body do not change that.
+- `__0FUarray_delete_general...` (0x089885D8) matches now, see the entry of 2026-12-25 below.
 
 ## __do_global_ctors (2026-12-25)
 
@@ -1394,3 +1392,13 @@ patch there first (`git checkout gcc-3.3.3 -- gcc`, then `git apply` the new one
   copied from the entry count first and the bound computed from it in the loop condition:
   `for (remaining = count; last = remaining - 1, remaining = last, remaining >= 0;)`. Computing the bound from the count directly
   gives the bound the count's register.
+
+## _free_r and array_delete_general, and special callee names in the libraries (2026-12-25)
+
+- Both were held up by a placeholder name for a callee, see "The name of a called function changes the code" in docs/MATCHING.md.
+  That applies to library code as well. After pulling, run `tools/split.sh` so that asm/ has the new names.
+- 0x08991C8C is newlib's `_malloc_trim_r`. With the old placeholder name, `_free_r` was 144 off although its source was right.
+- 0x0898824C pushes an array entry on the exception stack. Its callers show that its name has one of the special words, so it is
+  `EhStack_PushArrayAlloc` now. The word is certain, the rest is descriptive. `array_delete_general` then needed only the order
+  release, array, count, width, dtor, release_fn, sized for the guard fields.
+- `_free_r` keeps newlib's variable names: with others, several `addu` operands change places.

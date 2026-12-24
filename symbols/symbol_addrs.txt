@@ -8145,3 +8145,5 @@ sceGuClearStencil = 0x08996DE8; // type:func
 sceGuClearDepth = 0x08996DF8; // type:func
 __kernel_sinf = 0x0898BA80; // type:func
 __kernel_cosf = 0x0898B114; // type:func
+_malloc_trim_r = 0x08991C8C; // type:func
+EhStack_PushArrayAlloc = 0x0898824C; // type:func

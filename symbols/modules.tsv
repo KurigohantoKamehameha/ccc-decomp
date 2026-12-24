@@ -6105,7 +6105,7 @@
 089880E4	bzero	?
 08988104	__do_global_ctors	?
 08988230	func_08988230	?
-0898824C	func_0898824C	?
+0898824C	EhStack_PushArrayAlloc	?
 08988290	__0FKfree_arrayPvUiPFPvi_vPFPv_viTC	?
 089882EC	__0FRarray_new_generalPviUiTBPFPv_vPFPvi_vPFUi_PvTFNDCTD	?
 089884F8	func_089884F8	?
@@ -6191,7 +6191,7 @@
 089910C4	malloc_extend_top	?
 089913AC	_malloc_r	?
 089919E0	_free_r	?
-08991C8C	func_08991C8C	?
+08991C8C	_malloc_trim_r	?
 08991E3C	_realloc_r	?
 08992008	_localeconv_r	?
 08992014	localeconv	?

@@ -135,7 +135,7 @@ struct mallinfo {
   int keepcost;
 };
 void _free_r(struct _reent *reent_ptr, void*);
-int func_08991C8C(struct _reent *reent_ptr, size_t);
+int _malloc_trim_r(struct _reent *reent_ptr, size_t);
 struct malloc_chunk
 {
   size_t prev_size;
@@ -184,7 +184,7 @@ void _free_r(struct _reent *reent_ptr, void* mem)
     ((p)->size = (sz | 0x1));
     (((mbinptr)((char*)&(D_08A2C040[2*(0) + 2]) - 2*(sizeof(size_t))))->fd) = p;
     if ((unsigned long)(sz) >= (unsigned long)__malloc_trim_threshold)
-      func_08991C8C(reent_ptr, __malloc_top_pad);
+      _malloc_trim_r(reent_ptr, __malloc_top_pad);
     __malloc_unlock(reent_ptr);
     return;
   }
@@ -217,7 +217,7 @@ void _free_r(struct _reent *reent_ptr, void* mem)
     { if (sz < 512) { idx = (((unsigned long)(sz)) >> 3); ((((mbinptr)((char*)&(D_08A2C040[2*(0) + 2]) - 2*(sizeof(size_t))))->size) |= ((unsigned long)1 << (idx / 4))); bck = ((mbinptr)((char*)&(D_08A2C040[2*(idx) + 2]) - 2*(sizeof(size_t)))); fwd = bck->fd; p->bk = bck; p->fd = fwd; fwd->bk = bck->fd = p; } else { idx = (((((unsigned long)(sz)) >> 9) == 0) ? (((unsigned long)(sz)) >> 3): ((((unsigned long)(sz)) >> 9) <= 4) ? 56 + (((unsigned long)(sz)) >> 6): ((((unsigned long)(sz)) >> 9) <= 20) ? 91 + (((unsigned long)(sz)) >> 9): ((((unsigned long)(sz)) >> 9) <= 84) ? 110 + (((unsigned long)(sz)) >> 12): ((((unsigned long)(sz)) >> 9) <= 340) ? 119 + (((unsigned long)(sz)) >> 15): ((((unsigned long)(sz)) >> 9) <= 1364) ? 124 + (((unsigned long)(sz)) >> 18): 126); bck = ((mbinptr)((char*)&(D_08A2C040[2*(idx) + 2]) - 2*(sizeof(size_t)))); fwd = bck->fd; if (fwd == bck) ((((mbinptr)((char*)&(D_08A2C040[2*(0) + 2]) - 2*(sizeof(size_t))))->size) |= ((unsigned long)1 << (idx / 4))); else { while (fwd != bck && sz < ((fwd)->size & ~((0x1|0x2)))) fwd = fwd->fd; bck = fwd->bk; } p->bk = bck; p->fd = fwd; fwd->bk = bck->fd = p; } };
   __malloc_unlock(reent_ptr);
 }
-int func_08991C8C(struct _reent *reent_ptr, size_t pad)
+int _malloc_trim_r(struct _reent *reent_ptr, size_t pad)
 {
   long top_size;
   long extra;

@@ -6532,8 +6532,10 @@ src/gu/sceGupDrawSprite.c	08997B50	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -ma
 src/libc/Crt_Sbrk.c	0896DC04	GCC 3.3.3 PSP build (tools/gcc33)	-O3 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/libc/Crt_Start.c	0896D6E4	GCC 3.3.3 PSP build (tools/gcc33)	-O3 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/libc/Crt_Write.c	0896DCF4	GCC 3.3.3 PSP build (tools/gcc33)	-O3 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
+src/libc/EhStack_PushArrayAlloc.cpp	0898824C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/__0FKerror_text6Nan_error_code.c	08987F8C	SNC 1.2.7503.0	-O2 -g
 src/libc/__0FKfree_arrayPvUiPFPvi_vPFPv_viTC.c	08988290	SNC 1.2.7503.0	-O2 -g
+src/libc/__0FUarray_delete_generalPviUiPFPvi_vTCPFPv_vTCTD.c	089885D8	SNC 1.2.7503.0	-O2 -g
 src/libc/__abort_execution.c	08988094	SNC 1.2.7503.0	-O2 -g
 src/libc/__already_marked_for_destruction.c	08987F1C	SNC 1.2.7503.0	-O2
 src/libc/__do_global_ctors.c	08988104	SNC 1.2.7503.0	-O2 -g
@@ -6546,8 +6548,10 @@ src/libc/__malloc_unlock.cpp	08992070	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/__record_needed_destruction.c	08987F38	SNC 1.2.7503.0	-O2 -g
 src/libc/__vec_delete.cpp	08988760	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/__vec_new.cpp	08988594	SNC 1.2.7503.0	-O2 -Xc=cp
+src/libc/_free_r.c	089919E0	SNC 1.2.7503.0	-O2
 src/libc/_localeconv_r.cpp	08992008	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/_malloc_r.c	089913AC	SNC 1.2.7503.0	-O2
+src/libc/_malloc_trim_r.c	08991C8C	SNC 1.2.7503.0	-O2
 src/libc/_mbtowc_r.c	0898C848	SNC 1.2.7503.0	-O2
 src/libc/_memalign_r.c	08991E3C	SNC 1.2.7503.0	-O3
 src/libc/_pure_error_.cpp	089880C0	SNC 1.2.7503.0	-O2 -g -Xc=cp
@@ -6578,7 +6582,6 @@ src/libc/func_08987BA8.c	08987BA8	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -funrol
 src/libc/func_08987D10.c	08987D10	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -fno-strict-aliasing
 src/libc/func_08988028.cpp	08988028	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/func_08988230.cpp	08988230	SNC 1.2.7503.0	-O2 -Xc=cp
-src/libc/func_0898824C.cpp	0898824C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/func_089884F8.cpp	089884F8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/func_0898854C.cpp	0898854C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/func_08988788.cpp	08988788	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -6599,7 +6602,6 @@ src/libc/func_0898C344.c	0898C344	SNC 1.2.7503.0	-O2
 src/libc/func_0898C660.cpp	0898C660	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/func_0898C68C.cpp	0898C68C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/func_0898D2B4.cpp	0898D2B4	SNC 1.2.7503.0	-O2 -Xc=cp
-src/libc/func_08991C8C.c	08991C8C	SNC 1.2.7503.0	-O2
 src/libc/func_089920A4.c	089920A4	SNC 1.2.7503.0	-O2
 src/libc/func_089922FC.c	089922FC	SNC 1.2.7503.0	-O2
 src/libc/func_08992768.c	08992768	SNC 1.2.7503.0	-O2
@@ -6660,7 +6662,6 @@ src/libgcc/func_089951E8.c	089951E8	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/libgcc/func_089952BC.c	089952BC	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/libgcc/func_08995300.c	08995300	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/libgcc/func_08995864.c	08995864	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
-src/libs/func_0899A948.c	0899A948	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -frename-registers -mmadd
 src/libs/_sceSsSdphd_getToneParam.c	0899C20C	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
 src/libs/_sceSsSmf_atick.c	0899C538	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -frename-registers -mno-check-zero-division
 src/libs/_sceSsVoice_allocVoice.c	0899D570	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
@@ -6679,6 +6680,7 @@ src/libs/func_08999EF8.c	08999EF8	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frenam
 src/libs/func_08999F68.c	08999F68	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
 src/libs/func_0899A054.c	0899A054	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -frename-registers
 src/libs/func_0899A090.c	0899A090	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
+src/libs/func_0899A948.c	0899A948	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -frename-registers -mmadd
 src/libs/func_0899ADCC.c	0899ADCC	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
 src/libs/func_0899AF00.c	0899AF00	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
 src/libs/func_0899B524.c	0899B524	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -frename-registers
