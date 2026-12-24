@@ -1,26 +1,13 @@
-typedef int s32;
-typedef unsigned int u32;
-typedef short s16;
-typedef unsigned short u16;
-typedef signed char s8;
-typedef unsigned char u8;
-typedef float f32;
-typedef double f64;
-typedef long long s64;
-typedef unsigned long long u64;
-
-typedef s32 M2C_UNK;
-
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 strcmp(s32, M2C_UNK *);
-extern M2C_UNK D_089BDB14;
-extern M2C_UNK D_089BDB1C;
+int strcmp(int, int *);
+extern int D_089BDB14;
+extern int D_089BDB1C;
 
-s32 FieldObj_IsTreasure(s32 arg0)
+int FieldObj_IsTreasure(int arg0)
 {
-    s32 temp_s0;
+    int temp_s0;
 
     if ((arg0 != 0) &&
         ((temp_s0 = arg0 + 0x120, (strcmp(temp_s0, &D_089BDB14) == 0)) || (strcmp(temp_s0, &D_089BDB1C) == 0))) {

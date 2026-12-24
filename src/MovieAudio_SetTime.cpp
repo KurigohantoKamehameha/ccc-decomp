@@ -1,8 +1,8 @@
 extern "C" {
-typedef unsigned int undefined4;
+
 extern int g_MovieAudioTicks;
 
-undefined4 MovieAudio_SetTime(int param_1, int param_2)
+unsigned int MovieAudio_SetTime(int param_1, int param_2)
 {
     unsigned int new_var;
     new_var = 0;

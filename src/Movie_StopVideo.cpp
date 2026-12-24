@@ -1,5 +1,5 @@
 extern "C" {
-typedef unsigned int undefined4;
+
 extern int g_MovieDecodeTarget;
 int MovieTime_Pop(...);
 int MovieVideo_GetWriteBuffer(...);
@@ -8,11 +8,11 @@ int MovieVideo_GetFreeCount(...);
 int MovieVideo_SetTime(...);
 int sceMpegAvcDecodeStopYCbCr(...);
 
-int Movie_StopVideo(undefined4 param_1, undefined4 *param_2)
+int Movie_StopVideo(unsigned int param_1, unsigned int *param_2)
 {
     int iVar1;
-    undefined4 local_20;
-    undefined4 local_1c;
+    unsigned int local_20;
+    unsigned int local_1c;
     volatile int local_18;
     iVar1 = MovieVideo_GetFreeCount(*param_2);
     if (!iVar1) {

@@ -1,29 +1,16 @@
-typedef int s32;
-typedef unsigned int u32;
-typedef short s16;
-typedef unsigned short u16;
-typedef signed char s8;
-typedef unsigned char u8;
-typedef float f32;
-typedef double f64;
-typedef long long s64;
-typedef unsigned long long u64;
-
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-
 #ifdef __cplusplus
 extern "C" {
 #endif
 void *MyRoomItem_Ctor(void *arg0)
 {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = -1;
-    M2C_FIELD(arg0, s32 *, 0x14) = -1;
-    M2C_FIELD(arg0, f32 *, 0x18) = 0.0f;
-    M2C_FIELD(arg0, s32 *, 0x1C) = -1;
+    (*(int *)((char *)arg0 + 0)) = 0;
+    (*(int *)((char *)arg0 + 4)) = 0;
+    (*(int *)((char *)arg0 + 8)) = 0;
+    (*(int *)((char *)arg0 + 0xC)) = 0;
+    (*(int *)((char *)arg0 + 0x10)) = -1;
+    (*(int *)((char *)arg0 + 0x14)) = -1;
+    (*(float *)((char *)arg0 + 0x18)) = 0.0f;
+    (*(int *)((char *)arg0 + 0x1C)) = -1;
     return arg0;
 }
 

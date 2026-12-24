@@ -3,11 +3,11 @@
 #include "game/layout.h"
 
 extern "C" {
-typedef int s32;
-int Layout_HasFlags(Layout *, int);
-extern s32 g_LayoutHidden;
 
-void MyRoom_CheckMotionStop(s32 arg0)
+int Layout_HasFlags(Layout *, int);
+extern int g_LayoutHidden;
+
+void MyRoom_CheckMotionStop(int arg0)
 {
     Layout *temp_s1;
     temp_s1 = (Layout *)(arg0 + 0xB0);

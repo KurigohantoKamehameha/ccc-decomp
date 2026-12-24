@@ -1,30 +1,17 @@
-typedef int s32;
-typedef unsigned int u32;
-typedef short s16;
-typedef unsigned short u16;
-typedef signed char s8;
-typedef unsigned char u8;
-typedef float f32;
-typedef double f64;
-typedef long long s64;
-typedef unsigned long long u64;
-
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-
 #ifdef __cplusplus
 extern "C" {
 #endif
 void FieldObj_Delete(void *);
 void FieldObj_UpdateMove(void *);
-s32 FieldObj_Update(void *);
-extern s32 g_GameState;
-extern s32 g_FieldObjLists;
+int FieldObj_Update(void *);
+extern int g_GameState;
+extern int g_FieldObjLists;
 
 void FieldObj_UpdateAll(void)
 {
-    s32 *var_s5;
-    s32 temp_a0_2;
-    s32 var_s6;
+    int *var_s5;
+    int temp_a0_2;
+    int var_s6;
     void *temp_a0;
     void *temp_s3;
     void *var_s4;
@@ -33,12 +20,12 @@ void FieldObj_UpdateAll(void)
     var_s5 = &g_FieldObjLists;
     do {
         temp_a0 = *var_s5 + 0x230;
-        var_s4 = M2C_FIELD(temp_a0, void **, 4);
+        var_s4 = (*(void **)((char *)temp_a0 + 4));
         if (var_s4 != temp_a0) {
             do {
-                temp_s3 = M2C_FIELD(var_s4, void **, 0);
-                temp_a0_2 = M2C_FIELD(temp_s3, s32 *, 0xEC);
-                var_s4 = M2C_FIELD(var_s4, void **, 4);
+                temp_s3 = (*(void **)((char *)var_s4 + 0));
+                temp_a0_2 = (*(int *)((char *)temp_s3 + 0xEC));
+                var_s4 = (*(void **)((char *)var_s4 + 4));
                 if (!(temp_a0_2 & 0x8000) && (!(temp_a0_2 & 0x100000) || (g_GameState == 0)) &&
                     !(temp_a0_2 & 0x10000)) {
                     FieldObj_UpdateMove(temp_s3);

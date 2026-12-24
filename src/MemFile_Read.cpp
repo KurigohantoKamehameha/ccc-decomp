@@ -1,11 +1,10 @@
 extern "C" {
-typedef unsigned int uint;
-typedef unsigned int size_t;
+
 int memcpy(...);
 
-size_t MemFile_Read(int param_1, uint param_2, void *param_3, int param_4, size_t param_5)
+unsigned int MemFile_Read(int param_1, unsigned int param_2, void *param_3, int param_4, unsigned int param_5)
 {
-    uint new_var;
+    unsigned int new_var;
     void *new_var2;
     if (param_1 == 0) {
         return 0;

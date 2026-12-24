@@ -1,41 +1,26 @@
-typedef int s32;
-typedef unsigned int u32;
-typedef short s16;
-typedef unsigned short u16;
-typedef signed char s8;
-typedef unsigned char u8;
-typedef float f32;
-typedef double f64;
-typedef long long s64;
-typedef unsigned long long u64;
-
-typedef s32 M2C_UNK;
-
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK RenderQueue_Select(M2C_UNK);
-extern s32 **g_RenderQueue;
-extern M2C_UNK D_FF9B9B9B;
-extern M2C_UNK TrailStrip_DrawNow;
+int RenderQueue_Select(int);
+extern int **g_RenderQueue;
+extern int D_FF9B9B9B;
+extern int TrailStrip_DrawNow;
 
-void TrailTask_Draw(s32 arg0)
+void TrailTask_Draw(int arg0)
 {
-    s32 *temp_a0;
-    s32 *temp_a2;
+    int *temp_a0;
+    int *temp_a2;
 
     RenderQueue_Select(1);
     temp_a2 = *g_RenderQueue;
-    M2C_FIELD(temp_a2, s32 *, 0) = 0x1C;
-    M2C_FIELD(temp_a2, M2C_UNK **, 4) = &D_FF9B9B9B;
+    (*(int *)((char *)temp_a2 + 0)) = 0x1C;
+    (*(int **)((char *)temp_a2 + 4)) = &D_FF9B9B9B;
     *g_RenderQueue += 2;
     **g_RenderQueue = 0;
     temp_a0 = *g_RenderQueue;
-    M2C_FIELD(temp_a0, s32 *, 0) = 0x1B;
-    M2C_FIELD(temp_a0, M2C_UNK **, 4) = &TrailStrip_DrawNow;
-    M2C_FIELD(temp_a0, s32 *, 8) = (s32)(arg0 + 0x50);
+    (*(int *)((char *)temp_a0 + 0)) = 0x1B;
+    (*(int **)((char *)temp_a0 + 4)) = &TrailStrip_DrawNow;
+    (*(int *)((char *)temp_a0 + 8)) = (int)(arg0 + 0x50);
     *g_RenderQueue += 3;
     **g_RenderQueue = 0;
 }

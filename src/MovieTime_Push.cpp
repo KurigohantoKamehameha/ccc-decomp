@@ -1,8 +1,8 @@
 extern "C" {
-typedef unsigned int undefined4;
+
 extern int g_MovieFrameTicks;
 
-undefined4 MovieTime_Push(int param_1, int param_2)
+unsigned int MovieTime_Push(int param_1, int param_2)
 {
     unsigned int new_var;
     new_var = 0;

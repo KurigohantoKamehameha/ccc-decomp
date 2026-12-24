@@ -1,7 +1,7 @@
 #include "game/funcs.h"
 
 extern "C" {
-typedef unsigned int undefined4;
+
 extern int g_AssetModels;
 extern int g_AssetCollisions;
 extern int g_AssetModelCount;
@@ -17,11 +17,11 @@ void AssetTable_Clear(void)
         do {
             if ((*((void **)(g_AssetCollisions + iVar1))) != ((void *)0x0)) {
                 File_Free((int)(*((void **)(g_AssetCollisions + iVar1))));
-                *((undefined4 *)(g_AssetCollisions + iVar1)) = 0;
+                *((unsigned int *)(g_AssetCollisions + iVar1)) = 0;
             }
             if ((*((int **)(g_AssetModels + iVar1))) != ((int *)0x0)) {
                 FieldModel_Delete(*((int **)(g_AssetModels + iVar1)));
-                *((undefined4 *)(g_AssetModels + iVar1)) = 0;
+                *((unsigned int *)(g_AssetModels + iVar1)) = 0;
             }
             iVar2 = iVar2 + 1;
             iVar1 = iVar1 + 4;

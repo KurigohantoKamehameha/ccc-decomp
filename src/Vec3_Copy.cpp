@@ -1,24 +1,11 @@
-typedef int s32;
-typedef unsigned int u32;
-typedef short s16;
-typedef unsigned short u16;
-typedef signed char s8;
-typedef unsigned char u8;
-typedef float f32;
-typedef double f64;
-typedef long long s64;
-typedef unsigned long long u64;
-
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-
 #ifdef __cplusplus
 extern "C" {
 #endif
 void *Vec3_Copy(void *arg0, void *arg1)
 {
-    M2C_FIELD(arg0, f32 *, 0) = (f32)M2C_FIELD(arg1, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 4) = (f32)M2C_FIELD(arg1, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 8) = (f32)M2C_FIELD(arg1, f32 *, 8);
+    (*(float *)((char *)arg0 + 0)) = (float)(*(float *)((char *)arg1 + 0));
+    (*(float *)((char *)arg0 + 4)) = (float)(*(float *)((char *)arg1 + 4));
+    (*(float *)((char *)arg0 + 8)) = (float)(*(float *)((char *)arg1 + 8));
     return arg0;
 }
 

@@ -1,27 +1,14 @@
-typedef int s32;
-typedef unsigned int u32;
-typedef short s16;
-typedef unsigned short u16;
-typedef signed char s8;
-typedef unsigned char u8;
-typedef float f32;
-typedef double f64;
-typedef long long s64;
-typedef unsigned long long u64;
-
-typedef s32 M2C_UNK;
-
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK Particle_DrawScreen(s32, s32, M2C_UNK);
-s32 ParticleList_First(s32);
-s32 ParticleList_Next(s32);
+int Particle_DrawScreen(int, int, int);
+int ParticleList_First(int);
+int ParticleList_Next(int);
 
-void Emitter_DrawScreenParticles(s32 arg0, M2C_UNK arg1)
+void Emitter_DrawScreenParticles(int arg0, int arg1)
 {
-    s32 temp_s2;
-    s32 var_a0;
+    int temp_s2;
+    int var_a0;
 
     temp_s2 = arg0 + 0xE0;
     var_a0 = ParticleList_First(temp_s2);

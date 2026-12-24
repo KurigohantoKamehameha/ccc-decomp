@@ -1,23 +1,10 @@
-typedef int s32;
-typedef unsigned int u32;
-typedef short s16;
-typedef unsigned short u16;
-typedef signed char s8;
-typedef unsigned char u8;
-typedef float f32;
-typedef double f64;
-typedef long long s64;
-typedef unsigned long long u64;
-
-typedef s32 M2C_UNK;
-
 #ifdef __cplusplus
 extern "C" {
 #endif
-M2C_UNK memcpy(s32, s32, s32);
-s32 strlen(s32);
+int memcpy(int, int, int);
+int strlen(int);
 
-void Install_SetDirName(s32 arg0, s32 arg1)
+void Install_SetDirName(int arg0, int arg1)
 {
     if (arg1 != 0) {
         memcpy(arg0 + 0x44, arg1, strlen(arg1));

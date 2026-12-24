@@ -1,5 +1,5 @@
 extern "C" {
-typedef unsigned int uint;
+
 void Collision_SetEnabled(int param_1, char param_2);
 
 void BgField_UpdatePartCollisions(int param_1)
@@ -15,7 +15,7 @@ void BgField_UpdatePartCollisions(int param_1)
         do {
             piVar2 = (int *)((*((int *)(param_1 + 0x10))) + iVar3);
             if ((piVar2[1] != 0) && ((*piVar2) != 0)) {
-                if (!(((*((uint *)((*piVar2) + 0xec))) & 0x10000) == 0)) {
+                if (!(((*((unsigned int *)((*piVar2) + 0xec))) & 0x10000) == 0)) {
                     Collision_SetEnabled(piVar2[2], 0);
                     iVar1 = *((int *)(param_1 + 0x1a0));
                 } else {

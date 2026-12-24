@@ -1,15 +1,15 @@
 #include "game/funcs.h"
 
 extern "C" {
-typedef unsigned int undefined4;
-undefined4 BgField_CheckWalkable(float param_1, void *param_2, float *param_3);
 
-undefined4 BgField_CheckCurrentWalkable(float *param_1)
+unsigned int BgField_CheckWalkable(float param_1, void *param_2, float *param_3);
+
+unsigned int BgField_CheckCurrentWalkable(float *param_1)
 {
     void *pvVar1;
     double new_var3;
     void *new_var2;
-    undefined4 uVar2;
+    unsigned int uVar2;
     pvVar1 = (new_var2 = (void *)BgField_Get());
     new_var3 = 4.0;
     if (pvVar1 == ((void *)0x0)) {

@@ -1,35 +1,21 @@
 #define NULL 0
-typedef int s32;
-typedef unsigned int u32;
-typedef short s16;
-typedef unsigned short u16;
-typedef signed char s8;
-typedef unsigned char u8;
-typedef float f32;
-typedef double f64;
-typedef long long s64;
-typedef unsigned long long u64;
-
-typedef s32 M2C_UNK;
-
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern M2C_UNK g_AreaShapeList;
+extern int g_AreaShapeList;
 
-void *AreaShape_FindById(s32 arg0)
+void *AreaShape_FindById(int arg0)
 {
     void *temp_v0;
     void *var_a1;
 
-    var_a1 = M2C_FIELD(&g_AreaShapeList, void **, 4);
+    var_a1 = (*(void **)((char *)(&g_AreaShapeList) + 4));
     if (var_a1 != &g_AreaShapeList) {
     loop_1:
-        temp_v0 = M2C_FIELD(var_a1, void **, 0);
-        if ((s16)(M2C_FIELD(M2C_FIELD(temp_v0, void **, 4), s32 *, 0x28) & 0xFFFF) != arg0) {
-            var_a1 = M2C_FIELD(var_a1, void **, 4);
+        temp_v0 = (*(void **)((char *)var_a1 + 0));
+        if ((short)((*(int *)((char *)((*(void **)((char *)temp_v0 + 4))) + 0x28)) & 0xFFFF) != arg0) {
+            var_a1 = (*(void **)((char *)var_a1 + 4));
             if (var_a1 == &g_AreaShapeList) {
                 return NULL;
             }

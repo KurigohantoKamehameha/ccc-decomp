@@ -1,37 +1,35 @@
 #include "game/funcs.h"
 #include "game/actor_funcs.h"
 extern "C" {
-typedef int s32;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-s32 Master_GetEquipSkill(s32, s32, M2C_UNK);
-extern s32 g_StatusPool;
-extern M2C_UNK g_GameState;
-extern M2C_UNK g_StatusList;
+
+int Master_GetEquipSkill(int, int, int);
+extern int g_StatusPool;
+extern int g_GameState;
+extern int g_StatusList;
 
 inline void *inline_fn()
 {
-    return *((void **)(((s8 *)(&g_StatusList)) + 4));
+    return *((void **)(((signed char *)(&g_StatusList)) + 4));
 }
 
-s32 StatusList_GetFlags(void)
+int StatusList_GetFlags(void)
 {
-    s32 temp_s0;
-    s32 temp_v0;
-    s32 var_s1;
-    s32 var_s2;
+    int temp_s0;
+    int temp_v0;
+    int var_s1;
+    int var_s2;
     void *temp_a2;
     void *var_a0;
     var_s1 = 0;
-    if ((*((s32 *)(((s8 *)(&g_GameState)) + 4))) & 0x40) {
-        temp_s0 = (s32)Actor_GetAt(0);
+    if ((*((int *)(((signed char *)(&g_GameState)) + 4))) & 0x40) {
+        temp_s0 = (int)Actor_GetAt(0);
         if (g_StatusPool != 0) {
             var_a0 = inline_fn();
             if (var_a0 != (&g_StatusList)) {
                 do {
-                    temp_a2 = *((void **)(((s8 *)var_a0) + 0));
-                    var_a0 = *((void **)(((s8 *)var_a0) + 4));
-                    var_s1 |= *((s32 *)(((s8 *)temp_a2) + 0xC));
+                    temp_a2 = *((void **)(((signed char *)var_a0) + 0));
+                    var_a0 = *((void **)(((signed char *)var_a0) + 4));
+                    var_s1 |= *((int *)(((signed char *)temp_a2) + 0xC));
                 } while (var_a0 != (&g_StatusList));
             }
         }

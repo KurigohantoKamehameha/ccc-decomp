@@ -1,8 +1,8 @@
 extern "C" {
-typedef unsigned int undefined4;
+
 int CamBank_Load(...);
 
-void EventRes_AddCamBank(int param_1, int param_2, undefined4 param_3)
+void EventRes_AddCamBank(int param_1, int param_2, unsigned int param_3)
 {
     void *pvVar1;
     int iVar2;
@@ -19,7 +19,7 @@ void EventRes_AddCamBank(int param_1, int param_2, undefined4 param_3)
                     return;
                 }
                 iVar2 = *((int *)(param_1 + 0x2cec));
-                *((undefined4 *)(iVar3 + 0x2b44)) = param_3;
+                *((unsigned int *)(iVar3 + 0x2b44)) = param_3;
                 *((int *)(param_1 + 0x2cec)) = iVar2 + 1;
                 if ((param_2 && param_2) && param_2) {
                 }

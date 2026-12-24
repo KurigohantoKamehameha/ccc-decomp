@@ -1,12 +1,11 @@
 extern "C" {
-typedef unsigned int undefined4;
-typedef unsigned int uint;
+
 int TexBank_SetSlot(...);
 int TexBank_Get(...);
 int TexBank_FindFree(...);
 int TexPack_Load(...);
 
-undefined4 TexBank_Load(char *param_1, int param_2, uint param_3)
+unsigned int TexBank_Load(char *param_1, int param_2, unsigned int param_3)
 {
     int new_var;
     short new_var2;

@@ -1,27 +1,16 @@
-typedef int s32;
-typedef unsigned int u32;
-typedef short s16;
-typedef unsigned short u16;
-typedef signed char s8;
-typedef unsigned char u8;
-typedef float f32;
-typedef double f64;
-typedef long long s64;
-typedef unsigned long long u64;
-
 #ifdef __cplusplus
 extern "C" {
 #endif
 int DungeonNext_Get(void);
 void DungeonNext_Show(void *);
 int DungeonNext_IsShown(void *);
-extern s32 g_ObjectiveTimerState;
-extern s32 g_ObjectiveTimerCount;
-extern s32 g_ObjectiveTimerLimit;
+extern int g_ObjectiveTimerState;
+extern int g_ObjectiveTimerCount;
+extern int g_ObjectiveTimerLimit;
 
 void Field_ShowObjective(void)
 {
-    s32 temp_v0;
+    int temp_v0;
 
     temp_v0 = DungeonNext_Get();
     if ((temp_v0 != 0) && (g_ObjectiveTimerState != 3) && (DungeonNext_IsShown((void *)temp_v0) == 0)) {

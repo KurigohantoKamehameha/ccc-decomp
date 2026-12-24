@@ -2,13 +2,13 @@
 #include "game/protos.h"
 
 extern "C" {
-typedef unsigned int undefined4;
+
 extern int g_Sound;
 int Day_GetRound();
 
 void TriggerGet_PlaySe(int param_1)
 {
-    undefined4 uVar1;
+    unsigned int uVar1;
     int iVar2;
     iVar2 = -1;
     if ((*((int *)((*((int *)(param_1 + 0x48))) + 0x20))) == 0xe00) {

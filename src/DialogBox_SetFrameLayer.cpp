@@ -1,7 +1,7 @@
 #include "game/funcs.h"
 
 extern "C" {
-typedef unsigned int undefined4;
+
 extern int g_DialogWindowLayer;
 
 void DialogBox_SetFrameLayer(int param_1)
@@ -11,11 +11,11 @@ void DialogBox_SetFrameLayer(int param_1)
     if (param_1 <= (1 - 1)) {
         iVar1 = LayoutRes_Get(0x34, 0);
         if (iVar1 != 0) {
-            *((undefined4 *)(iVar1 + 0xd0)) = 0;
+            *((unsigned int *)(iVar1 + 0xd0)) = 0;
         }
         iVar1 = LayoutRes_Get(0x35, 0);
         if (iVar1 != 0) {
-            *((undefined4 *)(iVar1 + 0xd0)) = 0;
+            *((unsigned int *)(iVar1 + 0xd0)) = 0;
         }
     } else {
         iVar1 = LayoutRes_Get(0x34, 1);

@@ -1,7 +1,6 @@
 extern "C" {
-typedef unsigned int undefined4;
 
-void Event_AddActorRestore(int param_1, int param_2, undefined4 param_3, undefined4 param_4)
+void Event_AddActorRestore(int param_1, int param_2, unsigned int param_3, unsigned int param_4)
 {
     int iVar1;
     int new_var;
@@ -22,9 +21,9 @@ void Event_AddActorRestore(int param_1, int param_2, undefined4 param_3, undefin
         }
         iVar2 = param_1 + (iVar3 * 0xc);
         *((int *)(iVar2 + 8)) = param_2;
-        *((undefined4 *)(iVar2 + 0xc)) = param_3;
+        *((unsigned int *)(iVar2 + 0xc)) = param_3;
         new_var = iVar3 + 1;
-        *((undefined4 *)(iVar2 + 0x10)) = param_4;
+        *((unsigned int *)(iVar2 + 0x10)) = param_4;
         *((int *)(param_1 + 0x80)) = new_var;
     }
     return;
