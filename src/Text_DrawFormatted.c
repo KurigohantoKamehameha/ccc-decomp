@@ -6,7 +6,7 @@ struct TextObj {
     float y;
     float scaleX;
     float scaleY;
-    int f18;
+    int blend;
     int image;
     int glyphCount;
     int wrap;
@@ -29,7 +29,7 @@ struct TexColorVertex *sceGuGetMemory(int);
 int Text_Parse(const char *, int, int, int, int, int *, int *, int, int *, int *, int);
 char *Text_Expand(const char *, char *, int);
 int atoi(const char *);
-int Text_DrawFormatted(float x, float y, int w, int h, int speed, int adv, int time, int f24, const char *str, int align, int color, float sx, float sy, int f18, unsigned int f1C, int a7, int s5, int s4, int s3) {
+int Text_DrawFormatted(float x, float y, int w, int h, int speed, int adv, int time, int f24, const char *str, int align, int color, float sx, float sy, int blend, unsigned int f1C, int a7, int s5, int s4, int s3) {
     int skip = 0;
     if (str) {
         struct TextObj *o = (struct TextObj *)GfxCmd_New(0x58);
@@ -44,7 +44,7 @@ int Text_DrawFormatted(float x, float y, int w, int h, int speed, int adv, int t
             o->scaleX = sx;
             o->scaleY = sy;
             o->align = align;
-            o->f18 = f18;
+            o->blend = blend;
             o->image = f1C;
             o->wrap = f24;
             o->fadeSpan = speed;

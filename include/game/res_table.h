@@ -6,7 +6,7 @@
 typedef struct ResTableEntry {
     void *data;
     int id;
-    int f8;
+    int count;
     void *resource;
 } ResTableEntry;
 

@@ -6,10 +6,10 @@
 typedef struct LayoutResEntry {
     int id;
     int count;
-    int offsets;
-    int data;
-    int f10;
-    int f14;
+    int used;
+    int scripts;
+    int partNames;
+    int vars;
 } LayoutResEntry;
 
 #endif

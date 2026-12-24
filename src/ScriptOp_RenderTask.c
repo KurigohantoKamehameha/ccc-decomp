@@ -5,8 +5,8 @@ typedef struct { unsigned int f0; int f4; int f8; int fC; int f10; int f14; int 
 unsigned int strlen(const char *s);
 void *__vec_new(void *p, int n, int size, void *ctor);
 void __vec_delete(void *p, int n, int size, void *dtor, int del, int x);
-int func_088F071C();
-int func_088F0724();
+int ScriptOp_RenderTaskStub2();
+int ScriptOp_RenderTaskStub5();
 void TexBank_New(int a, int b);
 void PrimFilter_SetFlags(int a);
 void PrimFilter_ClearFlags(int a);
@@ -33,7 +33,7 @@ int *ScriptOp_RenderTask(Script *s)
         s->pc += 1;
         break;
     case 2:
-        { int x = Script_Arg(s, s->pc[1]); func_088F071C(s->pc + 2, x); }
+        { int x = Script_Arg(s, s->pc[1]); ScriptOp_RenderTaskStub2(s->pc + 2, x); }
         SKIP_STR(2);
         break;
     case 3:
@@ -51,7 +51,7 @@ int *ScriptOp_RenderTask(Script *s)
         {
             int x = Script_Arg(s, s->pc[1]);
             int y = Script_Arg(s, s->pc[2]);
-            func_088F0724(x, s->pc + 3, y);
+            ScriptOp_RenderTaskStub5(x, s->pc + 3, y);
         }
         SKIP_STR(3);
         break;

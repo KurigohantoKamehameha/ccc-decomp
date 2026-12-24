@@ -48,7 +48,7 @@ typedef struct ModelBone {
     char padDC[0x4];
     short id;
     char padE2[0x2];
-    void * fE4;
+    void * nextSibling;
     char padE8[0x8];
 } ModelBone;
 

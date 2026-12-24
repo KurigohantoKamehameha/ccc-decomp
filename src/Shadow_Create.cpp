@@ -3,23 +3,23 @@
 #include "game/vec.h"
 
 extern "C" {
-struct Emit { int f0; int f4; int f8; };
-void Camera_Ctor(Emit *);
-void Camera_SetWidth(Emit *, int);
-void Camera_SetHeight(Emit *, int);
-void Camera_SetUp(Emit *, Vec4 *);
+struct CameraHead { int dirty; int left; int top; };
+void Camera_Ctor(CameraHead *);
+void Camera_SetWidth(CameraHead *, int);
+void Camera_SetHeight(CameraHead *, int);
+void Camera_SetUp(CameraHead *, Vec4 *);
 }
 struct Fx {
     unsigned int flags;
-    int owner;
-    int res;
+    int model;
+    int mesh;
     int pad;
-    Emit emit;
+    CameraHead camera;
     char pad1C[0x2E0 - 0x1C];
-    int kind;
-    void *buf;
+    int copyList;
+    void *texture;
     char pad2E8[8];
-    Fx() { Camera_Ctor(&emit); }
+    Fx() { Camera_Ctor(&camera); }
 };
 extern "C" {
 extern char D_089BE4D8[];
@@ -41,20 +41,20 @@ Fx *Shadow_Create(int owner)
     if (!fx)
         return 0;
     fx->flags = 0;
-    fx->owner = owner;
-    fx->res = Model_FindMesh(owner, D_089BE4D8);
-    fx->kind = Shadow_BuildCopyList(owner);
+    fx->model = owner;
+    fx->mesh = Model_FindMesh(owner, D_089BE4D8);
+    fx->copyList = Shadow_BuildCopyList(owner);
     if (Size_Align16OrFail(0x4000) < Edram_GetFreeSize())
         big = 1;
-    if (big == 1 && (fx->buf = Edram_New(0x4000, D_089BE4E4, 0xB2)) != 0)
+    if (big == 1 && (fx->texture = Edram_New(0x4000, D_089BE4E4, 0xB2)) != 0)
         fx->flags |= 2;
     else
-        fx->buf = Mem_NewArray(0x4000);
-    fx->emit.f4 = 0;
-    fx->emit.f8 = 0;
-    Camera_SetWidth(&fx->emit, 0x80);
-    Camera_SetHeight(&fx->emit, 0x40);
-    Camera_SetUp(&fx->emit, &up);
+        fx->texture = Mem_NewArray(0x4000);
+    fx->camera.left = 0;
+    fx->camera.top = 0;
+    Camera_SetWidth(&fx->camera, 0x80);
+    Camera_SetHeight(&fx->camera, 0x40);
+    Camera_SetUp(&fx->camera, &up);
     return fx;
 }
 }

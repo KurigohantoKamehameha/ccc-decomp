@@ -3,14 +3,15 @@
 #include "game/protos.h"
 #include "game/gfx_cmd.h"
 static inline void ClampI(int *v, int lo, int hi) { *v = *v < lo ? lo : (*v > hi ? hi : *v); }
-extern "C" int GfxCmd_PushScissor(GfxCmd *r, int layer, int pri, float dx, float dy)
+struct GfxBounds { int x0, y0, x1, y1; };
+extern "C" int GfxCmd_PushScissor(GfxBounds *r, int layer, int pri, float dx, float dy)
 {
     GfxRectCmd *cmd = (GfxRectCmd *)GfxCmd_New(0x18);
     if (cmd) {
         GfxCmd_Push(cmd, layer, pri);
         cmd->type = 3;
         {
-            int x0 = r->type + (int)dx, y0 = ((int)r->next) + (int)dy, x1 = r->f8 + (int)dx, y1 = r->fC + (int)dy;
+            int x0 = r->x0 + (int)dx, y0 = r->y0 + (int)dy, x1 = r->x1 + (int)dx, y1 = r->y1 + (int)dy;
             cmd->x0 = x0;
             cmd->y0 = y0;
             cmd->x1 = x1;

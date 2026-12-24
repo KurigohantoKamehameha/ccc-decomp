@@ -1,7 +1,7 @@
 #include "game/model.h"
 
-struct E24 { int a, b, c; void* fC; int d, e; };
+struct E24 { int a, b, c; void* palette; int d, e; };
 
 extern "C" E24* Model_GetTextureAt(Model*, int);
 extern "C" int Palette_GetKind(void*);
-extern "C" int Model_GetPaletteKind(Model* o, int i){ int r = -1; E24* e = Model_GetTextureAt(o, i); if (e) r = Palette_GetKind(e->fC); return r; }
+extern "C" int Model_GetPaletteKind(Model* o, int i){ int r = -1; E24* e = Model_GetTextureAt(o, i); if (e) r = Palette_GetKind(e->palette); return r; }

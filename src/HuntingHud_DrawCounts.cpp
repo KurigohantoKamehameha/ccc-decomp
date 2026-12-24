@@ -12,7 +12,7 @@ TexRef *TexBank_GetImage(int);
 #define SP(c, u, v, id, l, p, x, y, sx, sy, r) x, y, sx, sy, r, c, u, v, id, l, p
 void Gfx_DrawSprite(SP(int, int, int, int, int, int, float, float, float, float, float));
 #define PT(c, u, v, id, l, p, x, y, sx, sy, r) x, y, sx, sy, r, c, u, v, id, l, p
-int GfxCmd_PushType1(PT(int, int, int, int, int, int, float, float, float, float, float));
+int GfxCmd_PushSprite(PT(int, int, int, int, int, int, float, float, float, float, float));
 int ActorMgr_CountByName(const char *);
 int FieldObj_CountByFlags(int, int);
 int sprintf(char *, const char *, ...);
@@ -29,8 +29,8 @@ static inline int Hp(int kind) { Actor *a = Actor_FindByKind(kind); int hp = 0; 
 static inline void Digits(TexRef *im, char *buf, int x, int y, int color, int n)
 {
     sprintf(buf, D_089BC024, n);
-    GfxCmd_PushType1(PT(color, 0, 0, 0x1000002 + (buf[0] - '0'), 0, 0, im->halfWidth + x, im->halfHeight + y, 1.0f, 1.0f, 0.0f));
-    GfxCmd_PushType1(PT(color, 0, 0, 0x1000002 + (buf[1] - '0'), 0, 0, im->halfWidth + (x + 10), im->halfHeight + y, 1.0f, 1.0f, 0.0f));
+    GfxCmd_PushSprite(PT(color, 0, 0, 0x1000002 + (buf[0] - '0'), 0, 0, im->halfWidth + x, im->halfHeight + y, 1.0f, 1.0f, 0.0f));
+    GfxCmd_PushSprite(PT(color, 0, 0, 0x1000002 + (buf[1] - '0'), 0, 0, im->halfWidth + (x + 10), im->halfHeight + y, 1.0f, 1.0f, 0.0f));
 }
 static inline int Num0() { if (Kind() == 2) return ActorMgr_CountByName(D_089BC01C); return FieldObj_CountByFlags(0x1000, 0x1010020); }
 static inline int Num1() { if (Kind() == 2) return 0; return Hp(0); }

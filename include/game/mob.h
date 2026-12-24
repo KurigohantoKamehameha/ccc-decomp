@@ -16,7 +16,7 @@ typedef struct MobKey {
     int drawOrder;
     int imageIndex;
     LayoutColor color;
-    int f2C;
+    int color2;
     int flags;
 } MobKey;
 

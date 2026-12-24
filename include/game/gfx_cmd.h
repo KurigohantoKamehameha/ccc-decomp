@@ -6,7 +6,7 @@
 typedef struct GfxCmd {
     int type;
     struct GfxCmd *next;
-    int f8;
+    int value;
     int fC;
     int f10;
 } GfxCmd;

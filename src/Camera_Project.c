@@ -39,8 +39,8 @@ Vec3 *Camera_Project(Camera *cam, Vec3 *dst, Vec3 *src) {
     m.m[3][0] = cam->width * 0.5f;
     m.m[3][1] = cam->height * 0.5f;
     xform(&v, &m);
-    dst->x = v.x + cam->f4;
-    dst->y = v.y + cam->f8;
+    dst->x = v.x + cam->left;
+    dst->y = v.y + cam->top;
     dst->z = v.z;
     return dst;
 }

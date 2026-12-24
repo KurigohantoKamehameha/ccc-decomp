@@ -2,13 +2,13 @@
 #include "game/tex_bank.h"
 int __vec_delete();
 int TexBank_SetSlot(int, int);
-int func_088F07F0();
+int TexBank_DestroyStub();
 
 void TexBank_Destroy(struct TexBankEntry *arg0) {
     int *temp_a0;
     int temp_a0_2;
 
-    func_088F07F0();
+    TexBank_DestroyStub();
     __vec_delete(arg0->textures, -1, 0x18, 0, 0x1, 0);
     temp_a0 = arg0->file;
     if (temp_a0 != 0) {

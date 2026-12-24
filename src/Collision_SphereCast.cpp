@@ -1,6 +1,6 @@
 #include "game/vec.h"
 
-struct Shape { void *f0; int flags; int f8; void *fC; int f10; };
+struct Shape { void *data; int flags; int f8; void *useGrid; int matrix; };
 extern "C" void *CollisionData_SphereCast(void *, Vec3WA *, int, void *, Vec4A *, Vec3WA *, int, int *, float);
 extern "C" void *Collision_SphereCast(Shape *s, Vec3WA *a, int m, int zz, Vec4A *out, Vec3WA *on, int id, float rad)
 {
@@ -13,7 +13,7 @@ extern "C" void *Collision_SphereCast(Shape *s, Vec3WA *a, int m, int zz, Vec4A 
     Shape * shape = s;
     if (!shape || !(shape->flags & 2)) return 0;
     if (shape->flags & 1) {
-        res = CollisionData_SphereCast(shape->f0, a, m, shape->fC, &q, &k1, id, &shape->f10, rad);
+        res = CollisionData_SphereCast(shape->data, a, m, shape->useGrid, &q, &k1, id, &shape->matrix, rad);
         if (res) {
             if (!(i1.w <= q.w)) return 0;
             s2 = res;
@@ -22,7 +22,7 @@ extern "C" void *Collision_SphereCast(Shape *s, Vec3WA *a, int m, int zz, Vec4A 
         }
     }
     else {
-        res = CollisionData_SphereCast(shape->f0, a, m, shape->fC, &q, &k1, id, 0, rad);
+        res = CollisionData_SphereCast(shape->data, a, m, shape->useGrid, &q, &k1, id, 0, rad);
         if (res) {
             if (!(i1.w <= q.w)) return 0;
             s2 = res;

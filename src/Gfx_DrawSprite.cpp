@@ -1,6 +1,6 @@
 #include "game/tex_ref.h"
 #include "game/gfx_vertex.h"
-struct CmdS { int type; CmdS *next; float f8; float fC; int b; int tex; int a; TexColorVertex v[4]; int pad; };
+struct CmdS { int type; CmdS *next; float offsetX; float offsetY; int b; int tex; int a; TexColorVertex v[4]; int pad; };
 struct TexInfo { char pad0[0x14]; unsigned int flags; };
 struct TexSet { char pad0[8]; TexInfo *info; };
 
@@ -39,8 +39,8 @@ extern "C" int Gfx_DrawSprite(int color, int a, int b, int tex, int layer, int p
             cmd->v[i].x += x;
             cmd->v[i].y += y;
         }
-        cmd->f8 = 0.0f;
-        cmd->fC = 0.0f;
+        cmd->offsetX = 0.0f;
+        cmd->offsetY = 0.0f;
         cmd->b = b;
         cmd->a = a;
         cmd->tex = tex;

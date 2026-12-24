@@ -3172,7 +3172,7 @@
 088DE1A0	Actor_SwapWithPartner	?
 088DE38C	FieldModel_PlayAnim	?
 088DE3F0	FieldModel_SetPaletteAnim	?
-088DE4D0	func_088DE4D0	?
+088DE4D0	FieldModel_SetLoop	?
 088DE510	FieldModel_Delete	?
 088DE608	FieldModel_AcquireInstance	?
 088DE69C	FieldModel_NewInstance	?
@@ -3234,12 +3234,12 @@
 088E1450	AnimArc_GetEntry	?
 088E14D0	AnimArc_ReadEntry	?
 088E1538	AnimArc_GetEntryData	?
-088E161C	func_088E161C	?
-088E1624	func_088E1624	?
+088E161C	Game_LoadInitDataStub	?
+088E1624	Game_ReleaseAllStub	?
 088E162C	VolatileMem_Lock	?
 088E16C8	VolatileMem_Unlock	?
 088E16F4	VolatileMem_IsLocked	?
-088E1704	func_088E1704	?
+088E1704	Table_GetRow	?
 088E171C	Heap_InitAll	?
 088E1918	Heap_Get	?
 088E1994	Mem_New	?
@@ -3360,7 +3360,7 @@
 088E523C	Mob_GetPartColor	?
 088E529C	Mob_SetPartColor	?
 088E52EC	Mob_SetPartScale	?
-088E533C	Mob_CreateVars	?
+088E533C	LayoutRes_CreateVars	?
 088E540C	Mob_SetVar	?
 088E5428	MobAnim_GetTracks	?
 088E5434	MobAnim_GetTrackKeys	?
@@ -3396,7 +3396,7 @@
 088E765C	Gfx_SetRecolorMode3	?
 088E766C	Gfx_UseTexture	?
 088E7710	GfxCmd_RunLayer	?
-088E77E0	GfxCmd_PushType1	?
+088E77E0	GfxCmd_PushSprite	?
 088E790C	Gfx_DrawPoly	?
 088E7A68	GfxCmd_PushScissor	?
 088E7BC4	Text_CopyBytes	?
@@ -3429,7 +3429,7 @@
 088EDE0C	PrimFilter_ClearFlags	?
 088EDE24	PrimFilter_Capture	?
 088EE314	GfxCmd_BeginState	?
-088EE3DC	func_088EE3DC	?
+088EE3DC	GfxCmd_FlushStub	?
 088EE3E4	Gfx_SetLinearFilter	?
 088EE404	Gfx_SetNearestFilter	?
 088EE424	Gfx_SetRecolorMode1	?
@@ -3442,9 +3442,9 @@
 088EE8A8	GfxCmd_RunCircle	?
 088EEA44	GfxCmd_RunRectOutline	?
 088EEB70	GfxCmd_RunLine	?
-088EEC20	func_088EEC20	?
+088EEC20	GfxCmd_RunType9Stub	?
 088EEC28	GfxCmd_RunTriangle	?
-088EECEC	func_088EECEC	?
+088EECEC	GfxCmd_RunType12Stub	?
 088EECF4	GfxCmd_RunSprite	?
 088EF0C0	GfxCmd_RunRing	?
 088EF394	GfxCmd_RunTiledImage	?
@@ -3466,10 +3466,10 @@
 088F0638	TexRef_Dtor	?
 088F0664	TexBank_Destroy	?
 088F06EC	TexBank_Free	?
-088F071C	func_088F071C	?
-088F0724	func_088F0724	?
+088F071C	ScriptOp_RenderTaskStub2	?
+088F0724	ScriptOp_RenderTaskStub5	?
 088F072C	TexBank_Load	?
-088F07F0	func_088F07F0	?
+088F07F0	TexBank_DestroyStub	?
 088F07F8	TexBank_DeleteResource	?
 088F0904	TexBank_GetResourceSize	?
 088F0A54	TexBank_SetUseEdram	?
@@ -3516,7 +3516,7 @@
 088F2E30	Camera_GetInverseRotation	?
 088F2F2C	Camera_GetListenerMatrix	?
 088F31CC	Camera_ApplyViewport	?
-088F3320	func_088F3320	?
+088F3320	Shadow_RenderModelStub	?
 088F3328	Camera_Project	?
 088F3584	Camera_TestSphere	?
 088F35D8	Camera_ApplyView	?
@@ -3671,8 +3671,8 @@
 088FDA80	Model_SetFlags	?
 088FDA90	Model_ClearFlags	?
 088FDAA4	Model_SetBaseModel	?
-088FDAAC	func_088FDAAC	?
-088FDAB8	func_088FDAB8	?
+088FDAAC	Model_EnableBoneOffsets	?
+088FDAB8	Model_DisableBoneOffsets	?
 088FDAC0	Model_FindBaseBone	?
 088FDB20	Model_ReplaceTexture	?
 088FDC44	Model_RestoreTexture	?

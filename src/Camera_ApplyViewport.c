@@ -18,14 +18,14 @@ void Camera_ApplyViewport(struct Camera *c) {
         float ow = c->originWidth;
         float oh = c->originHeight;
         sceGuViewport(
-            (int)((float)(c->f4 - dx + 2048) + ox),
-            (int)((float)(c->f8 - dy + 2048) + oy),
+            (int)((float)(c->left - dx + 2048) + ox),
+            (int)((float)(c->top - dy + 2048) + oy),
             (int)((float)c->width + ow),
             (int)((float)c->height + oh)
         );
     }
-    c->viewportX = (float)(c->f4 - dx + 2048);
-    c->viewportY = (float)(c->f8 - dy + 2048);
+    c->viewportX = (float)(c->left - dx + 2048);
+    c->viewportY = (float)(c->top - dy + 2048);
     c->viewportWidth = (float)c->width;
     c->viewportHeight = (float)c->height;
     if (c->dirty & 8) {

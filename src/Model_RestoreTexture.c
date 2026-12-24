@@ -2,7 +2,7 @@
 #include "game/model_data.h"
 #include "game/model_parts.h"
 struct E { char name[0x20]; void *tex; char pad24[0xC]; };
-struct K { char p[0x2C]; int f2C; char q[0xC]; };
+struct K { char p[0x2C]; int texture; char q[0xC]; };
 
 char *strstr(const char *, const char *); void TexRef_SetTexture(void *, void *);
 void Model_RestoreTexture(struct Model *o, char *s)
@@ -21,7 +21,7 @@ void Model_RestoreTexture(struct Model *o, char *s)
                         TexRef_SetTexture(((char *)o->textures) + i * 0x18, ((struct E *)((ModelData *)o->data)->textures)[i].tex);
                 }
                 for (j = 0; j < ((ModelData *)o->data)->materialCount; j++) {
-                    if (((struct K *)((ModelData *)o->data)->materials)[j].f2C == i)
+                    if (((struct K *)((ModelData *)o->data)->materials)[j].texture == i)
                         ((ModelMaterialCmds *)o->materials)[j].flags |= 4;
                 }
             }

@@ -4,8 +4,8 @@ void *memset(void *, int, unsigned int);
 Camera *Camera_Ctor(Camera *c)
 {
     c->dirty = 0;
-    c->f4 = 0;
-    c->f8 = 0;
+    c->left = 0;
+    c->top = 0;
     {
         char *p = c->f290;
         char *q = c->f2A0;

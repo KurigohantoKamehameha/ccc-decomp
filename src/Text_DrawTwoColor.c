@@ -8,7 +8,7 @@ struct TextObj {
     float y;
     float scaleX;
     float scaleY;
-    int f18;
+    int blend;
     unsigned int image;
     int glyphCount;
     int wrap;
@@ -26,14 +26,14 @@ struct TextObj {
     int rubyFont;
 };
 struct TexColorVertex *sceGuGetMemory(int);
-int Text_DrawTwoColor(float x, float y, int w, int h, const char *str, int align, unsigned int col1, unsigned int col2, float sx, float sy, int f18, unsigned int f1C, int s7, int s6, int s5, int s4) {
+int Text_DrawTwoColor(float x, float y, int w, int h, const char *str, int align, unsigned int col1, unsigned int col2, float sx, float sy, int blend, unsigned int f1C, int s7, int s6, int s5, int s4) {
     struct TextObj *o = GfxCmd_New(0x58);
     if (o) {
         int len;
         int i;
         GfxCmd_Push(o, s7, s6);
         o->type = 4;
-        { o->x = (float)(int)x; o->y = (float)(int)y; o->scaleX = sx; o->scaleY = sy; o->f18 = f18; o->image = f1C; }
+        { o->x = (float)(int)x; o->y = (float)(int)y; o->scaleX = sx; o->scaleY = sy; o->blend = blend; o->image = f1C; }
         o->align = align;
         o->wrap = -1;
         o->fadeSpan = 0;

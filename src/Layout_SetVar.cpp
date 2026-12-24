@@ -7,7 +7,7 @@ extern "C" void Layout_SetVar(Layout *layout, int var, int value)
         LayoutRes *res = LayoutRes_Find(layout->resourceId);
         if (res) {
             R<LayoutRes> saved(res);
-            int ok = Mob_CreateVars(res);
+            int ok = LayoutRes_CreateVars(res);
             res = saved.p;
             if (ok)
                 Mob_SetVar(res, var, value);

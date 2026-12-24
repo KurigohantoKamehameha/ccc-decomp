@@ -15,7 +15,7 @@ extern "C" Vec3 Model_GetBoneOffset(Model *o, int idx) {
     r.y = 0.0f;
     r.z = 0.0f;
     if (!((ModelData *)o->data) || idx < 0 || idx >= ((ModelData *)o->data)->boneCount || !((Model *)o->baseModel)) return r;
-    if (o->f13C != 1) {
+    if (o->useBoneOffsets != 1) {
         idx = 0;
     } else {
         ModelBone *e = &((ModelData *)o->data)->bones[idx];

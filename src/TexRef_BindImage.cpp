@@ -4,17 +4,17 @@
 extern "C" {
 #endif
 struct TexInfo {
-    unsigned short f0;
-    unsigned short f2;
-    unsigned short f4;
-    unsigned short f6;
-    unsigned short f8;
+    unsigned short format;
+    unsigned short swizzled;
+    unsigned short width;
+    unsigned short height;
+    unsigned short bufferWidth;
     short fA;
-    int fC;
-    void *f10;
+    int size;
+    void *data;
     unsigned int flags;
 };
-struct TexHolder { int f0, f4; struct TexInfo *info; };
+struct TexHolder { int imageCount, paletteCount; struct TexInfo *info; };
 
 extern int g_FrameIndex;
 void func_08997110(int, int, int, int);
@@ -24,8 +24,8 @@ void *PrimFilter_GetBuffer(void);
 void TexRef_BindImage(struct TexRef *o) {
     if (o->flags & 4) {
         if (!(((struct TexHolder *)o->texture)->info->flags & 1)) {
-            func_08997110(((struct TexHolder *)o->texture)->info->f0, 0, 0, ((struct TexHolder *)o->texture)->info->f2);
-            func_0899728C(0, ((struct TexHolder *)o->texture)->info->f4, ((struct TexHolder *)o->texture)->info->f6, ((struct TexHolder *)o->texture)->info->f8, ((struct TexHolder *)o->texture)->info->f10);
+            func_08997110(((struct TexHolder *)o->texture)->info->format, 0, 0, ((struct TexHolder *)o->texture)->info->swizzled);
+            func_0899728C(0, ((struct TexHolder *)o->texture)->info->width, ((struct TexHolder *)o->texture)->info->height, ((struct TexHolder *)o->texture)->info->bufferWidth, ((struct TexHolder *)o->texture)->info->data);
         }
     } else if (o->flags & 2) {
         int vram = sceGeEdramGetAddr();

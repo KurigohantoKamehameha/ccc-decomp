@@ -2,7 +2,7 @@
 
 struct Model;
 struct Listener { virtual void OnMotion(Model *, Motion *, int, int); };
-struct Model { int flags; char p4[0x7C]; Motion *cur; Motion *prev; int count; Motion *motions[32]; float time; float f110; float f114, f118; float f11C; float blend; float speed; float t0, t1; char p130[0x15]; unsigned char loop; char p146[0xAA]; Listener *listener; };
+struct Model { int flags; char p4[0x7C]; Motion *cur; Motion *prev; int count; Motion *motions[32]; float time; float f110; float rangeStart, rangeEnd; float f11C; float blend; float speed; float t0, t1; char p130[0x15]; unsigned char loop; char p146[0xAA]; Listener *listener; };
 extern "C" float Motion_GetLength(Motion *);
 extern "C" void Model_PlayMotion(Model *o, int kind, int key, unsigned char loop, unsigned char fade, float time) {
     Motion *m = 0; o->loop = loop; int idx = -1;
@@ -34,7 +34,7 @@ extern "C" void Model_PlayMotion(Model *o, int kind, int key, unsigned char loop
         o->cur = m;
         o->time = time < 0.0f ? 0.0f : time;
     }
-    o->f114 = -1.0f;
-    o->f118 = -1.0f;
+    o->rangeStart = -1.0f;
+    o->rangeEnd = -1.0f;
     if (o->listener) o->listener->OnMotion(o, o->cur, kind, idx);
 }

@@ -1,6 +1,6 @@
 #include "game/mob.h"
 
-struct K { union { int i[13]; struct { int time; float x, y, scaleX, scaleY, rotX, rotY, rotZ; int drawOrder, imageIndex, color, f2C, flags; }; }; };
+struct K { union { int i[13]; struct { int time; float x, y, scaleX, scaleY, rotX, rotY, rotZ; int drawOrder, imageIndex, color, color2, flags; }; }; };
 struct H { short flags; int trackCount; };
 
 extern "C" { int Mob_GetTrackLength(Mob *, H *, int); void Mob_FindKeys(Mob *, H *, int, K **, K **, int, int *, int *); void Mob_LerpKey(Mob *, K *, K *, K *, float, float); void Mob_LerpWideKey(Mob *, K *, K *, K *, float, float); }
@@ -47,7 +47,7 @@ extern "C" K *Mob_SampleTrack(Mob *s, K *o, H *h, int k, int t)
         if (kk.x == o->x && kk.y == o->y && kk.scaleX == o->scaleX && kk.scaleY == o->scaleY && kk.rotX == o->rotX && kk.rotY == o->rotY && kk.rotZ == o->rotZ) {
             o->flags = kk.flags | (o->flags & 0x10000);
             o->color = kk.color;
-            o->f2C = kk.f2C;
+            o->color2 = kk.color2;
             o->drawOrder = kk.drawOrder;
             o->imageIndex = kk.imageIndex;
         } else {

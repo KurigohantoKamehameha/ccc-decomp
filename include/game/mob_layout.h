@@ -12,9 +12,7 @@ typedef struct MobLayout {
     void *vars;
     char pad18[0x4];
     void * f1C;
-    char pad20[0x10];
-    int f30;
-    char pad34[0x1C];
+    char pad20[0x30];
     void * keys;
     char pad54[0x10];
     void *partNames;

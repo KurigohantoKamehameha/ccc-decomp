@@ -9,17 +9,17 @@ typedef struct {
 } Vtx;
 
 typedef struct {
-    int f00;
-    int f04;
-    float f08;
-    float f0C;
-    float f10;
-    float f14;
-    float f18;
-    int f1C;
-    int f20;
-    int f24;
-    int f28;
+    int type;
+    int next;
+    float centerX;
+    float centerY;
+    float scaleX;
+    float scaleY;
+    float rotation;
+    int flip;
+    int texture;
+    int blend;
+    int color;
 } Sprite;
 extern void *sceGuGetMemory(int);
 extern TexRef *Gfx_UseTexture(int);
@@ -29,14 +29,14 @@ extern void func_08996FA8(int);
 extern void sceGuDrawArray(int, int, int, void *, void *);
 int GfxCmd_RunSprite(Sprite *s) {
     Vtx *v = (Vtx *)sceGuGetMemory(0x40);
-    TexRef *tex = Gfx_UseTexture(s->f20);
+    TexRef *tex = Gfx_UseTexture(s->texture);
     float w, h;
     if (!tex) {
         return 1;
     }
-    Gfx_BindTexture(tex, s->f24, s->f20);
-    w = (float)tex->halfWidth * s->f10;
-    h = (float)tex->halfHeight * s->f14;
+    Gfx_BindTexture(tex, s->blend, s->texture);
+    w = (float)tex->halfWidth * s->scaleX;
+    h = (float)tex->halfHeight * s->scaleY;
     v[0].x = -w;
     v[0].y = -h;
     v[0].z = 0.0f;
@@ -49,20 +49,20 @@ int GfxCmd_RunSprite(Sprite *s) {
     v[3].x = w;
     v[3].y = h;
     v[3].z = 0.0f;
-    if (s->f18 != 0.0f) {
-        Gfx_RotatePoint(&v[0].x, &v[0].y, s->f18);
-        Gfx_RotatePoint(&v[1].x, &v[1].y, s->f18);
-        Gfx_RotatePoint(&v[2].x, &v[2].y, s->f18);
-        Gfx_RotatePoint(&v[3].x, &v[3].y, s->f18);
+    if (s->rotation != 0.0f) {
+        Gfx_RotatePoint(&v[0].x, &v[0].y, s->rotation);
+        Gfx_RotatePoint(&v[1].x, &v[1].y, s->rotation);
+        Gfx_RotatePoint(&v[2].x, &v[2].y, s->rotation);
+        Gfx_RotatePoint(&v[3].x, &v[3].y, s->rotation);
     }
-    v[0].x += s->f08;
-    v[0].y += s->f0C;
-    v[1].x += s->f08;
-    v[1].y += s->f0C;
-    v[2].x += s->f08;
-    v[2].y += s->f0C;
-    v[3].x += s->f08;
-    v[3].y += s->f0C;
+    v[0].x += s->centerX;
+    v[0].y += s->centerY;
+    v[1].x += s->centerX;
+    v[1].y += s->centerY;
+    v[2].x += s->centerX;
+    v[2].y += s->centerY;
+    v[3].x += s->centerX;
+    v[3].y += s->centerY;
     v[0].u = 0;
     v[0].v = 0;
     v[1].u = tex->width;
@@ -71,7 +71,7 @@ int GfxCmd_RunSprite(Sprite *s) {
     v[2].v = tex->height;
     v[3].u = tex->width;
     v[3].v = tex->height;
-    switch (s->f1C) {
+    switch (s->flip) {
     case 1: {
         float u0 = v[0].u;
         float v0 = v[0].v;
@@ -124,7 +124,7 @@ int GfxCmd_RunSprite(Sprite *s) {
         break;
     }
     }
-    func_08996FA8(s->f28);
+    func_08996FA8(s->color);
     sceGuDrawArray(4, 0x800182, 4, 0, v);
     return 1;
 }

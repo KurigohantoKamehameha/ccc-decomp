@@ -13,7 +13,7 @@ struct TextObj {
     float y;
     float scaleX;
     float scaleY;
-    int f18;
+    int blend;
     int image;
     int glyphCount;
     int wrap;
@@ -72,7 +72,7 @@ int Text_DrawGlyphs(struct TextObj *o) {
     img = TexBank_GetImage(o->image);
     tex = TexBank_Get(o->image >> 16);
     if (!tex || !img) return 0;
-    Gfx_BindTexture(img, o->f18, -1);
+    Gfx_BindTexture(img, o->blend, -1);
     p = o->text;
     line = 0;
     bank = o->image >> 16;

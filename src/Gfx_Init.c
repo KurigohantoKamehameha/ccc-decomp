@@ -1,14 +1,14 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 typedef struct {
-    unsigned char f00;
-    unsigned char f01;
-    unsigned char f02;
+    unsigned char index;
+    unsigned char type;
+    unsigned char components;
     unsigned char pad03;
-    int f04;
-    float f08;
-    float f0C;
-    float f10;
+    int color;
+    float x;
+    float y;
+    float z;
 } Light;
 extern char g_GuDisplayList[1];
 extern float D_08A29734;
@@ -63,19 +63,19 @@ void Gfx_Init(void) {
     sceGuDepthFunc(7);
     sceGuEnable(1);
     Gfx_ResetState();
-    l.f00 = 0;
-    l.f02 = 2;
-    l.f01 = 0;
-    l.f04 = -1;
-    l.f08 = 1.0f;
-    l.f0C = -1.0f;
-    l.f10 = 0.0f;
+    l.index = 0;
+    l.components = 2;
+    l.type = 0;
+    l.color = -1;
+    l.x = 1.0f;
+    l.y = -1.0f;
+    l.z = 0.0f;
     Gfx_SetLight(&l);
-    l.f00 = 1;
+    l.index = 1;
     Gfx_SetLight(&l);
-    l.f00 = 2;
+    l.index = 2;
     Gfx_SetLight(&l);
-    l.f00 = 3;
+    l.index = 3;
     Gfx_SetLight(&l);
     Gfx_EnableLight(0xB, 0);
     Gfx_EnableLight(0xC, 0);

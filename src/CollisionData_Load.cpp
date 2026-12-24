@@ -2,7 +2,7 @@
 struct Hp { int f0, f4, f8; unsigned char bC, bD; char p[2]; int f10; int f14; void *vt; Hp(); ~Hp(); };
 struct A { int f0; int n; char *p; };
 struct B { int n; char *p; };
-struct H { int na; int nb; int n8; int nC; A *a; B *b; char *f18; char *f1C; char *f20; char pad24[0x30 - 0x24]; char data[1]; };
+struct H { int groupCount; int cellCount; int triCount; int vertCount; A *groups; B *cells; char *tris; char *verts; char *normals; char pad24[0x30 - 0x24]; char data[1]; };
 extern "C" H *CollisionData_Load(void *name, int mode)
 {
     Hp hp;
@@ -12,22 +12,22 @@ extern "C" H *CollisionData_Load(void *name, int mode)
     if (h == 0)
         return 0;
     p = h->data;
-    h->f1C = p;
-    p += h->nC * 16;
-    h->f20 = p;
-    p += h->n8 * 16;
-    h->a = (A *)p;
-    p += h->na * 12;
-    h->b = (B *)p;
-    p += h->nb * 8;
-    for (i = 0; i < h->na; i++) {
-        h->a[i].p = p;
-        p += h->a[i].n * 4;
+    h->verts = p;
+    p += h->vertCount * 16;
+    h->normals = p;
+    p += h->triCount * 16;
+    h->groups = (A *)p;
+    p += h->groupCount * 12;
+    h->cells = (B *)p;
+    p += h->cellCount * 8;
+    for (i = 0; i < h->groupCount; i++) {
+        h->groups[i].p = p;
+        p += h->groups[i].n * 4;
     }
-    for (i = 0; i < h->nb; i++) {
-        h->b[i].p = p;
-        p += h->b[i].n * 4;
+    for (i = 0; i < h->cellCount; i++) {
+        h->cells[i].p = p;
+        p += h->cells[i].n * 4;
     }
-    h->f18 = p;
+    h->tris = p;
     return h;
 }

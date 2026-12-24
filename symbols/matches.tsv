@@ -2399,6 +2399,7 @@ src/FieldModel_New.cpp	088DFB5C	SNC 1.2.7503.0	-O2 CPP
 src/FieldModel_NewInstance.cpp	088DE69C	SNC 1.2.7503.0	-O2 CPP
 src/FieldModel_PlayAnim.c	088DE38C	SNC 1.2.7503.0	-O2
 src/FieldModel_ReleaseInstance.c	088DE764	SNC 1.2.7503.0	-O2
+src/FieldModel_SetLoop.c	088DE4D0	SNC 1.2.7503.0	-O2
 src/FieldModel_SetPaletteAnim.c	088DE3F0	SNC 1.2.7503.0	-O2
 src/FieldObj_AttachToActor.cpp	088DE8A4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/FieldObj_ClearFlagsByName.cpp	088DDAF8	SNC 1.2.7503.0	-O2
@@ -2916,10 +2917,12 @@ src/Game_Frame.c	0896C6C0	SNC 1.2.7503.0	-O2
 src/Game_InitSystem.cpp	0896C334	SNC 1.2.7503.0	-O2 CPP
 src/Game_IsCatchUpStep.cpp	088E2CBC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Game_LoadInitData.c	08806E1C	SNC 1.2.7503.0	-O2
+src/Game_LoadInitDataStub.cpp	088E161C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Game_Main.cpp	0896C8F4	SNC 1.2.7503.0	-O2 CPP
 src/Game_OnPowerEvent.c	088072CC	SNC 1.2.7503.0	-O2
 src/Game_PickFileHeap.cpp	088E0E7C	SNC 1.2.7503.0	-O2
 src/Game_ReleaseAll.cpp	08806EF0	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Game_ReleaseAllStub.cpp	088E1624	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Game_SetCatchUpStep.cpp	088E2CC8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Game_SetSuspended.cpp	0896C314	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Gauge_Ctor.cpp	08878CFC	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -2938,13 +2941,14 @@ src/Geom_SphereVsSegment.cpp	088F4668	SNC 1.2.7503.0	-O2
 src/GfxCmd_BeginState.c	088EE314	SNC 1.2.7503.0	-O2
 src/GfxCmd_FlushBack.cpp	088EE63C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/GfxCmd_FlushFront.cpp	088EE6C0	SNC 1.2.7503.0	-O2 -Xc=cp
+src/GfxCmd_FlushStub.cpp	088EE3DC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/GfxCmd_Init.c	088E7048	SNC 1.2.7503.0	-O2
 src/GfxCmd_New.cpp	088E73C4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/GfxCmd_Push.cpp	088E7448	SNC 1.2.7503.0	-O2 -Xc=cp
 src/GfxCmd_PushCallback.cpp	088E8A48	SNC 1.2.7503.0	-O2 -Xc=cp
 src/GfxCmd_PushRecolor.cpp	088E8AFC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/GfxCmd_PushScissor.cpp	088E7A68	SNC 1.2.7503.0	-O2 CPP
-src/GfxCmd_PushType1.cpp	088E77E0	SNC 1.2.7503.0	-O2 CPP
+src/GfxCmd_PushSprite.cpp	088E77E0	SNC 1.2.7503.0	-O2 CPP
 src/GfxCmd_ResetLists.c	088E7574	SNC 1.2.7503.0	-O2
 src/GfxCmd_RunCallback.cpp	088E8AD8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/GfxCmd_RunCircle.c	088EE8A8	SNC 1.2.7503.0	-O2
@@ -2958,6 +2962,8 @@ src/GfxCmd_RunScissor.cpp	088EE86C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/GfxCmd_RunSprite.c	088EECF4	SNC 1.2.7503.0	-O2
 src/GfxCmd_RunTiledImage.cpp	088EF394	SNC 1.2.7503.0	-O2 CPP
 src/GfxCmd_RunTriangle.cpp	088EEC28	SNC 1.2.7503.0	-O2 -Xc=cp
+src/GfxCmd_RunType12Stub.cpp	088EECEC	SNC 1.2.7503.0	-O2 -Xc=cp
+src/GfxCmd_RunType9Stub.cpp	088EEC20	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Gfx_BindTexture.cpp	088EE444	SNC 1.2.7503.0	-O2
 src/Gfx_ClearLostFrames.cpp	088E2CB0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Gfx_ClearRecolorMode.cpp	088EE434	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -3293,6 +3299,7 @@ src/LayoutMob_ShowPart.cpp	088BA1C8	SNC 1.2.7503.0	-O2 CPP
 src/LayoutMob_ShowPartNamed.cpp	088BA188	SNC 1.2.7503.0	-O2 -Xc=cp
 src/LayoutPart_Ctor.cpp	089A41A8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/LayoutRes_CenterScripts.c	088B988C	SNC 1.2.7503.0	-O2
+src/LayoutRes_CreateVars.c	088E533C	SNC 1.2.7503.0	-O2
 src/LayoutRes_Find.cpp	088E4740	SNC 1.2.7503.0	-O2 -Xc=cp
 src/LayoutRes_FreeSlot.c	088E4630	SNC 1.2.7503.0	-O2
 src/LayoutRes_Get.c	088E4790	SNC 1.2.7503.0	-O2
@@ -3808,7 +3815,6 @@ src/MobAnim_GetTracks.cpp	088E5428	SNC 1.2.7503.0	-O2 -Xc=cp
 src/MobTask_Update.cpp	0893C494	SNC 1.2.7503.0	-O2 CPP
 src/Mob_ClearPartFlags.cpp	088E4BB8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Mob_CreateOrFail.c	088E5858	SNC 1.2.7503.0	-O2
-src/Mob_CreateVars.c	088E533C	SNC 1.2.7503.0	-O2
 src/Mob_Delete.cpp	088E59CC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Mob_Draw.cpp	088E4AC0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Mob_DrawParts.c	088E49F4	SNC 1.2.7503.0	-O2
@@ -3875,12 +3881,14 @@ src/Model_CreateInstanceData.cpp	088FEF5C	SNC 1.2.7503.0	-O2 CPP
 src/Model_CreateTextures.cpp	088FDE60	SNC 1.2.7503.0	-O2 CPP
 src/Model_Ctor.cpp	088FB184	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Model_DeleteTextures.c	088FDFA0	SNC 1.2.7503.0	-O2
+src/Model_DisableBoneOffsets.cpp	088FDAB8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Model_Draw.cpp	088FBEE0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Model_DrawLists.c	08901714	SNC 1.2.7503.0	-O2
 src/Model_DrawSorted.c	08901354	SNC 1.2.7503.0	-O2
 src/Model_Dtor.cpp	088FB1C4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Model_EmitMaterial.cpp	0890059C	SNC 1.2.7503.0	-O2 CPP
 src/Model_EmitTextureImage.c	089012C4	SNC 1.2.7503.0	-O2
+src/Model_EnableBoneOffsets.cpp	088FDAAC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Model_EnableClip.cpp	089066AC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Model_EnableMaterialTween.c	089032E8	SNC 1.2.7503.0	-O2
 src/Model_FindBaseBone.cpp	088FDAC0	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -4901,6 +4909,8 @@ src/ScriptOp_PlayMotionOf.c	089250EC	SNC 1.2.7503.0	-O2
 src/ScriptOp_Proc.cpp	0892E6E4	SNC 1.2.7503.0	-O2 CPP
 src/ScriptOp_RenderAnim.c	0891DE2C	SNC 1.2.7503.0	-O2
 src/ScriptOp_RenderTask.c	0891C998	SNC 1.2.7503.0	-O2
+src/ScriptOp_RenderTaskStub2.cpp	088F071C	SNC 1.2.7503.0	-O2 -Xc=cp
+src/ScriptOp_RenderTaskStub5.cpp	088F0724	SNC 1.2.7503.0	-O2 -Xc=cp
 src/ScriptOp_Save.c	0892CB94	SNC 1.2.7503.0	-O2
 src/ScriptOp_Sound.c	0892184C	SNC 1.2.7503.0	-O2
 src/ScriptOp_Vars.c	0891A1F8	SNC 1.2.7503.0	-O2
@@ -5151,6 +5161,7 @@ src/Shadow_DrawTriangle.c	088F8F34	SNC 1.2.7503.0	-O2
 src/Shadow_EndDraw.cpp	088F9D24	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Shadow_EndPass.c	088F9B9C	SNC 1.2.7503.0	-O2
 src/Shadow_RenderModel.cpp	088F9F74	SNC 1.2.7503.0	-O2 CPP
+src/Shadow_RenderModelStub.cpp	088F3320	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Shadow_WriteAddress.cpp	088F98F0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/ShapeKeys_GetRotationOrder.cpp	089560BC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/ShapeKeys_GetShape.cpp	089560C8	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -5453,6 +5464,7 @@ src/SystemDialog_Dtor.cpp	08914668	SNC 1.2.7503.0	-O2 CPP
 src/SystemDialog_IsBusy.c	08914714	SNC 1.2.7503.0	-O2
 src/SystemDialog_Update.cpp	089146D4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/SystemDialog_UpdateDialogs.cpp	089146E4	SNC 1.2.7503.0	-O2 -Xc=cp
+src/Table_GetRow.cpp	088E1704	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Table_NewRowOrFail.c	089A1DF8	SNC 1.2.7503.0	-O2
 src/TaskList_Clear.cpp	089A5134	SNC 1.2.7503.0	-O2 CPP
 src/Task_DeleteChildren.cpp	0890F374	SNC 1.2.7503.0	-O2 CPP
@@ -5475,6 +5487,7 @@ src/TexBankEntry_Reset.cpp	088F03BC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/TexBank_CreateResource.c	088F19A4	SNC 1.2.7503.0	-O2
 src/TexBank_DeleteResource.c	088F07F8	SNC 1.2.7503.0	-O2
 src/TexBank_Destroy.c	088F0664	SNC 1.2.7503.0	-O2
+src/TexBank_DestroyStub.cpp	088F07F0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/TexBank_FindFree.cpp	088F0454	SNC 1.2.7503.0	-O2 -Xc=cp
 src/TexBank_Free.cpp	088F06EC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/TexBank_Get.cpp	088F03DC	SNC 1.2.7503.0	-O2 -Xc=cp
@@ -6397,20 +6410,7 @@ src/func_088D92B4.cpp	088D92B4	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_088DAA60.cpp	088DAA60	SNC 1.2.7503.0	-O0 -Xc=cp
 src/func_088DAF94.cpp	088DAF94	SNC 1.2.7503.0	-O0 -Xc=cp
 src/func_088DB928.c	088DB928	SNC 1.2.7503.0	-O2
-src/func_088DE4D0.c	088DE4D0	SNC 1.2.7503.0	-O2
 src/func_088DF5EC.cpp	088DF5EC	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088E161C.cpp	088E161C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088E1624.cpp	088E1624	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088E1704.cpp	088E1704	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088EE3DC.cpp	088EE3DC	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088EEC20.cpp	088EEC20	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088EECEC.cpp	088EECEC	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088F071C.cpp	088F071C	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088F0724.cpp	088F0724	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088F07F0.cpp	088F07F0	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088F3320.cpp	088F3320	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088FDAAC.cpp	088FDAAC	SNC 1.2.7503.0	-O2 -Xc=cp
-src/func_088FDAB8.cpp	088FDAB8	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890DA30.cpp	0890DA30	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890E804.cpp	0890E804	SNC 1.2.7503.0	-O2 -Xc=cp
 src/func_0890F158.cpp	0890F158	SNC 1.2.7503.0	-O0 -Xc=cp

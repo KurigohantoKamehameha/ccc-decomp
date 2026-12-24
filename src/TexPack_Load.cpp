@@ -5,11 +5,11 @@ extern "C" {
 struct Img;
 struct Pal;
 
-struct Set { int f0; int count; TexRef *items; void *data; };
-struct RecA { short f0, f2; unsigned short w, h; int f8; int size; char *data; int flags; Pal *pal; int f1C; };
+struct Set { int id; int count; TexRef *items; void *data; };
+struct RecA { short format, swizzled; unsigned short w, h; int f8; int size; char *data; int flags; Pal *pal; int f1C; };
 
 struct Pal { int a[4]; char *data; };
-struct Img { int na, nb; RecA *a; Palette *b; RecA recs[1]; };
+struct Img { int imageCount, paletteCount; RecA *image; Palette *palette; RecA recs[1]; };
 extern int g_ArrayHeaderSize;
 void *Heap3_NewArrayTagged(unsigned, int);
 void *func_0898854C(char *, int, int, TexRef *(*)(TexRef *), int);
@@ -42,14 +42,14 @@ extern "C" Set *TexPack_Load(const char *name, Set *set, unsigned char tmp) {
         Img *m = PackFile_GetData(buf, i);
         if (m) {
             RecA *a = m->recs;
-            char *p = (char *)(a + m->na);
-            for (j = 0; j < m->na; j++) {
+            char *p = (char *)(a + m->imageCount);
+            for (j = 0; j < m->imageCount; j++) {
                 a[j].data = p;
                 p += a[j].size;
             }
             Palette *b = (Palette *)p;
-            p = (char *)(b + m->nb);
-            for (int r = 0; r < m->nb; r++) {
+            p = (char *)(b + m->paletteCount);
+            for (int r = 0; r < m->paletteCount; r++) {
                 b[r].colors = (void *)p;
                 p += b[r].size;
             }
@@ -95,10 +95,10 @@ extern "C" Set *TexPack_Load(const char *name, Set *set, unsigned char tmp) {
             }
             }
             Palette_ClearKeyColor(b, 0, 0xFF, 0);
-            m->a = a;
-            m->b = b;
-            set->items[i].width = m->a->w;
-            set->items[i].height = m->a->h;
+            m->image = a;
+            m->palette = b;
+            set->items[i].width = m->image->w;
+            set->items[i].height = m->image->h;
             set->items[i].halfWidth = set->items[i].width >> 1;
             set->items[i].halfHeight = set->items[i].height >> 1;
             set->items[i].flags = 4;
@@ -107,6 +107,6 @@ extern "C" Set *TexPack_Load(const char *name, Set *set, unsigned char tmp) {
     }
     set->count = n;
     set->data = buf;
-    set->f0 = -1;
+    set->id = -1;
     return set;
 }

@@ -1,6 +1,6 @@
 #include "game/vec.h"
 
-struct Shape { void *f0; int flags; int f8; void *fC; int f10; };
+struct Shape { void *data; int flags; int f8; void *useGrid; int matrix; };
 extern "C" void *CollisionData_RayCast(void *, Vec3WA *, Vec3WA *, int, void *, Vec4A *, Vec3WA *, int, int *);
 extern "C" void *Collision_RayCast(Shape *s, Vec3WA *a, Vec3WA *b, int m, Vec4A *out, Vec3WA *on, int id)
 {
@@ -11,7 +11,7 @@ extern "C" void *Collision_RayCast(Shape *s, Vec3WA *a, Vec3WA *b, int m, Vec4A 
     Shape *shape = s;
     if (!(shape->flags & 2)) return 0;
     if (shape->flags & 1) {
-        r = CollisionData_RayCast(shape->f0, a, b, m, shape->fC, &hit, &n, id, &shape->f10);
+        r = CollisionData_RayCast(shape->data, a, b, m, shape->useGrid, &hit, &n, id, &shape->matrix);
         if (r) {
             if (!(best.w <= hit.w)) return 0;
             ret = r;
@@ -19,7 +19,7 @@ extern "C" void *Collision_RayCast(Shape *s, Vec3WA *a, Vec3WA *b, int m, Vec4A 
             best = hit;
         }
     } else {
-        r = CollisionData_RayCast(shape->f0, a, b, m, shape->fC, &hit, &n, id, 0);
+        r = CollisionData_RayCast(shape->data, a, b, m, shape->useGrid, &hit, &n, id, 0);
         if (r) {
             if (!(best.w <= hit.w)) return 0;
             ret = r;

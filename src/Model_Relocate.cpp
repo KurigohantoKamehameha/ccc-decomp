@@ -6,7 +6,7 @@ struct C3 { int p[2]; int f8; };
 struct B3 { int n; int p[2]; int fC, f10; };
 struct A3 { int p[2]; int n; int fC; };
 struct G3 { char p[32]; int n; int f24; int f28; char q[12]; };
-struct Ent { char p[164]; int fA4; int fA8; char q[48]; int fDC; char r[4]; int fE4; char s[8]; };
+struct Ent { char p[164]; int child; int sibling; char q[48]; int fDC; char r[4]; int nextSibling; char s[8]; };
 struct Tex { char p[48]; };
 
 struct Hit { Ent *e; int id; };
@@ -20,7 +20,7 @@ extern "C" void Model_Relocate(Model *s)
     ((ModelData *)s->data)->textures = (ModelTexture *)(Rel(((int)((ModelData *)s->data)->textures), ((int *)&((ModelData *)s->data)->textures)));
     { Ent *e = (Ent *)((int)((ModelData *)s->data)->bones);
     for (int i = 0; i < ((ModelData *)s->data)->boneCount; i++, e++) {
-        if (e->fDC & 2) e->fA8 = Rel(e->fA8, &e->fA8);
+        if (e->fDC & 2) e->sibling = Rel(e->sibling, &e->sibling);
     }
     }
     Tex *t = (Tex *)((int)((ModelData *)s->data)->textures);
@@ -46,7 +46,7 @@ extern "C" void Model_Relocate(Model *s)
         Model_RelocateMorph(s);
     }
     { Ent *e = (Ent *)((int)((ModelData *)s->data)->bones);
-    for (int i = 0; i < ((ModelData *)s->data)->boneCount; i++, e++) e->fE4 = -1; }
+    for (int i = 0; i < ((ModelData *)s->data)->boneCount; i++, e++) e->nextSibling = -1; }
     Ent *e;
     HS q;
     q.cnt = 0;
@@ -54,8 +54,8 @@ extern "C" void Model_Relocate(Model *s)
     e = (Ent *)((int)((ModelData *)s->data)->bones);
     for (int i = 0; i < ((ModelData *)s->data)->boneCount; i++, e++) {
         if (Model_FindChildBones(s, e, q.h, &q.cnt) == 1) {
-            if (i != q.h[0].id) e->fA4 = q.h[0].id;
-            for (int j = 0; j < q.cnt - 1; j++) q.h[j].e->fE4 = q.h[j + 1].id;
+            if (i != q.h[0].id) e->child = q.h[0].id;
+            for (int j = 0; j < q.cnt - 1; j++) q.h[j].e->nextSibling = q.h[j + 1].id;
         }
     }
     ((ModelData *)s->data)->flags |= 2;

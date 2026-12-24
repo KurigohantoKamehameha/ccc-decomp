@@ -6,8 +6,8 @@
 #include "game/palette.h"
 
 typedef struct Texture {
-    int flags;
-    int f4;
+    int imageCount;
+    int paletteCount;
     void *image;
     void *palette;
 } Texture;

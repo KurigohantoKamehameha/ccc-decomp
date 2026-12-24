@@ -7,7 +7,7 @@ typedef struct Head { short flags; int n, length; } Head;
 typedef struct Entry { int id; Head *head; } Entry;
 typedef struct Part { int flags; char p4[0x24]; int imageIndex, drawOrder; char p30[0x154]; int color; char p188[0x18]; Mat44A mat; } Part;
 
-typedef struct Key { int time; float x, y, sx, sy, rx, ry, rz; int drawOrder, imageIndex, color, f2C, flags; } Key;
+typedef struct Key { int time; float x, y, sx, sy, rx, ry, rz; int drawOrder, imageIndex, color, color2, flags; } Key;
 
 int Mob_SampleTrack(Mob *, Key *, Head *, int, int, int);
 void Vfpu_Mat4Mul(Mat44A *, const Mat44A *, const Mat44A *);

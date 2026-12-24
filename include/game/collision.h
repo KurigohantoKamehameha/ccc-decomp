@@ -7,7 +7,7 @@ typedef struct Collision {
     void *data;
     unsigned int flags;
     char pad8[0x4];
-    void *map;
+    void *useGrid;
     Mat4 matrix;
     char pad50[0x10];
 } Collision;

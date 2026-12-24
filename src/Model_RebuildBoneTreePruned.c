@@ -20,7 +20,7 @@ void Model_RebuildBoneTreePruned(void *m, int id, int *arr, int count) {
     }
     if (!skip) Model_RebuildBoneTreePruned(m, c->id, arr, count);
     skip2 = 0;
-    s = Model_GetBone(m, n->fE4);
+    s = Model_GetBone(m, n->nextSibling);
     if (!s) skip2 = 1;
     if (arr && count && !skip2) {
         int i;

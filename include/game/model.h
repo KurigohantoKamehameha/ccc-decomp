@@ -29,7 +29,7 @@ typedef struct Model {
     Mat4 *skinMatrices;
     Mat4 *boneMatrices;
     struct Model *baseModel;
-    unsigned char f13C;
+    unsigned char useBoneOffsets;
     char pad13D[0x3];
     void *textures;
     unsigned char alpha;

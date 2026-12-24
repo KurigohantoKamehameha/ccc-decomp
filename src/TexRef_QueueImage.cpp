@@ -3,8 +3,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-typedef struct TexInfo { unsigned short f0, f2, f4, f6, f8, fA; int fC; int f10; int flags; } TexInfo;
-typedef struct Tex { int f0, f4; TexInfo *info; } Tex;
+typedef struct TexInfo { unsigned short format, swizzled, width, height, bufferWidth, fA; int size; int data; int flags; } TexInfo;
+typedef struct Tex { int imageCount, paletteCount; TexInfo *info; } Tex;
 
 typedef struct CmdBuf { unsigned int *cur; } CmdBuf;
 extern CmdBuf *g_RenderQueue;
@@ -13,9 +13,9 @@ static inline void Cmd17(int a, int b, int c, int d, int e) { unsigned int *p = 
 static inline void Cmd6(int a, int b) { unsigned int *p = g_RenderQueue->cur; p[0] = 6; p[1] = a; p[2] = b; g_RenderQueue->cur += 3; *g_RenderQueue->cur = 0; }
 void TexRef_QueueImage(TexRef *o) {
     if ((o->flags & 4) && !(((Tex *)o->texture)->info->flags & 1)) {
-        Cmd16(((Tex *)o->texture)->info->f0, 0, 0, ((Tex *)o->texture)->info->f2);
-        Cmd17(0, ((Tex *)o->texture)->info->f4, ((Tex *)o->texture)->info->f6, ((Tex *)o->texture)->info->f8, ((Tex *)o->texture)->info->f10);
-        if ((unsigned)((Tex *)o->texture)->info->f0 == 4 || (unsigned)((Tex *)o->texture)->info->f0 == 5 || (unsigned)((Tex *)o->texture)->info->f0 == 6 || (unsigned)((Tex *)o->texture)->info->f0 == 7) Cmd6(0, 1);
+        Cmd16(((Tex *)o->texture)->info->format, 0, 0, ((Tex *)o->texture)->info->swizzled);
+        Cmd17(0, ((Tex *)o->texture)->info->width, ((Tex *)o->texture)->info->height, ((Tex *)o->texture)->info->bufferWidth, ((Tex *)o->texture)->info->data);
+        if ((unsigned)((Tex *)o->texture)->info->format == 4 || (unsigned)((Tex *)o->texture)->info->format == 5 || (unsigned)((Tex *)o->texture)->info->format == 6 || (unsigned)((Tex *)o->texture)->info->format == 7) Cmd6(0, 1);
         else Cmd6(0, 1);
     }
 }

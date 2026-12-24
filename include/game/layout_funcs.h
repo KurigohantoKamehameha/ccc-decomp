@@ -55,7 +55,7 @@ void Mob_SetPartColor(Script *script, int part, LayoutColor color);
 int LayoutRes_ReturnCopy(int id, Script *copy);
 Script *LayoutRes_Get(int id, int shared);
 LayoutRes *LayoutRes_Find(int id);
-int Mob_CreateVars(LayoutRes *res);
+int LayoutRes_CreateVars(LayoutRes *res);
 void Mob_SetVar(LayoutRes *res, int var, int value);
 Mob *Mob_CreateOrFail(int slots, Script *script, int cap, unsigned int flags, void *source);
 int Mob_Play(Mob *mob, int anim, int slot, int loop);

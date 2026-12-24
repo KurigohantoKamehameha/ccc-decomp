@@ -24,13 +24,13 @@ int Area_GetSaveIndex(int);
 void DesignData_GetPartCount(void *);
 int FieldStatus_GetFlags(void);
 void *memset(void *, int, unsigned);
-signed char *func_088E1704(struct Arr *, int);
+signed char *Table_GetRow(struct Arr *, int);
 int SaveBit_Get(int, int, int);
 int Gfx_DrawPoly(PO(TexColorVertex *, int, int, int, int, int, float, float));
 char *strstr(const char *, const char *);
 TexRef *Gfx_UseTexture(unsigned);
 void Gfx_RotatePoint(float *, float *, float);
-int GfxCmd_PushType1(float, float, float, float, float, int, int, int, int, int, int);
+int GfxCmd_PushSprite(float, float, float, float, float, int, int, int, int, int, int);
 void Actor_GetPos(Actor *, Vec3WA *);
 void Vfpu_Vec3Sub(void *, const void *, const void *);
 float Vfpu_Sqrtf(float);
@@ -58,7 +58,7 @@ static inline void SetColor(TexColorVertex *q, int color) { for (int i = 0; i < 
 #define QUAD(q) \
     SetPos(&q[0], 0.0f, 0.0f, 0.0f); SetPos(&q[1], ftile, 0.0f, 0.0f); SetPos(&q[2], 0.0f, ftile, 0.0f); SetPos(&q[3], ftile, ftile, 0.0f); \
     SetUv(&q[0], 0.0f, 0.0f); SetUv(&q[1], ftile, 0.0f); SetUv(&q[2], 0.0f, ftile); SetUv(&q[3], ftile, ftile)
-#define PUSH(a, b, c, d, l, p, x, y, sx, sy, r) GfxCmd_PushType1(x, y, sx, sy, r, a, b, c, d, l, p)
+#define PUSH(a, b, c, d, l, p, x, y, sx, sy, r) GfxCmd_PushSprite(x, y, sx, sy, r, a, b, c, d, l, p)
 #define POLY(v, a, b, c, l, p, x, y) Gfx_DrawPoly(PO(v, a, b, c, l, p, x, y))
 #define SX(v) ((v) - px + X - fx)
 #define SY(v) ((v) - pz + Y - fz)
@@ -115,7 +115,7 @@ extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int
     float fz = (float)iz;
     float px = (float)(cx * tile);
     float pz = (float)(cz * tile);
-    signed char *ofs = func_088E1704(marks->ofs, field);
+    signed char *ofs = Table_GetRow(marks->ofs, field);
     float ofsx = (float)ofs[0];
     float ofsy = (float)ofs[1] + 2.0f;
     int x, y;

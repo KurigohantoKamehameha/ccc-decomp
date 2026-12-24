@@ -14,6 +14,6 @@ void ResTable_FreeSlot(int i)
         }
         e->resource = 0;
         e->id = -1;
-        e->f8 = 0;
+        e->count = 0;
     }
 }

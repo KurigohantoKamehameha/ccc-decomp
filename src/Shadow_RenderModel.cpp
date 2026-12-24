@@ -19,7 +19,7 @@ inline void operator*=(Vec3WA &a, float k) { Vec3WA n; Vec3WA *p = &n; Mul(n, a,
 
 
 struct Mx { char p[0x30]; float x, y, z; };
-extern "C" { void Model_GetBoundSphere(void *, Vec3WA *, float *); char *BgField_GetLight(void); void Camera_SetEye(Camera *, Vec3WA *); void Camera_SetTarget(Camera *, Vec3WA *); float func_089895A4(float); void Camera_SetFov(Camera *, float); void Camera_SetNear(Camera *, float); void Camera_SetFar(Camera *, float); void Camera_ApplyViewport(Camera *); void Model_DrawMesh(void *, void *); void func_088F3320(Camera *); }
+extern "C" { void Model_GetBoundSphere(void *, Vec3WA *, float *); char *BgField_GetLight(void); void Camera_SetEye(Camera *, Vec3WA *); void Camera_SetTarget(Camera *, Vec3WA *); float func_089895A4(float); void Camera_SetFov(Camera *, float); void Camera_SetNear(Camera *, float); void Camera_SetFar(Camera *, float); void Camera_ApplyViewport(Camera *); void Model_DrawMesh(void *, void *); void Shadow_RenderModelStub(Camera *); }
 extern "C" void Shadow_RenderModel(Shadow *r, Mx *m, unsigned color)
 {
     Vec3WA t;
@@ -96,5 +96,5 @@ extern "C" void Shadow_RenderModel(Shadow *r, Mx *m, unsigned color)
     sceGuBlendFunc(0, 2, 3, 0, 0);
     sceGuScissor(0, 0, 0x80, 0x40);
     r->flags |= 1;
-    func_088F3320(&r->camera);
+    Shadow_RenderModelStub(&r->camera);
 }

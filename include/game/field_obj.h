@@ -5,13 +5,13 @@
 
 typedef struct FieldObj {
     int f0;
-    int f4;
+    int speed;
     int f8;
     float fC;
     char pad10[0x34];
-    void *f44;
+    void *scriptBase;
     char pad48[0x4];
-    void * modelInstance;
+    void * vars;
     char pad50[0x4];
     int state;
     char pad58[0x20];

@@ -7,14 +7,14 @@ int BattleBgm_FreeTable();
 int Dialog_Unload();
 int MainMenu_Unload();
 int Number_Delete();
-int func_088E1624();
+int Game_ReleaseAllStub();
 int Field_ReleaseLists();
 int Field_ReleaseParamList();
 extern int g_CameraParams;
 
 void Game_ReleaseAll(void)
 {
-    func_088E1624();
+    Game_ReleaseAllStub();
     Dialog_Unload();
     Number_Delete();
     MainMenu_Unload();

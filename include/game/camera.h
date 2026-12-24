@@ -5,8 +5,8 @@
 
 typedef struct Camera {
     unsigned int dirty;
-    int f4;
-    int f8;
+    int left;
+    int top;
     int width;
     int height;
     float fov;

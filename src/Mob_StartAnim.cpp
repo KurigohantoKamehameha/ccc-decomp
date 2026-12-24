@@ -10,7 +10,7 @@ typedef struct Entry { int id; Head *head; } Entry;
 typedef struct Pack { void *p0; int id; int n; Entry *items; } Pack;
 typedef struct Part { int flags; char p4[0x24]; int imageIndex, drawOrder; char p30[0x154]; int color; char p188[0x58]; } Part;
 
-typedef struct Key { int time; float x, y, sx, sy, rx, ry, rz; int drawOrder, imageIndex, color, f2C, flags; } Key;
+typedef struct Key { int time; float x, y, sx, sy, rx, ry, rz; int drawOrder, imageIndex, color, color2, flags; } Key;
 
 Pack *ResTable_Get(int);
 Entry *ResTable_GetItem(int, int);

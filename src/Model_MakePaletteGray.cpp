@@ -1,5 +1,5 @@
-struct Q { char pad[0xC]; int fC; };
-struct E { char pad[0xC]; Q *fC; };
+struct Q { char pad[0xC]; int colors; };
+struct E { char pad[0xC]; Q *palette; };
 extern "C" int Model_GetTextureCount(void *); extern "C" E *Model_GetTexture(void *, int); extern "C" int Model_GetPaletteKind(void *, int); extern "C" int Model_GetPaletteFormat(void *, int);
 extern "C" void Palette_ToGray(int, int, int);
-extern "C" void Model_MakePaletteGray(void *m, int i){ int n = Model_GetTextureCount(m); if (i >= 0 && i < n) { E *e = Model_GetTexture(m, i); if (e && e->fC) { int a = Model_GetPaletteKind(m, i); Palette_ToGray(a, Model_GetPaletteFormat(m, i), e->fC->fC); } } }
+extern "C" void Model_MakePaletteGray(void *m, int i){ int n = Model_GetTextureCount(m); if (i >= 0 && i < n) { E *e = Model_GetTexture(m, i); if (e && e->palette) { int a = Model_GetPaletteKind(m, i); Palette_ToGray(a, Model_GetPaletteFormat(m, i), e->palette->colors); } } }

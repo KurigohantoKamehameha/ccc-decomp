@@ -15,9 +15,9 @@ struct Table {
     struct Group **groups;
 };
 
-void func_088FDAAC(void *);
+void Model_EnableBoneOffsets(void *);
 void Model_SetRootMode(void *, int);
-void func_088FDAB8(void *);
+void Model_DisableBoneOffsets(void *);
 void Model_ClearMotions(void *);
 void Model_AddMotion(void *, struct Item *);
 void Model_PlayMotion(void *, int, int, int, unsigned char, float);
@@ -51,10 +51,10 @@ int MotionSet_PlayFrom(struct MotionSet *s, struct Table *tbl, int idx, int id, 
     }
     if (found) {
         if (i == 2 || i == 3 || flag5) {
-            func_088FDAAC(s->model);
+            Model_EnableBoneOffsets(s->model);
             Model_SetRootMode(s->model, 0xD);
         } else {
-            func_088FDAB8(s->model);
+            Model_DisableBoneOffsets(s->model);
             Model_SetRootMode(s->model, -1);
         }
         Model_ClearMotions(s->model);

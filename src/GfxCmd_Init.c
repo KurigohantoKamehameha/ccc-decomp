@@ -1,18 +1,18 @@
 #include "game/tex_bank.h"
 #include "game/funcs.h"
 typedef struct {
-    void *f00;
-    void *f04;
+    void *heads;
+    void *tails;
 } Pair;
 
 typedef struct {
-    int f00;
+    int flags;
     char pad04[0x14];
 } Sub18;
 typedef struct {
-    int f00;
-    int f04;
-    Sub18 *f08;
+    int id;
+    int count;
+    Sub18 *textures;
 } Obj08;
 extern void *g_GfxCmdBuffer;
 extern int g_GfxLayerCount;
@@ -40,17 +40,17 @@ int GfxCmd_Init(int a0, int a1, int a2) {
     g_GfxCmdBufferUsed = 0;
     g_GfxLists = (Pair *)Mem_NewArray(a1 * 8);
     for (i = 0; i < a1; i++) {
-        g_GfxLists[i].f00 = Mem_NewArray(a2 * 8);
-        g_GfxLists[i].f04 = Mem_NewArray(a2 * 4);
-        memset(g_GfxLists[i].f00, 0, a2 * 8);
-        memset(g_GfxLists[i].f04, 0, a2 * 4);
+        g_GfxLists[i].heads = Mem_NewArray(a2 * 8);
+        g_GfxLists[i].tails = Mem_NewArray(a2 * 4);
+        memset(g_GfxLists[i].heads, 0, a2 * 8);
+        memset(g_GfxLists[i].tails, 0, a2 * 4);
     }
     g_GfxBackLists = (Pair *)Mem_NewArray(a1 * 8);
     for (i = 0; i < a1; i++) {
-        g_GfxBackLists[i].f00 = Mem_NewArray(a2 * 8);
-        g_GfxBackLists[i].f04 = Mem_NewArray(a2 * 4);
-        memset(g_GfxBackLists[i].f00, 0, a2 * 8);
-        memset(g_GfxBackLists[i].f04, 0, a2 * 4);
+        g_GfxBackLists[i].heads = Mem_NewArray(a2 * 8);
+        g_GfxBackLists[i].tails = Mem_NewArray(a2 * 4);
+        memset(g_GfxBackLists[i].heads, 0, a2 * 8);
+        memset(g_GfxBackLists[i].tails, 0, a2 * 4);
     }
     for (i = 0; i < 0x400; i++) {
         g_TexBankSlots[i] = -1;
@@ -61,9 +61,9 @@ int GfxCmd_Init(int a0, int a1, int a2) {
     }
     PrimFilter_InitBuffer();
     o = TexBank_New(1, 4);
-    o->f08[0].f00 = 2;
-    o->f08[1].f00 = 2;
-    o->f08[2].f00 = 2;
-    o->f08[3].f00 = 0x20;
+    o->textures[0].flags = 2;
+    o->textures[1].flags = 2;
+    o->textures[2].flags = 2;
+    o->textures[3].flags = 0x20;
     return 1;
 }

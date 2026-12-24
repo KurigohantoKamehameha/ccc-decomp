@@ -1,24 +1,24 @@
 typedef struct {
-    int f00;
-    int f04;
-    int f08;
-    int f0C;
-    void *f10;
+    int format;
+    int dimensions;
+    int bufferWidth;
+    int size;
+    void *data;
     int f14;
     int f18;
     int f1C;
 } SubA;
 typedef struct {
-    int f00;
-    int f04;
+    int format;
+    int size;
     int f08;
-    void *f0C;
+    void *colors;
 } SubB;
 typedef struct {
-    int f00;
-    int f04;
-    SubA *f08;
-    SubB *f0C;
+    int imageCount;
+    int paletteCount;
+    SubA *images;
+    SubB *palettes;
 } Res;
 extern unsigned char g_UseEdramTextures;
 extern char D_089BE460[1];
@@ -43,35 +43,35 @@ Res *TexBank_CreateResource(Res *a0) {
         return 0;
     }
     memset(dst, 0, 0x10);
-    dst->f08 = (SubA *)Edram_New(a0->f00 * 0x20, D_089BE460, 0x309);
-    if (!dst->f08) {
+    dst->images = (SubA *)Edram_New(a0->imageCount * 0x20, D_089BE460, 0x309);
+    if (!dst->images) {
         TexBank_DeleteResource(dst);
         return 0;
     }
-    memset(dst->f08, 0, a0->f00 * 0x20);
-    dst->f00 = a0->f00;
-    dst->f04 = a0->f04;
-    if (dst->f08) {
-        for (i = 0; i < a0->f00; i++) {
-            memcpy(&dst->f08[i], &a0->f08[i], 0x20);
-            dst->f08[i].f10 = Edram_New(a0->f08[i].f0C, D_089BE460, 0x31A);
-            if (dst->f08[i].f10) { memcpy(dst->f08[i].f10, a0->f08[i].f10, a0->f08[i].f0C); } else { err = 1; break; }
+    memset(dst->images, 0, a0->imageCount * 0x20);
+    dst->imageCount = a0->imageCount;
+    dst->paletteCount = a0->paletteCount;
+    if (dst->images) {
+        for (i = 0; i < a0->imageCount; i++) {
+            memcpy(&dst->images[i], &a0->images[i], 0x20);
+            dst->images[i].data = Edram_New(a0->images[i].size, D_089BE460, 0x31A);
+            if (dst->images[i].data) { memcpy(dst->images[i].data, a0->images[i].data, a0->images[i].size); } else { err = 1; break; }
         }
         if (!err) {
-            if (a0->f04) {
-                dst->f0C = (SubB *)Edram_New(a0->f04 * 0x10, D_089BE460, 0x326);
-                if (dst->f0C) {
-                    memset(dst->f0C, 0, a0->f04 * 0x10);
-                    for (i = 0; i < a0->f04; i++) {
-                        memcpy(&dst->f0C[i], &a0->f0C[i], 0x10);
-                        dst->f0C[i].f0C = Edram_New(dst->f0C[i].f04, D_089BE460, 0x32D);
-                        if (dst->f0C[i].f0C) { memcpy(dst->f0C[i].f0C, a0->f0C[i].f0C, dst->f0C[i].f04); } else { err = 1; break; }
+            if (a0->paletteCount) {
+                dst->palettes = (SubB *)Edram_New(a0->paletteCount * 0x10, D_089BE460, 0x326);
+                if (dst->palettes) {
+                    memset(dst->palettes, 0, a0->paletteCount * 0x10);
+                    for (i = 0; i < a0->paletteCount; i++) {
+                        memcpy(&dst->palettes[i], &a0->palettes[i], 0x10);
+                        dst->palettes[i].colors = Edram_New(dst->palettes[i].size, D_089BE460, 0x32D);
+                        if (dst->palettes[i].colors) { memcpy(dst->palettes[i].colors, a0->palettes[i].colors, dst->palettes[i].size); } else { err = 1; break; }
                     }
                 } else {
                     err = 1;
                 }
             } else {
-                dst->f0C = 0;
+                dst->palettes = 0;
             }
         }
     }

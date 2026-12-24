@@ -1,6 +1,6 @@
 #include "game/vec.h"
 
-struct Shape { void *f0; int flags; int f8; void *fC; int f10; };
+struct Shape { void *data; int flags; int f8; void *useGrid; int matrix; };
 struct Node { Shape *data; Node *next; };
 struct Grp { char p[0x50]; Node head; };
 extern "C" int CollisionData_SphereCast(void *, Vec3WA *, int, void *, Vec4A *, Vec3WA *, int, int *, float);
@@ -15,10 +15,10 @@ extern "C" int CollisionGroup_SphereCast(Grp *g, Vec3WA *a, int m, int, Vec4A *o
         Shape *s = it->data;
         if (s->flags & 2) {
             if (s->flags & 1) {
-                int r = CollisionData_SphereCast(s->f0, a, m, s->fC, &hit, &n, id, &s->f10, rad);
+                int r = CollisionData_SphereCast(s->data, a, m, s->useGrid, &hit, &n, id, &s->matrix, rad);
                 if (r && best.w <= hit.w) { ret = r; if (on) *on = n; best = hit; }
             } else {
-                int r = CollisionData_SphereCast(s->f0, a, m, s->fC, &hit, &n, id, 0, rad);
+                int r = CollisionData_SphereCast(s->data, a, m, s->useGrid, &hit, &n, id, 0, rad);
                 if (r && best.w <= hit.w) { ret = r; if (on) *on = n; best = hit; }
             }
         }

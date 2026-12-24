@@ -9,7 +9,7 @@ extern const char s_cmn_init_dat[1];
 extern void *g_CameraParams;
 extern void Save_Reset(void), GameState_Reset(void), ScriptContext_GetVarPtr(void);
 extern void Script_SetMemRefHandler(void (*)(void));
-extern void ParamTables_Load(void), MainMenu_LoadAssets(void), Number_Create(void), Dialog_LoadAssets(void), func_088E161C(void);
+extern void ParamTables_Load(void), MainMenu_LoadAssets(void), Number_Create(void), Dialog_LoadAssets(void), Game_LoadInitDataStub(void);
 void Game_LoadInitData(void)
 {
     Init *init;
@@ -35,5 +35,5 @@ void Game_LoadInitData(void)
     MainMenu_LoadAssets();
     Number_Create();
     Dialog_LoadAssets();
-    func_088E161C();
+    Game_LoadInitDataStub();
 }

@@ -27,7 +27,7 @@ void BgField_UpdatePaletteFade(BgField *p)
             if (slots) {
                 for (j = 0; j < group->count; j++) {
                     Texture *r = TexRef_GetTexture(&slots[j]);
-                    if (r && r->f4) {
+                    if (r && r->paletteCount) {
                         Rgba *c = ((Palette *)r->palette)->colors;
                         for (k = 0; k < ((Palette *)r->palette)->count; k++) {
                             c[k].a = (int)((float)(unsigned int)Alpha(from) + (float)(Alpha(to) - Alpha(from)) / (float)p->paletteDuration * (float)p->paletteTime) & 0xFF;

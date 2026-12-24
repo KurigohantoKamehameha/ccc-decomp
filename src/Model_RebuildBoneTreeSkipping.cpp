@@ -33,7 +33,7 @@ void Model_RebuildBoneTreeSkipping(void *m, int root, int *list, int n, unsigned
             }
         }
         found = false;
-        b = Model_GetBone(m, ((int)b->fE4));
+        b = Model_GetBone(m, ((int)b->nextSibling));
         if (b) {
             VISIT(b, j)
         }
