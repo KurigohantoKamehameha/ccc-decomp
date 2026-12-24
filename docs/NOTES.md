@@ -1278,3 +1278,7 @@ patch there first (`git checkout gcc-3.3.3 -- gcc`, then `git apply` the new one
 - func_0899C328, func_0899C3B8 and func_0899C448 need `-fno-reorder-blocks`. When every instruction of a draft is right and only a
   shared return block sits in the wrong place, try that flag before more source variants.
 - func_0899CB28: reading the size into a local before the stores decided the order of the last four stores.
+- malloc_extend_top is newlib's, with one SN change: when the second sbrk fails it gives the memory back, restores sbrk_base and
+  returns. strround is SN's own.
+- `-fsched-spec-load` (PSP GCC build) moves loads above a branch. sceGuCopyImage goes from 29 to 15 misplaced instructions with it,
+  so try it on gu functions that load a global before an early return.

@@ -6604,6 +6604,7 @@ src/libc/isnanf.cpp	0898BF38	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/itoa.c	0898D7C4	SNC 1.2.7503.0	-O2
 src/libc/localeconv.cpp	08992014	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/malloc.cpp	0898C824	SNC 1.2.7503.0	-O2 -Xc=cp
+src/libc/malloc_extend_top.c	089910C4	SNC 1.2.7503.0	-O2
 src/libc/memalign.cpp	0898C7FC	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/memchr.c	089932E4	SNC 1.2.7503.0	-O2
 src/libc/memcmp.cpp	0898CE90	SNC 1.2.7503.0	-O2 -Xc=cp
