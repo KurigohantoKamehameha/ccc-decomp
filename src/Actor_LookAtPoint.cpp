@@ -1,6 +1,6 @@
 #include "game/vec.h"
 #include "game/actor_funcs.h"
-extern "C" void LookAt_SetPointTarget(void *, struct Vec4 *);
+#include "game/look_at_funcs.h"
 
 void Actor_LookAtPoint(Actor *actor, float x, float y, float z)
 {
@@ -8,5 +8,5 @@ void Actor_LookAtPoint(Actor *actor, float x, float y, float z)
     v.x = x;
     v.y = y;
     v.z = z;
-    LookAt_SetPointTarget(&actor->motion.vtable, &v);
+    LookAt_SetPointTarget((ActorMotion *)&actor->motion.vtable, (Vec3W *)&v);
 }

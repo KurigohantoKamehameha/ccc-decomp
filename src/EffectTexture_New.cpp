@@ -1,7 +1,8 @@
 #include "game/texture.h"
+#include "game/effect_heap_funcs.h"
+#include "game/effect_texture_funcs.h"
 
 extern "C" {
-
 struct Mip {
     int p[4];
     void *data;
@@ -13,11 +14,10 @@ struct Out {
     int f8, width, height, halfWidth, halfHeight;
     char p[0x14];
 };
-struct Out *EffectHeap_New(int);
 
 void *EffectTexture_New(int a, signed char b, Texture *t0)
 {
-    struct Out *o = EffectHeap_New(0x30);
+    struct Out *o = (Out *)EffectHeap_New(0x30);
     struct Texture *t;
     char *p;
     struct TexImage *img;

@@ -1,10 +1,9 @@
 #include "game/emitter.h"
-struct EmitterEntry;
+#include "game/elem_funcs.h"
+#include "game/emitter_pool_funcs.h"
 
 extern "C" {
-Emitter *Elem_NewOrFail(void);
 int Emitter_Setup(Emitter *, int, int, short, unsigned char, int);
-void EmitterPool_FreeEmitter(Emitter *);
 
 int EmitterPool_New(int a, EmitterEntry *emitterEntry, short c, unsigned char d, int e)
 {

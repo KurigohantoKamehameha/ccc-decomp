@@ -1,8 +1,7 @@
-#include "game/funcs.h"
-extern "C" void Model_Ctor(void *);
-extern "C" void Model_InitFrom(void *, void *, int, int);
-extern "C" void Model_CopyAnims(void *, void *);
-extern "C" void Model_PlayMotion(void *, int, int, int, int, float);
+#include "game/field_model_funcs.h"
+#include "game/heap_funcs.h"
+#include "game/model_funcs.h"
+
 extern "C" char D_089BDAE0[1];
 
 inline void *operator new(unsigned, void *p)
@@ -17,12 +16,12 @@ struct T {
     T() { Model_Ctor(this); }
 };
 
-extern "C" void *FieldModel_NewInstance(int **arg0)
+void *FieldModel_NewInstance(int **arg0)
 {
     T *p = new (Heap_NewOrFail(Heap_Get(3), 0x230, 0x23, 0x10, D_089BDAE0, 0x9D)) T;
-    Model_InitFrom(p, *arg0, **arg0, 0);
-    Model_CopyAnims(p, *arg0);
+    Model_InitFrom((Model *)p, (Model *)*arg0, **arg0, 0);
+    Model_CopyAnims((Model *)p, (Model *)*arg0);
     if (p->motionCount)
-        Model_PlayMotion(p, 0, 0, 1, 0, 0.0f);
+        Model_PlayMotion((Model *)p, 0, 0, 1, 0, 0.0f);
     return p;
 }

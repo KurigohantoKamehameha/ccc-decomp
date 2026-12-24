@@ -1,7 +1,6 @@
-extern "C" {
-unsigned char BattleCmd_IsSkill(int param_1);
-unsigned char BattleCmd_IsHougu(int param_1);
+#include "game/battle_cmd_funcs.h"
 
+extern "C" {
 unsigned int BattleCmd_MatchesFilter(int param_1, int param_2)
 {
     int iVar1;

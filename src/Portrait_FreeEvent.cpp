@@ -1,4 +1,5 @@
-#include "game/funcs.h"
+#include "game/portrait_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 struct S1 {
     char pad0[0x4];
@@ -7,7 +8,7 @@ struct S1 {
 
 extern "C" S1 *Portrait_FindEvent();
 
-extern "C" void Portrait_FreeEvent(int arg0)
+void Portrait_FreeEvent(int arg0)
 {
     S1 *result = Portrait_FindEvent();
     if (result == 0) {

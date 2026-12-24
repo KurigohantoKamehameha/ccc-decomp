@@ -1,10 +1,11 @@
 #include "game/save.h"
 #include "game/shop.h"
 #include "game/game_flags.h"
+#include "game/field_funcs.h"
+#include "game/shop_funcs.h"
 
 extern "C" {
 extern Shop *g_Shop;
-extern void Field_RunScript(int);
 
 void Shop_Close(void)
 {

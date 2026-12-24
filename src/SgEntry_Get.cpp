@@ -1,11 +1,8 @@
 #include "game/asset_selection.h"
+#include "game/flag_funcs.h"
+#include "game/sg_entry_funcs.h"
 
 extern "C" {
-extern void SgEntry_Ctor(AssetSelection *);
-extern const int *SgEntry_GetLevelFlags(int);
-extern int Flag_Get(int);
-extern unsigned char SgEntry_IsUnlocked(int), SgEntry_IsCleared(int);
-
 void SgEntry_Get(AssetSelection *out, int id)
 {
     int i = 0;

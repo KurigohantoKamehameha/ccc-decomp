@@ -1,3 +1,5 @@
+#include "game/chara_pack_funcs.h"
+
 struct Entry {
     int used;
     char p4[0x74];
@@ -10,7 +12,7 @@ struct Entry {
 
 extern "C" Entry *g_CharaPackEntries;
 
-extern "C" void CharaPack_SetScriptMarker(int id, int value)
+void CharaPack_SetScriptMarker(int id, int value)
 {
     Entry *entry = 0;
     int i = 0;

@@ -1,6 +1,8 @@
+#include "game/effect_time_funcs.h"
+
 extern "C" float g_EffectStep;
 
-extern "C" float EffectTime_GetStep(void)
+float EffectTime_GetStep(void)
 {
     return g_EffectStep;
 }

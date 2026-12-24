@@ -1,11 +1,9 @@
 #include "game/vec.h"
+#include "game/math_funcs.h"
+#include "game/random_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
-float Random_Float01(void);
-float Math_DegToRad(float);
-float Vfpu_Cosf(float);
-float Vfpu_Sinf(float);
-
 void Random_VecOnCircle(Vec3 *out, float *len)
 {
     float r = Math_DegToRad(Random_Float01() * 360.0f);

@@ -1,5 +1,6 @@
 #include "game/field_obj.h"
 #include "game/field_obj_list.h"
+#include "game/libc_funcs.h"
 
 struct __attribute__((aligned(16))) LocalVec3 {
     float x, y, z;
@@ -16,7 +17,6 @@ struct __attribute__((aligned(16))) LocalVec3 {
 
 extern "C" {
 extern FieldObjList *g_FieldObjLists[];
-int strcmp(const char *, const char *);
 void FieldObj_SetPos(FieldObj *, LocalVec3);
 }
 

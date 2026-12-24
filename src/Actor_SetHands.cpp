@@ -1,4 +1,5 @@
 #include "game/actor_funcs.h"
+#include "game/model_funcs.h"
 
 extern "C" {
 extern const char s_L_hand_pShape[1];
@@ -9,7 +10,6 @@ extern const char s_L_hand_aShape[1];
 extern const char s_R_hand_aShape[1];
 extern const char s_L_hand_bShape[1];
 extern const char s_R_hand_bShape[1];
-void Model_ShowMesh(Model *, const char *, int);
 
 void Actor_SetHands(Actor *actor, int side, int shape, unsigned char hide)
 {

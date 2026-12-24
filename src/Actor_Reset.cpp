@@ -1,9 +1,8 @@
 #include "game/vec.h"
 #include "game/actor_funcs.h"
 #include "game/actor_actions.h"
+#include "game/libc_funcs.h"
 extern "C" {
-void *memset(void *, int, unsigned int);
-
 inline void Set(Vec3WA &v, float x, float y, float z)
 {
     v.x = x;

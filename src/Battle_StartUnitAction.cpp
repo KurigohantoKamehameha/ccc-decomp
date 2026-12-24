@@ -2,30 +2,22 @@
 #include "game/battle_unit.h"
 #include "game/layout.h"
 #include "game/battle_hud.h"
+#include "game/cha_data_funcs.h"
+#include "game/battle_hud_funcs.h"
+#include "game/hud_help_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/var_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/battle_action_funcs.h"
 
 struct BattleView : Battle {
     int W() const { return skillSide; }
 };
 
-extern "C" void HudHelp_Set(int *, int, int, int);
 extern "C" {
-
 extern char s_skl_name_pc[1], s_skl_name_enm[1];
-int BattleAction_IsSkill(int);
-int BattleAction_GetSkillSlot(int);
-void Battle_SetChain(BattleView *, int);
 int Chara_GetSkill(int, int, int, int);
-int Var_AddClamp(int, int, int, int);
-void Battle_StartSkill(BattleView *, int, int);
-int Battle_IsSkillClashFor(int, int);
-char *ChaData_Text0(int);
-char *ChaData_Text1(int);
-int strcmp(const char *, const char *);
-void BattleHud_SetHelpText(BattleHud *, char *, bool);
-int Battle_GetActionTime(int, int);
-int Battle_SetUnitAction(BattleView *, int, int, int, bool, bool);
-void Layout_ShowPartNamed(void *, char *, int);
-void Layout_SetPartNamed(void *, char *, int);
 
 inline BattleUnit *At(BattleUnit **u, int i)
 {
@@ -67,7 +59,7 @@ int Battle_StartUnitAction(BattleView *view, int idx, int arg)
         if (!Battle_IsSkillClashFor(idx, 1)) {
             char *t = ChaData_Text0(r);
             bool diff = strcmp(t, ChaData_Text1(r)) != 0;
-            BattleHud_SetHelpText((BattleHud *)view->hud, ChaData_Text1(r), diff);
+            BattleHud_SetHelpText((BattleHud *)view->hud, (int)ChaData_Text1(r), (void *)diff);
         }
         view->side[idx].skillUsed[view->actionIdx] = 1;
         view->skillSide = idx;
@@ -94,7 +86,7 @@ int Battle_StartUnitAction(BattleView *view, int idx, int arg)
                 int e = idx == 0;
                 int ck = view->side[e].action;
                 t = At(view->units, e);
-                int v = Battle_GetActionTime(ck, t->actionTimes);
+                int v = Battle_GetActionTime(ck, (unsigned int *)t->actionTimes);
                 switch ((view->side[idx].chainPos - 1) % 3) {
                 case 1:
                     view->unitFlags[idx] |= 0x20;
@@ -125,17 +117,17 @@ int Battle_StartUnitAction(BattleView *view, int idx, int arg)
             part = 0x1F400C8;
         }
         if (who != -1 && part != -1) {
-            HudHelp_Set(&h->helpFrame, on != 0, who, part);
+            HudHelp_Set((HudHelp *)&h->helpFrame, on != 0, who, part);
             if (who == 0) {
-                Layout_ShowPartNamed(&((BattleHud *)view->hud)->helpLayout.mob, s_skl_name_pc, 1);
-                Layout_ShowPartNamed(&((BattleHud *)view->hud)->helpLayout.mob, s_skl_name_enm, 0);
+                Layout_ShowPartNamed((Layout *)(&((BattleHud *)view->hud)->helpLayout.mob), s_skl_name_pc, 1);
+                Layout_ShowPartNamed((Layout *)(&((BattleHud *)view->hud)->helpLayout.mob), s_skl_name_enm, 0);
                 Layout_SetPartNamed(
-                    &((BattleHud *)view->hud)->helpLayout.mob, s_skl_name_pc, ((BattleHud *)view->hud)->helpPart);
+                    (Layout *)(&((BattleHud *)view->hud)->helpLayout.mob), s_skl_name_pc, ((BattleHud *)view->hud)->helpPart);
             } else if (who == 1) {
-                Layout_ShowPartNamed(&((BattleHud *)view->hud)->helpLayout.mob, s_skl_name_enm, 1);
-                Layout_ShowPartNamed(&((BattleHud *)view->hud)->helpLayout.mob, s_skl_name_pc, 0);
+                Layout_ShowPartNamed((Layout *)(&((BattleHud *)view->hud)->helpLayout.mob), s_skl_name_enm, 1);
+                Layout_ShowPartNamed((Layout *)(&((BattleHud *)view->hud)->helpLayout.mob), s_skl_name_pc, 0);
                 Layout_SetPartNamed(
-                    &((BattleHud *)view->hud)->helpLayout.mob, s_skl_name_enm, ((BattleHud *)view->hud)->helpPart);
+                    (Layout *)(&((BattleHud *)view->hud)->helpLayout.mob), s_skl_name_enm, ((BattleHud *)view->hud)->helpPart);
             }
         }
     }

@@ -1,9 +1,9 @@
 #include "game/actor_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/field_trigger_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
-Actor *FieldTrigger_GetCurrentActor(void);
-int Chara_FindIdByName(const char *);
-int strcmp(const char *, const char *);
 extern const char s_player_2[1];
 extern const char s_master[1];
 extern const char s_servant[1];
@@ -30,7 +30,7 @@ Actor *Actor_FindByName(const char *name)
                                 }
                                 return actor;
                             }
-                            return FieldTrigger_GetCurrentActor();
+                            return (Actor *)FieldTrigger_GetCurrentActor();
                         }
                         return Actor_FindByKind(3);
                     }

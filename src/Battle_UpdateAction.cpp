@@ -1,16 +1,7 @@
 #include "game/battle.h"
+#include "game/battle_funcs.h"
 
 extern "C" {
-extern void Battle_ResolveAction(Battle *);
-extern int Battle_UpdateUnitActions(Battle *);
-extern int Battle_UpdateExtraAttack(Battle *);
-extern int Battle_UpdateSupportAction(Battle *);
-extern int Battle_NextAction(Battle *);
-extern int Battle_UpdateRevive(Battle *);
-extern int Battle_UpdateFoeSkill10(Battle *);
-extern int Battle_UpdateExtraSkill(Battle *);
-extern void Battle_Finish(Battle *);
-
 int Battle_UpdateAction(Battle *battle)
 {
     int result = 0;
@@ -20,7 +11,7 @@ int Battle_UpdateAction(Battle *battle)
     } else if (battle->stateFlags & 2) {
         result = Battle_UpdateUnitActions(battle);
     } else if ((battle->stateFlags & 4) || (battle->stateFlags & 0x80)) {
-        result = Battle_UpdateExtraAttack(battle);
+        result = Battle_UpdateExtraAttack((BattleView *)battle);
     } else if (battle->stateFlags & 8) {
         result = Battle_UpdateSupportAction(battle);
     } else if (battle->stateFlags & 0x10) {
@@ -34,7 +25,7 @@ int Battle_UpdateAction(Battle *battle)
         result = Battle_UpdateExtraSkill(battle);
     }
     if (battle->resultFlags)
-        Battle_Finish(battle);
+        Battle_Finish((int)battle);
     return result;
 }
 }

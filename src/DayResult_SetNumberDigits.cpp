@@ -1,5 +1,9 @@
 #include "game/day_result.h"
 #include "game/mob.h"
+#include "game/day_funcs.h"
+#include "game/day_result_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/mob_funcs.h"
 
 extern "C" {
 typedef struct E {
@@ -14,11 +18,6 @@ typedef struct T {
 
 extern T *g_CameraParams;
 extern char D_089BC5BC[], D_089BC5C4[], D_089BC5D4[];
-int Day_GetRound(void);
-int sprintf(char *, const char *, ...);
-int Mob_FindPart(void *, const char *);
-void Mob_SetPartFrame(void *, int, int);
-void Mob_SetPartImage(void *, int, int, int);
 
 void DayResult_SetNumberDigits(DayResult *dayResult)
 {

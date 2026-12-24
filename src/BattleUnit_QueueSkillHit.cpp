@@ -1,11 +1,8 @@
 #include "game/unit_events.h"
 #include "game/battle.h"
-extern "C" {
-void Battle_ApplySkillHit(Battle *, BattleUnit *);
-int Battle_IsSkillClashFor(int, int);
-}
-
-extern "C" void BattleUnit_QueueSkillHit(BattleUnit *unit, int kind, int a, int b, int c, int d, int e, unsigned char f)
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
+void BattleUnit_QueueSkillHit(BattleUnit *unit, int kind, int a, int b, int c, int d, int e, unsigned char f)
 {
     UnitMessage m;
     UnitMessageVec z;

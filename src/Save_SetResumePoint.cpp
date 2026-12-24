@@ -1,12 +1,12 @@
 #include "game/actor_funcs.h"
 #include "game/save.h"
+#include "game/flag_funcs.h"
+#include "game/save_funcs.h"
+#include "game/var_funcs.h"
 
 extern "C" {
 extern float g_ResumePosX, D_08B29654, g_ResumePosZ;
 extern int g_HasResumePoint;
-void Flag_Set(int, int);
-int Flag_Get(int);
-void Var_Set(int, int);
 }
 
 inline int Fix(int v)
@@ -22,7 +22,7 @@ inline int Clamp(const int &v, const int &lo, const int &hi)
     return v < lo ? lo : hi < v ? hi : v;
 }
 
-extern "C" void Save_SetResumePoint(int mode, int a, int b)
+void Save_SetResumePoint(int mode, int a, int b)
 {
     g_Save.startFlags &= ~7;
     g_Save.resumeArea = Fix(a);

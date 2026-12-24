@@ -1,3 +1,6 @@
+#include "game/layout_set_funcs.h"
+#include "game/main_menu_funcs.h"
+
 extern "C" {
 struct P {
     char p[0x10];
@@ -9,8 +12,6 @@ struct G {
     unsigned char equipRequested;
 };
 extern struct G g_MainMenu;
-void LayoutSet_SetPriority(struct G *, int);
-void MainMenu_DrawWidgets(struct G *);
 
 int MainMenu_DrawCallback(int z, void *p)
 {
@@ -19,8 +20,8 @@ int MainMenu_DrawCallback(int z, void *p)
         return -1;
     g = &g_MainMenu;
     if (g->equipRequested == 1) {
-        LayoutSet_SetPriority(g, ((P *)p)->priority);
-        MainMenu_DrawWidgets(g);
+        LayoutSet_SetPriority((Layout *)g, ((P *)p)->priority);
+        MainMenu_DrawWidgets((Layout *)g);
     }
     return 0;
 }

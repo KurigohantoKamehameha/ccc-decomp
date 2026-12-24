@@ -1,17 +1,8 @@
 #include "game/vec_copy.h"
 #include "game/vec.h"
-
-extern "C" {
-double fabs(double);
-void Vfpu_Vec3Sub(Vec3Copy *, const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Add(Vec3Copy *, const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Scale(Vec3Copy *, const Vec3WA *, float);
-void Vfpu_Vec3Normalize(Vec3Copy *, const Vec3WA *);
-void Vfpu_Vec4Scale(Vec4A *, const Vec4A *, float);
-float Vfpu_Vec3Dot(const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Cross(Vec3WA *, const Vec3WA *, const Vec3WA *);
-int Geom_SphereVsSegment(Vec4A *, const Vec3WA *, const Vec3WA *, const Vec3WA *, float, float);
-}
+#include "game/geom_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/vfpu_funcs.h"
 
 inline void Copy(Vec3WA &o, const Vec3Copy &r)
 {
@@ -66,7 +57,7 @@ inline float Dot(const Vec3WA &a, const Vec3WA &b)
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
-extern "C" int Geom_SphereVsPolygon(Vec4A *out, const Vec3WA *c, const Vec3WA *tri, Vec3WA *n, int num, int flag, float rad)
+int Geom_SphereVsPolygon(Vec4A *out, const Vec3WA *c, const Vec3WA *tri, Vec3WA *n, int num, int flag, float rad)
 {
     Vec3WA dir, hit, pt, t, cr, e, f, nn;
     Vec3WA *pp = &pt;
@@ -106,7 +97,7 @@ extern "C" int Geom_SphereVsPolygon(Vec4A *out, const Vec3WA *c, const Vec3WA *t
                 int j = 0;
                 if (i != num - 1)
                     j = i + 1;
-                if (Geom_SphereVsSegment(out, &tri[i], &tri[j], c, 0.0f, rad)) {
+                if (Geom_SphereVsSegment((Vec4 *)out, &tri[i], &tri[j], c, 0.0f, rad)) {
                     n->x = c->x - out->x;
                     n->y = c->y - out->y;
                     n->z = c->z - out->z;

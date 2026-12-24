@@ -1,12 +1,13 @@
 #include "game/tex_ref.h"
 #include "game/palette.h"
+#include "game/tex_ref_funcs.h"
 
 struct R {
     int pad[3];
     Palette *palette;
 };
 
-extern "C" int TexRef_GetClutBlocks(TexRef *texRef)
+int TexRef_GetClutBlocks(TexRef *texRef)
 {
     Palette *h;
     int n;

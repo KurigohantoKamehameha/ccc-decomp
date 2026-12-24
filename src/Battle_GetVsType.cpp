@@ -1,10 +1,9 @@
 #include "game/actor.h"
 #include "game/battle_unit.h"
 #include "game/battle.h"
+#include "game/battle_funcs.h"
+#include "game/chara_funcs.h"
 extern "C" {
-
-int Chara_GetKind(Actor *);
-
 inline BattleUnit *At(BattleUnit **u, int i)
 {
     if (i < 0 || i >= 4)

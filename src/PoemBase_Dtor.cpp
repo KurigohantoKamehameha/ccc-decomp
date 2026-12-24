@@ -1,4 +1,5 @@
-#include "game/funcs.h"
+#include "game/mem_funcs.h"
+#include "game/poem_base_funcs.h"
 
 struct T {
     void *vt;
@@ -6,7 +7,7 @@ struct T {
 
 extern "C" char D_08A2D498[1];
 
-extern "C" void PoemBase_Dtor(void *tArg, int f)
+void PoemBase_Dtor(void *tArg, int f)
 {
     T *t = (T *)tArg;
     if (t) {

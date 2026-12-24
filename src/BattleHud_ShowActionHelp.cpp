@@ -1,4 +1,6 @@
 #include "game/battle.h"
+#include "game/battle_funcs.h"
+#include "game/battle_hud_funcs.h"
 
 template <class T> inline T Clamp(const T &v, const T &lo, const T &hi)
 {
@@ -8,7 +10,6 @@ template <class T> inline T Clamp(const T &v, const T &lo, const T &hi)
 extern "C" {
 extern unsigned char g_BattleHelpVisible;
 extern int g_BattleHelpMode, g_BattleHelpImage, g_BattleHelpValue, g_BattleHelpSide;
-int Battle_TestFlags(int);
 }
 
 inline int Lim(int v)
@@ -16,7 +17,7 @@ inline int Lim(int v)
     return Clamp<int>(v, 0, 99999);
 }
 
-extern "C" void BattleHud_ShowActionHelp(BattleHud *self, BattleUnit *unit)
+void BattleHud_ShowActionHelp(BattleHud *self, BattleUnit *unit)
 {
     int kind, value;
     g_BattleHelpVisible = 1;

@@ -2,6 +2,11 @@
 #include "game/gfx_vertex.h"
 #include "game/tex_bank.h"
 #include "game/gfx_cmds.h"
+#include "game/psp_funcs.h"
+#include "game/gfx_funcs.h"
+#include "game/tex_bank_funcs.h"
+#include "game/glyph_map_funcs.h"
+#include "game/libc_funcs.h"
 extern "C" {
 struct Font {
     int w, h;
@@ -13,17 +18,9 @@ extern int D_08A29798;
 extern struct Font g_GlyphMap0;
 extern struct Font g_GlyphMap1;
 extern struct Font g_GlyphMap2;
-struct TexRef *TexBank_GetImage(int);
-struct TexBankEntry *TexBank_Get(int);
-void Gfx_BindTexture(struct TexRef *, int, int);
 int Text_Parse(const char *, int, int, int, int, int *, int *, int, int *, int *, int);
-void sceGuTexFilter(int, int);
 int Text_DrawFontGlyphs(
     struct GfxTextCmd *, struct Font *, int, int, int, const char *, const char *, int, float, float, int, int);
-int atoi(const char *);
-int GlyphMap_FindIndex(struct Font *, short);
-void *Gfx_UseTexture(unsigned int);
-void sceGuDrawArray(int, int, int, const void *, const void *);
 #define SJIS(c) (((c) >= 0x81 && (c) < 0xA0) || ((c) >= 0xE0 && (c) < 0xFD))
 #define CENTER(line)                                                                                                   \
     if (o->align & 2) {                                                                                                \
@@ -402,7 +399,7 @@ int Text_DrawGlyphs(GfxTextCmd *o)
                     o->vertices[i + 2].v = (float)(v + font->h - 1);
                     o->vertices[i + 3].u = (float)(u + font->w - 1);
                     o->vertices[i + 3].v = (float)(v + font->h - 1);
-                    sceGuDrawArray(4, 0x80019F, 4, 0, &o->vertices[i]);
+                    sceGuDrawArray(4, (void *)0x80019F, 4, 0, &o->vertices[i]);
                 }
             }
             drawn++;

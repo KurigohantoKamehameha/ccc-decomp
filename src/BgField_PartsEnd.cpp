@@ -1,6 +1,6 @@
-struct BgField;
-extern "C" {
+#include "game/bg_field_funcs.h"
 
+extern "C" {
 int BgField_PartsEnd(BgField *bgField)
 {
     int temp_v0;

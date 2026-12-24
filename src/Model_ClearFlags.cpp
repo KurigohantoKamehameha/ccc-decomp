@@ -1,6 +1,7 @@
 #include "game/model.h"
+#include "game/model_funcs.h"
 
-extern "C" void Model_ClearFlags(Model *o, unsigned int m)
+void Model_ClearFlags(Model *o, unsigned int m)
 {
     o->flags &= ~m;
 }

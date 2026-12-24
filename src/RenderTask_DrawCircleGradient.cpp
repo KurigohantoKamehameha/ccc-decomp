@@ -1,5 +1,6 @@
 #include "game/vec.h"
 #include "game/mob_layout.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 typedef union K {
@@ -44,7 +45,6 @@ typedef struct B {
     Mat4 matrix;
 } B;
 
-void *memcpy(void *, const void *, unsigned int);
 void RenderTask_ApplyCamera(Mat4 *, B *);
 int Gfx_DrawCircleGradient(float, float, float, float, float, int, int, int, int, int, int, int);
 

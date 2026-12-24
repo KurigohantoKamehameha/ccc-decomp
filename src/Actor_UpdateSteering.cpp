@@ -2,19 +2,10 @@
 #include "game/game_camera.h"
 #include "game/mat4_axes.h"
 #include "game/vec_ops.h"
+#include "game/vfpu_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" GameCamera *g_Camera;
-extern "C" {
-void Vfpu_Mat4Identity(Mat4Axes *);
-void sceVfpuMatrix4RotX(Mat4Axes *, Mat4Axes *, float);
-void sceVfpuMatrix4RotY(Mat4Axes *, Mat4Axes *, float);
-void Vfpu_Mat4Translate(Mat4Axes *, Mat4Axes *, Vec4A *);
-void Vfpu_Mat4TransformVec4(Vec4A *, Mat4Axes *, Vec4A *);
-void *memcpy(void *, const void *, unsigned);
-double fabs(double);
-float sceVfpuScalarAtan2(float, float);
-}
-
 inline float WrapLow(float angle)
 {
     if (angle < -3.1415927f)
@@ -35,8 +26,6 @@ extern "C" {
 extern int g_StickSteerFlags;
 extern float g_StickSteerYaw;
 float Camera_GetYaw(Camera *);
-float sinf(float);
-float cosf(float);
 }
 
 void Actor_UpdateSteering(Actor *actor)

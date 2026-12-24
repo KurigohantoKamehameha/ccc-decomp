@@ -1,8 +1,8 @@
-#include "game/funcs.h"
 #include "game/color_anim.h"
-extern "C" void ColorAnim_Unload(ColorAnim *);
+#include "game/color_anim_funcs.h"
+#include "game/heap_funcs.h"
 
-extern "C" void ColorAnim_Dtor(ColorAnim *colorAnim, int flag)
+void ColorAnim_Dtor(ColorAnim *colorAnim, int flag)
 {
     if (colorAnim) {
         ColorAnim_Unload(colorAnim);

@@ -1,14 +1,15 @@
-struct BattleUnit;
+#include "game/battle_unit_funcs.h"
+#include "game/cam_bank_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-void CamBank_Delete(void *);
 extern void *g_Camera;
 
 void BattleUnit_FreeCamBank(BattleUnit *battleUnit)
 {
     (*(int *)((char *)g_Camera + 0x55C)) = 0;
-    CamBank_Delete((*(void **)((char *)battleUnit + 0x12EC)));
+    CamBank_Delete((CamBank *)(*(void **)((char *)battleUnit + 0x12EC)));
 }
 
 #ifdef __cplusplus

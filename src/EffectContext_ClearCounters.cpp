@@ -1,3 +1,5 @@
+#include "game/effect_context_funcs.h"
+
 struct S1;
 
 struct S1 {
@@ -9,7 +11,7 @@ struct S1 {
 
 extern "C" S1 g_EffectContext;
 
-extern "C" void EffectContext_ClearCounters(void)
+void EffectContext_ClearCounters(void)
 {
     g_EffectContext.f1C8 = 0;
     g_EffectContext.f1CC = 0;

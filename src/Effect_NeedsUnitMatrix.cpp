@@ -1,3 +1,5 @@
+#include "game/effect_funcs.h"
+
 extern "C" {
 unsigned int Effect_NeedsUnitMatrix(int param_1, int param_2)
 {

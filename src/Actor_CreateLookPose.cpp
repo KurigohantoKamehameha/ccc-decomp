@@ -1,6 +1,10 @@
 #include "game/actor_funcs.h"
-#include "game/funcs.h"
 #include "game/look_pose.h"
+#include "game/chara_id_funcs.h"
+#include "game/heap3_funcs.h"
+#include "game/look_pose_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/model_funcs.h"
 
 struct NewLookPose : LookPose {
     NewLookPose();
@@ -17,13 +21,7 @@ inline void *operator new(unsigned, void *place)
 }
 
 extern "C" {
-int CharaId_IsMaster(int);
-int CharaId_IsNpc(int);
-int CharaId_IsServantModel(int);
-int Model_FindBone(Model *, int);
 void *Model_GetBoneMatrix(Model *, int);
-void *Heap3_NewTagged(int, int);
-void LookPose_Set(LookPose *, void *, void *, void *);
 
 void Actor_CreateLookPose(Actor *actor)
 {
@@ -42,7 +40,7 @@ void Actor_CreateLookPose(Actor *actor)
                 actor->lookPose = pose;
             }
             if (pose)
-                LookPose_Set(pose, first, second, third);
+                LookPose_Set(pose, (int)first, (int)second, (int)third);
         }
     }
 }

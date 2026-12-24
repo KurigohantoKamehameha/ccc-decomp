@@ -1,4 +1,6 @@
-struct Rect;
+#include "game/psp_funcs.h"
+#include "game/screen_fx_funcs.h"
+
 extern "C" {
 struct Vtx {
     short u, v, x, y, z;
@@ -10,10 +12,6 @@ struct Rc {
 
 extern int g_GuPixelFormat;
 char *sceGeEdramGetAddr(void);
-void sceGuTexImage(int, int, int, int, void *);
-void sceGuDrawBufferList(int, int, int);
-void *sceGuGetMemory(int);
-void sceGuDrawArray(int, int, int, void *, void *);
 
 inline int Min(int a, int b)
 {
@@ -28,7 +26,7 @@ inline int Conv(int a, int b)
 void ScreenFx_DrawRect(int buf, int bw, int off, int size, Rect *dst, Rect *src)
 {
     sceGuTexImage(0, size, size, size, sceGeEdramGetAddr() + off);
-    sceGuDrawBufferList(g_GuPixelFormat, buf, bw);
+    sceGuDrawBufferList((void *)g_GuPixelFormat, (int *)buf, bw);
     int step = 128;
     int sw = Conv(((Rc *)src)->x1 - ((Rc *)src)->x0, size);
     int dw = Conv(((Rc *)dst)->x1 - ((Rc *)dst)->x0, bw);
@@ -49,7 +47,7 @@ void ScreenFx_DrawRect(int buf, int bw, int off, int size, Rect *dst, Rect *src)
         v[1].x = x + Conv(((Rc *)dst)->x0, bw);
         v[1].y = Conv(((Rc *)dst)->y1, bw);
         v[1].z = 0;
-        sceGuDrawArray(6, 0x800102, 2, 0, v);
+        sceGuDrawArray(6, (void *)0x800102, 2, 0, v);
     }
 }
 }

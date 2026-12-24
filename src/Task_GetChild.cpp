@@ -1,3 +1,5 @@
+#include "game/task_funcs.h"
+
 struct N {
     struct N *next;
     int a;
@@ -21,7 +23,7 @@ struct It {
     void inc() { p = p->next; }
 };
 
-extern "C" int Task_GetChild(void *lArg, int n)
+int Task_GetChild(void *lArg, int n)
 {
     L *l = (L *)lArg;
     It it(l->h->first);

@@ -1,4 +1,7 @@
 #include "game/vec.h"
+#include "game/name_entry_funcs.h"
+#include "game/popup_dialog_funcs.h"
+#include "game/string_list_funcs.h"
 
 extern "C" {
 typedef struct CursorScreen
@@ -20,12 +23,6 @@ typedef struct CursorScreen
 
 extern const char NameEntry_UpdateName_method[1], NameEntry_UpdateNick_method[1];
 extern int NameEntry_IsPrevState(void *, const char *);
-extern void *StringList_Find(void *, int);
-extern void PopupDialog_SetMode(void *, int);
-extern void PopupDialog_SetText(void *, void *, int);
-extern void NameEntry_SetPhase(void *, int);
-extern int PopupDialog_IsOpen(void *);
-extern void NameEntry_RestoreState(void *);
 
 void NameEntry_UpdateMessage(void *screen)
 {
@@ -46,19 +43,19 @@ void NameEntry_UpdateMessage(void *screen)
     ((CursorScreen *)screen)->active = 1;
     switch (step) {
     case 0: {
-        void *entry = StringList_Find(((CursorScreen *)screen)->table, ((CursorScreen *)screen)->index);
-        PopupDialog_SetMode(((CursorScreen *)screen)->panel, 1);
-        PopupDialog_SetText(((CursorScreen *)screen)->panel, entry, 0);
+        void *entry = (void *)StringList_Find(((CursorScreen *)screen)->table, ((CursorScreen *)screen)->index);
+        PopupDialog_SetMode((PopupDialog *)(((CursorScreen *)screen)->panel), 1);
+        PopupDialog_SetText((PopupDialog *)(((CursorScreen *)screen)->panel), (const char *)entry, 0);
         Vec2A origin;
         origin.x = 0.0f;
         origin.y = 0.0f;
         ((CursorScreen *)screen)->origin = origin;
-        NameEntry_SetPhase(((CursorScreen *)screen)->state, 1);
+        NameEntry_SetPhase((ScreenState *)(((CursorScreen *)screen)->state), 1);
         break;
     }
     case 1:
-        if (!PopupDialog_IsOpen(((CursorScreen *)screen)->panel))
-            NameEntry_SetPhase(((CursorScreen *)screen)->state, 2);
+        if (!PopupDialog_IsOpen((PopupDialog *)(((CursorScreen *)screen)->panel)))
+            NameEntry_SetPhase((ScreenState *)(((CursorScreen *)screen)->state), 2);
         break;
     case 2:
         NameEntry_RestoreState(((CursorScreen *)screen)->state);

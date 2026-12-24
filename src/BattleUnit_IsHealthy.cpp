@@ -1,10 +1,9 @@
 extern "C" {
 #include "game/battle.h"
 #include "game/battle_unit.h"
-int Battle_IsAutoBattle(void);
-int Battle_IsKind2FPair(void);
-int Chara_GetKind(int);
-float Chara_GetHpPercent(int);
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/chara_funcs.h"
 
 bool BattleUnit_IsHealthy(BattleUnit *unit)
 {
@@ -19,8 +18,8 @@ bool BattleUnit_IsHealthy(BattleUnit *unit)
         return true;
     if (unit->side == 1 && (battle->flags & 0x400))
         return true;
-    if (Chara_GetKind(((int)unit->actor)) == 1 && unit->kind != 47) {
-        if (Chara_GetHpPercent(((int)unit->actor)) <= 30.0f)
+    if (Chara_GetKind(unit->actor) == 1 && unit->kind != 47) {
+        if (Chara_GetHpPercent(unit->actor) <= 30.0f)
             result = false;
     }
     return result;

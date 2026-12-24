@@ -1,7 +1,9 @@
-extern "C" int g_BattleEffectLoader;
-extern "C" int BattleEffectLoader_RestoreFieldBloom(int, int, int);
+#include "game/battle_effect_funcs.h"
+#include "game/battle_effect_loader_funcs.h"
 
-extern "C" void BattleEffect_RestoreFieldBloom(int p0)
+extern "C" int g_BattleEffectLoader;
+
+void BattleEffect_RestoreFieldBloom(int p0)
 {
     if (g_BattleEffectLoader == 0) {
         return;

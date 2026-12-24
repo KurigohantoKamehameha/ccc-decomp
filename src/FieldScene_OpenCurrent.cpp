@@ -1,8 +1,9 @@
-extern "C" void *g_FieldScene;
-extern "C" void FieldScene_Open(void *);
+#include "game/field_scene_funcs.h"
 
-extern "C" void FieldScene_OpenCurrent(void)
+extern "C" void *g_FieldScene;
+
+void FieldScene_OpenCurrent(void)
 {
     if (g_FieldScene)
-        FieldScene_Open(g_FieldScene);
+        FieldScene_Open((FieldScene *)g_FieldScene);
 }

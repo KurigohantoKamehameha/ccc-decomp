@@ -1,10 +1,9 @@
 #include "game/actor.h"
+#include "game/chara_funcs.h"
+#include "game/servant_skill_funcs.h"
+#include "game/skill_funcs.h"
 
 extern "C" {
-extern int Chara_GetKind(Actor *);
-extern int ServantSkill_Get(int, int, int, int, unsigned char);
-extern int Skill_TryPayMp(int, void *, unsigned char);
-
 int Chara_GetExtraSkill(Actor *actor, int index, unsigned char mode)
 {
     int skill = -1;

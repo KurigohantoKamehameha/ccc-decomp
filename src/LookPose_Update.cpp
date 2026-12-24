@@ -1,10 +1,10 @@
 #include "game/look_pose.h"
+#include "game/libc_funcs.h"
+#include "game/look_pose_funcs.h"
 
 extern "C" {
-
 extern int g_LookPoseIdsA[1];
 extern int g_LookPoseIdsB[1];
-void *memcpy(void *, const void *, unsigned int);
 
 bool LookPose_Update(LookPose *pose, Mat4 *a, Mat4 *b, Mat4 *c, int id, unsigned char force)
 {

@@ -1,8 +1,9 @@
+#include "game/render_queue_funcs.h"
+
 extern "C" int g_MainDrawBuffer[];
 extern "C" int *g_MainDrawQueue;
-extern "C" void RenderQueue_Run(int *);
 
-extern "C" void RenderQueue_Flush(void)
+void RenderQueue_Flush(void)
 {
     int *b = g_MainDrawBuffer;
     RenderQueue_Run(b);

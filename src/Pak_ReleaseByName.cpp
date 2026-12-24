@@ -1,7 +1,7 @@
-extern "C" void *FileTask_Find(int);
-extern "C" int FileTask_Cancel(void *);
+#include "game/file_task_funcs.h"
+#include "game/pak_funcs.h"
 
-extern "C" int Pak_ReleaseByName(int x)
+int Pak_ReleaseByName(int x)
 {
-    return FileTask_Cancel(FileTask_Find(x));
+    return FileTask_Cancel((FileTask *)FileTask_Find(x));
 }

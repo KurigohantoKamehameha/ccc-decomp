@@ -1,9 +1,8 @@
 #include "game/field_obj.h"
+#include "game/field_obj_funcs.h"
+#include "game/flag_funcs.h"
 extern "C" {
-
 typedef struct FieldObj FieldObj;
-
-extern int Flag_SetObjTaken(int, int);
 
 extern void FieldObj_SetTakenFlag(FieldObj *fieldObj)
 {

@@ -1,11 +1,12 @@
 #include "game/funcs.h"
 #include "game/script.h"
-struct ScriptTask;
+#include "game/script_task_funcs.h"
+#include "game/list_link_funcs.h"
+#include "game/script_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *ListLink_Init(void *);
 extern int ScriptTask_vtable;
 
 void *ScriptTask_Init(ScriptTask *scriptTask)

@@ -1,14 +1,15 @@
 #include "game/poem_task.h"
+#include "game/mem_funcs.h"
+#include "game/poem_funcs.h"
+#include "game/poem_task_funcs.h"
 
 struct P2 {
     int a, b;
 };
 extern "C" struct PoemTask *g_Poem;
 extern "C" struct P2 g_PoemPos;
-extern "C" void *Mem_New(unsigned);
-extern "C" void PoemTask_Ctor(struct PoemTask *);
 
-extern "C" bool Poem_Open(void)
+bool Poem_Open(void)
 {
     if (!g_Poem) {
         g_PoemPos.a = 0;

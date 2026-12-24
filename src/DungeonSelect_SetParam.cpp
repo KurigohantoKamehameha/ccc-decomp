@@ -1,3 +1,5 @@
+#include "game/dungeon_select_funcs.h"
+
 struct Msg {
     int a;
     int b;
@@ -19,7 +21,7 @@ inline bool operator!=(const Msg &x, const Msg &y)
     return !(x == y);
 }
 
-extern "C" void DungeonSelect_SetParam(void *s, const void *m)
+void DungeonSelect_SetParam(void *s, const void *m)
 {
     if (*((const Msg *)m) != ((S *)s)->m)
         ((S *)s)->m = *((const Msg *)m);

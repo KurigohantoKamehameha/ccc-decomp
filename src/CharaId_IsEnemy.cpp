@@ -1,4 +1,6 @@
-extern "C" int CharaId_IsEnemy(int p0)
+#include "game/chara_id_funcs.h"
+
+int CharaId_IsEnemy(int p0)
 {
     if (p0 == 0x19) {
         return 1;

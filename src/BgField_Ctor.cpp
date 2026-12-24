@@ -1,5 +1,11 @@
 #include "game/bg_field.h"
 #include "game/bg_field_model.h"
+#include "game/bg_field_funcs.h"
+#include "game/bg_model_list_funcs.h"
+#include "game/bg_sound_bank_list_funcs.h"
+#include "game/field_model_slot_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/palette_list_funcs.h"
 
 struct Obj {
     int id, flags;
@@ -37,17 +43,10 @@ struct Obj {
 
 extern "C" {
 void *__vec_new(void *, int, int, void (*)(void *));
-void PaletteList_Ctor(void *);
-void *memset(void *, int, int);
-void FieldModelSlot_Ctor(void *);
-void BgField_ResetState(void *);
-void BgField_ReserveParts(void *);
 void BgField_ClearParts(void *);
-void BgSoundBankList_Reserve(void *, int);
-void BgModelList_Reserve(void *, int);
 }
 
-extern "C" void *BgField_Ctor(BgField *bgField)
+void *BgField_Ctor(BgField *bgField)
 {
     const int none = -1;
     int *p138, *p144, *p168;
@@ -87,7 +86,7 @@ extern "C" void *BgField_Ctor(BgField *bgField)
     ((Obj *)bgField)->poisonRateX = 0.0f;
     ((Obj *)bgField)->poisonRateY = 0.0f;
     ((Obj *)bgField)->poisonRateZ = 0.0f;
-    __vec_new(((Obj *)bgField)->slots, 5, 8, PaletteList_Ctor);
+    __vec_new(((Obj *)bgField)->slots, 5, 8, (void (*)(void *))PaletteList_Ctor);
     ((Obj *)bgField)->mainModels[0] = 0;
     ((Obj *)bgField)->mainModels[1] = 0;
     ((Obj *)bgField)->mainModels[2] = 0;
@@ -123,7 +122,7 @@ extern "C" void *BgField_Ctor(BgField *bgField)
     p168 = &((Obj *)bgField)->soundBanks;
     ((Obj *)bgField)->trapEnterSub = none;
     memset(((Obj *)bgField)->pakPath, 0, 0x40);
-    ((Obj *)bgField)->entries = (BgFieldModel *)__vec_new(0, 5, 0x6C0, FieldModelSlot_Ctor);
+    ((Obj *)bgField)->entries = (BgFieldModel *)__vec_new(0, 5, 0x6C0, (void (*)(void *))FieldModelSlot_Ctor);
     {
         int j;
         BgFieldModel *e;
@@ -136,7 +135,7 @@ extern "C" void *BgField_Ctor(BgField *bgField)
         }
     }
     BgField_ResetState((Obj *)bgField);
-    BgField_ReserveParts((Obj *)bgField);
+    BgField_ReserveParts((int)((Obj *)bgField));
     BgField_ClearParts((Obj *)bgField);
     ((Obj *)bgField)->soundBanksEnd = ((Obj *)bgField)->soundBanks;
     BgSoundBankList_Reserve(p168, 10);

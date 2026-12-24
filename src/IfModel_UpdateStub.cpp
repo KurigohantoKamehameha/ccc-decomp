@@ -1,3 +1,5 @@
-extern "C" void IfModel_UpdateStub(void *arg0)
+#include "game/if_model_funcs.h"
+
+void IfModel_UpdateStub(void *arg0)
 {
 }

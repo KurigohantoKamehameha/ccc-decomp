@@ -1,6 +1,7 @@
 #include "game/model.h"
 #include "game/tex_ref.h"
 #include "game/model_data.h"
+#include "game/model_funcs.h"
 
 extern "C" {
 int TexRef_WriteImageCmds(TexRef *, int, int);

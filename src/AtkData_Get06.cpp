@@ -1,6 +1,8 @@
+#include "game/atk_data_funcs.h"
+
 extern "C" unsigned char *g_AtkDataTbl;
 
-extern "C" short AtkData_Get06(int i)
+short AtkData_Get06(int i)
 {
     if (i < 0 || i >= 0x346)
         return -1;

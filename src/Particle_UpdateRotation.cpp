@@ -1,24 +1,15 @@
 #include "game/particle.h"
 #include "game/vec.h"
+#include "game/key_anim_funcs.h"
+#include "game/mat4_funcs.h"
+#include "game/particle_funcs.h"
+#include "game/vfpu_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 extern Vec4A D_08A1F7BC, D_08A1F7B0;
-void Vfpu_Mat4Identity(Mat44A *);
-void Vfpu_Mat4Mul(Mat44A *, const Mat44A *, const Mat44A *);
-void Vfpu_Vec3Sub(Vec4A *, const float *, const float *);
-void Vfpu_Vec3Normalize(Vec4A *, const Vec4A *);
-float Vfpu_Vec3Dot(const Vec4A *, const Vec4A *);
-void Vfpu_Vec3Cross(Vec4A *, const Vec4A *, const Vec4A *);
-float sceVfpuScalarAcos(float);
-void Mat4_FromAxisAngle(Mat44A *, const Mat44A *, const Vec4A *, float);
-void Mat4_RotateYXZ(Mat44A *, const Mat44A *, float, float, float);
-int KeyAnim_IsFlag4(void *);
-void sceVfpuMatrix4RotX(Mat44A *, const Mat44A *, float);
-void sceVfpuMatrix4RotY(Mat44A *, const Mat44A *, float);
-void sceVfpuMatrix4RotZ(Mat44A *, const Mat44A *, float);
 
 static inline void Align(Mat44A *a, const Vec4A *ref, const Vec4A *d, Vec4A *ax, float *flip)
 {
@@ -34,7 +25,7 @@ static inline void Align(Mat44A *a, const Vec4A *ref, const Vec4A *d, Vec4A *ax,
     }
     Vfpu_Vec3Cross(ax, ref, d);
     if (!(ax->x == 0.0f && ax->y == 0.0f && ax->z == 0.0f))
-        Mat4_FromAxisAngle(a, a, ax, sceVfpuScalarAcos(dot));
+        Mat4_FromAxisAngle((Mat4 *)a, a, (Vec4 *)ax, sceVfpuScalarAcos(dot));
 }
 
 static inline void Rot3(Particle *o, float x, float y, float z)
@@ -46,7 +37,7 @@ static inline void Rot3(Particle *o, float x, float y, float z)
     else if (x == 0.0f && y == 0.0f && z != 0.0f)
         sceVfpuMatrix4RotZ(((Mat44A *)&o->matrix), ((Mat44A *)&o->matrix), z);
     else
-        Mat4_RotateYXZ(((Mat44A *)&o->matrix), ((Mat44A *)&o->matrix), x, y, z);
+        Mat4_RotateYXZ((Mat4 *)((Mat44A *)&o->matrix), (Mat4 *)((Mat44A *)&o->matrix), x, y, z);
 }
 
 static inline void Sw(Particle *o, Mat44A *pc, Mat44A *pd, int mode)
@@ -54,15 +45,15 @@ static inline void Sw(Particle *o, Mat44A *pc, Mat44A *pd, int mode)
     switch (mode) {
     case 0:
     case 1:
-        if (KeyAnim_IsFlag4(o->offsetAnim))
-            Mat4_RotateYXZ(((Mat44A *)&o->matrix), ((Mat44A *)&o->matrix), o->rotation.x, o->rotation.y, o->rotation.z);
+        if (KeyAnim_IsFlag4((KeyAnim *)o->offsetAnim))
+            Mat4_RotateYXZ((Mat4 *)((Mat44A *)&o->matrix), (Mat4 *)((Mat44A *)&o->matrix), o->rotation.x, o->rotation.y, o->rotation.z);
         else
             sceVfpuMatrix4RotZ(((Mat44A *)&o->matrix), ((Mat44A *)&o->matrix), o->rotation.z);
         break;
     case 2:
     case 3:
-        if (KeyAnim_IsFlag4(o->offsetAnim))
-            Mat4_RotateYXZ(((Mat44A *)&o->matrix), ((Mat44A *)&o->matrix), o->rotation.x, o->rotation.y, o->rotation.z);
+        if (KeyAnim_IsFlag4((KeyAnim *)o->offsetAnim))
+            Mat4_RotateYXZ((Mat4 *)((Mat44A *)&o->matrix), (Mat4 *)((Mat44A *)&o->matrix), o->rotation.x, o->rotation.y, o->rotation.z);
         else {
             sceVfpuMatrix4RotX(pc, pc, o->rotation.x);
             sceVfpuMatrix4RotZ(pd, pd, o->rotation.z);
@@ -111,7 +102,7 @@ void Particle_UpdateRotation(Particle *o, int mode, int arg2)
         } else {
             Align(&a, &D_08A1F7B0, &d, &ax, &a.m[1][1]);
         }
-        Mat4_RotateYXZ(&b, &b, o->rotation.x, o->rotation.y, o->rotation.z);
+        Mat4_RotateYXZ((Mat4 *)&b, (Mat4 *)&b, o->rotation.x, o->rotation.y, o->rotation.z);
         Vfpu_Mat4Mul(((Mat44A *)&o->matrix), &a, &b);
     } else {
         Rot(o, mode);

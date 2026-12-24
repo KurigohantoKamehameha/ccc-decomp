@@ -1,3 +1,5 @@
+#include "game/mat4_funcs.h"
+
 extern "C" {
 void Mat4_SetScale(float *m, float x, float y, float z)
 {

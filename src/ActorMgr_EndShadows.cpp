@@ -1,8 +1,5 @@
 #include "game/actor_funcs.h"
-
-extern "C" {
-void Shadow_EndDraw(void *arg);
-}
+#include "game/shadow_funcs.h"
 
 void ActorMgr_EndShadows(void *arg)
 {

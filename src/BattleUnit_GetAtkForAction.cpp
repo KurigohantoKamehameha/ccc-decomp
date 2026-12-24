@@ -1,7 +1,7 @@
-struct BattleUnit;
+#include "game/battle_unit_funcs.h"
+
 extern "C" {
 typedef struct BattleScript BattleScript;
-extern int BattleUnit_GetAtkId(BattleScript *, int);
 
 int BattleUnit_GetAtkForAction(BattleUnit *battle, int action)
 {
@@ -43,7 +43,7 @@ int BattleUnit_GetAtkForAction(BattleUnit *battle, int action)
         break;
     }
     if (script != -1) {
-        result = BattleUnit_GetAtkId((BattleScript *)battle, script);
+        result = BattleUnit_GetAtkId((BattleUnit *)((BattleScript *)battle), script);
     }
     return result;
 }

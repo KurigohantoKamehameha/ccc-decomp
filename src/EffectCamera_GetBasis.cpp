@@ -1,6 +1,6 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/vec.h"
+#include "game/effect_camera_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 struct Cam {
@@ -12,7 +12,6 @@ struct Cam {
     struct Vec3 up;
 };
 extern struct Cam *g_Camera;
-void Vfpu_Vec3Cross(struct Vec3 *, void *, void *);
 
 Mat44 *EffectCamera_GetBasis(Mat44 *a0)
 {

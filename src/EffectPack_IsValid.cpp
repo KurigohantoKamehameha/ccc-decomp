@@ -1,4 +1,5 @@
-struct Chunk;
+#include "game/effect_pack_funcs.h"
+
 struct S1;
 
 struct S1 {
@@ -6,9 +7,7 @@ struct S1 {
     unsigned short version;
 };
 
-extern "C" int EffectPack_IsMagicValid(S1 *);
-
-extern "C" int EffectPack_IsValid(int p0, Chunk *p1)
+int EffectPack_IsValid(int p0, Chunk *p1)
 {
     if (((S1 *)p1) == 0) {
         return 0;

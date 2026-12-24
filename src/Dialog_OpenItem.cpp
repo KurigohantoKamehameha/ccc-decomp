@@ -1,7 +1,9 @@
+#include "game/dialog_funcs.h"
+
 extern "C" int FieldDialog_Get();
 extern "C" int FieldDialog_OpenItem(int, int, int, int);
 
-extern "C" void Dialog_OpenItem(int p0, int p1, int p2)
+void Dialog_OpenItem(int p0, int p1, int p2)
 {
     int r0 = FieldDialog_Get();
     if (r0 == 0) {

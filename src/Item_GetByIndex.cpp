@@ -1,8 +1,9 @@
 #include "game/item_param.h"
+#include "game/item_funcs.h"
 
 extern "C" ItemTable *g_ItemTable;
 
-extern "C" ItemParam *Item_GetByIndex(unsigned int id)
+ItemParam *Item_GetByIndex(unsigned int id)
 {
     unsigned int n = 0;
     int i;

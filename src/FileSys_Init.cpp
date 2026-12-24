@@ -1,4 +1,8 @@
-#include "game/funcs.h"
+#include "game/binder_funcs.h"
+#include "game/file_funcs.h"
+#include "game/file_sys_funcs.h"
+#include "game/heap_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 typedef struct FsConfig {
@@ -13,15 +17,10 @@ int sceUmdCheckMedium(void);
 int sceUmdWaitDriveStatCB(int, int);
 int sceUmdActivate(int, const char *);
 int scePowerRegisterCallback(int, int);
-void File_DecodeText(void);
 void func_089848B0(void *);
-void *memset(void *, int, unsigned int);
 int func_0896DDD4(FsConfig *, int *);
 int func_0896DF80(FsConfig *, void *, int);
 int func_08979D34(void);
-void Binder_Init(void);
-void Binder_UseSavedData(int);
-void Binder_WaitSwitch(void);
 int func_0897AA14(int *);
 
 void FileSys_Init(void)

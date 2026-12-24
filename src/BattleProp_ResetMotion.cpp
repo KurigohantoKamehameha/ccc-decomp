@@ -1,4 +1,5 @@
 #include "game/battle_prop.h"
+#include "game/battle_prop_funcs.h"
 
 struct Y {
     char pad[0x80];
@@ -8,7 +9,7 @@ struct Y {
     unsigned char b;
 };
 
-extern "C" void BattleProp_ResetMotion(BattleProp **battleProp)
+void BattleProp_ResetMotion(BattleProp **battleProp)
 {
     struct BattleProp *z = *battleProp;
     if (z) {

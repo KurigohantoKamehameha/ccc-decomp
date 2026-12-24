@@ -1,7 +1,8 @@
-extern "C" int Pak_PendingCount();
-extern "C" int GameOver_LoadAssets();
+#include "game/game_over_funcs.h"
 
-extern "C" int GameOver_LoadIfReady(void *arg0)
+extern "C" int Pak_PendingCount();
+
+int GameOver_LoadIfReady(void *arg0)
 {
     int r0 = Pak_PendingCount();
     if (r0 != 0) {

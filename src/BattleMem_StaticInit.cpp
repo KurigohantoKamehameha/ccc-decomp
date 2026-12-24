@@ -1,5 +1,6 @@
-extern "C" {
+#include "game/battle_mem_funcs.h"
 
+extern "C" {
 int __record_needed_destruction(int *, int *);
 extern int g_BattleGlobalsDtorNode;
 extern int g_BattleMem;

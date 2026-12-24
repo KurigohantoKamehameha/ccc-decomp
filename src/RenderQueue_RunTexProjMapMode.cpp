@@ -1,6 +1,7 @@
-extern "C" {
-void sceGuTexProjMapMode(int);
+#include "game/psp_funcs.h"
+#include "game/render_queue_funcs.h"
 
+extern "C" {
 int *RenderQueue_RunTexProjMapMode(int *p)
 {
     sceGuTexProjMapMode(p[1]);

@@ -1,6 +1,7 @@
 #include "game/pad_repeat.h"
+#include "game/pad_funcs.h"
 
-extern "C" unsigned char Pad_IsRepeat(PadRepeat *padRepeat, int i, int mod, unsigned int th)
+unsigned char Pad_IsRepeat(PadRepeat *padRepeat, int i, int mod, unsigned int th)
 {
     int r;
     int d;

@@ -1,5 +1,6 @@
 #include "game/actor.h"
 #include "game/battle_unit.h"
+#include "game/battle_unit_funcs.h"
 
 struct Tint {
     int f0;
@@ -31,7 +32,7 @@ struct TintedModel : Model {
     }
 };
 
-extern "C" void BattleUnit_ApplyFieldTint(BattleUnit *unit)
+void BattleUnit_ApplyFieldTint(BattleUnit *unit)
 {
     if (unit->actor && unit->fieldLink) {
         Tint *tint = &((FieldLink *)unit->fieldLink)->tint;

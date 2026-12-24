@@ -1,6 +1,7 @@
 #include "game/screen_state.h"
+#include "game/progress_funcs.h"
 
-extern "C" void Progress_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force)
+void Progress_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force)
 {
     bool eq = screenStateRef->current == *((const ScreenStateFunc *)methodPtr);
     bool ch = !eq;

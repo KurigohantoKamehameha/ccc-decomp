@@ -1,10 +1,9 @@
 #include "game/bg_field.h"
+#include "game/bg_field_funcs.h"
 
-extern "C" BgField *BgField_Get(int);
-
-extern "C" void *BgField_GetCollisionList(int a)
+void *BgField_GetCollisionList(int a)
 {
-    BgField *p = BgField_Get(a);
+    BgField *p = (BgField *)BgField_Get();
     if (!p)
         return 0;
     return p->collisionList;

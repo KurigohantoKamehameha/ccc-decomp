@@ -1,4 +1,5 @@
-struct MovieFlags;
+#include "game/movie_flags_funcs.h"
+
 extern "C" {
 int sceKernelDeleteMutex(int);
 

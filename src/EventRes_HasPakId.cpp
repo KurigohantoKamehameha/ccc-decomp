@@ -1,4 +1,5 @@
-struct EventRes;
+#include "game/event_res_funcs.h"
+
 struct R {
     char pad[0x84];
 
@@ -8,7 +9,7 @@ struct R {
     } a[15], b[15];
 };
 
-extern "C" int EventRes_HasPakId(EventRes *eventRes, int v)
+int EventRes_HasPakId(EventRes *eventRes, int v)
 {
     R *s = (R *)eventRes;
     for (int i = 0; i < 15; i++) {

@@ -1,4 +1,5 @@
 #include "game/movie_audio.h"
+#include "game/movie_audio_funcs.h"
 
 struct S2;
 struct S3;
@@ -11,7 +12,7 @@ struct S3 {
     int value;
 };
 
-extern "C" int MovieAudio_GetTime(MovieAudio *movieAudio, int *p1Arg)
+int MovieAudio_GetTime(MovieAudio *movieAudio, int *p1Arg)
 {
     S3 *p1 = (S3 *)p1Arg;
     int ret;

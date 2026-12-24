@@ -1,11 +1,12 @@
 #include "game/mob_anim.h"
+#include "game/mob_anim_funcs.h"
 
 struct P {
     int a;
     char *b;
 };
 
-extern "C" char *MobAnim_GetTrackKeys(MobAnim *mobAnim, int n)
+char *MobAnim_GetTrackKeys(MobAnim *mobAnim, int n)
 {
     int s = 0;
     int i;

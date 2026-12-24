@@ -2,7 +2,7 @@
 #include "game/game_camera.h"
 #include "game/actor_funcs.h"
 #include "game/game_flags.h"
-struct FieldScene;
+#include "game/field_scene_funcs.h"
 
 extern "C" {
 typedef struct Data967

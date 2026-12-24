@@ -1,10 +1,7 @@
-#include "game/funcs.h"
+#include "game/item_funcs.h"
+#include "game/my_room_funcs.h"
 
 extern "C" {
-extern int *Item_GetOwnedInCategory(int, int, int *);
-extern int Item_IsPlayerCostume(int, int, int);
-extern int Item_IsServantCostume(int, int, int);
-
 int MyRoom_CountCostumes(int mode)
 {
     int count = 0;
@@ -13,7 +10,7 @@ int MyRoom_CountCostumes(int mode)
     int itemMetadata;
     for (; index < total; ++index) {
         itemMetadata = 0;
-        int *item = Item_GetOwnedInCategory(index, 2, &itemMetadata);
+        int *item = (int *)Item_GetOwnedInCategory(index, 2, &itemMetadata);
         if (!item)
             continue;
         if (mode == 0 || mode == 1) {

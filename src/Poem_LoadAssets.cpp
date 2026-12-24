@@ -1,5 +1,15 @@
 #include "game/layout.h"
 #include "game/poem.h"
+#include "game/effect_system_funcs.h"
+#include "game/fade_rect_funcs.h"
+#include "game/file_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/poem_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/task_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" {
 struct Pair {
@@ -19,26 +29,8 @@ extern int g_LayoutHidden;
 extern char D_089BD4CC[1], D_089BD4E8[1], D_089BD504[1], D_089BD524[1], D_089BD554[1];
 extern struct Pair D_089BD54C[1];
 extern struct Ent D_089BD460[9];
-void FadeRect_FadeIn(void *);
-void Sound_LoadBank(void *, int);
-void *File_Load(char *, int, void *, int, void *, int);
 void EffectSystem_AddPack(void *, int, int);
-int EffectSystem_IsOpen(void);
-void EffectSystem_Open(void);
-char *Poem_MakeDatPath(struct Poem *);
-char *Poem_MakeMobPath(struct Poem *);
-char *Poem_MakeTxbPath(struct Poem *);
-int Poem_GetTextId(struct Poem *);
-int LayoutRes_Load(char *, int, int);
-int ResTable_Add(char *, int);
-int TexBank_Load(char *, int, int);
-void Layout_Setup(Layout *, int, int, int, int, int);
-void Layout_SetLayer(Layout *, int);
-void Layout_SetPartNamed(Layout *, int, int);
-void Layout_SetFlags(Layout *, int);
-void Layout_ShowPartNamed(Layout *, char *, int);
 void Task_AddChild(void *, void *);
-void Task_SetPriority(void *, int);
 
 void Poem_LoadAssets(Poem *o)
 {
@@ -49,8 +41,8 @@ void Poem_LoadAssets(Poem *o)
     unsigned int i;
     int k;
     int on;
-    FadeRect_FadeIn(o->fade);
-    Sound_LoadBank(g_Sound, 0xB);
+    FadeRect_FadeIn((FadeRect *)o->fade);
+    Sound_LoadBank((Sound *)g_Sound, 0xB);
     o->effectPacks[0] = File_Load(D_089BD4CC, 0, 0, -1, 0, 0);
     on = 1;
     EffectSystem_AddPack(o->effectPacks[0], 1, 0);
@@ -60,17 +52,17 @@ void Poem_LoadAssets(Poem *o)
         EffectSystem_Open();
         o->ownsEffects = on;
     }
-    lay = Poem_MakeDatPath(o);
-    anm = Poem_MakeMobPath(o);
-    tex = Poem_MakeTxbPath(o);
+    lay = (char *)Poem_MakeDatPath(o);
+    anm = (char *)Poem_MakeMobPath(o);
+    tex = (char *)Poem_MakeTxbPath(o);
     texid = Poem_GetTextId(o);
-    if (!LayoutRes_Load(D_089BD504, 0x40E, 1) || !LayoutRes_Load(lay, 0x40F, 1) || !ResTable_Add(D_089BD524, 0x418) ||
+    if (!LayoutRes_Load(D_089BD504, 0x40E, (void *)1) || !LayoutRes_Load(lay, 0x40F, (void *)1) || !ResTable_Add(D_089BD524, 0x418) ||
         !ResTable_Add(anm, 0x419) || !TexBank_Load(tex, texid, 0))
         return;
     Layout_Setup(&o->title, 0x40E, 0x418, texid, 1, 1);
     Layout_SetLayer(&o->title, 1);
     for (i = 0; i < 1; i++)
-        Layout_SetPartNamed(&o->title, D_089BD54C[i].a, D_089BD54C[i].b);
+        Layout_SetPartNamed(&o->title, (const char *)D_089BD54C[i].a, D_089BD54C[i].b);
     Layout_SetFlags(&o->title, g_LayoutHidden);
     Layout_Setup(&o->poem, 0x40F, 0x419, texid, 1, 1);
     Layout_SetLayer(&o->poem, 1);
@@ -85,6 +77,6 @@ void Poem_LoadAssets(Poem *o)
         o->finished = on;
     }
     Task_AddChild(g_RootTask, o);
-    Task_SetPriority(o, 7);
+    Task_SetPriority((Backlog *)o, 7);
 }
 }

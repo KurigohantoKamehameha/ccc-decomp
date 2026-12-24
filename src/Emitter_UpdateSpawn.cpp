@@ -1,13 +1,11 @@
 #include "game/emitter.h"
+#include "game/emitter_funcs.h"
+#include "game/key_anim_funcs.h"
 
 extern "C" {
-int KeyAnim_IsConstant(void *);
-void Emitter_SpawnFromParent(struct Emitter *);
-void Emitter_SpawnParticles(struct Emitter *);
-
 void Emitter_UpdateSpawn(Emitter *o)
 {
-    if (KeyAnim_IsConstant(((char *)&o->rate)) && o->rate.count == 0) {
+    if (KeyAnim_IsConstant((KeyAnim *)&o->rate) && o->rate.count == 0) {
         o->flags &= ~2;
     } else if (o->parentEmitter >= 0) {
         Emitter_SpawnFromParent(o);

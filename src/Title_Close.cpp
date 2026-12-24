@@ -2,6 +2,11 @@
 #include "game/vec.h"
 #include "game/title_screen.h"
 #include "game/game_camera.h"
+#include "game/game_camera_funcs.h"
+#include "game/frame_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/title_funcs.h"
+#include "game/file_ref_funcs.h"
 extern "C" GameCamera *g_Camera;
 
 extern "C" Title *g_Title;
@@ -9,17 +14,13 @@ extern "C" void *g_Sound;
 extern "C" int g_TitleEffectPack;
 extern "C" int g_TitleText;
 extern "C" int g_TitleTextSize;
-extern "C" void GameCamera_SetMode(GameCamera *, int, int);
 extern "C" void Sound_StopStream(void *);
 extern "C" int EffectSystem_IsOpen(void);
 extern "C" void EffectSystem_Close(void);
 extern "C" void EffectSystem_RemovePack(void);
-extern "C" void FileRef_Free(int *);
-extern "C" void ResTable_Remove(int);
 extern "C" void Mob_Delete(Mob *);
-extern "C" void Frame_SetEffectsBeforeUi(int);
 
-extern "C" void Title_Close(void)
+void Title_Close(void)
 {
     if (!g_Title)
         return;
@@ -41,7 +42,7 @@ extern "C" void Title_Close(void)
         File_Free(g_TitleEffectPack);
         g_TitleEffectPack = 0;
     }
-    FileRef_Free(&g_TitleText);
+    FileRef_Free((FileRef *)&g_TitleText);
     g_TitleText = 0;
     g_TitleTextSize = 0;
     LayoutRes_Unload(0x43);

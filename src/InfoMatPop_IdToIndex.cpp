@@ -1,3 +1,5 @@
+#include "game/info_mat_pop_funcs.h"
+
 extern "C" {
 int InfoMatPop_IdToIndex(int a)
 {

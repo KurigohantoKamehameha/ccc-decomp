@@ -1,8 +1,13 @@
 #include "game/vec.h"
 #include "game/backlog.h"
 #include "game/backlog_buffer.h"
+#include "game/text_buf_funcs.h"
+#include "game/field_funcs.h"
+#include "game/effect_system_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/text_funcs.h"
+#include "game/backlog_funcs.h"
 extern "C" {
-
 struct Res {
     char pad00[0x780];
     unsigned int part4Flags;
@@ -23,24 +28,18 @@ struct Lo {
 extern int g_GameState;
 extern void *g_Sound;
 
-void Field_SetFlag(int);
-void EffectSystem_SetPaused(int);
-int Text_Parse(const char *, int, int, int, int, int, int *, int, int, int *, int);
-char *TextBuf_Reserve(int);
-void Text_Expand(const char *, char *, int);
 void ScrollBar_Setup(void *, float, float, float, unsigned int, unsigned int);
 void ScrollBar_SetPriority(void *, int);
 void ScrollBar_SetPos(void *, Vec4 *);
 void ScrollBar_ToEnd(void *);
-void Sound_PlaySeIndex(void *, int, bool, int, int, int);
 }
 
 static inline void PlaySe(int id, bool ch)
 {
-    Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, 0x7F, 0x40);
 }
 
-extern "C" void Backlog_Open(Backlog *s)
+void Backlog_Open(Backlog *s)
 {
     if (!((BacklogBuffer *)s->log))
         return;

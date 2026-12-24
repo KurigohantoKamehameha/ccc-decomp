@@ -1,8 +1,8 @@
 #include "game/game_camera.h"
+#include "game/camera_funcs.h"
+#include "game/game_camera_funcs.h"
 
-extern "C" void Camera_BuildProjection(void *);
-
-extern "C" void GameCamera_BuildProjection(GameCamera *camera)
+void GameCamera_BuildProjection(GameCamera *camera)
 {
-    Camera_BuildProjection(((char *)&camera->camera));
+    Camera_BuildProjection(&camera->camera);
 }

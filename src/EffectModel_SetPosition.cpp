@@ -1,8 +1,8 @@
 #include "game/effect_model.h"
+#include "game/effect_model_funcs.h"
+#include "game/vfpu_funcs.h"
 
-extern "C" int sceVfpuMemcpy(int, int, int);
-
-extern "C" void EffectModel_SetPosition(EffectModel *effectModel, Vec3 *p1)
+void EffectModel_SetPosition(EffectModel *effectModel, Vec3 *p1)
 {
-    sceVfpuMemcpy((((int)effectModel->model) + 640), (int)p1, 0xC);
+    sceVfpuMemcpy((unsigned int *)(((int)effectModel->model) + 640), (const unsigned int *)p1, 0xC);
 }

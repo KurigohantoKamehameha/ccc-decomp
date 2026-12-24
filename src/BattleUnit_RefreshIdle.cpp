@@ -1,9 +1,7 @@
 #include "game/battle_unit.h"
+#include "game/battle_unit_funcs.h"
 
 extern "C" {
-int BattleUnit_IsHealthy(BattleUnit *);
-void BattleUnit_StartAction(BattleUnit *, int);
-
 void BattleUnit_RefreshIdle(BattleUnit *unit)
 {
     int r = 0;

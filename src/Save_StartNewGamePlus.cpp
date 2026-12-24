@@ -1,3 +1,9 @@
+#include "game/flag_funcs.h"
+#include "game/inventory_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/save_funcs.h"
+#include "game/var_funcs.h"
+
 struct Save {
     long long stamp;
     int playerId;
@@ -21,18 +27,10 @@ struct Save {
 };
 
 extern "C" {
-void *memset(void *, int, unsigned);
-void *memcpy(void *, const void *, unsigned);
-char *strcpy(char *, const char *);
 extern Save g_Save;
 extern int D_08AF5E1C;
 extern int g_Flags[256], g_Vars[256];
 extern const int g_NewGamePlusFlags[258];
-int Flag_Get(int);
-int Var_Get(int);
-void Inventory_CarryOver(void *, const void *);
-void Inventory_SetCount(int, int, int);
-void Save_SetPlayer(int);
 
 void Save_StartNewGamePlus(void)
 {
@@ -85,7 +83,7 @@ void Save_StartNewGamePlus(void)
     strcpy(g_Save.names[1], names[1]);
     strcpy(g_Save.names[2], names[2]);
     g_Save.playerProfile = fAC;
-    Inventory_CarryOver(g_Save.items, items);
+    Inventory_CarryOver((Item *)g_Save.items, (const Item *)items);
     pairs[0] = 0x650002;
     pairs[1] = 0x660000;
     for (i = 0; i < 2; i++)

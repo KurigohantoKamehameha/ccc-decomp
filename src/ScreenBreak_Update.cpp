@@ -1,11 +1,9 @@
 #include "game/screen_break.h"
+#include "game/screen_break_funcs.h"
+#include "game/screen_fx_funcs.h"
 
 extern "C" {
 extern ScreenBreak g_ScreenBreak;
-void ScreenFx_Stop(void);
-void ScreenBreak_UpdateQuads(void);
-void ScreenBreak_UpdateShards(void);
-void ScreenBreak_UpdateMatrices(void);
 
 void ScreenBreak_Update(void)
 {

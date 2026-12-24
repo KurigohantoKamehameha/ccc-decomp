@@ -1,11 +1,8 @@
-struct Effect;
-extern "C" int EffectContext_SetEffect();
-extern "C" int EffectContext_UpdateInverse();
-extern "C" int EffectContext_BeginUpdateStub();
+#include "game/effect_context_funcs.h"
 
-extern "C" void EffectContext_BeginUpdate(Effect *effect)
+void EffectContext_BeginUpdate(Effect *effect)
 {
-    EffectContext_SetEffect();
+    EffectContext_SetEffect((int)effect);
     EffectContext_UpdateInverse();
     EffectContext_BeginUpdateStub();
 }

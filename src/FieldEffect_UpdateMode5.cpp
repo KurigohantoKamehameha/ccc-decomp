@@ -1,11 +1,12 @@
-extern "C" int EffectBone_Place(int, int);
-extern "C" int FieldEffect_UpdateDistanceFade(float, int, int);
+#include "game/field_effect_funcs.h"
 
-extern "C" int FieldEffect_UpdateMode5(int x, float *p)
+extern "C" int EffectBone_Place(int, int);
+
+int FieldEffect_UpdateMode5(int x, float *p)
 {
     int b = 1;
     int a = EffectBone_Place(x, 0);
     if (p)
-        b = FieldEffect_UpdateDistanceFade(*p, x, 5);
+        b = FieldEffect_UpdateDistanceFade((void *)x, 5, *p);
     return a != 0 && b != 0;
 }

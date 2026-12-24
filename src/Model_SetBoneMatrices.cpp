@@ -1,3 +1,7 @@
+#include "game/model_funcs.h"
+#include "game/psp_funcs.h"
+#include "game/vfpu_funcs.h"
+
 extern "C" {
 struct O {
     char p[0x130];
@@ -5,8 +9,6 @@ struct O {
 };
 
 extern int *g_RenderQueue;
-void sceVfpuMemcpy(void *, const void *, int);
-void sceGuBoneMatrix(unsigned int, const float *);
 
 void Model_SetBoneMatrices(void *o, unsigned char rec, int *idx, int n)
 {
@@ -17,7 +19,7 @@ void Model_SetBoneMatrices(void *o, unsigned char rec, int *idx, int n)
             int *c = (int *)*g_RenderQueue;
             c[0] = 0xB;
             c[1] = i;
-            sceVfpuMemcpy(c + 4, m, 0x40);
+            sceVfpuMemcpy((unsigned int *)(c + 4), (const unsigned int *)m, 0x40);
             *g_RenderQueue += 0x50;
             *(int *)*g_RenderQueue = 0;
         } else

@@ -1,6 +1,8 @@
+#include "game/choice_funcs.h"
+#include "game/libc_funcs.h"
+
 extern "C" {
 extern int g_Choice;
-char *strcpy(char *, char *);
 
 void Choice_SetItem(int param_1, char *param_2, unsigned char param_3)
 {

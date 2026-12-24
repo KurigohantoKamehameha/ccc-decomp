@@ -1,4 +1,5 @@
-#include "game/funcs.h"
+#include "game/mem_funcs.h"
+#include "game/option_menu_funcs.h"
 
 struct P2 {
     int a, b;
@@ -6,15 +7,14 @@ struct P2 {
 struct T;
 extern "C" T *g_OptionMenu;
 extern "C" P2 g_OptionMenuText;
-extern "C" void OptionMenu_Ctor(T *, int);
 
-extern "C" bool OptionMenu_Open(int a)
+bool OptionMenu_Open(int a)
 {
     if (!g_OptionMenu) {
         T *r = 0;
         T *p = (T *)Mem_New(0x900);
         if (p) {
-            OptionMenu_Ctor(p, a);
+            OptionMenu_Ctor((OptionMenu *)p, a);
             r = p;
         }
         g_OptionMenu = r;

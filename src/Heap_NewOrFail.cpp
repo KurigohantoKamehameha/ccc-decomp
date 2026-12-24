@@ -1,6 +1,7 @@
-extern "C" void *BlockHeap_NewFront(void *, unsigned int, int, const char *, int);
+#include "game/block_heap_funcs.h"
+#include "game/heap_funcs.h"
 
-extern "C" void *Heap_NewOrFail(void *h, unsigned int size, int x, int align, const char *file, int line)
+void *Heap_NewOrFail(void *h, unsigned int size, int x, int align, const char *file, int line)
 {
-    return BlockHeap_NewFront(h, size, align, file, line);
+    return BlockHeap_NewFront((BlockHeap *)h, size, align, file, line);
 }

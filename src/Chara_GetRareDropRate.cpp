@@ -1,9 +1,8 @@
 #include "game/actor_params.h"
 #include "game/actor.h"
+#include "game/chara_funcs.h"
 
-extern "C" int Chara_GetKind(Actor *);
-
-extern "C" short Chara_GetRareDropRate(Actor *actor)
+short Chara_GetRareDropRate(Actor *actor)
 {
     short result = 0;
     if (actor->data) {

@@ -1,4 +1,7 @@
 #include "game/pad_repeat.h"
+#include "game/pad_funcs.h"
+#include "game/vec3_funcs.h"
+#include "game/vfpu_funcs.h"
 
 struct __attribute__((aligned(16))) V {
     float x, y, z, w;
@@ -36,9 +39,6 @@ struct Pad {
 extern "C" {
 extern int D_089BE7A8[16];
 int sceCtrlReadBufferPositive(Ctrl *, int);
-void Pad_Clear(Pad *);
-void Vec3_GetNormalizedXZ(V *, const V *);
-void Vfpu_Vec4Scale(V *, const V *, float);
 }
 
 static inline bool IsDown(Pad *p, int i)
@@ -85,11 +85,11 @@ static inline float Axis(int v)
 static inline V operator*(const V &a, float k)
 {
     V r;
-    Vfpu_Vec4Scale(&r, &a, k);
+    Vfpu_Vec4Scale((Vec4A *)&r, (const Vec4A *)&a, k);
     return r;
 }
 
-extern "C" void Pad_Update(Pad *p)
+void Pad_Update(Pad *p)
 {
     V unused, unused2;
     V *pu = &unused;
@@ -97,7 +97,7 @@ extern "C" void Pad_Update(Pad *p)
     p->prev = p->cur;
     sceCtrlReadBufferPositive(&p->cur, 1);
     if ((p->cur.buttons & 0x20000) || (p->cur.buttons & 0x10000)) {
-        Pad_Clear(p);
+        Pad_Clear((PadRepeat *)p);
         p->x = 0.0f;
         p->y = 0.0f;
         p->stick.x = 0.0f;

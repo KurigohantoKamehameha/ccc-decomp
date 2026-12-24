@@ -2,6 +2,11 @@
 #include "game/layout.h"
 #include "game/battle_hud.h"
 #include "game/vec_copy.h"
+#include "game/battle_funcs.h"
+#include "game/battle_hud_funcs.h"
+#include "game/fade_rect_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/text_funcs.h"
 
 union LocalColor {
     struct {
@@ -11,9 +16,6 @@ union LocalColor {
     int v;
 };
 
-extern "C" int BattleHud_DrawSprite(
-    float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
-
 struct Rect {
     float x, y, w, h;
 };
@@ -21,31 +23,13 @@ struct Rect {
 extern "C" {
 extern const char s_act_no_00[1], s_turn_no_00[1], s_turn_no_01[1], s_turn_name[1];
 extern const int g_BattleHudDigitImages[10];
-void Layout_ShowPartNamed(void *, const char *, bool);
-void Layout_SetPartNamed(void *, const char *, int);
-bool Battle_ShowsTurnLimit(void);
-void Layout_Draw(void *);
-void BattleHud_DrawCmdPanel(BattleHud *);
-void BattleHud_DrawLog(BattleHud *);
-void BattleHud_DrawResult(BattleHud *);
-void BattleHud_HideLogParts(BattleHud *);
 extern int g_LayoutHidden;
-void Layout_SetFlags(void *, int);
-void BattleHud_DrawUnitPanels(BattleHud *);
-void BattleHud_DrawDamage(BattleHud *);
-void BattleHud_DrawRecovery(BattleHud *);
-void BattleHud_DrawEven(BattleHud *);
-void BattleHud_DrawHelp(void);
 void BattleHud_DrawSupport(BattleHud *);
-void FadeRect_SetRect(void *, Rect *);
-void FadeRect_Draw(void *);
 extern Pos2 g_LayoutTextScale;
-int Text_Measure(const char *, int, int);
-void Layout_DrawText(void *, Pos2 *, Pos2 *, const char *, int, int, int);
 void PopupDialog_Draw(void *);
 }
 
-extern "C" void BattleHud_Draw(BattleHud *hud)
+void BattleHud_Draw(BattleHud *hud)
 {
     Battle *b = Battle_Get();
     if (b && !b->active)
@@ -57,29 +41,29 @@ extern "C" void BattleHud_Draw(BattleHud *hud)
                 n = 9;
             else if (n < 0)
                 n = 0;
-            Layout_ShowPartNamed(hud, s_act_no_00, true);
-            Layout_SetPartNamed(hud, s_act_no_00, g_BattleHudDigitImages[n]);
-            Layout_ShowPartNamed(hud, s_turn_no_00, false);
-            Layout_ShowPartNamed(hud, s_turn_no_01, false);
-            Layout_SetPartNamed(hud, s_turn_name, 0x1F400C0);
+            Layout_ShowPartNamed((Layout *)hud, s_act_no_00, true);
+            Layout_SetPartNamed((Layout *)hud, s_act_no_00, g_BattleHudDigitImages[n]);
+            Layout_ShowPartNamed((Layout *)hud, s_turn_no_00, false);
+            Layout_ShowPartNamed((Layout *)hud, s_turn_no_01, false);
+            Layout_SetPartNamed((Layout *)hud, s_turn_name, 0x1F400C0);
         } else {
-            Layout_ShowPartNamed(hud, s_act_no_00, false);
-            Layout_ShowPartNamed(hud, s_turn_no_00, true);
-            Layout_ShowPartNamed(hud, s_turn_no_01, true);
+            Layout_ShowPartNamed((Layout *)hud, s_act_no_00, false);
+            Layout_ShowPartNamed((Layout *)hud, s_turn_no_00, true);
+            Layout_ShowPartNamed((Layout *)hud, s_turn_no_01, true);
             int n = b->turn + 1;
             if (n >= 100)
                 n = 99;
             int hi = n / 10;
             n = n % 10;
-            Layout_SetPartNamed(hud, s_turn_no_01, g_BattleHudDigitImages[hi]);
-            Layout_SetPartNamed(hud, s_turn_no_00, g_BattleHudDigitImages[n]);
-            Layout_SetPartNamed(hud, s_turn_name, 0x1F400BF);
+            Layout_SetPartNamed((Layout *)hud, s_turn_no_01, g_BattleHudDigitImages[hi]);
+            Layout_SetPartNamed((Layout *)hud, s_turn_no_00, g_BattleHudDigitImages[n]);
+            Layout_SetPartNamed((Layout *)hud, s_turn_name, 0x1F400BF);
         }
     } else {
-        Layout_ShowPartNamed(hud, s_act_no_00, true);
-        Layout_ShowPartNamed(hud, s_turn_no_00, false);
-        Layout_ShowPartNamed(hud, s_turn_no_01, false);
-        Layout_SetPartNamed(hud, s_turn_name, 0x1F400BE);
+        Layout_ShowPartNamed((Layout *)hud, s_act_no_00, true);
+        Layout_ShowPartNamed((Layout *)hud, s_turn_no_00, false);
+        Layout_ShowPartNamed((Layout *)hud, s_turn_no_01, false);
+        Layout_SetPartNamed((Layout *)hud, s_turn_name, 0x1F400BE);
     }
     int vis = 1;
     if (hud->cmdPanelKind == -1)
@@ -108,7 +92,7 @@ extern "C" void BattleHud_Draw(BattleHud *hud)
         if (vis)
             BattleHud_DrawUnitPanels(hud);
         if (hud->cmdPanelVisible)
-            Layout_Draw(hud);
+            Layout_Draw((Layout *)hud);
         BattleHud_DrawDamage(hud);
         BattleHud_DrawRecovery(hud);
         BattleHud_DrawEven(hud);
@@ -127,12 +111,12 @@ extern "C" void BattleHud_Draw(BattleHud *hud)
             r.w = 480.0f;
             r.h = 272.0f;
             FadeRect_SetRect(hud->messageFade, &r);
-            FadeRect_Draw(hud->messageFade);
+            FadeRect_Draw((FadeRect *)hud->messageFade);
             Pos2 pos(240.0f, (r.y + r.h) * 0.5f);
             const char *text = hud->message;
             int w = Text_Measure(text, (int)g_LayoutTextScale.x, -1);
             pos.x -= (float)(w >> 1);
-            Layout_DrawText(&hud->helpLayout, &pos, &g_LayoutTextScale, text, -1, 0, 3);
+            Layout_DrawText(&hud->helpLayout, (const Vec2 *)&pos, (const Vec2 *)&g_LayoutTextScale, text, -1, 0, 3);
         }
         PopupDialog_Draw(hud->dialog);
     }

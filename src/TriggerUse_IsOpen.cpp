@@ -1,6 +1,8 @@
+#include "game/trigger_use_funcs.h"
+
 extern "C" int g_TriggerUse;
 
-extern "C" int TriggerUse_IsOpen(void)
+int TriggerUse_IsOpen(void)
 {
     return g_TriggerUse != 0;
 }

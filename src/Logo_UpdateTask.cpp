@@ -1,6 +1,7 @@
 extern "C" {
-
 #include "game/surface_setup.h"
+#include "game/logo_funcs.h"
+#include "game/surface_funcs.h"
 
 struct Timing {
     int wait;
@@ -22,8 +23,6 @@ struct Slideshow {
 
 extern const Timing g_LogoFrames[5];
 extern const int g_LogoImages[5];
-extern void Logo_StartFade(Slideshow *, int, int, int);
-extern int Logo_IsSkipPressed(void);
 
 void Logo_UpdateTask(Slideshow *show)
 {
@@ -32,7 +31,7 @@ void Logo_UpdateTask(Slideshow *show)
         show->step = 10;
         break;
     case 10:
-        Logo_StartFade(show, 0, 255, 15);
+        Logo_StartFade((Logo *)show, 0, 255, 15);
         ++show->step;
         break;
     case 11:
@@ -50,7 +49,7 @@ void Logo_UpdateTask(Slideshow *show)
         break;
     }
     case 13:
-        Logo_StartFade(show, 255, 0, 15);
+        Logo_StartFade((Logo *)show, 255, 0, 15);
         ++show->step;
         break;
     case 14:

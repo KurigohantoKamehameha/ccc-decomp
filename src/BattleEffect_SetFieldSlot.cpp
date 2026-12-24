@@ -1,10 +1,12 @@
-extern "C" int g_BattleEffectLoader;
-extern "C" int BattleEffectLoader_SetFieldSlot(int, int, int);
+#include "game/battle_effect_funcs.h"
+#include "game/battle_effect_loader_funcs.h"
 
-extern "C" void BattleEffect_SetFieldSlot(int p0)
+extern "C" int g_BattleEffectLoader;
+
+void BattleEffect_SetFieldSlot(int p0)
 {
     if (g_BattleEffectLoader == 0) {
         return;
     }
-    BattleEffectLoader_SetFieldSlot(g_BattleEffectLoader, p0, p0);
+    BattleEffectLoader_SetFieldSlot((void *)g_BattleEffectLoader, p0, p0);
 }

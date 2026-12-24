@@ -1,6 +1,7 @@
 #include "game/scroll_bar.h"
+#include "game/scroll_bar_funcs.h"
 
-extern "C" int ScrollBar_GetLayer(ScrollBar *bar)
+int ScrollBar_GetLayer(ScrollBar *bar)
 {
     return bar->current.layer;
 }

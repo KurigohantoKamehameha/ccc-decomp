@@ -2,16 +2,11 @@
 #include "game/game_camera.h"
 #include "game/mat4_axes.h"
 #include "game/vec_ops.h"
+#include "game/vfpu_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" GameCamera *g_Camera;
 extern "C" {
-void Vfpu_Mat4Identity(Mat4Axes *);
-void sceVfpuMatrix4RotY(Mat4Axes *, Mat4Axes *, float);
-void Vfpu_Mat4TransformVec4(Vec4A *, Mat4Axes *, Vec4A *);
-float sceVfpuScalarAtan2(float, float);
-float Vfpu_Vec3Dot(const Pos3W *, const Pos3W *);
-void Vfpu_Vec3Cross(Pos3W *, const Pos3W *, const Pos3W *);
-float acosf(float);
 float Camera_GetYaw(Camera *);
 extern int g_StickSteerFlags;
 extern float g_StickSteerYaw;

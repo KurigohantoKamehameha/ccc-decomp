@@ -1,10 +1,9 @@
 #include "game/dead_end.h"
+#include "game/dead_end_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void DeadEnd_UpdateImage(void *);
-void DeadEnd_UpdateEventUi(void *);
 
 void DeadEnd_UpdateMain(DeadEnd *end)
 {

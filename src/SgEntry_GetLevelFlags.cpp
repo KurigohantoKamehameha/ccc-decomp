@@ -1,4 +1,5 @@
 #include "game/save.h"
+#include "game/sg_entry_funcs.h"
 
 extern "C" {
 extern const int g_SgLevelFlags0[3], g_SgLevelFlags1[3], g_SgLevelFlags2[3], g_SgLevelFlags3[3], g_SgLevelFlags4[3],

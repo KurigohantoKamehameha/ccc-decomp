@@ -1,8 +1,9 @@
-#include "game/funcs.h"
-extern "C" void *InstallNotice_Ctor(void *);
+#include "game/install_notice_funcs.h"
+#include "game/mem_funcs.h"
+
 extern "C" void *g_InstallNotice;
 
-extern "C" void InstallNotice_Create(void)
+void InstallNotice_Create(void)
 {
     void *r = 0;
     void *p = Mem_New(0xA0);

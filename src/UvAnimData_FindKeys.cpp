@@ -1,4 +1,5 @@
 #include "game/uv_anim_data.h"
+#include "game/uv_anim_data_funcs.h"
 
 extern "C" {
 typedef struct Key {

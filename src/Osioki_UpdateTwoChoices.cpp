@@ -1,5 +1,7 @@
 extern "C" {
 #include "game/layout_funcs.h"
+#include "game/menu_input_funcs.h"
+#include "game/osioki_funcs.h"
 }
 
 struct Selection {
@@ -30,14 +32,6 @@ struct SelectionScreen {
 extern "C" {
 extern unsigned int g_LayoutHidden;
 extern int g_OsiokiChoice;
-extern int Layout_IsMotionStop(Layout *);
-extern void Layout_TryPlayMotion(Layout *, int, unsigned char, unsigned char);
-extern void Osioki_SetPhase(SelectionProperty *, int);
-extern void Osioki_SetParam(SelectionProperty *, const Selection *);
-extern int MenuInput_IsCirclePressed(int);
-extern void Osioki_PlayEffect(void *);
-extern void Osioki_ToggleLayoutFlags(SelectionScreen *, int);
-extern int MenuInput_SelectUpDownWrap(Selection *, int, int);
 }
 
 namespace {
@@ -55,7 +49,7 @@ struct TransitionSelection {
 
 } // namespace
 
-extern "C" void Osioki_UpdateTwoChoices(SelectionScreen *screen)
+void Osioki_UpdateTwoChoices(SelectionScreen *screen)
 {
     switch (screen->property.phase) {
     case 0: {
@@ -67,7 +61,7 @@ extern "C" void Osioki_UpdateTwoChoices(SelectionScreen *screen)
         }
         Layout_TryPlayMotion(&screen->overlay, 10, 0, 0);
         Layout_TryPlayMotion(&screen->front, 1, 0, 0);
-        Osioki_SetPhase(&screen->property, 1);
+        Osioki_SetPhase((ScreenState *)&screen->property, 1);
         break;
     }
     case 1: {
@@ -75,13 +69,13 @@ extern "C" void Osioki_UpdateTwoChoices(SelectionScreen *screen)
             Layout_PlayMotion(&screen->front, 5, 0, 0);
             Selection *value = &screen->property.current;
             g_OsiokiChoice = value->index;
-            Osioki_SetPhase(&screen->property, 2);
+            Osioki_SetPhase((ScreenState *)&screen->property, 2);
             switch (value->index) {
             case 0:
-                Osioki_PlayEffect(screen->firstObject);
+                Osioki_PlayEffect((int)screen->firstObject);
                 break;
             case 1:
-                Osioki_PlayEffect(screen->secondObject);
+                Osioki_PlayEffect((int)screen->secondObject);
                 break;
             }
         } else {
@@ -91,7 +85,7 @@ extern "C" void Osioki_UpdateTwoChoices(SelectionScreen *screen)
             value.enabled = screen->property.current.enabled;
             value.kind = screen->property.current.kind;
             if (MenuInput_SelectUpDownWrap(&value, 1, 0)) {
-                Osioki_SetParam(&screen->property, &value);
+                Osioki_SetParam((OsiokiProperty *)&screen->property, (const OsiokiValue *)&value);
             }
         }
         break;
@@ -101,12 +95,12 @@ extern "C" void Osioki_UpdateTwoChoices(SelectionScreen *screen)
             break;
         }
         Layout_SetFlags(&screen->front, g_LayoutHidden);
-        Osioki_ToggleLayoutFlags(screen, 0);
+        Osioki_ToggleLayoutFlags((Osioki *)screen, 0);
         TransitionSelection next(screen->property.current);
         next.selection.enabled = 1;
         SelectionProperty *property = &screen->property;
-        Osioki_SetParam(property, &next.selection);
-        Osioki_SetPhase(property, 3);
+        Osioki_SetParam((OsiokiProperty *)property, (const OsiokiValue *)&next.selection);
+        Osioki_SetPhase((ScreenState *)property, 3);
         break;
     }
     }

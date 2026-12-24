@@ -1,3 +1,5 @@
+#include "game/effect_pack_funcs.h"
+
 extern "C" {
 int EffectModel_Clone();
 

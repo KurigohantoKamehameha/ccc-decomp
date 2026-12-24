@@ -1,6 +1,7 @@
 #include "game/block_heap.h"
+#include "game/block_heap_funcs.h"
 
-extern "C" int BlockHeap_GetFreeSize(BlockHeap *blockHeap)
+int BlockHeap_GetFreeSize(BlockHeap *blockHeap)
 {
     return blockHeap->freeSize;
 }

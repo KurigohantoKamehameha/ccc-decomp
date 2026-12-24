@@ -1,7 +1,8 @@
 #include "game/render_task.h"
 #include "game/text_scroll.h"
+#include "game/text_task_funcs.h"
 
-extern "C" int TextTask_GetPos(RenderTask *renderTask)
+int TextTask_GetPos(RenderTask *renderTask)
 {
     if (!(((TextScroll *)renderTask->param) != 0)) {
         return -1;

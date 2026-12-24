@@ -1,4 +1,6 @@
-extern "C" int EnemyId_IsSkill21Target(int a)
+#include "game/enemy_id_funcs.h"
+
+int EnemyId_IsSkill21Target(int a)
 {
     int r = 0;
     switch (a) {

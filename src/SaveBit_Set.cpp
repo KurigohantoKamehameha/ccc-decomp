@@ -1,5 +1,6 @@
 extern "C" {
 #include "game/save.h"
+#include "game/save_bit_funcs.h"
 
 void SaveBit_Set(int a, int b, int c)
 {

@@ -1,8 +1,9 @@
 #include "game/funcs.h"
 #include "game/save.h"
+#include "game/title_funcs.h"
 extern "C" char D_08A1FB48[];
 
-extern "C" int Title_RequestPack(void)
+int Title_RequestPack(void)
 {
     Pak_Request((char *)((&D_08A1FB48)), 0, -1, 0, 0);
     g_GameState.flags = 0;

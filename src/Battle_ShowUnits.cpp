@@ -1,7 +1,7 @@
 extern "C" {
-
 #include "game/battle.h"
-extern void BattleUnit_Show(BattleUnit *, int, int, int);
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
 
 void Battle_ShowUnits(Battle *battle, const unsigned char *values)
 {

@@ -1,12 +1,10 @@
 #include "game/vec.h"
 #include "game/layout.h"
 #include "game/battle_hud.h"
+#include "game/battle_hud_funcs.h"
+#include "game/layout_funcs.h"
 extern "C" {
-void Layout_PlayMotion(Layout *, int, int, int);
 Vec2A BattleHud_GetMarkerPos(BattleHud *, HudMarker *);
-void BattleHud_SetNumber(Layout *, int, int);
-void Layout_ShowPart(Layout *, int, void *);
-void BattleHud_SetHitIcons(Layout *, int);
 }
 
 inline int Clamp(const int &v, const int &lo, const int &hi)
@@ -19,7 +17,7 @@ inline void On(HudMarker &m)
     m.on = 1;
 }
 
-extern "C" void BattleHud_ShowRecovery(BattleHud *hud, int idx, int cur, int max, int x, int y, int z, int show)
+void BattleHud_ShowRecovery(BattleHud *hud, int idx, int cur, int max, int x, int y, int z, int show)
 {
     bool valid = (cur & max) > -1;
     if (valid | show) {

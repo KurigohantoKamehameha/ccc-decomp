@@ -1,4 +1,5 @@
-struct Vec3WA;
+#include "game/field_trigger_funcs.h"
+
 struct S1;
 
 struct S1 {
@@ -8,7 +9,7 @@ struct S1 {
 extern "C" int g_TriggerLeaveScript;
 extern "C" int g_TriggerCurrent;
 
-extern "C" int FieldTrigger_GetCurrentAndScript(Vec3WA *p0Arg)
+int FieldTrigger_GetCurrentAndScript(Vec3WA *p0Arg)
 {
     S1 *p0 = (S1 *)p0Arg;
     if (!(p0 == 0)) {

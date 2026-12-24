@@ -1,6 +1,6 @@
-#include "game/funcs.h"
 #include "game/save.h"
-struct Shop;
+#include "game/shop_funcs.h"
+#include "game/sound_funcs.h"
 
 extern "C" {
 extern void *g_Sound;
@@ -11,6 +11,6 @@ void Shop_PlayCharacterVoice(Shop *shop)
     int z = 0;
     if (g_Save.servantId == 20)
         id = 0x2A62;
-    Sound_PlayVoice(g_Sound, (char *)id, 1, z, 0, 0x7F);
+    Sound_PlayVoice((SoundView *)g_Sound, (int)((char *)id), 1, z, 0, 0x7F);
 }
 }

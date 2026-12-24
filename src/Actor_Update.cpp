@@ -1,10 +1,9 @@
 #include "game/vec.h"
 #include "game/actor_funcs.h"
+#include "game/model_funcs.h"
+#include "game/palette_anim_funcs.h"
 
 extern "C" {
-void PaletteAnim_Update(PaletteAnim *);
-void Model_Update(Model *);
-
 void Actor_Update(Actor *actor)
 {
     int i;

@@ -1,10 +1,9 @@
-extern "C" {
-extern void Trail_AddPoint(void *, float, float, int);
-extern void Trail_DrawStrip(void *, unsigned char, unsigned char, void *);
+#include "game/trail_funcs.h"
 
+extern "C" {
 void Trail_Draw(void *o, float x, float y, unsigned char a, int b, unsigned char c, void *d)
 {
-    Trail_AddPoint(o, x, y, b);
-    Trail_DrawStrip(o, c, a, d);
+    Trail_AddPoint((Trail *)o, (float *)b, x, y);
+    Trail_DrawStrip((Trail *)o, c, a, (unsigned char *)d);
 }
 }

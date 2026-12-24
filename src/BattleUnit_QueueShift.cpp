@@ -1,6 +1,7 @@
 #include "game/unit_events.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" void BattleUnit_QueueShift(BattleUnit *owner, int index, int first, int second, int third, int extra)
+void BattleUnit_QueueShift(BattleUnit *owner, int index, int first, int second, int third, int extra)
 {
     if (index < 0) {
         return;

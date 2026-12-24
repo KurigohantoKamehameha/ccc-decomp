@@ -1,3 +1,6 @@
+#include "game/libc_funcs.h"
+#include "game/portrait_funcs.h"
+
 extern "C" {
 typedef struct Entry
 {
@@ -8,9 +11,6 @@ typedef struct Entry
 
 extern Entry *Portrait_FindEvent(int);
 extern const char s_fmt_s[1];
-extern void *memset(void *, int, unsigned int);
-extern int sprintf(char *, const char *, ...);
-extern void Portrait_LoadTexture(void *, char *, void *, void *);
 
 int Portrait_LoadEvent(int id, void *data, int n)
 {
@@ -23,7 +23,7 @@ int Portrait_LoadEvent(int id, void *data, int n)
         sprintf(path, s_fmt_s, entry->format);
     else
         sprintf(path, entry->format, n);
-    Portrait_LoadTexture(entry->context, path, data, 0);
+    Portrait_LoadTexture((int)entry->context, (int)path, (int)data, 0);
     return 1;
 failure:
     return 0;

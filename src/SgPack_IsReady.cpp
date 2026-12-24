@@ -1,6 +1,7 @@
 #include "game/sg_pack.h"
+#include "game/sg_pack_funcs.h"
 
-extern "C" int SgPack_IsReady(SgPack *pack)
+int SgPack_IsReady(SgPack *pack)
 {
     return ((unsigned int)(pack->state ^ 4) < 1);
 }

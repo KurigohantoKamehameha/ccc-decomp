@@ -2,6 +2,8 @@
 #include "game/layout.h"
 #include "game/main_menu.h"
 #include "game/vec_copy.h"
+#include "game/selection_parts.h"
+#include "game/main_menu_funcs.h"
 
 typedef union Color
 {
@@ -16,7 +18,7 @@ extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);
 extern "C" int Layout_GetPartPriorityNamed(Layout *, const char *);
 extern "C" void Layout_DrawText(Layout *, const Pos2 *, const Size2 *, const char *, Color, int, unsigned int);
 
-extern "C" void MainMenu_DrawTextAtPart(MainMenu *hud, int id, int fallback, const char *part)
+void MainMenu_DrawTextAtPart(MainMenu *hud, int id, int fallback, const char *part)
 {
     bool lit = true;
     Layout *layout = &hud->textLayout;

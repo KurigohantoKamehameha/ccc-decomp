@@ -1,6 +1,7 @@
 #include "game/effect_model.h"
+#include "game/effect_model_funcs.h"
 
-extern "C" void EffectModel_SetVisible(EffectModel *effectModel, unsigned char x)
+void EffectModel_SetVisible(EffectModel *effectModel, unsigned char x)
 {
     effectModel->visible = x;
 }

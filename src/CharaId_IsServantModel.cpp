@@ -1,4 +1,6 @@
-extern "C" int CharaId_IsServantModel(int p0)
+#include "game/chara_id_funcs.h"
+
+int CharaId_IsServantModel(int p0)
 {
     if ((p0 < 17) != 0) {
         return 0;

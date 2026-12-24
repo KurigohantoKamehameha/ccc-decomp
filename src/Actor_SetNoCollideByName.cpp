@@ -1,10 +1,8 @@
 #include "game/actor_flag_groups.h"
 #include "game/actor_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
-extern unsigned int strlen(const char *);
-extern int strcmp(const char *, const char *);
-
 void Actor_SetNoCollideByName(const char *name, int enabled)
 {
     ActorLink *node = 0;

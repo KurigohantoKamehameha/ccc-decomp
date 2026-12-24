@@ -1,12 +1,11 @@
 #include "game/battle.h"
 #include "game/vec.h"
 #include "game/layout.h"
+#include "game/layout_funcs.h"
+#include "game/battle_unit_funcs.h"
 
 extern "C" {
-
 int *Mem_New(int);
-void Layout_Init(void *);
-void BattleUnit_Reset(BattleUnit *, int);
 
 struct Al {};
 
@@ -149,7 +148,7 @@ BattleUnit *BattleUnit_Ctor(BattleUnit *unit, int arg)
         unit->supportEffect5 = 0;
     unit->supportResistance = 0.0f;
     unit->houguPack = 0;
-    Layout_Init((int *)unit->layout);
+    Layout_Init((Layout *)((int *)unit->layout));
     unit->downed = 0;
     Li(&unit->files, 0xC);
     Li(&unit->effectHandles, 0x1C);

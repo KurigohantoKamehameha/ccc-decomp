@@ -1,5 +1,6 @@
-extern "C" {
+#include "game/effect_track_pool_funcs.h"
 
+extern "C" {
 extern int g_EffectTrackPool;
 
 int EffectTrackPool_Get(int arg0)

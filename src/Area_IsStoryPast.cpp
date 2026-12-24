@@ -1,10 +1,11 @@
+#include "game/area_funcs.h"
+#include "game/var_funcs.h"
+
 extern "C" {
 extern struct {
     int pad0[7];
     int area;
 } g_GameState;
-
-int Var_Get(int);
 
 int Area_IsStoryPast(void)
 {

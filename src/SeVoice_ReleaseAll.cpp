@@ -1,7 +1,7 @@
-extern "C" void sceSsVoiceAllKeyOff(void);
-extern "C" void SeVoice_Clear(void);
+#include "game/psp_funcs.h"
+#include "game/se_voice_funcs.h"
 
-extern "C" void SeVoice_ReleaseAll(void)
+void SeVoice_ReleaseAll(void)
 {
     sceSsVoiceAllKeyOff();
     SeVoice_Clear();

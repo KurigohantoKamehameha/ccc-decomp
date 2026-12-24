@@ -1,10 +1,7 @@
-#include "game/funcs.h"
 #include "game/item_param.h"
+#include "game/equip_funcs.h"
 
 extern "C" {
-extern int Equip_CountOwnedAll(void);
-extern int Equip_GetOwned(int, const EquipParam **, int *);
-
 int Equip_FindOwned(int group, int id, const EquipParam **entry, int *quantity)
 {
     const EquipParam *selected = (const EquipParam *)Equip_Find(group, id);
@@ -20,7 +17,7 @@ int Equip_FindOwned(int group, int id, const EquipParam **entry, int *quantity)
     int index = 0;
     if (index < length) {
         do {
-            if (Equip_GetOwned(index, &owned, &count) && selected->category == owned->category &&
+            if (Equip_GetOwned(index, &owned, (int)&count) && selected->category == owned->category &&
                 selected->id == owned->id) {
                 *entry = owned;
                 *quantity = count;

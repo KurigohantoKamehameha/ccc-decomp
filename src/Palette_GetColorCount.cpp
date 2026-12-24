@@ -1,4 +1,6 @@
-extern "C" int Palette_GetColorCount(int t)
+#include "game/palette_funcs.h"
+
+int Palette_GetColorCount(int t)
 {
     switch (t) {
     case 0:

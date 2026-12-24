@@ -1,5 +1,6 @@
-extern "C" {
+#include "game/poem_funcs.h"
 
+extern "C" {
 int __record_needed_destruction(int *, int *);
 extern int D_08A2962C;
 extern int g_PoemPos;

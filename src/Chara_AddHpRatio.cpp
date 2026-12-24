@@ -1,6 +1,6 @@
 extern "C" {
 #include "game/actor.h"
-extern int Chara_GetKind(Actor *);
+#include "game/chara_funcs.h"
 }
 
 struct ActorVitals {
@@ -23,7 +23,7 @@ static inline int ClampVital(const int &value, const int &minimum, const int &li
     return result;
 }
 
-extern "C" void Chara_AddHpRatio(Actor *actor, float ratio)
+void Chara_AddHpRatio(Actor *actor, float ratio)
 {
     if (!actor->data) {
         return;

@@ -1,6 +1,7 @@
-extern "C" void sceGuTexFilter(int, int);
+#include "game/gfx_funcs.h"
+#include "game/psp_funcs.h"
 
-extern "C" void Gfx_SetLinearFilter(void)
+void Gfx_SetLinearFilter(void)
 {
     sceGuTexFilter(1, 1);
 }

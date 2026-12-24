@@ -1,5 +1,6 @@
-extern "C" {
+#include "game/game_camera_funcs.h"
 
+extern "C" {
 void GameCamera_ClearShotBlends(void *arg0)
 {
     unsigned int var_a1_2;

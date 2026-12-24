@@ -1,8 +1,8 @@
 #include "game/sound.h"
+#include "game/se_voice_funcs.h"
 
 extern "C" {
 extern char *g_SeVoices;
-int SeVoice_Find(int);
 void func_0899B81C(int, int);
 void func_0899B93C(int, int);
 

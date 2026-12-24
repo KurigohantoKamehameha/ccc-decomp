@@ -1,6 +1,7 @@
 #include "game/hud_help.h"
+#include "game/hud_text_funcs.h"
 
-extern "C" void HudText_Clear(HudText *text)
+void HudText_Clear(HudText *text)
 {
     text->text = 0;
     text->f4 = 0;

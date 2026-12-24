@@ -1,17 +1,12 @@
 #include "game/gfx_cmds.h"
 #include "game/gfx_vertex.h"
+#include "game/gfx_cmd_funcs.h"
+#include "game/gfx_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/psp_funcs.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-extern void *Gfx_UseTexture(int);
-extern void sceGuDisable(int);
-extern void *sceGuGetMemory(unsigned int);
-extern void Gfx_BindTexture(void *, int, int);
-extern float cosf(float);
-extern float sinf(float);
-extern void sceGuDrawArray(int, int, int, void *, void *);
-extern void sceGuEnable(int);
 
 int GfxCmd_RunRing(GfxRingCmd *gfxRingCmd)
 {
@@ -23,7 +18,7 @@ int GfxCmd_RunRing(GfxRingCmd *gfxRingCmd)
     if (!k)
         sceGuDisable(9);
     b = (TexColorVertex *)sceGuGetMemory(sizeof(TexColorVertex) * (gfxRingCmd->segments * 4 + 1));
-    Gfx_BindTexture(k, gfxRingCmd->blend, gfxRingCmd->texture);
+    Gfx_BindTexture((TexRef *)k, gfxRingCmd->blend, gfxRingCmd->texture);
     angle = 0.0f;
     add = 6.2831855f / (float)gfxRingCmd->segments;
     for (i = 0; i < gfxRingCmd->segments * 4; i += 4) {
@@ -52,7 +47,7 @@ int GfxCmd_RunRing(GfxRingCmd *gfxRingCmd)
         b[i + 3].y += gfxRingCmd->centerY;
         b[i + 3].color = gfxRingCmd->color;
         angle += add;
-        sceGuDrawArray(4, 0x80019F, 4, 0, &b[i]);
+        sceGuDrawArray(4, (void *)0x80019F, 4, 0, &b[i]);
     }
     if (!k)
         sceGuEnable(9);

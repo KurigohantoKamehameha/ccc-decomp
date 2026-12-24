@@ -1,11 +1,10 @@
 #include "game/camera.h"
+#include "game/camera_funcs.h"
+#include "game/frustum_funcs.h"
 
-extern "C" void Camera_UpdateFrustum(Camera *, void *);
-extern "C" void Frustum_TestSphere(void *, void *, void *, int, float);
-
-extern "C" void Camera_TestSphere(Camera *o, void *a, float t)
+void Camera_TestSphere(Camera *o, void *a, float t)
 {
     void *b = a;
-    Camera_UpdateFrustum(o, b);
-    Frustum_TestSphere(b, ((char *)&o->frustumPlanes), ((char *)&o->frustumCorners), 1, t);
+    Camera_UpdateFrustum(o);
+    Frustum_TestSphere((Vec3 *)b, (Plane *)&o->frustumPlanes, ((char *)&o->frustumCorners), 1, t);
 }

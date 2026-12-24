@@ -1,9 +1,10 @@
-#include "game/funcs.h"
-extern "C" int Item_IsInFlag42List();
+#include "game/dungeon_menu_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/item_funcs.h"
 
-extern "C" int DungeonMenu_IsBlockedByFlag42(int arg0, int arg1)
+int DungeonMenu_IsBlockedByFlag42(int arg0, int arg1)
 {
-    int r0 = Item_IsInFlag42List();
+    int r0 = Item_IsInFlag42List(arg0, arg1);
     if (r0 == 0) {
         return 0;
     }

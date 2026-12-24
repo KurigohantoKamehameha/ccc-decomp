@@ -1,6 +1,9 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/item_menu.h"
+#include "game/file_ref_funcs.h"
+#include "game/item_menu_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" {
 typedef struct AssetBuffer
@@ -17,7 +20,6 @@ extern char s_interface_item_item_all_00_dat[1];
 extern char s_interface_item_0000_mob[1];
 extern char s_interface_item_item_00_txb[1];
 extern void ItemMenu_SetState(void *, char *, int);
-extern void ItemMenu_SetPhase(void *, int);
 
 void ItemMenu_LoadAssets(ItemMenu *menu)
 {
@@ -30,14 +32,14 @@ void ItemMenu_LoadAssets(ItemMenu *menu)
             !ResTable_Add(s_interface_item_0000_mob, 0x406) || !TexBank_Load(s_interface_item_item_00_txb, 0x135, 0)) {
             ItemMenu_SetState(((char *)&menu->state), ItemMenu_Unload_method, 0);
         } else {
-            ItemMenu_SetPhase(((char *)&menu->state), 1);
+            ItemMenu_SetPhase(&menu->state, 1);
         }
         break;
     case 1:
-        if (!FileRef_Load((int)s_interface_item_msg_bin, &g_ItemMenuText.data, (int)&g_ItemMenuText.size)) {
+        if (!FileRef_Load((int)s_interface_item_msg_bin, (FileRef *)&g_ItemMenuText.data, (int)&g_ItemMenuText.size)) {
             ItemMenu_SetState(((char *)&menu->state), ItemMenu_Unload_method, 0);
         } else {
-            FileRef_Set(((AssetBuffer *)&menu->text), (int)g_ItemMenuText.data, g_ItemMenuText.size);
+            FileRef_Set((PopupDialog *)((AssetBuffer *)&menu->text), (int)g_ItemMenuText.data, g_ItemMenuText.size);
             ItemMenu_SetState(((char *)&menu->state), ItemMenu_UpdateOpen_method, 0);
         }
         break;

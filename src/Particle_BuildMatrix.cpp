@@ -1,8 +1,17 @@
 #include "game/vec.h"
 #include "game/particle.h"
 #include "game/effect_texture.h"
+#include "game/effect_texture_funcs.h"
+#include "game/bone_funcs.h"
+#include "game/vfpu_funcs.h"
+#include "game/effect_system_funcs.h"
+#include "game/particle_pool_funcs.h"
+#include "game/effect_camera_funcs.h"
+#include "game/key_anim_funcs.h"
+#include "game/effect_time_funcs.h"
+#include "game/model_funcs.h"
+#include "game/particle_funcs.h"
 struct Bones;
-struct Model;
 
 struct Key {
     char p0[0xC];
@@ -43,32 +52,9 @@ struct Node {
 
 extern "C" {
 extern Cfg g_EffectRenderContext;
-int KeyAnim_IsFlag4(void *);
 Sys *EffectContext_GetEffect(void);
-Vec3 *Vfpu_Vec3Set(Vec3 *, float, float, float);
-Vec4A *Vfpu_Vec4Set(Vec4A *, float, float, float, float);
-void Vfpu_Vec3Mul(Vec3 *, const Vec3 *, const Vec3 *);
-void Vfpu_Mat4Identity(Mat44A *);
-void Vfpu_Mat4Mul(Mat44A *, const Mat44A *, const Mat44A *);
-void Vfpu_Vec3Add(Vec3 *, const Vec3 *, const Vec3 *);
-void Vfpu_Vec3Sub(Vec3 *, const Vec3 *, const Vec3 *);
-Particle *ParticlePool_Get(int);
-Node *ParticlePool_GetMatrixOrNull(int);
-Node *ParticlePool_GetMatrix(int);
-void Vfpu_Mat4Copy(Mat44A *, const Mat44A *);
-void Vfpu_Mat4Orthonormalize(Mat44A *, const Mat44A *);
-void EffectCamera_GetEye(Vec3 *);
-void EffectCamera_GetBasis(Mat44A *);
 void Mat4_TransformPoint(Vec3 *, const Vec3 *, const Mat44A *);
 void Mat4_TransformDir(Vec3 *, const Vec3 *, const Mat44A *);
-void Model_GetPosition(Bones *, Vec4A *);
-void Model_GetRotation(Bones *, Mat44A *);
-void Bone_LoadPositionOrZero(Vec4A *, Bones *, int);
-void Bone_LoadRotation(Mat44A *, Bones *, int);
-signed char EffectTexture_GetId(EffectTexture *);
-void EffectTexture_GetSize(EffectTexture *, int *, int *);
-void Vfpu_Mat4Translate(Mat44A *, const Mat44A *, const void *);
-void Vfpu_Mat4TransformVec4(void *, const Mat44A *, const void *);
 Mat44A *EffectContext_GetInverseView(void);
 Mat44A *EffectContext_GetWorldView(void);
 Mat44A *EffectContext_GetRotX(void);
@@ -76,13 +62,11 @@ Mat44A *EffectContext_GetRotY(void);
 void Mat4_ScaleRow0(Mat44A *, const Mat44A *, float);
 void Mat4_ScaleRow1(Mat44A *, const Mat44A *, float);
 void Mat4_ScaleRow2(Mat44A *, const Mat44A *, float);
-int EffectSystem_IsPaused(void);
 void EffectModel_SetFlag(Model *, unsigned char);
 void EffectModel_SetAlpha(Model *, float);
 void EffectModel_SetColor(Model *, int);
 void EffectModel_SetScale(Model *, float, float, float);
 void EffectModel_SetRotation(Model *, Node *);
-float EffectTime_GetStep(void);
 void EffectModel_SetSpeed(Model *, int, float);
 void EffectModel_SetPosition(Model *, Vec3 *);
 void EffectModel_UpdateMatrix(Model *);
@@ -135,7 +119,7 @@ static inline Mat44A *CopyMat(Mat44A *d, const Mat44A *src)
     return 0;
 }
 
-extern "C" float Particle_BuildMatrix(Particle *o, Mat44A *out, int arg2)
+float Particle_BuildMatrix(Particle *o, Mat44A *out, int arg2)
 {
     float r = 0.0f;
     if (!(o->flags & 0x20)) {
@@ -147,7 +131,7 @@ extern "C" float Particle_BuildMatrix(Particle *o, Mat44A *out, int arg2)
         Mat44A *post = 0;
         Mat44A *par = 0;
         int space = g_EffectRenderContext.space;
-        int hasOfs = KeyAnim_IsFlag4(o->offsetAnim);
+        int hasOfs = KeyAnim_IsFlag4((KeyAnim *)o->offsetAnim);
         int ofsScale = (hasOfs != 0) & (g_EffectRenderContext.ofsScale != 0);
         int linked = 0;
         int rel = 0;
@@ -167,11 +151,11 @@ extern "C" float Particle_BuildMatrix(Particle *o, Mat44A *out, int arg2)
                 Vfpu_Vec3Mul(&pos, &pos, &sys->scale);
             switch (g_EffectRenderContext.kind) {
             case 6: {
-                Particle *q = ParticlePool_Get(o->parent);
+                Particle *q = (Particle *)ParticlePool_Get(o->parent);
                 if (q) {
                     int id = q->node;
                     if (id >= 0) {
-                        Node *p = ParticlePool_GetMatrixOrNull(id);
+                        Node *p = (Node *)ParticlePool_GetMatrixOrNull(id);
                         Vec3 t;
                         float x = p->mat.m[3][0], y = p->mat.m[3][1], z = p->mat.m[3][2];
                         Vfpu_Vec3Set(&t, x, y, z);
@@ -194,7 +178,7 @@ extern "C" float Particle_BuildMatrix(Particle *o, Mat44A *out, int arg2)
                     Vfpu_Vec3Add(&pos, &t, &pos);
                 } else if (g_EffectRenderContext.follow == 2) {
                     Mat44A t;
-                    EffectCamera_GetBasis(&t);
+                    EffectCamera_GetBasis((Mat44 *)&t);
                     Mat4_TransformPoint(&pos, &pos, &t);
                     Vfpu_Mat4Copy(&a, &t);
                     par = &a;
@@ -204,11 +188,11 @@ extern "C" float Particle_BuildMatrix(Particle *o, Mat44A *out, int arg2)
                 if (sys->bones) {
                     if (g_EffectRenderContext.follow == 1) {
                         Vec4A t;
-                        Model_GetPosition(sys->bones, &t);
+                        Model_GetPosition((Model *)sys->bones, &t);
                         Vfpu_Vec3Add(&pos, (Vec3 *)&t, &pos);
                     } else if (g_EffectRenderContext.follow == 2) {
                         Mat44A t;
-                        Model_GetRotation(sys->bones, &t);
+                        Model_GetRotation((char **)sys->bones, &t);
                         Mat4_TransformPoint(&pos, &pos, &t);
                         Vfpu_Mat4Copy(&a, &t);
                         par = &a;
@@ -219,12 +203,12 @@ extern "C" float Particle_BuildMatrix(Particle *o, Mat44A *out, int arg2)
                 if (sys->bones) {
                     if (g_EffectRenderContext.follow == 1) {
                         Vec4A t;
-                        Model_GetPosition(sys->bones, &t);
+                        Model_GetPosition((Model *)sys->bones, &t);
                         pos.x += t.x;
                         pos.z += t.z;
                     } else if (g_EffectRenderContext.follow == 2) {
                         Mat44A t;
-                        Model_GetRotation(sys->bones, &t);
+                        Model_GetRotation((char **)sys->bones, &t);
                         Vfpu_Mat4Copy(&a, &t);
                         par = &a;
                         a.m[3][1] = 0.0f;
@@ -237,11 +221,11 @@ extern "C" float Particle_BuildMatrix(Particle *o, Mat44A *out, int arg2)
                     if (sys->bones) {
                         if (g_EffectRenderContext.follow == 1) {
                             Vec4A t;
-                            Bone_LoadPositionOrZero(&t, sys->bones, g_EffectRenderContext.kind - 26);
+                            Bone_LoadPositionOrZero(&t, (int)sys->bones, g_EffectRenderContext.kind - 26);
                             Vfpu_Vec3Add(&pos, (Vec3 *)&t, &pos);
                         } else if (g_EffectRenderContext.follow == 2) {
                             Mat44A t;
-                            Bone_LoadRotation(&t, sys->bones, g_EffectRenderContext.kind - 26);
+                            Bone_LoadRotation(&t, (int)sys->bones, g_EffectRenderContext.kind - 26);
                             Mat4_TransformPoint(&pos, &pos, &t);
                             Vfpu_Mat4Copy(&a, &t);
                             par = &a;
@@ -448,7 +432,7 @@ extern "C" float Particle_BuildMatrix(Particle *o, Mat44A *out, int arg2)
             EffectModel_SetFlag(((Model *)o->model), 0);
         Mat44A work[14];
         Vec3 last;
-        Node *p = ParticlePool_GetMatrix(o->node);
+        Node *p = (Node *)ParticlePool_GetMatrix(o->node);
         EffectModel_SetAlpha(((Model *)o->model), p->c[3] / 255.0f);
         unsigned int cc;
         Model *md = ((Model *)o->model);

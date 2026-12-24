@@ -1,9 +1,8 @@
-#include "game/funcs.h"
 #include "game/script.h"
+#include "game/script_funcs.h"
+#include "game/script_op_funcs.h"
 
 extern "C" {
-int Script_VarIndex(Script *s, int a);
-
 int *ScriptOp_Vars(Script *s)
 {
     int v = Script_Arg(s, s->pc[1]);

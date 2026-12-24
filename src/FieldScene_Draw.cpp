@@ -1,13 +1,12 @@
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/bg_field_funcs.h"
+#include "game/chara_res_funcs.h"
+#include "game/event_funcs.h"
+#include "game/field_scene_funcs.h"
+#include "game/main_menu_funcs.h"
+#include "game/render_task_funcs.h"
 
 extern "C" {
-
-unsigned int MainMenu_GetInstance(void);
 void MainMenu_Draw(int param_1);
-void Event_Draw(unsigned int param_1);
-void RenderTask_DrawAll(int param_1);
-void BgField_DrawCurrent(void);
 
 void FieldScene_Draw(int param_1)
 {
@@ -34,7 +33,7 @@ void FieldScene_Draw(int param_1)
             return;
         }
         BgField_DrawCurrent();
-        uVar2 = MainMenu_GetInstance();
+        uVar2 = (unsigned int)MainMenu_GetInstance();
         MainMenu_Draw(uVar2);
     }
     return;

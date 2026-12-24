@@ -1,7 +1,8 @@
 #include "game/model.h"
 #include "game/effect_model.h"
+#include "game/effect_model_funcs.h"
 
-extern "C" void EffectModel_SetSpeed(EffectModel *effectModel, float x0, float arg2)
+void EffectModel_SetSpeed(EffectModel *effectModel, float x0, float arg2)
 {
     if (effectModel == 0) {
         return;

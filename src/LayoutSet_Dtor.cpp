@@ -1,8 +1,10 @@
+#include "game/layout_set_funcs.h"
+#include "game/mem_funcs.h"
+
 extern "C" char Layout_Delete[];
 extern "C" int __vec_delete(int, int, int, void *, int, int);
-extern "C" int Mem_Free(int);
 
-extern "C" void LayoutSet_Dtor(int p0, int p1)
+void LayoutSet_Dtor(int p0, int p1)
 {
     if (p0 == 0) {
         return;
@@ -11,5 +13,5 @@ extern "C" void LayoutSet_Dtor(int p0, int p1)
     if ((p1 & 1) == 0) {
         return;
     }
-    Mem_Free(p0);
+    Mem_Free((void *)p0);
 }

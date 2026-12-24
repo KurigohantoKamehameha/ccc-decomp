@@ -1,8 +1,5 @@
 #include "game/actor_funcs.h"
-
-extern "C" {
-void LookAt_SetActorTarget(ActorMotion *motion, int actorId);
-}
+#include "game/look_at_funcs.h"
 
 void Actor_LookAtActor(Actor *actor, const AnyVec3 *position, int actorId)
 {

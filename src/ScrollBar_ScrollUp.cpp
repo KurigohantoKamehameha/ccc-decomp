@@ -1,4 +1,5 @@
 #include "game/scroll_bar.h"
+#include "game/scroll_bar_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {

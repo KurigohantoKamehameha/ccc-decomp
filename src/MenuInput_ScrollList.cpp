@@ -1,7 +1,8 @@
-#include "game/funcs.h"
 extern "C" {
 #include "game/pad.h"
-unsigned char Pad_IsFastRepeat(Pad *, int);
+#include "game/menu_input_funcs.h"
+#include "game/pad_funcs.h"
+#include "game/se_funcs.h"
 }
 
 static inline unsigned char Released(Pad *pad, int i)
@@ -9,16 +10,16 @@ static inline unsigned char Released(Pad *pad, int i)
     return pad->btn[i].pressed == 0;
 }
 
-extern "C" int MenuInput_ScrollList(int *top, int *cursor, int count, int rows)
+int MenuInput_ScrollList(int *top, int *cursor, int count, int rows)
 {
     int result = 0;
     if (count <= 0 || rows <= 0)
         return result;
     Pad *pad = &g_Pad;
     unsigned char up = Released(pad, 2);
-    unsigned char upRepeat = Pad_IsFastRepeat(pad, 2);
+    unsigned char upRepeat = Pad_IsFastRepeat((PadRepeat *)pad, 2);
     unsigned char down = Released(pad, 4);
-    unsigned char downRepeat = Pad_IsFastRepeat(pad, 4);
+    unsigned char downRepeat = Pad_IsFastRepeat((PadRepeat *)pad, 4);
     if (up | upRepeat) {
         int old = *cursor;
         if (--*cursor < 0) {

@@ -1,8 +1,9 @@
-struct DeadEnd;
+#include "game/dead_end_funcs.h"
+
 struct O;
 typedef void (O::*Fn)();
 
-extern "C" void DeadEnd_CallState(const void *f, DeadEnd *deadEnd)
+void DeadEnd_CallState(const void *f, DeadEnd *deadEnd)
 {
     if (*((const Fn *)f))
         (((O *)deadEnd)->**((const Fn *)f))();

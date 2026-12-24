@@ -1,4 +1,5 @@
-#include "game/funcs.h"
+#include "game/file_funcs.h"
+#include "game/item_param_funcs.h"
 
 extern "C" {
 struct Tb {

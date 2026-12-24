@@ -1,6 +1,6 @@
-#include "game/funcs.h"
 #include "game/vec.h"
-struct EventRes;
+#include "game/event_res_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" {
 extern char D_FFFFFF[];

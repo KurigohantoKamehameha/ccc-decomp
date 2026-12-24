@@ -1,8 +1,9 @@
-#include "game/funcs.h"
 extern "C" {
 #include "game/pad.h"
 #include "game/list_cursor.h"
-unsigned char Pad_IsFastRepeat(Pad *, int);
+#include "game/list_cursor_funcs.h"
+#include "game/pad_funcs.h"
+#include "game/se_funcs.h"
 }
 
 inline bool Held(Pad *p, int i)
@@ -15,7 +16,7 @@ inline int Min3(const int &a, const int &b)
     return a < b ? a : b;
 }
 
-extern "C" int ListCursor_Update(ListCursor *cursor, int count, int rows, unsigned char *wrapped)
+int ListCursor_Update(ListCursor *cursor, int count, int rows, unsigned char *wrapped)
 {
     rows = Min3(count, rows);
     int r = 0;
@@ -23,7 +24,7 @@ extern "C" int ListCursor_Update(ListCursor *cursor, int count, int rows, unsign
         int old = cursor->index;
         if (!Held(&g_Pad, 2) && !Held(&g_Pad, 4))
             cursor->repeat = 0;
-        if (Pad_IsFastRepeat(&g_Pad, 2)) {
+        if (Pad_IsFastRepeat((PadRepeat *)&g_Pad, 2)) {
             cursor->index--;
             if (cursor->index < 0) {
                 if (cursor->repeat == 1) {
@@ -46,7 +47,7 @@ extern "C" int ListCursor_Update(ListCursor *cursor, int count, int rows, unsign
             }
             cursor->repeat = 1;
             r = 1;
-        } else if (Pad_IsFastRepeat(&g_Pad, 4)) {
+        } else if (Pad_IsFastRepeat((PadRepeat *)&g_Pad, 4)) {
             cursor->index++;
             if (cursor->index >= count) {
                 if (cursor->repeat) {

@@ -1,18 +1,12 @@
 #include "game/effect.h"
+#include "game/effect_context_funcs.h"
+#include "game/effect_funcs.h"
+#include "game/effect_render_funcs.h"
+#include "game/effect_track_funcs.h"
+#include "game/effect_track_pool_funcs.h"
+#include "game/psp_funcs.h"
 
 extern "C" {
-int sceGuGetAllStatus(void);
-void sceGuSetStatus(int, int);
-void sceGuAlphaFunc(int, int, int);
-void sceGuDepthMask(int);
-void sceGuShadeModel(int);
-void EffectRender_ResetState(void);
-void Effect_UpdateFlags(Effect *);
-void EffectContext_BeginDraw(Effect *);
-void *EffectTrackPool_Get(int);
-void EffectTrack_Draw(void *, Effect *);
-void sceGuSetAllStatus(int);
-
 void Effect_Draw(Effect *o)
 {
     int ok = 1;
@@ -20,7 +14,7 @@ void Effect_Draw(Effect *o)
         ok = (*(int (**)(Effect *, int))&o->drawCallback)(o, o->drawArg);
     if (ok && (o->flags & 0x400) && o->trackCount) {
         int i = 0;
-        int st = sceGuGetAllStatus();
+        int st = (int)sceGuGetAllStatus();
         sceGuSetStatus(0, 1);
         sceGuAlphaFunc(7, 0, 0xFF);
         sceGuSetStatus(1, 1);
@@ -43,11 +37,11 @@ void Effect_Draw(Effect *o)
         Effect_UpdateFlags(o);
         EffectContext_BeginDraw(o);
         for (; i < o->trackCount; i++) {
-            void *m = EffectTrackPool_Get(o->trackIds[i]);
+            void *m = (void *)EffectTrackPool_Get(o->trackIds[i]);
             if (m)
-                EffectTrack_Draw(m, o);
+                EffectTrack_Draw((EffectTrack *)m, o);
         }
-        sceGuSetAllStatus(st);
+        sceGuSetAllStatus((void *)st);
     }
 }
 }

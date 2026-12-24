@@ -1,6 +1,7 @@
 #include "game/script.h"
-
-extern "C" int rand(void);
+#include "game/libc_funcs.h"
+#include "game/script_funcs.h"
+#include "game/script_op_funcs.h"
 
 struct Rng {
     unsigned int s;
@@ -14,7 +15,7 @@ struct Rng {
     }
 };
 
-extern "C" int *ScriptOp_Memory(Script *s)
+int *ScriptOp_Memory(Script *s)
 {
     int *a;
     int *b;

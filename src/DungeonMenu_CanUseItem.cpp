@@ -1,12 +1,11 @@
 #include "game/dungeon_menu.h"
 #include "game/item_param.h"
-extern "C" ItemParam *Item_GetOwnedInCategory(int, int, int);
-extern "C" int DungeonMenu_IsItemBlocked(DungeonMenu *, int, int);
-extern "C" int DungeonMenu_CanApplyEffect(DungeonMenu *, int, int);
+#include "game/dungeon_menu_funcs.h"
+#include "game/item_funcs.h"
 
-extern "C" int DungeonMenu_CanUseItem(DungeonMenu *dungeonMenu)
+int DungeonMenu_CanUseItem(DungeonMenu *dungeonMenu)
 {
-    ItemParam *r0 = Item_GetOwnedInCategory(dungeonMenu->itemRow, 0x1, 0);
+    ItemParam *r0 = (ItemParam *)Item_GetOwnedInCategory(dungeonMenu->itemRow, 0x1, 0);
     if (r0 == 0) {
         return 0;
     }

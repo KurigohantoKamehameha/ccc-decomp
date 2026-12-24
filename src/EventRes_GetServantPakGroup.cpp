@@ -1,4 +1,5 @@
-struct EventRes;
+#include "game/event_res_funcs.h"
+
 extern "C" {
 int EventRes_GetServantPakGroup(EventRes *eventRes, int x)
 {

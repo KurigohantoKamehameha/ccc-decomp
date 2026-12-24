@@ -1,5 +1,12 @@
 #include "game/layout.h"
 #include "game/battle_hud.h"
+#include "game/battle_hud_funcs.h"
+#include "game/chara_assets_funcs.h"
+#include "game/fade_rect_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/money_funcs.h"
+#include "game/save_funcs.h"
+#include "game/sound_funcs.h"
 
 struct Pad {
     int f[21];
@@ -12,24 +19,14 @@ extern "C" {
 extern Pad g_Pad;
 extern void *g_Sound;
 extern unsigned char g_ResultHasMoney;
-void BattleHud_LoadResult(BattleHud *);
-bool Layout_IsMotionStop(Layout *);
-void Money_Add(int);
-bool Save_StepLevelUp(int *, int *);
-void BattleHud_CheckNewSkill(BattleHud *);
-void BattleHud_EndLevelUp(BattleHud *);
-void Sound_PlaySeIndex(void *, int, bool, int, int, int);
-void FadeRect_Update(void *);
-void Layout_Update(Layout *);
-void CharaAssets_Update(void);
 }
 
 inline void Se(int id, bool ch, int vol)
 {
-    Sound_PlaySeIndex(g_Sound, id, ch, 0, vol, 0x40);
+    Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, vol, 0x40);
 }
 
-extern "C" void BattleHud_UpdateResult(BattleHud *hud)
+void BattleHud_UpdateResult(BattleHud *hud)
 {
     if (hud->resultPage == 0) {
         int ok = 0;
@@ -100,7 +97,7 @@ extern "C" void BattleHud_UpdateResult(BattleHud *hud)
         if (Layout_IsMotionStop(&hud->resultLayout))
             hud->resultState = 4;
     }
-    FadeRect_Update(hud->resultFade);
+    FadeRect_Update((Rect *)hud->resultFade);
     Layout_Update(&hud->resultLayout);
     hud->blinkTimer[0] += 0.05f;
     if (hud->blinkTimer[0] > 1.0f) {

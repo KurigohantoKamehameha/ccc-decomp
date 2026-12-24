@@ -1,6 +1,9 @@
 #define BATTLE_UNIT_ARRAY
 #include "game/battle.h"
 #include "game/rng.h"
+#include "game/battle_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/libc_funcs.h"
 
 struct BattleUnitView : BattleUnit {
     bool Has(unsigned int m) const { return (ailmentFlags & m) != 0; }
@@ -13,14 +16,7 @@ struct BattleUnitView : BattleUnit {
     }
 };
 
-extern "C" {
-int Chara_GetHp(Actor *);
-void *memset(void *, int, int);
-int rand(void);
-void Battle_RollExtraSkills(Battle *, int);
-}
-
-extern "C" void Battle_ResetCmds(Battle *battle)
+void Battle_ResetCmds(Battle *battle)
 {
     BattleUnitArray &l = battle->units;
     battle->actionIdx = 0;

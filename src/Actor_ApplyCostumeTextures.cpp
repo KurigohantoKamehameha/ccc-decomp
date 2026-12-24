@@ -1,11 +1,10 @@
 #include "game/actor_funcs.h"
 #include "game/costume.h"
+#include "game/costume_palettes_funcs.h"
+#include "game/model_funcs.h"
 
 extern "C" {
 extern const char s_leg[1], s_pants[1], s_glass[1], s_ankle[1], s_hand[1];
-void Model_ReplaceTexture(Model *, const char *, void *);
-Texture *Model_FindTextureLike(Model *, const char *);
-void CostumePalettes_Copy(CostumePalettes *, Palette *, Palette *, Palette *);
 
 inline Palette *GetPalette(Texture *texture)
 {
@@ -21,14 +20,14 @@ void Actor_ApplyCostumeTextures(Actor *actor)
     case 0:
         if (TEXTURES) {
             if (ankle >= 0)
-                Model_ReplaceTexture(&actor->model, s_ankle, &TEXTURES->ankle[ankle]);
+                Model_ReplaceTexture(&actor->model, (char *)s_ankle, (TexRef *)&TEXTURES->ankle[ankle]);
             if (second >= 0)
-                Model_ReplaceTexture(&actor->model, s_leg, &TEXTURES->part1[second]);
+                Model_ReplaceTexture(&actor->model, (char *)s_leg, (TexRef *)&TEXTURES->part1[second]);
             if (pants >= 0)
-                Model_ReplaceTexture(&actor->model, s_pants, &TEXTURES->part2[pants]);
-            Texture *glass = Model_FindTextureLike(&actor->model, s_glass);
-            Texture *leg = Model_FindTextureLike(&actor->model, s_leg);
-            Texture *pantsTexture = Model_FindTextureLike(&actor->model, s_pants);
+                Model_ReplaceTexture(&actor->model, (char *)s_pants, (TexRef *)&TEXTURES->part2[pants]);
+            Texture *glass = (Texture *)Model_FindTextureLike(&actor->model, s_glass);
+            Texture *leg = (Texture *)Model_FindTextureLike(&actor->model, s_leg);
+            Texture *pantsTexture = (Texture *)Model_FindTextureLike(&actor->model, s_pants);
             if (actor->costumePack)
                 CostumePalettes_Copy(actor->costumePack, GetPalette(glass), GetPalette(leg), GetPalette(pantsTexture));
         }
@@ -36,12 +35,12 @@ void Actor_ApplyCostumeTextures(Actor *actor)
     case 1:
         if (TEXTURES) {
             if (ankle >= 0)
-                Model_ReplaceTexture(&actor->model, s_ankle, &TEXTURES->ankle[ankle]);
+                Model_ReplaceTexture(&actor->model, (char *)s_ankle, (TexRef *)&TEXTURES->ankle[ankle]);
             if (second >= 0)
-                Model_ReplaceTexture(&actor->model, s_hand, &TEXTURES->part1[second]);
+                Model_ReplaceTexture(&actor->model, (char *)s_hand, (TexRef *)&TEXTURES->part1[second]);
             Palette *none = 0;
-            Texture *glass = Model_FindTextureLike(&actor->model, s_glass);
-            Texture *hand = Model_FindTextureLike(&actor->model, s_hand);
+            Texture *glass = (Texture *)Model_FindTextureLike(&actor->model, s_glass);
+            Texture *hand = (Texture *)Model_FindTextureLike(&actor->model, s_hand);
             if (actor->costumePack)
                 CostumePalettes_Copy(actor->costumePack, GetPalette(glass), GetPalette(hand), none);
         }

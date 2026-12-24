@@ -1,6 +1,7 @@
 #include "game/effect.h"
+#include "game/effect_funcs.h"
 
-extern "C" void Effect_UpdateFlags(Effect *a0)
+void Effect_UpdateFlags(Effect *a0)
 {
     if (!(a0->flags & 0x20)) {
         unsigned short v;

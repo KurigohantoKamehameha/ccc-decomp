@@ -1,9 +1,6 @@
 extern "C" {
-
 #include "game/battle.h"
-
-extern void Battle_Update(Battle *);
-extern void Battle_UpdateResume(Battle *);
+#include "game/battle_funcs.h"
 
 void Battle_UpdateTask(Battle *battle)
 {

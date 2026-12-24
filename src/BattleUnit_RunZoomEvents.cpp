@@ -1,8 +1,7 @@
 #include "game/unit_events.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" void BattleUnit_SetZoom(BattleUnit *, int, int, int, float);
-
-extern "C" int BattleUnit_RunZoomEvents(BattleUnit *unit)
+int BattleUnit_RunZoomEvents(BattleUnit *unit)
 {
     if (unit->events1234.size()) {
         List<UnitEvent1234>::iterator it;

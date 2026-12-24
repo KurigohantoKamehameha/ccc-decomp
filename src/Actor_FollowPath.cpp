@@ -1,9 +1,9 @@
 #include "game/actor_funcs.h"
 #include "game/vec_ops.h"
+#include "game/bg_field_funcs.h"
+#include "game/field_funcs.h"
 
 extern "C" {
-const Vec3 *Field_GetPoint(int, int *);
-void *BgField_GetNavigation(void);
 int NavGrid_GetDistance(void *, const Pos3W *, const Pos3W *);
 int NavGrid_GetDirection(void *, const Pos3W *, const Pos3W *);
 void NavGrid_DirToVec(Pos3W *, int);
@@ -22,7 +22,7 @@ void Actor_FollowPath(Actor *actor)
     int count;
     int mask = 0;
     if (actor->pathId != -1) {
-        const Vec3 *pts = Field_GetPoint(actor->pathId, &count);
+        const Vec3 *pts = (const Vec3 *)Field_GetPoint(actor->pathId, (int)&count);
         if (pts) {
             float reach = actor->speed + 0.1f;
             if (actor->pathTo == -1)
@@ -32,9 +32,9 @@ void Actor_FollowPath(Actor *actor)
             Actor_GetPos(actor, &pos);
             d = pos - goal;
             d.y = 0.0f;
-            int cells = NavGrid_GetDistance(BgField_GetNavigation(), &pos, &goal);
+            int cells = NavGrid_GetDistance((void *)BgField_GetNavigation(), &pos, &goal);
             if (cells >= 4)
-                mask = NavGrid_GetDirection(BgField_GetNavigation(), &pos, &goal);
+                mask = NavGrid_GetDirection((void *)BgField_GetNavigation(), &pos, &goal);
             if (Length(d) <= reach || (cells >= 4 && !mask)) {
                 if (actor->pathTo != -1)
                     actor->pathFrom = actor->pathTo;
@@ -50,7 +50,7 @@ void Actor_FollowPath(Actor *actor)
                 NavGrid_DirToVec(&dir, mask);
                 goal = dir;
                 goal *= 4.0f;
-                NavGrid_GetCellCenter(BgField_GetNavigation(), &pos, &cell);
+                NavGrid_GetCellCenter((void *)BgField_GetNavigation(), &pos, &cell);
                 goal += cell;
             }
             *(Pos3W *)&actor->pathGoal = goal;

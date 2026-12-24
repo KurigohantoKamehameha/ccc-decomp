@@ -1,8 +1,10 @@
-#include "game/funcs.h"
-extern "C" char D_08A1FDF0[1];
-extern "C" int sprintf(char *, const char *, ...);
+#include "game/field_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/pak_funcs.h"
 
-extern "C" void Field_RequestMapPak(void *t, int a)
+extern "C" char D_08A1FDF0[1];
+
+void Field_RequestMapPak(void *t, int a)
 {
     char buf[0x100];
     sprintf(buf, D_08A1FDF0, a);

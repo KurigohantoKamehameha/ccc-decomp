@@ -1,6 +1,7 @@
-extern "C" int TitleScene_UpdateOpen(int, int, int, int);
+#include "game/title_scene_funcs.h"
+#include "game/title_state_funcs.h"
 
-extern "C" int TitleState_UpdateOpen(int a, int b, int c, int d)
+int TitleState_UpdateOpen(int a, int b, int c, int d)
 {
     if (TitleScene_UpdateOpen(a, b, c, d))
         return 1;

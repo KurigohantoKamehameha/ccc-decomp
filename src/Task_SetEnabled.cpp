@@ -1,4 +1,5 @@
-struct Bpt;
+#include "game/task_funcs.h"
+
 struct E8 {
     int a;
     unsigned char b;
@@ -10,7 +11,7 @@ struct O {
     E8 e[2];
 };
 
-extern "C" void Task_SetEnabled(Bpt *bpt, unsigned char v)
+void Task_SetEnabled(Bpt *bpt, unsigned char v)
 {
     O *o = (O *)bpt;
     int i;

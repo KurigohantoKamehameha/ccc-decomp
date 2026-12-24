@@ -1,10 +1,10 @@
+#include "game/time_icon_funcs.h"
+#include "game/field_ui_funcs.h"
+#include "game/dungeon_hud_funcs.h"
+
 extern "C" {
 void *BgField_Get(void);
 int BgField_IsDungeon(void *);
-void DungeonHud_Disable(void);
-void *TimeIcon_Get(void);
-void TimeIcon_HideNow(void *);
-void TimeIcon_Hide(void *);
 
 void FieldUi_Disable(unsigned char flag)
 {
@@ -13,12 +13,12 @@ void FieldUi_Disable(unsigned char flag)
         if (BgField_IsDungeon(bg)) {
             DungeonHud_Disable();
         } else {
-            void *x = TimeIcon_Get();
+            void *x = (void *)TimeIcon_Get();
             if (x) {
                 if (flag)
-                    TimeIcon_HideNow(x);
+                    TimeIcon_HideNow((int)x);
                 else
-                    TimeIcon_Hide(x);
+                    TimeIcon_Hide((TimeIcon *)x);
             }
         }
     }

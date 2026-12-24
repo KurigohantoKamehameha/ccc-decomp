@@ -1,13 +1,14 @@
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/chara_assets_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/main_menu_funcs.h"
+#include "game/main_menu_packs_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/sg_pack_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-int CharaAssets_Delete();
-int MainMenu_Release(int *);
-int MainMenuPacks_Delete();
-int SgPack_Delete();
 extern int g_MainMenu;
 
 void MainMenu_Unload(void)

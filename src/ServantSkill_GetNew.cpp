@@ -1,4 +1,6 @@
 #include "game/skill_set.h"
+#include "game/chara_param_funcs.h"
+#include "game/servant_skill_funcs.h"
 
 struct SkillEntry {
     short id, requirement, first, second, third;
@@ -13,7 +15,7 @@ struct SkillTable {
 
 extern "C" SkillTable *g_ServantSkillTables[26];
 
-extern "C" int ServantSkill_GetNew(void)
+int ServantSkill_GetNew(void)
 {
     int result = -1;
     if (UsesSkillSet(g_Save.servantId)) {

@@ -1,7 +1,7 @@
 #include "game/enemy_flag.h"
+#include "game/minimap_flags_funcs.h"
 
 extern "C" {
-
 bool MinimapFlags_Get(EnemyFlag *enemyFlag, int id, unsigned char *out)
 {
     int i;

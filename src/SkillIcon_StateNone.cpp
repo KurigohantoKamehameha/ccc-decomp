@@ -1,3 +1,5 @@
-extern "C" void SkillIcon_StateNone(void)
+#include "game/skill_icon_funcs.h"
+
+void SkillIcon_StateNone(void)
 {
 }

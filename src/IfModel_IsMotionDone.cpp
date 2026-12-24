@@ -1,4 +1,5 @@
 #include "game/if_model.h"
+#include "game/if_model_funcs.h"
 
 struct S2 {
     int flags;
@@ -6,7 +7,7 @@ struct S2 {
 
 extern "C" IfModel *g_IfModel;
 
-extern "C" int IfModel_IsMotionDone(void)
+int IfModel_IsMotionDone(void)
 {
     if (g_IfModel == 0) {
         return 0;

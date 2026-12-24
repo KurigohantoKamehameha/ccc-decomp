@@ -1,8 +1,7 @@
 #include "game/unit_events.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" void BattleUnit_SetBlinkMode(BattleUnit *, int, int);
-
-extern "C" int BattleUnit_RunBlinkEvents(BattleUnit *unit)
+int BattleUnit_RunBlinkEvents(BattleUnit *unit)
 {
     if (unit->events1210.size()) {
         List<UnitEvent1210>::iterator it;

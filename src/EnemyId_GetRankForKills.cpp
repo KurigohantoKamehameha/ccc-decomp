@@ -1,3 +1,7 @@
+#include "game/chara_id_funcs.h"
+#include "game/enemy_id_funcs.h"
+#include "game/enemy_param_funcs.h"
+
 extern "C" {
 typedef struct Param
 {
@@ -6,15 +10,12 @@ typedef struct Param
     char q[0x14];
 } Param;
 
-extern int CharaId_Kind(int);
-extern int EnemyParam_Copy(Param *, int, int);
-
 int EnemyId_GetRankForKills(int id, int n)
 {
     Param p;
     int r = 0;
     int a = 0, b = 0, c = 0, d = 0, e = 0, f = 0, g = 0, h = 0, i = 0;
-    if (CharaId_Kind(id) == 2 && EnemyParam_Copy(&p, id, 1)) {
+    if (CharaId_Kind(id) == 2 && EnemyParam_Copy((EnemyParam *)&p, id, 1)) {
         a = p.v[0];
         b = p.v[1];
         c = p.v[2];

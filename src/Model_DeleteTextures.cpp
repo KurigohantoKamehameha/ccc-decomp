@@ -1,10 +1,9 @@
 #include "game/model.h"
 #include "game/model_data.h"
+#include "game/model_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" {
-void TexBank_DeleteResource(void *);
-void Model_FreeMemory(Model *, void **);
-
 void Model_DeleteTextures(Model *s)
 {
     int i;
@@ -12,7 +11,7 @@ void Model_DeleteTextures(Model *s)
         for (i = 0; i < ((ModelData *)s->data)->textureCount; i++) {
             void *e = ((ModelData *)s->data)->textureResources[i];
             if (e) {
-                TexBank_DeleteResource(e);
+                TexBank_DeleteResource((Texture *)e);
                 ((ModelData *)s->data)->textureResources[i] = 0;
             }
         }

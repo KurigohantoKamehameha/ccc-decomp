@@ -1,11 +1,13 @@
-extern "C" int g_DungeonHud;
-extern "C" int DungeonLog_Push(int, int, int, int, int, int, int, int);
+#include "game/dungeon_hud_funcs.h"
+#include "game/dungeon_log_funcs.h"
 
-extern "C" void DungeonHud_PushLog(int p0, int p1, int p2, int p3, int p4)
+extern "C" int g_DungeonHud;
+
+void DungeonHud_PushLog(int p0, int p1, int p2, int p3, int p4)
 {
     if (g_DungeonHud == 0) {
         return;
     }
-    DungeonLog_Push(g_DungeonHud, p0, p1, p2, p3, p4, p2, p3);
+    DungeonLog_Push((DungeonHud *)g_DungeonHud, p0, (const char *)p1, p2, p3, p4, p2, p3);
     return;
 }

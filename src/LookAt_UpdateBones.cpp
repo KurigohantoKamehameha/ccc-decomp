@@ -2,6 +2,9 @@ extern "C" {
 #include "game/save.h"
 #include "game/actor_motion.h"
 #include "game/game_flags.h"
+#include "game/libc_funcs.h"
+#include "game/look_at_funcs.h"
+#include "game/model_funcs.h"
 
 typedef struct R
 {
@@ -14,15 +17,7 @@ typedef struct Model
     R *motion;
 } Model;
 
-extern void LookAt_ApplyPendingSync(ActorMotion *);
-extern int Model_FindBone(Model *, int);
 extern void *Model_GetBoneMatrix(Model *, int);
-extern void *memcpy(void *, const void *, unsigned int);
-extern int LookAt_IsActive(ActorMotion *);
-extern void LookAt_SyncBody(ActorMotion *);
-extern void LookAt_ApplyBones(ActorMotion *, Model *);
-extern void LookAt_SkipBonesStubA(ActorMotion *, Model *);
-extern void LookAt_SkipBonesStubB(ActorMotion *, Model *);
 
 void LookAt_UpdateBones(ActorMotion *motion, Model *model)
 {

@@ -1,3 +1,6 @@
+#include "game/psp_funcs.h"
+#include "game/screen_fx_funcs.h"
+
 extern "C" {
 typedef struct Vtx {
     short u, v;
@@ -6,20 +9,16 @@ typedef struct Vtx {
 
 extern int g_GuPixelFormat;
 char *sceGeEdramGetAddr(void);
-void sceGuTexImage(int, int, int, int, void *);
-void sceGuDrawBufferList(int, int, int);
-void *sceGuGetMemory(int);
-void sceGuDrawArray(int, int, int, const void *, const void *);
 }
 
-extern "C" void ScreenFx_Smooth(int addr, int size, int count)
+void ScreenFx_Smooth(int addr, int size, int count)
 {
     int i, j, rows, h;
     short step;
     void *p = sceGeEdramGetAddr() + addr;
     sceGuTexImage(0, size, size, size, p);
     unsigned char b = 8;
-    sceGuDrawBufferList(g_GuPixelFormat, addr, size);
+    sceGuDrawBufferList((void *)g_GuPixelFormat, (int *)addr, size);
     step = b;
     rows = 272 * size / 512;
     for (i = 0; i < rows; i += step) {
@@ -39,6 +38,6 @@ extern "C" void ScreenFx_Smooth(int addr, int size, int count)
         v[1].y = h + i;
         v[1].z = 0;
         for (j = 0; j < count; j++)
-            sceGuDrawArray(6, 0x800102, 2, 0, v);
+            sceGuDrawArray(6, (void *)0x800102, 2, 0, v);
     }
 }

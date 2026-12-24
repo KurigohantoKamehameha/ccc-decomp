@@ -1,4 +1,6 @@
 #include "game/emitter.h"
+#include "game/effect_track_funcs.h"
+#include "game/emitter_pool_funcs.h"
 
 extern "C" {
 struct S {
@@ -8,10 +10,6 @@ struct S {
     short emitterIds[33];
     unsigned char liveCount;
 };
-
-void EffectTrack_CreateEmitters(struct S *, int);
-struct Emitter *EmitterPool_Get(short);
-int EffectTrack_UpdateEmitters(struct S *, float);
 
 int EffectTrack_Update(S *effectTrack, unsigned int a1, int v, float c)
 {
@@ -23,14 +21,14 @@ int EffectTrack_Update(S *effectTrack, unsigned int a1, int v, float c)
             int lo;
             struct Emitter *it;
             short t;
-            EffectTrack_CreateEmitters(effectTrack, v);
+            EffectTrack_CreateEmitters((EffectTrack *)effectTrack, v);
             for (i = 0; i < effectTrack->liveCount - 1; i++) {
-                it = EmitterPool_Get(effectTrack->emitterIds[i]);
+                it = (Emitter *)EmitterPool_Get(effectTrack->emitterIds[i]);
                 if (it) {
                     lo = it->priority;
                     best = i;
                     for (j = i + 1; j < effectTrack->liveCount; j++) {
-                        struct Emitter *it = EmitterPool_Get(effectTrack->emitterIds[j]);
+                        struct Emitter *it = (Emitter *)EmitterPool_Get(effectTrack->emitterIds[j]);
                         if (it && it->priority < lo) {
                             lo = it->priority;
                             best = j;
@@ -44,7 +42,7 @@ int EffectTrack_Update(S *effectTrack, unsigned int a1, int v, float c)
         }
         if (effectTrack->liveCount == 0)
             return 0;
-        EffectTrack_UpdateEmitters(effectTrack, c);
+        EffectTrack_UpdateEmitters((EffectTrack *)effectTrack, c);
     }
     return 1;
 }

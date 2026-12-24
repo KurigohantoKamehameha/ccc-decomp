@@ -1,7 +1,7 @@
 #include "game/event_res.h"
+#include "game/event_res_funcs.h"
 
 extern "C" {
-
 struct Link {
     int actorId, slot, motionId;
     char loop;

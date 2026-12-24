@@ -1,29 +1,29 @@
 #include "game/character_data.h"
+#include "game/chara_data_funcs.h"
+#include "game/d_list_funcs.h"
+#include "game/effect_system_funcs.h"
+#include "game/file_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/model_funcs.h"
+#include "game/motion_pak_funcs.h"
+#include "game/portrait_funcs.h"
+#include "game/uv_anim_pak_funcs.h"
 
 extern "C" {
-void File_Free(void *);
-void Model_Unload(void *);
-void MotionPak_Release(void *);
-void UvAnimPak_Release(void *);
 void TexBank_Destroy(void *);
-void Mem_Free(void *);
-void EffectSystem_RemovePack(int);
-void Portrait_Free(void *);
-void DList_Remove(void *);
-void Model_Dtor(void *, int);
 
 void CharaData_Free(CharacterData *data)
 {
     int i;
     File_Free(data->file);
-    Model_Unload(((char *)&data->resource));
+    Model_Unload((Model *)&data->resource);
     if ((*(void **)&data->f18))
         File_Free((*(void **)&data->f18));
     for (i = 0; i < 8; i++)
         if (((void **)&data->motionPaks)[i])
-            MotionPak_Release(((void **)&data->motionPaks)[i]);
+            MotionPak_Release((MotionPak *)(((void **)&data->motionPaks)[i]));
     if ((*(void **)&data->uvAnimPak))
-        UvAnimPak_Release((*(void **)&data->uvAnimPak));
+        UvAnimPak_Release((UvAnimPak *)(*(void **)&data->uvAnimPak));
     if (!(data->flags & 4)) {
         if ((*(void **)&data->texBank)) {
             TexBank_Destroy((*(void **)&data->texBank));
@@ -36,9 +36,9 @@ void CharaData_Free(CharacterData *data)
     }
     if (data->flags & 0x80)
         Portrait_Free((*(void **)&data->id));
-    DList_Remove(((char *)&data->owner));
+    DList_Remove((DListNode *)&data->owner);
     if (data) {
-        Model_Dtor(((char *)&data->resource), 2);
+        Model_Dtor((Model *)&data->resource, 2);
         Mem_Free(data);
     }
 }

@@ -1,4 +1,6 @@
-extern "C" void CharaAnimPaks_Trap(void)
+#include "game/chara_anim_paks_funcs.h"
+
+void CharaAnimPaks_Trap(void)
 {
     for (;;)
         ;

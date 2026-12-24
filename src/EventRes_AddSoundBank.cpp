@@ -1,9 +1,10 @@
 #include "game/event_res.h"
+#include "game/event_res_funcs.h"
+#include "game/sound_bank_funcs.h"
+#include "game/sound_funcs.h"
 
 extern "C" {
 extern void *g_Sound;
-int SoundBank_FindByName(int);
-int Sound_LoadBank(void *, int);
 
 void EventRes_AddSoundBank(EventRes *eventRes, int id, int tag)
 {
@@ -19,7 +20,7 @@ void EventRes_AddSoundBank(EventRes *eventRes, int id, int tag)
                 b = SoundBank_FindByName(id);
                 if (b < 0)
                     return;
-                if (!Sound_LoadBank(g_Sound, b))
+                if (!Sound_LoadBank((Sound *)g_Sound, b))
                     return;
                 i = eventRes->soundBankCount;
                 ((EventRes *)q)->soundBanks[0].handle = b;

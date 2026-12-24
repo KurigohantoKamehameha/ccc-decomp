@@ -1,3 +1,5 @@
-extern "C" void TitleScene_Draw(void)
+#include "game/title_scene_funcs.h"
+
+void TitleScene_Draw(void)
 {
 }

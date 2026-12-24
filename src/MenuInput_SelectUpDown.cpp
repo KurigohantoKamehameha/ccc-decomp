@@ -1,7 +1,8 @@
-#include "game/funcs.h"
 extern "C" {
 #include "game/pad.h"
-unsigned char Pad_IsMenuRepeat(Pad *, int);
+#include "game/menu_input_funcs.h"
+#include "game/pad_funcs.h"
+#include "game/se_funcs.h"
 }
 
 static inline unsigned char Released(Pad *pad, int i)
@@ -9,7 +10,7 @@ static inline unsigned char Released(Pad *pad, int i)
     return pad->btn[i].pressed == 0;
 }
 
-extern "C" int MenuInput_SelectUpDown(int *cur, int max, int min, unsigned char wrap)
+int MenuInput_SelectUpDown(int *cur, int max, int min, unsigned char wrap)
 {
     int r = 0;
     if (max <= 0)
@@ -17,9 +18,9 @@ extern "C" int MenuInput_SelectUpDown(int *cur, int max, int min, unsigned char 
     int old = *cur;
     Pad *pad = &g_Pad;
     unsigned char next = Released(pad, 4);
-    unsigned char nextRepeat = Pad_IsMenuRepeat(pad, 4);
+    unsigned char nextRepeat = Pad_IsMenuRepeat((PadRepeat *)pad, 4);
     unsigned char prev = Released(pad, 2);
-    unsigned char prevRepeat = Pad_IsMenuRepeat(pad, 2);
+    unsigned char prevRepeat = Pad_IsMenuRepeat((PadRepeat *)pad, 2);
     if (next | nextRepeat) {
         if (++*cur >= max + 1)
             *cur = next ? (wrap ? min : max) : max;

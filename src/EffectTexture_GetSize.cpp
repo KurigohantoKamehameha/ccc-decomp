@@ -1,4 +1,5 @@
 #include "game/effect_texture.h"
+#include "game/effect_texture_funcs.h"
 
 struct S2;
 struct S3;
@@ -11,7 +12,7 @@ struct S3 {
     int value;
 };
 
-extern "C" void EffectTexture_GetSize(EffectTexture *effectTexture, int *p1, int *p2)
+void EffectTexture_GetSize(EffectTexture *effectTexture, int *p1, int *p2)
 {
     if (effectTexture == 0) {
         return;

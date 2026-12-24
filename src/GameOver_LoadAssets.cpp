@@ -1,5 +1,9 @@
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/game_over_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" {
 extern char s_interface_gameover_gov_00_txb[1];
@@ -8,11 +12,6 @@ extern char s_interface_gameover_gov_loop_00_dat[1];
 extern char s_interface_gameover_gov_mot_mob[1];
 extern void *g_GameOverScreen;
 extern int g_GameOverResult;
-
-extern void GameOver_Ctor(void *state);
-extern void GameOver_SetupLayout(void *state);
-extern void Mob_SetPriority(void *layout, int id);
-extern void Mob_MoveRootParts(void *layout, const float *position);
 
 void GameOver_LoadAssets(void)
 {
@@ -31,27 +30,27 @@ void GameOver_LoadAssets(void)
     ResTable_Add(s_interface_gameover_gov_mot_mob, 0x1A);
 
     layout = (void *)LayoutRes_Get(0x3D, 1);
-    Mob_MoveRootParts(layout, position);
+    Mob_MoveRootParts((Script *)layout, (const Vec3A *)position);
     layout = (void *)LayoutRes_Get(0x3D, 1);
-    Mob_SetFrame(layout, 0x114);
+    Mob_SetFrame((Script *)layout, 0x114);
     layout = (void *)LayoutRes_Get(0x3D, 1);
-    Mob_SetPriority(layout, 0xB);
+    Mob_SetPriority((Script *)layout, 0xB);
 
     layout = (void *)LayoutRes_Get(0x3E, 1);
-    Mob_MoveRootParts(layout, position);
+    Mob_MoveRootParts((Script *)layout, (const Vec3A *)position);
     layout = (void *)LayoutRes_Get(0x3E, 1);
-    Mob_SetFrame(layout, 0x114);
+    Mob_SetFrame((Script *)layout, 0x114);
     layout = (void *)LayoutRes_Get(0x3E, 1);
-    Mob_SetPriority(layout, 0xB);
+    Mob_SetPriority((Script *)layout, 0xB);
 
     state = 0;
     memory = Mem_New(0x1B0);
     if (memory != 0) {
-        GameOver_Ctor(memory);
+        GameOver_Ctor((GameOver *)memory);
         state = memory;
     }
     g_GameOverScreen = state;
-    GameOver_SetupLayout(state);
+    GameOver_SetupLayout((int)state);
     g_GameOverResult = 1;
 }
 }

@@ -1,8 +1,9 @@
 #include "game/item_menu.h"
+#include "game/item_menu_funcs.h"
 
 extern "C" ItemMenu *g_ItemMenu;
 
-extern "C" void ItemMenu_Close(void)
+void ItemMenu_Close(void)
 {
     if (g_ItemMenu) {
         g_ItemMenu->done = 1;

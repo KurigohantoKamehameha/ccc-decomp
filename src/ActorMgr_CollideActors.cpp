@@ -3,6 +3,12 @@
 #include "game/script.h"
 #include "game/save.h"
 #include "game/game_flags.h"
+#include "game/field_funcs.h"
+#include "game/chara_id_funcs.h"
+#include "game/model_funcs.h"
+#include "game/script_funcs.h"
+#include "game/event_funcs.h"
+#include "game/vfpu_funcs.h"
 
 struct __attribute__((aligned(16))) Mat {
     Vec3WA x, y, z, w;
@@ -10,17 +16,7 @@ struct __attribute__((aligned(16))) Mat {
 
 extern "C" {
 extern Actor g_ActorMgr[4];
-int Field_HasFlag(int);
-int Event_IsActive(void);
-void Model_GetWorldMatrixById(Model *, int, Mat *);
 int Sphere_GetOverlap(Vec3WA *, Vec3WA *, float, float, float *);
-int CharaId_IsEnemy(int);
-void Field_StartBattle(Actor *, Actor *, int, int, float);
-Script *Field_GetScript(void);
-void Vfpu_Vec3Sub(Vec3WA *, const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Add(Vec3WA *, const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Scale(Vec3WA *, const Vec3WA *, float);
-void Vfpu_Vec3Normalize(Vec3WA *, const Vec3WA *);
 }
 
 inline void Copy(Vec3WA &o, const Vec3WA &r)
@@ -146,7 +142,7 @@ void ActorMgr_CollideActors(void)
                         if (second->blinkTime)
                             continue;
                         if (CharaId_IsEnemy(second->id)) {
-                            Field_StartBattle(first, second, 0, 0, 0.0f);
+                            Field_StartBattle((int)first, (int)second, 0, 0, 0.0f);
                             done = true;
                         }
                     }
@@ -155,7 +151,7 @@ void ActorMgr_CollideActors(void)
                     if (second->actionFlags & 8)
                         continue;
                     if (second->scriptEntry != -1 && first->kind == 0) {
-                        Script *s = Field_GetScript();
+                        Script *s = (Script *)Field_GetScript();
                         if (s) {
                             Script_PrepareSub(s, second->scriptEntry);
                             Script_RunAt(s, s->pc);

@@ -1,9 +1,10 @@
-struct BgField;
+#include "game/bg_field_funcs.h"
+#include "game/model_funcs.h"
+#include "game/palette_anim_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-void PaletteAnim_Update(void *);
-void Model_Update(void *);
 
 void BgField_UpdateModels(BgField *bgField)
 {
@@ -18,8 +19,8 @@ void BgField_UpdateModels(BgField *bgField)
         temp_a1 = (int *)((*(int *)((char *)bgField + 8)) + var_s1);
         temp_a0 = *temp_a1;
         if ((temp_a0 & 1) && !(temp_a0 & 0x20)) {
-            PaletteAnim_Update(((int *)((signed char *)temp_a1 + 0x280)));
-            Model_Update((void *)((*(int *)((char *)bgField + 8)) + var_s1 + 0x10));
+            PaletteAnim_Update((PaletteAnim *)((int *)((signed char *)temp_a1 + 0x280)));
+            Model_Update((Model *)(void *)((*(int *)((char *)bgField + 8)) + var_s1 + 0x10));
         }
         var_s2 += 1;
         var_s1 += 0x6C0;

@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/choice_funcs.h"
 
 extern "C" {
 extern int g_RootTask;

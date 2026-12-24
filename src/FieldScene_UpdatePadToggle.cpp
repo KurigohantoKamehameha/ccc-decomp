@@ -1,11 +1,10 @@
 #include "game/pad.h"
-struct Field;
+#include "game/field_scene_funcs.h"
+#include "game/ui_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-int Ui_AreAllDone();
-int FieldScene_ClearPadToggle(void *);
 
 void FieldScene_UpdatePadToggle(Field *arg0)
 {
@@ -15,7 +14,7 @@ void FieldScene_UpdatePadToggle(Field *arg0)
                 (unsigned char)((*(unsigned char *)((char *)arg0 + 0x1F1)) == 0);
         }
     } else {
-        FieldScene_ClearPadToggle(arg0);
+        FieldScene_ClearPadToggle((FieldScene *)arg0);
     }
 }
 

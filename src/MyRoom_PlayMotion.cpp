@@ -1,12 +1,11 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/layout.h"
 #include "game/my_room.h"
+#include "game/layout_funcs.h"
+#include "game/my_room_funcs.h"
+#include "game/se_funcs.h"
 
 extern "C" {
 extern unsigned int g_LayoutHidden;
-void Layout_TryPlayMotion(Layout *, int, unsigned char, unsigned char);
-void Layout_Update(Layout *);
 
 void MyRoom_PlayMotion(MyRoom *myRoom, int id, unsigned char rev, unsigned char loop)
 {
@@ -20,14 +19,14 @@ void MyRoom_PlayMotion(MyRoom *myRoom, int id, unsigned char rev, unsigned char 
         break;
     }
     if (on) {
-        Layout_ClearFlags(((char *)&myRoom->main), g_LayoutHidden);
+        Layout_ClearFlags(&myRoom->main, g_LayoutHidden);
         if (rev)
             Layout_TryPlayMotion(&myRoom->main, id, 1, loop);
         else
-            Layout_PlayMotion(((char *)&myRoom->main), id, 1, loop);
+            Layout_PlayMotion(&myRoom->main, id, 1, loop);
         Layout_Update(&myRoom->main);
     } else {
-        Layout_SetFlags(((char *)&myRoom->main), g_LayoutHidden);
+        Layout_SetFlags(&myRoom->main, g_LayoutHidden);
         if (rev)
             Layout_TryPlayMotion(&myRoom->background, id, 1, loop);
         else

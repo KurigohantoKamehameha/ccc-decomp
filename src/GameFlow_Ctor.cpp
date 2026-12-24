@@ -1,6 +1,7 @@
 #include "game/game_flow.h"
+#include "game/game_flow_funcs.h"
 
-extern "C" GameFlow *GameFlow_Ctor(GameFlow *gameFlow)
+GameFlow *GameFlow_Ctor(GameFlow *gameFlow)
 {
     gameFlow->scene = 0;
     gameFlow->phase = 0;

@@ -1,15 +1,17 @@
 #include "game/install_task.h"
-#include "game/funcs.h"
+#include "game/install_funcs.h"
+#include "game/install_task_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/task_funcs.h"
 
 extern "C" char InstallTask_vtable[];
-extern "C" void Install_Dtor(Install *, int);
 
-extern "C" void InstallTask_Dtor(InstallTask *installTask, int flag)
+void InstallTask_Dtor(InstallTask *installTask, int flag)
 {
     if (installTask) {
         installTask->vtable = InstallTask_vtable;
         Install_Dtor(&installTask->install, 2);
-        Task_Dtor(installTask, 0);
+        Task_Dtor((Task *)installTask, 0);
         if (flag & 1)
             Mem_Free(installTask);
     }

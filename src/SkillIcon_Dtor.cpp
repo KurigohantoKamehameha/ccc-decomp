@@ -1,17 +1,21 @@
-#include "game/funcs.h"
 #include "game/skill_icon.h"
+#include "game/layout_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/skill_icon_funcs.h"
+#include "game/skill_icon_state_funcs.h"
+#include "game/task_funcs.h"
 extern "C" char SkillIcon_vtable[1];
-extern "C" void SkillIconState_Dtor(void *, int);
 
-extern "C" void SkillIcon_Dtor(SkillIcon *icon, int f)
+void SkillIcon_Dtor(SkillIcon *icon, int f)
 {
     if (icon) {
         icon->vtable = (void *)SkillIcon_vtable;
-        Layout_Release(((char *)&icon->layout));
+        Layout_Release(&icon->layout);
         LayoutRes_Unload(0x22);
         SkillIconState_Dtor(((char *)&icon->state), 2);
-        Layout_Delete((int)(((char *)&icon->layout)), 2);
-        Task_Dtor(icon, 0);
+        Layout_Delete((Layout *)(int)(((char *)&icon->layout)), 2);
+        Task_Dtor((Task *)icon, 0);
         if (f & 1)
             Mem_Free(icon);
     }

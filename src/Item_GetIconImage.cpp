@@ -1,13 +1,11 @@
 #include "game/item_param.h"
+#include "game/item_funcs.h"
 
 extern "C" {
-
-extern int Item_GetIconKind(void);
-
 int Item_GetIconImage(int arg0, int arg1)
 {
     int r = -1;
-    switch (Item_GetIconKind()) {
+    switch (Item_GetIconKind(arg0, arg1)) {
     case 1:
         r = 0x1340006;
         break;

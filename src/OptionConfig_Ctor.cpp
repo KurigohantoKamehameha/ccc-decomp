@@ -1,6 +1,7 @@
 #include "game/option_config.h"
+#include "game/option_config_funcs.h"
 
-extern "C" OptionConfig *OptionConfig_Ctor(OptionConfig *config)
+OptionConfig *OptionConfig_Ctor(OptionConfig *config)
 {
     config->messageSpeed = 2;
     config->voiceEnabled = 1;

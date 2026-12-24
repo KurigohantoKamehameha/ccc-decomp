@@ -2,14 +2,14 @@
 #include "game/save.h"
 #include "game/actor_funcs.h"
 #include "game/game_flags.h"
+#include "game/chara_data_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/chara_id_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/motion_set_funcs.h"
 
 extern "C" {
 extern char s_chr_s_0003_d_mob[1], s_chr_s_0003_mob[1];
-extern void *memset(void *, int, unsigned);
-extern int sprintf(char *, const char *, ...);
-extern void CharaData_GetMotionPak(CharacterData *, int, void **, char *, int, int);
-extern void MotionSet_SetPak(void *, int, void *);
-extern int CharaId_LoadSoundBank(int);
 
 void Chara_LoadMotion(Actor *actor)
 {
@@ -26,8 +26,8 @@ void Chara_LoadMotion(Actor *actor)
         CharacterData *entry = CharaData_Find(id);
         if (entry) {
             void *motion = 0;
-            CharaData_GetMotionPak(entry, 1, &motion, path, 0, 0);
-            MotionSet_SetPak(actor->motionSet, 1, motion);
+            CharaData_GetMotionPak(entry, 1, (int *)&motion, (int)path, 0, 0);
+            MotionSet_SetPak(actor->motionSet, 1, (int)motion);
         }
     }
     if (g_GameState.flags & GAME_DUNGEON) {

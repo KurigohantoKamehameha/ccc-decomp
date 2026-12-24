@@ -1,3 +1,5 @@
+#include "game/dungeon_map_funcs.h"
+
 extern "C" {
 struct H {
     char p[0xC];

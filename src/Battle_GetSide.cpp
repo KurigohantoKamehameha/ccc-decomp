@@ -1,6 +1,5 @@
-struct Side;
-extern "C" void BattleSide_Ctor(Side *);
-extern "C" void BattleSide_Dtor(Side *, int);
+#include "game/battle_funcs.h"
+#include "game/battle_side_funcs.h"
 
 struct Side {
     int w[67];
@@ -28,8 +27,6 @@ struct Battle {
         return t;
     }
 };
-
-extern "C" Battle *Battle_Get(void);
 
 extern "C" Side Battle_GetSide(int i)
 {

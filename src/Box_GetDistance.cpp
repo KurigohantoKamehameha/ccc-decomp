@@ -1,10 +1,10 @@
 #include "game/vec.h"
+#include "game/box_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 void Mat4_Inverse(Mat4 *, void *);
-void Vfpu_Mat4TransformVec4(Vec4 *, Mat4 *, Vec4 *);
-void *memcpy(void *, const void *, unsigned int);
-double sqrt(double);
 
 float Box_GetDistance(Vec4 *pos, Vec4 *mn, Vec4 *mx, Mat4A *obj)
 {

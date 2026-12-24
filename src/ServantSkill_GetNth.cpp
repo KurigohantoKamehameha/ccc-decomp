@@ -1,6 +1,8 @@
 #include "game/skill_set.h"
+#include "game/chara_param_funcs.h"
+#include "game/servant_skill_funcs.h"
 
-extern "C" int ServantSkill_GetNth(int requested, unsigned char variant)
+int ServantSkill_GetNth(int requested, unsigned char variant)
 {
     int result = -1;
     int character = g_Save.servantId;

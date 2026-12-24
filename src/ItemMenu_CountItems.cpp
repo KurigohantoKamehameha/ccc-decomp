@@ -1,7 +1,7 @@
-#include "game/funcs.h"
-struct ItemMenu;
+#include "game/item_funcs.h"
+#include "game/item_menu_funcs.h"
 
-extern "C" int ItemMenu_CountItems(ItemMenu *itemMenu)
+int ItemMenu_CountItems(ItemMenu *itemMenu)
 {
     return Item_CountOwnedInCategory(2);
 }

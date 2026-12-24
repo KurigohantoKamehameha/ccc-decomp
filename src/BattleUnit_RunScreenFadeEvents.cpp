@@ -1,8 +1,7 @@
 #include "game/unit_events.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" void BattleUnit_StartScreenFade(BattleUnit *, int, int, int, int, int);
-
-extern "C" int BattleUnit_RunScreenFadeEvents(BattleUnit *unit)
+int BattleUnit_RunScreenFadeEvents(BattleUnit *unit)
 {
     if (unit->events121C.size()) {
         List<UnitEvent121C>::iterator it;

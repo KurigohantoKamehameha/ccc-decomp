@@ -1,7 +1,7 @@
-extern "C" void MinimapFlags_Clear(void *, int, int, int);
+#include "game/minimap_flags_funcs.h"
 
-extern "C" void *MinimapFlags_Ctor(void *p, int b, int c, int d)
+void *MinimapFlags_Ctor(void *p, int b, int c, int d)
 {
-    MinimapFlags_Clear(p, b, c, d);
+    MinimapFlags_Clear((EnemyFlag *)p);
     return p;
 }

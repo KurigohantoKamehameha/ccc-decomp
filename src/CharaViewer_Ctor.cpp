@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/chara_viewer.h"
+#include "game/chara_viewer_funcs.h"
 
 extern "C" {
 void Task_SetPriority(void *, int);

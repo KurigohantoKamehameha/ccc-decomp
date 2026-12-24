@@ -1,6 +1,7 @@
-extern "C" int BattleMem_Lock();
+#include "game/battle_funcs.h"
+#include "game/battle_mem_funcs.h"
 
-extern "C" void Battle_LockMemory(void)
+void Battle_LockMemory(void)
 {
     BattleMem_Lock();
 }

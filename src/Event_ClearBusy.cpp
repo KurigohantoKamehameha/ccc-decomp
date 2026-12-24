@@ -1,6 +1,7 @@
 #include "game/event.h"
+#include "game/event_funcs.h"
 
-extern "C" void Event_ClearBusy(Event *s)
+void Event_ClearBusy(Event *s)
 {
     s->skip = 0;
 }

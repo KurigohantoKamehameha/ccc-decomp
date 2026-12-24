@@ -1,7 +1,7 @@
 #include "game/funcs.h"
+#include "game/install_task_funcs.h"
 
 extern "C" {
-
 extern int g_RootTask;
 extern int InstallTask_vtable;
 void Task_SetPriority(int param_1, int param_2);

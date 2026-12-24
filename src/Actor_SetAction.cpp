@@ -1,9 +1,7 @@
 #include "game/actor_funcs.h"
+#include "game/chara_funcs.h"
 
 extern "C" {
-int Chara_GetMp(Actor *);
-int Chara_SetMp(Actor *, int);
-
 void Actor_SetAction(Actor *actor, int action, int spendMp)
 {
     actor->primaryAction = action;

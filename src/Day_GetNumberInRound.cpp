@@ -1,6 +1,6 @@
-extern "C" {
+#include "game/day_funcs.h"
 
-int Day_GetIndexInRound(int);
+extern "C" {
 extern int g_Save;
 
 int Day_GetNumberInRound(int arg0)

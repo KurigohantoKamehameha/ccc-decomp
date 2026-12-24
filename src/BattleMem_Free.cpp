@@ -1,3 +1,5 @@
-extern "C" void BattleMem_Free(void *arg0)
+#include "game/battle_mem_funcs.h"
+
+void BattleMem_Free(void *arg0)
 {
 }

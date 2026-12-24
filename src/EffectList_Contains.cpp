@@ -1,3 +1,5 @@
+#include "game/effect_list_funcs.h"
+
 struct E {
     int a, b, c;
     char pad[0x170 - 12];
@@ -21,7 +23,7 @@ static inline int Ok(E *e)
     return r;
 }
 
-extern "C" int EffectList_Contains(void *g, void *p)
+int EffectList_Contains(void *g, void *p)
 {
     int i;
     if (((G *)g)->tab) {

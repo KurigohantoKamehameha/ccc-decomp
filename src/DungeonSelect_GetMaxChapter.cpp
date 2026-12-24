@@ -1,5 +1,6 @@
+#include "game/dungeon_select_funcs.h"
+
 extern "C" {
-int DungeonSelect_CountOpenFloors(...);
 int DungeonSelect_GetFloor(...);
 
 int DungeonSelect_GetMaxChapter(int param_1)

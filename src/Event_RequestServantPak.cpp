@@ -1,11 +1,11 @@
 #include "game/save.h"
 #include "game/event.h"
+#include "game/event_funcs.h"
+#include "game/event_res_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 extern char D_089BD828[1], D_089BD83C[1], D_089BD850[1], D_089BD864[1];
-void *memset(void *, int, unsigned int);
-int sprintf(char *, const char *, ...);
-void EventRes_RequestPak(void *, char *, int, int, int);
 
 void Event_RequestServantPak(Event *o, int k)
 {

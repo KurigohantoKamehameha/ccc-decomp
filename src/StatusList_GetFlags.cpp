@@ -1,8 +1,8 @@
-#include "game/funcs.h"
 #include "game/actor_funcs.h"
+#include "game/master_funcs.h"
+#include "game/skill_data_funcs.h"
+#include "game/status_list_funcs.h"
 extern "C" {
-
-int Master_GetEquipSkill(int, int, int);
 extern int g_StatusPool;
 extern int g_GameState;
 extern int g_StatusList;
@@ -36,7 +36,7 @@ int StatusList_GetFlags(int arg0, int arg1, int arg2, int arg3)
         var_s2 = 0;
         if (temp_s0 != 0) {
             do {
-                temp_v0 = SkillData_Get12(Master_GetEquipSkill(temp_s0, var_s2, 2));
+                temp_v0 = SkillData_Get12(Master_GetEquipSkill((Actor *)temp_s0, var_s2, 2));
                 switch (temp_v0) {
                     // The dead checks in this switch are needed for the match
                     if (1) {

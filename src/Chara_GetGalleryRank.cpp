@@ -1,3 +1,5 @@
+#include "game/chara_funcs.h"
+
 struct GroupFlags {
     unsigned char available;
     unsigned char enabled;
@@ -13,7 +15,7 @@ struct GalleryGroup {
 extern "C" GalleryGroup SgEntry_Get(int);
 extern "C" void SgEntry_Dtor(GalleryGroup *, int);
 
-extern "C" int Chara_GetGalleryRank(int kind)
+int Chara_GetGalleryRank(int kind)
 {
     int result = 0;
     int group = -1;

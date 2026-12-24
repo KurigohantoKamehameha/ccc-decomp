@@ -1,5 +1,9 @@
 #include "game/actor.h"
 #include "game/item_param.h"
+#include "game/chara_funcs.h"
+#include "game/equip_funcs.h"
+#include "game/master_funcs.h"
+#include "game/skill_funcs.h"
 
 struct Eq {
     char p[0xA];
@@ -7,10 +11,6 @@ struct Eq {
 };
 
 extern "C" {
-int Chara_GetKind(Actor *);
-EquipParam *Equip_Find(int, int);
-int Skill_IsInScope(int, int);
-
 int Master_GetEquipSkillAt(Actor *actor, int i, int kind)
 {
     int r[4] = {-1, -1, -1, -1};

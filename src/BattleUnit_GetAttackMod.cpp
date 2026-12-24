@@ -1,7 +1,7 @@
 extern "C" {
-
 #include "game/actor_contributions.h"
 #include "game/battle_unit.h"
+#include "game/battle_unit_funcs.h"
 
 static inline int SumForSlot(BattleUnit *actor, int slotId, int kind)
 {

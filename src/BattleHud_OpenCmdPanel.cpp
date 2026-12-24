@@ -1,11 +1,9 @@
 #include "game/battle.h"
 #include "game/layout.h"
 #include "game/battle_hud.h"
-extern "C" {
-void Layout_PlayMotion(void *, int, int, int);
-void Layout_Update(void *);
-}
-
+#include "game/battle_funcs.h"
+#include "game/battle_hud_funcs.h"
+#include "game/layout_funcs.h"
 struct BattleSideView : BattleSide {
     int Count() const
     {
@@ -17,11 +15,7 @@ struct BattleSideView : BattleSide {
     }
 };
 
-extern "C" {
-void Battle_PlayTurnVoice(Battle *);
-}
-
-extern "C" void BattleHud_OpenCmdPanel(BattleHud *hud, int kind, unsigned char restart, unsigned char skip, unsigned char on)
+void BattleHud_OpenCmdPanel(BattleHud *hud, int kind, unsigned char restart, unsigned char skip, unsigned char on)
 {
     Battle *b = Battle_Get();
     if (b) {
@@ -49,18 +43,18 @@ extern "C" void BattleHud_OpenCmdPanel(BattleHud *hud, int kind, unsigned char r
             hud->cmdPanelVisible = 0;
             break;
         case 0:
-            Layout_PlayMotion(hud, 5, restart, skip);
+            Layout_PlayMotion((Layout *)hud, 5, restart, skip);
             break;
         case 1:
-            Layout_PlayMotion(hud, 8, restart, skip);
+            Layout_PlayMotion((Layout *)hud, 8, restart, skip);
             break;
         case 2:
-            Layout_PlayMotion(hud, 2, restart, skip);
+            Layout_PlayMotion((Layout *)hud, 2, restart, skip);
             if (skip)
-                Layout_Update(hud);
+                Layout_Update((Layout *)hud);
             break;
         case 3:
-            Layout_PlayMotion(hud, 3, restart, skip);
+            Layout_PlayMotion((Layout *)hud, 3, restart, skip);
             hud->cmdPanelOpen = 1;
             break;
         }

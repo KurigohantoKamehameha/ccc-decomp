@@ -1,9 +1,10 @@
 #include "game/battle.h"
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
 
 extern "C" int g_TickResultFrames;
-extern "C" void BattleUnit_ShowTickResult(BattleUnit *);
 
-extern "C" int Battle_ShowTickResults(Battle *battle)
+int Battle_ShowTickResults(Battle *battle)
 {
     if (g_TickResultFrames == 0) {
         int index = 0;

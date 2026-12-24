@@ -1,5 +1,6 @@
-#include "game/funcs.h"
 #include "game/save.h"
+#include "game/flag_funcs.h"
+#include "game/sg_entry_funcs.h"
 
 extern "C" {
 int SgEntry_IsUnlocked(int k)

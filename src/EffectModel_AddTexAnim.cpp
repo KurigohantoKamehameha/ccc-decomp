@@ -1,10 +1,9 @@
 #include "game/effect_model.h"
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/effect_model_funcs.h"
+#include "game/heap_funcs.h"
+#include "game/model_funcs.h"
+#include "game/uv_anim_data_funcs.h"
 extern "C" char D_08A1F760[1];
-extern "C" void UvAnimData_Ctor(void *);
-extern "C" void UvAnimData_Relocate(void *);
-extern "C" void Model_SetUvAnim(void *, void *);
 
 inline void *operator new(unsigned, void *p)
 {
@@ -28,7 +27,7 @@ template <class X> struct R {
     R(X *q) : p(q) {}
 };
 
-extern "C" bool EffectModel_AddTexAnim(EffectModel *effectModel, int id, int unused, int *out, bool hi)
+bool EffectModel_AddTexAnim(EffectModel *effectModel, int id, int unused, int *out, bool hi)
 {
     R<T> ra;
     R<T> rb;
@@ -51,9 +50,9 @@ extern "C" bool EffectModel_AddTexAnim(EffectModel *effectModel, int id, int unu
     }
     if (((T *)effectModel->uvAnim) && id) {
         ((T *)effectModel->uvAnim)->data = id;
-        UvAnimData_Relocate((T *)effectModel->uvAnim);
+        UvAnimData_Relocate((UvAnimData *)((T *)effectModel->uvAnim));
         ((T *)effectModel->uvAnim)->index = 1;
-        Model_SetUvAnim(effectModel->model, ((T *)effectModel->uvAnim));
+        Model_SetUvAnim((Model *)effectModel->model, (int *)((T *)effectModel->uvAnim));
         if (out)
             *out = ((T *)effectModel->uvAnim)->index;
         return true;

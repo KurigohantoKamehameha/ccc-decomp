@@ -1,7 +1,8 @@
 extern "C" {
-
 #include "game/surface_setup.h"
 #include "game/vec.h"
+#include "game/gauge_funcs.h"
+#include "game/status_menu_funcs.h"
 
 typedef struct Panel
 {
@@ -12,8 +13,6 @@ typedef struct Panel
     } first;
     struct Control second;
 } Panel;
-
-extern void Gauge_Setup(void *, Vec2A *, Vec2A *, int, int, int, float);
 
 void StatusMenu_SetupSurfaces(Panel *panel)
 {
@@ -32,12 +31,12 @@ void StatusMenu_SetupSurfaces(Panel *panel)
     start.y = 5.0f;
     end.x = 0.0f;
     end.y = 0.0f;
-    Gauge_Setup(first, &start, &end, 0x1360028, 1, 8, 1.0f);
+    Gauge_Setup((Gauge *)first, (const Vec2W *)&start, &end, 0x1360028, 1, 8, 1.0f);
     Panel::Control *second = &panel->second;
     end.x = 86.0f;
     end.y = 5.0f;
     start.x = 0.0f;
     start.y = 0.0f;
-    Gauge_Setup(second, &end, &start, 0x1360048, 1, 8, 1.0f);
+    Gauge_Setup((Gauge *)second, (const Vec2W *)&end, &start, 0x1360048, 1, 8, 1.0f);
 }
 }

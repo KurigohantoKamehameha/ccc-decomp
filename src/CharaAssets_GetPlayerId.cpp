@@ -1,6 +1,7 @@
 #include "game/character_assets.h"
+#include "game/chara_assets_funcs.h"
 
-extern "C" int CharaAssets_GetPlayerId(CharacterAssets *assets)
+int CharaAssets_GetPlayerId(CharacterAssets *assets)
 {
     return assets->playerId;
 }

@@ -1,6 +1,7 @@
 #include "game/day_result.h"
+#include "game/day_result_funcs.h"
 
-extern "C" void DayResult_SetState(DayResult *dayResult, int p1)
+void DayResult_SetState(DayResult *dayResult, int p1)
 {
     dayResult->nextState = p1;
     dayResult->step = 0;

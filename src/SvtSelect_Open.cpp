@@ -1,10 +1,10 @@
 #include "game/svt_select.h"
+#include "game/mem_funcs.h"
+#include "game/svt_select_funcs.h"
 
 extern "C" struct SvtSelect *g_SvtSelect;
-extern "C" void *Mem_New(unsigned);
-extern "C" void SvtSelect_Ctor(struct SvtSelect *);
 
-extern "C" bool SvtSelect_Open(void)
+bool SvtSelect_Open(void)
 {
     if (!g_SvtSelect) {
         struct SvtSelect *r = 0;

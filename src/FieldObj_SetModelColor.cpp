@@ -1,4 +1,5 @@
 #include "game/field_obj.h"
+#include "game/field_obj_funcs.h"
 
 struct FU {
     unsigned f;
@@ -10,7 +11,7 @@ struct FT {
     struct FU *u;
 };
 
-extern "C" void FieldObj_SetModelColor(FieldObj *fieldObj, int v)
+void FieldObj_SetModelColor(FieldObj *fieldObj, int v)
 {
     struct FT *t = ((struct FT *)fieldObj->vars);
     if (t) {

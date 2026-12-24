@@ -1,3 +1,5 @@
+#include "game/sg_entry_funcs.h"
+
 extern "C" {
 unsigned int SgEntry_ToIndex(unsigned int param_1)
 {

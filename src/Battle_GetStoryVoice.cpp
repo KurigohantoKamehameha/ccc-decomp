@@ -1,4 +1,5 @@
 #include "game/battle.h"
+#include "game/battle_funcs.h"
 
 struct In {
     char pad0[0x1B90];
@@ -29,7 +30,7 @@ struct Ls {
     }
 };
 
-extern "C" int Battle_GetStoryVoice(Battle *battle)
+int Battle_GetStoryVoice(Battle *battle)
 {
     int k[2], w[2];
     int r = -1;

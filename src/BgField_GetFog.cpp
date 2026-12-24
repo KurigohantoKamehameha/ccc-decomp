@@ -1,9 +1,9 @@
 #include "game/bg_field.h"
-extern "C" BgField *BgField_Get();
+#include "game/bg_field_funcs.h"
 
-extern "C" void *BgField_GetFog(void)
+void *BgField_GetFog(void)
 {
-    BgField *p = BgField_Get();
+    BgField *p = (BgField *)BgField_Get();
     if (!p)
         return 0;
     return ((char *)&p->fogEnabled);

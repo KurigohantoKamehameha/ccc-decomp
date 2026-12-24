@@ -1,6 +1,7 @@
 #include "game/skill_icon.h"
+#include "game/skill_icon_funcs.h"
 
-extern "C" void SkillIcon_RequestFromFrame(SkillIcon *icon)
+void SkillIcon_RequestFromFrame(SkillIcon *icon)
 {
     icon->flags |= 2;
 }

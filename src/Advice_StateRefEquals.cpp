@@ -1,4 +1,5 @@
-struct MethodPtr;
+#include "game/advice_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

@@ -1,13 +1,11 @@
 #include "game/effect.h"
+#include "game/effect_funcs.h"
+#include "game/effect_handle_funcs.h"
+#include "game/effect_ref_funcs.h"
 
-extern "C" int EffectRef_Clear();
-extern "C" int Effect_ResetTransform(Effect *);
-extern "C" int Effect_ClearTracks(Effect *);
-extern "C" int EffectHandle_New();
-
-extern "C" int Effect_Init(Effect *p0)
+int Effect_Init(Effect *p0)
 {
-    EffectRef_Clear();
+    EffectRef_Clear(p0);
     Effect_ResetTransform(p0);
     Effect_ClearTracks(p0);
     int r3 = EffectHandle_New();

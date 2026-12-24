@@ -1,6 +1,7 @@
 #include "game/gallery_tex_list.h"
+#include "game/gallery_tex_list_funcs.h"
 
-extern "C" void GalleryTexList_Add(GalleryTexList *list, int textures, unsigned char flags)
+void GalleryTexList_Add(GalleryTexList *list, int textures, unsigned char flags)
 {
     unsigned n = list->count;
     if (n < 4) {

@@ -1,5 +1,6 @@
-#include "game/funcs.h"
 #include "game/vec.h"
+#include "game/mem_funcs.h"
+#include "game/trail_strip_funcs.h"
 
 inline void *operator new(unsigned n)
 {
@@ -15,8 +16,6 @@ struct T {
     T() {}
 };
 
-extern "C" void TrailStrip_AddPoint(T *, Vec3WA *);
-
 extern "C" T *TrailStrip_Create(float a, T *t, Vec3WA *src, int c, int d)
 {
     int i;
@@ -29,6 +28,6 @@ extern "C" T *TrailStrip_Create(float a, T *t, Vec3WA *src, int c, int d)
     t->width = a;
     t->index = 0;
     t->count = 0;
-    TrailStrip_AddPoint(t, src);
+    TrailStrip_AddPoint((TrailStrip *)t, (const Vec3W *)src);
     return t;
 }

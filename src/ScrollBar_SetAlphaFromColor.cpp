@@ -1,5 +1,6 @@
 #include "game/scroll_bar.h"
 #include "game/types.h"
+#include "game/scroll_bar_funcs.h"
 
 extern "C" {
 typedef union UC {

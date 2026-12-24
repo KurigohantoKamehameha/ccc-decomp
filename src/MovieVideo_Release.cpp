@@ -1,8 +1,8 @@
 #include "game/movie_video.h"
+#include "game/heap_funcs.h"
+#include "game/movie_video_funcs.h"
 
 extern "C" {
-void *Heap_Get(int);
-void Heap_FreeOrFail(void *, void *);
 int sceKernelDeleteSema(int);
 int sceKernelDeleteEventFlag(int);
 }
@@ -23,7 +23,7 @@ inline void *&At(void **t, int off)
     return *(void **)((char *)t + off);
 }
 
-extern "C" int MovieVideo_Release(MovieVideo *movieVideo)
+int MovieVideo_Release(MovieVideo *movieVideo)
 {
     int i, off;
     sceKernelDeleteSema(movieVideo->sema);

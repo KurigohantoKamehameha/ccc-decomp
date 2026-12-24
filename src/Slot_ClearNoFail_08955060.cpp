@@ -1,8 +1,10 @@
+#include "game/emitter_pool_funcs.h"
+#include "game/slot_funcs.h"
+#include "game/vfpu_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-int EmitterPool_Free(short);
-int sceVfpuMemset(void *, int, int);
 
 void Slot_ClearNoFail_08955060(void *arg0)
 {
@@ -22,7 +24,7 @@ void Slot_ClearNoFail_08955060(void *arg0)
         var_s2 += 1;
         var_s1 = (void *)((signed char *)var_s1 + 2);
     } while (var_s2 < 0x20);
-    sceVfpuMemset(((void *)((signed char *)arg0 + 8)), -1, 0x40);
+    sceVfpuMemset((unsigned char *)(void *)((signed char *)arg0 + 8), -1, 0x40);
 }
 
 #ifdef __cplusplus

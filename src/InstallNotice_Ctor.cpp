@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/vec.h"
+#include "game/install_notice_funcs.h"
 
 extern "C" {
 void Task_SetPriority(void *, int);

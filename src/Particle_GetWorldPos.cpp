@@ -2,6 +2,9 @@
 #include "game/protos.h"
 #include "game/vec.h"
 #include "game/particle.h"
+#include "game/mat4_funcs.h"
+#include "game/particle_funcs.h"
+#include "game/key_anim_funcs.h"
 
 extern "C" {
 typedef struct P {
@@ -10,20 +13,16 @@ typedef struct P {
     short flags;
 } P;
 
-int KeyAnim_IsFlag4(void *);
-void Mat4_RotateYXZ(Mat4 *, Mat4 *, float, float, float);
-void Mat4_TransformDir(Vec3 *, void *, Mat4 *);
 P *EffectContext_GetEffect(void);
-void Mat4_TransformPoint(Vec3 *, Vec3 *, void *);
 
 void Particle_GetWorldPos(Particle *o, Vec3 *out)
 {
-    int on = KeyAnim_IsFlag4(o->offsetAnim);
+    int on = KeyAnim_IsFlag4((KeyAnim *)o->offsetAnim);
     short f;
     if (on) {
         Mat4 m;
         Mat4_RotateYXZ(&m, &m, o->rotation.x, o->rotation.y, o->rotation.z);
-        Mat4_TransformDir(out, ((char *)&o->offset), &m);
+        Mat4_TransformDir((float *)out, (const float *)&o->offset, (const float *)&m);
         Vfpu_Vec3Add(out, out, &o->position);
     } else {
         *out = o->position;
@@ -33,6 +32,6 @@ void Particle_GetWorldPos(Particle *o, Vec3 *out)
     if ((f & 1) || (f & 2) || (f & 4) || (f & 0x20))
         on = 1;
     if (on)
-        Mat4_TransformPoint(out, out, EffectContext_GetEffect()->d);
+        Mat4_TransformPoint((float *)out, (const float *)out, (const float *)(EffectContext_GetEffect()->d));
 }
 }

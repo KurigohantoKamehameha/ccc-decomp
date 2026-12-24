@@ -1,5 +1,14 @@
 #include "game/layout.h"
 #include "game/sg.h"
+#include "game/file_funcs.h"
+#include "game/file_ref_funcs.h"
+#include "game/int_ring_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/scroll_bar_funcs.h"
+#include "game/sg_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 struct Res {
     int general, generalSize, records, recordsSize, extra, extraSize;
@@ -10,14 +19,6 @@ struct Res {
 extern "C" {
 extern Res g_SgFiles;
 extern const char Sg_ReleasePack_method[1];
-void ScrollBar_Release(void *);
-void IntRing_Clear(void *);
-void Layout_Release(Layout *);
-void File_Free(int);
-void FileRef_Free(void *);
-void TexBank_Free(int);
-void ResTable_Remove(int);
-void LayoutRes_Unload(int);
 void Sg_SetState(void *, const char *, int);
 
 void Sg_Unload(Sg *sg)
@@ -30,8 +31,8 @@ void Sg_Unload(Sg *sg)
     Layout_Release(&sg->layout110);
     Layout_Release(&sg->layoutB0);
     Layout_Release(&sg->layout);
-    File_Free(g_SgFiles.records);
-    FileRef_Free(&g_SgFiles);
+    File_Free((void *)g_SgFiles.records);
+    FileRef_Free((FileRef *)&g_SgFiles);
     g_SgFiles.general = 0;
     g_SgFiles.generalSize = 0;
     g_SgFiles.records = 0;

@@ -1,8 +1,8 @@
 #include "game/unit_events.h"
+#include "game/battle_unit_funcs.h"
+#include "game/libc_funcs.h"
 
-extern "C" char *strcpy(char *, const char *);
-
-extern "C" void BattleUnit_QueueText(BattleUnit *owner, int index, const char *text, int value, int extra)
+void BattleUnit_QueueText(BattleUnit *owner, int index, const char *text, int value, int extra)
 {
     if (index < 0) {
         return;

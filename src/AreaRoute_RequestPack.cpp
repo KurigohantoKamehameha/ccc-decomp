@@ -1,10 +1,11 @@
 #include "game/area_route.h"
+#include "game/area_route_funcs.h"
+#include "game/load_screen_funcs.h"
+#include "game/pak_funcs.h"
 
 extern "C" char D_089BB9D8[1];
-extern "C" void LoadScreen_SetMode(int);
-extern "C" void Pak_Request(const char *, int, int, int, int);
 
-extern "C" void AreaRoute_RequestPack(AreaRoute *areaRoute)
+void AreaRoute_RequestPack(AreaRoute *areaRoute)
 {
     areaRoute->state = 0;
     areaRoute->step = 10;

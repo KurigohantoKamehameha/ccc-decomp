@@ -1,18 +1,16 @@
-#include "game/funcs.h"
 #include "game/save.h"
+#include "game/chara_param_funcs.h"
+#include "game/save_funcs.h"
+#include "game/servant_param_funcs.h"
 
 extern "C" {
-extern void *CharaParam_FindIndex(int);
-extern void Save_RecalcParams(int);
-extern void Save_FillServantHpMp(void);
-
 void Save_SetServant(int id)
 {
     Save *s = &g_Save;
     s->servantId = id;
     s->chosenServantId = id;
-    void *p = CharaParam_FindIndex(id);
-    ServantParam_Copy(s->servantParam, p, s->servantLevel);
+    void *p = (void *)CharaParam_FindIndex(id);
+    ServantParam_Copy((ServantParam *)s->servantParam, (unsigned int)p, s->servantLevel);
     Save_RecalcParams(s->servantLevel);
     Save_FillServantHpMp();
 }

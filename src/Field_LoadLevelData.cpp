@@ -1,8 +1,12 @@
 #include "game/bg_field.h"
 #include "game/field_scene.h"
 #include "game/field_file.h"
+#include "game/mem_funcs.h"
+#include "game/area_funcs.h"
+#include "game/file_funcs.h"
+#include "game/bg_field_funcs.h"
+#include "game/libc_funcs.h"
 extern "C" {
-
 struct LevelFile {
     int count;
     char pad04[0xC];
@@ -21,15 +25,7 @@ struct List8 {
     Item8 **arr;
 };
 
-BgField *BgField_Get(void);
 FieldScene *Field_Get(void);
-int Area_IsDungeon(int);
-int Area_UsesDungeonPaks(int);
-void *memset(void *, int, unsigned int);
-int sprintf(char *, const char *, ...);
-void *File_Load(const char *, int, int, int, int, int);
-void *Mem_NewArray(unsigned int);
-void *Mem_New(unsigned int);
 void EffectSystem_AddPack(void *, int, int);
 
 extern char D_08A1FBF8[];
@@ -52,7 +48,7 @@ inline void *operator new[](unsigned int n)
 extern "C" void Field_LoadLevelData(void)
 {
     char buf[0x100];
-    BgField *bg = BgField_Get();
+    BgField *bg = (BgField *)BgField_Get();
     if (!bg)
         return;
     int lvl = Field_Get()->areaId;

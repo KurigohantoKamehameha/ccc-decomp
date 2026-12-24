@@ -1,4 +1,6 @@
-extern "C" bool InfoMatrix_GetNameImage(int a, int i, int *part, int *w)
+#include "game/info_matrix_funcs.h"
+
+bool InfoMatrix_GetNameImage(int a, int i, int *part, int *w)
 {
     if (i < 0)
         return 0;

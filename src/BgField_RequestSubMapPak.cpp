@@ -1,16 +1,12 @@
 #include "game/field_directory.h"
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/bg_field_funcs.h"
+#include "game/field_directory_funcs.h"
+#include "game/field_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/pak_funcs.h"
+#include "game/path_funcs.h"
 
 extern "C" {
-FieldDirectory *FieldDirectory_Ctor(FieldDirectory *d);
-int FieldDirectory_Find(int path, FieldDirectory *d);
-void FieldDirectory_Dtor(FieldDirectory *d, int a);
-
-void Field_MakeSubMapPakName(FieldMapPack *o, int path, char *out, int a, int b);
-void *memset(void *p, int c, unsigned int n);
-void *memcpy(void *d, const void *s, unsigned int n);
-
 void BgField_RequestSubMapPak(FieldMapPack *fieldMapPack, int path, int a, int b)
 {
     FieldDirectory d;

@@ -1,6 +1,6 @@
-struct SaveConfig;
-extern "C" {
+#include "game/save_config_funcs.h"
 
+extern "C" {
 typedef struct P P;
 
 struct P {

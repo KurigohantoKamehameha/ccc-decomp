@@ -1,3 +1,5 @@
+#include "game/event_actor_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

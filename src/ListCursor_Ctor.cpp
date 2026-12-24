@@ -1,7 +1,7 @@
-extern "C" void ListCursor_Reset(void *, int, int, int);
+#include "game/list_cursor_funcs.h"
 
-extern "C" void *ListCursor_Ctor(void *cursor, int b, int c, int d)
+void *ListCursor_Ctor(void *cursor, int b, int c, int d)
 {
-    ListCursor_Reset(cursor, b, c, d);
+    ListCursor_Reset((ListCursor *)cursor);
     return cursor;
 }

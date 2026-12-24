@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/vec.h"
+#include "game/logo_funcs.h"
 
 extern "C" {
 typedef struct Surface

@@ -1,5 +1,6 @@
-#include "game/funcs.h"
 #include "game/menu_groups.h"
+#include "game/flag_funcs.h"
+#include "game/info_matrix_ex_funcs.h"
 
 extern "C" {
 int InfoMatrixEx_SelectAvailableGroup(MenuGroups *groups, int id, int index)

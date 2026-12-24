@@ -1,5 +1,6 @@
-struct OptionMenu;
-struct SaveConfig;
+#include "game/option_menu_funcs.h"
+#include "game/sound_funcs.h"
+
 struct S1 {
     char pad0[0x8];
     int bgmVolume;
@@ -7,13 +8,11 @@ struct S1 {
 };
 
 extern "C" int g_Sound;
-extern "C" int Sound_SetBgmLevel(int, int);
-extern "C" int Sound_SetVoiceLevel(int, int);
 
-extern "C" void OptionMenu_ApplyVolume(OptionMenu *optionMenu, SaveConfig *saveConfig)
+void OptionMenu_ApplyVolume(OptionMenu *optionMenu, SaveConfig *saveConfig)
 {
     int p0 = (int)optionMenu;
     S1 *p1 = (S1 *)saveConfig;
-    Sound_SetBgmLevel(g_Sound, ((p1->bgmVolume & 0xFF) & 0xFF));
-    Sound_SetVoiceLevel(g_Sound, ((p1->voiceVolume & 0xFF) & 0xFF));
+    Sound_SetBgmLevel((Sound *)g_Sound, ((p1->bgmVolume & 0xFF) & 0xFF));
+    Sound_SetVoiceLevel((Sound *)g_Sound, ((p1->voiceVolume & 0xFF) & 0xFF));
 }

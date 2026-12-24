@@ -1,5 +1,7 @@
-#include "game/funcs.h"
 #include "game/shop.h"
+#include "game/flag_funcs.h"
+#include "game/shop_funcs.h"
+#include "game/sound_funcs.h"
 
 extern "C" {
 extern void *g_Sound;
@@ -35,7 +37,7 @@ void Shop_PlayCategoryVoice(Shop *shop)
     }
     if (id >= 0) {
         int z = 0;
-        Sound_PlayVoice(g_Sound, (char *)id, 1, z, 0, 0x7F);
+        Sound_PlayVoice((SoundView *)g_Sound, (int)((char *)id), 1, z, 0, 0x7F);
     }
 }
 }

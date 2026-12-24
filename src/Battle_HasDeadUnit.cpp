@@ -1,4 +1,5 @@
 #include "game/battle.h"
+#include "game/battle_funcs.h"
 
 struct U {
     char p[0x1364];
@@ -12,7 +13,7 @@ inline U *Get(U **v, int i)
     return v[i];
 }
 
-extern "C" int Battle_HasDeadUnit(Battle *battle)
+int Battle_HasDeadUnit(Battle *battle)
 {
     int r = 0;
     for (int i = 0; i < 4; i++) {

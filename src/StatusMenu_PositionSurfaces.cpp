@@ -1,5 +1,6 @@
 #include "game/vec.h"
 #include "game/layout.h"
+#include "game/selection_parts.h"
 
 extern "C" {
 struct __attribute__((aligned(16))) V : Vec2WA {
@@ -44,7 +45,6 @@ extern const char *g_StatusMenuPositionSurfacesShar32x3200Part, *g_StatusMenuPos
     *g_StatusMenuPositionSurfacesSharCsr00Part;
 extern int g_SurfaceHidden;
 extern float g_LayoutTextOffsetY;
-int Layout_FindPart(Layout *, const char *);
 void Layout_GetPartPos(Layout *, int, V *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
 void Layout_ShowPartNamed(Layout *, const char *, int);
@@ -84,7 +84,7 @@ void StatusMenu_PositionSurfaces(S *statusMenu)
 {
     Layout *l = (Layout *)statusMenu->lay;
     V a;
-    Layout_GetPartPos(l, Layout_FindPart(l, g_StatusMenuPositionSurfacesShar32x3200Part), &a);
+    Layout_GetPartPos(l, Layout_FindPart(l, (int)g_StatusMenuPositionSurfacesShar32x3200Part), &a);
     Color c = Layout_GetPartColorNamed(l, g_StatusMenuPositionSurfacesShar32x3200Part);
     for (int i = 0; i < 10; i++)
         Alpha(&statusMenu->a[i], c.word);
@@ -94,10 +94,10 @@ void StatusMenu_PositionSurfaces(S *statusMenu)
     p.x = a.x + 36.0f + g_LayoutTextOffsetY;
     p.y = a.y + 129.0f;
     V q;
-    Layout_GetPartPos(l, Layout_FindPart(l, g_StatusMenuPositionSurfacesStBg01Part), &q);
+    Layout_GetPartPos(l, Layout_FindPart(l, (int)g_StatusMenuPositionSurfacesStBg01Part), &q);
     bool last = statusMenu->row == 5;
     V r;
-    Layout_GetPartPos(l, Layout_FindPart(l, g_StatusMenuPositionSurfacesSharCsr00Part), &r);
+    Layout_GetPartPos(l, Layout_FindPart(l, (int)g_StatusMenuPositionSurfacesSharCsr00Part), &r);
     if (!last) {
         Vec2WA off;
         float x = statusMenu->column, y = statusMenu->row;

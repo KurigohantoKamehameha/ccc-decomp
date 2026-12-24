@@ -1,5 +1,8 @@
 #include "game/vec.h"
 #include "game/camera.h"
+#include "game/camera_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 typedef struct __attribute__((aligned(16))) Mat4V
@@ -7,11 +10,7 @@ typedef struct __attribute__((aligned(16))) Mat4V
     Vec4A r0, r1, r2, r3;
 } Mat4V;
 
-extern void Vfpu_Vec4Sub(Vec4A *, Vec4A *, Vec4A *);
-extern void Vfpu_Vec4Normalize3(Vec4A *, Vec4A *);
-extern void Vfpu_Vec4Cross(Vec4A *, Vec4A *, Vec4A *);
 extern void Mat4_Inverse(Mat4V *, Mat4V *);
-extern void *memcpy(void *, const void *, unsigned int);
 
 static inline Vec4A vsub(Vec4A *a, Vec4A *b)
 {

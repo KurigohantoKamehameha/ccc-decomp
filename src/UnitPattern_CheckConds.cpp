@@ -1,7 +1,7 @@
-struct BattleUnit;
-extern "C" {
-unsigned int BattleUnit_CheckPatternCond(unsigned int *param_1, unsigned int param_2, unsigned int param_3);
+#include "game/battle_unit_funcs.h"
+#include "game/unit_pattern_funcs.h"
 
+extern "C" {
 unsigned int UnitPattern_CheckConds(BattleUnit *unit, unsigned int cond1, int param_3, unsigned int cond2, int param_5, unsigned int type, unsigned int value1, unsigned int value2, unsigned int uStackX_0)
 {
     int iVar1;
@@ -9,9 +9,9 @@ unsigned int UnitPattern_CheckConds(BattleUnit *unit, unsigned int cond1, int pa
     int iVar3;
     unsigned int uVar4;
 
-    iVar1 = BattleUnit_CheckPatternCond((unsigned int *)unit, cond1, value1);
-    iVar2 = BattleUnit_CheckPatternCond((unsigned int *)unit, cond2, value2);
-    iVar3 = BattleUnit_CheckPatternCond((unsigned int *)unit, type, uStackX_0);
+    iVar1 = BattleUnit_CheckPatternCond((BattleUnitView *)((unsigned int *)unit), cond1, value1);
+    iVar2 = BattleUnit_CheckPatternCond((BattleUnitView *)((unsigned int *)unit), cond2, value2);
+    iVar3 = BattleUnit_CheckPatternCond((BattleUnitView *)((unsigned int *)unit), type, uStackX_0);
     uVar4 = 0;
     if (param_3 == 0) {
         if (iVar1 != 0 || iVar2 != 0) {

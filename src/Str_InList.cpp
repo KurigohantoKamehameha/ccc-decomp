@@ -1,6 +1,7 @@
-extern "C" int strcmp(const char *, const char *);
+#include "game/libc_funcs.h"
+#include "game/str_funcs.h"
 
-extern "C" int Str_InList(const char *s, const char **tab, int n)
+int Str_InList(const char *s, const char **tab, int n)
 {
     int i;
     for (i = 0; i < n; i++) {

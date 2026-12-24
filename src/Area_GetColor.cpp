@@ -1,3 +1,5 @@
+#include "game/area_funcs.h"
+
 extern "C" {
 unsigned int Area_GetColor(int id)
 {

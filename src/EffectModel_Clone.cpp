@@ -1,17 +1,17 @@
 #include "game/effect_model.h"
 #include "game/vec.h"
+#include "game/effect_heap_funcs.h"
+#include "game/effect_model_funcs.h"
+#include "game/heap_funcs.h"
+#include "game/model_funcs.h"
+#include "game/motion_funcs.h"
+#include "game/uv_anim_data_funcs.h"
 
 struct Mat4V {
     Vec4 v[4];
 };
 
 extern "C" {
-void *EffectHeap_New(int);
-void *Heap_Get(int);
-void *Heap_NewOrFail(void *, int, int, int, const char *, int);
-void *Model_Ctor(void *);
-void *Motion_Ctor(void *);
-void *UvAnimData_Ctor(void *);
 int sceKernelDcacheWritebackRange(const void *, unsigned);
 extern const char D_08A1F760[1];
 }
@@ -38,7 +38,7 @@ struct Anim {
     int index;
     int p[2];
 
-    Anim() { Motion_Ctor(this); }
+    Anim() { Motion_Ctor((Motion *)this); }
 };
 
 struct Mot {
@@ -49,12 +49,6 @@ struct Mot {
 
     Mot() { UvAnimData_Ctor(this); }
 };
-
-extern "C" {
-void Model_InitFrom(Model *, Model *, unsigned, unsigned char);
-int EffectModel_StartMotion(EffectModel *, int);
-int Model_SetUvAnim(Model *, Mot *);
-}
 
 inline void *operator new(unsigned, void *p)
 {
@@ -70,7 +64,7 @@ template <class T> inline T *New(int tag)
     return r;
 }
 
-extern "C" EffectModel *EffectModel_Clone(EffectModel *src)
+EffectModel *EffectModel_Clone(EffectModel *src)
 {
     EffectModel *h = (EffectModel *)EffectHeap_New(0x14);
     Model *base = ((Model *)src->model);
@@ -94,7 +88,7 @@ extern "C" EffectModel *EffectModel_Clone(EffectModel *src)
         a->data = ((Mot *)src->uvAnim)->data;
         a->index = ((Mot *)src->uvAnim)->index;
         h->uvAnim = (void *)a;
-        Model_SetUvAnim(((Model *)h->model), ((Mot *)src->uvAnim));
+        Model_SetUvAnim(((Model *)h->model), (int *)((Mot *)src->uvAnim));
     } else
         h->uvAnim = (void *)0;
     return h;

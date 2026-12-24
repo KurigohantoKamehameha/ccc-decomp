@@ -1,8 +1,7 @@
-struct Model;
-extern "C" {
-void *Heap_Get(int);
-void Heap_FreeOrFail(void *, void *);
+#include "game/heap_funcs.h"
+#include "game/model_funcs.h"
 
+extern "C" {
 void Model_FreeMemory(Model *unused, void *p)
 {
     if (p)

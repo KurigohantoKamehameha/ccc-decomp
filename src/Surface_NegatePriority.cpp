@@ -1,8 +1,7 @@
 #include "game/panel_surface.h"
+#include "game/surface_funcs.h"
 
-extern "C" int Surface_FlipPriority(Surface *, int, int);
-
-extern "C" void Surface_NegatePriority(Surface *surface)
+void Surface_NegatePriority(Surface *surface)
 {
     if (!((surface->priority < 14) != 0)) {
         Surface_FlipPriority(surface, (surface->priority + 1), (surface->priority < 14));

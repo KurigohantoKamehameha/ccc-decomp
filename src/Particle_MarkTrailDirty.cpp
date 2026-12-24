@@ -1,9 +1,8 @@
 #include "game/particle.h"
-struct Emitter;
+#include "game/particle_funcs.h"
+#include "game/trail_funcs.h"
 
-extern "C" void Trail_MarkDirty(void *);
-
-extern "C" void Particle_MarkTrailDirty(Particle *s, Emitter *emitter)
+void Particle_MarkTrailDirty(Particle *s, Emitter *emitter)
 {
-    Trail_MarkDirty(s->model);
+    Trail_MarkDirty((Trail *)s->model);
 }

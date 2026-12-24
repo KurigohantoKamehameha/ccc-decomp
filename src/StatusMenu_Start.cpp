@@ -1,7 +1,8 @@
-extern "C" int g_StatusMenu;
-extern "C" int StatusMenu_SetParam(void *, void *);
+#include "game/status_menu_funcs.h"
 
-extern "C" void StatusMenu_Start(void)
+extern "C" int g_StatusMenu;
+
+void StatusMenu_Start(void)
 {
     unsigned char l0;
     if (g_StatusMenu != 0) {

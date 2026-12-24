@@ -1,5 +1,6 @@
-#include "game/funcs.h"
-struct BattleUnit;
+#include "game/battle_prop_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/mem_funcs.h"
 
 struct Data {
     char bytes[16];
@@ -13,11 +14,6 @@ struct State {
     Data *data;
 };
 
-extern "C" void BattleProp_Ctor(Data *data);
-extern "C" int BattleProp_LoadModel(Data *data, int first, float speed);
-extern "C" int BattleProp_LoadMotions(Data *data, int second);
-extern "C" void BattleUnit_DeleteProp(State *state);
-
 inline void *Data::operator new(unsigned int size) throw()
 {
     return Mem_New(size);
@@ -25,10 +21,10 @@ inline void *Data::operator new(unsigned int size) throw()
 
 inline Data::Data()
 {
-    BattleProp_Ctor(this);
+    BattleProp_Ctor((BattleProp *)this);
 }
 
-extern "C" int BattleUnit_LoadProp(BattleUnit *state, int first, int second, float speed)
+int BattleUnit_LoadProp(BattleUnit *state, int first, int second, float speed)
 {
     if (!(first | second)) {
         return 0;
@@ -39,12 +35,12 @@ extern "C" int BattleUnit_LoadProp(BattleUnit *state, int first, int second, flo
     if (!data) {
         return 0;
     }
-    if (!BattleProp_LoadModel(data, first, speed)) {
-        BattleUnit_DeleteProp((State *)state);
+    if (!BattleProp_LoadModel((BattleProp *)data, first, speed)) {
+        BattleUnit_DeleteProp((BattleUnit *)((State *)state));
         return 0;
     }
-    if (second && !BattleProp_LoadMotions(((State *)state)->data, second)) {
-        BattleUnit_DeleteProp((State *)state);
+    if (second && !BattleProp_LoadMotions((BattleProp *)(((State *)state)->data), second)) {
+        BattleUnit_DeleteProp((BattleUnit *)((State *)state));
         return 0;
     }
     return 1;

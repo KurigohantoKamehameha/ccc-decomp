@@ -1,3 +1,5 @@
+#include "game/effect_type_funcs.h"
+
 extern "C" {
 int EffectType_TicksInPhase(int a, unsigned char b)
 {

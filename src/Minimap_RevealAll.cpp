@@ -1,8 +1,8 @@
-#include "game/funcs.h"
+#include "game/area_funcs.h"
+#include "game/minimap_funcs.h"
+#include "game/save_bit_funcs.h"
 
 extern "C" {
-int Area_GetSaveIndex(...);
-
 void Minimap_RevealAll(int param_1, unsigned int param_2)
 {
     int p0;

@@ -1,3 +1,5 @@
+#include "game/char_table_funcs.h"
+
 struct S1;
 struct S2;
 
@@ -9,12 +11,10 @@ struct S2 {
     int value;
 };
 
-extern "C" S2 *CharTable_GetSlot(int, int, int);
-
-extern "C" int CharTable_Set(int p0, char **p1Arg, int p2, int p3)
+int CharTable_Set(int p0, char **p1Arg, int p2, int p3)
 {
     S1 *p1 = (S1 *)p1Arg;
-    S2 *r0 = CharTable_GetSlot(p0, p2, p3);
+    S2 *r0 = (S2 *)CharTable_GetSlot((void *)p0, p2, p3);
     if (r0 == 0) {
         return 0;
     }

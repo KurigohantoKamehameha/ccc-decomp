@@ -1,20 +1,16 @@
 #include "game/pad.h"
 #include "game/mob.h"
 #include "game/trigger_get.h"
+#include "game/trigger_get_funcs.h"
+#include "game/mob_funcs.h"
 extern "C" int Pak_PendingCount(void);
-extern "C" void TriggerGet_LoadAssets(TriggerGet *);
-extern "C" void Mob_Play(Mob *, int, int, int);
 
 inline bool Idle()
 {
     return g_Pad.btn[9].pressed == 0;
 }
 
-extern "C" void Mob_Update(Mob *);
-extern "C" void Mob_UpdateParts(void *, int, int, int);
-extern "C" void TriggerGet_PlaySe(TriggerGet *);
-
-extern "C" void TriggerGet_Update(TriggerGet *triggerGet)
+void TriggerGet_Update(TriggerGet *triggerGet)
 {
     switch (triggerGet->state) {
     case 0:
@@ -47,7 +43,7 @@ extern "C" void TriggerGet_Update(TriggerGet *triggerGet)
             break;
         }
         Mob_Update(((Mob *)triggerGet->mob));
-        Mob_UpdateParts(((Mob *)triggerGet->mob)->layout, 0, 0, 0);
+        Mob_UpdateParts((MobLayout *)(((Mob *)triggerGet->mob)->layout), 0, 0, 0);
         if (triggerGet->step == 11)
             TriggerGet_PlaySe(triggerGet);
         break;

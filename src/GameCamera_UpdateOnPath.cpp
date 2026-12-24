@@ -1,14 +1,10 @@
 #include "game/vec.h"
 #include "game/game_camera.h"
 #include "game/actor_funcs.h"
-extern "C" {
-void Vfpu_Vec3Sub(Vec3A *, const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Add(Vec3A *, const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Scale(Vec3A *, const Vec3WA *, float);
-void Vfpu_Vec3Normalize(Vec3A *, const Vec3WA *);
-float Vfpu_Sqrtf(float);
-}
-
+#include "game/field_funcs.h"
+#include "game/game_camera_funcs.h"
+#include "game/segment_funcs.h"
+#include "game/vfpu_funcs.h"
 inline void Copy(Vec3WA &o, const Vec3A &r)
 {
     o.x = r.x;
@@ -50,12 +46,6 @@ inline float Len(const Vec3WA &v)
     return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
 }
 
-extern "C" {
-const Vec3 *Field_GetPoint(int, int *);
-int Segment_ClosestPoint(Vec3WA *, Vec3WA *, Vec3WA *, Vec3WA *);
-void GameCamera_ClampYaw(GameCamera *, Vec3WA *);
-}
-
 inline void operator+=(Vec3WA &a, const Vec3WA &b)
 {
     Vec3WA n;
@@ -64,7 +54,7 @@ inline void operator+=(Vec3WA &a, const Vec3WA &b)
     a = n;
 }
 
-extern "C" void GameCamera_UpdateOnPath(GameCamera *camera)
+void GameCamera_UpdateOnPath(GameCamera *camera)
 {
     Vec3WA p, d, seg[2], c, eye, at, pos;
     int count;
@@ -76,7 +66,7 @@ extern "C" void GameCamera_UpdateOnPath(GameCamera *camera)
     if (!a)
         return;
     Actor_GetPos(a, &p);
-    const Vec3 *q = Field_GetPoint(camera->pathId, &count);
+    const Vec3 *q = (const Vec3 *)Field_GetPoint(camera->pathId, (int)&count);
     if (!q)
         return;
     float best = 999999.9f;

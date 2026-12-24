@@ -1,9 +1,8 @@
 #include "game/actor_params.h"
 #include "game/actor.h"
+#include "game/chara_funcs.h"
 
 extern "C" {
-extern int Chara_GetKind(Actor *);
-
 int Chara_GetLuck(Actor *actor)
 {
     int r = -1;

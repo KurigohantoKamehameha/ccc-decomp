@@ -1,3 +1,5 @@
+#include "game/dungeon_icon_entry_funcs.h"
+
 struct S1 {
     int id;
     int f4;
@@ -6,7 +8,7 @@ struct S1 {
     int f10;
 };
 
-extern "C" void DungeonIconEntry_Ctor(void *p0Arg)
+void DungeonIconEntry_Ctor(void *p0Arg)
 {
     S1 *p0 = (S1 *)p0Arg;
     p0->id = -1;

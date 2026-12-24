@@ -1,6 +1,5 @@
 #include "game/chara_anim_paks.h"
-
-extern "C" void CharaAnimPaks_Delete(void *);
+#include "game/chara_anim_paks_funcs.h"
 
 struct E {
     int a, b, c;
@@ -16,7 +15,7 @@ inline E *Data(CharaAnimPaks *s)
     return 0;
 }
 
-extern "C" void CharaAnimPaks_Release(CharaAnimPaks *paks)
+void CharaAnimPaks_Release(CharaAnimPaks *paks)
 {
     if (((E *)paks->anims)) {
         delete[] Data(paks);

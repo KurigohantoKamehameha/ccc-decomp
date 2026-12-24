@@ -1,6 +1,6 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/vec.h"
+#include "game/lens_flare_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 void LensFlare_GetEndPoint(Vec3 *out, const Vec3 *p)

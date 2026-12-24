@@ -1,6 +1,7 @@
 #include "game/backlog.h"
+#include "game/backlog_funcs.h"
 
-extern "C" void Backlog_ClearFlag(Backlog *s)
+void Backlog_ClearFlag(Backlog *s)
 {
     s->state = 0;
 }

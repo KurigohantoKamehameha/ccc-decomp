@@ -1,6 +1,7 @@
-#include "game/funcs.h"
+#include "game/equip_funcs.h"
+#include "game/flag_funcs.h"
 
-extern "C" int Equip_IsSlot0Locked(void)
+int Equip_IsSlot0Locked(void)
 {
     int result = Flag_Get(0x3B);
     if (result == 0) {

@@ -1,13 +1,11 @@
 #include "game/actor_funcs.h"
 #include "game/rng.h"
 #include "game/tex_ref.h"
+#include "game/blink_funcs.h"
+#include "game/model_funcs.h"
 
 extern "C" {
 extern const char s_eye[1];
-int Blink_GetRandomWait(Actor *);
-int Blink_ShouldRepeat(Actor *);
-void Model_ReplaceTexture(Model *, const char *, TexRef *);
-void Model_RestoreTexture(Model *, const char *);
 
 inline TexRef *GetBlinkTexture(Actor *actor, int index)
 {
@@ -70,14 +68,14 @@ void Actor_BlinkTexture(Actor *actor)
             break;
         }
         if (shape == 1 || shape == 2) {
-            Model_ReplaceTexture(&actor->model, s_eye, GetBlinkTexture(actor, shape != 1));
+            Model_ReplaceTexture(&actor->model, (char *)s_eye, GetBlinkTexture(actor, shape != 1));
             Actor_UpdateHiShape(actor, 0);
         } else {
             if (actor->eyeTextures.current >= 0 && actor->eyeTextures.current < actor->eyeTextures.count)
                 Model_ReplaceTexture(
-                    &actor->model, s_eye, &((TexRef *)actor->eyeTextures.textures)[actor->eyeTextures.current]);
+                    &actor->model, (char *)s_eye, &((TexRef *)actor->eyeTextures.textures)[actor->eyeTextures.current]);
             else
-                Model_RestoreTexture(&actor->model, s_eye);
+                Model_RestoreTexture(&actor->model, (char *)s_eye);
             Actor_UpdateHiShape(actor, 1);
         }
         actor->hiShape = shape;

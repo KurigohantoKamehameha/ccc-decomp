@@ -1,7 +1,8 @@
-#include "game/funcs.h"
+#include "game/collision_data_funcs.h"
+#include "game/file_funcs.h"
 
-extern "C" void CollisionData_Free(void *p)
+void CollisionData_Free(void *p)
 {
     if (p)
-        File_Free((int)(p));
+        File_Free(p);
 }

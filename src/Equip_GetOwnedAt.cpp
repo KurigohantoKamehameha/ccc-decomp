@@ -1,4 +1,6 @@
 #include "game/save.h"
+#include "game/equip_funcs.h"
+#include "game/item_funcs.h"
 
 extern "C" {
 typedef struct Equip
@@ -7,8 +9,6 @@ typedef struct Equip
 } Equip;
 
 extern Equip *g_EquipTable;
-extern int Item_Count(void);
-extern void *Equip_GetByIndex(int);
 
 void *Equip_GetOwnedAt(int n, int *count)
 {

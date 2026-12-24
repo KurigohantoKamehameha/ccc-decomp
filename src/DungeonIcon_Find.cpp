@@ -1,3 +1,5 @@
+#include "game/dungeon_icon_entry_funcs.h"
+
 struct E {
     int id, a;
     char b[4];
@@ -8,7 +10,6 @@ struct E {
 
 extern "C" {
 extern const E g_DungeonIcons[36], g_DungeonIconsEx[4];
-void DungeonIconEntry_Ctor(E *);
 }
 
 extern "C" E DungeonIcon_Find(int id, int key, bool alt, unsigned char arg3)

@@ -1,35 +1,18 @@
 #include "game/gfx_vertex.h"
 #include "game/field_wave.h"
+#include "game/bg_field_funcs.h"
+#include "game/field_screen_funcs.h"
+#include "game/game_camera_funcs.h"
+#include "game/gfx_funcs.h"
+#include "game/psp_funcs.h"
+#include "game/vfpu_funcs.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 extern int g_FrameIndex;
 extern int g_Camera;
-FieldWave *BgField_GetWave(void);
-void sceGuDrawBufferList(int, int, int);
-void sceGuDisable(int);
-void sceGuTexFilter(int, int);
-void sceGuTexFunc(int, int);
-void sceGuScissor(int, int, int, int);
-void sceGuEnable(int);
-void sceGuTexMode(int, int, int, int);
-void sceGuClear(int);
-void sceGuSetStatus(int, int);
 char *sceGeEdramGetAddr(void);
-void sceGuTexImage(int, int, int, int, void *);
-void *sceGuGetMemory(int);
-void sceGuDrawArray(int, int, int, const void *, const void *);
-void sceGuDepthBuffer(int, int);
-void sceGuClearColor(int);
-void sceGuOffset(int, int);
-void Gfx_ResetState(void);
-int sceGuGetAllStatus(void);
-void GameCamera_ApplyViewport(int, int);
-void sceGuBlendFunc(int, int, int, int, int);
-void sceGuDepthMask(int);
-void sceGuSetAllStatus(int);
-float Vfpu_Sinf(float);
 
 static inline void Pos(TexColorVertex *v, float x, float y, float z)
 {
@@ -75,12 +58,12 @@ static inline int Back(void)
 
 void FieldScreen_DrawWave(int arg0, int arg1, int arg2, int arg3)
 {
-    FieldWave *w = BgField_GetWave();
+    FieldWave *w = (FieldWave *)BgField_GetWave();
     int st, phase, scroll;
     float cur, prev, a_step, y, base;
     if (!w->on)
         return;
-    sceGuDrawBufferList(1, 0xCC000, 0x100);
+    sceGuDrawBufferList((void *)1, (int *)0xCC000, 0x100);
     sceGuDisable(5);
     sceGuTexFilter(1, 1);
     sceGuTexFunc(0, 0);
@@ -104,17 +87,17 @@ void FieldScreen_DrawWave(int arg0, int arg1, int arg2, int arg3)
         Uv(&v[1], 480.0f, 0.0f);
         Uv(&v[2], 0.0f, 272.0f);
         Uv(&v[3], 480.0f, 272.0f);
-        sceGuDrawArray(4, 0x80019F, 4, 0, v);
+        sceGuDrawArray(4, (void *)0x80019F, 4, 0, v);
     }
     scroll = Back();
-    sceGuDrawBufferList(1, scroll, 0x200);
+    sceGuDrawBufferList((void *)1, (int *)scroll, 0x200);
     sceGuScissor(0, 0, 480, 272);
-    sceGuDepthBuffer(0x88000, 0x200);
+    sceGuDepthBuffer((void *)0x88000, 0x200);
     sceGuClearColor(0);
     sceGuOffset(0x710, 0x778);
     Gfx_ResetState();
-    st = sceGuGetAllStatus();
-    GameCamera_ApplyViewport(g_Camera, 0);
+    st = (int)sceGuGetAllStatus();
+    GameCamera_ApplyViewport((GameCamera *)g_Camera, 0);
     sceGuDisable(5);
     sceGuTexMode(1, 0, 0, 0);
     sceGuTexImage(0, 0x100, 0x100, 0x100, (void *)((unsigned int)sceGeEdramGetAddr() + 0xCC000u));
@@ -170,7 +153,7 @@ void FieldScreen_DrawWave(int arg0, int arg1, int arg2, int arg3)
         if (w->amplitude < cur)
             cur = w->amplitude;
         cur *= w->fade;
-        sceGuDrawArray(4, 0x80019F, 32, 0, v);
+        sceGuDrawArray(4, (void *)0x80019F, 32, 0, v);
         y += 32.0f;
         scroll = (int)(row * w->speed);
     }
@@ -184,11 +167,11 @@ void FieldScreen_DrawWave(int arg0, int arg1, int arg2, int arg3)
             v[i].v = 0.0f;
             v[i].color = -1;
         }
-        sceGuDrawArray(4, 0x80019F, 4, 0, v);
+        sceGuDrawArray(4, (void *)0x80019F, 4, 0, v);
         sceGuEnable(9);
     }
     sceGuDepthMask(0);
-    sceGuSetAllStatus(st);
+    sceGuSetAllStatus((void *)st);
     sceGuEnable(1);
 }
 #ifdef __cplusplus

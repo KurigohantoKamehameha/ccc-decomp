@@ -2,9 +2,9 @@
 #include "game/actor.h"
 #include "game/area_shape.h"
 #include "game/field_obj.h"
+#include "game/area_shape_funcs.h"
 
 extern "C" {
-
 struct ActorList {
     DListNode head;
     char pad0C[0x1C04];
@@ -34,7 +34,6 @@ struct FieldList {
 
 extern ActorMgr g_ActorMgr;
 extern FieldList *g_FieldObjLists[4];
-AreaShape *AreaShape_FindById(int);
 
 void AreaShape_LinkObjects(void)
 {
@@ -43,7 +42,7 @@ void AreaShape_LinkObjects(void)
         for (it = g_ActorMgr.lists[i].Begin(); it != g_ActorMgr.lists[i].End(); it = it->next) {
             Actor *a = (Actor *)it->data;
             if (a->linkId != -1) {
-                AreaShape *t = AreaShape_FindById(a->linkId);
+                AreaShape *t = (AreaShape *)AreaShape_FindById(a->linkId);
                 if (t)
                     t->owner = a;
             }
@@ -53,7 +52,7 @@ void AreaShape_LinkObjects(void)
         for (it = g_FieldObjLists[j]->list.Begin(); it != g_FieldObjLists[j]->list.End(); it = it->next) {
             FieldObj *o = (FieldObj *)it->data;
             if (o->markerId != -1) {
-                AreaShape *t = AreaShape_FindById(o->markerId);
+                AreaShape *t = (AreaShape *)AreaShape_FindById(o->markerId);
                 if (t)
                     t->fieldObj = o;
             }

@@ -1,9 +1,6 @@
-#include "game/funcs.h"
+#include "game/bg_field_funcs.h"
 
 extern "C" {
-
-unsigned int BgField_CheckWalkable(float param_1, void *param_2, float *param_3);
-
 unsigned int BgField_CheckCurrentWalkable(const void *param_1)
 {
     void *pvVar1;
@@ -18,7 +15,7 @@ unsigned int BgField_CheckCurrentWalkable(const void *param_1)
         return 0xffffffff;
     }
     uVar2 = new_var3;
-    uVar2 = BgField_CheckWalkable(uVar2, pvVar1, (float *)param_1);
+    uVar2 = BgField_CheckWalkable((BgField *)pvVar1, (Vec3 *)((float *)param_1), uVar2);
     return uVar2;
 }
 }

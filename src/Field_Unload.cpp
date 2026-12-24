@@ -1,14 +1,14 @@
-#include "game/funcs.h"
-extern "C" int FieldScene_Unload(int);
-extern "C" int BgField_ReleaseMapPak();
+#include "game/bg_field_funcs.h"
+#include "game/field_funcs.h"
+#include "game/field_scene_funcs.h"
 
-extern "C" void Field_Unload(void)
+void Field_Unload(void)
 {
     int r0 = Field_Get();
     if (r0 == 0) {
         return;
     }
-    FieldScene_Unload(r0);
+    FieldScene_Unload((FieldScene *)r0);
     BgField_ReleaseMapPak();
     return;
 }

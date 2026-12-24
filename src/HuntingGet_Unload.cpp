@@ -1,11 +1,13 @@
-#include "game/funcs.h"
-struct HuntingGet;
+#include "game/hunting_get_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/pak_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-int ResTable_Remove(int);
-int Mob_Delete(int);
 extern int D_089BC058;
 extern int D_089BC070;
 
@@ -19,7 +21,7 @@ void HuntingGet_Unload(HuntingGet *huntingGet)
     ResTable_Remove(0x23);
     temp_a0 = (*(int *)((char *)huntingGet + 0x48));
     if (temp_a0 != 0) {
-        Mob_Delete(temp_a0);
+        Mob_Delete((Mob *)temp_a0);
     }
     temp_s0 = (*(int *)((char *)huntingGet + 0x50));
     if (temp_s0 < 2) {

@@ -1,8 +1,7 @@
 #include "game/unit_events.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" void BattleUnit_SetHands(BattleUnit *, int, int, int);
-
-extern "C" int BattleUnit_RunHandEvents(BattleUnit *unit)
+int BattleUnit_RunHandEvents(BattleUnit *unit)
 {
     if (unit->handEvents.size()) {
         List<UnitHandEvent>::iterator it;

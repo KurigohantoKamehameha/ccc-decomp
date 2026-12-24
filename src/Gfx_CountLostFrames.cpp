@@ -1,7 +1,9 @@
+#include "game/gfx_funcs.h"
+
 extern "C" int g_FrameVblanks;
 extern "C" int g_LostFrames;
 
-extern "C" void Gfx_CountLostFrames(void)
+void Gfx_CountLostFrames(void)
 {
     int t = 0;
     if (g_FrameVblanks - 2)

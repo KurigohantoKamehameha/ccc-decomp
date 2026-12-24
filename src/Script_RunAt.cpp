@@ -1,8 +1,9 @@
 #include "game/script.h"
+#include "game/script_funcs.h"
 
 extern "C" int (*g_ScriptOpGroups[])(Script *);
 
-extern "C" int *Script_RunAt(Script *s, int *pc)
+int *Script_RunAt(Script *s, int *pc)
 {
     int *saved = s->pc;
     s->pc = pc;

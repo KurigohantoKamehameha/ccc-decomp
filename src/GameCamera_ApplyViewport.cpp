@@ -1,7 +1,8 @@
-#include "game/funcs.h"
 #include "game/game_camera.h"
+#include "game/camera_funcs.h"
+#include "game/game_camera_funcs.h"
 
-extern "C" void GameCamera_ApplyViewport(GameCamera *camera, int arg1)
+void GameCamera_ApplyViewport(GameCamera *camera, int arg1)
 {
-    Camera_ApplyViewport(((char *)&camera->camera));
+    Camera_ApplyViewport(&camera->camera);
 }

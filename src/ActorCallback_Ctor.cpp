@@ -1,4 +1,5 @@
 #include "game/actor_callback.h"
+#include "game/actor_callback_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {

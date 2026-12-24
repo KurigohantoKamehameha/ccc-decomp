@@ -1,17 +1,16 @@
 #include "game/vec.h"
 #include "game/particle.h"
+#include "game/mat4_funcs.h"
+#include "game/particle_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
-void Vfpu_QuatToMat4(float *, void *);
-void Mat4_TransformDir(struct Vec3 *, struct Vec3 *, float *);
-void Vfpu_Vec3Scale(struct Vec3 *, struct Vec3 *, float);
-
 void Particle_GetForceLocal(Particle *o, Vec3 *out, float s)
 {
     float m[16];
     struct Vec3 v;
-    Vfpu_QuatToMat4(m, ((char *)&o->quaternion));
-    Mat4_TransformDir(&v, &o->force, m);
+    Vfpu_QuatToMat4((Mat4 *)m, &o->quaternion);
+    Mat4_TransformDir((float *)&v, (const float *)&o->force, m);
     Vfpu_Vec3Scale(out, &v, s);
 }
 }

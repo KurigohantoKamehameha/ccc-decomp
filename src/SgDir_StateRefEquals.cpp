@@ -1,4 +1,5 @@
-struct MethodPtr;
+#include "game/sg_dir_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

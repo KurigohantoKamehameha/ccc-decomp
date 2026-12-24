@@ -1,5 +1,9 @@
 #include "game/vec.h"
 #include "game/tex_ref.h"
+#include "game/heap3_funcs.h"
+#include "game/model_funcs.h"
+#include "game/tex_ref_funcs.h"
+#include "game/vfpu_funcs.h"
 
 struct Node {
     char p0[0x20];
@@ -32,17 +36,8 @@ struct Model {
 
 extern "C" {
 extern int g_ArrayHeaderSize;
-void Model_FreeMemory(struct Model *, void *);
-void *Model_NewTaggedMemoryOrFail(struct Model *, int);
-void *Model_NewMemoryOrFail(struct Model *, int);
-void *Vfpu_Mat4Identity(void *);
-void *Heap3_NewArrayTagged(unsigned, int);
 void *func_0898854C(char *, int, int, void *(*)(void *), int);
 void *__vec_new(void *, int, int, void *(*)(void *));
-void *TexRef_Ctor(void *);
-void TexRef_SetTexture(struct TexRef *, void *);
-void Model_BuildBindPose(struct Model *);
-void Model_BuildDrawLists(struct Model *);
 }
 
 inline struct TexRef *NewPool(int m)
@@ -52,12 +47,12 @@ inline struct TexRef *NewPool(int m)
     int p = (int)Heap3_NewArrayTagged((n = m) * sizeof(struct TexRef) + g_ArrayHeaderSize, 1);
     if (p) {
         int zd = g_ArrayHeaderSize;
-        r = (struct TexRef *)func_0898854C((char *)(p + zd), n, sizeof(struct TexRef), TexRef_Ctor, 0);
+        r = (struct TexRef *)func_0898854C((char *)(p + zd), n, sizeof(struct TexRef), (void *(*)(void *))TexRef_Ctor, 0);
     }
     return r;
 }
 
-extern "C" void Model_CreateInstanceData(Model *model, unsigned char tagged)
+void Model_CreateInstanceData(Model *model, unsigned char tagged)
 {
     model->tagged = tagged;
     if (model->local) {
@@ -83,7 +78,7 @@ extern "C" void Model_CreateInstanceData(Model *model, unsigned char tagged)
     if (tagged)
         model->track = NewPool(model->data->nodes);
     else
-        model->track = (struct TexRef *)__vec_new(0, model->data->nodes, sizeof(struct TexRef), TexRef_Ctor);
+        model->track = (struct TexRef *)__vec_new(0, model->data->nodes, sizeof(struct TexRef), (void *(*)(void *))TexRef_Ctor);
     if (!(model->data->flags & 4)) {
         for (int i = 0; i < model->data->nodes; i++) {
             void *t = model->data->node[i].track;

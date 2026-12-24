@@ -1,4 +1,5 @@
 #include "game/hunting_get.h"
+#include "game/hunting_get_funcs.h"
 
 extern "C" {
 int HuntingGet_GetMotion(HuntingGet *huntingGet, int k)

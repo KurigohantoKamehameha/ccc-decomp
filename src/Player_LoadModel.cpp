@@ -1,13 +1,12 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/actor_funcs.h"
 #include "game/save.h"
+#include "game/chara_funcs.h"
+#include "game/player_funcs.h"
+#include "game/var_funcs.h"
 
 extern "C" {
 extern char g_SavedPlayerPos[1];
 extern float g_SavedPlayerYaw;
-extern Actor *Chara_LoadModel(
-    void *, void *, int, int, int, int, void *, short, void *, int, int, void *, void *, void *, void *);
 
 void Player_LoadModel(int model)
 {

@@ -1,4 +1,6 @@
 #include "game/bg_field.h"
+#include "game/bg_field_funcs.h"
+#include "game/render_queue_funcs.h"
 
 extern "C" {
 typedef struct Cmd {
@@ -9,8 +11,6 @@ typedef struct Cmd {
 } Cmd;
 
 extern int *g_RenderQueue;
-void RenderQueue_Select(int);
-void RenderQueue_Flush(void);
 
 inline void Put(BgField *o)
 {

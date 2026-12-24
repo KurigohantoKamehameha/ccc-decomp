@@ -1,12 +1,13 @@
-extern "C" {
+#include "game/checkpoint_funcs.h"
+#include "game/libc_funcs.h"
 
-int memcpy(int *, void *, int *);
+extern "C" {
 extern char g_Save;
 extern int g_Checkpoint;
 extern int D_339D8;
 
 void Checkpoint_Store(void)
 {
-    memcpy(&g_Checkpoint, (&g_Save) + 0x5C, &D_339D8);
+    memcpy(&g_Checkpoint, (&g_Save) + 0x5C, (unsigned int)&D_339D8);
 }
 }

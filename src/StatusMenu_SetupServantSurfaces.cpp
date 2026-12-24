@@ -2,7 +2,9 @@ extern "C" {
 #include "game/surface_setup.h"
 #include "game/vec.h"
 #include "game/status_menu.h"
-extern void Gauge_Setup(void *, Vec2A *, Vec2A *, int, int, int, float);
+#include "game/gauge_funcs.h"
+#include "game/status_menu_funcs.h"
+#include "game/surface_funcs.h"
 
 static inline void ShowSurface(Surface *surface, int layer)
 {
@@ -38,12 +40,12 @@ void StatusMenu_SetupServantSurfaces(StatusServantPanel *panel)
     start.y = 5.0f;
     end.x = 0.0f;
     end.y = 0.0f;
-    Gauge_Setup(first, &start, &end, 0x1360027, 1, 8, 1.0f);
+    Gauge_Setup(first, (const Vec2W *)&start, &end, 0x1360027, 1, 8, 1.0f);
     Gauge *second = &panel->mpGauge;
     end.x = 86.0f;
     end.y = 5.0f;
     start.x = 0.0f;
     start.y = 0.0f;
-    Gauge_Setup(second, &end, &start, 0x136002E, 1, 8, 1.0f);
+    Gauge_Setup(second, (const Vec2W *)&end, &start, 0x136002E, 1, 8, 1.0f);
 }
 }

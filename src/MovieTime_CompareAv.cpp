@@ -1,10 +1,9 @@
 #include "game/movie_time.h"
+#include "game/movie_audio_funcs.h"
+#include "game/movie_time_funcs.h"
+#include "game/movie_video_funcs.h"
 
 extern "C" {
-int MovieAudio_GetCount(void *);
-int MovieVideo_GetCount(void *);
-int MovieAudio_GetTime(void *, int *);
-int MovieVideo_GetTime(void *, int *);
 extern int g_MovieFrameTicks;
 }
 
@@ -20,16 +19,16 @@ inline int GetRange(int d)
     return r;
 }
 
-extern "C" int MovieTime_CompareAv(MovieTime *movieTime)
+int MovieTime_CompareAv(MovieTime *movieTime)
 {
     int x, y, r;
     if (!((void *)movieTime->audio))
         r = 1;
-    else if (!MovieAudio_GetCount(((void *)movieTime->audio)) || !MovieVideo_GetCount(((void *)movieTime->video)))
+    else if (!MovieAudio_GetCount((MovieAudio *)movieTime->audio) || !MovieVideo_GetCount((MovieVideo *)movieTime->video))
         r = 1;
     else {
-        MovieAudio_GetTime(((void *)movieTime->audio), &x);
-        MovieVideo_GetTime(((void *)movieTime->video), &y);
+        MovieAudio_GetTime((MovieAudio *)movieTime->audio, &x);
+        MovieVideo_GetTime((MovieVideo *)movieTime->video, &y);
         r = GetRange(x - y);
     }
     return r;

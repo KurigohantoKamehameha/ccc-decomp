@@ -1,7 +1,8 @@
+#include "game/particle_pool_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-int ParticlePool_GetMatrix(short);
 
 int ParticlePool_GetColor(short arg0)
 {

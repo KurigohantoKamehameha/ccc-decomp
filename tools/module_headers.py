@@ -491,14 +491,14 @@ def pass_on(text, name, log):
         if code == '1293' and f:
             s = line.rfind(f[1] + '(', 0, c + 1)
             if s < 0:
-                return None
+                continue
             s += len(f[1]) + 1
             e = adopt_decls.arg_end(line, s)
             while e < len(line) and line[e] == ',':
                 e = adopt_decls.arg_end(line, e + 1)
             k = len(split(line[s:e]))
             if k >= len(own) or not own[k]:
-                return None
+                continue
             lines[i] = line[:e] + (', ' if k else '') + own[k] + line[e:]
             done = True
         elif code == '0121' and m and re.search(r'\breturn\b', line):
@@ -506,13 +506,9 @@ def pass_on(text, name, log):
             s = re.search(r'\breturn\s+', line).end()
             e = line.rfind(';')
             if r in ('void', 'float') or e < s:
-                return None
+                continue
             lines[i] = line[:s] + adopt_decls.cast(line[s:e], r) + line[e:]
             done = True
-        elif code not in ('1293', '0121'):
-            continue
-        else:
-            return None
     return '\n'.join(lines) if done else None
 
 
@@ -544,7 +540,7 @@ def adopt_text(text, name, use, where, sigs, tg):
 
 def settle(name, text, flags):
     why = ''
-    for _ in range(8):
+    for _ in range(12):
         ok, why = adopt_types.compare(name, text, flags)
         if ok or not why.startswith('compile'):
             break
@@ -585,7 +581,7 @@ def adopt_job(job):
 
 def pool(fn, jobs, chunk):
     adopt_vectors.start()
-    with ProcessPoolExecutor(12, mp_context=mp.get_context('fork'), initializer=adopt_vectors.start) as ex:
+    with ProcessPoolExecutor(int(os.environ.get('JOBS', 12)), mp_context=mp.get_context('fork'), initializer=adopt_vectors.start) as ex:
         yield from ex.map(fn, jobs, chunksize=chunk)
 
 
@@ -623,7 +619,8 @@ def main():
     if 'write' in a.steps:
         st['where'] = write(sc, st['sigs'], st['fixed'])
         print('write: %d functions in %d headers' % (len(st['where']), len(set(st['where'].values()))))
-    json.dump(st, open(STATE, 'w'))
+    if a.steps != ['adopt']:
+        json.dump(st, open(STATE, 'w'))
     if 'adopt' in a.steps:
         jobs = [(p, matches.flagset(*r[1:]), st['where'], st['sigs'], sc.tags) for p, r in sorted(sc.rows.items())
                 if readability.is_game(p, r[0]) and want(p)]

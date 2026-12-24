@@ -1,7 +1,8 @@
-extern "C" char g_SavedFieldState[];
-extern "C" int FieldSettings_Ctor(void *);
+#include "game/field_settings_funcs.h"
 
-extern "C" int FieldSettings_InitStatic(void)
+extern "C" char g_SavedFieldState[];
+
+int FieldSettings_InitStatic(void)
 {
-    return FieldSettings_Ctor(g_SavedFieldState);
+    return (int)FieldSettings_Ctor(g_SavedFieldState);
 }

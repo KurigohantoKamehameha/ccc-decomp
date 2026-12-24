@@ -1,3 +1,5 @@
+#include "game/digits_funcs.h"
+
 extern "C" {
 void Digits_Split7(int number, int *digits)
 {

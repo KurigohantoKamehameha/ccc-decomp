@@ -1,3 +1,5 @@
+#include "game/scale_keys_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

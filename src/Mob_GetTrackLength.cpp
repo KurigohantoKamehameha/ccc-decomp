@@ -1,5 +1,6 @@
 #include "game/mob.h"
 #include "game/mob_anim.h"
+#include "game/mob_funcs.h"
 
 struct S34 {
     int x;
@@ -16,7 +17,7 @@ struct P2 {
     char *b;
 };
 
-extern "C" int Mob_GetTrackLength(Mob *o, MobAnim *mobAnim, int k)
+int Mob_GetTrackLength(Mob *o, MobAnim *mobAnim, int k)
 {
     int fl = mobAnim->flags & 2;
     P2 *p = &((P2 *)mobAnim->tracks)[k];

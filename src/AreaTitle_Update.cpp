@@ -1,26 +1,23 @@
 #include "game/layout.h"
 #include "game/area_title.h"
+#include "game/area_title_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/tex_bank_funcs.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 extern const char D_089BBF88[1], D_089BBF98[1], D_089BBFAC[1], D_089BBFCC[1];
-int sprintf(char *, const char *, ...);
-int LayoutRes_Load(const char *, int, int);
-int ResTable_Add(const char *, int);
-int TexBank_Load(const char *, int, int);
-void Layout_Update(Layout *);
-void Layout_Setup(Layout *, int, int, int, int, int);
-void Layout_PlayMotion(Layout *, int, int, int);
-int Layout_IsMotionStop(Layout *);
-void AreaTitle_Close(void);
 
 void AreaTitle_Update(AreaTitle *areaTitle)
 {
     switch (areaTitle->state) {
     case 0:
         sprintf(areaTitle->name, D_089BBF88, D_089BBF98, areaTitle->index + 1);
-        if (!LayoutRes_Load(D_089BBFAC, 0x3C, 1) || !ResTable_Add(D_089BBFCC, 0x15) ||
+        if (!LayoutRes_Load(D_089BBFAC, 0x3C, (void *)1) || !ResTable_Add(D_089BBFCC, 0x15) ||
             !TexBank_Load(areaTitle->name, 0x115, 0)) {
             areaTitle->state = 2;
             break;

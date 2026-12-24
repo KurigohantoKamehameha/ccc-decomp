@@ -1,6 +1,7 @@
-extern "C" void *memset(void *, int, unsigned int);
+#include "game/libc_funcs.h"
+#include "game/palette256x16_funcs.h"
 
-extern "C" void *Palette256x16_Ctor(void *p)
+void *Palette256x16_Ctor(void *p)
 {
     memset(p, -1, 0x200);
     return p;

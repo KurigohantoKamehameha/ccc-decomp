@@ -1,4 +1,5 @@
 #include "game/layout_funcs.h"
+#include "game/layout_mob_funcs.h"
 
 extern "C" {
 LayoutColor LayoutMob_GetPartColorNamed(Mob *mob, const char *name)

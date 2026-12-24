@@ -1,6 +1,7 @@
-extern "C" int sceSsBindSoundData(int, int, int);
+#include "game/psp_funcs.h"
+#include "game/se_voice_funcs.h"
 
-extern "C" int SeVoice_BindBank(int a, int b, int c)
+int SeVoice_BindBank(int a, int b, int c)
 {
     return sceSsBindSoundData(a, b, c);
 }

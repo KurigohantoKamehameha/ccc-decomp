@@ -4,6 +4,24 @@
 #include "game/game_camera.h"
 #include "game/vec.h"
 #include "game/script.h"
+#include "game/palette_anim_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/field_asset_funcs.h"
+#include "game/area_shape_funcs.h"
+#include "game/model_funcs.h"
+#include "game/field_model_funcs.h"
+#include "game/vec3_funcs.h"
+#include "game/design_data_funcs.h"
+#include "game/box_funcs.h"
+#include "game/field_effect_funcs.h"
+#include "game/script_funcs.h"
+#include "game/trail_task_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/effect_system_funcs.h"
+#include "game/treasure_funcs.h"
+#include "game/script_op_funcs.h"
+#include "game/motion_funcs.h"
 
 struct __attribute__((aligned(16))) VA {
     float x, y, z;
@@ -84,70 +102,34 @@ extern "C" Cam g_ScriptContext;
 extern "C" GameCamera *g_Camera;
 extern "C" Script g_FieldObjScripts[1];
 extern "C" int g_FieldObjLists[1];
-extern "C" unsigned int strlen(const char *);
-extern "C" char *strcpy(char *, const char *);
-extern "C" char *strstr(const char *, const char *);
-extern "C" void *memcpy(void *, const void *, unsigned int);
 extern "C" int FieldObj_FindScriptEntry(int, const char *, int *, int *);
 extern "C" void *BgField_GetDesign(void);
-extern "C" int DesignData_GetModelCount(void *);
-extern "C" char *DesignData_GetModel(void *, int);
 extern "C" void **BgField_GetMap(void);
-extern "C" int FieldModel_AcquireInstance(void *);
 extern "C" FO *FieldObj_New(int, int, int, Vec3WA *, Vec3WA *, Vec3WA *, int, int);
 extern "C" void BgField_LoadCurrentFld(FO *, int);
 extern "C" void FieldObj_IsBarrier(FO *);
-extern "C" void *FieldAsset_GetProp(int);
 extern "C" void FieldObj_SetFlagsByName(int *, int);
 extern "C" void FieldObj_ClearFlagsByName(int *, int);
 extern "C" int FieldModel_New(int *, int, int, int, float);
-extern "C" void FieldModel_Delete(FO *);
-extern "C" void FieldModel_ReleaseInstance(FO *, int);
-extern "C" void Model_SetScale(Model *, float);
 extern "C" void Vfpu_Vec3Sub(Vec3A *, const Vec3WA *, const Vec3WA *);
 extern "C" float Vfpu_Sqrtf(float);
-extern "C" void Model_GetBoneWorldMatrix(Model *, int, Mat4A *);
-extern "C" void Model_GetBounds(Model *, Vec3 *, Vec3 *);
 extern "C" void Vfpu_Mat4Identity(Mat4A *);
 extern "C" void Vfpu_Mat4Translate(Mat4A *, Mat4A *, Vec4A *);
-extern "C" float Box_GetDistance(Vec3WA *, Vec3 *, Vec3 *, Mat4A *);
-extern "C" void Model_UpdateAnims(Model *);
-extern "C" void Model_UpdateTweens(Model *);
 extern "C" float GameCamera_GetYaw(GameCamera *);
 extern "C" Mat4A *GameCamera_GetInverseRotation(GameCamera *);
 extern "C" void sceVfpuMatrix4RotY(Mat4A *, float, Mat4A *);
-extern "C" void Model_BuildMatrix(Model *);
 extern "C" void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *);
-extern "C" Task *EffectSystem_Create(int, int);
-extern "C" void *AreaShape_FindByFieldObj(FO *);
-extern "C" Ent *Treasure_GetTable(void);
-extern "C" int Flag_GetRareTreasure(int);
-extern "C" int Flag_GetTreasure(int);
 extern "C" float sceVfpuScalarAtan2(float, float);
-extern "C" float Vec3_GetPitch(Vec3WA *);
 extern "C" float Angle_AbsDiffRad(float, float);
 extern "C" void sceVfpuMatrix4RotX(Mat4A *, float, Mat4A *);
 extern "C" void Vfpu_Mat4TransformVec4(Vec4A *, Mat4A *, Vec4A *);
 extern "C" void Vfpu_Vec4Normalize3(Vec4A *, const Vec4A *);
 extern "C" void Vfpu_Vec4Scale(Vec4A *, const Vec4A *, float);
-extern "C" float sinf(float);
-extern "C" float cosf(float);
-extern "C" void *Mem_New(int);
-extern "C" void TrailTask_Ctor(void *, Vec3WA *, int, int, float);
-extern "C" void *FieldAsset_GetModel(int);
-extern "C" int FieldModel_NewInstance(void *);
-extern "C" void FieldModel_SetPaletteAnim(void *, int, int, int, int, int, float);
-extern "C" void PaletteAnim_Update(void *);
-extern "C" void PaletteAnim_Apply(void *);
-extern "C" void PaletteAnim_Restore(void *);
 extern "C" void FieldObj_UpdateAll(void);
 extern "C" void FieldObj_UpdateManual(void);
 extern "C" void FieldObj_SetRadiusByName(int *, float);
-extern "C" void ScriptOp_FieldObjStub(FO *);
 extern "C" void FieldObj_SetTakenFlag(FO *);
 extern "C" void BgField_GetCollisionList(void);
-extern "C" int FieldAsset_GetCollision(int);
-extern "C" int FieldAsset_AddCollision(int, int, Mat4A *);
 extern "C" void FieldObj_SetDoor(int, int);
 extern "C" void FieldObj_SetSwitch(int, int);
 extern "C" int FieldObj_IsRareTreasure(FO *);
@@ -164,10 +146,7 @@ extern "C" void FieldObj_ToggleShieldLv3(int, int);
 extern "C" void FieldObj_ToggleRaniDoor(int, int);
 extern "C" void FieldObj_ToggleJinakoDoor(int, int);
 extern "C" void FieldObj_SetHiddenById(int, int);
-extern "C" Task *EffectSystem_CreateWithCallback(int, int, void (*)(void));
-extern "C" void FieldEffect_Add(void);
 extern "C" void FieldObj_SetCheckpointActive(int, int);
-extern "C" float Motion_GetLength(void *);
 extern "C" void FieldObj_ToggleShield(int, int);
 extern "C" void FieldObj_UpdateFade(FO *);
 extern "C" void FieldObj_RestoreColorAll(void);
@@ -243,7 +222,7 @@ struct Deletable {
         s->pc = q_ + ((n_ + 3) & ~3) / 4;                                                                              \
     } while (0)
 
-extern "C" int *ScriptOp_FieldObj(Script *s)
+int *ScriptOp_FieldObj(Script *s)
 {
     int *a;
     int *b;
@@ -276,16 +255,16 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
             strcpy(o->name, (char *)s->pc + 0x18);
         } else if (BgField_GetDesign()) {
             int i;
-            int n = DesignData_GetModelCount(BgField_GetDesign());
+            int n = DesignData_GetModelCount((DesignData *)BgField_GetDesign());
             for (i = 0; i < n; i++) {
-                if (strstr(DesignData_GetModel(BgField_GetDesign(), i), (char *)s->pc + 0x18))
+                if (strstr((const char *)DesignData_GetModel((DesignData *)BgField_GetDesign(), i), (char *)s->pc + 0x18))
                     break;
             }
             if (i != n) {
                 void **l = BgField_GetMap();
                 if (l && *l) {
                     o = FieldObj_New(
-                        g_FieldObjLists[*a], 0, 0, &pos, ps, &rot, 0, FieldModel_AcquireInstance(((void **)*l)[i]));
+                        g_FieldObjLists[*a], 0, 0, &pos, ps, &rot, 0, FieldModel_AcquireInstance((int *)(((void **)*l)[i])));
                     BgField_LoadCurrentFld(o, i);
                     strcpy(o->name, (char *)s->pc + 0x18);
                     FieldObj_IsBarrier(o);
@@ -329,10 +308,10 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         rot.z = p[5] * 0.017453292f;
         u1 = 0;
         u0 = 0;
-        void *e = FieldAsset_GetProp(*b);
+        void *e = (void *)FieldAsset_GetProp(*b);
         if (e) {
             FieldObj_FindScriptEntry(-1, (const char *)e + 4, &u0, &u1);
-            FO *f = FieldObj_New(g_FieldObjLists[*a], u0, u1, &pos, ps, &rot, 0, FieldModel_AcquireInstance(e));
+            FO *f = FieldObj_New(g_FieldObjLists[*a], u0, u1, &pos, ps, &rot, 0, FieldModel_AcquireInstance((int *)e));
             if (f)
                 strcpy(f->name, (const char *)e + 4);
             o = f;
@@ -374,18 +353,18 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
     }
     case 11:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        FieldModel_Delete(((FO **)g_FieldObjScripts[G->scriptId].vars)[*a]);
+        FieldModel_Delete((FieldModel *)(((FO **)g_FieldObjScripts[G->scriptId].vars)[*a]));
         break;
     case 12: {
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        int r = FieldModel_AcquireInstance(((FO **)g_FieldObjScripts[G->scriptId].vars)[*a]);
+        int r = FieldModel_AcquireInstance((int *)(((FO **)g_FieldObjScripts[G->scriptId].vars)[*a]));
         s->res = r;
         s->res2 = r;
         break;
     }
     case 13:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        FieldModel_ReleaseInstance(((FO **)g_FieldObjScripts[G->scriptId].vars)[*a], *b);
+        FieldModel_ReleaseInstance(((FO **)g_FieldObjScripts[G->scriptId].vars)[*a], (void *)*b);
         break;
     case 14: {
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
@@ -426,10 +405,10 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
             tt.y = m.m[13];
             tt.z = m.m[14];
             tt.w = 1.0f;
-            Model_GetBounds(r, &v0, &av1);
+            Model_GetBounds(r, (Vec4 *)&v0, (Vec4 *)&av1);
             Vfpu_Mat4Identity(&m);
             Vfpu_Mat4Translate(&m, &m, &tt);
-            d = Box_GetDistance(&cp, &v0, &av1, &m);
+            d = Box_GetDistance((Vec4 *)&cp, (Vec4 *)&v0, (Vec4 *)&av1, &m);
         } else {
             Vec3WA st;
             SubTo(st, G->pos, cp);
@@ -484,7 +463,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
     case 20: {
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         s->pc = Script_ReadOperand(s, s->pc, &c);
-        Task *t = EffectSystem_Create(*a << 24 | *b << 12 | *c, 1);
+        Task *t = (Task *)EffectSystem_Create(*a << 24 | *b << 12 | *c, 1);
         if (t) {
             Vec3 v;
             v.x = G->pos.x + F(0);
@@ -498,9 +477,9 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
     }
     case 21: {
         s->res2 = s->res = 0;
-        void *e = AreaShape_FindByFieldObj(G);
+        void *e = AreaShape_FindByFieldObj((FieldObj *)G);
         if (e) {
-            Ent *t = Treasure_GetTable();
+            Ent *t = (Ent *)Treasure_GetTable();
             if (t) {
                 Ent *x = t + (*(int *)(*(int *)((char *)e + 4) + 0x28) >> 16);
                 if (x->used) {
@@ -538,7 +517,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         SubTo(st, tmp, G->pos);
         tmp = st;
         yaw = sceVfpuScalarAtan2(tmp.x, tmp.z);
-        apitch = Vec3_GetPitch(&tmp);
+        apitch = Vec3_GetPitch((Vec3 *)&tmp);
         diff = Angle_AbsDiffRad(yaw, G->ry);
         lim = *aafb * 0.017453292f;
         if (lim < diff) {
@@ -675,32 +654,32 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
     }
     case 28: {
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        int r = FieldModel_NewInstance(FieldAsset_GetModel(*a));
+        int r = (int)FieldModel_NewInstance((int **)(void *)FieldAsset_GetModel(*a));
         s->res2 = s->res = r;
         break;
     }
     case 29: {
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        void *e = FieldAsset_GetModel(*a);
+        void *e = (void *)FieldAsset_GetModel(*a);
         int *p = s->pc;
-        FieldModel_SetPaletteAnim(e, p[0], p[1], p[2], p[3], p[4], ((float *)p)[5]);
+        FieldModel_SetPaletteAnim((FieldModel *)e, p[0], p[1], p[2], p[3], p[4], ((float *)p)[5]);
         s->pc += 6;
         break;
     }
     case 30:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         if (*a)
-            PaletteAnim_Update((char *)*a + 0x70);
+            PaletteAnim_Update((PaletteAnim *)((char *)*a + 0x70));
         break;
     case 31:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         if (*a)
-            PaletteAnim_Apply((char *)*a + 0x70);
+            PaletteAnim_Apply((PaletteAnim *)((char *)*a + 0x70));
         break;
     case 32:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         if (*a) {
-            PaletteAnim_Restore((char *)*a + 0x70);
+            PaletteAnim_Restore((PaletteAnim *)((char *)*a + 0x70));
         }
         break;
     case 33:
@@ -793,10 +772,10 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         break;
     case 44: {
         s->res2 = s->res = 0;
-        void *e = AreaShape_FindByFieldObj(G);
+        void *e = AreaShape_FindByFieldObj((FieldObj *)G);
         int rare = FieldObj_IsRareTreasure(G);
         if (e) {
-            Ent *t = Treasure_GetTable();
+            Ent *t = (Ent *)Treasure_GetTable();
             if (t) {
                 Ent *x = t + (*(int *)(*(int *)((char *)e + 4) + 0x28) >> 16);
                 if (x->used == 0) {
@@ -879,7 +858,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
     }
     case 54: {
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        void *e = FieldAsset_GetModel(*a);
+        void *e = (void *)FieldAsset_GetModel(*a);
         s->res2 = e ? (s->res = 1) : (s->res = 0);
         break;
     }
@@ -907,7 +886,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         int id = s->pc[2];
         FO *g = G;
         if (g) {
-            Task *t = EffectSystem_CreateWithCallback(id, 1, FieldEffect_Add);
+            Task *t = (Task *)EffectSystem_CreateWithCallback(id, 1, (unsigned char *)((void (*)())FieldEffect_Add));
             if (t) {
                 Vec3 p;
                 Vec3 r;
@@ -953,8 +932,8 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         if (f && f->vars) {
             Model *r = *f->vars;
             if (r) {
-                if (!(v < Motion_GetLength(r->motion)))
-                    v = Motion_GetLength(r->motion);
+                if (!(v < Motion_GetLength((Motion *)r->motion)))
+                    v = Motion_GetLength((Motion *)r->motion);
                 r->frame = v;
                 SetHide(r, false);
                 Model_UpdateAnims(r);
@@ -1108,7 +1087,7 @@ extern "C" int *ScriptOp_FieldObj(Script *s)
         int id = s->pc[2];
         FO *f = FieldObj_FindById(s->pc[1]);
         if (f) {
-            Task *t = EffectSystem_CreateWithCallback(id, 1, FieldEffect_Add);
+            Task *t = (Task *)EffectSystem_CreateWithCallback(id, 1, (unsigned char *)((void (*)())FieldEffect_Add));
             if (t) {
                 Vec3 p;
                 Vec3 r;

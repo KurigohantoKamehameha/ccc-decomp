@@ -1,7 +1,9 @@
+#include "game/libc_funcs.h"
+#include "game/text_funcs.h"
+
 extern "C" {
 #define false 0
 extern char s_RUBS[1];
-int strstr(...);
 
 unsigned char Text_HasRuby(char *param_1)
 {

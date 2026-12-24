@@ -1,10 +1,10 @@
 #include "game/effect.h"
+#include "game/effect_funcs.h"
+#include "game/vfpu_funcs.h"
 
-extern "C" int sceVfpuMemset(void *, int, int);
-
-extern "C" int Effect_ClearTracks(Effect *p0)
+int Effect_ClearTracks(Effect *p0)
 {
-    int r0 = sceVfpuMemset(((char *)p0 + 146), -1, 0x40);
+    int r0 = (int)sceVfpuMemset((unsigned char *)((char *)p0 + 146), -1, 0x40);
     p0->trackCount = 0;
     p0->lights = 0;
     return r0;

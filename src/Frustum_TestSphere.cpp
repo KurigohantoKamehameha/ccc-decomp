@@ -1,12 +1,11 @@
 #include "game/vec.h"
+#include "game/frustum_funcs.h"
+#include "game/geom_funcs.h"
 
 extern "C" {
 struct Plane {
     float a, b, c, d;
 };
-
-void Frustum_GetFace(struct Vec4A *, void *, int);
-int Geom_SphereVsFrustumFace(struct Vec4A *, struct Vec3 *, struct Vec4A *, struct Vec4A *, int, float);
 
 int Frustum_TestSphere(Vec3 *a0, Plane *a1, void *a2, int a3, float f0)
 {
@@ -43,8 +42,8 @@ int Frustum_TestSphere(Vec3 *a0, Plane *a1, void *a2, int a3, float f0)
         normal.x = a1[i].a;
         normal.y = a1[i].b;
         normal.z = a1[i].c;
-        Frustum_GetFace(verts, a2, i);
-        if (Geom_SphereVsFrustumFace(&hit, a0, verts, &normal, 4, f0)) {
+        Frustum_GetFace((Vec3WA *)verts, (Vec3WA *)a2, i);
+        if (Geom_SphereVsFrustumFace((Vec3Copy *)&hit, (const Vec3WA *)a0, (const Vec3WA *)verts, (Vec3WA *)&normal, f0, 4)) {
             return 3;
         }
     }

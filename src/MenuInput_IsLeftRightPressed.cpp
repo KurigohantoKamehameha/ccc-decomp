@@ -1,8 +1,6 @@
+#include "game/menu_input_funcs.h"
+
 extern "C" {
-
-int MenuInput_IsLeftPressed(int);
-int MenuInput_IsRightPressed(int);
-
 int MenuInput_IsLeftRightPressed(int arg0)
 {
     char new_var;

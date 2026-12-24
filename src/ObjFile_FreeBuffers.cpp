@@ -1,9 +1,8 @@
 #include "game/obj_file.h"
+#include "game/heap_funcs.h"
+#include "game/obj_file_funcs.h"
 
 extern "C" {
-void *Heap_Get(int);
-void Heap_FreeOrFail(void *, void *);
-
 void ObjFile_FreeBuffers(ObjFileEntry *objFileEntry)
 {
     if (!objFileEntry)

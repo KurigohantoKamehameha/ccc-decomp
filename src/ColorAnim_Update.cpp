@@ -1,4 +1,6 @@
 #include "game/value_anims.h"
+#include "game/color_anim_funcs.h"
+#include "game/key_anim_funcs.h"
 
 extern "C" {
 typedef struct Obj {
@@ -7,8 +9,6 @@ typedef struct Obj {
 } Obj;
 
 extern float g_ParticleStep;
-ColorKey *KeyAnim_Advance(Obj *, int, int, float);
-float KeyAnim_GetRatio(Obj *, int, int);
 
 static inline float Lerp(float a, float b, float t)
 {
@@ -30,12 +30,12 @@ static inline void SetColor(Obj *s, float r, float g, float b, float a)
 
 void ColorAnim_Update(void *s, int frame)
 {
-    ColorKey *k = KeyAnim_Advance((Obj *)s, frame, 0x10, g_ParticleStep);
+    ColorKey *k = (ColorKey *)KeyAnim_Advance((KeyAnim *)((Obj *)s), (void *)frame, 0x10, g_ParticleStep);
     float t;
     unsigned char r, g, b, a;
     if (!k)
         return;
-    t = KeyAnim_GetRatio((Obj *)s, frame, 0x10);
+    t = KeyAnim_GetRatio((KeyAnim *)((Obj *)s), (void *)frame, 0x10);
     if (t == 0.0f)
         return;
     ((Obj *)s)->r = (int)Lerp(k[0].r, k[1].r, t);

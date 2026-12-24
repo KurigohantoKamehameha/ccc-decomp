@@ -1,11 +1,11 @@
 #include "game/actor_funcs.h"
 #include "game/vec_ops.h"
+#include "game/field_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
-const Vec3 *Field_GetPoint(int, int *);
-float sceVfpuScalarAtan2(float, float);
 float Angle_AbsDiffRad(float, float);
-double fabs(double);
 extern const double g_PathTurnEpsilon;
 }
 
@@ -17,7 +17,7 @@ void Actor_UpdatePathFollow(Actor *actor)
     Pos3W *pt = &t, *pt2 = &t2;
     if (!(actor->followFlags & 1) || (actor->followFlags & 2))
         return;
-    const Vec3 *pts = Field_GetPoint(actor->followPath, &count);
+    const Vec3 *pts = (const Vec3 *)Field_GetPoint(actor->followPath, (int)&count);
     if (!pts)
         return;
     const Vec3 *q = &actor->followIndex[pts];

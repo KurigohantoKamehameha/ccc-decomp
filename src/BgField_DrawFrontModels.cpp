@@ -1,11 +1,10 @@
 #include "game/bg_field_model.h"
 #include "game/bg_field.h"
+#include "game/bg_field_funcs.h"
+#include "game/model_funcs.h"
+#include "game/palette_anim_funcs.h"
 
 extern "C" {
-void PaletteAnim_Apply(void *);
-void Model_DrawLists(void *);
-void PaletteAnim_Restore(void *);
-
 void BgField_DrawFrontModels(BgField *bgField)
 {
     BgFieldModel **it = (BgFieldModel **)bgField->frontModels;
@@ -16,9 +15,9 @@ void BgField_DrawFrontModels(BgField *bgField)
             it = next;
             continue;
         }
-        PaletteAnim_Apply((*it)->paletteAnim);
+        PaletteAnim_Apply((PaletteAnim *)((*it)->paletteAnim));
         Model_DrawLists(&(*it)->model);
-        PaletteAnim_Restore((*it)->paletteAnim);
+        PaletteAnim_Restore((PaletteAnim *)((*it)->paletteAnim));
         it = next;
     }
 }

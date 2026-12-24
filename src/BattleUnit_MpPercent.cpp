@@ -1,7 +1,8 @@
 extern "C" {
 #include "game/battle.h"
-extern int BattleUnit_Mp(int);
-extern int Chara_GetMaxMp(int);
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/chara_funcs.h"
 
 float BattleUnit_MpPercent(int index)
 {
@@ -11,9 +12,9 @@ float BattleUnit_MpPercent(int index)
         if (u) {
             int id = (int)u->actor;
             int hp = BattleUnit_Mp(index);
-            if (hp <= 0 || Chara_GetMaxMp(id) <= 0)
+            if (hp <= 0 || Chara_GetMaxMp((Actor *)id) <= 0)
                 return 0.0f;
-            return (float)hp / (float)Chara_GetMaxMp(id) * 100.0f;
+            return (float)hp / (float)Chara_GetMaxMp((Actor *)id) * 100.0f;
         }
     }
     return 0.0f;

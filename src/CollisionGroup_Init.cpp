@@ -1,8 +1,8 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/collision_group.h"
+#include "game/collision_group_funcs.h"
+#include "game/d_list_funcs.h"
 
-extern "C" void CollisionGroup_Init(CollisionGroup *group)
+void CollisionGroup_Init(CollisionGroup *group)
 {
     DList_Init(&group->list);
 }

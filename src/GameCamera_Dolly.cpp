@@ -1,10 +1,9 @@
 #include "game/vec.h"
 #include "game/game_camera.h"
+#include "game/game_camera_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
-extern void Vfpu_Vec3Scale(Vec3A *, const Vec3A *, float);
-extern void Vfpu_Vec3Add(Vec3A *, const Vec3A *, const Vec3A *);
-
 static inline void CopyXYZ(Vec3A *to, const Vec3A *from)
 {
     to->x = from->x;

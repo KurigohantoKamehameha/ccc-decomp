@@ -1,9 +1,8 @@
 #include "game/tex_ref.h"
 #include "game/tex_bank.h"
+#include "game/tex_bank_funcs.h"
 
-extern "C" TexBankEntry *TexBank_Get(int id);
-
-extern "C" TexRef *TexBank_GetImage(int h)
+TexRef *TexBank_GetImage(int h)
 {
     int id = h >> 16;
     int i;

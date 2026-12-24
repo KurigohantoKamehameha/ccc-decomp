@@ -1,7 +1,8 @@
 #include "game/render_task.h"
 #include "game/text_scroll.h"
+#include "game/text_task_funcs.h"
 
-extern "C" void TextTask_SetSize(RenderTask *renderTask, int a, int b)
+void TextTask_SetSize(RenderTask *renderTask, int a, int b)
 {
     struct TextScroll *u = ((struct TextScroll *)renderTask->param);
     if (u) {

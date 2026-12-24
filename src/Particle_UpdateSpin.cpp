@@ -1,5 +1,5 @@
 #include "game/particle.h"
-struct Emitter;
+#include "game/particle_funcs.h"
 
 extern "C" {
 void Particle_UpdateSpin(Particle *rotation, Emitter *emitter)

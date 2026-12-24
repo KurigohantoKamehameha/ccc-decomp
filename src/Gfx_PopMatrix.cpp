@@ -1,12 +1,11 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/vec.h"
+#include "game/gfx_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" Mat4 g_MatrixStack[];
 extern "C" Mat4 *g_MatrixStackTop;
-extern "C" void Gfx_SetWorldMatrix(Mat4 *);
 
-extern "C" void Gfx_PopMatrix(void)
+void Gfx_PopMatrix(void)
 {
     if (g_MatrixStackTop > g_MatrixStack) {
         g_MatrixStackTop--;

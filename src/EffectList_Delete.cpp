@@ -1,4 +1,5 @@
 #include "game/effect.h"
+#include "game/effect_funcs.h"
 
 template <class T> struct R {
     T *p;
@@ -11,8 +12,6 @@ struct O {
     int n;
     int used;
 };
-
-extern "C" void Effect_Release(Effect *);
 
 extern "C" void EffectList_Delete(O *o, Effect *e)
 {

@@ -2,30 +2,16 @@
 #include "game/layout.h"
 #include "game/vec_copy.h"
 #include "game/shop.h"
+#include "game/fade_rect_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/menu_input_funcs.h"
+#include "game/selection_parts.h"
+#include "game/shop_funcs.h"
 extern "C" {
-
 extern const char *g_ShopShopCgr02Part, *g_ShopSharCsr00Part;
 extern int g_LayoutHidden;
 extern const char Shop_UpdateCategoryMenu_method[1], s_shar_32x32_00_6[1];
-void Layout_SetPartNamed(void *, const char *, int);
-void Layout_ClearFlags(void *, int);
-void Layout_SetFlags(void *, int);
-void Layout_ResetParts(void *);
 bool Shop_IsPrevState(void *, const char *);
-void Layout_PlayMotion(void *, int, int, int);
-void Shop_SetPhase(void *, int);
-void FadeRect_FadeIn(void *);
-void FadeRect_FadeOut(void *);
-void Shop_SetParam(void *, const ShopParams *);
-void Layout_SetPartOffsetNamed(void *, const char *, Pos2 *);
-int Layout_GetFrame(void *);
-void Shop_SelectNext(Shop *);
-void Shop_SelectPrev(Shop *);
-int Layout_IsMotionStop(void *);
-int MenuInput_SelectUpDownWrap(int *, int, int);
-int MenuInput_IsCirclePressed(int);
-int MenuInput_IsCrossPressed(int);
-void Shop_PlayCategoryVoice(Shop *);
 void Shop_SetState(void *, const char *, int);
 }
 
@@ -36,7 +22,7 @@ inline void Leave(Shop *s)
     Shop_SelectNext(s);
 }
 
-extern "C" void Shop_UpdateTopMenu(Shop *s)
+void Shop_UpdateTopMenu(Shop *s)
 {
     switch (s->state.phase) {
     case 0:
@@ -59,9 +45,9 @@ extern "C" void Shop_UpdateTopMenu(Shop *s)
         }
         Shop_SetParam(&s->state, &r);
         Pos2 p(0.0f, r.selling * 21.0f);
-        Layout_SetPartOffsetNamed(&s->layout, s_shar_32x32_00_6, &p);
+        Layout_SetPartOffsetNamed(&s->layout, s_shar_32x32_00_6, (const Vec2 *)&p);
         s->cursorPart = g_ShopSharCsr00Part;
-        Layout_SetPartOffsetNamed(&s->layout, s->cursorPart, &p);
+        Layout_SetPartOffsetNamed(&s->layout, s->cursorPart, (const Vec2 *)&p);
         break;
     case 1:
         if (Layout_GetFrame(&s->layout) == 11)
@@ -72,7 +58,7 @@ extern "C" void Shop_UpdateTopMenu(Shop *s)
     case 2: {
         ShopParams r = s->params;
         int cur = r.selling;
-        int k = MenuInput_SelectUpDownWrap(&cur, 2, 0);
+        int k = MenuInput_SelectUpDownWrap((Selection *)&cur, 2, 0);
         if (k == 1) {
             Shop_SelectPrev(s);
             r.selling = cur;
@@ -83,8 +69,8 @@ extern "C" void Shop_UpdateTopMenu(Shop *s)
             Layout_PlayMotion(&s->layout, 4, 1, 0);
         }
         Pos2 p(0.0f, cur * 21.0f);
-        Layout_SetPartOffsetNamed(&s->layout, s_shar_32x32_00_6, &p);
-        Layout_SetPartOffsetNamed(&s->layout, s->cursorPart, &p);
+        Layout_SetPartOffsetNamed(&s->layout, s_shar_32x32_00_6, (const Vec2 *)&p);
+        Layout_SetPartOffsetNamed(&s->layout, s->cursorPart, (const Vec2 *)&p);
         bool ok = false, back = false;
         if (MenuInput_IsCirclePressed(3)) {
             ok = true;

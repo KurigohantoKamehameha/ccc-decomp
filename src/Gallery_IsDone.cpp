@@ -1,6 +1,8 @@
+#include "game/gallery_funcs.h"
+
 extern "C" unsigned int g_Gallery;
 
-extern "C" int Gallery_IsDone(void)
+int Gallery_IsDone(void)
 {
     return g_Gallery < 1;
 }

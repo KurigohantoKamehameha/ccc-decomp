@@ -1,4 +1,5 @@
 #include "game/asset_selection.h"
+#include "game/sg_entry_funcs.h"
 
 extern "C" {
 int SgEntry_GetTexBank(AssetSelection *entry)

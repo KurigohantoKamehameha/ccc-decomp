@@ -1,9 +1,9 @@
-#include "game/funcs.h"
 #include "game/dungeon_select.h"
+#include "game/dungeon_select_funcs.h"
+#include "game/mem_funcs.h"
 extern "C" struct DungeonSelect *g_DungeonSelect;
-extern "C" void DungeonSelect_Ctor(struct DungeonSelect *);
 
-extern "C" bool DungeonSelect_Open(void)
+bool DungeonSelect_Open(void)
 {
     if (!g_DungeonSelect) {
         struct DungeonSelect *r = 0;

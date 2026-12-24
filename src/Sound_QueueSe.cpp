@@ -1,6 +1,7 @@
 #include "game/sound.h"
+#include "game/sound_funcs.h"
 
-extern "C" void Sound_QueueSe(Sound *s, int a, int b, unsigned char c, int d, int e, int f)
+void Sound_QueueSe(Sound *s, int a, int b, unsigned char c, int d, int e, int f)
 {
     s->queuedSe = a;
     s->queueDelay = b;

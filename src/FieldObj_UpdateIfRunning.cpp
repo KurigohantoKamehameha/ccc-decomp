@@ -1,11 +1,12 @@
-extern "C" int g_GameState;
-extern "C" int FieldObj_UpdateManual(int);
+#include "game/field_obj_funcs.h"
 
-extern "C" void FieldObj_UpdateIfRunning(void)
+extern "C" int g_GameState;
+
+void FieldObj_UpdateIfRunning(void)
 {
     if (g_GameState != 0) {
         return;
     }
-    FieldObj_UpdateManual(g_GameState);
+    FieldObj_UpdateManual();
     return;
 }

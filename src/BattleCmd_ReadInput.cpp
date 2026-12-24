@@ -1,5 +1,5 @@
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/battle_cmd_funcs.h"
+#include "game/sound_funcs.h"
 
 extern "C" {
 typedef struct State
@@ -10,7 +10,6 @@ typedef struct State
     float time;
 } State;
 
-extern unsigned char BattleCmd_IsPressed(int);
 extern void *g_Sound;
 
 int BattleCmd_ReadInput(int *out, State *s)
@@ -35,7 +34,7 @@ int BattleCmd_ReadInput(int *out, State *s)
     if (done) {
         void *sound = g_Sound;
         int priority = 1;
-        Sound_PlaySeIndex(sound, 2, priority, 0, 127, 64);
+        Sound_PlaySeIndex((Sound *)sound, 2, priority, 0, 127, 64);
     }
     return done;
 }

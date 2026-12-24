@@ -1,13 +1,8 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/actor_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/chara_id_funcs.h"
 
 extern "C" {
-int Chara_GetMp(Actor *);
-int Chara_GetHp(Actor *);
-void Chara_AddMp(Actor *, int);
-void Chara_AddHp(Actor *, int);
-
 int Actor_ApplyHpMpEffect(Actor *actor, int kind, int amount, int parameter)
 {
     int change = 0;

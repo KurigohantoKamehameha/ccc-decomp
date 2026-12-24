@@ -1,6 +1,8 @@
 #include "game/pad.h"
 #include "game/mob.h"
 #include "game/hunting_get.h"
+#include "game/hunting_get_funcs.h"
+#include "game/mob_funcs.h"
 
 extern "C" HuntingGet *g_HuntingGet;
 
@@ -11,13 +13,8 @@ inline bool Idle()
 
 extern "C" int Pak_PendingCount(void);
 extern "C" void Hunting_LoadAssets2(HuntingGet *);
-extern "C" int HuntingGet_GetMotion(HuntingGet *, int);
-extern "C" void Mob_Play(Mob *, int, int, int);
-extern "C" void Mob_Update(Mob *);
-extern "C" void Mob_UpdateParts(void *, int, int, int);
-extern "C" void HuntingGet_PlaySe(HuntingGet *);
 
-extern "C" void HuntingGet_Update(HuntingGet *huntingGet)
+void HuntingGet_Update(HuntingGet *huntingGet)
 {
     switch (huntingGet->phase) {
     case 0:
@@ -56,7 +53,7 @@ extern "C" void HuntingGet_Update(HuntingGet *huntingGet)
             break;
         }
         Mob_Update(((Mob *)huntingGet->mob));
-        Mob_UpdateParts(((Mob *)huntingGet->mob)->layout, 0, 0, 0);
+        Mob_UpdateParts((MobLayout *)(((Mob *)huntingGet->mob)->layout), 0, 0, 0);
         if (huntingGet->step == 11)
             HuntingGet_PlaySe(huntingGet);
         break;

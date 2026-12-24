@@ -1,9 +1,11 @@
+#include "game/file_task_funcs.h"
+#include "game/libc_funcs.h"
+
 #define NULL 0
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-int strcmp(void *, int);
 extern int g_FileTaskList;
 
 void *FileTask_Find(int arg0)
@@ -17,7 +19,7 @@ void *FileTask_Find(int arg0)
     loop_2:
         temp_s3 = (*(void **)((char *)var_s4 + 0));
         temp_a0 = (*(int *)((char *)temp_s3 + 0x44));
-        if ((temp_a0 == 0x32) || (temp_a0 == 0x33) || (strcmp(temp_s3, arg0) != 0)) {
+        if ((temp_a0 == 0x32) || (temp_a0 == 0x33) || (strcmp((const char *)temp_s3, (const char *)arg0) != 0)) {
             var_s4 = (*(void **)((char *)var_s4 + 4));
             if (var_s4 == &g_FileTaskList) {
                 return NULL;

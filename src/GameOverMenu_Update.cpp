@@ -1,4 +1,7 @@
 #include "game/game_over.h"
+#include "game/game_over_menu_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/popup_dialog_funcs.h"
 
 extern "C" {
 typedef struct Entry
@@ -6,10 +9,6 @@ typedef struct Entry
     int f0;
     void *data;
 } Entry;
-
-extern void GameOverMenu_UpdateMain(GameOver *), GameOverMenu_UpdateLoad(GameOver *), PopupDialog_Update(void *),
-    Mob_Update(Entry *), Mob_UpdateParts(void *, void *, void *, void *);
-extern int PopupDialog_IsOpen(void *);
 
 void GameOverMenu_Update(GameOver *over)
 {
@@ -22,8 +21,8 @@ void GameOverMenu_Update(GameOver *over)
         break;
     case 2: {
         void *layout = ((char *)&over->dialog);
-        PopupDialog_Update(layout);
-        if (!PopupDialog_IsOpen(layout)) {
+        PopupDialog_Update((SvtSelect *)layout);
+        if (!PopupDialog_IsOpen((PopupDialog *)layout)) {
             if (!over->dialog.choice)
                 over->step = 20;
             over->state = 0;
@@ -31,11 +30,11 @@ void GameOverMenu_Update(GameOver *over)
         break;
     }
     }
-    Mob_Update((*(Entry **)&over->mob));
-    Mob_UpdateParts((*(Entry **)&over->mob)->data, 0, 0, 0);
+    Mob_Update((Mob *)(*(Entry **)&over->mob));
+    Mob_UpdateParts((MobLayout *)((*(Entry **)&over->mob)->data), 0, 0, 0);
     if (over->step == 10) {
-        Mob_Update((*(Entry **)&over->loadMob));
-        Mob_UpdateParts((*(Entry **)&over->loadMob)->data, 0, 0, 0);
+        Mob_Update((Mob *)(*(Entry **)&over->loadMob));
+        Mob_UpdateParts((MobLayout *)((*(Entry **)&over->loadMob)->data), 0, 0, 0);
     }
 }
 }

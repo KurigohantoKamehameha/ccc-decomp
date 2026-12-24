@@ -1,11 +1,11 @@
 #include "game/scroll_bar.h"
+#include "game/scroll_bar_funcs.h"
+#include "game/scroll_bar_state_funcs.h"
 
-extern "C" int ScrollBarState_Init(ScrollBar *);
-
-extern "C" void *ScrollBar_Ctor(ScrollBar *bar)
+void *ScrollBar_Ctor(ScrollBar *bar)
 {
-    ScrollBarState_Init(bar);
-    ScrollBarState_Init((ScrollBar *)((char *)&bar->saved));
+    ScrollBarState_Init((ScrollBarState *)bar);
+    ScrollBarState_Init((ScrollBarState *)(ScrollBar *)((char *)&bar->saved));
     bar->hasSaved = 0;
     return bar;
 }

@@ -1,6 +1,7 @@
-#include "game/funcs.h"
+#include "game/mem_funcs.h"
+#include "game/option_menu_global_funcs.h"
 
-extern "C" void OptionMenuGlobal_Dtor(void *p, int flag)
+void OptionMenuGlobal_Dtor(void *p, int flag)
 {
     if (p && (flag & 1))
         Mem_Free(p);

@@ -1,9 +1,8 @@
 #include "game/sound.h"
+#include "game/at3_funcs.h"
+#include "game/sound_funcs.h"
 
 extern "C" {
-int At3_IsPlaying(int);
-void At3_SetVolume(int, int);
-
 void Sound_SetVoiceLevel(Sound *s, unsigned char vol)
 {
     int v = vol & 0xFF;

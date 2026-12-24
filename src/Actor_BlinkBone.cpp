@@ -1,5 +1,8 @@
 #include "game/actor_funcs.h"
 #include "game/rng.h"
+#include "game/blink_funcs.h"
+#include "game/model_funcs.h"
+#include "game/vfpu_funcs.h"
 
 struct Row {
     float x, y, z, w;
@@ -16,12 +19,7 @@ struct __attribute__((aligned(16))) Matrix {
 
 extern "C" {
 extern float g_BlinkLeftAngle, g_BlinkRightAngle;
-int Blink_GetRandomWait(Actor *);
-int Blink_ShouldRepeat(Actor *);
-int Model_FindBone(Model *, int);
 Matrix *Model_GetBoneMatrix(Model *, int);
-void Model_SetBoneMatrix(Model *, int, Matrix *);
-void sceVfpuMatrix4RotX(Matrix *, Matrix *, float);
 }
 
 inline int GetRepeatWait()

@@ -1,8 +1,7 @@
 #include "game/vec.h"
+#include "game/vec3_funcs.h"
 
 extern "C" {
-float Vec3_LengthSq(struct Vec3 *);
-
 float Vec3_DistanceSq(Vec3 *a, Vec3 *b)
 {
     struct Vec3 d;

@@ -1,10 +1,9 @@
 #include "game/save.h"
 #include "game/item_param.h"
+#include "game/inventory_funcs.h"
+#include "game/shop_funcs.h"
 
 extern "C" {
-extern int Shop_IsSoldOut(int, int);
-extern int Inventory_GetFreeSpace(int, int);
-
 int Shop_CanBuyEquip(EquipParam *item, int count, int *remaining)
 {
     if (item && Inventory_GetFreeSpace(item->category, item->id) > 0 && !Shop_IsSoldOut(item->category, item->id)) {

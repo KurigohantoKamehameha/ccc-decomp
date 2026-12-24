@@ -1,13 +1,14 @@
-extern "C" int g_Sound;
-extern "C" int CharaId_GetSoundBank();
-extern "C" int Sound_FreeBank(int, int, int);
+#include "game/chara_id_funcs.h"
+#include "game/sound_funcs.h"
 
-extern "C" int CharaId_FreeSoundBank(int arg0)
+extern "C" int g_Sound;
+
+int CharaId_FreeSoundBank(int arg0)
 {
     int ret = 0;
-    int r0 = CharaId_GetSoundBank();
+    int r0 = CharaId_GetSoundBank(arg0);
     if (r0 != -1) {
-        Sound_FreeBank(g_Sound, r0, g_Sound);
+        Sound_FreeBank((Sound *)g_Sound, r0);
         ret = 1;
     }
     return ret;

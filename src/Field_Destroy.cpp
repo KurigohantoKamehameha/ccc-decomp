@@ -1,6 +1,8 @@
+#include "game/field_funcs.h"
+
 extern "C" int FieldScene_Destroy();
 
-extern "C" int Field_Destroy(void)
+int Field_Destroy(void)
 {
     return FieldScene_Destroy();
 }

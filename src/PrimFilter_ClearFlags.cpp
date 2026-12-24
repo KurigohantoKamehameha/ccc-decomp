@@ -1,6 +1,8 @@
+#include "game/prim_filter_funcs.h"
+
 extern "C" unsigned int g_PrimFilterFlags;
 
-extern "C" void PrimFilter_ClearFlags(unsigned int m)
+void PrimFilter_ClearFlags(unsigned int m)
 {
     g_PrimFilterFlags &= ~m;
 }

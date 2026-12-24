@@ -1,11 +1,11 @@
 #include "game/status_list.h"
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/d_list_funcs.h"
+#include "game/fixed_pool_funcs.h"
+#include "game/status_list_funcs.h"
 
 extern "C" {
 extern DListNode g_StatusList;
 extern int g_StatusPool;
-FieldStatus *FixedPool_Take(int);
 
 FieldStatus *StatusList_Add(int a, int id, int c, int d)
 {
@@ -20,7 +20,7 @@ FieldStatus *StatusList_Add(int a, int id, int c, int d)
         }
     }
     if (!e) {
-        e = FixedPool_Take(g_StatusPool);
+        e = (FieldStatus *)FixedPool_Take((void *)g_StatusPool);
         if (e) {
             DList_Init(&e->node);
             e->node.data = e;

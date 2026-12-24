@@ -1,12 +1,11 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/layout.h"
 #include "game/battle_hud.h"
-extern "C" int Layout_Update(void *);
+#include "game/battle_hud_funcs.h"
+#include "game/layout_funcs.h"
 
-extern "C" void BattleHud_ShowEven(BattleHud *hud)
+void BattleHud_ShowEven(BattleHud *hud)
 {
     hud->evenVisible = 1;
-    Layout_PlayMotion(((char *)&hud->evenLayout), 1, 1, 0);
-    Layout_Update(((char *)&hud->evenLayout));
+    Layout_PlayMotion(&hud->evenLayout, 1, 1, 0);
+    Layout_Update(&hud->evenLayout);
 }

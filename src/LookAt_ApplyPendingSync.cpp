@@ -1,10 +1,7 @@
 #include "game/actor_motion.h"
+#include "game/look_at_funcs.h"
 
-extern "C" int LookAt_ReadHeadPose(ActorMotion *, int);
-extern "C" int LookAt_ResetTurns(ActorMotion *);
-extern "C" int LookAt_ReadBodyYaw(ActorMotion *);
-
-extern "C" void LookAt_ApplyPendingSync(ActorMotion *motion)
+void LookAt_ApplyPendingSync(ActorMotion *motion)
 {
     if (!((motion->pendingFlags & 0x10) == 0)) {
         if (!(motion->model == 0)) {

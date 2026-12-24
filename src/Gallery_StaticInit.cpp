@@ -1,5 +1,6 @@
-extern "C" {
+#include "game/gallery_funcs.h"
 
+extern "C" {
 extern int g_GalleryText;
 
 void Gallery_StaticInit(void)

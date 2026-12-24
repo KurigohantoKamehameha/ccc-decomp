@@ -7,32 +7,27 @@
 #include "game/bg_field.h"
 #include "game/effect.h"
 #include "game/actor_funcs.h"
+#include "game/field_scene_funcs.h"
+#include "game/palette_anim_funcs.h"
+#include "game/field_asset_funcs.h"
+#include "game/save_funcs.h"
+#include "game/field_funcs.h"
+#include "game/field_trap_funcs.h"
+#include "game/field_ui_funcs.h"
+#include "game/area_funcs.h"
+#include "game/field_effect_funcs.h"
+#include "game/collision_data_funcs.h"
+#include "game/script_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/effect_system_funcs.h"
+#include "game/game_flow_funcs.h"
 
 extern "C" {
 extern ScriptContext g_ScriptContext;
 extern void *g_Sound;
-unsigned int strlen(const char *s);
-void Field_SetArea(int a);
-void Field_RequestArea(int a, int b);
-void *GameFlow_Get(void);
-void GameFlow_RequestNext(void *a);
 void BgField_CheckTraps(int a);
-void FieldScene_ResetCamera(FieldScene *f);
-void FieldAsset_Create(int a);
-void FieldAsset_Destroy(void);
 int FieldModel_New(int *name, int a, int b, int c, float f);
-void FieldAsset_SetModel(int a, int b);
-int CollisionData_Load(int *name, int a);
-void FieldAsset_SetCollision(int a, int b);
-char *FieldAsset_GetModel(int a);
-void PaletteAnim_Update(char *p);
-void PaletteAnim_Apply(char *p);
-void PaletteAnim_Restore(char *p);
-Effect *FieldEffect_Attach(void *a, int b, int c, int d, float f);
 void BgField_SetCurrentModelScroll(int a, float f);
-void Field_ShowObjectiveBriefly(void);
-void Field_HideObjective(void);
-int Save_SelectByPlayer(int a);
 int Sound_IsVoicePlaying(void *s, int a);
 void BgField_PlayAllCurrentModels(unsigned char a);
 void BgField_PlayCurrentModel(int a, unsigned char b);
@@ -40,39 +35,17 @@ void BgField_SetCurrentModelsVisible(unsigned char a);
 void BgField_SetCurrentModelFlag145(int a, unsigned char b);
 void BgField_SetCurrentModelFrame(int a, int b);
 void BgField_StartCurrentPaletteFade(int a, int b, int c);
-void Field_SetFlag(int a);
 void BgField_HideModel(BgField *b, int a);
 void BgField_ShowModel(BgField *b, int a);
 void BgField_ChangeModelMotion(BgField *b, int a, int *name);
 void BgField_ChangeModelTexAnim(BgField *b, int a, int *name);
-void FieldUi_Show(void);
-void FieldUi_Enable(void);
-void FieldUi_Disable(int a);
 void BgField_SetVisible(BgField *b, int a);
 void BgField_SetTrapEnterSub(BgField *b, int a);
-void FieldScene_ClearPadToggle(FieldScene *f);
 void BgField_SetTrapsEnabled(BgField *b, unsigned char a);
 void BgField_StartBrighten(BgField *b, int a);
 void BgField_StartDarken(BgField *b, int a);
-void Field_ClearFlag(int a);
-void *EffectSystem_Create(int a, int b);
-void FieldEffect_Add(void *a);
-void Area_SpawnEffect(int a);
-void Field_ReleaseMapResources(void);
-void Field_ReleaseSubMapPak(void);
 int BgField_GetId(void);
-void Field_RequestSubMapPak(int a, int b, int c);
-int Field_IsSubMapPakReady(void);
-void Field_LoadMapTextures(int a);
-void Field_StartFadeIn(void);
-int Field_UpdateFade(void);
-int Field_HasNoFade(void);
-unsigned char FieldTrap_IsPoisonOn(void);
-void Field_SetScriptFlag(unsigned char a);
-int Field_GetScriptFlag(void);
-void Field_ClearFade(void);
 void BgField_SetTrapLeaveSub(BgField *b, int a);
-unsigned char FieldTrap_IsStanOn(void);
 #define SKIP()                                                                                                         \
     do {                                                                                                               \
         int *p_ = s->pc;                                                                                               \
@@ -105,7 +78,7 @@ int *ScriptOp_Field(Script *s)
         s->pc += 1;
         break;
     case 4:
-        GameFlow_RequestNext(GameFlow_Get());
+        GameFlow_RequestNext((GameFlow *)GameFlow_Get());
         s->pc += 2;
         break;
     case 5:
@@ -147,30 +120,30 @@ int *ScriptOp_Field(Script *s)
     case 11: {
         int y = s->pc[2];
         s->pc += 3;
-        FieldAsset_SetCollision(CollisionData_Load(s->pc, 0), y);
+        FieldAsset_SetCollision((int)CollisionData_Load(s->pc, 0), y);
         SKIP();
         break;
     }
     case 12:
         break;
     case 13: {
-        char *o = FieldAsset_GetModel(s->pc[2]);
+        char *o = (char *)FieldAsset_GetModel(s->pc[2]);
         if (o)
-            PaletteAnim_Update(o + 0x70);
+            PaletteAnim_Update((PaletteAnim *)(o + 0x70));
         s->pc += 3;
         break;
     }
     case 14: {
-        char *o = FieldAsset_GetModel(s->pc[2]);
+        char *o = (char *)FieldAsset_GetModel(s->pc[2]);
         if (o)
-            PaletteAnim_Apply(o + 0x70);
+            PaletteAnim_Apply((PaletteAnim *)(o + 0x70));
         s->pc += 3;
         break;
     }
     case 15: {
-        char *o = FieldAsset_GetModel(s->pc[2]);
+        char *o = (char *)FieldAsset_GetModel(s->pc[2]);
         if (o)
-            PaletteAnim_Restore(o + 0x70);
+            PaletteAnim_Restore((PaletteAnim *)(o + 0x70));
         s->pc += 3;
         break;
     }
@@ -184,7 +157,7 @@ int *ScriptOp_Field(Script *s)
         act = Actor_FindByName((const char *)s->pc);
         o = 0;
         if (act)
-            o = FieldEffect_Attach(act, x, y, z, -1.0f);
+            o = (Effect *)FieldEffect_Attach((Actor *)act, x, y, z, -1.0f);
         if (o && (g_ScriptContext.effectFlags & 0x20))
             o->time = (float)g_ScriptContext.effectTime;
         g_ScriptContext.effectTime = 0;
@@ -411,7 +384,7 @@ int *ScriptOp_Field(Script *s)
         break;
     }
     case 48:
-        FieldEffect_Add(EffectSystem_Create(0x22C300B, 1));
+        FieldEffect_Add((int)EffectSystem_Create(0x22C300B, 1));
         s->pc += 1;
         break;
     case 49:
@@ -562,7 +535,7 @@ int *ScriptOp_Field(Script *s)
         s->pc += 9;
         act = Actor_FindByName((const char *)s->pc);
         if (act)
-            FieldEffect_Attach(act, x, y, z, fv);
+            FieldEffect_Attach((Actor *)act, x, y, z, fv);
         SKIP();
         break;
     }

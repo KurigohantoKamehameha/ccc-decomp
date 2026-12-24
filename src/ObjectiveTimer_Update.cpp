@@ -1,11 +1,11 @@
+#include "game/dungeon_next_funcs.h"
+#include "game/field_funcs.h"
+#include "game/objective_timer_funcs.h"
+
 extern "C" {
 extern int g_ObjectiveTimerState;
 extern int g_ObjectiveTimerCount;
 extern int g_ObjectiveTimerLimit;
-int ObjectiveTimer_IsPlayerMoving(void);
-void Field_ShowObjective(void);
-int DungeonNext_Get(void);
-void DungeonNext_Hide(int);
 
 void ObjectiveTimer_Update(void)
 {
@@ -31,7 +31,7 @@ void ObjectiveTimer_Update(void)
         break;
     case 3:
         if (ObjectiveTimer_IsPlayerMoving()) {
-            DungeonNext_Hide(DungeonNext_Get());
+            DungeonNext_Hide((DungeonNext *)DungeonNext_Get());
             g_ObjectiveTimerCount = 0;
             g_ObjectiveTimerLimit = 0x1E;
             g_ObjectiveTimerState = 4;
@@ -62,7 +62,7 @@ void ObjectiveTimer_Update(void)
         {
             int x = DungeonNext_Get();
             if (x) {
-                DungeonNext_Hide(x);
+                DungeonNext_Hide((DungeonNext *)x);
             }
             g_ObjectiveTimerCount = 0;
             g_ObjectiveTimerLimit = 0;

@@ -1,4 +1,5 @@
 #include "game/battle_fade.h"
+#include "game/battle_fade_funcs.h"
 
 struct BattleFadeView : BattleFade {
     bool Run() const { return length >= 0; }
@@ -20,7 +21,7 @@ inline int Lerp(const int &from, const int &to, const int &n, const int &t)
     return (a2 << 24 | b2 << 16) | (g2 << 8 | r2);
 }
 
-extern "C" void BattleFade_Update(BattleFadeView *view)
+void BattleFade_Update(BattleFadeView *view)
 {
     if (view->length > -1) {
         if (view->Going()) {

@@ -2,6 +2,26 @@
 #include "game/script.h"
 #include "game/actor_funcs.h"
 #include "game/game_flags.h"
+#include "game/backlog_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/bg_field_funcs.h"
+#include "game/dungeon_hud_funcs.h"
+#include "game/dungeon_menu_funcs.h"
+#include "game/dungeon_next_funcs.h"
+#include "game/event_funcs.h"
+#include "game/field_effect_funcs.h"
+#include "game/field_funcs.h"
+#include "game/field_obj_funcs.h"
+#include "game/field_scene_funcs.h"
+#include "game/field_status_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/game_state_funcs.h"
+#include "game/main_menu_funcs.h"
+#include "game/render_task_funcs.h"
+#include "game/save_menu_funcs.h"
+#include "game/screen_fx_funcs.h"
+#include "game/script_funcs.h"
+#include "game/select_funcs.h"
 extern "C" {
 struct Pad {
     char p0[0x14];
@@ -35,51 +55,6 @@ struct Field {
 
 extern Pad g_Pad;
 extern GameState g_GameState;
-
-int Field_RequestResidentPak(int);
-int Field_IsResidentPakReady(void);
-void Field_LoadResident(void);
-int Field_RequestLevelPak(int);
-int Field_IsLevelPakReady(void);
-void Field_LoadLevelData(void);
-void BgField_RequestMapPak(int);
-void Field_RequestSubMapPak(int, int, int);
-int Field_IsMapPakReady(void);
-int Field_IsSubMapPakReady(void);
-void FieldScene_Load(Field *, int);
-void BgField_UpdateCurrent(void);
-void FieldEffect_RemoveFinished(void);
-int Event_IsActive(void);
-int ScreenFx_IsFadeDone(void);
-int ScreenFx_IsFieldFadeDone(void);
-void *Event_Get(void);
-void Event_Update(void *);
-void Field_UpdateObjectiveTimer(void);
-int Flag_Get(int);
-void Field_HideObjective(void);
-void SaveMenu_Open(int, int, int);
-void *MainMenu_GetInstance(void);
-void MainMenu_RequestEquip(void *);
-void MainMenu_UpdateDigits(void *);
-void GameState_Set(int);
-int DungeonMenu_Show(void);
-int Select_Show(void);
-void Field_ShowObjective(void);
-void Backlog_OpenCurrent(void);
-void FieldObj_DeleteByFlags(int);
-void DungeonHud_ClearLog(void);
-void *DungeonNext_Get(void);
-void DungeonNext_Hide(void *);
-void Battle_New(void *);
-void FieldScene_SetEnabled(Field *, int, int);
-void FieldScene_UpdatePadToggle(Field *);
-void RenderTask_UpdateAll(void *);
-void FieldStatus_Update(void);
-void FieldScene_Unload(Field *);
-void Field_ReleaseSubMapPak(void);
-void BgField_ReleaseMapPak(void);
-void Field_ReleaseLevelIfChanged(void);
-void Field_ReleaseResidentIfChanged(void);
 
 void FieldScene_Update(Field *s)
 {
@@ -119,7 +94,7 @@ void FieldScene_Update(Field *s)
         break;
     case 6:
         if (Field_IsMapPakReady() && Field_IsSubMapPakReady()) {
-            FieldScene_Load(s, s->areaId);
+            FieldScene_Load((Scene *)s, s->areaId);
             s->state = 7;
         }
         break;
@@ -140,7 +115,7 @@ void FieldScene_Update(Field *s)
                                 SaveMenu_Open(4, -1, -1);
                             } else if (!Flag_Get(0x3A)) {
                                 Field_HideObjective();
-                                MainMenu_RequestEquip(MainMenu_GetInstance());
+                                MainMenu_RequestEquip((MainMenu *)MainMenu_GetInstance());
                                 GameState_Set(1);
                             }
                         }
@@ -188,9 +163,9 @@ void FieldScene_Update(Field *s)
                     v = 0x20000000;
                 FieldObj_DeleteByFlags(v);
                 DungeonHud_ClearLog();
-                DungeonNext_Hide(DungeonNext_Get());
-                Battle_New(s->battleParam);
-                FieldScene_SetEnabled(s, 0, 1);
+                DungeonNext_Hide((DungeonNext *)DungeonNext_Get());
+                Battle_New((BattleParam *)s->battleParam);
+                FieldScene_SetEnabled((FieldScene *)s, 0, 1);
                 return;
             }
             if (!(s->flags & 0x80) && !(f & 0x20000000)) {
@@ -198,17 +173,17 @@ void FieldScene_Update(Field *s)
                 if (!Event_Get()) {
                     if (g_GameState.pauseMode == 0)
                         Script_Update((Script *)s->script, 0);
-                    RenderTask_UpdateAll(s->script);
+                    RenderTask_UpdateAll((MobLayout *)s->script);
                 }
             }
         }
-        MainMenu_UpdateDigits(MainMenu_GetInstance());
+        MainMenu_UpdateDigits((unsigned char *)MainMenu_GetInstance());
         if (g_GameState.pauseMode == 0 && !Event_IsActive())
             FieldStatus_Update();
         break;
     case 8:
         if (!Event_Get()) {
-            FieldScene_Unload(s);
+            FieldScene_Unload((FieldScene *)s);
             Field_ReleaseSubMapPak();
             BgField_ReleaseMapPak();
             s->state = 9;
@@ -234,6 +209,6 @@ void FieldScene_Update(Field *s)
         break;
     }
     if (Event_Get())
-        Event_Update(Event_Get());
+        Event_Update((Event *)Event_Get());
 }
 }

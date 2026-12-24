@@ -1,19 +1,18 @@
 extern "C" {
 #include "game/layout.h"
 #include "game/advice.h"
+#include "game/advice_funcs.h"
+#include "game/layout_funcs.h"
 }
 
 struct C {
     unsigned char st;
 };
 
-extern "C" void Advice_CallState(Advice *, Advice *);
 extern "C" int Advice_IsState(Advice *, const char *);
 extern "C" char Advice_UpdateMotion_method[1];
-extern "C" void Layout_Update(Layout *);
-extern "C" void Advice_Close(void);
 
-extern "C" void Advice_Update(Advice *advice)
+void Advice_Update(Advice *advice)
 {
     Advice *m = ((Advice *)&advice->state);
     Advice_CallState(m, advice);

@@ -1,7 +1,8 @@
 #include "game/advice.h"
 #include "game/state_of.h"
+#include "game/advice_funcs.h"
 
-extern "C" void Advice_SetParam(void *stateArg, const AdviceParams *adviceParams)
+void Advice_SetParam(void *stateArg, const AdviceParams *adviceParams)
 {
     StateOf<AdviceParams> *state = (StateOf<AdviceParams> *)stateArg;
     if (*adviceParams != state->params) {

@@ -1,8 +1,9 @@
+#include "game/load_wait_funcs.h"
+#include "game/load_wait_state_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-int LoadWait_Create(int *);
-int LoadWait_Open();
 extern int LoadWaitState_vtable;
 
 int **LoadWaitState_Ctor(int **arg0)

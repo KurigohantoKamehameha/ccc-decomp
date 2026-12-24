@@ -1,6 +1,12 @@
 #include "game/battle.h"
 #include "game/vec.h"
 #include "game/layout.h"
+#include "game/model_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/vfpu_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/mat4_funcs.h"
 
 extern "C" {
 struct Model {
@@ -28,21 +34,7 @@ struct __attribute__((aligned(16))) V4 {
 };
 
 extern char s_e_shi_M[1], s_e_shi_M_IES_CULL_NONE[1];
-void BattleUnit_UpdateIdleMotion(BattleUnit *);
-void BattleUnit_UpdateTransform(BattleUnit *);
-void BattleUnit_UpdateEffects(BattleUnit *);
-void Model_SetMaterialAlphaByName(int *, char *, unsigned char);
-void Layout_Update(void *);
-int Battle_IsSkillClashFor(int, void *);
-int Battle_IsExtraAttackFor(int);
-void BattleUnit_CreateEffect(BattleUnit *, int, int, int, void *, void *);
-void BattleUnit_Show(BattleUnit *, int, void *, void *);
 void BattleProp_Update(void);
-void Model_GetWorldMatrixById(int *, int, Mat4A *);
-void Mat4_Set(Mat4A *, float, float, float, float, float, float, float, float, float, float, float, float, float, float,
-    float, float);
-void Vfpu_Mat4Identity(Mat4A *);
-void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *);
 void BattleProp_SetMatrix(int, Mat4A *);
 
 inline float Lerp(const float &a, const float &b, const float &t)
@@ -107,8 +99,8 @@ void BattleUnit_Update(BattleUnit *unit)
                     case 0x95:
                     case 0x96:
                     case 0x97:
-                        Model_SetMaterialAlphaByName(&((Base *)unit->actor)->model, s_e_shi_M, c);
-                        Model_SetMaterialAlphaByName(&((Base *)unit->actor)->model, s_e_shi_M_IES_CULL_NONE, c);
+                        Model_SetMaterialAlphaByName((Model *)(&((Base *)unit->actor)->model), (int)s_e_shi_M, c);
+                        Model_SetMaterialAlphaByName((Model *)(&((Base *)unit->actor)->model), (int)s_e_shi_M_IES_CULL_NONE, c);
                     }
                     break;
                 }
@@ -119,20 +111,20 @@ void BattleUnit_Update(BattleUnit *unit)
         }
     }
     if ((unit->kind == 0x12 || unit->kind == 0x21) && unit->state == 0x1F)
-        Layout_Update((int *)unit->layout);
+        Layout_Update((Layout *)((int *)unit->layout));
     if (unit->kind == 0x12 && unit->state == 0x1C) {
         if (unit->frame == 0x89 || unit->frame == 0x8B || unit->frame == 0x8D) {
             if (Battle_IsSkillClashFor(unit->side, 0) || Battle_IsExtraAttackFor(unit->side))
-                BattleUnit_CreateEffect(unit, 0x1002000, 0x19, -1, 0, 0);
+                BattleUnit_CreateEffect((EventState *)unit, 0x1002000, 0x19, -1, 0, 0);
         }
-        if (unit->frame == 0x88 && Battle_IsSkillClashFor(unit->side, (void *)1))
+        if (unit->frame == 0x88 && Battle_IsSkillClashFor(unit->side, (int)((void *)1)))
             BattleUnit_Show(unit, 1, 0, 0);
     }
     if (unit->prop) {
         BattleProp_Update();
         if (unit->kind == 0x28) {
             Mat4A m;
-            Model_GetWorldMatrixById(&((Base *)unit->actor)->model, 0x3E7, &m);
+            Model_GetWorldMatrixById((Model *)(&((Base *)unit->actor)->model), 0x3E7, &m);
             Mat4A o;
             Mat4_Set(&o, m.m[0], m.m[1], m.m[2], m.m[3], m.m[4], m.m[5], m.m[6], m.m[7], m.m[8], m.m[9], m.m[10],
                 m.m[11], m.m[12], m.m[13], m.m[14], m.m[15]);

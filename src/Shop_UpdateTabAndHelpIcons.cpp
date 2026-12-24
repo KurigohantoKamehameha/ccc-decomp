@@ -1,9 +1,9 @@
 #include "game/mob.h"
 #include "game/shop.h"
+#include "game/mob_funcs.h"
+#include "game/selection_parts.h"
+#include "game/shop_funcs.h"
 extern int g_ShopBgParts[3], g_ShopMenuFontParts[3];
-extern int Layout_FindPart(void *, int);
-extern void Layout_ResetParts(void *);
-extern void Layout_BindSwapX(void *, int, int);
 
 static inline void BindPart(Shop *s, const int *ids, int slot, int index)
 {
@@ -16,10 +16,8 @@ static inline void BindPart(Shop *s, const int *ids, int slot, int index)
 extern "C" char D_089BBAF8[1];
 extern "C" char D_089BBAFC[1];
 extern "C" char D_089BBAB0[1];
-extern "C" int Mob_FindPart(void *, const char *);
-extern "C" void Mob_SetPartImage(void *, int, int, int);
 
-extern "C" void Shop_UpdateTabAndHelpIcons(Shop *shop)
+void Shop_UpdateTabAndHelpIcons(Shop *shop)
 {
     int icon = -1;
     int frame = -1;

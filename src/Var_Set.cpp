@@ -1,3 +1,5 @@
+#include "game/var_funcs.h"
+
 extern "C" {
 void Var_Set(int param_1, unsigned int param_2)
 {

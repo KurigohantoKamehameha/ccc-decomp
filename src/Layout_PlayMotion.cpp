@@ -1,4 +1,5 @@
 #include "game/layout_funcs.h"
+#include "game/mob_funcs.h"
 
 extern "C" {
 void Layout_PlayMotion(Layout *layout, int motion, unsigned char restart, unsigned char loop)

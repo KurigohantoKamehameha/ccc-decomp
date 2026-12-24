@@ -1,6 +1,12 @@
 #include "game/save.h"
 #include "game/layout.h"
 #include "game/actor_funcs.h"
+#include "game/gallery_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/npc_pack_funcs.h"
+#include "game/se_funcs.h"
+#include "game/player_funcs.h"
+#include "game/pak_funcs.h"
 
 struct PMF {
     short d;
@@ -70,22 +76,11 @@ int MyRoom_IsPlayerItem(C *, int);
 int MyRoom_HasAccessory(C *);
 int MyRoom_HasOtherCostume(C *);
 void MyRoom_SetViewerActive(C *, int);
-int Layout_PlayMotion(Layout *, int, bool, int);
-int Layout_IsMotionStop(Layout *);
-void Layout_SetPartNamed(Layout *, const char *, int);
-void Layout_SetPartSlotNamed(Layout *, const char *, int, int);
-int Layout_GetFrame(Layout *);
 void MyRoom_SetPhase(SM *, int);
 void MyRoom_SetParam(SM *, const Info *);
 void MyRoom_SetState(SM *, PMF, bool);
 int MenuInput_SelectUpDownWrap(int *, int, int);
 int MenuInput_SelectLeftRightRepeat(int *, int, int, int);
-void Se_Play(int);
-void Gallery_Open(void);
-int Gallery_IsDone(void);
-int NpcPack_Request(int);
-int Pak_IsIdle(void);
-void Player_LoadModel(int);
 }
 #define PLAY(m, r) Layout_PlayMotion(&c->a, m, 1, r)
 #define STATE(n) MyRoom_SetPhase(&c->sm, n)

@@ -1,8 +1,7 @@
-struct EffectPack;
+#include "game/effect_model_funcs.h"
+#include "game/effect_pack_funcs.h"
+
 extern "C" {
-
-int EffectModel_Prepare(...);
-
 void EffectPack_PrepareModels(EffectPack *effectPack)
 {
     unsigned char bVar1;
@@ -18,7 +17,7 @@ void EffectPack_PrepareModels(EffectPack *effectPack)
             do {
                 p0 = *((void **)((*((int *)(((int)effectPack) + 0x10))) + iVar2));
                 if (p0 != (void *)0x0) {
-                    EffectModel_Prepare(p0);
+                    EffectModel_Prepare((EffectModel *)p0);
                 }
                 new_var = new_var + 1;
                 iVar2 = iVar2 + 4;

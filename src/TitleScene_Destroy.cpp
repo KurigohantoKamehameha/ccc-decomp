@@ -1,7 +1,8 @@
 #include "game/task.h"
+#include "game/title_scene_funcs.h"
 extern "C" Task *g_TitleScene;
 
-extern "C" void TitleScene_Destroy(void)
+void TitleScene_Destroy(void)
 {
     if (g_TitleScene) {
         delete g_TitleScene;

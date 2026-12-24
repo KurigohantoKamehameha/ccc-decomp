@@ -1,7 +1,7 @@
-struct Sound;
-extern "C" {
-void SeVoice_SetPan(int, int, int, int);
+#include "game/se_voice_funcs.h"
+#include "game/sound_funcs.h"
 
+extern "C" {
 void Sound_SetSePan(Sound *sound, int ch, int vol)
 {
     int v = vol;

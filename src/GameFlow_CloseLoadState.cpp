@@ -1,6 +1,7 @@
 #include "game/game_flow.h"
+#include "game/game_flow_funcs.h"
 
-extern "C" void GameFlow_CloseLoadState(GameFlow *gameFlow)
+void GameFlow_CloseLoadState(GameFlow *gameFlow)
 {
     if (gameFlow->loadPhase == 0x3) {
         return;

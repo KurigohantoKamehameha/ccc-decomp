@@ -1,9 +1,11 @@
+#include "game/mem_funcs.h"
+#include "game/progress_funcs.h"
+
 struct T;
 extern "C" struct T *g_Progress;
-extern "C" void *Mem_New(unsigned);
 extern "C" void Progress_Ctor(struct T *, int);
 
-extern "C" bool Progress_Open(int a)
+bool Progress_Open(int a)
 {
     if (!g_Progress) {
         struct T *r = 0;

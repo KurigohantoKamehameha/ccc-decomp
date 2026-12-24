@@ -1,3 +1,5 @@
+#include "game/script_task_funcs.h"
+
 struct S1;
 
 struct S1 {
@@ -7,7 +9,7 @@ struct S1 {
     int scriptFlags;
 };
 
-extern "C" int ScriptTask_HandleEvent(void *p0Arg, int p1)
+int ScriptTask_HandleEvent(void *p0Arg, int p1)
 {
     S1 *p0 = (S1 *)p0Arg;
     if (p1 != 0) {

@@ -1,19 +1,19 @@
 #include "game/layout.h"
 #include "game/popup_dialog.h"
+#include "game/file_buf_funcs.h"
+#include "game/file_ref_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/popup_dialog_funcs.h"
 
 extern "C" {
-extern void FileBuf_Ctor(PopupDialog *);
-extern void Layout_Init(Layout *);
 extern void Layout_Ctor(Layout *);
-extern void FileRef_Set(PopupDialog *, int, int);
 extern int g_DialogText, g_DialogTextSize;
-extern void PopupDialog_SetNoPause(PopupDialog *, int), PopupDialog_SetMode(PopupDialog *, int);
 
 PopupDialog *PopupDialog_CtorEx(PopupDialog *self, int mode, int arg)
 {
     int i;
     PopupDialog *p;
-    FileBuf_Ctor(self);
+    FileBuf_Ctor((FileRef *)self);
     Layout_Init(&self->layout);
     Layout_Ctor(&self->indicator);
     self->offset.x = 0;

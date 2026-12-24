@@ -1,10 +1,9 @@
 #include "game/save.h"
 #include "game/script.h"
+#include "game/game_flow_funcs.h"
+#include "game/script_op_funcs.h"
 
 extern "C" {
-void *GameFlow_Get(void);
-void GameFlow_RequestNext(void *p);
-
 int *ScriptOp_0C(Script *s)
 {
     int *pc = s->pc;
@@ -18,7 +17,7 @@ int *ScriptOp_0C(Script *s)
         g_GameState.nextArea = b;
         g_GameState.entryPoint = c;
     }
-        GameFlow_RequestNext(GameFlow_Get());
+        GameFlow_RequestNext((GameFlow *)GameFlow_Get());
         s->pc += 4;
         break;
     case 1:

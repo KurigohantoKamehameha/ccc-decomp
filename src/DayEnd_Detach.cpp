@@ -1,8 +1,9 @@
 #include "game/day_end.h"
+#include "game/day_end_funcs.h"
 
 extern "C" DayEnd *g_DayEnd;
 
-extern "C" void DayEnd_Detach(void)
+void DayEnd_Detach(void)
 {
     if (g_DayEnd) {
         g_DayEnd->done = 1;

@@ -1,11 +1,14 @@
 #include "game/character_data.h"
+#include "game/chara_data_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/chara_id_funcs.h"
+#include "game/d_list_funcs.h"
+#include "game/file_funcs.h"
+#include "game/heap3_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/mem_funcs.h"
 extern "C" {
-#include "game/funcs.h"
-extern void *Heap3_NewTagged(unsigned, int);
-extern void DList_Init(void *);
-extern void DList_InsertBefore(void *, void *);
 extern char g_CharaDataList[1], s_chr_s_0000_ex_dat_2[1], s_chr_s_0000_dat_2[1];
-extern int sprintf(char *, const char *, ...);
 }
 
 inline void *operator new(unsigned n)
@@ -18,7 +21,7 @@ inline void *operator new(unsigned, void *p)
     return p;
 }
 
-extern "C" CharacterData *Chara_LoadData(int id, unsigned int flags, int arg10, int arg0C, unsigned char mode)
+CharacterData *Chara_LoadData(int id, unsigned int flags, int arg10, int arg0C, unsigned char mode)
 {
     char path[64];
     if (id == -1)
@@ -31,7 +34,7 @@ extern "C" CharacterData *Chara_LoadData(int id, unsigned int flags, int arg10, 
     else
         entry = new CharacterData;
 
-    DList_Init(&entry->owner);
+    DList_Init((DListNode *)&entry->owner);
     entry->owner = entry;
     entry->id = id;
     entry->flags = flags;
@@ -45,7 +48,7 @@ extern "C" CharacterData *Chara_LoadData(int id, unsigned int flags, int arg10, 
     entry->f18 = 0;
     entry->effectPack = 0;
     entry->group = CharaId_GetBase(id);
-    DList_InsertBefore(g_CharaDataList, &entry->owner);
+    DList_InsertBefore((DListNode *)g_CharaDataList, (DListNode *)&entry->owner);
     if (entry->flags & 0x1000)
         sprintf(path, s_chr_s_0000_ex_dat_2, g_CharaNames[CharaId_GetBase(id)]);
     else

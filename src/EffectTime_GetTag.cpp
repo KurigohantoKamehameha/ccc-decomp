@@ -1,6 +1,8 @@
+#include "game/effect_time_funcs.h"
+
 extern "C" int g_EffectTag;
 
-extern "C" int EffectTime_GetTag(void)
+int EffectTime_GetTag(void)
 {
     return g_EffectTag;
 }

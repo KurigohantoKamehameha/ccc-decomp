@@ -1,8 +1,7 @@
 #include "game/battle_effect_paths.h"
+#include "game/battle_effect_path_funcs.h"
 
-extern "C" void *BattleEffectPath_Clear(BattleEffectPath *);
-
-extern "C" BattleEffectPath *BattleEffectPath_Ctor(BattleEffectPath *entry)
+BattleEffectPath *BattleEffectPath_Ctor(BattleEffectPath *entry)
 {
     BattleEffectPath_Clear(entry);
     return entry;

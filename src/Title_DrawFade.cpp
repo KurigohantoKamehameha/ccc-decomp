@@ -1,11 +1,9 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/title_screen.h"
 #include "game/gfx_vertex.h"
+#include "game/gfx_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/title_funcs.h"
 extern "C" {
-
-extern void *memset(void *, int, unsigned int);
-
 void Title_DrawFade(Title *fade)
 {
     if (fade->fadeFrames) {

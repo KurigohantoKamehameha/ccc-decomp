@@ -1,9 +1,10 @@
-extern "C" {
-int Item_GetIconKind();
+#include "game/item_funcs.h"
+#include "game/treasure_funcs.h"
 
+extern "C" {
 int Treasure_GetMessageKind(int a, int b, int c)
 {
-    switch (Item_GetIconKind()) {
+    switch (Item_GetIconKind(a, b)) {
     case 1:
         if (c) {
             return 3;

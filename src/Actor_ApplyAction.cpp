@@ -1,7 +1,7 @@
 #include "game/actor_funcs.h"
-#include "game/funcs.h"
 #include "game/script.h"
 #include "game/actor_actions.h"
+#include "game/script_funcs.h"
 
 extern "C" {
 int Actor_ApplyAction(Actor *actor)

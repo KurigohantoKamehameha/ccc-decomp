@@ -1,3 +1,5 @@
+#include "game/sg_list_funcs.h"
+
 struct GroupFlags {
     unsigned char available;
     unsigned char enabled;
@@ -25,7 +27,7 @@ extern "C" int SgEntry_ToIndex(int);
 extern "C" int SgEntry_GetNameImage(int);
 extern "C" int SgEntry_GetVariant(int);
 
-extern "C" void SgList_Get(GalleryList *out)
+void SgList_Get(GalleryList *out)
 {
     GalleryList list;
     SgList_Ctor(&list);

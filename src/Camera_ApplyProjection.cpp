@@ -1,7 +1,7 @@
-extern "C" float *Camera_GetProjection(void *);
-extern "C" void Gfx_SetProjectionMatrix(float *);
+#include "game/camera_funcs.h"
+#include "game/gfx_funcs.h"
 
-extern "C" void Camera_ApplyProjection(void *c)
+void Camera_ApplyProjection(void *c)
 {
-    Gfx_SetProjectionMatrix(Camera_GetProjection(c));
+    Gfx_SetProjectionMatrix(Camera_GetProjection((Camera *)c));
 }

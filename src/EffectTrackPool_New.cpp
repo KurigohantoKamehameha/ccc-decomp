@@ -1,4 +1,6 @@
 #include "game/effect_track.h"
+#include "game/effect_track_funcs.h"
+#include "game/effect_track_pool_funcs.h"
 
 struct I {
     int v;
@@ -6,10 +8,7 @@ struct I {
     I(int x) : v(x) {}
 };
 
-extern "C" EffectTrack *EffectTrackPool_Take(void);
-extern "C" void EffectTrack_Setup(EffectTrack *, int, int);
-
-extern "C" int EffectTrackPool_New(int a, int b)
+int EffectTrackPool_New(int a, int b)
 {
     I hb(b);
     I ha(a);
@@ -17,7 +16,7 @@ extern "C" int EffectTrackPool_New(int a, int b)
     b = hb.v;
     a = ha.v;
     if (e) {
-        EffectTrack_Setup(e, a, b);
+        EffectTrack_Setup(e, a, (unsigned short *)b);
         return e->id;
     }
     return -1;

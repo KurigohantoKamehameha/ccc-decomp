@@ -2,17 +2,17 @@
 #include "game/bpt.h"
 #include "game/save.h"
 #include "game/game_flags.h"
+#include "game/event_funcs.h"
+#include "game/bpt_funcs.h"
+#include "game/text_funcs.h"
 
 struct Image {
     int flags, width, height, halfWidth, halfHeight;
 };
 
 extern "C" {
-bool Event_IsActive(void);
 Image *TexBank_GetImage(int);
 void Gfx_DrawSprite(float, float, float, float, float, unsigned int, int, int, int, int, int);
-void Text_Draw(
-    float, float, int, int, const char *, int, unsigned int, float, float, int, unsigned int, int, int, int, int);
 }
 
 inline void Draw(Bpt *s, int tex, float x, float y)
@@ -20,7 +20,7 @@ inline void Draw(Bpt *s, int tex, float x, float y)
     Gfx_DrawSprite(x, y, 1.0f, 1.0f, 0.0f, (s->alpha << 24) | 0xFFFFFF, 0, 0, tex, 0, 0);
 }
 
-extern "C" void Bpt_Draw(Bpt *bpt)
+void Bpt_Draw(Bpt *bpt)
 {
     int tex = -1;
     Image *im = 0;

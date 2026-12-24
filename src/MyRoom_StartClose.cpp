@@ -1,8 +1,8 @@
-extern "C" int Layout_PlayMotion(int, int, int, int);
-extern "C" int MyRoom_SetPhase(int, int);
+#include "game/layout_funcs.h"
+#include "game/my_room_funcs.h"
 
-extern "C" void MyRoom_StartClose(int p0)
+void MyRoom_StartClose(int p0)
 {
-    Layout_PlayMotion((p0 + 80), 0x5, 0x1, 0);
-    MyRoom_SetPhase((p0 + 272), 0x2);
+    Layout_PlayMotion((Layout *)(p0 + 80), 0x5, 0x1, 0);
+    MyRoom_SetPhase((MyRoom *)(p0 + 272), 0x2);
 }

@@ -1,3 +1,5 @@
+#include "game/battle_hud_funcs.h"
+
 extern "C" {
 extern const char s_name_02[1];
 

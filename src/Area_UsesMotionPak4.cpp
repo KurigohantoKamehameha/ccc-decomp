@@ -1,6 +1,7 @@
 #include "game/save.h"
+#include "game/area_funcs.h"
 
-extern "C" int Area_UsesMotionPak4(void)
+int Area_UsesMotionPak4(void)
 {
     if ((g_GameState.area < 32) != 0) {
         return 0;

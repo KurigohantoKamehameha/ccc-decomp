@@ -1,5 +1,6 @@
 #include "game/layout.h"
 #include "game/info_matrix.h"
+#include "game/info_matrix_ex_funcs.h"
 extern "C" {
 bool Layout_IsMotionStop(Layout *);
 void Layout_ClearFlags(Layout *, int);
@@ -8,7 +9,7 @@ bool Layout_IsMotionStopAt(Layout *, int);
 extern int g_LayoutHidden;
 }
 
-extern "C" bool InfoMatrixEx_IsMotionStop(InfoMatrix *matrix, int step)
+bool InfoMatrixEx_IsMotionStop(InfoMatrix *matrix, int step)
 {
     switch (step) {
     case 0:

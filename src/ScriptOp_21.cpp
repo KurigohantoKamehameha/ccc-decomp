@@ -1,5 +1,7 @@
-#include "game/funcs.h"
 #include "game/script.h"
+#include "game/render_task_funcs.h"
+#include "game/script_funcs.h"
+#include "game/script_op_funcs.h"
 
 extern "C" {
 typedef struct Cell
@@ -20,9 +22,6 @@ typedef struct Row
     Cell c[13];
     char tail[480 - 0x34 - 13 * 32];
 } Row;
-
-int Script_VarIndex(Script *s, int a);
-void RenderTask_AnimatePos(Script *s, int a, int b, int c, int d, int mode);
 
 int *ScriptOp_21(Script *s)
 {

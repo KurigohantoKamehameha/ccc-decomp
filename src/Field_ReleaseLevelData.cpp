@@ -1,6 +1,9 @@
 #include "game/field_file.h"
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/effect_system_funcs.h"
+#include "game/field_funcs.h"
+#include "game/file_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/sound_funcs.h"
 
 extern "C" {
 struct Arr1 {
@@ -15,7 +18,6 @@ extern FieldPackList g_LevelEffects;
 extern void *g_Sound;
 extern void *g_LevelFile;
 extern unsigned char g_LevelRequested;
-void EffectSystem_RemovePack(void *);
 
 void Field_ReleaseLevelData(void)
 {
@@ -24,7 +26,7 @@ void Field_ReleaseLevelData(void)
         for (i = 0; i < g_LevelSoundBanks.count; i++) {
             if (g_LevelSoundBanks.data[i]) {
                 if (g_LevelSoundBanks.data[i]->bankId >= 0) {
-                    Sound_FreeBank((int)g_Sound, g_LevelSoundBanks.data[i]->bankId);
+                    Sound_FreeBank((Sound *)g_Sound, g_LevelSoundBanks.data[i]->bankId);
                 }
                 if (g_LevelSoundBanks.data[i]) {
                     Mem_Free(g_LevelSoundBanks.data[i]);
@@ -44,8 +46,8 @@ void Field_ReleaseLevelData(void)
         for (i = 0; i < g_LevelEffects.count; i++) {
             if (g_LevelEffects.data[i]) {
                 if (g_LevelEffects.data[i]->pack) {
-                    EffectSystem_RemovePack(g_LevelEffects.data[i]->pack);
-                    File_Free((int)g_LevelEffects.data[i]->pack);
+                    EffectSystem_RemovePack((int)g_LevelEffects.data[i]->pack);
+                    File_Free(g_LevelEffects.data[i]->pack);
                     g_LevelEffects.data[i]->pack = 0;
                 }
                 if (g_LevelEffects.data[i]) {
@@ -62,7 +64,7 @@ void Field_ReleaseLevelData(void)
         g_LevelEffects.data = 0;
     }
     if (g_LevelFile) {
-        File_Free((int)g_LevelFile);
+        File_Free(g_LevelFile);
         g_LevelFile = 0;
     }
     g_LevelRequested = 0;

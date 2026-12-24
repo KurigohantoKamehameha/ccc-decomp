@@ -1,8 +1,8 @@
 #include "game/game_camera.h"
+#include "game/camera_funcs.h"
+#include "game/game_camera_funcs.h"
 
-extern "C" void Camera_GetYaw(void *);
-
-extern "C" void GameCamera_GetYaw(GameCamera *camera)
+void GameCamera_GetYaw(GameCamera *camera)
 {
-    Camera_GetYaw(((char *)&camera->camera));
+    Camera_GetYaw(&camera->camera);
 }

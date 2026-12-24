@@ -1,10 +1,8 @@
 #include "game/char_table.h"
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/char_table_funcs.h"
+#include "game/mem_funcs.h"
 
 extern "C" {
-void CharTable_ClearRow(CharTable *, int);
-
 void CharTable_Clear(CharTable *charTable)
 {
     long long i;

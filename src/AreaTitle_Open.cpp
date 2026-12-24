@@ -1,9 +1,10 @@
-#include "game/funcs.h"
+#include "game/area_title_funcs.h"
+#include "game/mem_funcs.h"
+
 struct T;
 extern "C" T *g_AreaTitle;
-extern "C" void AreaTitle_Ctor(T *, int);
 
-extern "C" bool AreaTitle_Open(int a)
+bool AreaTitle_Open(int a)
 {
     if (!g_AreaTitle && a >= 0 && a < 0x19) {
         T *r = 0;

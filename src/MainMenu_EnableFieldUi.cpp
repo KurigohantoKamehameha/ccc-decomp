@@ -1,6 +1,7 @@
-extern "C" int FieldUi_Enable();
+#include "game/field_ui_funcs.h"
+#include "game/main_menu_funcs.h"
 
-extern "C" void MainMenu_EnableFieldUi(void)
+void MainMenu_EnableFieldUi(void)
 {
     FieldUi_Enable();
 }

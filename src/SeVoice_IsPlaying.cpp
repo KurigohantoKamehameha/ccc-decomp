@@ -1,6 +1,6 @@
-extern "C" int SeVoice_Find(int);
+#include "game/se_voice_funcs.h"
 
-extern "C" int SeVoice_IsPlaying(int id)
+int SeVoice_IsPlaying(int id)
 {
     if (SeVoice_Find(id) == -1)
         return 0;

@@ -1,11 +1,8 @@
 #include "game/save.h"
 #include "game/game_flags.h"
-struct Actor;
+#include "game/chara_funcs.h"
 
 extern "C" {
-void Chara_RecalcMaxMp(void *, int);
-void Chara_FillMp(void *, int, int);
-
 void Chara_InitMp(Actor *actor)
 {
     Chara_RecalcMaxMp(actor, 0);

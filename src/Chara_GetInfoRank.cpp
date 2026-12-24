@@ -1,7 +1,8 @@
-extern "C" int Chara_GetGalleryRank(int);
+#include "game/save_funcs.h"
+#include "game/chara_funcs.h"
+
 extern "C" int EnemyId_GetGroupRank(int);
 extern "C" int EnemyId_GetRank(int);
-extern "C" int Save_GetDifficulty(void);
 
 struct Rank {
     int value;
@@ -19,7 +20,7 @@ static inline int AdjustRank(int value, int skipBonus, int maximum)
     return Clamp(value, 0, maximum);
 }
 
-extern "C" int Chara_GetInfoRank(int source, int kind, int alternate, int maximum, int skipBonus)
+int Chara_GetInfoRank(int source, int kind, int alternate, int maximum, int skipBonus)
 {
     int r;
     int id = kind;

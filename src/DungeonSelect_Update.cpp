@@ -1,5 +1,9 @@
 #include "game/layout.h"
 #include "game/dungeon_select.h"
+#include "game/dungeon_select_funcs.h"
+#include "game/fade_rect_funcs.h"
+#include "game/popup_dialog_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
 typedef struct Sub {
@@ -7,19 +11,14 @@ typedef struct Sub {
     unsigned char on;
 } Sub;
 
-extern void DungeonSelect_CallState(void *, DungeonSelect *);
-extern void FadeRect_Update(void *);
-extern void PopupDialog_Update(void *);
-extern void Layout_Update(Layout *);
 extern void MenuIndicator_Update(void *);
-extern void DungeonSelect_Detach(void);
 
 void DungeonSelect_Update(DungeonSelect *dungeonSelect)
 {
     Sub *s;
     DungeonSelect_CallState((char *)dungeonSelect + 0x110, dungeonSelect);
-    FadeRect_Update((char *)dungeonSelect + 0x2C0);
-    PopupDialog_Update((char *)dungeonSelect + 0x190);
+    FadeRect_Update((Rect *)((char *)dungeonSelect + 0x2C0));
+    PopupDialog_Update((SvtSelect *)((char *)dungeonSelect + 0x190));
     Layout_Update((Layout *)((char *)dungeonSelect + 0x50));
     Layout_Update((Layout *)((char *)dungeonSelect + 0xB0));
     MenuIndicator_Update((char *)dungeonSelect + 0x130);

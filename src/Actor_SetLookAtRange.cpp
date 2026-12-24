@@ -1,8 +1,5 @@
 #include "game/actor_funcs.h"
-
-extern "C" {
-void LookAt_SetRange(ActorMotion *motion, float range);
-}
+#include "game/look_at_funcs.h"
 
 void Actor_SetLookAtRange(Actor *actor, float range)
 {

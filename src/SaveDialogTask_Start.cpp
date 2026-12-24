@@ -1,7 +1,6 @@
 #include "game/funcs.h"
-struct SaveDialogTask;
+#include "game/save_dialog_task_funcs.h"
 extern "C" {
-
 void Pad_SetEnabled(void *, int, int);
 extern int g_Pad;
 

@@ -1,13 +1,10 @@
 #include "game/my_room_param.h"
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/save.h"
 #include "game/my_room.h"
+#include "game/layout_funcs.h"
+#include "game/my_room_funcs.h"
 
-extern "C" void MyRoom_SetParam(void *, struct MyRoomParam *);
-extern "C" void MyRoom_SetPhase(void *, int);
-
-extern "C" void MyRoom_OpenCostumePage(MyRoom *myRoom)
+void MyRoom_OpenCostumePage(MyRoom *myRoom)
 {
     struct MyRoomParam r;
     r.cursor = myRoom->param[0];
@@ -28,6 +25,6 @@ extern "C" void MyRoom_OpenCostumePage(MyRoom *myRoom)
         break;
     }
     MyRoom_SetParam(myRoom->state, &r);
-    Layout_PlayMotion(((char *)&myRoom->background), 0x13, 1, 0);
-    MyRoom_SetPhase(myRoom->state, 0x1A);
+    Layout_PlayMotion(&myRoom->background, 0x13, 1, 0);
+    MyRoom_SetPhase((MyRoom *)myRoom->state, 0x1A);
 }

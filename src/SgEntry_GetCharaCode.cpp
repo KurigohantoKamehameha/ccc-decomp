@@ -1,4 +1,5 @@
 #include "game/save.h"
+#include "game/sg_entry_funcs.h"
 
 extern "C" {
 extern const char s_zin_2[1];

@@ -1,8 +1,9 @@
 #include "game/if_model.h"
+#include "game/if_model_funcs.h"
 
 extern "C" struct IfModel *g_IfModel;
 
-extern "C" int IfModel_IsLoaded(void)
+int IfModel_IsLoaded(void)
 {
     if (g_IfModel == 0)
         return 1;

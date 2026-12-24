@@ -1,13 +1,14 @@
-extern "C" int g_ModeSelect;
-extern "C" int Mem_New(int);
-extern "C" int ModeSelect_Ctor(int);
+#include "game/mem_funcs.h"
+#include "game/mode_select_funcs.h"
 
-extern "C" void ModeSelect_Open(void)
+extern "C" int g_ModeSelect;
+
+void ModeSelect_Open(void)
 {
     if (g_ModeSelect != 0) {
         return;
     }
-    int result = Mem_New(0x200);
+    int result = (int)Mem_New(0x200);
     if (result == 0) {
         return;
     }

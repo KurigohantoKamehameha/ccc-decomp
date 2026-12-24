@@ -1,6 +1,7 @@
 #include "game/movie_ring.h"
+#include "game/movie_ring_funcs.h"
 
-extern "C" int MovieRing_SetFile(MovieRing *movieRing, int p1)
+int MovieRing_SetFile(MovieRing *movieRing, int p1)
 {
     movieRing->state = 0x1;
     movieRing->packetCount = p1;

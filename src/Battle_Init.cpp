@@ -1,28 +1,24 @@
 #include "game/battle.h"
 #include "game/battle_param.h"
+#include "game/battle_funcs.h"
+#include "game/field_funcs.h"
+#include "game/game_camera_funcs.h"
+#include "game/task_funcs.h"
 
 extern "C" {
 extern void *g_RootTask;
 extern void *g_Camera;
-void Field_SetEnabled(int, int);
 void Task_AddChild(void *, Battle *);
-void Task_SetPriority(Battle *, int);
-void GameCamera_SetFov(void *, float);
-void GameCamera_SetRoll(void *, float);
-void GameCamera_HaltShake(void *);
-void Battle_OpenEffects(Battle *);
-void Battle_ResetCmds(Battle *);
-void Battle_SetChain(Battle *, int);
 
 void Battle_Init(Battle *battle, BattleParam *arg)
 {
     Field_SetEnabled(0, 1);
     Task_AddChild(g_RootTask, battle);
-    Task_SetPriority(battle, 2);
-    GameCamera_SetFov(g_Camera, 0.785398185f);
-    GameCamera_SetRoll(g_Camera, 0.0f);
-    GameCamera_HaltShake(g_Camera);
-    Battle_OpenEffects(battle);
+    Task_SetPriority((Backlog *)battle, 2);
+    GameCamera_SetFov((GameCamera *)g_Camera, 0.785398185f);
+    GameCamera_SetRoll((GameCamera *)g_Camera, 0.0f);
+    GameCamera_HaltShake((GameCamera *)g_Camera);
+    Battle_OpenEffects((int)battle);
     g_Battle = battle;
     for (int i = 0; i < 4; i++) {
         battle->units[i] = 0;

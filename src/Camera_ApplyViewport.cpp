@@ -1,18 +1,14 @@
 #include "game/camera.h"
+#include "game/camera_funcs.h"
+#include "game/gfx_funcs.h"
+#include "game/psp_funcs.h"
 
 extern "C" {
-void *Camera_GetProjection(struct Camera *);
-void Gfx_SetProjectionMatrix(void *);
-void *Camera_GetView(struct Camera *);
-void Gfx_SetViewMatrix(void *);
-void sceGuViewport(int, int, int, int);
-void sceGuClear(int);
-
 void Camera_ApplyViewport(Camera *c)
 {
     int dx, dy;
     Gfx_SetProjectionMatrix(Camera_GetProjection(c));
-    Gfx_SetViewMatrix(Camera_GetView(c));
+    Gfx_SetViewMatrix((const float *)Camera_GetView(c));
     dx = (c->width == 480) ? 0 : (c->width >> 1);
     dy = (c->height == 272) ? 0 : (c->height >> 1);
     {

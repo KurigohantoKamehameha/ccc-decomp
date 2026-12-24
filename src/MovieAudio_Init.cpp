@@ -1,9 +1,8 @@
 #include "game/movie_audio.h"
+#include "game/heap_funcs.h"
+#include "game/movie_audio_funcs.h"
 
 extern "C" {
-void *Heap_Get(int);
-void *Heap_NewOrFail(void *, int, int, int, const char *, int);
-void Heap_FreeOrFail(void *, void *);
 int func_08999EF8(int, int);
 int sceKernelCreateSema(const char *, int, int, int, void *);
 extern const char D_08A1D3B8[1], D_08A1D3C8[1];

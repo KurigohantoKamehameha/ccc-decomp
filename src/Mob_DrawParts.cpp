@@ -1,5 +1,6 @@
 #include "game/mob_layout.h"
 #include "game/render_task.h"
+#include "game/mob_funcs.h"
 
 extern "C" {
 int Layout_DrawFrame(struct MobLayout *, float, float, struct RenderTask *, int, int);

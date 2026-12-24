@@ -1,7 +1,8 @@
 #include "game/effect_list.h"
 #include "game/effect.h"
-extern "C" void Effect_Release(Effect *);
-extern "C" void EffectHeap_Free(void *);
+#include "game/effect_funcs.h"
+#include "game/effect_heap_funcs.h"
+#include "game/effect_list_funcs.h"
 
 struct Holder {
     int off;
@@ -14,7 +15,7 @@ struct Holder {
     }
 };
 
-extern "C" void EffectList_Destroy(EffectList *effectList)
+void EffectList_Destroy(EffectList *effectList)
 {
     int i, off;
     if (effectList->effects) {

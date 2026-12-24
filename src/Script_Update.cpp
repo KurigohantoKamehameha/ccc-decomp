@@ -1,9 +1,10 @@
 #include "game/script.h"
+#include "game/render_task_funcs.h"
+#include "game/script_funcs.h"
 
 extern "C" {
 typedef int (*OpFn)(Script *);
 extern OpFn g_ScriptOpGroups[256];
-void RenderTask_UpdateAll(Script *);
 
 int Script_Update(Script *s, int flag)
 {
@@ -25,7 +26,7 @@ int Script_Update(Script *s, int flag)
         }
     }
     if (flag)
-        RenderTask_UpdateAll(s);
+        RenderTask_UpdateAll((MobLayout *)s);
     return 1;
 }
 }

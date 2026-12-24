@@ -1,7 +1,6 @@
-extern "C" {
-int LookAtNpc_FindInTable1(int, int *, int *);
-int LookAtNpc_FindInTable2(int, int *, int *);
+#include "game/look_at_npc_funcs.h"
 
+extern "C" {
 unsigned int LookAtNpc_HasParams(int id)
 {
     int first = 0;

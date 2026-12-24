@@ -1,7 +1,7 @@
-struct Emitter;
-extern "C" void LensFlare_Build(int);
+#include "game/lens_flare_funcs.h"
+#include "game/particle_funcs.h"
 
-extern "C" void Particle_BuildFlare(void *o, Emitter *emitter)
+void Particle_BuildFlare(void *o, Emitter *emitter)
 {
-    LensFlare_Build((int)emitter);
+    LensFlare_Build(emitter);
 }

@@ -1,5 +1,6 @@
 #include "game/vec.h"
 #include "game/chara_rotation_list.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 typedef struct RotationList
@@ -15,8 +16,6 @@ typedef struct Part
     char pad[0xE0];
     short id;
 } Part;
-
-extern void Vfpu_QuatFromAxisAngle(void *, Vec4A *, float);
 
 void CharaRotationList_UpdatePart(RotationList *list, int index, Part *part, int flags, void *output)
 {
@@ -35,7 +34,7 @@ void CharaRotationList_UpdatePart(RotationList *list, int index, Part *part, int
             axis.x = entry->x;
             axis.y = entry->y;
             axis.z = entry->z;
-            Vfpu_QuatFromAxisAngle(output, &axis, list->entries[i].angle);
+            Vfpu_QuatFromAxisAngle((Vec4 *)output, &axis, list->entries[i].angle);
         }
     }
 }

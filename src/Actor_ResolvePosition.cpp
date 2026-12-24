@@ -2,18 +2,16 @@
 #include "game/mat4_axes.h"
 #include "game/save.h"
 #include "game/vec_ops.h"
+#include "game/bg_field_funcs.h"
+#include "game/nav_grid_funcs.h"
+#include "game/model_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/design_data_funcs.h"
 
 extern "C" {
 void Actor_GetPos(Actor *, Pos3W *);
 float Actor_GetYaw(Actor *);
-float sinf(float);
-float cosf(float);
-void *BgField_GetDesign(void);
-Pos3W *DesignData_FindStartMarker(void *, int);
-void Model_GetWorldMatrixById(Model *, int, Mat4Axes *);
 Actor *Actor_FindByKind(int);
-void *BgField_GetNavigation(void);
-int NavGrid_FindNearbyCell(void *, Pos3W *, int, Pos3W *);
 
 inline int GetStartMarkerId(const int &group)
 {
@@ -75,10 +73,10 @@ Pos3W *Actor_ResolvePosition(Actor *actor, int kind, Pos3W *out, float x, float 
     }
     case 4:
         if (actor->flags & ACTOR_IS_MASTER) {
-            void *map = BgField_GetDesign();
+            void *map = (void *)BgField_GetDesign();
             Pos3W *marker;
             int id = GetStartMarkerId(actor->group);
-            marker = DesignData_FindStartMarker(map, id);
+            marker = (Pos3W *)DesignData_FindStartMarker((DesignData *)map, id);
             if (marker)
                 *out = *marker;
             else {
@@ -97,7 +95,7 @@ Pos3W *Actor_ResolvePosition(Actor *actor, int kind, Pos3W *out, float x, float 
         int ok = 0;
         Actor *other = Actor_FindByKind((actor->group ^ 1) * 2);
         if (other) {
-            if (NavGrid_FindNearbyCell(BgField_GetNavigation(), (Pos3W *)&other->position, 2, &found)) {
+            if (NavGrid_FindNearbyCell((NavGrid *)BgField_GetNavigation(), (Vec3 *)((Pos3W *)&other->position), 2, (Vec3 *)&found)) {
                 Copy(*out, found);
                 ok = 1;
             }

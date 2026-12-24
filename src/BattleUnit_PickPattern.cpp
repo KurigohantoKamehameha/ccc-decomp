@@ -1,12 +1,9 @@
 #include "game/unit_events.h"
 #include "game/rng.h"
-extern "C" {
-void List_ClearNoFail_0899FE38(void *);
-int UnitPattern_CheckConds(BattleUnit *, int, int, int, int, int, int, int, int);
-int UnitPattern_IsCommandAllowed(int, int);
-int UnitPattern_GetPriority(int);
-}
-
+#include "game/battle_unit_funcs.h"
+#include "game/list_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/unit_pattern_funcs.h"
 struct Al {
     Al() {}
 
@@ -23,18 +20,18 @@ struct TList : List<UnitPattern> {
         n->next = n;
         n->prev = n;
         head = n;
-        List_ClearNoFail_0899FE38(this);
+        List_ClearNoFail_0899FE38((ListHead *)this);
     }
 
     ~TList()
     {
-        List_ClearNoFail_0899FE38(this);
+        List_ClearNoFail_0899FE38((ListHead *)this);
         if (head)
             Mem_Free(head);
     }
 };
 
-extern "C" void BattleUnit_PickPattern(UnitPattern *ret, BattleUnit *unit, int *out, int *o1, int *o2, int *o3, int *o4)
+void BattleUnit_PickPattern(UnitPattern *ret, BattleUnit *unit, int *out, int *o1, int *o2, int *o3, int *o4)
 {
     bool found = false;
     UnitPattern best;

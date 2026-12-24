@@ -1,8 +1,9 @@
-struct ActorSettings;
+#include "game/area_funcs.h"
+#include "game/chara_data_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-int Area_UsesMotionPak4(int, int);
 
 int CharaData_GetModelFlags(ActorSettings *actorSettings, int arg1)
 {
@@ -36,7 +37,7 @@ int CharaData_GetModelFlags(ActorSettings *actorSettings, int arg1)
         var_s1_2 |= 0x800;
     }
     var_s1 = var_s1_2 | 0x200;
-    if ((Area_UsesMotionPak4(temp_a0_2, temp_a1) != 0) && (*arg0 & 0x80)) {
+    if ((Area_UsesMotionPak4() != 0) && (*arg0 & 0x80)) {
         var_s1 |= 0x100;
     }
     return var_s1;

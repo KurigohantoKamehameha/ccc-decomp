@@ -1,14 +1,13 @@
 #include "game/mob.h"
 #include "game/dungeon_damage.h"
+#include "game/dungeon_damage_funcs.h"
+#include "game/mob_funcs.h"
 
 extern "C" {
 struct Obj {
     char pad[0x50];
     struct DungeonDamageSlot slots[5];
 };
-
-void Mob_Update(struct Mob *);
-void Mob_UpdateParts(void *, int, int, int);
 
 void DungeonDamage_Update(void *oArg)
 {
@@ -26,7 +25,7 @@ void DungeonDamage_Update(void *oArg)
                 o->slots[i].flags = 0;
             } else {
                 Mob_Update(o->slots[i].mob);
-                Mob_UpdateParts(o->slots[i].mob->layout, 0, 0, 0);
+                Mob_UpdateParts((MobLayout *)o->slots[i].mob->layout, 0, 0, 0);
             }
         }
     }

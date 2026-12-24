@@ -1,4 +1,6 @@
 #include "game/mode_select.h"
+#include "game/mode_select_funcs.h"
+#include "game/mob_funcs.h"
 
 struct Lay {
     int f0;
@@ -15,13 +17,10 @@ struct Color {
 
 extern "C" {
 extern int g_ModeEasyParts[2], g_ModeNormalParts[2], g_ModeManiacParts[2];
-int Mob_FindPart(void *, int);
 int Mob_GetPartColor(void *, int);
 void Mob_SetPartColor(void *, int, int);
-void Mob_Draw(void *, int, float, float);
 void MenuIndicator_Draw(void *);
 void PopupDialog_Draw(void *);
-void ModeSelect_DrawText(ModeSelect *);
 
 void ModeSelect_Draw(ModeSelect *select)
 {
@@ -45,7 +44,7 @@ void ModeSelect_Draw(ModeSelect *select)
         }
         if (tbl) {
             for (i = 0; i < n; i++) {
-                int part = Mob_FindPart(((Lay *)select->mob)->mob, tbl[i]);
+                int part = Mob_FindPart((Script *)(((Lay *)select->mob)->mob), (const char *)tbl[i]);
                 if (part != -1) {
                     xc = Color(Mob_GetPartColor(((Lay *)select->mob)->mob, part));
                     xc.b[0] = 0xD;
@@ -55,7 +54,7 @@ void ModeSelect_Draw(ModeSelect *select)
                 }
             }
         }
-        Mob_Draw(((Lay *)select->mob)->mob, 0, 0, 0);
+        Mob_Draw((Script *)(((Lay *)select->mob)->mob), 0, 0, 0);
         MenuIndicator_Draw(((char *)&select->indicator));
         PopupDialog_Draw(((char *)&select->dialog));
         ModeSelect_DrawText(select);

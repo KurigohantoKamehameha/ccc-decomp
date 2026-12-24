@@ -1,3 +1,5 @@
+#include "game/save_dialog_task_funcs.h"
+
 extern "C" {
 typedef struct M M;
 typedef struct W W;

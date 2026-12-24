@@ -1,6 +1,7 @@
 #include "game/dlist.h"
+#include "game/d_list_funcs.h"
 
-extern "C" void DList_InsertAfter(DListNode *dListNode, DListNode *node)
+void DList_InsertAfter(DListNode *dListNode, DListNode *node)
 {
     node->next = dListNode->next;
     node->prev = dListNode;

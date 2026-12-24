@@ -3,12 +3,11 @@
 #include "game/save.h"
 #include "game/game_flags.h"
 #include "game/actor_actions.h"
+#include "game/event_funcs.h"
+#include "game/field_status_funcs.h"
+#include "game/field_trigger_funcs.h"
 
 extern "C" {
-extern unsigned char Event_IsActive(void);
-extern unsigned FieldStatus_GetFlags(void);
-extern DesignMarker *FieldTrigger_GetCurrentAndScript(int);
-
 int Actor_GetRuleAction(Actor *actor)
 {
     int action = ACTION_NONE;
@@ -20,7 +19,7 @@ int Actor_GetRuleAction(Actor *actor)
         if (!actor->kind) {
             if (!(FieldStatus_GetFlags() & 0x1C0))
                 return ACTION_NONE;
-            DesignMarker *trigger = FieldTrigger_GetCurrentAndScript(0);
+            DesignMarker *trigger = (DesignMarker *)FieldTrigger_GetCurrentAndScript(0);
             if (trigger && (trigger->flags & 2))
                 return ACTION_NONE;
         }

@@ -1,9 +1,9 @@
 #include "game/area_shape.h"
-struct Actor;
+#include "game/area_shape_funcs.h"
 
 extern "C" DListNode g_AreaShapeList;
 
-extern "C" AreaShape *AreaShape_FindByActor(Actor *owner)
+AreaShape *AreaShape_FindByActor(Actor *owner)
 {
     for (DListNode *n = g_AreaShapeList.next; n != &g_AreaShapeList; n = n->next) {
         AreaShape *shape = (AreaShape *)n->data;

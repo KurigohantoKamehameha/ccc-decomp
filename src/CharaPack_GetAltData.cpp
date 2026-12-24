@@ -1,3 +1,5 @@
+#include "game/chara_pack_funcs.h"
+
 struct Entry {
     int used;
     char p4[0x74];
@@ -10,7 +12,7 @@ struct Entry {
 
 extern "C" Entry *g_CharaPackEntries;
 
-extern "C" int CharaPack_GetAltData(int id)
+int CharaPack_GetAltData(int id)
 {
     int result = 0;
     Entry *entry = 0;

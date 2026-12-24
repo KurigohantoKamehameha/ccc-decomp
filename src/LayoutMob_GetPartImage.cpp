@@ -1,6 +1,8 @@
 #include "game/layout_funcs.h"
+#include "game/layout_mob_funcs.h"
+#include "game/mob_funcs.h"
 
-extern "C" int LayoutMob_GetPartImage(Mob *mob, int part, int *image)
+int LayoutMob_GetPartImage(Mob *mob, int part, int *image)
 {
     int found;
     if (!mob)

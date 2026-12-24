@@ -2,27 +2,25 @@
 
 extern "C" {
 #include "game/battle.h"
-void Effect_Delete(BattleObject *);
-BattleObject *EffectSystem_Create(int, int);
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/effect_bone_funcs.h"
+#include "game/effect_funcs.h"
+#include "game/effect_system_funcs.h"
 
-int BattleUnit_PlaceEffect(EventState *, BattleObject *, int, int, int);
 extern unsigned short g_EffectCallbackAfterFlag;
-int EffectBone_MoveParticles(void *);
-int EffectBone_FollowActor(void *);
-int EffectBone_Follow(void *);
-int EffectBone_Place(void *);
 
 void BattleUnit_CreateEffect(EventState *state, int id, int slot, int target, int mode, int flags)
 {
     if (state->events.size() >= 20 && id != -1) {
         List<BattleEvent>::iterator it = state->events.begin();
         BattleEvent oldest = *it;
-        Effect_Delete(oldest.object);
+        Effect_Delete((Effect *)oldest.object);
         state->events.erase(it);
     }
     BattleObject *object = 0;
     if (id != -1)
-        object = EffectSystem_Create(id, 1);
+        object = (BattleObject *)EffectSystem_Create(id, 1);
     if (object) {
         object->bone = slot;
         object->target = state->id;
@@ -41,7 +39,7 @@ void BattleUnit_CreateEffect(EventState *state, int id, int slot, int target, in
             object->updateArg = 0;
         } else if (mode == 3) {
             event.flags |= 0x20;
-            object->callback = EffectBone_FollowActor;
+            object->callback = (int (*)(void *))EffectBone_FollowActor;
             object->updateArg = 0;
         } else if (mode == 4) {
             event.flags |= 0x40;
@@ -49,7 +47,7 @@ void BattleUnit_CreateEffect(EventState *state, int id, int slot, int target, in
             object->updateArg = 0;
         } else if (mode == 5) {
             event.flags |= 0x80;
-            object->callback = EffectBone_Place;
+            object->callback = (int (*)(void *))EffectBone_Place;
             object->updateArg = 0;
         }
         Battle *battle = Battle_Get();
@@ -63,10 +61,10 @@ void BattleUnit_CreateEffect(EventState *state, int id, int slot, int target, in
             }
         }
         event.flags |= flags;
-        event.soundHandle = BattleUnit_PlaceEffect(state, object, slot, target, -1);
+        event.soundHandle = BattleUnit_PlaceEffect((BattleUnit *)state, object, slot, target, -1);
         state->events.push_back(event);
     } else if (target != -1) {
-        BattleUnit_PlaceEffect(state, 0, slot, target, -1);
+        BattleUnit_PlaceEffect((BattleUnit *)state, 0, slot, target, -1);
     }
 }
 }

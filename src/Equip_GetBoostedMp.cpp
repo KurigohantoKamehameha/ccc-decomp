@@ -1,9 +1,9 @@
 #include "game/actor_funcs.h"
 #include "game/item_param.h"
+#include "game/chara_funcs.h"
+#include "game/equip_funcs.h"
 
 extern "C" {
-int Chara_GetMaxMp(Actor *);
-
 int Equip_GetBoostedMp(EquipParam *equip, EquipParam *equipParam)
 {
     Actor *ac = Actor_FindByKind(0);

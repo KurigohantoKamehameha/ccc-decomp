@@ -1,16 +1,8 @@
 #include "game/vec_copy.h"
 #include "game/vec.h"
-
-extern "C" {
-double fabs(double);
-void Vfpu_Vec3Sub(Vec3Copy *, const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Add(Vec3Copy *, const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Scale(Vec3Copy *, const Vec3WA *, float);
-void Vfpu_Vec3Normalize(Vec3Copy *, const Vec3WA *);
-float Vfpu_Vec3Dot(const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Cross(Vec3WA *, const Vec3WA *, const Vec3WA *);
-int Geom_SphereVsSegment(Vec3Copy *, const Vec3WA *, const Vec3WA *, const Vec3WA *, float, float);
-}
+#include "game/geom_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/vfpu_funcs.h"
 
 inline void Copy(Vec3WA &o, const Vec3Copy &r)
 {
@@ -47,7 +39,7 @@ inline void Nrm(Vec3WA &o, const Vec3WA &a)
     Copy(o, r);
 }
 
-extern "C" int Geom_SphereVsFrustumFace(Vec3Copy *out, const Vec3WA *a, const Vec3WA *tri, Vec3WA *n, float radius, int num)
+int Geom_SphereVsFrustumFace(Vec3Copy *out, const Vec3WA *a, const Vec3WA *tri, Vec3WA *n, float radius, int num)
 {
     Vec3WA dir, hit, pt, st, c, e, f, q;
     float d = -(n->x * tri->x + n->y * tri->y + n->z * tri->z);
@@ -83,7 +75,7 @@ extern "C" int Geom_SphereVsFrustumFace(Vec3Copy *out, const Vec3WA *a, const Ve
         int j = 0;
         if (i != num - 1)
             j = i + 1;
-        if (Geom_SphereVsSegment(out, &tri[i], &tri[j], a, 0.0f, radius)) {
+        if (Geom_SphereVsSegment((Vec4 *)out, &tri[i], &tri[j], a, 0.0f, radius)) {
             n->x = a->x - out->x;
             n->y = a->y - out->y;
             n->z = a->z - out->z;

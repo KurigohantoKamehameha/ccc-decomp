@@ -1,3 +1,6 @@
+#include "game/day_funcs.h"
+#include "game/main_menu_funcs.h"
+
 extern "C" {
 extern const int g_Round1Triggers[2];
 extern const int g_Round2Triggers[2];
@@ -6,9 +9,6 @@ extern const int g_Round4Triggers[2];
 extern const int g_Round5Triggers[2];
 extern const int g_Round6Triggers[2];
 extern const int g_Round7Triggers[2];
-
-extern int Day_GetNearestRound(void);
-extern int MainMenu_CountItem(void *, int, int);
 
 static inline void AddPair(void *context, const int *pair, unsigned int *total)
 {

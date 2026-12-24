@@ -1,8 +1,8 @@
 #include "game/field_scene.h"
+#include "game/field_scene_funcs.h"
+#include "game/screen_fx_funcs.h"
 
 extern "C" {
-int ScreenFx_IsFieldFadeDone(void);
-
 int FieldScene_UpdateFade(FieldScene *fieldScene)
 {
     if (fieldScene->fadeInFrames <= 0)

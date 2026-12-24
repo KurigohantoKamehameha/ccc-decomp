@@ -1,9 +1,8 @@
 #include "game/actor_params.h"
 #include "game/actor.h"
+#include "game/chara_funcs.h"
 
 extern "C" {
-int Chara_GetKind(struct Actor *);
-
 int Chara_GetBaseId(Actor *actor)
 {
     int r = 0x22;

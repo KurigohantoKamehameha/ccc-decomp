@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/bpt.h"
+#include "game/bpt_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {

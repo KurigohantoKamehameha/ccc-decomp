@@ -1,7 +1,9 @@
-extern "C" char g_AreaShapeList[];
-extern "C" int DList_Init(void *);
+#include "game/area_shape_funcs.h"
+#include "game/d_list_funcs.h"
 
-extern "C" void AreaShape_InitList(void)
+extern "C" char g_AreaShapeList[];
+
+void AreaShape_InitList(void)
 {
-    DList_Init(g_AreaShapeList);
+    DList_Init((DListNode *)g_AreaShapeList);
 }

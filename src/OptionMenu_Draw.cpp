@@ -1,5 +1,7 @@
 #include "game/layout.h"
 #include "game/vec_copy.h"
+#include "game/selection_parts.h"
+#include "game/chunk_funcs.h"
 
 extern "C" {
 union Color {
@@ -43,14 +45,12 @@ extern const char *g_OptionMenuOptCsr01Part, *g_OptionMenuOptCsr02Part, *g_Optio
     *g_OptionMenuOptStg07Part, *g_OptionMenuOptCgr06Part;
 int OptionMenu_IsState(void *, const char *);
 int Number_CountDigits(int);
-int Layout_FindPart(void *, const char *);
 void Layout_GetPartPos(void *, int, Pos2W *);
 Color Layout_GetPartColorNamed(void *, const char *);
 void Layout_SetPartColorNamed(void *, const char *, Color);
 Pos2W Vfpu_Vec2Add(const Pos2W *, const Pos2W *);
 Pos2W Vfpu_Vec2Scale(const Pos2W *, float);
 void Number_DrawEx(int *, Pos2W *, Pos2W *, int, int, int, int, int, int, bool, int);
-const char *Chunk_Find(void *, int);
 void Layout_DrawWrappedText(void *, Pos2W *, Pos2W *, const char *, int, int, int, int, int, int, int);
 void Layout_ShowPartNamed(void *, const char *, int);
 void Layout_Draw(void *);
@@ -136,13 +136,13 @@ extern "C" void OptionMenu_Draw(S *s)
             Pos2W p1(0.0f, 0.0f);
             int d1 = Number_CountDigits(v1);
             if (d1 == 2) {
-                Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, g_OptionMenuSharNo0101Part), &p1);
+                Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, (int)g_OptionMenuSharNo0101Part), &p1);
             } else if (d1 == 1) {
                 Pos2W t;
                 Pos2W a(0.0f, 0.0f);
-                Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, g_OptionMenuSharNo0100Part), &a);
+                Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, (int)g_OptionMenuSharNo0100Part), &a);
                 Pos2W b(0.0f, 0.0f);
-                Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, g_OptionMenuSharNo0101Part), &b);
+                Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, (int)g_OptionMenuSharNo0101Part), &b);
                 p1 = Scale(t = Add(a, b), 0.5f);
             }
             Color c1 = Layout_GetPartColorNamed(s->lay, g_OptionMenuSharNo0101Part);
@@ -159,7 +159,7 @@ extern "C" void OptionMenu_Draw(S *s)
                 s->s750[0].flags |= g_SurfaceHidden;
             } else {
                 s->s750[0].flags &= ~g_SurfaceHidden;
-                Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, g_OptionMenuSharNo0100Part), &p1);
+                Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, (int)g_OptionMenuSharNo0100Part), &p1);
                 p1 += Pos2W(-10.0f, 0.0f);
                 s->s750[0].pos = p1;
                 SetFade(s->s750[0], c1.word);
@@ -170,13 +170,13 @@ extern "C" void OptionMenu_Draw(S *s)
             Pos2W p2(0.0f, 0.0f);
             int d2 = Number_CountDigits(v2);
             if (d2 == 2) {
-                Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, g_OptionMenuSharNo0103Part), &p2);
+                Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, (int)g_OptionMenuSharNo0103Part), &p2);
             } else if (d2 == 1) {
                 Pos2W t;
                 Pos2W a(0.0f, 0.0f);
-                Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, g_OptionMenuSharNo0102Part), &a);
+                Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, (int)g_OptionMenuSharNo0102Part), &a);
                 Pos2W b(0.0f, 0.0f);
-                Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, g_OptionMenuSharNo0103Part), &b);
+                Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, (int)g_OptionMenuSharNo0103Part), &b);
                 p2 = Scale(t = Add(a, b), 0.5f);
             }
             Color c2 = Layout_GetPartColorNamed(s->lay, g_OptionMenuSharNo0103Part);
@@ -193,7 +193,7 @@ extern "C" void OptionMenu_Draw(S *s)
                 s->s750[1].flags |= g_SurfaceHidden;
             } else {
                 s->s750[1].flags &= ~g_SurfaceHidden;
-                Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, g_OptionMenuSharNo0102Part), &p2);
+                Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, (int)g_OptionMenuSharNo0102Part), &p2);
                 p2 += Pos2W(-10.0f, 0.0f);
                 s->s750[1].pos = p2;
                 SetFade(s->s750[1], c2.word);
@@ -206,8 +206,8 @@ extern "C" void OptionMenu_Draw(S *s)
             int b = s->rates[i + 1];
             Pos2W pt(0.0f, 0.0f);
             Pos2W sz(g_DefaultTextSize, g_DefaultTextSize);
-            const char *text = Chunk_Find(s->text, s->cursor);
-            Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, s_font_00_5), &pt);
+            const char *text = (const char *)Chunk_Find(s->text, s->cursor);
+            Layout_GetPartPos(s->lay, Layout_FindPart(s->lay, (int)s_font_00_5), &pt);
             pt.x -= 8.0f;
             Layout_DrawWrappedText(s->lay, &pt, &sz, text, a, b, s->helpChars, 0x50, -1, 0, 3);
             int &fr = s->helpChars;

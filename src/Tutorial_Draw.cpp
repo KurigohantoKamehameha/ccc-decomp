@@ -1,9 +1,10 @@
 #include "game/tutorial.h"
+#include "game/battle_hud_funcs.h"
+#include "game/tutorial_funcs.h"
 
 extern "C" {
 extern void Gfx_DrawSprite(float x, float y, float scaleX, float scaleY, float rotation, unsigned int color, void *,
     void *, int id, void *, int);
-extern void BattleHud_FillRect(int color, int, void *, int, float x, float y, float width, float height);
 
 void Tutorial_Draw(Tutorial *state)
 {

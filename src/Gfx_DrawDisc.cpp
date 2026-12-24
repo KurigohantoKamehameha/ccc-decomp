@@ -1,13 +1,11 @@
 #include "game/vec.h"
 #include "game/gfx_vertex.h"
+#include "game/gfx_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/psp_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
-void *sceGuGetMemory(int);
-float cosf(float);
-float sinf(float);
-void Vfpu_Mat4TransformVec4(struct Vec4A *, void *, struct Vec4A *);
-void sceGuDrawArray(int, int, int, void *, void *);
-
 void Gfx_DrawDisc(void *a0, Vec3 *a1, Vec3WA *segsArg, unsigned int centerCol, unsigned int edgeCol, float radius)
 {
     int segs = (int)segsArg;
@@ -40,6 +38,6 @@ void Gfx_DrawDisc(void *a0, Vec3 *a1, Vec3WA *segsArg, unsigned int centerCol, u
         v[i].v = 0.0f;
         theta = da + theta;
     }
-    sceGuDrawArray(5, 0x19F, segs + 2, 0, v);
+    sceGuDrawArray(5, (void *)0x19F, segs + 2, 0, v);
 }
 }

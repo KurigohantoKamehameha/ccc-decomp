@@ -1,9 +1,9 @@
-extern "C" void *BgField_Get(void);
-extern "C" void Field_ReleaseMapPak(void *);
+#include "game/bg_field_funcs.h"
+#include "game/field_funcs.h"
 
-extern "C" void BgField_ReleaseMapPak(void)
+void BgField_ReleaseMapPak(void)
 {
-    void *p = BgField_Get();
+    void *p = (void *)BgField_Get();
     if (p)
         Field_ReleaseMapPak(p);
 }

@@ -1,5 +1,6 @@
-#include "game/funcs.h"
 #include "game/item_param.h"
+#include "game/item_funcs.h"
+#include "game/skill_data_funcs.h"
 
 extern "C" {
 typedef struct Source

@@ -1,3 +1,5 @@
+#include "game/battle_mem_funcs.h"
+
 struct Pool {
     unsigned int base, size, used;
 
@@ -16,7 +18,7 @@ struct Pool {
 
 extern "C" Pool g_BattleMem;
 
-extern "C" unsigned int BattleMem_New(unsigned int size, unsigned int align)
+unsigned int BattleMem_New(unsigned int size, unsigned int align)
 {
     unsigned int want = (align + size - 1) & ~(align - 1);
     if (g_BattleMem.base == 0) {

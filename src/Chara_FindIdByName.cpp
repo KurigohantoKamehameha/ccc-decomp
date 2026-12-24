@@ -1,7 +1,9 @@
+#include "game/chara_funcs.h"
+#include "game/libc_funcs.h"
+
 extern "C" {
 extern int g_CharaNameCount;
 extern char g_CharaNames[1][5];
-extern int strcmp(const char *, const char *);
 
 int Chara_FindIdByName(const char *name)
 {

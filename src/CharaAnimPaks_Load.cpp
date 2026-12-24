@@ -1,16 +1,12 @@
+#include "game/anim_arc_funcs.h"
+#include "game/anim_arc_header_funcs.h"
+#include "game/chara_anim_paks_funcs.h"
+#include "game/heap_funcs.h"
+#include "game/material_anim_funcs.h"
+
 extern "C" {
 extern const char D_089A84C8[1];
 extern const char *D_089BE5A8;
-void AnimArcHeader_Ctor(void *);
-int AnimArc_ReadHeader(void *, void *);
-void AnimArcHeader_Dtor(void *, int);
-void *AnimArc_GetEntryData(void *, void *, int);
-void MaterialAnim_SetData(void *, void *);
-void MaterialAnim_SetFlag(void *, const char *);
-void MaterialAnim_Ctor(void *);
-void *CharaAnimPaks_New(unsigned int);
-void *Heap_Get(int);
-void *Heap_NewOrFail(void *, unsigned int, int, int, const char *, int);
 }
 
 struct Arc {
@@ -32,7 +28,7 @@ inline Arc *NewRows(int m)
     int n = m;
     char *A = (char *)New(n * 0xC + g_ArrayHeaderSize);
     if (A)
-        r = func_0898854C(A + g_ArrayHeaderSize, n, 0xC, MaterialAnim_Ctor, 0);
+        r = func_0898854C(A + g_ArrayHeaderSize, n, 0xC, (void (*)(void *))MaterialAnim_Ctor, 0);
     return r;
 }
 
@@ -46,7 +42,7 @@ struct Dir {
     int f0, n;
     int v[6];
 
-    Dir() { AnimArcHeader_Ctor(this); }
+    Dir() { AnimArcHeader_Ctor((int *)this); }
 
     ~Dir() { AnimArcHeader_Dtor(this, 2); }
 };
@@ -63,14 +59,14 @@ extern "C" void CharaAnimPaks_Load(S *s, void *ar, unsigned char pooled)
     if (pooled)
         s->rows = NewRows(d.n);
     else
-        s->rows = func_089884F8(d.n, 0xC, MaterialAnim_Ctor, 0, CharaAnimPaks_New, 0, 0);
+        s->rows = func_089884F8(d.n, 0xC, (void (*)(void *))MaterialAnim_Ctor, 0, (void *(*)(unsigned int))CharaAnimPaks_New, 0, 0);
     if (!s->rows)
         return;
     s->n = d.n;
     s->ar = ar;
     for (int i = 0; i < s->n; i++) {
-        void *e = AnimArc_GetEntryData(ar, &d, i);
-        MaterialAnim_SetData(&s->rows[i], e);
-        MaterialAnim_SetFlag(&s->rows[i], D_089BE5A8);
+        void *e = AnimArc_GetEntryData((char *)ar, &d, i);
+        MaterialAnim_SetData((MaterialAnim *)&s->rows[i], (MaterialAnimData *)e);
+        MaterialAnim_SetFlag((MaterialAnim *)&s->rows[i], (unsigned int)D_089BE5A8);
     }
 }

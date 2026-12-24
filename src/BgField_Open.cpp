@@ -1,9 +1,10 @@
-extern "C" void *BgField_Get(int);
+#include "game/bg_field_funcs.h"
+
 extern "C" void BgField_Load(void *, int);
 
-extern "C" void BgField_Open(int a)
+void BgField_Open(int a)
 {
-    void *p = BgField_Get(a);
+    void *p = (void *)BgField_Get();
     if (p)
         BgField_Load(p, a);
 }

@@ -1,4 +1,6 @@
-extern "C" int CharaId_IsMaster(int p0)
+#include "game/chara_id_funcs.h"
+
+int CharaId_IsMaster(int p0)
 {
     if (p0 < 0) {
         return 0;

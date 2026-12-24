@@ -1,6 +1,7 @@
 #include "game/field_obj_list.h"
 #include "game/field_obj.h"
 #include "game/vec.h"
+#include "game/field_obj_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {

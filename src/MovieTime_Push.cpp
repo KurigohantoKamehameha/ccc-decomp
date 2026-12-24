@@ -1,6 +1,6 @@
-struct MovieTime;
-extern "C" {
+#include "game/movie_time_funcs.h"
 
+extern "C" {
 extern int g_MovieFrameTicks;
 
 unsigned int MovieTime_Push(MovieTime *movieTime, int param_2)

@@ -1,3 +1,6 @@
+#include "game/field_model_funcs.h"
+#include "game/model_funcs.h"
+
 extern "C" {
 struct E {
     char p[0x230];
@@ -11,9 +14,6 @@ struct O {
     int modelCount;
 };
 
-void Model_FreeBoneTweens(struct E *);
-void Model_FreeMaterialTweens(struct E *);
-
 void FieldModel_ReleaseInstance(void *o, void *p)
 {
     int i;
@@ -21,8 +21,8 @@ void FieldModel_ReleaseInstance(void *o, void *p)
         if (&((O *)o)->models[i] != (E *)p)
             continue;
         ((O *)o)->models[i].used = 0;
-        Model_FreeBoneTweens(&((O *)o)->models[i]);
-        Model_FreeMaterialTweens(&((O *)o)->models[i]);
+        Model_FreeBoneTweens((Model *)(&((O *)o)->models[i]));
+        Model_FreeMaterialTweens((Model *)(&((O *)o)->models[i]));
         break;
     }
 }

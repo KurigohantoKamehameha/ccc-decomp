@@ -1,6 +1,6 @@
-extern "C" void Binder_RequestSwitch(unsigned char);
+#include "game/binder_funcs.h"
 
-extern "C" void Binder_UseSavedData(unsigned char x)
+void Binder_UseSavedData(unsigned char x)
 {
     Binder_RequestSwitch(x);
 }

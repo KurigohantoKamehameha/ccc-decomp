@@ -1,12 +1,10 @@
 extern "C" {
 #include "game/battle.h"
 #include "game/battle_unit.h"
+#include "game/battle_funcs.h"
+#include "game/battle_hud_funcs.h"
+#include "game/battle_unit_funcs.h"
 }
-
-extern "C" void BattleHud_ShowDamage(struct BattleHud *, int, int, int, int, int, int);
-extern "C" void BattleUnit_StartAction(void *, int);
-extern "C" void BattleHud_ShowRecovery(struct BattleHud *, int, int, int, int, int, int, int);
-extern "C" void BattleUnit_CreateEffect(BattleUnit *, int, int, int, int, int);
 
 static inline void A1(struct BattleHud *const &c, const int &t, int f)
 {
@@ -26,7 +24,7 @@ static inline void F(struct BattleHud *const &c, const int &t, int s)
     BattleHud_ShowRecovery(c, t, -1, b, 12, 0, 0, 0);
 }
 
-extern "C" void BattleUnit_ShowTickResult(BattleUnit *update)
+void BattleUnit_ShowTickResult(BattleUnit *update)
 {
     if (!update->hasTickResult)
         return;
@@ -47,6 +45,6 @@ extern "C" void BattleUnit_ShowTickResult(BattleUnit *update)
         changed = 1;
     }
     if (changed) {
-        BattleUnit_CreateEffect(update, 0x119000A, 0, 105, 0, 0);
+        BattleUnit_CreateEffect((EventState *)update, 0x119000A, 0, 105, 0, 0);
     }
 }

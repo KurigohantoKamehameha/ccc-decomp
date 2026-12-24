@@ -1,4 +1,7 @@
-struct Beginning;
+#include "game/hud_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/mob_funcs.h"
+
 extern "C" {
 typedef struct Mob Mob;
 
@@ -16,9 +19,6 @@ extern char D_089BC47C[];
 extern char D_089BC484[];
 extern char D_089BC490[];
 extern char D_089BC49C[];
-extern int sprintf(char *, const char *, ...);
-extern int Mob_FindPart(Mob *, const char *);
-extern void Mob_SetPartImage(Mob *, int, int, int);
 
 void Hud_SetRemainingDigits(Beginning *beginning, int n)
 {
@@ -27,14 +27,14 @@ void Hud_SetRemainingDigits(Beginning *beginning, int n)
     char buf[0x20];
     int p;
     sprintf(buf, D_089BC47C, n);
-    p = Mob_FindPart(((Hud *)beginning)->lay->mob, D_089BC484);
+    p = Mob_FindPart((Script *)(((Hud *)beginning)->lay->mob), D_089BC484);
     if (p != -1)
-        Mob_SetPartImage(((Hud *)beginning)->lay->mob, p, 0, digits[buf[0] - '0']);
-    p = Mob_FindPart(((Hud *)beginning)->lay->mob, D_089BC490);
+        Mob_SetPartImage((Script *)(((Hud *)beginning)->lay->mob), p, 0, digits[buf[0] - '0']);
+    p = Mob_FindPart((Script *)(((Hud *)beginning)->lay->mob), D_089BC490);
     if (p != -1)
-        Mob_SetPartImage(((Hud *)beginning)->lay->mob, p, 0, digits[buf[1] - '0']);
-    p = Mob_FindPart(((Hud *)beginning)->lay->mob, D_089BC49C);
+        Mob_SetPartImage((Script *)(((Hud *)beginning)->lay->mob), p, 0, digits[buf[1] - '0']);
+    p = Mob_FindPart((Script *)(((Hud *)beginning)->lay->mob), D_089BC49C);
     if (p != -1)
-        Mob_SetPartImage(((Hud *)beginning)->lay->mob, p, 0, digits[buf[2] - '0']);
+        Mob_SetPartImage((Script *)(((Hud *)beginning)->lay->mob), p, 0, digits[buf[2] - '0']);
 }
 }

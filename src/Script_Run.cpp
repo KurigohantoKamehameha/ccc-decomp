@@ -1,8 +1,9 @@
 #include "game/script.h"
+#include "game/script_funcs.h"
 
 extern "C" int (*g_ScriptOpGroups[])(Script *);
 
-extern "C" void Script_Run(Script *s)
+void Script_Run(Script *s)
 {
     s->pc = s->exitCode;
     while (s->pc) {

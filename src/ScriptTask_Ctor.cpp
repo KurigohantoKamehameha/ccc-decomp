@@ -1,6 +1,12 @@
 #include "game/funcs.h"
 #include "game/script.h"
 #include "game/script_task.h"
+#include "game/render_task_funcs.h"
+#include "game/script_task_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/script_funcs.h"
+#include "game/list_link_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 typedef struct Scr {
@@ -16,9 +22,7 @@ typedef struct Task {
 } Task;
 
 extern char ScriptTask_vtable[];
-extern void ListLink_Init(void *);
 extern void *__vec_new(void *, int, int, void *);
-extern void *memset(void *, int, unsigned int);
 
 ScriptTask *ScriptTask_Ctor(ScriptTask *scriptTask, int count, int nscr, int ntask)
 {

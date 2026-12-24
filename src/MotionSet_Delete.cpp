@@ -1,8 +1,8 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/motion_set.h"
+#include "game/mem_funcs.h"
+#include "game/motion_set_funcs.h"
 
-extern "C" void MotionSet_Delete(MotionSet *motionSet)
+void MotionSet_Delete(MotionSet *motionSet)
 {
     if (motionSet) {
         if (motionSet->paks)

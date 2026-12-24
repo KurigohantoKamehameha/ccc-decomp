@@ -1,4 +1,6 @@
 #include "game/texture.h"
+#include "game/size_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 struct A {
     int f0;
@@ -15,8 +17,6 @@ struct B {
 };
 
 extern "C" {
-int Size_Align16OrFail(int);
-
 int TexBank_GetResourceSize(Texture *p)
 {
     if (!p)

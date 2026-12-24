@@ -1,7 +1,9 @@
+#include "game/psp_funcs.h"
+#include "game/se_voice_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-int sceSsNoteOff(int, int, int);
 int func_0899B6F8(int);
 extern int g_SeVoices;
 

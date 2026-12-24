@@ -1,6 +1,7 @@
 #include "game/save_dialog.h"
+#include "game/save_dialog_funcs.h"
 
-extern "C" int SaveDialog_GetResult(SaveDialog *saveDialog, bool raw)
+int SaveDialog_GetResult(SaveDialog *saveDialog, bool raw)
 {
     int m;
     if (raw) {

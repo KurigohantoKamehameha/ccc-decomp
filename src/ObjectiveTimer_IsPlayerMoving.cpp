@@ -1,4 +1,5 @@
 #include "game/actor_funcs.h"
+#include "game/objective_timer_funcs.h"
 
 extern "C" {
 extern int g_GameState;

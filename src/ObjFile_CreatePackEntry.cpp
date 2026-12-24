@@ -1,15 +1,14 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/obj_file.h"
+#include "game/heap_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/list_link_funcs.h"
+#include "game/obj_file_entry_funcs.h"
+#include "game/obj_file_funcs.h"
+#include "game/pack_file_funcs.h"
 
 extern "C" {
 extern ObjFileList g_ObjFileList;
 extern char D_089BE6B8[];
-void ObjFileEntry_Ctor(ObjFileEntry *);
-void ListLink_InsertAfter(ObjFileList *, ObjFileEntry *);
-int PackFile_GetCount(ObjFilePack *);
-void *memset(void *, int, unsigned int);
-char *strcpy(char *, const char *);
 
 ObjFileEntry *ObjFile_CreatePackEntry(const char *name, void *data, unsigned int flags, int size, int heap, void *(*create)(int, int), void (*release)(void *))
 {
@@ -47,7 +46,7 @@ ObjFileEntry *ObjFile_CreatePackEntry(const char *name, void *data, unsigned int
         n->packRefs = (int *)Heap_NewOrFail(Heap_Get(heap), bytes, 3, 16, D_089BE6B8, 0x284);
     memset(n->packRefs, 0, bytes);
     strcpy(n->name, name);
-    ListLink_InsertAfter(&g_ObjFileList, n);
+    ListLink_InsertAfter((ListLink *)&g_ObjFileList, (ListLink *)n);
     return r;
 }
 }

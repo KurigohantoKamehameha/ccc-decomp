@@ -2,6 +2,9 @@
 extern "C" {
 #include "game/battle.h"
 #include "game/game_camera.h"
+#include "game/battle_funcs.h"
+#include "game/game_camera_funcs.h"
+#include "game/vfpu_funcs.h"
 }
 
 struct Fighter {
@@ -11,9 +14,7 @@ struct Fighter {
     Pos3 position;
 };
 
-extern "C" void Vfpu_Vec3Sub(Pos3 *, const Pos3 *, const Pos3 *);
-
-extern "C" void GameCamera_SetShotSide(GameCamera *view, int side)
+void GameCamera_SetShotSide(GameCamera *view, int side)
 {
     Battle *battle = Battle_Get();
     if (!battle)

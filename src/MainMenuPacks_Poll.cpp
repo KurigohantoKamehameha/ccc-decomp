@@ -1,6 +1,6 @@
-extern "C" int MainMenuPacks_IsReady(int, int, int, int);
+#include "game/main_menu_packs_funcs.h"
 
-extern "C" void MainMenuPacks_Poll(int assets, int b, int c, int d)
+void MainMenuPacks_Poll(int assets, int b, int c, int d)
 {
-    MainMenuPacks_IsReady(assets, b, c, d);
+    MainMenuPacks_IsReady((CharacterAssets *)assets);
 }

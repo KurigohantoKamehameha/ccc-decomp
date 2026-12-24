@@ -1,7 +1,7 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/save.h"
 #include "game/script.h"
+#include "game/script_funcs.h"
+#include "game/script_op_funcs.h"
 
 extern "C" {
 int *ScriptOp_Money(Script *s)

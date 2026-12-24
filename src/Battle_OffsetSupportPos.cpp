@@ -1,11 +1,9 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
 #include "game/vec_ops.h"
-
-extern "C" {
-
-void Vec3_RotateY(Pos3W *, float, const Pos3W *);
-}
+#include "game/battle_funcs.h"
+#include "game/vec3_funcs.h"
+#include "game/vfpu_funcs.h"
 
 inline void Mul(Pos3W &o, const Pos3W &a, float k)
 {
@@ -27,7 +25,7 @@ inline void Rot(Pos3W &q, const Pos3W &a, float k, Pos3W &n)
 {
     Pos3W *w = &q;
     Normalize(n, a);
-    Vec3_RotateY(w, k, &n);
+    Vec3_RotateY((Vec3 *)w, (Vec3 *)&n, k);
 }
 
 inline BattleUnit *At(BattleUnit **u, int i)
@@ -37,7 +35,7 @@ inline BattleUnit *At(BattleUnit **u, int i)
     return u[i];
 }
 
-extern "C" void Battle_OffsetSupportPos(Battle *battle, Pos3W *dir, Pos3W *pos, bool side, int flag)
+void Battle_OffsetSupportPos(Battle *battle, Pos3W *dir, Pos3W *pos, bool side, int flag)
 {
     float w = 0.4f, f;
     if (!flag)

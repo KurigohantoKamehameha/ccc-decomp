@@ -1,6 +1,7 @@
-#include "game/funcs.h"
 extern "C" {
 #include "game/save.h"
+#include "game/money_funcs.h"
+#include "game/var_funcs.h"
 
 void Money_Add(int add)
 {

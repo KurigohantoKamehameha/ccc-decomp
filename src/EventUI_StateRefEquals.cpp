@@ -1,4 +1,5 @@
-struct MethodPtr;
+#include "game/event_ui_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

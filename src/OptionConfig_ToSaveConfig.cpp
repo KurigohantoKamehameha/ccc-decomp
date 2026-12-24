@@ -1,4 +1,5 @@
-struct OptionConfig;
+#include "game/option_config_funcs.h"
+
 extern "C" {
 struct In {
     int messageSpeed;

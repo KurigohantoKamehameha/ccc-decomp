@@ -1,10 +1,10 @@
 #include "game/field_obj_list.h"
 #include "game/field_obj.h"
+#include "game/field_obj_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 extern char *g_FieldObjLists[1];
-int strcmp(const char *, const char *);
-void FieldObj_Update(FieldObj *);
 
 void FieldObj_SetDisabled(const char *name, int id, int on)
 {

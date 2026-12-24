@@ -1,8 +1,8 @@
 #include "game/actor.h"
 #include "game/actor_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" float Angle_AbsDiffRad(float, float);
-extern "C" double fabs(double);
 
 int Actor_TurnToDeg(Actor *actor, float direction, float speed)
 {

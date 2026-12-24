@@ -1,5 +1,6 @@
 extern "C" {
 #include "game/chara_pack_entry.h"
+#include "game/chara_pack_funcs.h"
 
 int CharaPack_HasCharaId(int id)
 {

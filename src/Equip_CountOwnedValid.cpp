@@ -1,8 +1,6 @@
-#include "game/funcs.h"
+#include "game/equip_funcs.h"
 
 extern "C" {
-int Equip_GetOwnedAt(int param_1, unsigned int *param_2);
-
 int Equip_CountOwnedValid(void)
 {
     int iVar1;
@@ -15,7 +13,7 @@ int Equip_CountOwnedValid(void)
     iVar3 = 0;
     if (iVar3 < iVar1) {
         do {
-            iVar2 = Equip_GetOwnedAt(iVar3, 0);
+            iVar2 = (int)Equip_GetOwnedAt(iVar3, 0);
             if (iVar2 != 0) {
                 iVar4 = iVar4 + 1;
             }

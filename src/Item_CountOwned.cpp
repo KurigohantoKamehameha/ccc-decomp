@@ -1,6 +1,6 @@
-#include "game/funcs.h"
+#include "game/item_funcs.h"
 
-extern "C" int Item_CountOwned(void)
+int Item_CountOwned(void)
 {
     return Item_CountOwnedInCategory(2);
 }

@@ -1,6 +1,7 @@
-extern "C" int strlen(const char *);
+#include "game/libc_funcs.h"
+#include "game/str_funcs.h"
 
-extern "C" char *Str_FindLastChar(const char *s, char c)
+char *Str_FindLastChar(const char *s, char c)
 {
     int len, i;
     const char *p;

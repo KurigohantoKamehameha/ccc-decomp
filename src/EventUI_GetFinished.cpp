@@ -1,7 +1,7 @@
 #include "game/event_ui.h"
+#include "game/event_ui_funcs.h"
 
 extern "C" {
-
 int EventUI_GetFinished(EventUI *event)
 {
     unsigned char *new_var;

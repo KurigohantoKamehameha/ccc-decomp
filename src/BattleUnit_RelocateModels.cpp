@@ -1,4 +1,9 @@
 #include "game/battle_unit.h"
+#include "game/battle_unit_funcs.h"
+#include "game/cam_bank_funcs.h"
+#include "game/model_funcs.h"
+#include "game/motion_pak_funcs.h"
+#include "game/uv_anim_data_funcs.h"
 
 extern "C" {
 typedef struct Record
@@ -20,27 +25,22 @@ typedef struct Unit
     Holder *holder;
 } Unit;
 
-extern void Model_Relocate(void *);
-extern void MotionPak_Relocate(void *);
-extern void CamBank_Relocate(void *);
-extern void UvAnimData_Relocate(void *);
-
 void BattleUnit_RelocateModels(BattleUnit *unit)
 {
     if (unit->actor) {
-        Model_Relocate(&((Unit *)unit->actor)->state);
+        Model_Relocate((Model *)(&((Unit *)unit->actor)->state));
         if (((Unit *)unit->actor)->holder->record->resource)
-            MotionPak_Relocate(((Unit *)unit->actor)->holder->record->resource);
+            MotionPak_Relocate((MotionPak *)(((Unit *)unit->actor)->holder->record->resource));
     }
     if (unit->camBank)
-        CamBank_Relocate((void *)unit->camBank);
+        CamBank_Relocate((CamBank *)unit->camBank);
     if (unit->prop) {
-        Model_Relocate(*(void **)((Record *)unit->prop)->model);
+        Model_Relocate((Model *)(*(void **)((Record *)unit->prop)->model));
         if (unit->kind == 0x28)
-            UvAnimData_Relocate((char *)((Record *)unit->prop)->model + 0x24);
+            UvAnimData_Relocate((UvAnimData *)((char *)((Record *)unit->prop)->model + 0x24));
         Record *r = (Record *)unit->prop;
         if (*(unsigned int *)((char *)r + 4))
-            MotionPak_Relocate(r->resource);
+            MotionPak_Relocate((MotionPak *)r->resource);
     }
 }
 }

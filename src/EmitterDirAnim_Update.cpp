@@ -1,4 +1,7 @@
 #include "game/vec.h"
+#include "game/emitter_dir_anim_funcs.h"
+#include "game/key_anim_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 struct O {
@@ -8,21 +11,17 @@ struct O {
 };
 
 extern float g_EffectStep;
-char *KeyAnim_Advance(struct O *, int, int, float);
-float KeyAnim_GetRatio(struct O *, int, int);
-void EmitterDirAnim_Interpolate(struct O *, void *, int, int, void *, float);
-void Vfpu_Vec2Lerp(struct Vec3 *, void *, void *, float);
 
 void EmitterDirAnim_Update(void *o, int k)
 {
-    char *e = KeyAnim_Advance((O *)o, k, 0x1C, g_EffectStep);
+    char *e = (char *)KeyAnim_Advance((KeyAnim *)((O *)o), (void *)k, 0x1C, g_EffectStep);
     float f;
     if (!e)
         return;
-    f = KeyAnim_GetRatio((O *)o, k, 0x1C);
+    f = KeyAnim_GetRatio((KeyAnim *)((O *)o), (void *)k, 0x1C);
     if (f == 0.0f)
         return;
-    EmitterDirAnim_Interpolate((O *)o, &((O *)o)->direction, k, 0x1C, e, f);
+    EmitterDirAnim_Interpolate((O *)o, &((O *)o)->direction, (void *)k, 0x1C, e, f);
     Vfpu_Vec2Lerp(&((O *)o)->spread, e + 0x14, e + 0x30, f);
 }
 }

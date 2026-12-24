@@ -1,7 +1,7 @@
 extern "C" {
 #include "game/actor_funcs.h"
 #include "game/pad.h"
-void *memset(void *, int, unsigned);
+#include "game/libc_funcs.h"
 
 static inline unsigned char Active(int button)
 {

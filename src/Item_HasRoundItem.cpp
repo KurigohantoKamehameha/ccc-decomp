@@ -1,8 +1,8 @@
-#include "game/funcs.h"
 extern "C" {
 #include "game/save.h"
-extern int Day_GetRound(void);
-extern void *memcpy(void *, const void *, unsigned int);
+#include "game/day_funcs.h"
+#include "game/item_funcs.h"
+#include "game/libc_funcs.h"
 }
 extern "C" const int g_RoundTriggerItems[7][2];
 
@@ -19,7 +19,7 @@ static inline int RestrictIndex(const int &value, const int &low, const int &hig
     return result;
 }
 
-extern "C" int Item_HasRoundItem(int itemSlot)
+int Item_HasRoundItem(int itemSlot)
 {
     int packedItems[7][2];
     memcpy(packedItems, g_RoundTriggerItems, sizeof(packedItems));

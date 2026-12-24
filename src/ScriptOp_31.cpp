@@ -1,8 +1,8 @@
 #include "game/script.h"
+#include "game/field_status_funcs.h"
+#include "game/script_op_funcs.h"
 
-extern "C" int FieldStatus_GetFlags(void);
-
-extern "C" int *ScriptOp_31(Script *s)
+int *ScriptOp_31(Script *s)
 {
     if (((*s->pc >> 8) & 0xFF) == 0) {
         int v = FieldStatus_GetFlags();

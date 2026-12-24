@@ -1,3 +1,5 @@
-extern "C" void EffectContext_BeginUpdateStub(void)
+#include "game/effect_context_funcs.h"
+
+void EffectContext_BeginUpdateStub(void)
 {
 }

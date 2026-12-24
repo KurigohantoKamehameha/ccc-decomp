@@ -1,13 +1,15 @@
+#include "game/mem_funcs.h"
+#include "game/mission_funcs.h"
+
 struct P2 {
     int a, b;
 };
 struct T;
 extern "C" T *g_Mission;
 extern "C" P2 g_MissionText;
-extern "C" void *Mem_New(unsigned);
 extern "C" void Mission_Ctor(T *, int);
 
-extern "C" bool Mission_Open(int a)
+bool Mission_Open(int a)
 {
     if (!g_Mission) {
         g_MissionText.a = 0;

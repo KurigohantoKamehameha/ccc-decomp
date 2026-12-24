@@ -1,4 +1,5 @@
-struct BattleView;
-extern "C" void Battle_LoadStub(BattleView *arg0)
+#include "game/battle_funcs.h"
+
+void Battle_LoadStub(BattleView *arg0)
 {
 }

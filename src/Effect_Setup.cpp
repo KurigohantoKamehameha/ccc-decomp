@@ -1,4 +1,5 @@
-struct Effect;
+#include "game/effect_funcs.h"
+
 extern "C" {
 typedef struct F {
     unsigned short lo : 7, f7 : 1, f8 : 1, f9 : 1, f10 : 1, f11 : 1, hi : 4;

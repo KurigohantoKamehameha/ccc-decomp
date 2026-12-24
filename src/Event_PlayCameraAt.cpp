@@ -1,20 +1,21 @@
 #include "game/vec.h"
 #include "game/event.h"
 #include "game/game_camera.h"
+#include "game/game_camera_funcs.h"
+#include "game/event_funcs.h"
+#include "game/cam_bank_funcs.h"
 extern "C" GameCamera *g_Camera;
-extern "C" int CamBank_Find(void *, int);
-extern "C" void GameCamera_SetMode(GameCamera *, int, void *);
 extern "C" int EventRes_GetCount(void *, int);
 extern "C" void **EventRes_GetCamBank(void *, int);
 
-extern "C" void Event_PlayCameraAt(Event *o, int idx, Vec3W *pos, float yaw)
+void Event_PlayCameraAt(Event *o, int idx, Vec3W *pos, float yaw)
 {
     if (EventRes_GetCount(o->res, 6) < idx)
         return;
     void *u = *EventRes_GetCamBank(o->res, idx);
     if (!u)
         return;
-    int target = CamBank_Find(u, 0);
+    int target = (int)CamBank_Find((CamBank *)u, 0);
     if (target) {
         GameCamera *c = g_Camera;
         int flag = 0;

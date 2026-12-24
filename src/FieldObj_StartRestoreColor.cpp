@@ -1,9 +1,8 @@
 #include "game/field_obj.h"
 #include "game/model.h"
+#include "game/field_obj_funcs.h"
 
 extern "C" {
-void FieldObj_SetModelColor(struct FieldObj *, int);
-
 void FieldObj_StartRestoreColor(FieldObj *fieldObj, int a)
 {
     if (((struct Model **)fieldObj->vars) && *((struct Model **)fieldObj->vars)) {

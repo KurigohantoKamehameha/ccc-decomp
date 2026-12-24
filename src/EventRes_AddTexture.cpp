@@ -1,9 +1,8 @@
-#include "game/funcs.h"
-struct EventRes;
+#include "game/bust_tex_funcs.h"
+#include "game/event_res_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" {
-unsigned int BustTex_FindIdByPath(unsigned int param_1);
-
 void EventRes_AddTexture(EventRes *eventRes, unsigned int param_2, unsigned int param_3)
 {
     unsigned int uVar1;
@@ -22,11 +21,11 @@ void EventRes_AddTexture(EventRes *eventRes, unsigned int param_2, unsigned int 
             iVar4 = iVar4 + 1;
             iVar2 = iVar2 + 8;
         } while (iVar3 < 0xf);
-        uVar1 = BustTex_FindIdByPath(param_2);
+        uVar1 = BustTex_FindIdByPath((const char *)param_2);
         iVar2 = ((int)eventRes) + iVar4 * 8;
         *(unsigned int *)(iVar2 + 0x20bc) = uVar1;
         *(unsigned int *)(iVar2 + 0x20c0) = param_3;
-        TexBank_Load((void *)param_2, uVar1, 0);
+        TexBank_Load((char *)param_2, uVar1, 0);
         *(int *)(((int)eventRes) + 0x2cd8) = *(int *)(((int)eventRes) + 0x2cd8) + 1;
     }
     return;

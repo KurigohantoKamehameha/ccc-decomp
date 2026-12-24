@@ -1,22 +1,17 @@
-#include "game/funcs.h"
 #include "game/asset_selection.h"
 #include "game/sg_pack.h"
+#include "game/libc_funcs.h"
+#include "game/main_menu_funcs.h"
+#include "game/pak_funcs.h"
+#include "game/sg_entry_funcs.h"
+#include "game/sg_pack_funcs.h"
 extern "C" {
-
-void Pak_ReleaseByName(SgPack *);
-void SgPack_Release(void);
 AssetSelection SgList_GetCurrent(void);
-const char *MainMenu_MakeSgPakName(AssetSelection *);
-const char *MainMenu_MakeSgTxbPath(AssetSelection *);
-int SgEntry_GetTexBank(AssetSelection *);
-void SgEntry_Dtor(AssetSelection *, int);
-unsigned int strlen(const char *);
-void *memcpy(void *, const void *, unsigned int);
 
 int SgPack_StartLoad(SgPack *paths)
 {
     if (paths->state == 2) {
-        Pak_ReleaseByName(paths);
+        Pak_ReleaseByName((int)paths);
         Pak_Release((int)(paths->packPath));
     }
     SgPack_Release();

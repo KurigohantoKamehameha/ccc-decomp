@@ -1,4 +1,5 @@
 #include "game/stl.h"
+#include "game/mem_funcs.h"
 
 struct E {
     unsigned char active, enabled;

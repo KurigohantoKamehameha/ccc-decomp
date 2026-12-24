@@ -1,7 +1,8 @@
 #include "game/install_task.h"
-extern "C" void Install_GetResult(Install *);
+#include "game/install_funcs.h"
+#include "game/install_task_funcs.h"
 
-extern "C" void InstallTask_GetResult(InstallTask *installTask)
+void InstallTask_GetResult(InstallTask *installTask)
 {
     Install_GetResult(&installTask->install);
 }

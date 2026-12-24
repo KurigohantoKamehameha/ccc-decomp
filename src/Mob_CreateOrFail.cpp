@@ -1,6 +1,8 @@
-#include "game/funcs.h"
 #include "game/vec.h"
 #include "game/mob.h"
+#include "game/vfpu_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 typedef struct Owner {
@@ -15,10 +17,6 @@ typedef struct Src {
     int f4;
     void *buf;
 } Src;
-
-void *memset(void *, int, unsigned int);
-void *memcpy(void *, const void *, unsigned int);
-void Vfpu_Mat4Identity(Mat4 *);
 
 Mob *Mob_CreateOrFail(int n, Owner *owner, int cap, unsigned int flags, Src *src)
 {

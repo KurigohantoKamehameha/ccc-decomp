@@ -1,11 +1,12 @@
+#include "game/libc_funcs.h"
+#include "game/sg_item_funcs.h"
+
 struct S1 {
     char pad0[0x30];
     int f30;
 };
 
-extern "C" int memset(S1 *, int, int);
-
-extern "C" void *SgItem_Ctor(void *p0Arg)
+void *SgItem_Ctor(void *p0Arg)
 {
     S1 *p0 = (S1 *)p0Arg;
     p0->f30 = -1;

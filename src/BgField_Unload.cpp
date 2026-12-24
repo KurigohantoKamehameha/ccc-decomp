@@ -1,8 +1,30 @@
 #include "game/palette_list.h"
 #include "game/dungeon_map.h"
 #include "game/part_collision.h"
+#include "game/bg_field_funcs.h"
+#include "game/bust_tex_funcs.h"
+#include "game/collision_data_funcs.h"
+#include "game/collision_funcs.h"
+#include "game/collision_group_funcs.h"
+#include "game/color_anim_funcs.h"
+#include "game/design_data_funcs.h"
+#include "game/dungeon_icon_funcs.h"
+#include "game/field_directory_funcs.h"
+#include "game/field_model_funcs.h"
+#include "game/file_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/material_anim_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/model_funcs.h"
+#include "game/motion_funcs.h"
+#include "game/nav_grid_funcs.h"
+#include "game/palette_anim_funcs.h"
+#include "game/palette_list_funcs.h"
+#include "game/path_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/tex_bank_funcs.h"
+#include "game/uv_anim_data_funcs.h"
 extern "C" {
-
 struct Ent {
     int flags;
     char p4[0xC];
@@ -16,26 +38,8 @@ struct Ent {
     char p6A4[0x1C];
 };
 
-void PaletteList_Clear(PaletteList *);
 void BgField_ClearParts(void *);
-void Collision_Delete(void *);
-void CollisionData_Free(void *);
-void CollisionData_DeleteSeenFlags(void *);
-void CollisionGroup_Clear(void *);
-void NavGrid_Free(void *);
-int DesignData_GetModelCount(void *);
-void FieldModel_Delete(void *);
-void Mem_FreeHeap3(void *);
-void File_Free(void *);
-void DesignData_Free(void *);
-void ColorAnim_Unload(void *);
-void Motion_Release(void *);
-void MaterialAnim_Release(void *);
-void UvAnimData_Release(void *);
-void PaletteAnim_Clear(void *);
-void Model_Unload(void *);
 void Model_Reset(void *);
-void Model_ClearMotions(void *);
 void __vec_delete(void *, int, int, void *, int, int);
 
 struct Dir {
@@ -44,16 +48,6 @@ struct Dir {
     char pad[0x37D8];
 };
 
-void FieldDirectory_Ctor(Dir *);
-void FieldDirectory_Dtor(Dir *, int);
-int FieldDirectory_Find(int, Dir *);
-char *Path_GetExt(char *);
-int strcmp(const char *, const char *);
-char *strstr(const char *, const char *);
-int BustTex_FindIdByPath(char *);
-int DungeonIcon_FindIdByPath(char *);
-void TexBank_Free(int);
-void Sound_FreeBank(void *, int);
 extern void *g_Sound;
 extern const char D_08A1FE54[1], D_08A1FE24[1], D_08A1FE34[1];
 }
@@ -65,9 +59,9 @@ struct F {
 };
 
 struct D2 : Dir {
-    D2() { FieldDirectory_Ctor(this); }
+    D2() { FieldDirectory_Ctor((FieldDirectory *)this); }
 
-    ~D2() { FieldDirectory_Dtor(this, 2); }
+    ~D2() { FieldDirectory_Dtor((FieldDirectory *)this, 2); }
 };
 
 struct Vec {
@@ -122,7 +116,7 @@ struct Obj {
     int modelCount;
 };
 
-extern "C" void BgField_Unload(void *o)
+void BgField_Unload(void *o)
 {
     if (((Obj *)o)->id == -1)
         return;
@@ -137,7 +131,7 @@ extern "C" void BgField_Unload(void *o)
     if (((Obj *)o)->partCollisions) {
         for (int i = 0; i < ((Obj *)o)->modelCount; i++) {
             if (((Obj *)o)->partCollisions[i].collision)
-                Collision_Delete(((Obj *)o)->partCollisions[i].collision);
+                Collision_Delete((Collision *)(((Obj *)o)->partCollisions[i].collision));
             if (((Obj *)o)->partCollisions[i].data)
                 CollisionData_Free(((Obj *)o)->partCollisions[i].data);
         }
@@ -154,23 +148,23 @@ extern "C" void BgField_Unload(void *o)
     }
     if (((Obj *)o)->soundBanks.size()) {
         for (int *p = ((Obj *)o)->soundBanks.begin, *e = ((Obj *)o)->soundBanks.end; p != e; ++p)
-            Sound_FreeBank(g_Sound, *p);
+            Sound_FreeBank((Sound *)g_Sound, *p);
         ((Obj *)o)->soundBanks.clear();
     }
     if (((Obj *)o)->lightBox) {
         File_Free(((Obj *)o)->lightBox);
         ((Obj *)o)->lightBox = 0;
     }
-    CollisionGroup_Clear(((Obj *)o)->collisionList);
+    CollisionGroup_Clear((CollisionGroup *)(((Obj *)o)->collisionList));
     if (((Obj *)o)->navigation) {
-        NavGrid_Free(((Obj *)o)->navigation);
+        NavGrid_Free((int)(((Obj *)o)->navigation));
         ((Obj *)o)->navigation = 0;
     }
     if (((Obj *)o)->map) {
-        int n = DesignData_GetModelCount(((Obj *)o)->map->design);
+        int n = DesignData_GetModelCount((DesignData *)(((Obj *)o)->map->design));
         if (n > 0 && ((Obj *)o)->map->models)
             for (int i = 0; i < n; i++)
-                FieldModel_Delete(((Obj *)o)->map->models[i]);
+                FieldModel_Delete((FieldModel *)(((Obj *)o)->map->models[i]));
         if (((Obj *)o)->map->models) {
             Mem_FreeHeap3(((Obj *)o)->map->models);
             ((Obj *)o)->map->models = 0;
@@ -194,21 +188,21 @@ extern "C" void BgField_Unload(void *o)
     for (int i = 0; i < 5; i++) {
         Ent *p = &((Obj *)o)->models[i];
         if (p) {
-            ColorAnim_Unload(p->colorAnim);
-            Motion_Release(p->motion);
-            MaterialAnim_Release(p->materialAnim);
-            UvAnimData_Release(p->uvAnim);
-            PaletteAnim_Clear(p->paletteAnim);
-            Model_Unload(p->model);
+            ColorAnim_Unload((ColorAnim *)p->colorAnim);
+            Motion_Release((Motion *)p->motion);
+            MaterialAnim_Release((MaterialAnim *)p->materialAnim);
+            UvAnimData_Release((UvAnimData *)p->uvAnim);
+            PaletteAnim_Clear((PaletteAnim *)p->paletteAnim);
+            Model_Unload((Model *)p->model);
             Model_Reset(p->model);
-            Model_ClearMotions(p->model);
+            Model_ClearMotions((Model *)p->model);
             p->fadeActive = 0;
             p->flags = 0;
         }
     }
     {
         D2 dir;
-        if (FieldDirectory_Find(((Obj *)o)->id, &dir)) {
+        if (FieldDirectory_Find(((Obj *)o)->id, (FieldDirectory *)&dir)) {
             for (int i = 0; i < dir.n; i++) {
                 char *name = dir.e[i];
                 char *ext = Path_GetExt(name);

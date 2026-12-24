@@ -1,5 +1,6 @@
-extern "C" {
+#include "game/particle_pool_funcs.h"
 
+extern "C" {
 extern int g_ParticlePool;
 
 int ParticlePool_Get(int arg0)

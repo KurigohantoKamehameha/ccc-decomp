@@ -1,7 +1,7 @@
-extern "C" void sceGuEnable(int);
-extern "C" void sceGuDisable(int);
+#include "game/gfx_funcs.h"
+#include "game/psp_funcs.h"
 
-extern "C" void Gfx_EnableLight(unsigned char n, unsigned char on)
+void Gfx_EnableLight(unsigned char n, unsigned char on)
 {
     int s = 0xB;
     if (n == 1)

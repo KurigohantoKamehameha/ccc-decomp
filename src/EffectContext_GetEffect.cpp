@@ -1,3 +1,5 @@
+#include "game/effect_context_funcs.h"
+
 struct S1;
 
 struct S1 {
@@ -7,7 +9,7 @@ struct S1 {
 
 extern "C" S1 g_EffectContext;
 
-extern "C" int EffectContext_GetEffect(void)
+int EffectContext_GetEffect(void)
 {
     return g_EffectContext.effect;
 }

@@ -1,4 +1,6 @@
 #include "game/battle_digits.h"
+#include "game/battle_hud_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" {
 struct SpriteInfo {
@@ -6,13 +8,12 @@ struct SpriteInfo {
     int x, y;
 };
 
-SpriteInfo *TexBank_GetImage(int);
 int Gfx_DrawSprite(unsigned, int, int, float, float, float, float, float, int, int, int);
 
 int BattleHud_DrawSprite(float x, float y, float sx, float sy, float angle, unsigned color, int a, int b, int id,
     int layer, int priority, unsigned char right, unsigned char down)
 {
-    SpriteInfo *sprite = TexBank_GetImage(id);
+    SpriteInfo *sprite = (SpriteInfo *)TexBank_GetImage(id);
     if (!sprite)
         return 0;
     int dx, dy;

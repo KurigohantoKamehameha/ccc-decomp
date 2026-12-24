@@ -1,5 +1,11 @@
 #include "game/vec.h"
 #include "game/emitter.h"
+#include "game/effect_time_funcs.h"
+#include "game/force_keys_funcs.h"
+#include "game/key_anim_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/particle_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 typedef struct O {
@@ -20,16 +26,6 @@ typedef struct O {
     signed char state, flags;
 } O;
 
-float EffectTime_GetParticleStep(void);
-int KeyAnim_IsFlag4(void *);
-void Vfpu_Vec3Scale(Vec3 *, const Vec3 *, float);
-void sceVfpuMemset(void *, int, int);
-unsigned short ForceKeys_GetKind(void *);
-void Particle_GetForceWorld(O *, Vec3 *, float);
-void Particle_GetForceLocal(O *, Vec3 *, float);
-void Particle_GetForceRotated(O *, Vec3 *, float);
-void Vfpu_Vec3Add(Vec3 *, const Vec3 *, const Vec3 *);
-double fabs(double);
 double func_08994908(double, double);
 
 static __inline int Flip(Emitter *p)
@@ -52,7 +48,7 @@ void Particle_UpdateMove(void *o, Emitter *p)
         ((O *)o)->previousPosition = ((O *)o)->pos;
         r = ((O *)o)->forceStrength;
         s = ((O *)o)->speed;
-        int c = KeyAnim_IsFlag4(((O *)o)->forceAnim);
+        int c = KeyAnim_IsFlag4((KeyAnim *)(((O *)o)->forceAnim));
         int f = ((O *)o)->state;
         if (!c)
             r = dt * r;
@@ -64,17 +60,17 @@ void Particle_UpdateMove(void *o, Emitter *p)
         else if (s != 0.0f)
             Vfpu_Vec3Scale(&v, &((O *)o)->velocity, s);
         else
-            sceVfpuMemset(&v, 0, sizeof(Vec3));
+            sceVfpuMemset((unsigned char *)&v, 0, sizeof(Vec3));
         if (r != 0.0f) {
-            switch (ForceKeys_GetKind(p->forceKeys)) {
+            switch (ForceKeys_GetKind((char *)p->forceKeys)) {
             case 0:
-                Particle_GetForceWorld((O *)o, &d, r);
+                Particle_GetForceWorld((int)((O *)o), &d, r);
                 break;
             case 1:
-                Particle_GetForceLocal((O *)o, &d, r);
+                Particle_GetForceLocal((Particle *)((O *)o), &d, r);
                 break;
             case 2:
-                Particle_GetForceRotated((O *)o, &d, r);
+                Particle_GetForceRotated((Particle *)((O *)o), &d, r);
                 break;
             }
             if (flip)

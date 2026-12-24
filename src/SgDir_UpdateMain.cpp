@@ -1,3 +1,5 @@
-extern "C" void SgDir_UpdateMain(void)
+#include "game/sg_dir_funcs.h"
+
+void SgDir_UpdateMain(void)
 {
 }

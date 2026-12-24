@@ -1,4 +1,8 @@
 #include "game/battle_movement.h"
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/libc_funcs.h"
 
 struct MovingUnit {
     char pad00[0x30];
@@ -9,11 +13,6 @@ struct MovingUnit {
 };
 
 extern "C" {
-int BattleUnit_IsServant(BattleUnit *);
-float Chara_GetHpPercent(struct Actor *);
-void BattleUnit_PlayVoice(BattleUnit *, int, int);
-int rand(void);
-
 struct Random {
     unsigned state;
 

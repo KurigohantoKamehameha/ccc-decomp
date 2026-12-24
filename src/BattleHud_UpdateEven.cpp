@@ -1,7 +1,7 @@
 #include "game/layout.h"
 #include "game/battle_hud.h"
-extern "C" int Layout_IsMotionStop(void *);
-extern "C" void Layout_Update(void *);
+#include "game/battle_hud_funcs.h"
+#include "game/layout_funcs.h"
 
 struct H {
     BattleHud *s;
@@ -10,11 +10,11 @@ struct H {
     H(BattleHud *a) : s(a), l(((char *)&a->evenLayout)) {}
 };
 
-extern "C" void BattleHud_UpdateEven(BattleHud *hud)
+void BattleHud_UpdateEven(BattleHud *hud)
 {
     if (hud->evenVisible) {
         H saved(hud);
-        int end = Layout_IsMotionStop(saved.l);
+        int end = Layout_IsMotionStop((Layout *)saved.l);
         hud = saved.s;
         Layout *m = (Layout *)saved.l;
         if (end)

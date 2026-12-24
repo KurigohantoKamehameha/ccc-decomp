@@ -1,6 +1,7 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/battle_hud.h"
+#include "game/battle_funcs.h"
+#include "game/battle_hud_funcs.h"
+#include "game/layout_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -15,7 +16,7 @@ void BattleHud_PlayVs(BattleHud *hud, int vsStep)
                               (temp_a0 == 5) || (temp_a0 == 7) || (temp_a0 == 8) || (temp_a0 == 0xA))) {
         hud->vsStep = vsStep;
         if (vsStep != -1) {
-            Layout_PlayMotion(((void *)((char *)&hud->vsLayout)), vsStep, 1, 0);
+            Layout_PlayMotion((Layout *)(void *)((char *)&hud->vsLayout), vsStep, 1, 0);
         }
     }
 }

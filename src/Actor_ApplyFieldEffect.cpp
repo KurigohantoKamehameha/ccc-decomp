@@ -1,8 +1,8 @@
 #include "game/actor_funcs.h"
+#include "game/action_funcs.h"
 
 extern "C" {
 extern void Action_GetTargets(int *, int *, int *);
-extern void Action_Apply(Actor *, Actor *, Actor *, int *);
 
 void Actor_ApplyFieldEffect(Actor *arg)
 {

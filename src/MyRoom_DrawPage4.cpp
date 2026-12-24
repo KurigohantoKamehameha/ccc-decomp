@@ -3,15 +3,14 @@
 #include "game/funcs.h"
 #include "game/my_room.h"
 #include "game/layout.h"
+#include "game/my_room_funcs.h"
+#include "game/selection_parts.h"
 
 extern "C" {
 extern Vec2Zero g_LayoutTextScale;
 extern const char D_089BD0A8[1];
 ColorValue Layout_GetPartColorNamed(void *, const char *);
 void Layout_DrawText(void *, Vec2Zero *, Vec2Zero *, void *, unsigned int, int, int);
-void MyRoom_HighlightPart(struct MyRoom *, int, bool);
-int MyRoom_IsServantCostume(struct MyRoom *, int);
-void MyRoom_DrawPage4(struct MyRoom *);
 }
 
 void MyRoom_DrawPage4(MyRoom *myRoom)
@@ -46,7 +45,7 @@ void MyRoom_DrawPage4(MyRoom *myRoom)
                     col2 = Layout_GetPartColorNamed(((char *)&myRoom->background), D_089BD0A8);
                     Layout_DrawText(((char *)&myRoom->background), &pos2, &g_LayoutTextScale, txt2, col2.word, 0x10, 3);
                 }
-                MyRoom_HighlightPart(myRoom, it->part, false);
+                MyRoom_HighlightPart(myRoom, (const char *)it->part, false);
             }
             Layout_DrawText(((char *)&myRoom->background), &pos, &g_LayoutTextScale, txt, col.word, 0x10, 3);
         }

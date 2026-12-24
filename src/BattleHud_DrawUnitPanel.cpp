@@ -1,6 +1,12 @@
 #include "game/battle.h"
 #include "game/vec.h"
 #include "game/layout.h"
+#include "game/battle_hud_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/selection_parts.h"
+#include "game/battle_unit_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/chara_funcs.h"
 
 union Tint {
     unsigned int v;
@@ -74,22 +80,10 @@ struct S {
 };
 
 extern "C" {
-void BattleHud_DrawUnitName(BattleUnitView *, int, int);
-int Layout_FindPart(Layout *, const char *);
 void Layout_GetPartPos3(Layout *, int, Vec4 *);
 Tint Layout_GetPartColorNamed(Layout *, const char *);
-int Chara_GetHp(Actor *);
 void BattleHud_DrawNumber4(int, int, int, unsigned int, int, int, int);
-float Chara_GetHpPercent(Actor *);
-void BattleHud_DrawPercentBar(int, int, unsigned int, int, int, int, int, unsigned int, float, float);
-int Chara_GetMp(Actor *);
-float Chara_GetMpPercent(Actor *);
-int BattleUnit_Mp(int);
-bool Battle_CanUnitUseHougu(int);
 int Layout_SetPartNamed(Layout *, const char *, int);
-void BattleHud_DrawStatusIcons(S *, int);
-void BattleHud_DrawSprite(float, float, float, float, float, unsigned int, int, int, int, int, int, int, int);
-void Flag_Split(unsigned int, int *, int *);
 extern const char s_hp_no_pc[12], s_hp_no_enm[12], s_hp_gage_pc[12], s_hp_gage_enm[12], s_mp_no_pc[12],
     s_mp_gage_pc[12], s_extra_00[12], s_houg_icon_00[12], s_extra_01[12], s_houg_icon_01[12];
 extern float g_HudMpDrain;
@@ -118,7 +112,7 @@ inline int BattleUnitView::Cnt(int k) const
 
 inline void Part(Layout *l, const char *n, Vec4 *p, Tint *c)
 {
-    Layout_GetPartPos3(l, Layout_FindPart(l, n), p);
+    Layout_GetPartPos3(l, Layout_FindPart(l, (int)n), p);
     *c = Layout_GetPartColorNamed(l, n);
 }
 
@@ -163,7 +157,7 @@ inline void Icon(int side, int a, int tex, int z)
     BattleHud_DrawSprite(px, 2.0f, 1.0f, 1.0f, 0.0f, (a << 24) | 0xFFFFFF, 0, 0, tex, 0, z, 1, 1);
 }
 
-extern "C" void BattleHud_DrawUnitPanel(void *sArg, int side)
+void BattleHud_DrawUnitPanel(void *sArg, int side)
 {
     S *s = (S *)sArg;
     BattleView *b = ((BattleView *)Battle_Get());
@@ -280,7 +274,7 @@ extern "C" void BattleHud_DrawUnitPanel(void *sArg, int side)
             Layout_SetPartNamed(&s->layout, s_houg_icon_01, -1);
         }
     }
-    BattleHud_DrawStatusIcons(s, side);
+    BattleHud_DrawStatusIcons((BattleHud *)s, side);
     int fade = s->Fade(alpha);
     if (u && (v->kind == 18 || v->kind == 33)) {
         int n = v->chargeLevel;

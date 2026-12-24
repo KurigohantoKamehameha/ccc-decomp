@@ -1,6 +1,7 @@
 #include "game/screen_state.h"
+#include "game/event_ui_funcs.h"
 
-extern "C" void EventUI_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force)
+void EventUI_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force)
 {
     bool eq = screenStateRef->current == *((const ScreenStateFunc *)methodPtr);
     bool ch = !eq;

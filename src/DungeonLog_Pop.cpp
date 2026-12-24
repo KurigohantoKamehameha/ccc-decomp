@@ -1,11 +1,10 @@
 #include "game/dungeon_hud.h"
+#include "game/dungeon_log_funcs.h"
+#include "game/event_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/save_funcs.h"
 
 extern "C" {
-extern char *strcpy(char *, const char *);
-extern int Event_IsActive(void);
-extern void DungeonLog_SetCharaFace(DungeonHud *, int, int);
-extern int Save_SelectByPlayer(int);
-
 int DungeonLog_Pop(DungeonHud *dungeonHud)
 {
     int i;

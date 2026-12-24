@@ -1,10 +1,10 @@
 #include "game/render_task.h"
-#include "game/funcs.h"
 #include "game/script.h"
+#include "game/render_task_funcs.h"
+#include "game/script_funcs.h"
+#include "game/script_op_funcs.h"
 
 extern "C" {
-void RenderTask_AnimateRot(Script *s, int angle, int b, int c, int d, int mode);
-
 int *ScriptOp_23(Script *s)
 {
     int *pc = s->pc;

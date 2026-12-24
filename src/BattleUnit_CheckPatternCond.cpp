@@ -1,6 +1,9 @@
 #include "game/battle.h"
-
-extern "C" void Flag_Split(unsigned int, int *, int *);
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/unit_pattern_funcs.h"
 
 struct Flags {
     unsigned int w[3];
@@ -48,14 +51,6 @@ struct BattleView : Battle {
 
     bool Is(int m) const { return (flags & m) != 0; }
 };
-
-extern "C" {
-float Chara_GetHpPercent(Actor *);
-float Chara_GetMpPercent(Actor *);
-void Flag_Split(unsigned int, int *, int *);
-bool BattleUnit_HasEffectOp(BattleUnitView *, int);
-int UnitPattern_GetPriority(int);
-}
 
 inline bool HasA(const Flags *f, int n, int k)
 {
@@ -169,7 +164,7 @@ inline void BattleUnitView::Add(int i, int &c) const
     }
 }
 
-extern "C" bool BattleUnit_CheckPatternCond(BattleUnitView *unit, int type, int kind)
+bool BattleUnit_CheckPatternCond(BattleUnitView *unit, int type, int kind)
 {
     BattleView *b = ((BattleView *)Battle_Get());
     if (b == 0)

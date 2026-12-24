@@ -1,3 +1,5 @@
+#include "game/area_funcs.h"
+
 extern "C" {
 int Area_GetFloorTextId(int k)
 {

@@ -1,9 +1,8 @@
 #include "game/battle_unit.h"
+#include "game/battle_motion_funcs.h"
+#include "game/battle_unit_funcs.h"
 
 extern "C" {
-extern int BattleMotion_IsLoop(int);
-extern int BattleUnit_IsStateDone(BattleUnit *);
-
 int BattleUnit_IsActionDone(BattleUnit *unit)
 {
     int result = 1;

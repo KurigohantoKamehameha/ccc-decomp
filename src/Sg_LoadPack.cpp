@@ -1,19 +1,19 @@
 #include "game/sg.h"
 #include "game/state_prop.h"
+#include "game/sg_funcs.h"
 
 extern "C" char s_pack_sg[1];
 extern "C" MethodPtr Sg_LoadAssets_method;
 extern "C" void Pak_Request(const char *, int, int, int, int);
-extern "C" void Sg_SetPhase(void *, int);
 extern "C" int Pak_PendingCount(void);
 extern "C" void Sg_SetState(void *, const MethodPtr *, bool);
 
-extern "C" void Sg_LoadPack(Sg *sg)
+void Sg_LoadPack(Sg *sg)
 {
     switch (sg->state.phase) {
     case 0:
         Pak_Request(s_pack_sg, 0, -1, 0, 0);
-        Sg_SetPhase(((char *)&sg->state), 1);
+        Sg_SetPhase(&sg->state, 1);
         break;
     case 1:
         if (!Pak_PendingCount())

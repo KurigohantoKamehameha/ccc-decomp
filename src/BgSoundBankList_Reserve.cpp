@@ -1,6 +1,6 @@
-extern "C" void *Mem_New(unsigned int);
-extern "C" void Mem_Free(void *);
-extern "C" void memmove(void *, const void *, int);
+#include "game/bg_sound_bank_list_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/mem_funcs.h"
 
 struct U {};
 
@@ -10,7 +10,6 @@ struct F {
     F() : c(0) {}
 };
 
-extern "C" int BgSoundBankList_GetCopyTag();
 typedef int E;
 
 inline E *Copy2(E *first, E *last, E *out, const U &, const U &, const F &)
@@ -57,7 +56,7 @@ struct V {
     }
 };
 
-extern "C" void BgSoundBankList_Reserve(void *v, unsigned int n)
+void BgSoundBankList_Reserve(void *v, unsigned int n)
 {
     if (((V *)v)->capacity() < n) {
         const unsigned old = ((V *)v)->size();

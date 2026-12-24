@@ -1,4 +1,6 @@
-#include "game/funcs.h"
+#include "game/libc_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/sound_funcs.h"
 
 extern "C" {
 typedef struct Node {
@@ -25,8 +27,6 @@ typedef struct Sound {
 
 extern void *Sound_vtable[];
 extern Sound *g_Sound;
-void bzero(void *, int);
-void Sound_Init(Sound *);
 
 Sound *Sound_Ctor(Sound *sound)
 {
@@ -57,7 +57,7 @@ Sound *Sound_Ctor(Sound *sound)
     sound->seVolume = 10;
     sound->index = 0;
     g_Sound = sound;
-    Sound_Init(sound);
+    Sound_Init((SoundView *)sound);
     return sound;
 }
 }

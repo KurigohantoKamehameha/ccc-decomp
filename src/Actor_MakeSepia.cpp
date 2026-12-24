@@ -1,13 +1,10 @@
 #include "game/actor_funcs.h"
 #include "game/tex_ref.h"
 #include "game/texture.h"
+#include "game/model_funcs.h"
+#include "game/palette_funcs.h"
 
 extern "C" {
-extern int Model_GetTextureCount(Model *);
-extern void Model_MakePaletteSepia(Model *, int);
-extern int Palette_GetKind(Palette *), Palette_GetFormat(Palette *);
-extern void Palette_ToSepia(int, int, void *);
-
 void Actor_MakeSepia(Actor *actor)
 {
     Model *model = &actor->model;
@@ -26,7 +23,7 @@ void Actor_MakeSepia(Actor *actor)
                 Palette *palette = texture->palette;
                 int kind = Palette_GetKind(palette);
                 int format = Palette_GetFormat(texture->palette);
-                Palette_ToSepia(kind, format, texture->palette->colors);
+                Palette_ToSepia(kind, format, (int)texture->palette->colors);
             }
         }
     }

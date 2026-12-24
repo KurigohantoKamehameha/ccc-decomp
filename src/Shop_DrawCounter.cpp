@@ -1,4 +1,6 @@
 #include "game/vec.h"
+#include "game/number_funcs.h"
+#include "game/shop_funcs.h"
 
 namespace {
 
@@ -12,8 +14,6 @@ struct __attribute__((aligned(16))) DigitSize {
 extern "C" const int g_ShopDigitImages[10];
 extern "C" const float g_SmallDigitWidth;
 extern "C" const float D_089B85DC;
-extern "C" void Number_DrawEx(
-    const int *, const DigitSize *, const Vec2 *, int, int, int, int, int, int, unsigned char, int);
 
 static inline DigitSize CounterDigitSize()
 {
@@ -23,10 +23,10 @@ static inline DigitSize CounterDigitSize()
     return size;
 }
 
-extern "C" void Shop_DrawCounter(void *, const Vec2 *position, int number, int layer)
+void Shop_DrawCounter(void *, const Vec2 *position, int number, int layer)
 {
     if (number >= 0) {
         DigitSize size = CounterDigitSize();
-        Number_DrawEx(g_ShopDigitImages, &size, position, number, 3, 1, layer, 1, 15, 1, 0);
+        Number_DrawEx((int *)g_ShopDigitImages, (Vec2A *)&size, (Vec2A *)position, number, 3, 1, layer, 1, 15, 1, 0);
     }
 }

@@ -1,5 +1,6 @@
 #define BATTLE_UNIT_ARRAY
 #include "game/battle.h"
+#include "game/battle_funcs.h"
 
 struct BattleView : Battle {
     bool Flag(int m) { return (flags & m) != 0; }
@@ -10,7 +11,7 @@ float Chara_GetHpPercent(int);
 int Chara_GetSkill(int, int, int, int);
 }
 
-extern "C" bool Battle_CanUseHougu(int i)
+bool Battle_CanUseHougu(int i)
 {
     BattleView *b = ((BattleView *)Battle_Get());
     if (!b)

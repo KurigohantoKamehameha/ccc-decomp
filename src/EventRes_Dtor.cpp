@@ -1,8 +1,9 @@
-#include "game/funcs.h"
+#include "game/event_res_funcs.h"
+#include "game/mem_funcs.h"
 extern "C" char EventPicture_Dtor[];
 extern "C" int __vec_delete(int, int, int, void *, int, int);
 
-extern "C" void EventRes_Dtor(int p0, int p1)
+void EventRes_Dtor(int p0, int p1)
 {
     if (p0 == 0) {
         return;

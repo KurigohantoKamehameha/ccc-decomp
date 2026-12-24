@@ -1,7 +1,11 @@
-#include "game/funcs.h"
 #include "game/sg.h"
+#include "game/file_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/sg_funcs.h"
+#include "game/tex_bank_funcs.h"
 extern "C" {
-
 typedef struct AssetBuffer
 {
     void *data;
@@ -9,9 +13,6 @@ typedef struct AssetBuffer
 } AssetBuffer;
 
 typedef struct StateHandler StateHandler;
-
-extern int ResTable_Add(const char *, int);
-extern int LayoutRes_CenterScripts(int);
 
 typedef struct CachedAssets
 {
@@ -22,12 +23,10 @@ typedef struct CachedAssets
     void *images[5];
 } CachedAssets;
 
-extern void *memcpy(void *, const void *, unsigned int);
 extern CachedAssets g_SgFiles;
 extern const StateHandler Sg_Unload_method;
 extern const StateHandler Sg_UpdateOpen_method;
 extern void Sg_SetState(ScreenState *, const StateHandler *, unsigned char);
-extern void Sg_SetPhase(ScreenState *, int);
 extern const char s_interface_sg_sgselect_dat[1];
 extern const char s_interface_sg_sg_prof_dat[1];
 extern const char s_interface_sg_sg_details_dat[1];
@@ -56,13 +55,13 @@ void Sg_LoadAssets(Sg *menu)
         for (unsigned int index = 0; index < 5; ++index) {
             g_SgFiles.images[index] = 0;
         }
-        if (!LayoutRes_Load((void *)(s_interface_sg_sgselect_dat), 0x429, (void *)(1)) ||
-            !LayoutRes_Load((void *)(s_interface_sg_sg_prof_dat), 0x42A, (void *)(1)) ||
-            !LayoutRes_Load((void *)(s_interface_sg_sg_details_dat), 0x42B, (void *)(1)) ||
-            !LayoutRes_Load((void *)(s_interface_sg_sg_cursol_dat), 0x42D, (void *)(1)) ||
+        if (!LayoutRes_Load(s_interface_sg_sgselect_dat, 0x429, (void *)(1)) ||
+            !LayoutRes_Load(s_interface_sg_sg_prof_dat, 0x42A, (void *)(1)) ||
+            !LayoutRes_Load(s_interface_sg_sg_details_dat, 0x42B, (void *)(1)) ||
+            !LayoutRes_Load(s_interface_sg_sg_cursol_dat, 0x42D, (void *)(1)) ||
             !ResTable_Add(s_interface_sg_sgselect_mob, 0x429) || !ResTable_Add(s_interface_sg_sg_prof_mob, 0x42A) ||
             !ResTable_Add(s_interface_sg_sg_details_mob, 0x42B) || !ResTable_Add(s_interface_sg_sg_mot_mob_2, 0x42D) ||
-            !TexBank_Load((void *)(s_interface_sg_sgselect_tex_txb), 0x258, 0)) {
+            !TexBank_Load((char *)s_interface_sg_sgselect_tex_txb, 0x258, 0)) {
             Sg_SetState(&menu->state, &Sg_Unload_method, 0);
             break;
         }
@@ -76,7 +75,7 @@ void Sg_LoadAssets(Sg *menu)
     case 1: {
         g_SgFiles.records.size = 0;
         g_SgFiles.records.data =
-            File_Load((void *)(s_interface_sg_0000_bin), 0, (int)(&g_SgFiles.records.size), -1, 0, 0);
+            File_Load(s_interface_sg_0000_bin, 0, (int *)&g_SgFiles.records.size, -1, 0, 0);
         ScreenState *sequence = &menu->state;
         const unsigned char *file = static_cast<const unsigned char *>(g_SgFiles.records.data);
         if (!file || !g_SgFiles.records.size) {

@@ -1,7 +1,8 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
 extern "C" {
-
 inline BattleUnit *At(BattleUnit **u, int i)
 {
     if (i < 0 || i >= 4)

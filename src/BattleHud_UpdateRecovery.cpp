@@ -1,6 +1,8 @@
 #include "game/vec.h"
 #include "game/layout.h"
 #include "game/battle_hud.h"
+#include "game/battle_hud_funcs.h"
+#include "game/layout_funcs.h"
 
 template <class T> inline T Cl(const T &v, const T &lo, const T &hi)
 {
@@ -15,11 +17,6 @@ inline void SetPos(Layout *l, const Vec2WA &v)
     Vec2WA *d = (Vec2WA *)&l->pos;
     *d = v;
 }
-
-int Layout_IsMotionStop(void *);
-void Layout_PlayMotion(void *, int, int, int);
-void BattleHud_SetNumber(void *, int, int);
-void Layout_Update(void *);
 
 void BattleHud_UpdateRecovery(BattleHud *hud)
 {

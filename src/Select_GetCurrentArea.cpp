@@ -1,5 +1,5 @@
 #include "game/save.h"
-struct Select;
+#include "game/select_funcs.h"
 
 extern "C" {
 int Select_GetCurrentArea(Select *select)

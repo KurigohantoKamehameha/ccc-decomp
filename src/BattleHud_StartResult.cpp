@@ -2,6 +2,12 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
 #include "game/battle_hud.h"
+#include "game/battle_funcs.h"
+#include "game/battle_hud_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/fade_rect_funcs.h"
+#include "game/pad_funcs.h"
+#include "game/sound_funcs.h"
 extern "C" {
 struct Arg {
     int v[7];
@@ -10,12 +16,6 @@ struct Arg {
 extern int g_Pad, g_ResultSe, g_ResultPhase;
 extern unsigned char g_ResultHasMoney;
 extern void *g_Sound;
-void BattleHud_OpenCmdPanel(BattleHud *, int, bool, int, int);
-void Pad_Clear(int *);
-int Chara_GetMaxMp(int);
-int Chara_GetMaxHp(int);
-void Sound_ReleaseSe(void *, int, int);
-void FadeRect_FadeIn(void *);
 
 void BattleHud_StartResult(BattleHud *hud, Arg arg)
 {
@@ -34,16 +34,16 @@ void BattleHud_StartResult(BattleHud *hud, Arg arg)
         hud->damageMarkers[i].on = 0;
     }
     g_Save.totalExp += hud->resultExp;
-    Pad_Clear(&g_Pad);
+    Pad_Clear((PadRepeat *)&g_Pad);
     hud->resultFrame = 0;
     g_ResultHasMoney = hud->resultMoney > 0;
     hud->prevLevel = hud->resultLevel;
     Battle *b = Battle_Get();
     if (!b) {
         BattleUnit **units = b->units;
-        hud->prevMasterMaxMp = Chara_GetMaxMp(((int)units[2]->actor));
-        hud->prevMaxHp = Chara_GetMaxHp(((int)units[0]->actor));
-        hud->prevMaxMp = Chara_GetMaxMp(((int)units[0]->actor));
+        hud->prevMasterMaxMp = Chara_GetMaxMp(units[2]->actor);
+        hud->prevMaxHp = Chara_GetMaxHp(units[0]->actor);
+        hud->prevMaxMp = Chara_GetMaxMp(units[0]->actor);
     }
     hud->oldParamPoints = g_Save.paramPoints;
     int w = -1;
@@ -51,9 +51,9 @@ void BattleHud_StartResult(BattleHud *hud, Arg arg)
         w = 0;
     g_ResultPhase = w;
     if (g_ResultSe != -1) {
-        Sound_ReleaseSe(g_Sound, g_ResultSe, 5);
+        Sound_ReleaseSe((int)g_Sound, g_ResultSe, 5);
         g_ResultSe = -1;
     }
-    FadeRect_FadeIn((char *)hud + 0x580);
+    FadeRect_FadeIn((FadeRect *)((char *)hud + 0x580));
 }
 }

@@ -1,5 +1,6 @@
 #include "game/vec.h"
-struct Actor;
+#include "game/field_obj_funcs.h"
+#include "game/field_trap_funcs.h"
 
 extern "C" {
 typedef struct O {
@@ -14,8 +15,6 @@ typedef struct X {
 
 extern char *g_FieldObjLists[4];
 extern char D_08A211B4[];
-int FieldObj_FindScriptEntry(int, const char *, int *, int *);
-O *FieldObj_New(char *, int, int, Vec3W *, Vec4 *, Vec4 *, int, int);
 
 void FieldTrap_SpawnPoison(Actor *actor)
 {
@@ -32,7 +31,7 @@ void FieldTrap_SpawnPoison(Actor *actor)
     rot.y = 0.0f;
     rot.z = 0.0f;
     if (FieldObj_FindScriptEntry(-1, D_08A211B4, &a, &b))
-        o = FieldObj_New(g_FieldObjLists[1], a, b, &pos, &scale, &rot, 0, 0);
+        o = (O *)FieldObj_New((Obj8E0 *)g_FieldObjLists[1], a, b, &pos, (Vec3W *)&scale, (Vec3W *)&rot, 0, 0);
     if (o)
         o->owner = (X *)actor;
 }

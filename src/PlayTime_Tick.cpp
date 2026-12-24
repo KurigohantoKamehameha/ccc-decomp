@@ -1,5 +1,6 @@
 extern "C" {
 #include "game/save.h"
+#include "game/play_time_funcs.h"
 extern const unsigned long long g_PlayTimeStep;
 extern const unsigned long long g_PlayTimeMax;
 

@@ -1,4 +1,5 @@
-struct BattleUnit;
-extern "C" void BattleUnit_SuspendStub(BattleUnit *battleUnit)
+#include "game/battle_unit_funcs.h"
+
+void BattleUnit_SuspendStub(BattleUnit *battleUnit)
 {
 }

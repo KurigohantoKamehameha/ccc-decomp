@@ -1,8 +1,8 @@
 #include "game/actor_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 extern Actor g_ActorMgr[4];
-int strcmp(const char *, const char *);
 
 int ActorMgr_CountByName(const char *name)
 {

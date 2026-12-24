@@ -1,3 +1,5 @@
+#include "game/number_funcs.h"
+
 struct Number {
     char data;
     ~Number();
@@ -12,7 +14,7 @@ inline Number *Number_Get(void)
     return 0;
 }
 
-extern "C" void Number_Delete(void)
+void Number_Delete(void)
 {
     if (g_Number) {
         delete Number_Get();

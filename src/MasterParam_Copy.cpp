@@ -1,5 +1,6 @@
-extern "C" {
+#include "game/master_param_funcs.h"
 
+extern "C" {
 int memcpy(void *, int, int);
 extern int g_MasterParamTbl;
 

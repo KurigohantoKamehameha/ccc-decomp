@@ -1,13 +1,13 @@
-#include "game/funcs.h"
 #include "game/field_map.h"
+#include "game/field_map_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/pak_funcs.h"
 extern "C" char s_pack_field_map_03d_pak[1];
-extern "C" int sprintf(char *, const char *, ...);
-extern "C" void Pak_ReleaseByName(char *);
 
-extern "C" void FieldMap_ReleasePak(FieldMap *map)
+void FieldMap_ReleasePak(FieldMap *map)
 {
     char buf[256];
     sprintf(buf, s_pack_field_map_03d_pak, map->mapId);
-    Pak_ReleaseByName(buf);
+    Pak_ReleaseByName((int)buf);
     Pak_Release((int)(buf));
 }

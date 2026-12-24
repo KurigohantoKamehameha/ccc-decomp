@@ -1,6 +1,7 @@
-#include "game/funcs.h"
 extern "C" {
 #include "game/pad.h"
+#include "game/menu_input_funcs.h"
+#include "game/se_funcs.h"
 }
 
 static inline unsigned char Released(Pad *pad, int i)
@@ -8,7 +9,7 @@ static inline unsigned char Released(Pad *pad, int i)
     return pad->btn[i].pressed == 0;
 }
 
-extern "C" int MenuInput_SelectLeftRightShoulder(int *cur, int max, int min, unsigned char wrap, unsigned char sound)
+int MenuInput_SelectLeftRightShoulder(int *cur, int max, int min, unsigned char wrap, unsigned char sound)
 {
     int r = 0;
     int old = *cur;

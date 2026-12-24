@@ -1,6 +1,8 @@
+#include "game/dialog_box_funcs.h"
+
 extern "C" int g_DialogTextLayer;
 
-extern "C" int DialogBox_GetTextLayer(void)
+int DialogBox_GetTextLayer(void)
 {
     int ret;
     if (g_DialogTextLayer >= 0) {

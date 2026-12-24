@@ -1,4 +1,7 @@
-struct CharaPackInfo;
+#include "game/chara_pack_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/pak_funcs.h"
+
 struct Entry {
     char pad00[0x7C];
     int kind;
@@ -9,10 +12,6 @@ struct Entry {
 };
 
 extern "C" {
-void *memset(void *, int, unsigned);
-int sprintf(char *, const char *, ...);
-unsigned strlen(const char *);
-void Pak_Request(const char *, int, int, int, int);
 extern char g_CharaNames[1][5];
 extern const char s_pack_chara_pack_s_1d[1], s_pack_chara_pack_s_1d_1d[1], s_pack_chara_pack_s_d[1],
     s_pack_chara_pack_s[1], s_pack_chara_pack_s_d_2[1], s_pack_chara_pack_ner_2[1], s_pack_chara_pack_emi_2[1],

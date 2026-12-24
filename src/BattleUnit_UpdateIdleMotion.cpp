@@ -1,13 +1,10 @@
 #include "game/battle_unit.h"
 #include "game/actor.h"
+#include "game/battle_motion_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/model_funcs.h"
 
-extern "C" {
-int BattleMotion_IsLoop(int);
-int BattleUnit_PlayMotion(BattleUnit *, int, int);
-int Model_IsMotionDone(Model *);
-}
-
-extern "C" void BattleUnit_UpdateIdleMotion(BattleUnit *unit)
+void BattleUnit_UpdateIdleMotion(BattleUnit *unit)
 {
     int current = unit->motionId;
     int motion = current;

@@ -1,12 +1,12 @@
 #include "game/save.h"
-#include "game/funcs.h"
+#include "game/chara_param_funcs.h"
+#include "game/inventory_funcs.h"
+#include "game/level_funcs.h"
+#include "game/master_param_funcs.h"
+#include "game/save_funcs.h"
+#include "game/var_funcs.h"
 
 extern "C" {
-extern void Inventory_SetCount(int, int, int);
-extern int MasterParam_Copy(void *, int);
-extern int CharaParam_FindIndex(int);
-extern int Level_GetNextExp(int);
-
 void Save_SetPlayer(int profile)
 {
     if (profile == -1) {

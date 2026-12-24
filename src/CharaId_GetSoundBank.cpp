@@ -1,3 +1,5 @@
+#include "game/chara_id_funcs.h"
+
 extern "C" int g_CharaSoundBanks[30][2];
 
 struct Table {
@@ -53,7 +55,7 @@ struct Table {
     }
 };
 
-extern "C" int CharaId_GetSoundBank(int id)
+int CharaId_GetSoundBank(int id)
 {
     int r = -1;
     if (id >= 0 && id < 0x2F) {

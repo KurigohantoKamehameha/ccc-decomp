@@ -1,5 +1,6 @@
 #include "game/actor_funcs.h"
 #include "game/rng.h"
+#include "game/libc_funcs.h"
 
 struct __attribute__((aligned(16))) ZeroVec3 {
     float x, y, z;
@@ -8,8 +9,6 @@ struct __attribute__((aligned(16))) ZeroVec3 {
 };
 
 extern "C" {
-void *memset(void *, int, unsigned int);
-
 void Actor_ResetAi(Actor *actor)
 {
     memset(&actor->script2, 0, 0x180);

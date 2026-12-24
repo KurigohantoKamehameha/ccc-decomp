@@ -1,10 +1,9 @@
 #include "game/screen_break.h"
+#include "game/screen_break_funcs.h"
 
 extern "C" ScreenBreak g_ScreenBreak;
-extern "C" int ScreenBreak_DrawShards(int);
-extern "C" int ScreenBreak_DrawQuads(int);
 
-extern "C" void ScreenBreak_Draw(void)
+void ScreenBreak_Draw(void)
 {
     if (!(g_ScreenBreak.kind > 0)) {
         if (!(g_ScreenBreak.kind < 0)) {

@@ -1,8 +1,9 @@
 #include "game/file_buffer.h"
-#include "game/funcs.h"
+#include "game/file_buffer_funcs.h"
+#include "game/mem_funcs.h"
 extern "C" char FileBuffer_vtable[];
 
-extern "C" void FileBuffer_Dtor(FileBuffer *fileBuffer, int flag)
+void FileBuffer_Dtor(FileBuffer *fileBuffer, int flag)
 {
     if (fileBuffer) {
         fileBuffer->vtable = FileBuffer_vtable;

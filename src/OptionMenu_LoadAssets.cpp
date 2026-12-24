@@ -1,6 +1,9 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/option_menu.h"
+#include "game/file_ref_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/option_menu_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" {
 typedef struct AssetBuffer
@@ -19,7 +22,6 @@ extern char s_interface_option_0000_mob[1];
 extern char s_interface_option_0001_mob[1];
 extern char s_interface_option_option_00_txb[1];
 extern void OptionMenu_SetState(void *, char *, int);
-extern void OptionMenu_SetPhase(void *, int);
 
 void OptionMenu_LoadAssets(OptionMenu *menu)
 {
@@ -34,14 +36,14 @@ void OptionMenu_LoadAssets(OptionMenu *menu)
             !TexBank_Load(s_interface_option_option_00_txb, 0x13B, 0)) {
             OptionMenu_SetState(((char *)&menu->state), OptionMenu_Unload_method, 0);
         } else {
-            OptionMenu_SetPhase(((char *)&menu->state), 1);
+            OptionMenu_SetPhase(&menu->state, 1);
         }
         break;
     case 1:
-        if (!FileRef_Load((int)s_interface_option_msg_bin, &g_OptionMenuText.data, (int)&g_OptionMenuText.size)) {
+        if (!FileRef_Load((int)s_interface_option_msg_bin, (FileRef *)&g_OptionMenuText.data, (int)&g_OptionMenuText.size)) {
             OptionMenu_SetState(((char *)&menu->state), OptionMenu_Unload_method, 0);
         } else {
-            FileRef_Set(((AssetBuffer *)&menu->text), (int)g_OptionMenuText.data, g_OptionMenuText.size);
+            FileRef_Set((PopupDialog *)((AssetBuffer *)&menu->text), (int)g_OptionMenuText.data, g_OptionMenuText.size);
             OptionMenu_SetState(((char *)&menu->state), OptionMenu_UpdateOpen_method, 0);
         }
         break;

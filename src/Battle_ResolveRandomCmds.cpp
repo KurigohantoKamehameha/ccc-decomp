@@ -1,12 +1,10 @@
 #include "game/battle.h"
 #include "game/battle_unit.h"
 #include "game/rng.h"
+#include "game/battle_cmd_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/chara_funcs.h"
 extern "C" {
-
-int BattleCmd_PickRandom(int, int);
-int BattleCmd_IsSkill(int);
-int Chara_PickSkillCmd(int, int);
-
 inline BattleUnit *At(BattleUnit **u, int i)
 {
     if (i < 0 || i >= 4)
@@ -43,13 +41,13 @@ void Battle_ResolveRandomCmds(Battle *battle, int idx)
             battle->side[idx].cmd[i] = r;
         } else if (c == 0x22) {
             u = At(battle->units, idx);
-            battle->side[idx].cmd[i] = Chara_PickSkillCmd(((int)u->actor), 0);
+            battle->side[idx].cmd[i] = Chara_PickSkillCmd(u->actor, 0);
         } else if (c == 0x23) {
             u = At(battle->units, idx);
-            battle->side[idx].cmd[i] = Chara_PickSkillCmd(((int)u->actor), 1);
+            battle->side[idx].cmd[i] = Chara_PickSkillCmd(u->actor, 1);
         } else if (c == 0x24) {
             u = At(battle->units, idx);
-            battle->side[idx].cmd[i] = Chara_PickSkillCmd(((int)u->actor), 2);
+            battle->side[idx].cmd[i] = Chara_PickSkillCmd(u->actor, 2);
         } else if (c == 0x25 || c == 0x26 || c == 0x27) {
             int p = i != 0 ? battle->side[idx].cmd[i - 1] : 0;
             bool r;

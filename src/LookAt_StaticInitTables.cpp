@@ -1,3 +1,5 @@
+#include "game/look_at_funcs.h"
+
 struct V4 {
     float x, y, z, w;
 
@@ -32,7 +34,7 @@ extern Entry D_08A281C0[5];
 extern Entry D_08A28260[3];
 }
 
-extern "C" void LookAt_StaticInitTables(void)
+void LookAt_StaticInitTables(void)
 {
     D_08A274C0[0].v.Set(0.0f, 0.0f, 0.0f, 3.14f);
     V4 *v = &D_08A274C0[1].v;

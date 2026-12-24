@@ -3,6 +3,12 @@
 #include "game/battle_unit.h"
 #include "game/layout.h"
 #include "game/vec_ops.h"
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/list_funcs.h"
+#include "game/vfpu_funcs.h"
 
 inline void Mul(Pos3W &o, const Pos3W &a, float k)
 {
@@ -32,52 +38,8 @@ struct BattleUnitView : BattleUnit {
 };
 
 extern "C" {
-void BattleUnit_Show(BattleUnitView *, int, int, int);
-void BattleUnit_ClearEvents(void *, int);
-void BattleUnit_SetTurnTarget(BattleUnitView *, int, int);
-void Layout_PlayMotion(void *, int, int, int);
-void BattleUnit_Update(BattleUnitView *);
 int CharaId_HasAdvanceCam(int);
 int CharaId_HasReturnCam(int);
-void BattleUnit_GetForward(BattleUnitView *, Pos3W *);
-void BattleUnit_StartMotionCamera(BattleUnitView *, int);
-void BattleUnit_DeleteEffects(BattleUnitView *, int);
-void BattleUnit_CreateEffect(BattleUnitView *, int, int, int, int, int);
-int BattleUnit_PlayStateMotion(BattleUnitView *, int);
-void BattleUnit_PlayMotion(BattleUnitView *, int, int);
-int BattleUnit_IsServant(BattleUnitView *);
-int BattleUnit_PlayActionVoice(BattleUnitView *, int);
-void BattleUnit_PlayVoice(BattleUnitView *, int, int);
-void Flag_Split(int, int *, int *);
-void List_ClearNoFail_0899EFF8(int *);
-void List_ClearNoFail_0899FA78(int *);
-void List_ClearNoFail_0899F058(int *);
-void List_ClearNoFail_0899F0B8(int *);
-void List_ClearNoFail_0899F118(int *);
-void List_ClearNoFail_0899F178(int *);
-void List_ClearNoFail_0899F1D8(int *);
-void List_ClearNoFail_0899F238(int *);
-void List_ClearNoFail_0899F298(int *);
-void List_ClearNoFail_0899F2F8(int *);
-void List_ClearNoFail_0899F358(int *);
-void List_ClearNoFail_0899F3B8(int *);
-void List_ClearNoFail_0899F418(int *);
-void List_ClearNoFail_0899F478(int *);
-void List_ClearNoFail_0899F4D8(int *);
-void List_ClearNoFail_0899F538(int *);
-void List_ClearNoFail_0899F598(int *);
-void List_ClearNoFail_0899F5F8(int *);
-void List_ClearNoFail_0899F658(int *);
-void List_ClearNoFail_0899F6B8(int *);
-void List_ClearNoFail_0899F718(int *);
-void List_ClearNoFail_0899F778(int *);
-void List_ClearNoFail_0899F7D8(int *);
-void List_ClearNoFail_0899F838(int *);
-void List_ClearNoFail_0899F898(int *);
-void List_ClearNoFail_0899F8F8(int *);
-void List_ClearNoFail_0899F958(int *);
-void List_ClearNoFail_0899F9B8(int *);
-void List_ClearNoFail_0899FA18(int *);
 }
 
 inline bool Bt(const int (*f)[3], int i, int n)
@@ -108,7 +70,7 @@ inline void Vis(Actor *a, unsigned char v)
     a->model.motionPaused = v;
 }
 
-extern "C" void BattleUnit_SetState(BattleUnitView *unit, int st, int arg)
+void BattleUnit_SetState(BattleUnitView *unit, int st, int arg)
 {
     if (st < 0 || st >= 0x29)
         return;
@@ -136,7 +98,7 @@ extern "C" void BattleUnit_SetState(BattleUnitView *unit, int st, int arg)
             (*(int *)((char *)unit + 0x12A0))++;
     }
     if ((unit->kind == 0x12 || unit->kind == 0x21) && st == 0x1F && unit->state != st)
-        Layout_PlayMotion((int *)unit->layout, 0, 1, 0);
+        Layout_PlayMotion((Layout *)((int *)unit->layout), 0, 1, 0);
     if ((unit->kind == 0x12 || unit->kind == 0x21) && (st == 0x1D))
         hit = 1;
     if ((unit->kind == 0x24) && (st == 0x18 || st == 0x1A))
@@ -196,35 +158,35 @@ extern "C" void BattleUnit_SetState(BattleUnitView *unit, int st, int arg)
         unit->lastState = unit->state;
     unit->state = st;
     unit->frame = 0;
-    List_ClearNoFail_0899EFF8(&unit->pendingEntries);
-    List_ClearNoFail_0899FA78(&unit->messages);
-    List_ClearNoFail_0899F058(&unit->cameraEvents);
-    List_ClearNoFail_0899F0B8(&unit->events11DC);
-    List_ClearNoFail_0899F118(&unit->events11E0);
-    List_ClearNoFail_0899F178(&unit->events11E8);
-    List_ClearNoFail_0899F1D8(&unit->events11EC);
-    List_ClearNoFail_0899F238(&unit->effectEvents);
-    List_ClearNoFail_0899F298(&unit->events11F4);
-    List_ClearNoFail_0899F2F8(&unit->events11F8);
-    List_ClearNoFail_0899F358(&unit->events11FC);
-    List_ClearNoFail_0899F3B8(&unit->events1200);
-    List_ClearNoFail_0899F418(&unit->handEvents);
-    List_ClearNoFail_0899F478(&unit->weaponEvents);
-    List_ClearNoFail_0899F4D8(&unit->events120C);
-    List_ClearNoFail_0899F538(&unit->events1210);
-    List_ClearNoFail_0899F598(&unit->events1214);
-    List_ClearNoFail_0899F5F8(&unit->events1218);
-    List_ClearNoFail_0899F658(&unit->events121C);
-    List_ClearNoFail_0899F6B8(&unit->events1220);
-    List_ClearNoFail_0899F718(&unit->events1224);
-    List_ClearNoFail_0899F778(&unit->events1228);
-    List_ClearNoFail_0899F7D8(&unit->events122C);
-    List_ClearNoFail_0899F838(&unit->moveEvents);
-    List_ClearNoFail_0899F898(&unit->events1234);
-    List_ClearNoFail_0899F8F8(&unit->events1238);
-    List_ClearNoFail_0899F958(&unit->events123C);
-    List_ClearNoFail_0899F9B8(&unit->textEvents);
-    List_ClearNoFail_0899FA18(&unit->events1244);
+    List_ClearNoFail_0899EFF8((ListHead *)&unit->pendingEntries);
+    List_ClearNoFail_0899FA78((ListHead *)&unit->messages);
+    List_ClearNoFail_0899F058((ListHead *)&unit->cameraEvents);
+    List_ClearNoFail_0899F0B8((ListHead *)&unit->events11DC);
+    List_ClearNoFail_0899F118((ListHead *)&unit->events11E0);
+    List_ClearNoFail_0899F178((ListHead *)&unit->events11E8);
+    List_ClearNoFail_0899F1D8((ListHead *)&unit->events11EC);
+    List_ClearNoFail_0899F238((ListHead *)&unit->effectEvents);
+    List_ClearNoFail_0899F298((ListHead *)&unit->events11F4);
+    List_ClearNoFail_0899F2F8((ListHead *)&unit->events11F8);
+    List_ClearNoFail_0899F358((ListHead *)&unit->events11FC);
+    List_ClearNoFail_0899F3B8((ListHead *)&unit->events1200);
+    List_ClearNoFail_0899F418((ListHead *)&unit->handEvents);
+    List_ClearNoFail_0899F478((ListHead *)&unit->weaponEvents);
+    List_ClearNoFail_0899F4D8((ListHead *)&unit->events120C);
+    List_ClearNoFail_0899F538((ListHead *)&unit->events1210);
+    List_ClearNoFail_0899F598((ListHead *)&unit->events1214);
+    List_ClearNoFail_0899F5F8((ListHead *)&unit->events1218);
+    List_ClearNoFail_0899F658((ListHead *)&unit->events121C);
+    List_ClearNoFail_0899F6B8((ListHead *)&unit->events1220);
+    List_ClearNoFail_0899F718((ListHead *)&unit->events1224);
+    List_ClearNoFail_0899F778((ListHead *)&unit->events1228);
+    List_ClearNoFail_0899F7D8((ListHead *)&unit->events122C);
+    List_ClearNoFail_0899F838((ListHead *)&unit->moveEvents);
+    List_ClearNoFail_0899F898((ListHead *)&unit->events1234);
+    List_ClearNoFail_0899F8F8((ListHead *)&unit->events1238);
+    List_ClearNoFail_0899F958((ListHead *)&unit->events123C);
+    List_ClearNoFail_0899F9B8((ListHead *)&unit->textEvents);
+    List_ClearNoFail_0899FA18((ListHead *)&unit->events1244);
     unit->held = 0;
     Actor_SetSpeed(unit->actor, 1.0f);
     switch (st) {
@@ -237,7 +199,7 @@ extern "C" void BattleUnit_SetState(BattleUnitView *unit, int st, int arg)
             if (!CharaId_HasAdvanceCam(unit->kind)) {
                 Pos3W p, h, n, d;
                 Pos3W *w = &d, *pp = &p;
-                BattleUnit_GetForward(unit, w);
+                BattleUnit_GetForward(unit, (Vec3 *)w);
                 Normalize(n, d);
                 Mul(h, n, unit->speed);
                 Add(p, (*(Pos3W *)&unit->position), h);
@@ -247,7 +209,7 @@ extern "C" void BattleUnit_SetState(BattleUnitView *unit, int st, int arg)
         } else if (!CharaId_HasReturnCam(unit->kind)) {
             Pos3W p, h, m, n, d;
             Pos3W *w = &d, *pp = &p;
-            BattleUnit_GetForward(unit, w);
+            BattleUnit_GetForward(unit, (Vec3 *)w);
             Normalize(n, d);
             m.x = -n.x;
             m.y = -n.y;
@@ -259,11 +221,11 @@ extern "C" void BattleUnit_SetState(BattleUnitView *unit, int st, int arg)
     case 3:
         break;
     case 6:
-        BattleUnit_DeleteEffects(unit, 4);
+        BattleUnit_DeleteEffects((EventState *)unit, 4);
         break;
     case 8:
         if (unit->kind == 0x29)
-            BattleUnit_CreateEffect(unit, 0x336601E, 0, -1, 1, 4);
+            BattleUnit_CreateEffect((EventState *)unit, 0x336601E, 0, -1, 1, 4);
         break;
     }
     int ac = arg;

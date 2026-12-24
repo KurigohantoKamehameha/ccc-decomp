@@ -1,4 +1,6 @@
 #include "game/script_state.h"
+#include "game/field_obj_funcs.h"
+#include "game/libc_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -10,7 +12,6 @@ typedef struct Sub80
 } Sub80;
 
 extern Script g_FieldObjScripts[0x20];
-int strcmp(const char *, const char *);
 
 int FieldObj_FindScriptEntry(int unused, const char *name, int *outSlot, int *outIndex)
 {

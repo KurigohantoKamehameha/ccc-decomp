@@ -1,9 +1,8 @@
 #include "game/tex_ref.h"
 #include "game/texture.h"
+#include "game/tex_ref_funcs.h"
 
 extern "C" {
-unsigned int TexRef_GetClutBlocks(TexRef *);
-
 unsigned int *TexRef_WriteClutCmds(TexRef *texRef, unsigned int *c)
 {
     unsigned short f = ((TexImage *)((Texture *)texRef->texture)->image)->format;

@@ -1,4 +1,6 @@
-#include "game/funcs.h"
+#include "game/se_funcs.h"
+#include "game/sound_funcs.h"
+
 extern "C" {
 typedef struct SeEnt {
     int bank;
@@ -13,6 +15,6 @@ int Se_Play(int se)
 {
     if (se < 0)
         return 0;
-    return Sound_PlaySe(g_Sound, g_SeTable[se].bank, g_SeTable[se].id, g_SeTable[se].prio, 1, 0, 0x7F, 0x40);
+    return Sound_PlaySe((Sound *)g_Sound, g_SeTable[se].bank, g_SeTable[se].id, g_SeTable[se].prio, 1, 0, 0x7F, 0x40);
 }
 }

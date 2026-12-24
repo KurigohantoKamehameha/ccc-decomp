@@ -1,8 +1,8 @@
 #include "game/equip_menu.h"
 #include "game/state_of.h"
-struct Phase;
+#include "game/equip_menu_funcs.h"
 
-extern "C" void EquipMenu_SetParam(Phase *state, const EquipMenuParams *equipMenuParams)
+void EquipMenu_SetParam(Phase *state, const EquipMenuParams *equipMenuParams)
 {
     if (*equipMenuParams != ((StateOf<EquipMenuParams> *)state)->params) {
         EquipMenuParams *params = &((StateOf<EquipMenuParams> *)state)->params;

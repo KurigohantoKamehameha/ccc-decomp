@@ -1,5 +1,5 @@
-struct Actor;
-struct Model;
+#include "game/chara_data_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

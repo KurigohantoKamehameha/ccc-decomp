@@ -1,6 +1,8 @@
+#include "game/field_status_funcs.h"
+
 extern "C" int StatusList_RemoveByKey(int);
 
-extern "C" void FieldStatus_Remove(int a)
+void FieldStatus_Remove(int a)
 {
     StatusList_RemoveByKey(a);
 }

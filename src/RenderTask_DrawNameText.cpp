@@ -1,6 +1,7 @@
 #include "game/render_task.h"
 #include "game/mob_layout.h"
 #include "game/mob_part.h"
+#include "game/render_task_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {

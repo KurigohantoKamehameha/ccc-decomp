@@ -1,11 +1,12 @@
-#include "game/funcs.h"
 #include "game/battle.h"
 #include "game/actor.h"
+#include "game/battle_effect_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/skill_data_funcs.h"
 
 extern "C" {
-extern int BattleEffect_GetFieldSlot(void);
-extern float Chara_GetHpPercent(Actor *);
-
 int BattleUnit_CanUseSkill(BattleUnit *state, int skill, int slot)
 {
     Battle *battle = Battle_Get();

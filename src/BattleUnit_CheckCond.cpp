@@ -1,10 +1,11 @@
 #include "game/battle_unit.h"
+#include "game/battle_unit_funcs.h"
 
 struct BattleUnitView : BattleUnit {
     bool has(unsigned int m) { return (condFlags & m) != 0; }
 };
 
-extern "C" int BattleUnit_CheckCond(BattleUnit *battleUnit, int k)
+int BattleUnit_CheckCond(BattleUnit *battleUnit, int k)
 {
     BattleUnitView *unit = (BattleUnitView *)battleUnit;
     int r = 0;

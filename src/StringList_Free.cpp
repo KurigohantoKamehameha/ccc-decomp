@@ -1,6 +1,7 @@
-extern "C" int File_Free(int, int, int, int);
+#include "game/file_funcs.h"
+#include "game/string_list_funcs.h"
 
-extern "C" int StringList_Free(int ptr, int b, int c, int d)
+int StringList_Free(int ptr, int b, int c, int d)
 {
-    return File_Free(ptr, b, c, d);
+    return File_Free((void *)ptr);
 }

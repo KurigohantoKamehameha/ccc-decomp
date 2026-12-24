@@ -1,11 +1,11 @@
 extern "C" {
 #include "game/layout.h"
 #include "game/poem_task.h"
+#include "game/layout_funcs.h"
+#include "game/poem_task_funcs.h"
 }
 
-extern "C" void Layout_Draw(Layout *);
-
-extern "C" void PoemTask_Draw(PoemTask *poemTask)
+void PoemTask_Draw(PoemTask *poemTask)
 {
     Layout_Draw(&poemTask->layout);
 }

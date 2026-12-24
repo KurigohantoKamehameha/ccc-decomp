@@ -1,3 +1,5 @@
+#include "game/info_mat_pop_funcs.h"
+
 extern "C" {
 unsigned int InfoMatPop_IndexToId(unsigned int param_1)
 {

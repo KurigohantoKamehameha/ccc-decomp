@@ -1,7 +1,9 @@
+#include "game/osioki_funcs.h"
+
 struct O;
 typedef void (O::*Fn)();
 
-extern "C" void Osioki_CallState(const void *f, void *o)
+void Osioki_CallState(const void *f, void *o)
 {
     if (*((const Fn *)f))
         (((O *)o)->**((const Fn *)f))();

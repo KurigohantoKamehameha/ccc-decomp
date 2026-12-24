@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+#include "game/select_funcs.h"
 
 extern "C" {
 extern char D_089BCAA8[1];

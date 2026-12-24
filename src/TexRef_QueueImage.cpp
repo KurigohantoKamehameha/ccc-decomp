@@ -1,5 +1,6 @@
 #include "game/tex_ref.h"
 #include "game/texture.h"
+#include "game/tex_ref_funcs.h"
 #ifdef __cplusplus
 extern "C" {
 #endif

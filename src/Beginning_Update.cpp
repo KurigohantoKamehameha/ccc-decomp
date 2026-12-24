@@ -1,25 +1,21 @@
 #include "game/mob.h"
 #include "game/beginning.h"
+#include "game/hud_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/day_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/beginning_funcs.h"
 extern "C" {
 extern void *g_Sound;
 extern int Pak_PendingCount(void);
-extern void Beginning_LoadAssets(Beginning *);
-extern int Day_GetRound(void);
-extern void Mob_Play(Mob *, int, int, int);
-extern void Sound_PlaySeIndex(void *, int, int, int, int, int);
-extern int Mob_GetLength(Mob *);
-extern int Beginning_GetRemainingCount(Beginning *, int);
-extern void Hud_SetRemainingDigits(Beginning *, int);
-extern void Mob_Update(Mob *);
-extern void Mob_UpdateParts(void *, int, int, int);
 }
 
 static inline void PlaySeB(int id, bool b)
 {
-    Sound_PlaySeIndex(g_Sound, id, b ? 1 : 0, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex((Sound *)g_Sound, id, b ? 1 : 0, 0, 0x7F, 0x40);
 }
 
-extern "C" void Beginning_Update(Beginning *a0)
+void Beginning_Update(Beginning *a0)
 {
     switch (a0->state) {
     case 0:
@@ -96,7 +92,7 @@ extern "C" void Beginning_Update(Beginning *a0)
             break;
         }
         Mob_Update(((Mob *)a0->mob));
-        Mob_UpdateParts(((Mob *)a0->mob)->layout, 0, 0, 0);
+        Mob_UpdateParts((MobLayout *)(((Mob *)a0->mob)->layout), 0, 0, 0);
         break;
     }
 }

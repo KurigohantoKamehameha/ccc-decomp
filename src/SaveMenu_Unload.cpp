@@ -1,7 +1,14 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/layout.h"
 #include "game/save_menu.h"
+#include "game/field_funcs.h"
+#include "game/file_ref_funcs.h"
+#include "game/game_state_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/menu_indicator_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/save_menu_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" {
 typedef struct Request
@@ -12,9 +19,6 @@ typedef struct Request
 
 extern char g_SaveMenuText[1];
 extern const char SaveMenu_ReleasePack_method[1];
-extern void Field_RunScript(void *);
-extern void SaveMenu_SetParam(void *, Request *);
-extern void MenuIndicator_Release(void *);
 extern void SaveMenu_SetState(void *, const char *, void *);
 
 void SaveMenu_Unload(SaveMenu *menu)
@@ -31,10 +35,10 @@ void SaveMenu_Unload(SaveMenu *menu)
     request.c = 0;
     request.d = 0;
     job = ((char *)&menu->state);
-    SaveMenu_SetParam(job, &request);
-    MenuIndicator_Release(((char *)&menu->indicator));
+    SaveMenu_SetParam(job, (const SaveMenuParams *)&request);
+    MenuIndicator_Release(&menu->indicator);
     Layout_Release(&menu->layout);
-    FileRef_Free(g_SaveMenuText);
+    FileRef_Free((FileRef *)g_SaveMenuText);
     TexBank_Free(0x133);
     ResTable_Remove(0x405);
     LayoutRes_Unload(0x405);

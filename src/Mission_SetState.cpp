@@ -1,11 +1,11 @@
 #include "game/screen_state.h"
+#include "game/mission_funcs.h"
 struct O;
-extern "C" void Mission_SetStateRef(struct O *, const struct MethodPtr *, bool);
 
 extern "C" void Mission_SetState(ScreenState *screenState, MethodPtr v, bool b)
 {
     struct MethodPtr x, y;
     y = v;
     x = v;
-    Mission_SetStateRef((O *)screenState, &x, b);
+    Mission_SetStateRef((ScreenStateRef *)((O *)screenState), &x, b);
 }

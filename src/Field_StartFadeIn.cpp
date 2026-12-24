@@ -1,9 +1,9 @@
-extern "C" void *Field_Get(void);
-extern "C" void FieldScene_StartFadeIn(void *);
+#include "game/field_funcs.h"
+#include "game/field_scene_funcs.h"
 
-extern "C" void Field_StartFadeIn(void)
+void Field_StartFadeIn(void)
 {
-    void *p = Field_Get();
+    void *p = (void *)Field_Get();
     if (p)
-        FieldScene_StartFadeIn(p);
+        FieldScene_StartFadeIn((FieldScene *)p);
 }

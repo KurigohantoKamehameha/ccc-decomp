@@ -1,11 +1,10 @@
 #include "game/actor_funcs.h"
 #include "game/rng.h"
+#include "game/chara_sound_funcs.h"
 
 namespace {
 
 }
-
-extern "C" int CharaSound_PlaySe(int, int, int, int, int);
 
 void Actor_PlayActionSe(Actor *actor, int type)
 {

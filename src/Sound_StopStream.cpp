@@ -1,8 +1,8 @@
 #include "game/sound.h"
+#include "game/se_voice_funcs.h"
+#include "game/sound_funcs.h"
 
-extern "C" void SeVoice_ReleaseAll(void);
-
-extern "C" void Sound_StopStream(Sound *s)
+void Sound_StopStream(Sound *s)
 {
     SeVoice_ReleaseAll();
     s->queueDelay = -1;

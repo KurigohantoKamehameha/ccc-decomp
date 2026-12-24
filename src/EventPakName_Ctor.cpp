@@ -1,3 +1,5 @@
+#include "game/event_pak_name_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

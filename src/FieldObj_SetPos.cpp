@@ -1,5 +1,6 @@
 #include "game/model.h"
 #include "game/field_obj.h"
+#include "game/model_funcs.h"
 
 struct __attribute__((aligned(16))) Vec3View {
     float x, y, z;
@@ -24,8 +25,6 @@ struct __attribute__((aligned(16))) Vec3View {
 struct Handle {
     Model *model;
 };
-
-extern "C" void Model_BuildMatrix(Model *);
 
 static inline void SetPos(Model *m, const Vec3View *v)
 {

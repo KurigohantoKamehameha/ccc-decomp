@@ -1,9 +1,10 @@
+#include "game/time_icon_funcs.h"
+#include "game/dungeon_hud_funcs.h"
+#include "game/field_ui_funcs.h"
+
 extern "C" {
 void *BgField_Get(void);
 int BgField_IsDungeon(void *);
-void DungeonHud_Enable(void);
-void *TimeIcon_Get(void);
-void TimeIcon_Show(void *);
 
 void FieldUi_Enable(void)
 {
@@ -12,9 +13,9 @@ void FieldUi_Enable(void)
         if (BgField_IsDungeon(bg)) {
             DungeonHud_Enable();
         } else {
-            void *x = TimeIcon_Get();
+            void *x = (void *)TimeIcon_Get();
             if (x)
-                TimeIcon_Show(x);
+                TimeIcon_Show((int)x);
         }
     }
 }

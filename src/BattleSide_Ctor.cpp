@@ -1,3 +1,5 @@
+#include "game/battle_side_funcs.h"
+
 extern "C" {
 typedef struct Side
 {

@@ -1,11 +1,10 @@
+#include "game/battle_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 extern unsigned char g_BattleSuspendRequested, g_BattleResumeRequested;
 extern int g_BattleSuspended;
-extern void *Battle_Get(void);
-extern void Battle_OnResume(void *);
-extern void Battle_OnSuspend(void *);
 
 void Battle_HandleSuspend(void)
 {
@@ -15,9 +14,9 @@ void Battle_HandleSuspend(void)
     void *battle = Battle_Get();
     if (battle) {
         if (b)
-            Battle_OnResume(battle);
+            Battle_OnResume((Battle *)battle);
         else if (a || g_BattleSuspended)
-            Battle_OnSuspend(battle);
+            Battle_OnSuspend((Battle *)battle);
     }
 }
 #ifdef __cplusplus

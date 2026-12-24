@@ -1,3 +1,5 @@
+#include "game/msg_dialog_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

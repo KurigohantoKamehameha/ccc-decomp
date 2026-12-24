@@ -1,3 +1,5 @@
-extern "C" void LoadWait_Draw(void)
+#include "game/load_wait_funcs.h"
+
+void LoadWait_Draw(void)
 {
 }

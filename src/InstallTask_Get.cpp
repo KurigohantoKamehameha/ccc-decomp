@@ -1,6 +1,8 @@
+#include "game/install_task_funcs.h"
+
 extern "C" void *g_InstallTask;
 
-extern "C" void *InstallTask_Get(void)
+void *InstallTask_Get(void)
 {
     return g_InstallTask;
 }

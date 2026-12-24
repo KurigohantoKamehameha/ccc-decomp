@@ -1,10 +1,10 @@
 #include "game/field_scene.h"
+#include "game/field_funcs.h"
+#include "game/field_trap_funcs.h"
 
-extern "C" FieldScene *Field_Get(void);
-
-extern "C" void FieldTrap_SetStanOn(void)
+void FieldTrap_SetStanOn(void)
 {
-    FieldScene *scene = Field_Get();
+    FieldScene *scene = (FieldScene *)Field_Get();
     if (scene) {
         BattleParam *param = &scene->battle;
         if (param)

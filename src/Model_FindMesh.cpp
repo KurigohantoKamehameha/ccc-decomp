@@ -1,6 +1,7 @@
-extern "C" {
-int strcmp(char *, char *);
+#include "game/libc_funcs.h"
+#include "game/model_funcs.h"
 
+extern "C" {
 char *Model_FindMesh(int param_1, char *param_2)
 {
     int iVar1;

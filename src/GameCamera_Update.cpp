@@ -1,5 +1,6 @@
 #include "game/save.h"
 #include "game/vec_ops.h"
+#include "game/game_camera_funcs.h"
 
 struct Cam {
     char p00[0x48];
@@ -64,21 +65,8 @@ extern "C" {
 extern Cam *g_Camera;
 void GameCamera_UpdateFollow(Cam *);
 void GameCamera_UpdateBattle(Cam *);
-void GameCamera_UpdateFixed(Cam *);
-void GameCamera_UpdateMove(Cam *);
-void GameCamera_UpdateOnPath(Cam *);
 void GameCamera_UpdateShot(Cam *);
-void GameCamera_UpdateOrbit(Cam *);
-void GameCamera_UpdateKeyMove(Cam *);
-void GameCamera_UpdateBattleKey(Cam *);
-void GameCamera_ApplyViewport(Cam *, int);
-void GameCamera_UpdateShake(Cam *);
-void GameCamera_StepRoll(Cam *);
-void GameCamera_StepFov(Cam *);
-void GameCamera_ApplyToCamera(Cam *);
 void CamAnim_Apply(void *, char *, float *, char *, float, unsigned char);
-void GameCamera_SetFov(Cam *, float);
-void GameCamera_SetRoll(Cam *, float);
 
 void GameCamera_Update(Cam *cam)
 {
@@ -97,18 +85,18 @@ void GameCamera_Update(Cam *cam)
         break;
     case 3:
         if (!g_GameState.pauseMode)
-            GameCamera_UpdateFixed(cam);
+            GameCamera_UpdateFixed((GameCamera *)cam);
         break;
     case 4:
         if (g_GameState.pauseMode)
             break;
-        GameCamera_UpdateMove(cam);
+        GameCamera_UpdateMove((GameCamera *)cam);
         upd = 1;
     case 5:
         break;
     case 6:
     case 9:
-        GameCamera_UpdateOnPath(cam);
+        GameCamera_UpdateOnPath((GameCamera *)cam);
         break;
     case 7:
         GameCamera_UpdateShot(cam);
@@ -116,10 +104,10 @@ void GameCamera_Update(Cam *cam)
         break;
     case 8:
         if (!g_GameState.pauseMode)
-            GameCamera_UpdateOrbit(cam);
+            GameCamera_UpdateOrbit((GameCamera *)cam);
         break;
     case 11:
-        GameCamera_UpdateKeyMove(cam);
+        GameCamera_UpdateKeyMove((CamN *)cam);
         break;
     case 12: {
         if (cam->camAnim && !cam->camAnimPaused) {
@@ -129,18 +117,18 @@ void GameCamera_Update(Cam *cam)
         }
         g_Camera->SetEye(t, &cam->viewEye);
         g_Camera->SetAt(t, &cam->viewTarget);
-        GameCamera_SetFov(g_Camera, cam->fov);
-        GameCamera_SetRoll(g_Camera, cam->roll);
+        GameCamera_SetFov((GameCamera *)g_Camera, cam->fov);
+        GameCamera_SetRoll((GameCamera *)g_Camera, cam->roll);
         break;
     }
     case 13:
         GameCamera_UpdateFollow(cam);
         break;
     case 14:
-        GameCamera_UpdateBattleKey(cam);
+        GameCamera_UpdateBattleKey((GameCameraView *)cam);
         break;
     case 10:
-        GameCamera_ApplyViewport(cam, 0);
+        GameCamera_ApplyViewport((GameCamera *)cam, 0);
         break;
     }
     if (upd) {
@@ -149,10 +137,10 @@ void GameCamera_Update(Cam *cam)
         cam->PutAt(&u);
         cam->shakeTarget = u;
     }
-    GameCamera_UpdateShake(cam);
-    GameCamera_StepRoll(cam);
-    GameCamera_StepFov(cam);
-    GameCamera_ApplyToCamera(cam);
+    GameCamera_UpdateShake((GameCamera *)cam);
+    GameCamera_StepRoll((GameCamera *)cam);
+    GameCamera_StepFov((GameCamera *)cam);
+    GameCamera_ApplyToCamera((GameCamera *)cam);
     if (++cam->modeFrames >= 4)
         cam->flags &= ~0x100;
 }

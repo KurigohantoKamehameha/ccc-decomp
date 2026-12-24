@@ -1,9 +1,11 @@
-extern "C" void *g_BattleEffectLoader;
-extern "C" int BattleEffectLoader_IsVsLoaded(void *);
+#include "game/battle_effect_funcs.h"
+#include "game/battle_effect_loader_funcs.h"
 
-extern "C" int BattleEffect_IsVsLoaded(void)
+extern "C" void *g_BattleEffectLoader;
+
+int BattleEffect_IsVsLoaded(void)
 {
     if (g_BattleEffectLoader)
-        return BattleEffectLoader_IsVsLoaded(g_BattleEffectLoader);
+        return BattleEffectLoader_IsVsLoaded((int)g_BattleEffectLoader);
     return 0;
 }

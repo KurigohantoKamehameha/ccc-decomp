@@ -1,10 +1,13 @@
 #include "game/layout.h"
 #include "game/vec_copy.h"
 #include "game/part_id.h"
+#include "game/surface_funcs.h"
+#include "game/menu_indicator_funcs.h"
+#include "game/info_mat_pop_funcs.h"
+#include "game/info_matrix_funcs.h"
 
 extern "C" {
 extern unsigned int g_SurfaceHidden;
-void Surface_SetResource(void *, int);
 }
 
 union Color {
@@ -74,18 +77,8 @@ extern const char InfoMatrix_UpdateMain_method[1];
 void Layout_SetPartNamed(Layout *, const char *, int);
 void Layout_ClearPartImageNamed(Layout *, const char *);
 void Layout_SetLayer(Layout *, int);
-void MenuIndicator_Init(void *);
 void Layout_OverridePartColor(Layout *, int, int);
 void Layout_SetAllPartOffsets(Layout *, const Pos2 *);
-void Surface_SetResource(void *, int);
-void InfoMatrix_UpdateCharaPanel(void *);
-void InfoMatrix_SelectChara(void *, int);
-void InfoMatrix_UpdateLevel(void *);
-int InfoMatPop_IndexToId(int);
-int InfoMatPop_IdToIndex(int);
-void *InfoMatrix_GetRules(int);
-void InfoMatrix_InitGroups(void *, int, void *);
-void InfoMatrix_SetParam(void *, const Sel *);
 void InfoMatrix_SetState(void *, const char *, int);
 }
 
@@ -229,26 +222,26 @@ extern "C" void InfoMatrix_UpdateOpen(S *matrix)
     }
     if (matrix->openedFromGame == 0) {
         matrix->openStep = 1;
-        InfoMatrix_SelectChara(matrix, 0);
-        InfoMatrix_UpdateLevel(matrix);
+        InfoMatrix_SelectChara((InfoMatrix *)matrix, 0);
+        InfoMatrix_UpdateLevel((InfoMatrix *)matrix);
         matrix->charaPanelState = 3;
-        InfoMatrix_UpdateCharaPanel(matrix);
+        InfoMatrix_UpdateCharaPanel((InfoMatrix *)matrix);
     } else {
         matrix->openStep = 2;
         Sel sel = matrix->st.sel;
         if (InfoMatPop_IndexToId(matrix->startChara) != -1) {
-            InfoMatrix_SelectChara(matrix, matrix->startChara);
+            InfoMatrix_SelectChara((InfoMatrix *)matrix, (void *)matrix->startChara);
             sel.a = matrix->startChara;
         } else
-            InfoMatrix_SelectChara(matrix, 0);
+            InfoMatrix_SelectChara((InfoMatrix *)matrix, 0);
         sel.e = true;
-        InfoMatrix_SetParam(&matrix->st, &sel);
-        InfoMatrix_UpdateLevel(matrix);
+        InfoMatrix_SetParam(&matrix->st, (const InfoMatrixParams *)&sel);
+        InfoMatrix_UpdateLevel((InfoMatrix *)matrix);
     }
     for (int i = 0; i < 8; i++) {
-        void *d = InfoMatrix_GetRules(InfoMatPop_IdToIndex(InfoMatPop_IndexToId(i)));
+        void *d = (void *)InfoMatrix_GetRules(InfoMatPop_IdToIndex(InfoMatPop_IndexToId(i)));
         if (d)
-            InfoMatrix_InitGroups(&matrix->g[i], i, d);
+            InfoMatrix_InitGroups((MenuGroups *)&matrix->g[i], i, (const MenuGroupData *)d);
     }
     InfoMatrix_SetState(&matrix->st, InfoMatrix_UpdateMain_method, 0);
 }

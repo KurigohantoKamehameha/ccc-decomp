@@ -1,6 +1,7 @@
 #include "game/model.h"
+#include "game/model_funcs.h"
 
-extern "C" void Model_SetUvAnimSpeed(Model *o, float f)
+void Model_SetUvAnimSpeed(Model *o, float f)
 {
     o->uvSpeedScale = f;
 }

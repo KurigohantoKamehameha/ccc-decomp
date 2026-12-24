@@ -1,17 +1,15 @@
-extern "C" int sceGuGetAllStatus(void);
-extern "C" void GfxCmd_BeginState(void);
-extern "C" void GfxCmd_RunLayer(int, int);
-extern "C" void GfxCmd_FlushStub(void);
-extern "C" void sceGuSetAllStatus(int);
+#include "game/gfx_cmd_funcs.h"
+#include "game/psp_funcs.h"
+
 extern "C" int g_GfxLayerCount;
 
-extern "C" void GfxCmd_FlushBack(int arg0, int arg1, int arg2, int arg3)
+void GfxCmd_FlushBack(int arg0, int arg1, int arg2, int arg3)
 {
     int i;
-    int s = sceGuGetAllStatus();
+    int s = (int)sceGuGetAllStatus();
     GfxCmd_BeginState();
     for (i = 0; i < g_GfxLayerCount; i++)
         GfxCmd_RunLayer(i, 1);
     GfxCmd_FlushStub();
-    sceGuSetAllStatus(s);
+    sceGuSetAllStatus((void *)s);
 }

@@ -1,10 +1,11 @@
-#include "game/funcs.h"
 #include "game/motion.h"
+#include "game/file_funcs.h"
+#include "game/motion_funcs.h"
 
-extern "C" void Motion_Release(Motion *r)
+void Motion_Release(Motion *r)
 {
     if (r->data) {
-        File_Free((int)(r->data));
+        File_Free(r->data);
         r->data = 0;
     }
 }

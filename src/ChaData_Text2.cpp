@@ -1,6 +1,8 @@
+#include "game/cha_data_funcs.h"
+
 extern "C" char *g_ChaDataText;
 
-extern "C" char *ChaData_Text2(int i)
+char *ChaData_Text2(int i)
 {
     if (i < 0 || i >= 0x212)
         return 0;

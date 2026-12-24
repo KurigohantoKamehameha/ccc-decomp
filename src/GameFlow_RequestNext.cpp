@@ -1,6 +1,7 @@
 #include "game/game_flow.h"
+#include "game/game_flow_funcs.h"
 
-extern "C" void GameFlow_RequestNext(GameFlow *gameFlow)
+void GameFlow_RequestNext(GameFlow *gameFlow)
 {
     if (gameFlow->phase == 0x3) {
         return;

@@ -1,11 +1,12 @@
 #include "game/motion_pak.h"
 #include "game/motion.h"
+#include "game/motion_pak_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/file_funcs.h"
 
 extern "C" {
 extern char Motion_Dtor[], Heap3_Delete[];
 void func_08988788(void *, int, int, void *, void *, int);
-void File_Free(void *);
-void Mem_Free(void *);
 
 void MotionPak_Release(MotionPak *motionPak)
 {

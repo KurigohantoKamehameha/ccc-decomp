@@ -1,6 +1,7 @@
 #include "game/screen_state.h"
+#include "game/shop_funcs.h"
 
-extern "C" void Shop_SetPhase(ScreenState *screenState, int x)
+void Shop_SetPhase(ScreenState *screenState, int x)
 {
     screenState->phase = x;
 }

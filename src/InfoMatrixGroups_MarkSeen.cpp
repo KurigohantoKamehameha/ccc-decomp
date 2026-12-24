@@ -1,10 +1,10 @@
-#include "game/funcs.h"
-struct MenuGroups;
+#include "game/flag_funcs.h"
+#include "game/info_matrix_groups_funcs.h"
+#include "game/libc_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-int memset(signed char *, int, int);
 
 void InfoMatrixGroups_MarkSeen(MenuGroups *menuGroups)
 {

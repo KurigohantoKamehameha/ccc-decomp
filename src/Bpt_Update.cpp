@@ -1,8 +1,8 @@
 #include "game/bpt.h"
+#include "game/bpt_funcs.h"
+#include "game/task_funcs.h"
 
 extern "C" {
-extern void Task_SetEnabled(Bpt *, int);
-
 void Bpt_Update(Bpt *fade)
 {
     switch (fade->state) {

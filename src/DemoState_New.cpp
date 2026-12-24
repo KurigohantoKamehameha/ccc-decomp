@@ -1,8 +1,8 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/save.h"
+#include "game/demo_state_funcs.h"
+#include "game/field_state_funcs.h"
+#include "game/heap_funcs.h"
 extern "C" char D_08A1FAC8[1];
-extern "C" void FieldState_Ctor(void *, int);
 
 inline void *operator new(unsigned, void *p)
 {
@@ -21,7 +21,7 @@ struct R {
     R(A *q) : p(q) {}
 };
 
-extern "C" void *DemoState_New(void)
+void *DemoState_New(void)
 {
     g_GameState.nextState = 0;
     A *z = 0;

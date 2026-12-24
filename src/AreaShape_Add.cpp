@@ -1,10 +1,10 @@
-struct DesignMarker;
-extern "C" char g_AreaShapeList[];
-extern "C" int AreaShape_New();
-extern "C" int DList_InsertBefore(void *, int);
+#include "game/area_shape_funcs.h"
+#include "game/d_list_funcs.h"
 
-extern "C" void AreaShape_Add(DesignMarker *designMarker)
+extern "C" char g_AreaShapeList[];
+
+void AreaShape_Add(DesignMarker *designMarker)
 {
-    int r0 = AreaShape_New();
-    DList_InsertBefore((&g_AreaShapeList), (r0 + 16));
+    int r0 = (int)AreaShape_New(designMarker);
+    DList_InsertBefore((DListNode *)(&g_AreaShapeList), (DListNode *)(r0 + 16));
 }

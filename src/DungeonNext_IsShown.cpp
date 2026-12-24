@@ -1,6 +1,7 @@
 #include "game/dungeon_next.h"
+#include "game/dungeon_next_funcs.h"
 
-extern "C" unsigned char DungeonNext_IsShown(DungeonNext *next)
+unsigned char DungeonNext_IsShown(DungeonNext *next)
 {
     return next->visible;
 }

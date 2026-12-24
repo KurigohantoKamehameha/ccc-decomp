@@ -1,15 +1,14 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
+#include "game/skill_data_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/battle_cmd_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/battle_action_funcs.h"
 extern "C" {
-int BattleCmd_IsSkill(int);
-int Battle_GetUnitActionForCmd(Battle *, int, int, int);
-void Flag_Split(int, int *, int *);
 int Chara_GetSkill(int, int, unsigned char, int);
-int BattleAction_GetSkillSlot(int);
-bool BattleUnit_CanUseSkill(BattleUnit *, int, int);
 int Chara_GetAgility(int);
-int SkillData_Get1C(int);
-int SkillData_Get1A(int);
 }
 
 inline bool Bt(const int (*f)[3], int i, int n)
@@ -29,7 +28,7 @@ inline bool Any(const int *u, int f)
     return n > 0;
 }
 
-extern "C" int Battle_JudgeSkills(Battle *battle, int *act, int slot, unsigned char *out)
+int Battle_JudgeSkills(Battle *battle, int *act, int slot, unsigned char *out)
 {
     int res = -1;
     if (BattleCmd_IsSkill(act[0]) && BattleCmd_IsSkill(act[1])) {

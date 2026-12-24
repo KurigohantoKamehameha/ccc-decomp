@@ -1,22 +1,11 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
+#include "game/battle_funcs.h"
+#include "game/battle_hud_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/game_camera_funcs.h"
 extern "C" {
-
 extern void *g_Camera;
-int BattleUnit_IsActionDone(BattleUnit *);
-void BattleHud_SetHelpText(void *, int, int);
-void BattleUnit_Show(BattleUnit *, int, int, int);
-void BattleUnit_Hold(BattleUnit *, int, int, int);
-int Battle_CheckDown(Battle *, int);
-void GameCamera_SetMode(void *, int, int);
-void GameCamera_SetViewMode(void *, int, int);
-void GameCamera_SetBattleMode(void *, int);
-int Battle_HasRevive(Battle *);
-void Battle_StartRevive(Battle *);
-int Battle_HasSupportAction(Battle *);
-void Battle_StartSupportAction(Battle *);
-int Battle_HasExtraSkillAt(Battle *, int);
-void Battle_StartExtraSkill(Battle *);
 
 inline BattleUnit *At(BattleUnit **u, int i)
 {
@@ -43,15 +32,15 @@ int Battle_UpdateSupportAction(Battle *battle)
             n++;
     }
     if (n >= 4) {
-        BattleHud_SetHelpText(((void *)battle->hud), 0, 0);
+        BattleHud_SetHelpText(battle->hud, 0, 0);
         BattleUnit_Show(units[0], 0, 4, 0);
         BattleUnit_Show(units[0], 1, 5, 0);
         BattleUnit_Hold(units[0], 0, 0, 0);
         BattleUnit_Hold(units[0], 0, 3, 0);
         if (!Battle_CheckDown(battle, 0)) {
-            GameCamera_SetMode(g_Camera, 2, 0);
-            GameCamera_SetViewMode(g_Camera, 1, 1);
-            GameCamera_SetBattleMode(g_Camera, 4);
+            GameCamera_SetMode((GameCamera *)g_Camera, 2, 0);
+            GameCamera_SetViewMode((GameCamera *)g_Camera, 1, 1);
+            GameCamera_SetBattleMode((GameCamera *)g_Camera, 4);
             battle->stateFlags &= ~8;
             if (Battle_HasRevive(battle)) {
                 battle->stateFlags |= 0x20;
@@ -61,7 +50,7 @@ int Battle_UpdateSupportAction(Battle *battle)
                 Battle_StartSupportAction(battle);
             } else if (Battle_HasExtraSkillAt(battle, battle->actionIdx)) {
                 battle->stateFlags |= 0x100;
-                Battle_StartExtraSkill(battle);
+                Battle_StartExtraSkill((BattleView *)battle);
             } else {
                 battle->stateFlags |= 1;
             }

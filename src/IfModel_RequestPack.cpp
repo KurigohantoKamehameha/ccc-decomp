@@ -1,9 +1,10 @@
-#include "game/funcs.h"
+#include "game/if_model_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/pak_funcs.h"
 
 extern "C" {
 extern char *g_IfModelNames[1];
 extern char s_pack_s[1];
-int sprintf(char *, const char *, ...);
 
 void IfModel_RequestPack(int i)
 {

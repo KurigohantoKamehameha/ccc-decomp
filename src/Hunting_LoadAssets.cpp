@@ -1,12 +1,13 @@
-#include "game/funcs.h"
 #include "game/save.h"
+#include "game/hunting_funcs.h"
+#include "game/hunting_hud_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 inline void *operator new(unsigned n)
 {
     return Mem_New(n);
 }
-
-extern "C" void *HuntingHud_Ctor(void *);
 
 struct Hunt {
     char d[0x4C];
@@ -14,7 +15,6 @@ struct Hunt {
     Hunt() { HuntingHud_Ctor(this); }
 };
 
-extern "C" int HuntingHud_Start(void *);
 extern "C" int D_089BBFF0[1], D_089BBFF4[1];
 extern "C" char D_089BBFF8[1];
 extern "C" Hunt *g_HuntingHud;
@@ -37,11 +37,11 @@ static inline int Kind(void)
     return 0;
 }
 
-extern "C" void Hunting_LoadAssets(void)
+void Hunting_LoadAssets(void)
 {
     V v(240.0f, 136.0f, 0.0f);
     if (Kind())
         TexBank_Load(D_089BBFF8, 0x100, 0);
     g_HuntingHud = new Hunt;
-    HuntingHud_Start(g_HuntingHud);
+    HuntingHud_Start((int)g_HuntingHud);
 }

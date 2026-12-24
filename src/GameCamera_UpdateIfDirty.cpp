@@ -1,3 +1,5 @@
+#include "game/game_camera_funcs.h"
+
 struct B {
     char pad[0x44];
     virtual ~B();
@@ -8,7 +10,7 @@ struct C : B {
     unsigned flags;
 };
 
-extern "C" int GameCamera_UpdateIfDirty(void *c)
+int GameCamera_UpdateIfDirty(void *c)
 {
     if (((C *)c)->flags & 0x20) {
         ((C *)c)->f1();

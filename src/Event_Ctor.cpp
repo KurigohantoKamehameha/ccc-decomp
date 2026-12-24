@@ -1,6 +1,7 @@
 #include "game/script.h"
-
-extern "C" void *Mem_New(int);
+#include "game/script_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/event_funcs.h"
 
 inline void *operator new(unsigned n)
 {
@@ -36,9 +37,8 @@ struct O {
 
 extern "C" char EventActorRestore_Ctor[], EventHiddenActor_Ctor[];
 extern "C" void __vec_new(void *, int, int, void *);
-extern "C" void Event_PrepareScript(O *);
 
-extern "C" void *Event_Ctor(void *o, int a)
+void *Event_Ctor(void *o, int a)
 {
     int i;
     ((O *)o)->state = 4;
@@ -56,6 +56,6 @@ extern "C" void *Event_Ctor(void *o, int a)
     ((O *)o)->res = new X;
     for (i = 0; i < 20; i++)
         ((O *)o)->hiddenActors[i] = H(-1);
-    Event_PrepareScript((O *)o);
+    Event_PrepareScript((Event *)((O *)o));
     return ((O *)o);
 }

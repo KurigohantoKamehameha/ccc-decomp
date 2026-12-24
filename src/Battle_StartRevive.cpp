@@ -1,13 +1,12 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
 #include "game/vec_copy.h"
+#include "game/battle_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/battle_hud_funcs.h"
 extern "C" {
-
 struct Hud;
 
-int Chara_GetMaxHp(int);
-void BattleHud_ShowRecovery(Hud *, int, int, int, int, int, int, int);
-void Chara_SetHp(int, int);
 void BattleUnit_PlayVoice(BattleUnit *, int, int);
 void BattleUnit_StartAction(BattleUnit *, int);
 }
@@ -41,15 +40,15 @@ inline BattleUnit *At(BattleUnit **u, int i)
     return u[i];
 }
 
-extern "C" void Battle_StartRevive(Battle *battle)
+void Battle_StartRevive(Battle *battle)
 {
     BattleUnit **units = battle->units;
     if (battle->revived[0] && battle->revived[1]) {
         for (int i = 0; i < 2; i++) {
             BattleUnit *u = At(units, i);
-            int dmg = (int)((float)(Chara_GetMaxHp(((int)u->actor)) * battle->reviveHpPercent[i]) / 100.0f);
-            BattleHud_ShowRecovery(((Hud *)g_Battle->hud), u->side, dmg, -1, 12, 0, 0, 0);
-            Chara_SetHp(((int)u->actor), dmg);
+            int dmg = (int)((float)(Chara_GetMaxHp(u->actor) * battle->reviveHpPercent[i]) / 100.0f);
+            BattleHud_ShowRecovery((BattleHud *)((Hud *)g_Battle->hud), u->side, dmg, -1, 12, 0, 0, 0);
+            Chara_SetHp(u->actor, dmg);
             Hit hit;
             BattleUnit_StartHitEffect(u, hit);
             if (i == 0)

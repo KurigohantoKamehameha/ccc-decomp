@@ -1,9 +1,9 @@
 #include "game/actor_funcs.h"
 #include "game/costume.h"
+#include "game/costume_color_funcs.h"
 
 extern "C" {
 extern const ColorPair g_GlassColors[1];
-extern int CostumeColor_GetRgb(int, float *, float *, float *);
 
 int Actor_ApplyGlassColor(int id, Actor *actor)
 {

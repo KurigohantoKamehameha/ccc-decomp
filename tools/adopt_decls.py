@@ -117,7 +117,7 @@ def fix(text, log):
             end = arg_end(line, c)
             want = re.sub(r' C$', '', m.group(1))
             if want in ('void',) or '(*)' in want and not re.fullmatch(r'&?\w+', line[c:end].strip()):
-                return None
+                continue
             lines[i] = line[:c] + cast(line[c:end], want) + line[end:]
         elif code == '1292':
             start = line.rfind(',', 0, c)
@@ -128,8 +128,6 @@ def fix(text, log):
                 depth += (line[j] == '(') - (line[j] == ')')
                 j += 1
             lines[i] = line[:start] + line[j:]
-        else:
-            return None
     new = '\n'.join(lines)
     return new if new != text else None
 

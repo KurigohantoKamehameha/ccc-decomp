@@ -1,4 +1,5 @@
 #include "game/actor_funcs.h"
+#include "game/path_funcs.h"
 
 extern "C" {
 typedef struct MotionPath {
@@ -8,8 +9,6 @@ typedef struct MotionPath {
 
 void *memset(void *, int, unsigned int);
 int strlen(const char *);
-void Path_StripExt(const char *, char *);
-void Path_GetDir(char *, char *);
 
 Actor *Actor_FindByMotionPath(const char *path)
 {

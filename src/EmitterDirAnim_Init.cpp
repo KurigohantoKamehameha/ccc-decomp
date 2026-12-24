@@ -1,5 +1,7 @@
 #include "game/vec.h"
 #include "game/key_anim.h"
+#include "game/emitter_dir_anim_funcs.h"
+#include "game/key_anim_funcs.h"
 
 extern "C" {
 struct P {
@@ -9,19 +11,15 @@ struct P {
     float spreadRandom;
 };
 
-void KeyAnim_Clear(struct DirKeyAnim *);
-struct P *KeyAnim_GetKey(int, int, void *);
-void KeyAnim_CheckKeys(struct DirKeyAnim *, int, int);
-
 void EmitterDirAnim_Init(DirKeyAnim *dirKeyAnim, int k)
 {
-    KeyAnim_Clear(dirKeyAnim);
+    KeyAnim_Clear((KeyAnim *)dirKeyAnim);
     if (k) {
-        struct P *p = KeyAnim_GetKey(k, 0x1C, 0);
+        struct P *p = (P *)KeyAnim_GetKey(k, 0x1C, 0);
         dirKeyAnim->direction = p->direction;
         dirKeyAnim->spreadAngle = p->spreadAngle;
         dirKeyAnim->spreadRandom = p->spreadRandom;
-        KeyAnim_CheckKeys(dirKeyAnim, k, 0x1C);
+        KeyAnim_CheckKeys((KeyAnim *)dirKeyAnim, k, 0x1C);
     }
 }
 }

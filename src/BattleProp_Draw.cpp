@@ -1,4 +1,6 @@
 #include "game/battle_prop.h"
+#include "game/battle_prop_funcs.h"
+#include "game/model_funcs.h"
 
 extern "C" {
 typedef struct E {
@@ -11,8 +13,6 @@ typedef struct P {
     int n;
 } P;
 
-void Model_Draw(E *);
-
 void BattleProp_Draw(BattleProp *prop)
 {
     int i;
@@ -20,7 +20,7 @@ void BattleProp_Draw(BattleProp *prop)
         for (i = 0; i < ((P *)prop->model)->n; i++) {
             E *e = &((P *)prop->model)->arr[i];
             if (e)
-                Model_Draw(e);
+                Model_Draw((Model *)e);
         }
         prop->updated = 0;
     }

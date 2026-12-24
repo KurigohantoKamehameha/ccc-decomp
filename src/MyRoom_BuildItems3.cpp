@@ -1,5 +1,6 @@
 #include "game/save.h"
 #include "game/my_room.h"
+#include "game/my_room_funcs.h"
 
 extern "C" {
 struct Str3 {
@@ -8,8 +9,6 @@ struct Str3 {
 
 extern int D_08A295A0[2];
 extern struct Str3 D_089BCF78[2];
-int MyRoom_CountExtraItems(int);
-int MyRoom_CountOwnedCostumes(int);
 
 void MyRoom_BuildItems3(MyRoom *myRoom)
 {

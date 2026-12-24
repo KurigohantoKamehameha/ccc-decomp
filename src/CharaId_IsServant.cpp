@@ -1,3 +1,5 @@
+#include "game/chara_id_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

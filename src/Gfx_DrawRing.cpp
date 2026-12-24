@@ -1,13 +1,13 @@
 #include "game/gfx_cmds.h"
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/gfx_cmd_funcs.h"
+#include "game/gfx_funcs.h"
 
-extern "C" int Gfx_DrawRing(int a, int b, int c, int d, int layer, int pri, float x0, float y0, float x1, float y1, float x2, float y2)
+int Gfx_DrawRing(int a, int b, int c, int d, int layer, int pri, float x0, float y0, float x1, float y1, float x2, float y2)
 {
     GfxRingCmd *cmd = (GfxRingCmd *)GfxCmd_New(0x34);
     if (!cmd)
         return 0;
-    GfxCmd_Push(cmd, layer, pri);
+    GfxCmd_Push((GfxCmd *)cmd, layer, pri);
     cmd->type = 6;
     cmd->centerX = x0;
     cmd->centerY = y0;

@@ -1,7 +1,8 @@
-extern "C" int Item_GetOwnedInCategory(int, int);
+#include "game/item_funcs.h"
+#include "game/item_menu_funcs.h"
 
-extern "C" int ItemMenu_GetItemAt(int p0, int p1, int *arg2)
+int ItemMenu_GetItemAt(int p0, int p1, int *arg2)
 {
-    int result = Item_GetOwnedInCategory(p1, 2);
+    int result = (int)Item_GetOwnedInCategory(p1, 2, arg2);
     return result;
 }

@@ -1,5 +1,6 @@
-extern "C" {
+#include "game/svt_select_funcs.h"
 
+extern "C" {
 extern int g_SvtSelectText;
 
 void SvtSelect_StaticInit(void)

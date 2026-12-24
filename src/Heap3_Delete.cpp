@@ -1,7 +1,7 @@
-extern "C" void *Heap_Get(int);
-extern "C" void Heap_FreeOrFail(void *, void *);
+#include "game/heap3_funcs.h"
+#include "game/heap_funcs.h"
 
-extern "C" void Heap3_Delete(void *p)
+void Heap3_Delete(void *p)
 {
     Heap_FreeOrFail(Heap_Get(3), p);
 }

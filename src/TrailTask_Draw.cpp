@@ -1,7 +1,9 @@
+#include "game/render_queue_funcs.h"
+#include "game/trail_task_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-int RenderQueue_Select(int);
 extern int **g_RenderQueue;
 extern int D_FF9B9B9B;
 extern int TrailStrip_DrawNow;

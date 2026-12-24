@@ -3,20 +3,16 @@
 #include "game/dungeon_hud.h"
 #include "game/mob.h"
 #include "game/game_flags.h"
+#include "game/sg_entry_funcs.h"
+#include "game/dungeon_hud_funcs.h"
+#include "game/dungeon_log_funcs.h"
+#include "game/event_funcs.h"
+#include "game/mob_funcs.h"
 extern "C" {
 extern char D_089BBD48[];
 int LayoutMob_FindPart(Mob *, const char *);
 AssetSelection SgList_GetCurrent(void);
 void LayoutMob_ShowPart(Mob *, int, unsigned char);
-void Mob_Draw(void *, int, float, float);
-void DungeonHud_DrawCounters(DungeonHud *);
-void SgEntry_Dtor(AssetSelection *, int);
-void DungeonLog_Draw(DungeonHud *);
-void DungeonHud_DrawMessage(DungeonHud *);
-bool Event_IsActive();
-void DungeonHud_DrawOverlay(DungeonHud *);
-void DungeonHud_DrawMinimap(DungeonHud *);
-void DungeonHud_DrawFloorNumber(DungeonHud *);
 void DungeonHud_DrawSgIcons(DungeonHud *);
 
 void DungeonHud_Draw(DungeonHud *dungeonHud)

@@ -1,6 +1,7 @@
 #include "game/screen_state.h"
+#include "game/task_funcs.h"
 
-extern "C" void Task_SetPhase(ScreenState *screenState, int x)
+void Task_SetPhase(ScreenState *screenState, int x)
 {
     screenState->phase = x;
 }

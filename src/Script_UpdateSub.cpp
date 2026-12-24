@@ -1,4 +1,5 @@
 #include "game/script.h"
+#include "game/script_funcs.h"
 
 extern "C" {
 extern int (*g_ScriptOpGroups[])(Script *);

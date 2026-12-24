@@ -1,24 +1,15 @@
 #include "game/actor_funcs.h"
 #include "game/field_scene.h"
+#include "game/field_funcs.h"
+#include "game/psp_funcs.h"
+#include "game/model_funcs.h"
+#include "game/area_funcs.h"
+#include "game/vfpu_funcs.h"
+#include "game/battle_effect_funcs.h"
 
 extern "C" {
 extern const double D_089A8078;
-int BattleEffect_GetFieldId(void);
-FieldScene *Field_Get(void);
-int Area_GetColor(int);
-int sceGuGetAllStatus(void);
-void sceGuDisable(int);
-void sceGuBlendFunc(int, int, int, int, int);
-void sceGuTexFunc(int, int);
-void sceGuSetStatus(int, int);
-void sceGuEnable(int);
-void sceGuDepthMask(int);
-void Vfpu_Mat4Identity(Mat4A *);
-void sceGuSetMatrix(int, Mat4A *);
-void sceGuAmbient(int);
-void Model_GetWorldMatrixById(Model *, int, Mat4A *);
 void Gfx_DrawDisc(int, float, Vec3WA *, int, int, int);
-void sceGuSetAllStatus(int);
 
 void Actor_DrawBlobShadow(Actor *actor, int setState, float y)
 {
@@ -28,7 +19,7 @@ void Actor_DrawBlobShadow(Actor *actor, int setState, float y)
     if (battleField >= 0)
         area = battleField;
     else {
-        FieldScene *field = Field_Get();
+        FieldScene *field = (FieldScene *)Field_Get();
         if (field)
             area = field->areaId;
     }
@@ -42,7 +33,7 @@ void Actor_DrawBlobShadow(Actor *actor, int setState, float y)
     Vec3WA position;
     Mat4A matrix;
     if (setState) {
-        status = sceGuGetAllStatus();
+        status = (int)sceGuGetAllStatus();
         sceGuDisable(9);
         sceGuDisable(5);
         sceGuBlendFunc(0, 2, 3, 0, 0);
@@ -52,7 +43,7 @@ void Actor_DrawBlobShadow(Actor *actor, int setState, float y)
         sceGuDepthMask(1);
         Vfpu_Mat4Identity(&matrix);
         sceGuSetMatrix(2, &matrix);
-        sceGuAmbient(-1);
+        sceGuAmbient((int *)-1);
     }
     Model_GetWorldMatrixById(&actor->model, 0, &matrix);
     position.x = matrix.m[12];
@@ -63,6 +54,6 @@ void Actor_DrawBlobShadow(Actor *actor, int setState, float y)
     int faded = (alpha & 0xFF) << 24 | ((color >> 16) & 0xFF) << 16 | ((color >> 8) & 0xFF) << 8 | (color & 0xFF);
     Gfx_DrawDisc(0, actor->settings->radius * 0.5f / D_089A8078, &position, 12, faded, 0);
     if (setState)
-        sceGuSetAllStatus(status);
+        sceGuSetAllStatus((void *)status);
 }
 }

@@ -1,4 +1,5 @@
 #include "game/bg_field.h"
+#include "game/bg_field_funcs.h"
 
 extern "C" {
 typedef struct Key {
@@ -16,8 +17,6 @@ typedef struct Own6 {
     char p[0x6B4];
     int last;
 } Own6;
-
-extern void BgField_SetModelsColor(BgField *, int);
 
 void BgField_StartBrighten(BgField *bgField, int n)
 {

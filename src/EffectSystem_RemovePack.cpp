@@ -1,7 +1,9 @@
-extern "C" int g_EffectSystem;
-extern "C" int Slot_StopById(int, int);
+#include "game/effect_system_funcs.h"
+#include "game/slot_funcs.h"
 
-extern "C" void EffectSystem_RemovePack(int p0)
+extern "C" int g_EffectSystem;
+
+void EffectSystem_RemovePack(int p0)
 {
     if ((g_EffectSystem & 0x1) == 0) {
         return;
@@ -9,6 +11,6 @@ extern "C" void EffectSystem_RemovePack(int p0)
     if (p0 == 0) {
         return;
     }
-    Slot_StopById(p0, (g_EffectSystem & 0x1));
+    Slot_StopById(p0);
     return;
 }

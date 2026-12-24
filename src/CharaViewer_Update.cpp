@@ -1,16 +1,15 @@
 #include "game/save.h"
 #include "game/chara_viewer.h"
 #include "game/actor_funcs.h"
+#include "game/chara_viewer_funcs.h"
+#include "game/menu_input_funcs.h"
 
 struct ViewerActor {
     char pad[0x1C04];
     virtual void Refresh();
 };
 
-extern "C" int MenuInput_IsLHeld(void);
-extern "C" int MenuInput_IsRHeld(void);
-
-extern "C" void CharaViewer_Update(CharaViewer *charaViewer)
+void CharaViewer_Update(CharaViewer *charaViewer)
 {
     if (charaViewer->active) {
         int id = g_Save.playerId;

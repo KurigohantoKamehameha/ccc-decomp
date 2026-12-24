@@ -1,12 +1,13 @@
 #include "game/script_context.h"
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/save.h"
 #include "game/script.h"
 #include "game/vec.h"
 #include "game/field_obj.h"
 #include "game/actor_funcs.h"
 #include "game/game_flags.h"
+#include "game/field_obj_funcs.h"
+#include "game/script_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 struct Sub168 {

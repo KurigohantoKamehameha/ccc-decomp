@@ -1,7 +1,8 @@
 #include "game/named_id.h"
+#include "game/libc_funcs.h"
+#include "game/name_plate_funcs.h"
 extern "C" {
 extern NamedId D_08A1F504[0x26];
-extern int strcmp(const char *, const char *);
 
 int NamePlate_FindIconId(const char *name)
 {

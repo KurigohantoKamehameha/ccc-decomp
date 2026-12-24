@@ -1,5 +1,6 @@
 #include "game/vec.h"
 #include "game/effect.h"
+#include "game/effect_funcs.h"
 
 extern "C" {
 struct Mtx4 {
@@ -18,7 +19,6 @@ struct Global211 {
 };
 
 extern struct Global211 g_ScriptContext;
-void Effect_SetMatrix(struct Effect *, struct Mtx4 *);
 
 void Effect_ApplySpawnParams(Effect *a0)
 {

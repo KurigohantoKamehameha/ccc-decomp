@@ -1,6 +1,7 @@
 #include "game/my_room.h"
+#include "game/my_room_funcs.h"
 
-extern "C" void MyRoom_ClearChanged(MyRoom *myRoom)
+void MyRoom_ClearChanged(MyRoom *myRoom)
 {
     myRoom->changed = 0;
 }

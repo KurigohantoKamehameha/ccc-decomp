@@ -1,7 +1,9 @@
-extern "C" char g_ScreenFilter[];
-extern "C" int memcpy(void *, int, int);
+#include "game/libc_funcs.h"
+#include "game/screen_filter_funcs.h"
 
-extern "C" void ScreenFilter_Set(int p0)
+extern "C" char g_ScreenFilter[];
+
+void ScreenFilter_Set(int p0)
 {
-    memcpy((&g_ScreenFilter), p0, 0x38);
+    memcpy((&g_ScreenFilter), (const void *)p0, 0x38);
 }

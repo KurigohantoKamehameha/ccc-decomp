@@ -1,12 +1,11 @@
 #include "game/mob.h"
 #include "game/event_model.h"
+#include "game/mob_funcs.h"
 
 extern "C" {
 void EventModel_RequestPak(EventModel *);
 int EventModel_IsPakReady(EventModel *);
 void EventModel_FreePak(EventModel *);
-void Mob_Update(Mob *);
-void Mob_UpdateParts(int, int, int, int);
 
 void EventModel_Update(EventModel *eventModel)
 {
@@ -23,7 +22,7 @@ void EventModel_Update(EventModel *eventModel)
         break;
     case 3:
         Mob_Update(((Mob *)eventModel->obj));
-        Mob_UpdateParts((int)(((Mob *)eventModel->obj)->layout), 0, 0, 0);
+        Mob_UpdateParts((MobLayout *)(int)(((Mob *)eventModel->obj)->layout), 0, 0, 0);
         break;
     case 4:
         EventModel_FreePak(eventModel);

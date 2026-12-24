@@ -1,6 +1,7 @@
 #include "game/scroll_bar.h"
+#include "game/scroll_bar_state_funcs.h"
 
-extern "C" ScrollBarState *ScrollBarState_Init(ScrollBarState *state)
+ScrollBarState *ScrollBarState_Init(ScrollBarState *state)
 {
     state->x = 0.0f;
     state->y = 0.0f;

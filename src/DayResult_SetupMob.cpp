@@ -1,5 +1,13 @@
 #include "game/day_result.h"
 #include "game/mob.h"
+#include "game/day_result_funcs.h"
+#include "game/file_buf_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/layout_mob_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/sg_entry_funcs.h"
+#include "game/task_funcs.h"
 
 struct Sel {
     int group, level, value, flags;
@@ -11,40 +19,28 @@ extern int g_RootTask;
 extern const char D_089BC5E4[1], D_089BC608[1], D_089BC614[1], D_089BC61C[1], D_089BC624[1], D_089BC62C[1],
     D_089BC634[1], D_089BC63C[1], D_089BC644[1];
 extern const char *D_08A294BC[2];
-void FileBuf_Load(void *, const char *);
-void *LayoutRes_Get(int, int);
-Mob *Mob_CreateOrFail(int, void *, int, int, int);
 void Task_AddChild(int, void *);
-void Task_SetPriority(void *, int);
-int Mob_FindPart(void *, const char *);
-void Mob_SetPartFrame(void *, int, int);
-void Mob_SetPartImage(void *, int, int, int);
-void DayResult_SetCharaFaces(DayResult *);
-void DayResult_SetNumberDigits(DayResult *);
 Sel SgList_GetCurrent(void);
-int LayoutMob_FindPart(Mob *, const char *);
-void Layout_SetMobPartImage(Mob **, int, int);
-void SgEntry_Dtor(void *, int);
 }
 
 inline Sel::~Sel()
 {
-    SgEntry_Dtor(this, 2);
+    SgEntry_Dtor((AssetSelection *)this, 2);
 }
 
 inline void Set(DayResult *o, const char *n, int v)
 {
-    Layout_SetMobPartImage(((Mob **)&o->mob), LayoutMob_FindPart(((Mob *)o->mob), n), v);
+    Layout_SetMobPartImage((Layout *)((Mob **)&o->mob), LayoutMob_FindPart(((Mob *)o->mob), n), v);
 }
 
-extern "C" void DayResult_SetupMob(DayResult *dayResult)
+void DayResult_SetupMob(DayResult *dayResult)
 {
     int i, p;
-    FileBuf_Load(&dayResult->file, D_089BC5E4);
+    FileBuf_Load((FileRef *)&dayResult->file, (int)D_089BC5E4);
     dayResult->mob = (void *)(Mob_CreateOrFail(1, LayoutRes_Get(0x36, 1), -1, 0, 0));
     ((Mob *)((Mob *)dayResult->mob)->packs)->flags = 0x17;
     Task_AddChild(g_RootTask, dayResult);
-    Task_SetPriority(dayResult, 7);
+    Task_SetPriority((Backlog *)dayResult, 7);
     p = Mob_FindPart(((Mob *)dayResult->mob)->layout, D_089BC608);
     if (p != -1) {
         Mob_SetPartFrame(((Mob *)dayResult->mob)->layout, p, 0x134);

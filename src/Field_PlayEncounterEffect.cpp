@@ -1,10 +1,8 @@
 #include "game/vec_copy.h"
 #include "game/vec.h"
-struct Actor;
-
-extern "C" void Vfpu_Vec3Sub(Vec3Copy *, const Vec3Copy *, const Vec3Copy *);
-extern "C" void Vfpu_Vec3Add(Vec3Copy *, const Vec3Copy *, const Vec3Copy *);
-extern "C" void Vfpu_Vec3Scale(Vec3Copy *, const Vec3Copy *, float);
+#include "game/vfpu_funcs.h"
+#include "game/field_obj_funcs.h"
+#include "game/field_funcs.h"
 
 inline void Sub(Vec3Copy &o, const Vec3Copy &a, const Vec3Copy &b)
 {
@@ -42,12 +40,9 @@ struct X {
 extern "C" char *g_FieldObjLists[4];
 extern "C" char D_08A21198[];
 extern "C" void *g_Camera;
-extern "C" int FieldObj_FindScriptEntry(int, const char *, int *, int *);
-extern "C" O *FieldObj_New(char *, int, int, Vec3W *, Vec4 *, Vec4 *, int, int);
 extern "C" void GameCamera_StartShakeEx(void *, int, int, float, float, float, float, float, float);
-extern "C" void Field_PlayEncounterEffectStub(X *, int);
 
-extern "C" void Field_PlayEncounterEffect(Actor *actor, Actor *actor2)
+void Field_PlayEncounterEffect(Actor *actor, Actor *actor2)
 {
     Vec3W m;
     Vec3Copy h, d;
@@ -66,7 +61,7 @@ extern "C" void Field_PlayEncounterEffect(Actor *actor, Actor *actor2)
     rot.y = 0.0f;
     rot.z = 0.0f;
     if (FieldObj_FindScriptEntry(-1, D_08A21198, &i, &j))
-        FieldObj_New(g_FieldObjLists[2], i, j, &pos, &scale, &rot, 0, 0);
+        FieldObj_New((Obj8E0 *)g_FieldObjLists[2], i, j, &pos, (Vec3W *)&scale, (Vec3W *)&rot, 0, 0);
     GameCamera_StartShakeEx(g_Camera, 4, 0x5A, 0.0f, 1.25f, 0.875f, 0.875f, 100.0f, 100.0f);
     Field_PlayEncounterEffectStub((X *)actor2, 0);
 }

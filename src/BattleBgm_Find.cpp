@@ -1,3 +1,5 @@
+#include "game/battle_bgm_funcs.h"
+
 struct E {
     int value, a, b, c;
 };
@@ -13,7 +15,7 @@ inline int E2(int a, int b)
     return r;
 }
 
-extern "C" int BattleBgm_Find(int pa, int pb, int pc)
+int BattleBgm_Find(int pa, int pb, int pc)
 {
     E *e = g_BattleBgmTable;
     if (!e)

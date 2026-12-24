@@ -2,6 +2,11 @@
 #include "game/bg_field.h"
 #include "game/dungeon_map.h"
 #include "game/field_model.h"
+#include "game/bg_field_funcs.h"
+#include "game/design_data_funcs.h"
+#include "game/field_asset_funcs.h"
+#include "game/model_funcs.h"
+#include "game/palette_anim_funcs.h"
 
 extern "C" {
 typedef struct Sub {
@@ -23,11 +28,6 @@ typedef struct E {
     char p6B4[0x6C0 - 0x6B4];
 } E;
 
-void FieldAsset_UpdatePropColors(void);
-int DesignData_GetModelCount(int);
-void PaletteAnim_Update(void *);
-void Model_Update(Sub *);
-
 void BgField_UpdateDungeonModels(BgField *bgField)
 {
     int i;
@@ -35,13 +35,13 @@ void BgField_UpdateDungeonModels(BgField *bgField)
         return;
     FieldAsset_UpdatePropColors();
     if (((DungeonMap *)bgField->map)) {
-        int n = DesignData_GetModelCount((int)(((DungeonMap *)bgField->map)->design));
+        int n = DesignData_GetModelCount((DesignData *)(int)(((DungeonMap *)bgField->map)->design));
         FieldModel **list = (FieldModel **)(((DungeonMap *)bgField->map)->models);
         int j;
         for (j = 0; j < n; j++) {
             FieldModel *z = list[j];
             if (z && ((unsigned int *)z->models) && (*((unsigned int *)z->models) & 0x1000))
-                PaletteAnim_Update(z->paletteAnim);
+                PaletteAnim_Update((PaletteAnim *)z->paletteAnim);
         }
     }
     for (i = 0; i < 5; i++) {
@@ -62,7 +62,7 @@ void BgField_UpdateDungeonModels(BgField *bgField)
                 sub->alpha = v * 255.0f;
             }
         }
-        Model_Update(&((E *)((unsigned int *)bgField->models))[i].sub);
+        Model_Update((Model *)(&((E *)((unsigned int *)bgField->models))[i].sub));
     }
     if (!g_GameState.pauseMode)
         bgField->dungeonAnimTime += bgField->dungeonAnimStep;

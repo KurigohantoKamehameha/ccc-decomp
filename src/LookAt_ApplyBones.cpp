@@ -1,21 +1,16 @@
 #include "game/actor_motion.h"
-struct Model;
+#include "game/look_at_funcs.h"
 
 extern "C" {
-int LookAt_ReadHeadPose(...);
-int LookAt_SyncBody(...);
-int LookAt_ApplyBody(...);
-int LookAt_ApplyHead(...);
-
 void LookAt_ApplyBones(ActorMotion *motion, Model *model)
 {
-    LookAt_ReadHeadPose((int)motion, model);
+    LookAt_ReadHeadPose(motion, (int)model);
     if ((((motion->flags & 2) == 0) && ((motion->flags & 8) == 0)) && (motion->hasTarget == '\x01')) {
-        LookAt_ApplyBody(motion);
+        LookAt_ApplyBody((Bone *)motion);
     } else {
-        LookAt_SyncBody((int)motion);
+        LookAt_SyncBody(motion);
     }
-    LookAt_ApplyHead((int)motion);
+    LookAt_ApplyHead(motion);
     return;
 }
 }

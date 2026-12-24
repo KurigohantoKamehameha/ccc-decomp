@@ -1,14 +1,14 @@
 #include "game/event_model.h"
+#include "game/event_model_funcs.h"
+#include "game/mob_funcs.h"
 
 struct B {
     int x;
     void *p;
 };
 
-extern "C" void Mob_Draw(void *, float, float, int);
-
-extern "C" void EventModel_Draw(EventModel *eventModel)
+void EventModel_Draw(EventModel *eventModel)
 {
     if (eventModel->state == 3)
-        Mob_Draw(((struct B *)eventModel->obj)->p, 0.0f, 0.0f, 0);
+        Mob_Draw((Script *)(((struct B *)eventModel->obj)->p), 0.0f, 0.0f, 0);
 }

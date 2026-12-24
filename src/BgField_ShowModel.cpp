@@ -1,6 +1,6 @@
-struct BgField;
-extern "C" {
+#include "game/bg_field_funcs.h"
 
+extern "C" {
 void BgField_ShowModel(BgField *bgField, int param_2)
 {
     int param_1 = (int)bgField;

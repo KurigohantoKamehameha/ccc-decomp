@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/save_dialog_task_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {

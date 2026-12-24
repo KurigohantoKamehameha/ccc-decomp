@@ -1,5 +1,8 @@
 #include "game/rng.h"
 #include "game/title_screen.h"
+#include "game/title_funcs.h"
+#include "game/effect_funcs.h"
+#include "game/mob_funcs.h"
 
 struct Ent {
     int id, start, end;
@@ -21,18 +24,10 @@ struct S {
 
 extern "C" {
 extern const Ent g_TitleEffects[6];
-void Title_UpdateMenu(S *);
-void Title_UpdateLoadSave(S *);
-void Title_CheckInstall(S *);
 Effect *EffectSystem_Create(int, bool);
-void Effect_RequestEnd(Effect *);
-void Effect_Delete(Effect *);
-void Mob_Update(Mob *);
-void Mob_UpdateParts(void *, int, int, int);
-void Title_DrawPressStart(S *);
 }
 
-extern "C" void Title_Update(void *titleArg)
+void Title_Update(void *titleArg)
 {
     S *title = (S *)titleArg;
     switch (title->state) {
@@ -40,10 +35,10 @@ extern "C" void Title_Update(void *titleArg)
         Title_UpdateMenu(title);
         break;
     case 1:
-        Title_UpdateLoadSave(title);
+        Title_UpdateLoadSave((Title *)title);
         break;
     case 2:
-        Title_CheckInstall(title);
+        Title_CheckInstall((Title *)title);
         break;
     }
     if (title->state == 0) {
@@ -75,11 +70,11 @@ extern "C" void Title_Update(void *titleArg)
         title->idleTimer = g.Next() % 150 + 250;
     }
     Mob_Update(title->mob);
-    Mob_UpdateParts(title->mob->layout, 0, 0, 0);
+    Mob_UpdateParts((MobLayout *)title->mob->layout, 0, 0, 0);
     if (!(title->state == 1 || title->state == 2)) {
         Mob_Update(title->menuMob);
-        Mob_UpdateParts(title->menuMob->layout, 0, 0, 0);
-        Title_DrawPressStart(title);
+        Mob_UpdateParts((MobLayout *)title->menuMob->layout, 0, 0, 0);
+        Title_DrawPressStart((Title *)title);
     }
     if (++title->blinkFrame == 0x28)
         title->blinkFrame = 0;

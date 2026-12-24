@@ -1,6 +1,7 @@
 #include "game/list_node.h"
+#include "game/list_link_funcs.h"
 
-extern "C" void ListLink_InsertAfter(ListLink *listLink, ListLink *listLink2)
+void ListLink_InsertAfter(ListLink *listLink, ListLink *listLink2)
 {
     if (listLink->next) {
         listLink->next->prev = listLink2;

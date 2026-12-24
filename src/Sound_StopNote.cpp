@@ -1,9 +1,10 @@
 #include "game/sound.h"
+#include "game/psp_funcs.h"
+#include "game/se_voice_funcs.h"
+#include "game/sound_funcs.h"
 
 extern "C" {
 extern char *g_SeVoices;
-int SeVoice_Find(int);
-int sceSsNoteOff(int, int, int);
 int func_0899B6F8(int);
 #define CH(o) ((SeVoices *)(g_SeVoices + (o)))
 

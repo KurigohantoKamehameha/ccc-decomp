@@ -1,4 +1,9 @@
-struct EffectPack;
+#include "game/effect_texture_funcs.h"
+#include "game/vfpu_funcs.h"
+#include "game/effect_pack_funcs.h"
+#include "game/effect_heap_funcs.h"
+#include "game/libc_funcs.h"
+
 typedef struct Chunk {
     int size;
     unsigned char type;
@@ -31,16 +36,9 @@ typedef struct Pack {
 
 extern "C" {
 extern char D_08A1FA28[], D_08A1FA2C[], D_08A1FA34[], D_08A1FA3C[];
-int EffectPack_IsValid(Pack *, Chunk *);
-void *EffectHeap_New(int);
-void sceVfpuMemset(void *, int, int);
-void *EffectTexture_New(void *, signed char, void *);
 void *EffectModel_New(void *, void *, int, int);
-int strlen(const char *);
-int strcasecmp(const char *, const char *);
 int EffectModel_AddMotion(void *, void *, int, int *);
 int EffectModel_AddTexAnim(void *, void *, int, int *, int);
-void EffectPack_Release(Pack *);
 
 static inline Chunk *NextChunk(Chunk *node)
 {
@@ -83,19 +81,19 @@ int EffectPack_Load(EffectPack *effectPack, void *t, unsigned int b1, unsigned i
     Chunk *node = (Chunk *)((Head *)t);
     int type;
     if (((Pack *)effectPack) && (Head *)t) {
-        if (EffectPack_IsValid((Pack *)effectPack, node)) {
+        if (EffectPack_IsValid((int)((Pack *)effectPack), node)) {
             ((Pack *)effectPack)->name = D_08A1FA28;
             if (((Head *)node)->textureCount > 0) {
                 ((Pack *)effectPack)->textures = (void **)EffectHeap_New(((Head *)node)->textureCount * 4);
-                sceVfpuMemset(((Pack *)effectPack)->textures, 0, ((Head *)node)->textureCount * 4);
+                sceVfpuMemset((unsigned char *)(((Pack *)effectPack)->textures), 0, ((Head *)node)->textureCount * 4);
             }
             if (((Head *)node)->effectCount > 0) {
                 ((Pack *)effectPack)->effects = (Pair *)EffectHeap_New(((Head *)node)->effectCount * 8);
-                sceVfpuMemset(((Pack *)effectPack)->effects, 0, ((Head *)node)->effectCount * 4);
+                sceVfpuMemset((unsigned char *)(((Pack *)effectPack)->effects), 0, ((Head *)node)->effectCount * 4);
             }
             if (((Head *)node)->modelCount > 0) {
                 ((Pack *)effectPack)->models = (void **)EffectHeap_New(((Head *)node)->modelCount * 4);
-                sceVfpuMemset(((Pack *)effectPack)->models, 0, ((Head *)node)->modelCount * 4);
+                sceVfpuMemset((unsigned char *)(((Pack *)effectPack)->models), 0, ((Head *)node)->modelCount * 4);
             }
             node = (Chunk *)((char *)((Head *)t) + 0x10);
             while (type = node->type) {
@@ -107,7 +105,7 @@ int EffectPack_Load(EffectPack *effectPack, void *t, unsigned int b1, unsigned i
                     ((Pack *)effectPack)->effectCount++;
                     break;
                 case 4:
-                    ((Pack *)effectPack)->textures[((Pack *)effectPack)->textureCount] = EffectTexture_New(((Pack *)effectPack)->textures[((Pack *)effectPack)->textureCount], index, node->data);
+                    ((Pack *)effectPack)->textures[((Pack *)effectPack)->textureCount] = EffectTexture_New((int)(((Pack *)effectPack)->textures[((Pack *)effectPack)->textureCount]), index, (Texture *)node->data);
                     index++;
                     ((Pack *)effectPack)->textureCount++;
                     node = NextChunk(node);
@@ -129,7 +127,7 @@ int EffectPack_Load(EffectPack *effectPack, void *t, unsigned int b1, unsigned i
                 }
             }
             if (!((Pack *)effectPack)->effectCount && !((Pack *)effectPack)->textureCount && !((Pack *)effectPack)->modelCount) {
-                EffectPack_Release((Pack *)effectPack);
+                EffectPack_Release((EffectPack *)((Pack *)effectPack));
                 return 0;
             }
         }

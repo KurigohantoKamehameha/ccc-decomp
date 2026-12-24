@@ -1,18 +1,18 @@
 #include "game/actor_funcs.h"
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/script.h"
+#include "game/actor_callback_funcs.h"
+#include "game/actor_ref_funcs.h"
+#include "game/actor_textures_funcs.h"
+#include "game/chara_anim_paks_funcs.h"
+#include "game/chara_rotation_list_funcs.h"
+#include "game/d_list_funcs.h"
+#include "game/look_at_funcs.h"
+#include "game/model_funcs.h"
+#include "game/palette_anim_funcs.h"
+#include "game/script_funcs.h"
 
 extern "C" {
-ActorTextures *ActorTextures_Ctor(ActorTextures *);
-CharaAnimPaks *CharaAnimPaks_Ctor(CharaAnimPaks *);
-ActorMotion *LookAt_Ctor(ActorMotion *);
-ActorCallback *ActorCallback_Ctor(ActorCallback *);
-void *CharaRotationList_Ctor(void *);
-PaletteAnim *PaletteAnim_Ctor(PaletteAnim *);
-Model *Model_Ctor(Model *);
 void *__vec_new(void *, int, int, void *);
-void *ActorRef_Ctor(void *);
 extern int Actor_vtable;
 
 Actor *Actor_Ctor(Actor *actor)
@@ -27,7 +27,7 @@ Actor *Actor_Ctor(Actor *actor)
     Script_Init(&actor->script);
     Script_Init(&actor->script2);
     Model_Ctor(&actor->model);
-    CharaRotationList_Ctor(actor->rotations);
+    CharaRotationList_Ctor((CharaRotationList *)actor->rotations);
     LookAt_Ctor(&actor->motion);
     ActorCallback_Ctor(&actor->materialAnimCallback);
     CharaAnimPaks_Ctor(&actor->animPaks);
@@ -43,9 +43,9 @@ Actor *Actor_Ctor(Actor *actor)
     actor->f1B98 = 0;
     actor->fx = 0;
     __vec_new(actor->effects, 8, sizeof(ActorEffect *), (void *)ActorRef_Ctor);
-    DList_Init(&actor->node);
+    DList_Init((DListNode *)&actor->node);
     actor->node.actor = actor;
-    DList_Init(&actor->link);
+    DList_Init((DListNode *)&actor->link);
     actor->link.actor = actor;
     Actor_Reset(actor);
     actor->file = 0;

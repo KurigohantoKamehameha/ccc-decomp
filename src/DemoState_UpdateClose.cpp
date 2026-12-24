@@ -1,7 +1,7 @@
-extern "C" int DemoScene_UpdateClose();
-extern "C" int DemoScene_Destroy();
+#include "game/demo_scene_funcs.h"
+#include "game/demo_state_funcs.h"
 
-extern "C" int DemoState_UpdateClose(void)
+int DemoState_UpdateClose(void)
 {
     int r0 = DemoScene_UpdateClose();
     if (r0 == 0) {

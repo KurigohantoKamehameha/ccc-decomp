@@ -1,7 +1,6 @@
+#include "game/chara_param_funcs.h"
+
 extern "C" {
-
-int CharaParam_GetId(int);
-
 int CharaParam_FindIndex(int arg0)
 {
     int var_s1;

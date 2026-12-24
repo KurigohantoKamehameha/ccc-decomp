@@ -1,9 +1,9 @@
-#include "game/funcs.h"
 #include "game/dungeon_menu.h"
 #include "game/actor_funcs.h"
+#include "game/skill_data_funcs.h"
+#include "game/master_funcs.h"
 
 extern "C" {
-extern void *Master_GetEquipSkill(void *, int, int);
 extern int DungeonMenu_IsSkillBlocked(DungeonMenu *, void *);
 extern int DungeonMenu_CanApplyEffect(DungeonMenu *, int, int);
 
@@ -16,7 +16,7 @@ int DungeonMenu_CanUseSkill(DungeonMenu *dungeonMenu, int id)
     if (id >= 0)
         selected = id;
     int one = 1;
-    skill = Master_GetEquipSkill(actor, selected, 1);
+    skill = (void *)Master_GetEquipSkill((Actor *)actor, selected, 1);
     if (DungeonMenu_IsSkillBlocked(dungeonMenu, skill) == one)
         return 0;
     first = SkillData_Get0E((int)skill);

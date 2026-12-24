@@ -1,4 +1,7 @@
 #include "game/vec.h"
+#include "game/mat4_funcs.h"
+#include "game/vfpu_funcs.h"
+#include "game/trail_funcs.h"
 
 struct Seg {
     Vec3 pos;
@@ -18,19 +21,11 @@ struct Trail {
 };
 
 extern "C" {
-int Trail_CountActive(Trail *);
 float Vec3_DistanceSq(Vec3 *, Vec3 *);
 float Vec3_Distance(Vec3 *, Vec3 *);
-void Mat4_TransformDir(Vec3 *, Vec3 *, float *);
-void sceVfpuMemset(void *, int, int);
-float Vfpu_Sqrtf(float);
-void Vfpu_Vec3Normalize(Vec3 *, Vec3 *);
-void Vfpu_Vec3Scale(Vec3 *, Vec3 *, float);
-void Vfpu_Vec3Sub(Vec3 *, Vec3 *, Vec3 *);
-void Vfpu_Vec3Add(Vec3 *, Vec3 *, Vec3 *);
 }
 
-extern "C" void Trail_AddPoint(Trail *trail, float *m, float width, float maxLen)
+void Trail_AddPoint(Trail *trail, float *m, float width, float maxLen)
 {
     float dist = 0.0f;
     Vec3 dir = {0.0f, 1.0f, 0.0f};
@@ -55,14 +50,14 @@ extern "C" void Trail_AddPoint(Trail *trail, float *m, float width, float maxLen
             if (dist == 0.0f) {
                 for (i = 0; (unsigned int)i < (unsigned int)trail->n; i++) {
                     if (trail->seg[i].active) {
-                        sceVfpuMemset(&trail->seg[i], 0, sizeof(Seg));
+                        sceVfpuMemset((unsigned char *)&trail->seg[i], 0, sizeof(Seg));
                         break;
                     }
                 }
                 return;
             }
         }
-        Mat4_TransformDir(&dir, &trail->axis, mat);
+        Mat4_TransformDir((float *)&dir, (const float *)&trail->axis, mat);
         Vfpu_Vec3Normalize(&dir, &dir);
         Vfpu_Vec3Scale(&dir, &dir, width);
         Seg *cur;

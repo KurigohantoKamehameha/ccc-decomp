@@ -1,7 +1,7 @@
-struct Actor;
-extern "C" {
-int rand(void);
+#include "game/blink_funcs.h"
+#include "game/libc_funcs.h"
 
+extern "C" {
 static inline unsigned short NextRandom(void)
 {
     unsigned int seed = rand() * 0x343FD + 0x269EC3;

@@ -2,6 +2,11 @@
 #include "game/battle.h"
 #include "game/battle_camera.h"
 #include "game/battle_hud.h"
+#include "game/battle_cmd_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/battle_hud_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/list_funcs.h"
 
 struct P {
     int a, b, c, d, e, f, g, h;
@@ -76,15 +81,7 @@ struct Ar {
 };
 
 extern "C" {
-int BattleUnit_TakeHit(BattleUnitView *);
 int BattleUnit_ApplyHit(BattleUnitView *, P, bool);
-void BattleUnit_CreateEffect(BattleUnitView *, int, int, int, int, int);
-void List_ClearNoFail_0899EFF8(int *);
-void BattleHud_SetLog(BattleHudView *, int, int);
-void BattleUnit_StartAction(BattleUnitView *, int);
-void BattleUnit_UpdateScript(BattleUnitView *);
-int BattleCmd_GetHitKind(int);
-void BattleUnit_PrepareHit(BattleUnitView *, bool, bool, int, int);
 }
 
 inline bool Has(int f, int m)
@@ -92,7 +89,7 @@ inline bool Has(int f, int m)
     return (f & m) != 0;
 }
 
-extern "C" void Battle_UpdateHits(Battle *battle)
+void Battle_UpdateHits(Battle *battle)
 {
     int id[2];
     unsigned char b[2];
@@ -115,9 +112,9 @@ extern "C" void Battle_UpdateHits(Battle *battle)
                         id[i] = BattleUnit_ApplyHit(t, p, Has(battle->unitFlags[i], 0x10));
                         b[i] = 1;
                     } else if (i == 0) {
-                        BattleUnit_CreateEffect(u, 0x1008000, 8, 0x60, 0, 0);
-                        List_ClearNoFail_0899EFF8(&u->pendingEntries);
-                        List_ClearNoFail_0899EFF8(&t->pendingEntries);
+                        BattleUnit_CreateEffect((EventState *)u, 0x1008000, 8, 0x60, 0, 0);
+                        List_ClearNoFail_0899EFF8((ListHead *)&u->pendingEntries);
+                        List_ClearNoFail_0899EFF8((ListHead *)&t->pendingEntries);
                         battle->unitFlags[0] |= 0x40;
                         battle->unitFlags[1] |= 0x40;
                         battle->helpKinds[1] = 2;
@@ -132,7 +129,7 @@ extern "C" void Battle_UpdateHits(Battle *battle)
                 }
                 if (Has(u->condFlags, 0x80) && !m) {
                     id[i] = -1;
-                    List_ClearNoFail_0899EFF8(&u->pendingEntries);
+                    List_ClearNoFail_0899EFF8((ListHead *)&u->pendingEntries);
                     b[i] = 0;
                 }
                 if ((battle->unitFlags[i] & 8) && !m) {

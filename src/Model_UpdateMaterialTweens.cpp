@@ -2,6 +2,7 @@
 #include "game/model.h"
 #include "game/model_data.h"
 #include "game/model_parts.h"
+#include "game/model_funcs.h"
 
 struct __attribute__((aligned(16))) M2 {
     float m[2][2];
@@ -33,7 +34,6 @@ Vec2WA Vfpu_Vec2Scale(const Vec2WA *, float);
 void Vfpu_Mat2Identity(M2 *);
 void sceVfpuMatrix2RotZ(M2 *, const M2 *, float);
 void Vfpu_Mat2TransformVec2(Vec2 *, const M2 *, const Vec2 *);
-void Model_UpdateMaterialTweens(Model *);
 }
 
 inline Vec2WA Add(const Vec2WA &a, const Vec2WA &b)

@@ -1,8 +1,10 @@
-extern "C" char g_CollisionList[];
-extern "C" int CollisionGroup_Add(int, void *, int, int);
+#include "game/collision_group_funcs.h"
+#include "game/collision_list_funcs.h"
 
-extern "C" int CollisionList_Add(int p0, int p1, int p2)
+extern "C" char g_CollisionList[];
+
+int CollisionList_Add(int p0, int p1, int p2)
 {
-    int r0 = CollisionGroup_Add(p0, (&g_CollisionList), 0, p2);
+    int r0 = (int)CollisionGroup_Add(p0, (char *)(&g_CollisionList), 0, (void *)p2);
     return r0;
 }

@@ -1,5 +1,8 @@
 #include "game/vec.h"
 #include "game/uv_anim_data.h"
+#include "game/math_funcs.h"
+#include "game/uv_anim_data_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 typedef struct Key {
@@ -20,14 +23,6 @@ typedef struct Mat {
 typedef struct Mat2 {
     float m[4];
 } Mat2;
-
-void UvAnimData_FindKeys(UvAnimData *, int, Key **, Key **, float);
-void Vfpu_Mat4Identity(Mat *);
-float Vfpu_Fabsf(float);
-void Math_Lerp(float *, float, float, float);
-void Vfpu_Mat2Identity(Mat2 *);
-void sceVfpuMatrix2RotZ(Mat2 *, float, Mat2 *);
-void Vfpu_Mat2TransformVec2(Vec2 *, Mat2 *, Vec2 *);
 
 int UvAnimData_GetMatrix(UvAnimData *uvAnimData, int id, Mat *m, float t)
 {
@@ -63,7 +58,7 @@ int UvAnimData_GetMatrix(UvAnimData *uvAnimData, int id, Mat *m, float t)
             if (a->y != 0.0f || b->y != 0.0f)
                 Math_Lerp(&p.y, a->y, b->y, u);
             Vfpu_Mat2Identity(&r);
-            sceVfpuMatrix2RotZ(&r, rot, &r);
+            sceVfpuMatrix2RotZ(&r, &r, rot);
             s.x = p.x;
             s.y = p.y;
             Vfpu_Mat2TransformVec2(&d, &r, &s);

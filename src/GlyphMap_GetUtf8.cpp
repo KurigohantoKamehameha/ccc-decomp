@@ -1,3 +1,6 @@
+#include "game/glyph_map_funcs.h"
+#include "game/vfpu_funcs.h"
+
 extern "C" {
 typedef struct Ent {
     short id;
@@ -9,12 +12,9 @@ typedef struct Tbl {
     Ent e[1];
 } Tbl;
 
-Tbl *GlyphMap_GetTable(int);
-void sceVfpuMemcpy(void *, const void *, int);
-
 void GlyphMap_GetUtf8(int a, short id, char *out, int *len)
 {
-    Tbl *t = GlyphMap_GetTable(a);
+    Tbl *t = (Tbl *)GlyphMap_GetTable((GlyphMap *)a);
     int n = 0;
     if (t) {
         Ent *e = t->e;
@@ -31,7 +31,7 @@ void GlyphMap_GetUtf8(int a, short id, char *out, int *len)
                 else if ((unsigned char)c < 0x80)
                     n = 1;
                 if (n > 0 && out)
-                    sceVfpuMemcpy(out, e[i].s, n);
+                    sceVfpuMemcpy((unsigned int *)out, (const unsigned int *)e[i].s, n);
                 break;
             }
         }

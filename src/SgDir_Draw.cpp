@@ -1,8 +1,8 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/sg_dir.h"
+#include "game/layout_funcs.h"
+#include "game/sg_dir_funcs.h"
 
-extern "C" void SgDir_Draw(SgDir *dir)
+void SgDir_Draw(SgDir *dir)
 {
-    Layout_Draw(((char *)&dir->layout));
+    Layout_Draw(&dir->layout);
 }

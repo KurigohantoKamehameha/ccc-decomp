@@ -1,11 +1,10 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/battle.h"
 #include "game/battle_camera.h"
 #include "game/game_camera.h"
+#include "game/battle_funcs.h"
+#include "game/game_camera_funcs.h"
 
 extern "C" {
-extern void GameCamera_SetShotSide(GameCamera *, int);
 extern void GameCamera_UpdateShot(GameCamera *);
 
 void GameCamera_StartShot(GameCamera *camera, int id)

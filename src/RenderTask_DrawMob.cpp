@@ -1,9 +1,9 @@
 #include "game/vec.h"
 #include "game/render_task.h"
+#include "game/mob_funcs.h"
+#include "game/render_task_funcs.h"
 extern "C" {
-
 typedef unsigned char u8;
-void Mob_Draw(int a, int b, float x, float y);
 
 int RenderTask_DrawMob(int a, RenderTask *renderTask)
 {
@@ -12,7 +12,7 @@ int RenderTask_DrawMob(int a, RenderTask *renderTask)
     new_var = ((int)renderTask->data);
     if (renderTask->frame != (-1)) {
         if (1) {
-            Mob_Draw(new_var, 0, 0.0f, 0.0f);
+            Mob_Draw((Script *)new_var, 0.0f, 0.0f, 0);
         }
     }
     return r;

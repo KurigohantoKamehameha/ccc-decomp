@@ -1,4 +1,5 @@
-struct MovieTime;
+#include "game/movie_time_funcs.h"
+
 extern "C" {
 int MovieTime_Pop(MovieTime *movieTime, unsigned int *param_2)
 {

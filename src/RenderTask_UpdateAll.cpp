@@ -1,5 +1,9 @@
 #include "game/mob_layout.h"
 #include "game/render_task.h"
+#include "game/libc_funcs.h"
+#include "game/mob_task_funcs.h"
+#include "game/render_task_funcs.h"
+#include "game/text_task_funcs.h"
 
 union Color {
     int rgba;
@@ -14,14 +18,6 @@ struct ColorTrack {
     int flags, time, dur;
 };
 
-extern "C" {
-void RenderTask_Clear(RenderTask *);
-float sinf(float);
-void TextTask_Update(MobLayout *, RenderTask *);
-void RenderTask_BuildMatrix(MobLayout *, int, RenderTask *, void *);
-void MobTask_Update(MobLayout *, RenderTask *);
-void RenderTask_UpdateAll(MobLayout *);
-}
 #define LERPC(k, A, B) c->cur.k = c->A.k + (c->B.k - c->A.k) / (float)total * c->time;
 #define LERP4(A, B) LERPC(r, A, B) LERPC(g, A, B) LERPC(b, A, B) LERPC(a, A, B)
 #define LINEAR(t, bit)                                                                                                 \
@@ -244,7 +240,7 @@ void RenderTask_UpdateAll(MobLayout *o)
         case 18:
         case 21:
         case 29:
-            MobTask_Update(o, e);
+            MobTask_Update(o, (MobPart *)e);
             break;
         }
     }

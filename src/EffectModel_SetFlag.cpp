@@ -1,5 +1,6 @@
 #include "game/model.h"
 #include "game/effect_model.h"
+#include "game/effect_model_funcs.h"
 
 static inline void sa(struct EffectModel *s, unsigned char v)
 {
@@ -21,7 +22,7 @@ static inline void sd(struct EffectModel *s, unsigned char v)
     ((struct Model *)s->model)->materialPaused = v;
 }
 
-extern "C" void EffectModel_SetFlag(EffectModel *effectModel, unsigned char v)
+void EffectModel_SetFlag(EffectModel *effectModel, unsigned char v)
 {
     sa(effectModel, v);
     sb(effectModel, v);

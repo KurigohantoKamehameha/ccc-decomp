@@ -1,7 +1,8 @@
 #include "game/design_data.h"
 #include "game/design_parts.h"
+#include "game/design_data_funcs.h"
 
-extern "C" DesignMarker *DesignData_FindScriptMarker(DesignData *designData, int id)
+DesignMarker *DesignData_FindScriptMarker(DesignData *designData, int id)
 {
     int i;
     for (i = 0; i < designData->markerCount; i++) {

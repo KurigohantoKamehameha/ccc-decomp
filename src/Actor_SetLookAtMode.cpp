@@ -1,8 +1,5 @@
 #include "game/actor_funcs.h"
-
-extern "C" {
-void LookAt_SetMode(ActorMotion *motion, int mode);
-}
+#include "game/look_at_funcs.h"
 
 void Actor_SetLookAtMode(Actor *actor, int mode)
 {

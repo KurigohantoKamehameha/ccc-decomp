@@ -1,14 +1,14 @@
 #include "game/if_model.h"
+#include "game/if_model_funcs.h"
+#include "game/mob_funcs.h"
 
 struct B {
     int x;
     void *p;
 };
 
-extern "C" void Mob_Draw(void *, float, float, int);
-
-extern "C" void IfModel_Draw(IfModel *model)
+void IfModel_Draw(IfModel *model)
 {
     if (model->state == 10)
-        Mob_Draw(((struct B *)model->mob)->p, 0.0f, 0.0f, 0);
+        Mob_Draw((Script *)(((struct B *)model->mob)->p), 0.0f, 0.0f, 0);
 }

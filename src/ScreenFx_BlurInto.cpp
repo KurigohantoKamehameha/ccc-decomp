@@ -1,3 +1,6 @@
+#include "game/psp_funcs.h"
+#include "game/screen_fx_funcs.h"
+
 extern "C" {
 struct Vert {
     unsigned short u, v;
@@ -6,17 +9,12 @@ struct Vert {
 
 extern void *g_GuPixelFormat;
 void *sceGeEdramGetAddr(void);
-void sceGuTexImage(int, int, int, int, void *);
-void sceGuDrawBufferList(void *, void *, int);
-void sceGuScissor(int, int, int, int);
-void *sceGuGetMemory(int);
-void sceGuDrawArray(int, int, int, const void *, const void *);
 }
 
-extern "C" void ScreenFx_BlurInto(void *dst, int stride, int src, int sw, int ox, int oy)
+void ScreenFx_BlurInto(void *dst, int stride, int src, int sw, int ox, int oy)
 {
     sceGuTexImage(0, sw, sw, sw, (char *)sceGeEdramGetAddr() + src);
-    sceGuDrawBufferList(g_GuPixelFormat, dst, stride);
+    sceGuDrawBufferList(g_GuPixelFormat, (int *)dst, stride);
     sceGuScissor(0, 0, stride * 480 / 512, stride * 272 / 512);
     int step = 8;
     int sh = sw * 272 / 512;
@@ -55,7 +53,7 @@ extern "C" void ScreenFx_BlurInto(void *dst, int stride, int src, int sw, int ox
             p[1].x = stride * 480 / 512 + xofs;
             p[1].y = (v + n) * stride / sw + yofs;
             p[1].z = 0;
-            sceGuDrawArray(6, 0x800102, 2, 0, p);
+            sceGuDrawArray(6, (void *)0x800102, 2, 0, p);
         }
     }
     sceGuScissor(0, 0, 480, 272);

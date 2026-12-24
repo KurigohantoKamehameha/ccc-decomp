@@ -1,11 +1,11 @@
 #include "game/battle.h"
+#include "game/battle_effect_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/battle_hud_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-int BattleEffect_IsCommonLoaded(void);
-int BattleHud_IsCmdPanelReady(void *);
-int Battle_UpdateCmdSelect(void *);
 
 int Battle_UpdateCmdInput(Battle *battle)
 {

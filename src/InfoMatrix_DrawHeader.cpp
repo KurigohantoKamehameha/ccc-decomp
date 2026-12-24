@@ -1,5 +1,10 @@
 #include "game/vec.h"
 #include "game/layout.h"
+#include "game/scroll_bar_funcs.h"
+#include "game/gfx_funcs.h"
+#include "game/selection_parts.h"
+#include "game/text_funcs.h"
+#include "game/info_matrix_funcs.h"
 
 struct __attribute__((aligned(16))) A2 : Vec2 {};
 
@@ -33,17 +38,11 @@ extern "C" {
 extern int D_08A2D8B0, D_08A2D8B4, D_08A2D8B8, D_08A2D8BC, D_08A2D8C0;
 extern Vec2 D_08A2D8D0, D_08A2D8E0, D_08A2D8F0, D_08A2D900, D_08A2D910;
 extern float g_DefaultTextSize;
-int Layout_FindPart(Layout *, const char *);
 void Layout_GetPartPos(Layout *, int, Vec2 *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
-void Text_DrawFormattedVec(Vec2 *, Vec2 *, Vec2 *, const char *, int, int, int, int, int);
-void Gfx_PushScissorRect(int, int, float, float, float, float);
-void ScrollBar_SetAlphaFromColor(void *, int);
-void ScrollBar_Draw(void *);
-void Gfx_PushScreenScissor(int, int);
 }
 
-extern "C" void InfoMatrix_DrawHeader(void *s, const char *t0, const char *t1, const char *n0, const char *n1)
+void InfoMatrix_DrawHeader(void *s, const char *t0, const char *t1, const char *n0, const char *n1)
 {
     if (&((S *)s)->texts) {
         if (!D_08A2D8B0) {
@@ -75,14 +74,14 @@ extern "C" void InfoMatrix_DrawHeader(void *s, const char *t0, const char *t1, c
         A2 pos;
         pos.x = 0.0f;
         pos.y = 0.0f;
-        Layout_GetPartPos(&((S *)s)->layout, Layout_FindPart(&((S *)s)->layout, n0), &pos);
+        Layout_GetPartPos(&((S *)s)->layout, Layout_FindPart(&((S *)s)->layout, (int)n0), &pos);
         pos.x -= D_08A2D8F0.x * 0.5f;
         Color c, d;
         c = Layout_GetPartColorNamed(&((S *)s)->layout, n0);
         Text_DrawFormattedVec(&pos, &D_08A2D8D0, &D_08A2D8F0, t0, 0x1C, c.V(), 1, 0xE, 0);
         Sub *sub = &((S *)s)->sub;
         Gfx_PushScissorRect(1, 0xE, 15.0f, 47.0f, 190.0f, 429.0f);
-        Layout_GetPartPos(&((S *)s)->layout, Layout_FindPart(&((S *)s)->layout, n1), &pos);
+        Layout_GetPartPos(&((S *)s)->layout, Layout_FindPart(&((S *)s)->layout, (int)n1), &pos);
         pos.x -= D_08A2D910.x * 0.5f;
         pos.y -= sub->scroll * D_08A2D910.y;
         c = Layout_GetPartColorNamed(&((S *)s)->layout, n1);
@@ -90,8 +89,8 @@ extern "C" void InfoMatrix_DrawHeader(void *s, const char *t0, const char *t1, c
         c.g = 0xDE;
         c.b = 0xBD;
         Text_DrawFormattedVec(&pos, &D_08A2D8D0, &D_08A2D910, t1, 0x1C, c.v, 1, 0xE, 0);
-        ScrollBar_SetAlphaFromColor(((S *)s)->scrollBar, c.V());
-        ScrollBar_Draw(((S *)s)->scrollBar);
-        Gfx_PushScreenScissor(1, 0xE);
+        ScrollBar_SetAlphaFromColor((ScrollBar *)(((S *)s)->scrollBar), c.V());
+        ScrollBar_Draw((ScrollBar *)(((S *)s)->scrollBar));
+        Gfx_PushScreenScissor((void *)1, (void *)0xE);
     }
 }

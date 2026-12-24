@@ -1,9 +1,11 @@
-#include "game/funcs.h"
 #include "game/event_model.h"
-extern "C" int ResTable_Remove(int);
-extern "C" int Mob_Delete(int);
+#include "game/event_model_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/tex_bank_funcs.h"
 
-extern "C" void EventModel_Release(EventModel *eventModel)
+void EventModel_Release(EventModel *eventModel)
 {
     LayoutRes_Unload(eventModel->layoutRes);
     TexBank_Free(eventModel->texBank);
@@ -11,6 +13,6 @@ extern "C" void EventModel_Release(EventModel *eventModel)
     if (((int)eventModel->obj) == 0) {
         return;
     }
-    Mob_Delete(((int)eventModel->obj));
+    Mob_Delete((Mob *)eventModel->obj);
     return;
 }

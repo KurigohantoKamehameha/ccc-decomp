@@ -1,12 +1,11 @@
 #include "game/battle_unit.h"
 #include "game/rng.h"
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/chara_funcs.h"
 
 extern "C" {
-
-int Chara_GetKind(struct Actor *);
 int func_08821E40(int);
-int BattleUnit_IsServant(BattleUnit *);
-void BattleUnit_PlayVoice(BattleUnit *, int, void *);
 
 struct T {
     int kind[2];

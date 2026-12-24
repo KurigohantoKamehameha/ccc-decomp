@@ -1,19 +1,13 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/save.h"
 #include "game/event_res.h"
+#include "game/event_res_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 extern char D_089BD724[];
 extern char D_089BD738[];
 extern char D_089BD74C[];
 extern char D_089BD760[];
-unsigned int strlen(const char *);
-int sprintf(char *, const char *, ...);
-int EventRes_GetServantPakGroup(EventRes *, int);
-void EventRes_ReleaseById(EventRes *, int, int);
-int EventRes_GetServantPakId(EventRes *, int, int);
-int EventRes_HasPakId(EventRes *, int);
 
 int EventRes_RefreshCharaPaks(EventRes *eventRes, int arg)
 {

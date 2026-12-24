@@ -1,5 +1,6 @@
 #include "game/layout.h"
 #include "game/battle_hud.h"
+#include "game/battle_hud_funcs.h"
 
 struct P {
     float x, y, z, w;
@@ -34,7 +35,6 @@ extern "C" {
 extern int g_ResultParts[1];
 void Layout_ReadPartPos3(Layout *, int, P *);
 int Layout_GetPartColor(Layout *, int);
-void BattleHud_DrawFiveDigits(int, int, int, unsigned int, int);
 
 void BattleHud_DrawResultRow(BattleHud *hud, int *values, int kind)
 {

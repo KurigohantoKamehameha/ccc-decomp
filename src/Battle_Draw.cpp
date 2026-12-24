@@ -1,18 +1,17 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
+#include "game/battle_hud_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/render_task_funcs.h"
+#include "game/screen_break_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/battle_effect_funcs.h"
+#include "game/game_camera_funcs.h"
+#include "game/battle_fade_funcs.h"
 extern "C" {
-
 extern void *g_Camera, *g_Sound, *g_BattleFadeEffect;
-void BattleHud_Draw(struct BattleHud *);
-void Battle_DrawPhase(Battle *);
-void RenderTask_DrawAll(int);
-void GameCamera_ApplyViewport(void *, int);
-int BattleEffect_GetFieldSlot(void);
 void ScreenFx_SetFilterOn(bool);
 void BattleEvent_UpdateDisplay(BattleUnit *, int);
-void ScreenBreak_FadeOut(void);
-void Sound_PlaySeIndex(void *, int, int, int, int, int);
-void BattleFade_Draw(void *);
 
 inline BattleUnit *At(BattleUnit **u, int i)
 {
@@ -28,7 +27,7 @@ void Battle_Draw(Battle *battle)
         BattleHud_Draw(battle->hud);
         Battle_DrawPhase(battle);
         RenderTask_DrawAll(battle->script);
-        GameCamera_ApplyViewport(g_Camera, 0);
+        GameCamera_ApplyViewport((GameCamera *)g_Camera, 0);
         ScreenFx_SetFilterOn(BattleEffect_GetFieldSlot() == 0);
         int i = 0;
         for (; i < 4; i++) {
@@ -44,9 +43,9 @@ void Battle_Draw(Battle *battle)
         if (!battle->endFadeStarted && !(battle->flags & 0x2000)) {
             ScreenBreak_FadeOut();
             battle->endFadeStarted = 1;
-            Sound_PlaySeIndex(g_Sound, 0x34, z, 0, 0x7F, 0x40);
+            Sound_PlaySeIndex((Sound *)g_Sound, 0x34, z, 0, 0x7F, 0x40);
         }
-        BattleFade_Draw(g_BattleFadeEffect);
+        BattleFade_Draw((BattleFade *)g_BattleFadeEffect);
     }
 }
 }

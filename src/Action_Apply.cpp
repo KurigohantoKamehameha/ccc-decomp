@@ -1,6 +1,11 @@
 #include "game/recovery.h"
-#include "game/funcs.h"
 #include "game/item_param.h"
+#include "game/action_funcs.h"
+#include "game/damage_funcs.h"
+#include "game/item_funcs.h"
+#include "game/recovery_funcs.h"
+#include "game/skill_data_funcs.h"
+#include "game/skill_funcs.h"
 
 extern "C" {
 typedef struct ActionData
@@ -29,11 +34,6 @@ typedef union Action
     Recovery recovery;
     struct Damage damage;
 } Action;
-
-extern int Damage_CalcItem(void *, int, Actor *, Actor *, struct Damage *, unsigned char);
-extern int Skill_GetMpCost(int, Actor *, unsigned char);
-extern void Recovery_ApplyExact(Actor *, Recovery *, int, int);
-extern void Recovery_Apply(Actor *, Actor *, Recovery *, int, int, int);
 
 int Action_Apply(Actor *source, Actor *target, Actor *action, int *mode)
 {

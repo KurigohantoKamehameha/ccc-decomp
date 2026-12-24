@@ -1,7 +1,8 @@
 #include "game/field_directory.h"
-#include "game/funcs.h"
+#include "game/field_directory_funcs.h"
+#include "game/mem_funcs.h"
 
-extern "C" void FieldDirectory_Dtor(FieldDirectory *fieldDirectory, int flag)
+void FieldDirectory_Dtor(FieldDirectory *fieldDirectory, int flag)
 {
     if (fieldDirectory && (flag & 1))
         Mem_Free(fieldDirectory);

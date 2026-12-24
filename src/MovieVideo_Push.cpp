@@ -1,3 +1,5 @@
+#include "game/movie_video_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

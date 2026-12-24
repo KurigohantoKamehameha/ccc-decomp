@@ -1,10 +1,10 @@
 #include "game/event_file.h"
-struct EventRes;
-extern "C" int memset(EventFile *, int, int);
+#include "game/event_res_funcs.h"
+#include "game/libc_funcs.h"
 
-extern "C" int EventRes_ClearName(EventRes *eventRes, EventFile *eventFile)
+int EventRes_ClearName(EventRes *eventRes, EventFile *eventFile)
 {
-    int r0 = memset(eventFile, 0, 0x80);
+    int r0 = (int)memset(eventFile, 0, 0x80);
     eventFile->id = -1;
     eventFile->deferred = 0;
     return r0;

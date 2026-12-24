@@ -1,5 +1,8 @@
 #include "game/mob.h"
 #include "game/vec.h"
+#include "game/scroll_bar_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/dungeon_menu_funcs.h"
 
 struct Model;
 
@@ -13,15 +16,9 @@ struct Layout {
 };
 
 extern "C" char D_089BBAE8[1];
-extern "C" void Mob_Update(LayoutData *);
-extern "C" void Mob_UpdateParts(Model *, int, int *, int *);
 extern "C" void MenuIndicator_Update(Layout *);
-extern "C" int Mob_FindPart(Model *, const char *);
 extern "C" LayoutColor Mob_GetPartColor(Model *, int);
-extern "C" void Mob_GetPartPos(Model *, int, Vec2A *);
 extern "C" void Layout_SetPartAlpha(Layout *, int, LayoutColor);
-struct Card;
-extern "C" void DungeonMenu_UpdateOpen(Card *);
 
 struct Card {
     char pad[0x48];
@@ -50,16 +47,13 @@ struct Card {
 };
 
 extern "C" char D_089BBABC[1];
-extern "C" void ScrollBar_Update(void *);
-extern "C" void ScrollBar_SetAlpha(void *, unsigned char);
-extern "C" void ScrollBar_SetPos(void *, const Vec2A *);
 
-extern "C" void DungeonMenu_Update(Card *card)
+void DungeonMenu_Update(Card *card)
 {
-    DungeonMenu_UpdateOpen(card);
+    DungeonMenu_UpdateOpen((DungeonMenu *)card);
     MenuIndicator_Update(&card->layout);
     int part;
-    if ((part = Mob_FindPart(card->frame.data->model, D_089BBAE8)) != -1) {
+    if ((part = Mob_FindPart((Script *)card->frame.data->model, D_089BBAE8)) != -1) {
         int row = 0;
         switch (card->mode) {
         case 1:
@@ -72,20 +66,20 @@ extern "C" void DungeonMenu_Update(Card *card)
         LayoutColor color = Mob_GetPartColor(card->frame.data->model, part);
         card->tint(color);
         Vec2A pos, at;
-        Mob_GetPartPos(card->frame.data->model, part, &pos);
+        Mob_GetPartPos((Script *)card->frame.data->model, part, &pos);
         at.x = pos.x;
         at.y = pos.y + 21 * row;
         card->pos = at;
     }
-    Mob_Update(card->frame.data);
-    Mob_UpdateParts(card->frame.data->model, 0, 0, 0);
-    ScrollBar_Update(card->label);
-    part = Mob_FindPart(card->frame.data->model, D_089BBABC);
+    Mob_Update((Mob *)card->frame.data);
+    Mob_UpdateParts((MobLayout *)card->frame.data->model, 0, 0, 0);
+    ScrollBar_Update((BarData *)card->label);
+    part = Mob_FindPart((Script *)card->frame.data->model, D_089BBABC);
     if (part != -1) {
         Vec2A pos, at;
         LayoutColor labelColor = Mob_GetPartColor(card->frame.data->model, part);
-        Mob_GetPartPos(card->frame.data->model, part, &pos);
-        ScrollBar_SetAlpha(card->label, labelColor.rgba[3]);
+        Mob_GetPartPos((Script *)card->frame.data->model, part, &pos);
+        ScrollBar_SetAlpha((ScrollBar *)card->label, labelColor.rgba[3]);
         at.x = pos.x + 353.0f;
         at.y = pos.y + 1.0f;
         ScrollBar_SetPos(card->label, &at);

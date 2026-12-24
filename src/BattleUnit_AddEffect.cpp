@@ -1,18 +1,16 @@
 #include "game/battle.h"
 #include "game/rng.h"
+#include "game/flag_funcs.h"
+#include "game/chara_id_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/chara_funcs.h"
 
 extern "C" {
 struct BattleUnitView;
-struct Battle;
-void Flag_Split(unsigned int, int *, int *);
-int Chara_GetKind(Actor *);
 void BattleUnit_ClearAilment(BattleUnitView *);
-void Battle_RollExtraSkills(Battle *, int);
-int rand(void);
 void BattleUnit_DeleteEffects(BattleUnitView *, int);
-int CharaId_GetBase(int);
 void BattleUnit_CreateEffect(BattleUnitView *, int, int, int, int, int);
-void Chara_SetHp(void *, int);
 }
 
 inline bool HasAt(EffectGroup *g, int j)

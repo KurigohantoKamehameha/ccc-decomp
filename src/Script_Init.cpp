@@ -1,10 +1,9 @@
 #include "game/script.h"
+#include "game/libc_funcs.h"
+#include "game/script_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
-int memset(...);
-int Vfpu_Mat4Identity(...);
-int memcpy(...);
-
 Script *Script_Init(Script *s)
 {
     float identity[16];

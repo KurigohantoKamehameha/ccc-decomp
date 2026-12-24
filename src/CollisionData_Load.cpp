@@ -1,5 +1,6 @@
 #include "game/collision.h"
-#include "game/funcs.h"
+#include "game/collision_data_funcs.h"
+#include "game/file_funcs.h"
 
 struct Hp {
     int f0, f4, f8;
@@ -23,10 +24,10 @@ struct B {
     char *p;
 };
 
-extern "C" CollisionMesh *CollisionData_Load(const void *name, int mode)
+CollisionMesh *CollisionData_Load(const void *name, int mode)
 {
     Hp hp;
-    CollisionMesh *h = (CollisionMesh *)(File_Load((void *)name, mode, 0, -1, 0, 0));
+    CollisionMesh *h = (CollisionMesh *)(File_Load((const char *)name, mode, 0, -1, 0, 0));
     char *p;
     int i;
     if (h == 0)

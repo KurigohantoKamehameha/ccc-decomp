@@ -1,12 +1,8 @@
 #include "game/battle.h"
+#include "game/battle_effect_funcs.h"
+#include "game/battle_funcs.h"
 
 extern "C" {
-
-void BattleEffect_RestoreFieldBloom(int);
-int BattleEffect_GetFieldSlot(void);
-void BattleEffect_SetFieldSlot(int);
-void BattleEffect_SetBaseFieldSlot(int);
-int Battle_BindFieldTint(void *);
 extern void *g_BattleFadeEffect;
 extern int D_FFFFFF;
 

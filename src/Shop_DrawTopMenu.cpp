@@ -1,6 +1,8 @@
 #include "game/layout.h"
 #include "game/shop.h"
 #include "game/vec_copy.h"
+#include "game/shop_funcs.h"
+#include "game/chunk_funcs.h"
 
 struct Color4 {
     int v;
@@ -11,12 +13,10 @@ struct Color4 {
 };
 
 extern "C" {
-
 extern const char Shop_UpdateTopMenu_method[1], s_shop_cgr_05[1], s_shop_cgr_07[1], s_shop_cgr_09_00[1];
 extern const char *g_ShopTopMenuFont00Part, *g_ShopTopMenuFont01Part, *g_ShopTopMenuFont02Part;
 extern Size2 g_LayoutTextScale;
 int Shop_IsState(void *, const char *);
-const char *Chunk_Find(void *, int);
 void Layout_DrawTextNamed(
     Layout *, const char *, const Size2 *, const char *, const Pos2 *, int, unsigned int, unsigned int, unsigned char);
 void Layout_SetPartRgbNamed(Layout *, const char *, Color4);
@@ -44,13 +44,13 @@ void Shop_DrawTopMenu(Shop *shop)
 {
     if (Shop_IsState(((char *)&shop->state), Shop_UpdateTopMenu_method)) {
         int *sel = ((int *)&shop->params);
-        const char *text = Chunk_Find(((char *)&shop->text), 0);
+        const char *text = (const char *)Chunk_Find(((char *)&shop->text), 0);
         if (text)
             Item(&shop->layout, g_ShopTopMenuFont00Part, &g_LayoutTextScale, text, sel[0] == 0, s_shop_cgr_05);
-        text = Chunk_Find(((char *)&shop->text), 1);
+        text = (const char *)Chunk_Find(((char *)&shop->text), 1);
         if (text)
             Item2(&shop->layout, g_ShopTopMenuFont01Part, &g_LayoutTextScale, text, sel[0] == 1, s_shop_cgr_07);
-        text = Chunk_Find(((char *)&shop->text), 2);
+        text = (const char *)Chunk_Find(((char *)&shop->text), 2);
         if (text)
             Item2(&shop->layout, g_ShopTopMenuFont02Part, &g_LayoutTextScale, text, sel[0] == 2, s_shop_cgr_09_00);
     }

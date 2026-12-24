@@ -1,8 +1,8 @@
 #include "game/chara_pack_entry.h"
+#include "game/chara_pack_entry_funcs.h"
 
 extern "C" {
 int CharaPack_IsRequestComplete(struct CharaPackInfo *);
-void CharaPackEntry_CreateActor(struct CharaPackInfo *);
 
 void CharaPackEntry_Update(CharaPackInfo *info)
 {

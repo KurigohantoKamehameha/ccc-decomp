@@ -1,4 +1,5 @@
-struct Mob;
+#include "game/mob_funcs.h"
+
 extern "C" {
 typedef struct Key {
     float f0, x, y, w, h, f14, f18, rot, f20, f24;

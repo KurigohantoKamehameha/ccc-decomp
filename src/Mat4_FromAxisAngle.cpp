@@ -1,10 +1,8 @@
 #include "game/vec.h"
+#include "game/mat4_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
-void Vfpu_Vec4Normalize(struct Vec4 *, struct Vec4 *);
-void Vfpu_QuatFromAxisAngle(struct Vec4 *, struct Vec4 *, float);
-void Vfpu_QuatToMat4(struct Mat4 *, struct Vec4 *);
-
 Mat4 *Mat4_FromAxisAngle(Mat4 *out, const void *unused, Vec4 *q, float a)
 {
     struct Vec4 t = *q;

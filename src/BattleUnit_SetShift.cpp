@@ -1,10 +1,9 @@
 #include "game/save.h"
-struct BattleUnit;
-extern "C" int BattleUnit_CheckCond(int, int);
+#include "game/battle_unit_funcs.h"
 
-extern "C" int BattleUnit_SetShift(BattleUnit *unit, int ev, int p2, int p3, int p4)
+int BattleUnit_SetShift(BattleUnit *unit, int ev, int p2, int p3, int p4)
 {
-    int result = BattleUnit_CheckCond((int)unit, p4);
+    int result = BattleUnit_CheckCond(unit, p4);
     if (result == 0) {
         return result;
     }

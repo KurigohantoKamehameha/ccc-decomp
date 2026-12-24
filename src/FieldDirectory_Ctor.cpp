@@ -1,7 +1,8 @@
 #include "game/field_directory.h"
-extern "C" void *memset(void *, int, unsigned);
+#include "game/field_directory_funcs.h"
+#include "game/libc_funcs.h"
 
-extern "C" FieldDirectory *FieldDirectory_Ctor(FieldDirectory *dir)
+FieldDirectory *FieldDirectory_Ctor(FieldDirectory *dir)
 {
     dir->fileCount = 0;
     dir->nameCount = 0;

@@ -3,6 +3,17 @@
 #include "game/game_camera.h"
 #include "game/vec_ops.h"
 #include "game/game_flags.h"
+#include "game/bg_field_funcs.h"
+#include "game/chara_res_funcs.h"
+#include "game/event_funcs.h"
+#include "game/field_funcs.h"
+#include "game/field_obj_funcs.h"
+#include "game/game_camera_funcs.h"
+#include "game/minimap_funcs.h"
+#include "game/motion_set_funcs.h"
+#include "game/palette_anim_funcs.h"
+#include "game/proc_funcs.h"
+#include "game/shadow_funcs.h"
 
 extern "C" GameCamera *g_Camera;
 
@@ -14,23 +25,7 @@ extern "C" {
 extern Actor g_ActorMgr[4];
 extern int g_FrameIndex;
 extern const double D_089AF150;
-bool CharaRes_AllReady(void);
-void FieldObj_UpdateAll(void);
-int Event_IsActive(void);
-void FieldObj_CollideActor(Actor *);
-void FieldObj_CollidePairs(void);
-void FieldObj_CollideActors(void);
-void Shadow_BeginPass(void);
-void Shadow_EndPass(void);
-int Event_Get(void);
-void MotionSet_Update(void *, int);
-int Field_HasFlag(int);
-void PaletteAnim_Update(PaletteAnim *);
-int BgField_GetShadowCollision(void);
 void Shadow_RenderModel(Eff *, Vec3WA *, unsigned int);
-void GameCamera_ApplyViewport(GameCamera *, int);
-int BgField_GetMap(void);
-void Minimap_RevealAround(int, Vec3WA *, int);
 }
 
 inline float Sq(const Vec3WA &v)
@@ -44,7 +39,7 @@ inline void SetAlpha(Actor *a, float f)
     a->model.alpha = (int)(f * 255.0f);
 }
 
-extern "C" void Proc_UpdateCollisions(void)
+void Proc_UpdateCollisions(void)
 {
     if (!CharaRes_AllReady())
         return;
@@ -248,6 +243,6 @@ extern "C" void Proc_UpdateCollisions(void)
     if ((*(int *)&g_GameState.flags) & GAME_DUNGEON) {
         Actor *q = Actor_FindByKind(0);
         if (q)
-            Minimap_RevealAround(BgField_GetMap(), &q->position, g_GameState.area);
+            Minimap_RevealAround((Minimap *)BgField_GetMap(), (Vec3 *)&q->position, g_GameState.area);
     }
 }

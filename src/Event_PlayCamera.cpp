@@ -1,6 +1,9 @@
 #include "game/vec.h"
 #include "game/event.h"
 #include "game/game_camera.h"
+#include "game/game_camera_funcs.h"
+#include "game/event_funcs.h"
+#include "game/cam_bank_funcs.h"
 
 struct Vec3WView : Vec3W {
     Vec3WView(float a, float b, float c)
@@ -12,19 +15,17 @@ struct Vec3WView : Vec3W {
 };
 
 extern "C" GameCamera *g_Camera;
-extern "C" int CamBank_Find(void *, int);
-extern "C" void GameCamera_SetMode(GameCamera *, int, void *);
 extern "C" int EventRes_GetCount(void *, int);
 extern "C" void **EventRes_GetCamBank(void *, int);
 
-extern "C" void Event_PlayCamera(Event *o, int idx)
+void Event_PlayCamera(Event *o, int idx)
 {
     if (EventRes_GetCount(o->res, 6) < idx)
         return;
     void *u = *EventRes_GetCamBank(o->res, idx);
     if (!u)
         return;
-    int target = CamBank_Find(u, 0);
+    int target = (int)CamBank_Find((CamBank *)u, 0);
     if (target) {
         float zero = 0;
         Vec3WView pos(zero, zero, zero);

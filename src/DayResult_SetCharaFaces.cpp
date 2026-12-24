@@ -1,27 +1,26 @@
 #include "game/day_result.h"
 #include "game/mob.h"
+#include "game/day_result_funcs.h"
+#include "game/mob_funcs.h"
 
 extern "C" {
 extern const char *D_08A294BC[];
-void DayResult_GetCharaFaces(DayResult *, int *, int *);
-int Mob_FindPart(int, const char *);
-void Mob_SetPartImage(int, int, int, int);
 
 void DayResult_SetCharaFaces(DayResult *dayResult)
 {
     int a = -1;
     int b = -1;
     int p;
-    DayResult_GetCharaFaces(dayResult, &a, &b);
+    DayResult_GetCharaFaces(dayResult, (unsigned int *)&a, (unsigned int *)&b);
     if (a != -1) {
-        p = Mob_FindPart((int)(((Mob *)dayResult->mob)->layout), D_08A294BC[1]);
+        p = Mob_FindPart((Script *)(int)(((Mob *)dayResult->mob)->layout), D_08A294BC[1]);
         if (p != -1)
-            Mob_SetPartImage((int)(((Mob *)dayResult->mob)->layout), p, 0, a);
+            Mob_SetPartImage((Script *)(int)(((Mob *)dayResult->mob)->layout), p, 0, a);
     }
     if (b != -1) {
-        p = Mob_FindPart((int)(((Mob *)dayResult->mob)->layout), D_08A294BC[0]);
+        p = Mob_FindPart((Script *)(int)(((Mob *)dayResult->mob)->layout), D_08A294BC[0]);
         if (p != -1)
-            Mob_SetPartImage((int)(((Mob *)dayResult->mob)->layout), p, 0, b);
+            Mob_SetPartImage((Script *)(int)(((Mob *)dayResult->mob)->layout), p, 0, b);
     }
 }
 }

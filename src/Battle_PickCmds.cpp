@@ -1,12 +1,10 @@
 #include "game/battle.h"
 #include "game/battle_unit.h"
 #include "game/rng.h"
+#include "game/battle_funcs.h"
+#include "game/master_funcs.h"
 extern "C" {
 BattlePattern BattleUnit_PickPattern(BattleUnit *, BattleSide *, int *, int *, int *, int *);
-int Battle_IsAutoBattle(void);
-void Battle_RollHiddenCmds(Battle *, int);
-int Master_GetEquipSkillAt(int, int, int);
-void Battle_ResolveRandomCmds(Battle *, int);
 
 inline BattleUnit *At(BattleUnit **u, int i)
 {
@@ -22,7 +20,7 @@ inline int Pick(BattleUnit *t)
         a[i] = -1;
     int n = 0;
     for (int k = 0; k < 4; k++) {
-        int m = Master_GetEquipSkillAt(((int)t->actor), k, 2);
+        int m = Master_GetEquipSkillAt(t->actor, k, 2);
         if (m != -1)
             a[n++] = m;
     }
@@ -65,7 +63,7 @@ void Battle_PickCmds(Battle *battle, int idx)
                     a[i] = -1;
                 int n = 0;
                 for (int k = 0; k < 4; k++) {
-                    int m = Master_GetEquipSkillAt(((int)t->actor), k, 2);
+                    int m = Master_GetEquipSkillAt(t->actor, k, 2);
                     if (m != -1)
                         a[n++] = m;
                 }
@@ -74,7 +72,7 @@ void Battle_PickCmds(Battle *battle, int idx)
                     slot = a[g.Next() % n];
                 }
             } else
-                slot = Master_GetEquipSkillAt(((int)t->actor), cmd - 1, 2);
+                slot = Master_GetEquipSkillAt(t->actor, cmd - 1, 2);
         }
         if (slot != -1) {
             battle->side[idx].supportKind = 1;

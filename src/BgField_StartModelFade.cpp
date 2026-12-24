@@ -1,5 +1,6 @@
 #include "game/bg_field.h"
 #include "game/bg_field_model.h"
+#include "game/bg_field_funcs.h"
 
 extern "C" {
 void BgField_StartModelFade(BgField *group, int index, int duration, float start, float end)

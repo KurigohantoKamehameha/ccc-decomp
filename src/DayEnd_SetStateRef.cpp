@@ -1,6 +1,7 @@
 #include "game/screen_state.h"
+#include "game/day_end_funcs.h"
 
-extern "C" void DayEnd_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force)
+void DayEnd_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force)
 {
     bool eq = screenStateRef->current == *((const ScreenStateFunc *)methodPtr);
     bool ch = !eq;

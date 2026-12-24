@@ -1,13 +1,13 @@
 #include "game/save_dialog_task.h"
+#include "game/save_dialog_task_funcs.h"
+#include "game/system_dialog_funcs.h"
 
 extern "C" {
 extern void *g_SystemDialog;
-int SystemDialog_IsBusy(void *);
-void SaveDialogTask_Start(SaveDialogTask *, int);
 
 void SaveDialogTask_Request(SaveDialogTask *saveDialogTask, int mode)
 {
-    if (!saveDialogTask->locked && !saveDialogTask->busy && !SystemDialog_IsBusy(g_SystemDialog)) {
+    if (!saveDialogTask->locked && !saveDialogTask->busy && !SystemDialog_IsBusy((SystemDialog *)g_SystemDialog)) {
         int ok;
         switch (mode) {
         case 0:

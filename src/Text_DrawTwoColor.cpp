@@ -1,18 +1,17 @@
 #include "game/gfx_vertex.h"
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/gfx_cmds.h"
+#include "game/gfx_cmd_funcs.h"
+#include "game/psp_funcs.h"
+#include "game/text_funcs.h"
 
 extern "C" {
-struct TexColorVertex *sceGuGetMemory(int);
-
 int Text_DrawTwoColor(float x, float y, int w, int h, const char *str, int align, unsigned int col1, unsigned int col2, float sx, float sy, int blend, unsigned int f1C, int s7, int s6, int s5, int s4)
 {
     struct GfxTextCmd *o = (GfxTextCmd *)GfxCmd_New(0x58);
     if (o) {
         int len;
         int i;
-        GfxCmd_Push(o, s7, s6);
+        GfxCmd_Push((GfxCmd *)o, s7, s6);
         o->type = 4;
         {
             o->x = (float)(int)x;

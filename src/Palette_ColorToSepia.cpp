@@ -1,12 +1,13 @@
+#include "game/color4444_funcs.h"
+#include "game/color5551_funcs.h"
+#include "game/color565_funcs.h"
+#include "game/palette_funcs.h"
+
 extern "C" {
 struct Color {
     unsigned int v;
 };
 
-int Palette_GetColorCount(int);
-unsigned short Color5551_ToSepia(unsigned short);
-unsigned short Color565_ToSepia(unsigned short);
-unsigned short Color4444_ToSepia(unsigned short);
 struct Color Color8888_ToSepia(struct Color);
 
 void Palette_ColorToSepia(int a0, int a1, void *a2, int a3)

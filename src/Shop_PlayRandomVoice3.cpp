@@ -1,8 +1,7 @@
 #include "game/funcs.h"
-struct Shop;
+#include "game/shop_funcs.h"
+#include "game/libc_funcs.h"
 extern "C" {
-
-extern int rand(void);
 extern void *g_Sound;
 extern const char *g_ShopVoices3[1];
 

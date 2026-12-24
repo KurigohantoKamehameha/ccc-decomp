@@ -2,12 +2,12 @@
 #include "game/protos.h"
 #include "game/vec.h"
 #include "game/effect.h"
-struct Actor;
+#include "game/effect_system_funcs.h"
+#include "game/field_trap_funcs.h"
 
 extern "C" {
 extern void *g_Sound;
 extern int g_Camera;
-Effect *EffectSystem_Create(int, int);
 void Model_GetWorldMatrixById(void *, int, float *);
 void GameCamera_StartShakeEx(int, int, int, float, float, float, float, float, float);
 

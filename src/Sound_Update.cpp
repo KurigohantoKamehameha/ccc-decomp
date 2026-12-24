@@ -1,6 +1,9 @@
 #include "game/vec.h"
 #include "game/atrac.h"
 #include "game/sound.h"
+#include "game/sound_funcs.h"
+#include "game/se_voice_funcs.h"
+#include "game/at3_funcs.h"
 extern "C" {
 extern struct Mat44A g_IdentityMatrix;
 extern unsigned char g_SoundChannelStarted[1];
@@ -9,15 +12,6 @@ extern struct Atrac g_NextStreams[1];
 extern struct SoundFade g_NextFades[1];
 extern char *g_Camera;
 struct Mat44A *Camera_GetListenerMatrix(void *);
-int At3_IsPlaying(int);
-int Sound_GetStopTimeAt3(int);
-int At3_IsFinished(int);
-void At3_UpdateDelay(int);
-void At3_SetVolume(int, int);
-void Sound_StopAt3(int);
-int Sound_PlayAt3(struct Atrac *);
-void Sound_UpdateQueuedSe(Sound *);
-void SeVoice_UpdateFinished(void);
 }
 
 inline unsigned char BaseVolume(Sound *s, int ch)
@@ -35,7 +29,7 @@ inline int Lerp(const int &a, const int &b, const float &t)
     return (int)((float)a + (float)(b - a) * t);
 }
 
-extern "C" void Sound_Update(Sound *s)
+void Sound_Update(Sound *s)
 {
     struct Mat44A view = g_IdentityMatrix;
     if (g_Camera)

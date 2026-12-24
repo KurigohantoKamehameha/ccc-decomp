@@ -2,8 +2,18 @@
 #include "game/battle.h"
 #include "game/actor_funcs.h"
 #include "game/script.h"
+#include "game/battle_funcs.h"
+#include "game/battle_prop_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/bg_field_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/chara_id_funcs.h"
+#include "game/file_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/list_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/script_funcs.h"
 extern "C" {
-void *Mem_NewArray(int);
 void *__vec_new(void *, int, int, Script *(*)(Script *));
 }
 
@@ -23,31 +33,8 @@ struct Bg {
 };
 
 extern "C" {
-Actor *Chara_LoadModel(int, int, int, int, int, bool, int, int, int, int, int, bool, bool, bool, bool);
-void Chara_LoadAtk(Actor *);
-void Chara_LoadMotion(Actor *);
-int Chara_GetBaseId(Actor *);
-int CharaId_GetBase(int);
 int Chara_GetSlot(int);
-int sprintf(char *, const char *, ...);
-void BattleUnit_StartAction(BattleUnit *, int);
-int Chara_GetKind(Actor *);
-int CharaId_GetResourceIndex(int);
-void BattleUnit_SetTurnTarget(BattleUnit *, int, int);
-void BattleUnit_InitHp(BattleUnit *);
-void BattleUnit_InitMp(BattleUnit *);
-void BattleUnit_ResetWeapons(BattleUnit *, int);
-void List_ClearNoFail_0899FE98(List<BattleFilePtr> *);
-int File_Load(const char *, int, int, int, int, int);
 void EffectSystem_AddPack(int, int, int);
-void Chara_LoadCamBank(BattleUnit *);
-Bg *BgField_Get(void);
-void BattleUnit_ClearAilment(BattleUnit *);
-void BattleUnit_LoadProp(BattleUnit *, float, const char *, const char *);
-void BattleProp_LoadUvAnim(int, const char *);
-void BattleProp_PlayMotion(int, int, int);
-void BattleUnit_CreateEffect(BattleUnit *, int, int, int, int, int);
-void Chara_SetDeathTextures(void *, int);
 extern const char s_battle_Script_chr_s_chrAct_dat[1], s_effect_battle_eb_s_efp[1], s_chr_kia_kia_skull_psp_Im[1],
     s_chr_kia_kia_skull_mob[1], s_chr_kia_kia_skull_Imta[1];
 }
@@ -83,7 +70,7 @@ inline const int &Rf(const int &x)
     return x;
 }
 
-extern "C" void BattleUnit_Load(BattleUnit *unit, int id, int a2, int a3, int a4, int a5, int a6)
+void BattleUnit_Load(BattleUnit *unit, int id, int a2, int a3, int a4, int a5, int a6)
 {
     unit->kind = id;
     unit->charaId = a2;
@@ -101,7 +88,7 @@ extern "C" void BattleUnit_Load(BattleUnit *unit, int id, int a2, int a3, int a4
     Actor *m = Chara_LoadModel(0, kd, Rf(unit->kind), -1, Rf(unit->charaId), 0, a3, a4, 0, a5, a6, 0, 0, 0, 0);
     if (m) {
         unit->actor = m;
-        Chara_LoadAtk(m);
+        Chara_LoadAtk((AttackOwner *)m);
         Chara_LoadMotion(unit->actor);
         if (unit->side < 2)
             unit->role = unit->kind < 0x2F ? 1 : 3;
@@ -174,7 +161,7 @@ extern "C" void BattleUnit_Load(BattleUnit *unit, int id, int a2, int a3, int a4
             BattleUnit_InitHp(unit);
         BattleUnit_InitMp(unit);
         BattleUnit_ResetWeapons(unit, 0);
-        List_ClearNoFail_0899FE98(&unit->files);
+        List_ClearNoFail_0899FE98((ListHead *)&unit->files);
         {
             char b2[0x100];
             sprintf(b2, s_effect_battle_eb_s_efp, Chara_GetSlot(unit->kind));
@@ -198,7 +185,7 @@ extern "C" void BattleUnit_Load(BattleUnit *unit, int id, int a2, int a3, int a4
         Battle *bt = Battle_Get();
         if (bt) {
             float *pos = 0;
-            Bg *g = BgField_Get();
+            Bg *g = (Bg *)BgField_Get();
             if (g)
                 pos = g->f104;
             if (pos) {
@@ -217,10 +204,10 @@ extern "C" void BattleUnit_Load(BattleUnit *unit, int id, int a2, int a3, int a4
         }
         if (unit->kind == 0x28) {
             unit->propVisible = 1;
-            BattleUnit_LoadProp(unit, 0.1f, s_chr_kia_kia_skull_psp_Im, s_chr_kia_kia_skull_mob);
-            BattleProp_LoadUvAnim(unit->prop, s_chr_kia_kia_skull_Imta);
-            BattleProp_PlayMotion(unit->prop, 0, 1);
-            BattleUnit_CreateEffect(unit, 0x335200F, 999, -1, 4, 0x100);
+            BattleUnit_LoadProp(unit, (int)s_chr_kia_kia_skull_psp_Im, (int)s_chr_kia_kia_skull_mob, 0.1f);
+            BattleProp_LoadUvAnim((BattleProp *)unit->prop, (int)s_chr_kia_kia_skull_Imta);
+            BattleProp_PlayMotion((BattleProp *)unit->prop, 0, 1);
+            BattleUnit_CreateEffect((EventState *)unit, 0x335200F, 999, -1, 4, 0x100);
         }
         if (a6 == 2 && unit->kind == 0x18)
             Chara_SetDeathTextures(m->textures, 1);

@@ -1,3 +1,7 @@
+#include "game/battle_effect_funcs.h"
+#include "game/battle_effect_loader_funcs.h"
+#include "game/field_map_funcs.h"
+
 extern "C" {
 typedef struct S
 {
@@ -6,11 +10,6 @@ typedef struct S
     char x;
     unsigned char done;
 } S;
-
-extern int BattleEffect_SetFieldSlot(int);
-extern void *BattleEffect_GetField(int);
-extern void FieldMap_Load(void *, int, int, int);
-extern void FieldMap_RestoreBloom(void *);
 
 void BattleEffectLoader_LoadHouguFields(void *s)
 {
@@ -22,16 +21,16 @@ void BattleEffectLoader_LoadHouguFields(void *s)
             if (id >= 0) {
                 if (id == 0xAA || id == 0xAB || id == 0xAC || id == 0xAD || id == 0xAE || id == 0xAF) {
                     BattleEffect_SetFieldSlot(i + 1);
-                    p = BattleEffect_GetField(i + 1);
+                    p = (void *)BattleEffect_GetField(i + 1);
                     if (p)
                         FieldMap_Load(p, ((S *)s)->ids[i], 0, 0);
                 }
             }
         }
         BattleEffect_SetFieldSlot(0);
-        p = BattleEffect_GetField(0);
+        p = (void *)BattleEffect_GetField(0);
         if (p)
-            FieldMap_RestoreBloom(p);
+            FieldMap_RestoreBloom((FieldMap *)p);
         ((S *)s)->done = 1;
     }
 }

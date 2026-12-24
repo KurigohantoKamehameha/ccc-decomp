@@ -1,6 +1,10 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
 #include "game/vec_copy.h"
+#include "game/battle_hud_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/chara_funcs.h"
 
 struct Hit {
     int frame, source, sound, bone, effect, addsEffect, action;
@@ -26,21 +30,9 @@ extern "C" {
 struct Hud;
 
 extern void *g_Sound;
-int Sound_IsStreamPlaying(void *, int);
 int BattleUnit_IsActionDone(BattleUnit *);
-int Chara_GetMaxHp(int);
-void BattleHud_ShowRecovery(Hud *, int, int, int, int, int, int, int);
-void Chara_SetHp(int, int);
 void BattleUnit_StartAction(BattleUnit *, int);
 void BattleUnit_StartHitEffect(BattleUnit *, Hit);
-int Battle_HasSupportAction(Battle *);
-void Battle_StartSupportAction(Battle *);
-void Battle_StartExtraAttack(Battle *);
-int Battle_HasFoeSkill10(Battle *);
-void Battle_StartFoeSkill10(Battle *);
-int Battle_IsHouguFieldOver(Battle *);
-void Battle_StartHouguFieldEnd(Battle *);
-int Battle_NextAction(Battle *);
 
 inline BattleUnit *At(BattleUnit **u, int i)
 {
@@ -54,7 +46,7 @@ int Battle_UpdateRevive(Battle *battle)
     int res = 0;
     int n = 0;
     if (battle->revived[0] && battle->revived[1]) {
-        if (!Sound_IsStreamPlaying(g_Sound, 1))
+        if (!Sound_IsStreamPlaying((Sound *)g_Sound, 1))
             n = 4;
     } else {
         for (int i = 0; i < 4; i++) {
@@ -64,9 +56,9 @@ int Battle_UpdateRevive(Battle *battle)
                 if (u->state == 6 && battle->revived[i]) {
                     if (BattleUnit_IsActionDone(u)) {
                         BattleUnit_StartAction(u, 7);
-                        int dmg = (int)((float)(Chara_GetMaxHp(((int)u->actor)) * battle->reviveHpPercent[i]) / 100.0f);
-                        BattleHud_ShowRecovery(((Hud *)g_Battle->hud), u->side, dmg, -1, 12, 0, 0, 0);
-                        Chara_SetHp(((int)u->actor), dmg);
+                        int dmg = (int)((float)(Chara_GetMaxHp(u->actor) * battle->reviveHpPercent[i]) / 100.0f);
+                        BattleHud_ShowRecovery((BattleHud *)((Hud *)g_Battle->hud), u->side, dmg, -1, 12, 0, 0, 0);
+                        Chara_SetHp(u->actor, dmg);
                         Hit hit;
                         int act = 0;
                         if (u->kind == 0x16)

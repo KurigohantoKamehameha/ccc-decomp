@@ -1,6 +1,7 @@
 #include "game/screen_state.h"
+#include "game/save_menu_funcs.h"
 
-extern "C" void SaveMenu_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force)
+void SaveMenu_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force)
 {
     bool eq = screenStateRef->current == *((const ScreenStateFunc *)methodPtr);
     bool ch = !eq;

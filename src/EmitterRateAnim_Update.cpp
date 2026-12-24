@@ -1,4 +1,6 @@
 #include "game/key_anim.h"
+#include "game/emitter_rate_anim_funcs.h"
+#include "game/key_anim_funcs.h"
 
 extern "C" {
 struct E {
@@ -13,16 +15,14 @@ struct E {
 };
 
 extern float g_EffectStep;
-struct E *KeyAnim_Advance(struct RateKeyAnim *, int, int, float);
-float KeyAnim_GetRatio(struct RateKeyAnim *, int, int);
 
 void EmitterRateAnim_Update(RateKeyAnim *rateKeyAnim, int k)
 {
-    struct E *e = KeyAnim_Advance(rateKeyAnim, k, 0x10, g_EffectStep);
+    struct E *e = (E *)KeyAnim_Advance((KeyAnim *)rateKeyAnim, (void *)k, 0x10, g_EffectStep);
     float f;
     if (!e)
         return;
-    f = KeyAnim_GetRatio(rateKeyAnim, k, 0x10);
+    f = KeyAnim_GetRatio((KeyAnim *)rateKeyAnim, (void *)k, 0x10);
     if (f == 0.0f)
         return;
     {

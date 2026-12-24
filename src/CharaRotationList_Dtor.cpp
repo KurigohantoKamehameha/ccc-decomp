@@ -1,10 +1,10 @@
-#include "game/funcs.h"
 #include "game/chara_rotation_list.h"
+#include "game/chara_rotation_list_funcs.h"
+#include "game/mem_funcs.h"
 extern "C" char CharaRotationList_vtable[1];
 extern "C" char D_08A2D460[1];
-extern "C" void CharaRotationList_Clear(void *);
 
-extern "C" void CharaRotationList_Dtor(CharaRotationList *list, int f)
+void CharaRotationList_Dtor(CharaRotationList *list, int f)
 {
     if (list) {
         list->vtable = (void *)CharaRotationList_vtable;

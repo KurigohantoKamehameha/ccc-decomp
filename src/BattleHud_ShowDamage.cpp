@@ -3,14 +3,13 @@
 #include "game/battle.h"
 #include "game/layout.h"
 #include "game/battle_hud.h"
+#include "game/battle_funcs.h"
+#include "game/battle_hud_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/libc_funcs.h"
 extern "C" {
 extern char s_fmt_d[1];
-void Layout_PlayMotion(void *, char *, int, char *);
-int sprintf(char *, const char *, ...);
 Vec2A BattleHud_GetMarkerPos(BattleHud *, HudMarker *);
-void BattleHud_SetNumber(Layout *, int, int);
-void Layout_ShowPart(void *, int, void *);
-void BattleHud_SetHitIcons(Layout *, unsigned int);
 
 inline BattleUnit *At(BattleUnit **u, int i)
 {

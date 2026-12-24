@@ -1,10 +1,10 @@
 #include "game/vec.h"
+#include "game/gfx_funcs.h"
 
 extern "C" {
 extern void *g_Number;
 extern int g_PowersOfTen[7];
 int Number_CountDigits(int);
-void Gfx_DrawSprite(int, int, int, int, int, int, float, float, float, float, float);
 }
 
 inline void Shift(Vec2A &p, float h)

@@ -1,4 +1,6 @@
 #include "game/load_screen.h"
+#include "game/load_screen_funcs.h"
+#include "game/mob_funcs.h"
 
 extern "C" {
 struct H {
@@ -7,7 +9,6 @@ struct H {
 };
 
 int Pak_PendingCount(void);
-void Mob_Draw(int, float, float, void *);
 
 void LoadScreen_Draw(LoadScreen *screen)
 {
@@ -17,6 +18,6 @@ void LoadScreen_Draw(LoadScreen *screen)
         if (!(screen->flags & 1) && screen->ticks < 150)
             return;
     }
-    Mob_Draw(((struct H *)screen->mob)->mob, 0.0f, 0.0f, 0);
+    Mob_Draw((Script *)(((struct H *)screen->mob)->mob), 0.0f, 0.0f, 0);
 }
 }

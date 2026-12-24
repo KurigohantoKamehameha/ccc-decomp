@@ -1,7 +1,7 @@
-struct Mat4;
-extern "C" int Vfpu_Mat4Identity(int, int, int, int);
+#include "game/mat4_funcs.h"
+#include "game/vfpu_funcs.h"
 
-extern "C" void Mat4_Identity(Mat4 *a, int b, int c, int d)
+void Mat4_Identity(Mat4 *a, int b, int c, int d)
 {
-    Vfpu_Mat4Identity((int)a, b, c, d);
+    Vfpu_Mat4Identity(a);
 }

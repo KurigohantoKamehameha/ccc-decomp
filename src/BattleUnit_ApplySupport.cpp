@@ -1,6 +1,11 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
 #include "game/vec_copy.h"
+#include "game/battle_hud_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/skill_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/chara_funcs.h"
 
 struct R {
     int frame;
@@ -34,17 +39,12 @@ float BattleUnit_GetMagicDefenseMod(BattleUnit *);
 int BattleUnit_GetDamageCut(BattleUnit *);
 unsigned char Action_Apply(int, int, Bb *, int *);
 int BattleUnit_ApplyCure(BattleUnit *, int, int);
-void BattleHud_ShowDamage(struct BattleHud *, int, int, int, int, int, int);
 int BattleUnit_TryAddEffect(BattleUnit *, int, int, int, int, int, int, int, int);
 int BattleUnit_IsServant(BattleUnit *);
 void BattleUnit_PlayVoice(BattleUnit *, int, int);
-void BattleHud_ShowRecovery(struct BattleHud *, int, int, int, int, int, int, int);
 void BattleUnit_RefreshIdle(BattleUnit *);
-int Skill_GetMpCost(int, Actor *, int);
-void Chara_AddMp(Actor *, int);
 void BattleUnit_PlayHitEffect(BattleUnit *);
 void BattleUnit_StartHitEffect(BattleUnit *, R);
-void Flag_Split(int, int *, int *);
 }
 
 inline void AddC(int &a, int v)

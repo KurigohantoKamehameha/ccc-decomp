@@ -1,8 +1,8 @@
 #include "game/vec.h"
+#include "game/libc_funcs.h"
+#include "game/look_at_funcs.h"
 
 extern "C" {
-extern double fabs(double);
-
 void LookAt_FilterTarget(Vec3 *output, const Vec3 *from, const Vec3 *to)
 {
     float deltaX = from->x - to->x;

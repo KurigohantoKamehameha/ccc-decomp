@@ -1,5 +1,8 @@
 #include "game/actor.h"
 #include "game/material_anim.h"
+#include "game/chara_funcs.h"
+#include "game/material_anim_funcs.h"
+#include "game/model_funcs.h"
 
 extern "C" {
 typedef struct MaterialAnimRequest
@@ -10,10 +13,6 @@ typedef struct MaterialAnimRequest
 
 extern unsigned int D_089BE5A8;
 extern MaterialAnim *CharaAnimPaks_Find(CharaAnimPaks *, int);
-extern void MaterialAnim_ClearFlag(MaterialAnim *, unsigned int);
-extern void MaterialAnim_SetFlag(MaterialAnim *, unsigned int);
-extern void Model_SetMaterialAnim(Model *, MaterialAnim *);
-extern void Model_ClearMaterialAnim(Model *);
 
 void Chara_SetMaterialAnimById(Actor *owner, Model *model, void *request)
 {

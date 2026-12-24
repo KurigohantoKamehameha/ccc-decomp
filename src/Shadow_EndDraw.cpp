@@ -1,11 +1,11 @@
-extern "C" void sceGuDepthMask(int);
-extern "C" void sceGuTexMapMode(int, int, int);
-extern "C" void sceGuSetAllStatus(int);
+#include "game/psp_funcs.h"
+#include "game/shadow_funcs.h"
+
 extern "C" int g_ShadowSavedState;
 
-extern "C" void Shadow_EndDraw(void *arg)
+void Shadow_EndDraw(void *arg)
 {
     sceGuDepthMask(0);
     sceGuTexMapMode(0, 0, 0);
-    sceGuSetAllStatus(g_ShadowSavedState);
+    sceGuSetAllStatus((void *)g_ShadowSavedState);
 }

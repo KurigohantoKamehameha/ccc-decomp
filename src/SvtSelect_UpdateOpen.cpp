@@ -1,5 +1,7 @@
 #include "game/layout.h"
 #include "game/svt_select.h"
+#include "game/layout_funcs.h"
+#include "game/svt_select_funcs.h"
 
 extern "C" {
 typedef struct Pair
@@ -9,10 +11,7 @@ typedef struct Pair
 
 extern Pair D_089BA344[7];
 extern char SvtSelect_UpdateMain_method[1];
-extern void Layout_Setup(Layout *, int, int, int, void *, int), Layout_SetPartNamed(void *, int, int),
-    Layout_PlayMotion(void *, int, int, void *), SvtSelect_SetPhase(void *, int),
-    SvtSelect_SetState(void *, char *, void *);
-extern int Layout_IsMotionStop(Layout *);
+extern void SvtSelect_SetState(void *, char *, void *);
 
 void SvtSelect_UpdateOpen(SvtSelect *svtSelect)
 {
@@ -23,7 +22,7 @@ void SvtSelect_UpdateOpen(SvtSelect *svtSelect)
         unsigned int i = 0;
         Pair *entry = D_089BA344;
         do {
-            Layout_SetPartNamed(layout, entry->a, entry->b);
+            Layout_SetPartNamed(layout, (const char *)entry->a, entry->b);
             ++i;
             ++entry;
         } while (i < 7);

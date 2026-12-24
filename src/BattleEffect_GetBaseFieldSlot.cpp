@@ -1,7 +1,9 @@
-extern "C" void *g_BattleEffectLoader;
-extern "C" int BattleEffectLoader_GetBaseFieldSlot(void *);
+#include "game/battle_effect_funcs.h"
+#include "game/battle_effect_loader_funcs.h"
 
-extern "C" int BattleEffect_GetBaseFieldSlot(void)
+extern "C" void *g_BattleEffectLoader;
+
+int BattleEffect_GetBaseFieldSlot(void)
 {
     if (g_BattleEffectLoader)
         return BattleEffectLoader_GetBaseFieldSlot(g_BattleEffectLoader);

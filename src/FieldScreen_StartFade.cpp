@@ -2,15 +2,14 @@
 #include "game/render_task.h"
 #include "game/script_state.h"
 #include "game/mob_layout.h"
+#include "game/field_funcs.h"
+#include "game/field_screen_funcs.h"
+#include "game/render_task_funcs.h"
 
 extern "C" {
-struct FieldScene *Field_Get(void);
-void RenderTask_Clear(struct RenderTask *);
-void RenderTask_BuildMatrix(struct MobLayout *, int, struct RenderTask *, void *);
-
 void FieldScreen_StartFade(int a, int b, int c, int d)
 {
-    struct FieldScene *f = Field_Get();
+    struct FieldScene *f = (FieldScene *)Field_Get();
     struct MobLayout *s;
     struct RenderTask *r;
     if (!f)

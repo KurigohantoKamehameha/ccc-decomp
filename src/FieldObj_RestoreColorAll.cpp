@@ -1,14 +1,14 @@
 #include "game/field_obj_list.h"
 #include "game/vec.h"
 #include "game/field_obj.h"
+#include "game/field_obj_funcs.h"
+#include "game/libc_funcs.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 extern FieldObjList *g_FieldObjLists[];
 extern const char D_089BDA84[1];
-int strcmp(const char *, const char *);
-void FieldObj_StartRestoreColor(FieldObj *, int);
 
 void FieldObj_RestoreColorAll(void)
 {

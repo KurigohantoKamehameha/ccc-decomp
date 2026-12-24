@@ -1,17 +1,16 @@
 #include "game/character_data.h"
+#include "game/chara_data_funcs.h"
+#include "game/uv_anim_pak_funcs.h"
 
 extern "C" {
-int UvAnimPak_AddRef(int, int);
-int UvAnimPak_Load(int, void *);
-
 int CharaData_GetUvAnimPak(CharacterData *data, int *out, int name, unsigned char flag)
 {
     int r = 1;
     if (data && !flag && data->uvAnimPak) {
-        *out = UvAnimPak_AddRef(data->uvAnimPak, name);
+        *out = (int)UvAnimPak_AddRef((UvAnimPak *)data->uvAnimPak);
         return r;
     }
-    *out = UvAnimPak_Load(name, 0);
+    *out = (int)UvAnimPak_Load((const char *)name, 0);
     return r;
 }
 }

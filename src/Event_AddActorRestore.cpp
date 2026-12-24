@@ -1,5 +1,6 @@
-extern "C" {
+#include "game/event_funcs.h"
 
+extern "C" {
 void Event_AddActorRestore(int param_1, int param_2, unsigned int param_3, unsigned int param_4)
 {
     int iVar1;

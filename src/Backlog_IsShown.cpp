@@ -1,7 +1,7 @@
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/backlog_funcs.h"
+#include "game/field_funcs.h"
 
-extern "C" int Backlog_IsShown(int arg0)
+int Backlog_IsShown(int arg0)
 {
     return Field_HasFlag(128);
 }

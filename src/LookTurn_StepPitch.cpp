@@ -1,12 +1,9 @@
 #include "game/actor_motion.h"
+#include "game/angle_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/look_turn_funcs.h"
 
 extern "C" {
-float Angle_Diff(float, float);
-float Angle_Wrap360(float);
-float Angle_AbsDiff(float, float);
-void LookTurn_Return(MotionAxis *);
-double fabs(double);
-
 void LookTurn_StepPitch(MotionAxis *axis, int dir, bool wrap, bool keep)
 {
     axis->pitchDir = dir;

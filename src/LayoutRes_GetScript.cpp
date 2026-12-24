@@ -1,4 +1,6 @@
 #include "game/layout_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/mob_funcs.h"
 
 extern "C" {
 Script *LayoutRes_GetScript(int id, int bank, unsigned char reset, unsigned char copy)

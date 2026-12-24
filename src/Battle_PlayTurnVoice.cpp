@@ -2,6 +2,12 @@
 #include "game/battle.h"
 #include "game/actor_funcs.h"
 #include "game/rng.h"
+#include "game/sound_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/chara_funcs.h"
 
 struct BattleUnitView : BattleUnit {
     BattleUnitView *Sub() const { return (BattleUnitView *)master; }
@@ -18,20 +24,8 @@ struct Bt {
 };
 
 extern "C" {
-float Chara_GetHpPercent(Actor *);
-int Chara_GetKind(Actor *);
 unsigned char Story_IsEarly(void);
-int rand(void);
-void Battle_PlayVoice(Battle *, int, int);
-int Battle_IsHouguComing(void);
-int Battle_HadHouguCmd(int);
-int Battle_IsHouguForeseen(void);
-int Battle_CanUnitUseHougu(int);
-int Flag_Get(int);
-void Sound_PlayVoice(void *, int, int, int, int, int);
 int func_08821E40(int);
-int Battle_GetInfoRank(Battle *, int, int, int);
-void BattleUnit_PlayVoice(BattleUnitView *, int, int);
 extern void *g_Sound;
 }
 
@@ -55,7 +49,7 @@ inline int Lv(int r, const unsigned char &w)
     return r < 3 ? 0xF : w ? 0xE : 0xF;
 }
 
-extern "C" void Battle_PlayTurnVoice(Battle *battle)
+void Battle_PlayTurnVoice(Battle *battle)
 {
     int ids[2], x[2];
     unsigned char low[2];
@@ -350,7 +344,7 @@ extern "C" void Battle_PlayTurnVoice(Battle *battle)
                 }
             }
             if (vo != -1) {
-                Sound_PlayVoice(g_Sound, vo, 1, z, 0, 0x7F);
+                Sound_PlayVoice((SoundView *)g_Sound, vo, 1, z, 0, 0x7F);
             }
         }
         return;

@@ -1,7 +1,5 @@
-extern "C" {
-int NameEntryRes_Release(void *);
-void Mem_Free(void *);
-}
+#include "game/mem_funcs.h"
+#include "game/name_entry_res_funcs.h"
 
 template <class T> struct R {
     T p;
@@ -20,7 +18,7 @@ struct H {
     }
 };
 
-extern "C" void NameEntryRes_Dtor(void *self, int flags)
+void NameEntryRes_Dtor(void *self, int flags)
 {
     int g = flags;
     void *q = self;

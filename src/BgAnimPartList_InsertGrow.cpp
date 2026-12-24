@@ -1,14 +1,9 @@
-extern "C" void *Mem_New(unsigned int);
-extern "C" void Mem_Free(void *);
+#include "game/mem_funcs.h"
+#include "game/model_funcs.h"
 
 inline void *operator new(unsigned int, void *p)
 {
     return p;
-}
-
-extern "C" {
-void Model_Unload(void *);
-void Model_Dtor(void *, int);
 }
 
 struct P {
@@ -31,8 +26,8 @@ struct E {
 
     ~E()
     {
-        Model_Unload(&q);
-        Model_Dtor(&q, 2);
+        Model_Unload((Model *)&q);
+        Model_Dtor((Model *)&q, 2);
     }
 };
 

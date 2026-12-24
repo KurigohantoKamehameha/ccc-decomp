@@ -1,4 +1,6 @@
-extern "C" int EffectFollow_Init(void)
+#include "game/effect_follow_funcs.h"
+
+int EffectFollow_Init(void)
 {
     return 1;
 }

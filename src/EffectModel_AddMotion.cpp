@@ -1,13 +1,11 @@
 #include "game/effect_model.h"
+#include "game/effect_model_funcs.h"
+#include "game/heap_funcs.h"
+#include "game/motion_funcs.h"
 
 extern "C" {
 extern const char D_08A1F760[1];
-void *Heap_Get(int);
-void *Heap_NewOrFail(void *, int, int, int, const char *, int);
 struct Anim;
-void Motion_Ctor(Anim *);
-void Motion_Relocate(Anim *);
-int EffectModel_AddMotion(struct EffectModel *, void *, int, int *);
 }
 
 inline void *operator new(unsigned int, void *p)
@@ -20,7 +18,7 @@ struct Anim {
     int index;
     int f08, f0C;
 
-    Anim() { Motion_Ctor(this); }
+    Anim() { Motion_Ctor((Motion *)this); }
 };
 
 template <class T> struct R {
@@ -39,14 +37,14 @@ int EffectModel_AddMotion(EffectModel *effectModel, void *data, int unused, int 
     {
         Anim *c = r.p;
         if (a) {
-            Motion_Ctor(a);
+            Motion_Ctor((Motion *)a);
             c = a;
         }
         a = c;
     }
     if (a && data) {
         a->data = data;
-        Motion_Relocate(a);
+        Motion_Relocate((Motion *)a);
         a->index = 0;
         if (out)
             *out = a->index;

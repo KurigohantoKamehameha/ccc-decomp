@@ -1,9 +1,10 @@
-extern "C" void *g_EventUI;
-extern "C" int EventUI_GetFinished(void *);
+#include "game/event_ui_funcs.h"
 
-extern "C" int EventUI_IsFinished(void)
+extern "C" void *g_EventUI;
+
+int EventUI_IsFinished(void)
 {
     if (g_EventUI)
-        return EventUI_GetFinished(g_EventUI);
+        return EventUI_GetFinished((EventUI *)g_EventUI);
     return 0;
 }

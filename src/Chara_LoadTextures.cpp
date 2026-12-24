@@ -1,5 +1,8 @@
-#include "game/funcs.h"
-struct Model;
+#include "game/chara_funcs.h"
+#include "game/heap3_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/tex_pack_funcs.h"
 
 extern "C" {
 typedef struct CharacterTexture
@@ -11,10 +14,7 @@ typedef struct CharacterTexture
 } CharacterTexture;
 
 extern char s_chr_s_0004_d0_txb[1], s_chr_s_0004_txb[1], s_chr_s_0006_d0_txb[1], s_chr_s_0006_txb[1];
-extern void *Heap3_NewTagged(unsigned int, int);
 extern const char *Chara_GetSlot(int);
-extern int sprintf(char *, const char *, ...);
-extern int TexPack_Load(const char *, void *, unsigned char);
 
 void *Chara_LoadTextures(int character, int variant, int kind, Model *slot, unsigned char mode)
 {
@@ -42,7 +42,7 @@ void *Chara_LoadTextures(int character, int variant, int kind, Model *slot, unsi
             sprintf(path, s_chr_s_0006_txb, Chara_GetSlot(character));
         break;
     }
-    if (!TexPack_Load(path, entry->texture, mode)) {
+    if (!TexPack_Load(path, (ActorTextures *)entry->texture, mode)) {
         Mem_Free(entry);
         entry = 0;
     }

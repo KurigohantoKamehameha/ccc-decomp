@@ -1,6 +1,13 @@
 #include "game/layout.h"
 #include "game/panel_surface.h"
 #include "game/vec_copy.h"
+#include "game/text_field_funcs.h"
+#include "game/scroll_bar_funcs.h"
+#include "game/info_matrix_groups_funcs.h"
+#include "game/info_matrix_ex_funcs.h"
+#include "game/se_funcs.h"
+#include "game/surface_funcs.h"
+#include "game/selection_parts.h"
 
 union Color {
     struct {
@@ -47,23 +54,13 @@ int Layout_IsMotionStop(Layout *);
 int Layout_SetPartNamed(Layout *, const char *, int);
 void Layout_OverridePartColor(Layout *, int, Color);
 void Layout_SetAllPartOffsets(Layout *, const Pos2 *);
-int Layout_FindPart(Layout *, const char *);
 void Layout_GetPartPos(Layout *, int, Pos2 *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
 int MenuInput_IsCirclePressed(int);
 int MenuInput_IsCrossPressed(bool);
 int InfoMatrix_CheckRule(void *, int, int);
-int TextField_CalcHeight(int, int);
-void ScrollBar_SetupEx(Bar *, float, float, int, int, float, int, int);
-void ScrollBar_SetPos(Bar *, const Pos2 *);
-void ScrollBar_SetAdditive(Bar *);
-void Se_Play(int);
 int MenuInput_SelectLeftRightShoulder(int *, int, int, int, int);
 int MenuInput_SelectUpDown(int *, int, int, bool);
-void Surface_SetResource(void *, int);
-void InfoMatrixGroups_MarkSeen(void *);
-void ScrollBar_ScrollUp(Bar *, int);
-void ScrollBar_ScrollDown(Bar *, int);
 }
 
 struct Ind : Layout {
@@ -96,11 +93,9 @@ struct S {
 
 extern "C" {
 void InfoMatrix_PlayPanelMotion(S *, int);
-int InfoMatrixEx_IsMotionStop(S *, int);
 int InfoMatrix_GetText(S *, int, int, int);
 void InfoMatrix_UpdateCharaPanel(S *);
 void InfoMatrix_SetTabImages(S *);
-void InfoMatrixEx_UpdateIcons(S *);
 int InfoMatrix_GetCurrentText(S *);
 }
 
@@ -133,7 +128,7 @@ extern "C" void InfoMatrix_UpdateDetail(S *matrix)
         break;
     }
     case 1:
-        if (InfoMatrixEx_IsMotionStop(matrix, 0)) {
+        if (InfoMatrixEx_IsMotionStop((InfoMatrix *)matrix, 0)) {
             matrix->charaPanelState = 4;
             InfoMatrix_SetPhase(&matrix->st, 2);
         }
@@ -141,16 +136,16 @@ extern "C" void InfoMatrix_UpdateDetail(S *matrix)
     case 2: {
         if (matrix->tabMoving == true) {
             if (matrix->tab == 0) {
-                if (InfoMatrixEx_IsMotionStop(matrix, 5))
+                if (InfoMatrixEx_IsMotionStop((InfoMatrix *)matrix, 5))
                     matrix->tabMoving = false;
             } else if (matrix->tab == 1) {
-                if (InfoMatrixEx_IsMotionStop(matrix, 10))
+                if (InfoMatrixEx_IsMotionStop((InfoMatrix *)matrix, 10))
                     matrix->tabMoving = false;
             } else if (matrix->tab == 2) {
-                if (InfoMatrixEx_IsMotionStop(matrix, 10))
+                if (InfoMatrixEx_IsMotionStop((InfoMatrix *)matrix, 10))
                     matrix->tabMoving = false;
             } else if (matrix->tab == 3) {
-                if (InfoMatrixEx_IsMotionStop(matrix, 11))
+                if (InfoMatrixEx_IsMotionStop((InfoMatrix *)matrix, 11))
                     matrix->tabMoving = false;
             }
         } else if (MenuInput_IsCirclePressed(-1)) {
@@ -231,10 +226,10 @@ extern "C" void InfoMatrix_UpdateDetail(S *matrix)
                             }
                             int h1 = TextField_CalcHeight(InfoMatrix_GetText(matrix, k, matrix->tab, t->c), 28);
                             ScrollBar_SetupEx(
-                                &matrix->scrollBar, 177.0f, h1 * D_08A2D930.y, 0xFFBEB450, 0xFF323232, h1 - 7, 1, 8);
+                                (ScrollBar *)&matrix->scrollBar, 177.0f, h1 * D_08A2D930.y, 0xFFBEB450, 0xFF323232, h1 - 7, 1, 8);
                             Pos2 pos(452.0f, 58.0f);
                             ScrollBar_SetPos(&matrix->scrollBar, &pos);
-                            ScrollBar_SetAdditive(&matrix->scrollBar);
+                            ScrollBar_SetAdditive((ScrollBar *)&matrix->scrollBar);
                         }
                         Se_Play(se);
                     }
@@ -286,15 +281,15 @@ extern "C" void InfoMatrix_UpdateDetail(S *matrix)
                             }
                             int h1 = TextField_CalcHeight(InfoMatrix_GetText(matrix, h.a, matrix->tab, h.c), 28);
                             ScrollBar_SetupEx(
-                                &matrix->scrollBar, 177.0f, h1 * D_08A2D950.y, 0xFFBEB450, 0xFF323232, h1 - 7, 1, 8);
+                                (ScrollBar *)&matrix->scrollBar, 177.0f, h1 * D_08A2D950.y, 0xFFBEB450, 0xFF323232, h1 - 7, 1, 8);
                             Pos2 pos(452.0f, 58.0f);
                             ScrollBar_SetPos(&matrix->scrollBar, &pos);
-                            ScrollBar_SetAdditive(&matrix->scrollBar);
+                            ScrollBar_SetAdditive((ScrollBar *)&matrix->scrollBar);
                         }
                         Color c = Layout_GetPartColorNamed(&matrix->lB0, nm);
                         matrix->i12A0.SetC(c);
                         Pos2 p(0.0f, 0.0f);
-                        Layout_GetPartPos(&matrix->lB0, Layout_FindPart(&matrix->lB0, nm), &p);
+                        Layout_GetPartPos(&matrix->lB0, Layout_FindPart(&matrix->lB0, (int)nm), &p);
                         Layout_SetAllPartOffsets(&matrix->i12A0, &p);
                         InfoMatrix_SetParam(&matrix->st, &h);
                     }
@@ -304,7 +299,7 @@ extern "C" void InfoMatrix_UpdateDetail(S *matrix)
         for (int i = 0; i < 5; i++)
             Surface_SetResource(&matrix->s6D0[i], -1);
         if (matrix->tab == 0)
-            InfoMatrixEx_UpdateIcons(matrix);
+            InfoMatrixEx_UpdateIcons((InfoMatrix *)matrix);
         break;
     }
     case 3: {
@@ -315,25 +310,25 @@ extern "C" void InfoMatrix_UpdateDetail(S *matrix)
             InfoMatrix_PlayPanelMotion(matrix, 8);
         else if (matrix->tab == 3)
             InfoMatrix_PlayPanelMotion(matrix, 7);
-        InfoMatrixGroups_MarkSeen(matrix->current);
+        InfoMatrixGroups_MarkSeen((MenuGroups *)matrix->current);
         InfoMatrix_SetPhase(t, 4);
         break;
     }
     case 4:
         if (matrix->tab == 0) {
-            if (InfoMatrixEx_IsMotionStop(matrix, 6)) {
+            if (InfoMatrixEx_IsMotionStop((InfoMatrix *)matrix, 6)) {
                 matrix->openStep = 1;
                 matrix->tab = 0;
                 InfoMatrix_SetPhase(&matrix->st, 2);
             }
         } else if (matrix->tab == 1 || matrix->tab == 2) {
-            if (InfoMatrixEx_IsMotionStop(matrix, 8)) {
+            if (InfoMatrixEx_IsMotionStop((InfoMatrix *)matrix, 8)) {
                 matrix->openStep = 1;
                 matrix->tab = 0;
                 InfoMatrix_SetPhase(&matrix->st, 2);
             }
         } else if (matrix->tab == 3) {
-            if (InfoMatrixEx_IsMotionStop(matrix, 7)) {
+            if (InfoMatrixEx_IsMotionStop((InfoMatrix *)matrix, 7)) {
                 matrix->openStep = 1;
                 matrix->tab = 0;
                 InfoMatrix_SetPhase(&matrix->st, 2);
@@ -373,9 +368,9 @@ extern "C" void InfoMatrix_UpdateDetail(S *matrix)
             if (r) {
                 InfoMatrix_SetParam(&matrix->st, &h);
                 if (r == 1)
-                    ScrollBar_ScrollUp(&matrix->scrollBar, 1);
+                    ScrollBar_ScrollUp((ScrollBar *)&matrix->scrollBar, 1);
                 else if (r == 2)
-                    ScrollBar_ScrollDown(&matrix->scrollBar, 1);
+                    ScrollBar_ScrollDown((ScrollBar *)&matrix->scrollBar, 1);
             }
         }
         break;

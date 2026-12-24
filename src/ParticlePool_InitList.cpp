@@ -1,8 +1,9 @@
 #include "game/particle.h"
+#include "game/particle_funcs.h"
+#include "game/particle_pool_funcs.h"
 
 extern "C" {
 extern struct ParticlePool g_ParticlePool;
-void Particle_Clear(struct Particle *);
 
 char *ParticlePool_InitList(char *base, int n)
 {

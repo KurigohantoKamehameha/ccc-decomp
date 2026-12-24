@@ -1,6 +1,7 @@
 #include "game/palette_list.h"
+#include "game/palette_slot_funcs.h"
 
-extern "C" PaletteListEntry *PaletteSlot_Ctor(PaletteListEntry *paletteListEntry)
+PaletteListEntry *PaletteSlot_Ctor(PaletteListEntry *paletteListEntry)
 {
     paletteListEntry->palette = 0;
     paletteListEntry->kind = -1;

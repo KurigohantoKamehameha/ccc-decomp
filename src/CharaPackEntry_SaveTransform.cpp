@@ -1,7 +1,8 @@
 #include "game/actor_funcs.h"
 #include "game/chara_pack_entry.h"
+#include "game/chara_pack_entry_funcs.h"
 
-extern "C" void CharaPackEntry_SaveTransform(CharaPackInfo *info)
+void CharaPackEntry_SaveTransform(CharaPackInfo *info)
 {
     if (info->obj) {
         Vec3W copy;

@@ -1,3 +1,5 @@
-extern "C" void Battle_NewStub(void)
+#include "game/battle_funcs.h"
+
+void Battle_NewStub(void)
 {
 }

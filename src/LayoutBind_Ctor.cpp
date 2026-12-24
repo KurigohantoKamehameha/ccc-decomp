@@ -1,6 +1,7 @@
 #include "game/layout_funcs.h"
+#include "game/layout_bind_funcs.h"
 
-extern "C" LayoutBind *LayoutBind_Ctor(LayoutBind *layoutBind)
+LayoutBind *LayoutBind_Ctor(LayoutBind *layoutBind)
 {
     layoutBind->first = -1;
     layoutBind->second = -1;

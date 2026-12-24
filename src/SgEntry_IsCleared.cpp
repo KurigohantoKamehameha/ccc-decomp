@@ -1,4 +1,5 @@
-#include "game/funcs.h"
+#include "game/flag_funcs.h"
+#include "game/sg_entry_funcs.h"
 
 extern "C" {
 #define false 0

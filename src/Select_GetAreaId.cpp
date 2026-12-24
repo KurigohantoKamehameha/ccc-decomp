@@ -1,7 +1,7 @@
-#include "game/funcs.h"
-struct Select;
-extern "C" {
+#include "game/flag_funcs.h"
+#include "game/select_funcs.h"
 
+extern "C" {
 int Select_GetAreaId(Select *select, int p1)
 {
     switch (p1) {

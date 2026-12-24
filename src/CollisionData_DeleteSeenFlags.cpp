@@ -1,7 +1,7 @@
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/collision_data_funcs.h"
+#include "game/mem_funcs.h"
 
-extern "C" void CollisionData_DeleteSeenFlags(void *p)
+void CollisionData_DeleteSeenFlags(void *p)
 {
     if (p)
         Mem_FreeHeap3(p);

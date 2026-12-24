@@ -3,8 +3,16 @@
 #include "game/save.h"
 #include "game/vec_copy.h"
 #include "game/shop.h"
+#include "game/layout_funcs.h"
+#include "game/scroll_bar_funcs.h"
+#include "game/shop_slot_funcs.h"
+#include "game/shop_funcs.h"
+#include "game/item_funcs.h"
+#include "game/list_cursor_funcs.h"
+#include "game/popup_dialog_funcs.h"
+#include "game/se_funcs.h"
+#include "game/chunk_funcs.h"
 extern "C" {
-
 struct Item {
     int a, b;
     char name[0x54];
@@ -14,46 +22,13 @@ struct Item {
 extern int g_SurfaceHidden;
 extern const char *g_ShopShar32x3212Part, *g_ShopSharCsr02Part;
 extern const char Shop_UpdateCategoryMenu_method[1];
-void Shop_SetupItemList(Shop *, int);
-void Shop_SetPhase(void *, int);
-void Shop_ApplyTransaction(void *);
-int Layout_IsMotionStop(void *);
 int MenuInput_IsCirclePressed(int);
-Item *Shop_GetItemAt(Shop *, int);
-int Shop_IsItemEntryKind2(Shop *, Item *);
-void Se_Play(int);
-int Shop_CanBuyItem(Item *, int, int *);
-void Item_FindOwned(int, int, Item **, int *);
-int Shop_IsStockFull(int, int);
-int Shop_IsSoldOut(int, int);
-void Shop_PlayCharacterVoice(Shop *);
 int MenuInput_IsCrossPressed(unsigned char);
 int MenuInput_IsSquarePressed(unsigned char);
-void Shop_SetModeImage(Shop *);
-int Shop_CountOwnedItems(Shop *);
 void MenuInput_ScrollList(int *, int *, int, int);
-unsigned int ListCursor_Update(void *, int, int, unsigned char *);
-void ScrollBar_ToTop(void *);
-void ScrollBar_ScrollDown(void *, bool);
-void ScrollBar_ToEnd(void *);
-void ScrollBar_ScrollUp(void *, bool);
-void Shop_SetParam(void *, ShopParams *);
-void Layout_SetPartOffsetNamed(void *, const char *, Pos2 *);
-int Item_GetOwned(int, Item **, int *);
-int Shop_CanSellItem(Item *);
-int Item_CountOwned(void);
-void Layout_PlayMotion(void *, int, unsigned char, int);
 void Shop_SetState(void *, const char *, int);
-void PopupDialog_SetNoPause(void *, int);
 void PopupDialog_SetSelection(void *, int);
-void PopupDialog_SetMode(void *, int);
-const char *Chunk_Find(void *, int);
-void PopupDialog_SetText(void *, const char *, int);
-void Shop_PlayRandomVoice3(Shop *);
 void Shop_PlayRandomVoice5(Shop *);
-void Shop_SetSoldOut(int, int);
-void ShopSlot_Set(void *, int, int, int, int);
-void Shop_UpdateCount(Shop *, int, int, int, int);
 }
 
 inline void Off(Surface *p)
@@ -61,7 +36,7 @@ inline void Off(Surface *p)
     p->flags |= g_SurfaceHidden;
 }
 
-extern "C" void Shop_UpdateItemList(Shop *shop)
+void Shop_UpdateItemList(Shop *shop)
 {
     for (int i = 0; i < 7; i++) {
         Off(&shop->countMarks[i]);
@@ -94,15 +69,15 @@ extern "C" void Shop_UpdateItemList(Shop *shop)
         shop->itemListReady = 1;
         ShopParams r = shop->params;
         if (MenuInput_IsCirclePressed(-1)) {
-            Item *it = Shop_GetItemAt(shop, r.scroll + r.row);
+            Item *it = (Item *)Shop_GetItemAt(shop, r.scroll + r.row);
             if (it) {
-                if (Shop_IsItemEntryKind2(shop, it) == 1) {
+                if (Shop_IsItemEntryKind2(shop, (ItemParam *)it) == 1) {
                     Se_Play(7);
                     Shop_SetPhase(&shop->state, 8);
-                } else if (Shop_CanBuyItem(it, r.quantity, 0) == 1) {
+                } else if (Shop_CanBuyItem((ItemParam *)it, r.quantity, 0) == 1) {
                     Item *e = 0;
                     int n = 0;
-                    Item_FindOwned(it->a, it->b, &e, &n);
+                    Item_FindOwned(it->a, it->b, (const Entry **)&e, &n);
                     if (n < 99) {
                         r.itemCategory = it->a;
                         r.itemId = it->b;
@@ -152,8 +127,8 @@ extern "C" void Shop_UpdateItemList(Shop *shop)
         }
         Shop_SetParam(&shop->state, &r);
         Pos2 p(0.0f, r.row * 19.0f);
-        Layout_SetPartOffsetNamed(&shop->listLayout, g_ShopShar32x3212Part, &p);
-        Layout_SetPartOffsetNamed(&shop->listLayout, shop->cursorPart, &p);
+        Layout_SetPartOffsetNamed(&shop->listLayout, g_ShopShar32x3212Part, (const Vec2 *)&p);
+        Layout_SetPartOffsetNamed(&shop->listLayout, shop->cursorPart, (const Vec2 *)&p);
         break;
     }
     case 4: {
@@ -162,8 +137,8 @@ extern "C" void Shop_UpdateItemList(Shop *shop)
         if (MenuInput_IsCirclePressed(-1)) {
             Item *it = 0;
             int n = 0;
-            if (Item_GetOwned(r.scroll + r.row, &it, &n)) {
-                if (Shop_CanSellItem(it) == 1) {
+            if (Item_GetOwned(r.scroll + r.row, (const ItemParam **)&it, &n)) {
+                if (Shop_CanSellItem((ItemParam *)it) == 1) {
                     r.itemCategory = it->a;
                     r.itemId = it->b;
                     r.quantity = 1;
@@ -209,8 +184,8 @@ extern "C" void Shop_UpdateItemList(Shop *shop)
         }
         Shop_SetParam(&shop->state, &r);
         Pos2 p(0.0f, r.row * 19.0f);
-        Layout_SetPartOffsetNamed(&shop->listLayout, g_ShopShar32x3212Part, &p);
-        Layout_SetPartOffsetNamed(&shop->listLayout, shop->cursorPart, &p);
+        Layout_SetPartOffsetNamed(&shop->listLayout, g_ShopShar32x3212Part, (const Vec2 *)&p);
+        Layout_SetPartOffsetNamed(&shop->listLayout, shop->cursorPart, (const Vec2 *)&p);
         break;
     }
     case 5:
@@ -239,7 +214,7 @@ extern "C" void Shop_UpdateItemList(Shop *shop)
         PopupDialog_SetSelection(&shop->dialog, 1);
         int id = 10;
         PopupDialog_SetMode(&shop->dialog, 1);
-        PopupDialog_SetText(&shop->dialog, Chunk_Find(&shop->text, id), 0);
+        PopupDialog_SetText(&shop->dialog, (const char *)Chunk_Find(&shop->text, id), 0);
         Shop_SetPhase(&shop->state, 9);
         break;
     case 9:
@@ -268,14 +243,14 @@ extern "C" void Shop_UpdateItemList(Shop *shop)
         ShopParams *q = &shop->params;
         Item *e = 0;
         int n = 0;
-        Item_FindOwned(q->itemCategory, q->itemId, &e, &n);
+        Item_FindOwned(q->itemCategory, q->itemId, (const Entry **)&e, &n);
         bool done = false;
         bool cancel = false;
         if (MenuInput_IsCirclePressed(-1)) {
             int cost;
             done = true;
             cost = 0;
-            if (Shop_CanBuyItem(e, q->quantity, &cost) == 1) {
+            if (Shop_CanBuyItem((ItemParam *)e, q->quantity, &cost) == 1) {
                 Se_Play(0x1BC);
                 Shop_PlayRandomVoice3(shop);
                 Shop_SetSoldOut(q->itemCategory, q->itemId);
@@ -311,7 +286,7 @@ extern "C" void Shop_UpdateItemList(Shop *shop)
         ShopParams *q = &shop->params;
         Item *e = 0;
         int n = 0;
-        Item_FindOwned(q->itemCategory, q->itemId, &e, &n);
+        Item_FindOwned(q->itemCategory, q->itemId, (const Entry **)&e, &n);
         bool done = false;
         bool cancel = false;
         if (MenuInput_IsCirclePressed(3)) {

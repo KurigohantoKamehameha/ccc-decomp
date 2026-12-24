@@ -1,10 +1,10 @@
 #include "game/collision.h"
 #include "game/collision_group.h"
 #include "game/vec.h"
+#include "game/collision_data_funcs.h"
+#include "game/collision_group_funcs.h"
 
-extern "C" int CollisionData_RayCast(void *, Vec3WA *, Vec3WA *, int, void *, Vec4A *, Vec3WA *, int, Mat4 *);
-
-extern "C" int CollisionGroup_RayCast(CollisionGroup *collisionGroup, Vec3WA *a, Vec3WA *b, int m, Vec4A *out, Vec3WA *on, int id)
+int CollisionGroup_RayCast(CollisionGroup *collisionGroup, Vec3WA *a, Vec3WA *b, int m, Vec4A *out, Vec3WA *on, int id)
 {
     Vec3WA n;
     Vec4A hit;
@@ -15,7 +15,7 @@ extern "C" int CollisionGroup_RayCast(CollisionGroup *collisionGroup, Vec3WA *a,
         Collision *s = (Collision *)it->data;
         if (s->flags & 2) {
             if (s->flags & 1) {
-                int r = CollisionData_RayCast(s->data, a, b, m, s->useGrid, &hit, &n, id, &s->matrix);
+                int r = (int)CollisionData_RayCast((CollisionMesh *)s->data, a, b, m, (int)s->useGrid, &hit, &n, (int *)id, &s->matrix);
                 if (r && best.w <= hit.w) {
                     ret = r;
                     if (on)
@@ -23,7 +23,7 @@ extern "C" int CollisionGroup_RayCast(CollisionGroup *collisionGroup, Vec3WA *a,
                     best = hit;
                 }
             } else {
-                int r = CollisionData_RayCast(s->data, a, b, m, s->useGrid, &hit, &n, id, 0);
+                int r = (int)CollisionData_RayCast((CollisionMesh *)s->data, a, b, m, (int)s->useGrid, &hit, &n, (int *)id, 0);
                 if (r && best.w <= hit.w) {
                     ret = r;
                     if (on)

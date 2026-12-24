@@ -1,9 +1,8 @@
 #include "game/binder.h"
+#include "game/binder_funcs.h"
+#include "game/libc_funcs.h"
 
-extern "C" Binder *Binder_Get(void);
-extern "C" int criFsBinder_Unbind(int);
-
-extern "C" int Binder_Unbind(void)
+int Binder_Unbind(void)
 {
     Binder *g = Binder_Get();
     int r = 0;

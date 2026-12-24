@@ -1,4 +1,5 @@
 #include "game/backlog.h"
+#include "game/backlog_funcs.h"
 
 struct EE {
     int a;
@@ -6,7 +7,7 @@ struct EE {
     int c;
 };
 
-extern "C" void Backlog_ClearLines(Backlog *s)
+void Backlog_ClearLines(Backlog *s)
 {
     struct EE *e = ((struct EE *)s->log);
     if (e) {

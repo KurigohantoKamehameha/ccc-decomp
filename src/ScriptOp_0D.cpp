@@ -1,12 +1,13 @@
 #include "game/script.h"
 #include "game/save_dialog_task.h"
 #include "game/system_dialog.h"
+#include "game/save_dialog_funcs.h"
+#include "game/save_dialog_task_funcs.h"
+#include "game/script_op_funcs.h"
+#include "game/system_dialog_funcs.h"
 
 extern "C" {
 extern SystemDialog *g_SystemDialog;
-void SaveDialogTask_Request(SaveDialogTask *s, int on);
-int SystemDialog_IsBusy(SystemDialog *m);
-int SaveDialog_GetResult(void *p, int a);
 
 int *ScriptOp_0D(Script *s)
 {
@@ -29,7 +30,7 @@ int *ScriptOp_0D(Script *s)
     case 3:
         s->res = 0;
         s->res2 = 0;
-        if (SaveDialog_GetResult(((SaveDialogTask *)g_SystemDialog->saveDialog)->dialog, 0) == 0) {
+        if (SaveDialog_GetResult((SaveDialog *)(((SaveDialogTask *)g_SystemDialog->saveDialog)->dialog), 0) == 0) {
             s->res = 1;
             s->res2 = 1;
         }

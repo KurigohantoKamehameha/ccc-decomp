@@ -1,7 +1,7 @@
-extern "C" int DemoScene_Create();
-extern "C" int DemoScene_Open();
+#include "game/demo_scene_funcs.h"
+#include "game/demo_state_funcs.h"
 
-extern "C" int DemoState_Open(void)
+int DemoState_Open(void)
 {
     int r0 = DemoScene_Create();
     if (r0 == 0) {

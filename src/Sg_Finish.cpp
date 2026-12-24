@@ -1,4 +1,5 @@
 #include "game/sg.h"
+#include "game/sg_funcs.h"
 
 extern "C" {
 struct P {
@@ -8,8 +9,6 @@ struct P {
     unsigned char c;
     unsigned char d;
 };
-
-void Sg_SetParam(void *, struct P *);
 
 void Sg_Finish(Sg *sg)
 {
@@ -23,6 +22,6 @@ void Sg_Finish(Sg *sg)
     p.c = sg->params.f16;
     p.d = sg->params.imageShown;
     p.on = 1;
-    Sg_SetParam(((char *)&sg->state), &p);
+    Sg_SetParam(((char *)&sg->state), (const SgParams *)&p);
 }
 }

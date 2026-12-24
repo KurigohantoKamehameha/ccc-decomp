@@ -1,19 +1,19 @@
-#include "game/funcs.h"
 #include "game/mob.h"
 #include "game/day_result.h"
+#include "game/day_funcs.h"
+#include "game/day_result_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/se_funcs.h"
+#include "game/sg_pack_funcs.h"
+#include "game/task_funcs.h"
 
 extern "C" {
-int Day_GetRound(void);
-void Task_SetEnabled(DayResult *, int);
-void DayResult_SetState(DayResult *, int);
-void SgPack_Update(void);
-
 void DayResult_UpdateAnimation(DayResult *dayResult)
 {
     int id;
     switch (dayResult->state) {
     case 0:
-        Mob_Play((int)((Mob *)dayResult->mob), -1, 0, 0);
+        Mob_Play((Mob *)(int)((Mob *)dayResult->mob), -1, 0, 0);
         dayResult->state = 10;
         break;
     case 10:
@@ -27,7 +27,7 @@ void DayResult_UpdateAnimation(DayResult *dayResult)
         if (((Mob *)dayResult->mob)->flags & 2) {
             if (Day_GetRound() == -1) {
                 dayResult->animFlags |= 2;
-                Task_SetEnabled(dayResult, 0);
+                Task_SetEnabled((Bpt *)dayResult, 0);
                 dayResult->state = 21;
             } else {
                 DayResult_SetState(dayResult, 2);

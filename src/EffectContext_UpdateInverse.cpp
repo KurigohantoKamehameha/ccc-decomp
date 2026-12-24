@@ -1,3 +1,6 @@
+#include "game/effect_context_funcs.h"
+#include "game/vfpu_funcs.h"
+
 struct G {
     char pad[0x100];
     char *p;
@@ -6,9 +9,8 @@ struct G {
     char b[4];
 };
 extern "C" struct G g_EffectContext;
-extern "C" void Vfpu_Mat4InverseRigid(void *, void *);
 
-extern "C" void EffectContext_UpdateInverse(void)
+void EffectContext_UpdateInverse(void)
 {
-    Vfpu_Mat4InverseRigid(g_EffectContext.a, g_EffectContext.p + 0x10);
+    Vfpu_Mat4InverseRigid((Mat4A *)g_EffectContext.a, (Mat4A *)(g_EffectContext.p + 0x10));
 }

@@ -1,8 +1,7 @@
 #include "game/bg_field.h"
+#include "game/bg_field_funcs.h"
 
 extern "C" {
-void BgField_SetModelsColor(BgField *, int);
-
 void BgField_UpdateColorFade(BgField *bgField)
 {
     if (bgField->colorDuration) {

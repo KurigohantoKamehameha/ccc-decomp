@@ -1,5 +1,8 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
+#include "game/battle_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/battle_unit_funcs.h"
 
 struct BattleUnitView : BattleUnit {
     bool Is(int k) const { return side == k; }
@@ -11,13 +14,6 @@ struct BattleUnitView : BattleUnit {
 
 extern "C" {
 bool EffectType_TicksInPhase(int, bool);
-int Chara_GetMaxHp(Actor *);
-int Chara_GetHp(Actor *);
-int Chara_GetMagic(Actor *);
-void BattleUnit_ApplyHpMpLoss(BattleUnitView *, int, int);
-void Chara_AddHp(Actor *, int);
-void Chara_SetHp(Actor *, int);
-void BattleUnit_ClearAilment(BattleUnitView *);
 }
 
 inline BattleUnit *At(BattleUnit **u, int i)
@@ -27,7 +23,7 @@ inline BattleUnit *At(BattleUnit **u, int i)
     return u[i];
 }
 
-extern "C" void BattleUnit_TickAilment(BattleUnitView *unit, bool side)
+void BattleUnit_TickAilment(BattleUnitView *unit, bool side)
 {
     if (unit->ailmentFlags) {
         bool act = EffectType_TicksInPhase(unit->ailmentKind, side);

@@ -1,6 +1,6 @@
-struct BattleUnit;
-extern "C" {
+#include "game/battle_unit_funcs.h"
 
+extern "C" {
 typedef struct F F;
 
 struct F {

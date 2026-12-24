@@ -1,9 +1,9 @@
-#include "game/funcs.h"
+#include "game/bg_field_funcs.h"
+#include "game/field_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-int BgField_IsSubMapPakReady(int);
 
 int Field_IsSubMapPakReady(void)
 {

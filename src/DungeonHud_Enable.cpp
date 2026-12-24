@@ -1,11 +1,13 @@
-extern "C" int g_DungeonHud;
-extern "C" int Task_SetEnabled(int, int);
+#include "game/dungeon_hud_funcs.h"
+#include "game/task_funcs.h"
 
-extern "C" void DungeonHud_Enable(void)
+extern "C" int g_DungeonHud;
+
+void DungeonHud_Enable(void)
 {
     if (g_DungeonHud == 0) {
         return;
     }
-    Task_SetEnabled(g_DungeonHud, 0x1);
+    Task_SetEnabled((Bpt *)g_DungeonHud, 0x1);
     return;
 }

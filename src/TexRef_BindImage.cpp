@@ -1,14 +1,14 @@
 #include "game/tex_ref.h"
 #include "game/texture.h"
+#include "game/prim_filter_funcs.h"
+#include "game/psp_funcs.h"
+#include "game/tex_ref_funcs.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 extern int g_FrameIndex;
-void sceGuTexMode(int, int, int, int);
-void sceGuTexImage(int, int, int, int, void *);
 int sceGeEdramGetAddr(void);
-void *PrimFilter_GetBuffer(void);
 
 void TexRef_BindImage(TexRef *texRef, int arg1)
 {

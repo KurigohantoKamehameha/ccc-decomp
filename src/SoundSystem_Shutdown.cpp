@@ -1,9 +1,9 @@
-extern "C" {
-int SoundSystem_UnloadModules();
-int At3_Shutdown();
-int SeVoice_Shutdown();
-int sceWaveExit();
+#include "game/at3_funcs.h"
+#include "game/psp_funcs.h"
+#include "game/se_voice_funcs.h"
+#include "game/sound_system_funcs.h"
 
+extern "C" {
 int SoundSystem_Shutdown(int arg0, int arg1, int arg2, int arg3)
 {
     int iVar1;

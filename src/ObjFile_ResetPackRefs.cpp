@@ -1,11 +1,11 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/obj_file.h"
+#include "game/heap_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/obj_file_funcs.h"
+#include "game/pack_file_funcs.h"
 
 extern "C" {
 extern char D_089BE6B8[];
-int PackFile_GetCount(ObjFilePack *);
-void *memset(void *, int, unsigned int);
 
 ObjFileEntry *ObjFile_ResetPackRefs(ObjFileEntry *objFileEntry, int u, void *data, unsigned int flags, int size, int heap, void *(*create)(int, int), void (*release)(void *))
 {

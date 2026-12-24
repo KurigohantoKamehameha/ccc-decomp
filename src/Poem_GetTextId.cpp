@@ -1,4 +1,5 @@
-struct Poem;
+#include "game/poem_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

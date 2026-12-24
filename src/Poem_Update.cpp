@@ -1,8 +1,14 @@
 #include "game/layout.h"
 #include "game/effect.h"
 #include "game/poem.h"
+#include "game/effect_follow_funcs.h"
+#include "game/effect_system_funcs.h"
+#include "game/fade_rect_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/poem_funcs.h"
+#include "game/se_funcs.h"
+#include "game/sound_funcs.h"
 extern "C" {
-
 typedef struct Step {
     int motion;
     int voice;
@@ -17,26 +23,11 @@ typedef struct Seq {
 extern int g_LayoutHidden;
 extern Seq D_089BD460[1];
 extern void *g_Sound;
-Effect *EffectSystem_Create(int, int);
-void Se_Play(int);
-int EffectSystem_IsAlive(Effect *);
-int Layout_PlayMotion(Layout *, int, int, int);
-void Layout_ClearFlags(Layout *, int);
-int Layout_IsMotionStop(Layout *);
-void Layout_SetFlags(Layout *, int);
-void Layout_Update(Layout *);
-void EffectFollow_SetTarget(void *);
-void Sound_PlayVoice(void *, int, int, unsigned char, int, int);
-void Poem_UpdateLight(Poem *);
-int Sound_IsStreamPlaying(void *, int);
-void EffectFollow_ClearTarget(void);
-void Poem_Detach(void);
-void FadeRect_Update(void *);
 
 static inline void PlayVoice(int id)
 {
     int z = 0;
-    Sound_PlayVoice(g_Sound, id, 1, z, 0, 0x7F);
+    Sound_PlayVoice((SoundView *)g_Sound, id, 1, z, 0, 0x7F);
 }
 
 void Poem_Update(Poem *o)
@@ -52,7 +43,7 @@ void Poem_Update(Poem *o)
         break;
     case 1:
         if (((Effect *)o->startEffect)) {
-            if (!EffectSystem_IsAlive(((Effect *)o->startEffect))) {
+            if (!EffectSystem_IsAlive((BattleObject *)((Effect *)o->startEffect))) {
                 o->startEffect = 0;
                 o->phase++;
             }
@@ -74,7 +65,7 @@ void Poem_Update(Poem *o)
     case 4:
         Layout_PlayMotion(&o->poem, 0, 1, 0);
         Layout_ClearFlags(&o->poem, g_LayoutHidden);
-        EffectFollow_SetTarget(o->lightSource);
+        EffectFollow_SetTarget((int)o->lightSource);
         o->phase++;
         break;
     case 5: {
@@ -102,7 +93,7 @@ void Poem_Update(Poem *o)
         if (--o->delay == 0) {
             o->delay = -1;
             PlayVoice(o->voice);
-        } else if (!Sound_IsStreamPlaying(g_Sound, 1) && Layout_IsMotionStop(&o->poem)) {
+        } else if (!Sound_IsStreamPlaying((Sound *)g_Sound, 1) && Layout_IsMotionStop(&o->poem)) {
             o->phase = 5;
         }
         Poem_UpdateLight(o);
@@ -120,7 +111,7 @@ void Poem_Update(Poem *o)
         Poem_Detach();
         return;
     }
-    FadeRect_Update(o->fade);
+    FadeRect_Update((Rect *)o->fade);
     Layout_Update(&o->title);
     Layout_Update(&o->poem);
 }

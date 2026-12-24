@@ -1,6 +1,7 @@
-extern "C" int GameOver_UpdateOpen(int, int, int, int);
+#include "game/game_over_funcs.h"
+#include "game/game_over_state_funcs.h"
 
-extern "C" int GameOverState_UpdateOpen(int a, int b, int c, int d)
+int GameOverState_UpdateOpen(int a, int b, int c, int d)
 {
     if (GameOver_UpdateOpen(a, b, c, d))
         return 1;

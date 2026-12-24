@@ -1,9 +1,8 @@
-extern "C" void *BgField_Get(void);
-extern "C" void BgField_DrawAnimatedPass(void *);
+#include "game/bg_field_funcs.h"
 
-extern "C" void BgField_RunAnimatedPass(void)
+void BgField_RunAnimatedPass(void)
 {
-    void *p = BgField_Get();
+    void *p = (void *)BgField_Get();
     if (p)
-        BgField_DrawAnimatedPass(p);
+        BgField_DrawAnimatedPass((BgField *)p);
 }

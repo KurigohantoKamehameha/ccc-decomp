@@ -1,6 +1,9 @@
 #include "game/layout.h"
 #include "game/save.h"
 #include "game/vec_copy.h"
+#include "game/my_room_funcs.h"
+#include "game/tex_bank_funcs.h"
+#include "game/selection_parts.h"
 
 union Color {
     int word;
@@ -49,22 +52,11 @@ extern const char D_089BCD98[1], MyRoom_UpdateSelect_method[1], MyRoom_StartOpen
     D_089BD0DC[1];
 extern const char *D_08A29618;
 int MyRoom_IsState(const char *, const char *);
-int TexBank_Get(int);
 void Layout_SetPartNamed(void *, const char *, int);
 void Layout_ShowPartNamed(void *, const char *, unsigned char);
-int Layout_FindPart(void *, const char *);
 void Layout_GetPartPos(void *, int, Pos2W *);
 Color Layout_GetPartColorNamed(void *, const char *);
 void Layout_SetPartColor(void *, int, int);
-void MyRoom_DrawPage0(Obj *);
-void MyRoom_DrawPage2(Obj *);
-void MyRoom_DrawPage3(Obj *);
-void MyRoom_DrawPage1(Obj *);
-void MyRoom_DrawPage4(Obj *);
-void MyRoom_DrawPage5(Obj *);
-void MyRoom_DrawPage7(Obj *);
-void MyRoom_DrawPage9(Obj *);
-void MyRoom_DrawPage10(Obj *);
 void Layout_NegatePriorities(void *);
 void Layout_Draw(void *);
 void Layout_RestorePriorities(void *);
@@ -164,7 +156,7 @@ extern "C" void MyRoom_Draw(Obj *o)
     else
         Layout_ShowPartNamed(o->layout, D_08A29618, 0);
     Pos2W pos(0.0f, 0.0f);
-    Layout_GetPartPos(o->layout, Layout_FindPart(o->layout, D_089BD0DC), &pos);
+    Layout_GetPartPos(o->layout, Layout_FindPart(o->layout, (int)D_089BD0DC), &pos);
     if (o->glassPickerActive == 1) {
         pos.x += off.x5 * 145.0f;
         pos.y += off.y5 * 21.0f;
@@ -181,33 +173,33 @@ extern "C" void MyRoom_Draw(Obj *o)
     SetColor(&o->ind, color);
     switch (o->mode) {
     case 0:
-        MyRoom_DrawPage0(o);
+        MyRoom_DrawPage0((MyRoom *)o);
         break;
     case 2:
-        MyRoom_DrawPage2(o);
+        MyRoom_DrawPage2((MyRoom *)o);
         break;
     case 3:
-        MyRoom_DrawPage3(o);
+        MyRoom_DrawPage3((MyRoom *)o);
         break;
     case 1:
-        MyRoom_DrawPage1(o);
+        MyRoom_DrawPage1((MyRoom *)o);
         break;
     case 4:
-        MyRoom_DrawPage4(o);
+        MyRoom_DrawPage4((MyRoom *)o);
         break;
     case 5:
-        MyRoom_DrawPage5(o);
+        MyRoom_DrawPage5((MyRoom *)o);
         break;
     case 7:
-        MyRoom_DrawPage7(o);
+        MyRoom_DrawPage7((MyRoom *)o);
         break;
     case 9:
-        MyRoom_DrawPage9(o);
+        MyRoom_DrawPage9((MyRoom *)o);
         break;
     case 6:
     case 8:
     case 10:
-        MyRoom_DrawPage10(o);
+        MyRoom_DrawPage10((MyRoom *)o);
         break;
     }
     Layout_ShowPartNamed(o->layout, D_089BD0B0, o->iconVisible);

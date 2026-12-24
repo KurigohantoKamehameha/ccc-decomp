@@ -1,9 +1,8 @@
-extern "C" int Palette_GetColorCount(void *);
-extern "C" void Palette_ColorToGray(void *, void *, int, int);
+#include "game/palette_funcs.h"
 
-extern "C" void Palette_ToGray(void *a, void *b, int c)
+void Palette_ToGray(void *a, void *b, int c)
 {
-    int n = Palette_GetColorCount(a);
+    int n = Palette_GetColorCount((int)a);
     for (int i = 0; i < n; i++)
-        Palette_ColorToGray(a, b, c, i);
+        Palette_ColorToGray((int)a, (int)b, (void *)c, i);
 }

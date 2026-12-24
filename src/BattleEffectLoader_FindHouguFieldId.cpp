@@ -1,6 +1,6 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/battle.h"
+#include "game/battle_effect_loader_funcs.h"
+#include "game/battle_funcs.h"
 
 extern "C" {
 typedef struct Slots {

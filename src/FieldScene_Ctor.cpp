@@ -1,6 +1,8 @@
 #include "game/funcs.h"
 #include "game/script.h"
 #include "game/field_scene.h"
+#include "game/field_scene_funcs.h"
+#include "game/script_funcs.h"
 
 extern "C" {
 extern void *FieldScene_vtable[];

@@ -1,3 +1,5 @@
+#include "game/gfx_funcs.h"
+
 extern "C" {
 extern int D_089BE070;
 int sceGuFrontFace(...);

@@ -1,6 +1,9 @@
 #include "game/mob_layout.h"
 #include "game/render_task.h"
 #include "game/field_scene.h"
+#include "game/field_funcs.h"
+#include "game/field_screen_funcs.h"
+#include "game/render_task_funcs.h"
 
 extern "C" {
 struct Q {
@@ -13,13 +16,9 @@ struct T {
     struct MobLayout s;
 };
 
-struct FieldScene *Field_Get(void);
-void RenderTask_Clear(struct RenderTask *);
-void RenderTask_BuildMatrix(struct MobLayout *, int, struct RenderTask *, void *);
-
 void FieldScreen_StartFieldFade(int a, int b, int c, int arg3)
 {
-    struct FieldScene *f = Field_Get();
+    struct FieldScene *f = (FieldScene *)Field_Get();
     struct MobLayout *s;
     struct RenderTask *r;
     if (!f)

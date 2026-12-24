@@ -1,9 +1,9 @@
+#include "game/dungeon_select_funcs.h"
+#include "game/layout_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-int Layout_SetPartNamed(int, int, int);
-int Layout_ClearPartImageNamed(int, int);
-int DungeonSelect_GetMaxChapter(int);
 extern int D_089BC9C8;
 extern int D_089BC9E4;
 extern int D_08A294E8;
@@ -26,12 +26,12 @@ void DungeonSelect_ShowChapterParts(int arg0, int arg1)
         var_s1 = &D_089BC9E4;
         var_s0 = &D_089BC9C8;
         do {
-            Layout_ClearPartImageNamed(temp_s3, *var_s2);
+            Layout_ClearPartImageNamed((Layout *)temp_s3, (const char *)*var_s2);
             var_a0 = *var_s1;
             if (temp_s5 >= var_s4) {
                 var_a0 = *var_s0;
             }
-            Layout_SetPartNamed(temp_s3, *var_s2, var_a0);
+            Layout_SetPartNamed((Layout *)temp_s3, (const char *)*var_s2, var_a0);
             var_s4 += 1;
             var_s2 = (int *)((signed char *)var_s2 + 4);
             var_s1 = (int *)((signed char *)var_s1 + 4);

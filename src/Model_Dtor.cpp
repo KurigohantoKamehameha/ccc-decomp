@@ -1,8 +1,7 @@
-#include "game/funcs.h"
-struct Model;
-extern "C" void Model_Unload(void *);
+#include "game/heap_funcs.h"
+#include "game/model_funcs.h"
 
-extern "C" void Model_Dtor(Model *model, int flag)
+void Model_Dtor(Model *model, int flag)
 {
     if (model) {
         Model_Unload(model);

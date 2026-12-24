@@ -1,4 +1,6 @@
-extern "C" int *AnimArcHeader_Ctor(int *p)
+#include "game/anim_arc_header_funcs.h"
+
+int *AnimArcHeader_Ctor(int *p)
 {
     p[0] = 0;
     p[1] = 0;

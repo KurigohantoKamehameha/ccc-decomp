@@ -1,5 +1,5 @@
-struct Sound;
-extern "C" void Atrac_CloseFile(void *);
+#include "game/atrac_funcs.h"
+#include "game/sound_funcs.h"
 
 struct Elem {
     char pad[0x40];
@@ -21,14 +21,14 @@ struct Holder {
     }
 };
 
-extern "C" void Sound_CloseStreams(Sound *sound)
+void Sound_CloseStreams(Sound *sound)
 {
     Owner *o = (Owner *)sound;
     int i = 0;
     Elem *p = o->e;
     do {
         Holder h(p, i);
-        Atrac_CloseFile(h.p);
+        Atrac_CloseFile((Atrac *)h.p);
         i = h.i;
         p = h.p;
         i++;

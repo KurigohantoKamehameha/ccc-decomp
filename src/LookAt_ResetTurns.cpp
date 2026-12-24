@@ -1,7 +1,7 @@
 #include "game/actor_motion.h"
+#include "game/look_at_funcs.h"
 
 extern "C" {
-
 inline signed char *inline_fn(void *arg0)
 {
     return ((signed char *)arg0) + 0x28;

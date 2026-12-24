@@ -1,4 +1,5 @@
 #include "game/actor.h"
+#include "game/chara_funcs.h"
 
 extern "C" {
 typedef struct Param
@@ -9,8 +10,6 @@ typedef struct Param
     int max;
     int gap50, current;
 } Param;
-
-extern int Chara_GetKind(Actor *);
 
 float Chara_GetMpPercent(Actor *actor)
 {

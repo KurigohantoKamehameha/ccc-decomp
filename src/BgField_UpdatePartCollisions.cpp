@@ -1,7 +1,7 @@
+#include "game/bg_field_funcs.h"
+#include "game/collision_funcs.h"
+
 extern "C" {
-
-void Collision_SetEnabled(int param_1, char param_2);
-
 void BgField_UpdatePartCollisions(int param_1)
 {
     int iVar1;
@@ -16,10 +16,10 @@ void BgField_UpdatePartCollisions(int param_1)
             piVar2 = (int *)((*((int *)(param_1 + 0x10))) + iVar3);
             if ((piVar2[1] != 0) && ((*piVar2) != 0)) {
                 if (!(((*((unsigned int *)((*piVar2) + 0xec))) & 0x10000) == 0)) {
-                    Collision_SetEnabled(piVar2[2], 0);
+                    Collision_SetEnabled((Collision *)piVar2[2], 0);
                     iVar1 = *((int *)(param_1 + 0x1a0));
                 } else {
-                    Collision_SetEnabled(piVar2[2], 1);
+                    Collision_SetEnabled((Collision *)piVar2[2], 1);
                     iVar1 = *((int *)(param_1 + 0x1a0));
                 }
             }

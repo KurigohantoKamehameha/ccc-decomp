@@ -1,6 +1,10 @@
 #include "game/vec.h"
 #include "game/layout.h"
 #include "game/save_menu.h"
+#include "game/fade_rect_funcs.h"
+#include "game/chunk_funcs.h"
+#include "game/save_menu_funcs.h"
+#include "game/selection_parts.h"
 
 struct Color {
     unsigned char r, g, b, a;
@@ -20,7 +24,6 @@ extern const char s_stm_cgr_00_00[1], s_font_00_6[1];
 extern void *g_SystemDialog;
 extern float g_LayoutTextOffsetY;
 extern Vec2A g_LayoutTextScale;
-void FadeRect_Draw(void *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
 void Layout_SetPartColorNamed(Layout *, const char *, int);
 void Layout_Draw(Layout *);
@@ -30,17 +33,14 @@ int Layout_GetLayer(Layout *);
 void Layout_SetLayer(Layout *, int);
 void MenuIndicator_Draw(void *);
 int SystemDialog_IsBusy(void);
-int Layout_FindPart(Layout *, const char *);
 Color Layout_GetPartRgbOverride(Layout *, int);
-int SaveMenu_HasTwoEntries(SaveMenu *);
-const char *Chunk_Find(void *, int);
 void Layout_DrawTextNamed(
     Layout *, const char *, const Vec2A *, const char *, const Vec2A *, int, unsigned int, unsigned int, unsigned char);
 
 void SaveMenu_Draw(SaveMenu *menu)
 {
     if (menu->mode == 4)
-        FadeRect_Draw(((char *)&menu->fade));
+        FadeRect_Draw(&menu->fade);
     int *sel = &menu->params.cursor;
     unsigned int i = 0;
     while (i <= 4) {
@@ -78,12 +78,12 @@ void SaveMenu_Draw(SaveMenu *menu)
     if (g_SystemDialog && !SystemDialog_IsBusy()) {
         int k = *sel;
         Vec2A p;
-        Color c = Layout_GetPartRgbOverride(&menu->layout, Layout_FindPart(&menu->layout, s_stm_cgr_00_00));
+        Color c = Layout_GetPartRgbOverride(&menu->layout, Layout_FindPart(&menu->layout, (int)s_stm_cgr_00_00));
         if (c.r == 0x96 && c.g == 0x96 && c.b == 0x96 && k == 0)
             k = 5;
         if (SaveMenu_HasTwoEntries(menu) && k == 1)
             k = 2;
-        const char *text = Chunk_Find(((char *)&menu->text), k);
+        const char *text = (const char *)Chunk_Find(((char *)&menu->text), k);
         p.y = 0;
         p.x = -g_LayoutTextOffsetY;
         Vec2A *pPtr = &p;

@@ -1,12 +1,8 @@
 #include "game/actor_funcs.h"
-struct DungeonMenu;
+#include "game/chara_funcs.h"
+#include "game/dungeon_menu_funcs.h"
 
 extern "C" {
-extern int Chara_GetHp(Actor *);
-extern int Chara_GetMaxHp(Actor *);
-extern int Chara_GetMp(Actor *);
-extern int Chara_GetMaxMp(Actor *);
-
 int DungeonMenu_CanApplyEffect(DungeonMenu *context, int mode, int target)
 {
     int missing = 0;

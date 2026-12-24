@@ -1,6 +1,7 @@
 #include "game/model.h"
+#include "game/model_funcs.h"
 
-extern "C" void Model_ClearMotions(Model *s)
+void Model_ClearMotions(Model *s)
 {
     int i;
     s->motionCount = 0;

@@ -1,6 +1,7 @@
 #include "game/bg_field.h"
+#include "game/bg_field_funcs.h"
 
-extern "C" int BgField_PartsBegin(BgField *bgField)
+int BgField_PartsBegin(BgField *bgField)
 {
     if (((bgField->partListEnd - bgField->partList) / 0x30) != 0) {
         return bgField->partList;

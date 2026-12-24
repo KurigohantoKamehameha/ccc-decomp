@@ -1,13 +1,10 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/vec.h"
 #include "game/layout.h"
+#include "game/layout_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/main_menu_funcs.h"
 
 extern "C" {
-extern int rand(void);
-extern void Layout_Setup(Layout *, int, int, int, unsigned char, unsigned char);
-extern void Layout_SetPriority(Layout *, unsigned int);
-
 void MainMenu_InitWidgets(Layout *widgets)
 {
     int index = 0;

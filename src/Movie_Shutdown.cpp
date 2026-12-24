@@ -1,3 +1,11 @@
+#include "game/heap_funcs.h"
+#include "game/movie_audio_funcs.h"
+#include "game/movie_funcs.h"
+#include "game/movie_ring_funcs.h"
+#include "game/movie_sync_funcs.h"
+#include "game/movie_time_funcs.h"
+#include "game/movie_video_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -22,20 +30,12 @@ extern int g_MovieMpeg;
 extern int g_MovieMpegRing;
 extern void sceKernelWaitThreadEnd(int, void *);
 extern void sceKernelDeleteThread(int);
-extern void MovieRing_Release(void *);
-extern void MovieTime_Release(void *);
-extern void MovieAudio_Release(void *);
-extern void MovieVideo_Release(void *);
-extern void MovieSync_Release(void *);
-extern void *Heap_Get(int);
-extern void Heap_FreeOrFail(void *, void *);
 extern void sceMpegFreeAvcEsBuf(void *, void *);
 extern void sceMpegUnRegistStream(void *, void *);
 extern void func_0897EA4C(int);
 extern void sceMpegDelete(void *);
 extern void sceMpegRingbufferDestruct(void *);
 extern void sceMpegFinish(void);
-extern void Movie_UnloadModules(void);
 
 int Movie_Shutdown(void)
 {
@@ -60,17 +60,17 @@ int Movie_Shutdown(void)
         g_MovieTime = 0;
     }
     if (g_MovieAudio) {
-        MovieAudio_Release(g_MovieAudio);
+        MovieAudio_Release((MovieAudio *)g_MovieAudio);
         Heap_FreeOrFail(Heap_Get(3), g_MovieAudio);
         g_MovieAudio = 0;
     }
     if (g_MovieVideo) {
-        MovieVideo_Release(g_MovieVideo);
+        MovieVideo_Release((MovieVideo *)g_MovieVideo);
         Heap_FreeOrFail(Heap_Get(3), g_MovieVideo);
         g_MovieVideo = 0;
     }
     if (g_MovieSync) {
-        MovieSync_Release(g_MovieSync);
+        MovieSync_Release((Sync *)g_MovieSync);
         Heap_FreeOrFail(Heap_Get(3), g_MovieSync);
         g_MovieSync = 0;
     }

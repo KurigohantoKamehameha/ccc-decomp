@@ -1,13 +1,12 @@
 #include "game/actor_funcs.h"
 #include "game/effect.h"
+#include "game/effect_funcs.h"
+#include "game/effect_system_funcs.h"
+#include "game/field_effect_funcs.h"
+#include "game/model_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
-Effect *EffectSystem_Create(int, int);
-void Model_GetWorldMatrixById(Model *, int, Mat44 *);
-void Vfpu_Mat4Identity(Mat44 *);
-void Effect_SetMatrix(Effect *, Mat44 *);
-void FieldEffect_FollowActor(void);
-
 void Actor_SpawnReappearEffect(Actor *actor)
 {
     Effect *effect = EffectSystem_Create(0x22C5000, 1);

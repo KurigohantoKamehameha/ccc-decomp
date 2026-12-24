@@ -1,10 +1,6 @@
 #include "game/battle.h"
-
-extern "C" {
-void BattleUnit_ClearAilment(void *);
-void BattleUnit_DeleteEffects(void *, int);
-void Flag_Split(unsigned int, int *, int *);
-}
+#include "game/battle_unit_funcs.h"
+#include "game/flag_funcs.h"
 
 struct BattleUnitView : BattleUnit {
     int St(int i) const
@@ -58,7 +54,7 @@ inline int T1(const BattleUnitView *u, int n, int k)
     return GetI(u->effectTypes[n], k);
 }
 
-extern "C" bool BattleUnit_CureAilments(BattleUnitView *unit, int kind)
+bool BattleUnit_CureAilments(BattleUnitView *unit, int kind)
 {
     bool r = false;
     int i, j;
@@ -70,7 +66,7 @@ extern "C" bool BattleUnit_CureAilments(BattleUnitView *unit, int kind)
         if (!r && unit->stunTurns > 0)
             r = true;
         unit->stunTurns = 0;
-        BattleUnit_DeleteEffects(unit, 4);
+        BattleUnit_DeleteEffects((EventState *)unit, 4);
         if (kind == 1) {
             for (int i = 0, *st = unit->statusTypes; i < 4; i++) {
                 if (unit->Has4(i) && st[i] != 3) {

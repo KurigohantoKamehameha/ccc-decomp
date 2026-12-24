@@ -15,12 +15,12 @@ struct DrawCommand {
 
 extern "C" {
 #include "game/battle.h"
-void BattleUnit_ShowEffects(EventState *, int, int);
-int BattleUnit_HasShadow(int, int);
-void RenderQueue_Select(int);
-void BattleUnit_DrawShadow(int);
-void Layout_Draw(void *);
-void BattleProp_Draw(void *);
+#include "game/battle_event_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/battle_prop_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/render_queue_funcs.h"
 extern int *g_RenderQueue;
 
 void BattleEvent_UpdateDisplay(EventState *state, unsigned char submit)
@@ -44,7 +44,7 @@ void BattleEvent_UpdateDisplay(EventState *state, unsigned char submit)
     if ((state->unitKind == 18 || state->unitKind == 33) && state->kind == 31) {
         Battle *battle = Battle_Get();
         if (!battle || ((unsigned char *)battle)[0x48])
-            Layout_Draw(state->effect);
+            Layout_Draw((Layout *)state->effect);
     }
     if (state->secondary) {
         int enabled = 1;
@@ -52,7 +52,7 @@ void BattleEvent_UpdateDisplay(EventState *state, unsigned char submit)
             enabled = 0;
         if (enabled) {
             BattleUnit_ShowEffects(state, 0x100, 1);
-            BattleProp_Draw(state->secondary);
+            BattleProp_Draw((BattleProp *)state->secondary);
         } else {
             BattleUnit_ShowEffects(state, 0x100, 0);
         }

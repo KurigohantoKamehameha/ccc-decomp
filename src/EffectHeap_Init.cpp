@@ -1,3 +1,6 @@
+#include "game/effect_heap_funcs.h"
+#include "game/libc_funcs.h"
+
 extern "C" {
 extern char *D_08AF08A8;
 extern int D_08A2A3B4;
@@ -8,8 +11,6 @@ typedef struct Arena {
     int size;
     int magic;
 } Arena;
-
-void *memset(void *, int, unsigned int);
 
 void EffectHeap_Init(char *buf, int size)
 {

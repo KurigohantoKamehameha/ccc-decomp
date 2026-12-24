@@ -1,6 +1,7 @@
 #include "game/gauge.h"
+#include "game/gauge_funcs.h"
 
-extern "C" void Gauge_SetImage(Gauge *gauge, int image)
+void Gauge_SetImage(Gauge *gauge, int image)
 {
     gauge->image = image;
 }

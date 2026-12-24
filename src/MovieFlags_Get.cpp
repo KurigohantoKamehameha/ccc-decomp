@@ -1,9 +1,7 @@
 #include "game/movie_flags.h"
+#include "game/movie_flags_funcs.h"
 
 extern "C" {
-void MovieFlags_Lock(struct MovieFlags *);
-void MovieFlags_Unlock(struct MovieFlags *);
-
 int MovieFlags_Get(MovieFlags *movieFlags, int *out)
 {
     int r = 0;

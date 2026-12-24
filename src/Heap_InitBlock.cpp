@@ -1,6 +1,7 @@
-extern "C" int BlockHeap_Init(int, int, int, int);
+#include "game/block_heap_funcs.h"
+#include "game/heap_funcs.h"
 
-extern "C" void Heap_InitBlock(int a, int b, int c, int d, int arg4)
+void Heap_InitBlock(int a, int b, int c, int d, int arg4)
 {
-    BlockHeap_Init(b, a, d, 1);
+    BlockHeap_Init((BlockHeap *)b, (BlockHeapBlock *)a, d, 1);
 }

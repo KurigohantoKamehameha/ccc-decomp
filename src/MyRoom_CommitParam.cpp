@@ -1,12 +1,11 @@
 #include "game/my_room.h"
+#include "game/my_room_funcs.h"
 
 extern "C" {
 struct P {
     int a[6];
     unsigned char on;
 };
-
-void MyRoom_SetParam(void *, struct P *);
 
 void MyRoom_CommitParam(MyRoom *myRoom)
 {
@@ -18,6 +17,6 @@ void MyRoom_CommitParam(MyRoom *myRoom)
     p.a[4] = myRoom->param[4];
     p.a[5] = myRoom->param[5];
     p.on = 1;
-    MyRoom_SetParam(myRoom->state, &p);
+    MyRoom_SetParam(myRoom->state, (const MyRoomParam *)&p);
 }
 }

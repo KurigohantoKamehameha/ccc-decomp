@@ -1,6 +1,7 @@
 #include "game/gauge.h"
+#include "game/gauge_funcs.h"
 
-extern "C" Gauge *Gauge_Ctor(Gauge *gauge)
+Gauge *Gauge_Ctor(Gauge *gauge)
 {
     gauge->x = 0.0f;
     gauge->y = 0.0f;

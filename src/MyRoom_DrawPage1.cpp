@@ -4,6 +4,8 @@
 #include "game/my_room.h"
 #include "game/layout.h"
 #include "game/my_room_param.h"
+#include "game/my_room_funcs.h"
+#include "game/selection_parts.h"
 extern "C" {
 extern Vec2Zero g_LayoutTextScale;
 extern const char D_089BD0A8[1];
@@ -11,8 +13,6 @@ extern const char *D_08A295A0[3];
 extern struct MyRoomPartNames D_089BCF78[3];
 ColorValue Layout_GetPartColorNamed(void *, const char *);
 void Layout_DrawText(void *, Vec2Zero *, Vec2Zero *, void *, unsigned int, int, int);
-void MyRoom_HighlightPart(struct MyRoom *, int, bool);
-void MyRoom_DrawPage1(struct MyRoom *);
 }
 
 void MyRoom_DrawPage1(MyRoom *myRoom)
@@ -40,7 +40,7 @@ void MyRoom_DrawPage1(MyRoom *myRoom)
                     col2 = Layout_GetPartColorNamed(&myRoom->background, D_089BD0A8);
                     Layout_DrawText(&myRoom->background, &pos2, &g_LayoutTextScale, txt2, col2.word, 0x10, 3);
                 }
-                MyRoom_HighlightPart(myRoom, D_089BCF78[i].part, false);
+                MyRoom_HighlightPart(myRoom, (const char *)D_089BCF78[i].part, false);
             }
             Layout_DrawText(&myRoom->background, &pos, &g_LayoutTextScale, txt, col.word, 0x10, 3);
         }

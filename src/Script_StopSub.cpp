@@ -1,6 +1,7 @@
 #include "game/script.h"
+#include "game/script_funcs.h"
 
-extern "C" void Script_StopSub(Script *s, int index)
+void Script_StopSub(Script *s, int index)
 {
     s->subs[index].pc = 0;
 }

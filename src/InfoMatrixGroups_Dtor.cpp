@@ -1,12 +1,13 @@
-#include "game/funcs.h"
-extern "C" int InfoMatrixRules_Dtor(int, int);
+#include "game/info_matrix_groups_funcs.h"
+#include "game/info_matrix_rules_funcs.h"
+#include "game/mem_funcs.h"
 
-extern "C" void InfoMatrixGroups_Dtor(int p0, int p1)
+void InfoMatrixGroups_Dtor(int p0, int p1)
 {
     if (p0 == 0) {
         return;
     }
-    InfoMatrixRules_Dtor((p0 + 548), 2);
+    InfoMatrixRules_Dtor((void *)(p0 + 548), 2);
     if ((p1 & 1) == 0) {
         return;
     }

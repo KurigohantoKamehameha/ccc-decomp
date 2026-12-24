@@ -1,3 +1,5 @@
+#include "game/level_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

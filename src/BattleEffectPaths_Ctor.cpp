@@ -1,7 +1,8 @@
 #include "game/battle_effect_paths.h"
+#include "game/battle_effect_path_funcs.h"
+#include "game/battle_effect_paths_funcs.h"
 
 extern "C" {
-extern BattleEffectPath *BattleEffectPath_Ctor(BattleEffectPath *);
 extern void __vec_new(void *, int, int, BattleEffectPath *(*)(BattleEffectPath *));
 
 BattleEffectPaths *BattleEffectPaths_Ctor(BattleEffectPaths *paths)

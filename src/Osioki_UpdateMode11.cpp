@@ -1,5 +1,8 @@
 #include "game/layout.h"
 #include "game/osioki.h"
+#include "game/layout_funcs.h"
+#include "game/menu_input_funcs.h"
+#include "game/osioki_funcs.h"
 
 extern "C" {
 typedef struct Request
@@ -7,9 +10,6 @@ typedef struct Request
     int a, b;
     unsigned char c, d;
 } Request;
-
-extern int Layout_IsMotionStop(Layout *), MenuInput_IsCirclePressed(int);
-extern void Osioki_SetParam(void *, Request *), Osioki_SetPhase(void *, int);
 
 void Osioki_UpdateMode11(Osioki *osioki)
 {
@@ -22,8 +22,8 @@ void Osioki_UpdateMode11(Osioki *osioki)
             r.c = 1;
             r.b = 10;
             void *seq = ((char *)&osioki->state);
-            Osioki_SetParam(seq, &r);
-            Osioki_SetPhase(seq, 1);
+            Osioki_SetParam((OsiokiProperty *)seq, (const OsiokiValue *)&r);
+            Osioki_SetPhase((ScreenState *)seq, 1);
         }
         break;
     case 1:
@@ -36,8 +36,8 @@ void Osioki_UpdateMode11(Osioki *osioki)
             void *seq = 0;
             r.c = 1;
             seq = ((char *)&osioki->state);
-            Osioki_SetParam(seq, rPtr);
-            Osioki_SetPhase(seq, 3);
+            Osioki_SetParam((OsiokiProperty *)seq, (const OsiokiValue *)rPtr);
+            Osioki_SetPhase((ScreenState *)seq, 3);
         }
         break;
     }

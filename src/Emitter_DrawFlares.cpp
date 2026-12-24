@@ -1,7 +1,10 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/vec.h"
 #include "game/emitter.h"
+#include "game/effect_pack_funcs.h"
+#include "game/emitter_funcs.h"
+#include "game/key_anim_funcs.h"
+#include "game/psp_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 typedef struct Strip
@@ -24,22 +27,12 @@ typedef struct Global
 
 extern Global g_EffectWorkBuffer;
 extern void *sceGeEdramGetAddr(void);
-extern void *KeyAnim_GetKey(void *, int, int);
-extern void sceVfpuOrthoMatrix(Mat44A *, float, float, float, float, float, float);
-extern void sceGuSetMatrix(int, Mat44A *);
-extern void Vfpu_Mat4LookAt(Mat44A *, Vec3WA *, Vec3WA *, Vec3WA *);
-extern void sceGuEnable(int);
-extern void sceGuDepthMask(int);
-extern void sceGuDisable(int);
-extern void EffectPack_BindTexture(void *, int, int, void *);
-extern void sceGuColor(int);
-extern void sceGuDrawArray(int, int, int, void *, void *);
 
 void Emitter_DrawFlares(Emitter *s0, void *s1)
 {
     unsigned int edram = (unsigned int)sceGeEdramGetAddr();
     int v = (edram + (int)g_EffectWorkBuffer.screenY + (int)g_EffectWorkBuffer.screenX + 0x883C0) & 0xFFFF;
-    unsigned short *p = (unsigned short *)KeyAnim_GetKey((void *)s0->directionKeys, 0x1C, 0);
+    unsigned short *p = (unsigned short *)KeyAnim_GetKey((int)((void *)s0->directionKeys), 0x1C, 0);
     if (*p != 0 && v >= *p) {
         g_EffectWorkBuffer.flags &= ~1;
     }
@@ -73,10 +66,10 @@ void Emitter_DrawFlares(Emitter *s0, void *s1)
         sceGuDepthMask(1);
         sceGuDisable(1);
         for (i = 0; i < g_EffectWorkBuffer.count; i++) {
-            short *q = (short *)KeyAnim_GetKey(s0->textureKeys, 0xC, i);
-            EffectPack_BindTexture(s1, q[4], 0, (void *)s0->textureWrap);
+            short *q = (short *)KeyAnim_GetKey((int)s0->textureKeys, 0xC, i);
+            EffectPack_BindTexture((EffectPack *)s1, q[4], 0, (int)((void *)s0->textureWrap));
             sceGuColor(g_EffectWorkBuffer.colors[i]);
-            sceGuDrawArray(4, vtype, 4, 0, &g_EffectWorkBuffer.strips[i]);
+            sceGuDrawArray(4, (void *)vtype, 4, 0, &g_EffectWorkBuffer.strips[i]);
         }
         sceGuDisable(9);
         sceGuDepthMask(0);

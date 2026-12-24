@@ -1,9 +1,7 @@
 #include "game/battle.h"
-
-extern "C" {
-int Chara_GetKind(Actor *);
-void Flag_Split(unsigned int, int *, int *);
-}
+#include "game/battle_unit_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/flag_funcs.h"
 
 struct BattleUnitView : BattleUnit {
     bool AnyF(int k) const { return Cnt(k) > 0; }
@@ -36,7 +34,7 @@ inline int BattleUnitView::Cnt(int k) const
     return n;
 }
 
-extern "C" bool BattleUnit_HasEffectOp(BattleUnitView *unit, int kind)
+bool BattleUnit_HasEffectOp(BattleUnitView *unit, int kind)
 {
     bool r = 0;
     if (!(kind > 0 || kind < 58) || !Chara_GetKind(unit->actor))

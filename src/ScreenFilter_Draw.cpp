@@ -1,8 +1,8 @@
 #include "game/gfx_vertex.h"
 #include "game/vec.h"
+#include "game/psp_funcs.h"
 
 extern "C" {
-
 typedef struct Obj
 {
     int enabled;
@@ -11,19 +11,6 @@ typedef struct Obj
 } Obj;
 
 extern Obj g_ScreenFilter;
-extern int sceGuGetAllStatus(void);
-extern void sceGuEnable(int);
-extern void sceGuDisable(int);
-extern void sceGuDepthMask(int);
-extern void sceGuTexFilter(int, int);
-extern void sceGuTexFunc(int, int);
-extern void sceGuShadeModel(int);
-extern void sceGuTexWrap(int, int);
-extern void sceGuBlendFunc(int, int, int, unsigned int, unsigned int);
-extern void sceGuSetStatus(int, int);
-extern void *sceGuGetMemory(int);
-extern void sceGuDrawArray(int, int, int, void *, void *);
-extern void sceGuSetAllStatus(int);
 
 void ScreenFilter_Draw(Obj *a0)
 {
@@ -46,7 +33,7 @@ void ScreenFilter_Draw(Obj *a0)
     if (!a0->enabled) {
         return;
     }
-    int s1 = sceGuGetAllStatus();
+    int s1 = (int)sceGuGetAllStatus();
     sceGuEnable(6);
     sceGuDisable(3);
     sceGuDisable(1);
@@ -98,9 +85,9 @@ void ScreenFilter_Draw(Obj *a0)
         for (int j = 0; j < 4; j++) {
             v[j].color = a0->colors[(i / 3 + j / 2) * 4 + i % 3 + j % 2];
         }
-        sceGuDrawArray(4, 0x80019F, 4, 0, v);
+        sceGuDrawArray(4, (void *)0x80019F, 4, 0, v);
     }
     sceGuEnable(9);
-    sceGuSetAllStatus(s1);
+    sceGuSetAllStatus((void *)s1);
 }
 }

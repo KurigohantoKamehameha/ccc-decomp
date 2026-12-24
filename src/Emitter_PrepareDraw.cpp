@@ -1,6 +1,12 @@
 #include "game/particle.h"
 #include "game/effect_render.h"
-struct Emitter;
+#include "game/emitter_funcs.h"
+#include "game/offset_keys_funcs.h"
+#include "game/effect_render_funcs.h"
+#include "game/position_keys_funcs.h"
+#include "game/particle_funcs.h"
+#include "game/particle_list_funcs.h"
+#include "game/rotation_keys_funcs.h"
 
 extern "C" {
 struct Obj {
@@ -28,15 +34,7 @@ struct Res {
     char pad92[0x9E];
     char color[1];
 };
-struct EffectRenderContext *EffectRender_GetContext(void);
-int PositionKeys_GetAttachKind(int);
-int RotationKeys_GetMode(int);
-int OffsetKeys_IsScaled(int);
 struct Res *EffectContext_GetEffect(void);
-struct Particle *ParticleList_First(char *);
-struct Particle *ParticleList_Next(char *);
-void Particle_PrepareDraw(struct Particle *);
-void Particle_CheckVisible(struct Particle *, struct Obj *, int);
 
 static __inline int HasFlag(struct Res *r)
 {
@@ -50,38 +48,38 @@ void Emitter_PrepareDraw(Emitter *a0, void *a1)
     if (((Obj *)a0)->particleCount == 0) {
         return;
     }
-    s = EffectRender_GetContext();
+    s = (EffectRenderContext *)EffectRender_GetContext();
     s->emitter = (Obj *)a0;
     s->pack = a1;
     s->mode = ((Obj *)a0)->kind;
-    s->kind = PositionKeys_GetAttachKind(((Obj *)a0)->positionKeys);
+    s->kind = PositionKeys_GetAttachKind((char *)(((Obj *)a0)->positionKeys));
     if (((Obj *)a0)->kind == 1) {
         s->space = 4;
     } else {
-        s->space = RotationKeys_GetMode(((Obj *)a0)->rotationKeys);
+        s->space = RotationKeys_GetMode((char *)(((Obj *)a0)->rotationKeys));
     }
     s->follow = ((unsigned int)((Obj *)a0)->flags2 & 6) >> 1;
     s->noScale =
-        (PositionKeys_GetAttachKind(((Obj *)a0)->positionKeys) == 0x10 || PositionKeys_GetAttachKind(((Obj *)a0)->positionKeys) == 0x11)
+        (PositionKeys_GetAttachKind((char *)(((Obj *)a0)->positionKeys)) == 0x10 || PositionKeys_GetAttachKind((char *)(((Obj *)a0)->positionKeys)) == 0x11)
             ? 1
             : 0;
     s->useScale = ((unsigned int)((Obj *)a0)->flags & 0x10) >> 4;
     if (((Obj *)a0)->offsetKeys) {
-        s->ofsScale = OffsetKeys_IsScaled(((Obj *)a0)->offsetKeys);
+        s->ofsScale = OffsetKeys_IsScaled((char *)(((Obj *)a0)->offsetKeys));
     } else {
         s->ofsScale = 0;
     }
     s->forceVisible = ((((Obj *)a0)->flags & 8) || ((Obj *)a0)->kind == 5) ? 1 : 0;
     s->color = HasFlag(EffectContext_GetEffect()) ? EffectContext_GetEffect()->color : 0;
     ((Obj *)a0)->quadCount = 0;
-    p = ParticleList_First(((Obj *)a0)->particles);
+    p = ParticleList_First((ParticleList *)(((Obj *)a0)->particles));
     while (p) {
         Particle_PrepareDraw(p);
-        Particle_CheckVisible(p, (Obj *)a0, 0);
+        Particle_CheckVisible(p, (Emitter *)((Obj *)a0), 0);
         if (p->flags & 8) {
             ((Obj *)a0)->quadCount++;
         }
-        p = ParticleList_Next(((Obj *)a0)->particles);
+        p = ParticleList_Next((ParticleList *)(((Obj *)a0)->particles));
     }
 }
 }

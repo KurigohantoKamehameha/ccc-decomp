@@ -1,15 +1,13 @@
 #include "game/battle.h"
 #include "game/rng.h"
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/chara_sound_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/story_funcs.h"
 
 extern "C" {
-
-int Story_IsEarly(void);
-int Flag_Get(int);
-int Chara_GetHp(struct Actor *);
-int Chara_GetMaxHp(struct Actor *);
-float BattleUnit_GetHpPercent(const float &, const float &);
-int CharaSound_PlaySe(int, int, int, int, int);
-
 inline BattleSide *Sd(Battle *b, int i)
 {
     BattleSide *p = b->side;

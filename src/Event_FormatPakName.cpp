@@ -1,12 +1,11 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/save.h"
 #include "game/event.h"
+#include "game/event_funcs.h"
+#include "game/event_res_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 extern char D_089BD774[1], D_089BD788[1];
-int sprintf(char *buf, const char *fmt, ...);
-int EventRes_HasPakId(void *res, int id);
 
 void Event_FormatPakName(Event *e, int kind)
 {

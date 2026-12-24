@@ -1,6 +1,5 @@
 #include "game/layout_funcs.h"
-
-extern "C" void Mem_Free(void *);
+#include "game/mem_funcs.h"
 
 extern "C" void Layout_Delete(Layout *layout, int flags)
 {

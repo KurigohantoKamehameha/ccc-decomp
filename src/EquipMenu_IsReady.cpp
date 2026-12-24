@@ -1,10 +1,11 @@
 #include "game/equip_menu.h"
+#include "game/equip_menu_funcs.h"
 
 extern "C" EquipMenu *g_EquipMenu;
 extern "C" int EquipMenu_IsState(int *, const char *);
 extern "C" char EquipMenu_UpdateMain_method[1];
 
-extern "C" unsigned char EquipMenu_IsReady(void)
+unsigned char EquipMenu_IsReady(void)
 {
     EquipMenu *t = g_EquipMenu;
     if (!t)

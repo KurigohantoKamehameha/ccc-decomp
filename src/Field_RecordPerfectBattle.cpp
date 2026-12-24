@@ -1,4 +1,7 @@
-#include "game/funcs.h"
+#include "game/field_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/var_funcs.h"
+
 struct S1;
 
 struct S1 {
@@ -6,7 +9,7 @@ struct S1 {
     int perfectFlags;
 };
 
-extern "C" void Field_RecordPerfectBattle(void *p0Arg)
+void Field_RecordPerfectBattle(void *p0Arg)
 {
     S1 *p0 = (S1 *)p0Arg;
     if ((p0->perfectFlags & 0x1) == 0) {

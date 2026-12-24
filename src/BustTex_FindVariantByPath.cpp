@@ -1,11 +1,8 @@
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/bust_tex_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/path_funcs.h"
 
 extern "C" {
-extern void *memset(void *, int, unsigned int);
-extern int strcmp(const char *, const char *);
-extern void Path_GetFileName(char *, char *);
-
 typedef struct Entry
 {
     int f0;
@@ -21,7 +18,7 @@ int BustTex_FindVariantByPath(const char *name)
     int result = -1;
     unsigned int i;
     memset(buf, 0, 255);
-    Path_StripExt((void *)name, buf);
+    Path_StripExt(name, buf);
     Path_GetFileName(buf, buf);
     i = 0;
     const Entry *entry = g_BustNames;

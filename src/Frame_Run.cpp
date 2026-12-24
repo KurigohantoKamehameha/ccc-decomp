@@ -1,22 +1,19 @@
-#include "game/funcs.h"
 extern "C" {
 #include "game/battle.h"
+#include "game/battle_funcs.h"
+#include "game/frame_funcs.h"
+#include "game/gfx_cmd_funcs.h"
+#include "game/gfx_funcs.h"
+#include "game/install_notice_funcs.h"
+#include "game/pad_funcs.h"
 typedef struct Pad Pad;
 extern Pad g_Pad;
 extern unsigned char g_FrameInterval;
-extern Task *InstallNotice_Get(void);
-extern int InstallNotice_IsOpen(Task *);
-extern void Pad_Update(Pad *);
-extern void Frame_Begin(void);
-extern void GfxCmd_FlushFront(void);
-extern void Gfx_FinishList(void);
-extern void Battle_HandleSuspend(void);
-extern void Gfx_SwapBuffers(void);
 
 void Frame_Run(void)
 {
-    Task *t = InstallNotice_Get();
-    if (InstallNotice_IsOpen(t)) {
+    Task *t = (Task *)InstallNotice_Get();
+    if (InstallNotice_IsOpen((InstallNotice *)t)) {
         Pad_Update(&g_Pad);
         t->Update();
         Frame_Begin();

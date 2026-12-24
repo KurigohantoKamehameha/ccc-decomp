@@ -1,3 +1,5 @@
+#include "game/chara_id_funcs.h"
+
 extern "C" {
 int CharaId_GetHouguMotion(int id)
 {

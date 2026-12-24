@@ -1,4 +1,5 @@
 #include "game/scroll_bar.h"
+#include "game/scroll_bar_funcs.h"
 
 struct Snapshot {
     int word00;
@@ -19,7 +20,7 @@ struct Snapshot {
     int word3C;
 };
 
-extern "C" void ScrollBar_SaveState(ScrollBar *state)
+void ScrollBar_SaveState(ScrollBar *state)
 {
     (*(Snapshot *)&state->saved) = (*(Snapshot *)&state->current);
     state->hasSaved = 1;

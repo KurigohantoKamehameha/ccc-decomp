@@ -1,8 +1,7 @@
 #include "game/battle_unit.h"
+#include "game/battle_unit_funcs.h"
 
 extern "C" {
-int BattleUnit_IsHealthy(struct BattleUnit *);
-
 int BattleUnit_PlayStateMotion(BattleUnit *unit, unsigned int k)
 {
     int r;

@@ -1,6 +1,8 @@
 #include "game/vec.h"
 #include "game/mob_layout.h"
-struct DayResult;
+#include "game/day_result_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/number_funcs.h"
 
 extern "C" {
 typedef struct It {
@@ -20,14 +22,11 @@ typedef struct O {
     MobLayout *mdl;
 } O;
 
-int Mob_FindPart(MobLayout *, const char *);
-void Number_Draw(Vec4 *, int, int, int, unsigned int, int, int);
-
 void DayResult_DrawTextAtPart(DayResult *dayResult, void *oArg, int x, int y, const char *name, int s, int c)
 {
     void *u = (void *)dayResult;
     O *o = (O *)oArg;
-    int i = Mob_FindPart(o->mdl, name);
+    int i = Mob_FindPart((Script *)o->mdl, name);
     It *it;
     Vec4 p;
     if (i == -1)

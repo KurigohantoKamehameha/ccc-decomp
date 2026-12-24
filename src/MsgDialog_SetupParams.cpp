@@ -1,3 +1,6 @@
+#include "game/libc_funcs.h"
+#include "game/save_data_funcs.h"
+
 struct MsgDialog;
 extern "C" {
 typedef struct Info {
@@ -25,9 +28,6 @@ typedef struct Param {
 } Param;
 
 extern int g_SystemDialog;
-void *memset(void *, int, unsigned int);
-char *strcpy(char *, const char *);
-void SaveData_SetSystemParams(int, Param *);
 
 void MsgDialog_SetupParams(MsgDialog *unused, Param *p, Info info)
 {

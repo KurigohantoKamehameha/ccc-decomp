@@ -1,9 +1,8 @@
-extern "C" void *Event_Get(int);
-extern "C" void Event_RefreshPaks(void *, int);
+#include "game/event_funcs.h"
 
-extern "C" void Event_RefreshCurrentPaks(int a)
+void Event_RefreshCurrentPaks(int a)
 {
-    void *p = Event_Get(a);
+    void *p = (void *)Event_Get();
     if (p)
-        Event_RefreshPaks(p, a);
+        Event_RefreshPaks((Event *)p, a);
 }

@@ -1,11 +1,8 @@
 #include "game/recovery.h"
+#include "game/chara_funcs.h"
+#include "game/recovery_funcs.h"
 
 extern "C" {
-extern int Chara_GetMaxHp(Actor *);
-extern int Chara_GetMaxMp(Actor *);
-extern void Chara_AddHp(Actor *, int);
-extern void Chara_AddMp(Actor *, int);
-
 static inline int Percentage(int maximum, int percent)
 {
     int product = (int)((unsigned int)maximum * percent);

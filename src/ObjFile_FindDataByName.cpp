@@ -1,11 +1,10 @@
 #include "game/obj_file.h"
+#include "game/libc_funcs.h"
+#include "game/obj_file_funcs.h"
+#include "game/pack_file_funcs.h"
 
 extern "C" {
 extern ObjFileList g_ObjFileList;
-int strcmp(const char *, const char *);
-const char *PackFile_GetName(ObjFilePack *, int);
-int PackFile_GetSize(ObjFilePack *, int);
-void *PackFile_GetData(ObjFilePack *, int);
 
 void *ObjFile_FindDataByName(const char *name, int ref, int *size)
 {

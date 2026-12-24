@@ -1,5 +1,8 @@
 #include "game/script.h"
 #include "game/field_map.h"
+#include "game/field_map_funcs.h"
+#include "game/model_funcs.h"
+#include "game/script_funcs.h"
 
 struct FieldMapView : FieldMap {
     void Fin(int c)
@@ -21,11 +24,6 @@ struct Slot {
     char body[0x6B0];
 };
 
-extern "C" {
-void Model_Update(void *);
-void FieldMap_SetColor(FieldMapView *, int);
-}
-
 inline int Clamp(const int &v, const int &lo, const int &hi)
 {
     return v < lo ? lo : hi < v ? hi : v;
@@ -40,13 +38,13 @@ inline int Lerp(const int &from, const int &to, const int &n, const int &t)
     return (a2 << 24 | b2 << 16) | (g2 << 8 | r2);
 }
 
-extern "C" void FieldMap_Update(FieldMapView *view)
+void FieldMap_Update(FieldMapView *view)
 {
     if (view->script) {
         Script_Update((Script *)view->script, 0);
         for (int i = 0; i < 5; i++)
             if (((Slot *)view->models)[i].flags & 1)
-                Model_Update(((Slot *)view->models)[i].body);
+                Model_Update((Model *)(((Slot *)view->models)[i].body));
         if (view->fadeLength >= 0) {
             if (view->fadeLength != view->fadeTime)
                 view->color = Lerp(view->fadeFrom, view->fadeTo, view->fadeLength, view->fadeTime);

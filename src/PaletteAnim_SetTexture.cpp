@@ -1,9 +1,10 @@
 #include "game/palette_anim.h"
 #include "game/palette.h"
 #include "game/texture.h"
-extern "C" void *memcpy(void *, const void *, unsigned int);
+#include "game/libc_funcs.h"
+#include "game/palette_anim_funcs.h"
 
-extern "C" void PaletteAnim_SetTexture(PaletteAnim *paletteAnim, Texture *s)
+void PaletteAnim_SetTexture(PaletteAnim *paletteAnim, Texture *s)
 {
     paletteAnim->texture = s;
     paletteAnim->originalPalette = ((Palette *)s->palette)->colors;

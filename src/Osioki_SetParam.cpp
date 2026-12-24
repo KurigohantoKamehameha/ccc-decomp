@@ -1,5 +1,5 @@
-struct OsiokiProperty;
-struct OsiokiValue;
+#include "game/osioki_funcs.h"
+
 struct Msg {
     int a;
     int b;
@@ -21,7 +21,7 @@ inline bool operator!=(const Msg &x, const Msg &y)
     return !(x == y);
 }
 
-extern "C" void Osioki_SetParam(OsiokiProperty *osiokiProperty, const OsiokiValue *osiokiValue)
+void Osioki_SetParam(OsiokiProperty *osiokiProperty, const OsiokiValue *osiokiValue)
 {
     if (*((const Msg *)osiokiValue) != ((S *)osiokiProperty)->m)
         ((S *)osiokiProperty)->m = *((const Msg *)osiokiValue);

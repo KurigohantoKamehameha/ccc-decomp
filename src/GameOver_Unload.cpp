@@ -1,4 +1,9 @@
-#include "game/funcs.h"
+#include "game/game_over_funcs.h"
+#include "game/game_ui_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 struct B {
     char pad[0x44];
@@ -18,21 +23,16 @@ struct C : B {
 
 extern "C" char g_CommonModelB[1], g_CommonModelA[1];
 extern "C" C *g_GameOverScreen;
-extern "C" void ResTable_Remove(int);
-extern "C" void Mob_Delete(int);
-extern "C" void GameUi_SetNamePlateLayer(int);
-extern "C" void GameUi_SetDialogTextLayer(int);
-extern "C" void GameUi_SetDialogFrameLayer(int);
 
-extern "C" void GameOver_Unload(void)
+void GameOver_Unload(void)
 {
     if (g_GameOverScreen) {
         LayoutRes_Unload(0x3D);
         LayoutRes_Unload(0x3E);
         TexBank_Free(0x114);
         ResTable_Remove(0x1A);
-        Mob_Delete(g_GameOverScreen->mob);
-        Mob_Delete(g_GameOverScreen->loadMob);
+        Mob_Delete((Mob *)g_GameOverScreen->mob);
+        Mob_Delete((Mob *)g_GameOverScreen->loadMob);
         delete g_GameOverScreen;
         g_GameOverScreen = 0;
         GameUi_SetNamePlateLayer(-1);

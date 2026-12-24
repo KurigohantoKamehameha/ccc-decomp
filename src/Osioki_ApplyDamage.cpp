@@ -1,9 +1,10 @@
 #include "game/layout.h"
 #include "game/osioki.h"
+#include "game/layout_funcs.h"
+#include "game/osioki_funcs.h"
 
 extern "C" {
 extern int g_OsiokiHp;
-extern void Layout_PlayMotion(Layout *, int, int, int);
 
 void Osioki_ApplyDamage(Osioki *osioki, int n, int arg2)
 {

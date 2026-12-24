@@ -1,4 +1,5 @@
 #include "game/save.h"
+#include "game/sg_funcs.h"
 
 extern "C" {
 int Sg_GetVoiceGroup(int unused, int kind)

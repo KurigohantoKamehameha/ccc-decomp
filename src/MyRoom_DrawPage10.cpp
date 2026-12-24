@@ -5,6 +5,8 @@
 #include "game/vec_copy.h"
 #include "game/my_room.h"
 #include "game/actor_funcs.h"
+#include "game/my_room_funcs.h"
+#include "game/selection_parts.h"
 
 struct Cur {
     int cursor, nextCursor, glassColumn, glassRow, legColumn, legRow;
@@ -17,10 +19,9 @@ extern const char *D_08A295B8[12];
 extern int D_08A295E8[12];
 ColorValue Layout_GetPartColorNamed(Layout *, const char *);
 void Layout_DrawText(Layout *, Vec2Zero *, Vec2Zero *, void *, unsigned int, int, int);
-void MyRoom_HighlightPart(MyRoom *, int, bool);
 }
 
-extern "C" void MyRoom_DrawPage10(MyRoom *myRoom)
+void MyRoom_DrawPage10(MyRoom *myRoom)
 {
     Cur *c = ((Cur *)&myRoom->param);
     for (unsigned i = 0; i < 12; i++) {
@@ -59,7 +60,7 @@ extern "C" void MyRoom_DrawPage10(MyRoom *myRoom)
                 col.c.r = 0xD;
                 col.c.g = 0x30;
                 col.c.b = 0x48;
-                MyRoom_HighlightPart(myRoom, D_08A295E8[i], false);
+                MyRoom_HighlightPart(myRoom, (const char *)D_08A295E8[i], false);
             }
             if (i == sel) {
                 void *txt2 = Chunk_Find((int *)&myRoom->file, i + 1110);

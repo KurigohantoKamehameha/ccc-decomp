@@ -1,10 +1,11 @@
 extern "C" {
 #include "game/battle.h"
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
 }
 extern "C" int g_TickResultFrames;
-extern "C" void BattleUnit_TickEffects(BattleUnit *, int);
 
-extern "C" void Battle_TickEffects(Battle *battle)
+void Battle_TickEffects(Battle *battle)
 {
     for (int i = 0; i < 4; i++) {
         bool has = Battle_UnitAt(battle->units, i) != 0;

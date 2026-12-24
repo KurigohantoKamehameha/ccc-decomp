@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 #include "game/layout.h"
 #include "game/event_ui.h"
+#include "game/event_ui_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {

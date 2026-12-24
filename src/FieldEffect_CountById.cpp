@@ -1,6 +1,8 @@
+#include "game/field_effect_funcs.h"
+
 extern "C" int EffectSlots_CountById(int);
 
-extern "C" int FieldEffect_CountById(int a)
+int FieldEffect_CountById(int a)
 {
     return EffectSlots_CountById(a);
 }

@@ -1,21 +1,13 @@
 #include "game/battle.h"
+#include "game/battle_funcs.h"
+#include "game/battle_hud_funcs.h"
+#include "game/battle_unit_funcs.h"
 
 struct BattleView : Battle {
     void Clear(unsigned int m) { stateFlags &= ~m; }
 };
 
 extern "C" {
-int BattleUnit_IsActionDone(BattleUnit *);
-void BattleHud_SetHelpText(struct BattleHud *, int, int);
-int Battle_CheckDown(BattleView *, int);
-int Battle_HasRevive(BattleView *);
-void Battle_StartRevive(BattleView *);
-int Battle_HasFoeSkill10(BattleView *);
-void Battle_StartFoeSkill10(BattleView *);
-int Battle_IsHouguFieldOver(BattleView *);
-void Battle_StartHouguFieldEnd(BattleView *);
-int Battle_NextAction(BattleView *);
-
 inline BattleUnit *At(BattleUnit **u, int i)
 {
     if (i < 0 || i >= 4)

@@ -1,12 +1,11 @@
 #include "game/obj_file.h"
+#include "game/file_funcs.h"
+#include "game/heap_funcs.h"
+#include "game/list_link_funcs.h"
+#include "game/pack_file_funcs.h"
 
 extern "C" {
 extern struct ObjFileList g_ObjFileList;
-void *PackFile_GetData(void *, int);
-void *Heap_Get(int);
-void Heap_FreeOrFail(void *, void *);
-void ListLink_Remove(ObjFileEntry *);
-void ListLink_Dtor(ObjFileEntry *, int);
 
 int File_Free(void *ptr)
 {
@@ -26,7 +25,7 @@ int File_Free(void *ptr)
             n->refs--;
             if (n->refs == 0) {
                 Heap_FreeOrFail(Heap_Get(n->heap), ptr);
-                ListLink_Remove(n);
+                ListLink_Remove((ListLink *)n);
                 ListLink_Dtor(n, 0);
                 Heap_FreeOrFail(Heap_Get(3), n);
             ret0:

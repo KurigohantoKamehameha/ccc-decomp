@@ -1,4 +1,5 @@
 #include "game/battle.h"
+#include "game/battle_funcs.h"
 
 namespace {
 
@@ -27,9 +28,7 @@ typedef struct Camera
 } // namespace
 
 extern "C" {
-
 extern Camera *g_Camera;
-extern void Battle_GetAxis(Battle *, CameraVector *, CameraVector *);
 extern void GameCamera_GetUnitPoint(Camera *, int, int, CameraVector *, float, float, float);
 extern void GameCamera_PlaceAround(
     Camera *, CameraVector *, CameraVector *, const CameraVector *, float, float, float, float);
@@ -42,7 +41,7 @@ void Battle_PlaceNextCamera(Battle *setup)
     CameraVector relative;
     CameraVector pivot;
 
-    Battle_GetAxis(setup, &pivot, &relative);
+    Battle_GetAxis(setup, (Pos3W *)&pivot, (Pos3W *)&relative);
     GameCamera_GetUnitPoint(
         g_Camera, setup->cameraUnit, setup->cameraPoint, &position, setup->cameraX, setup->cameraY, setup->cameraZ);
     GameCamera_PlaceAround(g_Camera, &focus, &position, &pivot, setup->cameraDist, setup->cameraPitch, setup->cameraYaw,

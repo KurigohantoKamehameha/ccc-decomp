@@ -1,8 +1,10 @@
 #include "game/battle.h"
 #include "game/battle_unit.h"
-extern "C" {
-void Flag_Split(unsigned, int *, int *);
-}
+#include "game/battle_effect_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/field_map_funcs.h"
+#include "game/flag_funcs.h"
 struct Chara;
 
 struct BattleUnitView : BattleUnit {
@@ -37,18 +39,7 @@ struct BattleUnitView : BattleUnit {
     }
 };
 
-extern "C" {
-bool BattleUnit_CheckCond(BattleUnitView *, int);
-int BattleEffect_GetBaseFieldSlot(void);
-int BattleEffect_GetFieldSlot(void);
-void BattleEffect_SetFieldSlot(int);
-void *BattleEffect_GetField(int);
-void FieldMap_RestoreBloom(void *);
-void Battle_BindFieldTint(Battle *);
-void BattleEffect_SetBaseFieldSlot(int);
-}
-
-extern "C" int BattleUnit_ChangeField(BattleUnit *unit, int a, int b)
+int BattleUnit_ChangeField(BattleUnit *unit, int a, int b)
 {
     if (BattleUnit_CheckCond((BattleUnitView *)unit, b)) {
         Battle *bt = Battle_Get();
@@ -89,9 +80,9 @@ extern "C" int BattleUnit_ChangeField(BattleUnit *unit, int a, int b)
                             ((BattleUnitView *)((BattleUnitView *)unit)->foe)->Clear(0, 0x1B);
                     }
                 }
-                void *p = BattleEffect_GetField(kk);
+                void *p = (void *)BattleEffect_GetField(kk);
                 if (p)
-                    FieldMap_RestoreBloom(p);
+                    FieldMap_RestoreBloom((FieldMap *)p);
                 Battle_BindFieldTint(bt);
                 if (a != -1) {
                     if (((BattleUnitView *)unit)->side == 0 && k == 1)

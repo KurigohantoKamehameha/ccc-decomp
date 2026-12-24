@@ -1,6 +1,7 @@
 #include "game/screen_state.h"
+#include "game/info_mat_pop_funcs.h"
 
-extern "C" void InfoMatPop_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force)
+void InfoMatPop_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force)
 {
     bool eq = screenStateRef->current == *((const ScreenStateFunc *)methodPtr);
     bool ch = !eq;

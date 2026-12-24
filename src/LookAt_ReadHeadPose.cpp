@@ -1,5 +1,9 @@
 #include "game/vec.h"
-struct ActorMotion;
+#include "game/angle_funcs.h"
+#include "game/look_at_funcs.h"
+#include "game/mat4_funcs.h"
+#include "game/model_funcs.h"
+#include "game/vfpu_funcs.h"
 
 struct Mat {
     Vec4A a, b, c, d;
@@ -29,15 +33,7 @@ struct Bone {
 };
 
 extern "C" {
-void Vfpu_Mat4Identity(Mat *);
 IMat Actor_GetHeadMatrix(void *);
-void Model_GetWorldMatrixById(void *, int, Mat *);
-float Mat4_GetPitch(Mat *);
-float Mat4_GetYaw(Mat *);
-float Mat4_GetRoll(Mat *);
-float Angle_ToDeg(float);
-float Angle_Wrap360(float);
-float Angle_AbsDiff(float, float);
 double func_089952BC(double);
 }
 
@@ -49,7 +45,7 @@ inline void UpdR(Bone *o, float &dst, float &out, float v)
     }
 }
 
-extern "C" void LookAt_ReadHeadPose(ActorMotion *bone, int on)
+void LookAt_ReadHeadPose(ActorMotion *bone, int on)
 {
     if (!on)
         return;
@@ -59,14 +55,14 @@ extern "C" void LookAt_ReadHeadPose(ActorMotion *bone, int on)
     if (((Bone *)bone)->actor && !(((Bone *)bone)->flags & 4))
         *(IMat *)w = Actor_GetHeadMatrix(((Bone *)bone)->actor);
     else
-        Model_GetWorldMatrixById(((Bone *)bone)->model, 4, w);
+        Model_GetWorldMatrixById((Model *)(((Bone *)bone)->model), 4, w);
     if (w) {
         t.a = w->a;
         t.b = ((Bone *)bone)->world.b;
         t.c = ((Bone *)bone)->world.c;
         t.d = ((Bone *)bone)->world.d;
     }
-    float a = Angle_Wrap360(Angle_ToDeg(Mat4_GetPitch(&t)));
+    float a = Angle_Wrap360(Angle_ToDeg(Mat4_GetPitch((IMat *)&t)));
     UpdR((Bone *)bone, ((Bone *)bone)->offsetX, ((Bone *)bone)->xOrigin, a);
     if (w) {
         t.a = w->a;

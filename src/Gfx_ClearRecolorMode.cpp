@@ -1,6 +1,8 @@
+#include "game/gfx_funcs.h"
+
 extern "C" int g_RecolorMode;
 
-extern "C" void Gfx_ClearRecolorMode(void)
+void Gfx_ClearRecolorMode(void)
 {
     g_RecolorMode = -1;
 }

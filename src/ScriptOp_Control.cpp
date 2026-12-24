@@ -1,5 +1,10 @@
 #include "game/script.h"
 #include "game/script_state.h"
+#include "game/libc_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/script_funcs.h"
+#include "game/script_op_funcs.h"
+#include "game/script_task_funcs.h"
 
 struct ScriptView : Script {
     ScriptView();
@@ -15,23 +20,13 @@ struct Task {
     Task();
 };
 
-extern "C" void *Mem_New(int);
-
 inline void *operator new(unsigned n)
 {
     return Mem_New(n);
 }
 
-extern "C" void *Mem_NewArray(int);
-extern "C" void *memset(void *, int, unsigned int);
-extern "C" void *memcpy(void *, const void *, unsigned int);
-extern "C" unsigned int strlen(const char *);
-extern "C" void Mem_FreeHeap3(void *);
-extern "C" int ScriptTask_LoadFile(Task *, int *);
-extern "C" void *ScriptTask_FindById(int);
 extern "C" void *__vec_new(void *, int, int, void *);
 extern "C" void __vec_delete(void *, int, int, void *, int, int);
-extern "C" void Script_Dtor(ScriptView *, int);
 #define SKIP_STR(p)                                                                                                    \
     do {                                                                                                               \
         int *p_ = (p);                                                                                                 \
@@ -39,7 +34,7 @@ extern "C" void Script_Dtor(ScriptView *, int);
         (p) = p_ + ((n_ + 3) & ~3) / 4;                                                                                \
     } while (0)
 
-extern "C" int *ScriptOp_Control(ScriptView *s)
+int *ScriptOp_Control(ScriptView *s)
 {
     int *a;
     int *b;
@@ -85,7 +80,7 @@ extern "C" int *ScriptOp_Control(ScriptView *s)
         Task *t = new Task;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         {
-            int r = ScriptTask_LoadFile(t, s->pc);
+            int r = ScriptTask_LoadFile((ScriptTask *)t, (const char *)s->pc);
             s->res = r;
             s->res2 = r;
         }
@@ -199,7 +194,7 @@ extern "C" int *ScriptOp_Control(ScriptView *s)
     }
     case 21:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        Script_Dtor((ScriptView *)*a, 3);
+        Script_Dtor((int)((ScriptView *)*a), 3);
         break;
     case 22:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);

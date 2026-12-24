@@ -1,4 +1,5 @@
 #include "game/status_menu.h"
+#include "game/status_menu_funcs.h"
 
 struct T {
     unsigned char started;
@@ -19,7 +20,7 @@ inline bool Diff(const T *a, const T *b)
     return !Same(a, b);
 }
 
-extern "C" void StatusMenu_SetParam(void *oArg, const void *vArg)
+void StatusMenu_SetParam(void *oArg, const void *vArg)
 {
     S *o = (S *)oArg;
     const T *v = (const T *)vArg;

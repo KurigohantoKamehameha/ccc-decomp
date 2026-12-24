@@ -1,12 +1,12 @@
-#include "game/funcs.h"
-extern "C" int Gauge_Release(int);
+#include "game/gauge_funcs.h"
+#include "game/mem_funcs.h"
 
-extern "C" void Gauge_Dtor(int p0, int p1)
+void Gauge_Dtor(int p0, int p1)
 {
     if (p0 == 0) {
         return;
     }
-    Gauge_Release(p0);
+    Gauge_Release((void *)p0);
     if ((p1 & 1) == 0) {
         return;
     }

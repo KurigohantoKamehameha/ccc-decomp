@@ -2,7 +2,11 @@
 #include "game/actor_funcs.h"
 #include "game/save.h"
 #include "game/chara_pack_entry.h"
-struct Event;
+#include "game/event_funcs.h"
+#include "game/var_funcs.h"
+#include "game/chara_data_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/chara_param_funcs.h"
 
 struct E {
     int id, lv, who;
@@ -20,12 +24,6 @@ struct Q {
 };
 
 extern "C" {
-int CharaParam_FindIndex(int);
-int Chara_GetLevel(Actor *);
-void Chara_ReleaseResources(Actor *, unsigned char);
-int CharaData_Find(int);
-void CharaData_Free(int);
-void Var_Set(int, int);
 unsigned char CharaPack_GetAltData(int);
 void CharaPack_ResetBySecondaryId(int);
 void CharaPack_Spawn(int, int, int, int, int, int, unsigned char, void *, int, int, int, int, int, int, unsigned char,
@@ -35,7 +33,7 @@ CharaPackInfo *CharaPack_FindByCharaId(int);
 void CharaPack_Release2ByCharaId(int);
 }
 
-extern "C" void Event_RestoreActors(Event *event)
+void Event_RestoreActors(Event *event)
 {
     for (int i = 0; i < ((Q *)event)->n; i++) {
         int who = ((Q *)event)->e[i].who;
@@ -60,9 +58,9 @@ extern "C" void Event_RestoreActors(Event *event)
             int x = -1;
             char *w = 0;
             Chara_ReleaseResources(a, 1);
-            int h = CharaData_Find(id);
+            int h = (int)CharaData_Find(id);
             if (h)
-                CharaData_Free(h);
+                CharaData_Free((CharacterData *)h);
             if (k == 0) {
                 w = ((char *)&g_Save.masterId);
                 Var_Set(0x12, who);

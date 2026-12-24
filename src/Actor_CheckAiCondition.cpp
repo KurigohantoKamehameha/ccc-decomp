@@ -1,26 +1,20 @@
 #include "game/actor_funcs.h"
 #include "game/save.h"
 #include "game/vec_ops.h"
+#include "game/bg_field_funcs.h"
+#include "game/field_obj_funcs.h"
+#include "game/nav_grid_funcs.h"
+#include "game/field_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/dungeon_hud_funcs.h"
+#include "game/area_funcs.h"
+#include "game/day_funcs.h"
+#include "game/vfpu_funcs.h"
+#include "game/chara_funcs.h"
 
 extern "C" {
 extern const char s_hunt_e[1], s_mll[1];
-float Chara_GetHpPercent(Actor *);
-float Chara_GetMpPercent(Actor *);
-int FieldObj_CountByFlags(int, int);
-int Flag_Get(int);
-void Flag_Set(int, int);
-void *BgField_GetNavigation(void);
-int NavGrid_GetDistance(void *, const Vec3WA *, const Vec3WA *);
-void *FieldObj_FindNearest(Vec3WA *, int, int, float *);
-int Day_GetRound(void);
-int DungeonHud_IsTalking(void);
-int Area_GetFloor(int);
-int Field_GetFlags(void);
 int Var_Get(int);
-int Area_IsStoryPast(void);
-int Field_EscapedLastBattle(void);
-Actor *Field_Get(void);
-void Field_SetFlag(int);
 }
 
 inline Actor *Foe(Actor *s)
@@ -263,7 +257,7 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
         Actor *other = Foe(actor);
         if (!other)
             break;
-        int c = NavGrid_GetDistance(BgField_GetNavigation(), &other->position, &actor->position);
+        int c = NavGrid_GetDistance((NavGrid *)BgField_GetNavigation(), &other->position, &actor->position);
         if (c == -1 || c < 4) {
             Vec3WA d;
             Vec3WA u;
@@ -279,7 +273,7 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
         Actor *other = Foe(actor);
         if (!other)
             break;
-        int c = NavGrid_GetDistance(BgField_GetNavigation(), &other->position, &actor->position);
+        int c = NavGrid_GetDistance((NavGrid *)BgField_GetNavigation(), &other->position, &actor->position);
         if (c == -1 || c < 4) {
             Vec3WA d;
             Vec3WA u;
@@ -629,7 +623,7 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
             break;
         if ((other->stateFlags & ACTOR_STATE_DISABLED) || (other->flags & ACTOR_UNLINKED))
             break;
-        int c = NavGrid_GetDistance(BgField_GetNavigation(), &other->position, &actor->position);
+        int c = NavGrid_GetDistance((NavGrid *)BgField_GetNavigation(), &other->position, &actor->position);
         if (c == -1 || c < 4) {
             Vec3WA d;
             Vec3WA u;
@@ -642,7 +636,7 @@ int Actor_CheckAiCondition(Actor *actor, int op, int id)
         break;
     }
     case 0x6E: {
-        Actor *other = Field_Get();
+        Actor *other = (Actor *)Field_Get();
         if (!other)
             break;
         if (other->respawnTime == id)

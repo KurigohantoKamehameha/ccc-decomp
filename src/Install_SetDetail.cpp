@@ -1,13 +1,14 @@
+#include "game/install_funcs.h"
+#include "game/libc_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-int memcpy(int, int, int);
-int strlen(int);
 
 void Install_SetDetail(int arg0, int arg1)
 {
     if (arg1 != 0) {
-        memcpy(arg0 + 0x158, arg1, strlen(arg1));
+        memcpy((void *)(arg0 + 0x158), (const void *)arg1, strlen((const char *)arg1));
     }
 }
 

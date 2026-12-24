@@ -1,18 +1,13 @@
 extern "C" {
 #include "game/battle.h"
+#include "game/battle_funcs.h"
+#include "game/battle_hud_funcs.h"
+#include "game/battle_unit_funcs.h"
 
 struct ActionDisplay {
     char pad00[0x88C];
     int active, first, second;
 };
-
-void BattleUnit_Show(BattleUnit *, int, int, int);
-int Battle_HasSupportAction(Battle *);
-void Battle_StartSupportAction(Battle *);
-int Battle_HasExtraSkillAt(Battle *, int);
-void Battle_StartExtraSkill(Battle *);
-ActionDisplay *Battle_GetHud(void);
-void BattleHud_HideTurnCount(ActionDisplay *);
 
 void Battle_StartAction(Battle *state)
 {
@@ -29,17 +24,17 @@ void Battle_StartAction(Battle *state)
         Battle_StartSupportAction(state);
     } else if (Battle_HasExtraSkillAt(state, state->actionIdx)) {
         state->stateFlags |= 0x100;
-        Battle_StartExtraSkill(state);
+        Battle_StartExtraSkill((BattleView *)state);
     } else {
         state->stateFlags |= 1;
     }
     state->betweenActions = 0;
-    ActionDisplay *display = Battle_GetHud();
+    ActionDisplay *display = (ActionDisplay *)Battle_GetHud();
     if (display) {
         display->active = 1;
         display->first = 0;
         display->second = 0;
-        BattleHud_HideTurnCount(display);
+        BattleHud_HideTurnCount((BattleHud *)display);
     }
 }
 }

@@ -1,34 +1,33 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/field_scene.h"
 #include "game/actor_funcs.h"
+#include "game/area_shape_funcs.h"
+#include "game/backlog_funcs.h"
+#include "game/bg_field_funcs.h"
+#include "game/bpt_funcs.h"
+#include "game/chara_data_funcs.h"
+#include "game/chara_pack_funcs.h"
+#include "game/dungeon_damage_funcs.h"
+#include "game/dungeon_menu_funcs.h"
+#include "game/effect_system_funcs.h"
+#include "game/event_funcs.h"
+#include "game/field_asset_funcs.h"
+#include "game/field_effect_funcs.h"
+#include "game/field_funcs.h"
+#include "game/field_obj_funcs.h"
+#include "game/field_scene_funcs.h"
+#include "game/field_status_funcs.h"
+#include "game/field_trigger_funcs.h"
+#include "game/game_camera_funcs.h"
+#include "game/game_state_funcs.h"
+#include "game/hunting_hud_funcs.h"
+#include "game/if_model_funcs.h"
+#include "game/screen_filter_funcs.h"
+#include "game/script_funcs.h"
+#include "game/tex_bank_funcs.h"
+#include "game/treasure_funcs.h"
 
 extern "C" {
 extern int g_Camera;
-void Bpt_Disable(void);
-void AreaShape_DeleteAll(void);
-void FieldObj_DeleteAll(void);
-void FieldAsset_Clear(void);
-void DungeonMenu_Unload(void);
-void HuntingHud_Close(void);
-void DungeonDamage_Close(void);
-void Backlog_SetCurrentBuffer(int a);
-void FieldStatus_Exit(void);
-void Treasure_Release(void);
-void FieldTrigger_Reset(void);
-void FieldEffect_Clear(void);
-void IfModel_ReleaseAllPacks(void);
-void Field_ReleaseMapResources(void);
-void BgField_Close(void);
-void FieldAsset_ClearCollisions(void);
-void FieldAsset_DestroyProps(void);
-void Script_Release(void *p);
-void Event_RestoreActors(void *e);
-void CharaData_FreeAll(void);
-void CharaPack_ResetAll(void);
-void ScreenFilter_Clear(void);
-void EffectSystem_Close(void);
-void GameCamera_Reset(int a);
 
 void FieldScene_Unload(FieldScene *fieldScene)
 {
@@ -52,10 +51,10 @@ void FieldScene_Unload(FieldScene *fieldScene)
     BgField_Close();
     FieldAsset_ClearCollisions();
     FieldAsset_DestroyProps();
-    Script_Release(((char *)&fieldScene->script));
+    Script_Release(&fieldScene->script);
     e = (void *)Event_Get();
     if (e != 0)
-        Event_RestoreActors(e);
+        Event_RestoreActors((Event *)e);
     ActorMgr_ClearHiddenRequests();
     ActorMgr_ReleaseActors();
     CharaData_FreeAll();
@@ -63,7 +62,7 @@ void FieldScene_Unload(FieldScene *fieldScene)
     ScreenFilter_Clear();
     EffectSystem_Close();
     GameState_Set(0);
-    GameCamera_Reset(g_Camera);
+    GameCamera_Reset((void *)g_Camera);
     fieldScene->flags = 0;
     fieldScene->redEnemyWins = 0;
     fieldScene->battle.battleId = -1;

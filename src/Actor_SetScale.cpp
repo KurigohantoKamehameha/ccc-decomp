@@ -1,8 +1,5 @@
 #include "game/actor_funcs.h"
-
-extern "C" {
-void Model_SetScale(Model *model, float scale);
-}
+#include "game/model_funcs.h"
 
 void Actor_SetScale(Actor *actor, float scale)
 {

@@ -1,5 +1,6 @@
 #include "game/area_shape.h"
-struct Script;
+#include "game/area_shape_funcs.h"
+#include "game/treasure_funcs.h"
 
 struct S2;
 
@@ -8,10 +9,7 @@ struct S2 {
     int id;
 };
 
-extern "C" AreaShape *AreaShape_FindByGroup(int);
-extern "C" int Treasure_Open(int, int);
-
-extern "C" int Treasure_OpenByGroup(Script *script, int p1)
+int Treasure_OpenByGroup(Script *script, int p1)
 {
     AreaShape *r0 = AreaShape_FindByGroup(p1);
     if (r0 == 0) {

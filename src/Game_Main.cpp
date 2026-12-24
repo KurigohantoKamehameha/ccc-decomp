@@ -1,29 +1,30 @@
+#include "game/time_icon_funcs.h"
+#include "game/common_ui_funcs.h"
+#include "game/font_funcs.h"
+#include "game/file_task_funcs.h"
+#include "game/game_funcs.h"
+#include "game/dungeon_next_funcs.h"
+#include "game/frame_funcs.h"
+#include "game/event_ui_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/load_screen_funcs.h"
+#include "game/play_time_funcs.h"
+#include "game/skill_icon_funcs.h"
+
 extern "C" {
 extern const char D_08A2117C[];
 extern unsigned char g_GameSuspended;
 extern void *g_Sound;
 void func_08988230(void);
-void Game_InitSystem(void);
 int Pak_Request(const char *, unsigned, int, void *(*)(int, int), void (*)(void *));
 int Pak_PendingCount(void);
-void FileTask_Update(void);
 int sceKernelDelayThread(int);
 int sceKernelCheckCallback(void);
-void Font_Init(void);
 void Game_LoadInitData(void);
-void LoadScreen_LoadAssets(void);
-void EventUI_Create(void);
-void CommonUi_Load(void);
-void TimeIcon_Create(void);
-void DungeonNext_Create(void);
-void SkillIcon_Create(void);
-void Frame_Run(void);
 void Game_Frame(void);
-void Sound_Update(void *);
-void PlayTime_Tick(void);
 }
 
-extern "C" void Game_Main(void)
+void Game_Main(void)
 {
     func_08988230();
     Game_InitSystem();
@@ -46,7 +47,7 @@ extern "C" void Game_Main(void)
             Frame_Run();
         else
             Game_Frame();
-        Sound_Update(g_Sound);
+        Sound_Update((Sound *)g_Sound);
         FileTask_Update();
         PlayTime_Tick();
         sceKernelCheckCallback();

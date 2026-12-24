@@ -1,6 +1,6 @@
-extern "C" int Equip_CountOwned();
+#include "game/equip_funcs.h"
 
-extern "C" int Equip_CountOwnedAll(void)
+int Equip_CountOwnedAll(void)
 {
     return Equip_CountOwned();
 }

@@ -1,17 +1,10 @@
 #include "game/gfx_vertex.h"
 #include "game/vec.h"
+#include "game/psp_funcs.h"
+#include "game/random_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
-void Vfpu_Mat4Identity(Mat44A *);
-void sceVfpuOrthoMatrix(Mat44A *, float, float, float, float, float, float);
-void sceGuSetMatrix(int, Mat44A *);
-void Vfpu_Mat4LookAt(Mat44A *, Vec3WA *, Vec3WA *, Vec3WA *);
-void sceGuEnable(int);
-void sceGuTexOffset(float, float);
-void *sceGuGetMemory(int);
-void sceGuDrawArray(int, int, int, const void *, const void *);
-float Random_Float01(void);
-
 static inline void Set(Vec3WA *v, float x, float y, float z)
 {
     v->x = x;
@@ -20,8 +13,6 @@ static inline void Set(Vec3WA *v, float x, float y, float z)
     v->w = 0;
 }
 
-void sceGuTexWrap(int, int);
-void sceGuColor(int);
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
@@ -127,6 +118,6 @@ void EffectScreen_DrawDistortion(Vec3 pp, Vec3 ps, int col, int arg3)
     sceGuEnable(4);
     sceGuEnable(9);
     sceGuColor(col);
-    sceGuDrawArray(5, 0x183, n, 0, v);
+    sceGuDrawArray(5, (void *)0x183, n, 0, v);
 }
 }

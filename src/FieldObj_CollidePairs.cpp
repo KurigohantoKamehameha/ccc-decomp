@@ -1,8 +1,12 @@
 #include "game/vec.h"
 #include "game/field_obj.h"
 #include "game/effect.h"
+#include "game/effect_system_funcs.h"
+#include "game/field_funcs.h"
+#include "game/field_obj_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/vfpu_funcs.h"
 extern "C" {
-
 struct Node {
     FieldObj *val;
     Node *next;
@@ -20,13 +24,6 @@ typedef struct FieldList
 
 extern FieldList *g_FieldObjLists[4];
 extern void *g_Sound;
-extern int Field_HasFlag(int);
-extern int FieldObj_IsTouching(FieldObj *, FieldObj *);
-extern Effect *EffectSystem_Create(int, int);
-extern void Vfpu_Vec3Sub(Vec3A *, const Vec3A *, const Vec3A *);
-extern void Vfpu_Vec3Scale(Vec3A *, const Vec3A *, float);
-extern void Vfpu_Vec3Add(Vec3A *, const Vec3A *, const Vec3A *);
-extern void Sound_PlaySeIndex(void *, int, bool, int, int, int);
 
 static inline Vec3A &Sub(Vec3A &o, const Vec3A &a, const Vec3A &b)
 {
@@ -98,7 +95,7 @@ void FieldObj_CollidePairs(void)
                             s0->rotation = rot;
                         }
                         bool b = false;
-                        Sound_PlaySeIndex(g_Sound, 0x60, b, 0, 0x7F, 0x40);
+                        Sound_PlaySeIndex((Sound *)g_Sound, 0x60, b, 0, 0x7F, 0x40);
                         s3->flags |= 0x200;
                         s1->flags |= 0x200;
                     }

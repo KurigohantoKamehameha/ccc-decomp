@@ -1,8 +1,7 @@
 #include "game/unit_events.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" void BattleUnit_StartRoll(BattleUnit *, int, int, float);
-
-extern "C" int BattleUnit_RunRollEvents(BattleUnit *unit)
+int BattleUnit_RunRollEvents(BattleUnit *unit)
 {
     if (unit->events11F4.size()) {
         List<UnitEvent11F4>::iterator it;
@@ -10,7 +9,7 @@ extern "C" int BattleUnit_RunRollEvents(BattleUnit *unit)
         while (it != unit->events11F4.end()) {
             if ((*it).frame == unit->frame) {
                 UnitEvent11F4 e = *it;
-                BattleUnit_StartRoll(unit, e.b, e.cond, e.f);
+                BattleUnit_StartRoll(e.f, unit, e.b, e.cond);
                 it = unit->events11F4.erase(it);
             } else
                 ++it;

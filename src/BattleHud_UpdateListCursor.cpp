@@ -1,12 +1,11 @@
-#include "game/funcs.h"
 extern "C" {
 #include "game/pad.h"
-unsigned char Pad_IsFastRepeat(Pad *, int);
+#include "game/battle_hud_funcs.h"
+#include "game/pad_funcs.h"
+#include "game/sound_funcs.h"
 extern int g_BattleListFlags;
 extern unsigned char g_BattleHelpVisible;
 extern void *g_Sound;
-int BattleHud_CountSupport(void *);
-void Sound_PlaySeIndex(void *, int, bool, bool, int, int);
 }
 
 inline bool Held(Pad *p, int i)
@@ -27,18 +26,18 @@ inline void Touch()
 
 inline void Play2(int id, bool ch)
 {
-    Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, 0x7F, 0x40);
 }
 
-extern "C" void BattleHud_UpdateListCursor(void *s, int *cur, int *top)
+void BattleHud_UpdateListCursor(void *s, int *cur, int *top)
 {
-    int n = BattleHud_CountSupport(s);
+    int n = BattleHud_CountSupport((int)s);
     int rows = Min(n, 6);
     if (n > 0) {
         int old = *cur;
         if (!Held(&g_Pad, 2) && !Held(&g_Pad, 4))
             g_BattleListFlags &= ~1;
-        if (Pad_IsFastRepeat(&g_Pad, 2)) {
+        if (Pad_IsFastRepeat((PadRepeat *)&g_Pad, 2)) {
             --*cur;
             if (*cur < 0) {
                 if (g_BattleListFlags & 1) {
@@ -57,7 +56,7 @@ extern "C" void BattleHud_UpdateListCursor(void *s, int *cur, int *top)
                     *top = *top < 1 ? 1 : *top;
             }
             Touch();
-        } else if (Pad_IsFastRepeat(&g_Pad, 4)) {
+        } else if (Pad_IsFastRepeat((PadRepeat *)&g_Pad, 4)) {
             ++*cur;
             if (*cur >= n) {
                 if (g_BattleListFlags & 1) {

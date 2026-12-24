@@ -1,6 +1,8 @@
+#include "game/my_room_funcs.h"
+
 extern "C" int g_MyRoom;
 
-extern "C" int MyRoom_Get(void)
+int MyRoom_Get(void)
 {
     return g_MyRoom;
 }

@@ -1,8 +1,7 @@
 #include "game/actor_funcs.h"
+#include "game/chara_id_funcs.h"
 
 extern "C" {
-int CharaId_IsNpc(int);
-
 int Actor_IsTargetable(Actor *actor, int ignoreAttack)
 {
     if (actor->flags & (ACTOR_IN_AUTO_BATTLE | ACTOR_DEFEATED))

@@ -1,8 +1,8 @@
 #include "game/layout.h"
+#include "game/layout_funcs.h"
+#include "game/main_menu_funcs.h"
 
-extern "C" int Layout_Update(Layout *, int, int, int);
-
-extern "C" void MainMenu_UpdateLayout(Layout *layout, int b, int c, int d)
+void MainMenu_UpdateLayout(Layout *layout, int b, int c, int d)
 {
-    Layout_Update(layout, b, c, d);
+    Layout_Update(layout);
 }

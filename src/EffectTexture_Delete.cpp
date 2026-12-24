@@ -1,10 +1,11 @@
-extern "C" int EffectHeap_Free();
+#include "game/effect_heap_funcs.h"
+#include "game/effect_texture_funcs.h"
 
-extern "C" void EffectTexture_Delete(int p0)
+void EffectTexture_Delete(int p0)
 {
     if (p0 == 0) {
         return;
     }
-    EffectHeap_Free();
+    EffectHeap_Free((void *)p0);
     return;
 }

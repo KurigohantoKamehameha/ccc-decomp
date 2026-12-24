@@ -1,5 +1,9 @@
 #include "game/vec.h"
 #include "game/tex_ref.h"
+#include "game/gfx_cmd_funcs.h"
+#include "game/gfx_funcs.h"
+#include "game/psp_funcs.h"
+#include "game/vfpu_funcs.h"
 
 struct Vtx {
     short u, v;
@@ -40,20 +44,6 @@ struct Layer {
     Vec3 c;
 };
 
-extern "C" {
-TexRef *Gfx_UseTexture(int);
-void Gfx_BindTexture(TexRef *, int, int);
-void *sceGuGetMemory(int);
-float Vfpu_Sqrtf(float);
-void Vfpu_Vec2Normalize(Vec2WA *, const Vec2WA *);
-void sceGuTexFlush(void);
-void sceGuTexMode(int, int, int, int);
-void sceGuColor(unsigned int);
-void sceGuTexImage(int, int, int, int, const void *);
-void sceGuDrawArray(int, int, int, const void *, const void *);
-int GfxCmd_RunTiledImage(Layer *s);
-}
-
 struct R2 {
     Vec2WA a, b;
 };
@@ -89,7 +79,7 @@ int GfxCmd_RunTiledImage(Layer *s)
     float y;
     int j;
     int n;
-    TexRef *spr = Gfx_UseTexture(s->id);
+    TexRef *spr = (TexRef *)Gfx_UseTexture(s->id);
     if (!spr)
         return 0;
     Map *map = ((Res *)spr->texture)->tex->map;
@@ -167,7 +157,7 @@ int GfxCmd_RunTiledImage(Layer *s)
                         sceGuTexImage(0, map->size, map->size, map->size, data + off);
                         last = off;
                     }
-                    sceGuDrawArray(4, 0x800182, 4, 0, &verts[n]);
+                    sceGuDrawArray(4, (void *)0x800182, 4, 0, &verts[n]);
                     n += 4;
                 }
                 px = nx;
@@ -209,7 +199,7 @@ int GfxCmd_RunTiledImage(Layer *s)
                         sceGuTexImage(0, map->size, map->size, map->size, data + off);
                         last = off;
                     }
-                    sceGuDrawArray(4, 0x800182, 4, 0, &verts[n]);
+                    sceGuDrawArray(4, (void *)0x800182, 4, 0, &verts[n]);
                     n += 4;
                 }
                 px = nx;
@@ -250,7 +240,7 @@ int GfxCmd_RunTiledImage(Layer *s)
                         sceGuTexImage(0, map->size, map->size, map->size, data + off);
                         last = off;
                     }
-                    sceGuDrawArray(4, 0x800182, 4, 0, &verts[n]);
+                    sceGuDrawArray(4, (void *)0x800182, 4, 0, &verts[n]);
                     n += 4;
                 }
                 px = nx;
@@ -293,7 +283,7 @@ int GfxCmd_RunTiledImage(Layer *s)
                         sceGuTexImage(0, map->size, map->size, map->size, data + off);
                         last = off;
                     }
-                    sceGuDrawArray(4, 0x800182, 4, 0, &verts[n]);
+                    sceGuDrawArray(4, (void *)0x800182, 4, 0, &verts[n]);
                     n += 4;
                 }
                 px = nx;

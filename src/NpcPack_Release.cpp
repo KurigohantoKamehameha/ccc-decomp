@@ -1,6 +1,6 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/save.h"
+#include "game/npc_pack_funcs.h"
+#include "game/pak_funcs.h"
 
 extern "C" {
 extern char s_pack_chara_pack_man0_pak[1], s_pack_chara_pack_wma0_pak[1], s_pack_chara_pack_man1_pak[1],

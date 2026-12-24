@@ -1,4 +1,6 @@
 #include "game/panel_surface.h"
+#include "game/surface_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" {
 typedef struct Tile
@@ -23,7 +25,6 @@ typedef struct Resource
 } Resource;
 
 extern unsigned int g_SurfaceFlagsAlways;
-extern Resource *TexBank_GetImage(int id);
 
 void Surface_SetResource(Surface *surface, int id)
 {
@@ -34,7 +35,7 @@ void Surface_SetResource(Surface *surface, int id)
     surface->flags &= clear;
     if (id == -1)
         return;
-    Resource *resource = TexBank_GetImage(id);
+    Resource *resource = (Resource *)TexBank_GetImage(id);
     if (!resource)
         return;
     surface->width = resource->width;

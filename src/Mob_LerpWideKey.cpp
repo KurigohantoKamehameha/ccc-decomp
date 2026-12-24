@@ -1,6 +1,7 @@
 #include "game/mob.h"
+#include "game/mob_funcs.h"
 
-extern "C" void Mob_LerpWideKey(Mob *self, MobKey *mobKey, const MobKey *mobKey2, const MobKey *mobKey22, float dur, float t)
+void Mob_LerpWideKey(Mob *self, MobKey *mobKey, const MobKey *mobKey2, const MobKey *mobKey22, float dur, float t)
 {
     float D = dur * (1.0f / 256);
     float T = t * (1.0f / 256);

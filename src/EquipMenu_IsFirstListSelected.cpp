@@ -1,6 +1,7 @@
 #include "game/equip_menu.h"
+#include "game/equip_menu_funcs.h"
 
-extern "C" int EquipMenu_IsFirstListSelected(EquipMenu *menu)
+int EquipMenu_IsFirstListSelected(EquipMenu *menu)
 {
     if (menu->state.phase < 0) {
         return 0;

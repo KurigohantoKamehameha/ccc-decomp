@@ -1,4 +1,6 @@
-struct MovieFlags;
+#include "game/libc_funcs.h"
+#include "game/mutex_funcs.h"
+
 extern "C" {
 typedef struct Mutex {
     int id;
@@ -6,7 +8,6 @@ typedef struct Mutex {
 } Mutex;
 
 extern char D_08A1D400[1];
-void memset(void *p, int c, int n);
 int sceKernelCreateMutex(const char *name, int attr, int count, void *opt);
 
 int Mutex_Init(MovieFlags *movieFlags)

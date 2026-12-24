@@ -1,14 +1,16 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/staff_roll.h"
+#include "game/effect_funcs.h"
+#include "game/effect_system_funcs.h"
+#include "game/file_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/staff_roll_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-int Effect_Delete(int);
-int EffectSystem_IsOpen();
-int EffectSystem_Close();
-int EffectSystem_RemovePack(int);
 int StaffRoll_SetState(void *, int *, int);
 extern int StaffRoll_ReleasePack_method;
 extern int g_StaffRollEffectPack;
@@ -19,8 +21,8 @@ void StaffRoll_Unload(StaffRoll *roll)
     unsigned int var_s3;
     void *var_s2;
 
-    Layout_Release(((void *)((char *)&roll->layoutB0)));
-    Layout_Release(((void *)((char *)&roll->layout)));
+    Layout_Release((Layout *)(void *)((char *)&roll->layoutB0));
+    Layout_Release((Layout *)(void *)((char *)&roll->layout));
     if (EffectSystem_IsOpen() != 0) {
         EffectSystem_Close();
     }
@@ -29,7 +31,7 @@ void StaffRoll_Unload(StaffRoll *roll)
     do {
         temp_a0 = (*(int *)((char *)var_s2 + 0x130));
         if (temp_a0 != 0) {
-            Effect_Delete(temp_a0);
+            Effect_Delete((Effect *)temp_a0);
             (*(int *)((char *)var_s2 + 0x130)) = 0;
         }
         var_s3 += 1;
@@ -37,7 +39,7 @@ void StaffRoll_Unload(StaffRoll *roll)
     } while (var_s3 < 7U);
     if (g_StaffRollEffectPack != 0) {
         EffectSystem_RemovePack(g_StaffRollEffectPack);
-        File_Free(g_StaffRollEffectPack);
+        File_Free((void *)g_StaffRollEffectPack);
     }
     TexBank_Free(0x198);
     TexBank_Free(0x197);

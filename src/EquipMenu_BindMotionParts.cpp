@@ -1,9 +1,12 @@
 #include "game/layout.h"
+#include "game/equip_menu_funcs.h"
 
 extern "C" {
 extern int g_EquipMotionParts[6], Layout_FindPart(void *, int);
-extern void Layout_ResetParts(Layout *), Layout_BindSwapX(void *, int, int), Layout_BindSwapMatrix(void *, int, int),
-    Layout_BindSwapAlpha(void *, int, int);
+extern void Layout_ResetParts(Layout *);
+extern void Layout_BindSwapX(void *, int, int);
+extern void Layout_BindSwapMatrix(void *, int, int);
+extern void Layout_BindSwapAlpha(void *, int, int);
 
 void EquipMenu_BindMotionParts(char *s)
 {

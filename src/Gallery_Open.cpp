@@ -1,9 +1,10 @@
-#include "game/funcs.h"
 #include "game/gallery_screen.h"
+#include "game/gallery_funcs.h"
+#include "game/mem_funcs.h"
 extern "C" struct GalleryScreen *g_Gallery;
 extern "C" void Gallery_Ctor(struct GalleryScreen *);
 
-extern "C" bool Gallery_Open(void)
+bool Gallery_Open(void)
 {
     if (!g_Gallery) {
         struct GalleryScreen *r = 0;

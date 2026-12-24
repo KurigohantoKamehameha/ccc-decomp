@@ -1,4 +1,6 @@
 #include "game/vec.h"
+#include "game/segment_funcs.h"
+#include "game/vfpu_funcs.h"
 
 typedef struct Vec3A Vec3A;
 typedef struct Vec3WA Vec3WA;
@@ -12,10 +14,6 @@ static inline float ClampP(const float *v, const float *lo, const float *hi)
 #ifdef __cplusplus
 extern "C" {
 #endif
-void Vfpu_Vec3Sub(void *, const void *, const void *);
-float Vfpu_Vec3Dot(const void *, const void *);
-void Vfpu_Vec3Scale(void *, const void *, float);
-void Vfpu_Vec3Add(void *, const void *, const void *);
 
 static inline void Sub(Vec3WA *o, const Vec3WA *a, const Vec3WA *b, Vec3WA *s)
 {

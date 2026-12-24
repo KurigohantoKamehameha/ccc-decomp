@@ -1,8 +1,8 @@
 #include "game/actor.h"
+#include "game/actor_textures_funcs.h"
+#include "game/tex_bank_entry_funcs.h"
 
 extern "C" {
-void TexBankEntry_Reset(ActorTextures *);
-
 ActorTextures *ActorTextures_Ctor(ActorTextures *textures)
 {
     textures->current = -1;

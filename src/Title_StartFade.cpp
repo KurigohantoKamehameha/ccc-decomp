@@ -1,6 +1,7 @@
 #include "game/title_screen.h"
+#include "game/title_funcs.h"
 
-extern "C" void Title_StartFade(Title *title, int fadeFrom, int fadeTo, int fadeFrames)
+void Title_StartFade(Title *title, int fadeFrom, int fadeTo, int fadeFrames)
 {
     title->fadeFrom = fadeFrom;
     title->fadeTo = fadeTo;

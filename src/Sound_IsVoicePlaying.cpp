@@ -1,8 +1,8 @@
 #include "game/sound.h"
+#include "game/at3_funcs.h"
+#include "game/sound_funcs.h"
 
-extern "C" int At3_IsPlaying(int);
-
-extern "C" int Sound_IsVoicePlaying(Sound *o, int i)
+int Sound_IsVoicePlaying(Sound *o, int i)
 {
     int id;
     if (i < 0 || i >= 0x32F6)

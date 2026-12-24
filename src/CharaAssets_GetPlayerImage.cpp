@@ -1,9 +1,10 @@
-extern "C" void *g_CharaAssets;
-extern "C" int CharaAssets_GetPlayerId(void *);
+#include "game/chara_assets_funcs.h"
 
-extern "C" int CharaAssets_GetPlayerImage(void)
+extern "C" void *g_CharaAssets;
+
+int CharaAssets_GetPlayerImage(void)
 {
     if (g_CharaAssets)
-        return CharaAssets_GetPlayerId(g_CharaAssets);
+        return CharaAssets_GetPlayerId((CharacterAssets *)g_CharaAssets);
     return -1;
 }

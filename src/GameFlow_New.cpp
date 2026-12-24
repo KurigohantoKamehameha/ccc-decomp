@@ -1,7 +1,8 @@
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/game_flow_funcs.h"
+#include "game/heap_funcs.h"
+#include "game/title_state_funcs.h"
+
 extern "C" char D_08A21124[1];
-extern "C" void TitleState_Ctor(void *);
 
 inline void *operator new(unsigned, void *p)
 {
@@ -9,7 +10,7 @@ inline void *operator new(unsigned, void *p)
 }
 
 struct A {
-    A() { TitleState_Ctor(this); }
+    A() { TitleState_Ctor((int **)this); }
 
     int x[4];
 };
@@ -20,7 +21,7 @@ struct R {
     R(A *q) : p(q) {}
 };
 
-extern "C" void *GameFlow_New(void)
+void *GameFlow_New(void)
 {
     A *z = 0;
     R r(z);

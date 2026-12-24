@@ -1,6 +1,13 @@
 #include "game/battle.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
+#include "game/battle_hud_funcs.h"
+#include "game/hud_help_funcs.h"
+#include "game/selection_parts.h"
+#include "game/digits_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/text_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 union LocalColor {
     struct {
@@ -51,20 +58,11 @@ extern struct Nn {
 } g_BattleHelpValue;
 
 extern int g_BattleHelpMode, g_BattleHelpImage, g_BattleHelpSide, g_LayoutHidden;
-void *TexBank_GetImage(int);
-int BattleHud_GetHelpKind(void);
-void Digits_Split5(int, int *);
-int BattleHud_DrawSprite(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
 void Layout_ClearFlags(Layout *, int);
 void Layout_SetFlags(Layout *, int);
 void Layout_PlayMotion(Layout *, int, int, int);
 bool Layout_IsMotionStop(Layout *);
-void HudHelp_Clear(Msg *);
-int Layout_FindPart(Layout *, const char *);
 void Layout_GetPartPos(Layout *, int, Pos2 *);
-int Text_Measure(const char *, int, int);
-void Text_DrawFormatted(
-    float, float, float, float, int, int, int, int, int, int, const char *, int, int, int, int, int, int, int, int);
 void Layout_ShowPartNamed(Layout *, const char *, bool);
 }
 
@@ -73,7 +71,7 @@ inline int Digits(int n)
     return n >= 10000 ? 5 : n >= 1000 ? 4 : n >= 100 ? 3 : n >= 10 ? 2 : 1;
 }
 
-extern "C" void BattleHud_DrawHelp(void)
+void BattleHud_DrawHelp(void)
 {
     Battle *b = 0;
     b = Battle_Get();
@@ -151,12 +149,12 @@ extern "C" void BattleHud_DrawHelp(void)
             s->msg.frame++;
         break;
     case 2:
-        HudHelp_Clear(&s->msg);
+        HudHelp_Clear((HudHelp *)&s->msg);
         Layout_SetFlags(l480, g_LayoutHidden);
         break;
     }
     if (s->msg.frame >= 0 && s->msg.fC != 2) {
-        int part = Layout_FindPart(l480, s->msg.side == 0 ? s_skl_font_pc : s_skl_font_enm);
+        int part = Layout_FindPart(l480, (int)(s->msg.side == 0 ? s_skl_font_pc : s_skl_font_enm));
         Pos2 p(0.0f, 0.0f);
         Layout_GetPartPos(l480, part, &p);
         if (s->msg.side == 1) {
@@ -165,19 +163,17 @@ extern "C" void BattleHud_DrawHelp(void)
             p.x += 15.0f;
         }
         LocalColor t = Layout_GetPartColor(l480, part);
-        Text_DrawFormatted(
-            p.x, p.y, 1.0f, 1.0f, 15, 15, 4, 2, -1, 0x63, g_BattleHelpText, 16, t.v, 0, 0x200000, 0, 14, 0, 0);
+        Text_DrawFormatted(p.x, p.y, 15, 15, 4, 2, -1, 0x63, g_BattleHelpText, 16, t.v, 1.0f, 1.0f, 0, 0x200000, 0, 14, 0, 0);
     }
     Layout_ShowPartNamed(l60, nm, false);
     if (g_BattleHelpMode & 2) {
-        int part = Layout_FindPart(l60, s_help_font);
+        int part = Layout_FindPart(l60, (int)s_help_font);
         LocalColor t = Layout_GetPartColor(l60, part);
         int cv = t.v;
         Pos2 p(0.0f, 0.0f);
         Layout_GetPartPos(l60, part, &p);
         p.y += 8.0f;
-        Text_DrawFormatted(
-            p.x, p.y, 1.0f, 1.0f, 15, 15, 4, 2, -1, 0x63, g_BattleHelpText, 16, cv, 0, 0x200000, 0, 14, 0, 0);
+        Text_DrawFormatted(p.x, p.y, 15, 15, 4, 2, -1, 0x63, g_BattleHelpText, 16, cv, 1.0f, 1.0f, 0, 0x200000, 0, 14, 0, 0);
         Layout_ShowPartNamed(l60, nm, true);
     }
 }

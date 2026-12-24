@@ -1,4 +1,5 @@
-struct MethodPtr;
+#include "game/progress_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

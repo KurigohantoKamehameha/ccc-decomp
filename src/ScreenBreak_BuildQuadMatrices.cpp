@@ -1,21 +1,19 @@
 #include "game/screen_break.h"
 #include "game/vec.h"
+#include "game/mat4_funcs.h"
+#include "game/screen_break_funcs.h"
+#include "game/libc_funcs.h"
 
 extern ScreenBreak g_ScreenBreak;
 extern Vec3 D_08A2B430[4];
 extern "C" {
-void *memcpy(void *, const void *, unsigned int);
 Mat44A *Vfpu_Mat4Identity(Mat44A *);
 Mat44A *Vfpu_Mat4Mul(Mat44A *, const Mat44A *, const Mat44A *);
-Mat44A *Mat4_ScaleRow0(Mat44A *, const Mat44A *, float);
-Mat44A *Mat4_ScaleRow1(Mat44A *, const Mat44A *, float);
-Mat44A *Mat4_ScaleRow2(Mat44A *, const Mat44A *, float);
-Mat44A *Mat4_RotateYXZ(Mat44A *, const Mat44A *, float, float, float);
 Vec4A *Vfpu_Vec4Set(Vec4A *, float, float, float, float);
 Mat44A *Vfpu_Mat4Translate(Mat44A *, const Mat44A *, const Vec4A *);
 }
 
-extern "C" void ScreenBreak_BuildQuadMatrices(int arg0)
+void ScreenBreak_BuildQuadMatrices(int arg0)
 {
     Vec4A center;
     Vec3 pts[4];
@@ -29,12 +27,12 @@ extern "C" void ScreenBreak_BuildQuadMatrices(int arg0)
                 (g_ScreenBreak.work->alpha[i] & 0xFF) << 24 | (g_ScreenBreak.work->blue[i] & 0xFF) << 16 |
                 (g_ScreenBreak.work->green[i] & 0xFF) << 8 | (g_ScreenBreak.work->red[i] & 0xFF);
         Mat4_ScaleRow0(
-            &g_ScreenBreak.work->matrices[i], &g_ScreenBreak.work->matrices[i], g_ScreenBreak.work->scale[i].x);
+            (Mat4 *)&g_ScreenBreak.work->matrices[i], &g_ScreenBreak.work->matrices[i], g_ScreenBreak.work->scale[i].x);
         Mat4_ScaleRow1(
-            &g_ScreenBreak.work->matrices[i], &g_ScreenBreak.work->matrices[i], g_ScreenBreak.work->scale[i].y);
+            (Mat4 *)&g_ScreenBreak.work->matrices[i], &g_ScreenBreak.work->matrices[i], g_ScreenBreak.work->scale[i].y);
         Mat4_ScaleRow2(
-            &g_ScreenBreak.work->matrices[i], &g_ScreenBreak.work->matrices[i], g_ScreenBreak.work->scale[i].z);
-        Mat4_RotateYXZ(&g_ScreenBreak.work->matrices[i], &g_ScreenBreak.work->matrices[i],
+            (Mat4 *)&g_ScreenBreak.work->matrices[i], &g_ScreenBreak.work->matrices[i], g_ScreenBreak.work->scale[i].z);
+        Mat4_RotateYXZ((Mat4 *)&g_ScreenBreak.work->matrices[i], (Mat4 *)&g_ScreenBreak.work->matrices[i],
             g_ScreenBreak.work->rotation[i].x, g_ScreenBreak.work->rotation[i].y, g_ScreenBreak.work->rotation[i].z);
         Vfpu_Vec4Set(&center, g_ScreenBreak.work->position[i].x, g_ScreenBreak.work->position[i].y,
             g_ScreenBreak.work->position[i].z, 0.0f);

@@ -1,6 +1,7 @@
 #include "game/unit_events.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" int BattleUnit_TakeSkillHit(BattleUnit *unit)
+int BattleUnit_TakeSkillHit(BattleUnit *unit)
 {
     if (unit->messages.size()) {
         List<UnitMessage>::iterator it, old;

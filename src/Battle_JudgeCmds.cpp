@@ -1,12 +1,12 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
+#include "game/battle_cmd_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/flag_funcs.h"
 extern "C" {
 struct Fl {
     int w[3];
 };
-
-void Flag_Split(int, int *, int *);
-int BattleCmd_IsSkill(int);
 
 inline bool Bt(const int (*f)[3], int i, int n)
 {

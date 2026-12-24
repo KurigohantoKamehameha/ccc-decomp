@@ -1,3 +1,5 @@
+#include "game/char_table_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

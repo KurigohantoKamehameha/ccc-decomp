@@ -1,4 +1,5 @@
 #include "game/types.h"
+#include "game/battle_hud_funcs.h"
 
 extern "C" {
 typedef union PackedColor

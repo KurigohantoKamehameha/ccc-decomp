@@ -1,7 +1,7 @@
-#include "game/funcs.h"
-extern "C" int Area_GetSaveIndex(void *);
+#include "game/area_funcs.h"
+#include "game/flag_funcs.h"
 
-extern "C" void Flag_SetJinakoDoorInArea(void *a, int b, int enabled)
+void Flag_SetJinakoDoorInArea(void *a, int b, int enabled)
 {
-    Flag_Set(Area_GetSaveIndex(a) + b + 0x115D, enabled);
+    Flag_Set(Area_GetSaveIndex((int)a) + b + 0x115D, enabled);
 }

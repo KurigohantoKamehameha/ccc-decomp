@@ -1,6 +1,7 @@
 #include "game/unit_events.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" void BattleUnit_QueueFreeze(BattleUnit *owner, int index, int count, int extra)
+void BattleUnit_QueueFreeze(BattleUnit *owner, int index, int count, int extra)
 {
     if (index < 0 || count <= 0) {
         return;

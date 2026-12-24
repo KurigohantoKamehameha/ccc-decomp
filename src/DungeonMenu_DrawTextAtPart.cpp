@@ -1,5 +1,6 @@
-struct DungeonMenu;
-struct Mob;
+#include "game/dungeon_menu_funcs.h"
+#include "game/text_funcs.h"
+
 struct Entry {
     char pad0[0x10];
     int layer;
@@ -22,10 +23,7 @@ struct Owner {
     Table *table;
 };
 
-extern "C" void Text_Draw(
-    float, float, int, int, const char *, int, unsigned int, float, float, int, unsigned int, int, int, int, int);
-
-extern "C" void DungeonMenu_DrawTextAtPart(DungeonMenu *dungeonMenu, Mob *mob, int a, int index, float x, float y, const char *text, int rgb, int align)
+void DungeonMenu_DrawTextAtPart(DungeonMenu *dungeonMenu, Mob *mob, int a, int index, float x, float y, const char *text, int rgb, int align)
 {
     void *self = (void *)dungeonMenu;
     Owner *owner = (Owner *)mob;

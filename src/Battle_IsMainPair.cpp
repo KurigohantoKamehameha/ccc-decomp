@@ -1,4 +1,5 @@
 #include "game/battle.h"
+#include "game/battle_funcs.h"
 
 static inline int IsFoeKind(int kind)
 {
@@ -16,7 +17,7 @@ static inline int IsPlayerKind(int kind)
     return 0;
 }
 
-extern "C" int Battle_IsMainPair(Battle *battle)
+int Battle_IsMainPair(Battle *battle)
 {
     if (battle->outcome != 0) {
         return 0;

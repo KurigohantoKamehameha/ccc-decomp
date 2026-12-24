@@ -1,4 +1,5 @@
 #include "game/battle_unit.h"
+#include "game/battle_unit_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {

@@ -1,7 +1,5 @@
 #include "game/battle_movement.h"
-
-extern "C" void *Mem_New(unsigned int);
-extern "C" void Mem_Free(void *);
+#include "game/mem_funcs.h"
 
 inline void *operator new(unsigned, void *p)
 {

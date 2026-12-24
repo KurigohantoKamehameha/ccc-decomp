@@ -1,5 +1,7 @@
 #include "game/choice.h"
 #include "game/mob_layout.h"
+#include "game/choice_funcs.h"
+#include "game/mob_funcs.h"
 
 union Color {
     int v;
@@ -25,16 +27,15 @@ struct Lay {
 };
 
 extern "C" {
-int Mob_FindPart(MobLayout *, const char *);
 extern const char *D_08A2956C[6];
 void Text_DrawFormatted(
     float, float, float, float, int, int, int, int, int, int, char *, int, unsigned int, int, int, int, int, int, int);
 }
 
-extern "C" void Choice_Draw(Choice *s, int i)
+void Choice_Draw(Choice *s, int i)
 {
     if (i >= 0 && (unsigned int)i < 6) {
-        int n = Mob_FindPart(((Lay *)s->mob)->mob, D_08A2956C[i]);
+        int n = Mob_FindPart((Script *)(((Lay *)s->mob)->mob), D_08A2956C[i]);
         if (n >= 0) {
             Part *p = &((Part *)((Lay *)s->mob)->mob->parts)[n];
             float x = p->x, y = p->y;

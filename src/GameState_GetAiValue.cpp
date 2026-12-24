@@ -1,6 +1,7 @@
 #include "game/save.h"
+#include "game/game_state_funcs.h"
 
-extern "C" int GameState_GetAiValue(void)
+int GameState_GetAiValue(void)
 {
     return g_GameState.aiValue;
 }

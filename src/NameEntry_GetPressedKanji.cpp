@@ -1,9 +1,9 @@
 #include "game/pad.h"
 #include "game/name_entry.h"
+#include "game/char_table_funcs.h"
+#include "game/name_entry_funcs.h"
 
 extern "C" {
-extern int CharTable_Get(void *table, char **character, unsigned int listIndex, unsigned int characterIndex);
-
 char *NameEntry_GetPressedKanji(NameEntry *menu)
 {
     if (menu->tableMode != 3) {
@@ -28,7 +28,7 @@ char *NameEntry_GetPressedKanji(NameEntry *menu)
     }
 
     char *character = 0;
-    CharTable_Get(menu->kanjiTable, &character, listIndex, index);
+    CharTable_Get((int)menu->kanjiTable, &character, listIndex, index);
     return character;
 }
 }

@@ -1,5 +1,8 @@
 #include "game/layout.h"
 #include "game/name_entry.h"
+#include "game/name_entry_funcs.h"
+#include "game/se_funcs.h"
+#include "game/layout_funcs.h"
 extern "C" {
 struct Pad2 {
     char p[0x14];
@@ -12,11 +15,6 @@ extern Pad2 g_Pad;
 
 int MenuInput_IsCrossPressed(bool);
 int MenuInput_IsCirclePressed(int);
-int Se_Play(int);
-int NameEntry_HasFamilyName(NameEntry *);
-int NameEntry_HasGivenName(NameEntry *);
-int NameEntry_HasNick(NameEntry *);
-void Layout_PlayMotion(Layout *, int, int, int);
 
 int NameEntry_UpdateButtons(NameEntry *entry, int locked, int se)
 {

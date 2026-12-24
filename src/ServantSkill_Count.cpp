@@ -1,6 +1,8 @@
 #include "game/skill_set.h"
+#include "game/chara_param_funcs.h"
+#include "game/servant_skill_funcs.h"
 
-extern "C" int ServantSkill_Count(unsigned char variant, unsigned char includeSpecial)
+int ServantSkill_Count(unsigned char variant, unsigned char includeSpecial)
 {
     int count = 0;
     int character = g_Save.servantId;

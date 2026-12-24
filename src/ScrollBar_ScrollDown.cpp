@@ -1,7 +1,7 @@
 #include "game/scroll_bar.h"
+#include "game/scroll_bar_funcs.h"
 
 extern "C" {
-
 void ScrollBar_ScrollDown(ScrollBar *bar, int arg1)
 {
     float temp_f12;

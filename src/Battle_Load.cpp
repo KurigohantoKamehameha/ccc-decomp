@@ -3,6 +3,14 @@
 #include "game/vec.h"
 #include "game/actor.h"
 #include "game/game_flags.h"
+#include "game/skill_data_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/effect_system_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/field_map_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/battle_effect_funcs.h"
 
 struct BattleView : Battle {
     bool Has(int m) const { return (flags & m) != 0; }
@@ -20,38 +28,12 @@ struct Gs {
 
 extern "C" {
 extern Gs g_GameState;
-void BattleEffect_SetFieldSlot(int);
-void BattleEffect_SetBaseFieldSlot(int);
-H *BattleEffect_GetField(int);
-void FieldMap_Load(H *, int, bool, bool);
-void *Mem_New(int);
-void BattleUnit_Ctor(void *, int);
-void BattleUnit_Load(BattleUnit *, int, int, int, int, int, int);
-void BattleEffect_SetHouguFieldIds(int *, int);
-void Battle_LoadStub(BattleView *);
-void Battle_GetUnitPositions(BattleView *, int, Vec3WA *);
-void BattleUnit_Update(BattleUnit *);
-void BattleUnit_SetFoe(BattleUnit *, int);
-void BattleUnit_SetMaster(BattleUnit *, int);
-void BattleUnit_SetServant(BattleUnit *, int);
 void Chara_FillMp(Actor *, int, int);
 int Chara_GetExtraSkill(Actor *, int, int);
-int SkillData_Get0E(int);
-int SkillData_Get12(int);
-int SkillData_Get10(int);
-void BattleUnit_TryAddEffect(BattleUnit *, int, int, int, int, int, int, int, int);
-void Battle_ResetCmds(BattleView *);
-void Battle_StartBgm(BattleView *);
-int Flag_Get(int);
-void Flag_Set(int, int);
-int EffectSystem_Create(int, int);
-int Battle_GetVsType(BattleView *);
 int Chara_GetMaxHp(Actor *);
 int Chara_GetMaxMp(Actor *);
 void Chara_SetHp(Actor *, int);
 void Chara_SetMp(Actor *, int);
-void BattleUnit_StartAction(BattleUnit *, int);
-void BattleUnit_UpdateScript(BattleUnit *);
 }
 
 struct Un : BattleUnit {
@@ -78,14 +60,14 @@ inline void Heal(Actor *a)
     Chara_SetMp(a, Chara_GetMaxMp(a));
 }
 
-extern "C" int Battle_Load(BattleView *view)
+int Battle_Load(BattleView *view)
 {
     int res = 0;
     g_GameState.flags |= GAME_DUNGEON;
     bool q = view->Has(0x10), p = (view->flags & 8) != 0;
     BattleEffect_SetFieldSlot(0);
     BattleEffect_SetBaseFieldSlot(0);
-    H *h = BattleEffect_GetField(0);
+    H *h = (H *)BattleEffect_GetField(0);
     if (h)
         FieldMap_Load(h, view->battleArea, q, p);
     unsigned char ok[4];
@@ -116,10 +98,10 @@ extern "C" int Battle_Load(BattleView *view)
         } else
             view->units.u[i] = 0;
     }
-    BattleEffect_SetHouguFieldIds(snd, n);
+    BattleEffect_SetHouguFieldIds((int)snd, n);
     Battle_LoadStub(view);
-    Battle_GetUnitPositions(view, 3, pos);
-    H *h2 = BattleEffect_GetField(0);
+    Battle_GetUnitPositions(view, 3, (UnitPosition *)pos);
+    H *h2 = (H *)BattleEffect_GetField(0);
     for (int i = 0; i < 4; i++) {
         int has = view->units.At(i) != 0;
         if (has) {
@@ -203,7 +185,7 @@ extern "C" int Battle_Load(BattleView *view)
     if (Flag_Get(0x14BA))
         view->flags |= 0x1000;
     if (g_Battle->flags & 0x100000)
-        view->effect = EffectSystem_Create(0x22C300B, 1);
+        view->effect = (int)EffectSystem_Create(0x22C300B, 1);
     if (view->flags & 0x200)
         BattleUnit_TryAddEffect(view->units.At(1), 9, 0xFF, 0, 1, 1, 0, 0, 0);
     if (view->flags & 0x4000)

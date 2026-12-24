@@ -1,7 +1,7 @@
-#include "game/funcs.h"
 #include "game/sg.h"
+#include "game/flag_funcs.h"
+#include "game/sg_funcs.h"
 extern "C" {
-
 typedef struct Entry {
     int flag;
     char pad[60];

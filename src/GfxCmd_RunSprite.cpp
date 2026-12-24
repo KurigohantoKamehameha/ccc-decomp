@@ -1,5 +1,8 @@
 #include "game/tex_ref.h"
 #include "game/gfx_cmds.h"
+#include "game/gfx_cmd_funcs.h"
+#include "game/gfx_funcs.h"
+#include "game/psp_funcs.h"
 
 extern "C" {
 typedef struct Vtx
@@ -11,17 +14,10 @@ typedef struct Vtx
     float z;
 } Vtx;
 
-extern void *sceGuGetMemory(int);
-extern TexRef *Gfx_UseTexture(int);
-extern void Gfx_BindTexture(TexRef *, int, int);
-extern void Gfx_RotatePoint(float *, float *, float);
-extern void sceGuColor(int);
-extern void sceGuDrawArray(int, int, int, void *, void *);
-
 int GfxCmd_RunSprite(GfxSpriteCmd *gfxSpriteCmd)
 {
     Vtx *v = (Vtx *)sceGuGetMemory(0x40);
-    TexRef *tex = Gfx_UseTexture(gfxSpriteCmd->texture);
+    TexRef *tex = (TexRef *)Gfx_UseTexture(gfxSpriteCmd->texture);
     float w, h;
     if (!tex) {
         return 1;
@@ -117,7 +113,7 @@ int GfxCmd_RunSprite(GfxSpriteCmd *gfxSpriteCmd)
     }
     }
     sceGuColor(gfxSpriteCmd->color);
-    sceGuDrawArray(4, 0x800182, 4, 0, v);
+    sceGuDrawArray(4, (void *)0x800182, 4, 0, v);
     return 1;
 }
 }

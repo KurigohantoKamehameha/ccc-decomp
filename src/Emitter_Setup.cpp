@@ -1,6 +1,13 @@
 #include "game/vec.h"
 #include "game/effect.h"
 #include "game/emitter_entry.h"
+#include "game/emitter_shape_anim_funcs.h"
+#include "game/emitter_rate_anim_funcs.h"
+#include "game/shape_keys_funcs.h"
+#include "game/uv_keys_funcs.h"
+#include "game/emitter_pos_anim_funcs.h"
+#include "game/emitter_dir_anim_funcs.h"
+#include "game/texture_keys_funcs.h"
 
 extern "C" {
 typedef struct Em {
@@ -36,15 +43,7 @@ typedef struct O {
 } O;
 
 Effect *EffectContext_GetEffect(void);
-int TextureKeys_GetUvOffset(char *);
-int TextureKeys_GetUvOffset2(char *);
-int UvKeys_GetWrap(char *);
-int ShapeKeys_GetRotationOrder(char *);
 unsigned PositionKeys_GetAttachKind(char *);
-void EmitterPosAnim_Init(void *, char *);
-void EmitterShapeAnim_Init(void *, char *);
-void EmitterDirAnim_Init(void *, char *);
-void EmitterRateAnim_Init(void *, char *);
 float sqrtf(float);
 
 static __inline char *Off(char *b, int o)
@@ -116,10 +115,10 @@ int Emitter_Setup(O *o, char *base, EmitterEntry *r, short id, unsigned char c, 
                 }
             }
             o->rotationOrder = ShapeKeys_GetRotationOrder(o->shapeKeys);
-            EmitterPosAnim_Init(o->positionAnim, o->positionKeys);
-            EmitterShapeAnim_Init(o->shapeAnim, o->shapeKeys);
-            EmitterDirAnim_Init(o->directionAnim, o->directionKeys);
-            EmitterRateAnim_Init(o->rateAnim, o->rateKeys);
+            EmitterPosAnim_Init((PosKeyAnim *)o->positionAnim, (int)o->positionKeys);
+            EmitterShapeAnim_Init((ShapeKeyAnim *)o->shapeAnim, (int)o->shapeKeys);
+            EmitterDirAnim_Init((DirKeyAnim *)o->directionAnim, (int)o->directionKeys);
+            EmitterRateAnim_Init((RateKeyAnim *)o->rateAnim, (int)o->rateKeys);
             o->depthFade = (Vec4 *)(r->depthFadeOffset ? base + r->depthFadeOffset : 0);
             if (o->depthFade && o->kind != 6) {
                 o->fadeInStart = o->depthFade->x;

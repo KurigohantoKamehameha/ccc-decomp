@@ -1,9 +1,9 @@
-#include "game/funcs.h"
 #include "game/scenes.h"
+#include "game/demo_scene_funcs.h"
+#include "game/mem_funcs.h"
 extern "C" struct DemoScene *g_DemoScene;
-extern "C" void DemoScene_Ctor(struct DemoScene *);
 
-extern "C" bool DemoScene_Create(void)
+bool DemoScene_Create(void)
 {
     if (!g_DemoScene) {
         struct DemoScene *r = 0;

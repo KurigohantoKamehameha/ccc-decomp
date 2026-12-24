@@ -1,5 +1,7 @@
-#include "game/funcs.h"
 #include "game/script.h"
+#include "game/render_task_funcs.h"
+#include "game/script_funcs.h"
+#include "game/script_op_funcs.h"
 
 extern "C" {
 typedef struct Cell
@@ -13,8 +15,6 @@ typedef struct Grid
     char pad[0x150];
     Cell c[1][20];
 } Grid;
-
-void RenderTask_StartWave(Script *s, int a, int b, int c, int d, int e, int f, int mode);
 
 int *ScriptOp_25(Script *s)
 {

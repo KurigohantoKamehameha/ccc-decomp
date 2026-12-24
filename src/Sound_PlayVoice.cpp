@@ -1,4 +1,6 @@
 #include "game/sound.h"
+#include "game/at3_funcs.h"
+#include "game/sound_funcs.h"
 
 struct Entry {
     const char *name;
@@ -42,14 +44,9 @@ extern unsigned char g_SoundChannelStarted[1];
 extern int g_NextVoiceIds[1];
 extern struct Chan g_NextStreams[1];
 extern struct SoundFade g_NextFades[1];
-int At3_IsValidChannel(int);
-int Sound_IsStreamPlaying(struct SoundView *, int);
-int Sound_PlayAt3(struct Chan *);
-void At3_SetVolume(int, int);
-void Sound_StopAt3(int);
 }
 
-extern "C" int Sound_PlayVoice(SoundView *s, int id, int ch, unsigned char resume, int fade, int vol)
+int Sound_PlayVoice(SoundView *s, int id, int ch, unsigned char resume, int fade, int vol)
 {
     if (id < 0 || id >= 0x32F6)
         return 0x270F;
@@ -84,10 +81,10 @@ extern "C" int Sound_PlayVoice(SoundView *s, int id, int ch, unsigned char resum
     } else {
         f.mode = 2;
     }
-    if (!Sound_IsStreamPlaying(s, ch)) {
+    if (!Sound_IsStreamPlaying((Sound *)s, ch)) {
         s->ch[ch] = c;
         s->fade[ch] = f;
-        if (Sound_PlayAt3(&s->ch[ch]) < 0)
+        if (Sound_PlayAt3((Atrac *)&s->ch[ch]) < 0)
             goto fail;
         s->ids[id] = ch;
         if (s->fade[ch].mode == 0)

@@ -1,6 +1,9 @@
 #include "game/battle.h"
 #include "game/vec.h"
 #include "game/vec_copy.h"
+#include "game/model_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/chara_funcs.h"
 
 struct __attribute__((aligned(16))) M4 {
     Vec4 x, y, z, w;
@@ -26,9 +29,6 @@ struct BattleUnitView : BattleUnit {
 
 extern "C" {
 extern const M4 g_IdentityMatrix;
-int rand(void);
-int Chara_GetKind(void *);
-void Model_GetWorldMatrixById(void *, int, M4 *);
 void Vec3_NormalizeXZ(const Pos3W *, Pos3W *);
 float Vec3_GetYaw(const Pos3W *);
 M4 *sceVfpuMatrix4RotY(M4 *, const M4 *, float);
@@ -181,7 +181,7 @@ inline void Rp(Pos3W *o, const Pos3W &a, const Pos3W &ax, float g)
 
 inline void Bone(BattleUnitView *u, int b, M4 *m)
 {
-    Model_GetWorldMatrixById(((char *)u->actor) + 0x3F0, b, m);
+    Model_GetWorldMatrixById((Model *)(((char *)u->actor) + 0x3F0), b, m);
 }
 
 inline void Mh2(Pos3W &o, const Pos3W &a, float k)
@@ -207,7 +207,7 @@ extern "C" M4 BattleUnit_GetEffectMatrix(BattleUnitView *unit, int kind, Pos3W *
         fl = 1;
         break;
     case 1:
-        if (Chara_GetKind(((char *)unit->actor)) != 2)
+        if (Chara_GetKind(unit->actor) != 2)
             Bone(unit, 4, &m);
         else
             Bone(unit, 0x385, &m);
@@ -233,7 +233,7 @@ extern "C" M4 BattleUnit_GetEffectMatrix(BattleUnitView *unit, int kind, Pos3W *
             Vec3_NormalizeXZ(&d, &e);
             out->y = Vec3_GetYaw(&e);
         }
-        if (Chara_GetKind(((char *)unit->actor)) != 2)
+        if (Chara_GetKind(unit->actor) != 2)
             Bone(unit, 2, &m);
         else
             Bone(unit, 0x384, &m);
@@ -304,7 +304,7 @@ extern "C" M4 BattleUnit_GetEffectMatrix(BattleUnitView *unit, int kind, Pos3W *
             Vec3_NormalizeXZ(dp, &e);
             out->y = Vec3_GetYaw(&e);
         }
-        if (Chara_GetKind(((char *)unit->actor)) != 2)
+        if (Chara_GetKind(unit->actor) != 2)
             Bone(unit, 2, &m);
         else
             Bone(unit, 0x384, &m);
@@ -323,14 +323,14 @@ extern "C" M4 BattleUnit_GetEffectMatrix(BattleUnitView *unit, int kind, Pos3W *
         break;
     }
     case 8: {
-        if (Chara_GetKind(((char *)unit->actor)) != 2)
+        if (Chara_GetKind(unit->actor) != 2)
             Bone(unit, 2, &m);
         else
             Bone(unit, 0x384, &m);
         Pos3W c, f, q;
         M4 m2 = g_IdentityMatrix;
         BattleUnitView *o = (BattleUnitView *)unit->foe;
-        if (Chara_GetKind(((char *)o->actor)) != 2)
+        if (Chara_GetKind(o->actor) != 2)
             Bone((BattleUnitView *)unit->foe, 2, &m2);
         else
             Bone((BattleUnitView *)unit->foe, 0x384, &m2);
@@ -504,7 +504,7 @@ extern "C" M4 BattleUnit_GetEffectMatrix(BattleUnitView *unit, int kind, Pos3W *
         Pos3W t, n, d;
         Bone(unit, 0, &m);
         Zx(d, m);
-        Model_GetWorldMatrixById(unit->Md(), Bn(kind - 0x1A), &m);
+        Model_GetWorldMatrixById((Model *)unit->Md(), Bn(kind - 0x1A), &m);
         fl = 1;
         Pos3W p(m.w.x, m.w.y, m.w.z);
         Vec3_NormalizeXZ(&d, &n);
@@ -523,7 +523,7 @@ extern "C" M4 BattleUnit_GetEffectMatrix(BattleUnitView *unit, int kind, Pos3W *
             Vec3_NormalizeXZ(dp, &e);
             out->y = Vec3_GetYaw(&e);
         }
-        if (Chara_GetKind(((char *)unit->actor)) != 2)
+        if (Chara_GetKind(unit->actor) != 2)
             Bone(unit, 2, &m);
         else
             Bone(unit, 0x384, &m);

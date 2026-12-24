@@ -1,7 +1,8 @@
 #include "game/color_anim.h"
 #include "game/anim_timing.h"
+#include "game/color_anim_funcs.h"
 
-extern "C" float ColorAnim_GetLength(ColorAnim *colorAnim)
+float ColorAnim_GetLength(ColorAnim *colorAnim)
 {
     AnimTiming *k = ((AnimTiming *)colorAnim->data);
     if (!k)

@@ -1,4 +1,6 @@
-extern "C" int SeVoice_FindFirstBit(unsigned int m)
+#include "game/se_voice_funcs.h"
+
+int SeVoice_FindFirstBit(unsigned int m)
 {
     int i;
     for (i = 0; i < 32; i++) {

@@ -1,3 +1,5 @@
+#include "game/use_scope_funcs.h"
+
 extern "C" {
 unsigned int UseScope_Matches(int param_1, int param_2)
 {

@@ -1,10 +1,11 @@
+#include "game/libc_funcs.h"
+#include "game/sg_line_funcs.h"
+
 struct S1 {
     int f0;
 };
 
-extern "C" int memset(void *, int, int);
-
-extern "C" void SgLine_Clear(void *p0Arg)
+void SgLine_Clear(void *p0Arg)
 {
     S1 *p0 = (S1 *)p0Arg;
     p0->f0 = -1;

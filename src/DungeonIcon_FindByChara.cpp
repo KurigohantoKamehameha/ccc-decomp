@@ -1,3 +1,5 @@
+#include "game/dungeon_icon_funcs.h"
+
 struct E {
     int f0, id;
     int value;
@@ -6,7 +8,7 @@ struct E {
 
 extern "C" E g_DungeonIcons[36], g_DungeonIconsEx[4];
 
-extern "C" int DungeonIcon_FindByChara(int id, bool alt)
+int DungeonIcon_FindByChara(int id, bool alt)
 {
     if (alt) {
         for (unsigned int i = 0; i < 4; i++) {

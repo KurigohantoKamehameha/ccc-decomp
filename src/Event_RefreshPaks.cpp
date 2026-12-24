@@ -1,10 +1,10 @@
 #include "game/event.h"
+#include "game/event_funcs.h"
+#include "game/event_res_funcs.h"
 
-extern "C" int EventRes_RefreshCharaPaks(int);
-
-extern "C" int Event_RefreshPaks(Event *p0, int arg1)
+int Event_RefreshPaks(Event *p0, int arg1)
 {
-    int r0 = EventRes_RefreshCharaPaks(((int)p0->res));
+    int r0 = EventRes_RefreshCharaPaks(p0->res, arg1);
     if (r0 == 0) {
         return r0;
     }

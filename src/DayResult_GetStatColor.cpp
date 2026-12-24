@@ -1,5 +1,5 @@
-#include "game/funcs.h"
-struct DayResult;
+#include "game/day_result_funcs.h"
+#include "game/var_funcs.h"
 
 extern "C" {
 unsigned int DayResult_GetStatColor(DayResult *dayResult, int p1)

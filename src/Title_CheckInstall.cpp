@@ -1,6 +1,15 @@
 extern "C" {
 #include "game/pad.h"
 #include "game/title_screen.h"
+#include "game/system_dialog_funcs.h"
+#include "game/install_entry_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/dialog_funcs.h"
+#include "game/title_funcs.h"
+#include "game/install_funcs.h"
+#include "game/se_funcs.h"
+#include "game/save_dialog_task_funcs.h"
 
 struct Dlg {
     char p[0x48];
@@ -15,22 +24,12 @@ extern Dlg *g_SystemDialog;
 extern void *g_Sound;
 extern int g_TitleGameId, g_TitleUserIdKey, g_TitleGameName, D_08A2970C, D_08A29710;
 extern char s_GAME_DNS[1];
-int Mob_Play(Mob *, int, int, int);
-int Se_Play(int);
-void InstallEntry_Ctor(Buf *, void *, int);
-void InstallEntry_Dtor(Buf *, int);
 int InstallTask_Create(int, int, int, int, int, int, int, unsigned short);
 void *InstallTask_Get(void);
 void InstallTask_Start(void *);
 int InstallTask_IsInstalled(void *);
 int InstallTask_GetResult(void *);
-void Sound_StopVoiceById(void *, int, int);
-void SaveDialogTask_Request(void *, int);
-int SystemDialog_IsBusy(Dlg *);
 void InstallTask_Destroy(void);
-int Install_SetMessage(int, unsigned char);
-int Dialog_GetError(void);
-void Sound_PlayVoice(void *, int, int, int, int, int);
 
 inline bool Hit(int i)
 {
@@ -63,11 +62,11 @@ void Title_CheckInstall(Title *title)
             if (p)
                 InstallTask_Start(p);
             self->installState = 11;
-            Sound_StopVoiceById(g_Sound, 0, 30);
+            Sound_StopVoiceById((int)g_Sound, 0, 30);
             Se_Play(3);
             InstallEntry_Dtor(&b, 2);
         } else if (Hit(11)) {
-            SaveDialogTask_Request(g_SystemDialog->saveDialog, 2);
+            SaveDialogTask_Request((SaveDialogTask *)g_SystemDialog->saveDialog, 2);
             Se_Play(3);
             self->installState = 80;
         }
@@ -101,12 +100,12 @@ void Title_CheckInstall(Title *title)
     case 40: {
         Mob_Play(self->mob, -1, 13, 0);
         int z = 0;
-        Sound_PlayVoice(g_Sound, 0, 0, z, 0, 0x7F);
+        Sound_PlayVoice((SoundView *)g_Sound, 0, 0, z, 0, 0x7F);
         self->installState = 50;
         break;
     }
     case 80:
-        if (!SystemDialog_IsBusy(g_SystemDialog))
+        if (!SystemDialog_IsBusy((SystemDialog *)g_SystemDialog))
             self->installState = 10;
         break;
     case 50:

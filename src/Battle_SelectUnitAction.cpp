@@ -1,4 +1,5 @@
 #include "game/battle.h"
+#include "game/battle_funcs.h"
 
 struct Side2 {
     int cmd[6];
@@ -21,10 +22,6 @@ struct Bat {
 };
 
 extern "C" {
-void Battle_SetChain(Battle *, int);
-void Battle_IncChain(Battle *);
-int Battle_GetUnitActionForCmd(Battle *, int, int, int);
-
 struct Unit2 {
     char p[0x1140];
     unsigned int flags;

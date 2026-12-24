@@ -5,8 +5,9 @@ namespace {
 }
 
 #include "game/battle.h"
+#include "game/battle_funcs.h"
 
-extern "C" void Battle_RollExtraSkills(Battle *battle, int threshold)
+void Battle_RollExtraSkills(Battle *battle, int threshold)
 {
     battle->extraSkillFlags = 0;
     Rng random;

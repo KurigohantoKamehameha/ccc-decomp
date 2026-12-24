@@ -1,4 +1,5 @@
-struct MethodPtr;
+#include "game/info_matrix_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

@@ -1,7 +1,8 @@
 #include "game/funcs.h"
 #include "game/field_dialog.h"
+#include "game/field_dialog_funcs.h"
 
-extern "C" void FieldDialog_Draw(FieldDialog *fieldDialog)
+void FieldDialog_Draw(FieldDialog *fieldDialog)
 {
     PopupDialog_Draw(fieldDialog->popup);
 }

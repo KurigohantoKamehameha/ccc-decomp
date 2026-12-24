@@ -1,16 +1,11 @@
 #include "game/actor.h"
 #include "game/save.h"
-
-extern "C" {
-int Chara_GetKind(Actor *);
-void *Heap3_NewTagged(unsigned int, int);
-void *Mem_New(unsigned int);
-void Mem_Free(void *);
-void ServantParam_Ctor(void *);
-void MasterParam_Copy(void *, void *);
-void ServantParam_Copy(void *, void *, int);
-void EnemyParam_Copy(void *, void *, int);
-}
+#include "game/chara_funcs.h"
+#include "game/enemy_param_funcs.h"
+#include "game/heap3_funcs.h"
+#include "game/master_param_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/servant_param_funcs.h"
 
 inline void *operator new(unsigned int n, int h)
 {
@@ -25,7 +20,7 @@ inline void *operator new(unsigned int n)
 struct Param {
     char p[0x6C];
 
-    Param() { ServantParam_Ctor(this); }
+    Param() { ServantParam_Ctor((ServantParam *)this); }
 };
 
 inline void Set0(Actor *s, int id, void *data, int own)
@@ -42,7 +37,7 @@ inline void Set0(Actor *s, int id, void *data, int own)
             data = s->data;
         } else
             s->data = data;
-        MasterParam_Copy(data, (void *)s->charaId);
+        MasterParam_Copy(data, (int)((void *)s->charaId));
     }
 }
 
@@ -59,7 +54,7 @@ inline void Set1(Actor *s, int id, void *data, int own)
             s->flags |= ACTOR_OWNS_DATA;
         } else
             s->data = data;
-        ServantParam_Copy(s->data, (void *)s->charaId, g_Save.servantLevel);
+        ServantParam_Copy((ServantParam *)s->data, (unsigned int)((void *)s->charaId), g_Save.servantLevel);
     }
 }
 
@@ -80,11 +75,11 @@ inline void Set2(Actor *s, int id, void *data, int own)
             s->flags |= ACTOR_OWNS_DATA;
         } else
             s->data = data;
-        EnemyParam_Copy(s->data, (void *)s->charaId, id);
+        EnemyParam_Copy((EnemyParam *)s->data, (int)((void *)s->charaId), id);
     }
 }
 
-extern "C" void Chara_InitParams(Actor *actor, int id, void *data, bool own)
+void Chara_InitParams(Actor *actor, int id, void *data, bool own)
 {
     switch (Chara_GetKind(actor)) {
     case 0:

@@ -1,9 +1,10 @@
 #include "game/save.h"
 #include "game/game_camera.h"
 #include "game/game_flags.h"
+#include "game/event_funcs.h"
+#include "game/game_camera_funcs.h"
 
 extern "C" {
-extern unsigned char Event_IsActive(void);
 extern float Camera_GetYaw(void *);
 extern float Angle_AbsDiffRad(float, float);
 

@@ -1,9 +1,9 @@
-#include "game/funcs.h"
 #include "game/character_assets.h"
+#include "game/main_menu_packs_funcs.h"
+#include "game/mem_funcs.h"
 extern "C" struct CharacterAssets *g_MainMenuPacks;
-extern "C" void MainMenuPacks_Ctor(struct CharacterAssets *);
 
-extern "C" bool MainMenuPacks_Create(void)
+bool MainMenuPacks_Create(void)
 {
     if (!g_MainMenuPacks) {
         struct CharacterAssets *r = 0;

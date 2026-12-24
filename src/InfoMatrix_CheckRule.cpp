@@ -1,9 +1,8 @@
-#include "game/funcs.h"
 extern "C" {
-
 #include "game/menu_groups.h"
-
-extern int InfoMatPop_GetFlagTables(int, int *, int *);
+#include "game/flag_funcs.h"
+#include "game/info_mat_pop_funcs.h"
+#include "game/info_matrix_funcs.h"
 
 int InfoMatrix_CheckRule(MenuGroupData *data, int id, int selection)
 {
@@ -12,7 +11,7 @@ int InfoMatrix_CheckRule(MenuGroupData *data, int id, int selection)
         return 0;
     int flags[6] = {-1};
     int extra[6] = {-1};
-    if (!InfoMatPop_GetFlagTables(selection, flags, extra))
+    if (!InfoMatPop_GetFlagTables(selection, (unsigned int *)flags, (unsigned int *)extra))
         return 0;
     int active0 = Flag_Get(flags[0]) != 0;
     int active1 = Flag_Get(flags[1]) != 0;

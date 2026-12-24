@@ -1,10 +1,6 @@
 #include "game/vec.h"
-
-extern "C" {
-void *Model_Ctor(void *);
-void Model_Unload(void *);
-void Model_Dtor(void *, int);
-}
+#include "game/bg_field_funcs.h"
+#include "game/model_funcs.h"
 
 struct E1 {
     int a, b, c;
@@ -49,8 +45,8 @@ inline void Des(E1 *)
 inline void Des(E2 *p)
 {
     if (p) {
-        Model_Unload(&p->v[6]);
-        Model_Dtor(&p->v[6], 2);
+        Model_Unload((Model *)&p->v[6]);
+        Model_Dtor((Model *)&p->v[6], 2);
     }
 }
 
@@ -89,18 +85,15 @@ struct Fld {
     Vec<E2> v2;
 };
 
-extern "C" E2 *BgField_AnimPartsBegin(Fld *);
-extern "C" E2 *BgField_AnimPartsEnd(Fld *);
-
 extern "C" void BgField_ClearParts(Fld *bgField)
 {
     if (bgField->v1.size())
         bgField->v1.clear();
     if (bgField->v2.size()) {
-        E2 *it = BgField_AnimPartsBegin(bgField);
-        E2 *end = BgField_AnimPartsEnd(bgField);
+        E2 *it = (E2 *)BgField_AnimPartsBegin((BgField *)bgField);
+        E2 *end = (E2 *)BgField_AnimPartsEnd((BgField *)bgField);
         for (; it != end; ++it)
-            Model_Unload(&it->v[6]);
+            Model_Unload((Model *)&it->v[6]);
         bgField->v2.clear();
     }
 }

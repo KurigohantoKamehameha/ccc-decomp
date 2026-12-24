@@ -1,4 +1,5 @@
 #include "game/layout_funcs.h"
+#include "game/sg_funcs.h"
 
 extern "C" {
 typedef struct O {
@@ -9,9 +10,7 @@ typedef struct O {
     int phase;
 } O;
 
-int Layout_IsMotionStop(Layout *);
 void Sg_SetState(void *, void *, int);
-void Sg_SetPhase(void *, int);
 extern char Sg_Unload_method[1];
 
 void Sg_UpdateClose(void *oArg)
@@ -20,7 +19,7 @@ void Sg_UpdateClose(void *oArg)
     switch (o->phase) {
     case 0:
         Layout_PlayMotion(&o->l, 5, 0, 0);
-        Sg_SetPhase(o->seq, 1);
+        Sg_SetPhase((ScreenState *)o->seq, 1);
         break;
     case 1:
         if (Layout_IsMotionStop(&o->l))

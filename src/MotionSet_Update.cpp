@@ -1,15 +1,13 @@
 #include "game/motion_set.h"
+#include "game/model_funcs.h"
+#include "game/motion_set_funcs.h"
 
-extern "C" void Model_AdvanceMotion(void *);
-extern "C" void Model_UpdateMotion(void *);
-extern "C" int Model_IsMotionDone(void *);
-
-extern "C" void MotionSet_Update(MotionSet *motionSet, int on)
+void MotionSet_Update(MotionSet *motionSet, int on)
 {
     if (on)
-        Model_AdvanceMotion(motionSet->model);
+        Model_AdvanceMotion((Model *)motionSet->model);
     else
-        Model_UpdateMotion(motionSet->model);
-    if (Model_IsMotionDone(motionSet->model))
+        Model_UpdateMotion((Model *)motionSet->model);
+    if (Model_IsMotionDone((Model *)motionSet->model))
         motionSet->flags |= 2;
 }

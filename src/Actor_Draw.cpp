@@ -1,10 +1,8 @@
 #include "game/actor_funcs.h"
+#include "game/model_funcs.h"
+#include "game/palette_anim_funcs.h"
 
 extern "C" {
-void PaletteAnim_Apply(PaletteAnim *);
-void PaletteAnim_Restore(PaletteAnim *);
-void Model_DrawSorted(Model *);
-
 static inline void ApplyPaletteAnims(Actor *actor)
 {
     int i;

@@ -1,3 +1,5 @@
+#include "game/string_list_funcs.h"
+
 struct E {
     int key;
     char data[0x40];
@@ -8,7 +10,7 @@ struct L {
     struct E *e;
 };
 
-extern "C" const char *StringList_Find(void *l, int k)
+const char *StringList_Find(void *l, int k)
 {
     for (int i = 0; i < ((L *)l)->n; i++)
         if (((L *)l)->e[i].key == k)

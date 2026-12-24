@@ -1,14 +1,14 @@
 #include "game/day_end.h"
+#include "game/day_end_funcs.h"
+#include "game/mem_funcs.h"
 
 struct P2 {
     int a, b;
 };
 extern "C" struct DayEnd *g_DayEnd;
 extern "C" struct P2 g_DayEndPos;
-extern "C" void *Mem_New(unsigned);
-extern "C" void DayEnd_Ctor(struct DayEnd *);
 
-extern "C" bool DayEnd_Open(void)
+bool DayEnd_Open(void)
 {
     if (!g_DayEnd) {
         g_DayEndPos.a = 0;

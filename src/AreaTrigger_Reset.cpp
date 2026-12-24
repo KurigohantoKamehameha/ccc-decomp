@@ -1,3 +1,5 @@
+#include "game/area_trigger_funcs.h"
+
 extern "C" int g_TriggerZone;
 extern "C" int g_TriggerZoneLeaveScript;
 extern "C" int g_TriggerCurrent;
@@ -7,7 +9,7 @@ extern "C" int g_TriggerLastId;
 extern "C" int g_TriggerScriptValue;
 extern "C" int g_TriggerScripts;
 
-extern "C" void AreaTrigger_Reset(int arg0, int arg1, int arg2, int arg3)
+void AreaTrigger_Reset(int arg0, int arg1, int arg2, int arg3)
 {
     g_TriggerZone = 0;
     g_TriggerZoneLeaveScript = 0;

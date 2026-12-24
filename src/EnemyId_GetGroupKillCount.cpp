@@ -1,7 +1,6 @@
 #include "game/save.h"
+#include "game/enemy_id_funcs.h"
 extern "C" {
-int EnemyId_GetIndex(int);
-
 int EnemyId_GetGroupKillCount(int id)
 {
     int a[4] = {0, 0, 0, 0};

@@ -1,9 +1,10 @@
 #include "game/layout_res.h"
+#include "game/mem_funcs.h"
+#include "game/layout_res_funcs.h"
 
 extern "C" {
 extern struct LayoutResEntry g_LayoutRes[];
 extern char Script_Dtor[];
-void Mem_FreeHeap3(void *);
 void __vec_delete(void *, int, int, void *, int, int);
 
 void LayoutRes_FreeSlot(int i)

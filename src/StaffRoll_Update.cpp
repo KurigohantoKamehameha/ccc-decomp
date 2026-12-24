@@ -1,14 +1,12 @@
 #include "game/layout.h"
+#include "game/layout_funcs.h"
+#include "game/staff_roll_funcs.h"
 
 extern "C" {
-void StaffRoll_Close(void);
-void StaffRoll_CallState(void *, int);
-int Layout_Update(Layout *);
-
 void StaffRoll_Update(int arg0)
 {
     int new_var;
-    StaffRoll_CallState((void *)(arg0 + 0x110), arg0);
+    StaffRoll_CallState((void *)(arg0 + 0x110), (void *)arg0);
     Layout_Update((Layout *)(arg0 + 0x50));
     new_var = 0x124;
     Layout_Update((Layout *)(arg0 + 0xB0));

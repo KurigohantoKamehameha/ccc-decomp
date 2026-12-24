@@ -1,7 +1,7 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/hidden_request.h"
 #include "game/actor_funcs.h"
+#include "game/d_list_funcs.h"
+#include "game/mem_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -14,7 +14,7 @@ void ActorMgr_ClearHiddenRequests(void)
     while (link != &g_HiddenRequests) {
         HiddenRequest *request = link->request;
         HiddenRequestLink *next = request->node.next;
-        DList_Remove(&request->node);
+        DList_Remove((DListNode *)&request->node);
         Mem_Free(request);
         link = next;
     }

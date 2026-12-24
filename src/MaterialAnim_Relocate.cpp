@@ -1,4 +1,6 @@
-struct MaterialAnim;
+#include "game/material_anim_funcs.h"
+#include "game/tex_data_funcs.h"
+
 extern "C" {
 typedef struct A {
     char pad[0x28];
@@ -19,7 +21,6 @@ typedef struct H {
     int a;
 } H;
 
-void TexData_Relocate(B *);
 #define FIX(f) ((f) = (f) ? (f) + (int)&(f) : 0)
 
 void MaterialAnim_Relocate(MaterialAnim *ppArg)

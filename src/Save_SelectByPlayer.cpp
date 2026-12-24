@@ -1,5 +1,6 @@
 extern "C" {
 #include "game/save.h"
+#include "game/save_funcs.h"
 
 int Save_SelectByPlayer(int id)
 {

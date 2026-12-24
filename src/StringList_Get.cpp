@@ -1,6 +1,7 @@
 #include "game/string_list.h"
+#include "game/string_list_funcs.h"
 
-extern "C" char *StringList_Get(StringList *list, int index)
+char *StringList_Get(StringList *list, int index)
 {
     if (index < list->count) {
         return list->entries[index].text;

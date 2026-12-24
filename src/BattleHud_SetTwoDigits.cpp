@@ -1,5 +1,6 @@
 #include "game/layout.h"
 #include "game/battle_hud.h"
+#include "game/battle_hud_funcs.h"
 
 typedef union Color
 {
@@ -12,7 +13,7 @@ extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);
 extern "C" void Layout_SetPartColorNamed(Layout *, const char *, Color);
 extern "C" void Layout_SetPartNamed(Layout *, const char *, const char *);
 
-extern "C" void BattleHud_SetTwoDigits(BattleHud *counter, int value, const char *tens, const char *ones)
+void BattleHud_SetTwoDigits(BattleHud *counter, int value, const char *tens, const char *ones)
 {
     Layout *layout = &counter->resultLayout;
     Color color = Layout_GetPartColorNamed(layout, ones);

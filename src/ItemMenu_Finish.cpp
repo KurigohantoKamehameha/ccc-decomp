@@ -1,6 +1,7 @@
 #include "game/item_menu.h"
+#include "game/item_menu_funcs.h"
 
-extern "C" void ItemMenu_Finish(ItemMenu *menu)
+void ItemMenu_Finish(ItemMenu *menu)
 {
     menu->finished = 1;
 }

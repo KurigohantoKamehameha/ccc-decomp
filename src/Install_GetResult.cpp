@@ -1,6 +1,7 @@
 #include "game/install.h"
+#include "game/install_funcs.h"
 
-extern "C" int Install_GetResult(Install *s)
+int Install_GetResult(Install *s)
 {
     return s->result;
 }

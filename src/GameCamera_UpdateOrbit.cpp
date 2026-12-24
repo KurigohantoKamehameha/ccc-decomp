@@ -1,14 +1,7 @@
 #include "game/vec.h"
 #include "game/game_camera.h"
-extern "C" {
-void GameCamera_OrbitX(GameCamera *, float);
-void GameCamera_OrbitY(GameCamera *, float);
-void Vfpu_Vec3Sub(Vec3WA *, const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Add(Vec3WA *, const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Normalize(Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Scale(Vec3WA *, const Vec3WA *, float);
-}
-
+#include "game/game_camera_funcs.h"
+#include "game/vfpu_funcs.h"
 template <class T> inline T Max(const T &a, const T &b)
 {
     return a < b ? b : a;
@@ -52,7 +45,7 @@ inline void Scale(Vec3WA &o, const Vec3WA &a, float k)
     Copy(o, r);
 }
 
-extern "C" void GameCamera_UpdateOrbit(GameCamera *camera)
+void GameCamera_UpdateOrbit(GameCamera *camera)
 {
     if (camera->orbitXFrames == -1 || camera->orbitXFrames > 0) {
         GameCamera_OrbitX(camera, camera->orbitXStep * 0.017453292f);

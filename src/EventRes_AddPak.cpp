@@ -1,4 +1,5 @@
 #include "game/event_res.h"
+#include "game/event_res_funcs.h"
 
 extern "C" {
 void EventRes_AddPak(EventRes *eventRes, EventLoadList *eventLoadList, int b)

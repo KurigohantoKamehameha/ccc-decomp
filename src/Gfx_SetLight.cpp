@@ -1,9 +1,8 @@
 #include "game/gfx_light.h"
+#include "game/gfx_funcs.h"
+#include "game/psp_funcs.h"
 
-extern "C" void sceGuLightColor(int, int, int);
-extern "C" void sceGuLight(int, int, int, int *);
-
-extern "C" void Gfx_SetLight(GfxLight *gfxLight)
+void Gfx_SetLight(GfxLight *gfxLight)
 {
     sceGuLightColor(gfxLight->index, 1, gfxLight->color);
     sceGuLightColor(gfxLight->index, 2, gfxLight->color);

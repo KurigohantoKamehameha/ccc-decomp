@@ -1,16 +1,15 @@
 #include "game/dead_end.h"
+#include "game/dead_end_funcs.h"
 
 struct V {
     unsigned char v;
     bool f;
 };
 
-extern "C" void DeadEnd_SetParam(void *, struct V *);
-
-extern "C" void DeadEnd_Finish(DeadEnd *end)
+void DeadEnd_Finish(DeadEnd *end)
 {
     struct V t;
     t.v = end->params.busy;
     t.f = true;
-    DeadEnd_SetParam(((char *)&end->state), &t);
+    DeadEnd_SetParam(((char *)&end->state), (const DeadEndParams *)&t);
 }

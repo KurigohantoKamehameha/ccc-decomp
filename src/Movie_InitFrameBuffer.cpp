@@ -1,4 +1,7 @@
 #include "game/movie_video.h"
+#include "game/heap_funcs.h"
+#include "game/movie_funcs.h"
+#include "game/movie_video_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -6,13 +9,9 @@ extern "C" {
 extern const char D_08A1D360[1], D_08A1D36C[1], D_08A1D380[1];
 int sceKernelCreateSema(const char *, int, int, int, void *);
 int sceKernelCreateEventFlag(const char *, int, int, void *);
-void *Heap_Get(int);
-void *Heap_NewOrFail(void *, int, int, int, const char *, int);
-void Heap_FreeOrFail(void *, void *);
 int sceMpegAvcQueryYCbCrSize(void *, int, int, int, int *);
 int sceMpegAvcInitYCbCr(void *, int, int, int, void *);
 void *sceGeEdramGetAddr(void);
-int MovieVideo_ClearWindow(struct MovieVideo *);
 
 int Movie_InitFrameBuffer(MovieVideo *movieVideo, void *mpeg, int count, int format, int e)
 {

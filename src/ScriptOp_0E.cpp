@@ -1,16 +1,16 @@
 #include "game/script_context.h"
 #include "game/field_obj.h"
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/script.h"
 #include "game/script_state.h"
+#include "game/collision_funcs.h"
+#include "game/file_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/script_funcs.h"
+#include "game/script_op_funcs.h"
 
 extern "C" {
 extern ScriptContext g_ScriptContext;
 extern Script g_FieldObjScripts[1];
-int strlen(const char *s);
-void Collision_Delete(int a);
-void Collision_SetEnabled(int a, unsigned char b);
 
 int *ScriptOp_0E(Script *s)
 {
@@ -26,17 +26,17 @@ int *ScriptOp_0E(Script *s)
     }
     case 1:
         s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
-        File_Free(g_FieldObjScripts[g_ScriptContext.object->scriptId].vars[*a]);
+        File_Free((void *)(g_FieldObjScripts[g_ScriptContext.object->scriptId].vars[*a]));
         pc = s->pc;
         break;
     case 0x14:
         s->pc = Script_ReadOpOperand(s, pc, &a);
-        Collision_Delete(*a);
+        Collision_Delete((Collision *)*a);
         pc = s->pc;
         break;
     case 0x15:
         s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
-        Collision_SetEnabled(*a, *b != 0);
+        Collision_SetEnabled((Collision *)*a, *b != 0);
         pc = s->pc;
         break;
     }

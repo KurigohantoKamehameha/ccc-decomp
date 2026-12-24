@@ -1,9 +1,10 @@
 #include "game/rng.h"
+#include "game/info_rank_funcs.h"
 
 namespace {
 }
 
-extern "C" int InfoRank_RollShownCount(int rank)
+int InfoRank_RollShownCount(int rank)
 {
     Rng random;
     int result;

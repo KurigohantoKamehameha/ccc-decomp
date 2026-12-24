@@ -1,6 +1,7 @@
-#include "game/funcs.h"
+#include "game/install_entry_funcs.h"
+#include "game/mem_funcs.h"
 
-extern "C" void InstallEntry_Dtor(void *p, int flag)
+void InstallEntry_Dtor(void *p, int flag)
 {
     if (p && (flag & 1))
         Mem_Free(p);

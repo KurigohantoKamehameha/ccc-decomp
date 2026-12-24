@@ -3,6 +3,10 @@
 #include "game/chara_pack_entry.h"
 #include "game/vec_ops.h"
 #include "game/game_flags.h"
+#include "game/bg_field_funcs.h"
+#include "game/chara_pack_entry_funcs.h"
+#include "game/design_data_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 struct Pt {
@@ -12,11 +16,7 @@ struct Pt {
     float yaw;
 };
 
-void *BgField_GetDesign(void);
-Pt *DesignData_FindStartMarker(void *, int);
 void *Chara_GetSlot(int);
-void *memcpy(void *, const void *, unsigned int);
-void BgField_UpdateCurrentVisibility(Pos3W *);
 
 inline void *Slot(CharaPackInfo *s)
 {
@@ -45,7 +45,7 @@ inline void CopySlot(CharaPackInfo *s, void *d)
 
 void CharaPackEntry_SetupMaster(CharaPackInfo *info)
 {
-    void *m = BgField_GetDesign();
+    void *m = (void *)BgField_GetDesign();
     ((Actor *)info->obj)->flags |= 0x5000;
     if (info->role == 2)
         ((Actor *)info->obj)->flags |= 0x800000;
@@ -63,7 +63,7 @@ void CharaPackEntry_SetupMaster(CharaPackInfo *info)
         int id = g_GameState.entryPoint;
         if (info->spawn != -1)
             id = info->spawn;
-        Pt *q = DesignData_FindStartMarker(m, id);
+        Pt *q = (Pt *)DesignData_FindStartMarker((DesignData *)m, id);
         if (q) {
             Actor_SetPosVec((Actor *)info->obj, q);
             Actor_SetRotY((Actor *)info->obj, q->yaw);

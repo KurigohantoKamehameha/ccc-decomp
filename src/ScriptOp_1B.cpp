@@ -1,14 +1,11 @@
 #include "game/script_context.h"
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/script.h"
+#include "game/area_shape_funcs.h"
+#include "game/script_funcs.h"
+#include "game/script_op_funcs.h"
 
 extern "C" {
 extern ScriptContext g_ScriptContext;
-void AreaShape_DeleteById(int a);
-int AreaShape_RemoveGroup(int a, int b);
-void AreaShape_DeleteByFieldObj(int a);
-void AreaShape_SetActive(int a, int b);
 
 int *ScriptOp_1B(Script *s)
 {
@@ -22,7 +19,7 @@ int *ScriptOp_1B(Script *s)
     case 11: {
         int v;
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        v = AreaShape_RemoveGroup(*a, *b);
+        v = AreaShape_RemoveGroup((void *)*a, *b);
         s->res = v;
         s->res2 = v;
         break;

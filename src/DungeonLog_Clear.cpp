@@ -1,6 +1,7 @@
 #include "game/dungeon_hud.h"
+#include "game/dungeon_log_funcs.h"
 
-extern "C" void DungeonLog_Clear(DungeonHud *dungeonHud)
+void DungeonLog_Clear(DungeonHud *dungeonHud)
 {
     dungeonHud->logWrite = 0;
     dungeonHud->logLineTime = 0;

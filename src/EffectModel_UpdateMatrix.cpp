@@ -1,5 +1,9 @@
 #include "game/vec.h"
 #include "game/effect_model.h"
+#include "game/effect_model_funcs.h"
+#include "game/mat4_funcs.h"
+#include "game/model_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 struct P {
@@ -11,15 +15,6 @@ struct P {
     struct Mat4 rotation;
     float scaleX, scaleY, scaleZ;
 };
-
-void Vfpu_Mat4Identity(struct Mat4 *);
-void Mat4_ScaleRow0(struct Mat4 *, struct Mat4 *, float);
-void Mat4_ScaleRow1(struct Mat4 *, struct Mat4 *, float);
-void Mat4_ScaleRow2(struct Mat4 *, struct Mat4 *, float);
-void Vfpu_Mat4Mul(struct Mat4 *, struct Mat4 *, struct Mat4 *);
-void Vfpu_Mat4Translate(void *, struct Mat4 *, void *);
-void Model_UpdateTweens(struct P *);
-void Model_UpdateAnims(struct P *);
 
 void EffectModel_UpdateMatrix(EffectModel *effectModel)
 {
@@ -40,7 +35,7 @@ void EffectModel_UpdateMatrix(EffectModel *effectModel)
     m.m[14] = 0;
     m.m[15] = 1.0f;
     Vfpu_Mat4Translate(p->world, &m, p->translation);
-    Model_UpdateTweens(p);
-    Model_UpdateAnims(p);
+    Model_UpdateTweens((Model *)p);
+    Model_UpdateAnims((Model *)p);
 }
 }

@@ -1,6 +1,10 @@
 #include "game/vec_copy.h"
 #include "game/vec.h"
 #include "game/cam_track.h"
+#include "game/cam_anim_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/vec3_funcs.h"
+#include "game/vfpu_funcs.h"
 
 struct Anim {
     CamTrack pos[3];
@@ -24,22 +28,6 @@ struct Cam {
 };
 
 extern "C" {
-void CamAnim_SamplePosition(Vec3WA *, CamTrack *, float);
-void CamAnim_SampleAngles(Vec3WA *, CamTrack *, float);
-float CamAnim_SampleFocalLength(CamTrack *, float);
-void Vec3_RotateAxis(Vec3WA *, Vec3WA *, Vec3WA *, float);
-void Vfpu_Vec3Add(Vec3Copy *, const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Sub(Vec3Copy *, const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Scale(Vec3Copy *, const Vec3WA *, float);
-void Vfpu_Vec3Normalize(Vec3Copy *, const Vec3WA *);
-float Vfpu_Sqrtf(float);
-void Vfpu_Mat4Identity(Mat44A *);
-void sceVfpuMatrix4RotX(Mat44A *, Mat44A *, float);
-void sceVfpuMatrix4RotY(Mat44A *, Mat44A *, float);
-void sceVfpuMatrix4RotZ(Mat44A *, Mat44A *, float);
-void Vfpu_Mat4TransformVec4(Vec4A *, Mat44A *, Vec4A *);
-float atanf(float);
-float tanf(float);
 void CamAnim_Apply(Anim *a, Cam *c, float *time, Vec3WA *origin, bool loop, float angle);
 }
 
@@ -101,18 +89,18 @@ void CamAnim_Apply(Anim *a, Cam *c, float *time, Vec3WA *origin, bool loop, floa
         if (len < *time)
             *time = len;
     }
-    CamAnim_SamplePosition(&p, a->pos, *time);
+    CamAnim_SamplePosition((Vec3 *)&p, a->pos, *time);
     base = p;
     up.x = 0.0f;
     up.y = 1.0f;
     up.z = 0.0f;
-    CamAnim_SamplePosition(&d, a->look, *time);
+    CamAnim_SamplePosition((Vec3 *)&d, a->look, *time);
     Add(s, d, *origin);
     Add(p, s, base);
     c->pos = p;
     Sub(d, c->pos, *origin);
     rel = d;
-    Vec3_RotateAxis(&d, &rel, &up, angle);
+    Vec3_RotateAxis((Vec3W *)&d, (Vec3W *)&rel, (Vec3W *)&up, angle);
     dir = d;
     Nrm(n, dir);
     Vec3WA *pn = &n;
@@ -124,7 +112,7 @@ void CamAnim_Apply(Anim *a, Cam *c, float *time, Vec3WA *origin, bool loop, floa
         Mat44A m;
         Vec4A r, f;
         Vec3WA v;
-        CamAnim_SampleAngles(&ang, a->rot, *time);
+        CamAnim_SampleAngles((Vec3 *)&ang, a->rot, *time);
         Vfpu_Mat4Identity(&m);
         sceVfpuMatrix4RotX(&m, &m, ang.x * 0.017453292f);
         sceVfpuMatrix4RotY(&m, &m, ang.y * 0.017453292f);
@@ -141,7 +129,7 @@ void CamAnim_Apply(Anim *a, Cam *c, float *time, Vec3WA *origin, bool loop, floa
         v.y = y;
         v.z = z;
         Vec3WA *pv = &v;
-        Vec3_RotateAxis(&q, pv, &up, angle);
+        Vec3_RotateAxis((Vec3W *)&q, (Vec3W *)pv, (Vec3W *)&up, angle);
         dir = q;
         Nrm(u, dir);
         Vec3WA *pu = &u;
@@ -150,13 +138,13 @@ void CamAnim_Apply(Anim *a, Cam *c, float *time, Vec3WA *origin, bool loop, floa
     } else {
         Vec3WA q, u, v, w;
         Vec3WA *pq = &q;
-        CamAnim_SamplePosition(&v, a->rot, *time);
+        CamAnim_SamplePosition((Vec3 *)&v, a->rot, *time);
         Add(u, v, *origin);
         Add(q, u, base);
         c->look = q;
         Sub(v, c->look, *origin);
         rel = v;
-        Vec3_RotateAxis(&v, &rel, &up, angle);
+        Vec3_RotateAxis((Vec3W *)&v, (Vec3W *)&rel, (Vec3W *)&up, angle);
         dir = v;
         Nrm(w, dir);
         Vec3WA *pw = &w;
@@ -172,7 +160,7 @@ void CamAnim_Apply(Anim *a, Cam *c, float *time, Vec3WA *origin, bool loop, floa
     }
     if (a->flags & 2) {
         Vec3WA ang;
-        CamAnim_SampleAngles(&ang, a->rot, *time);
+        CamAnim_SampleAngles((Vec3 *)&ang, a->rot, *time);
         c->roll = -ang.z;
     } else {
         c->roll = -CamAnim_SampleFocalLength(&a->roll, *time);

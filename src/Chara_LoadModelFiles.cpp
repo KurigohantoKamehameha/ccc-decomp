@@ -1,5 +1,15 @@
 #include "game/save.h"
 #include "game/game_flags.h"
+#include "game/chara_funcs.h"
+#include "game/file_funcs.h"
+#include "game/heap3_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/model_funcs.h"
+#include "game/motion_pak_funcs.h"
+#include "game/portrait_funcs.h"
+#include "game/tex_pack_funcs.h"
+#include "game/uv_anim_pak_funcs.h"
 
 struct Model {
     int id, group, flags, variant, costume;
@@ -32,21 +42,11 @@ extern const char s_chr_s_0001_d_txb[1];
 extern const char s_chr_s_0001_txb[1];
 extern const char s_effect_field_ef_s_ex_efp[1];
 extern const char s_effect_field_ef_s_efp[1];
-int sprintf(char *, const char *, ...);
-void Model_Load(void *, const char *, int, int);
-void *MotionPak_AddRef(void *);
-void *UvAnimPak_AddRef(void *);
 void *MotionPak_Load(const char *, int);
-void *UvAnimPak_Load(const char *, int);
-void *Heap3_NewTagged(int, int);
-void *Mem_New(int);
-void TexPack_Load(const char *, void *, int);
-void *File_Load(const char *, int, int, int, int, int);
 void EffectSystem_AddPack(void *, int, int);
-int Portrait_Load(int, int, int, int, int);
 }
 
-extern "C" void Chara_LoadModelFiles(Model *model, int flags, int unused, int motion, unsigned char async)
+void Chara_LoadModelFiles(Model *model, int flags, int unused, int motion, unsigned char async)
 {
     char path[0x40];
     Model *same = 0;
@@ -61,9 +61,9 @@ extern "C" void Chara_LoadModelFiles(Model *model, int flags, int unused, int mo
         } else
             sprintf(path, s_chr_s_04d_psp_Im_2, g_CharaNames[model->id], model->variant);
         if (async)
-            Model_Load(model->resource, path, 0x400A, async);
+            Model_Load((unsigned int *)model->resource, (unsigned int)path, 0x400A, async);
         else
-            Model_Load(model->resource, path, 0xA, 0);
+            Model_Load((unsigned int *)model->resource, (unsigned int)path, 0xA, 0);
         int id = model->group;
         if (id != -1) {
             for (Link *n = g_CharaDataList.next; n != &g_CharaDataList; n = n->next) {
@@ -76,8 +76,8 @@ extern "C" void Chara_LoadModelFiles(Model *model, int flags, int unused, int mo
         }
         if (same) {
             for (int i = 0; i < 8; i++)
-                model->tex[i] = MotionPak_AddRef(same->tex[i]);
-            model->uvAnimPak = UvAnimPak_AddRef(same->uvAnimPak);
+                model->tex[i] = MotionPak_AddRef((MotionPak *)same->tex[i]);
+            model->uvAnimPak = UvAnimPak_AddRef((UvAnimPak *)same->uvAnimPak);
             model->flags |= 4;
         } else {
             int num2 = model->costume;
@@ -113,7 +113,7 @@ extern "C" void Chara_LoadModelFiles(Model *model, int flags, int unused, int mo
                     model->texBank = Heap3_NewTagged(0x10, 1);
                 else
                     model->texBank = Mem_New(0x10);
-                TexPack_Load(path, model->texBank, async);
+                TexPack_Load(path, (ActorTextures *)model->texBank, async);
             }
             if (((*(int *)&g_GameState.flags) & GAME_DUNGEON) && (model->flags & 0x20)) {
                 if (model->flags & 0x1000)
@@ -130,7 +130,7 @@ extern "C" void Chara_LoadModelFiles(Model *model, int flags, int unused, int mo
         if (motion) {
             int zero = 0;
             bool on = (model->flags & 0x1000) != 0;
-            if (Portrait_Load(model->id, zero, model->costume, on, async))
+            if (Portrait_Load(model->id, (void *)zero, model->costume, on, async))
                 model->flags |= 0x80;
         }
         model->flags |= 2;

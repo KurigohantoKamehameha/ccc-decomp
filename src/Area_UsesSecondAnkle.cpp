@@ -1,4 +1,6 @@
-extern "C" int Area_UsesSecondAnkle(int a)
+#include "game/area_funcs.h"
+
+int Area_UsesSecondAnkle(int a)
 {
     switch (a) {
     case 3:

@@ -1,10 +1,10 @@
 #include "game/funcs.h"
 #include "game/if_model.h"
+#include "game/if_model_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void IfModel_BeginLoad(void *, int);
 extern void *g_IfModel;
 extern int g_RootTask;
 extern int IfModel_vtable;

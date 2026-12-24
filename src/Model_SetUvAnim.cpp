@@ -1,6 +1,7 @@
 #include "game/model.h"
+#include "game/model_funcs.h"
 
-extern "C" void Model_SetUvAnim(Model *t, int *v)
+void Model_SetUvAnim(Model *t, int *v)
 {
     t->uvAnim = v;
 }

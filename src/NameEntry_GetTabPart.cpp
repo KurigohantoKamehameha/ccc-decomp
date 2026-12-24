@@ -1,4 +1,5 @@
-struct NameEntry;
+#include "game/name_entry_funcs.h"
+
 extern "C" {
 extern char s_tab_font00[1], s_tab_font01[1], s_tab_font02[1], s_tab_font03[1], s_tab_font04[1];
 

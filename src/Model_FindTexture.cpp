@@ -1,7 +1,6 @@
-extern "C" int Model_FindTextureIndex(void *);
-extern "C" int Model_GetTexture(void *, int);
+#include "game/model_funcs.h"
 
-extern "C" int Model_FindTexture(void *o, int arg1)
+int Model_FindTexture(void *o, int arg1)
 {
-    return Model_GetTexture(o, Model_FindTextureIndex(o));
+    return Model_GetTexture((Model *)o, Model_FindTextureIndex((Model *)o, (const char *)arg1));
 }

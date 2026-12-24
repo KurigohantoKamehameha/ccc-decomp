@@ -1,4 +1,5 @@
-#include "game/funcs.h"
+#include "game/text_buf_funcs.h"
+#include "game/text_funcs.h"
 
 extern "C" {
 int Text_MeasureExpanded(unsigned char *src, int maxLine)

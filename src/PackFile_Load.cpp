@@ -1,5 +1,7 @@
 #include "game/funcs.h"
-extern "C" void *Heap3_NewTagged(unsigned, int);
+#include "game/heap3_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/pack_file_funcs.h"
 
 struct H {
     void *p;
@@ -11,7 +13,7 @@ struct H {
     static void *operator new(unsigned n, int k) { return Heap3_NewTagged(n, k); }
 };
 
-extern "C" void *PackFile_Load(const char *a, int b, void *c, int d, void *e, int f, unsigned char tmp)
+void *PackFile_Load(const char *a, int b, void *c, int d, void *e, int f, unsigned char tmp)
 {
     H *h;
     if (tmp)

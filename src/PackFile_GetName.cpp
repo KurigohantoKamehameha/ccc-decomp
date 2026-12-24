@@ -1,8 +1,6 @@
-struct ObjFilePack;
-extern "C" unsigned int PackFile_GetCount(unsigned int **pp);
-extern "C" int PackFile_HasNames(unsigned int **pp);
+#include "game/pack_file_funcs.h"
 
-extern "C" char *PackFile_GetName(ObjFilePack *objFilePack, int i)
+char *PackFile_GetName(ObjFilePack *objFilePack, int i)
 {
     unsigned int **pp = (unsigned int **)objFilePack;
     unsigned int *hdr = *pp;
@@ -10,7 +8,7 @@ extern "C" char *PackFile_GetName(ObjFilePack *objFilePack, int i)
     int n;
     int pad;
     char *p;
-    n = PackFile_GetCount(pp);
+    n = PackFile_GetCount((ObjFilePack *)pp);
     pad = PackFile_HasNames(pp) << 6;
     if (pad == 0 || i >= n)
         return 0;

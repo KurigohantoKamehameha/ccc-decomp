@@ -1,4 +1,5 @@
 #include "game/battle_movement.h"
+#include "game/battle_funcs.h"
 
 static inline int Kind(const BattleUnit *unit)
 {
@@ -12,7 +13,7 @@ static inline void ClearPosition(UnitPosition &position)
     position.z = 0;
 }
 
-extern "C" void Battle_GetBasePositions(Battle *battle, int mode, UnitPosition *left, UnitPosition *right)
+void Battle_GetBasePositions(Battle *battle, int mode, UnitPosition *left, UnitPosition *right)
 {
     UnitPosition zero;
     ClearPosition(zero);

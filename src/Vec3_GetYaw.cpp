@@ -1,8 +1,8 @@
 #include "game/vec.h"
+#include "game/vec3_funcs.h"
+#include "game/vfpu_funcs.h"
 
-extern "C" void sceVfpuScalarAtan2(float, float);
-
-extern "C" void Vec3_GetYaw(Vec3 *v)
+void Vec3_GetYaw(Vec3 *v)
 {
     sceVfpuScalarAtan2(v->x, v->z);
 }

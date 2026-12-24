@@ -1,8 +1,6 @@
-struct Sg;
-extern "C" {
-int Sg_IsUnlocked(int, int, int, int);
-int Sg_GetServantImage(int);
+#include "game/sg_funcs.h"
 
+extern "C" {
 int Sg_GetEntryImage(Sg *sg, int k, int c, int d)
 {
     if (!Sg_IsUnlocked((int)sg, k, c, d))
@@ -13,7 +11,7 @@ int Sg_GetEntryImage(Sg *sg, int k, int c, int d)
     case 7:
         return 0x258000E;
     case 6:
-        return Sg_GetServantImage((int)sg);
+        return Sg_GetServantImage(sg);
     case 5:
         return 0x2580010;
     case 4:

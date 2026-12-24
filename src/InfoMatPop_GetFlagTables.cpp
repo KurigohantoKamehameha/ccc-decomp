@@ -1,3 +1,5 @@
+#include "game/info_mat_pop_funcs.h"
+
 extern "C" {
 unsigned int InfoMatPop_GetFlagTables(unsigned int param_1, unsigned int *param_2, unsigned int *param_3)
 {

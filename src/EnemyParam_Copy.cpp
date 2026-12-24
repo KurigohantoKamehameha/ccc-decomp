@@ -1,8 +1,7 @@
-struct EnemyParam;
-extern "C" {
+#include "game/enemy_param_funcs.h"
+#include "game/libc_funcs.h"
 
-int memset(void *, int, int);
-int memcpy(void *, int, int);
+extern "C" {
 extern int g_EnemyParamTbl;
 
 int EnemyParam_Copy(EnemyParam *enemyParam, int arg1, int arg2)
@@ -14,7 +13,7 @@ int EnemyParam_Copy(EnemyParam *enemyParam, int arg1, int arg2)
         return 0;
     }
     temp_a0 = 0x48;
-    memcpy(enemyParam, g_EnemyParamTbl + ((arg1 - 0x96) * temp_a0), 0x48);
+    memcpy(enemyParam, (const void *)(g_EnemyParamTbl + ((arg1 - 0x96) * temp_a0)), 0x48);
     temp_a0 = *((short *)(((signed char *)enemyParam) + 0x10));
     temp_a1 = *((short *)(((signed char *)enemyParam) + 0x12));
     *((int *)(((signed char *)enemyParam) + 0x50)) = (int)temp_a0;

@@ -1,4 +1,8 @@
-#include "game/funcs.h"
+#include "game/cha_data_funcs.h"
+#include "game/chunk_funcs.h"
+#include "game/dungeon_log_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/skill_funcs.h"
 
 extern "C" {
 typedef struct Log {
@@ -13,8 +17,6 @@ typedef struct Log {
 } Log;
 
 extern char D_089BBD50[];
-int sprintf(char *, const char *, ...);
-int Skill_GetIcon(int);
 
 void DungeonLog_PushCharaMsg(void *lArg, int id, int arg2)
 {

@@ -1,5 +1,7 @@
 #include "game/vec.h"
 #include "game/mob_layout.h"
+#include "game/render_task_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 typedef union C {
@@ -31,7 +33,6 @@ typedef struct B {
     Mat4A matrix;
 } B;
 
-void *memcpy(void *, const void *, unsigned int);
 void RenderTask_ApplyCamera(Mat4A *, B *);
 void Text_DrawTwoColor(float, float, float, float, int, int, const char *, int, unsigned int, unsigned int, int,
     unsigned int, int, int, int, int);

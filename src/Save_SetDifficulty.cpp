@@ -1,6 +1,7 @@
 #include "game/save.h"
+#include "game/save_funcs.h"
 
-extern "C" void Save_SetDifficulty(int difficulty)
+void Save_SetDifficulty(int difficulty)
 {
     if (difficulty < 0) {
         return;

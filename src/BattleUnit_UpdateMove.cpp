@@ -1,9 +1,8 @@
-struct BattleUnit;
-extern "C" {
+#include "game/battle_unit_funcs.h"
 
+extern "C" {
 int CharaId_HasAdvanceCam(int);
 int CharaId_HasReturnCam(int);
-int BattleUnit_StepMove(void *, int, int);
 
 void BattleUnit_UpdateMove(BattleUnit *unit)
 {

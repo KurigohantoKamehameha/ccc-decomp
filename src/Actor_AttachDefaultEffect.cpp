@@ -1,6 +1,5 @@
 #include "game/actor_funcs.h"
-
-extern "C" int FieldEffect_Attach(Actor *, int, int, int, float);
+#include "game/field_effect_funcs.h"
 
 void Actor_AttachDefaultEffect(Actor *actor, int id, int variant)
 {

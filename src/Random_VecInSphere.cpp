@@ -1,15 +1,12 @@
 #include "game/vec.h"
+#include "game/random_funcs.h"
+#include "game/vec3_funcs.h"
 
 extern "C" {
-
 typedef struct RandBox {
     float radius;
     float height;
 } RandBox;
-
-void Random_VecInBox(Vec3 *, Vec3 *);
-float Vec3_LengthSq(Vec3 *);
-float Random_Float01(void);
 
 void Random_VecInSphere(Vec3 *out, float *in)
 {

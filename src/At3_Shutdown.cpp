@@ -1,4 +1,5 @@
-#include "game/funcs.h"
+#include "game/at3_funcs.h"
+#include "game/heap_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {

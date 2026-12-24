@@ -1,5 +1,6 @@
-extern "C" {
+#include "game/shop_funcs.h"
 
+extern "C" {
 int __record_needed_destruction(int *, int *);
 extern int g_ShopGlobalDtorNode;
 extern int g_ShopFiles;

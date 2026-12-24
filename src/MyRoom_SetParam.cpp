@@ -1,4 +1,5 @@
-struct MyRoomParam;
+#include "game/my_room_funcs.h"
+
 struct T {
     int a;
     int b;
@@ -21,7 +22,7 @@ struct O {
     T cur;
 };
 
-extern "C" void MyRoom_SetParam(void *o, const MyRoomParam *myRoomParam)
+void MyRoom_SetParam(void *o, const MyRoomParam *myRoomParam)
 {
     if (*((const T *)myRoomParam) != ((O *)o)->cur) {
         T *c = &((O *)o)->cur;

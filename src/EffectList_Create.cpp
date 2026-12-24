@@ -1,7 +1,8 @@
-extern "C" {
-int *EffectHeap_New(int param_1);
-unsigned char *sceVfpuMemset(unsigned char *param_1, unsigned int param_2, unsigned int param_3);
+#include "game/effect_heap_funcs.h"
+#include "game/effect_list_funcs.h"
+#include "game/vfpu_funcs.h"
 
+extern "C" {
 void EffectList_Create(unsigned int *param_1, int param_2)
 {
     unsigned int uVar1;

@@ -1,11 +1,12 @@
 #include "game/effect_slot.h"
 #include "game/effect.h"
 #include "game/actor_funcs.h"
+#include "game/effect_funcs.h"
+#include "game/effect_slots_funcs.h"
 
 extern "C" EffectSlot g_EffectSlots[36];
-extern "C" void Effect_Delete(Effect *);
 
-extern "C" void EffectSlots_DeleteFirstByActor(char *name, int arg1, int arg2, int arg3)
+void EffectSlots_DeleteFirstByActor(char *name, int arg1, int arg2, int arg3)
 {
     void *a = Actor_FindByName(name);
     EffectSlot *s = g_EffectSlots;

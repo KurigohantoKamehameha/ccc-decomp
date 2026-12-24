@@ -1,6 +1,7 @@
 #include "game/game_camera.h"
+#include "game/game_camera_funcs.h"
 
-extern "C" void GameCamera_StartRollStep(GameCamera *camera, int rollFrames, float rollStep)
+void GameCamera_StartRollStep(GameCamera *camera, int rollFrames, float rollStep)
 {
     camera->rollStep = rollStep;
     camera->rollFrames = rollFrames;

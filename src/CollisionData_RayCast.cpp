@@ -1,6 +1,9 @@
 #include "game/vec_copy.h"
 #include "game/vec.h"
 #include "game/collision.h"
+#include "game/collision_data_funcs.h"
+#include "game/geom_funcs.h"
+#include "game/vfpu_funcs.h"
 struct M4;
 
 struct Group {
@@ -19,11 +22,6 @@ struct Offset {
 
 extern "C" {
 extern Offset D_08A29840[1];
-void Vfpu_Vec3Sub(Vec3Copy *, const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Normalize(Vec3Copy *, const Vec3WA *);
-void Vfpu_Vec3Cross(Vec3WA *, const Vec3WA *, const Vec3WA *);
-void Vfpu_Mat4TransformVec4(Vec4A *, const M4 *, const Vec4A *);
-int Geom_SegmentVsPolygon(Vec4A *, const Vec3WA *, const Vec3WA *, const Vec3WA *, const Vec3WA *, int);
 }
 
 inline void Copy(Vec3WA &o, const Vec3Copy &r)
@@ -66,7 +64,7 @@ inline void Xform(Vec3WA *v, const M4 *m)
     }
 }
 
-extern "C" CollisionTriangle *CollisionData_RayCast(CollisionMesh *collisionMesh, Vec3WA *a, Vec3WA *b, int mask, int grid, Vec4A *out, Vec3WA *on, int *attr, Mat4 *xf)
+CollisionTriangle *CollisionData_RayCast(CollisionMesh *collisionMesh, Vec3WA *a, Vec3WA *b, int mask, int grid, Vec4A *out, Vec3WA *on, int *attr, Mat4 *xf)
 {
     if (!collisionMesh)
         return 0;
@@ -109,7 +107,7 @@ extern "C" CollisionTriangle *CollisionData_RayCast(CollisionMesh *collisionMesh
                             Nrm(cr, n);
                             n = cr;
                         }
-                        if (Geom_SegmentVsPolygon(&hit, a, b, tri, &n, 3) && hit.w < out->w) {
+                        if (Geom_SegmentVsPolygon((Vec3Copy *)&hit, a, b, tri, &n, 3) && hit.w < out->w) {
                             *out = hit;
                             ret = t;
                             if (attr)
@@ -147,7 +145,7 @@ extern "C" CollisionTriangle *CollisionData_RayCast(CollisionMesh *collisionMesh
                     Nrm(cr, n);
                     n = cr;
                 }
-                if (Geom_SegmentVsPolygon(&hit, a, b, tri, &n, 3) && hit.w < out->w) {
+                if (Geom_SegmentVsPolygon((Vec3Copy *)&hit, a, b, tri, &n, 3) && hit.w < out->w) {
                     *out = hit;
                     ret = t;
                     if (attr)

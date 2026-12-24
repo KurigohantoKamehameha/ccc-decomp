@@ -1,9 +1,8 @@
 #include "game/actor_funcs.h"
+#include "game/area_funcs.h"
+#include "game/chara_funcs.h"
 
 extern "C" {
-extern int Area_AllowsAiRules(void);
-extern void Chara_AddMp(Actor *, int);
-
 int Actor_MatchRules(Actor *actor, ActorRule *rules)
 {
     int result = -1;

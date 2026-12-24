@@ -1,8 +1,9 @@
 #include "game/day_result.h"
+#include "game/day_result_funcs.h"
 
 extern "C" DayResult *g_DayResult;
 
-extern "C" int DayResult_GetState(void)
+int DayResult_GetState(void)
 {
     if (g_DayResult == 0) {
         return 0;

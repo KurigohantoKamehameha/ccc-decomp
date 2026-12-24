@@ -1,6 +1,7 @@
 #include "game/design_data.h"
+#include "game/design_data_funcs.h"
 
-extern "C" int DesignData_GetMarkerCount(DesignData *designData)
+int DesignData_GetMarkerCount(DesignData *designData)
 {
     if (designData)
         return designData->markerCount;

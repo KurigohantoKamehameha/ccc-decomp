@@ -1,6 +1,7 @@
 #include "game/motion.h"
+#include "game/motion_keys_funcs.h"
 
-extern "C" MotionKeys *MotionKeys_Ctor(MotionKeys *motionKeys)
+MotionKeys *MotionKeys_Ctor(MotionKeys *motionKeys)
 {
     motionKeys->keys = 0;
     motionKeys->count = 0;

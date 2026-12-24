@@ -1,4 +1,8 @@
 #include "game/layout.h"
+#include "game/task_funcs.h"
+#include "game/file_buf_funcs.h"
+#include "game/osioki_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
 struct O {
@@ -31,12 +35,9 @@ extern char Osioki_vtable[1], Osioki_LoadPack_method[1], OsiokiPaths_Ctor[];
 extern void *g_RootTask;
 extern int g_OsiokiHp;
 void Task_Ctor(struct O *, int);
-void Layout_Init(Layout *);
 void __vec_new(void *, int, int, void *);
-void FileBuf_Ctor(void *);
 void OsiokiState_Ctor(void *);
 void Task_AddChild(void *, struct O *);
-void Task_SetPriority(struct O *, int);
 void Osioki_SetState(void *, char *, void *);
 
 void *Osioki_Ctor(void *oArg, int k)
@@ -52,7 +53,7 @@ void *Osioki_Ctor(void *oArg, int k)
     Layout_Init((Layout *)o->l[4]);
     Layout_Init((Layout *)o->l[5]);
     Layout_Init((Layout *)o->l[6]);
-    FileBuf_Ctor(o->text);
+    FileBuf_Ctor((FileRef *)o->text);
     OsiokiState_Ctor(o->state);
     o->mode = -1;
     o->modeStep = 0;
@@ -70,7 +71,7 @@ void *Osioki_Ctor(void *oArg, int k)
     o->effect = 0;
     o->openedEffects = 0;
     Task_AddChild(g_RootTask, o);
-    Task_SetPriority(o, 7);
+    Task_SetPriority((Backlog *)o, 7);
     Osioki_SetState(o->state, Osioki_LoadPack_method, 0);
     g_OsiokiHp = o->hp;
     return o;

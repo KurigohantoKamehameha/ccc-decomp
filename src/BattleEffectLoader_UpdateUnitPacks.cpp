@@ -1,10 +1,10 @@
 #include "game/battle_effect_paths.h"
+#include "game/battle_effect_loader_funcs.h"
+#include "game/battle_effect_paths_funcs.h"
+#include "game/battle_effect_funcs.h"
+#include "game/battle_mem_funcs.h"
 
 extern "C" {
-extern void BattleEffect_RequestField(int);
-extern char *BattleEffectPaths_GetUnit(BattleEffectPaths *, int);
-extern void *BattleMem_New(int, int);
-extern void BattleMem_Free(void *);
 extern int Pak_Request(const char *, unsigned, int, void *(*)(int, int), void (*)(void *));
 extern int Pak_PendingCount(void);
 
@@ -33,7 +33,7 @@ void BattleEffectLoader_UpdateUnitPacks(BattleEffectLoader *loader)
             for (; i < 4; ++i) {
                 char *path = BattleEffectPaths_GetUnit(&loader->paths, i);
                 if (path)
-                    Pak_Request(path, 0x40000, -1, BattleMem_New, BattleMem_Free);
+                    Pak_Request(path, 0x40000, -1, (void *(*)(int, int))BattleMem_New, BattleMem_Free);
             }
             ++loader->state;
         }

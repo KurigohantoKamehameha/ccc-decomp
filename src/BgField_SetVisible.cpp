@@ -1,9 +1,8 @@
-struct BgField;
+#include "game/bg_field_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-int BgField_HideModel(void *, int);
-int BgField_ShowModel(void *, int);
 
 void BgField_SetVisible(BgField *bgField, int arg1)
 {

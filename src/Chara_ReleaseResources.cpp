@@ -1,7 +1,19 @@
 #include "game/character_data.h"
-#include "game/funcs.h"
 #include "game/actor_funcs.h"
 #include "game/motion_set.h"
+#include "game/actor_callback_funcs.h"
+#include "game/actor_textures_funcs.h"
+#include "game/area_shape_funcs.h"
+#include "game/chara_anim_paks_funcs.h"
+#include "game/chara_data_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/field_obj_funcs.h"
+#include "game/file_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/motion_set_funcs.h"
+#include "game/palette_anim_funcs.h"
+#include "game/script_funcs.h"
+#include "game/shadow_funcs.h"
 
 extern "C" {
 typedef struct AreaShapeOwner
@@ -9,22 +21,6 @@ typedef struct AreaShapeOwner
     char pad00[12];
     void *owner;
 } AreaShapeOwner;
-
-extern void PaletteAnim_Detach(PaletteAnim *);
-extern void ActorCallback_Clear(void *);
-extern void CharaAnimPaks_Release(void *);
-extern AreaShapeOwner *AreaShape_FindById(int);
-extern void CharaData_ReleaseModel(CharacterData *, void *);
-extern void Chara_FreeDungeonIcon(int, int, unsigned char);
-extern void ActorTextures_Release(void *);
-extern void Shadow_Delete(void *);
-extern void Chara_FreeTextures(void *);
-extern void MotionSet_SetPak(MotionSet *, int, void *);
-extern void CharaData_ReleaseMotionPak(CharacterData *, void *, int);
-extern void MotionSet_Delete(MotionSet *);
-extern void CharaData_ReleaseUvAnimPak(CharacterData *, void *);
-extern void FieldObj_LoadScript(int, int);
-extern void Script_Release(void *);
 
 static inline void DetachPaletteAnims(Actor *actor)
 {
@@ -46,7 +42,7 @@ void Chara_ReleaseResources(Actor *actor, unsigned char full)
         CharaAnimPaks_Release(&actor->animPaks);
     }
     if (actor->linkId != -1) {
-        AreaShapeOwner *shape = AreaShape_FindById(actor->linkId);
+        AreaShapeOwner *shape = (AreaShapeOwner *)AreaShape_FindById(actor->linkId);
         if (shape)
             shape->owner = 0;
     }
@@ -59,7 +55,7 @@ void Chara_ReleaseResources(Actor *actor, unsigned char full)
     } else {
         Actor_ReleaseLookAtNpc(actor);
     }
-    CharaData_ReleaseModel(entry, &actor->model);
+    CharaData_ReleaseModel(entry, (int)&actor->model);
     if (full && (actor->settings->flags & 0x2000))
         Chara_FreeDungeonIcon(actor->id, actor->variant, (actor->assetFlags & 2) != 0);
 
@@ -67,7 +63,7 @@ void Chara_ReleaseResources(Actor *actor, unsigned char full)
     ActorTextures_Release(&actor->mouthTextures);
     ActorTextures_Release(&actor->eyeTextures);
     if (actor->file) {
-        File_Free(actor->file);
+        File_Free((void *)actor->file);
         actor->file = 0;
     }
     if ((actor->flags & ACTOR_OWNS_DATA) && actor->data) {
@@ -75,18 +71,18 @@ void Chara_ReleaseResources(Actor *actor, unsigned char full)
         actor->data = 0;
     }
     if (actor->effect)
-        Shadow_Delete(actor->effect);
+        Shadow_Delete((Shadow *)actor->effect);
     if (actor->textures)
-        Chara_FreeTextures(actor->textures);
+        Chara_FreeTextures((CharaTextures *)actor->textures);
     MotionSet_SetPak(actor->motionSet, 2, 0);
     for (i = 0; i < ((MotionSet *)actor->motionSet)->count; ++i) {
         void *pak = ((MotionSet *)actor->motionSet)->paks[i];
         if (pak)
-            CharaData_ReleaseMotionPak(entry, pak, i);
+            CharaData_ReleaseMotionPak(entry, (int)pak, i);
     }
     MotionSet_Delete(actor->motionSet);
     if (actor->attachment)
-        CharaData_ReleaseUvAnimPak(entry, actor->attachment);
+        CharaData_ReleaseUvAnimPak(entry, (int)actor->attachment);
     if ((actor->settings->flags & 2) && full) {
         int slot = actor->scriptSlot + 10;
         if (slot < 32)

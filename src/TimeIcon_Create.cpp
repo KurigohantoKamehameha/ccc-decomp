@@ -1,9 +1,9 @@
-#include "game/funcs.h"
 #include "game/time_icon.h"
+#include "game/mem_funcs.h"
+#include "game/time_icon_funcs.h"
 extern "C" struct TimeIcon *g_TimeIcon;
-extern "C" void TimeIcon_Ctor(struct TimeIcon *);
 
-extern "C" bool TimeIcon_Create(void)
+bool TimeIcon_Create(void)
 {
     if (!g_TimeIcon) {
         struct TimeIcon *r = 0;

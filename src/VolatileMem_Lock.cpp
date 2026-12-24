@@ -1,3 +1,5 @@
+#include "game/volatile_mem_funcs.h"
+
 extern "C" {
 extern int g_VolatileMemBase;
 extern int g_VolatileMemSize;

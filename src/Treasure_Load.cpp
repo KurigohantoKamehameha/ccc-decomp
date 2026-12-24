@@ -1,9 +1,11 @@
-extern "C" int g_TreasureTable;
-extern "C" int File_Load(int, int, int, int, int, int);
+#include "game/file_funcs.h"
+#include "game/treasure_funcs.h"
 
-extern "C" int Treasure_Load(int p0)
+extern "C" int g_TreasureTable;
+
+int Treasure_Load(int p0)
 {
-    int r0 = File_Load(p0, 0, 0, -1, 0, 0);
+    int r0 = (int)File_Load((const char *)p0, 0, 0, -1, 0, 0);
     g_TreasureTable = r0;
     return r0;
 }

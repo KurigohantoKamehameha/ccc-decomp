@@ -1,5 +1,5 @@
-extern "C" void *Heap_Get(int);
-extern "C" void Heap_FreeOrFail(void *, void *);
+#include "game/heap_funcs.h"
+#include "game/title_state_funcs.h"
 
 template <class T> struct R {
     T *p;
@@ -25,7 +25,7 @@ struct T {
     static void operator delete(void *p) { Heap_FreeOrFail(Heap_Get(3), p); }
 };
 
-extern "C" void TitleState_Dtor(void *tArg, int f)
+void TitleState_Dtor(void *tArg, int f)
 {
     T *t = (T *)tArg;
     if (t) {

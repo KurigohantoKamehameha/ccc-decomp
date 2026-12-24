@@ -1,7 +1,7 @@
-struct Sound;
-extern "C" int At3_IsPlaying(int);
+#include "game/at3_funcs.h"
+#include "game/sound_funcs.h"
 
-extern "C" int Sound_IsStreamPlaying(Sound *sound, int x)
+int Sound_IsStreamPlaying(Sound *sound, int x)
 {
     if (At3_IsPlaying(x))
         return 1;

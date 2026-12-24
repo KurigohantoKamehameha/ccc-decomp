@@ -1,5 +1,7 @@
-#include "game/funcs.h"
 #include "game/actor_funcs.h"
+#include "game/field_status_funcs.h"
+#include "game/player_funcs.h"
+#include "game/skill_data_funcs.h"
 
 struct Packet {
     unsigned char a;
@@ -31,11 +33,9 @@ struct Packet {
     }
 };
 
-extern "C" int FieldStatus_IsKnownType(int);
-extern "C" void FieldStatus_Add(void *, int, int, int);
 extern "C" void Actor_ApplyFieldEffect(Packet *);
 
-extern "C" int Player_UseSkill(void *skill, int arg)
+int Player_UseSkill(void *skill, int arg)
 {
     Actor_FindByKind(0);
     Packet p;
@@ -43,7 +43,7 @@ extern "C" int Player_UseSkill(void *skill, int arg)
     p.b = one;
     p.skill = skill;
     if (FieldStatus_IsKnownType(SkillData_Get12((int)(skill))))
-        FieldStatus_Add(skill, SkillData_Get12((int)(skill)), arg, 1);
+        FieldStatus_Add((int)skill, SkillData_Get12((int)(skill)), arg, 1);
     Actor_ApplyFieldEffect(&p);
     return one;
 }

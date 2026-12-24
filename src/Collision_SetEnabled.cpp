@@ -1,6 +1,7 @@
 #include "game/collision.h"
+#include "game/collision_funcs.h"
 
-extern "C" void Collision_SetEnabled(Collision *o, unsigned char on)
+void Collision_SetEnabled(Collision *o, unsigned char on)
 {
     if (o) {
         if (on)

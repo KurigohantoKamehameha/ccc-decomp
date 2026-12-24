@@ -1,4 +1,6 @@
 #include "game/effect_pack.h"
+#include "game/effect_pack_funcs.h"
+#include "game/effect_pack_pool_funcs.h"
 
 struct T {
     EffectPack *e;
@@ -6,9 +8,8 @@ struct T {
 };
 
 extern "C" T g_EffectPackPool;
-extern "C" int EffectPack_FindEffect(EffectPack *, int);
 
-extern "C" int EffectPackPool_FindEffect(EffectPack **out, int *res, int k)
+int EffectPackPool_FindEffect(EffectPack **out, int *res, int k)
 {
     if (!out || !res)
         return 0;
@@ -16,7 +17,7 @@ extern "C" int EffectPackPool_FindEffect(EffectPack **out, int *res, int k)
         EffectPack *e = &g_EffectPackPool.e[i];
         bool used = e->id != 0;
         if (used) {
-            *res = EffectPack_FindEffect(e, k);
+            *res = EffectPack_FindEffect(e, (const char *)k);
             if (*res) {
                 *out = &g_EffectPackPool.e[i];
                 return 1;

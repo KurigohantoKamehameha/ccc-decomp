@@ -1,8 +1,9 @@
 #include "game/script.h"
+#include "game/field_obj_funcs.h"
+#include "game/script_funcs.h"
 
 extern "C" {
 extern Script g_FieldObjScripts[];
-void Script_Release(Script *);
 
 void FieldObj_LoadScript(const char *path, int i)
 {

@@ -1,8 +1,7 @@
 #include "game/binder.h"
+#include "game/binder_funcs.h"
 
-extern "C" Binder *Binder_Get(void);
-
-extern "C" int Binder_IsSwitching(void)
+int Binder_IsSwitching(void)
 {
     Binder *g = Binder_Get();
     int r = 0;

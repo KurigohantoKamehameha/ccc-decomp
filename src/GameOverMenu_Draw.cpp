@@ -1,6 +1,7 @@
 #include "game/vec_copy.h"
 #include "game/mob.h"
 #include "game/game_over.h"
+#include "game/game_over_menu_funcs.h"
 
 struct Color {
     unsigned char b[4];

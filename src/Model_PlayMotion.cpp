@@ -1,6 +1,6 @@
 #include "game/motion.h"
-
-struct Model;
+#include "game/model_funcs.h"
+#include "game/motion_funcs.h"
 
 struct Listener {
     virtual void OnMotion(Model *, Motion *, int, int);
@@ -26,9 +26,7 @@ struct Model {
     Listener *listener;
 };
 
-extern "C" float Motion_GetLength(Motion *);
-
-extern "C" void Model_PlayMotion(Model *model, int kind, int key, unsigned char loop, unsigned char fade, float time)
+void Model_PlayMotion(Model *model, int kind, int key, unsigned char loop, unsigned char fade, float time)
 {
     Motion *m = 0;
     model->loop = loop;

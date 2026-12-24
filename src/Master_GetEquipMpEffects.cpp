@@ -1,10 +1,11 @@
 #include "game/actor.h"
-#include "game/funcs.h"
+#include "game/chara_funcs.h"
+#include "game/equip_funcs.h"
+#include "game/master_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-int Chara_GetKind();
 
 void Master_GetEquipMpEffects(Actor *actor, int *arg1, int *arg2, int arg3)
 {
@@ -16,7 +17,7 @@ void Master_GetEquipMpEffects(Actor *actor, int *arg1, int *arg2, int arg3)
 
     *arg1 = 0;
     *arg2 = 0;
-    if (Chara_GetKind() == 0) {
+    if (Chara_GetKind(actor) == 0) {
         temp_s2 = actor->data;
         temp_a0 = (*(short *)((char *)temp_s2 + 0xA));
         if (temp_a0 != -1) {

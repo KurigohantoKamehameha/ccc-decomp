@@ -1,21 +1,12 @@
 #include "game/layout.h"
 #include "game/info_matrix.h"
+#include "game/info_mat_pop_funcs.h"
+#include "game/info_matrix_ex_funcs.h"
+#include "game/info_matrix_funcs.h"
+#include "game/layout_funcs.h"
 extern "C" {
-void Layout_ClearFlags(Layout *, int);
-void Layout_PlayMotion(Layout *, int, int, int);
-void Layout_ShowPartNamed(Layout *, const char *, int);
-}
-extern "C" {
-
 extern int g_LayoutHidden;
 extern const char *g_InfoMatrixPanelParts[2], *g_InfoMatrixPanelLevelParts[4];
-int InfoMatrix_GetCharaName(InfoMatrix *, int);
-int Layout_IsMotionStopAt(Layout *, int);
-void InfoMatPop_IndexToId(int);
-int InfoMatrix_IsCharaKnown(InfoMatrix *, int);
-void InfoMatrix_UpdateLevel(InfoMatrix *);
-void InfoMatrix_GetCharaTexture(InfoMatrix *, int, int *);
-void InfoMatrixEx_SetCharacterImage(InfoMatrix *, int);
 
 void InfoMatrix_UpdateCharaPanel(InfoMatrix *matrix)
 {

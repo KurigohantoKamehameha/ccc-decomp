@@ -2,15 +2,9 @@
 #include "game/game_camera.h"
 #include "game/rng.h"
 #include "game/actor_funcs.h"
-struct Battle;
-extern "C" {
-void GameCamera_HaltShake(GameCamera *);
-void GameCamera_SetBattleMode(GameCamera *, int);
-Battle *Battle_Get(void);
-int Battle_TakeNextShot(Battle *);
-}
-
-extern "C" void GameCamera_SetMode(GameCamera *camera, int mode, bool force)
+#include "game/battle_funcs.h"
+#include "game/game_camera_funcs.h"
+void GameCamera_SetMode(GameCamera *camera, int mode, bool force)
 {
     camera->smoothFrame = 0;
     if (mode == camera->mode && !force)

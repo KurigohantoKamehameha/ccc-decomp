@@ -1,10 +1,7 @@
 #include "game/select.h"
+#include "game/select_funcs.h"
 
 extern "C" {
-
-int Select_GetCurrentArea(Select *p);
-int Select_GetAreaId(Select *p, int id);
-
 int Select_GetItemColor(Select *p, int id)
 {
     if (Select_GetCurrentArea(p) == id || Select_GetAreaId(p, id) < 0)

@@ -1,5 +1,7 @@
 #include "game/effect_texture.h"
 #include "game/texture.h"
+#include "game/effect_texture_funcs.h"
+#include "game/psp_funcs.h"
 
 extern "C" {
 struct Clut {
@@ -7,11 +9,6 @@ struct Clut {
     char p[8];
     void *data;
 };
-
-void sceGuClutMode(int, int, int, int);
-void sceGuClutLoad(int, void *);
-void sceGuTexMode(int, int, int, int);
-void sceGuTexImage(int, int, int, int, void *);
 
 void EffectTexture_Bind(EffectTexture *effectTexture, signed char arg1)
 {

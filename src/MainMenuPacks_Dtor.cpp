@@ -1,6 +1,7 @@
-#include "game/funcs.h"
+#include "game/main_menu_packs_funcs.h"
+#include "game/mem_funcs.h"
 
-extern "C" void MainMenuPacks_Dtor(void *p, int flag)
+void MainMenuPacks_Dtor(void *p, int flag)
 {
     if (p && (flag & 1))
         Mem_Free(p);

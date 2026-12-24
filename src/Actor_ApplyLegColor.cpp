@@ -1,6 +1,7 @@
 #include "game/actor.h"
 #include "game/costume.h"
 #include "game/actor_funcs.h"
+#include "game/costume_color_funcs.h"
 
 extern "C" {
 extern const ColorPair g_FemalePantsColors0[1];
@@ -21,7 +22,6 @@ extern const ColorPair g_MaleHandColors2[1];
 extern const ColorPair g_MaleHandColors3[1];
 extern const ColorPair g_MaleHandColors4[1];
 
-int CostumeColor_GetRgb(int, float *, float *, float *);
 }
 
 unsigned char Actor_ApplyLegColor(int id, Actor *actor)

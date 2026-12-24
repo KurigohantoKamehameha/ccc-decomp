@@ -1,8 +1,9 @@
+#include "game/random_funcs.h"
+
 extern "C" {
 extern unsigned int D_08AEFEE4[624];
 extern int D_08AF08A4;
 extern unsigned int D_08A2A3A4[2];
-void Random_Seed(unsigned int);
 
 unsigned int Random_Next(void)
 {

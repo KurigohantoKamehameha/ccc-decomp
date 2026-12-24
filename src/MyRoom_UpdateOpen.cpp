@@ -2,6 +2,11 @@
 #include "game/named_id.h"
 #include "game/vec.h"
 #include "game/layout.h"
+#include "game/my_room_funcs.h"
+#include "game/chara_viewer_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/menu_indicator_funcs.h"
+#include "game/selection_parts.h"
 
 struct PMF {
     short d;
@@ -25,15 +30,12 @@ int Layout_PlayMotion(void *, int, int, int);
 int Layout_IsMotionStop(void *);
 void Layout_SetPartNamed(void *, const char *, int);
 void Layout_Draw(void *);
-int Layout_FindPart(void *, const char *);
 void Layout_ShowPartNamed(void *, const char *, int);
 void Layout_GetPartPos(void *, int, Vec2A *);
 Color Layout_GetPartColorNamed(void *, const char *);
 void Layout_DrawText(void *, Vec2A *, Vec2A *, const char *, Color, int, int);
 void Layout_SetPartColor(void *, int, Color);
 void Layout_SetLayer(void *, int);
-void MenuIndicator_Init(Ind *);
-void MenuIndicator_Draw(Ind *);
 void Layout_OverridePartColor(void *, int, Color);
 void Layout_SetAllPartOffsets(void *, Vec2A *);
 void Layout_SetPriority(void *, int);
@@ -62,15 +64,10 @@ struct Ind {
     }
 };
 
-extern "C" {
-void *Mem_New(unsigned);
-void *CharaViewer_Ctor(void *);
-}
-
 struct Obj {
     char p[0x80];
 
-    Obj() { CharaViewer_Ctor(this); }
+    Obj() { CharaViewer_Ctor((CharaViewer *)this); }
 
     static void *operator new(unsigned n) { return Mem_New(n); }
 };
@@ -104,7 +101,6 @@ extern Save g_Save;
 extern const PMF MyRoom_UpdateSelect_method;
 extern const char D_089BD0E4[], D_089BD0F0[], D_089BD0C8[], D_089BD0F8[], D_089BD100[], D_089BCF48[], D_089BCEE8[],
     D_089BCF00[], D_089BCF18[], D_089BCF30[], D_089BD108[], D_089BD110[];
-void MyRoom_SetPhase(SM *, int);
 void MyRoom_SetState(SM *, PMF, bool);
 }
 
@@ -151,7 +147,7 @@ extern "C" void MyRoom_UpdateOpen(C *c)
         }
         Layout_SetLayer(&c->b, 1);
         Layout_SetFlags(&c->b, g_LayoutHidden);
-        MenuIndicator_Init(&c->ind);
+        MenuIndicator_Init((Layout *)&c->ind);
         Color k;
         k.v = 0;
         c->ind.SetC(k);
@@ -159,7 +155,7 @@ extern "C" void MyRoom_UpdateOpen(C *c)
         p.y = 0.0f;
         Layout_SetAllPartOffsets(&c->ind, &p);
         Layout_SetPriority(&c->ind, 0xE);
-        MyRoom_SetPhase(&c->sm, 1);
+        MyRoom_SetPhase((MyRoom *)&c->sm, 1);
         break;
     }
     case 1:

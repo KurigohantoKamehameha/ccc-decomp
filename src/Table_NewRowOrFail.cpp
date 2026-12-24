@@ -1,7 +1,7 @@
-#include "game/funcs.h"
+#include "game/mem_funcs.h"
+#include "game/table_funcs.h"
 
 extern "C" {
-
 unsigned int Table_NewRowOrFail(int *param_1, unsigned int param_2, int param_3)
 {
     int new_var;

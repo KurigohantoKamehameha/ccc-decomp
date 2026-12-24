@@ -1,4 +1,5 @@
 #include "game/pad.h"
+#include "game/logo_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {

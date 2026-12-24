@@ -2,6 +2,16 @@
 
 extern "C" {
 #include "game/name_request.h"
+#include "game/popup_dialog_funcs.h"
+#include "game/chunk_funcs.h"
+#include "game/file_ref_funcs.h"
+#include "game/name_entry_funcs.h"
+#include "game/task_funcs.h"
+#include "game/file_buf_funcs.h"
+#include "game/table_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/char_table_funcs.h"
+#include "game/layout_funcs.h"
 
 struct F2 {
     float x, y;
@@ -52,25 +62,9 @@ extern const char *g_NameEntryBlankChar;
 extern const char g_NameEntryScrollBarPos[1];
 void Task_Ctor(void *, int);
 void NameEntryRes_Ctor(void *);
-void Layout_Init(void *);
-void PopupDialog_Ctor(void *);
 void ScrollBar_Ctor(void *);
-void FileBuf_Ctor(void *);
-void CharTable_Ctor(void *);
 void NameEntryState_Ctor(void *);
-void NameEntry_LoadAssets(S *);
 void Task_AddChild(void *, S *);
-void Task_SetPriority(S *, int);
-void Layout_Setup(void *, int, int, int, int, int);
-void Layout_SetPartFlagsNamed(void *, const char *, int);
-void Layout_SetPartPulseStepNamed(void *, const char *, int);
-void FileRef_Set(void *, int, int);
-void CharTable_Init(void *, int);
-char *Chunk_Find(void *, int);
-unsigned int strlen(const char *);
-int Table_NewRowOrFail(void *, int, int);
-void CharTable_Set(void *, char **, int, int);
-void *memcpy(void *, const void *, unsigned int);
 void ScrollBar_SetupEx(void *, float, float, int, float, int, int, int);
 void ScrollBar_SetPos(void *, const char *);
 void ScrollBar_SetAdditive(void *);
@@ -100,10 +94,10 @@ extern "C" S *NameEntry_Init(S *s)
     Task_Ctor(s, 0);
     s->vt = NameEntry_vtable;
     NameEntryRes_Ctor(s->files);
-    Layout_Init(s->lay);
-    PopupDialog_Ctor(s->dialog);
+    Layout_Init((Layout *)s->lay);
+    PopupDialog_Ctor((PopupDialog *)s->dialog);
     ScrollBar_Ctor(s->scrollBar);
-    FileBuf_Ctor(s->text);
+    FileBuf_Ctor((FileRef *)s->text);
     CharTable_Ctor(s->kanjiTable);
     s->kanjiRow = -1;
     s->kanjiScroll = 0;
@@ -141,17 +135,17 @@ extern "C" S *NameEntry_Init(S *s)
     s->edited = 0;
     s->tableOpen = 0;
     s->scrollLocked = 0;
-    NameEntry_LoadAssets(s);
+    NameEntry_LoadAssets((NameEntry *)s);
     Task_AddChild(g_RootTask, s);
-    Task_SetPriority(s, 7);
-    Layout_Setup(s->lay, 0x401, 0x401, 0x12D, 1, 1);
-    Layout_SetPartFlagsNamed(s->lay, s_select_base_add, g_PartPulse);
-    Layout_SetPartPulseStepNamed(s->lay, s_select_base_add, 0x20);
+    Task_SetPriority((Backlog *)s, 7);
+    Layout_Setup((Layout *)s->lay, 0x401, 0x401, 0x12D, 1, 1);
+    Layout_SetPartFlagsNamed((Layout *)s->lay, s_select_base_add, g_PartPulse);
+    Layout_SetPartPulseStepNamed((Layout *)s->lay, s_select_base_add, 0x20);
     s->strings = s->files[0];
-    FileRef_Set(s->text, s->files[1], s->files[2]);
-    CharTable_Init(s->kanjiTable, 70);
+    FileRef_Set((PopupDialog *)s->text, s->files[1], s->files[2]);
+    CharTable_Init((CharTable *)s->kanjiTable, 70);
     for (unsigned int i = 0; i < 70; i++) {
-        char *text = Chunk_Find(s->text, g_NameEntryTable[i].id);
+        char *text = (char *)Chunk_Find(s->text, g_NameEntryTable[i].id);
         if (text) {
             int len = strlen(text);
             if (len >= 3) {
@@ -164,11 +158,11 @@ extern "C" S *NameEntry_Init(S *s)
                     p += k;
                     count++;
                 }
-                if (Table_NewRowOrFail(s->kanjiTable, i, count) == 1) {
+                if (Table_NewRowOrFail((int *)s->kanjiTable, i, count) == 1) {
                     char *q = text;
                     for (int j = 0; j < count; j++) {
                         int k = Len(*q);
-                        CharTable_Set(s->kanjiTable, &q, i, j);
+                        CharTable_Set((int)s->kanjiTable, &q, i, j);
                         q += k;
                     }
                 }

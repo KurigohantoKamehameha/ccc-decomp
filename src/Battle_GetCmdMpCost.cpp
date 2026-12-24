@@ -1,10 +1,10 @@
 extern "C" {
 #include "game/battle.h"
+#include "game/battle_funcs.h"
+#include "game/battle_cmd_funcs.h"
+#include "game/skill_funcs.h"
 
-int BattleCmd_IsSkill(int);
-int BattleCmd_GetSkillSlot(int);
 int Chara_GetSkill(int, int, int, int);
-int Skill_GetMpCost(int, int, int);
 
 int Battle_GetCmdMpCost(Battle *battle, int side, int slot)
 {
@@ -18,7 +18,7 @@ int Battle_GetCmdMpCost(Battle *battle, int side, int slot)
             BattleUnit *unit = Battle_UnitAt(battle->units, side);
             int actor = (int)unit->actor;
             int value = Chara_GetSkill(actor, action, 1, 0);
-            result = Skill_GetMpCost(value, actor, 0);
+            result = Skill_GetMpCost(value, (Actor *)actor, 0);
         }
     }
     return result;

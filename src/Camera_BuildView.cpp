@@ -1,11 +1,10 @@
 #include "game/vec.h"
 #include "game/camera.h"
-extern "C" void *memcpy(void *, const void *, unsigned int);
-extern "C" void Vfpu_Mat4LookAt(float *, const Vec4 *, const Vec4 *, const Vec4 *);
-extern "C" void sceVfpuMatrix4RotZ(float *, const float *, float);
-extern "C" void Camera_BuildView(Camera *);
+#include "game/camera_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/vfpu_funcs.h"
 
-extern "C" void Camera_BuildView(Camera *c)
+void Camera_BuildView(Camera *c)
 {
     Vec4 eye, at, up;
     float m[16];

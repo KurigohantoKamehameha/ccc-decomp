@@ -3,6 +3,15 @@
 #include "game/save.h"
 #include "game/vec_copy.h"
 #include "game/game_flags.h"
+#include "game/field_obj_funcs.h"
+#include "game/collision_data_funcs.h"
+#include "game/field_funcs.h"
+#include "game/model_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/event_funcs.h"
+#include "game/vfpu_funcs.h"
+#include "game/segment_funcs.h"
+#include "game/collision_group_funcs.h"
 
 struct Cam {
     char p00[0x48];
@@ -40,24 +49,9 @@ struct Tm {
 };
 
 extern "C" {
-void Vfpu_Vec3Sub(Pos3W *, const Pos3W *, const Pos3W *);
-void Vfpu_Vec3Add(Pos3W *, const Pos3W *, const Pos3W *);
-void Vfpu_Vec3Scale(Pos3W *, const Pos3W *, float);
-void Vfpu_Vec3Normalize(Pos3W *, const Pos3W *);
-float Vfpu_Sqrtf(float);
-float *Field_GetPoint(int, int *);
-int Segment_ClosestPoint(Pos3W *, Pos3W *, Pos3W *, Pos3W *);
-int Event_IsActive(void);
 float Angle_AbsDiffRad(float, float);
-float Vfpu_Sinf(float);
-float Vfpu_Cosf(float);
 void *BgField_GetCollision(void);
 void *BgField_GetCollisionList(void);
-int CollisionData_RayCast(void *, Pos3W *, Pos3W *, int, int, Pos3W *, int, int, int);
-int CollisionGroup_RayCast(void *, Pos3W *, Pos3W *, int, Pos3W *, Pos3W *, int);
-int FieldObj_RayCast(Pos3W *, Pos3W *, Pos3W *, Pos3W *);
-void Model_GetWorldMatrixById(int *, int, Mat4A *);
-double fabs(double);
 extern Pd g_Pad;
 extern Tm *g_CameraParams;
 extern const double D_089B0360, D_089B0368;
@@ -175,7 +169,7 @@ extern "C" void GameCamera_UpdateFollow(Cam *cam)
             Actor_GetPos(a, &pos);
         else {
             Actor_GetPos(a, &from);
-            float *p = Field_GetPoint(cam->pathId, &cnt);
+            float *p = (float *)Field_GetPoint(cam->pathId, (int)&cnt);
             if (p) {
                 float best_d = 999999.9f;
                 int m = 0;
@@ -185,7 +179,7 @@ extern "C" void GameCamera_UpdateFollow(Cam *cam)
                     pts[m].z = p[2];
                     m++;
                     if (m == 2) {
-                        if (Segment_ClosestPoint(&hit, &pts[0], &pts[1], &from)) {
+                        if (Segment_ClosestPoint((Vec3WA *)&hit, (const Vec3WA *)&pts[0], (const Vec3WA *)&pts[1], (const Vec3WA *)&from)) {
                             Pos3W d;
                             d = hit - from;
                             float len = Len(d);
@@ -281,7 +275,7 @@ extern "C" void GameCamera_UpdateFollow(Cam *cam)
             rb.x = eye.x;
             rb.y = eye.y - 100.0f;
             rb.z = eye.z;
-            if (CollisionData_RayCast(BgField_GetCollision(), &ra, &rb, 1, 1, &hit, 0, 0, 0)) {
+            if (CollisionData_RayCast((CollisionMesh *)BgField_GetCollision(), (Vec3WA *)&ra, (Vec3WA *)&rb, 1, 1, (Vec4A *)&hit, 0, 0, 0)) {
                 float y = hit.y;
                 if (fabs(eye.y - y) < D_089B0360)
                     eye.y = y;
@@ -294,7 +288,7 @@ extern "C" void GameCamera_UpdateFollow(Cam *cam)
         eye = n;
         if (BgField_GetCollision() && ((*(int *)&g_GameState.flags) & GAME_DUNGEON)) {
             Pos3W o2, o1;
-            if (CollisionGroup_RayCast(BgField_GetCollisionList(), &at, &eye, 4, &o1, &o2, 0) ||
+            if (CollisionGroup_RayCast((CollisionGroup *)BgField_GetCollisionList(), (Vec3WA *)&at, (Vec3WA *)&eye, 4, (Vec4A *)&o1, (Vec3WA *)&o2, 0) ||
                 FieldObj_RayCast(&at, &eye, &o1, &o2)) {
                 Copy(eye, o1);
                 k = 1.0f;
@@ -315,7 +309,7 @@ extern "C" void GameCamera_UpdateFollow(Cam *cam)
         }
         if (a->options & 0x80) {
             Mat4A m;
-            Model_GetWorldMatrixById((int *)&a->model.flags, 0xD, &m);
+            Model_GetWorldMatrixById((Model *)((int *)&a->model.flags), 0xD, &m);
             float y = m.m[13], d = y - a->position.y;
             if (fabs(d) > D_089B0368) {
                 at.y += d * 0.45f;

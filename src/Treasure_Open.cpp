@@ -2,6 +2,16 @@
 #include "game/item_param.h"
 #include "game/actor_funcs.h"
 #include "game/area_shape.h"
+#include "game/area_shape_funcs.h"
+#include "game/equip_funcs.h"
+#include "game/field_obj_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/inventory_funcs.h"
+#include "game/item_funcs.h"
+#include "game/money_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/treasure_funcs.h"
+#include "game/var_funcs.h"
 
 struct TreasureEntry {
     short silent;
@@ -20,31 +30,18 @@ struct ObjSub4 {
 extern "C" {
 extern TreasureEntry *g_TreasureTable;
 extern void *g_Sound;
-AreaShape *AreaShape_FindById(int);
-void Money_Add(int);
-int Inventory_Add(int, int, int);
-int Treasure_GetMessageKind(int, int, int);
-int FieldObj_IsRareTreasure(FieldObj *);
-void Flag_SetRareTreasure(int);
-void Flag_SetTreasure(int);
-void Var_AddClamp(int, int, int, int);
-void Treasure_SetTextVars(int, int, int);
-void AreaShape_Delete(AreaShape *);
-EquipParam *Equip_Find(int, int);
-ItemParam *Item_Find(int, int);
-void Sound_PlaySeIndex(void *, int, bool, int, int, int);
 }
 
 inline void PlaySe(int id, bool flag = false)
 {
-    Sound_PlaySeIndex(g_Sound, id, flag, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex((Sound *)g_Sound, id, flag, 0, 0x7F, 0x40);
 }
 
-extern "C" int Treasure_Open(int unused, int a1)
+int Treasure_Open(int unused, int a1)
 {
     EquipParam *eq = 0;
     TreasureEntry *tbl = g_TreasureTable;
-    AreaShape *obj = AreaShape_FindById(a1);
+    AreaShape *obj = (AreaShape *)AreaShape_FindById(a1);
     if (!tbl)
         return 0;
     int idx = ((ObjSub4 *)obj->shape)->id >> 16;
@@ -65,7 +62,7 @@ extern "C" int Treasure_Open(int unused, int a1)
             res = Treasure_GetMessageKind(e->itemKind, e->itemId, 0);
     }
     FieldObj *fo = obj->fieldObj;
-    if (FieldObj_IsRareTreasure(fo)) {
+    if (FieldObj_IsRareTreasure((int)fo)) {
         Flag_SetRareTreasure(e->flagId);
         Var_AddClamp(0x4F, 1, 0, 9999999);
     } else {
@@ -89,9 +86,9 @@ extern "C" int Treasure_Open(int unused, int a1)
         } else {
             val = e->amount;
         }
-        if (FieldObj_IsRareTreasure(fo) && eq)
+        if (FieldObj_IsRareTreasure((int)fo) && eq)
             act->aiEvents |= 0x200000;
-        else if (FieldObj_IsRareTreasure(fo))
+        else if (FieldObj_IsRareTreasure((int)fo))
             act->aiEvents |= 0x1000;
         else if (val < 100)
             act->aiEvents |= 0x100000;

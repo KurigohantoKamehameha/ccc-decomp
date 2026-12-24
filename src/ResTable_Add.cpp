@@ -1,9 +1,9 @@
 #include "game/res_table.h"
+#include "game/res_table_funcs.h"
 
 extern "C" ResTableEntry g_ResTable[256];
-extern "C" void *ResTable_LoadFile(void *, ResTableEntry *, int);
 
-extern "C" void *ResTable_Add(const char *a, int id)
+void *ResTable_Add(const char *a, int id)
 {
     int i;
     ResTableEntry *e;
@@ -15,5 +15,5 @@ extern "C" void *ResTable_Add(const char *a, int id)
     }
     if (i == 256)
         return 0;
-    return ResTable_LoadFile((void *)a, e, id);
+    return (void *)ResTable_LoadFile(a, e, id);
 }

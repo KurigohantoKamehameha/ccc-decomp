@@ -1,6 +1,8 @@
+#include "game/text_funcs.h"
+
 extern "C" int g_TextNumberVars[];
 
-extern "C" int Text_GetNumberVar(int i)
+int Text_GetNumberVar(int i)
 {
     return g_TextNumberVars[i];
 }

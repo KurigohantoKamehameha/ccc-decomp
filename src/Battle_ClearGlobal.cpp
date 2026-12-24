@@ -1,7 +1,8 @@
+#include "game/battle_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-void Battle_ClearGlobalStub(void);
 extern int g_Battle;
 
 void Battle_ClearGlobal(void)

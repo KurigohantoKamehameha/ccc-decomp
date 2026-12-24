@@ -1,6 +1,7 @@
 #include "game/game_camera.h"
+#include "game/game_camera_funcs.h"
 
-extern "C" float GameCamera_GetFov(GameCamera *camera)
+float GameCamera_GetFov(GameCamera *camera)
 {
     return camera->fov;
 }

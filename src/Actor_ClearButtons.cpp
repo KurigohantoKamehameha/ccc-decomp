@@ -1,8 +1,5 @@
 #include "game/actor_funcs.h"
-
-extern "C" {
-void *memset(void *, int, unsigned int);
-}
+#include "game/libc_funcs.h"
 
 void Actor_ClearButtons(Actor *actor)
 {

@@ -1,6 +1,7 @@
 #include "game/unit_events.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" void BattleUnit_QueueRoll(BattleUnit *owner, int index, unsigned int value, int extra, float amount)
+void BattleUnit_QueueRoll(BattleUnit *owner, int index, unsigned int value, int extra, float amount)
 {
     if ((int)(value | index) < 0) {
         return;

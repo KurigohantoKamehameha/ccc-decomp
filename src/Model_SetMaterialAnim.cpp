@@ -1,7 +1,7 @@
 #include "game/model.h"
-struct MaterialAnim;
+#include "game/model_funcs.h"
 
-extern "C" void Model_SetMaterialAnim(Model *t, MaterialAnim *v)
+void Model_SetMaterialAnim(Model *t, MaterialAnim *v)
 {
     t->materialAnim = (void *)(v);
 }

@@ -1,7 +1,7 @@
 #include "game/enemy_flag.h"
+#include "game/minimap_flags_funcs.h"
 
 extern "C" {
-
 typedef struct EnemyFlag EnemyFlag;
 
 extern void MinimapFlags_Remove(EnemyFlag *enemyFlag, int v)

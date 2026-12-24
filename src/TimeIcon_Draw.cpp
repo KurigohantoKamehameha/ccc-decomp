@@ -1,5 +1,9 @@
 #include "game/layout.h"
 #include "game/vec_copy.h"
+#include "game/sg_entry_funcs.h"
+#include "game/time_icon_funcs.h"
+#include "game/surface_funcs.h"
+#include "game/selection_parts.h"
 
 struct Surf0 {
     Pos2W pos;
@@ -31,13 +35,10 @@ union Color {
 };
 
 extern "C" {
-void SgEntry_Dtor(Info *, int);
 void Layout_SetPartNamed(Layout *, const char *, int);
 void Layout_Draw(Layout *);
-void *Layout_FindPart(Layout *, const char *);
 void Layout_GetPartPos(Layout *, void *, Pos2W *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
-void Surface_SetResource(void *, int);
 extern const char s_0[1], s_day_no[1];
 extern const char *g_TimeIconPart;
 }
@@ -48,10 +49,10 @@ struct Info {
 
     Info() {}
 
-    ~Info() { SgEntry_Dtor(this, 2); }
+    ~Info() { SgEntry_Dtor((AssetSelection *)this, 2); }
 };
 
-extern "C" void TimeIcon_Draw(void *sArg)
+void TimeIcon_Draw(void *sArg)
 {
     S *s = (S *)sArg;
     Info st;
@@ -67,14 +68,14 @@ extern "C" void TimeIcon_Draw(void *sArg)
     Layout_SetPartNamed(lay, s_day_no, n + res);
     Layout_Draw(lay);
     Pos2W pos(0.0f, 0.0f);
-    Layout_GetPartPos(lay, Layout_FindPart(lay, g_TimeIconPart), &pos);
+    Layout_GetPartPos(lay, (void *)Layout_FindPart(lay, (int)g_TimeIconPart), &pos);
     Color c = Layout_GetPartColorNamed(lay, g_TimeIconPart);
     int v = c.word;
     for (unsigned int i = 0; i < 3; i++) {
         if ((int)i < n)
-            Surface_SetResource(&s->surf[i], 0x100015);
+            Surface_SetResource((Surface *)&s->surf[i], 0x100015);
         else
-            Surface_SetResource(&s->surf[i], 0x100014);
+            Surface_SetResource((Surface *)&s->surf[i], 0x100014);
         Surf *f = &s->surf[i];
         f->pos = pos;
         f->color = v;

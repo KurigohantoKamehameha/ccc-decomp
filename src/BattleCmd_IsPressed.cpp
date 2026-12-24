@@ -1,5 +1,6 @@
 extern "C" {
 #include "game/pad.h"
+#include "game/battle_cmd_funcs.h"
 }
 
 static inline int Pressed(int v)
@@ -10,7 +11,7 @@ static inline int Pressed(int v)
     return r;
 }
 
-extern "C" unsigned char BattleCmd_IsPressed(int k)
+unsigned char BattleCmd_IsPressed(int k)
 {
     unsigned char r = 0;
     switch (k) {

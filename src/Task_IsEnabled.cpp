@@ -1,3 +1,5 @@
+#include "game/task_funcs.h"
+
 struct E8 {
     int a;
     unsigned char b;
@@ -9,7 +11,7 @@ struct O {
     E8 e[2];
 };
 
-extern "C" unsigned char Task_IsEnabled(void *oArg)
+unsigned char Task_IsEnabled(void *oArg)
 {
     O *o = (O *)oArg;
     unsigned char r = 0;

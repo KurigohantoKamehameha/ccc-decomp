@@ -1,6 +1,8 @@
 #include "game/layout_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/selection_parts.h"
 
-extern "C" int Layout_FindPart(Layout *layout, const char *name)
+int Layout_FindPart(Layout *layout, const char *name)
 {
     if (!layout->mob)
         return -1;

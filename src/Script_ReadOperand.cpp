@@ -1,4 +1,5 @@
 #include "game/script.h"
+#include "game/script_funcs.h"
 
 extern "C" {
 int *Script_ReadOperand(Script *s, int *pc, int **out)

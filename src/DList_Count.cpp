@@ -1,6 +1,7 @@
 #include "game/dlist.h"
+#include "game/d_list_funcs.h"
 
-extern "C" int DList_Count(DListNode *dListNode)
+int DList_Count(DListNode *dListNode)
 {
     int n = 0;
     DListNode *p;

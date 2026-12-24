@@ -1,17 +1,14 @@
-struct ActorMotion;
-extern "C" int LookAt_IsMotionAllowed();
-extern "C" int LookAt_IsBodyAllowed(int);
-extern "C" int LookAt_ReadBodyYaw(int);
+#include "game/look_at_funcs.h"
 
-extern "C" void LookAt_SyncBody(ActorMotion *motion)
+void LookAt_SyncBody(ActorMotion *motion)
 {
-    int r0 = LookAt_IsMotionAllowed();
+    int r0 = LookAt_IsMotionAllowed(motion);
     if (r0 == 0) {
         return;
     }
-    int r1 = LookAt_IsBodyAllowed((int)motion);
+    int r1 = LookAt_IsBodyAllowed(motion);
     if (r1 == 0) {
         return;
     }
-    LookAt_ReadBodyYaw((int)motion);
+    LookAt_ReadBodyYaw(motion);
 }

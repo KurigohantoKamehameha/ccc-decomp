@@ -1,6 +1,9 @@
 #include "game/field_obj_list.h"
 #include "game/field_obj.h"
 #include "game/actor_funcs.h"
+#include "game/field_obj_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 extern char *g_FieldObjLists[1];
@@ -14,8 +17,6 @@ extern char D_089BD9E8[1];
 extern char D_089BD9F8[1];
 extern char D_089BDA08[1];
 extern char D_089BDA18[1];
-int strcmp(const char *, const char *);
-void Flag_SetDoor(int, int);
 
 void FieldObj_SetDoor(int id, int on)
 {

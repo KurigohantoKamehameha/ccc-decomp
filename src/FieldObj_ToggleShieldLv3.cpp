@@ -1,11 +1,12 @@
 #include "game/field_obj_list.h"
 #include "game/field_obj.h"
+#include "game/field_obj_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 extern char *g_FieldObjLists[1];
 extern char D_089BDA4C[1];
-int strcmp(const char *, const char *);
-void Flag_SetShieldLv3(int, int);
 
 void FieldObj_ToggleShieldLv3(int id, int on)
 {

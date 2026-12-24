@@ -1,8 +1,8 @@
 #include "game/effect_track.h"
+#include "game/effect_track_funcs.h"
+#include "game/vfpu_funcs.h"
 
-extern "C" int sceVfpuMemset(void *, int, int);
-
-extern "C" void EffectTrack_Clear(EffectTrack *effectTrack)
+void EffectTrack_Clear(EffectTrack *effectTrack)
 {
     effectTrack->data = 0;
     effectTrack->flags = 0;
@@ -10,5 +10,5 @@ extern "C" void EffectTrack_Clear(EffectTrack *effectTrack)
     effectTrack->id = -1;
     effectTrack->liveCount = 0;
     effectTrack->emitterCount = 0;
-    sceVfpuMemset(((char *)effectTrack + 8), -1, 0x40);
+    sceVfpuMemset((unsigned char *)((char *)effectTrack + 8), -1, 0x40);
 }

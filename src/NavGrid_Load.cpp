@@ -1,3 +1,6 @@
+#include "game/file_funcs.h"
+#include "game/nav_grid_funcs.h"
+
 struct Hp {
     int f0, f4, f8;
     unsigned char bC, bD;
@@ -17,12 +20,10 @@ struct H {
     int *routes;
 };
 
-extern "C" H *File_Load(void *, int, void *, int, void *, int);
-
-extern "C" void *NavGrid_Load(char *name)
+void *NavGrid_Load(char *name)
 {
     Hp hp;
-    H *h = File_Load(name, 0, 0, -1, 0, 0);
+    H *h = (H *)File_Load(name, 0, 0, -1, 0, 0);
     if (!h)
         return 0;
     if (!(h->flags & 1)) {

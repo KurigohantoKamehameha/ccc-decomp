@@ -1,6 +1,8 @@
 #include "game/vec.h"
 #include "game/layout.h"
 #include "game/actor_funcs.h"
+#include "game/selection_parts.h"
+#include "game/chara_funcs.h"
 
 extern "C" {
 struct __attribute__((aligned(16))) VZ : Vec2WA {
@@ -68,11 +70,9 @@ Entry *Equip_GetSlot0(void);
 Entry *Equip_GetSlot1(void);
 int Equip_GetOwnedCount(Entry *);
 void Layout_DrawTextNamed(Layout *, const char *, Vec2WA *, const char *, Vec2WA *, int, int, int, unsigned char);
-int Layout_FindPart(Layout *, const char *);
 void Layout_GetPartPos(Layout *, int, Vec2WA *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
 void Layout_OverridePartColorNamed(Layout *, const char *, Color);
-int Chara_GetMaxMp(void *);
 void Shop_DrawCounter(S *, Vec2WA *, int, Color);
 int Equip_FindOwned(int, int, Entry **, int *);
 int Equip_GetBoostedMpSlot0(Entry *);
@@ -125,7 +125,7 @@ extern "C" void Shop_DrawEquipSlots(S *shop)
         Layout_OverridePartColorNamed(&shop->lay, g_ShopSlot02Part, c);
     }
     VZ q;
-    Layout_GetPartPos(&shop->lay, Layout_FindPart(&shop->lay, g_ShopItemIcon00Part), &q);
+    Layout_GetPartPos(&shop->lay, Layout_FindPart(&shop->lay, (int)g_ShopItemIcon00Part), &q);
     Color cq = Layout_GetPartColorNamed(&shop->lay, g_ShopItemIcon00Part);
     shop->a.pos = q;
     shop->a.color = cq.word;
@@ -145,9 +145,9 @@ extern "C" void Shop_DrawEquipSlots(S *shop)
     int hp = 0;
     void *actor = Actor_FindByKind(0);
     if (actor)
-        hp = Chara_GetMaxMp(actor);
+        hp = Chara_GetMaxMp((Actor *)actor);
     VZ r;
-    Layout_GetPartPos(&shop->lay, Layout_FindPart(&shop->lay, g_ShopSharNo0600Part), &r);
+    Layout_GetPartPos(&shop->lay, Layout_FindPart(&shop->lay, (int)g_ShopSharNo0600Part), &r);
     r.x -= 12.0f;
     Color cr = Layout_GetPartColorNamed(&shop->lay, g_ShopSharNo0600Part);
     if (sel->equipSlot == 0)
@@ -155,7 +155,7 @@ extern "C" void Shop_DrawEquipSlots(S *shop)
     else if (sel->equipSlot == 1)
         Shop_DrawCounter(shop, &r, hp, cr);
     VZ t;
-    Layout_GetPartPos(&shop->lay, Layout_FindPart(&shop->lay, g_ShopSharNo0601Part), &t);
+    Layout_GetPartPos(&shop->lay, Layout_FindPart(&shop->lay, (int)g_ShopSharNo0601Part), &t);
     t.x -= 12.0f;
     Color ct = Layout_GetPartColorNamed(&shop->lay, g_ShopSharNo0601Part);
     Entry *e = 0;
@@ -182,7 +182,7 @@ extern "C" void Shop_DrawEquipSlots(S *shop)
             VN u(-8.0f, 0.0f);
             Layout_DrawTextNamed(&shop->lay, g_ShopEquipSlotsFont00Part, &g_LayoutTextScale, f->name, &u, 0, 3, -1, 0);
             VZ w;
-            Layout_GetPartPos(&shop->lay, Layout_FindPart(&shop->lay, g_ShopItemIcon01Part), &w);
+            Layout_GetPartPos(&shop->lay, Layout_FindPart(&shop->lay, (int)g_ShopItemIcon01Part), &w);
             Color cw = Layout_GetPartColorNamed(&shop->lay, g_ShopItemIcon01Part);
             shop->c.pos = w;
             shop->c.color = cw.word;

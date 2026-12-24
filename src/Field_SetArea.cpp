@@ -1,9 +1,9 @@
-#include "game/funcs.h"
+#include "game/field_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void TexBank_SetUseEdram(int);
 
 void Field_SetArea(int arg0)
 {

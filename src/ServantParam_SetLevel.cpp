@@ -1,4 +1,5 @@
 #include "game/actor_params.h"
+#include "game/servant_param_funcs.h"
 
 extern "C" {
 void ServantParam_SetLevel(int level, ServantParam *params)

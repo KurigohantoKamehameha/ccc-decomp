@@ -1,20 +1,20 @@
 #include "game/effect_model.h"
+#include "game/effect_model_funcs.h"
+#include "game/model_funcs.h"
+#include "game/motion_funcs.h"
+#include "game/uv_anim_data_funcs.h"
 
-extern "C" int Model_Relocate(int);
-extern "C" int Motion_Relocate(int);
-extern "C" int UvAnimData_Relocate(int);
-
-extern "C" void EffectModel_Prepare(EffectModel *effectModel)
+void EffectModel_Prepare(EffectModel *effectModel)
 {
     if (!(effectModel == 0)) {
         if (!(((int)effectModel->model) == 0)) {
-            Model_Relocate(((int)effectModel->model));
+            Model_Relocate((Model *)effectModel->model);
         }
         if (!(((int)effectModel->motion) == 0)) {
-            Motion_Relocate(((int)effectModel->motion));
+            Motion_Relocate((Motion *)effectModel->motion);
         }
         if (!(((int)effectModel->uvAnim) == 0)) {
-            UvAnimData_Relocate(((int)effectModel->uvAnim));
+            UvAnimData_Relocate((UvAnimData *)effectModel->uvAnim);
         }
     }
     return;

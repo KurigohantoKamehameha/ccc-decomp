@@ -1,19 +1,15 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/vec.h"
+#include "game/mat4_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
-void sceVfpuMatrix4RotX(Mat4 *, float, Mat4 *);
-void sceVfpuMatrix4RotY(Mat4 *, float, Mat4 *);
-void sceVfpuMatrix4RotZ(Mat4 *, float, Mat4 *);
-
 void Mat4_RotateLocalXYZ(Mat4 *out, Mat4 *b, float x, float y, float z)
 {
     Mat4 r;
     Vfpu_Mat4Identity(&r);
-    sceVfpuMatrix4RotX(&r, x, &r);
-    sceVfpuMatrix4RotY(&r, y, &r);
-    sceVfpuMatrix4RotZ(&r, z, &r);
+    sceVfpuMatrix4RotX(&r, &r, x);
+    sceVfpuMatrix4RotY(&r, &r, y);
+    sceVfpuMatrix4RotZ(&r, &r, z);
     Vfpu_Mat4Mul(b, b, &r);
     *out = *b;
 }

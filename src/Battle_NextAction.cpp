@@ -2,8 +2,12 @@
 #include "game/battle_unit.h"
 #include "game/layout.h"
 #include "game/battle_hud.h"
+#include "game/sound_funcs.h"
+#include "game/effect_system_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/chara_funcs.h"
 extern "C" {
-
 inline int Cc(BattleHud *d, int i)
 {
     HudSlot *p = d->logSlots;
@@ -21,18 +25,6 @@ extern int g_LayoutHidden;
 extern void *g_Sound;
 void BattleUnit_TickEffects(BattleUnit *, void *);
 void BattleUnit_EndTurn(BattleUnit *);
-int Chara_GetHp(Actor *);
-BattleHud *Battle_GetHud(void);
-void Layout_SetFlags(void *, int);
-int Battle_CheckDown(Battle *, void *);
-int Battle_IsAutoBattle(void);
-int Battle_IsKind2FPair(void);
-void *EffectSystem_Create(int, int);
-void Sound_PlaySeIndex(void *, int, bool, void *, int, int);
-int Battle_HasSupportAction(Battle *);
-void Battle_StartSupportAction(Battle *);
-int Battle_HasExtraSkillAt(Battle *, int);
-void Battle_StartExtraSkill(Battle *);
 
 inline BattleUnit *At(BattleUnit **u, int i)
 {
@@ -43,7 +35,7 @@ inline BattleUnit *At(BattleUnit **u, int i)
 
 inline void Play(int id, bool ch)
 {
-    Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, 0x7F, 0x40);
 }
 
 int Battle_NextAction(Battle *battle)
@@ -99,7 +91,7 @@ int Battle_NextAction(Battle *battle)
         Battle_StartSupportAction(battle);
     } else if (!next && Battle_HasExtraSkillAt(battle, battle->actionIdx)) {
         battle->stateFlags |= 0x100;
-        Battle_StartExtraSkill(battle);
+        Battle_StartExtraSkill((BattleView *)battle);
     } else
         battle->stateFlags |= 1;
     battle->betweenActions = 0;

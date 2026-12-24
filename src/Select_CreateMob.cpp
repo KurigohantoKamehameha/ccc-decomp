@@ -1,11 +1,11 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/layout.h"
+#include "game/menu_indicator_funcs.h"
+#include "game/select_funcs.h"
 
 extern "C" {
-
 extern int g_RootTask;
-void MenuIndicator_Init(unsigned int param_1);
 void Layout_SetLayer(Layout *param_1, unsigned int param_2);
 void Layout_SetPriority(Layout *param_1, unsigned int param_2);
 void Task_SetPriority(int param_1, int param_2);
@@ -22,7 +22,7 @@ void Select_CreateMob(int param_1)
     *((int *)(param_1 + 0x4c)) = iVar2;
     *(*((unsigned int **)(iVar2 + 0x1c))) = new_var;
     iVar2 = param_1 + 0x50;
-    MenuIndicator_Init(iVar2);
+    MenuIndicator_Init((Layout *)iVar2);
     Layout_SetPriority((Layout *)iVar2,
         *((unsigned int *)((*((int *)((*((int *)((*((int *)(param_1 + 0x4c))) + 4))) + 0x88))) + 0x10)));
     Layout_SetLayer((Layout *)iVar2, *((unsigned int *)((*((int *)((*((int *)(param_1 + 0x4c))) + 4))) + 0xd0)));

@@ -1,5 +1,6 @@
-extern "C" {
+#include "game/mission_funcs.h"
 
+extern "C" {
 int __record_needed_destruction(int *, int *);
 extern int g_MissionGlobalDtorNode;
 extern int g_MissionText;

@@ -1,4 +1,5 @@
 #include "game/vec.h"
+#include "game/mat4_funcs.h"
 
 struct S1;
 
@@ -10,7 +11,7 @@ struct S1 {
     float m13;
 };
 
-extern "C" Mat4 *Mat4_ScaleRow1(Mat4 *p0, const void *p1Arg, float x0)
+Mat4 *Mat4_ScaleRow1(Mat4 *p0, const void *p1Arg, float x0)
 {
     S1 *p1 = (S1 *)p1Arg;
     p0->m[4] = (p1->m10 * x0);

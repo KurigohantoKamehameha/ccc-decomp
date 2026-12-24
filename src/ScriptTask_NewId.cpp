@@ -1,6 +1,7 @@
+#include "game/script_task_funcs.h"
+
 extern "C" {
 extern int D_08A2A250;
-int ScriptTask_FindById(int);
 
 int ScriptTask_NewId(void)
 {

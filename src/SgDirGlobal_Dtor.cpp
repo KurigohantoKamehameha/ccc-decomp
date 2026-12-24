@@ -1,6 +1,7 @@
-#include "game/funcs.h"
+#include "game/mem_funcs.h"
+#include "game/sg_dir_global_funcs.h"
 
-extern "C" void SgDirGlobal_Dtor(void *p, int flag)
+void SgDirGlobal_Dtor(void *p, int flag)
 {
     if (p && (flag & 1))
         Mem_Free(p);

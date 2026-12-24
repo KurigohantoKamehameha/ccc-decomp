@@ -1,4 +1,5 @@
 #include "game/chara_rotation_list.h"
+#include "game/chara_rotation_list_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {

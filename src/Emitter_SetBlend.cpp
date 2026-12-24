@@ -1,4 +1,8 @@
 #include "game/emitter.h"
+#include "game/color_keys_funcs.h"
+#include "game/effect_render_funcs.h"
+#include "game/emitter_funcs.h"
+#include "game/psp_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -6,12 +10,6 @@ extern "C" {
 
 extern int D_08AEFE70;
 extern unsigned int D_08AEFE74;
-void EffectRender_ResetColor(void);
-int ColorKeys_GetBlend(int);
-void sceGuBlendFunc(int, int, int, int, int);
-void EffectRender_ResetDepth(void);
-void EffectRender_ResetTexCount(void);
-void sceGuDepthMask(int);
 
 void Emitter_SetBlend(Emitter *a)
 {
@@ -23,7 +21,7 @@ void Emitter_SetBlend(Emitter *a)
         }
         D_08AEFE70 = a->kind;
     }
-    c = ColorKeys_GetBlend((int)a->colorKeys);
+    c = ColorKeys_GetBlend(a->colorKeys);
     if (c != D_08AEFE74) {
         if (c == 0) {
             sceGuBlendFunc(0, 2, 3, 0, 0);

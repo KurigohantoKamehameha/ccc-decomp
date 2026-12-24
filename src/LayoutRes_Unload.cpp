@@ -1,8 +1,8 @@
 #include "game/layout_res.h"
+#include "game/layout_res_funcs.h"
 extern "C" LayoutResEntry g_LayoutRes[256];
-extern "C" void LayoutRes_FreeSlot(int);
 
-extern "C" void LayoutRes_Unload(int id)
+void LayoutRes_Unload(int id)
 {
     int i;
     LayoutResEntry *e;

@@ -1,6 +1,7 @@
 #include "game/hud_help.h"
+#include "game/hud_help_funcs.h"
 
-extern "C" void HudHelp_Clear(HudHelp *help)
+void HudHelp_Clear(HudHelp *help)
 {
     help->kind = -1;
     help->frame = -1;

@@ -1,6 +1,8 @@
+#include "game/screen_fx_funcs.h"
+
 extern "C" int FieldScreen_IsFieldFadeDone();
 
-extern "C" int ScreenFx_IsFieldFadeDone(void)
+int ScreenFx_IsFieldFadeDone(void)
 {
     return FieldScreen_IsFieldFadeDone();
 }

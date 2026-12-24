@@ -1,11 +1,12 @@
 #include "game/binder.h"
+#include "game/binder_funcs.h"
+#include "game/install_funcs.h"
 
-extern "C" Binder *Binder_Get(void);
 extern "C" char D_089BE5C0[1];
 extern "C" char D_089BE63C[1];
 extern "C" int func_08970A00(int, int, const char *, int, const char *, int, int, int *);
 
-extern "C" int Install_OpenSavedDns(void)
+int Install_OpenSavedDns(void)
 {
     Binder *g = Binder_Get();
     const char *t = D_089BE63C;

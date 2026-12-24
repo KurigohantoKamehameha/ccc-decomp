@@ -1,11 +1,12 @@
 #include "game/bg_field_model.h"
 #include "game/bg_field.h"
+#include "game/bg_field_funcs.h"
+#include "game/model_funcs.h"
 
 extern "C" float Motion_GetLength(int);
-extern "C" void Model_Update(void *);
 #define MIN(a, b) ((a) <= (b) ? (a) : (b))
 
-extern "C" void BgField_PlayModel(BgField *bgField, int i, bool on)
+void BgField_PlayModel(BgField *bgField, int i, bool on)
 {
     BgFieldModel *e = &((BgFieldModel *)bgField->models)[i];
     if (e == 0 || !(e->flags & 1))
@@ -18,7 +19,7 @@ extern "C" void BgField_PlayModel(BgField *bgField, int i, bool on)
             float one = 1.0f;
             e->model.speedScale = one;
         }
-        Model_Update(((char *)&e->model));
+        Model_Update(&e->model);
     }
     e->model.motionPaused = on & 0xFF;
 }

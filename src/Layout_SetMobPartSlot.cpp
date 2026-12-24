@@ -1,4 +1,5 @@
 #include "game/layout_funcs.h"
+#include "game/mob_funcs.h"
 
 extern "C" {
 int Layout_SetMobPartSlot(Layout *layout, int part, int image, int index)

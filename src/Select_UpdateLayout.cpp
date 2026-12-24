@@ -1,7 +1,7 @@
 #include "game/layout.h"
 #include "game/mob.h"
+#include "game/mob_funcs.h"
 extern "C" {
-
 typedef struct Rect
 {
     float x, y;
@@ -30,8 +30,6 @@ extern char D_089BCB6C[1];
 extern char D_089BCAE0[1];
 extern char D_089BCB1C[1];
 extern char D_089BCB64[1];
-extern int Mob_FindPart(void *, const char *);
-extern void Mob_GetPartPos(void *, int, Rect *);
 extern Color Mob_GetPartColor(void *, int);
 extern void Layout_SetPartAlpha(void *, int, Color);
 

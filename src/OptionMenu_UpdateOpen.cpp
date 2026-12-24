@@ -4,24 +4,22 @@
 extern "C" {
 #include "game/surface_setup.h"
 #include "game/option_menu.h"
+#include "game/menu_indicator_funcs.h"
+#include "game/selection_parts.h"
+#include "game/option_menu_funcs.h"
 extern const char s_shar_32x32_00_4[1], s_shar_32x32_01_3[1], s_shar_icon_00[1], s_shar_csr_00_3[1],
     s_shar_no_01_00_2[1], s_shar_no_01_01[1], s_shar_no_01_02[1], s_shar_no_01_03[1], s_opt_csr_l[1],
     OptionMenu_UpdateMain_method[1];
 extern const char *g_OptionMenuOptCsr01Part, *g_OptionMenuOptCsr02Part;
 extern int D_08A2933C;
-void OptionMenu_SetPhase(void *, int);
 void OptionMenu_SetState(void *, const char *, int);
-void OptionMenu_LoadConfig(OptionMenu *);
 void Layout_Setup(void *, int, int, int, bool, bool);
 void Layout_SetFlags(void *, int);
 void Layout_SetLayer(void *, int);
-void MenuIndicator_Init(void *);
-int Layout_FindPart(void *, const char *);
 int Layout_SetPart(void *, int, int);
 void Layout_ShowPartImageNamed(void *, const char *, int);
 void Layout_PlayMotion(void *, int, bool, int);
 void Layout_ShowPart(void *, int, int);
-void OptionMenu_SetStageParts(OptionMenu *);
 int Layout_IsMotionStop(void *);
 
 void OptionMenu_UpdateOpen(OptionMenu *screen)
@@ -43,7 +41,7 @@ void OptionMenu_UpdateOpen(OptionMenu *screen)
         MenuIndicator_Init(&screen->indicator);
         PartId names[3] = {{s_shar_32x32_00_4, 0x134000C}, {s_shar_32x32_01_3, 0x134000C}, {s_shar_icon_00, 0x1340011}};
         for (unsigned int i = 0; i < 3; i++)
-            Layout_SetPart(l, Layout_FindPart(l, names[i].name), names[i].id);
+            Layout_SetPart(l, Layout_FindPart(l, (int)names[i].name), names[i].id);
         const char *hide[8] = {s_shar_csr_00_3, s_shar_no_01_00_2, s_shar_no_01_01, s_shar_no_01_02, s_shar_no_01_03,
             s_opt_csr_l, g_OptionMenuOptCsr01Part, g_OptionMenuOptCsr02Part};
         for (unsigned int i = 0; i < 8; i++)

@@ -1,6 +1,8 @@
+#include "game/field_effect_funcs.h"
+
 extern "C" int EffectSlots_RemoveFinished();
 
-extern "C" void FieldEffect_RemoveFinished(void)
+void FieldEffect_RemoveFinished(void)
 {
     EffectSlots_RemoveFinished();
 }

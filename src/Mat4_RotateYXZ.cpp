@@ -1,11 +1,8 @@
 #include "game/vec.h"
+#include "game/mat4_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
-void sceVfpuMatrix4RotY(struct Mat4 *, struct Mat4 *, float);
-void sceVfpuMatrix4RotX(struct Mat4 *, struct Mat4 *, float);
-void sceVfpuMatrix4RotZ(struct Mat4 *, struct Mat4 *, float);
-void Vfpu_Mat4Mul(struct Mat4 *, struct Mat4 *, struct Mat4 *);
-
 Mat4 *Mat4_RotateYXZ(Mat4 *out, Mat4 *in, float x, float y, float z)
 {
     struct Mat4 mx, my, mz, t1, t2;

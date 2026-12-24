@@ -1,5 +1,8 @@
 #include "game/tex_ref.h"
 #include "game/palette.h"
+#include "game/gfx_funcs.h"
+#include "game/psp_funcs.h"
+#include "game/tex_ref_funcs.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -12,13 +15,7 @@ typedef struct Tex {
 extern int g_CurrentBlend;
 extern int g_RecolorMode;
 extern int D_08A29810[1];
-int TexRef_GetClutSize(TexRef *);
 void *func_089966EC(int, int);
-void Gfx_RecolorClut(Tex *, int, void *, void *);
-void sceGuClutMode(int, int, int, int);
-int TexRef_GetClutBlocks(TexRef *);
-void sceGuClutLoad(int, const void *);
-void sceGuBlendFunc(int, int, int, int, int);
 
 void Gfx_BindTexture(TexRef *texRef, int mode, int arg2)
 {

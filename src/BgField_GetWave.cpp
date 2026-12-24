@@ -1,10 +1,9 @@
 #include "game/bg_field.h"
+#include "game/bg_field_funcs.h"
 
-extern "C" BgField *BgField_Get();
-
-extern "C" void *BgField_GetWave(void)
+void *BgField_GetWave(void)
 {
-    BgField *p = BgField_Get();
+    BgField *p = (BgField *)BgField_Get();
     if (!p)
         return 0;
     return p->wave;

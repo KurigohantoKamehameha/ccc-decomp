@@ -1,5 +1,6 @@
 extern "C" {
 #include "game/battle.h"
+#include "game/battle_funcs.h"
 
 struct Combatant {
     char pad00[0x1B90];

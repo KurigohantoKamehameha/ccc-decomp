@@ -1,3 +1,5 @@
+#include "game/day_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

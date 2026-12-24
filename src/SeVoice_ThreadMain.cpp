@@ -1,7 +1,8 @@
 #include "game/sound.h"
+#include "game/se_voice_funcs.h"
+#include "game/sound_funcs.h"
 
 extern "C" {
-
 struct SndSys {
     unsigned int h00;
     int h04;
@@ -14,8 +15,6 @@ static SndSys *g_SeVoices;
 
 void func_0899B564(void *);
 void func_08999F68(int, int, int, void *);
-void SeVoice_SetVolume(int, int);
-void Sound_StopNote(int, unsigned int);
 void sceKernelExitThread(int);
 }
 
@@ -29,7 +28,7 @@ static inline float ClampF(const float &v, const float &lo, const float &hi)
     return v < lo ? lo : (v <= hi ? v : hi);
 }
 
-extern "C" int SeVoice_ThreadMain(void)
+int SeVoice_ThreadMain(void)
 {
     int buf = 0;
     while (g_SeVoiceThreadRunning) {

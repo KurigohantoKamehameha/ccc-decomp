@@ -1,6 +1,9 @@
 #include "game/tex_ref.h"
 #include "game/render_task.h"
 #include "game/mob_layout.h"
+#include "game/render_task_funcs.h"
+#include "game/tex_bank_funcs.h"
+#include "game/layout_res_funcs.h"
 
 struct Entry88 {
     char pad0[0xC];
@@ -24,15 +27,13 @@ struct Entry88 {
 
 extern "C" {
 extern int g_NamePlateLayer;
-MobLayout *LayoutRes_Get(int, int);
-TexRef *TexBank_GetImage(int);
 void Gfx_DrawSprite(float, float, float, float, float, int, int, int, int, int, int);
 }
 
-extern "C" int RenderTask_DrawPortrait(void *a0, RenderTask *info)
+int RenderTask_DrawPortrait(void *a0, RenderTask *info)
 {
     if (info->frame != -1) {
-        MobLayout *res = LayoutRes_Get(0x20, 1);
+        MobLayout *res = (MobLayout *)LayoutRes_Get(0x20, 1);
         Entry88 *e = &((Entry88 *)res->parts)[((int)info->param)];
         if (e->u.c.a) {
             int hi = info->frame >> 16;

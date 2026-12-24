@@ -1,10 +1,9 @@
 #include "game/save.h"
 #include "game/actor_funcs.h"
 #include "game/game_flags.h"
+#include "game/field_status_funcs.h"
 
 extern "C" {
-int FieldStatus_GetFlags(void);
-
 int Actor_GetFieldSpeed(Actor *actor)
 {
     if (g_GameState.flags & GAME_DUNGEON) {

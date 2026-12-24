@@ -1,6 +1,7 @@
 #include "game/model.h"
+#include "game/model_funcs.h"
 
-extern "C" void Model_SetRootMode(Model *o, int v)
+void Model_SetRootMode(Model *o, int v)
 {
     o->rootMode = v;
 }

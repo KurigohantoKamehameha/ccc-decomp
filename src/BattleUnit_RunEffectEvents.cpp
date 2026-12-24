@@ -1,10 +1,7 @@
 #include "game/unit_events.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" int BattleUnit_StartEffect(BattleUnit *, int, int, int, int, int);
-extern "C" int BattleUnit_StartEffectAt(BattleUnit *, int, int, int, float, float, float);
-extern "C" int BattleUnit_DeleteEffectIf(BattleUnit *, int, int);
-
-extern "C" int BattleUnit_RunEffectEvents(BattleUnit *owner)
+int BattleUnit_RunEffectEvents(BattleUnit *owner)
 {
     if (owner->effectEvents.size()) {
         List<UnitEffectEvent>::iterator it;

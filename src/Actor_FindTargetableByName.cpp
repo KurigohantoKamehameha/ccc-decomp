@@ -1,9 +1,9 @@
 #include "game/actor_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 extern Actor g_ActorMgr[4];
-extern int strcmp(const char *, const char *);
-extern int Chara_FindIdByName(const char *);
 
 Actor *Actor_FindTargetableByName(const char *name)
 {

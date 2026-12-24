@@ -1,10 +1,11 @@
-#include "game/funcs.h"
 #include "game/glyph_map.h"
+#include "game/file_funcs.h"
+#include "game/glyph_map_funcs.h"
 
-extern "C" void GlyphMap_Unload(GlyphMap *glyphMap)
+void GlyphMap_Unload(GlyphMap *glyphMap)
 {
     if (glyphMap->cellHeight) {
-        File_Free((int)(glyphMap->cellHeight));
+        File_Free((void *)glyphMap->cellHeight);
         glyphMap->cellHeight = 0;
     }
 }

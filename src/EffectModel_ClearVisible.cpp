@@ -1,6 +1,7 @@
 #include "game/effect_model.h"
+#include "game/effect_model_funcs.h"
 
-extern "C" void EffectModel_ClearVisible(EffectModel *effectModel)
+void EffectModel_ClearVisible(EffectModel *effectModel)
 {
     effectModel->visible = 0;
 }

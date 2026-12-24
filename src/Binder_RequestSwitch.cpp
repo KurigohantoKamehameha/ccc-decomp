@@ -1,10 +1,7 @@
 #include "game/binder.h"
+#include "game/binder_funcs.h"
 
 extern "C" {
-
-Binder *Binder_Get(void);
-void Binder_WaitSwitch(void);
-
 void Binder_RequestSwitch(unsigned char flag)
 {
     Binder *g = Binder_Get();

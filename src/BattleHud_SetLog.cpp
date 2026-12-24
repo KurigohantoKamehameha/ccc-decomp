@@ -1,8 +1,10 @@
 #include "game/layout.h"
 #include "game/battle_hud.h"
-struct Side;
-extern "C" void BattleSide_Ctor(Side *);
-extern "C" void BattleSide_Dtor(Side *, int);
+#include "game/battle_cmd_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/battle_hud_funcs.h"
+#include "game/battle_side_funcs.h"
+#include "game/layout_funcs.h"
 
 struct Side {
     int w[67];
@@ -16,19 +18,10 @@ extern "C" {
 extern const char s_chain_pc[1], s_chain_no_pc[1], s_chain_enm[1], s_chain_no_enm[1], s_log_enm_bg[1], s_cmd_enm_00[1],
     s_cmd_pc_00[1], s_cmd_pc_01[1], s_cmd_enm_01[1], s_log_pc_bg[1];
 extern int g_LayoutHidden;
-void Layout_ClearFlags(Layout *, int);
-void Layout_ShowPartNamed(Layout *, const char *, bool);
-void Layout_SetPartNamed(Layout *, const char *, int);
-int Battle_GetActionIdx(void);
 Side Battle_GetSide(int);
-bool BattleCmd_IsAttack(int);
-bool BattleCmd_IsBreak(int);
-bool BattleCmd_IsGuard(int);
-bool BattleCmd_IsSkill(int);
-bool BattleCmd_IsHougu(int);
 }
 
-extern "C" void BattleHud_SetLog(BattleHud *hud, int who, bool hide)
+void BattleHud_SetLog(BattleHud *hud, int who, bool hide)
 {
     Layout_ClearFlags(&hud->helpLayout, g_LayoutHidden);
     int ta = -1, tb = -1;

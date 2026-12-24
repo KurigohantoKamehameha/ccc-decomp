@@ -1,14 +1,11 @@
 #include "game/gfx_vertex.h"
 #include "game/gfx_cmds.h"
+#include "game/gfx_cmd_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/psp_funcs.h"
+#include "game/text_funcs.h"
 
 extern "C" {
-int *GfxCmd_New(int);
-int GfxCmd_Push(struct GfxTextCmd *, int, int);
-struct TexColorVertex *sceGuGetMemory(int);
-int Text_Parse(const char *, int, int, int, int, int *, int *, int, int *, int *, int);
-char *Text_Expand(const char *, char *, int);
-int atoi(const char *);
-
 int Text_DrawFormatted(float x, float y, int w, int h, int speed, int adv, int time, int f24, const char *str, int align, int color, float sx, float sy, int blend, unsigned int f1C, int a7, int s5, int s4, int s3)
 {
     int skip = 0;
@@ -18,7 +15,7 @@ int Text_DrawFormatted(float x, float y, int w, int h, int speed, int adv, int t
             int len;
             char buf[4];
             const char *p;
-            GfxCmd_Push(o, a7, s5);
+            GfxCmd_Push((GfxCmd *)o, a7, s5);
             o->type = 4;
             o->x = (float)(int)x;
             o->y = (float)(int)y;

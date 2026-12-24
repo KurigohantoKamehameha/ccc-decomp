@@ -1,12 +1,9 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/save.h"
+#include "game/event_funcs.h"
+#include "game/field_funcs.h"
+#include "game/party_funcs.h"
 
 extern "C" {
-extern int Event_IsActive(void);
-extern int Party_IsDown(void);
-extern void Field_SetFlag(unsigned int);
-
 int func_08806D18(void)
 {
     int r = 0;

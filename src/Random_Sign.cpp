@@ -1,6 +1,6 @@
-extern "C" int Random_Next();
+#include "game/random_funcs.h"
 
-extern "C" float Random_Sign(void)
+float Random_Sign(void)
 {
     int r0 = Random_Next();
     if (!((r0 & 0x1) == 0)) {

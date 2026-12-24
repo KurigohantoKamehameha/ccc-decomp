@@ -1,18 +1,19 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/layout.h"
+#include "game/mem_funcs.h"
+#include "game/status_menu_state_funcs.h"
+#include "game/gauge_funcs.h"
 
 extern "C" {
 extern int StatusMenu_vtable;
-int Gauge_Dtor(...);
 int __vec_delete(...);
-int StatusMenuState_Dtor(...);
 
 void StatusMenu_Dtor(int param_1, unsigned int param_2)
 {
     if (param_1 != 0) {
         *(unsigned char **)(param_1 + 0x44) = (unsigned char *)&StatusMenu_vtable;
-        StatusMenuState_Dtor(param_1 + 0xf8c, 2);
+        StatusMenuState_Dtor((void *)(param_1 + 0xf8c), 2);
         FileBuf_Dtor(param_1 + 0xf80, 2);
         Layout_Dtor((int)(Layout *)(param_1 + 0xf20), 2);
         if (param_1 + 0xb10 != 0) {

@@ -1,5 +1,7 @@
 #include "game/motion_set.h"
 #include "game/motion.h"
+#include "game/motion_funcs.h"
+#include "game/motion_set_funcs.h"
 
 extern "C" {
 typedef struct Grp {
@@ -7,8 +9,6 @@ typedef struct Grp {
     Motion *items;
     int n;
 } Grp;
-
-float Motion_GetLength(Motion *);
 
 float MotionSet_GetLength(MotionSet *motionSet, int idx, int id)
 {

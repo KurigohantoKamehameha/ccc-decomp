@@ -1,7 +1,7 @@
-#include "game/funcs.h"
-#include "game/protos.h"
-extern "C" {
+#include "game/vec3_funcs.h"
+#include "game/vfpu_funcs.h"
 
+extern "C" {
 struct V {
     float x, y, z, w;
 

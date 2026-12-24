@@ -5,6 +5,17 @@
 #include "game/vec.h"
 #include "game/minimap.h"
 #include "game/actor_funcs.h"
+#include "game/save_bit_funcs.h"
+#include "game/vfpu_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/table_funcs.h"
+#include "game/chara_id_funcs.h"
+#include "game/field_obj_funcs.h"
+#include "game/area_funcs.h"
+#include "game/design_data_funcs.h"
+#include "game/field_status_funcs.h"
+#include "game/minimap_funcs.h"
+#include "game/libc_funcs.h"
 #define PO(v, a, b, c, l, p, x, y) v, x, y, a, b, c, l, p
 extern "C" {
 struct Cell {
@@ -37,30 +48,13 @@ struct Marks {
 };
 
 extern Actor g_ActorMgr[4];
-int Area_GetSaveIndex(int);
-void DesignData_GetPartCount(void *);
-int FieldStatus_GetFlags(void);
-void *memset(void *, int, unsigned);
-signed char *Table_GetRow(struct Arr *, int);
-int SaveBit_Get(int, int, int);
 int Gfx_DrawPoly(PO(TexColorVertex *, int, int, int, int, int, float, float));
-char *strstr(const char *, const char *);
 TexRef *Gfx_UseTexture(unsigned);
 void Gfx_RotatePoint(float *, float *, float);
 int GfxCmd_PushSprite(float, float, float, float, float, int, int, int, int, int, int);
-void Vfpu_Vec3Sub(void *, const void *, const void *);
-float Vfpu_Sqrtf(float);
-int CharaId_IsEnemy(int);
 int GfxCmd_PushCallback(void (*)(void), int, int);
 void Gfx_SetLinearFilter(void);
 void Gfx_SetNearestFilter(void);
-int FieldObj_IsEnabledId(int);
-int Flag_GetTreasure(int);
-FieldObj *FieldObj_FindByFlags(unsigned, int);
-int Flag_GetRareTreasure(int);
-int Flag_GetDoor(int);
-int FieldObj_IsReliefId(int);
-int FieldObj_IsShinjiWallOrRoadblock(int);
 extern const char D_089BC348[1];
 extern const int D_089BC354[2], D_089BC35C[2], D_089BC364[2], D_089BC36C[2], D_089BC374[2], D_089BC37C[2],
     D_089BC384[2], D_089BC38C[2], D_089BC394[2], D_089BC39C[2], D_089BC3A4[2], D_089BC3AC[2];
@@ -114,7 +108,7 @@ static inline void SetColor(TexColorVertex *q, int color)
 #define SY(v) ((v) - pz + Y - fz)
 #define MARK(tbl, x, y, ang) PUSH(col, 0, 0, tbl[mode], 0, pri, x, y, 1.0f, 1.0f, ang)
 
-extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int radius, int alpha, int pri, int mode, float X, float Y, float scale)
+void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int radius, int alpha, int pri, int mode, float X, float Y, float scale)
 {
     if (!map)
         return;
@@ -127,7 +121,7 @@ extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int
     int area = Area_GetSaveIndex(field);
     if (area == -1)
         return;
-    DesignData_GetPartCount((void *)map->resources);
+    DesignData_GetPartCount((DesignData *)map->resources);
     int colA = alpha << 24 | 0xFFFFFF;
     int colB = (alpha >> 1) << 24 | 0xFFFFFF;
     int x0 = cx - radius;
@@ -174,7 +168,7 @@ extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int
     float fz = (float)iz;
     float px = (float)(cx * tile);
     float pz = (float)(cz * tile);
-    signed char *ofs = Table_GetRow(marks->ofs, field);
+    signed char *ofs = (signed char *)Table_GetRow(marks->ofs, field);
     float ofsx = (float)ofs[0];
     float ofsy = (float)ofs[1] + 2.0f;
     int x, y;

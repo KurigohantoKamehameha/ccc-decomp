@@ -1,13 +1,12 @@
 #include "game/model.h"
+#include "game/model_funcs.h"
 
 struct S {
     int a;
     int modelData;
 };
 
-extern "C" void Model_CreateInstanceData(Model *, int);
-
-extern "C" void Model_InitFrom(Model *t, Model *sArg, unsigned int fl, unsigned char b)
+void Model_InitFrom(Model *t, Model *sArg, unsigned int fl, unsigned char b)
 {
     S *s = (S *)sArg;
     t->tagged8 = 1;

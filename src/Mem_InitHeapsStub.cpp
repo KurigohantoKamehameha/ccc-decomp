@@ -1,3 +1,5 @@
-extern "C" void Mem_InitHeapsStub(void)
+#include "game/mem_funcs.h"
+
+void Mem_InitHeapsStub(void)
 {
 }

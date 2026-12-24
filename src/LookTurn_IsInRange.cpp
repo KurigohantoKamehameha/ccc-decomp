@@ -1,8 +1,8 @@
 #include "game/actor_motion.h"
+#include "game/angle_funcs.h"
+#include "game/look_turn_funcs.h"
 
 extern "C" {
-float Angle_AbsDiff(float p0, float p1);
-
 unsigned int LookTurn_IsInRange(MotionAxis *axis)
 {
     float fVar1;

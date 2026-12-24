@@ -1,8 +1,7 @@
-struct EventRes;
+#include "game/cam_bank_funcs.h"
+#include "game/event_res_funcs.h"
+
 extern "C" {
-
-int CamBank_Load(...);
-
 void EventRes_AddCamBank(EventRes *eventRes, int param_2, unsigned int param_3)
 {
     void *pvVar1;

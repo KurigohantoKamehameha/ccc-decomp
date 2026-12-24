@@ -1,9 +1,9 @@
 #include "game/save.h"
+#include "game/sg_funcs.h"
 
 extern "C" {
 extern char s_rin[1], s_ran[1], s_psl[1], s_zin[1], s_eli[1], s_mll_2[1], s_ner[1], s_emi[1], s_tam[1], s_gil[1],
     s_ksk[1], s_kia[1];
-int Sg_IsUnlocked(int, int, int, int);
 
 char *Sg_GetCharaCode(int a, int k, int c, int d)
 {

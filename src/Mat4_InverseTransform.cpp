@@ -1,4 +1,5 @@
 #include "game/vec.h"
+#include "game/mat4_funcs.h"
 
 extern "C" {
 void Mat4_InverseTransform(Mat44 *dst, const Mat44 *src)

@@ -1,4 +1,5 @@
-struct Sound;
+#include "game/sound_funcs.h"
+
 extern "C" {
 typedef struct Ch {
     int state;
@@ -22,13 +23,10 @@ typedef union Snd {
     } c;
 } Snd;
 
-int Sound_IsStreamPlaying(void *, int);
-void Sound_StopAt3(int);
-
 void Sound_StopVoice(Sound *sound, int i, int n)
 {
     Snd *s = (Snd *)sound;
-    if (Sound_IsStreamPlaying(s, i)) {
+    if (Sound_IsStreamPlaying((Sound *)s, i)) {
         if (n == 0) {
             Sound_StopAt3(i);
             s->bank[i].id = -1;

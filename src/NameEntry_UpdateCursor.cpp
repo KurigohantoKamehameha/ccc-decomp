@@ -1,5 +1,10 @@
 #include "game/vec.h"
 #include "game/layout.h"
+#include "game/name_entry_funcs.h"
+#include "game/se_funcs.h"
+#include "game/menu_input_funcs.h"
+#include "game/char_table_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
 struct P2 {
@@ -25,15 +30,7 @@ extern const char NameEntry_UpdateMessage_method[1], s_tab_add[1];
 extern int g_NameEntryCursorReady;
 extern Vec2 g_NameEntryCursorStep;
 int NameEntry_IsState(void *, const char *);
-int MenuInput_IsCirclePressed(int);
-int MenuInput_IsTrianglePressed(int);
-int MenuInput_IsCrossPressed(int);
-void Layout_SetPartOffsetNamed(Layout *, const char *, Vec2WA *);
-int Se_Play(int);
 void ScrollBar_Setup(void *, float, float, float, int, int);
-void *NameEntry_GetTableChar(S *, int);
-int NameEntry_FindKanjiRow(S *, void *, P2 *);
-int CharTable_GetRowLength(void *, int);
 
 inline void Show(S *s, float x, float y, float z)
 {
@@ -51,7 +48,7 @@ bool NameEntry_UpdateCursor(S *entry)
                     Vec2WA v;
                     v.x = 0.0f;
                     v.y = y * 21.0f;
-                    Layout_SetPartOffsetNamed(&entry->lay, s_tab_add, &v);
+                    Layout_SetPartOffsetNamed(&entry->lay, s_tab_add, (const Vec2 *)&v);
                     entry->prevCursor = entry->cursor;
                     Se_Play(3);
                     Show(entry, 101.0f, 0.0f, 0.0f);
@@ -66,12 +63,12 @@ bool NameEntry_UpdateCursor(S *entry)
                 Se_Play(6);
                 return true;
             } else if (entry->tableMode == 0) {
-                void *t = entry->kanjiKey = NameEntry_GetTableChar(entry, 0);
+                void *t = entry->kanjiKey = NameEntry_GetTableChar((NameEntry *)entry, 0);
                 if (t) {
                     P2 at;
                     at.x = 0;
                     at.y = 0;
-                    if (NameEntry_FindKanjiRow(entry, t, &at) == 1) {
+                    if (NameEntry_FindKanjiRow((NameEntry *)entry, (const char *)t, (unsigned int *)&at) == 1) {
                         if (!g_NameEntryCursorReady) {
                             g_NameEntryCursorReady = 1;
                             g_NameEntryCursorStep.x = 19.0f;

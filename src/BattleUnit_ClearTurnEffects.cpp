@@ -1,4 +1,5 @@
 #include "game/battle_skills.h"
+#include "game/battle_unit_funcs.h"
 
 struct Bits {
     unsigned v;
@@ -28,9 +29,6 @@ struct Unit {
     int ids[7][35], types[7][35], amounts[7][35], times[7][35];
 };
 
-extern "C" void BattleUnit_ClearAilment(Unit *);
-extern "C" void BattleUnit_DeleteEffects(Unit *, int);
-
 static inline int AnyEffects(Unit *unit)
 {
     for (int i = 0; i < 7; ++i)
@@ -40,10 +38,10 @@ static inline int AnyEffects(Unit *unit)
     return 0;
 }
 
-extern "C" void BattleUnit_ClearTurnEffects(Unit *unit, int arg1, int arg2, int arg3)
+void BattleUnit_ClearTurnEffects(Unit *unit, int arg1, int arg2, int arg3)
 {
     if (unit->active && (unit->type == 1 || unit->type == 2)) {
-        BattleUnit_ClearAilment(unit);
+        BattleUnit_ClearAilment((BattleUnit *)unit);
     }
     if (unit->mask) {
         int i = 0;
@@ -56,7 +54,7 @@ extern "C" void BattleUnit_ClearTurnEffects(Unit *unit, int arg1, int arg2, int 
         }
     }
     unit->pending = 0;
-    BattleUnit_DeleteEffects(unit, 4);
+    BattleUnit_DeleteEffects((EventState *)unit, 4);
     if (AnyEffects(unit)) {
         int i = 0;
         while (i < 7) {

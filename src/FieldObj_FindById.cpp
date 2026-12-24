@@ -1,5 +1,6 @@
 #include "game/field_obj_list.h"
 #include "game/field_obj.h"
+#include "game/field_obj_funcs.h"
 
 extern "C" {
 extern FieldObjList *g_FieldObjLists[4];

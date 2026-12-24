@@ -1,7 +1,7 @@
-#include "game/funcs.h"
+#include "game/heap_funcs.h"
+#include "game/mem_funcs.h"
+
 extern "C" {
-extern void Mem_InitHeapsStub(void);
-extern void *Mem_NewFromHeap(int, unsigned int, int);
 extern void *g_HeapsReady;
 
 void Mem_InitHeaps(void)

@@ -1,10 +1,10 @@
 #include "game/save.h"
+#include "game/libc_funcs.h"
+#include "game/prop_table_funcs.h"
 
 extern "C" {
 extern char D_08A201E0[];
 extern char **g_PropModels;
-int sprintf(char *, const char *, ...);
-char *strcpy(char *, const char *);
 char *FieldModel_New(char *, int, short, int, float);
 
 int PropTable_Load(int id, int slot, int a, int b)

@@ -1,10 +1,11 @@
 #include "game/actor_motion.h"
-#include "game/protos.h"
+#include "game/look_at_funcs.h"
+#include "game/look_turn_funcs.h"
+#include "game/motion_keys_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" char LookAt_vtable[1];
-extern "C" MotionAxis *LookTurn_Ctor(MotionAxis *);
 extern "C" void *func_0881037C(void *);
-extern "C" void *MotionKeys_Ctor(void *);
 
 static inline void ClearXYZ(Vec4 *v)
 {
@@ -13,7 +14,7 @@ static inline void ClearXYZ(Vec4 *v)
     v->z = 0.0f;
 }
 
-extern "C" ActorMotion *LookAt_Ctor(ActorMotion *motion)
+ActorMotion *LookAt_Ctor(ActorMotion *motion)
 {
     motion->vtable = LookAt_vtable;
     motion->model = 0;
@@ -59,6 +60,6 @@ extern "C" ActorMotion *LookAt_Ctor(ActorMotion *motion)
     func_0881037C(motion->f264);
     motion->motionId = -1;
     motion->pendingFlags = 0;
-    MotionKeys_Ctor(motion->motionKeys);
+    MotionKeys_Ctor((MotionKeys *)motion->motionKeys);
     return motion;
 }

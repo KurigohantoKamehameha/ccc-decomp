@@ -1,5 +1,6 @@
 #include "game/anim_timing.h"
 #include "game/uv_anim_data.h"
+#include "game/uv_anim_data_funcs.h"
 
 extern "C" {
 typedef struct Ent {

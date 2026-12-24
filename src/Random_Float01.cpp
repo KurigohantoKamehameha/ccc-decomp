@@ -1,7 +1,8 @@
+#include "game/random_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-int Random_Next();
 
 float Random_Float01(void)
 {

@@ -1,11 +1,11 @@
 #include "game/area_shape.h"
+#include "game/area_shape_funcs.h"
+#include "game/d_list_funcs.h"
+#include "game/mem_funcs.h"
 
-extern "C" AreaShape *Mem_New(int);
-extern "C" int DList_Init(void *);
-
-extern "C" AreaShape *AreaShape_New(void *shape)
+AreaShape *AreaShape_New(void *shape)
 {
-    AreaShape *r = Mem_New(sizeof(AreaShape));
+    AreaShape *r = (AreaShape *)Mem_New(sizeof(AreaShape));
     DList_Init(&r->node);
     r->node.data = r;
     r->flags = 0;

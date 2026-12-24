@@ -1,6 +1,7 @@
 #include "game/screen_state.h"
+#include "game/event_ui_funcs.h"
 
-extern "C" void EventUI_SetPhase(ScreenState *screenState, int x)
+void EventUI_SetPhase(ScreenState *screenState, int x)
 {
     screenState->phase = x;
 }

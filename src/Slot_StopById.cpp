@@ -1,4 +1,7 @@
 #include "game/effect_pack.h"
+#include "game/effect_pack_funcs.h"
+#include "game/effect_system_funcs.h"
+#include "game/slot_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -11,12 +14,10 @@ typedef struct Slot {
 } Slot;
 
 extern EffectPackPool g_EffectPackPool;
-int EffectSystem_IsBattle(void);
-void EffectPack_Release(Slot *);
 
 static inline void Release(Slot *s)
 {
-    EffectPack_Release(s);
+    EffectPack_Release((EffectPack *)s);
     if (g_EffectPackPool.count > 0)
         g_EffectPackPool.count--;
 }

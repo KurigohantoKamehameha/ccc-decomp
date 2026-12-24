@@ -1,6 +1,7 @@
 #include "game/skill_icon.h"
+#include "game/skill_icon_funcs.h"
 
-extern "C" void SkillIcon_RequestFromNamePlate(SkillIcon *icon)
+void SkillIcon_RequestFromNamePlate(SkillIcon *icon)
 {
     icon->flags |= 1;
 }

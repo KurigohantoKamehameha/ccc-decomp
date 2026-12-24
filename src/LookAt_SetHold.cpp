@@ -1,6 +1,7 @@
 #include "game/actor_motion.h"
+#include "game/look_at_funcs.h"
 
-extern "C" void LookAt_SetHold(ActorMotion *motion)
+void LookAt_SetHold(ActorMotion *motion)
 {
     motion->flags |= 4;
 }

@@ -1,7 +1,10 @@
 #include "game/gfx_vertex.h"
 #include "game/vec.h"
 #include "game/particle.h"
-struct Emitter;
+#include "game/libc_funcs.h"
+#include "game/particle_funcs.h"
+#include "game/particle_pool_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 typedef struct Img {
@@ -15,9 +18,6 @@ typedef struct Mesh {
 } Mesh;
 
 extern Vec4 D_08A2A3C0[4];
-void *memcpy(void *, const void *, unsigned int);
-extern Img *ParticlePool_GetMatrix(int);
-void Vfpu_Mat4TransformVec4(Vec4 *, void *, Vec4 *);
 
 void Particle_BuildQuad(Particle *s, Emitter *emitter, unsigned int idx)
 {
@@ -25,7 +25,7 @@ void Particle_BuildQuad(Particle *s, Emitter *emitter, unsigned int idx)
     Img *img;
     unsigned int i = 0;
     memcpy(q, D_08A2A3C0, sizeof(q));
-    img = ParticlePool_GetMatrix(s->node);
+    img = (Img *)ParticlePool_GetMatrix(s->node);
     for (; i < 4; i++) {
         Vfpu_Mat4TransformVec4(&q[i], img, &q[i]);
         ((Mesh *)emitter)->v[idx + i].x = q[i].x;

@@ -1,11 +1,10 @@
 #include "game/layout.h"
 #include "game/main_menu.h"
+#include "game/layout_funcs.h"
+#include "game/main_menu_funcs.h"
+#include "game/selection_parts.h"
 
 extern "C" {
-extern void Layout_PlayMotion(Layout *, int, int, int);
-extern void Layout_ResetParts(Layout *);
-extern void Layout_ClearFade(Layout *);
-
 void MainMenu_PlayReturn(MainMenu *menu)
 {
     int motion = 2;

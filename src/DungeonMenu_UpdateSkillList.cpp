@@ -4,18 +4,15 @@ extern "C" {
 #include "game/dungeon_menu.h"
 #include "game/actor_funcs.h"
 #include "game/actor_actions.h"
+#include "game/chara_funcs.h"
+#include "game/dungeon_menu_funcs.h"
+#include "game/master_funcs.h"
+#include "game/motion_set_funcs.h"
+#include "game/skill_data_funcs.h"
+#include "game/skill_funcs.h"
+#include "game/sound_funcs.h"
 
 extern void *g_Sound;
-void Sound_PlaySeIndex(void *, int, bool, int, int, int);
-int DungeonMenu_CanUseSkill(DungeonMenu *, int);
-void *Master_GetEquipSkill(Actor *, int, int);
-int Skill_GetMpCost(void *, Actor *, int);
-int Chara_GetMp(Actor *);
-void DungeonMenu_ScrollList(DungeonMenu *, int);
-void Chara_AddMp(Actor *, int);
-short SkillData_Get18(void *);
-float MotionSet_GetLength(void *, int, int);
-void DungeonMenu_Close(DungeonMenu *);
 
 inline bool Hit(int i)
 {
@@ -24,7 +21,7 @@ inline bool Hit(int i)
 
 inline void Play(int id, bool ch)
 {
-    Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, 0x7F, 0x40);
 }
 
 inline int Max0(int v)
@@ -106,8 +103,8 @@ void DungeonMenu_UpdateSkillList(DungeonMenu *dungeonMenu)
     case 31:
         if (((Mob *)dungeonMenu->mob)->flags & 2) {
             Actor *a = Actor_FindByKind(0);
-            void *sk = Master_GetEquipSkill(a, dungeonMenu->skillRow, 1);
-            int cost = Skill_GetMpCost(sk, a, 0);
+            void *sk = (void *)Master_GetEquipSkill(a, dungeonMenu->skillRow, 1);
+            int cost = Skill_GetMpCost((int)sk, a, 0);
             if (!(Chara_GetMp(a) < cost) && a) {
                 Chara_AddMp(a, -cost);
                 a->usedSkill = (int)sk;
@@ -115,7 +112,7 @@ void DungeonMenu_UpdateSkillList(DungeonMenu *dungeonMenu)
                 if (a->partner)
                     a->partner->usedSkill = (int)sk;
                 void *eff = a->motionSet;
-                int n = (int)(MotionSet_GetLength(eff, -1, SkillData_Get18(sk)) * 0.5f);
+                int n = (int)(MotionSet_GetLength((MotionSet *)eff, -1, SkillData_Get18((int)sk)) * 0.5f);
                 if (n == 0)
                     n = 45;
                 Actor_SetAction(a, ACTION_USE_SKILL, 1);

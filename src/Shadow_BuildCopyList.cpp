@@ -1,7 +1,6 @@
 #include "game/gfx_vertex.h"
-#include "game/funcs.h"
+#include "game/mem_funcs.h"
 extern "C" {
-
 extern void *sceGeEdramGetAddr(void);
 extern unsigned int *Shadow_WriteAddress(unsigned int *, int, int, unsigned short, unsigned int);
 extern void sceKernelDcacheWritebackRange(void *, unsigned int);

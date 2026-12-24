@@ -1,8 +1,9 @@
 #include "game/hunting_hud.h"
+#include "game/hunting_hud_funcs.h"
 
 extern "C" HuntingHud *g_HuntingHud;
 
-extern "C" void HuntingHud_SetHidden(void)
+void HuntingHud_SetHidden(void)
 {
     if (g_HuntingHud == 0) {
         return;

@@ -1,6 +1,7 @@
 #include "game/battle.h"
+#include "game/battle_funcs.h"
 
-extern "C" int Battle_GetActionIdx(void)
+int Battle_GetActionIdx(void)
 {
     Battle *result = Battle_Get();
     if (result != 0) {

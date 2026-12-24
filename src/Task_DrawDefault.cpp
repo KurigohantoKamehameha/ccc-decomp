@@ -1,3 +1,5 @@
-extern "C" void Task_DrawDefault(void)
+#include "game/task_funcs.h"
+
+void Task_DrawDefault(void)
 {
 }

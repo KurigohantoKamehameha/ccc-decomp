@@ -1,14 +1,14 @@
-#include "game/funcs.h"
 #include "game/part_id.h"
+#include "game/libc_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/pak_funcs.h"
+#include "game/sg_asset_funcs.h"
+#include "game/sg_screen_funcs.h"
+#include "game/tex_bank_funcs.h"
 extern "C" {
-
 extern const PartId D_089B9460[8];
 extern const PartId D_089B92E0[4];
 extern const char *g_SgPakExt;
-void SgAsset_Release(void *);
-void *memset(void *, int, unsigned int);
-void *memcpy(void *, const void *, unsigned int);
-unsigned int strlen(const char *);
 
 static inline void ReleasePak(const char *name)
 {
@@ -26,7 +26,7 @@ void SgScreen_Dtor(void *screen, int flags)
 {
     if (!screen)
         return;
-    SgAsset_Release(screen);
+    SgAsset_Release((SgAsset *)screen);
     for (int i = 11; i >= 0; --i) {
         TexBank_Free(0x259 + i);
     }

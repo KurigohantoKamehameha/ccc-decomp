@@ -1,8 +1,8 @@
-extern "C" int InstallNotice_IsOpen(char *);
-extern "C" void Surface_Draw(char *);
+#include "game/install_notice_funcs.h"
+#include "game/surface_funcs.h"
 
-extern "C" void InstallNotice_Draw(char *p)
+void InstallNotice_Draw(char *p)
 {
-    if (InstallNotice_IsOpen(p))
-        Surface_Draw(p + 0x50);
+    if (InstallNotice_IsOpen((InstallNotice *)p))
+        Surface_Draw((Surface *)(p + 0x50));
 }

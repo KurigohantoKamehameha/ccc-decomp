@@ -1,8 +1,8 @@
 #include "game/battle_fade.h"
+#include "game/battle_fade_funcs.h"
+#include "game/battle_hud_funcs.h"
 
 extern "C" {
-void BattleHud_FillRect(int, int, int, int, float, float, float, float);
-
 void BattleFade_Draw(BattleFade *fade)
 {
     if (fade->length >= 0)

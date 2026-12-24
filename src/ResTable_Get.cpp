@@ -1,8 +1,9 @@
 #include "game/res_table.h"
+#include "game/res_table_funcs.h"
 
 extern "C" ResTableEntry g_ResTable[256];
 
-extern "C" ResTableEntry *ResTable_Get(int id)
+ResTableEntry *ResTable_Get(int id)
 {
     ResTableEntry *e = g_ResTable;
     int i;

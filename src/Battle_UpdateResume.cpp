@@ -1,13 +1,14 @@
 extern "C" {
 #include "game/battle.h"
+#include "game/battle_effect_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/battle_mem_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/effect_system_funcs.h"
+#include "game/game_funcs.h"
 }
-extern "C" int BattleMem_Lock(void);
-extern "C" void BattleEffect_ReopenPacks(void);
-extern "C" void BattleUnit_RelocateModels(BattleUnit *);
-extern "C" void EffectSystem_PrepareModels(void);
-extern "C" void Game_SetSuspended(void *);
 
-extern "C" void Battle_UpdateResume(Battle *battle)
+void Battle_UpdateResume(Battle *battle)
 {
     switch (battle->resumeRequested) {
     case 1:

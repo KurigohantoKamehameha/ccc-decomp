@@ -1,7 +1,6 @@
-extern "C" int Field_ReleaseLevelData();
-extern "C" int Field_ReleaseLevelPak();
+#include "game/field_funcs.h"
 
-extern "C" void Field_ReleaseLevel(void)
+void Field_ReleaseLevel(void)
 {
     Field_ReleaseLevelData();
     Field_ReleaseLevelPak();

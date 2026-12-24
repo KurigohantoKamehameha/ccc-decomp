@@ -1,6 +1,7 @@
 #include "game/save_menu.h"
+#include "game/save_menu_funcs.h"
 
-extern "C" void SaveMenu_Finish(SaveMenu *menu)
+void SaveMenu_Finish(SaveMenu *menu)
 {
     menu->finished = 1;
 }

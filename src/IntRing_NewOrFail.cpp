@@ -1,8 +1,8 @@
 #include "game/int_ring.h"
+#include "game/int_ring_funcs.h"
+#include "game/mem_funcs.h"
 
-extern "C" int Mem_NewArray(int, int);
-
-extern "C" int IntRing_NewOrFail(IntRing *intRing, int p1)
+int IntRing_NewOrFail(IntRing *intRing, int p1)
 {
     if (p1 == 0) {
         return 0;
@@ -11,7 +11,7 @@ extern "C" int IntRing_NewOrFail(IntRing *intRing, int p1)
         return 0;
     }
     intRing->size = p1;
-    int r0 = Mem_NewArray((p1 << 2), (*(int *)&intRing->data));
+    int r0 = (int)Mem_NewArray((p1 << 2));
     (*(int *)&intRing->data) = r0;
     return (r0 != 0);
 }

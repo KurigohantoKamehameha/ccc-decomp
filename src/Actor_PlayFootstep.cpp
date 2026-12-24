@@ -3,10 +3,10 @@ extern "C" {
 #include "game/types.h"
 #include "game/actor_funcs.h"
 #include "game/game_flags.h"
+#include "game/chara_funcs.h"
+#include "game/footstep_funcs.h"
+#include "game/sound_funcs.h"
 extern int g_Sound;
-void Sound_PlaySeAtPos(int, int, Vec3 *, float, float, float, float);
-int Chara_GetKind(Actor *);
-void Footstep_PlaySe(int, int, int, Vec3 *);
 
 void Actor_PlayFootstep(Actor *actor, int stepped)
 {
@@ -22,7 +22,7 @@ void Actor_PlayFootstep(Actor *actor, int stepped)
     } else {
         if ((g_GameState.flags & GAME_DUNGEON) && Chara_GetKind(actor) == 2)
             return;
-        Footstep_PlaySe(actor->flags, 0, actor->groundAttr, (Vec3 *)&actor->position);
+        Footstep_PlaySe((void *)actor->flags, 0, actor->groundAttr, (const Vec3WA *)((Vec3 *)&actor->position));
     }
 }
 }

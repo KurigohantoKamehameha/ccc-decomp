@@ -1,6 +1,7 @@
 #include "game/my_room.h"
+#include "game/my_room_funcs.h"
 
-extern "C" void MyRoom_SetIconVisible(MyRoom *myRoom, unsigned char x)
+void MyRoom_SetIconVisible(MyRoom *myRoom, unsigned char x)
 {
     myRoom->iconVisible = x;
 }

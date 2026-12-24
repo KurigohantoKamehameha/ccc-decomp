@@ -1,8 +1,12 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/script.h"
 #include "game/vec.h"
 #include "game/script_state.h"
+#include "game/d_list_funcs.h"
+#include "game/field_obj_funcs.h"
+#include "game/fixed_pool_funcs.h"
+#include "game/game_state_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/script_funcs.h"
 
 extern "C" {
 struct Obj8E0 {
@@ -60,13 +64,10 @@ struct Obj8E0 {
 
 extern void *g_FieldObjPool;
 extern struct Script g_FieldObjScripts[1];
-struct Obj8E0 *FixedPool_Take(void *);
-void *memset(void *, int, unsigned int);
-int GameState_NextSerial(void);
 
 Obj8E0 *FieldObj_New(Obj8E0 *a0, int a1, int a2, Vec3W *a3, Vec3W *t0, Vec3W *t1, int t2, int t3)
 {
-    struct Obj8E0 *o = FixedPool_Take(g_FieldObjPool);
+    struct Obj8E0 *o = (Obj8E0 *)FixedPool_Take(g_FieldObjPool);
     struct Script *subs;
     int i;
     if (o) {
@@ -127,7 +128,7 @@ Obj8E0 *FieldObj_New(Obj8E0 *a0, int a1, int a2, Vec3W *a3, Vec3W *t0, Vec3W *t1
         Script_PrepareSub((Script *)o, (int)((void **)(o->scriptBase + 0xC))[a2]);
         if (!(t2 & 2)) {
             o->listNext = o;
-            DList_InsertBefore(&a0->listNext, &o->listNext);
+            DList_InsertBefore((DListNode *)&a0->listNext, (DListNode *)&o->listNext);
         }
     }
     return o;

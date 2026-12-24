@@ -1,8 +1,9 @@
-struct Particle;
+#include "game/effect_render_funcs.h"
+#include "game/psp_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-int sceGuDepthFunc(int);
 extern unsigned int D_08AF08B8;
 
 void EffectRender_SetDepthTest(Particle *particle, unsigned int arg1)

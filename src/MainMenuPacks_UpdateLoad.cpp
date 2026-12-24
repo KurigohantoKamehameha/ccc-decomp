@@ -1,10 +1,10 @@
 #include "game/character_assets.h"
+#include "game/main_menu_packs_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" {
 extern int Pak_Request(char *, int, int, int, int);
 extern int Pak_PendingCount(void);
-extern int TexBank_Load(char *, int, int);
-extern void MainMenuPacks_Release(void);
 
 void MainMenuPacks_UpdateLoad(CharacterAssets *assets)
 {

@@ -1,10 +1,10 @@
-#include "game/funcs.h"
 #include "game/name_entry.h"
+#include "game/libc_funcs.h"
+#include "game/name_entry_funcs.h"
+#include "game/se_funcs.h"
 
 extern "C" {
-extern void NameEntry_SetParam(void *, NameEntryParams *);
 extern const char *g_NameEntryBlankChar;
-extern void *memcpy(void *, const void *, unsigned);
 
 void NameEntry_DeleteFamilyNameChar(NameEntry *screen)
 {
@@ -23,7 +23,7 @@ void NameEntry_DeleteFamilyNameChar(NameEntry *screen)
         memcpy(&request.familyName[screen->familyCursor * 2], g_NameEntryBlankChar, 2);
         --screen->familyCursor;
         screen->familyCursor = screen->familyCursor < 0 ? 0 : screen->familyCursor;
-        NameEntry_SetParam(((char *)&screen->state), &request);
+        NameEntry_SetParam(((char *)&screen->state), (NameRequest *)&request);
         Se_Play(5);
     }
 }

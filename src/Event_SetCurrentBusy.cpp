@@ -1,9 +1,8 @@
-extern "C" void *Event_Get(void);
-extern "C" void Event_SetBusy(void *);
+#include "game/event_funcs.h"
 
-extern "C" void Event_SetCurrentBusy(void)
+void Event_SetCurrentBusy(void)
 {
-    void *p = Event_Get();
+    void *p = (void *)Event_Get();
     if (p)
-        Event_SetBusy(p);
+        Event_SetBusy((Event *)p);
 }

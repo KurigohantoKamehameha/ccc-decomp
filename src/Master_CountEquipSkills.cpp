@@ -1,7 +1,6 @@
-struct Actor;
-extern "C" {
-int Master_GetEquipSkillAt(void *, int, int);
+#include "game/master_funcs.h"
 
+extern "C" {
 int Master_CountEquipSkills(Actor *actor, int kind)
 {
     int r[4] = {-1, -1, -1, -1};

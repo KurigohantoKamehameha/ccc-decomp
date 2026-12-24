@@ -1,18 +1,15 @@
 #include "game/vec.h"
 #include "game/effect_model.h"
+#include "game/effect_heap_funcs.h"
+#include "game/effect_model_funcs.h"
+#include "game/heap_funcs.h"
+#include "game/model_funcs.h"
 
 struct Mat4V {
     Vec4 v[4];
 };
 
 extern "C" {
-void *EffectHeap_New(int);
-void *Heap_Get(int);
-void *Heap_NewOrFail(void *, int, int, int, const char *, int);
-void *Heap_NewTaggedOrFail(void *, int, int, int, const char *, int);
-void *Model_Ctor(void *);
-void Model_Relocate(void *);
-void Model_CreateInstanceData(void *, unsigned char);
 int sceKernelDcacheWritebackRange(const void *, unsigned);
 extern const char D_08A1F760[1];
 }
@@ -57,7 +54,7 @@ inline Model *NewTaggedModel()
     return r;
 }
 
-extern "C" EffectModel *EffectModel_New(EffectModel *effectModel, void *data, int size, unsigned char tagged)
+EffectModel *EffectModel_New(EffectModel *effectModel, void *data, int size, unsigned char tagged)
 {
     if (!effectModel) {
         effectModel = (EffectModel *)EffectHeap_New(0x14);

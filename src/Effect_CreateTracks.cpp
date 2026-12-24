@@ -1,3 +1,7 @@
+#include "game/effect_heap_funcs.h"
+#include "game/effect_list_funcs.h"
+#include "game/effect_track_pool_funcs.h"
+
 extern "C" {
 typedef struct E {
     unsigned short id;
@@ -16,10 +20,6 @@ typedef struct O {
     float *pos;
 } O;
 
-int EffectList_GetLightOffset(E *);
-int EffectTrackPool_New(char *, E *);
-float *EffectHeap_New(int);
-
 void Effect_CreateTracks(O *o)
 {
     E *list = o->list;
@@ -33,7 +33,7 @@ void Effect_CreateTracks(O *o)
     i = 0;
     while (e->id != 0x4000) {
         if (i < 0x20) {
-            int r = EffectTrackPool_New(o->data, e);
+            int r = EffectTrackPool_New((int)o->data, (int)e);
             if (r >= 0) {
                 o->slot[i] = r;
                 o->count++;
@@ -45,7 +45,7 @@ void Effect_CreateTracks(O *o)
         i++;
     }
     if (any) {
-        o->pos = EffectHeap_New(0xF0);
+        o->pos = (float *)EffectHeap_New(0xF0);
         if (src) {
             o->pos[0] = src[0];
             o->pos[1] = src[1];

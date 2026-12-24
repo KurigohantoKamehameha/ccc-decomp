@@ -1,8 +1,8 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/mission.h"
+#include "game/layout_funcs.h"
+#include "game/mission_funcs.h"
 
-extern "C" void Mission_Draw(Mission *mission)
+void Mission_Draw(Mission *mission)
 {
-    Layout_Draw(((char *)&mission->layout));
+    Layout_Draw(&mission->layout);
 }

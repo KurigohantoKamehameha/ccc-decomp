@@ -1,5 +1,8 @@
 #include "game/vec.h"
 #include "game/layout.h"
+#include "game/gallery_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/surface_funcs.h"
 
 extern "C" {
 typedef struct Request
@@ -29,14 +32,8 @@ typedef struct State
 
 extern Pair D_089B6240[5];
 extern char Gallery_UpdateSelect_method[1];
-extern void Layout_Setup(Layout *, int, int, int, int, int), Layout_SetPartNamed(void *, int, int),
-    Layout_PlayMotion(void *, int, int, void *), Gallery_SetPhase(void *, int),
-    Gallery_SetState(void *, char *, void *);
-extern int Layout_IsMotionStop(Layout *);
+extern void Gallery_SetState(void *, char *, void *);
 extern int g_SurfaceHidden;
-extern void Surface_SetResource(void *, int);
-extern void Gallery_SetPage(State *, int);
-extern void Layout_TryPlayMotion(Layout *, int, int, int);
 
 void Gallery_UpdateOpen(State *gallery)
 {
@@ -57,20 +54,20 @@ void Gallery_UpdateOpen(State *gallery)
         origin.y = origin.x = 0.0f;
         gallery->point = origin;
         gallery->type = 14;
-        Surface_SetResource(&gallery->point, -1);
+        Surface_SetResource((Surface *)&gallery->point, -1);
         gallery->active = 1;
         gallery->flags |= g_SurfaceHidden;
         Layout_Setup(&gallery->layout, 0x448, 0x447, 0x2EE, 1, 1);
         unsigned int i = 0;
         Pair *entry = D_089B6240;
         do {
-            Layout_SetPartNamed(&gallery->layout, entry->a, entry->b);
+            Layout_SetPartNamed(&gallery->layout, (const char *)entry->a, entry->b);
             i++;
             ++entry;
         } while (i < 5);
-        Gallery_SetPage(gallery, 0);
+        Gallery_SetPage((GalleryScreen *)gallery, 0);
         Layout_PlayMotion(&gallery->layout, 0, 1, 0);
-        Gallery_SetPhase(gallery->seq, 1);
+        Gallery_SetPhase((ScreenState *)gallery->seq, 1);
         break;
     }
     case 1:

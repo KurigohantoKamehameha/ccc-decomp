@@ -1,7 +1,7 @@
 #include "game/binder.h"
+#include "game/binder_funcs.h"
 
 extern "C" {
-Binder *Binder_Get(void);
 int func_089717E4(int, int *);
 int func_08973B44(int, int *);
 int func_08971000(int, int *);

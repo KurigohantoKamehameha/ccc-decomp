@@ -1,9 +1,10 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/battle_hud.h"
+#include "game/battle_hud_funcs.h"
 extern "C" int BattleEffect_ReleaseVs();
 
-extern "C" int BattleHud_ReleaseVs(BattleHud *hud)
+int BattleHud_ReleaseVs(BattleHud *hud)
 {
     Layout_Release(((char *)&hud->vsLayout));
     TexBank_Free(0x1F8);

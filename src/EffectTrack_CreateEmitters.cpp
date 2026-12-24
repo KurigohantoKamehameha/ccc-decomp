@@ -1,8 +1,8 @@
 #include "game/effect_track.h"
 #include "game/emitter.h"
 #include "game/emitter_entry.h"
+#include "game/effect_track_funcs.h"
 extern "C" {
-
 int EmitterPool_New(int, struct EmitterEntry *, int, unsigned char, int);
 struct Emitter *EmitterPool_Get(int);
 

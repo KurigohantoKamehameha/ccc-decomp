@@ -1,3 +1,5 @@
+#include "game/sg_funcs.h"
+
 extern "C" {
 typedef struct Q Q;
 typedef struct T T;

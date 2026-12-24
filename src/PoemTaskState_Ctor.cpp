@@ -1,8 +1,9 @@
 #include "game/screen_state.h"
+#include "game/poem_task_state_funcs.h"
 
 extern "C" MethodPtr D_089BD664;
 
-extern "C" ScreenState *PoemTaskState_Ctor(ScreenState *screenState)
+ScreenState *PoemTaskState_Ctor(ScreenState *screenState)
 {
     screenState->current = D_089BD664;
     screenState->previous = D_089BD664;

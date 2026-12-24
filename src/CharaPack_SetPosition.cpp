@@ -1,6 +1,7 @@
 extern "C" {
 #include "game/chara_pack_entry.h"
 #include "game/actor_funcs.h"
+#include "game/chara_pack_funcs.h"
 
 void CharaPack_SetPosition(int id, const CharaPackVector *value)
 {

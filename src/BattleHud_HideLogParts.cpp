@@ -1,5 +1,6 @@
 #include "game/layout.h"
 #include "game/battle_hud.h"
+#include "game/battle_hud_funcs.h"
 
 extern "C" char s_damage_pc[];
 extern "C" char s_damage_enm[];
@@ -9,7 +10,7 @@ extern "C" char s_cmd_pc_00[];
 extern "C" char s_cmd_enm_00[];
 extern "C" int Layout_ShowPartNamed(Layout *, void *, int);
 
-extern "C" int BattleHud_HideLogParts(BattleHud *hud)
+int BattleHud_HideLogParts(BattleHud *hud)
 {
     Layout_ShowPartNamed((Layout *)((char *)&hud->helpLayout), (&s_damage_pc), 0);
     Layout_ShowPartNamed((Layout *)((char *)&hud->helpLayout), (&s_damage_enm), 0);

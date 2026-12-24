@@ -1,6 +1,7 @@
 #include "game/screen_state.h"
+#include "game/staff_roll_funcs.h"
 
-extern "C" void StaffRoll_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force)
+void StaffRoll_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force)
 {
     bool eq = screenStateRef->current == *((const ScreenStateFunc *)methodPtr);
     bool ch = !eq;

@@ -1,4 +1,5 @@
-#include "game/funcs.h"
+#include "game/flag_funcs.h"
+#include "game/gallery_funcs.h"
 
 extern "C" {
 unsigned int Gallery_CheckEntryFlags(unsigned int param_1, int param_2)

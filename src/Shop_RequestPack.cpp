@@ -1,4 +1,5 @@
-#include "game/funcs.h"
+#include "game/pak_funcs.h"
+#include "game/shop_funcs.h"
 
 extern "C" {
 typedef struct ShopSt {

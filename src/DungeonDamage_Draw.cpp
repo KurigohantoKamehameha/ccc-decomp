@@ -2,13 +2,12 @@
 #include "game/mob.h"
 #include "game/mob_layout.h"
 #include "game/mob_part.h"
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/dungeon_damage_funcs.h"
+#include "game/gfx_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 extern const char D_089BBC84[1];
-int abs(int);
-int sprintf(char *, const char *, ...);
 
 void DungeonDamage_Draw(DungeonDamage *dungeonDamage)
 {

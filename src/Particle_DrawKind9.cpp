@@ -1,6 +1,11 @@
 #include "game/vec.h"
 #include "game/particle.h"
-struct Emitter;
+#include "game/effect_camera_funcs.h"
+#include "game/effect_screen_funcs.h"
+#include "game/mat4_funcs.h"
+#include "game/particle_funcs.h"
+#include "game/particle_pool_funcs.h"
+#include "game/vfpu_funcs.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -21,21 +26,12 @@ typedef struct Node {
     signed char flags;
 } Node;
 
-Node *ParticlePool_GetMatrix(int);
-void Vfpu_Mat4Identity(Mat *);
-Mat *EffectCamera_GetView(Mat *);
-void Vfpu_Mat4Mul(Mat *, Mat *, Mat *);
-Mat *EffectCamera_GetProjection(Mat *);
-void Mat4_TransformPoint(Vec3 *, Vec3 *, Mat *);
-void Vfpu_Vec3Scale(Vec3 *, Vec3 *, float);
-void EffectScreen_DrawKind9(Spr *);
-
 void Particle_DrawKind9(Particle *o, Emitter *emitter, int arg2)
 {
     Spr d;
     float x = 0.0f, y = x, z = y;
     if (o && (Node *)emitter) {
-        Node *p = ParticlePool_GetMatrix(o->node);
+        Node *p = (Node *)ParticlePool_GetMatrix(o->node);
         if (!(((Node *)emitter)->flags & 0x10)) {
             Mat a, m, b;
             Vec3 v;
@@ -51,7 +47,7 @@ void Particle_DrawKind9(Particle *o, Emitter *emitter, int arg2)
             if (!(v.z < 0.0f))
                 return;
             s = 1.0f / -v.z;
-            Mat4_TransformPoint(&v, &v, EffectCamera_GetProjection(&a));
+            Mat4_TransformPoint((float *)&v, (const float *)&v, (const float *)EffectCamera_GetProjection((Mat4 *)&a));
             Vfpu_Vec3Scale(&v, &v, s);
             x = (v.x * 0.5f + 0.5f) * 480.0f;
             y = (v.y * -0.5f + 0.5f) * 272.0f;

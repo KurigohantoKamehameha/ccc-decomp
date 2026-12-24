@@ -1,7 +1,7 @@
 #include "game/name_request.h"
+#include "game/menu_input_funcs.h"
 
 extern "C" {
-extern int MenuInput_IsSelectPressed(int);
 extern int sprintf(char *, const char *, ...);
 extern const char D_089B847C[1], D_089B8488[1], D_089B8494[1], D_089B84A0[1], NameEntry_UpdateConfirm_method[1];
 extern void NameEntry_SetState(void *, const char *, void *);

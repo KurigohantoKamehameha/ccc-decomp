@@ -1,6 +1,7 @@
-#include "game/funcs.h"
+#include "game/field_settings_funcs.h"
+#include "game/mem_funcs.h"
 
-extern "C" void FieldSettings_Dtor(void *p, int flag)
+void FieldSettings_Dtor(void *p, int flag)
 {
     if (p && (flag & 1))
         Mem_Free(p);

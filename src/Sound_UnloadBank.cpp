@@ -1,5 +1,7 @@
-#include "game/funcs.h"
 #include "game/stl.h"
+#include "game/file_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/se_voice_funcs.h"
 
 struct Bank {
     int f0;
@@ -13,8 +15,6 @@ struct Snd {
     List<Bank *> l;
 };
 
-extern "C" void SeVoice_UnbindBank(int);
-
 extern "C" int Sound_UnloadBank(Snd *sound, int id)
 {
     if (!sound->l.size())
@@ -26,9 +26,9 @@ extern "C" int Sound_UnloadBank(Snd *sound, int id)
         if ((*it)->id == id) {
             SeVoice_UnbindBank((*it)->id);
             if ((*it)->pbd)
-                File_Free((int)((*it)->pbd));
+                File_Free((void *)(int)((*it)->pbd));
             if ((*it)->pbs)
-                File_Free((int)((*it)->pbs));
+                File_Free((void *)(int)((*it)->pbs));
             Mem_Free(*it);
             sound->l.erase(it);
             r = 1;

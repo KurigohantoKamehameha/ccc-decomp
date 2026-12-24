@@ -2,24 +2,20 @@
 #include "game/particle.h"
 #include "game/emitter.h"
 #include "game/effect.h"
+#include "game/bone_funcs.h"
+#include "game/bone_ref_funcs.h"
+#include "game/effect_camera_funcs.h"
+#include "game/effect_context_funcs.h"
+#include "game/emitter_funcs.h"
+#include "game/emitter_pool_funcs.h"
+#include "game/mat4_funcs.h"
+#include "game/math_funcs.h"
+#include "game/model_funcs.h"
+#include "game/position_keys_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
-Effect *EffectContext_GetEffect(void);
-unsigned PositionKeys_GetAttachKind(char *);
-Emitter *EmitterPool_GetParent(short);
 void Particle_GetAttachPos(Particle *, Vec3 *, Emitter *, void *, int);
-void Vfpu_Vec3Add(Vec3 *, Vec3 *, Vec3 *);
-void Vfpu_Vec3Sub(Vec3 *, Vec3 *, Vec3 *);
-void EffectCamera_GetBasis(Mat4A *);
-void EffectCamera_GetEye(Vec3 *);
-void Mat4_TransformDir(Vec3 *, Vec3 *, Mat4A *);
-void Vfpu_Mat4Identity(Mat4A *);
-void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *);
-float Math_DegToRad(float);
-void sceVfpuMatrix4RotY(Mat4A *, Mat4A *, float);
-void Model_GetPosition(void *, Vec3 *);
-int BoneRef_IsValid(void *);
-void Bone_LoadPositionOrZero(Vec3 *, void *, int);
 
 static __inline unsigned char Mode(Emitter *o)
 {
@@ -28,7 +24,7 @@ static __inline unsigned char Mode(Emitter *o)
 
 void Emitter_GetSpawnBase(Emitter *o, Vec3 *out, Vec3 *d, Particle *q, Vec3 *src)
 {
-    Effect *g = EffectContext_GetEffect();
+    Effect *g = (Effect *)EffectContext_GetEffect();
     unsigned m = PositionKeys_GetAttachKind((char *)o->positionKeys);
     switch (m) {
     case 0:
@@ -38,7 +34,7 @@ void Emitter_GetSpawnBase(Emitter *o, Vec3 *out, Vec3 *d, Particle *q, Vec3 *src
     case 6:
         if (q && !(o->flags2 & 6)) {
             Vec3 t;
-            if (Mode(EmitterPool_GetParent(o->id))) {
+            if (Mode((Emitter *)EmitterPool_GetParent(o->id))) {
                 Particle_GetAttachPos(q, &t, o, g->tracks, o->rate.interval <= 0.0f);
             } else {
                 Vec3 *w = !(o->rate.interval <= 0.0f) ? &q->position : &q->previousPosition;
@@ -57,12 +53,12 @@ void Emitter_GetSpawnBase(Emitter *o, Vec3 *out, Vec3 *d, Particle *q, Vec3 *src
     case 16: {
         Mat4A a;
         Vec3 v;
-        EffectCamera_GetBasis(&a);
+        EffectCamera_GetBasis((Mat44 *)&a);
         EffectCamera_GetEye(&v);
         out->x = src->x;
         out->y = 0.0f;
         out->z = src->z;
-        Mat4_TransformDir(out, out, &a);
+        Mat4_TransformDir((float *)out, (const float *)out, (const float *)&a);
         out->x += v.x;
         out->y = src->y;
         out->z += v.z;
@@ -76,20 +72,20 @@ void Emitter_GetSpawnBase(Emitter *o, Vec3 *out, Vec3 *d, Particle *q, Vec3 *src
             Vec3 v;
             Vfpu_Mat4Identity(&b);
             Vfpu_Mat4Identity(&a);
-            EffectCamera_GetBasis(&a);
+            EffectCamera_GetBasis((Mat44 *)&a);
             EffectCamera_GetEye(&v);
             sceVfpuMatrix4RotY(&b, &b, Math_DegToRad(180.0f));
             Vfpu_Mat4Mul(&c, &a, &b);
-            Mat4_TransformDir(out, src, &c);
+            Mat4_TransformDir((float *)out, (const float *)src, (const float *)&c);
             Vfpu_Vec3Add(out, &v, out);
         } else if (k == 2) {
             Mat4A a, b, c;
             Vfpu_Mat4Identity(&b);
             Vfpu_Mat4Identity(&a);
-            EffectCamera_GetBasis(&a);
+            EffectCamera_GetBasis((Mat44 *)&a);
             sceVfpuMatrix4RotY(&b, &b, Math_DegToRad(180.0f));
             Vfpu_Mat4Mul(&c, &a, &b);
-            Mat4_TransformDir(out, src, &c);
+            Mat4_TransformDir((float *)out, (const float *)src, (const float *)&c);
         } else {
             *out = *src;
         }
@@ -97,7 +93,7 @@ void Emitter_GetSpawnBase(Emitter *o, Vec3 *out, Vec3 *d, Particle *q, Vec3 *src
     case 21:
         if (g->skeleton && !(o->flags2 & 6)) {
             Vec3 t;
-            Model_GetPosition((void *)g->skeleton, &t);
+            Model_GetPosition((Model *)g->skeleton, &t);
             Vfpu_Vec3Add(out, &t, src);
         } else {
             *out = *src;
@@ -106,7 +102,7 @@ void Emitter_GetSpawnBase(Emitter *o, Vec3 *out, Vec3 *d, Particle *q, Vec3 *src
     case 22:
         if (g->skeleton && !(o->flags2 & 6)) {
             Vec3 t;
-            Model_GetPosition((void *)g->skeleton, &t);
+            Model_GetPosition((Model *)g->skeleton, &t);
             out->x = src->x + t.x;
             out->y = src->y;
             out->z = src->z + t.z;
@@ -118,7 +114,7 @@ void Emitter_GetSpawnBase(Emitter *o, Vec3 *out, Vec3 *d, Particle *q, Vec3 *src
         if (m >= 0x1A && m < 0x402) {
             if (BoneRef_IsValid((void *)g->skeleton) && !(o->flags2 & 6)) {
                 Vec3 t;
-                Bone_LoadPositionOrZero(&t, (void *)g->skeleton, m - 0x1A);
+                Bone_LoadPositionOrZero(&t, (int)((void *)g->skeleton), m - 0x1A);
                 Vfpu_Vec3Add(out, &t, src);
             } else {
                 *out = *src;

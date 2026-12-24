@@ -1,11 +1,10 @@
 #include "game/menu_groups.h"
+#include "game/info_mat_pop_funcs.h"
+#include "game/info_matrix_funcs.h"
+#include "game/info_matrix_groups_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
-extern void *memset(void *, int, unsigned int);
-extern void InfoMatrixGroups_MarkSeen(MenuGroups *);
-extern int InfoMatPop_GetFlagTables(int, int *, int *);
-extern void InfoMatrixGroups_Setup(MenuGroups *, int *, int *, int);
-
 void InfoMatrix_InitGroups(MenuGroups *groups, int id, const MenuGroupData *data)
 {
     int i;
@@ -19,7 +18,7 @@ void InfoMatrix_InitGroups(MenuGroups *groups, int id, const MenuGroupData *data
     groups->data = *data;
     int first[6] = {-1};
     int second[6] = {-1};
-    if (InfoMatPop_GetFlagTables(id, first, second)) {
+    if (InfoMatPop_GetFlagTables(id, (unsigned int *)first, (unsigned int *)second)) {
         InfoMatrixGroups_Setup(groups, first, second, id);
     }
 }

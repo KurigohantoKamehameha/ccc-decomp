@@ -1,13 +1,12 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/vec.h"
 #include "game/mob_layout.h"
 #include "game/render_task.h"
+#include "game/libc_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/render_task_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
-void *memcpy(void *, const void *, unsigned int);
-void RenderTask_BuildMatrix(MobLayout *, int, RenderTask *, int);
-
 void Mob_UpdateParts(MobLayout *mobLayout, int u, Mat4 *m, Mat4 *out)
 {
     int i;

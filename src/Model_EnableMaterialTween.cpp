@@ -1,12 +1,10 @@
 #include "game/model.h"
 #include "game/model_data.h"
 #include "game/model_parts.h"
+#include "game/libc_funcs.h"
+#include "game/model_funcs.h"
 
 extern "C" {
-void *memset(void *, int, unsigned int);
-void *memcpy(void *, const void *, unsigned int);
-int strcmp(const char *, const char *);
-
 void Model_EnableMaterialTween(Model *o, const char *name)
 {
     char buf[0x21];

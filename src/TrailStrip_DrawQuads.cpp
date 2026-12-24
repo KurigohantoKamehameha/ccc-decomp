@@ -1,6 +1,9 @@
 #include "game/vec_copy.h"
 #include "game/vec.h"
 #include "game/game_camera.h"
+#include "game/psp_funcs.h"
+#include "game/trail_strip_funcs.h"
+#include "game/vfpu_funcs.h"
 
 struct Vtx {
     float u, v;
@@ -10,13 +13,6 @@ struct Vtx {
 
 extern "C" {
 extern GameCamera *g_Camera;
-void Vfpu_Vec3Sub(Vec3Copy *, const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Add(Vec3Copy *, const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Scale(Vec3Copy *, const Vec3WA *, float);
-void Vfpu_Vec3Normalize(Vec3Copy *, const Vec3WA *);
-void Vfpu_Vec3Cross(Vec3WA *, const Vec3WA *, const Vec3WA *);
-void *sceGuGetMemory(int);
-void sceGuDrawArray(int, int, int, const void *, const void *);
 }
 
 inline void Copy(Vec3WA &o, const Vec3Copy &r)
@@ -54,7 +50,7 @@ inline void Nrm(Vec3WA &o, const Vec3WA &a)
     Copy(o, r);
 }
 
-extern "C" void TrailStrip_DrawQuads(const Vec3WA *pts, int n, int idx, int mask, int c1, int c2, float w)
+void TrailStrip_DrawQuads(const Vec3WA *pts, int n, int idx, int mask, int c1, int c2, float w)
 {
     if (n == 1)
         return;
@@ -111,7 +107,7 @@ extern "C" void TrailStrip_DrawQuads(const Vec3WA *pts, int n, int idx, int mask
     }
     int nv = cnt;
     int ty = 4;
-    sceGuDrawArray(ty, 0x19F, nv, 0, vb);
+    sceGuDrawArray(ty, (void *)0x19F, nv, 0, vb);
     vb = (Vtx *)sceGuGetMemory(cnt * sizeof(Vtx));
     v = vb;
     for (i = 0; i < n; i++) {
@@ -143,5 +139,5 @@ extern "C" void TrailStrip_DrawQuads(const Vec3WA *pts, int n, int idx, int mask
         v++;
         w -= step;
     }
-    sceGuDrawArray(4, 0x19F, cnt, 0, vb);
+    sceGuDrawArray(4, (void *)0x19F, cnt, 0, vb);
 }

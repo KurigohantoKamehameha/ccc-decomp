@@ -1,14 +1,14 @@
-struct BgField;
-extern "C" char D_22C300B[];
-extern "C" int FieldEffect_FindById(void *);
-extern "C" int FieldEffect_Spawn(void *);
+#include "game/bg_field_funcs.h"
+#include "game/field_effect_funcs.h"
 
-extern "C" void BgField_SpawnGroundEffect(BgField *bgField)
+extern "C" char D_22C300B[];
+
+void BgField_SpawnGroundEffect(BgField *bgField)
 {
-    int r0 = FieldEffect_FindById((&D_22C300B));
+    int r0 = FieldEffect_FindById((int)(&D_22C300B));
     if (r0 != 0) {
         return;
     }
-    FieldEffect_Spawn((&D_22C300B));
+    FieldEffect_Spawn((int)(&D_22C300B));
     return;
 }

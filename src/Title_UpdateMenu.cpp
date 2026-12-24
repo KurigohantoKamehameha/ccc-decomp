@@ -1,6 +1,12 @@
 extern "C" {
 #include "game/pad.h"
 #include "game/title_screen.h"
+#include "game/effect_system_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/pad_funcs.h"
+#include "game/save_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/title_funcs.h"
 
 struct S {
     char p[0x48];
@@ -13,16 +19,6 @@ struct S {
 
 extern void *g_Sound;
 extern int g_TitleResult;
-int Mob_Play(Mob *, int, int, int);
-void Sound_PlaySeIndex(void *, int, bool, int, int, int);
-void Sound_PlayVoice(void *, int, int, int, int, int);
-Effect *EffectSystem_Create(int, int);
-void Save_InitNew(void);
-void Title_StartFade(S *, int, int, int);
-void Sound_StopVoiceById(void *, int, int);
-void Sound_ReleaseSe(void *, int, int);
-int Pad_IsMenuRepeat(void *, int);
-void Title_PlayCursorMotion(S *, int, int);
 
 inline bool Hit(int i)
 {
@@ -31,7 +27,7 @@ inline bool Hit(int i)
 
 inline void Play(int id, bool ch)
 {
-    Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, 0x7F, 0x40);
 }
 
 void Title_UpdateMenu(void *titleArg)
@@ -44,7 +40,7 @@ void Title_UpdateMenu(void *titleArg)
         title->menuMob->flags |= 1;
         int z = 0;
         title->step = 1;
-        Sound_PlayVoice(g_Sound, 0, 0, z, 0, 0x7F);
+        Sound_PlayVoice((SoundView *)g_Sound, 0, 0, z, 0, 0x7F);
         Effect *e = title->startEffect = EffectSystem_Create(0x2032348, 1);
         if (e)
             e->flags |= 0x8000;
@@ -75,10 +71,10 @@ void Title_UpdateMenu(void *titleArg)
                 Save_InitNew();
                 title->step = 50;
                 Play(3, false);
-                Title_StartFade(title, 0, 0xFF, 30);
-                Sound_StopVoiceById(g_Sound, 0, 30);
+                Title_StartFade((Title *)title, 0, 0xFF, 30);
+                Sound_StopVoiceById((int)g_Sound, 0, 30);
                 int bgm = title->bgm;
-                Sound_ReleaseSe(g_Sound, bgm, 0x1A);
+                Sound_ReleaseSe((int)g_Sound, bgm, 0x1A);
                 break;
             }
             case 1:
@@ -93,18 +89,18 @@ void Title_UpdateMenu(void *titleArg)
                 break;
             }
             g_TitleResult = title->cursor;
-        } else if (Pad_IsMenuRepeat(&g_Pad, 2)) {
+        } else if (Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 2)) {
             if (--title->cursor < 0)
                 title->cursor = 2;
             moved = 1;
-        } else if (Pad_IsMenuRepeat(&g_Pad, 4)) {
+        } else if (Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 4)) {
             if (++title->cursor >= 3)
                 title->cursor = 0;
             moved = 1;
         }
         if (moved) {
             Play(2, true);
-            Title_PlayCursorMotion(title, prev, title->cursor);
+            Title_PlayCursorMotion((Title *)title, prev, title->cursor);
         }
         break;
     }

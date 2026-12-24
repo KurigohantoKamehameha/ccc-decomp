@@ -4,6 +4,9 @@
 #include "game/mob.h"
 #include "game/mob_part.h"
 #include "game/mob_layout.h"
+#include "game/vfpu_funcs.h"
+#include "game/tex_bank_funcs.h"
+#include "game/libc_funcs.h"
 
 struct Frame {
     int id;
@@ -30,12 +33,6 @@ extern "C" {
 extern Cam *g_LayoutCamera;
 extern Mat44A g_LayoutCameraMatrix;
 int Layout_DrawPartA(MobLayout *, MobPart *, int, int, float, float);
-void *memcpy(void *, const void *, unsigned int);
-void Vfpu_Mat4Mul(Mat44A *, const Mat44A *, const Mat44A *);
-void Vfpu_Mat4Identity(Mat44A *);
-void Vfpu_Mat4Translate(Mat44A *, Mat44A *, Vec4A *);
-void Vfpu_Mat4TransformVec4(Vec4A *, Mat44A *, Vec4A *);
-TexRef *TexBank_GetImage(int);
 int Gfx_DrawPoly(float, float, TexColorVertex *, int, int, int, int, int);
 int Gfx_DrawTriangle(float, float, TexColorVertex *, int, int, int, int, int);
 }

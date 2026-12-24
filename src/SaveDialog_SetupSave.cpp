@@ -1,4 +1,6 @@
-struct SaveDialog;
+#include "game/save_dialog_funcs.h"
+#include "game/vfpu_funcs.h"
+
 extern "C" {
 typedef struct FileData {
     void *buf;
@@ -50,8 +52,6 @@ typedef struct Ctx {
 struct Save;
 extern struct Save g_Save;
 extern char D_67418[];
-void sceVfpuMemcpy(void *, const void *, int);
-void sceVfpuMemset(void *, int, int);
 void SaveData_FormatSfo(Ctx *, Param *);
 void *SaveData_LoadIconFile(Ctx *, int, int *);
 
@@ -59,9 +59,9 @@ void SaveDialog_SetupSave(SaveDialog *saveDialog, Param *p)
 {
     Ctx *c = (Ctx *)saveDialog;
     p->mode = 5;
-    sceVfpuMemcpy(c->info->data, &g_Save, (int)D_67418);
+    sceVfpuMemcpy((unsigned int *)c->info->data, (const unsigned int *)&g_Save, (int)D_67418);
     SaveData_FormatSfo(c, p);
-    sceVfpuMemset(&c->data, 0, sizeof(Data));
+    sceVfpuMemset((unsigned char *)&c->data, 0, sizeof(Data));
     c->data.buf = SaveData_LoadIconFile(c, 2, &c->dataSize);
     c->data.bufSize = c->dataSize;
     c->data.size = c->dataSize;

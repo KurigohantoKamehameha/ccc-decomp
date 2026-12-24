@@ -1,5 +1,6 @@
-#include "game/funcs.h"
 #include "game/layout_res.h"
+#include "game/mem_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 typedef struct E {
@@ -9,8 +10,6 @@ typedef struct E {
     int taskCount;
     char pad3[0x58];
 } E;
-
-extern void *memset(void *, int, unsigned int);
 
 int LayoutRes_CreateVars(LayoutResEntry *o)
 {

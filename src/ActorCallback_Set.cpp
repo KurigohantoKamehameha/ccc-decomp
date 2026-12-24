@@ -1,7 +1,7 @@
 #include "game/actor_callback.h"
-struct Actor;
+#include "game/actor_callback_funcs.h"
 
-extern "C" void ActorCallback_Set(ActorCallback *callback, Actor *owner, int handler)
+void ActorCallback_Set(ActorCallback *callback, Actor *owner, int handler)
 {
     callback->owner = (int)owner;
     callback->handler = handler;

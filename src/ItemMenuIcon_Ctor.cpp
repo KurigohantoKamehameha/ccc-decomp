@@ -1,8 +1,9 @@
-extern "C" int Surface_Ctor(int);
+#include "game/item_menu_icon_funcs.h"
+#include "game/surface_funcs.h"
 
-extern "C" int ItemMenuIcon_Ctor(int p0)
+int ItemMenuIcon_Ctor(int p0)
 {
-    Surface_Ctor(p0);
-    Surface_Ctor((int)((char *)p0 + 80));
+    Surface_Ctor((Surface *)p0);
+    Surface_Ctor((Surface *)(int)((char *)p0 + 80));
     return p0;
 }

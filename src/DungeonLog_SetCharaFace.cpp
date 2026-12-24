@@ -1,12 +1,11 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/save.h"
 #include "game/dungeon_hud.h"
 #include "game/mob.h"
+#include "game/dungeon_log_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/var_funcs.h"
 
 extern "C" {
-void Mob_SetPartImage(void *, int, int, int);
-
 void DungeonLog_SetCharaFace(DungeonHud *dungeonHud, int a1, int arg2)
 {
     int s2 = -1;

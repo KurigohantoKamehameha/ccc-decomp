@@ -1,7 +1,8 @@
+#include "game/status_list_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-int StatusList_Remove(int);
 extern int g_StatusPool;
 extern int g_StatusList;
 

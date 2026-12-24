@@ -1,8 +1,6 @@
-struct Layout;
-extern "C" int LayoutScript_FindPart(void *, int, int, int);
-extern "C" int LayoutScript_GetPartPriority(void *, int);
+#include "game/layout_script_funcs.h"
 
-extern "C" int LayoutScript_GetPartPriorityNamed(Layout *script, int name, int c, int d)
+int LayoutScript_GetPartPriorityNamed(Layout *script, int name, int c, int d)
 {
-    return LayoutScript_GetPartPriority(script, LayoutScript_FindPart(script, name, c, d));
+    return LayoutScript_GetPartPriority((int)script, LayoutScript_FindPart((Script *)script, (const char *)name));
 }

@@ -1,4 +1,5 @@
 #include "game/actor_funcs.h"
+#include "game/model_funcs.h"
 
 struct ColorFade : ActorFade {
     void Step()
@@ -27,8 +28,6 @@ struct PartFade : ColorFade {
 };
 
 extern "C" {
-void Model_SetMaterialAlpha(Model *, int, int);
-
 void Actor_UpdatePartFades(Actor *actor)
 {
     if ((PartFade *)actor->partFades) {

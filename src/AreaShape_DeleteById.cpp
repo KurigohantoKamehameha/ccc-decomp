@@ -1,8 +1,7 @@
-extern "C" int AreaShape_FindById();
-extern "C" int AreaShape_DeleteWithObj(int);
+#include "game/area_shape_funcs.h"
 
-extern "C" void AreaShape_DeleteById(int arg0)
+void AreaShape_DeleteById(int arg0)
 {
-    int r0 = AreaShape_FindById();
-    AreaShape_DeleteWithObj(r0);
+    int r0 = (int)AreaShape_FindById(arg0);
+    AreaShape_DeleteWithObj((AreaShape *)r0);
 }

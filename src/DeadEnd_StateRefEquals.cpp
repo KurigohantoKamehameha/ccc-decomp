@@ -1,4 +1,5 @@
-struct MethodPtr;
+#include "game/dead_end_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

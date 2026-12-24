@@ -1,8 +1,9 @@
 #include "game/hunting_get.h"
+#include "game/hunting_get_funcs.h"
 
 extern "C" HuntingGet *g_HuntingGet;
 
-extern "C" void HuntingGet_SetFlag2(void)
+void HuntingGet_SetFlag2(void)
 {
     if (g_HuntingGet == 0) {
         return;

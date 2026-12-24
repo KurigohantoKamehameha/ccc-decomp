@@ -1,9 +1,8 @@
 extern "C" {
-
 #include "game/battle.h"
-
-extern int Battle_GetCmdMpCost(Battle *, int, int);
-extern int Chara_GetMp(int);
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/chara_funcs.h"
 
 int BattleUnit_Mp(int index)
 {
@@ -17,7 +16,7 @@ int BattleUnit_Mp(int index)
     }
     int character = (int)unit->actor;
     int extra = Battle_GetCmdMpCost(battle, index, battle->actionIdx);
-    int base = Chara_GetMp(character);
+    int base = Chara_GetMp((Actor *)character);
     BattleSide *sides = battle->side;
     return extra + (base - sides[index].mpUsed);
 }

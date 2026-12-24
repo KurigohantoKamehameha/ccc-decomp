@@ -1,5 +1,12 @@
 #include "game/layout.h"
 #include "game/vec_copy.h"
+#include "game/cha_data_funcs.h"
+#include "game/surface_funcs.h"
+#include "game/skill_funcs.h"
+#include "game/skill_data_funcs.h"
+#include "game/servant_skill_funcs.h"
+#include "game/selection_parts.h"
+#include "game/text_funcs.h"
 
 extern "C" {
 union Color {
@@ -39,18 +46,9 @@ extern const char *g_StatusMenuExtraProfileShar32x3200Part, *g_StatusMenuExtraPr
 extern float g_LayoutTextOffsetY;
 extern int g_SurfaceHidden;
 extern Pos2W g_LayoutTextScale;
-int Layout_FindPart(void *, const char *);
 void Layout_GetPartPos(void *, int, Pos2W *);
 Color Layout_GetPartColorNamed(void *, const char *);
-int ServantSkill_Count(int, unsigned char);
-int ServantSkill_GetNth(int, int);
-const char *ChaData_Text0(int);
-const char *ChaData_Text1(int);
-int SkillData_Get04(int);
-int Skill_GetIcon(int);
-void Surface_SetResource(Surf *, int);
 void Layout_DrawText(void *, Pos2W *, Pos2W *, const char *, int, int, int);
-int Text_HasRuby(const char *);
 void Layout_DrawFormattedText(void *, Pos2W *, Pos2W *, const char *, int, int, int, int);
 void Layout_SetPartAlpha(void *, int, Color);
 void MenuIndicator_Draw(Ind *);
@@ -78,7 +76,7 @@ extern "C" void StatusMenu_DrawExtraProfile(S *s)
 {
     Pos2W p(0.0f, 0.0f);
     Layout *l = (Layout *)s->lay;
-    Layout_GetPartPos(l, Layout_FindPart(l, g_StatusMenuExtraProfileShar32x3200Part), &p);
+    Layout_GetPartPos(l, Layout_FindPart(l, (int)g_StatusMenuExtraProfileShar32x3200Part), &p);
     Color c = Layout_GetPartColorNamed(l, g_StatusMenuExtraProfileShar32x3200Part);
     Color white;
     white.word = -1;
@@ -109,7 +107,7 @@ extern "C" void StatusMenu_DrawExtraProfile(S *s)
             if (SkillData_Get04(id) == 3) {
                 skill = id;
             } else {
-                Surface_SetResource(&s->surf[i], Skill_GetIcon(id));
+                Surface_SetResource((Surface *)&s->surf[i], Skill_GetIcon(id));
                 int k = white.word;
                 if (i == cur)
                     k = sel.word;
@@ -128,11 +126,11 @@ extern "C" void StatusMenu_DrawExtraProfile(S *s)
     }
     if (skill >= 0) {
         Pos2W q(0.0f, 0.0f);
-        Layout_GetPartPos(l, Layout_FindPart(l, g_StatusMenuExtraProfileShar32x3202Part), &q);
+        Layout_GetPartPos(l, Layout_FindPart(l, (int)g_StatusMenuExtraProfileShar32x3202Part), &q);
         Pos2W t(q.x + 46.0f, q.y + 15.0f);
         Pos2W u(q.x + 25.0f, q.y + 7.0f);
         const char *text = ChaData_Text1(skill);
-        if (Text_HasRuby(text) == 1)
+        if (Text_HasRuby((char *)text) == 1)
             t.y += 4.0f;
         int on = s->row == 5;
         int k = white.word;
@@ -140,7 +138,7 @@ extern "C" void StatusMenu_DrawExtraProfile(S *s)
             k = sel.word;
         Layout_DrawFormattedText(l, &t, &g_LayoutTextScale, text, 0x50, k, 16, 3);
         int res = Skill_GetIcon(skill);
-        Surface_SetResource(&s->icon, res);
+        Surface_SetResource((Surface *)&s->icon, res);
         s->icon.flags &= ~g_SurfaceHidden;
         s->icon.pos = u;
     }

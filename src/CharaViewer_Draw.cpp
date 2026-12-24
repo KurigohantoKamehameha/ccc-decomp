@@ -1,9 +1,10 @@
 #include "game/chara_viewer.h"
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/save.h"
 #include "game/vec.h"
 #include "game/actor_funcs.h"
+#include "game/chara_viewer_funcs.h"
+#include "game/psp_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 struct ViewerActor {
@@ -13,12 +14,6 @@ struct ViewerActor {
     virtual void v0();
     virtual void v1();
 };
-
-extern void sceVfpuOrthoMatrix(Mat44A *, float, float, float, float, float, float);
-extern void sceGuSetMatrix(int, Mat44A *);
-extern void Vfpu_Mat4LookAt(Mat44A *, Vec3WA *, Vec3WA *, Vec3WA *);
-extern void sceVfpuMatrix4RotY(Mat44A *, Mat44A *, float);
-extern void Vfpu_Mat4Translate(Mat44A *, Mat44A *, Vec3WA *);
 
 void CharaViewer_Draw(CharaViewer *charaViewer)
 {

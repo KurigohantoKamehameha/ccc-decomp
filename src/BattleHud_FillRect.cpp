@@ -1,3 +1,6 @@
+#include "game/libc_funcs.h"
+#include "game/battle_hud_funcs.h"
+
 extern "C" {
 struct BattleVertex {
     float u, v;
@@ -5,7 +8,6 @@ struct BattleVertex {
     float x, y, z;
 };
 
-void *memset(void *, int, unsigned);
 int Gfx_DrawPoly(BattleVertex *, float, float, int, int, int, int, int);
 
 void BattleHud_FillRect(unsigned int color, int texture, int mode, int priority, float x, float y, float width, float height)

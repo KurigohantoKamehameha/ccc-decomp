@@ -1,10 +1,11 @@
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/bg_field_funcs.h"
+#include "game/field_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/pak_funcs.h"
 
 extern "C" {
 extern char D_08A20250[1];
 extern char D_08A2026C[1];
-int sprintf(...);
 
 void Field_ReleaseResidentPak(void)
 {
@@ -14,9 +15,9 @@ void Field_ReleaseResidentPak(void)
     iVar1 = BgField_Get();
     if (iVar1 != 0) {
         if (*(int *)(iVar1 + 0x1ac) == 1) {
-            sprintf(auStack_110, D_08A20250);
+            sprintf((char *)auStack_110, D_08A20250);
         } else {
-            sprintf(auStack_110, D_08A2026C);
+            sprintf((char *)auStack_110, D_08A2026C);
         }
         Pak_ReleaseByName((int)auStack_110);
         Pak_Release((int)auStack_110);

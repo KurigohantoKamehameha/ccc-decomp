@@ -1,9 +1,13 @@
 #include "game/script_context.h"
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/vec.h"
 #include "game/script.h"
 #include "game/render_task.h"
+#include "game/layout_res_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/script_funcs.h"
+#include "game/script_op_funcs.h"
 
 extern "C" {
 typedef struct Layout {
@@ -27,15 +31,6 @@ typedef struct Names
 } Names;
 
 extern ScriptContext g_ScriptContext;
-unsigned int strlen(const char *s);
-char *strcpy(char *d, const char *s);
-void *memset(void *p, int c, unsigned int n);
-void LayoutRes_ReturnCopy(int a, Layout *l);
-void Mob_SetPriority(Layout *l, int a);
-void Mob_MoveRootParts(Layout *l, Vec3A *v);
-void Mob_SetPartImage(Layout *l, int a, int b, int c);
-void Mob_SetPartFlags(Layout *l, int a);
-void Mob_ClearPartFlags(Layout *l, int a);
 
 int *ScriptOp_ExtData(Script *s)
 {
@@ -46,7 +41,7 @@ int *ScriptOp_ExtData(Script *s)
         int n;
         int a = Script_Arg(s, s->pc[1]);
         int b = Script_Arg(s, s->pc[2]);
-        LayoutRes_Load(s->pc + 3, a, (void *)b);
+        LayoutRes_Load((const char *)(s->pc + 3), a, (void *)b);
         pc = s->pc;
         n = strlen((const char *)(pc + 3)) + 1;
         pc += ((n + 3) & ~3) / 4 + 3;
@@ -74,21 +69,21 @@ int *ScriptOp_ExtData(Script *s)
         int a = Script_Arg(s, s->pc[2]);
         Layout *l = ((Row *)s->owner->tasks)[i].layout;
         if (l)
-            LayoutRes_ReturnCopy(a, l);
+            LayoutRes_ReturnCopy(a, (Script *)l);
         s->pc += 3;
         break;
     }
     case 4: {
         int i = Script_Arg(s, s->pc[1]);
         int a = Script_Arg(s, s->pc[2]);
-        Mob_SetFrame(((Row *)s->owner->tasks)[i].layout, a);
+        Mob_SetFrame((Script *)(((Row *)s->owner->tasks)[i].layout), a);
         s->pc += 3;
         break;
     }
     case 5: {
         int i = Script_Arg(s, s->pc[1]);
         int a = Script_Arg(s, s->pc[2]);
-        Mob_SetPriority(((Row *)s->owner->tasks)[i].layout, a);
+        Mob_SetPriority((Script *)(((Row *)s->owner->tasks)[i].layout), a);
         s->pc += 3;
         break;
     }
@@ -109,7 +104,7 @@ int *ScriptOp_ExtData(Script *s)
         v.x = (float)x;
         v.y = (float)y;
         v.z = (float)z;
-        Mob_MoveRootParts(l, &v);
+        Mob_MoveRootParts((Script *)l, &v);
         s->pc += 5;
         break;
     }
@@ -134,7 +129,7 @@ int *ScriptOp_ExtData(Script *s)
         int a = Script_Arg(s, s->pc[2]);
         int b = Script_Arg(s, s->pc[3]);
         int c = Script_Arg(s, s->pc[4]);
-        Mob_SetPartImage(((Row *)s->owner->tasks)[i].layout, a, b, c);
+        Mob_SetPartImage((Script *)(((Row *)s->owner->tasks)[i].layout), a, b, c);
         s->pc += 5;
         break;
     }
@@ -142,21 +137,21 @@ int *ScriptOp_ExtData(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         int a = Script_Arg(s, s->pc[2]);
         int b = Script_Arg(s, s->pc[3]);
-        Mob_SetPartFrame(((Row *)s->owner->tasks)[i].layout, a, b);
+        Mob_SetPartFrame((Script *)(((Row *)s->owner->tasks)[i].layout), a, b);
         s->pc += 4;
         break;
     }
     case 12: {
         int i = Script_Arg(s, s->pc[1]);
         int a = Script_Arg(s, s->pc[2]);
-        Mob_SetPartFlags(((Row *)s->owner->tasks)[i].layout, a);
+        Mob_SetPartFlags((Script *)(((Row *)s->owner->tasks)[i].layout), a);
         s->pc += 3;
         break;
     }
     case 13: {
         int i = Script_Arg(s, s->pc[1]);
         int a = Script_Arg(s, s->pc[2]);
-        Mob_ClearPartFlags(((Row *)s->owner->tasks)[i].layout, a);
+        Mob_ClearPartFlags((Script *)(((Row *)s->owner->tasks)[i].layout), a);
         s->pc += 3;
         break;
     }

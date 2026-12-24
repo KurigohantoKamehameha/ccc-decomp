@@ -1,10 +1,10 @@
 #include "game/funcs.h"
 #include "game/game_camera.h"
+#include "game/game_camera_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-int GameCamera_Register(int);
 void *Camera_Ctor(void *);
 extern int GameCamera_vtable;
 

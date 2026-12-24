@@ -2,6 +2,11 @@
 #include "game/save.h"
 #include "game/vec_ops.h"
 #include "game/actor_funcs.h"
+#include "game/angle_funcs.h"
+#include "game/area_shape_funcs.h"
+#include "game/field_funcs.h"
+#include "game/field_trigger_funcs.h"
+#include "game/look_at_funcs.h"
 
 struct A;
 
@@ -17,15 +22,6 @@ struct Eo {
     A *actor;
 };
 
-extern "C" {
-float Angle_AbsDiff(float, float);
-int Field_IsActive(void);
-Ev *FieldTrigger_GetCurrent(void);
-Eo *AreaShape_FindById(short);
-void LookAt_FilterTarget(Pos3W *, const Pos3W *, const Pos3W *);
-void LookAt_UpdateTargetStub(ActorMotion *);
-}
-
 inline void Near2(float &v, const float &t)
 {
     if (!(__builtin_allegrex_abs_s(v - t) < 0.1f))
@@ -38,7 +34,7 @@ inline void NearA(float &v, const float &t)
         v = t;
 }
 
-extern "C" void LookAt_UpdateTarget(ActorMotion *motion, const Pos3W *pos, const Pos3W *rot)
+void LookAt_UpdateTarget(ActorMotion *motion, const Pos3W *pos, const Pos3W *rot)
 {
     Near2(motion->ownerPos.x, pos->x);
     Near2(motion->ownerPos.y, pos->y);
@@ -57,10 +53,10 @@ extern "C" void LookAt_UpdateTarget(ActorMotion *motion, const Pos3W *pos, const
         if (motion->charaId == 0 || motion->charaId == 1 || motion->charaId == 13) {
             if (!Field_IsActive())
                 break;
-            Ev *e = FieldTrigger_GetCurrent();
+            Ev *e = (Ev *)FieldTrigger_GetCurrent();
             if (!e)
                 break;
-            Eo *q = AreaShape_FindById(e->Id());
+            Eo *q = (Eo *)AreaShape_FindById(e->Id());
             if (!q)
                 break;
             if (!q->actor)
@@ -68,7 +64,7 @@ extern "C" void LookAt_UpdateTarget(ActorMotion *motion, const Pos3W *pos, const
             Pos3W u, t;
             Pos3W *dst = ((Pos3W *)&motion->position);
             Actor_GetHeadPos((Actor *)q->actor, &t);
-            LookAt_FilterTarget(&u, dst, &t);
+            LookAt_FilterTarget((Vec3 *)&u, (const Vec3 *)dst, (const Vec3 *)&t);
             *dst = u;
             motion->hasTarget = 1;
         } else {
@@ -77,7 +73,7 @@ extern "C" void LookAt_UpdateTarget(ActorMotion *motion, const Pos3W *pos, const
                 Pos3W u, t;
                 Pos3W *dst = ((Pos3W *)&motion->position);
                 Actor_GetHeadPos((Actor *)a, &t);
-                LookAt_FilterTarget(&u, dst, &t);
+                LookAt_FilterTarget((Vec3 *)&u, (const Vec3 *)dst, (const Vec3 *)&t);
                 *dst = u;
             }
             motion->hasTarget = 1;
@@ -86,7 +82,7 @@ extern "C" void LookAt_UpdateTarget(ActorMotion *motion, const Pos3W *pos, const
     case 1: {
         Pos3W u;
         Pos3W *dst = ((Pos3W *)&motion->position);
-        LookAt_FilterTarget(&u, dst, (Pos3W *)&motion->targetPoint);
+        LookAt_FilterTarget((Vec3 *)&u, (const Vec3 *)dst, (const Vec3 *)((Pos3W *)&motion->targetPoint));
         *dst = u;
         motion->hasTarget = 1;
         break;
@@ -97,7 +93,7 @@ extern "C" void LookAt_UpdateTarget(ActorMotion *motion, const Pos3W *pos, const
             Pos3W u, t;
             Pos3W *dst = ((Pos3W *)&motion->position);
             Actor_GetHeadPos((Actor *)a, &t);
-            LookAt_FilterTarget(&u, dst, &t);
+            LookAt_FilterTarget((Vec3 *)&u, (const Vec3 *)dst, (const Vec3 *)&t);
             *dst = u;
             motion->hasTarget = 1;
         }

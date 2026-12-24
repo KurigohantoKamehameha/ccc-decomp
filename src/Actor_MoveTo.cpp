@@ -1,13 +1,7 @@
 #include "game/vec.h"
 #include "game/actor.h"
 #include "game/actor_funcs.h"
-extern "C" {
-void Vfpu_Vec3Sub(Vec3WA *, const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Normalize(Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Scale(Vec3WA *, const Vec3WA *, float);
-float Vfpu_Sqrtf(float);
-}
-
+#include "game/vfpu_funcs.h"
 inline void Copy(Vec3WA &o, const Vec3WA &r)
 {
     o.x = r.x;

@@ -1,5 +1,6 @@
 #include "game/vec.h"
 #include "game/actor_funcs.h"
+#include "game/bg_field_funcs.h"
 
 struct V {
     float x, y, z;
@@ -25,10 +26,8 @@ struct G {
 };
 
 extern "C" G *g_Camera;
-extern "C" int BgField_IsDrawStep(void);
-extern "C" void BgField_DrawCurrentAnimated(V *);
 
-extern "C" void BgField_DrawAnimatedParts(int arg0)
+void BgField_DrawAnimatedParts(int arg0)
 {
     V v(0.0f, 0.0f, 0.0f);
     A *a = (A *)Actor_FindByKind(g_Camera->kind);
@@ -37,5 +36,5 @@ extern "C" void BgField_DrawAnimatedParts(int arg0)
     else
         v = V(g_Camera->pos);
     if (BgField_IsDrawStep())
-        BgField_DrawCurrentAnimated(&v);
+        BgField_DrawCurrentAnimated((int)&v);
 }

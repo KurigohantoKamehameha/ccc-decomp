@@ -1,4 +1,6 @@
 #include "game/item_param.h"
+#include "game/equip_funcs.h"
+#include "game/item_funcs.h"
 
 inline int Rank(ItemParam *it)
 {
@@ -11,9 +13,6 @@ inline int Rank(ItemParam *it)
 }
 
 extern "C" {
-ItemParam *Item_Find(int, int);
-void *Equip_Find(int, int);
-
 int Item_GetIconKind(int kind, int id)
 {
     ItemParam *it = Item_Find(kind, id);

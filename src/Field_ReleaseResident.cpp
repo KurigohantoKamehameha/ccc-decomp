@@ -1,7 +1,6 @@
-extern "C" int Field_ReleaseResidentData();
-extern "C" int Field_ReleaseResidentPak();
+#include "game/field_funcs.h"
 
-extern "C" void Field_ReleaseResident(void)
+void Field_ReleaseResident(void)
 {
     Field_ReleaseResidentData();
     Field_ReleaseResidentPak();

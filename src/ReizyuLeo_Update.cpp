@@ -1,9 +1,7 @@
 #include "game/layout.h"
 #include "game/reizyu.h"
-
-extern "C" int Layout_IsMotionStop(void *);
-extern "C" void ReizyuLeo_Close(ReizyuLeo *);
-extern "C" void Layout_Update(void *);
+#include "game/layout_funcs.h"
+#include "game/reizyu_leo_funcs.h"
 
 struct R {
     ReizyuLeo *p;
@@ -11,11 +9,11 @@ struct R {
     R(ReizyuLeo *q) : p(q) {}
 };
 
-extern "C" void ReizyuLeo_Update(ReizyuLeo *leo)
+void ReizyuLeo_Update(ReizyuLeo *leo)
 {
     R r(((ReizyuLeo *)&leo->layout));
-    if (Layout_IsMotionStop(r.p))
+    if (Layout_IsMotionStop((Layout *)r.p))
         ReizyuLeo_Close(r.p);
     else
-        Layout_Update(r.p);
+        Layout_Update((Layout *)r.p);
 }

@@ -1,6 +1,17 @@
 #include "game/save.h"
 #define BATTLE_UNIT_ARRAY
 #include "game/battle.h"
+#include "game/battle_hud_funcs.h"
+#include "game/skill_data_funcs.h"
+#include "game/save_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/master_funcs.h"
+#include "game/var_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/enemy_id_funcs.h"
+#include "game/screen_fx_funcs.h"
+#include "game/inventory_funcs.h"
 
 struct BattleUnitView : BattleUnit {
     void Ad(int n) { totalDamage += n; }
@@ -22,35 +33,22 @@ struct Rs {
 };
 
 extern "C" {
-int rand(void);
-int SkillData_Get0E(int);
-int SkillData_Get10(int);
-int SkillData_Get12(int);
-void BattleHud_SetHelpText(struct BattleHud *, int, int);
-void ScreenFx_SetFilterOn(int);
 int Chara_GetExtraSkill(int, int, int);
 int Chara_GetMaxMp(int);
 int Chara_GetMaxHp(int);
 void Chara_AddMp(int, int);
 void Chara_AddHp(int, int);
 int Chara_GetLevel(int);
-void Master_GetEquipMpEffects(int, int *, int *, int);
 int Chara_GetExp(int);
 int Chara_GetMoney(int);
-int Save_GetDifficulty(void);
 int Chara_GetDropRate(int);
 int Chara_GetLuck(int);
 int Chara_GetRareDropRate(int);
 int Chara_GetDropKind(int, int);
 int Chara_GetDropId(int, int);
-void Inventory_Add(int, int, int);
-int EnemyId_GetIndex(int);
-void Var_AddClamp(int, int, int, int);
 float Chara_GetHpPercent(int);
-int EnemyId_IsGroup6FMember(int);
 int Chara_GetKind(int);
 int func_08821E40(int);
-void BattleUnit_PlayVoice(BattleUnitView *, int, int);
 void BattleHud_StartResult(struct BattleHud *, Rs *);
 }
 
@@ -125,7 +123,7 @@ inline int Kp(Battle *s, BattleUnitView *u)
     return Chara_GetHpPercent(((int)u->actor)) <= 30.0f ? 2 : 1;
 }
 
-extern "C" void Battle_StartResult(Battle *battle)
+void Battle_StartResult(Battle *battle)
 {
     Rs z;
     int a, b;
@@ -174,7 +172,7 @@ extern "C" void Battle_StartResult(Battle *battle)
         if (l.u[2]) {
             a = 0;
             b = 0;
-            Master_GetEquipMpEffects(((int)l.u[2]->actor), &a, &b, 0);
+            Master_GetEquipMpEffects(l.u[2]->actor, &a, &b, 0);
             one = l.u[2]->kind == 1;
         }
         int kd = 0;

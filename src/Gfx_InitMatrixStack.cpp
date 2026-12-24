@@ -1,7 +1,9 @@
+#include "game/gfx_funcs.h"
+#include "game/vfpu_funcs.h"
+
 extern "C" {
 extern char g_MatrixStack[];
 extern void *g_MatrixStackTop;
-void Vfpu_Mat4Identity(void *);
 
 void Gfx_InitMatrixStack(void)
 {

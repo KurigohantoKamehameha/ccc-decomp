@@ -1,7 +1,6 @@
 #include "game/actor_funcs.h"
-
-extern "C" int rand(void);
-extern "C" void FieldEffect_Delete(void *);
+#include "game/field_effect_funcs.h"
+#include "game/libc_funcs.h"
 
 inline int PickDashDelay(const ActorAiParams *params)
 {
@@ -16,7 +15,7 @@ void Actor_ResetAiDash(Actor *actor)
     actor->dashTimer = PickDashDelay(actor->aiParams);
     actor->aiFlags &= ~ACTOR_AI_DASH;
     if ((void *)actor->fx) {
-        FieldEffect_Delete((void *)actor->fx);
+        FieldEffect_Delete((int)((void *)actor->fx));
         actor->fx = 0;
     }
     actor->speedScale = 1.0f;

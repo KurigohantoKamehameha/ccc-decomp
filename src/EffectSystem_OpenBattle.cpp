@@ -1,9 +1,9 @@
+#include "game/effect_lists_funcs.h"
+#include "game/effect_system_funcs.h"
+#include "game/slot_funcs.h"
+
 extern "C" {
 extern int g_EffectSystem;
-void EffectLists_Create(int);
-void Slot_StopById(int);
-void EffectSystem_InitStub(void);
-void EffectSystem_CloseBattle(void);
 
 void EffectSystem_OpenBattle(int arg0, int arg1, int arg2, int arg3)
 {

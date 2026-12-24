@@ -1,4 +1,5 @@
-#include "game/funcs.h"
+#include "game/heap_funcs.h"
+#include "game/movie_time_funcs.h"
 
 template <class T> struct R {
     T *p;
@@ -11,7 +12,7 @@ struct O {
     void *buf;
 };
 
-extern "C" int MovieTime_Release(void *oArg)
+int MovieTime_Release(void *oArg)
 {
     O *o = (O *)oArg;
     if (o->buf) {

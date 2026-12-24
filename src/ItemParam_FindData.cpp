@@ -1,3 +1,5 @@
+#include "game/item_param_funcs.h"
+
 struct ItemEnt {
     int kind, id;
     char p[0xE4 - 8];
@@ -26,7 +28,7 @@ template <class T> struct Tbl {
 extern "C" Tbl<ItemEnt> *g_ItemTable;
 extern "C" Tbl<EquipEnt> *g_EquipTable;
 
-extern "C" char *ItemParam_FindData(int kind, int id)
+char *ItemParam_FindData(int kind, int id)
 {
     for (int i = 0; i < g_ItemTable->n; i++)
         if (g_ItemTable->e[i].kind == kind && g_ItemTable->e[i].id == id)

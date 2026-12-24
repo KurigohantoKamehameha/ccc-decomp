@@ -1,4 +1,13 @@
 #include "game/vec.h"
+#include "game/effect_context_funcs.h"
+#include "game/effect_follow_funcs.h"
+#include "game/effect_model_funcs.h"
+#include "game/effect_track_pool_funcs.h"
+#include "game/emitter_funcs.h"
+#include "game/emitter_pool_funcs.h"
+#include "game/particle_list_funcs.h"
+#include "game/particle_pool_funcs.h"
+#include "game/vfpu_funcs.h"
 
 struct Mat {
     float m[12];
@@ -44,19 +53,6 @@ struct Eff {
 
 extern "C" {
 extern Src *g_EffectFollowTarget;
-void Vfpu_Mat4Identity(Mat *);
-void EffectContext_UpdateFrustum(void);
-void EffectContext_BeginUpdate(Eff *);
-Ent *EffectTrackPool_Get(int);
-Group *EmitterPool_Get(int);
-Unit *ParticleList_First(void *);
-Unit *ParticleList_Next(void *);
-void Vfpu_Mat4Copy(Mat *, Mat *);
-Node *ParticlePool_GetMatrix(int);
-void EffectModel_SetScale(void *, float, float, float);
-void EffectModel_SetRotation(void *, Node *);
-void EffectModel_UpdateMatrix(void *);
-void Emitter_BuildQuads(Group *);
 
 int EffectFollow_Update(void *eff)
 {
@@ -71,17 +67,17 @@ int EffectFollow_Update(void *eff)
         m.t.y = pos.y;
     }
     EffectContext_UpdateFrustum();
-    EffectContext_BeginUpdate((Eff *)eff);
+    EffectContext_BeginUpdate((Effect *)((Eff *)eff));
     for (int i = 0; i < 32; i++) {
-        Ent *ent = EffectTrackPool_Get(((Eff *)eff)->trackIds[i]);
+        Ent *ent = (Ent *)EffectTrackPool_Get(((Eff *)eff)->trackIds[i]);
         if (!ent)
             continue;
         for (int j = 0; j < ent->emitterCount; j++) {
-            Group *g = EmitterPool_Get(ent->emitterIds[j]);
+            Group *g = (Group *)EmitterPool_Get(ent->emitterIds[j]);
             if (!g)
                 continue;
             int n = 0;
-            for (Unit *u = ParticleList_First(g->list); u; u = ParticleList_Next(g->list)) {
+            for (Unit *u = (Unit *)ParticleList_First((ParticleList *)g->list); u; u = (Unit *)ParticleList_Next((ParticleList *)g->list)) {
                 if (u->state & 2)
                     continue;
                 if (u->flags & 0x10) {
@@ -91,22 +87,22 @@ int EffectFollow_Update(void *eff)
                 if (!(u->flags & 0x40))
                     continue;
                 Mat t;
-                Vfpu_Mat4Copy(&t, &u->matrix);
-                Node *q = ParticlePool_GetMatrix(u->node);
+                Vfpu_Mat4Copy((Mat44A *)&t, (const Mat44A *)&u->matrix);
+                Node *q = (Node *)ParticlePool_GetMatrix(u->node);
                 if (q) {
                     q->x += t.t.x;
                     q->y += t.t.y;
                     q->z += *(float *)&t.t.z;
                     if (u->model) {
-                        EffectModel_SetScale(u->model, q->x, q->y, q->z);
-                        EffectModel_SetRotation(u->model, q);
-                        EffectModel_UpdateMatrix(u->model);
+                        EffectModel_SetScale((EffectModel *)u->model, q->x, q->y, q->z);
+                        EffectModel_SetRotation((EffectModel *)u->model, (Mat44A *)q);
+                        EffectModel_UpdateMatrix((EffectModel *)u->model);
                     }
                 }
                 n++;
             }
             if (n)
-                Emitter_BuildQuads(g);
+                Emitter_BuildQuads((Emitter *)g);
         }
     }
     return 1;

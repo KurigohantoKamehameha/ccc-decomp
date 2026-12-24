@@ -1,8 +1,9 @@
 #include "game/advice.h"
+#include "game/advice_funcs.h"
 
 extern "C" Advice *g_Advice;
 
-extern "C" void Advice_Close(void)
+void Advice_Close(void)
 {
     if (g_Advice) {
         g_Advice->done = 1;

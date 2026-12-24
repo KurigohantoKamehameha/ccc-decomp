@@ -1,8 +1,9 @@
 #include "game/movie_ring.h"
+#include "game/movie_funcs.h"
 
 extern "C" void sceMpegRingbufferAvailableSize(void *);
 
-extern "C" void Movie_RingFree(MovieRing *movieRing)
+void Movie_RingFree(MovieRing *movieRing)
 {
     sceMpegRingbufferAvailableSize(movieRing->ring);
 }

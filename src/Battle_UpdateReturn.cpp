@@ -1,5 +1,6 @@
 #include "game/battle.h"
-extern "C" void BattleUnit_StartAction(BattleUnit *, int);
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
 extern "C" int g_BattleReturnFrames;
 
 struct TimerView {
@@ -7,7 +8,7 @@ struct TimerView {
     int timer;
 };
 
-extern "C" int Battle_UpdateReturn(Battle *battle)
+int Battle_UpdateReturn(Battle *battle)
 {
     int i = 0;
     BattleUnit **units = battle->units;

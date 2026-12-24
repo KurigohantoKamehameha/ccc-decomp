@@ -1,7 +1,12 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/system_dialog.h"
 #include "game/binder.h"
+#include "game/binder_funcs.h"
+#include "game/chunk_funcs.h"
+#include "game/file_buf_funcs.h"
+#include "game/install_funcs.h"
+#include "game/install_notice_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/system_dialog_funcs.h"
 
 extern "C" {
 typedef struct P {
@@ -22,12 +27,7 @@ typedef struct C {
 
 extern SystemDialog *g_SystemDialog;
 extern char D_089BE620[], D_089BE61C[];
-Binder *Binder_Get(void);
-int SystemDialog_IsBusy(SystemDialog *);
-int sprintf(char *, const char *, ...);
 void MsgDialogTask_Request(void *, P *);
-void *InstallNotice_Get(void);
-void InstallNotice_Open(void *, int);
 
 int Install_SetMessage(int name, unsigned char off)
 {
@@ -41,7 +41,7 @@ int Install_SetMessage(int name, unsigned char off)
             P p;
             C c;
             void *t;
-            FileBuf_Ctor(&c);
+            FileBuf_Ctor((FileRef *)&c);
             t = g->msgDialog;
             p.a = 1;
             p.b = 0;
@@ -51,17 +51,17 @@ int Install_SetMessage(int name, unsigned char off)
             p.e = 2;
             p.g = 0;
             if (t && name) {
-                FileBuf_Load(&c, (int)D_089BE620);
-                int *s = Chunk_Find((int *)&c, name);
+                FileBuf_Load((FileRef *)&c, (int)D_089BE620);
+                int *s = (int *)Chunk_Find((int *)&c, name);
                 sprintf(p.buf, D_089BE61C, s);
                 MsgDialogTask_Request(t, &p);
-                FileBuf_Release(&c);
+                FileBuf_Release((FileBuffer *)&c);
             }
             FileBuf_Dtor((int)&c, 2);
         } else {
-            void *v = InstallNotice_Get();
+            void *v = (void *)InstallNotice_Get();
             if (name)
-                InstallNotice_Open(v, 0);
+                InstallNotice_Open((InstallNotice *)v, 0);
         }
     }
     return r;

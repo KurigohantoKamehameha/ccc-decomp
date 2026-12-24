@@ -1,8 +1,9 @@
-struct Menu;
+#include "game/shop_funcs.h"
+
 struct O;
 typedef void (O::*Fn)();
 
-extern "C" void Shop_CallState(const void *f, Menu *o)
+void Shop_CallState(const void *f, Menu *o)
 {
     if (*((const Fn *)f))
         (((O *)o)->**((const Fn *)f))();

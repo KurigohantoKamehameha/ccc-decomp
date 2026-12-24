@@ -1,5 +1,5 @@
 #include "game/save.h"
-struct Sg;
+#include "game/sg_funcs.h"
 
 extern "C" {
 int Sg_GetServantImage(Sg *sg)

@@ -1,6 +1,7 @@
 #include "game/motion_pak.h"
+#include "game/motion_pak_funcs.h"
 
-extern "C" MotionPak *MotionPak_AddRef(MotionPak *motionPak)
+MotionPak *MotionPak_AddRef(MotionPak *motionPak)
 {
     if (motionPak)
         motionPak->refCount++;

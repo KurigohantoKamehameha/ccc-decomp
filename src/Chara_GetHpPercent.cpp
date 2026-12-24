@@ -1,9 +1,8 @@
 #include "game/actor_params.h"
 #include "game/actor.h"
+#include "game/chara_funcs.h"
 
 extern "C" {
-extern int Chara_GetKind(Actor *);
-
 float Chara_GetHpPercent(Actor *actor)
 {
     float ratio = 0.0f;

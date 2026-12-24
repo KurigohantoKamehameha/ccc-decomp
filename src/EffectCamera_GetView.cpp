@@ -1,3 +1,6 @@
+#include "game/camera_funcs.h"
+#include "game/effect_camera_funcs.h"
+
 struct S2;
 struct S1;
 
@@ -40,9 +43,8 @@ struct S1 {
 };
 
 extern "C" int g_Camera;
-extern "C" S1 *Camera_GetView(int);
 
-extern "C" void *EffectCamera_GetView(void *p0)
+void *EffectCamera_GetView(void *p0)
 {
     if (((S2 *)p0) == 0) {
         return 0;
@@ -50,7 +52,7 @@ extern "C" void *EffectCamera_GetView(void *p0)
     if (g_Camera == 0) {
         return 0;
     }
-    S1 *r0 = Camera_GetView((g_Camera + 80));
+    S1 *r0 = (S1 *)Camera_GetView((Camera *)(g_Camera + 80));
     ((S2 *)p0)->m00 = r0->m00;
     ((S2 *)p0)->m01 = r0->m01;
     ((S2 *)p0)->m02 = r0->m02;

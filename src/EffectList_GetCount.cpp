@@ -1,6 +1,7 @@
 #include "game/effect_list.h"
+#include "game/effect_list_funcs.h"
 
-extern "C" int EffectList_GetCount(EffectList *effectList)
+int EffectList_GetCount(EffectList *effectList)
 {
     if (effectList == 0) {
         return 0;

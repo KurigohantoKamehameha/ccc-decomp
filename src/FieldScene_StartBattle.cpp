@@ -3,18 +3,18 @@
 #include "game/actor_funcs.h"
 #include "game/save.h"
 #include "game/game_flags.h"
+#include "game/field_scene_funcs.h"
+#include "game/enemy_id_funcs.h"
+#include "game/chara_funcs.h"
 extern "C" {
 extern void *g_Sound;
 extern void Sound_StopStream(void *);
 extern void FieldEffect_Delete(void);
-extern void FieldScene_ClearPadToggle(FieldScene *);
 extern int CharaParam_FindIndex(void);
-extern void Chara_InitParams(Actor *, int, int, int);
 extern void Event_ReleaseRes(void *);
-extern int EnemyId_GetRank(int, int);
 }
 
-extern "C" void FieldScene_StartBattle(FieldScene *fieldScene, Actor *actor, Actor *actor2, int a3, int a4, float arg5)
+void FieldScene_StartBattle(FieldScene *fieldScene, Actor *actor, Actor *actor2, int a3, int a4, float arg5)
 {
     if (fieldScene->flags & 0x400) {
         return;

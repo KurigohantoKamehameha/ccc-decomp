@@ -1,4 +1,5 @@
 #include "game/layout_funcs.h"
+#include "game/mob_funcs.h"
 
 extern "C" Vec2A *Vfpu_Vec2Scale(Vec2A *, const Vec2A *, float);
 

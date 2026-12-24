@@ -1,3 +1,5 @@
+#include "game/random_funcs.h"
+
 extern "C" {
 extern unsigned int D_08AEFEE4[624];
 extern int D_08AF08A4;

@@ -1,4 +1,6 @@
 #include "game/vec.h"
+#include "game/equip_menu_funcs.h"
+#include "game/number_funcs.h"
 
 namespace {
 struct __attribute__((aligned(16))) DigitSize {
@@ -10,13 +12,11 @@ struct __attribute__((aligned(16))) DigitSize {
 } // namespace
 
 extern "C" const int g_EquipDigitImages[10];
-extern "C" void Number_DrawEx(
-    const int *, const DigitSize *, const Vec2 *, int, int, int, int, int, int, unsigned char, int);
 
-extern "C" void EquipMenu_DrawNumber(void *, const Vec2 *position, int number, int layer)
+void EquipMenu_DrawNumber(void *, const Vec2 *position, int number, int layer)
 {
     if (number >= 0) {
         static DigitSize size(12.0f, 16.0f);
-        Number_DrawEx(g_EquipDigitImages, &size, position, number, 3, 1, layer, 1, 15, 1, 0);
+        Number_DrawEx((int *)g_EquipDigitImages, (Vec2A *)&size, (Vec2A *)position, number, 3, 1, layer, 1, 15, 1, 0);
     }
 }

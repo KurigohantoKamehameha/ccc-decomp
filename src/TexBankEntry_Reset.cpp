@@ -1,5 +1,6 @@
-struct ActorTextures;
-extern "C" void TexBankEntry_Reset(ActorTextures *actorTextures)
+#include "game/tex_bank_entry_funcs.h"
+
+void TexBankEntry_Reset(ActorTextures *actorTextures)
 {
     int *p = (int *)actorTextures;
     if (p) {

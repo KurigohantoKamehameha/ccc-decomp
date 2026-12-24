@@ -1,4 +1,5 @@
-#include "game/funcs.h"
+#include "game/event_model_funcs.h"
+#include "game/mem_funcs.h"
 
 inline void *operator new(unsigned n)
 {
@@ -22,8 +23,6 @@ struct O {
     char q[0x2CE4 - 0x2658 - 120];
     int n;
 };
-
-extern "C" void EventModel_SetPath(W *, int);
 
 extern "C" void EventRes_AddModel(O *eventRes, int a, int b)
 {

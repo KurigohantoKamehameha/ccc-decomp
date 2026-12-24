@@ -1,16 +1,16 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/hunting_get.h"
 #include "game/mob.h"
+#include "game/hunting_get_funcs.h"
+#include "game/sound_funcs.h"
 struct Snd;
 extern "C" Snd *g_Sound;
 
 static inline void Se(int id, char v = 0)
 {
-    Sound_PlaySeIndex(g_Sound, id, v, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex((Sound *)g_Sound, id, v, 0, 0x7F, 0x40);
 }
 
-extern "C" void HuntingGet_PlaySe(HuntingGet *huntingGet)
+void HuntingGet_PlaySe(HuntingGet *huntingGet)
 {
     switch (huntingGet->state) {
     case 0:

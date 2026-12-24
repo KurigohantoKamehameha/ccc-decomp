@@ -1,8 +1,8 @@
 #include "game/sound.h"
+#include "game/se_voice_funcs.h"
+#include "game/sound_funcs.h"
 
-extern "C" void SeVoice_ReleaseBankNotes(int);
-
-extern "C" void Sound_StopBank(Sound *o, int i)
+void Sound_StopBank(Sound *o, int i)
 {
     if (i < 0 || i > 0xF0)
         return;

@@ -1,14 +1,17 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/script.h"
 #include "game/battle.h"
+#include "game/battle_field_funcs.h"
+#include "game/script_funcs.h"
+#include "game/game_camera_funcs.h"
+#include "game/battle_effect_funcs.h"
+#include "game/screen_break_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/hougu_field_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 extern void *g_Camera;
-unsigned int strlen(const char *s);
 int Sound_GetAt3State(...);
-int GameCamera_StartShot(...);
-int GameCamera_SetMode(...);
 int Battle_UpdateCmdInput(...);
 int Battle_SetupTurn(...);
 int Battle_UpdateAction(...);
@@ -16,11 +19,6 @@ int Battle_StartAction(...);
 int Battle_HasDeadUnit(...);
 int Battle_TickEffects(...);
 int Battle_ShowTickResults(...);
-int BattleEffect_GetField(...);
-int BattleEffect_GetFieldSlot(...);
-int BattleUnit_StartAction(...);
-int BattleField_ShowShape(int, int *, unsigned char);
-int HouguField_ShowShape(int, int *, unsigned char);
 int Battle_IsAutoBattle(...);
 int Battle_StartEffectLoad(...);
 int Battle_IsEffectLoadDone(...);
@@ -62,7 +60,6 @@ int BattleHud_ReleaseVs(...);
 int BattleHud_IsVsDone(...);
 int BattleHud_PlayVs(...);
 int BattleHud_LoadVs(...);
-int ScreenBreak_IsDone(...);
 void Battle_SetCameraPoint(Battle *b, int x, int y, float f, float g, float h);
 void Battle_SetCameraAngles(Battle *b, float f, float g, float h, float i);
 #define SKIP_STR(p)                                                                                                    \
@@ -345,8 +342,8 @@ int *ScriptOp_Battle(Script *s)
     case 92:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         if (*a >= 0) {
-            GameCamera_SetMode(g_Camera, 7, 0);
-            GameCamera_StartShot(g_Camera, *a);
+            GameCamera_SetMode((GameCamera *)g_Camera, 7, 0);
+            GameCamera_StartShot((GameCamera *)g_Camera, *a);
         }
         break;
     case 100:
@@ -395,7 +392,7 @@ int *ScriptOp_Battle(Script *s)
             u = *t;
         }
         if (u)
-            BattleUnit_StartAction(u, arg);
+            BattleUnit_StartAction((BattleUnit *)u, arg);
         s->pc += 3;
     } break;
     case 113:
@@ -456,12 +453,12 @@ int *ScriptOp_Battle(Script *s)
         break;
     case 154:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &c);
-        BattleField_ShowShape(*a, s->pc, *c != 0);
+        BattleField_ShowShape(*a, (unsigned int)s->pc, *c != 0);
         SKIP_STR(s->pc);
         break;
     case 155:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &c);
-        HouguField_ShowShape(*a, s->pc, *c != 0);
+        HouguField_ShowShape(*a, (unsigned int)s->pc, *c != 0);
         SKIP_STR(s->pc);
         break;
     }

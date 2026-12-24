@@ -1,4 +1,8 @@
 #include "game/mob.h"
+#include "game/layout_res_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" {
 struct O {
@@ -10,17 +14,6 @@ struct O {
 
 extern char D_089BC088[1], D_089BC0AC[1], D_089BC0D4[1], D_089BC0F8[1], D_089BC11C[1], D_089BC144[1], D_089BC168[1],
     D_089BC178[1], D_089BC188[1];
-int TexBank_Load(char *, int, int);
-void *LayoutRes_Load(char *, int, int);
-void *ResTable_Add(char *, int);
-void *LayoutRes_Get(int, int);
-void Mob_MoveRootParts(void *, float *);
-void Mob_SetFrame(void *, int);
-void Mob_SetPriority(void *, int);
-struct Mob *Mob_CreateOrFail(int, void *, int, int, void *);
-int Mob_FindPart(void *, char *);
-void Mob_SetPartFrame(void *, int, int);
-void Mob_SetPartImage(void *, int, int, int);
 
 void Hunting_LoadAssets2(O *huntingGet)
 {
@@ -33,18 +26,18 @@ void Hunting_LoadAssets2(O *huntingGet)
     case 0:
     case 1:
         TexBank_Load(D_089BC088, 0x101, 0);
-        LayoutRes_Load(D_089BC0AC, 0x4C, 1);
+        LayoutRes_Load(D_089BC0AC, 0x4C, (void *)1);
         ResTable_Add(D_089BC0D4, 0x23);
         break;
     case 2:
     case 3:
         TexBank_Load(D_089BC0F8, 0x101, 0);
-        LayoutRes_Load(D_089BC11C, 0x4C, 1);
+        LayoutRes_Load(D_089BC11C, 0x4C, (void *)1);
         ResTable_Add(D_089BC144, 0x23);
         huntingGet->flags |= 1;
         break;
     }
-    Mob_MoveRootParts(LayoutRes_Get(0x4C, 1), v);
+    Mob_MoveRootParts(LayoutRes_Get(0x4C, 1), (const Vec3A *)v);
     Mob_SetFrame(LayoutRes_Get(0x4C, 1), 0x101);
     Mob_SetPriority(LayoutRes_Get(0x4C, 1), 0xB);
     huntingGet->mob = Mob_CreateOrFail(1, LayoutRes_Get(0x4C, 1), -1, 0, 0);

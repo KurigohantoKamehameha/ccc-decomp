@@ -1,3 +1,5 @@
+#include "game/cha_data_funcs.h"
+
 extern "C" {
 extern char *g_ChaDataText;
 

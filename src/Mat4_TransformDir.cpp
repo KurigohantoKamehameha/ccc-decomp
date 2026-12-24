@@ -1,3 +1,5 @@
+#include "game/mat4_funcs.h"
+
 extern "C" {
 void memcpy_fast(void *, const void *, unsigned int);
 

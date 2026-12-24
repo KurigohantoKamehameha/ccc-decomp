@@ -1,7 +1,9 @@
+#include "game/item_funcs.h"
+
 extern "C" int g_PlayerCostumesMale[1];
 extern "C" int g_PlayerCostumesFemale[1];
 
-extern "C" int Item_IsPlayerCostume(int a, int b, int w)
+int Item_IsPlayerCostume(int a, int b, int w)
 {
     int k = (a << 16) | b;
     if (w == 0) {

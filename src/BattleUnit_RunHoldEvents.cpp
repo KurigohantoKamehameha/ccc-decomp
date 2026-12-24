@@ -1,8 +1,7 @@
 #include "game/unit_events.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" void BattleUnit_Hold(BattleUnit *, int, int, int);
-
-extern "C" int BattleUnit_RunHoldEvents(BattleUnit *unit)
+int BattleUnit_RunHoldEvents(BattleUnit *unit)
 {
     if (unit->events1220.size()) {
         List<UnitEvent1220>::iterator it;

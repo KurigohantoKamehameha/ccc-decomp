@@ -1,8 +1,7 @@
-extern "C" int Battle_DecideResult();
-extern "C" int Battle_RunSubScript(int, int);
+#include "game/battle_funcs.h"
 
-extern "C" void Battle_Finish(int p0)
+void Battle_Finish(int p0)
 {
-    Battle_DecideResult();
-    Battle_RunSubScript(p0, 6);
+    Battle_DecideResult((Battle *)p0);
+    Battle_RunSubScript((void *)p0, 6);
 }

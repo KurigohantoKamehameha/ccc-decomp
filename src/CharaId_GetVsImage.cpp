@@ -1,3 +1,5 @@
+#include "game/chara_id_funcs.h"
+
 extern "C" {
 void CharaId_GetVsImage(int kind, int *out)
 {

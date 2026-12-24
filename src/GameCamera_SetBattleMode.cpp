@@ -1,4 +1,5 @@
 #include "game/game_camera.h"
+#include "game/game_camera_funcs.h"
 
 extern "C" {
 void GameCamera_SetBattleMode(GameCamera *camera, int mode)

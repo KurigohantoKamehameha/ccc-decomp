@@ -1,8 +1,8 @@
 #include "game/save.h"
 #include "game/actor_funcs.h"
-struct MyRoom;
+#include "game/my_room_funcs.h"
 
-extern "C" int MyRoom_HasAccessory(MyRoom *myRoom)
+int MyRoom_HasAccessory(MyRoom *myRoom)
 {
     int r0 = (int)Actor_FindById(g_Save.playerId);
     if (r0 == 0) {

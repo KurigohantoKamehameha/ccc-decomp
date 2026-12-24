@@ -1,7 +1,9 @@
+#include "game/effect_system_funcs.h"
+#include "game/game_state_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-void EffectSystem_SetPaused(int);
 extern int g_GameState;
 
 void GameState_Set(int arg0)

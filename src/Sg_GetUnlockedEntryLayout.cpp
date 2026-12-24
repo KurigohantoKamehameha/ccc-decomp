@@ -1,19 +1,17 @@
-#include "game/funcs.h"
 #include "game/sg.h"
+#include "game/flag_funcs.h"
+#include "game/sg_entry_funcs.h"
+#include "game/sg_funcs.h"
 extern "C" {
-
 typedef struct Item
 {
     char pad[0x30];
     int flag;
 } Item;
 
-extern Item *Sg_GetEntryLayout(Sg *, int);
-extern int SgEntry_IsUnlockedByFlag71(int);
-
 Item *Sg_GetUnlockedEntryLayout(Sg *state, int id, int arg2, int arg3)
 {
-    Item *item = Sg_GetEntryLayout(state, id);
+    Item *item = (Item *)Sg_GetEntryLayout(state, id);
     if (!item) {
         return 0;
     }

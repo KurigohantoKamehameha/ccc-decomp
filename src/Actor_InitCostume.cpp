@@ -1,12 +1,7 @@
-#include "game/funcs.h"
 #include "game/actor_funcs.h"
-
-struct CostumePalettes;
-
-extern "C" {
-void CostumePalettes_Ctor(CostumePalettes *);
-void Chara_SetDeathTextures(void *, int);
-}
+#include "game/chara_funcs.h"
+#include "game/costume_palettes_funcs.h"
+#include "game/mem_funcs.h"
 
 inline void *operator new(unsigned size)
 {
@@ -16,7 +11,7 @@ inline void *operator new(unsigned size)
 struct CostumePalettes {
     char palettes[3][0x40];
 
-    CostumePalettes() { CostumePalettes_Ctor(this); }
+    CostumePalettes() { CostumePalettes_Ctor((int)this); }
 };
 
 void Actor_InitCostume(Actor *actor, int mode, int ankle, int second, int pants, int glassColor, int legColor,

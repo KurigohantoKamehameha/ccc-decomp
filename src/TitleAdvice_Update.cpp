@@ -1,7 +1,9 @@
 extern "C" {
-
 #include "game/pad.h"
 #include "game/title_advice.h"
+#include "game/title_advice_funcs.h"
+#include "game/advice_funcs.h"
+#include "game/mob_funcs.h"
 
 struct Animation {
     unsigned int flags;
@@ -9,10 +11,6 @@ struct Animation {
 };
 
 extern int Pak_PendingCount(void);
-extern void Advice_LoadAssets(TitleAdvice *);
-extern int Mob_Play(Animation *, int, int, int);
-extern void Mob_Update(Animation *);
-extern void Mob_UpdateParts(void *, int, int, int);
 
 static inline bool Advance()
 {
@@ -25,12 +23,12 @@ void TitleAdvice_Update(TitleAdvice *advice)
     case 0:
         if (Pak_PendingCount())
             break;
-        Advice_LoadAssets(advice);
+        Advice_LoadAssets((Advice *)advice);
         advice->state = 10;
     case 10:
         switch (advice->step) {
         case 10:
-            Mob_Play(((Animation *)advice->mob), -1, 0, 0);
+            Mob_Play((Mob *)((Animation *)advice->mob), -1, 0, 0);
             advice->step = 11;
             break;
         case 11:
@@ -40,13 +38,13 @@ void TitleAdvice_Update(TitleAdvice *advice)
         case 12:
             ++advice->stepFrames;
             if (Advance() || advice->stepFrames == 90) {
-                Mob_Play(((Animation *)advice->mob), -1, 1, 0);
+                Mob_Play((Mob *)((Animation *)advice->mob), -1, 1, 0);
                 advice->step = 13;
             }
             break;
         case 13:
             if (((Animation *)advice->mob)->flags & 2) {
-                Mob_Play(((Animation *)advice->mob), -1, 2, 0);
+                Mob_Play((Mob *)((Animation *)advice->mob), -1, 2, 0);
                 advice->step = 14;
             }
             break;
@@ -59,7 +57,7 @@ void TitleAdvice_Update(TitleAdvice *advice)
         case 15:
             ++advice->stepFrames;
             if (Advance() || advice->stepFrames == 90) {
-                Mob_Play(((Animation *)advice->mob), -1, 3, 0);
+                Mob_Play((Mob *)((Animation *)advice->mob), -1, 3, 0);
                 advice->step = 16;
             }
             break;
@@ -71,8 +69,8 @@ void TitleAdvice_Update(TitleAdvice *advice)
             }
             break;
         }
-        Mob_Update(((Animation *)advice->mob));
-        Mob_UpdateParts(((Animation *)advice->mob)->layout, 0, 0, 0);
+        Mob_Update((Mob *)((Animation *)advice->mob));
+        Mob_UpdateParts((MobLayout *)(((Animation *)advice->mob)->layout), 0, 0, 0);
         break;
     }
 }

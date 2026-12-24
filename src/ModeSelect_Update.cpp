@@ -3,6 +3,13 @@
 #include "game/vec_copy.h"
 extern "C" {
 #include "game/pad.h"
+#include "game/popup_dialog_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/save_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/pad_funcs.h"
+#include "game/vfpu_funcs.h"
+#include "game/chunk_funcs.h"
 
 union Color {
     int word;
@@ -27,22 +34,7 @@ struct S {
 
 extern void *g_Sound;
 extern const char s_shar_csr[1], s_shar_32x32[1];
-void Mob_Play(Mob *, int, int, int);
-void PopupDialog_SetMode(void *, int);
-void *Chunk_Find(void *, int);
-void PopupDialog_SetText(void *, void *, int);
-void Save_SetDifficulty(int);
-void Sound_PlaySeIndex(void *, int, bool, int, int, int);
-bool Pad_IsMenuRepeat(Pad *, int);
-int PopupDialog_IsOpen(void *);
-void Mob_Update(Mob *);
-void Mob_UpdateParts(void *, int, int, int);
-int Mob_FindPart(void *, const char *);
-void Mob_GetPartPos(void *, int, Pos3W *);
-void Mob_SetPartPos(void *, int, Pos3W *);
-void Vfpu_Vec3Add(Pos3W *, Pos3W *, Pos3W *);
 void MenuIndicator_Update(void *);
-void PopupDialog_Update(void *);
 Color Mob_GetPartColor(void *, int);
 void Layout_SetPartAlpha(Layout *, int, Color);
 }
@@ -60,7 +52,7 @@ inline bool Hit(int i)
 
 inline void Play(int id, bool ch)
 {
-    Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, 0x7F, 0x40);
 }
 
 inline void Add(Pos3W &d, Pos3W &a, Pos3W &b)
@@ -82,8 +74,8 @@ extern "C" void ModeSelect_Update(S *s)
                 s->state = 11;
             } else {
                 s->state = 20;
-                PopupDialog_SetMode(s->dialog, 1);
-                PopupDialog_SetText(s->dialog, Chunk_Find(s->text, 3), 0);
+                PopupDialog_SetMode((PopupDialog *)s->dialog, 1);
+                PopupDialog_SetText((PopupDialog *)s->dialog, (const char *)Chunk_Find(s->text, 3), 0);
             }
         }
         break;
@@ -94,11 +86,11 @@ extern "C" void ModeSelect_Update(S *s)
             Mob_Play(s->mob, -1, 0, 0);
             s->state = 12;
             Play(3, false);
-        } else if (Pad_IsMenuRepeat(&g_Pad, 2)) {
+        } else if (Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 2)) {
             if (--s->difficulty < 0)
                 s->difficulty = 2;
             moved = 1;
-        } else if (Pad_IsMenuRepeat(&g_Pad, 4)) {
+        } else if (Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 4)) {
             if (++s->difficulty >= 3)
                 s->difficulty = 0;
             moved = 1;
@@ -114,21 +106,21 @@ extern "C" void ModeSelect_Update(S *s)
         }
         break;
     case 20:
-        if (!PopupDialog_IsOpen(s->dialog)) {
+        if (!PopupDialog_IsOpen((PopupDialog *)s->dialog)) {
             s->state = 21;
-            PopupDialog_SetMode(s->dialog, 2);
-            PopupDialog_SetText(s->dialog, Chunk_Find(s->text, 4), 0);
+            PopupDialog_SetMode((PopupDialog *)s->dialog, 2);
+            PopupDialog_SetText((PopupDialog *)s->dialog, (const char *)Chunk_Find(s->text, 4), 0);
         }
         break;
     case 21:
-        if (!PopupDialog_IsOpen(s->dialog))
+        if (!PopupDialog_IsOpen((PopupDialog *)s->dialog))
             s->state = 11;
         break;
     case 30:
         return;
     }
     Mob_Update(s->mob);
-    Mob_UpdateParts(s->mob->layout, 0, 0, 0);
+    Mob_UpdateParts((MobLayout *)s->mob->layout, 0, 0, 0);
     Pos3W off(0.0f, s->difficulty * 21.0f, 0.0f);
     int part = Mob_FindPart(s->mob->layout, s_shar_csr);
     if (part != -1) {
@@ -145,7 +137,7 @@ extern "C" void ModeSelect_Update(S *s)
         Mob_SetPartPos(s->mob->layout, part, &p);
     }
     MenuIndicator_Update(&s->ind);
-    PopupDialog_Update(s->dialog);
+    PopupDialog_Update((SvtSelect *)s->dialog);
     int last = Mob_FindPart(s->mob->layout, s_shar_csr);
     if (last != -1) {
         Color c = Mob_GetPartColor(s->mob->layout, last);

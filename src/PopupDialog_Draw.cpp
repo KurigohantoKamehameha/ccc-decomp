@@ -1,5 +1,9 @@
 #include "game/layout.h"
 #include "game/gfx_vertex.h"
+#include "game/selection_parts.h"
+#include "game/libc_funcs.h"
+#include "game/chunk_funcs.h"
+#include "game/text_funcs.h"
 
 struct Point {
     float x;
@@ -74,7 +78,6 @@ extern Point g_LayoutTextScale;
 extern const char *g_PopupDialogSharCsr00Part, *g_PopupDialogFont00Part, *g_PopupDialogFont01Part,
     *g_PopupDialogFont02Part, *g_PopupDialogFont03Part, *g_PopupDialogFont04Part, *g_PopupDialogFont05Part,
     *g_PopupDialogFont03Part2, *g_PopupDialogFont04Part2, *g_PopupDialogFont05Part2;
-void *memcpy(void *, const void *, unsigned int);
 int Gfx_DrawPoly(TexColorVertex *, int, int, int, int, int, float, float);
 void Layout_SetLayer(Layout *, int);
 void Layout_SetPriority(Layout *, int);
@@ -82,14 +85,11 @@ void Layout_Draw(Layout *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
 void Layout_SetPartColor(Layout *, int, Color);
 void MenuIndicator_Draw(Layout *);
-int Text_Measure(const char *, int, int);
 void Layout_DrawTextNamed(
     Layout *, const char *, const Point *, const char *, const Point *, int, int, unsigned int, bool);
-int Layout_FindPart(Layout *, const char *);
 void Layout_GetPartPos(Layout *, int, Point *);
 int Gfx_DrawSprite(unsigned int, int, int, int, float, float, float, float, float, int, int);
 void Layout_DrawText(Layout *, const Point *, const Point *, const char *, unsigned int, int, int);
-const char *Chunk_Find(S *, int);
 }
 
 inline void LayoutView::SetC(Color c)
@@ -152,7 +152,7 @@ extern "C" void PopupDialog_Draw(S *s)
                 &(pos = off + s->offset), 16, 3, -1, false);
             Point at(0.0f, 0.0f);
             Color c = Layout_GetPartColorNamed(l, g_PopupDialogFont00Part);
-            Layout_GetPartPos(l, Layout_FindPart(l, g_PopupDialogFont00Part), &at);
+            Layout_GetPartPos(l, Layout_FindPart(l, (int)g_PopupDialogFont00Part), &at);
             at.x -= half;
             at += s->offset;
             if (s->icon1 != -1) {
@@ -169,10 +169,10 @@ extern "C" void PopupDialog_Draw(S *s)
             if (!s->messages[1])
                 h1 = Half(s->messages[0], 1);
             Point p0(0.0f, 0.0f);
-            Layout_GetPartPos(l, Layout_FindPart(l, n0), &p0);
+            Layout_GetPartPos(l, Layout_FindPart(l, (int)n0), &p0);
             Color c = Layout_GetPartColorNamed(l, n0);
             Point p1(0.0f, 0.0f);
-            Layout_GetPartPos(l, Layout_FindPart(l, n1), &p1);
+            Layout_GetPartPos(l, Layout_FindPart(l, (int)n1), &p1);
             p0.x -= h0;
             p1.x -= h1;
             p0 += s->offset;
@@ -196,8 +196,8 @@ extern "C" void PopupDialog_Draw(S *s)
             Two col;
             Layout_DrawTextNamed(l, g_PopupDialogFont03Part, &g_LayoutTextScale, s->messages[0],
                 &(pos = off + s->offset), 16, 3, -1, false);
-            const char *ta = Chunk_Find(s, 0);
-            const char *tb = Chunk_Find(s, 1);
+            const char *ta = (const char *)Chunk_Find(s, 0);
+            const char *tb = (const char *)Chunk_Find(s, 1);
             half = Half(tb, -1);
             if (s->choice == 0) {
                 col.a = 0xFF48300D;
@@ -226,7 +226,7 @@ extern "C" void PopupDialog_Draw(S *s)
             Point pos;
             Point off;
             Point p(0.0f, 0.0f);
-            Layout_GetPartPos(l, Layout_FindPart(l, g_PopupDialogFont03Part2), &p);
+            Layout_GetPartPos(l, Layout_FindPart(l, (int)g_PopupDialogFont03Part2), &p);
             Point p0(p);
             Point p1(p);
             p1.y += 18.0f;
@@ -239,8 +239,8 @@ extern "C" void PopupDialog_Draw(S *s)
             p1 += s->offset;
             Layout_DrawText(l, &p1, &g_LayoutTextScale, s->messages[1], c.v, 16, 3);
             Two col;
-            const char *ta = Chunk_Find(s, 0);
-            const char *tb = Chunk_Find(s, 1);
+            const char *ta = (const char *)Chunk_Find(s, 0);
+            const char *tb = (const char *)Chunk_Find(s, 1);
             float half = Half(tb, -1);
             if (s->choice == 0) {
                 col.a = 0xFF48300D;

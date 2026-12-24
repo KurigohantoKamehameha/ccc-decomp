@@ -1,4 +1,5 @@
 #include "game/shop.h"
+#include "game/shop_funcs.h"
 
 extern "C" {
 extern int g_ShopBgParts[3], g_ShopMenuFontParts[3];

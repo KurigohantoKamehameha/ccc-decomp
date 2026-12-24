@@ -1,9 +1,10 @@
-#include "game/funcs.h"
+#include "game/logo_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-int Logo_Update(int);
 extern int s_interface_logo_0000_txb;
 extern int g_Logo;
 
@@ -13,11 +14,11 @@ void Logo_LoadAssets(void)
     int var_s1;
 
     if (g_Logo == 0) {
-        TexBank_Load(&s_interface_logo_0000_txb, 0x195, 0);
+        TexBank_Load((char *)&s_interface_logo_0000_txb, 0x195, 0);
         var_s1 = 0;
         temp_v0 = (int)(Mem_New(0xC0));
         if (temp_v0 != 0) {
-            Logo_Update(temp_v0);
+            Logo_Update((Logo *)temp_v0);
             var_s1 = temp_v0;
         }
         g_Logo = var_s1;

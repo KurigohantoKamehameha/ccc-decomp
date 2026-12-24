@@ -1,9 +1,9 @@
-#include "game/funcs.h"
+#include "game/effect_slots_funcs.h"
+#include "game/event_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-int Event_HasEffectFile(int, int);
 
 int EffectSlots_IsEventEffect(void *arg0)
 {
@@ -15,7 +15,7 @@ int EffectSlots_IsEventEffect(void *arg0)
     var_v0 = 0;
     if (temp_v0 != 0) {
         var_s0 = 0;
-        if (Event_HasEffectFile(temp_v0, *(*(int **)((char *)arg0 + 8))) != 0) {
+        if (Event_HasEffectFile((Event *)temp_v0, *(*(int **)((char *)arg0 + 8))) != 0) {
             var_s0 = 1;
         }
         var_v0 = var_s0;

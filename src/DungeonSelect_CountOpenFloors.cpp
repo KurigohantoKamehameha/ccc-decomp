@@ -1,3 +1,5 @@
+#include "game/dungeon_select_funcs.h"
+
 extern "C" {
 int DungeonSelect_GetFloor(...);
 

@@ -1,10 +1,10 @@
-#include "game/funcs.h"
 #include "game/save.h"
+#include "game/area_funcs.h"
+#include "game/flag_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-int Area_GetSaveIndex(int);
 
 int Flag_GetTreasure(int arg0)
 {

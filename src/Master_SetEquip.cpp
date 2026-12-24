@@ -1,4 +1,6 @@
 #include "game/actor.h"
+#include "game/chara_funcs.h"
+#include "game/master_funcs.h"
 
 extern "C" {
 typedef struct Param
@@ -6,9 +8,6 @@ typedef struct Param
     char pad[0xA];
     short a, b, c, d;
 } Param;
-
-extern int Chara_GetKind(Actor *), Chara_GetMaxMp(Actor *), Chara_GetMp(Actor *);
-extern void Chara_RecalcMaxMp(Actor *, unsigned char), Chara_SetMp(Actor *, int);
 
 void Master_SetEquip(Actor *actor, int slot, int a, int b, unsigned char keep)
 {

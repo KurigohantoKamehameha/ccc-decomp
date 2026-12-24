@@ -1,6 +1,7 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/script.h"
+#include "game/pad_funcs.h"
+#include "game/script_funcs.h"
+#include "game/script_op_funcs.h"
 
 extern "C" {
 typedef struct Btn
@@ -16,7 +17,6 @@ typedef struct Pad
 } Pad;
 
 extern Pad g_Pad;
-int Pad_IsFastRepeat(Pad *p, int b);
 
 int *ScriptOp_10(Script *s)
 {
@@ -65,7 +65,7 @@ int *ScriptOp_10(Script *s)
     case 4: {
         int r;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        r = Pad_IsFastRepeat(&g_Pad, *a);
+        r = Pad_IsFastRepeat((PadRepeat *)&g_Pad, *a);
         s->res = r;
         s->res2 = r;
         break;

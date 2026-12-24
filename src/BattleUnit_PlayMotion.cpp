@@ -1,4 +1,7 @@
 #include "game/battle_unit.h"
+#include "game/battle_motion_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/motion_set_funcs.h"
 
 extern "C" {
 struct A {
@@ -7,9 +10,6 @@ struct A {
     char q[0x8DC - 0x18];
     unsigned int *model;
 };
-
-int BattleMotion_IsLoop(int);
-void MotionSet_Play(unsigned int *, int, int, int, int, float);
 
 void BattleUnit_PlayMotion(BattleUnit *unit, int id, int mode)
 {
@@ -57,7 +57,7 @@ void BattleUnit_PlayMotion(BattleUnit *unit, int id, int mode)
             *a->model |= 4;
         else
             *a->model &= ~4;
-        MotionSet_Play(a->model, -1, id, a->slot, 0, 0.0f);
+        MotionSet_Play((int)a->model, -1, id, a->slot, 0, 0.0f);
     }
 }
 }

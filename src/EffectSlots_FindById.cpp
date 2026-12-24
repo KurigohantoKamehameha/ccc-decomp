@@ -1,3 +1,5 @@
+#include "game/effect_slots_funcs.h"
+
 #define NULL 0
 
 #ifdef __cplusplus

@@ -1,7 +1,10 @@
 #include "game/palette.h"
 #include "game/tex_ref.h"
 #include "game/texture.h"
-struct ActorTextures;
+#include "game/heap3_funcs.h"
+#include "game/pack_file_funcs.h"
+#include "game/tex_pack_funcs.h"
+#include "game/tex_ref_funcs.h"
 extern "C" {
 struct Img;
 struct Pal;
@@ -26,13 +29,8 @@ struct Img {
 };
 
 extern int g_ArrayHeaderSize;
-void *Heap3_NewArrayTagged(unsigned, int);
 void *func_0898854C(char *, int, int, TexRef *(*)(TexRef *), int);
 void *__vec_new(void *, int, int, TexRef *(*)(TexRef *));
-TexRef *TexRef_Ctor(TexRef *);
-void *PackFile_Load(const char *, int, int, int, int, int, unsigned char);
-int PackFile_GetCount(void *);
-Img *PackFile_GetData(void *, int);
 void Palette_ClearKeyColor(void *, int, int, int);
 }
 
@@ -46,7 +44,7 @@ inline TexRef *NewItems(int n)
     return r;
 }
 
-extern "C" void *TexPack_Load(const char *name, ActorTextures *actorTextures, unsigned char tmp)
+void *TexPack_Load(const char *name, ActorTextures *actorTextures, unsigned char tmp)
 {
     Set *set = (Set *)actorTextures;
     void *buf;
@@ -57,13 +55,13 @@ extern "C" void *TexPack_Load(const char *name, ActorTextures *actorTextures, un
         buf = PackFile_Load(name, 0, 0, -1, 0, 0, 0);
     if (!buf)
         return 0;
-    n = PackFile_GetCount(buf);
+    n = PackFile_GetCount((ObjFilePack *)buf);
     if (tmp)
         set->items = NewItems(n);
     else
         set->items = (TexRef *)__vec_new(0, n, sizeof(TexRef), TexRef_Ctor);
     for (i = 0; i < n; i++) {
-        Img *m = PackFile_GetData(buf, i);
+        Img *m = (Img *)PackFile_GetData((ObjFilePack *)buf, i);
         if (m) {
             TexImage *a = m->recs;
             char *p = (char *)(a + m->imageCount);

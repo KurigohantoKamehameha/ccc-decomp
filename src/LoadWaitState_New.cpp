@@ -1,7 +1,7 @@
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/heap_funcs.h"
+#include "game/load_wait_state_funcs.h"
+
 extern "C" char s_p_Game2_Fate_Fate_IePSPlib_System_IePSPMemory_h[1];
-extern "C" void LoadWaitState_Ctor(void *);
 
 inline void *operator new(unsigned, void *p)
 {
@@ -9,7 +9,7 @@ inline void *operator new(unsigned, void *p)
 }
 
 struct A {
-    A() { LoadWaitState_Ctor(this); }
+    A() { LoadWaitState_Ctor((int **)this); }
 
     int x[4];
 };
@@ -20,7 +20,7 @@ struct R {
     R(A *q) : p(q) {}
 };
 
-extern "C" void *LoadWaitState_New(void)
+void *LoadWaitState_New(void)
 {
     A *z = 0;
     R r(z);

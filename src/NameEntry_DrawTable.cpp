@@ -1,6 +1,9 @@
 #include "game/layout.h"
 #include "game/name_entry.h"
 #include "game/vec_copy.h"
+#include "game/name_entry_funcs.h"
+#include "game/string_list_funcs.h"
+#include "game/selection_parts.h"
 extern "C" {
 union Color {
     int word;
@@ -10,10 +13,8 @@ union Color {
 extern const char s_tab_font00[1], s_font_00_4[1];
 extern int g_NameEntryTableReady0, g_NameEntryTableReady1, g_NameEntryTableReady2;
 extern Pos2W g_NameEntryTablePos0, g_NameEntryTablePos1, g_NameEntryTablePos2;
-int Layout_FindPart(Layout *, const char *);
 void Layout_GetPartPos(Layout *, int, Pos2W *);
 Color Layout_GetPartColor(Layout *, int);
-const char *StringList_Find(void *, int);
 void Layout_DrawText(Layout *, Pos2W *, Pos2W *, const char *, Color, int, int);
 void Vfpu_Vec2Add(Pos2W *, const Pos2W *, const Pos2W *);
 }
@@ -42,9 +43,9 @@ inline void AddP(Pos2W *d, const Pos2W *b)
     *d = Add(*d, *b);
 }
 
-extern "C" void NameEntry_DrawTable(NameEntry *entry, bool a, void *b)
+void NameEntry_DrawTable(NameEntry *entry, bool a, void *b)
 {
-    Color c = Layout_GetPartColor(&entry->layout, Layout_FindPart(&entry->layout, s_tab_font00));
+    Color c = Layout_GetPartColor(&entry->layout, Layout_FindPart(&entry->layout, (int)s_tab_font00));
     unsigned char alpha = c.rgba[3];
     if (!entry->strings)
         return;
@@ -64,7 +65,7 @@ extern "C" void NameEntry_DrawTable(NameEntry *entry, bool a, void *b)
         g_NameEntryTablePos2.y = 19.0f;
     }
     Pos2W p(0.0f, 0.0f);
-    Layout_GetPartPos(&entry->layout, Layout_FindPart(&entry->layout, s_font_00_4), &p);
+    Layout_GetPartPos(&entry->layout, Layout_FindPart(&entry->layout, (int)s_font_00_4), &p);
     p.y += g_NameEntryTablePos2.y * 0.5f - 1.0f;
     Pos2W q(p.x, p.y);
     int mode = entry->tableMode;

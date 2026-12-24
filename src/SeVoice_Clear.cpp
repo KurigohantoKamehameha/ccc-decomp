@@ -1,5 +1,6 @@
-extern "C" {
+#include "game/se_voice_funcs.h"
 
+extern "C" {
 extern void *g_SeVoices;
 
 void SeVoice_Clear(void)

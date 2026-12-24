@@ -1,3 +1,5 @@
+#include "game/field_status_funcs.h"
+
 extern "C" {
 int FieldStatus_IsKnownType(int a)
 {

@@ -1,18 +1,21 @@
-#include "game/funcs.h"
+#include "game/file_ref_funcs.h"
+#include "game/gallery_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-int FileRef_Free(int *);
-int ResTable_Remove(int);
 int Gallery_SetState(int, int *, int);
 extern int Gallery_ReleasePack_method;
 extern int g_GalleryText;
 
 void Gallery_Unload(int arg0)
 {
-    Layout_Release((void *)(arg0 + 0x50));
-    FileRef_Free(&g_GalleryText);
+    Layout_Release((Layout *)(void *)(arg0 + 0x50));
+    FileRef_Free((FileRef *)&g_GalleryText);
     (*(int *)((char *)(&g_GalleryText) + 0)) = 0;
     (*(int *)((char *)(&g_GalleryText) + 4)) = 0;
     TexBank_Free(0x2EE);

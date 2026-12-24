@@ -1,3 +1,5 @@
+#include "game/skill_motion_funcs.h"
+
 extern "C" {
 int SkillMotion_ToAction(int id)
 {

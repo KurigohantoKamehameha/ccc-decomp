@@ -1,3 +1,5 @@
+#include "game/skill_entry_funcs.h"
+
 struct Item {
     short id, count;
 };
@@ -8,7 +10,7 @@ struct Rec {
     short w[3];
 };
 
-extern "C" int SkillEntry_GetIfUnlocked(Item *item, int n, bool any)
+int SkillEntry_GetIfUnlocked(Item *item, int n, bool any)
 {
     Rec it;
     short a = item->id, b = item->count;

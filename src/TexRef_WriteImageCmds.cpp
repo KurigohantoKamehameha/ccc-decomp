@@ -1,9 +1,6 @@
 #include "game/tex_ref.h"
 #include "game/texture.h"
-
-extern "C" {
-unsigned int *TexRef_WriteImageCmds(TexRef *o, unsigned int *p);
-}
+#include "game/tex_ref_funcs.h"
 
 inline int Log2(int v)
 {

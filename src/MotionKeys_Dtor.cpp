@@ -1,8 +1,9 @@
-#include "game/funcs.h"
 #include "game/motion.h"
+#include "game/mem_funcs.h"
+#include "game/motion_keys_funcs.h"
 extern "C" int __vec_delete(int, int, int, int, int, int);
 
-extern "C" void MotionKeys_Dtor(MotionKeys *motionKeys, int p1)
+void MotionKeys_Dtor(MotionKeys *motionKeys, int p1)
 {
     if (!(motionKeys == 0)) {
         if (!(motionKeys->keys == 0)) {

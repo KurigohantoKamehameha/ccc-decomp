@@ -1,11 +1,12 @@
 #include "game/my_room.h"
 #include "game/save.h"
 #include "game/my_room_param.h"
+#include "game/item_funcs.h"
+#include "game/my_room_funcs.h"
 
 extern "C" {
 extern const char *D_08A295A0[6];
 extern struct MyRoomPartNames D_089BCF78[6];
-int Item_IsOwned(int, int);
 
 void MyRoom_BuildItemsMale(MyRoom *myRoom)
 {

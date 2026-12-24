@@ -1,6 +1,7 @@
 #include "game/hud_help.h"
+#include "game/hud_text_funcs.h"
 
-extern "C" void HudText_Set(HudText *text, int p1, int frames)
+void HudText_Set(HudText *text, int p1, int frames)
 {
     text->text = p1;
     text->step = 0;

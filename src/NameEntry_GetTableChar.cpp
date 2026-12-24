@@ -1,13 +1,11 @@
 #include "game/name_entry.h"
+#include "game/libc_funcs.h"
+#include "game/name_entry_funcs.h"
+#include "game/string_list_funcs.h"
 
 extern "C" {
-
 extern char *g_NameEntryBlankChar;
 extern char g_NameEntryTableChar[3];
-char *StringList_Find(int, int);
-void *memset(void *, int, unsigned int);
-unsigned int strlen(const char *);
-int memcmp(const void *, const void *, unsigned int);
 }
 
 inline bool Lt(int r)
@@ -15,7 +13,7 @@ inline bool Lt(int r)
     return r < 19;
 }
 
-extern "C" char *NameEntry_GetTableChar(NameEntry *entry, int mode)
+char *NameEntry_GetTableChar(NameEntry *entry, int mode)
 {
     int id = (*(int *)&entry->strings);
     if (!id)
@@ -48,7 +46,7 @@ extern "C" char *NameEntry_GetTableChar(NameEntry *entry, int mode)
     case 3:
         return 0;
     }
-    char *t = StringList_Find(id, base + row);
+    char *t = (char *)StringList_Find((void *)id, base + row);
     if (!t)
         return 0;
     memset(g_NameEntryTableChar, 0, 3);

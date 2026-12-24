@@ -1,6 +1,7 @@
 #include "game/unit_events.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" int BattleUnit_FindNextHit(BattleUnit *owner, PendingEntry *best)
+int BattleUnit_FindNextHit(BattleUnit *owner, PendingEntry *best)
 {
     int found = 0;
     if (!owner->pendingEntries.size()) {

@@ -1,6 +1,8 @@
+#include "game/effect_context_funcs.h"
+
 extern "C" char g_EffectContext[];
 
-extern "C" void *EffectContext_GetInverseView(void)
+void *EffectContext_GetInverseView(void)
 {
     return g_EffectContext;
 }

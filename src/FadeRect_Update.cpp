@@ -1,3 +1,5 @@
+#include "game/fade_rect_funcs.h"
+
 typedef union Color
 {
     unsigned int word;
@@ -13,7 +15,7 @@ struct Rect {
     unsigned int flags;
 };
 
-extern "C" void FadeRect_Update(Rect *rect)
+void FadeRect_Update(Rect *rect)
 {
     unsigned int flags = rect->flags;
     if (flags & 1) {

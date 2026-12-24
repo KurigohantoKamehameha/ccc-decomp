@@ -1,8 +1,8 @@
 #include "game/dungeon_hud.h"
+#include "game/dungeon_log_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
-char *strcpy(char *, const char *);
-
 void DungeonLog_Push(DungeonHud *dungeonHud, int p1, const char *p2, int z3, int a4, int p5, int arg6, int arg7)
 {
     int idx = dungeonHud->logWrite;

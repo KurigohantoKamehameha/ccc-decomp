@@ -1,4 +1,5 @@
 #include "game/stl.h"
+#include "game/mem_funcs.h"
 extern "C" char Task_vtable[1];
 struct Item;
 typedef TNode<Item *> Node;

@@ -1,7 +1,6 @@
-struct Osioki;
-extern "C" int Osioki_UpdateOneChoice(int, int, int, int);
+#include "game/osioki_funcs.h"
 
-extern "C" void Osioki_UpdateMode4(Osioki *screen, int b, int c, int d)
+void Osioki_UpdateMode4(Osioki *screen, int b, int c, int d)
 {
-    Osioki_UpdateOneChoice((int)screen, b, c, d);
+    Osioki_UpdateOneChoice((Screen *)screen);
 }

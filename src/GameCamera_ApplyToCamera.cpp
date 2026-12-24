@@ -1,14 +1,11 @@
 #include "game/game_camera.h"
+#include "game/camera_funcs.h"
+#include "game/game_camera_funcs.h"
 
-extern "C" int Camera_SetEye(int, int);
-extern "C" int Camera_SetTarget(int, int);
-extern "C" int Camera_GetProjection(int);
-extern "C" int Camera_GetView(int);
-
-extern "C" void GameCamera_ApplyToCamera(GameCamera *camera)
+void GameCamera_ApplyToCamera(GameCamera *camera)
 {
-    Camera_SetEye(((int)&camera->camera), ((int)&camera->eye));
-    Camera_SetTarget(((int)&camera->camera), ((int)&camera->target));
-    Camera_GetProjection(((int)&camera->camera));
-    Camera_GetView(((int)&camera->camera));
+    Camera_SetEye(&camera->camera, (const Vec3W *)&camera->eye);
+    Camera_SetTarget(&camera->camera, (const Vec3W *)&camera->target);
+    Camera_GetProjection(&camera->camera);
+    Camera_GetView(&camera->camera);
 }

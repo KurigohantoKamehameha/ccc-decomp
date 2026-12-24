@@ -1,4 +1,6 @@
 #include "game/particle.h"
+#include "game/particle_pool_funcs.h"
+#include "game/slot_funcs.h"
 
 extern "C" {
 typedef struct Item {
@@ -6,7 +8,6 @@ typedef struct Item {
 } Item;
 
 extern ParticlePool g_ParticlePool;
-void Slot_ClearNoFail_089498A8(Item *);
 
 void ParticlePool_FreeIndex(int i)
 {

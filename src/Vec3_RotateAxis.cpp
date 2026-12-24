@@ -1,11 +1,7 @@
 #include "game/vec_copy.h"
 #include "game/vec.h"
-
-extern "C" void Vfpu_QuatFromAxisAngle(Vec4 *, Vec4 *, float);
-extern "C" void Vfpu_QuatConjugate(Vec4 *, Vec4 *);
-extern "C" void Vfpu_QuatMul(Vec4 *, Vec4 *, Vec4 *);
-extern "C" void Vfpu_Vec3Normalize(Vec3Copy *, const Vec3W *);
-extern "C" float Vfpu_Sqrtf(float);
+#include "game/vec3_funcs.h"
+#include "game/vfpu_funcs.h"
 
 inline void Normalize(Vec3W &o, const Vec3W &v)
 {
@@ -16,7 +12,7 @@ inline void Normalize(Vec3W &o, const Vec3W &v)
     o.z = r.z;
 }
 
-extern "C" void Vec3_RotateAxis(Vec3W *out, Vec3W *v, Vec3W *axis, float angle)
+void Vec3_RotateAxis(Vec3W *out, Vec3W *v, Vec3W *axis, float angle)
 {
     Vec4 a;
     Vec4 rot;

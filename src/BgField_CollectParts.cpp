@@ -4,6 +4,11 @@
 #include "game/dungeon_map.h"
 #include "game/field_model.h"
 #include "game/game_flags.h"
+#include "game/bg_field_funcs.h"
+#include "game/design_data_funcs.h"
+#include "game/field_funcs.h"
+#include "game/model_funcs.h"
+#include "game/vfpu_funcs.h"
 
 struct Cell {
     int n;
@@ -13,15 +18,6 @@ struct Cell {
 extern "C" {
 extern GameState g_GameState;
 }
-extern "C" {
-void Vfpu_Vec3Sub(Vec3A *, const Vec3WA *, const Vec3WA *);
-float Vfpu_Sqrtf(float);
-float Vfpu_Fabsf(float);
-void *Model_Ctor(void *);
-void Model_Unload(void *);
-void Model_Dtor(void *, int);
-}
-
 inline void Copy(Vec3WA &o, const Vec3A &r)
 {
     o.x = r.x;
@@ -72,8 +68,8 @@ struct __attribute__((aligned(16))) A {
 
     ~A()
     {
-        Model_Unload(this);
-        Model_Dtor(this, 2);
+        Model_Unload((Model *)this);
+        Model_Dtor((Model *)this, 2);
     }
 };
 
@@ -104,14 +100,12 @@ struct E2 : E1 {
 };
 
 extern "C" {
-int Field_HasFlag(int);
-int DesignData_GetPartCount(void *);
 void BgField_ClearParts(BgField *);
 void BgField_AddPart(BgField *, const E1 &);
 void BgField_AddAnimPart(BgField *, const E2 &);
 }
 
-extern "C" void BgField_CollectParts(BgField *bgField, Vec3WA *pos, float size)
+void BgField_CollectParts(BgField *bgField, Vec3WA *pos, float size)
 {
     Vec3WA d;
     Vec3WA t;
@@ -131,7 +125,7 @@ extern "C" void BgField_CollectParts(BgField *bgField, Vec3WA *pos, float size)
         void *res = ((DungeonMap *)bgField->map)->design;
         if (big)
             r = 16;
-        if (DesignData_GetPartCount(res) >= 11) {
+        if (DesignData_GetPartCount((DesignData *)res) >= 11) {
             x0 = cx - r;
             if (x0 < 0)
                 x0 = 0;
@@ -162,7 +156,7 @@ extern "C" void BgField_CollectParts(BgField *bgField, Vec3WA *pos, float size)
             if (far1)
                 dist = 30.0f;
             FieldModel **objs = ((FieldModel **)m->models);
-            int n = DesignData_GetPartCount(res);
+            int n = DesignData_GetPartCount((DesignData *)res);
             BgField_ClearParts(bgField);
             if (n < 11) {
                 for (int i = 0; i < n; i++)

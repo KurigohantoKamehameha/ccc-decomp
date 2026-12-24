@@ -1,8 +1,7 @@
 #include "game/game_camera.h"
+#include "game/game_camera_funcs.h"
 
-extern "C" int GameCamera_EvalMove(GameCamera *, int, int, Vec3WA *, Vec3WA *);
-
-extern "C" void GameCamera_UpdateMove(GameCamera *view)
+void GameCamera_UpdateMove(GameCamera *view)
 {
     Vec3WA temp, point, center;
     float xValue;
@@ -16,7 +15,7 @@ extern "C" void GameCamera_UpdateMove(GameCamera *view)
     temp.y = view2->target.y;
     temp.z = view2->target.z;
     center = temp;
-    view->moveDone = GameCamera_EvalMove(view, view->moveEase, view->moveFrames, &point, &center);
+    view->moveDone = GameCamera_EvalMove(view, view->moveEase, view->moveFrames, (Pos3W *)&point, (Pos3W *)&center);
     view2->eye = point;
     view2->target = center;
 }

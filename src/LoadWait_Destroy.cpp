@@ -1,7 +1,8 @@
 #include "game/task.h"
+#include "game/load_wait_funcs.h"
 extern "C" Task *g_LoadWait;
 
-extern "C" void LoadWait_Destroy(void)
+void LoadWait_Destroy(void)
 {
     if (g_LoadWait) {
         delete g_LoadWait;

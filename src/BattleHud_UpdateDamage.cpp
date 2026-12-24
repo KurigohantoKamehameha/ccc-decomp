@@ -1,10 +1,10 @@
 #include "game/layout.h"
 #include "game/battle_hud.h"
 #include "game/vec_copy.h"
+#include "game/battle_hud_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" Pos2W BattleHud_GetMarkerPos(BattleHud *, HudMarker *);
-extern "C" int Layout_IsMotionStop(void *);
-extern "C" void Layout_Update(void *);
 
 inline void SetPos(Layout *l, const Pos2W &v)
 {
@@ -12,7 +12,7 @@ inline void SetPos(Layout *l, const Pos2W &v)
     *d = v;
 }
 
-extern "C" void BattleHud_UpdateDamage(BattleHud *hud)
+void BattleHud_UpdateDamage(BattleHud *hud)
 {
     Pos2W pos;
     for (int i = 0; i < 2; i++) {

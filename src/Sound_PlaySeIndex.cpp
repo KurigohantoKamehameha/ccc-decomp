@@ -1,5 +1,5 @@
-#include "game/funcs.h"
 #include "game/sound.h"
+#include "game/sound_funcs.h"
 
 extern "C" {
 typedef struct SeEntry {

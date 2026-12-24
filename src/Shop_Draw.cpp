@@ -1,6 +1,13 @@
 #include "game/vec.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
+#include "game/equip_funcs.h"
+#include "game/scroll_bar_funcs.h"
+#include "game/fade_rect_funcs.h"
+#include "game/surface_funcs.h"
+#include "game/shop_funcs.h"
+#include "game/selection_parts.h"
+#include "game/libc_funcs.h"
 
 struct SurfB {
     char p[0x44];
@@ -51,33 +58,12 @@ extern Size2 g_LayoutTextScale;
 extern char g_ShopNumberText[0x40];
 extern const char s_fmt_02d_3[1];
 void Layout_ShowPart(void *, int, int);
-int Equip_GetSlot0(void);
-int Equip_GetSlot1(void);
-int Shop_GetEquipAt(S *, int);
-void Equip_GetOwned(int, int *, int *);
-int Equip_GetSkillName(int);
-const char *Equip_GetSkillData08(int);
-int Layout_FindPart(void *, const char *);
 void Layout_GetPartPos(void *, int, Vec2A *);
 int Layout_GetPartColorNamed(void *, const char *);
-void *memset(void *, int, unsigned);
-int sprintf(char *, const char *, ...);
 void Layout_DrawText(void *, Vec2A *, Size2 *, char *, int, int, int);
-void Shop_DrawMoney(S *);
-void Shop_DrawOwnedCount(S *);
-void Shop_DrawCenteredText(S *);
-void Shop_DrawDetail(S *);
-void Shop_DrawTopMenu(S *);
-void Shop_DrawCategoryMenu(S *);
-void Shop_DrawItemList(S *);
-void Shop_DrawEquipList(S *);
-void Shop_DrawConfirm(S *);
-void FadeRect_Draw(void *);
 void Layout_Draw(void *);
 void PopupDialog_Draw(void *);
-void ScrollBar_Draw(void *);
 void MenuIndicator_Draw(void *);
-void Surface_Draw(void *);
 
 void Shop_Draw(void *shopArg)
 {
@@ -98,20 +84,20 @@ void Shop_Draw(void *shopArg)
                         t = Equip_GetSlot1();
                     item = t;
                 } else {
-                    item = Shop_GetEquipAt(shop, idx);
+                    item = (int)Shop_GetEquipAt((Shop *)shop, idx);
                 }
             } else if (q->kind == 1) {
                 int n = 0;
-                Equip_GetOwned(idx, &item, &n);
+                Equip_GetOwned(idx, (const EquipParam **)&item, (int)&n);
             }
-            if (Equip_GetSkillName(item)) {
+            if (Equip_GetSkillName((EquipParam *)item)) {
                 Layout_ShowPart(l, 0x55, 1);
-                const char *name = Equip_GetSkillData08(item);
+                const char *name = (const char *)Equip_GetSkillData08((EquipParam *)item);
                 Vec2A pos;
                 pos.x = 0.0f;
                 pos.y = 0.0f;
                 Vec2A *pp = &pos;
-                Layout_GetPartPos(l, Layout_FindPart(l, g_ShopMpNoPart), pp);
+                Layout_GetPartPos(l, Layout_FindPart(l, (int)g_ShopMpNoPart), pp);
                 pos.x -= g_LayoutTextScale.w * 0.5f;
                 pos.y += g_LayoutTextScale.h * 0.75f;
                 Color c;
@@ -124,20 +110,20 @@ void Shop_Draw(void *shopArg)
             }
         }
     }
-    Shop_DrawMoney(shop);
-    Shop_DrawOwnedCount(shop);
-    Shop_DrawCenteredText(shop);
-    Shop_DrawDetail(shop);
-    Shop_DrawTopMenu(shop);
-    Shop_DrawCategoryMenu(shop);
-    Shop_DrawItemList(shop);
-    Shop_DrawEquipList(shop);
-    Shop_DrawConfirm(shop);
-    FadeRect_Draw(shop->fade);
+    Shop_DrawMoney((Shop *)shop);
+    Shop_DrawOwnedCount((Shop *)shop);
+    Shop_DrawCenteredText((Shop *)shop);
+    Shop_DrawDetail((Shop *)shop);
+    Shop_DrawTopMenu((Shop *)shop);
+    Shop_DrawCategoryMenu((Shop *)shop);
+    Shop_DrawItemList((Shop *)shop);
+    Shop_DrawEquipList((Shop *)shop);
+    Shop_DrawConfirm((Shop *)shop);
+    FadeRect_Draw((FadeRect *)shop->fade);
     Layout_Draw(shop->layout);
     Layout_Draw(l);
     PopupDialog_Draw(shop->dialog);
-    ScrollBar_Draw(shop->scrollBar);
+    ScrollBar_Draw((ScrollBar *)shop->scrollBar);
     MenuIndicator_Draw(shop->indicator);
     for (int i = 0; i < 3; i++)
         shop->a[i].Draw();
@@ -152,6 +138,6 @@ void Shop_Draw(void *shopArg)
         shop->f[i].Draw();
         shop->g[i].Draw();
     }
-    Surface_Draw(shop->confirmIcon);
+    Surface_Draw((Surface *)shop->confirmIcon);
 }
 }

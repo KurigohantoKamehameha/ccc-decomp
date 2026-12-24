@@ -1,9 +1,8 @@
 #include "game/palette.h"
+#include "game/libc_funcs.h"
+#include "game/palette_funcs.h"
 
-extern "C" int Palette_GetKind(Palette *);
-extern "C" void *memcpy(void *, const void *, unsigned int);
-
-extern "C" int Palette_Copy16x16(Palette *h, void *dst)
+int Palette_Copy16x16(Palette *h, void *dst)
 {
     if (!dst)
         return 0;

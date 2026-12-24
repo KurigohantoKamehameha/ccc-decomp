@@ -1,11 +1,11 @@
 #include "game/script.h"
+#include "game/mem_funcs.h"
+#include "game/file_funcs.h"
 
 extern "C" {
 extern char Script_Dtor[];
 void Script_Run(Script *);
-void Mem_FreeHeap3(void *);
 void __vec_delete(void *, int, int, void *, int, int);
-void File_Free(void *);
 
 void Script_Release(Script *o)
 {

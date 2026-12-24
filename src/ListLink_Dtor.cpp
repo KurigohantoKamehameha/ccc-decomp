@@ -1,7 +1,7 @@
-#include "game/funcs.h"
-struct ObjFileEntry;
+#include "game/list_link_funcs.h"
+#include "game/mem_funcs.h"
 
-extern "C" void ListLink_Dtor(ObjFileEntry *objFileEntry, int flag)
+void ListLink_Dtor(ObjFileEntry *objFileEntry, int flag)
 {
     if (objFileEntry && (flag & 1))
         Mem_Free(objFileEntry);

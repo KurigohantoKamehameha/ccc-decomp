@@ -3,19 +3,20 @@
 #include "game/hunting_hud.h"
 #include "game/actor_funcs.h"
 #include "game/game_flags.h"
+#include "game/event_funcs.h"
+#include "game/field_obj_funcs.h"
+#include "game/tex_bank_funcs.h"
+#include "game/hunting_hud_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 extern GameState g_GameState;
 extern const int D_089BBFF0[1], D_089BBFF4[1];
 extern const char D_089BC01C[1], D_089BC024[1];
-bool Event_IsActive(void);
-TexRef *TexBank_GetImage(int);
 #define SP(c, u, v, id, l, p, x, y, sx, sy, r) x, y, sx, sy, r, c, u, v, id, l, p
 void Gfx_DrawSprite(SP(int, int, int, int, int, int, float, float, float, float, float));
 #define PT(c, u, v, id, l, p, x, y, sx, sy, r) x, y, sx, sy, r, c, u, v, id, l, p
 int GfxCmd_PushSprite(PT(int, int, int, int, int, int, float, float, float, float, float));
-int FieldObj_CountByFlags(int, int);
-int sprintf(char *, const char *, ...);
 int Var_Get(int);
 }
 
@@ -69,7 +70,7 @@ static inline int Num2()
     return Hp(2);
 }
 
-extern "C" void HuntingHud_DrawCounts(HuntingHud *huntingHud, int arg1, int arg2, int arg3)
+void HuntingHud_DrawCounts(HuntingHud *huntingHud, int arg1, int arg2, int arg3)
 {
     if (!(huntingHud->flags & 2))
         return;

@@ -1,6 +1,7 @@
 #include "game/list_node.h"
+#include "game/list_link_funcs.h"
 
-extern "C" void ListLink_Remove(ListLink *listLink)
+void ListLink_Remove(ListLink *listLink)
 {
     if (listLink->prev)
         listLink->prev->next = listLink->next;

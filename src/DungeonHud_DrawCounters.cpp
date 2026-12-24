@@ -1,6 +1,8 @@
 #include "game/color.h"
 #include "game/dungeon_hud.h"
 #include "game/save.h"
+#include "game/dungeon_hud_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 struct Part {
@@ -43,9 +45,6 @@ extern const char *D_08A29418[3];
 void LayoutMob_ShowPartNamed(Layout *, const char *, int);
 Part *LayoutMob_GetPartNamed(Layout *, const char *);
 void Gfx_DrawSprite(float, float, float, float, float, unsigned int, int, int, int, int, int);
-double fabs(double);
-void *memset(void *, int, unsigned int);
-int sprintf(char *, const char *, ...);
 }
 
 static inline float Clamp01(float x)
@@ -79,7 +78,7 @@ static inline float Ratio(float x, float n)
     LayoutMob_ShowPartNamed(((Layout *)o->statusMob), D_089BBE0C, v);                                                  \
     LayoutMob_ShowPartNamed(((Layout *)o->statusMob), D_089BBE18, v);
 
-extern "C" void DungeonHud_DrawCounters(DungeonHud *o)
+void DungeonHud_DrawCounters(DungeonHud *o)
 {
     if (!o->visible) {
         SHOW(0)

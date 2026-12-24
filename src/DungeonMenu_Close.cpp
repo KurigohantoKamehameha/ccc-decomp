@@ -1,14 +1,14 @@
-struct DungeonMenu;
-extern "C" int MenuIndicator_Release(int);
-extern "C" int ScrollBar_Release(int);
-extern "C" int Task_SetEnabled(int, int);
-extern "C" int GameState_Set(int);
+#include "game/dungeon_menu_funcs.h"
+#include "game/game_state_funcs.h"
+#include "game/menu_indicator_funcs.h"
+#include "game/scroll_bar_funcs.h"
+#include "game/task_funcs.h"
 
-extern "C" void DungeonMenu_Close(DungeonMenu *dungeonMenu)
+void DungeonMenu_Close(DungeonMenu *dungeonMenu)
 {
     int p0 = (int)dungeonMenu;
-    MenuIndicator_Release((p0 + 80));
-    ScrollBar_Release((p0 + 256));
-    Task_SetEnabled(p0, 0);
+    MenuIndicator_Release((Layout *)(p0 + 80));
+    ScrollBar_Release((void *)(p0 + 256));
+    Task_SetEnabled((Bpt *)p0, 0);
     GameState_Set(0);
 }

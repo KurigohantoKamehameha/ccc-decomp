@@ -1,5 +1,6 @@
-#include "game/funcs.h"
 #include "game/sound.h"
+#include "game/list_funcs.h"
+#include "game/mem_funcs.h"
 
 extern "C" {
 extern void *Sound_vtable[];
@@ -7,7 +8,6 @@ extern Sound *g_Sound;
 void Sound_ReleaseAllBanks(Sound *);
 void Sound_CloseStreams(Sound *);
 void Sound_Shutdown(Sound *);
-void List_ClearNoFail_089A51C0(Sound *);
 
 void Sound_Dtor(Sound *s, int flag)
 {
@@ -17,7 +17,7 @@ void Sound_Dtor(Sound *s, int flag)
         Sound_CloseStreams(s);
         g_Sound = 0;
         Sound_Shutdown(s);
-        List_ClearNoFail_089A51C0(s);
+        List_ClearNoFail_089A51C0((ListHead *)s);
         if (s->bankList)
             Mem_Free(s->bankList);
         if (flag & 1)

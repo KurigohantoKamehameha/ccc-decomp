@@ -1,6 +1,5 @@
 #include "game/battle_hud.h"
-
-int Layout_Draw(Layout *);
+#include "game/layout_funcs.h"
 
 void BattleHud_DrawDamage(BattleHud *hud)
 {

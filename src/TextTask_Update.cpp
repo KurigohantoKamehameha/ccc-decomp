@@ -1,7 +1,7 @@
-#include "game/funcs.h"
 #include "game/text_scroll.h"
-struct MobLayout;
-struct RenderTask;
+#include "game/text_buf_funcs.h"
+#include "game/text_funcs.h"
+#include "game/text_task_funcs.h"
 
 extern "C" {
 typedef struct Item {
@@ -36,7 +36,7 @@ int TextTask_Update(MobLayout *mobLayout, RenderTask *renderTask)
     text = ((Item *)renderTask)->text;
     buf = TextBuf_Reserve(n + 1);
     buf = Text_Expand(text, buf, n + 1);
-    Text_Parse(buf, sc->width, sc->height, -1, -1, 0, 0, sc->charDelay, (int)&m, 0, 10);
+    Text_Parse(buf, sc->width, sc->height, -1, -1, 0, 0, sc->charDelay, &m, 0, 10);
     m = (m + sc->fadeSpan) << 8;
     if (sc->position >= m)
         sc->position = -1;

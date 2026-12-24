@@ -1,13 +1,13 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/obj_file.h"
+#include "game/heap_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/list_link_funcs.h"
+#include "game/obj_file_entry_funcs.h"
+#include "game/obj_file_funcs.h"
 
 extern "C" {
 extern char D_089BE6B8[1];
 extern ObjFileList g_ObjFileList;
-extern void ObjFileEntry_Ctor(void *);
-extern char *strcpy(char *, const char *);
-extern void ListLink_InsertAfter(ObjFileList *, ObjFileEntry *);
 
 ObjFileEntry *ObjFile_CreateEntry(const char *name, int mode, unsigned int flags, int heap, int owner)
 {
@@ -20,7 +20,7 @@ ObjFileEntry *ObjFile_CreateEntry(const char *name, int mode, unsigned int flags
     {
         void *n = m;
         if (n) {
-            ObjFileEntry_Ctor(n);
+            ObjFileEntry_Ctor((ObjFileEntry *)n);
             e = (ObjFileEntry *)n;
         }
     }
@@ -30,7 +30,7 @@ ObjFileEntry *ObjFile_CreateEntry(const char *name, int mode, unsigned int flags
     e->info.heap = heap;
     e->heap = owner;
     strcpy(e->name, name);
-    ListLink_InsertAfter(&g_ObjFileList, e);
+    ListLink_InsertAfter((ListLink *)&g_ObjFileList, (ListLink *)e);
     return e;
 }
 }

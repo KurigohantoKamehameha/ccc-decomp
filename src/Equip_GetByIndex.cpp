@@ -1,8 +1,9 @@
 #include "game/item_param.h"
+#include "game/equip_funcs.h"
 
 extern "C" EquipTable *g_EquipTable;
 
-extern "C" EquipParam *Equip_GetByIndex(unsigned int id)
+EquipParam *Equip_GetByIndex(unsigned int id)
 {
     unsigned int n = 0;
     int i;

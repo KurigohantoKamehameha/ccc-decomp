@@ -1,6 +1,7 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/vec.h"
+#include "game/key_anim_funcs.h"
+#include "game/lens_flare_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 typedef struct Key {
@@ -23,8 +24,6 @@ typedef struct Cam {
 
 extern Cam g_EffectWorkBuffer;
 extern float D_08A1F750;
-void LensFlare_GetEndPoint(Vec3 *, Vec3 *);
-Key *KeyAnim_GetKey(void *, int, int);
 
 int LensFlare_BuildKeys(Vec3 *out, int n, Trail *trail, Vec3 *from, Vec3 *to)
 {
@@ -46,7 +45,7 @@ int LensFlare_BuildKeys(Vec3 *out, int n, Trail *trail, Vec3 *from, Vec3 *to)
     }
     g_EffectWorkBuffer.shift = k;
     for (i = 0; i < n; i++) {
-        key = KeyAnim_GetKey(trail->keys, 0x20, i);
+        key = (Key *)KeyAnim_GetKey((int)trail->keys, 0x20, i);
         Vfpu_Vec3Scale(&s, &d, key->f);
         Vfpu_Vec3Add(&out[i], from, &s);
         if ((float)key->t >= trail->limit)

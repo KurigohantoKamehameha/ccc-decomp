@@ -1,20 +1,12 @@
-#include "game/funcs.h"
 #include "game/scenes.h"
+#include "game/game_flow_funcs.h"
+#include "game/logo_funcs.h"
+#include "game/mode_select_funcs.h"
+#include "game/title_advice_funcs.h"
+#include "game/title_funcs.h"
+#include "game/title_scene_funcs.h"
 
 extern "C" {
-extern int Logo_IsDone(void);
-extern void Logo_Close(void);
-extern void Title_LoadAssets(void);
-extern int Title_IsDone(void);
-extern void Title_Close(void);
-extern int Title_GetResult(void);
-extern void ModeSelect_Open(void);
-extern int GameFlow_Get(void);
-extern void GameFlow_RequestNext(int);
-extern int ModeSelect_IsOpen(void);
-extern void TitleAdvice_Open(void);
-extern int TitleAdvice_IsOpen(void);
-
 void TitleScene_Update(TitleScene *titleScene)
 {
     switch (titleScene->step) {
@@ -39,7 +31,7 @@ void TitleScene_Update(TitleScene *titleScene)
                 titleScene->step++;
                 ModeSelect_Open();
             } else {
-                GameFlow_RequestNext(GameFlow_Get());
+                GameFlow_RequestNext((GameFlow *)GameFlow_Get());
                 titleScene->step = -1;
             }
         }
@@ -52,7 +44,7 @@ void TitleScene_Update(TitleScene *titleScene)
         break;
     case 5:
         if (!TitleAdvice_IsOpen()) {
-            GameFlow_RequestNext(GameFlow_Get());
+            GameFlow_RequestNext((GameFlow *)GameFlow_Get());
             titleScene->step = -1;
         }
         break;

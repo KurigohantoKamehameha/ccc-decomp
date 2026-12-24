@@ -1,4 +1,6 @@
-struct Battle;
+#include "game/battle_cmd_funcs.h"
+#include "game/battle_funcs.h"
+
 extern "C" {
 struct Cmds {
     int cmd[6];
@@ -6,15 +8,6 @@ struct Cmds {
     unsigned char used[6];
     unsigned char strong[6];
 };
-
-int BattleCmd_IsReadWinOrLose(int);
-int BattleCmd_IsReadWin(int);
-int BattleCmd_IsReadEven(int);
-int BattleCmd_IsRandom(int);
-int BattleCmd_IsRandomAfterPrev(int);
-int BattleCmd_IsSkill(int);
-int BattleCmd_PickRandom(int, int);
-int BattleCmd_GetMatchup(int, int);
 
 inline int Pick(int id, int other)
 {

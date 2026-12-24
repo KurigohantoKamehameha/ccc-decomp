@@ -1,4 +1,5 @@
 #include "game/effect_pack.h"
+#include "game/effect_pack_pool_funcs.h"
 
 struct EffectPackView : EffectPack {
     int Valid() const
@@ -17,7 +18,7 @@ struct List {
 
 extern "C" List g_EffectPackPool;
 
-extern "C" int EffectPackPool_Contains(int id)
+int EffectPackPool_Contains(int id)
 {
     int i;
     for (i = 0; i < g_EffectPackPool.n; i++) {

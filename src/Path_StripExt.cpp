@@ -1,6 +1,7 @@
-extern "C" unsigned int strlen(const char *);
+#include "game/libc_funcs.h"
+#include "game/path_funcs.h"
 
-extern "C" char *Path_StripExt(const char *s, char *d)
+char *Path_StripExt(const char *s, char *d)
 {
     int n = strlen(s);
     int i;

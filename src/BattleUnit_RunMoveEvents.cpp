@@ -1,8 +1,7 @@
 #include "game/unit_events.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" void BattleUnit_MoveTo(BattleUnit *, int, int, int, float, float, float);
-
-extern "C" int BattleUnit_RunMoveEvents(BattleUnit *unit)
+int BattleUnit_RunMoveEvents(BattleUnit *unit)
 {
     if (unit->moveEvents.size()) {
         List<UnitMoveEvent>::iterator it;
@@ -10,7 +9,7 @@ extern "C" int BattleUnit_RunMoveEvents(BattleUnit *unit)
         while (it != unit->moveEvents.end()) {
             if ((*it).frame == unit->frame) {
                 UnitMoveEvent e = *it;
-                BattleUnit_MoveTo(unit, e.a, e.b, e.cond, e.x, e.y, e.z);
+                BattleUnit_MoveTo((Unit *)unit, e.a, e.b, e.cond, e.x, e.y, e.z);
                 it = unit->moveEvents.erase(it);
             } else
                 ++it;

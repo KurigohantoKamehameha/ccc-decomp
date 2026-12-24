@@ -1,6 +1,7 @@
 #include "game/save.h"
+#include "game/save_funcs.h"
 
-extern "C" int Save_GetDifficulty(void)
+int Save_GetDifficulty(void)
 {
     return g_Save.config.difficulty;
 }

@@ -1,18 +1,14 @@
 #include "game/actor_funcs.h"
 #include "game/mat4_axes.h"
 #include "game/actor_actions.h"
-
-extern "C" {
-int BgField_Get(void);
-int BgField_IsHidden(int);
-int Flag_Get(int);
-float Motion_GetLength(void *);
-void Model_GetWorldMatrixById(Model *, int, Mat4Axes *);
-}
+#include "game/bg_field_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/model_funcs.h"
+#include "game/motion_funcs.h"
 
 inline float GetMotionLength(void *motion)
 {
-    return Motion_GetLength(motion);
+    return Motion_GetLength((Motion *)motion);
 }
 
 inline float GetTimeLeft(const Actor *actor)
@@ -36,7 +32,7 @@ void Actor_UpdateFootsteps(Actor *actor, int air)
     float limit, height;
     float value;
     int bgField = BgField_Get();
-    if (bgField && BgField_IsHidden(bgField))
+    if (bgField && BgField_IsHidden((BgField *)bgField))
         return;
     Actor_GetPos(actor, &position);
     if (Flag_Get(0x60)) {

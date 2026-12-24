@@ -1,6 +1,7 @@
 #include "game/game_camera.h"
+#include "game/game_camera_funcs.h"
 
-extern "C" void GameCamera_SetRoll(GameCamera *camera, float roll)
+void GameCamera_SetRoll(GameCamera *camera, float roll)
 {
     camera->camera.roll = roll;
     camera->roll = roll;

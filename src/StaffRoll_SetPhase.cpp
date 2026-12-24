@@ -1,6 +1,7 @@
 #include "game/screen_state.h"
+#include "game/staff_roll_funcs.h"
 
-extern "C" void StaffRoll_SetPhase(ScreenState *screenState, int x)
+void StaffRoll_SetPhase(ScreenState *screenState, int x)
 {
     screenState->phase = x;
 }

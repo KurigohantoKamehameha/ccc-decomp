@@ -1,6 +1,7 @@
 #include "game/dlist.h"
+#include "game/d_list_funcs.h"
 
-extern "C" void DList_Remove(DListNode *dListNode)
+void DList_Remove(DListNode *dListNode)
 {
     dListNode->next->prev = dListNode->prev;
     dListNode->prev->next = dListNode->next;

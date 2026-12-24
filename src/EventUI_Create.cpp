@@ -1,9 +1,9 @@
-#include "game/funcs.h"
 #include "game/event_ui.h"
+#include "game/event_ui_funcs.h"
+#include "game/mem_funcs.h"
 extern "C" struct EventUI *g_EventUI;
-extern "C" void EventUI_Ctor(struct EventUI *);
 
-extern "C" bool EventUI_Create(void)
+bool EventUI_Create(void)
 {
     if (!g_EventUI) {
         struct EventUI *r = 0;

@@ -1,5 +1,6 @@
-extern "C" {
+#include "game/field_settings_funcs.h"
 
+extern "C" {
 void *FieldSettings_Ctor(void *self)
 {
     int new_var;

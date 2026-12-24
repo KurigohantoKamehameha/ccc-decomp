@@ -1,3 +1,5 @@
+#include "game/look_at_npc_funcs.h"
+
 struct R {
     int x;
     int y;
@@ -7,7 +9,7 @@ struct R {
 
 extern "C" R D_089AC860[1];
 
-extern "C" int LookAtNpc_FindInTable1(int k, int *x, int *y)
+int LookAtNpc_FindInTable1(int k, int *x, int *y)
 {
     for (unsigned i = 0; i < 7; i++) {
         if (k == D_089AC860[i].key) {

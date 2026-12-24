@@ -1,7 +1,8 @@
 #include "game/option_menu.h"
 #include "game/state_of.h"
+#include "game/option_menu_funcs.h"
 
-extern "C" void OptionMenu_SetParam(void *state, const OptionMenuParams *optionMenuParams)
+void OptionMenu_SetParam(void *state, const OptionMenuParams *optionMenuParams)
 {
     if (*optionMenuParams != ((StateOf<OptionMenuParams> *)state)->params) {
         OptionMenuParams *params = &((StateOf<OptionMenuParams> *)state)->params;

@@ -1,3 +1,5 @@
+#include "game/chunk_funcs.h"
+
 extern "C" {
 typedef struct Blk {
     char *data;

@@ -1,4 +1,7 @@
-struct Item;
+#include "game/effect_model_funcs.h"
+#include "game/slot_funcs.h"
+#include "game/trail_funcs.h"
+
 extern "C" {
 typedef union F {
     short s;
@@ -14,17 +17,14 @@ typedef struct O {
     int st;
 } O;
 
-extern void EffectModel_Delete(void *);
-extern void Trail_Delete(void *);
-
 void Slot_ClearNoFail_089498A8(Item *o)
 {
     if (((O *)o)->f.c & 4) {
-        EffectModel_Delete(((O *)o)->h);
+        EffectModel_Delete((EffectModel *)(((O *)o)->h));
         ((O *)o)->h = 0;
     }
     if (((O *)o)->f.c & 8)
-        Trail_Delete(((O *)o)->h);
+        Trail_Delete((Trail *)(((O *)o)->h));
     ((O *)o)->f.s = 0;
     ((O *)o)->a = -1;
     ((O *)o)->b = -1;

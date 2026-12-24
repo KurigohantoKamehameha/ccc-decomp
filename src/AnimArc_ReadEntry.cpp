@@ -1,3 +1,5 @@
+#include "game/anim_arc_funcs.h"
+
 struct P {
     int a, b;
 };
@@ -17,7 +19,7 @@ struct R8 {
     int w[6];
 };
 
-extern "C" int AnimArc_ReadEntry(char *b, void *r, void *out, int idx)
+int AnimArc_ReadEntry(char *b, void *r, void *out, int idx)
 {
     if (((Blk *)b) && idx >= 0 && idx < ((R8 *)r)->n) {
         B80 *blocks = ((Blk *)b)->b;

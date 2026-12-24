@@ -2,6 +2,10 @@
 #include "game/screen_state.h"
 #include "game/vec.h"
 #include "game/layout.h"
+#include "game/dungeon_select_funcs.h"
+#include "game/fade_rect_funcs.h"
+#include "game/selection_parts.h"
+#include "game/text_funcs.h"
 
 extern "C" {
 typedef Vec2WA V2;
@@ -41,19 +45,14 @@ extern MethodPtr DungeonSelect_UpdateIntro_method, DungeonSelect_UpdateSelect_me
 extern const char D_089BCA50[1], D_089BCA5C[1], D_089BCA68[1], D_089BCA74[1], D_089BCA80[1];
 extern const char *D_08A29504, *D_08A29508, *D_08A2950C, *D_08A29510[3];
 bool DungeonSelect_IsState(void *, MethodPtr);
-void FadeRect_Draw(void *);
 void PopupDialog_Draw(void *);
 void Layout_SetPartOffsetNamed(void *, const char *, void *);
 void Layout_SetPartRgbNamed(void *, const char *, unsigned int);
-int DungeonSelect_IsFloorCleared(Obj *, int);
 Item *DungeonSelect_GetFloor(Obj *, int);
-const char *DungeonSelect_GetFloorName(Obj *, int);
 void Layout_ShowPartNamed(void *, const char *, int);
 void Layout_SetPartNamed(void *, const char *, int);
 int Var_Get(int);
-int Layout_FindPart(void *, const char *);
 void Layout_GetPartPos(void *, int, void *);
-int Text_Measure(const char *, int, int);
 U Layout_GetPartColorNamed(void *, const char *);
 void Layout_DrawText(void *, void *, void *, const char *, unsigned int, int, int);
 void Layout_Draw(void *);
@@ -76,7 +75,7 @@ extern "C" void DungeonSelect_Draw(Obj *o)
         sel.a = o->sel.a;
         sel.b = o->sel.b;
         sel.c = o->sel.c;
-        FadeRect_Draw(o->anim);
+        FadeRect_Draw((FadeRect *)o->anim);
         PopupDialog_Draw(o->popup);
         V2 pos;
         V2 *pp = &pos;
@@ -102,7 +101,7 @@ extern "C" void DungeonSelect_Draw(Obj *o)
         size.x = 15.0f;
         size.y = 15.0f;
         int show = 0;
-        const char *txt = DungeonSelect_GetFloorName(o, sel.a);
+        const char *txt = (const char *)DungeonSelect_GetFloorName(o, sel.a);
         if (Var_Get(0) < 0x46A)
             txt = 0;
         if (txt) {
@@ -110,7 +109,7 @@ extern "C" void DungeonSelect_Draw(Obj *o)
             p.x = 0.0f;
             p.y = 0.0f;
             Vec2WA *pp = &p;
-            int id = Layout_FindPart(&o->main, D_089BCA68);
+            int id = Layout_FindPart(&o->main, (int)D_089BCA68);
             Layout_GetPartPos(&o->main, id, pp);
             V2 t;
             V2 *pt = &t;
@@ -130,7 +129,7 @@ extern "C" void DungeonSelect_Draw(Obj *o)
         Layout_Draw(&o->bg);
         Layout_Draw(&o->main);
         {
-            int id = Layout_FindPart(&o->main, D_089BCA80);
+            int id = Layout_FindPart(&o->main, (int)D_089BCA80);
             Vec2WA q;
             q.x = 0.0f;
             q.y = 0.0f;

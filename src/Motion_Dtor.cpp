@@ -1,10 +1,10 @@
-#include "game/funcs.h"
-extern "C" void Motion_Release(void *);
+#include "game/heap_funcs.h"
+#include "game/motion_funcs.h"
 
-extern "C" void Motion_Dtor(void *r, int flag)
+void Motion_Dtor(void *r, int flag)
 {
     if (r) {
-        Motion_Release(r);
+        Motion_Release((Motion *)r);
         if (flag & 1)
             Heap_FreeOrFail(Heap_Get(3), r);
     }

@@ -1,6 +1,5 @@
 #include "game/layout_funcs.h"
-
-extern "C" int abs(int);
+#include "game/libc_funcs.h"
 
 extern "C" void Layout_SetPartPulseStep(Layout *layout, int part, int step)
 {

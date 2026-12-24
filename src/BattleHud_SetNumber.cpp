@@ -1,11 +1,9 @@
 #include "game/layout.h"
+#include "game/battle_hud_funcs.h"
+#include "game/digits_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
-#include "game/funcs.h"
-#include "game/protos.h"
-
-void Digits_Split5(int, int *);
-
 void BattleHud_SetNumber(Layout *display, int value, int base)
 {
     int digits[5];
@@ -28,10 +26,10 @@ void BattleHud_SetNumber(Layout *display, int value, int base)
         if (show) {
             int sprite = base + digits[i];
             visible[i] = 1;
-            Layout_ShowPart(display, (void *)(4 - i), 1);
-            Layout_SetPart((int)display, 4 - i, sprite);
+            Layout_ShowPart(display, (int)(void *)(4 - i), 1);
+            Layout_SetPart(display, 4 - i, sprite);
         } else {
-            Layout_ShowPart(display, (void *)(4 - i), 0);
+            Layout_ShowPart(display, (int)(void *)(4 - i), 0);
         }
     }
 }

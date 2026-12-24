@@ -1,12 +1,9 @@
-#include "game/funcs.h"
-#include "game/protos.h"
-struct BattleUnit;
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/game_camera_funcs.h"
 
 extern "C" {
 extern int g_Camera;
-void GameCamera_SetRoll(void *p0, float p1);
-void GameCamera_StartRollStep(void *p0, int p1, float p2);
-int BattleUnit_CheckCond(...);
 
 int BattleUnit_StartRoll(float roll, BattleUnit *unit, int rollFrames, int param_4)
 {
@@ -18,9 +15,9 @@ int BattleUnit_StartRoll(float roll, BattleUnit *unit, int rollFrames, int param
     iVar1 = BattleUnit_CheckCond(unit, param_4);
     if (iVar1 != 0) {
         if (rollFrames == 0) {
-            GameCamera_SetRoll((void *)g_Camera, roll);
+            GameCamera_SetRoll((GameCamera *)g_Camera, roll);
         } else {
-            GameCamera_StartRollStep((void *)g_Camera, rollFrames, roll);
+            GameCamera_StartRollStep((GameCamera *)g_Camera, rollFrames, roll);
         }
     }
     return iVar1;

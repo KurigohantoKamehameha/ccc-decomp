@@ -1,9 +1,8 @@
-extern "C" void *BgField_Get(void);
-extern "C" void BgField_DrawOpaquePass(void *);
+#include "game/bg_field_funcs.h"
 
-extern "C" void BgField_RunOpaquePass(void)
+void BgField_RunOpaquePass(void)
 {
-    void *p = BgField_Get();
+    void *p = (void *)BgField_Get();
     if (p)
-        BgField_DrawOpaquePass(p);
+        BgField_DrawOpaquePass((BgField *)p);
 }

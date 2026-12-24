@@ -1,11 +1,10 @@
 extern "C" {
-#include "game/funcs.h"
 #include "game/vec.h"
 #include "game/actor_funcs.h"
+#include "game/bg_field_funcs.h"
+#include "game/dungeon_map_funcs.h"
+#include "game/field_funcs.h"
 }
-
-extern "C" const Vec3 *Field_GetPoint(int, int *);
-extern "C" int DungeonMap_IsBetween(int, Vec3A *, const Vec3A *, const Vec3A *);
 
 static inline void SetPoint(Vec3A &v, const Vec3 *points, int i)
 {
@@ -21,7 +20,7 @@ int Actor_IsOnPath(Actor *actor)
     if (path == -1)
         return 0;
     Vec3A result, start, end;
-    const Vec3 *points = Field_GetPoint(path, &count);
+    const Vec3 *points = (const Vec3 *)Field_GetPoint(path, (int)&count);
     if (!points)
         return 0;
     Actor_GetPos(actor, &actor->aiPos);
@@ -31,7 +30,7 @@ int Actor_IsOnPath(Actor *actor)
             break;
         SetPoint(end, points, i + 1);
         int field = BgField_Get();
-        if (field && DungeonMap_IsBetween(field, &result, &start, &end))
+        if (field && DungeonMap_IsBetween((void *)field, (Vec3 *)&result, (Vec3 *)&start, (Vec3 *)&end))
             return 1;
     }
     return 0;

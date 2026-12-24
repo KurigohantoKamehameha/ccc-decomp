@@ -1,4 +1,8 @@
 #include "game/gfx_vertex.h"
+#include "game/libc_funcs.h"
+#include "game/model_clip_funcs.h"
+#include "game/model_funcs.h"
+#include "game/psp_funcs.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -14,11 +18,6 @@ typedef struct Dist {
 
 extern TexColorVertex D_08ADF1D0[32];
 extern TexColorVertex D_08ADF4D0[2][32];
-int Model_GetVertexFormat(int, int, int);
-void *sceGuGetMemory(int);
-void *memcpy(void *, const void *, unsigned int);
-void sceGuDrawArray(int, int, int, const void *, const void *);
-int ModelClip_ClipTriangle(int fmt, Plane *plane, int n, TexColorVertex *src);
 #ifdef __cplusplus
 }
 #endif
@@ -41,7 +40,7 @@ int ModelClip_ClipTriangle(int fmt, Plane *plane, int n, TexColorVertex *src)
     int buf = 0;
     unsigned int num = 3;
     int clipped = 0;
-    int vtype = Model_GetVertexFormat(fmt, 0, 7);
+    int vtype = Model_GetVertexFormat((Model *)fmt, 0, 7);
     while (n-- > 0) {
         TexColorVertex *first = src;
         TexColorVertex *prev = 0;
@@ -76,7 +75,7 @@ int ModelClip_ClipTriangle(int fmt, Plane *plane, int n, TexColorVertex *src)
                 unsigned int size = num * sizeof(TexColorVertex);
                 TexColorVertex *mem = (TexColorVertex *)sceGuGetMemory(size);
                 memcpy(mem, D_08ADF1D0, size);
-                sceGuDrawArray(5, vtype, num, 0, mem);
+                sceGuDrawArray(5, (void *)vtype, num, 0, mem);
                 return 0;
             }
             plane++;
@@ -127,7 +126,7 @@ int ModelClip_ClipTriangle(int fmt, Plane *plane, int n, TexColorVertex *src)
         unsigned int size = num * sizeof(TexColorVertex);
         TexColorVertex *mem = (TexColorVertex *)sceGuGetMemory(size);
         memcpy(mem, D_08ADF1D0, size);
-        sceGuDrawArray(5, vtype, num, 0, mem);
+        sceGuDrawArray(5, (void *)vtype, num, 0, mem);
         return 0;
     }
     return 1;

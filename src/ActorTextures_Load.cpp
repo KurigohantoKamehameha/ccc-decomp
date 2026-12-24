@@ -1,9 +1,8 @@
 #include "game/actor.h"
+#include "game/actor_textures_funcs.h"
+#include "game/tex_pack_funcs.h"
 
 extern "C" {
-void ActorTextures_Release(ActorTextures *);
-int TexPack_Load(const char *, ActorTextures *, int);
-
 int ActorTextures_Load(ActorTextures *textures, const char *path)
 {
     if (!path)

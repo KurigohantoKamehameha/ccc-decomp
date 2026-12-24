@@ -1,8 +1,8 @@
 #include "game/game_camera.h"
+#include "game/camera_funcs.h"
+#include "game/game_camera_funcs.h"
 
-extern "C" void Camera_SetNear(void *);
-
-extern "C" void GameCamera_SetNear(GameCamera *camera, float arg1)
+void GameCamera_SetNear(GameCamera *camera, float arg1)
 {
-    Camera_SetNear(((char *)&camera->camera));
+    Camera_SetNear(&camera->camera, arg1);
 }

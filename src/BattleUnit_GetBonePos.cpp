@@ -1,6 +1,6 @@
 extern "C" {
 #include "game/types.h"
-struct BattleUnit;
+#include "game/battle_unit_funcs.h"
 
 extern void BattleUnit_GetEffectMatrix(Mat4 *m, void *a);
 

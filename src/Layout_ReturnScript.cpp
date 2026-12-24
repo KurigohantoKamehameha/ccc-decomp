@@ -1,4 +1,5 @@
 #include "game/layout_funcs.h"
+#include "game/layout_res_funcs.h"
 
 extern "C" void Layout_ReturnScript(Layout *layout, int id)
 {

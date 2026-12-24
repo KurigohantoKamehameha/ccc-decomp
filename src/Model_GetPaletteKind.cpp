@@ -1,4 +1,6 @@
 #include "game/model.h"
+#include "game/model_funcs.h"
+#include "game/palette_funcs.h"
 
 struct E24 {
     int a, b, c;
@@ -6,14 +8,11 @@ struct E24 {
     int d, e;
 };
 
-extern "C" E24 *Model_GetTextureAt(Model *, int);
-extern "C" int Palette_GetKind(void *);
-
-extern "C" int Model_GetPaletteKind(Model *o, int i)
+int Model_GetPaletteKind(Model *o, int i)
 {
     int r = -1;
-    E24 *e = Model_GetTextureAt(o, i);
+    E24 *e = (E24 *)Model_GetTextureAt(o, i);
     if (e)
-        r = Palette_GetKind(e->palette);
+        r = Palette_GetKind((Palette *)e->palette);
     return r;
 }

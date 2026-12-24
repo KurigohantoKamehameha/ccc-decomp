@@ -1,7 +1,8 @@
 #include "game/model.h"
 #include "game/model_data.h"
+#include "game/model_funcs.h"
 
-extern "C" int Model_GetBoneId(Model *o, int i)
+int Model_GetBoneId(Model *o, int i)
 {
     ModelData *s = ((ModelData *)o->data);
     if (!s)

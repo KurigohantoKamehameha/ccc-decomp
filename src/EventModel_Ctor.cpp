@@ -1,9 +1,10 @@
 #include "game/funcs.h"
+#include "game/event_model_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 extern int g_RootTask;
 extern int EventModel_vtable;
-unsigned int *memset(unsigned int *param_1, unsigned char param_2, unsigned int param_3);
 
 int EventModel_Ctor(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5)
 {

@@ -1,14 +1,10 @@
-#include "game/funcs.h"
 #include "game/event_res.h"
+#include "game/event_res_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/pak_funcs.h"
 
 extern "C" {
 extern char D_089BD6F8[1];
-void *memset(void *, int, unsigned int);
-void *memcpy(void *, const void *, unsigned int);
-unsigned int strlen(const char *);
-int strcmp(const char *, const char *);
-int sprintf(char *, const char *, ...);
-void EventRes_SetName(void *owner, EventFile *entry, const char *name, unsigned char type, int value);
 
 void EventRes_RequestPak(EventRes *eventRes, const char *name, int value, unsigned char type, unsigned char load)
 {

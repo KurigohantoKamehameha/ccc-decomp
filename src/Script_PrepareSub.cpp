@@ -1,8 +1,8 @@
 #include "game/script.h"
+#include "game/libc_funcs.h"
+#include "game/script_funcs.h"
 
-extern "C" int memset(void *, int, int);
-
-extern "C" void Script_PrepareSub(Script *s, int offset)
+void Script_PrepareSub(Script *s, int offset)
 {
     s->pc = (int *)(s->base + offset);
     memset(s->regs, 0, 0x28);

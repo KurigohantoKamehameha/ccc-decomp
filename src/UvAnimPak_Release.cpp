@@ -1,4 +1,7 @@
 #include "game/uv_anim_pak.h"
+#include "game/uv_anim_pak_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/file_funcs.h"
 
 extern "C" {
 struct El {
@@ -9,8 +12,6 @@ struct El {
 
 extern char UvAnimData_Dtor[], CharaModelPak_ArrayDelete[];
 void func_08988788(void *, int, int, void *, void *, int);
-void File_Free(void *);
-void Mem_Free(void *);
 
 void UvAnimPak_Release(UvAnimPak *uvAnimPak)
 {

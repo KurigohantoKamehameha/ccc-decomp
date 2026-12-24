@@ -1,18 +1,12 @@
 #include "game/actor_funcs.h"
 #include "game/field_obj.h"
 #include "game/light_box.h"
-
-extern "C" {
-int Field_IsActive(void);
-LightBoxList *BgField_GetLightBox(void);
-void Vfpu_Mat4Identity(Mat44A *);
-void sceVfpuMatrix4RotY(Mat44A *, Mat44A *, float);
-void Vfpu_Mat4Translate(Mat44A *, Mat44A *, Vec3A *);
-int Box_ContainsPoint(Vec3A *, Vec3A *, Vec3A *, Mat44A *);
-int Event_IsActive(void);
-FieldObj *FieldObj_FindNearest(Vec3A *, int, int, float *);
-int BgField_GetBaseAmbient(void);
-}
+#include "game/bg_field_funcs.h"
+#include "game/box_funcs.h"
+#include "game/event_funcs.h"
+#include "game/field_funcs.h"
+#include "game/field_obj_funcs.h"
+#include "game/vfpu_funcs.h"
 
 inline void SetColor(Actor *actor, int color)
 {
@@ -41,7 +35,7 @@ void Actor_UpdateLightTint(Actor *actor)
     float dist;
     int color = actor->model.color, boxColor = color;
     if (BgField_GetLightBox()) {
-        LightBoxList *list = BgField_GetLightBox();
+        LightBoxList *list = (LightBoxList *)BgField_GetLightBox();
         int count = list->count;
         if (count > 0) {
             Actor_GetPos(actor, &pos);
@@ -52,7 +46,7 @@ void Actor_UpdateLightTint(Actor *actor)
                     Vfpu_Mat4Identity(&matrix);
                     sceVfpuMatrix4RotY(&matrix, &matrix, box->yaw);
                     Vfpu_Mat4Translate(&matrix, &matrix, &box->position);
-                    if (Box_ContainsPoint(&pos, &box->lo, &box->hi, &matrix)) {
+                    if (Box_ContainsPoint((Vec3 *)&pos, (Vec3 *)&box->lo, (Vec3 *)&box->hi, &matrix)) {
                         boxColor = box->color;
                         inBox = true;
                     }
@@ -76,7 +70,7 @@ void Actor_UpdateLightTint(Actor *actor)
     } else {
         ActorColor mixed;
         int usable = 1;
-        FieldObj *obj = FieldObj_FindNearest((Vec3A *)&actor->position, 0x40001000, 0x10000, &dist);
+        FieldObj *obj = FieldObj_FindNearest((Vec3WA *)((Vec3A *)&actor->position), 0x40001000, 0x10000, &dist);
         if (obj) {
             int flags = obj->flags;
             if ((flags & 0x1000) && (flags & 0x20))

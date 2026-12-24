@@ -1,11 +1,10 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/shadow.h"
+#include "game/camera_funcs.h"
+#include "game/edram_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/shadow_funcs.h"
 
 extern "C" {
-extern void Edram_Delete(void *);
-extern void Camera_Dtor(void *, int);
-
 void Shadow_Delete(Shadow *o)
 {
     if (o->texture) {

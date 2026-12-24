@@ -1,8 +1,9 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/vec.h"
 #include "game/bg_field.h"
 #include "game/actor_funcs.h"
+#include "game/bg_field_funcs.h"
+#include "game/chara_res_funcs.h"
+#include "game/field_funcs.h"
 
 struct V {
     float x, y, z;
@@ -28,10 +29,8 @@ struct G {
 };
 
 extern "C" G *g_Camera;
-extern "C" int BgField_IsDrawStep(void);
-extern "C" void BgField_DrawOpaquePartList(BgField *, V *);
 
-extern "C" void BgField_DrawOpaquePass(BgField *bgField)
+void BgField_DrawOpaquePass(BgField *bgField)
 {
     if (!CharaRes_AllReady())
         return;

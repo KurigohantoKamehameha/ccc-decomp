@@ -1,8 +1,7 @@
 #include "game/unit_events.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" void BattleUnit_ChangeField(BattleUnit *, int, int);
-
-extern "C" int BattleUnit_RunFieldEvents(BattleUnit *unit)
+int BattleUnit_RunFieldEvents(BattleUnit *unit)
 {
     if (unit->events1218.size()) {
         List<UnitEvent1218>::iterator it;

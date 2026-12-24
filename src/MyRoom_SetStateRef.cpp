@@ -1,6 +1,7 @@
 #include "game/screen_state.h"
+#include "game/my_room_funcs.h"
 
-extern "C" void MyRoom_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force)
+void MyRoom_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force)
 {
     bool eq = screenStateRef->current == *((const ScreenStateFunc *)methodPtr);
     bool ch = !eq;

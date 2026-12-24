@@ -1,4 +1,6 @@
 #include "game/effect_list.h"
+#include "game/effect_funcs.h"
+#include "game/effect_list_funcs.h"
 
 extern "C" {
 struct E {
@@ -12,8 +14,6 @@ struct E {
     char q[0x170 - 0x92];
 };
 
-void Effect_Draw(struct E *);
-
 void EffectList_DrawOverlay(EffectList *effectList)
 {
     int i;
@@ -23,7 +23,7 @@ void EffectList_DrawOverlay(EffectList *effectList)
         struct E *e = &((struct E *)effectList->effects)[i];
         int ok = e ? (e->a && e->b && e->c) : 0;
         if (ok && e->off == 1)
-            Effect_Draw(e);
+            Effect_Draw((Effect *)e);
     }
 }
 }

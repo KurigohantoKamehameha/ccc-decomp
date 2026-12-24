@@ -1,14 +1,13 @@
-extern "C" int GameOver_IsDone();
-extern "C" int GameFlow_Get();
-extern "C" int GameFlow_RequestNext(int);
+#include "game/game_flow_funcs.h"
+#include "game/game_over_funcs.h"
 
-extern "C" void GameOver_Update(void)
+void GameOver_Update(void)
 {
     int r0 = GameOver_IsDone();
     if (r0 == 0) {
         return;
     }
-    int r1 = GameFlow_Get();
-    GameFlow_RequestNext(r1);
+    int r1 = (int)GameFlow_Get();
+    GameFlow_RequestNext((GameFlow *)r1);
     return;
 }

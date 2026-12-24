@@ -1,4 +1,5 @@
 #include "game/save.h"
+#include "game/sg_entry_funcs.h"
 
 extern "C" {
 int SgEntry_GetNameImage(int id)

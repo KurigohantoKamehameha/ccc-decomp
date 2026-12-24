@@ -1,8 +1,11 @@
 #include "game/battle.h"
 #include "game/battle_hud.h"
 #include "game/rng.h"
+#include "game/sound_funcs.h"
+#include "game/pad_funcs.h"
+#include "game/battle_cmd_funcs.h"
+#include "game/battle_funcs.h"
 extern "C" {
-
 struct LocalPad {
     char p0[0x44];
     int pressed7;
@@ -15,24 +18,11 @@ struct LocalPad {
 extern LocalPad g_Pad;
 extern void *g_Sound;
 extern int g_RollCmdActions[1];
-int Battle_IsCmdRolling(Battle *);
-int Battle_StepCmdRollTimer(Battle *);
-int BattleCmd_IsBreak(int);
-int BattleCmd_IsAttack(int);
-int BattleCmd_IsGuard(int);
-int BattleCmd_IsNone(int);
-int BattleCmd_IsHougu(int);
-void Battle_SetCmdRolling(Battle *, void *);
-void Battle_StartCmdRollTimer(Battle *, int);
-void BattleCmd_ChangeByInput(int *, BattleHud *);
 void BattleHud_OpenSupport(BattleHud *, int);
-void Pad_Clear(LocalPad *);
-int Battle_GetCmdMpCost(Battle *, int, int);
-void Sound_PlaySeIndex(void *, int, bool, void *, int, int);
 
 inline void Play(int id, bool ch)
 {
-    Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, 0x7F, 0x40);
 }
 
 inline void AddMp(Battle *b, int i, int d)
@@ -86,7 +76,7 @@ int Battle_RollFoeCmd(Battle *battle, int side, int *act, int idx)
     } else {
         BattleCmd_ChangeByInput(&battle->side[side].pickedCmd, ((BattleHud *)battle->hud));
         if (Trig(g_Pad.pressed7)) {
-            Battle_SetCmdRolling(battle, (void *)1);
+            Battle_SetCmdRolling(battle, (unsigned char)((void *)1));
             Battle_StartCmdRollTimer(battle, 2);
             back = 1;
         } else if (Trig(g_Pad.pressed9)) {
@@ -114,7 +104,7 @@ int Battle_RollFoeCmd(Battle *battle, int side, int *act, int idx)
                 BattleHud_OpenSupport(((BattleHud *)battle->hud), v != 0);
             }
             battle->side[side].pickedCmd = 0;
-            Pad_Clear(&g_Pad);
+            Pad_Clear((PadRepeat *)&g_Pad);
             Play(0, true);
         }
     }

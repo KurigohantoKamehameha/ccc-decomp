@@ -1,6 +1,8 @@
+#include "game/field_effect_funcs.h"
+
 extern "C" int EffectSlots_DeleteFirstByActor(int, int);
 
-extern "C" void FieldEffect_DeleteFirstByActor(int a, int b)
+void FieldEffect_DeleteFirstByActor(int a, int b)
 {
     EffectSlots_DeleteFirstByActor(a, b);
 }

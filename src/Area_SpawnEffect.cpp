@@ -1,6 +1,7 @@
-extern "C" void FieldEffect_Spawn(int);
+#include "game/area_funcs.h"
+#include "game/field_effect_funcs.h"
 
-extern "C" void Area_SpawnEffect(int a)
+void Area_SpawnEffect(int a)
 {
     switch (a) {
     case 2:

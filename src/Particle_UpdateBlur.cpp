@@ -1,7 +1,6 @@
-struct Emitter;
-extern "C" void Particle_UpdateBlurStub(int);
+#include "game/particle_funcs.h"
 
-extern "C" void Particle_UpdateBlur(void *o, Emitter *emitter)
+void Particle_UpdateBlur(void *o, Emitter *emitter)
 {
     Particle_UpdateBlurStub((int)emitter);
 }

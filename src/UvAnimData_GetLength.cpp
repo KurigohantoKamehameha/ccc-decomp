@@ -1,7 +1,8 @@
 #include "game/uv_anim_data.h"
 #include "game/anim_timing.h"
+#include "game/uv_anim_data_funcs.h"
 
-extern "C" float UvAnimData_GetLength(UvAnimData *uvAnimData)
+float UvAnimData_GetLength(UvAnimData *uvAnimData)
 {
     AnimTiming *k = ((AnimTiming *)uvAnimData->data);
     if (!k)

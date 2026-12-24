@@ -1,4 +1,6 @@
-#include "game/funcs.h"
+#include "game/heap_funcs.h"
+#include "game/movie_flags_funcs.h"
+#include "game/movie_sync_funcs.h"
 
 struct Sync {
     int flag;
@@ -11,16 +13,15 @@ template <class T> struct R {
     R(T *q) : p(q) {}
 };
 
-extern "C" void MovieFlags_Release(void *p);
 extern "C" int sceKernelDeleteEventFlag(int id);
 
-extern "C" int MovieSync_Release(Sync *s)
+int MovieSync_Release(Sync *s)
 {
     int r = 0;
     void *buf = s->buf;
     if (buf != 0) {
         R<Sync> h(s);
-        MovieFlags_Release(buf);
+        MovieFlags_Release((MovieFlags *)buf);
         Heap_FreeOrFail(Heap_Get(3), h.p->buf);
         s = h.p;
         s->buf = 0;

@@ -1,8 +1,9 @@
 #include "game/screen_state.h"
+#include "game/info_mat_pop_state_funcs.h"
 
 extern "C" MethodPtr D_089B71F0;
 
-extern "C" ScreenState *InfoMatPopState_Ctor(ScreenState *screenState)
+ScreenState *InfoMatPopState_Ctor(ScreenState *screenState)
 {
     screenState->current = D_089B71F0;
     screenState->previous = D_089B71F0;

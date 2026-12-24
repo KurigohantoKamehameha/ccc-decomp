@@ -1,6 +1,8 @@
 #define BATTLE_UNIT_ARRAY
 #include "game/battle.h"
 #include "game/actor_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
 
 struct __attribute__((aligned(16))) V {
     float x, y, z;
@@ -29,7 +31,7 @@ inline void Copy(V &o, const V &r)
     o.z = r.z;
 }
 
-extern "C" int BattleUnit_GetTurnTargetPos(BattleUnit *unit, int k, void *o)
+int BattleUnit_GetTurnTargetPos(BattleUnit *unit, int k, void *o)
 {
     V *pa;
     int r = 0;

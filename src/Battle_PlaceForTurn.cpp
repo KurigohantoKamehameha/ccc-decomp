@@ -1,12 +1,9 @@
 #include "game/battle_movement.h"
 #include "game/actor_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
 
 extern "C" {
-void BattleUnit_SetState(BattleUnit *, int, int);
-void Battle_GetBasePositions(Battle *, int, UnitPosition *, UnitPosition *);
-void BattleUnit_Update(BattleUnit *);
-void BattleUnit_SetTurnTarget(BattleUnit *, int, int);
-
 static inline int HasUnit(BattleUnit **units, int i)
 {
     if (i < 0 || i >= 4)
@@ -19,7 +16,7 @@ void Battle_PlaceForTurn(Battle *battle)
     BattleUnit **units = battle->units;
     BattleUnit *first = units[0];
     if (first) {
-        BattleUnit_SetState(first, 0, 0);
+        BattleUnit_SetState((BattleUnitView *)first, 0, 0);
         BattleUnit_Show(first, 1, 3, 0);
         BattleUnit_Show(first, 0, 4, 0);
         first->speed = 2.0f;

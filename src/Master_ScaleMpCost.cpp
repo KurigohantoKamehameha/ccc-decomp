@@ -1,8 +1,7 @@
 extern "C" {
 #include "game/actor.h"
-
-int Chara_GetKind(Actor *);
-void Master_GetEquipMpEffects(Actor *, int *, int *, int);
+#include "game/chara_funcs.h"
+#include "game/master_funcs.h"
 
 int Master_ScaleMpCost(int value, Actor *actor)
 {

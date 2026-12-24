@@ -1,11 +1,10 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/vec.h"
 #include "game/effect_view.h"
+#include "game/effect_context_funcs.h"
+#include "game/vfpu_funcs.h"
 extern "C" EffectView g_EffectContext;
-extern "C" float Vfpu_Vec3Dot(Vec3 *, Vec3 *);
 
-extern "C" bool EffectContext_IsOutsideView(float x, float y, float z, float r)
+bool EffectContext_IsOutsideView(float x, float y, float z, float r)
 {
     Vec3 p;
     Vec3 n;

@@ -1,8 +1,7 @@
 #include "game/emitter.h"
+#include "game/emitter_pool_funcs.h"
 
-extern "C" int EmitterPool_FreeIndex(int);
-
-extern "C" void EmitterPool_FreeEmitter(Emitter *p0)
+void EmitterPool_FreeEmitter(Emitter *p0)
 {
     EmitterPool_FreeIndex(p0->id);
 }

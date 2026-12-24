@@ -1,17 +1,11 @@
+#include "game/gfx_cmd_funcs.h"
+#include "game/gfx_funcs.h"
+#include "game/psp_funcs.h"
+
 extern "C" {
 extern int g_CurrentBlend;
 extern int g_CurrentTextureId;
 extern int g_CurrentTexture;
-int Gfx_BindTexture(...);
-int sceGuDisable(...);
-int sceGuShadeModel(...);
-int sceGuBlendFunc(...);
-int sceGuDepthMask(...);
-int sceGuSetStatus(...);
-int sceGuEnable(...);
-int sceGuTexFilter(...);
-int sceGuTexFunc(...);
-int sceGuTexWrap(...);
 
 void GfxCmd_BeginState(void)
 {

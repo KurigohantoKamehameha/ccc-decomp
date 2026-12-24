@@ -1,4 +1,5 @@
 #include "game/battle_prop.h"
+#include "game/battle_prop_funcs.h"
 
 extern "C" {
 void Model_PlayMotion(float, void *, int, int, int, int);

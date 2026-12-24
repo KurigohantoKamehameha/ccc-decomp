@@ -1,4 +1,5 @@
 #include "game/msg_dialog.h"
+#include "game/msg_dialog_funcs.h"
 
 extern "C" {
 int sceUtilityMsgDialogGetStatus(void);

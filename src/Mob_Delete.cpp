@@ -1,6 +1,5 @@
-#include "game/funcs.h"
 #include "game/mob.h"
-extern "C" void Mem_FreeHeap3(void *);
+#include "game/mem_funcs.h"
 
 extern "C" void Mob_Delete(Mob *o)
 {

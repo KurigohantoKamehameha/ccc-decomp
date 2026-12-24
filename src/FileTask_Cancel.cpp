@@ -1,8 +1,7 @@
 #include "game/file_task.h"
+#include "game/file_task_funcs.h"
 
-extern "C" void FileTask_Remove(FileTask *);
-
-extern "C" int FileTask_Cancel(FileTask *fileTask)
+int FileTask_Cancel(FileTask *fileTask)
 {
     if (fileTask) {
         if (fileTask->state != 0x32 && fileTask->state != 0x33) {

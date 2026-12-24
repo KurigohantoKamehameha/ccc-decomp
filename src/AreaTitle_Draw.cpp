@@ -1,8 +1,9 @@
 #include "game/layout.h"
 #include "game/area_title.h"
-extern "C" void Layout_Draw(Layout *);
+#include "game/area_title_funcs.h"
+#include "game/layout_funcs.h"
 
-extern "C" void AreaTitle_Draw(AreaTitle *areaTitle)
+void AreaTitle_Draw(AreaTitle *areaTitle)
 {
     Layout_Draw(&areaTitle->layout);
 }

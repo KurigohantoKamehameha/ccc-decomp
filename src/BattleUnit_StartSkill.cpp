@@ -2,7 +2,9 @@
 
 extern "C" {
 #include "game/battle.h"
-void BattleUnit_PlayVoice(BattleUnit *, int, int);
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/skill_data_funcs.h"
 
 void BattleUnit_StartSkill(BattleUnit *unit, int id, SkillParams params)
 {

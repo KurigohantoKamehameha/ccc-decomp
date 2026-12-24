@@ -1,6 +1,6 @@
-extern "C" {
-void Sound_StopNote(int, int);
+#include "game/sound_funcs.h"
 
+extern "C" {
 void Sound_ReleaseSe(int unused, int id, int fade)
 {
     if (id)

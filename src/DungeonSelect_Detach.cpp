@@ -1,8 +1,9 @@
 #include "game/dungeon_select.h"
+#include "game/dungeon_select_funcs.h"
 
 extern "C" DungeonSelect *g_DungeonSelect;
 
-extern "C" void DungeonSelect_Detach(void)
+void DungeonSelect_Detach(void)
 {
     if (g_DungeonSelect) {
         g_DungeonSelect->done = 1;

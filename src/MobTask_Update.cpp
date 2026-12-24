@@ -3,17 +3,11 @@
 #include "game/mob_layout.h"
 #include "game/mob.h"
 #include "game/mob_part.h"
-extern "C" {
-void *memcpy(void *, const void *, unsigned);
-void *memset(void *, int, unsigned);
-void Vfpu_Mat4Identity(Mat4A *);
-void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *);
-void Vfpu_Mat4Translate(Mat4A *, Mat4A *, Vec4A *);
-void sceVfpuMatrix4RotX(Mat4A *, Mat4A *, float);
-void sceVfpuMatrix4RotY(Mat4A *, Mat4A *, float);
-void sceVfpuMatrix4RotZ(Mat4A *, Mat4A *, float);
-}
-
+#include "game/libc_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/mob_task_funcs.h"
+#include "game/render_task_funcs.h"
+#include "game/vfpu_funcs.h"
 struct Cam {
     float scale;
     char p4[0xC];
@@ -23,8 +17,6 @@ struct Cam {
 extern "C" {
 extern Cam *g_LayoutCamera;
 extern Mat4A g_LayoutCameraMatrix;
-void Mob_Update(void *);
-void RenderTask_BuildMatrix(MobLayout *, int, RenderTask *, Mat4A *);
 }
 
 inline Vec2A Sub2(const Vec2A &a, const Cam *b)
@@ -35,7 +27,7 @@ inline Vec2A Sub2(const Vec2A &a, const Cam *b)
     return r;
 }
 
-extern "C" int MobTask_Update(MobLayout *mobLayout, MobPart *mobPart)
+int MobTask_Update(MobLayout *mobLayout, MobPart *mobPart)
 {
     MobLayout *s = ((MobLayout *)mobPart->images);
     if (mobPart->frame == -1)
@@ -56,7 +48,7 @@ extern "C" int MobTask_Update(MobLayout *mobLayout, MobPart *mobPart)
             if (g_LayoutCamera->scale != 1.0f)
                 Vfpu_Mat4Mul(&b, &g_LayoutCameraMatrix, &b);
         }
-        Mob_Update(mob);
+        Mob_Update((Mob *)mob);
         memcpy(&a, mob + 0x40, 0x40);
         Vfpu_Mat4Mul(&a, &b, &a);
     } else {

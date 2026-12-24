@@ -1,6 +1,6 @@
-extern "C" int ParticlePool_GetMatrix(int);
+#include "game/particle_pool_funcs.h"
 
-extern "C" int ParticlePool_GetMatrixOrNull(int p0)
+int ParticlePool_GetMatrixOrNull(int p0)
 {
     int ret;
     int r0 = ParticlePool_GetMatrix(((p0 << 16) >> 16));

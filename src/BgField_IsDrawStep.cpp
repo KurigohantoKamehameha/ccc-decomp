@@ -1,6 +1,7 @@
-extern "C" int Game_IsCatchUpStep();
+#include "game/bg_field_funcs.h"
+#include "game/game_funcs.h"
 
-extern "C" int BgField_IsDrawStep(void)
+int BgField_IsDrawStep(void)
 {
     if (!Game_IsCatchUpStep())
         return 1;

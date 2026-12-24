@@ -1,3 +1,5 @@
+#include "game/resident_data_funcs.h"
+
 struct P2 {
     int a;
     int b;
@@ -5,7 +7,7 @@ struct P2 {
 extern "C" struct P2 g_ResidentEffects;
 extern "C" struct P2 g_ResidentSoundBanks;
 
-extern "C" void ResidentData_InitGlobal(void)
+void ResidentData_InitGlobal(void)
 {
     g_ResidentEffects.a = 0;
     g_ResidentEffects.b = 0;

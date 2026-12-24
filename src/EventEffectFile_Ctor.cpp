@@ -1,6 +1,7 @@
 #include "game/event_file.h"
+#include "game/event_effect_file_funcs.h"
 
-extern "C" EventEffectFile *EventEffectFile_Ctor(EventEffectFile *eventEffectFile)
+EventEffectFile *EventEffectFile_Ctor(EventEffectFile *eventEffectFile)
 {
     eventEffectFile->pak = -1;
     eventEffectFile->data = 0;

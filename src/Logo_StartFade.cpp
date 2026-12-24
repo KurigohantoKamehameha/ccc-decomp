@@ -1,6 +1,7 @@
 #include "game/logo.h"
+#include "game/logo_funcs.h"
 
-extern "C" void Logo_StartFade(Logo *logo, int p1, int p2, int p3)
+void Logo_StartFade(Logo *logo, int p1, int p2, int p3)
 {
     logo->fadeFrom = p1;
     logo->fadeTo = p2;

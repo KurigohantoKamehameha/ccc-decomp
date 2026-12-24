@@ -1,6 +1,7 @@
 #include "game/layout_funcs.h"
+#include "game/layout_script_funcs.h"
 
-extern "C" MobPart *LayoutScript_GetPart(Script *script, int part)
+MobPart *LayoutScript_GetPart(Script *script, int part)
 {
     int count = LayoutScript_GetPartCount(script);
     if (count <= 0)

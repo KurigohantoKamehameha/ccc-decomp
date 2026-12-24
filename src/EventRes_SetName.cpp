@@ -1,8 +1,8 @@
 #include "game/event_file.h"
+#include "game/event_res_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
-void *memset(void *, int, unsigned int);
-int sprintf(char *, const char *, ...);
 extern char D_089BD720[1];
 
 void EventRes_SetName(void *owner, EventFile *entry, const char *name, unsigned char type, int value)

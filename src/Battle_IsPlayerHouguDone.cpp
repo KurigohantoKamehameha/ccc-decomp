@@ -1,8 +1,9 @@
 #include "game/battle.h"
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
 
 extern "C" {
 extern unsigned char g_PlayerHouguStarted;
-int BattleUnit_IsActionDone(BattleUnit *);
 
 int Battle_IsPlayerHouguDone(Battle *battle)
 {

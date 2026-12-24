@@ -2,6 +2,12 @@
 #include "game/model.h"
 #include "game/dungeon_map.h"
 #include "game/vec.h"
+#include "game/mem_funcs.h"
+#include "game/path_funcs.h"
+#include "game/part_collision_funcs.h"
+#include "game/model_funcs.h"
+#include "game/bg_field_funcs.h"
+#include "game/libc_funcs.h"
 
 struct Obj {
     Model *model;
@@ -12,21 +18,11 @@ struct Obj {
 extern "C" {
 extern const char D_08A2018C[], D_08A20194[], D_08A201A8[], D_08A201B0[], D_08A201C0[], D_08A201C8[], D_08A201D8[];
 int DesignData_GetModelCount(void *);
-void *Mem_NewArray(unsigned);
 char *DesignData_GetModel(void *, int);
 int DesignData_GetModelInstances(void *, int);
 short DesignData_GetModelFlags(void *, int);
-void Path_StripExt(const char *, char *);
-int sprintf(char *, const char *, ...);
-char *strstr(const char *, const char *);
 Obj *FieldModel_New(char *, int, short, unsigned, float);
-void Model_EnableClip(Model *);
-char *strcpy(char *, const char *);
-int atoi(const char *);
 void *__vec_new(int, int, int, void (*)(void));
-void PartCollision_Ctor(void);
-void BgField_InitParts(BgField *);
-void BgField_UpdatePartFades(BgField *, Vec3WA *, float);
 }
 
 inline void Setup(Model *m, int v)
@@ -35,7 +31,7 @@ inline void Setup(Model *m, int v)
     m->flags |= 0x40;
 }
 
-extern "C" void BgField_LoadParts(BgField *bgField, const char *dir, int arg2)
+void BgField_LoadParts(BgField *bgField, const char *dir, int arg2)
 {
     if (!((DungeonMap *)bgField->map))
         return;
@@ -120,7 +116,7 @@ extern "C" void BgField_LoadParts(BgField *bgField, const char *dir, int arg2)
         }
     }
     if (bgField->modelCount)
-        bgField->partCollisions = (int)(__vec_new(0, bgField->modelCount, 12, PartCollision_Ctor));
+        bgField->partCollisions = (int)(__vec_new(0, bgField->modelCount, 12, (void (*)())PartCollision_Ctor));
     ((DungeonMap *)bgField->map)->grid = bgField->collision;
     BgField_InitParts(bgField);
     Vec3WA pos;

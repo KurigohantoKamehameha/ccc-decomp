@@ -1,4 +1,7 @@
 #include "game/item_param.h"
+#include "game/chara_id_funcs.h"
+#include "game/equip_funcs.h"
+#include "game/master_param_funcs.h"
 
 struct Param {
     short f0, a, b, c, f8, d, e, f, g, result;
@@ -9,10 +12,7 @@ struct State {
     int id;
 };
 
-extern "C" int CharaId_Kind(int);
-extern "C" EquipParam *Equip_Find(int, int);
-
-extern "C" void MasterParam_CalcMaxMp(State *s, int arg1)
+void MasterParam_CalcMaxMp(State *s, int arg1)
 {
     State unused;
     State *pu = &unused;

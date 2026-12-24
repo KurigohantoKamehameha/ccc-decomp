@@ -1,9 +1,11 @@
-extern "C" void *g_BattleEffectLoader;
-extern "C" int BattleEffectLoader_GetFieldId(void *);
+#include "game/battle_effect_funcs.h"
+#include "game/battle_effect_loader_funcs.h"
 
-extern "C" int BattleEffect_GetFieldId(void)
+extern "C" void *g_BattleEffectLoader;
+
+int BattleEffect_GetFieldId(void)
 {
     if (g_BattleEffectLoader)
-        return BattleEffectLoader_GetFieldId(g_BattleEffectLoader);
+        return BattleEffectLoader_GetFieldId((int)g_BattleEffectLoader);
     return -1;
 }

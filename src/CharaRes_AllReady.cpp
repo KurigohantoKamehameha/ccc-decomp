@@ -1,4 +1,5 @@
 #include "game/chara_pack_entry.h"
+#include "game/chara_res_funcs.h"
 
 extern "C" {
 int CharaRes_AllReady(void)

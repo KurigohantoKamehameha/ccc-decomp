@@ -1,4 +1,5 @@
 #include "game/stl.h"
+#include "game/task_funcs.h"
 struct S;
 
 struct E8 {
@@ -28,8 +29,6 @@ struct S {
     E8 e[2];
 };
 
-extern "C" void Task_UpdatePriorityMask(S *, int, unsigned char);
-
 extern "C" void Task_AddChild(S *s, T *backlog)
 {
     int i, j;
@@ -41,7 +40,7 @@ extern "C" void Task_AddChild(S *s, T *backlog)
         backlog->e[i].a = s->e[i].a;
         for (j = 0; j < 8; j++) {
             s->flags[j].b = s->flags[j].b | (j == backlog->e[i].a);
-            Task_UpdatePriorityMask(s, j, s->flags[j].b);
+            Task_UpdatePriorityMask((Node *)s, j, s->flags[j].b);
         }
     }
 }

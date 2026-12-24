@@ -1,6 +1,7 @@
 #include "game/skill_set.h"
 extern "C" {
 #include "game/funcs.h"
+#include "game/servant_skill_funcs.h"
 }
 
 struct SkillEntry {
@@ -17,7 +18,7 @@ struct SkillTable {
 extern "C" SkillTable *g_ServantSkillTables[26];
 extern "C" int SkillEntry_GetIfUnlocked(const SkillEntry *, int, unsigned char);
 
-extern "C" int ServantSkill_Get(int character, int set, int group, int index, unsigned char unlock)
+int ServantSkill_Get(int character, int set, int group, int index, unsigned char unlock)
 {
     int result = -1;
     int row = set - 40;

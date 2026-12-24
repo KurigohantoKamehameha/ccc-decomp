@@ -1,12 +1,10 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/vec.h"
 #include "game/layout.h"
+#include "game/layout_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/main_menu_funcs.h"
 
 extern "C" {
-extern int rand(void);
-extern void Layout_Update(Layout *);
-
 void MainMenu_UpdateWidgets(Layout *widgets)
 {
     Vec2A position;

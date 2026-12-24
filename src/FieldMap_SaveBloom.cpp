@@ -1,7 +1,8 @@
 #include "game/save.h"
 #include "game/field_map.h"
+#include "game/field_map_funcs.h"
 
-extern "C" void FieldMap_SaveBloom(FieldMap *map)
+void FieldMap_SaveBloom(FieldMap *map)
 {
     map->bloom[0] = g_GameState.screenParams[0];
     map->bloom[1] = g_GameState.screenParams[1];

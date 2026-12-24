@@ -2,17 +2,11 @@
 #include "game/area_shape.h"
 #include "game/design_parts.h"
 #include "game/effect.h"
+#include "game/area_shape_funcs.h"
+#include "game/look_at_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
-void Vfpu_Vec3Add(Vec3WA *, const void *, const void *);
-AreaShape *AreaShape_FindByActor(Actor *);
-void LookAt_Unhold(ActorMotion *);
-void LookAt_Hold(ActorMotion *);
-void LookAt_SyncToPose(ActorMotion *);
-void LookAt_SetTurning(ActorMotion *);
-void LookAt_ClearTurning(ActorMotion *);
-void LookAt_Update(ActorMotion *, Vec3WA *, Vec3W *, float);
-
 inline void AddTo(Vec3WA &p, const Vec3W &b)
 {
     Vec3WA t;
@@ -75,7 +69,7 @@ void Actor_UpdateMovement(Actor *actor)
     else
         LookAt_ClearTurning(lookAt);
     Actor_GetHeadPos(actor, &head);
-    LookAt_Update(lookAt, &head, (Vec3W *)&actor->rot, height);
+    LookAt_Update(lookAt, &head, (const Vec3WA *)((Vec3W *)&actor->rot), height);
     Effect *effect = (Effect *)actor->fx;
     if (effect)
         effect->color.w = actor->model.alpha / 255.0f;

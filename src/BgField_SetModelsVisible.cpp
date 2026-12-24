@@ -1,7 +1,7 @@
 #include "game/bg_field.h"
+#include "game/bg_field_funcs.h"
 
 extern "C" {
-
 struct Unit {
     unsigned int flags;
     char pad0[0x151];

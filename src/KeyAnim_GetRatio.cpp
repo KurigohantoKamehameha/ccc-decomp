@@ -1,12 +1,11 @@
 #include "game/key_anim.h"
+#include "game/key_anim_funcs.h"
 
 extern "C" {
-struct AnimKey *KeyAnim_GetKey(void *, unsigned char, int);
-
 float KeyAnim_GetRatio(KeyAnim *keyAnim, void *p1, unsigned char p2)
 {
-    struct AnimKey *k0 = KeyAnim_GetKey(p1, p2, keyAnim->key);
-    struct AnimKey *k1 = KeyAnim_GetKey(p1, p2, keyAnim->key + 1);
+    struct AnimKey *k0 = (AnimKey *)KeyAnim_GetKey((int)p1, p2, keyAnim->key);
+    struct AnimKey *k1 = (AnimKey *)KeyAnim_GetKey((int)p1, p2, keyAnim->key + 1);
     float r = 0.0f;
     if (k1->frame != 0x4000) {
         float span = (float)(k1->frame - k0->frame);

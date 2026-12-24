@@ -1,6 +1,7 @@
-#include "game/funcs.h"
+#include "game/game_flow_funcs.h"
+#include "game/mem_funcs.h"
 
-extern "C" void GameFlow_Dtor(void *p, int flag)
+void GameFlow_Dtor(void *p, int flag)
 {
     if (p && (flag & 1))
         Mem_Free(p);

@@ -1,15 +1,17 @@
-#include "game/funcs.h"
-extern "C" {
+#include "game/config_funcs.h"
+#include "game/level_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/save_funcs.h"
+#include "game/var_funcs.h"
 
-int Level_GetNextExp(int);
-int memset(int *, int, int *);
+extern "C" {
 extern int g_Save;
 extern int D_67410;
 
 void Save_Reset(void)
 {
     int new_var;
-    memset(&g_Save, 0, &D_67410);
+    memset(&g_Save, 0, (unsigned int)&D_67410);
     Config_SetDefaults();
     *((int *)(((signed char *)(&g_Save)) + 0x7C)) = 1;
     *((int *)(((signed char *)(&g_Save)) + 0x6C)) = -1;

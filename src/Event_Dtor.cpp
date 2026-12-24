@@ -1,7 +1,8 @@
-#include "game/funcs.h"
-extern "C" int Script_Dtor(int, int);
+#include "game/event_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/script_funcs.h"
 
-extern "C" void Event_Dtor(int p0, int p1)
+void Event_Dtor(int p0, int p1)
 {
     if (p0 == 0) {
         return;

@@ -1,6 +1,7 @@
 #include "game/pad_repeat.h"
+#include "game/pad_funcs.h"
 
-extern "C" void Pad_Clear(PadRepeat *padRepeat)
+void Pad_Clear(PadRepeat *padRepeat)
 {
     int i;
     for (i = 0; i < 16; i++) {

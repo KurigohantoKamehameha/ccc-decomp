@@ -1,18 +1,17 @@
 #include "game/save.h"
 #include "game/script.h"
+#include "game/obj_file_funcs.h"
+#include "game/day_funcs.h"
+#include "game/script_funcs.h"
+#include "game/script_op_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 extern char D_08A1D950[1];
 extern char D_08A1D95C[1];
 void Pak_Request(int *path, int a, int b, int c, int d);
 int Pak_PendingCount(void);
-void ObjFile_ReleaseByFlags(int a, int b);
-int Day_GetRound(void);
-int sprintf(char *buf, const char *fmt, ...);
-void criFs_BeginGroup(char *name, int a);
-void criFs_EndGroup(void);
 void Pak_Release(int *name);
-unsigned int strlen(const char *s);
 
 int *ScriptOp_Pak(Script *s)
 {

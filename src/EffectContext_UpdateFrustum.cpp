@@ -1,6 +1,7 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/vec.h"
+#include "game/effect_camera_funcs.h"
+#include "game/effect_context_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 typedef struct __attribute__((aligned(16))) M4 {
@@ -18,17 +19,6 @@ typedef struct View {
 
 extern View g_EffectContext;
 extern float D_08A1F750;
-void EffectCamera_GetView(M4 *);
-void Vfpu_Mat4InverseRigid(M4 *, M4 *);
-void EffectCamera_GetEye(Vec3 *);
-void EffectCamera_GetTarget(Vec3 *);
-float sceVfpuScalarAtan(float);
-void sceVfpuMatrix4RotY(M4 *, M4 *, float);
-float EffectCamera_GetNear(void);
-void EffectCamera_GetVec2B0(Vec4A *);
-float EffectCamera_GetFov(void);
-float Vfpu_Tanf(float);
-void Vfpu_Vec3Set(Vec3 *, float, float, float);
 
 void EffectContext_UpdateFrustum(void)
 {
@@ -43,7 +33,7 @@ void EffectContext_UpdateFrustum(void)
     float w;
     int i;
     EffectCamera_GetView(&m);
-    Vfpu_Mat4InverseRigid(&g_EffectContext.view, &m);
+    Vfpu_Mat4InverseRigid((Mat4A *)&g_EffectContext.view, (Mat4A *)&m);
     g_EffectContext.view.r[3].x = 0.0f;
     g_EffectContext.view.r[3].y = 0.0f;
     g_EffectContext.view.r[3].z = 0.0f;
@@ -65,7 +55,7 @@ void EffectContext_UpdateFrustum(void)
     g_EffectContext.rot.r[3].w = 1.0f;
     g_EffectContext.dist = EffectCamera_GetNear();
     g_EffectContext.depth = 100.0f;
-    EffectCamera_GetVec2B0(&vp);
+    EffectCamera_GetVec2B0((Vec4 *)&vp);
     aspect = vp.z / vp.w;
     h = Vfpu_Tanf(EffectCamera_GetFov() * 1.5f * 0.5f) * 100.0f;
     w = -(h / aspect);

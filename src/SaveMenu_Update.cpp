@@ -1,10 +1,7 @@
 #include "game/save_menu.h"
+#include "game/save_menu_funcs.h"
 
 extern "C" {
-extern void SaveMenu_UpdateMain(SaveMenu *);
-extern void SaveMenu_UpdateTwoEntryMain(SaveMenu *);
-extern void SaveMenu_UpdateAutoSave(SaveMenu *);
-
 void SaveMenu_Update(SaveMenu *menu)
 {
     int m = menu->view;

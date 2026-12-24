@@ -1,8 +1,9 @@
 #include "game/emitter.h"
+#include "game/emitter_funcs.h"
+#include "game/emitter_pool_funcs.h"
 
 extern "C" {
 extern struct EmitterPool g_EmitterPool;
-void Emitter_Clear(struct Emitter *);
 
 char *EmitterPool_InitList(char *base, int n, int arg2, int arg3)
 {

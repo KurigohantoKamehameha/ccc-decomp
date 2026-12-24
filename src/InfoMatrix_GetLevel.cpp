@@ -1,8 +1,8 @@
-#include "game/funcs.h"
+#include "game/flag_funcs.h"
+#include "game/info_mat_pop_funcs.h"
+#include "game/info_matrix_funcs.h"
 
 extern "C" {
-extern int InfoMatPop_GetFlagTables(int id, int *flags, int *extra);
-
 int InfoMatrix_GetLevel(int id)
 {
     struct {
@@ -13,7 +13,7 @@ int InfoMatrix_GetLevel(int id)
     unsigned int i;
     int count;
     const int *cursor;
-    if (id >= 0 && InfoMatPop_GetFlagTables(id, &scratch.words[2], scratch.extra)) {
+    if (id >= 0 && InfoMatPop_GetFlagTables(id, (unsigned int *)&scratch.words[2], (unsigned int *)scratch.extra)) {
         count = 0;
         i = 1;
         cursor = scratch.words + 1;

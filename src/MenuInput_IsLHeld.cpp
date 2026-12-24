@@ -1,4 +1,5 @@
 #include "game/pad.h"
+#include "game/menu_input_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {

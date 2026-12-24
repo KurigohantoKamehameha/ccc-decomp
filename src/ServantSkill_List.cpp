@@ -1,6 +1,8 @@
 #include "game/skill_set.h"
+#include "game/chara_param_funcs.h"
+#include "game/servant_skill_funcs.h"
 
-extern "C" void ServantSkill_List(int *output, unsigned char mode)
+void ServantSkill_List(int *output, unsigned char mode)
 {
     int *skills = output;
     unsigned char variant = mode;

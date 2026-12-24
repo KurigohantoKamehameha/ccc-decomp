@@ -1,3 +1,5 @@
+#include "game/chara_pack_funcs.h"
+
 struct Entry {
     int used;
     void *obj;
@@ -13,15 +15,14 @@ struct Entry {
 };
 
 extern "C" Entry *g_CharaPackEntries;
-extern "C" int CharaPack_RequestByName(Entry *, const char *, int);
 
-extern "C" void CharaPack_RequestNew(const char *name, int a)
+void CharaPack_RequestNew(const char *name, int a)
 {
     for (int i = 0; i < 50; i++) {
         Entry *e = &g_CharaPackEntries[i];
         if (!e->used) {
             e->used = 1;
-            CharaPack_RequestByName(e, name, a);
+            CharaPack_RequestByName((int)e, (int)name, a);
             do {
             } while (0);
             return;

@@ -1,4 +1,5 @@
-#include "game/funcs.h"
+#include "game/chara_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 struct R {
     int a;
@@ -10,7 +11,7 @@ struct R {
 
 extern "C" void DungeonIcon_Find(struct R *, int, int, unsigned char);
 
-extern "C" void Chara_FreeDungeonIcon(int key, int alt, unsigned char c)
+void Chara_FreeDungeonIcon(int key, int alt, unsigned char c)
 {
     struct R r;
     DungeonIcon_Find(&r, key, alt, c);

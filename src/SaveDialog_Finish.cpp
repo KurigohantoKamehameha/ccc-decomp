@@ -1,9 +1,9 @@
 #include "game/save_dialog.h"
+#include "game/save_dialog_funcs.h"
 
 extern "C" {
 int sceUtilitySavedataGetStatus(void);
 int sceUtilitySavedataShutdownStart(void);
-void SaveDialog_FreeIcons(struct SaveDialog *d);
 
 void SaveDialog_Finish(SaveDialog *saveDialog)
 {

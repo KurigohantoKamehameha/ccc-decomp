@@ -1,6 +1,7 @@
 #include "game/script.h"
+#include "game/script_op_funcs.h"
 
-extern "C" int *ScriptOp_12(Script *s)
+int *ScriptOp_12(Script *s)
 {
     return s->pc;
 }

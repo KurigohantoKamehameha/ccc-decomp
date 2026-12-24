@@ -1,6 +1,7 @@
 #include "game/vec.h"
 #include "game/model.h"
 #include "game/model_data.h"
+#include "game/vfpu_funcs.h"
 
 struct __attribute__((aligned(16))) PosVec {
     float x, y, z;
@@ -14,8 +15,6 @@ struct __attribute__((aligned(16))) PosVec {
         z = c;
     }
 };
-
-extern "C" void Vfpu_Vec3Sub(void *, const void *, const void *);
 
 extern "C" Vec3 Model_GetBoneOffset(Model *o, int idx)
 {

@@ -1,5 +1,6 @@
 #include "game/model_parts.h"
 #include "game/model.h"
+#include "game/model_funcs.h"
 
 extern "C" {
 int sceKernelDcacheWritebackRange(const void *, unsigned int);

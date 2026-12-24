@@ -1,4 +1,5 @@
 #include "game/obj_file.h"
+#include "game/obj_file_funcs.h"
 
 extern "C" {
 extern ObjFileList g_ObjFileList;

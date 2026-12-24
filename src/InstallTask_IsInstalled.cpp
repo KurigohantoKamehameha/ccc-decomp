@@ -1,7 +1,8 @@
 #include "game/install_task.h"
-extern "C" void Install_IsInstalled(Install *);
+#include "game/install_funcs.h"
+#include "game/install_task_funcs.h"
 
-extern "C" void InstallTask_IsInstalled(InstallTask *installTask)
+void InstallTask_IsInstalled(InstallTask *installTask)
 {
     Install_IsInstalled(&installTask->install);
 }

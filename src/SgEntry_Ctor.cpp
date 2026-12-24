@@ -1,6 +1,7 @@
 #include "game/asset_selection.h"
+#include "game/sg_entry_funcs.h"
 
-extern "C" AssetSelection *SgEntry_Ctor(AssetSelection *selection)
+AssetSelection *SgEntry_Ctor(AssetSelection *selection)
 {
     selection->group = -1;
     selection->level = 0;

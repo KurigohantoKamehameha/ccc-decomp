@@ -1,4 +1,5 @@
 #include "game/save.h"
+#include "game/area_funcs.h"
 
 extern "C" {
 int Area_AllowsAiRules(void)

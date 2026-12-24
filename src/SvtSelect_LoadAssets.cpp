@@ -1,6 +1,9 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/svt_select.h"
+#include "game/file_ref_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/svt_select_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" {
 typedef struct AssetBuffer
@@ -17,8 +20,6 @@ extern char s_interface_svtselect_svt_select_dat[1];
 extern char s_interface_svtselect_svt_select_mob[1];
 extern char s_interface_svtselect_svt_select_txb[1];
 extern void SvtSelect_SetState(void *, char *, int);
-extern void SvtSelect_SetPhase(void *, int);
-extern int LayoutRes_CenterScripts(int);
 
 void SvtSelect_LoadAssets(SvtSelect *menu)
 {
@@ -36,14 +37,14 @@ void SvtSelect_LoadAssets(SvtSelect *menu)
                 SvtSelect_SetState(((char *)&menu->state), SvtSelect_Unload_method, 0);
                 return;
             }
-            SvtSelect_SetPhase(((char *)&menu->state), 1);
+            SvtSelect_SetPhase(&menu->state, 1);
         }
         break;
     case 1:
-        if (!FileRef_Load((int)s_interface_svtselect_msg_bin, &g_SvtSelectText.data, (int)&g_SvtSelectText.size)) {
+        if (!FileRef_Load((int)s_interface_svtselect_msg_bin, (FileRef *)&g_SvtSelectText.data, (int)&g_SvtSelectText.size)) {
             SvtSelect_SetState(((char *)&menu->state), SvtSelect_Unload_method, 0);
         } else {
-            FileRef_Set(((AssetBuffer *)&menu->text), (int)g_SvtSelectText.data, g_SvtSelectText.size);
+            FileRef_Set((PopupDialog *)((AssetBuffer *)&menu->text), (int)g_SvtSelectText.data, g_SvtSelectText.size);
             SvtSelect_SetState(((char *)&menu->state), SvtSelect_UpdateOpen_method, 0);
         }
         break;

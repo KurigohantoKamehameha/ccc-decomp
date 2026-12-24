@@ -1,8 +1,6 @@
-extern "C" {
+#include "game/tex_bank_funcs.h"
 
-int TexBank_SetSlot(...);
-int TexBank_Get(...);
-int TexBank_FindFree(...);
+extern "C" {
 int TexPack_Load(...);
 
 unsigned int TexBank_Load(char *param_1, int param_2, unsigned int param_3)
@@ -15,7 +13,7 @@ unsigned int TexBank_Load(char *param_1, int param_2, unsigned int param_3)
     new_var2 = param_3 & 0xff;
     do {
     } while (0);
-    new_var = TexBank_Get(param_2);
+    new_var = (int)TexBank_Get(param_2);
     pvVar1 = (void *)new_var;
     if (pvVar1 != ((void *)(0x0 ^ 0))) {
         return 1;

@@ -1,6 +1,7 @@
 #include "game/actor_motion.h"
+#include "game/look_turn_funcs.h"
 
-extern "C" int LookTurn_IsDone(MotionAxis *axis)
+int LookTurn_IsDone(MotionAxis *axis)
 {
     return ((axis->elapsed < axis->duration) ^ 1);
 }

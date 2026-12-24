@@ -1,11 +1,10 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
+#include "game/battle_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/unit_pattern_funcs.h"
 extern "C" {
-int Battle_CanUseHougu(int);
-int Chara_GetKind(int);
 int func_08821E40(int);
-int UnitPattern_CheckConds(BattleUnit *, int, int, int, int, int, int, int, int);
-int Battle_GetInfoRank(Battle *, int, int, int);
 }
 
 inline BattleUnit *At(BattleUnit **u, int i)
@@ -18,7 +17,7 @@ inline BattleUnit *At(BattleUnit **u, int i)
 inline int CanUse(BattleUnit *u)
 {
     int ok = 0;
-    if (Chara_GetKind(((int)u->actor)) == 1 && !func_08821E40(u->kind))
+    if (Chara_GetKind(u->actor) == 1 && !func_08821E40(u->kind))
         ok = UnitPattern_CheckConds(u, u->houguCond1, u->houguJoin1, u->houguCond2, u->houguJoin2, u->houguCond3,
             u->houguValue1, u->houguValue2, u->houguValue3);
     return ok & 0xFF;
@@ -48,7 +47,7 @@ inline int Ck(Battle *b, int i)
     return z;
 }
 
-extern "C" int Battle_CanUnitUseHougu(int index)
+int Battle_CanUnitUseHougu(int index)
 {
     Battle *b = Battle_Get();
     if (!b)

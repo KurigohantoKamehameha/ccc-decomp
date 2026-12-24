@@ -1,9 +1,8 @@
 #include "game/chara_pack_entry.h"
+#include "game/chara_pack_entry_funcs.h"
+#include "game/chara_pack_funcs.h"
 
 extern "C" {
-extern void CharaPackEntry_Ctor(CharaPackEntry *);
-extern void CharaPackEntry_Dtor(CharaPackEntry *, int);
-
 void CharaPack_ResetBySecondaryId(int id)
 {
     CharaPackEntry tmp;
@@ -13,9 +12,9 @@ void CharaPack_ResetBySecondaryId(int id)
     do {
         current = entry;
         if (current->fields.secondaryId == id && current->fields.data) {
-            CharaPackEntry_Ctor(&tmp);
+            CharaPackEntry_Ctor((CharaPackInfo *)&tmp);
             *entry = tmp;
-            CharaPackEntry_Dtor(&tmp, 2);
+            CharaPackEntry_Dtor((CharaPackInfo *)&tmp, 2);
             break;
         }
         ++i;

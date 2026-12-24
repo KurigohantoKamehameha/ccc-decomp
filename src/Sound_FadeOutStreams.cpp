@@ -1,9 +1,9 @@
 #include "game/sound.h"
+#include "game/sound_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void Sound_StopAt3(int);
 
 void Sound_FadeOutStreams(Sound *s, int frames)
 {

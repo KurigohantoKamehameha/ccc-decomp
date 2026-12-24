@@ -1,5 +1,6 @@
 #include "game/vec.h"
 #include "game/effect.h"
+#include "game/field_effect_funcs.h"
 
 extern "C" {
 typedef struct Src {
@@ -12,8 +13,6 @@ typedef struct Src {
     char pad19C[0x10];
     float alpha;
 } Src;
-
-int FieldEffect_IsVisible(void);
 
 static inline void SetWhite(Vec4 *out, const Src *s)
 {

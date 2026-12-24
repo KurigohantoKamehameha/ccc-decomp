@@ -1,6 +1,7 @@
 #include "game/my_room.h"
+#include "game/my_room_funcs.h"
 
-extern "C" int MyRoom_GetResult(MyRoom *myRoom)
+int MyRoom_GetResult(MyRoom *myRoom)
 {
     return myRoom->result;
 }

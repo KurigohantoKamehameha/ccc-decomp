@@ -1,4 +1,4 @@
-#include "game/funcs.h"
+#include "game/field_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {

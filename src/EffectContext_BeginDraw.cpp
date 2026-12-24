@@ -1,9 +1,7 @@
-struct Effect;
-extern "C" int EffectContext_SetEffect();
-extern "C" int EffectContext_UpdateWorldView();
+#include "game/effect_context_funcs.h"
 
-extern "C" void EffectContext_BeginDraw(Effect *effect)
+void EffectContext_BeginDraw(Effect *effect)
 {
-    EffectContext_SetEffect();
+    EffectContext_SetEffect((int)effect);
     EffectContext_UpdateWorldView();
 }

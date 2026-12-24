@@ -1,9 +1,9 @@
+#include "game/sg_line_funcs.h"
+
 extern "C" {
 typedef struct E {
     char d[0x40];
 } E;
-
-void SgLine_Clear(E *);
 
 void SgLines_Clear(E (*a)[2])
 {

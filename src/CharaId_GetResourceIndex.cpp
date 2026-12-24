@@ -1,3 +1,7 @@
+#include "game/chara_id_funcs.h"
+#include "game/enemy_param_funcs.h"
+#include "game/servant_param_funcs.h"
+
 extern "C" {
 typedef struct ServantParam
 {
@@ -12,11 +16,6 @@ typedef struct EnemyParam
     short resourceIndex;
     char pad46[0x12];
 } EnemyParam;
-
-extern int CharaId_Kind(int);
-extern ServantParam *ServantParam_Ctor(ServantParam *);
-extern int ServantParam_Copy(ServantParam *, int, int);
-extern int EnemyParam_Copy(EnemyParam *, int, int);
 
 int CharaId_GetResourceIndex(int id)
 {

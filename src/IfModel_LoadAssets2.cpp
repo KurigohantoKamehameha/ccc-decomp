@@ -1,5 +1,10 @@
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/if_model_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/path_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" {
 typedef struct X X;
@@ -25,11 +30,6 @@ struct O {
 extern char D_089BD6A0[1];
 extern char D_089BD6BC[1];
 extern char D_089BD6D8[1];
-void Path_GetFileName(char *, char *);
-int sprintf(char *, const char *, ...);
-void *memset(void *, int, unsigned int);
-void Mob_MoveRootParts(void *, float *);
-void Mob_SetPriority(void *, int);
 
 void IfModel_LoadAssets2(void *oArg)
 {
@@ -52,10 +52,10 @@ void IfModel_LoadAssets2(void *oArg)
     memset(path, 0, 0xFF);
     sprintf(path, D_089BD6D8, name);
     ResTable_Add(path, o->resId);
-    Mob_MoveRootParts((void *)LayoutRes_Get(o->layoutId, 1), pos);
-    Mob_SetFrame((void *)LayoutRes_Get(o->layoutId, 1), o->bank);
-    Mob_SetPriority((void *)LayoutRes_Get(o->layoutId, 1), o->priority);
-    o->mob = (X *)Mob_CreateOrFail(1, (void *)LayoutRes_Get(o->layoutId, 1), -1, 0, 0);
+    Mob_MoveRootParts((Script *)(void *)LayoutRes_Get(o->layoutId, 1), (const Vec3A *)pos);
+    Mob_SetFrame((Script *)(void *)LayoutRes_Get(o->layoutId, 1), o->bank);
+    Mob_SetPriority((Script *)(void *)LayoutRes_Get(o->layoutId, 1), o->priority);
+    o->mob = (X *)Mob_CreateOrFail(1, (Script *)(void *)LayoutRes_Get(o->layoutId, 1), -1, 0, 0);
     *o->mob->packs = 0x1C;
     if (o->mob) {
         *o->mob->packs = 0x1C;

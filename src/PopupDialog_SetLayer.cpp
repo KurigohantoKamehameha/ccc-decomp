@@ -1,4 +1,5 @@
 #include "game/popup_dialog.h"
+#include "game/popup_dialog_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {

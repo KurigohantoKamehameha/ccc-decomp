@@ -1,6 +1,7 @@
 #include "game/popup_dialog.h"
+#include "game/popup_dialog_funcs.h"
 
-extern "C" int PopupDialog_IsOpen(PopupDialog *dialog)
+int PopupDialog_IsOpen(PopupDialog *dialog)
 {
     return (dialog->state != 0);
 }

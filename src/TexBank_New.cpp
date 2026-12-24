@@ -1,11 +1,10 @@
 #include "game/tex_bank.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" char TexRef_Ctor[];
-extern "C" TexBankEntry *TexBank_FindFree(void *);
 extern "C" int __vec_new(int, int, int, void *);
-extern "C" int TexBank_SetSlot(int, int);
 
-extern "C" void *TexBank_New(int p0, int p1)
+void *TexBank_New(int p0, int p1)
 {
     int l0;
     TexBankEntry *r0 = TexBank_FindFree((&l0));

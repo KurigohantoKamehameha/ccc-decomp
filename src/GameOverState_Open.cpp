@@ -1,7 +1,7 @@
-extern "C" int GameOver_Create();
-extern "C" int GameOver_Open();
+#include "game/game_over_funcs.h"
+#include "game/game_over_state_funcs.h"
 
-extern "C" int GameOverState_Open(void)
+int GameOverState_Open(void)
 {
     int r0 = GameOver_Create();
     if (r0 == 0) {

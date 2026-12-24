@@ -1,4 +1,5 @@
 #include "game/vec_ops.h"
+#include "game/game_camera_funcs.h"
 
 struct Cam {
     char p00[0x70];
@@ -30,9 +31,6 @@ struct Cam {
 };
 
 extern "C" {
-void GameCamera_GetBattleView(Cam *, Pos3W *, Pos3W *, int);
-void GameCamera_SetBattleMode(Cam *, int);
-
 void GameCamera_UpdateBattle(Cam *cam)
 {
     Pos3W t, eye, at, n;
@@ -45,25 +43,25 @@ void GameCamera_UpdateBattle(Cam *cam)
     switch (cam->mode) {
     case 0:
         cam->aroundAngle = 90.0f;
-        GameCamera_GetBattleView(cam, &eye, &at, cam->viewKind);
-        GameCamera_SetBattleMode(cam, 3);
+        GameCamera_GetBattleView((GameCamera *)cam, (Vec3WA *)&eye, (Vec3WA *)&at, cam->viewKind);
+        GameCamera_SetBattleMode((GameCamera *)cam, 3);
         break;
     case 1:
         active = 0;
         break;
     case 2:
-        GameCamera_GetBattleView(cam, &eye, &at, cam->viewKind);
-        GameCamera_SetBattleMode(cam, 3);
+        GameCamera_GetBattleView((GameCamera *)cam, (Vec3WA *)&eye, (Vec3WA *)&at, cam->viewKind);
+        GameCamera_SetBattleMode((GameCamera *)cam, 3);
         break;
     case 3:
-        GameCamera_GetBattleView(cam, &eye, &at, cam->viewKind);
+        GameCamera_GetBattleView((GameCamera *)cam, (Vec3WA *)&eye, (Vec3WA *)&at, cam->viewKind);
         Add(n, cam->viewEye, (eye - cam->viewEye) * 0.25f);
         eye = n;
         Add(n, cam->viewTarget, (at - cam->viewTarget) * 0.25f);
         at = n;
         break;
     case 4:
-        GameCamera_GetBattleView(cam, &eye, &at, cam->viewKind);
+        GameCamera_GetBattleView((GameCamera *)cam, (Vec3WA *)&eye, (Vec3WA *)&at, cam->viewKind);
         break;
     }
     if (active) {

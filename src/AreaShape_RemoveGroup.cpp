@@ -1,13 +1,11 @@
 #include "game/field_obj.h"
 #include "game/area_shape.h"
+#include "game/area_shape_funcs.h"
 
 extern "C" {
-AreaShape *AreaShape_FindByGroup(void *, int);
-void AreaShape_Delete(AreaShape *);
-
 int AreaShape_RemoveGroup(void *a, int k)
 {
-    AreaShape *p = AreaShape_FindByGroup(a, k);
+    AreaShape *p = AreaShape_FindByGroup((int)a);
     if (p) {
         if (k)
             ((FieldObj *)p->fieldObj)->flags |= 0x40020;

@@ -1,6 +1,5 @@
 #include "game/actor_funcs.h"
-
-extern "C" void LookAt_Resume(void *);
+#include "game/look_at_funcs.h"
 
 void Actor_ResumeLookAt(Actor *actor)
 {

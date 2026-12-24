@@ -1,6 +1,7 @@
 #include "game/unit_events.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" void BattleUnit_QueueHands(BattleUnit *unit, int a, int b, int c, int d)
+void BattleUnit_QueueHands(BattleUnit *unit, int a, int b, int c, int d)
 {
     if (a < 0 || b < 0 || c < 0)
         return;

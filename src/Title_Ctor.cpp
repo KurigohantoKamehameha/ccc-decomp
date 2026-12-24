@@ -1,5 +1,8 @@
 #include "game/funcs.h"
 #include "game/rng.h"
+#include "game/title_funcs.h"
+#include "game/file_buf_funcs.h"
+#include "game/file_ref_funcs.h"
 
 typedef struct State
 {
@@ -14,19 +17,17 @@ typedef struct State
 extern "C" const char Title_vtable[1];
 extern "C" void *g_TitleText;
 extern "C" unsigned int g_TitleTextSize;
-extern "C" void FileBuf_Ctor(void *);
-extern "C" void FileRef_Set(void *, void *, unsigned int);
 
 namespace {
 
 }
 
-extern "C" State *Title_Ctor(State *state)
+State *Title_Ctor(State *state)
 {
     Task_Ctor(state, 0);
     state->type = Title_vtable;
     void *buffer = state->buffer;
-    FileBuf_Ctor(buffer);
+    FileBuf_Ctor((FileRef *)buffer);
     state->field60 = 0;
     state->field64 = 0;
     state->field48 = 0;
@@ -50,6 +51,6 @@ extern "C" State *Title_Ctor(State *state)
     for (unsigned int index = 0; index < 6; ++index) {
         state->fields[index] = 0;
     }
-    FileRef_Set(buffer, g_TitleText, g_TitleTextSize);
+    FileRef_Set((PopupDialog *)buffer, (int)g_TitleText, g_TitleTextSize);
     return state;
 }

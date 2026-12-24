@@ -1,19 +1,19 @@
-struct AssetSelection;
+#include "game/libc_funcs.h"
+#include "game/main_menu_funcs.h"
+#include "game/sg_entry_funcs.h"
+
 struct Q {
     int a;
     int b;
 };
 
-extern "C" int SgEntry_GetCharaCode(int);
 extern "C" char g_MainMenuSgTxbPath[1];
 extern "C" char s_interface_mainmenu_main_sg_s_02d_txb[1];
-extern "C" void memset(void *, int, int);
-extern "C" int sprintf(char *, const char *, ...);
 
-extern "C" char *MainMenu_MakeSgTxbPath(AssetSelection *assetSelection)
+char *MainMenu_MakeSgTxbPath(AssetSelection *assetSelection)
 {
     Q *q = (Q *)assetSelection;
-    int v = SgEntry_GetCharaCode(q->a);
+    int v = (int)SgEntry_GetCharaCode(q->a);
     if (v) {
         int b = q->b;
         if (b >= 0 && b < 4) {

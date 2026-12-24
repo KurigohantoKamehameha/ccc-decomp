@@ -1,9 +1,10 @@
 #include "game/save.h"
+#include "game/field_dialog_funcs.h"
 extern "C" int PopupDialog_SetNoPause(int, int);
 extern "C" int PopupDialog_SetMode(int, int);
 extern "C" int PopupDialog_SetText(int, int, int);
 
-extern "C" int FieldDialog_OpenMode5(int p0, int p1, int p2)
+int FieldDialog_OpenMode5(int p0, int p1, int p2)
 {
     PopupDialog_SetNoPause((p0 + 80), 0);
     PopupDialog_SetMode((p0 + 80), 0x5);

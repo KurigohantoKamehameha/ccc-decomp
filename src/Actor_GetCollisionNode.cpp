@@ -1,8 +1,5 @@
 #include "game/actor_funcs.h"
-
-extern "C" {
-int Chara_GetKind(Actor *actor);
-}
+#include "game/chara_funcs.h"
 
 int Actor_GetCollisionNode(Actor *actor)
 {

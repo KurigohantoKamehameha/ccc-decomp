@@ -1,8 +1,8 @@
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/tex_bank_funcs.h"
+
 extern "C" void TexBank_Destroy(void *);
 
-extern "C" void TexBank_Free(int x)
+void TexBank_Free(int x)
 {
     void *p = TexBank_Get(x);
     if (p)

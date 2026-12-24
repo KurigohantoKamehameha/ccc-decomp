@@ -1,10 +1,14 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/save.h"
 #include "game/vec.h"
 #include "game/bg_field.h"
+#include "game/collision_data_funcs.h"
+#include "game/design_data_funcs.h"
+#include "game/field_asset_funcs.h"
+#include "game/field_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/path_funcs.h"
+#include "game/vfpu_funcs.h"
 extern "C" {
-
 typedef struct Sub4C
 {
     char pad00[0x14];
@@ -36,14 +40,6 @@ typedef struct Slot
 extern const char *D_08A2B584[0x1A];
 extern char D_08A1FFC8[1];
 extern char D_08A1FFD8[1];
-extern void *memcpy(void *, const void *, unsigned int);
-extern const char *DesignData_GetModel(void *, int);
-extern char *strstr(const char *, const char *);
-extern int sprintf(char *, const char *, ...);
-extern void *CollisionData_Load(const char *, int);
-extern void sceVfpuMatrix4RotY(Mat44A *, Mat44A *, float);
-extern void Vfpu_Mat4Translate(Mat44A *, Mat44A *, Vec4A *);
-extern void *FieldAsset_AddCollision(void *, int, Mat44A *);
 
 void Field_LoadFld(BgField *bgField, Actor *actor, int id)
 {
@@ -60,7 +56,7 @@ void Field_LoadFld(BgField *bgField, Actor *actor, int id)
         return;
     }
     memcpy(tbl, D_08A2B584, sizeof(tbl));
-    name = DesignData_GetModel(bgField->design, id);
+    name = (const char *)DesignData_GetModel((DesignData *)bgField->design, id);
     for (int i = 0; i < 0x1A; i++) {
         hit = strstr(name, tbl[i]);
         if (hit) {
@@ -93,8 +89,8 @@ found:
     pos.w = 1.0f;
     Vfpu_Mat4Translate(&m, &m, &pos);
     if (actor->collisionData) {
-        actor->collision = FieldAsset_AddCollision(actor->collisionData, 0, &m);
-        ((Slot *)bgField->partCollisions)[idx].collision = FieldAsset_AddCollision(actor->collisionData, 0, &m);
+        actor->collision = (void *)FieldAsset_AddCollision((int)actor->collisionData, 0, &m);
+        ((Slot *)bgField->partCollisions)[idx].collision = (void *)FieldAsset_AddCollision((int)actor->collisionData, 0, &m);
         actor->shapeLink->collision = ((Slot *)bgField->partCollisions)[idx].collision;
     }
 }

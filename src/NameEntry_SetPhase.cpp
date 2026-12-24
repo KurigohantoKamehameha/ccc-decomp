@@ -1,6 +1,7 @@
 #include "game/screen_state.h"
+#include "game/name_entry_funcs.h"
 
-extern "C" void NameEntry_SetPhase(ScreenState *screenState, int x)
+void NameEntry_SetPhase(ScreenState *screenState, int x)
 {
     screenState->phase = x;
 }

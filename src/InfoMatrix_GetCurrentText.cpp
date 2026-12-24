@@ -1,3 +1,5 @@
+#include "game/info_matrix_funcs.h"
+
 struct T {
     int chara;
     int scroll;
@@ -12,14 +14,12 @@ struct S {
     int viewMode;
 };
 
-extern "C" int InfoMatrix_GetText(S *, int, int, int);
-
-extern "C" int InfoMatrix_GetCurrentText(void *sArg)
+int InfoMatrix_GetCurrentText(void *sArg)
 {
     S *s = (S *)sArg;
     if (s->viewMode == 1) {
         T *t = &s->t;
-        return InfoMatrix_GetText(s, t->chara, s->tab, t->slot);
+        return (int)InfoMatrix_GetText((InfoMatrix *)s, t->chara, s->tab, t->slot);
     }
     return 0;
 }

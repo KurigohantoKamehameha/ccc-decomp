@@ -1,8 +1,10 @@
-#include "game/funcs.h"
-extern "C" void LayoutScript_ShowPartNamed(int, const char *, int);
+#include "game/common_ui_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/layout_script_funcs.h"
+
 extern "C" const char s_noiz[];
 
-extern "C" void CommonUi_ShowNoise(unsigned char c)
+void CommonUi_ShowNoise(unsigned char c)
 {
-    LayoutScript_ShowPartNamed(LayoutRes_Get(0x20, 1), s_noiz, c);
+    LayoutScript_ShowPartNamed((Layout *)LayoutRes_Get(0x20, 1), (int)s_noiz, c);
 }

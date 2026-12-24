@@ -1,5 +1,7 @@
 #include "game/rect.h"
 #include "game/mob_layout.h"
+#include "game/gfx_cmd_funcs.h"
+#include "game/render_task_funcs.h"
 
 extern "C" {
 typedef struct Item {
@@ -12,8 +14,6 @@ typedef struct Item {
     char pad3C[0x58 - 0x3C];
     float baseY;
 } Item;
-
-void GfxCmd_PushScissor(Rect *r, int a, int b, float x, float y);
 
 int RenderTask_SetScissor(MobLayout *mobLayout, Item *it)
 {

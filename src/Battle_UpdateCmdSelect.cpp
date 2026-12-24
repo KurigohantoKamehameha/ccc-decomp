@@ -1,5 +1,10 @@
 #include "game/battle.h"
 #include "game/battle_hud.h"
+#include "game/battle_cmd_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/battle_hud_funcs.h"
+#include "game/pad_funcs.h"
+#include "game/sound_funcs.h"
 
 struct Pd {
     char _0[0x3C];
@@ -47,18 +52,6 @@ struct BattleHudView : BattleHud {
 extern "C" {
 extern Pd g_Pad;
 extern Snd *g_Sound;
-int BattleHud_IsCmdPanelDone(BattleHudView *);
-int Battle_IsFoeFlagged(void);
-void BattleHud_OpenDialog(BattleHudView *);
-int BattleHud_GetDialogResult(BattleHudView *);
-void Battle_Finish(Battle *);
-void Sound_PlaySeIndex(Snd *, int, bool, void *, int, int);
-void BattleHud_OpenCmdPanel(BattleHudView *, int, int, int, int);
-void Battle_ResolveFoeCmd(Battle *, int *, int *, int);
-int Battle_TryChangeCmd(Battle *, int, int *, int);
-int Pad_IsFastRepeat(Pd *, int);
-int BattleCmd_IsHougu(int);
-int Battle_GetCmdMpCost(Battle *, int, int);
 }
 
 inline bool P3C(const Pd &p)
@@ -73,7 +66,7 @@ inline bool P54(const Pd &p)
 
 inline void Se(int n, bool c = true)
 {
-    Sound_PlaySeIndex(g_Sound, n, c, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex((Sound *)g_Sound, n, c, 0, 0x7F, 0x40);
 }
 
 inline void Ad(int &a, int v)
@@ -90,7 +83,7 @@ inline int Low(int v)
     return r;
 }
 
-extern "C" int Battle_UpdateCmdSelect(Battle *battle)
+int Battle_UpdateCmdSelect(Battle *battle)
 {
     int res = 0;
     if (!((BattleHudView *)battle->hud))
@@ -105,7 +98,7 @@ extern "C" int Battle_UpdateCmdSelect(Battle *battle)
             if (battle->actionIdx >= 6)
                 Se(7);
             else if (Battle_IsFoeFlagged() == 1 && !((BattleHudView *)battle->hud)->On()) {
-                BattleHud_OpenDialog((BattleHudView *)battle->hud);
+                BattleHud_OpenDialog((int)((BattleHudView *)battle->hud));
                 battle->cmdSelectStep++;
                 return res;
             } else if (!Battle_IsFoeFlagged() && !((BattleHudView *)battle->hud)->On())
@@ -116,7 +109,7 @@ extern "C" int Battle_UpdateCmdSelect(Battle *battle)
         int r = BattleHud_GetDialogResult((BattleHudView *)battle->hud);
         if (r > 0) {
             battle->resultFlags |= 4;
-            Battle_Finish(battle);
+            Battle_Finish((int)battle);
             return 1;
         }
         if (r < 0)
@@ -131,7 +124,7 @@ extern "C" int Battle_UpdateCmdSelect(Battle *battle)
         if (P54(g_Pad) && !((BattleHudView *)battle->hud)->On()) {
             BattleHud_OpenCmdPanel(((BattleHudView *)battle->hud), 3, 1, 0, 1);
             for (int i = 0; i < 6; i++)
-                Battle_ResolveFoeCmd(battle, ((int *)&battle->side), &battle->side[1].cmd[0], i);
+                Battle_ResolveFoeCmd(battle, ((int *)&battle->side), (Cmds *)&battle->side[1].cmd[0], i);
             Se(4);
         } else
             ok = 1;
@@ -148,7 +141,7 @@ extern "C" int Battle_UpdateCmdSelect(Battle *battle)
             BattleHud_OpenCmdPanel(((BattleHudView *)battle->hud), 2, 1, 0, 1);
         }
     }
-    if (ok && Pad_IsFastRepeat(&g_Pad, 0xA) && !((BattleHudView *)battle->hud)->On()) {
+    if (ok && Pad_IsFastRepeat((PadRepeat *)&g_Pad, 0xA) && !((BattleHudView *)battle->hud)->On()) {
         if (*c < 6) {
             if (*c == 0 && ((Iv *)&((Iv *)battle)->v[*c])->v[0x41] == 0) {
                 if (battle->side[0].supportAction == *c && ((Iv *)battle)->v[0x7F] != -1)

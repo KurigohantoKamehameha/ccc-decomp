@@ -3,7 +3,11 @@
 #include "game/actor.h"
 #include "game/field_obj.h"
 #include "game/field_obj_list.h"
-extern "C" void Vfpu_Vec3Scale(Vec3A *, const Vec3A *, float);
+#include "game/field_funcs.h"
+#include "game/vfpu_funcs.h"
+#include "game/field_obj_funcs.h"
+#include "game/collision_funcs.h"
+#include "game/libc_funcs.h"
 
 inline void Copy(Vec3A &o, const Vec3A &r)
 {
@@ -16,14 +20,6 @@ struct Mat {
     Vec4A r[4];
 };
 
-extern "C" {
-void Vfpu_Mat4Identity(Mat *);
-void sceVfpuMatrix4RotY(Mat *, Mat *, float);
-void Vfpu_Mat4Translate(Mat *, Mat *, Vec4A *);
-void *memcpy(void *, const void *, unsigned);
-float sceVfpuScalarAtan2(float, float);
-}
-
 struct List {
     DListNode head;
 
@@ -34,10 +30,7 @@ struct List {
 
 extern "C" {
 extern FieldObjList *g_FieldObjLists[4];
-int Field_HasFlag(int);
 int CollisionData_RayCast(void *, Vec3A *, Vec3A *, int, int, Vec4A *, Vec3A *, int *, int);
-int Collision_RayCast(void *, Vec3A *, Vec3A *, int, Vec4A *, Vec3A *, int);
-int Collision_SphereCast(void *, Vec3A *, int, int, Vec4A *, Vec3A *, int *, float);
 }
 
 inline void Set(Vec3A &v, float x, float y, float z)
@@ -57,7 +50,7 @@ inline void operator*=(Vec3A &a, float k)
     a = n;
 }
 
-extern "C" void FieldObj_CollideActor(Actor *a)
+void FieldObj_CollideActor(Actor *a)
 {
     if (Field_HasFlag(0x10000000))
         return;
@@ -92,7 +85,7 @@ extern "C" void FieldObj_CollideActor(Actor *a)
                 to = (*(Vec3A *)&a->prevPosition);
                 from.y += 0.5f;
                 to.y += 0.5f;
-                if (Collision_RayCast(o->collision, &from, &to, 2, &hit, &n, 0)) {
+                if (Collision_RayCast((Collision *)o->collision, (Vec3WA *)&from, (Vec3WA *)&to, 2, &hit, (Vec3WA *)&n, 0)) {
                     a->pos.x = hit.x + n.x * a->settings->width;
                     a->pos.z = hit.z + n.z * a->settings->width;
                     from.x = a->pos.x;
@@ -111,7 +104,7 @@ extern "C" void FieldObj_CollideActor(Actor *a)
             for (int i = 0; i < 2; i++) {
                 count = 0;
                 hit.w = -99999.9f;
-                if (Collision_SphereCast(o->collision, &from, 2, 1, &hit, &n, &count, a->settings->width)) {
+                if (Collision_SphereCast((Collision *)o->collision, (Vec3WA *)&from, 2, 1, &hit, (Vec3WA *)&n, (int)&count, a->settings->width)) {
                     n *= hit.w;
                     from.x += n.x;
                     from.z += n.z;

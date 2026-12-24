@@ -1,13 +1,12 @@
 #include "game/field_directory.h"
-#include "game/funcs.h"
 #include "game/save.h"
+#include "game/field_directory_funcs.h"
+#include "game/field_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/var_funcs.h"
 
 extern "C" {
 extern char D_08A1FFF8[1], D_08A2001C[1], D_08A20040[1], D_08A20064[1], D_08A20088[1], D_08A200AC[1];
-FieldDirectory *FieldDirectory_Ctor(FieldDirectory *d);
-int FieldDirectory_Find(int path, FieldDirectory *d);
-void FieldDirectory_Dtor(FieldDirectory *d, int a);
-int sprintf(char *buf, const char *fmt, ...);
 
 void Field_MakeSubMapPakName(FieldMapPack *fieldMapPack, int path, char *out, int a, int sel)
 {

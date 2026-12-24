@@ -1,3 +1,6 @@
+#include "game/field_funcs.h"
+#include "game/libc_funcs.h"
+
 extern "C" {
 typedef struct Obj {
     char pad0[0x1C0];
@@ -8,8 +11,6 @@ extern char D_08A1FE58[1];
 extern char D_08A1FE5C[1];
 extern char D_08A1FE60[1];
 extern char D_08A1FE64[1];
-int strlen(const char *s);
-char *strstr(const char *s, const char *t);
 
 unsigned char Field_IsServantName(void *oArg)
 {

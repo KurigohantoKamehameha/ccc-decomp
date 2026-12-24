@@ -1,6 +1,5 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/battle.h"
+#include "game/battle_funcs.h"
 
 extern "C" {
 typedef struct BUnit {
@@ -12,9 +11,6 @@ typedef struct BSide {
     int f0;
     BUnit *u;
 } BSide;
-
-extern int Battle_GetInfoRank(Battle *, int, int, int);
-extern int Battle_HasHouguCmd(int, unsigned char);
 
 int Battle_IsHouguComing(void)
 {

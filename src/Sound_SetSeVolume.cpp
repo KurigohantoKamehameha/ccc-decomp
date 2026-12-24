@@ -1,8 +1,8 @@
 #include "game/sound.h"
+#include "game/se_voice_funcs.h"
+#include "game/sound_funcs.h"
 
 extern "C" {
-void SeVoice_SetVolume(void *, int);
-
 void Sound_SetSeVolume(Sound *s, void *ch, int vol)
 {
     if (ch) {
@@ -14,7 +14,7 @@ void Sound_SetSeVolume(Sound *s, void *ch, int vol)
             if ((0x7F < r) != 0)
                 r = 0x7F;
         }
-        SeVoice_SetVolume(ch, r);
+        SeVoice_SetVolume((int)ch, r);
     }
 }
 }

@@ -1,6 +1,7 @@
-extern "C" int Var_Get(int);
+#include "game/area_funcs.h"
+#include "game/var_funcs.h"
 
-extern "C" int Area_GetChapter(int id)
+int Area_GetChapter(int id)
 {
     switch (id) {
     case 0x3B + 0x3:

@@ -1,10 +1,10 @@
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/if_model_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/pak_funcs.h"
 
 extern "C" {
 extern char s_pack_s_pak[1];
 extern int g_IfModelNames;
-int sprintf(...);
 
 void IfModel_ReleaseAllPacks(void)
 {
@@ -16,7 +16,7 @@ void IfModel_ReleaseAllPacks(void)
     new_var = s_pack_s_pak;
     ppuVar1 = (unsigned char **)&g_IfModelNames;
     do {
-        sprintf(auStack_110, new_var, *ppuVar1);
+        sprintf((char *)auStack_110, new_var, *ppuVar1);
         Pak_ReleaseByName((int)auStack_110);
         Pak_Release((int)auStack_110);
         iVar2 = iVar2 + 1;

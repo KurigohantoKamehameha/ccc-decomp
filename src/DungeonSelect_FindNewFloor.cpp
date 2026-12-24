@@ -1,5 +1,6 @@
-#include "game/funcs.h"
 #include "game/dungeon_select.h"
+#include "game/dungeon_select_funcs.h"
+#include "game/flag_funcs.h"
 
 extern "C" {
 typedef struct E {

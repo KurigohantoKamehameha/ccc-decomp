@@ -1,11 +1,11 @@
 #include "game/panel_surface.h"
+#include "game/surface_funcs.h"
 
 extern "C" {
 extern void *Surface_vtable;
-void Surface_SetResource(Surface *, int);
 }
 
-extern "C" Surface *Surface_Ctor(Surface *surface)
+Surface *Surface_Ctor(Surface *surface)
 {
     surface->vtable = &Surface_vtable;
     surface->pos.x = 0.0f;

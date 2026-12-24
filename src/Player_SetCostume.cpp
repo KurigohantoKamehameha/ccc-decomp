@@ -1,5 +1,6 @@
 #include "game/actor_funcs.h"
 #include "game/save.h"
+#include "game/player_funcs.h"
 
 extern "C" {
 extern const char s_player[];

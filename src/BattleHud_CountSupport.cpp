@@ -1,8 +1,9 @@
-#include "game/funcs.h"
 extern "C" {
 #include "game/battle.h"
-extern int Master_CountEquipSkills(struct Actor *, int);
-extern int Battle_CountUnitSkills(int);
+#include "game/battle_funcs.h"
+#include "game/battle_hud_funcs.h"
+#include "game/item_funcs.h"
+#include "game/master_funcs.h"
 
 int BattleHud_CountSupport(int k)
 {

@@ -1,6 +1,5 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/sound.h"
+#include "game/sound_funcs.h"
 
 extern "C" {
 void Sound_UpdateQueuedSe(Sound *o)

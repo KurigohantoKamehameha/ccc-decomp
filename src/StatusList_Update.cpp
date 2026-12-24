@@ -1,29 +1,24 @@
 #include "game/status_list.h"
 #include "game/vec.h"
 #include "game/actor_funcs.h"
+#include "game/status_list_funcs.h"
+#include "game/dungeon_hud_funcs.h"
+#include "game/dungeon_damage_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/field_trap_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/bg_field_funcs.h"
 extern "C" {
 extern int g_StatusPool;
 extern DListNode g_StatusList;
 extern void *g_Sound;
 extern double D_08A202F8;
-float *BgField_GetPoisonRate(void);
-int Chara_GetMaxMp(Actor *);
-void Chara_AddMp(Actor *, int);
-void DungeonDamage_Show(Vec3WA *, int, int, int, int);
-void Sound_PlaySeIndex(void *, int, bool, int, int, int);
-void Chara_AddHp(Actor *, int);
-int Chara_GetHp(Actor *);
-void Chara_SetHp(Actor *, int);
-void FieldTrap_ClearPoisonOn(void);
-void FieldTrap_ClearStanOn(void);
-void StatusList_Remove(FieldStatus *);
 void FieldEffect_SpawnAt(int, Vec3WA *);
-void DungeonHud_PushCharaMsg(int);
 }
 
 inline void Se(int id, bool f = false)
 {
-    Sound_PlaySeIndex(g_Sound, id, f, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex((Sound *)g_Sound, id, f, 0, 0x7F, 0x40);
 }
 
 inline void HitB(int dmg, int col)
@@ -48,7 +43,7 @@ inline void HitA(Actor *a, int dmg, int col)
     Actor_StartTint(a, 2, col, 0xFF969696, 0x18);
 }
 
-extern "C" void StatusList_Update(int arg0, int arg1, int arg2, int arg3)
+void StatusList_Update(int arg0, int arg1, int arg2, int arg3)
 {
     if (!g_StatusPool)
         return;
@@ -66,7 +61,7 @@ extern "C" void StatusList_Update(int arg0, int arg1, int arg2, int arg3)
                 int col = 0;
                 Actor *a = Actor_FindByKind(0);
                 if (t->kind == 3) {
-                    float *x = BgField_GetPoisonRate();
+                    float *x = (float *)BgField_GetPoisonRate();
                     if (x) {
                         if (a) {
                             dmg = (int)((float)Chara_GetMaxMp(a) * (*x / 100.0f));
@@ -94,7 +89,7 @@ extern "C" void StatusList_Update(int arg0, int arg1, int arg2, int arg3)
             }
             if (t->count != -1 && --t->count <= 0) {
                 FieldTrap_ClearPoisonOn();
-                StatusList_Remove(t);
+                StatusList_Remove((int)t);
             }
             break;
         case 4:
@@ -114,14 +109,14 @@ extern "C" void StatusList_Update(int arg0, int arg1, int arg2, int arg3)
             }
             if (t->count != -1 && --t->count <= 0) {
                 FieldTrap_ClearStanOn();
-                StatusList_Remove(t);
+                StatusList_Remove((int)t);
             }
             break;
         default:
             if (t->count != -1 && --t->count <= 0) {
                 Se(0x6D);
                 DungeonHud_PushCharaMsg(t->charaMsg);
-                StatusList_Remove(t);
+                StatusList_Remove((int)t);
             }
             break;
         }

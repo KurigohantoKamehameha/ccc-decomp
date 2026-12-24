@@ -1,6 +1,7 @@
-extern "C" int FieldScreen_SetFilterOn(int);
+#include "game/field_screen_funcs.h"
+#include "game/screen_fx_funcs.h"
 
-extern "C" void ScreenFx_SetFilterOn(int p0)
+void ScreenFx_SetFilterOn(int p0)
 {
     FieldScreen_SetFilterOn((p0 & 0xFF));
 }

@@ -1,9 +1,9 @@
 #include "game/types.h"
 #include "game/battle_digits.h"
+#include "game/battle_hud_funcs.h"
+#include "game/digits_funcs.h"
 
 extern "C" {
-void Digits_Split4(int, int *);
-
 union DigitColor {
     unsigned rgba;
     Color channels;

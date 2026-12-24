@@ -1,9 +1,9 @@
-#include "game/funcs.h"
 #include "game/bpt.h"
+#include "game/bpt_funcs.h"
+#include "game/task_funcs.h"
+#include "game/text_funcs.h"
 
 extern "C" {
-int Task_SetEnabled(...);
-
 void Bpt_Start(Bpt *bpt, unsigned int src, unsigned int param_3, int arg3)
 {
     unsigned int uVar1;

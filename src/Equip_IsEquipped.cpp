@@ -1,9 +1,8 @@
-struct EquipEntry;
+#include "game/equip_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-int Equip_GetSlot0();
-int Equip_GetSlot1();
 int Equip_IsSame(int, int);
 
 int Equip_IsEquipped(EquipEntry *equipEntry)

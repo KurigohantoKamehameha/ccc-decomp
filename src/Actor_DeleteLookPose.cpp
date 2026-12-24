@@ -1,6 +1,5 @@
 #include "game/actor_funcs.h"
-
-extern "C" int LookPose_Dtor(void *, int);
+#include "game/look_pose_funcs.h"
 
 void Actor_DeleteLookPose(Actor *actor)
 {

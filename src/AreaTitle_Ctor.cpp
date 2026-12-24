@@ -1,12 +1,13 @@
 #include "game/funcs.h"
 #include "game/layout.h"
+#include "game/area_title_funcs.h"
+#include "game/libc_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 void *Layout_Init(void *);
 void Task_SetPriority(void *, int);
-int memset(void *, int, int);
 extern int g_RootTask;
 extern int AreaTitle_vtable;
 

@@ -1,4 +1,5 @@
 #include "game/layout_funcs.h"
+#include "game/layout_set_funcs.h"
 
 extern "C" {
 void LayoutSet_Release(Layout *set)

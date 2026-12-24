@@ -1,6 +1,8 @@
+#include "game/sg_dir_funcs.h"
+
 extern "C" unsigned int g_SgDir;
 
-extern "C" int SgDir_IsDone(void)
+int SgDir_IsDone(void)
 {
     return g_SgDir < 1;
 }

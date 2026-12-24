@@ -1,4 +1,5 @@
 #include "game/event_model.h"
+#include "game/event_model_funcs.h"
 
 struct S2;
 
@@ -6,7 +7,7 @@ struct S2 {
     int flags;
 };
 
-extern "C" int EventModel_IsDone(EventModel *eventModel)
+int EventModel_IsDone(EventModel *eventModel)
 {
     if (eventModel->state != 0x3) {
         return 0;

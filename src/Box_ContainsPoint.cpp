@@ -1,4 +1,6 @@
 #include "game/vec.h"
+#include "game/box_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 struct __attribute__((aligned(16))) Mtx4 {
@@ -6,7 +8,6 @@ struct __attribute__((aligned(16))) Mtx4 {
 };
 
 void Mat4_Inverse(struct Mtx4 *, void *);
-void Vfpu_Mat4TransformVec4(struct Vec4A *, struct Mtx4 *, struct Vec4A *);
 
 int Box_ContainsPoint(Vec3 *a0, Vec3 *a1, Vec3 *a2, const Mat44A *a3)
 {

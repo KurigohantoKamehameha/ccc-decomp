@@ -1,4 +1,7 @@
 #include "game/obj_file.h"
+#include "game/heap_funcs.h"
+#include "game/list_link_funcs.h"
+#include "game/obj_file_funcs.h"
 
 struct F {
     int a;
@@ -9,12 +12,7 @@ struct F {
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *Heap_Get(int);
-void Heap_FreeOrFail(void *, void *);
 extern struct ObjFileList g_ObjFileList;
-void ObjFile_FreeBuffers(struct F *);
-void ListLink_Remove(struct F *);
-void ListLink_Dtor(struct F *, int);
 
 int ObjFile_ReleaseByFlags(int mask, int skip)
 {
@@ -23,9 +21,9 @@ int ObjFile_ReleaseByFlags(int mask, int skip)
     for (f = ((F *)g_ObjFileList.first); f; f = next) {
         next = f->next;
         if ((f->flags & mask) && !(f->flags & skip)) {
-            ObjFile_FreeBuffers(f);
-            ListLink_Remove(f);
-            ListLink_Dtor(f, 0);
+            ObjFile_FreeBuffers((ObjFileEntry *)f);
+            ListLink_Remove((ListLink *)f);
+            ListLink_Dtor((ObjFileEntry *)f, 0);
             Heap_FreeOrFail(Heap_Get(3), f);
             n++;
         }

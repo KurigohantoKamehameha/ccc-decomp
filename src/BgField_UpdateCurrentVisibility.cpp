@@ -1,9 +1,8 @@
-extern "C" void *BgField_Get(void);
-extern "C" void BgField_UpdatePartFades(void *, int, float);
+#include "game/bg_field_funcs.h"
 
-extern "C" void BgField_UpdateCurrentVisibility(void *a)
+void BgField_UpdateCurrentVisibility(void *a)
 {
-    void *t = BgField_Get();
+    void *t = (void *)BgField_Get();
     if (t)
-        BgField_UpdatePartFades(t, (int)a, 4.0f);
+        BgField_UpdatePartFades((BgField *)t, (Vec3WA *)a, 4.0f);
 }

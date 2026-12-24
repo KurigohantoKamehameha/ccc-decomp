@@ -1,6 +1,7 @@
 #include "game/gallery_tex_list.h"
+#include "game/gallery_tex_list_funcs.h"
 
-extern "C" void GalleryTexList_Clear(GalleryTexList *list)
+void GalleryTexList_Clear(GalleryTexList *list)
 {
     for (unsigned int i = 0; i < 4; i++)
         list->textures[i] = -1;

@@ -1,3 +1,6 @@
+#include "game/psp_funcs.h"
+#include "game/render_queue_funcs.h"
+
 struct MtxCmd {
     int op;
     int pad[3];
@@ -6,9 +9,7 @@ struct MtxCmd {
     int pad2[3];
 };
 
-extern "C" void sceGuSetMatrix(int, const float *);
-
-extern "C" MtxCmd *RenderQueue_RunMatrix(MtxCmd *c)
+MtxCmd *RenderQueue_RunMatrix(MtxCmd *c)
 {
     sceGuSetMatrix(c->type, c->m);
     return c + 1;

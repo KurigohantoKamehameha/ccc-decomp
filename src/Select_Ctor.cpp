@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/layout.h"
+#include "game/select_funcs.h"
 
 extern "C" {
 extern int Select_vtable;

@@ -1,12 +1,12 @@
 #include "game/field_obj.h"
+#include "game/field_obj_funcs.h"
+#include "game/sphere_funcs.h"
 
 extern "C" {
 typedef struct S {
     int type;
     float r;
 } S;
-
-int Sphere_Overlaps(float *, float *, float, float);
 
 int FieldObj_IsTouching(FieldObj *fieldObj, FieldObj *fieldObj2)
 {
@@ -22,7 +22,7 @@ int FieldObj_IsTouching(FieldObj *fieldObj, FieldObj *fieldObj2)
     case 1:
         break;
     case 2:
-        if (Sphere_Overlaps(((float *)&fieldObj->position), ((float *)&fieldObj2->position), s->r, t->r))
+        if (Sphere_Overlaps((const Vec3Copy *)((float *)&fieldObj->position), (const Vec3Copy *)((float *)&fieldObj2->position), s->r, t->r))
             return 1;
         break;
     case 3:

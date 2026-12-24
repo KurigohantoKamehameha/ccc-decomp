@@ -1,3 +1,5 @@
+#include "game/battle_funcs.h"
+
 extern "C" {
 unsigned int Battle_GetActionTime(unsigned int param_1, unsigned int *param_2)
 {

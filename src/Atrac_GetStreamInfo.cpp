@@ -1,10 +1,9 @@
-#include "game/funcs.h"
 #include "game/atrac.h"
+#include "game/atrac_funcs.h"
+#include "game/file_funcs.h"
+#include "game/mem_file_funcs.h"
 extern "C" {
-
 int sceAtracGetStreamDataInfo(int, unsigned char **, unsigned int *, unsigned int *);
-int MemFile_Read(int, int, unsigned char *, unsigned int, unsigned int);
-int File_ReadAsync(int, int, unsigned char *, unsigned int, unsigned int, int);
 
 void Atrac_GetStreamInfo(Atrac *o)
 {
@@ -21,7 +20,7 @@ void Atrac_GetStreamInfo(Atrac *o)
     if (o->memFile) {
         MemFile_Read(o->memFile, o->memFileSize, buf, pos, size);
     } else {
-        if (File_ReadAsync(o->binder, o->name, buf, pos, size, 0) == -1)
+        if (File_ReadAsync(o->binder, (const char *)o->name, (int)buf, pos, size, 0) == -1)
             return;
         o->needsData = 1;
     }

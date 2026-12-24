@@ -1,7 +1,6 @@
-#include "game/funcs.h"
-extern "C" int BgField_SetModelFlags(int, int, int);
+#include "game/bg_field_funcs.h"
 
-extern "C" void BgField_SetCurrentModelFlags(int p0, int p1)
+void BgField_SetCurrentModelFlags(int p0, int p1)
 {
     if (p0 < 0) {
         return;
@@ -10,6 +9,6 @@ extern "C" void BgField_SetCurrentModelFlags(int p0, int p1)
     if (r0 == 0) {
         return;
     }
-    BgField_SetModelFlags(r0, p0, p1);
+    BgField_SetModelFlags((BgField *)r0, p0, p1);
     return;
 }

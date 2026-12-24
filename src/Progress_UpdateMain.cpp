@@ -1,21 +1,15 @@
-#include "game/funcs.h"
 #include "game/layout.h"
 #include "game/progress.h"
+#include "game/layout_funcs.h"
+#include "game/progress_funcs.h"
+#include "game/se_funcs.h"
 
 extern "C" {
-void Layout_PlayMotion(Layout *, int, unsigned char, unsigned char);
-void Layout_ClearFlags(Layout *, unsigned int);
-
 typedef struct StateHandler StateHandler;
 
 extern unsigned int g_LayoutHidden;
-extern int Layout_IsMotionStop(Layout *);
-extern int Layout_GetFrame(Layout *);
-extern void Progress_SetPhase(ScreenState *, int);
 extern void Progress_SetState(ScreenState *, const StateHandler *, unsigned char);
 extern const StateHandler Progress_Unload_method;
-extern int Progress_GetInMotion(Progress *);
-extern int Progress_GetNextMotion(Progress *);
 
 void Progress_UpdateMain(Progress *menu)
 {

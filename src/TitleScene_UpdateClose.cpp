@@ -1,7 +1,8 @@
-extern "C" void *g_TitleScene;
-extern "C" int TitleScene_IsReleased(void *);
+#include "game/title_scene_funcs.h"
 
-extern "C" int TitleScene_UpdateClose(void)
+extern "C" void *g_TitleScene;
+
+int TitleScene_UpdateClose(void)
 {
     if (g_TitleScene)
         return TitleScene_IsReleased(g_TitleScene);

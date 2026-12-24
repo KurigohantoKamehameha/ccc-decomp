@@ -1,9 +1,9 @@
-extern "C" int SoundSystem_LoadModules(void);
-extern "C" int sceWaveInit(void);
-extern "C" int SeVoice_Init(void);
-extern "C" int At3_Init(void);
+#include "game/at3_funcs.h"
+#include "game/psp_funcs.h"
+#include "game/se_voice_funcs.h"
+#include "game/sound_system_funcs.h"
 
-extern "C" int SoundSystem_Init(void)
+int SoundSystem_Init(void)
 {
     if (SoundSystem_LoadModules() < 0)
         return -1;

@@ -1,9 +1,9 @@
 #include "game/script.h"
+#include "game/file_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/script_funcs.h"
 
 extern "C" {
-void *File_Load(const char *, int, int, int, int, int);
-void *memset(void *, int, int);
-
 int Script_LoadFile(Script *s, const char *path)
 {
     int *header;

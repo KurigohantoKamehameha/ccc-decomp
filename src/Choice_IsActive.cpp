@@ -1,8 +1,9 @@
 #include "game/choice.h"
+#include "game/choice_funcs.h"
 
 extern "C" Choice *g_Choice;
 
-extern "C" int Choice_IsActive(void)
+int Choice_IsActive(void)
 {
     if (g_Choice == 0) {
         return 0;

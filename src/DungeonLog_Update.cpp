@@ -1,23 +1,19 @@
 #include "game/mob.h"
 #include "game/dungeon_hud.h"
 #include "game/save.h"
+#include "game/dungeon_log_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/sound_funcs.h"
 extern "C" {
 extern void *g_Sound;
-int DungeonLog_Pop(DungeonHud *);
-void Sound_PlayVoice(void *, int, int, int, int, int);
-void Mob_Play(Mob *, int, int, int);
-void Mob_Update(Mob *);
-void Mob_UpdateParts(void *, int, int, int);
-int Sound_GetAt3State(int);
-int Sound_IsChannelStarted(void *, int);
 }
 
 static inline void PlayVoice(int id, bool k)
 {
-    Sound_PlayVoice(g_Sound, id, 1, k, 0, 0x7F);
+    Sound_PlayVoice((SoundView *)g_Sound, id, 1, k, 0, 0x7F);
 }
 
-extern "C" void DungeonLog_Update(DungeonHud *dungeonHud)
+void DungeonLog_Update(DungeonHud *dungeonHud)
 {
     switch (dungeonHud->lineVisible) {
     case 0:
@@ -31,7 +27,7 @@ extern "C" void DungeonLog_Update(DungeonHud *dungeonHud)
         dungeonHud->lineVisible++;
     case 1:
         Mob_Update(((Mob *)dungeonHud->logMob));
-        Mob_UpdateParts(((Mob *)dungeonHud->logMob)->layout, 0, 0, 0);
+        Mob_UpdateParts((MobLayout *)(((Mob *)dungeonHud->logMob)->layout), 0, 0, 0);
         if (((Mob *)dungeonHud->logMob)->flags & 2) {
             dungeonHud->logLineTime = 0;
             dungeonHud->lineVisible++;
@@ -95,7 +91,7 @@ extern "C" void DungeonLog_Update(DungeonHud *dungeonHud)
     }
     case 3:
         Mob_Update(((Mob *)dungeonHud->logMob));
-        Mob_UpdateParts(((Mob *)dungeonHud->logMob)->layout, 0, 0, 0);
+        Mob_UpdateParts((MobLayout *)(((Mob *)dungeonHud->logMob)->layout), 0, 0, 0);
         if (((Mob *)dungeonHud->logMob)->flags & 2) {
             dungeonHud->lineVisible = 0;
             dungeonHud->lineIndex = 0;

@@ -1,7 +1,7 @@
-#include "game/funcs.h"
 #include "game/script.h"
+#include "game/battle_funcs.h"
+#include "game/script_funcs.h"
 extern "C" {
-
 typedef struct C C;
 typedef struct B B;
 typedef struct S S;

@@ -2,25 +2,21 @@
 #include "game/vec.h"
 #include "game/dungeon_menu.h"
 #include "game/mob.h"
+#include "game/scroll_bar_funcs.h"
+#include "game/number_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/dungeon_menu_funcs.h"
+#include "game/item_funcs.h"
+#include "game/tex_bank_funcs.h"
+#include "game/layout_funcs.h"
 extern "C" {
-
 struct Item {
     int a, b;
     char name[4];
 };
 
 extern const char D_089BBAD4[1], D_089BBB04[1], D_089BBB0C[1], D_089A7898[1];
-int Mob_FindPart(void *, const char *);
-LayoutColor Mob_GetPartColor(void *, int);
-void Mob_GetPartPos(void *, int, Vec2A *);
-int Mob_GetPartPriority(void *, int);
-TexRef *TexBank_GetImage(int);
-Item *Item_GetOwnedInCategory(int, int, int *);
-int DungeonMenu_IsItemBlocked(DungeonMenu *, int, int);
-void DungeonMenu_DrawTextAtPart(DungeonMenu *, Mob *, int, int, float, float, const char *, int, int);
-void Number_Draw(Vec2A *, int, int, int, int, int, int);
 void Gfx_DrawSprite(float, float, float, float, float, int, int, int, int, int, int);
-void ScrollBar_Draw(void *);
 
 void DungeonMenu_DrawItemList(DungeonMenu *dungeonMenu)
 {
@@ -53,7 +49,7 @@ void DungeonMenu_DrawItemList(DungeonMenu *dungeonMenu)
             int sel = (c.rgba[3] << 24) | 0x48300D;
             int dis = (c.rgba[3] << 24) | 0x808080;
             for (int i = 0; i < 6; i++) {
-                Item *e = Item_GetOwnedInCategory(first + i, 1, &n);
+                Item *e = (Item *)Item_GetOwnedInCategory(first + i, 1, &n);
                 if (e) {
                     int col = normal;
                     float dy = (float)(21 * i);
@@ -83,6 +79,6 @@ void DungeonMenu_DrawItemList(DungeonMenu *dungeonMenu)
             DungeonMenu_DrawTextAtPart(dungeonMenu, ((Mob *)dungeonMenu->mob), 15, part, 0.0f, 0.0f, D_089A7898, 0xFFF0F0F0, 16);
     }
     if (dungeonMenu->itemCount)
-        ScrollBar_Draw(dungeonMenu->scrollBar);
+        ScrollBar_Draw((ScrollBar *)dungeonMenu->scrollBar);
 }
 }

@@ -1,3 +1,5 @@
+#include "game/int_ring_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

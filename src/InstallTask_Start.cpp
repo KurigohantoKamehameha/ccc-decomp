@@ -1,7 +1,8 @@
 #include "game/install_task.h"
-#include "game/funcs.h"
+#include "game/install_funcs.h"
+#include "game/install_task_funcs.h"
 
-extern "C" void InstallTask_Start(InstallTask *installTask)
+void InstallTask_Start(InstallTask *installTask)
 {
     Install_Start(&installTask->install);
 }

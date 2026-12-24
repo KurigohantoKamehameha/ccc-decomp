@@ -1,7 +1,8 @@
 #include "game/list_node.h"
-#include "game/funcs.h"
+#include "game/list_funcs.h"
+#include "game/mem_funcs.h"
 
-extern "C" void List_ClearNoFail_0899F0B8(ListHead *listHead)
+void List_ClearNoFail_0899F0B8(ListHead *listHead)
 {
     struct ListNode *n = listHead->head->next;
     while (n != listHead->head) {

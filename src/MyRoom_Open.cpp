@@ -1,9 +1,9 @@
-#include "game/funcs.h"
 #include "game/my_room.h"
+#include "game/mem_funcs.h"
+#include "game/my_room_funcs.h"
 extern "C" struct MyRoom *g_MyRoom;
-extern "C" void MyRoom_Ctor(struct MyRoom *);
 
-extern "C" bool MyRoom_Open(void)
+bool MyRoom_Open(void)
 {
     if (!g_MyRoom) {
         struct MyRoom *r = 0;

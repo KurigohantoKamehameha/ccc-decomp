@@ -1,12 +1,11 @@
 #include "game/battle_movement.h"
 #include "game/actor.h"
+#include "game/vfpu_funcs.h"
+#include "game/look_at_funcs.h"
+#include "game/battle_unit_funcs.h"
 
 extern "C" {
 void Battle_OffsetSupportPos(Battle *, const UnitPosition *, UnitPosition *, int, int);
-void Vfpu_Vec3Sub(UnitPosition *, const UnitPosition *, const UnitPosition *);
-void BattleUnit_SetTurnTarget(BattleUnit *, int, int);
-void LookAt_ClearPendingFlag1(ActorMotion *);
-void BattleUnit_Update(BattleUnit *);
 
 void Battle_PlaceSupportUnit(Battle *battle, int slot)
 {

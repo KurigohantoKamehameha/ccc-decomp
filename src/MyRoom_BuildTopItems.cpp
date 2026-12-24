@@ -1,5 +1,6 @@
-#include "game/funcs.h"
 #include "game/my_room.h"
+#include "game/flag_funcs.h"
+#include "game/my_room_funcs.h"
 
 extern "C" {
 struct Str3 {
@@ -8,9 +9,6 @@ struct Str3 {
 
 extern int D_08A295A0[5];
 extern struct Str3 D_089BCF78[5];
-int MyRoom_HasFlag4A(struct MyRoom *);
-int MyRoom_HasFlag4B(struct MyRoom *);
-int MyRoom_HasFlag7D(struct MyRoom *);
 
 void MyRoom_BuildTopItems(MyRoom *myRoom)
 {

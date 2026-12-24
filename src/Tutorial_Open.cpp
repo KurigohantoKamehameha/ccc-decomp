@@ -1,11 +1,11 @@
-extern "C" int Mem_New(int);
-extern "C" int Tutorial_Ctor(int, int);
+#include "game/mem_funcs.h"
+#include "game/tutorial_funcs.h"
 
-extern "C" void Tutorial_Open(int p0)
+void Tutorial_Open(int p0)
 {
-    int result = Mem_New(0x6C);
+    int result = (int)Mem_New(0x6C);
     if (result == 0) {
         return;
     }
-    Tutorial_Ctor(result, p0);
+    Tutorial_Ctor((Tutorial *)result, p0);
 }

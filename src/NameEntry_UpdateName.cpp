@@ -3,6 +3,9 @@
 extern "C" {
 #include "game/pad.h"
 #include "game/name_request.h"
+#include "game/layout_funcs.h"
+#include "game/menu_input_funcs.h"
+#include "game/name_entry_funcs.h"
 
 struct S {
     char p[0x60];
@@ -23,25 +26,8 @@ struct S {
 extern const char NameEntry_UpdateNick_method[1], NameEntry_UpdateMessage_method[1], NameEntry_UpdateGender_method[1],
     s_enter_chara[1], s_select_base_add[1];
 int NameEntry_IsPrevState(void *, const char *);
-void NameEntry_SetPhase(void *, int);
 void NameEntry_SetState(void *, const char *, int);
-void Layout_PlayMotion(Layout *, int, int, int);
-int Layout_IsMotionStop(Layout *);
 bool NameEntry_UpdateCursor(S *);
-int MenuInput_IsCirclePressed(int);
-void Layout_SetPartNamed(Layout *, const char *, int);
-void Layout_ShowPartNamed(Layout *, const char *, int);
-char *NameEntry_GetTableChar(S *, int);
-void NameEntry_WriteFamilyNameChar(S *, char *);
-void NameEntry_WriteGivenNameChar(S *, char *);
-void NameEntry_DeleteFamilyNameChar(S *);
-void NameEntry_DeleteGivenNameChar(S *);
-void NameEntry_MoveFamilyNameCursorLeft(S *);
-void NameEntry_MoveGivenNameCursorLeft(S *);
-void NameEntry_MoveFamilyNameCursorRight(S *);
-void NameEntry_MoveGivenNameCursorRight(S *);
-int NameEntry_UpdateButtons(S *, int, int);
-char *NameEntry_GetPressedKanji(S *);
 }
 
 inline bool Hit(int i)
@@ -53,35 +39,35 @@ inline void Edit(S *s, bool &first)
 {
     if (Hit(11) == 1) {
         if (first)
-            NameEntry_DeleteFamilyNameChar(s);
+            NameEntry_DeleteFamilyNameChar((NameEntry *)s);
         else
-            NameEntry_DeleteGivenNameChar(s);
+            NameEntry_DeleteGivenNameChar((NameScreen *)s);
     } else if (Hit(6) == 1) {
         if (first)
-            NameEntry_MoveFamilyNameCursorLeft(s);
+            NameEntry_MoveFamilyNameCursorLeft((NameEntry *)s);
         else
-            NameEntry_MoveGivenNameCursorLeft(s);
+            NameEntry_MoveGivenNameCursorLeft((NameEntry *)s);
     } else if (Hit(7) == 1) {
         if (first)
-            NameEntry_MoveFamilyNameCursorRight(s);
+            NameEntry_MoveFamilyNameCursorRight((NameEntry *)s);
         else
-            NameEntry_MoveGivenNameCursorRight(s);
+            NameEntry_MoveGivenNameCursorRight((NameEntry *)s);
     } else {
-        int r = NameEntry_UpdateButtons(s, 0, 3);
+        int r = NameEntry_UpdateButtons((NameEntry *)s, 0, 3);
         if (r) {
             if (r > 0) {
                 if (s->error < 0)
-                    NameEntry_SetPhase(s->seq, 3);
+                    NameEntry_SetPhase((ScreenState *)s->seq, 3);
                 else
-                    NameEntry_SetPhase(s->seq, 4);
+                    NameEntry_SetPhase((ScreenState *)s->seq, 4);
             } else {
-                NameEntry_SetPhase(s->seq, 5);
+                NameEntry_SetPhase((ScreenState *)s->seq, 5);
             }
         }
     }
 }
 
-extern "C" void NameEntry_UpdateName(void *entry)
+void NameEntry_UpdateName(void *entry)
 {
     ((S *)entry)->tableOpen = 1;
     bool first = !((S *)entry)->edited;
@@ -89,7 +75,7 @@ extern "C" void NameEntry_UpdateName(void *entry)
     case 0:
         if (NameEntry_IsPrevState(((S *)entry)->seq, NameEntry_UpdateNick_method) == 1 ||
             NameEntry_IsPrevState(((S *)entry)->seq, NameEntry_UpdateMessage_method) == 1) {
-            NameEntry_SetPhase(((S *)entry)->seq, 2);
+            NameEntry_SetPhase((ScreenState *)(((S *)entry)->seq), 2);
         } else {
             Layout *l = &((S *)entry)->lay;
             Layout_PlayMotion(l, 11, 1, 0);
@@ -99,12 +85,12 @@ extern "C" void NameEntry_UpdateName(void *entry)
             else
                 Layout_SetPartNamed(l, s_enter_chara, 0x12D0002);
             Layout_ShowPartNamed(l, s_select_base_add, 1);
-            NameEntry_SetPhase(((S *)entry)->seq, 1);
+            NameEntry_SetPhase((ScreenState *)(((S *)entry)->seq), 1);
         }
         break;
     case 1:
         if (Layout_IsMotionStop(&((S *)entry)->lay) == 1)
-            NameEntry_SetPhase(((S *)entry)->seq, 2);
+            NameEntry_SetPhase((ScreenState *)(((S *)entry)->seq), 2);
         break;
     case 2:
         if (NameEntry_UpdateCursor((S *)entry))
@@ -112,19 +98,19 @@ extern "C" void NameEntry_UpdateName(void *entry)
         if (((S *)entry)->tableMode != 3) {
             if (MenuInput_IsCirclePressed(-1) && ((S *)entry)->cursor) {
                 if (first)
-                    NameEntry_WriteFamilyNameChar((S *)entry, NameEntry_GetTableChar((S *)entry, ((S *)entry)->tableMode));
+                    NameEntry_WriteFamilyNameChar((NameEntry *)((S *)entry), NameEntry_GetTableChar((NameEntry *)((S *)entry), ((S *)entry)->tableMode));
                 else
-                    NameEntry_WriteGivenNameChar((S *)entry, NameEntry_GetTableChar((S *)entry, ((S *)entry)->tableMode));
+                    NameEntry_WriteGivenNameChar((NameEntry *)((S *)entry), NameEntry_GetTableChar((NameEntry *)((S *)entry), ((S *)entry)->tableMode));
             } else {
                 Edit((S *)entry, first);
             }
         } else {
-            char *t = NameEntry_GetPressedKanji((S *)entry);
+            char *t = NameEntry_GetPressedKanji((NameEntry *)((S *)entry));
             if (t) {
                 if (first)
-                    NameEntry_WriteFamilyNameChar((S *)entry, t);
+                    NameEntry_WriteFamilyNameChar((NameEntry *)((S *)entry), t);
                 else
-                    NameEntry_WriteGivenNameChar((S *)entry, t);
+                    NameEntry_WriteGivenNameChar((NameEntry *)((S *)entry), t);
             } else {
                 Edit((S *)entry, first);
             }
@@ -139,7 +125,7 @@ extern "C" void NameEntry_UpdateName(void *entry)
             Layout_PlayMotion(&((S *)entry)->lay, 4, 1, 1);
             ((S *)entry)->scrollLocked = 1;
         }
-        NameEntry_SetPhase(((S *)entry)->seq, 6);
+        NameEntry_SetPhase((ScreenState *)(((S *)entry)->seq), 6);
         break;
     }
     case 6:

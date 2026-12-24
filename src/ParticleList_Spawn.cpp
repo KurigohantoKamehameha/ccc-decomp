@@ -1,6 +1,7 @@
 #include "game/particle.h"
 #include "game/emitter.h"
-struct ParticleSpawn;
+#include "game/particle_list_funcs.h"
+#include "game/particle_pool_funcs.h"
 
 extern "C" {
 struct Arg1 {
@@ -14,17 +15,14 @@ struct S1 {
     unsigned short count;
 };
 
-int ParticlePool_New(struct Arg1 *);
-struct Particle *ParticlePool_Get(int);
-
 void ParticleList_Spawn(void *s1, ParticleSpawn *particleSpawn)
 {
-    int id = ParticlePool_New((Arg1 *)particleSpawn);
+    int id = ParticlePool_New((int)((Arg1 *)particleSpawn));
     if (id < 0)
         return;
     ParticlePool_Get(id);
     if (((S1 *)s1)->first >= 0) {
-        struct Particle *x = ParticlePool_Get(((S1 *)s1)->next);
+        struct Particle *x = (Particle *)ParticlePool_Get(((S1 *)s1)->next);
         {
             short v = id;
             x->next = v;

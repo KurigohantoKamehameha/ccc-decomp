@@ -1,20 +1,17 @@
 #include "game/funcs.h"
 #include "game/layout.h"
-struct EquipMenu;
+#include "game/popup_dialog_funcs.h"
+#include "game/scroll_bar_funcs.h"
+#include "game/equip_menu_funcs.h"
+#include "game/file_buf_funcs.h"
+#include "game/surface_funcs.h"
 
 extern "C" {
 extern int EquipMenu_LoadPack_method;
 extern int g_RootTask;
 extern int EquipMenu_vtable;
-int FileBuf_Ctor(...);
-int PopupDialog_Ctor(...);
-int PopupDialog_SetNoPause(...);
-int PopupDialog_SetMode(...);
-int PopupDialog_SetLayer(...);
 int Layout_Ctor(...);
-int ScrollBar_Ctor(...);
 int Layout_Init(...);
-int Surface_Ctor(...);
 int ListCursor_Ctor(...);
 int Task_SetPriority(...);
 int __vec_new(...);
@@ -38,10 +35,10 @@ int EquipMenu_Ctor(EquipMenu *equipMenu, unsigned int param_2, unsigned int para
     Layout_Ctor((Layout *)(param_1 + 0x880));
     ListCursor_Ctor(param_1 + 0x8e0);
     EquipMenuState_Ctor(param_1 + 0x8ec);
-    FileBuf_Ctor(param_1 + 0x91c);
-    ScrollBar_Ctor(param_1 + 0x930);
+    FileBuf_Ctor((FileRef *)(param_1 + 0x91c));
+    ScrollBar_Ctor((ScrollBar *)(param_1 + 0x930));
     iVar1 = param_1 + 0x9c0;
-    PopupDialog_Ctor(iVar1);
+    PopupDialog_Ctor((PopupDialog *)iVar1);
     *(unsigned int *)(param_1 + 0xaf0) = 0;
     *(unsigned int *)(param_1 + 0xaf4) = param_2;
     *(unsigned int *)(param_1 + 0xaf8) = param_3;
@@ -50,9 +47,9 @@ int EquipMenu_Ctor(EquipMenu *equipMenu, unsigned int param_2, unsigned int para
     *(unsigned int *)(param_1 + 0xb04) = 0;
     Task_AddChild(g_RootTask, param_1);
     Task_SetPriority(param_1, 7);
-    PopupDialog_SetNoPause(iVar1, 1);
-    PopupDialog_SetMode(iVar1, 1);
-    PopupDialog_SetLayer(iVar1, 1);
+    PopupDialog_SetNoPause((PopupDialog *)iVar1, 1);
+    PopupDialog_SetMode((PopupDialog *)iVar1, 1);
+    PopupDialog_SetLayer((PopupDialog *)iVar1, 1);
     Task_SetState(param_1 + 0x8ec, &EquipMenu_LoadPack_method, 0);
     return param_1;
 }

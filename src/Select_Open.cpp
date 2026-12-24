@@ -1,10 +1,9 @@
-#include "game/funcs.h"
+#include "game/mem_funcs.h"
+#include "game/select_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-int Select_Ctor(int);
-int Select_CreateMob(int);
 extern int D_08A29524;
 
 void Select_Open(void)

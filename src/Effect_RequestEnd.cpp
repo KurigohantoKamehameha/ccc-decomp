@@ -1,6 +1,7 @@
 #include "game/effect.h"
+#include "game/effect_funcs.h"
 
-extern "C" void Effect_RequestEnd(Effect *s)
+void Effect_RequestEnd(Effect *s)
 {
     s->tag = 1;
 }

@@ -1,7 +1,7 @@
 #include "game/funcs.h"
 #include "game/save.h"
 #include "game/game_flags.h"
-struct DungeonHud;
+#include "game/dungeon_hud_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {

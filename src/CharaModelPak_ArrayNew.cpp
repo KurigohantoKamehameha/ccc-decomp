@@ -1,10 +1,11 @@
-extern "C" char D_089BE4A0[1];
-extern "C" int Heap_Get(int);
-extern "C" int Heap_NewOrFail(int, int, int, int, void *, int);
+#include "game/chara_model_pak_funcs.h"
+#include "game/heap_funcs.h"
 
-extern "C" int CharaModelPak_ArrayNew(int p0)
+extern "C" char D_089BE4A0[1];
+
+int CharaModelPak_ArrayNew(int p0)
 {
-    int r0 = Heap_Get(0x3);
-    int r1 = Heap_NewOrFail(r0, p0, 0x25, 0x10, (&D_089BE4A0), 0x9D);
+    int r0 = (int)Heap_Get(0x3);
+    int r1 = (int)Heap_NewOrFail((void *)r0, p0, 0x25, 0x10, (const char *)(&D_089BE4A0), 0x9D);
     return r1;
 }

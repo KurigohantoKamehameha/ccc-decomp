@@ -1,6 +1,10 @@
 #include "game/vec.h"
 #include "game/layout.h"
 #include "game/name_entry.h"
+#include "game/name_entry_funcs.h"
+#include "game/selection_parts.h"
+#include "game/libc_funcs.h"
+#include "game/char_table_funcs.h"
 extern "C" {
 struct __attribute__((aligned(16))) V {
     float x, y;
@@ -37,13 +41,8 @@ extern const char s_tab_font00[1], s_font_00_4[1], s_select_add00[1], s_select_a
 extern int g_NameEntryColorReady0, g_NameEntryColorReady1, g_NameEntryColorReady2;
 extern Vec2 g_NameEntryColorPos0, g_NameEntryColorPos1, g_NameEntryColorPos2;
 extern const char *g_NameEntryHelp00Part;
-int Layout_FindPart(Layout *, const char *);
 Color Layout_GetPartColor(Layout *, int);
 void Layout_GetPartPos(Layout *, int, V *);
-int NameEntry_FindKanjiRow(NameEntry *, void *, P2 *);
-int CharTable_GetRowLength(void *, int);
-int CharTable_Get(void *, char **, int, int);
-void *memset(void *, int, unsigned int);
 void Layout_SetPartOffsetNamed(Layout *, const char *, V *);
 void Layout_ShowPartNamed(Layout *, const char *, int);
 void Layout_DrawText(Layout *, V *, Vec2 *, char *, int, int, int);
@@ -65,7 +64,7 @@ inline int Sel(NameEntry *s)
 
 void NameEntry_UpdateTextColors(NameEntry *entry)
 {
-    unsigned char al = Layout_GetPartColor(&entry->layout, Layout_FindPart(&entry->layout, s_tab_font00)).rgba[3];
+    unsigned char al = Layout_GetPartColor(&entry->layout, Layout_FindPart(&entry->layout, (int)s_tab_font00)).rgba[3];
     if ((*(int *)&entry->strings)) {
         if (!g_NameEntryColorReady0) {
             g_NameEntryColorReady0 = 1;
@@ -83,17 +82,17 @@ void NameEntry_UpdateTextColors(NameEntry *entry)
             g_NameEntryColorPos2.y = 19.0f;
         }
         V base;
-        Layout_GetPartPos(&entry->layout, Layout_FindPart(&entry->layout, s_font_00_4), &base);
+        Layout_GetPartPos(&entry->layout, Layout_FindPart(&entry->layout, (int)s_font_00_4), &base);
         base.y += g_NameEntryColorPos2.y * 0.5f - 1.0f;
         if (entry->tableMode == 3) {
             P2 at;
-            if (NameEntry_FindKanjiRow(entry, (*(void **)&entry->kanjiKey), &at) == 1) {
+            if (NameEntry_FindKanjiRow(entry, (const char *)(*(void **)&entry->kanjiKey), (unsigned int *)&at) == 1) {
                 int n = CharTable_GetRowLength(((char *)&entry->kanjiTable), at.x);
                 int total = 0, col = 0, row = 0;
                 for (int i = entry->kanjiScroll * 20 + 1; i < n; i++) {
                     char buf[4];
                     char *ch = 0;
-                    if (CharTable_Get(((char *)&entry->kanjiTable), &ch, at.x, i) == 1) {
+                    if (CharTable_Get((int)((char *)&entry->kanjiTable), &ch, at.x, i) == 1) {
                         memset(buf, 0, 4);
                         buf[0] = ch[0];
                         buf[1] = ch[1];

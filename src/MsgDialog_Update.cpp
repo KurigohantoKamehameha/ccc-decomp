@@ -1,8 +1,9 @@
 #include "game/msg_dialog.h"
+#include "game/msg_dialog_funcs.h"
 
 extern "C" int sceUtilityMsgDialogUpdate(int, int);
 
-extern "C" void MsgDialog_Update(MsgDialog *msgDialog)
+void MsgDialog_Update(MsgDialog *msgDialog)
 {
     if (msgDialog->active == 0) {
         return;

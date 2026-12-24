@@ -1,5 +1,13 @@
 #include "game/layout.h"
 #include "game/mode_select.h"
+#include "game/file_buf_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/menu_indicator_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/mode_select_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" {
 typedef struct Display
@@ -13,22 +21,6 @@ typedef struct Display
 extern const char s_interface_modeselect_modeselect_bin[1], s_interface_modeselect_modeselect_txb[1],
     s_interface_modeselect_modeselect_00_dat[1], s_interface_modeselect_0000_mob[1];
 extern const char s_shar_32x32[1], s_mode_ttl02[1], s_shar_icon[1];
-extern void FileBuf_Load(void *, const char *);
-extern int TexBank_Load(const char *, int, int);
-extern void *LayoutRes_Load(const char *, int, int);
-extern int ResTable_Add(const char *, int);
-extern void *LayoutRes_Get(int, int);
-extern void Mob_MoveRootParts(void *, float *);
-extern void Mob_SetFrame(void *, int);
-extern void Mob_SetPriority(void *, int);
-extern void Mob_SetPartFlags(void *, int);
-extern Display *Mob_CreateOrFail(int, void *, int, int, int);
-extern void MenuIndicator_Init(void *);
-extern void Layout_SetPriority(Layout *, int);
-extern void Layout_SetLayer(Layout *, int);
-extern int Mob_FindPart(void *, const char *);
-extern void Mob_SetPartFrame(void *, int, int);
-extern void Mob_SetPartImage(void *, int, int, int);
 
 void ModeSelect_LoadAssets(ModeSelect *menu)
 {
@@ -38,17 +30,17 @@ void ModeSelect_LoadAssets(ModeSelect *menu)
     position[2] = 0.0f;
     menu->state = 0;
 
-    FileBuf_Load(((char *)&menu->text), s_interface_modeselect_modeselect_bin);
-    TexBank_Load(s_interface_modeselect_modeselect_txb, 0x105, 0);
-    LayoutRes_Load(s_interface_modeselect_modeselect_00_dat, 0x4B, 1);
+    FileBuf_Load(&menu->text, (int)s_interface_modeselect_modeselect_bin);
+    TexBank_Load((char *)s_interface_modeselect_modeselect_txb, 0x105, 0);
+    LayoutRes_Load(s_interface_modeselect_modeselect_00_dat, 0x4B, (void *)1);
     int motion = 0x22;
     ResTable_Add(s_interface_modeselect_0000_mob, 0x22);
-    Mob_MoveRootParts(LayoutRes_Get(0x4B, 1), position);
+    Mob_MoveRootParts(LayoutRes_Get(0x4B, 1), (const Vec3A *)position);
     Mob_SetFrame(LayoutRes_Get(0x4B, 1), 0x105);
     Mob_SetPriority(LayoutRes_Get(0x4B, 1), 0xB);
     Mob_SetPartFlags(LayoutRes_Get(0x4B, 1), 0x200);
     void *layout = LayoutRes_Get(0x4B, 1);
-    menu->mob = Mob_CreateOrFail(1, layout, -1, 0, 0);
+    menu->mob = Mob_CreateOrFail(1, (Script *)layout, -1, 0, 0);
     *((Display *)menu->mob)->motion = motion;
 
     Layout *scene = &menu->indicator;
@@ -56,20 +48,20 @@ void ModeSelect_LoadAssets(ModeSelect *menu)
     Layout_SetPriority(scene, 0xB);
     Layout_SetLayer(scene, 0);
 
-    int part = Mob_FindPart(((Display *)menu->mob)->mob, s_shar_32x32);
+    int part = Mob_FindPart((Script *)(((Display *)menu->mob)->mob), s_shar_32x32);
     if (part != -1) {
-        Mob_SetPartFrame(((Display *)menu->mob)->mob, part, 0x134);
-        Mob_SetPartImage(((Display *)menu->mob)->mob, part, 0, 0x134000C);
+        Mob_SetPartFrame((Script *)(((Display *)menu->mob)->mob), part, 0x134);
+        Mob_SetPartImage((Script *)(((Display *)menu->mob)->mob), part, 0, 0x134000C);
     }
-    part = Mob_FindPart(((Display *)menu->mob)->mob, s_mode_ttl02);
+    part = Mob_FindPart((Script *)(((Display *)menu->mob)->mob), s_mode_ttl02);
     if (part != -1) {
-        Mob_SetPartFrame(((Display *)menu->mob)->mob, part, 0x134);
-        Mob_SetPartImage(((Display *)menu->mob)->mob, part, 0, 0x134000C);
+        Mob_SetPartFrame((Script *)(((Display *)menu->mob)->mob), part, 0x134);
+        Mob_SetPartImage((Script *)(((Display *)menu->mob)->mob), part, 0, 0x134000C);
     }
-    part = Mob_FindPart(((Display *)menu->mob)->mob, s_shar_icon);
+    part = Mob_FindPart((Script *)(((Display *)menu->mob)->mob), s_shar_icon);
     if (part != -1) {
-        Mob_SetPartFrame(((Display *)menu->mob)->mob, part, 0x134);
-        Mob_SetPartImage(((Display *)menu->mob)->mob, part, 0, 0x1340011);
+        Mob_SetPartFrame((Script *)(((Display *)menu->mob)->mob), part, 0x134);
+        Mob_SetPartImage((Script *)(((Display *)menu->mob)->mob), part, 0, 0x1340011);
     }
 }
 }

@@ -7,6 +7,17 @@
 #include "game/script.h"
 #include "game/vec_ops.h"
 #include "game/game_flags.h"
+#include "game/area_shape_funcs.h"
+#include "game/bg_field_funcs.h"
+#include "game/event_funcs.h"
+#include "game/field_funcs.h"
+#include "game/field_scene_funcs.h"
+#include "game/field_trigger_funcs.h"
+#include "game/script_context_funcs.h"
+#include "game/script_funcs.h"
+#include "game/shape_funcs.h"
+#include "game/sphere_funcs.h"
+#include "game/vfpu_funcs.h"
 
 struct TriggerZone : DesignMarker {
     short Id() const { return id & 0xFFFF; }
@@ -14,35 +25,12 @@ struct TriggerZone : DesignMarker {
 
 extern "C" {
 extern AreaShapeNode g_AreaShapeList;
-Script *Field_GetScript(void);
-int BgField_GetDesign(void);
-int Event_IsActive(void);
-int Field_IsActive(void);
-void *Field_Get(void);
-void FieldScene_ClearPadToggle(void *);
-void ScriptContext_SetActor(Actor *);
-int Sphere_Overlaps(const Vec3WA *, const Vec3WA *, float, float);
-int Shape_ContainsPoint(const Vec3WA *, TriggerZone *, const Vec3WA *);
-AreaShape *AreaShape_FindByShape(TriggerZone *);
-int *FieldTrigger_GetScripts(void);
-TriggerZone *FieldTrigger_GetCurrentAndScript(Vec3WA *);
-void FieldTrigger_SetCurrent(TriggerZone *, int);
-void FieldTrigger_ClearCurrent(void);
-int FieldTrigger_GetLastId(void);
-void FieldTrigger_SetLastId(int);
-int FieldTrigger_GetLeaveScript(void);
-TriggerZone *FieldTrigger_GetZone(void);
-void FieldTrigger_SetZone(TriggerZone *);
-int FieldTrigger_GetZoneLeaveScript(void);
-void FieldTrigger_SetZoneLeaveScript(int);
-void FieldTrigger_SetScriptValue(int);
-void Script_PrepareSubAt(Script *, int, int);
 }
 
 inline int IsInside(AreaShape *area, TriggerZone *zone, const Vec3WA *point)
 {
     const Vec3WA *center = area->owner ? &((Actor *)area->owner)->position : (Vec3WA *)area->shape;
-    return Shape_ContainsPoint(center, zone, point);
+    return Shape_ContainsPoint((const Vec4A *)center, (const Shape *)zone, (const Vec4A *)point);
 }
 
 inline int IsPressed(const PadButton &button)
@@ -52,9 +40,9 @@ inline int IsPressed(const PadButton &button)
 
 inline void ClearPadToggle()
 {
-    void *field = Field_Get();
+    void *field = (void *)Field_Get();
     if (field)
-        FieldScene_ClearPadToggle(field);
+        FieldScene_ClearPadToggle((FieldScene *)field);
 }
 
 inline void Distance(Vec3WA &out, const Vec3WA &a, const Vec3WA &b)
@@ -67,7 +55,7 @@ inline void Distance(Vec3WA &out, const Vec3WA &a, const Vec3WA &b)
 
 void Actor_UpdateTriggerZone(Actor *actor, int force)
 {
-    Script *script = Field_GetScript();
+    Script *script = (Script *)Field_GetScript();
     int hasDesign = BgField_GetDesign();
     TriggerZone *best = 0;
     float nearest = 999999.9f;
@@ -92,7 +80,7 @@ void Actor_UpdateTriggerZone(Actor *actor, int force)
     position.y = actor->pos.y;
     position.z = actor->pos.z;
     if (actor->pendingTrigger != -1 && !force) {
-        int *scripts = FieldTrigger_GetScripts();
+        int *scripts = (int *)FieldTrigger_GetScripts();
         Script_PrepareSubAt(script, 1, scripts[actor->pendingTrigger]);
         Script_UpdateSub(script, 1);
         actor->pendingTrigger = -1;
@@ -103,7 +91,7 @@ void Actor_UpdateTriggerZone(Actor *actor, int force)
         }
     }
     if (actor->kind == 0 && !force) {
-        TriggerZone *current = FieldTrigger_GetCurrentAndScript(&unused);
+        TriggerZone *current = (TriggerZone *)FieldTrigger_GetCurrentAndScript(&unused);
         if (current) {
             AreaShape *area = AreaShape_FindByShape(current);
             if (!area || !IsInside(area, current, &position)) {
@@ -132,26 +120,26 @@ void Actor_UpdateTriggerZone(Actor *actor, int force)
         if (area->fieldObj && (area->fieldObj->flags & 0x10000))
             continue;
         if (!(0x80 & zone->flags)) {
-            if (!Sphere_Overlaps(&position, center, 0.0f, 15.0f))
+            if (!Sphere_Overlaps((const Vec3Copy *)&position, (const Vec3Copy *)center, 0.0f, 15.0f))
                 continue;
         }
-        if (!Shape_ContainsPoint(center, zone, &position))
+        if (!Shape_ContainsPoint((const Vec4A *)center, (const Shape *)zone, (const Vec4A *)&position))
             continue;
         if (zone->flags & 0x80) {
-            TriggerZone *current = FieldTrigger_GetZone();
+            TriggerZone *current = (TriggerZone *)FieldTrigger_GetZone();
             if (zone == current)
                 continue;
             int *entry = (int *)script->base + id;
             if (current && !force) {
                 Script *sub = &script->subs[2];
                 if (sub->base + entry[2] == sub->base + *((int *)script->base + current->Id() + 2)) {
-                    FieldTrigger_SetZone(zone);
+                    FieldTrigger_SetZone((int)zone);
                     continue;
                 }
             }
             Script_PrepareSubAt(script, 2, entry[2]);
             Script_UpdateSub(script, 2);
-            FieldTrigger_SetZone(zone);
+            FieldTrigger_SetZone((int)zone);
             continue;
         }
         if (force)
@@ -191,7 +179,7 @@ void Actor_UpdateTriggerZone(Actor *actor, int force)
         short id = best->Id();
         if (FieldTrigger_GetLastId() != id) {
             ClearPadToggle();
-            FieldTrigger_SetCurrent(best, id);
+            FieldTrigger_SetCurrent((int)best, id);
             Script_PrepareSubAt(script, 1, *((int *)script->base + id + 2));
             Script_UpdateSub(script, 1);
             if (Event_IsActive()) {
@@ -202,7 +190,7 @@ void Actor_UpdateTriggerZone(Actor *actor, int force)
     }
     if (actor->kind)
         return;
-    TriggerZone *current = FieldTrigger_GetZone();
+    TriggerZone *current = (TriggerZone *)FieldTrigger_GetZone();
     if (!current)
         return;
     AreaShape *area = AreaShape_FindByShape(current);

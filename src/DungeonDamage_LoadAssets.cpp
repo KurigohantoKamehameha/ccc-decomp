@@ -1,14 +1,14 @@
 #include "game/mob.h"
 #include "game/dungeon_damage.h"
+#include "game/dungeon_damage_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/task_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *LayoutRes_Get(int, int);
-struct Mob *Mob_CreateOrFail(int, void *, int, int, int);
-void Mob_SetPriority(void *, int);
 void Task_AddChild(void *, void *);
-void Task_SetPriority(void *, int);
 extern void *g_RootTask;
 
 void DungeonDamage_LoadAssets(DungeonDamage *dungeonDamage)
@@ -22,7 +22,7 @@ void DungeonDamage_LoadAssets(DungeonDamage *dungeonDamage)
         Mob_SetPriority(dungeonDamage->slots[i].mob->layout, 0);
     }
     Task_AddChild(g_RootTask, dungeonDamage);
-    Task_SetPriority(dungeonDamage, 7);
+    Task_SetPriority((Backlog *)dungeonDamage, 7);
 }
 #ifdef __cplusplus
 }

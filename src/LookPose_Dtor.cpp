@@ -1,6 +1,7 @@
-#include "game/funcs.h"
+#include "game/look_pose_funcs.h"
+#include "game/mem_funcs.h"
 
-extern "C" void LookPose_Dtor(void *p, int flag)
+void LookPose_Dtor(void *p, int flag)
 {
     if (p && (flag & 1))
         Mem_Free(p);

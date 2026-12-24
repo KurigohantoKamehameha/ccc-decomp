@@ -1,7 +1,9 @@
-extern "C" void *g_BattleEffectLoader;
-extern "C" void BattleEffectLoader_ReleaseField(void *);
+#include "game/battle_effect_funcs.h"
+#include "game/battle_effect_loader_funcs.h"
 
-extern "C" void BattleEffect_ReleaseField(void)
+extern "C" void *g_BattleEffectLoader;
+
+void BattleEffect_ReleaseField(void)
 {
     if (g_BattleEffectLoader)
         BattleEffectLoader_ReleaseField(g_BattleEffectLoader);

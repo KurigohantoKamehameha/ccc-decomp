@@ -1,15 +1,15 @@
 #include "game/vec.h"
 #include "game/save.h"
 #include "game/game_flags.h"
+#include "game/bg_field_funcs.h"
+#include "game/footstep_funcs.h"
+#include "game/sound_funcs.h"
 
 extern "C" {
 extern void *g_Sound;
-int Footstep_GetEffectId(void);
-int BgField_CheckCurrentWalkable(const Vec3WA *);
-void Sound_PlaySeAtPos(void *, int, Vec3WA *, float, float, float, float);
 }
 
-extern "C" void Footstep_PlaySe(void *self, int k, int mask, const Vec3WA *pos)
+void Footstep_PlaySe(void *self, int k, int mask, const Vec3WA *pos)
 {
     int id = -1;
     if ((*(int *)&g_GameState.flags) & 0x80000000)
@@ -184,6 +184,6 @@ extern "C" void Footstep_PlaySe(void *self, int k, int mask, const Vec3WA *pos)
         Vec3WA p;
         if (pos)
             p = *pos;
-        Sound_PlaySeAtPos(g_Sound, id, &p, 5.0f, 24.0f, 1.0f, 0.5f);
+        Sound_PlaySeAtPos((int)g_Sound, id, &p, 5.0f, 24.0f, 1.0f, 0.5f);
     }
 }

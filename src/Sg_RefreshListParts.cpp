@@ -1,7 +1,8 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/layout.h"
 #include "game/sg.h"
+#include "game/int_ring_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/sg_funcs.h"
 
 extern "C" {
 typedef struct P {
@@ -10,8 +11,6 @@ typedef struct P {
 } P;
 
 extern P D_089B9518[1];
-int IntRing_Get(void *, int *, unsigned int);
-void Sg_BuildRings(void *);
 
 void Sg_RefreshListParts(Sg *sg)
 {
@@ -19,9 +18,9 @@ void Sg_RefreshListParts(Sg *sg)
     unsigned int i;
     for (i = 0; i < 10; i++) {
         int v = -1;
-        if (IntRing_Get((char *)&sg->rings[2], &v, i)) {
+        if (IntRing_Get(&sg->rings[2], &v, i)) {
             new_var = D_089B9518[i].a;
-            Layout_SetPartNamed((Layout *)((char *)&sg->layout), new_var, v);
+            Layout_SetPartNamed((Layout *)((char *)&sg->layout), (const char *)new_var, v);
         }
     }
 

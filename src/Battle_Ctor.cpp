@@ -1,4 +1,7 @@
 #include "game/battle.h"
+#include "game/battle_funcs.h"
+#include "game/battle_side_funcs.h"
+#include "game/chara_param_funcs.h"
 
 extern "C" {
 struct Row {
@@ -9,10 +12,7 @@ struct Row {
 extern Row g_BattleCameraPresets[1];
 extern void *Battle_vtable[1];
 void Task_Ctor(Battle *, void *);
-void *BattleSide_Ctor(void *);
 void __vec_new(void *, int, int, void *(*)(void *));
-void Battle_Init(Battle *, int);
-int CharaParam_GetId(int);
 
 Battle *Battle_Ctor(Battle *battle, int arg)
 {
@@ -41,7 +41,7 @@ Battle *Battle_Ctor(Battle *battle, int arg)
     battle->loadState = 0;
     battle->turn = 0;
     battle->resultFlags = 0;
-    __vec_new(battle->side, 2, 0x10C, BattleSide_Ctor);
+    __vec_new(battle->side, 2, 0x10C, (void *(*)(void *))BattleSide_Ctor);
     battle->savedTrack = -1;
     battle->track = -1;
     battle->voiceFlags = 0;
@@ -89,7 +89,7 @@ Battle *Battle_Ctor(Battle *battle, int arg)
     battle->extraSkillFlags = 0;
     battle->savedNear = 0.0f;
     battle->savedFar = 0.0f;
-    Battle_Init(battle, arg);
+    Battle_Init(battle, (BattleParam *)arg);
     battle->loadState = 1;
     bool set;
     if (battle->battleId == -1) {

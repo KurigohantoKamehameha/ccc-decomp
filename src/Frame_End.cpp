@@ -1,30 +1,21 @@
-#include "game/funcs.h"
 #include "game/save.h"
 #include "game/screen_buffers.h"
+#include "game/battle_funcs.h"
+#include "game/bg_field_funcs.h"
+#include "game/effect_system_funcs.h"
+#include "game/frame_funcs.h"
+#include "game/gfx_cmd_funcs.h"
+#include "game/gfx_funcs.h"
+#include "game/install_task_funcs.h"
+#include "game/screen_break_funcs.h"
+#include "game/screen_fx_funcs.h"
+#include "game/system_dialog_funcs.h"
 
 extern "C" {
 extern unsigned char g_EffectsBeforeUi;
 extern unsigned char g_FrameInterval;
 extern void *g_SystemDialog;
-extern void EffectSystem_DrawFront(void);
-extern void EffectSystem_DrawBack(void);
-extern void EffectSystem_DrawOverlay(void);
-extern void BgField_DrawCurrentFrontModels(void);
-extern void ScreenFx_Ctor(ScreenBuffers *);
-extern void ScreenFx_Begin(ScreenBuffers *);
-extern void ScreenFx_DrawBloom(ScreenBuffers *, int, int, int);
-extern void ScreenFx_DrawZoom(ScreenBuffers *, int, float);
-extern void ScreenFx_DrawShifted(ScreenBuffers *, int, int);
-extern void ScreenFx_End(ScreenBuffers *);
 extern void ScreenFilter_Draw(int);
-extern void GfxCmd_FlushFront(void);
-extern void ScreenBreak_Draw(void);
-extern void Gfx_FinishList(void);
-extern void Battle_HandleSuspend(void);
-extern void SystemDialog_UpdateDialogs(void *);
-extern void *InstallTask_Get(void);
-extern void InstallTask_UpdateDialog(void *);
-extern void Gfx_SwapBuffers(void);
 
 void Frame_End(void)
 {
@@ -56,11 +47,11 @@ void Frame_End(void)
     Gfx_FinishList();
     Battle_HandleSuspend();
     Gfx_WaitVblank(g_FrameInterval);
-    SystemDialog_UpdateDialogs(g_SystemDialog);
+    SystemDialog_UpdateDialogs((SystemDialog *)g_SystemDialog);
     {
         void *p = InstallTask_Get();
         if (p)
-            InstallTask_UpdateDialog(p);
+            InstallTask_UpdateDialog((InstallTask *)p);
     }
     Gfx_SwapBuffers();
 }

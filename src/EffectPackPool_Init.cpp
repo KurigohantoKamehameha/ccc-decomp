@@ -1,8 +1,9 @@
 #include "game/effect_pack.h"
+#include "game/effect_pack_funcs.h"
+#include "game/effect_pack_pool_funcs.h"
 
 extern "C" {
 extern struct EffectPackPool g_EffectPackPool;
-void EffectPack_Clear(struct EffectPack *);
 
 char *EffectPackPool_Init(char *base, int n)
 {

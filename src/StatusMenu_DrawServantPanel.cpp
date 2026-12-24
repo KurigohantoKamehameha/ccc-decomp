@@ -1,4 +1,7 @@
 #include "game/panel_surface.h"
+#include "game/gauge_funcs.h"
+#include "game/status_menu_funcs.h"
+#include "game/surface_funcs.h"
 
 struct Widget {
     char pad[0x44];
@@ -26,10 +29,7 @@ struct Board {
     Gauge right;
 };
 
-extern "C" void Surface_Draw(Surface *);
-extern "C" void Gauge_Draw(Gauge *);
-
-extern "C" void StatusMenu_DrawServantPanel(Board *board)
+void StatusMenu_DrawServantPanel(Board *board)
 {
     for (int i = 0; i < 5; i++) {
         board->a[i].draw();

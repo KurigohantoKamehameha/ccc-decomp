@@ -1,6 +1,10 @@
 #include "game/vec.h"
 #include "game/shadow.h"
 #include "game/collision.h"
+#include "game/psp_funcs.h"
+#include "game/vfpu_funcs.h"
+#include "game/shadow_funcs.h"
+#include "game/camera_funcs.h"
 
 typedef struct Cell {
     int n;
@@ -27,17 +31,10 @@ typedef struct Sys {
 
 extern "C" {
 extern Off D_08A29888[21];
-void Vfpu_Mat4Identity(Mat4A *);
-Mat4A *Camera_GetProjection(void *);
-Mat4A *Camera_GetView(void *);
-void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *);
-void sceGuSetMatrix(int, Mat4A *);
-void sceGuTexImage(int, int, int, int, void *);
 Sys *BgField_GetLight(void);
-void Shadow_DrawTriangle(Vec3WA *, int, unsigned int);
 }
 
-extern "C" void Shadow_DrawOnGround(Shadow *o, CollisionMesh *collisionMesh, int *seen, int unused, void *a, float alpha)
+void Shadow_DrawOnGround(Shadow *o, CollisionMesh *collisionMesh, int *seen, int unused, void *a, float alpha)
 {
     Vec3WA v[3];
     Mat4A m;
@@ -52,8 +49,8 @@ extern "C" void Shadow_DrawOnGround(Shadow *o, CollisionMesh *collisionMesh, int
         bias.m[5] = -0.5f;
         bias.m[8] = 0.5f;
         bias.m[9] = 0.5f;
-        proj = Camera_GetProjection(&o->camera);
-        Mat4A *view = Camera_GetView(&o->camera);
+        proj = (Mat4A *)Camera_GetProjection(&o->camera);
+        Mat4A *view = (Mat4A *)Camera_GetView(&o->camera);
         Vfpu_Mat4Mul(&m, proj, view);
         Vfpu_Mat4Mul(&m, &bias, &m);
         sceGuSetMatrix(3, &m);
@@ -109,7 +106,7 @@ extern "C" void Shadow_DrawOnGround(Shadow *o, CollisionMesh *collisionMesh, int
                         v[1].y += 0.01f;
                         v[2].y += 0.01f;
                         col = BgField_GetLight()->color;
-                        Shadow_DrawTriangle(v, -1,
+                        Shadow_DrawTriangle((Vec4 *)v, -1,
                             ((int)(alpha * 255.0f) & 0xFF) << 24 | (col >> 16 & 0xFF) << 16 | (col >> 8 & 0xFF) << 8 |
                                 (col & 0xFF));
                     }

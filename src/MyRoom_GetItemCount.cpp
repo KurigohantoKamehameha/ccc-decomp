@@ -1,14 +1,6 @@
 #include "game/save.h"
 #include "game/my_room.h"
-extern "C" {
-int MyRoom_HasFlag4A(MyRoom *);
-int MyRoom_HasFlag4B(MyRoom *);
-int MyRoom_HasFlag7D(MyRoom *);
-int MyRoom_CountCostumes(int);
-int MyRoom_CountOwnedCostumes(int);
-int MyRoom_CountExtraItems(int);
-}
-
+#include "game/my_room_funcs.h"
 static inline int GetCase2(void)
 {
     int r = 0;
@@ -53,7 +45,7 @@ static inline int GetCase3(void)
     return r;
 }
 
-extern "C" int MyRoom_GetItemCount(MyRoom *myRoom)
+int MyRoom_GetItemCount(MyRoom *myRoom)
 {
     int r = 0;
     switch (myRoom->mode) {

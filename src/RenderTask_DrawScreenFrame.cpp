@@ -1,13 +1,12 @@
 #include "game/mob_part.h"
 #include "game/gfx_vertex.h"
 #include "game/mob_layout.h"
+#include "game/render_task_funcs.h"
+#include "game/skill_icon_funcs.h"
 
 extern "C" {
-
 extern int g_DialogWindowLayer;
 extern void Gfx_DrawPoly(float, float, TexColorVertex *, int, int, int, int, int);
-extern void *SkillIcon_Get(void);
-extern void SkillIcon_RequestFromFrame(void *);
 
 int RenderTask_DrawScreenFrame(MobLayout *mobLayout, MobPart *mobPart)
 {
@@ -94,9 +93,9 @@ int RenderTask_DrawScreenFrame(MobLayout *mobLayout, MobPart *mobPart)
     v[3].x = 477.0f;
     v[3].y = 272.0f;
     Gfx_DrawPoly(0.0f, 0.0f, v, 0x100, mobPart->flip, -1, layer, mobPart->priority);
-    void *p = SkillIcon_Get();
+    void *p = (void *)SkillIcon_Get();
     if (p) {
-        SkillIcon_RequestFromFrame(p);
+        SkillIcon_RequestFromFrame((SkillIcon *)p);
     }
     return 1;
 }

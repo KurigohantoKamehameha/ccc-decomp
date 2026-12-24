@@ -1,13 +1,12 @@
 #include "game/actor_flag_groups.h"
 #include "game/save.h"
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/actor_funcs.h"
 #include "game/game_flags.h"
+#include "game/chara_res_funcs.h"
+#include "game/event_funcs.h"
+#include "game/proc_funcs.h"
 
 extern "C" {
-extern unsigned char Event_IsActive(void);
-
 void Proc_UpdateAnimations(void)
 {
     if (!CharaRes_AllReady())

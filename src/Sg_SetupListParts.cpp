@@ -1,5 +1,8 @@
 #include "game/layout.h"
 #include "game/sg.h"
+#include "game/int_ring_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/sg_funcs.h"
 extern "C" {
 struct Entry {
     const char *name;
@@ -8,13 +11,6 @@ struct Entry {
 
 extern const Entry D_089B9518[10];
 extern const char s_chr_bg00_00[1];
-void Layout_SetPartNamed(Layout *, const char *, int);
-void Layout_GetPartImageNamed(Layout *, const char *, int *);
-void IntRing_NewOrFail(IntRing *, int);
-void IntRing_Set(IntRing *, int *, int);
-unsigned int IntRing_GetSize(IntRing *);
-void Sg_BuildRings(Sg *);
-int Sg_IsAllUnlocked(Sg *);
 
 inline int Item(Sg *s, int j)
 {

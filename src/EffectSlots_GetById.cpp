@@ -1,4 +1,5 @@
 #include "game/effect_slot.h"
+#include "game/effect_slots_funcs.h"
 
 extern "C" {
 extern EffectSlot g_EffectSlots[0x24];

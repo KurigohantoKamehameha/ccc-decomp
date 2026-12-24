@@ -1,13 +1,10 @@
 #include "game/actor_funcs.h"
+#include "game/bg_field_funcs.h"
+#include "game/effect_funcs.h"
+#include "game/effect_system_funcs.h"
+#include "game/footstep_funcs.h"
 
 extern "C" {
-int Footstep_GetEffectId(void);
-int *BgField_Get(void);
-ActorEffect *EffectSystem_Create(int, int);
-void Effect_SetMatrix(ActorEffect *, void *);
-float Effect_GetMaxLife(ActorEffect *);
-void Effect_Delete(ActorEffect *);
-
 inline bool Live(ActorEffect *t)
 {
     return t->data && t->list && t->tracks;
@@ -34,7 +31,7 @@ void Actor_SpawnStepEffect(Actor *actor, Mat4Axes *mat)
 {
     int id = Footstep_GetEffectId();
     int area = -1;
-    int *bg = BgField_Get();
+    int *bg = (int *)BgField_Get();
     if (bg)
         area = *bg;
     if (area != -1 && id != -1) {
@@ -46,9 +43,9 @@ void Actor_SpawnStepEffect(Actor *actor, Mat4Axes *mat)
             ActorEffect *t = actor->effects[i];
             if (!t) {
                 done = true;
-                t = actor->effects[i] = EffectSystem_Create(id, 1);
+                t = actor->effects[i] = (ActorEffect *)EffectSystem_Create(id, 1);
                 if (t)
-                    Effect_SetMatrix(t, mat);
+                    Effect_SetMatrix((Effect *)t, mat);
                 break;
             }
             float age = Time5(t);
@@ -59,10 +56,10 @@ void Actor_SpawnStepEffect(Actor *actor, Mat4Axes *mat)
         }
         if (!done) {
             if (Live7(actor->effects[pick]))
-                Effect_Delete(actor->effects[pick]);
-            ActorEffect *t = actor->effects[pick] = EffectSystem_Create(id, 1);
+                Effect_Delete((Effect *)actor->effects[pick]);
+            ActorEffect *t = actor->effects[pick] = (ActorEffect *)EffectSystem_Create(id, 1);
             if (t)
-                Effect_SetMatrix(t, mat);
+                Effect_SetMatrix((Effect *)t, mat);
         }
     }
 }

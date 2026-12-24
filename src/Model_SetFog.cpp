@@ -1,6 +1,7 @@
 #include "game/model.h"
+#include "game/model_funcs.h"
 
-extern "C" void Model_SetFog(Model *o, float a, float b, int c)
+void Model_SetFog(Model *o, float a, float b, int c)
 {
     o->fogNear = a;
     o->fogFar = b;

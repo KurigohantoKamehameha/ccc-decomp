@@ -1,8 +1,8 @@
 #include "game/event.h"
+#include "game/event_funcs.h"
+#include "game/event_res_funcs.h"
 
-extern "C" void EventRes_DisableActors(void *);
-
-extern "C" void Event_DisableActors(Event *s)
+void Event_DisableActors(Event *s)
 {
     EventRes_DisableActors(s->res);
 }

@@ -1,9 +1,9 @@
 #include "game/field_obj.h"
 #include "game/model.h"
+#include "game/field_obj_funcs.h"
 
 extern "C" {
 extern int D_08A29648;
-void FieldObj_SetModelColor(struct FieldObj *, int);
 
 void FieldObj_StartDarken(FieldObj *fieldObj, int a)
 {

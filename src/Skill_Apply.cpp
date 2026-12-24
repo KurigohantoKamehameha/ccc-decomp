@@ -1,3 +1,8 @@
+#include "game/damage_funcs.h"
+#include "game/enemy_id_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/chara_funcs.h"
+
 struct Req;
 inline int RF14(Req *);
 
@@ -53,18 +58,7 @@ inline int RF14(Req *r)
 extern "C" {
 int SkillData_Get0E(int);
 int SkillData_Get10(int);
-void *Chara_GetParamId(void *);
-int EnemyId_IsSkill21Target(void *);
 int Damage_CalcPhysical(void *, void *, Hit *);
-void Chara_AddHp(void *, int);
-void Chara_AddMp(void *, int);
-int Damage_CalcMagic(void *, void *, Req *, bool);
-int Chara_GetLuck(void *);
-int Chara_GetHp(void *);
-int Chara_GetMp(void *);
-int Chara_GetMaxHp(void *);
-void Chara_SetHp(void *, int);
-int rand(void);
 }
 
 struct Rng {
@@ -114,7 +108,7 @@ inline void Set(Hit &h, int v, Req *r, int t, void *c)
     h.multiplier = r->multiplier;
     h.damageCut = r->damageCut;
     if (t == 0x21)
-        h.canCrit = (unsigned char)EnemyId_IsSkill21Target(Chara_GetParamId(c));
+        h.canCrit = (unsigned char)EnemyId_IsSkill21Target((int)Chara_GetParamId((Actor *)c));
 }
 
 extern "C" int Skill_Apply(void *self, void *actor, Req *zzr, int *type)
@@ -150,7 +144,7 @@ extern "C" int Skill_Apply(void *self, void *actor, Req *zzr, int *type)
         h.multiplier = zzr->multiplier;
         h.damageCut = zzr->damageCut;
         if (kind == want) {
-            h.canCrit = (unsigned char)EnemyId_IsSkill21Target(Chara_GetParamId(actor));
+            h.canCrit = (unsigned char)EnemyId_IsSkill21Target((int)Chara_GetParamId((Actor *)actor));
             if (h.canCrit == 1) {
                 h.critBonus = 100;
                 zzr->crit = 1;
@@ -165,8 +159,8 @@ extern "C" int Skill_Apply(void *self, void *actor, Req *zzr, int *type)
             a = 0;
             b = 0;
         }
-        Chara_AddHp(actor, -a);
-        Chara_AddMp(actor, -b);
+        Chara_AddHp((Actor *)actor, -a);
+        Chara_AddMp((Actor *)actor, -b);
         break;
     }
     case 14:
@@ -175,15 +169,15 @@ extern "C" int Skill_Apply(void *self, void *actor, Req *zzr, int *type)
     case 31:
     case 39: {
         bool mp = false;
-        ret = Damage_CalcMagic(self, actor, zzr, mp);
+        ret = Damage_CalcMagic((Actor *)self, (Actor *)actor, (SkillDamage *)zzr, mp);
     } break;
     case 17:
-        ret = Damage_CalcMagic(self, actor, zzr, 0);
+        ret = Damage_CalcMagic((Actor *)self, (Actor *)actor, (SkillDamage *)zzr, 0);
         break;
     case 20: {
         float atk = (float)(zzr->startHp * SkillData_Get10(zzr->skill)) / 100.0f;
         float eva = -*(float *)&zzr->f2C_;
-        int lo = ClampR((int)(256.0f - (float)Chara_GetLuck(actor) * 0.5f + eva), 0, 256);
+        int lo = ClampR((int)(256.0f - (float)Chara_GetLuck((Actor *)actor) * 0.5f + eva), 0, 256);
         int span = 257 - lo;
         Rng g;
         int n = ClampR(lo + g.next(rand()) % span, 0, 256);
@@ -193,7 +187,7 @@ extern "C" int Skill_Apply(void *self, void *actor, Req *zzr, int *type)
         ret = q > 0;
         if (zzr->preview)
             d = 0;
-        Chara_AddHp(actor, -d);
+        Chara_AddHp((Actor *)actor, -d);
         break;
     }
     case 21:
@@ -201,10 +195,10 @@ extern "C" int Skill_Apply(void *self, void *actor, Req *zzr, int *type)
         float zero = 0.0f;
         int k = 0x23;
         float hund = 100.0f;
-        float x = (float)(Chara_GetHp(actor) * SkillData_Get10(zzr->skill)) / hund;
+        float x = (float)(Chara_GetHp((Actor *)actor) * SkillData_Get10(zzr->skill)) / hund;
         float y = zero;
         if (*type == k)
-            y = (float)(Chara_GetMp(actor) * SkillData_Get10(zzr->skill)) / hund;
+            y = (float)(Chara_GetMp((Actor *)actor) * SkillData_Get10(zzr->skill)) / hund;
         float z = (256 - zzr->damageCut) * 0.00390625f;
         int a = AtLeast((int)(x * z), 0);
         int b = AtLeast((int)(y * z), 0);
@@ -217,14 +211,14 @@ extern "C" int Skill_Apply(void *self, void *actor, Req *zzr, int *type)
             a = 0;
             d = 0;
         }
-        Chara_AddHp(actor, -a);
+        Chara_AddHp((Actor *)actor, -a);
         if (*type == k)
-            Chara_AddMp(actor, -d);
+            Chara_AddMp((Actor *)actor, -d);
         break;
     }
     case 22:
     case 38: {
-        float x = (float)(Chara_GetMaxHp(actor) * SkillData_Get10(zzr->skill)) / 100.0f;
+        float x = (float)(Chara_GetMaxHp((Actor *)actor) * SkillData_Get10(zzr->skill)) / 100.0f;
         float z = (256 - zzr->damageCut) * 0.00390625f;
         float k = zzr->reduction ? 0.5f : 1.0f;
         int a = AtLeast((int)(x * z * k), 0);
@@ -233,25 +227,25 @@ extern "C" int Skill_Apply(void *self, void *actor, Req *zzr, int *type)
         ret = zzr->hp > 0;
         if (zzr->preview)
             d = 0;
-        Chara_AddHp(actor, -d);
+        Chara_AddHp((Actor *)actor, -d);
         break;
     }
     case 23:
-        Chara_SetHp(actor, 0);
+        Chara_SetHp((Actor *)actor, 0);
         break;
     case 24:
         zzr->hp = 99999;
         ret = 1;
-        Chara_AddHp(actor, -99999);
+        Chara_AddHp((Actor *)actor, -99999);
         break;
     case 34: {
         bool mp = true;
-        ret = Damage_CalcMagic(self, actor, zzr, mp);
+        ret = Damage_CalcMagic((Actor *)self, (Actor *)actor, (SkillDamage *)zzr, mp);
     } break;
     case 36:
         break;
     case 40:
-        Chara_SetHp(actor, 0);
+        Chara_SetHp((Actor *)actor, 0);
         break;
     }
     return ret;

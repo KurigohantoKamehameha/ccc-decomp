@@ -1,8 +1,5 @@
 #include "game/actor_funcs.h"
-
-extern "C" {
-void Model_ShowMesh(Model *model, const char *name, int show);
-}
+#include "game/model_funcs.h"
 
 void Actor_ShowShape(Actor *actor, const char *name, int show)
 {

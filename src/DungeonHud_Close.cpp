@@ -1,5 +1,9 @@
 #include "game/task.h"
-#include "game/funcs.h"
+#include "game/dungeon_hud_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 struct C : Task {
     int statusMob;
@@ -14,10 +18,8 @@ struct C : Task {
 
 extern "C" char g_CommonModelB[1], g_CommonModelA[1];
 extern "C" C *g_DungeonHud;
-extern "C" void ResTable_Remove(int);
-extern "C" void Mob_Delete(int);
 
-extern "C" void DungeonHud_Close(void)
+void DungeonHud_Close(void)
 {
     if (g_DungeonHud) {
         LayoutRes_Unload(0x29);
@@ -26,8 +28,8 @@ extern "C" void DungeonHud_Close(void)
         TexBank_Free(0x1C);
         TexBank_Free(0x116);
         ResTable_Remove(0x14);
-        Mob_Delete(g_DungeonHud->statusMob);
-        Mob_Delete(g_DungeonHud->logMob);
+        Mob_Delete((Mob *)g_DungeonHud->statusMob);
+        Mob_Delete((Mob *)g_DungeonHud->logMob);
         delete g_DungeonHud;
         g_DungeonHud = 0;
     }

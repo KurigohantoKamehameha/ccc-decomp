@@ -1,6 +1,8 @@
+#include "game/field_trigger_funcs.h"
+
 extern "C" int AreaTrigger_Reset();
 
-extern "C" void FieldTrigger_Init(void)
+void FieldTrigger_Init(void)
 {
     AreaTrigger_Reset();
 }

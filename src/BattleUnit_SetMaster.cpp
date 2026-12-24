@@ -1,6 +1,6 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/battle_unit.h"
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
 
 extern "C" {
 void BattleUnit_SetMaster(BattleUnit *unit, int param_2)

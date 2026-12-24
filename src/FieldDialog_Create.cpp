@@ -1,9 +1,9 @@
-#include "game/funcs.h"
 #include "game/field_dialog.h"
+#include "game/field_dialog_funcs.h"
+#include "game/mem_funcs.h"
 extern "C" struct FieldDialog *g_FieldDialog;
-extern "C" void FieldDialog_Ctor(struct FieldDialog *);
 
-extern "C" bool FieldDialog_Create(int arg0, int arg1, int arg2, int arg3)
+bool FieldDialog_Create(int arg0, int arg1, int arg2, int arg3)
 {
     if (!g_FieldDialog) {
         struct FieldDialog *r = 0;

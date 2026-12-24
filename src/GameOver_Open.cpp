@@ -1,8 +1,9 @@
-extern "C" void *g_GameOver;
-extern "C" void GameOver_RequestPack(void *);
+#include "game/game_over_funcs.h"
 
-extern "C" void GameOver_Open(void)
+extern "C" void *g_GameOver;
+
+void GameOver_Open(void)
 {
     if (g_GameOver)
-        GameOver_RequestPack(g_GameOver);
+        GameOver_RequestPack();
 }

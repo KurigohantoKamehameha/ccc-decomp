@@ -1,12 +1,12 @@
-#include "game/funcs.h"
-extern "C" int Script_Release(int);
+#include "game/mem_funcs.h"
+#include "game/script_funcs.h"
 
-extern "C" void Script_Dtor(int p0, int p1)
+void Script_Dtor(int p0, int p1)
 {
     if (p0 == 0) {
         return;
     }
-    Script_Release(p0);
+    Script_Release((Script *)p0);
     if ((p1 & 0x1) == 0) {
         return;
     }

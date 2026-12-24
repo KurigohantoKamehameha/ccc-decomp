@@ -1,6 +1,7 @@
 #include "game/my_room.h"
+#include "game/my_room_funcs.h"
 
-extern "C" void MyRoom_SetPhase(MyRoom *myRoom, int x)
+void MyRoom_SetPhase(MyRoom *myRoom, int x)
 {
     myRoom->phase = x;
 }

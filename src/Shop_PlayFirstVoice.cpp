@@ -1,6 +1,8 @@
-#include "game/funcs.h"
 #include "game/save.h"
 #include "game/shop.h"
+#include "game/flag_funcs.h"
+#include "game/shop_funcs.h"
+#include "game/sound_funcs.h"
 
 extern "C" {
 extern void *g_Sound;
@@ -65,6 +67,6 @@ void Shop_PlayFirstVoice(Shop *menu)
         Flag_Set(111, 0);
     }
     int delay = 0;
-    Sound_PlayVoice(g_Sound, (char *)voice, 1, delay, 0, 127);
+    Sound_PlayVoice((SoundView *)g_Sound, (int)((char *)voice), 1, delay, 0, 127);
 }
 }

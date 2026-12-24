@@ -4,6 +4,12 @@
 #include "game/script.h"
 #include "game/game_camera.h"
 #include "game/actor_funcs.h"
+#include "game/vfpu_funcs.h"
+#include "game/script_funcs.h"
+#include "game/script_op_funcs.h"
+#include "game/field_obj_funcs.h"
+#include "game/model_funcs.h"
+#include "game/libc_funcs.h"
 
 struct GameCameraView : GameCamera {
     void Set560(bool b) { camAnimPaused = b; }
@@ -26,9 +32,6 @@ struct __attribute__((aligned(16))) Mtx {
 };
 
 extern "C" GameCameraView *g_Camera;
-extern "C" unsigned int strlen(const char *s);
-extern "C" void Vfpu_Vec3Sub(Vec3Copy *, const Vec3Copy *, const Vec3Copy *);
-extern "C" void Vfpu_Vec3Normalize(Vec3Copy *, const Vec3Copy *);
 
 inline void Sub(Vec3Copy &o, const Vec3Copy &a, const Vec3Copy &b)
 {
@@ -61,10 +64,6 @@ extern "C" void GameCamera_StartFovStep(GameCameraView *c, int a, float f);
 extern "C" void GameCamera_HaltShake(GameCameraView *c);
 extern "C" void GameCamera_StartShakeEx(
     GameCameraView *c, int a, int b, float f, float g, float h, float i, float j, float k);
-extern "C" void Model_GetWorldMatrixById(void *a, int b, Mtx *m);
-extern "C" float sinf(float f);
-extern "C" float cosf(float f);
-extern "C" FieldObj *FieldObj_FindByName(int *name, int a);
 extern "C" void GameCamera_SetNear(GameCameraView *c, float f);
 extern "C" void GameCamera_SetFar(GameCameraView *c, float f);
 extern "C" void GameCamera_SetFovNow(GameCameraView *c, float f);
@@ -83,7 +82,7 @@ inline bool Check()
     return true;
 }
 
-extern "C" int *ScriptOp_Params(Script *s)
+int *ScriptOp_Params(Script *s)
 {
     Vec3WA t;
     Vec3WA *pt = &t;
@@ -435,7 +434,7 @@ extern "C" int *ScriptOp_Params(Script *s)
         FieldObj *o;
         int *p;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        o = FieldObj_FindByName(s->pc + 2, *a);
+        o = FieldObj_FindByName((const char *)(s->pc + 2), *a);
         if (o) {
             float ang = o->rotation.y;
             Vec3WA v;
@@ -457,7 +456,7 @@ extern "C" int *ScriptOp_Params(Script *s)
         FieldObj *o;
         int *p;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        o = FieldObj_FindByName(s->pc + 2, *a);
+        o = FieldObj_FindByName((const char *)(s->pc + 2), *a);
         if (o) {
             float ang = o->rotation.y;
             Vec3WA v;

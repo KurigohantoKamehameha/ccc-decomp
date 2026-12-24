@@ -1,6 +1,7 @@
 #include "game/palette.h"
+#include "game/palette_funcs.h"
 
-extern "C" int Palette_GetFormat(Palette *h)
+int Palette_GetFormat(Palette *h)
 {
     int r = -1;
     if (h) {

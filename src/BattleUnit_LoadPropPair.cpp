@@ -1,5 +1,6 @@
-#include "game/funcs.h"
-struct BattleUnit;
+#include "game/battle_prop_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/mem_funcs.h"
 
 inline void *operator new(unsigned n)
 {
@@ -16,23 +17,19 @@ struct O {
     X *prop;
 };
 
-extern "C" int BattleProp_LoadModel(X *, int, float);
-extern "C" int BattleProp_LoadMotions(X *, int);
-extern "C" void BattleUnit_DeleteProp(O *);
-
-extern "C" int BattleUnit_LoadPropPair(BattleUnit *unit, int modelFile, int motionFile)
+int BattleUnit_LoadPropPair(BattleUnit *unit, int modelFile, int motionFile)
 {
     if (!modelFile || !motionFile)
         return 0;
     ((O *)unit)->prop = new X;
     if (!((O *)unit)->prop)
         return 0;
-    if (!BattleProp_LoadModel(((O *)unit)->prop, modelFile, 0.01f)) {
-        BattleUnit_DeleteProp((O *)unit);
+    if (!BattleProp_LoadModel((BattleProp *)(((O *)unit)->prop), modelFile, 0.01f)) {
+        BattleUnit_DeleteProp((BattleUnit *)((O *)unit));
         return 0;
     }
-    if (!BattleProp_LoadMotions(((O *)unit)->prop, motionFile)) {
-        BattleUnit_DeleteProp((O *)unit);
+    if (!BattleProp_LoadMotions((BattleProp *)(((O *)unit)->prop), motionFile)) {
+        BattleUnit_DeleteProp((BattleUnit *)((O *)unit));
         return 0;
     }
     return 1;

@@ -1,12 +1,10 @@
 #include "game/battle.h"
 #include "game/vec_copy.h"
-
-extern "C" {
-void Vfpu_Vec3Sub(Pos3W *, const Pos3W *, const Pos3W *);
-void Vfpu_Vec3Add(Pos3W *, const Pos3W *, const Pos3W *);
-void Vfpu_Vec3Scale(Pos3W *, const Pos3W *, float);
-void Vfpu_Vec3Normalize(Pos3W *, const Pos3W *);
-}
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/skill_data_funcs.h"
+#include "game/vfpu_funcs.h"
 
 struct R {
     int frame;
@@ -64,11 +62,7 @@ struct Rq {
 };
 
 extern "C" {
-int SkillData_Get0A(int);
-int SkillData_Get0C(int);
 void Action_GetTargets(int *, int *, int *);
-BattleUnit *BattleUnit_GetMasterOrServant(BattleUnit *, int);
-void Flag_Split(int, int *, int *);
 void BattleUnit_ApplySkill(BattleUnit *, BattleUnit *, R, A *);
 void BattleUnit_ApplySupport(BattleUnit *, BattleUnit *, R, Bb *);
 }
@@ -102,7 +96,7 @@ inline bool Any(BattleUnit *u)
     return n > 0;
 }
 
-extern "C" void Battle_ApplySkillHit(Battle *battle, BattleUnit *battleUnit)
+void Battle_ApplySkillHit(Battle *battle, BattleUnit *battleUnit)
 {
     BattleUnitView *view = (BattleUnitView *)battleUnit;
     R r;
@@ -143,22 +137,22 @@ extern "C" void Battle_ApplySkillHit(Battle *battle, BattleUnit *battleUnit)
         BattleUnit *g = 0;
         bool done = false;
         if (sub == 0) {
-            g = BattleUnit_GetMasterOrServant(t, 0);
+            g = (BattleUnit *)BattleUnit_GetMasterOrServant(t, 0);
             if (kind == 2 && i == 0)
                 t = u->foe;
             else
                 done = true;
         } else if (sub == 1) {
-            g = BattleUnit_GetMasterOrServant(t, 1);
+            g = (BattleUnit *)BattleUnit_GetMasterOrServant(t, 1);
             if (kind == 2 && i == 0)
                 t = u->foe;
             else
                 done = true;
         } else if (sub == 2) {
             if (i == 0 || i == 2)
-                g = BattleUnit_GetMasterOrServant(t, 0);
+                g = (BattleUnit *)BattleUnit_GetMasterOrServant(t, 0);
             else if (i == 1 || i == 3) {
-                g = BattleUnit_GetMasterOrServant(t, 1);
+                g = (BattleUnit *)BattleUnit_GetMasterOrServant(t, 1);
                 if (kind == 2 && i == 1)
                     t = u->foe;
                 else
@@ -166,14 +160,14 @@ extern "C" void Battle_ApplySkillHit(Battle *battle, BattleUnit *battleUnit)
             }
         } else {
             if (i == 0)
-                g = BattleUnit_GetMasterOrServant(t, 0);
+                g = (BattleUnit *)BattleUnit_GetMasterOrServant(t, 0);
             else if (i == 1) {
-                g = BattleUnit_GetMasterOrServant(t, 1);
+                g = (BattleUnit *)BattleUnit_GetMasterOrServant(t, 1);
                 t = u->foe;
             } else if (i == 2)
-                g = BattleUnit_GetMasterOrServant(t, 0);
+                g = (BattleUnit *)BattleUnit_GetMasterOrServant(t, 0);
             else if (i == 3) {
-                g = BattleUnit_GetMasterOrServant(t, 1);
+                g = (BattleUnit *)BattleUnit_GetMasterOrServant(t, 1);
                 done = true;
             }
         }

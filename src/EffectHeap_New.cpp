@@ -1,4 +1,5 @@
 #include "game/effect_heap.h"
+#include "game/effect_heap_funcs.h"
 
 extern "C" {
 extern EffectHeapBlock *g_EffectHeap;

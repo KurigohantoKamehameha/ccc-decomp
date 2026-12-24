@@ -1,15 +1,15 @@
-#include "game/funcs.h"
+#include "game/battle_bgm_funcs.h"
+#include "game/dialog_funcs.h"
+#include "game/field_funcs.h"
+#include "game/file_funcs.h"
+#include "game/game_funcs.h"
+#include "game/main_menu_funcs.h"
+#include "game/number_funcs.h"
+#include "game/param_tables_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-int BattleBgm_FreeTable();
-int Dialog_Unload();
-int MainMenu_Unload();
-int Number_Delete();
-int Game_ReleaseAllStub();
-int Field_ReleaseLists();
-int Field_ReleaseParamList();
 extern int g_CameraParams;
 
 void Game_ReleaseAll(void)
@@ -18,7 +18,7 @@ void Game_ReleaseAll(void)
     Dialog_Unload();
     Number_Delete();
     MainMenu_Unload();
-    File_Free(g_CameraParams);
+    File_Free((void *)g_CameraParams);
     ParamTables_Free();
     BattleBgm_FreeTable();
     Field_ReleaseParamList();

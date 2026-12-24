@@ -1,7 +1,8 @@
-extern "C" unsigned char g_BattlePhase2Arg;
-extern "C" int Battle_DrawPhase4(int, int);
+#include "game/battle_funcs.h"
 
-extern "C" void Battle_DrawPhase2(int p0)
+extern "C" unsigned char g_BattlePhase2Arg;
+
+void Battle_DrawPhase2(int p0)
 {
     if (g_BattlePhase2Arg == 0) {
         return;

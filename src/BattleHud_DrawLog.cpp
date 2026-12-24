@@ -1,6 +1,9 @@
 #include "game/vec.h"
 #include "game/layout.h"
 #include "game/battle_hud.h"
+#include "game/battle_funcs.h"
+#include "game/selection_parts.h"
+#include "game/battle_hud_funcs.h"
 
 union Color {
     struct {
@@ -17,18 +20,15 @@ extern const int g_BattleLogAlpha[5];
 extern const float g_BattleLogScale[5];
 extern const char s_act_no_00[1], s_bst_font_pc[1], s_bst_icon_pc[1], s_cmd_pc_01[1], s_cmd_pc_00[1], s_bst_font_enm[1],
     s_bst_icon_enm[1], s_cmd_enm_01[1], s_cmd_enm_00[1];
-int Layout_FindPart(void *, const char *);
 Color Layout_GetPartColor(void *, int);
 void Layout_SetPartScale(void *, int, Vec2 *);
 void Layout_SetPartColor(void *, int, Color);
 void Layout_SetPart(void *, int, int);
-int Battle_IsAutoBattle(void);
 void Layout_ShowPartNamed(void *, const char *, bool);
 void Layout_GetPartPos(void *, int, Vec2 *);
-int BattleHud_DrawSprite(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
 }
 
-extern "C" void BattleHud_DrawLog(BattleHud *hud)
+void BattleHud_DrawLog(BattleHud *hud)
 {
     float ang = 0.0f;
     A2 sc;
@@ -42,7 +42,7 @@ extern "C" void BattleHud_DrawLog(BattleHud *hud)
             tex = hud->logLevel + 0x1F4003D;
         int alpha = g_BattleLogAlpha[hud->logFrame];
         float k = g_BattleLogScale[hud->logFrame];
-        int p = Layout_FindPart(hud, s_act_no_00);
+        int p = Layout_FindPart(hud, (int)s_act_no_00);
         if (tex != -1) {
             c = Layout_GetPartColor(hud, p);
             c.a = alpha;
@@ -83,17 +83,17 @@ extern "C" void BattleHud_DrawLog(BattleHud *hud)
             int a, b, c, d;
             bool on = true;
             if (i == 0) {
-                a = Layout_FindPart(&hud->helpLayout, s_bst_font_pc);
-                b = Layout_FindPart(&hud->helpLayout, s_bst_icon_pc);
-                c = Layout_FindPart(&hud->helpLayout, s_cmd_pc_01);
-                d = Layout_FindPart(&hud->helpLayout, s_cmd_pc_01);
+                a = Layout_FindPart(&hud->helpLayout, (int)s_bst_font_pc);
+                b = Layout_FindPart(&hud->helpLayout, (int)s_bst_icon_pc);
+                c = Layout_FindPart(&hud->helpLayout, (int)s_cmd_pc_01);
+                d = Layout_FindPart(&hud->helpLayout, (int)s_cmd_pc_01);
                 Layout_ShowPartNamed(&hud->helpLayout, s_cmd_pc_00, false);
                 Layout_ShowPartNamed(&hud->helpLayout, s_cmd_pc_01, false);
             } else {
-                a = Layout_FindPart(&hud->helpLayout, s_bst_font_enm);
-                b = Layout_FindPart(&hud->helpLayout, s_bst_icon_enm);
-                c = Layout_FindPart(&hud->helpLayout, s_cmd_enm_01);
-                d = Layout_FindPart(&hud->helpLayout, s_cmd_enm_01);
+                a = Layout_FindPart(&hud->helpLayout, (int)s_bst_font_enm);
+                b = Layout_FindPart(&hud->helpLayout, (int)s_bst_icon_enm);
+                c = Layout_FindPart(&hud->helpLayout, (int)s_cmd_enm_01);
+                d = Layout_FindPart(&hud->helpLayout, (int)s_cmd_enm_01);
                 Layout_ShowPartNamed(&hud->helpLayout, s_cmd_enm_00, false);
                 Layout_ShowPartNamed(&hud->helpLayout, s_cmd_enm_01, false);
                 on = false;

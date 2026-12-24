@@ -1,6 +1,7 @@
 #include "game/game_camera.h"
+#include "game/game_camera_funcs.h"
 
-extern "C" float GameCamera_GetRoll(GameCamera *camera)
+float GameCamera_GetRoll(GameCamera *camera)
 {
     return camera->roll;
 }

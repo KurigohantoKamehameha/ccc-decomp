@@ -1,6 +1,5 @@
 #include "game/actor_funcs.h"
-
-extern "C" int rand(void);
+#include "game/libc_funcs.h"
 
 inline unsigned short rnd()
 {

@@ -5,10 +5,24 @@
 #include "game/field_obj.h"
 #include "game/actor_funcs.h"
 #include "game/actor_actions.h"
+#include "game/dungeon_damage_funcs.h"
+#include "game/enemy_id_funcs.h"
+#include "game/vfpu_funcs.h"
+#include "game/proc_funcs.h"
+#include "game/chara_id_funcs.h"
+#include "game/script_funcs.h"
+#include "game/script_op_funcs.h"
+#include "game/game_state_funcs.h"
+#include "game/collision_group_funcs.h"
+#include "game/field_obj_funcs.h"
+#include "game/item_funcs.h"
+#include "game/skill_data_funcs.h"
+#include "game/area_shape_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/player_funcs.h"
+#include "game/field_effect_funcs.h"
 
 extern "C" ScriptContext g_ScriptContext;
-extern "C" void Vfpu_Vec3Sub(Vec3Copy *, const Vec3WA *, const Vec3WA *);
-extern "C" void Vfpu_Vec3Normalize(Vec3Copy *, const Vec3WA *);
 
 inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
 {
@@ -28,33 +42,7 @@ inline void Normalize(Vec3WA &o, const Vec3WA &v)
     o.z = r.z;
 }
 
-extern "C" void Chara_InitCommon(void);
-extern "C" void Proc_UpdateInput(void);
-extern "C" void Proc_UpdateAnimations(void);
-extern "C" void Proc_UpdatePositions(void);
-extern "C" void Proc_UpdateCollisions(void);
-extern "C" void Proc_Render3D(void);
-extern "C" void *Chara_LoadModel(
-    void *, void *, int, int, int, int, void *, short, void *, int, int, void *, void *, void *, void *);
-extern "C" void Chara_SetHp(Actor *p, int a);
-extern "C" void Chara_SetMp(Actor *p, int a);
-extern "C" int Chara_GetHp(Actor *p);
-extern "C" int Chara_GetMp(Actor *p);
-extern "C" int GameState_NextSerial(void);
-extern "C" int Item_GetScriptIndex(int a, int b);
-extern "C" int EnemyId_GetRank(int a, int b);
-extern "C" void Player_UseItem(int a, int b);
-extern "C" void Player_UseSkill(int a, int b);
-extern "C" float sceVfpuScalarAtan2(float a, float b);
-extern "C" short SkillData_Get18(int a);
 extern "C" void *BgField_GetCollisionList(float f);
-extern "C" int CollisionGroup_RayCast(void *a, Vec3WA *b, Vec3WA *c, int d, Vec3WA *e, Vec3WA *f, int g);
-extern "C" FieldObj *FieldObj_FindNearest(Vec3WA *p, int a, int b, int c);
-extern "C" int AreaShape_RemoveGroup(void *a, int b);
-extern "C" void DungeonDamage_Show(Vec3WA *p, int a, int b, int c, int d);
-extern "C" int CharaId_GetBase(int a);
-extern "C" int FieldEffect_Attach(Actor *p, int a, int b, int c, float f);
-extern "C" void Chara_SetTaskEnabled(unsigned char a);
 #define PL (((Actor *)g_ScriptContext.actor))
 
 inline int PickId(int k)
@@ -80,7 +68,7 @@ inline float Arg(Script *s, int k)
     return ((float *)s->pc)[k];
 }
 
-extern "C" int *ScriptOp_Proc(Script *s)
+int *ScriptOp_Proc(Script *s)
 {
     int *a;
     int *b;
@@ -116,7 +104,7 @@ extern "C" int *ScriptOp_Proc(Script *s)
     case 6:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         s->pc = Script_ReadOperand(s, s->pc, &c);
-        Chara_LoadModel((void *)*a, (void *)*b, *c, -1, -1, 1, 0, 1, 0, -1, 1, 0, 0, 0, 0);
+        Chara_LoadModel((int)((void *)*a), (int)((void *)*b), *c, -1, -1, 1, 0, 1, 0, -1, 1, 0, 0, 0, 0);
         break;
     case 7:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
@@ -258,7 +246,7 @@ extern "C" int *ScriptOp_Proc(Script *s)
         break;
     case 28:
         if (PL)
-            Player_UseSkill(PL->usedSkill, PL->skillCost);
+            Player_UseSkill((void *)PL->usedSkill, PL->skillCost);
         s->pc += 1;
         break;
     case 29:
@@ -553,7 +541,7 @@ extern "C" int *ScriptOp_Proc(Script *s)
                 GetNodeR(PL->partner, 3, pb, Arg(s, 1), 0.0f, 0.0f);
                 pa.y += 0.5f;
                 pb.y += 0.5f;
-                r = CollisionGroup_RayCast(BgField_GetCollisionList(pa.y), &pa, &pb, 2, &pe, &pf, 0);
+                r = CollisionGroup_RayCast((CollisionGroup *)BgField_GetCollisionList(pa.y), &pa, &pb, 2, (Vec4A *)&pe, &pf, 0);
                 s->res = r;
                 s->res2 = r;
             } else {

@@ -1,3 +1,5 @@
+#include "game/status_menu_funcs.h"
+
 extern "C" {
 int StatusMenu_GetServantTextId(void *self, int kind, int level)
 {

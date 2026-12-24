@@ -1,8 +1,10 @@
-extern "C" char g_ScreenFilter[];
-extern "C" int memset(void *, int, int);
+#include "game/libc_funcs.h"
+#include "game/screen_filter_funcs.h"
 
-extern "C" int ScreenFilter_Clear(void)
+extern "C" char g_ScreenFilter[];
+
+int ScreenFilter_Clear(void)
 {
-    int r0 = memset((&g_ScreenFilter), 0, 0x38);
+    int r0 = (int)memset((&g_ScreenFilter), 0, 0x38);
     return r0;
 }

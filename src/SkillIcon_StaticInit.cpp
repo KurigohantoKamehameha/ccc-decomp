@@ -1,5 +1,6 @@
-extern "C" {
+#include "game/skill_icon_funcs.h"
 
+extern "C" {
 extern int g_SkillIconText;
 
 void SkillIcon_StaticInit(void)

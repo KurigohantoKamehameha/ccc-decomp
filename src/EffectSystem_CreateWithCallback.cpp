@@ -1,7 +1,8 @@
+#include "game/effect_name_funcs.h"
+#include "game/effect_system_funcs.h"
+
 extern "C" {
 typedef int code(...);
-int EffectName_FromId(...);
-int EffectSystem_CreateByName(...);
 
 void *EffectSystem_CreateWithCallback(unsigned int param_1, int param_2, unsigned char *param_3)
 {

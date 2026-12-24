@@ -1,10 +1,10 @@
 #include "game/palette.h"
+#include "game/libc_funcs.h"
 
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-extern "C" void *memcpy(void *, const void *, unsigned int);
 #define ROTATE(T)                                                                                                      \
     {                                                                                                                  \
         T saved;                                                                                                       \

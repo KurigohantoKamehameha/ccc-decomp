@@ -1,6 +1,10 @@
 #include "game/save.h"
 #include "game/screen_filter.h"
 #include "game/field_wave.h"
+#include "game/bg_field_funcs.h"
+#include "game/field_screen_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/screen_filter_funcs.h"
 
 extern "C" {
 typedef struct C {
@@ -34,16 +38,12 @@ typedef struct Bk {
 
 extern Bk g_SavedFieldState;
 extern ScreenFilter g_SavedScreenFilter;
-ScreenFilter *ScreenFilter_Get(void);
-FieldWave *BgField_GetWave(void);
-C *BgField_GetFog(void);
-void *memcpy(void *, const void *, unsigned int);
 
 void FieldScreen_SaveOrRestore(unsigned char restore)
 {
-    ScreenFilter *a = ScreenFilter_Get();
-    FieldWave *b = BgField_GetWave();
-    C *c = BgField_GetFog();
+    ScreenFilter *a = (ScreenFilter *)ScreenFilter_Get();
+    FieldWave *b = (FieldWave *)BgField_GetWave();
+    C *c = (C *)BgField_GetFog();
     if (!restore) {
         g_SavedFieldState.waveOn = b->on;
         g_SavedFieldState.waveAmplitude = b->amplitude;

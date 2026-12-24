@@ -1,12 +1,21 @@
-#include "game/funcs.h"
+#include "game/advice_funcs.h"
+#include "game/choice_funcs.h"
+#include "game/day_end_funcs.h"
+#include "game/day_result_funcs.h"
+#include "game/name_entry_funcs.h"
+#include "game/osioki_funcs.h"
+#include "game/poem_funcs.h"
+#include "game/progress_funcs.h"
+#include "game/reizyu_funcs.h"
+#include "game/sg_dir_funcs.h"
+#include "game/sg_funcs.h"
+#include "game/staff_roll_funcs.h"
+#include "game/svt_select_funcs.h"
+#include "game/ui_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-int Osioki_IsBusy(void);
-int DayResult_GetState(void);
-int Choice_IsActive(void);
-int Poem_IsOpen(void);
 
 int Ui_AreAllDone(void)
 {

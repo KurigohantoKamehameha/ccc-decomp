@@ -2,20 +2,20 @@
 #include "game/dungeon_select.h"
 #include "game/layout.h"
 #include "game/game_flags.h"
+#include "game/dungeon_select_funcs.h"
+#include "game/dungeon_select_state_funcs.h"
+#include "game/fade_rect_funcs.h"
+#include "game/field_funcs.h"
+#include "game/field_ui_funcs.h"
+#include "game/game_state_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/popup_dialog_funcs.h"
+#include "game/task_funcs.h"
 
 extern "C" {
 extern char DungeonSelect_vtable[1];
-void Field_RequestArea(int, int);
-void FieldUi_Enable(void);
-void Field_RunScript(int);
-void GameState_Set(int);
-void FadeRect_Dtor(void *, int);
-void PopupDialog_Dtor(void *, int);
 void Layout_Dtor(Layout *, int);
-void DungeonSelectState_Dtor(void *, int);
-void Layout_Delete(Layout *, int);
-void Task_Dtor(void *, int);
-void Mem_Free(void *);
 
 void DungeonSelect_Dtor(DungeonSelect *dungeonSelect, int flag)
 {
@@ -30,12 +30,12 @@ void DungeonSelect_Dtor(DungeonSelect *dungeonSelect, int flag)
         GameState_Set(0);
         g_GameState.flags &= ~GAME_SCREEN_OPEN;
         FadeRect_Dtor(dungeonSelect->fade, 2);
-        PopupDialog_Dtor(dungeonSelect->dialog, 2);
+        PopupDialog_Dtor((PopupDialog *)dungeonSelect->dialog, 2);
         Layout_Dtor(&dungeonSelect->popup, 2);
         DungeonSelectState_Dtor(dungeonSelect->state, 2);
         Layout_Delete(&dungeonSelect->main, 2);
         Layout_Delete(&dungeonSelect->background, 2);
-        Task_Dtor(dungeonSelect, 0);
+        Task_Dtor((Task *)dungeonSelect, 0);
         if (flag & 1)
             Mem_Free(dungeonSelect);
     }

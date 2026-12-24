@@ -2,9 +2,11 @@ extern "C" {
 #include "game/battle.h"
 #include "game/layout_funcs.h"
 #include "game/battle_hud.h"
+#include "game/battle_funcs.h"
+#include "game/battle_hud_funcs.h"
+#include "game/servant_skill_funcs.h"
+#include "game/sound_funcs.h"
 extern void *g_Sound;
-extern int Sound_PlaySeIndex(void *, int, unsigned char, int, int, int);
-extern int ServantSkill_Count(int, int);
 
 void BattleHud_EndLevelUp(BattleHud *hud)
 {
@@ -14,7 +16,7 @@ void BattleHud_EndLevelUp(BattleHud *hud)
     hud->resultState = 3;
     {
         int on = 1;
-        Sound_PlaySeIndex(g_Sound, 0x20, on, 0, 0x7F, 0x40);
+        Sound_PlaySeIndex((Sound *)g_Sound, 0x20, on, 0, 0x7F, 0x40);
     }
     changed = 0;
     v = ServantSkill_Count(0, 0);

@@ -1,4 +1,6 @@
-extern "C" int EventRes_GetPicture(int p0, int p1)
+#include "game/event_res_funcs.h"
+
+int EventRes_GetPicture(int p0, int p1)
 {
     if ((p1 < 10) == 0) {
         return 0;

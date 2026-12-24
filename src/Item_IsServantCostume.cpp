@@ -1,3 +1,5 @@
+#include "game/item_funcs.h"
+
 extern "C" {
 extern int g_ServantCostumes0;
 extern int g_ServantCostumes1;

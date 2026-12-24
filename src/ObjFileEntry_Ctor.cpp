@@ -1,9 +1,10 @@
 #include "game/obj_file.h"
-extern "C" void ListLink_Ctor(ObjFileEntry *);
+#include "game/list_link_funcs.h"
+#include "game/obj_file_entry_funcs.h"
 
-extern "C" ObjFileEntry *ObjFileEntry_Ctor(ObjFileEntry *objFileEntry)
+ObjFileEntry *ObjFileEntry_Ctor(ObjFileEntry *objFileEntry)
 {
-    ListLink_Ctor(objFileEntry);
+    ListLink_Ctor((ListLink *)objFileEntry);
     objFileEntry->pack.data = 0;
     objFileEntry->flags = 0;
     objFileEntry->refs = 0;

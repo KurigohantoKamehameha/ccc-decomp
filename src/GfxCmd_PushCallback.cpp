@@ -1,11 +1,9 @@
 #include "game/gfx_cmd.h"
+#include "game/gfx_cmd_funcs.h"
 
-extern "C" GfxCmd *GfxCmd_New(int);
-extern "C" int GfxCmd_Push(GfxCmd *, int, int);
-
-extern "C" int GfxCmd_PushCallback(int v, int layer, int pri)
+int GfxCmd_PushCallback(int v, int layer, int pri)
 {
-    GfxCmd *c = GfxCmd_New(0xC);
+    GfxCmd *c = (GfxCmd *)GfxCmd_New(0xC);
     if (!c)
         return 0;
     GfxCmd_Push(c, layer, pri);

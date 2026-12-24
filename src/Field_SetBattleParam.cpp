@@ -1,10 +1,9 @@
-struct BattleParam;
-extern "C" void *Field_Get(int, int, int, int);
-extern "C" void FieldScene_SetBattleParam(void *, int);
+#include "game/field_funcs.h"
+#include "game/field_scene_funcs.h"
 
-extern "C" void Field_SetBattleParam(BattleParam *battleParam, int b, int c, int d)
+void Field_SetBattleParam(BattleParam *battleParam, int b, int c, int d)
 {
-    void *p = Field_Get((int)battleParam, b, c, d);
+    void *p = (void *)Field_Get();
     if (p)
-        FieldScene_SetBattleParam(p, (int)battleParam);
+        FieldScene_SetBattleParam((FieldScene *)p, battleParam);
 }

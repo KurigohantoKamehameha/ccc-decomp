@@ -1,4 +1,5 @@
 #include "game/progress.h"
+#include "game/progress_funcs.h"
 
 extern "C" {
 int Progress_GetInMotion(Progress *progress)

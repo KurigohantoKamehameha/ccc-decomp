@@ -1,6 +1,6 @@
-struct BgField;
-extern "C" {
+#include "game/bg_field_funcs.h"
 
+extern "C" {
 int BgField_AnimPartsEnd(BgField *bgField)
 {
     int new_var2[2];

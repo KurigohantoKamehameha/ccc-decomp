@@ -1,9 +1,9 @@
-#include "game/funcs.h"
 #include "game/scenes.h"
+#include "game/mem_funcs.h"
+#include "game/title_scene_funcs.h"
 extern "C" struct TitleScene *g_TitleScene;
-extern "C" void TitleScene_Ctor(struct TitleScene *);
 
-extern "C" bool TitleScene_Create(void)
+bool TitleScene_Create(void)
 {
     if (!g_TitleScene) {
         struct TitleScene *r = 0;

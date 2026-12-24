@@ -1,8 +1,9 @@
 #include "game/vec.h"
+#include "game/mat4_funcs.h"
 
 extern "C" float __builtin_allegrex_sqrt_s(float);
 
-extern "C" int Mat4_NormalizeAxes(Mat4 *a0)
+int Mat4_NormalizeAxes(Mat4 *a0)
 {
     float la = __builtin_allegrex_sqrt_s(a0->m[0] * a0->m[0] + a0->m[1] * a0->m[1] + a0->m[2] * a0->m[2]);
     float lb = __builtin_allegrex_sqrt_s(a0->m[4] * a0->m[4] + a0->m[5] * a0->m[5] + a0->m[6] * a0->m[6]);

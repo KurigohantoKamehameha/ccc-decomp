@@ -1,5 +1,11 @@
 #include "game/battle.h"
 #include "game/rng.h"
+#include "game/battle_cmd_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/sound_funcs.h"
 
 struct Group {
     unsigned int flags[3];
@@ -41,20 +47,7 @@ struct Units {
 };
 
 extern "C" {
-
-int Chara_GetKind(void *);
-int BattleCmd_MatchesFilter(int, int);
-void Flag_Split(unsigned, int *, int *);
-int Chara_GetAilmentResist(void *);
-int Chara_GetEffectResist2(void *);
-int Chara_GetEffectResist3(void *);
-int Chara_GetEffectResist4(void *);
-int Chara_GetEffectResist5(void *);
-int Chara_GetLuck(void *);
-int BattleUnit_GetDamageCut(BattleUnit *);
-int BattleUnit_AddEffect(BattleUnit *, int, int, int, int, int, int, int);
 extern void *g_Sound;
-void Sound_PlaySeIndex(void *, int, int, int, int, int);
 }
 
 inline bool HasAt(Group *g, int i, int j)
@@ -137,7 +130,7 @@ inline int Resist(BattleUnit *u, int k)
     return r;
 }
 
-extern "C" int BattleUnit_TryAddEffect(BattleUnit *unit, int kind, int power, int cmd, int a4, int turns, int a6, int side, bool snd)
+int BattleUnit_TryAddEffect(BattleUnit *unit, int kind, int power, int cmd, int a4, int turns, int a6, int side, bool snd)
 {
     if (kind > 0 || kind < 0x3A) {
         Battle *b = Battle_Get();
@@ -282,7 +275,7 @@ extern "C" int BattleUnit_TryAddEffect(BattleUnit *unit, int kind, int power, in
                         if (unit->state == 8)
                             rate = (int)((float)pct * 0.5f);
                         if (AnyAt(((Group *)unit->effects), 0x16) || AnyAt(((Group *)unit->effects), 0x17)) {
-                            float k = (256.0f - (float)BattleUnit_GetDamageCut(unit)) / 256.0f;
+                            float k = (256.0f - (float)BattleUnit_GetDamageCut((Actor *)unit)) / 256.0f;
                             rate = (int)((float)rate * k);
                         }
                     }
@@ -371,7 +364,7 @@ extern "C" int BattleUnit_TryAddEffect(BattleUnit *unit, int kind, int power, in
                     }
                     if (play) {
                         int p = 0;
-                        Sound_PlaySeIndex(g_Sound, 0x23, p, 0, 0x7F, 0x40);
+                        Sound_PlaySeIndex((Sound *)g_Sound, 0x23, p, 0, 0x7F, 0x40);
                     }
                 }
                 return r;

@@ -1,4 +1,6 @@
 #include "game/sound.h"
+#include "game/se_voice_funcs.h"
+#include "game/sound_funcs.h"
 
 template <class T> inline T Clamp(const T &v, const T &lo, const T &hi)
 {
@@ -7,8 +9,6 @@ template <class T> inline T Clamp(const T &v, const T &lo, const T &hi)
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-int SeVoice_Play(int, int, int, int, int, int, int);
 
 int Sound_PlaySe(Sound *s, int id, int a, int b, unsigned char flag, int c, int vol, int pan)
 {

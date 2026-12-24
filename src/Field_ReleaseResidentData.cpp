@@ -1,6 +1,9 @@
 #include "game/field_file.h"
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/effect_system_funcs.h"
+#include "game/field_funcs.h"
+#include "game/file_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/sound_funcs.h"
 
 extern "C" {
 struct Arr1 {
@@ -15,7 +18,6 @@ extern FieldPackList g_ResidentEffects;
 extern void *g_Sound;
 extern void *g_ResidentFile;
 extern unsigned char g_ResidentRequested;
-void EffectSystem_RemovePack(void *);
 
 void Field_ReleaseResidentData(void)
 {
@@ -24,7 +26,7 @@ void Field_ReleaseResidentData(void)
         for (i = 0; i < g_ResidentSoundBanks.count; i++) {
             if (g_ResidentSoundBanks.data[i]) {
                 if (g_ResidentSoundBanks.data[i]->bankId >= 0) {
-                    Sound_FreeBank((int)g_Sound, g_ResidentSoundBanks.data[i]->bankId);
+                    Sound_FreeBank((Sound *)g_Sound, g_ResidentSoundBanks.data[i]->bankId);
                 }
                 if (g_ResidentSoundBanks.data[i]) {
                     Mem_Free(g_ResidentSoundBanks.data[i]);
@@ -44,8 +46,8 @@ void Field_ReleaseResidentData(void)
         for (i = 0; i < g_ResidentEffects.count; i++) {
             if (g_ResidentEffects.data[i]) {
                 if (g_ResidentEffects.data[i]->pack) {
-                    EffectSystem_RemovePack(g_ResidentEffects.data[i]->pack);
-                    File_Free((int)g_ResidentEffects.data[i]->pack);
+                    EffectSystem_RemovePack((int)g_ResidentEffects.data[i]->pack);
+                    File_Free(g_ResidentEffects.data[i]->pack);
                     g_ResidentEffects.data[i]->pack = 0;
                 }
                 if (g_ResidentEffects.data[i]) {
@@ -62,7 +64,7 @@ void Field_ReleaseResidentData(void)
         g_ResidentEffects.data = 0;
     }
     if (g_ResidentFile) {
-        File_Free((int)g_ResidentFile);
+        File_Free(g_ResidentFile);
         g_ResidentFile = 0;
     }
     g_ResidentRequested = 0;

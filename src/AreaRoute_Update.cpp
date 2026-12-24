@@ -1,13 +1,10 @@
 #include "game/mob.h"
 #include "game/area_route.h"
+#include "game/area_route_funcs.h"
+#include "game/mob_funcs.h"
 extern "C" int Pak_PendingCount(void);
-extern "C" void AreaRoute_LoadAssets(AreaRoute *);
-extern "C" void Mob_Play(Mob *, int, int, int);
-extern "C" void Mob_Update(Mob *);
-extern "C" void Mob_UpdateParts(void *, int, int, int);
-extern "C" void AreaRoute_UpdateStub(AreaRoute *);
 
-extern "C" void AreaRoute_Update(AreaRoute *areaRoute)
+void AreaRoute_Update(AreaRoute *areaRoute)
 {
     switch (areaRoute->state) {
     case 0:
@@ -36,7 +33,7 @@ extern "C" void AreaRoute_Update(AreaRoute *areaRoute)
             break;
         }
         Mob_Update(((Mob *)areaRoute->mob));
-        Mob_UpdateParts(((Mob *)areaRoute->mob)->layout, 0, 0, 0);
+        Mob_UpdateParts((MobLayout *)(((Mob *)areaRoute->mob)->layout), 0, 0, 0);
         if (areaRoute->step == 11)
             AreaRoute_UpdateStub(areaRoute);
         break;

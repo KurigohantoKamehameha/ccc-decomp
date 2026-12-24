@@ -1,5 +1,6 @@
 #include "game/actor.h"
 #include "game/actor_funcs.h"
+#include "game/vfpu_funcs.h"
 
 struct __attribute__((aligned(16))) Point {
     float x, y, z;
@@ -9,11 +10,6 @@ struct __attribute__((aligned(16))) Point {
 
     Point(const Point &p) : x(p.x), y(p.y), z(p.z) {}
 };
-
-extern "C" {
-void Vfpu_Vec3Sub(Point *, const Point *, const Point *);
-float sceVfpuScalarAtan2(float, float);
-}
 
 inline void Copy(Point &o, const Point &r)
 {

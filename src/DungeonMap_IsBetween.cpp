@@ -2,6 +2,7 @@
 #include "game/vec.h"
 #include "game/collision.h"
 #include "game/game_flags.h"
+#include "game/dungeon_map_funcs.h"
 extern "C" {
 typedef struct Cell {
     int n;

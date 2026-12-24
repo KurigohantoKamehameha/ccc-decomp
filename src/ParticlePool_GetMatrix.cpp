@@ -1,5 +1,6 @@
-extern "C" {
+#include "game/particle_pool_funcs.h"
 
+extern "C" {
 typedef struct S1 S1;
 struct S1;
 

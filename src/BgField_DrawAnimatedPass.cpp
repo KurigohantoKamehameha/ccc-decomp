@@ -1,9 +1,9 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/bg_field.h"
-extern "C" int BgField_DrawAnimatedParts(int);
+#include "game/bg_field_funcs.h"
+#include "game/chara_res_funcs.h"
+#include "game/field_funcs.h"
 
-extern "C" void BgField_DrawAnimatedPass(BgField *bgField)
+void BgField_DrawAnimatedPass(BgField *bgField)
 {
     int r0 = CharaRes_AllReady();
     if (r0 == 0) {

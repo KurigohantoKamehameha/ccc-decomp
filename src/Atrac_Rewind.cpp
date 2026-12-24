@@ -1,4 +1,7 @@
 #include "game/atrac.h"
+#include "game/atrac_funcs.h"
+#include "game/file_funcs.h"
+#include "game/mem_file_funcs.h"
 
 typedef struct BufInfo
 {
@@ -14,10 +17,8 @@ typedef struct BufInfo
 
 extern "C" int sceAtracGetBufferInfoForResetting(int, int, BufInfo *);
 extern "C" int sceAtracResetPlayPosition(int, int, unsigned int, unsigned int);
-extern "C" int MemFile_Read(int, int, unsigned char *, unsigned int, unsigned int);
-extern "C" int File_ReadAsync(int, int, unsigned char *, unsigned int, unsigned int, int);
 
-extern "C" int Atrac_Rewind(Atrac *o, int u, int id, int sample)
+int Atrac_Rewind(Atrac *o, int u, int id, int sample)
 {
     int r = 0;
     int n = 0;
@@ -28,7 +29,7 @@ extern "C" int Atrac_Rewind(Atrac *o, int u, int id, int sample)
             if (o->memFile)
                 n = MemFile_Read(o->memFile, o->memFileSize, bi.writePos, bi.filePos, bi.writableByte);
             else
-                n = File_ReadAsync(o->binder, o->name, bi.writePos, bi.filePos, bi.writableByte, 1);
+                n = File_ReadAsync(o->binder, (const char *)o->name, (int)bi.writePos, bi.filePos, bi.writableByte, 1);
             if (n < 0)
                 return r;
         }

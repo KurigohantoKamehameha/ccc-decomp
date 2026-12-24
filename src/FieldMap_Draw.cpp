@@ -1,4 +1,9 @@
 #include "game/field_map.h"
+#include "game/bg_field_funcs.h"
+#include "game/field_map_funcs.h"
+#include "game/model_funcs.h"
+#include "game/render_task_funcs.h"
+#include "game/screen_fx_funcs.h"
 
 extern "C" {
 typedef struct Entry
@@ -8,17 +13,11 @@ typedef struct Entry
     char data[0x6B0];
 } Entry;
 
-extern void RenderTask_UpdateAll(void *);
-extern void BgField_ApplyCurrentFog(void);
-extern void Model_Draw(void *);
-extern void ScreenFx_DrawWave(void);
-extern void FieldMap_SetColor(FieldMap *, int);
-
 void FieldMap_Draw(FieldMap *map)
 {
     if (map->script) {
         int i, offset;
-        RenderTask_UpdateAll(map->script);
+        RenderTask_UpdateAll((MobLayout *)map->script);
         if (!map->hideEffects)
             BgField_ApplyCurrentFog();
         i = 0;
@@ -26,7 +25,7 @@ void FieldMap_Draw(FieldMap *map)
         do {
             Entry *entry = (Entry *)((char *)map->models + offset);
             if (entry->flags & 1)
-                Model_Draw(entry->data);
+                Model_Draw((Model *)entry->data);
             ++i;
             offset += 0x6C0;
         } while (i < 5);

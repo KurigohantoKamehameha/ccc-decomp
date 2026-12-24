@@ -1,9 +1,8 @@
-extern "C" void *BgField_Get(void);
-extern "C" void BgField_DrawAnimatedPartList(void *, int, float);
+#include "game/bg_field_funcs.h"
 
-extern "C" void BgField_DrawCurrentAnimated(int a)
+void BgField_DrawCurrentAnimated(int a)
 {
-    void *t = BgField_Get();
+    void *t = (void *)BgField_Get();
     if (t)
-        BgField_DrawAnimatedPartList(t, a, 4.0f);
+        BgField_DrawAnimatedPartList((BgField *)t, a, 4.0f);
 }

@@ -1,10 +1,10 @@
-#include "game/funcs.h"
-extern "C" {
+#include "game/heap_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/list_link_funcs.h"
+#include "game/obj_file_funcs.h"
+#include "game/pak_funcs.h"
 
-int ObjFile_FreeBuffers(void *);
-int ListLink_Dtor(void *, int);
-int ListLink_Remove(void *);
-int strcmp(void *, int);
+extern "C" {
 extern int g_ObjFileList;
 
 void Pak_Release(int arg0)
@@ -15,10 +15,10 @@ void Pak_Release(int arg0)
     if (var_s1 != 0) {
         var_a0 = (void *)(((signed char *)var_s1) + 0x18);
     loop_2:
-        if (!(strcmp(var_a0, arg0) != 0)) {
-            ObjFile_FreeBuffers(var_s1);
-            ListLink_Remove(var_s1);
-            ListLink_Dtor(var_s1, 0);
+        if (!(strcmp((const char *)var_a0, (const char *)arg0) != 0)) {
+            ObjFile_FreeBuffers((ObjFileEntry *)var_s1);
+            ListLink_Remove((ListLink *)var_s1);
+            ListLink_Dtor((ObjFileEntry *)var_s1, 0);
             Heap_FreeOrFail(Heap_Get(3), var_s1);
         } else {
             var_s1 = *((void **)(((signed char *)var_s1) + 4));

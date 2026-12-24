@@ -1,6 +1,9 @@
-#include "game/funcs.h"
 #include "game/save.h"
-struct OptionMenu;
+#include "game/libc_funcs.h"
+#include "game/message_speed_funcs.h"
+#include "game/option_config_funcs.h"
+#include "game/option_menu_funcs.h"
+#include "game/save_config_funcs.h"
 
 extern "C" {
 typedef struct MessageSpeedRates
@@ -19,10 +22,6 @@ typedef struct ConfigScreen
     SaveConfig current;
 } ConfigScreen;
 
-extern void *memset(void *, int, unsigned int);
-extern void SaveConfig_SetDefaults(SaveConfig *);
-extern void OptionConfig_Set(void *, int, int, int, int, int, int, int);
-
 void OptionMenu_LoadConfig(OptionMenu *screen)
 {
     int saved = g_Save.config.messageSpeed;
@@ -37,7 +36,7 @@ void OptionMenu_LoadConfig(OptionMenu *screen)
     SaveConfig defaults;
     SaveConfig_SetDefaults(&defaults);
     ((ConfigScreen *)screen)->defaults = defaults;
-    OptionConfig_Set(((ConfigScreen *)screen)->controls, ((ConfigScreen *)screen)->current.messageSpeed, ((ConfigScreen *)screen)->current.voiceEnabled,
+    OptionConfig_Set((OptionConfig *)(((ConfigScreen *)screen)->controls), ((ConfigScreen *)screen)->current.messageSpeed, ((ConfigScreen *)screen)->current.voiceEnabled,
         ((ConfigScreen *)screen)->current.bgmVolume, ((ConfigScreen *)screen)->current.voiceVolume, ((ConfigScreen *)screen)->current.cameraReversed,
         ((ConfigScreen *)screen)->current.difficulty, ((ConfigScreen *)screen)->current.useSavedData);
 }

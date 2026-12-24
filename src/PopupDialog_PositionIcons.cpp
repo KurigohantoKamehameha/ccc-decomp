@@ -2,6 +2,8 @@
 #include "game/layout.h"
 #include "game/popup_dialog.h"
 #include "game/vec_copy.h"
+#include "game/popup_dialog_funcs.h"
+#include "game/selection_parts.h"
 
 typedef union Color
 {
@@ -36,7 +38,7 @@ inline Color GetPartColor(Layout *layout, const char *part)
     return Layout_GetPartColorNamed(layout, part);
 }
 
-extern "C" void PopupDialog_PositionIcons(PopupDialog *panel)
+void PopupDialog_PositionIcons(PopupDialog *panel)
 {
     if (panel->mode == 3 || panel->mode == 4 || panel->mode == 5 || panel->mode == 6) {
         Pos2 pos(0.0f, 0.0f);

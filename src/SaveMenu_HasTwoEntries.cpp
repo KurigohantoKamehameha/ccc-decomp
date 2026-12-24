@@ -1,7 +1,7 @@
 #include "game/save_menu.h"
+#include "game/save_menu_funcs.h"
 
 extern "C" {
-
 int SaveMenu_HasTwoEntries(SaveMenu *menu)
 {
     int temp_a0;

@@ -1,8 +1,10 @@
+#include "game/gfx_cmd_funcs.h"
+
 extern "C" int g_GfxCmdBufferUsed;
 extern "C" int g_GfxCmdBufferSize;
 extern "C" char *g_GfxCmdBuffer;
 
-extern "C" void *GfxCmd_New(int size)
+void *GfxCmd_New(int size)
 {
     char *p;
     size = (size + 3) & ~3;

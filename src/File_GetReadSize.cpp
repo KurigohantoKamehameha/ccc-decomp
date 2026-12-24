@@ -1,7 +1,9 @@
+#include "game/file_funcs.h"
+
 extern "C" void func_0897C300(int, int *);
 extern "C" void func_0897C370(int, long long *);
 
-extern "C" int File_GetReadSize(int x)
+int File_GetReadSize(int x)
 {
     long long v;
     int st;

@@ -1,4 +1,17 @@
 #include "game/script.h"
+#include "game/bg_field_funcs.h"
+#include "game/uv_anim_data_funcs.h"
+#include "game/material_anim_funcs.h"
+#include "game/path_funcs.h"
+#include "game/color_anim_funcs.h"
+#include "game/script_funcs.h"
+#include "game/area_funcs.h"
+#include "game/field_map_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/file_funcs.h"
+#include "game/motion_funcs.h"
+#include "game/field_directory_funcs.h"
 
 struct Mo {
     int f0;
@@ -61,36 +74,16 @@ extern const char s_ev_water_BShape[1];
 extern const char s_ev_hasu_bg01Shape[1];
 extern const char s_ev_hasuShape[1];
 extern const char s_ev_hasu_lightShape[1];
-int sprintf(char *, const char *, ...);
-void *Mem_New(int);
-int Area_UsesDungeonPaks(int);
-void FieldDirectory_Ctor(Dir *);
-void FieldDirectory_Dtor(Dir *, int);
-int BgField_GetId(void);
-Md *BgField_GetModels(void);
 void Model_InitFrom(Mo *, Mo *, int, int);
 void Model_CopyAnims(Mo *, Mo *);
 void Model_SetScale(Mo *, float);
 void Model_PlayMotion(Mo *, float, int, int, int, int);
-int FieldDirectory_Find(int, Dir *);
-void Path_GetDir(char *, char *);
-char *Path_GetExt(char *);
-void *memset(void *, int, unsigned);
-int strcmp(const char *, const char *);
 void Model_Load(Mo *, char *, int, int);
 void Model_ShowMesh(Mo *, const char *, int);
-void Motion_LoadFileMode4(int *, char *);
 void Model_AddMotion(Mo *, int *);
-void UvAnimData_LoadFileMode4(int *, char *);
 void Model_SetUvAnim(Mo *, int *);
-void MaterialAnim_LoadFileMode4(int *, char *);
 void Model_SetMaterialAnim(Mo *, int *);
-void ColorAnim_LoadMode4(int *, char *);
 void Model_SetColorAnim(Mo *, int *);
-int File_Load(char *, int, int, int, int, int);
-void BgField_ApplyCurrentParam(int);
-void FieldMap_Update(S *);
-void FieldMap_SaveBloom(S *);
 }
 
 inline Script *NewScript()
@@ -104,7 +97,7 @@ inline Script *NewScript()
     return r;
 }
 
-extern "C" void FieldMap_Load(void *mapArg, int id, int arg2, int arg3)
+void FieldMap_Load(void *mapArg, int id, int arg2, int arg3)
 {
     S *map = (S *)mapArg;
     int idValue = id;
@@ -119,9 +112,9 @@ extern "C" void FieldMap_Load(void *mapArg, int id, int arg2, int arg3)
     Script_LoadFile(map->f4, b1);
     map->f4->pc = Script_RunAt(map->f4, map->f4->pc);
     Dir dir;
-    FieldDirectory_Ctor(&dir);
+    FieldDirectory_Ctor((FieldDirectory *)&dir);
     if (BgField_GetId() == idValue) {
-        Md *src = BgField_GetModels();
+        Md *src = (Md *)BgField_GetModels();
         for (int i = 0; i < 5; i++) {
             Md *d = &map->f0[i];
             if (d && src && (src[i].f0 & 1)) {
@@ -133,7 +126,7 @@ extern "C" void FieldMap_Load(void *mapArg, int id, int arg2, int arg3)
                     Model_PlayMotion(&d->f10, 0.0f, 0, 0, 1, 0);
             }
         }
-    } else if (FieldDirectory_Find(idValue, &dir)) {
+    } else if (FieldDirectory_Find(idValue, (FieldDirectory *)&dir)) {
         char b2[0x100];
         sprintf(b2, s_field_new_03d_0000_dat, idValue);
         Path_GetDir(b2, b1);
@@ -163,7 +156,7 @@ extern "C" void FieldMap_Load(void *mapArg, int id, int arg2, int arg3)
                 } else if (!strcmp(ext, s_Imm)) {
                     if (n2 <= mx) {
                         Md *d = &map->f0[nm - 1];
-                        Motion_LoadFileMode4(&d->f26C, b3);
+                        Motion_LoadFileMode4((Motion *)&d->f26C, b3);
                         d->f270 = 0;
                         Model_AddMotion(&d->f10, &d->f26C);
                         Model_PlayMotion(&d->f10, 0.0f, 0, 0, 1, 0);
@@ -172,27 +165,27 @@ extern "C" void FieldMap_Load(void *mapArg, int id, int arg2, int arg3)
                 } else if (!strcmp(ext, s_Imta)) {
                     if (n1 <= mx) {
                         Md *d = &map->f0[nm - 1];
-                        UvAnimData_LoadFileMode4(&d->f240, b3);
+                        UvAnimData_LoadFileMode4((UvAnimData *)&d->f240, b3);
                         Model_SetUvAnim(&d->f10, &d->f240);
                         n1++;
                     }
                 } else if (!strcmp(ext, s_Impt)) {
                     if (n3 <= mx) {
                         Md *d = &map->f0[nm - 1];
-                        MaterialAnim_LoadFileMode4(&d->f274, b3);
+                        MaterialAnim_LoadFileMode4((MaterialAnim *)&d->f274, b3);
                         Model_SetMaterialAnim(&d->f10, &d->f274);
                         n3++;
                     }
                 } else if (!strcmp(ext, s_Imma)) {
                     if (n4 <= mx) {
                         Md *d = &map->f0[nm - 1];
-                        ColorAnim_LoadMode4(&d->f264, b3);
+                        ColorAnim_LoadMode4((ColorAnim *)&d->f264, b3);
                         Model_SetColorAnim(&d->f10, &d->f264);
                         n4++;
                     }
                 } else if (!strcmp(ext, s_bin)) {
                     map->extraFile = 0;
-                    map->extraFile = File_Load(b3, 0, 0, -1, 0, 0);
+                    map->extraFile = (int)File_Load(b3, 0, 0, -1, 0, 0);
                 }
             }
         }
@@ -212,7 +205,7 @@ extern "C" void FieldMap_Load(void *mapArg, int id, int arg2, int arg3)
     }
     if (idValue == 0x9E || idValue == 0x9F || idValue == 0xA0 || idValue == 0xA1)
         map->f0[1].f0 &= ~1;
-    FieldMap_Update(map);
-    FieldMap_SaveBloom(map);
-    FieldDirectory_Dtor(&dir, 2);
+    FieldMap_Update((FieldMapView *)map);
+    FieldMap_SaveBloom((FieldMap *)map);
+    FieldDirectory_Dtor((FieldDirectory *)&dir, 2);
 }

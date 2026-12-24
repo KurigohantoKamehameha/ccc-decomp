@@ -1,9 +1,11 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/layout.h"
 extern "C" {
-
 #include "game/asset_selection.h"
+#include "game/info_matrix_ex_funcs.h"
+#include "game/info_matrix_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/menu_input_funcs.h"
+#include "game/se_funcs.h"
 
 struct MenuState {
     char pad00[16];
@@ -25,19 +27,7 @@ struct Screen {
 
 extern int g_LayoutHidden;
 extern const char InfoMatrix_UpdateClose_method[1];
-extern void InfoMatrix_PlayPanelMotion(Screen *, int);
-extern int InfoMatrixEx_IsMotionStop(Screen *, int);
-extern void InfoMatrix_SetPhase(MenuState *, int);
-extern void InfoMatrix_SetParam(MenuState *, AssetSelection *);
 extern void InfoMatrix_SetState(MenuState *, const char *, int);
-extern int MenuInput_IsCirclePressed(int);
-extern int MenuInput_IsCrossPressed(int);
-extern int InfoMatrix_IsCharaKnown(Screen *, int);
-extern void InfoMatrix_SelectChara(Screen *, int);
-extern void InfoMatrix_UpdateCharaPanel(Screen *);
-extern void InfoMatrix_SetTabImages(Screen *);
-extern void InfoMatrixEx_UpdateIcons(Screen *);
-extern int MenuInput_SelectUpDown(int *, int, int, int);
 
 void InfoMatrix_UpdateList(Screen *screen)
 {
@@ -45,26 +35,26 @@ void InfoMatrix_UpdateList(Screen *screen)
     case 0:
         Layout_ClearFlags(&screen->first, g_LayoutHidden);
         Layout_ClearFlags(&screen->second, g_LayoutHidden);
-        InfoMatrix_PlayPanelMotion(screen, 1);
-        InfoMatrix_SetPhase(&screen->state, 1);
+        InfoMatrix_PlayPanelMotion((InfoMatrix *)screen, 1);
+        InfoMatrix_SetPhase((ScreenState *)&screen->state, 1);
         break;
     case 1:
-        if (InfoMatrixEx_IsMotionStop(screen, 1))
-            InfoMatrix_SetPhase(&screen->state, 2);
+        if (InfoMatrixEx_IsMotionStop((InfoMatrix *)screen, 1))
+            InfoMatrix_SetPhase((ScreenState *)&screen->state, 2);
         break;
     case 2: {
         AssetSelection *selection = &screen->state.selection;
         int group = selection->group;
         if (MenuInput_IsCirclePressed(-1)) {
-            if (InfoMatrix_IsCharaKnown(screen, group) == 1) {
+            if (InfoMatrix_IsCharaKnown((InfoMatrix *)screen, group) == 1) {
                 Se_Play(3);
-                InfoMatrix_SelectChara(screen, group);
-                InfoMatrix_SetPhase(&screen->state, 3);
+                InfoMatrix_SelectChara((InfoMatrix *)screen, (void *)group);
+                InfoMatrix_SetPhase((ScreenState *)&screen->state, 3);
             } else {
                 Se_Play(7);
             }
         } else if (MenuInput_IsCrossPressed(0)) {
-            InfoMatrix_SetPhase(&screen->state, 5);
+            InfoMatrix_SetPhase((ScreenState *)&screen->state, 5);
             Se_Play(5);
         } else {
             AssetSelection next;
@@ -79,29 +69,29 @@ void InfoMatrix_UpdateList(Screen *screen)
                 next.group = choice;
                 screen->changed = 1;
             }
-            InfoMatrix_UpdateCharaPanel(screen);
-            InfoMatrix_SetParam(&screen->state, &next);
+            InfoMatrix_UpdateCharaPanel((InfoMatrix *)screen);
+            InfoMatrix_SetParam(&screen->state, (const InfoMatrixParams *)&next);
         }
         break;
     }
     case 3:
-        InfoMatrix_PlayPanelMotion(screen, 3);
-        InfoMatrix_SetPhase(&screen->state, 4);
-        InfoMatrix_SetTabImages(screen);
-        InfoMatrixEx_UpdateIcons(screen);
+        InfoMatrix_PlayPanelMotion((InfoMatrix *)screen, 3);
+        InfoMatrix_SetPhase((ScreenState *)&screen->state, 4);
+        InfoMatrix_SetTabImages((InfoMatrix *)screen);
+        InfoMatrixEx_UpdateIcons((InfoMatrix *)screen);
         break;
     case 4:
-        if (InfoMatrixEx_IsMotionStop(screen, 3)) {
-            InfoMatrix_SetPhase(&screen->state, 0);
+        if (InfoMatrixEx_IsMotionStop((InfoMatrix *)screen, 3)) {
+            InfoMatrix_SetPhase((ScreenState *)&screen->state, 0);
             screen->mode = 2;
         }
         break;
     case 5:
-        InfoMatrix_PlayPanelMotion(screen, 2);
-        InfoMatrix_SetPhase(&screen->state, 6);
+        InfoMatrix_PlayPanelMotion((InfoMatrix *)screen, 2);
+        InfoMatrix_SetPhase((ScreenState *)&screen->state, 6);
         break;
     case 6:
-        if (InfoMatrixEx_IsMotionStop(screen, 2))
+        if (InfoMatrixEx_IsMotionStop((InfoMatrix *)screen, 2))
             InfoMatrix_SetState(&screen->state, InfoMatrix_UpdateClose_method, 0);
         break;
     }

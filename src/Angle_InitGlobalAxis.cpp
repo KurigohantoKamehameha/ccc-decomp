@@ -1,7 +1,7 @@
 #include "game/vec.h"
+#include "game/angle_funcs.h"
 
 extern "C" {
-
 typedef struct Vec3 Vec3;
 extern struct Vec3 D_08B6C478;
 extern char D_08A29A60[1];

@@ -1,5 +1,7 @@
-#include "game/funcs.h"
 #include "game/text_scroll.h"
+#include "game/dialog_box_funcs.h"
+#include "game/text_buf_funcs.h"
+#include "game/text_funcs.h"
 
 extern "C" {
 typedef struct Item {
@@ -26,7 +28,7 @@ int DialogBox_DrawFullScreenArrow(void *script, Item *renderTask, float *x, floa
     text = renderTask->text;
     buf = TextBuf_Reserve(n + 1);
     buf = Text_Expand(text, buf, n + 1);
-    Text_Parse(buf, sc->width, sc->height, -1, -1, &w, (int)&h, sc->charDelay, (int)&m, 0, sc->width);
+    Text_Parse(buf, sc->width, sc->height, -1, -1, &w, &h, sc->charDelay, &m, 0, sc->width);
     if (sc->align & 2) {
         w >>= 1;
         *x = renderTask->x + w;

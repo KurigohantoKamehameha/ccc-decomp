@@ -1,4 +1,5 @@
 #include "game/event_res.h"
+#include "game/event_res_funcs.h"
 
 extern "C" {
 int EventRes_GetCount(EventRes *eventRes, unsigned int kind)

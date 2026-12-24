@@ -1,6 +1,7 @@
 #include "game/layout_funcs.h"
+#include "game/layout_part_funcs.h"
 
-extern "C" LayoutPart *LayoutPart_Ctor(LayoutPart *layoutPart)
+LayoutPart *LayoutPart_Ctor(LayoutPart *layoutPart)
 {
     int none = -1;
     layoutPart->x = 0.0f;

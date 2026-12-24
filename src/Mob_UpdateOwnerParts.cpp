@@ -1,8 +1,7 @@
 #include "game/mob.h"
+#include "game/mob_funcs.h"
 
-extern "C" void Mob_UpdateParts(void *, int, int *, int *);
-
-extern "C" void Mob_UpdateOwnerParts(Mob *k)
+void Mob_UpdateOwnerParts(Mob *k)
 {
-    Mob_UpdateParts(k->layout, 0, ((int *)&k->matrix), k->color);
+    Mob_UpdateParts((MobLayout *)k->layout, 0, (Mat4 *)((int *)&k->matrix), (Mat4 *)k->color);
 }

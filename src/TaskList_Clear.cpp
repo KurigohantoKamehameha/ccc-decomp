@@ -1,7 +1,8 @@
 #include "game/list_node.h"
-#include "game/funcs.h"
+#include "game/mem_funcs.h"
+#include "game/task_list_funcs.h"
 
-extern "C" void TaskList_Clear(ListHead *listHead)
+void TaskList_Clear(ListHead *listHead)
 {
     struct ListNode *n = listHead->head->next;
     while (n != listHead->head) {

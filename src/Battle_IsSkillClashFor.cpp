@@ -1,8 +1,9 @@
 extern "C" {
 #include "game/battle.h"
+#include "game/battle_funcs.h"
 }
 
-extern "C" bool Battle_IsSkillClashFor(int actor, int side)
+bool Battle_IsSkillClashFor(int actor, int side)
 {
     Battle *battle = Battle_Get();
     if (!battle) {

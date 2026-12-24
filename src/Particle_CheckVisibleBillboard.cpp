@@ -1,6 +1,11 @@
 #include "game/vec.h"
 #include "game/particle.h"
 #include "game/emitter.h"
+#include "game/vfpu_funcs.h"
+#include "game/effect_camera_funcs.h"
+#include "game/particle_funcs.h"
+#include "game/particle_pool_funcs.h"
+#include "game/effect_context_funcs.h"
 
 extern "C" {
 struct Mtx4 {
@@ -15,18 +20,11 @@ struct Ctx {
     float radius;
 };
 
-struct Ctx *ParticlePool_GetMatrix(short);
-void Vfpu_Vec3Set(struct Vec3 *, float, float, float);
-void Vfpu_Mat4Identity(struct Mtx4 *);
-struct Mtx4 *EffectCamera_GetView(struct Mtx4 *);
-void Vfpu_Mat4Mul(struct Mtx4 *, struct Mtx4 *, struct Mtx4 *);
 void Emitter_ApplyDepthFade(struct Emitter *, unsigned char *, float);
-int EffectContext_IsOutsideView(float, float, float, float);
-void Particle_CheckVisibleStub(struct Particle *, unsigned char *, float, float, float);
 
 int Particle_CheckVisibleBillboard(Particle *a0, Emitter *a1, Mtx4 *a2, float *a3)
 {
-    struct Ctx *ctx = ParticlePool_GetMatrix(a0->node);
+    struct Ctx *ctx = (Ctx *)ParticlePool_GetMatrix(a0->node);
     struct Mtx4 tmp;
     struct Mtx4 m;
 

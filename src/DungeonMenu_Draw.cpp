@@ -1,12 +1,10 @@
 #include "game/dungeon_menu.h"
 #include "game/mob.h"
+#include "game/dungeon_menu_funcs.h"
+#include "game/mob_funcs.h"
 
 extern "C" {
-extern void Mob_Draw(void *, float, float, int);
-extern void DungeonMenu_DrawItemList(DungeonMenu *);
-extern void DungeonMenu_DrawSkillList(DungeonMenu *);
 extern void MenuIndicator_Draw(void *);
-extern void DungeonMenu_DrawHelp(DungeonMenu *);
 
 void DungeonMenu_Draw(DungeonMenu *dungeonMenu)
 {

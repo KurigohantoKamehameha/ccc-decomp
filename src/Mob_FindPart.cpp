@@ -1,11 +1,10 @@
 #include "game/mob_layout.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 typedef struct Part {
     char name[0x20];
 } Part;
-
-int strcmp(const char *a, const char *b);
 
 int Mob_FindPart(MobLayout *m, const char *name)
 {

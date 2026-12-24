@@ -1,8 +1,7 @@
 #include "game/unit_events.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" void BattleUnit_SetBloom(BattleUnit *, int, int, int, int, int);
-
-extern "C" int BattleUnit_RunBloomEvents(BattleUnit *unit)
+int BattleUnit_RunBloomEvents(BattleUnit *unit)
 {
     if (unit->events123C.size()) {
         List<UnitEvent123C>::iterator it = unit->events123C.begin();

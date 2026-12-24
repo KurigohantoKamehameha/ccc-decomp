@@ -1,12 +1,14 @@
-#include "game/funcs.h"
+#include "game/file_funcs.h"
+#include "game/treasure_funcs.h"
+
 extern "C" int g_TreasureTable;
 
-extern "C" void Treasure_Release(void)
+void Treasure_Release(void)
 {
     if (g_TreasureTable == 0) {
         return;
     }
-    File_Free(g_TreasureTable);
+    File_Free((void *)g_TreasureTable);
     g_TreasureTable = 0;
     return;
 }

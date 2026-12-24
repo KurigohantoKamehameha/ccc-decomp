@@ -1,5 +1,11 @@
 #include "game/vec.h"
 #include "game/if_model.h"
+#include "game/if_model_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" {
 typedef struct Mob
@@ -11,16 +17,6 @@ typedef struct Mob
 
 extern char *g_IfModelNames[1];
 extern const char s_interface_ifmodel_s_txb[1], s_interface_ifmodel_s_dat[1], s_interface_ifmodel_s_mob[1];
-extern int sprintf(char *, const char *, ...);
-extern int TexBank_Load(const char *, int, int);
-extern int LayoutRes_Load(const char *, int, int);
-extern void *LayoutRes_Get(int, int);
-extern int ResTable_Add(const char *, int);
-extern void Mob_MoveRootParts(void *, Vec4 *);
-extern void Mob_SetFrame(void *, int);
-extern void Mob_SetPriority(void *, int);
-extern Mob *Mob_CreateOrFail(int, void *, int, int, int);
-extern void Mob_Play(Mob *, int, int, int);
 
 static __inline int G58(IfModel **p)
 {
@@ -48,7 +44,7 @@ static __inline void Set(Vec4 *p, float x, float y, float z)
 
 static __inline void Pos(void *l, Vec4 *p)
 {
-    Mob_MoveRootParts(l, p);
+    Mob_MoveRootParts((Script *)l, (const Vec3A *)p);
 }
 
 void IfModel_LoadAssets(IfModel *model)
@@ -66,11 +62,11 @@ void IfModel_LoadAssets(IfModel *model)
     sprintf(path, s_interface_ifmodel_s_txb, g_IfModelNames[kindValue]);
     TexBank_Load(path, 0x10C, 0);
     sprintf(path, s_interface_ifmodel_s_dat, t->modelId[g_IfModelNames]);
-    LayoutRes_Load(path, 0x44, 1);
+    LayoutRes_Load(path, 0x44, (void *)1);
     sprintf(path, s_interface_ifmodel_s_mob, t->modelId[g_IfModelNames]);
     ResTable_Add(path, 0x1C);
     Vec4 *q = &pos;
-    Mob_MoveRootParts(LayoutRes_Get(0x44, 1), q);
+    Mob_MoveRootParts(LayoutRes_Get(0x44, 1), (const Vec3A *)q);
     Mob_SetFrame(LayoutRes_Get(0x44, 1), 0x10C);
     Mob_SetPriority(LayoutRes_Get(0x44, 1), t->priority);
     Mob *m = Mob_CreateOrFail(1, LayoutRes_Get(0x44, 1), -1, 0, 0);

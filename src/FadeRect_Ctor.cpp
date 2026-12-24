@@ -1,7 +1,7 @@
 #include "game/fade_rect.h"
+#include "game/fade_rect_funcs.h"
 
 extern "C" {
-
 FadeRect *FadeRect_Ctor(FadeRect *rect, int baseColor, int duration, int layer, int priority)
 {
     rect->left = 0.0f;

@@ -1,5 +1,5 @@
 #include "game/actor.h"
-#include "game/funcs.h"
+#include "game/chara_id_funcs.h"
 
 extern "C" void Chara_GetKind(Actor *actor)
 {

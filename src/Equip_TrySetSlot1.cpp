@@ -1,11 +1,9 @@
 #include "game/item_param.h"
+#include "game/equip_funcs.h"
 
-extern "C" int Equip_IsNotEquipped();
-extern "C" int Equip_SetSlot1(int, int);
-
-extern "C" int Equip_TrySetSlot1(EquipParam *equip)
+int Equip_TrySetSlot1(EquipParam *equip)
 {
-    int r0 = Equip_IsNotEquipped();
+    int r0 = Equip_IsNotEquipped((EquipEntry *)equip);
     if (r0 == 0) {
         return 0;
     }

@@ -1,4 +1,11 @@
 #include "game/vec_copy.h"
+#include "game/atk_data_funcs.h"
+#include "game/battle_hud_funcs.h"
+#include "game/hit_effects_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/battle_cmd_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/chara_funcs.h"
 
 struct Group {
     unsigned int flags[3];
@@ -273,24 +280,8 @@ struct Battle {
 };
 
 extern "C" {
-void Flag_Split(unsigned, int *, int *);
-int Chara_GetAgility(void *);
-void HitEffects_Collect(Args *);
 int BattleUnit_TryAddEffect(Unit *, int, int, int, int, int, int, int, bool);
-void Chara_AddHp(void *, int);
-void Chara_AddMp(void *, int);
-Battle *Battle_Get(void);
-void BattleHud_ShowRecovery(void *, int, int, int, int, int, int, int);
-short AtkData_Get02(int);
-short AtkData_Get04(int);
-short AtkData_Get06(int);
-short AtkData_Get08(int);
-short AtkData_Get0A(int);
-short AtkData_Get0C(int);
-int BattleCmd_GetHitKind(int);
 void BattleUnit_ApplyHpMpLoss(Unit *, int, int);
-int Chara_GetHp(void *);
-int Battle_GetChain(Battle *);
 void BattleUnit_PlayHitEffect(Unit *);
 void BattleUnit_StartHitEffect(Unit *, A);
 }
@@ -315,8 +306,8 @@ extern "C" int BattleUnit_ApplyHit(Unit *unit, Res src, bool cmp)
 {
     int res = src.action;
     if (cmp) {
-        int d = Chara_GetAgility(src.src->actor);
-        d -= Chara_GetAgility(unit->actor);
+        int d = Chara_GetAgility((Actor *)src.src->actor);
+        d -= Chara_GetAgility((Actor *)unit->actor);
         if (d >= 0)
             src.dmg = (int)((float)src.dmg * 9.0f * 0.125f);
         src.dmg = (int)((float)src.dmg * 0.5f);
@@ -348,19 +339,19 @@ extern "C" int BattleUnit_ApplyHit(Unit *unit, Res src, bool cmp)
     }
     if (a.c0.count > 0) {
         int n = (int)((float)(src.dmg * (a.c0.turns[0] + a.c0.turns[1])) / 100.0f);
-        Chara_AddHp(src.src->actor, n);
+        Chara_AddHp((Actor *)src.src->actor, n);
         Battle *b = Battle_Get();
         if (b)
-            BattleHud_ShowRecovery(b->hud, src.src->side, n, -1, 12, 0, 0, 0);
+            BattleHud_ShowRecovery((BattleHud *)b->hud, src.src->side, n, -1, 12, 0, 0, 0);
     }
     int mp = 0;
     if (a.c1.count > 0) {
         int n = (int)((float)(src.dmg * (a.c1.turns[0] + a.c1.turns[1])) / 100.0f);
-        Chara_AddMp(src.src->actor, n);
+        Chara_AddMp((Actor *)src.src->actor, n);
         mp = n;
         Battle *b = Battle_Get();
         if (b)
-            BattleHud_ShowRecovery(b->hud, src.src->side, -1, n, 12, 0, 0, 0);
+            BattleHud_ShowRecovery((BattleHud *)b->hud, src.src->side, -1, n, 12, 0, 0, 0);
     }
     if (a.c6.count > 0) {
         int pow = a.c6.vals[0] + a.c6.vals[1];
@@ -398,7 +389,7 @@ extern "C" int BattleUnit_ApplyHit(Unit *unit, Res src, bool cmp)
         src.src->turnDamage += dm;
     }
     BattleUnit_ApplyHpMpLoss(unit, dm, mp);
-    if (Chara_GetHp(unit->actor) <= 0)
+    if (Chara_GetHp((Actor *)unit->actor) <= 0)
         unit->reactFlags.v = 0;
     else if (src.src) {
         src.src->SetF(1);

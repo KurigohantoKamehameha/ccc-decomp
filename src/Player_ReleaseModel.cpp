@@ -1,13 +1,13 @@
 #include "game/actor_funcs.h"
 #include "game/save.h"
+#include "game/chara_data_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/chara_pack_funcs.h"
+#include "game/player_funcs.h"
 
 extern "C" {
 extern Vec3W g_SavedPlayerPos;
 extern float g_SavedPlayerYaw;
-void *CharaData_Find(int);
-void CharaData_Free(void *);
-void CharaPack_ReleaseByCharaId(int);
-void Chara_ReleaseResources(Actor *, int);
 
 void Player_ReleaseModel(void)
 {
@@ -24,7 +24,7 @@ void Player_ReleaseModel(void)
             Chara_ReleaseResources(player, 1);
             void *entry = CharaData_Find(id);
             if (entry) {
-                CharaData_Free(entry);
+                CharaData_Free((CharacterData *)entry);
                 CharaPack_ReleaseByCharaId(id);
             }
         }

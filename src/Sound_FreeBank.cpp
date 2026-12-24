@@ -1,7 +1,7 @@
 #include "game/sound.h"
+#include "game/sound_funcs.h"
 
 extern "C" {
-void Sound_StopBank(Sound *, int);
 int Sound_UnloadBank(Sound *, int);
 
 int Sound_FreeBank(Sound *s, int i)

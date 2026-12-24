@@ -1,10 +1,8 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/actor_funcs.h"
+#include "game/d_list_funcs.h"
 
 extern "C" {
 extern Actor g_ActorMgr[4];
-extern void DList_InsertAfter(ActorLink *, ActorLink *);
 
 void ActorMgr_Link(Actor *self)
 {
@@ -24,15 +22,15 @@ void ActorMgr_Link(Actor *self)
                 if (order < node->actor->kind) {
                     ActorLink *prev = node->prev;
                     if (prev != head)
-                        DList_InsertBefore(&prev->actor->node, insert);
+                        DList_InsertBefore((DListNode *)&prev->actor->node, (DListNode *)insert);
                     else
-                        DList_InsertAfter(head, insert);
+                        DList_InsertAfter((DListNode *)head, (DListNode *)insert);
                     return;
                 }
                 node = node->next;
             } while (node != head);
         }
-        DList_InsertBefore(head, insert);
+        DList_InsertBefore((DListNode *)head, (DListNode *)insert);
     }
 }
 }

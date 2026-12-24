@@ -1,4 +1,6 @@
-extern "C" int BattleMotion_IsLoop(int id)
+#include "game/battle_motion_funcs.h"
+
+int BattleMotion_IsLoop(int id)
 {
     int r;
     switch (id) {

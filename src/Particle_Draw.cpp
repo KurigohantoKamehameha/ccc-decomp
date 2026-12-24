@@ -1,18 +1,16 @@
 #include "game/particle.h"
 #include "game/emitter.h"
+#include "game/particle_funcs.h"
 
 extern "C" {
-void Particle_DrawQuad(Particle *, Emitter *, int);
 void Particle_DrawPoint(Particle *, Emitter *, int);
-void Particle_DrawModel(Particle *, Emitter *, int);
-void Particle_DrawTrail(Particle *, Emitter *, int);
 
 void Particle_Draw(Particle *o, Emitter *x, int a)
 {
     if (o->flags & 8) {
         switch (x->kind) {
         case 0:
-            Particle_DrawQuad(o, x, a);
+            Particle_DrawQuad(o, x, (void *)a);
             break;
         case 1:
             Particle_DrawPoint(o, x, a);
@@ -21,7 +19,7 @@ void Particle_Draw(Particle *o, Emitter *x, int a)
             Particle_DrawModel(o, x, a);
             break;
         case 5:
-            Particle_DrawTrail(o, x, a);
+            Particle_DrawTrail(o, x, (void *)a);
             break;
         case 3:
         case 4:

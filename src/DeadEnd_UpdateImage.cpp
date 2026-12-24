@@ -1,11 +1,10 @@
 #include "game/dead_end.h"
+#include "game/dead_end_funcs.h"
+#include "game/menu_input_funcs.h"
 
 extern "C" {
 extern int DeadEnd_Unload_method;
-extern void DeadEnd_SetPhase(ScreenState *, int);
 extern void DeadEnd_SetState(ScreenState *, void *, int);
-extern int MenuInput_IsCirclePressed(int);
-extern void DeadEnd_StartClose(DeadEnd *);
 
 void DeadEnd_UpdateImage(DeadEnd *end)
 {

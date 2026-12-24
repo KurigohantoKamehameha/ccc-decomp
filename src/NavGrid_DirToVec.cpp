@@ -1,4 +1,5 @@
 #include "game/vec.h"
+#include "game/nav_grid_funcs.h"
 
 extern "C" {
 void NavGrid_DirToVec(Vec3 *v, short d)

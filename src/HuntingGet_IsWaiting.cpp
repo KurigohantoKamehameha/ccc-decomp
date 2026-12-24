@@ -1,8 +1,9 @@
 #include "game/hunting_get.h"
+#include "game/hunting_get_funcs.h"
 
 extern "C" HuntingGet *g_HuntingGet;
 
-extern "C" int HuntingGet_IsWaiting(void)
+int HuntingGet_IsWaiting(void)
 {
     if (g_HuntingGet == 0) {
         return 0x1;

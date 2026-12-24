@@ -1,6 +1,7 @@
 #include "game/unit_events.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" void BattleUnit_QueueZoom(BattleUnit *owner, int index, int value, int extra, int flags, float amount)
+void BattleUnit_QueueZoom(BattleUnit *owner, int index, int value, int extra, int flags, float amount)
 {
     if (!owner || index < 0) {
         return;

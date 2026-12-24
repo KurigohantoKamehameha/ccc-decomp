@@ -1,9 +1,10 @@
 #include "game/pad.h"
+#include "game/menu_input_funcs.h"
+#include "game/se_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-int Se_Play(int, int);
 
 int MenuInput_IsSelectPressed(int arg0)
 {
@@ -12,7 +13,7 @@ int MenuInput_IsSelectPressed(int arg0)
     temp_a1 = (g_Pad.btn[0].pressed == 0) & 0xFF;
     if (temp_a1 != 0) {
         if (arg0 & 0xFF) {
-            Se_Play(6, temp_a1);
+            Se_Play(6);
         }
         return 1;
     }

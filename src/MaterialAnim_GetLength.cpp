@@ -1,7 +1,8 @@
 #include "game/material_key.h"
 #include "game/material_anim.h"
+#include "game/material_anim_funcs.h"
 
-extern "C" float MaterialAnim_GetLength(MaterialAnim *materialAnim)
+float MaterialAnim_GetLength(MaterialAnim *materialAnim)
 {
     if (!((MaterialAnimData *)materialAnim->data))
         return 0.0f;

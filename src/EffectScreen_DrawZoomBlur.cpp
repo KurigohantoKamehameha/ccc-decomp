@@ -1,5 +1,8 @@
 #include "game/vec.h"
 #include "game/zoom_blur.h"
+#include "game/effect_screen_funcs.h"
+#include "game/vfpu_funcs.h"
+#include "game/libc_funcs.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -11,10 +14,7 @@ typedef struct Vtx {
 } Vtx;
 
 int sceGuGetAllStatus(void);
-void Vfpu_Mat4Identity(Mat44A *);
-void sceVfpuOrthoMatrix(Mat44A *, float, float, float, float, float, float);
 void sceGuSetMatrix(int, Mat44A *);
-void Vfpu_Mat4LookAt(Mat44A *, Vec3WA *, Vec3WA *, Vec3WA *);
 void sceGuEnable(int);
 void sceGuDisable(int);
 void sceGuTexScale(float, float);
@@ -24,8 +24,6 @@ void sceGuTexFilter(int, int);
 void sceGuTexMode(int, int, int, int);
 void sceGuScissor(int, int, int, int);
 void sceGuDepthMask(int);
-void EffectScreen_SetWorkTexture(int, int);
-float ceilf(float);
 void *sceGuGetMemory(int);
 void sceGuDrawArray(int, int, int, const void *, const void *);
 void sceGuDrawArrayN(int, int, int, int, const void *, const void *);

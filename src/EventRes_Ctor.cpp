@@ -1,22 +1,21 @@
 #include "game/event_res.h"
+#include "game/event_actor_funcs.h"
+#include "game/event_cam_bank_funcs.h"
+#include "game/event_effect_file_funcs.h"
+#include "game/event_model_slot_funcs.h"
+#include "game/event_motion_funcs.h"
+#include "game/event_motion_start_funcs.h"
+#include "game/event_pak_funcs.h"
+#include "game/event_pak_name_funcs.h"
+#include "game/event_pak_request_funcs.h"
+#include "game/event_picture_funcs.h"
+#include "game/event_res_funcs.h"
+#include "game/event_sound_bank_funcs.h"
+#include "game/event_texture_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
-
 extern void *__vec_new(void *, int, int, void *);
-extern void EventPakRequest_Ctor(void);
-extern void EventPakName_Ctor(void);
-extern void EventPak_Ctor(void);
-extern void EventSoundBank_Ctor(void);
-extern void EventTexture_Ctor(void);
-extern void EventPicture_Ctor(void);
-extern void EventEffectFile_Ctor(void);
-extern void EventModelSlot_Ctor(void);
-extern void EventMotion_Ctor(void);
-extern void EventCamBank_Ctor(void);
-extern void EventActor_Ctor(void);
-extern void EventMotionStart_Ctor(void);
-extern void EventRes_ClearName(EventRes *, EventFile *);
-extern void *memset(void *, int, unsigned int);
 
 EventRes *EventRes_Ctor(EventRes *eventRes)
 {

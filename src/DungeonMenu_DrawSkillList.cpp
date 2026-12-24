@@ -3,22 +3,19 @@
 #include "game/dungeon_menu.h"
 #include "game/mob.h"
 #include "game/actor_funcs.h"
+#include "game/cha_data_funcs.h"
+#include "game/layout_mob_funcs.h"
+#include "game/number_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/master_funcs.h"
+#include "game/skill_funcs.h"
+#include "game/tex_bank_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/layout_funcs.h"
 extern "C" {
 extern const char D_089BBAD4[1], D_089BBB04[1], D_089BBB0C[1], D_089BBAE0[1], D_089A7898[1];
-int Mob_FindPart(void *, const char *);
-LayoutColor Mob_GetPartColor(void *, int);
-void Mob_GetPartPos(void *, int, Vec2A *);
-int Mob_GetPartPriority(void *, int);
-TexRef *TexBank_GetImage(int);
-void LayoutMob_GetPartPosNamed(Mob *, const char *, Vec2A *);
-int Master_GetEquipSkill(void *, int, int);
-int Skill_GetMpCost(int, void *, int);
 int DungeonMenu_CanUseSkill(DungeonMenu *, int);
-int Chara_GetMp(void *);
-const char *ChaData_Text0(int);
-int Skill_GetIcon(int);
 void DungeonMenu_DrawTextAtPart(DungeonMenu *, Mob *, float, float, int, int, const char *, int, int);
-void Number_Draw(Vec2A *, int, int, int, int, int, int);
 void Gfx_DrawSprite(float, float, float, float, float, int, int, int, int, int, int);
 
 void DungeonMenu_DrawSkillList(DungeonMenu *dungeonMenu)
@@ -50,17 +47,17 @@ void DungeonMenu_DrawSkillList(DungeonMenu *dungeonMenu)
         Vec2A off;
         off.x = 0.0f;
         off.y = 0.0f;
-        LayoutMob_GetPartPosNamed(((Mob *)dungeonMenu->mob), D_089BBAE0, &off);
+        LayoutMob_GetPartPosNamed(((Mob *)dungeonMenu->mob), (int)D_089BBAE0, (Vec4 *)&off);
         for (int i = 0; i < n; i++) {
             int col, col2;
             int idx = first + i;
-            int id = Master_GetEquipSkill(act, idx, 1);
-            int cost = Skill_GetMpCost(id, act, 0);
+            int id = Master_GetEquipSkill((Actor *)act, idx, 1);
+            int cost = Skill_GetMpCost(id, (Actor *)act, 0);
             int dy = 21 * i;
             if (!DungeonMenu_CanUseSkill(dungeonMenu, idx)) {
                 col = (c.rgba[3] << 24) | 0x808080;
                 col2 = col;
-            } else if (Chara_GetMp(act) < cost) {
+            } else if (Chara_GetMp((Actor *)act) < cost) {
                 col = (c.rgba[3] << 24) | 0x808080;
                 col2 = col;
             } else {

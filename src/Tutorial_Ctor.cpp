@@ -1,10 +1,10 @@
 #include "game/funcs.h"
 #include "game/tutorial.h"
+#include "game/tutorial_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void Tutorial_SetPage(void *, int);
 void Task_SetPriority(void *, int);
 extern void *g_Tutorial;
 extern int g_RootTask;

@@ -1,6 +1,10 @@
 #include "game/funcs.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
+#include "game/fade_rect_funcs.h"
+#include "game/menu_funcs.h"
+#include "game/popup_dialog_funcs.h"
+#include "game/selection_parts.h"
 
 typedef union Color
 {
@@ -39,20 +43,18 @@ struct Panel {
 extern "C" char s_shar_32x32_00_5[1];
 extern "C" const char *g_MenuCursorPart;
 extern "C" void SaveMenu_CallState(void *, Panel *);
-extern "C" void FadeRect_Update(void *);
 extern "C" void Layout_Update(Layout *);
-extern "C" void PopupDialog_Update(void *);
 extern "C" void MenuIndicator_Update(Layout *);
 extern "C" void SaveMenu_Close();
 extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);
 
-extern "C" void Menu_UpdateRowIcons(Panel *panel)
+void Menu_UpdateRowIcons(Panel *panel)
 {
     SaveMenu_CallState(panel->sequence, panel);
     if (panel->mode == 4)
-        FadeRect_Update(panel->widget);
+        FadeRect_Update((Rect *)panel->widget);
     Layout_Update(&panel->layout);
-    PopupDialog_Update(panel->list);
+    PopupDialog_Update((SvtSelect *)panel->list);
     MenuIndicator_Update(&panel->icons);
     int *row = &panel->row;
     Color color = Layout_GetPartColorNamed(&panel->layout, s_shar_32x32_00_5);

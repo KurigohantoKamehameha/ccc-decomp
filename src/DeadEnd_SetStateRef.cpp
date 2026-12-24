@@ -1,6 +1,7 @@
 #include "game/screen_state.h"
+#include "game/dead_end_funcs.h"
 
-extern "C" void DeadEnd_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force)
+void DeadEnd_SetStateRef(ScreenStateRef *screenStateRef, const MethodPtr *methodPtr, bool force)
 {
     bool eq = screenStateRef->current == *((const ScreenStateFunc *)methodPtr);
     bool ch = !eq;

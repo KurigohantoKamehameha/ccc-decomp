@@ -3,6 +3,10 @@ extern "C" {
 #include "game/actor_funcs.h"
 #include "game/chara_pack_entry.h"
 #include "game/game_flags.h"
+#include "game/area_shape_funcs.h"
+#include "game/chara_id_funcs.h"
+#include "game/chara_pack_entry_funcs.h"
+#include "game/libc_funcs.h"
 
 typedef struct Link
 {
@@ -10,12 +14,7 @@ typedef struct Link
     Actor *actor;
 } Link;
 
-extern int CharaId_IsNpc(int);
-extern Link *AreaShape_FindById(int);
 extern void *Chara_GetSlot(int);
-extern void *memcpy(void *, const void *, unsigned int);
-extern unsigned int strlen(const char *);
-extern char *strcpy(char *, const char *);
 
 void CharaPackEntry_SetupNpc(CharaPackInfo *info)
 {
@@ -30,7 +29,7 @@ void CharaPackEntry_SetupNpc(CharaPackInfo *info)
         if (((Actor *)info->obj)->id == 2)
             ((Actor *)info->obj)->flags &= ~0x100;
         if (((Actor *)info->obj)->linkId != -1) {
-            l = AreaShape_FindById(((Actor *)info->obj)->linkId);
+            l = (Link *)AreaShape_FindById(((Actor *)info->obj)->linkId);
             if (l)
                 l->actor = ((Actor *)info->obj);
         }

@@ -1,8 +1,8 @@
 #include "game/model.h"
+#include "game/libc_funcs.h"
+#include "game/model_funcs.h"
 
-extern "C" void *memcpy(void *, const void *, unsigned int);
-
-extern "C" void Model_CopyAnims(Model *d, Model *model2)
+void Model_CopyAnims(Model *d, Model *model2)
 {
     memcpy(d->motions, model2->motions, 0x80);
     d->motionCount = model2->motionCount;

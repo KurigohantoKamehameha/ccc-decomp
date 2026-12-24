@@ -1,10 +1,10 @@
 #include "game/system_dialog.h"
+#include "game/msg_dialog_task_funcs.h"
+#include "game/save_dialog_task_funcs.h"
+#include "game/system_dialog_funcs.h"
 
-extern "C" int SaveDialogTask_UpdateDialog(int);
-extern "C" int MsgDialogTask_UpdateDialog(int);
-
-extern "C" void SystemDialog_UpdateDialogs(SystemDialog *systemDialog)
+void SystemDialog_UpdateDialogs(SystemDialog *systemDialog)
 {
-    SaveDialogTask_UpdateDialog(((int)systemDialog->saveDialog));
-    MsgDialogTask_UpdateDialog(((int)systemDialog->msgDialog));
+    SaveDialogTask_UpdateDialog(systemDialog->saveDialog);
+    MsgDialogTask_UpdateDialog((MsgDialogTask *)systemDialog->msgDialog);
 }

@@ -1,13 +1,9 @@
 #include "game/rect.h"
 #include "game/screen_buffers.h"
+#include "game/psp_funcs.h"
+#include "game/screen_fx_funcs.h"
 
 extern "C" {
-void sceGuSetStatus(int state, int on);
-void sceGuBlendFunc(int op, int src, int dst, int srcfix, int dstfix);
-void sceGuColor(int color);
-void ScreenFx_DrawToBuffer(int dst, int dstw, int src, int srcw, int x, int y);
-void ScreenFx_DrawRect(int dst, int dstw, int src, int srcw, Rect *to, Rect *from);
-
 void ScreenFx_DrawShifted(ScreenBuffers *screenBuffers, int dx, int dy)
 {
     Rect from;
@@ -15,7 +11,7 @@ void ScreenFx_DrawShifted(ScreenBuffers *screenBuffers, int dx, int dy)
     sceGuSetStatus(9, 1);
     sceGuBlendFunc(0, 2, 3, 0, 0);
     sceGuColor(-1);
-    ScreenFx_DrawToBuffer(screenBuffers->work0, 0x100, (int)screenBuffers->frame, 0x200, 0, 0);
+    ScreenFx_DrawToBuffer((void *)screenBuffers->work0, 0x100, (int)screenBuffers->frame, 0x200, 0, 0);
     sceGuColor(0x80FFFFFF);
     sceGuSetStatus(4, 1);
     from.x = 0;

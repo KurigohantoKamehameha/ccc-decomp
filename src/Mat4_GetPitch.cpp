@@ -1,6 +1,5 @@
-#include "game/funcs.h"
-#include "game/protos.h"
-struct IMat;
+#include "game/mat4_funcs.h"
+#include "game/vfpu_funcs.h"
 
 struct V4 {
     float v[4];
@@ -18,9 +17,7 @@ struct M {
     const V4 &row(int i) const { return r[i]; }
 };
 
-extern "C" float sceVfpuScalarAtan2(float, float);
-
-extern "C" float Mat4_GetPitch(IMat *iMat)
+float Mat4_GetPitch(IMat *iMat)
 {
     M *m = (M *)iMat;
     float r;

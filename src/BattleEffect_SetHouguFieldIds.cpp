@@ -1,10 +1,12 @@
-extern "C" int g_BattleEffectLoader;
-extern "C" int BattleEffectLoader_SetHouguFieldIds(int, int, int, int);
+#include "game/battle_effect_funcs.h"
+#include "game/battle_effect_loader_funcs.h"
 
-extern "C" void BattleEffect_SetHouguFieldIds(int p0, int p1)
+extern "C" int g_BattleEffectLoader;
+
+void BattleEffect_SetHouguFieldIds(int p0, int p1)
 {
     if (g_BattleEffectLoader == 0) {
         return;
     }
-    BattleEffectLoader_SetHouguFieldIds(g_BattleEffectLoader, p0, p1, p1);
+    BattleEffectLoader_SetHouguFieldIds(g_BattleEffectLoader, (unsigned int *)p0, p1, p1);
 }

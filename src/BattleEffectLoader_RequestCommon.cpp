@@ -1,10 +1,10 @@
 #include "game/battle_effect_paths.h"
+#include "game/battle_effect_loader_funcs.h"
+#include "game/battle_effect_paths_funcs.h"
+#include "game/pak_funcs.h"
 
-extern "C" int BattleEffectPaths_GetCommon(void *);
-extern "C" int Pak_Request(int, int, int, int, int);
-
-extern "C" void BattleEffectLoader_RequestCommon(BattleEffectLoader *loader)
+void BattleEffectLoader_RequestCommon(BattleEffectLoader *loader)
 {
-    int r0 = BattleEffectPaths_GetCommon(((char *)&loader->paths));
-    Pak_Request(r0, 0, -1, 0, 0);
+    int r0 = (int)BattleEffectPaths_GetCommon(&loader->paths);
+    Pak_Request((const char *)r0, 0, -1, 0, 0);
 }

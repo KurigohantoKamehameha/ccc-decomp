@@ -1,6 +1,6 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-struct DungeonNext;
+#include "game/dungeon_next_funcs.h"
 
 extern "C" {
 extern int D_089B8530;

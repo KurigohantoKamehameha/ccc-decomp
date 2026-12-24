@@ -2,6 +2,7 @@
 
 #include "game/layout.h"
 #include "game/sg.h"
+#include "game/sg_funcs.h"
 
 extern "C" {
 extern int g_SgFiles[];

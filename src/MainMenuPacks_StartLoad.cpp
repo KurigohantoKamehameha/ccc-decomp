@@ -1,14 +1,13 @@
 #include "game/character_assets.h"
 #include "game/save.h"
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/libc_funcs.h"
+#include "game/main_menu_packs_funcs.h"
+#include "game/pak_funcs.h"
 
 extern "C" {
 extern const char s_pack_mainmenu_s_02d[1], s_interface_mainmenu_main_s_02d_txb[1];
 extern const char *g_PlayerPackMan, *g_PlayerPackWma, *g_PlayerPackFem;
-extern void MainMenuPacks_Release(void);
 extern const char *Chara_GetSlot(int);
-extern int sprintf(char *, const char *, ...);
 
 int MainMenuPacks_StartLoad(CharacterAssets *assets)
 {

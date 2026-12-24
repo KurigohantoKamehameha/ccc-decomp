@@ -1,9 +1,8 @@
 #include "game/area_shape.h"
+#include "game/area_shape_funcs.h"
+#include "game/field_obj_funcs.h"
 
-extern "C" int FieldObj_Delete(FieldObj *);
-extern "C" int AreaShape_Delete(AreaShape *);
-
-extern "C" void AreaShape_DeleteWithObj(AreaShape *areaShape)
+void AreaShape_DeleteWithObj(AreaShape *areaShape)
 {
     if (!(areaShape == 0)) {
         if (!(areaShape->fieldObj == 0)) {

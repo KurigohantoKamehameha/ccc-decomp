@@ -1,4 +1,5 @@
-struct MethodPtr;
+#include "game/svt_select_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

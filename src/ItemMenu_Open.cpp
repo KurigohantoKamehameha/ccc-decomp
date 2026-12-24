@@ -1,3 +1,6 @@
+#include "game/item_menu_funcs.h"
+#include "game/mem_funcs.h"
+
 struct T;
 
 struct P2 {
@@ -6,10 +9,9 @@ struct P2 {
 
 extern "C" T *g_ItemMenu;
 extern "C" P2 g_ItemMenuText;
-extern "C" void *Mem_New(unsigned);
 extern "C" void ItemMenu_Ctor(T *);
 
-extern "C" bool ItemMenu_Open(void)
+bool ItemMenu_Open(void)
 {
     if (!g_ItemMenu) {
         T *r = 0;

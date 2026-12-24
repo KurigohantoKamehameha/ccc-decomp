@@ -1,6 +1,6 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/char_table.h"
+#include "game/char_table_funcs.h"
+#include "game/mem_funcs.h"
 
 extern "C" {
 typedef struct Slot {

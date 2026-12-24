@@ -1,4 +1,5 @@
 #include "game/cam_track.h"
+#include "game/cam_anim_funcs.h"
 
 extern "C" {
 typedef struct T {

@@ -1,12 +1,12 @@
 #include "game/layout.h"
 #include "game/staff_roll.h"
+#include "game/layout_funcs.h"
+#include "game/staff_roll_funcs.h"
 
 extern "C" {
 extern char StaffRoll_Unload_method[1];
 extern int g_StaffRollMotionsA[3], g_StaffRollMotionsB[3], g_StaffRollTexBanks[3];
-extern int Layout_IsMotionStop(Layout *);
-extern void StaffRoll_SetState(void *, char *, void *), Layout_PlayMotion(Layout *, int, int, void *),
-    Layout_SetImageBank(Layout *, int);
+extern void StaffRoll_SetState(void *, char *, void *);
 
 void StaffRoll_UpdateMain(StaffRoll *roll)
 {

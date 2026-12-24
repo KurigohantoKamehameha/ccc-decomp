@@ -1,4 +1,5 @@
 #include "game/motion.h"
+#include "game/motion_funcs.h"
 
 struct Part {
     char pad00[0x28];
@@ -13,7 +14,7 @@ struct MotionData {
     Part *parts;
 };
 
-extern "C" int Motion_FindPart(Motion *motion, int id)
+int Motion_FindPart(Motion *motion, int id)
 {
     if (id != -1) {
         MotionData *data = ((MotionData *)motion->data);

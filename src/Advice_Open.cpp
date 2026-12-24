@@ -1,10 +1,11 @@
 #include "game/advice.h"
+#include "game/advice_funcs.h"
+#include "game/mem_funcs.h"
 
 extern "C" struct Advice *g_Advice;
-extern "C" void *Mem_New(unsigned);
 extern "C" void Advice_Ctor(struct Advice *);
 
-extern "C" bool Advice_Open(void)
+bool Advice_Open(void)
 {
     if (!g_Advice) {
         struct Advice *r = 0;

@@ -1,4 +1,14 @@
 #include "game/layout.h"
+#include "game/char_table_funcs.h"
+#include "game/file_buf_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/name_entry_funcs.h"
+#include "game/name_entry_res_funcs.h"
+#include "game/name_entry_state_funcs.h"
+#include "game/popup_dialog_funcs.h"
+#include "game/scroll_bar_funcs.h"
+#include "game/task_funcs.h"
 
 struct Scr {
     char p[0x44];
@@ -7,19 +17,6 @@ struct Scr {
 
 extern "C" {
 extern char NameEntry_vtable[1];
-void ScrollBar_Release(void *);
-void CharTable_Clear(void *);
-void Layout_Release(Layout *);
-void NameEntry_Unload(void *);
-void NameEntryState_Dtor(void *, int);
-void CharTable_Dtor(void *, int);
-void FileBuf_Dtor(void *, int);
-void ScrollBar_Dtor(void *, int);
-void PopupDialog_Dtor(void *, int);
-void Layout_Delete(Layout *, int);
-void NameEntryRes_Dtor(void *, int);
-void Task_Dtor(void *, int);
-void Mem_Free(void *);
 }
 
 struct H {
@@ -33,7 +30,7 @@ struct H {
     }
 };
 
-extern "C" void NameEntry_Dtor(char *self, int flags)
+void NameEntry_Dtor(char *self, int flags)
 {
     int g = flags;
     char *q = self;
@@ -46,25 +43,25 @@ extern "C" void NameEntry_Dtor(char *self, int flags)
         ScrollBar_Release(a);
         q = h.self;
         char *c = q + 0x28C;
-        CharTable_Clear(c);
+        CharTable_Clear((CharTable *)c);
         q = h.self;
         Layout *l = (Layout *)(q + 0x60);
         Layout_Release(l);
         q = h.self;
-        NameEntry_Unload(q);
+        NameEntry_Unload((NameEntry *)q);
         q = h.self;
         NameEntryState_Dtor(q + 0x2A8, 2);
-        CharTable_Dtor(c, 2);
+        CharTable_Dtor((CharTable *)c, 2);
         q = h.self;
-        FileBuf_Dtor(q + 0x280, 2);
+        FileBuf_Dtor((int)(q + 0x280), 2);
         ScrollBar_Dtor(a, 2);
         q = h.self;
-        PopupDialog_Dtor(q + 0xC0, 2);
+        PopupDialog_Dtor((PopupDialog *)(q + 0xC0), 2);
         Layout_Delete(l, 2);
         q = h.self;
         NameEntryRes_Dtor(q + 0x48, 2);
         q = h.self;
-        Task_Dtor(q, 0);
+        Task_Dtor((Task *)q, 0);
         q = h.self;
         g = h.flags;
         if (g & 1)

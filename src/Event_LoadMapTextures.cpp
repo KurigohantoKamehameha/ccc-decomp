@@ -1,10 +1,10 @@
+#include "game/bg_field_funcs.h"
+#include "game/field_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 int Event_IsPakReady();
-int Field_LoadMapTextures(int);
-int BgField_IsCurrentServantName();
-int BgField_GetId();
 
 int Event_LoadMapTextures(int *arg0)
 {

@@ -1,11 +1,12 @@
+#include "game/libc_funcs.h"
+#include "game/servant_atk_funcs.h"
+
 extern "C" {
 typedef struct AtkEnt {
     char b[0x3A];
 } AtkEnt;
 
 extern AtkEnt *g_ServantAtkTbl;
-extern void *memset(void *, int, unsigned int);
-extern void *memcpy(void *, const void *, unsigned int);
 
 int ServantAtk_Get(void *out, int id)
 {

@@ -1,6 +1,6 @@
-struct DungeonHud;
-extern "C" {
+#include "game/dungeon_hud_funcs.h"
 
+extern "C" {
 extern int g_Save;
 
 void DungeonHud_UpdateGauges(DungeonHud *dungeonHud)

@@ -1,10 +1,9 @@
 #include "game/actor_motion.h"
+#include "game/look_at_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void LookAt_SetMode(void *, int);
-void LookAt_SetRange(void *, float);
 
 void LookAt_Reset(ActorMotion *motion)
 {

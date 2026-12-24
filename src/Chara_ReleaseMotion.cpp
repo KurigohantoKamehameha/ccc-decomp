@@ -1,4 +1,8 @@
 #include "game/actor.h"
+#include "game/chara_data_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/chara_id_funcs.h"
+#include "game/motion_pak_funcs.h"
 
 extern "C" {
 struct X {
@@ -17,21 +21,17 @@ struct R {
     struct Q *f8;
 };
 
-struct X *CharaData_Find(int);
-void CharaId_FreeSoundBank(int);
-void MotionPak_Release(int);
-
 void Chara_ReleaseMotion(Actor *actor)
 {
     struct X *x;
     if (!actor)
         return;
-    x = CharaData_Find(actor->id);
+    x = (X *)CharaData_Find(actor->id);
     if (x && (x->flags & 0x200))
         CharaId_FreeSoundBank(x->id);
     {
         int *q = &((struct R *)actor->motionSet)->f8->f4;
-        MotionPak_Release(*q);
+        MotionPak_Release((MotionPak *)*q);
     }
     {
         int *q = &((struct R *)actor->motionSet)->f8->f4;

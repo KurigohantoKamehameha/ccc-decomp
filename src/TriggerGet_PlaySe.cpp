@@ -1,11 +1,9 @@
-#include "game/funcs.h"
-#include "game/protos.h"
-struct TriggerGet;
+#include "game/day_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/trigger_get_funcs.h"
 
 extern "C" {
-
 extern int g_Sound;
-int Day_GetRound();
 
 void TriggerGet_PlaySe(TriggerGet *triggerGet)
 {
@@ -47,7 +45,7 @@ void TriggerGet_PlaySe(TriggerGet *triggerGet)
         }
 
         if (iVar2 != (-1)) {
-            Sound_PlaySeIndex((void *)g_Sound, iVar2, uVar1 = '\0', 0, 0x7f, 0x40);
+            Sound_PlaySeIndex((Sound *)g_Sound, iVar2, uVar1 = '\0', 0, 0x7f, 0x40);
         }
     }
     return;

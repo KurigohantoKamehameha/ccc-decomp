@@ -1,7 +1,8 @@
-extern "C" unsigned char g_At3Playing[];
-extern "C" int At3_IsValidChannel(int);
+#include "game/at3_funcs.h"
 
-extern "C" int At3_IsPlaying(int i)
+extern "C" unsigned char g_At3Playing[];
+
+int At3_IsPlaying(int i)
 {
     if (!At3_IsValidChannel(i))
         return 0;

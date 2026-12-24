@@ -1,8 +1,8 @@
 #include "game/chara_pack_entry.h"
+#include "game/chara_pack_entry_funcs.h"
+#include "game/libc_funcs.h"
 
-extern "C" void *memset(void *, int, unsigned int);
-
-extern "C" CharaPackInfo *CharaPackEntry_Ctor(CharaPackInfo *info)
+CharaPackInfo *CharaPackEntry_Ctor(CharaPackInfo *info)
 {
     int invalid = -1;
     info->data = 0;

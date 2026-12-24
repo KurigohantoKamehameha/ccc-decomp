@@ -1,10 +1,11 @@
 #include "game/rng.h"
+#include "game/random_funcs.h"
 
 namespace {
 
 }
 
-extern "C" void Random_ShuffleInts(int *values, int count)
+void Random_ShuffleInts(int *values, int count)
 {
     Rng random;
     int index = 0;

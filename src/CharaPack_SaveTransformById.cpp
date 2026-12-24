@@ -1,3 +1,6 @@
+#include "game/chara_pack_entry_funcs.h"
+#include "game/chara_pack_funcs.h"
+
 struct Entry {
     int used;
     char p4[0x74];
@@ -9,9 +12,8 @@ struct Entry {
 };
 
 extern "C" Entry *g_CharaPackEntries;
-extern "C" void CharaPackEntry_SaveTransform(Entry *);
 
-extern "C" void CharaPack_SaveTransformById(int id)
+void CharaPack_SaveTransformById(int id)
 {
     Entry *entry = 0;
     int i = 0;
@@ -19,7 +21,7 @@ extern "C" void CharaPack_SaveTransformById(int id)
     do {
         entry = cursor;
         if (entry->used && entry->id == id) {
-            CharaPackEntry_SaveTransform(entry);
+            CharaPackEntry_SaveTransform((CharaPackInfo *)entry);
             break;
         }
         ++i;

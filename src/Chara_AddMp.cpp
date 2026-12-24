@@ -1,6 +1,7 @@
 #include "game/actor_gauge.h"
+#include "game/chara_funcs.h"
 
-extern "C" void Chara_AddMp(Actor *actor, int change)
+void Chara_AddMp(Actor *actor, int change)
 {
     if (!actor->data) {
         return;

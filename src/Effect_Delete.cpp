@@ -1,8 +1,9 @@
 #include "game/effect.h"
+#include "game/effect_funcs.h"
 
 extern "C" int EffectLists_Delete();
 
-extern "C" int Effect_Delete(Effect *p0)
+int Effect_Delete(Effect *p0)
 {
     if (!(p0 == 0)) {
         p0->updateCallback = 0;

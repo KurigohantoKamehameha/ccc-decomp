@@ -1,16 +1,16 @@
 #include "game/uv_anim_data.h"
-#include "game/funcs.h"
 #include "game/anim_timing.h"
+#include "game/file_buffer_funcs.h"
+#include "game/heap_funcs.h"
+#include "game/uv_anim_data_funcs.h"
 extern "C" char FileBuffer_vtable[];
-extern "C" void UvAnimData_Release(UvAnimData *);
-extern "C" void FileBuffer_Dtor(UvAnimData *, int);
 
-extern "C" void UvAnimData_Dtor(UvAnimData *uvAnimData, int flag)
+void UvAnimData_Dtor(UvAnimData *uvAnimData, int flag)
 {
     if (uvAnimData) {
         uvAnimData->vtable = FileBuffer_vtable;
         UvAnimData_Release(uvAnimData);
-        FileBuffer_Dtor(uvAnimData, 0);
+        FileBuffer_Dtor((FileBuffer *)uvAnimData, 0);
         if (flag & 1)
             Heap_FreeOrFail(Heap_Get(3), uvAnimData);
     }

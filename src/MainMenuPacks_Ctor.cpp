@@ -1,8 +1,8 @@
 #include "game/character_assets.h"
+#include "game/libc_funcs.h"
+#include "game/main_menu_packs_funcs.h"
 
-extern "C" int memset(CharacterAssets *, int, int);
-
-extern "C" void *MainMenuPacks_Ctor(CharacterAssets *assets)
+void *MainMenuPacks_Ctor(CharacterAssets *assets)
 {
     assets->playerId = -1;
     assets->partnerId = -1;

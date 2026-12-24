@@ -1,4 +1,5 @@
 #include "game/actor_motion.h"
+#include "game/look_turn_funcs.h"
 
 extern "C" {
 float LookTurn_Ease(MotionAxis *axis)

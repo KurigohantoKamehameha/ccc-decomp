@@ -1,6 +1,8 @@
+#include "game/movie_funcs.h"
+
 extern "C" int sceUtilityLoadModule(int);
 
-extern "C" int Movie_LoadModules(void)
+int Movie_LoadModules(void)
 {
     int r0 = sceUtilityLoadModule(0x303);
     if (r0 >= 0) {

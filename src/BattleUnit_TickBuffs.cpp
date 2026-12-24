@@ -1,8 +1,10 @@
 #include "game/battle.h"
 #include "game/battle_unit.h"
-extern "C" {
-void Flag_Split(unsigned, int *, int *);
-}
+#include "game/sound_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/chara_funcs.h"
 struct Chara;
 
 struct BattleUnitView : BattleUnit {
@@ -44,11 +46,6 @@ struct Snd {
 extern "C" {
 extern Snd *g_Sound;
 bool EffectType_TicksInPhase(int, bool);
-int Chara_GetMaxHp(Chara *);
-int Chara_GetMaxMp(Chara *);
-void Chara_AddHp(Chara *, int);
-void Chara_AddMp(Chara *, int);
-void Sound_StopVoice(Snd *, int, int);
 }
 
 struct Chan {
@@ -61,7 +58,7 @@ inline void FadeBgm(Battle *b, int n)
     Snd *snd = g_Sound;
     Chan *c = (Chan *)((char *)snd + 4);
     if (c->f20 != b->track) {
-        Sound_StopVoice(snd, 0, n);
+        Sound_StopVoice((Sound *)snd, 0, n);
         b->trackPending = true;
         b->trackFade = n;
     }
@@ -74,7 +71,7 @@ inline bool HasAt(EffectGroup *g, int i, int j)
     return (g[i].flags[word] & (1 << bit)) != 0;
 }
 
-extern "C" void BattleUnit_TickBuffs(BattleUnitView *unit, bool side)
+void BattleUnit_TickBuffs(BattleUnitView *unit, bool side)
 {
     if (Any(unit)) {
         for (int i = 0; i < 7; i++) {
@@ -84,9 +81,9 @@ extern "C" void BattleUnit_TickBuffs(BattleUnitView *unit, bool side)
                     int ended = 0;
                     if (act) {
                         if (j == 0x13) {
-                            int v = Chara_GetMaxHp(((Chara *)unit->actor)) * unit->effectTurns[i][j] / 100;
+                            int v = Chara_GetMaxHp((Actor *)((Chara *)unit->actor)) * unit->effectTurns[i][j] / 100;
                             if (v > 0) {
-                                Chara_AddHp(((Chara *)unit->actor), v);
+                                Chara_AddHp((Actor *)((Chara *)unit->actor), v);
                                 if (unit->Shown(side)) {
                                     {
                                         int one = 1;
@@ -96,9 +93,9 @@ extern "C" void BattleUnit_TickBuffs(BattleUnitView *unit, bool side)
                                 }
                             }
                         } else if (j == 0x1E) {
-                            int v = Chara_GetMaxMp(((Chara *)unit->actor)) * unit->effectTurns[i][j] / 100;
+                            int v = Chara_GetMaxMp((Actor *)((Chara *)unit->actor)) * unit->effectTurns[i][j] / 100;
                             if (v > 0) {
-                                Chara_AddMp(((Chara *)unit->actor), v);
+                                Chara_AddMp((Actor *)((Chara *)unit->actor), v);
                                 if (unit->Shown(side)) {
                                     {
                                         int one = 1;

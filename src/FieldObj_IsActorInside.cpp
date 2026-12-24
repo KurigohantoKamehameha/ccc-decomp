@@ -1,5 +1,8 @@
 #include "game/vec.h"
 #include "game/actor_funcs.h"
+#include "game/sphere_funcs.h"
+#include "game/gfx_funcs.h"
+#include "game/vfpu_funcs.h"
 
 struct Shape {
     int type;
@@ -16,12 +19,7 @@ struct Obj {
 };
 
 extern "C" {
-void Vfpu_Mat4Identity(Mat44A *);
-void Gfx_SetWorldMatrix(Mat44A *);
-void sceVfpuMatrix4RotY(Mat44A *, const Mat44A *, float);
-void Vfpu_Mat4Translate(Mat44A *, const Mat44A *, const Vec4A *);
 int Box_ContainsPoint(Vec4A *, Vec4A *, Vec4A *, Mat44A *);
-int Sphere_Overlaps(Vec4A *, Vec3 *, float, float);
 }
 #define SET_VEC(v, p)                                                                                                  \
     v.x = p.x;                                                                                                         \
@@ -73,7 +71,7 @@ extern "C" int FieldObj_IsActorInside(Obj *fieldObj, Actor *actor)
         case 2: {
             Shape *s = fieldObj->shape;
             pos.y += 0.75f;
-            if (Sphere_Overlaps(&pos, &fieldObj->pos, actor->settings->radius, s->pts[0].x))
+            if (Sphere_Overlaps((const Vec3Copy *)&pos, (const Vec3Copy *)&fieldObj->pos, actor->settings->radius, s->pts[0].x))
                 return 1;
             break;
         }

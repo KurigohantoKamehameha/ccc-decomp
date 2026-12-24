@@ -1,8 +1,7 @@
 #include "game/tutorial.h"
+#include "game/tutorial_funcs.h"
 
 extern "C" {
-void Tutorial_LoadPack(Tutorial *, int);
-
 void Tutorial_SetPage(Tutorial *tutorial, int page)
 {
     int p = page;

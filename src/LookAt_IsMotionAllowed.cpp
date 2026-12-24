@@ -1,4 +1,5 @@
 #include "game/actor_motion.h"
+#include "game/look_at_funcs.h"
 
 extern "C" {
 int LookAt_IsMotionAllowed(ActorMotion *state)

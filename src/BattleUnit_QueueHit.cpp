@@ -1,6 +1,7 @@
 #include "game/unit_events.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" void BattleUnit_QueueHit(BattleUnit *owner, int id, int a0, int b0, int c0, int a1, int b1, int c1, int extra)
+void BattleUnit_QueueHit(BattleUnit *owner, int id, int a0, int b0, int c0, int a1, int b1, int c1, int extra)
 {
     PendingEntry item;
     item.owner = owner;

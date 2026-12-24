@@ -1,6 +1,5 @@
-#include "game/funcs.h"
+#include "game/field_funcs.h"
 extern "C" {
-
 int FieldScene_SetEnabled(int, int, int);
 
 void Field_SetEnabled(int arg0, int arg1)

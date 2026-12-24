@@ -1,12 +1,12 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/binder.h"
+#include "game/binder_funcs.h"
+#include "game/dns_funcs.h"
+#include "game/heap_funcs.h"
 
 extern "C" {
 extern char D_089BE5C0[];
 extern char D_089BE5E0[];
 extern char D_089BE5E8[];
-extern Binder *Binder_Get(void);
 extern void func_0897A1B0(int (*)(int), char *);
 extern void func_089701E4(int, char *, int, char *, unsigned int *);
 extern int func_08973ADC(int, char *, int, char *, void *, unsigned int, unsigned int *);

@@ -1,9 +1,9 @@
-#include "game/funcs.h"
 #include "game/save.h"
-extern "C" int Day_GetRound();
-extern "C" int Checkpoint_Create(int);
+#include "game/checkpoint_funcs.h"
+#include "game/day_funcs.h"
+#include "game/var_funcs.h"
 
-extern "C" void Checkpoint_CreateForRound(void)
+void Checkpoint_CreateForRound(void)
 {
     int result = Day_GetRound();
     g_Save.checkpointRound = result;

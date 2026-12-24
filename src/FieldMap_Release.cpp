@@ -1,6 +1,13 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/field_map.h"
+#include "game/bg_field_funcs.h"
+#include "game/color_anim_funcs.h"
+#include "game/field_map_funcs.h"
+#include "game/file_funcs.h"
+#include "game/material_anim_funcs.h"
+#include "game/model_funcs.h"
+#include "game/motion_funcs.h"
+#include "game/script_funcs.h"
+#include "game/uv_anim_data_funcs.h"
 
 extern "C" {
 typedef struct E {
@@ -13,47 +20,39 @@ typedef struct E {
     char m274[0x6C0 - 0x274];
 } E;
 
-extern void ColorAnim_Unload(void *);
-extern void Model_Unload(void *);
-extern void Model_ClearMotions(void *);
 extern void Model_Reset(void *);
-extern void Motion_Release(void *);
-extern void MaterialAnim_Release(void *);
-extern void UvAnimData_Release(void *);
-extern void Script_Dtor(void *, int);
-extern int BgField_GetId(void);
 
 void FieldMap_Release(FieldMap *map)
 {
     int i;
     if (map->extraFile)
-        File_Free((int)map->extraFile);
+        File_Free(map->extraFile);
     if (BgField_GetId() == map->mapId) {
         for (i = 0; i < 5; i++) {
             E *e = (E *)&map->models[i];
-            Model_Unload(e->m10);
+            Model_Unload((Model *)e->m10);
             Model_Reset(e->m10);
-            Model_ClearMotions(e->m10);
+            Model_ClearMotions((Model *)e->m10);
             e->f0 = 0;
         }
         if (map->script) {
-            Script_Dtor(map->script, 3);
+            Script_Dtor((int)map->script, 3);
             map->script = 0;
         }
     } else {
         for (i = 0; i < 5; i++) {
             E *e = (E *)&map->models[i];
-            UvAnimData_Release(e->m240);
-            MaterialAnim_Release(e->m274);
-            Motion_Release(e->m26C);
-            ColorAnim_Unload(e->m264);
-            Model_Unload(e->m10);
+            UvAnimData_Release((UvAnimData *)e->m240);
+            MaterialAnim_Release((MaterialAnim *)e->m274);
+            Motion_Release((Motion *)e->m26C);
+            ColorAnim_Unload((ColorAnim *)e->m264);
+            Model_Unload((Model *)e->m10);
             Model_Reset(e->m10);
-            Model_ClearMotions(e->m10);
+            Model_ClearMotions((Model *)e->m10);
             e->f0 = 0;
         }
         if (map->script) {
-            Script_Dtor(map->script, 3);
+            Script_Dtor((int)map->script, 3);
             map->script = 0;
         }
         FieldMap_ReleasePak(map);

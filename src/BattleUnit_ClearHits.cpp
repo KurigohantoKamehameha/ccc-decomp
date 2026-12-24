@@ -1,10 +1,9 @@
 #include "game/battle_unit.h"
+#include "game/battle_unit_funcs.h"
+#include "game/list_funcs.h"
 
-extern "C" int List_ClearNoFail_0899EFF8(void *);
-extern "C" int List_ClearNoFail_0899FA78(void *);
-
-extern "C" void BattleUnit_ClearHits(BattleUnit *unit)
+void BattleUnit_ClearHits(BattleUnit *unit)
 {
-    List_ClearNoFail_0899EFF8(((char *)&unit->pendingEntries));
-    List_ClearNoFail_0899FA78(((char *)&unit->messages));
+    List_ClearNoFail_0899EFF8((ListHead *)&unit->pendingEntries);
+    List_ClearNoFail_0899FA78((ListHead *)&unit->messages);
 }

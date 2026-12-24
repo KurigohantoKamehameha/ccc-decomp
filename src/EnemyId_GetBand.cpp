@@ -1,3 +1,5 @@
+#include "game/enemy_id_funcs.h"
+
 extern "C" {
 int EnemyId_GetBand(int id)
 {

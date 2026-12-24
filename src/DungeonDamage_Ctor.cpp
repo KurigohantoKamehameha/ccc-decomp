@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/dungeon_damage_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {

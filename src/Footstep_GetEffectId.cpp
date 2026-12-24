@@ -1,16 +1,17 @@
+#include "game/area_funcs.h"
+#include "game/bg_field_funcs.h"
+#include "game/footstep_funcs.h"
+
 extern "C" {
 typedef struct BgField
 {
     int id;
 } BgField;
 
-extern BgField *BgField_Get(void);
-extern int Area_GetChapter(int);
-
 int Footstep_GetEffectId(void)
 {
     int resource = -1;
-    BgField *field = BgField_Get();
+    BgField *field = (BgField *)BgField_Get();
     if (field) {
         switch (field->id) {
         case 0x6C:

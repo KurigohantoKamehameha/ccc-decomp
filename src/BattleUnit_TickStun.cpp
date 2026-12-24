@@ -1,3 +1,5 @@
+#include "game/battle_unit_funcs.h"
+
 struct S {
     char p[0x17C];
 
@@ -7,9 +9,7 @@ struct S {
     };
 };
 
-extern "C" void BattleUnit_DeleteEffects(S *, int);
-
-extern "C" void BattleUnit_TickStun(void *unit, unsigned char all)
+void BattleUnit_TickStun(void *unit, unsigned char all)
 {
     int r = 0;
     if (((S *)unit)->n > 0) {
@@ -19,5 +19,5 @@ extern "C" void BattleUnit_TickStun(void *unit, unsigned char all)
             ((S *)unit)->n = 0;
     }
     if (r && ((S *)unit)->n == 0)
-        BattleUnit_DeleteEffects((S *)unit, 4);
+        BattleUnit_DeleteEffects((EventState *)((S *)unit), 4);
 }

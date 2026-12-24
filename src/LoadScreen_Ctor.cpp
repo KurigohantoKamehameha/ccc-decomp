@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/load_screen.h"
+#include "game/load_screen_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {

@@ -1,11 +1,6 @@
-struct Emitter;
-extern "C" int Emitter_DrawKind4(int, int);
-extern "C" int Emitter_DrawKind6(int, int);
-extern "C" int Emitter_DrawFlares(int, int);
-extern "C" int Emitter_DrawBlur(int, int);
-extern "C" int Emitter_DrawKind9(int, int);
+#include "game/emitter_funcs.h"
 
-extern "C" void Emitter_DrawByKind(Emitter *emitter, int a)
+void Emitter_DrawByKind(Emitter *emitter, int a)
 {
     switch (*(int *)(((int)emitter) + 0xA8)) {
     case 4:
@@ -15,7 +10,7 @@ extern "C" void Emitter_DrawByKind(Emitter *emitter, int a)
         Emitter_DrawKind6((int)emitter, a);
         break;
     case 7:
-        Emitter_DrawFlares((int)emitter, a);
+        Emitter_DrawFlares(emitter, (void *)a);
         break;
     case 8:
         Emitter_DrawBlur((int)emitter, a);

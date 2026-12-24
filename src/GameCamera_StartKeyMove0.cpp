@@ -1,6 +1,6 @@
-extern "C" int GameCamera_StartKeyMove(int, int);
+#include "game/game_camera_funcs.h"
 
-extern "C" void GameCamera_StartKeyMove0(int p0, int arg1)
+void GameCamera_StartKeyMove0(int p0, int arg1)
 {
-    GameCamera_StartKeyMove(p0, 0);
+    GameCamera_StartKeyMove((CamN *)p0, 0);
 }

@@ -1,9 +1,11 @@
-#include "game/funcs.h"
 #include "game/advice.h"
-extern "C" int ResTable_Remove(int);
-extern "C" int Mob_Delete(int);
+#include "game/advice_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/tex_bank_funcs.h"
 
-extern "C" void Advice_Unload(Advice *advice)
+void Advice_Unload(Advice *advice)
 {
     LayoutRes_Unload(0x46);
     TexBank_Free(0x10A);
@@ -11,5 +13,5 @@ extern "C" void Advice_Unload(Advice *advice)
     if ((*(int *)&advice->mob) == 0) {
         return;
     }
-    Mob_Delete((*(int *)&advice->mob));
+    Mob_Delete((Mob *)(*(int *)&advice->mob));
 }

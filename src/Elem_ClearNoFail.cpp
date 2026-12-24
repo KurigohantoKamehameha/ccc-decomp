@@ -1,4 +1,7 @@
-struct Item;
+#include "game/effect_heap_funcs.h"
+#include "game/elem_funcs.h"
+#include "game/particle_list_funcs.h"
+
 struct S1;
 
 struct S1 {
@@ -31,10 +34,7 @@ struct S1 {
     int quads;
 };
 
-extern "C" int EffectHeap_Free(int, float);
-extern "C" int ParticleList_Free(void *);
-
-extern "C" void Elem_ClearNoFail(Item *item)
+void Elem_ClearNoFail(Item *item)
 {
     S1 *p0 = (S1 *)item;
     p0->positionKeys = 0;
@@ -60,8 +60,8 @@ extern "C" void Elem_ClearNoFail(Item *item)
     p0->parentEmitter = -1;
     p0->priority = 0;
     if (!(p0->quads == 0)) {
-        EffectHeap_Free(p0->quads, 0.0f);
+        EffectHeap_Free((void *)p0->quads);
         p0->quads = 0;
     }
-    ParticleList_Free(((char *)p0 + 224));
+    ParticleList_Free((int)((char *)p0 + 224));
 }

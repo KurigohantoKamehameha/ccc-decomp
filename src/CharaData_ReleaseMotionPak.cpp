@@ -1,7 +1,7 @@
-struct CharacterData;
-extern "C" void MotionPak_Release(int);
+#include "game/chara_data_funcs.h"
+#include "game/motion_pak_funcs.h"
 
-extern "C" void CharaData_ReleaseMotionPak(CharacterData *characterData, int a, int arg2)
+void CharaData_ReleaseMotionPak(CharacterData *characterData, int a, int arg2)
 {
-    MotionPak_Release(a);
+    MotionPak_Release((MotionPak *)a);
 }

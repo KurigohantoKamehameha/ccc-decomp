@@ -1,3 +1,9 @@
+#include "game/effect_screen_funcs.h"
+#include "game/psp_funcs.h"
+#include "game/random_funcs.h"
+#include "game/screen_break_funcs.h"
+#include "game/screen_fx_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -25,30 +31,7 @@ typedef struct Vtx {
 extern Snap g_ScreenBreak;
 extern void *g_EffectWorkBuffer;
 extern int g_FrameIndex;
-void ScreenFx_Stop(void);
-void Random_Seed(int);
-void ScreenBreak_InitQuads(void);
-void ScreenBreak_InitShards(void);
-void *EffectScreen_GetDrawBuffer(void);
 char *sceGeEdramGetAddr(void);
-int sceGuGetAllStatus(void);
-void sceGuDrawBufferList(int, int, int);
-void sceGuDisable(int);
-void sceGuTexFilter(int, int);
-void sceGuTexFunc(int, int);
-void sceGuScissor(int, int, int, int);
-void sceGuTexMode(int, int, int, int);
-void sceGuClear(int);
-void sceGuSetStatus(int, int);
-void sceGuTexImage(int, int, int, int, void *);
-void *sceGuGetMemory(int);
-void sceGuEnable(int);
-void sceGuColor(int);
-void sceGuDrawArrayN(int, int, int, int, const void *, const void *);
-void sceGuCopyImage(int, int, int, int, int, int, void *, int, int, int, void *);
-void sceGuTexSync(void);
-void sceGuTexFlush(void);
-void sceGuSetAllStatus(int);
 
 static inline void Put(Vtx *p, int u, int v, int x, int y, int z)
 {
@@ -85,9 +68,9 @@ void ScreenBreak_Start(int kind)
     {
         void *tex = EffectScreen_GetDrawBuffer();
         char *vram = sceGeEdramGetAddr();
-        int st = sceGuGetAllStatus();
+        int st = (int)sceGuGetAllStatus();
         Vtx *v;
-        sceGuDrawBufferList(1, 0xCC000, 0x100);
+        sceGuDrawBufferList((void *)1, (int *)0xCC000, 0x100);
         sceGuDisable(5);
         sceGuTexFilter(1, 1);
         sceGuTexFunc(0, 0);
@@ -119,13 +102,13 @@ void ScreenBreak_Start(int kind)
         sceGuEnable(9);
         sceGuColor(-1);
         sceGuDrawArrayN(6, 0x800102, 2, 8, 0, v);
-        sceGuDrawBufferList(1, g_FrameIndex & 1 ? 0x44000 : 0, 0x200);
+        sceGuDrawBufferList((void *)1, (int *)(g_FrameIndex & 1 ? 0x44000 : 0), 0x200);
         sceGuScissor(0, 0, 480, 272);
         s->data = g_EffectWorkBuffer;
         sceGuCopyImage(1, 0, 0, 0x100, 0x80, 0x100, (void *)((unsigned int)vram + 0xCC000u), 0, 0, 0x100, s->data);
         sceGuTexSync();
         sceGuTexFlush();
-        sceGuSetAllStatus(st);
+        sceGuSetAllStatus((void *)st);
         s->busy = 1;
         s->b4 = 0;
         s->ready = 1;

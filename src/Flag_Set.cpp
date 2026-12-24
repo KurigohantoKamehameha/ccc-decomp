@@ -1,3 +1,5 @@
+#include "game/flag_funcs.h"
+
 extern "C" {
 #define FL ((unsigned int *)0x08B28E4C)
 

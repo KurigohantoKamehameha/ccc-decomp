@@ -1,7 +1,9 @@
+#include "game/item_funcs.h"
+
 extern "C" int g_RoomExtraItem0[1];
 extern "C" int g_RoomExtraItem1[1];
 
-extern "C" int Item_IsRoomExtra(int a, int b, int w)
+int Item_IsRoomExtra(int a, int b, int w)
 {
     int k = (a << 16) | b;
     if (w == 0) {

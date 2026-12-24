@@ -1,6 +1,7 @@
 #include "game/chara_anim_paks.h"
+#include "game/chara_anim_paks_funcs.h"
 
-extern "C" CharaAnimPaks *CharaAnimPaks_Ctor(CharaAnimPaks *paks)
+CharaAnimPaks *CharaAnimPaks_Ctor(CharaAnimPaks *paks)
 {
     paks->file = 0;
     paks->anims = 0;

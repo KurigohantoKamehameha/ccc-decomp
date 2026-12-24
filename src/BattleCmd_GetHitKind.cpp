@@ -1,3 +1,5 @@
+#include "game/battle_cmd_funcs.h"
+
 extern "C" {
 unsigned int BattleCmd_GetHitKind(int param_1)
 {

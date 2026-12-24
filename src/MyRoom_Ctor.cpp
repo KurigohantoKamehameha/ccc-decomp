@@ -1,6 +1,9 @@
 #include "game/funcs.h"
 #include "game/layout.h"
 #include "game/my_room.h"
+#include "game/file_buf_funcs.h"
+#include "game/my_room_item_funcs.h"
+#include "game/my_room_funcs.h"
 
 struct MyRoomItemView : MyRoomItem {
     void clear()
@@ -17,7 +20,6 @@ struct MyRoomItemView : MyRoomItem {
 };
 
 extern "C" {
-
 typedef struct Menu
 {
     char pad00[0x44];
@@ -60,15 +62,7 @@ extern char D_089BCDB0[1];
 extern void Layout_Init(void *);
 extern void MyRoomState_Ctor(void *);
 extern void Layout_Ctor(void *);
-extern void FileBuf_Ctor(void *);
-extern void MyRoomItem_Ctor(void);
 extern void *__vec_new(void *, int, int, void *);
-extern void MyRoom_BuildTopItems(Menu *);
-extern void MyRoom_BuildPlayerCostumes(Menu *);
-extern void MyRoom_BuildServantCostumes(Menu *);
-extern void MyRoom_BuildItems3(Menu *);
-extern void MyRoom_BuildItemsMale(Menu *);
-extern void MyRoom_BuildItemsFemale(Menu *);
 extern void Task_SetPriority(Menu *, int);
 extern void MyRoom_SetState(void *, const char *, int);
 #define CLEAR_ITEMS(arr, n)                                                                                            \
@@ -86,7 +80,7 @@ Menu *MyRoom_Ctor(MyRoom *myRoom)
     void *p110 = s->state;
     MyRoomState_Ctor(p110);
     Layout_Ctor(s->popup);
-    FileBuf_Ctor(s->file);
+    FileBuf_Ctor((FileRef *)s->file);
     s->view = 0;
     s->mode = 0;
     s->page = 0;
@@ -119,12 +113,12 @@ Menu *MyRoom_Ctor(MyRoom *myRoom)
     for (unsigned int i = 0; i < 0xB; i++) {
         s->params[i] = 0;
     }
-    MyRoom_BuildTopItems(s);
-    MyRoom_BuildPlayerCostumes(s);
-    MyRoom_BuildServantCostumes(s);
-    MyRoom_BuildItems3(s);
-    MyRoom_BuildItemsMale(s);
-    MyRoom_BuildItemsFemale(s);
+    MyRoom_BuildTopItems((MyRoom *)s);
+    MyRoom_BuildPlayerCostumes((MyRoom *)s);
+    MyRoom_BuildServantCostumes((MyRoom *)s);
+    MyRoom_BuildItems3((MyRoom *)s);
+    MyRoom_BuildItemsMale((MyRoom *)s);
+    MyRoom_BuildItemsFemale((MyRoom *)s);
     Task_AddChild((int)(g_RootTask), (int)(s));
     Task_SetPriority(s, 2);
     MyRoom_SetState(p110, D_089BCDB0, 0);

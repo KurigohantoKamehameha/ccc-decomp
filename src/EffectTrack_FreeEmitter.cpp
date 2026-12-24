@@ -1,16 +1,15 @@
 #include "game/emitter.h"
 #include "game/effect_track.h"
+#include "game/effect_track_funcs.h"
+#include "game/emitter_pool_funcs.h"
 
 extern "C" {
-extern Emitter *EmitterPool_Get(int);
-extern void EmitterPool_Free(int);
-
 void EffectTrack_FreeEmitter(EffectTrack *effectTrack, int idx)
 {
     int last = 1;
     int i;
     for (i = 0; i < 32; i++) {
-        Emitter *e = EmitterPool_Get(effectTrack->emitterIds[i]);
+        Emitter *e = (Emitter *)EmitterPool_Get(effectTrack->emitterIds[i]);
         if (e && e->parentEmitter == effectTrack->emitterIds[idx]) {
             if (!e->particles.count) {
                 EmitterPool_Free(effectTrack->emitterIds[i]);

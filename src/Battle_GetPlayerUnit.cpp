@@ -1,6 +1,7 @@
 #include "game/battle.h"
+#include "game/battle_funcs.h"
 
-extern "C" BattleUnit *Battle_GetPlayerUnit(int arg0)
+BattleUnit *Battle_GetPlayerUnit(int arg0)
 {
     Battle *battle = Battle_Get();
     if (battle) {

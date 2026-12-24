@@ -1,4 +1,6 @@
 #include "game/battle.h"
+#include "game/battle_funcs.h"
+#include "game/sound_funcs.h"
 
 struct Effect {
     int mode;
@@ -21,7 +23,6 @@ struct Sound {
 
 extern "C" Effect *g_BattleFadeEffect;
 extern "C" Sound *g_Sound;
-extern "C" void Sound_StopVoice(Sound *sound, int channel, int fadeTicks);
 
 struct BattleReference {
     Battle *pointer;
@@ -29,7 +30,7 @@ struct BattleReference {
     BattleReference(Battle *value) : pointer(value) {}
 };
 
-extern "C" void Battle_StartHouguFieldEnd(Battle *battle)
+void Battle_StartHouguFieldEnd(Battle *battle)
 {
     battle->timeFlags |= 1;
     battle->freezeFrames = 10;

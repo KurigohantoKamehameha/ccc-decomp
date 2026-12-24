@@ -1,8 +1,7 @@
 #include "game/unit_events.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" void BattleUnit_StartShake(BattleUnit *, int, int, int, float, float);
-
-extern "C" int BattleUnit_RunShakeEvents(BattleUnit *unit)
+int BattleUnit_RunShakeEvents(BattleUnit *unit)
 {
     if (unit->events11DC.size()) {
         List<UnitEvent11DC>::iterator it;

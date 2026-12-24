@@ -1,5 +1,6 @@
-extern "C" {
+#include "game/emitter_pool_funcs.h"
 
+extern "C" {
 extern int g_EmitterPool;
 
 int EmitterPool_Get(int arg0)

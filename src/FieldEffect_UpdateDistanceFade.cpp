@@ -1,6 +1,8 @@
 #include "game/game_camera.h"
 #include "game/vec.h"
 #include "game/actor_funcs.h"
+#include "game/field_effect_funcs.h"
+#include "game/vfpu_funcs.h"
 
 struct C {
     float r, g, b, a;
@@ -19,8 +21,6 @@ struct O {
 
 extern "C" {
 extern GameCamera *g_Camera;
-float Vfpu_Sqrtf(float);
-void FieldEffect_IsVisible(void);
 }
 
 inline Vec3WA Pos(void *a)
@@ -41,7 +41,7 @@ inline Vec3WA GPos(GameCamera *g)
     return r;
 }
 
-extern "C" int FieldEffect_UpdateDistanceFade(void *o, int kind, float dist)
+int FieldEffect_UpdateDistanceFade(void *o, int kind, float dist)
 {
     C c;
     Vec3WA d;

@@ -1,9 +1,8 @@
-#include "game/funcs.h"
 #include "game/name_entry.h"
+#include "game/name_entry_funcs.h"
+#include "game/se_funcs.h"
 
 extern "C" {
-void NameEntry_MoveFamilyNameCursorLeft(int param_1);
-
 void NameEntry_MoveGivenNameCursorLeft(NameEntry *entry)
 {
     int iVar1;
@@ -19,7 +18,7 @@ void NameEntry_MoveGivenNameCursorLeft(NameEntry *entry)
     entry->givenCursor = iVar1;
     if (iVar1 < 0) {
         entry->givenCursor = 0;
-        NameEntry_MoveFamilyNameCursorLeft((int)entry);
+        NameEntry_MoveFamilyNameCursorLeft(entry);
     }
     return;
 }

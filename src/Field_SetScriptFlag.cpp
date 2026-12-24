@@ -1,6 +1,6 @@
-#include "game/funcs.h"
-extern "C" {
+#include "game/field_funcs.h"
 
+extern "C" {
 typedef struct T T;
 
 struct T {

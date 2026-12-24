@@ -1,7 +1,7 @@
-struct Bone;
-extern "C" float Mat4_GetYaw(int);
+#include "game/look_at_funcs.h"
+#include "game/mat4_funcs.h"
 
-extern "C" float LookAt_GetMatrixYawDeg(Bone *t, int a)
+float LookAt_GetMatrixYawDeg(Bone *t, int a)
 {
-    return Mat4_GetYaw(a) * 57.29578f;
+    return Mat4_GetYaw((void *)a) * 57.29578f;
 }

@@ -2,9 +2,10 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/vec.h"
+#include "game/day_result_funcs.h"
+#include "game/sg_pack_funcs.h"
 
 extern "C" {
-
 struct Color {
     int c;
 };
@@ -25,17 +26,14 @@ struct Obj {
 };
 
 extern int D_08A294C4;
-int SgPack_IsLoaded(Obj *);
-int SgPack_GetImage(void);
 void LayoutMob_GetPartPosNamed(Mob *, int, Vec2W *);
 Color LayoutMob_GetPartColorNamed(Mob *, int);
 void Surface_Draw(Inner *);
 void Mob_Draw(void *, int, float, float);
-void DayResult_DrawStats(Obj *);
 
 void DayResult_Draw(void *o)
 {
-    if (SgPack_IsLoaded((Obj *)o)) {
+    if (SgPack_IsLoaded()) {
         Surface_SetResource(&((Obj *)o)->surface, SgPack_GetImage());
         Vec2W v;
         LayoutMob_GetPartPosNamed(((Obj *)o)->mob, D_08A294C4, &v);
@@ -49,7 +47,7 @@ void DayResult_Draw(void *o)
     }
     Mob_Draw(((void *)((Obj *)o)->mob->layout), 0, 0.0f, 0.0f);
     if (((Obj *)o)->activeState > 0 && ((Obj *)o)->activeState < 2) {
-        DayResult_DrawStats((Obj *)o);
+        DayResult_DrawStats((DayResult *)((Obj *)o));
     }
 }
 }

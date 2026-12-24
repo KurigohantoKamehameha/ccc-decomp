@@ -1,3 +1,5 @@
+#include "game/battle_funcs.h"
+
 extern "C" {
 struct P {
     int f0;

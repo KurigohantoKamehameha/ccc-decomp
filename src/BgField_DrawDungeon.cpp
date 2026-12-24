@@ -3,6 +3,15 @@
 #include "game/bg_field.h"
 #include "game/gfx_vertex.h"
 #include "game/actor_funcs.h"
+#include "game/palette_anim_funcs.h"
+#include "game/field_funcs.h"
+#include "game/psp_funcs.h"
+#include "game/game_camera_funcs.h"
+#include "game/field_asset_funcs.h"
+#include "game/model_funcs.h"
+#include "game/design_data_funcs.h"
+#include "game/bg_field_funcs.h"
+#include "game/render_queue_funcs.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -32,35 +41,8 @@ typedef struct CmdBuf {
 
 extern CmdBuf *g_RenderQueue;
 extern int g_Camera;
-void GameCamera_ApplyViewport(int, int);
-void BgField_ApplyFog(BgField *);
-int BgField_IsDrawStep(void);
-void PaletteAnim_Apply(void *);
-void PaletteAnim_Restore(void *);
-void Model_DrawSorted(Part *);
-void Model_DrawLists(Part *);
-void FieldAsset_ApplyPropColors(DungeonMap *);
-void FieldAsset_RestorePropColors(void);
-int DesignData_GetModelCount(void *);
-int Field_HasFlag(int);
-void RenderQueue_Select(int);
-void BgField_DrawBlobShadows(void);
 void ScreenFx_DrawWave(void);
 int *ScreenFx_GetBarModePtr(void);
-void sceGuScissor(int, int, int, int);
-int sceGuGetAllStatus(void);
-void sceGuBlendFunc(int, int, int, int, int);
-void sceGuDisable(int);
-void sceGuDepthMask(int);
-void sceGuTexFilter(int, int);
-void sceGuTexFunc(int, int);
-void sceGuShadeModel(int);
-void sceGuTexWrap(int, int);
-void sceGuEnable(int);
-void sceGuSetStatus(int, int);
-void *sceGuGetMemory(int);
-void sceGuDrawArray(int, int, int, const void *, const void *);
-void sceGuSetAllStatus(int);
 
 static inline void Call(void (*f)(void), int arg)
 {
@@ -100,7 +82,7 @@ static inline void Bar(float y0, float y1, int c0, int c1)
     Uv(&v[1], 0.0f, 0.0f);
     Uv(&v[2], 0.0f, 0.0f);
     Uv(&v[3], 0.0f, 0.0f);
-    sceGuDrawArray(4, 0x80019F, 4, 0, v);
+    sceGuDrawArray(4, (void *)0x80019F, 4, 0, v);
 }
 
 static inline int On(Ent *x)
@@ -110,7 +92,7 @@ static inline int On(Ent *x)
 
 void BgField_DrawDungeon(BgField *bgField)
 {
-    GameCamera_ApplyViewport(g_Camera, 0);
+    GameCamera_ApplyViewport((GameCamera *)g_Camera, 0);
     BgField_ApplyFog(bgField);
     if (BgField_IsDrawStep()) {
         Act **it = ((Act **)bgField->mainModels), **end = ((Act **)bgField->mainModelsEnd);
@@ -127,32 +109,32 @@ void BgField_DrawDungeon(BgField *bgField)
                 it = next;
                 continue;
             }
-            PaletteAnim_Apply(a->prof);
+            PaletteAnim_Apply((PaletteAnim *)a->prof);
             a = *it;
             p = &a->part;
             m = p->mdl;
             if (m) {
                 if (m->flags & 1)
-                    Model_DrawSorted(p);
+                    Model_DrawSorted((Model *)p);
                 else
-                    Model_DrawLists(p);
+                    Model_DrawLists((Model *)p);
                 a = *it;
             }
-            PaletteAnim_Restore(a->prof);
+            PaletteAnim_Restore((PaletteAnim *)a->prof);
             it = next;
         }
         if (((DungeonMap *)bgField->map)) {
             int n, i;
             Ent **e;
             FieldAsset_ApplyPropColors((DungeonMap *)bgField->map);
-            n = DesignData_GetModelCount(((DungeonMap *)bgField->map)->design);
+            n = DesignData_GetModelCount((DesignData *)(((DungeonMap *)bgField->map)->design));
             e = ((Ent **)((DungeonMap *)bgField->map)->models);
             for (i = 0; i < n; i++)
                 if (On(e[i]))
-                    PaletteAnim_Apply(e[i]->prof);
+                    PaletteAnim_Apply((PaletteAnim *)e[i]->prof);
             for (i = 0; i < n; i++)
                 if (On(e[i]))
-                    PaletteAnim_Restore(e[i]->prof);
+                    PaletteAnim_Restore((PaletteAnim *)e[i]->prof);
             FieldAsset_RestorePropColors();
         }
         if (Field_HasFlag(0x200)) {
@@ -168,7 +150,7 @@ void BgField_DrawDungeon(BgField *bgField)
         if (mode) {
             sceGuScissor(0, 0, 480, 272);
             if (mode != 5) {
-                int st = sceGuGetAllStatus();
+                int st = (int)sceGuGetAllStatus();
                 int w = -1;
                 sceGuBlendFunc(0, 2, 10, 0, -1);
                 sceGuDisable(1);
@@ -183,7 +165,7 @@ void BgField_DrawDungeon(BgField *bgField)
                 sceGuSetStatus(0x15, 1);
                 Bar(264.0f, 272.0f, 0xFF00, w);
                 Bar(272.0f, 280.0f, w, 0xFF00);
-                sceGuSetAllStatus(st);
+                sceGuSetAllStatus((void *)st);
             }
         }
     }

@@ -1,7 +1,8 @@
 #include "game/battle_unit.h"
+#include "game/battle_unit_funcs.h"
+#include "game/chara_funcs.h"
 
 extern "C" {
-extern int Chara_GetKind(void *);
 extern int func_08821E40(int);
 
 int BattleUnit_IsServant(BattleUnit *unit)

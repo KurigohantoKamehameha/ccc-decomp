@@ -1,6 +1,8 @@
+#include "game/field_effect_funcs.h"
+
 extern "C" int EffectSlots_DeleteEventEffects();
 
-extern "C" int FieldEffect_DeleteEventEffects(void)
+int FieldEffect_DeleteEventEffects(void)
 {
     return EffectSlots_DeleteEventEffects();
 }

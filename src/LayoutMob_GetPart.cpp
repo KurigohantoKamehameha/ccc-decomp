@@ -1,6 +1,7 @@
 #include "game/layout_funcs.h"
+#include "game/layout_mob_funcs.h"
 
-extern "C" MobPart *LayoutMob_GetPart(Mob *mob, int part)
+MobPart *LayoutMob_GetPart(Mob *mob, int part)
 {
     int count = LayoutMob_GetPartCount(mob);
     if (count <= 0)

@@ -1,9 +1,8 @@
-extern "C" void *Backlog_Get(void);
-extern "C" void Backlog_Open(void *);
+#include "game/backlog_funcs.h"
 
-extern "C" void Backlog_OpenCurrent(void)
+void Backlog_OpenCurrent(void)
 {
-    void *p = Backlog_Get();
+    void *p = (void *)Backlog_Get();
     if (p)
-        Backlog_Open(p);
+        Backlog_Open((Backlog *)p);
 }

@@ -1,4 +1,5 @@
 #include "game/actor_funcs.h"
+#include "game/event_funcs.h"
 
 struct H {
     int v;
@@ -12,7 +13,7 @@ struct O {
     int n;
 };
 
-extern "C" void Event_ShowActors(int *o)
+void Event_ShowActors(int *o)
 {
     int i;
     for (i = 0; i < ((O *)o)->n; i++) {

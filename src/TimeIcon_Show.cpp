@@ -1,5 +1,4 @@
-#include "game/funcs.h"
-#include "game/protos.h"
+
 
 #ifdef __cplusplus
 extern "C" {

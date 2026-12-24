@@ -2,6 +2,10 @@
 #include "game/vec.h"
 #include "game/bg_field.h"
 #include "game/screen_filter.h"
+#include "game/bg_field_funcs.h"
+#include "game/field_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/screen_filter_funcs.h"
 
 extern "C" {
 typedef struct Info {
@@ -24,15 +28,11 @@ typedef struct Info {
     int poisonOn;
 } Info;
 
-int Field_FindParam(int, Info *);
-ScreenFilter *ScreenFilter_Get(void);
-void *memcpy(void *, const void *, unsigned int);
-
 void BgField_ApplyParam(BgField *bgField, int id)
 {
     Info info;
     ScreenFilter *x;
-    if (!Field_FindParam(id, &info))
+    if (!Field_FindParam(id, (Entry *)&info))
         return;
     if (info.bloomOn) {
         g_GameState.screenParams[0] = info.bloomOn;
@@ -40,7 +40,7 @@ void BgField_ApplyParam(BgField *bgField, int id)
         g_GameState.screenParams[2] = info.bloomSmoothing;
         g_GameState.screenParams[3] = info.bloomAlpha;
     }
-    if (info.filterOn && (x = ScreenFilter_Get()) != 0) {
+    if (info.filterOn && (x = (ScreenFilter *)ScreenFilter_Get()) != 0) {
         x->on = info.filterOn;
         x->blend = info.filterBlend;
         memcpy(x->colors, info.filterColors, sizeof(x->colors));

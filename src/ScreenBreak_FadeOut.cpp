@@ -1,8 +1,9 @@
 #include "game/screen_break.h"
+#include "game/screen_break_funcs.h"
 
 extern "C" ScreenBreak g_ScreenBreak;
 
-extern "C" void ScreenBreak_FadeOut(void)
+void ScreenBreak_FadeOut(void)
 {
     if ((g_ScreenBreak.flags & 0x1) == 0) {
         return;

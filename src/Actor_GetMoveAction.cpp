@@ -3,16 +3,16 @@
 #include "game/pad.h"
 #include "game/vec_copy.h"
 #include "game/actor_actions.h"
+#include "game/event_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/motion_funcs.h"
+#include "game/sound_funcs.h"
 
 extern "C" GameCamera *g_Camera;
 
 extern "C" {
 extern void *g_Sound;
-int Event_IsActive(void);
-int Flag_Get(int);
-void Sound_PlaySeIndex(void *, int, bool, int, int, int);
-float Motion_GetLength(void *);
-double fabs(double);
 extern const double D_089AF428;
 }
 
@@ -20,9 +20,9 @@ inline float GetTimeLeft(const Actor *actor)
 {
     if (!actor->model.motion)
         return 0.0f;
-    if (!(actor->model.frame < Motion_GetLength(actor->model.motion)))
+    if (!(actor->model.frame < Motion_GetLength((Motion *)actor->model.motion)))
         return 0.0f;
-    return Motion_GetLength(actor->model.motion) - actor->model.frame;
+    return Motion_GetLength((Motion *)actor->model.motion) - actor->model.frame;
 }
 
 inline bool IsPressed(const PadButton &button)
@@ -32,7 +32,7 @@ inline bool IsPressed(const PadButton &button)
 
 inline void PlaySe(int id, bool ch)
 {
-    Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, 0x7F, 0x40);
 }
 
 inline int GetWalkOrRun(Actor *actor)

@@ -1,10 +1,11 @@
-struct Effect;
+#include "game/effect_funcs.h"
+#include "game/effect_heap_funcs.h"
+#include "game/effect_track_pool_funcs.h"
+#include "game/vfpu_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-int EffectHeap_Free(int);
-int EffectTrackPool_Free(short);
-int sceVfpuMemset(void *, int, int);
 
 void Effect_FreeTracks(Effect *effect)
 {
@@ -19,11 +20,11 @@ void Effect_FreeTracks(Effect *effect)
         var_s2 += 1;
         var_s1 = (void *)((signed char *)var_s1 + 2);
     } while (var_s2 < 0x20);
-    sceVfpuMemset(((void *)((signed char *)effect + 0x92)), -1, 0x40);
+    sceVfpuMemset((unsigned char *)(void *)((signed char *)effect + 0x92), -1, 0x40);
     temp_a0 = (*(int *)((char *)effect + 0xD8));
     (*(signed char *)((char *)effect + 0xD2)) = 0;
     if (temp_a0 != 0) {
-        EffectHeap_Free(temp_a0);
+        EffectHeap_Free((void *)temp_a0);
         (*(int *)((char *)effect + 0xD8)) = 0;
     }
 }

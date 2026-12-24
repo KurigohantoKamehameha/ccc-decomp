@@ -1,9 +1,8 @@
 #include "game/battle.h"
 #include "game/rng.h"
+#include "game/battle_unit_funcs.h"
+#include "game/flag_funcs.h"
 
-extern "C" {
-void Flag_Split(unsigned, int *, int *);
-}
 struct Chara;
 
 struct BattleUnitView : BattleUnit {
@@ -46,7 +45,7 @@ inline bool AnyAt(EffectGroup *g, int j)
     return n > 0;
 }
 
-extern "C" bool BattleUnit_RemoveBuffs(BattleUnitView *unit, int mode)
+bool BattleUnit_RemoveBuffs(BattleUnitView *unit, int mode)
 {
     bool r = false;
     if (mode == 1) {

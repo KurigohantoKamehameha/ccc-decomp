@@ -1,8 +1,8 @@
 #include "game/battle_hud.h"
+#include "game/battle_hud_funcs.h"
+#include "game/servant_skill_funcs.h"
 
-extern "C" int ServantSkill_GetNew();
-
-extern "C" void BattleHud_CheckNewSkill(BattleHud *hud)
+void BattleHud_CheckNewSkill(BattleHud *hud)
 {
     int result = ServantSkill_GetNew();
     if (result != -1) {

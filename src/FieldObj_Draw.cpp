@@ -1,6 +1,6 @@
-#include "game/funcs.h"
 #include "game/script.h"
-struct FieldObj;
+#include "game/field_obj_funcs.h"
+#include "game/script_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {

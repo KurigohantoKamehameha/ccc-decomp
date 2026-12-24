@@ -1,9 +1,6 @@
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/info_mat_pop_funcs.h"
 
 extern "C" {
-int InfoMatPop_GetFlagTables(...);
-
 unsigned int InfoMatPop_GetLastFlag(unsigned int param_1, unsigned int *param_2)
 {
     int iVar1;

@@ -1,21 +1,15 @@
 #include "game/trigger_use.h"
 #include "game/mob.h"
+#include "game/layout_res_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/tex_bank_funcs.h"
+#include "game/trigger_use_funcs.h"
 
 extern "C" {
 extern char D_089BC280[1], D_089BC2A8[1], D_089BC2D0[1], D_089BC2F0[1], D_089BC300[1];
-int TexBank_Load(char *, int, int);
-void *LayoutRes_Load(char *, int, int);
-void *ResTable_Add(char *, int);
-void *LayoutRes_Get(int, int);
-void Mob_MoveRootParts(void *, float *);
-void Mob_SetFrame(void *, int);
-void Mob_SetPriority(void *, int);
-struct Mob *Mob_CreateOrFail(int, void *, int, int, void *);
-int Mob_FindPart(void *, char *);
-void Mob_SetPartFrame(void *, int, int);
-void Mob_SetPartImage(void *, int, int, int);
 extern int g_Sound;
-void Sound_LoadBank(int, int);
 
 void TriggerUse_LoadAssets(TriggerUse *triggerUse)
 {
@@ -25,10 +19,10 @@ void TriggerUse_LoadAssets(TriggerUse *triggerUse)
     v[1] = 136.0f;
     v[2] = 0.0f;
     TexBank_Load(D_089BC280, 0x107, 0);
-    LayoutRes_Load(D_089BC2A8, 0x48, 1);
+    LayoutRes_Load(D_089BC2A8, 0x48, (void *)1);
     ResTable_Add(D_089BC2D0, 0x20);
-    Sound_LoadBank(g_Sound, 0xD4);
-    Mob_MoveRootParts(LayoutRes_Get(0x48, 1), v);
+    Sound_LoadBank((Sound *)g_Sound, 0xD4);
+    Mob_MoveRootParts(LayoutRes_Get(0x48, 1), (const Vec3A *)v);
     Mob_SetFrame(LayoutRes_Get(0x48, 1), 0x107);
     Mob_SetPriority(LayoutRes_Get(0x48, 1), 0xB);
     triggerUse->mob = Mob_CreateOrFail(1, LayoutRes_Get(0x48, 1), -1, 0, 0);

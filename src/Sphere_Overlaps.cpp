@@ -1,7 +1,7 @@
 #include "game/vec_copy.h"
 #include "game/vec.h"
-
-extern "C" void Vfpu_Vec3Sub(Vec3Copy *, const Vec3Copy *, const Vec3Copy *);
+#include "game/sphere_funcs.h"
+#include "game/vfpu_funcs.h"
 
 inline void Sub(Vec3W &o, const Vec3Copy &a, const Vec3Copy &b)
 {
@@ -12,7 +12,7 @@ inline void Sub(Vec3W &o, const Vec3Copy &a, const Vec3Copy &b)
     o.z = r.z;
 }
 
-extern "C" int Sphere_Overlaps(const Vec3Copy *a, const Vec3Copy *b, float r0, float r1)
+int Sphere_Overlaps(const Vec3Copy *a, const Vec3Copy *b, float r0, float r1)
 {
     Vec3W d, q;
     Sub(d, *a, *b);

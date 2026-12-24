@@ -1,4 +1,6 @@
 #include "game/load_screen.h"
+#include "game/load_screen_funcs.h"
+#include "game/mob_funcs.h"
 
 extern "C" {
 typedef struct Entry
@@ -8,8 +10,6 @@ typedef struct Entry
 } Entry;
 
 extern int Pak_PendingCount(void);
-extern void Mob_Update(Entry *);
-extern void Mob_UpdateParts(void *, void *, void *, void *);
 
 void LoadScreen_Update(LoadScreen *screen)
 {
@@ -22,7 +22,7 @@ void LoadScreen_Update(LoadScreen *screen)
         if (!(screen->flags & 1) && screen->ticks < 150)
             return;
     }
-    Mob_Update(((Entry *)screen->mob));
-    Mob_UpdateParts(((Entry *)screen->mob)->ptr, 0, 0, 0);
+    Mob_Update((Mob *)((Entry *)screen->mob));
+    Mob_UpdateParts((MobLayout *)(((Entry *)screen->mob)->ptr), 0, 0, 0);
 }
 }

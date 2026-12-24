@@ -1,7 +1,8 @@
 #include "game/event.h"
 #include "game/actor.h"
+#include "game/event_funcs.h"
 
-extern "C" void Event_AddHiddenActor(Event *p0, Actor *p1)
+void Event_AddHiddenActor(Event *p0, Actor *p1)
 {
     if ((p0->hiddenActorCount < 20) == 0) {
         return;

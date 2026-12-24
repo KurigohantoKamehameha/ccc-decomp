@@ -1,4 +1,5 @@
 #include "game/item_menu.h"
+#include "game/item_menu_funcs.h"
 
 extern "C" {
 struct P {
@@ -7,7 +8,6 @@ struct P {
 };
 
 extern struct ItemMenu *g_ItemMenu;
-void ItemMenu_SetParam(void *, struct P *);
 
 void ItemMenu_Start(void)
 {
@@ -21,7 +21,7 @@ void ItemMenu_Start(void)
         p.a[4] = o->params.f10;
         p.a[5] = o->params.f14;
         p.on = 1;
-        ItemMenu_SetParam(((char *)&o->state), &p);
+        ItemMenu_SetParam(((char *)&o->state), (const ItemMenuParams *)&p);
     }
 }
 }

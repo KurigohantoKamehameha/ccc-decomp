@@ -3,13 +3,11 @@
 #include "game/save.h"
 #include "game/rng.h"
 #include "game/game_flags.h"
-
-extern "C" {
-int rand(void);
-int Party_IsDown(void);
-void ScriptContext_SetActor(Actor *);
-int Event_IsActive(void);
-}
+#include "game/event_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/party_funcs.h"
+#include "game/script_context_funcs.h"
+#include "game/script_funcs.h"
 
 inline int PickInRange(int max, int min)
 {

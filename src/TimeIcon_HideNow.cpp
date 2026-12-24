@@ -1,5 +1,3 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/layout.h"
 
 #ifdef __cplusplus

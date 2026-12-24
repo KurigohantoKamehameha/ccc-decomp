@@ -1,10 +1,8 @@
 #include "game/battle_unit.h"
 #include "game/vec_ops.h"
-
-extern "C" {
-
-void Vec3_RotateY(Vec3WA *, float, const Vec3WA *);
-}
+#include "game/battle_unit_funcs.h"
+#include "game/vec3_funcs.h"
+#include "game/vfpu_funcs.h"
 
 inline void Mul(Vec3WA &o, const Vec3WA &a, float k)
 {
@@ -36,10 +34,10 @@ inline void Rot(Vec3WA &q, const Vec3WA &a, const Vec3WA &b, float k, Vec3WA &n)
 {
     Vec3WA *w = &q;
     Sub(n, a, b);
-    Vec3_RotateY(w, k, &n);
+    Vec3_RotateY((Vec3 *)w, (Vec3 *)&n, k);
 }
 
-extern "C" int BattleUnit_StepMove(BattleUnit *unit, int mode, int n)
+int BattleUnit_StepMove(BattleUnit *unit, int mode, int n)
 {
     Vec3WA p, a, b, c, d, e, q;
     Vec3WA *pp = &p, *pe = &e;

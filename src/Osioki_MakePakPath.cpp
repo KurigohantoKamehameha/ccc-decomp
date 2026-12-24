@@ -1,10 +1,9 @@
 #include "game/osioki.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 extern char g_OsiokiPakPath[64];
 extern const char s_pack_osioki_s[1], s_pack_osioki_s_pak[1];
-extern void *memset(void *, int, unsigned int);
-extern int sprintf(char *, const char *, ...);
 extern const char *Osioki_GetCharaCode(Osioki *, int);
 
 char *Osioki_MakePakPath(Osioki *osioki, int unused, unsigned char alternate)

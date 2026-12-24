@@ -1,6 +1,11 @@
 #include "game/vec.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
+#include "game/backlog_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/layout_mob_funcs.h"
+#include "game/osioki_funcs.h"
+#include "game/selection_parts.h"
 
 extern "C" {
 struct Msg {
@@ -53,30 +58,20 @@ struct S {
 extern const char s_os_hp_00[1], s_index_d[1], s_cursor00[1], s_answer[1];
 extern const char *g_OsiokiOsHp01Part, *g_OsiokiOsHp02Part, *g_OsiokiOsHp03Part;
 extern Pos2W g_ScreenCenter;
-int Backlog_IsOpen(void);
-void Osioki_CallState(void *, S *);
-void Layout_Update(void *);
-void *Layout_GetMob(void *);
-Part *LayoutMob_GetPartNamed(void *, const char *);
 int printf(const char *, ...);
-int Layout_IsMotionStop(void *);
-void LayoutMob_SetPartNamed(void *, const char *, Slot *);
-int Layout_FindPart(void *, const char *);
-void Layout_GetPartPos(void *, int, Pos2W *);
-void Layout_SetPartOffsetNamed(void *, const char *, Pos2W *);
 }
 
 inline void Apply(void *h, Slot *t, const char *&name)
 {
     if (t->used) {
-        Part *q = LayoutMob_GetPartNamed(h, name);
+        Part *q = (Part *)LayoutMob_GetPartNamed((Mob *)h, name);
         if (q) {
             t->part.flags &= ~4;
             t->part.k[0] = q->k[0];
             t->part.k[1] = q->k[1];
             t->part.k[2] = q->k[2];
             t->part.v = q->v;
-            LayoutMob_SetPartNamed(h, name, t);
+            LayoutMob_SetPartNamed((Mob *)h, name, (const MobPart *)t);
         }
     }
 }
@@ -85,17 +80,17 @@ extern "C" void Osioki_Update(S *s)
 {
     if (!Backlog_IsOpen())
         Osioki_CallState(s->seq, s);
-    Layout_Update(s->l230);
-    Layout_Update(s->l1D0);
-    Layout_Update(s->l170);
-    Layout_Update(s->lB0);
-    Layout_Update(s->l110);
-    Layout_Update(s->l50);
-    Layout_Update(s->l290);
+    Layout_Update((Layout *)s->l230);
+    Layout_Update((Layout *)s->l1D0);
+    Layout_Update((Layout *)s->l170);
+    Layout_Update((Layout *)s->lB0);
+    Layout_Update((Layout *)s->l110);
+    Layout_Update((Layout *)s->l50);
+    Layout_Update((Layout *)s->l290);
     if (s->hpAnim == 0) {
-        void *h = Layout_GetMob(s->l290);
+        void *h = Layout_GetMob((Layout *)s->l290);
         if (h) {
-            Part *q = LayoutMob_GetPartNamed(h, s_os_hp_00);
+            Part *q = (Part *)LayoutMob_GetPartNamed((Mob *)h, s_os_hp_00);
             if (q) {
                 int n = 0;
                 unsigned int i = 0;
@@ -113,7 +108,7 @@ extern "C" void Osioki_Update(S *s)
                 }
             }
         }
-        if (Layout_IsMotionStop(s->l290)) {
+        if (Layout_IsMotionStop((Layout *)s->l290)) {
             s->hpAnim = -1;
             for (unsigned int i = 0; i < 3; i++) {
                 if (s->slot[i].used)
@@ -121,7 +116,7 @@ extern "C" void Osioki_Update(S *s)
             }
         }
     }
-    void *h = Layout_GetMob(s->l290);
+    void *h = Layout_GetMob((Layout *)s->l290);
     if (h) {
         Apply(h, &s->slot[0], g_OsiokiOsHp01Part);
         Apply(h, &s->slot[1], g_OsiokiOsHp02Part);
@@ -132,10 +127,10 @@ extern "C" void Osioki_Update(S *s)
         s->mode == 14) {
         Layout *l = (Layout *)s->lB0;
         Pos2W p(0.0f, 0.0f);
-        Layout_GetPartPos(l, Layout_FindPart(l, s_cursor00), &p);
+        Layout_GetPartPos(l, Layout_FindPart(l, s_cursor00), (Vec2 *)&p);
         p.y += cur.a * 21.0f;
         Pos2W d(0.0f, cur.a * 21.0f);
-        Layout_SetPartOffsetNamed(l, s_answer, &d);
+        Layout_SetPartOffsetNamed(l, s_answer, (const Vec2 *)&d);
         p.x -= g_ScreenCenter.x;
         p.y -= g_ScreenCenter.y;
         s->offset = p;

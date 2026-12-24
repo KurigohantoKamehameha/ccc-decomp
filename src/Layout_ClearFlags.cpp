@@ -1,4 +1,5 @@
 #include "game/layout_funcs.h"
+#include "game/mob_funcs.h"
 
 extern "C" unsigned int D_08A2933C;
 

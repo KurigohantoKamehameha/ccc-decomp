@@ -1,13 +1,10 @@
 #include "game/actor_funcs.h"
 #include "game/tex_ref.h"
 #include "game/texture.h"
+#include "game/model_funcs.h"
+#include "game/palette_funcs.h"
 
 extern "C" {
-extern int Model_GetTextureCount(Model *);
-extern void Model_MakePaletteGray(Model *, int);
-extern int Palette_GetKind(Palette *), Palette_GetFormat(Palette *);
-extern void Palette_ToGray(int, int, void *);
-
 void Actor_MakeGray(Actor *actor)
 {
     Model *model = &actor->model;
@@ -26,7 +23,7 @@ void Actor_MakeGray(Actor *actor)
                 Palette *palette = texture->palette;
                 int kind = Palette_GetKind(palette);
                 int format = Palette_GetFormat(texture->palette);
-                Palette_ToGray(kind, format, texture->palette->colors);
+                Palette_ToGray((void *)kind, (void *)format, (int)texture->palette->colors);
             }
         }
     }

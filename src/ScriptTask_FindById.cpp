@@ -1,3 +1,5 @@
+#include "game/script_task_funcs.h"
+
 #define NULL 0
 
 #ifdef __cplusplus

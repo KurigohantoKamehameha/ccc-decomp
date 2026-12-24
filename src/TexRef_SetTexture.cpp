@@ -1,4 +1,5 @@
 #include "game/tex_ref.h"
+#include "game/tex_ref_funcs.h"
 
 struct TexHdr {
     unsigned short type;
@@ -12,7 +13,7 @@ struct Tex {
     TexHdr *hdr;
 };
 
-extern "C" void TexRef_SetTexture(TexRef *texRef, void *tArg)
+void TexRef_SetTexture(TexRef *texRef, void *tArg)
 {
     Tex *t = (Tex *)tArg;
     texRef->texture = t;

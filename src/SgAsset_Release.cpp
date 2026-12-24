@@ -1,12 +1,11 @@
-#include "game/funcs.h"
 #include "game/sg.h"
+#include "game/libc_funcs.h"
+#include "game/pak_funcs.h"
+#include "game/sg_asset_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" {
 extern const char *g_SgAssetPakExt;
-extern int SgAsset_IsLoaded(SgAsset *);
-extern unsigned int strlen(const char *);
-extern void *memset(void *, int, unsigned int);
-extern void *memcpy(void *, const void *, unsigned int);
 
 void SgAsset_Release(SgAsset *asset)
 {

@@ -1,9 +1,9 @@
 extern "C" {
 #include "game/battle.h"
 #include "game/battle_unit.h"
-int BattleUnit_CheckCond(BattleUnit *, int);
-void BattleHud_ShowDamage(struct BattleHud *, int, int, int, int, int, int);
-void BattleHud_ShowActionHelp(struct BattleHud *, BattleUnit *);
+#include "game/battle_funcs.h"
+#include "game/battle_hud_funcs.h"
+#include "game/battle_unit_funcs.h"
 
 inline bool Busy(int *f)
 {

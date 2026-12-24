@@ -1,5 +1,11 @@
 #include "game/vec.h"
 #include "game/particle.h"
+#include "game/color_keys_funcs.h"
+#include "game/effect_camera_funcs.h"
+#include "game/mat4_funcs.h"
+#include "game/particle_pool_funcs.h"
+#include "game/psp_funcs.h"
+#include "game/vfpu_funcs.h"
 
 struct D {
     char p[0x30];
@@ -19,15 +25,6 @@ struct E {
 };
 
 extern "C" {
-D *ParticlePool_GetMatrix(short);
-void Vfpu_Mat4Identity(Mat4A *);
-Mat4A *EffectCamera_GetView(Mat4A *);
-Mat4A *EffectCamera_GetProjection(Mat4A *);
-void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *);
-void Mat4_TransformPoint(Vec3 *, Vec3 *, Mat4A *);
-void Vfpu_Vec3Scale(Vec3 *, Vec3 *, float);
-int ColorKeys_GetBlend(int);
-void sceGuBlendFunc(int, int, int, int, int);
 void EffectScreen_DrawDistortion(Vec3 *, Vec3 *, unsigned, int);
 }
 
@@ -37,7 +34,7 @@ extern "C" void Particle_DrawKind6(Particle *o, E *emitter)
     Vec3 scr;
     if ((int)size.x == 0)
         return;
-    D *d = ParticlePool_GetMatrix(o->node);
+    D *d = (D *)ParticlePool_GetMatrix(o->node);
     if (!(emitter->flags & 0x10)) {
         Mat4A m3, m1, m2;
         Vec3 p;
@@ -52,7 +49,7 @@ extern "C" void Particle_DrawKind6(Particle *o, E *emitter)
         if (!(p.z < 0.0f))
             return;
         float k = 1.0f / -p.z;
-        Mat4_TransformPoint(&p, &p, EffectCamera_GetProjection(&m3));
+        Mat4_TransformPoint((float *)&p, (const float *)&p, (const float *)EffectCamera_GetProjection((Mat4 *)&m3));
         Vfpu_Vec3Scale(&p, &p, k);
         scr.x = (p.x * 0.5f + 0.5f) * 480.0f;
         scr.y = (p.y * -0.5f + 0.5f) * 272.0f;
@@ -72,7 +69,7 @@ extern "C" void Particle_DrawKind6(Particle *o, E *emitter)
         scr.y = 0.0f;
     else if (scr.y > 272.0f)
         scr.y = 272.0f;
-    int mode = ColorKeys_GetBlend(emitter->tex);
+    int mode = ColorKeys_GetBlend((void *)emitter->tex);
     if (mode == 0)
         sceGuBlendFunc(0, 2, 3, 0, 0);
     else if (mode == 1)

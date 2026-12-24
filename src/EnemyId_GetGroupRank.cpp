@@ -1,8 +1,6 @@
-extern "C" int EnemyId_GetIndex(int);
-extern "C" int EnemyId_GetGroupKillCount(int);
-extern "C" int EnemyId_GetRankForKills(int, int);
+#include "game/enemy_id_funcs.h"
 
-extern "C" int EnemyId_GetGroupRank(int id, int item)
+int EnemyId_GetGroupRank(int id, int item)
 {
     int ret = 0;
     int r0 = EnemyId_GetIndex(item);

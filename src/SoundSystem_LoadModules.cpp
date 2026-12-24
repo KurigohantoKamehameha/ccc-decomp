@@ -1,6 +1,8 @@
+#include "game/sound_system_funcs.h"
+
 extern "C" int sceUtilityLoadModule(int);
 
-extern "C" int SoundSystem_LoadModules(void)
+int SoundSystem_LoadModules(void)
 {
     int r = sceUtilityLoadModule(0x300);
     if (r < 0)

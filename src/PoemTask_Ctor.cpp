@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-struct PoemTask;
+#include "game/poem_task_state_funcs.h"
+#include "game/poem_task_funcs.h"
 
 extern "C" {
 extern int D_089BD5D0;
@@ -8,7 +9,6 @@ extern int g_RootTask;
 extern int PoemTask_vtable;
 extern int PoemTask_ifaceVtable;
 void Task_SetPriority(int param_1, int param_2);
-unsigned int *PoemTaskState_Ctor(unsigned int *param_1);
 void PoemTask_SetState(unsigned int param_1, unsigned int *param_2, unsigned char param_3);
 
 int PoemTask_Ctor(PoemTask *poemTask)
@@ -18,7 +18,7 @@ int PoemTask_Ctor(PoemTask *poemTask)
     *(unsigned char **)(param_1 + 0x44) = (unsigned char *)&PoemTask_vtable;
     *(unsigned char **)(param_1 + 0x48) = (unsigned char *)&PoemTask_ifaceVtable;
     Layout_Init((void *)(param_1 + 0x50));
-    PoemTaskState_Ctor((unsigned int *)(param_1 + 0xb0));
+    PoemTaskState_Ctor((ScreenState *)(unsigned int *)(param_1 + 0xb0));
     *(unsigned int *)(param_1 + 200) = 0;
     *(unsigned char *)(param_1 + 0xcc) = 0;
     *(unsigned char *)(param_1 + 0xcd) = 0;

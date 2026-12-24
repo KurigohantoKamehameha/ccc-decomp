@@ -1,9 +1,10 @@
-extern "C" int MovieSync_GetFlags(int, void *);
+#include "game/movie_funcs.h"
+#include "game/movie_sync_funcs.h"
 
-extern "C" int Movie_CheckEndFlag(int p0)
+int Movie_CheckEndFlag(int p0)
 {
     int l0;
-    MovieSync_GetFlags(p0, (&l0));
+    MovieSync_GetFlags((MovieSync *)p0, (&l0));
     if ((l0 & 0x800) == 0) {
         return 0;
     }

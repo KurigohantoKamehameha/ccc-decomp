@@ -1,9 +1,6 @@
-struct ObjFilePack;
-extern "C" unsigned int PackFile_GetCount(unsigned int **pp);
-extern "C" int PackFile_HasNames(unsigned int **pp);
-extern "C" unsigned int *PackFile_GetSizes(unsigned int **pp);
+#include "game/pack_file_funcs.h"
 
-extern "C" char *PackFile_GetData(ObjFilePack *objFilePack, int i)
+char *PackFile_GetData(ObjFilePack *objFilePack, int i)
 {
     unsigned int **pp = (unsigned int **)objFilePack;
     int j;
@@ -11,10 +8,10 @@ extern "C" char *PackFile_GetData(ObjFilePack *objFilePack, int i)
     int n;
     int pad;
     char *p;
-    if (PackFile_GetSizes(pp)[i] == 0)
+    if (PackFile_GetSizes((ResTableEntry *)pp)[i] == 0)
         return 0;
     hdr = *pp;
-    n = PackFile_GetCount(pp);
+    n = PackFile_GetCount((ObjFilePack *)pp);
     pad = PackFile_HasNames(pp) << 6;
     p = (char *)(hdr + n + 1);
     if (i >= n)

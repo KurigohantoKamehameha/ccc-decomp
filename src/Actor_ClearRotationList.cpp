@@ -1,8 +1,5 @@
 #include "game/actor_funcs.h"
-
-extern "C" {
-void CharaRotationList_Clear(void *list);
-}
+#include "game/chara_rotation_list_funcs.h"
 
 void Actor_ClearRotationList(Actor *actor)
 {

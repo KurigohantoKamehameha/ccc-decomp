@@ -1,27 +1,18 @@
 #include "game/vec.h"
 #include "game/layout.h"
 #include "game/status_menu.h"
+#include "game/status_menu_funcs.h"
+#include "game/chara_assets_funcs.h"
+#include "game/selection_parts.h"
+#include "game/layout_funcs.h"
 extern "C" {
-
 extern const char StatusMenu_UpdateOpen_method[1], StatusMenu_UpdateMain_method[1], StatusMenu_UpdateClose_method[1];
 extern const char *g_StatusMenuStaChaL00Part, *g_StatusMenuStaChaS00Part, *g_StatusMenuStaChaL02Part,
     *g_StatusMenuStaChaS02Part, *g_StatusMenuSharCsr00Part, *g_StatusMenuShar32x3201Part;
-void StatusMenu_CallState(void *, StatusMenu *);
 int StatusMenu_IsState(void *, const char *);
-int CharaAssets_IsLoaded(void);
-int CharaAssets_GetPlayerImage(void);
-int CharaAssets_GetPartnerImage(void);
-void CharaAssets_Update(void);
-void Layout_SetPartNamed(Layout *, const char *, int);
-void *Layout_FindPart(Layout *, const char *);
-void Layout_GetPartPos(Layout *, void *, Vec2WA *);
 void Vfpu_Vec2Add(Vec2WA *, Vec2WA *, Vec2WA *);
-void Layout_SetPartOffsetNamed(Layout *, const char *, Vec2WA *);
-void Layout_Update(Layout *);
 void StatusMenu_UpdatePlayerPanel(StatusMenu *);
-void StatusMenu_UpdateServantPanel(StatusMenu *);
 void StatusMenu_PositionSurfaces(StatusMenu *);
-void StatusMenu_Close(void);
 
 inline Vec2WA Add(Vec2WA &a, Vec2WA &b)
 {
@@ -53,13 +44,13 @@ void StatusMenu_Update(StatusMenu *menu)
             Vec2WA pos;
             pos.x = 0;
             pos.y = 0;
-            Layout_GetPartPos(&menu->layout, Layout_FindPart(&menu->layout, g_StatusMenuSharCsr00Part), &pos);
+            Layout_GetPartPos(&menu->layout, (int)(void *)Layout_FindPart(&menu->layout, (int)g_StatusMenuSharCsr00Part), (Vec2 *)&pos);
             Vec2WA off;
             float x = menu->column, y = menu->row;
             off.x = x * 217.0f;
             off.y = y * 21.0f;
             pos = Add(pos, off);
-            Layout_SetPartOffsetNamed(&menu->layout, g_StatusMenuShar32x3201Part, &off);
+            Layout_SetPartOffsetNamed(&menu->layout, g_StatusMenuShar32x3201Part, (const Vec2 *)&off);
         }
         Layout_Update(&menu->layout);
         StatusMenu_UpdatePlayerPanel(menu);

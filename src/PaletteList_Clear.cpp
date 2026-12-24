@@ -1,12 +1,12 @@
 #include "game/palette_list.h"
+#include "game/palette16x16_funcs.h"
+#include "game/palette16x32_funcs.h"
+#include "game/palette256x16_funcs.h"
+#include "game/palette256x32_funcs.h"
+#include "game/palette_list_funcs.h"
 
 extern "C" {
-void Palette16x16_Dtor(void *, int);
-void Palette16x32_Dtor(void *, int);
-void Palette256x16_Dtor(void *, int);
-void Palette256x32_Dtor(void *, int);
 void __vec_delete(void *, int, int, void (*)(void *), int, int);
-void PaletteList_Clear(PaletteList *);
 }
 
 void PaletteList_Clear(PaletteList *paletteList)

@@ -1,3 +1,5 @@
+#include "game/look_at_npc_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

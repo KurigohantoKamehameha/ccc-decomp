@@ -1,6 +1,7 @@
 #include "game/game_camera.h"
+#include "game/game_camera_funcs.h"
 
-extern "C" void GameCamera_StartFovStep(GameCamera *camera, int fovFrames, float fovStep)
+void GameCamera_StartFovStep(GameCamera *camera, int fovFrames, float fovStep)
 {
     camera->fovStep = fovStep;
     camera->fovFrames = fovFrames;

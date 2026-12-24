@@ -1,8 +1,11 @@
 #include "game/render_task.h"
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/script.h"
 #include "game/mob.h"
+#include "game/libc_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/script_funcs.h"
+#include "game/script_op_funcs.h"
 
 extern "C" {
 typedef struct Res
@@ -11,9 +14,6 @@ typedef struct Res
     int count;
 } Res;
 
-unsigned int strlen(const char *s);
-void Mob_SetTime(Mob *m, int v);
-
 int *ScriptOp_MobCtrl(Script *s)
 {
     int *pc;
@@ -21,7 +21,7 @@ int *ScriptOp_MobCtrl(Script *s)
     case 0: {
         int n;
         int v = Script_Arg(s, s->pc[1]);
-        ResTable_Add(s->pc + 2, v);
+        ResTable_Add((const char *)(s->pc + 2), v);
         pc = s->pc;
         n = strlen((const char *)(pc + 2)) + 1;
         pc += ((n + 3) & ~3) / 4 + 2;
@@ -36,7 +36,7 @@ int *ScriptOp_MobCtrl(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         int v = Script_Arg(s, s->pc[2]);
         Res *r = (Res *)((RenderTask *)s->owner->tasks)[i].data;
-        ((RenderTask *)s->owner->tasks)[i].param = Mob_CreateOrFail(v, r, r->count, 0, 0);
+        ((RenderTask *)s->owner->tasks)[i].param = Mob_CreateOrFail(v, (Script *)r, r->count, 0, 0);
         s->pc += 3;
         break;
     }
@@ -63,7 +63,7 @@ int *ScriptOp_MobCtrl(Script *s)
         int a = Script_Arg(s, s->pc[2]);
         int on = Script_Arg(s, s->pc[3]);
         Mob *m = ((Mob *)((RenderTask *)s->owner->tasks)[i].param);
-        Mob_Play((int)m, -1, a, 0);
+        Mob_Play(m, -1, a, 0);
         if (on)
             m->flags |= 1;
         else
@@ -130,7 +130,7 @@ int *ScriptOp_MobCtrl(Script *s)
         int on = Script_Arg(s, s->pc[3]);
         Mob *m = ((Mob *)((RenderTask *)s->owner->tasks)[i].param);
         if (m->animIndex != a) {
-            Mob_Play((int)m, -1, a, 0);
+            Mob_Play(m, -1, a, 0);
             if (on)
                 m->flags |= 1;
             else

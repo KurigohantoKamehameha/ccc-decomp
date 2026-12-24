@@ -1,4 +1,5 @@
-#include "game/funcs.h"
+#include "game/area_funcs.h"
+#include "game/var_funcs.h"
 
 extern "C" {
 int Area_GetBattleArea(int p0)

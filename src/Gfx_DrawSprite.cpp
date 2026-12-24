@@ -1,6 +1,9 @@
 #include "game/tex_ref.h"
 #include "game/gfx_vertex.h"
 #include "game/gfx_cmds.h"
+#include "game/gfx_cmd_funcs.h"
+#include "game/gfx_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 struct TexInfo {
     char pad0[0x14];
@@ -12,13 +15,7 @@ struct TexSet {
     TexInfo *info;
 };
 
-extern "C" GfxQuadCmd *GfxCmd_New(int);
-extern "C" int GfxCmd_Push(GfxQuadCmd *, int, int);
-extern "C" TexRef *TexBank_GetImage(int tex);
-extern "C" void Gfx_RotatePoint(float *x, float *y, float rot);
-extern "C" void Gfx_FlipQuad(TexColorVertex *v, int b);
-
-extern "C" int Gfx_DrawSprite(int color, int a, int b, int tex, int layer, int pri, float x, float y, float sx, float sy, float rot)
+int Gfx_DrawSprite(int color, int a, int b, int tex, int layer, int pri, float x, float y, float sx, float sy, float rot)
 {
     TexRef *t = TexBank_GetImage(tex);
     GfxQuadCmd *cmd;
@@ -29,7 +26,7 @@ extern "C" int Gfx_DrawSprite(int color, int a, int b, int tex, int layer, int p
         float hw;
         float hh;
         int i;
-        GfxCmd_Push(cmd, layer, pri);
+        GfxCmd_Push((GfxCmd *)cmd, layer, pri);
         cmd->type = 0xB;
         hw = (float)t->halfWidth * sx;
         hh = (float)t->halfHeight * sy;

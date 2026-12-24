@@ -1,4 +1,5 @@
 #include "game/item_param.h"
+#include "game/equip_funcs.h"
 
 extern "C" {
 void Equip_GetSkillIcons(EquipParam *equip, int param_2, unsigned int *param_3, unsigned int *param_4)

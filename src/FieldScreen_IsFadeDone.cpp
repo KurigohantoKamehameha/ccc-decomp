@@ -1,7 +1,9 @@
+#include "game/field_funcs.h"
+#include "game/field_screen_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-int Field_GetScript(void);
 
 int FieldScreen_IsFadeDone(int arg0, int arg1, int arg2, int arg3)
 {

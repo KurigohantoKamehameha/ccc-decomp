@@ -1,3 +1,12 @@
+#include "game/heap_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/movie_audio_funcs.h"
+#include "game/movie_funcs.h"
+#include "game/movie_ring_funcs.h"
+#include "game/movie_sync_funcs.h"
+#include "game/movie_time_funcs.h"
+#include "game/movie_video_funcs.h"
+
 extern "C" {
 struct Mode {
     int f0, pixelMode;
@@ -15,46 +24,24 @@ extern const long long D_08A1D230;
 extern const char D_08A1D240[1], D_08A1D274[1], D_08A1D278[1], D_08A1D280[1], D_08A1D298[1], D_08A1D29C[1],
     D_08A1D2AC[1], D_08A1D2B8[1];
 extern char _ctype_[];
-int Movie_LoadModules(void);
 int sceMpegInit(void);
 int sceMpegRingbufferQueryMemSize(int);
 int sceMpegQueryMemSize(int);
-void *Heap_Get(int);
-void *Heap_NewOrFail(void *, int, int, int, const char *, int);
-int Movie_ReadSectors(void *, int, void *);
 int sceMpegRingbufferConstruct(void *, int, void *, int, void *, void *);
 int sceMpegCreate(void *, void *, int, void *, int, int, int);
 int sceMpegAvcDecodeMode(void *, void *);
-void *memset(void *, int, unsigned int);
-int sprintf(char *, const char *, ...);
 int func_0897E9C8(int, const char *, const char *);
-int Movie_QueryStream(void *, void *, int *, int *);
 void *sceMpegRegistStream(void *, int, int);
 void *sceMpegMallocAvcEsBuf(void *);
 int sceMpegInitAu(void *, void *, void *);
 int sceMpegQueryAtracEsSize(void *, int *, int *);
-void MovieVideo_SetSize(void *, void *, void *, void *, void *);
-void MovieSync_Init(void *);
-int Movie_InitFrameBuffer(void *, void *, int, int, void *);
-int MovieAudio_Init(void *, int, int, void *);
-int MovieRing_Setup(void *, void *, void *);
-int MovieTime_Init(void *, void *, void *, int);
 int sceKernelCreateThread(const char *, void *, int, int, int, void *);
-int MovieVideo_ThreadMain(int, void *);
-int Movie_FillRing(int, void *);
-int MovieAudio_ThreadMain(int, void *);
 long long func_0897EACC(int, long long, int);
-void MovieAudio_Reset(void *);
-void MovieVideo_Reset(void *);
-void MovieRing_SetFile(void *, int);
-void MovieTime_Reset(void *);
-void MovieSync_Clear(void *);
 int sceKernelStartThread(int, int, void *);
-int Movie_FlushVideo(void *, void *, void *, void *, void *, void *, unsigned char);
 int sceKernelWaitThreadEnd(int, void *);
 }
 
-extern "C" int Movie_Init(const char *name)
+int Movie_Init(const char *name)
 {
     int first, esSize, outSize, start;
     char path[0x100];
@@ -96,7 +83,7 @@ extern "C" int Movie_Init(const char *name)
     if (!(g_MovieFile = func_0897E9C8(0, path, D_08A1D298)))
         goto fail;
     g_MovieInitFlags |= 8;
-    if (Movie_QueryStream(&g_MovieMpeg, &D_08ADFD40, &first, &start))
+    if (Movie_QueryStream(&g_MovieMpeg, (int)&D_08ADFD40, &first, &start))
         goto fail;
     if (!(g_MovieStreams[0] = sceMpegRegistStream(&g_MovieMpeg, 0, 0)))
         goto fail;
@@ -121,32 +108,32 @@ extern "C" int Movie_Init(const char *name)
     auset = g_MovieAccessUnits = Heap_NewOrFail(Heap_Get(3), 0x10, 2, 0x10, D_08A1D240, 0x9D);
     if (!auset)
         goto fail;
-    MovieVideo_SetSize(auset, g_MovieStreams[0], &D_08ADFCC0, g_MovieStreams[1], &D_08ADFD00);
+    MovieVideo_SetSize((MovieVideo *)auset, (int)g_MovieStreams[0], (int)&D_08ADFCC0, (int)g_MovieStreams[1], (int)&D_08ADFD00);
     state = g_MovieSync = Heap_NewOrFail(Heap_Get(3), 8, 2, 0x10, D_08A1D240, 0x9D);
     if (!state)
         goto fail;
-    MovieSync_Init(state);
+    MovieSync_Init((MovieSync *)state);
     frames = g_MovieVideo = Heap_NewOrFail(Heap_Get(3), 0x40, 2, 0x10, D_08A1D240, 0x9D);
     if (!frames)
         goto fail;
-    if (Movie_InitFrameBuffer(frames, &g_MovieMpeg, 4, D_08ADFD44.pixelMode, g_MovieSync) < 0)
+    if (Movie_InitFrameBuffer((MovieVideo *)frames, &g_MovieMpeg, 4, D_08ADFD44.pixelMode, (int)g_MovieSync) < 0)
         goto fail;
     if (g_MovieHasAudio == 1) {
         audio = g_MovieAudio = Heap_NewOrFail(Heap_Get(3), 0x28, 2, 0x10, D_08A1D240, 0x9D);
         if (!audio)
             goto fail;
-        if (MovieAudio_Init(audio, outSize, 4, g_MovieSync) < 0)
+        if (MovieAudio_Init((MovieAudio *)audio, outSize, 4, (int)g_MovieSync) < 0)
             goto fail;
     }
     file = g_MovieRing = Heap_NewOrFail(Heap_Get(3), 0x10, 2, 0x10, D_08A1D240, 0x9D);
     if (!file)
         goto fail;
-    if (MovieRing_Setup(file, &g_MovieMpegRing, g_MovieSync) < 0)
+    if (MovieRing_Setup((MovieRing *)file, (int)&g_MovieMpegRing, (int)g_MovieSync) < 0)
         goto fail;
     video = g_MovieTime = Heap_NewOrFail(Heap_Get(3), 0x20, 2, 0x10, D_08A1D240, 0x9D);
     if (!video)
         goto fail;
-    if (MovieTime_Init(video, g_MovieVideo, g_MovieAudio, 6) < 0)
+    if (MovieTime_Init((MovieTime *)video, (int)g_MovieVideo, (int)g_MovieAudio, 6) < 0)
         goto fail;
     g_MovieVideoThread = sceKernelCreateThread(D_08A1D29C, (void *)MovieVideo_ThreadMain, 0x3F, 0x1000, 0, 0);
     g_MovieReadThread = sceKernelCreateThread(D_08A1D2AC, (void *)Movie_FillRing, 0x41, 0x800, 0, 0);
@@ -155,11 +142,11 @@ extern "C" int Movie_Init(const char *name)
     if (func_0897EACC(g_MovieFile, start, 0) < D_08A1D230)
         goto fail;
     if (g_MovieHasAudio == 1)
-        MovieAudio_Reset(g_MovieAudio);
-    MovieVideo_Reset(g_MovieVideo);
-    MovieRing_SetFile(g_MovieRing, first);
-    MovieTime_Reset(g_MovieTime);
-    MovieSync_Clear(g_MovieSync);
+        MovieAudio_Reset((MovieAudio *)g_MovieAudio);
+    MovieVideo_Reset((MovieVideo *)g_MovieVideo);
+    MovieRing_SetFile((MovieRing *)g_MovieRing, first);
+    MovieTime_Reset((MovieTime *)g_MovieTime);
+    MovieSync_Clear((MovieSync *)g_MovieSync);
     if (g_MovieHasAudio == 1)
         sceKernelStartThread(g_MovieAudioThread, 4, &g_MovieTime);
     sceKernelStartThread(g_MovieVideoThread, 4, &g_MovieTime);

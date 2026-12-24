@@ -1,7 +1,8 @@
 #include "game/install_task.h"
-#include "game/funcs.h"
+#include "game/install_funcs.h"
+#include "game/install_task_funcs.h"
 
-extern "C" void InstallTask_UpdateDialog(InstallTask *installTask)
+void InstallTask_UpdateDialog(InstallTask *installTask)
 {
     Install_Update(&installTask->install);
 }

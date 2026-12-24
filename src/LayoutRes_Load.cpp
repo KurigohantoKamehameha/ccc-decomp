@@ -1,8 +1,8 @@
 #include "game/layout_res.h"
+#include "game/layout_res_funcs.h"
 extern "C" LayoutResEntry g_LayoutRes[256];
-extern "C" void *LayoutRes_LoadScripts(void *, LayoutResEntry *, int, void *);
 
-extern "C" void *LayoutRes_Load(const char *a, int id, void *b)
+void *LayoutRes_Load(const char *a, int id, void *b)
 {
     int i;
     LayoutResEntry *e;
@@ -14,5 +14,5 @@ extern "C" void *LayoutRes_Load(const char *a, int id, void *b)
     }
     if (i == 256)
         return 0;
-    return LayoutRes_LoadScripts((void *)a, e, id, b);
+    return (void *)LayoutRes_LoadScripts((void *)a, e, id, (int)b);
 }

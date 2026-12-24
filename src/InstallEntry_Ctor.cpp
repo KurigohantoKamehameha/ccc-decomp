@@ -1,8 +1,7 @@
-extern "C" {
-int memset(...);
-int memcpy(...);
-int strlen(...);
+#include "game/install_entry_funcs.h"
+#include "game/libc_funcs.h"
 
+extern "C" {
 void *InstallEntry_Ctor(void *param_1, char *param_2, unsigned char param_3)
 {
     unsigned int sVar1;

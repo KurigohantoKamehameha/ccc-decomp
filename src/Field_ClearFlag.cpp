@@ -1,10 +1,9 @@
 #include "game/field_scene.h"
+#include "game/field_funcs.h"
 
-extern "C" FieldScene *Field_Get();
-
-extern "C" void Field_ClearFlag(int p0)
+void Field_ClearFlag(int p0)
 {
-    FieldScene *r0 = Field_Get();
+    FieldScene *r0 = (FieldScene *)Field_Get();
     if (r0 == 0) {
         return;
     }

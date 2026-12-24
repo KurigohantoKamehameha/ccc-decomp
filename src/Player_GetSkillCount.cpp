@@ -1,10 +1,10 @@
 #include "game/actor_funcs.h"
+#include "game/master_funcs.h"
+#include "game/player_funcs.h"
 
-extern "C" int Master_CountEquipSkills(int, int);
-
-extern "C" int Player_GetSkillCount(void)
+int Player_GetSkillCount(void)
 {
     int r0 = (int)Actor_FindByKind(0);
-    int r1 = Master_CountEquipSkills(r0, 1);
+    int r1 = Master_CountEquipSkills((Actor *)r0, 1);
     return r1;
 }

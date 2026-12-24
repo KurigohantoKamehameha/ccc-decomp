@@ -1,12 +1,12 @@
-#include "game/funcs.h"
+#include "game/mem_funcs.h"
+#include "game/number_funcs.h"
 
 struct T {
     char b[0x1];
 };
 extern "C" struct T *g_Number;
-extern "C" void Number_Ctor(struct T *);
 
-extern "C" bool Number_Create(void)
+bool Number_Create(void)
 {
     if (!g_Number) {
         struct T *r = 0;

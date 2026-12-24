@@ -1,8 +1,9 @@
-extern "C" void *g_Bpt;
-extern "C" void Bpt_StartClose(void *);
+#include "game/bpt_funcs.h"
 
-extern "C" void Bpt_IsDone(void)
+extern "C" void *g_Bpt;
+
+void Bpt_IsDone(void)
 {
     if (g_Bpt)
-        Bpt_StartClose(g_Bpt);
+        Bpt_StartClose((Bpt *)g_Bpt);
 }

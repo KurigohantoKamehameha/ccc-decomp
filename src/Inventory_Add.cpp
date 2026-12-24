@@ -1,5 +1,6 @@
-#include "game/funcs.h"
 #include "game/save.h"
+#include "game/inventory_funcs.h"
+#include "game/item_param_funcs.h"
 
 extern "C" {
 int Inventory_Add(int kind, int item, int delta)

@@ -1,6 +1,7 @@
 #include "game/unit_events.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" void BattleUnit_QueueBlink(BattleUnit *unit, int a, int b, int c)
+void BattleUnit_QueueBlink(BattleUnit *unit, int a, int b, int c)
 {
     if (a < 0 || b < 0)
         return;

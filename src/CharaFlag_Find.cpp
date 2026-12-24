@@ -1,3 +1,5 @@
+#include "game/chara_flag_funcs.h"
+
 extern "C" {
 typedef struct Ent {
     int id;

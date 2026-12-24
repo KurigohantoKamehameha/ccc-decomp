@@ -1,4 +1,5 @@
 #include "game/save.h"
+#include "game/day_funcs.h"
 
 extern "C" {
 int Day_GetRound(void)

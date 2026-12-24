@@ -1,3 +1,5 @@
+#include "game/if_model_funcs.h"
+
 struct B {
     char pad[0x44];
     virtual ~B();
@@ -5,7 +7,7 @@ struct B {
 
 extern "C" B *g_IfModel;
 
-extern "C" void IfModel_Close(void)
+void IfModel_Close(void)
 {
     if (g_IfModel) {
         delete g_IfModel;

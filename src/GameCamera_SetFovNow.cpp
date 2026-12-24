@@ -1,10 +1,9 @@
-extern "C" int GameCamera_SetFov();
-extern "C" int GameCamera_StepFov(int);
-extern "C" int Camera_BuildProjection(int);
+#include "game/camera_funcs.h"
+#include "game/game_camera_funcs.h"
 
-extern "C" void GameCamera_SetFovNow(int p0, float arg1)
+void GameCamera_SetFovNow(int p0, float arg1)
 {
-    GameCamera_SetFov();
-    GameCamera_StepFov(p0);
-    Camera_BuildProjection((p0 + 80));
+    GameCamera_SetFov((GameCamera *)p0, arg1);
+    GameCamera_StepFov((GameCamera *)p0);
+    Camera_BuildProjection((Camera *)(p0 + 80));
 }

@@ -1,6 +1,9 @@
 #include "game/save.h"
 #include "game/dungeon_hud.h"
 #include "game/vec_copy.h"
+#include "game/dungeon_hud_funcs.h"
+#include "game/layout_mob_funcs.h"
+#include "game/area_funcs.h"
 
 union Color {
     int v;
@@ -16,23 +19,20 @@ struct Part {
     Color col;
 };
 
-extern "C" Part *LayoutMob_GetPartNamed(void *, const char *);
-extern "C" void LayoutMob_ShowPartNamed(void *, const char *, int);
-extern "C" int Area_GetFloor(int);
 extern "C" int Number_CountDigits(int);
 extern "C" const char *D_08A2940C, *D_08A29410;
 extern "C" GameState g_GameState;
 extern "C" const int D_089BBD58[10];
 extern "C" void Number_DrawEx(const int *, const Pos2 *, const Pos2 *, int, int, int, int, int, int, int, int);
 
-extern "C" void DungeonHud_DrawFloorNumber(DungeonHud *dungeonHud)
+void DungeonHud_DrawFloorNumber(DungeonHud *dungeonHud)
 {
-    Part *p = LayoutMob_GetPartNamed(dungeonHud->statusMob, D_08A2940C);
+    Part *p = (Part *)LayoutMob_GetPartNamed((Mob *)dungeonHud->statusMob, D_08A2940C);
     if (p) {
-        LayoutMob_ShowPartNamed(dungeonHud->statusMob, D_08A29410, 0);
+        LayoutMob_ShowPartNamed((Mob *)dungeonHud->statusMob, (int)D_08A29410, 0);
         int n = g_GameState.area;
         if (n != 0x3B) {
-            LayoutMob_ShowPartNamed(dungeonHud->statusMob, D_08A29410, 1);
+            LayoutMob_ShowPartNamed((Mob *)dungeonHud->statusMob, (int)D_08A29410, 1);
             Color c = p->col;
             int v;
             if (n == 0x70 || n == 0x6E || n == 0x49)

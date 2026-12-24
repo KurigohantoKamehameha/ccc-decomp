@@ -1,5 +1,6 @@
 #include "game/cam_track.h"
 #include "game/vec.h"
+#include "game/cam_anim_funcs.h"
 
 extern "C" {
 void CamAnim_SamplePosition(Vec3 *out, CamTrack *camTrack, float t)

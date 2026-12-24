@@ -1,5 +1,5 @@
 #include "game/layout.h"
-struct Shop;
+#include "game/shop_panel_funcs.h"
 
 extern "C" {
 struct S {

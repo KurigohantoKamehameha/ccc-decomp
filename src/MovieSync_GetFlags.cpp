@@ -1,8 +1,8 @@
 #include "game/movie_sync.h"
+#include "game/movie_flags_funcs.h"
+#include "game/movie_sync_funcs.h"
 
-extern "C" void MovieFlags_Get(void *);
-
-extern "C" void MovieSync_GetFlags(MovieSync *movieSync, int *arg1)
+void MovieSync_GetFlags(MovieSync *movieSync, int *arg1)
 {
-    MovieFlags_Get(movieSync->buffer);
+    MovieFlags_Get((MovieFlags *)movieSync->buffer, arg1);
 }

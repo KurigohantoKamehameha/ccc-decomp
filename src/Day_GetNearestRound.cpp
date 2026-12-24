@@ -1,6 +1,6 @@
 extern "C" {
 #include "game/save.h"
-extern int Day_GetRound(void);
+#include "game/day_funcs.h"
 
 int Day_GetNearestRound(void)
 {

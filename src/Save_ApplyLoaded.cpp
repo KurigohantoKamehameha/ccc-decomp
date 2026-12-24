@@ -1,22 +1,20 @@
 extern "C" {
 #include "game/save.h"
 #include "game/game_flags.h"
+#include "game/binder_funcs.h"
+#include "game/save_funcs.h"
+#include "game/sound_funcs.h"
 extern void *g_Sound;
-void Save_StartNewGamePlus(void);
-void Sound_SetBgmLevel(void *, unsigned char);
-void Sound_SetVoiceLevel(void *, unsigned char);
 
 inline void SetA(void *s, int v)
 {
-    Sound_SetBgmLevel(s, v);
+    Sound_SetBgmLevel((Sound *)s, v);
 }
 
 inline void SetB(void *s, unsigned char v)
 {
-    Sound_SetVoiceLevel(s, v);
+    Sound_SetVoiceLevel((Sound *)s, v);
 }
-
-void Binder_UseSavedData(bool);
 
 void Save_ApplyLoaded(void)
 {

@@ -1,7 +1,8 @@
+#include "game/area_shape_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-int AreaShape_Delete(int);
 extern int g_AreaShapeList;
 
 void AreaShape_DeleteAll(void)
@@ -13,7 +14,7 @@ void AreaShape_DeleteAll(void)
     if (var_a0 != &g_AreaShapeList) {
         do {
             temp_s1 = (*(void **)((char *)var_a0 + 4));
-            AreaShape_Delete((*(int *)((char *)var_a0 + 0)));
+            AreaShape_Delete((AreaShape *)(*(int *)((char *)var_a0 + 0)));
             var_a0 = temp_s1;
         } while (var_a0 != &g_AreaShapeList);
     }

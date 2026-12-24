@@ -1,8 +1,8 @@
 #include "game/vec.h"
 #include "game/camera.h"
-extern "C" void Camera_BuildView(Camera *);
+#include "game/camera_funcs.h"
 
-extern "C" void *Camera_GetView(Camera *c)
+void *Camera_GetView(Camera *c)
 {
     if (c->dirty & 2) {
         Camera_BuildView(c);

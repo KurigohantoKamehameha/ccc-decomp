@@ -1,9 +1,10 @@
 #include "game/model_parts.h"
 #include "game/model.h"
 #include "game/model_data.h"
+#include "game/libc_funcs.h"
+#include "game/model_funcs.h"
 
 extern "C" {
-int strcmp(const char *, const char *);
 int sceKernelDcacheWritebackRange(const void *, unsigned int);
 
 void Model_SetPartVisibleByName(Model *o, const char *name, unsigned char on)

@@ -1,9 +1,9 @@
 #include "game/particle_list.h"
 #include "game/particle.h"
+#include "game/particle_list_funcs.h"
+#include "game/particle_pool_funcs.h"
 
 extern "C" {
-struct Particle *ParticlePool_Get(int);
-
 Particle *ParticleList_Next(ParticleList *particleList)
 {
     struct Particle *r;
@@ -11,7 +11,7 @@ Particle *ParticleList_Next(ParticleList *particleList)
         return 0;
     particleList->current = particleList->previous;
     particleList->previous = particleList->nextIndex;
-    r = ParticlePool_Get(particleList->previous);
+    r = (Particle *)ParticlePool_Get(particleList->previous);
     particleList->nextIndex = r->next;
     return r;
 }

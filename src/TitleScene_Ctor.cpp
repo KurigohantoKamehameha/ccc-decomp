@@ -1,5 +1,5 @@
 #include "game/funcs.h"
-struct TitleScene;
+#include "game/title_scene_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {

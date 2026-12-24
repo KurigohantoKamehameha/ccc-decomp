@@ -1,11 +1,12 @@
-#include "game/funcs.h"
 #include "game/if_model.h"
+#include "game/if_model_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/load_screen_funcs.h"
+#include "game/pak_funcs.h"
 
 extern "C" {
 extern const char *g_IfModelNames[1];
 extern const char s_pack_s[1];
-void LoadScreen_SetMode(int);
-int sprintf(char *, const char *, ...);
 
 void IfModel_BeginLoad(IfModel *menu, int index)
 {

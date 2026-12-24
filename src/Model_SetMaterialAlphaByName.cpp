@@ -1,9 +1,7 @@
 #include "game/model.h"
+#include "game/model_funcs.h"
 
-extern "C" int Model_FindMaterialIndex(Model *, int);
-extern "C" void Model_SetMaterialAlpha(Model *, int, unsigned char);
-
-extern "C" void Model_SetMaterialAlphaByName(Model *o, int id, unsigned char v)
+void Model_SetMaterialAlphaByName(Model *o, int id, unsigned char v)
 {
-    Model_SetMaterialAlpha(o, Model_FindMaterialIndex(o, id), v);
+    Model_SetMaterialAlpha(o, Model_FindMaterialIndex(o, (const char *)id), v);
 }

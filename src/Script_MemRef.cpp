@@ -1,7 +1,7 @@
 #include "game/script.h"
+#include "game/script_funcs.h"
 
 extern "C" {
-
 typedef void *(*MemRefHook)(void *, int, int);
 extern MemRefHook g_ScriptMemRefHandler;
 

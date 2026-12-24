@@ -1,6 +1,7 @@
-extern "C" void BlockHeap_Free(void *, void *);
+#include "game/block_heap_funcs.h"
+#include "game/heap_funcs.h"
 
-extern "C" void Heap_FreeOrFail(void *h, void *p)
+void Heap_FreeOrFail(void *h, void *p)
 {
     BlockHeap_Free(h, p);
 }

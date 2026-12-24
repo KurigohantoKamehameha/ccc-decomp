@@ -1,6 +1,8 @@
+#include "game/field_asset_funcs.h"
+
 extern "C" int AssetTable_Destroy();
 
-extern "C" void FieldAsset_Destroy(void)
+void FieldAsset_Destroy(void)
 {
     AssetTable_Destroy();
 }

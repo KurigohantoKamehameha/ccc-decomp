@@ -1,6 +1,7 @@
-extern "C" {
-int Model_ResetPlayback(...);
+#include "game/field_model_funcs.h"
+#include "game/model_funcs.h"
 
+extern "C" {
 int FieldModel_AcquireInstance(int *param_1)
 {
     int iVar1;

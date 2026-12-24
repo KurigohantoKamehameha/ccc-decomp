@@ -1,6 +1,7 @@
 #include "game/model.h"
+#include "game/model_funcs.h"
 
-extern "C" int Model_GetSkinMatrix(Model *p0, int p1)
+int Model_GetSkinMatrix(Model *p0, int p1)
 {
     if (p1 < 0) {
         return 0;

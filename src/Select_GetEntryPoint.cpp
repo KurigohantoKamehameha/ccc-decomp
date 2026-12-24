@@ -1,5 +1,6 @@
-#include "game/funcs.h"
 #include "game/select.h"
+#include "game/flag_funcs.h"
+#include "game/select_funcs.h"
 
 extern "C" {
 int Select_GetEntryPoint(Select *o)

@@ -2,6 +2,15 @@
 #include "game/battle.h"
 #include "game/layout.h"
 #include "game/battle_hud.h"
+#include "game/battle_effect_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/battle_hud_funcs.h"
+#include "game/chara_id_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 struct Chara {
     char p[0x14];
@@ -18,17 +27,6 @@ inline BattleUnit *At(BattleUnit **u, int i)
 }
 
 extern "C" {
-bool BattleEffect_IsVsLoaded(void);
-int sprintf(char *, const char *, ...);
-void LayoutRes_Load(char *, int, int);
-void ResTable_Add(char *, int);
-void TexBank_Load(char *, int, int);
-void Layout_Setup(Layout *, int, int, int, int, int);
-void Layout_SetPartNamed(Layout *, const char *, int);
-void Layout_ShowPartNamed(Layout *, const char *, bool);
-void Layout_PlayMotion(Layout *, int, int, int);
-void CharaId_GetVsImage(int, int *);
-void BattleHud_GetHouguImages(int, int, int, int, int *, int *, int *, const char **);
 extern const char s_battle_interface_vs_btl_vs_dat[1], s_battle_interface_vs_btl_vs_mob[1],
     s_battle_interface_vs_btl_vs_txb[1], s_shar_32x32_00[1], s_name_00[1], s_name_01[1], s_name_02[1], s_tarot01_00[1],
     s_tarot01_01[1], s_tarot01_02[1];
@@ -50,7 +48,7 @@ inline bool Ready(int k)
     return r;
 }
 
-extern "C" bool BattleHud_LoadVs(BattleHud *hud)
+bool BattleHud_LoadVs(BattleHud *hud)
 {
     Battle *b = Battle_Get();
     if (!b)
@@ -72,7 +70,7 @@ extern "C" bool BattleHud_LoadVs(BattleHud *hud)
         return false;
     char path[256];
     sprintf(path, s_battle_interface_vs_btl_vs_dat);
-    LayoutRes_Load(path, 0x7DA, 1);
+    LayoutRes_Load(path, 0x7DA, (void *)1);
     sprintf(path, s_battle_interface_vs_btl_vs_mob);
     ResTable_Add(path, 0x7D2);
     sprintf(path, s_battle_interface_vs_btl_vs_txb);

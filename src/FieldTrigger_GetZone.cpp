@@ -1,6 +1,8 @@
+#include "game/field_trigger_funcs.h"
+
 extern "C" int g_TriggerZone;
 
-extern "C" int FieldTrigger_GetZone(void)
+int FieldTrigger_GetZone(void)
 {
     return g_TriggerZone;
 }

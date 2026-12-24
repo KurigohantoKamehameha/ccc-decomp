@@ -1,9 +1,8 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
-extern "C" {
-void Flag_Split(unsigned, int *, int *);
-}
-
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/flag_funcs.h"
 struct BattleUnitView : BattleUnit {
     void Clear(int j)
     {
@@ -45,9 +44,6 @@ static inline bool HasEffect(BattleUnitView *u, unsigned flag)
 }
 
 extern "C" {
-int BattleUnit_IsDead(BattleUnitView *);
-void BattleUnit_StartAction(BattleUnitView *, int);
-
 inline BattleUnitView *At(BattleUnitView **u, int i)
 {
     if (i < 0 || i >= 4)

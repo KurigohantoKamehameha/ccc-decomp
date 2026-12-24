@@ -2,6 +2,8 @@ extern "C" {
 #include "game/battle.h"
 #include "game/battle_camera.h"
 #include "game/game_camera.h"
+#include "game/battle_funcs.h"
+#include "game/game_camera_funcs.h"
 }
 
 static inline int ClampMode(const int &value, const int &low, const int &high)
@@ -16,7 +18,7 @@ static inline int ClampMode(const int &value, const int &low, const int &high)
     return result;
 }
 
-extern "C" int GameCamera_SetViewMode(GameCamera *view, int mode, unsigned char force)
+int GameCamera_SetViewMode(GameCamera *view, int mode, unsigned char force)
 {
     if (view->viewMode == mode && !force)
         return 0;

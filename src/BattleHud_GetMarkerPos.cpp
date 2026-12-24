@@ -1,15 +1,14 @@
 extern "C" {
 #include "game/battle.h"
 #include "game/vec.h"
+#include "game/battle_funcs.h"
+#include "game/battle_hud_funcs.h"
 struct HudMarker;
 
 struct Marker {
     int f0, index, kind, x, y;
     int data[3];
 };
-
-void BattleHud_ProjectBone(void *, BattleUnit *, int, int, int, Vec3A *);
-void BattleHud_ClampPos(int *, int *);
 
 void BattleHud_GetMarkerPos(Vec2A *out, HudMarker *context, Marker marker)
 {
@@ -22,7 +21,7 @@ void BattleHud_GetMarkerPos(Vec2A *out, HudMarker *context, Marker marker)
     if (battle) {
         BattleUnit *unit = Battle_UnitAt(battle->units, marker.index);
         if (unit)
-            BattleHud_ProjectBone(context, unit, marker.kind, marker.x, marker.y, position);
+            BattleHud_ProjectBone((int)context, unit, marker.kind, marker.x, marker.y, (Vec3W *)position);
     }
     int x = (int)pos.x;
     int y = (int)pos.y;

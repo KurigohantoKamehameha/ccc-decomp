@@ -1,9 +1,6 @@
 #include "game/battle_movement.h"
-
-extern "C" void *Mem_New(unsigned int);
-extern "C" void Mem_Free(void *);
-extern "C" void Model_Unload(void *);
-extern "C" void Model_Dtor(void *, int);
+#include "game/mem_funcs.h"
+#include "game/model_funcs.h"
 
 inline void *operator new(unsigned, void *p)
 {
@@ -36,8 +33,8 @@ inline T *UCopy(T *first, T *last, T *out, const Tag &)
 inline void Destroy(T *p)
 {
     if (p) {
-        Model_Unload(&p->m);
-        Model_Dtor(&p->m, 2);
+        Model_Unload((Model *)&p->m);
+        Model_Dtor((Model *)&p->m, 2);
     }
 }
 

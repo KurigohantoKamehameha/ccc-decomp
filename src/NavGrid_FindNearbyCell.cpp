@@ -1,9 +1,8 @@
 #include "game/vec.h"
 #include "game/nav_grid.h"
+#include "game/libc_funcs.h"
+#include "game/nav_grid_funcs.h"
 extern "C" {
-
-int rand(void);
-
 static inline unsigned short Next(unsigned int *a)
 {
     int p = 0;

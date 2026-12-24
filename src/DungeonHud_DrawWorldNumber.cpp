@@ -2,8 +2,13 @@
 #include "game/camera.h"
 #include "game/vec.h"
 #include "game/game_camera.h"
+#include "game/dungeon_hud_funcs.h"
+#include "game/vec3_funcs.h"
+#include "game/vfpu_funcs.h"
+#include "game/gfx_funcs.h"
+#include "game/tex_bank_funcs.h"
+#include "game/libc_funcs.h"
 extern "C" {
-
 struct Save {
     char pad[0xEB4];
     short level;
@@ -13,13 +18,8 @@ extern GameCamera *g_Camera;
 extern Save g_Save;
 extern const char D_089BBE90[1];
 Vec4A *Camera_GetView(Camera *);
-void Vfpu_Mat4TransformVec4(Vec4A *, Vec4A *, Vec4A *);
 float Camera_GetYaw(Camera *);
-void Vec3_RotateY(Vec3WA *, Vec3WA *, float);
 void Camera_Project(Camera *, Vec3WA *, Vec3WA *);
-TexRef *TexBank_GetImage(int);
-int Gfx_DrawSprite(int, int, int, int, int, int, float, float, float, float, float);
-int sprintf(char *, const char *, ...);
 #define Mix(a, c) ((a) << 24 | ((c) >> 16 & 0xFF) << 16 | ((c) >> 8 & 0xFF) << 8 | ((c) & 0xFF))
 
 void DungeonHud_DrawWorldNumber(int a, Vec3WA *pos, int c, int d, int e, int f, int num, int alpha, float range)
@@ -63,7 +63,7 @@ void DungeonHud_DrawWorldNumber(int a, Vec3WA *pos, int c, int d, int e, int f, 
     v.x = 0.35f;
     v.y = 0.0f;
     v.z = 0.0f;
-    Vec3_RotateY(&tmp, &v, -Camera_GetYaw(cam));
+    Vec3_RotateY((Vec3 *)&tmp, (Vec3 *)&v, -Camera_GetYaw(cam));
     v = tmp;
     p.x = pos->x + v.x;
     p.y = pos->y + 1.7f;

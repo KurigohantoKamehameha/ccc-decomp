@@ -1,4 +1,5 @@
-struct Beginning;
+#include "game/beginning_funcs.h"
+
 extern "C" {
 typedef struct T {
     int pad[3];

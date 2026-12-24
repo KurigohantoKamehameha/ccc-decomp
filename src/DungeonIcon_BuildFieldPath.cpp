@@ -1,10 +1,9 @@
 #include "game/save.h"
+#include "game/dungeon_icon_funcs.h"
+#include "game/libc_funcs.h"
 extern "C" {
 extern Save g_Save;
 extern const char D_08A1FC90[];
-void *memset(void *, int, unsigned);
-int sprintf(char *, const char *, ...);
-const char *DungeonIcon_FindByChara(int, int);
 }
 
 inline void Put(char *o, int id)
@@ -12,7 +11,7 @@ inline void Put(char *o, int id)
     sprintf(o, D_08A1FC90, DungeonIcon_FindByChara(id, 0));
 }
 
-extern "C" void DungeonIcon_BuildFieldPath(char *out, int n, int kind)
+void DungeonIcon_BuildFieldPath(char *out, int n, int kind)
 {
     memset(out, 0, n);
     switch (kind) {

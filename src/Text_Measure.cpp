@@ -1,8 +1,7 @@
-extern "C" int Text_Parse(const char *, int, int, int, int, int *, int, int, int, int *, int);
-extern "C" char *TextBuf_Reserve(int);
-extern "C" char *Text_Expand(const char *, char *, int);
+#include "game/text_buf_funcs.h"
+#include "game/text_funcs.h"
 
-extern "C" int Text_Measure(const char *str, int a, int maxLine)
+int Text_Measure(const char *str, int a, int maxLine)
 {
     int result = 0;
     int len;

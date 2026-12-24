@@ -1,3 +1,6 @@
+#include "game/item_funcs.h"
+#include "game/item_param_funcs.h"
+
 extern "C" {
 typedef struct Inv {
     unsigned int flags;
@@ -10,7 +13,6 @@ typedef struct Save {
 } Save;
 
 extern Save g_Save;
-extern int ItemParam_IndexOf(int, int);
 
 void *Item_GetInv(int kind, int id)
 {

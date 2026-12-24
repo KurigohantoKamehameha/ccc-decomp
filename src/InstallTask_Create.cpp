@@ -1,4 +1,5 @@
-#include "game/funcs.h"
+#include "game/install_task_funcs.h"
+#include "game/mem_funcs.h"
 
 inline void *operator new(unsigned n)
 {
@@ -12,7 +13,7 @@ struct X {
 
 extern "C" X *g_InstallTask;
 
-extern "C" int InstallTask_Create(int a, int b, int c, int d, int e, int f, int g, unsigned short h)
+int InstallTask_Create(int a, int b, int c, int d, int e, int f, int g, unsigned short h)
 {
     if (!g_InstallTask)
         g_InstallTask = new X(a, b, c, d, e, f, g, h);

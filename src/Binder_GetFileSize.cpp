@@ -1,9 +1,9 @@
 #include "game/binder.h"
+#include "game/binder_funcs.h"
 
-extern "C" Binder *Binder_Get(void);
 extern "C" int func_08972DA0(int, int, int);
 
-extern "C" int Binder_GetFileSize(int a, int b)
+int Binder_GetFileSize(int a, int b)
 {
     Binder *g = Binder_Get();
     int r = 0;

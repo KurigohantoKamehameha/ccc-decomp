@@ -1,7 +1,8 @@
-extern "C" void Model_Ctor(void *, int, int, int);
+#include "game/field_model_instance_funcs.h"
+#include "game/model_funcs.h"
 
-extern "C" void *FieldModelInstance_Ctor(void *p, int b, int c, int d)
+void *FieldModelInstance_Ctor(void *p, int b, int c, int d)
 {
-    Model_Ctor(p, b, c, d);
+    Model_Ctor(p);
     return p;
 }

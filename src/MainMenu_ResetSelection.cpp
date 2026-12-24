@@ -1,3 +1,5 @@
+#include "game/main_menu_funcs.h"
+
 struct S1 {
     char pad0[0x36C];
     int selection;
@@ -5,7 +7,7 @@ struct S1 {
     int f378;
 };
 
-extern "C" void MainMenu_ResetSelection(void *p0Arg)
+void MainMenu_ResetSelection(void *p0Arg)
 {
     S1 *p0 = (S1 *)p0Arg;
     p0->selection = 0;

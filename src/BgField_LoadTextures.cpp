@@ -1,15 +1,14 @@
 #include "game/field_directory.h"
-#include "game/funcs.h"
+#include "game/bg_field_funcs.h"
+#include "game/bust_tex_funcs.h"
+#include "game/dungeon_icon_funcs.h"
+#include "game/field_directory_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/path_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" {
 extern char D_08A1FE24[1], D_08A1FE34[1];
-FieldDirectory *FieldDirectory_Ctor(FieldDirectory *d);
-int FieldDirectory_Find(int path, FieldDirectory *d);
-void FieldDirectory_Dtor(FieldDirectory *d, int a);
-char *Path_GetExt(char *name);
-char *strstr(const char *s, const char *t);
-int BustTex_FindIdByPath(char *name);
-int DungeonIcon_FindIdByPath(char *name);
 
 void BgField_LoadTextures(int a, int path)
 {

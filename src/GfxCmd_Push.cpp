@@ -1,10 +1,11 @@
 #include "game/gfx_cmd.h"
+#include "game/gfx_cmd_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" GfxCmdList *g_GfxBackLists;
 extern "C" GfxCmdList *g_GfxLists;
-extern "C" int abs(int);
 
-extern "C" int GfxCmd_Push(GfxCmd *gfxCmd, int layer, int pri)
+int GfxCmd_Push(GfxCmd *gfxCmd, int layer, int pri)
 {
     if (pri < 0) {
         int i = abs(pri);

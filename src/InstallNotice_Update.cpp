@@ -1,14 +1,14 @@
 #include "game/pad.h"
 #include "game/install_notice.h"
-extern "C" void Se_Play(int);
-extern "C" void InstallNotice_Close(InstallNotice *);
+#include "game/install_notice_funcs.h"
+#include "game/se_funcs.h"
 
 inline bool Idle()
 {
     return g_Pad.btn[9].pressed == 0;
 }
 
-extern "C" void InstallNotice_Update(InstallNotice *installNotice)
+void InstallNotice_Update(InstallNotice *installNotice)
 {
     switch (installNotice->state) {
     case 0:

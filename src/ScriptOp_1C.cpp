@@ -1,15 +1,14 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/script.h"
+#include "game/inventory_funcs.h"
+#include "game/item_funcs.h"
+#include "game/script_funcs.h"
+#include "game/script_op_funcs.h"
 
 extern "C" {
 typedef struct Inv {
     int f0;
     int count;
 } Inv;
-
-int Inventory_GetFreeSpace(int a, int b);
-int Inventory_Add(int a, int b, int c);
 
 int *ScriptOp_1C(Script *s)
 {

@@ -1,10 +1,9 @@
 #include "game/movie_time.h"
+#include "game/movie_time_funcs.h"
 
-extern "C" int MovieTime_ClearRing();
-
-extern "C" int MovieTime_Reset(MovieTime *movieTime)
+int MovieTime_Reset(MovieTime *movieTime)
 {
     movieTime->time = 0;
-    MovieTime_ClearRing();
+    MovieTime_ClearRing(movieTime);
     return 0;
 }

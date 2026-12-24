@@ -1,5 +1,6 @@
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/battle_mem_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/volatile_mem_funcs.h"
 
 extern "C" {
 typedef struct G {
@@ -11,7 +12,6 @@ typedef struct G {
 
 extern G g_BattleMem;
 extern int g_BattleMemSize, g_BattleMemBase;
-void VolatileMem_Unlock(void);
 
 void BattleMem_Unlock(void)
 {

@@ -1,4 +1,5 @@
 #include "game/gfx_vertex.h"
+#include "game/gfx_funcs.h"
 
 extern "C" {
 #define SWAP(a, b)                                                                                                     \

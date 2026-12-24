@@ -1,5 +1,8 @@
 #include "game/vec.h"
 #include "game/trail.h"
+#include "game/effect_heap_funcs.h"
+#include "game/trail_funcs.h"
+#include "game/vfpu_funcs.h"
 
 template <class Trail> struct R {
     Trail *p;
@@ -15,11 +18,7 @@ struct I {
     I(int x) : v(x) {}
 };
 
-extern "C" void *EffectHeap_New(unsigned int);
-extern "C" void sceVfpuMemset(void *, int, unsigned int);
-extern "C" void sceVfpuMemcpy(void *, const void *, unsigned int);
-
-extern "C" Trail *Trail_New(int n, const Vec3 *v)
+Trail *Trail_New(int n, const Vec3 *v)
 {
     R<Trail> rt;
     R<const Vec3> rv(v);
@@ -27,7 +26,7 @@ extern "C" Trail *Trail_New(int n, const Vec3 *v)
     Trail *t;
     t = (Trail *)EffectHeap_New(sizeof(Trail));
     rt.p = t;
-    sceVfpuMemset(t, 0, sizeof(Trail));
+    sceVfpuMemset((unsigned char *)t, 0, sizeof(Trail));
     t = rt.p;
     v = rv.p;
     n = rn.v;
@@ -40,8 +39,8 @@ extern "C" Trail *Trail_New(int n, const Vec3 *v)
         rt.p = t;
         b = EffectHeap_New(sz);
         rt.p->segments = b;
-        sceVfpuMemset(b, 0, sz);
-        sceVfpuMemcpy(&rt.p->axis, rv.p, sizeof(Vec3));
+        sceVfpuMemset((unsigned char *)b, 0, sz);
+        sceVfpuMemcpy((unsigned int *)&rt.p->axis, (const unsigned int *)rv.p, sizeof(Vec3));
         t = rt.p;
         t->count = rn.v;
     }

@@ -1,10 +1,10 @@
 #include "game/save.h"
 #include "game/actor_funcs.h"
+#include "game/d_list_funcs.h"
+#include "game/mem_funcs.h"
 
 extern "C" {
 extern Actor g_ActorMgr[4];
-void DList_InsertBefore(ActorLink *, ActorLink *);
-void Mem_Free(void *);
 
 void Actor_MakePartner(const char *name)
 {
@@ -16,8 +16,8 @@ void Actor_MakePartner(const char *name)
         if (player->partner)
             player->partner->leader = 0;
         ActorMgr_Remove(actor);
-        DList_InsertBefore(&g_ActorMgr[0].node, &actor->node);
-        DList_InsertBefore(&g_ActorMgr[0].link, &actor->link);
+        DList_InsertBefore((DListNode *)&g_ActorMgr[0].node, (DListNode *)&actor->node);
+        DList_InsertBefore((DListNode *)&g_ActorMgr[0].link, (DListNode *)&actor->link);
         actor->owner = g_ActorMgr;
         actor->flags &= ~ACTOR_UNLINKED;
         previous = player->partner;

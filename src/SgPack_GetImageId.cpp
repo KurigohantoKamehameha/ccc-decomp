@@ -1,6 +1,7 @@
 #include "game/sg_pack.h"
+#include "game/sg_pack_funcs.h"
 
-extern "C" int SgPack_GetImageId(SgPack *pack)
+int SgPack_GetImageId(SgPack *pack)
 {
     return pack->imageId;
 }

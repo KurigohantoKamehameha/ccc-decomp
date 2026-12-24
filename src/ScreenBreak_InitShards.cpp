@@ -1,5 +1,9 @@
 #include "game/screen_break.h"
 #include "game/vec.h"
+#include "game/libc_funcs.h"
+#include "game/random_funcs.h"
+#include "game/screen_break_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern ScreenBreak g_ScreenBreak;
 #ifdef __cplusplus
@@ -10,16 +14,6 @@ typedef struct Corner {
 } Corner;
 
 extern Corner D_08A2B460;
-void *memcpy(void *, const void *, unsigned int);
-void Vfpu_Vec3Add(Vec3 *, const Vec3 *, const Vec3 *);
-void Vfpu_Vec3Sub(Vec3 *, const Vec3 *, const Vec3 *);
-void Vfpu_Vec3Copy(Vec3 *, const Vec3 *);
-float Random_Float01(void);
-float Random_FloatSigned(void);
-void Vfpu_Mat4Identity(Mat44A *);
-void Vfpu_Vec4Set(Vec4A *, float, float, float, float);
-void Vfpu_Mat4Translate(Mat44A *, Mat44A *, Vec4A *);
-int Random_Next(void);
 
 static inline unsigned char Mod(unsigned int a, unsigned char m)
 {

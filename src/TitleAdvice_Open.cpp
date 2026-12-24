@@ -1,15 +1,16 @@
-extern "C" int g_TitleAdvice;
-extern "C" int Mem_New(int);
-extern "C" int TitleAdvice_Ctor(int);
+#include "game/mem_funcs.h"
+#include "game/title_advice_funcs.h"
 
-extern "C" void TitleAdvice_Open(void)
+extern "C" int g_TitleAdvice;
+
+void TitleAdvice_Open(void)
 {
     if (g_TitleAdvice != 0) {
         return;
     }
-    int result = Mem_New(0x58);
+    int result = (int)Mem_New(0x58);
     if (result == 0) {
         return;
     }
-    TitleAdvice_Ctor(result);
+    TitleAdvice_Ctor((TitleAdvice *)result);
 }

@@ -1,6 +1,7 @@
 #include "game/movie_time.h"
+#include "game/movie_time_funcs.h"
 
-extern "C" int MovieTime_ClearRing(MovieTime *movieTime)
+int MovieTime_ClearRing(MovieTime *movieTime)
 {
     movieTime->writeIndex = 0;
     movieTime->readIndex = 0;

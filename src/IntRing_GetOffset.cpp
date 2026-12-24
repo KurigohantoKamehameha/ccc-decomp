@@ -1,6 +1,7 @@
 #include "game/int_ring.h"
+#include "game/int_ring_funcs.h"
 
-extern "C" int IntRing_GetOffset(IntRing *intRing)
+int IntRing_GetOffset(IntRing *intRing)
 {
     return intRing->index;
 }

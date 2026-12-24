@@ -1,4 +1,6 @@
-#include "game/funcs.h"
+#include "game/equip_funcs.h"
+#include "game/item_funcs.h"
+
 extern "C" {
 typedef struct EquipEnt {
     int kind;

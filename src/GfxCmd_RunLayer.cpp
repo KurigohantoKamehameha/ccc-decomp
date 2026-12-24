@@ -1,3 +1,5 @@
+#include "game/gfx_cmd_funcs.h"
+
 extern "C" {
 typedef struct Node {
     int type;

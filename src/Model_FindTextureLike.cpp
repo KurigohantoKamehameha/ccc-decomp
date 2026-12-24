@@ -1,8 +1,6 @@
-struct Model;
-extern "C" int Model_FindTextureIndexLike(void *);
-extern "C" int Model_GetTexture(void *, int);
+#include "game/model_funcs.h"
 
-extern "C" int Model_FindTextureLike(Model *model, const char *arg1)
+int Model_FindTextureLike(Model *model, const char *arg1)
 {
-    return Model_GetTexture(model, Model_FindTextureIndexLike(model));
+    return Model_GetTexture(model, Model_FindTextureIndexLike(model, arg1));
 }

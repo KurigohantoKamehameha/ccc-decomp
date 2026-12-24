@@ -1,3 +1,5 @@
+#include "game/unit_pattern_funcs.h"
+
 extern "C" {
 int UnitPattern_GetPriority(int k)
 {

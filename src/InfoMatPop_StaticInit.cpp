@@ -1,5 +1,6 @@
-extern "C" {
+#include "game/info_mat_pop_funcs.h"
 
+extern "C" {
 int __record_needed_destruction(int *, int *);
 extern int g_InfoMatPopGlobalDtorNode;
 extern int g_InfoMatPopText;

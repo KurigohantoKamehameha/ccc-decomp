@@ -1,7 +1,8 @@
+#include "game/enemy_atk_funcs.h"
+#include "game/libc_funcs.h"
+
 extern "C" {
 extern int g_EnemyAtkTbl;
-int memset(...);
-int memcpy(...);
 
 unsigned int EnemyAtk_Get(unsigned int *param_1, int param_2)
 {

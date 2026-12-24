@@ -1,28 +1,26 @@
 #include "game/funcs.h"
 extern "C" {
 #include "game/battle.h"
+#include "game/script_funcs.h"
+#include "game/chara_data_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/game_camera_funcs.h"
+#include "game/battle_fade_funcs.h"
 
 extern void *g_BattleFadeEffect;
 extern void *g_Camera;
 extern int g_Sound;
-void BattleFade_Dtor(void *, int);
 void BattleMenu_Dtor(struct BattleHud *, int);
 void Sound_StopVoice(int, int, int);
-void BattleUnit_Dtor(BattleUnit *, int);
-void Script_Dtor(int, int);
-void Battle_CleanupStub(Battle *);
-void Battle_CloseEffects(Battle *);
 void Field_SetBattleParam(void *);
 void Field_RecordPerfectBattle(void *);
 void Field_SetEnabled(int, int);
-void GameCamera_SetRoll(void *, float);
-void GameCamera_StartRollStep(void *, float, int);
-void CharaData_FreeAll(void);
 
 void Battle_Cleanup(Battle *battle)
 {
     if (g_BattleFadeEffect) {
-        BattleFade_Dtor(g_BattleFadeEffect, 3);
+        BattleFade_Dtor((int)g_BattleFadeEffect, 3);
         g_BattleFadeEffect = 0;
     }
     if (battle->hud) {
@@ -47,8 +45,8 @@ void Battle_Cleanup(Battle *battle)
     Field_SetBattleParam(&battle->battleId);
     Field_RecordPerfectBattle(&battle->outcome);
     Field_SetEnabled(1, 0);
-    GameCamera_SetRoll(g_Camera, 0.0f);
-    GameCamera_StartRollStep(g_Camera, 0.0f, 0);
+    GameCamera_SetRoll((GameCamera *)g_Camera, 0.0f);
+    GameCamera_StartRollStep((GameCamera *)g_Camera, 0, 0.0f);
     if (!(battle->flags & 4)) {
         if (battle->savedTrack != -1) {
             int play = 1;

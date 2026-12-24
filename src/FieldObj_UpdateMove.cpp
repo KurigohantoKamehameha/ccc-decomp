@@ -1,5 +1,7 @@
 #include "game/vec.h"
 #include "game/field_obj.h"
+#include "game/field_obj_funcs.h"
+#include "game/model_funcs.h"
 
 struct M {
     char p[0x10];
@@ -10,8 +12,6 @@ struct R1 {
     struct M *m;
 };
 
-extern "C" void Model_BuildMatrix(struct M *);
-
 static inline void SetPos(struct M *m, struct Vec3WA *v)
 {
     if (v) {
@@ -19,7 +19,7 @@ static inline void SetPos(struct M *m, struct Vec3WA *v)
         m->y = v->y;
         m->z = v->z;
     }
-    Model_BuildMatrix(m);
+    Model_BuildMatrix((Model *)m);
 }
 
 template <class T> inline T Clamp(const T &v, const T &lo, const T &hi)
@@ -27,7 +27,7 @@ template <class T> inline T Clamp(const T &v, const T &lo, const T &hi)
     return v < lo ? lo : hi < v ? hi : v;
 }
 
-extern "C" void FieldObj_UpdateMove(FieldObj *fieldObj)
+void FieldObj_UpdateMove(FieldObj *fieldObj)
 {
     if (fieldObj->moveDuration) {
         if (fieldObj->moveTime != fieldObj->moveDuration) {

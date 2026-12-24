@@ -1,9 +1,8 @@
 #include "game/actor_params.h"
 #include "game/actor.h"
 #include "game/save.h"
-
-extern "C" int Chara_GetKind(Actor *);
-extern "C" int Save_GetDifficulty();
+#include "game/chara_funcs.h"
+#include "game/save_funcs.h"
 
 static inline int IsSavedServantKind(int kind)
 {
@@ -13,7 +12,7 @@ static inline int IsSavedServantKind(int kind)
     return 0;
 }
 
-extern "C" int Chara_GetLevel(Actor *actor)
+int Chara_GetLevel(Actor *actor)
 {
     int id = 1;
     if (actor->data) {

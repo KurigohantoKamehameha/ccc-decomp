@@ -1,6 +1,6 @@
 extern "C" {
 #include "game/battle.h"
-extern int Battle_IsAutoBattle(void);
+#include "game/battle_funcs.h"
 
 int Battle_IsKind2FPair(void)
 {

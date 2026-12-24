@@ -1,6 +1,7 @@
 #include "game/tutorial.h"
+#include "game/tutorial_funcs.h"
 
-extern "C" int Tutorial_IsReady(Tutorial *tutorial)
+int Tutorial_IsReady(Tutorial *tutorial)
 {
     if (tutorial->state != 4) {
         return 0;

@@ -1,16 +1,14 @@
-#include "game/funcs.h"
 #include "game/bg_field.h"
+#include "game/area_funcs.h"
+#include "game/bg_field_funcs.h"
+#include "game/field_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/pak_funcs.h"
 
 extern "C" {
 extern char D_08A1FBC0[1], D_08A1FBD8[1];
 extern char D_08B6CA30[0x40];
 extern unsigned char g_LevelRequested;
-int Area_IsDungeon(int id);
-int Area_UsesDungeonPaks(int id);
-int Area_GetChapter(int id);
-int Area_GetPakKind(int id);
-void *memset(void *p, int c, unsigned int n);
-int sprintf(char *buf, const char *fmt, ...);
 
 int Field_RequestLevelPak(int id)
 {

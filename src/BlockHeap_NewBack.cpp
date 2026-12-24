@@ -1,9 +1,8 @@
 #include "game/block_heap.h"
+#include "game/block_heap_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
-
-int strlen(const char *);
-int sprintf(char *, const char *, ...);
 extern char D_089BE6A0[1];
 
 static inline char *Al(char *a, int al)

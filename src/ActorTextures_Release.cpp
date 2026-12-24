@@ -1,8 +1,9 @@
 #include "game/actor.h"
+#include "game/actor_textures_funcs.h"
 
 extern "C" void TexBank_Destroy(ActorTextures *);
 
-extern "C" void ActorTextures_Release(ActorTextures *textures)
+void ActorTextures_Release(ActorTextures *textures)
 {
     if (textures->textures != 0) {
         TexBank_Destroy(textures);

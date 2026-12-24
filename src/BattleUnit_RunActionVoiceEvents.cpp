@@ -1,8 +1,7 @@
 #include "game/unit_events.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" void BattleUnit_ActionVoiceIf(BattleUnit *, int, int);
-
-extern "C" int BattleUnit_RunActionVoiceEvents(BattleUnit *unit)
+int BattleUnit_RunActionVoiceEvents(BattleUnit *unit)
 {
     if (unit->events122C.size()) {
         List<UnitEvent122C>::iterator it;

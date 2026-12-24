@@ -1,4 +1,8 @@
 #include "game/field_directory.h"
+#include "game/bust_tex_funcs.h"
+#include "game/dungeon_icon_funcs.h"
+#include "game/field_directory_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 typedef struct Rec {
@@ -13,11 +17,6 @@ typedef struct Item {
 
 extern int *g_FieldDirList;
 extern int *g_FieldFileList;
-void *memcpy(void *, const void *, unsigned int);
-void *memset(void *, int, unsigned int);
-int strlen(const char *);
-void BustTex_BuildFieldPath(char *, int, int);
-void DungeonIcon_BuildFieldPath(char *, int, int);
 #define TEXTS(buf)                                                                                                     \
     memset(buf, 0, 0x80);                                                                                              \
     BustTex_BuildFieldPath(buf, 0x80, j);                                                                              \

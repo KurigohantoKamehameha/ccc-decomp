@@ -1,9 +1,8 @@
-extern "C" void *BgField_Get(void);
-extern "C" void BgField_Update(void *);
+#include "game/bg_field_funcs.h"
 
-extern "C" void BgField_UpdateCurrent(void)
+void BgField_UpdateCurrent(void)
 {
-    void *p = BgField_Get();
+    void *p = (void *)BgField_Get();
     if (p)
-        BgField_Update(p);
+        BgField_Update((BgField *)p);
 }

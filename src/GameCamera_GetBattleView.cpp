@@ -2,24 +2,21 @@
 #include "game/battle_camera.h"
 #include "game/game_camera.h"
 #include "game/vec_ops.h"
+#include "game/battle_funcs.h"
+#include "game/game_camera_funcs.h"
 
 extern "C" {
-void Battle_GetAxis(Battle *, Vec3WA *, Vec3WA *);
-
 int Battle_GetDistanceBand(Battle *, float);
-void GameCamera_PlaceAround(GameCamera *, Vec3WA *, Vec3WA *, Vec3WA *, float, float, float, float);
-void GameCamera_SetFov(GameCamera *, float);
-void GameCamera_SetRoll(GameCamera *, float);
 }
 
-extern "C" void GameCamera_GetBattleView(GameCamera *camera, Vec3WA *at, Vec3WA *eye, int mode)
+void GameCamera_GetBattleView(GameCamera *camera, Vec3WA *at, Vec3WA *eye, int mode)
 {
     at->x = at->y = at->z = 0;
     eye->x = eye->y = eye->z = 0;
     Battle *b = Battle_Get();
     Vec3WA dir;
     if (b) {
-        Battle_GetAxis(b, &dir, eye);
+        Battle_GetAxis(b, (Pos3W *)&dir, (Pos3W *)eye);
         float len = Length(dir);
         float dist = 0, angle = 0, lo = 0, hi = 0, da = 0, db = 0, dc = 0, y = 0, tilt = 0;
         float roll;
@@ -77,7 +74,7 @@ extern "C" void GameCamera_GetBattleView(GameCamera *camera, Vec3WA *at, Vec3WA 
             break;
         }
         eye->y = y;
-        GameCamera_PlaceAround(camera, at, eye, &dir, dist, angle, camera->aroundAngle, tilt);
+        GameCamera_PlaceAround((Camera *)camera, at, eye, &dir, dist, angle, camera->aroundAngle, tilt);
         GameCamera_SetFov(camera, 0.017453292f * tilt);
         GameCamera_SetRoll(camera, roll);
     }

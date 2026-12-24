@@ -1,22 +1,21 @@
 #include "game/save.h"
 #include "game/actor_funcs.h"
 #include "game/game_flags.h"
+#include "game/chara_res_funcs.h"
+#include "game/event_funcs.h"
+#include "game/game_camera_funcs.h"
+#include "game/proc_funcs.h"
 
 extern "C" {
 extern Actor g_ActorMgr[4];
 extern void *g_Camera;
-extern int CharaRes_AllReady(void);
-extern void GameCamera_SmoothYaw(void *);
-extern int Event_IsActive(void);
-extern void Actor_UpdatePathFollow(Actor *), Actor_UpdateMovement(Actor *), Actor_UpdateFade(Actor *),
-    Actor_UpdateFace(Actor *), Actor_UpdateTint(Actor *), Actor_UpdateOverlay(Actor *), Actor_UpdateSteering(Actor *);
 
 void Proc_UpdatePositions(void)
 {
     int i;
     ActorLink *n;
     if (CharaRes_AllReady()) {
-        GameCamera_SmoothYaw(g_Camera);
+        GameCamera_SmoothYaw((GameCamera *)g_Camera);
         for (i = 0; i < 4; i++) {
             ActorLink *head = &g_ActorMgr[i].node;
             for (n = head->next; n != head; n = n->next) {

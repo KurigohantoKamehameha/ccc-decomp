@@ -1,8 +1,9 @@
 #include "game/layout_res.h"
+#include "game/layout_res_funcs.h"
 
 extern "C" LayoutResEntry g_LayoutRes[256];
 
-extern "C" int LayoutRes_InitTable(void)
+int LayoutRes_InitTable(void)
 {
     int i;
     for (i = 0; i < 256; i++) {

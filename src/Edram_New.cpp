@@ -1,7 +1,9 @@
+#include "game/edram_funcs.h"
+#include "game/heap_funcs.h"
+
 extern "C" {
 extern char g_EdramHeap[];
 extern char D_FFFFF[];
-void *Heap_NewOrFail(void *, unsigned int, int, int, const char *, int);
 
 void *Edram_New(unsigned int size, const char *file, int line)
 {

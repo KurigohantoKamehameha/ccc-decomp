@@ -2,6 +2,10 @@
 #include "game/actor_funcs.h"
 #include "game/chara_pack_entry.h"
 #include "game/game_flags.h"
+#include "game/area_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/chara_pack_entry_funcs.h"
+#include "game/libc_funcs.h"
 struct Eq;
 
 struct GS {
@@ -16,13 +20,6 @@ extern float g_ResumePosX, D_08B29654, g_ResumePosZ;
 extern int g_HasResumePoint;
 
 void *Chara_GetSlot(int);
-void *memcpy(void *, const void *, unsigned);
-int Area_UsesDungeonPaks(int);
-float sinf(float);
-float cosf(float);
-void Chara_FillMp(Actor *, int, int);
-void Chara_InitParams(Actor *, int, Eq *, int);
-void Chara_RecalcMaxMp(Actor *, int);
 
 void CharaPackEntry_SetupServant(CharaPackInfo *info)
 {

@@ -1,8 +1,8 @@
+#include "game/heap_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/se_voice_funcs.h"
+
 extern "C" {
-void *Heap_Get(int);
-void Heap_FreeOrFail(void *, void *);
-void Mem_Free(void *);
-int SeVoice_EndThread(void);
 int func_0899ADCC(void);
 extern void *g_SeVoices;
 extern void *g_SeVoiceBuffers[2];
@@ -14,7 +14,7 @@ struct Holder {
     Holder(int k) { i = k; }
 };
 
-extern "C" int SeVoice_Shutdown(void)
+int SeVoice_Shutdown(void)
 {
     int a = SeVoice_EndThread();
     if (a < 0)

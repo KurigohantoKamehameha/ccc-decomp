@@ -1,20 +1,12 @@
 #include "game/game_camera.h"
 #include "game/vec_ops.h"
+#include "game/vfpu_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/game_camera_funcs.h"
 
 struct Mat {
     Vec4A r[4];
 };
-
-extern "C" {
-void Vfpu_Mat4Identity(Mat *);
-void sceVfpuMatrix4RotX(Mat *, Mat *, float);
-void sceVfpuMatrix4RotY(Mat *, Mat *, float);
-void Vfpu_Mat4Translate(Mat *, Mat *, Vec4A *);
-void Vfpu_Mat4TransformVec4(Vec4A *, Mat *, Vec4A *);
-void *memcpy(void *, const void *, unsigned);
-double fabs(double);
-float sceVfpuScalarAtan2(float, float);
-}
 
 inline float WL(float a)
 {
@@ -57,7 +49,7 @@ inline void Apply(Vec3WA &v, Mat &m)
     }
 }
 
-extern "C" void GameCamera_ClampYaw(GameCamera *camera, Vec3WA *out)
+void GameCamera_ClampYaw(GameCamera *camera, Vec3WA *out)
 {
     float lo = camera->yawMin, hi = camera->yawMax;
     if (lo == 0.0f && 360.0f == hi)

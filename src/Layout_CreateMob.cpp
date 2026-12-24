@@ -1,4 +1,5 @@
 #include "game/layout_funcs.h"
+#include "game/layout_res_funcs.h"
 
 unsigned char Layout_CreateMob(Layout *layout, int id, int packId)
 {

@@ -1,11 +1,11 @@
 #include "game/model.h"
 #include "game/funcs.h"
+#include "game/obj_file_funcs.h"
 
 extern "C" char TexRef_Dtor[];
 extern "C" int Model_ReleaseDrawLists();
 extern "C" int Model_FreeMemory(Model *, int);
 extern "C" int __vec_delete(int, int, int, void *, int, int);
-extern "C" int ObjFile_FindValueByKey(int);
 extern "C" int Model_DeleteTextures(Model *);
 
 extern "C" void Model_Unload(Model *p0)

@@ -1,9 +1,11 @@
-#include "game/funcs.h"
+#include "game/mem_funcs.h"
+#include "game/poem_funcs.h"
+
 struct T;
 extern "C" T *g_PoemCurrent;
 extern "C" void Poem_Ctor(T *, int);
 
-extern "C" void Poem_Start(int a)
+void Poem_Start(int a)
 {
     if (!g_PoemCurrent && a >= 0 && a < 9) {
         T *r = 0;

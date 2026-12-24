@@ -1,8 +1,8 @@
 #include "game/game_camera.h"
+#include "game/camera_funcs.h"
+#include "game/game_camera_funcs.h"
 
-extern "C" void Camera_SetFar(void *);
-
-extern "C" void GameCamera_SetFar(GameCamera *camera, float arg1)
+void GameCamera_SetFar(GameCamera *camera, float arg1)
 {
-    Camera_SetFar(((char *)&camera->camera));
+    Camera_SetFar(&camera->camera, arg1);
 }

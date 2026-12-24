@@ -1,11 +1,9 @@
 #include "game/vec_copy.h"
 #include "game/vec.h"
 #include "game/actor_funcs.h"
-extern "C" void Vfpu_Vec3Sub(Vec3Copy *, const Vec3W *, const Vec3W *);
-extern "C" void Vfpu_Vec3Normalize(Vec3Copy *, const Vec3W *);
-extern "C" float sceVfpuScalarAtan2(float, float);
+#include "game/libc_funcs.h"
+#include "game/vfpu_funcs.h"
 extern "C" float Angle_AbsDiffRad(float, float);
-extern "C" double fabs(double);
 
 inline void Sub(Vec3W &o, const Vec3W &a, const Vec3W &b)
 {

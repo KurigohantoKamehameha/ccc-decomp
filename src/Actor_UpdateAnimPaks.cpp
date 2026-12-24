@@ -1,6 +1,5 @@
 #include "game/actor_funcs.h"
-
-extern "C" void CharaAnimPaks_UpdateStub(CharaAnimPaks *);
+#include "game/chara_anim_paks_funcs.h"
 
 void Actor_UpdateAnimPaks(Actor *actor)
 {

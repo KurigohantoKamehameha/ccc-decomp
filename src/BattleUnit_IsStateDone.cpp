@@ -1,7 +1,9 @@
 #include "game/battle_unit.h"
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/model_funcs.h"
 
 extern "C" {
-
 struct Anim {
     char p[0x84];
     int length;
@@ -25,15 +27,10 @@ struct Camera {
 extern Camera *g_Camera;
 int CharaId_HasAdvanceCam(int);
 int CharaId_HasReturnCam(int);
-int Model_IsMotionDone(void *);
-int BattleUnit_IsMoveDone(BattleUnit *);
-void BattleUnit_SetState(BattleUnit *, int, int);
-int Battle_TestFlags(int);
-void BattleUnit_PlayMotion(BattleUnit *, int, int);
 
 inline int Busy1(char *a)
 {
-    return Model_IsMotionDone(a + 0x3F0);
+    return Model_IsMotionDone((Model *)(a + 0x3F0));
 }
 
 inline int Busy(BattleUnit *u)
@@ -61,7 +58,7 @@ int BattleUnit_IsStateDone(BattleUnit *unit)
         } else if (BattleUnit_IsMoveDone(unit))
             r = 0;
         if (r) {
-            BattleUnit_SetState(unit, 3, 0);
+            BattleUnit_SetState((BattleUnitView *)unit, 3, 0);
             r = 0;
         }
         break;

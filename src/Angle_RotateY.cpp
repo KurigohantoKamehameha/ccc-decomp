@@ -1,9 +1,8 @@
 #include "game/vec.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 float Angle_ToRad(void);
-float cosf(float);
-float sinf(float);
 
 void Angle_RotateY(Vec3 *out, Vec3 *in)
 {

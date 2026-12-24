@@ -1,7 +1,7 @@
-extern "C" void GalleryTexList_Clear(void *, int, int, int);
+#include "game/gallery_tex_list_funcs.h"
 
-extern "C" void *GalleryTexList_Ctor(void *list, int b, int c, int d)
+void *GalleryTexList_Ctor(void *list, int b, int c, int d)
 {
-    GalleryTexList_Clear(list, b, c, d);
+    GalleryTexList_Clear((GalleryTexList *)list);
     return list;
 }

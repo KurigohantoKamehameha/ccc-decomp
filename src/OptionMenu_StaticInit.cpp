@@ -1,5 +1,6 @@
-extern "C" {
+#include "game/option_menu_funcs.h"
 
+extern "C" {
 extern int g_OptionMenuText;
 
 void OptionMenu_StaticInit(void)

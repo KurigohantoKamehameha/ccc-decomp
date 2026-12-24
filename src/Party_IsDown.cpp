@@ -1,8 +1,8 @@
 #include "game/actor_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/party_funcs.h"
 
 extern "C" {
-int Chara_GetHp(Actor *);
-
 inline int Dead(Actor *a)
 {
     return a->flags & ACTOR_DEFEATED;

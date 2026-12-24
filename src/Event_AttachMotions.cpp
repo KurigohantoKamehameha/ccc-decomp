@@ -1,9 +1,8 @@
 #include "game/event.h"
-struct Actor;
+#include "game/event_funcs.h"
+#include "game/event_res_funcs.h"
 
-extern "C" void EventRes_AttachMotions(void *);
-
-extern "C" void Event_AttachMotions(Event *s, Actor *actor)
+void Event_AttachMotions(Event *s, Actor *actor)
 {
-    EventRes_AttachMotions(s->res);
+    EventRes_AttachMotions(s->res, actor);
 }

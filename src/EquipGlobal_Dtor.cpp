@@ -1,6 +1,7 @@
-#include "game/funcs.h"
+#include "game/equip_global_funcs.h"
+#include "game/mem_funcs.h"
 
-extern "C" void EquipGlobal_Dtor(void *p, int flag)
+void EquipGlobal_Dtor(void *p, int flag)
 {
     if (p && (flag & 1))
         Mem_Free(p);

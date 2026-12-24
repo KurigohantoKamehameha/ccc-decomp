@@ -1,8 +1,7 @@
 #include "game/unit_events.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" void BattleUnit_ShowDamageNumber(BattleUnit *, int, int, int, int);
-
-extern "C" int BattleUnit_RunDamageNumberEvents(BattleUnit *unit)
+int BattleUnit_RunDamageNumberEvents(BattleUnit *unit)
 {
     if (unit->events1214.size()) {
         List<UnitEvent1214>::iterator it;

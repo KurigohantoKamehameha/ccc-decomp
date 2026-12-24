@@ -2,10 +2,10 @@
 #include "game/protos.h"
 #include "game/bone_model.h"
 #include "game/actor_funcs.h"
+#include "game/effect_funcs.h"
 
 extern "C" {
 extern void sceVfpuMatrix4Rot(Mat4 *, Mat4 *, Vec4 *);
-extern void Effect_SetMatrix(BoneModel *, Mat4 *);
 
 int EffectBone_FollowActor(BoneModel *model)
 {
@@ -40,7 +40,7 @@ int EffectBone_FollowActor(BoneModel *model)
         }
 
         transform.parts.position = position;
-        Effect_SetMatrix(model, &transform.matrix);
+        Effect_SetMatrix((Effect *)model, &transform.matrix);
     }
     return result;
 }

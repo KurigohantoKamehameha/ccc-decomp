@@ -1,6 +1,7 @@
 #include "game/movie_ring.h"
+#include "game/movie_ring_funcs.h"
 
-extern "C" int MovieRing_SetState(MovieRing *movieRing, int p1)
+int MovieRing_SetState(MovieRing *movieRing, int p1)
 {
     movieRing->state = p1;
     return 0;

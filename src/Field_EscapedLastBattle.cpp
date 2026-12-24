@@ -1,10 +1,9 @@
 #include "game/field_scene.h"
+#include "game/field_funcs.h"
 
-extern "C" FieldScene *Field_Get(void);
-
-extern "C" int Field_EscapedLastBattle(void)
+int Field_EscapedLastBattle(void)
 {
-    FieldScene *scene = Field_Get();
+    FieldScene *scene = (FieldScene *)Field_Get();
     if (scene) {
         BattleParam *param = &scene->battle;
         return param->outcome == 2;

@@ -1,9 +1,10 @@
 #include "game/field_obj_list.h"
 #include "game/field_obj.h"
+#include "game/field_obj_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 extern char *g_FieldObjLists[4];
-int strcmp(const char *, const char *);
 
 FieldObj *FieldObj_FindByName(const char *name, int id)
 {

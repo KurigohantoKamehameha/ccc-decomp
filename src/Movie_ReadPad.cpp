@@ -1,4 +1,5 @@
 #include "game/movie_playback.h"
+#include "game/movie_funcs.h"
 
 extern "C" {
 typedef struct SceCtrlData {

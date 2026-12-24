@@ -1,8 +1,13 @@
 #include "game/named_id.h"
 #include "game/bg_field.h"
 #include "game/field_file.h"
+#include "game/bg_field_funcs.h"
+#include "game/field_funcs.h"
+#include "game/file_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/sound_funcs.h"
 extern "C" {
-
 struct Pak {
     int count;
     int f04;
@@ -45,14 +50,6 @@ extern const char D_08A202AC[];
 extern const char D_08A202D0[];
 extern const char D_08A202E0[];
 
-BgField *BgField_Get(void);
-void *memset(void *, int, unsigned int);
-int sprintf(char *, const char *, ...);
-void *File_Load(const char *, int, int, int, int, int);
-void *Mem_New(unsigned int);
-void *Mem_NewArray(unsigned int);
-int strcmp(const char *, const char *);
-void Sound_LoadBank(void *, int);
 void EffectSystem_AddPack(void *, int, int);
 }
 
@@ -68,7 +65,7 @@ inline void *operator new[](unsigned int n)
 
 inline void Snd::Load(int k)
 {
-    Sound_LoadBank(g_Sound, k);
+    Sound_LoadBank((Sound *)g_Sound, k);
     id = k;
 }
 
@@ -89,9 +86,9 @@ inline int FindBank(const char *name)
     return id;
 }
 
-extern "C" void Field_LoadResident(void)
+void Field_LoadResident(void)
 {
-    BgField *f = BgField_Get();
+    BgField *f = (BgField *)BgField_Get();
     if (!f)
         return;
     char path[0x100];

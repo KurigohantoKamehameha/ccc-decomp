@@ -1,8 +1,7 @@
 #include "game/model.h"
-struct Motion;
+#include "game/model_funcs.h"
 
 extern "C" {
-
 void Model_AddMotion(Model *s, Motion *motion)
 {
     if (motion) {

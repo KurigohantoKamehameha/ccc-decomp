@@ -3,19 +3,15 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/actor_funcs.h"
+#include "game/motion_set_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 extern char D_089BD708[];
 extern char D_089BD710[];
 extern char D_089BD718[];
 extern char D_089BD720[];
-char *strstr(const char *, const char *);
-int strcmp(const char *, const char *);
-unsigned int strlen(const char *);
-void *memcpy(void *, const void *, unsigned int);
-int sprintf(char *, const char *, ...);
 void CharaData_GetMotionPak(void *, int, int *, const char *, int, int);
-void MotionSet_SetPak(void *, int, int);
 
 int EventRes_AddMotion(EventRes *eventRes, const char *name, int arg)
 {

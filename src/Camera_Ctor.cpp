@@ -1,9 +1,8 @@
-#include "game/funcs.h"
 #include "game/camera.h"
+#include "game/camera_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
-void *memset(void *, int, unsigned int);
-
 Camera *Camera_Ctor(Camera *c)
 {
     c->dirty = 0;

@@ -1,6 +1,7 @@
 #include "game/day_end.h"
+#include "game/day_end_funcs.h"
 
-extern "C" void DayEnd_SetDone(DayEnd *dayEnd)
+void DayEnd_SetDone(DayEnd *dayEnd)
 {
     dayEnd->finished = 1;
 }

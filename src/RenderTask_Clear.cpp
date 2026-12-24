@@ -1,5 +1,5 @@
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/render_task_funcs.h"
+#include "game/vfpu_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {

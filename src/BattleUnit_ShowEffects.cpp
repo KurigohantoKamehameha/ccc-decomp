@@ -1,6 +1,8 @@
 #include "game/battle_events.h"
+#include "game/battle_unit_funcs.h"
+#include "game/effect_system_funcs.h"
 
-extern "C" void BattleUnit_ShowEffects(EventState *state, int mask, int on)
+void BattleUnit_ShowEffects(EventState *state, int mask, int on)
 {
     if (state->events.size()) {
         List<BattleEvent>::iterator it = state->events.begin();

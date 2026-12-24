@@ -1,8 +1,9 @@
-extern "C" void *g_Osioki;
-extern "C" void Osioki_DeleteEffect(void *);
+#include "game/osioki_funcs.h"
 
-extern "C" void Osioki_EndEffect(void)
+extern "C" void *g_Osioki;
+
+void Osioki_EndEffect(void)
 {
     if (g_Osioki)
-        Osioki_DeleteEffect(g_Osioki);
+        Osioki_DeleteEffect((Osioki *)g_Osioki);
 }

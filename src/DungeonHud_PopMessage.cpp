@@ -1,8 +1,8 @@
 #include "game/dungeon_hud.h"
+#include "game/dungeon_hud_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
-char *strcpy(char *, const char *);
-
 int DungeonHud_PopMessage(DungeonHud *dungeonHud)
 {
     int k;

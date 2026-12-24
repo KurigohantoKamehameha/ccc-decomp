@@ -1,7 +1,8 @@
+#include "game/random_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-float Random_FloatHalf();
 
 void *Random_VecHalf(void *arg0)
 {

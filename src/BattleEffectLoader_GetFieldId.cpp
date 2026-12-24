@@ -1,6 +1,6 @@
-extern "C" {
-unsigned int BattleEffectLoader_FindHouguFieldId(unsigned int param_1, int param_2);
+#include "game/battle_effect_loader_funcs.h"
 
+extern "C" {
 unsigned int BattleEffectLoader_GetFieldId(int unused)
 {
     unsigned int uVar1;

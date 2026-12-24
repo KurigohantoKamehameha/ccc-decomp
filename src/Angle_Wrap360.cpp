@@ -1,6 +1,7 @@
-extern "C" double fmod(double, double);
+#include "game/angle_funcs.h"
+#include "game/libc_funcs.h"
 
-extern "C" float Angle_Wrap360(float a0)
+float Angle_Wrap360(float a0)
 {
     if (a0 >= 0.0f && a0 < 360.0f) {
         return a0;

@@ -1,9 +1,9 @@
-#include "game/funcs.h"
 #include "game/dungeon_next.h"
+#include "game/dungeon_next_funcs.h"
+#include "game/mem_funcs.h"
 extern "C" struct DungeonNext *g_DungeonNext;
-extern "C" void DungeonNext_Ctor(struct DungeonNext *);
 
-extern "C" bool DungeonNext_Create(void)
+bool DungeonNext_Create(void)
 {
     if (!g_DungeonNext) {
         struct DungeonNext *r = 0;

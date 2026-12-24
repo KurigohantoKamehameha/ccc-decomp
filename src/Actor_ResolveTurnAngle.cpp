@@ -1,11 +1,10 @@
 #include "game/save.h"
 #include "game/actor_funcs.h"
 #include "game/design_parts.h"
+#include "game/bg_field_funcs.h"
+#include "game/design_data_funcs.h"
 
 extern "C" {
-void *BgField_GetDesign(void);
-DesignMarker *DesignData_FindStartMarker(void *, int);
-
 inline int GetStartMarkerId(Actor *actor)
 {
     int id = 0;
@@ -39,7 +38,7 @@ float Actor_ResolveTurnAngle(Actor *actor, int mode, float angle)
         break;
     case 4:
         if (actor->flags & ACTOR_IS_MASTER) {
-            DesignMarker *marker = DesignData_FindStartMarker(BgField_GetDesign(), GetStartMarkerId(actor));
+            DesignMarker *marker = DesignData_FindStartMarker((DesignData *)BgField_GetDesign(), GetStartMarkerId(actor));
             if (marker)
                 angle += marker->rotation.y;
         } else {

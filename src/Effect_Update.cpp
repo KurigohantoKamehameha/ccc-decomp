@@ -1,15 +1,11 @@
 #include "game/effect.h"
 #include "game/effect_track.h"
+#include "game/effect_context_funcs.h"
+#include "game/effect_funcs.h"
+#include "game/effect_track_pool_funcs.h"
 
 extern "C" {
-void Effect_UpdateFlags(Effect *);
-void Effect_UpdateMatrix(Effect *);
-void EffectContext_UpdateFrustum(void);
-void EffectContext_BeginUpdate(Effect *);
-struct EffectTrack *EffectTrackPool_Get(short);
 int EffectTrack_Update(struct EffectTrack *, unsigned int, int, float);
-void Effect_FreeTracks(Effect *);
-void Effect_Delete(Effect *);
 
 void Effect_Update(Effect *o, float dt)
 {
@@ -29,7 +25,7 @@ void Effect_Update(Effect *o, float dt)
         EffectContext_UpdateFrustum();
         EffectContext_BeginUpdate(o);
         for (i = 0; i < 0x20; i++) {
-            struct EffectTrack *c = EffectTrackPool_Get(o->trackIds[i]);
+            struct EffectTrack *c = (EffectTrack *)EffectTrackPool_Get(o->trackIds[i]);
             if (c) {
                 if (o->flags & 0x200) {
                     c->flags |= 4;

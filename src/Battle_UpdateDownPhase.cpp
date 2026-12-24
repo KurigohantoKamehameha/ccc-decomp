@@ -1,10 +1,9 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
 
 extern "C" {
-extern int BattleUnit_IsDead(BattleUnit *unit);
-extern int BattleUnit_IsActionDone(BattleUnit *unit);
-
 int Battle_UpdateDownPhase(Battle *battle)
 {
     int result = 0;

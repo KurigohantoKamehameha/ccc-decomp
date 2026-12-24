@@ -1,4 +1,7 @@
 #include "game/vec.h"
+#include "game/effect_screen_funcs.h"
+#include "game/psp_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 typedef struct Vtx {
@@ -14,25 +17,6 @@ typedef struct Arg {
     float amount;
 } Arg;
 
-void Vfpu_Mat4Identity(Mat44A *);
-void sceVfpuOrthoMatrix(Mat44A *, float, float, float, float, float, float);
-void sceGuSetMatrix(int, Mat44A *);
-void Vfpu_Mat4LookAt(Mat44A *, Vec3WA *, Vec3WA *, Vec3WA *);
-void sceGuEnable(int);
-void sceGuTexOffset(float, float);
-void *sceGuGetMemory(int);
-void sceGuDrawArray(int, int, int, const void *, const void *);
-int sceGuGetAllStatus(void);
-void sceGuDisable(int);
-void sceGuTexFunc(int, int);
-void sceGuTexFilter(int, int);
-void sceGuTexMode(int, int, int, int);
-void sceGuScissor(int, int, int, int);
-void sceGuDepthMask(int);
-int EffectScreen_UseShownBuffer(void);
-void sceGuSetAllStatus(int);
-void sceGuTexScale(float, float);
-
 static inline void Set(Vec3WA *v, float x, float y, float z)
 {
     v->x = x;
@@ -41,7 +25,6 @@ static inline void Set(Vec3WA *v, float x, float y, float z)
     v->w = 0;
 }
 
-void sceGuTexWrap(int, int);
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
@@ -69,7 +52,7 @@ void EffectScreen_DrawKind9(void *s)
 {
     Mat44A proj, view, world;
     Vec3WA at, eye, up;
-    int st = sceGuGetAllStatus();
+    int st = (int)sceGuGetAllStatus();
     int n, ny, r, g, b, a;
     float w, h, sp, wx, zoom, wy, hx, hy, zx, zy, t, u, tv, x, y;
     Vtx *v, *q;
@@ -157,8 +140,8 @@ void EffectScreen_DrawKind9(void *s)
     sceGuTexWrap(1, 1);
     sceGuEnable(4);
     sceGuEnable(9);
-    sceGuDrawArray(5, 0x19F, n, 0, v);
-    sceGuSetAllStatus(st);
+    sceGuDrawArray(5, (void *)0x19F, n, 0, v);
+    sceGuSetAllStatus((void *)st);
     sceGuTexScale(1.0f, 1.0f);
     sceGuTexFunc(0, 1);
     sceGuTexFilter(0, 0);

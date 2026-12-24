@@ -1,8 +1,8 @@
 #include "game/chara_pack_entry.h"
+#include "game/chara_pack_entry_funcs.h"
+#include "game/mem_funcs.h"
 
-extern "C" int Mem_Free(CharaPackInfo *, int);
-
-extern "C" void CharaPackEntry_Dtor(CharaPackInfo *info, int p1)
+void CharaPackEntry_Dtor(CharaPackInfo *info, int p1)
 {
     if (info == 0) {
         return;
@@ -13,5 +13,5 @@ extern "C" void CharaPackEntry_Dtor(CharaPackInfo *info, int p1)
     if ((p1 & 1) == 0) {
         return;
     }
-    Mem_Free(info, (p1 & 1));
+    Mem_Free(info);
 }

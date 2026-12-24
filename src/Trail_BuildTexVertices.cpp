@@ -1,7 +1,6 @@
 #include "game/color.h"
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/trail.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 struct ArrItem {
@@ -20,8 +19,6 @@ struct Vtx {
     char pad[3];
 };
 
-void sceVfpuMemcpy(void *, void *, int);
-
 int Trail_BuildTexVertices(Trail *s, Vtx *out, Rgba *col)
 {
     float inv8 = 1.0f / s->length;
@@ -38,7 +35,7 @@ int Trail_BuildTexVertices(Trail *s, Vtx *out, Rgba *col)
         if (((struct ArrItem *)s->segments)[i].active) {
             unsigned char a;
             float u;
-            sceVfpuMemcpy(out[total].p, ((struct ArrItem *)s->segments)[i].position, 0xC);
+            sceVfpuMemcpy((unsigned int *)out[total].p, (const unsigned int *)(((struct ArrItem *)s->segments)[i].position), 0xC);
             Vfpu_Vec3Sub(out[total + 1].p, ((struct ArrItem *)s->segments)[i].position,
                 ((struct ArrItem *)s->segments)[i].offset);
             a = (unsigned char)(int)((float)col->a * (1.0f - ((struct ArrItem *)s->segments)[i].age * inv18));

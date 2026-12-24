@@ -1,5 +1,5 @@
 #include "game/funcs.h"
-struct GameOverScene;
+#include "game/game_over_scene_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {

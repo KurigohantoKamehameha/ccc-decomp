@@ -1,6 +1,10 @@
 #include "game/layout_res.h"
 #include "game/script.h"
 #include "game/render_task.h"
+#include "game/layout_res_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/script_funcs.h"
 
 extern "C" struct {
     char pad0[0x8C];
@@ -8,11 +12,8 @@ extern "C" struct {
 } g_ScriptContext;
 
 extern "C" void *__vec_new(void *, int, int, void *);
-extern "C" void *Mem_NewArray(int);
-extern "C" void *memset(void *, int, int);
-extern "C" void *memcpy(void *, const void *, int);
 
-extern "C" int LayoutRes_LoadScripts(void *file, LayoutResEntry *mgr, int a2, int n)
+int LayoutRes_LoadScripts(void *file, LayoutResEntry *mgr, int a2, int n)
 {
     Script *s;
     void *buf;

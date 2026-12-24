@@ -1,12 +1,13 @@
-#include "game/funcs.h"
 #include "game/actor_effects.h"
-extern "C" int Chara_GetKind(AttackOwner *);
-extern "C" void *Heap3_NewTagged(unsigned int, int);
-extern "C" void EnemyAtk_Get(void *, void *);
+#include "game/chara_funcs.h"
+#include "game/enemy_atk_funcs.h"
+#include "game/heap3_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/servant_atk_funcs.h"
 
-extern "C" void Chara_LoadAtk(AttackOwner *actor)
+void Chara_LoadAtk(AttackOwner *actor)
 {
-    switch (Chara_GetKind(actor)) {
+    switch (Chara_GetKind((Actor *)actor)) {
     case 1:
         if (actor->special) {
             actor->attack = Heap3_NewTagged(58, 1);
@@ -21,7 +22,7 @@ extern "C" void Chara_LoadAtk(AttackOwner *actor)
         } else {
             actor->attack = Mem_New(54);
         }
-        EnemyAtk_Get(actor->attack, actor->identity);
+        EnemyAtk_Get((unsigned int *)actor->attack, (int)actor->identity);
         break;
     default:
         actor->attack = 0;

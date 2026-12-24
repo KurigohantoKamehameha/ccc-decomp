@@ -1,6 +1,8 @@
+#include "game/frame_funcs.h"
+
 extern "C" unsigned char g_EffectsBeforeUi;
 
-extern "C" void Frame_SetEffectsBeforeUi(unsigned char x)
+void Frame_SetEffectsBeforeUi(unsigned char x)
 {
     g_EffectsBeforeUi = x;
 }

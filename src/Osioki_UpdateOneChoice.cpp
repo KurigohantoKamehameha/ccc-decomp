@@ -1,4 +1,6 @@
 #include "game/layout_funcs.h"
+#include "game/menu_input_funcs.h"
+#include "game/osioki_funcs.h"
 
 extern "C" {
 typedef struct Selection
@@ -30,13 +32,6 @@ typedef struct Screen
 
 extern unsigned int g_LayoutHidden;
 extern int g_OsiokiChoice;
-extern int Layout_IsMotionStop(Layout *);
-extern void Layout_TryPlayMotion(Layout *, int, unsigned char, unsigned char);
-extern void Osioki_SetPhase(Property *, int);
-extern void Osioki_SetParam(Property *, const Selection *);
-extern int MenuInput_IsCirclePressed(int);
-extern void Osioki_PlayEffect(void *);
-extern void Osioki_ToggleLayoutFlags(Screen *, int);
 
 void Osioki_UpdateOneChoice(Screen *screen)
 {
@@ -59,7 +54,7 @@ void Osioki_UpdateOneChoice(Screen *screen)
         }
         Layout_TryPlayMotion(front, 0, 0, 0);
         Layout_TryPlayMotion(&screen->overlay, 10, 0, 0);
-        Osioki_SetPhase(&screen->property, 1);
+        Osioki_SetPhase((ScreenState *)&screen->property, 1);
         break;
     }
     case 1: {
@@ -68,8 +63,8 @@ void Osioki_UpdateOneChoice(Screen *screen)
         }
         Layout_PlayMotion(&screen->front, 4, 0, 0);
         g_OsiokiChoice = 0;
-        Osioki_SetPhase(&screen->property, 2);
-        Osioki_PlayEffect(screen->firstObject);
+        Osioki_SetPhase((ScreenState *)&screen->property, 2);
+        Osioki_PlayEffect((int)screen->firstObject);
         break;
     }
     case 2: {
@@ -81,14 +76,14 @@ void Osioki_UpdateOneChoice(Screen *screen)
             break;
         }
         Layout_SetFlags(front, g_LayoutHidden);
-        Osioki_ToggleLayoutFlags(screen, 0);
+        Osioki_ToggleLayoutFlags((Osioki *)screen, 0);
         local.selection.first = screen->property.current.first;
         local.selection.second = screen->property.current.second;
         local.selection.kind = screen->property.current.kind;
         local.selection.enabled = 1;
         Property *property = &screen->property;
-        Osioki_SetParam(property, &local.selection);
-        Osioki_SetPhase(property, 3);
+        Osioki_SetParam((OsiokiProperty *)property, (const OsiokiValue *)&local.selection);
+        Osioki_SetPhase((ScreenState *)property, 3);
         break;
     }
     }

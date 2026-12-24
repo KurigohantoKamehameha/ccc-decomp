@@ -1,4 +1,5 @@
-struct Font;
+#include "game/glyph_map_funcs.h"
+
 struct E {
     short id;
     short a, b;
@@ -9,11 +10,9 @@ struct T {
     E e[1];
 };
 
-extern "C" T *GlyphMap_GetTable(void *);
-
-extern "C" int GlyphMap_FindIndex(Font *a, short id)
+int GlyphMap_FindIndex(Font *a, short id)
 {
-    T *t = GlyphMap_GetTable(a);
+    T *t = (T *)GlyphMap_GetTable((GlyphMap *)a);
     if (t) {
         int n = t->n;
         E *e = t->e;

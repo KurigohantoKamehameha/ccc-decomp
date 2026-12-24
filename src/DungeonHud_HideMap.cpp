@@ -1,4 +1,5 @@
 #include "game/dungeon_hud.h"
+#include "game/dungeon_hud_funcs.h"
 
 struct S2;
 struct S3;
@@ -21,7 +22,7 @@ struct S4 {
 
 extern "C" DungeonHud *g_DungeonHud;
 
-extern "C" void DungeonHud_HideMap(void)
+void DungeonHud_HideMap(void)
 {
     if (g_DungeonHud == 0) {
         return;

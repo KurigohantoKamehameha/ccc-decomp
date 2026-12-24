@@ -1,9 +1,8 @@
 #include "game/name_entry.h"
+#include "game/name_entry_funcs.h"
+#include "game/se_funcs.h"
 
 extern "C" {
-extern void Se_Play(int);
-extern void NameEntry_SetParam(void *, NameEntryParams *);
-
 void NameEntry_WriteGivenNameChar(NameEntry *screen, const char *ch)
 {
     NameEntryParams r;
@@ -29,7 +28,7 @@ void NameEntry_WriteGivenNameChar(NameEntry *screen, const char *ch)
         NameEntryParams *fullPtr = &full;
         full.givenName[offset] = lead;
         full.givenName[offset + 1] = trail;
-        NameEntry_SetParam(((char *)&screen->state), fullPtr);
+        NameEntry_SetParam(((char *)&screen->state), (NameRequest *)fullPtr);
         return;
     }
     r.index = screen->params.index;
@@ -45,6 +44,6 @@ void NameEntry_WriteGivenNameChar(NameEntry *screen, const char *ch)
     r.givenName[2 * screen->givenCursor] = lead;
     r.givenName[2 * screen->givenCursor + 1] = trail;
     screen->givenCursor = next;
-    NameEntry_SetParam(((char *)&screen->state), &r);
+    NameEntry_SetParam(((char *)&screen->state), (NameRequest *)&r);
 }
 }

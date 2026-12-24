@@ -1,5 +1,6 @@
-extern "C" {
+#include "game/battle_funcs.h"
 
+extern "C" {
 int Battle_IsThirdInChain(int arg0, int arg1)
 {
     int new_var;

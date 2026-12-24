@@ -1,6 +1,7 @@
 #include "game/enemy_flag.h"
+#include "game/minimap_flags_funcs.h"
 
-extern "C" void MinimapFlags_Clear(EnemyFlag *enemyFlag)
+void MinimapFlags_Clear(EnemyFlag *enemyFlag)
 {
     for (int i = 0; i < 16; i++, enemyFlag++) {
         enemyFlag->id = -1;

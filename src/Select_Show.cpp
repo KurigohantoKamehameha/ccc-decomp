@@ -1,12 +1,11 @@
 #include "game/select.h"
+#include "game/field_funcs.h"
+#include "game/field_ui_funcs.h"
+#include "game/select_funcs.h"
+#include "game/task_funcs.h"
 
 extern "C" {
 extern void *D_08A29524;
-extern void FieldUi_Disable(int);
-extern void Field_RunScript(int);
-extern void Task_SetEnabled(void *, unsigned char);
-extern void *Select_GetCurrentArea(void *);
-extern void Select_PositionCursor(void *, int);
 
 int Select_Show(void)
 {
@@ -14,12 +13,12 @@ int Select_Show(void)
         return 0;
     FieldUi_Disable(0);
     Field_RunScript(2);
-    Task_SetEnabled(D_08A29524, 1);
+    Task_SetEnabled((Bpt *)D_08A29524, 1);
     ((Select *)D_08A29524)->step = 0;
-    ((Select *)D_08A29524)->targetRow = (int)Select_GetCurrentArea(D_08A29524);
+    ((Select *)D_08A29524)->targetRow = (int)Select_GetCurrentArea((Select *)D_08A29524);
     ((Select *)D_08A29524)->row = 0;
     ((Select *)D_08A29524)->previousRow = 0;
-    Select_PositionCursor(D_08A29524, 0);
+    Select_PositionCursor((Select *)D_08A29524, 0);
     return 1;
 }
 }

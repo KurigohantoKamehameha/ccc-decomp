@@ -1,9 +1,8 @@
 #include "game/vec.h"
+#include "game/angle_funcs.h"
+#include "game/look_at_funcs.h"
 
 extern "C" {
-extern float Angle_GetPitch(float, float, float);
-extern float Angle_FromXZ(float, float, float);
-
 void LookAt_GetAngle(int mode, const Vec3 *a, const Vec3 *b, const void *unused, float *out)
 {
     switch (mode) {

@@ -1,6 +1,18 @@
 #include "game/battle.h"
 #include "game/layout.h"
 #include "game/battle_hud.h"
+#include "game/battle_funcs.h"
+#include "game/battle_hud_funcs.h"
+#include "game/battle_menu_funcs.h"
+#include "game/chara_assets_funcs.h"
+#include "game/file_buf_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/menu_indicator_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/scroll_bar_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" {
 typedef struct L {
@@ -9,23 +21,12 @@ typedef struct L {
 
 extern int g_ResultSe;
 extern void *g_Sound;
-void MenuIndicator_Release(void *);
-void ScrollBar_Release(void *);
-void BattleHud_SetHelpText(BattleHud *, int, int);
-void Layout_Release(Layout *);
-void FileBuf_Release(void *);
-void TexBank_Free(int);
-void ResTable_Remove(int);
-void LayoutRes_Unload(int);
-void BattleHud_ReleaseVs(BattleHud *);
-void Sound_ReleaseSe(void *, int, int);
-void CharaAssets_Free(void);
 
 void BattleMenu_Unload(BattleHud *hud)
 {
     int i;
     Battle *b;
-    MenuIndicator_Release(((char *)&hud->indicator));
+    MenuIndicator_Release(&hud->indicator);
     ScrollBar_Release(hud->scrollBar);
     BattleHud_SetHelpText(hud, 0, 0);
     Layout_Release((Layout *)((L *)&(*(L *)&hud->helpLayout)));
@@ -40,7 +41,7 @@ void BattleMenu_Unload(BattleHud *hud)
     Layout_Release((Layout *)((L *)&(*(L *)&hud->evenLayout)));
     Layout_Release((Layout *)((L *)&(*(L *)&hud->turnLimitLayout)));
     Layout_Release((Layout *)((L *)&(*(L *)&hud->l3C0)));
-    FileBuf_Release(hud->text);
+    FileBuf_Release((FileBuffer *)hud->text);
     b = Battle_Get();
     if (b && b->turnLimit > 0)
         TexBank_Free(0x1F6);
@@ -63,7 +64,7 @@ void BattleMenu_Unload(BattleHud *hud)
         LayoutRes_Unload(0x7D8);
     BattleHud_ReleaseVs(hud);
     if (g_ResultSe != -1)
-        Sound_ReleaseSe(g_Sound, g_ResultSe, 0);
+        Sound_ReleaseSe((int)g_Sound, g_ResultSe, 0);
     CharaAssets_Free();
 }
 }

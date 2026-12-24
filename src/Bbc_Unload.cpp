@@ -1,12 +1,15 @@
-#include "game/funcs.h"
 #include "game/advice.h"
+#include "game/bbc_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/tex_bank_funcs.h"
 extern "C" char Advice_ReleasePack_method[];
-extern "C" int ResTable_Remove(int);
 extern "C" int Advice_SetState(void *, void *, int);
 
-extern "C" int Bbc_Unload(Advice *advice)
+int Bbc_Unload(Advice *advice)
 {
-    Layout_Release((void *)(((char *)&advice->layout)));
+    Layout_Release((Layout *)(void *)(((char *)&advice->layout)));
     TexBank_Free(0x194);
     ResTable_Remove(0x444);
     LayoutRes_Unload(0x444);

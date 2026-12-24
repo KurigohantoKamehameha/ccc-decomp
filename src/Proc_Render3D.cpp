@@ -2,6 +2,14 @@
 #include "game/actor_funcs.h"
 #include "game/save.h"
 #include "game/game_flags.h"
+#include "game/bg_field_funcs.h"
+#include "game/field_obj_funcs.h"
+#include "game/chara_res_funcs.h"
+#include "game/render_queue_funcs.h"
+#include "game/proc_funcs.h"
+#include "game/field_status_funcs.h"
+#include "game/event_funcs.h"
+#include "game/chara_funcs.h"
 
 struct ActorClass {
     char pad[0x1C04];
@@ -22,23 +30,7 @@ struct Ge {
 extern "C" {
 extern Actor g_ActorMgr[4];
 extern Ge *g_RenderQueue;
-int CharaRes_AllReady(void);
-int BgField_GetShadowCollision(void);
-void RenderQueue_Select(int);
-int FieldStatus_GetFlags(void);
-int Event_IsActive(void);
-int Chara_GetHp(Actor *);
-int Chara_GetMaxHp(Actor *);
-int Chara_GetMp(Actor *);
-int Chara_GetMaxMp(Actor *);
-int Chara_GetLevel(Actor *);
 void DungeonHud_DrawNumberAt(Vec4 *, float, int, int, int, int, int, int);
-void BgField_RunAnimatedPass(void);
-void FieldObj_DrawFirst(void);
-void FieldObj_DrawNormal(void);
-void BgField_RunOpaquePass(void);
-void FieldObj_DrawLast(void);
-void BgField_RunFadedPass(void);
 }
 
 template <class T> inline void Callback(void (*fn)(T *), void *arg)
@@ -52,7 +44,7 @@ template <class T> inline void Callback(void (*fn)(T *), void *arg)
     g_RenderQueue->cur->op = 0;
 }
 
-extern "C" void Proc_Render3D(void)
+void Proc_Render3D(void)
 {
     int i;
     ActorLink *n;

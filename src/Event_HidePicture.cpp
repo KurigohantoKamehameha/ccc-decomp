@@ -1,4 +1,5 @@
 #include "game/event.h"
+#include "game/event_funcs.h"
 
 extern "C" {
 typedef struct Slot {

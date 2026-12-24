@@ -1,5 +1,7 @@
 #include "game/stl.h"
-struct Task;
+#include "game/mem_funcs.h"
+#include "game/task_funcs.h"
+#include "game/task_list_funcs.h"
 
 struct Reg {
     int magic;
@@ -18,9 +20,8 @@ struct Task {
 extern "C" void *Task_vtable;
 extern "C" int D_08A29A4C;
 extern "C" void Task_DeleteChildren(Task *);
-extern "C" void TaskList_Clear(List<int> *);
 
-extern "C" void Task_Dtor(Task *task, int flags)
+void Task_Dtor(Task *task, int flags)
 {
     if (task) {
         task->vt = &Task_vtable;
@@ -40,7 +41,7 @@ extern "C" void Task_Dtor(Task *task, int flags)
         D_08A29A4C--;
         task->magic = 0;
         if (&task->l) {
-            TaskList_Clear(&task->l);
+            TaskList_Clear((ListHead *)&task->l);
             if (task->l.head)
                 Mem_Free(task->l.head);
         }

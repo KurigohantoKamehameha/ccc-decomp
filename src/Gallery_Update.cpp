@@ -1,11 +1,9 @@
 #include "game/layout.h"
 #include "game/gallery_screen.h"
+#include "game/gallery_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
-extern void Gallery_CallState(void *, GalleryScreen *);
-extern void Layout_Update(Layout *);
-extern void Layout_SetPartOffsetNamed(Layout *, int, float *);
-extern void Gallery_Close(void);
 extern int g_GallerySelectPart;
 
 void Gallery_Update(GalleryScreen *screen)
@@ -24,7 +22,7 @@ void Gallery_Update(GalleryScreen *screen)
     position[0] = px;
     position[1] = py;
 
-    Layout_SetPartOffsetNamed(layout, g_GallerySelectPart, position);
+    Layout_SetPartOffsetNamed(layout, (const char *)g_GallerySelectPart, (const Vec2 *)position);
     if (data->variant == 1)
         Gallery_Close();
 }

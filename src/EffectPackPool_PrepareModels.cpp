@@ -1,4 +1,6 @@
 #include "game/effect_pack.h"
+#include "game/effect_pack_funcs.h"
+#include "game/effect_pack_pool_funcs.h"
 
 extern "C" {
 struct G {
@@ -6,7 +8,6 @@ struct G {
     int n;
 };
 extern struct G g_EffectPackPool;
-void EffectPack_PrepareModels(struct EffectPack *);
 
 void EffectPackPool_PrepareModels(int arg0, int arg1, int arg2, int arg3)
 {

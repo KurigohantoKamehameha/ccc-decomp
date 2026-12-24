@@ -1,4 +1,6 @@
-extern "C" int Area_GetPakKind(int a)
+#include "game/area_funcs.h"
+
+int Area_GetPakKind(int a)
 {
     switch (a) {
     case 1:

@@ -1,4 +1,5 @@
 #include "game/effect_track.h"
+#include "game/effect_track_pool_funcs.h"
 
 typedef struct Item {
     int f[19];

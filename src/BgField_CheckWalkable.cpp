@@ -3,6 +3,8 @@
 #include "game/bg_field.h"
 #include "game/field_model.h"
 #include "game/game_flags.h"
+#include "game/bg_field_funcs.h"
+#include "game/libc_funcs.h"
 
 typedef struct Prop {
     FieldModel *res;
@@ -31,11 +33,6 @@ extern "C" {
 #endif
 extern GameState g_GameState;
 extern char D_08A20174[1], D_08A20180[1];
-Prop *BgField_PartsBegin(BgField *);
-Prop *BgField_PartsEnd(BgField *);
-Door *BgField_AnimPartsBegin(BgField *);
-Door *BgField_AnimPartsEnd(BgField *);
-char *strstr(const char *, const char *);
 
 int BgField_CheckWalkable(BgField *self, Vec3 *pos, float radius)
 {
@@ -45,8 +42,8 @@ int BgField_CheckWalkable(BgField *self, Vec3 *pos, float radius)
     if (!self->map)
         return -1;
     {
-        Prop *p = BgField_PartsBegin(self);
-        Prop *end = BgField_PartsEnd(self);
+        Prop *p = (Prop *)BgField_PartsBegin(self);
+        Prop *end = (Prop *)BgField_PartsEnd(self);
         if (p != end) {
             radius *= 0.5f;
             do {
@@ -64,8 +61,8 @@ int BgField_CheckWalkable(BgField *self, Vec3 *pos, float radius)
         }
     }
     {
-        Door *d = BgField_AnimPartsBegin(self);
-        Door *end = BgField_AnimPartsEnd(self);
+        Door *d = (Door *)BgField_AnimPartsBegin(self);
+        Door *end = (Door *)BgField_AnimPartsEnd(self);
         maxZ = minZ = maxX = minX = 0.0f;
         for (; d != end; d++) {
             FieldModel *res = d->res;

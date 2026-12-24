@@ -1,3 +1,5 @@
+#include "game/task_funcs.h"
+
 extern "C" {
 typedef struct Pair {
     unsigned char a, b;

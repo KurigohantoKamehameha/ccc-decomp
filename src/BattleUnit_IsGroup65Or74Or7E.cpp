@@ -1,4 +1,5 @@
 #include "game/battle_unit.h"
+#include "game/battle_unit_funcs.h"
 
 extern "C" {
 int BattleUnit_IsGroup65Or74Or7E(BattleUnit *battleUnit)

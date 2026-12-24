@@ -1,8 +1,8 @@
 #include "game/sg.h"
+#include "game/sg_funcs.h"
 
 extern "C" {
 extern struct Sg *g_Sg;
-void Sg_SetParam(void *, SgParams *);
 
 void Sg_Start(void)
 {

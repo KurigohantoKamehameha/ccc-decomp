@@ -1,4 +1,5 @@
-struct Particle;
+#include "game/particle_funcs.h"
+
 struct S1;
 
 struct S1 {
@@ -15,7 +16,7 @@ struct S1 {
 extern "C" int sceVfpuMemset(S1 *, int, int);
 extern "C" int Vfpu_Mat4Identity(S1 *);
 
-extern "C" int Particle_Clear(Particle *particle)
+int Particle_Clear(Particle *particle)
 {
     S1 *p0 = (S1 *)particle;
     sceVfpuMemset(p0, 0, 0x250);

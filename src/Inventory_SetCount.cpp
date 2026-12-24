@@ -1,4 +1,5 @@
-#include "game/funcs.h"
+#include "game/inventory_funcs.h"
+#include "game/item_param_funcs.h"
 
 extern "C" {
 typedef struct GE {

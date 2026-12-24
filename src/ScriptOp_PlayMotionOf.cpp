@@ -1,11 +1,10 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/script.h"
 #include "game/actor_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/script_funcs.h"
+#include "game/script_op_funcs.h"
 
 extern "C" {
-int strlen(const char *s);
-
 void ScriptOp_PlayMotionOf(Script *s, int on, int keep, int two)
 {
     int *a;

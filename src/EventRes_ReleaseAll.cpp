@@ -6,7 +6,17 @@
 #include "game/task.h"
 #include "game/motion.h"
 #include "game/actor_funcs.h"
-extern "C" void File_Free(void *);
+#include "game/cam_bank_funcs.h"
+#include "game/chara_data_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/chara_pack_funcs.h"
+#include "game/effect_system_funcs.h"
+#include "game/event_res_funcs.h"
+#include "game/file_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/motion_pak_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 struct A {
     char p0[0x14];
@@ -23,19 +33,8 @@ struct A {
 extern "C" {
 extern GameCamera *g_Camera;
 extern int g_Sound;
-void CamBank_Delete(int);
-void Sound_FreeBank(int, int);
-void EffectSystem_RemovePack(void *);
-void File_Free(void *);
-void *CharaData_Find(int);
 void EventRes_AddMotionStart(EventRes *, int, int, int, bool);
 void Model_RemoveMotion(void *, Motion *);
-void MotionPak_Release(MotionPak *);
-void *memset(void *, int, unsigned);
-void TexBank_Free(int);
-void Chara_ReleaseResources(A *, int);
-void CharaData_Free(void *);
-void CharaPack_ReleaseByCharaId(int);
 }
 
 inline int Mid(A *a)
@@ -59,13 +58,13 @@ inline void Del2(Task *p)
         delete p;
 }
 
-extern "C" void EventRes_ReleaseAll(EventRes *eventRes, unsigned char ev)
+void EventRes_ReleaseAll(EventRes *eventRes, unsigned char ev)
 {
     if (eventRes->camBankCount > 0) {
         g_Camera->camAnim = 0;
         for (int i = 0; i < 10; i++) {
             if (eventRes->camBanks[i].handle) {
-                CamBank_Delete(eventRes->camBanks[i].handle);
+                CamBank_Delete((CamBank *)eventRes->camBanks[i].handle);
                 eventRes->camBanks[i].handle = 0;
             }
         }
@@ -74,7 +73,7 @@ extern "C" void EventRes_ReleaseAll(EventRes *eventRes, unsigned char ev)
     if (eventRes->soundBankCount > 0) {
         for (int i = 0; i < 20; i++) {
             if (eventRes->soundBanks[i].handle >= 0) {
-                Sound_FreeBank(g_Sound, eventRes->soundBanks[i].handle);
+                Sound_FreeBank((Sound *)g_Sound, eventRes->soundBanks[i].handle);
                 eventRes->soundBanks[i].handle = -1;
             }
         }
@@ -83,7 +82,7 @@ extern "C" void EventRes_ReleaseAll(EventRes *eventRes, unsigned char ev)
     if (eventRes->effectFileCount > 0) {
         for (int i = 0; i < 15; i++) {
             if (eventRes->effectFiles[i].data) {
-                EffectSystem_RemovePack(eventRes->effectFiles[i].data);
+                EffectSystem_RemovePack((int)eventRes->effectFiles[i].data);
                 File_Free(eventRes->effectFiles[i].data);
                 eventRes->effectFiles[i].data = 0;
             }
@@ -150,10 +149,10 @@ extern "C" void EventRes_ReleaseAll(EventRes *eventRes, unsigned char ev)
             if (eventRes->actors[i].handle >= 0) {
                 A *a = (A *)Actor_FindById(eventRes->actors[i].handle);
                 if (a)
-                    Chara_ReleaseResources(a, 1);
+                    Chara_ReleaseResources((Actor *)a, 1);
                 void *d = CharaData_Find(eventRes->actors[i].handle);
                 if (d)
-                    CharaData_Free(d);
+                    CharaData_Free((CharacterData *)d);
                 CharaPack_ReleaseByCharaId(eventRes->actors[i].handle);
                 eventRes->actors[i].handle = -1;
             }

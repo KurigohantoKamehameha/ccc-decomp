@@ -1,3 +1,6 @@
+#include "game/sg_funcs.h"
+#include "game/sound_funcs.h"
+
 struct VG {
     int group;
     const int *voices;
@@ -12,20 +15,17 @@ struct VG {
 extern "C" {
 extern VG g_SgVoices[12];
 extern void *g_Sound;
-int Sg_GetSelectedUnlockedIndex(void *);
-int Sg_GetVoiceGroup(void *, int);
-void Sound_PlayVoice(void *, int, int, int, int, int);
 }
 
 inline void Pl(int id)
 {
     int z = 0;
-    Sound_PlayVoice(g_Sound, id, 1, z, 0, 0x7F);
+    Sound_PlayVoice((SoundView *)g_Sound, id, 1, z, 0, 0x7F);
 }
 
-extern "C" void Sg_PlayVoice(void *sg, int voice)
+void Sg_PlayVoice(void *sg, int voice)
 {
-    int group = Sg_GetVoiceGroup(sg, Sg_GetSelectedUnlockedIndex(sg));
+    int group = Sg_GetVoiceGroup((int)sg, Sg_GetSelectedUnlockedIndex((Sg *)sg));
     for (unsigned int i = 0; i < 12; i++) {
         const VG &e = g_SgVoices[i];
         if (e.group == group) {

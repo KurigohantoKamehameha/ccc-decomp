@@ -2,6 +2,7 @@
 #include "game/save.h"
 #include "game/game_camera.h"
 #include "game/game_flags.h"
+#include "game/game_camera_funcs.h"
 
 extern "C" {
 typedef struct CameraParameters
@@ -16,7 +17,6 @@ typedef struct CameraSystem CameraSystem;
 
 extern const CameraParameters *g_CameraParams;
 extern CameraSystem *g_Camera;
-extern void GameCamera_SetFov(CameraSystem *, float);
 
 void GameCamera_FaceTarget(GameCamera *controller)
 {
@@ -26,9 +26,9 @@ void GameCamera_FaceTarget(GameCamera *controller)
         controller->angles.y = Actor_GetYaw(target) + 3.14159265f;
     }
     if (g_GameState.flags & GAME_DUNGEON) {
-        GameCamera_SetFov(g_Camera, g_CameraParams->dungeonFov * degreesToRadians);
+        GameCamera_SetFov((GameCamera *)g_Camera, g_CameraParams->dungeonFov * degreesToRadians);
     } else {
-        GameCamera_SetFov(g_Camera, g_CameraParams->fieldFov * degreesToRadians);
+        GameCamera_SetFov((GameCamera *)g_Camera, g_CameraParams->fieldFov * degreesToRadians);
     }
     controller->flags |= 0x22;
 }

@@ -1,6 +1,6 @@
-extern "C" {
-int Palette_GetColorCount(int);
+#include "game/palette_funcs.h"
 
+extern "C" {
 static __inline int Q(int v, float m)
 {
     return (int)(v / 255.0f * m);

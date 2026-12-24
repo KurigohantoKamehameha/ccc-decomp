@@ -1,3 +1,9 @@
+#include "game/heap_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/psp_funcs.h"
+#include "game/se_voice_funcs.h"
+#include "game/sound_funcs.h"
+
 struct EffectParam {
     int mask;
     int type;
@@ -10,15 +16,9 @@ struct EffectParam {
 };
 
 extern "C" {
-void *Heap_Get(int);
-void *Heap_NewOrFail(void *, int, int, int, const char *, int);
-void *Mem_New(unsigned);
 int func_0899A054(int, int);
 int func_08999EF8(int, int);
 int func_0899B548(int);
-int sceSsSetEffectParam(struct EffectParam *);
-void SeVoice_Clear(void);
-int Sound_StartThread(void);
 extern const char D_089BE878[1];
 extern void *g_SeVoiceBuffers[2];
 extern void *g_SeVoices;
@@ -30,7 +30,7 @@ inline void *New(unsigned size, int align)
     return Heap_NewOrFail(Heap_Get(0), n, 2, align, D_089BE878, 0x9D);
 }
 
-extern "C" int SeVoice_Init(void)
+int SeVoice_Init(void)
 {
     int i, r;
     struct EffectParam p;

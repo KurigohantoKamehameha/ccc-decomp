@@ -1,4 +1,5 @@
 #include "game/particle.h"
+#include "game/particle_pool_funcs.h"
 
 template <class T> struct V {
     T v;
@@ -6,11 +7,9 @@ template <class T> struct V {
     V(T x) : v(x) {}
 };
 
-extern "C" Particle *ParticlePool_Take(int);
 extern "C" int Particle_Setup(Particle *, int);
-extern "C" void ParticlePool_FreeParticle(Particle *);
 
-extern "C" int ParticlePool_New(int k)
+int ParticlePool_New(int k)
 {
     V<int> h(k);
     Particle *p = ParticlePool_Take(h.v);

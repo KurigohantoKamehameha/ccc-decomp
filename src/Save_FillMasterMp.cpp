@@ -1,6 +1,7 @@
 #include "game/save.h"
+#include "game/save_funcs.h"
 
-extern "C" void Save_FillMasterMp(void)
+void Save_FillMasterMp(void)
 {
     g_Save.masterMp = g_Save.masterMaxMp;
 }

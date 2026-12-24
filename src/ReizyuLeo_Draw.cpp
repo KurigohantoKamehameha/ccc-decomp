@@ -1,8 +1,8 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/reizyu.h"
+#include "game/layout_funcs.h"
+#include "game/reizyu_leo_funcs.h"
 
-extern "C" void ReizyuLeo_Draw(ReizyuLeo *leo)
+void ReizyuLeo_Draw(ReizyuLeo *leo)
 {
-    Layout_Draw(((char *)&leo->layout));
+    Layout_Draw(&leo->layout);
 }

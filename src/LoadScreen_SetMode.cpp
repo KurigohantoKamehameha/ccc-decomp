@@ -1,3 +1,5 @@
+#include "game/load_screen_funcs.h"
+
 extern "C" {
 extern int g_LoadScreen;
 

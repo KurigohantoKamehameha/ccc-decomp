@@ -1,10 +1,14 @@
 #include "game/vec.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
+#include "game/command_funcs.h"
+#include "game/surface_funcs.h"
+#include "game/selection_parts.h"
+#include "game/libc_funcs.h"
+#include "game/equip_funcs.h"
 
 extern "C" {
 extern unsigned int g_SurfaceHidden;
-void Surface_SetResource(void *, int);
 }
 
 union Color {
@@ -57,31 +61,20 @@ struct S {
 };
 
 extern "C" {
-void Surface_SetResource(void *, int);
 char *ItemMenu_GetEquipAt(S *, int, int *);
 char *ItemMenu_GetItemAt(S *, int, int *);
-void Equip_GetSkillIcons(char *, int, int *, int *);
-void Equip_GetEffectIcons(char *, int, int *, int *);
 extern const char *g_ItemMenuFont01Part, *g_ItemMenuFont02Part, *g_ItemMenuMpNoPart, *g_ItemMenuItemHelp00Part;
 extern const Vec2 g_LayoutTextScale;
 void Layout_DrawTextNamed(
     void *, const char *, const Vec2 *, const char *, const Pos2 *, int, unsigned int, unsigned int, unsigned int);
-const char *Command_FormatBoostMp(char *);
-void Equip_FormatEffectText(char *, const char **, int *, int *);
-void Equip_GetSkillTexts(char *, const char **, int *, int *);
-const char *Equip_GetSkillName(char *);
-int Equip_GetSkillData08(char *);
 int ItemMenu_CountEquips(S *);
 int ItemMenu_CountItems(S *);
 extern unsigned int g_SurfaceHidden;
 void Layout_ShowPart(void *, int, bool);
-int Layout_FindPart(void *, const char *);
 void Layout_GetPartPos(void *, int, Pos2 *);
 Color Layout_GetPartColorNamed(void *, const char *);
 extern char g_ItemDetailMpText[0x40];
 extern const char s_fmt_02d_2[1];
-void *memset(void *, int, unsigned int);
-int sprintf(char *, const char *, ...);
 void Layout_DrawText(void *, const Pos2 *, const Vec2 *, const char *, int, int, int);
 void Layout_SetPartNamed(void *, const char *, int);
 }
@@ -112,7 +105,7 @@ extern "C" void ItemMenu_DrawDetail(S *s)
         int e = 0;
         char *h = ItemMenu_GetEquipAt(s, idx, &e);
         int a = -1, b = -1;
-        Equip_GetSkillIcons(h, s->helpTab, &a, &b);
+        Equip_GetSkillIcons((EquipParam *)h, s->helpTab, (unsigned int *)&a, (unsigned int *)&b);
         Surface_SetResource(&s->pr[0].icon, a);
         Surface_SetResource(&s->pr[1].icon, b);
     }
@@ -140,15 +133,15 @@ extern "C" void ItemMenu_DrawDetail(S *s)
         char *h = ItemMenu_GetEquipAt(s, idx, &e);
         if (h) {
             if (s->helpTab == 0) {
-                const char *t = Command_FormatBoostMp(h);
+                const char *t = (const char *)Command_FormatBoostMp((EquipParam *)h);
                 const char *u = 0;
                 int v = 0, w = 0;
-                Equip_FormatEffectText(h, &u, &v, &w);
+                Equip_FormatEffectText((EquipParam *)h, (char **)&u, (const char **)&v, (const char **)&w);
                 Layout_DrawTextNamed(s->l50, g_ItemMenuFont01Part, &g_LayoutTextScale, t, &pos, 16, 3, -1, 0);
                 Layout_DrawTextNamed(s->l50, g_ItemMenuFont02Part, &g_LayoutTextScale, u, &pos, 16, 3, -1, 0);
                 pos.y = 21.0f;
-                t = Equip_GetSkillName(h);
-                Equip_GetSkillTexts(h, &u, &v, &w);
+                t = (const char *)Equip_GetSkillName((EquipParam *)h);
+                Equip_GetSkillTexts((EquipParam *)h, &u, &v, &w);
                 Layout_DrawTextNamed(s->l50, g_ItemMenuFont01Part, &g_LayoutTextScale, t, &pos, 16, 3, -1, 0);
                 Layout_DrawTextNamed(s->l50, g_ItemMenuFont02Part, &g_LayoutTextScale, u, &pos, 16, 3, -1, 0);
             } else {
@@ -159,7 +152,7 @@ extern "C" void ItemMenu_DrawDetail(S *s)
                 Layout_DrawTextNamed(s->l50, g_ItemMenuFont01Part, &g_LayoutTextScale, t3, &pos, 16, 3, -1, 0);
             }
             if (s->helpTab == 0)
-                mp = Equip_GetSkillData08(h);
+                mp = Equip_GetSkillData08((EquipParam *)h);
         }
         if (ItemMenu_CountEquips(s) <= 0)
             mp = -1;
@@ -183,7 +176,7 @@ extern "C" void ItemMenu_DrawDetail(S *s)
             int e = 0;
             char *h = ItemMenu_GetEquipAt(s, j, &e);
             int a = -1, b = -1;
-            Equip_GetEffectIcons(h, s->helpTab, &a, &b);
+            Equip_GetEffectIcons((EquipParam *)h, s->helpTab, &a, &b);
             if (s->helpTab == 1) {
                 Surface_SetResource(&s->pr[0].frame, a);
                 Surface_SetResource(&s->pr[1].frame, b);
@@ -195,7 +188,7 @@ extern "C" void ItemMenu_DrawDetail(S *s)
         if (s->helpTab == 0 && s->pr[1].icon.image >= 0) {
             Layout_ShowPart(s->l50, 0x1B, true);
             Pos2 p(0.0f, 0.0f);
-            Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, g_ItemMenuMpNoPart), &p);
+            Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, (int)g_ItemMenuMpNoPart), &p);
             p.x -= g_LayoutTextScale.x * 0.5f;
             p.y += g_LayoutTextScale.y * 0.75f;
             Color c = Layout_GetPartColorNamed(s->l50, g_ItemMenuMpNoPart);

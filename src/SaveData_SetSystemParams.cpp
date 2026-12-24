@@ -1,4 +1,5 @@
-struct Param;
+#include "game/save_data_funcs.h"
+
 struct S1;
 
 struct S1 {
@@ -11,7 +12,7 @@ struct S1 {
     int soundThread;
 };
 
-extern "C" void SaveData_SetSystemParams(int p0, Param *param)
+void SaveData_SetSystemParams(int p0, Param *param)
 {
     S1 *p1 = (S1 *)param;
     p1->language = 0;

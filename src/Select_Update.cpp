@@ -2,6 +2,11 @@
 #include "game/protos.h"
 #include "game/mob.h"
 #include "game/select.h"
+#include "game/screen_fx_funcs.h"
+#include "game/render_task_funcs.h"
+#include "game/game_state_funcs.h"
+#include "game/select_funcs.h"
+#include "game/field_ui_funcs.h"
 
 extern "C" {
 typedef struct Pad
@@ -14,17 +19,10 @@ typedef struct Pad
 
 extern void *g_Sound;
 extern Pad g_Pad;
-extern int Select_GetSelectedAreaId(Select *);
-extern void ScreenFx_StartFade(int, unsigned int, int, int);
 extern void Sound_SetStreamVolume(void *, int, int, int);
 extern int Pad_IsMenuRepeat(Pad *, int);
-extern void Select_PositionCursor(Select *, int);
-extern int ScreenFx_IsFadeDone(void);
-extern void Select_JumpToArea(Select *);
 extern void Task_SetEnabled(Select *, int);
-extern void FieldUi_Enable(void);
 extern void Mob_Update(Mob *);
-extern void RenderTask_UpdateAll(void *);
 extern void Mob_UpdateParts(void *, int, int, int);
 extern void MenuIndicator_Update(void *);
 extern void Select_UpdateLayout(Select *);
@@ -99,7 +97,7 @@ void Select_Update(Select *s)
         break;
     }
     Mob_Update(((Mob *)s->mob));
-    RenderTask_UpdateAll(((Mob *)s->mob)->layout);
+    RenderTask_UpdateAll((MobLayout *)(((Mob *)s->mob)->layout));
     Mob_UpdateParts(((Mob *)s->mob)->layout, 0, 0, 0);
     MenuIndicator_Update(s->indicator);
     Select_UpdateLayout(s);

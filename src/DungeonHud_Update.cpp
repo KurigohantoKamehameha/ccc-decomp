@@ -1,9 +1,12 @@
 extern "C" {
-
 #include "game/save.h"
 #include "game/pad.h"
 #include "game/dungeon_hud.h"
 #include "game/game_flags.h"
+#include "game/dungeon_hud_funcs.h"
+#include "game/dungeon_log_funcs.h"
+#include "game/event_funcs.h"
+#include "game/mob_funcs.h"
 
 struct Model {
     int f0;
@@ -27,13 +30,6 @@ struct Holder {
 
 extern DungeonHud *g_DungeonHud;
 
-bool Event_IsActive();
-void Mob_Update(Model *m);
-void DungeonLog_Update(DungeonHud *h);
-void DungeonHud_UpdateMessage(DungeonHud *h);
-void DungeonHud_UpdateGauges(DungeonHud *h);
-void Mob_UpdateParts(int handle, int a, int b, int c);
-
 static inline bool Pad_NoPress()
 {
     return g_Pad.btn[0].pressed == 0;
@@ -50,15 +46,15 @@ void DungeonHud_Update(DungeonHud *dungeonHud)
             dungeonHud->flags ^= 8;
             ((Holder *)((Model *)g_DungeonHud->statusMob))->map->data->flags ^= 4;
         }
-        Mob_Update(((Model *)dungeonHud->logMob));
+        Mob_Update((Mob *)((Model *)dungeonHud->logMob));
         DungeonLog_Update(dungeonHud);
         DungeonHud_UpdateMessage(dungeonHud);
     }
     if ((dungeonHud->flags & 4) == 0) {
-        Mob_Update(((Model *)dungeonHud->statusMob));
+        Mob_Update((Mob *)((Model *)dungeonHud->statusMob));
         DungeonHud_UpdateGauges(dungeonHud);
-        Mob_UpdateParts(((Model *)dungeonHud->statusMob)->handle, 0, 0, 0);
+        Mob_UpdateParts((MobLayout *)(((Model *)dungeonHud->statusMob)->handle), 0, 0, 0);
     }
-    Mob_UpdateParts(((Model *)dungeonHud->logMob)->handle, 0, 0, 0);
+    Mob_UpdateParts((MobLayout *)(((Model *)dungeonHud->logMob)->handle), 0, 0, 0);
 }
 }

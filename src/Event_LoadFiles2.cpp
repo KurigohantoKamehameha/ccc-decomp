@@ -1,25 +1,15 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/event_res.h"
 #include "game/event_file.h"
+#include "game/event_funcs.h"
+#include "game/event_res_funcs.h"
+#include "game/file_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/path_funcs.h"
 
 extern "C" {
 extern void *g_Sound;
 extern char D_089BD888[];
-unsigned int strlen(const char *);
-void *memset(void *, int, unsigned int);
-void *memcpy(void *, const void *, unsigned int);
-int sprintf(char *, const char *, ...);
-void Path_GetFileName(char *, char *);
-void EventRes_AddPak(EventRes *, EventLoadList *, int);
 void EventRes_AddModel(EventRes *, char *, int);
-void EventRes_AddPicture(EventRes *, char *, int);
-void EventRes_AddTexture(EventRes *, char *, int);
-void EventRes_AddMotion(EventRes *, char *, int);
-void EventRes_AddEffectFile(EventRes *, char *, int);
-void EventRes_AddSoundBank(EventRes *, char *, int);
-void EventRes_AddCamBank(EventRes *, char *, int);
-void EventRes_AddActor(EventRes *, int, int, int);
 
 void Event_LoadFiles2(EventRes *eventRes)
 {
@@ -62,7 +52,7 @@ void Event_LoadFiles2(EventRes *eventRes)
                 EventRes_AddPicture(eventRes, c->data, key);
                 break;
             case 1:
-                EventRes_AddTexture(eventRes, c->data, key);
+                EventRes_AddTexture(eventRes, (unsigned int)c->data, key);
                 break;
             case 3:
                 EventRes_AddMotion(eventRes, c->data, key);
@@ -72,10 +62,10 @@ void Event_LoadFiles2(EventRes *eventRes)
                 break;
             case 5:
                 if (g_Sound)
-                    EventRes_AddSoundBank(eventRes, c->data, key);
+                    EventRes_AddSoundBank(eventRes, (int)c->data, key);
                 break;
             case 6:
-                EventRes_AddCamBank(eventRes, c->data, key);
+                EventRes_AddCamBank(eventRes, (int)c->data, key);
                 break;
             case 7:
                 if (eventRes->ready)

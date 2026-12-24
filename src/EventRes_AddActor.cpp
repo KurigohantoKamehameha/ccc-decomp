@@ -1,12 +1,11 @@
-#include "game/funcs.h"
 #include "game/save.h"
 #include "game/event_res.h"
+#include "game/chara_pack_funcs.h"
+#include "game/chara_param_funcs.h"
+#include "game/event_res_funcs.h"
+#include "game/var_funcs.h"
 
 extern "C" {
-int CharaParam_FindIndex(int);
-void CharaPack_Spawn(
-    int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, unsigned char, int, int, unsigned char);
-
 void EventRes_AddActor(EventRes *eventRes, int kind, int a2, int a3)
 {
     int val;

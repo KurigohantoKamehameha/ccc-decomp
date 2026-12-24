@@ -1,11 +1,7 @@
 #include "game/recovery.h"
+#include "game/recovery_funcs.h"
 
 extern "C" {
-extern int Recovery_HealHp(Actor *, Actor *, int, unsigned char);
-extern int Recovery_HealMp(Actor *, Actor *, int, int, unsigned char);
-extern int Recovery_HealHpPercent(Actor *, Actor *, int, unsigned char);
-extern int Recovery_HealMpPercent(Actor *, Actor *, int, unsigned char);
-
 void Recovery_Apply(Actor *source, Actor *target, Recovery *amount, int mode, int value, int extra)
 {
     unsigned char kind = 0;

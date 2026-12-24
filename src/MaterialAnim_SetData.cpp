@@ -1,9 +1,8 @@
 #include "game/material_key.h"
 #include "game/material_anim.h"
+#include "game/material_anim_funcs.h"
 
-extern "C" void MaterialAnim_Relocate(MaterialAnim *);
-
-extern "C" int MaterialAnim_SetData(MaterialAnim *materialAnim, MaterialAnimData *materialAnimData)
+int MaterialAnim_SetData(MaterialAnim *materialAnim, MaterialAnimData *materialAnimData)
 {
     if (!materialAnimData)
         return 0;

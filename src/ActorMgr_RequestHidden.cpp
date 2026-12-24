@@ -1,7 +1,7 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/hidden_request.h"
 #include "game/actor_funcs.h"
+#include "game/d_list_funcs.h"
+#include "game/mem_funcs.h"
 
 extern "C" {
 extern HiddenRequestLink g_HiddenRequests;
@@ -13,8 +13,8 @@ void ActorMgr_RequestHidden(Actor *actor, int hidden, int othersOnly)
     request->hidden = hidden;
     request->othersOnly = othersOnly;
     HiddenRequestLink *node = &request->node;
-    DList_Init(node);
+    DList_Init((DListNode *)node);
     request->node.request = request;
-    DList_InsertBefore(&g_HiddenRequests, node);
+    DList_InsertBefore((DListNode *)&g_HiddenRequests, (DListNode *)node);
 }
 }

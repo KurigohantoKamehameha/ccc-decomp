@@ -1,6 +1,7 @@
 #include "game/save.h"
 #include "game/layout.h"
-struct StatusMenu;
+#include "game/selection_parts.h"
+#include "game/status_menu_funcs.h"
 extern "C" {
 struct __attribute__((aligned(16))) V {
     float x, y;
@@ -41,7 +42,6 @@ extern const char s_st_class[1];
 extern const char *g_StatusMenuStCls00Part, *g_StatusMenuStPointPart, *g_StatusMenuStAbiPart, *g_StatusMenuStRank08Part,
     *g_StatusMenuStRankBgPart;
 void Layout_SetPartNamed(Layout *, const char *, int);
-int Layout_FindPart(Layout *, const char *);
 void Layout_GetPartPos(Layout *, int, V *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
 
@@ -76,16 +76,16 @@ void StatusMenu_UpdateServantPanel(StatusMenu *statusMenu)
     }
     Layout_SetPartNamed(l, g_StatusMenuStCls00Part, id);
     V a;
-    Layout_GetPartPos(l, Layout_FindPart(l, g_StatusMenuStPointPart), &a);
+    Layout_GetPartPos(l, Layout_FindPart(l, (int)g_StatusMenuStPointPart), &a);
     Color ca = Layout_GetPartColorNamed(l, g_StatusMenuStPointPart);
     V b;
-    Layout_GetPartPos(l, Layout_FindPart(l, g_StatusMenuStAbiPart), &b);
+    Layout_GetPartPos(l, Layout_FindPart(l, (int)g_StatusMenuStAbiPart), &b);
     Color cb = Layout_GetPartColorNamed(l, g_StatusMenuStAbiPart);
     V c;
-    Layout_GetPartPos(l, Layout_FindPart(l, g_StatusMenuStRank08Part), &c);
+    Layout_GetPartPos(l, Layout_FindPart(l, (int)g_StatusMenuStRank08Part), &c);
     Color cc = Layout_GetPartColorNamed(l, g_StatusMenuStRank08Part);
     V d;
-    Layout_GetPartPos(l, Layout_FindPart(l, g_StatusMenuStRankBgPart), &d);
+    Layout_GetPartPos(l, Layout_FindPart(l, (int)g_StatusMenuStRankBgPart), &d);
     Color cd = Layout_GetPartColorNamed(l, g_StatusMenuStRankBgPart);
     for (int i = 0; i < 5; i++) {
         s->a[i].pos = a;

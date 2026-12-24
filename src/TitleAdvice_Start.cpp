@@ -1,9 +1,10 @@
 #include "game/title_advice.h"
+#include "game/load_screen_funcs.h"
+#include "game/title_advice_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void LoadScreen_SetMode(int);
 
 void TitleAdvice_Start(TitleAdvice *advice)
 {

@@ -1,3 +1,5 @@
+#include "game/math_funcs.h"
+
 extern "C" {
 float Math_CatmullRom(float a, float b, float c, float d, float t)
 {

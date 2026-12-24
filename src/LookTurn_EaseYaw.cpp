@@ -1,7 +1,6 @@
 #include "game/actor_motion.h"
-
-extern "C" float Angle_Diff(float, float);
-extern "C" float LookTurn_Ease(MotionAxis *);
+#include "game/angle_funcs.h"
+#include "game/look_turn_funcs.h"
 
 static inline int NextFrame(const int &current, const int &limit)
 {
@@ -14,7 +13,7 @@ static inline int NextFrame(const int &current, const int &limit)
     return frame;
 }
 
-extern "C" void LookTurn_EaseYaw(MotionAxis *object, int mode, unsigned char enabled)
+void LookTurn_EaseYaw(MotionAxis *object, int mode, unsigned char enabled)
 {
     if (enabled && object->elapsed < object->duration) {
         object->yawDir = mode;

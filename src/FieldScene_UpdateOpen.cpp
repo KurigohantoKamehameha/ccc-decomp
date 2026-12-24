@@ -1,7 +1,8 @@
-extern "C" void *g_FieldScene;
-extern "C" int FieldScene_IsOpen(void *);
+#include "game/field_scene_funcs.h"
 
-extern "C" int FieldScene_UpdateOpen(int arg0, int arg1, int arg2, int arg3)
+extern "C" void *g_FieldScene;
+
+int FieldScene_UpdateOpen(int arg0, int arg1, int arg2, int arg3)
 {
     if (g_FieldScene)
         return FieldScene_IsOpen(g_FieldScene);

@@ -1,4 +1,5 @@
 #include "game/field_map.h"
+#include "game/field_map_funcs.h"
 
 struct X {
     unsigned flags;
@@ -13,7 +14,7 @@ struct E {
     char pad[0x6C0 - 0x10 - sizeof(X)];
 };
 
-extern "C" void FieldMap_SetColor(FieldMap *map, int v)
+void FieldMap_SetColor(FieldMap *map, int v)
 {
     if (map->script) {
         for (int i = 0; i < 5; i++) {

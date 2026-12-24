@@ -1,4 +1,6 @@
-extern "C" void GameFlow_UpdateTrap(void)
+#include "game/game_flow_funcs.h"
+
+void GameFlow_UpdateTrap(void)
 {
     for (;;)
         ;

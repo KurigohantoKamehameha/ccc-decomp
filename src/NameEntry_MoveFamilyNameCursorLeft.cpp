@@ -1,5 +1,6 @@
-#include "game/funcs.h"
 #include "game/name_entry.h"
+#include "game/name_entry_funcs.h"
+#include "game/se_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {

@@ -1,4 +1,5 @@
 #include "game/trail.h"
+#include "game/trail_funcs.h"
 
 struct VE {
     char pad[0x1C];
@@ -6,7 +7,7 @@ struct VE {
     char p[3];
 };
 
-extern "C" int Trail_CountActive(Trail *v)
+int Trail_CountActive(Trail *v)
 {
     int c = 0;
     for (unsigned i = 0; i < v->count; i++)

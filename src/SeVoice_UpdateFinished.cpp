@@ -1,3 +1,6 @@
+#include "game/psp_funcs.h"
+#include "game/se_voice_funcs.h"
+
 extern "C" {
 struct V {
     char p[0x18];
@@ -7,7 +10,6 @@ struct V {
     char r[3];
 };
 extern struct V *g_SeVoices;
-int sceSsVoiceGetStatus(int);
 
 void SeVoice_UpdateFinished(void)
 {

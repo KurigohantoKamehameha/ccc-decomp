@@ -1,10 +1,6 @@
 #include "game/actor_funcs.h"
-
-extern "C" {
-int Field_IsActive(void);
-void FieldTrigger_SetZoneLeaveScript(int);
-void FieldTrigger_SetZone(int);
-}
+#include "game/field_funcs.h"
+#include "game/field_trigger_funcs.h"
 
 void Actor_ResetPlayerTriggerZone(void)
 {

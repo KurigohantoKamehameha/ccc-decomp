@@ -1,20 +1,16 @@
-#include "game/funcs.h"
 #include "game/layout.h"
 #include "game/sg_dir.h"
+#include "game/layout_funcs.h"
+#include "game/se_funcs.h"
+#include "game/sg_dir_funcs.h"
 
 extern "C" {
-void Layout_PlayMotion(Layout *, int, unsigned char, unsigned char);
-
 extern const char SgDir_UpdateClose_method[1];
 extern const char s_shar_32x32_01_4[1];
 extern const char s_shar_32x32_02_3[1];
 extern const char s_shar_32x32_03_2[1];
 extern const char s_sg_lv_00[1];
 extern const char s_sg_lv_01[1];
-extern void Layout_Setup(Layout *, int, int, int, int, int);
-extern void Layout_SetPartNamed(Layout *, const char *, int);
-extern int Layout_IsMotionStop(Layout *);
-extern void SgDir_SetPhase(void *, int);
 extern void SgDir_SetState(void *, const char *, int);
 
 void SgDir_UpdateOpen(SgDir *menu)
@@ -43,7 +39,7 @@ void SgDir_UpdateOpen(SgDir *menu)
         }
         Layout_PlayMotion(layout, 0, 1, 0);
         Se_Play(0x222);
-        SgDir_SetPhase(((char *)&menu->state), 1);
+        SgDir_SetPhase(&menu->state, 1);
         break;
     }
     case 1:

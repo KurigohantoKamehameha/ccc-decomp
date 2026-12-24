@@ -1,7 +1,7 @@
-extern "C" void MainMenuSavePage_Enter(void *, int, int, int);
+#include "game/main_menu_save_page_funcs.h"
 
-extern "C" void *MainMenuSavePage_Ctor(void *p, int b, int c, int d)
+void *MainMenuSavePage_Ctor(void *p, int b, int c, int d)
 {
-    MainMenuSavePage_Enter(p, b, c, d);
+    MainMenuSavePage_Enter(p);
     return p;
 }

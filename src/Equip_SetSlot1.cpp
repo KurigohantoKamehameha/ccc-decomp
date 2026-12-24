@@ -1,15 +1,15 @@
 #include "game/save.h"
 #include "game/actor_funcs.h"
 #include "game/game_flags.h"
+#include "game/equip_funcs.h"
 
 extern "C" {
-int Equip_IsSlot1Locked(int, int);
 void Master_SetEquip(void *, void *, int, int, unsigned char);
 
 int Equip_SetSlot1(int equip1Category, int equip1Id)
 {
     void *act;
-    if (Equip_IsSlot1Locked(equip1Category, equip1Id))
+    if (Equip_IsSlot1Locked())
         return 0;
     g_Save.equip1Category = equip1Category;
     g_Save.equip1Id = equip1Id;

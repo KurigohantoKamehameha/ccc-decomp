@@ -1,16 +1,17 @@
-extern "C" int g_TriggerGet;
-extern "C" int Mem_New(int);
-extern "C" int TriggerGet_Ctor(int);
+#include "game/mem_funcs.h"
+#include "game/trigger_get_funcs.h"
 
-extern "C" void TriggerGet_Open(void)
+extern "C" int g_TriggerGet;
+
+void TriggerGet_Open(void)
 {
     if (g_TriggerGet != 0) {
         return;
     }
-    int r0 = Mem_New(0x54);
+    int r0 = (int)Mem_New(0x54);
     if (r0 == 0) {
         return;
     }
-    TriggerGet_Ctor(r0);
+    TriggerGet_Ctor((void *)r0);
     return;
 }

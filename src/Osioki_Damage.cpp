@@ -1,10 +1,11 @@
-extern "C" int g_Osioki;
-extern "C" int Osioki_ApplyDamage(int, int, int);
+#include "game/osioki_funcs.h"
 
-extern "C" void Osioki_Damage(int p0)
+extern "C" int g_Osioki;
+
+void Osioki_Damage(int p0)
 {
     if (g_Osioki == 0) {
         return;
     }
-    Osioki_ApplyDamage(g_Osioki, p0, p0);
+    Osioki_ApplyDamage((Osioki *)g_Osioki, p0, p0);
 }

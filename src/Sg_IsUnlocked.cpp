@@ -1,8 +1,8 @@
-extern "C" int Sg_GetUnlockedEntryLayout(int, int, int, int);
+#include "game/sg_funcs.h"
 
-extern "C" int Sg_IsUnlocked(int state, int id, int c, int d)
+int Sg_IsUnlocked(int state, int id, int c, int d)
 {
-    if (Sg_GetUnlockedEntryLayout(state, id, c, d))
+    if (Sg_GetUnlockedEntryLayout((Sg *)state, id, c, d))
         return 1;
     return 0;
 }

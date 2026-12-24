@@ -1,10 +1,10 @@
 #include "game/collision.h"
 #include "game/collision_group.h"
 #include "game/vec.h"
+#include "game/collision_data_funcs.h"
+#include "game/collision_group_funcs.h"
 
-extern "C" int CollisionData_SphereCast(void *, Vec3WA *, int, void *, Vec4A *, Vec3WA *, int, Mat4 *, float);
-
-extern "C" int CollisionGroup_SphereCast(CollisionGroup *collisionGroup, Vec3WA *a, int m, int, Vec4A *out, Vec3WA *on, Vec3WA *id, float rad)
+int CollisionGroup_SphereCast(CollisionGroup *collisionGroup, Vec3WA *a, int m, int, Vec4A *out, Vec3WA *on, Vec3WA *id, float rad)
 {
     Vec3WA n;
     Vec4A hit;
@@ -15,7 +15,7 @@ extern "C" int CollisionGroup_SphereCast(CollisionGroup *collisionGroup, Vec3WA 
         Collision *s = (Collision *)it->data;
         if (s->flags & 2) {
             if (s->flags & 1) {
-                int r = CollisionData_SphereCast(s->data, a, m, s->useGrid, &hit, &n, (int)id, &s->matrix, rad);
+                int r = (int)CollisionData_SphereCast((CollisionMesh *)s->data, a, m, (int)s->useGrid, &hit, &n, (int *)id, &s->matrix, rad);
                 if (r && best.w <= hit.w) {
                     ret = r;
                     if (on)
@@ -23,7 +23,7 @@ extern "C" int CollisionGroup_SphereCast(CollisionGroup *collisionGroup, Vec3WA 
                     best = hit;
                 }
             } else {
-                int r = CollisionData_SphereCast(s->data, a, m, s->useGrid, &hit, &n, (int)id, 0, rad);
+                int r = (int)CollisionData_SphereCast((CollisionMesh *)s->data, a, m, (int)s->useGrid, &hit, &n, (int *)id, 0, rad);
                 if (r && best.w <= hit.w) {
                     ret = r;
                     if (on)

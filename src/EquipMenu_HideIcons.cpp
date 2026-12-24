@@ -1,5 +1,6 @@
-extern "C" {
+#include "game/equip_menu_funcs.h"
 
+extern "C" {
 typedef struct V2 V2;
 typedef struct V V;
 

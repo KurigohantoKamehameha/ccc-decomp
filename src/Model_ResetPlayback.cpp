@@ -1,7 +1,6 @@
-extern "C" {
+#include "game/model_funcs.h"
 
-void Model_SetMeshVisible(void *, int, int);
-int Model_BuildBindPose(void *);
+extern "C" {
 extern int D_FF9B9B9B;
 
 void Model_ResetPlayback(void *arg0)
@@ -22,8 +21,8 @@ void Model_ResetPlayback(void *arg0)
         new_var = 0xFF;
         *((signed char *)(((signed char *)arg0) + 0x144)) = new_var;
         *((int *)(((signed char *)arg0) + 0)) = (int)((*((int *)(((signed char *)arg0) + 0))) | 0x40);
-        Model_SetMeshVisible(arg0, 0, 1);
-        Model_BuildBindPose(arg0);
+        Model_SetMeshVisible((Model *)arg0, 0, 1);
+        Model_BuildBindPose((Model *)arg0);
     }
 }
 }

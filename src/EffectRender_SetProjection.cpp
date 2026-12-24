@@ -1,21 +1,15 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/vec.h"
+#include "game/effect_camera_funcs.h"
+#include "game/effect_render_funcs.h"
+#include "game/psp_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
-void EffectCamera_GetProjection(Mat4A *);
-Mat4A *EffectCamera_GetView(Mat4A *);
-void sceGuSetMatrix(int, Mat4A *);
-void EffectCamera_LoadNear(float *);
-void EffectCamera_LoadFar(float *);
-void sceVfpuOrthoMatrix(Mat4A *, float, float, float, float, float, float);
-void Vfpu_Mat4LookAt(Mat4A *, Vec3W *, Vec3W *, Vec3W *);
-
 void EffectRender_SetProjection(int mode)
 {
     if (mode == 0) {
         Mat4A m, v;
-        EffectCamera_GetProjection(&m);
+        EffectCamera_GetProjection((Mat4 *)&m);
         sceGuSetMatrix(0, &m);
         sceGuSetMatrix(1, EffectCamera_GetView(&v));
     } else if (mode == 1) {

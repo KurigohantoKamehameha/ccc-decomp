@@ -1,10 +1,10 @@
 #include "game/field_map.h"
+#include "game/field_map_funcs.h"
+#include "game/field_settings_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-int FieldMap_NewModels(void *);
-int FieldSettings_Ctor(void *);
 extern int FieldMap_vtable;
 
 void *FieldMap_Ctor(FieldMap *map)

@@ -1,8 +1,8 @@
 #include "game/item_param.h"
+#include "game/equip_funcs.h"
+#include "game/skill_funcs.h"
 
 extern "C" {
-int Skill_GetIcon(int);
-
 void Equip_GetEffectIcons(EquipParam *equip, int flag, int *a, int *b)
 {
     if (!equip)

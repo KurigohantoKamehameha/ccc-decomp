@@ -1,4 +1,7 @@
 #include "game/sound.h"
+#include "game/psp_funcs.h"
+#include "game/se_voice_funcs.h"
+#include "game/sound_funcs.h"
 
 struct Mgr {
     int thread;
@@ -24,9 +27,6 @@ inline void Chan_Start(struct SeVoice *c, struct Mgr *m, unsigned char on)
 
 extern "C" {
 extern struct Mgr *g_SeVoices;
-void Sound_StopNote(int, int);
-int sceSsNoteOnByTone(int, int, int, int, struct Tone *);
-int SeVoice_FindFirstBit(int);
 
 int SeVoice_Play(int bank, int prog, int tone, int fade, int vol, int pan, unsigned char single)
 {

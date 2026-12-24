@@ -1,9 +1,7 @@
-extern "C" {
-short SkillData_Get04(int);
-short SkillData_Get0E(int);
-short SkillData_Get26(int);
-short SkillData_Get0C(int);
+#include "game/skill_data_funcs.h"
+#include "game/skill_funcs.h"
 
+extern "C" {
 int Skill_GetIcon(int id)
 {
     int r;

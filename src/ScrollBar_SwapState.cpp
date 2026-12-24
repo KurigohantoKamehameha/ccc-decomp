@@ -1,7 +1,7 @@
 #include "game/scroll_bar.h"
+#include "game/scroll_bar_funcs.h"
 
 extern "C" {
-
 struct Snapshot {
     int word00;
     int word04;

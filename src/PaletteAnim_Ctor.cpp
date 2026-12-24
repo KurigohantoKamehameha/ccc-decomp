@@ -1,6 +1,7 @@
 #include "game/palette_anim.h"
+#include "game/palette_anim_funcs.h"
 
-extern "C" PaletteAnim *PaletteAnim_Ctor(PaletteAnim *paletteAnim)
+PaletteAnim *PaletteAnim_Ctor(PaletteAnim *paletteAnim)
 {
     int i;
     paletteAnim->index = -1;

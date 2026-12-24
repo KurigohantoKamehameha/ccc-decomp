@@ -1,5 +1,6 @@
-#include "game/funcs.h"
 #include "game/tex_bank.h"
+#include "game/chara_funcs.h"
+#include "game/mem_funcs.h"
 
 struct CharaTextures {
     void *model;
@@ -8,7 +9,7 @@ struct CharaTextures {
 
 extern "C" int TexBank_Destroy(void *);
 
-extern "C" void Chara_FreeTextures(CharaTextures *set)
+void Chara_FreeTextures(CharaTextures *set)
 {
     if (set == 0) {
         return;

@@ -1,6 +1,8 @@
+#include "game/effect_system_funcs.h"
+
 extern "C" int EffectPackPool_PrepareModels();
 
-extern "C" void EffectSystem_PrepareModels(void)
+void EffectSystem_PrepareModels(void)
 {
     EffectPackPool_PrepareModels();
 }

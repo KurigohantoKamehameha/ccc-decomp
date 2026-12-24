@@ -1,12 +1,13 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/install_notice.h"
-extern "C" void Game_SetSuspended(int);
+#include "game/game_funcs.h"
+#include "game/install_notice_funcs.h"
+#include "game/se_funcs.h"
+#include "game/surface_funcs.h"
 
-extern "C" void InstallNotice_Open(InstallNotice *installNotice, int skip)
+void InstallNotice_Open(InstallNotice *installNotice, int skip)
 {
     if (!skip)
-        Surface_SetResource(((char *)&installNotice->surface), 0x1340059);
+        Surface_SetResource(&installNotice->surface, 0x1340059);
     installNotice->state = 1;
     Game_SetSuspended(1);
     Se_Play(7);

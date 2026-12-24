@@ -1,8 +1,10 @@
+#include "game/effect_lists_funcs.h"
+
 extern "C" char g_FieldEffectList[];
 extern "C" char g_BattleEffectList[];
 extern "C" int EffectList_Create(void *, int);
 
-extern "C" int EffectLists_Create(int p0)
+int EffectLists_Create(int p0)
 {
     if (!(p0 == 0)) {
         int r1 = EffectList_Create((&g_BattleEffectList), 0x40);

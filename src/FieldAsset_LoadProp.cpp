@@ -1,6 +1,7 @@
-extern "C" int PropTable_Load(int, int, int, int);
+#include "game/field_asset_funcs.h"
+#include "game/prop_table_funcs.h"
 
-extern "C" void FieldAsset_LoadProp(int a, int b, int c, int d)
+void FieldAsset_LoadProp(int a, int b, int c, int d)
 {
     PropTable_Load(a, b, c, d);
 }

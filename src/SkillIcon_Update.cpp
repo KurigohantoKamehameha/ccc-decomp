@@ -1,23 +1,15 @@
-#include "game/funcs.h"
 #include "game/layout.h"
 #include "game/skill_icon.h"
+#include "game/field_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/skill_icon_funcs.h"
 extern "C" {
-
-void SkillIcon_FieldShow(void *);
-void SkillIcon_FieldHide(void *);
-void SkillIcon_PlayIn(void *);
-void SkillIcon_PlayOut(void *);
-void Layout_TryPlayMotion(Layout *, int, int, int);
-int Layout_IsMotionStopAt(Layout *, int);
-void SkillIcon_CallState(void *, int);
-int Layout_Update(Layout *);
-
 void SkillIcon_Update(SkillIcon *icon)
 {
     unsigned int temp_a0;
     int temp_v0;
     Layout *temp_s1;
-    SkillIcon_CallState((void *)((char *)&icon->state), (int)icon);
+    SkillIcon_CallState((void *)((char *)&icon->state), icon);
     temp_s1 = (Layout *)((char *)&icon->layout);
     if (Layout_IsMotionStopAt(temp_s1, 9) != 0) {
         Layout_TryPlayMotion(temp_s1, 0xB, 0, 0);

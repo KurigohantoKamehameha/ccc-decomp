@@ -1,9 +1,9 @@
-#include "game/funcs.h"
-extern "C" int Shop_GetSoldOutFlag();
+#include "game/flag_funcs.h"
+#include "game/shop_funcs.h"
 
-extern "C" void Shop_SetSoldOut(int arg0, int arg1)
+void Shop_SetSoldOut(int arg0, int arg1)
 {
-    int result = Shop_GetSoldOutFlag();
+    int result = Shop_GetSoldOutFlag(arg0, arg1);
     if (result < 0) {
         return;
     }

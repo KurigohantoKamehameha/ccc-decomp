@@ -1,6 +1,7 @@
 #include "game/sg.h"
+#include "game/sg_asset_funcs.h"
 
-extern "C" SgAsset *SgAsset_Init(SgAsset *asset)
+SgAsset *SgAsset_Init(SgAsset *asset)
 {
     asset->pakName = 0;
     asset->txbName = 0;

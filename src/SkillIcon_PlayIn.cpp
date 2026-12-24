@@ -1,7 +1,7 @@
-#include "game/funcs.h"
-#include "game/protos.h"
-extern "C" {
+#include "game/layout_funcs.h"
+#include "game/skill_icon_funcs.h"
 
+extern "C" {
 extern int g_LayoutHidden;
 
 void SkillIcon_PlayIn(void *arg0)
@@ -16,8 +16,8 @@ void SkillIcon_PlayIn(void *arg0)
         new_var2 = (signed char *)arg0;
         ;
         if (new_var != 0xB) {
-            Layout_ClearFlags((void *)(new_var2 + 0x50), g_LayoutHidden);
-            Layout_PlayMotion((void *)(new_var2 + 0x50), 9, 1, 0);
+            Layout_ClearFlags((Layout *)(void *)(new_var2 + 0x50), g_LayoutHidden);
+            Layout_PlayMotion((Layout *)(void *)(new_var2 + 0x50), 9, 1, 0);
         }
     }
 }

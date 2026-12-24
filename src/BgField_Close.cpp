@@ -1,12 +1,11 @@
-#include "game/funcs.h"
-extern "C" int BgField_Unload(int);
-extern "C" int FieldUi_Disable(int);
+#include "game/bg_field_funcs.h"
+#include "game/field_ui_funcs.h"
 
-extern "C" void BgField_Close(void)
+void BgField_Close(void)
 {
     int r0 = BgField_Get();
     if (!(r0 == 0)) {
-        BgField_Unload(r0);
+        BgField_Unload((void *)r0);
     }
     FieldUi_Disable(0x1);
 }

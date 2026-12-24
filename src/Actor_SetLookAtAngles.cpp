@@ -1,8 +1,5 @@
 #include "game/actor_funcs.h"
-
-extern "C" {
-void LookAt_SetAngles(ActorMotion *motion, int time, int mode, float x, float y, float z);
-}
+#include "game/look_at_funcs.h"
 
 void Actor_SetLookAtAngles(Actor *actor, int time, int mode, float x, float y, float z)
 {

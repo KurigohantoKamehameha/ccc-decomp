@@ -1,8 +1,8 @@
 #include "game/sg_pack.h"
+#include "game/libc_funcs.h"
+#include "game/sg_pack_funcs.h"
 
-extern "C" int memset(SgPack *, int, int);
-
-extern "C" void *SgPack_Ctor(SgPack *pack)
+void *SgPack_Ctor(SgPack *pack)
 {
     pack->imageId = -1;
     pack->state = 0;

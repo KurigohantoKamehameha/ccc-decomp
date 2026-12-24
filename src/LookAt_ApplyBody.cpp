@@ -1,4 +1,10 @@
 #include "game/vec.h"
+#include "game/model_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/vfpu_funcs.h"
+#include "game/look_at_funcs.h"
+#include "game/angle_funcs.h"
+#include "game/mat4_funcs.h"
 
 struct IMat {
     int m[16];
@@ -36,26 +42,9 @@ struct Bone {
 extern "C" {
 int LookTurn_IsInRange(float *);
 void LookTurn_StepYaw(float *, int, int, int);
-int LookAt_IsMotionAllowed(Bone *);
-int LookAt_IsBodyAllowed(Bone *);
-void *Model_FindBoneIndex(void *, int);
-void Model_GetBoneWorldMatrix(void *, void *, Mat *);
 IMat Actor_GetBodyMatrix(void *);
-float LookAt_GetMatrixYawDeg(Bone *, Mat *);
-double floor(double);
-float Angle_Diff(float, float);
-float Mat4_GetYaw(Mat *);
 int LookTurn_IsInRange(float *);
 void LookTurn_StepYaw(float *, int, int, int);
-float Mat4_GetPitch(Mat *);
-float Mat4_GetRoll(Mat *);
-void Vfpu_Mat4Identity(Mat *);
-void sceVfpuMatrix4RotX(Mat *, Mat *, float);
-void sceVfpuMatrix4RotY(Mat *, Mat *, float);
-void sceVfpuMatrix4RotZ(Mat *, Mat *, float);
-void Vfpu_Mat4Scale(Mat *, Mat *, float);
-void Model_SetBoneWorldMatrix(void *, void *, Mat *);
-void Model_RebuildBonesPruned(void *, int, const void *, int);
 extern const char D_089A8568[1], D_089A8580[1];
 }
 
@@ -76,24 +65,24 @@ inline void Bone::Aim(float cur, float turn, int arg, int free)
     LookTurn_StepYaw(&zOrigin, arg, LookTurn_IsInRange(&yOrigin), free);
 }
 
-extern "C" void LookAt_ApplyBody(Bone *bone)
+void LookAt_ApplyBody(Bone *bone)
 {
-    if (!LookAt_IsMotionAllowed(bone))
+    if (!LookAt_IsMotionAllowed((ActorMotion *)bone))
         return;
-    if (!LookAt_IsBodyAllowed(bone))
+    if (!LookAt_IsBodyAllowed((ActorMotion *)bone))
         return;
     int part = 2;
     Mat m, t;
-    void *node = Model_FindBoneIndex(bone->model, part);
+    void *node = (void *)Model_FindBoneIndex((Model *)bone->model, part);
     if (0x40 & bone->flags)
-        Model_GetBoneWorldMatrix(bone->model, node, &m);
+        Model_GetBoneWorldMatrix((Model *)bone->model, node, &m);
     else if (bone->actor && !(bone->flags & 4)) {
         t.i = Actor_GetBodyMatrix(bone->actor);
         IMat *p = &t.i;
         m.i = *p;
     } else
-        Model_GetBoneWorldMatrix(bone->model, node, &m);
-    float cur = LookAt_GetMatrixYawDeg(bone, &m);
+        Model_GetBoneWorldMatrix((Model *)bone->model, node, &m);
+    float cur = LookAt_GetMatrixYawDeg(bone, (int)&m);
     float Aturn;
     bool free;
     if (Fabs(Angle_Diff(Round(bone->yOrigin + bone->yCurrent), Round(cur))) - 30.0f <= 0.0f) {
@@ -101,7 +90,7 @@ extern "C" void LookAt_ApplyBody(Bone *bone)
         free = !(bone->flags & 4);
     } else {
         Mat w;
-        Model_GetBoneWorldMatrix(bone->model, node, &w);
+        Model_GetBoneWorldMatrix((Model *)bone->model, node, &w);
         float ang = 57.29578f * Mat4_GetYaw(&w);
         Aturn = Angle_Diff(Round(bone->yOrigin + bone->yCurrent), Round(ang));
         float ab = Fabs(Aturn), lim = 30.0f, top = 60.0f;
@@ -129,7 +118,7 @@ extern "C" void LookAt_ApplyBody(Bone *bone)
     if (bone->bodyTurned > 0) {
         float ry = (bone->zOrigin + bone->zCurrent) * 0.017453292f;
         Vec4A pos = m.r.w;
-        float rx = Mat4_GetPitch(&m);
+        float rx = Mat4_GetPitch((IMat *)&m);
         float rz = Mat4_GetRoll(&m);
         Vfpu_Mat4Identity(&m);
         sceVfpuMatrix4RotZ(&m, &m, rz);
@@ -139,8 +128,8 @@ extern "C" void LookAt_ApplyBody(Bone *bone)
         m.r.w = pos;
         Model_SetBoneWorldMatrix(bone->model, node, &m);
         if (bone->charaId == 9)
-            Model_RebuildBonesPruned(bone->model, part, D_089A8568, 6);
+            Model_RebuildBonesPruned(bone->model, part, (int)D_089A8568, 6);
         else
-            Model_RebuildBonesPruned(bone->model, part, D_089A8580, 1);
+            Model_RebuildBonesPruned(bone->model, part, (int)D_089A8580, 1);
     }
 }

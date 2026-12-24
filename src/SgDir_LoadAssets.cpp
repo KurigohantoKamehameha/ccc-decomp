@@ -1,4 +1,9 @@
 #include "game/sg_dir.h"
+#include "game/layout_res_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/sg_dir_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" {
 extern int SgDir_UpdateOpen_method;
@@ -8,10 +13,6 @@ extern char s_interface_sg_dir_sg_dir_mot_mob[1];
 extern char s_interface_sg_dir_sg_dir_txb[1];
 extern int g_Sound;
 
-int LayoutRes_Load(...);
-int ResTable_Add(...);
-int TexBank_Load(...);
-int Sound_LoadBank(...);
 int SgDir_SetState(...);
 
 extern int g_SgDirText[2];
@@ -23,12 +24,12 @@ void SgDir_LoadAssets(SgDir *dir)
     if (dir->state.phase == 0) {
         g_SgDirText[0] = 0;
         g_SgDirText[1] = 0;
-        iVar1 = LayoutRes_Load(s_interface_sg_dir_sg_dir_all_dat, 0x428, 1);
-        if (((iVar1 == 0) || (iVar1 = ResTable_Add(s_interface_sg_dir_sg_dir_mot_mob, 0x428), iVar1 == 0)) ||
+        iVar1 = (int)LayoutRes_Load(s_interface_sg_dir_sg_dir_all_dat, 0x428, (void *)1);
+        if (((iVar1 == 0) || (iVar1 = (int)ResTable_Add(s_interface_sg_dir_sg_dir_mot_mob, 0x428), iVar1 == 0)) ||
             (iVar1 = TexBank_Load(s_interface_sg_dir_sg_dir_txb, 0x266, 0), iVar1 == 0)) {
             SgDir_SetState((char *)&dir->state, &SgDir_Unload_method, 0);
         } else {
-            Sound_LoadBank(g_Sound, 0xd);
+            Sound_LoadBank((Sound *)g_Sound, 0xd);
             SgDir_SetState((char *)&dir->state, &SgDir_UpdateOpen_method, 0);
         }
     }

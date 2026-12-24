@@ -1,6 +1,8 @@
+#include "game/effect_time_funcs.h"
+
 extern "C" float g_ParticleStep;
 
-extern "C" void EffectTime_SetParticleStep(float x)
+void EffectTime_SetParticleStep(float x)
 {
     g_ParticleStep = x;
 }

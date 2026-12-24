@@ -1,16 +1,11 @@
 #include "game/actor_funcs.h"
 #include "game/save.h"
 #include "game/rng.h"
-
-extern "C" {
-int FieldObj_CountByFlags(int, int);
-void Flag_Set(int, int);
-int Flag_Get(int);
-void DungeonHud_PushLog(int, int, int, int, int);
-void DungeonHud_ClearLog(void);
-int Field_Get(void);
-void FieldScene_RunSubScript(int);
-}
+#include "game/dungeon_hud_funcs.h"
+#include "game/field_funcs.h"
+#include "game/field_obj_funcs.h"
+#include "game/field_scene_funcs.h"
+#include "game/flag_funcs.h"
 
 inline Actor *Foe(Actor *s)
 {
@@ -281,7 +276,7 @@ void Actor_RunAiScript(Actor *actor, int *prog, int hold)
             case 18: {
                 int f = Field_Get();
                 if (f)
-                    FieldScene_RunSubScript(f);
+                    FieldScene_RunSubScript((FieldScene *)f);
                 p++;
                 break;
             }

@@ -1,4 +1,5 @@
 #include "game/palette.h"
+#include "game/palette_funcs.h"
 
 extern "C" {
 int Palette_GetKind(Palette *h)

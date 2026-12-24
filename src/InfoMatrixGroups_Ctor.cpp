@@ -1,8 +1,8 @@
+#include "game/info_matrix_groups_funcs.h"
+#include "game/info_matrix_rules_funcs.h"
+#include "game/libc_funcs.h"
+
 extern "C" {
-
-void *InfoMatrixRules_Ctor(void *);
-int memset(void *, int, int);
-
 void *InfoMatrixGroups_Ctor(void *arg0)
 {
     float new_var;

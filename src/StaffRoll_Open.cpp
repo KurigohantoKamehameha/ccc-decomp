@@ -1,10 +1,11 @@
 #include "game/staff_roll.h"
+#include "game/mem_funcs.h"
+#include "game/staff_roll_funcs.h"
 
 extern "C" struct StaffRoll *g_StaffRoll;
-extern "C" void *Mem_New(unsigned);
 extern "C" void StaffRoll_Ctor(struct StaffRoll *);
 
-extern "C" bool StaffRoll_Open(void)
+bool StaffRoll_Open(void)
 {
     if (!g_StaffRoll) {
         struct StaffRoll *r = 0;

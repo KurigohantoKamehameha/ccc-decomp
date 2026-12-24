@@ -1,8 +1,8 @@
 #include "game/sound.h"
+#include "game/se_voice_funcs.h"
+#include "game/sound_funcs.h"
 
 extern "C" {
-void SeVoice_FadeVolume(void *, int, int);
-
 void Sound_FadeSeVolume(Sound *s, void *ch, int vol, int arg)
 {
     if (ch) {
@@ -14,7 +14,7 @@ void Sound_FadeSeVolume(Sound *s, void *ch, int vol, int arg)
             if ((0x7F < r) != 0)
                 r = 0x7F;
         }
-        SeVoice_FadeVolume(ch, r, arg);
+        SeVoice_FadeVolume((int)ch, r, arg);
     }
 }
 }

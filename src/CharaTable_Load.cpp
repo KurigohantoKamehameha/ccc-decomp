@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/chara_table_funcs.h"
 
 extern "C" {
 extern char s_cmn_chr_tbl_dat[1];

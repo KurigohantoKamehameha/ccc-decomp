@@ -1,3 +1,5 @@
-extern "C" void Game_LoadInitDataStub(void)
+#include "game/game_funcs.h"
+
+void Game_LoadInitDataStub(void)
 {
 }

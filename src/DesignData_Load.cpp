@@ -1,4 +1,6 @@
 #include "game/design_parts.h"
+#include "game/design_data_funcs.h"
+#include "game/file_funcs.h"
 
 struct E32 {
     int w[8];
@@ -19,11 +21,9 @@ struct Mdl {
     int f1C;
 };
 
-extern "C" Mdl *File_Load(void *, int, int, int, int, int);
-
-extern "C" void *DesignData_Load(char *src)
+void *DesignData_Load(char *src)
 {
-    Mdl *m = File_Load(src, 0, 0, -1, 0, 0);
+    Mdl *m = (Mdl *)File_Load(src, 0, 0, -1, 0, 0);
     if (!m)
         return 0;
     m->e10 = (E32 *)(m + 1);

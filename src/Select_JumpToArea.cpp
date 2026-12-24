@@ -1,11 +1,9 @@
-struct Select;
-extern "C" int Select_GetSelectedAreaId();
-extern "C" int Select_GetEntryPoint(int);
-extern "C" int Field_RequestArea(int, int);
+#include "game/field_funcs.h"
+#include "game/select_funcs.h"
 
-extern "C" void Select_JumpToArea(Select *select)
+void Select_JumpToArea(Select *select)
 {
-    int r0 = Select_GetSelectedAreaId();
-    int r1 = Select_GetEntryPoint((int)select);
+    int r0 = Select_GetSelectedAreaId(select);
+    int r1 = Select_GetEntryPoint(select);
     Field_RequestArea(r0, r1);
 }

@@ -1,4 +1,6 @@
-extern "C" int BattleState_IsSameLoop(int p0, int p1)
+#include "game/battle_state_funcs.h"
+
+int BattleState_IsSameLoop(int p0, int p1)
 {
     if (p0 != 8) {
         return 0;

@@ -1,10 +1,11 @@
-extern "C" int RenderQueue_Select(int);
-extern "C" int Gfx_StartList();
-extern "C" int Gfx_ResetState();
-extern "C" int sceGuClear(int);
+#include "game/psp_funcs.h"
+#include "game/frame_funcs.h"
+#include "game/gfx_funcs.h"
+#include "game/render_queue_funcs.h"
+
 extern "C" int GfxCmd_ResetLists();
 
-extern "C" int Frame_Begin(void)
+int Frame_Begin(void)
 {
     RenderQueue_Select(0);
     Gfx_StartList();

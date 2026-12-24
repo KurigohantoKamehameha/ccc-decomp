@@ -1,4 +1,7 @@
 #include "game/effect_track.h"
+#include "game/effect_track_funcs.h"
+#include "game/emitter_funcs.h"
+#include "game/emitter_pool_funcs.h"
 
 extern "C" {
 typedef struct X {
@@ -11,15 +14,11 @@ typedef struct X {
     short parentEmitter;
 } X;
 
-X *EmitterPool_Get(int);
-void Emitter_Update(X *, float);
-void EffectTrack_FreeEmitter(EffectTrack *, int);
-
 void EffectTrack_UpdateEmitters(EffectTrack *effectTrack, float t)
 {
     int i;
     for (i = 0; i < 32; i++) {
-        X *x = EmitterPool_Get(effectTrack->emitterIds[i]);
+        X *x = (X *)EmitterPool_Get(effectTrack->emitterIds[i]);
         if (x == 0)
             continue;
         if ((effectTrack->flags & 4) && x->parentEmitter < 0) {
@@ -27,7 +26,7 @@ void EffectTrack_UpdateEmitters(EffectTrack *effectTrack, float t)
             x->endTime = x->time;
             x->b0 = 0;
         }
-        Emitter_Update(x, t);
+        Emitter_Update((Emitter *)x, t);
         if (x->b2)
             EffectTrack_FreeEmitter(effectTrack, i);
     }

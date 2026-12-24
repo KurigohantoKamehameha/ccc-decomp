@@ -1,14 +1,8 @@
 #include "game/vec.h"
 #include "game/sound.h"
-extern "C" {
-void *memcpy(void *, const void *, unsigned);
-void Vfpu_Mat4TransformVec4(Vec4A *, const Mat44A *, const Vec4A *);
-float Vfpu_Sqrtf(float);
-void Vfpu_Vec4Normalize3(Vec4A *, const Vec4A *);
-void Sound_SetSeVolume(Sound *, int, int);
-void Sound_SetSePan(Sound *, int, int);
-}
-
+#include "game/libc_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/vfpu_funcs.h"
 template <class T> inline T Min(const T &v, const T &hi)
 {
     T r = v;
@@ -41,7 +35,7 @@ inline void Set(Vec4A &v, float x, float y, float z, float w)
     v.w = w;
 }
 
-extern "C" void Sound_UpdateSePos(Sound *mgr, int h, const Vec3 *pos, float near, float far, float volNear, float volFar)
+void Sound_UpdateSePos(Sound *mgr, int h, const Vec3 *pos, float near, float far, float volNear, float volFar)
 {
     if (!h)
         return;
@@ -69,6 +63,6 @@ extern "C" void Sound_UpdateSePos(Sound *mgr, int h, const Vec3 *pos, float near
         else
             pan += dist / far * 64.0f;
     }
-    Sound_SetSeVolume(mgr, h, (int)vol);
+    Sound_SetSeVolume(mgr, (void *)h, (int)vol);
     Sound_SetSePan(mgr, h, (int)pan);
 }

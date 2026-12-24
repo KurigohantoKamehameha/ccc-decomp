@@ -2,25 +2,15 @@
 #include "game/mat4_axes.h"
 #include "game/save.h"
 #include "game/game_flags.h"
-
-extern "C" {
-void *BgField_Get(void);
-int BgField_IsHidden(void *);
-int Chara_GetKind(Actor *);
-int Event_IsActive(void);
-int Field_HasFlag(int);
-int BgField_CheckCurrentWalkable(Vec3A *);
-void Model_GetWorldMatrixById(Model *, int, Mat4Axes *);
-int Flag_Get(int);
-void Vfpu_Mat4Identity(Mat4Axes *);
-int Footstep_GetEffectId(void);
-float sceVfpuScalarAtan2(float, float);
-float Vec3_GetPitch(Vec3A *);
-void sceVfpuMatrix4RotX(Mat4Axes *, Mat4Axes *, float);
-void sceVfpuMatrix4RotY(Mat4Axes *, Mat4Axes *, float);
-void Vfpu_Mat4Translate(Mat4Axes *, Mat4Axes *, Vec4A *);
-void Vfpu_Mat4Mul(Mat4Axes *, Mat4Axes *, Mat4Axes *);
-}
+#include "game/bg_field_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/event_funcs.h"
+#include "game/field_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/footstep_funcs.h"
+#include "game/model_funcs.h"
+#include "game/vec3_funcs.h"
+#include "game/vfpu_funcs.h"
 
 inline float Fabs(float v)
 {
@@ -44,8 +34,8 @@ void Actor_SpawnFootprints(Actor *actor, int air, unsigned char step)
         return;
     if (actor->stateFlags & ACTOR_STATE_INVISIBLE)
         return;
-    void *bg = BgField_Get();
-    if (bg && BgField_IsHidden(bg))
+    void *bg = (void *)BgField_Get();
+    if (bg && BgField_IsHidden((BgField *)bg))
         return;
     if ((g_GameState.flags & GAME_DUNGEON) && Chara_GetKind(actor) == 2)
         return;
@@ -104,7 +94,7 @@ void Actor_SpawnFootprints(Actor *actor, int air, unsigned char step)
                         if (!aligned && (normal.y >= 0.9995f && normal.y <= 1.0005f))
                             normal.x = normal.z = 0.0f;
                         float yaw = sceVfpuScalarAtan2(normal.x, normal.z);
-                        sceVfpuMatrix4RotX(&matrix, &matrix, Vec3_GetPitch(&normal) + 1.5707964f);
+                        sceVfpuMatrix4RotX(&matrix, &matrix, Vec3_GetPitch((Vec3 *)&normal) + 1.5707964f);
                         sceVfpuMatrix4RotY(&matrix, &matrix, yaw);
                     }
                     base.x = bone.pos.x;

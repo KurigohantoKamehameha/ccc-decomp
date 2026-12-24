@@ -1,6 +1,8 @@
+#include "game/script_funcs.h"
+
 extern "C" int g_ScriptMemRefHandler;
 
-extern "C" void Script_SetMemRefHandler(int x)
+void Script_SetMemRefHandler(int x)
 {
     g_ScriptMemRefHandler = x;
 }

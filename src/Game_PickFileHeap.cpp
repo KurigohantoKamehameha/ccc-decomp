@@ -1,13 +1,14 @@
 #include "game/save.h"
+#include "game/game_funcs.h"
+#include "game/str_funcs.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
 extern char D_08A29678[1], D_08A29688[1], D_08A29698[1], D_08A296AC[1], D_08A296C0[1], D_08A296D4[1];
-int Str_InList(void *, const char *, unsigned char);
 
 static inline int HasFlag(void *v, const char *s, unsigned char n)
 {
-    return Str_InList(v, s, n);
+    return Str_InList((const char *)v, (const char **)s, n);
 }
 
 int Game_PickFileHeap(void *v)

@@ -1,6 +1,7 @@
 #include "game/bg_field.h"
+#include "game/bg_field_funcs.h"
 
-extern "C" void BgField_SetTrapsEnabled(BgField *bgField, int p1)
+void BgField_SetTrapsEnabled(BgField *bgField, int p1)
 {
     if (!((p1 & 0xFF) == 0)) {
         bgField->flags = (bgField->flags | 0x4);

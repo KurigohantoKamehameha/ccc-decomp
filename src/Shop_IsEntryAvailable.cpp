@@ -1,3 +1,7 @@
+#include "game/flag_funcs.h"
+#include "game/shop_funcs.h"
+#include "game/var_funcs.h"
+
 extern "C" {
 struct E {
     char p[0x10];
@@ -11,11 +15,9 @@ struct L {
 };
 
 extern L g_ShopFiles;
-int Flag_Get(int);
-int Var_Get(int);
 }
 
-extern "C" int Shop_IsEntryAvailable(void *self, int index)
+int Shop_IsEntryAvailable(void *self, int index)
 {
     int count = g_ShopFiles.count;
     E *e = g_ShopFiles.list;

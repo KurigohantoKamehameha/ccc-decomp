@@ -1,4 +1,5 @@
 #include "game/gallery_screen.h"
+#include "game/gallery_funcs.h"
 
 extern "C" {
 struct P {
@@ -6,8 +7,6 @@ struct P {
     unsigned char c;
     unsigned char on;
 };
-
-void Gallery_SetParam(void *, struct P *);
 
 void Gallery_Finish(GalleryScreen *screen)
 {
@@ -21,6 +20,6 @@ void Gallery_Finish(GalleryScreen *screen)
     p.a[6] = screen->params.voice;
     p.c = screen->params.active;
     p.on = 1;
-    Gallery_SetParam(((char *)&screen->state), &p);
+    Gallery_SetParam((Sequence *)&screen->state, (const GalleryScreenParams *)&p);
 }
 }

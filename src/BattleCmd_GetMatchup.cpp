@@ -1,3 +1,5 @@
+#include "game/battle_cmd_funcs.h"
+
 extern "C" {
 int BattleCmd_GetMatchup(int a, int b)
 {

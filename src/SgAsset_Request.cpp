@@ -1,4 +1,6 @@
 #include "game/save.h"
+#include "game/pak_funcs.h"
+#include "game/sg_asset_funcs.h"
 
 struct Ent {
     const char *pak;
@@ -19,9 +21,6 @@ struct S {
 
 extern "C" {
 extern const Ent D_089B9460[8], D_089B92E0[4];
-void Pak_ReleaseByName(const char *);
-void Pak_Release(const char *);
-void SgAsset_Release(S *);
 
 bool SgAsset_Request(void *assetArg, int kind, int who)
 {
@@ -29,10 +28,10 @@ bool SgAsset_Request(void *assetArg, int kind, int who)
     if (asset->kind == kind || kind < 0 || kind >= 9 || who > 8)
         return 0;
     if (asset->step == 2 && asset->kind != kind) {
-        Pak_ReleaseByName(asset->pakName);
-        Pak_Release(asset->pakName);
+        Pak_ReleaseByName((int)asset->pakName);
+        Pak_Release((int)asset->pakName);
     }
-    SgAsset_Release(asset);
+    SgAsset_Release((SgAsset *)asset);
     asset->kind = kind;
     switch (who) {
     case 0:

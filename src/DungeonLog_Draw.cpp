@@ -4,6 +4,8 @@
 #include "game/dungeon_hud.h"
 #include "game/mob_part.h"
 #include "game/game_flags.h"
+#include "game/dungeon_log_funcs.h"
+#include "game/mob_funcs.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -13,14 +15,12 @@ void Text_Draw(
 
 extern GameState g_GameState;
 
-void Mob_Draw(MobLayout *, float, float, int);
-
 void DungeonLog_Draw(DungeonHud *dungeonHud)
 {
     if ((((int)g_GameState.flags) & GAME_FIELD_ACTIVE) && dungeonHud->lineVisible) {
         int i, n;
         MobPart *p;
-        Mob_Draw(((MobLayout *)((Mob *)dungeonHud->logMob)->layout), 0.0f, 0.0f, 0);
+        Mob_Draw((Script *)((MobLayout *)((Mob *)dungeonHud->logMob)->layout), 0.0f, 0.0f, 0);
         p = ((MobPart *)((MobLayout *)((Mob *)dungeonHud->logMob)->layout)->parts);
         p[3].frame = -1;
         p += 3;

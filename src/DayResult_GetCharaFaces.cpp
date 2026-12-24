@@ -1,8 +1,7 @@
-struct DayResult;
+#include "game/day_funcs.h"
+#include "game/day_result_funcs.h"
+
 extern "C" {
-
-unsigned int Day_GetRound(void);
-
 unsigned int DayResult_GetCharaFaces(DayResult *dayResult, unsigned int *param_2, unsigned int *param_3)
 {
     int new_var;

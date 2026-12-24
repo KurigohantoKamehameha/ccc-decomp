@@ -1,11 +1,12 @@
 #include "game/field_obj.h"
 #include "game/field_obj_list.h"
+#include "game/field_obj_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 #define HEAD(l) ((struct FieldObjNode *)(*(l) + 0x230))
 
 extern int g_FieldObjLists[4];
-int strcmp(const char *, const char *);
 
 void FieldObj_SetRadiusByName(const char *name, float v)
 {

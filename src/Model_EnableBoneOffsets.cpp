@@ -1,5 +1,6 @@
 #include "game/model_data.h"
 #include "game/model.h"
+#include "game/model_funcs.h"
 
 struct Skel {
     int n;
@@ -23,7 +24,7 @@ struct E64 {
     int w[16];
 };
 
-extern "C" void Model_EnableBoneOffsets(Model *o)
+void Model_EnableBoneOffsets(Model *o)
 {
     o->useBoneOffsets = 1;
 }

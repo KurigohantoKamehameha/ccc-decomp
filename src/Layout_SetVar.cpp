@@ -1,4 +1,6 @@
 #include "game/layout_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/mob_funcs.h"
 
 template <class T> struct R {
     T *p;

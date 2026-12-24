@@ -1,4 +1,6 @@
 #include "game/panel_surface.h"
+#include "game/status_menu_funcs.h"
+#include "game/surface_funcs.h"
 
 struct Base {
     char p[0x44];
@@ -15,9 +17,7 @@ struct O {
     Surface a, b, c;
 };
 
-extern "C" void Surface_Draw(Surface *);
-
-extern "C" void StatusMenu_DrawExtraPanel(void *oArg)
+void StatusMenu_DrawExtraPanel(void *oArg)
 {
     O *o = (O *)oArg;
     Surface_Draw(&o->a);

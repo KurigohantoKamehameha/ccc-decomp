@@ -1,8 +1,9 @@
-struct Sg;
+#include "game/sg_funcs.h"
+
 struct O;
 typedef void (O::*Fn)();
 
-extern "C" void Sg_CallState(const void *f, Sg *sg)
+void Sg_CallState(const void *f, Sg *sg)
 {
     if (*((const Fn *)f))
         (((O *)sg)->**((const Fn *)f))();

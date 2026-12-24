@@ -1,8 +1,9 @@
 #include "game/effect_pack.h"
+#include "game/effect_pack_funcs.h"
 
 extern "C" int EffectTexture_ClearCurrent();
 
-extern "C" void EffectPack_Clear(EffectPack *effectPack)
+void EffectPack_Clear(EffectPack *effectPack)
 {
     effectPack->id = 0;
     effectPack->name = 0;

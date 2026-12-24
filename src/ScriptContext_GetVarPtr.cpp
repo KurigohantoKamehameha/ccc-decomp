@@ -1,3 +1,7 @@
+#include "game/field_funcs.h"
+#include "game/screen_fx_funcs.h"
+#include "game/script_context_funcs.h"
+
 struct ScriptContext {
     int persistent;
     char *save, *state, *actor, *f10, *f14, *object;
@@ -5,14 +9,9 @@ struct ScriptContext {
 
 extern "C" {
 extern ScriptContext g_ScriptContext;
-void *Field_GetInfo(void);
-void *ScriptContext_GetVarPtrStub(void);
-void *ScreenFx_GetBarModePtr(void);
-void *ScreenFx_GetScriptVar14Ptr(void);
-void *ScreenFx_GetScriptVar15Ptr(void);
 }
 
-extern "C" void *ScriptContext_GetVarPtr(void *self, int type, int index)
+void *ScriptContext_GetVarPtr(void *self, int type, int index)
 {
     char *p;
     switch (type) {
@@ -145,7 +144,7 @@ extern "C" void *ScriptContext_GetVarPtr(void *self, int type, int index)
     case 10:
         switch (index) {
         case 0:
-            return Field_GetInfo();
+            return (void *)Field_GetInfo();
         case 1:
             return 0;
         case 2:
@@ -169,13 +168,13 @@ extern "C" void *ScriptContext_GetVarPtr(void *self, int type, int index)
         case 11:
             return 0;
         case 12:
-            return ScriptContext_GetVarPtrStub();
+            return (void *)ScriptContext_GetVarPtrStub();
         case 13:
-            return ScreenFx_GetBarModePtr();
+            return (void *)ScreenFx_GetBarModePtr();
         case 14:
-            return ScreenFx_GetScriptVar14Ptr();
+            return (void *)ScreenFx_GetScriptVar14Ptr();
         case 15:
-            return ScreenFx_GetScriptVar15Ptr();
+            return (void *)ScreenFx_GetScriptVar15Ptr();
         }
         return 0;
     }

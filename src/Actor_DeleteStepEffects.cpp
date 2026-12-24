@@ -1,6 +1,5 @@
 #include "game/actor_funcs.h"
-
-extern "C" void Effect_Delete(ActorEffect *);
+#include "game/effect_funcs.h"
 
 inline bool Ready(ActorEffect *p)
 {
@@ -12,7 +11,7 @@ void Actor_DeleteStepEffects(Actor *actor)
     for (int i = 0; i < 8; i++) {
         if (actor->effects[i]) {
             if (Ready(actor->effects[i]))
-                Effect_Delete(actor->effects[i]);
+                Effect_Delete((Effect *)actor->effects[i]);
             actor->effects[i] = 0;
         }
     }

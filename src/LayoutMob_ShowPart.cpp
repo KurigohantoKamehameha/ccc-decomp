@@ -1,12 +1,12 @@
-struct Mob;
+#include "game/layout_mob_funcs.h"
+
 struct U {
     unsigned f;
 };
-extern "C" struct U *LayoutMob_GetPart(void *, void *);
 
-extern "C" bool LayoutMob_ShowPart(Mob *mob, void *part, bool on)
+bool LayoutMob_ShowPart(Mob *mob, void *part, bool on)
 {
-    struct U *u = LayoutMob_GetPart(mob, part);
+    struct U *u = (U *)LayoutMob_GetPart(mob, (int)part);
     if (!u)
         return false;
     if (on == true)

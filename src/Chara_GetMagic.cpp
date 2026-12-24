@@ -1,9 +1,8 @@
 #include "game/actor_params.h"
 #include "game/actor.h"
+#include "game/chara_funcs.h"
 
-extern "C" int Chara_GetKind(Actor *);
-
-extern "C" int Chara_GetMagic(Actor *actor)
+int Chara_GetMagic(Actor *actor)
 {
     int result = -1;
     if (actor->data) {

@@ -1,11 +1,12 @@
-struct BattleHudView;
+#include "game/battle_hud_funcs.h"
+
 struct S1 {
     char pad0[0x6E0];
     int dialogState;
     int dialogChoice;
 };
 
-extern "C" int BattleHud_GetDialogResult(BattleHudView *battleHudView)
+int BattleHud_GetDialogResult(BattleHudView *battleHudView)
 {
     S1 *p0 = (S1 *)battleHudView;
     if (!(p0->dialogState != 0)) {

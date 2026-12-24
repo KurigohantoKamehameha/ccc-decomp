@@ -1,11 +1,9 @@
 #include "game/game_camera.h"
+#include "game/game_camera_funcs.h"
+#include "game/vec3_funcs.h"
+#include "game/vfpu_funcs.h"
 
-extern "C" void Vfpu_Vec3Sub(Vec3WA *, const Vec3WA *, const Vec3WA *);
-extern "C" void Vfpu_Vec3Add(Vec3WA *, const Vec3WA *, const Vec3WA *);
-
-extern "C" void Vec3_RotateX(Vec3WA *, const Vec3WA *, float);
-
-extern "C" void GameCamera_OrbitX(GameCamera *orbit, float angle)
+void GameCamera_OrbitX(GameCamera *orbit, float angle)
 {
     GameCamera *orbitValue = orbit;
     Vec3WA offset, center, rotated;
@@ -16,7 +14,7 @@ extern "C" void GameCamera_OrbitX(GameCamera *orbit, float angle)
     Vec3WA *result = &sum;
     offset.y = delta.y;
     offset.z = delta.z;
-    Vec3_RotateX(out, &offset, angle);
+    Vec3_RotateX((Vec3 *)out, (Vec3 *)&offset, angle);
     center.x = orbitValue->target.x;
     center.y = orbitValue->target.y;
     center.z = orbitValue->target.z;

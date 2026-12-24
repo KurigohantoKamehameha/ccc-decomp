@@ -1,4 +1,5 @@
-struct ActorMotion;
+#include "game/look_at_funcs.h"
+
 struct Ax {
     float cur;
     char p4[8];
@@ -30,7 +31,7 @@ inline void Start(struct Ax *a, float to, int time, int mode, const float &d)
     a->off = d + a->cur;
 }
 
-extern "C" void LookAt_SetAngles(ActorMotion *actorMotion, int time, int mode, float x, float y, float z)
+void LookAt_SetAngles(ActorMotion *actorMotion, int time, int mode, float x, float y, float z)
 {
     S0 *s = (S0 *)actorMotion;
     int k = 3;

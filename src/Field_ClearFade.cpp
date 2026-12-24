@@ -1,9 +1,9 @@
-extern "C" void *Field_Get(void);
-extern "C" void FieldScene_ClearFade(void *);
+#include "game/field_funcs.h"
+#include "game/field_scene_funcs.h"
 
-extern "C" void Field_ClearFade(void)
+void Field_ClearFade(void)
 {
-    void *p = Field_Get();
+    void *p = (void *)Field_Get();
     if (p)
-        FieldScene_ClearFade(p);
+        FieldScene_ClearFade((FieldScene *)p);
 }

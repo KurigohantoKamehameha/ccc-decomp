@@ -2,16 +2,15 @@
 #include "game/effect_model.h"
 #include "game/uv_anim_data.h"
 #include "game/motion.h"
+#include "game/effect_heap_funcs.h"
+#include "game/effect_model_funcs.h"
+#include "game/heap_funcs.h"
+#include "game/model_funcs.h"
+#include "game/motion_funcs.h"
+#include "game/uv_anim_data_funcs.h"
 extern "C" char FileBuffer_vtable[1];
 
 extern "C" {
-void UvAnimData_Dtor(void *, int);
-void Motion_Dtor(void *, int);
-void Model_Dtor(void *, int);
-void *Heap_Get(int);
-void Heap_FreeOrFail(void *, void *);
-void EffectHeap_Free(void *);
-
 void EffectModel_Delete(EffectModel *effectModel)
 {
     if (effectModel) {

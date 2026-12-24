@@ -1,11 +1,10 @@
 #include "game/vec.h"
 #include "game/game_camera.h"
 #include "game/rng.h"
+#include "game/event_funcs.h"
+#include "game/game_camera_funcs.h"
+#include "game/libc_funcs.h"
 extern "C" {
-float sinf(float);
-float cosf(float);
-int rand(void);
-int Event_Get(void);
 extern int g_CameraShakeFrame;
 extern float g_CameraShakePhaseX, g_CameraShakePhaseY;
 }
@@ -22,7 +21,7 @@ inline float Max(float a, float b)
     return b;
 }
 
-extern "C" void GameCamera_UpdateShake(GameCamera *camera)
+void GameCamera_UpdateShake(GameCamera *camera)
 {
     if (!camera->shakeForever) {
         if (camera->shakeFrames < camera->shakeFrame || camera->shakeFrame == -1)

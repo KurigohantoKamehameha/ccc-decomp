@@ -1,4 +1,5 @@
 #include "game/minimap.h"
+#include "game/minimap_funcs.h"
 
 extern "C" {
 MinimapMark *Minimap_FindEnemyFlag(MinimapMarks *minimapMarks, int key)

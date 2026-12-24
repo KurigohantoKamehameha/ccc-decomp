@@ -1,5 +1,6 @@
-extern "C" {
+#include "game/osioki_funcs.h"
 
+extern "C" {
 typedef struct B B;
 
 struct B {

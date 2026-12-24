@@ -1,9 +1,9 @@
-#include "game/funcs.h"
 #include "game/sg_pack.h"
+#include "game/mem_funcs.h"
+#include "game/sg_pack_funcs.h"
 extern "C" struct SgPack *g_SgPack;
-extern "C" void SgPack_Ctor(struct SgPack *);
 
-extern "C" bool SgPack_Create(void)
+bool SgPack_Create(void)
 {
     if (!g_SgPack) {
         struct SgPack *r = 0;

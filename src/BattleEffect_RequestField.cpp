@@ -1,10 +1,12 @@
-extern "C" int g_BattleEffectLoader;
-extern "C" int BattleEffectLoader_RequestField(int, int, int);
+#include "game/battle_effect_funcs.h"
+#include "game/battle_effect_loader_funcs.h"
 
-extern "C" void BattleEffect_RequestField(int map)
+extern "C" int g_BattleEffectLoader;
+
+void BattleEffect_RequestField(int map)
 {
     if (g_BattleEffectLoader == 0) {
         return;
     }
-    BattleEffectLoader_RequestField(g_BattleEffectLoader, map, map);
+    BattleEffectLoader_RequestField((void *)g_BattleEffectLoader, map, map);
 }

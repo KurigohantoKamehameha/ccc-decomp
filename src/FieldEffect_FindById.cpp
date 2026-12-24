@@ -1,6 +1,8 @@
+#include "game/field_effect_funcs.h"
+
 extern "C" int EffectSlots_FindById(int);
 
-extern "C" int FieldEffect_FindById(int a)
+int FieldEffect_FindById(int a)
 {
     return EffectSlots_FindById(a);
 }

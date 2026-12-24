@@ -1,7 +1,8 @@
 #include "game/vec_copy.h"
+#include "game/bg_field_funcs.h"
+#include "game/collision_group_funcs.h"
 
 extern "C" {
-
 struct Obj {
     char pad[0x20];
     char sub[0x68];
@@ -24,8 +25,6 @@ struct Obj {
     int waveColor;
 };
 
-void CollisionGroup_Init(void *);
-
 void BgField_ResetState(void *oArg)
 {
     Obj *o = (Obj *)oArg;
@@ -42,6 +41,6 @@ void BgField_ResetState(void *oArg)
     o->dungeonAnimStep = 0;
     o->waveSpeed = 0.0f;
     o->waveColor = 0;
-    CollisionGroup_Init(o->sub);
+    CollisionGroup_Init((CollisionGroup *)o->sub);
 }
 }

@@ -1,12 +1,11 @@
 #include "game/atrac.h"
+#include "game/atrac_funcs.h"
 
 extern "C" {
-
 extern unsigned char g_At3Playing[1];
 extern unsigned char g_At3Stopping[1];
 extern int g_At3States[1];
 int sceAtracReleaseAtracID(int);
-void Atrac_CloseFile(Atrac *);
 
 void Atrac_Close(Atrac *a)
 {

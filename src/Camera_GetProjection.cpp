@@ -1,8 +1,8 @@
 #include "game/vec.h"
 #include "game/camera.h"
-extern "C" void Camera_BuildProjection(Camera *);
+#include "game/camera_funcs.h"
 
-extern "C" float *Camera_GetProjection(Camera *c)
+float *Camera_GetProjection(Camera *c)
 {
     if (c->dirty & 1) {
         Camera_BuildProjection(c);

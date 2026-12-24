@@ -1,4 +1,6 @@
-struct Shop;
+#include "game/item_funcs.h"
+#include "game/shop_funcs.h"
+
 extern "C" {
 typedef struct E
 {
@@ -14,8 +16,6 @@ typedef struct L
 } L;
 
 extern L g_ShopFiles;
-extern int Shop_IsEntryAvailable(int, int);
-extern void *Item_Find(int, int);
 
 void *Shop_GetItemAt(Shop *cat, int n)
 {
@@ -23,7 +23,7 @@ void *Shop_GetItemAt(Shop *cat, int n)
     E *e = g_ShopFiles.list;
     int i, k = 0;
     for (i = 0; i < count; i++) {
-        if (Shop_IsEntryAvailable((int)cat, i)) {
+        if (Shop_IsEntryAvailable(cat, i)) {
             void *r = Item_Find(e[i].kind, e[i].id);
             if (r) {
                 if (k == n)

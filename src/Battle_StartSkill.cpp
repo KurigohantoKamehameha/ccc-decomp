@@ -1,4 +1,5 @@
 #include "game/battle.h"
+#include "game/battle_funcs.h"
 
 struct Params {
     unsigned char f0;
@@ -30,7 +31,7 @@ struct Params {
 
 extern "C" void BattleUnit_StartSkill(BattleUnit *, int, Params *);
 
-extern "C" void Battle_StartSkill(Battle *battle, int index, int id)
+void Battle_StartSkill(Battle *battle, int index, int id)
 {
     Params params;
     BattleUnit_StartSkill(Battle_UnitAt(battle->units, index), id, &params);

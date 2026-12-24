@@ -1,6 +1,19 @@
 #include "game/save.h"
 #include "game/game_camera.h"
 #include "game/vec_copy.h"
+#include "game/effect_system_funcs.h"
+#include "game/file_funcs.h"
+#include "game/file_ref_funcs.h"
+#include "game/frame_funcs.h"
+#include "game/game_camera_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/save_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/tex_bank_funcs.h"
+#include "game/title_funcs.h"
 extern "C" GameCamera *g_Camera;
 extern "C" {
 extern void *g_Title;
@@ -9,28 +22,7 @@ extern void *g_TitleEffectPack;
 extern void *g_Sound;
 extern char s_interface_title_title_main_dat[1], s_interface_title_title_bg_dat[1], s_interface_title_0000_txb[1],
     s_interface_title_0001_mob[1], s_interface_title_msg_bin[1], s_effect_field_ef_title_efp[1];
-int LayoutRes_Load(void *, int, int);
-int TexBank_Load(void *, int, int);
-int ResTable_Add(void *, int);
-void *LayoutRes_Get(int, int);
-void Mob_MoveRootParts(void *, Pos3W *);
-void Mob_SetFrame(void *, int);
-void Mob_SetPriority(void *, int);
-void FileRef_Load(void *, void *, void *);
-void *File_Load(void *, int, int, int, int, int);
 void EffectSystem_AddPack(void *, int, int);
-void GameCamera_SetMode(GameCamera *, int, int);
-void GameCamera_SetFov(GameCamera *, float);
-void GameCamera_SetRoll(GameCamera *, float);
-int EffectSystem_IsOpen(void);
-void EffectSystem_Open(void);
-void *Mem_New(unsigned);
-void Title_Ctor(void *);
-void Title_CreateMobs(void *);
-void Save_Reset(void);
-void Sound_SetBgmLevel(void *, unsigned char);
-void Sound_SetVoiceLevel(void *, unsigned char);
-void Frame_SetEffectsBeforeUi(int);
 
 inline unsigned char Se()
 {
@@ -43,9 +35,9 @@ inline unsigned char Bg()
 }
 
 struct Snd {
-    void Se(unsigned char v) { Sound_SetBgmLevel(this, v); }
+    void Se(unsigned char v) { Sound_SetBgmLevel((Sound *)this, v); }
 
-    void Bg(unsigned char v) { Sound_SetVoiceLevel(this, v); }
+    void Bg(unsigned char v) { Sound_SetVoiceLevel((Sound *)this, v); }
 };
 
 inline Snd *g_Snd()
@@ -60,17 +52,17 @@ void Title_LoadAssets(void)
     pos.y = 136.0f;
     pos.z = 0.0f;
     if (!g_Title) {
-        LayoutRes_Load(s_interface_title_title_main_dat, 0x43, 1);
-        LayoutRes_Load(s_interface_title_title_bg_dat, 0x42, 1);
+        LayoutRes_Load(s_interface_title_title_main_dat, 0x43, (void *)1);
+        LayoutRes_Load(s_interface_title_title_bg_dat, 0x42, (void *)1);
         TexBank_Load(s_interface_title_0000_txb, 0x10E, 0);
         ResTable_Add(s_interface_title_0001_mob, 0x1B);
-        Mob_MoveRootParts(LayoutRes_Get(0x43, 1), &pos);
+        Mob_MoveRootParts(LayoutRes_Get(0x43, 1), (const Vec3A *)&pos);
         Mob_SetFrame(LayoutRes_Get(0x43, 1), 0x10E);
         Mob_SetPriority(LayoutRes_Get(0x43, 1), 6);
-        Mob_MoveRootParts(LayoutRes_Get(0x42, 1), &pos);
+        Mob_MoveRootParts(LayoutRes_Get(0x42, 1), (const Vec3A *)&pos);
         Mob_SetFrame(LayoutRes_Get(0x42, 1), 0x10E);
         Mob_SetPriority(LayoutRes_Get(0x42, 1), 0);
-        FileRef_Load(s_interface_title_msg_bin, &g_TitleText, &g_TitleTextSize);
+        FileRef_Load((int)s_interface_title_msg_bin, (FileRef *)&g_TitleText, (int)&g_TitleTextSize);
         g_TitleEffectPack = File_Load(s_effect_field_ef_title_efp, 0, 0, -1, 0, 0);
         EffectSystem_AddPack(g_TitleEffectPack, 1, 0);
         if (g_Camera) {
@@ -92,11 +84,11 @@ void Title_LoadAssets(void)
         void *r = 0;
         void *p = Mem_New(0xB0);
         if (p) {
-            Title_Ctor(p);
+            Title_Ctor((State *)p);
             r = p;
         }
         g_Title = r;
-        Title_CreateMobs(r);
+        Title_CreateMobs((Title *)r);
         Save_Reset();
         g_Snd()->Se(g_Save.config.bgmVolume);
         g_Snd()->Bg(g_Save.config.voiceVolume);

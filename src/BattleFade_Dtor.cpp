@@ -1,4 +1,5 @@
-#include "game/funcs.h"
+#include "game/battle_fade_funcs.h"
+#include "game/mem_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {

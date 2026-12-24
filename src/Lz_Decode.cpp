@@ -1,8 +1,9 @@
+#include "game/heap_funcs.h"
+#include "game/lz_funcs.h"
+
 extern "C" {
 extern unsigned char D_08B6B3C8[0x1000];
 extern const char D_089BE668[1];
-void *Heap_Get(int);
-void *Heap_NewOrFail(void *, int, int, int, const char *, int);
 
 static inline void ReadByte(const unsigned char *p, int *out)
 {

@@ -1,5 +1,9 @@
-#include "game/funcs.h"
 #include "game/dlist.h"
+#include "game/collision_group_funcs.h"
+#include "game/d_list_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/vfpu_funcs.h"
 
 inline void *operator new(unsigned n)
 {
@@ -18,12 +22,7 @@ struct T {
     T() {}
 };
 
-extern "C" void DList_Init(DListNode *);
-extern "C" void Vfpu_Mat4Identity(float *);
-extern "C" void *memcpy(void *, const void *, unsigned int);
-extern "C" void DList_InsertBefore(void *, DListNode *);
-
-extern "C" void *CollisionGroup_Add(int a, char *list, int c, void *mat)
+void *CollisionGroup_Add(int a, char *list, int c, void *mat)
 {
     T *t = new T;
     if (t) {
@@ -37,7 +36,7 @@ extern "C" void *CollisionGroup_Add(int a, char *list, int c, void *mat)
         } else
             Vfpu_Mat4Identity(t->matrix);
         t->node.data = t;
-        DList_InsertBefore(list + 0x50, &t->node);
+        DList_InsertBefore((DListNode *)(list + 0x50), &t->node);
     }
     return t;
 }

@@ -1,11 +1,12 @@
 #include "game/value_anims.h"
+#include "game/key_anim_funcs.h"
+#include "game/texture_anim_funcs.h"
 
 extern "C" float g_ParticleStep;
-extern "C" TextureKey *KeyAnim_AdvanceStep(TextureKeyAnim *, int, int, float);
 
-extern "C" void TextureAnim_Update(TextureKeyAnim *textureKeyAnim, int p1)
+void TextureAnim_Update(TextureKeyAnim *textureKeyAnim, int p1)
 {
-    TextureKey *r0 = KeyAnim_AdvanceStep(textureKeyAnim, p1, 0xC, g_ParticleStep);
+    TextureKey *r0 = (TextureKey *)KeyAnim_AdvanceStep((KeyAnim *)textureKeyAnim, (void *)p1, 0xC, g_ParticleStep);
     if (!(r0 == 0)) {
         if (textureKeyAnim->texture != r0->texture) {
             textureKeyAnim->texture = r0->texture;

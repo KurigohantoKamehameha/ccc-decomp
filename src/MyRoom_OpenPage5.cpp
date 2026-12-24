@@ -1,6 +1,6 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/my_room.h"
+#include "game/layout_funcs.h"
+#include "game/my_room_funcs.h"
 
 struct R {
     int a;
@@ -12,10 +12,7 @@ struct R {
     unsigned char g;
 };
 
-extern "C" void MyRoom_SetParam(void *, struct R *);
-extern "C" void MyRoom_SetPhase(void *, int);
-
-extern "C" void MyRoom_OpenPage5(MyRoom *myRoom)
+void MyRoom_OpenPage5(MyRoom *myRoom)
 {
     struct R r;
     r.a = myRoom->param[0];
@@ -25,8 +22,8 @@ extern "C" void MyRoom_OpenPage5(MyRoom *myRoom)
     r.f = myRoom->param[5];
     r.g = myRoom->finished;
     r.b = myRoom->params[5];
-    MyRoom_SetParam(myRoom->state, &r);
+    MyRoom_SetParam(myRoom->state, (const MyRoomParam *)&r);
     myRoom->page = 5;
-    Layout_PlayMotion(((char *)&myRoom->background), 15, 1, 0);
-    MyRoom_SetPhase(myRoom->state, 20);
+    Layout_PlayMotion(&myRoom->background, 15, 1, 0);
+    MyRoom_SetPhase((MyRoom *)myRoom->state, 20);
 }

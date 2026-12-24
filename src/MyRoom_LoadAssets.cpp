@@ -1,11 +1,10 @@
 #include "game/save.h"
-struct MyRoom;
+#include "game/libc_funcs.h"
+#include "game/my_room_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" {
 extern char D_089BCFC0[1], D_089BCFC8[1], D_089BCFDC[1], D_089BCFE8[1], D_089BCFF4[1], D_089BD000[1];
-void *memset(void *, int, unsigned int);
-int sprintf(char *, const char *, ...);
-int TexBank_Load(char *, int, int);
 
 int MyRoom_LoadAssets(MyRoom *myRoom)
 {

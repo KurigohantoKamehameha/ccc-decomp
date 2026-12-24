@@ -1,11 +1,11 @@
 #include "game/model.h"
 #include "game/model_data.h"
 #include "game/model_parts.h"
+#include "game/libc_funcs.h"
+#include "game/model_funcs.h"
+#include "game/tex_ref_funcs.h"
 
 extern "C" {
-char *strstr(const char *, const char *);
-void TexRef_SetTexture(void *, void *);
-
 void Model_RestoreTexture(Model *o, char *s)
 {
     int i, j;
@@ -14,14 +14,14 @@ void Model_RestoreTexture(Model *o, char *s)
             if (strstr(((struct ModelTexture *)((ModelData *)o->data)->textures)[i].name, s) &&
                 ((struct ModelTexture *)((ModelData *)o->data)->textures)[i].texture) {
                 if ((((ModelData *)o->data)->flags & 4) == 0) {
-                    TexRef_SetTexture(((char *)o->textures) + i * 0x18,
+                    TexRef_SetTexture((TexRef *)(((char *)o->textures) + i * 0x18),
                         ((struct ModelTexture *)((ModelData *)o->data)->textures)[i].texture);
                 } else {
                     void *p = ((ModelData *)o->data)->textureResources[i];
                     if (p)
-                        TexRef_SetTexture(((char *)o->textures) + i * 0x18, p);
+                        TexRef_SetTexture((TexRef *)(((char *)o->textures) + i * 0x18), p);
                     else
-                        TexRef_SetTexture(((char *)o->textures) + i * 0x18,
+                        TexRef_SetTexture((TexRef *)(((char *)o->textures) + i * 0x18),
                             ((struct ModelTexture *)((ModelData *)o->data)->textures)[i].texture);
                 }
                 for (j = 0; j < ((ModelData *)o->data)->materialCount; j++) {

@@ -2,27 +2,19 @@
 #include "game/event.h"
 #include "game/actor_funcs.h"
 #include "game/save.h"
+#include "game/chara_data_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/chara_pack_funcs.h"
+#include "game/chara_param_funcs.h"
+#include "game/event_funcs.h"
+#include "game/event_res_funcs.h"
+#include "game/var_funcs.h"
 
 extern "C" {
 extern const char D_089BD878[];
-int CharaParam_FindIndex(int);
-int Chara_GetLevel(Actor *);
-void Chara_ReleaseResources(Actor *, unsigned char);
-int CharaData_Find(int);
-void CharaData_Free(int);
-void Var_Set(int, int);
-void CharaPack_ReleaseByCharaId(int);
-void CharaPack_Spawn(int, int, int, int, int, int, unsigned char, void *, int, int, int, int, int, int, unsigned char,
-    unsigned char, unsigned char, unsigned char, unsigned char);
-int EventRes_HasPakId(void *, int);
-int EventRes_GetServantPakIndex(void *, int);
-void EventRes_ReleaseById(void *, int, int);
-void EventRes_ReleasePakById(void *, int);
-void Event_LoadFiles2(void *);
-void Event_LoadFilesById(void *, int);
 }
 
-extern "C" void Event_ReloadServant(Event *o, int kind)
+void Event_ReloadServant(Event *o, int kind)
 {
     int who = kind;
     int old = g_Save.chosenServantCostume;
@@ -45,16 +37,16 @@ extern "C" void Event_ReloadServant(Event *o, int kind)
         int x = -1;
         char *w = 0;
         Chara_ReleaseResources(a, 1);
-        int r = CharaData_Find(id);
+        int r = (int)CharaData_Find(id);
         if (r)
-            CharaData_Free(r);
+            CharaData_Free((CharacterData *)r);
         if (k == 1) {
             w = ((char *)&g_Save.servantParam);
             Var_Set(0x13, who);
             x = 1;
         }
         CharaPack_ReleaseByCharaId(id);
-        CharaPack_Spawn(f18, k, id, x, f24, n80, 1, w, m, 0, who, n84, -1, 0, 0, 1, 1, 1, 1);
+        CharaPack_Spawn(f18, k, id, x, f24, n80, 1, (int)w, m, 0, who, n84, -1, 0, 0, 1, 1, 1, 1);
         a = Actor_FindByName(D_089BD878);
         if (a) {
             Actor_SetPosVec(a, &pos);

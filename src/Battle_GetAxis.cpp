@@ -1,5 +1,8 @@
 #include "game/actor.h"
 #include "game/vec_ops.h"
+#include "game/battle_funcs.h"
+#include "game/model_funcs.h"
+#include "game/vfpu_funcs.h"
 
 struct Fv {
     float v[3];
@@ -77,10 +80,6 @@ struct Battle {
     Ls units;
 };
 
-extern "C" {
-void Model_GetWorldMatrixById(void *, int, Mtx *);
-}
-
 inline void MulH(Pos3W &o, const Pos3W &a, float k)
 {
     float j = k * 0.5f;
@@ -134,7 +133,7 @@ inline void Bone(Unit *u, Mtx &m)
     if (!u) {
         m.pos.x = m.pos.y = m.pos.z = 0.0f;
     } else
-        Model_GetWorldMatrixById(((char *)&u->actor->model), 0, &m);
+        Model_GetWorldMatrixById(&u->actor->model, 0, &m);
 }
 
 inline void Bn2(Unit *u, Mtx *m)
@@ -142,7 +141,7 @@ inline void Bn2(Unit *u, Mtx *m)
     if (!u) {
         m->pos.x = m->pos.y = m->pos.z = 0.0f;
     } else
-        Model_GetWorldMatrixById(((char *)&u->actor->model), 0, m);
+        Model_GetWorldMatrixById(&u->actor->model, 0, m);
 }
 
 inline Unit *At(Unit **u, int i)
@@ -156,7 +155,7 @@ inline void Gb(Unit **us, int i, Mtx &m)
     if (!u) {
         m.pos.x = m.pos.y = m.pos.z = 0.0f;
     } else
-        Model_GetWorldMatrixById(((char *)&u->actor->model), 0, &m);
+        Model_GetWorldMatrixById(&u->actor->model, 0, &m);
 }
 
 inline void Mtx::Bn(Unit *u)
@@ -164,7 +163,7 @@ inline void Mtx::Bn(Unit *u)
     if (!u) {
         pos.x = pos.y = pos.z = 0.0f;
     } else
-        Model_GetWorldMatrixById(((char *)&u->actor->model), 0, this);
+        Model_GetWorldMatrixById(&u->actor->model, 0, this);
 }
 
 inline bool Kd(Unit *u)
@@ -257,7 +256,7 @@ inline Unit *Uck(Unit **b, int i)
     return b[i];
 }
 
-extern "C" void Battle_GetAxis(Battle *battle, Pos3W *dir, Pos3W *mid)
+void Battle_GetAxis(Battle *battle, Pos3W *dir, Pos3W *mid)
 {
     Pos3W sum, half, n;
     Pos3W *ps = &sum;

@@ -2,6 +2,14 @@
 #include "game/battle.h"
 #include "game/battle_hud.h"
 #include "game/rng.h"
+#include "game/battle_action_funcs.h"
+#include "game/battle_cmd_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/battle_hud_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/game_camera_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/sound_funcs.h"
 
 struct Turns {
     HudTurn v[2];
@@ -56,34 +64,9 @@ inline bool Bt(unsigned int v, unsigned int b)
     return (v & b) != 0;
 }
 
-extern "C" int rand(void);
 extern "C" {
 extern void *g_Camera;
 extern void *g_Sound;
-int Sound_PlaySeIndex(void *, int, bool, int, int, int);
-void GameCamera_SetMode(void *, int, int);
-void GameCamera_StartKeyShot(void *, int);
-int Battle_GetActionTime(int, int);
-void Battle_SelectUnitAction(Battle *, int, int, int);
-void Battle_SetChain(Battle *, int);
-void BattleUnit_StartAction(BattleUnit *, int);
-int Battle_IsUnitUp(Battle *, int, int);
-int BattleAction_IsBreak(int);
-int BattleAction_IsGuard(int);
-int Battle_GetChain(Battle *);
-void BattleHud_ShowEven(void *);
-int BattleAction_IsSkill(int);
-void BattleUnit_ClearHits(BattleUnit *);
-int BattleCmd_IsAttack(void *);
-int BattleCmd_IsBreak(void *);
-int BattleCmd_IsGuard(void *);
-int BattleCmd_IsSkill(void *);
-int Battle_JudgeSkills(Battle *, void **, int, unsigned char *);
-int Battle_JudgeCmds(Battle *, void **);
-int Battle_GetUnitActionForCmd(Battle *, int, void *, int);
-void BattleUnit_UpdateScript(BattleUnit *);
-void BattleUnit_Update(BattleUnit *);
-void Battle_StartActions(Battle *);
 }
 
 struct Hv {
@@ -116,7 +99,7 @@ inline void SetT(Battle *s, int i, int a, int b, int c)
 
 inline void Se2(int n, bool c)
 {
-    Sound_PlaySeIndex(g_Sound, n, c, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex((Sound *)g_Sound, n, c, 0, 0x7F, 0x40);
 }
 
 inline void Se(int n)
@@ -131,7 +114,7 @@ inline void Draw(Battle *s)
         s->unitFlags[j] |= 0x20;
         s->unitFlags[j] |= 0x100;
     }
-    GameCamera_SetMode(g_Camera, 0xE, 0);
+    GameCamera_SetMode((GameCamera *)g_Camera, 0xE, 0);
 }
 
 inline void Miss(Battle *s)
@@ -140,7 +123,7 @@ inline void Miss(Battle *s)
         s->helpKinds[j] = 0xF;
         s->unitFlags[j] |= 0x400;
     }
-    GameCamera_SetMode(g_Camera, 0xE, 0);
+    GameCamera_SetMode((GameCamera *)g_Camera, 0xE, 0);
 }
 
 inline int L39(BattleUnitArray &l, int i)
@@ -151,7 +134,7 @@ inline int L39(BattleUnitArray &l, int i)
 
 inline int PI(Battle *s, BattleUnitArray &l, int i)
 {
-    return Battle_GetActionTime(s->side[i].action, L39(l, i));
+    return Battle_GetActionTime(s->side[i].action, (unsigned int *)L39(l, i));
 }
 
 inline void Dn(Battle *s, bool *done, int i, int v)
@@ -188,7 +171,7 @@ inline BattleUnit *Gx(BattleUnitArray *l, int i)
     return l->At(i);
 }
 
-extern "C" void Battle_ResolveAction(Battle *battle)
+void Battle_ResolveAction(Battle *battle)
 {
     bool b4 = (battle->timeFlags & 4) != 0, b8 = (battle->timeFlags & 8) != 0, b10 = (battle->timeFlags & 0x10) != 0,
          b20 = (battle->timeFlags & 0x20) != 0;
@@ -202,7 +185,7 @@ extern "C" void Battle_ResolveAction(Battle *battle)
     battle->extraAttacker = -1;
     int best = -1;
     if (battle->actionIdx == 0 && Gr(battle->units.u, 0))
-        GameCamera_StartKeyShot(g_Camera, Gr(battle->units.u, 0)->kind);
+        GameCamera_StartKeyShot((GameCameraView *)g_Camera, Gr(battle->units.u, 0)->kind);
     if (!b4) {
         if (battle->actionIdx == 0)
             ((BattleHudView *)battle->hud)->One(1, 0, 0);
@@ -230,13 +213,13 @@ extern "C" void Battle_ResolveAction(Battle *battle)
         void *c = (void *)battle->side[i].cmd[battle->actionIdx];
         if (u->stunTurns > 0)
             Dn(battle, done, i, 2);
-        else if (Bt(u->statusMask, 2) && BattleCmd_IsAttack(c))
+        else if (Bt(u->statusMask, 2) && BattleCmd_IsAttack((int)c))
             Dn(battle, done, i, 3);
-        else if ((u->statusMask & 1) && BattleCmd_IsBreak(c))
+        else if ((u->statusMask & 1) && BattleCmd_IsBreak((int)c))
             Dn(battle, done, i, 3);
-        else if (Bt(u->statusMask, 4) && BattleCmd_IsGuard(c))
+        else if (Bt(u->statusMask, 4) && BattleCmd_IsGuard((int)c))
             Dn(battle, done, i, 3);
-        else if (Bt(u->statusMask, 8) && BattleCmd_IsSkill(c))
+        else if (Bt(u->statusMask, 8) && BattleCmd_IsSkill((int)c))
             Dn(battle, done, i, 3);
         else if (Bt(u->ailmentFlags, 8) && Lk(battle->side, i, battle->actionIdx))
             Dn(battle, done, i, 4);
@@ -277,9 +260,9 @@ extern "C" void Battle_ResolveAction(Battle *battle)
                         cs[i] = (void *)battle->side[i].cmd[battle->actionIdx];
                         cs[o] = 0;
                         unsigned char t = 0;
-                        int r = Battle_JudgeSkills(battle, cs, battle->actionIdx - 1, &t);
+                        int r = Battle_JudgeSkills(battle, (int *)cs, battle->actionIdx - 1, &t);
                         if (r == -1)
-                            r = Battle_JudgeCmds(battle, cs);
+                            r = Battle_JudgeCmds(battle, (int *)cs);
                         if (r != -1) {
                             Battle_SelectUnitAction(battle, i, 0, 1);
                             best = r;
@@ -327,7 +310,7 @@ extern "C" void Battle_ResolveAction(Battle *battle)
                     r = 1;
             }
             ids[i] = battle->side[i].action =
-                Battle_GetUnitActionForCmd(battle, i, (void *)battle->side[i].cmd[battle->actionIdx], r);
+                Battle_GetUnitActionForCmd(battle, i, (int)((void *)battle->side[i].cmd[battle->actionIdx]), r);
             if (!Battle_IsUnitUp(battle, i, battle->actionIdx)) {
                 battle->unitFlags[i] |= 2;
                 if (ok)
@@ -341,9 +324,9 @@ extern "C" void Battle_ResolveAction(Battle *battle)
                 cs[0] = (void *)battle->side[0].cmd[battle->actionIdx];
                 cs[1] = (void *)battle->side[1].cmd[battle->actionIdx];
                 unsigned char t = 0;
-                r = Battle_JudgeSkills(battle, cs, battle->actionIdx - 1, &t);
+                r = Battle_JudgeSkills(battle, (int *)cs, battle->actionIdx - 1, &t);
                 if (r == -1)
-                    r = Battle_JudgeCmds(battle, cs);
+                    r = Battle_JudgeCmds(battle, (int *)cs);
             }
         } else
             r = (battle->unitFlags[0] & 2) != 0;
@@ -357,7 +340,7 @@ extern "C" void Battle_ResolveAction(Battle *battle)
                     battle->helpKinds[j] = 0xF;
                     battle->unitFlags[j] |= 0x20;
                 }
-                GameCamera_SetMode(g_Camera, 0xE, 0);
+                GameCamera_SetMode((GameCamera *)g_Camera, 0xE, 0);
                 BattleHud_ShowEven(((BattleHudView *)battle->hud));
             }
             if (ids[0] == 8 || ids[1] == 8) {
@@ -449,14 +432,14 @@ extern "C" void Battle_ResolveAction(Battle *battle)
                 BattleUnitArray &l = battle->units;
                 l.u[1]->condFlags |= 0x10;
             }
-            battle->helpKinds[0] = Battle_GetActionTime(battle->side[1].action, Gr(battle->units.u, 1)->actionTimes);
+            battle->helpKinds[0] = Battle_GetActionTime(battle->side[1].action, (unsigned int *)(Gr(battle->units.u, 1)->actionTimes));
         } else if (r == 8) {
             battle->unitFlags[1] |= 0x200;
             {
                 BattleUnitArray &l = battle->units;
                 l.u[0]->condFlags |= 0x10;
             }
-            battle->helpKinds[1] = Battle_GetActionTime(battle->side[0].action, Gr(battle->units.u, 0)->actionTimes);
+            battle->helpKinds[1] = Battle_GetActionTime(battle->side[0].action, (unsigned int *)(Gr(battle->units.u, 0)->actionTimes));
         } else if (r == 9) {
             battle->unitFlags[0] |= 0x200;
             {
@@ -577,7 +560,7 @@ extern "C" void Battle_ResolveAction(Battle *battle)
             battle->side[i].chainCount = 0;
         }
         if (((Hv *)battle)->v[0xF8]->Gw(i) == -1) {
-            if ((battle->unitFlags[i] & 2) && BattleCmd_IsSkill((void *)battle->side[i].cmd[battle->actionIdx])) {
+            if ((battle->unitFlags[i] & 2) && BattleCmd_IsSkill((int)((void *)battle->side[i].cmd[battle->actionIdx]))) {
                 St(battle, i, 0);
                 Se(0x72);
             }

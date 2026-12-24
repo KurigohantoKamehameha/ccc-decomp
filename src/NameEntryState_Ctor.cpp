@@ -1,8 +1,8 @@
 #include "game/name_entry.h"
 #include "game/state_of.h"
+#include "game/libc_funcs.h"
 
 extern "C" MethodPtr D_089B84C0;
-extern "C" void *memset(void *, int, unsigned int);
 
 extern "C" StateOf<NameEntryParams> *NameEntryState_Ctor(StateOf<NameEntryParams> *s)
 {

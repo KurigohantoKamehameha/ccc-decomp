@@ -1,9 +1,6 @@
 #include "game/model.h"
-
-extern "C" {
-float Motion_GetLength(int);
-void Model_AdvanceMotion(Model *);
-}
+#include "game/model_funcs.h"
+#include "game/motion_funcs.h"
 
 void Model_AdvanceMotion(Model *a)
 {
@@ -25,7 +22,7 @@ void Model_AdvanceMotion(Model *a)
     if (!((int)a->motion))
         return;
     {
-        float end = Motion_GetLength(((int)a->motion));
+        float end = Motion_GetLength((Motion *)a->motion);
         float h, lo, cur, hi, l;
         h = a->rangeEnd;
         cur = a->frame;

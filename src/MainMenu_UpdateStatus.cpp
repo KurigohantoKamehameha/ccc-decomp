@@ -1,5 +1,8 @@
 #include "game/layout.h"
 #include "game/main_menu.h"
+#include "game/main_menu_status_page_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/status_menu_funcs.h"
 
 extern "C" {
 struct P {
@@ -9,19 +12,12 @@ struct P {
 
 extern char MainMenu_UpdateMain_method[1];
 void MainMenu_SetParam(void *, struct P *);
-void MainMenuStatusPage_Enter(void *);
 void MainMenu_SetPhase(void *, int);
-void StatusMenu_Open(void);
 void MainMenu_PlayLeave(struct MainMenu *);
-int StatusMenu_IsReady(void);
 int MainMenu_IsLeaveDone(struct MainMenu *);
-void StatusMenu_Start(void);
-int StatusMenu_IsDone(void);
 void MainMenu_PlayReturn(struct MainMenu *);
 int MainMenu_IsReturnDone(struct MainMenu *);
 void MainMenu_SetState(void *, char *, int);
-void MainMenuStatusPage_Leave(void *);
-void Layout_Update(Layout *);
 
 void MainMenu_UpdateStatus(MainMenu *menu)
 {

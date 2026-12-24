@@ -1,3 +1,7 @@
+#include "game/chara_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/random_funcs.h"
+
 struct A;
 
 struct D {
@@ -10,16 +14,6 @@ struct D {
     float multiplier;
     int damageCut, critBonus;
 };
-
-extern "C" {
-int rand(void);
-int Chara_GetStrength(A *);
-int Chara_GetLevel(A *);
-int Chara_GetEndurance(A *);
-int Chara_GetLuck(A *);
-int Chara_GetAgility(A *);
-int Random_Range(int, int, int);
-}
 
 struct Rng {
     unsigned int s, f4;
@@ -51,7 +45,7 @@ inline int Roll()
 
 inline float Def(A *b)
 {
-    float def = Chara_GetEndurance(b);
+    float def = Chara_GetEndurance((Actor *)b);
     return 512.0f - def;
 }
 
@@ -71,11 +65,11 @@ inline int Range(const int &a, int b, int c)
 extern "C" int Damage_CalcPhysical(A *actor, A *b, D *d)
 {
     float zero = 0.0f;
-    float atk = Chara_GetStrength(actor);
+    float atk = Chara_GetStrength((Actor *)actor);
     if (!(atk < 128.0f))
         atk = (atk - 128.0f) * 0.25f + 128.0f;
-    float lv = Chara_GetLevel(actor) + atk;
-    atk = lv * Chara_GetLevel(actor) * 0.125f + atk;
+    float lv = Chara_GetLevel((Actor *)actor) + atk;
+    atk = lv * Chara_GetLevel((Actor *)actor) * 0.125f + atk;
     float def = Def(b) * 0.001953125f;
     float total = atk * def;
     float rate = d->multiplier;
@@ -88,8 +82,8 @@ extern "C" int Damage_CalcPhysical(A *actor, A *b, D *d)
     Floor(guard, 0.0f);
     float crit = 1.0f;
     if (d->canCrit && !d->reduction) {
-        float k = (Chara_GetLuck(actor) - Chara_GetAgility(b) + 100) * 25.0f;
-        int c = Clamp((int)(k / (0x200 - Chara_GetLuck(actor)) + d->critMod) + d->critBonus, 0, 100);
+        float k = (Chara_GetLuck((Actor *)actor) - Chara_GetAgility((Actor *)b) + 100) * 25.0f;
+        int c = Clamp((int)(k / (0x200 - Chara_GetLuck((Actor *)actor)) + d->critMod) + d->critBonus, 0, 100);
         if (c > 0) {
             if (Roll() <= c) {
                 d->crit = true;
@@ -97,7 +91,7 @@ extern "C" int Damage_CalcPhysical(A *actor, A *b, D *d)
             }
         }
     }
-    float luck = (Chara_GetAgility(actor) - Chara_GetAgility(b)) * 0.5f;
+    float luck = (Chara_GetAgility((Actor *)actor) - Chara_GetAgility((Actor *)b)) * 0.5f;
     int bot, top;
     if (!(luck <= zero)) {
         top = (int)(luck + 271.0f);

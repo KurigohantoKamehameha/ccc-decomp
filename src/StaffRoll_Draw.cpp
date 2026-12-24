@@ -1,11 +1,12 @@
 #include "game/layout.h"
 #include "game/staff_roll.h"
+#include "game/staff_roll_funcs.h"
 
 extern "C" int Layout_NegatePriorities(Layout *);
 extern "C" int Layout_Draw(Layout *);
 extern "C" int Layout_RestorePriorities(Layout *);
 
-extern "C" int StaffRoll_Draw(StaffRoll *roll)
+int StaffRoll_Draw(StaffRoll *roll)
 {
     Layout_NegatePriorities((Layout *)((char *)&roll->layout));
     Layout_Draw((Layout *)((char *)&roll->layout));

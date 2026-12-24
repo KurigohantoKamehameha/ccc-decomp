@@ -1,7 +1,7 @@
 #include "game/vec.h"
 #include "game/effect.h"
+#include "game/effect_funcs.h"
 extern "C" {
-
 typedef struct Ent28 {
     Vec3 position;
     Vec3 color;

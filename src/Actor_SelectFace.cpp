@@ -1,19 +1,18 @@
 #include "game/actor_funcs.h"
+#include "game/model_funcs.h"
 
 extern "C" {
 extern int g_FaceShapeNames[4], g_FacePartsShapeNames[4];
-int Model_FindMesh(Model *, int);
-void Model_ShowMesh(Model *, int, int);
 }
 
 template <int *names> inline void ShowOnly(Model *model, int shape)
 {
-    if (Model_FindMesh(model, names[shape])) {
+    if (Model_FindMesh((int)model, (char *)names[shape])) {
         for (int i = 0; i < 4; i++) {
             if (i != shape)
-                Model_ShowMesh(model, names[i], 0);
+                Model_ShowMesh(model, (const char *)names[i], 0);
         }
-        Model_ShowMesh(model, names[shape], 1);
+        Model_ShowMesh(model, (const char *)names[shape], 1);
     }
 }
 

@@ -1,12 +1,12 @@
 #include "game/field_scene.h"
+#include "game/field_scene_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 struct L {
     int n;
     int off[1];
 };
-
-int strcmp(const char *, const char *);
 
 int FieldScene_FindPoint(FieldScene *fieldScene, char *name)
 {

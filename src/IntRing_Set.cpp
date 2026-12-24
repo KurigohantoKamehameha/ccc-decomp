@@ -1,4 +1,5 @@
 #include "game/int_ring.h"
+#include "game/int_ring_funcs.h"
 struct S3;
 struct S2;
 
@@ -10,7 +11,7 @@ struct S2 {
     int value;
 };
 
-extern "C" int IntRing_Set(IntRing *intRing, int *p1, int p2)
+int IntRing_Set(IntRing *intRing, int *p1, int p2)
 {
     if (((S3 *)intRing->data) == 0) {
         return 0;

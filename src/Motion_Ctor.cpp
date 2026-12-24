@@ -1,6 +1,7 @@
 #include "game/motion.h"
+#include "game/motion_funcs.h"
 
-extern "C" Motion *Motion_Ctor(Motion *s)
+Motion *Motion_Ctor(Motion *s)
 {
     s->data = 0;
     s->id = -1;

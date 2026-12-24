@@ -1,22 +1,17 @@
 #include "game/model.h"
 #include "game/effect_model.h"
+#include "game/effect_model_funcs.h"
+#include "game/model_funcs.h"
+#include "game/psp_funcs.h"
 
 extern "C" {
-int sceGuGetAllStatus(void);
-void sceGuSetAllStatus(int);
-void sceGuDisable(int);
-void sceGuEnable(int);
-void sceGuDepthMask(int);
-void sceGuTexOffset(float, float);
-void sceGuTexFilter(int, int);
 int UvAnimData_GetMatrix(int, int, float *, float);
-void Model_DrawLists(Model *);
 
 void EffectModel_Draw(EffectModel *effectModel)
 {
     if (effectModel->visible) {
         Model *y = (Model *)effectModel->model;
-        int st = sceGuGetAllStatus();
+        int st = (int)sceGuGetAllStatus();
         float m[16];
         if (y->alpha / 255.0f == 1.0f) {
             sceGuEnable(1);
@@ -36,7 +31,7 @@ void EffectModel_Draw(EffectModel *effectModel)
         sceGuTexFilter(1, 1);
         Model_DrawLists(y);
         sceGuDisable(10);
-        sceGuSetAllStatus(st);
+        sceGuSetAllStatus((void *)st);
         sceGuDepthMask(1);
     }
 }

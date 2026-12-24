@@ -1,4 +1,5 @@
 #include "game/dungeon_select.h"
+#include "game/dungeon_select_funcs.h"
 
 struct V {
     int a;
@@ -6,9 +7,7 @@ struct V {
     bool f;
 };
 
-extern "C" void DungeonSelect_SetParam(void *, struct V *);
-
-extern "C" void DungeonSelect_CommitSelection(DungeonSelect *dungeonSelect)
+void DungeonSelect_CommitSelection(DungeonSelect *dungeonSelect)
 {
     struct V t;
     t.a = dungeonSelect->cursor;

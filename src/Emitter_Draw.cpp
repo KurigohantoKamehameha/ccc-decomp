@@ -1,17 +1,12 @@
 #include "game/emitter.h"
+#include "game/effect_render_funcs.h"
+#include "game/emitter_funcs.h"
+#include "game/particle_funcs.h"
+#include "game/particle_list_funcs.h"
+#include "game/position_keys_funcs.h"
+#include "game/psp_funcs.h"
 
 extern "C" {
-void Emitter_SetBlend(Emitter *);
-void EffectRender_Begin2D(void);
-void EffectRender_Begin3D(void);
-int PositionKeys_GetAttachKind(int);
-void sceGuSetStatus(int, int);
-void *ParticleList_First(void *);
-void *ParticleList_Next(void *);
-void Particle_Draw(void *, Emitter *, int);
-void Emitter_DrawBatch(Emitter *, int);
-void Emitter_DrawByKind(Emitter *, int);
-
 void Emitter_Draw(Emitter *o, int x)
 {
     Emitter_SetBlend(o);
@@ -19,14 +14,14 @@ void Emitter_Draw(Emitter *o, int x)
         EffectRender_Begin2D();
     else
         EffectRender_Begin3D();
-    if (PositionKeys_GetAttachKind(o->positionKeys) == 0x12)
+    if (PositionKeys_GetAttachKind((char *)o->positionKeys) == 0x12)
         sceGuSetStatus(1, 0);
     if (o->kind) {
         void *e;
-        for (e = ParticleList_First(((char *)&o->particles)); e; e = ParticleList_Next(((char *)&o->particles)))
-            Particle_Draw(e, o, x);
+        for (e = ParticleList_First(&o->particles); e; e = ParticleList_Next(&o->particles))
+            Particle_Draw((Particle *)e, o, x);
     } else
-        Emitter_DrawBatch(o, x);
+        Emitter_DrawBatch(o, (void *)x);
     Emitter_DrawByKind(o, x);
 }
 }

@@ -1,3 +1,5 @@
+#include "game/chara_data_funcs.h"
+
 #define NULL 0
 
 #ifdef __cplusplus

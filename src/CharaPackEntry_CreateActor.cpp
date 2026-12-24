@@ -1,10 +1,8 @@
 #include "game/chara_pack_entry.h"
+#include "game/chara_pack_entry_funcs.h"
 
 extern "C" {
 extern void *Chara_LoadModel(int, int, int, int, int, int, int, int, int, int, int, int, int, int, int);
-extern void CharaPackEntry_SetupMaster(CharaPackInfo *);
-extern void CharaPackEntry_SetupServant(CharaPackInfo *);
-extern void CharaPackEntry_SetupNpc(CharaPackInfo *);
 
 void CharaPackEntry_CreateActor(CharaPackInfo *info)
 {

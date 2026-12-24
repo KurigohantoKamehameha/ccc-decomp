@@ -1,5 +1,11 @@
 #include "game/vec.h"
 #include "game/actor_motion.h"
+#include "game/model_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/look_turn_funcs.h"
+#include "game/vfpu_funcs.h"
+#include "game/look_at_funcs.h"
+#include "game/mat4_funcs.h"
 
 struct __attribute__((aligned(16))) IMat {
     int m[16];
@@ -20,27 +26,12 @@ struct Turn {
 
 extern "C" {
 IMat Actor_GetBodyMatrix(int);
-void Model_GetWorldMatrixById(int, int, IMat *);
-float Mat4_GetPitch(IMat *);
-float Mat4_GetYaw(IMat *);
-void LookAt_UpdateTarget(ActorMotion *, const Vec3WA *, const Vec3WA *);
-void LookAt_SetRange(ActorMotion *, float);
-void Vfpu_Mat4Identity(Mat *);
-void sceVfpuMatrix4RotY(Mat *, Mat *, float);
-void Vfpu_Mat4TransformVec4(Vec4A *, Mat *, Vec4A *);
-void LookAt_GetAngle(int, const Vec3WA *, const Vec3WA *, const Vec3WA *, float *);
 float Angle_AbsDiff(float, float);
 float Angle_Wrap360(float);
-int LookTurn_IsInRange(Turn *);
 bool Angle_IsFar(float, float, float);
 float Angle_Diff(float, float);
-double fabs(double);
 extern const double D_089A8560;
-void LookTurn_StepPitch(Turn *, int, bool, bool);
-void LookTurn_EasePitch(Turn *, int, bool);
 Vec3 Angle_RotateY(const Vec3 *, float);
-void LookTurn_EaseYaw(Turn *, int, bool);
-void LookTurn_StepYaw(Turn *, int, bool, bool);
 }
 
 inline float Sq(const Vec3WA &v)
@@ -71,7 +62,7 @@ inline void RotFwd(Vec3WA &dir, const Vec3WA *rot)
     dir.z = v.z;
 }
 
-extern "C" void LookAt_Update(ActorMotion *motion, const Vec3WA *pos, const Vec3WA *rot, float spd)
+void LookAt_Update(ActorMotion *motion, const Vec3WA *pos, const Vec3WA *rot, float spd)
 {
     if (motion->charaId < 0)
         return;
@@ -89,11 +80,11 @@ extern "C" void LookAt_Update(ActorMotion *motion, const Vec3WA *pos, const Vec3
             const IMat &q = t;
             m = q;
         } else
-            Model_GetWorldMatrixById(motion->model, 2, &m);
+            Model_GetWorldMatrixById((Model *)motion->model, 2, &m);
         ang.x = Mat4_GetPitch(&m);
         ang.y = Mat4_GetYaw(&m);
     }
-    LookAt_UpdateTarget(motion, pos, &ang);
+    LookAt_UpdateTarget(motion, (const Pos3W *)pos, (const Pos3W *)&ang);
     LookAt_SetRange(motion, spd);
     Vec3WA *pd = &dir;
     Fwd(dir);
@@ -115,7 +106,7 @@ extern "C" void LookAt_Update(ActorMotion *motion, const Vec3WA *pos, const Vec3
     if (motion->state == 3)
         yaw = motion->offset.x + motion->target.x;
     else
-        LookAt_GetAngle(0, (Vec3WA *)&motion->position, pos, rot, &yaw);
+        LookAt_GetAngle(0, (const Vec3 *)((Vec3WA *)&motion->position), (const Vec3 *)pos, rot, &yaw);
     bool en = false, en2;
     if (motion->state != 3) {
         if (Angle_AbsDiff(motion->offset.x, yaw) < 60.0f)
@@ -129,7 +120,7 @@ extern "C" void LookAt_Update(ActorMotion *motion, const Vec3WA *pos, const Vec3
     if (motion->state == 3)
         pitch = motion->offset.y + motion->target.y;
     else {
-        LookAt_GetAngle(1, (Vec3WA *)&motion->position, pos, rot, &pitch);
+        LookAt_GetAngle(1, (const Vec3 *)((Vec3WA *)&motion->position), (const Vec3 *)pos, rot, &pitch);
         pitch = Angle_Wrap360(pitch);
     }
     if (motion->state != 3) {
@@ -144,7 +135,7 @@ extern "C" void LookAt_Update(ActorMotion *motion, const Vec3WA *pos, const Vec3
             en = false;
             en2 = false;
         }
-        if (!LookTurn_IsInRange((Turn *)&motion->y) && !motion->ignoreRange) {
+        if (!LookTurn_IsInRange((MotionAxis *)((Turn *)&motion->y)) && !motion->ignoreRange) {
             en = false;
             en2 = false;
         }
@@ -159,11 +150,11 @@ extern "C" void LookAt_Update(ActorMotion *motion, const Vec3WA *pos, const Vec3
     if (motion->state != 3) {
         if (fabs(dd) > D_089A8560 || !en) {
             bool neg = dd < 0.0f;
-            LookTurn_StepPitch((Turn *)&motion->x, !neg, en, keep);
+            LookTurn_StepPitch((MotionAxis *)((Turn *)&motion->x), !neg, en, keep);
         }
     } else {
         bool c = motion->x.start > motion->x.target;
-        LookTurn_EasePitch((Turn *)&motion->x, !c, en);
+        LookTurn_EasePitch((MotionAxis *)((Turn *)&motion->x), !c, en);
     }
     motion->y.goal = pitch;
     {
@@ -185,8 +176,8 @@ extern "C" void LookAt_Update(ActorMotion *motion, const Vec3WA *pos, const Vec3
         if (!((a.z * b.x - a.x * b.z) < 0.0f))
             s = 1;
         if (motion->state == 3)
-            LookTurn_EaseYaw((Turn *)&motion->y, s, en2);
+            LookTurn_EaseYaw((MotionAxis *)((Turn *)&motion->y), s, en2);
         else
-            LookTurn_StepYaw((Turn *)&motion->y, s, en2, free);
+            LookTurn_StepYaw((MotionAxis *)((Turn *)&motion->y), s, en2, free);
     }
 }

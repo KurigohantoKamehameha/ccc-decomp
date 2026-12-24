@@ -1,3 +1,5 @@
+#include "game/area_route_funcs.h"
+
 struct S1 {
     char pad0[0x50];
     int f50;
@@ -5,7 +7,7 @@ struct S1 {
 
 extern "C" S1 *g_AreaRoute;
 
-extern "C" void AreaRoute_Close(void)
+void AreaRoute_Close(void)
 {
     if (g_AreaRoute == 0) {
         return;

@@ -1,29 +1,17 @@
 #include "game/layout.h"
 #include "game/sg.h"
+#include "game/sg_asset_funcs.h"
+#include "game/sg_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
 extern const char Sg_UpdateClose_method[1], s_chr_img[1];
 int MenuInput_IsCrossPressed(unsigned int);
 int MenuInput_IsCirclePressed(int);
 void Sg_SetState(void *, const char *, int);
-void Sg_SetPhase(void *, int);
-void Sg_SetParam(void *, SgParams *);
-char *Sg_GetCharaPakName(Sg *, int);
 void Pak_Request(char *, int, int, int, int);
-void Layout_PlayMotion(Layout *, int, bool, bool);
-int Layout_IsMotionStop(Layout *);
 int MenuInput_SelectUpDownWrap(SgParams *, int, int);
-void SgAsset_Request(void *, int, int);
-int Sg_IsAllUnlocked(Sg *);
-void Sg_RotateListForward(Sg *);
-void Sg_RotateListBack(Sg *);
-int Layout_GetFrame(Layout *);
-void Sg_RefreshListParts(Sg *);
-void Sg_RefreshUnlockedList(Sg *);
 int Pak_PendingCount(void);
-void Sg_LoadChara(Sg *, int);
-int SgAsset_IsLoaded(void *);
-void Layout_SetPartNamed(Layout *, const char *, int);
 
 inline void Finish(Sg *s, SgParams *cur, void *asset)
 {

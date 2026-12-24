@@ -3,6 +3,15 @@
 #include "game/script.h"
 #include "game/effect.h"
 #include "game/actor_funcs.h"
+#include "game/collision_data_funcs.h"
+#include "game/vfpu_funcs.h"
+#include "game/script_funcs.h"
+#include "game/script_op_funcs.h"
+#include "game/field_obj_funcs.h"
+#include "game/model_funcs.h"
+#include "game/bg_field_funcs.h"
+#include "game/screen_break_funcs.h"
+#include "game/libc_funcs.h"
 
 struct EffectView : Effect {
     void Set13(bool on) { flags = (flags & ~0x2000) | (on << 13); }
@@ -58,14 +67,6 @@ struct Cam {
 };
 
 extern "C" Cam g_ScriptContext;
-extern "C" unsigned int strlen(const char *s);
-extern "C" void *memcpy(void *d, const void *s, unsigned int n);
-extern "C" void Vfpu_Vec3Sub(Vec3Copy *, const Vec3WA *, const Vec3WA *);
-extern "C" void Vfpu_Vec3Add(Vec3Copy *, const Vec3WA *, const Vec3WA *);
-extern "C" void Vfpu_Vec3Normalize(Vec3Copy *, const Vec3WA *);
-extern "C" void Vfpu_Vec3Scale(Vec3Copy *, const Vec3WA *, float);
-extern "C" void Vfpu_Mat4Identity(Mat *);
-extern "C" void Vfpu_Mat4Mul(Mat *, Mat *, Mat *);
 
 inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
 {
@@ -121,12 +122,10 @@ extern "C" void FieldEffect_Add(void);
 extern "C" EffectView *EffectSystem_CreateWithCallback(int id, int a, void (*cb)(void));
 extern "C" void Effect_ApplySpawnParams(EffectView *t);
 extern "C" int Effect_CreateWithRange(int a, int b, int *pc);
-extern "C" void ScreenBreak_Start(int a);
 extern "C" void FieldEffect_FollowActorAlways(void);
 extern "C" void FieldEffect_FollowActor(void);
 extern "C" void FieldEffect_FollowObj(void);
 extern "C" void FieldEffect_UpdateTimeScale(void);
-extern "C" void ScreenBreak_FadeOut(void);
 extern "C" void Effect_Delete(void *a);
 extern "C" void FieldEffect_DeleteById(int a);
 extern "C" void FieldEffect_DeleteByKey2(int a);
@@ -134,12 +133,6 @@ extern "C" void FieldEffect_SetScaleById(int a, float f);
 extern "C" void FieldEffect_SetScaleByKey2(int a, float f);
 extern "C" void FieldEffect_SpawnWithAlpha(int a);
 extern "C" EffectView *FieldEffect_Attach(Pl *p, int a, int b, int c, float f);
-extern "C" void Model_GetWorldMatrixById(void *a, int b, Mtx *m);
-extern "C" void *BgField_GetCollision(void);
-extern "C" int CollisionData_RayCast(void *a, Vec3WA *b, Vec3WA *c, int d, int e, Vec3WA *f, int g, int h, int i);
-extern "C" float sinf(float f);
-extern "C" float cosf(float f);
-extern "C" Obj *FieldObj_FindByName(int *pc, int a);
 extern "C" EffectView *FieldEffect_FindById(int a);
 extern "C" EffectView *FieldEffect_FindByKey2(int a);
 extern "C" void Effect_RequestEnd(EffectView *m);
@@ -158,7 +151,7 @@ inline void Scale(Mat *m, const Vec4A *v)
     Vfpu_Mat4Mul(m, m, &sm);
 }
 
-extern "C" int *ScriptOp_1E(Script *s)
+int *ScriptOp_1E(Script *s)
 {
     int *a;
     int *b;
@@ -401,7 +394,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         case 3:
             if (C.player) {
                 Mtx m;
-                Model_GetWorldMatrixById(C.player->resource, *b, &m);
+                Model_GetWorldMatrixById((Model *)C.player->resource, *b, &m);
                 C.pos.x = m.x;
                 C.pos.y = m.y;
                 C.pos.z = m.z;
@@ -428,7 +421,7 @@ extern "C" int *ScriptOp_1E(Script *s)
                 bot.x = C.pos.x;
                 bot.y = C.pos.y - 100.0f;
                 bot.z = C.pos.z;
-                int hit = CollisionData_RayCast(BgField_GetCollision(), &top, &bot, 1, 1, &out, 0, 0, 0);
+                int hit = (int)CollisionData_RayCast((CollisionMesh *)BgField_GetCollision(), &top, &bot, 1, 1, (Vec4A *)&out, 0, 0, 0);
                 if (hit)
                     C.pos.y = out.y;
             } else {
@@ -445,7 +438,7 @@ extern "C" int *ScriptOp_1E(Script *s)
                 Vec4A t;
                 Vec4A sc;
                 Vec4A *psc = &sc;
-                Model_GetWorldMatrixById(C.player->resource, *b, (Mtx *)&C.mat);
+                Model_GetWorldMatrixById((Model *)C.player->resource, *b, (Mtx *)&C.mat);
                 t = C.mat.r3;
                 sc.x = 100.0f;
                 sc.y = 100.0f;
@@ -475,7 +468,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         case 7:
             if (C.player->partner) {
                 Mtx m;
-                Model_GetWorldMatrixById(C.player->partner->resource, *b, &m);
+                Model_GetWorldMatrixById((Model *)C.player->partner->resource, *b, &m);
                 C.pos.x = m.x;
                 C.pos.y = m.y;
                 C.pos.z = m.z;
@@ -498,7 +491,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         case 9:
             if (C.player) {
                 Mtx m;
-                Model_GetWorldMatrixById(C.player->resource, *b, &m);
+                Model_GetWorldMatrixById((Model *)C.player->resource, *b, &m);
                 C.pos.x = m.x - C.player->pos.x;
                 C.pos.y = m.y - C.player->pos.y;
                 C.pos.z = m.z - C.player->pos.z;
@@ -517,7 +510,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         case 10:
             if (C.player->partner) {
                 Mtx m;
-                Model_GetWorldMatrixById(C.player->partner->resource, *b, &m);
+                Model_GetWorldMatrixById((Model *)C.player->partner->resource, *b, &m);
                 C.pos.x = C.mat.m[12] = m.x - C.player->partner->pos.x;
                 C.pos.y = C.mat.m[13] = m.y - C.player->partner->pos.y;
                 C.pos.z = C.mat.m[14] = m.z - C.player->partner->pos.z;
@@ -636,7 +629,7 @@ extern "C" int *ScriptOp_1E(Script *s)
         int *p;
         int n;
         s->pc = Script_ReadOpOperand(s, pc, &a);
-        o = FieldObj_FindByName(s->pc, *a);
+        o = (Obj *)FieldObj_FindByName((const char *)s->pc, *a);
         pc = s->pc;
         n = strlen((const char *)pc) + 1;
         s->pc = pc + ((n + 3) & ~3) / 4;

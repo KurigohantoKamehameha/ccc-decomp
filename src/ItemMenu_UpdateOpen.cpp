@@ -1,6 +1,10 @@
 #include "game/layout.h"
 #include "game/part_id.h"
 #include "game/state_prop.h"
+#include "game/scroll_bar_funcs.h"
+#include "game/surface_funcs.h"
+#include "game/menu_indicator_funcs.h"
+#include "game/layout_funcs.h"
 
 struct Surface {
     char p[0x20];
@@ -43,21 +47,11 @@ struct S {
 
 extern "C" {
 void ItemMenu_SetPhase(void *, int);
-void Layout_Setup(void *, int, int, int, bool, bool);
 extern const PartId D_089B757C[7];
 extern const char *g_ItemMenuOpenParts[4];
-void Layout_SetPartNamed(void *, const char *, int);
-void Layout_ShowPartNamed(void *, const char *, bool);
-void Layout_PlayMotion(void *, int, int, int);
-void Surface_SetResource(void *, int);
 extern int D_089BB8A8;
-void MenuIndicator_Init(void *);
-void Layout_SetPriority(void *, int);
 int ItemMenu_CountItems(S *);
 int ItemMenu_CountEquips(S *);
-void ScrollBar_SetupEx(void *, float, float, int, int, float, int, int);
-void ScrollBar_SetAdditive(void *);
-int Layout_IsMotionStop(void *);
 extern const MethodValue ItemMenu_UpdateMain_method;
 void ItemMenu_SetState(void *, const MethodValue &, bool);
 }
@@ -126,12 +120,12 @@ extern "C" void ItemMenu_UpdateOpen(void *sArg)
         break;
     }
     case 1: {
-        Layout_Setup(s->l50, 0x406, 0x406, 0x135, true, true);
+        Layout_Setup((Layout *)s->l50, 0x406, 0x406, 0x135, true, true);
         for (unsigned int i = 0; i < 7; i++)
-            Layout_SetPartNamed(s->l50, D_089B757C[i].name, D_089B757C[i].id);
+            Layout_SetPartNamed((Layout *)s->l50, D_089B757C[i].name, D_089B757C[i].id);
         for (unsigned int i = 0; i < 4; i++)
-            Layout_ShowPartNamed(s->l50, g_ItemMenuOpenParts[i], false);
-        Layout_PlayMotion(s->l50, 0, 0, 0);
+            Layout_ShowPartNamed((Layout *)s->l50, g_ItemMenuOpenParts[i], false);
+        Layout_PlayMotion((Layout *)s->l50, 0, 0, 0);
         for (int i = 0; i < 6; i++) {
             K2(&s->row[i].a, 0x1350015, 13);
             Fl(&s->row[i].a, D_089BB8A8);
@@ -143,17 +137,17 @@ extern "C" void ItemMenu_UpdateOpen(void *sArg)
             I14(&s->pair[i].a, 0x1340000);
             I14(&s->pair[i].b, 0x134000E);
         }
-        MenuIndicator_Init(s->indicator);
-        Layout_SetPriority(s->indicator, 14);
+        MenuIndicator_Init((Layout *)s->indicator);
+        Layout_SetPriority((Layout *)s->indicator, 14);
         int n = Count(s);
         float h = (float)n;
-        ScrollBar_SetupEx(s->scrollBar, 126.0f, h * 21.0f, 0xFFBA8914, 0xFF293E00, h, 1, 14);
-        ScrollBar_SetAdditive(s->scrollBar);
+        ScrollBar_SetupEx((ScrollBar *)s->scrollBar, 126.0f, h * 21.0f, 0xFFBA8914, 0xFF293E00, h, 1, 14);
+        ScrollBar_SetAdditive((ScrollBar *)s->scrollBar);
         ItemMenu_SetPhase(s->state, 2);
         break;
     }
     case 2:
-        if (Layout_IsMotionStop(s->l50) == 1)
+        if (Layout_IsMotionStop((Layout *)s->l50) == 1)
             ItemMenu_SetState(s->state, ItemMenu_UpdateMain_method, false);
         break;
     }

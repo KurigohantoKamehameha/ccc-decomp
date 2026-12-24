@@ -1,12 +1,13 @@
-#include "game/funcs.h"
 #include "game/bg_field.h"
+#include "game/area_funcs.h"
+#include "game/bg_field_funcs.h"
+#include "game/field_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/pak_funcs.h"
 
 extern "C" {
 extern char D_08A20220[1], D_08A20238[1];
 extern unsigned char g_ResidentRequested;
-int Area_IsDungeon(int id);
-int Area_UsesDungeonPaks(int id);
-int sprintf(char *buf, const char *fmt, ...);
 
 int Field_RequestResidentPak(int id)
 {

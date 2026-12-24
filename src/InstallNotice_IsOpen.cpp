@@ -1,6 +1,6 @@
 #include "game/install_notice.h"
+#include "game/install_notice_funcs.h"
 extern "C" {
-
 typedef struct InstallNotice InstallNotice;
 
 int InstallNotice_IsOpen(InstallNotice *installNotice)

@@ -1,11 +1,12 @@
+#include "game/layout_script_funcs.h"
+
 struct U {
     unsigned f;
 };
-extern "C" struct U *LayoutScript_GetPart(void *, void *);
 
-extern "C" bool LayoutScript_ShowPart(void *script, void *part, bool on)
+bool LayoutScript_ShowPart(void *script, void *part, bool on)
 {
-    struct U *u = LayoutScript_GetPart(script, part);
+    struct U *u = (U *)LayoutScript_GetPart((Script *)script, (int)part);
     if (!u)
         return false;
     if (on == true)

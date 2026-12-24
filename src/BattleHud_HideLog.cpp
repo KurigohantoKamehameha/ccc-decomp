@@ -1,13 +1,13 @@
 #include "game/layout.h"
 #include "game/battle_hud.h"
+#include "game/battle_hud_funcs.h"
+#include "game/layout_funcs.h"
 extern "C" int g_LayoutHidden;
-extern "C" int BattleHud_HideLogParts();
-extern "C" int Layout_SetFlags(void *, int);
 
-extern "C" void BattleHud_HideLog(BattleHud *hud)
+void BattleHud_HideLog(BattleHud *hud)
 {
     hud->logFadeState = 0;
     hud->logFadeFrame = 0;
-    BattleHud_HideLogParts();
-    Layout_SetFlags(((char *)&hud->helpLayout), g_LayoutHidden);
+    BattleHud_HideLogParts(hud);
+    Layout_SetFlags(&hud->helpLayout, g_LayoutHidden);
 }

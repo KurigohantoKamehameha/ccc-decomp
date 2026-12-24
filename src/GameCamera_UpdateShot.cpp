@@ -1,10 +1,9 @@
 #include "game/battle.h"
 #include "game/battle_camera.h"
 #include "game/vec_ops.h"
-
-extern "C" {
-void Vec3_RotateAxis(Pos3W *, const Pos3W *, const Pos3W *, float);
-}
+#include "game/battle_funcs.h"
+#include "game/vec3_funcs.h"
+#include "game/vfpu_funcs.h"
 
 inline void Add3(Pos3W &o, const Pos3W &a, const Pos3W &b)
 {
@@ -299,7 +298,7 @@ inline float Rad(float w)
 
 inline void Rot2(Pos3W *r, const Pos3W *a, const Pos3W *u, float w)
 {
-    Vec3_RotateAxis(r, a, u, w * 0.017453292f);
+    Vec3_RotateAxis((Vec3W *)r, (Vec3W *)a, (Vec3W *)u, w * 0.017453292f);
 }
 
 inline void Rot3(Pos3W &r, const Pos3W &a, const Pos3W &u, float w)
@@ -307,29 +306,29 @@ inline void Rot3(Pos3W &r, const Pos3W &a, const Pos3W &u, float w)
     Pos3W *pr = &r;
     const Pos3W *pa = &a, *pu = &u;
     w = w * 0.017453292f;
-    Vec3_RotateAxis(pr, pa, pu, w);
+    Vec3_RotateAxis((Vec3W *)pr, (Vec3W *)pa, (Vec3W *)pu, w);
 }
 
 inline void Rot4(Pos3W &r, const Pos3W &a, const Pos3W &u, const float &w)
 {
-    Vec3_RotateAxis(&r, &a, &u, w * 0.017453292f);
+    Vec3_RotateAxis((Vec3W *)&r, (Vec3W *)&a, (Vec3W *)&u, w * 0.017453292f);
 }
 
 inline Pos3W Rot5(const Pos3W &a, const Pos3W &u, float w)
 {
     Pos3W r;
-    Vec3_RotateAxis(&r, &a, &u, w * 0.017453292f);
+    Vec3_RotateAxis((Vec3W *)&r, (Vec3W *)&a, (Vec3W *)&u, w * 0.017453292f);
     return r;
 }
 
 inline void Rot6(Pos3W *r, const Pos3W &a, const Pos3W &u, float w)
 {
-    Vec3_RotateAxis(r, &a, &u, w * 0.017453292f);
+    Vec3_RotateAxis((Vec3W *)r, (Vec3W *)&a, (Vec3W *)&u, w * 0.017453292f);
 }
 
 inline void Rot(Pos3W &r, const Pos3W &a, const Pos3W &u, float w)
 {
-    Vec3_RotateAxis(&r, &a, &u, w * 0.017453292f);
+    Vec3_RotateAxis((Vec3W *)&r, (Vec3W *)&a, (Vec3W *)&u, w * 0.017453292f);
 }
 
 extern "C" void GameCamera_UpdateShot(Cam *cam)
@@ -422,7 +421,7 @@ extern "C" void GameCamera_UpdateShot(Cam *cam)
                 const Pos3W *pd = &dir;
                 Sub3(df, p, q);
                 float len = LenB(df);
-                Vec3_RotateAxis(&r, pd, pu, w * 0.017453292f);
+                Vec3_RotateAxis((Vec3W *)&r, (Vec3W *)pd, (Vec3W *)pu, w * 0.017453292f);
                 Mul3(df, r, len);
                 Add3(m, q, df);
                 p = m;

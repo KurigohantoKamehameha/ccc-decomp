@@ -1,7 +1,9 @@
+#include "game/effect_screen_funcs.h"
+
 extern "C" int g_FrameIndex;
 extern "C" char *sceGeEdramGetAddr(void);
 
-extern "C" char *EffectScreen_GetShownBuffer(void)
+char *EffectScreen_GetShownBuffer(void)
 {
     char *p = sceGeEdramGetAddr();
     if (g_FrameIndex & 1)

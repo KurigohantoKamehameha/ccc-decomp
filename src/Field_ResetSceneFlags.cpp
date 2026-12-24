@@ -1,8 +1,8 @@
-#include "game/funcs.h"
+#include "game/field_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/game_state_funcs.h"
+
 extern "C" {
-
-void GameState_SetAiValue(int);
-
 void Field_ResetSceneFlags(void)
 {
     int var_a0;

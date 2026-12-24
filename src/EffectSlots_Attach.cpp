@@ -1,17 +1,12 @@
 #include "game/effect.h"
 #include "game/effect_slot.h"
+#include "game/effect_bone_funcs.h"
+#include "game/effect_slots_funcs.h"
+#include "game/effect_system_funcs.h"
+#include "game/field_effect_funcs.h"
 
 extern "C" {
 extern unsigned short g_EffectCallbackAfterFlag;
-void EffectBone_MoveParticles(void);
-void FieldEffect_Add(void);
-void FieldEffect_UpdateMode3(void);
-void FieldEffect_UpdateMode4(void);
-void FieldEffect_UpdateMode5(void);
-void FieldEffect_UpdateMode6(void);
-void FieldEffect_UpdateMode7(void);
-Effect *EffectSystem_CreateWithCallback(int, int, void (*)(void));
-struct EffectSlot *EffectSlots_Find(Effect *);
 
 Effect *EffectSlots_Attach(int p0, int p1, int p2, int p3, float f0)
 {
@@ -20,7 +15,7 @@ Effect *EffectSlots_Attach(int p0, int p1, int p2, int p3, float f0)
     if (p1 == -1) {
         return 0;
     }
-    t = EffectSystem_CreateWithCallback(p1, 1, FieldEffect_Add);
+    t = (Effect *)EffectSystem_CreateWithCallback(p1, 1, (unsigned char *)FieldEffect_Add);
     sub = 0;
     if (t) {
         if (f0 >= 0.0f) {

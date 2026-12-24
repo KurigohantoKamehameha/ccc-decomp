@@ -1,6 +1,8 @@
+#include "game/field_trigger_funcs.h"
+
 extern "C" int g_TriggerCurrent;
 
-extern "C" int FieldTrigger_GetCurrent(void)
+int FieldTrigger_GetCurrent(void)
 {
     return g_TriggerCurrent;
 }

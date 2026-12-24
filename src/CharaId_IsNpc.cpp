@@ -1,4 +1,6 @@
-extern "C" int CharaId_IsNpc(int p0)
+#include "game/chara_id_funcs.h"
+
+int CharaId_IsNpc(int p0)
 {
     if (p0 == 0xD0) {
         return 1;

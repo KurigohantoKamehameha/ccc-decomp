@@ -1,6 +1,7 @@
 #include "game/int_ring.h"
+#include "game/int_ring_funcs.h"
 
-extern "C" int IntRing_Get(IntRing *intRing, int *out, unsigned int i)
+int IntRing_Get(IntRing *intRing, int *out, unsigned int i)
 {
     if (intRing->data && i < intRing->size) {
         *out = intRing->data[i];

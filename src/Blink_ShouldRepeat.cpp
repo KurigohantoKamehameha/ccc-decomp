@@ -1,7 +1,8 @@
 #include "game/actor.h"
 #include "game/rng.h"
+#include "game/blink_funcs.h"
 
-extern "C" int Blink_ShouldRepeat(Actor *actor)
+int Blink_ShouldRepeat(Actor *actor)
 {
     if (!actor->hiAgain) {
         Rng r;

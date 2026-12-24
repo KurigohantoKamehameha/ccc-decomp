@@ -1,11 +1,6 @@
 #include "game/actor_funcs.h"
-
-extern "C" {
-void sceGuFog(float, float, unsigned int);
-void sceGuEnable(int);
-void Model_SetFog(Model *, float, float, unsigned int);
-void Model_SetFlags(Model *, int);
-}
+#include "game/model_funcs.h"
+#include "game/psp_funcs.h"
 
 void Actor_ApplyOverlay(Actor *actor)
 {

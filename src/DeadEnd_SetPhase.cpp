@@ -1,6 +1,7 @@
 #include "game/screen_state.h"
+#include "game/dead_end_funcs.h"
 
-extern "C" void DeadEnd_SetPhase(ScreenState *screenState, int x)
+void DeadEnd_SetPhase(ScreenState *screenState, int x)
 {
     screenState->phase = x;
 }

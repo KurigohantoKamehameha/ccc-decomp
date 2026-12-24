@@ -1,6 +1,6 @@
 #include "game/script_state.h"
+#include "game/script_funcs.h"
 extern "C" {
-
 typedef struct TT TT;
 typedef struct Script Script;
 

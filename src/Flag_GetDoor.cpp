@@ -1,4 +1,6 @@
-#include "game/funcs.h"
+#include "game/area_funcs.h"
+#include "game/flag_funcs.h"
+
 extern "C" {
 typedef struct G2 {
     int a;
@@ -8,7 +10,6 @@ typedef struct G2 {
 } G2;
 
 extern G2 g_GameState;
-extern int Area_GetFloor(int);
 
 int Flag_GetDoor(int id)
 {

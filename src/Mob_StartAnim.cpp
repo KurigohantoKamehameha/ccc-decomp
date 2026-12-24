@@ -3,6 +3,10 @@
 #include "game/mob.h"
 #include "game/vec.h"
 #include "game/mob_part.h"
+#include "game/libc_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/vfpu_funcs.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -13,16 +17,7 @@ typedef struct Pack {
     MobAnimEntry *items;
 } Pack;
 
-Pack *ResTable_Get(int);
-MobAnimEntry *ResTable_GetItem(int, int);
 int Mob_SampleTrack(Mob *, MobKey *, MobAnim *, int, int, int);
-void Vfpu_Mat4Identity(Mat44A *);
-void Vfpu_Mat4Mul(Mat44A *, const Mat44A *, const Mat44A *);
-void sceVfpuMatrix4RotX(Mat44A *, const Mat44A *, float);
-void sceVfpuMatrix4RotY(Mat44A *, const Mat44A *, float);
-void sceVfpuMatrix4RotZ(Mat44A *, const Mat44A *, float);
-void Vfpu_Mat4Translate(Mat44A *, const Mat44A *, const Vec4A *);
-void *memcpy(void *, const void *, unsigned int);
 
 static inline void Apply4(Mob *o, MobPart *p, MobKey *k, MobAnim *h, int i, int t)
 {
@@ -40,7 +35,7 @@ MobAnimEntry *Mob_StartAnim(Mob *o, int pack, int id, int frame)
     int i, j;
     if (pack == -1) {
         for (i = 0; i < o->packCount; i++) {
-            Pack *p = ResTable_Get(o->packs[i]);
+            Pack *p = (Pack *)ResTable_Get(o->packs[i]);
             if (p)
                 for (j = 0; j < p->n; j++)
                     if (p->items[j].id == id) {
@@ -49,7 +44,7 @@ MobAnimEntry *Mob_StartAnim(Mob *o, int pack, int id, int frame)
                     }
         }
     } else
-        e = ResTable_GetItem(o->packs[pack], id);
+        e = (MobAnimEntry *)ResTable_GetItem(o->packs[pack], id);
     if (e) {
         if (((int)o->flags) & 4) {
             Mat44A a, b;

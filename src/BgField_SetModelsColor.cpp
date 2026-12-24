@@ -1,4 +1,5 @@
-struct BgField;
+#include "game/bg_field_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

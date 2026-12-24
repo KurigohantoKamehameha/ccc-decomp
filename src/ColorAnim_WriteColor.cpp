@@ -1,5 +1,7 @@
 #include "game/color_anim.h"
 #include "game/anim_timing.h"
+#include "game/math_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 typedef struct Key
@@ -19,8 +21,6 @@ typedef struct Track
 } Track;
 
 extern Track *ColorAnim_FindKeys(ColorAnim *, int, Key **, Key **);
-extern float Vfpu_Fabsf(float);
-extern void Math_Lerp(float *, float, float, float);
 
 void ColorAnim_WriteColor(ColorAnim *colorAnim, int a1, unsigned int *dst, float time)
 {

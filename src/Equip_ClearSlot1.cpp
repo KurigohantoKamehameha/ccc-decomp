@@ -1,11 +1,12 @@
 #include "game/save.h"
 #include "game/actor_funcs.h"
 #include "game/game_flags.h"
+#include "game/equip_funcs.h"
+#include "game/master_funcs.h"
 Save;
 GameState;
-extern "C" int Master_ClearEquip(int, int, int);
 
-extern "C" void Equip_ClearSlot1(void)
+void Equip_ClearSlot1(void)
 {
     g_Save.equip1Category = -1;
     g_Save.equip1Id = -1;

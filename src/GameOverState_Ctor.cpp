@@ -1,3 +1,5 @@
+#include "game/game_over_state_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

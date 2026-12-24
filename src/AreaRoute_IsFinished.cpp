@@ -1,10 +1,12 @@
+#include "game/area_route_funcs.h"
+
 struct P {
     char pad[0x50];
     int f;
 };
 extern "C" struct P *g_AreaRoute;
 
-extern "C" int AreaRoute_IsFinished(void)
+int AreaRoute_IsFinished(void)
 {
     if (g_AreaRoute == 0)
         return 1;

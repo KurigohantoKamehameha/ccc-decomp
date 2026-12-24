@@ -3,21 +3,13 @@
 extern "C" {
 #include "game/pad.h"
 #include "game/name_entry.h"
+#include "game/layout_funcs.h"
+#include "game/menu_input_funcs.h"
+#include "game/name_entry_funcs.h"
 extern const char NameEntry_UpdateMessage_method[1], NameEntry_UpdateConfirm_method[1], NameEntry_UpdateName_method[1];
 int NameEntry_IsPrevState(void *, const char *);
-void NameEntry_SetPhase(void *, int);
 void NameEntry_SetState(void *, const char *, int);
-void Layout_PlayMotion(Layout *, int, int, int);
-int Layout_IsMotionStop(Layout *);
 int NameEntry_UpdateCursor(NameEntry *);
-int MenuInput_IsCirclePressed(int);
-char *NameEntry_GetTableChar(NameEntry *, int);
-void NameEntry_WriteNickChar(NameEntry *, char *);
-void NameEntry_DeleteNickChar(NameEntry *);
-void NameEntry_MoveNickCursorRight(NameEntry *);
-void NameEntry_MoveNickCursorLeft(NameEntry *);
-int NameEntry_UpdateButtons(NameEntry *, int, int);
-char *NameEntry_GetPressedKanji(NameEntry *);
 
 inline bool Hit(int i)
 {
@@ -27,7 +19,7 @@ inline bool Hit(int i)
 inline bool Edit(NameEntry *s)
 {
     if (Hit(11) == true) {
-        NameEntry_DeleteNickChar(s);
+        NameEntry_DeleteNickChar((NameScreen *)s);
         return true;
     }
     if (Hit(7) == true) {

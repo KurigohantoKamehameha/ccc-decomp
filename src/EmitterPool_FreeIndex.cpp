@@ -1,4 +1,6 @@
 #include "game/emitter.h"
+#include "game/elem_funcs.h"
+#include "game/emitter_pool_funcs.h"
 
 extern "C" {
 typedef struct Item {
@@ -6,8 +8,6 @@ typedef struct Item {
 } Item;
 
 extern EmitterPool g_EmitterPool;
-void EmitterPool_FreeIndexStub(short);
-void Elem_ClearNoFail(Item *);
 
 void EmitterPool_FreeIndex(int i)
 {

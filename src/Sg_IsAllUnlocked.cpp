@@ -1,8 +1,7 @@
-struct Sg;
-extern "C" int Sg_CountUnlocked();
+#include "game/sg_funcs.h"
 
-extern "C" int Sg_IsAllUnlocked(Sg *sg)
+int Sg_IsAllUnlocked(Sg *sg)
 {
-    int result = Sg_CountUnlocked();
+    int result = Sg_CountUnlocked(sg);
     return ((unsigned int)(result ^ 9) < 1);
 }

@@ -1,6 +1,7 @@
 #include "game/render_task.h"
+#include "game/render_task_funcs.h"
 
-extern "C" int RenderTask_GetMobId(RenderTask *task)
+int RenderTask_GetMobId(RenderTask *task)
 {
     return *(int *)task->data;
 }

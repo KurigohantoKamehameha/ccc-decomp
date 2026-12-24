@@ -1,8 +1,9 @@
 #include "game/beginning.h"
 #include "game/mob.h"
-extern "C" void Mob_Draw(void *, float, float, int);
+#include "game/beginning_funcs.h"
+#include "game/mob_funcs.h"
 
-extern "C" void Beginning_Draw(Beginning *s)
+void Beginning_Draw(Beginning *s)
 {
     if (s->state == 10)
         Mob_Draw(((struct Mob *)s->mob)->layout, 0.0f, 0.0f, 0);

@@ -2,6 +2,10 @@
 #include "game/model_parts.h"
 #include "game/vec.h"
 #include "game/model_data.h"
+#include "game/heap3_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/model_funcs.h"
+#include "game/vfpu_funcs.h"
 typedef unsigned int u32;
 
 struct MatList {
@@ -18,15 +22,7 @@ struct Pack {
 };
 
 extern "C" {
-int Model_GetTexCmdCount(Model *, int);
-int Model_GetMaterialCmdCount(Model *, int);
-u32 *Model_EmitTextureImage(Model *, u32 *, int);
-u32 *Model_BuildMaterialCmd(Model *, u32 *, int);
-void *Heap3_NewArrayTagged(int, int);
-void *Mem_NewArray(int);
 void sceKernelDcacheWritebackRange(void *, int);
-void Vfpu_Mat4Identity(Mat44A *);
-int Model_BuildDrawLists(Model *);
 }
 
 union Bits {
@@ -88,7 +84,7 @@ int Model_BuildDrawLists(Model *o)
             ((ModelMaterialCmds *)o->materials)[i].tween = (MaterialTween *)(0);
             ((ModelMaterialCmds *)o->materials)[i].flags = (((ModelData *)o->data)->materials[i].flags & 0x100) ? 2 : 0;
             if (((int)o->flags) & 0x100)
-                p = Model_EmitTextureImage(o, p, i);
+                p = (u32 *)Model_EmitTextureImage(o, (int)p, i);
             else
                 p = Model_BuildMaterialCmd(o, p, i);
             *p++ = CMD(0xB, 0);

@@ -1,3 +1,5 @@
+#include "game/chara_pack_funcs.h"
+
 extern "C" {
 struct E {
     int data;
@@ -6,7 +8,6 @@ struct E {
     char q[0xC0 - 0x80];
 };
 extern struct E *g_CharaPackEntries;
-void CharaPack_Release(struct E *);
 
 void CharaPack_UnloadByCharaId(int id)
 {
@@ -14,7 +15,7 @@ void CharaPack_UnloadByCharaId(int id)
     for (i = 0; i < 50; i++) {
         struct E *e = &g_CharaPackEntries[i];
         if (e->data && e->id == id)
-            CharaPack_Release(e);
+            CharaPack_Release((Entry *)e);
     }
 }
 }

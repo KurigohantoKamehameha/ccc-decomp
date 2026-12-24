@@ -1,8 +1,7 @@
-extern "C" float Angle_GetLength(float, float, float);
-extern "C" float Angle_ToDeg(float);
-extern "C" float asinf(float);
+#include "game/angle_funcs.h"
+#include "game/libc_funcs.h"
 
-extern "C" float Angle_GetPitch(float x, float y, float z)
+float Angle_GetPitch(float x, float y, float z)
 {
     float l = Angle_GetLength(x, y, z);
     if (l == 0.0f)

@@ -1,6 +1,7 @@
 #include "game/actor_motion.h"
+#include "game/look_turn_funcs.h"
 
-extern "C" MotionAxis *LookTurn_Ctor(MotionAxis *axis)
+MotionAxis *LookTurn_Ctor(MotionAxis *axis)
 {
     axis->duration = 0;
     axis->origin = 0.0f;

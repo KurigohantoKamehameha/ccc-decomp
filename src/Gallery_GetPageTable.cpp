@@ -1,5 +1,5 @@
-struct GalleryPart;
-struct GalleryScreen;
+#include "game/gallery_funcs.h"
+
 extern "C" {
 extern int D_089B5C74[1], D_089B5D7C[1], D_089B5E84[1], D_089B5F8C[1], D_089B607C[1], D_089B60F4[1];
 

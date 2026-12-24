@@ -1,11 +1,10 @@
+#include "game/binder_funcs.h"
+#include "game/file_funcs.h"
+#include "game/heap_funcs.h"
+#include "game/libc_funcs.h"
+
 typedef long long s64;
 extern "C" {
-int sprintf(char *, const char *, ...);
-int Binder_GetFileSize(char *, s64 *);
-void *Heap_Get(int);
-void *Heap_NewTaggedOrFail(void *, unsigned int, int, int, const char *, int);
-void *Heap_NewOrFail(void *, unsigned int, int, int, const char *, int);
-void Binder_LoadFile(void *, char *, s64, s64, void *, s64);
 void func_0897C300(void *, int *);
 void func_0896E640(void);
 void sceKernelDelayThread(int);
@@ -21,7 +20,7 @@ void *File_LoadDirect(const char *path, int flags, int *out, int heap, void *(*g
     char buf[256];
     void *p;
     sprintf(buf, D_089BE6EC, path);
-    if (Binder_GetFileSize(buf, &size)) {
+    if (Binder_GetFileSize((int)buf, (int)&size)) {
         return 0;
     }
     if ((flags & 0x20000) && get && put)
@@ -30,7 +29,7 @@ void *File_LoadDirect(const char *path, int flags, int *out, int heap, void *(*g
         p = Heap_NewTaggedOrFail(Heap_Get(heap), (unsigned int)size, 3, 0x10, D_089BE6B8, 0xFF);
     else
         p = Heap_NewOrFail(Heap_Get(heap), (unsigned int)size, 3, 0x10, D_089BE6B8, 0x107);
-    Binder_LoadFile(g_FileLoader, buf, 0, size, p, size);
+    Binder_LoadFile(g_FileLoader, (int)buf, 0, size, (int)p, size);
     for (;;) {
         func_0897C300(g_FileLoader, &state);
         if (state == 2)

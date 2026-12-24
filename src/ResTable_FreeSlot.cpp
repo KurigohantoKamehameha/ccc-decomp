@@ -1,6 +1,7 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/res_table.h"
+#include "game/file_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/res_table_funcs.h"
 
 extern "C" {
 extern ResTableEntry g_ResTable[];
@@ -12,7 +13,7 @@ void ResTable_FreeSlot(int i)
         Mem_FreeHeap3(e->resource);
         if (e->data) {
             ResTableEntry *f = e;
-            File_Free((int)f->data);
+            File_Free(f->data);
         }
         e->resource = 0;
         e->id = -1;

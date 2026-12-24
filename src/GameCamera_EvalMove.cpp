@@ -1,5 +1,7 @@
 #include "game/game_camera.h"
 #include "game/vec_ops.h"
+#include "game/game_camera_funcs.h"
+#include "game/vfpu_funcs.h"
 
 inline void Div(Pos3W &o, const Pos3W &a, float k)
 {
@@ -49,7 +51,7 @@ inline void Ease2(Pos3W &t, const Pos3W &a, const Pos3W &b, GameCamera *o, int n
     Add(t, a, s);
 }
 
-extern "C" int GameCamera_EvalMove(GameCamera *camera, int mode, int n, Pos3W *eye, Pos3W *at)
+int GameCamera_EvalMove(GameCamera *camera, int mode, int n, Pos3W *eye, Pos3W *at)
 {
     int c = n;
     int done = 0;

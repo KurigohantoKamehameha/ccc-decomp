@@ -1,4 +1,7 @@
 #include "game/texture.h"
+#include "game/edram_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" {
 typedef struct SubB
@@ -11,12 +14,6 @@ typedef struct SubB
 
 extern unsigned char g_UseEdramTextures;
 extern char D_089BE460[1];
-int Edram_GetFreeSize(void);
-int TexBank_GetResourceSize(Texture *);
-void *Edram_New(int, const char *, int);
-void *memset(void *, int, unsigned int);
-void *memcpy(void *, const void *, unsigned int);
-void TexBank_DeleteResource(Texture *);
 
 Texture *TexBank_CreateResource(Texture *a0)
 {

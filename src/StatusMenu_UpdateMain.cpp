@@ -1,19 +1,12 @@
 #include "game/layout.h"
 #include "game/status_menu.h"
+#include "game/layout_funcs.h"
+#include "game/menu_input_funcs.h"
+#include "game/se_funcs.h"
+#include "game/status_menu_funcs.h"
 extern "C" {
 extern const char StatusMenu_UpdateClose_method[1];
-int MenuInput_IsCrossPressed(int);
-int MenuInput_IsLPressed(int);
-int MenuInput_IsRPressed(int);
-int MenuInput_IsSquarePressed(int);
-int MenuInput_IsLeftRightShoulderPressed(int);
-int Layout_GetFrame(Layout *);
-int Layout_IsMotionStop(Layout *);
-void Layout_PlayMotion(Layout *, int, int, int);
-void StatusMenu_SetPhase(void *, int);
 void StatusMenu_SetState(void *, const char *, int);
-void MenuInput_SelectUpDown(void *, int, int, int);
-int Se_Play(int);
 
 void StatusMenu_UpdateMain(StatusMenu *menu)
 {
@@ -27,7 +20,7 @@ void StatusMenu_UpdateMain(StatusMenu *menu)
                 if (menu->skillsOpen == 1) {
                     menu->skillsOpen = 0;
                     Layout_PlayMotion(&menu->layout, 2, 0, 0);
-                    StatusMenu_SetPhase(((char *)&menu->state), 1);
+                    StatusMenu_SetPhase(&menu->state, 1);
                 } else
                     ok = 1;
             }
@@ -45,7 +38,7 @@ void StatusMenu_UpdateMain(StatusMenu *menu)
                     Layout_PlayMotion(&menu->layout, 3, 0, 0);
                     menu->page = 0;
                 }
-                StatusMenu_SetPhase(((char *)&menu->state), 1);
+                StatusMenu_SetPhase(&menu->state, 1);
                 Se_Play(0x2D);
             }
         } else if (MenuInput_IsSquarePressed(0)) {
@@ -61,7 +54,7 @@ void StatusMenu_UpdateMain(StatusMenu *menu)
                     ok = 1;
                 }
                 if (ok) {
-                    StatusMenu_SetPhase(((char *)&menu->state), 1);
+                    StatusMenu_SetPhase(&menu->state, 1);
                     Se_Play(0xF);
                 }
             }
@@ -83,7 +76,7 @@ void StatusMenu_UpdateMain(StatusMenu *menu)
                 menu->shownPage = 0;
         }
         if (Layout_IsMotionStop(&menu->layout))
-            StatusMenu_SetPhase(((char *)&menu->state), 0);
+            StatusMenu_SetPhase(&menu->state, 0);
         break;
     }
 }

@@ -1,5 +1,10 @@
 #include "game/battle_unit.h"
 #include "game/rng.h"
+#include "game/battle_unit_funcs.h"
+#include "game/chara_sound_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/story_funcs.h"
 
 struct Act {
     char pad0[0x1B90];
@@ -12,10 +17,6 @@ struct BattleUnitView : BattleUnit {
 };
 
 extern "C" {
-int Story_IsEarly(void);
-int Flag_Get(int);
-int rand(void);
-int CharaSound_PlayVoice(int, int, int, int);
 extern int g_UnitVoicesPlayed;
 }
 
@@ -46,7 +47,7 @@ inline int Fv(BattleUnitView *u)
     return v;
 }
 
-extern "C" int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
+int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
 {
     int r = -1;
     int v = r;

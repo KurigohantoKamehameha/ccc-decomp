@@ -1,4 +1,7 @@
-struct SpeedKeyAnim;
+#include "game/key_anim_funcs.h"
+#include "game/math_funcs.h"
+#include "game/speed_anim_funcs.h"
+
 extern "C" {
 struct K {
     char pad[3];
@@ -14,9 +17,6 @@ struct E {
     float v;
 };
 
-void KeyAnim_GetSplineKeys(void *, void *, unsigned char, E **, E **, E **, E **);
-float Math_CatmullRom(float, float, float, float, float);
-
 void SpeedAnim_Interpolate(SpeedKeyAnim *speedKeyAnim, float *o, void *q, unsigned char m, void *c, float f)
 {
     int k = ((K *)c)->flags & 0x10;
@@ -25,7 +25,7 @@ void SpeedAnim_Interpolate(SpeedKeyAnim *speedKeyAnim, float *o, void *q, unsign
         *o = (((K *)c)->b - a) * f + a;
     } else if (k == 0x10) {
         E *e0, *e1, *e2, *e3;
-        KeyAnim_GetSplineKeys((void *)speedKeyAnim, q, m, &e0, &e1, &e2, &e3);
+        KeyAnim_GetSplineKeys((int)((void *)speedKeyAnim), (unsigned int)q, m, (unsigned int *)&e0, (unsigned int *)&e1, (unsigned int *)&e2, (unsigned int *)&e3);
         *o = Math_CatmullRom(e0->v, e1->v, e2->v, e3->v, f);
     }
 }

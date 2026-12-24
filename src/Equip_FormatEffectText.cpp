@@ -1,18 +1,15 @@
 #include "game/item_param.h"
+#include "game/cha_data_funcs.h"
+#include "game/equip_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
-
 extern char g_EquipEffectText[0x100];
 extern char g_EquipEffectDigits[8];
 extern char g_EquipEffectWideDigits[8];
 extern const char s_fmt_02d_4[1], s_fmt_03d[1], D_089BB90C[1];
 extern short *g_FullWidthDigits;
-void *memset(void *, int, unsigned int);
-int sprintf(char *, const char *, ...);
 int Number_CountDigits(int);
-void memmove(char *, const short *, unsigned int);
-const char *ChaData_Text3(int);
-const char *ChaData_Text4(int);
 
 void Equip_FormatEffectText(EquipParam *equipParam, char **number, const char **a, const char **b)
 {

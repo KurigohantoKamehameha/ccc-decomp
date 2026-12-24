@@ -1,5 +1,5 @@
 #include "game/save.h"
-struct EventRes;
+#include "game/event_res_funcs.h"
 
 extern "C" {
 int EventRes_GetServantPakId(EventRes *unused, int base, int n)

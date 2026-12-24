@@ -1,6 +1,7 @@
-extern "C" int File_Free(int);
+#include "game/file_funcs.h"
+#include "game/nav_grid_funcs.h"
 
-extern "C" void NavGrid_Free(int a)
+void NavGrid_Free(int a)
 {
-    File_Free(a);
+    File_Free((void *)a);
 }

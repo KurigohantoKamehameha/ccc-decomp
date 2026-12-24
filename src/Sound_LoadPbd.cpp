@@ -1,5 +1,9 @@
 #include "game/stl.h"
-struct Sound;
+#include "game/file_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/se_voice_funcs.h"
+#include "game/sound_funcs.h"
 
 struct P {
     int f0, f4;
@@ -14,15 +18,10 @@ struct Snd {
 };
 
 extern "C" {
-void *Sound_LoadFile(Snd *, char *);
-int SeVoice_BindBank(P *, void *, void *);
-void File_Free(void *);
-char *strcpy(char *, const char *);
-char *strcat(char *, const char *);
 extern char D_08A1BF94[1], D_08A1BF9C[1];
 }
 
-extern "C" int Sound_LoadPbd(Sound *sound, const char *n)
+int Sound_LoadPbd(Sound *sound, const char *n)
 {
     Snd *s = (Snd *)sound;
     char a[256], b[256];
@@ -33,7 +32,7 @@ extern "C" int Sound_LoadPbd(Sound *sound, const char *n)
     P *p = (P *)Mem_New(0x14);
     p->header = Sound_LoadFile(s, a);
     p->body = Sound_LoadFile(s, b);
-    p->id = SeVoice_BindBank(p, p->header, p->body);
+    p->id = SeVoice_BindBank((int)p, (int)p->header, (int)p->body);
     int bad = 0;
     if (p->id < 0)
         bad = 1;

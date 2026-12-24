@@ -1,4 +1,5 @@
-struct MethodPtr;
+#include "game/status_menu_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

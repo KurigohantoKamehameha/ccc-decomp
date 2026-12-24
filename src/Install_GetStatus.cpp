@@ -1,4 +1,5 @@
 #include "game/install.h"
+#include "game/install_funcs.h"
 
 extern "C" {
 int sceUtilityGamedataInstallGetStatus(void);

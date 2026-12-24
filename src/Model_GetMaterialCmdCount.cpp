@@ -1,10 +1,10 @@
 #include "game/model.h"
 #include "game/tex_ref.h"
 #include "game/model_data.h"
+#include "game/model_funcs.h"
+#include "game/tex_ref_funcs.h"
 
 extern "C" {
-int TexRef_GetClutCmdCount(struct TexRef *);
-
 int Model_GetMaterialCmdCount(Model *o, int i)
 {
     int j = ((struct ModelData *)o->data)->materials[i].texture;

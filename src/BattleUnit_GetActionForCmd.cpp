@@ -1,8 +1,7 @@
 #include "game/battle_unit.h"
+#include "game/battle_unit_funcs.h"
 
 extern "C" {
-extern int BattleUnit_HasAtk(BattleUnit *, int);
-
 int BattleUnit_GetActionForCmd(BattleUnit *unit, int command, int variant)
 {
     int result = -1;

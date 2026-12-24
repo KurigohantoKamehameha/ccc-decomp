@@ -1,12 +1,8 @@
 #include "game/model_data.h"
 #include "game/model.h"
-
-extern "C" {
-int *Model_NewTaggedMemoryOrFail(Model *, int);
-int *Model_NewMemoryOrFail(Model *, int);
-void *memset(void *, int, unsigned);
-int TexBank_CreateResource(int);
-}
+#include "game/libc_funcs.h"
+#include "game/model_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 struct Holder {
     int c, b, i, size;
@@ -35,7 +31,7 @@ inline void *Clear(int *q, unsigned size)
     return memset(a, 0, n);
 }
 
-extern "C" void Model_CreateTextures(Model *s)
+void Model_CreateTextures(Model *s)
 {
     Holder h;
     ModelData *m = ((ModelData *)s->data);
@@ -45,7 +41,7 @@ extern "C" void Model_CreateTextures(Model *s)
         c = m->textureCount * 4;
         if (s->useTaggedHeap) {
             h.Size(c);
-            int *p = Model_NewTaggedMemoryOrFail(s, c);
+            int *p = (int *)Model_NewTaggedMemoryOrFail(s, c);
             m = ((ModelData *)s->data);
             c = h.size;
             m->textureResources = (void **)(p);
@@ -53,7 +49,7 @@ extern "C" void Model_CreateTextures(Model *s)
             q = ((int *)m->textureResources);
         } else {
             h.Size(c);
-            int *p = Model_NewMemoryOrFail(s, c);
+            int *p = (int *)Model_NewMemoryOrFail(s, c);
             m = ((ModelData *)s->data);
             c = h.size;
             m->textureResources = (void **)(p);
@@ -75,7 +71,7 @@ extern "C" void Model_CreateTextures(Model *s)
                 r = ((int)((ModelTexture *)((char *)m->textures + b))->texture);
                 if (r && !*(int *)((char *)((int *)m->textureResources) + c)) {
                     h.Loop(i, b, c);
-                    int v = TexBank_CreateResource(r);
+                    int v = (int)TexBank_CreateResource((Texture *)r);
                     m = ((ModelData *)s->data);
                     c = h.c;
                     *(int *)((char *)((int *)m->textureResources) + c) = v;

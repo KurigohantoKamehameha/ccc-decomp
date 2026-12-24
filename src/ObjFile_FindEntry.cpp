@@ -1,4 +1,5 @@
 #include "game/obj_file.h"
+#include "game/libc_funcs.h"
 
 struct N {
     int a;
@@ -8,7 +9,6 @@ struct N {
 };
 
 extern "C" ObjFileList g_ObjFileList;
-extern "C" int strcmp(const char *, const char *);
 
 extern "C" N *ObjFile_FindEntry(const char *s)
 {

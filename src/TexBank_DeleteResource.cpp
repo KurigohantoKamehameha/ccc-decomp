@@ -1,4 +1,6 @@
 #include "game/texture.h"
+#include "game/edram_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" {
 typedef struct A {
@@ -11,8 +13,6 @@ typedef struct B {
     char pad[0xC];
     void *p;
 } B;
-
-void Edram_Delete(void *);
 
 void TexBank_DeleteResource(Texture *o)
 {

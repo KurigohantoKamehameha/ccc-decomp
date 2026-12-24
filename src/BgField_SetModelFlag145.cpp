@@ -1,3 +1,5 @@
+#include "game/bg_field_funcs.h"
+
 extern "C" {
 void BgField_SetModelFlag145(int param_1, int param_2, unsigned char param_3)
 {

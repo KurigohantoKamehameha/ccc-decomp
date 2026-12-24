@@ -1,10 +1,10 @@
-#include "game/funcs.h"
+#include "game/heap_funcs.h"
+#include "game/load_wait_funcs.h"
+#include "game/load_wait_state_funcs.h"
 
 extern "C" {
 extern int LoadWaitState_vtable;
 extern int FlowState_vtable;
-int LoadWait_Destroy();
-int LoadWait_Close();
 
 void LoadWaitState_Dtor(unsigned int *param_1, unsigned int param_2)
 {

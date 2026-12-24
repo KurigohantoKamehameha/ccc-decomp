@@ -1,4 +1,5 @@
-struct MethodPtr;
+#include "game/name_entry_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

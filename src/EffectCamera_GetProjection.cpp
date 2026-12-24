@@ -1,5 +1,6 @@
 #include "game/vec.h"
 #include "game/game_camera.h"
+#include "game/effect_camera_funcs.h"
 
 extern "C" {
 extern GameCamera *g_Camera;

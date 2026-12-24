@@ -1,9 +1,11 @@
 #include "game/layout_funcs.h"
+#include "game/layout_bind_funcs.h"
+#include "game/layout_part_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/mob_funcs.h"
 
 extern "C" {
 void *__vec_new(void *, int, int, void *);
-LayoutPart *LayoutPart_Ctor(LayoutPart *);
-LayoutBind *LayoutBind_Ctor(LayoutBind *);
 }
 
 struct Zero {

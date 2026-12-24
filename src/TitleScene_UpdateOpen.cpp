@@ -1,9 +1,10 @@
-extern "C" void *g_TitleScene;
-extern "C" int TitleScene_IsPackReady(void *);
+#include "game/title_scene_funcs.h"
 
-extern "C" int TitleScene_UpdateOpen(int arg0, int arg1, int arg2, int arg3)
+extern "C" void *g_TitleScene;
+
+int TitleScene_UpdateOpen(int arg0, int arg1, int arg2, int arg3)
 {
     if (g_TitleScene)
-        return TitleScene_IsPackReady(g_TitleScene);
+        return TitleScene_IsPackReady((TitleScene *)g_TitleScene);
     return 0;
 }

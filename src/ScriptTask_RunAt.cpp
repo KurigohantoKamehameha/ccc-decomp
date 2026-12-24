@@ -1,10 +1,11 @@
-#include "game/funcs.h"
 #include "game/script.h"
+#include "game/render_task_funcs.h"
+#include "game/script_funcs.h"
+#include "game/script_task_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void RenderTask_DrawAll(void *);
 
 void ScriptTask_RunAt(void *arg0)
 {
@@ -15,7 +16,7 @@ void ScriptTask_RunAt(void *arg0)
     void *temp_s1;
 
     temp_s1 = ((void *)((signed char *)arg0 + 0x50));
-    RenderTask_DrawAll(temp_s1);
+    RenderTask_DrawAll((int)temp_s1);
     temp_a0 = (*(int *)((char *)arg0 + 0x60));
     if (temp_a0 != 0) {
         Script_RunAt((Script *)temp_s1, (int *)temp_a0);

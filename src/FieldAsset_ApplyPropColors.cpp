@@ -1,4 +1,7 @@
-struct DungeonMap;
+#include "game/field_asset_funcs.h"
+#include "game/palette_anim_funcs.h"
+#include "game/prop_table_funcs.h"
+
 struct FL {
     unsigned f;
 };
@@ -10,14 +13,12 @@ struct T {
 };
 
 extern "C" int g_PropCount;
-extern "C" struct T *PropTable_Get(int);
-extern "C" void PaletteAnim_Apply(void *);
 
-extern "C" void FieldAsset_ApplyPropColors(DungeonMap *dungeonMap)
+void FieldAsset_ApplyPropColors(DungeonMap *dungeonMap)
 {
     for (int i = 0; i < g_PropCount; i++) {
-        struct T *t = PropTable_Get(i);
+        struct T *t = (T *)PropTable_Get(i);
         if (t && (t->fl->f & 0x1000))
-            PaletteAnim_Apply(t->m);
+            PaletteAnim_Apply((PaletteAnim *)t->m);
     }
 }

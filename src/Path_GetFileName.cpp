@@ -1,7 +1,7 @@
-extern "C" unsigned int strlen(const char *);
-extern "C" char *strcpy(char *, const char *);
+#include "game/libc_funcs.h"
+#include "game/path_funcs.h"
 
-extern "C" char *Path_GetFileName(const char *p, char *d)
+char *Path_GetFileName(const char *p, char *d)
 {
     int found = 0;
     int n = strlen(p);

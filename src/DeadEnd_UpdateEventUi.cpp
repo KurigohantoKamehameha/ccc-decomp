@@ -1,16 +1,11 @@
 #include "game/dead_end.h"
+#include "game/dead_end_funcs.h"
+#include "game/event_ui_funcs.h"
+#include "game/menu_input_funcs.h"
 
 extern "C" {
 extern int DeadEnd_Unload_method;
-extern void DeadEnd_SetPhase(ScreenState *, int);
 extern void DeadEnd_SetState(ScreenState *, void *, int);
-extern int MenuInput_IsCirclePressed(int);
-extern void DeadEnd_StartClose(DeadEnd *);
-extern void EventUI_Open(int, int);
-extern void *EventUI_Get(void);
-extern void EventUI_SetMotion(void *, int, unsigned char);
-extern int EventUI_IsReady(void);
-extern void EventUI_Close(void);
 
 void DeadEnd_UpdateEventUi(DeadEnd *end)
 {
@@ -19,9 +14,9 @@ void DeadEnd_UpdateEventUi(DeadEnd *end)
     switch (end->state.phase) {
     case 0:
         EventUI_Open(0, 0);
-        o = EventUI_Get();
+        o = (void *)EventUI_Get();
         if (o)
-            EventUI_SetMotion(o, 4, 0);
+            EventUI_SetMotion((EventUI *)o, 4, 0);
         DeadEnd_SetPhase(&end->state, 1);
         end->alpha = 0;
         break;

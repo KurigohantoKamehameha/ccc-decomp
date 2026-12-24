@@ -1,6 +1,8 @@
 extern "C" {
 #include "game/battle.h"
 #include "game/battle_unit.h"
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
 
 void BattleUnit_ClearAilment(BattleUnit *unit)
 {

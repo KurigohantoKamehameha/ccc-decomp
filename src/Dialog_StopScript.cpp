@@ -1,7 +1,9 @@
+#include "game/popup_dialog_funcs.h"
+#include "game/dialog_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-int PopupDialog_IsOpen(int);
 int FieldDialog_Get();
 
 int Dialog_StopScript(void)
@@ -12,7 +14,7 @@ int Dialog_StopScript(void)
     temp_v0 = FieldDialog_Get();
     var_v0 = 0;
     if (temp_v0 != 0) {
-        var_v0 = PopupDialog_IsOpen(temp_v0 + 0x50);
+        var_v0 = PopupDialog_IsOpen((PopupDialog *)(temp_v0 + 0x50));
     }
     return var_v0;
 }

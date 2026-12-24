@@ -1,4 +1,5 @@
 #include "game/field_obj.h"
+#include "game/field_obj_funcs.h"
 
 struct Flags {
     char a, b, c, d;
@@ -17,11 +18,9 @@ struct Obj {
     Flags flags;
 };
 
-extern "C" FieldObj *FieldObj_FindByName(int, int);
-
-extern "C" void FieldObj_SetHidden(int a, int b, int hide)
+void FieldObj_SetHidden(int a, int b, int hide)
 {
-    FieldObj *s = FieldObj_FindByName(a, b);
+    FieldObj *s = FieldObj_FindByName((const char *)a, b);
     if (!s)
         return;
     Obj *o = ((Obj *)s->model);

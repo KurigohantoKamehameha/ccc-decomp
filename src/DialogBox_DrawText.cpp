@@ -1,5 +1,7 @@
 #include "game/text_scroll.h"
 #include "game/mob_layout.h"
+#include "game/dialog_box_funcs.h"
+#include "game/skill_icon_funcs.h"
 
 extern "C" {
 struct Sub1 {
@@ -35,8 +37,6 @@ extern int g_DialogWindowLayer;
 extern int g_DialogOutline;
 void Text_DrawFormatted(
     float, float, float, float, int, int, int, int, int, int, int, int, unsigned int, int, int, int, int, int, int);
-void *SkillIcon_Get(void);
-void SkillIcon_RequestFromDialog(void *);
 
 int DialogBox_DrawText(MobLayout *mobLayout, Sub1 *a1)
 {
@@ -73,9 +73,9 @@ int DialogBox_DrawText(MobLayout *mobLayout, Sub1 *a1)
             info->fadeSpan << 8, info->charDelay << 8, info->position, info->wrap, a1->data, info->align | 0x80,
             a1->u.color, 0, a1->frame, lim + 1, a1->priority, 0, 0);
     }
-    p = SkillIcon_Get();
+    p = (void *)SkillIcon_Get();
     if (p) {
-        SkillIcon_RequestFromDialog(p);
+        SkillIcon_RequestFromDialog((SkillIcon *)p);
     }
     return 1;
 }

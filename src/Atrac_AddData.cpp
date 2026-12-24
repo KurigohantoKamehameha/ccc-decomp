@@ -1,9 +1,10 @@
 #include "game/atrac.h"
+#include "game/atrac_funcs.h"
+#include "game/file_funcs.h"
 
-extern "C" int File_GetReadSize(int);
 extern "C" int sceAtracAddStreamData(int, unsigned int);
 
-extern "C" void Atrac_AddData(Atrac *o)
+void Atrac_AddData(Atrac *o)
 {
     int n = File_GetReadSize(o->binder);
     if (n < 0)

@@ -1,3 +1,5 @@
-extern "C" void Flag_SetAreaFloor(void)
+#include "game/flag_funcs.h"
+
+void Flag_SetAreaFloor(void)
 {
 }

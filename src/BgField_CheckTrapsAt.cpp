@@ -5,6 +5,12 @@
 #include "game/bg_field.h"
 #include "game/actor.h"
 #include "game/game_flags.h"
+#include "game/field_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/field_trap_funcs.h"
+#include "game/design_data_funcs.h"
+#include "game/field_status_funcs.h"
+#include "game/bg_field_funcs.h"
 
 struct Ref {
     char p[0x24];
@@ -19,30 +25,15 @@ struct Ent {
 extern "C" {
 extern GameState g_GameState;
 extern void *g_Sound;
-char *Field_Get(void);
-int DesignData_GetPartCount(void *);
-bool FieldTrap_IsPoisonOn(void);
-bool FieldTrap_IsStanOn(void);
-bool FieldTrap_IsZoneOn(void);
-void Sound_PlaySeIndex(void *, int, bool, int, int, int);
 void FieldEffect_SpawnAt(int, Vec3WA *);
-void FieldStatus_Add(int, int, int, int);
-void FieldTrap_SpawnPoison(Actor *);
-void FieldTrap_SetPoisonOn(void);
-void FieldTrap_SpawnStanTrap(Actor *);
-void FieldTrap_SetStanOn(void);
-void BgField_SpawnGroundEffect(BgField *);
-void FieldTrap_SetZoneOn(void);
-void FieldTrap_ClearZoneOn(void);
-void BgField_DeleteGroundEffect(BgField *);
 }
 
 inline void Se(int id, bool f = false)
 {
-    Sound_PlaySeIndex(g_Sound, id, f, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex((Sound *)g_Sound, id, f, 0, 0x7F, 0x40);
 }
 
-extern "C" void BgField_CheckTrapsAt(BgField *bgField, Actor *a, float size)
+void BgField_CheckTrapsAt(BgField *bgField, Actor *a, float size)
 {
     if (!(bgField->flags & 4) || !(((int)g_GameState.flags) & GAME_DUNGEON) || !(bgField->flags & 1) || !((DungeonMap *)bgField->map))
         return;
@@ -54,7 +45,7 @@ extern "C" void BgField_CheckTrapsAt(BgField *bgField, Actor *a, float size)
     int h = g->height;
     int c0 = g->width;
     int c2 = (int)((a->position.z - oz) / size);
-    DesignData_GetPartCount(((DungeonMap *)bgField->map)->design);
+    DesignData_GetPartCount((DesignData *)(((DungeonMap *)bgField->map)->design));
     if (c1 < 0 || c1 >= c0 || c2 < 0 || c2 >= h)
         return;
     DungeonMap *m = ((DungeonMap *)bgField->map);

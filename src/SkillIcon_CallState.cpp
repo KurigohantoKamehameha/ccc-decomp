@@ -1,7 +1,9 @@
+#include "game/skill_icon_funcs.h"
+
 struct O;
 typedef void (O::*Fn)();
 
-extern "C" void SkillIcon_CallState(const void *f, void *o)
+void SkillIcon_CallState(const void *f, void *o)
 {
     if (*((const Fn *)f))
         (((O *)o)->**((const Fn *)f))();

@@ -1,8 +1,8 @@
 #include "game/gallery_screen.h"
 #include "game/state_of.h"
-struct Sequence;
+#include "game/gallery_funcs.h"
 
-extern "C" void Gallery_SetParam(Sequence *state, const GalleryScreenParams *galleryScreenParams)
+void Gallery_SetParam(Sequence *state, const GalleryScreenParams *galleryScreenParams)
 {
     if (*galleryScreenParams != ((StateOf<GalleryScreenParams> *)state)->params) {
         GalleryScreenParams *params = &((StateOf<GalleryScreenParams> *)state)->params;

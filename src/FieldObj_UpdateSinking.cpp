@@ -1,15 +1,13 @@
 #include "game/field_obj.h"
 #include "game/vec.h"
 #include "game/effect.h"
+#include "game/effect_system_funcs.h"
+#include "game/field_funcs.h"
+#include "game/field_obj_funcs.h"
+#include "game/model_funcs.h"
+#include "game/vfpu_funcs.h"
 
-extern "C" {
-int Field_HasFlag(int);
-void Vfpu_Mat4Identity(Mat44A *);
-void Model_GetBoneWorldMatrix(void *, int, Mat44A *);
-Effect *EffectSystem_Create(int, int);
-}
-
-extern "C" void FieldObj_UpdateSinking(FieldObj *fieldObj)
+void FieldObj_UpdateSinking(FieldObj *fieldObj)
 {
     Mat44A m;
     void *mdl = fieldObj->model;
@@ -23,13 +21,13 @@ extern "C" void FieldObj_UpdateSinking(FieldObj *fieldObj)
         switch (fieldObj->kind) {
         case 0x17:
             id = 0x222600B;
-            Model_GetBoneWorldMatrix(mdl, 4, &m);
+            Model_GetBoneWorldMatrix((Model *)mdl, (void *)4, &m);
             p = ids;
             n = 3;
             break;
         case 0x18:
             id = 0x222600C;
-            Model_GetBoneWorldMatrix(mdl, 9, &m);
+            Model_GetBoneWorldMatrix((Model *)mdl, (void *)9, &m);
             p = one;
             n = 1;
             break;
@@ -44,7 +42,7 @@ extern "C" void FieldObj_UpdateSinking(FieldObj *fieldObj)
                     for (int i = 0; i < n; i++) {
                         Effect *e = EffectSystem_Create(id, 1);
                         if (e) {
-                            Model_GetBoneWorldMatrix(mdl, p[i], &m);
+                            Model_GetBoneWorldMatrix((Model *)mdl, (void *)p[i], &m);
                             a.x = m.m[3][0];
                             a.y = fieldObj->position.y;
                             a.z = m.m[3][2];
@@ -60,7 +58,7 @@ extern "C" void FieldObj_UpdateSinking(FieldObj *fieldObj)
                 for (int i = 0; i < n; i++) {
                     Effect *e = EffectSystem_Create(id, 1);
                     if (e) {
-                        Model_GetBoneWorldMatrix(mdl, p[i], &m);
+                        Model_GetBoneWorldMatrix((Model *)mdl, (void *)p[i], &m);
                         b.x = m.m[3][0];
                         b.y = fieldObj->position.y;
                         b.z = m.m[3][2];

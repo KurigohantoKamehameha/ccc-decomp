@@ -1,5 +1,6 @@
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/effect_camera_funcs.h"
+#include "game/effect_context_funcs.h"
+#include "game/vfpu_funcs.h"
 
 struct G {
     char pad[0x100];
@@ -9,9 +10,8 @@ struct G {
     char b[4];
 };
 extern "C" struct G g_EffectContext;
-extern "C" void *EffectCamera_GetView(void *);
 
-extern "C" void EffectContext_UpdateWorldView(void)
+void EffectContext_UpdateWorldView(void)
 {
     char buf[0x40];
     void *r = EffectCamera_GetView(buf);

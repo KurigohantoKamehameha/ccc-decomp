@@ -1,13 +1,11 @@
 #include "game/character_assets.h"
+#include "game/chara_assets_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/pak_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" {
 extern char *g_CharaAssetsPakExt, *g_CharaAssetsPakExt2;
-void TexBank_Free(int);
-void *memset(void *, int, unsigned int);
-unsigned int strlen(const char *);
-void *memcpy(void *, const void *, unsigned int);
-void Pak_ReleaseByName(char *);
-void Pak_Release(char *);
 
 void CharaAssets_FreeAll(CharacterAssets *assets)
 {
@@ -21,8 +19,8 @@ void CharaAssets_FreeAll(CharacterAssets *assets)
     memcpy(a, ((char *)&assets->playerPack), n);
     s = g_CharaAssetsPakExt;
     memcpy(a + n, s, strlen(s));
-    Pak_ReleaseByName(a);
-    Pak_Release(a);
+    Pak_ReleaseByName((int)a);
+    Pak_Release((int)a);
     memset(b, 0, 0x80);
     n = strlen(((char *)&assets->partnerPack));
     memcpy(b, ((char *)&assets->partnerPack), n);
@@ -31,8 +29,8 @@ void CharaAssets_FreeAll(CharacterAssets *assets)
         s = g_CharaAssetsPakExt2;
         memcpy(d, s, strlen(s));
     }
-    Pak_ReleaseByName(b);
-    Pak_Release(b);
+    Pak_ReleaseByName((int)b);
+    Pak_Release((int)b);
     memset(((char *)&assets->partnerTexture), 0, 0x80);
     memset(((char *)&assets->partnerPack), 0, 0x80);
     memset(((char *)&assets->playerTexture), 0, 0x80);

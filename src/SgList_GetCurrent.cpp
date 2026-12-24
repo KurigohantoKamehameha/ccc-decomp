@@ -1,4 +1,5 @@
 #include "game/asset_selection.h"
+#include "game/sg_entry_funcs.h"
 
 struct SelectionTable {
     AssetSelection entries[9];
@@ -8,10 +9,8 @@ struct SelectionTable {
     int count;
 };
 
-extern "C" AssetSelection *SgEntry_Ctor(AssetSelection *);
 extern "C" SelectionTable SgList_Get(void);
 extern "C" void SgList_Ctor(SelectionTable *);
-extern "C" int SgEntry_IsUnlockedByFlag71(int);
 
 extern "C" AssetSelection SgList_GetCurrent(void)
 {

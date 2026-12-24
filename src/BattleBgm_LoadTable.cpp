@@ -1,11 +1,13 @@
+#include "game/battle_bgm_funcs.h"
+#include "game/file_funcs.h"
+
 extern "C" int g_BattleBgmPath;
 extern "C" char g_BattleBgmTableSize[];
 extern "C" int g_BattleBgmTable;
-extern "C" int File_Load(int, int, void *, int, int, int);
 
-extern "C" int BattleBgm_LoadTable(void)
+int BattleBgm_LoadTable(void)
 {
-    int result = File_Load(g_BattleBgmPath, 0, (&g_BattleBgmTableSize), -1, 0, 0);
+    int result = (int)File_Load((const char *)g_BattleBgmPath, 0, (int *)(&g_BattleBgmTableSize), -1, 0, 0);
     g_BattleBgmTable = result;
     return 1;
 }

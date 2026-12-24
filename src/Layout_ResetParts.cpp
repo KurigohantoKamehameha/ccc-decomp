@@ -1,8 +1,8 @@
 #include "game/layout_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/selection_parts.h"
 
-extern "C" void *memset(void *, int, unsigned int);
-
-extern "C" void Layout_ResetParts(Layout *layout)
+void Layout_ResetParts(Layout *layout)
 {
     if (!layout->binds)
         return;

@@ -2,20 +2,18 @@
 #include "game/particle.h"
 #include "game/emitter.h"
 #include "game/zoom_blur.h"
+#include "game/color_keys_funcs.h"
+#include "game/effect_screen_funcs.h"
+#include "game/particle_funcs.h"
+#include "game/psp_funcs.h"
+#include "game/scale_keys_funcs.h"
 extern "C" {
-
-extern int ColorKeys_GetBlend(int);
-extern void sceGuBlendFunc(int, int, int, unsigned int, unsigned int);
-extern float ScaleKeys_GetRandomX(void *);
-extern float ScaleKeys_GetRandomY(void *);
-extern void EffectScreen_DrawZoomBlur(ZoomBlur *);
-
 void Particle_DrawBlur(Particle *a, Emitter *b, int arg2)
 {
     if (!b || !a) {
         return;
     }
-    int mode = ColorKeys_GetBlend((*(int *)&b->colorKeys));
+    int mode = ColorKeys_GetBlend((void *)(*(int *)&b->colorKeys));
     if (mode == 0) {
         sceGuBlendFunc(0, 2, 3, 0, 0);
     } else if (mode == 1) {
@@ -44,7 +42,7 @@ void Particle_DrawBlur(Particle *a, Emitter *b, int arg2)
     void *tex = b->scaleKeys;
     if (tex) {
         sx = ScaleKeys_GetRandomX(tex);
-        sy = ScaleKeys_GetRandomY(tex);
+        sy = ScaleKeys_GetRandomY((char *)tex);
     }
     float u0 = b->position.position.x;
     float u1 = b->position.position.y;

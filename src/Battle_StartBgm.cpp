@@ -1,6 +1,8 @@
-#include "game/funcs.h"
 #include "game/battle_unit.h"
 #include "game/battle.h"
+#include "game/battle_bgm_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/sound_funcs.h"
 
 extern "C" {
 typedef struct SoundTrack
@@ -16,7 +18,6 @@ typedef struct Sound
 } Sound;
 
 extern Sound *g_Sound;
-extern int BattleBgm_Find(void *context, int second, int first);
 
 void Battle_StartBgm(Battle *battle)
 {
@@ -35,10 +36,10 @@ void Battle_StartBgm(Battle *battle)
         first = firstUnit->kind;
     }
 
-    int track = BattleBgm_Find((void *)battle->battleArea, second, first);
+    int track = BattleBgm_Find((int)((void *)battle->battleArea), second, first);
     if (battle->savedTrack != track) {
         int pan = 0;
-        Sound_PlayVoice(g_Sound, (char *)track, 0, pan, 0, 0x7F);
+        Sound_PlayVoice((SoundView *)g_Sound, (int)((char *)track), 0, pan, 0, 0x7F);
     } else {
         battle->savedTrack = -1;
     }

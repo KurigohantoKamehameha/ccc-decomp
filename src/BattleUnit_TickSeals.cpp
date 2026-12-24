@@ -1,12 +1,12 @@
 #include "game/battle.h"
+#include "game/battle_unit_funcs.h"
+#include "game/effect_type_funcs.h"
 
 struct BattleUnitView : BattleUnit {
     bool active(int i) const { return (statusMask & (1u << i)) != 0; }
 };
 
-extern "C" int EffectType_TicksInPhase(int, unsigned char);
-
-extern "C" void BattleUnit_TickSeals(BattleUnitView *unit, unsigned char phase)
+void BattleUnit_TickSeals(BattleUnitView *unit, unsigned char phase)
 {
     if (!unit->statusMask)
         return;

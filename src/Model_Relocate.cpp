@@ -1,5 +1,7 @@
 #include "game/model_data.h"
 #include "game/model.h"
+#include "game/model_funcs.h"
+#include "game/tex_data_funcs.h"
 
 #define Rel(v, a) ((v) ? (v) + (int)(a) : 0)
 
@@ -54,12 +56,10 @@ struct HS {
 };
 
 extern "C" {
-void TexData_Relocate(Tex *);
 void Model_RelocateMorph(Model *);
-int Model_FindChildBones(Model *, Ent *, Hit *, int *);
 }
 
-extern "C" void Model_Relocate(Model *s)
+void Model_Relocate(Model *s)
 {
     if (((ModelData *)s->data)->flags & 2)
         return;
@@ -116,7 +116,7 @@ extern "C" void Model_Relocate(Model *s)
     }
     e = (Ent *)((int)((ModelData *)s->data)->bones);
     for (int i = 0; i < ((ModelData *)s->data)->boneCount; i++, e++) {
-        if (Model_FindChildBones(s, e, q.h, &q.cnt) == 1) {
+        if (Model_FindChildBones(s, (ModelBone *)e, q.h, &q.cnt) == 1) {
             if (i != q.h[0].id)
                 e->child = q.h[0].id;
             for (int j = 0; j < q.cnt - 1; j++)

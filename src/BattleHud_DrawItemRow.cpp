@@ -1,4 +1,7 @@
 #include "game/battle_digits.h"
+#include "game/battle_hud_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/text_funcs.h"
 extern "C" {
 struct Item {
     char pad0[8];
@@ -10,8 +13,6 @@ extern unsigned char g_BattleHelpVisible;
 extern int g_BattleHelpMode;
 extern char g_BattleHelpText[1];
 extern const char s_fmt_s_2[1];
-int Text_Draw(float, float, int, int, const char *, int, unsigned, float, float, int, unsigned, int, int, int, int);
-int sprintf(char *, const char *, ...);
 
 void BattleHud_DrawItemRow(int iconX, int iconY, int nameX, int nameY, int numX, int numY, int markX, int markY, Item *item, int row, bool selected, int number, int color, int iconColor)
 {

@@ -1,3 +1,5 @@
-extern "C" void MainMenuSgPage_Leave(void *arg0)
+#include "game/main_menu_sg_page_funcs.h"
+
+void MainMenuSgPage_Leave(void *arg0)
 {
 }

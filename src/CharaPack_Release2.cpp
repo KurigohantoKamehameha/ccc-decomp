@@ -1,4 +1,7 @@
-union CharaPackEntry;
+#include "game/chara_pack_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/pak_funcs.h"
+
 struct Entry {
     char pad00[0x7C];
     int kind;
@@ -9,11 +12,6 @@ struct Entry {
 };
 
 extern "C" {
-void *memset(void *, int, unsigned);
-int sprintf(char *, const char *, ...);
-unsigned strlen(const char *);
-void Pak_ReleaseByName(char *);
-void Pak_Release(char *);
 extern char g_CharaNames[1][5];
 extern const char s_pack_chara_pack_s_1d_pak[1], s_pack_chara_pack_s_1d_1d_pak[1], s_pack_chara_pack_s_d_pak[1],
     s_pack_chara_pack_s_pak[1], s_pack_chara_pack_s_d_pak_2[1];
@@ -62,11 +60,11 @@ void CharaPack_Release2(CharaPackEntry *charaPackEntry)
         else
             sprintf(name, s_pack_chara_pack_s_pak, ((Entry *)charaPackEntry)->kind[g_CharaNames]);
     }
-    Pak_ReleaseByName(name);
-    Pak_Release(name);
+    Pak_ReleaseByName((int)name);
+    Pak_Release((int)name);
     if (strlen(extra) != 0) {
-        Pak_ReleaseByName(extra);
-        Pak_Release(extra);
+        Pak_ReleaseByName((int)extra);
+        Pak_Release((int)extra);
     }
 }
 }

@@ -1,7 +1,7 @@
-extern "C" void NameEntryRes_Clear(void *, int, int, int);
+#include "game/name_entry_res_funcs.h"
 
-extern "C" void *NameEntryRes_Ctor(void *p, int b, int c, int d)
+void *NameEntryRes_Ctor(void *p, int b, int c, int d)
 {
-    NameEntryRes_Clear(p, b, c, d);
+    NameEntryRes_Clear(p);
     return p;
 }

@@ -1,8 +1,9 @@
 #include "game/tex_bank.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" TexBankEntry g_TexBankEntries[128];
 
-extern "C" TexBankEntry *TexBank_FindFree(int *out)
+TexBankEntry *TexBank_FindFree(int *out)
 {
     int i;
     TexBankEntry *e;

@@ -1,10 +1,10 @@
+#include "game/effect_camera_funcs.h"
+#include "game/effect_render_funcs.h"
+#include "game/psp_funcs.h"
+
 extern "C" {
 extern int g_EffectSavedGuState;
 extern int g_EffectSystem;
-unsigned int *EffectCamera_GetProjection(unsigned int *param_1);
-unsigned int *EffectCamera_GetView(unsigned int *param_1);
-void sceGuSetAllStatus(unsigned int param_1);
-void sceGuSetMatrix(unsigned int param_1, unsigned int param_2);
 
 void EffectRender_End(void)
 {
@@ -12,12 +12,12 @@ void EffectRender_End(void)
     unsigned char auStack_90[64];
     unsigned char auStack_50[64];
 
-    EffectCamera_GetProjection((unsigned int *)auStack_90);
-    sceGuSetMatrix(0, (unsigned int)auStack_90);
+    EffectCamera_GetProjection((Mat4 *)((unsigned int *)auStack_90));
+    sceGuSetMatrix(0, auStack_90);
     uVar1 = (unsigned int)EffectCamera_GetView((unsigned int *)auStack_50);
-    sceGuSetMatrix(1, uVar1);
+    sceGuSetMatrix(1, (const void *)uVar1);
     g_EffectSystem = g_EffectSystem & 0xfffffffd;
-    sceGuSetAllStatus(g_EffectSavedGuState);
+    sceGuSetAllStatus((void *)g_EffectSavedGuState);
     return;
 }
 }

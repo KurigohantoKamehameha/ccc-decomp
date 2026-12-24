@@ -1,6 +1,6 @@
 extern "C" {
-
 #include "game/actor.h"
+#include "game/script_context_funcs.h"
 
 typedef struct H H;
 

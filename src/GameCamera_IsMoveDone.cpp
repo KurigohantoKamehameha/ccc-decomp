@@ -1,6 +1,7 @@
 #include "game/game_camera.h"
+#include "game/game_camera_funcs.h"
 
-extern "C" unsigned char GameCamera_IsMoveDone(GameCamera *camera)
+unsigned char GameCamera_IsMoveDone(GameCamera *camera)
 {
     return camera->moveDone;
 }

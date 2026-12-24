@@ -1,9 +1,9 @@
-extern "C" {
+#include "game/se_voice_funcs.h"
 
+extern "C" {
 typedef int code(...);
 
 extern int g_SeVoices;
-int SeVoice_Find(...);
 int func_0899B81C(...);
 int func_0899B93C(...);
 

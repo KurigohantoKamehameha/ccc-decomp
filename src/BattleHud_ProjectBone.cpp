@@ -1,16 +1,15 @@
 #include "game/vec.h"
 #include "game/game_camera.h"
-struct BattleUnit;
+#include "game/battle_hud_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/camera_funcs.h"
 extern "C" GameCamera *g_Camera;
 
-extern "C" void BattleUnit_GetBonePos(int, Vec3W *, int, Vec3W *);
-extern "C" void Camera_Project(void *, Vec3W *, Vec3W *);
-
-extern "C" void BattleHud_ProjectBone(int unused, BattleUnit *battleUnit, int kind, int x, int y, Vec3W *out)
+void BattleHud_ProjectBone(int unused, BattleUnit *battleUnit, int kind, int x, int y, Vec3W *out)
 {
     Vec3W scratch, pos, center;
-    BattleUnit_GetBonePos((int)battleUnit, &pos, kind, &scratch);
-    Camera_Project(((char *)&g_Camera->camera), &pos, &pos);
+    BattleUnit_GetBonePos(battleUnit, (Vec3 *)&pos, kind, &scratch);
+    Camera_Project(&g_Camera->camera, (Vec3 *)&pos, (Vec3 *)&pos);
     pos.x += (float)x;
     pos.y += (float)y;
     center.x = 240.0f;

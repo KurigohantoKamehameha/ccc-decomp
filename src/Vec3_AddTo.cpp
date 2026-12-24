@@ -1,6 +1,6 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/vec.h"
+#include "game/vec3_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 Vec3W *Vec3_AddTo(Vec3W *a, Vec3W *b)

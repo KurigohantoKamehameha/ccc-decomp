@@ -1,6 +1,7 @@
-extern "C" void sceGuTexFilter(int, int);
+#include "game/gfx_funcs.h"
+#include "game/psp_funcs.h"
 
-extern "C" void Gfx_SetNearestFilter(void)
+void Gfx_SetNearestFilter(void)
 {
     sceGuTexFilter(0, 0);
 }

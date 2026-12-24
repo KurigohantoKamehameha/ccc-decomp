@@ -1,8 +1,7 @@
 #include "game/unit_events.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" void BattleUnit_SelectFace(BattleUnit *, int, int);
-
-extern "C" int BattleUnit_RunFaceEvents(BattleUnit *unit)
+int BattleUnit_RunFaceEvents(BattleUnit *unit)
 {
     if (unit->events120C.size()) {
         List<UnitEvent120C>::iterator it;

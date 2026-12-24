@@ -1,7 +1,7 @@
-extern "C" int TitleScene_UpdateClose();
-extern "C" int TitleScene_Destroy();
+#include "game/title_scene_funcs.h"
+#include "game/title_state_funcs.h"
 
-extern "C" int TitleState_UpdateClose(void)
+int TitleState_UpdateClose(void)
 {
     int r0 = TitleScene_UpdateClose();
     if (r0 == 0) {

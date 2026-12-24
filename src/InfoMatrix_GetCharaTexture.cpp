@@ -1,6 +1,6 @@
-struct InfoMatrix;
-extern "C" {
+#include "game/info_matrix_funcs.h"
 
+extern "C" {
 extern void InfoMatrix_GetCharaTexture(InfoMatrix *infoMatrix, int i, int *out)
 {
     int new_var;

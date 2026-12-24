@@ -1,9 +1,10 @@
-extern "C" void *g_MainMenuPacks;
-extern "C" int MainMenuPacks_GetPartnerId(void *);
+#include "game/main_menu_packs_funcs.h"
 
-extern "C" int MainMenuPacks_GetPartnerImage(void)
+extern "C" void *g_MainMenuPacks;
+
+int MainMenuPacks_GetPartnerImage(void)
 {
     if (g_MainMenuPacks)
-        return MainMenuPacks_GetPartnerId(g_MainMenuPacks);
+        return MainMenuPacks_GetPartnerId((CharacterAssets *)g_MainMenuPacks);
     return -1;
 }

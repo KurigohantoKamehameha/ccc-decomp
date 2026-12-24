@@ -1,4 +1,5 @@
-struct Mat4A;
+#include "game/mat4_funcs.h"
+
 extern "C" {
 float *Mat4_Set(Mat4A *mArg, float a, float b, float c, float d, float e, float f, float g, float h, float i, float j, float k, float l, float n, float o, float p, float q)
 {

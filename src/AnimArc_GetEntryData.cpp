@@ -1,3 +1,6 @@
+#include "game/anim_arc_entry_funcs.h"
+#include "game/anim_arc_funcs.h"
+
 struct E {
     int len;
     int w[31];
@@ -8,10 +11,7 @@ struct Hdr {
     int count;
 };
 
-extern "C" E *AnimArcEntry_Ctor(E *);
-extern "C" int AnimArc_ReadEntry(char *, Hdr *, E *, int);
-
-extern "C" char *AnimArc_GetEntryData(char *base, void *h, int idx)
+char *AnimArc_GetEntryData(char *base, void *h, int idx)
 {
     int len;
     char *ptr;
@@ -20,7 +20,7 @@ extern "C" char *AnimArc_GetEntryData(char *base, void *h, int idx)
         int i = 0;
         for (; i < idx; i++) {
             E e;
-            AnimArcEntry_Ctor(&e);
+            AnimArcEntry_Ctor((int *)&e);
             if (!AnimArc_ReadEntry(base, (Hdr *)h, &e, i))
                 return 0;
             sum += e.len;

@@ -1,6 +1,7 @@
 #include "game/unit_events.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" void BattleUnit_QueueFieldFade(BattleUnit *unit, int frame, int b, int c, int d)
+void BattleUnit_QueueFieldFade(BattleUnit *unit, int frame, int b, int c, int d)
 {
     if (frame < 0)
         return;

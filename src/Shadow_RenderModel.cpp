@@ -2,39 +2,18 @@
 #include "game/vec.h"
 #include "game/camera.h"
 #include "game/shadow.h"
+#include "game/psp_funcs.h"
+#include "game/vfpu_funcs.h"
+#include "game/shadow_funcs.h"
+#include "game/game_camera_funcs.h"
+#include "game/gfx_funcs.h"
+#include "game/camera_funcs.h"
+#include "game/model_funcs.h"
+#include "game/libc_funcs.h"
 extern "C" {
 extern int g_FrameIndex;
 extern void *g_Camera;
-void sceGuStart(int, void *, int);
-void sceGuDrawBufferList(int, void *, int);
-void sceGuDepthBuffer(void *, int);
-void sceGuDisable(int);
-void sceGuTexFilter(int, int);
-void sceGuTexFunc(int, int);
-void sceGuScissor(int, int, int, int);
-void sceGuTexMode(int, int, int, int);
-void sceGuClear(int);
-void sceGuSetStatus(int, int);
-void sceGuEnable(int);
-void sceGuTexImage(int, int, int, int, void *);
-void *sceGuGetMemory(int);
-void sceGuColor(int);
-void sceGuDrawArray(int, int, int, void *, void *);
-void sceGuCopyImage(int, int, int, int, int, int, void *, int, int, int, void *);
-void sceGuTexSync(void);
-void sceGuTexFlush(void);
-void sceGuSetAllStatus(int);
 char *sceGeEdramGetAddr(void);
-void sceGuClearColor(int);
-void sceGuOffset(int, int);
-void Gfx_ResetState(void);
-void GameCamera_ApplyViewport(void *, int);
-void sceGuBlendFunc(int, int, int, unsigned, unsigned);
-int sceGuGetAllStatus(void);
-void sceGuDepthMask(int);
-void sceGuViewport(int, int, int, int);
-void sceGuCallMode(int);
-void sceGuCallList(void *);
 }
 
 inline char *Back(void)
@@ -80,14 +59,6 @@ inline void Col(TexColorVertex *v, unsigned c)
 {
     for (int i = 0; i < 4; i++)
         v[i].color = c;
-}
-
-extern "C" {
-void Vfpu_Vec3Sub(Vec3A *, const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Add(Vec3A *, const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Scale(Vec3A *, const Vec3WA *, float);
-void Vfpu_Vec3Normalize(Vec3A *, const Vec3WA *);
-float Vfpu_Sqrtf(float);
 }
 
 inline void Copy(Vec3WA &o, const Vec3A &r)
@@ -152,17 +123,7 @@ struct Mx {
 };
 
 extern "C" {
-void Model_GetBoundSphere(void *, Vec3WA *, float *);
 char *BgField_GetLight(void);
-void Camera_SetEye(Camera *, Vec3WA *);
-void Camera_SetTarget(Camera *, Vec3WA *);
-float asinf(float);
-void Camera_SetFov(Camera *, float);
-void Camera_SetNear(Camera *, float);
-void Camera_SetFar(Camera *, float);
-void Camera_ApplyViewport(Camera *);
-void Model_DrawMesh(void *, void *);
-void Shadow_RenderModelStub(Camera *);
 }
 
 extern "C" void Shadow_RenderModel(Shadow *r, Mx *m, unsigned int color)
@@ -177,7 +138,7 @@ extern "C" void Shadow_RenderModel(Shadow *r, Mx *m, unsigned int color)
     if (!r->texture)
         return;
     if (r->model) {
-        Model_GetBoundSphere(r->model, &off, &rad);
+        Model_GetBoundSphere((Model *)r->model, (Vec3 *)&off, &rad);
         rad *= 0.01f;
         off *= 0.01f;
         rad *= 0.8f;
@@ -198,8 +159,8 @@ extern "C" void Shadow_RenderModel(Shadow *r, Mx *m, unsigned int color)
     Sub(t, eye, pos);
     d = t;
     float len = Len(d);
-    Camera_SetEye(&r->camera, &eye);
-    Camera_SetTarget(&r->camera, &pos);
+    Camera_SetEye(&r->camera, (const Vec3W *)&eye);
+    Camera_SetTarget(&r->camera, (const Vec3W *)&pos);
     float nr = len - rad;
     float fr = nr + rad * 2.0f;
     Camera_SetFov(&r->camera, asinf(rad / len) * 2.0f);
@@ -214,7 +175,7 @@ extern "C" void Shadow_RenderModel(Shadow *r, Mx *m, unsigned int color)
     sceGuCallMode(0);
     sceGuCallList(r->copyList);
     sceGuEnable(4);
-    sceGuDrawBufferList(1, (void *)0xD6000, 0x40);
+    sceGuDrawBufferList((void *)1, (int *)0xD6000, 0x40);
     sceGuViewport(0x7A8, 0x7CC, 0x40, 0x20);
     sceGuScissor(0, 0, 0x40, 0x20);
     sceGuTexImage(0, 0x40, 0x20, 0x40, (char *)((unsigned)ed + 0xD4000u));
@@ -239,12 +200,12 @@ extern "C" void Shadow_RenderModel(Shadow *r, Mx *m, unsigned int color)
             v[j].color = color;
         }
         Uv(v, 64.0f, 32.0f);
-        sceGuDrawArray(4, 0x80019F, 4, 0, v);
+        sceGuDrawArray(4, (void *)0x80019F, 4, 0, v);
     }
     sceGuCopyImage(1, 0, 0, 0x40, 0x20, 0x40, (char *)((unsigned)ed + 0xD6000u), 0, 0, 0x40, r->texture);
     sceGuTexFlush();
     sceGuTexSync();
-    sceGuDrawBufferList(1, (void *)0xCC000, 0x80);
+    sceGuDrawBufferList((void *)1, (int *)0xCC000, 0x80);
     sceGuBlendFunc(0, 2, 3, 0, 0);
     sceGuScissor(0, 0, 0x80, 0x40);
     r->flags |= 1;

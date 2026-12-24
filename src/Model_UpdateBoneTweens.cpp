@@ -3,6 +3,8 @@
 #include "game/vec.h"
 #include "game/model_data.h"
 #include "game/model_parts.h"
+#include "game/model_funcs.h"
+#include "game/vfpu_funcs.h"
 
 struct Track {
     int f0, f4, f8, fC;
@@ -14,17 +16,6 @@ struct Bone {
     int mtx;
     char pad28[0x10];
 };
-
-extern "C" {
-void Vfpu_Vec3Sub(Vec3Copy *, const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Add(Vec3Copy *, const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Scale(Vec3Copy *, const Vec3WA *, float);
-void Vfpu_Mat4Identity(Mat44A *);
-void Vfpu_Mat4Mul(Mat44A *, const Mat44A *, const Mat44A *);
-void sceVfpuMatrix4Rot(Mat44A *, const Mat44A *, const Vec4A *);
-void Vfpu_Mat4Translate(Mat44A *, const Mat44A *, const Vec4A *);
-void Model_UpdateBoneTweens(Model *);
-}
 
 inline void Copy(Vec3WA &o, const Vec3Copy &r)
 {

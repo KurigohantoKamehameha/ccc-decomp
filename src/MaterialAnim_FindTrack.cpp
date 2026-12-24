@@ -1,6 +1,7 @@
-extern "C" {
-int strcmp(...);
+#include "game/libc_funcs.h"
+#include "game/material_anim_funcs.h"
 
+extern "C" {
 int MaterialAnim_FindTrack(int *param_1, char *param_2)
 {
     int iVar1;

@@ -1,31 +1,13 @@
 #include "game/screen_break.h"
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/vec.h"
+#include "game/effect_camera_funcs.h"
+#include "game/psp_funcs.h"
+#include "game/screen_break_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 extern ScreenBreak g_ScreenBreak;
-int sceGuGetAllStatus(void);
-void sceGuSetAllStatus(int);
-void sceGuSetMatrix(int, struct Mat44A *);
-void sceVfpuOrthoMatrix(struct Mat44A *, float, float, float, float, float, float);
-void Vfpu_Mat4LookAt(struct Mat44A *, struct Vec3WA *, struct Vec3WA *, struct Vec3WA *);
-void sceGuEnable(int);
-void sceGuBlendFunc(int, int, int, int, int);
-void sceGuTexOffset(float, float);
-void sceGuTexWrap(int, int);
-void sceGuTexFunc(int, int);
-void sceGuTexFilter(int, int);
-void sceGuTexMode(int, int, int, int);
-void sceGuTexImage(int, int, int, int, void *);
-void sceGuScissor(int, int, int, int);
 void sceKernelDcacheWritebackRange(void *, int);
-void sceGuDrawArrayN(int, int, int, int, void *, void *);
-void sceGuDisable(int);
-void sceGuSetStatus(int, int);
-void *sceGuGetMemory(int);
-void EffectCamera_GetProjection(struct Mat44A *);
-struct Mat44A *EffectCamera_GetView(struct Mat44A *);
 
 void ScreenBreak_DrawQuads(int arg0)
 {
@@ -36,7 +18,7 @@ void ScreenBreak_DrawQuads(int arg0)
     struct Mat44A m3, m4;
     if (!(g_ScreenBreak.flags & 1) || !(g_ScreenBreak.flags & 2) || !g_ScreenBreak.work)
         return;
-    st = sceGuGetAllStatus();
+    st = (int)sceGuGetAllStatus();
     sceGuSetAllStatus(0);
     at.x = 0.0f;
     at.y = 0.0f;
@@ -111,9 +93,9 @@ void ScreenBreak_DrawQuads(int arg0)
         }
         sceGuDrawArrayN(2, 0x19C, 5, count, 0, v);
     }
-    EffectCamera_GetProjection(&m3);
+    EffectCamera_GetProjection((Mat4 *)&m3);
     sceGuSetMatrix(0, &m3);
     sceGuSetMatrix(1, EffectCamera_GetView(&m4));
-    sceGuSetAllStatus(st);
+    sceGuSetAllStatus((void *)st);
 }
 }

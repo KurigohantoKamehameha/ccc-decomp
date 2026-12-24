@@ -1,8 +1,8 @@
-struct BattleHud;
+#include "game/battle_hud_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-int BattleHud_DrawUnitPanel(int, int);
 
 void BattleHud_DrawUnitPanels(BattleHud *battleHud)
 {
@@ -10,7 +10,7 @@ void BattleHud_DrawUnitPanels(BattleHud *battleHud)
 
     var_s1 = 0;
     do {
-        BattleHud_DrawUnitPanel((int)battleHud, var_s1);
+        BattleHud_DrawUnitPanel(battleHud, var_s1);
         var_s1 += 1;
     } while (var_s1 < 2);
 }

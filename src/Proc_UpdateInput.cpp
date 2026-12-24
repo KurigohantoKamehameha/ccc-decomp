@@ -3,6 +3,11 @@
 #include "game/game_camera.h"
 #include "game/vec_ops.h"
 #include "game/game_flags.h"
+#include "game/chara_res_funcs.h"
+#include "game/proc_funcs.h"
+#include "game/field_funcs.h"
+#include "game/model_funcs.h"
+#include "game/event_funcs.h"
 
 extern "C" GameCamera *g_Camera;
 
@@ -12,14 +17,10 @@ struct V4 {
 
 extern "C" {
 extern Actor g_ActorMgr[4];
-int CharaRes_AllReady(void);
-int Event_IsActive(void);
-int Field_GetFlags(void);
-void Model_GetBoundSphere(int *, V4 *, float *);
 int Camera_TestSphere(int *, V4 *, float);
 }
 
-extern "C" void Proc_UpdateInput(void)
+void Proc_UpdateInput(void)
 {
     ActorLink *h;
     ActorLink *n;
@@ -105,7 +106,7 @@ extern "C" void Proc_UpdateInput(void)
                     }
                     if (vis) {
                         V4 s;
-                        Model_GetBoundSphere((int *)&a->model.flags, &s, &s.r);
+                        Model_GetBoundSphere((Model *)((int *)&a->model.flags), (Vec3 *)&s, &s.r);
                         s.r *= a->settings->modelScale;
                         s.x *= a->settings->modelScale;
                         s.y *= a->settings->modelScale;

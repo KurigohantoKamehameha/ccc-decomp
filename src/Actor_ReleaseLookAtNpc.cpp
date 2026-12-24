@@ -1,9 +1,5 @@
 #include "game/actor_funcs.h"
-
-extern "C" {
-void LookAt_Release(ActorMotion *motion);
-void LookAt_ClearPendingFlag1(ActorMotion *motion);
-}
+#include "game/look_at_funcs.h"
 
 void Actor_ReleaseLookAtNpc(Actor *actor)
 {

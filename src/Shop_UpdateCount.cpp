@@ -1,16 +1,11 @@
 #include "game/byte_flag.h"
 #include "game/save.h"
 #include "game/shop.h"
+#include "game/menu_input_funcs.h"
+#include "game/se_funcs.h"
+#include "game/shop_funcs.h"
 
 extern "C" {
-int Shop_GetSoldOutFlag(int, int);
-int MenuInput_IsUpRepeat(int);
-int MenuInput_IsLeftRepeat(int);
-int MenuInput_IsDownRepeat(int);
-int MenuInput_IsRightRepeat(int);
-int Se_Play(int);
-void Shop_SetParam(void *, ShopParams *);
-
 void Shop_UpdateCount(Shop *s, int have, int price, int x, int y)
 {
     ShopParams st = s->params;

@@ -1,5 +1,6 @@
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/dungeon_icon_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/path_funcs.h"
 
 extern "C" {
 typedef struct Asset
@@ -13,9 +14,6 @@ typedef struct Asset
 
 extern const Asset g_DungeonIcons[36];
 extern const Asset g_DungeonIconsEx[4];
-extern void *memset(void *, int, unsigned int);
-extern int strcmp(const char *, const char *);
-extern char *Path_GetFileName(const char *, char *);
 
 int DungeonIcon_FindIdByPath(const char *path)
 {
@@ -23,7 +21,7 @@ int DungeonIcon_FindIdByPath(const char *path)
     char name[255];
 
     memset(name, 0, 255);
-    Path_StripExt((void *)path, name);
+    Path_StripExt(path, name);
     Path_GetFileName(name, name);
 
     unsigned int firstIndex = 0;

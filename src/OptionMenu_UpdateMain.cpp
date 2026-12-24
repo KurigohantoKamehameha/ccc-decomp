@@ -1,6 +1,9 @@
 #include "game/save.h"
 #include "game/layout.h"
 #include "game/option_menu.h"
+#include "game/se_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/option_menu_funcs.h"
 extern "C" {
 typedef unsigned char T;
 
@@ -8,7 +11,6 @@ extern const char OptionMenu_UpdateClose_method[1];
 int MenuInput_IsCrossPressed(unsigned char);
 int MenuInput_IsSquarePressed(unsigned char);
 void OptionMenu_SetState(void *, const char *, int);
-void OptionMenu_ApplyVolume(OptionMenu *, SaveConfig *);
 void OptionConfig_Set(OptionConfig *, int, int, int, int, int, int, int);
 SaveConfig OptionConfig_ToSaveConfig(OptionConfig *);
 int MenuInput_SelectUpDown(int *, int, int, T);
@@ -17,9 +19,6 @@ int MenuInput_SelectLeftRightRepeat(int *, int, int, T);
 int MenuInput_IsLeftPressed(unsigned char);
 int MenuInput_IsRightPressed(unsigned char);
 int MenuInput_IsCirclePressed(int);
-void Layout_PlayMotion(Layout *, int, int, int);
-void Se_Play(int);
-void OptionMenu_SetStageParts(OptionMenu *);
 }
 
 inline void Toggle(OptionMenu *s, unsigned char &v)
@@ -45,7 +44,7 @@ inline void Pick(OptionMenu *s, int *v, int n)
     }
 }
 
-extern "C" void OptionMenu_UpdateMain(OptionMenu *optionMenu)
+void OptionMenu_UpdateMain(OptionMenu *optionMenu)
 {
     if (MenuInput_IsCrossPressed(1)) {
         OptionMenu_SetState(((char *)&optionMenu->state), OptionMenu_UpdateClose_method, 0);

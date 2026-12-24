@@ -1,10 +1,11 @@
 #include "game/field_obj_list.h"
 #include "game/field_obj.h"
+#include "game/field_obj_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 extern char *g_FieldObjLists[1];
 extern char D_089BDABC[1];
-char *strstr(const char *, const char *);
 
 int FieldObj_IsReliefId(int id)
 {

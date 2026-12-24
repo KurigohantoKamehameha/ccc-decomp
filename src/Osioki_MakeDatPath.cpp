@@ -1,11 +1,10 @@
 #include "game/osioki.h"
+#include "game/libc_funcs.h"
 
 extern "C" char g_OsiokiDatPath[];
 extern "C" char s_sos_s_dat[];
 extern "C" char s_interface_osioki[];
 extern "C" int Osioki_GetCharaCode(Osioki *, int);
-extern "C" int memset(void *, int, int);
-extern "C" int sprintf(void *, void *, void *, int);
 
 extern "C" void *Osioki_MakeDatPath(Osioki *osioki, int arg1)
 {
@@ -14,6 +13,6 @@ extern "C" void *Osioki_MakeDatPath(Osioki *osioki, int arg1)
         return 0;
     }
     memset((&g_OsiokiDatPath), 0, 0x40);
-    sprintf((&g_OsiokiDatPath), (&s_sos_s_dat), (&s_interface_osioki), result);
+    sprintf((char *)(&g_OsiokiDatPath), (const char *)(&s_sos_s_dat), (&s_interface_osioki), result);
     return (&g_OsiokiDatPath);
 }

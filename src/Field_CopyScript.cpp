@@ -1,7 +1,6 @@
-struct Script;
-extern "C" {
-int Field_GetScript(void);
+#include "game/field_funcs.h"
 
+extern "C" {
 void Field_CopyScript(Script *script)
 {
     int iVar1;

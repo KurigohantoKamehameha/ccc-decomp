@@ -1,6 +1,7 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/vec.h"
+#include "game/dead_end_funcs.h"
+#include "game/surface_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" {
 typedef struct Sequence
@@ -37,7 +38,6 @@ typedef struct Menu
 extern const StateHandler DeadEnd_UpdateMain_method;
 extern const StateHandler DeadEnd_Unload_method;
 extern void DeadEnd_SetState(Sequence *, const StateHandler *, unsigned char);
-extern void DeadEnd_SetPhase(Sequence *, int);
 extern const char s_interface_deadend_deadend_txb[1];
 extern const char s_interface_deadend_badend_txb[1];
 extern const char s_interface_deadend_neverend_txb[1];
@@ -56,10 +56,10 @@ void DeadEnd_LoadAssets(Menu *menu)
         } else if ((unsigned int)reason >= 5) {
             reason = 4;
         }
-        if (!TexBank_Load((void *)paths[reason], 0x193, 0)) {
+        if (!TexBank_Load((char *)paths[reason], 0x193, 0)) {
             DeadEnd_SetState(&menu->sequence, &DeadEnd_Unload_method, 0);
         }
-        DeadEnd_SetPhase(&menu->sequence, 1);
+        DeadEnd_SetPhase((ScreenState *)&menu->sequence, 1);
         break;
     }
     case 1: {

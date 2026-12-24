@@ -1,4 +1,6 @@
-struct EventRes;
+#include "game/event_res_funcs.h"
+#include "game/file_funcs.h"
+
 extern "C" {
 struct E {
     void *data;
@@ -13,7 +15,6 @@ struct O {
     int n;
 };
 
-void *File_Load(char *, int, int, int, int, void *);
 void EffectSystem_AddPack(void *, int, void *);
 
 void EventRes_AddEffectFile(EventRes *eventRes, char *name, int x)

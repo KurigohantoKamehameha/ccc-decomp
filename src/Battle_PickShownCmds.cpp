@@ -1,7 +1,7 @@
 #include "game/battle.h"
-
-extern "C" int rand(void);
-extern "C" void Random_ShuffleInts(int *, int);
+#include "game/battle_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/random_funcs.h"
 
 struct Rng {
     unsigned long s;
@@ -15,7 +15,7 @@ struct Rng {
     }
 };
 
-extern "C" void Battle_PickShownCmds(Battle *battle, int side, int *out, int n)
+void Battle_PickShownCmds(Battle *battle, int side, int *out, int n)
 {
     BattlePattern c = battle->side[side].pattern;
     bool used[6];

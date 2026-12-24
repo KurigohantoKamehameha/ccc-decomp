@@ -1,11 +1,12 @@
 #include "game/cam_bank.h"
+#include "game/cam_bank_funcs.h"
 
 struct P {
     void *v;
     int key;
 };
 
-extern "C" void *CamBank_Find(CamBank *camBank, int key)
+void *CamBank_Find(CamBank *camBank, int key)
 {
     int i;
     if (camBank) {

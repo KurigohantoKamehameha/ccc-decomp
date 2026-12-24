@@ -1,5 +1,6 @@
-extern "C" {
+#include "game/field_scene_funcs.h"
 
+extern "C" {
 unsigned int *FieldScene_GetPoint(int param_1, int param_2, unsigned int *param_3)
 {
     unsigned int *puVar1;

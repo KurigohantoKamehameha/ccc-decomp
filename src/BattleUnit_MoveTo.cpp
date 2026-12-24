@@ -1,4 +1,8 @@
 #include "game/vec_copy.h"
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/vec3_funcs.h"
+#include "game/vfpu_funcs.h"
 
 struct Unit {
     int actor;
@@ -35,18 +39,6 @@ struct Battle {
     }
 };
 
-extern "C" {
-Battle *Battle_Get(void);
-bool BattleUnit_CheckCond(Unit *, int);
-void BattleUnit_Update(Unit *);
-void BattleUnit_GetForward(Unit *, Pos3 *);
-void Vfpu_Vec3Normalize(Pos3 *, const Pos3 *);
-void Vec3_RotateY(Pos3 *, const Pos3 *, float);
-void Vfpu_Vec3Scale(Pos3 *, const Pos3 *, float);
-void Vfpu_Vec3Add(Pos3 *, const Pos3 *, const Pos3 *);
-void Battle_GetBasePositions(Battle *, int, Pos3 *, Pos3 *);
-}
-
 inline void Norm(Pos3 &d, const Pos3 &a)
 {
     Pos3 t;
@@ -76,7 +68,7 @@ inline void Add(Pos3 &d, const Pos3 &a, const Pos3 &b)
     d = r;
 }
 
-extern "C" int BattleUnit_MoveTo(Unit *unit, int mode, int kind, int id, float x, float y, float z)
+int BattleUnit_MoveTo(Unit *unit, int mode, int kind, int id, float x, float y, float z)
 {
     Battle *b = Battle_Get();
     if (b) {
@@ -84,7 +76,7 @@ extern "C" int BattleUnit_MoveTo(Unit *unit, int mode, int kind, int id, float x
         if ((k == 0xB || k == 0xC) && ((k == 0xB && unit->side == 0) || (k == 0xC && unit->side == 1)))
             return 0;
     }
-    if (!BattleUnit_CheckCond(unit, id))
+    if (!BattleUnit_CheckCond((BattleUnit *)unit, id))
         return 0;
     if (!b)
         return 0;
@@ -92,10 +84,10 @@ extern "C" int BattleUnit_MoveTo(Unit *unit, int mode, int kind, int id, float x
         if (kind == 0) {
             Pos3 p(x, y, z);
             unit->pos = p;
-            BattleUnit_Update(unit);
+            BattleUnit_Update((BattleUnit *)unit);
         } else if (kind == 2) {
             Pos3 dir, off, side, n, fwd, pos;
-            BattleUnit_GetForward(unit, &dir);
+            BattleUnit_GetForward((BattleUnit *)unit, (Vec3 *)&dir);
             Norm(fwd, dir);
             Pos3 *pf = &fwd;
             pos.x = unit->pos.x;
@@ -103,7 +95,7 @@ extern "C" int BattleUnit_MoveTo(Unit *unit, int mode, int kind, int id, float x
             pos.z = unit->pos.z;
             Pos3 *pp = &pos, *ps = &side;
             Norm(n, *pf);
-            Vec3_RotateY(ps, &n, 1.5707964f);
+            Vec3_RotateY((Vec3 *)ps, (Vec3 *)&n, 1.5707964f);
             Scale(off, *ps, x);
             Add(pos, *pp, off);
             Scale(n, *pf, z);
@@ -114,18 +106,18 @@ extern "C" int BattleUnit_MoveTo(Unit *unit, int mode, int kind, int id, float x
                 Unit *t = unit->master;
                 if (t) {
                     t->pos = pos;
-                    BattleUnit_Update(t);
+                    BattleUnit_Update((BattleUnit *)t);
                 }
             } else if (kk == 2) {
                 Unit *t = unit->servant;
                 if (t) {
                     t->pos = pos;
-                    BattleUnit_Update(t);
+                    BattleUnit_Update((BattleUnit *)t);
                 }
             }
         } else if (kind == 1) {
             Pos3 dir, off, side, n, fwd, pos;
-            BattleUnit_GetForward(unit, &dir);
+            BattleUnit_GetForward((BattleUnit *)unit, (Vec3 *)&dir);
             Norm(fwd, dir);
             Pos3 *pf = &fwd;
             pos.x = unit->pos.x;
@@ -133,24 +125,24 @@ extern "C" int BattleUnit_MoveTo(Unit *unit, int mode, int kind, int id, float x
             pos.z = unit->pos.z;
             Pos3 *pp = &pos, *ps = &side;
             Norm(n, *pf);
-            Vec3_RotateY(ps, &n, 1.5707964f);
+            Vec3_RotateY((Vec3 *)ps, (Vec3 *)&n, 1.5707964f);
             Scale(off, *ps, x);
             Add(pos, *pp, off);
             Scale(n, *pf, z);
             Add(pos, *pp, n);
             pos.y += y;
             unit->F4()->pos = pos;
-            BattleUnit_Update(unit->foe);
+            BattleUnit_Update((BattleUnit *)unit->foe);
         }
     } else if (mode == 1 || mode == 2) {
         Pos3 p0, p1;
-        Battle_GetBasePositions(b, mode != 1, &p0, &p1);
+        Battle_GetBasePositions(b, mode != 1, (UnitPosition *)&p0, (UnitPosition *)&p1);
         Pos3 *q0 = &p0, *q1 = &p1;
         Unit **sd = b->side;
         sd[0]->pos = *q0;
         sd[1]->pos = *q1;
-        BattleUnit_Update(sd[0]);
-        BattleUnit_Update(sd[1]);
+        BattleUnit_Update((BattleUnit *)sd[0]);
+        BattleUnit_Update((BattleUnit *)sd[1]);
     }
     return 0;
 }

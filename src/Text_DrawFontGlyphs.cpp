@@ -1,5 +1,9 @@
 #include "game/gfx_vertex.h"
 #include "game/gfx_cmds.h"
+#include "game/gfx_funcs.h"
+#include "game/glyph_map_funcs.h"
+#include "game/psp_funcs.h"
+#include "game/text_funcs.h"
 
 typedef struct Font {
     int w, h;
@@ -8,14 +12,10 @@ typedef struct Font {
 extern "C" {
 extern int g_TextCharIndex;
 extern int D_08A29798;
-int GlyphMap_FindIndex(Font *, short);
-TexColorVertex *sceGuGetMemory(int);
-void Gfx_UseTexture(int);
 void sceKernelDcacheWritebackRange(void *, int);
-void sceGuDrawArray(int, int, int, void *, void *);
 }
 
-extern "C" int Text_DrawFontGlyphs(GfxTextCmd *gfxTextCmd, Font *font, int perRow, int unused, int perPage, const char *str, const char *end, int n, int first, int width, float x, float y)
+int Text_DrawFontGlyphs(GfxTextCmd *gfxTextCmd, Font *font, int perRow, int unused, int perPage, const char *str, const char *end, int n, int first, int width, float x, float y)
 {
     int offset = 0;
     int count = 0;
@@ -110,7 +110,7 @@ extern "C" int Text_DrawFontGlyphs(GfxTextCmd *gfxTextCmd, Font *font, int perRo
             v[3].u = (float)(u + font->w - 1);
             v[3].v = (float)(w + font->h - 1);
             sceKernelDcacheWritebackRange(v, 4 * sizeof(TexColorVertex));
-            sceGuDrawArray(4, 0x80019F, 4, 0, v);
+            sceGuDrawArray(4, (void *)0x80019F, 4, 0, v);
         }
         x += (float)step;
         pos += rate;

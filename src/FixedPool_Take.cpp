@@ -1,6 +1,6 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/dlist.h"
+#include "game/d_list_funcs.h"
+#include "game/fixed_pool_funcs.h"
 
 struct P {
     int n;
@@ -9,7 +9,7 @@ struct P {
     DListNode *first;
 };
 
-extern "C" void *FixedPool_Take(void *pArg)
+void *FixedPool_Take(void *pArg)
 {
     P *p = (P *)pArg;
     if (p != 0 && p->first != (DListNode *)&p->s8) {

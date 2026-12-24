@@ -1,8 +1,7 @@
 #include "game/unit_events.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" void BattleUnit_StartSlow(BattleUnit *, int, int, int);
-
-extern "C" int BattleUnit_RunSlowEvents(BattleUnit *unit)
+int BattleUnit_RunSlowEvents(BattleUnit *unit)
 {
     if (unit->events11EC.size()) {
         List<UnitEvent11EC>::iterator it;

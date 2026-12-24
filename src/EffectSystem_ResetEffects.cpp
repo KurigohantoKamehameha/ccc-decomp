@@ -1,8 +1,7 @@
-extern "C" int EffectSystem_IsFieldOpen();
-extern "C" int EffectLists_Destroy(int);
-extern "C" int EffectLists_Create(int);
+#include "game/effect_lists_funcs.h"
+#include "game/effect_system_funcs.h"
 
-extern "C" void EffectSystem_ResetEffects(void)
+void EffectSystem_ResetEffects(void)
 {
     int r0 = EffectSystem_IsFieldOpen();
     if (r0 == 0) {

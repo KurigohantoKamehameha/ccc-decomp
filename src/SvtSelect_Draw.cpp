@@ -2,6 +2,7 @@
 #include "game/layout.h"
 #include "game/svt_select.h"
 #include "game/vec_copy.h"
+#include "game/selection_parts.h"
 
 typedef union Color
 {

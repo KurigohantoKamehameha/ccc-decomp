@@ -1,9 +1,8 @@
-#include "game/funcs.h"
+#include "game/event_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-int Event_IsNotLoading(int);
 
 int Event_IsCurrentNotLoading(void)
 {
@@ -13,7 +12,7 @@ int Event_IsCurrentNotLoading(void)
     temp_v0 = Event_Get();
     var_v0 = 1;
     if (temp_v0 != 0) {
-        var_v0 = Event_IsNotLoading(temp_v0);
+        var_v0 = Event_IsNotLoading((Event *)temp_v0);
     }
     return var_v0;
 }

@@ -1,6 +1,7 @@
 #include "game/sg_dir.h"
+#include "game/sg_dir_funcs.h"
 
-extern "C" void SgDir_Finish(SgDir *dir)
+void SgDir_Finish(SgDir *dir)
 {
     dir->finished = 1;
 }

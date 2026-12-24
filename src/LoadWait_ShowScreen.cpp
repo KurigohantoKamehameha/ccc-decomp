@@ -1,6 +1,7 @@
-extern "C" int LoadScreen_SetMode(int);
+#include "game/load_screen_funcs.h"
+#include "game/load_wait_funcs.h"
 
-extern "C" void LoadWait_ShowScreen(void *arg0)
+void LoadWait_ShowScreen(void *arg0)
 {
     LoadScreen_SetMode(1);
 }

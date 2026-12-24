@@ -1,4 +1,10 @@
 #include "game/chara_anim_paks.h"
+#include "game/anim_arc_entry_funcs.h"
+#include "game/anim_arc_funcs.h"
+#include "game/anim_arc_header_funcs.h"
+#include "game/chara_anim_paks_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/str_funcs.h"
 
 struct Row {
     int a, b, c;
@@ -19,22 +25,11 @@ struct Entry {
 
 extern "C" {
 extern const char s_fmt_04d[1];
-void AnimArcHeader_Ctor(void *);
-int AnimArc_ReadHeader(int, void *);
-void AnimArcHeader_Dtor(void *, int);
-void AnimArcEntry_Ctor(void *);
-int AnimArc_GetEntry(int, void *, int);
-void AnimArcEntry_Dtor(void *, int);
-int CharaAnimPaks_GetCount(CharaAnimPaks *);
-char *Str_FindLastChar(char *, int);
-int sprintf(char *, const char *, ...);
-void *memset(void *, int, unsigned int);
-int strncmp(const char *, const char *, unsigned int);
 }
 
 inline Dir::Dir()
 {
-    AnimArcHeader_Ctor(this);
+    AnimArcHeader_Ctor((int *)this);
 }
 
 inline Dir::~Dir()
@@ -44,7 +39,7 @@ inline Dir::~Dir()
 
 inline Entry::Entry()
 {
-    AnimArcEntry_Ctor(this);
+    AnimArcEntry_Ctor((int *)this);
 }
 
 inline Entry::~Entry()
@@ -57,7 +52,7 @@ extern "C" Row *CharaAnimPaks_Find(CharaAnimPaks *paks, int id)
     if (!(*(int *)&paks->file))
         return 0;
     Dir st;
-    if (!AnimArc_ReadHeader((*(int *)&paks->file), &st))
+    if (!AnimArc_ReadHeader((const void *)(*(int *)&paks->file), &st))
         return 0;
     char name[8];
     memset(name, 0, 8);
@@ -65,7 +60,7 @@ extern "C" Row *CharaAnimPaks_Find(CharaAnimPaks *paks, int id)
     int n = CharaAnimPaks_GetCount(paks);
     for (int i = 0; i < n; i++) {
         Entry e;
-        if (AnimArc_GetEntry((*(int *)&paks->file), &e, i)) {
+        if (AnimArc_GetEntry((void *)(*(int *)&paks->file), &e, i)) {
             char *p = Str_FindLastChar(e.name, '/');
             if (p && !strncmp(name, p + 1, 4))
                 return &((Row *)paks->anims)[i];

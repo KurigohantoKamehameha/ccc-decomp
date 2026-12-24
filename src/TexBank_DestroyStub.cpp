@@ -1,3 +1,5 @@
-extern "C" void TexBank_DestroyStub(void)
+#include "game/tex_bank_funcs.h"
+
+void TexBank_DestroyStub(void)
 {
 }

@@ -1,6 +1,7 @@
+#include "game/at3_funcs.h"
+#include "game/heap_funcs.h"
+
 extern "C" {
-void *Heap_Get(int);
-void *Heap_NewOrFail(void *, int, int, int, const char *, int);
 extern const char D_089BE830[1];
 extern void *g_At3StreamBuffers[2], *g_At3OutputBuffers[2];
 extern int g_At3Volumes[2], g_At3Positions[2], g_At3States[2];
@@ -13,7 +14,7 @@ inline void *New(unsigned size, int align)
     return Heap_NewOrFail(Heap_Get(0), n, 2, align, D_089BE830, 0x9D);
 }
 
-extern "C" int At3_Init(void)
+int At3_Init(void)
 {
     for (int i = 0; i < 2; i++) {
         g_At3StreamBuffers[i] = New(0x20002, 0x40);

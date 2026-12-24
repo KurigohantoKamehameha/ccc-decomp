@@ -1,8 +1,9 @@
-struct StatusMenu;
+#include "game/status_menu_funcs.h"
+
 struct O;
 typedef void (O::*Fn)();
 
-extern "C" void StatusMenu_CallState(const void *f, StatusMenu *statusMenu)
+void StatusMenu_CallState(const void *f, StatusMenu *statusMenu)
 {
     if (*((const Fn *)f))
         (((O *)statusMenu)->**((const Fn *)f))();

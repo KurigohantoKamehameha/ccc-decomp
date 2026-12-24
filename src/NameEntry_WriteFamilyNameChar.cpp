@@ -1,10 +1,8 @@
 #include "game/name_entry.h"
+#include "game/name_entry_funcs.h"
+#include "game/se_funcs.h"
 
 extern "C" {
-
-extern void NameEntry_SetParam(void *, const NameEntryParams *);
-extern void Se_Play(int);
-
 void NameEntry_WriteFamilyNameChar(NameEntry *entry, const char *character)
 {
     if (!character)
@@ -32,6 +30,6 @@ void NameEntry_WriteFamilyNameChar(NameEntry *entry, const char *character)
     values.familyName[next] = character[0];
     values.familyName[next + 1] = character[1];
     ++entry->familyCursor;
-    NameEntry_SetParam(((char *)&entry->state), &values);
+    NameEntry_SetParam(((char *)&entry->state), (NameRequest *)&values);
 }
 }

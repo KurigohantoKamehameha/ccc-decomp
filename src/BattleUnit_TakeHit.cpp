@@ -1,9 +1,11 @@
 #include "game/unit_events.h"
 extern "C" {
 #include "game/battle.h"
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
 }
 
-extern "C" int BattleUnit_TakeHit(BattleUnit *owner)
+int BattleUnit_TakeHit(BattleUnit *owner)
 {
     if (owner->pendingEntries.size()) {
         Battle *battle = Battle_Get();

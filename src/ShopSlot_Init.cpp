@@ -1,6 +1,7 @@
 #include "game/shop_slot.h"
+#include "game/shop_slot_funcs.h"
 
-extern "C" ShopSlot *ShopSlot_Init(ShopSlot *slot)
+ShopSlot *ShopSlot_Init(ShopSlot *slot)
 {
     slot->money = 0;
     slot->category = -1;

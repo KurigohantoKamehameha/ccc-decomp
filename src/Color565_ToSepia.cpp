@@ -1,3 +1,5 @@
+#include "game/color565_funcs.h"
+
 extern "C" {
 unsigned short Color565_ToSepia(unsigned short c)
 {

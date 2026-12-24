@@ -1,5 +1,5 @@
 #include "game/selection_parts.h"
-struct Shop;
+#include "game/shop_panel_funcs.h"
 
 extern "C" {
 extern int g_ShopPanelParts[3];

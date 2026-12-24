@@ -1,11 +1,7 @@
 #include "game/save_dialog.h"
-
-extern "C" {
-void *Heap_Get(int);
-void Heap_FreeOrFail(void *, void *);
-void SaveDialog_FreeIcons(SaveDialog *);
-void Mem_Free(void *);
-}
+#include "game/heap_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/save_dialog_funcs.h"
 
 struct Holder {
     int flags;
@@ -18,7 +14,7 @@ struct Holder {
     }
 };
 
-extern "C" void SaveDialog_Dtor(SaveDialog *self, int flags)
+void SaveDialog_Dtor(SaveDialog *self, int flags)
 {
     int g = flags;
     SaveDialog *q = self;

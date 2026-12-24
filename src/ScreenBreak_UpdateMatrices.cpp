@@ -1,10 +1,9 @@
 #include "game/screen_break.h"
+#include "game/screen_break_funcs.h"
 
 extern "C" ScreenBreak g_ScreenBreak;
-extern "C" int ScreenBreak_BuildShardMatrices(int);
-extern "C" int ScreenBreak_BuildQuadMatrices(int);
 
-extern "C" void ScreenBreak_UpdateMatrices(void)
+void ScreenBreak_UpdateMatrices(void)
 {
     if (!(g_ScreenBreak.kind > 0)) {
         if (!(g_ScreenBreak.kind < 0)) {

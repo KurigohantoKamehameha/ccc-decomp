@@ -1,11 +1,11 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/save.h"
 #include "game/game_flags.h"
+#include "game/demo_state_funcs.h"
+#include "game/field_state_funcs.h"
+#include "game/game_over_state_funcs.h"
+#include "game/heap_funcs.h"
+#include "game/title_state_funcs.h"
 extern "C" char D_08A1FA58[1];
-extern "C" void GameOverState_Ctor(void *);
-extern "C" void DemoState_Ctor(void *);
-extern "C" void TitleState_Ctor(void *);
 
 inline void *operator new(unsigned, void *p)
 {
@@ -13,19 +13,19 @@ inline void *operator new(unsigned, void *p)
 }
 
 struct A {
-    A() { GameOverState_Ctor(this); }
+    A() { GameOverState_Ctor((int **)this); }
 
     int x[1];
 };
 
 struct B {
-    B() { DemoState_Ctor(this); }
+    B() { DemoState_Ctor((int **)this); }
 
     int x[1];
 };
 
 struct C {
-    C() { TitleState_Ctor(this); }
+    C() { TitleState_Ctor((int **)this); }
 
     int x[1];
 };
@@ -47,7 +47,7 @@ template <class T> inline T *Make(R<T> &r)
     return res;
 }
 
-extern "C" void *FieldState_NewNextState(void)
+void *FieldState_NewNextState(void)
 {
     R<C> rc;
     R<B> rb;

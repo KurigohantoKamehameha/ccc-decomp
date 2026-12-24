@@ -1,11 +1,11 @@
 #include "game/layout.h"
 #include "game/vec.h"
-struct TimeIcon;
+#include "game/time_icon_funcs.h"
+#include "game/task_funcs.h"
+#include "game/surface_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
-Layout *Layout_Init(Layout *);
-void Layout_SetFlags(Layout *, unsigned int);
-
 typedef struct Icon
 {
     Vec2A pos;
@@ -32,13 +32,8 @@ extern unsigned g_LayoutHidden, g_SurfaceHidden;
 extern void *g_RootTask;
 extern void Task_Ctor(void *, void *);
 extern void Task_AddChild(void *, void *);
-extern void Surface_Ctor(Icon *);
 extern void __vec_new(Icon *, int, unsigned int, void (*)(Icon *));
 extern int LayoutRes_Load(const char *, int, int);
-extern void Layout_Setup(Layout *, int, int, int, int, int);
-extern void Layout_ShowPartNamed(Layout *, const char *, int);
-extern void Surface_SetResource(Icon *, int);
-extern void Task_SetPriority(Menu *, int);
 
 Menu *TimeIcon_Ctor(TimeIcon *menu)
 {
@@ -46,7 +41,7 @@ Menu *TimeIcon_Ctor(TimeIcon *menu)
     ((Menu *)menu)->type = TimeIcon_vtable;
     Layout *layout = &((Menu *)menu)->layout;
     Layout_Init(layout);
-    __vec_new(((Menu *)menu)->icons, 3, sizeof(Icon), Surface_Ctor);
+    __vec_new(((Menu *)menu)->icons, 3, sizeof(Icon), (void (*)(Icon *))Surface_Ctor);
     if (!LayoutRes_Load(s_interface_cmn_i_con_tim_dat, 33, 1))
         return ((Menu *)menu);
     Layout_Setup(layout, 33, 0, 16, 1, 1);
@@ -61,11 +56,11 @@ Menu *TimeIcon_Ctor(TimeIcon *menu)
         icon->pos = origin;
         icon->layer = 7;
         icon->flags |= g_SurfaceHidden;
-        Surface_SetResource(icon, 0x100014);
+        Surface_SetResource((Surface *)icon, 0x100014);
         icon->enabled = 1;
     }
     Task_AddChild(g_RootTask, (Menu *)menu);
-    Task_SetPriority((Menu *)menu, 7);
+    Task_SetPriority((Backlog *)((Menu *)menu), 7);
     return ((Menu *)menu);
 }
 }

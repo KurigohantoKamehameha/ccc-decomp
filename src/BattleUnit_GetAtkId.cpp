@@ -1,10 +1,9 @@
 #include "game/battle.h"
 #include "game/actor.h"
+#include "game/battle_unit_funcs.h"
+#include "game/chara_funcs.h"
 
 extern "C" {
-
-int Chara_GetKind(Actor *);
-
 int BattleUnit_GetAtkId(BattleUnit *unit, int idx)
 {
     int r = -1;

@@ -1,11 +1,12 @@
-struct AreaShape;
-extern "C" int DList_Remove(int);
+#include "game/d_list_funcs.h"
+#include "game/area_shape_funcs.h"
+
 extern "C" int Mem_Free(int);
 
-extern "C" int AreaShape_Delete(AreaShape *areaShape)
+int AreaShape_Delete(AreaShape *areaShape)
 {
     int p0 = (int)areaShape;
-    DList_Remove((p0 + 16));
+    DList_Remove((DListNode *)(p0 + 16));
     int r1 = Mem_Free(p0);
     return r1;
 }

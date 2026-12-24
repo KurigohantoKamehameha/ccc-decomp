@@ -1,12 +1,11 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/sg_pack.h"
+#include "game/libc_funcs.h"
+#include "game/pak_funcs.h"
+#include "game/sg_pack_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" {
 extern const char *g_SgPackPakExt;
-extern void *memset(void *, int, unsigned int);
-extern void *memcpy(void *, const void *, unsigned int);
-extern unsigned int strlen(const char *);
 
 void SgPack_Free(SgPack *pack)
 {

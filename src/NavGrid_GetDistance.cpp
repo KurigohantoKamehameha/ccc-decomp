@@ -1,4 +1,5 @@
 #include "game/nav_grid.h"
+#include "game/nav_grid_funcs.h"
 
 extern "C" {
 short NavGrid_GetDistance(NavGrid *navGrid, const void *a, const void *b)

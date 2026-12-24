@@ -1,6 +1,7 @@
 #include "game/my_room.h"
+#include "game/my_room_funcs.h"
 
-extern "C" unsigned char MyRoom_IsChanged(MyRoom *myRoom)
+unsigned char MyRoom_IsChanged(MyRoom *myRoom)
 {
     return myRoom->changed;
 }

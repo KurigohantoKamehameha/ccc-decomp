@@ -1,8 +1,8 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/osioki.h"
+#include "game/layout_funcs.h"
+#include "game/osioki_funcs.h"
 
-extern "C" void Osioki_IsDamageMotionDone(Osioki *osioki)
+void Osioki_IsDamageMotionDone(Osioki *osioki)
 {
-    Layout_IsMotionStop(((char *)&osioki->hpLayout));
+    Layout_IsMotionStop(&osioki->hpLayout);
 }

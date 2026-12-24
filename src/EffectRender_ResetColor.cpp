@@ -1,7 +1,9 @@
+#include "game/effect_render_funcs.h"
+#include "game/psp_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-void sceGuColor(int);
 extern int g_EffectColor;
 
 void EffectRender_ResetColor(void)

@@ -1,13 +1,12 @@
 #include "game/vec.h"
 #include "game/effect.h"
 #include "game/actor.h"
+#include "game/effect_funcs.h"
+#include "game/event_funcs.h"
+#include "game/field_effect_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
-int Event_IsActive(void);
-void *memcpy(void *, const void *, unsigned int);
-void Effect_SetMatrix(struct Effect *, struct Mat44A *);
-void FieldEffect_IsVisible(void);
-
 static inline int check_flags(struct Actor *p1)
 {
     int flag = 1;

@@ -1,13 +1,13 @@
 #include "game/bg_field.h"
 #include "game/bg_field_model.h"
+#include "game/bg_field_funcs.h"
+#include "game/model_funcs.h"
+#include "game/motion_funcs.h"
 #ifdef __cplusplus
 extern "C" {
 #else
 typedef unsigned char bool;
 #endif
-
-float Motion_GetLength(void *);
-void Model_Update(void *);
 
 static inline void SetLoop(BgFieldModel *e, unsigned char v)
 {
@@ -30,12 +30,12 @@ void BgField_PlayAllModels(BgField *bgField, bool back)
         if (!(e->flags & 1))
             continue;
         if (e->model.motion) {
-            e->model.frame = Motion_GetLength(e->model.motion) <= 0.0f ? Motion_GetLength(e->model.motion) : 0.0f;
+            e->model.frame = Motion_GetLength((Motion *)e->model.motion) <= 0.0f ? Motion_GetLength((Motion *)e->model.motion) : 0.0f;
             if (back)
                 SetPos(e, 0.0f);
             else
                 SetPos(e, 1.0f);
-            Model_Update(((char *)&e->model));
+            Model_Update(&e->model);
         }
         SetLoop(e, back);
     }

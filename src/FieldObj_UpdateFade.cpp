@@ -1,5 +1,6 @@
 #include "game/field_obj.h"
 #include "game/model.h"
+#include "game/field_obj_funcs.h"
 
 extern "C" {
 void FieldObj_UpdateFade(FieldObj *fieldObj)

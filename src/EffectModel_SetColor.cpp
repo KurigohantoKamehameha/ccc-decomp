@@ -1,7 +1,8 @@
 #include "game/model.h"
 #include "game/effect_model.h"
+#include "game/effect_model_funcs.h"
 
-extern "C" void EffectModel_SetColor(EffectModel *effectModel, int v)
+void EffectModel_SetColor(EffectModel *effectModel, int v)
 {
     if (effectModel) {
         struct Model *u = ((struct Model *)effectModel->model);

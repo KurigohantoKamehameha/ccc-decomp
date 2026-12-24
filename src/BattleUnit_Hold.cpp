@@ -1,9 +1,7 @@
 #include "game/battle_unit.h"
+#include "game/battle_unit_funcs.h"
 
 extern "C" {
-extern int BattleUnit_CheckCond(BattleUnit *, int);
-extern void BattleUnit_GetTargets(BattleUnit *, int, BattleUnit **);
-
 int BattleUnit_Hold(BattleUnit *state, int value, int group, int kind)
 {
     int ready = BattleUnit_CheckCond(state, kind);

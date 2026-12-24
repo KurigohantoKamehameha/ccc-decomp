@@ -1,4 +1,5 @@
 #include "game/effect_slot.h"
+#include "game/effect_slots_funcs.h"
 
 struct P {
     void *a;
@@ -10,7 +11,7 @@ struct P {
 
 extern "C" EffectSlot g_EffectSlots[0x24];
 
-extern "C" void EffectSlots_RemoveFinished(int arg0, int arg1, int arg2, int arg3)
+void EffectSlots_RemoveFinished(int arg0, int arg1, int arg2, int arg3)
 {
     EffectSlot *e;
     int i;

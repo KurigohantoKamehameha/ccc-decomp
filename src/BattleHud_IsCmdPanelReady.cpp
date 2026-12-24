@@ -1,8 +1,8 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/battle_hud.h"
+#include "game/battle_hud_funcs.h"
+#include "game/layout_funcs.h"
 
-extern "C" unsigned char BattleHud_IsCmdPanelReady(BattleHud *hud)
+unsigned char BattleHud_IsCmdPanelReady(BattleHud *hud)
 {
     int status = hud->cmdPanelKind;
     if (status == 0 || status == 1) {
@@ -14,7 +14,7 @@ extern "C" unsigned char BattleHud_IsCmdPanelReady(BattleHud *hud)
         saved.hud = hud;
         int initial = 0;
         saved.ready = initial;
-        int complete = Layout_IsMotionStop(hud);
+        int complete = Layout_IsMotionStop((Layout *)hud);
         hud = saved.hud;
         status = saved.ready;
         if (complete && !hud->revealing) {

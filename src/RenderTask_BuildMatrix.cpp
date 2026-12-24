@@ -1,17 +1,9 @@
 #include "game/vec.h"
 #include "game/mob_layout.h"
 #include "game/render_task.h"
-extern "C" {
-void *memcpy(void *, const void *, unsigned);
-void *memset(void *, int, unsigned);
-void Vfpu_Mat4Identity(Mat4A *);
-void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *);
-void Vfpu_Mat4Translate(Mat4A *, Mat4A *, Vec4A *);
-void sceVfpuMatrix4RotX(Mat4A *, Mat4A *, float);
-void sceVfpuMatrix4RotY(Mat4A *, Mat4A *, float);
-void sceVfpuMatrix4RotZ(Mat4A *, Mat4A *, float);
-}
-
+#include "game/libc_funcs.h"
+#include "game/render_task_funcs.h"
+#include "game/vfpu_funcs.h"
 inline void Scale(Mat4A *o, Mat4A *a, Vec4A *v)
 {
     Mat4A q;
@@ -24,7 +16,7 @@ inline void Scale(Mat4A *o, Mat4A *a, Vec4A *v)
 
 extern "C" int Layout_GetPartOffset(MobLayout *, int, RenderTask *, float *, float *, float *);
 
-extern "C" void RenderTask_BuildMatrix(MobLayout *mobLayout, int i, RenderTask *renderTask, Mat4A *par)
+void RenderTask_BuildMatrix(MobLayout *mobLayout, int i, RenderTask *renderTask, Mat4A *par)
 {
     Vec4A v;
     Mat4A m;

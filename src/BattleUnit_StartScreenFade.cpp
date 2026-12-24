@@ -1,6 +1,9 @@
 extern "C" {
 #include "game/battle.h"
 #include "game/battle_unit.h"
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/prim_filter_funcs.h"
 }
 
 struct G {
@@ -13,10 +16,8 @@ struct G {
 };
 
 extern "C" G *g_BattleFadeEffect;
-extern "C" int BattleUnit_CheckCond(BattleUnit *, int);
-extern "C" void PrimFilter_SetFlags(int);
 
-extern "C" int BattleUnit_StartScreenFade(BattleUnit *unit, int a, int b, int c, int mode, int k)
+int BattleUnit_StartScreenFade(BattleUnit *unit, int a, int b, int c, int mode, int k)
 {
     Battle *bt = Battle_Get();
     if (bt) {

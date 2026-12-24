@@ -1,5 +1,9 @@
-#include "game/funcs.h"
 #include "game/layout.h"
+#include "game/layout_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/poem_task_funcs.h"
+#include "game/poem_task_state_funcs.h"
+#include "game/task_funcs.h"
 extern "C" {
 extern char Poem_vtable[1], Poem_ifaceVtable[1], D_08A2D498[1], PoemTask_vtable[1], PoemTask_ifaceVtable[1];
 
@@ -12,8 +16,6 @@ inline void Iface_Dtor(Iface *i)
     if (i)
         i->vt = D_08A2D498;
 }
-
-extern void PoemTaskState_Dtor(void *, int);
 
 typedef struct T {
     char p0[0x44];
@@ -30,9 +32,9 @@ void PoemTask_Dtor(void *s, unsigned int flags)
         ((T *)s)->vt = PoemTask_vtable;
         ((T *)s)->i.vt = PoemTask_ifaceVtable;
         PoemTaskState_Dtor(((T *)s)->mB0, 2);
-        Layout_Delete((int)(&((T *)s)->m50), 2);
+        Layout_Delete((Layout *)(int)(&((T *)s)->m50), 2);
         Iface_Dtor(&((T *)s)->i);
-        Task_Dtor((T *)s, 0);
+        Task_Dtor((Task *)((T *)s), 0);
         if (flags & 1)
             Mem_Free((T *)s);
     }

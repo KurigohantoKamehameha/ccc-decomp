@@ -1,6 +1,7 @@
 #include "game/screen_state.h"
+#include "game/save_menu_funcs.h"
 
-extern "C" void SaveMenu_SetPhase(ScreenState *screenState, int x)
+void SaveMenu_SetPhase(ScreenState *screenState, int x)
 {
     screenState->phase = x;
 }

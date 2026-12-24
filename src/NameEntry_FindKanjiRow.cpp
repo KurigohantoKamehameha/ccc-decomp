@@ -1,11 +1,9 @@
 #include "game/name_entry.h"
+#include "game/char_table_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/name_entry_funcs.h"
 
 extern "C" {
-void *memset(void *, int, unsigned int);
-unsigned int CharTable_GetRowCount(void *);
-unsigned int CharTable_GetRowLength(void *, unsigned int);
-int CharTable_Get(void *, char **, unsigned int, unsigned int);
-
 unsigned int NameEntry_FindKanjiRow(NameEntry *entry, const char *key, unsigned int *out)
 {
     unsigned int n;
@@ -21,14 +19,14 @@ unsigned int NameEntry_FindKanjiRow(NameEntry *entry, const char *key, unsigned 
         i = 0;
         t = entry->kanjiTable;
         while (1) {
-            n = CharTable_GetRowCount(t);
+            n = CharTable_GetRowCount((CharTable *)t);
             j = 0;
             if (n <= i)
                 break;
             for (; n = CharTable_GetRowLength(t, i), j < n; j++) {
                 memset(got, 0, 4);
                 s = 0;
-                if (CharTable_Get(t, &s, i, j) == 1) {
+                if (CharTable_Get((int)t, &s, i, j) == 1) {
                     got[0] = s[0];
                     got[1] = s[1];
                     if (got[0] == want[0] && got[1] == want[1]) {

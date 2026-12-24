@@ -1,4 +1,6 @@
-extern "C" int Osioki_IsValidMode(int p0)
+#include "game/osioki_funcs.h"
+
+int Osioki_IsValidMode(int p0)
 {
     if (p0 < 0) {
         return 0;

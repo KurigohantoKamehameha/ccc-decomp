@@ -1,6 +1,7 @@
-extern "C" int BattleEffect_IsUnitPacksLoaded();
+#include "game/battle_effect_funcs.h"
+#include "game/battle_funcs.h"
 
-extern "C" int Battle_IsEffectLoadDone(void)
+int Battle_IsEffectLoadDone(void)
 {
     return BattleEffect_IsUnitPacksLoaded();
 }

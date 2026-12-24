@@ -1,8 +1,8 @@
 #include "game/battle_effect_paths.h"
+#include "game/battle_effect_paths_funcs.h"
+#include "game/libc_funcs.h"
 
-extern "C" unsigned strlen(const char *);
-
-extern "C" char *BattleEffectPaths_GetUnit(BattleEffectPaths *paths, int index)
+char *BattleEffectPaths_GetUnit(BattleEffectPaths *paths, int index)
 {
     if (index >= 0 && index < 4) {
         BattleEffectPath *entries = paths->entries;

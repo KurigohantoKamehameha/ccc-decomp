@@ -1,10 +1,10 @@
 #include "game/file_task.h"
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/file_task_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/path_funcs.h"
 
 extern "C" {
 extern DListNode g_FileTaskList;
-int strcmp(const char *a, const char *b);
 
 FileTask *FileTask_FindByBaseName(const char *name)
 {
@@ -13,7 +13,7 @@ FileTask *FileTask_FindByBaseName(const char *name)
         FileTask *o = (FileTask *)n->data;
         if (o->state != 0x32 && o->state != 0x33) {
             char buf[0x100];
-            Path_StripExt(o, buf);
+            Path_StripExt((const char *)o, buf);
             if (strcmp(buf, name) == 0)
                 return o;
         }

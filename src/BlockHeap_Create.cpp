@@ -1,10 +1,10 @@
 #include "game/block_heap.h"
+#include "game/block_heap_funcs.h"
+#include "game/libc_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *memalign(int, int);
-void *memset(void *, int, int);
 
 int BlockHeap_Create(BlockHeap *blockHeap, int size, int q)
 {

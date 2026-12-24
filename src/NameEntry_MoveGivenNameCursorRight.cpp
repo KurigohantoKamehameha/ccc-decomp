@@ -1,9 +1,8 @@
-#include "game/funcs.h"
 #include "game/name_entry.h"
+#include "game/name_entry_funcs.h"
+#include "game/se_funcs.h"
 
 extern "C" {
-extern void NameEntry_SetParam(void *, NameEntryParams *);
-
 void NameEntry_MoveGivenNameCursorRight(NameEntry *screen)
 {
     if (screen->givenCursor + 1 < 4) {
@@ -20,7 +19,7 @@ void NameEntry_MoveGivenNameCursorRight(NameEntry *screen)
         r.tableColumn = screen->params.tableColumn;
         r.tableRow = screen->params.tableRow;
         ++screen->givenCursor;
-        NameEntry_SetParam(((char *)&screen->state), &r);
+        NameEntry_SetParam(((char *)&screen->state), (NameRequest *)&r);
     }
 }
 }

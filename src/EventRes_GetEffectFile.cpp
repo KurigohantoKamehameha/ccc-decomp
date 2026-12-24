@@ -1,5 +1,6 @@
-extern "C" {
+#include "game/event_res_funcs.h"
 
+extern "C" {
 extern int EventRes_GetEffectFile(int p0, int p1)
 {
     unsigned long new_var3;

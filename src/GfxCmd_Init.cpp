@@ -1,6 +1,10 @@
 #include "game/tex_bank.h"
-#include "game/funcs.h"
 #include "game/gfx_cmd.h"
+#include "game/gfx_cmd_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/prim_filter_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" {
 typedef struct Sub18
@@ -25,9 +29,6 @@ extern GfxCmdList *g_GfxLists;
 extern GfxCmdList *g_GfxBackLists;
 extern int g_TexBankSlots[0x400];
 extern TexBankEntry g_TexBankEntries[0x80];
-extern void *memset(void *, int, unsigned int);
-extern void PrimFilter_InitBuffer(void);
-extern Obj08 *TexBank_New(int, int);
 
 int GfxCmd_Init(int a0, int a1, int a2)
 {
@@ -64,7 +65,7 @@ int GfxCmd_Init(int a0, int a1, int a2)
         g_TexBankEntries[i].textures = (void *)0;
     }
     PrimFilter_InitBuffer();
-    o = TexBank_New(1, 4);
+    o = (Obj08 *)TexBank_New(1, 4);
     o->textures[0].flags = 2;
     o->textures[1].flags = 2;
     o->textures[2].flags = 2;

@@ -1,6 +1,6 @@
 #include "game/funcs.h"
 #include "game/save.h"
-extern "C" int Area_GetSaveIndex(int);
+#include "game/area_funcs.h"
 
 extern "C" int Flag_SetFloorObject(int p0, int enabled)
 {

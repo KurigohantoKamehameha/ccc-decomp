@@ -1,14 +1,7 @@
 #include "game/vec_copy.h"
 #include "game/vec.h"
-
-extern "C" {
-void Vfpu_Vec3Sub(Vec3Copy *, const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Add(Vec3Copy *, const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Scale(Vec3Copy *, const Vec3WA *, float);
-float Vfpu_Sqrtf(float);
-float Vfpu_Vec3Dot(const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Cross(Vec3WA *, const Vec3WA *, const Vec3WA *);
-}
+#include "game/geom_funcs.h"
+#include "game/vfpu_funcs.h"
 
 inline void Copy(Vec3WA &o, const Vec3Copy &r)
 {
@@ -43,7 +36,7 @@ inline float Len(const Vec3WA &v)
     return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
 }
 
-extern "C" int Geom_SegmentVsPolygon(Vec3Copy *out, const Vec3WA *a, const Vec3WA *b, const Vec3WA *tri, const Vec3WA *n, int cnt)
+int Geom_SegmentVsPolygon(Vec3Copy *out, const Vec3WA *a, const Vec3WA *b, const Vec3WA *tri, const Vec3WA *n, int cnt)
 {
     Vec3WA ac, pt, ab, dir, hit, c, e, f;
     Vec3WA *pp = &pt;

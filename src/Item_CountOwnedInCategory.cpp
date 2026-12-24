@@ -1,5 +1,6 @@
-#include "game/funcs.h"
 #include "game/item_param.h"
+#include "game/item_funcs.h"
+#include "game/use_scope_funcs.h"
 
 extern "C" {
 typedef struct Inv {
@@ -13,7 +14,6 @@ typedef struct Save {
 } Save;
 
 extern Save g_Save;
-extern int UseScope_Matches(int, int);
 
 int Item_CountOwnedInCategory(int cat)
 {

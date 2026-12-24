@@ -1,5 +1,6 @@
-#include "game/funcs.h"
 #include "game/save_menu.h"
+#include "game/field_funcs.h"
+#include "game/save_menu_funcs.h"
 
 extern "C" {
 typedef struct Field

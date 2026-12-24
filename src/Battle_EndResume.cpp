@@ -1,6 +1,7 @@
 #include "game/battle.h"
+#include "game/battle_funcs.h"
 
-extern "C" void Battle_EndResume(Battle *battle)
+void Battle_EndResume(Battle *battle)
 {
     if (battle->resuming == 0) {
         return;

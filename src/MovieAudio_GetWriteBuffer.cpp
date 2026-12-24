@@ -1,11 +1,10 @@
+#include "game/movie_audio_funcs.h"
+
 extern "C" {
-
-int MovieAudio_GetFreeCount(...);
-
 void MovieAudio_GetWriteBuffer(void *param_1, unsigned int *param_2)
 {
     int iVar1;
-    iVar1 = MovieAudio_GetFreeCount(param_1);
+    iVar1 = MovieAudio_GetFreeCount((MovieAudio *)param_1);
     if (!(iVar1 < 1)) {
         *param_2 = *((unsigned int *)((*((int *)(((int)param_1) + 4))) + ((*((int *)(((int)param_1) + 0xc))) * 4)));
     } else {

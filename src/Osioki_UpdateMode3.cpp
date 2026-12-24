@@ -1,11 +1,9 @@
 #include "game/osioki_screen.h"
 #include "game/layout.h"
+#include "game/layout_funcs.h"
+#include "game/osioki_funcs.h"
 
 extern "C" {
-extern int Layout_IsMotionStop(Layout *);
-
-extern void Osioki_SetParam(OsiokiProperty *property, const OsiokiValue *value);
-
 void Osioki_UpdateMode3(OsiokiScreen *screen)
 {
     struct {

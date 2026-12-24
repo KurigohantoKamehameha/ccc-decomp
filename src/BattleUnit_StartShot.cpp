@@ -2,13 +2,16 @@
 #include "game/battle_camera.h"
 #include "game/vec.h"
 #include "game/vec_copy.h"
-
-extern "C" int CamBank_Find(int, int);
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/cam_bank_funcs.h"
+#include "game/game_camera_funcs.h"
+#include "game/vec3_funcs.h"
 
 struct BattleUnitView : BattleUnit {
     int Model() const { return camBank; }
 
-    int Mot(int k) { return CamBank_Find(camBank, k); }
+    int Mot(int k) { return (int)CamBank_Find((CamBank *)camBank, k); }
 };
 
 struct BattleView : Battle {
@@ -25,19 +28,8 @@ struct BattleView : Battle {
         return p[i];
     }
 };
-struct Camera;
 extern "C" {
-
 extern Camera *g_Camera;
-bool BattleUnit_CheckCond(BattleUnitView *, int);
-int CamBank_Find(int, int);
-void BattleUnit_GetForward(BattleUnitView *, Pos3 *);
-float Vec3_YawDiff(const Pos3 *, const Pos3 *);
-void GameCamera_SetMode(Camera *, int, void *);
-void BattleUnit_SetTurnTarget(BattleUnitView *, int, int);
-void GameCamera_StartShot(Camera *, int);
-void GameCamera_SetViewMode(Camera *, int, int);
-void GameCamera_SetBattleMode(Camera *, int);
 }
 
 struct Camera {
@@ -55,7 +47,7 @@ struct Camera {
 
     void Set(int id, bool a, const Vec3W &pos, float ang)
     {
-        GameCamera_SetMode(this, 12, 0);
+        GameCamera_SetMode((GameCamera *)this, 12, 0);
         camAnim = id;
         camAnimTime = 0.0f;
         camAnimPaused = false;
@@ -67,7 +59,7 @@ struct Camera {
     }
 };
 
-extern "C" int BattleUnit_StartShot(BattleUnit *unit, int id, int pri, int c, int d)
+int BattleUnit_StartShot(BattleUnit *unit, int id, int pri, int c, int d)
 {
     BattleView *b = ((BattleView *)Battle_Get());
     if (b) {
@@ -84,8 +76,8 @@ extern "C" int BattleUnit_StartShot(BattleUnit *unit, int id, int pri, int c, in
                 Pos3 dir;
                 Pos3 v(0.0f, 0.0f, 1.0f);
                 Camera *cam = g_Camera;
-                int n = CamBank_Find(unit->camBank, id);
-                BattleUnit_GetForward((BattleUnitView *)unit, &dir);
+                int n = (int)CamBank_Find((CamBank *)unit->camBank, id);
+                BattleUnit_GetForward((BattleUnitView *)unit, (Vec3 *)&dir);
                 cam->Set(n, false, *(Vec3W *)&unit->position, Vec3_YawDiff(&v, &dir));
                 if (unit->side >= 2)
                     BattleUnit_SetTurnTarget((BattleUnitView *)unit, 0, 0);
@@ -105,18 +97,18 @@ extern "C" int BattleUnit_StartShot(BattleUnit *unit, int id, int pri, int c, in
                         } else {
                             q->shotUnit = unit;
                             if (id >= 0) {
-                                GameCamera_SetMode(g_Camera, 7, 0);
-                                GameCamera_StartShot(g_Camera, id);
+                                GameCamera_SetMode((GameCamera *)g_Camera, 7, 0);
+                                GameCamera_StartShot((GameCamera *)g_Camera, id);
                             } else {
-                                GameCamera_SetMode(g_Camera, 2, 0);
-                                GameCamera_SetViewMode(g_Camera, 1, 1);
-                                GameCamera_SetBattleMode(g_Camera, 3);
+                                GameCamera_SetMode((GameCamera *)g_Camera, 2, 0);
+                                GameCamera_SetViewMode((GameCamera *)g_Camera, 1, 1);
+                                GameCamera_SetBattleMode((GameCamera *)g_Camera, 3);
                             }
                         }
                     } else {
-                        GameCamera_SetMode(g_Camera, 2, 0);
-                        GameCamera_SetViewMode(g_Camera, 1, 1);
-                        GameCamera_SetBattleMode(g_Camera, 3);
+                        GameCamera_SetMode((GameCamera *)g_Camera, 2, 0);
+                        GameCamera_SetViewMode((GameCamera *)g_Camera, 1, 1);
+                        GameCamera_SetBattleMode((GameCamera *)g_Camera, 3);
                     }
                 }
             }

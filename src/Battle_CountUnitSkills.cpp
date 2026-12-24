@@ -1,6 +1,7 @@
 extern "C" {
 #include "game/battle.h"
-int Chara_CountSkills(int);
+#include "game/battle_funcs.h"
+#include "game/chara_funcs.h"
 
 int Battle_CountUnitSkills(int index)
 {

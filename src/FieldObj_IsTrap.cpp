@@ -1,10 +1,10 @@
 #include "game/field_obj.h"
+#include "game/field_obj_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" const char *D_08A2964C;
-extern "C" unsigned strlen(const char *);
-extern "C" int strncmp(const char *, const char *, unsigned);
 
-extern "C" int FieldObj_IsTrap(FieldObj *fieldObj)
+int FieldObj_IsTrap(FieldObj *fieldObj)
 {
     if (fieldObj) {
         const char *k = D_08A2964C;

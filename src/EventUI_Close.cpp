@@ -1,8 +1,9 @@
-extern "C" void *g_EventUI;
-extern "C" void EventUI_StartClose(void *);
+#include "game/event_ui_funcs.h"
 
-extern "C" void EventUI_Close(void)
+extern "C" void *g_EventUI;
+
+void EventUI_Close(void)
 {
     if (g_EventUI)
-        EventUI_StartClose(g_EventUI);
+        EventUI_StartClose((EventUI *)g_EventUI);
 }

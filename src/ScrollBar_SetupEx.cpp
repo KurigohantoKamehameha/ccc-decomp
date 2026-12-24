@@ -1,11 +1,8 @@
 #include "game/scroll_bar.h"
+#include "game/libc_funcs.h"
+#include "game/scroll_bar_funcs.h"
 
 extern "C" {
-
-float ceilf(float);
-void ScrollBar_SetLayer(ScrollBar *, int);
-void ScrollBar_SetPriority(ScrollBar *, int);
-
 void ScrollBar_SetupEx(ScrollBar *bar, float height, float contentHeight, int barColor, int trackColor, float t, int e, int f)
 {
     bar->current.offset = 0;

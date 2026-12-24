@@ -2,6 +2,10 @@
 #include "game/mob_layout.h"
 #include "game/mob_part.h"
 #include "game/panel_surface.h"
+#include "game/name_plate_funcs.h"
+#include "game/render_task_funcs.h"
+#include "game/skill_icon_funcs.h"
+#include "game/surface_funcs.h"
 
 extern "C" {
 extern int D_08AEFE10;
@@ -10,14 +14,8 @@ extern int D_08A2A388;
 extern int D_08A2A37C[1];
 extern int g_NamePlateLayer;
 MobLayout *LayoutRes_Get(int, int);
-void *SkillIcon_Get(void);
-void SkillIcon_RequestFromNamePlate(void *);
-int NamePlate_FindIconId(const char *);
 void Surface_CtorWithImage(Surface *, SurfacePos *, int, int, int, int);
 void __record_needed_destruction(void *);
-void Surface_SetResource(Surface *, int);
-void Surface_Draw(Surface *);
-int RenderTask_DrawNameIcon(MobLayout *, RenderTask *);
 }
 
 static inline void SetPrio(Surface *s, int p)
@@ -36,9 +34,9 @@ int RenderTask_DrawNameIcon(MobLayout *res, RenderTask *renderTask)
         if (!p->color.rgba[3])
             return r;
         {
-            void *q = SkillIcon_Get();
+            void *q = (void *)SkillIcon_Get();
             if (q)
-                SkillIcon_RequestFromNamePlate(q);
+                SkillIcon_RequestFromNamePlate((SkillIcon *)q);
             int id = NamePlate_FindIconId(name);
             if (id != -1)
                 D_08A2A388 = id;

@@ -1,3 +1,5 @@
+#include "game/info_matrix_funcs.h"
+
 extern "C" {
 struct A {
     int text;

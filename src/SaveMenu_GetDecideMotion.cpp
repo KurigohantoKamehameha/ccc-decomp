@@ -1,7 +1,6 @@
-struct SaveMenu;
-extern "C" int SaveMenu_HasTwoEntries(void *);
+#include "game/save_menu_funcs.h"
 
-extern "C" int SaveMenu_GetDecideMotion(SaveMenu *saveMenu)
+int SaveMenu_GetDecideMotion(SaveMenu *saveMenu)
 {
     int r = 4;
     if (SaveMenu_HasTwoEntries(saveMenu))

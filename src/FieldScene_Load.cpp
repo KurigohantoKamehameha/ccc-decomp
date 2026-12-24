@@ -2,8 +2,28 @@
 #include "game/render_task.h"
 #include "game/script_state.h"
 #include "game/game_flags.h"
+#include "game/area_funcs.h"
+#include "game/bg_field_funcs.h"
+#include "game/dungeon_damage_funcs.h"
+#include "game/dungeon_menu_funcs.h"
+#include "game/effect_system_funcs.h"
+#include "game/field_funcs.h"
+#include "game/field_scene_funcs.h"
+#include "game/field_status_funcs.h"
+#include "game/field_trigger_funcs.h"
+#include "game/game_state_funcs.h"
+#include "game/hunting_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/path_funcs.h"
+#include "game/prim_filter_funcs.h"
+#include "game/render_task_funcs.h"
+#include "game/save_funcs.h"
+#include "game/screen_filter_funcs.h"
+#include "game/screen_fx_funcs.h"
+#include "game/script_funcs.h"
+#include "game/tex_bank_funcs.h"
 extern "C" {
-
 typedef struct Scene
 {
     char pad00[0x48];
@@ -59,33 +79,7 @@ extern GameState g_GameState;
 extern Save g_Save;
 extern char D_08A20388[1];
 extern char D_08A203A0[1];
-extern void EffectSystem_Open(void);
-extern int sprintf(char *, const char *, ...);
-extern void Path_GetDir(const char *, char *);
-extern void Path_GetFileName(const char *, char *);
-extern int atoi(const char *);
-extern void GameState_Set(int);
-extern void ScreenFilter_Clear(void);
-extern void PrimFilter_ClearFlags(int);
-extern void Save_RecalcParams(int);
-extern void Save_FillMasterMp(void);
-extern void Save_FillServantHpMp(void);
 extern void *__vec_new(void *, int, int, void *);
-extern void *Mem_NewArray(int);
-extern void *memset(void *, int, unsigned int);
-extern void RenderTask_Clear(RenderTask *);
-extern void BgField_Open(int);
-extern void Field_LoadMapTextures(int);
-extern int Area_GetStartFloor(int);
-extern void Field_ResetSceneFlags(void);
-extern void FieldStatus_Init(void);
-extern void Hunting_LoadAssets(void);
-extern void DungeonMenu_Open(void);
-extern void DungeonDamage_Open(void);
-extern void TexBank_Load(const char *, int, int);
-extern void FieldTrigger_Init(void);
-extern void ScreenFx_SaveOrRestore(int);
-extern int Area_GetBattleArea(int);
 
 void FieldScene_Load(Scene *s, int id)
 {

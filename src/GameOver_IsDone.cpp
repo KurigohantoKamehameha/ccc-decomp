@@ -1,8 +1,9 @@
 #include "game/game_over.h"
+#include "game/game_over_funcs.h"
 
 extern "C" GameOver *g_GameOverScreen;
 
-extern "C" int GameOver_IsDone(void)
+int GameOver_IsDone(void)
 {
     if (g_GameOverScreen == 0) {
         return 0;

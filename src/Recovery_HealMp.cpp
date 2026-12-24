@@ -1,8 +1,8 @@
-struct Actor;
-extern "C" {
-int Random_Range(unsigned char, int, int);
-void Chara_AddMp(void *, int);
+#include "game/chara_funcs.h"
+#include "game/random_funcs.h"
+#include "game/recovery_funcs.h"
 
+extern "C" {
 int Recovery_HealMp(Actor *unused, Actor *state, int a, int b, unsigned char random)
 {
     float scaled = (float)((int)((unsigned)b * (unsigned)a)) / 100.0f;

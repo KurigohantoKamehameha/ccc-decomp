@@ -1,9 +1,9 @@
 #include "game/effect_list.h"
 #include "game/effect.h"
+#include "game/effect_funcs.h"
+#include "game/effect_list_funcs.h"
 
 extern "C" {
-void Effect_Update(struct Effect *, float);
-
 void EffectList_Update(EffectList *effectList, float t)
 {
     int i;

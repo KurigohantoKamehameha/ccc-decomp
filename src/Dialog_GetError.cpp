@@ -1,14 +1,14 @@
 #include "game/binder.h"
+#include "game/binder_funcs.h"
+#include "game/dialog_funcs.h"
+#include "game/install_notice_funcs.h"
+#include "game/system_dialog_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 extern void *g_SystemDialog;
-Binder *Binder_Get(void);
-int SystemDialog_IsBusy(void *);
-void *InstallNotice_Get(void);
-int InstallNotice_IsOpen(void *);
 extern "C++" {
 struct Obj1 {
     int a;
@@ -36,12 +36,12 @@ int Dialog_GetError(void)
         p = (int)Mgr();
         if (!p)
             return 0;
-        p = SystemDialog_IsBusy((void *)p);
+        p = SystemDialog_IsBusy((SystemDialog *)p);
     } else {
         p = (int)Cur();
         if (!p)
             return 0;
-        p = InstallNotice_IsOpen((void *)p);
+        p = InstallNotice_IsOpen((InstallNotice *)p);
     }
     return p;
 }

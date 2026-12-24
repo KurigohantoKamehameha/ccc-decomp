@@ -1,7 +1,6 @@
+#include "game/area_funcs.h"
+
 extern "C" {
-
-extern int Area_GetFloor(int);
-
 extern int Area_GetStartFloor(int a)
 {
     int new_var;

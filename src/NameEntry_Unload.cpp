@@ -1,8 +1,8 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/name_entry.h"
+#include "game/name_entry_res_funcs.h"
 extern "C" int StringList_Free(int);
-extern "C" int NameEntryRes_Release(void *);
 
 extern "C" void NameEntry_Unload(NameEntry *entry)
 {

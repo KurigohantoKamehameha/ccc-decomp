@@ -1,6 +1,8 @@
+#include "game/field_trigger_funcs.h"
+
 extern "C" int g_TriggerScriptValue;
 
-extern "C" int FieldTrigger_GetScriptValue(void)
+int FieldTrigger_GetScriptValue(void)
 {
     return g_TriggerScriptValue;
 }

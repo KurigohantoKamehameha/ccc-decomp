@@ -1,24 +1,18 @@
 #include "game/bg_field.h"
 #include "game/dungeon_map.h"
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/save.h"
 #include "game/vec.h"
 #include "game/game_camera.h"
 #include "game/field_model.h"
 #include "game/actor_funcs.h"
 #include "game/game_flags.h"
+#include "game/bg_field_funcs.h"
+#include "game/design_data_funcs.h"
+#include "game/field_obj_funcs.h"
+#include "game/model_funcs.h"
 
 extern "C" {
 extern struct GameCamera *g_Camera;
-void BgField_CollectParts(struct BgField *, struct Vec3WA *, float);
-int DesignData_GetModelCount(void *);
-void Model_UpdateMaterialAnim(void *);
-void FieldObj_UpdateIfRunning(void);
-void BgField_UpdateDungeonModels(struct BgField *);
-void BgField_UpdateModels(struct BgField *);
-void BgField_UpdatePaletteFade(struct BgField *);
-void BgField_UpdateColorFade(struct BgField *);
 
 void BgField_Update(BgField *bgField)
 {
@@ -37,11 +31,11 @@ void BgField_Update(BgField *bgField)
             pos = tmp;
         }
         BgField_CollectParts(bgField, &pos, 4.0f);
-        n = DesignData_GetModelCount(((struct DungeonMap *)bgField->map)->design);
+        n = DesignData_GetModelCount((DesignData *)(((struct DungeonMap *)bgField->map)->design));
         for (i = 0; i < n; i++) {
             struct FieldModel *e = ((struct FieldModel **)((struct DungeonMap *)bgField->map)->models)[i];
             if (e && (e->flags & 2)) {
-                Model_UpdateMaterialAnim(e->models);
+                Model_UpdateMaterialAnim((Model *)e->models);
             }
         }
     }

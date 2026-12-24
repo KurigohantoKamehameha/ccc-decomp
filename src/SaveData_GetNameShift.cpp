@@ -1,6 +1,8 @@
+#include "game/save_data_funcs.h"
+
 extern "C" unsigned char g_NameShift;
 
-extern "C" unsigned char SaveData_GetNameShift(void)
+unsigned char SaveData_GetNameShift(void)
 {
     return g_NameShift;
 }

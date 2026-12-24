@@ -1,5 +1,6 @@
-extern "C" {
+#include "game/sg_funcs.h"
 
+extern "C" {
 extern float g_DefaultTextSize;
 extern int g_SgTextSize;
 extern int g_SgFiles;

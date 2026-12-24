@@ -1,18 +1,19 @@
 #include "game/backlog.h"
+#include "game/backlog_funcs.h"
+#include "game/scroll_bar_funcs.h"
+#include "game/task_funcs.h"
 
 extern "C" {
 extern char Backlog_vtable[1];
 extern void *g_RootTask;
 void Task_Ctor(struct Backlog *, int);
-void ScrollBar_Ctor(void *);
 void Task_AddChild(void *, struct Backlog *);
-void Task_SetPriority(struct Backlog *, int);
 
 Backlog *Backlog_Ctor(Backlog *o)
 {
     Task_Ctor(o, 0);
     o->vtable = Backlog_vtable;
-    ScrollBar_Ctor(o->bar);
+    ScrollBar_Ctor((ScrollBar *)o->bar);
     o->log = 0;
     o->lineHeight = 16.0f;
     o->scroll = 33.0f;

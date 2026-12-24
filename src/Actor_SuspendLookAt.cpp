@@ -1,6 +1,5 @@
 #include "game/actor_funcs.h"
-
-extern "C" void LookAt_Suspend(void *);
+#include "game/look_at_funcs.h"
 
 void Actor_SuspendLookAt(Actor *actor)
 {

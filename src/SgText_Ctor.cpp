@@ -1,7 +1,7 @@
-extern "C" void SgText_Clear(void *, int, int, int);
+#include "game/sg_text_funcs.h"
 
-extern "C" void *SgText_Ctor(void *p, int b, int c, int d)
+void *SgText_Ctor(void *p, int b, int c, int d)
 {
-    SgText_Clear(p, b, c, d);
+    SgText_Clear((int)p, b, c, d);
     return p;
 }

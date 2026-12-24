@@ -1,6 +1,6 @@
-extern "C" void TrailStrip_Draw(void *);
+#include "game/trail_strip_funcs.h"
 
-extern "C" void TrailStrip_DrawNow(void *a)
+void TrailStrip_DrawNow(void *a)
 {
-    TrailStrip_Draw(a);
+    TrailStrip_Draw((TrailStrip *)a);
 }

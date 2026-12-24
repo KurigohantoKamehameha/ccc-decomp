@@ -1,4 +1,5 @@
 #include "game/mob.h"
+#include "game/mob_funcs.h"
 
 struct K {
     union {
@@ -16,13 +17,6 @@ struct H {
     short flags;
     int trackCount;
 };
-
-extern "C" {
-int Mob_GetTrackLength(Mob *, H *, int);
-void Mob_FindKeys(Mob *, H *, int, K **, K **, int, int *, int *);
-void Mob_LerpKey(Mob *, K *, K *, K *, float, float);
-void Mob_LerpWideKey(Mob *, K *, K *, K *, float, float);
-}
 
 inline int Min(int a, int b)
 {
@@ -52,9 +46,9 @@ extern "C" K *Mob_SampleTrack(Mob *s, K *mobKey, H *mobAnim, int k, int t)
         return 0;
     if (((int *)s->trackEnabled) && ((int *)s->trackEnabled)[k] == 0)
         return 0;
-    int len = Mob_GetTrackLength(s, mobAnim, k) << 8;
+    int len = Mob_GetTrackLength(s, (MobAnim *)mobAnim, k) << 8;
     t = len < t ? len : t;
-    Mob_FindKeys(s, mobAnim, k, &a, &b, t, &i0, &i1);
+    Mob_FindKeys(s, (Track *)mobAnim, k, &a, &b, t, &i0, &i1);
     if (!a)
         a = b;
     if (a && b) {
@@ -68,7 +62,7 @@ extern "C" K *Mob_SampleTrack(Mob *s, K *mobKey, H *mobAnim, int k, int t)
         if (mobAnim->flags & 2)
             Mob_LerpKey(s, &kk, a, b, dur, rem);
         else
-            Mob_LerpWideKey(s, &kk, a, b, dur, rem);
+            Mob_LerpWideKey(s, (MobKey *)&kk, (const MobKey *)a, (const MobKey *)b, dur, rem);
         kk.rotX = a->rotX + (b->rotX - a->rotX) / dur * rem;
         kk.rotY = (b->time + i1) << 8 == t ? b->rotY : a->rotY;
         if ((b->time + i1) << 8 == t) {

@@ -1,6 +1,7 @@
 #include "game/unit_events.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" void BattleUnit_QueueShot(BattleUnit *unit, int a, int b, int c, int d, int e)
+void BattleUnit_QueueShot(BattleUnit *unit, int a, int b, int c, int d, int e)
 {
     if (a < 0 || c < 0)
         return;

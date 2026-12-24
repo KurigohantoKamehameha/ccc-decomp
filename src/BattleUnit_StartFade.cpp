@@ -1,6 +1,7 @@
 extern "C" {
 #include "game/types.h"
 #include "game/battle_unit.h"
+#include "game/battle_unit_funcs.h"
 
 void BattleUnit_StartFade(BattleUnit *unit, unsigned char on, int fadeFrames)
 {

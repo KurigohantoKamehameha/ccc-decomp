@@ -1,10 +1,8 @@
 #include "game/binder.h"
+#include "game/binder_funcs.h"
+#include "game/install_funcs.h"
 
 extern "C" {
-struct Binder *Binder_Get(void);
-int Binder_Unbind(void);
-int Install_OpenDiscDns(void);
-int Install_OpenSavedDns(void);
 void func_08970EB4(void *, int);
 void func_08970BF0(void *);
 void func_089717E4(void *, int *);

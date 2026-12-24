@@ -1,7 +1,8 @@
-extern "C" {
+#include "game/libc_funcs.h"
+#include "game/save_funcs.h"
+#include "game/servant_skill_funcs.h"
 
-void ServantSkill_List(void *, int);
-int memcpy(int *, void *, int);
+extern "C" {
 extern char g_Save;
 extern int g_SnapshotMasterParams;
 extern int g_SnapshotServantParam;

@@ -1,10 +1,10 @@
 #include "game/vec.h"
 #include "game/game_camera.h"
 #include "game/actor_funcs.h"
-extern "C" void Vfpu_Vec3Add(Vec3W *, Vec3W *, Vec3W *);
-extern "C" void GameCamera_ClampYaw(GameCamera *, Vec3W *);
+#include "game/game_camera_funcs.h"
+#include "game/vfpu_funcs.h"
 
-extern "C" void GameCamera_UpdateFixed(GameCamera *camera)
+void GameCamera_UpdateFixed(GameCamera *camera)
 {
     Vec3W pos;
     pos.x = 0.0f;
@@ -22,7 +22,7 @@ extern "C" void GameCamera_UpdateFixed(GameCamera *camera)
         copy.y = sum.y;
         copy.z = sum.z;
         pos = copy;
-        GameCamera_ClampYaw(camera, &pos);
+        GameCamera_ClampYaw(camera, (Vec3WA *)&pos);
         (*(Vec3W *)&camera->target) = pos;
     }
 }

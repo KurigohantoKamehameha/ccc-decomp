@@ -1,14 +1,11 @@
 #include "game/model.h"
 #include "game/model_data.h"
 #include "game/model_parts.h"
+#include "game/model_clip_funcs.h"
+#include "game/model_funcs.h"
+#include "game/psp_funcs.h"
 
 extern "C" {
-int ModelClip_Draw(Model *);
-void Model_UpdateDrawLists(Model *);
-void sceGuCallMode(int);
-void sceGuSetMatrix(int, const float *);
-void sceGuCallList(const void *);
-
 void Model_DrawLists(Model *o)
 {
     int i;

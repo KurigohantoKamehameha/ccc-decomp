@@ -1,6 +1,7 @@
 #include "game/game_camera.h"
+#include "game/game_camera_funcs.h"
 
-extern "C" void GameCamera_HaltShake(GameCamera *camera)
+void GameCamera_HaltShake(GameCamera *camera)
 {
     if (camera->shakeFrame != -1 && camera->shakeMode != 4) {
         camera->eye = camera->shakeEye;

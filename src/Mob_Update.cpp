@@ -3,12 +3,12 @@
 #include "game/script_state.h"
 #include "game/mob.h"
 #include "game/vec.h"
+#include "game/libc_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
-
 int Mob_SampleTrack(Mob *, MobKey *, MobAnim *, int, int, int);
-void Vfpu_Mat4Mul(Mat44A *, const Mat44A *, const Mat44A *);
-void *memcpy(void *, const void *, unsigned int);
 
 static inline void Apply(Mob *o, MobPart *p, MobAnim *h, int i, int t, MobKey *k)
 {

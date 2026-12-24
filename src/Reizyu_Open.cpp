@@ -1,9 +1,11 @@
+#include "game/mem_funcs.h"
+#include "game/reizyu_funcs.h"
+
 struct T;
 extern "C" struct T *g_Reizyu;
-extern "C" void *Mem_New(unsigned);
 extern "C" void Reizyu_LoadAssets(struct T *, int);
 
-extern "C" bool Reizyu_Open(int a)
+bool Reizyu_Open(int a)
 {
     if (!g_Reizyu) {
         struct T *r = 0;

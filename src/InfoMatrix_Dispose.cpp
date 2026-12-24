@@ -2,14 +2,15 @@
 #include "game/protos.h"
 #include "game/layout.h"
 #include "game/info_matrix.h"
+#include "game/info_matrix_state_funcs.h"
+#include "game/scroll_bar_funcs.h"
+#include "game/info_matrix_groups_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/info_matrix_rules_funcs.h"
 
 extern "C" {
 extern int InfoMatrix_vtable;
-int InfoMatrixRules_Dtor(...);
-int InfoMatrixGroups_Dtor(...);
-int ScrollBar_Dtor(...);
 int __vec_delete(...);
-int InfoMatrixState_Dtor(...);
 
 void InfoMatrix_Dispose(InfoMatrix *matrix, unsigned int param_2)
 {
@@ -17,7 +18,7 @@ void InfoMatrix_Dispose(InfoMatrix *matrix, unsigned int param_2)
         matrix->vtable = &InfoMatrix_vtable;
         ScrollBar_Dtor((char *)&matrix->scrollBar, 2);
         __vec_delete((char *)matrix->groups, 8, 0x810, InfoMatrixGroups_Dtor, 0, 0);
-        InfoMatrixGroups_Dtor((char *)&matrix->current, 2);
+        InfoMatrixGroups_Dtor((int)((char *)&matrix->current), 2);
         InfoMatrixRules_Dtor((char *)matrix->rules, 2);
         FileBuf_Dtor((int)((char *)&matrix->text), 2);
         Layout_Dtor((int)(Layout *)((char *)&matrix->indicator12A0), 2);

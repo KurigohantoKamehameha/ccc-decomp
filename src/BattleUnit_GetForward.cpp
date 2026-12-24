@@ -1,6 +1,6 @@
 extern "C" {
 #include "game/types.h"
-struct BattleUnit;
+#include "game/battle_unit_funcs.h"
 
 typedef struct P {
     char pad[0x430];

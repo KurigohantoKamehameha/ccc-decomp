@@ -1,7 +1,8 @@
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/field_state_funcs.h"
+#include "game/heap_funcs.h"
+#include "game/title_state_funcs.h"
+
 extern "C" char D_08A1FB10[1];
-extern "C" void FieldState_Ctor(void *, int);
 
 inline void *operator new(unsigned, void *p)
 {
@@ -20,7 +21,7 @@ struct R {
     R(A *q) : p(q) {}
 };
 
-extern "C" void *TitleState_New(void)
+void *TitleState_New(void)
 {
     A *z = 0;
     R r(z);

@@ -1,4 +1,5 @@
-#include "game/funcs.h"
+#include "game/flow_state_funcs.h"
+#include "game/mem_funcs.h"
 
 struct T {
     void *vt;
@@ -6,7 +7,7 @@ struct T {
 
 extern "C" char FlowState_vtable[1];
 
-extern "C" void FlowState_Dtor(void *tArg, int f)
+void FlowState_Dtor(void *tArg, int f)
 {
     T *t = (T *)tArg;
     if (t) {

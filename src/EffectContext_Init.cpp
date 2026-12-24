@@ -1,12 +1,10 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/vec.h"
+#include "game/effect_context_funcs.h"
+#include "game/math_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 extern Mat4 g_EffectContext[4];
-extern float Math_DegToRad(float);
-extern void sceVfpuMatrix4RotX(Mat4 *, float, Mat4 *);
-extern void sceVfpuMatrix4RotY(Mat4 *, float, Mat4 *);
 
 void EffectContext_Init(void)
 {
@@ -18,7 +16,7 @@ void EffectContext_Init(void)
     Vfpu_Mat4Identity(a);
     b = &m[3];
     Vfpu_Mat4Identity(b);
-    sceVfpuMatrix4RotX(a, Math_DegToRad(-90.0f), a);
-    sceVfpuMatrix4RotY(b, Math_DegToRad(90.0f), b);
+    sceVfpuMatrix4RotX(a, a, Math_DegToRad(-90.0f));
+    sceVfpuMatrix4RotY(b, b, Math_DegToRad(90.0f));
 }
 }

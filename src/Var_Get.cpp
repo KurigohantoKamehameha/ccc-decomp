@@ -1,3 +1,5 @@
+#include "game/var_funcs.h"
+
 extern "C" {
 unsigned int Var_Get(int param_1)
 {

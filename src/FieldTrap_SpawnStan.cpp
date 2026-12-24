@@ -1,4 +1,6 @@
 #include "game/vec.h"
+#include "game/chara_id_funcs.h"
+#include "game/field_obj_funcs.h"
 
 extern "C" {
 typedef struct O {
@@ -18,9 +20,6 @@ typedef struct X {
 extern char *g_FieldObjLists[4];
 extern char D_08A211A4[];
 extern char D_08A211AC[];
-int CharaId_GetBase(int);
-int FieldObj_FindScriptEntry(int, const char *, int *, int *);
-O *FieldObj_New(char *, int, int, Vec3W *, Vec4 *, Vec4 *, int, int);
 
 void FieldTrap_SpawnStan(X *actor)
 {
@@ -39,10 +38,10 @@ void FieldTrap_SpawnStan(X *actor)
         rot.z = 0.0f;
         if (CharaId_GetBase(actor->chara) == 0x61) {
             if (FieldObj_FindScriptEntry(-1, D_08A211A4, &a, &b))
-                o = FieldObj_New(g_FieldObjLists[1], a, b, &pos, &scale, &rot, 0, 0);
+                o = (O *)FieldObj_New((Obj8E0 *)g_FieldObjLists[1], a, b, &pos, (Vec3W *)&scale, (Vec3W *)&rot, 0, 0);
         } else {
             if (FieldObj_FindScriptEntry(-1, D_08A211AC, &a, &b))
-                o = FieldObj_New(g_FieldObjLists[1], a, b, &pos, &scale, &rot, 0, 0);
+                o = (O *)FieldObj_New((Obj8E0 *)g_FieldObjLists[1], a, b, &pos, (Vec3W *)&scale, (Vec3W *)&rot, 0, 0);
         }
         if (o)
             o->owner = actor;

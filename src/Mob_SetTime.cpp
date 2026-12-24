@@ -1,4 +1,5 @@
 #include "game/mob.h"
+#include "game/mob_funcs.h"
 
 struct B {
     int a, b, length;
@@ -16,7 +17,7 @@ static inline int Min(int a, int b)
     return b;
 }
 
-extern "C" void Mob_SetTime(Mob *o, int v)
+void Mob_SetTime(Mob *o, int v)
 {
     if (v == -1) {
         if (((A *)o->anim))

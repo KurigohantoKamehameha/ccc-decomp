@@ -1,7 +1,8 @@
-#include "game/funcs.h"
 #include "game/title_screen.h"
+#include "game/mob_funcs.h"
+#include "game/title_funcs.h"
 
-extern "C" void Title_PlayCursorMotion(Title *title, int a, int b)
+void Title_PlayCursorMotion(Title *title, int a, int b)
 {
     int c = -1;
     if (a == 0 && b == 1)
@@ -17,5 +18,5 @@ extern "C" void Title_PlayCursorMotion(Title *title, int a, int b)
     else if (a == 1 && b == 0)
         c = 4;
     if (c >= 0)
-        Mob_Play((*(int *)&title->mob), -1, c, 0);
+        Mob_Play((Mob *)(*(int *)&title->mob), -1, c, 0);
 }

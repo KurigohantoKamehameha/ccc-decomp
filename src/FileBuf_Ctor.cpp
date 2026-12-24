@@ -1,6 +1,7 @@
 #include "game/file_ref.h"
+#include "game/file_buf_funcs.h"
 
-extern "C" FileRef *FileBuf_Ctor(FileRef *ref)
+FileRef *FileBuf_Ctor(FileRef *ref)
 {
     ref->data = 0;
     ref->size = 0;

@@ -1,9 +1,10 @@
-extern "C" void *g_CharaAssets;
-extern "C" int CharaAssets_IsReady(void *);
+#include "game/chara_assets_funcs.h"
 
-extern "C" int CharaAssets_IsLoaded(void)
+extern "C" void *g_CharaAssets;
+
+int CharaAssets_IsLoaded(void)
 {
     if (g_CharaAssets)
-        return CharaAssets_IsReady(g_CharaAssets);
+        return CharaAssets_IsReady((CharacterAssets *)g_CharaAssets);
     return 0;
 }

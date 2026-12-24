@@ -1,6 +1,14 @@
 #include "game/mob_layout.h"
 #include "game/mob.h"
 #include "game/backlog.h"
+#include "game/backlog_funcs.h"
+#include "game/effect_system_funcs.h"
+#include "game/field_funcs.h"
+#include "game/frame_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/pad_funcs.h"
+#include "game/scroll_bar_funcs.h"
+#include "game/sound_funcs.h"
 
 struct It {
     unsigned flags;
@@ -23,24 +31,11 @@ extern "C" {
 extern Pad g_Pad;
 extern int g_GameState;
 extern void *g_Sound;
-int Field_HasFlag(int);
-void Field_ClearFlag(int);
-void Frame_SetEffectsBeforeUi(unsigned char);
-int Mob_Play(Mob *, int, int, int);
-unsigned char Pad_IsFastRepeat(Pad *, int);
-void ScrollBar_ScrollUp(void *, int);
-void ScrollBar_ScrollDown(void *, int);
-void ScrollBar_Update(void *);
-void ScrollBar_SetAlpha(void *, unsigned char);
-void Mob_Update(Mob *);
-void Mob_UpdateParts(MobLayout *, int, int, int);
-void EffectSystem_SetPaused(int);
-void Sound_PlaySeIndex(void *, int, bool, int, int, int);
 }
 
 inline void PlaySe(int id, bool b, int c, int d, int e)
 {
-    Sound_PlaySeIndex(g_Sound, id, b, c, d, e);
+    Sound_PlaySeIndex((Sound *)g_Sound, id, b, c, d, e);
 }
 
 inline unsigned char Released(Pad *pad, int i)
@@ -48,7 +43,7 @@ inline unsigned char Released(Pad *pad, int i)
     return pad->btn[i].pressed == 0;
 }
 
-extern "C" void Backlog_Update(Backlog *s)
+void Backlog_Update(Backlog *s)
 {
     if (!Field_HasFlag(0x80))
         return;
@@ -74,10 +69,10 @@ extern "C" void Backlog_Update(Backlog *s)
             ((Mob *)s->mob)->flags &= ~1;
             Mob_Play(((Mob *)s->mob), -1, 1, 0);
             PlaySe(5, 0, 0, 0x7F, 0x40);
-        } else if (Pad_IsFastRepeat(pad, 2)) {
+        } else if (Pad_IsFastRepeat((PadRepeat *)pad, 2)) {
             dir = -1;
             s->scrollOffset += 24.0f;
-        } else if (Pad_IsFastRepeat(pad, 4)) {
+        } else if (Pad_IsFastRepeat((PadRepeat *)pad, 4)) {
             dir = 1;
             s->scrollOffset -= 24.0f;
         }
@@ -100,9 +95,9 @@ extern "C" void Backlog_Update(Backlog *s)
             }
             if ((float)old != s->scrollOffset) {
                 if (dir < 0)
-                    ScrollBar_ScrollUp(s->bar, 1);
+                    ScrollBar_ScrollUp((ScrollBar *)s->bar, 1);
                 else
-                    ScrollBar_ScrollDown(s->bar, 1);
+                    ScrollBar_ScrollDown((ScrollBar *)s->bar, 1);
                 PlaySe(2, 1, 0, 0x7F, 0x40);
             }
         }
@@ -121,8 +116,8 @@ extern "C" void Backlog_Update(Backlog *s)
     }
     Mob_Update((Mob *)s->mob);
     Mob_UpdateParts(((MobLayout *)((Mob *)s->mob)->layout), 0, 0, 0);
-    ScrollBar_Update(s->bar);
+    ScrollBar_Update((BarData *)s->bar);
     It *it = &((It *)((MobLayout *)((Mob *)s->mob)->layout)->parts)[3];
     if (it)
-        ScrollBar_SetAlpha(s->bar, it->alpha);
+        ScrollBar_SetAlpha((ScrollBar *)s->bar, it->alpha);
 }

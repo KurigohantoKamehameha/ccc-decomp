@@ -2,17 +2,16 @@
 
 extern "C" {
 #include "game/actor.h"
-#include "game/funcs.h"
+#include "game/battle_hud_funcs.h"
+#include "game/cha_data_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/skill_funcs.h"
+#include "game/text_funcs.h"
 
-int Skill_GetIcon(int);
-int Skill_GetMpCost(int, Actor *, unsigned char);
-void BattleHud_DrawFourDigits(int, int, int, unsigned, int);
-int Text_Draw(float, float, int, int, const char *, int, unsigned, float, float, int, unsigned, int, int, int, int);
 extern unsigned char g_BattleHelpVisible;
 extern int g_BattleHelpMode;
 extern char g_BattleHelpText[1];
 extern char s_fmt_s_2[1];
-int sprintf(char *, const char *, ...);
 
 void BattleHud_DrawSkillRow(int iconX, int iconY, int nameX, int nameY, int costX, int costY, int skill, unsigned int color, int row, Actor *actor, unsigned char selected, unsigned int iconColor)
 {

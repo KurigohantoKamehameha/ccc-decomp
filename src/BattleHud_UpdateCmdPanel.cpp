@@ -1,23 +1,22 @@
 #include "game/battle.h"
 #include "game/layout.h"
 #include "game/battle_hud.h"
+#include "game/battle_funcs.h"
+#include "game/battle_hud_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/sound_funcs.h"
 
 extern "C" {
-bool BattleHud_IsCmdPanelReady(BattleHud *);
-bool Layout_IsMotionStop(void *);
-void Layout_PlayMotion(void *, int, int, int);
 extern int D_08A286AC;
 extern void *g_Sound;
-void Sound_PlaySeIndex(void *, int, bool, int, int, int);
-void Battle_PlayTurnVoice(Battle *);
 }
 
 inline void Play(int id, bool ch)
 {
-    Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, 0x7F, 0x40);
 }
 
-extern "C" void BattleHud_UpdateCmdPanel(BattleHud *hud)
+void BattleHud_UpdateCmdPanel(BattleHud *hud)
 {
     Battle *b = Battle_Get();
     if (b) {
@@ -44,7 +43,7 @@ extern "C" void BattleHud_UpdateCmdPanel(BattleHud *hud)
                 }
             }
         } else if (hud->cmdPanelKind == 0 || hud->cmdPanelKind == 1) {
-            if (Layout_IsMotionStop(hud)) {
+            if (Layout_IsMotionStop((Layout *)hud)) {
                 if (hud->cmdPanelFlags & 1) {
                     hud->cmdPanelFlags &= ~1;
                     hud->cmdPanelFlags |= 2;

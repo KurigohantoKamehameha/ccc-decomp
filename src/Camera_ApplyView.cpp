@@ -1,7 +1,7 @@
-extern "C" float *Camera_GetView(void *);
-extern "C" void Gfx_SetViewMatrix(float *);
+#include "game/camera_funcs.h"
+#include "game/gfx_funcs.h"
 
-extern "C" void Camera_ApplyView(void *c)
+void Camera_ApplyView(void *c)
 {
-    Gfx_SetViewMatrix(Camera_GetView(c));
+    Gfx_SetViewMatrix((const float *)Camera_GetView((Camera *)c));
 }

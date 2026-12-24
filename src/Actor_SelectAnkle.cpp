@@ -1,11 +1,11 @@
 #include "game/actor_funcs.h"
+#include "game/model_funcs.h"
 
 extern "C" {
 typedef struct Model Model;
 
 extern const char *g_AnkleShapeName[1];
 extern const char *g_AnkleShapeNames[2];
-extern void Model_ShowMesh(Model *, const char *, unsigned char);
 
 int Actor_SelectAnkle(Actor *object, int selection)
 {

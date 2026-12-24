@@ -1,5 +1,7 @@
 #include "game/vec.h"
 #include "game/layout.h"
+#include "game/info_mat_pop_funcs.h"
+#include "game/selection_parts.h"
 
 union Color {
     struct {
@@ -27,9 +29,7 @@ struct S {
 
 extern const char *g_InfoMatPopSharMtxIcon00Part;
 extern const char s_mtx_lv_01[1];
-void InfoMatPop_CallState(void *, S *);
 void Layout_Update(Layout *);
-void *Layout_FindPart(Layout *, const char *);
 void Layout_GetPartPos(Layout *, void *, Vec2WA *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
 
@@ -48,7 +48,7 @@ void InfoMatPop_Update(S *s)
     Vec2WA pos;
     pos.x = 0;
     pos.y = 0;
-    Layout_GetPartPos(lay, Layout_FindPart(lay, name), &pos);
+    Layout_GetPartPos(lay, (void *)Layout_FindPart(lay, (int)name), &pos);
     pos.x -= 8.0f;
     pos.y -= 8.0f;
     Color a = Layout_GetPartColorNamed(lay, name);

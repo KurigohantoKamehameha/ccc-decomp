@@ -1,12 +1,10 @@
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/battle_hud_funcs.h"
+#include "game/chunk_funcs.h"
+#include "game/popup_dialog_funcs.h"
+#include "game/sound_funcs.h"
 
 extern "C" {
 extern int g_Sound;
-int PopupDialog_SetText(...);
-int PopupDialog_SetNoPause(...);
-int PopupDialog_SetMode(...);
-int PopupDialog_Update(...);
 
 void BattleHud_OpenDialog(int dialog)
 {
@@ -22,11 +20,11 @@ void BattleHud_OpenDialog(int dialog)
     iVar1 = (int)Chunk_Find((int *)(dialog + 0x710), 4);
     dialog = dialog + 0x5e0;
     if (iVar1 != 0) {
-        PopupDialog_SetNoPause(dialog, 1);
-        PopupDialog_SetMode(dialog, 4);
-        PopupDialog_SetText(dialog, iVar1, 0);
-        PopupDialog_Update(dialog);
-        Sound_PlaySeIndex((void *)g_Sound, 0x1e, new_var, 0, 0x7f, 0x40);
+        PopupDialog_SetNoPause((PopupDialog *)dialog, 1);
+        PopupDialog_SetMode((PopupDialog *)dialog, 4);
+        PopupDialog_SetText((PopupDialog *)dialog, (const char *)iVar1, 0);
+        PopupDialog_Update((SvtSelect *)dialog);
+        Sound_PlaySeIndex((Sound *)g_Sound, 0x1e, new_var, 0, 0x7f, 0x40);
     }
     return;
 }

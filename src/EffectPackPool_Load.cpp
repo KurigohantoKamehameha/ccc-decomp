@@ -1,14 +1,14 @@
 #include "game/effect_pack.h"
+#include "game/effect_pack_funcs.h"
+#include "game/effect_pack_pool_funcs.h"
+#include "game/effect_system_funcs.h"
 
 extern "C" {
-
 extern EffectPackPool g_EffectPackPool;
-int EffectSystem_IsBattle(void);
-int EffectPack_Load(EffectPack *, int, int, int, int);
 
 static inline int Start(EffectPack *s, int t, int a, int b, int c)
 {
-    int r = EffectPack_Load(s, a, b, t, c);
+    int r = EffectPack_Load(s, (void *)a, b, t, c);
     return r;
 }
 

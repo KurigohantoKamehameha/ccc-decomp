@@ -2,6 +2,8 @@
 #include "game/gallery_screen.h"
 #include "game/vec_copy.h"
 #include "game/state_prop.h"
+#include "game/chunk_funcs.h"
+#include "game/surface_funcs.h"
 
 union Un {
     struct {
@@ -38,11 +40,9 @@ void Layout_SetPartAlphaNamed(Layout *, const char *, unsigned int);
 void Layout_Draw(Layout *);
 bool Gallery_IsEntryUnlocked(GalleryScreen *, int, int);
 bool Gallery_IsEntryAlwaysShown(GalleryScreen *, int, int);
-const char *Chunk_Find(void *, int);
 void Layout_ShowPartNamed(Layout *, const char *, bool);
 void Layout_DrawTextNamed(
     Layout *, const char *, const Pos2 *, const char *, const Pos2 *, int, unsigned int, unsigned int, unsigned char);
-void Surface_Draw(void *);
 }
 
 extern "C" void Gallery_Draw(GalleryScreen *screen)
@@ -81,7 +81,7 @@ extern "C" void Gallery_Draw(GalleryScreen *screen)
             id = info.e * 6 + info.a * 2 + info.b;
         else if (Gallery_IsEntryAlwaysShown(screen, e, idx))
             id = 0x65;
-        const char *text = Chunk_Find(((char *)&screen->text), id);
+        const char *text = (const char *)Chunk_Find(((char *)&screen->text), id);
         if (text) {
             Layout_ShowPartNamed(&screen->layout, g_GalleryHelp00Part, true);
             Layout_DrawTextNamed(&screen->layout, g_GalleryHelp01Part, &g_LayoutTextScale, text,
@@ -89,6 +89,6 @@ extern "C" void Gallery_Draw(GalleryScreen *screen)
         } else
             Layout_ShowPartNamed(&screen->layout, g_GalleryHelp00Part, false);
         if (Gallery_IsState(((char *)&screen->state), Gallery_UpdateView_method))
-            Surface_Draw(((char *)&screen->image));
+            Surface_Draw(&screen->image);
     }
 }

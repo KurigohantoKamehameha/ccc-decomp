@@ -1,6 +1,11 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/load_screen.h"
+#include "game/layout_mob_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/load_screen_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" {
 extern char s_interface_cmn_i_load_txb[1];
@@ -15,11 +20,6 @@ typedef struct LoadingMob
 } LoadingMob;
 
 extern LoadScreen *g_LoadScreen;
-extern int LoadScreen_Ctor(...);
-extern int LoadScreen_AddTask(...);
-extern int LayoutMob_SetLayer(...);
-extern int Mob_SetPriority(...);
-extern int Mob_MoveRootParts(...);
 
 void LoadScreen_LoadAssets(void)
 {
@@ -36,26 +36,26 @@ void LoadScreen_LoadAssets(void)
     TexBank_Load(s_interface_cmn_i_load_txb, 0x14, 0);
     LayoutRes_Load(s_interface_cmn_i_load_dat, 0x26, (void *)0x1);
     ResTable_Add(s_interface_cmn_i_load_mob, 0x11);
-    layoutId = LayoutRes_Get(0x26, 1);
-    Mob_MoveRootParts(layoutId, position);
+    layoutId = (int)LayoutRes_Get(0x26, 1);
+    Mob_MoveRootParts((Script *)layoutId, (const Vec3A *)position);
     resource = (void *)LayoutRes_Get(0x26, 1);
-    Mob_SetFrame(resource, 0x14);
+    Mob_SetFrame((Script *)resource, 0x14);
     resource = (void *)LayoutRes_Get(0x26, 1);
-    Mob_SetPriority(resource, 0xf);
+    Mob_SetPriority((Script *)resource, 0xf);
     resource = (void *)0x0;
     memory = Mem_New(0x54);
     if (memory != (void *)0x0) {
-        LoadScreen_Ctor(memory);
+        LoadScreen_Ctor((LoadScreen *)memory);
         resource = memory;
     }
     g_LoadScreen = (LoadScreen *)resource;
     LoadScreen_AddTask((int)resource);
-    layoutIdForMob = LayoutRes_Get(0x26, 1);
-    mob = (LoadingMob *)Mob_CreateOrFail(1, (void *)layoutIdForMob, -1, 0, 0);
+    layoutIdForMob = (unsigned int)LayoutRes_Get(0x26, 1);
+    mob = (LoadingMob *)Mob_CreateOrFail(1, (Script *)layoutIdForMob, -1, 0, 0);
     g_LoadScreen->mob = mob;
     *((LoadingMob *)g_LoadScreen->mob)->animation = 0x11;
     ((LoadingMob *)g_LoadScreen->mob)->flags |= 1;
-    Mob_Play((int)((LoadingMob *)g_LoadScreen->mob), -1, 0, 0);
-    LayoutMob_SetLayer(((LoadingMob *)g_LoadScreen->mob), 4);
+    Mob_Play((Mob *)(int)((LoadingMob *)g_LoadScreen->mob), -1, 0, 0);
+    LayoutMob_SetLayer((Mob *)((LoadingMob *)g_LoadScreen->mob), 4);
 }
 }

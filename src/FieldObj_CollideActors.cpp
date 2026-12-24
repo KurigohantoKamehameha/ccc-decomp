@@ -3,6 +3,8 @@
 #include "game/field_obj.h"
 #include "game/actor.h"
 #include "game/game_flags.h"
+#include "game/event_funcs.h"
+#include "game/field_obj_funcs.h"
 
 extern "C" {
 struct ANode {
@@ -22,9 +24,7 @@ struct M {
 
 extern struct M g_ActorMgr;
 extern char *g_FieldObjLists[1];
-int Event_IsActive(void);
 int FieldObj_IsActorInside(FieldObj *, struct Actor *);
-void FieldObj_HitActor(FieldObj *, struct Actor *);
 
 void FieldObj_CollideActors(void)
 {

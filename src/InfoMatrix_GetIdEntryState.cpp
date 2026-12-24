@@ -1,7 +1,6 @@
 #include "game/info_matrix.h"
-
-extern "C" int InfoMatPop_GetIndex(int);
-extern "C" int InfoMatrix_CheckRule(void *, int, int);
+#include "game/info_mat_pop_funcs.h"
+#include "game/info_matrix_funcs.h"
 
 struct HH {
     int sub, id;
@@ -18,7 +17,7 @@ inline int Same(int v)
     return k;
 }
 
-extern "C" int InfoMatrix_GetIdEntryState(InfoMatrix *matrix, int id, int sub)
+int InfoMatrix_GetIdEntryState(InfoMatrix *matrix, int id, int sub)
 {
     HH h(matrix, id, sub);
     int idx = InfoMatPop_GetIndex(id);
@@ -31,17 +30,17 @@ extern "C" int InfoMatrix_GetIdEntryState(InfoMatrix *matrix, int id, int sub)
     case 0x24:
         switch (Same(k2)) {
         case 0:
-            if (InfoMatrix_CheckRule(matrix->rules, 21, idx))
+            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 21, idx))
                 return 0;
             else
                 return 1;
         case 1:
-            if (InfoMatrix_CheckRule(matrix->rules, 23, idx))
+            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 23, idx))
                 return 2;
             else
                 return 3;
         case 2:
-            if (InfoMatrix_CheckRule(matrix->rules, 25, idx))
+            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 25, idx))
                 return 4;
             else
                 return 5;
@@ -49,17 +48,17 @@ extern "C" int InfoMatrix_GetIdEntryState(InfoMatrix *matrix, int id, int sub)
     case 0x22:
         switch (Same(k2)) {
         case 0:
-            if (InfoMatrix_CheckRule(matrix->rules, 21, idx))
+            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 21, idx))
                 return 6;
             else
                 return 7;
         case 1:
-            if (InfoMatrix_CheckRule(matrix->rules, 23, idx))
+            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 23, idx))
                 return 8;
             else
                 return 9;
         case 2:
-            if (InfoMatrix_CheckRule(matrix->rules, 25, idx))
+            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 25, idx))
                 return 10;
             else
                 return 11;
@@ -67,17 +66,17 @@ extern "C" int InfoMatrix_GetIdEntryState(InfoMatrix *matrix, int id, int sub)
     case 0x29:
         switch (Same(k2)) {
         case 0:
-            if (InfoMatrix_CheckRule(matrix->rules, 21, idx))
+            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 21, idx))
                 return 12;
             else
                 return 13;
         case 1:
-            if (InfoMatrix_CheckRule(matrix->rules, 23, idx))
+            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 23, idx))
                 return 14;
             else
                 return 15;
         case 2:
-            if (InfoMatrix_CheckRule(matrix->rules, 25, idx))
+            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 25, idx))
                 return 16;
             else
                 return 17;
@@ -85,17 +84,17 @@ extern "C" int InfoMatrix_GetIdEntryState(InfoMatrix *matrix, int id, int sub)
     case 0x25:
         switch (Same(k2)) {
         case 0:
-            if (InfoMatrix_CheckRule(matrix->rules, 21, idx))
+            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 21, idx))
                 return 18;
             else
                 return 19;
         case 1:
-            if (InfoMatrix_CheckRule(matrix->rules, 23, idx))
+            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 23, idx))
                 return 20;
             else
                 return 21;
         case 2:
-            if (InfoMatrix_CheckRule(matrix->rules, 25, idx))
+            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 25, idx))
                 return 22;
             else
                 return 23;
@@ -103,17 +102,17 @@ extern "C" int InfoMatrix_GetIdEntryState(InfoMatrix *matrix, int id, int sub)
     case 0x23:
         switch (Same(k2)) {
         case 0:
-            if (InfoMatrix_CheckRule(matrix->rules, 21, idx))
+            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 21, idx))
                 return 24;
             else
                 return 25;
         case 1:
-            if (InfoMatrix_CheckRule(matrix->rules, 23, idx))
+            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 23, idx))
                 return 26;
             else
                 return 27;
         case 2:
-            if (InfoMatrix_CheckRule(matrix->rules, 25, idx))
+            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 25, idx))
                 return 28;
             else
                 return 29;
@@ -121,17 +120,17 @@ extern "C" int InfoMatrix_GetIdEntryState(InfoMatrix *matrix, int id, int sub)
     case 0x27:
         switch (Same(k2)) {
         case 0:
-            if (InfoMatrix_CheckRule(matrix->rules, 21, idx))
+            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 21, idx))
                 return 30;
             else
                 return 31;
         case 1:
-            if (InfoMatrix_CheckRule(matrix->rules, 23, idx))
+            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 23, idx))
                 return 32;
             else
                 return 33;
         case 2:
-            if (InfoMatrix_CheckRule(matrix->rules, 25, idx))
+            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 25, idx))
                 return 34;
             else
                 return 35;
@@ -139,17 +138,17 @@ extern "C" int InfoMatrix_GetIdEntryState(InfoMatrix *matrix, int id, int sub)
     case 0xE:
         switch (Same(k2)) {
         case 0:
-            if (InfoMatrix_CheckRule(matrix->rules, 21, idx))
+            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 21, idx))
                 return 36;
             else
                 return 37;
         case 1:
-            if (InfoMatrix_CheckRule(matrix->rules, 23, idx))
+            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 23, idx))
                 return 38;
             else
                 return 39;
         case 2:
-            if (InfoMatrix_CheckRule(matrix->rules, 25, idx))
+            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 25, idx))
                 return 40;
             else
                 return 41;
@@ -157,17 +156,17 @@ extern "C" int InfoMatrix_GetIdEntryState(InfoMatrix *matrix, int id, int sub)
     case 0x14:
         switch (Same(k2)) {
         case 0:
-            if (InfoMatrix_CheckRule(matrix->rules, 21, idx))
+            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 21, idx))
                 return 42;
             else
                 return 43;
         case 1:
-            if (InfoMatrix_CheckRule(matrix->rules, 23, idx))
+            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 23, idx))
                 return 44;
             else
                 return 45;
         case 2:
-            if (InfoMatrix_CheckRule(matrix->rules, 25, idx))
+            if (InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 25, idx))
                 return 46;
             else
                 return 47;

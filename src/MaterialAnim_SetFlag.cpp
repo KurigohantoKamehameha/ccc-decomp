@@ -1,6 +1,7 @@
 #include "game/material_anim.h"
+#include "game/material_anim_funcs.h"
 
-extern "C" void MaterialAnim_SetFlag(MaterialAnim *materialAnim, unsigned int m)
+void MaterialAnim_SetFlag(MaterialAnim *materialAnim, unsigned int m)
 {
     materialAnim->flags |= m;
 }

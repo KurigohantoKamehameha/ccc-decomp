@@ -1,6 +1,7 @@
 #include "game/battle_prop.h"
+#include "game/battle_prop_funcs.h"
 
-extern "C" BattleProp *BattleProp_Ctor(BattleProp *prop)
+BattleProp *BattleProp_Ctor(BattleProp *prop)
 {
     prop->model = 0;
     prop->motions = 0;

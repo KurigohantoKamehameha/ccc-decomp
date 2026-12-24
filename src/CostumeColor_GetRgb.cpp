@@ -1,3 +1,5 @@
+#include "game/costume_color_funcs.h"
+
 extern "C" {
 int CostumeColor_GetRgb(int index, float *red, float *green, float *blue)
 {

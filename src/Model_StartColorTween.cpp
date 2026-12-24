@@ -1,3 +1,5 @@
+#include "game/model_funcs.h"
+
 struct S1;
 
 struct S1 {
@@ -11,11 +13,9 @@ struct S1 {
     int step;
 };
 
-extern "C" S1 *Model_GetMaterialTween();
-
-extern "C" void Model_StartColorTween(int p0, int p1, int p2, int p3, int p4, int p5, int p6)
+void Model_StartColorTween(int p0, int p1, int p2, int p3, int p4, int p5, int p6)
 {
-    S1 *r0 = Model_GetMaterialTween();
+    S1 *r0 = (S1 *)Model_GetMaterialTween((Model *)p0, (const char *)p1);
     if (r0 == 0) {
         return;
     }

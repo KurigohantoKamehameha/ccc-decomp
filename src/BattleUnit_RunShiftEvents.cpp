@@ -1,8 +1,7 @@
 #include "game/unit_events.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" void BattleUnit_SetShift(BattleUnit *, int, int, int, int);
-
-extern "C" int BattleUnit_RunShiftEvents(BattleUnit *unit)
+int BattleUnit_RunShiftEvents(BattleUnit *unit)
 {
     if (unit->events1238.size()) {
         List<UnitEvent1238>::iterator it;

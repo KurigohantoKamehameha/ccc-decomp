@@ -1,5 +1,6 @@
-#include "game/funcs.h"
 #include "game/install.h"
+#include "game/libc_funcs.h"
+#include "game/mem_funcs.h"
 
 extern "C" {
 typedef struct Ent {
@@ -7,8 +8,6 @@ typedef struct Ent {
     unsigned char d;
     signed char e[2];
 } Ent;
-
-extern void *memset(void *, int, unsigned int);
 
 Install *Install_Init(Install *t, Ent *src, int n)
 {

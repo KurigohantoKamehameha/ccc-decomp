@@ -1,25 +1,18 @@
 #include "game/actor_funcs.h"
 #include "game/field_obj.h"
+#include "game/dungeon_damage_funcs.h"
+#include "game/chara_id_funcs.h"
+#include "game/field_trap_funcs.h"
+#include "game/field_obj_funcs.h"
+#include "game/field_status_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 extern const char D_089BDBCC[1];
 extern int g_Camera;
-int CharaId_IsEnemy(int);
-char *strstr(const char *, const char *);
-void DungeonDamage_Show(void *, int, int, int, int);
-void Chara_AddMpRatio(Actor *, float);
-void Chara_AddHpRatio(Actor *, float);
-int Chara_GetMaxMp(Actor *);
-int Chara_GetMaxHp(Actor *);
-void FieldTrap_ShowBlast(Actor *);
-void FieldTrap_ShowHit(Actor *);
 void GameCamera_StartShakeEx(int, float, int, int, float, float, float, float, float);
-int Chara_GetLevel(Actor *);
-int FieldStatus_GetFlags(void);
 void FieldTrap_SpawnStan(Actor *);
-int Chara_GetHp(Actor *);
-void Chara_SetHp(Actor *, int);
-void FieldObj_HitActor(FieldObj *b, Actor *a);
 
 void FieldObj_HitActor(FieldObj *fieldObj, Actor *a)
 {
@@ -42,10 +35,10 @@ void FieldObj_HitActor(FieldObj *fieldObj, Actor *a)
     }
     if (fieldObj->effectKind != -1) {
         int d = Actor_ApplyHpMpEffect(a, fieldObj->effectKind, fieldObj->effectAmount, fieldObj->effectParam);
-        DungeonDamage_Show(((char *)&a->position), d, -1, 0, 0);
+        DungeonDamage_Show(&a->position, d, -1, 0, 0);
         if ((((int)a->flags) & 0x4000) && a->partner) {
             d = Actor_ApplyHpMpEffect(a->partner, fieldObj->effectKind, fieldObj->effectAmount, fieldObj->effectParam);
-            DungeonDamage_Show(((char *)&a->partner->position), d, -1, 0, 0);
+            DungeonDamage_Show(&a->partner->position, d, -1, 0, 0);
         }
     }
     switch (fieldObj->effectKind) {
@@ -54,11 +47,11 @@ void FieldObj_HitActor(FieldObj *fieldObj, Actor *a)
             if (!Actor_RollPartnerGuard(a)) {
                 if (!a->kind) {
                     Chara_AddMpRatio(a, -0.13f);
-                    DungeonDamage_Show(((char *)&a->position), (int)(Chara_GetMaxMp(a) * -0.13f), -1, 0, 0);
+                    DungeonDamage_Show(&a->position, (int)(Chara_GetMaxMp(a) * -0.13f), -1, 0, 0);
                     if (a->partner) {
                         Chara_AddHpRatio(a->partner, -0.13f);
                         DungeonDamage_Show(
-                            ((char *)&a->partner->position), (int)(Chara_GetMaxHp(a->partner) * -0.13f), -1, 0, 0);
+                            &a->partner->position, (int)(Chara_GetMaxHp(a->partner) * -0.13f), -1, 0, 0);
                         Chara_AddMpRatio(a->partner, -0.13f);
                     }
                 }

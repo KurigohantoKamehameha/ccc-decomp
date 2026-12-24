@@ -1,10 +1,11 @@
 #include "game/save_dialog.h"
+#include "game/save_dialog_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 extern char D_08A1D050[1];
 void *Heap_Get(int);
 void *Heap_NewOrFail(void *, int, int, int, char *, int);
-void *memset(void *, int, unsigned int);
 
 SaveDialog *SaveDialog_Ctor(SaveDialog *saveDialog)
 {

@@ -1,6 +1,7 @@
 #include "game/effect_texture.h"
+#include "game/effect_texture_funcs.h"
 
-extern "C" signed char EffectTexture_GetId(EffectTexture *effectTexture)
+signed char EffectTexture_GetId(EffectTexture *effectTexture)
 {
     return effectTexture->id;
 }

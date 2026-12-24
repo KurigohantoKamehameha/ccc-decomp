@@ -3,6 +3,10 @@
 #include "game/bg_field.h"
 #include "game/model.h"
 #include "game/game_flags.h"
+#include "game/bg_field_funcs.h"
+#include "game/model_clip_funcs.h"
+#include "game/model_funcs.h"
+#include "game/psp_funcs.h"
 
 struct ModelView : Model {
     void setPos(const float *p)
@@ -18,24 +22,9 @@ struct ModelView : Model {
 };
 
 extern "C" {
-
 struct Holder {
     ModelView *mdl;
 };
-
-int sceGuGetAllStatus(void);
-void sceGuBlendFunc(int, int, int, int, int);
-void sceGuSetStatus(int, int);
-void sceGuDepthMask(int);
-void sceGuTexFilter(int, int);
-void sceGuTexOffset(float, float);
-void sceGuTexWrap(int, int);
-void ModelClip_UpdatePlanes(void);
-BgPartEntry *BgField_PartsBegin(BgField *);
-BgPartEntry *BgField_PartsEnd(BgField *);
-void sceGuAmbient(unsigned int);
-void Model_DrawLists(ModelView *);
-void sceGuSetAllStatus(int);
 
 static inline unsigned int MakeColor(unsigned char a)
 {
@@ -50,7 +39,7 @@ void BgField_DrawOpaquePartList(BgField *bgField, void *arg1)
         return;
     if (!bgField->map)
         return;
-    int st = sceGuGetAllStatus();
+    int st = (int)sceGuGetAllStatus();
     sceGuBlendFunc(0, 2, 10, 0, -1);
     sceGuSetStatus(5, 0);
     sceGuSetStatus(1, 1);
@@ -62,8 +51,8 @@ void BgField_DrawOpaquePartList(BgField *bgField, void *arg1)
     sceGuTexWrap(0, 0);
     sceGuSetStatus(0x15, 1);
     ModelClip_UpdatePlanes();
-    BgPartEntry *it = BgField_PartsBegin(bgField);
-    BgPartEntry *end = BgField_PartsEnd(bgField);
+    BgPartEntry *it = (BgPartEntry *)BgField_PartsBegin(bgField);
+    BgPartEntry *end = (BgPartEntry *)BgField_PartsEnd(bgField);
     while (it != end) {
         if (it) {
             Holder *h = ((Holder *)it->model);
@@ -78,13 +67,13 @@ void BgField_DrawOpaquePartList(BgField *bgField, void *arg1)
                     it++;
                     continue;
                 }
-                sceGuAmbient(MakeColor((unsigned char)(it->alpha * 255.0f)));
+                sceGuAmbient((int *)MakeColor((unsigned char)(it->alpha * 255.0f)));
                 Model_DrawLists(h->mdl);
             }
         }
         it++;
     }
-    sceGuSetAllStatus(st);
+    sceGuSetAllStatus((void *)st);
     sceGuBlendFunc(0, 2, 3, 0, 0);
     sceGuDepthMask(0);
 }

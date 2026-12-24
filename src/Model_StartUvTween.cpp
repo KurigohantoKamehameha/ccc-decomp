@@ -1,4 +1,5 @@
 #include "game/vec.h"
+#include "game/model_funcs.h"
 
 extern "C" {
 typedef struct O {
@@ -17,11 +18,9 @@ typedef struct O {
     float v;
 } O;
 
-extern O *Model_GetMaterialTween(int, int);
-
 void Model_StartUvTween(int p, int q, int a, int c, Vec2W *e, Vec2W *f, Vec2W *g, float s, float t, float u)
 {
-    O *o = Model_GetMaterialTween(p, q);
+    O *o = (O *)Model_GetMaterialTween((Model *)p, (const char *)q);
     if (o) {
         o->a = a;
         o->b = 0;

@@ -1,4 +1,5 @@
 #include "game/surface_setup.h"
+#include "game/status_menu_funcs.h"
 
 extern "C" {
 void StatusMenu_SetupExtraSurfaces(Surface *surfaces)

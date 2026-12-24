@@ -1,4 +1,5 @@
 #include "game/layout_funcs.h"
+#include "game/status_menu_funcs.h"
 
 extern "C" {
 typedef struct O {
@@ -11,9 +12,7 @@ typedef struct O {
     int page;
 } O;
 
-int Layout_IsMotionStop(Layout *);
 void StatusMenu_SetState(void *, void *, int);
-void StatusMenu_SetPhase(void *, int);
 extern char StatusMenu_Unload_method[1];
 
 void StatusMenu_UpdateClose(void *oArg)
@@ -26,7 +25,7 @@ void StatusMenu_UpdateClose(void *oArg)
             m = 5;
         Layout_PlayMotion(&o->l, m, 0, 0);
     }
-        StatusMenu_SetPhase(o->state, 1);
+        StatusMenu_SetPhase((ScreenState *)o->state, 1);
         break;
     case 1:
         if (Layout_IsMotionStop(&o->l))

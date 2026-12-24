@@ -1,6 +1,7 @@
 #include "game/battle.h"
+#include "game/battle_funcs.h"
 
-extern "C" int Battle_HasExtraSkillAt(Battle *battle, int n)
+int Battle_HasExtraSkillAt(Battle *battle, int n)
 {
     int k = Battle_UnitAt(battle->units, 1)->kind;
     int r = 0;

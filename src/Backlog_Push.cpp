@@ -1,5 +1,6 @@
 #include "game/backlog.h"
 #include "game/backlog_buffer.h"
+#include "game/backlog_funcs.h"
 
 extern "C" {
 void Backlog_Push(Backlog *o, int a, int b)

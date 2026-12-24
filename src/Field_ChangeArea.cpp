@@ -1,13 +1,12 @@
 #include "game/field_scene.h"
+#include "game/field_funcs.h"
+#include "game/screen_fx_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" {
-struct FieldScene *Field_Get(void);
-void TexBank_SetUseEdram(int);
-void ScreenFx_StartFieldFade(unsigned int, unsigned int, int);
-
 void Field_ChangeArea(int a)
 {
-    struct FieldScene *f = Field_Get();
+    struct FieldScene *f = (FieldScene *)Field_Get();
     if (!f)
         return;
     f->areaId = a;

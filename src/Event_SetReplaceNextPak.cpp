@@ -1,6 +1,7 @@
 #include "game/event.h"
+#include "game/event_funcs.h"
 
-extern "C" void Event_SetReplaceNextPak(Event *s)
+void Event_SetReplaceNextPak(Event *s)
 {
     s->replaceNextPak = 1;
 }

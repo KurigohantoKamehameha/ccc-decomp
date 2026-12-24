@@ -1,11 +1,9 @@
 #include "game/event_res.h"
+#include "game/event_res_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 typedef unsigned int size_t;
-size_t strlen(const char *);
-void *memset(void *, int, size_t);
-
-int EventRes_AddMotion(EventRes *, char *, int);
 
 void EventRes_LoadPendingMotions(EventRes *eventRes)
 {

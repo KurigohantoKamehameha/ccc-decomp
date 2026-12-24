@@ -1,6 +1,19 @@
 #include "game/byte_flag.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
+#include "game/text_field_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/scroll_bar_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/menu_input_funcs.h"
+#include "game/fade_rect_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/tex_bank_funcs.h"
+#include "game/pak_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/se_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/file_funcs.h"
 
 extern "C" {
 enum E4 {
@@ -67,39 +80,19 @@ extern unsigned int D_08A2E0A0, D_08A2E0C0, D_08A2E0E0, D_08A2E100;
 extern Pos2W D_08A2E0B0, D_08A2E0D0, D_08A2E0F0, D_08A2E110;
 int Sg_GetSelectedEntry(S *);
 G SgEntry_Get(int);
-int Flag_Get(int);
 int SgEntry_IsUnlockedByFlag71(int);
 void Layout_ShowPartNamed(Layout *, const char *, int);
 int Sg_GetSelectedUnlockedIndex(S *);
-int MenuInput_IsCrossPressed(int);
-int MenuInput_IsCirclePressed(int);
 void Layout_PlayMotion(Layout *, int, unsigned char, unsigned char);
 void Sg_SetPhase(void *, int);
-void Se_Play(int);
-int TextField_CalcHeight(void *, int);
-void ScrollBar_SetupEx(void *, float, float, int, int, float, int, int);
-void ScrollBar_SetPos(void *, Pos2W *);
-void ScrollBar_SetAdditive(void *);
-void MenuInput_SelectUpDownWrap(int *, int, int);
 int Layout_IsMotionStop(Layout *);
 void Sg_SetState(void *, const char *, int);
 void Layout_Release(Layout *);
-void File_Free(int);
-void TexBank_Free(int);
-void ResTable_Remove(int);
-void LayoutRes_Unload(int);
 const char *Sg_GetCharaPakName(S *, int);
-void *memset(void *, int, unsigned int);
-int sprintf(char *, const char *, ...);
-void Pak_Release(char *);
 void Layout_SetFlags(Layout *, const char *);
 void Layout_ClearFlags(Layout *, const char *);
-void FadeRect_FadeIn(void *);
-void FadeRect_FadeOut(void *);
-void Sound_StopVoice(Snd *, int, int);
 int Sg_GetEntryText(S *, int, int);
 void Sg_PlayVoice(S *, int);
-void Sound_PlayVoice(Snd *, int, int, bool, int, int);
 void Sg_SetParam(void *, Q *);
 void SgEntry_Dtor(G *, int);
 }
@@ -117,12 +110,12 @@ inline int Current(S *s)
 inline void FreePool(Pool *p)
 {
     for (int i = 4; i >= 0; i--) {
-        File_Free(p->texts[i]);
+        File_Free((void *)p->texts[i]);
         p->texts[i] = 0;
         p->textSizes[i] = 0;
     }
     if (p->lines) {
-        File_Free(p->lines);
+        File_Free((void *)p->lines);
         p->lines = 0;
         p->linesSize = 0;
     }
@@ -130,7 +123,7 @@ inline void FreePool(Pool *p)
 
 inline void Voice(Snd *p, int v, int a, bool b, int c, int d)
 {
-    Sound_PlayVoice(p, v, a, b, c, d);
+    Sound_PlayVoice((SoundView *)p, v, a, b, c, d);
 }
 
 inline void Help(Q &q, signed char n)
@@ -188,13 +181,13 @@ extern "C" void Sg_UpdateProfile(S *sg)
                     D_08A2E0B0.x = w;
                     D_08A2E0B0.y = h;
                 }
-                int n = TextField_CalcHeight(sg->text0, 0x1C);
-                ScrollBar_SetupEx(sg->scrollBar, 177.0f, n * D_08A2E0B0.y, 0xFFBEB450, 0xFF323232, n - 7, 1, 8);
+                int n = TextField_CalcHeight((int)sg->text0, 0x1C);
+                ScrollBar_SetupEx((ScrollBar *)sg->scrollBar, 177.0f, n * D_08A2E0B0.y, 0xFFBEB450, 0xFF323232, n - 7, 1, 8);
                 Pos2W o;
                 o.x = 452.0f;
                 o.y = 58.0f;
                 ScrollBar_SetPos(sg->scrollBar, &o);
-                ScrollBar_SetAdditive(sg->scrollBar);
+                ScrollBar_SetAdditive((ScrollBar *)sg->scrollBar);
                 q.d = 0;
                 Sg_SetPhase(sg->seq, 8);
                 break;
@@ -207,13 +200,13 @@ extern "C" void Sg_UpdateProfile(S *sg)
                     D_08A2E0D0.x = w;
                     D_08A2E0D0.y = h;
                 }
-                int n = TextField_CalcHeight(sg->text1, 0x1C);
-                ScrollBar_SetupEx(sg->scrollBar, 177.0f, n * D_08A2E0D0.y, 0xFFBEB450, 0xFF323232, n - 7, 1, 8);
+                int n = TextField_CalcHeight((int)sg->text1, 0x1C);
+                ScrollBar_SetupEx((ScrollBar *)sg->scrollBar, 177.0f, n * D_08A2E0D0.y, 0xFFBEB450, 0xFF323232, n - 7, 1, 8);
                 Pos2W o;
                 o.x = 452.0f;
                 o.y = 58.0f;
                 ScrollBar_SetPos(sg->scrollBar, &o);
-                ScrollBar_SetAdditive(sg->scrollBar);
+                ScrollBar_SetAdditive((ScrollBar *)sg->scrollBar);
                 Sg_SetPhase(sg->seq, 13);
                 q.d = 0;
                 break;
@@ -226,13 +219,13 @@ extern "C" void Sg_UpdateProfile(S *sg)
                     D_08A2E0F0.x = w;
                     D_08A2E0F0.y = h;
                 }
-                int n = TextField_CalcHeight(sg->text2, 0x1C);
-                ScrollBar_SetupEx(sg->scrollBar, 177.0f, n * D_08A2E0F0.y, 0xFFBEB450, 0xFF323232, n - 7, 1, 8);
+                int n = TextField_CalcHeight((int)sg->text2, 0x1C);
+                ScrollBar_SetupEx((ScrollBar *)sg->scrollBar, 177.0f, n * D_08A2E0F0.y, 0xFFBEB450, 0xFF323232, n - 7, 1, 8);
                 Pos2W o;
                 o.x = 452.0f;
                 o.y = 58.0f;
                 ScrollBar_SetPos(sg->scrollBar, &o);
-                ScrollBar_SetAdditive(sg->scrollBar);
+                ScrollBar_SetAdditive((ScrollBar *)sg->scrollBar);
                 Sg_SetPhase(sg->seq, 18);
                 q.d = 0;
                 break;
@@ -245,13 +238,13 @@ extern "C" void Sg_UpdateProfile(S *sg)
                     D_08A2E110.x = w;
                     D_08A2E110.y = h;
                 }
-                int n = TextField_CalcHeight(sg->text3, 0x1C);
-                ScrollBar_SetupEx(sg->scrollBar, 177.0f, n * D_08A2E110.y, 0xFFBEB450, 0xFF323232, n - 7, 1, 8);
+                int n = TextField_CalcHeight((int)sg->text3, 0x1C);
+                ScrollBar_SetupEx((ScrollBar *)sg->scrollBar, 177.0f, n * D_08A2E110.y, 0xFFBEB450, 0xFF323232, n - 7, 1, 8);
                 Pos2W o;
                 o.x = 452.0f;
                 o.y = 58.0f;
                 ScrollBar_SetPos(sg->scrollBar, &o);
-                ScrollBar_SetAdditive(sg->scrollBar);
+                ScrollBar_SetAdditive((ScrollBar *)sg->scrollBar);
                 Sg_SetPhase(sg->seq, 23);
                 q.d = 0;
                 break;
@@ -263,7 +256,7 @@ extern "C" void Sg_UpdateProfile(S *sg)
                 int u = Sg_GetSelectedUnlockedIndex(sg);
                 if (n == 3 && u == 8)
                     n = 4;
-                MenuInput_SelectUpDownWrap(&q.b, n, 0);
+                MenuInput_SelectUpDownWrap((Selection *)&q.b, n, 0);
             }
         }
         break;
@@ -285,7 +278,7 @@ extern "C" void Sg_UpdateProfile(S *sg)
             char buf[0x80];
             memset(buf, 0, 0x80);
             sprintf(buf, s_fmt_s_s_3, name, s_pak_2);
-            Pak_Release(buf);
+            Pak_Release((int)buf);
         }
         break;
     case 2:
@@ -302,13 +295,13 @@ extern "C" void Sg_UpdateProfile(S *sg)
         q.e = -1;
         Layout_PlayMotion(&sg->layoutB0, 0, 1, 0);
         Layout_ClearFlags(&sg->layoutB0, g_LayoutHidden);
-        FadeRect_FadeIn(sg->fade);
+        FadeRect_FadeIn((FadeRect *)sg->fade);
         Sg_SetPhase(sg->seq, 4);
         {
             Voc *v = &g_Sound->stream;
             sg->savedVoice = v->voice;
         }
-        Sound_StopVoice(g_Sound, 0, 0x1E);
+        Sound_StopVoice((Sound *)g_Sound, 0, 0x1E);
         break;
     case 4:
         if (Layout_IsMotionStop(&sg->layoutB0))
@@ -324,12 +317,12 @@ extern "C" void Sg_UpdateProfile(S *sg)
             else
                 Se_Play(7);
         } else {
-            MenuInput_SelectUpDownWrap(&q.c, 10, 0);
+            MenuInput_SelectUpDownWrap((Selection *)&q.c, 10, 0);
         }
         break;
     case 6:
         Layout_PlayMotion(&sg->layoutB0, 1, 1, 0);
-        FadeRect_FadeOut(sg->fade);
+        FadeRect_FadeOut((FadeRect *)sg->fade);
         Sg_SetPhase(sg->seq, 7);
         break;
     case 7: {
@@ -349,7 +342,7 @@ extern "C" void Sg_UpdateProfile(S *sg)
     case 8:
         Layout_PlayMotion(&sg->layout110, 0, 1, 0);
         Layout_ClearFlags(&sg->layout110, g_LayoutHidden);
-        FadeRect_FadeIn(sg->fade);
+        FadeRect_FadeIn((FadeRect *)sg->fade);
         q.e = 0;
         Sg_SetPhase(sg->seq, 9);
         break;
@@ -363,7 +356,7 @@ extern "C" void Sg_UpdateProfile(S *sg)
         break;
     case 11:
         Layout_PlayMotion(&sg->layout110, 1, 1, 0);
-        FadeRect_FadeOut(sg->fade);
+        FadeRect_FadeOut((FadeRect *)sg->fade);
         Sg_SetPhase(sg->seq, 12);
         break;
     case 12:
@@ -376,7 +369,7 @@ extern "C" void Sg_UpdateProfile(S *sg)
     case 13:
         Layout_PlayMotion(&sg->layout110, 0, 1, 0);
         Layout_ClearFlags(&sg->layout110, g_LayoutHidden);
-        FadeRect_FadeIn(sg->fade);
+        FadeRect_FadeIn((FadeRect *)sg->fade);
         Help(q, 1);
         Sg_SetPhase(sg->seq, 14);
         break;
@@ -390,7 +383,7 @@ extern "C" void Sg_UpdateProfile(S *sg)
         break;
     case 16:
         Layout_PlayMotion(&sg->layout110, 1, 1, 0);
-        FadeRect_FadeOut(sg->fade);
+        FadeRect_FadeOut((FadeRect *)sg->fade);
         Sg_SetPhase(sg->seq, 17);
         break;
     case 17:
@@ -403,7 +396,7 @@ extern "C" void Sg_UpdateProfile(S *sg)
     case 18:
         Layout_PlayMotion(&sg->layout110, 0, 1, 0);
         Layout_ClearFlags(&sg->layout110, g_LayoutHidden);
-        FadeRect_FadeIn(sg->fade);
+        FadeRect_FadeIn((FadeRect *)sg->fade);
         Help(q, 2);
         Sg_SetPhase(sg->seq, 19);
         break;
@@ -417,7 +410,7 @@ extern "C" void Sg_UpdateProfile(S *sg)
         break;
     case 21:
         Layout_PlayMotion(&sg->layout110, 1, 1, 0);
-        FadeRect_FadeOut(sg->fade);
+        FadeRect_FadeOut((FadeRect *)sg->fade);
         Sg_SetPhase(sg->seq, 22);
         break;
     case 22:
@@ -430,7 +423,7 @@ extern "C" void Sg_UpdateProfile(S *sg)
     case 23:
         Layout_PlayMotion(&sg->layout110, 0, 1, 0);
         Layout_ClearFlags(&sg->layout110, g_LayoutHidden);
-        FadeRect_FadeIn(sg->fade);
+        FadeRect_FadeIn((FadeRect *)sg->fade);
         Help(q, 3);
         Sg_SetPhase(sg->seq, 24);
         break;
@@ -444,7 +437,7 @@ extern "C" void Sg_UpdateProfile(S *sg)
         break;
     case 26:
         Layout_PlayMotion(&sg->layout110, 1, 1, 0);
-        FadeRect_FadeOut(sg->fade);
+        FadeRect_FadeOut((FadeRect *)sg->fade);
         Sg_SetPhase(sg->seq, 27);
         break;
     case 27:

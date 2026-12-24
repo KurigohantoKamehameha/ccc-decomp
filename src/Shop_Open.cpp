@@ -1,11 +1,11 @@
-#include "game/funcs.h"
 #include "game/save.h"
+#include "game/field_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/shop_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-int Shop_LoadAssets(int);
-int Field_RunScript(int, int, int);
 extern int g_Shop;
 
 int Shop_Open(void)
@@ -17,11 +17,11 @@ int Shop_Open(void)
     if (g_Shop == 0) {
         temp_a1 = g_GameState.flags | 0x100000;
         g_GameState.flags = temp_a1;
-        Field_RunScript(2, temp_a1, 0x100000);
+        Field_RunScript(2);
         var_s1 = 0;
         temp_v0 = (int)(Mem_New(0xDE0));
         if (temp_v0 != 0) {
-            Shop_LoadAssets(temp_v0);
+            Shop_LoadAssets((void *)temp_v0);
             var_s1 = temp_v0;
         }
         g_Shop = var_s1;

@@ -1,4 +1,7 @@
 #include "game/sound.h"
+#include "game/list_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/sound_system_funcs.h"
 
 struct Chan {
     char pad00[0x14];
@@ -26,15 +29,13 @@ struct SoundView {
 };
 
 extern "C" {
-int SoundSystem_Init(void);
-void List_ClearNoFail_089A51C0(struct SoundView *);
 extern char g_SoundChannelStarted[2];
 
 void Sound_Init(SoundView *s)
 {
     int i;
     SoundSystem_Init();
-    List_ClearNoFail_089A51C0(s);
+    List_ClearNoFail_089A51C0((ListHead *)s);
     for (i = 0; i < 2; i++) {
         s->ch[i].f10 = -1;
         s->ch[i].atracId = -1;

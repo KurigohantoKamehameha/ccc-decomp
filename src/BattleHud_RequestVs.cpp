@@ -1,6 +1,8 @@
+#include "game/battle_hud_funcs.h"
+
 extern "C" int BattleEffect_RequestVs();
 
-extern "C" int BattleHud_RequestVs(void)
+int BattleHud_RequestVs(void)
 {
     return BattleEffect_RequestVs();
 }

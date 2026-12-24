@@ -1,9 +1,10 @@
-extern "C" void *g_SgPack;
-extern "C" int SgPack_GetImageId(void *);
+#include "game/sg_pack_funcs.h"
 
-extern "C" int SgPack_GetImage(void)
+extern "C" void *g_SgPack;
+
+int SgPack_GetImage(void)
 {
     if (g_SgPack)
-        return SgPack_GetImageId(g_SgPack);
+        return SgPack_GetImageId((SgPack *)g_SgPack);
     return -1;
 }

@@ -1,6 +1,8 @@
+#include "game/day_end_funcs.h"
+
 extern "C" unsigned int g_DayEnd;
 
-extern "C" int DayEnd_IsDone(void)
+int DayEnd_IsDone(void)
 {
     return g_DayEnd < 1;
 }

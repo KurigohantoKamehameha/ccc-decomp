@@ -4,6 +4,17 @@
 #include "game/actor_funcs.h"
 #include "game/game_flags.h"
 #include "game/actor_actions.h"
+#include "game/bg_field_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/enemy_id_funcs.h"
+#include "game/event_funcs.h"
+#include "game/field_scene_funcs.h"
+#include "game/field_status_funcs.h"
+#include "game/field_trap_funcs.h"
+#include "game/game_camera_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/screen_fx_funcs.h"
+#include "game/task_funcs.h"
 extern "C" {
 typedef unsigned int u32;
 
@@ -33,31 +44,14 @@ struct Iter {
 
 extern GameCamera *g_Camera;
 extern char s_shab_pay_01[1], s_E_RED_01[1], s_E_RED_02[1], D_08A2037C[1];
-void Task_SetEnabled(void *, int);
-void Chara_SetTaskEnabled(int);
-void ScreenFx_SaveOrRestore(int);
-void Event_SetActive(int);
-void ScreenFx_StartFade(int, int, int, int);
-void FieldStatus_Remove(int);
-int strcmp(const char *, const char *);
-int EnemyId_GetRank(int, int);
-int Event_Get(void);
-void Event_StartLoad(int);
-void GameCamera_SetRoll(GameCamera *, float);
-void GameCamera_SetFov(GameCamera *, float);
-void GameCamera_HaltShake(GameCamera *);
-int FieldTrap_IsPoisonOn(void);
-int FieldTrap_IsZoneOn(void);
-int BgField_Get(void);
-void BgField_DeleteGroundEffect(int);
 
 void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
 {
-    Task_SetEnabled(self, mode);
+    Task_SetEnabled((Bpt *)self, mode);
     Iter it;
     for (it = Iter(((Node *)self->children)->next); it != Iter(((Node *)self->children)); ++it) {
         if (it->obj)
-            Task_SetEnabled(it->obj, mode);
+            Task_SetEnabled((Bpt *)it->obj, mode);
     }
     Chara_SetTaskEnabled(mode);
     ScreenFx_SaveOrRestore(mode);
@@ -219,7 +213,7 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
         (*(u32 *)&g_GameState.flags) |= GAME_FIELD_ACTIVE;
         ev = Event_Get();
         if (ev) {
-            Event_StartLoad(ev);
+            Event_StartLoad((Event *)ev);
             ScreenFx_StartFade(0xFF000000, 0xFF000000, 1, 0);
         }
     } else {
@@ -241,7 +235,7 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
     if (!FieldTrap_IsZoneOn()) {
         int bg = BgField_Get();
         if (bg)
-            BgField_DeleteGroundEffect(bg);
+            BgField_DeleteGroundEffect((BgField *)bg);
     }
 }
 }

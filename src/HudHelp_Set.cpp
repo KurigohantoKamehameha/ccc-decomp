@@ -1,6 +1,7 @@
 #include "game/hud_help.h"
+#include "game/hud_help_funcs.h"
 
-extern "C" void HudHelp_Set(HudHelp *help, int kind, int side, int text)
+void HudHelp_Set(HudHelp *help, int kind, int side, int text)
 {
     help->frame = 0;
     help->side = side;

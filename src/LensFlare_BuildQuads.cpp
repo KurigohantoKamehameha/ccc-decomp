@@ -1,5 +1,8 @@
 #include "game/gfx_vertex.h"
 #include "game/vec.h"
+#include "game/key_anim_funcs.h"
+#include "game/lens_flare_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 struct Sub10 {
@@ -33,9 +36,6 @@ struct Global4EF {
     float rotation;
 };
 extern struct Global4EF g_EffectWorkBuffer;
-void *KeyAnim_GetKey(void *, int, int);
-void Vfpu_Mat4Identity(struct Mat4 *);
-void sceVfpuMatrix4RotZ(struct Mat4 *, struct Mat4 *, float);
 void sceKernelDcacheWritebackRange(void *, int);
 
 void LensFlare_BuildQuads(Quad *a0, unsigned int *a1, int a2, Vec3 *a3, Obj4EF *t0)
@@ -49,8 +49,8 @@ void LensFlare_BuildQuads(Quad *a0, unsigned int *a1, int a2, Vec3 *a3, Obj4EF *
         struct Quad *q = a0;
         struct Vec3 *w = a3;
         do {
-            struct Sub10 *p10 = (struct Sub10 *)KeyAnim_GetKey(t0->colorKeys, 0x10, i);
-            struct Sub20 *p20 = (struct Sub20 *)KeyAnim_GetKey(t0->shapeKeys, 0x20, i);
+            struct Sub10 *p10 = (struct Sub10 *)KeyAnim_GetKey((int)t0->colorKeys, 0x10, i);
+            struct Sub20 *p20 = (struct Sub20 *)KeyAnim_GetKey((int)t0->shapeKeys, 0x20, i);
             float hw = half * p20->w;
             float hh = half * p20->h;
             struct Mat4 m;

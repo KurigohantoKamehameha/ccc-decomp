@@ -2,40 +2,20 @@
 #include "game/event.h"
 #include "game/actor_funcs.h"
 #include "game/save.h"
+#include "game/bg_field_funcs.h"
+#include "game/chara_data_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/chara_pack_funcs.h"
+#include "game/chara_param_funcs.h"
+#include "game/event_funcs.h"
+#include "game/event_res_funcs.h"
+#include "game/field_funcs.h"
+#include "game/var_funcs.h"
 
 extern "C" {
 extern const char D_089BD878[];
-int CharaParam_FindIndex(int);
-int Chara_GetLevel(Actor *);
-void Chara_ReleaseResources(Actor *, unsigned char);
-int CharaData_Find(int);
-void CharaData_Free(int);
-void Var_Set(int, int);
-void CharaPack_ReleaseByCharaId(int);
-void CharaPack_Spawn(int, int, int, int, int, int, unsigned char, void *, int, int, int, int, int, int, unsigned char,
-    unsigned char, unsigned char, unsigned char, unsigned char);
-int EventRes_HasPakId(void *, int);
-int EventRes_GetServantPakIndex(void *, int);
-void EventRes_ReleaseById(void *, int, int);
-void EventRes_ReleasePakById(void *, int);
-void Event_LoadFiles2(void *);
-void Event_LoadFilesById(void *, int);
 }
-extern "C" {
-int BgField_IsCurrentServantName(void);
-void Field_ReleaseMapResources(void);
-void Field_ReleaseSubMapPak(void);
-int BgField_GetId(void);
-void Field_RequestSubMapPak(int, int, int);
-void EventRes_ReleaseServantExPak(void *);
-void CharaPack_ResetBySecondaryId(int);
-void CharaPack_SetPosition(int, Vec3WA *);
-void CharaPack_SetRotation(int, Vec3WA *);
-int EventRes_GetServantPakGroup(void *, int);
-void Event_RequestCharaPak(Event *, int, int, int, int);
-}
-
-extern "C" void Event_ReloadServantEx(Event *o, int kind)
+void Event_ReloadServantEx(Event *o, int kind)
 {
     Actor *a = Actor_FindByName(D_089BD878);
     if (a) {
@@ -57,9 +37,9 @@ extern "C" void Event_ReloadServantEx(Event *o, int kind)
         int x = -1;
         char *w = 0;
         Chara_ReleaseResources(a, 1);
-        int r = CharaData_Find(id);
+        int r = (int)CharaData_Find(id);
         if (r)
-            CharaData_Free(r);
+            CharaData_Free((CharacterData *)r);
         switch (k) {
         case 1:
             w = ((char *)&g_Save.servantParam);
@@ -74,13 +54,13 @@ extern "C" void Event_ReloadServantEx(Event *o, int kind)
         if (f20 & 2) {
             EventRes_ReleaseServantExPak(o->res);
             CharaPack_ResetBySecondaryId(id);
-            CharaPack_Spawn(f18, k, id, x, f24, n2, 1, w, m, 0, kind, n, -1, 0, 0, 0, 0, 0, 1);
+            CharaPack_Spawn(f18, k, id, x, f24, n2, 1, (int)w, m, 0, kind, n, -1, 0, 0, 0, 0, 0, 1);
         } else {
             CharaPack_ReleaseByCharaId(id);
-            CharaPack_Spawn(f18, k, id, x, f24, n2, 1, w, m, 0, kind, n, -1, 0, 0, 0, 0, 0, 0);
+            CharaPack_Spawn(f18, k, id, x, f24, n2, 1, (int)w, m, 0, kind, n, -1, 0, 0, 0, 0, 0, 0);
         }
-        CharaPack_SetPosition(k, &pos);
-        CharaPack_SetRotation(k, &rot);
+        CharaPack_SetPosition(k, (const CharaPackVector *)&pos);
+        CharaPack_SetRotation(k, (const CharaPackVector *)&rot);
         for (int i = 0; i < 60; i++) {
             int id = i + 25;
             if (EventRes_HasPakId(o->res, id)) {

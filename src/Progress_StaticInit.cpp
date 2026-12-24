@@ -1,5 +1,6 @@
-extern "C" {
+#include "game/progress_funcs.h"
 
+extern "C" {
 int __record_needed_destruction(int *, int *);
 extern int g_OptionMenuGlobalDtorNode;
 extern int g_ProgressText;

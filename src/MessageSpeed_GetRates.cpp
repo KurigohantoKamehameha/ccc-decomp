@@ -1,5 +1,6 @@
 extern "C" {
 #include "game/save.h"
+#include "game/message_speed_funcs.h"
 
 void MessageSpeed_GetRates(int *a, int *b)
 {

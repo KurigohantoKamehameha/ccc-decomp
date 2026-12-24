@@ -1,6 +1,7 @@
 #include "game/battle.h"
+#include "game/battle_funcs.h"
 
-extern "C" unsigned char Battle_IsCmdRolling(Battle *battle)
+unsigned char Battle_IsCmdRolling(Battle *battle)
 {
     return battle->cmdRolling;
 }

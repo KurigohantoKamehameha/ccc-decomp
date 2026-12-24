@@ -1,10 +1,9 @@
 #include "game/model.h"
 #include "game/model_data.h"
+#include "game/libc_funcs.h"
+#include "game/model_funcs.h"
 
 extern "C" {
-int Model_SetPartVisibleByName(struct Model *, const char *, int);
-int strcmp(const char *, const char *);
-
 void Model_ShowMesh(Model *m, const char *name, unsigned char show)
 {
     struct ModelMesh *s = 0;

@@ -1,5 +1,10 @@
 #include "game/script.h"
 #include "game/save.h"
+#include "game/se_voice_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/script_funcs.h"
+#include "game/script_op_funcs.h"
+#include "game/save_funcs.h"
 
 extern "C" {
 typedef struct Ch
@@ -16,29 +21,11 @@ typedef struct Snd
 } Snd;
 
 extern Snd *g_Sound;
-int Sound_PlayVoice(Snd *, int, int, unsigned char, int, int);
-int Sound_PlaySe(Snd *, int, int, int, unsigned char, int, int, int);
-int Sound_PlaySeIndex(Snd *, int, unsigned char, int, int, int);
-int Sound_LoadBank(Snd *, int);
-int Sound_FreeBank(Snd *, int);
-void Sound_ApplyStreamVolume(Snd *, int, int);
-void Sound_StopVoice(Snd *, int, int);
-int Sound_IsStreamPlaying(Snd *, int);
-void Sound_ReleaseSe(Snd *, int, int);
-int SeVoice_IsPlaying(int);
-void Sound_SilenceStreams(Snd *);
-int Sound_ReleaseAllBanks(Snd *);
-void Sound_SetStreamVolume(Snd *, int, int, int);
-int Sound_GetAt3State(int);
-void Sound_StopStream(Snd *);
-void Sound_QueueSe(Snd *, int, int, unsigned char, int, int, int);
-void Sound_FadeSeVolume(Snd *, int, int, int);
-int Save_SelectByPlayer(int);
 int Pak_PendingCount(void);
 
 inline void PlayVoice(Snd *g, int id, int ch, unsigned char z, int x, int y)
 {
-    Sound_PlayVoice(g, id, ch, z, x, y);
+    Sound_PlayVoice((SoundView *)g, id, ch, z, x, y);
 }
 
 int *ScriptOp_Sound(Script *s)
@@ -59,7 +46,7 @@ int *ScriptOp_Sound(Script *s)
             PlayVoice(g_Sound, *b, ch, 0, *c, *d);
         } else {
             int v = *d;
-            Sound_ApplyStreamVolume(g_Sound, *b, v);
+            Sound_ApplyStreamVolume((Sound *)g_Sound, *b, v);
         }
         break;
     }
@@ -68,14 +55,14 @@ int *ScriptOp_Sound(Script *s)
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         x = *a;
         y = *b;
-        Sound_StopVoice(g_Sound, x, y);
+        Sound_StopVoice((Sound *)g_Sound, x, y);
         break;
     }
     case 4: {
         int x;
         int *pc = Script_ReadOpOperand(s, s->pc, &a);
         x = *a;
-        if (Sound_IsStreamPlaying(g_Sound, x) == 1)
+        if (Sound_IsStreamPlaying((Sound *)g_Sound, x) == 1)
             return 0;
         s->pc = pc;
         break;
@@ -84,7 +71,7 @@ int *ScriptOp_Sound(Script *s)
         int x;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         x = *a;
-        r = Sound_IsStreamPlaying(g_Sound, x);
+        r = Sound_IsStreamPlaying((Sound *)g_Sound, x);
         s->res = r;
         s->res2 = r;
         break;
@@ -98,7 +85,7 @@ int *ScriptOp_Sound(Script *s)
         z = *c;
         {
             unsigned char q = 0;
-            Sound_PlayVoice(g_Sound, x, 1, q, y, z);
+            Sound_PlayVoice((SoundView *)g_Sound, x, 1, q, y, z);
         }
         break;
     }
@@ -111,7 +98,7 @@ int *ScriptOp_Sound(Script *s)
         z = *c;
         {
             unsigned char q = 0;
-            Sound_PlayVoice(g_Sound, x, 0, q, y, z);
+            Sound_PlayVoice((SoundView *)g_Sound, x, 0, q, y, z);
         }
         break;
     }
@@ -119,7 +106,7 @@ int *ScriptOp_Sound(Script *s)
         int x;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         x = *a;
-        r = Sound_LoadBank(g_Sound, x);
+        r = Sound_LoadBank((Sound *)g_Sound, x);
         s->res = r;
         s->res2 = r;
         break;
@@ -128,7 +115,7 @@ int *ScriptOp_Sound(Script *s)
         int x;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         x = *a;
-        r = Sound_FreeBank(g_Sound, x);
+        r = Sound_FreeBank((Sound *)g_Sound, x);
         s->res = r;
         s->res2 = r;
         break;
@@ -140,7 +127,7 @@ int *ScriptOp_Sound(Script *s)
         y = *b;
         {
             unsigned char q = 0;
-            r = Sound_PlaySe(g_Sound, x, 0, y, q, 0, 0x7F, 0x40);
+            r = Sound_PlaySe((Sound *)g_Sound, x, 0, y, q, 0, 0x7F, 0x40);
         }
         s->res = r;
         s->res2 = r;
@@ -150,7 +137,7 @@ int *ScriptOp_Sound(Script *s)
         int x;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         x = *a;
-        Sound_ReleaseSe(g_Sound, x, 0);
+        Sound_ReleaseSe((int)g_Sound, x, 0);
         break;
     }
     case 24: {
@@ -161,7 +148,7 @@ int *ScriptOp_Sound(Script *s)
         w = *s->pc;
         {
             unsigned char q = 0;
-            r = Sound_PlaySe(g_Sound, x, 0, y, q, w, 0x7F, 0x40);
+            r = Sound_PlaySe((Sound *)g_Sound, x, 0, y, q, w, 0x7F, 0x40);
         }
         s->res = r;
         s->res2 = r;
@@ -173,7 +160,7 @@ int *ScriptOp_Sound(Script *s)
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         x = *a;
         y = *b;
-        Sound_ReleaseSe(g_Sound, x, y);
+        Sound_ReleaseSe((int)g_Sound, x, y);
         break;
     }
     case 26: {
@@ -191,7 +178,7 @@ int *ScriptOp_Sound(Script *s)
         x = *a;
         {
             unsigned char q = 0;
-            r = Sound_PlaySeIndex(g_Sound, x, q, 0, 0x7F, 0x40);
+            r = Sound_PlaySeIndex((Sound *)g_Sound, x, q, 0, 0x7F, 0x40);
         }
         s->res = r;
         s->res2 = r;
@@ -199,11 +186,11 @@ int *ScriptOp_Sound(Script *s)
     }
     case 30:
         if (g_Sound)
-            Sound_SilenceStreams(g_Sound);
+            Sound_SilenceStreams((Sound *)g_Sound);
         s->pc += 1;
         break;
     case 31:
-        Sound_ReleaseAllBanks(g_Sound);
+        Sound_ReleaseAllBanks((Sound *)g_Sound);
         s->pc += 1;
         break;
     case 32: {
@@ -211,7 +198,7 @@ int *ScriptOp_Sound(Script *s)
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         x = *a;
         y = *b;
-        Sound_ApplyStreamVolume(g_Sound, x, y);
+        Sound_ApplyStreamVolume((Sound *)g_Sound, x, y);
         break;
     }
     case 33: {
@@ -221,7 +208,7 @@ int *ScriptOp_Sound(Script *s)
         x = *a;
         y = *b;
         z = *c;
-        Sound_SetStreamVolume(g_Sound, x, y, z);
+        Sound_SetStreamVolume((int)g_Sound, x, y, z);
         break;
     }
     case 34: {
@@ -231,7 +218,7 @@ int *ScriptOp_Sound(Script *s)
         y = *b;
         {
             unsigned char q = 0;
-            r = Sound_PlaySeIndex(g_Sound, x, q, y, 0x7F, 0x40);
+            r = Sound_PlaySeIndex((Sound *)g_Sound, x, q, y, 0x7F, 0x40);
         }
         s->res = r;
         s->res2 = r;
@@ -248,7 +235,7 @@ int *ScriptOp_Sound(Script *s)
                 id = Save_SelectByPlayer(v);
                 {
                     unsigned char q = 0;
-                    Sound_PlayVoice(g_Sound, id, 1, q, 0, 0x7F);
+                    Sound_PlayVoice((SoundView *)g_Sound, id, 1, q, 0, 0x7F);
                 }
             }
         }
@@ -262,7 +249,7 @@ int *ScriptOp_Sound(Script *s)
         break;
     }
     case 37:
-        Sound_StopStream(g_Sound);
+        Sound_StopStream((Sound *)g_Sound);
         s->pc += 1;
         break;
     case 38: {
@@ -272,7 +259,7 @@ int *ScriptOp_Sound(Script *s)
         y = *b;
         {
             unsigned char q = 0;
-            Sound_QueueSe(g_Sound, x, y, q, 0, 0x7F, 0x40);
+            Sound_QueueSe((Sound *)g_Sound, x, y, q, 0, 0x7F, 0x40);
         }
         break;
     }
@@ -284,7 +271,7 @@ int *ScriptOp_Sound(Script *s)
         x = *a;
         y = *b;
         z = *e;
-        Sound_FadeSeVolume(g_Sound, x, y, z);
+        Sound_FadeSeVolume((Sound *)g_Sound, (void *)x, y, z);
         break;
     }
     case 40: {
@@ -299,14 +286,14 @@ int *ScriptOp_Sound(Script *s)
         y = *g;
         {
             unsigned char q = 0;
-            r = Sound_PlaySeIndex(g_Sound, x, q, z, y, 0x40);
+            r = Sound_PlaySeIndex((Sound *)g_Sound, x, q, z, y, 0x40);
         }
         s->res = r;
         s->res2 = r;
         break;
     }
     case 41:
-        Sound_StopStream(g_Sound);
+        Sound_StopStream((Sound *)g_Sound);
         s->pc += 1;
         break;
     }

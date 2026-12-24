@@ -1,5 +1,9 @@
 #include "game/unit_events.h"
-struct BattleUnitView;
+#include "game/atk_data_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/param_funcs.h"
 
 struct Group {
     unsigned int flags[3];
@@ -9,7 +13,6 @@ struct Tab {
     char p[0x5C];
     int r[7];
 };
-struct BattleUnitView;
 
 struct Res {
     int dmg, action;
@@ -69,17 +72,7 @@ struct BattleUnitView : BattleUnit {
 };
 
 extern "C" {
-void Flag_Split(unsigned, int *, int *);
-int BattleUnit_FindNextHit(BattleUnitView *, PendingEntry *);
-int AtkData_Get00(int);
-float BattleUnit_GetCritMod(BattleUnitView *);
-float BattleUnit_GetAttackMod(BattleUnitView *, int);
-float BattleUnit_GetDefenseMod(BattleUnitView *);
-int BattleUnit_GetDamageCut(BattleUnitView *);
-int Chara_GetMaxHp(void *);
-int Chara_GetHp(void *);
 void Damage_CalcPhysical(void *, void *, Info *);
-int Param_AddPercent(int, int, int, bool);
 }
 
 inline bool HasAt(Group *g, int i, int j)
@@ -120,7 +113,7 @@ inline int Mul(int a, int b, int c, bool d)
     return Param_AddPercent(a, b, c, d);
 }
 
-extern "C" void BattleUnit_PrepareHit(BattleUnitView *unit, int unused, unsigned char flag, int slot, int kind)
+void BattleUnit_PrepareHit(BattleUnitView *unit, int unused, unsigned char flag, int slot, int kind)
 {
     PendingEntry e;
     Res r;
@@ -139,10 +132,10 @@ extern "C" void BattleUnit_PrepareHit(BattleUnitView *unit, int unused, unsigned
     info.reduction = flag != 0;
     if (AnyAt(((Group *)foe->effects), 0x18))
         info.crit = true;
-    info.critMod = BattleUnit_GetCritMod(unit);
+    info.critMod = BattleUnit_GetCritMod((Actor *)unit);
     info.attackMod = BattleUnit_GetAttackMod(unit, slot);
     info.defenseMod = BattleUnit_GetDefenseMod(foe);
-    info.damageCut = BattleUnit_GetDamageCut(foe);
+    info.damageCut = BattleUnit_GetDamageCut((Actor *)foe);
     if (unit->F18() == 0x6F) {
         int m = Chara_GetMaxHp(unit->actor);
         int lost = m - Chara_GetHp(unit->actor);

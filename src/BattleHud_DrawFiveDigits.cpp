@@ -1,8 +1,8 @@
 #include "game/battle_digits.h"
+#include "game/battle_hud_funcs.h"
+#include "game/digits_funcs.h"
 
 extern "C" {
-void Digits_Split5(int, int *);
-
 void BattleHud_DrawFiveDigits(int value, int origin, int y, unsigned int color, bool prefix)
 {
     value = ClampDisplayValue(value, 0, 99999);

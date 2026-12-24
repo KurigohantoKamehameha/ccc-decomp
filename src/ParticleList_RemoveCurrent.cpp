@@ -1,4 +1,6 @@
 #include "game/particle.h"
+#include "game/particle_list_funcs.h"
+#include "game/particle_pool_funcs.h"
 
 struct ParticleView : Particle {
     short Get() { return next; }
@@ -7,7 +9,6 @@ struct ParticleView : Particle {
 };
 
 extern "C" {
-
 struct S {
     short current;
     short previous;
@@ -17,10 +18,6 @@ struct S {
     unsigned short count;
 };
 
-void ParticleList_RemoveCurrentStub(int);
-ParticleView *ParticlePool_Get(int);
-void ParticlePool_Free(int);
-
 void ParticleList_RemoveCurrent(S *s)
 {
     if (s == 0)
@@ -29,14 +26,14 @@ void ParticleList_RemoveCurrent(S *s)
     if (s->previous == s->next)
         s->next = s->current;
     if (s->current >= 0) {
-        ParticleView *a = ParticlePool_Get(s->current);
-        ParticleView *b = ParticlePool_Get(s->previous);
+        ParticleView *a = (ParticleView *)ParticlePool_Get(s->current);
+        ParticleView *b = (ParticleView *)ParticlePool_Get(s->previous);
         a->Set(b->Get());
         s->nextIndex = b->next;
         ParticlePool_Free(s->previous);
         s->previous = s->current;
     } else {
-        ParticleView *b = ParticlePool_Get(s->previous);
+        ParticleView *b = (ParticleView *)ParticlePool_Get(s->previous);
         s->first = s->nextIndex = b->next;
         ParticlePool_Free(s->previous);
         s->previous = -1;

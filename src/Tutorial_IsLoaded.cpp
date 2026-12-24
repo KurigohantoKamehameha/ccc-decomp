@@ -1,10 +1,11 @@
-extern "C" int g_Tutorial;
-extern "C" int Tutorial_IsReady(int);
+#include "game/tutorial_funcs.h"
 
-extern "C" int Tutorial_IsLoaded(void)
+extern "C" int g_Tutorial;
+
+int Tutorial_IsLoaded(void)
 {
     if (g_Tutorial != 0) {
-        int result = Tutorial_IsReady(g_Tutorial);
+        int result = Tutorial_IsReady((Tutorial *)g_Tutorial);
         return (result & 0xFF);
     }
     return 1;

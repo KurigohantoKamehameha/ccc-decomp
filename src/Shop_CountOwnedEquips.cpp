@@ -1,4 +1,6 @@
-struct Shop;
+#include "game/equip_funcs.h"
+#include "game/shop_funcs.h"
+
 extern "C" {
 struct R {
     int a, b, c, d;
@@ -11,8 +13,6 @@ struct G {
     int n;
 };
 extern struct G g_ShopFiles;
-int Shop_IsEntryAvailable(int, int);
-void *Equip_Find(int, int);
 
 int Shop_CountOwnedEquips(Shop *shop)
 {
@@ -21,7 +21,7 @@ int Shop_CountOwnedEquips(Shop *shop)
     int i;
     int c = 0;
     for (i = 0; i < n; i++) {
-        if (Shop_IsEntryAvailable((int)shop, i) && Equip_Find(list[i].a, list[i].b))
+        if (Shop_IsEntryAvailable(shop, i) && Equip_Find(list[i].a, list[i].b))
             c++;
     }
     return c;

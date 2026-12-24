@@ -1,4 +1,5 @@
-struct MethodPtr;
+#include "game/day_end_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

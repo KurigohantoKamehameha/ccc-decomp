@@ -3,26 +3,21 @@ extern "C" {
 #include "game/actor_funcs.h"
 #include "game/dungeon_menu.h"
 #include "game/actor_actions.h"
+#include "game/dungeon_menu_funcs.h"
+#include "game/field_funcs.h"
+#include "game/inventory_funcs.h"
+#include "game/item_funcs.h"
+#include "game/motion_set_funcs.h"
+#include "game/pad_funcs.h"
+#include "game/scroll_bar_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/var_funcs.h"
 
 struct Item {
     int a, b;
 };
 
 extern void *g_Sound;
-void Sound_PlaySeIndex(void *, int, bool, int, int, int);
-bool Pad_IsFastRepeat(Pad *, int);
-int DungeonMenu_CanUseItem(DungeonMenu *);
-void ScrollBar_ToEnd(void *);
-void ScrollBar_ScrollUp(void *, int);
-void ScrollBar_ToTop(void *);
-void ScrollBar_ScrollDown(void *, int);
-void DungeonMenu_ScrollList(DungeonMenu *, int);
-Item *Item_GetOwnedInCategory(int, int, int *);
-float MotionSet_GetLength(void *, int, int);
-int Field_GetFlags(void);
-void Inventory_Add(int, int, int);
-void Var_CountItemUse(int);
-void DungeonMenu_Close(DungeonMenu *);
 
 inline bool Hit(int i)
 {
@@ -36,21 +31,21 @@ inline bool Held(int i)
 
 inline void Play(int id, bool ch)
 {
-    Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, 0x7F, 0x40);
 }
 
 inline void Blink(DungeonMenu *s, int dir)
 {
     if (dir < 0) {
         if (s->itemRow == s->itemCount - 1)
-            ScrollBar_ToEnd(s->scrollBar);
+            ScrollBar_ToEnd((ScrollBar *)s->scrollBar);
         else
-            ScrollBar_ScrollUp(s->scrollBar, 1);
+            ScrollBar_ScrollUp((ScrollBar *)s->scrollBar, 1);
     } else {
         if (s->itemRow == 0)
-            ScrollBar_ToTop(s->scrollBar);
+            ScrollBar_ToTop((ScrollBar *)s->scrollBar);
         else
-            ScrollBar_ScrollDown(s->scrollBar, 1);
+            ScrollBar_ScrollDown((ScrollBar *)s->scrollBar, 1);
     }
 }
 
@@ -70,7 +65,7 @@ void DungeonMenu_UpdateItemList(DungeonMenu *dungeonMenu)
                     Play(3, false);
                     dungeonMenu->listStep = 30;
                 }
-            } else if (Pad_IsFastRepeat(&g_Pad, 2)) {
+            } else if (Pad_IsFastRepeat((PadRepeat *)&g_Pad, 2)) {
                 int fl = dungeonMenu->scrollFlags;
                 dungeonMenu->itemRow--;
                 int nf = 1 | fl;
@@ -93,7 +88,7 @@ void DungeonMenu_UpdateItemList(DungeonMenu *dungeonMenu)
                 }
                 dungeonMenu->scrollFlags = nf;
                 dir = -1;
-            } else if (Pad_IsFastRepeat(&g_Pad, 4)) {
+            } else if (Pad_IsFastRepeat((PadRepeat *)&g_Pad, 4)) {
                 dungeonMenu->itemRow++;
                 bool ov = dungeonMenu->itemRow >= dungeonMenu->itemCount;
                 int nf = dungeonMenu->scrollFlags | 1;
@@ -131,7 +126,7 @@ void DungeonMenu_UpdateItemList(DungeonMenu *dungeonMenu)
         break;
     case 31:
         if (*((int *)dungeonMenu->mob) & 2) {
-            Item *item = Item_GetOwnedInCategory(dungeonMenu->itemRow, 1, 0);
+            Item *item = (Item *)Item_GetOwnedInCategory(dungeonMenu->itemRow, 1, 0);
             int ok = 1;
             if (item) {
                 Actor *a = Actor_FindByKind(0);

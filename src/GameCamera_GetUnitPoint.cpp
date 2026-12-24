@@ -4,6 +4,12 @@
 #include "game/game_camera.h"
 #include "game/battle_camera.h"
 #include "game/vec_ops.h"
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/game_camera_funcs.h"
+#include "game/model_funcs.h"
+#include "game/vec3_funcs.h"
 
 struct BattleUnitView : BattleUnit {
     void Put(Vec3A *r) const
@@ -27,10 +33,6 @@ struct UnitList {
     BattleUnit *Get(int i) { return Pick((BattleUnitView **)list, i); }
 };
 
-extern "C" {
-void BattleUnit_GetForward(BattleUnitView *, Vec3A *);
-}
-
 struct IMat {
     int m[16];
 };
@@ -47,10 +49,6 @@ union Mat {
 
 extern "C" {
 extern IMat g_IdentityMatrix;
-int Chara_GetKind(Actor *);
-void Model_GetWorldMatrixById(Model *, int, Mat *);
-void Battle_GetAxis(Battle *, Vec3A *, Vec3A *);
-void Vec3_RotateY(Vec3A *, const Vec3A *, float);
 }
 
 inline void SetV(Vec3A &o, Vec3A &t, float x, float y, float z)
@@ -61,7 +59,7 @@ inline void SetV(Vec3A &o, Vec3A &t, float x, float y, float z)
     o = t;
 }
 
-extern "C" void GameCamera_GetUnitPoint(GameCamera *camera, int who, int kind, Vec3A *out, float x, float y, float z)
+void GameCamera_GetUnitPoint(GameCamera *camera, int who, int kind, Vec3A *out, float x, float y, float z)
 {
     Battle *mb = Battle_Get();
     if (!mb)
@@ -73,7 +71,7 @@ extern "C" void GameCamera_GetUnitPoint(GameCamera *camera, int who, int kind, V
     Mat m;
     Vec3A t, s;
     Vec3A bside;
-    BattleUnit_GetForward(a, &dir);
+    BattleUnit_GetForward(a, (Vec3 *)&dir);
     Normalize(n, dir);
     m.i = g_IdentityMatrix;
     Vec3A *pn = &n;
@@ -105,7 +103,7 @@ extern "C" void GameCamera_GetUnitPoint(GameCamera *camera, int who, int kind, V
     case 3: {
         pt = &t;
         {
-            Battle_GetAxis(mb, pt, out);
+            Battle_GetAxis(mb, (Pos3W *)pt, (Pos3W *)out);
             n = t;
         }
     } break;
@@ -156,7 +154,7 @@ extern "C" void GameCamera_GetUnitPoint(GameCamera *camera, int who, int kind, V
     if (x == 0.0f && y == 0.0f && z == 0.0f)
         return;
     Vec3A *pb = &bside;
-    Vec3_RotateY(pb, pn, -1.5707964f);
+    Vec3_RotateY((Vec3 *)pb, (Vec3 *)pn, -1.5707964f);
     Scale(s, *pb, x);
     Vec3A *ps = &s;
     *out += *ps;

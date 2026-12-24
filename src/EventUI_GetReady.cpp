@@ -1,5 +1,6 @@
-extern "C" {
+#include "game/event_ui_funcs.h"
 
+extern "C" {
 int EventUI_GetReady(int arg0)
 {
     int new_var;

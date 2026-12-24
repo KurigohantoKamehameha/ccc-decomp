@@ -1,7 +1,7 @@
-struct CharacterData;
-extern "C" void Model_Unload(int);
+#include "game/chara_data_funcs.h"
+#include "game/model_funcs.h"
 
-extern "C" void CharaData_ReleaseModel(CharacterData *characterData, int a)
+void CharaData_ReleaseModel(CharacterData *characterData, int a)
 {
-    Model_Unload(a);
+    Model_Unload((Model *)a);
 }

@@ -1,37 +1,37 @@
 #include "game/actor_funcs.h"
+#include "game/actor_callback_funcs.h"
+#include "game/chara_anim_paks_funcs.h"
+#include "game/chara_rotation_list_funcs.h"
+#include "game/effect_funcs.h"
+#include "game/look_at_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/model_funcs.h"
+#include "game/palette_anim_funcs.h"
+#include "game/script_funcs.h"
 
 extern "C" {
 extern int Actor_vtable;
 
-void Effect_Delete(int);
-void PaletteAnim_Dtor(PaletteAnim *);
 void __vec_delete(void *, int, int, void (*)(PaletteAnim *), int, int);
-void CharaAnimPaks_Dtor(CharaAnimPaks *, int);
-void ActorCallback_Dtor(ActorCallback *, int);
-void LookAt_Dtor(ActorMotion *, int);
-void CharaRotationList_Dtor(void *, int);
-void Model_Dtor(Model *, int);
-void Script_Dtor(Script *, int);
-void Mem_Free(void *);
 
 void Actor_Dtor(Actor *actor, unsigned int mode)
 {
     if (actor) {
         actor->vtable = &Actor_vtable;
         if (actor->fx) {
-            Effect_Delete(actor->fx);
+            Effect_Delete((Effect *)actor->fx);
             actor->fx = 0;
         }
         Actor_FreePartFades(actor);
-        __vec_delete(actor->paletteAnims, 4, sizeof(PaletteAnim), PaletteAnim_Dtor, 0, 0);
+        __vec_delete(actor->paletteAnims, 4, sizeof(PaletteAnim), (void (*)(PaletteAnim *))PaletteAnim_Dtor, 0, 0);
         CharaAnimPaks_Dtor(&actor->animPaks, 2);
         ActorCallback_Dtor(&actor->materialAnimCallback, 2);
         LookAt_Dtor(&actor->motion, 2);
-        CharaRotationList_Dtor(&actor->rotations, 2);
+        CharaRotationList_Dtor((CharaRotationList *)&actor->rotations, 2);
         Model_Dtor(&actor->model, 2);
         if (&actor->script2)
-            Script_Dtor(&actor->script2, 2);
-        Script_Dtor(&actor->script, 2);
+            Script_Dtor((int)&actor->script2, 2);
+        Script_Dtor((int)&actor->script, 2);
         if (mode & 1)
             Mem_Free(actor);
     }

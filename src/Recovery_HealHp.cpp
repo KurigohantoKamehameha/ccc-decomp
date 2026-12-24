@@ -1,9 +1,8 @@
-struct Actor;
-extern "C" {
-extern int Chara_GetLevel(void *);
-extern int Random_Range(unsigned char, int, int);
-extern void Chara_AddHp(void *, int);
+#include "game/chara_funcs.h"
+#include "game/random_funcs.h"
+#include "game/recovery_funcs.h"
 
+extern "C" {
 int Recovery_HealHp(Actor *source, Actor *target, int amount, unsigned char kind)
 {
     int base = Chara_GetLevel(source);

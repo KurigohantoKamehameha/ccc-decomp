@@ -1,4 +1,6 @@
-#include "game/funcs.h"
+#include "game/battle_mem_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/volatile_mem_funcs.h"
 
 extern "C" {
 typedef struct Cache
@@ -13,15 +15,12 @@ extern Cache g_BattleMem;
 extern void *g_BattleMemBase;
 extern int g_BattleMemSize;
 
-extern int VolatileMem_IsLocked(void);
-extern int VolatileMem_Lock(void **data, int *size);
-
 int BattleMem_Lock(void)
 {
     if (VolatileMem_IsLocked()) {
         return 1;
     }
-    if (!VolatileMem_Lock(&g_BattleMemBase, &g_BattleMemSize)) {
+    if (!VolatileMem_Lock((unsigned int *)&g_BattleMemBase, (unsigned int *)&g_BattleMemSize)) {
     failure:
         return 0;
     }

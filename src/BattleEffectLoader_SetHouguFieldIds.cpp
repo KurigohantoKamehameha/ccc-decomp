@@ -1,3 +1,5 @@
+#include "game/battle_effect_loader_funcs.h"
+
 extern "C" {
 void BattleEffectLoader_SetHouguFieldIds(int param_1, unsigned int *param_2, unsigned int param_3, int arg3)
 {

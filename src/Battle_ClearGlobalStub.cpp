@@ -1,3 +1,5 @@
-extern "C" void Battle_ClearGlobalStub(void)
+#include "game/battle_funcs.h"
+
+void Battle_ClearGlobalStub(void)
 {
 }

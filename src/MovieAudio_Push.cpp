@@ -1,3 +1,5 @@
+#include "game/movie_audio_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

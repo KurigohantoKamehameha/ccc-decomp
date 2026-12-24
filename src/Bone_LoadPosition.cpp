@@ -1,7 +1,7 @@
-extern "C" int Bone_GetPosition(int, int, int, int);
+#include "game/bone_funcs.h"
 
-extern "C" int Bone_LoadPosition(int p0, int p1, int p2)
+int Bone_LoadPosition(int p0, int p1, int p2)
 {
-    Bone_GetPosition(p1, p0, p2, p0);
+    Bone_GetPosition((unsigned int *)p1, p0, p2, p0);
     return 0x1;
 }

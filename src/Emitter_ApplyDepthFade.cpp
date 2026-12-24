@@ -1,4 +1,5 @@
 #include "game/emitter.h"
+#include "game/emitter_funcs.h"
 
 extern "C" {
 void Emitter_ApplyDepthFade(Emitter *o, float t, unsigned char *a)

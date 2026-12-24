@@ -1,28 +1,16 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/script.h"
 #include "game/render_task.h"
 #include "game/text_scroll.h"
+#include "game/dialog_box_funcs.h"
+#include "game/message_speed_funcs.h"
+#include "game/render_task_funcs.h"
+#include "game/screen_filter_funcs.h"
+#include "game/script_funcs.h"
+#include "game/script_op_funcs.h"
+#include "game/text_funcs.h"
+#include "game/text_task_funcs.h"
 
 extern "C" {
-int Script_VarIndex(Script *s, int a);
-int TextTask_GetPos(RenderTask *r);
-void TextTask_SetFadeSpan(RenderTask *r, int a);
-void TextTask_SetCharDelay(RenderTask *r, int a);
-void TextTask_SetPos(RenderTask *r, int a);
-void TextTask_SetWrap(RenderTask *r, int a);
-void TextTask_SetAlign(RenderTask *r, int a);
-void ScriptOp_Motion59Stub(char *a, char *b);
-int ScriptOp_Motion60Stub(char *p);
-void ScriptOp_Motion61Stub(Script *s, RenderTask *r, int a, int b, int c);
-void ScriptOp_Motion62Stub(Script *s, char *t, int a, int b);
-int RenderTask_GetMobId(RenderTask *r);
-void DialogBox_DrawFullScreenArrow(Script *s, RenderTask *r, float *x, float *y);
-void TextTask_SetSize(RenderTask *r, int a, int b);
-void ScreenFilter_Set(char *p);
-void ScriptOp_Motion67Stub(Script *s, RenderTask *r);
-void DialogBox_SetOutline(int a);
-
 int *ScriptOp_Motion(Script *s)
 {
     int x;
@@ -158,7 +146,7 @@ int *ScriptOp_Motion(Script *s)
         f = (TextScroll *)(((RenderTask *)s->owner->tasks)[i].param);
         n = 0;
         f->position = 0;
-        Text_Parse((char *)(((RenderTask *)s->owner->tasks)[i].data), f->width, f->height, f->wrap, -1, 0, (int)&n, 0, 0, 0, 10);
+        Text_Parse((char *)(((RenderTask *)s->owner->tasks)[i].data), f->width, f->height, f->wrap, -1, 0, &n, 0, 0, 0, 10);
         s->res = n;
         s->res2 = n;
         s->pc += 4;
@@ -211,7 +199,7 @@ int *ScriptOp_Motion(Script *s)
         f = (TextScroll *)(((RenderTask *)s->owner->tasks)[i].param);
         n = 0;
         f->position = 0;
-        Text_Parse((char *)(((RenderTask *)s->owner->tasks)[i].data), f->width, f->height, f->wrap, -1, 0, (int)&n, 0, 0, 0, 10);
+        Text_Parse((char *)(((RenderTask *)s->owner->tasks)[i].data), f->width, f->height, f->wrap, -1, 0, &n, 0, 0, 0, 10);
         s->res = n;
         s->res2 = n;
         s->pc += 3;
@@ -223,7 +211,7 @@ int *ScriptOp_Motion(Script *s)
         n = 0;
         {
             int off = s->pc[1];
-            Text_Parse(s->base + off, 14, 14, x, -1, 0, (int)&n, 0, 0, 0, 10);
+            Text_Parse(s->base + off, 14, 14, x, -1, 0, &n, 0, 0, 0, 10);
         }
         s->res = n;
         s->res2 = n;
@@ -282,7 +270,7 @@ int *ScriptOp_Motion(Script *s)
         float fx, fy;
         x = Script_VarIndex(s, s->pc[2]);
         y = Script_VarIndex(s, s->pc[3]);
-        DialogBox_DrawFullScreenArrow(s, &((RenderTask *)s->owner->tasks)[i], &fx, &fy);
+        DialogBox_DrawFullScreenArrow(s, (Item *)(&((RenderTask *)s->owner->tasks)[i]), &fx, &fy);
         s->owner->vars[x] = (int)fx;
         s->owner->vars[y] = (int)fy;
         s->pc += 4;
@@ -298,7 +286,7 @@ int *ScriptOp_Motion(Script *s)
     }
     case 66: {
         int off = s->pc[1];
-        ScreenFilter_Set(s->base + off);
+        ScreenFilter_Set((int)(s->base + off));
     }
         s->pc += 2;
         break;

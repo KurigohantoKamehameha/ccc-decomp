@@ -1,10 +1,11 @@
 #include "game/funcs.h"
 #include "game/layout.h"
+#include "game/choice_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 extern int Choice_vtable;
 unsigned int Layout_Ctor(Layout *param_1);
-unsigned int *memset(unsigned int *param_1, unsigned char param_2, unsigned int param_3);
 
 int Choice_Ctor(int param_1)
 {

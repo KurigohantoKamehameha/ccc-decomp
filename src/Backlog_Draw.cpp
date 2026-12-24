@@ -4,6 +4,12 @@
 #include "game/mob_layout.h"
 #include "game/scroll_bar.h"
 #include "game/backlog.h"
+#include "game/text_buf_funcs.h"
+#include "game/field_funcs.h"
+#include "game/gfx_cmd_funcs.h"
+#include "game/scroll_bar_funcs.h"
+#include "game/mob_funcs.h"
+#include "game/backlog_funcs.h"
 
 typedef struct Res {
     int f0;
@@ -11,20 +17,13 @@ typedef struct Res {
 } Res;
 
 extern "C" {
-int Field_HasFlag(int);
-void Mob_Draw(MobLayout *, int, float, float);
-int GfxCmd_PushScissor(Rect *, int, int, float, float);
 int Text_Parse(const char *, int, int, int, int, int *, int *, int, int, int *, int);
-char *TextBuf_Reserve(int);
 void Text_Expand(const char *, char *, int);
 void Text_DrawFormatted(float, float, float, float, int, int, int, int, int, int, const char *, int, unsigned int, int,
     int, int, int, int, int);
-void ScrollBar_SetLayer(ScrollBar *, int);
-void ScrollBar_SetPriority(ScrollBar *, int);
-void ScrollBar_Draw(ScrollBar *);
 }
 
-extern "C" void Backlog_Draw(Backlog *o)
+void Backlog_Draw(Backlog *o)
 {
     int lines = 0;
     int length;
@@ -44,7 +43,7 @@ extern "C" void Backlog_Draw(Backlog *o)
                 int zero = 0;
                 ((MobPart *)((Res *)o->mob)->lay->parts)->priority = zero;
             }
-            Mob_Draw(((Res *)o->mob)->lay, 0, 0.0f, 0.0f);
+            Mob_Draw((Script *)(((Res *)o->mob)->lay), 0, 0.0f, 0.0f);
             item = ((MobPart *)((Res *)o->mob)->lay->parts) + 3;
             text = ((BacklogBuffer *)o->log)->lines;
             name = text + ((BacklogBuffer *)o->log)->capacity;

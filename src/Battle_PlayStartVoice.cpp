@@ -1,18 +1,16 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
 #include "game/rng.h"
+#include "game/battle_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/chara_sound_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/story_funcs.h"
 extern "C" {
-
 extern void *g_Sound;
 extern int g_BattleStartVoices[1][2];
-int Flag_Get(int);
-int Battle_GetPairVoice(Battle *, int);
-void Sound_PlayVoice(void *, int, bool, bool, void *, int);
-int Chara_GetKind(int);
-int Story_IsEarly(void);
-float Chara_GetHpPercent(int);
 int func_08821E40(int);
-void CharaSound_PlayVoice(int, int, void *, int);
 
 inline BattleUnit *At(BattleUnit **u, int i)
 {
@@ -55,7 +53,7 @@ void Battle_PlayStartVoice(Battle *battle, int who)
         battle->startVoice = k;
         int z = 0;
         int id = g_BattleStartVoices[k][who];
-        Sound_PlayVoice(g_Sound, id, 1, z, 0, 0x7F);
+        Sound_PlayVoice((SoundView *)g_Sound, id, 1, z, 0, 0x7F);
     } else {
         T t;
         BattleUnit *u;
@@ -65,7 +63,7 @@ void Battle_PlayStartVoice(Battle *battle, int who)
                 u = At(battle->units, i);
                 t.kind[i] = u->kind;
                 u = At(battle->units, i);
-                t.type[i] = Chara_GetKind(((int)u->actor));
+                t.type[i] = Chara_GetKind(u->actor);
             } else {
                 t.kind[i] = -1;
                 t.type[i] = -1;
@@ -80,7 +78,7 @@ void Battle_PlayStartVoice(Battle *battle, int who)
             int line = -1;
             if (who == 0) {
                 int q = Story_IsEarly();
-                if (!(Chara_GetHpPercent(((int)us[0]->actor)) < 30.0f)) {
+                if (!(Chara_GetHpPercent(us[0]->actor) < 30.0f)) {
                     tgt = us[0];
                     int kd = t.kind[0];
                     if (kd == 0x26) {

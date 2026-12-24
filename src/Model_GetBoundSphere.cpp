@@ -1,6 +1,7 @@
 #include "game/vec.h"
 #include "game/model.h"
 #include "game/model_data.h"
+#include "game/model_funcs.h"
 
 extern "C" {
 void Model_GetBoundSphere(Model *o, Vec3 *outPos, float *outW)

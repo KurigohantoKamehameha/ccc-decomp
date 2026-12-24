@@ -4,12 +4,10 @@
 #include "game/vec.h"
 #include "game/bg_field.h"
 #include "game/game_flags.h"
-extern "C" {
-void Vfpu_Vec3Sub(Vec3A *, const Vec3WA *, const Vec3WA *);
-float Vfpu_Sqrtf(float);
-float Vfpu_Fabsf(float);
-}
-
+#include "game/bg_field_funcs.h"
+#include "game/design_data_funcs.h"
+#include "game/field_funcs.h"
+#include "game/vfpu_funcs.h"
 inline void Copy(Vec3WA &o, const Vec3A &r)
 {
     o.x = r.x;
@@ -40,12 +38,9 @@ struct Ent {
 
 extern "C" {
 extern GameState g_GameState;
-int Field_HasFlag(int);
-int DesignData_GetPartCount(void *);
-void BgField_ClearPartFades(BgField *);
 }
 
-extern "C" void BgField_UpdatePartFades(BgField *bgField, Vec3WA *pos, float size)
+void BgField_UpdatePartFades(BgField *bgField, Vec3WA *pos, float size)
 {
     Vec3WA d;
     Vec3WA t;
@@ -61,7 +56,7 @@ extern "C" void BgField_UpdatePartFades(BgField *bgField, Vec3WA *pos, float siz
         int x0, x1, z0, z1;
         if (Field_HasFlag(0x80000))
             r = 16;
-        int cnt = DesignData_GetPartCount(((DungeonMap *)bgField->map)->design);
+        int cnt = DesignData_GetPartCount((DesignData *)(((DungeonMap *)bgField->map)->design));
         BgField_ClearPartFades(bgField);
         if (cnt >= 11) {
             x0 = cx - r;
@@ -86,7 +81,7 @@ extern "C" void BgField_UpdatePartFades(BgField *bgField, Vec3WA *pos, float siz
         BlockCell *cells = ((BlockCell *)((DungeonMap *)bgField->map)->cells);
         Ent *ents = ((Ent *)((DungeonMap *)bgField->map)->entries);
         if (cells && ents) {
-            int n = DesignData_GetPartCount(((DungeonMap *)bgField->map)->design);
+            int n = DesignData_GetPartCount((DesignData *)(((DungeonMap *)bgField->map)->design));
             float zero = 0.0f;
             float dist = 15.0f;
             if (Field_HasFlag(0x80000))

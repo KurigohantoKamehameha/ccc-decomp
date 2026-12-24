@@ -1,8 +1,8 @@
 #include "game/actor_funcs.h"
+#include "game/model_funcs.h"
 
 extern "C" {
 extern char s_hiShape[];
-void Model_ShowMesh(Model *, const char *, int);
 
 void Actor_SetHiShape(Actor *actor, int shown)
 {

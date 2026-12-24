@@ -2,6 +2,10 @@
 #include "game/model.h"
 #include "game/tex_ref.h"
 #include "game/model_data.h"
+#include "game/tex_ref_funcs.h"
+#include "game/color_anim_funcs.h"
+#include "game/model_funcs.h"
+#include "game/render_queue_funcs.h"
 
 typedef unsigned long Op;
 
@@ -46,14 +50,8 @@ typedef struct FilterCmd {
 
 extern "C" {
 extern int **g_RenderQueue;
-void RenderQueue_Select(int);
-void ColorAnim_WriteColor(void *, int, unsigned int *, float);
 bool MaterialAnim_GetValue(void *, ModelTexture *, int *, float);
-void TexRef_SetTexture(TexRef *, int);
-void TexRef_QueueImage(TexRef *, int);
-void TexRef_QueueClut(TexRef *);
 bool UvAnimData_GetMatrix(void *, int, Mat44 *, float);
-int Model_EmitMaterial(Model *, int);
 }
 
 template <class T> static inline void Next(T *k)
@@ -161,7 +159,7 @@ int Model_EmitMaterial(Model *o, int idx)
             res = 1;
         } else if (!(((int)mat->flags) & 0x100))
             RenderQueue_Select(0);
-        ColorAnim_WriteColor(o->colorAnim, idx, &col, o->colorTime);
+        ColorAnim_WriteColor((ColorAnim *)o->colorAnim, idx, &col, o->colorTime);
         unsigned char a = col >> 24 & 0xFF;
         col = 0xFF000000 | (col >> 16 & 0xFF) << 16 | (col >> 8 & 0xFF) << 8 | (col & 0xFF);
         PutColor(2, col);
@@ -186,7 +184,7 @@ int Model_EmitMaterial(Model *o, int idx)
         if (o->materialAnim) {
             if (MaterialAnim_GetValue(
                     o->materialAnim, &((ModelData *)o->data)->textures[mat->texture], &tex, o->materialTime))
-                TexRef_SetTexture(&((TexRef *)o->textures)[mat->texture], tex);
+                TexRef_SetTexture(&((TexRef *)o->textures)[mat->texture], (void *)tex);
         }
         TexRef_QueueImage(&((TexRef *)o->textures)[mat->texture], 0);
         TexRef_QueueClut(&((TexRef *)o->textures)[mat->texture]);

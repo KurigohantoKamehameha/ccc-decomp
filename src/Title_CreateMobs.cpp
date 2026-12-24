@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/title_screen.h"
+#include "game/title_funcs.h"
 
 extern "C" {
 extern int g_RootTask;

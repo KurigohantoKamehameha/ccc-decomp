@@ -1,4 +1,9 @@
 #include "game/save.h"
+#include "game/glyph_map_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/save_data_funcs.h"
+#include "game/var_funcs.h"
+#include "game/vfpu_funcs.h"
 
 typedef unsigned long long u64;
 
@@ -7,12 +12,6 @@ extern char D_08A1D0A8[1], D_08A1D0E8[1], D_08A1D110[1], D_08A1D12C[1], D_08A1D1
     D_08A1D14C[1], D_08A1D158[1], D_08A1D168[1];
 extern const u64 D_08A1D178, D_08A1D180, D_08A1D188, D_08A1D218, D_08A1D220, D_08A1D228;
 extern char g_GlyphMap1[1];
-int Var_Get(int);
-int SaveData_IsClearData(void);
-int sprintf(char *, const char *, ...);
-void *sceVfpuMemset(void *, int, int);
-void *sceVfpuMemcpy(void *, const void *, int);
-int GlyphMap_GetUtf8(void *, short, char *, int *);
 }
 
 static inline u64 Clamp(u64 v, u64 lo, u64 hi)
@@ -20,7 +19,7 @@ static inline u64 Clamp(u64 v, u64 lo, u64 hi)
     return v < lo ? lo : (hi < v ? hi : v);
 }
 
-extern "C" void SaveData_FormatDetail(void *self, char *out, Save *o)
+void SaveData_FormatDetail(void *self, char *out, Save *o)
 {
     u64 pad[2];
     u64 *pp = pad;
@@ -76,13 +75,13 @@ extern "C" void SaveData_FormatDetail(void *self, char *out, Save *o)
     }
     s = text;
     d = conv;
-    sceVfpuMemset(conv, 0, 1024);
+    sceVfpuMemset((unsigned char *)conv, 0, 1024);
     for (c = *s; c;) {
         if ((c & 0xFF) < 0x80) {
             *d++ = c;
             c = *++s;
         } else {
-            GlyphMap_GetUtf8(g_GlyphMap1, (unsigned char)c << 8 | (unsigned char)s[1], d, &len);
+            GlyphMap_GetUtf8((int)g_GlyphMap1, (unsigned char)c << 8 | (unsigned char)s[1], d, &len);
             if (len == 1)
                 s++;
             else
@@ -91,5 +90,5 @@ extern "C" void SaveData_FormatDetail(void *self, char *out, Save *o)
             d += len;
         }
     }
-    sceVfpuMemcpy(out, conv, 1024);
+    sceVfpuMemcpy((unsigned int *)out, (const unsigned int *)conv, 1024);
 }

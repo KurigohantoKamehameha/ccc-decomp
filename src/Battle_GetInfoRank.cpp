@@ -1,16 +1,14 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
-extern "C" {
-int Save_GetDifficulty(void);
-int Chara_GetInfoRank(int, int, int, int, int);
-}
-
+#include "game/battle_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/save_funcs.h"
 inline int Clamp(const int &v, const int &lo, const int &hi)
 {
     return v < lo ? lo : hi < v ? hi : v;
 }
 
-extern "C" int Battle_GetInfoRank(Battle *battle, int i, int maximum, int skipBonus)
+int Battle_GetInfoRank(Battle *battle, int i, int maximum, int skipBonus)
 {
     BattleUnit *u = battle->units[i];
     int id = u->infoRank;

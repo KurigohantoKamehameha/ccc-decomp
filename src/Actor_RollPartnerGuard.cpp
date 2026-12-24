@@ -1,11 +1,10 @@
 #include "game/actor_funcs.h"
 #include "game/rng.h"
+#include "game/field_status_funcs.h"
 
 namespace {
 
 }
-
-extern "C" int FieldStatus_GetFlags(void);
 
 int Actor_RollPartnerGuard(Actor *actor)
 {

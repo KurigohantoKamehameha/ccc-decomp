@@ -1,3 +1,5 @@
+#include "game/se_voice_funcs.h"
+
 extern "C" {
 struct E {
     char p[0x14];

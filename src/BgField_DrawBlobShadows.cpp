@@ -1,6 +1,7 @@
 #include "game/actor_funcs.h"
+#include "game/bg_field_funcs.h"
 
-extern "C" void BgField_DrawBlobShadows(void)
+void BgField_DrawBlobShadows(void)
 {
     ActorMgr_DrawBlobShadows();
 }

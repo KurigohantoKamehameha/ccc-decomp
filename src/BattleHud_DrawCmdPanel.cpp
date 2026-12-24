@@ -1,6 +1,7 @@
 #include "game/layout.h"
 #include "game/vec_copy.h"
-struct BattleHud;
+#include "game/selection_parts.h"
+#include "game/battle_cmd_funcs.h"
 
 union Color {
     struct {
@@ -113,15 +114,12 @@ void Layout_ReadPartPosColor(void *, int, Pos3 *, Color *);
 Battle *Battle_Get(void);
 Unit *Battle_GetPlayerUnit(int);
 void Layout_ShowPartNamed(void *, const char *, bool);
-int Layout_FindPart(void *, const char *);
 void Layout_GetPartPos(void *, int, Pos3 *);
 Color Layout_GetPartColorNamed(void *, const char *);
 void Layout_SetPartNamed(void *, const char *, int);
 int BattleHud_DrawSprite(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
 bool Battle_HasExtraSkillAt(Battle *, int);
 bool BattleHud_IsCmdPanelReady(void *);
-bool BattleCmd_IsSkill(int);
-bool BattleCmd_IsHougu(int);
 int Battle_JudgeCmds(Battle *, int *);
 int Layout_GetPartPriorityNamed(void *, const char *);
 Color BattleHud_GetCmdColor(void *, int, int);
@@ -184,7 +182,7 @@ extern "C" void BattleHud_DrawCmdPanel(BattleHud *hud)
                 Pos3 p;
                 p.x = 0.0f;
                 p.y = 0.0f;
-                Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, g_CmdPanelIcon00Part), &p);
+                Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, (int)g_CmdPanelIcon00Part), &p);
                 Color c;
                 c = Layout_GetPartColorNamed((S *)hud, g_CmdPanelIcon00Part);
                 BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.Get(), 0, 0, 0x1F4002E, 0, 12, true, true);
@@ -193,7 +191,7 @@ extern "C" void BattleHud_DrawCmdPanel(BattleHud *hud)
                     Pos3 q;
                     q.x = 0.0f;
                     q.y = 0.0f;
-                    Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, s_btl_slt_01), &q);
+                    Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, (int)s_btl_slt_01), &q);
                     base.x = q.x - 32.0f;
                     base.y = q.y + 14.0f;
                 }
@@ -206,7 +204,7 @@ extern "C" void BattleHud_DrawCmdPanel(BattleHud *hud)
                 Pos3 p;
                 p.x = 0.0f;
                 p.y = 0.0f;
-                Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, g_CmdPanelIcon02Part), &p);
+                Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, (int)g_CmdPanelIcon02Part), &p);
                 Color c;
                 c = Layout_GetPartColorNamed((S *)hud, g_CmdPanelIcon02Part);
                 BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.Get(), 0, 0, 0x1F40030, 0, 12, true, true);
@@ -215,7 +213,7 @@ extern "C" void BattleHud_DrawCmdPanel(BattleHud *hud)
                     Pos3 q;
                     q.x = 0.0f;
                     q.y = 0.0f;
-                    Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, s_btl_slt_01), &q);
+                    Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, (int)s_btl_slt_01), &q);
                     base.x = q.x - 1.0f;
                     base.y = q.y - 31.0f;
                 }
@@ -228,7 +226,7 @@ extern "C" void BattleHud_DrawCmdPanel(BattleHud *hud)
                 Pos3 p;
                 p.x = 0.0f;
                 p.y = 0.0f;
-                Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, g_CmdPanelIcon01Part), &p);
+                Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, (int)g_CmdPanelIcon01Part), &p);
                 Color c;
                 c = Layout_GetPartColorNamed((S *)hud, g_CmdPanelIcon01Part);
                 BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.Get(), 0, 0, 0x1F4002F, 0, 12, true, true);
@@ -237,7 +235,7 @@ extern "C" void BattleHud_DrawCmdPanel(BattleHud *hud)
                     Pos3 q;
                     q.x = 0.0f;
                     q.y = 0.0f;
-                    Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, s_btl_slt_01), &q);
+                    Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, (int)s_btl_slt_01), &q);
                     base.x = q.x + 29.0f;
                     base.y = q.y + 14.0f;
                 }
@@ -307,7 +305,7 @@ extern "C" void BattleHud_DrawCmdPanel(BattleHud *hud)
             Pos3 p;
             p.x = 0.0f;
             p.y = 0.0f;
-            Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, s_btl_csr_00), &p);
+            Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, (int)s_btl_csr_00), &p);
             p.y += n * 32.0f;
             Color c;
             c = Layout_GetPartColorNamed((S *)hud, s_btl_csr_00);
@@ -328,14 +326,14 @@ extern "C" void BattleHud_DrawCmdPanel(BattleHud *hud)
                 Pos3 p;
                 p.x = 0.0f;
                 p.y = 0.0f;
-                Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, s_cdc_icon_pc), &p);
+                Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, (int)s_cdc_icon_pc), &p);
                 p.y += n * 32.0f;
                 Color c;
                 c = Layout_GetPartColorNamed((S *)hud, s_cdc_icon_pc);
                 Pos3 q;
                 q.x = 0.0f;
                 q.y = 0.0f;
-                Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, s_cdc_bg_pc), &q);
+                Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, (int)s_cdc_bg_pc), &q);
                 q.y += n * 32.0f;
                 Color d;
                 d = Layout_GetPartColorNamed((S *)hud, s_cdc_bg_pc);
@@ -350,14 +348,14 @@ extern "C" void BattleHud_DrawCmdPanel(BattleHud *hud)
                 Pos3 p;
                 p.x = 0.0f;
                 p.y = 0.0f;
-                Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, s_cdc_icon_enm), &p);
+                Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, (int)s_cdc_icon_enm), &p);
                 p.y += n * 32.0f;
                 Color c;
                 c = Layout_GetPartColorNamed((S *)hud, s_cdc_icon_enm);
                 Pos3 q;
                 q.x = 0.0f;
                 q.y = 0.0f;
-                Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, s_cdc_bg_enm), &q);
+                Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, (int)s_cdc_bg_enm), &q);
                 q.y += n * 32.0f;
                 Color d;
                 d = Layout_GetPartColorNamed((S *)hud, s_cdc_bg_enm);
@@ -400,7 +398,7 @@ extern "C" void BattleHud_DrawCmdPanel(BattleHud *hud)
                     Pos3 p;
                     p.x = 0.0f;
                     p.y = 0.0f;
-                    Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, s_btl_sign_00), &p);
+                    Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, (int)s_btl_sign_00), &p);
                     p.y += n * 32.0f;
                     Color t;
                     t = Layout_GetPartColorNamed((S *)hud, s_btl_sign_00);

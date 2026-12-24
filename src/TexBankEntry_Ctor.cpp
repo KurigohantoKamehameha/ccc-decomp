@@ -1,6 +1,7 @@
 #include "game/tex_bank.h"
+#include "game/tex_bank_entry_funcs.h"
 
-extern "C" TexBankEntry *TexBankEntry_Ctor(TexBankEntry *texBankEntry)
+TexBankEntry *TexBankEntry_Ctor(TexBankEntry *texBankEntry)
 {
     texBankEntry->id = 0;
     return texBankEntry;

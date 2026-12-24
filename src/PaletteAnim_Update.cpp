@@ -1,9 +1,10 @@
 #include "game/palette.h"
 #include "game/palette_anim.h"
+#include "game/palette_anim_funcs.h"
 
 extern "C" void Palette_Rotate(Palette *, int, int, int, int);
 
-extern "C" void PaletteAnim_Update(PaletteAnim *paletteAnim)
+void PaletteAnim_Update(PaletteAnim *paletteAnim)
 {
     Palette *p = ((Palette *)paletteAnim->texture);
     if (!p)

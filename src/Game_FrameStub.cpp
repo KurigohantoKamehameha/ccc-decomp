@@ -1,3 +1,5 @@
-extern "C" void Game_FrameStub(void)
+#include "game/game_funcs.h"
+
+void Game_FrameStub(void)
 {
 }

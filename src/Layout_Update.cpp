@@ -1,4 +1,5 @@
 #include "game/layout_funcs.h"
+#include "game/mob_funcs.h"
 
 extern "C" unsigned int D_08A2935C, g_PartOffset, g_PartResetMatrix, g_PartOverrideColor, g_PartOverrideRgb,
     g_PartPulse, g_LayoutFadingOut, g_LayoutFadeActive, g_LayoutFadedOut;

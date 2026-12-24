@@ -1,6 +1,10 @@
 #include "game/model.h"
 #include "game/model_data.h"
 #include "game/model_parts.h"
+#include "game/model_funcs.h"
+#include "game/psp_funcs.h"
+#include "game/render_queue_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 struct CmdBuf {
@@ -8,11 +12,6 @@ struct CmdBuf {
 };
 
 extern struct CmdBuf *g_RenderQueue;
-void RenderQueue_Select(int);
-void sceVfpuMemcpy(void *, void *, int);
-void sceGuSetMatrix(int, void *);
-void sceGuCallMode(int);
-void sceGuCallList(void *);
 
 void Model_QueueDraw(Model *a0)
 {
@@ -21,7 +20,7 @@ void Model_QueueDraw(Model *a0)
     RenderQueue_Select(1);
     p = g_RenderQueue->cur;
     *p = 0x12;
-    sceVfpuMemcpy(p + 4, a0->matrix.m, 0x40);
+    sceVfpuMemcpy(p + 4, (const unsigned int *)a0->matrix.m, 0x40);
     g_RenderQueue->cur += 0x14;
     *g_RenderQueue->cur = 0;
     sceGuSetMatrix(2, a0->matrix.m);

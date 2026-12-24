@@ -1,21 +1,18 @@
 #include "game/info_matrix.h"
+#include "game/info_matrix_ex_funcs.h"
+#include "game/info_matrix_funcs.h"
 
 extern "C" {
 typedef struct D {
     int d[0x5EC / 4];
 } D;
 
-void *InfoMatrix_GetRulesId(InfoMatrix *, void *);
-D *InfoMatrix_GetRules(void *);
-void InfoMatrix_InitGroups(void *, void *, D *);
-void InfoMatrixEx_UpdateSurface(InfoMatrix *, void *);
-
 void InfoMatrix_SelectChara(InfoMatrix *matrix, void *id)
 {
-    D *d = InfoMatrix_GetRules(InfoMatrix_GetRulesId(matrix, id));
+    D *d = (D *)InfoMatrix_GetRules(InfoMatrix_GetRulesId(matrix, (int)id));
     if (d)
         (*(D *)&matrix->rules) = *d;
-    InfoMatrix_InitGroups(((char *)&matrix->current), id, ((D *)&matrix->rules));
+    InfoMatrix_InitGroups(&matrix->current, (int)id, (const MenuGroupData *)((D *)&matrix->rules));
     InfoMatrixEx_UpdateSurface(matrix, id);
 }
 }

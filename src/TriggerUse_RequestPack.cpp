@@ -1,10 +1,11 @@
 #include "game/trigger_use.h"
+#include "game/load_screen_funcs.h"
+#include "game/pak_funcs.h"
+#include "game/trigger_use_funcs.h"
 
 extern "C" char D_089BC270[1];
-extern "C" void LoadScreen_SetMode(int);
-extern "C" void Pak_Request(const char *, int, int, int, int);
 
-extern "C" void TriggerUse_RequestPack(TriggerUse *triggerUse)
+void TriggerUse_RequestPack(TriggerUse *triggerUse)
 {
     triggerUse->state = 0;
     triggerUse->step = 10;

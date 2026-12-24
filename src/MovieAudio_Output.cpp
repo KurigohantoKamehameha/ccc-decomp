@@ -1,9 +1,10 @@
 #include "game/movie_audio.h"
 #include "game/movie_playback.h"
+#include "game/libc_funcs.h"
+#include "game/movie_audio_funcs.h"
 extern "C" MoviePlayback g_MoviePlayback;
 extern "C" int D_08A2A170;
 extern "C" void *g_MovieAudioOutput[2];
-extern "C" void *memcpy(void *, const void *, unsigned int);
 extern "C" int func_08999F68(int, int, int, void *);
 
 template <class T> static inline T Clamp(const T &v, const T &lo, const T &hi)
@@ -11,7 +12,7 @@ template <class T> static inline T Clamp(const T &v, const T &lo, const T &hi)
     return v < lo ? lo : (hi < v ? hi : v);
 }
 
-extern "C" int MovieAudio_Output(MovieAudio *movieAudio, void *src, void *arg2)
+int MovieAudio_Output(MovieAudio *movieAudio, void *src, void *arg2)
 {
     int vol;
     memcpy(g_MovieAudioOutput[D_08A2A170], src, movieAudio->bufferSize);

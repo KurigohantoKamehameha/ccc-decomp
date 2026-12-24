@@ -1,5 +1,6 @@
-extern "C" {
+#include "game/item_menu_funcs.h"
 
+extern "C" {
 extern int g_ItemMenuText;
 
 void ItemMenu_StaticInit(void)

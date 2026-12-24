@@ -1,6 +1,7 @@
 #include "game/hud_help.h"
+#include "game/hud_help_funcs.h"
 
-extern "C" HudHelp *HudHelp_Ctor(HudHelp *help)
+HudHelp *HudHelp_Ctor(HudHelp *help)
 {
     help->frame = -1;
     help->side = -1;

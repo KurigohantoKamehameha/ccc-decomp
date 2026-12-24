@@ -1,8 +1,9 @@
 #include "game/dungeon_hud.h"
+#include "game/dungeon_hud_funcs.h"
 
 extern "C" DungeonHud *g_DungeonHud;
 
-extern "C" void DungeonHud_ShowCounters(void)
+void DungeonHud_ShowCounters(void)
 {
     if (g_DungeonHud == 0) {
         return;

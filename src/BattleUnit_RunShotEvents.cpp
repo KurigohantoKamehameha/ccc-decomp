@@ -1,8 +1,7 @@
 #include "game/unit_events.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" void BattleUnit_StartShot(BattleUnit *, int, int, int, int);
-
-extern "C" int BattleUnit_RunShotEvents(BattleUnit *unit)
+int BattleUnit_RunShotEvents(BattleUnit *unit)
 {
     if (unit && unit->cameraEvents.size()) {
         List<UnitCameraEvent>::iterator it;

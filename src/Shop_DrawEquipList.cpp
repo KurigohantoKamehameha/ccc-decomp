@@ -1,6 +1,12 @@
 #include "game/layout.h"
 #include "game/vec_copy.h"
 #include "game/shop.h"
+#include "game/equip_funcs.h"
+#include "game/number_funcs.h"
+#include "game/surface_funcs.h"
+#include "game/shop_funcs.h"
+#include "game/item_funcs.h"
+#include "game/selection_parts.h"
 extern "C" {
 struct __attribute__((aligned(16))) V3 {
     float x, y, z;
@@ -34,22 +40,11 @@ extern const float g_SmallDigitWidth, D_089B85DC;
 extern int g_ShopDigitImages[1], g_SurfaceHidden;
 extern unsigned int g_ShopDisabledColor;
 bool Shop_IsState(void *, const char *);
-int Layout_FindPart(void *, const char *);
 void Layout_GetPartPos(void *, int, Pos2W *);
 Color Layout_GetPartColorNamed(void *, const char *);
 void Layout_GetPartOffset3Named(void *, const char *, V3 *);
-int Shop_CountOwnedEquips(Shop *);
-int Equip_CountOwnedAll(void);
 void Layout_DrawText(void *, Pos2W *, Pos2W *, const char *, int, int, int);
-Item *Shop_GetEquipAt(Shop *, int);
-int Equip_GetOwned(int, Item **, int *);
-int Shop_CanBuyEquip(Item *, int, int);
-int Shop_CanSellEquip(Item *);
-int Shop_IsItemEntryKind2(Shop *, Item *);
-int Item_GetIconImage(int, int);
-void Surface_SetResource(Surface *, int);
 Pos2W Vfpu_Vec2Add(const Pos2W *, const Pos2W *);
-void Number_DrawEx(int *, Pos2W *, Pos2W *, int, int, int, int, int, int, bool, int);
 }
 
 inline void Col(Surface *p, int c)
@@ -103,7 +98,7 @@ inline void Sub(Pos2W &d, const Pos2W &o)
     d.y -= o.y;
 }
 
-extern "C" void Shop_DrawEquipList(Shop *shop)
+void Shop_DrawEquipList(Shop *shop)
 {
     if (!Shop_IsState(((char *)&shop->state), Shop_UpdateEquipList_method))
         return;
@@ -111,23 +106,23 @@ extern "C" void Shop_DrawEquipList(Shop *shop)
         return;
     Pos2W cur(0.0f, 0.0f);
     Layout_GetPartPos(
-        ((char *)&shop->listLayout), Layout_FindPart(((char *)&shop->listLayout), g_ShopEquipListSharPpt03Part), &cur);
+        ((char *)&shop->listLayout), Layout_FindPart(((char *)&shop->listLayout), (int)g_ShopEquipListSharPpt03Part), &cur);
     Pos2W ic(0.0f, 0.0f);
     Layout_GetPartPos(
-        ((char *)&shop->listLayout), Layout_FindPart(((char *)&shop->listLayout), g_ShopEquipListItemIcon03Part), &ic);
+        ((char *)&shop->listLayout), Layout_FindPart(((char *)&shop->listLayout), (int)g_ShopEquipListItemIcon03Part), &ic);
     ShopParams *q = &shop->params;
     if (q->selling == 0) {
         Pos2W step(-8.0f, 0.0f);
         Pos2W num(0.0f, 0.0f);
         Layout_GetPartPos(((char *)&shop->listLayout),
-            Layout_FindPart(((char *)&shop->listLayout), g_ShopEquipListSharNo0108Part), &num);
+            Layout_FindPart(((char *)&shop->listLayout), (int)g_ShopEquipListSharNo0108Part), &num);
         num.x -= g_DigitWidth * 7.0f + g_DigitWidth;
         num.x -= 2.0f;
         num.y -= 2.0f;
         Color cn = Layout_GetPartColorNamed(((char *)&shop->listLayout), g_ShopEquipListSharNo0108Part);
         Pos2W fr(0.0f, 0.0f);
         Layout_GetPartPos(((char *)&shop->listLayout),
-            Layout_FindPart(((char *)&shop->listLayout), g_ShopEquipListSharCsr03Part), &fr);
+            Layout_FindPart(((char *)&shop->listLayout), (int)g_ShopEquipListSharCsr03Part), &fr);
         V3 z;
         Layout_GetPartOffset3Named(((char *)&shop->listLayout), g_ShopEquipListSharCsr03Part, &z);
         fr.x -= z.x;
@@ -138,21 +133,21 @@ extern "C" void Shop_DrawEquipList(Shop *shop)
         if (n <= 0) {
             Pos2W e(0.0f, 0.0f);
             Layout_GetPartPos(((char *)&shop->listLayout),
-                Layout_FindPart(((char *)&shop->listLayout), g_ShopEquipListFont06Part), &e);
+                Layout_FindPart(((char *)&shop->listLayout), (int)g_ShopEquipListFont06Part), &e);
             Color ec = Layout_GetPartColorNamed(((char *)&shop->listLayout), g_ShopEquipListFont06Part);
             Layout_DrawText(((char *)&shop->listLayout), &e, &g_LayoutTextScale, D_089A7898, ec.word, 16, 3);
         } else {
             for (int i = 0; i < n; i++) {
-                Item *it = Shop_GetEquipAt(shop, q->scroll + i);
+                Item *it = (Item *)Shop_GetEquipAt(shop, q->scroll + i);
                 if (it) {
                     Pos2W to;
                     Pos2W size;
                     Pos2W tp(0.0f, 0.0f);
                     Layout_GetPartPos(((char *)&shop->listLayout),
-                        Layout_FindPart(((char *)&shop->listLayout), g_ShopEquipListFont06Part), &tp);
+                        Layout_FindPart(((char *)&shop->listLayout), (int)g_ShopEquipListFont06Part), &tp);
                     Color c = Layout_GetPartColorNamed(((char *)&shop->listLayout), g_ShopEquipListFont06Part);
                     Color c2 = cn;
-                    if (!Shop_CanBuyEquip(it, q->quantity, 0)) {
+                    if (!Shop_CanBuyEquip((EquipParam *)it, q->quantity, 0)) {
                         unsigned int k = g_ShopDisabledColor;
                         Rgbu(c, k);
                         Rgbu(c2, k);
@@ -187,7 +182,7 @@ extern "C" void Shop_DrawEquipList(Shop *shop)
                     np.y = num.y;
                     np.y += i * 19.0f;
                     size = DigitSize();
-                    Number_DrawEx(g_ShopDigitImages, &size, &np, it->buyPrice, 6, 1, c2.word, 1, 15, 0, 0);
+                    Number_DrawEx(g_ShopDigitImages, (Vec2A *)&size, (Vec2A *)&np, it->buyPrice, 6, 1, c2.word, 1, 15, 0, 0);
                     Off(&shop->countMarks[i]);
                     Off(&shop->listIcons[i]);
                     Off(&shop->rowBacks[i]);
@@ -198,14 +193,14 @@ extern "C" void Shop_DrawEquipList(Shop *shop)
         Pos2W step(-8.0f, 0.0f);
         Pos2W num(0.0f, 0.0f);
         Layout_GetPartPos(((char *)&shop->listLayout),
-            Layout_FindPart(((char *)&shop->listLayout), g_ShopEquipListSharNo0108Part2), &num);
+            Layout_FindPart(((char *)&shop->listLayout), (int)g_ShopEquipListSharNo0108Part2), &num);
         num.x -= g_DigitWidth * 7.0f + g_DigitWidth;
         num.x -= 2.0f;
         num.y -= 2.0f;
         Color cn = Layout_GetPartColorNamed(((char *)&shop->listLayout), g_ShopEquipListSharNo0108Part2);
         Pos2W fr(0.0f, 0.0f);
         Layout_GetPartPos(((char *)&shop->listLayout),
-            Layout_FindPart(((char *)&shop->listLayout), g_ShopEquipListSharCsr03Part2), &fr);
+            Layout_FindPart(((char *)&shop->listLayout), (int)g_ShopEquipListSharCsr03Part2), &fr);
         V3 z;
         Layout_GetPartOffset3Named(((char *)&shop->listLayout), g_ShopEquipListSharCsr03Part2, &z);
         fr.x -= z.x;
@@ -216,22 +211,22 @@ extern "C" void Shop_DrawEquipList(Shop *shop)
         if (n <= 0) {
             Pos2W e(0.0f, 0.0f);
             Layout_GetPartPos(((char *)&shop->listLayout),
-                Layout_FindPart(((char *)&shop->listLayout), g_ShopEquipListFont06Part2), &e);
+                Layout_FindPart(((char *)&shop->listLayout), (int)g_ShopEquipListFont06Part2), &e);
             Color ec = Layout_GetPartColorNamed(((char *)&shop->listLayout), g_ShopEquipListFont06Part2);
             Layout_DrawText(((char *)&shop->listLayout), &e, &g_LayoutTextScale, D_089A7898, ec.word, 16, 3);
         } else {
             for (int i = 0; i < n; i++) {
                 Item *it = 0;
                 int qty = 0;
-                if (Equip_GetOwned(q->scroll + i, &it, &qty)) {
+                if (Equip_GetOwned(q->scroll + i, (const EquipParam **)&it, (int)&qty)) {
                     Pos2W to;
                     Pos2W size;
                     Pos2W tp(0.0f, 0.0f);
                     Layout_GetPartPos(((char *)&shop->listLayout),
-                        Layout_FindPart(((char *)&shop->listLayout), g_ShopEquipListFont06Part2), &tp);
+                        Layout_FindPart(((char *)&shop->listLayout), (int)g_ShopEquipListFont06Part2), &tp);
                     Color c = Layout_GetPartColorNamed(((char *)&shop->listLayout), g_ShopEquipListFont06Part2);
                     Color c2 = cn;
-                    if (!Shop_CanSellEquip(it)) {
+                    if (!Shop_CanSellEquip((int *)it)) {
                         unsigned int k = g_ShopDisabledColor;
                         Rgbu(c, k);
                         Rgbu(c2, k);
@@ -266,7 +261,7 @@ extern "C" void Shop_DrawEquipList(Shop *shop)
                     np.y = num.y;
                     np.y += i * 19.0f;
                     size = DigitSize();
-                    Number_DrawEx(g_ShopDigitImages, &size, &np, it->sellPrice, 6, 1, c2.word, 1, 15, 0, 0);
+                    Number_DrawEx(g_ShopDigitImages, (Vec2A *)&size, (Vec2A *)&np, it->sellPrice, 6, 1, c2.word, 1, 15, 0, 0);
                     Off(&shop->countMarks[i]);
                     Off(&shop->listIcons[i]);
                     Off(&shop->rowBacks[i]);

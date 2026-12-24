@@ -1,7 +1,8 @@
-#include "game/funcs.h"
+#include "game/design_data_funcs.h"
+#include "game/file_funcs.h"
 
-extern "C" void DesignData_Free(void *h)
+void DesignData_Free(void *h)
 {
     if (h)
-        File_Free((int)(h));
+        File_Free(h);
 }

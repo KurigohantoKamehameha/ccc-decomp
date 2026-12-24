@@ -1,5 +1,11 @@
 #include "game/battle.h"
 #include "game/script.h"
+#include "game/battle_effect_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/game_camera_funcs.h"
+#include "game/list_funcs.h"
+#include "game/script_funcs.h"
 
 extern "C" {
 typedef struct Camera Camera;
@@ -19,82 +25,41 @@ typedef struct BattleOwner
 
 extern Camera *g_Camera;
 extern int *g_BattleFadeEffect;
-extern int Script_Update(Script *, int);
-extern void GameCamera_HaltShake(Camera *);
-extern int BattleEffect_GetFieldSlot(void);
-extern void BattleUnit_ReleaseHougu(BattleUnit *);
-extern void BattleUnit_StartAction(BattleUnit *, int);
-extern void BattleUnit_DeleteAllEffects(BattleUnit *);
-extern void BattleUnit_ResetWeapons(BattleUnit *, int);
-extern void BattleUnit_Show(BattleUnit *, int, int, int);
-extern void BattleUnit_ChangeField(BattleUnit *, int, int);
-extern void BattleUnit_Hold(BattleUnit *, int, int, int);
-extern void BattleUnit_StartFieldFade(BattleUnit *, int, int, int);
-extern void BattleUnit_MoveTo(BattleUnit *, int, int, int, float, float, float);
-extern void List_ClearNoFail_0899EFF8(int *);
-extern void List_ClearNoFail_0899F058(int *);
-extern void List_ClearNoFail_0899F0B8(int *);
-extern void List_ClearNoFail_0899F118(int *);
-extern void List_ClearNoFail_0899F178(int *);
-extern void List_ClearNoFail_0899F1D8(int *);
-extern void List_ClearNoFail_0899F238(int *);
-extern void List_ClearNoFail_0899F298(int *);
-extern void List_ClearNoFail_0899F2F8(int *);
-extern void List_ClearNoFail_0899F358(int *);
-extern void List_ClearNoFail_0899F3B8(int *);
-extern void List_ClearNoFail_0899F418(int *);
-extern void List_ClearNoFail_0899F478(int *);
-extern void List_ClearNoFail_0899F4D8(int *);
-extern void List_ClearNoFail_0899F538(int *);
-extern void List_ClearNoFail_0899F598(int *);
-extern void List_ClearNoFail_0899F5F8(int *);
-extern void List_ClearNoFail_0899F658(int *);
-extern void List_ClearNoFail_0899F6B8(int *);
-extern void List_ClearNoFail_0899F718(int *);
-extern void List_ClearNoFail_0899F778(int *);
-extern void List_ClearNoFail_0899F7D8(int *);
-extern void List_ClearNoFail_0899F838(int *);
-extern void List_ClearNoFail_0899F898(int *);
-extern void List_ClearNoFail_0899F8F8(int *);
-extern void List_ClearNoFail_0899F958(int *);
-extern void List_ClearNoFail_0899F9B8(int *);
-extern void List_ClearNoFail_0899FA18(int *);
-extern void List_ClearNoFail_0899FA78(int *);
 
 void BattleUnit_ClearEvents(BattleUnit *action, int arg1)
 {
     BattleUnit_ReleaseHougu(action);
-    List_ClearNoFail_0899EFF8(&action->pendingEntries);
-    List_ClearNoFail_0899FA78(&action->messages);
-    List_ClearNoFail_0899F058(&action->cameraEvents);
-    List_ClearNoFail_0899F0B8(&action->events11DC);
-    List_ClearNoFail_0899F118(&action->events11E0);
-    List_ClearNoFail_0899F178(&action->events11E8);
-    List_ClearNoFail_0899F1D8(&action->events11EC);
-    List_ClearNoFail_0899F238(&action->effectEvents);
-    List_ClearNoFail_0899F298(&action->events11F4);
-    List_ClearNoFail_0899F2F8(&action->events11F8);
-    List_ClearNoFail_0899F358(&action->events11FC);
-    List_ClearNoFail_0899F3B8(&action->events1200);
-    List_ClearNoFail_0899F418(&action->handEvents);
-    List_ClearNoFail_0899F478(&action->weaponEvents);
-    List_ClearNoFail_0899F4D8(&action->events120C);
-    List_ClearNoFail_0899F538(&action->events1210);
-    List_ClearNoFail_0899F598(&action->events1214);
-    List_ClearNoFail_0899F5F8(&action->events1218);
-    List_ClearNoFail_0899F658(&action->events121C);
-    List_ClearNoFail_0899F6B8(&action->events1220);
-    List_ClearNoFail_0899F718(&action->events1224);
-    List_ClearNoFail_0899F778(&action->events1228);
-    List_ClearNoFail_0899F7D8(&action->events122C);
-    List_ClearNoFail_0899F838(&action->moveEvents);
-    List_ClearNoFail_0899F898(&action->events1234);
-    List_ClearNoFail_0899F8F8(&action->events1238);
-    List_ClearNoFail_0899F958(&action->events123C);
-    List_ClearNoFail_0899F9B8(&action->textEvents);
-    List_ClearNoFail_0899FA18(&action->events1244);
+    List_ClearNoFail_0899EFF8((ListHead *)&action->pendingEntries);
+    List_ClearNoFail_0899FA78((ListHead *)&action->messages);
+    List_ClearNoFail_0899F058((ListHead *)&action->cameraEvents);
+    List_ClearNoFail_0899F0B8((ListHead *)&action->events11DC);
+    List_ClearNoFail_0899F118((ListHead *)&action->events11E0);
+    List_ClearNoFail_0899F178((ListHead *)&action->events11E8);
+    List_ClearNoFail_0899F1D8((ListHead *)&action->events11EC);
+    List_ClearNoFail_0899F238((ListHead *)&action->effectEvents);
+    List_ClearNoFail_0899F298((ListHead *)&action->events11F4);
+    List_ClearNoFail_0899F2F8((ListHead *)&action->events11F8);
+    List_ClearNoFail_0899F358((ListHead *)&action->events11FC);
+    List_ClearNoFail_0899F3B8((ListHead *)&action->events1200);
+    List_ClearNoFail_0899F418((ListHead *)&action->handEvents);
+    List_ClearNoFail_0899F478((ListHead *)&action->weaponEvents);
+    List_ClearNoFail_0899F4D8((ListHead *)&action->events120C);
+    List_ClearNoFail_0899F538((ListHead *)&action->events1210);
+    List_ClearNoFail_0899F598((ListHead *)&action->events1214);
+    List_ClearNoFail_0899F5F8((ListHead *)&action->events1218);
+    List_ClearNoFail_0899F658((ListHead *)&action->events121C);
+    List_ClearNoFail_0899F6B8((ListHead *)&action->events1220);
+    List_ClearNoFail_0899F718((ListHead *)&action->events1224);
+    List_ClearNoFail_0899F778((ListHead *)&action->events1228);
+    List_ClearNoFail_0899F7D8((ListHead *)&action->events122C);
+    List_ClearNoFail_0899F838((ListHead *)&action->moveEvents);
+    List_ClearNoFail_0899F898((ListHead *)&action->events1234);
+    List_ClearNoFail_0899F8F8((ListHead *)&action->events1238);
+    List_ClearNoFail_0899F958((ListHead *)&action->events123C);
+    List_ClearNoFail_0899F9B8((ListHead *)&action->textEvents);
+    List_ClearNoFail_0899FA18((ListHead *)&action->events1244);
     BattleUnit_DeleteAllEffects(action);
-    GameCamera_HaltShake(g_Camera);
+    GameCamera_HaltShake((GameCamera *)g_Camera);
     BattleUnit_Show(action, 1, 0, 0);
     BattleUnit_Show(action, 1, 1, 0);
 
@@ -116,7 +81,7 @@ void BattleUnit_ClearEvents(BattleUnit *action, int arg1)
     action->fadeFlags = 0;
     display->alpha = 0xFF;
     display->flags |= 0x40;
-    BattleUnit_MoveTo(action, 1, 0, 0, 0.0f, 0.0f, 0.0f);
+    BattleUnit_MoveTo((Unit *)action, 1, 0, 0, 0.0f, 0.0f, 0.0f);
     BattleUnit_StartAction(action, 0);
     Script_Update((Script *)action->script, 1);
 }

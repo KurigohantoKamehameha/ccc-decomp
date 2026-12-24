@@ -1,8 +1,8 @@
-#include "game/funcs.h"
 #include "game/save.h"
-extern "C" int Area_GetFloorTextId(int);
+#include "game/area_funcs.h"
+#include "game/flag_funcs.h"
 
-extern "C" int Flag_GetAreaFloor(void)
+int Flag_GetAreaFloor(void)
 {
     int r0 = Area_GetFloorTextId(g_GameState.area);
     int r1 = Flag_Get(r0);

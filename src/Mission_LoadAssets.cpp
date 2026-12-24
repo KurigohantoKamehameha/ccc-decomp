@@ -1,6 +1,8 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/mission.h"
+#include "game/layout_res_funcs.h"
+#include "game/mission_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" {
 typedef struct Assets
@@ -23,12 +25,12 @@ void Mission_LoadAssets(Mission *mission)
     g_MissionText.a = 0;
     assets->b = 0;
 
-    int loaded = (int)LayoutRes_Load((void *)s_interface_mission_mission_dat, 0x43E, (void *)1);
+    int loaded = (int)LayoutRes_Load(s_interface_mission_mission_dat, 0x43E, (void *)1);
     request = ((char *)&mission->state);
     if (loaded) {
-        if (!ResTable_Add((void *)s_interface_mission_mission_mot_mob, 0x43E))
+        if (!ResTable_Add(s_interface_mission_mission_mot_mob, 0x43E))
             goto fail;
-        if (!TexBank_Load((void *)s_interface_mission_mission_txb, 0x272, 0))
+        if (!TexBank_Load((char *)s_interface_mission_mission_txb, 0x272, 0))
             goto fail;
         goto success;
     }

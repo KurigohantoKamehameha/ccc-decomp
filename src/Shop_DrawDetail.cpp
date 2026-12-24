@@ -1,6 +1,12 @@
 #include "game/layout.h"
 #include "game/vec_copy.h"
 #include "game/shop.h"
+#include "game/equip_funcs.h"
+#include "game/command_funcs.h"
+#include "game/surface_funcs.h"
+#include "game/item_funcs.h"
+#include "game/shop_funcs.h"
+#include "game/selection_parts.h"
 extern "C" {
 union Color {
     int word;
@@ -11,23 +17,9 @@ extern const char Shop_UpdateItemList_method[1], Shop_UpdateEquipList_method[1];
 extern const char *g_ShopItemIcon04Part, *g_ShopEqpColonPart, *g_ShopFont08Part, *g_ShopFont09Part;
 extern Pos2W g_LayoutTextScale;
 bool Shop_IsState(void *, const char *);
-char *Shop_GetItemAt(Shop *, int);
-char *Shop_GetEquipAt(Shop *, int);
-int Item_GetOwned(int, char **, int *);
-int Equip_GetOwned(int, char **, int *);
-int Layout_FindPart(Layout *, const char *);
 void Layout_GetPartPos(Layout *, int, Pos2W *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
-void Surface_SetResource(Surface *, int);
 void Layout_DrawTextNamed(Layout *, const char *, Pos2W *, const char *, Pos2W *, int, int, int, unsigned char);
-char *Equip_GetSlot0(void);
-char *Equip_GetSlot1(void);
-void Equip_GetEffectIcons(char *, int, int *, int *);
-void Equip_GetSkillIcons(char *, int, int *, int *);
-const char *Command_FormatBoostMp(char *);
-void Equip_FormatEffectText(char *, const char **, const char **, const char **);
-void Equip_GetSkillTexts(char *, const char **, const char **, const char **);
-const char *Equip_GetSkillName(char *);
 }
 
 inline int NoAlpha(int c)
@@ -40,7 +32,7 @@ inline int Fade(int c, int k)
     return ((k >> 24) & 0xFF) << 24 | ((c >> 16) & 0xFF) << 16 | ((c >> 8) & 0xFF) << 8 | (c & 0xFF);
 }
 
-extern "C" void Shop_DrawDetail(Shop *shop)
+void Shop_DrawDetail(Shop *shop)
 {
     for (int i = 0; i < 2; i++) {
         Surface *u = &shop->effectIcons[i];
@@ -58,16 +50,16 @@ extern "C" void Shop_DrawDetail(Shop *shop)
         char *e = 0;
         int n;
         if (r->selling == 0) {
-            e = Shop_GetItemAt(shop, idx);
+            e = (char *)Shop_GetItemAt(shop, idx);
         } else if (r->selling == 1) {
             n = 0;
-            Item_GetOwned(r->scroll + r->row, &e, &n);
+            Item_GetOwned(r->scroll + r->row, (const ItemParam **)&e, &n);
         }
         if (!e)
             return;
         Pos2W p(0.0f, 0.0f);
         Layout *l = (Layout *)((char *)&shop->listLayout);
-        Layout_GetPartPos(l, Layout_FindPart(l, g_ShopItemIcon04Part), &p);
+        Layout_GetPartPos(l, Layout_FindPart(l, (int)g_ShopItemIcon04Part), &p);
         Color c = Layout_GetPartColorNamed(l, g_ShopItemIcon04Part);
         for (int i = 0; i < 1; i++) {
             int id = -1;
@@ -95,20 +87,20 @@ extern "C" void Shop_DrawDetail(Shop *shop)
         int n;
         if (r->f5A) {
             if (r->fC == 0)
-                e = Equip_GetSlot0();
+                e = (char *)Equip_GetSlot0();
             else if (r->fC == 1)
-                e = Equip_GetSlot1();
+                e = (char *)Equip_GetSlot1();
         } else if (r->selling == 0) {
-            e = Shop_GetEquipAt(shop, idx);
+            e = (char *)Shop_GetEquipAt(shop, idx);
         } else if (r->selling == 1) {
             n = 0;
-            Equip_GetOwned(r->scroll + r->row, &e, &n);
+            Equip_GetOwned(r->scroll + r->row, (const EquipParam **)&e, (int)&n);
         }
         if (!e)
             return;
         int a = -1;
         int b = -1;
-        Equip_GetEffectIcons(e, shop->helpTab, &a, &b);
+        Equip_GetEffectIcons((EquipParam *)e, shop->helpTab, &a, &b);
         if (shop->helpTab == 1) {
             Surface_SetResource(&shop->effectIcons[0], a);
             Surface_SetResource(&shop->effectIcons[1], b);
@@ -118,28 +110,28 @@ extern "C" void Shop_DrawDetail(Shop *shop)
         }
         int c = -1;
         int d = -1;
-        Equip_GetSkillIcons(e, shop->helpTab, &c, &d);
+        Equip_GetSkillIcons((EquipParam *)e, shop->helpTab, (unsigned int *)&c, (unsigned int *)&d);
         Surface_SetResource(&shop->skillIcons[0], c);
         Surface_SetResource(&shop->skillIcons[1], d);
         if (shop->helpTab == 0) {
-            const char *t = Command_FormatBoostMp(e);
+            const char *t = (const char *)Command_FormatBoostMp((EquipParam *)e);
             const char *x = 0;
             const char *y = 0;
             const char *z = 0;
-            Equip_FormatEffectText(e, &x, &y, &z);
+            Equip_FormatEffectText((EquipParam *)e, (char **)&x, &y, &z);
             Layout *l = (Layout *)((char *)&shop->listLayout);
             Layout_DrawTextNamed(l, g_ShopFont08Part, &g_LayoutTextScale, t, &o, 16, 3, -1, 0);
             Layout_DrawTextNamed(l, g_ShopFont09Part, &g_LayoutTextScale, x, &o, 16, 3, -1, 0);
             o.y = 20.0f;
-            t = Equip_GetSkillName(e);
-            Equip_GetSkillTexts(e, &x, &y, &z);
+            t = (const char *)Equip_GetSkillName((EquipParam *)e);
+            Equip_GetSkillTexts((EquipParam *)e, &x, &y, &z);
             Layout_DrawTextNamed(l, g_ShopFont08Part, &g_LayoutTextScale, t, &o, 16, 3, -1, 0);
             Layout_DrawTextNamed(l, g_ShopFont09Part, &g_LayoutTextScale, x, &o, 16, 3, -1, 0);
             Pos2W p(0.0f, 0.0f);
-            Layout_GetPartPos(l, Layout_FindPart(l, g_ShopItemIcon04Part), &p);
+            Layout_GetPartPos(l, Layout_FindPart(l, (int)g_ShopItemIcon04Part), &p);
             Color c1 = Layout_GetPartColorNamed(l, g_ShopItemIcon04Part);
             Pos2W q(0.0f, 0.0f);
-            Layout_GetPartPos(l, Layout_FindPart(l, g_ShopEqpColonPart), &q);
+            Layout_GetPartPos(l, Layout_FindPart(l, (int)g_ShopEqpColonPart), &q);
             Color c2 = Layout_GetPartColorNamed(l, g_ShopEqpColonPart);
             for (int i = 0; i < 2; i++) {
                 Surface *u = &shop->skillIcons[i];
@@ -159,7 +151,7 @@ extern "C" void Shop_DrawDetail(Shop *shop)
             o.y += 20.0f;
             Layout_DrawTextNamed(l, g_ShopFont08Part, &g_LayoutTextScale, b, &o, 16, 3, -1, 0);
             Pos2W p(0.0f, 0.0f);
-            Layout_GetPartPos(l, Layout_FindPart(l, g_ShopItemIcon04Part), &p);
+            Layout_GetPartPos(l, Layout_FindPart(l, (int)g_ShopItemIcon04Part), &p);
             Color c1 = Layout_GetPartColorNamed(l, g_ShopItemIcon04Part);
             for (int i = 0; i < 1; i++) {
                 Surface *v = &shop->effectIcons[i];

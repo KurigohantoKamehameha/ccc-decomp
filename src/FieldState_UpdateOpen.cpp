@@ -1,6 +1,7 @@
-extern "C" int FieldScene_UpdateOpen(int, int, int, int);
+#include "game/field_scene_funcs.h"
+#include "game/field_state_funcs.h"
 
-extern "C" int FieldState_UpdateOpen(int a, int b, int c, int d)
+int FieldState_UpdateOpen(int a, int b, int c, int d)
 {
     if (FieldScene_UpdateOpen(a, b, c, d))
         return 1;

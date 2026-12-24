@@ -1,8 +1,8 @@
 #include "game/model.h"
 #include "game/model_data.h"
+#include "game/libc_funcs.h"
+#include "game/model_funcs.h"
 extern "C" {
-extern int strcmp(const char *, const char *);
-
 int Model_FindMaterialIndex(Model *o, const char *name)
 {
     int r = -1;

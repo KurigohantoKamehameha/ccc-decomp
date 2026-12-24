@@ -1,16 +1,14 @@
 #include "game/movie_flags.h"
 #include "game/movie_sync.h"
+#include "game/heap_funcs.h"
+#include "game/movie_flags_funcs.h"
+#include "game/movie_sync_funcs.h"
+#include "game/mutex_funcs.h"
 extern "C" {
 extern char D_08A1D300[1];
 extern char D_08A1D334[1];
-void *Heap_Get(int);
-void *Heap_NewOrFail(void *, int, int, int, const char *, int);
-void Heap_FreeOrFail(void *, void *);
-int Mutex_Init(MovieFlags *);
-void MovieFlags_Release(MovieFlags *);
 int sceKernelCreateEventFlag(const char *, int, int, int);
 int sceKernelDeleteEventFlag(int);
-int MovieSync_Init(MovieSync *o);
 }
 
 inline void *operator new(unsigned int n, int h)

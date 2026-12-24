@@ -1,8 +1,8 @@
 #include "game/vec.h"
+#include "game/vec3_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
-void Vfpu_Mat4TransformVec4(struct Vec4 *, void *, struct Vec4 *);
-
 Vec3 *Vec3_Transform(Vec3 *o, Mat4 *m, Vec3 *v)
 {
     struct Vec4 r, t;

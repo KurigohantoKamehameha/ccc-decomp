@@ -1,15 +1,11 @@
 #include "game/model.h"
 #include "game/model_parts.h"
 #include "game/model_data.h"
-#include "game/funcs.h"
 #include "game/vec_copy.h"
-extern "C" {
-void *memset(void *, int, unsigned int);
-void *memcpy(void *, const void *, unsigned int);
-int strcmp(const char *, const char *);
-void *Heap3_NewTagged(unsigned int, int);
-}
-
+#include "game/heap3_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/model_funcs.h"
 struct Node {
     int f0;
     char pad0[0xC];
@@ -31,7 +27,7 @@ struct Node {
     static void *operator new(unsigned int n, int a) { return Heap3_NewTagged(n, a); }
 };
 
-extern "C" Node *Model_GetMaterialTween(Model *s, const char *name)
+Node *Model_GetMaterialTween(Model *s, const char *name)
 {
     Node *res = 0;
     int i;

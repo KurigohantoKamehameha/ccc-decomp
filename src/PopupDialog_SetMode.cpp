@@ -1,6 +1,6 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/popup_dialog.h"
+#include "game/file_ref_funcs.h"
+#include "game/popup_dialog_funcs.h"
 
 extern "C" {
 extern int g_DialogText, g_DialogTextSize;

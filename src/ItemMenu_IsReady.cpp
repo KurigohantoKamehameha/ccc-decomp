@@ -1,8 +1,10 @@
+#include "game/item_menu_funcs.h"
+
 extern "C" int g_ItemMenu;
 extern "C" char ItemMenu_UpdateOpen_method[];
 extern "C" int ItemMenu_IsState(int, void *);
 
-extern "C" int ItemMenu_IsReady(void)
+int ItemMenu_IsReady(void)
 {
     if (g_ItemMenu == 0) {
         return 0;

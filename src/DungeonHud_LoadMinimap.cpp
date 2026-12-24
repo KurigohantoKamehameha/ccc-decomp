@@ -1,11 +1,13 @@
-#include "game/funcs.h"
+#include "game/dungeon_hud_funcs.h"
+#include "game/minimap_funcs.h"
+
 extern "C" int g_DungeonHud;
 
-extern "C" void DungeonHud_LoadMinimap(void)
+void DungeonHud_LoadMinimap(void)
 {
     if (g_DungeonHud == 0) {
         return;
     }
-    Minimap_Load((g_DungeonHud + 336));
+    Minimap_Load((MinimapMarks *)(g_DungeonHud + 336));
     return;
 }

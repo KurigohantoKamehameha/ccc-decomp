@@ -1,8 +1,7 @@
+#include "game/menu_input_funcs.h"
+
 extern "C" {
 #define true 1
-int MenuInput_IsLPressed(...);
-int MenuInput_IsRPressed(...);
-int MenuInput_IsLeftRightPressed(...);
 
 unsigned char MenuInput_IsLeftRightShoulderPressed(unsigned char param_1)
 {

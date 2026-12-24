@@ -1,4 +1,5 @@
-#include "game/funcs.h"
+#include "game/flag_funcs.h"
+#include "game/skill_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {

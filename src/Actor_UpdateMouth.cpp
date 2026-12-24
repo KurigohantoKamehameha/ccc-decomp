@@ -1,9 +1,8 @@
 #include "game/actor_funcs.h"
 #include "game/tex_ref.h"
+#include "game/model_funcs.h"
 
 extern "C" {
-void Model_ReplaceTexture(Model *, const char *, TexRef *);
-void Model_RestoreTexture(Model *, const char *);
 extern const char s_eye[1];
 extern const char D_089A8264[1];
 
@@ -15,7 +14,7 @@ void Actor_UpdateMouth(Actor *actor)
 
     if (eye >= 0 && eye < actor->eyeTextures.count) {
         int open;
-        Model_ReplaceTexture(model, s_eye, (TexRef *)actor->eyeTextures.textures + eye);
+        Model_ReplaceTexture(model, (char *)s_eye, (TexRef *)actor->eyeTextures.textures + eye);
         open = 1;
         if (eye != 0)
             open = 0;
@@ -23,8 +22,8 @@ void Actor_UpdateMouth(Actor *actor)
     }
     mouth = actor->mouthTextures.current;
     if (mouth >= 0 && mouth < actor->mouthTextures.count)
-        Model_ReplaceTexture(model, D_089A8264, (TexRef *)actor->mouthTextures.textures + mouth);
+        Model_ReplaceTexture(model, (char *)D_089A8264, (TexRef *)actor->mouthTextures.textures + mouth);
     else
-        Model_RestoreTexture(model, D_089A8264);
+        Model_RestoreTexture(model, (char *)D_089A8264);
 }
 }

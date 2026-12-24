@@ -1,6 +1,7 @@
 #include "game/save.h"
+#include "game/game_state_funcs.h"
 
-extern "C" void GameState_SetAiValue(int p0)
+void GameState_SetAiValue(int p0)
 {
     g_GameState.aiValue = p0;
 }

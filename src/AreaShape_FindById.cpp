@@ -1,3 +1,5 @@
+#include "game/area_shape_funcs.h"
+
 #define NULL 0
 
 #ifdef __cplusplus

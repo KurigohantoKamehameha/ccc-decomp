@@ -1,3 +1,9 @@
+#include "game/glyph_map_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/save_data_funcs.h"
+#include "game/var_funcs.h"
+#include "game/vfpu_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -20,13 +26,6 @@ extern const char D_08A1D190[1], D_08A1D198[1], D_08A1D1A4[1], D_08A1D1A8[1], D_
     D_08A1D1C4[1], D_08A1D1CC[1], D_08A1D1D4[1], D_08A1D1DC[1], D_08A1D1E4[1], D_08A1D1EC[1], D_08A1D1F4[1],
     D_08A1D1FC[1], D_08A1D200[1];
 extern char g_GlyphMap1[1];
-int Var_Get(int);
-int SaveData_IsClearData(void);
-int SaveData_GetNameShift(void);
-int sprintf(char *, const char *, ...);
-void sceVfpuMemset(void *, int, int);
-void sceVfpuMemcpy(void *, const void *, int);
-void GlyphMap_GetUtf8(void *, short, char *, int *);
 
 void SaveData_FormatTitle(int unused, char *out, void *o)
 {
@@ -100,7 +99,7 @@ void SaveData_FormatTitle(int unused, char *out, void *o)
     }
     s = buf;
     d = conv;
-    sceVfpuMemset(d, 0, 0x80);
+    sceVfpuMemset((unsigned char *)d, 0, 0x80);
     while ((c = *s) != 0) {
         if ((c & 0xFF) < 0x80) {
             *d = *s;
@@ -109,7 +108,7 @@ void SaveData_FormatTitle(int unused, char *out, void *o)
             d++;
             continue;
         } else {
-            GlyphMap_GetUtf8(g_GlyphMap1, (short)((unsigned char)*s << 8 | (unsigned char)s[1]), d, &n);
+            GlyphMap_GetUtf8((int)g_GlyphMap1, (short)((unsigned char)*s << 8 | (unsigned char)s[1]), d, &n);
             if (n == 1)
                 s++;
             else
@@ -117,7 +116,7 @@ void SaveData_FormatTitle(int unused, char *out, void *o)
             d += n;
         }
     }
-    sceVfpuMemcpy(out, conv, 0x80);
+    sceVfpuMemcpy((unsigned int *)out, (const unsigned int *)conv, 0x80);
 }
 #ifdef __cplusplus
 }

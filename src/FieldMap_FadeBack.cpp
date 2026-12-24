@@ -1,6 +1,6 @@
-extern "C" {
-int FieldMap_SetColor(...);
+#include "game/field_map_funcs.h"
 
+extern "C" {
 typedef struct Sub {
     char p[0x1E0];
     int v;
@@ -13,7 +13,7 @@ void FieldMap_FadeBack(unsigned int *map, unsigned int param_2)
         if (param_2 == 0) {
             map[0x19] = -1;
             map[0x18] = -1;
-            FieldMap_SetColor(map, map[0x15]);
+            FieldMap_SetColor((FieldMap *)map, map[0x15]);
             return;
         }
         map[0x19] = 0x1a * 0;

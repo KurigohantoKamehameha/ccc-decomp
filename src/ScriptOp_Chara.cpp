@@ -6,7 +6,36 @@
 #include "game/actor_funcs.h"
 #include "game/game_flags.h"
 #include "game/actor_actions.h"
-extern "C" float sceVfpuScalarAtan2(float, float);
+#include "game/field_scene_funcs.h"
+#include "game/chara_data_funcs.h"
+#include "game/area_shape_funcs.h"
+#include "game/model_funcs.h"
+#include "game/player_funcs.h"
+#include "game/vec3_funcs.h"
+#include "game/field_funcs.h"
+#include "game/event_funcs.h"
+#include "game/field_obj_funcs.h"
+#include "game/design_data_funcs.h"
+#include "game/bg_field_funcs.h"
+#include "game/field_effect_funcs.h"
+#include "game/party_funcs.h"
+#include "game/nav_grid_funcs.h"
+#include "game/field_trigger_funcs.h"
+#include "game/chara_id_funcs.h"
+#include "game/script_funcs.h"
+#include "game/chara_res_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/motion_set_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/vfpu_funcs.h"
+#include "game/script_context_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/my_room_funcs.h"
+#include "game/servant_param_funcs.h"
+#include "game/script_op_funcs.h"
+#include "game/var_funcs.h"
+#include "game/list_link_funcs.h"
+#include "game/chara_param_funcs.h"
 
 struct V3 {
     float x, y, z;
@@ -78,110 +107,40 @@ struct GameState {
 extern "C" {
 extern Save g_Save;
 extern GameState g_GameState;
-int Chara_FindIdByName(int *);
-int CharaId_IsServant(int);
-int CharaParam_FindIndex(int);
-int CharaId_IsNpc(int);
-Actor *Chara_LoadModel(int, int, int, int, int, int, void *, int, int, int, int, int, int, int, int);
-void *BgField_GetDesign(void);
-void ScriptOp_PlayMotionOf(Script *, int, int, int);
-Spawn *DesignData_FindStartMarker(void *, int);
-void Vec3_Set(V3 *, float, float, float);
-void BgField_UpdateCurrentVisibility(V3 *);
-float sinf(float);
-float cosf(float);
-void Chara_FillMp(Actor *, int, int);
 Actor *Chara_GetSlot(int);
-int BgField_GetNavigation(void);
 
-AreaShape *AreaShape_FindByGroup(int);
-int NavGrid_GetDistance(int, V3 *, int);
 void CharaPack_SetAliasById(int, int *);
 extern ActorMgr g_ActorMgr;
-void *DesignData_FindMarkerByData(void *, int);
 
 struct Marker {
     char p[0xC];
     Actor *actor;
 };
 
-Marker *AreaShape_FindByShape(void *);
-ANode *ListLink_GetNext(void *);
-void Vec3_Copy(V3 *, V3 *);
-void Vec3_Sub(V3 *, Vec3WA *, V3 *);
 float Angle_AbsDiffRad(float, float);
-double fabs(double);
-void ScriptContext_SetActor(Actor *);
-void *FieldTrigger_GetCurrentId(void);
 
 struct Pt {
     int flags;
     V3 *pos;
 };
 
-Pt *AreaShape_FindById(void *);
-void Chara_SetParamLevel(Actor *, int);
-void Vec3_AddTo(V3 *, V3 *);
-Actor *Party_IsDown(void);
-void Chara_ReleaseResources(void *, unsigned char);
-void *CharaData_Find(int);
-void CharaData_Free(void *);
 void CharaPack_ReleaseByCharaId(int);
 
 extern ScriptContext g_ScriptContext;
 extern int D_08A2A248;
 extern int D_08A2A24C;
-void *Field_Get(void);
-int FieldScene_GetAreaId(void *);
-void MotionSet_PlayRange(MotionSet *, int, int, int, int, int, float, float, float, float);
-int CharaRes_AllReady(void);
-V3 *Vec3_CopyIfSet(V3 *, void *);
 void CharaPack_SetPosition(int, V3 *);
 void CharaPack_SetRotation(int, V3 *);
 void CharaPack_SetBattleEnemyId(int, int);
 void CharaPack_SetScriptMarker(int, int);
-void Chara_SetDeathTextures(void *, int);
-void *CharaData_FindExact(int, int, int);
 void CharaPack_ReleaseByKind(int);
-int Chara_GetLevel(Actor *);
-void *memset(void *, int, unsigned int);
-int FieldEffect_CountByActor(int *);
-void *FieldEffect_GetByActor(int *, int);
 unsigned char CharaPack_GetAltData(int);
-void Var_Set(int, int);
-void *Event_Get(void);
 void CharaPack_ResetBySecondaryId(int);
-void Event_AddActorRestore(void *, int, int, int);
-void Event_AttachMotions(void *, Actor *);
 extern char D_08A1DD78[1];
 extern char D_08A1DD80[1];
-void Vec3_Normalize(V3 *, V3 *);
 void Mat4_Identity(Mat4 *);
 void Mat4_RotateY(Mat4 *, float);
-void Vec3_Transform(V3 *, Mat4 *, V3 *);
-void Vec3_Scale(V3 *, V3 *, float);
-void Vec3_Add(V3 *, V3 *, V3 *);
-void Player_SetCostume(int, int, int);
-void Player_SetColors(int, int);
-void Model_DeleteTextures(void *);
-void *MyRoom_Get(void);
-void MyRoom_FreeTexBank(void *);
-void Field_ReleaseMapResources(void);
-void Field_ReleaseSubMapPak(void);
-void *BgField_GetId(void);
-void Field_RequestSubMapPak(void *, int, int);
-void Event_RefreshCurrentPaks(int);
-int Field_IsSubMapPakReady(void);
-int Event_IsCurrentNotLoading(void);
-void Field_LoadMapTextures(void *);
-void MyRoom_LoadAssets(void *);
 extern int D_08B2964C;
-void ServantParam_Copy(void *, int, int);
-void Sound_PlaySeAt(int, V3 *, float, float, float, float);
-int Chara_GetMaxHp(Actor *);
-void Chara_SetHp(Actor *, int);
-int Chara_GetMaxMp(Actor *);
-void Chara_SetMp(Actor *, int);
 void CharaPack_RequestNew(int, int);
 
 struct Mark {
@@ -189,16 +148,11 @@ struct Mark {
     V3 pos;
 };
 
-Mark *FieldObj_FindByName(int *, int);
 extern char D_08A1DD88[1];
 extern char D_08A1DD90[1];
 void CharaPack_SaveTransformById(int);
 void CharaPack_UnloadByCharaId(int);
 void CharaPack_ReloadByName(const void *);
-int Chara_GetMp(Actor *);
-int *Script_GetCodeAddr(Script *, int);
-int CharaId_IsEnemy(int);
-void Player_SetAccessoryFlags(int, int);
 
 struct Attach {
     char p[0xF0];
@@ -206,7 +160,6 @@ struct Attach {
 };
 
 void CharaPack_Spawn(int, int, int, int, int, int, int, void *, int, int, int, int, int, int, int, int, int, int, int);
-unsigned int strlen(const char *);
 }
 
 #define SKIP_STR(p)                                                                                                    \
@@ -216,7 +169,7 @@ unsigned int strlen(const char *);
         (p) = p_ + ((n_ + 3) & ~3) / 4;                                                                                \
     } while (0)
 
-extern "C" int *ScriptOp_Chara(Script *s)
+int *ScriptOp_Chara(Script *s)
 {
     Actor *cur = 0;
     static Pos3W s_v0(0.0f, 0.0f, 0.0f);
@@ -299,7 +252,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         int azid;
         s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
         s->pc = Script_ReadOperand(s, s->pc, &c);
-        azid = Chara_FindIdByName(s->pc);
+        azid = Chara_FindIdByName((const char *)s->pc);
         if (CharaId_IsServant(azid) && g_Save.charaId != azid) {
             aaaok = 0;
         }
@@ -312,7 +265,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             }
             Actor *act;
             act =
-                Chara_LoadModel(1, *a, azid, *b, CharaParam_FindIndex(azid), 1, (void *)0, azan, 0, -1, 1, 0, 0, 0, 0);
+                Chara_LoadModel(1, *a, azid, *b, CharaParam_FindIndex(azid), 1, (int)((void *)0), azan, 0, -1, 1, 0, 0, 0, 0);
             if (act != 0) {
                 act->flags = 0x800141 | act->flags;
                 if (0x40 & g_GameState.flags) {
@@ -403,10 +356,10 @@ extern "C" int *ScriptOp_Chara(Script *s)
             int ol75018;
             ol75018 = *a;
             ol18552 = ol75018;
-            cur = Chara_LoadModel(ol27816, ol18552 * 2, id1, -1, k1, 1, p1, 1, 1, m1, 1, 0, 0, 0, 0);
+            cur = Chara_LoadModel(ol27816, ol18552 * 2, id1, -1, k1, 1, (int)p1, 1, 1, m1, 1, 0, 0, 0, 0);
             if (cur != 0) {
                 int ast = g_GameState.entryPoint;
-                void *spawn = BgField_GetDesign();
+                void *spawn = (void *)BgField_GetDesign();
                 cur->flags |= 0x5000;
                 if (*a == 1)
                     cur->flags |= 0x800000;
@@ -424,14 +377,14 @@ extern "C" int *ScriptOp_Chara(Script *s)
                         ast = ol97982;
                     }
                     Spawn *sp;
-                    sp = DesignData_FindStartMarker(spawn, ast);
+                    sp = (Spawn *)DesignData_FindStartMarker((DesignData *)spawn, ast);
                     if (0 != sp) {
                         Actor_SetPosVec(cur, (V3 *)sp->pos);
                         Actor_SetRotY(cur, sp->rot);
                     } else {
                         V3 z;
                         V3 *pk_z = &z;
-                        Vec3_Set(&z, 0.0f, 0.0f, 0.0f);
+                        Vec3_Set((Vec3 *)&z, 0.0f, 0.0f, 0.0f);
                         Actor_SetPosVec(cur, &z);
                         Actor_SetRotY(cur, 0.0f);
                     }
@@ -451,7 +404,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         }
         int ol20890 = *a;
         int ol33155 = *a;
-        Actor *act2 = Chara_LoadModel(ol20890, ol33155 * 2 + 1, id2, -1, k2, 1, p2, 1, 1, am2, 1, 0, 0, 0, 0);
+        Actor *act2 = Chara_LoadModel(ol20890, ol33155 * 2 + 1, id2, -1, k2, 1, (int)p2, 1, 1, am2, 1, 0, 0, 0, 0);
         if (0 == act2) {
             break;
         }
@@ -508,10 +461,10 @@ extern "C" int *ScriptOp_Chara(Script *s)
         SKIP_STR(s->pc);
         if (!act)
             break;
-        void *spawn = BgField_GetDesign();
+        void *spawn = (void *)BgField_GetDesign();
         if (!spawn)
             break;
-        Spawn *sp = DesignData_FindStartMarker(spawn, *a);
+        Spawn *sp = (Spawn *)DesignData_FindStartMarker((DesignData *)spawn, *a);
         if (sp == 0)
             break;
         Actor_MoveTo(act, (V3 *)sp->pos, *t);
@@ -531,7 +484,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             break;
         }
         void *spawn;
-        spawn = BgField_GetDesign();
+        spawn = (void *)BgField_GetDesign();
         if (!spawn) {
             break;
         }
@@ -544,7 +497,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         ol46790 = aol99254;
         zaol41939 = ol46790;
         Spawn *sp;
-        sp = DesignData_FindStartMarker(spawn, zaol41939);
+        sp = (Spawn *)DesignData_FindStartMarker((DesignData *)spawn, zaol41939);
         if (!sp) {
             break;
         }
@@ -566,10 +519,10 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->res2 = 0;
         if (!act)
             break;
-        void *spawn = BgField_GetDesign();
+        void *spawn = (void *)BgField_GetDesign();
         if (spawn == 0)
             break;
-        Spawn *sp = DesignData_FindStartMarker(spawn, *a);
+        Spawn *sp = (Spawn *)DesignData_FindStartMarker((DesignData *)spawn, *a);
         if (!sp)
             break;
         int r = Actor_TurnToRad(act, sp->rot, *t);
@@ -668,7 +621,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
                 V3 pos;
                 V3 *pk_pos = &pos;
                 Actor_GetPos(act, &pos);
-                int d = NavGrid_GetDistance(BgField_GetNavigation(), &pos, (*(int *)&e->shape)) - *b;
+                int d = NavGrid_GetDistance((NavGrid *)BgField_GetNavigation(), &pos, (const void *)(*(int *)&e->shape)) - *b;
                 s->res = d;
                 s->res2 = d;
             } else {
@@ -772,12 +725,12 @@ extern "C" int *ScriptOp_Chara(Script *s)
             break;
         }
         void *spawn;
-        spawn = BgField_GetDesign();
+        spawn = (void *)BgField_GetDesign();
         if (spawn == 0) {
             break;
         }
         Spawn *sp;
-        sp = DesignData_FindStartMarker(spawn, zaaazzk);
+        sp = (Spawn *)DesignData_FindStartMarker((DesignData *)spawn, zaaazzk);
         if (0 == sp) {
             break;
         }
@@ -820,12 +773,12 @@ extern "C" int *ScriptOp_Chara(Script *s)
             break;
         }
         void *p;
-        p = DesignData_FindMarkerByData(BgField_GetDesign(), *a);
+        p = DesignData_FindMarkerByData((DesignData *)BgField_GetDesign(), *a);
         if (p == 0) {
             break;
         }
         Marker *m;
-        m = AreaShape_FindByShape(p);
+        m = (Marker *)AreaShape_FindByShape(p);
         if (m)
             m->actor = act;
         Actor_GetPos(act, (V3 *)p);
@@ -844,7 +797,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         for (i = 0; i < 4; i++) {
             ANode *n;
             AList *l = &g_ActorMgr.lists[i];
-            for (n = ListLink_GetNext(l); n != (ANode *)l; n = ListLink_GetNext(n)) {
+            for (n = (ANode *)ListLink_GetNext(l); n != (ANode *)l; n = (ANode *)ListLink_GetNext(n)) {
                 Actor *act = n->actor;
                 if (act->flags & 0x80008) {
                     act->flags &= ~0x80008;
@@ -866,7 +819,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             AList *l = &g_ActorMgr.lists[i];
             ANode *n;
             n = 0;
-            for (n = ListLink_GetNext(l); n != (ANode *)l; n = ListLink_GetNext(n)) {
+            for (n = (ANode *)ListLink_GetNext(l); n != (ANode *)l; n = (ANode *)ListLink_GetNext(n)) {
                 Actor *act = n->actor;
                 Actor_GetPos(act, &(*(V3 *)&act->returnPos));
                 act->returnPitch = 0.0f;
@@ -886,7 +839,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             AList *l = &g_ActorMgr.lists[i];
             ANode *n;
             n = 0;
-            for (n = ListLink_GetNext(l); n != (ANode *)l; n = ListLink_GetNext(n)) {
+            for (n = (ANode *)ListLink_GetNext(l); n != (ANode *)l; n = (ANode *)ListLink_GetNext(n)) {
                 Actor *act;
                 act = n->actor;
                 if ((act->flags & 0x11) == 0x11) {
@@ -949,7 +902,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         Actor_GetPos(tgt, (V3 *)&pa);
         Actor_GetPos(who, (V3 *)&pb);
         float azazdiff;
-        Vec3_Sub((V3 *)&pb, &d, (V3 *)&pa);
+        Vec3_Sub((int)((V3 *)&pb), (Vec3 *)&d, (V3 *)&pa);
         azazdiff = 0;
         pa = d;
         azazdiff = Angle_AbsDiffRad(sceVfpuScalarAtan2(pa.x, pa.z), tgt->returnYaw);
@@ -1164,7 +1117,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->pc = Script_ReadOpOperand(s, pc, (int **)&t);
         Actor *act = Actor_FindByName((const char *)s->pc);
         SKIP_STR(s->pc);
-        Pt *m = AreaShape_FindById(FieldTrigger_GetCurrentId());
+        Pt *m = (Pt *)AreaShape_FindById((int)FieldTrigger_GetCurrentId());
         s->res = 0;
         s->res2 = 0;
         if (!m || !act) {
@@ -1189,7 +1142,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         for (i = 0; i < 4; i++) {
             AList *l = &g_ActorMgr.lists[i];
             ANode *n;
-            for (n = ListLink_GetNext(l); n != (ANode *)l; n = ListLink_GetNext(n)) {
+            for (n = (ANode *)ListLink_GetNext(l); n != (ANode *)l; n = (ANode *)ListLink_GetNext(n)) {
                 if (n->actor)
                     Actor_SuspendLookAt(n->actor);
             }
@@ -1313,7 +1266,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             v.x = v_src->x;
             v.y = v_src->y;
             v.z = v_src->z;
-            Vec3_AddTo(&v, &(*(V3 *)&act->position));
+            Vec3_AddTo((Vec3W *)&v, (Vec3W *)(&(*(V3 *)&act->position)));
             Actor_MoveTo(act, &v, *t);
         }
         s->pc += 3;
@@ -1341,7 +1294,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         act = Actor_FindByName((const char *)s->pc);
         SKIP_STR(s->pc);
         void *spawn;
-        spawn = BgField_GetDesign();
+        spawn = (void *)BgField_GetDesign();
         s->res = 0;
         s->res2 = 0;
         if (!spawn || !act) {
@@ -1353,7 +1306,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         ol9409 = *a;
         ol23429 = ol9409;
         Spawn *sp;
-        sp = DesignData_FindStartMarker(spawn, ol23429);
+        sp = (Spawn *)DesignData_FindStartMarker((DesignData *)spawn, ol23429);
         if (0 == sp) {
             break;
         }
@@ -1455,7 +1408,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         ActorMgr_SetNoCollideEnemies(ol5559);
         break;
     case 108: {
-        Actor *r = Party_IsDown();
+        Actor *r = (Actor *)Party_IsDown();
         s->res = (int)r;
         s->res2 = (int)r;
         s->pc += 1;
@@ -1479,10 +1432,10 @@ extern "C" int *ScriptOp_Chara(Script *s)
             void *pp = g_Save.servantParam;
             void *x = Actor_FindById(id);
             if (x)
-                Chara_ReleaseResources(x, 1);
+                Chara_ReleaseResources((Actor *)x, 1);
             void *y = CharaData_Find(id);
             if (y)
-                CharaData_Free(y);
+                CharaData_Free((CharacterData *)y);
             CharaPack_ReleaseByCharaId(id);
             CharaPack_Spawn(0, 1, id, 1, -1, k, 1, pp, 1, 1, g_Save.servantCostume, 1, -1, 0, 0, 0, 0, 0, 0);
         }
@@ -1511,7 +1464,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         int aazflag = pc[10];
         s->pc += 11;
         int zzid;
-        zzid = Chara_FindIdByName(s->pc);
+        zzid = Chara_FindIdByName((const char *)s->pc);
         int zok = 1;
         if (CharaId_IsServant(zzid) && g_Save.charaId != zzid) {
             zok = 0;
@@ -1586,10 +1539,10 @@ extern "C" int *ScriptOp_Chara(Script *s)
         ak2 = CharaParam_FindIndex(id2);
         if (-1 != azid1) {
             void *fl;
-            fl = Field_Get();
+            fl = (void *)Field_Get();
             if (fl == 0) {
                 CharaPack_Spawn(kind, kind * 2, azid1, mode1, -1, k1, 1, p1, 1, 1, m1, 1, zr1, 0, 0, 0, 0, 0, f);
-            } else if (FieldScene_GetAreaId(fl) == 0x45) {
+            } else if (FieldScene_GetAreaId((FieldScene *)fl) == 0x45) {
                 CharaPack_Spawn(kind, 2 * kind, azid1, mode1, -1, k1, 1, p1, 1, 1, m1, 2, zr1, 0, 0, 0, 0, 0, f);
             } else {
                 CharaPack_Spawn(kind, 2 * kind, azid1, mode1, -1, k1, 1, p1, 1, 1, m1, 1, zr1, 0, 0, 0, 0, 0, f);
@@ -1707,7 +1660,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             Chara_ReleaseResources(act, 1);
             y = CharaData_Find(id);
             if (0 != y) {
-                CharaData_Free(y);
+                CharaData_Free((CharacterData *)y);
             }
             if (!slot) {
                 pp = g_Save.masterId;
@@ -1752,7 +1705,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         if (act) {
             V3 *pk_v;
             V3 v;
-            Vec3_Set(&v, x, y, z);
+            Vec3_Set((Vec3 *)&v, x, y, z);
             pk_v = &v;
             Actor_TurnTowardPosition(act, &v, azr);
         }
@@ -1795,9 +1748,9 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->pc = pc + 3;
         Actor *act = Actor_FindByName((const char *)s->pc);
         if (act) {
-            void *spawn = BgField_GetDesign();
+            void *spawn = (void *)BgField_GetDesign();
             if (spawn != 0) {
-                Spawn *sp = DesignData_FindStartMarker(spawn, k);
+                Spawn *sp = (Spawn *)DesignData_FindStartMarker((DesignData *)spawn, k);
                 if (sp) {
                     Actor_SetPosVec(act, (V3 *)sp->pos);
                     Actor_SetRotY(act, sp->rot);
@@ -1866,7 +1819,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         int y = pc[4];
         int q = pc[5];
         s->pc = pc + 6;
-        int id = Chara_FindIdByName(s->pc);
+        int id = Chara_FindIdByName((const char *)s->pc);
         if (!Actor_FindByKind(kind)) {
             int ok = 1;
             if (CharaId_IsServant(id) && g_Save.charaId != id)
@@ -1899,7 +1852,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         void *z = CharaData_FindExact(id, y, x);
         if (!z)
             break;
-        CharaData_Free(z);
+        CharaData_Free((CharacterData *)z);
         CharaPack_ReleaseByKind(kind);
         break;
     }
@@ -1941,8 +1894,8 @@ extern "C" int *ScriptOp_Chara(Script *s)
             pp = 0;
             cnt = 0;
             memset(ents, 0, sizeof(ents));
-            for (i = 0; i < FieldEffect_CountByActor(zname); i++) {
-                ents[cnt] = (Attach *)FieldEffect_GetByActor(zname, i);
+            for (i = 0; i < FieldEffect_CountByActor((int)zname); i++) {
+                ents[cnt] = (Attach *)FieldEffect_GetByActor((int)zname, i);
                 cnt++;
             }
             e = CharaPack_GetAltData(aid);
@@ -1951,7 +1904,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             Chara_ReleaseResources(act, 1);
             y = CharaData_Find(aid);
             if (y != 0)
-                CharaData_Free(y);
+                CharaData_Free((CharacterData *)y);
             int second = 1;
             int current = slot;
             if (slot == 0) {
@@ -1975,7 +1928,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
                 aw = 4;
             else
                 aw = aw;
-            void *event = Event_Get();
+            void *event = (void *)Event_Get();
             aev = 0;
             if (event)
                 aev = 1;
@@ -1990,11 +1943,11 @@ extern "C" int *ScriptOp_Chara(Script *s)
                 Actor_SetPosVec(na, &pos);
                 Actor_SetRotationVec(na, &rot);
                 Actor_SetScriptEntry(na, scriptEntry);
-                evp = Event_Get();
+                evp = (void *)Event_Get();
                 if (evp) {
                     if (e == 0)
-                        Event_AddActorRestore(evp, aid, zbx, by);
-                    Event_AttachMotions(evp, na);
+                        Event_AddActorRestore((int)evp, aid, zbx, by);
+                    Event_AttachMotions((Event *)evp, na);
                 }
             }
         }
@@ -2015,17 +1968,17 @@ extern "C" int *ScriptOp_Chara(Script *s)
             V3 res;
             Vec3_CopyIfSet(&pos, Actor_BackupPos(a1));
             Vec3_CopyIfSet(&rot, Actor_GetRotation(a1));
-            Vec3_Set(&up, 0.0f, 0.0f, 1.0f);
-            Vec3_Normalize(&up, &tmp);
+            Vec3_Set((Vec3 *)&up, 0.0f, 0.0f, 1.0f);
+            Vec3_Normalize((int)&up, (Vec3 *)&tmp);
             Mat4_Identity(&m);
             Mat4_RotateY(&m, rot.y);
             Mat4_RotateY(&m, (float)zaaaaaang * 3.1415927f / 180.0f);
-            Vec3_Transform(&up, &m, &up);
+            Vec3_Transform((Vec3 *)&up, &m, (Vec3 *)&up);
             float distance = 0.84f;
             V3 *result = &res;
-            Vec3_Scale(&up, &t, -1.0f);
-            Vec3_Scale(&t, &u, distance);
-            Vec3_Add(&pos, result, &u);
+            Vec3_Scale((int)&up, (Vec3 *)&t, -1.0f);
+            Vec3_Scale((int)&t, (Vec3 *)&u, distance);
+            Vec3_Add((int)&pos, (Vec3 *)result, &u);
             Actor_SetPosVec(a2, result);
             Actor_SetRotationVec(a2, &rot);
         }
@@ -2071,18 +2024,18 @@ extern "C" int *ScriptOp_Chara(Script *s)
             void *y;
             y = CharaData_Find(zzzaid);
             if (y) {
-                CharaData_Free(y);
+                CharaData_Free((CharacterData *)y);
             }
             CharaPack_ReleaseByCharaId(zzzaid);
         }
         void *q;
-        q = MyRoom_Get();
+        q = (void *)MyRoom_Get();
         if (0 != q) {
-            MyRoom_FreeTexBank(q);
+            MyRoom_FreeTexBank((MyRoom *)q);
         }
         Field_ReleaseMapResources();
         Field_ReleaseSubMapPak();
-        Field_RequestSubMapPak(BgField_GetId(), -1, zzzfld);
+        Field_RequestSubMapPak((int)BgField_GetId(), -1, zzzfld);
         Event_RefreshCurrentPaks(zzzfld);
         break;
     }
@@ -2096,7 +2049,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
     case 139: {
         int id;
         id = 0;
-        Field_LoadMapTextures(BgField_GetId());
+        Field_LoadMapTextures((int)BgField_GetId());
         id = g_Save.charaId;
         int zk;
         int slot;
@@ -2109,9 +2062,9 @@ extern "C" int *ScriptOp_Chara(Script *s)
         CharaPack_SetPosition(slot, (V3 *)&s_v0);
         CharaPack_SetRotation(slot, (V3 *)&s_v1);
         void *q;
-        q = MyRoom_Get();
+        q = (void *)MyRoom_Get();
         if (q != 0)
-            MyRoom_LoadAssets(q);
+            MyRoom_LoadAssets((MyRoom *)q);
         s->pc += 1;
         break;
     }
@@ -2169,7 +2122,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
     case 145:
         g_Save.charaId = g_Save.chosenServantId;
         g_Save.servantCostume = g_Save.chosenServantCostume;
-        ServantParam_Copy(g_Save.servantParam, CharaParam_FindIndex(g_Save.charaId), g_Save.servantLevel);
+        ServantParam_Copy((ServantParam *)g_Save.servantParam, CharaParam_FindIndex(g_Save.charaId), g_Save.servantLevel);
         s->pc += 1;
         break;
     case 146: {
@@ -2179,7 +2132,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         Actor *act = Actor_FindByName((const char *)(pc + 4));
         if (act != 0) {
             V3 v;
-            Vec3_Set(&v, x, y, z);
+            Vec3_Set((Vec3 *)&v, x, y, z);
             Actor_SetPosVec(act, &v);
         }
         s->pc += 4;
@@ -2192,7 +2145,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             act->respawnTime = 0;
             V3 tmp;
             V3 *pk_tmp = &tmp;
-            Sound_PlaySeAt(0x3F, Vec3_CopyIfSet(&tmp, (V3 *)&act->spawnPos.x), 5.0f, 24.0f, 1.0f, 0.0f);
+            Sound_PlaySeAt(0x3F, (int)(V3 *)Vec3_CopyIfSet(&tmp, (V3 *)&act->spawnPos.x), 5.0f, 24.0f, 1.0f, 0.0f);
             Actor_SetPosVec(act, (V3 *)&act->spawnPos.x);
             Actor_SetAiState(act, 0);
             ActorMgr_Link(act);
@@ -2304,7 +2257,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         int v = s->pc[1];
         float f = ((float *)s->pc)[2];
         s->pc += 3;
-        Mark *mk = FieldObj_FindByName(name2, v);
+        Mark *mk = (Mark *)FieldObj_FindByName((const char *)name2, v);
         if (act && mk)
             Actor_TurnTowardPosition(act, &mk->pos, f);
         break;
@@ -2363,7 +2316,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             Chara_ReleaseResources(cur, 1);
             void *y = CharaData_Find(cur->id);
             if (0 != y)
-                CharaData_Free(y);
+                CharaData_Free((CharacterData *)y);
             CharaPack_ReleaseByKind(kind);
         }
         s->pc += 2;
@@ -2377,7 +2330,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             Chara_ReleaseResources(act, 1);
             void *y = CharaData_Find(id);
             if (y != 0)
-                CharaData_Free(y);
+                CharaData_Free((CharacterData *)y);
             CharaPack_UnloadByCharaId(id);
         }
         s->pc += 1;
@@ -2391,7 +2344,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             Chara_ReleaseResources(act, 1);
             void *y = CharaData_Find(id);
             if (y) {
-                CharaData_Free(y);
+                CharaData_Free((CharacterData *)y);
             }
             CharaPack_UnloadByCharaId(id);
         }
@@ -2459,7 +2412,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             Chara_ReleaseResources(act, 1);
             void *y = CharaData_Find(id);
             if (y) {
-                CharaData_Free(y);
+                CharaData_Free((CharacterData *)y);
             }
             CharaPack_UnloadByCharaId(id);
         }
@@ -2557,7 +2510,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         for (i = 0; i < 4; i++) {
             AList *l = &g_ActorMgr.lists[i];
             ANode *n;
-            for (n = ListLink_GetNext(l); n != (ANode *)l; n = ListLink_GetNext(n)) {
+            for (n = (ANode *)ListLink_GetNext(l); n != (ANode *)l; n = (ANode *)ListLink_GetNext(n)) {
                 Actor *act = n->actor;
                 if (act) {
                     act->flags |= 8;
@@ -2582,7 +2535,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->pc = p;
         if (actor) {
             if (!(actor->flags & 0x20))
-                s->pc = Script_GetCodeAddr(s, s->pc[1]);
+                s->pc = (int *)Script_GetCodeAddr(s, s->pc[1]);
             else
                 s->pc = s->pc + 2;
         } else {
@@ -2600,7 +2553,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         s->pc = p;
         if (actor) {
             if ((actor->flags & 0x20) != 0)
-                s->pc = Script_GetCodeAddr(s, s->pc[1]);
+                s->pc = (int *)Script_GetCodeAddr(s, s->pc[1]);
             else
                 s->pc = s->pc + 2;
         } else {
@@ -2635,7 +2588,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             l = &g_ActorMgr.lists[i];
             ANode *n;
             n = 0;
-            for (n = ListLink_GetNext(l); n != (ANode *)l; n = ListLink_GetNext(n)) {
+            for (n = (ANode *)ListLink_GetNext(l); n != (ANode *)l; n = (ANode *)ListLink_GetNext(n)) {
                 Actor *act = n->actor;
                 if (act && CharaId_IsEnemy(act->id))
                     act->stateFlags |= 0x10000000;
@@ -2650,7 +2603,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         for (i = 0; i < 4; i++) {
             AList *l = &g_ActorMgr.lists[i];
             ANode *n;
-            for (n = ListLink_GetNext(l); n != (ANode *)l; n = ListLink_GetNext(n)) {
+            for (n = (ANode *)ListLink_GetNext(l); n != (ANode *)l; n = (ANode *)ListLink_GetNext(n)) {
                 Actor *act = n->actor;
                 if (act && CharaId_IsEnemy(act->id)) {
                     act->stateFlags &= ~0x10000000;

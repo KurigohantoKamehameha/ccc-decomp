@@ -1,7 +1,7 @@
-extern "C" void *Heap_Get(int);
-extern "C" void Heap_FreeOrFail(void *, void *);
+#include "game/chara_anim_paks_funcs.h"
+#include "game/heap_funcs.h"
 
-extern "C" void CharaAnimPaks_Delete(void *p)
+void CharaAnimPaks_Delete(void *p)
 {
     Heap_FreeOrFail(Heap_Get(3), p);
 }

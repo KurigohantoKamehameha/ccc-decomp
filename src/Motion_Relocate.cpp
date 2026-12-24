@@ -1,4 +1,5 @@
 #include "game/motion.h"
+#include "game/motion_funcs.h"
 extern "C" {
 struct Item {
     char pad00[0x40];

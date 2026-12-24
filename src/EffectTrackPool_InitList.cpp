@@ -1,8 +1,9 @@
 #include "game/effect_track.h"
+#include "game/effect_track_funcs.h"
+#include "game/effect_track_pool_funcs.h"
 
 extern "C" {
 extern struct EffectTrackPool g_EffectTrackPool;
-void EffectTrack_Clear(struct EffectTrack *);
 
 char *EffectTrackPool_InitList(char *base, int n, int arg2, int arg3)
 {

@@ -1,8 +1,9 @@
 #include "game/movie_flags.h"
+#include "game/movie_flags_funcs.h"
 
 extern "C" int sceKernelUnlockMutex(int, int);
 
-extern "C" int MovieFlags_Unlock(MovieFlags *movieFlags)
+int MovieFlags_Unlock(MovieFlags *movieFlags)
 {
     int ret = 0x0;
     if (!(movieFlags->mutex <= 0)) {

@@ -1,14 +1,13 @@
 #include "game/effect_pack.h"
+#include "game/effect_pack_funcs.h"
+#include "game/libc_funcs.h"
 
 struct P {
     const char *name;
     int val;
 };
 
-extern "C" int strlen(const char *);
-extern "C" int strncasecmp(const char *, const char *, int);
-
-extern "C" int EffectPack_FindEffect(EffectPack *effectPack, const char *s)
+int EffectPack_FindEffect(EffectPack *effectPack, const char *s)
 {
     int n = effectPack->effectCount;
     int len = strlen(s);

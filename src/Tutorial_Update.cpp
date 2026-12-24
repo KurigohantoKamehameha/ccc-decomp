@@ -1,11 +1,11 @@
 extern "C" {
 #include "game/pad.h"
 #include "game/tutorial.h"
+#include "game/game_state_funcs.h"
+#include "game/screen_fx_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/tutorial_funcs.h"
 extern void *g_Sound;
-int Tutorial_LoadAssets(Tutorial *);
-void GameState_Set(int);
-void Sound_PlaySeIndex(void *, int, bool, int, int, int);
-void ScreenFx_StartFade(int, int, int, int);
 
 inline bool Hit(int i)
 {
@@ -14,7 +14,7 @@ inline bool Hit(int i)
 
 inline void Play(int id, bool ch)
 {
-    Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, 0x7F, 0x40);
 }
 
 inline int Clamp(const int &v, const int &lo, const int &hi)

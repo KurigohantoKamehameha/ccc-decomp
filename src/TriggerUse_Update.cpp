@@ -1,13 +1,10 @@
 #include "game/mob.h"
 #include "game/trigger_use.h"
+#include "game/trigger_use_funcs.h"
+#include "game/mob_funcs.h"
 extern "C" int Pak_PendingCount(void);
-extern "C" void TriggerUse_LoadAssets(TriggerUse *);
-extern "C" void Mob_Play(Mob *, int, int, int);
-extern "C" void Mob_Update(Mob *);
-extern "C" void Mob_UpdateParts(void *, int, int *, int *);
-extern "C" void TriggerUse_PlaySe(TriggerUse *);
 
-extern "C" void TriggerUse_Update(TriggerUse *triggerUse)
+void TriggerUse_Update(TriggerUse *triggerUse)
 {
     switch (triggerUse->state) {
     case 0:
@@ -30,7 +27,7 @@ extern "C" void TriggerUse_Update(TriggerUse *triggerUse)
             break;
         }
         Mob_Update(((Mob *)triggerUse->mob));
-        Mob_UpdateParts(((Mob *)triggerUse->mob)->layout, 0, 0, 0);
+        Mob_UpdateParts((MobLayout *)(((Mob *)triggerUse->mob)->layout), 0, 0, 0);
         TriggerUse_PlaySe(triggerUse);
         break;
     }

@@ -1,11 +1,10 @@
 #include "game/battle_effect_paths.h"
+#include "game/battle_effect_loader_funcs.h"
+#include "game/battle_effect_paths_funcs.h"
+#include "game/battle_mem_funcs.h"
+#include "game/pak_funcs.h"
 
 extern "C" {
-int BattleEffectPaths_GetUnit(...);
-int BattleMem_New(...);
-int BattleMem_Free(...);
-int Pak_Open(...);
-
 void BattleEffectLoader_ReopenPacks(BattleEffectLoader *loader)
 {
     int iVar1;
@@ -13,9 +12,9 @@ void BattleEffectLoader_ReopenPacks(BattleEffectLoader *loader)
 
     iVar2 = 0;
     do {
-        iVar1 = BattleEffectPaths_GetUnit((char *)&loader->paths, iVar2);
+        iVar1 = (int)BattleEffectPaths_GetUnit(&loader->paths, iVar2);
         if (iVar1 != 0) {
-            Pak_Open(iVar1, 0x40000, 0xffffffff, BattleMem_New, BattleMem_Free);
+            Pak_Open((const char *)iVar1, 0x40000, 0xffffffff, (int)BattleMem_New, (int)BattleMem_Free);
         }
         iVar2 = iVar2 + 1;
     } while (iVar2 < 4);

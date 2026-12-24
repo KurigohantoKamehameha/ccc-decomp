@@ -1,9 +1,8 @@
 #include "game/actor_funcs.h"
+#include "game/day_funcs.h"
+#include "game/field_funcs.h"
 
 extern "C" {
-extern int Day_GetRound(void);
-extern void Field_PlayEncounterEffect(Actor *, Actor *);
-
 int Actor_StartAutoBattle(Actor *actor)
 {
     Actor *target = Actor_FindNearestByLevel(actor, 0, -1, 0);

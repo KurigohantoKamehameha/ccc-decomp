@@ -1,15 +1,10 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/actor_flag_groups.h"
 #include "game/effect.h"
 #include "game/actor_funcs.h"
+#include "game/area_shape_funcs.h"
+#include "game/field_effect_funcs.h"
 
 extern "C" {
-extern int FieldEffect_CountByActor(const char *);
-extern Effect *FieldEffect_GetByActor(const char *, int);
-extern void FieldEffect_Delete(Effect *);
-extern unsigned int *AreaShape_FindByActor(Actor *);
-
 void Actor_ShowByName(const char *name, int enabled)
 {
     Actor *actor = Actor_FindByName(name);
@@ -18,22 +13,22 @@ void Actor_ShowByName(const char *name, int enabled)
     if (!enabled) {
         if (actor->flags & ACTOR_UNLINKED)
             return;
-        int count = FieldEffect_CountByActor(name);
+        int count = FieldEffect_CountByActor((int)name);
         int i;
         for (i = 0; i < count; ++i) {
-            Effect *effect = FieldEffect_GetByActor(name, i);
+            Effect *effect = (Effect *)FieldEffect_GetByActor((int)name, i);
             if (effect && (effect->key == 0x11F4000 || effect->key == 0x11F4002))
-                FieldEffect_Delete(effect);
+                FieldEffect_Delete((int)effect);
         }
         ActorMgr_Unlink(actor);
-        unsigned int *flags = AreaShape_FindByActor(actor);
+        unsigned int *flags = (unsigned int *)AreaShape_FindByActor(actor);
         if (flags)
             *flags |= 1;
     } else {
         if (!(actor->flags & ACTOR_UNLINKED))
             return;
         ActorMgr_Link(actor);
-        unsigned int *flags = AreaShape_FindByActor(actor);
+        unsigned int *flags = (unsigned int *)AreaShape_FindByActor(actor);
         if (flags)
             *flags &= ~1u;
     }

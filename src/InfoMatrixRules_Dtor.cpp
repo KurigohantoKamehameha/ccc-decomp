@@ -1,6 +1,7 @@
-#include "game/funcs.h"
+#include "game/info_matrix_rules_funcs.h"
+#include "game/mem_funcs.h"
 
-extern "C" void InfoMatrixRules_Dtor(void *p, int flag)
+void InfoMatrixRules_Dtor(void *p, int flag)
 {
     if (p && (flag & 1))
         Mem_Free(p);

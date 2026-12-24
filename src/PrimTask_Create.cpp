@@ -1,4 +1,6 @@
 #include "game/funcs.h"
+#include "game/mem_funcs.h"
+#include "game/prim_task_funcs.h"
 
 struct C {
     char pad[0x44];
@@ -10,7 +12,7 @@ extern "C" char D_08A2D4B0[];
 extern "C" void *g_RootTask;
 extern "C" C *g_PrimTask;
 
-extern "C" void PrimTask_Create(void)
+void PrimTask_Create(void)
 {
     C *r = 0;
     C *p = (C *)Mem_New(0x48);

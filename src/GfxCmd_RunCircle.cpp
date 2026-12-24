@@ -1,16 +1,11 @@
 #include "game/gfx_cmds.h"
 #include "game/gfx_vertex.h"
+#include "game/gfx_cmd_funcs.h"
+#include "game/gfx_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/psp_funcs.h"
 
 extern "C" {
-TexColorVertex *sceGuGetMemory(int);
-int Gfx_UseTexture(int);
-void Gfx_BindTexture(int, int, int);
-void sceGuDisable(int);
-void sceGuDrawArray(int, int, int, void *, void *);
-void sceGuEnable(int);
-float cosf(float);
-float sinf(float);
-
 int GfxCmd_RunCircle(GfxCircleCmd *gfxCircleCmd)
 {
     TexColorVertex *v = sceGuGetMemory((gfxCircleCmd->segments + 2) * sizeof(TexColorVertex));
@@ -19,8 +14,8 @@ int GfxCmd_RunCircle(GfxCircleCmd *gfxCircleCmd)
     int i;
     TexColorVertex *p;
     v[0].color = gfxCircleCmd->centerColor;
-    t = Gfx_UseTexture(gfxCircleCmd->texture);
-    Gfx_BindTexture(t, gfxCircleCmd->blend, gfxCircleCmd->texture);
+    t = (int)Gfx_UseTexture(gfxCircleCmd->texture);
+    Gfx_BindTexture((TexRef *)t, gfxCircleCmd->blend, gfxCircleCmd->texture);
     if (!t)
         sceGuDisable(9);
     v[0].x = gfxCircleCmd->centerX;
@@ -37,7 +32,7 @@ int GfxCmd_RunCircle(GfxCircleCmd *gfxCircleCmd)
         v[i + 1].y += gfxCircleCmd->centerY;
         v[i + 1].color = gfxCircleCmd->edgeColor;
     }
-    sceGuDrawArray(5, 0x80019F, gfxCircleCmd->segments + 2, 0, v);
+    sceGuDrawArray(5, (void *)0x80019F, gfxCircleCmd->segments + 2, 0, v);
     if (!t)
         sceGuEnable(9);
     return 1;

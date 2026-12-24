@@ -1,7 +1,7 @@
 #include "game/save.h"
-struct MyRoom;
+#include "game/my_room_funcs.h"
 
-extern "C" int MyRoom_IsServantCostume(MyRoom *myRoom, int x)
+int MyRoom_IsServantCostume(MyRoom *myRoom, int x)
 {
     unsigned int v = -1;
     switch (g_Save.servantCostume) {

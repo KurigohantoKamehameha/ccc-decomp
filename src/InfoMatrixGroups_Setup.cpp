@@ -1,5 +1,6 @@
-struct MenuGroups;
-extern "C" int Flag_Get(int);
+#include "game/flag_funcs.h"
+#include "game/info_mat_pop_funcs.h"
+#include "game/info_matrix_groups_funcs.h"
 
 struct G {
     int f0[6], f18[6], f30[6];
@@ -31,12 +32,7 @@ struct G {
     }
 };
 
-extern "C" {
-int InfoMatPop_IndexToId(int);
-int InfoMatPop_GetLastFlag(int, int *);
-}
-
-extern "C" void InfoMatrixGroups_Setup(MenuGroups *g, int *a, int *b, int id)
+void InfoMatrixGroups_Setup(MenuGroups *g, int *a, int *b, int id)
 {
     ((G *)g)->f8C = 0;
     for (int i = 0; i < 6; i++)
@@ -49,7 +45,7 @@ extern "C" void InfoMatrixGroups_Setup(MenuGroups *g, int *a, int *b, int id)
     ((G *)g)->Add(5, b);
     ((G *)g)->flagCount = 0;
     ((G *)g)->lastFlag = -1;
-    if (InfoMatPop_GetLastFlag(InfoMatPop_IndexToId(id), &((G *)g)->lastFlag) && !Flag_Get(((G *)g)->lastFlag)) {
+    if (InfoMatPop_GetLastFlag(InfoMatPop_IndexToId(id), (unsigned int *)(&((G *)g)->lastFlag)) && !Flag_Get(((G *)g)->lastFlag)) {
         ((G *)g)->Copy(0, &((G *)g)->flagCount);
         ((G *)g)->Copy(1, &((G *)g)->flagCount);
         ((G *)g)->Copy(2, &((G *)g)->flagCount);

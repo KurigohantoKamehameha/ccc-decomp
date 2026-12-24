@@ -1,11 +1,10 @@
 #include "game/actor.h"
-#include "game/funcs.h"
+#include "game/chara_funcs.h"
+#include "game/master_funcs.h"
+#include "game/skill_data_funcs.h"
+#include "game/skill_funcs.h"
 
 extern "C" {
-extern int Chara_GetMaxMp(Actor *);
-extern int Chara_GetMp(Actor *);
-extern int Master_ScaleMpCost(int, Actor *);
-
 int Skill_GetMpCost(int id, Actor *actor, unsigned char force)
 {
     int type, value, cost, maximum, current;

@@ -1,5 +1,6 @@
 extern "C" {
 #include "game/battle.h"
+#include "game/battle_funcs.h"
 
 int Battle_IsExtraAttackFor(int who)
 {

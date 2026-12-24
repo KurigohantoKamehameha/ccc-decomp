@@ -2,6 +2,10 @@
 #include "game/gfx_vertex.h"
 #include "game/vec.h"
 #include "game/mob_layout.h"
+#include "game/render_task_funcs.h"
+#include "game/vfpu_funcs.h"
+#include "game/tex_bank_funcs.h"
+#include "game/libc_funcs.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -57,10 +61,6 @@ typedef struct Elem {
 extern int (*D_08A2A178[1])(MobLayout *, Elem *);
 extern Cam *g_LayoutCamera;
 extern Mat g_LayoutCameraMatrix;
-void *memcpy(void *, const void *, unsigned int);
-void Vfpu_Mat4Mul(void *, const void *, const void *);
-TexRef *TexBank_GetImage(int);
-void Vfpu_Mat4TransformVec4(Vec4A *, void *, Vec4A *);
 void Gfx_DrawTiledImage(TexColorVertex *, int, int, int, int, int, float, float);
 void Gfx_DrawPoly(TexColorVertex *, int, int, int, int, int, float, float);
 

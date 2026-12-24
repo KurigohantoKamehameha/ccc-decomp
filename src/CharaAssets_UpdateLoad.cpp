@@ -1,10 +1,10 @@
 #include "game/character_assets.h"
+#include "game/chara_assets_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 extern "C" {
 extern int Pak_Request(char *, int, int, int, int);
 extern int Pak_PendingCount(void);
-extern int TexBank_Load(void *, int, int);
-extern void CharaAssets_Free(void);
 
 void CharaAssets_UpdateLoad(CharacterAssets *assets)
 {

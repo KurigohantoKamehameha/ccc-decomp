@@ -1,9 +1,11 @@
+#include "game/effect_lists_funcs.h"
+#include "game/effect_render_funcs.h"
+#include "game/effect_system_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-int EffectLists_DrawFront(int);
 int EffectRender_Begin();
-int EffectRender_End();
 extern int g_EffectSystem;
 
 void EffectSystem_DrawFront(void)

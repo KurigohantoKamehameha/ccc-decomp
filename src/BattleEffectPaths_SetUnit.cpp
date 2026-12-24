@@ -1,8 +1,9 @@
-struct BattleEffectPaths;
-extern "C" char s_pak[];
-extern "C" int BattleEffectPath_Set(int, int, void *, int);
+#include "game/battle_effect_path_funcs.h"
+#include "game/battle_effect_paths_funcs.h"
 
-extern "C" void BattleEffectPaths_SetUnit(BattleEffectPaths *battleEffectPaths, int p1, int p2)
+extern "C" char s_pak[];
+
+void BattleEffectPaths_SetUnit(BattleEffectPaths *battleEffectPaths, int p1, int p2)
 {
     int p0 = (int)battleEffectPaths;
     if (p2 < 0) {
@@ -11,5 +12,5 @@ extern "C" void BattleEffectPaths_SetUnit(BattleEffectPaths *battleEffectPaths, 
     if ((p2 < 4) == 0) {
         return;
     }
-    BattleEffectPath_Set(((p0 + (p2 << 7)) + 256), p1, (&s_pak), (p2 < 4));
+    BattleEffectPath_Set((BattleEffectPath *)((p0 + (p2 << 7)) + 256), p1, (int)(&s_pak));
 }

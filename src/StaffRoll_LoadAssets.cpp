@@ -1,7 +1,14 @@
 #include "game/layout.h"
 #include "game/staff_roll.h"
+#include "game/effect_system_funcs.h"
+#include "game/file_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/screen_fx_funcs.h"
+#include "game/staff_roll_funcs.h"
+#include "game/tex_bank_funcs.h"
 extern "C" {
-
 struct Ent {
     int id, frame, c;
 };
@@ -13,28 +20,16 @@ extern char s_interface_staffroll_staffroll_dat[1], s_interface_staffroll_staffr
     s_interface_staffroll_staffroll_mob[1], s_interface_staffroll_staffroll_01_txb[1],
     s_interface_staffroll_staffroll_02_txb[1], s_interface_staffroll_staffroll_03_txb[1],
     s_effect_field_ef_staffroll_efp[1], StaffRoll_Unload_method[1], StaffRoll_UpdateMain_method[1];
-int LayoutRes_Load(void *, int, int);
-int TexBank_Load(void *, int, int);
-int ResTable_Add(void *, int);
-void *File_Load(void *, int, int, int, int, int);
 void StaffRoll_SetState(void *, void *, int);
-void StaffRoll_SetPhase(void *, int);
 void EffectSystem_AddPack(void *, int, int);
-int EffectSystem_IsOpen(void);
-void EffectSystem_Open(void);
-void Layout_Setup(Layout *, int, int, int, int, int);
-void Layout_PlayMotion(Layout *, int, int, int);
-void *EffectSystem_Create(int, int);
-int ScreenFx_StartFade(int, int, int, int);
-int ScreenFx_StartFieldFade(int, int, int);
 
 void StaffRoll_LoadAssets(StaffRoll *roll)
 {
     switch (roll->state.phase) {
     case 0:
         g_StaffRollEffectPack = 0;
-        if (!LayoutRes_Load(s_interface_staffroll_staffroll_dat, 0x446, 1) ||
-            !LayoutRes_Load(s_interface_staffroll_staffroll_font_dat, 0x449, 1)) {
+        if (!LayoutRes_Load(s_interface_staffroll_staffroll_dat, 0x446, (void *)1) ||
+            !LayoutRes_Load(s_interface_staffroll_staffroll_font_dat, 0x449, (void *)1)) {
             StaffRoll_SetState(((char *)&roll->state), StaffRoll_Unload_method, 0);
             return;
         }
@@ -53,7 +48,7 @@ void StaffRoll_LoadAssets(StaffRoll *roll)
             EffectSystem_AddPack(g_StaffRollEffectPack, 1, 0);
         if (!EffectSystem_IsOpen())
             EffectSystem_Open();
-        StaffRoll_SetPhase(((char *)&roll->state), 1);
+        StaffRoll_SetPhase(&roll->state, 1);
         break;
     case 1:
         Layout *l = &roll->layout;

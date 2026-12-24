@@ -1,4 +1,7 @@
 #include "game/scroll_bar.h"
+#include "game/gfx_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/scroll_bar_funcs.h"
 
 extern "C" {
 typedef struct Vertex
@@ -8,8 +11,6 @@ typedef struct Vertex
 } Vertex;
 
 extern Vertex g_ScrollBarQuad[4];
-extern void *memcpy(void *, const void *, unsigned int);
-extern void Gfx_DrawPoly(Vertex *, void *, void *, int, int, int, float, float);
 
 void ScrollBar_DrawRect(ScrollBar *bar, int color, float x, float y, float dx, float dy)
 {
@@ -35,6 +36,6 @@ void ScrollBar_DrawRect(ScrollBar *bar, int color, float x, float y, float dx, f
     vertices[3].x = right;
     void *texture = (void *)state->current.drawMode;
     vertices[3].y = top;
-    Gfx_DrawPoly(vertices, texture, 0, -1, state->current.layer, state->current.priority, 0.0f, 0.0f);
+    Gfx_DrawPoly((TexColorVertex *)vertices, (int)texture, 0, -1, state->current.layer, state->current.priority, 0.0f, 0.0f);
 }
 }

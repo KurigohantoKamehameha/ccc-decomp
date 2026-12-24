@@ -1,3 +1,5 @@
+#include "game/dungeon_select_state_funcs.h"
+
 struct PMF {
     int a;
     int b;
@@ -13,7 +15,7 @@ struct O {
 };
 extern "C" struct PMF D_089BCA00;
 
-extern "C" void *DungeonSelectState_Ctor(void *sArg)
+void *DungeonSelectState_Ctor(void *sArg)
 {
     O *s = (O *)sArg;
     s->current = D_089BCA00;

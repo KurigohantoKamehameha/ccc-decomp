@@ -1,8 +1,7 @@
 extern "C" {
 #include "game/battle.h"
-int Battle_StartUnitAction(Battle *, int, int);
-int BattleCmd_GetHitKind(int);
-void Battle_PrepareUnitHit(Battle *, int, int, int);
+#include "game/battle_cmd_funcs.h"
+#include "game/battle_funcs.h"
 
 void Battle_StartActions(Battle *battle)
 {
@@ -12,7 +11,7 @@ void Battle_StartActions(Battle *battle)
         battle->side[i].acting = 1;
         if (!(battle->unitFlags[i] & 1) && !(battle->unitFlags[i] & 2) && !(battle->unitFlags[i] & 0x80) &&
             !(battle->unitFlags[i] & 0x200) && !(battle->unitFlags[i] & 0x400))
-            ok[i] = Battle_StartUnitAction(battle, i, 1);
+            ok[i] = Battle_StartUnitAction((BattleView *)battle, i, 1);
     }
     for (int i = 0; i < 2; i++) {
         if (ok[i])

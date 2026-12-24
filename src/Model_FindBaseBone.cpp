@@ -2,12 +2,13 @@
 #include "game/tex_ref.h"
 #include "game/model_parts.h"
 #include "game/model_data.h"
+#include "game/model_funcs.h"
 
 struct E64 {
     int w[16];
 };
 
-extern "C" ModelBone *Model_FindBaseBone(Model *o, int id)
+ModelBone *Model_FindBaseBone(Model *o, int id)
 {
     Model *p = o->baseModel;
     ModelData *s;

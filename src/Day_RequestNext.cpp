@@ -1,8 +1,7 @@
-extern "C" {
+#include "game/day_funcs.h"
+#include "game/field_funcs.h"
 
-int Day_GetRound(void);
-void Day_Advance(void);
-void Field_RequestArea(int, int);
+extern "C" {
 extern int g_GameState;
 
 void Day_RequestNext(void)

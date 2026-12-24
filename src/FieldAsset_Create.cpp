@@ -1,6 +1,8 @@
+#include "game/field_asset_funcs.h"
+
 extern "C" int AssetTable_Create(int);
 
-extern "C" void FieldAsset_Create(int a)
+void FieldAsset_Create(int a)
 {
     AssetTable_Create(a);
 }

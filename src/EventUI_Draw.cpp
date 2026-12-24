@@ -1,9 +1,10 @@
 #include "game/layout.h"
+#include "game/event_ui_funcs.h"
+#include "game/layout_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-int Layout_Draw(Layout *);
 int EventUI_IsState(int, int *);
 extern int EventUI_UpdateOpen_method;
 extern int EventUI_UpdateMain_method;

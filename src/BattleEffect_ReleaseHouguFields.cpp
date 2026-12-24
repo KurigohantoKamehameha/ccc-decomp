@@ -1,8 +1,10 @@
-extern "C" void *g_BattleEffectLoader;
-extern "C" void BattleEffectLoader_ReleaseHouguFields(void *);
+#include "game/battle_effect_funcs.h"
+#include "game/battle_effect_loader_funcs.h"
 
-extern "C" void BattleEffect_ReleaseHouguFields(void)
+extern "C" void *g_BattleEffectLoader;
+
+void BattleEffect_ReleaseHouguFields(void)
 {
     if (g_BattleEffectLoader)
-        BattleEffectLoader_ReleaseHouguFields(g_BattleEffectLoader);
+        BattleEffectLoader_ReleaseHouguFields((int)g_BattleEffectLoader);
 }

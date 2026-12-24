@@ -1,11 +1,10 @@
+#include "game/movie_video_funcs.h"
+
 extern "C" {
-
-int MovieVideo_GetFreeCount(...);
-
 void MovieVideo_GetWriteBuffer(void *param_1, unsigned int *param_2)
 {
     int iVar1;
-    iVar1 = MovieVideo_GetFreeCount(param_1);
+    iVar1 = MovieVideo_GetFreeCount((MovieVideo *)param_1);
     if (!(iVar1 < 1)) {
         *param_2 = *((unsigned int *)((*((int *)(((int)param_1) + 8))) + ((*((int *)(((int)param_1) + 0x14))) * 4)));
     } else {

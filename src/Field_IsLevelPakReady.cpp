@@ -1,6 +1,8 @@
+#include "game/field_funcs.h"
+
 extern "C" int Pak_PendingCount();
 
-extern "C" int Field_IsLevelPakReady(void)
+int Field_IsLevelPakReady(void)
 {
     if (!Pak_PendingCount())
         return 1;

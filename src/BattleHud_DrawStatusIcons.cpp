@@ -3,6 +3,10 @@
 #include "game/layout.h"
 #include "game/battle_hud.h"
 #include "game/vec_copy.h"
+#include "game/battle_hud_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/selection_parts.h"
+#include "game/battle_funcs.h"
 
 union LocalColor {
     struct {
@@ -11,8 +15,6 @@ union LocalColor {
 
     int v;
 };
-
-extern "C" void Flag_Split(unsigned int, int *, int *);
 
 struct BattleUnitView : BattleUnit {
     bool Has(int m) const { return (ailmentFlags & m) != 0; }
@@ -64,14 +66,12 @@ struct BattleView : Battle {
 
 extern "C" {
 extern const char s_bst_icon_00[1], s_bst_icon_01[1];
-int Layout_FindPart(void *, const char *);
 void Layout_ReadPartPos3(void *, int, Pos3 *);
 LocalColor Layout_GetPartColorNamed(void *, const char *);
-int BattleHud_DrawSprite(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
 extern const int g_StatusIconEffects[20];
 }
 
-extern "C" void BattleHud_DrawStatusIcons(BattleHud *hud, int who)
+void BattleHud_DrawStatusIcons(BattleHud *hud, int who)
 {
     BattleView *b = (BattleView *)Battle_Get();
     if (!b)
@@ -84,14 +84,14 @@ extern "C" void BattleHud_DrawStatusIcons(BattleHud *hud, int who)
     pos.z = 0.0f;
     int x, y, k;
     if (who == 0) {
-        Layout_ReadPartPos3(hud, Layout_FindPart(hud, s_bst_icon_00), &pos);
+        Layout_ReadPartPos3(hud, Layout_FindPart(hud, (int)s_bst_icon_00), &pos);
         c = Layout_GetPartColorNamed(hud, s_bst_icon_00);
         float fx = pos.x, fy = pos.y;
         k = hud->supportFlags & 1;
         x = (int)fx;
         y = (int)fy;
     } else {
-        Layout_ReadPartPos3(hud, Layout_FindPart(hud, s_bst_icon_01), &pos);
+        Layout_ReadPartPos3(hud, Layout_FindPart(hud, (int)s_bst_icon_01), &pos);
         c = Layout_GetPartColorNamed(hud, s_bst_icon_01);
         float fx = pos.x, fy = pos.y;
         k = hud->supportFlags & 1;

@@ -1,8 +1,8 @@
 #include "game/block_heap.h"
+#include "game/block_heap_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
-void *memset(void *, int, int);
-
 int BlockHeap_Init(BlockHeap *blockHeap, BlockHeapBlock *blockHeapBlock, int size, int p3)
 {
     struct BlockHeap *pa = blockHeap;

@@ -1,9 +1,8 @@
-struct CostumePalettes;
-struct Palette;
-extern "C" {
+#include "game/costume_palettes_funcs.h"
+#include "game/palette_funcs.h"
 
+extern "C" {
 typedef int code(...);
-int Palette_CopyIf16x32(...);
 
 void CostumePalettes_Copy(CostumePalettes *param_1, Palette *palette, Palette *palette2, Palette *palette22)
 {

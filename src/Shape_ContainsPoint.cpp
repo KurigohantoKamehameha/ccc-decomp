@@ -1,6 +1,8 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/vec.h"
+#include "game/box_funcs.h"
+#include "game/shape_funcs.h"
+#include "game/sphere_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 typedef struct Matrix
@@ -19,15 +21,10 @@ typedef struct Shape
     Vec3A minimum, maximum;
 } Shape;
 
-extern int Sphere_Overlaps(const Vec4A *, const Vec4A *, float, float);
-extern void sceVfpuMatrix4RotY(Matrix *, const Matrix *, float);
-extern void Vfpu_Mat4Translate(Matrix *, const Matrix *, const Vec4A *);
-extern int Box_ContainsPoint(const Vec4A *, const Vec3A *, const Vec3A *, const Matrix *);
-
 int Shape_ContainsPoint(const Vec4A *origin, const Shape *shape, const Vec4A *point)
 {
     if (shape->flags & 8) {
-        if (!Sphere_Overlaps(point, origin, 0.0f, shape->radius))
+        if (!Sphere_Overlaps((const Vec3Copy *)point, (const Vec3Copy *)origin, 0.0f, shape->radius))
             return 0;
     } else if (shape->flags & 16) {
         Matrix transform;
@@ -43,7 +40,7 @@ int Shape_ContainsPoint(const Vec4A *origin, const Shape *shape, const Vec4A *po
         if (minimum.y == 0.0f)
             minimum.y = -0.1f;
         Vfpu_Mat4Translate(&transform, &transform, &position);
-        if (!Box_ContainsPoint(point, &minimum, &shape->maximum, &transform))
+        if (!Box_ContainsPoint((Vec3 *)point, (Vec3 *)&minimum, (Vec3 *)&shape->maximum, (const Mat44A *)&transform))
             return 0;
     }
     return 1;

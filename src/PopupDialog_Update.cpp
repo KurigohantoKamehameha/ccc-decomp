@@ -1,24 +1,17 @@
 #include "game/layout.h"
 #include "game/popup_dialog.h"
 #include "game/save.h"
-struct SvtSelect;
+#include "game/popup_dialog_funcs.h"
+#include "game/se_funcs.h"
+#include "game/menu_input_funcs.h"
+#include "game/layout_funcs.h"
 
 struct PopupDialogView : PopupDialog {
     int Se() const { return choice == 0 ? (yesSound >= 0 ? yesSound : 3) : (noSound >= 0 ? noSound : 3); }
 };
 
 extern "C" {
-void Layout_PlayMotion(void *, int, int, int);
-int Layout_IsMotionStopAt(void *, int);
-bool MenuInput_IsUpDownPressed(void);
-bool MenuInput_IsCrossPressed(int);
-bool MenuInput_IsCirclePressed(int);
-void Se_Play(int);
-int Layout_IsMotionStop(void *);
 void MenuIndicator_Release(void *);
-void Layout_Release(void *);
-void PopupDialog_PositionIcons(PopupDialogView *);
-void Layout_Update(void *);
 void MenuIndicator_Update(void *);
 }
 
@@ -28,7 +21,7 @@ inline int Pressed(int n)
     return r;
 }
 
-extern "C" void PopupDialog_Update(SvtSelect *svtSelect)
+void PopupDialog_Update(SvtSelect *svtSelect)
 {
     PopupDialogView *view = (PopupDialogView *)svtSelect;
     if (view->mode != -1) {

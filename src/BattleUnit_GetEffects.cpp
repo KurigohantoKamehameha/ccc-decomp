@@ -1,6 +1,5 @@
 #include "game/battle.h"
-
-extern "C" void Flag_Split(unsigned, int *, int *);
+#include "game/flag_funcs.h"
 
 struct Group {
     unsigned int flags[3];

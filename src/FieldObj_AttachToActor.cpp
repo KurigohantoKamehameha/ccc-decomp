@@ -1,9 +1,9 @@
 #include "game/field_obj.h"
-extern "C" FieldObj *FieldObj_FindByName();
+#include "game/field_obj_funcs.h"
 
-extern "C" void FieldObj_AttachToActor(int p0, int p1, int p2, int p3)
+void FieldObj_AttachToActor(int p0, int p1, int p2, int p3)
 {
-    FieldObj *r0 = FieldObj_FindByName();
+    FieldObj *r0 = FieldObj_FindByName((const char *)p0, p1);
     if (r0 == 0) {
         return;
     }

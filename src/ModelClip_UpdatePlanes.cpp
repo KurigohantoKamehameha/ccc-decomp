@@ -1,6 +1,8 @@
 #include "game/vec.h"
 #include "game/game_camera.h"
 #include "game/camera.h"
+#include "game/camera_funcs.h"
+#include "game/model_clip_funcs.h"
 
 extern "C" {
 typedef struct D {
@@ -11,7 +13,6 @@ typedef struct D {
 
 extern GameCamera *g_Camera;
 extern D D_08ADFAD0[5];
-void Camera_UpdateFrustum(Camera *);
 
 int ModelClip_UpdatePlanes(void)
 {

@@ -1,9 +1,6 @@
 #include "game/battle.h"
-struct Unit;
-
-extern "C" {
-void Flag_Split(unsigned, int *, int *);
-}
+#include "game/battle_unit_funcs.h"
+#include "game/flag_funcs.h"
 
 struct BattleUnitView : BattleUnit {
     void Clear(int i, int j)
@@ -32,7 +29,6 @@ inline int Get(int (*t)[35], int i, int j)
 
 extern "C" {
 extern const int g_BuffEffects[21], g_StolenBuffEffects[21];
-void BattleUnit_AddEffect(void *, int, int, int, int, int, int, int);
 
 bool BattleUnit_StealBuffs(BattleUnitView *unit, Unit *arg)
 {
@@ -41,7 +37,7 @@ bool BattleUnit_StealBuffs(BattleUnitView *unit, Unit *arg)
         for (int i = 0; i < 7; i++) {
             if (HasAt(unit->effects, i, g_BuffEffects[k])) {
                 r = true;
-                BattleUnit_AddEffect(arg, g_StolenBuffEffects[k], Get(unit->effectIds, i, g_BuffEffects[k]), i,
+                BattleUnit_AddEffect((BattleUnit *)arg, g_StolenBuffEffects[k], Get(unit->effectIds, i, g_BuffEffects[k]), i,
                     Get(unit->effectTypes, i, g_BuffEffects[k]), Get(unit->effectAmounts, i, g_BuffEffects[k]),
                     Get(unit->effectTurns, i, g_BuffEffects[k]), 0);
                 unit->Clear(i, g_BuffEffects[k]);

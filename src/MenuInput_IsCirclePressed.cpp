@@ -1,11 +1,12 @@
 #include "game/pad.h"
-extern "C" int Se_Play(int, int);
+#include "game/menu_input_funcs.h"
+#include "game/se_funcs.h"
 
-extern "C" int MenuInput_IsCirclePressed(int se)
+int MenuInput_IsCirclePressed(int se)
 {
     if ((((unsigned int)g_Pad.btn[9].pressed < 1) & 0xFF) == 0) {
         return 0;
     }
-    Se_Play(se, (((unsigned int)g_Pad.btn[9].pressed < 1) & 0xFF));
+    Se_Play(se);
     return 1;
 }

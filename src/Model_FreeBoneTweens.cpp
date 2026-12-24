@@ -1,9 +1,10 @@
 #include "game/model_data.h"
-#include "game/funcs.h"
 #include "game/model.h"
 #include "game/model_parts.h"
+#include "game/mem_funcs.h"
+#include "game/model_funcs.h"
 
-extern "C" void Model_FreeBoneTweens(Model *s)
+void Model_FreeBoneTweens(Model *s)
 {
     if (((ModelPartCmds *)s->parts)) {
         if (((ModelData *)s->data)) {

@@ -1,14 +1,11 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/layout.h"
 #include "game/skill_icon.h"
+#include "game/game_ui_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/skill_icon_funcs.h"
+#include "game/ui_funcs.h"
 
 extern "C" {
-extern int Ui_AreAllDone(void);
-extern int GameUi_GetNamePlateLayer(void);
-extern int GameUi_GetDialogFrameLayer(void);
-extern void Layout_SetLayer(Layout *, int);
-
 void SkillIcon_Draw(SkillIcon *icon)
 {
     int update = 0;

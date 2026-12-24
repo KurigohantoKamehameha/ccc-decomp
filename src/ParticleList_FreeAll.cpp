@@ -1,8 +1,7 @@
+#include "game/particle_list_funcs.h"
+#include "game/particle_pool_funcs.h"
+
 extern "C" {
-
-int ParticlePool_Free(int);
-int ParticlePool_Get(int);
-
 void ParticleList_FreeAll(void *arg0, int arg1, int arg2, int arg3)
 {
     short var_s1;

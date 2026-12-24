@@ -1,3 +1,7 @@
+#include "game/bust_tex_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/path_funcs.h"
+
 struct N {
     int id;
     const char *name;
@@ -5,12 +9,8 @@ struct N {
 };
 
 extern "C" N g_BustNames[1];
-extern "C" void memset(void *, int, int);
-extern "C" void Path_StripExt(const char *, char *);
-extern "C" void Path_GetFileName(char *, char *);
-extern "C" int strcmp(const char *, const char *);
 
-extern "C" int BustTex_FindIdByPath(const char *s)
+int BustTex_FindIdByPath(const char *s)
 {
     char b[0x100];
     int r = -1;

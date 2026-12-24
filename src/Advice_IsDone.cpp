@@ -1,6 +1,8 @@
+#include "game/advice_funcs.h"
+
 extern "C" int g_Advice;
 
-extern "C" int Advice_IsDone(void)
+int Advice_IsDone(void)
 {
     if (g_Advice != 0) {
         return 0;

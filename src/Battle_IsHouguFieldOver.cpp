@@ -1,9 +1,10 @@
 #include "game/battle.h"
+#include "game/battle_effect_funcs.h"
+#include "game/battle_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-int BattleEffect_GetFieldSlot();
 
 int Battle_IsHouguFieldOver(Battle *battle)
 {

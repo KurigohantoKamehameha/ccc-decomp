@@ -1,13 +1,12 @@
 #include "game/vec.h"
 #include "game/actor_funcs.h"
+#include "game/bg_field_funcs.h"
+#include "game/chara_id_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/nav_grid_funcs.h"
+#include "game/vfpu_funcs.h"
 extern "C" {
 extern Actor g_ActorMgr[4];
-int strcmp(const char *, const char *);
-int CharaId_IsEnemy(int);
-void *BgField_GetNavigation(void);
-int NavGrid_GetDistance(void *, Vec3WA *, Vec3WA *);
-void Vfpu_Vec3Sub(Vec3WA *, Vec3WA *, Vec3WA *);
-float Vfpu_Sqrtf(float);
 }
 
 inline void SubTo(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
@@ -39,7 +38,7 @@ Actor *Actor_FindNearestByLevel(Actor *self, float *out, int team, const char *n
         if (team != -1 && Actor_CompareLevel(self, b_a) != team)
             continue;
         Actor_GetPos(b_a, &p);
-        int c = NavGrid_GetDistance(BgField_GetNavigation(), &pos, &p);
+        int c = NavGrid_GetDistance((NavGrid *)BgField_GetNavigation(), &pos, &p);
         if (c == -1 || c < 4) {
             Vec3WA u;
             Vec3WA *pu = &u;

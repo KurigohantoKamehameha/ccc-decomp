@@ -1,6 +1,7 @@
 #include "game/actor_funcs.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" void BattleUnit_DrawShadow(int p0)
+void BattleUnit_DrawShadow(int p0)
 {
     if (p0 == 0) {
         return;

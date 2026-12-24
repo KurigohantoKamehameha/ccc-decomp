@@ -1,8 +1,7 @@
-#include "game/funcs.h"
 extern "C" {
-
 #include "game/save.h"
-struct MyRoom;
+#include "game/my_room_funcs.h"
+#include "game/tex_bank_funcs.h"
 extern Save g_Save;
 
 void MyRoom_FreeTexBank(MyRoom *myRoom)

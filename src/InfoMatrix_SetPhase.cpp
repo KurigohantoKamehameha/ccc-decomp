@@ -1,6 +1,7 @@
 #include "game/screen_state.h"
+#include "game/info_matrix_funcs.h"
 
-extern "C" void InfoMatrix_SetPhase(ScreenState *screenState, int x)
+void InfoMatrix_SetPhase(ScreenState *screenState, int x)
 {
     screenState->phase = x;
 }

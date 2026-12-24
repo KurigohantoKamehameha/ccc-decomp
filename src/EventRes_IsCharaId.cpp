@@ -1,6 +1,6 @@
-struct EventRes;
-extern "C" {
+#include "game/event_res_funcs.h"
 
+extern "C" {
 extern int EventRes_IsCharaId(EventRes *eventRes, int x)
 {
     int r = 0;

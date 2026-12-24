@@ -1,16 +1,12 @@
 #include "game/actor_funcs.h"
 #include "game/look_pose.h"
 #include "game/motion_set.h"
+#include "game/look_at_funcs.h"
+#include "game/look_pose_funcs.h"
 
 struct Mat4Words {
     int words[16];
 };
-
-extern "C" {
-void LookAt_UseBoneMatrix(ActorMotion *);
-void LookAt_UseActorMatrix(ActorMotion *);
-void LookPose_Update(void *, Mat4Words *, Mat4Words *, Mat4Words *, int, int);
-}
 
 inline int IsBlending(const Actor *actor)
 {
@@ -58,7 +54,7 @@ void Actor_UpdateLookPose(Actor *actor, unsigned char force)
             Mat4Words head, bone2, bone3;
             head = GetHeadBone(actor);
             bone2 = GetBone2(actor);
-            LookPose_Update(actor->lookPose, &head, &bone2, &(bone3 = GetBone3(actor)), motionId, force);
+            LookPose_Update(actor->lookPose, (Mat4 *)&head, (Mat4 *)&bone2, (Mat4 *)(&(bone3 = GetBone3(actor))), motionId, force);
         }
     }
 }

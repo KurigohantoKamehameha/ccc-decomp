@@ -1,3 +1,5 @@
+#include "game/sound_funcs.h"
+
 extern "C" {
 typedef struct Th Th;
 

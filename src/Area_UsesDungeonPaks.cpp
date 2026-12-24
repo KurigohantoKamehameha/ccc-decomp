@@ -1,4 +1,6 @@
-extern "C" int Area_UsesDungeonPaks(int a)
+#include "game/area_funcs.h"
+
+int Area_UsesDungeonPaks(int a)
 {
     switch (a) {
     case 136:

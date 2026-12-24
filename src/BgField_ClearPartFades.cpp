@@ -2,6 +2,8 @@
 #include "game/bg_field.h"
 #include "game/dungeon_map.h"
 #include "game/game_flags.h"
+#include "game/bg_field_funcs.h"
+#include "game/design_data_funcs.h"
 
 extern "C" {
 struct E {
@@ -13,8 +15,6 @@ struct E {
     char c[0x1C - 0xC];
 };
 
-int DesignData_GetPartCount(int);
-
 void BgField_ClearPartFades(BgField *bgField)
 {
     struct DungeonMap *x;
@@ -24,7 +24,7 @@ void BgField_ClearPartFades(BgField *bgField)
         return;
     {
         struct E *e = (E *)x->entries;
-        int i, n = DesignData_GetPartCount((int)x->design);
+        int i, n = DesignData_GetPartCount((DesignData *)x->design);
         for (i = 0; i < n; i++) {
             e[i].state = 0;
             e[i].instant = 0;

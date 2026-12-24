@@ -1,4 +1,5 @@
 #include "game/item_param.h"
+#include "game/command_funcs.h"
 
 extern "C" {
 extern char D_089BB8D4[1];

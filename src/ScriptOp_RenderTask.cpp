@@ -2,16 +2,17 @@
 #include "game/protos.h"
 #include "game/script.h"
 #include "game/render_task.h"
+#include "game/render_task_funcs.h"
+#include "game/prim_filter_funcs.h"
+#include "game/script_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
-unsigned int strlen(const char *s);
 void *__vec_new(void *p, int n, int size, void *ctor);
 void __vec_delete(void *p, int n, int size, void *dtor, int del, int x);
 int ScriptOp_RenderTaskStub2(...);
 int ScriptOp_RenderTaskStub5(...);
 void TexBank_New(int a, int b);
-void PrimFilter_SetFlags(int a);
-void PrimFilter_ClearFlags(int a);
 #define SKIP_STR(o)                                                                                                    \
     do {                                                                                                               \
         int *p_ = s->pc;                                                                                               \

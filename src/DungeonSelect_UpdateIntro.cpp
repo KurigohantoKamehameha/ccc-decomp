@@ -2,6 +2,12 @@
 #include "game/screen_state.h"
 #include "game/vec.h"
 #include "game/layout.h"
+#include "game/dungeon_select_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/fade_rect_funcs.h"
+#include "game/menu_indicator_funcs.h"
+#include "game/popup_dialog_funcs.h"
+#include "game/se_funcs.h"
 
 struct Color {
     int v;
@@ -38,22 +44,12 @@ int Layout_IsMotionStop(void *);
 void Layout_SetPartNamed(void *, const char *, int);
 int Layout_GetPartPriorityNamed(void *, const char *);
 void Layout_SetPartPriorityNamed(void *, const char *, int);
-void FadeRect_FadeIn(void *);
 int Layout_SetPartOffsetNamed(void *, const char *, float *);
-void MenuIndicator_Init(Ind *);
 void Layout_OverridePartColor(void *, int, Color);
 void Layout_SetAllPartOffsets(void *, Vec2A *);
 void Layout_SetLayer(void *, int);
 void Layout_SetPriority(void *, int);
 void DungeonSelect_SetState(SM *, MethodPtr, bool);
-void DungeonSelect_SetPhase(SM *, int);
-void DungeonSelect_SetParam(SM *, const Msg *);
-void PopupDialog_SetNoPause(void *, int);
-void PopupDialog_SetMode(void *, int);
-void PopupDialog_SetLayer(void *, int);
-void PopupDialog_SetText(void *, void *, int);
-void Se_Play(int);
-void Flag_Set(int, int);
 }
 
 struct Ind {
@@ -85,13 +81,7 @@ struct C {
 };
 
 extern "C" {
-void DungeonSelect_RefreshFloors(C *, int);
-void DungeonSelect_ShowChapterParts(C *, int);
-int DungeonSelect_CountOpenFloors(C *);
 Ent *DungeonSelect_GetFloor(C *, int);
-int DungeonSelect_GetMaxChapter(C *);
-void *DungeonSelect_GetNewFloorChapter(C *);
-Ent *DungeonSelect_FindNewFloor(C *);
 }
 
 inline void Bump(Layout *l, const char *n, int d)
@@ -116,27 +106,27 @@ extern "C" void DungeonSelect_UpdateIntro(C *c)
         Bump(&c->b, D_089BCA20, 2);
         Bump(&c->b, D_089BCA90, 1);
         Bump(&c->b, D_089BCA40, 1);
-        DungeonSelect_RefreshFloors(c, 0);
+        DungeonSelect_RefreshFloors((char *)c, 0);
         int n = 0;
-        DungeonSelect_ShowChapterParts(c, n);
+        DungeonSelect_ShowChapterParts((int)c, n);
         c->chapter = n;
-        FadeRect_FadeIn(c->fade);
+        FadeRect_FadeIn((FadeRect *)c->fade);
         Color k;
-        int m = DungeonSelect_CountOpenFloors(c) - 1;
+        int m = DungeonSelect_CountOpenFloors((int)c) - 1;
         if (m >= 0) {
             Msg g = c->sm.m;
             g.a = m;
             DungeonSelect_SetParam(&c->sm, &g);
             if (DungeonSelect_GetFloor(c, g.a)) {
-                DungeonSelect_RefreshFloors(c, g.a);
-                int r = DungeonSelect_GetMaxChapter(c);
-                DungeonSelect_ShowChapterParts(c, r);
+                DungeonSelect_RefreshFloors((char *)c, g.a);
+                int r = DungeonSelect_GetMaxChapter((int)c);
+                DungeonSelect_ShowChapterParts((int)c, r);
                 c->chapter = r;
                 c->scrollY = r * -40.0f;
                 Layout_SetPartOffsetNamed(&c->a, D_089BCAA0, &c->scrollX);
             }
         }
-        MenuIndicator_Init(&c->ind);
+        MenuIndicator_Init((Layout *)&c->ind);
         k.v = 0;
         c->ind.SetC(k);
         p.x = 0.0f;
@@ -144,19 +134,19 @@ extern "C" void DungeonSelect_UpdateIntro(C *c)
         Layout_SetAllPartOffsets(&c->ind, &p);
         Layout_SetLayer(&c->ind, 1);
         Layout_SetPriority(&c->ind, 0xE);
-        DungeonSelect_SetPhase(&c->sm, 1);
+        DungeonSelect_SetPhase((DungeonSelect *)&c->sm, 1);
         break;
     }
     case 1:
         if (Layout_IsMotionStop(&c->a) && Layout_IsMotionStop(&c->b)) {
-            void *e = DungeonSelect_GetNewFloorChapter(c);
+            void *e = DungeonSelect_GetNewFloorChapter((int)c);
             if (e) {
-                PopupDialog_SetNoPause(c->d190, 1);
-                PopupDialog_SetMode(c->d190, 1);
-                PopupDialog_SetLayer(c->d190, 1);
-                PopupDialog_SetText(c->d190, e, 0);
+                PopupDialog_SetNoPause((PopupDialog *)c->d190, 1);
+                PopupDialog_SetMode((PopupDialog *)c->d190, 1);
+                PopupDialog_SetLayer((PopupDialog *)c->d190, 1);
+                PopupDialog_SetText((PopupDialog *)c->d190, (const char *)e, 0);
                 Se_Play(6);
-                DungeonSelect_SetPhase(&c->sm, 2);
+                DungeonSelect_SetPhase((DungeonSelect *)&c->sm, 2);
             } else {
                 Layout_TryPlayMotion(&c->b, 5, 0, 0);
                 DungeonSelect_SetState(&c->sm, DungeonSelect_UpdateSelect_method, 0);
@@ -165,7 +155,7 @@ extern "C" void DungeonSelect_UpdateIntro(C *c)
         break;
     case 2:
         if (c->dialogState == 3) {
-            Ent *e = DungeonSelect_FindNewFloor(c);
+            Ent *e = (Ent *)DungeonSelect_FindNewFloor((DungeonSelect *)c);
             if (e)
                 Flag_Set(e->seenFlag, 1);
             Layout_TryPlayMotion(&c->b, 5, 0, 0);

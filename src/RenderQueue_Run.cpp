@@ -1,38 +1,6 @@
-extern "C" {
-int sceGuColorMaterial(int);
-void sceGuDepthMask(int);
-void sceGuTexFilter(int, int);
-void sceGuFog(float, float, int);
-void sceGuModelColor(int, int, int, int);
-void sceGuTexFunc(int, int);
-void sceGuTexOffset(float, float);
-void sceGuFrontFace(int);
-void sceGuTexWrap(int, int);
-void sceGuSetStatus(int, int);
-void sceGuBoneMatrix(int, void *);
-void sceGuClutLoad(int, void *);
-void sceGuClutMode(int, int, int, int);
-void sceGuSpriteMode(int, int, int, int);
-void sceGuDrawSprite(int, int, int, int, int, int, int);
-void sceGuBlendFunc(int, int, int, int, int);
-void sceGuColorFunc(int, int, int);
-void sceGuAlphaFunc(int, int, int);
-void sceGuStencilFunc(int, int, int);
-void sceGuDepthFunc(int);
-void Gfx_PushMatrix(void *);
-void Gfx_PopMatrix(void);
-void Gfx_SetWorldMatrix(void *);
-void sceGuDrawArray(int, int, int, int, int);
-int *RenderQueue_RunTexMapMode(int *);
-int *RenderQueue_RunTexProjMapMode(int *);
-int *RenderQueue_RunMatrix(int *);
-void sceGuTexImage(int, int, int, int, int);
-void sceGuTexMode(int, int, int, int);
-void sceGuMaterial(int, int);
-void sceGuAmbient(int);
-void sceGuCallMode(int);
-void sceGuCallList(int);
-}
+#include "game/gfx_funcs.h"
+#include "game/psp_funcs.h"
+#include "game/render_queue_funcs.h"
 
 struct Fn {
     int op;
@@ -40,7 +8,7 @@ struct Fn {
     int a, b, c;
 };
 
-extern "C" void RenderQueue_Run(int *p)
+void RenderQueue_Run(int *p)
 {
     while (*p) {
         switch (*p) {
@@ -53,7 +21,7 @@ extern "C" void RenderQueue_Run(int *p)
             p += 5;
             break;
         case 23:
-            sceGuTexImage(p[1], p[2], p[3], p[4], p[5]);
+            sceGuTexImage(p[1], p[2], p[3], p[4], (const void *)p[5]);
             p += 6;
             break;
         case 24:
@@ -63,10 +31,10 @@ extern "C" void RenderQueue_Run(int *p)
             p = RenderQueue_RunTexProjMapMode(p);
             break;
         case 26:
-            p = RenderQueue_RunMatrix(p);
+            p = (int *)RenderQueue_RunMatrix((MtxCmd *)p);
             break;
         case 29:
-            sceGuDrawArray(p[1], p[2], p[3], p[4], p[5]);
+            sceGuDrawArray(p[1], (void *)p[2], p[3], (const void *)p[4], (const void *)p[5]);
             p += 6;
             break;
         case 20:
@@ -78,7 +46,7 @@ extern "C" void RenderQueue_Run(int *p)
             p += 1;
             break;
         case 18:
-            Gfx_PushMatrix(p + 4);
+            Gfx_PushMatrix((Mat4 *)(p + 4));
             p += 20;
             break;
         case 17: {
@@ -121,7 +89,7 @@ extern "C" void RenderQueue_Run(int *p)
             p += 3;
             break;
         case 11:
-            sceGuBoneMatrix(p[1], p + 4);
+            sceGuBoneMatrix(p[1], (const float *)(p + 4));
             p += 20;
             break;
         case 10:
@@ -169,12 +137,12 @@ extern "C" void RenderQueue_Run(int *p)
             p += 3;
             break;
         case 28:
-            sceGuAmbient(p[1]);
+            sceGuAmbient((int *)p[1]);
             p += 2;
             break;
         case 30:
             sceGuCallMode(0);
-            sceGuCallList(p[1]);
+            sceGuCallList((const void *)p[1]);
             p += 2;
             break;
         case 31:

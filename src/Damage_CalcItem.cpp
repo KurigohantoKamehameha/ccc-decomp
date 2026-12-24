@@ -1,5 +1,8 @@
 extern "C" {
 #include "game/actor.h"
+#include "game/chara_funcs.h"
+#include "game/damage_funcs.h"
+#include "game/random_funcs.h"
 
 struct Damage {
     unsigned char preview;
@@ -9,12 +12,6 @@ struct Damage {
     float resistance;
     int defense;
 };
-
-int Chara_GetLevel(Actor *);
-int Chara_GetMagic(Actor *);
-int Random_Range(unsigned char, int, int);
-void Chara_AddHp(Actor *, int);
-void Chara_AddMp(Actor *, int);
 
 static inline int AtLeast(const int &amount, const int &minimum)
 {

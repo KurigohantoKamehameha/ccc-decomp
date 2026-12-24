@@ -1,13 +1,13 @@
 #include "game/effect_slot.h"
+#include "game/effect_slots_funcs.h"
+#include "game/effect_system_funcs.h"
 
 extern "C" {
 extern EffectSlot g_EffectSlots[1];
-void *EffectSystem_Create(void *, int);
-void *EffectSlots_IsEventEffect(void *);
 
 int EffectSlots_Spawn(void *arg, int arg1, int arg2, int arg3)
 {
-    void *key = EffectSystem_Create(arg, 1);
+    void *key = EffectSystem_Create((int)arg, 1);
     int result = -1;
     int i;
     EffectSlot *slot;

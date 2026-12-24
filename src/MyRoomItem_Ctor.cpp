@@ -1,3 +1,5 @@
+#include "game/my_room_item_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

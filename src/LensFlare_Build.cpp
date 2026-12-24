@@ -1,4 +1,7 @@
 #include "game/vec.h"
+#include "game/effect_camera_funcs.h"
+#include "game/lens_flare_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 typedef struct D {
@@ -20,11 +23,6 @@ typedef struct O {
 } O;
 
 extern D g_EffectWorkBuffer;
-void *sceVfpuMemcpy(void *, const void *, int);
-void *sceVfpuMemset(void *, int, int);
-Vec3 *EffectCamera_ProjectPoint(Vec3 *, Vec3 *);
-int LensFlare_BuildKeys(void *, int, O *, Vec3 *, Vec3 *);
-void LensFlare_BuildQuads(void *, void *, int, void *, O *);
 
 void LensFlare_Build(void *o)
 {
@@ -33,7 +31,7 @@ void LensFlare_Build(void *o)
     Vec3 t;
     char buf[0x78];
     float x, y;
-    sceVfpuMemcpy(&d->pos, &((O *)o)->pos, sizeof(Vec3));
+    sceVfpuMemcpy((unsigned int *)&d->pos, (const unsigned int *)(&((O *)o)->pos), sizeof(Vec3));
     EffectCamera_ProjectPoint(&s, &d->pos);
     x = s.x;
     y = s.y;
@@ -42,9 +40,9 @@ void LensFlare_Build(void *o)
     d->flags &= ~1;
     if (x < 0.0f || !(x <= 480.0f) || y < 0.0f || !(y <= 272.0f))
         return;
-    sceVfpuMemset(buf, 0, sizeof(buf));
-    d->n = LensFlare_BuildKeys(buf, 10, (O *)o, &s, &t);
-    LensFlare_BuildQuads(d->list, d->tbl, d->n, buf, (O *)o);
+    sceVfpuMemset((unsigned char *)buf, 0, sizeof(buf));
+    d->n = LensFlare_BuildKeys((Vec3 *)buf, 10, (Trail *)((O *)o), &s, &t);
+    LensFlare_BuildQuads((Quad *)d->list, (unsigned int *)d->tbl, d->n, (Vec3 *)buf, (Obj4EF *)((O *)o));
     d->flags |= 1;
 }
 }

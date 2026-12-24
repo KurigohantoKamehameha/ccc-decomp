@@ -1,8 +1,8 @@
 #include "game/field_dialog.h"
+#include "game/field_dialog_funcs.h"
+#include "game/popup_dialog_funcs.h"
 
-extern "C" void PopupDialog_Update(void *);
-
-extern "C" void FieldDialog_Update(FieldDialog *fieldDialog)
+void FieldDialog_Update(FieldDialog *fieldDialog)
 {
-    PopupDialog_Update(fieldDialog->popup);
+    PopupDialog_Update((SvtSelect *)fieldDialog->popup);
 }

@@ -1,9 +1,9 @@
-#include "game/funcs.h"
+#include "game/field_funcs.h"
+#include "game/field_scene_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-int FieldScene_UpdateFade(int);
 
 int Field_UpdateFade(void)
 {
@@ -11,7 +11,7 @@ int Field_UpdateFade(void)
 
     temp_v0 = Field_Get();
     if (temp_v0 != 0) {
-        return FieldScene_UpdateFade(temp_v0);
+        return FieldScene_UpdateFade((FieldScene *)temp_v0);
     }
     return 1;
 }

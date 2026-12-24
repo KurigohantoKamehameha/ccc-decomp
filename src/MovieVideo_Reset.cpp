@@ -1,11 +1,11 @@
 #include "game/movie_video.h"
+#include "game/movie_video_funcs.h"
 
 extern "C" int g_MovieShownFrames;
 extern "C" int g_MovieMissedFrames;
-extern "C" int MovieVideo_SetMode(MovieVideo *, int);
 extern "C" int sceKernelClearEventFlag(int, int);
 
-extern "C" int MovieVideo_Reset(MovieVideo *movieVideo)
+int MovieVideo_Reset(MovieVideo *movieVideo)
 {
     g_MovieShownFrames = 0;
     g_MovieMissedFrames = 0;

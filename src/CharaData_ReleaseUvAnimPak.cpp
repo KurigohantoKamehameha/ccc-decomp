@@ -1,7 +1,7 @@
-struct CharacterData;
-extern "C" void UvAnimPak_Release(int);
+#include "game/chara_data_funcs.h"
+#include "game/uv_anim_pak_funcs.h"
 
-extern "C" void CharaData_ReleaseUvAnimPak(CharacterData *characterData, int a)
+void CharaData_ReleaseUvAnimPak(CharacterData *characterData, int a)
 {
-    UvAnimPak_Release(a);
+    UvAnimPak_Release((UvAnimPak *)a);
 }

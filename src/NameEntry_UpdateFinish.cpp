@@ -2,17 +2,15 @@
 #include "game/layout.h"
 extern "C" {
 #include "game/name_request.h"
+#include "game/chara_param_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/master_param_funcs.h"
+#include "game/name_entry_funcs.h"
+#include "game/save_funcs.h"
 }
 extern "C" {
 extern int g_LayoutHidden;
-void Layout_PlayMotion(void *, int, unsigned char, unsigned char);
-int Layout_IsMotionStop(void *);
-void Layout_SetFlags(void *, int);
-void NameEntry_SetPhase(void *, int);
-int strlen(const char *);
-void Save_SetPlayer(int);
-int CharaParam_FindIndex(int);
-int MasterParam_Copy(void *, int);
 }
 
 struct Names {
@@ -56,23 +54,23 @@ inline void Trim(char *s)
         s[i + 1] = 0;                                                                                                  \
     }
 
-extern "C" void NameEntry_UpdateFinish(void *sArg)
+void NameEntry_UpdateFinish(void *sArg)
 {
     S *s = (S *)sArg;
     NameRequest r;
     switch (s->state) {
     case 0:
         Layout_PlayMotion(&s->lay, 6, 0, 0);
-        NameEntry_SetPhase(s->seq, 1);
+        NameEntry_SetPhase((ScreenState *)s->seq, 1);
         break;
     case 1:
         H l;
         l.p = &s->lay;
-        int e = Layout_IsMotionStop(l.p);
+        int e = Layout_IsMotionStop((Layout *)l.p);
         Layout *q = (Layout *)l.p;
         if (e == 1) {
             Layout_SetFlags(q, g_LayoutHidden);
-            NameEntry_SetPhase(s->seq, 2);
+            NameEntry_SetPhase((ScreenState *)s->seq, 2);
         }
         break;
     case 2:

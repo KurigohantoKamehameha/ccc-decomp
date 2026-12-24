@@ -1,5 +1,5 @@
-#include "game/funcs.h"
 #include "game/battle_param.h"
+#include "game/field_funcs.h"
 
 extern "C" {
 BattleParam Field_GetBattleParam(BattleParam *battleParam)

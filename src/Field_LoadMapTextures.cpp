@@ -1,9 +1,9 @@
-extern "C" void *BgField_Get(int);
-extern "C" void BgField_LoadTextures(void *, int);
+#include "game/bg_field_funcs.h"
+#include "game/field_funcs.h"
 
-extern "C" void Field_LoadMapTextures(int a)
+void Field_LoadMapTextures(int a)
 {
-    void *p = BgField_Get(a);
+    void *p = (void *)BgField_Get();
     if (p)
-        BgField_LoadTextures(p, a);
+        BgField_LoadTextures((int)p, a);
 }

@@ -1,4 +1,10 @@
 #include "game/save.h"
+#include "game/cha_data_funcs.h"
+#include "game/chara_id_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/item_param_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/text_funcs.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -6,14 +12,6 @@ extern char D_089BE170[4];
 extern char D_089BE174[4];
 extern char D_089BE178[4];
 extern int g_TextNumberVars[256];
-char *strstr(const char *, const char *);
-int strlen(const char *);
-int atoi(const char *);
-int sprintf(char *, const char *, ...);
-char *CharaId_GetClassName(int);
-char *ChaData_Text0(int);
-char *ItemParam_FindData(int, int);
-int Flag_Get(int);
 #define VARS ((int *)0x08B2924C)
 #define SJIS(c)                                                                                                        \
     (((unsigned char)(c) >= 0x81 && (unsigned char)(c) < 0xA0) ||                                                      \
@@ -149,7 +147,7 @@ int Text_Parse(const char *src, int w, int h, int wrap, int maxLine, int *width,
                     p += 2;
                 }
             } else if (p[1] == 'S' && p[2] == 'V' && p[3] == 'T') {
-                const char *name = CharaId_GetClassName(g_Save.chosenServantId);
+                const char *name = (const char *)CharaId_GetClassName(g_Save.chosenServantId);
                 if (name) {
                     int amount = strlen(name);
                     count += amount;

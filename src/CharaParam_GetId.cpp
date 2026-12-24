@@ -1,4 +1,9 @@
 #include "game/save.h"
+#include "game/chara_id_funcs.h"
+#include "game/chara_param_funcs.h"
+#include "game/enemy_param_funcs.h"
+#include "game/master_param_funcs.h"
+#include "game/servant_param_funcs.h"
 
 extern "C" {
 typedef struct First
@@ -19,12 +24,6 @@ typedef struct Other
     char pad[0x56];
 } Other;
 
-extern int CharaId_Kind(int);
-extern int MasterParam_Copy(First *, int);
-extern void ServantParam_Ctor(Servant *);
-extern int ServantParam_Copy(Servant *, int, int);
-extern int EnemyParam_Copy(Other *, int, int);
-
 int CharaParam_GetId(int id)
 {
     First first;
@@ -37,12 +36,12 @@ int CharaParam_GetId(int id)
             result = first.id;
         break;
     case 1:
-        ServantParam_Ctor(&servant);
-        if (ServantParam_Copy(&servant, id, g_Save.servantLevel))
+        ServantParam_Ctor((ServantParam *)&servant);
+        if (ServantParam_Copy((ServantParam *)&servant, id, g_Save.servantLevel))
             result = servant.id;
         break;
     case 2:
-        if (EnemyParam_Copy(&other, id, 1))
+        if (EnemyParam_Copy((EnemyParam *)&other, id, 1))
             result = other.id;
         break;
     }

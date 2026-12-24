@@ -1,6 +1,5 @@
 #include "game/actor_funcs.h"
-
-extern "C" void LookAt_EnableBody(void *);
+#include "game/look_at_funcs.h"
 
 void Actor_EnableLookBody(Actor *actor)
 {

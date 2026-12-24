@@ -1,4 +1,6 @@
 #include "game/atrac.h"
+#include "game/atrac_funcs.h"
+#include "game/libc_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -6,9 +8,6 @@ extern "C" {
 
 extern unsigned char g_At3Playing[2], g_At3Stopping[2], g_At3Finished[2];
 extern int g_At3Volumes[2], g_At3Positions[2], g_At3States[2], g_At3OutputBuffers[2], g_At3Threads[2], g_At3Delays[2];
-int Atrac_Open(Atrac *, int);
-void Atrac_Close(Atrac *);
-void Atrac_GetStreamInfo(Atrac *);
 int sceAtracGetRemainFrame(int, int *);
 int sceAtracDecodeData(int, void *, int *, int *, int *);
 int sceAtracGetInternalErrorInfo(int, int *);
@@ -17,8 +16,6 @@ int sceKernelExitDeleteThread(int);
 int sceKernelDelayThread(int);
 void func_08999EF8(int, int);
 void func_08999F68(int, int, int, void *);
-void *memcpy(void *, const void *, unsigned int);
-void *memset(void *, int, unsigned int);
 
 static inline int Half(int n)
 {

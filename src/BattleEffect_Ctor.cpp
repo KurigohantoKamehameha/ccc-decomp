@@ -1,4 +1,7 @@
-#include "game/funcs.h"
+#include "game/battle_effect_funcs.h"
+#include "game/battle_effect_paths_funcs.h"
+#include "game/field_map_funcs.h"
+#include "game/mem_funcs.h"
 
 inline void *operator new(unsigned size)
 {
@@ -6,12 +9,11 @@ inline void *operator new(unsigned size)
 }
 
 struct Item;
-extern "C" void FieldMap_Ctor(Item *);
 
 struct Item {
     char data[0x80];
 
-    Item() { FieldMap_Ctor(this); }
+    Item() { FieldMap_Ctor((FieldMap *)this); }
 };
 
 struct Triple {
@@ -36,9 +38,7 @@ struct Owner {
     unsigned char active, ready;
 };
 
-extern "C" void BattleEffectPaths_Ctor(void *);
-
-extern "C" Owner *BattleEffect_Ctor(Owner *owner, Config *config)
+Owner *BattleEffect_Ctor(Owner *owner, Config *config)
 {
     owner->config.id = config->id;
     owner->config.kind = config->kind;
@@ -59,7 +59,7 @@ extern "C" Owner *BattleEffect_Ctor(Owner *owner, Config *config)
     owner->config.position = config->position;
     for (int i = 0; i < 4; ++i)
         owner->config.slots[i] = config->slots[i];
-    BattleEffectPaths_Ctor(owner->state);
+    BattleEffectPaths_Ctor((BattleEffectPaths *)owner->state);
     owner->current = -1;
     owner->count = 0;
     owner->step = 0;

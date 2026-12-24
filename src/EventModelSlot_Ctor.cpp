@@ -1,3 +1,5 @@
+#include "game/event_model_slot_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

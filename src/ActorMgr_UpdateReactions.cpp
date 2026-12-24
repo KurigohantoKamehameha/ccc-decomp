@@ -1,9 +1,10 @@
 #include "game/actor_funcs.h"
 #include "game/script.h"
+#include "game/script_context_funcs.h"
+#include "game/script_funcs.h"
 
 extern "C" {
 extern Actor g_ActorMgr[4];
-void ScriptContext_SetActor(Actor *);
 
 void ActorMgr_UpdateReactions(void)
 {

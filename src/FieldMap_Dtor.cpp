@@ -1,10 +1,10 @@
-#include "game/funcs.h"
 #include "game/field_map.h"
+#include "game/field_map_funcs.h"
+#include "game/field_settings_funcs.h"
+#include "game/mem_funcs.h"
 extern "C" char FieldMap_vtable[1];
-extern "C" void FieldMap_DeleteModels(void *);
-extern "C" void FieldSettings_Dtor(void *, int);
 
-extern "C" void FieldMap_Dtor(FieldMap *map, int f)
+void FieldMap_Dtor(FieldMap *map, int f)
 {
     if (map) {
         map->vtable = (void *)FieldMap_vtable;

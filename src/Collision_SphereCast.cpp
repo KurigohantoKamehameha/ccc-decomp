@@ -1,8 +1,9 @@
 #include "game/vec.h"
 #include "game/collision.h"
-extern "C" void *CollisionData_SphereCast(void *, Vec3WA *, int, void *, Vec4A *, Vec3WA *, int, int *, float);
+#include "game/collision_data_funcs.h"
+#include "game/collision_funcs.h"
 
-extern "C" void *Collision_SphereCast(Collision *s, Vec3WA *a, int m, int zz, Vec4A *out, Vec3WA *on, int id, float rad)
+void *Collision_SphereCast(Collision *s, Vec3WA *a, int m, int zz, Vec4A *out, Vec3WA *on, int id, float rad)
 {
     Vec3WA k1;
     Vec4A q;
@@ -14,7 +15,7 @@ extern "C" void *Collision_SphereCast(Collision *s, Vec3WA *a, int m, int zz, Ve
     if (!shape || !(shape->flags & 2))
         return 0;
     if (shape->flags & 1) {
-        res = CollisionData_SphereCast(shape->data, a, m, shape->useGrid, &q, &k1, id, ((int *)&shape->matrix), rad);
+        res = CollisionData_SphereCast((CollisionMesh *)shape->data, a, m, (int)shape->useGrid, &q, &k1, (int *)id, (Mat4 *)((int *)&shape->matrix), rad);
         if (res) {
             if (!(i1.w <= q.w))
                 return 0;
@@ -24,7 +25,7 @@ extern "C" void *Collision_SphereCast(Collision *s, Vec3WA *a, int m, int zz, Ve
             i1 = q;
         }
     } else {
-        res = CollisionData_SphereCast(shape->data, a, m, shape->useGrid, &q, &k1, id, 0, rad);
+        res = CollisionData_SphereCast((CollisionMesh *)shape->data, a, m, (int)shape->useGrid, &q, &k1, (int *)id, 0, rad);
         if (res) {
             if (!(i1.w <= q.w))
                 return 0;

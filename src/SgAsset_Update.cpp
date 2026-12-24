@@ -1,10 +1,10 @@
 #include "game/sg.h"
+#include "game/tex_bank_funcs.h"
+#include "game/sg_asset_funcs.h"
 
 extern "C" {
 extern int Pak_Request(char *, int, int, int, int);
 extern int Pak_PendingCount(void);
-extern int TexBank_Load(char *, int, int);
-extern void SgAsset_Release(SgAsset *);
 
 void SgAsset_Update(SgAsset *asset)
 {

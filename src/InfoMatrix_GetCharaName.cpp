@@ -1,9 +1,10 @@
-#include "game/funcs.h"
 #include "game/info_matrix.h"
+#include "game/chunk_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/info_mat_pop_funcs.h"
+#include "game/info_matrix_funcs.h"
 
 extern "C" {
-unsigned int InfoMatPop_GetFlagTables(unsigned int param_1, unsigned int *param_2, unsigned int *param_3);
-
 unsigned int InfoMatrix_GetCharaName(InfoMatrix *matrix, int param_2)
 {
     int iVar1;

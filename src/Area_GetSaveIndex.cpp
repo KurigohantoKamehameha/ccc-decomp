@@ -1,3 +1,5 @@
+#include "game/area_funcs.h"
+
 extern "C" {
 int Area_GetSaveIndex(int p0)
 {

@@ -2,8 +2,13 @@
 #include "game/battle_unit.h"
 #include "game/layout.h"
 #include "game/battle_hud.h"
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/hud_help_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/skill_data_funcs.h"
+#include "game/var_funcs.h"
 extern "C" {
-
 struct In {
     int v[4];
 
@@ -29,18 +34,7 @@ struct BattleHudView : BattleHud {
 };
 
 extern char s_skl_name_pc[1], s_skl_name_enm[1];
-void BattleUnit_Show(BattleUnit *, int, int, void *);
-void Battle_PlaceSupportUnit(Battle *, int);
-void Battle_ClearExtraSkillAt(Battle *, int);
-void Var_CountItemUse(int);
-void Var_AddClamp(int, int, void *, int);
 void Battle_StartSupport(Battle *, int, In *);
-int SkillData_Get1A(int);
-void Battle_SetChain(Battle *, void *);
-void BattleUnit_Hold(BattleUnit *, int, int, void *);
-void HudHelp_Set(int *, int, int, int);
-void Layout_ShowPartNamed(void *, char *, bool);
-void Layout_SetPartNamed(void *, char *, int);
 
 inline BattleUnit *At(BattleUnit **u, int i)
 {
@@ -178,7 +172,7 @@ void Battle_StartSupportAction(Battle *battle)
                 part = 0x1F400CA;
             if (i != -1 && part != -1) {
                 int kind = 3;
-                HudHelp_Set(&h->helpFrame, kind, i, part);
+                HudHelp_Set((HudHelp *)&h->helpFrame, kind, i, part);
                 if (i == 0) {
                     Layout_ShowPartNamed(&((BattleHudView *)battle->hud)->helpLayout, s_skl_name_pc, 1);
                     Layout_ShowPartNamed(&((BattleHudView *)battle->hud)->helpLayout, s_skl_name_enm, 0);

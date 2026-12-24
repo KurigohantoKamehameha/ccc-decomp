@@ -2,11 +2,9 @@ extern "C" {
 #include "game/actor_funcs.h"
 #include "game/vec.h"
 #include "game/battle_unit.h"
-int BattleUnit_GetTurnTargetPos(BattleUnit *, int, Vec3A *);
-void BattleUnit_GetForward(BattleUnit *, Vec3A *);
-void Vfpu_Vec3Normalize(Vec3A *, const Vec3A *);
-void Vfpu_Vec3Sub(Vec3A *, const Vec3A *, const Vec3A *);
-float Vec3_YawDiff(const Vec3A *, const Vec3A *);
+#include "game/battle_unit_funcs.h"
+#include "game/vec3_funcs.h"
+#include "game/vfpu_funcs.h"
 
 static inline void Copy(Vec3A &out, const Vec3A &in)
 {
@@ -28,7 +26,7 @@ void BattleUnit_StartTurn(BattleUnit *unit, int target, unsigned char track, int
     unit->turnMode = track ? 3 : 2;
     unit->moveTime = 0;
     unit->moveLength = frames;
-    BattleUnit_GetForward(unit, &facing);
+    BattleUnit_GetForward(unit, (Vec3 *)&facing);
     Vfpu_Vec3Normalize(&first, &facing);
     const Vec3A *start = &current;
     Copy(current, first);

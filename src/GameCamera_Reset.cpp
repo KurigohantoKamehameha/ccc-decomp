@@ -1,4 +1,6 @@
 #include "game/vec_copy.h"
+#include "game/camera_funcs.h"
+#include "game/game_camera_funcs.h"
 extern "C" {
 struct Cam {
     char p[0x48];
@@ -34,24 +36,19 @@ struct Cam {
     unsigned char camAnimPaused, camAnimLoop;
 };
 
-void Camera_SetUp(void *, const Pos3W *);
-void Camera_SetNear(void *, float);
-void Camera_SetFar(void *, float);
-void GameCamera_SetFov(void *, float);
-void GameCamera_SetMode(void *, int, int);
 }
 
-extern "C" void GameCamera_Reset(void *camArg)
+void GameCamera_Reset(void *camArg)
 {
     Cam *cam = (Cam *)camArg;
     cam->eye = Pos3W(0, 0, 0);
     cam->target = Pos3W(0, 0, 0);
     cam->angles = Pos3W(0, 0, 0);
     cam->up = Pos3W(0, 1.0f, 0);
-    Camera_SetUp(cam->cam, &cam->up);
-    Camera_SetNear(cam->cam, 0.4f);
-    Camera_SetFar(cam->cam, 10000.0f);
-    GameCamera_SetFov(cam, 0.78539819f);
+    Camera_SetUp((Camera *)cam->cam, (const Vec3W *)&cam->up);
+    Camera_SetNear((Camera *)cam->cam, 0.4f);
+    Camera_SetFar((Camera *)cam->cam, 10000.0f);
+    GameCamera_SetFov((GameCamera *)cam, 0.78539819f);
     cam->followRate = 0.25f;
     cam->flags = 0;
     cam->distance = 8.0f;
@@ -64,7 +61,7 @@ extern "C" void GameCamera_Reset(void *camArg)
     cam->smoothYawGoal = 0;
     cam->angles.y = 3.14159274f;
     cam->shakeFrame = -1;
-    GameCamera_SetMode(cam, 1, 0);
+    GameCamera_SetMode((GameCamera *)cam, 1, 0);
     cam->battleMode = 0;
     cam->shotId = -1;
     cam->shotPriority = -1;

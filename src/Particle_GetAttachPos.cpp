@@ -1,6 +1,13 @@
 #include "game/vec.h"
 #include "game/model.h"
 #include "game/particle.h"
+#include "game/bone_funcs.h"
+#include "game/effect_context_funcs.h"
+#include "game/mat4_funcs.h"
+#include "game/model_funcs.h"
+#include "game/particle_pool_funcs.h"
+#include "game/position_keys_funcs.h"
+#include "game/vfpu_funcs.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -17,18 +24,6 @@ typedef struct Key {
     unsigned char b0 : 1, mode : 2, b3 : 5;
 } Key;
 
-Model *EffectContext_GetEffect(void);
-int PositionKeys_GetAttachKind(int);
-Particle *ParticlePool_Get(int);
-Node *ParticlePool_GetMatrixOrNull(int);
-void Vfpu_Vec3Set(Vec3 *, float, float, float);
-void Vfpu_Vec3Add(Vec3 *, Vec3 *, Vec3 *);
-void Model_GetPosition(void *, Vec3 *);
-void Model_GetRotation(void *, Mat4A *);
-void Mat4_TransformPoint(Vec3 *, Vec3 *, Mat4A *);
-void Bone_LoadPositionOrZero(Vec3A *, void *, int);
-void Bone_LoadRotation(Mat4A *, void *, int);
-
 void Particle_GetAttachPos(Particle *o, Vec3 *out, Key *emitter, int unused, Model *m)
 {
     unsigned char mode = emitter->mode;
@@ -42,14 +37,14 @@ void Particle_GetAttachPos(Particle *o, Vec3 *out, Key *emitter, int unused, Mod
         out->z = 0.0f;
         return;
     }
-    md = EffectContext_GetEffect();
+    md = (Model *)EffectContext_GetEffect();
     v = m ? o->previousPosition : o->position;
-    id = PositionKeys_GetAttachKind(emitter->name);
+    id = PositionKeys_GetAttachKind((char *)emitter->name);
     switch (id) {
     case 6: {
-        Particle *q = ParticlePool_Get(o->parent);
+        Particle *q = (Particle *)ParticlePool_Get(o->parent);
         if (q) {
-            Node *p = ParticlePool_GetMatrixOrNull(q->node);
+            Node *p = (Node *)ParticlePool_GetMatrixOrNull(q->node);
             Vec3 t;
             float x = p->x, y = p->y, z = p->z;
             Vfpu_Vec3Set(&t, x, y, z);
@@ -62,12 +57,12 @@ void Particle_GetAttachPos(Particle *o, Vec3 *out, Key *emitter, int unused, Mod
         if (w) {
             if (mode == 1) {
                 Vec3 t;
-                Model_GetPosition(w, &t);
+                Model_GetPosition((Model *)w, &t);
                 Vfpu_Vec3Add(&v, &t, &v);
             } else if (mode == 2) {
                 Mat4A t;
-                Model_GetRotation(w, &t);
-                Mat4_TransformPoint(&v, &v, &t);
+                Model_GetRotation((char **)w, &t);
+                Mat4_TransformPoint((float *)&v, (const float *)&v, (const float *)&t);
             }
         }
         break;
@@ -77,12 +72,12 @@ void Particle_GetAttachPos(Particle *o, Vec3 *out, Key *emitter, int unused, Mod
             if (w) {
                 if (mode == 1) {
                     Vec3A t;
-                    Bone_LoadPositionOrZero(&t, w, id - 0x1A);
+                    Bone_LoadPositionOrZero(&t, (int)w, id - 0x1A);
                     Vfpu_Vec3Add(&v, (Vec3 *)&t, &v);
                 } else if (mode == 2) {
                     Mat4A t;
-                    Bone_LoadRotation(&t, w, id - 0x1A);
-                    Mat4_TransformPoint(&v, &v, &t);
+                    Bone_LoadRotation(&t, (int)w, id - 0x1A);
+                    Mat4_TransformPoint((float *)&v, (const float *)&v, (const float *)&t);
                 }
             }
         }

@@ -1,3 +1,10 @@
+#include "game/bg_field_funcs.h"
+#include "game/field_funcs.h"
+#include "game/field_model_slot_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/model_funcs.h"
+#include "game/palette_list_funcs.h"
+
 struct Item {
     char pad0[0x30];
     char model[0x230];
@@ -24,21 +31,14 @@ struct Obj {
 };
 
 extern "C" {
-void BgField_Unload(Obj *);
-void Field_ReleaseMapPak(Obj *);
 void __vec_delete(void *, int, int, void *, int, int);
-void FieldModelSlot_Dtor(void *, int);
-void PaletteList_Dtor(void *, int);
-void Model_Unload(void *);
-void Model_Dtor(void *, int);
-void Mem_Free(void *);
 extern int g_BgField;
 }
 
 static inline void DestroyModel(char *m)
 {
-    Model_Unload(m);
-    Model_Dtor(m, 2);
+    Model_Unload((Model *)m);
+    Model_Dtor((Model *)m, 2);
 }
 
 static inline void Destroy(Item *p)
@@ -75,7 +75,7 @@ static inline void DestroyRange(int *, int *)
         }                                                                                                              \
     }
 
-extern "C" void BgField_Dtor(void *o, int flags)
+void BgField_Dtor(void *o, int flags)
 {
     if ((Obj *)o) {
         BgField_Unload((Obj *)o);

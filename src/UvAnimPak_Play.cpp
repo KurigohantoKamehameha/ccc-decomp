@@ -1,4 +1,6 @@
 #include "game/model.h"
+#include "game/model_funcs.h"
+#include "game/uv_anim_pak_funcs.h"
 
 struct E {
     int w[8];
@@ -11,9 +13,7 @@ struct T {
     int count;
 };
 
-extern "C" void Model_SetUvAnim(Model *, E *);
-
-extern "C" int UvAnimPak_Play(void *t, Model *x, int id, float f)
+int UvAnimPak_Play(void *t, Model *x, int id, float f)
 {
     E *e = 0;
     if ((T *)t) {
@@ -27,6 +27,6 @@ extern "C" int UvAnimPak_Play(void *t, Model *x, int id, float f)
         }
     }
     x->uvTime = f;
-    Model_SetUvAnim(x, e);
+    Model_SetUvAnim(x, (int *)e);
     return 1;
 }

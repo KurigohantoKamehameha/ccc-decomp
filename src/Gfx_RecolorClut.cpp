@@ -1,7 +1,7 @@
 #include "game/color.h"
 #include "game/palette.h"
+#include "game/gfx_funcs.h"
 extern "C" {
-
 typedef struct Tex {
     int pad0[3];
     Palette *clut;

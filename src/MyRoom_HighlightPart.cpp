@@ -1,11 +1,11 @@
 #include "game/mob.h"
 #include "game/layout.h"
 #include "game/my_room.h"
+#include "game/layout_funcs.h"
+#include "game/my_room_funcs.h"
 
 extern "C" {
 extern char D_089BD0B0[1];
-extern LayoutColor Layout_GetPartColorNamed(Layout *, const char *);
-extern void Layout_SetPartColorNamed(Layout *, const char *, LayoutColor);
 
 void MyRoom_HighlightPart(MyRoom *myRoom, const char *name, unsigned char both)
 {

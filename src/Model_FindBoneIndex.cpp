@@ -1,5 +1,6 @@
 #include "game/model.h"
 #include "game/model_data.h"
+#include "game/model_funcs.h"
 
 extern "C" {
 int Model_FindBoneIndex(Model *o, int id)

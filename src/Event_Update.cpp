@@ -1,18 +1,17 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/save.h"
 #include "game/script.h"
 #include "game/event.h"
+#include "game/render_task_funcs.h"
+#include "game/field_funcs.h"
+#include "game/script_funcs.h"
+#include "game/field_effect_funcs.h"
 
 extern "C" {
 int Event_IsPakReady(Event *);
 void Event_LoadFiles(void *);
 void Event_StartMotions(Event *);
 void Event_PrepareScript(Event *);
-Script *Field_GetScript(void);
-void RenderTask_UpdateAll(Script *);
 void EventRes_ReleaseActors(void *);
-void FieldEffect_DeleteEventEffects(void);
 void Event_RestoreActors(Event *);
 void Event_Close(void);
 
@@ -44,7 +43,7 @@ void Event_Update(Event *s)
         if (g_GameState.flags & 0x20000000)
             break;
         s->script.pc = Script_RunAt(&s->script, s->script.pc);
-        t = Field_GetScript();
+        t = (Script *)Field_GetScript();
         if (t) {
             int i;
             for (i = 0; i < t->subCount; i++) {
@@ -52,7 +51,7 @@ void Event_Update(Event *s)
                     continue;
                 Script_UpdateSub(t, i);
             }
-            RenderTask_UpdateAll(t);
+            RenderTask_UpdateAll((MobLayout *)t);
         }
         if (!s->script.pc)
             s->state = 6;

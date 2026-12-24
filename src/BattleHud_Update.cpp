@@ -2,6 +2,14 @@
 #include "game/battle_unit.h"
 #include "game/layout.h"
 #include "game/battle_hud.h"
+#include "game/battle_funcs.h"
+#include "game/battle_hud_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/fade_rect_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/popup_dialog_funcs.h"
+#include "game/sound_funcs.h"
 struct Chara;
 
 struct BattleView : Battle {
@@ -15,31 +23,15 @@ struct BattleView : Battle {
 extern "C" {
 extern float g_HudMpDrain;
 extern void *g_Sound;
-int Battle_ShowsTurnLimit(void);
-bool Layout_IsMotionStop(void *);
-void Sound_PlaySeIndex(void *, int, bool, int, int, int);
-void Layout_Update(void *);
-void BattleHud_UpdateCmdPanel(BattleHud *);
-void BattleHud_UpdateLog(BattleHud *);
-void BattleHud_UpdateDamage(BattleHud *);
-void BattleHud_UpdateRecovery(BattleHud *);
-void BattleHud_UpdateResult(BattleHud *);
-void BattleHud_UpdateEven(BattleHud *);
 void BattleHud_UpdateSupport(BattleHud *);
-float Chara_GetMpPercent(Actor *);
-float BattleUnit_MpPercent(int);
-void FadeRect_FadeIn(void *);
-void FadeRect_FadeOut(void *);
-void FadeRect_Update(void *);
-void PopupDialog_Update(void *);
 }
 
 inline void Se(int id, bool ch)
 {
-    Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
+    Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, 0x7F, 0x40);
 }
 
-extern "C" void BattleHud_Update(BattleHud *hud)
+void BattleHud_Update(BattleHud *hud)
 {
     g_HudMpDrain = 0.0f;
     if (hud->cmdPanelKind != -1) {
@@ -75,7 +67,7 @@ extern "C" void BattleHud_Update(BattleHud *hud)
         BattleHud_UpdateLog(hud);
     }
     if (hud->cmdPanelVisible)
-        Layout_Update(hud);
+        Layout_Update((Layout *)hud);
     Layout_Update(&hud->helpLayout);
     BattleHud_UpdateDamage(hud);
     BattleHud_UpdateRecovery(hud);
@@ -107,19 +99,19 @@ extern "C" void BattleHud_Update(BattleHud *hud)
     Layout_Update(&hud->l420);
     switch (hud->messageStep) {
     case 0:
-        FadeRect_FadeIn(hud->messageFade);
+        FadeRect_FadeIn((FadeRect *)hud->messageFade);
         hud->messageStep++;
         break;
     case 1:
         if (--hud->messageFrames <= 0) {
             hud->messageStep++;
-            FadeRect_FadeOut(hud->messageFade);
+            FadeRect_FadeOut((FadeRect *)hud->messageFade);
         }
         break;
     case 2:
         hud->messageStep = -1;
         break;
     }
-    FadeRect_Update(hud->messageFade);
-    PopupDialog_Update(hud->dialog);
+    FadeRect_Update((Rect *)hud->messageFade);
+    PopupDialog_Update((SvtSelect *)hud->dialog);
 }

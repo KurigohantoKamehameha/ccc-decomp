@@ -1,23 +1,17 @@
 #include "game/vec.h"
 #include "game/emitter.h"
 #include "game/particle_spawn.h"
+#include "game/effect_time_funcs.h"
+#include "game/emitter_dir_anim_funcs.h"
+#include "game/emitter_funcs.h"
+#include "game/emitter_pos_anim_funcs.h"
+#include "game/emitter_rate_anim_funcs.h"
+#include "game/emitter_shape_anim_funcs.h"
+#include "game/particle_list_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 typedef struct M4 M4;
-
-void EmitterPosAnim_Update(void *, int);
-void EmitterShapeAnim_Update(void *, int);
-void EmitterDirAnim_Update(void *, int);
-void EmitterRateAnim_Update(void *, int);
-void sceVfpuMemset(void *, int, int);
-float EffectTime_GetStep(void);
-M4 *Emitter_BuildRotation(Emitter *, void *);
-void Emitter_GetSpawnBase(Emitter *, Vec3 *, Vec3 *, void *, void *);
-void Vfpu_Vec3Lerp(Vec3 *, Vec3 *, Vec3 *, float);
-void Emitter_GetSpawnOffset(Emitter *, Vec3 *, void *, Vec3 *, M4 *);
-void Vfpu_Vec3Add(Vec3 *, Vec3 *, Vec3 *);
-void Emitter_GetSpawnDirection(Emitter *, Vec3 *, void *, Vec3 *, Vec3 *, Vec3 *, float, float);
-void ParticleList_Spawn(void *, ParticleSpawn *);
 
 void Emitter_SpawnParticles(Emitter *o)
 {
@@ -50,9 +44,9 @@ void Emitter_SpawnParticles(Emitter *o)
     {
         float step, gap, f0, f1;
         M4 *m;
-        sceVfpuMemset(&p, 0, sizeof(ParticleSpawn));
+        sceVfpuMemset((unsigned char *)&p, 0, sizeof(ParticleSpawn));
         step = EffectTime_GetStep();
-        m = Emitter_BuildRotation(o, &o->shape.rotation);
+        m = (M4 *)Emitter_BuildRotation(o, &o->shape.rotation);
         p.emitter = o;
         p.time = o->time;
         p.parent = -1;
@@ -76,7 +70,7 @@ void Emitter_SpawnParticles(Emitter *o)
             else
                 Vfpu_Vec3Lerp(&q, &o->lastPosition, &pos, 1.0f - cur / step);
             for (i = 0; i < o->rate.count; i++) {
-                Emitter_GetSpawnOffset(o, &c, 0, &a, m);
+                Emitter_GetSpawnOffset(o, (Mat4A *)&c, 0, &a, (Mat4A *)m);
                 Vfpu_Vec3Add(&p.position, &q, &c);
                 Emitter_GetSpawnDirection(o, &p.velocity, 0, &b, &p.position, &pos, f0, f1);
                 if (o->flags & 0x10) {

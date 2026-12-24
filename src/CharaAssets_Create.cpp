@@ -1,9 +1,9 @@
-#include "game/funcs.h"
 #include "game/character_assets.h"
+#include "game/chara_assets_funcs.h"
+#include "game/mem_funcs.h"
 extern "C" struct CharacterAssets *g_CharaAssets;
-extern "C" void CharaAssets_Ctor(struct CharacterAssets *);
 
-extern "C" bool CharaAssets_Create(void)
+bool CharaAssets_Create(void)
 {
     if (!g_CharaAssets) {
         struct CharacterAssets *r = 0;

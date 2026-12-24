@@ -1,8 +1,7 @@
 #include "game/unit_events.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" void BattleUnit_ShowProp(BattleUnit *, unsigned char, int, int);
-
-extern "C" int BattleUnit_RunPropShowEvents(BattleUnit *unit)
+int BattleUnit_RunPropShowEvents(BattleUnit *unit)
 {
     if (unit->events1244.size()) {
         List<UnitEvent1244>::iterator it = unit->events1244.begin();

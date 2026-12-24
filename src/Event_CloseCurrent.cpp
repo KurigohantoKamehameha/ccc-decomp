@@ -1,6 +1,6 @@
-extern "C" int Event_Close();
+#include "game/event_funcs.h"
 
-extern "C" void Event_CloseCurrent(void)
+void Event_CloseCurrent(void)
 {
     Event_Close();
 }

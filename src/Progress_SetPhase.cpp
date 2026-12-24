@@ -1,6 +1,7 @@
 #include "game/screen_state.h"
+#include "game/progress_funcs.h"
 
-extern "C" void Progress_SetPhase(ScreenState *screenState, int x)
+void Progress_SetPhase(ScreenState *screenState, int x)
 {
     screenState->phase = x;
 }

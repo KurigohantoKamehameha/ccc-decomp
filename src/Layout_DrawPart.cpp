@@ -4,6 +4,10 @@
 #include "game/mob.h"
 #include "game/mob_part.h"
 #include "game/mob_layout.h"
+#include "game/vfpu_funcs.h"
+#include "game/gfx_cmd_funcs.h"
+#include "game/tex_bank_funcs.h"
+#include "game/libc_funcs.h"
 
 struct Frame {
     int id;
@@ -32,14 +36,6 @@ extern Mat44A g_LayoutCameraMatrix;
 int Layout_DrawPartB(MobLayout *, MobPart *, int, int, float, float);
 int Layout_DrawPartA(MobLayout *, MobPart *, int, int, float, float);
 int Layout_DrawPart(MobLayout *, MobPart *, int, int, float, float);
-void *memcpy(void *, const void *, unsigned int);
-void Vfpu_Mat4Mul(Mat44A *, const Mat44A *, const Mat44A *);
-void Vfpu_Mat4Identity(Mat44A *);
-void Vfpu_Mat4Translate(Mat44A *, Mat44A *, Vec4A *);
-void Vfpu_Mat4TransformVec4(Vec4A *, Mat44A *, Vec4A *);
-TexRef *TexBank_GetImage(int);
-int GfxCmd_PushCallback(void (*)(void), int, int);
-int GfxCmd_PushRecolor(int, int, int);
 int Gfx_DrawTiledImage(float, float, TexColorVertex *, int, int, int, int, int);
 int Gfx_DrawPoly(float, float, TexColorVertex *, int, int, int, int, int);
 void Gfx_SetRecolorMode3(void);
@@ -159,15 +155,15 @@ int Layout_DrawPart(MobLayout *o, MobPart *e, int color, int no, float x, float 
             }
             if (ext) {
                 if (e->flags & 0x1000) {
-                    GfxCmd_PushCallback(Gfx_SetRecolorMode3, o->layer, e->priority);
+                    GfxCmd_PushCallback((int)Gfx_SetRecolorMode3, o->layer, e->priority);
                     GfxCmd_PushRecolor(0xFF000000, o->layer, e->priority);
                     color = alpha << 24 | 0xFFFFFF;
                 } else if (ext[no].flags & 0x4000) {
-                    GfxCmd_PushCallback(Gfx_SetRecolorMode2, o->layer, e->priority);
+                    GfxCmd_PushCallback((int)Gfx_SetRecolorMode2, o->layer, e->priority);
                     GfxCmd_PushRecolor(color, o->layer, e->priority);
                     color = alpha << 24 | 0xFFFFFF;
                 } else if (ext[no].flags & 0x8000) {
-                    GfxCmd_PushCallback(Gfx_SetRecolorMode3, o->layer, e->priority);
+                    GfxCmd_PushCallback((int)Gfx_SetRecolorMode3, o->layer, e->priority);
                     GfxCmd_PushRecolor(color, o->layer, e->priority);
                     color = alpha << 24 | 0xFFFFFF;
                 }
@@ -175,12 +171,12 @@ int Layout_DrawPart(MobLayout *o, MobPart *e, int color, int no, float x, float 
             DRAW_COLORED(color, e->blend)
             if (ext) {
                 if ((ext[no].flags & 0xC000) || (e->flags & 0x1000))
-                    GfxCmd_PushCallback(Gfx_ClearRecolorMode, o->layer, e->priority);
+                    GfxCmd_PushCallback((int)Gfx_ClearRecolorMode, o->layer, e->priority);
                 if (ext[no].color2 >> 24 & 0xFF) {
-                    GfxCmd_PushCallback(Gfx_SetRecolorMode1, o->layer, e->priority);
+                    GfxCmd_PushCallback((int)Gfx_SetRecolorMode1, o->layer, e->priority);
                     GfxCmd_PushRecolor(ext[no].color2, o->layer, e->priority);
                     DRAW_COLORED(ext[no].color2, 0)
-                    GfxCmd_PushCallback(Gfx_ClearRecolorMode, o->layer, e->priority);
+                    GfxCmd_PushCallback((int)Gfx_ClearRecolorMode, o->layer, e->priority);
                 }
             }
         }

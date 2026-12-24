@@ -1,9 +1,8 @@
-struct BattleUnit;
+#include "game/battle_unit_funcs.h"
+#include "game/game_camera_funcs.h"
+
 extern "C" {
 extern int g_Camera;
-int GameCamera_SetFov(void *, float);
-void GameCamera_StartFovStep(void *, int, float);
-int BattleUnit_CheckCond(...);
 
 unsigned int BattleUnit_StartFov(float fov, BattleUnit *unit, int fovFrames, int param_4)
 {
@@ -16,9 +15,9 @@ unsigned int BattleUnit_StartFov(float fov, BattleUnit *unit, int fovFrames, int
     iVar1 = BattleUnit_CheckCond(unit, param_4);
     if (iVar1 != 0) {
         if (fovFrames == 0) {
-            GameCamera_SetFov((void *)g_Camera, fov);
+            GameCamera_SetFov((GameCamera *)g_Camera, fov);
         } else {
-            GameCamera_StartFovStep((void *)g_Camera, fovFrames, fov);
+            GameCamera_StartFovStep((GameCamera *)g_Camera, fovFrames, fov);
         }
     }
     return new_var;

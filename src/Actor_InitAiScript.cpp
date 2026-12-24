@@ -1,12 +1,13 @@
 #include "game/actor_funcs.h"
 #include "game/script.h"
+#include "game/bg_field_funcs.h"
+#include "game/script_funcs.h"
+#include "game/heap3_funcs.h"
+#include "game/design_data_funcs.h"
 
 extern "C" {
 extern int g_ArrayHeaderSize;
-void *BgField_GetDesign(void);
-int DesignData_FindScriptMarker(void *, int);
 Script *Field_GetScript(void);
-void *Heap3_NewArrayTagged(unsigned int, int);
 Script *__vec_new(int, int, int, Script *(*)(Script *));
 Script *func_0898854C(char *, int, int, Script *(*)(Script *), int);
 }
@@ -29,7 +30,7 @@ void Actor_InitAiScript(Actor *actor)
     int marker = actor->scriptMarker, none = -1;
     Script *script = &actor->script2;
     if (marker != none && BgField_GetDesign() &&
-        DesignData_FindScriptMarker(BgField_GetDesign(), actor->scriptMarker)) {
+        DesignData_FindScriptMarker((DesignData *)BgField_GetDesign(), actor->scriptMarker)) {
         *script = *Field_GetScript();
         int *base = 0;
         base = (int *)actor->script2.base;

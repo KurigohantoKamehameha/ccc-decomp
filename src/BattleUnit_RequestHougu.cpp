@@ -1,19 +1,19 @@
 #include "game/battle_unit.h"
 #include "game/actor_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/load_screen_funcs.h"
+#include "game/pak_funcs.h"
+#include "game/sound_funcs.h"
 
 extern "C" {
 extern void *g_Sound;
 extern const char s_pack_btl_s_1d_hougu[1], s_pack_btl_s_hougu[1];
-void BattleUnit_ReleaseHougu(BattleUnit *);
 int Chara_GetSlot(int);
-int sprintf(char *, const char *, ...);
-void LoadScreen_SetMode(int);
-int Pak_Request(const char *, int, int, int, int);
-int Sound_PlayVoice(void *, int, int, unsigned char, int, int);
 
 inline void PlayVoice(int id, int ch, unsigned char z, int x, int y)
 {
-    Sound_PlayVoice(g_Sound, id, ch, z, x, y);
+    Sound_PlayVoice((SoundView *)g_Sound, id, ch, z, x, y);
 }
 
 inline int Slot(BattleUnit *s)

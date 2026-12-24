@@ -1,3 +1,7 @@
+#include "game/movie_funcs.h"
+#include "game/movie_ring_funcs.h"
+#include "game/movie_sync_funcs.h"
+
 struct PadState {
     unsigned char paused;
     int count;
@@ -7,34 +11,23 @@ extern "C" {
 #endif
 extern struct PadState g_MoviePlayback;
 extern int g_MovieHasAudio, g_MovieAudioFirst, D_08A2A160;
-int MovieRing_IsFull(void *);
-int Movie_CheckEndFlag(void *);
 int sceKernelDelayThreadCB(int);
-int Movie_CheckBuffered(void *, void *, void *);
 int sceMpegAvcDecodeFlush(void *);
-int Movie_RaiseAllFlags(void *);
-void Movie_ReadPad(void);
-int MovieRing_IsReadEnd(void *);
 int sceMpegRingbufferAvailableSize(void *);
-int MovieSync_SetFlag(void *, int);
-int Movie_StopVideo(void *, void *);
-int MovieSync_WaitVblank(void *);
-int Movie_DecodeAudio(void *, void *, void *, int);
-int Movie_DecodeVideo(void *, void *, void *);
 int sceKernelCheckCallback(void);
 
 int Movie_FlushVideo(void *mpeg, void *ring, void *au, void *file, void *video, void *flag, unsigned char skip)
 {
     int ret = 0;
-    while (MovieRing_IsFull(file) != 1) {
-        ret = Movie_CheckEndFlag(flag);
+    while (MovieRing_IsFull((MovieRing *)file) != 1) {
+        ret = Movie_CheckEndFlag((int)flag);
         if (ret)
             goto fail;
         sceKernelDelayThreadCB(1000);
     }
     for (;;) {
         if (D_08A2A160 != 1) {
-            D_08A2A160 = Movie_CheckBuffered(video, file, flag);
+            D_08A2A160 = Movie_CheckBuffered((int *)video, (int)file, (int)flag);
         } else if (skip) {
             sceMpegAvcDecodeFlush(mpeg);
             Movie_RaiseAllFlags(flag);
@@ -47,10 +40,10 @@ int Movie_FlushVideo(void *mpeg, void *ring, void *au, void *file, void *video, 
                 goto end;
             }
         }
-        if (MovieRing_IsReadEnd(file) == 1 && sceMpegRingbufferAvailableSize(ring) == 0x3C0) {
-            MovieSync_SetFlag(flag, 0x20);
+        if (MovieRing_IsReadEnd((MovieRing *)file) == 1 && sceMpegRingbufferAvailableSize(ring) == 0x3C0) {
+            MovieSync_SetFlag((MovieSync *)flag, 0x20);
             for (;;) {
-                ret = Movie_StopVideo(mpeg, video);
+                ret = Movie_StopVideo((unsigned int)mpeg, (unsigned int *)video);
                 if (ret < 0)
                     goto fail;
                 if (ret == 0)
@@ -58,17 +51,17 @@ int Movie_FlushVideo(void *mpeg, void *ring, void *au, void *file, void *video, 
                 MovieSync_WaitVblank(flag);
             }
         }
-        ret = Movie_CheckEndFlag(flag);
+        ret = Movie_CheckEndFlag((int)flag);
         if (ret)
             goto fail;
         if (g_MovieHasAudio == 1) {
-            ret = Movie_DecodeAudio(mpeg, au, video, g_MovieAudioFirst);
+            ret = Movie_DecodeAudio((unsigned int)mpeg, (int)au, (int)video, g_MovieAudioFirst);
             if (ret >= 0)
                 g_MovieAudioFirst = 0;
             else if (ret != (int)0x80618001)
                 goto fail;
         }
-        ret = Movie_DecodeVideo(mpeg, au, video);
+        ret = Movie_DecodeVideo(mpeg, au, (MovieTime *)video);
         if (ret != (int)0x80618001 && ret < 0)
             goto fail;
         MovieSync_WaitVblank(flag);

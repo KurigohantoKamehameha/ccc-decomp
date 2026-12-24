@@ -1,6 +1,8 @@
 #include "game/effect.h"
 #include "game/poem.h"
 #include "game/layout.h"
+#include "game/effect_system_funcs.h"
+#include "game/poem_funcs.h"
 
 extern "C" {
 struct R {
@@ -13,7 +15,6 @@ extern unsigned short g_EffectCallbackAfterFlag;
 extern char EffectFollow_Update[], EffectFollow_Init[];
 int Layout_GetFrame(Layout *);
 struct R Layout_GetPartColorNamed(Layout *, char *);
-Effect *EffectSystem_Create(int, int);
 
 void Poem_UpdateLight(Poem *o)
 {

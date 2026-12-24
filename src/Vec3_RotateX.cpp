@@ -1,9 +1,8 @@
 #include "game/vec.h"
+#include "game/vec3_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
-float Vfpu_Cosf(float);
-float Vfpu_Sinf(float);
-
 void Vec3_RotateX(Vec3 *o, Vec3 *v, float a)
 {
     o->x = v->x;

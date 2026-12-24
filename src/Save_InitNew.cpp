@@ -1,13 +1,12 @@
 #include "game/funcs.h"
 #include "game/vec.h"
 #include "game/save.h"
+#include "game/save_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 extern char g_DefaultFamilyName[1], g_DefaultGivenName[1], D_089A7AF8[1];
-extern void Save_Reset(void);
-extern void Save_SetPlayer(int);
 extern void *CharaParam_FindIndex(void);
-extern int sprintf(char *, const char *, ...);
 
 void Save_InitNew(void)
 {

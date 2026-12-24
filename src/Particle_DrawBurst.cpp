@@ -2,6 +2,14 @@
 #include "game/vec.h"
 #include "game/particle.h"
 #include "game/emitter.h"
+#include "game/color_keys_funcs.h"
+#include "game/effect_camera_funcs.h"
+#include "game/mat4_funcs.h"
+#include "game/math_funcs.h"
+#include "game/particle_funcs.h"
+#include "game/particle_pool_funcs.h"
+#include "game/psp_funcs.h"
+#include "game/vfpu_funcs.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -9,27 +17,6 @@ typedef struct Node {
     float m[4][4];
     unsigned char c[4];
 } Node;
-
-void Vfpu_Mat4Identity(Mat44A *);
-void Vfpu_Mat4Mul(Mat44A *, Mat44A *, Mat44A *);
-void Vfpu_Vec3Scale(Vec3 *, Vec3 *, float);
-Mat44A *EffectCamera_GetView(Mat44A *);
-Mat44A *EffectCamera_GetProjection(Mat44A *);
-void Mat4_TransformPoint(Vec3 *, Vec3 *, Mat44A *);
-Node *ParticlePool_GetMatrix(short);
-float Math_DegToRad(float);
-float Vfpu_Sinf(float);
-float Vfpu_Cosf(float);
-int ColorKeys_GetBlend(int);
-void sceVfpuOrthoMatrix(Mat44A *, float, float, float, float, float, float);
-void sceGuSetMatrix(int, Mat44A *);
-void Vfpu_Mat4LookAt(Mat44A *, Vec3WA *, Vec3WA *, Vec3WA *);
-void sceGuEnable(int);
-void sceGuTexOffset(float, float);
-void sceGuTexWrap(int, int);
-void sceGuBlendFunc(int, int, int, int, int);
-void *sceGuGetMemory(int);
-void sceGuDrawArray(int, int, int, const void *, const void *);
 
 static inline void Set(Vec3WA *v, float x, float y, float z)
 {
@@ -76,7 +63,7 @@ void Particle_DrawBurst(Particle *e, Emitter *o, int arg2)
         b = P138 * 57.29578f;
     if (P13C > 0.0f)
         d = P13C * 57.29578f;
-    n = ParticlePool_GetMatrix(e->node);
+    n = (Node *)ParticlePool_GetMatrix(e->node);
     c = n->c;
     if (!(o->flags & 0x10)) {
         Vfpu_Mat4Identity(&m2);
@@ -94,12 +81,12 @@ void Particle_DrawBurst(Particle *e, Emitter *o, int arg2)
         half.x = size.x * 0.5f;
         half.y = size.y * 0.5f;
         half.z = 0.0f;
-        Mat4_TransformPoint(&pos, &pos, EffectCamera_GetProjection(&m0));
+        Mat4_TransformPoint((float *)&pos, (const float *)&pos, (const float *)EffectCamera_GetProjection((Mat4 *)&m0));
         Vfpu_Vec3Scale(&pos, &pos, scale);
         scr.x = (pos.x * 0.5f + 0.5f) * 480.0f;
         scr.y = (pos.y * -0.5f + 0.5f) * 272.0f;
         scr.z = (pos.z + 1.0f) * 16777215.0f;
-        Mat4_TransformPoint(&size, &half, EffectCamera_GetProjection(&m0));
+        Mat4_TransformPoint((float *)&size, (const float *)&half, (const float *)EffectCamera_GetProjection((Mat4 *)&m0));
         Vfpu_Vec3Scale(&size, &size, scale);
         half.x = size.x * 480.0f;
         half.y = size.y * 272.0f;
@@ -172,7 +159,7 @@ void Particle_DrawBurst(Particle *e, Emitter *o, int arg2)
     sceGuSetMatrix(1, &m1);
     Vfpu_Mat4Identity(&world);
     sceGuSetMatrix(2, &world);
-    blend = ColorKeys_GetBlend(((int)o->colorKeys));
+    blend = ColorKeys_GetBlend(o->colorKeys);
     if (blend == 0)
         sceGuBlendFunc(0, 2, 3, 0, 0);
     else if (blend == one)
@@ -185,7 +172,7 @@ void Particle_DrawBurst(Particle *e, Emitter *o, int arg2)
     sceGuTexOffset(0.0f, 0.0f);
     sceGuTexWrap(0, 0);
     sceGuEnable(9);
-    sceGuDrawArray(5, 0x19F, cnt, 0, v);
+    sceGuDrawArray(5, (void *)0x19F, cnt, 0, v);
 }
 #ifdef __cplusplus
 }

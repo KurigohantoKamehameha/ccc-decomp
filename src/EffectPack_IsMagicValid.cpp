@@ -1,3 +1,5 @@
+#include "game/effect_pack_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

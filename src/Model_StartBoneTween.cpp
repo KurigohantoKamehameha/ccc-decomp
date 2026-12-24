@@ -1,17 +1,16 @@
 #include "game/vec.h"
 #include "game/model.h"
 #include "game/model_parts.h"
+#include "game/model_funcs.h"
 
 extern "C" {
-struct BoneTweens *Model_GetBoneTween(struct Model *, int);
-
 void Model_StartBoneTween(Model *s, int a1, int idx, int a3, int a4, Vec3W *v1, Vec3W *v2, Vec3W *v3)
 {
     struct BoneTween *slot = 0;
     struct BoneTweens *e;
     if (idx < 0 || idx >= 3)
         return;
-    e = Model_GetBoneTween(s, a1);
+    e = (BoneTweens *)Model_GetBoneTween(s, (const char *)a1);
     if (!e)
         return;
     switch (idx) {

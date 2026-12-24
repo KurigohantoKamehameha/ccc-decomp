@@ -1,9 +1,10 @@
 #include "game/save.h"
 #include "game/name_entry.h"
 #include "game/game_flags.h"
+#include "game/name_entry_funcs.h"
 extern "C" NameEntry *g_NameEntry;
 
-extern "C" void NameEntry_Close(void)
+void NameEntry_Close(void)
 {
     if (g_NameEntry) {
         g_NameEntry->done = 1;

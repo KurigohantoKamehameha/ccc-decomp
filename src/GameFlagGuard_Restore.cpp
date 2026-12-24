@@ -1,4 +1,5 @@
 #include "game/save.h"
+#include "game/game_flag_guard_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {

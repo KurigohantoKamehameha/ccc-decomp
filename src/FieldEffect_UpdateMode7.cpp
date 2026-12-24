@@ -1,11 +1,10 @@
-extern "C" int FieldEffect_MoveParticles(int, int);
-extern "C" int FieldEffect_UpdateDistanceFade(float, int, int);
+#include "game/field_effect_funcs.h"
 
-extern "C" int FieldEffect_UpdateMode7(int x, float *p)
+int FieldEffect_UpdateMode7(int x, float *p)
 {
     int b = 1;
-    int a = FieldEffect_MoveParticles(x, 0);
+    int a = FieldEffect_MoveParticles((void *)x, 0);
     if (p)
-        b = FieldEffect_UpdateDistanceFade(*p, x, 7);
+        b = FieldEffect_UpdateDistanceFade((void *)x, 7, *p);
     return a != 0 && b != 0;
 }

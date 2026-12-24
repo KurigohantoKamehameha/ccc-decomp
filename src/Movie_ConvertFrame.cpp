@@ -1,4 +1,7 @@
 #include "game/movie_video.h"
+#include "game/movie_funcs.h"
+#include "game/movie_video_funcs.h"
+#include "game/psp_funcs.h"
 
 extern "C" {
 struct AvcCscInfo {
@@ -15,22 +18,7 @@ extern const float D_08A1D348[];
 extern Fade g_MoviePlayback;
 extern char D_08ADFDC0[];
 extern const short D_08A1D354[];
-int MovieVideo_GetWindow(MovieVideo *, int *, int *);
 int sceMpegAvcCsc(void *, void *, AvcCscInfo *, int, void *);
-void sceGuStart(int, void *, int);
-void sceGuClear(int);
-void sceGuEnable(int);
-void sceGuSetStatus(int, int);
-void sceGuTexMode(int, int, int, int);
-void sceGuTexImage(int, int, int, int, void *);
-void sceGuBlendFunc(int, int, int, int, int);
-void sceGuColor(int);
-void sceGuSpriteMode(int, int, int, int);
-void sceGuDrawSprite(int, int, int, int, int, int, int);
-void sceGuFinish(void);
-void sceGuSync(int, int);
-void sceGuDisable(int);
-void sceGuDrawArray(int, int, int, const void *, const void *);
 }
 
 template <class T> static inline T Clamp(const T &v, const T &lo, const T &hi)
@@ -53,7 +41,7 @@ static inline int ClampFloatToInt(const float &v, const int &lo, const int &hi)
     return r;
 }
 
-extern "C" int Movie_ConvertFrame(MovieVideo *self, void *src)
+int Movie_ConvertFrame(MovieVideo *self, void *src)
 {
     float scale = D_08A1D348[self->scale];
     const float half = 0.5f;
@@ -107,7 +95,7 @@ extern "C" int Movie_ConvertFrame(MovieVideo *self, void *src)
             sceGuEnable(4);
             sceGuDisable(9);
             sceGuColor(ClampFloatToInt(Clamp(g_MoviePlayback.count / 5.0f, 0.0f, 1.0f) * 255.0f, 0, 255) << 24);
-            sceGuDrawArray(6, 0x800100, 2, 0, D_08A1D354);
+            sceGuDrawArray(6, (void *)0x800100, 2, 0, D_08A1D354);
             sceGuEnable(9);
             sceGuFinish();
             sceGuSync(0, 0);

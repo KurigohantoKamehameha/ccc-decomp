@@ -1,6 +1,7 @@
 #include "game/gauge.h"
+#include "game/gauge_funcs.h"
 
-extern "C" void Gauge_SetColor(Gauge *gauge, int color)
+void Gauge_SetColor(Gauge *gauge, int color)
 {
     gauge->color = color;
 }

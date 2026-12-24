@@ -1,9 +1,8 @@
 #include "game/battle.h"
+#include "game/battle_funcs.h"
+#include "game/battle_hud_funcs.h"
 
-extern "C" int BattleHud_UpdateVs(struct BattleHud *);
-extern "C" int BattleHud_DrawVs(struct BattleHud *);
-
-extern "C" void Battle_DrawVs(Battle *battle)
+void Battle_DrawVs(Battle *battle)
 {
     BattleHud_UpdateVs(battle->hud);
     BattleHud_DrawVs(battle->hud);

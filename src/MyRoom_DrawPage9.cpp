@@ -3,16 +3,14 @@
 #include "game/funcs.h"
 #include "game/my_room.h"
 #include "game/layout.h"
+#include "game/my_room_funcs.h"
+#include "game/selection_parts.h"
 
 extern "C" {
 extern Vec2Zero g_LayoutTextScale;
 extern const char D_089BD0A8[1];
 ColorValue Layout_GetPartColorNamed(void *, const char *);
 void Layout_DrawText(void *, Vec2Zero *, Vec2Zero *, void *, unsigned int, int, int);
-void MyRoom_HighlightPart(struct MyRoom *, int, bool);
-int MyRoom_IsPlayerItem(struct MyRoom *, int);
-int MyRoom_HasOtherCostume(struct MyRoom *);
-void MyRoom_DrawPage9(struct MyRoom *);
 }
 
 void MyRoom_DrawPage9(MyRoom *myRoom)
@@ -37,7 +35,7 @@ void MyRoom_DrawPage9(MyRoom *myRoom)
                 col.c.r = 0xD;
                 col.c.g = 0x30;
                 col.c.b = 0x48;
-                MyRoom_HighlightPart(myRoom, it->part, false);
+                MyRoom_HighlightPart(myRoom, (const char *)it->part, false);
             }
             if (!MyRoom_HasOtherCostume(myRoom) && i == myRoom->femaleItemCount - 1) {
                 col.c.r = 0x96;

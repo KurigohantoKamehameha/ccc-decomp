@@ -1,12 +1,10 @@
 #include "game/camera.h"
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/vec.h"
+#include "game/camera_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
-extern void *memcpy(void *, const void *, unsigned int);
-extern void Vfpu_Mat4TransformVec4(Vec4A *, Mat44A *, Vec4A *);
-
 static inline void xform(Vec3 *v, Mat44A *m)
 {
     Vec4A out, in;

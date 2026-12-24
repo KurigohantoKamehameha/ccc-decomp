@@ -3,13 +3,13 @@
 #include "game/texture.h"
 #include "game/bg_field.h"
 #include "game/tex_ref.h"
+#include "game/bg_field_funcs.h"
+#include "game/tex_ref_funcs.h"
 
 extern "C" {
 typedef struct Group {
     int f00, f04, count;
 } Group;
-
-Texture *TexRef_GetTexture(TexRef *);
 
 static inline int Alpha(int color)
 {

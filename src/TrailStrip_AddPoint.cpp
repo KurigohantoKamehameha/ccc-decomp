@@ -1,7 +1,8 @@
 #include "game/vec.h"
 #include "game/trail_strip.h"
+#include "game/trail_strip_funcs.h"
 
-extern "C" void TrailStrip_AddPoint(TrailStrip *trailStrip, const Vec3W *v)
+void TrailStrip_AddPoint(TrailStrip *trailStrip, const Vec3W *v)
 {
     trailStrip->points[trailStrip->index] = *v;
     trailStrip->index++;

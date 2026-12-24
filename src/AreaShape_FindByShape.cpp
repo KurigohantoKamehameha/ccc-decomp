@@ -1,8 +1,9 @@
 #include "game/area_shape.h"
+#include "game/area_shape_funcs.h"
 
 extern "C" DListNode g_AreaShapeList;
 
-extern "C" AreaShape *AreaShape_FindByShape(void *data)
+AreaShape *AreaShape_FindByShape(void *data)
 {
     for (DListNode *n = g_AreaShapeList.next; n != &g_AreaShapeList; n = n->next) {
         AreaShape *shape = (AreaShape *)n->data;

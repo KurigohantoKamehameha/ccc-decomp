@@ -1,3 +1,5 @@
+#include "game/demo_scene_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

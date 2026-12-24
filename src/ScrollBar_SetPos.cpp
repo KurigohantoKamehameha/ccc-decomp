@@ -1,9 +1,11 @@
+#include "game/scroll_bar_funcs.h"
+
 struct T {
     float x, y;
     int a, b;
 };
 
-extern "C" void ScrollBar_SetPos(void *dArg, const void *sArg)
+void ScrollBar_SetPos(void *dArg, const void *sArg)
 {
     T *d = (T *)dArg;
     const T *s = (const T *)sArg;

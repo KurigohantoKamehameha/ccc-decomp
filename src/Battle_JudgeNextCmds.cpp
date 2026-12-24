@@ -1,19 +1,12 @@
 #include "game/battle.h"
 #include "game/battle_unit.h"
+#include "game/battle_cmd_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
 
 struct BattleUnitView : BattleUnit {
     bool Has() { return (condFlags & 0x10) != 0; }
 };
-
-extern "C" {
-int Battle_IsThirdInChain(Battle *, int);
-int BattleCmd_IsSkill(int);
-int BattleUnit_IsAtNextCmdFrame(BattleUnitView *);
-int BattleUnit_IsAlive(BattleUnitView *);
-int Battle_JudgeSkills(Battle *, int *, int, unsigned char *);
-int Battle_IsUnitUp(Battle *, int, int);
-int Battle_JudgeCmds(Battle *, int *);
-}
 
 inline BattleUnitView *At(BattleUnitView **u, int i)
 {
@@ -27,7 +20,7 @@ inline int At2(int *c, int i)
     return c[i];
 }
 
-extern "C" void Battle_JudgeNextCmds(Battle *battle)
+void Battle_JudgeNextCmds(Battle *battle)
 {
     int next = battle->actionIdx + 1;
     BattleUnitView *m_u;
@@ -39,7 +32,7 @@ extern "C" void Battle_JudgeNextCmds(Battle *battle)
     int i = 0;
     int *cmds = battle->actions;
     for (; i < 2; i += 1) {
-        if (Battle_IsThirdInChain(battle, i))
+        if (Battle_IsThirdInChain((int)battle, i))
             return;
         if (At2(cmds, battle->actionIdx) == 7)
             return;

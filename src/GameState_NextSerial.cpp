@@ -1,6 +1,7 @@
 #include "game/save.h"
+#include "game/game_state_funcs.h"
 
-extern "C" int GameState_NextSerial(void)
+int GameState_NextSerial(void)
 {
     int v = g_GameState.serial++;
     if (!(v < 10000))

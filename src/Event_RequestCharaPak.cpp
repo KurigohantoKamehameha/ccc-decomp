@@ -1,15 +1,14 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/save.h"
 #include "game/event.h"
+#include "game/event_funcs.h"
+#include "game/event_res_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 extern char D_089BD724[1];
 extern char D_089BD738[1];
 extern char D_089BD74C[1];
 extern char D_089BD760[1];
-int sprintf(char *, const char *, ...);
-int EventRes_HasPakId(void *, int);
 
 void Event_RequestCharaPak(Event *a0, int a1, unsigned char a2, int a3, unsigned char a4)
 {

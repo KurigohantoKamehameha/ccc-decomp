@@ -1,8 +1,8 @@
 #include "game/layout.h"
+#include "game/layout_funcs.h"
+#include "game/menu_indicator_funcs.h"
 
-extern "C" int Layout_Update(Layout *, int, int, int);
-
-extern "C" void MenuIndicator_Update(Layout *layout, int b, int c, int d)
+void MenuIndicator_Update(Layout *layout, int b, int c, int d)
 {
-    Layout_Update(layout, b, c, d);
+    Layout_Update(layout);
 }

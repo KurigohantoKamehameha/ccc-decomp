@@ -1,7 +1,8 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/vec.h"
-struct Particle;
+#include "game/particle_funcs.h"
+#include "game/libc_funcs.h"
 
 extern "C" {
 typedef struct Quad0
@@ -23,7 +24,6 @@ extern unsigned int g_EffectColor;
 extern Quad0 D_08A1F7C8;
 extern Quad1 D_08A1F7F8;
 void sceGuColor(void);
-void *memcpy(void *, const void *, unsigned int);
 void sceGuSetMatrix(int, const void *);
 void sceGuTexOffset(float, float);
 void *sceGuGetMemory(int);

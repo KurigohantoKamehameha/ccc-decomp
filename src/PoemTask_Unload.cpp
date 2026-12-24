@@ -1,20 +1,23 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/poem_task.h"
+#include "game/effect_system_funcs.h"
+#include "game/file_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/poem_task_funcs.h"
+#include "game/res_table_funcs.h"
+#include "game/tex_bank_funcs.h"
 extern "C" char D_089BD5E0[1];
-extern "C" int EffectSystem_Close(int);
-extern "C" int EffectSystem_RemovePack(int);
 extern "C" int PoemTask_SetState(void *, void *, int);
 
-extern "C" int PoemTask_Unload(PoemTask *poemTask)
+int PoemTask_Unload(PoemTask *poemTask)
 {
-    Layout_Release(((char *)poemTask + 80));
+    Layout_Release((Layout *)((char *)poemTask + 80));
     if (!(poemTask->ownsEffects == 0)) {
-        EffectSystem_Close(poemTask->ownsEffects);
+        EffectSystem_Close();
     }
     if (!(poemTask->effectPack == 0)) {
         EffectSystem_RemovePack(poemTask->effectPack);
-        File_Free(poemTask->effectPack);
+        File_Free((void *)poemTask->effectPack);
         poemTask->effectPack = 0;
     }
     TexBank_Free(0x18F);

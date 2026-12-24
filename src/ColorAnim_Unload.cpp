@@ -1,10 +1,11 @@
-#include "game/funcs.h"
 #include "game/color_anim.h"
+#include "game/color_anim_funcs.h"
+#include "game/file_funcs.h"
 
-extern "C" void ColorAnim_Unload(ColorAnim *colorAnim)
+void ColorAnim_Unload(ColorAnim *colorAnim)
 {
     if (colorAnim->data) {
-        File_Free((int)(colorAnim->data));
+        File_Free(colorAnim->data);
         colorAnim->data = 0;
     }
 }

@@ -1,7 +1,7 @@
-#include "game/funcs.h"
-#include "game/protos.h"
-extern "C" {
+#include "game/vec3_funcs.h"
+#include "game/vfpu_funcs.h"
 
+extern "C" {
 void Vec3_NormalizeXZ(const void *arg0, void *arg1)
 {
     float new_var2;

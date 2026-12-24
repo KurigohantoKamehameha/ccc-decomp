@@ -1,9 +1,8 @@
-extern "C" void *Backlog_Get(void);
-extern "C" void Backlog_ClearLines(void *);
+#include "game/backlog_funcs.h"
 
-extern "C" void Backlog_ClearCurrent(void)
+void Backlog_ClearCurrent(void)
 {
-    void *p = Backlog_Get();
+    void *p = (void *)Backlog_Get();
     if (p)
-        Backlog_ClearLines(p);
+        Backlog_ClearLines((Backlog *)p);
 }

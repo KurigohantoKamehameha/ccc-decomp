@@ -1,7 +1,7 @@
 #include "game/vec.h"
+#include "game/equip_menu_funcs.h"
 
 extern "C" {
-
 typedef struct P {
     int a;
     int b;

@@ -1,6 +1,7 @@
 #include "game/rng.h"
+#include "game/battle_cmd_funcs.h"
 
-extern "C" int BattleCmd_PickRandom(int any, int skip)
+int BattleCmd_PickRandom(int any, int skip)
 {
     Rng r;
     int ret;

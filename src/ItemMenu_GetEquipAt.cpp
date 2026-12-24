@@ -1,7 +1,8 @@
-extern "C" int Equip_GetOwnedAt(int, int);
+#include "game/equip_funcs.h"
+#include "game/item_menu_funcs.h"
 
-extern "C" int ItemMenu_GetEquipAt(int p0, int p1, int count)
+int ItemMenu_GetEquipAt(int p0, int p1, int count)
 {
-    int result = Equip_GetOwnedAt(p1, count);
+    int result = (int)Equip_GetOwnedAt(p1, (int *)count);
     return result;
 }

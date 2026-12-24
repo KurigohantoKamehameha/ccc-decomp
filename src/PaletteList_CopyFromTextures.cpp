@@ -1,24 +1,20 @@
 #include "game/palette_list.h"
+#include "game/heap3_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/palette16x16_funcs.h"
+#include "game/palette16x32_funcs.h"
+#include "game/palette256x16_funcs.h"
+#include "game/palette256x32_funcs.h"
+#include "game/palette_funcs.h"
+#include "game/palette_list_funcs.h"
+#include "game/palette_slot_funcs.h"
 extern "C" {
 extern int g_ArrayHeaderSize;
-void *Heap3_NewArrayTagged(unsigned, int);
 void *func_0898854C(char *, int, int, void (*)(void), int);
 void *__vec_new(int, int, int, void (*)(void));
 }
 extern "C" {
-void *Mem_New(unsigned);
-void *Heap3_NewTagged(unsigned, int);
 struct Hd;
-int Palette_GetKind(Hd *);
-void *Palette16x16_Ctor(void *);
-void *Palette16x32_Ctor(void *);
-void *Palette256x16_Ctor(void *);
-void *Palette256x32_Ctor(void *);
-int Palette_Copy16x16(Hd *, void *);
-int Palette_Copy16x32(Hd *, void *);
-int Palette_Copy256x16(Hd *, void *);
-int Palette_Copy256x32(Hd *, void *);
-void PaletteSlot_Ctor(void);
 }
 
 struct Base {
@@ -68,12 +64,12 @@ inline PaletteListEntry *NewPool(int m)
     int p = (int)Heap3_NewArrayTagged((n = m) * 8 + g_ArrayHeaderSize, 1);
     if (p) {
         int zd = g_ArrayHeaderSize;
-        r = (PaletteListEntry *)func_0898854C((char *)(p + zd), n, 8, PaletteSlot_Ctor, 0);
+        r = (PaletteListEntry *)func_0898854C((char *)(p + zd), n, 8, (void (*)())PaletteSlot_Ctor, 0);
     }
     return r;
 }
 
-extern "C" int PaletteList_CopyFromTextures(PaletteList *paletteList, void *e, int n, unsigned char pooled)
+int PaletteList_CopyFromTextures(PaletteList *paletteList, void *e, int n, unsigned char pooled)
 {
     if (!((E *)e) || n <= 0)
         return 0;
@@ -81,14 +77,14 @@ extern "C" int PaletteList_CopyFromTextures(PaletteList *paletteList, void *e, i
     if (pooled)
         s = NewPool(n);
     else
-        s = (PaletteListEntry *)__vec_new(0, n, 8, PaletteSlot_Ctor);
+        s = (PaletteListEntry *)__vec_new(0, n, 8, (void (*)())PaletteSlot_Ctor);
     if (!s)
         return 0;
     paletteList->entries = (PaletteListEntry *)s;
     paletteList->count = n;
     for (int i = 0; i < n; i++) {
         Hd *h = ((E *)e)[i].t->h;
-        int k = Palette_GetKind(h);
+        int k = Palette_GetKind((Palette *)h);
         switch (k) {
         case 0: {
             P0 *p;
@@ -96,7 +92,7 @@ extern "C" int PaletteList_CopyFromTextures(PaletteList *paletteList, void *e, i
                 p = new (1) P0;
             else
                 p = new P0;
-            if (p && Palette_Copy16x16(h, p))
+            if (p && Palette_Copy16x16((Palette *)h, p))
                 ((PaletteListEntry *)paletteList->entries)[i].palette = p;
             ((PaletteListEntry *)paletteList->entries)[i].kind = k;
             break;
@@ -107,7 +103,7 @@ extern "C" int PaletteList_CopyFromTextures(PaletteList *paletteList, void *e, i
                 p = new (1) P1;
             else
                 p = new P1;
-            if (p && Palette_Copy16x32(h, p))
+            if (p && Palette_Copy16x32((Palette *)h, (int)p))
                 ((PaletteListEntry *)paletteList->entries)[i].palette = p;
             ((PaletteListEntry *)paletteList->entries)[i].kind = k;
             break;
@@ -118,7 +114,7 @@ extern "C" int PaletteList_CopyFromTextures(PaletteList *paletteList, void *e, i
                 p = new (1) P2;
             else
                 p = new P2;
-            if (p && Palette_Copy256x16(h, p))
+            if (p && Palette_Copy256x16((Palette *)h, p))
                 ((PaletteListEntry *)paletteList->entries)[i].palette = p;
             ((PaletteListEntry *)paletteList->entries)[i].kind = k;
             break;
@@ -129,7 +125,7 @@ extern "C" int PaletteList_CopyFromTextures(PaletteList *paletteList, void *e, i
                 p = new (1) P3;
             else
                 p = new P3;
-            if (p && Palette_Copy256x32(h, p))
+            if (p && Palette_Copy256x32((Palette *)h, p))
                 ((PaletteListEntry *)paletteList->entries)[i].palette = p;
             ((PaletteListEntry *)paletteList->entries)[i].kind = k;
             break;

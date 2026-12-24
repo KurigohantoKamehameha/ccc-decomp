@@ -1,20 +1,16 @@
 #include "game/layout.h"
 #include "game/info_matrix.h"
+#include "game/info_matrix_ex_funcs.h"
+#include "game/info_matrix_funcs.h"
+#include "game/layout_funcs.h"
 
 struct Sub {
     int chara;
 };
 
 extern "C" {
-void Layout_PlayMotion(Layout *, int, int, int);
 extern int g_LayoutHidden;
-void Layout_SetFlags(Layout *, int);
 extern const char s_main_bg[1];
-void Layout_SetPartNamed(Layout *, const char *, int);
-void InfoMatrix_GetCharaTexture(InfoMatrix *, int, int *);
-void InfoMatrixEx_SetCharacterImage(InfoMatrix *, int);
-void InfoMatrix_UpdateCharaPanel(InfoMatrix *);
-bool InfoMatrix_IsCharaKnown(InfoMatrix *, int);
 }
 
 inline void Play(Layout *l, int m)
@@ -22,7 +18,7 @@ inline void Play(Layout *l, int m)
     Layout_PlayMotion(l, m, 1, 0);
 }
 
-extern "C" void InfoMatrix_PlayPanelMotion(InfoMatrix *matrix, int step)
+void InfoMatrix_PlayPanelMotion(InfoMatrix *matrix, int step)
 {
     switch (step) {
     case 0: {

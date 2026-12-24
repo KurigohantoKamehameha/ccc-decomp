@@ -1,6 +1,8 @@
+#include "game/event_ui_funcs.h"
+
 extern "C" int g_EventUI;
 
-extern "C" int EventUI_Get(void)
+int EventUI_Get(void)
 {
     return g_EventUI;
 }

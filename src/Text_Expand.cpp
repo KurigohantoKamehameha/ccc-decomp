@@ -1,4 +1,12 @@
 #include "game/save.h"
+#include "game/cha_data_funcs.h"
+#include "game/chara_id_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/gfx_cmd_funcs.h"
+#include "game/item_funcs.h"
+#include "game/item_param_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/text_funcs.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -6,17 +14,6 @@ extern char D_089BE170[4];
 extern char D_089BE174[4];
 extern char D_089BE178[4];
 extern int g_TextNumberVars[256];
-char *GfxCmd_New(int);
-void Text_CopyBytes(char *, const char *, int);
-char *strstr(const char *, const char *);
-int strlen(const char *);
-int atoi(const char *);
-int sprintf(char *, const char *, ...);
-char *CharaId_GetClassName(int);
-char *ChaData_Text0(int);
-char *ItemParam_FindData(int, int);
-int Item_HasRoundItem(int);
-int Flag_Get(int);
 #define VARS ((int *)0x08B2924C)
 #define SJIS(c)                                                                                                        \
     (((unsigned char)(c) >= 0x81 && (unsigned char)(c) < 0xA0) ||                                                      \
@@ -92,7 +89,7 @@ char *Text_Expand(const char *src, char *out, int size)
     int skip = 0;
     const char *p = src;
     if (!out)
-        start = GfxCmd_New(size);
+        start = (char *)GfxCmd_New(size);
     dst = start;
     while (*p) {
         char c = *p;
@@ -174,7 +171,7 @@ char *Text_Expand(const char *src, char *out, int size)
                     p += 2;
                 }
             } else if (p[1] == 'S' && p[2] == 'V' && p[3] == 'T') {
-                const char *name = CharaId_GetClassName(g_Save.chosenServantId);
+                const char *name = (const char *)CharaId_GetClassName(g_Save.chosenServantId);
                 if (name) {
                     PUT(name);
                     SKIP(ServantTag);

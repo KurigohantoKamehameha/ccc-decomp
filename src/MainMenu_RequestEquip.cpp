@@ -1,11 +1,12 @@
-#include "game/funcs.h"
 #include "game/main_menu.h"
+#include "game/equip_funcs.h"
+#include "game/main_menu_funcs.h"
+#include "game/main_menu_packs_funcs.h"
+#include "game/sg_pack_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-int MainMenuPacks_Request(void);
-int SgPack_Request(void);
 
 void MainMenu_RequestEquip(MainMenu *menu)
 {

@@ -1,10 +1,9 @@
 #include "game/vec_copy.h"
 #include "game/vec.h"
 #include "game/actor_funcs.h"
-extern "C" void Vfpu_Vec3Sub(Vec3Copy *, const void *, const void *);
-extern "C" void *BgField_GetNavigation(void);
-extern "C" int NavGrid_GetDistance(void *, const Vec3Copy *, const Vec3W *);
-extern "C" float Vfpu_Sqrtf(float);
+#include "game/bg_field_funcs.h"
+#include "game/nav_grid_funcs.h"
+#include "game/vfpu_funcs.h"
 
 inline void Sub(Vec3W &o, const void *actor, const void *b)
 {
@@ -25,7 +24,7 @@ float Actor_GetPathDistance(Actor *actor, float r)
     float l;
     Actor_GetPos(actor, &p);
     q = (*(Vec3W *)&actor->aiPos);
-    k = NavGrid_GetDistance(BgField_GetNavigation(), &p, &q);
+    k = NavGrid_GetDistance((NavGrid *)BgField_GetNavigation(), &p, &q);
     if (k == -1 || k < 4) {
         Sub(d, &p, &q);
         h = d;

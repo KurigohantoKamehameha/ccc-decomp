@@ -1,5 +1,6 @@
 #include "game/layout.h"
 #include "game/name_entry.h"
+#include "game/scroll_bar_funcs.h"
 
 union Color {
     int word;
@@ -7,7 +8,6 @@ union Color {
 };
 
 extern "C" {
-
 extern const char NameEntry_UpdateName_method[1], NameEntry_UpdateNick_method[1], NameEntry_UpdateMessage_method[1],
     s_tab_add[1], s_select_add00[1], s_select_add01[1], s_tab_font00[1];
 int NameEntry_IsState(void *, const char *);
@@ -17,8 +17,6 @@ void Layout_SetPartColorNamed(Layout *, const char *, Color);
 const char *NameEntry_GetTabPart(NameEntry *, int);
 void Layout_Draw(Layout *);
 void PopupDialog_Draw(void *);
-void ScrollBar_SetAlphaFromColor(void *, int);
-void ScrollBar_Draw(void *);
 void NameEntry_DrawGender(NameEntry *);
 void NameEntry_DrawName(NameEntry *);
 void NameEntry_DrawNick(NameEntry *);
@@ -69,8 +67,8 @@ void NameEntry_Draw(NameEntry *entry)
     Layout_Draw(&entry->layout);
     PopupDialog_Draw(((char *)&entry->dialog));
     int cw = Layout_GetPartColorNamed(&entry->layout, s_tab_font00).word;
-    ScrollBar_SetAlphaFromColor(((char *)&entry->scrollBar), cw);
-    ScrollBar_Draw(((char *)&entry->scrollBar));
+    ScrollBar_SetAlphaFromColor(&entry->scrollBar, cw);
+    ScrollBar_Draw(&entry->scrollBar);
     NameEntry_DrawGender(entry);
     NameEntry_DrawName(entry);
     NameEntry_DrawNick(entry);

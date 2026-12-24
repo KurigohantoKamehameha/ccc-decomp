@@ -1,8 +1,9 @@
-extern "C" void *g_SgPack;
-extern "C" void SgPack_Free(void *);
+#include "game/sg_pack_funcs.h"
 
-extern "C" void SgPack_Release(void)
+extern "C" void *g_SgPack;
+
+void SgPack_Release(void)
 {
     if (g_SgPack)
-        SgPack_Free(g_SgPack);
+        SgPack_Free((SgPack *)g_SgPack);
 }

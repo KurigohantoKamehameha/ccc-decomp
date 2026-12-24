@@ -1,7 +1,10 @@
 #include "game/dungeon_map.h"
-#include "game/funcs.h"
 #include "game/vec.h"
 #include "game/minimap.h"
+#include "game/area_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/minimap_funcs.h"
+#include "game/save_bit_funcs.h"
 
 extern "C" {
 typedef struct Off {
@@ -26,8 +29,6 @@ typedef struct Cell {
 } Cell;
 
 extern Off D_08A29454[9];
-void *memcpy(void *d, const void *s, unsigned int n);
-int Area_GetSaveIndex(int area);
 
 void Minimap_RevealAround(Minimap *m, Vec3 *pos, int area)
 {

@@ -1,6 +1,7 @@
 #include "game/model.h"
+#include "game/model_funcs.h"
 
-extern "C" void Model_SetColorAnim(Model *t, int v)
+void Model_SetColorAnim(Model *t, int v)
 {
     t->colorAnim = (void *)(v);
 }

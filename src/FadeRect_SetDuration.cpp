@@ -1,6 +1,7 @@
 #include "game/fade_rect.h"
+#include "game/fade_rect_funcs.h"
 
-extern "C" void FadeRect_SetDuration(FadeRect *rect, int layer)
+void FadeRect_SetDuration(FadeRect *rect, int layer)
 {
     rect->layer = layer;
 }

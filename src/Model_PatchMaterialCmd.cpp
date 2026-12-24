@@ -2,8 +2,8 @@
 #include "game/vec.h"
 #include "game/tex_ref.h"
 #include "game/model_data.h"
+#include "game/color_anim_funcs.h"
 extern "C" {
-
 typedef struct Over {
     char pad[0x70];
     float u, v;
@@ -44,7 +44,6 @@ typedef union GeFloat {
 unsigned int *TexRef_WriteImageCmds(TexRef *, unsigned int *, int);
 unsigned int *TexRef_WriteClutCmds(TexRef *, unsigned int *);
 void TexRef_SetTexture(TexRef *, int);
-void ColorAnim_WriteColor(int, int, unsigned int *, float);
 int UvAnimData_GetMatrix(int, int, Mat44A *, float);
 int MaterialAnim_GetValue(int, ModelTexture *, int *, float);
 
@@ -81,7 +80,7 @@ int Model_PatchMaterialCmd(Obj *o, unsigned int *p, int idx, unsigned char *fade
         if (o->colAnim) {
             float f = o->alpha / 255.0f;
             unsigned int col = m->diffuse;
-            ColorAnim_WriteColor(o->colAnim, idx, &col, o->colTime);
+            ColorAnim_WriteColor((ColorAnim *)o->colAnim, idx, &col, o->colTime);
             if (ov) {
                 f *= ov->c.ch[3] / 255.0f;
             }

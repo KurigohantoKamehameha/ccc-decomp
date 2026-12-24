@@ -1,6 +1,7 @@
 extern "C" {
 #include "game/battle.h"
-int BattleCmd_IsHougu(int);
+#include "game/battle_cmd_funcs.h"
+#include "game/battle_funcs.h"
 
 int Battle_HasHouguCmd(int index, unsigned char includeUsed)
 {

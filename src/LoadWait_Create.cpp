@@ -1,9 +1,9 @@
-#include "game/funcs.h"
 #include "game/scenes.h"
+#include "game/load_wait_funcs.h"
+#include "game/mem_funcs.h"
 extern "C" struct LoadWait *g_LoadWait;
-extern "C" void LoadWait_Ctor(struct LoadWait *);
 
-extern "C" bool LoadWait_Create(int *arg0)
+bool LoadWait_Create(int *arg0)
 {
     if (!g_LoadWait) {
         struct LoadWait *r = 0;

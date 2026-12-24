@@ -1,9 +1,9 @@
 #include "game/model.h"
 #include "game/model_data.h"
+#include "game/libc_funcs.h"
+#include "game/model_funcs.h"
 
 extern "C" {
-char *strstr(const char *, const char *);
-
 int Model_FindTextureIndexLike(Model *o, const char *s)
 {
     int i, n;

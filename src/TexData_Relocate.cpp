@@ -1,3 +1,5 @@
+#include "game/tex_data_funcs.h"
+
 extern "C" {
 typedef struct A {
     char p0[0x10];
@@ -24,7 +26,7 @@ void Palette_ClearKeyColor(void *, int, int, int);
 }
 #define R(p) (p) = (p) ? (p) + (int)&(p) : 0
 
-extern "C" void TexData_Relocate(void *o)
+void TexData_Relocate(void *o)
 {
     B *b = 0;
     int i;

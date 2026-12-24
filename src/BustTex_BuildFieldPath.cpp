@@ -1,12 +1,11 @@
 #include "game/save.h"
+#include "game/bust_tex_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/var_funcs.h"
 
 extern "C" {
 extern Save g_Save;
 extern const char D_08A1FC90[1], D_08A1FC94[1], D_08A1FCAC[1], D_08A1FCB0[1], D_08A1FCB4[1], D_08A1FCB8[1];
-void *memset(void *, int, unsigned int);
-int sprintf(char *, const char *, ...);
-char *BustTex_GetPath(int);
-int Var_Get(int);
 
 static inline void GetFloor(int *mode, int *sub)
 {
@@ -27,44 +26,44 @@ void BustTex_BuildFieldPath(char *p, unsigned int size, int kind)
     switch (kind) {
     case 0:
         if (mode == 17) {
-            sprintf(p, BustTex_GetPath(0x5A), sub);
+            sprintf(p, (const char *)BustTex_GetPath(0x5A), sub);
         } else if (mode == 18) {
-            sprintf(p, BustTex_GetPath(0x5B), sub);
+            sprintf(p, (const char *)BustTex_GetPath(0x5B), sub);
         } else if (mode == 19) {
-            sprintf(p, BustTex_GetPath(0x5C), sub);
+            sprintf(p, (const char *)BustTex_GetPath(0x5C), sub);
         } else {
-            sprintf(p, BustTex_GetPath(0x7F), sub);
+            sprintf(p, (const char *)BustTex_GetPath(0x7F), sub);
         }
         break;
     case 1:
-        sprintf(p, BustTex_GetPath(0x69), Var_Get(13));
+        sprintf(p, (const char *)BustTex_GetPath(0x69), Var_Get(13));
         break;
     case 2:
-        sprintf(p, BustTex_GetPath(0x50), 0);
+        sprintf(p, (const char *)BustTex_GetPath(0x50), 0);
         break;
     case 3:
-        sprintf(p, BustTex_GetPath(0x50), 1);
+        sprintf(p, (const char *)BustTex_GetPath(0x50), 1);
         break;
     case 4:
-        sprintf(p, BustTex_GetPath(0x50), 2);
+        sprintf(p, (const char *)BustTex_GetPath(0x50), 2);
         break;
     case 5:
-        sprintf(p, BustTex_GetPath(0x51), 0);
+        sprintf(p, (const char *)BustTex_GetPath(0x51), 0);
         break;
     case 6:
-        sprintf(p, BustTex_GetPath(0x51), 1);
+        sprintf(p, (const char *)BustTex_GetPath(0x51), 1);
         break;
     case 7:
-        sprintf(p, BustTex_GetPath(0x58), 0);
+        sprintf(p, (const char *)BustTex_GetPath(0x58), 0);
         break;
     case 8:
-        sprintf(p, BustTex_GetPath(0x58), 1);
+        sprintf(p, (const char *)BustTex_GetPath(0x58), 1);
         break;
     case 9:
-        sprintf(p, BustTex_GetPath(0x52), 0);
+        sprintf(p, (const char *)BustTex_GetPath(0x52), 0);
         break;
     case 10:
-        sprintf(p, BustTex_GetPath(0x52), 1);
+        sprintf(p, (const char *)BustTex_GetPath(0x52), 1);
         break;
     case 11:
         sprintf(p, D_08A1FC90, BustTex_GetPath(0x81));

@@ -1,5 +1,6 @@
-extern "C" {
+#include "game/day_end_funcs.h"
 
+extern "C" {
 int __record_needed_destruction(int *, int *);
 extern int D_08A293F4;
 extern int g_DayEndPos;

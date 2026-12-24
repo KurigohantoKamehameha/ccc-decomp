@@ -1,19 +1,14 @@
 #include "game/layout.h"
 #include "game/mission.h"
+#include "game/layout_funcs.h"
+#include "game/mission_funcs.h"
 
 extern "C" {
-void Layout_PlayMotion(Layout *, int, unsigned char, unsigned char);
-
 typedef struct StateHandler StateHandler;
-
-extern void Layout_Setup(Layout *, int, int, int, unsigned char, unsigned char);
-extern int Layout_IsMotionStop(Layout *);
-extern void Layout_SetPartNamed(Layout *, const char *, int);
 
 extern const char s_bg01[1];
 extern const char s_font01[1];
 extern const StateHandler Mission_Unload_method;
-extern void Mission_SetPhase(ScreenState *, int);
 extern void Mission_SetState(ScreenState *, const StateHandler *, unsigned char);
 
 void Mission_UpdateMotion(Mission *menu)

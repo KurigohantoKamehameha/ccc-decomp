@@ -1,5 +1,5 @@
 #include "game/funcs.h"
-struct LoadWait;
+#include "game/load_wait_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {

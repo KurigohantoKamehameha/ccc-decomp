@@ -1,9 +1,8 @@
 #include "game/battle_unit.h"
 #include "game/actor_funcs.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" int BattleUnit_CheckCond(BattleUnit *, int);
-
-extern "C" int BattleUnit_SelectFace(BattleUnit *unit, int p1, int p2)
+int BattleUnit_SelectFace(BattleUnit *unit, int p1, int p2)
 {
     if (unit == 0) {
         return 0;

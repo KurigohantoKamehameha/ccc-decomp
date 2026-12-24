@@ -1,7 +1,8 @@
 #include "game/model.h"
 #include "game/effect_model.h"
+#include "game/effect_model_funcs.h"
 
-extern "C" void EffectModel_SetAlpha(EffectModel *effectModel, float v)
+void EffectModel_SetAlpha(EffectModel *effectModel, float v)
 {
     if (effectModel) {
         struct Model *t = ((struct Model *)effectModel->model);

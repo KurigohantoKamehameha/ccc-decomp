@@ -1,17 +1,14 @@
 #include "game/movie_ring.h"
+#include "game/movie_funcs.h"
+#include "game/movie_ring_funcs.h"
 
 extern "C" {
 typedef struct Packet {
     char data[0x800];
 } Packet;
 
-void MovieRing_UpdateState(MovieRing *);
-int MovieRing_GetState(MovieRing *);
 int sceMpegRingbufferAvailableSize(void *);
 int sceMpegRingbufferPut(void *, int, int);
-void MovieRing_SetState(MovieRing *, int);
-void MovieRing_SetEndFlags(MovieRing *);
-void MovieRing_SetReadEnd(MovieRing *);
 void sceKernelDelayThread(int);
 void sceKernelExitThread(int);
 

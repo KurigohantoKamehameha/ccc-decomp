@@ -1,6 +1,6 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/layout.h"
+#include "game/dungeon_select_funcs.h"
+#include "game/layout_funcs.h"
 
 extern "C" {
 typedef struct Ent
@@ -12,7 +12,6 @@ typedef struct Ent
 extern Ent D_089BC828[1];
 extern int D_08A294CC[7];
 extern char D_089BC9BC[1];
-void Layout_ClearPartImageNamed(Layout *, int);
 int DungeonSelect_GetFloor(char *, int);
 
 void DungeonSelect_RefreshFloors(char *o, int sel)
@@ -27,18 +26,18 @@ void DungeonSelect_RefreshFloors(char *o, int sel)
         start = -pad;
         pad = 0;
     }
-    Layout_SetPartNamed(o + 0xB0, (int)D_089BC9BC, D_089BC828[sel].b);
+    Layout_SetPartNamed((Layout *)(o + 0xB0), D_089BC9BC, D_089BC828[sel].b);
     for (i = 0; i < 7; i++) {
         int w = D_08A294CC[i];
         if (!DungeonSelect_GetFloor(o, start))
-            Layout_ClearPartImageNamed((Layout *)(o + 0xB0), w);
+            Layout_ClearPartImageNamed((Layout *)(o + 0xB0), (const char *)w);
         else if ((int)i < pad)
-            Layout_ClearPartImageNamed((Layout *)(o + 0xB0), w);
+            Layout_ClearPartImageNamed((Layout *)(o + 0xB0), (const char *)w);
         else if ((unsigned int)start < 20) {
-            Layout_SetPartNamed(o + 0xB0, w, D_089BC828[start].a);
+            Layout_SetPartNamed((Layout *)(o + 0xB0), (const char *)w, D_089BC828[start].a);
             start++;
         } else
-            Layout_ClearPartImageNamed((Layout *)(o + 0xB0), w);
+            Layout_ClearPartImageNamed((Layout *)(o + 0xB0), (const char *)w);
     }
 }
 }

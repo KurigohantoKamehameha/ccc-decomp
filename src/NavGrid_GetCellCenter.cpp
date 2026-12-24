@@ -1,5 +1,6 @@
 #include "game/vec.h"
 #include "game/nav_grid.h"
+#include "game/nav_grid_funcs.h"
 
 extern "C" {
 void NavGrid_GetCellCenter(NavGrid *navGrid, Vec3 *in, Vec3 *out)

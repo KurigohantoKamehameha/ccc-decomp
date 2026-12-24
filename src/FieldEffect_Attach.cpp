@@ -1,7 +1,7 @@
-struct Actor;
-extern "C" int EffectSlots_Attach(int, int, int, int);
+#include "game/effect_slots_funcs.h"
+#include "game/field_effect_funcs.h"
 
-extern "C" int FieldEffect_Attach(Actor *actor, int b, int c, int d, float arg4)
+int FieldEffect_Attach(Actor *actor, int b, int c, int d, float arg4)
 {
-    return EffectSlots_Attach((int)actor, b, c, d);
+    return (int)EffectSlots_Attach((int)actor, b, c, d, arg4);
 }

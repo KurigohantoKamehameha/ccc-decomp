@@ -1,11 +1,12 @@
-#include "game/funcs.h"
 #include "game/tutorial.h"
+#include "game/libc_funcs.h"
+#include "game/load_screen_funcs.h"
+#include "game/pak_funcs.h"
+#include "game/tutorial_funcs.h"
 
 extern "C" {
 extern const char *g_TutorialNames[1];
 extern const char s_pack_tutorial_s[1];
-extern int sprintf(char *, const char *, ...);
-extern void LoadScreen_SetMode(int);
 
 void Tutorial_LoadPack(Tutorial *tutorial, int id)
 {

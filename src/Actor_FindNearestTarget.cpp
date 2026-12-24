@@ -1,5 +1,6 @@
 #include "game/actor_funcs.h"
 #include "game/vec_ops.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 extern Actor g_ActorMgr[4];

@@ -1,6 +1,7 @@
 #include "game/skill_icon.h"
+#include "game/skill_icon_funcs.h"
 
-extern "C" void SkillIcon_ScriptHide(SkillIcon *icon)
+void SkillIcon_ScriptHide(SkillIcon *icon)
 {
     icon->flags = ((icon->flags & -9) | 0x10);
 }

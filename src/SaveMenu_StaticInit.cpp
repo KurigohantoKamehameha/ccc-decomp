@@ -1,5 +1,6 @@
-extern "C" {
+#include "game/save_menu_funcs.h"
 
+extern "C" {
 extern int g_SaveMenuText;
 
 void SaveMenu_StaticInit(void)

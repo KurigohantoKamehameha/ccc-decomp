@@ -1,9 +1,8 @@
 #include "game/battle.h"
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
 
 extern "C" {
-int BattleUnit_TakeSkillHit(BattleUnit *);
-void Battle_ApplySkillHit(Battle *, BattleUnit *);
-
 void Battle_RunSkillHits(Battle *battle)
 {
     int i = 0;

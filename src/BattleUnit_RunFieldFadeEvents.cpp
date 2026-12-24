@@ -1,8 +1,7 @@
 #include "game/unit_events.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" void BattleUnit_StartFieldFade(BattleUnit *, int, int, int);
-
-extern "C" int BattleUnit_RunFieldFadeEvents(BattleUnit *unit)
+int BattleUnit_RunFieldFadeEvents(BattleUnit *unit)
 {
     if (unit->events1224.size()) {
         List<UnitEvent1224>::iterator it;

@@ -1,5 +1,7 @@
 #include "game/vec.h"
 #include "game/trail_strip.h"
+#include "game/trail_strip_funcs.h"
+#include "game/trail_task_funcs.h"
 
 struct O {
     char pad[0x50];
@@ -9,9 +11,8 @@ struct O {
 };
 
 extern "C" int g_GameState;
-extern "C" void TrailStrip_AddPoint(TrailStrip *, const Vec3W *);
 
-extern "C" void TrailTask_Update(void *oArg)
+void TrailTask_Update(void *oArg)
 {
     O *o = (O *)oArg;
     if (!g_GameState)

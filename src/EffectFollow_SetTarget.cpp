@@ -1,6 +1,8 @@
+#include "game/effect_follow_funcs.h"
+
 extern "C" int g_EffectFollowTarget;
 
-extern "C" void EffectFollow_SetTarget(int x)
+void EffectFollow_SetTarget(int x)
 {
     g_EffectFollowTarget = x;
 }

@@ -1,10 +1,11 @@
 #include "game/effect_slot.h"
 #include "game/effect.h"
+#include "game/effect_funcs.h"
+#include "game/effect_slots_funcs.h"
 
 extern "C" EffectSlot g_EffectSlots[1];
-extern "C" void Effect_Delete(Effect *);
 
-extern "C" void EffectSlots_DeleteByKey2(int key, int arg1, int arg2, int arg3)
+void EffectSlots_DeleteByKey2(int key, int arg1, int arg2, int arg3)
 {
     int i;
     EffectSlot *e;

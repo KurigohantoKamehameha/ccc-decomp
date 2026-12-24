@@ -1,5 +1,6 @@
 #include "game/task.h"
-#include "game/funcs.h"
+#include "game/hunting_hud_funcs.h"
+#include "game/tex_bank_funcs.h"
 
 struct C : Task {
     int f48;
@@ -7,7 +8,7 @@ struct C : Task {
 
 extern "C" C *g_HuntingHud;
 
-extern "C" void HuntingHud_Close(void)
+void HuntingHud_Close(void)
 {
     if (g_HuntingHud) {
         TexBank_Free(0x100);

@@ -1,3 +1,5 @@
+#include "game/table_funcs.h"
+
 struct Arr {
     int a, b, c;
     unsigned short stride;
@@ -5,7 +7,7 @@ struct Arr {
     char data[1];
 };
 
-extern "C" char *Table_GetRow(void *pArg, int i)
+char *Table_GetRow(void *pArg, int i)
 {
     Arr *p = (Arr *)pArg;
     char *base = p->data;

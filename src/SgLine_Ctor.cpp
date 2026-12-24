@@ -1,7 +1,7 @@
-extern "C" void SgLine_Clear(void *, int, int, int);
+#include "game/sg_line_funcs.h"
 
-extern "C" void *SgLine_Ctor(void *p, int b, int c, int d)
+void *SgLine_Ctor(void *p, int b, int c, int d)
 {
-    SgLine_Clear(p, b, c, d);
+    SgLine_Clear(p);
     return p;
 }

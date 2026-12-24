@@ -1,13 +1,15 @@
+#include "game/effect_heap_funcs.h"
+#include "game/effect_screen_funcs.h"
+#include "game/vfpu_funcs.h"
+
 extern "C" char g_EffectWorkBuffer[];
 extern "C" int g_ScreenBreak;
-extern "C" int sceVfpuMemset(void *, int, int);
-extern "C" int EffectHeap_New(int);
 
-extern "C" int EffectScreen_Init(void)
+int EffectScreen_Init(void)
 {
-    sceVfpuMemset((&g_EffectWorkBuffer), 0, 0x3A0);
+    sceVfpuMemset((unsigned char *)(&g_EffectWorkBuffer), 0, 0x3A0);
     g_ScreenBreak = 0;
-    int r1 = EffectHeap_New(0xBE80);
+    int r1 = (int)EffectHeap_New(0xBE80);
     g_ScreenBreak = r1;
     return r1;
 }

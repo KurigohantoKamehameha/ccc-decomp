@@ -3,6 +3,13 @@
 #include "game/design_parts.h"
 #include "game/field_obj.h"
 #include "game/script.h"
+#include "game/bg_field_funcs.h"
+#include "game/field_funcs.h"
+#include "game/field_trigger_funcs.h"
+#include "game/script_context_funcs.h"
+#include "game/script_funcs.h"
+#include "game/shape_funcs.h"
+#include "game/sphere_funcs.h"
 
 struct TriggerZone : DesignMarker {
     short Id() const { return id & 0xFFFF; }
@@ -10,19 +17,10 @@ struct TriggerZone : DesignMarker {
 
 extern "C" {
 extern AreaShapeNode g_AreaShapeList;
-Script *Field_GetScript(void);
-int BgField_GetDesign(void);
-int Field_IsActive(void);
-void ScriptContext_SetActor(Actor *);
-int Sphere_Overlaps(const Vec3WA *, const Vec3WA *, float, float);
-int Shape_ContainsPoint(const Vec3WA *, TriggerZone *, const Vec3WA *);
-TriggerZone *FieldTrigger_GetZone(void);
-void FieldTrigger_SetZone(TriggerZone *);
-void Script_PrepareSubAt(Script *, int, int);
 
 void Actor_EnterTriggerZone(Actor *actor)
 {
-    Script *script = Field_GetScript();
+    Script *script = (Script *)Field_GetScript();
     int hasDesign = BgField_GetDesign();
     if (actor->stateFlags & ACTOR_STATE_BUSY)
         return;
@@ -57,26 +55,26 @@ void Actor_EnterTriggerZone(Actor *actor)
         if (area->fieldObj && (area->fieldObj->flags & 0x10000))
             continue;
         if (!(0x80 & zone->flags)) {
-            if (!Sphere_Overlaps(&position, center, 0.0f, 15.0f))
+            if (!Sphere_Overlaps((const Vec3Copy *)&position, (const Vec3Copy *)center, 0.0f, 15.0f))
                 continue;
         }
-        if (!Shape_ContainsPoint(center, zone, &position))
+        if (!Shape_ContainsPoint((const Vec4A *)center, (const Shape *)zone, (const Vec4A *)&position))
             continue;
         if (zone->flags & 0x80) {
-            TriggerZone *current = FieldTrigger_GetZone();
+            TriggerZone *current = (TriggerZone *)FieldTrigger_GetZone();
             if (zone == current)
                 continue;
             int *entry = (int *)script->base + id;
             if (current) {
                 Script *sub = &script->subs[2];
                 if (sub->base + entry[2] == sub->base + *((int *)script->base + current->Id() + 2)) {
-                    FieldTrigger_SetZone(zone);
+                    FieldTrigger_SetZone((int)zone);
                     continue;
                 }
             }
             Script_PrepareSubAt(script, 2, entry[2]);
             Script_UpdateSub(script, 2);
-            FieldTrigger_SetZone(zone);
+            FieldTrigger_SetZone((int)zone);
         }
         continue;
     }

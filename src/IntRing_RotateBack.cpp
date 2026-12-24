@@ -1,7 +1,8 @@
 #include "game/int_ring.h"
-extern "C" int abs(int);
+#include "game/int_ring_funcs.h"
+#include "game/libc_funcs.h"
 
-extern "C" void IntRing_RotateBack(IntRing *intRing)
+void IntRing_RotateBack(IntRing *intRing)
 {
     if (!intRing->data) {
         return;

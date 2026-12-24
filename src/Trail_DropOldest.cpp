@@ -1,4 +1,5 @@
 #include "game/trail.h"
+#include "game/trail_funcs.h"
 
 extern "C" {
 typedef struct E {
@@ -6,8 +7,6 @@ typedef struct E {
     unsigned char on;
     char p2[3];
 } E;
-
-int Trail_CountActive(Trail *);
 
 void Trail_DropOldest(Trail *s, float arg1)
 {

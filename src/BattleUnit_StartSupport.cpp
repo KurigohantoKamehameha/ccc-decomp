@@ -2,19 +2,20 @@
 
 extern "C" {
 #include "game/battle.h"
+#include "game/battle_hud_funcs.h"
+#include "game/skill_data_funcs.h"
+#include "game/script_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/inventory_funcs.h"
 
 struct Action {
     int f0, type, kind, item, skill;
     int data[12];
 };
 
-void BattleUnit_StartAction(BattleUnit *, int);
 int Item_GetScriptIndex(unsigned, int);
-void Script_PrepareSubAt(void *, int, int);
-int Inventory_Add(int, int, int);
-void BattleHud_SetHelpText(struct BattleHud *, const char *, int);
-void BattleUnit_PlayVoice(BattleUnit *, int, int);
-int strcmp(const char *, const char *);
 
 void BattleUnit_StartSupport(BattleUnit *unit, Action action)
 {
@@ -32,13 +33,13 @@ void BattleUnit_StartSupport(BattleUnit *unit, Action action)
         int item = action.item;
         int index = Item_GetScriptIndex(kind, item);
         if (index != -1)
-            Script_PrepareSubAt(unit->script, 0, unit->items[index]);
+            Script_PrepareSubAt((Script *)unit->script, 0, unit->items[index]);
         Inventory_Add(kind, item, -1);
         char *entry = (char *)Item_Find(kind, item);
         if (entry) {
             Battle *battle = Battle_Get();
             if (battle)
-                BattleHud_SetHelpText(battle->hud, entry + 8, 0);
+                BattleHud_SetHelpText(battle->hud, (int)(entry + 8), 0);
         }
         break;
     }
@@ -53,7 +54,7 @@ void BattleUnit_StartSupport(BattleUnit *unit, Action action)
         int different = strcmp(first, second) != 0;
         Battle *battle = Battle_Get();
         if (battle)
-            BattleHud_SetHelpText(battle->hud, ChaData_Text1(skill), different);
+            BattleHud_SetHelpText(battle->hud, (int)ChaData_Text1(skill), (void *)different);
         break;
     }
     }

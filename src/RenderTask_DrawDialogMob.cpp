@@ -1,10 +1,11 @@
 #include "game/mob_layout.h"
 #include "game/render_task.h"
+#include "game/render_task_funcs.h"
+#include "game/mob_funcs.h"
 
 extern "C" {
 int DialogBox_GetTextLayer(void);
 int DialogBox_GetFrameLayer();
-void Mob_Draw(MobLayout *, int, float, float);
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
 
 int RenderTask_DrawDialogMob(void *o, RenderTask *renderTask)
@@ -26,7 +27,7 @@ int RenderTask_DrawDialogMob(void *o, RenderTask *renderTask)
     l->layer = w;
     for (i = 0; i < l->count; i++)
         ((RenderTask *)l->parts)[i].priority = 8;
-    Mob_Draw(l, 0, 0.0f, 0.0f);
+    Mob_Draw((Script *)l, 0.0f, 0.0f, 0);
     return r;
 }
 }

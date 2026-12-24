@@ -1,5 +1,6 @@
-extern "C" {
+#include "game/sg_dir_funcs.h"
 
+extern "C" {
 int __record_needed_destruction(int *, int *);
 extern int g_SgDirGlobalDtorNode;
 extern int g_SgDirText;

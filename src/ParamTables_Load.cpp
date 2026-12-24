@@ -1,4 +1,5 @@
-#include "game/funcs.h"
+#include "game/file_funcs.h"
+#include "game/param_tables_funcs.h"
 
 extern "C" {
 extern char s_paramData_ServentParamTbl_bin[1], s_paramData_MasterParamTbl_bin[1], s_paramData_EnemyParamTbl_bin[1],
@@ -24,7 +25,7 @@ void ParamTables_Load(void)
     g_ChaDataText = (char *)File_Load(s_paramData_chaDataTbl_sjis, 0, 0, -1, 0, 0);
 
     unsigned int size = 0;
-    g_CharaFlagTbl = (char *)File_Load(s_paramData_chrParamEx_cpxb, 0, (int)&size, -1, 0, 0);
+    g_CharaFlagTbl = (char *)File_Load(s_paramData_chrParamEx_cpxb, 0, (int *)&size, -1, 0, 0);
     g_CharaFlagCount = size >> 3;
     int index = 0;
     char *table = g_MySvtSkillTbl;

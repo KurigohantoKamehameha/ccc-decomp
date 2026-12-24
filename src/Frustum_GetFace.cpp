@@ -1,4 +1,5 @@
 #include "game/vec.h"
+#include "game/frustum_funcs.h"
 
 inline void Set(Vec3WA *d, const Vec3WA &a, const Vec3WA &b, const Vec3WA &c, const Vec3WA &e)
 {
@@ -8,7 +9,7 @@ inline void Set(Vec3WA *d, const Vec3WA &a, const Vec3WA &b, const Vec3WA &c, co
     d[3] = e;
 }
 
-extern "C" Vec3WA *Frustum_GetFace(Vec3WA *d, Vec3WA *s, int k)
+Vec3WA *Frustum_GetFace(Vec3WA *d, Vec3WA *s, int k)
 {
     switch (k) {
     case 0:

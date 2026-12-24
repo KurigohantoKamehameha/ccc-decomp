@@ -1,11 +1,11 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/event.h"
+#include "game/event_funcs.h"
+#include "game/event_res_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/var_funcs.h"
 
 extern "C" {
 extern char D_089BD79C[1];
-int sprintf(char *buf, const char *fmt, ...);
-int EventRes_HasPakId(void *res, int id);
 
 void Event_RequestSakuraPak(Event *e, int kind)
 {

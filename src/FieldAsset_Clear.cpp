@@ -1,6 +1,8 @@
+#include "game/field_asset_funcs.h"
+
 extern "C" int AssetTable_Clear();
 
-extern "C" void FieldAsset_Clear(void)
+void FieldAsset_Clear(void)
 {
     AssetTable_Clear();
 }

@@ -1,5 +1,7 @@
 #include "game/save.h"
 #include "game/shop_request.h"
+#include "game/equip_funcs.h"
+#include "game/shop_funcs.h"
 
 struct ShopEquipment {
     int id, kind;
@@ -7,17 +9,14 @@ struct ShopEquipment {
     int buyPrice, sellPrice;
 };
 
-extern "C" void Equip_FindOwned(int, int, ShopEquipment **, int *);
-extern "C" int Equip_IsEquipped(ShopEquipment *);
-
-extern "C" void Shop_DrawEquipConfirm(ShopMenu *menu)
+void Shop_DrawEquipConfirm(ShopMenu *menu)
 {
     ShopRequest request = menu->request;
     ShopEquipment *entry = 0;
     int count = 0;
-    Equip_FindOwned(request.item, request.kind, &entry, &count);
+    Equip_FindOwned(request.item, request.kind, (const EquipParam **)&entry, &count);
     if (entry) {
-        if (Equip_IsEquipped(entry) && request.selling == 1)
+        if (Equip_IsEquipped((EquipEntry *)entry) && request.selling == 1)
             --count;
         int total = 0;
         int balance = 0;

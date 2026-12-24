@@ -1,8 +1,7 @@
 #include "game/unit_events.h"
+#include "game/battle_unit_funcs.h"
 
-extern "C" void BattleUnit_StartFreeze(BattleUnit *, int, int);
-
-extern "C" int BattleUnit_RunFreezeEvents(BattleUnit *unit)
+int BattleUnit_RunFreezeEvents(BattleUnit *unit)
 {
     if (unit->events11E8.size()) {
         List<UnitEvent11E8>::iterator it;

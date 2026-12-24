@@ -1,8 +1,9 @@
 #include "game/bpt.h"
+#include "game/bpt_funcs.h"
 
 extern "C" Bpt *g_Bpt;
 
-extern "C" void Bpt_Delete(void)
+void Bpt_Delete(void)
 {
     if (g_Bpt) {
         g_Bpt->done = 1;

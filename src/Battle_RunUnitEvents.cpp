@@ -1,34 +1,7 @@
 extern "C" {
-
 #include "game/battle.h"
-
-extern void BattleUnit_RunShotEvents(BattleUnit *);
-extern void BattleUnit_RunShakeEvents(BattleUnit *);
-extern void BattleUnit_RunShowEvents(BattleUnit *);
-extern void BattleUnit_RunFreezeEvents(BattleUnit *);
-extern void BattleUnit_RunSlowEvents(BattleUnit *);
-extern void BattleUnit_RunRollEvents(BattleUnit *);
-extern void BattleUnit_RunFovEvents(BattleUnit *);
-extern void BattleUnit_RunNearEvents(BattleUnit *);
-extern void BattleUnit_RunFarEvents(BattleUnit *);
-extern void BattleUnit_RunHandEvents(BattleUnit *);
-extern void BattleUnit_RunWeaponEvents(BattleUnit *);
-extern void BattleUnit_RunFaceEvents(BattleUnit *);
-extern void BattleUnit_RunBlinkEvents(BattleUnit *);
-extern void BattleUnit_RunDamageNumberEvents(BattleUnit *);
-extern void BattleUnit_RunFieldEvents(BattleUnit *);
-extern void BattleUnit_RunScreenFadeEvents(BattleUnit *);
-extern void BattleUnit_RunHoldEvents(BattleUnit *);
-extern void BattleUnit_RunFieldFadeEvents(BattleUnit *);
-extern void BattleUnit_RunFadeEvents(BattleUnit *);
-extern void BattleUnit_RunActionVoiceEvents(BattleUnit *);
-extern void BattleUnit_RunMoveEvents(BattleUnit *);
-extern void BattleUnit_RunZoomEvents(BattleUnit *);
-extern void BattleUnit_RunShiftEvents(BattleUnit *);
-extern void BattleUnit_RunBloomEvents(BattleUnit *);
-extern void BattleUnit_RunTextEvents(BattleUnit *);
-extern void BattleUnit_RunPropShowEvents(BattleUnit *);
-extern void BattleUnit_RunEffectEvents(BattleUnit *);
+#include "game/battle_funcs.h"
+#include "game/battle_unit_funcs.h"
 
 typedef struct UnitStep
 {

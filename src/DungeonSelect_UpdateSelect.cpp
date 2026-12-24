@@ -1,5 +1,7 @@
 #include "game/screen_state.h"
 #include "game/layout.h"
+#include "game/dungeon_select_funcs.h"
+#include "game/flag_funcs.h"
 
 struct Msg {
     int a;
@@ -43,16 +45,10 @@ void Layout_ResetStep(Layout *);
 void Layout_SetStep(Layout *, int);
 int Layout_SetPartOffsetNamed(Layout *, const char *, float *);
 void DungeonSelect_SetState(SM *, MethodPtr, bool);
-void DungeonSelect_SetPhase(SM *, int);
-void DungeonSelect_SetParam(SM *, const Msg *);
 int MenuInput_IsCrossPressed(unsigned int);
 int MenuInput_IsCirclePressed(int);
 int MenuInput_SelectUpDown(int *, int, int, bool);
-void DungeonSelect_RefreshFloors(C *, int);
-int DungeonSelect_CountOpenFloors(C *);
 Ent *DungeonSelect_GetFloor(C *, int);
-int DungeonSelect_IsFloorCleared(C *, int);
-int Flag_Get(int);
 }
 
 extern "C" void DungeonSelect_UpdateSelect(C *c)
@@ -65,15 +61,15 @@ extern "C" void DungeonSelect_UpdateSelect(C *c)
         } else if (MenuInput_IsCirclePressed(3)) {
             g.b = 0;
             Layout_PlayMotion(&c->b, 4, 1, 0);
-            DungeonSelect_SetPhase(&c->sm, 1);
+            DungeonSelect_SetPhase((DungeonSelect *)&c->sm, 1);
         } else {
-            int m = DungeonSelect_CountOpenFloors(c) - 1;
+            int m = DungeonSelect_CountOpenFloors((int)c) - 1;
             if (m < 0)
                 m = 0;
             if (MenuInput_SelectUpDown(&g.a, m, 0, 1)) {
                 Ent *e = DungeonSelect_GetFloor(c, g.a);
                 if (e) {
-                    DungeonSelect_RefreshFloors(c, g.a);
+                    DungeonSelect_RefreshFloors((char *)c, g.a);
                     if (c->chapter != e->chapter) {
                         int back = 0;
                         if (e->chapter < c->chapter)
@@ -83,7 +79,7 @@ extern "C" void DungeonSelect_UpdateSelect(C *c)
                             c->scrollY = c->chapter * -40.0f;
                         Layout_PlayMotion(&c->a, 1, 1, back);
                         Layout_ResetStep(&c->a);
-                        DungeonSelect_SetPhase(&c->sm, 4);
+                        DungeonSelect_SetPhase((DungeonSelect *)&c->sm, 4);
                     }
                 }
             }
@@ -97,17 +93,17 @@ extern "C" void DungeonSelect_UpdateSelect(C *c)
                 c->scrollY = c->chapter * -40.0f;
             else if (c->chapter == 0)
                 c->scrollY = 0.0f;
-            DungeonSelect_SetPhase(&c->sm, 0);
+            DungeonSelect_SetPhase((DungeonSelect *)&c->sm, 0);
         }
         break;
     case 1:
         if (Layout_IsMotionStop(&c->b))
-            DungeonSelect_SetPhase(&c->sm, 2);
+            DungeonSelect_SetPhase((DungeonSelect *)&c->sm, 2);
         break;
     case 2:
         if (MenuInput_IsCrossPressed(1)) {
             Layout_PlayMotion(&c->b, 4, 1, 1);
-            DungeonSelect_SetPhase(&c->sm, 3);
+            DungeonSelect_SetPhase((DungeonSelect *)&c->sm, 3);
         } else if (MenuInput_IsCirclePressed(3)) {
             Ent *e = DungeonSelect_GetFloor(c, g.a);
             if (e) {
@@ -126,7 +122,7 @@ extern "C" void DungeonSelect_UpdateSelect(C *c)
     case 3:
         if (Layout_IsMotionStop(&c->b)) {
             Layout_TryPlayMotion(&c->b, 5, 0, 0);
-            DungeonSelect_SetPhase(&c->sm, 0);
+            DungeonSelect_SetPhase((DungeonSelect *)&c->sm, 0);
         }
         break;
     }

@@ -1,8 +1,8 @@
 #include "game/msg_dialog_task.h"
-#include "game/funcs.h"
-extern "C" void MsgDialogTask_End(MsgDialogTask *);
+#include "game/msg_dialog_funcs.h"
+#include "game/msg_dialog_task_funcs.h"
 
-extern "C" void MsgDialogTask_Update(MsgDialogTask *msgDialogTask)
+void MsgDialogTask_Update(MsgDialogTask *msgDialogTask)
 {
     if (msgDialogTask->busy) {
         MsgDialog_Finish(&msgDialogTask->dialog);

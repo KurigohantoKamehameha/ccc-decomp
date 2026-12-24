@@ -4,6 +4,12 @@
 #include "game/script.h"
 #include "game/script_state.h"
 #include "game/actor_funcs.h"
+#include "game/battle_prop_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/script_funcs.h"
+#include "game/game_camera_funcs.h"
+#include "game/script_op_funcs.h"
+#include "game/libc_funcs.h"
 
 typedef struct Obj1128 {
     char p[0x7C];
@@ -12,11 +18,6 @@ typedef struct Obj1128 {
 
 extern void *g_Camera;
 extern char D_08A1ED28[1], D_08A1ED3C[1];
-extern "C" unsigned int strlen(const char *s);
-extern "C" void *memset(void *p, int c, unsigned int n);
-extern "C" int sprintf(char *b, const char *f, ...);
-extern "C" int rand(void);
-extern "C" Battle *Battle_Get(void);
 extern "C" void BattleUnit_SetState(BattleUnit *u, int a, int b);
 extern "C" int BattleUnit_IsStateDone(BattleUnit *u);
 extern "C" void BattleUnit_SetTurnTarget(BattleUnit *u, int a, unsigned char b);
@@ -46,7 +47,6 @@ extern "C" void BattleUnit_QueueHands(BattleUnit *u, int a, int b, int c, int d)
 extern "C" void BattleUnit_QueueWeapon(BattleUnit *u, int a, int b, int c, int d);
 extern "C" void BattleUnit_QueueFace(BattleUnit *u, int a, int b, int c);
 extern "C" void BattleUnit_QueueBlink(BattleUnit *u, int a, int b, int c);
-extern "C" int Battle_GetChain(Battle *b);
 extern "C" void BattleUnit_QueueDamageNumber(BattleUnit *u, int a, int b, int c, int d, int e);
 extern "C" void BattleUnit_ShowDamageNumber(BattleUnit *u, int a, int b, int c, int d);
 extern "C" void BattleUnit_QueueField(BattleUnit *u, int a, int b, int c);
@@ -80,16 +80,10 @@ extern "C" void BattleUnit_QueueEffectAt(BattleUnit *u, int a, int b, int c, int
 extern "C" void BattleUnit_StartEffectAt(BattleUnit *u, int a, int b, int c, float f, float g, float h);
 extern "C" void BattleUnit_PlayMotion(BattleUnit *u, int a, int b);
 extern "C" int BattleUnit_IsMotionDone(BattleUnit *u);
-extern "C" void GameCamera_SetShotBlend(void *c, int a, int b, float f);
-extern "C" void GameCamera_ClearShotBlends(void *c);
 extern "C" void BattleUnit_QueueText(BattleUnit *u, int a, int *name, int b, int c);
 extern "C" char *Chara_GetSlot(int a);
 extern "C" void BattleUnit_LoadPropPair(BattleUnit *u, char *a, char *b);
 extern "C" void BattleUnit_DeleteProp(BattleUnit *u);
-extern "C" void BattleProp_PlayMotion(void *o, int a, unsigned char b);
-extern "C" void BattleProp_SetMotionFlag(void *o, unsigned char a);
-extern "C" int BattleProp_IsMotionDone(void *o);
-extern "C" void BattleProp_SetVisible(void *o, unsigned char a);
 extern "C" void BattleUnit_QueuePropShow(BattleUnit *u, int a, unsigned char b, int c, int d);
 extern "C" void BattleUnit_ShowProp(BattleUnit *u, unsigned char a, int b, int c);
 extern "C" void BattleUnit_DeleteEffectById(BattleUnit *u, int a);
@@ -118,7 +112,7 @@ inline BattleUnit *UnitAt(Battle *b, int i)
     return *t;
 }
 
-extern "C" int *ScriptOp_14(Script *s)
+int *ScriptOp_14(Script *s)
 {
     int *a;
     int *b;
@@ -629,7 +623,7 @@ extern "C" int *ScriptOp_14(Script *s)
         void *g = g_Camera;
         float value = F(3);
         if (g)
-            GameCamera_SetShotBlend(g, x, y, value);
+            GameCamera_SetShotBlend((GameCamera *)g, x, value, y);
     }
         s->pc = s->pc + 4;
         break;
@@ -686,7 +680,7 @@ extern "C" int *ScriptOp_14(Script *s)
         int y = s->pc[2];
         void *g = ((void *)u->prop);
         if (g != 0)
-            BattleProp_PlayMotion(g, x, 0 == y);
+            BattleProp_PlayMotion((BattleProp *)g, x, 0 == y);
     }
         s->pc = s->pc + 3;
         break;
@@ -694,14 +688,14 @@ extern "C" int *ScriptOp_14(Script *s)
         void *g = ((void *)u->prop);
         int f = s->pc[1];
         if (g)
-            BattleProp_SetMotionFlag(g, f != 0);
+            BattleProp_SetMotionFlag((BattleProp *)g, f != 0);
     }
         s->pc = s->pc + 2;
         break;
     case 156: {
         int v = 0;
         if (((void *)u->prop) != 0)
-            v = BattleProp_IsMotionDone((void *)u->prop);
+            v = BattleProp_IsMotionDone((BattleProp *)u->prop);
         s->res2 = s->res = v != 0;
         s->pc += 1;
         break;
@@ -710,7 +704,7 @@ extern "C" int *ScriptOp_14(Script *s)
         int f = s->pc[1];
         void *g = ((void *)u->prop);
         if (g)
-            BattleProp_SetVisible(g, f != 0);
+            BattleProp_SetVisible((BattleProp *)g, f != 0);
     }
         s->pc += 2;
         break;

@@ -1,5 +1,6 @@
 #include "game/actor_funcs.h"
 #include "game/script.h"
+#include "game/script_funcs.h"
 
 extern "C" {
 void Actor_SetAiState(Actor *actor, int aiState)

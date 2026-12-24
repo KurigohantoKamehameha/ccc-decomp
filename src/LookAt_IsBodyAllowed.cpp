@@ -1,8 +1,7 @@
 #include "game/actor_motion.h"
+#include "game/look_at_funcs.h"
 
 extern "C" {
-float LookAt_ReadBodyYaw(ActorMotion *);
-
 int LookAt_IsBodyAllowed(ActorMotion *motion)
 {
     int allowed;

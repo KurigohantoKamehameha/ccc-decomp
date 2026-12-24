@@ -1,17 +1,14 @@
 extern "C" {
 #include "game/actor_funcs.h"
-#include "game/funcs.h"
 #include "game/vec.h"
 #include "game/actor_actions.h"
+#include "game/chara_funcs.h"
+#include "game/event_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern int g_Sound;
-int Event_IsActive(int);
-void Vfpu_Vec3Sub(Vec3A *, const Vec3WA *, const Vec3WA *);
-void Sound_PlaySeAtPos(int, int, Vec3A *, float, float, float, float);
-int Chara_GetMaxHp(Actor *);
-void Chara_SetHp(Actor *, int);
-int Chara_GetMaxMp(Actor *);
-void Chara_SetMp(Actor *, int);
 
 static inline void PlaySpawnSound(Vec3A &origin, const Vec3A *position)
 {
@@ -26,7 +23,7 @@ void Actor_UpdateRespawn(Actor *actor)
         return;
     if (!(actor->flags & ACTOR_WAITING_RESPAWN))
         return;
-    if (actor->respawnEvent == -1 || Event_IsActive(actor->respawnEvent))
+    if (actor->respawnEvent == -1 || Event_IsActive())
         return;
     if (--actor->respawnTime > 0)
         return;

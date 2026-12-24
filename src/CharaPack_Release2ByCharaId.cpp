@@ -1,3 +1,5 @@
+#include "game/chara_pack_entry_funcs.h"
+
 extern "C" {
 typedef struct Block
 {
@@ -17,8 +19,6 @@ typedef union Entry
 
 extern Entry *g_CharaPackEntries;
 extern void CharaPack_Release2(Entry *);
-extern void CharaPackEntry_Ctor(Entry *);
-extern void CharaPackEntry_Dtor(Entry *, int);
 
 void CharaPack_Release2ByCharaId(int id)
 {
@@ -29,9 +29,9 @@ void CharaPack_Release2ByCharaId(int id)
         Entry *current = entry;
         if (current->fields.id2 == id && current->fields.data) {
             CharaPack_Release2(current);
-            CharaPackEntry_Ctor(&tmp);
+            CharaPackEntry_Ctor((CharaPackInfo *)&tmp);
             *entry = tmp;
-            CharaPackEntry_Dtor(&tmp, 2);
+            CharaPackEntry_Dtor((CharaPackInfo *)&tmp, 2);
             break;
         }
         ++i;

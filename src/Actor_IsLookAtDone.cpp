@@ -1,8 +1,5 @@
 #include "game/actor_funcs.h"
-
-extern "C" {
-int LookAt_IsTurnDone(ActorMotion *motion);
-}
+#include "game/look_at_funcs.h"
 
 int Actor_IsLookAtDone(Actor *actor)
 {

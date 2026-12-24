@@ -1,4 +1,9 @@
 #include "game/model.h"
+#include "game/model_clip_funcs.h"
+#include "game/model_funcs.h"
+#include "game/psp_funcs.h"
+#include "game/render_queue_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
 typedef struct StateCmd {
@@ -20,14 +25,6 @@ typedef struct CallCmd {
 } CallCmd;
 
 extern int *g_RenderQueue;
-int ModelClip_Draw(Model *);
-void Model_UpdateDrawLists(Model *);
-void Model_QueueDraw(Model *);
-void RenderQueue_Select(int);
-void sceVfpuMemcpy(void *, const void *, int);
-void sceGuSetMatrix(int, const void *);
-void sceGuCallMode(int);
-void sceGuCallList(int);
 
 static inline void PutFog(float n, float f, int color)
 {
@@ -75,7 +72,7 @@ void Model_DrawSorted(Model *o)
             }
             c = (int *)*g_RenderQueue;
             c[0] = 0x12;
-            sceVfpuMemcpy(c + 4, o->matrix.m, 0x40);
+            sceVfpuMemcpy((unsigned int *)(c + 4), (const unsigned int *)o->matrix.m, 0x40);
             *g_RenderQueue += 0x50;
             *(int *)*g_RenderQueue = 0;
             PutCall(((int)o->partBuffer));
@@ -86,7 +83,7 @@ void Model_DrawSorted(Model *o)
         } else {
             sceGuSetMatrix(2, o->matrix.m);
             sceGuCallMode(0);
-            sceGuCallList(((int)o->partBuffer));
+            sceGuCallList(o->partBuffer);
         }
     }
 }

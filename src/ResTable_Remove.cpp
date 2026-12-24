@@ -1,9 +1,9 @@
 #include "game/res_table.h"
+#include "game/res_table_funcs.h"
 
 extern "C" ResTableEntry g_ResTable[256];
-extern "C" void ResTable_FreeSlot(int);
 
-extern "C" void ResTable_Remove(int id)
+void ResTable_Remove(int id)
 {
     int i;
     ResTableEntry *e;

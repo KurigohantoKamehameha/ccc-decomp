@@ -1,7 +1,9 @@
+#include "game/field_asset_funcs.h"
+#include "game/prop_table_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-int PropTable_Get(int);
 extern int g_PropCount;
 
 int FieldAsset_GetProp(int arg0)

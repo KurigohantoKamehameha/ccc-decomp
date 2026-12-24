@@ -1,13 +1,12 @@
 #include "game/save.h"
 #include "game/my_room.h"
 #include "game/actor_funcs.h"
+#include "game/chara_viewer_funcs.h"
+#include "game/field_obj_funcs.h"
+#include "game/my_room_funcs.h"
+#include "game/screen_filter_funcs.h"
 
 extern "C" {
-void ScreenFilter_SetEnabled(int a);
-void FieldObj_PushDrawFlags(int a);
-void FieldObj_PopDrawFlags(void);
-void CharaViewer_SetActive(void *view, unsigned char on);
-
 void MyRoom_SetViewerActive(MyRoom *myRoom, unsigned char on)
 {
     unsigned char prev = myRoom->viewerActive;
@@ -36,6 +35,6 @@ void MyRoom_SetViewerActive(MyRoom *myRoom, unsigned char on)
             FieldObj_PopDrawFlags();
     }
     if (myRoom->view != 0)
-        CharaViewer_SetActive(myRoom->view, myRoom->viewerActive);
+        CharaViewer_SetActive((CharaViewer *)myRoom->view, myRoom->viewerActive);
 }
 }

@@ -1,6 +1,7 @@
-#include "game/funcs.h"
+#include "game/mem_funcs.h"
+#include "game/palette_list_funcs.h"
 
-extern "C" void PaletteList_Dtor(void *p, int flag)
+void PaletteList_Dtor(void *p, int flag)
 {
     if (p && (flag & 1))
         Mem_Free(p);

@@ -1,6 +1,7 @@
-#include "game/funcs.h"
+#include "game/mem_funcs.h"
+#include "game/svt_select_state_funcs.h"
 
-extern "C" void SvtSelectState_Dtor(void *p, int flag)
+void SvtSelectState_Dtor(void *p, int flag)
 {
     if (p && (flag & 1))
         Mem_Free(p);

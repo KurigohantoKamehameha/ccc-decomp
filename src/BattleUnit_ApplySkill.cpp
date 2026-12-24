@@ -1,6 +1,12 @@
 #include "game/battle.h"
 #include "game/vec_copy.h"
 #include "game/battle_unit.h"
+#include "game/battle_hud_funcs.h"
+#include "game/skill_data_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/skill_funcs.h"
+#include "game/battle_funcs.h"
+#include "game/chara_funcs.h"
 
 inline Pos3W V0()
 {
@@ -133,36 +139,18 @@ struct Sides {
 };
 
 extern "C" {
-int SkillData_Get04(int);
-int SkillData_Get0E(int);
-int SkillData_Get10(int);
-int SkillData_Get12(int);
-int SkillData_Get14(int);
-int SkillData_Get1E(int);
-int SkillData_Get20(int);
-int SkillData_Get22(int);
-int SkillData_Get24(int);
 float BattleUnit_GetMagicAttackMod(Unit *);
 float BattleUnit_GetMagicDefenseMod(Unit *);
 float BattleUnit_GetAttackMod(Unit *, int);
 float BattleUnit_GetDefenseMod(Unit *);
 float BattleUnit_GetCritMod(Unit *);
 int BattleUnit_GetDamageCut(Unit *);
-int Chara_GetMagic(int);
-int Chara_GetMaxHp(int);
-int Chara_GetHp(int);
-void Flag_Split(int, int *, int *);
 unsigned char Skill_Apply(int, int, SkillParams *, int *);
-void Chara_AddHp(int, int);
-void BattleHud_ShowRecovery(struct BattleHud *, int, int, int, int, int, int, int);
 int BattleUnit_StealBuffs(Unit *, Unit *);
 int BattleUnit_ApplyCure(Unit *, int, int);
-void BattleHud_ShowDamage(struct BattleHud *, int, int, int, int, int, int);
 void BattleUnit_TryAddEffect(Unit *, int, int, int, int, int, int, int, bool);
 void BattleUnit_ReactToHit(Unit *);
 void BattleUnit_StartHitEffect(Unit *, R);
-int Skill_GetMpCost(int, int, int);
-void Chara_AddMp(int, int);
 void BattleUnit_PlayHitEffect(Unit *);
 }
 
@@ -231,7 +219,7 @@ extern "C" void BattleUnit_ApplySkill(BattleUnit *unit, BattleUnit *target, R r,
         bool b1 = false;
         if (kind == 0xF || kind == 0x20) {
             int p = SkillData_Get10(a.id);
-            int q = Chara_GetMagic(((Unit *)unit)->actor);
+            int q = Chara_GetMagic((Actor *)(((Unit *)unit)->actor));
             float c = ((Unit *)unit)->chargeLevel < 7 ? (float)Min(((Unit *)unit)->chargeLevel, 5) : 10.0f;
             a.multiplier = (float)p * (c * ((float)q / 255.0f * 15.0f + 5.0f) + 100.0f) / 100.0f / 100.0f;
         } else if (kind == 0x10) {
@@ -248,8 +236,8 @@ extern "C" void BattleUnit_ApplySkill(BattleUnit *unit, BattleUnit *target, R r,
             a.multiplier = ((float)p + (float)(p * sum) / 10.0f) / 100.0f;
         } else if (kind == 0x13) {
             int p = SkillData_Get10(a.id);
-            int mx = Chara_GetMaxHp(((Unit *)unit)->actor);
-            int hp = Chara_GetHp(((Unit *)unit)->actor);
+            int mx = Chara_GetMaxHp((Actor *)(((Unit *)unit)->actor));
+            int hp = Chara_GetHp((Actor *)(((Unit *)unit)->actor));
             a.multiplier = (float)(p + p * (mx - hp) / mx) / 100.0f;
         } else if (kind == 0x14) {
             Battle *b = Battle_Get();
@@ -272,7 +260,7 @@ extern "C" void BattleUnit_ApplySkill(BattleUnit *unit, BattleUnit *target, R r,
         unsigned char ok = Skill_Apply(x, y, &a, &kind);
         if (kind == 0x25 && a.hp > 0) {
             int h = (int)(float)a.hp;
-            Chara_AddHp(x, h);
+            Chara_AddHp((Actor *)x, h);
             Battle *b = Battle_Get();
             if (b)
                 BattleHud_ShowRecovery(b->hud, ((Unit *)unit)->side, h, -1, 0xC, 0, 0, 0);
@@ -339,8 +327,8 @@ extern "C" void BattleUnit_ApplySkill(BattleUnit *unit, BattleUnit *target, R r,
             ((Unit *)target)->GrowStack();
         }
         if (ok && Any((Unit *)target, 0x16)) {
-            int v = Skill_GetMpCost(a.id, ((Unit *)unit)->actor, 1);
-            Chara_AddMp(((Unit *)target)->actor, v);
+            int v = Skill_GetMpCost(a.id, (Actor *)(((Unit *)unit)->actor), 1);
+            Chara_AddMp((Actor *)(((Unit *)target)->actor), v);
             Battle *b = Battle_Get();
             if (b)
                 BattleHud_ShowRecovery(b->hud, ((Unit *)target)->side, -1, v, 0xC, 0, 0, 0);

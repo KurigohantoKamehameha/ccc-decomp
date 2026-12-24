@@ -1,7 +1,7 @@
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/fixed_pool_funcs.h"
+#include "game/mem_funcs.h"
 
-extern "C" void FixedPool_Delete(void *p)
+void FixedPool_Delete(void *p)
 {
     Mem_FreeHeap3(p);
 }

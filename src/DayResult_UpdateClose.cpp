@@ -1,8 +1,7 @@
-struct DayResult;
+#include "game/day_result_funcs.h"
+#include "game/task_funcs.h"
+
 extern "C" {
-
-void Task_SetEnabled(void *, int);
-
 void DayResult_UpdateClose(DayResult *dayResult)
 {
     int temp_a0;
@@ -14,7 +13,7 @@ void DayResult_UpdateClose(DayResult *dayResult)
         return;
 
     case 10:
-        Task_SetEnabled(dayResult, 0);
+        Task_SetEnabled((Bpt *)dayResult, 0);
         *((int *)(((signed char *)dayResult) + 0xA0)) = (int)((*((int *)(((signed char *)dayResult) + 0xA0))) | 1);
     }
 }

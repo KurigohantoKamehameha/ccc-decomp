@@ -1,7 +1,7 @@
 #include "game/sound.h"
+#include "game/sound_funcs.h"
 
 extern "C" char *g_SoundBankFiles[0xF1];
-extern "C" int Sound_LoadPbd(Sound *, char *);
 
 template <class T> struct R {
     T *p;
@@ -9,7 +9,7 @@ template <class T> struct R {
     R(T *q) : p(q) {}
 };
 
-extern "C" int Sound_LoadBank(Sound *s, int id)
+int Sound_LoadBank(Sound *s, int id)
 {
     if (id < 0 || id >= 0xF1)
         return 0;

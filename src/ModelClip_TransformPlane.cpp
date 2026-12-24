@@ -1,4 +1,5 @@
 #include "game/vec.h"
+#include "game/model_clip_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {

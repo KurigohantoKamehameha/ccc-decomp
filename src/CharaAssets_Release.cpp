@@ -1,12 +1,11 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/save.h"
 #include "game/character_assets.h"
+#include "game/chara_assets_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/pak_funcs.h"
 
 extern "C" {
 extern const char s_pack_sta_chara_pack_02d_02d[1], s_interface_chara_sta_cha_02d_02d_txb[1];
-extern void CharaAssets_Free(void);
-extern int sprintf(char *, const char *, ...);
 
 int CharaAssets_Release(CharacterAssets *assets)
 {

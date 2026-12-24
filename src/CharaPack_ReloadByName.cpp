@@ -1,8 +1,8 @@
 extern "C" {
 #include "game/chara_pack_entry.h"
-
-extern int strcmp(const char *, const char *);
-extern void CharaPackEntry_Reload(CharaPackEntry *);
+#include "game/chara_pack_entry_funcs.h"
+#include "game/chara_pack_funcs.h"
+#include "game/libc_funcs.h"
 
 void CharaPack_ReloadByName(const char *name)
 {
@@ -11,11 +11,11 @@ void CharaPack_ReloadByName(const char *name)
         entry = &g_CharaPackEntries[i];
         if (entry->fields.data) {
             if (!strcmp(entry->fields.name, name)) {
-                CharaPackEntry_Reload(entry);
+                CharaPackEntry_Reload((CharaPackInfo *)entry);
                 break;
             }
             if (!strcmp(entry->fields.alias, name)) {
-                CharaPackEntry_Reload(entry);
+                CharaPackEntry_Reload((CharaPackInfo *)entry);
                 break;
             }
         }

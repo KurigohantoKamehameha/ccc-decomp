@@ -1,3 +1,6 @@
+#include "game/effect_screen_funcs.h"
+#include "game/psp_funcs.h"
+
 extern "C" {
 typedef struct Vtx
 {
@@ -10,31 +13,15 @@ typedef struct Vtx
 
 extern void *g_EffectWorkBuffer;
 extern int g_FrameIndex;
-extern void *EffectScreen_GetShownBuffer(void);
-extern int sceGuGetAllStatus(void);
-extern void sceGuDrawBufferList(int, void *, int);
-extern void sceGuDisable(int);
-extern void sceGuTexFilter(int, int);
-extern void sceGuTexFunc(int, int);
-extern void sceGuScissor(int, int, int, int);
-extern void sceGuTexMode(int, int, int, int);
-extern void sceGuClear(int);
-extern void sceGuSetStatus(int, int);
-extern void sceGuTexImage(int, int, int, int, void *);
-extern void *sceGuGetMemory(int);
-extern void sceGuEnable(int);
-extern void sceGuColor(int);
-extern void sceGuDrawArray(int, int, int, void *, void *);
-extern void sceGuSetAllStatus(int);
 
 void EffectScreen_CopyToWork(int a0)
 {
     void *tex = EffectScreen_GetShownBuffer();
-    int state = sceGuGetAllStatus();
+    int state = (int)sceGuGetAllStatus();
     void *fb = g_EffectWorkBuffer;
     if (fb) {
         Vtx *v;
-        sceGuDrawBufferList(1, fb, 0x100);
+        sceGuDrawBufferList((void *)1, (int *)fb, 0x100);
         sceGuDisable(5);
         sceGuTexFilter(1, 1);
         sceGuTexFunc(0, 0);
@@ -129,10 +116,10 @@ void EffectScreen_CopyToWork(int a0)
         v[15].z = 0;
         sceGuEnable(9);
         sceGuColor(a0);
-        sceGuDrawArray(6, 0x800102, 0x10, 0, v);
+        sceGuDrawArray(6, (void *)0x800102, 0x10, 0, v);
     }
-    sceGuSetAllStatus(state);
-    sceGuDrawBufferList(1, (g_FrameIndex & 1) ? (void *)0x44000 : (void *)0, 0x200);
+    sceGuSetAllStatus((void *)state);
+    sceGuDrawBufferList((void *)1, (int *)((g_FrameIndex & 1) ? (void *)0x44000 : (void *)0), 0x200);
     sceGuScissor(0, 0, 0x1E0, 0x110);
 }
 }

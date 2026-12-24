@@ -1,5 +1,8 @@
 #include "game/script.h"
-struct Battle;
+#include "game/battle_funcs.h"
+#include "game/file_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/script_funcs.h"
 
 struct NewScript : Script {
     NewScript();
@@ -31,17 +34,14 @@ struct B {
     int startVoice;
 };
 
-extern "C" void *Mem_New(int);
-
 inline void *operator new(unsigned n)
 {
     return Mem_New(n);
 }
 
 extern "C" char s_battle_Script_camSp_dat[1], s_battle_Script_battleSeq_dat[1];
-extern "C" void *File_Load(char *, int, int, int, int, void *);
 
-extern "C" void Battle_Enter(Battle *b)
+void Battle_Enter(Battle *b)
 {
     ((B *)b)->camera = File_Load(s_battle_Script_camSp_dat, 0, 0, -1, 0, 0);
     ((B *)b)->script = new NewScript;

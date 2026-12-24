@@ -1,9 +1,9 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/vec.h"
 #include "game/look_pose.h"
+#include "game/look_pose_funcs.h"
+#include "game/vfpu_funcs.h"
 
-extern "C" LookPose *LookPose_Ctor(LookPose *state)
+LookPose *LookPose_Ctor(LookPose *state)
 {
     state->id = -1;
 

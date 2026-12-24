@@ -1,6 +1,6 @@
-extern "C" int InfoMatPop_IdToIndex(int);
+#include "game/info_mat_pop_funcs.h"
 
-extern "C" int InfoMatPop_GetIndex(int a)
+int InfoMatPop_GetIndex(int a)
 {
     return InfoMatPop_IdToIndex(a);
 }

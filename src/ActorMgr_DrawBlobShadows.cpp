@@ -1,33 +1,23 @@
-#include "game/funcs.h"
-#include "game/protos.h"
 #include "game/actor_flag_groups.h"
 #include "game/save.h"
 #include "game/types.h"
 #include "game/actor_funcs.h"
+#include "game/field_funcs.h"
+#include "game/psp_funcs.h"
+#include "game/vfpu_funcs.h"
 
 extern "C" {
-extern int sceGuGetAllStatus(void);
-extern void sceGuDisable(int);
-extern void sceGuBlendFunc(int, int, int, int, int);
-extern void sceGuTexFunc(int, int);
-extern void sceGuSetStatus(int, int);
-extern void sceGuEnable(int);
-extern void sceGuAmbient(unsigned);
-extern void sceGuDepthMask(int);
-extern void sceGuSetMatrix(int, Mat4 *);
-extern void sceGuSetAllStatus(int);
-
 void ActorMgr_DrawBlobShadows(void)
 {
     Mat4 matrix;
-    int saved = sceGuGetAllStatus();
+    int saved = (int)sceGuGetAllStatus();
     sceGuDisable(9);
     sceGuDisable(5);
     sceGuBlendFunc(0, 2, 3, 0, 0);
     sceGuTexFunc(0, 1);
     sceGuSetStatus(7, 0);
     sceGuEnable(1);
-    sceGuAmbient(0xFF9B9B9B);
+    sceGuAmbient((int *)0xFF9B9B9B);
     sceGuDepthMask(1);
     Vfpu_Mat4Identity(&matrix);
     sceGuSetMatrix(2, &matrix);
@@ -58,6 +48,6 @@ void ActorMgr_DrawBlobShadows(void)
                 Actor_DrawBlobShadow(actor, 0, actor->position.y);
         }
     }
-    sceGuSetAllStatus(saved);
+    sceGuSetAllStatus((void *)saved);
 }
 }

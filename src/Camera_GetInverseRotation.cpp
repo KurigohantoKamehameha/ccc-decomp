@@ -1,10 +1,10 @@
-#include "game/funcs.h"
 #include "game/vec.h"
 #include "game/camera.h"
+#include "game/camera_funcs.h"
+#include "game/libc_funcs.h"
 extern "C" void Mat4_Inverse(Mat4 *, Mat4 *);
-extern "C" void *memcpy(void *, const void *, unsigned int);
 
-extern "C" Mat4 *Camera_GetInverseRotation(Camera *c)
+Mat4 *Camera_GetInverseRotation(Camera *c)
 {
     Camera_GetView(c);
     if (c->dirty & 4) {

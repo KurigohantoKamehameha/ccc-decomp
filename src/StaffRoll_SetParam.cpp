@@ -1,7 +1,8 @@
 #include "game/staff_roll.h"
 #include "game/state_of.h"
+#include "game/staff_roll_funcs.h"
 
-extern "C" void StaffRoll_SetParam(void *state, const StaffRollParams *staffRollParams)
+void StaffRoll_SetParam(void *state, const StaffRollParams *staffRollParams)
 {
     if (*staffRollParams != ((StateOf<StaffRollParams> *)state)->params) {
         StaffRollParams *params = &((StateOf<StaffRollParams> *)state)->params;

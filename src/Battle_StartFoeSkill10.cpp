@@ -1,23 +1,22 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
 #include "game/battle_hud.h"
+#include "game/cha_data_funcs.h"
+#include "game/battle_hud_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/battle_unit_funcs.h"
+#include "game/battle_funcs.h"
 extern "C" {
 extern unsigned char g_FoeSkill10Used;
 int Chara_GetSkill(struct Actor *, int, int, int);
-struct Battle;
-void Battle_StartSkill(Battle *, int, int);
-const char *ChaData_Text0(int);
-const char *ChaData_Text1(int);
-int strcmp(const char *, const char *);
-void Flag_Split(unsigned, int *, int *);
-void BattleUnit_DeleteEffects(void *, int);
 }
 
 struct BattleUnitView : BattleUnit {
     void Done()
     {
         stunTurns = 0;
-        BattleUnit_DeleteEffects(this, 4);
+        BattleUnit_DeleteEffects((EventState *)this, 4);
     }
 
     void Clear(int j)
@@ -61,9 +60,6 @@ struct Units {
 };
 
 extern "C" {
-void BattleHud_SetHelpText(BattleHudView *, const char *, int);
-void BattleUnit_StartAction(BattleUnitView *, int);
-
 void Battle_StartFoeSkill10(Battle *battle)
 {
     g_FoeSkill10Used = 1;
@@ -72,7 +68,7 @@ void Battle_StartFoeSkill10(Battle *battle)
     if (id != -1) {
         Battle_StartSkill(g_Battle, 1, id);
         int diff = strcmp(ChaData_Text0(id), ChaData_Text1(id)) != 0;
-        BattleHud_SetHelpText(((BattleHudView *)battle->hud), ChaData_Text1(id), diff);
+        BattleHud_SetHelpText(((BattleHudView *)battle->hud), (int)ChaData_Text1(id), (void *)diff);
         for (int i = 0; i < 2; i++) {
             if (((BattleHudView *)battle->hud)->At(i)->d != -1 && ((BattleHudView *)battle->hud)->At(i)->a != -1)
                 ((BattleHudView *)battle->hud)->Set(i);

@@ -1,6 +1,7 @@
 #include "game/actor_gauge.h"
+#include "game/chara_funcs.h"
 
-extern "C" void Chara_AddMpRatio(Actor *actor, float ratio)
+void Chara_AddMpRatio(Actor *actor, float ratio)
 {
     if (!actor->data) {
         return;

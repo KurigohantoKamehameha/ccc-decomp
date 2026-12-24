@@ -1,6 +1,8 @@
+#include "game/skill_data_funcs.h"
+
 extern "C" unsigned char *g_SkillDataTbl;
 
-extern "C" short SkillData_Get1C(int i)
+short SkillData_Get1C(int i)
 {
     if (i < 0 || i >= 0x212)
         return -1;

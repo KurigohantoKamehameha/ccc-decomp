@@ -1,6 +1,8 @@
+#include "game/save_data_funcs.h"
+
 extern "C" unsigned char g_IsClearData;
 
-extern "C" unsigned char SaveData_IsClearData(void)
+unsigned char SaveData_IsClearData(void)
 {
     return g_IsClearData;
 }

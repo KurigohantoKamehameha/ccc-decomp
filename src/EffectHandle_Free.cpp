@@ -1,10 +1,11 @@
-extern "C" int EffectHeap_Free();
+#include "game/effect_handle_funcs.h"
+#include "game/effect_heap_funcs.h"
 
-extern "C" void EffectHandle_Free(int p0)
+void EffectHandle_Free(int p0)
 {
     if (p0 == 0) {
         return;
     }
-    EffectHeap_Free();
+    EffectHeap_Free((void *)p0);
     return;
 }

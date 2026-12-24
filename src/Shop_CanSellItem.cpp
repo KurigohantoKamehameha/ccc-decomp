@@ -1,6 +1,7 @@
 #include "game/item_param.h"
+#include "game/shop_funcs.h"
 
-extern "C" int Shop_CanSellItem(ItemParam *item)
+int Shop_CanSellItem(ItemParam *item)
 {
     if (item == 0) {
         return 0;

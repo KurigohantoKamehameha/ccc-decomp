@@ -1,4 +1,5 @@
-struct TexRef;
+#include "game/tex_ref_funcs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

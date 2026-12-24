@@ -1,13 +1,13 @@
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/battle_hud_funcs.h"
+#include "game/gfx_funcs.h"
+#include "game/libc_funcs.h"
+
 extern "C" {
 struct BattleVertex {
     float u, v;
     unsigned color;
     float x, y, z;
 };
-
-void *memset(void *, int, unsigned);
 
 int BattleHud_DrawImageRect(unsigned int color, int texture, int, int mode, int priority, float x, float y, float width, float height, float u, float v)
 {
@@ -35,6 +35,6 @@ int BattleHud_DrawImageRect(unsigned int color, int texture, int, int mode, int 
     quad[3].v = v + height;
     for (int i = 0; i < 4; ++i)
         quad[i].color = color;
-    return Gfx_DrawPoly(quad, 0, mode, texture, 0, priority, 0.0f, 0.0f);
+    return Gfx_DrawPoly((TexColorVertex *)quad, 0, mode, texture, 0, priority, 0.0f, 0.0f);
 }
 }

@@ -1,4 +1,5 @@
-struct EffectTrack;
+#include "game/effect_track_funcs.h"
+
 struct W {
     int data;
     unsigned short created : 1;
@@ -7,7 +8,7 @@ struct W {
     unsigned short startFrame;
 };
 
-extern "C" void EffectTrack_Setup(EffectTrack *effectTrack, int base, unsigned short *p)
+void EffectTrack_Setup(EffectTrack *effectTrack, int base, unsigned short *p)
 {
     ((W *)effectTrack)->startFrame = p[0];
     int o = 0;

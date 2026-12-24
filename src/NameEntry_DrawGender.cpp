@@ -1,6 +1,8 @@
 #include "game/funcs.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
+#include "game/string_list_funcs.h"
+#include "game/selection_parts.h"
 struct NameEntry;
 
 typedef union Color
@@ -8,8 +10,6 @@ typedef union Color
     unsigned int word;
     unsigned char rgba[4];
 } Color;
-
-extern "C" const char *StringList_Find(void *, int);
 
 struct Label {
     int count;

@@ -1,5 +1,6 @@
-extern "C" {
+#include "game/effect_slot_funcs.h"
 
+extern "C" {
 void *EffectSlot_Ctor(void *arg0)
 {
     signed char *new_var;

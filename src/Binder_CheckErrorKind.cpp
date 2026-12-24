@@ -1,8 +1,7 @@
 #include "game/binder.h"
+#include "game/binder_funcs.h"
 
-extern "C" Binder *Binder_Get(void);
-
-extern "C" void Binder_CheckErrorKind(void)
+void Binder_CheckErrorKind(void)
 {
     Binder *g = Binder_Get();
     switch (g->errorKind) {

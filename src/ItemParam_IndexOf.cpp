@@ -1,3 +1,5 @@
+#include "game/item_param_funcs.h"
+
 extern "C" {
 typedef struct ItemEnt {
     int kind;

@@ -1,5 +1,15 @@
 #include "game/layout.h"
 #include "game/main_menu.h"
+#include "game/main_menu_equip_page_funcs.h"
+#include "game/gauge_funcs.h"
+#include "game/main_menu_item_page_funcs.h"
+#include "game/main_menu_status_page_funcs.h"
+#include "game/file_buf_funcs.h"
+#include "game/main_menu_sg_page_funcs.h"
+#include "game/surface_funcs.h"
+#include "game/layout_set_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/main_menu_funcs.h"
 
 extern "C" {
 struct P {
@@ -7,32 +17,22 @@ struct P {
 };
 
 extern struct P MainMenu_UpdateMain_method2;
-void Surface_Ctor(void *);
-void Gauge_Ctor(void *);
-void LayoutSet_Ctor(struct MainMenu *);
-void Layout_Init(Layout *);
 void __vec_new(void *, int, int, void *);
-void FileBuf_Ctor(void *);
-void MainMenuItemPage_Ctor(void *);
 void MainMenuSavePage_Ctor(void *);
-void MainMenuStatusPage_Ctor(void *);
-void MainMenuEquipPage_Ctor(void *);
-void MainMenuSgPage_Ctor(void *);
 void MainMenuState_Ctor(void *);
-void MainMenu_SetStateRef(void *, struct P *, void *);
 
 MainMenu *MainMenu_Ctor(MainMenu *menu)
 {
     struct P t, u;
-    LayoutSet_Ctor(menu);
+    LayoutSet_Ctor((Layout *)menu);
     Layout_Init(&menu->mainLayout);
     Layout_Init(&menu->textLayout);
     __vec_new(((char *)&menu->slashes), 3, 0x50, (void *)Surface_Ctor);
-    Surface_Ctor(((char *)&menu->partnerImage));
-    Surface_Ctor(((char *)&menu->playerImage));
-    Surface_Ctor(((char *)&menu->sgImage));
+    Surface_Ctor(&menu->partnerImage);
+    Surface_Ctor(&menu->playerImage);
+    Surface_Ctor(&menu->sgImage);
     __vec_new(((char *)&menu->gauges), 3, 0x40, (void *)Gauge_Ctor);
-    FileBuf_Ctor(((char *)&menu->text));
+    FileBuf_Ctor(&menu->text);
     menu->selection = 0;
     menu->f490 = 0;
     menu->moveDir = -1;
@@ -48,7 +48,7 @@ MainMenu *MainMenu_Ctor(MainMenu *menu)
     menu->f4D1 = 0;
     u = MainMenu_UpdateMain_method2;
     t = u;
-    MainMenu_SetStateRef(((char *)&menu->state), &t, 0);
+    MainMenu_SetStateRef((ScreenStateRef *)&menu->state, (const MethodPtr *)&t, 0);
     return menu;
 }
 }
