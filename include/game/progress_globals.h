@@ -10,6 +10,7 @@ extern "C" {
 #endif
 extern Progress *g_Progress;
 extern AssetBuffer g_ProgressText;
+extern char Progress_vtable[];
 #ifdef __cplusplus
 }
 #endif

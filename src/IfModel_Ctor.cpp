@@ -7,7 +7,6 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int IfModel_vtable;
 
 void *IfModel_Ctor(IfModel *model, int index, int arg2, int arg3)
 {

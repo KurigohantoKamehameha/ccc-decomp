@@ -15,9 +15,9 @@
 #include "game/sg_text_funcs.h"
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
+#include "game/sg_globals.h"
 
 extern const ScreenStateFunc Sg_LoadPack_method;
-extern int Sg_vtable;
 int __vec_new();
 int SgState_Ctor();
 

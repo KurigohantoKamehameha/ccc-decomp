@@ -7,6 +7,7 @@ typedef struct TriggerGet TriggerGet;
 extern "C" {
 #endif
 extern TriggerGet *g_TriggerGet;
+extern char TriggerGet_vtable[];
 #ifdef __cplusplus
 }
 #endif

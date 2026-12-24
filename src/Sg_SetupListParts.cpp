@@ -3,13 +3,13 @@
 #include "game/int_ring_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/sg_funcs.h"
+#include "game/sg_globals.h"
 extern "C" {
 struct Entry {
     const char *name;
     int x;
 };
 
-extern const Entry D_089B9518[10];
 extern const char s_chr_bg00_00[1];
 
 inline int ItemAt(Sg *s, int j)
@@ -36,7 +36,7 @@ void Sg_SetupListParts(Sg *sg)
 {
     const int last = 8;
     for (unsigned int i = 0; i < 10; i++)
-        Layout_SetPartNamed(&sg->layout, D_089B9518[i].name, 0x2580001);
+        Layout_SetPartNamed(&sg->layout, ((const Entry *)D_089B9518)[i].name, 0x2580001);
     {
         int k = 0;
         int j = 0;
@@ -49,7 +49,7 @@ void Sg_SetupListParts(Sg *sg)
                 int q = j;
                 int v = ((int *)&sg->entryImages)[q];
                 if (v != 0x2580018) {
-                    Layout_SetPartNamed(&sg->layout, D_089B9518[last - k].name, v);
+                    Layout_SetPartNamed(&sg->layout, ((const Entry *)D_089B9518)[last - k].name, v);
                     k++;
                 }
                 j++;
@@ -59,7 +59,7 @@ void Sg_SetupListParts(Sg *sg)
     IntRing_NewOrFail(&sg->rings[2], 10);
     for (unsigned int i = 0; i < 10; i++) {
         int v = -1;
-        Layout_GetPartImageNamed(&sg->layout, D_089B9518[i].name, &v);
+        Layout_GetPartImageNamed(&sg->layout, ((const Entry *)D_089B9518)[i].name, &v);
         IntRing_Set(&sg->rings[2], &v, i);
     }
     IntRing_NewOrFail(&sg->rings[3], 9);

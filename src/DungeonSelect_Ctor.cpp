@@ -13,9 +13,9 @@
 #include "game/popup_dialog_funcs.h"
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
+#include "game/dungeon_select_globals.h"
 
 extern "C" {
-extern char DungeonSelect_vtable[1];
 extern const ScreenStateFunc D_089BC778;
 
 DungeonSelect *DungeonSelect_Ctor(DungeonSelect *dungeonSelect)

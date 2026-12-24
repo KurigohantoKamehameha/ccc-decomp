@@ -1,6 +1,7 @@
 #include "game/save.h"
 #include "game/vec_ops.h"
 #include "game/game_camera_funcs.h"
+#include "game/camera_globals.h"
 
 struct Cam {
     char p00[0x48];
@@ -62,7 +63,6 @@ struct Cam {
 };
 
 extern "C" {
-extern Cam *g_Camera;
 void CamAnim_Apply(void *, char *, float *, char *, float, unsigned char);
 
 void GameCamera_Update(Cam *cam)
@@ -112,10 +112,10 @@ void GameCamera_Update(Cam *cam)
             CamAnim_Apply(
                 cam->camAnim, cam->camera, &cam->camAnimTime, cam->moveTarget, cam->moveYaw, cam->camAnimLoop);
         }
-        g_Camera->SetEye(t, &cam->viewEye);
-        g_Camera->SetAt(t, &cam->viewTarget);
-        GameCamera_SetFov((GameCamera *)g_Camera, cam->fov);
-        GameCamera_SetRoll((GameCamera *)g_Camera, cam->roll);
+        ((Cam *)g_Camera)->SetEye(t, &cam->viewEye);
+        ((Cam *)g_Camera)->SetAt(t, &cam->viewTarget);
+        GameCamera_SetFov((GameCamera *)((Cam *)g_Camera), cam->fov);
+        GameCamera_SetRoll((GameCamera *)((Cam *)g_Camera), cam->roll);
         break;
     }
     case 13:

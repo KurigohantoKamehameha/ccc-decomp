@@ -8,9 +8,9 @@
 #include "game/option_menu_funcs.h"
 #include "game/surface_funcs.h"
 #include "game/task_globals.h"
+#include "game/option_menu_globals.h"
 
 extern "C" {
-extern char OptionMenu_vtable[1];
 extern const ScreenStateFunc OptionMenu_LoadPack_method;
 void __vec_new(void *, int, int, void *);
 void OptionMenuState_Ctor(void *);

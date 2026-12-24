@@ -3,6 +3,7 @@
 #include "game/event_funcs.h"
 #include "game/event_res_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/chara_ids.h"
 
 extern "C" {
 extern char D_089BD7B0[1], D_089BD7C4[1], D_089BD7D8[1], D_089BD7EC[1];
@@ -16,7 +17,7 @@ void Event_RequestServantExPak(Event *o, int lvl)
     int i;
     memset(buf, 0, 0x80);
     sv = &g_Save;
-    if (sv->servantId == 0x26)
+    if (sv->servantId == CHARA_ELIZABETH_PARTNER)
         area = sv->chosenServantId;
     else
         area = sv->servantId;

@@ -6,6 +6,7 @@ extern "C" {
 #endif
 extern unsigned int g_SurfaceFlagsAlways;
 extern unsigned int g_SurfaceHidden;
+extern char Surface_vtable[];
 #ifdef __cplusplus
 }
 #endif

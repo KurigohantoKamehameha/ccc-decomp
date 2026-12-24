@@ -9,6 +9,7 @@
 #include "game/chunk_funcs.h"
 #include "game/layout_globals.h"
 #include "game/status_menu_globals.h"
+#include "game/chara_ids.h"
 
 extern "C" {
 struct Surf {
@@ -243,19 +244,19 @@ void StatusMenu_DrawServantProfile(void *menu)
             }
         } else if (o->shownPage == 1) {
             switch (g->servantId) {
-            case 17:
+            case CHARA_SABER:
                 id = g->servantCostume;
                 break;
-            case 18:
+            case CHARA_ARCHER:
                 id = g->servantCostume + 5;
                 break;
-            case 19:
+            case CHARA_CASTER:
                 id = g->servantCostume + 10;
                 break;
-            case 20:
+            case CHARA_GILGAMESH:
                 id = g->servantCostume + 15;
                 break;
-            case 38:
+            case CHARA_ELIZABETH_PARTNER:
                 id = 20;
                 break;
             }

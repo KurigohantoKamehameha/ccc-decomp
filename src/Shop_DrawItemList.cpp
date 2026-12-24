@@ -41,7 +41,7 @@ inline void Col(Surface *p, int c)
     p->color = c;
 }
 
-inline void Pos(Surface *p, const Pos2W &v)
+inline void SetPos(Surface *p, const Pos2W &v)
 {
     p->pos = v;
 }
@@ -145,12 +145,12 @@ void Shop_DrawItemList(Shop *shop)
                         }
                         Col(&shop->countMarks[i], c2.word);
                     }
-                    Pos(&shop->countMarks[i], cur);
+                    SetPos(&shop->countMarks[i], cur);
                     cur.y += 19.0f;
                     Surface_SetResource(&shop->listIcons[i], Item_GetIconImage(it->category, it->id));
-                    Pos(&shop->listIcons[i], ic);
+                    SetPos(&shop->listIcons[i], ic);
                     ic.y += 19.0f;
-                    Pos(&shop->rowBacks[i], fr);
+                    SetPos(&shop->rowBacks[i], fr);
                     fr.y += 19.0f;
                     x_to = Add(tp, step);
                     Layout_DrawText(((char *)&shop->listLayout), &x_to, (Pos2W *)&g_LayoutTextScale, it->name, c.word, 0, 3);
@@ -225,12 +225,12 @@ void Shop_DrawItemList(Shop *shop)
                         }
                         Col(&shop->countMarks[i], c2.word);
                     }
-                    Pos(&shop->countMarks[i], cur);
+                    SetPos(&shop->countMarks[i], cur);
                     cur.y += 19.0f;
                     Surface_SetResource(&shop->listIcons[i], Item_GetIconImage(it->category, it->id));
-                    Pos(&shop->listIcons[i], ic);
+                    SetPos(&shop->listIcons[i], ic);
                     ic.y += 19.0f;
-                    Pos(&shop->rowBacks[i], fr);
+                    SetPos(&shop->rowBacks[i], fr);
                     fr.y += 19.0f;
                     x_to = Add(tp, step);
                     Layout_DrawText(((char *)&shop->listLayout), &x_to, (Pos2W *)&g_LayoutTextScale, it->name, c.word, 0, 3);

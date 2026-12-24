@@ -5,6 +5,7 @@
 #include "game/flag_funcs.h"
 #include "game/model_funcs.h"
 #include "game/motion_funcs.h"
+#include "game/chara_ids.h"
 
 inline float GetMotionLength(void *motion)
 {
@@ -43,7 +44,7 @@ void Actor_UpdateFootsteps(Actor *actor, int air)
         if (actor->id == 0x9B) {
             if (actor->motionSet && actor->scriptMotion == 3 && GetTimeLeft(actor) == 0.0f)
                 step = true;
-        } else if (actor->id == 0x23) {
+        } else if (actor->id == CHARA_MELTLILITH) {
             if (actor->motionSet && actor->scriptMotion == 0x13A && GetTimeLeft(actor) == 0.0f)
                 step = true;
         }

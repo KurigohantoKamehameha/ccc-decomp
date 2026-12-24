@@ -1,6 +1,7 @@
 #include "game/layout.h"
 #include "game/shop_panel_funcs.h"
 #include "game/shop_panel_globals.h"
+#include "game/selection_parts.h"
 
 extern "C" {
 struct S {
@@ -12,7 +13,6 @@ struct S {
     } sub;
 };
 
-extern const char *g_ShopBgParts[3], *g_ShopMenuFontParts[3];
 void Layout_ResetParts(Layout *);
 int Layout_FindPart(Layout *, const char *);
 void Layout_BindSwapX(Layout *, int, int);
@@ -37,17 +37,17 @@ void ShopPanel_SelectNext(Shop *shop)
         next = nx;
     Layout_ResetParts(l);
     if (cur == 1) {
-        Swap(l, g_ShopBgParts[1], g_ShopBgParts[next]);
-        Swap(l, g_ShopBgParts[0], g_ShopBgParts[cur]);
-        Swap(l, g_ShopMenuFontParts[1], g_ShopMenuFontParts[next]);
-        Swap(l, g_ShopMenuFontParts[0], g_ShopMenuFontParts[cur]);
+        Swap(l, (const char *)g_ShopBgParts[1], (const char *)g_ShopBgParts[next]);
+        Swap(l, (const char *)g_ShopBgParts[0], (const char *)g_ShopBgParts[cur]);
+        Swap(l, (const char *)g_ShopMenuFontParts[1], (const char *)g_ShopMenuFontParts[next]);
+        Swap(l, (const char *)g_ShopMenuFontParts[0], (const char *)g_ShopMenuFontParts[cur]);
         Swap(l, g_ShopPanelParts[1], g_ShopPanelParts[next]);
         Swap(l, g_ShopPanelParts[0], g_ShopPanelParts[cur]);
     } else {
-        Swap(l, g_ShopBgParts[0], g_ShopBgParts[cur]);
-        Swap(l, g_ShopBgParts[1], g_ShopBgParts[next]);
-        Swap(l, g_ShopMenuFontParts[0], g_ShopMenuFontParts[cur]);
-        Swap(l, g_ShopMenuFontParts[1], g_ShopMenuFontParts[next]);
+        Swap(l, (const char *)g_ShopBgParts[0], (const char *)g_ShopBgParts[cur]);
+        Swap(l, (const char *)g_ShopBgParts[1], (const char *)g_ShopBgParts[next]);
+        Swap(l, (const char *)g_ShopMenuFontParts[0], (const char *)g_ShopMenuFontParts[cur]);
+        Swap(l, (const char *)g_ShopMenuFontParts[1], (const char *)g_ShopMenuFontParts[next]);
         Swap(l, g_ShopPanelParts[0], g_ShopPanelParts[cur]);
         Swap(l, g_ShopPanelParts[1], g_ShopPanelParts[next]);
     }

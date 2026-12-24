@@ -1,5 +1,6 @@
 #include "game/save.h"
 #include "game/sg_entry_funcs.h"
+#include "game/chara_ids.h"
 
 extern "C" {
 int SgEntry_GetNameImage(int id)
@@ -19,13 +20,13 @@ int SgEntry_GetNameImage(int id)
         return 0x2580010;
     case 6:
         switch (g_Save.chosenServantId) {
-        case 17:
+        case CHARA_SABER:
             return 0x2580012;
-        case 18:
+        case CHARA_ARCHER:
             return 0x2580008;
-        case 19:
+        case CHARA_CASTER:
             return 0x258001A;
-        case 20:
+        case CHARA_GILGAMESH:
             return 0x258000A;
         }
         break;

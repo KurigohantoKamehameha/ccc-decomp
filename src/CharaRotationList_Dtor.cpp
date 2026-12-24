@@ -1,7 +1,7 @@
 #include "game/chara_rotation_list.h"
 #include "game/chara_rotation_list_funcs.h"
 #include "game/mem_funcs.h"
-extern "C" char CharaRotationList_vtable[1];
+#include "game/chara_rotation_list_globals.h"
 extern "C" char D_08A2D460[1];
 
 void CharaRotationList_Dtor(CharaRotationList *list, int f)

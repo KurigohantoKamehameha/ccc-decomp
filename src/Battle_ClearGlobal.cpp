@@ -1,9 +1,9 @@
 #include "game/battle_funcs.h"
+#include "game/battle.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_Battle;
 
 void Battle_ClearGlobal(void)
 {

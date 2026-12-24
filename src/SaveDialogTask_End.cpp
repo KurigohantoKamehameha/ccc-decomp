@@ -1,4 +1,5 @@
 #include "game/save_dialog_task_funcs.h"
+#include "game/pad.h"
 
 extern "C" {
 typedef struct S1 S1;
@@ -9,7 +10,6 @@ struct S1 {
     unsigned char locked;
 };
 
-extern char g_Pad[];
 extern int Pad_SetEnabled(void *, int, int);
 
 extern void SaveDialogTask_End(void *p0Arg)

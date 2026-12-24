@@ -7,7 +7,7 @@
 #include "game/res_table_funcs.h"
 #include "game/task_funcs.h"
 #include "game/tex_bank_funcs.h"
-extern "C" char AreaTitle_vtable[1];
+#include "game/area_title_globals.h"
 
 void AreaTitle_Dtor(AreaTitle *areaTitle, int f)
 {

@@ -7,6 +7,7 @@
 #include "game/surface_funcs.h"
 #include "game/gallery_funcs.h"
 #include "game/layout_globals.h"
+#include "game/gallery_globals.h"
 
 union Un {
     struct {
@@ -31,7 +32,6 @@ struct Mgr {
 };
 
 extern "C" {
-extern Mgr *g_Gallery;
 extern const ScreenStateFunc Gallery_UpdateOpen_method;
 extern const ScreenStateFunc Gallery_UpdateSelect_method;
 extern const ScreenStateFunc Gallery_UpdatePrevPage_method;
@@ -50,7 +50,7 @@ void Layout_DrawTextNamed(
 
 void Gallery_Draw(GalleryScreen *screen)
 {
-    Info info(g_Gallery->info);
+    Info info(((Mgr *)g_Gallery)->info);
     if (Gallery_IsState(&screen->state, Gallery_UpdateOpen_method) ||
         Gallery_IsState(&screen->state, Gallery_UpdateSelect_method) ||
         Gallery_IsState(&screen->state, Gallery_UpdatePrevPage_method) ||

@@ -5,19 +5,8 @@
 #include "game/libc_funcs.h"
 #include "game/nav_grid_funcs.h"
 #include "game/vfpu_funcs.h"
-extern "C" {
-extern Actor g_ActorMgr[4];
-}
-
-inline void SubTo(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
-{
-    Vec3A r;
-    Vfpu_Vec3Sub((Vec3WA *)&r, (Vec3WA *)&a, (Vec3WA *)&b);
-    o.x = r.x;
-    o.y = r.y;
-    o.z = r.z;
-}
-
+#include "game/actor_flag_groups.h"
+#include "game/vec_ops.h"
 Actor *Actor_FindNearestByLevel(Actor *self, float *out, int team, const char *name)
 {
     Actor *best = 0;
@@ -42,7 +31,7 @@ Actor *Actor_FindNearestByLevel(Actor *self, float *out, int team, const char *n
         if (c == -1 || c < 4) {
             Vec3WA u;
             Vec3WA *pu = &u;
-            SubTo(u, pos, p);
+            Sub(u, pos, p);
             d = u;
             dist = Vfpu_Sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);
         } else

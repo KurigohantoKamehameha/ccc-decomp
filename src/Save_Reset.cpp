@@ -3,9 +3,10 @@
 #include "game/libc_funcs.h"
 #include "game/save_funcs.h"
 #include "game/var_funcs.h"
+#include "game/save.h"
+#include "game/story_vars.h"
 
 extern "C" {
-extern int g_Save;
 
 void Save_Reset(void)
 {
@@ -32,8 +33,8 @@ void Save_Reset(void)
     *((int *)(((signed char *)(&g_Save)) + 0x28)) = new_var;
     *((int *)(((signed char *)(&g_Save)) + 0x38)) = 0x11;
     *((int *)(((signed char *)(&g_Save)) + 0x3C)) = new_var;
-    Var_Set(0x12, new_var);
-    Var_Set(0x13, *((int *)(((signed char *)(&g_Save)) + 0x28)));
-    Var_Set(0x15, new_var = *((int *)(((signed char *)(&g_Save)) + 0x24)));
+    Var_Set(VAR_PLAYER_OUTFIT, new_var);
+    Var_Set(VAR_SERVANT_COSTUME, *((int *)(((signed char *)(&g_Save)) + 0x28)));
+    Var_Set(VAR_SERVANT_ID, new_var = *((int *)(((signed char *)(&g_Save)) + 0x24)));
 }
 }

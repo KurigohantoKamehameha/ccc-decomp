@@ -11,6 +11,9 @@
 #include "game/battle_unit_funcs.h"
 #include "game/battle_funcs.h"
 #include "game/battle_effect_funcs.h"
+#include "game/save.h"
+#include "game/chara_ids.h"
+#include "game/story_flags.h"
 
 struct BattleView : Battle {
     bool Has(int m) const { return (flags & m) != 0; }
@@ -27,7 +30,6 @@ struct Gs {
 };
 
 extern "C" {
-extern Gs g_GameState;
 void Chara_FillMp(Actor *, int, int);
 int Chara_GetExtraSkill(Actor *, int, int);
 int Chara_GetMaxHp(Actor *);
@@ -63,7 +65,7 @@ inline void Heal(Actor *a)
 int Battle_Load(BattleView *view)
 {
     int res = 0;
-    g_GameState.flags |= GAME_DUNGEON;
+    ((Gs *)&g_GameState)->flags |= GAME_DUNGEON;
     bool q = view->Has(0x10), p = (view->flags & 8) != 0;
     BattleEffect_SetFieldSlot(0);
     BattleEffect_SetBaseFieldSlot(0);
@@ -191,14 +193,14 @@ int Battle_Load(BattleView *view)
     if (view->flags & 0x4000)
         BattleUnit_TryAddEffect(view->units.At(1), 9, 0xFF, 0, 1, 2, 0, 0, 0);
     if (view->flags & 0x2000) {
-        if (view->units.At(0)->kind == 0x11)
-            Flag_Set(0x1F, 1);
-        else if (view->units.At(0)->kind == 0x12)
-            Flag_Set(0x20, 1);
-        else if (view->units.At(0)->kind == 0x13)
-            Flag_Set(0x21, 1);
-        else if (view->units.At(0)->kind == 0x14)
-            Flag_Set(0x22, 1);
+        if (view->units.At(0)->kind == CHARA_SABER)
+            Flag_Set(FLAG_SABER_SKILLS_OPEN, 1);
+        else if (view->units.At(0)->kind == CHARA_ARCHER)
+            Flag_Set(FLAG_ARCHER_SKILLS_OPEN, 1);
+        else if (view->units.At(0)->kind == CHARA_CASTER)
+            Flag_Set(FLAG_CASTER_SKILLS_OPEN, 1);
+        else if (view->units.At(0)->kind == CHARA_GILGAMESH)
+            Flag_Set(FLAG_GILGAMESH_SKILLS_OPEN, 1);
         BattleEffect_SetFieldSlot(3);
     }
     view->vsType = Battle_GetVsType(view);

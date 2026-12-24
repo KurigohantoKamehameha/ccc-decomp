@@ -6,6 +6,7 @@
 #include "game/tex_bank_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/chara_globals.h"
+#include "game/dungeon_hud_globals.h"
 
 struct C : Task {
     int statusMob;
@@ -18,20 +19,18 @@ struct C : Task {
     } e[5];
 };
 
-extern "C" C *g_DungeonHud;
-
 void DungeonHud_Close(void)
 {
-    if (g_DungeonHud) {
+    if (((C *)g_DungeonHud)) {
         LayoutRes_Unload(0x29);
         LayoutRes_Unload(0x2A);
         TexBank_Free(0x19);
         TexBank_Free(0x1C);
         TexBank_Free(0x116);
         ResTable_Remove(0x14);
-        Mob_Delete((Mob *)g_DungeonHud->statusMob);
-        Mob_Delete((Mob *)g_DungeonHud->logMob);
-        delete g_DungeonHud;
+        Mob_Delete((Mob *)((C *)g_DungeonHud)->statusMob);
+        Mob_Delete((Mob *)((C *)g_DungeonHud)->logMob);
+        delete ((C *)g_DungeonHud);
         g_DungeonHud = 0;
     }
 }

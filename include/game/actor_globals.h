@@ -9,6 +9,7 @@ extern "C" {
 extern HiddenRequestLink g_HiddenRequests;
 extern int g_StickSteerFlags;
 extern float g_StickSteerYaw;
+extern char Actor_vtable[];
 #ifdef __cplusplus
 }
 #endif

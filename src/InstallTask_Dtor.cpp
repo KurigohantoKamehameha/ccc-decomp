@@ -3,8 +3,7 @@
 #include "game/install_task_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/task_funcs.h"
-
-extern "C" char InstallTask_vtable[];
+#include "game/install_task_globals.h"
 
 void InstallTask_Dtor(InstallTask *installTask, int flag)
 {

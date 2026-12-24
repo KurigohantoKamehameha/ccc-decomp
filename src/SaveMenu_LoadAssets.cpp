@@ -5,12 +5,9 @@
 #include "game/res_table_funcs.h"
 #include "game/save_menu_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/save_menu_globals.h"
 
 extern "C" {
-typedef struct AssetBuffer {
-    void *data;
-    unsigned int size;
-} AssetBuffer;
 
 typedef struct MenuFiles {
     const char *layout;
@@ -18,7 +15,6 @@ typedef struct MenuFiles {
     const char *textures;
 } MenuFiles;
 
-extern AssetBuffer g_SaveMenuText;
 extern MenuFiles g_SaveMenuFiles0, g_SaveMenuFiles1;
 extern const char s_interface_save_msg_bin[1];
 extern const ScreenStateFunc SaveMenu_Unload_method;

@@ -10,6 +10,7 @@
 #include "game/pak_funcs.h"
 #include "game/my_room_funcs.h"
 #include "game/game_globals.h"
+#include "game/se_ids.h"
 
 struct PMF {
     short d;
@@ -104,9 +105,9 @@ int MenuInput_SelectLeftRightRepeat(int *, int, int, int);
         STATE(0x18);                                                                                                   \
         c->pendingResult = 0x1F;                                                                                       \
         c->params[9] = t.a;                                                                                            \
-        Se_Play(3);                                                                                                    \
+        Se_Play(SE_CONFIRM);                                                                                                    \
     } else {                                                                                                           \
-        Se_Play(7);                                                                                                    \
+        Se_Play(SE_REFUSED);                                                                                                    \
     }
 
 extern "C" void MyRoom_UpdateSelect(C *c)
@@ -155,7 +156,7 @@ extern "C" void MyRoom_UpdateSelect(C *c)
                     STATE(5);
                 }
                 c->pendingResult = cmd;
-                Se_Play(3);
+                Se_Play(SE_CONFIRM);
                 break;
             }
             case 1:
@@ -179,12 +180,12 @@ extern "C" void MyRoom_UpdateSelect(C *c)
                 } else if (t.a == 2) {
                     MyRoom_BackToTop((MyRoom *)c);
                 }
-                Se_Play(3);
+                Se_Play(SE_CONFIRM);
                 break;
             case 2: {
                 int cmd = c->playerCostumes[t.a].cmd;
                 if (MyRoom_IsPlayerCostume((MyRoom *)c, cmd)) {
-                    Se_Play(7);
+                    Se_Play(SE_REFUSED);
                     return;
                 }
                 switch (cmd) {
@@ -206,13 +207,13 @@ extern "C" void MyRoom_UpdateSelect(C *c)
                     break;
                 }
                 c->pendingResult = cmd;
-                Se_Play(3);
+                Se_Play(SE_CONFIRM);
                 break;
             }
             case 3: {
                 int cmd = c->servantCostumes[t.a].cmd;
                 if (MyRoom_IsServantCostume((MyRoom *)c, cmd)) {
-                    Se_Play(7);
+                    Se_Play(SE_REFUSED);
                     return;
                 }
                 if (cmd == 0x13) {
@@ -223,7 +224,7 @@ extern "C" void MyRoom_UpdateSelect(C *c)
                     STATE(7);
                 }
                 c->pendingResult = cmd;
-                Se_Play(3);
+                Se_Play(SE_CONFIRM);
                 break;
             }
             }
@@ -378,7 +379,7 @@ extern "C" void MyRoom_UpdateSelect(C *c)
             }
             MyRoom_SetParam(&c->sm, (const MyRoomParam *)&t);
             c->pendingResult = cmd;
-            Se_Play(3);
+            Se_Play(SE_CONFIRM);
         } else {
             MOVE();
         }
@@ -433,9 +434,9 @@ extern "C" void MyRoom_UpdateSelect(C *c)
                     STATE(0x12);
                     c->pendingResult = 0x19;
                     c->params[5] = t.a;
-                    Se_Play(3);
+                    Se_Play(SE_CONFIRM);
                 } else {
-                    Se_Play(7);
+                    Se_Play(SE_REFUSED);
                 }
                 break;
             }
@@ -475,7 +476,7 @@ extern "C" void MyRoom_UpdateSelect(C *c)
                 ok = 1;
             }
             if (ok)
-                Se_Play(3);
+                Se_Play(SE_CONFIRM);
         } else {
             int row = 1, col = 5;
             Info t = c->sm.m;
@@ -514,13 +515,13 @@ extern "C" void MyRoom_UpdateSelect(C *c)
             switch (g_Save.playerId) {
             case 0:
                 if (MyRoom_IsPlayerItem((MyRoom *)c, c->maleItems[t.a].cmd)) {
-                    Se_Play(7);
+                    Se_Play(SE_REFUSED);
                     return;
                 }
                 break;
             case 1:
                 if (MyRoom_IsPlayerItem((MyRoom *)c, c->femaleItems[t.a].cmd)) {
-                    Se_Play(7);
+                    Se_Play(SE_REFUSED);
                     return;
                 }
                 break;
@@ -606,7 +607,7 @@ extern "C" void MyRoom_UpdateSelect(C *c)
                 ok = 1;
             }
             if (ok)
-                Se_Play(3);
+                Se_Play(SE_CONFIRM);
         } else {
             int row = 1, col = 5;
             Info t = c->sm.m;

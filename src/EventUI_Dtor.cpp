@@ -5,7 +5,7 @@
 #include "game/layout_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char EventUI_vtable[1];
+#include "game/event_ui_globals.h"
 
 void EventUI_Dtor(EventUI *event, int f)
 {

@@ -1,9 +1,6 @@
 #include "game/panel_surface.h"
 #include "game/surface_funcs.h"
-
-extern "C" {
-extern void *Surface_vtable;
-}
+#include "game/surface_globals.h"
 
 Surface *Surface_Ctor(Surface *surface)
 {

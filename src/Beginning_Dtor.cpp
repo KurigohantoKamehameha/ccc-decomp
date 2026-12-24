@@ -3,7 +3,6 @@
 #include "game/mem_funcs.h"
 #include "game/task_funcs.h"
 #include "game/beginning_globals.h"
-extern "C" char Beginning_vtable[1];
 
 void Beginning_Dtor(Beginning *t, int f)
 {

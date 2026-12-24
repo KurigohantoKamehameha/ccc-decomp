@@ -7,7 +7,6 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int AreaRoute_vtable;
 
 void *AreaRoute_Ctor(AreaRoute *route)
 {

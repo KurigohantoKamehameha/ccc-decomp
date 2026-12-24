@@ -7,6 +7,7 @@ typedef struct TitleScene TitleScene;
 extern "C" {
 #endif
 extern TitleScene *g_TitleScene;
+extern char TitleScene_vtable[];
 #ifdef __cplusplus
 }
 #endif

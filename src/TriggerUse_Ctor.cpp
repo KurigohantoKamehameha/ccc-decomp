@@ -7,12 +7,11 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int TriggerUse_vtable;
 
 void *TriggerUse_Ctor(void *arg0)
 {
     Task_Ctor((Task *)arg0, 0);
-    (*(int **)((char *)arg0 + 0x44)) = &TriggerUse_vtable;
+    (*(int **)((char *)arg0 + 0x44)) = (int *)&TriggerUse_vtable;
     (*(int *)((char *)arg0 + 0x48)) = 0;
     Task_AddChild((Task *)g_RootTask, (Task *)arg0);
     TriggerUse_RequestPack((TriggerUse *)arg0);

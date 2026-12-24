@@ -4,9 +4,9 @@
 #include "game/menu_indicator_funcs.h"
 #include "game/popup_dialog_funcs.h"
 #include "game/layout_globals.h"
+#include "game/save.h"
 
 extern "C" {
-extern int g_GameState;
 extern const char s_shar_32x32_00_2[1], s_shar_32x32_01_2[1], s_shar_32x32_02_2[1], s_shar_32x32_03[1],
     s_shar_32x32_04[1], s_shar_32x32_05[1], s_shar_csr_00[1];
 
@@ -30,7 +30,7 @@ void PopupDialog_SetText(PopupDialog *dialog, const char *item, int index)
             dialog->choice = dialog->mode == 3 || dialog->mode == 5 ? 0 : 1;
             dialog->fade = 0.05f;
             if (!dialog->noPause)
-                g_GameState = 1;
+                (*(int *)&g_GameState) = 1;
         }
         if (dialog->mode == 3 || dialog->mode == 4 || dialog->mode == 5 || dialog->mode == 6)
             Layout_ClearFlags(&dialog->indicator, g_LayoutHidden);

@@ -14,8 +14,6 @@ typedef struct State {
     int pad8C, field90, field94, field98, field9C, fieldA0, fieldA4, fieldA8, fieldAC;
 } State;
 
-extern "C" const char Title_vtable[1];
-
 namespace {
 
 }

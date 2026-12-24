@@ -1,6 +1,6 @@
 #include "game/file_buffer.h"
 #include "game/file_buffer_funcs.h"
-extern "C" char FileBuffer_vtable[];
+#include "game/file_buffer_globals.h"
 
 FileBuffer *FileBuffer_Ctor(FileBuffer *fileBuffer)
 {

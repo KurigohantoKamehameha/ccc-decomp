@@ -8,6 +8,7 @@
 #include "game/layout_funcs.h"
 #include "game/dungeon_hud_globals.h"
 #include "game/task_globals.h"
+#include "game/chara_ids.h"
 
 extern "C" {
 typedef struct Obj {
@@ -60,19 +61,19 @@ void DungeonHud_SetupLayout(void *s)
     }
     texId = -1;
     switch (g_Save.servantId) {
-    case 0x11:
+    case CHARA_SABER:
         texId = 0x190091;
         break;
-    case 0x12:
+    case CHARA_ARCHER:
         texId = 0x190092;
         break;
-    case 0x13:
+    case CHARA_CASTER:
         texId = 0x190093;
         break;
-    case 0x14:
+    case CHARA_GILGAMESH:
         texId = 0x1900A3;
         break;
-    case 0x26:
+    case CHARA_ELIZABETH_PARTNER:
         texId = 0x1900AE;
         break;
     }

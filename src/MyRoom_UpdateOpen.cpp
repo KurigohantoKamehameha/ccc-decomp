@@ -10,6 +10,7 @@
 #include "game/game_globals.h"
 #include "game/layout_globals.h"
 #include "game/my_room_globals.h"
+#include "game/chara_ids.h"
 
 struct PMF {
     short d;
@@ -99,7 +100,6 @@ struct C {
 };
 
 extern "C" {
-extern Save g_Save;
 extern const ScreenStateFunc MyRoom_UpdateSelect_method;
 extern const char D_089BD0E4[], D_089BD0F0[], D_089BD0F8[], D_089BD100[], D_089BCEE8[],
     D_089BCF00[], D_089BCF18[], D_089BCF30[], D_089BD108[], D_089BD110[];
@@ -129,19 +129,19 @@ extern "C" void MyRoom_UpdateOpen(C *c)
         }
         Layout_Setup(&c->b, 0x445, 0x442, 0x299, 0, true);
         switch (g_Save.servantId) {
-        case 0x11:
+        case CHARA_SABER:
             Layout_SetPartNamed(&c->b, D_089BD108, 0x299003C);
             Layout_SetPartNamed(&c->b, D_089BD110, 0x299003D);
             break;
-        case 0x12:
+        case CHARA_ARCHER:
             Layout_SetPartNamed(&c->b, D_089BD108, 0x2990038);
             Layout_SetPartNamed(&c->b, D_089BD110, 0x2990039);
             break;
-        case 0x13:
+        case CHARA_CASTER:
             Layout_SetPartNamed(&c->b, D_089BD108, 0x299003E);
             Layout_SetPartNamed(&c->b, D_089BD110, 0x299003F);
             break;
-        case 0x14:
+        case CHARA_GILGAMESH:
             Layout_SetPartNamed(&c->b, D_089BD108, 0x299003A);
             Layout_SetPartNamed(&c->b, D_089BD110, 0x299003B);
             break;

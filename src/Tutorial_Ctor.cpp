@@ -7,7 +7,6 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int Tutorial_vtable;
 
 void *Tutorial_Ctor(Tutorial *tutorial, int page)
 {

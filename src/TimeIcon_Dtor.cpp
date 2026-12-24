@@ -6,7 +6,7 @@
 #include "game/surface_funcs.h"
 #include "game/task_funcs.h"
 #include "game/time_icon_funcs.h"
-extern "C" char TimeIcon_vtable[1];
+#include "game/time_icon_globals.h"
 extern "C" void __vec_delete(void *, int, int, void *, int, int);
 
 void TimeIcon_Dtor(TimeIcon *icon, int f)

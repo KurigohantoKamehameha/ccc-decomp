@@ -5,6 +5,7 @@
 #include "game/menu_input_funcs.h"
 #include "game/se_funcs.h"
 #include "game/status_menu_funcs.h"
+#include "game/se_ids.h"
 extern "C" {
 extern const ScreenStateFunc StatusMenu_UpdateClose_method;
 
@@ -25,10 +26,10 @@ void StatusMenu_UpdateMain(StatusMenu *menu)
                     ok = 1;
             }
             if (ok == 1) {
-                Se_Play(5);
+                Se_Play(SE_CANCEL);
                 StatusMenu_SetState(&menu->state, StatusMenu_UpdateClose_method, 0);
             } else
-                Se_Play(5);
+                Se_Play(SE_CANCEL);
         } else if (MenuInput_IsLPressed(0) || MenuInput_IsRPressed(0)) {
             if (menu->skillsOpen == 0) {
                 if (menu->page == 0) {
@@ -55,13 +56,13 @@ void StatusMenu_UpdateMain(StatusMenu *menu)
                 }
                 if (ok) {
                     StatusMenu_SetPhase(&menu->state, 1);
-                    Se_Play(0xF);
+                    Se_Play(SE_SWITCH_TAB);
                 }
             }
         } else if (menu->page == 1 && menu->skillsOpen == 1) {
             if (MenuInput_IsLeftRightShoulderPressed(0)) {
                 if (((int *)&menu->row)[0] < 5) {
-                    Se_Play(2);
+                    Se_Play(SE_CURSOR);
                     menu->column = menu->column == 0;
                 }
             } else

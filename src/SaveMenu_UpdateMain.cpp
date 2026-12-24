@@ -23,6 +23,8 @@
 #include "game/system_dialog_funcs.h"
 #include "game/layout_globals.h"
 #include "game/sound_globals.h"
+#include "game/system_dialog_globals.h"
+#include "game/se_ids.h"
 extern "C" {
 struct Menu {
     char p[0x48];
@@ -31,7 +33,6 @@ struct Menu {
 
 extern const ScreenStateFunc SaveMenu_UpdateClose_method;
 extern const ScreenStateFunc SaveMenu_Unload_method;
-extern Menu *g_SystemDialog;
 }
 
 inline void Play(SaveMenu *s, int m, int k)
@@ -71,38 +72,38 @@ void SaveMenu_UpdateMain(SaveMenu *menu)
                     }
                     Layout_PlayMotion(&menu->layout, SaveMenu_GetDecideMotion(menu), 1, 0);
                     Save_SetResumePoint(m, menu->resumeArea, menu->resumeEntry);
-                    SaveDialogTask_Request((SaveDialogTask *)g_SystemDialog->saveTask, 0);
+                    SaveDialogTask_Request((SaveDialogTask *)((Menu *)g_SystemDialog)->saveTask, 0);
                     SaveData_SetIsClearData(0);
-                    Se_Play(3);
+                    Se_Play(SE_CONFIRM);
                 } else {
-                    Se_Play(7);
+                    Se_Play(SE_REFUSED);
                 }
                 break;
             case 1:
                 Play(menu, SaveMenu_GetDecideMotion(menu), 0);
                 SaveMenu_SetPhase(&menu->state, 4);
-                SaveDialogTask_Request((SaveDialogTask *)g_SystemDialog->saveTask, 1);
-                Se_Play(3);
+                SaveDialogTask_Request((SaveDialogTask *)((Menu *)g_SystemDialog)->saveTask, 1);
+                Se_Play(SE_CONFIRM);
                 break;
             case 2:
                 Play(menu, SaveMenu_GetDecideMotion(menu), 0);
                 SaveMenu_SetPhase(&menu->state, 8);
-                SaveDialogTask_Request((SaveDialogTask *)g_SystemDialog->saveTask, 2);
-                Se_Play(3);
+                SaveDialogTask_Request((SaveDialogTask *)((Menu *)g_SystemDialog)->saveTask, 2);
+                Se_Play(SE_CONFIRM);
                 break;
             case 3:
                 SaveMenu_SetPhase(&menu->state, 14);
-                Se_Play(3);
+                Se_Play(SE_CONFIRM);
                 break;
             case 4:
                 SaveMenu_SetPhase(&menu->state, 10);
-                Se_Play(3);
+                Se_Play(SE_CONFIRM);
                 break;
             }
         } else if (MenuInput_IsCrossPressed(0)) {
             r.initialized = 0;
             SaveMenu_SetState(&menu->state, SaveMenu_UpdateClose_method, 0);
-            Se_Play(5);
+            Se_Play(SE_CANCEL);
         } else {
             int old = r.cursor;
             int k = MenuInput_SelectUpDownWrap((Selection *)&r.cursor, menu->entryCount, 0);
@@ -118,7 +119,7 @@ void SaveMenu_UpdateMain(SaveMenu *menu)
         break;
     }
     case 2:
-        if (!SystemDialog_IsBusy((SystemDialog *)g_SystemDialog)) {
+        if (!SystemDialog_IsBusy((SystemDialog *)((Menu *)g_SystemDialog))) {
             Play(menu, SaveMenu_GetDecideMotion(menu), 1);
             SaveMenu_SetPhase(&menu->state, 3);
         }
@@ -128,8 +129,8 @@ void SaveMenu_UpdateMain(SaveMenu *menu)
             SaveMenu_SetPhase(&menu->state, 1);
         break;
     case 4:
-        if (!SystemDialog_IsBusy((SystemDialog *)g_SystemDialog)) {
-            if (!SaveDialog_GetResult((SaveDialog *)(g_SystemDialog->saveTask + 0x48), 0)) {
+        if (!SystemDialog_IsBusy((SystemDialog *)((Menu *)g_SystemDialog))) {
+            if (!SaveDialog_GetResult((SaveDialog *)(((Menu *)g_SystemDialog)->saveTask + 0x48), 0)) {
                 ScreenFx_StartFade(0, 0xFF000000, 0x10, 0);
                 Sound_FadeOutStreams((Sound *)g_Sound, 0x10);
                 SaveMenu_SetPhase(&menu->state, 6);
@@ -167,7 +168,7 @@ void SaveMenu_UpdateMain(SaveMenu *menu)
         break;
     }
     case 8:
-        if (!SystemDialog_IsBusy((SystemDialog *)g_SystemDialog)) {
+        if (!SystemDialog_IsBusy((SystemDialog *)((Menu *)g_SystemDialog))) {
             Play(menu, SaveMenu_GetDecideMotion(menu), 1);
             SaveMenu_SetPhase(&menu->state, 9);
         }

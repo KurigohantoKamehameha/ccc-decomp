@@ -12,6 +12,7 @@
 #include "game/libc_funcs.h"
 #include "game/camera_globals.h"
 #include "game/frame_globals.h"
+#include "game/vec_ops.h"
 extern "C" {
 char *sceGeEdramGetAddr(void);
 }
@@ -27,7 +28,7 @@ inline char *Back(void)
     return b;
 }
 
-inline void Pos(TexColorVertex *v, float w, float h)
+inline void SetPos(TexColorVertex *v, float w, float h)
 {
     v[0].x = 0.0f;
     v[0].y = 0.0f;
@@ -43,7 +44,7 @@ inline void Pos(TexColorVertex *v, float w, float h)
     v[3].z = 0.0f;
 }
 
-inline void Uv(TexColorVertex *v, float w, float h)
+inline void SetUv(TexColorVertex *v, float w, float h)
 {
     v[0].u = 0.0f;
     v[0].v = 0.0f;
@@ -59,62 +60,6 @@ inline void Col(TexColorVertex *v, unsigned c)
 {
     for (int i = 0; i < 4; i++)
         v[i].color = c;
-}
-
-inline void Copy(Vec3WA &o, const Vec3A &r)
-{
-    o.x = r.x;
-    o.y = r.y;
-    o.z = r.z;
-}
-
-inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
-{
-    Vec3A r;
-    Vfpu_Vec3Sub(&r, &a, &b);
-    Copy(o, r);
-}
-
-inline void Add(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
-{
-    Vec3A r;
-    Vfpu_Vec3Add(&r, &a, &b);
-    Copy(o, r);
-}
-
-inline void Mul(Vec3WA &o, const Vec3WA &a, float k)
-{
-    Vec3A r;
-    Vfpu_Vec3Scale(&r, &a, k);
-    Copy(o, r);
-}
-
-inline void Nrm(Vec3WA &o, const Vec3WA &a)
-{
-    Vec3A r;
-    Vfpu_Vec3Normalize(&r, &a);
-    Copy(o, r);
-}
-
-inline float Len(const Vec3WA &v)
-{
-    return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
-}
-
-inline void operator+=(Vec3WA &a, const Vec3WA &b)
-{
-    Vec3WA n;
-    Vec3WA *p = &n;
-    Add(n, a, b);
-    a = n;
-}
-
-inline void operator*=(Vec3WA &a, float k)
-{
-    Vec3WA n;
-    Vec3WA *p = &n;
-    Mul(n, a, k);
-    a = n;
 }
 
 struct ShadowView {
@@ -152,13 +97,13 @@ extern "C" void Shadow_RenderModel(Shadow *r, ShadowView *m, unsigned int color)
     pos += off;
     eye = pos;
     dir = *(Vec3WA *)(BgField_GetLight() + 0x10);
-    Nrm(t, dir);
+    Normalize(t, dir);
     dir = t;
     dir *= rad * 2.0f;
     eye += dir;
     Sub(t, eye, pos);
     d = t;
-    float len = Len(d);
+    float len = Length(d);
     Camera_SetEye(&r->camera, (const Vec3W *)&eye);
     Camera_SetTarget(&r->camera, (const Vec3W *)&pos);
     float nr = len - rad;
@@ -193,13 +138,13 @@ extern "C" void Shadow_RenderModel(Shadow *r, ShadowView *m, unsigned int color)
         of[2].y = 0.5f;
         of[3].x = 0.5f;
         of[3].y = 0.5f;
-        Pos(v, 64.0f, 32.0f);
+        SetPos(v, 64.0f, 32.0f);
         for (int j = 0; j < 4; j++) {
             v[j].x += of[i].x;
             v[j].y += of[i].y;
             v[j].color = color;
         }
-        Uv(v, 64.0f, 32.0f);
+        SetUv(v, 64.0f, 32.0f);
         sceGuDrawArray(4, (void *)0x80019F, 4, 0, v);
     }
     sceGuCopyImage(1, 0, 0, 0x40, 0x20, 0x40, (char *)((unsigned)ed + 0xD6000u), 0, 0, 0x40, r->texture);

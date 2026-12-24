@@ -1,5 +1,7 @@
 #include "game/libc_funcs.h"
 #include "game/save_funcs.h"
+#include "game/system_dialog_globals.h"
+#include "game/save.h"
 
 struct S1;
 struct S2;
@@ -14,12 +16,9 @@ struct S2 {
     int f48;
 };
 
-extern "C" S1 *g_SystemDialog;
-extern "C" char g_Save[];
-
 void Save_LoadFromDialog(void)
 {
-    memcpy((&g_Save), (const void *)(g_SystemDialog->saveDialog->f48 + 8), 0x67410);
+    memcpy((&g_Save), (const void *)(((S1 *)g_SystemDialog)->saveDialog->f48 + 8), 0x67410);
     Save_ApplyLoaded();
     return;
 }

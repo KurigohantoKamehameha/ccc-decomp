@@ -7,6 +7,7 @@
 #include "game/flag_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/sound_globals.h"
+#include "game/chara_ids.h"
 
 struct Group {
     unsigned int flags[3];
@@ -276,7 +277,7 @@ int BattleUnit_TryAddEffect(BattleUnit *unit, int kind, int power, int cmd, int 
                             rate = (int)((float)rate * k);
                         }
                     }
-                    if (t->kind == 0x12) {
+                    if (t->kind == CHARA_ARCHER) {
                         float f = (float)rate;
                         float k = Boost(t->chargeLevel);
                         rate = (int)(f * k);

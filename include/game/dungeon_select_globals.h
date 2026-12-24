@@ -10,6 +10,7 @@ extern "C" {
 #endif
 extern DungeonSelect *g_DungeonSelect;
 extern ScreenStateFunc D_089BC788;
+extern char DungeonSelect_vtable[];
 #ifdef __cplusplus
 }
 #endif

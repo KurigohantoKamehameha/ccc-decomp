@@ -2,6 +2,7 @@
 #include "game/my_room.h"
 #include "game/item_funcs.h"
 #include "game/my_room_funcs.h"
+#include "game/chara_ids.h"
 
 extern "C" {
 struct Str3 {
@@ -22,22 +23,22 @@ void MyRoom_BuildServantCostumes(MyRoom *myRoom)
     id1 = -1;
     id2 = -1;
     switch (g_Save.servantId) {
-    case 0x11:
+    case CHARA_SABER:
         kind = 0x15;
         id1 = 0x28;
         id2 = 0x410;
         break;
-    case 0x12:
+    case CHARA_ARCHER:
         kind = 0x16;
         id1 = 0x2E;
         id2 = 0x416;
         break;
-    case 0x13:
+    case CHARA_CASTER:
         kind = 0x17;
         id1 = 0x34;
         id2 = 0x41C;
         break;
-    case 0x14:
+    case CHARA_GILGAMESH:
         kind = 0x18;
         id1 = 0x3A;
         id2 = 0x422;
@@ -60,7 +61,7 @@ void MyRoom_BuildServantCostumes(MyRoom *myRoom)
     }
     id1++;
     id2++;
-    if (Item_IsOwned(kind, 1) && g_Save.servantId != 0x14) {
+    if (Item_IsOwned(kind, 1) && g_Save.servantId != CHARA_GILGAMESH) {
         myRoom->servantCostumes[n].textId = id1;
         myRoom->servantCostumes[n].helpTextId = id2;
         myRoom->servantCostumes[n].name = (const char *)D_08A295A0[1];

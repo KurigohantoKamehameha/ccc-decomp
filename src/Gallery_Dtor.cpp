@@ -7,7 +7,7 @@
 #include "game/mem_funcs.h"
 #include "game/surface_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char Gallery_vtable[1];
+#include "game/gallery_globals.h"
 
 void Gallery_Dtor(GalleryScreen *screen, int f)
 {

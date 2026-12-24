@@ -16,6 +16,16 @@ WIBO = os.environ.get('WIBO', 'wibo')
 WORK = os.environ.get('WORK', '/tmp/lm')
 os.makedirs(WORK, exist_ok=True)
 
+
+def attempt(cmd, **kw):
+    """subprocess.run, tried again when the compiler hangs (wibo does so about once in 10,000 runs)."""
+    for last in (False, False, True):
+        try:
+            return subprocess.run(cmd, **kw)
+        except subprocess.TimeoutExpired:
+            if last:
+                raise
+
 def s16(v):
     v &= 0xffff
     return v - 0x10000 if v & 0x8000 else v
@@ -66,17 +76,17 @@ def compile_gcc(src, flags, tag):
     cc1 = os.path.join(GCC_DIR, GCCS[ver])
     if cxx:
         cc1 += 'plus'
-    p = subprocess.run([cc1, '-quiet'] + rest.split() + [c, '-o', s],
-                       capture_output=True, text=True, timeout=300)
+    p = attempt([cc1, '-quiet'] + rest.split() + [c, '-o', s],
+                       capture_output=True, text=True, timeout=60)
     if p.returncode != 0 or not os.path.exists(s):
         return None, p.stdout + p.stderr
     fix_lwlr(s)
-    q = subprocess.run([os.path.join(GCC_DIR, '1.3.1/bin/psp-as'), s, '-o', o],
-                       capture_output=True, text=True, timeout=300)
+    q = attempt([os.path.join(GCC_DIR, '1.3.1/bin/psp-as'), s, '-o', o],
+                       capture_output=True, text=True, timeout=60)
     if not os.path.exists(o) and 'unrecognized opcode' in q.stdout + q.stderr:
         # psp-as 1.3.1 lacks some VFPU instructions (vsync2); SNC's assembler has them
-        q = subprocess.run([WIBO, os.path.join(os.path.dirname(SNC), 'pspas.exe'), '--undef-as-extern', s, '-o', o],
-                           capture_output=True, text=True, timeout=300, cwd=WORK, env=dict(os.environ, TMPDIR=WORK, TMP=WORK, TEMP=WORK))
+        q = attempt([WIBO, os.path.join(os.path.dirname(SNC), 'pspas.exe'), '--undef-as-extern', s, '-o', o],
+                           capture_output=True, text=True, timeout=60, cwd=WORK, env=dict(os.environ, TMPDIR=WORK, TMP=WORK, TEMP=WORK))
     if not os.path.exists(o):
         return None, (q.stdout + q.stderr)[-600:]
     return o, p.stdout + p.stderr
@@ -91,8 +101,8 @@ def compile_src(src, flags, tag):
     open(c, 'w').write(src)
     if os.path.exists(o):
         os.remove(o)
-    p = subprocess.run([WIBO, SNC] + flags.split() + ['-c', c, '-o', o],
-                       capture_output=True, text=True, timeout=300, cwd=WORK, env=dict(os.environ, TMPDIR=WORK, TMP=WORK, TEMP=WORK))
+    p = attempt([WIBO, SNC] + flags.split() + ['-c', c, '-o', o],
+                       capture_output=True, text=True, timeout=60, cwd=WORK, env=dict(os.environ, TMPDIR=WORK, TMP=WORK, TEMP=WORK))
     if not os.path.exists(o):
         return None, p.stdout + p.stderr
     return o, p.stdout + p.stderr
@@ -101,7 +111,7 @@ def words_of(obj, fname, addrs, vram):
     with open(obj, 'rb') as fh:
         e = ELFFile(fh)
         symtab = e.get_section_by_name('.symtab')
-        fs = [s for s in symtab.iter_symbols() if s.name == fname]
+        fs = [s for s in symtab.iter_symbols() if s.name == fname and s['st_shndx'] != 'SHN_UNDEF']
         if not fs:
             return None, 'no symbol ' + fname
         fs = fs[0]

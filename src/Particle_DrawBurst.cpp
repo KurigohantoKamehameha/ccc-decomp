@@ -26,7 +26,7 @@ static inline void Set(Vec3WA *v, float x, float y, float z)
     v->w = 0;
 }
 
-static inline void Pos(TexColorVertex *v, float x, float y, float z)
+static inline void SetPos(TexColorVertex *v, float x, float y, float z)
 {
     v->x = x;
     v->y = y;
@@ -140,7 +140,7 @@ void Particle_DrawBurst(Particle *e, Emitter *o, int arg2)
             s = Vfpu_Sinf(Math_DegToRad(ang));
             k = Vfpu_Cosf(Math_DegToRad(ang));
             ang += 45.0f;
-            Pos(q, scr.x + s * iw, scr.y + k * ih, 0.0f);
+            SetPos(q, scr.x + s * iw, scr.y + k * ih, 0.0f);
             q->u = q->x * iu;
             q->v = q->y * iv;
             q->color = c[2] << 16 | c[1] << 8 | c[0];

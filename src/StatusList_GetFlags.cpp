@@ -4,8 +4,8 @@
 #include "game/status_list_funcs.h"
 #include "game/status_list_globals.h"
 #include "game/status_menu_globals.h"
+#include "game/save.h"
 extern "C" {
-extern int g_GameState;
 
 inline void *inline_fn()
 {

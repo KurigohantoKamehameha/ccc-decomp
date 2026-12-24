@@ -7,6 +7,7 @@ typedef struct EventUI EventUI;
 extern "C" {
 #endif
 extern EventUI *g_EventUI;
+extern char EventUI_vtable[];
 #ifdef __cplusplus
 }
 #endif

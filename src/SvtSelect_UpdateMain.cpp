@@ -8,6 +8,8 @@
 #include "game/popup_dialog_funcs.h"
 #include "game/svt_select_funcs.h"
 #include "game/var_funcs.h"
+#include "game/chara_ids.h"
+#include "game/story_vars.h"
 extern "C" {
 struct Info {
     int a;
@@ -46,13 +48,13 @@ void SvtSelect_UpdateMain(SvtSelect *svtSelect)
                 Serv(0x14);
                 break;
             }
-            Var_Set(0x15, g_Save.servantId);
+            Var_Set(VAR_SERVANT_ID, g_Save.servantId);
             PopupDialog_SetNoPause(&svtSelect->dialog, 0);
             PopupDialog_SetLayer(&svtSelect->dialog, 1);
             PopupDialog_SetMode(&svtSelect->dialog, 4);
             svtSelect->dialog.yesSound = 0x2D9;
             int id = 10;
-            if (g_Save.servantId == 0x12 && g_Save.playerId == 0) {
+            if (g_Save.servantId == CHARA_ARCHER && g_Save.playerId == 0) {
                 PopupDialog_SetMode(&svtSelect->dialog, 6);
                 id = 11;
             }

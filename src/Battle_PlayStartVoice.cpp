@@ -8,6 +8,8 @@
 #include "game/sound_funcs.h"
 #include "game/story_funcs.h"
 #include "game/sound_globals.h"
+#include "game/chara_ids.h"
+#include "game/story_flags.h"
 extern "C" {
 extern int g_BattleStartVoices[1][2];
 int func_08821E40(int);
@@ -38,7 +40,7 @@ struct T {
 
 inline int Sp(int k)
 {
-    if (k == 0x11 || k == 0x12 || k == 0x13 || k == 0x14)
+    if (k == CHARA_SABER || k == CHARA_ARCHER || k == CHARA_CASTER || k == CHARA_GILGAMESH)
         return 1;
     return 0;
 }
@@ -46,7 +48,7 @@ inline int Sp(int k)
 void Battle_PlayStartVoice(Battle *battle, int who)
 {
     battle->startVoice = -1;
-    if (who == 0 && Flag_Get(0x41))
+    if (who == 0 && Flag_Get(FLAG_AI_MOTIONS_OFF))
         return;
     int k = Battle_GetPairVoice(battle, who);
     if (k != -1) {
@@ -72,7 +74,7 @@ void Battle_PlayStartVoice(Battle *battle, int who)
         int sp = Sp(t.kind[0]);
         BattleUnit **us = battle->units;
         Rng r;
-        if (sp || t.kind[0] == 0x26 || t.kind[0] == 0x1E || t.kind[0] == 0x1F) {
+        if (sp || t.kind[0] == CHARA_ELIZABETH_PARTNER || t.kind[0] == CHARA_GAWAIN || t.kind[0] == CHARA_GAWAIN_2) {
             BattleUnit *m;
             BattleUnit *tgt = 0;
             int line = -1;

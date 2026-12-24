@@ -5,7 +5,7 @@
 typedef struct Vec3A Vec3A;
 typedef struct Vec3WA Vec3WA;
 
-static inline float ClampP(const float *v, const float *lo, const float *hi)
+static inline float Clamp(const float *v, const float *lo, const float *hi)
 {
     float r;
     r = *v < *lo ? *lo : (*hi < *v ? *hi : *v);
@@ -66,7 +66,7 @@ int Geom_SphereVsSegment(Vec4 *out, const Vec3WA *a, const Vec3WA *b, const Vec3
     lo = 0.0f;
     hi = 1.0f;
     r = r0 + r1;
-    k = ClampP(&m, &lo, &hi);
+    k = Clamp(&m, &lo, &hi);
     Scale(&u, &q, k);
     {
         const Vec3WA *pu = &u;

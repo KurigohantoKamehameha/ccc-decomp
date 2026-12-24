@@ -7,6 +7,7 @@ typedef struct ModeSelect ModeSelect;
 extern "C" {
 #endif
 extern ModeSelect *g_ModeSelect;
+extern char ModeSelect_vtable[];
 #ifdef __cplusplus
 }
 #endif

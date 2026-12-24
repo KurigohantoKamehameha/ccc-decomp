@@ -5,7 +5,7 @@
 #include "game/progress_funcs.h"
 #include "game/progress_state_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char Progress_vtable[1];
+#include "game/progress_globals.h"
 
 void Progress_Dtor(Progress *progress, int f)
 {

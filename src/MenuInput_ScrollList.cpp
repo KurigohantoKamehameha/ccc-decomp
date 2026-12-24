@@ -3,6 +3,7 @@ extern "C" {
 #include "game/menu_input_funcs.h"
 #include "game/pad_funcs.h"
 #include "game/se_funcs.h"
+#include "game/se_ids.h"
 }
 
 static inline unsigned char Released(Pad *pad, int i)
@@ -33,7 +34,7 @@ int MenuInput_ScrollList(int *top, int *cursor, int count, int rows)
         }
         result = 1;
         if (old != *cursor)
-            Se_Play(2);
+            Se_Play(SE_CURSOR);
     } else if (down | downRepeat) {
         int old = *cursor;
         if (++*cursor >= rows) {
@@ -53,7 +54,7 @@ int MenuInput_ScrollList(int *top, int *cursor, int count, int rows)
         }
         result = 2;
         if (old != *cursor)
-            Se_Play(2);
+            Se_Play(SE_CURSOR);
     }
     return result;
 }

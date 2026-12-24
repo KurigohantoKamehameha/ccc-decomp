@@ -22,24 +22,7 @@
 #include "game/player_funcs.h"
 #include "game/field_effect_funcs.h"
 #include "game/script_context_globals.h"
-
-inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
-{
-    Vec3Copy r;
-    Vfpu_Vec3Sub(&r, &a, &b);
-    o.x = r.x;
-    o.y = r.y;
-    o.z = r.z;
-}
-
-inline void Normalize(Vec3WA &o, const Vec3WA &v)
-{
-    Vec3Copy r;
-    Vfpu_Vec3Normalize(&r, &v);
-    o.x = r.x;
-    o.y = r.y;
-    o.z = r.z;
-}
+#include "game/vec_ops.h"
 
 extern "C" void *BgField_GetCollisionList(float f);
 #define PL (((Actor *)g_ScriptContext.actor))

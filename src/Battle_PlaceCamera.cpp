@@ -1,53 +1,44 @@
 #include "game/battle.h"
 #include "game/battle_funcs.h"
+#include "game/camera_globals.h"
+#include "game/vec_copy.h"
 
 namespace {
-
-struct __attribute__((aligned(16))) CameraVector {
-    float x;
-    float y;
-    float z;
-
-    CameraVector() {}
-
-    CameraVector(const CameraVector &other) : x(other.x), y(other.y), z(other.z) {}
-};
 
 typedef struct Camera
 {
     char pad00[0x48];
     unsigned int flags;
     char pad4C[0x2E4];
-    CameraVector position;
-    CameraVector focus;
+    Pos3W position;
+    Pos3W focus;
     char pad350[0x160];
-    CameraVector nextFocus;
-    CameraVector nextPosition;
+    Pos3W nextFocus;
+    Pos3W nextPosition;
 } Camera;
 
 } // namespace
 
 extern "C" {
-extern Camera *g_Camera;
-extern void GameCamera_GetUnitPoint(Camera *, int, int, CameraVector *, float, float, float);
+extern void GameCamera_GetUnitPoint(Camera *, int, int, Pos3W *, float, float, float);
 extern void GameCamera_PlaceAround(
-    Camera *, CameraVector *, CameraVector *, const CameraVector *, float, float, float, float);
+    Camera *, Pos3W *, Pos3W *, const Pos3W *, float, float, float, float);
 
 void Battle_PlaceCamera(Battle *setup)
 {
-    Camera *camera = g_Camera;
-    CameraVector focus = camera->focus;
-    CameraVector position = camera->position;
-    CameraVector relative;
-    CameraVector pivot;
+    Camera *camera = ((Camera *)g_Camera);
+    Pos3W focus = camera->focus;
+    Pos3W position = camera->position;
+    Pos3W relative;
+    Pos3W pivot;
 
     Battle_GetAxis(setup, (Pos3W *)&pivot, (Pos3W *)&relative);
     GameCamera_GetUnitPoint(
-        g_Camera, setup->cameraUnit, setup->cameraPoint, &position, setup->cameraX, setup->cameraY, setup->cameraZ);
-    GameCamera_PlaceAround(g_Camera, &focus, &position, &pivot, setup->cameraDist, setup->cameraPitch, setup->cameraYaw,
+        ((Camera *)g_Camera), setup->cameraUnit, setup->cameraPoint, &position, setup->cameraX, setup->cameraY, setup->cameraZ);
+    GameCamera_PlaceAround(((Camera *)g_Camera), &focus, &position, &pivot, setup->cameraDist, setup->cameraPitch, setup->cameraYaw,
         setup->cameraRoll);
 
-    g_Camera->focus = focus;
-    g_Camera->position = position;
+    ((Camera *)g_Camera)->focus = focus;
+    ((Camera *)g_Camera)->position = position;
 }
 }

@@ -5,6 +5,7 @@
 #include "game/master_param_funcs.h"
 #include "game/save_funcs.h"
 #include "game/var_funcs.h"
+#include "game/story_vars.h"
 
 extern "C" {
 void Save_SetPlayer(int profile)
@@ -14,7 +15,7 @@ void Save_SetPlayer(int profile)
     } else {
         g_Save.playerId = profile != 0;
     }
-    Var_Set(0x62, g_Save.playerId);
+    Var_Set(VAR_PLAYER_ID, g_Save.playerId);
     if (g_Save.playerId == 0) {
         Inventory_SetCount(0x1D, 0, 1);
         Inventory_SetCount(0x1E, 0, 0);

@@ -4,6 +4,7 @@
 #include "game/var_funcs.h"
 #include "game/vfpu_funcs.h"
 #include "game/font_globals.h"
+#include "game/story_vars.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -56,7 +57,7 @@ void SaveData_FormatTitle(int unused, char *out, void *o)
     names[6] = D_08A1D1E4;
     names[7] = D_08A1D1EC;
     names[8] = D_08A1D1F4;
-    no = Var_Get(1);
+    no = Var_Get(VAR_CHAPTER);
     id = ((Obj *)o)->id;
     name = D_08A1D1FC;
     found = 0;

@@ -2,15 +2,7 @@
 #include "game/vec.h"
 #include "game/vec3_funcs.h"
 #include "game/vfpu_funcs.h"
-
-inline void Normalize(Vec3W &o, const Vec3W &v)
-{
-    Vec3Copy r;
-    Vfpu_Vec3Normalize(&r, &v);
-    o.x = r.x;
-    o.y = r.y;
-    o.z = r.z;
-}
+#include "game/vec_ops_copy.h"
 
 void Vec3_RotateAxis(Vec3W *out, Vec3W *v, Vec3W *axis, float angle)
 {

@@ -1,7 +1,7 @@
 #include "game/file_buffer.h"
 #include "game/file_buffer_funcs.h"
 #include "game/mem_funcs.h"
-extern "C" char FileBuffer_vtable[];
+#include "game/file_buffer_globals.h"
 
 void FileBuffer_Dtor(FileBuffer *fileBuffer, int flag)
 {

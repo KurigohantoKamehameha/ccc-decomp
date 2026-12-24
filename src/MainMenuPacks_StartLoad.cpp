@@ -3,6 +3,7 @@
 #include "game/libc_funcs.h"
 #include "game/main_menu_packs_funcs.h"
 #include "game/pak_funcs.h"
+#include "game/chara_ids.h"
 
 extern "C" {
 extern const char s_pack_mainmenu_s_02d[1], s_interface_mainmenu_main_s_02d_txb[1];
@@ -35,7 +36,7 @@ int MainMenuPacks_StartLoad(CharacterAssets *assets)
     sprintf(assets->playerTexture, s_interface_mainmenu_main_s_02d_txb, assetName, outfit);
     int kind = g_Save.servantId;
     int costume = g_Save.servantCostume;
-    if (kind == 0x26)
+    if (kind == CHARA_ELIZABETH_PARTNER)
         costume = 0;
     assetName = Chara_GetSlot(kind);
     if (assetName) {
@@ -47,19 +48,19 @@ int MainMenuPacks_StartLoad(CharacterAssets *assets)
     assets->playerId += outfit;
     assets->playerId <<= 16;
     switch (kind) {
-    case 0x11:
+    case CHARA_SABER:
         assets->partnerId = 0x154;
         break;
-    case 0x12:
+    case CHARA_ARCHER:
         assets->partnerId = 0x159;
         break;
-    case 0x13:
+    case CHARA_CASTER:
         assets->partnerId = 0x15E;
         break;
-    case 0x14:
+    case CHARA_GILGAMESH:
         assets->partnerId = 0x163;
         break;
-    case 0x26:
+    case CHARA_ELIZABETH_PARTNER:
         assets->partnerId = 0x185;
         break;
     }

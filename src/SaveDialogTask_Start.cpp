@@ -1,8 +1,8 @@
 #include "game/save_dialog_task_funcs.h"
 #include "game/save_dialog_funcs.h"
+#include "game/pad.h"
 extern "C" {
 void Pad_SetEnabled(void *, int, int);
-extern int g_Pad;
 
 void SaveDialogTask_Start(SaveDialogTask *saveDialogTask, int arg1)
 {

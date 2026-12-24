@@ -10,6 +10,7 @@
 #include "game/field_obj_funcs.h"
 #include "game/model_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/camera_globals.h"
 
 struct GameCameraView : GameCamera {
     void Set560(bool b) { camAnimPaused = b; }
@@ -30,8 +31,6 @@ struct __attribute__((aligned(16))) Mtx {
     char p[0x30];
     float x, y, z;
 };
-
-extern "C" GameCameraView *g_Camera;
 
 inline void Sub(Vec3Copy &o, const Vec3Copy &a, const Vec3Copy &b)
 {
@@ -76,9 +75,9 @@ extern "C" void GameCamera_ApplyProjection(GameCameraView *c);
 
 inline bool Check()
 {
-    Target *tg = (*(Target **)&g_Camera->camAnim);
+    Target *tg = (*(Target **)&((GameCameraView *)g_Camera)->camAnim);
     if (tg)
-        return (float)tg->length <= g_Camera->camAnimTime;
+        return (float)tg->length <= ((GameCameraView *)g_Camera)->camAnimTime;
     return true;
 }
 
@@ -92,8 +91,8 @@ int *ScriptOp_Params(Script *s)
         v.x = ((float *)s->pc)[1];
         v.y = ((float *)s->pc)[2];
         v.z = ((float *)s->pc)[3];
-        g_Camera->eye = v;
-        g_Camera->flags |= 0x20;
+        ((GameCameraView *)g_Camera)->eye = v;
+        ((GameCameraView *)g_Camera)->flags |= 0x20;
         s->pc += 4;
         break;
     }
@@ -102,23 +101,23 @@ int *ScriptOp_Params(Script *s)
         v.x = ((float *)s->pc)[1];
         v.y = ((float *)s->pc)[2];
         v.z = ((float *)s->pc)[3];
-        g_Camera->target = v;
-        g_Camera->flags |= 0x20;
+        ((GameCameraView *)g_Camera)->target = v;
+        ((GameCameraView *)g_Camera)->flags |= 0x20;
         s->pc += 4;
         break;
     }
     case 2:
-        GameCamera_SetFov(g_Camera, ((float *)s->pc)[1] * 0.017453292f);
-        g_Camera->flags |= 0x20;
+        GameCamera_SetFov(((GameCameraView *)g_Camera), ((float *)s->pc)[1] * 0.017453292f);
+        ((GameCameraView *)g_Camera)->flags |= 0x20;
         s->pc += 2;
         break;
     case 3: {
         float a = ((float *)s->pc)[1];
         Vec3Copy d;
         Vec3Copy n;
-        Sub(d, *(Vec3Copy *)&g_Camera->target, *(Vec3Copy *)&g_Camera->eye);
+        Sub(d, *(Vec3Copy *)&((GameCameraView *)g_Camera)->target, *(Vec3Copy *)&((GameCameraView *)g_Camera)->eye);
         Normalize(n, d);
-        GameCamera_Dolly(g_Camera, &n, a);
+        GameCamera_Dolly(((GameCameraView *)g_Camera), &n, a);
         s->pc += 2;
         break;
     }
@@ -127,8 +126,8 @@ int *ScriptOp_Params(Script *s)
         v.x = ((float *)s->pc)[1];
         v.y = ((float *)s->pc)[2];
         v.z = ((float *)s->pc)[3];
-        (*(Vec3WA *)&g_Camera->moveFromEye) = v;
-        g_Camera->flags |= 0x20;
+        (*(Vec3WA *)&((GameCameraView *)g_Camera)->moveFromEye) = v;
+        ((GameCameraView *)g_Camera)->flags |= 0x20;
         s->pc += 4;
         break;
     }
@@ -137,8 +136,8 @@ int *ScriptOp_Params(Script *s)
         v.x = ((float *)s->pc)[1];
         v.y = ((float *)s->pc)[2];
         v.z = ((float *)s->pc)[3];
-        (*(Vec3WA *)&g_Camera->moveFromTarget) = v;
-        g_Camera->flags |= 0x20;
+        (*(Vec3WA *)&((GameCameraView *)g_Camera)->moveFromTarget) = v;
+        ((GameCameraView *)g_Camera)->flags |= 0x20;
         s->pc += 4;
         break;
     }
@@ -147,8 +146,8 @@ int *ScriptOp_Params(Script *s)
         v.x = ((float *)s->pc)[1];
         v.y = ((float *)s->pc)[2];
         v.z = ((float *)s->pc)[3];
-        (*(Vec3WA *)&g_Camera->moveToEye) = v;
-        g_Camera->flags |= 0x20;
+        (*(Vec3WA *)&((GameCameraView *)g_Camera)->moveToEye) = v;
+        ((GameCameraView *)g_Camera)->flags |= 0x20;
         s->pc += 4;
         break;
     }
@@ -157,14 +156,14 @@ int *ScriptOp_Params(Script *s)
         v.x = ((float *)s->pc)[1];
         v.y = ((float *)s->pc)[2];
         v.z = ((float *)s->pc)[3];
-        (*(Vec3WA *)&g_Camera->moveToTarget) = v;
-        g_Camera->flags |= 0x20;
+        (*(Vec3WA *)&((GameCameraView *)g_Camera)->moveToTarget) = v;
+        ((GameCameraView *)g_Camera)->flags |= 0x20;
         s->pc += 4;
         break;
     }
     case 9:
-        g_Camera->moveFrames = s->pc[1];
-        g_Camera->flags |= 0x20;
+        ((GameCameraView *)g_Camera)->moveFrames = s->pc[1];
+        ((GameCameraView *)g_Camera)->flags |= 0x20;
         s->pc += 2;
         break;
     case 10: {
@@ -175,32 +174,32 @@ int *ScriptOp_Params(Script *s)
             v = 1;
         else
             v = 2;
-        g_Camera->moveEase = v;
-        g_Camera->flags |= 0x20;
+        ((GameCameraView *)g_Camera)->moveEase = v;
+        ((GameCameraView *)g_Camera)->flags |= 0x20;
         s->pc += 2;
         break;
     }
     case 11:
-        if (!GameCamera_IsMoveDone(g_Camera))
+        if (!GameCamera_IsMoveDone(((GameCameraView *)g_Camera)))
             return 0;
         s->pc += 1;
         break;
     case 12:
-        GameCamera_ClearMove(g_Camera);
+        GameCamera_ClearMove(((GameCameraView *)g_Camera));
         s->pc += 1;
         break;
     case 13: {
         int *a;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        GameCamera_SetMode(g_Camera, *a, 0);
+        GameCamera_SetMode(((GameCameraView *)g_Camera), *a, 0);
         break;
     }
     case 14: {
         int *a;
         int *b;
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        g_Camera->actorKind = *b;
-        g_Camera->flags |= 0x20;
+        ((GameCameraView *)g_Camera)->actorKind = *b;
+        ((GameCameraView *)g_Camera)->flags |= 0x20;
         break;
     }
     case 15: {
@@ -208,26 +207,26 @@ int *ScriptOp_Params(Script *s)
         v.x = ((float *)s->pc)[1];
         v.y = ((float *)s->pc)[2];
         v.z = ((float *)s->pc)[3];
-        (*(Vec3WA *)&g_Camera->eyeOffset) = v;
-        g_Camera->flags |= 0x20;
+        (*(Vec3WA *)&((GameCameraView *)g_Camera)->eyeOffset) = v;
+        ((GameCameraView *)g_Camera)->flags |= 0x20;
         s->pc += 4;
         break;
     }
     case 16:
-        GameCamera_SetMode(g_Camera, g_Camera->prevMode, 0);
+        GameCamera_SetMode(((GameCameraView *)g_Camera), ((GameCameraView *)g_Camera)->prevMode, 0);
         s->pc += 1;
         break;
     case 17: {
         int *a;
         int r;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        r = GameCamera_TestModel(g_Camera, *a);
+        r = GameCamera_TestModel(((GameCameraView *)g_Camera), *a);
         s->res = r;
         s->res2 = r;
         break;
     }
     case 18:
-        GameCamera_FaceTarget(g_Camera);
+        GameCamera_FaceTarget(((GameCameraView *)g_Camera));
         s->pc += 1;
         break;
     case 19: {
@@ -235,7 +234,7 @@ int *ScriptOp_Params(Script *s)
         v.x = ((float *)s->pc)[1];
         v.y = ((float *)s->pc)[2];
         v.z = ((float *)s->pc)[3];
-        g_Camera->pathEyeBase = v;
+        ((GameCameraView *)g_Camera)->pathEyeBase = v;
         s->pc += 4;
         break;
     }
@@ -244,50 +243,50 @@ int *ScriptOp_Params(Script *s)
         v.x = ((float *)s->pc)[1];
         v.y = ((float *)s->pc)[2];
         v.z = ((float *)s->pc)[3];
-        g_Camera->pathTargetOffset = v;
+        ((GameCameraView *)g_Camera)->pathTargetOffset = v;
         s->pc += 4;
         break;
     }
     case 21: {
         float x = ((float *)s->pc)[1];
         float y = ((float *)s->pc)[2];
-        g_Camera->yawMin = x;
-        g_Camera->yawMax = y;
+        ((GameCameraView *)g_Camera)->yawMin = x;
+        ((GameCameraView *)g_Camera)->yawMax = y;
     }
-        g_Camera->flags |= 0x20;
+        ((GameCameraView *)g_Camera)->flags |= 0x20;
         s->pc += 3;
         break;
     case 22:
-        GameCamera_StartShake(g_Camera, s->pc[1], s->pc[2], ((float *)s->pc)[3], ((float *)s->pc)[4]);
+        GameCamera_StartShake(((GameCameraView *)g_Camera), s->pc[1], s->pc[2], ((float *)s->pc)[3], ((float *)s->pc)[4]);
         s->pc += 5;
         break;
     case 23:
-        if (GameCamera_IsShaking(g_Camera))
+        if (GameCamera_IsShaking(((GameCameraView *)g_Camera)))
             return 0;
         s->pc += 1;
         break;
     case 24:
-        t.x = g_Camera->eye.x;
-        t.y = g_Camera->eye.y;
-        t.z = g_Camera->eye.z;
-        (*(Vec3WA *)&g_Camera->moveFromEye) = t;
-        g_Camera->flags |= 0x20;
-        t.x = g_Camera->target.x;
-        t.y = g_Camera->target.y;
-        t.z = g_Camera->target.z;
-        (*(Vec3WA *)&g_Camera->moveFromTarget) = t;
-        g_Camera->flags |= 0x20;
+        t.x = ((GameCameraView *)g_Camera)->eye.x;
+        t.y = ((GameCameraView *)g_Camera)->eye.y;
+        t.z = ((GameCameraView *)g_Camera)->eye.z;
+        (*(Vec3WA *)&((GameCameraView *)g_Camera)->moveFromEye) = t;
+        ((GameCameraView *)g_Camera)->flags |= 0x20;
+        t.x = ((GameCameraView *)g_Camera)->target.x;
+        t.y = ((GameCameraView *)g_Camera)->target.y;
+        t.z = ((GameCameraView *)g_Camera)->target.z;
+        (*(Vec3WA *)&((GameCameraView *)g_Camera)->moveFromTarget) = t;
+        ((GameCameraView *)g_Camera)->flags |= 0x20;
         s->pc += 1;
         break;
     case 25: {
         int *a;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        g_Camera->pathId = *a;
+        ((GameCameraView *)g_Camera)->pathId = *a;
         break;
     }
     case 26:
         GameCamera_StartOrbit(
-            g_Camera, s->pc[1], ((float *)s->pc)[2], s->pc[3], ((float *)s->pc)[4], s->pc[5], ((float *)s->pc)[6]);
+            ((GameCameraView *)g_Camera), s->pc[1], ((float *)s->pc)[2], s->pc[3], ((float *)s->pc)[4], s->pc[5], ((float *)s->pc)[6]);
         s->pc += 7;
         break;
     case 27: {
@@ -311,29 +310,29 @@ int *ScriptOp_Params(Script *s)
             r3 = c / (float)n3;
         else
             r3 = 0.0f;
-        GameCamera_StartOrbit(g_Camera, n1, r1, n2, r2, n3, r3);
+        GameCamera_StartOrbit(((GameCameraView *)g_Camera), n1, r1, n2, r2, n3, r3);
         s->pc += 7;
         break;
     }
     case 28:
-        if (GameCamera_IsOrbiting(g_Camera))
+        if (GameCamera_IsOrbiting(((GameCameraView *)g_Camera)))
             return 0;
         s->pc += 1;
         break;
     case 29:
-        GameCamera_SetRoll(g_Camera, ((float *)s->pc)[1]);
-        g_Camera->flags |= 0x20;
+        GameCamera_SetRoll(((GameCameraView *)g_Camera), ((float *)s->pc)[1]);
+        ((GameCameraView *)g_Camera)->flags |= 0x20;
         s->pc += 2;
         break;
     case 30: {
         float a = ((float *)s->pc)[1];
-        GameCamera_StartRollStep(g_Camera, s->pc[2], a);
+        GameCamera_StartRollStep(((GameCameraView *)g_Camera), s->pc[2], a);
     }
         s->pc += 3;
         break;
     case 31: {
         float a = ((float *)s->pc)[1];
-        GameCamera_StartFovStep(g_Camera, s->pc[2], a);
+        GameCamera_StartFovStep(((GameCameraView *)g_Camera), s->pc[2], a);
     }
         s->pc += 3;
         break;
@@ -343,16 +342,16 @@ int *ScriptOp_Params(Script *s)
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         v = *a;
         if (v == 13 || v == 1) {
-            g_Camera->flags |= 0x10;
-            g_Camera->approachFrames = 5;
+            ((GameCameraView *)g_Camera)->flags |= 0x10;
+            ((GameCameraView *)g_Camera)->approachFrames = 5;
         }
-        g_Camera->prevMode = g_Camera->mode;
-        g_Camera->mode = v;
-        GameCamera_HaltShake(g_Camera);
+        ((GameCameraView *)g_Camera)->prevMode = ((GameCameraView *)g_Camera)->mode;
+        ((GameCameraView *)g_Camera)->mode = v;
+        GameCamera_HaltShake(((GameCameraView *)g_Camera));
         break;
     }
     case 33:
-        g_Camera->Set560(s->pc[1] != 0);
+        ((GameCameraView *)g_Camera)->Set560(s->pc[1] != 0);
         s->pc += 1;
         break;
     case 34: {
@@ -364,11 +363,11 @@ int *ScriptOp_Params(Script *s)
     case 35: {
         int *a;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        g_Camera->flags |= *a;
+        ((GameCameraView *)g_Camera)->flags |= *a;
         break;
     }
     case 36:
-        GameCamera_StartShakeEx(g_Camera, 4, s->pc[1], ((float *)s->pc)[2], ((float *)s->pc)[3], ((float *)s->pc)[4],
+        GameCamera_StartShakeEx(((GameCameraView *)g_Camera), 4, s->pc[1], ((float *)s->pc)[2], ((float *)s->pc)[3], ((float *)s->pc)[4],
             ((float *)s->pc)[5], ((float *)s->pc)[6], ((float *)s->pc)[7]);
         s->pc += 8;
         break;
@@ -387,8 +386,8 @@ int *ScriptOp_Params(Script *s)
             v.x = m.x + sinf(ang) * ((float *)s->pc)[0];
             v.y = m.y + ((float *)s->pc)[1];
             v.z = m.z + cosf(ang) * ((float *)s->pc)[0];
-            g_Camera->eye = v;
-            g_Camera->flags |= 0x20;
+            ((GameCameraView *)g_Camera)->eye = v;
+            ((GameCameraView *)g_Camera)->flags |= 0x20;
         }
         s->pc += 2;
         break;
@@ -408,8 +407,8 @@ int *ScriptOp_Params(Script *s)
             v.x = m.x + sinf(ang) * ((float *)s->pc)[0];
             v.y = m.y + ((float *)s->pc)[1];
             v.z = m.z + cosf(ang) * ((float *)s->pc)[0];
-            g_Camera->target = v;
-            g_Camera->flags |= 0x20;
+            ((GameCameraView *)g_Camera)->target = v;
+            ((GameCameraView *)g_Camera)->flags |= 0x20;
         }
         s->pc += 2;
         break;
@@ -419,14 +418,14 @@ int *ScriptOp_Params(Script *s)
         v.x = ((float *)s->pc)[1] * 0.017453292f;
         v.y = ((float *)s->pc)[2] * 0.017453292f;
         v.z = ((float *)s->pc)[3] * 0.017453292f;
-        g_Camera->angles = v;
+        ((GameCameraView *)g_Camera)->angles = v;
         s->pc += 4;
         break;
     }
     case 40: {
         int *a;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        g_Camera->smoothFrame = *a;
+        ((GameCameraView *)g_Camera)->smoothFrame = *a;
         break;
     }
     case 41: {
@@ -441,8 +440,8 @@ int *ScriptOp_Params(Script *s)
             v.x = o->position.x + sinf(ang) * ((float *)s->pc)[0];
             v.y = o->position.y + ((float *)s->pc)[1];
             v.z = o->position.z + cosf(ang) * ((float *)s->pc)[0];
-            (*(Vec3WA *)&g_Camera->moveToEye) = v;
-            g_Camera->flags |= 0x20;
+            (*(Vec3WA *)&((GameCameraView *)g_Camera)->moveToEye) = v;
+            ((GameCameraView *)g_Camera)->flags |= 0x20;
         }
         p = s->pc;
         {
@@ -463,8 +462,8 @@ int *ScriptOp_Params(Script *s)
             v.x = o->position.x + sinf(ang) * ((float *)s->pc)[0];
             v.y = o->position.y + ((float *)s->pc)[1];
             v.z = o->position.z + cosf(ang) * ((float *)s->pc)[0];
-            (*(Vec3WA *)&g_Camera->moveToTarget) = v;
-            g_Camera->flags |= 0x20;
+            (*(Vec3WA *)&((GameCameraView *)g_Camera)->moveToTarget) = v;
+            ((GameCameraView *)g_Camera)->flags |= 0x20;
         }
         p = s->pc;
         {
@@ -474,32 +473,32 @@ int *ScriptOp_Params(Script *s)
         break;
     }
     case 43:
-        if (g_Camera)
-            GameCamera_HaltShake(g_Camera);
+        if (((GameCameraView *)g_Camera))
+            GameCamera_HaltShake(((GameCameraView *)g_Camera));
         s->pc += 1;
         break;
     case 44: {
         float a = ((float *)s->pc)[1];
-        if (g_Camera)
-            GameCamera_SetNear(g_Camera, a);
+        if (((GameCameraView *)g_Camera))
+            GameCamera_SetNear(((GameCameraView *)g_Camera), a);
     }
         s->pc += 2;
         break;
     case 45: {
         float a = ((float *)s->pc)[1];
-        if (g_Camera)
-            GameCamera_SetFar(g_Camera, a);
+        if (((GameCameraView *)g_Camera))
+            GameCamera_SetFar(((GameCameraView *)g_Camera), a);
     }
         s->pc += 2;
         break;
     case 46:
-        if (g_Camera)
-            GameCamera_SetNear(g_Camera, 0.4f);
+        if (((GameCameraView *)g_Camera))
+            GameCamera_SetNear(((GameCameraView *)g_Camera), 0.4f);
         s->pc += 1;
         break;
     case 47:
-        if (g_Camera)
-            GameCamera_SetFar(g_Camera, 10000.0f);
+        if (((GameCameraView *)g_Camera))
+            GameCamera_SetFar(((GameCameraView *)g_Camera), 10000.0f);
         s->pc += 1;
         break;
     case 48: {
@@ -512,8 +511,8 @@ int *ScriptOp_Params(Script *s)
             v.x = ((float *)Actor_BackupPos(act))[0] + x;
             v.y = ((float *)Actor_BackupPos(act))[1] + y;
             v.z = ((float *)Actor_BackupPos(act))[2] + z;
-            GameCamera_SetMode(g_Camera, 5, 0);
-            g_Camera->eye = v;
+            GameCamera_SetMode(((GameCameraView *)g_Camera), 5, 0);
+            ((GameCameraView *)g_Camera)->eye = v;
         }
         {
             int *p = s->pc;
@@ -534,7 +533,7 @@ int *ScriptOp_Params(Script *s)
             v.x = ((float *)Actor_BackupPos(act))[0] + x;
             v.y = ((float *)Actor_BackupPos(act))[1] + y;
             v.z = ((float *)Actor_BackupPos(act))[2] + z;
-            g_Camera->target = v;
+            ((GameCameraView *)g_Camera)->target = v;
         }
         {
             int *p = s->pc;
@@ -546,22 +545,22 @@ int *ScriptOp_Params(Script *s)
         break;
     }
     case 50:
-        GameCamera_SetFovNow(g_Camera, ((float *)s->pc)[1] * 0.017453292f);
+        GameCamera_SetFovNow(((GameCameraView *)g_Camera), ((float *)s->pc)[1] * 0.017453292f);
         s->pc += 2;
         break;
     case 51:
-        GameCamera_SetRollNow(g_Camera, ((float *)s->pc)[1]);
+        GameCamera_SetRollNow(((GameCameraView *)g_Camera), ((float *)s->pc)[1]);
         s->pc += 2;
         break;
     case 52: {
         Flags *fl;
-        GameCamera_ApplyToCamera(g_Camera);
-        GameCamera_BuildView(g_Camera);
-        GameCamera_BuildProjection(g_Camera);
-        GameCamera_ApplyView(g_Camera);
-        GameCamera_ApplyProjection(g_Camera);
-        g_Camera->flags |= 0x20;
-        fl = ((Flags *)&g_Camera->camera);
+        GameCamera_ApplyToCamera(((GameCameraView *)g_Camera));
+        GameCamera_BuildView(((GameCameraView *)g_Camera));
+        GameCamera_BuildProjection(((GameCameraView *)g_Camera));
+        GameCamera_ApplyView(((GameCameraView *)g_Camera));
+        GameCamera_ApplyProjection(((GameCameraView *)g_Camera));
+        ((GameCameraView *)g_Camera)->flags |= 0x20;
+        fl = ((Flags *)&((GameCameraView *)g_Camera)->camera);
         if (fl) {
             fl->Set(1);
             fl->Set(2);
@@ -570,7 +569,7 @@ int *ScriptOp_Params(Script *s)
         break;
     }
     case 53:
-        g_Camera->flags |= 0x80;
+        ((GameCameraView *)g_Camera)->flags |= 0x80;
         s->pc += 1;
         break;
     }

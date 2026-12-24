@@ -6,9 +6,9 @@
 #include "game/game_camera_funcs.h"
 #include "game/proc_funcs.h"
 #include "game/camera_globals.h"
+#include "game/actor_flag_groups.h"
 
 extern "C" {
-extern Actor g_ActorMgr[4];
 
 void Proc_UpdatePositions(void)
 {

@@ -4,6 +4,8 @@
 #include "game/chara_pack_funcs.h"
 #include "game/event_funcs.h"
 #include "game/var_funcs.h"
+#include "game/chara_ids.h"
+#include "game/story_vars.h"
 
 extern "C" {
 void CharaPackEntry_Setup(CharaPackInfo *request, int arg74, int arg78, int character, int kind, int arg80, int arg84,
@@ -30,35 +32,35 @@ void CharaPackEntry_Setup(CharaPackInfo *request, int arg74, int arg78, int char
     request->altData = argB0;
     request->async = argB1;
     switch (character) {
-    case 152:
-        request->costume = Var_Get(13);
+    case CHARA_SAKURA:
+        request->costume = Var_Get(VAR_SAKURA_COSTUME);
         break;
-    case 0:
-    case 1:
-        g_Save.playerOutfit = Var_Get(18);
+    case CHARA_MAN:
+    case CHARA_WOMAN:
+        g_Save.playerOutfit = Var_Get(VAR_PLAYER_OUTFIT);
         request->costume = g_Save.playerOutfit;
         break;
-    case 17:
-    case 18:
-    case 19:
-    case 20:
-        g_Save.servantCostume = Var_Get(19);
-        if (request->secondaryId == 20)
+    case CHARA_SABER:
+    case CHARA_ARCHER:
+    case CHARA_CASTER:
+    case CHARA_GILGAMESH:
+        g_Save.servantCostume = Var_Get(VAR_SERVANT_COSTUME);
+        if (request->secondaryId == CHARA_GILGAMESH)
             g_Save.servantCostume = g_Save.servantCostume == 1 ? 0 : g_Save.servantCostume;
         g_Save.chosenServantCostume = g_Save.servantCostume;
         request->costume = g_Save.servantCostume;
         break;
-    case 2:
-        request->costume = Var_Get(14);
+    case CHARA_RIN:
+        request->costume = Var_Get(VAR_RIN_COSTUME);
         break;
-    case 3:
-        request->costume = Var_Get(15);
+    case CHARA_RANI:
+        request->costume = Var_Get(VAR_RANI_COSTUME);
         break;
-    case 4:
-        request->costume = Var_Get(16);
+    case CHARA_SHINJI:
+        request->costume = Var_Get(VAR_SHINJI_COSTUME);
         break;
-    case 11:
-        request->costume = Var_Get(17);
+    case CHARA_LEO:
+        request->costume = Var_Get(VAR_LEO_COSTUME);
         break;
     default:
         request->costume = -1;

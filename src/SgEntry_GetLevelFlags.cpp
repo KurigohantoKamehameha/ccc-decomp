@@ -1,5 +1,6 @@
 #include "game/save.h"
 #include "game/sg_entry_funcs.h"
+#include "game/chara_ids.h"
 
 extern "C" {
 extern const int g_SgLevelFlags0[3], g_SgLevelFlags1[3], g_SgLevelFlags2[3], g_SgLevelFlags3[3], g_SgLevelFlags4[3],
@@ -24,13 +25,13 @@ const int *SgEntry_GetLevelFlags(int id)
         return g_SgLevelFlags5;
     case 6:
         switch (g_Save.chosenServantId) {
-        case 17:
+        case CHARA_SABER:
             return g_SgLevelFlags8;
-        case 18:
+        case CHARA_ARCHER:
             return g_SgLevelFlags9;
-        case 19:
+        case CHARA_CASTER:
             return g_SgLevelFlags10;
-        case 20:
+        case CHARA_GILGAMESH:
             return g_SgLevelFlags11;
         }
         break;

@@ -34,11 +34,6 @@ inline float Len3(const Pos3W &d)
     return Vfpu_Sqrtf(r);
 }
 
-inline float Dot(const Pos3W &a, const Pos3W &b)
-{
-    return a.x * b.x + a.y * b.y + a.z * b.z;
-}
-
 inline float Len4(const Pos3W &d)
 {
     return Vfpu_Sqrtf(Dot(d, d));

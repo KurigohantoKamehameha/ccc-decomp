@@ -1,5 +1,6 @@
 #include "game/chara_pack_entry_funcs.h"
 #include "game/chara_pack_funcs.h"
+#include "game/chara_pack_entry.h"
 
 extern "C" {
 struct E {
@@ -7,12 +8,10 @@ struct E {
     char p[0xBC];
 };
 
-extern E *g_CharaPackEntries;
-
 void CharaPack_Spawn(int a, int b, int character, int kind, int f, int g, unsigned char h, int i, int j, int k, int variant, int m, int spawn, unsigned char o, unsigned char p, unsigned char immediate, unsigned char skipPack, unsigned char s, unsigned char t)
 {
     for (int x = 0; x < 50; x++) {
-        E *e = &g_CharaPackEntries[x];
+        E *e = (E *)&g_CharaPackEntries[x];
         if (e->used == 0) {
             CharaPackEntry_Setup(
                 (CharaPackInfo *)e, a, b, character, kind, f, g, h, i, j, k, variant, m, spawn, o, p, immediate, skipPack, s, t);

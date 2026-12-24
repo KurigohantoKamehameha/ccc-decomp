@@ -8,6 +8,7 @@
 #include "game/gfx_cmd_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/layout_globals.h"
 
 struct Frame {
     int id;
@@ -31,8 +32,6 @@ struct ImgB {
 };
 
 extern "C" {
-extern Cam *g_LayoutCamera;
-extern Mat44A g_LayoutCameraMatrix;
 int Layout_DrawPartB(MobLayout *, MobPart *, int, int, float, float);
 int Layout_DrawPartA(MobLayout *, MobPart *, int, int, float, float);
 int Layout_DrawPart(MobLayout *, MobPart *, int, int, float, float);
@@ -47,8 +46,8 @@ void Gfx_SetRecolorMode1(void);
 inline Vec2WA ToCam(float x, float y)
 {
     Vec2WA r;
-    r.x = x - g_LayoutCamera->x;
-    r.y = y - g_LayoutCamera->y;
+    r.x = x - ((Cam *)g_LayoutCamera)->x;
+    r.y = y - ((Cam *)g_LayoutCamera)->y;
     return r;
 }
 
@@ -58,7 +57,7 @@ inline Vec2WA ToCam(float x, float y)
         d = ToCam(M.m[3][0], M.m[3][1]);                                                                               \
         M.m[3][0] = d.x;                                                                                               \
         M.m[3][1] = d.y;                                                                                               \
-        if (g_LayoutCamera->scale != 1.0f)                                                                             \
+        if (((Cam *)g_LayoutCamera)->scale != 1.0f)                                                                             \
             Vfpu_Mat4Mul(&M, &g_LayoutCameraMatrix, &M);                                                               \
         E->baseX = M.m[3][0];                                                                                          \
         E->baseY = M.m[3][1];                                                                                          \

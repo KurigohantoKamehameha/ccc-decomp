@@ -10,6 +10,7 @@ extern "C" {
 #endif
 extern InfoMatPop *g_InfoMatPop;
 extern AssetBuffer g_InfoMatPopText;
+extern char InfoMatPop_vtable[];
 #ifdef __cplusplus
 }
 #endif

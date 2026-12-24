@@ -7,6 +7,7 @@ typedef struct FieldScene FieldScene;
 extern "C" {
 #endif
 extern FieldScene *g_FieldScene;
+extern char FieldScene_vtable[];
 #ifdef __cplusplus
 }
 #endif

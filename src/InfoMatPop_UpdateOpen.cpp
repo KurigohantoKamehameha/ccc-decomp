@@ -11,6 +11,7 @@
 #include "game/layout_funcs.h"
 #include "game/info_matrix_funcs.h"
 #include "game/info_mat_pop_globals.h"
+#include "game/se_ids.h"
 
 struct State {
     char p[0x10];
@@ -136,7 +137,7 @@ void InfoMatPop_UpdateOpen(InfoMatPop *pop)
             if (pop->delay <= 0) {
                 Layout_PlayMotion(&pop->layout, 2, 1, 0);
                 InfoMatPop_SetPhase((ScreenState *)((State *)&pop->state), 5);
-                Se_Play(3);
+                Se_Play(SE_CONFIRM);
             }
         }
         break;

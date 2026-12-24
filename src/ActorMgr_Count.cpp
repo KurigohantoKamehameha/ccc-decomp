@@ -1,8 +1,8 @@
 #include "game/actor_funcs.h"
 #include "game/d_list_funcs.h"
+#include "game/actor_flag_groups.h"
 
 extern "C" {
-extern Actor g_ActorMgr[4];
 
 int ActorMgr_Count(int idx)
 {

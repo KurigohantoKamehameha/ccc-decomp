@@ -6,14 +6,10 @@
 #include "game/svt_select_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/svt_select_globals.h"
 
 extern "C" {
-typedef struct AssetBuffer {
-    void *data;
-    unsigned int size;
-} AssetBuffer;
 
-extern AssetBuffer g_SvtSelectText;
 extern const ScreenStateFunc SvtSelect_UpdateOpen_method;
 extern const ScreenStateFunc SvtSelect_Unload_method;
 extern char s_interface_svtselect_msg_bin[1];

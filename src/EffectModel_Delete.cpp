@@ -8,7 +8,7 @@
 #include "game/model_funcs.h"
 #include "game/motion_funcs.h"
 #include "game/uv_anim_data_funcs.h"
-extern "C" char FileBuffer_vtable[1];
+#include "game/file_buffer_globals.h"
 
 extern "C" {
 void EffectModel_Delete(EffectModel *effectModel)

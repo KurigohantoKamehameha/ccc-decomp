@@ -10,6 +10,7 @@ extern "C" {
 #endif
 extern ItemMenu *g_ItemMenu;
 extern AssetBuffer g_ItemMenuText;
+extern char ItemMenu_vtable[];
 #ifdef __cplusplus
 }
 #endif

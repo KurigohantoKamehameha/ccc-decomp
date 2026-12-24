@@ -31,7 +31,6 @@ typedef struct Door {
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern GameState g_GameState;
 extern char D_08A20174[1], D_08A20180[1];
 
 int BgField_CheckWalkable(BgField *self, Vec3 *pos, float radius)

@@ -7,6 +7,7 @@
 #include "game/battle_funcs.h"
 #include "game/chara_funcs.h"
 #include "game/hud_globals.h"
+#include "game/chara_ids.h"
 
 union Tint {
     unsigned int v;
@@ -282,7 +283,7 @@ void BattleHud_DrawUnitPanel(void *sArg, int side)
     }
     BattleHud_DrawStatusIcons((BattleHud *)s, side);
     int fade = s->Fade(alpha);
-    if (u && (v->kind == 18 || v->kind == 33)) {
+    if (u && (v->kind == CHARA_ARCHER || v->kind == CHARA_ARCHER_3)) {
         int n = v->chargeLevel;
         if (n > 0) {
             int px = Px(side);
@@ -298,9 +299,9 @@ void BattleHud_DrawUnitPanel(void *sArg, int side)
                 Ic(px, 2, Rgb(al, 0xFFFFFF), 0x1F4008B, z);
         }
     }
-    if (u && v->kind == 17 && v->foe && ((BattleUnitView *)v->foe)->Any(0x19))
+    if (u && v->kind == CHARA_SABER && v->foe && ((BattleUnitView *)v->foe)->Any(0x19))
         Icon(side, fade, 0x1F400A6, z);
-    if (u && (v->kind == 19 || v->kind == 45) && v->Any(0x1B))
+    if (u && (v->kind == CHARA_CASTER || v->kind == CHARA_CASTER_3) && v->Any(0x1B))
         Icon(side, fade, 0x1F400A9, z);
     if (u && v->foe && ((BattleUnitView *)v->foe)->Is(4) && v->foe->ailmentStacks >= 2)
         Icon(side, fade, 0x1F400AA, z);

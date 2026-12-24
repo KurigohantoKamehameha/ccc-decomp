@@ -3,6 +3,7 @@
 #include "game/gallery_funcs.h"
 #include "game/menu_input_funcs.h"
 #include "game/se_funcs.h"
+#include "game/se_ids.h"
 
 struct Info {
     int a, b, c, d, e, f, g;
@@ -35,18 +36,18 @@ void Gallery_UpdateSelect(Gallery *gallery)
     } else if (MenuInput_IsCirclePressed(-1)) {
         int e = cur->e, idx = cur->Index();
         if (Gallery_GetEntryPath((int)gallery, e, idx)) {
-            Se_Play(3);
+            Se_Play(SE_CONFIRM);
             Gallery_SetState((ScreenState *)gallery->state, Gallery_UpdateView_method, false);
         } else {
             int id = Gallery_GetEntryMovie((int)gallery, e, idx);
             if (id >= 0) {
-                Se_Play(3);
+                Se_Play(SE_CONFIRM);
                 Info t = gallery->info;
                 t.g = id;
                 Gallery_SetParam((ScreenState *)gallery->state, (const GalleryScreenParams *)&t);
                 Gallery_SetState((ScreenState *)gallery->state, Gallery_UpdateMovie_method, false);
             } else
-                Se_Play(7);
+                Se_Play(SE_REFUSED);
         }
     } else {
         bool ch = false;

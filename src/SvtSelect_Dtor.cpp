@@ -9,9 +9,9 @@
 #include "game/svt_select_funcs.h"
 #include "game/svt_select_state_funcs.h"
 #include "game/task_funcs.h"
+#include "game/svt_select_globals.h"
 
 extern "C" {
-extern int SvtSelect_vtable;
 
 void SvtSelect_Dtor(SvtSelect *select, unsigned int flags)
 {

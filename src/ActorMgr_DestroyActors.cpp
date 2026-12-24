@@ -1,7 +1,7 @@
 #include "game/actor_funcs.h"
+#include "game/actor_flag_groups.h"
 
 extern "C" {
-extern Actor g_ActorMgr[4];
 void __vec_delete(void *array, int count, int size, void (*destroy)(Actor *, unsigned int), int, int);
 }
 

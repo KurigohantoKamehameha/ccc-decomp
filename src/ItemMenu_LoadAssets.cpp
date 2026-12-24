@@ -5,14 +5,10 @@
 #include "game/layout_res_funcs.h"
 #include "game/res_table_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/item_menu_globals.h"
 
 extern "C" {
-typedef struct AssetBuffer {
-    void *data;
-    unsigned int size;
-} AssetBuffer;
 
-extern AssetBuffer g_ItemMenuText;
 extern const ScreenStateFunc ItemMenu_UpdateOpen_method;
 extern const ScreenStateFunc ItemMenu_Unload_method;
 extern char s_interface_item_msg_bin[1];

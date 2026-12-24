@@ -9,15 +9,12 @@
 #include "game/popup_dialog_funcs.h"
 #include "game/scroll_bar_funcs.h"
 #include "game/task_funcs.h"
+#include "game/name_entry_globals.h"
 
 struct Scr {
     char p[0x44];
     void *vtable;
 };
-
-extern "C" {
-extern char NameEntry_vtable[1];
-}
 
 struct H {
     int flags;

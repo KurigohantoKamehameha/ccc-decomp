@@ -7,6 +7,7 @@
 #include "game/sound_funcs.h"
 #include "game/vfpu_funcs.h"
 #include "game/sound_globals.h"
+#include "game/field_obj_globals.h"
 extern "C" {
 struct Node {
     FieldObj *val;
@@ -22,8 +23,6 @@ typedef struct FieldList
     char pad00[0x230];
     Node list;
 } FieldList;
-
-extern FieldList *g_FieldObjLists[4];
 
 static inline Vec3A &Sub(Vec3A &o, const Vec3A &a, const Vec3A &b)
 {
@@ -61,7 +60,7 @@ void FieldObj_CollidePairs(void)
         return;
     }
     for (int i = 0; i < 4; i++) {
-        for (Node *it1 = g_FieldObjLists[i]->list.begin(); it1 != g_FieldObjLists[i]->list.end(); it1 = it1->next) {
+        for (Node *it1 = ((FieldList * *)g_FieldObjLists)[i]->list.begin(); it1 != ((FieldList * *)g_FieldObjLists)[i]->list.end(); it1 = it1->next) {
             FieldObj *s3 = it1->val;
             if ((s3->flags & 0x410200) || !(s3->flags & 0x100)) {
                 continue;
@@ -70,7 +69,7 @@ void FieldObj_CollidePairs(void)
                 if (i == j) {
                     continue;
                 }
-                for (Node *it2 = g_FieldObjLists[j]->list.begin(); it2 != g_FieldObjLists[j]->list.end();
+                for (Node *it2 = ((FieldList * *)g_FieldObjLists)[j]->list.begin(); it2 != ((FieldList * *)g_FieldObjLists)[j]->list.end();
                     it2 = it2->next) {
                     FieldObj *s1 = it2->val;
                     if ((s1->flags & 0x410200) || !(s1->flags & 0x100)) {

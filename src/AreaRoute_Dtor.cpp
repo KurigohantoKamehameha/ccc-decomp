@@ -11,8 +11,6 @@ struct T {
     char b[4];
 };
 
-extern "C" char AreaRoute_vtable[1];
-
 void AreaRoute_Dtor(void *t, int f)
 {
     if ((T *)t) {

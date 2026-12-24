@@ -1,6 +1,7 @@
 #include "game/save.h"
 #include "game/my_room.h"
 #include "game/my_room_funcs.h"
+#include "game/chara_ids.h"
 static inline int GetCase2(void)
 {
     int r = 0;
@@ -27,16 +28,16 @@ static inline int GetCase3(void)
 {
     int r = 0;
     switch (g_Save.servantId) {
-    case 0x11:
+    case CHARA_SABER:
         r = MyRoom_CountCostumes(0x11);
         break;
-    case 0x12:
+    case CHARA_ARCHER:
         r = MyRoom_CountCostumes(0x12);
         break;
-    case 0x13:
+    case CHARA_CASTER:
         r = MyRoom_CountCostumes(0x13);
         break;
-    case 0x14:
+    case CHARA_GILGAMESH:
         r = MyRoom_CountCostumes(0x14);
         break;
     default:

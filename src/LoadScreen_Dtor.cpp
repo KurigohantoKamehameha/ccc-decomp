@@ -2,7 +2,7 @@
 #include "game/load_screen_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char LoadScreen_vtable[1];
+#include "game/load_screen_globals.h"
 
 void LoadScreen_Dtor(LoadScreen *screen, int f)
 {

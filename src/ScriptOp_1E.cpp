@@ -12,6 +12,7 @@
 #include "game/bg_field_funcs.h"
 #include "game/screen_break_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/vec_ops.h"
 
 struct EffectView : Effect {
     void Set13(bool on) { flags = (flags & ~0x2000) | (on << 13); }
@@ -67,54 +68,6 @@ struct Cam {
 };
 
 extern "C" Cam g_ScriptContext;
-
-inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
-{
-    Vec3Copy r;
-    Vfpu_Vec3Sub(&r, &a, &b);
-    o.x = r.x;
-    o.y = r.y;
-    o.z = r.z;
-}
-
-inline void Normalize(Vec3WA &o, const Vec3WA &v)
-{
-    Vec3Copy r;
-    Vfpu_Vec3Normalize(&r, &v);
-    o.x = r.x;
-    o.y = r.y;
-    o.z = r.z;
-}
-
-inline void Scale3(Vec3WA &o, const Vec3WA &v, float f)
-{
-    Vec3Copy r;
-    Vfpu_Vec3Scale(&r, &v, f);
-    o.x = r.x;
-    o.y = r.y;
-    o.z = r.z;
-}
-
-inline Vec3WA Scaled(const Vec3WA &v, float f)
-{
-    Vec3Copy r;
-    Vfpu_Vec3Scale(&r, &v, f);
-    Vec3WA o;
-    o.x = r.x;
-    o.y = r.y;
-    o.z = r.z;
-    return o;
-}
-
-inline void Add3(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
-{
-    Vec3Copy r;
-    const Vec3WA *pb = &b;
-    Vfpu_Vec3Add(&r, &a, pb);
-    o.x = r.x;
-    o.y = r.y;
-    o.z = r.z;
-}
 
 extern "C" void EffectSystem_ResetEffects(void);
 extern "C" void EffectSystem_SetPaused(unsigned char a);
@@ -551,8 +504,8 @@ int *ScriptOp_1E(Script *s)
                 p = t;
                 {
                     Vec3WA *pos = &C.player->pos;
-                    Scale3(sc, p, F(0));
-                    Add3(t, *pos, sc);
+                    Scale(sc, p, F(0));
+                    Add(t, *pos, sc);
                 }
                 C.pos = t;
                 C.pos.y += F(1);

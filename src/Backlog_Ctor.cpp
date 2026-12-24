@@ -3,9 +3,9 @@
 #include "game/scroll_bar_funcs.h"
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
+#include "game/backlog_globals.h"
 
 extern "C" {
-extern char Backlog_vtable[1];
 
 Backlog *Backlog_Ctor(Backlog *o)
 {

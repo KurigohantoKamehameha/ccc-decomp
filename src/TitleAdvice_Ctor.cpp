@@ -7,7 +7,6 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int TitleAdvice_vtable;
 
 void *TitleAdvice_Ctor(TitleAdvice *advice)
 {

@@ -7,6 +7,7 @@
 #include "game/layout_globals.h"
 #include "game/popup_dialog_globals.h"
 #include "game/text_globals.h"
+#include "game/save.h"
 
 struct Point {
     float x;
@@ -70,7 +71,6 @@ struct PopupDialog {
 };
 
 extern "C" {
-extern int g_GameState;
 extern const TexColorVertex g_DialogDimQuad[4];
 extern const char *g_PopupDialogFont00Part, *g_PopupDialogFont01Part,
     *g_PopupDialogFont02Part, *g_PopupDialogFont03Part, *g_PopupDialogFont04Part, *g_PopupDialogFont05Part,
@@ -119,7 +119,7 @@ inline float Half(const char *t, int line)
 
 extern "C" void PopupDialog_Draw(PopupDialog *popupDialog)
 {
-    if ((popupDialog->mode != 0 || g_GameState == 0) && popupDialog->mode != -1 && popupDialog->state != 0) {
+    if ((popupDialog->mode != 0 || (*(int *)&g_GameState) == 0) && popupDialog->mode != -1 && popupDialog->state != 0) {
         Layout *l = &popupDialog->l10;
         if (popupDialog->mode != 0 && !popupDialog->hideDim) {
             TexColorVertex v[4];

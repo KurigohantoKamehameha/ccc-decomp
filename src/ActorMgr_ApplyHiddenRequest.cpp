@@ -3,9 +3,9 @@
 #include "game/d_list_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/actor_globals.h"
+#include "game/actor_flag_groups.h"
 
 extern "C" {
-extern Actor g_ActorMgr[4];
 
 void ActorMgr_ApplyHiddenRequest(void)
 {

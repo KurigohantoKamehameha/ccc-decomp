@@ -23,6 +23,7 @@
 #include "game/screen_fx_funcs.h"
 #include "game/script_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/save.h"
 extern "C" {
 typedef struct Scene
 {
@@ -52,31 +53,6 @@ typedef struct Scene
     int battleArea;
 } Scene;
 
-typedef struct GameState
-{
-    int pauseMode;
-    unsigned int flags;
-    int nextArea;
-    int f0C;
-    int entryPoint;
-    int fieldId;
-    int startArea;
-    int area;
-    int f20;
-    char pad24[0x10];
-    int screenParams[3];
-} GameState;
-
-typedef struct Save
-{
-    char pad00[0x64];
-    int checkpointArea;
-    char pad68[0xC5E];
-    short servantLevel;
-} Save;
-
-extern GameState g_GameState;
-extern Save g_Save;
 extern char D_08A20388[1];
 extern char D_08A203A0[1];
 extern void *__vec_new(void *, int, int, void *);
@@ -100,9 +76,9 @@ void FieldScene_Load(Scene *s, int id)
     g_GameState.fieldId = id;
     g_Save.checkpointArea = id;
     GameState_Set(0);
-    g_GameState.screenParams[0] = 0;
-    g_GameState.screenParams[1] = 0xA4;
-    g_GameState.screenParams[2] = 1;
+    ((int *)&g_GameState.screenParams)[0] = 0;
+    ((int *)&g_GameState.screenParams)[1] = 0xA4;
+    ((int *)&g_GameState.screenParams)[2] = 1;
     ScreenFilter_Clear();
     PrimFilter_ClearFlags(4);
     g_GameState.flags &= 0x30800;

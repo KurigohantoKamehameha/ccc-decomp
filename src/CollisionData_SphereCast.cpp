@@ -4,6 +4,8 @@
 #include "game/collision_data_funcs.h"
 #include "game/geom_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/collision_data_globals.h"
+#include "game/vec_ops.h"
 struct M4;
 
 struct Group {
@@ -20,32 +22,7 @@ struct Offset {
     int x, z;
 };
 
-extern "C" {
-extern Offset D_08A29840[1];
-}
-
-inline void Copy(Vec3WA &o, const Vec3Copy &r)
-{
-    o.x = r.x;
-    o.y = r.y;
-    o.z = r.z;
-}
-
-inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
-{
-    Vec3Copy r;
-    Vfpu_Vec3Sub(&r, &a, &b);
-    Copy(o, r);
-}
-
-inline void Nrm(Vec3WA &o, const Vec3WA &a)
-{
-    Vec3Copy r;
-    Vfpu_Vec3Normalize(&r, &a);
-    Copy(o, r);
-}
-
-inline void Xform(Vec3WA *v, const M4 *m)
+inline void Transform(Vec3WA *v, const M4 *m)
 {
     Vec4A r, in;
     in.x = v->x;
@@ -77,10 +54,10 @@ CollisionTriangle *CollisionData_SphereCast(CollisionMesh *collisionMesh, Vec3WA
         int cx = (int)(a->x - collisionMesh->originX) / 3;
         int cz = (int)(a->z - collisionMesh->originZ) / 3;
         for (int k = 0; k < 9; k++) {
-            int x = cx + D_08A29840[k].x;
-            int z = cz + D_08A29840[k].z;
+            int x = cx + ((Offset *)&D_08A29840)[k].x;
+            int z = cz + ((Offset *)&D_08A29840)[k].z;
             if (x >= 0 && x <= collisionMesh->width - 1 && z >= 0 && z <= collisionMesh->depth - 1) {
-                Cell *cell = &((Cell *)collisionMesh->cells)[z * collisionMesh->width + cx + D_08A29840[k].x];
+                Cell *cell = &((Cell *)collisionMesh->cells)[z * collisionMesh->width + cx + ((Offset *)&D_08A29840)[k].x];
                 for (j = 0; j < cell->n; j++) {
                     CollisionTriangle *t = &((CollisionTriangle *)collisionMesh->triangles)[cell->tris[j]];
                     Vec3WA n, cr, e, f;
@@ -91,7 +68,7 @@ CollisionTriangle *CollisionData_SphereCast(CollisionMesh *collisionMesh, Vec3WA
                         n = ((Vec3WA *)collisionMesh->normals)[cell->tris[j]];
                         if (xf) {
                             for (int i = 0; i < 3; i++)
-                                Xform(&tri[i], (const M4 *)xf);
+                                Transform(&tri[i], (const M4 *)xf);
                             Sub(e, tri[0], tri[1]);
                             Vec3WA *pe = &e;
                             Sub(f, tri[0], tri[2]);
@@ -99,7 +76,7 @@ CollisionTriangle *CollisionData_SphereCast(CollisionMesh *collisionMesh, Vec3WA
                             Vec3WA *pc = &cr;
                             Vfpu_Vec3Cross(&cr, &e, &f);
                             n = cr;
-                            Nrm(cr, n);
+                            Normalize(cr, n);
                             n = cr;
                         }
                         int r, old;
@@ -137,7 +114,7 @@ CollisionTriangle *CollisionData_SphereCast(CollisionMesh *collisionMesh, Vec3WA
                 n = ((Vec3WA *)collisionMesh->normals)[j];
                 if (xf) {
                     for (int i = 0; i < 3; i++)
-                        Xform(&tri[i], (const M4 *)xf);
+                        Transform(&tri[i], (const M4 *)xf);
                     Sub(e, tri[0], tri[1]);
                     Vec3WA *pe = &e;
                     Sub(f, tri[0], tri[2]);
@@ -145,7 +122,7 @@ CollisionTriangle *CollisionData_SphereCast(CollisionMesh *collisionMesh, Vec3WA
                     Vec3WA *pc = &cr;
                     Vfpu_Vec3Cross(&cr, &e, &f);
                     n = cr;
-                    Nrm(cr, n);
+                    Normalize(cr, n);
                     n = cr;
                 }
                 int r, old;

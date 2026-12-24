@@ -20,6 +20,8 @@
 #include "game/sg_globals.h"
 #include "game/sound_globals.h"
 #include "game/text_globals.h"
+#include "game/se_ids.h"
+#include "game/story_flags.h"
 
 extern "C" {
 enum E4 {
@@ -125,7 +127,7 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
 {
     Q q = sg->q;
     G g = SgEntry_Get(Sg_GetSelectedEntry(sg));
-    if (Flag_Get(0x71) && SgEntry_IsUnlockedByFlag71(Current(sg))) {
+    if (Flag_Get(FLAG_GAME_CLEARED) && SgEntry_IsUnlockedByFlag71(Current(sg))) {
         g.f.d = 1;
         g.b = 3;
         g.f.e = 1;
@@ -158,7 +160,7 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
             Layout_PlayMotion(&sg->profileLayout, 1, 1, 0);
             Sg_SetPhase((ScreenState *)sg->seq, 1);
         } else if (MenuInput_IsCirclePressed(-1)) {
-            Se_Play(3);
+            Se_Play(SE_CONFIRM);
             switch (q.b) {
             case 0:
                 Sg_SetPhase((ScreenState *)sg->seq, 3);
@@ -309,7 +311,7 @@ void Sg_UpdateProfile(Sg *sg, int arg1)
             if (Sg_GetEntryText((int)sg, n, 0))
                 Sg_PlayVoice(sg, n);
             else
-                Se_Play(7);
+                Se_Play(SE_REFUSED);
         } else {
             MenuInput_SelectUpDownWrap((Selection *)&q.c, 10, 0);
         }

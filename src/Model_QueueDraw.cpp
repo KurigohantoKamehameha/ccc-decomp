@@ -5,24 +5,23 @@
 #include "game/psp_funcs.h"
 #include "game/render_queue_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/render_queue_globals.h"
 
 extern "C" {
 struct CmdBuf {
     unsigned int *cur;
 };
 
-extern struct CmdBuf *g_RenderQueue;
-
 void Model_QueueDraw(Model *a0)
 {
     int i;
     unsigned int *p;
     RenderQueue_Select(1);
-    p = g_RenderQueue->cur;
+    p = ((CmdBuf *)g_RenderQueue)->cur;
     *p = 0x12;
     sceVfpuMemcpy(p + 4, (const unsigned int *)a0->matrix.m, 0x40);
-    g_RenderQueue->cur += 0x14;
-    *g_RenderQueue->cur = 0;
+    ((CmdBuf *)g_RenderQueue)->cur += 0x14;
+    *((CmdBuf *)g_RenderQueue)->cur = 0;
     sceGuSetMatrix(2, a0->matrix.m);
     sceGuCallMode(0);
     for (i = 0; i < ((ModelData *)a0->data)->meshCount; i++) {
@@ -39,17 +38,17 @@ void Model_QueueDraw(Model *a0)
         }
         dl = ((void *)((ModelPartCmds *)a0->parts)[i].commands);
         if (flag) {
-            unsigned int *q = g_RenderQueue->cur;
+            unsigned int *q = ((CmdBuf *)g_RenderQueue)->cur;
             q[0] = 0x1E;
             q[1] = (unsigned int)dl;
-            g_RenderQueue->cur += 2;
-            *g_RenderQueue->cur = 0;
+            ((CmdBuf *)g_RenderQueue)->cur += 2;
+            *((CmdBuf *)g_RenderQueue)->cur = 0;
         } else {
             sceGuCallList(dl);
         }
     }
-    *g_RenderQueue->cur = 0x13;
-    g_RenderQueue->cur += 1;
-    *g_RenderQueue->cur = 0;
+    *((CmdBuf *)g_RenderQueue)->cur = 0x13;
+    ((CmdBuf *)g_RenderQueue)->cur += 1;
+    *((CmdBuf *)g_RenderQueue)->cur = 0;
 }
 }

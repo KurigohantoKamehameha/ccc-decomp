@@ -6,10 +6,9 @@
 #include "game/field_funcs.h"
 #include "game/field_obj_funcs.h"
 #include "game/script_funcs.h"
+#include "game/field_obj_globals.h"
 
 extern "C" {
-extern Script g_FieldObjScripts[0x20];
-extern char *g_FieldObjLists[4];
 
 void FieldObj_DrawFirst(void)
 {
@@ -28,9 +27,9 @@ void FieldObj_DrawFirst(void)
         }
     }
     for (j = 0; j < 4; j++) {
-        struct FieldObjNode *head = (struct FieldObjNode *)(g_FieldObjLists[j] + 0x230);
+        struct FieldObjNode *head = (struct FieldObjNode *)(((char * *)g_FieldObjLists)[j] + 0x230);
         struct FieldObjNode *n;
-        for (n = head->next; n != (struct FieldObjNode *)(g_FieldObjLists[j] + 0x230); n = n->next) {
+        for (n = head->next; n != (struct FieldObjNode *)(((char * *)g_FieldObjLists)[j] + 0x230); n = n->next) {
             struct FieldObj *o = n->obj;
             if ((o->flags & 0x10000) == 0) {
                 if ((o->drawFlags & 1) == 0 && (o->drawFlags & 4) != 0) {

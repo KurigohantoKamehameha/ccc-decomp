@@ -6,22 +6,21 @@
 #include "game/sg_pack_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/day_result_globals.h"
 
 struct C : Task {
     int mob;
 };
 
-extern "C" C *g_DayResult;
-
 void DayResult_Unload(void)
 {
-    if (g_DayResult) {
+    if (((C *)g_DayResult)) {
         SgPack_Release();
         LayoutRes_Unload(0x36);
         TexBank_Free(0x11B);
         ResTable_Remove(0x17);
-        Mob_Delete((Mob *)g_DayResult->mob);
-        delete g_DayResult;
+        Mob_Delete((Mob *)((C *)g_DayResult)->mob);
+        delete ((C *)g_DayResult);
         g_DayResult = 0;
     }
 }

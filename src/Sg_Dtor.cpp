@@ -11,7 +11,7 @@
 #include "game/sg_screen_funcs.h"
 #include "game/sg_state_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char Sg_vtable[1];
+#include "game/sg_globals.h"
 
 void Sg_Dtor(Sg *sg, int f)
 {

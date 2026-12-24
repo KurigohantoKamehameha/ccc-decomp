@@ -10,12 +10,11 @@
 #include "game/sound_funcs.h"
 #include "game/battle_hud_globals.h"
 #include "game/sound_globals.h"
+#include "game/pad.h"
 extern "C" {
 struct Arg {
     int v[7];
 };
-
-extern int g_Pad;
 
 void BattleHud_StartResult(BattleHud *hud, Arg arg)
 {

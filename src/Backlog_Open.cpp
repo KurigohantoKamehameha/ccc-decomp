@@ -8,6 +8,7 @@
 #include "game/text_funcs.h"
 #include "game/backlog_funcs.h"
 #include "game/sound_globals.h"
+#include "game/save.h"
 extern "C" {
 struct Res {
     char pad00[0x780];
@@ -25,8 +26,6 @@ struct Lo {
     unsigned int f00;
     Lay *lay;
 };
-
-extern int g_GameState;
 
 void ScrollBar_Setup(void *, float, float, float, unsigned int, unsigned int);
 void ScrollBar_SetPriority(void *, int);
@@ -59,7 +58,7 @@ void Backlog_Open(Backlog *s)
         break;
     }
     Field_SetFlag(0x80);
-    g_GameState = 1;
+    (*(int *)&g_GameState) = 1;
     EffectSystem_SetPaused(1);
     s->step = 10;
     s->scrollMax = 0.0f;

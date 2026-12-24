@@ -2,6 +2,7 @@
 #include "game/vec.h"
 #include "game/plane_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/vec_ops_copy.h"
 
 struct Plane {
     float x, y, z, d;
@@ -12,15 +13,6 @@ inline void Sub(Vec3Copy &o, const Vec3Copy &a, const Vec3Copy &b)
     Vec3Copy r;
     Vfpu_Vec3Sub(&r, &a, &b);
     o = r;
-}
-
-inline void Normalize(Vec3W &o, const Vec3W &v)
-{
-    Vec3Copy r;
-    Vfpu_Vec3Normalize(&r, &v);
-    o.x = r.x;
-    o.y = r.y;
-    o.z = r.z;
 }
 
 Plane *Plane_FromPoints(Plane *pl, const Vec3Copy *a, const Vec3Copy *b, const Vec3Copy *c)

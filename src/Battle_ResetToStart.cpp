@@ -1,17 +1,12 @@
 #include "game/battle.h"
 #include "game/battle_funcs.h"
 #include "game/battle_unit_funcs.h"
+#include "game/battle_movement.h"
 
 extern "C" {
 typedef struct Side {
     void *u[2];
 } Side;
-
-typedef struct Tab {
-    int v[4];
-} Tab;
-
-extern Tab g_BattleBasePositions[2];
 
 void Battle_ResetToStart(Battle *battle)
 {

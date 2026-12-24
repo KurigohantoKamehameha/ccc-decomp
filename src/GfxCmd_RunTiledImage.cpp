@@ -48,7 +48,7 @@ struct R2 {
     Vec2WA a, b;
 };
 
-inline void Nrm(Vec2WA &o, const Vec2WA &v)
+inline void Normalize(Vec2WA &o, const Vec2WA &v)
 {
     R2 r;
     Vfpu_Vec2Normalize(&r.a, &v);
@@ -57,7 +57,7 @@ inline void Nrm(Vec2WA &o, const Vec2WA &v)
 
 #define NRM(t)                                                                                                         \
     Vec2WA t;                                                                                                          \
-    Nrm(t, v);                                                                                                         \
+    Normalize(t, v);                                                                                                         \
     v = t;
 
 int GfxCmd_RunTiledImage(Layer *s)

@@ -6,7 +6,7 @@
 #include "game/res_table_funcs.h"
 #include "game/task_funcs.h"
 #include "game/tex_bank_funcs.h"
-extern "C" char Reizyu_vtable[1];
+#include "game/reizyu_globals.h"
 
 void Reizyu_Dtor(Reizyu *reizyu, int f)
 {

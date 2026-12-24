@@ -4,6 +4,7 @@
 #include "game/menu_input_funcs.h"
 #include "game/se_funcs.h"
 #include "game/shop_funcs.h"
+#include "game/se_ids.h"
 
 extern "C" {
 void Shop_UpdateCount(Shop *s, int have, int price, int x, int y)
@@ -36,7 +37,7 @@ void Shop_UpdateCount(Shop *s, int have, int price, int x, int y)
             if (max < n || left < 0) {
                 st.quantity = max;
                 if (!s->limitBuzzed) {
-                    Se_Play(7);
+                    Se_Play(SE_REFUSED);
                     s->limitBuzzed = 1;
                 }
             } else {
@@ -49,7 +50,7 @@ void Shop_UpdateCount(Shop *s, int have, int price, int x, int y)
             if (n <= 0) {
                 st.quantity = 1;
                 if (!s->limitBuzzed) {
-                    Se_Play(7);
+                    Se_Play(SE_REFUSED);
                     s->limitBuzzed = 1;
                 }
             } else {

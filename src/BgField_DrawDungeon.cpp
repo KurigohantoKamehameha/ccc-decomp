@@ -13,6 +13,7 @@
 #include "game/bg_field_funcs.h"
 #include "game/render_queue_funcs.h"
 #include "game/camera_globals.h"
+#include "game/render_queue_globals.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -40,28 +41,27 @@ typedef struct CmdBuf {
     int *cur;
 } CmdBuf;
 
-extern CmdBuf *g_RenderQueue;
 void ScreenFx_DrawWave(void);
 int *ScreenFx_GetBarModePtr(void);
 
 static inline void Call(void (*f)(void), int arg)
 {
-    int *p = g_RenderQueue->cur;
+    int *p = ((CmdBuf *)g_RenderQueue)->cur;
     p[0] = 0x1B;
     p[1] = (int)f;
     p[2] = arg;
-    g_RenderQueue->cur += 3;
-    *g_RenderQueue->cur = 0;
+    ((CmdBuf *)g_RenderQueue)->cur += 3;
+    *((CmdBuf *)g_RenderQueue)->cur = 0;
 }
 
-static inline void Pos(TexColorVertex *v, float x, float y, float z)
+static inline void SetPos(TexColorVertex *v, float x, float y, float z)
 {
     v->x = x;
     v->y = y;
     v->z = z;
 }
 
-static inline void Uv(TexColorVertex *v, float a, float b)
+static inline void SetUv(TexColorVertex *v, float a, float b)
 {
     v->v = b;
     v->u = a;
@@ -70,18 +70,18 @@ static inline void Uv(TexColorVertex *v, float a, float b)
 static inline void Bar(float y0, float y1, int c0, int c1)
 {
     TexColorVertex *v = (TexColorVertex *)sceGuGetMemory(sizeof(TexColorVertex) * 4);
-    Pos(&v[0], 0.0f, y0, 0.0f);
-    Pos(&v[1], 480.0f, y0, 0.0f);
-    Pos(&v[2], 0.0f, y1, 0.0f);
-    Pos(&v[3], 480.0f, y1, 0.0f);
+    SetPos(&v[0], 0.0f, y0, 0.0f);
+    SetPos(&v[1], 480.0f, y0, 0.0f);
+    SetPos(&v[2], 0.0f, y1, 0.0f);
+    SetPos(&v[3], 480.0f, y1, 0.0f);
     v[0].color = c0;
     v[1].color = c0;
     v[2].color = c1;
     v[3].color = c1;
-    Uv(&v[0], 0.0f, 0.0f);
-    Uv(&v[1], 0.0f, 0.0f);
-    Uv(&v[2], 0.0f, 0.0f);
-    Uv(&v[3], 0.0f, 0.0f);
+    SetUv(&v[0], 0.0f, 0.0f);
+    SetUv(&v[1], 0.0f, 0.0f);
+    SetUv(&v[2], 0.0f, 0.0f);
+    SetUv(&v[3], 0.0f, 0.0f);
     sceGuDrawArray(4, (void *)0x80019F, 4, 0, v);
 }
 

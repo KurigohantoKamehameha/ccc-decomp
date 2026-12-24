@@ -16,6 +16,8 @@
 #include "game/field_status_funcs.h"
 #include "game/minimap_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/actor_flag_groups.h"
+#include "game/vec_ops.h"
 #define PO(v, a, b, c, l, p, x, y) v, x, y, a, b, c, l, p
 extern "C" {
 struct Cell {
@@ -47,7 +49,6 @@ struct Marks {
     struct Arr *ofs;
 };
 
-extern Actor g_ActorMgr[4];
 int Gfx_DrawPoly(PO(TexColorVertex *, int, int, int, int, int, float, float));
 TexRef *Gfx_UseTexture(unsigned);
 void Gfx_RotatePoint(float *, float *, float);
@@ -67,11 +68,6 @@ static inline void Sub(Vec3WA &r, const Vec3 &a, const Vec3WA &b)
     r.x = t.x;
     r.y = t.y;
     r.z = t.z;
-}
-
-static inline float Len(const Vec3WA &v)
-{
-    return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
 }
 
 static inline void SetPos(TexColorVertex *q, float x, float y, float z)
@@ -281,7 +277,7 @@ void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int radius, in
             Actor_GetPos(a, pp);
             Sub(u, *c, *pp);
             d = u;
-            float dist = Len(d);
+            float dist = Length(d);
             int kind = a->kind;
             if (dist > 23.0f && !show && none != a->id)
                 continue;

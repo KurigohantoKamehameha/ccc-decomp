@@ -3,7 +3,7 @@
 #include "game/game_camera_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char GameCamera_vtable[1];
+#include "game/game_camera_globals.h"
 
 void GameCamera_Dtor(GameCamera *camera, int f)
 {

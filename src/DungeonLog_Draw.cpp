@@ -14,8 +14,6 @@ extern "C" {
 void Text_Draw(
     float, float, float, float, int, int, const char *, int, unsigned int, int, unsigned int, int, int, int, int);
 
-extern GameState g_GameState;
-
 void DungeonLog_Draw(DungeonHud *dungeonHud)
 {
     if ((((int)g_GameState.flags) & GAME_FIELD_ACTIVE) && dungeonHud->lineVisible) {

@@ -5,8 +5,6 @@
 #include "game/task_funcs.h"
 #include "game/poem_globals.h"
 
-extern int Poem_vtable;
-
 int Poem_Ctor(int param_1, unsigned int param_2)
 
 {

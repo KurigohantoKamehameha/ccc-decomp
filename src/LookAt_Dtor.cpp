@@ -2,7 +2,7 @@
 #include "game/look_at_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/motion_keys_funcs.h"
-extern "C" char LookAt_vtable[1];
+#include "game/look_at_globals.h"
 extern "C" char D_08A2D478[1];
 
 void LookAt_Dtor(ActorMotion *motion, int f)

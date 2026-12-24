@@ -7,6 +7,7 @@ extern "C" {
 #include "game/menu_input_funcs.h"
 #include "game/name_entry_funcs.h"
 #include "game/se_funcs.h"
+#include "game/se_ids.h"
 
 struct NameEntry {
     char p[0x60];
@@ -40,7 +41,7 @@ void NameEntry_UpdateGender(NameEntry *nameEntry)
                 Layout_PlayMotion(&nameEntry->lay, 3, 1, 0);
                 NameEntry_SetParam((NameEntryView *)nameEntry->seq, &r);
                 NameEntry_SetPhase((ScreenState *)nameEntry->seq, 2);
-                Se_Play(2);
+                Se_Play(SE_CURSOR);
             }
         } else if (MenuInput_IsRPressed(0) || MenuInput_IsRightPressed(0)) {
             NameRequest r = nameEntry->req;
@@ -49,7 +50,7 @@ void NameEntry_UpdateGender(NameEntry *nameEntry)
                 Layout_PlayMotion(&nameEntry->lay, 2, 1, 0);
                 NameEntry_SetParam((NameEntryView *)nameEntry->seq, &r);
                 NameEntry_SetPhase((ScreenState *)nameEntry->seq, 2);
-                Se_Play(2);
+                Se_Play(SE_CURSOR);
             }
         }
         break;
@@ -72,14 +73,14 @@ void NameEntry_UpdateGender(NameEntry *nameEntry)
                 Layout_ReverseMotion(&nameEntry->lay);
                 r.index = 0;
                 moved = 1;
-                Se_Play(2);
+                Se_Play(SE_CURSOR);
             }
         } else if (MenuInput_IsRPressed(0) || MenuInput_IsRightPressed(0)) {
             if (r.index == 0) {
                 Layout_ReverseMotion(&nameEntry->lay);
                 moved = 1;
                 r.index = moved;
-                Se_Play(2);
+                Se_Play(SE_CURSOR);
             }
         }
         if (!moved && Layout_IsMotionStop(&nameEntry->lay) == 1)

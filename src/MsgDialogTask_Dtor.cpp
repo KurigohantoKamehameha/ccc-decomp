@@ -4,7 +4,7 @@
 #include "game/msg_dialog_funcs.h"
 #include "game/msg_dialog_task_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char MsgDialogTask_vtable[];
+#include "game/msg_dialog_task_globals.h"
 
 void MsgDialogTask_Dtor(MsgDialogTask *msgDialogTask, int flag)
 {

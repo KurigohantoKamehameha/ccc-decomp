@@ -8,6 +8,7 @@
 #include "game/main_menu_funcs.h"
 #include "game/chunk_funcs.h"
 #include "game/main_menu_packs_funcs.h"
+#include "game/chara_ids.h"
 
 struct __attribute__((aligned(16))) Pos {
     float x, y;
@@ -201,16 +202,16 @@ extern "C" void MainMenu_Draw(MainMenuView *menu)
                 break;
             case 6:
                 switch (g_Save.servantId) {
-                case 0x11:
+                case CHARA_SABER:
                     id = 10;
                     break;
-                case 0x12:
+                case CHARA_ARCHER:
                     id = 11;
                     break;
-                case 0x13:
+                case CHARA_CASTER:
                     id = 12;
                     break;
-                case 0x14:
+                case CHARA_GILGAMESH:
                     id = 13;
                     break;
                 }

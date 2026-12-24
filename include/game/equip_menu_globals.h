@@ -15,6 +15,7 @@ extern const char *g_EquipMenuScrollbarPart;
 extern const char *g_EquipMenuSharCsr00Part;
 extern LayoutColor g_StatDownColor;
 extern LayoutColor g_StatUpColor;
+extern char EquipMenu_vtable[];
 #ifdef __cplusplus
 }
 #endif

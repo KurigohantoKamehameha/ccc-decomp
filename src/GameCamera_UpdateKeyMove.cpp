@@ -66,7 +66,7 @@ struct CamM : Cam {
 
 struct CamN : CamM {};
 
-inline float MaxR(const float &a, const float &b)
+inline float Max(const float &a, const float &b)
 {
     return a < b ? b : a;
 }
@@ -78,9 +78,9 @@ inline BattleUnit *At(BattleUnit **u, int i)
     return u[i];
 }
 
-inline void ClampLo(Pos3W *p)
+inline void ClampMin(Pos3W *p)
 {
-    p->y = MaxR(p->y, 0.0f);
+    p->y = Max(p->y, 0.0f);
 }
 
 void GameCamera_UpdateKeyMove(CamN *cam)
@@ -127,7 +127,7 @@ void GameCamera_UpdateKeyMove(CamN *cam)
             BattleUnit_GetForward(u, (Vec3 *)&dir);
             cam->shotForward = dir;
             GameCamera_GetUnitPoint((GameCamera *)cam, e.unit, e.part, (Vec3A *)pe, 0.0f, 0.0f, 0.0f);
-            ClampLo(pe);
+            ClampMin(pe);
             GameCamera_PlaceAround((Camera *)cam, (Vec3WA *)pa, (const Vec3WA *)pe, (const Vec3WA *)&cam->shotForward, e.dist, e.pitch, e.yaw, e.roll);
             if (e.offsetX != 0.0f || e.offsetY != 0.0f || e.offsetZ != 0.0f)
                 GameCamera_GetUnitPoint((GameCamera *)cam, e.unit, e.part, (Vec3A *)pe, e.offsetX, e.offsetY, e.offsetZ);

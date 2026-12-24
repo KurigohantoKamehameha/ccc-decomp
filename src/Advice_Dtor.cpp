@@ -5,7 +5,7 @@
 #include "game/layout_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char Advice_vtable[1];
+#include "game/advice_globals.h"
 
 void Advice_Dtor(Advice *advice, int f)
 {

@@ -7,6 +7,7 @@ typedef struct AreaRoute AreaRoute;
 extern "C" {
 #endif
 extern AreaRoute *g_AreaRoute;
+extern char AreaRoute_vtable[];
 #ifdef __cplusplus
 }
 #endif

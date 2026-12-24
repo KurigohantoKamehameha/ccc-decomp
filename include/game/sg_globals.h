@@ -11,6 +11,7 @@ extern "C" {
 extern Sg *g_Sg;
 extern SgFiles g_SgFiles;
 extern const char *D_089B9518[9][2];
+extern char Sg_vtable[];
 #ifdef __cplusplus
 }
 #endif

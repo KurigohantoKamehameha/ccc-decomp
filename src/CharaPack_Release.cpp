@@ -1,6 +1,8 @@
 #include "game/chara_pack_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/pak_funcs.h"
+#include "game/character_data.h"
+#include "game/chara_ids.h"
 
 struct CharaPackView {
     char pad00[0x7C];
@@ -12,7 +14,6 @@ struct CharaPackView {
 };
 
 extern "C" {
-extern char g_CharaNames[1][5];
 extern const char s_pack_chara_pack_s_1d_pak[1], s_pack_chara_pack_s_1d_1d_pak[1], s_pack_chara_pack_s_d_pak[1],
     s_pack_chara_pack_s_pak[1], s_pack_chara_pack_s_d_pak_2[1];
 extern const char s_pack_chara_pack_ner_2_pak[1], s_pack_chara_pack_emi_2_pak[1], s_pack_chara_pack_emi_3_pak[1],
@@ -31,28 +32,28 @@ void CharaPack_Release(CharaPackView *e)
             if (e->sub != 1)
                 sprintf(extra, s_pack_chara_pack_s_1d_1d_pak, e->kind[g_CharaNames], e->id, e->sub);
         }
-    } else if (e->kind == 0x18) {
+    } else if (e->kind == CHARA_ROBIN) {
         if (e->sub != 1)
             sprintf(name, s_pack_chara_pack_s_d_pak, e->kind[g_CharaNames], e->sub);
         else
             sprintf(name, s_pack_chara_pack_s_pak, e->kind[g_CharaNames]);
     } else if (e->kind == 0x2A) {
         sprintf(name, s_pack_chara_pack_ner_2_pak);
-    } else if (e->kind == 0x2B) {
+    } else if (e->kind == CHARA_ARCHER_2) {
         sprintf(name, s_pack_chara_pack_emi_2_pak);
-    } else if (e->kind == 0x21) {
+    } else if (e->kind == CHARA_ARCHER_3) {
         sprintf(name, s_pack_chara_pack_emi_3_pak);
-    } else if (e->kind == 0x2C) {
+    } else if (e->kind == CHARA_CASTER_2) {
         sprintf(name, s_pack_chara_pack_tam_2_pak);
-    } else if (e->kind == 0x2D) {
+    } else if (e->kind == CHARA_CASTER_3) {
         sprintf(name, s_pack_chara_pack_tam_3_pak);
     } else if (e->kind == 0xA) {
         sprintf(name, s_pack_chara_pack_rin_2_pak);
-    } else if (e->kind == 0x2E) {
+    } else if (e->kind == CHARA_GILGAMESH_2) {
         sprintf(name, s_pack_chara_pack_gil_2_pak);
-    } else if (e->kind == 0x1F) {
+    } else if (e->kind == CHARA_GAWAIN_2) {
         sprintf(name, s_pack_chara_pack_gaw_2_pak);
-    } else if (e->kind == 0x1A) {
+    } else if (e->kind == CHARA_ROBIN_2) {
         sprintf(name, s_pack_chara_pack_rob_2_pak);
     } else {
         if (e->sub != 1)

@@ -59,15 +59,13 @@ struct NameEntryView {
     unsigned char edited, tableOpen, scrollLocked;
 };
 
-extern char NameEntry_vtable[1];
 extern const char s_select_base_add[1];
 extern const ScreenStateFunc NameEntry_UpdateOpen_method;
 extern const Ent g_NameEntryTable[70];
-extern const char *g_NameEntryBlankChar;
 void NameEntryState_Ctor(void *);
 }
 
-inline int Len(char ch)
+inline int Length(char ch)
 {
     int n = 1;
     unsigned char c = ch;
@@ -149,7 +147,7 @@ NameEntryView *NameEntry_Init(NameEntryView *s)
                 int count = 0, used = 0;
                 const char *p = text;
                 while (len - used != 0) {
-                    k = Len(*p);
+                    k = Length(*p);
                     used += k;
                     p += k;
                     count++;
@@ -157,7 +155,7 @@ NameEntryView *NameEntry_Init(NameEntryView *s)
                 if (Table_NewRowOrFail((int *)s->kanjiTable, i, count) == 1) {
                     char *q = text;
                     for (int j = 0; j < count; j++) {
-                        int k = Len(*q);
+                        int k = Length(*q);
                         CharTable_Set((int)s->kanjiTable, &q, i, j);
                         q += k;
                     }

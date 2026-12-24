@@ -3,16 +3,8 @@
 #include "game/actor_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/vec_ops.h"
 extern "C" float Angle_AbsDiffRad(float, float);
-
-inline void Sub(Vec3A &o, const Vec3A &a, const Vec3A &b)
-{
-    Vec4A r;
-    Vfpu_Vec3Sub(&r, &a, &b);
-    o.x = r.x;
-    o.y = r.y;
-    o.z = r.z;
-}
 
 int Actor_TurnTowardPosition(Actor *actor, const AnyVec3 *target, float speed)
 {

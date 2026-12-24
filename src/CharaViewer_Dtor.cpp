@@ -2,7 +2,7 @@
 #include "game/chara_viewer_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char CharaViewer_vtable[1];
+#include "game/chara_viewer_globals.h"
 
 void CharaViewer_Dtor(CharaViewer *charaViewer, int f)
 {

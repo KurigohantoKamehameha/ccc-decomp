@@ -7,6 +7,7 @@
 #include "game/chara_data_funcs.h"
 #include "game/chara_funcs.h"
 #include "game/chara_param_funcs.h"
+#include "game/story_vars.h"
 
 struct E {
     int id, lv, who;
@@ -62,11 +63,11 @@ void Event_RestoreActors(Event *event)
                 CharaData_Free((CharacterData *)h);
             if (k == 0) {
                 w = ((char *)&g_Save.masterId);
-                Var_Set(0x12, who);
+                Var_Set(VAR_PLAYER_OUTFIT, who);
                 x = 0;
             } else if (k == 1) {
                 w = ((char *)&g_Save.servantParam);
-                Var_Set(0x13, who);
+                Var_Set(VAR_SERVANT_COSTUME, who);
                 x = 1;
             } else if (k == 2)
                 x = 2;

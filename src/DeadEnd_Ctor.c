@@ -3,9 +3,9 @@
 #include "game/surface_funcs.h"
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
+#include "game/dead_end_globals.h"
 
 extern int DeadEnd_LoadPack_method;
-extern int DeadEnd_vtable;
 int DeadEndState_Ctor();
 
 unsigned int *DeadEnd_Ctor(DeadEnd *end, unsigned int param_2, unsigned int kind)

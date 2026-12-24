@@ -38,7 +38,7 @@ inline void Nrm(Vec3WA &o, const Vec3WA &a)
     Copy(o, r);
 }
 
-inline float MaxR(const float &v, const float &lo)
+inline float Max(const float &v, const float &lo)
 {
     return v < lo ? lo : v;
 }
@@ -46,7 +46,7 @@ inline float MaxR(const float &v, const float &lo)
 inline void Calc(GameCameraView *o, Vec3WA *eye, Vec3WA *at, const BattleCameraKey &c)
 {
     GameCamera_GetUnitPoint(o, c.unit, c.part, (Vec3A *)at, 0.0f, 0.0f, 0.0f);
-    at->y = MaxR(at->y, 0.0f);
+    at->y = Max(at->y, 0.0f);
     float dist = c.dist, pitch = c.pitch, yaw = c.yaw, roll = c.roll;
     GameCamera_PlaceAround((Camera *)o, eye, at, ((Vec3WA *)&o->shotForward), dist, pitch, yaw, roll);
     if (c.offsetX != 0.0f || c.offsetY != 0.0f || c.offsetZ != 0.0f)

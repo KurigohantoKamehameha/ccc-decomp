@@ -3,9 +3,9 @@
 #include "game/script_funcs.h"
 #include "game/script_task_funcs.h"
 #include "game/task_funcs.h"
+#include "game/script_task_globals.h"
 
 extern "C" {
-extern int ScriptTask_vtable;
 
 void ScriptTask_Dtor(int param_1, unsigned int param_2)
 {

@@ -1,10 +1,9 @@
 #include "game/msg_dialog_task.h"
 #include "game/msg_dialog_task_funcs.h"
 #include "game/pad_funcs.h"
+#include "game/pad.h"
 extern "C" {
 typedef struct MsgDialogTask MsgDialogTask;
-
-extern char g_Pad[1];
 
 extern void MsgDialogTask_End(MsgDialogTask *msgDialogTask)
 {
@@ -15,7 +14,7 @@ extern void MsgDialogTask_End(MsgDialogTask *msgDialogTask)
     new_var3 = msgDialogTask;
     new_var3->busy = 0;
     new_var4 = 0x1;
-    new_var = &g_Pad;
+    new_var = (char (*)[1])&g_Pad;
     new_var2 = 0x0;
     Pad_SetEnabled((PadRepeat *)new_var, new_var4, new_var2);
 }

@@ -3,34 +3,7 @@
 #include "game/geom_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/vfpu_funcs.h"
-
-inline void Copy(Vec3WA &o, const Vec3Copy &r)
-{
-    o.x = r.x;
-    o.y = r.y;
-    o.z = r.z;
-}
-
-inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
-{
-    Vec3Copy r;
-    Vfpu_Vec3Sub(&r, &a, &b);
-    Copy(o, r);
-}
-
-inline void Mul(Vec3WA &o, const Vec3WA &a, float k)
-{
-    Vec3Copy r;
-    Vfpu_Vec3Scale(&r, &a, k);
-    Copy(o, r);
-}
-
-inline void Nrm(Vec3WA &o, const Vec3WA &a)
-{
-    Vec3Copy r;
-    Vfpu_Vec3Normalize(&r, &a);
-    Copy(o, r);
-}
+#include "game/vec_ops.h"
 
 inline Vec4A Neg(const Vec4A &a)
 {
@@ -44,19 +17,6 @@ inline void NegS(Vec4A *o)
     *o = Neg(*o);
 }
 
-inline void Add4(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
-{
-    const Vec3WA *q = &b;
-    Vec3Copy r;
-    Vfpu_Vec3Add(&r, &a, q);
-    Copy(o, r);
-}
-
-inline float Dot(const Vec3WA &a, const Vec3WA &b)
-{
-    return a.x * b.x + a.y * b.y + a.z * b.z;
-}
-
 int Geom_SphereVsPolygon(Vec4A *out, const Vec3WA *c, const Vec3WA *tri, Vec3WA *n, int num, int flag, float rad)
 {
     Vec3WA dir, hit, pt, t, cr, e, f, nn;
@@ -64,8 +24,8 @@ int Geom_SphereVsPolygon(Vec4A *out, const Vec3WA *c, const Vec3WA *tri, Vec3WA 
     float d = -Dot(*n, tri[0]);
     d = Dot(*n, *c) + d;
     if (fabs((double)d) < rad) {
-        Mul(t, *n, -d);
-        Add4(pt, *c, t);
+        Scale(t, *n, -d);
+        Add(pt, *c, t);
         hit = pt;
         int i;
         for (i = 0; i < num; i++) {
@@ -102,7 +62,7 @@ int Geom_SphereVsPolygon(Vec4A *out, const Vec3WA *c, const Vec3WA *tri, Vec3WA 
                     n->y = c->y - out->y;
                     n->z = c->z - out->z;
                     Vec3WA *pn = &nn;
-                    Nrm(nn, *n);
+                    Normalize(nn, *n);
                     *n = nn;
                     return 2;
                 }

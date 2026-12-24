@@ -10,9 +10,9 @@
 #include "game/layout_funcs.h"
 #include "game/surface_funcs.h"
 #include "game/task_funcs.h"
+#include "game/info_matrix_globals.h"
 
 extern "C" {
-extern int InfoMatrix_vtable;
 int __vec_delete(...);
 
 void InfoMatrix_Dispose(InfoMatrix *matrix, unsigned int param_2)

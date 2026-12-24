@@ -7,7 +7,7 @@
 #include "game/vfpu_funcs.h"
 
 extern "C" {
-inline void AddTo(Vec3WA &p, const Vec3W &b)
+inline void Add(Vec3WA &p, const Vec3W &b)
 {
     Vec3WA t;
     Vec3WA r;
@@ -25,7 +25,7 @@ void Actor_UpdateMovement(Actor *actor)
     if (actor->moveFlags & ACTOR_MOVE_POSITION) {
         Vec3WA p;
         Actor_GetPos(actor, &p);
-        AddTo(p, (*(Vec3W *)&actor->velocity));
+        Add(p, (*(Vec3W *)&actor->velocity));
         Actor_SetPosVec(actor, &p);
     }
     if (actor->moveFlags & ACTOR_MOVE_TURN) {

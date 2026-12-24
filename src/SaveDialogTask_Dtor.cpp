@@ -4,7 +4,7 @@
 #include "game/save_dialog_funcs.h"
 #include "game/save_dialog_task_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char SaveDialogTask_vtable[1];
+#include "game/save_dialog_task_globals.h"
 
 void SaveDialogTask_Dtor(SaveDialogTask *saveDialogTask, int flag)
 {

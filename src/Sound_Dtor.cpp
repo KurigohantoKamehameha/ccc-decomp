@@ -4,7 +4,6 @@
 #include "game/sound_globals.h"
 
 extern "C" {
-extern void *Sound_vtable[];
 void Sound_ReleaseAllBanks(Sound *);
 void Sound_CloseStreams(Sound *);
 void Sound_Shutdown(Sound *);

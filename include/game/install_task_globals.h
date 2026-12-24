@@ -7,6 +7,7 @@ typedef struct InstallTask InstallTask;
 extern "C" {
 #endif
 extern InstallTask *g_InstallTask;
+extern char InstallTask_vtable[];
 #ifdef __cplusplus
 }
 #endif

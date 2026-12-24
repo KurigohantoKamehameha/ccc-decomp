@@ -10,6 +10,7 @@ extern "C" {
 #endif
 extern SaveMenu *g_SaveMenu;
 extern AssetBuffer g_SaveMenuText;
+extern char SaveMenu_vtable[];
 #ifdef __cplusplus
 }
 #endif

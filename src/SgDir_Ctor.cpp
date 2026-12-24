@@ -9,9 +9,9 @@
 #include "game/sg_dir_funcs.h"
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
+#include "game/sg_dir_globals.h"
 
 extern "C" {
-extern const char SgDir_vtable[1];
 extern const ScreenStateFunc SgDir_LoadAssets_method;
 extern void __vec_new(Surface *, int, unsigned int, void (*)(Surface *));
 

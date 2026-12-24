@@ -7,11 +7,18 @@
 typedef struct EffectView {
     Mat4 view;
     Mat4 rotation;
-    char pad80[0x110];
+    char pad80[0x80];
+    int effect;
+    char pad104[0xC];
+    Mat4 inverse;
+    Mat4 worldView;
     float distance;
     float depth;
     Vec3 corners[4];
-    char pad1C8[0x8];
+    int counterA;
+    int counterB;
+    int counterC;
+    char pad1D4[0xC];
 } EffectView;
 
 #endif

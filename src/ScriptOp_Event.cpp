@@ -16,6 +16,7 @@
 #include "game/portrait_funcs.h"
 #include "game/script_op_funcs.h"
 #include "game/vec3_funcs.h"
+#include "game/camera_globals.h"
 
 struct GameCameraView : GameCamera {
     void Set561(bool v) { camAnimLoop = v; }
@@ -47,9 +48,7 @@ typedef struct ActorMgr {
 } ActorMgr;
 
 extern "C" ActorMgr g_ActorMgr;
-extern "C" GameCameraView *g_Camera;
 
-extern "C" GameState g_GameState;
 extern "C" char D_08A1F270[1], D_08A1F284[1];
 #define SKIP_STR1()                                                                                                    \
     do {                                                                                                               \
@@ -422,7 +421,7 @@ int *ScriptOp_Event(Script *s)
     case 36: {
         v = s->pc[1];
         if (Event_Get())
-            g_Camera->Set561(v != 0);
+            ((GameCameraView *)g_Camera)->Set561(v != 0);
         s->pc += 2;
         break;
     }

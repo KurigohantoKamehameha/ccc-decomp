@@ -9,9 +9,8 @@ extern "C" {
 extern ScreenStateFunc D_089BD5C8;
 extern ScreenStateFunc D_089BD5D8;
 extern const char D_089BD5E8[];
-extern char EffectFollow_Init[];
-extern char EffectFollow_Update[];
 extern char PoemTask_ifaceVtable[];
+extern char PoemTask_vtable[];
 #ifdef __cplusplus
 }
 #endif

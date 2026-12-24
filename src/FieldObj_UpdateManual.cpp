@@ -1,11 +1,11 @@
 #include "game/field_obj_globals.h"
+#include "game/save.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 void FieldObj_Delete(void *);
 int FieldObj_Update(void *);
-extern int g_GameState;
 
 void FieldObj_UpdateManual(void)
 {
@@ -26,7 +26,7 @@ void FieldObj_UpdateManual(void)
                 temp_s3 = (*(void **)((char *)var_s4 + 0));
                 temp_a0_2 = (*(int *)((char *)temp_s3 + 0xEC));
                 var_s4 = (*(void **)((char *)var_s4 + 4));
-                if ((temp_a0_2 & 0x8000) && (!(temp_a0_2 & 0x100000) || (g_GameState == 0)) && !(temp_a0_2 & 0x10000)) {
+                if ((temp_a0_2 & 0x8000) && (!(temp_a0_2 & 0x100000) || ((*(int *)&g_GameState) == 0)) && !(temp_a0_2 & 0x10000)) {
                     if (FieldObj_Update(temp_s3) == 0) {
                         FieldObj_Delete(temp_s3);
                     }

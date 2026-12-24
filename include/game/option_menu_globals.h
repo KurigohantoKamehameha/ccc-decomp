@@ -12,6 +12,7 @@ extern OptionMenu *g_OptionMenu;
 extern const char *g_OptionMenuOptCsr01Part;
 extern const char *g_OptionMenuOptCsr02Part;
 extern AssetBuffer g_OptionMenuText;
+extern char OptionMenu_vtable[];
 #ifdef __cplusplus
 }
 #endif

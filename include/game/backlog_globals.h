@@ -7,6 +7,7 @@ typedef struct Task Task;
 extern "C" {
 #endif
 extern Task *g_Backlog;
+extern char Backlog_vtable[];
 #ifdef __cplusplus
 }
 #endif

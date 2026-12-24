@@ -22,6 +22,7 @@ extern "C" {
 #include "game/layout_funcs.h"
 #include "game/render_queue_funcs.h"
 #include "game/render_queue_globals.h"
+#include "game/chara_ids.h"
 
 void BattleEvent_UpdateDisplay(EventState *state, unsigned char submit)
 {
@@ -41,14 +42,14 @@ void BattleEvent_UpdateDisplay(EventState *state, unsigned char submit)
     } else if (!state->active) {
         BattleUnit_ShowEffects(state, 4, 0);
     }
-    if ((state->unitKind == 18 || state->unitKind == 33) && state->kind == 31) {
+    if ((state->unitKind == CHARA_ARCHER || state->unitKind == CHARA_ARCHER_3) && state->kind == 31) {
         Battle *battle = Battle_Get();
         if (!battle || ((unsigned char *)battle)[0x48])
             Layout_Draw((Layout *)state->effect);
     }
     if (state->secondary) {
         int enabled = 1;
-        if (state->unitKind == 40 && (!state->active || !state->secondaryActive))
+        if (state->unitKind == CHARA_KIARA && (!state->active || !state->secondaryActive))
             enabled = 0;
         if (enabled) {
             BattleUnit_ShowEffects(state, 0x100, 1);

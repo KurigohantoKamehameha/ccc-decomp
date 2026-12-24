@@ -202,11 +202,6 @@ inline float LenC(const Pos3W &d)
     return Vfpu_Sqrtf(x + y + z);
 }
 
-inline float Dot(const Pos3W &a, const Pos3W &b)
-{
-    return a.x * b.x + a.y * b.y + a.z * b.z;
-}
-
 inline void Get(Pos3W &o, Unit *u, Mtx &m)
 {
     Bone(u, m);

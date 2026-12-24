@@ -2,9 +2,9 @@
 #include "game/script.h"
 #include "game/script_context_funcs.h"
 #include "game/script_funcs.h"
+#include "game/actor_flag_groups.h"
 
 extern "C" {
-extern Actor g_ActorMgr[4];
 
 void ActorMgr_UpdateReactions(void)
 {

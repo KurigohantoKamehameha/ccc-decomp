@@ -1,12 +1,11 @@
 #include "game/var_funcs.h"
+#include "game/save.h"
 
 struct SaveVars {
     char pad0[0x33034];
     int flags[0x100];
     int vars[0x100];
 };
-
-extern "C" SaveVars g_Save;
 
 inline int Clamp(const int &v, const int &lo, const int &hi)
 {
@@ -15,7 +14,7 @@ inline int Clamp(const int &v, const int &lo, const int &hi)
 
 int Var_AddClamp(int id, int add, int lo, int hi)
 {
-    g_Save.vars[id] += add;
-    g_Save.vars[id] = Clamp(g_Save.vars[id], lo, hi);
-    return g_Save.vars[id];
+    ((SaveVars *)&g_Save)->vars[id] += add;
+    ((SaveVars *)&g_Save)->vars[id] = Clamp(((SaveVars *)&g_Save)->vars[id], lo, hi);
+    return ((SaveVars *)&g_Save)->vars[id];
 }

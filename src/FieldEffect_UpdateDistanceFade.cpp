@@ -20,7 +20,7 @@ struct O {
     C col;
 };
 
-inline Vec3WA Pos(void *a)
+inline Vec3WA SetPos(void *a)
 {
     Vec3WA r;
     Vec3WA *p = Actor_BackupPos((Actor *)a);

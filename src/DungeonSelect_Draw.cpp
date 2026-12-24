@@ -8,6 +8,7 @@
 #include "game/text_funcs.h"
 #include "game/menu_indicator_funcs.h"
 #include "game/popup_dialog_funcs.h"
+#include "game/story_vars.h"
 
 extern "C" {
 typedef Vec2WA V2;
@@ -103,7 +104,7 @@ void DungeonSelect_Draw(DungeonSelect *dungeonSelect)
         size.y = 15.0f;
         int show = 0;
         const char *txt = (const char *)DungeonSelect_GetFloorName(dungeonSelect, sel.a);
-        if (Var_Get(0) < 0x46A)
+        if (Var_Get(VAR_STORY_PROGRESS) < 0x46A)
             txt = 0;
         if (txt) {
             Pt p;

@@ -6,7 +6,7 @@
 #include "game/popup_dialog_funcs.h"
 #include "game/surface_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char DungeonHud_vtable[1];
+#include "game/dungeon_hud_globals.h"
 extern "C" void __vec_delete(void *, int, int, void *, int, int);
 
 void DungeonHud_Dtor(DungeonHud *dungeonHud, int f)

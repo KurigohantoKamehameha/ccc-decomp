@@ -9,6 +9,7 @@ extern "C" {
 extern HuntingGet *g_HuntingGet;
 extern char D_089BC030[];
 extern char D_089BC044[];
+extern char HuntingGet_vtable[];
 #ifdef __cplusplus
 }
 #endif

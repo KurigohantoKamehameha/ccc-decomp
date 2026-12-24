@@ -1,6 +1,7 @@
 #include "game/tex_ref.h"
 #include "game/texture.h"
 #include "game/tex_ref_funcs.h"
+#include "game/render_queue_globals.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -9,41 +10,39 @@ typedef struct CmdBuf {
     unsigned int *cur;
 } CmdBuf;
 
-extern CmdBuf *g_RenderQueue;
-
 static inline void Cmd16(int a, int b, int c, int d)
 {
-    unsigned int *p = g_RenderQueue->cur;
+    unsigned int *p = ((CmdBuf *)g_RenderQueue)->cur;
     p[0] = 0x16;
     p[1] = a;
     p[2] = b;
     p[3] = c;
     p[4] = d;
-    g_RenderQueue->cur += 5;
-    *g_RenderQueue->cur = 0;
+    ((CmdBuf *)g_RenderQueue)->cur += 5;
+    *((CmdBuf *)g_RenderQueue)->cur = 0;
 }
 
 static inline void Cmd17(int a, int b, int c, int d, int e)
 {
-    unsigned int *p = g_RenderQueue->cur;
+    unsigned int *p = ((CmdBuf *)g_RenderQueue)->cur;
     p[0] = 0x17;
     p[1] = a;
     p[2] = b;
     p[3] = c;
     p[4] = d;
     p[5] = e;
-    g_RenderQueue->cur += 6;
-    *g_RenderQueue->cur = 0;
+    ((CmdBuf *)g_RenderQueue)->cur += 6;
+    *((CmdBuf *)g_RenderQueue)->cur = 0;
 }
 
 static inline void Cmd6(int a, int b)
 {
-    unsigned int *p = g_RenderQueue->cur;
+    unsigned int *p = ((CmdBuf *)g_RenderQueue)->cur;
     p[0] = 6;
     p[1] = a;
     p[2] = b;
-    g_RenderQueue->cur += 3;
-    *g_RenderQueue->cur = 0;
+    ((CmdBuf *)g_RenderQueue)->cur += 3;
+    *((CmdBuf *)g_RenderQueue)->cur = 0;
 }
 
 void TexRef_QueueImage(TexRef *texRef, int arg1)

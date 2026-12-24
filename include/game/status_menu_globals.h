@@ -13,6 +13,7 @@ extern StatusMenu *g_StatusMenu;
 extern const char *g_StatusMenuPositionSurfacesSharCsr00Part;
 extern AssetBuffer g_StatusMenuText;
 extern int g_StatusPool;
+extern char StatusMenu_vtable[];
 #ifdef __cplusplus
 }
 #endif

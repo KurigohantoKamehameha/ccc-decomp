@@ -4,7 +4,7 @@
 #include "game/mem_funcs.h"
 #include "game/scroll_bar_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char DungeonMenu_vtable[1];
+#include "game/dungeon_menu_globals.h"
 extern "C" void Layout_Dtor(void *, int);
 
 void DungeonMenu_Dtor(DungeonMenu *dungeonMenu, int f)

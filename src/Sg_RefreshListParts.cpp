@@ -3,14 +3,13 @@
 #include "game/int_ring_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/sg_funcs.h"
+#include "game/sg_globals.h"
 
 extern "C" {
 typedef struct P {
     int a;
     int b;
 } P;
-
-extern P D_089B9518[1];
 
 void Sg_RefreshListParts(Sg *sg)
 {
@@ -19,7 +18,7 @@ void Sg_RefreshListParts(Sg *sg)
     for (i = 0; i < 10; i++) {
         int v = -1;
         if (IntRing_Get(&sg->rings[2], &v, i)) {
-            new_var = D_089B9518[i].a;
+            new_var = ((P *)D_089B9518)[i].a;
             Layout_SetPartNamed((Layout *)((char *)&sg->layout), (const char *)new_var, v);
         }
     }

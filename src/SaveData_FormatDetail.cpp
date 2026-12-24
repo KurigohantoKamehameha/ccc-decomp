@@ -5,6 +5,7 @@
 #include "game/var_funcs.h"
 #include "game/vfpu_funcs.h"
 #include "game/font_globals.h"
+#include "game/story_vars.h"
 
 typedef unsigned long long u64;
 
@@ -44,7 +45,7 @@ void SaveData_FormatDetail(void *self, char *out, Save *o)
     else
         hours = D_08A1D220 < h ? D_08A1D220 : h;
     mins = Clamp(o->playTime / D_08A1D178 % D_08A1D180 / D_08A1D188, D_08A1D218, D_08A1D228);
-    flag = Var_Get(1);
+    flag = Var_Get(VAR_CHAPTER);
     if (!title[0] || SaveData_IsClearData()) {
         sprintf(text, brief, hours, mins);
     } else if (!flag) {

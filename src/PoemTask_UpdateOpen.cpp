@@ -4,9 +4,9 @@
 #include "game/effect_follow_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/poem_task_funcs.h"
+#include "game/poem_task_globals.h"
 
 extern "C" {
-extern const ScreenStateFunc D_089BD5D8;
 
 void PoemTask_UpdateOpen(PoemTask *poemTask)
 {

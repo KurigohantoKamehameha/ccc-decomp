@@ -3,6 +3,7 @@ extern "C" {
 #include "game/menu_input_funcs.h"
 #include "game/pad_funcs.h"
 #include "game/se_funcs.h"
+#include "game/se_ids.h"
 }
 
 static inline unsigned char Released(Pad *pad, int i)
@@ -24,14 +25,14 @@ int MenuInput_SelectLeftRightRepeat(int *cur, int max, int min, unsigned char so
             *cur = down ? min : max;
         r = 4;
         if (old != *cur && sound == 1)
-            Se_Play(2);
+            Se_Play(SE_CURSOR);
     } else if (up | upRepeat) {
         int old = *cur;
         if (--*cur < 0)
             *cur = up ? max : min;
         r = 3;
         if (old != *cur && sound == 1)
-            Se_Play(2);
+            Se_Play(SE_CURSOR);
     }
     return r;
 }

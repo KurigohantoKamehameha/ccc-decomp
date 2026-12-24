@@ -35,7 +35,6 @@ struct O {
     unsigned char openedEffects;
 };
 
-extern char Osioki_vtable[1];
 extern const ScreenStateFunc Osioki_LoadPack_method;
 void __vec_new(void *, int, int, void *);
 void OsiokiState_Ctor(void *);

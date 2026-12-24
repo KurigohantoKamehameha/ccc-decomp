@@ -5,6 +5,7 @@
 #include "game/libc_funcs.h"
 #include "game/mob_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/camera_globals.h"
 
 extern "C" {
 typedef struct E {
@@ -17,7 +18,6 @@ typedef struct T {
     E e[8];
 } T;
 
-extern T *g_CameraParams;
 extern char D_089BC5BC[], D_089BC5C4[], D_089BC5D4[];
 
 void DayResult_SetNumberDigits(DayResult *dayResult)
@@ -31,7 +31,7 @@ void DayResult_SetNumberDigits(DayResult *dayResult)
         if (7 < i)
             i = 7;
     }
-    sprintf(&buf[8], D_089BC5BC, g_CameraParams->e[i].a);
+    sprintf(&buf[8], D_089BC5BC, ((T *)g_CameraParams)->e[i].a);
     i = Mob_FindPart(((Mob *)dayResult->mob)->layout, D_089BC5C4);
     if (i != -1) {
         Mob_SetPartFrame(((Mob *)dayResult->mob)->layout, i, 0x134);

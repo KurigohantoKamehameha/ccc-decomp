@@ -5,53 +5,13 @@
 #include "game/game_camera_funcs.h"
 #include "game/segment_funcs.h"
 #include "game/vfpu_funcs.h"
-inline void Copy(Vec3WA &o, const Vec3A &r)
-{
-    o.x = r.x;
-    o.y = r.y;
-    o.z = r.z;
-}
-
-inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
-{
-    Vec3A r;
-    Vfpu_Vec3Sub(&r, &a, &b);
-    Copy(o, r);
-}
-
-inline void Add(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
-{
-    Vec3A r;
-    Vfpu_Vec3Add(&r, &a, &b);
-    Copy(o, r);
-}
-
+#include "game/vec_ops_a.h"
 inline void Mul(Vec3WA &o, const Vec3WA &a, float k)
 {
     const Vec3WA *q = &a;
     Vec3A r;
     Vfpu_Vec3Scale(&r, q, k);
     Copy(o, r);
-}
-
-inline void Nrm(Vec3WA &o, const Vec3WA &a)
-{
-    Vec3A r;
-    Vfpu_Vec3Normalize(&r, &a);
-    Copy(o, r);
-}
-
-inline float Len(const Vec3WA &v)
-{
-    return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
-}
-
-inline void operator+=(Vec3WA &a, const Vec3WA &b)
-{
-    Vec3WA n;
-    Vec3WA *p = &n;
-    Add(n, a, b);
-    a = n;
 }
 
 void GameCamera_UpdateOnPath(GameCamera *camera)
@@ -82,7 +42,7 @@ void GameCamera_UpdateOnPath(GameCamera *camera)
             if (Segment_ClosestPoint(&c, &seg[0], &seg[1], &p)) {
                 Sub(n1, c, p);
                 dv = n1;
-                float len = Len(dv);
+                float len = Length(dv);
                 if (len < best) {
                     best = len;
                     pos = c;
@@ -102,8 +62,8 @@ void GameCamera_UpdateOnPath(GameCamera *camera)
         Vec3WA dir;
         Sub(n3, camera->pathTargetOffset, camera->pathEyeBase);
         d = n3;
-        float len = Len(d);
-        Nrm(dir, d);
+        float len = Length(d);
+        Normalize(dir, d);
         Mul(n3, dir, -len);
         d = n3;
         pos += (*(Vec3WA *)&camera->eyeOffset);

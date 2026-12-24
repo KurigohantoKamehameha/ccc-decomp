@@ -13,6 +13,7 @@
 #include "game/list_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/script_funcs.h"
+#include "game/chara_ids.h"
 extern "C" {
 void *__vec_new(void *, int, int, Script *(*)(Script *));
 }
@@ -201,14 +202,14 @@ void BattleUnit_Load(BattleUnit *unit, int id, int a2, int a3, int a4, int a5, i
                 }
             }
         }
-        if (unit->kind == 0x28) {
+        if (unit->kind == CHARA_KIARA) {
             unit->propVisible = 1;
             BattleUnit_LoadProp(unit, (int)s_chr_kia_kia_skull_psp_Im, (int)s_chr_kia_kia_skull_mob, 0.1f);
             BattleProp_LoadUvAnim((BattleProp *)unit->prop, (int)s_chr_kia_kia_skull_Imta);
             BattleProp_PlayMotion((BattleProp *)unit->prop, 0, 1);
             BattleUnit_CreateEffect((EventState *)unit, 0x335200F, 999, -1, 4, 0x100);
         }
-        if (a6 == 2 && unit->kind == 0x18)
+        if (a6 == 2 && unit->kind == CHARA_ROBIN)
             Chara_SetDeathTextures(m->textures, 1);
     }
 }

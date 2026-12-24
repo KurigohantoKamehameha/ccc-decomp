@@ -1,11 +1,11 @@
 #include "game/load_screen.h"
 #include "game/load_screen_funcs.h"
 #include "game/task_funcs.h"
+#include "game/load_screen_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int LoadScreen_vtable;
 
 void *LoadScreen_Ctor(LoadScreen *screen)
 {

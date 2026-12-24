@@ -10,6 +10,7 @@ extern StaffRoll *g_StaffRoll;
 extern int g_StaffRollEffectPack;
 extern int g_StaffRollMotionsA[3];
 extern int g_StaffRollMotionsB[3];
+extern char StaffRoll_vtable[];
 #ifdef __cplusplus
 }
 #endif

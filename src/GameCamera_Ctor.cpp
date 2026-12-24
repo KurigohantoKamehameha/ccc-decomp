@@ -2,11 +2,11 @@
 #include "game/game_camera_funcs.h"
 #include "game/camera_funcs.h"
 #include "game/task_funcs.h"
+#include "game/game_camera_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int GameCamera_vtable;
 
 void *GameCamera_Ctor(GameCamera *camera)
 {

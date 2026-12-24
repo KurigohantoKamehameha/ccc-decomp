@@ -2,9 +2,9 @@
 #include "game/chara_viewer_funcs.h"
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
+#include "game/chara_viewer_globals.h"
 
 extern "C" {
-extern char CharaViewer_vtable[1];
 
 CharaViewer *CharaViewer_Ctor(CharaViewer *charaViewer)
 {

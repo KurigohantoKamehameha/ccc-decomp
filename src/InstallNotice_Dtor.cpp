@@ -3,7 +3,7 @@
 #include "game/mem_funcs.h"
 #include "game/surface_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char InstallNotice_vtable[];
+#include "game/install_notice_globals.h"
 
 void InstallNotice_Dtor(InstallNotice *installNotice, int flag)
 {

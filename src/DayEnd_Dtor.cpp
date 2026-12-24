@@ -4,7 +4,7 @@
 #include "game/layout_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char DayEnd_vtable[1];
+#include "game/day_end_globals.h"
 
 void DayEnd_Dtor(DayEnd *dayEnd, int f)
 {

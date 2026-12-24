@@ -4,6 +4,7 @@
 #include "game/battle_funcs.h"
 #include "game/vec3_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/chara_ids.h"
 
 inline void Mul(Pos3W &o, const Pos3W &a, float k)
 {
@@ -13,7 +14,7 @@ inline void Mul(Pos3W &o, const Pos3W &a, float k)
     Copy(o, r);
 }
 
-inline void AddEq(Pos3W &a, const Pos3W &b)
+inline void AddTo(Pos3W &a, const Pos3W &b)
 {
     Pos3W n;
     Pos3W *p = &n;
@@ -43,12 +44,12 @@ void Battle_OffsetSupportPos(Battle *battle, Pos3W *dir, Pos3W *pos, bool side, 
     else
         f = -4.7f;
     if (side && At(battle->units, 1)) {
-        if (At(battle->units, 1)->kind == 0x28) {
+        if (At(battle->units, 1)->kind == CHARA_KIARA) {
             w = 1.0f;
             f = -1.0f;
         }
     } else if (!side && At(battle->units, 0)) {
-        if (At(battle->units, 0)->kind == 0x12 || At(battle->units, 0)->kind == 0x14) {
+        if (At(battle->units, 0)->kind == CHARA_ARCHER || At(battle->units, 0)->kind == CHARA_GILGAMESH) {
             if (!flag)
                 f = -1.3f;
         }
@@ -59,31 +60,31 @@ void Battle_OffsetSupportPos(Battle *battle, Pos3W *dir, Pos3W *pos, bool side, 
             Pos3W s, q, n;
             Rot(q, *dir, 1.57079637f, n);
             Mul(s, q, w);
-            AddEq(*pos, s);
+            AddTo(*pos, s);
         } else {
             Pos3W s, q, n;
             Rot(q, *dir, -1.57079637f, n);
             Mul(s, q, w);
-            AddEq(*pos, s);
+            AddTo(*pos, s);
         }
         Normalize(n, *dir);
         Mul(s, n, f);
-        AddEq(*pos, s);
+        AddTo(*pos, s);
     } else {
         Pos3W s, n;
         if (side) {
             Pos3W s, q, n;
             Rot(q, *dir, 1.57079637f, n);
             Mul(s, q, w);
-            AddEq(*pos, s);
+            AddTo(*pos, s);
         } else {
             Pos3W s, q, n;
             Rot(q, *dir, -1.57079637f, n);
             Mul(s, q, w);
-            AddEq(*pos, s);
+            AddTo(*pos, s);
         }
         Normalize(n, *dir);
         Mul(s, n, f);
-        AddEq(*pos, s);
+        AddTo(*pos, s);
     }
 }

@@ -1,32 +1,13 @@
 #include "game/model.h"
 #include "game/field_obj.h"
 #include "game/model_funcs.h"
-
-struct __attribute__((aligned(16))) Vec3View {
-    float x, y, z;
-
-    Vec3View() {}
-
-    Vec3View(float a, float b, float c)
-    {
-        x = a;
-        y = b;
-        z = c;
-    }
-
-    Vec3View(const Vec3View &v)
-    {
-        x = v.x;
-        y = v.y;
-        z = v.z;
-    }
-};
+#include "game/vec_copy.h"
 
 struct Handle {
     Model *model;
 };
 
-static inline void SetPos(Model *m, const Vec3View *v)
+static inline void SetPos(Model *m, const Pos3W *v)
 {
     if (v) {
         m->position.x = v->x;
@@ -35,14 +16,14 @@ static inline void SetPos(Model *m, const Vec3View *v)
     }
 }
 
-extern "C" void FieldObj_SetPos(FieldObj *fieldObj, Vec3View v)
+extern "C" void FieldObj_SetPos(FieldObj *fieldObj, Pos3W v)
 {
     if (((Handle *)fieldObj->vars)->model) {
-        (*(Vec3View *)&fieldObj->moveFrom) = (*(Vec3View *)&fieldObj->moveTo) = Vec3View(0.0f, 0.0f, 0.0f);
+        (*(Pos3W *)&fieldObj->moveFrom) = (*(Pos3W *)&fieldObj->moveTo) = Pos3W(0.0f, 0.0f, 0.0f);
         fieldObj->moveTime = 0;
         fieldObj->moveDuration = 0;
         Model *m = ((Handle *)fieldObj->vars)->model;
-        (*(Vec3View *)&fieldObj->position) = v;
+        (*(Pos3W *)&fieldObj->position) = v;
         SetPos(m, &v);
         Model_BuildMatrix(m);
     }

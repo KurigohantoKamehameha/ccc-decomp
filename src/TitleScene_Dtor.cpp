@@ -2,7 +2,7 @@
 #include "game/mem_funcs.h"
 #include "game/task_funcs.h"
 #include "game/title_scene_funcs.h"
-extern "C" char TitleScene_vtable[1];
+#include "game/title_scene_globals.h"
 
 void TitleScene_Dtor(TitleScene *titleScene, int f)
 {

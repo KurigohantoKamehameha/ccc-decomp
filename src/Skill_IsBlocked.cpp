@@ -1,5 +1,6 @@
 #include "game/flag_funcs.h"
 #include "game/skill_funcs.h"
+#include "game/story_flags.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -11,7 +12,7 @@ int Skill_IsBlocked(int arg0)
     int *var_a0;
     unsigned int var_a1;
 
-    if (Flag_Get(0x3D) != 0) {
+    if (Flag_Get(FLAG_SKILLS_BLOCKED) != 0) {
         var_a1 = 0;
         var_a0 = &g_BlockedSkills;
     loop_2:

@@ -1,5 +1,6 @@
 #include "game/battle.h"
 #include "game/battle_funcs.h"
+#include "game/chara_ids.h"
 
 static inline int IsFoeKind(int kind)
 {
@@ -11,7 +12,7 @@ static inline int IsFoeKind(int kind)
 
 static inline int IsPlayerKind(int kind)
 {
-    if (kind == 0x11 || kind == 0x12 || kind == 0x13 || kind == 0x14 || kind == 0x26) {
+    if (kind == CHARA_SABER || kind == CHARA_ARCHER || kind == CHARA_CASTER || kind == CHARA_GILGAMESH || kind == CHARA_ELIZABETH_PARTNER) {
         return 1;
     }
     return 0;

@@ -3,6 +3,7 @@
 #include "game/effect_context_funcs.h"
 #include "game/vfpu_funcs.h"
 #include "game/force_anim_globals.h"
+#include "game/effect_context_globals.h"
 
 extern "C" {
 typedef struct __attribute__((aligned(16))) M4 {
@@ -18,8 +19,6 @@ typedef struct View {
     Vec3 corner[4];
 } View;
 
-extern View g_EffectContext;
-
 void EffectContext_UpdateFrustum(void)
 {
     M4 m;
@@ -33,38 +32,38 @@ void EffectContext_UpdateFrustum(void)
     float w;
     int i;
     EffectCamera_GetView(&m);
-    Vfpu_Mat4InverseRigid((Mat4A *)&g_EffectContext.view, (Mat4A *)&m);
-    g_EffectContext.view.r[3].x = 0.0f;
-    g_EffectContext.view.r[3].y = 0.0f;
-    g_EffectContext.view.r[3].z = 0.0f;
-    g_EffectContext.view.r[3].w = 1.0f;
+    Vfpu_Mat4InverseRigid((Mat4A *)&((View *)&g_EffectContext)->view, (Mat4A *)&m);
+    ((View *)&g_EffectContext)->view.r[3].x = 0.0f;
+    ((View *)&g_EffectContext)->view.r[3].y = 0.0f;
+    ((View *)&g_EffectContext)->view.r[3].z = 0.0f;
+    ((View *)&g_EffectContext)->view.r[3].w = 1.0f;
     EffectCamera_GetEye(&eye);
     EffectCamera_GetTarget(&at);
     Vfpu_Vec3Sub(&dir, &at, &eye);
-    Vfpu_Mat4Identity(&g_EffectContext.rot);
+    Vfpu_Mat4Identity(&((View *)&g_EffectContext)->rot);
     if (dir.x > 0.0f) {
         sceVfpuMatrix4RotY(
-            &g_EffectContext.rot, &g_EffectContext.rot, -sceVfpuScalarAtan(dir.z / dir.x) - D_08A1F750 * 0.5f);
+            &((View *)&g_EffectContext)->rot, &((View *)&g_EffectContext)->rot, -sceVfpuScalarAtan(dir.z / dir.x) - D_08A1F750 * 0.5f);
     } else if (dir.x < 0.0f) {
         sceVfpuMatrix4RotY(
-            &g_EffectContext.rot, &g_EffectContext.rot, D_08A1F750 * 0.5f - sceVfpuScalarAtan(dir.z / dir.x));
+            &((View *)&g_EffectContext)->rot, &((View *)&g_EffectContext)->rot, D_08A1F750 * 0.5f - sceVfpuScalarAtan(dir.z / dir.x));
     }
-    g_EffectContext.rot.r[3].x = 0.0f;
-    g_EffectContext.rot.r[3].y = 0.0f;
-    g_EffectContext.rot.r[3].z = 0.0f;
-    g_EffectContext.rot.r[3].w = 1.0f;
-    g_EffectContext.dist = EffectCamera_GetNear();
-    g_EffectContext.depth = 100.0f;
+    ((View *)&g_EffectContext)->rot.r[3].x = 0.0f;
+    ((View *)&g_EffectContext)->rot.r[3].y = 0.0f;
+    ((View *)&g_EffectContext)->rot.r[3].z = 0.0f;
+    ((View *)&g_EffectContext)->rot.r[3].w = 1.0f;
+    ((View *)&g_EffectContext)->dist = EffectCamera_GetNear();
+    ((View *)&g_EffectContext)->depth = 100.0f;
     EffectCamera_GetVec2B0((Vec4 *)&vp);
     aspect = vp.z / vp.w;
     h = Vfpu_Tanf(EffectCamera_GetFov() * 1.5f * 0.5f) * 100.0f;
     w = -(h / aspect);
     h = -h;
-    Vfpu_Vec3Set(&c[0], g_EffectContext.dist, 0.0f, h);
-    Vfpu_Vec3Set(&c[1], -g_EffectContext.dist, 0.0f, h);
-    Vfpu_Vec3Set(&c[2], 0.0f, -g_EffectContext.dist, w);
-    Vfpu_Vec3Set(&c[3], 0.0f, g_EffectContext.dist, w);
+    Vfpu_Vec3Set(&c[0], ((View *)&g_EffectContext)->dist, 0.0f, h);
+    Vfpu_Vec3Set(&c[1], -((View *)&g_EffectContext)->dist, 0.0f, h);
+    Vfpu_Vec3Set(&c[2], 0.0f, -((View *)&g_EffectContext)->dist, w);
+    Vfpu_Vec3Set(&c[3], 0.0f, ((View *)&g_EffectContext)->dist, w);
     for (i = 0; i < 4; i++)
-        Vfpu_Vec3Set(&g_EffectContext.corner[i], c[i].x, c[i].y, c[i].z);
+        Vfpu_Vec3Set(&((View *)&g_EffectContext)->corner[i], c[i].x, c[i].y, c[i].z);
 }
 }

@@ -5,9 +5,9 @@
 extern "C" {
 #endif
 extern int g_AssetCollisionCount;
-extern int g_AssetCollisions;
+extern int *g_AssetCollisions;
 extern int g_AssetModelCount;
-extern int g_AssetModels;
+extern int *g_AssetModels;
 #ifdef __cplusplus
 }
 #endif

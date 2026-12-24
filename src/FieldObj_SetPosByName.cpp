@@ -2,25 +2,13 @@
 #include "game/field_obj_list.h"
 #include "game/libc_funcs.h"
 #include "game/field_obj_globals.h"
-
-struct __attribute__((aligned(16))) LocalVec3 {
-    float x, y, z;
-
-    LocalVec3() {}
-
-    LocalVec3(const LocalVec3 &v)
-    {
-        x = v.x;
-        y = v.y;
-        z = v.z;
-    }
-};
+#include "game/vec_copy.h"
 
 extern "C" {
-void FieldObj_SetPos(FieldObj *, LocalVec3);
+void FieldObj_SetPos(FieldObj *, Pos3W);
 }
 
-extern "C" void FieldObj_SetPosByName(const char *name, int id, LocalVec3 pos)
+extern "C" void FieldObj_SetPosByName(const char *name, int id, Pos3W pos)
 {
     FieldObjNode *n = 0;
     FieldObj *o = 0;

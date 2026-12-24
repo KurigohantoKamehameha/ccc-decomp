@@ -5,14 +5,10 @@
 #include "game/option_menu_funcs.h"
 #include "game/res_table_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/option_menu_globals.h"
 
 extern "C" {
-typedef struct AssetBuffer {
-    void *data;
-    unsigned int size;
-} AssetBuffer;
 
-extern AssetBuffer g_OptionMenuText;
 extern const ScreenStateFunc OptionMenu_UpdateOpen_method;
 extern const ScreenStateFunc OptionMenu_Unload_method;
 extern char s_interface_option_msg_bin[1];

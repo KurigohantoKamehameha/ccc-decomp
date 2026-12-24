@@ -2,6 +2,7 @@
 #include "game/install_notice.h"
 #include "game/install_notice_funcs.h"
 #include "game/se_funcs.h"
+#include "game/se_ids.h"
 
 inline bool Idle()
 {
@@ -18,7 +19,7 @@ void InstallNotice_Update(InstallNotice *installNotice)
         break;
     case 2:
         if (Idle()) {
-            Se_Play(3);
+            Se_Play(SE_CONFIRM);
             installNotice->state = 3;
         }
         break;

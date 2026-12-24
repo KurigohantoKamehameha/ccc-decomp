@@ -4,22 +4,8 @@
 #include "game/name_entry_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/char_table_funcs.h"
+#include "game/vec_copy.h"
 extern "C" {
-struct __attribute__((aligned(16))) V {
-    float x, y;
-
-    V()
-    {
-        x = 0.0f;
-        y = 0.0f;
-    }
-
-    V(float a, float b)
-    {
-        x = a;
-        y = b;
-    }
-};
 
 struct P2 {
     int x, y;
@@ -36,10 +22,10 @@ extern int g_NameEntryColorReady0, g_NameEntryColorReady1, g_NameEntryColorReady
 extern Vec2 g_NameEntryColorPos0, g_NameEntryColorPos1, g_NameEntryColorPos2;
 extern const char *g_NameEntryHelp00Part;
 LayoutColor Layout_GetPartColor(Layout *, int);
-void Layout_GetPartPos(Layout *, int, V *);
-void Layout_SetPartOffsetNamed(Layout *, const char *, V *);
+void Layout_GetPartPos(Layout *, int, Vec2Zero *);
+void Layout_SetPartOffsetNamed(Layout *, const char *, Vec2Zero *);
 void Layout_ShowPartNamed(Layout *, const char *, int);
-void Layout_DrawText(Layout *, V *, Vec2 *, char *, int, int, int);
+void Layout_DrawText(Layout *, Vec2Zero *, Vec2 *, char *, int, int, int);
 
 inline int At(NameEntry *s)
 {
@@ -77,7 +63,7 @@ void NameEntry_UpdateTextColors(NameEntry *entry)
             g_NameEntryColorPos2.x = 19.0f;
             g_NameEntryColorPos2.y = 19.0f;
         }
-        V base;
+        Vec2Zero base;
         Layout_GetPartPos(&entry->layout, Layout_FindPart(&entry->layout, s_font_00_4), &base);
         base.y += g_NameEntryColorPos2.y * 0.5f - 1.0f;
         if (entry->tableMode == 3) {
@@ -92,7 +78,7 @@ void NameEntry_UpdateTextColors(NameEntry *entry)
                         memset(buf, 0, 4);
                         buf[0] = ch[0];
                         buf[1] = ch[1];
-                        V pos;
+                        Vec2Zero pos;
                         pos.x = base.x;
                         pos.y = base.y;
                         pos.x += g_NameEntryColorPos2.x * col + (col / 5) * 4 - (col / 5);
@@ -121,7 +107,7 @@ void NameEntry_UpdateTextColors(NameEntry *entry)
         }
     }
     {
-        V cur;
+        Vec2Zero cur;
         if (entry->column == 0) {
             cur.x = entry->column;
             cur.y = entry->tab * 21;

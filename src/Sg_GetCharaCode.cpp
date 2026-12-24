@@ -1,5 +1,6 @@
 #include "game/save.h"
 #include "game/sg_funcs.h"
+#include "game/chara_ids.h"
 
 extern "C" {
 extern char s_rin[1], s_ran[1], s_psl[1], s_zin[1], s_eli[1], s_mll_2[1], s_ner[1], s_emi[1], s_tam[1], s_gil[1],
@@ -20,16 +21,16 @@ char *Sg_GetCharaCode(int a, int k)
         break;
     case 6:
         switch (g_Save.chosenServantId) {
-        case 0x11:
+        case CHARA_SABER:
             r = s_ner;
             break;
-        case 0x12:
+        case CHARA_ARCHER:
             r = s_emi;
             break;
-        case 0x13:
+        case CHARA_CASTER:
             r = s_tam;
             break;
-        case 0x14:
+        case CHARA_GILGAMESH:
             r = s_gil;
             break;
         }

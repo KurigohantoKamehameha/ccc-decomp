@@ -14,6 +14,7 @@
 #include "game/sound_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/sound_globals.h"
+#include "game/chara_ids.h"
 
 extern "C" {
 
@@ -30,7 +31,7 @@ void BattleUnit_ReleaseHougu(BattleUnit *unit)
         File_Free((void *)unit->houguPack);
         unit->houguPack = 0;
     }
-    if (unit->kind == 0x12 || unit->kind == 0x21) {
+    if (unit->kind == CHARA_ARCHER || unit->kind == CHARA_ARCHER_3) {
         Layout_Release((Layout *)unit->layout);
         TexBank_Free(0x1F7);
         ResTable_Remove(0x7D1);

@@ -3,6 +3,7 @@
 #include "game/chara_assets_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/pak_funcs.h"
+#include "game/chara_ids.h"
 
 extern "C" {
 extern const char s_pack_sta_chara_pack_02d_02d[1], s_interface_chara_sta_cha_02d_02d_txb[1];
@@ -25,19 +26,19 @@ int CharaAssets_Release(CharacterAssets *assets)
     int costume = g_Save.servantCostume;
     partner = 2;
     switch (kind) {
-    case 17:
+    case CHARA_SABER:
         partner = 2;
         break;
-    case 18:
+    case CHARA_ARCHER:
         partner = 3;
         break;
-    case 19:
+    case CHARA_CASTER:
         partner = 4;
         break;
-    case 20:
+    case CHARA_GILGAMESH:
         partner = 5;
         break;
-    case 38:
+    case CHARA_ELIZABETH_PARTNER:
         partner = 6;
         costume = 0;
         break;

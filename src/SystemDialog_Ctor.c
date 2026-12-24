@@ -26,8 +26,6 @@ typedef struct S_List_Init_p0 {
     int f44;
 } S_List_Init_p0;
 
-extern int SystemDialog_vtable;
-
 int SystemDialog_Ctor(SystemDialog *p0)
 {
     MsgDialogTask *temp_v0;

@@ -2,9 +2,10 @@
 #define GAME_BATTLE_MEM_H
 
 typedef struct BattleMem {
-    unsigned int base;
-    unsigned int size;
-    unsigned int used;
+    void *data;
+    int size;
+    int used;
+    unsigned int flags;
 } BattleMem;
 
 #endif

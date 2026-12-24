@@ -11,6 +11,7 @@
 #include "game/system_dialog_funcs.h"
 #include "game/system_dialog.h"
 #include "game/system_dialog_globals.h"
+#include "game/se_ids.h"
 
 extern "C" {
 extern const ScreenStateFunc SaveMenu_UpdateClose_method;
@@ -37,7 +38,7 @@ void SaveMenu_UpdateTwoEntryMain(SaveMenu *saveMenu)
                 Layout_PlayMotion(&saveMenu->layout, m1, 1, 0);
                 SaveMenu_SetPhase(&saveMenu->state, 4);
                 SaveDialogTask_Request((SaveDialogTask *)g_SystemDialog->saveDialog, 2);
-                Se_Play(3);
+                Se_Play(SE_CONFIRM);
                 break;
             case 0: {
                 SaveMenu_SetPhase(&saveMenu->state, 2);
@@ -53,7 +54,7 @@ void SaveMenu_UpdateTwoEntryMain(SaveMenu *saveMenu)
                 }
                 int m2 = SaveMenu_GetDecideMotion(saveMenu);
                 Layout_PlayMotion(&saveMenu->layout, m2, 1, 0);
-                Se_Play(3);
+                Se_Play(SE_CONFIRM);
                 Save_SetResumePoint(m, saveMenu->resumeArea, saveMenu->resumeEntry);
                 SaveDialogTask_Request((SaveDialogTask *)g_SystemDialog->saveDialog, 0);
                 SaveData_SetIsClearData(0);
@@ -63,7 +64,7 @@ void SaveMenu_UpdateTwoEntryMain(SaveMenu *saveMenu)
         } else if (MenuInput_IsCrossPressed(0)) {
             i.initialized = 0;
             SaveMenu_SetState(&saveMenu->state, SaveMenu_UpdateClose_method, 0);
-            Se_Play(5);
+            Se_Play(SE_CANCEL);
         } else if (MenuInput_SelectUpDownWrap((Selection *)&i, saveMenu->entryCount, 0)) {
             if (0 == i.cursor) {
                 Layout_PlayMotion(&saveMenu->layout, 2, 1, 0);

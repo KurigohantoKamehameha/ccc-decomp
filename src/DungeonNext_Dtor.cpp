@@ -7,7 +7,7 @@
 #include "game/layout_res_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char DungeonNext_vtable[1];
+#include "game/dungeon_next_globals.h"
 
 void DungeonNext_Dtor(DungeonNext *next, int f)
 {

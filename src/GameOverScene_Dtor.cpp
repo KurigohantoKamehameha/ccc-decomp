@@ -2,7 +2,7 @@
 #include "game/game_over_scene_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char GameOverScene_vtable[1];
+#include "game/game_over_scene_globals.h"
 
 void GameOverScene_Dtor(GameOverScene *gameOverScene, int f)
 {

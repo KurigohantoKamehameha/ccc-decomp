@@ -6,7 +6,7 @@
 #include "game/osioki_funcs.h"
 #include "game/osioki_state_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char Osioki_vtable[1];
+#include "game/osioki_globals.h"
 
 void Osioki_Dtor(Osioki *osioki, int f)
 {

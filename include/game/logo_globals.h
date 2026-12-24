@@ -8,6 +8,7 @@ extern "C" {
 #endif
 extern Logo *g_Logo;
 extern int g_LogoImages[5];
+extern char Logo_vtable[];
 #ifdef __cplusplus
 }
 #endif

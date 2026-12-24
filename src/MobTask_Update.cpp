@@ -9,17 +9,13 @@
 #include "game/render_task_funcs.h"
 #include "game/vfpu_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/layout_globals.h"
 
 struct Cam {
     float scale;
     char p4[0xC];
     Vec2A pos;
 };
-
-extern "C" {
-extern Cam *g_LayoutCamera;
-extern Mat4A g_LayoutCameraMatrix;
-}
 
 inline Vec2A Sub2(const Vec2A &a, const Cam *b)
 {
@@ -44,11 +40,11 @@ int MobTask_Update(MobLayout *mobLayout, MobPart *mobPart)
             Vec2A p;
             p.x = b.m[12];
             p.y = b.m[13];
-            p = Sub2(p, g_LayoutCamera);
+            p = Sub2(p, ((Cam *)g_LayoutCamera));
             b.m[12] = p.x;
             b.m[13] = p.y;
-            if (g_LayoutCamera->scale != 1.0f)
-                Vfpu_Mat4Mul(&b, &g_LayoutCameraMatrix, &b);
+            if (((Cam *)g_LayoutCamera)->scale != 1.0f)
+                Vfpu_Mat4Mul(&b, ((Mat4A *)&g_LayoutCameraMatrix), &b);
         }
         Mob_Update((Mob *)mob);
         memcpy(&a, mob + 0x40, 0x40);

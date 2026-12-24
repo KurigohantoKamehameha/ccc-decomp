@@ -7,6 +7,7 @@ typedef struct ReizyuLeo ReizyuLeo;
 extern "C" {
 #endif
 extern ReizyuLeo *g_ReizyuLeo;
+extern char ReizyuLeo_vtable[];
 #ifdef __cplusplus
 }
 #endif

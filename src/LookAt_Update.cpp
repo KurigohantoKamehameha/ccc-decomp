@@ -6,6 +6,7 @@
 #include "game/vfpu_funcs.h"
 #include "game/look_at_funcs.h"
 #include "game/mat4_funcs.h"
+#include "game/vec_ops.h"
 
 struct __attribute__((aligned(16))) IMat {
     int m[16];
@@ -32,11 +33,6 @@ bool Angle_IsFar(float, float, float);
 float Angle_Diff(float, float);
 extern const double D_089A8560;
 Vec3 Angle_RotateY(const Vec3 *, float);
-}
-
-inline float Sq(const Vec3WA &v)
-{
-    return v.x * v.x + v.y * v.y + v.z * v.z;
 }
 
 inline void Fwd(Vec3WA &v)
@@ -129,7 +125,7 @@ void LookAt_Update(ActorMotion *motion, const Vec3WA *pos, const Vec3WA *rot, fl
         d.x = dx;
         d.y = 0.0f;
         d.z = dz;
-        float size = Sq(d);
+        float size = LengthSquared(d);
         float lim = motion->ignoreRange && motion->active ? 1000000.0f : motion->rangeSq;
         if (size > lim || !motion->hasTarget) {
             en = false;

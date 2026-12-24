@@ -6,6 +6,7 @@
 #include "game/layout_funcs.h"
 #include "game/menu_indicator_funcs.h"
 #include "game/choice_globals.h"
+#include "game/save.h"
 
 struct Model;
 
@@ -17,8 +18,6 @@ struct LayoutData {
 struct ChoiceLayout {
     LayoutData *data;
 };
-
-extern "C" void *g_GameState;
 
 struct Card {
     char pad[0x48];
@@ -42,7 +41,7 @@ void Choice_Update(Card *card)
 {
     Vec2A pos;
     Vec2A at;
-    if (g_GameState) {
+    if ((*(void * *)&g_GameState)) {
         return;
     }
     Choice_UpdateInput((Choice *)card);

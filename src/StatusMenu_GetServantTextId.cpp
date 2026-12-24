@@ -1,64 +1,65 @@
 #include "game/status_menu_funcs.h"
+#include "game/chara_ids.h"
 
 extern "C" {
 int StatusMenu_GetServantTextId(void *self, int kind, int level)
 {
     switch (kind) {
-    case 17:
+    case CHARA_SABER:
         switch (level) {
-        case 0:
+        case CHARA_MAN:
             return 0x28;
-        case 1:
+        case CHARA_WOMAN:
             return 0x29;
-        case 2:
+        case CHARA_RIN:
             return 0x2A;
-        case 3:
+        case CHARA_RANI:
             return 0x2B;
-        case 4:
+        case CHARA_SHINJI:
             return 0x2C;
         }
         break;
-    case 18:
+    case CHARA_ARCHER:
         switch (level) {
-        case 0:
+        case CHARA_MAN:
             return 0x2E;
-        case 1:
+        case CHARA_WOMAN:
             return 0x2F;
-        case 2:
+        case CHARA_RIN:
             return 0x30;
-        case 3:
+        case CHARA_RANI:
             return 0x31;
-        case 4:
+        case CHARA_SHINJI:
             return 0x32;
         }
         break;
-    case 19:
+    case CHARA_CASTER:
         switch (level) {
-        case 0:
+        case CHARA_MAN:
             return 0x34;
-        case 1:
+        case CHARA_WOMAN:
             return 0x35;
-        case 2:
+        case CHARA_RIN:
             return 0x36;
-        case 3:
+        case CHARA_RANI:
             return 0x37;
-        case 4:
+        case CHARA_SHINJI:
             return 0x38;
         }
         break;
-    case 20:
+    case CHARA_GILGAMESH:
         switch (level) {
-        case 0:
+        case CHARA_MAN:
             return 0x3A;
-        case 2:
+        case CHARA_RIN:
             return 0x3B;
-        case 3:
+        case CHARA_RANI:
             return 0x3D;
-        case 4:
+        case CHARA_SHINJI:
             return 0x3C;
         }
         break;
-    case 38:
+    case CHARA_ELIZABETH_PARTNER:
         return 0x40;
     }
     return -1;

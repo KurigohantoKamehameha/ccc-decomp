@@ -1,6 +1,7 @@
 #include "game/name_entry.h"
 #include "game/name_entry_funcs.h"
 #include "game/se_funcs.h"
+#include "game/se_ids.h"
 
 extern "C" {
 void NameEntry_WriteNickChar(NameEntry *screen, const char *ch)
@@ -9,7 +10,7 @@ void NameEntry_WriteNickChar(NameEntry *screen, const char *ch)
     int i;
     if (!ch)
         return;
-    Se_Play(8);
+    Se_Play(SE_ENTER_CHAR);
     int next = screen->nickCursor + 1;
     int offset = 6;
     if (next >= 5) {

@@ -1,7 +1,7 @@
 #include "game/char_table.h"
 #include "game/char_table_funcs.h"
 #include "game/mem_funcs.h"
-extern "C" char CharTable_vtable[1];
+#include "game/char_table_globals.h"
 
 void CharTable_Dtor(CharTable *charTable, int f)
 {

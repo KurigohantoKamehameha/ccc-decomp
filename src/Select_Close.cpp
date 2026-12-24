@@ -2,6 +2,7 @@
 #include "game/mob_funcs.h"
 #include "game/select_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/select_globals.h"
 
 struct S1;
 
@@ -12,14 +13,12 @@ struct S1 {
     int mob;
 };
 
-extern "C" S1 *D_08A29524;
-
 void Select_Close(void)
 {
-    if (!(D_08A29524 == 0)) {
-        Mob_Delete((Mob *)D_08A29524->mob);
-        MenuIndicator_Release((Layout *)((char *)D_08A29524 + 80));
-        D_08A29524->done = 0x1;
+    if (!(((S1 *)D_08A29524) == 0)) {
+        Mob_Delete((Mob *)((S1 *)D_08A29524)->mob);
+        MenuIndicator_Release((Layout *)((char *)((S1 *)D_08A29524) + 80));
+        ((S1 *)D_08A29524)->done = 0x1;
         D_08A29524 = 0;
     }
     return;

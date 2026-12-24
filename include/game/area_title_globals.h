@@ -7,6 +7,7 @@ typedef struct AreaTitle AreaTitle;
 extern "C" {
 #endif
 extern AreaTitle *g_AreaTitle;
+extern char AreaTitle_vtable[];
 #ifdef __cplusplus
 }
 #endif

@@ -7,6 +7,7 @@ typedef struct Reizyu Reizyu;
 extern "C" {
 #endif
 extern Reizyu *g_Reizyu;
+extern char Reizyu_vtable[];
 #ifdef __cplusplus
 }
 #endif

@@ -3,17 +3,11 @@
 #include "game/layout_part_funcs.h"
 #include "game/layout_res_funcs.h"
 #include "game/mob_funcs.h"
+#include "game/vec_copy.h"
 
 extern "C" {
 void *__vec_new(void *, int, int, void *);
 }
-
-struct Zero {
-    float x, y, z;
-    int w;
-
-    Zero(float a, float b, float c) : x(a), y(b), z(c) {}
-};
 
 void Layout_Setup(Layout *layout, int id, int packId, int bank, unsigned char reset, unsigned char shared)
 {
@@ -42,8 +36,8 @@ void Layout_Setup(Layout *layout, int id, int packId, int bank, unsigned char re
     if (layout->parts) {
         for (int i = 0; i < layout->partCount; i++) {
             layout->parts[i].alphaStep = 0x20;
-            Zero z(0.0f, 0.0f, 0.0f);
-            *(Zero *)&layout->parts[i] = z;
+            Pos3W z(0.0f, 0.0f, 0.0f);
+            *(Pos3W *)&layout->parts[i] = z;
             layout->parts[i].image = Mob_GetPartImage(layout->mob->layout, i, Layout_GetLayer(layout));
             layout->parts[i].flags = 0;
             layout->parts[i].maxAlpha = 0xFF;

@@ -5,7 +5,7 @@
 #include "game/staff_roll_funcs.h"
 #include "game/staff_roll_state_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char StaffRoll_vtable[1];
+#include "game/staff_roll_globals.h"
 
 void StaffRoll_Dtor(StaffRoll *roll, int f)
 {

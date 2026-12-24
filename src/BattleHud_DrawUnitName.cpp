@@ -6,6 +6,7 @@
 #include "game/battle_funcs.h"
 #include "game/chara_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/chara_ids.h"
 
 struct BattleUnitView : BattleUnit {
     int Id() const { return kind; }
@@ -339,48 +340,48 @@ void BattleHud_DrawUnitName(BattleUnitView *view, int which, int pri)
     } else {
         tex = 0x1F4003B;
         switch (id) {
-        case 0x11:
-        case 0x1E:
+        case CHARA_SABER:
+        case CHARA_GAWAIN:
             u = 0x0;
             v = 0x0;
             break;
-        case 0x12:
+        case CHARA_ARCHER:
             u = 0x0;
             v = 0x10;
             break;
-        case 0x13:
+        case CHARA_CASTER:
             u = 0x0;
             v = 0x20;
             break;
-        case 0x14:
+        case CHARA_GILGAMESH:
             u = 0x0;
             v = 0x60;
             break;
-        case 0x26:
+        case CHARA_ELIZABETH_PARTNER:
             u = 0x0;
             v = 0x70;
             break;
-        case 0x20:
-        case 0x27:
+        case CHARA_BB_MOONCANCER:
+        case CHARA_BB:
             u = 0xA0;
             v = 0x0;
             w = 0x60;
             break;
-        case 0x15:
-        case 0x24:
+        case CHARA_CU_CHULAINN:
+        case CHARA_ELIZABETH:
             u = 0x50;
             v = 0x30;
             break;
-        case 0x25:
+        case CHARA_ELIZABETH_2:
             u = 0x50;
             v = 0x40;
             break;
-        case 0x22:
-        case 0x23:
+        case CHARA_PASSIONLIP:
+        case CHARA_MELTLILITH:
             u = 0x50;
             v = 0x0;
             break;
-        case 0x29:
+        case CHARA_KARNA:
             if (act->charaId == 0x4C) {
                 u = 0x50;
                 v = 0x60;
@@ -389,12 +390,12 @@ void BattleHud_DrawUnitName(BattleUnitView *view, int which, int pri)
                 v = 0x30;
             }
             break;
-        case 0x28:
+        case CHARA_KIARA:
             u = 0xA0;
             v = 0x10;
             w = 0x60;
             break;
-        case 0x18:
+        case CHARA_ROBIN:
             u = 0xA0;
             v = 0x20;
             break;
@@ -402,28 +403,28 @@ void BattleHud_DrawUnitName(BattleUnitView *view, int which, int pri)
             u = 0x50;
             v = 0x10;
             break;
-        case 0x21:
+        case CHARA_ARCHER_3:
             u = 0x50;
             v = 0x20;
             break;
-        case 0x2D:
+        case CHARA_CASTER_3:
             u = 0x50;
             v = 0x50;
             break;
         case 0x2A:
-        case 0x2B:
-        case 0x2C:
-        case 0x2E:
+        case CHARA_ARCHER_2:
+        case CHARA_CASTER_2:
+        case CHARA_GILGAMESH_2:
             u = 0x50;
             v = 0x70;
             break;
-        case 0x1F:
+        case CHARA_GAWAIN_2:
             u = 0xA0;
             v = 0x30;
             break;
         case 0x16:
         case 0x17:
-        case 0x1A:
+        case CHARA_ROBIN_2:
         case 0x1B:
         case 0x1C:
         case 0x1D:

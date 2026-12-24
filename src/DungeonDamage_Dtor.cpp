@@ -2,7 +2,7 @@
 #include "game/dungeon_damage_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char DungeonDamage_vtable[1];
+#include "game/dungeon_damage_globals.h"
 
 void DungeonDamage_Dtor(DungeonDamage *dungeonDamage, int f)
 {

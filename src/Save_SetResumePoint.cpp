@@ -1,10 +1,14 @@
+#include "game/chara_ids.h"
 #include "game/actor_funcs.h"
+#include "game/chara_ids.h"
 #include "game/save.h"
 #include "game/flag_funcs.h"
 #include "game/save_funcs.h"
 #include "game/var_funcs.h"
 #include "game/chara_pack_entry_globals.h"
 #include "game/save_globals.h"
+#include "game/story_flags.h"
+#include "game/story_vars.h"
 
 inline int Fix(int v)
 {
@@ -57,34 +61,34 @@ void Save_SetResumePoint(int mode, int a, int b)
         g_Save.clearCount++;
         g_Save.clearCount = Clamp(g_Save.clearCount, 0, 9999);
         g_Save.startFlags |= 4;
-        Flag_Set(0x71, 1);
+        Flag_Set(FLAG_GAME_CLEARED, 1);
         Flag_Set(0x7F, 1);
         switch (*((short *)&g_Save.servantParam)) {
-        case 0x11:
-            Flag_Set(0x72, 1);
-            Var_Set(0x5B, g_Save.servantLevel);
+        case CHARA_SABER:
+            Flag_Set(FLAG_CLEARED_WITH_SABER, 1);
+            Var_Set(VAR_SABER_CLEAR_LEVEL, g_Save.servantLevel);
             break;
-        case 0x12:
-            Flag_Set(0x73, 1);
-            Var_Set(0x5C, g_Save.servantLevel);
+        case CHARA_ARCHER:
+            Flag_Set(FLAG_CLEARED_WITH_ARCHER, 1);
+            Var_Set(VAR_ARCHER_CLEAR_LEVEL, g_Save.servantLevel);
             break;
-        case 0x13:
-            Flag_Set(0x74, 1);
-            Var_Set(0x5D, g_Save.servantLevel);
+        case CHARA_CASTER:
+            Flag_Set(FLAG_CLEARED_WITH_CASTER, 1);
+            Var_Set(VAR_CASTER_CLEAR_LEVEL, g_Save.servantLevel);
             break;
-        case 0x14:
-            Flag_Set(0x75, 1);
-            Var_Set(0x5E, g_Save.servantLevel);
+        case CHARA_GILGAMESH:
+            Flag_Set(FLAG_CLEARED_WITH_GILGAMESH, 1);
+            Var_Set(VAR_GILGAMESH_CLEAR_LEVEL, g_Save.servantLevel);
             break;
         }
         if (Flag_Get(0x65))
             Flag_Set(0x77, 1);
         else if (Flag_Get(0x64))
             Flag_Set(0x76, 1);
-        if (g_Save.playerProfile == 0)
-            Flag_Set(0x79, 1);
+        if (g_Save.playerProfile == CHARA_MAN)
+            Flag_Set(FLAG_CLEARED_AS_MAN, 1);
         else
-            Flag_Set(0x7A, 1);
+            Flag_Set(FLAG_CLEARED_AS_WOMAN, 1);
         break;
     }
 }

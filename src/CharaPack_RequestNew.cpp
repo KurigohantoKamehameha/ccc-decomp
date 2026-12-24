@@ -1,4 +1,5 @@
 #include "game/chara_pack_funcs.h"
+#include "game/chara_pack_entry.h"
 
 struct Entry {
     int used;
@@ -14,12 +15,10 @@ struct Entry {
     char pAF[0x11];
 };
 
-extern "C" Entry *g_CharaPackEntries;
-
 void CharaPack_RequestNew(const char *name, int a)
 {
     for (int i = 0; i < 50; i++) {
-        Entry *e = &g_CharaPackEntries[i];
+        Entry *e = (Entry *)&g_CharaPackEntries[i];
         if (!e->used) {
             e->used = 1;
             CharaPack_RequestByName((int)e, (int)name, a);

@@ -4,16 +4,16 @@
 #include "game/layout_funcs.h"
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
+#include "game/area_title_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int AreaTitle_vtable;
 
 void *AreaTitle_Ctor(void *arg0, int arg1)
 {
     Task_Ctor((Task *)arg0, 0);
-    (*(int **)((char *)arg0 + 0x44)) = &AreaTitle_vtable;
+    (*(int **)((char *)arg0 + 0x44)) = (int *)&AreaTitle_vtable;
     Layout_Init((Layout *)(void *)((signed char *)arg0 + 0x50));
     (*(int *)((char *)arg0 + 0xB0)) = 0;
     (*(int *)((char *)arg0 + 0xB4)) = arg1;

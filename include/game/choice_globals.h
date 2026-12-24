@@ -7,6 +7,7 @@ typedef struct Choice Choice;
 extern "C" {
 #endif
 extern Choice *g_Choice;
+extern char Choice_vtable[];
 extern char D_089BCD18[];
 #ifdef __cplusplus
 }

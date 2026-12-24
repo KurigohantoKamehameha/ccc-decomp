@@ -7,6 +7,7 @@ typedef struct DungeonNext DungeonNext;
 extern "C" {
 #endif
 extern DungeonNext *g_DungeonNext;
+extern char DungeonNext_vtable[];
 #ifdef __cplusplus
 }
 #endif

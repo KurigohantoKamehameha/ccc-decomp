@@ -23,6 +23,7 @@
 #include "game/bg_field_globals.h"
 #include "game/sound_globals.h"
 #include "game/sound_bank_globals.h"
+#include "game/story_vars.h"
 
 extern "C" {
 struct Mo {
@@ -278,16 +279,16 @@ void BgField_Load(BgFieldView *o, int id)
                             int var = -1;
                             switch (tex) {
                             case 0x50:
-                                var = Var_Get(0xE);
+                                var = Var_Get(VAR_RIN_COSTUME);
                                 break;
                             case 0x51:
-                                var = Var_Get(0xF);
+                                var = Var_Get(VAR_RANI_COSTUME);
                                 break;
                             case 0x52:
-                                var = Var_Get(0x10);
+                                var = Var_Get(VAR_SHINJI_COSTUME);
                                 break;
                             case 0x58:
-                                var = Var_Get(0x11);
+                                var = Var_Get(VAR_LEO_COSTUME);
                                 break;
                             }
                             if (idx != var)

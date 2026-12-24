@@ -7,7 +7,7 @@
 #include "game/sg_dir_state_funcs.h"
 #include "game/surface_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char SgDir_vtable[1];
+#include "game/sg_dir_globals.h"
 extern "C" void __vec_delete(void *, int, int, void *, int, int);
 
 void SgDir_Dtor(SgDir *dir, int f)

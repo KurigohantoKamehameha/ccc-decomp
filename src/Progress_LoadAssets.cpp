@@ -7,16 +7,12 @@
 #include "game/res_table_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/layout_globals.h"
+#include "game/progress_globals.h"
 
 extern "C" {
-typedef struct AssetBuffer {
-    void *data;
-    unsigned int size;
-} AssetBuffer;
 
 typedef struct StateHandler StateHandler;
 
-extern AssetBuffer g_ProgressText;
 extern const char s_interface_progress_pro_all_dat[1];
 extern const char s_interface_progress_pgst_mot_mob[1];
 extern const char s_interface_progress_0000_txb[1];

@@ -25,14 +25,10 @@
 #include "game/vfpu_funcs.h"
 #include "game/angle_funcs.h"
 #include "game/camera_globals.h"
-
-struct __attribute__((aligned(16))) VA {
-    float x, y, z;
-
-    VA(float a, float b, float c) : x(a), y(b), z(c) {}
-
-    VA(const VA &o) : x(o.x), y(o.y), z(o.z) {}
-};
+#include "game/field_obj_globals.h"
+#include "game/script_context_globals.h"
+#include "game/vec_copy.h"
+#include "game/vec_ops.h"
 
 struct FO {
     char p0[0x4C];
@@ -101,9 +97,6 @@ struct Cam {
     Vec3WA rot;
 };
 
-extern "C" Cam g_ScriptContext;
-extern "C" Script g_FieldObjScripts[1];
-extern "C" int g_FieldObjLists[1];
 extern "C" int FieldObj_FindScriptEntry(int, const char *, int *, int *);
 extern "C" void *BgField_GetDesign(void);
 extern "C" void **BgField_GetMap(void);
@@ -142,18 +135,9 @@ extern "C" void FieldObj_RestoreColorAll(void);
 extern "C" void FieldObj_DarkenAll(void);
 extern "C" void FieldObj_AttachToActor(int *, int, int, int);
 extern "C" void FieldObj_DetachFromActor(int *, int);
-extern "C" void FieldObj_MoveByName(int *, int, VA, int);
-extern "C" void FieldObj_SetPosByName(int *, int, VA);
+extern "C" void FieldObj_MoveByName(int *, int, Pos3W, int);
+extern "C" void FieldObj_SetPosByName(int *, int, Pos3W);
 extern "C" FO *FieldObj_FindById(int);
-
-inline void SubTo(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
-{
-    Vec3A r;
-    Vfpu_Vec3Sub(&r, &a, &b);
-    o.x = r.x;
-    o.y = r.y;
-    o.z = r.z;
-}
 
 inline Vec4A Dir(const Vec4A &v)
 {
@@ -202,7 +186,7 @@ struct Deletable {
     virtual ~Deletable();
 };
 
-#define G g_ScriptContext.obj
+#define G ((Cam *)&g_ScriptContext)->obj
 #define F(k) (((float *)s->pc)[k])
 #define SKIPSTR()                                                                                                      \
     do {                                                                                                               \
@@ -240,7 +224,7 @@ int *ScriptOp_FieldObj(Script *s)
         FO *o = 0;
         Vec3WA *ps = &sc;
         if (FieldObj_FindScriptEntry(-1, (const char *)(p + 6), &au0, &au1)) {
-            o = FieldObj_New(g_FieldObjLists[*a], au0, au1, &pos, ps, &rot, 0, 0);
+            o = FieldObj_New((int)(g_FieldObjLists[*a]), au0, au1, &pos, ps, &rot, 0, 0);
             strcpy(o->name, (char *)s->pc + 0x18);
         } else if (BgField_GetDesign()) {
             int i;
@@ -253,7 +237,7 @@ int *ScriptOp_FieldObj(Script *s)
             if (i != n) {
                 void **l = BgField_GetMap();
                 if (l && *l) {
-                    o = FieldObj_New(g_FieldObjLists[*a], 0, 0, &pos, ps, &rot, 0,
+                    o = FieldObj_New((int)(g_FieldObjLists[*a]), 0, 0, &pos, ps, &rot, 0,
                         FieldModel_AcquireInstance((int *)(((void **)*l)[i])));
                     BgField_LoadCurrentFld(o, i);
                     strcpy(o->name, (char *)s->pc + 0x18);
@@ -301,7 +285,7 @@ int *ScriptOp_FieldObj(Script *s)
         void *e = (void *)FieldAsset_GetProp(*b);
         if (e) {
             FieldObj_FindScriptEntry(-1, (const char *)e + 4, &u0, &u1);
-            FO *f = FieldObj_New(g_FieldObjLists[*a], u0, u1, &pos, ps, &rot, 0, FieldModel_AcquireInstance((int *)e));
+            FO *f = FieldObj_New((int)(g_FieldObjLists[*a]), u0, u1, &pos, ps, &rot, 0, FieldModel_AcquireInstance((int *)e));
             if (f)
                 strcpy(f->name, (const char *)e + 4);
             o = f;
@@ -401,7 +385,7 @@ int *ScriptOp_FieldObj(Script *s)
             d = Box_GetDistance((Vec4 *)&cp, (Vec4 *)&v0, (Vec4 *)&av1, &m);
         } else {
             Vec3WA st;
-            SubTo(st, G->pos, cp);
+            Sub(st, G->pos, cp);
             cp = st;
             d = Vfpu_Sqrtf(cp.x * cp.x + cp.y * cp.y + cp.z * cp.z);
         }
@@ -504,7 +488,7 @@ int *ScriptOp_FieldObj(Script *s)
         Vec4A *pq;
         pq = &q;
         tmp = G->tgt;
-        SubTo(st, tmp, G->pos);
+        Sub(st, tmp, G->pos);
         tmp = st;
         yaw = sceVfpuScalarAtan2(tmp.x, tmp.z);
         apitch = Vec3_GetPitch((Vec3 *)&tmp);
@@ -540,21 +524,21 @@ int *ScriptOp_FieldObj(Script *s)
         Vec3WA sc;
         Vec3WA rot;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        if (g_ScriptContext.player) {
+        if (((Cam *)&g_ScriptContext)->player) {
             sc.x = 1.0f;
             sc.y = 1.0f;
             sc.z = 1.0f;
             Vec3WA *ps = &sc;
-            pos.x = g_ScriptContext.pos.x;
-            pos.y = g_ScriptContext.pos.y;
-            pos.z = g_ScriptContext.pos.z;
-            rot.x = g_ScriptContext.rot.x;
-            rot.y = g_ScriptContext.rot.y;
-            rot.z = g_ScriptContext.rot.z;
-            FO *f = FieldObj_New(g_FieldObjLists[*(int *)((char *)g_ScriptContext.player + 0x18)],
-                *(int *)((char *)g_ScriptContext.player + 0x10) + 10, *a, &pos, ps, &rot, 0, 0);
+            pos.x = ((Cam *)&g_ScriptContext)->pos.x;
+            pos.y = ((Cam *)&g_ScriptContext)->pos.y;
+            pos.z = ((Cam *)&g_ScriptContext)->pos.z;
+            rot.x = ((Cam *)&g_ScriptContext)->rot.x;
+            rot.y = ((Cam *)&g_ScriptContext)->rot.y;
+            rot.z = ((Cam *)&g_ScriptContext)->rot.z;
+            FO *f = FieldObj_New((int)(g_FieldObjLists[*(int *)((char *)((Cam *)&g_ScriptContext)->player + 0x18)]),
+                *(int *)((char *)((Cam *)&g_ScriptContext)->player + 0x10) + 10, *a, &pos, ps, &rot, 0, 0);
             if (f) {
-                f->actor = (Actor *)g_ScriptContext.player;
+                f->actor = (Actor *)((Cam *)&g_ScriptContext)->player;
                 f->flags |= 0x20000000;
             }
             s->res2 = s->res = (int)f;
@@ -636,7 +620,7 @@ int *ScriptOp_FieldObj(Script *s)
         float *fa;
         float d;
         s->pc = Script_ReadOpOperand(s, s->pc, (int **)&fa);
-        SubTo(d0, G->tgt, G->pos);
+        Sub(d0, G->tgt, G->pos);
         d1 = d0;
         d = Vfpu_Sqrtf(d1.x * d1.x + d1.y * d1.y + d1.z * d1.z);
         s->res2 = (d <= *fa) ? (s->res = 1) : (s->res = 0);
@@ -1036,7 +1020,7 @@ int *ScriptOp_FieldObj(Script *s)
         float y = ((float *)q)[3];
         float z = ((float *)q)[4];
         int e = q[5];
-        VA v(x, y, z);
+        Pos3W v(x, y, z);
         FieldObj_MoveByName((int *)name, k, v, e);
         s->pc += 6;
         break;
@@ -1047,7 +1031,7 @@ int *ScriptOp_FieldObj(Script *s)
         s->pc = (int *)((char *)s->pc + (((((n = strlen(name) + 1) + 3) & ~3) / 4) * sizeof(int)));
         int *q = s->pc;
         int k = q[1];
-        VA v(((float *)q)[2], ((float *)q)[3], ((float *)q)[4]);
+        Pos3W v(((float *)q)[2], ((float *)q)[3], ((float *)q)[4]);
         FieldObj_SetPosByName((int *)name, k, v);
         s->pc += 5;
         break;

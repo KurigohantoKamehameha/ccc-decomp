@@ -1,7 +1,7 @@
 #include "game/panel_surface.h"
 #include "game/mem_funcs.h"
 #include "game/surface_funcs.h"
-extern "C" char Surface_vtable[1];
+#include "game/surface_globals.h"
 
 void Surface_Dtor(Surface *surface, int f)
 {

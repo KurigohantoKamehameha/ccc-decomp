@@ -22,6 +22,7 @@
 #include "game/screen_fx_funcs.h"
 #include "game/script_funcs.h"
 #include "game/select_funcs.h"
+#include "game/story_flags.h"
 extern "C" {
 struct Pad {
     char p0[0x14];
@@ -54,7 +55,6 @@ struct Field {
 };
 
 extern Pad g_Pad;
-extern GameState g_GameState;
 
 void FieldScene_Update(Field *s)
 {
@@ -113,7 +113,7 @@ void FieldScene_Update(Field *s)
                             if (Flag_Get(0x1E)) {
                                 Field_HideObjective();
                                 SaveMenu_Open(4, -1, -1);
-                            } else if (!Flag_Get(0x3A)) {
+                            } else if (!Flag_Get(FLAG_MAIN_MENU_LOCKED)) {
                                 Field_HideObjective();
                                 MainMenu_RequestEquip((MainMenu *)MainMenu_GetInstance());
                                 GameState_Set(1);
@@ -124,7 +124,7 @@ void FieldScene_Update(Field *s)
                     if (!(s->flags & 1))
                         return;
                     if (g_GameState.flags & GAME_DUNGEON) {
-                        if (!Flag_Get(0x44)) {
+                        if (!Flag_Get(FLAG_DUNGEON_MENU_LOCKED)) {
                             Field_HideObjective();
                             if (!(g_GameState.flags & 0x8000)) {
                                 Actor *a = Actor_FindByKind(0);
@@ -132,7 +132,7 @@ void FieldScene_Update(Field *s)
                                     GameState_Set(1);
                             }
                         }
-                    } else if (!Flag_Get(0x40)) {
+                    } else if (!Flag_Get(FLAG_SELECT_LOCKED)) {
                         Field_HideObjective();
                         if (Select_Show())
                             GameState_Set(1);

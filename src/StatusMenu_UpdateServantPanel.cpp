@@ -2,6 +2,7 @@
 #include "game/layout.h"
 #include "game/status_menu_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/chara_ids.h"
 extern "C" {
 struct __attribute__((aligned(16))) V {
     float x, y;
@@ -49,20 +50,20 @@ void StatusMenu_UpdateServantPanel(StatusMenu *statusMenu)
     int id = -1;
     Layout *l = (Layout *)s->lay;
     switch (g_Save.servantId) {
-    case 0x11:
+    case CHARA_SABER:
         id = 0x136001C;
         break;
-    case 0x12:
+    case CHARA_ARCHER:
         id = 0x136001D;
         break;
-    case 0x13:
+    case CHARA_CASTER:
         id = 0x136001E;
         break;
-    case 0x14:
+    case CHARA_GILGAMESH:
         id = 0x1360051;
         Layout_SetPartNamed(l, s_st_class, 0x136004C);
         break;
-    case 0x26:
+    case CHARA_ELIZABETH_PARTNER:
         id = 0x1360052;
         break;
     }

@@ -7,6 +7,7 @@ typedef struct TriggerUse TriggerUse;
 extern "C" {
 #endif
 extern TriggerUse *g_TriggerUse;
+extern char TriggerUse_vtable[];
 #ifdef __cplusplus
 }
 #endif

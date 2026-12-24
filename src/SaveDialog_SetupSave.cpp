@@ -1,5 +1,6 @@
 #include "game/save_dialog_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/save.h"
 
 extern "C" {
 typedef struct FileData {
@@ -50,7 +51,6 @@ typedef struct Ctx {
     int dataSize;
 } Ctx;
 struct Save;
-extern struct Save g_Save;
 void SaveData_FormatSfo(Ctx *, Param *);
 void *SaveData_LoadIconFile(Ctx *, int, int *);
 

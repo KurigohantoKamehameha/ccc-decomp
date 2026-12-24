@@ -4,6 +4,7 @@
 #include "game/sg.h"
 #include "game/sg_funcs.h"
 #include "game/sg_globals.h"
+#include "game/chara_ids.h"
 
 extern "C" {
 
@@ -13,19 +14,19 @@ Layout *Sg_GetEntryLayout(Sg *screen, int kind)
         return 0;
     if (kind == 6) {
         switch (g_Save.chosenServantId) {
-        case 17: {
+        case CHARA_SABER: {
             Layout *base = ((Layout *)&screen->items);
             return base + 8;
         }
-        case 18: {
+        case CHARA_ARCHER: {
             Layout *base = ((Layout *)&screen->items);
             return base + 9;
         }
-        case 19: {
+        case CHARA_CASTER: {
             Layout *base = ((Layout *)&screen->items);
             return base + 10;
         }
-        case 20: {
+        case CHARA_GILGAMESH: {
             Layout *base = ((Layout *)&screen->items);
             return base + 11;
         }

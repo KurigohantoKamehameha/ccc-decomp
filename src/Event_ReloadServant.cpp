@@ -10,6 +10,7 @@
 #include "game/event_res_funcs.h"
 #include "game/var_funcs.h"
 #include "game/event_globals.h"
+#include "game/story_vars.h"
 
 void Event_ReloadServant(Event *o, int kind)
 {
@@ -39,7 +40,7 @@ void Event_ReloadServant(Event *o, int kind)
             CharaData_Free((CharacterData *)r);
         if (k == 1) {
             w = ((char *)&g_Save.servantParam);
-            Var_Set(0x13, who);
+            Var_Set(VAR_SERVANT_COSTUME, who);
             x = 1;
         }
         CharaPack_ReleaseByCharaId(id);

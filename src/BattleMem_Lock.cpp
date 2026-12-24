@@ -1,19 +1,9 @@
 #include "game/battle_mem_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/volatile_mem_funcs.h"
+#include "game/battle_mem_globals.h"
 
 extern "C" {
-typedef struct Cache
-{
-    void *data;
-    int size;
-    int used;
-    unsigned int flags;
-} Cache;
-
-extern Cache g_BattleMem;
-extern void *g_BattleMemBase;
-extern int g_BattleMemSize;
 
 int BattleMem_Lock(void)
 {

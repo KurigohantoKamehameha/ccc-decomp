@@ -8,6 +8,6 @@ extern int D_08A2962C;
 void Poem_InitGlobal(void)
 {
     *((int *)(((signed char *)(&g_PoemPos)) + 4)) = (*((int *)(((signed char *)(&g_PoemPos)) + 0)) = 0);
-    __record_needed_destruction(&D_08A2962C, &g_PoemPos);
+    __record_needed_destruction(&D_08A2962C, (int *)&g_PoemPos);
 }
 }

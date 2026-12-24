@@ -8,6 +8,7 @@ extern "C" {
 #include "game/menu_input_funcs.h"
 #include "game/se_funcs.h"
 #include "game/layout_globals.h"
+#include "game/se_ids.h"
 
 struct MenuState {
     char pad00[16];
@@ -47,15 +48,15 @@ void InfoMatrix_UpdateList(Screen *screen)
         int group = selection->group;
         if (MenuInput_IsCirclePressed(-1)) {
             if (InfoMatrix_IsCharaKnown((InfoMatrix *)screen, group) == 1) {
-                Se_Play(3);
+                Se_Play(SE_CONFIRM);
                 InfoMatrix_SelectChara((InfoMatrix *)screen, (void *)group);
                 InfoMatrix_SetPhase((ScreenState *)&screen->state, 3);
             } else {
-                Se_Play(7);
+                Se_Play(SE_REFUSED);
             }
         } else if (MenuInput_IsCrossPressed(0)) {
             InfoMatrix_SetPhase((ScreenState *)&screen->state, 5);
-            Se_Play(5);
+            Se_Play(SE_CANCEL);
         } else {
             AssetSelection next;
             next.group = screen->state.selection.group;

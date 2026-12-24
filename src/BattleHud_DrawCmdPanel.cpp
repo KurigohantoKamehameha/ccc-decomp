@@ -2,6 +2,7 @@
 #include "game/vec_copy.h"
 #include "game/selection_parts.h"
 #include "game/battle_cmd_funcs.h"
+#include "game/battle_hud_globals.h"
 
 union Color {
     struct {
@@ -101,7 +102,6 @@ struct MsgTail {
 };
 
 extern "C" {
-extern MsgTable g_BattleHudCmdParts;
 extern const char s_seal_02[1], s_seal_01_01[1], s_btl_slt_08[1], s_btl_slt_01[1], s_seal_01_02[1], s_seal_01_00[1],
     s_btl_no_03_00[1], s_btl_csr_00[1], s_cdc_icon_pc[1], s_cdc_bg_pc[1], s_cdc_icon_enm[1], s_cdc_bg_enm[1],
     s_btl_sign_00[1];
@@ -158,7 +158,7 @@ extern "C" void BattleHud_DrawCmdPanel(BattleHud *hud)
     pos.x = 0.0f;
     pos.y = 0.0f;
     pos.z = 0.0f;
-    Layout_ReadPartPosColor((S *)hud, ((const MsgTail *)&g_BattleHudCmdParts)->v[0], &pos, &col);
+    Layout_ReadPartPosColor((S *)hud, ((const MsgTail *)((MsgTable *)g_BattleHudCmdParts))->v[0], &pos, &col);
     Battle *b = Battle_Get();
     if (!b)
         return;
@@ -265,7 +265,7 @@ extern "C" void BattleHud_DrawCmdPanel(BattleHud *hud)
     else if (idx >= sizeof(g_CmdPanelCountImages) / sizeof(g_CmdPanelCountImages[0]))
         idx = 5;
     Layout_SetPartNamed((S *)hud, s_btl_no_03_00, g_CmdPanelCountImages[idx]);
-    Layout_ReadPartPosColor((S *)hud, g_BattleHudCmdParts.a[4], &pos, &col);
+    Layout_ReadPartPosColor((S *)hud, ((MsgTable *)g_BattleHudCmdParts)->a[4], &pos, &col);
     if (unit && unit->Is(8))
         BattleHud_DrawSprite(pos.x - 109.0f, pos.y + 55.0f, 1.0f, 1.0f, 0.0f, col.a << 24 | 0xFFFFFF, 0x100, 0,
             0x1F400AB, 0, 12, true, true);

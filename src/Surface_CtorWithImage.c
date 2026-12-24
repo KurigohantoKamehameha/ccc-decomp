@@ -1,6 +1,7 @@
 #include "game/panel_surface.h"
 #include "game/vec.h"
 #include "game/surface_funcs.h"
+#include "game/surface_globals.h"
 
 struct O {
     float f0, f4;
@@ -18,8 +19,6 @@ struct O {
     int f40;
     void *f44;
 };
-
-extern char Surface_vtable[1];
 
 struct O *Surface_CtorWithImage(Surface *surface, struct Vec2 *p, int id, int color, int priority, int enabled)
 {

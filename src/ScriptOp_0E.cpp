@@ -8,9 +8,9 @@
 #include "game/script_funcs.h"
 #include "game/script_op_funcs.h"
 #include "game/script_context_globals.h"
+#include "game/field_obj_globals.h"
 
 extern "C" {
-extern Script g_FieldObjScripts[1];
 
 int *ScriptOp_0E(Script *s)
 {

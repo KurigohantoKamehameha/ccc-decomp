@@ -3,41 +3,7 @@
 #include "game/geom_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/vfpu_funcs.h"
-
-inline void Copy(Vec3WA &o, const Vec3Copy &r)
-{
-    o.x = r.x;
-    o.y = r.y;
-    o.z = r.z;
-}
-
-inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
-{
-    Vec3Copy r;
-    Vfpu_Vec3Sub(&r, &a, &b);
-    Copy(o, r);
-}
-
-inline void Add(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
-{
-    Vec3Copy r;
-    Vfpu_Vec3Add(&r, &a, &b);
-    Copy(o, r);
-}
-
-inline void Mul(Vec3WA &o, const Vec3WA &a, float k)
-{
-    Vec3Copy r;
-    Vfpu_Vec3Scale(&r, &a, k);
-    Copy(o, r);
-}
-
-inline void Nrm(Vec3WA &o, const Vec3WA &a)
-{
-    Vec3Copy r;
-    Vfpu_Vec3Normalize(&r, &a);
-    Copy(o, r);
-}
+#include "game/vec_ops.h"
 
 int Geom_SphereVsFrustumFace(Vec3Copy *out, const Vec3WA *a, const Vec3WA *tri, Vec3WA *n, float radius, int num)
 {
@@ -47,7 +13,7 @@ int Geom_SphereVsFrustumFace(Vec3Copy *out, const Vec3WA *a, const Vec3WA *tri, 
     if (!(fabs(d) < radius))
         return 0;
     int i;
-    Mul(st, *n, -d);
+    Scale(st, *n, -d);
     Vec3WA *ps = &st;
     Add(pt, *a, st);
     hit = pt;
@@ -80,7 +46,7 @@ int Geom_SphereVsFrustumFace(Vec3Copy *out, const Vec3WA *a, const Vec3WA *tri, 
             n->y = a->y - out->y;
             n->z = a->z - out->z;
             Vec3WA *pq = &q;
-            Nrm(q, *n);
+            Normalize(q, *n);
             *n = q;
             return 2;
         }

@@ -9,10 +9,10 @@
 #include "game/svt_select_funcs.h"
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
+#include "game/svt_select_globals.h"
 
 extern "C" {
 extern const ScreenStateFunc SvtSelect_LoadAssets_method;
-extern int SvtSelect_vtable;
 extern void SvtSelectState_Ctor(void *);
 
 SvtSelect *SvtSelect_Ctor(SvtSelect *select)

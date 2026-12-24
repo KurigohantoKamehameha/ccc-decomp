@@ -12,6 +12,7 @@
 #include "game/field_funcs.h"
 #include "game/var_funcs.h"
 #include "game/event_globals.h"
+#include "game/story_vars.h"
 
 void Event_ReloadServantEx(Event *o, int kind)
 {
@@ -41,7 +42,7 @@ void Event_ReloadServantEx(Event *o, int kind)
         switch (k) {
         case 1:
             w = ((char *)&g_Save.servantParam);
-            Var_Set(0x13, kind);
+            Var_Set(VAR_SERVANT_COSTUME, kind);
             x = 1;
         }
         if (BgField_IsCurrentServantName()) {

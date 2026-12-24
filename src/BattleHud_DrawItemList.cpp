@@ -7,16 +7,7 @@
 #include "game/item_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/battle_hud_globals.h"
-
-struct __attribute__((aligned(16))) P2 {
-    float x, y;
-
-    P2()
-    {
-        x = 0;
-        y = 0;
-    }
-};
+#include "game/story_flags.h"
 
 extern "C" {
 extern const char s_icon[1], s_list_font[1], s_list_no_00[1], s_stock[1];
@@ -27,13 +18,13 @@ void BattleHud_DrawItemList(BattleHud *hud)
     Pos3W v(0, 0, 0);
     Color c;
     Layout_ReadPartPosColor(&hud->supportLayout, 4, &v, &c);
-    P2 a;
+    Vec2Zero a;
     Layout_GetPartPos(&hud->supportLayout, Layout_FindPart(&hud->supportLayout, s_icon), (Vec2 *)&a);
-    P2 b;
+    Vec2Zero b;
     Layout_GetPartPos(&hud->supportLayout, Layout_FindPart(&hud->supportLayout, s_list_font), (Vec2 *)&b);
-    P2 d;
+    Vec2Zero d;
     Layout_GetPartPos(&hud->supportLayout, Layout_FindPart(&hud->supportLayout, s_list_no_00), (Vec2 *)&d);
-    P2 e;
+    Vec2Zero e;
     Layout_GetPartPos(&hud->supportLayout, Layout_FindPart(&hud->supportLayout, s_stock), (Vec2 *)&e);
     int top = hud->supportKind[hud->supportCursor] - hud->supportKind[hud->supportRow];
     bool none = 1;
@@ -42,7 +33,7 @@ void BattleHud_DrawItemList(BattleHud *hud)
         int col = c.a << 24 | 0xF0F0F0;
         if (hud->supportKind[hud->supportRow] == i)
             col = c.a << 24 | 0x48300D;
-        if (Flag_Get(0x42))
+        if (Flag_Get(FLAG_ITEMS_LOCKED))
             col = c.a << 24 | 0x969696;
         void *it = Item_GetOwnedInCategory((int)((unsigned)top + i), 0, &count);
         if (it) {

@@ -5,7 +5,7 @@
 #include "game/skill_icon_funcs.h"
 #include "game/skill_icon_state_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char SkillIcon_vtable[1];
+#include "game/skill_icon_globals.h"
 
 void SkillIcon_Dtor(SkillIcon *icon, int f)
 {

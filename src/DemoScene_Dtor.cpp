@@ -2,7 +2,7 @@
 #include "game/demo_scene_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char DemoScene_vtable[1];
+#include "game/demo_scene_globals.h"
 
 void DemoScene_Dtor(DemoScene *demoScene, int f)
 {

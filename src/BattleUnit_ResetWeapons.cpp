@@ -3,6 +3,7 @@ extern "C" {
 #include "game/actor.h"
 #include "game/chara_funcs.h"
 #include "game/battle_unit_funcs.h"
+#include "game/chara_ids.h"
 
 void Actor_ShowWeapon(Actor *, int, int);
 void Actor_SetHands(Actor *, int, int, int);
@@ -13,7 +14,7 @@ void BattleUnit_ResetWeapons(BattleUnit *unit, int arg1)
     BattleUnit *unitValue = unit;
     BattleUnit *unitValueValue = unitValue;
     int q_kind = unitValue->kind;
-    if (q_kind == 18) {
+    if (q_kind == CHARA_ARCHER) {
         Actor_ShowWeapon(((Actor *)unitValue->actor), 0, 0);
         Actor_ShowWeapon((Actor *)unitValueValue->actor, 1, 1);
         Actor_ShowWeapon((Actor *)unitValueValue->actor, 2, 1);
@@ -21,7 +22,7 @@ void BattleUnit_ResetWeapons(BattleUnit *unit, int arg1)
         Actor_ShowWeapon((Actor *)unitValueValue->actor, 4, 0);
         Actor_ShowWeapon((Actor *)unitValueValue->actor, 5, 0);
         Actor_ShowWeapon((Actor *)unitValueValue->actor, 6, 0);
-    } else if (q_kind == 20) {
+    } else if (q_kind == CHARA_GILGAMESH) {
         Actor_ShowWeapon(((Actor *)unitValue->actor), 0, 0);
         Actor_ShowWeapon((Actor *)unitValueValue->actor, 1, 0);
         Actor_ShowWeapon((Actor *)unitValueValue->actor, 2, 0);
@@ -29,7 +30,7 @@ void BattleUnit_ResetWeapons(BattleUnit *unit, int arg1)
         Actor_ShowWeapon((Actor *)unitValueValue->actor, 4, 0);
         Actor_ShowWeapon((Actor *)unitValueValue->actor, 5, 0);
         Actor_ShowWeapon((Actor *)unitValueValue->actor, 6, 0);
-    } else if (q_kind == 41) {
+    } else if (q_kind == CHARA_KARNA) {
         Actor_ShowWeapon(((Actor *)unitValue->actor), 2, 0);
     } else if (q_kind == 22) {
         Actor_ShowWeapon(((Actor *)unitValue->actor), 0, 1);

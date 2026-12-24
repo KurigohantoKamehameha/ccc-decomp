@@ -6,17 +6,13 @@
 #include "game/res_table_funcs.h"
 #include "game/task_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/equip_globals.h"
 
 extern "C" {
-typedef struct AssetBuffer {
-    void *data;
-    unsigned int size;
-} AssetBuffer;
 
 typedef struct StateHandler StateHandler;
 
 extern const char s_interface_equip_msg_bin[1];
-extern AssetBuffer g_EquipText;
 extern const char s_interface_equip_equip_all_00_dat[1];
 extern const char s_interface_equip_0000_mob[1];
 extern const char s_interface_equip_equip_00_txb[1];

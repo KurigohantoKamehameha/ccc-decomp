@@ -3,7 +3,6 @@
 #include "game/mem_funcs.h"
 #include "game/task_funcs.h"
 #include "game/hunting_get_globals.h"
-extern "C" char HuntingGet_vtable[1];
 
 void HuntingGet_Dtor(HuntingGet *huntingGet, int f)
 {

@@ -1,8 +1,8 @@
 #include "game/day_funcs.h"
 #include "game/field_funcs.h"
+#include "game/save.h"
 
 extern "C" {
-extern int g_GameState;
 
 void Day_RequestNext(void)
 {

@@ -8,6 +8,7 @@ extern "C" {
 #endif
 extern TimeIcon *g_TimeIcon;
 extern const char *g_TimeIconPart;
+extern char TimeIcon_vtable[];
 #ifdef __cplusplus
 }
 #endif

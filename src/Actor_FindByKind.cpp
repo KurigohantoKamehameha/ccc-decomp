@@ -1,6 +1,5 @@
 #include "game/actor_funcs.h"
-
-extern "C" Actor g_ActorMgr[4];
+#include "game/actor_flag_groups.h"
 
 Actor *Actor_FindByKind(int kind)
 {

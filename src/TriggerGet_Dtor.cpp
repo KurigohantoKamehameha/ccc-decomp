@@ -3,7 +3,6 @@
 #include "game/task_funcs.h"
 #include "game/trigger_get_funcs.h"
 #include "game/trigger_get_globals.h"
-extern "C" char TriggerGet_vtable[1];
 
 void TriggerGet_Dtor(TriggerGet *triggerGet, int f)
 {

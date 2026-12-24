@@ -46,7 +46,7 @@ bool Sg_LoadChara(Sg *sg, int id)
         return 0;
     SgFiles *d = &g_SgFiles;
     Clear(d);
-    d->lines.data = File_Load(bin, 0, &d->lines.size, -1, 0, 0);
+    d->lines.data = File_Load(bin, 0, (int *)&d->lines.size, -1, 0, 0);
     d->text[0] = File_Load(t1, 0, &d->size[0], -1, 0, 0);
     d->text[1] = File_Load(t2, 0, &d->size[1], -1, 0, 0);
     d->text[2] = File_Load(t3, 0, &d->size[2], -1, 0, 0);

@@ -5,7 +5,6 @@
 #include "game/shop_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/dungeon_menu_globals.h"
-extern int g_ShopBgParts[3], g_ShopMenuFontParts[3];
 
 static inline void BindPart(Shop *s, const int *ids, int slot, int index)
 {

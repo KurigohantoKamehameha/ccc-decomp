@@ -24,7 +24,6 @@ struct Ent {
 };
 
 extern "C" {
-extern GameState g_GameState;
 void FieldEffect_SpawnAt(int, Vec3WA *);
 }
 

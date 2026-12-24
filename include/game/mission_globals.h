@@ -10,6 +10,7 @@ extern "C" {
 #endif
 extern Mission *g_Mission;
 extern AssetBuffer g_MissionText;
+extern char Mission_vtable[];
 #ifdef __cplusplus
 }
 #endif

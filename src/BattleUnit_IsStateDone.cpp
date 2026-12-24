@@ -2,6 +2,7 @@
 #include "game/battle_funcs.h"
 #include "game/battle_unit_funcs.h"
 #include "game/model_funcs.h"
+#include "game/camera_globals.h"
 
 extern "C" {
 struct Anim {
@@ -24,7 +25,6 @@ struct Camera {
     }
 };
 
-extern Camera *g_Camera;
 int CharaId_HasAdvanceCam(int);
 int CharaId_HasReturnCam(int);
 
@@ -45,7 +45,7 @@ int BattleUnit_IsStateDone(BattleUnit *unit)
     case 1:
         if (CharaId_HasAdvanceCam(unit->kind)) {
             int a = Busy(unit);
-            int d = g_Camera->Done();
+            int d = ((Camera *)g_Camera)->Done();
             r = (a != 0) & (d != 0);
         } else if (BattleUnit_IsMoveDone(unit))
             r = 0;
@@ -53,7 +53,7 @@ int BattleUnit_IsStateDone(BattleUnit *unit)
     case 2:
         if (CharaId_HasReturnCam(unit->kind)) {
             int a = Busy(unit);
-            int d = g_Camera->Done();
+            int d = ((Camera *)g_Camera)->Done();
             r = (a != 0) & (d != 0);
         } else if (BattleUnit_IsMoveDone(unit))
             r = 0;

@@ -11,6 +11,7 @@ extern unsigned char g_BattleSuspendRequested;
 extern int g_BattleSuspended;
 extern unsigned char g_FoeSkill10Used;
 extern int g_TickResultFrames;
+extern char Battle_vtable[];
 #ifdef __cplusplus
 }
 #endif

@@ -16,7 +16,7 @@ inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
     Copy(o, r);
 }
 
-inline void Norm(Vec3WA &o, const Vec3WA &a)
+inline void Normalize(Vec3WA &o, const Vec3WA &a)
 {
     Vec3WA r;
     Vfpu_Vec3Normalize(&r, &a);
@@ -49,7 +49,7 @@ void Actor_MoveTo(Actor *actor, const AnyVec3 *target, float speed)
     Actor_GetPos(actor, &pos);
     Sub(t, *(const Vec3WA *)target, pos);
     delta = t;
-    Norm(dir, delta);
+    Normalize(dir, delta);
     Scale(t, dir, speed);
     actor->velocity = t;
     actor->moveTime = Length(delta) / speed;

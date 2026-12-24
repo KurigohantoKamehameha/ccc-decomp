@@ -6,6 +6,8 @@
 #include "game/chara_sound_funcs.h"
 #include "game/flag_funcs.h"
 #include "game/story_funcs.h"
+#include "game/chara_ids.h"
+#include "game/story_flags.h"
 
 extern "C" {
 inline BattleSide *Sd(Battle *b, int i)
@@ -18,9 +20,9 @@ int BattleUnit_PlayActionVoice(BattleUnit *unit, int mode)
 {
     int k = unit->kind;
     int res = -1, id = res;
-    bool sv = k == 0x11 || k == 0x12 || k == 0x13 || k == 0x14;
+    bool sv = k == CHARA_SABER || k == CHARA_ARCHER || k == CHARA_CASTER || k == CHARA_GILGAMESH;
     int alt = Story_IsEarly();
-    if (sv && Flag_Get(0x41))
+    if (sv && Flag_Get(FLAG_AI_MOTIONS_OFF))
         return res;
     Rng r;
     switch (mode) {

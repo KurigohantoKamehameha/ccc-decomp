@@ -10,9 +10,9 @@
 #include "game/layout_funcs.h"
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
+#include "game/info_mat_pop_globals.h"
 
 extern "C" {
-extern const char InfoMatPop_vtable[1];
 extern const ScreenStateFunc InfoMatPop_UpdateOpen_method;
 extern void __vec_new(Surface *, int, unsigned int, void (*)(Surface *));
 

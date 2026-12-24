@@ -1,3 +1,5 @@
+#include "game/vec_ops.h"
+
 extern "C" {
 #include "game/actor_funcs.h"
 #include "game/vec.h"
@@ -5,13 +7,6 @@ extern "C" {
 #include "game/battle_unit_funcs.h"
 #include "game/vec3_funcs.h"
 #include "game/vfpu_funcs.h"
-
-static inline void Copy(Vec3A &out, const Vec3A &in)
-{
-    out.x = in.x;
-    out.y = in.y;
-    out.z = in.z;
-}
 
 void BattleUnit_StartTurn(BattleUnit *unit, int target, unsigned char track, int frames)
 {

@@ -15,6 +15,7 @@ extern const char D_089BBDEC[];
 extern const char D_089BBDFC[];
 extern const char D_089BBE0C[];
 extern const char D_089BBE18[];
+extern char DungeonHud_vtable[];
 #ifdef __cplusplus
 }
 #endif

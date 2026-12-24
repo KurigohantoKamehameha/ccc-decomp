@@ -12,6 +12,7 @@ extern Osioki *g_Osioki;
 extern int g_OsiokiChoice;
 extern int g_OsiokiHp;
 extern AssetBuffer g_OsiokiText;
+extern char Osioki_vtable[];
 #ifdef __cplusplus
 }
 #endif

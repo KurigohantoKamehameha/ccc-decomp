@@ -3,9 +3,9 @@
 #include "game/libc_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/task_funcs.h"
+#include "game/choice_globals.h"
 
 extern "C" {
-extern int Choice_vtable;
 
 int Choice_Ctor(int param_1)
 {

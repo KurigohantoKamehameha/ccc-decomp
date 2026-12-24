@@ -2,7 +2,7 @@
 #include "game/hunting_hud_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char HuntingHud_vtable[1];
+#include "game/hunting_hud_globals.h"
 
 void HuntingHud_Dtor(HuntingHud *huntingHud, int f)
 {

@@ -6,6 +6,7 @@
 #include "game/tex_bank_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/chara_globals.h"
+#include "game/game_over_globals.h"
 
 struct B {
     char pad[0x44];
@@ -23,18 +24,16 @@ struct C : B {
     } e[5];
 };
 
-extern "C" C *g_GameOverScreen;
-
 void GameOver_Unload(void)
 {
-    if (g_GameOverScreen) {
+    if (((C *)g_GameOverScreen)) {
         LayoutRes_Unload(0x3D);
         LayoutRes_Unload(0x3E);
         TexBank_Free(0x114);
         ResTable_Remove(0x1A);
-        Mob_Delete((Mob *)g_GameOverScreen->mob);
-        Mob_Delete((Mob *)g_GameOverScreen->loadMob);
-        delete g_GameOverScreen;
+        Mob_Delete((Mob *)((C *)g_GameOverScreen)->mob);
+        Mob_Delete((Mob *)((C *)g_GameOverScreen)->loadMob);
+        delete ((C *)g_GameOverScreen);
         g_GameOverScreen = 0;
         GameUi_SetNamePlateLayer(-1);
         GameUi_SetDialogTextLayer(-1);

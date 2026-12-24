@@ -1,6 +1,7 @@
 #include "game/vec.h"
 #include "game/chara_pack_entry_funcs.h"
 #include "game/chara_pack_funcs.h"
+#include "game/chara_pack_entry.h"
 
 extern "C" {
 typedef struct Vec3W Vec3W;
@@ -19,12 +20,11 @@ struct E {
     unsigned char dirty;
     char p4[0xC0 - 0xAD];
 };
-extern struct E *g_CharaPackEntries;
 
 extern void CharaPack_SetAliasById(int id, int *a)
 {
     for (int i = 0; i < 50; i++) {
-        struct E *e = &g_CharaPackEntries[i];
+        struct E *e = (E *)&g_CharaPackEntries[i];
         if (e->used && (e->id == id)) {
             CharaPackEntry_SetAlias((CharaPackInfo *)e, (int)a);
             do {

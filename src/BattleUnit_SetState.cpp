@@ -9,6 +9,7 @@
 #include "game/layout_funcs.h"
 #include "game/list_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/chara_ids.h"
 
 inline void Mul(Pos3W &o, const Pos3W &a, float k)
 {
@@ -74,12 +75,12 @@ void BattleUnit_SetState(BattleUnitView *unit, int st, int arg)
 {
     if (st < 0 || st >= 0x29)
         return;
-    if ((st == 1 || st == 2) && (unit->kind == 0x28 || unit->kind == 0x27))
+    if ((st == 1 || st == 2) && (unit->kind == CHARA_KIARA || unit->kind == CHARA_BB))
         return;
 
     if (unit->kind == 0x19 && unit->master && unit->master->kind == 6 && unit->state == 0x1F)
         BattleUnit_Show((BattleUnitView *)unit->master, 0, 0, 0);
-    if (unit->kind == 0x15 && unit->state == 0x1F && unit->foe)
+    if (unit->kind == CHARA_CU_CHULAINN && unit->state == 0x1F && unit->foe)
         BattleUnit_ClearEvents(unit->foe, 0);
     if (unit->positionSaved && unit->state != st && Battle_Get()) {
         (*(Pos3W *)&unit->position) = (*(Pos3W *)&unit->savedPosition);
@@ -90,43 +91,43 @@ void BattleUnit_SetState(BattleUnitView *unit, int st, int arg)
     int hit = 0;
     if (st == 0x1F) {
         int k = unit->kind, cur = unit->state;
-        if (k == 0x11 || k == 0x13 || k == 0x15 || k == 0x16 || k == 0x23 || k == 0x27 || k == 0x20 || k == 0x22 ||
-            k == 0x28 || k == 0x29 || k == 0x24 || k == 0x25 || k == 0x14 || k == 0x26 || k == 0x12 || k == 0x21 ||
-            k == 0x2D)
+        if (k == CHARA_SABER || k == CHARA_CASTER || k == CHARA_CU_CHULAINN || k == 0x16 || k == CHARA_MELTLILITH || k == CHARA_BB || k == CHARA_BB_MOONCANCER || k == CHARA_PASSIONLIP ||
+            k == CHARA_KIARA || k == CHARA_KARNA || k == CHARA_ELIZABETH || k == CHARA_ELIZABETH_2 || k == CHARA_GILGAMESH || k == CHARA_ELIZABETH_PARTNER || k == CHARA_ARCHER || k == CHARA_ARCHER_3 ||
+            k == CHARA_CASTER_3)
             hit = 1;
         if (cur != st)
             (*(int *)((char *)unit + 0x12A0))++;
     }
-    if ((unit->kind == 0x12 || unit->kind == 0x21) && st == 0x1F && unit->state != st)
+    if ((unit->kind == CHARA_ARCHER || unit->kind == CHARA_ARCHER_3) && st == 0x1F && unit->state != st)
         Layout_PlayMotion((Layout *)((int *)unit->layout), 0, 1, 0);
-    if ((unit->kind == 0x12 || unit->kind == 0x21) && (st == 0x1D))
+    if ((unit->kind == CHARA_ARCHER || unit->kind == CHARA_ARCHER_3) && (st == 0x1D))
         hit = 1;
-    if ((unit->kind == 0x24) && (st == 0x18 || st == 0x1A))
+    if ((unit->kind == CHARA_ELIZABETH) && (st == 0x18 || st == 0x1A))
         hit = 1;
-    if ((unit->kind == 0x25) && (st == 0x18 || st == 0x1A))
+    if ((unit->kind == CHARA_ELIZABETH_2) && (st == 0x18 || st == 0x1A))
         hit = 1;
-    if ((unit->kind == 0x26) && (st == 0x18 || st == 0x1A))
+    if ((unit->kind == CHARA_ELIZABETH_PARTNER) && (st == 0x18 || st == 0x1A))
         hit = 1;
-    if ((unit->kind == 0x13) && (st == 0x1C))
+    if ((unit->kind == CHARA_CASTER) && (st == 0x1C))
         hit = 1;
-    if ((unit->kind == 0x14) && (st == 0x18))
+    if ((unit->kind == CHARA_GILGAMESH) && (st == 0x18))
         hit = 1;
-    if ((unit->kind == 0x22) && (st == 0x18 || st == 0x19))
+    if ((unit->kind == CHARA_PASSIONLIP) && (st == 0x18 || st == 0x19))
         hit = 1;
-    if ((unit->kind == 0x23) && (st == 0x14 || st == 0x15 || st == 0x18 || st == 0x19 || st == 0x1A))
+    if ((unit->kind == CHARA_MELTLILITH) && (st == 0x14 || st == 0x15 || st == 0x18 || st == 0x19 || st == 0x1A))
         hit = 1;
-    if ((unit->kind == 0x27 || unit->kind == 0x20) && (st == 0x18 || st == 0x1A))
+    if ((unit->kind == CHARA_BB || unit->kind == CHARA_BB_MOONCANCER) && (st == 0x18 || st == 0x1A))
         hit = 1;
-    if ((unit->kind == 0x29) && (st == 0x19))
+    if ((unit->kind == CHARA_KARNA) && (st == 0x19))
         hit = 1;
-    if ((unit->kind == 0x28) && (st == 0x18 || st == 0x19 || st == 0x1A))
+    if ((unit->kind == CHARA_KIARA) && (st == 0x18 || st == 0x19 || st == 0x1A))
         hit = 1;
     if ((unit->kind == 0x10) && (st == 0x19))
         hit = 1;
     if ((unit->kind == 0x61 || unit->kind == 0x62 || unit->kind == 0x63 || unit->kind == 0x64 || unit->kind == 0x65) &&
         (st == 0x18))
         hit = 1;
-    if ((unit->kind == 0x11) && (st == 0x1A || st == 0x1B))
+    if ((unit->kind == CHARA_SABER) && (st == 0x1A || st == 0x1B))
         hit = 1;
     if (hit && !unit->positionSaved) {
         Pos3W t, z;
@@ -146,7 +147,7 @@ void BattleUnit_SetState(BattleUnitView *unit, int st, int arg)
         BattleUnit_SetTurnTarget(unit, 0, 0);
         BattleUnit_Update(unit);
     }
-    if (unit->kind == 0x12 && st == 0x1C) {
+    if (unit->kind == CHARA_ARCHER && st == 0x1C) {
         Battle *b = Battle_Get();
         if (b) {
             int c = Cmd(b, b->actionIdx);
@@ -224,7 +225,7 @@ void BattleUnit_SetState(BattleUnitView *unit, int st, int arg)
         BattleUnit_DeleteEffects((EventState *)unit, 4);
         break;
     case 8:
-        if (unit->kind == 0x29)
+        if (unit->kind == CHARA_KARNA)
             BattleUnit_CreateEffect((EventState *)unit, 0x336601E, 0, -1, 1, 4);
         break;
     }

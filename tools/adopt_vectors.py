@@ -82,6 +82,13 @@ def start():
 
 
 def exact(name, text, flags):
+    """Does the source compile to the original? For a source with a whole module, name is the file's."""
+    obj, _ = lmrun.compile_src(lm.expand(text), flags, 'p')
+    return bool(obj) and all(same(obj, n, text) for n in matches.members(name))
+
+
+def same(obj, name, text=''):
+    """Is function name in the compiled obj the same as the original?"""
     global ADDRS
     if ADDRS is None:
         ADDRS = lm.sym_addrs()
@@ -89,9 +96,6 @@ def exact(name, text, flags):
     addrs = dict(ADDRS)
     for n in re.findall(r'\bD_[0-9A-F]{8}\b', text):
         addrs.setdefault(n, int(n[2:], 16))
-    obj, _ = lmrun.compile_src(lm.expand(text), flags, 'p')
-    if not obj:
-        return False
     got, err = lmrun.words_of(obj, name, addrs, vram)
     if err:
         return False

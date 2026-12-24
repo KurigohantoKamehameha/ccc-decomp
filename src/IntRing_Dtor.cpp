@@ -1,7 +1,7 @@
 #include "game/int_ring.h"
 #include "game/int_ring_funcs.h"
 #include "game/mem_funcs.h"
-extern "C" char IntRing_vtable[1];
+#include "game/int_ring_globals.h"
 
 void IntRing_Dtor(IntRing *intRing, int f)
 {

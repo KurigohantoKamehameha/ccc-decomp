@@ -7,6 +7,7 @@ typedef struct Beginning Beginning;
 extern "C" {
 #endif
 extern Beginning *g_Beginning;
+extern char Beginning_vtable[];
 #ifdef __cplusplus
 }
 #endif

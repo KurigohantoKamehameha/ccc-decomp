@@ -12,6 +12,7 @@
 #include "game/obj_file_funcs.h"
 #include "game/res_table_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/chara_ids.h"
 
 struct A {
     char p[0x8DC];
@@ -41,10 +42,10 @@ int BattleUnit_UpdateHouguLoad(BattleUnit *unit)
         if (((A *)((BattleUnitView *)unit)->actor))
             n = Actor_GetVariant((Actor *)((A *)((BattleUnitView *)unit)->actor));
         int id = ((BattleUnitView *)unit)->Id();
-        if (((BattleUnitView *)unit)->kind == 0x2D) {
+        if (((BattleUnitView *)unit)->kind == CHARA_CASTER_3) {
             id = 0x13;
             n = 1;
-        } else if (((BattleUnitView *)unit)->kind == 0x21) {
+        } else if (((BattleUnitView *)unit)->kind == CHARA_ARCHER_3) {
             id = 0x12;
             n = 1;
         }
@@ -58,7 +59,7 @@ int BattleUnit_UpdateHouguLoad(BattleUnit *unit)
         void *p = (void *)(((BattleUnitView *)unit)->houguPack = (int)ObjFile_FindDataByName(buf, 0, 0));
         if (p)
             EffectSystem_AddPack(p, 0, 0);
-        if (((BattleUnitView *)unit)->kind == 0x12 || ((BattleUnitView *)unit)->kind == 0x21) {
+        if (((BattleUnitView *)unit)->kind == CHARA_ARCHER || ((BattleUnitView *)unit)->kind == CHARA_ARCHER_3) {
             sprintf(buf, s_battle_interface_s_hougu_dat, Chara_GetSlot(id));
             LayoutRes_Load(buf, 0x7D9, (void *)1);
             sprintf(buf, s_battle_interface_s_hougu_mob, Chara_GetSlot(id));

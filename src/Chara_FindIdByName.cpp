@@ -1,9 +1,9 @@
 #include "game/chara_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/chara_globals.h"
+#include "game/character_data.h"
 
 extern "C" {
-extern char g_CharaNames[1][5];
 
 int Chara_FindIdByName(const char *name)
 {

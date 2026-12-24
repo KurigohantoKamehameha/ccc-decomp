@@ -7,6 +7,7 @@ typedef struct Advice Advice;
 extern "C" {
 #endif
 extern Advice *g_Advice;
+extern char Advice_vtable[];
 #ifdef __cplusplus
 }
 #endif

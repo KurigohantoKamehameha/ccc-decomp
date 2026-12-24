@@ -3,6 +3,7 @@
 #include "game/battle.h"
 #include "game/battle_funcs.h"
 #include "game/chara_funcs.h"
+#include "game/chara_ids.h"
 extern "C" {
 inline BattleUnit *At(BattleUnit **u, int i)
 {
@@ -85,7 +86,7 @@ inline int Both(Battle *b, int *k, Actor *d)
     int c = k[2];
     if ((c == 2 && k[3] == 3) || (k[3] == 2 && c == 3))
         return 6;
-    if (k[0] == 0x1E && k[1] == 0x20 && c == 0xB)
+    if (k[0] == CHARA_GAWAIN && k[1] == CHARA_BB_MOONCANCER && c == 0xB)
         return 6;
     if (k[0] == 0x2F || k[1] == 0x2F)
         return 1;

@@ -14,6 +14,7 @@ extern Atrac g_NextStreams[];
 extern int g_NextVoiceIds[];
 extern Sound *g_Sound;
 extern unsigned char g_SoundChannelStarted[];
+extern char Sound_vtable[];
 #ifdef __cplusplus
 }
 #endif

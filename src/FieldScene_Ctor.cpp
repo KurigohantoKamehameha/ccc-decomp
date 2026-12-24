@@ -3,9 +3,9 @@
 #include "game/field_scene_funcs.h"
 #include "game/script_funcs.h"
 #include "game/task_funcs.h"
+#include "game/field_scene_globals.h"
 
 extern "C" {
-extern void *FieldScene_vtable[];
 
 FieldScene *FieldScene_Ctor(FieldScene *fieldScene, unsigned char k)
 {

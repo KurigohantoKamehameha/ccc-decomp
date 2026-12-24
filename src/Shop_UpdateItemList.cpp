@@ -15,6 +15,7 @@
 #include "game/chunk_funcs.h"
 #include "game/shop_globals.h"
 #include "game/surface_globals.h"
+#include "game/se_ids.h"
 extern "C" {
 struct Item {
     int a, b;
@@ -71,7 +72,7 @@ void Shop_UpdateItemList(Shop *shop)
             Item *it = (Item *)Shop_GetItemAt(shop, r.scroll + r.row);
             if (it) {
                 if (Shop_IsItemEntryKind2(shop, (ItemParam *)it) == 1) {
-                    Se_Play(7);
+                    Se_Play(SE_REFUSED);
                     Shop_SetPhase(&shop->state, 8);
                 } else if (Shop_CanBuyItem((ItemParam *)it, r.quantity, 0) == 1) {
                     Item *e = 0;
@@ -81,13 +82,13 @@ void Shop_UpdateItemList(Shop *shop)
                         r.itemCategory = it->a;
                         r.itemId = it->b;
                         r.quantity = 1;
-                        Se_Play(3);
+                        Se_Play(SE_CONFIRM);
                         Shop_SetPhase(&shop->state, 6);
                     }
                 } else {
                     if (!Shop_IsStockFull(it->a, it->b) && !Shop_IsSoldOut(it->a, it->b))
                         Shop_PlayCharacterVoice(shop);
-                    Se_Play(7);
+                    Se_Play(SE_REFUSED);
                 }
             }
         } else if (MenuInput_IsCrossPressed(1)) {
@@ -141,10 +142,10 @@ void Shop_UpdateItemList(Shop *shop)
                     r.itemCategory = it->a;
                     r.itemId = it->b;
                     r.quantity = 1;
-                    Se_Play(3);
+                    Se_Play(SE_CONFIRM);
                     Shop_SetPhase(&shop->state, 6);
                 } else {
-                    Se_Play(7);
+                    Se_Play(SE_REFUSED);
                 }
             }
         } else if (MenuInput_IsCrossPressed(1)) {

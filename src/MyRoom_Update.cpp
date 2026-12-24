@@ -5,6 +5,7 @@
 #include "game/layout_funcs.h"
 #include "game/my_room_funcs.h"
 #include "game/menu_indicator_funcs.h"
+#include "game/my_room_globals.h"
 
 struct Vec2WAView : Vec2WA {
     Vec2WAView() {}
@@ -62,19 +63,16 @@ struct Names {
 };
 
 extern "C" {
-extern const char D_089BD0C8[1];
-extern const ScreenStateFunc D_089BCD98;
 extern const ScreenStateFunc MyRoom_UpdateSelect_method;
 extern const ScreenStateFunc MyRoom_StartOpen_method;
-extern Names D_089BCF78[6];
 }
 
 inline void HideAll(MyRoom *o)
 {
     for (unsigned int i = 0; i < 6; i++) {
-        Layout_ShowPartNamed((Layout *)o->layout, D_089BCF78[i].n[0], 0);
-        Layout_ShowPartNamed((Layout *)o->layout, D_089BCF78[i].n[1], 0);
-        Layout_ShowPartNamed((Layout *)o->layout, D_089BCF78[i].n[2], 0);
+        Layout_ShowPartNamed((Layout *)o->layout, ((Names *)D_089BCF78)[i].n[0], 0);
+        Layout_ShowPartNamed((Layout *)o->layout, ((Names *)D_089BCF78)[i].n[1], 0);
+        Layout_ShowPartNamed((Layout *)o->layout, ((Names *)D_089BCF78)[i].n[2], 0);
     }
 }
 
@@ -104,26 +102,26 @@ void MyRoom_Update(MyRoom *myRoom)
     if (!Backlog_IsOpen())
         MyRoom_CallState(myRoom->seq, myRoom);
     Off off = myRoom->off;
-    if (MyRoom_IsState((ScreenState *)myRoom->seq, D_089BCD98) ||
+    if (MyRoom_IsState((ScreenState *)myRoom->seq, (*(const ScreenStateFunc *)&D_089BCD98)) ||
         MyRoom_IsState((ScreenState *)myRoom->seq, MyRoom_UpdateSelect_method) ||
         MyRoom_IsState((ScreenState *)myRoom->seq, MyRoom_StartOpen_method)) {
         if (myRoom->glassPickerActive == 1) {
             Vec2WAView p(off.c * 145.0f, off.d * 21.0f);
-            Layout_SetPartOffsetNamed((Layout *)myRoom->layout, D_089BD0C8, (const Vec2 *)&p);
+            Layout_SetPartOffsetNamed((Layout *)myRoom->layout, ((const char *)D_089BD0C8), (const Vec2 *)&p);
         } else if (myRoom->legPickerActive == 1) {
             Vec2WAView p(off.e * 145.0f, off.f * 21.0f);
-            Layout_SetPartOffsetNamed((Layout *)myRoom->layout, D_089BD0C8, (const Vec2 *)&p);
+            Layout_SetPartOffsetNamed((Layout *)myRoom->layout, ((const char *)D_089BD0C8), (const Vec2 *)&p);
         } else {
             Vec2WAView p(0.0f, off.a * 21.0f);
-            Layout_SetPartOffsetNamed((Layout *)myRoom->layout, D_089BD0C8, (const Vec2 *)&p);
+            Layout_SetPartOffsetNamed((Layout *)myRoom->layout, ((const char *)D_089BD0C8), (const Vec2 *)&p);
         }
         for (unsigned int i = 0; i < 6; i++) {
-            Layout_ShowPartNamed((Layout *)myRoom->layout, D_089BCF78[i].n[0], 1);
-            Layout_ResetPartOffsetNamed((Layout *)myRoom->layout, D_089BCF78[i].n[0]);
-            Layout_ShowPartNamed((Layout *)myRoom->layout, D_089BCF78[i].n[1], 1);
-            Layout_ResetPartOffsetNamed((Layout *)myRoom->layout, D_089BCF78[i].n[1]);
-            Layout_ShowPartNamed((Layout *)myRoom->layout, D_089BCF78[i].n[2], 1);
-            Layout_ResetPartOffsetNamed((Layout *)myRoom->layout, D_089BCF78[i].n[2]);
+            Layout_ShowPartNamed((Layout *)myRoom->layout, ((Names *)D_089BCF78)[i].n[0], 1);
+            Layout_ResetPartOffsetNamed((Layout *)myRoom->layout, ((Names *)D_089BCF78)[i].n[0]);
+            Layout_ShowPartNamed((Layout *)myRoom->layout, ((Names *)D_089BCF78)[i].n[1], 1);
+            Layout_ResetPartOffsetNamed((Layout *)myRoom->layout, ((Names *)D_089BCF78)[i].n[1]);
+            Layout_ShowPartNamed((Layout *)myRoom->layout, ((Names *)D_089BCF78)[i].n[2], 1);
+            Layout_ResetPartOffsetNamed((Layout *)myRoom->layout, ((Names *)D_089BCF78)[i].n[2]);
         }
         switch (myRoom->mode) {
         case 0:

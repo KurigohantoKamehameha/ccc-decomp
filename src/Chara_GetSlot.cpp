@@ -1,8 +1,9 @@
+#include "game/character_data.h"
+
 struct Actor;
 struct Q {
     char b[5];
 };
-extern "C" struct Q g_CharaNames[1];
 
 extern "C" const Actor *Chara_GetSlot(int i)
 {

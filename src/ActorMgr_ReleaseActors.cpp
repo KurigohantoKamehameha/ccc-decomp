@@ -1,8 +1,8 @@
 #include "game/actor_funcs.h"
 #include "game/chara_funcs.h"
+#include "game/actor_flag_groups.h"
 
 extern "C" {
-extern Actor g_ActorMgr[4];
 
 void ActorMgr_ReleaseActors(void)
 {

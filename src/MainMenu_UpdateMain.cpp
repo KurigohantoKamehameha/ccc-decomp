@@ -10,6 +10,7 @@
 #include "game/layout_funcs.h"
 #include "game/main_menu_packs_funcs.h"
 #include "game/main_menu_funcs.h"
+#include "game/se_ids.h"
 
 struct Pair {
     int a;
@@ -115,9 +116,9 @@ void MainMenu_UpdateMain(void *menu)
             if (((S *)menu)->selection == unit && Flag_Get(0x43))
                 ok = false;
             if (ok)
-                Se_Play(3);
+                Se_Play(SE_CONFIRM);
             else
-                Se_Play(7);
+                Se_Play(SE_REFUSED);
         }
         if (ok) {
             switch (((S *)menu)->selection) {
@@ -142,7 +143,7 @@ void MainMenu_UpdateMain(void *menu)
             Layout_StartFadeOut((Layout *)(((S *)menu)->l120), 1.0f, 0.25f);
             Layout_StartFadeOut((Layout *)(((S *)menu)->l180), 1.0f, 0.25f);
             MainMenu_SetPhase((ScreenState *)(&((S *)menu)->st), 4);
-            Se_Play(5);
+            Se_Play(SE_CANCEL);
         } else {
             int sel = ((S *)menu)->selection;
             int r = MenuInput_SelectUpDownWrap(&sel, 4, 0);

@@ -7,7 +7,6 @@
 #include "game/trigger_use_globals.h"
 
 extern "C" {
-extern char TriggerUse_vtable[1];
 
 void TriggerUse_Dtor(TriggerUse *triggerUse, int f)
 {

@@ -8,6 +8,7 @@ extern "C" {
 #endif
 extern IfModel *g_IfModel;
 extern char *g_IfModelNames[];
+extern char IfModel_vtable[];
 #ifdef __cplusplus
 }
 #endif

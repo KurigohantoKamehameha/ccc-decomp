@@ -4,6 +4,7 @@
 #include "game/player_funcs.h"
 #include "game/var_funcs.h"
 #include "game/player_globals.h"
+#include "game/story_vars.h"
 
 extern "C" {
 
@@ -25,6 +26,6 @@ void Player_LoadModel(int model)
         }
     }
     save->playerOutfit = model;
-    Var_Set(0x12, model);
+    Var_Set(VAR_PLAYER_OUTFIT, model);
 }
 }

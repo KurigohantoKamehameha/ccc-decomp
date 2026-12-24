@@ -28,7 +28,7 @@ typedef struct Menu {
     Icon icons[3];
 } Menu;
 
-extern const char TimeIcon_vtable[1], s_interface_cmn_i_con_tim_dat[1];
+extern const char s_interface_cmn_i_con_tim_dat[1];
 extern void __vec_new(Icon *, int, unsigned int, void (*)(Icon *));
 extern int LayoutRes_Load(const char *, int, int);
 

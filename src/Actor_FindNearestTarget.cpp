@@ -1,10 +1,7 @@
 #include "game/actor_funcs.h"
 #include "game/vec_ops.h"
 #include "game/vfpu_funcs.h"
-
-extern "C" {
-extern Actor g_ActorMgr[4];
-}
+#include "game/actor_flag_groups.h"
 
 inline void SubTo(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
 {

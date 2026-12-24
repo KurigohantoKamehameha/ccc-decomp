@@ -7,6 +7,7 @@
 #include "game/game_state_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/script_funcs.h"
+#include "game/field_obj_globals.h"
 
 extern "C" {
 struct Obj8E0 {
@@ -62,12 +63,9 @@ struct Obj8E0 {
     char pad234[0xC];
 };
 
-extern void *g_FieldObjPool;
-extern struct Script g_FieldObjScripts[1];
-
 Obj8E0 *FieldObj_New(Obj8E0 *a0, int a1, int a2, Vec3W *a3, Vec3W *t0, Vec3W *t1, int t2, int t3)
 {
-    struct Obj8E0 *o = (Obj8E0 *)FixedPool_Take(g_FieldObjPool);
+    struct Obj8E0 *o = (Obj8E0 *)FixedPool_Take((void *)g_FieldObjPool);
     struct Script *subs;
     int i;
     if (o) {

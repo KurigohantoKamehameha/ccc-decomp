@@ -7,6 +7,7 @@ typedef struct LoadWait LoadWait;
 extern "C" {
 #endif
 extern LoadWait *g_LoadWait;
+extern char LoadWait_vtable[];
 #ifdef __cplusplus
 }
 #endif

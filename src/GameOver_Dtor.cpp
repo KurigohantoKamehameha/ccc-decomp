@@ -4,7 +4,7 @@
 #include "game/mem_funcs.h"
 #include "game/popup_dialog_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char GameOver_vtable[1];
+#include "game/game_over_globals.h"
 
 void GameOver_Dtor(GameOver *over, int f)
 {

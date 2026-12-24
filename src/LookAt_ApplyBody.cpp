@@ -53,7 +53,7 @@ inline float Round(float v)
     return floor(v + 0.5f);
 }
 
-inline float Fabs(float v)
+inline float Abs(float v)
 {
     return __builtin_allegrex_abs_s(v);
 }
@@ -85,7 +85,7 @@ void LookAt_ApplyBody(Bone *bone)
     float cur = LookAt_GetMatrixYawDeg(bone, (int)&m);
     float Aturn;
     bool free;
-    if (Fabs(Angle_Diff(Round(bone->yOrigin + bone->yCurrent), Round(cur))) - 30.0f <= 0.0f) {
+    if (Abs(Angle_Diff(Round(bone->yOrigin + bone->yCurrent), Round(cur))) - 30.0f <= 0.0f) {
         Aturn = 0.0f;
         free = !(bone->flags & 4);
     } else {
@@ -93,7 +93,7 @@ void LookAt_ApplyBody(Bone *bone)
         Model_GetBoneWorldMatrix((Model *)bone->model, node, &w);
         float ang = 57.29578f * Mat4_GetYaw(&w);
         Aturn = Angle_Diff(Round(bone->yOrigin + bone->yCurrent), Round(ang));
-        float ab = Fabs(Aturn), lim = 30.0f, top = 60.0f;
+        float ab = Abs(Aturn), lim = 30.0f, top = 60.0f;
         free = !(bone->flags & 4);
         if (ab - lim <= 0.0f)
             Aturn = 0.0f;

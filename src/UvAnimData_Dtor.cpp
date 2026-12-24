@@ -3,7 +3,7 @@
 #include "game/file_buffer_funcs.h"
 #include "game/heap_funcs.h"
 #include "game/uv_anim_data_funcs.h"
-extern "C" char FileBuffer_vtable[];
+#include "game/file_buffer_globals.h"
 
 void UvAnimData_Dtor(UvAnimData *uvAnimData, int flag)
 {

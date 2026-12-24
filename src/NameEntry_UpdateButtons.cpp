@@ -3,6 +3,8 @@
 #include "game/name_entry_funcs.h"
 #include "game/se_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/pad.h"
+#include "game/se_ids.h"
 extern "C" {
 struct Pad2 {
     char p[0x14];
@@ -10,8 +12,6 @@ struct Pad2 {
 
     bool Off() { return pressed1 == 0; }
 };
-
-extern Pad2 g_Pad;
 
 int MenuInput_IsCrossPressed(bool);
 int MenuInput_IsCirclePressed(int);
@@ -25,7 +25,7 @@ int NameEntry_UpdateButtons(NameEntry *entry, int locked, int se)
         } else
             return -1;
     }
-    if (g_Pad.Off() == 1) {
+    if (((Pad2 *)&g_Pad)->Off() == 1) {
         entry->column = 0;
         entry->tab = 4;
         Se_Play(se);
@@ -47,19 +47,19 @@ int NameEntry_UpdateButtons(NameEntry *entry, int locked, int se)
                 }
                 if (err != -1) {
                     entry->error = err;
-                    Se_Play(7);
+                    Se_Play(SE_REFUSED);
                 } else
                     Se_Play(se);
             } else {
                 if (!NameEntry_HasNick(entry)) {
                     entry->error = -6;
-                    Se_Play(7);
+                    Se_Play(SE_REFUSED);
                 } else
                     Se_Play(se);
             }
             return 1;
         } else if (entry->tab == 3) {
-            Se_Play(5);
+            Se_Play(SE_CANCEL);
             return -1;
         }
     }

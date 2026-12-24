@@ -1,4 +1,5 @@
 #include "game/chara_pack_funcs.h"
+#include "game/chara_pack_entry.h"
 
 struct Entry {
     int used;
@@ -10,14 +11,12 @@ struct Entry {
     char q[17];
 };
 
-extern "C" Entry *g_CharaPackEntries;
-
 int CharaPack_GetAltData(int id)
 {
     int result = 0;
     Entry *entry = 0;
     int i = 0;
-    Entry *cursor = g_CharaPackEntries + i;
+    Entry *cursor = (Entry *)(g_CharaPackEntries + i);
     do {
         entry = cursor;
         if (entry->used && entry->kind == id) {

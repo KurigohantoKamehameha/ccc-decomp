@@ -5,6 +5,7 @@
 #include "game/libc_funcs.h"
 #include "game/vec3_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/vec_ops_plain.h"
 
 struct CamAnim {
     CamTrack pos[3];
@@ -29,46 +30,6 @@ struct CamAnimView {
 
 extern "C" {
 void CamAnim_Apply(CamAnim *a, CamAnimView *c, float *time, Vec3WA *origin, bool loop, float angle);
-}
-
-inline void Copy(Vec3WA &o, const Vec3Copy &r)
-{
-    o.x = r.x;
-    o.y = r.y;
-    o.z = r.z;
-}
-
-inline void Add(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
-{
-    Vec3Copy r;
-    Vfpu_Vec3Add(&r, &a, &b);
-    Copy(o, r);
-}
-
-inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
-{
-    Vec3Copy r;
-    Vfpu_Vec3Sub(&r, &a, &b);
-    Copy(o, r);
-}
-
-inline void Mul(Vec3WA &o, const Vec3WA &a, float k)
-{
-    Vec3Copy r;
-    Vfpu_Vec3Scale(&r, &a, k);
-    Copy(o, r);
-}
-
-inline void Nrm(Vec3WA &o, const Vec3WA &a)
-{
-    Vec3Copy r;
-    Vfpu_Vec3Normalize(&r, &a);
-    Copy(o, r);
-}
-
-inline float Len(const Vec3WA &a)
-{
-    return Vfpu_Sqrtf(a.x * a.x + a.y * a.y + a.z * a.z);
 }
 
 inline float Fov(float f, float k)
@@ -102,9 +63,9 @@ void CamAnim_Apply(CamAnim *a, CamAnimView *c, float *time, Vec3WA *origin, bool
     rel = d;
     Vec3_RotateAxis((Vec3W *)&d, (Vec3W *)&rel, (Vec3W *)&up, angle);
     dir = d;
-    Nrm(n, dir);
+    Normalize(n, dir);
     Vec3WA *pn = &n;
-    Mul(s, *pn, Len(rel));
+    Scale(s, *pn, Length(rel));
     Add(d, *origin, s);
     c->pos = d;
     if (a->flags & 2) {
@@ -117,7 +78,7 @@ void CamAnim_Apply(CamAnim *a, CamAnimView *c, float *time, Vec3WA *origin, bool
         sceVfpuMatrix4RotX(&m, &m, ang.x * 0.017453292f);
         sceVfpuMatrix4RotY(&m, &m, ang.y * 0.017453292f);
         sceVfpuMatrix4RotZ(&m, &m, ang.z * 0.017453292f);
-        float l = -Len(rel);
+        float l = -Length(rel);
         f.x = 0.0f;
         f.y = 0.0f;
         f.z = l;
@@ -131,7 +92,7 @@ void CamAnim_Apply(CamAnim *a, CamAnimView *c, float *time, Vec3WA *origin, bool
         Vec3WA *pv = &v;
         Vec3_RotateAxis((Vec3W *)&q, (Vec3W *)pv, (Vec3W *)&up, angle);
         dir = q;
-        Nrm(u, dir);
+        Normalize(u, dir);
         Vec3WA *pu = &u;
         Add(q, c->pos, *pu);
         c->look = q;
@@ -146,9 +107,9 @@ void CamAnim_Apply(CamAnim *a, CamAnimView *c, float *time, Vec3WA *origin, bool
         rel = v;
         Vec3_RotateAxis((Vec3W *)&v, (Vec3W *)&rel, (Vec3W *)&up, angle);
         dir = v;
-        Nrm(w, dir);
+        Normalize(w, dir);
         Vec3WA *pw = &w;
-        Mul(u, *pw, Len(rel));
+        Scale(u, *pw, Length(rel));
         Add(v, *origin, u);
         c->look = v;
     }

@@ -7,8 +7,8 @@ extern "C" {
 #include "game/install_notice_funcs.h"
 #include "game/pad_funcs.h"
 #include "game/frame_globals.h"
+#include "game/pad.h"
 typedef struct Pad Pad;
-extern Pad g_Pad;
 
 void Frame_Run(void)
 {

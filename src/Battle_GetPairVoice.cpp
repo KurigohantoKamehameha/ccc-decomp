@@ -1,6 +1,7 @@
 extern "C" {
 #include "game/battle.h"
 #include "game/battle_funcs.h"
+#include "game/chara_ids.h"
 
 struct Combatant {
     char pad00[0x1B90];
@@ -31,15 +32,15 @@ int Battle_GetPairVoice(Battle *battle, int arg1)
             character[i] = -1;
         }
     }
-    if (kind[0] == 17 && character[1] == 246)
+    if (kind[0] == CHARA_SABER && character[1] == 246)
         result = 0;
-    else if (kind[0] == 18 && character[1] == 246)
+    else if (kind[0] == CHARA_ARCHER && character[1] == 246)
         result = 1;
-    else if (kind[0] == 19 && character[1] == 246)
+    else if (kind[0] == CHARA_CASTER && character[1] == 246)
         result = 2;
-    else if (kind[0] == 20 && character[1] == 246)
+    else if (kind[0] == CHARA_GILGAMESH && character[1] == 246)
         result = 3;
-    else if (kind[0] == 38 &&
+    else if (kind[0] == CHARA_ELIZABETH_PARTNER &&
              (character[1] == 118 || character[1] == 121 || character[1] == 124 || character[1] == 127))
         result = 4;
     return result;

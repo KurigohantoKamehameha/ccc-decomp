@@ -28,7 +28,6 @@ typedef struct ScreenResources
     int file;
 } ScreenResources;
 
-extern char Shop_vtable[1];
 extern void __vec_delete(void *, int, int, void (*)(void *, int), int, int);
 extern void Layout_Dtor(Layout *, int);
 

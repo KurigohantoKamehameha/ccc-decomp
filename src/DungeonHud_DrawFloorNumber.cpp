@@ -17,7 +17,6 @@ struct Part {
 
 extern "C" int Number_CountDigits(int);
 extern "C" const char *D_08A2940C, *D_08A29410;
-extern "C" GameState g_GameState;
 extern "C" const int D_089BBD58[10];
 extern "C" void Number_DrawEx(const int *, const Pos2 *, const Pos2 *, int, int, int, int, int, int, int, int);
 

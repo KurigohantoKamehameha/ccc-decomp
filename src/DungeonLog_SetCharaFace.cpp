@@ -5,6 +5,7 @@
 #include "game/mob_funcs.h"
 #include "game/var_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/story_vars.h"
 
 extern "C" {
 void DungeonLog_SetCharaFace(DungeonHud *dungeonHud, int a1, int arg2)
@@ -104,7 +105,7 @@ void DungeonLog_SetCharaFace(DungeonHud *dungeonHud, int a1, int arg2)
         break;
     case 0x2:
         s2 = 0x2D5;
-        if (Var_Get(0xE) == 1) {
+        if (Var_Get(VAR_RIN_COSTUME) == 1) {
             s1 = 1;
         }
         break;
@@ -114,7 +115,7 @@ void DungeonLog_SetCharaFace(DungeonHud *dungeonHud, int a1, int arg2)
     case 0x98:
         s2 = 0x2D7;
         {
-            int v = Var_Get(0xD);
+            int v = Var_Get(VAR_SAKURA_COSTUME);
             if (v == 1) {
                 s1 = 1;
             } else if (v == 2 || v == 3) {

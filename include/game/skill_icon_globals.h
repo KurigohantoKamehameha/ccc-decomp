@@ -10,6 +10,7 @@ extern "C" {
 #endif
 extern SkillIcon *g_SkillIcon;
 extern AssetBuffer g_SkillIconText;
+extern char SkillIcon_vtable[];
 #ifdef __cplusplus
 }
 #endif

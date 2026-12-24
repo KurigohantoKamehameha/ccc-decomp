@@ -11,6 +11,7 @@
 #include "game/battle_fade_globals.h"
 #include "game/camera_globals.h"
 #include "game/sound_globals.h"
+#include "game/chara_ids.h"
 extern "C" {
 void ScreenFx_SetFilterOn(bool);
 void BattleEvent_UpdateDisplay(BattleUnit *, int);
@@ -37,7 +38,7 @@ void Battle_Draw(Battle *battle)
             if ((iValue) && (!(0x2000 & battle->flags) || i == 0)) {
                 int on = 1;
                 int c = BattleEffect_GetFieldSlot();
-                if ((*battle->units) && (*battle->units)->kind == 0x12 && c == 1)
+                if ((*battle->units) && (*battle->units)->kind == CHARA_ARCHER && c == 1)
                     on = 0;
                 BattleEvent_UpdateDisplay(At(battle->units, i), on);
             }

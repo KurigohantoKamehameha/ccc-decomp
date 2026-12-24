@@ -21,6 +21,7 @@ extern const char *g_ShopShopHelp00Part;
 extern const char *g_ShopSlot01Part;
 extern const char *g_ShopSlot02Part;
 extern const float D_089B85DC;
+extern char Shop_vtable[];
 #ifdef __cplusplus
 }
 #endif

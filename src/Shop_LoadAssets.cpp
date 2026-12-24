@@ -24,6 +24,7 @@
 #include "game/shop_globals.h"
 #include "game/sound_globals.h"
 #include "game/task_globals.h"
+#include "game/story_vars.h"
 extern "C" {
 
 struct S {
@@ -58,7 +59,6 @@ struct S {
     }
 };
 
-extern int Shop_vtable[1];
 extern const char s_interface_shop_shop_00_all_dat[1], s_interface_shop_shop_01_all_dat[1],
     s_interface_shop_0000_mob[1], s_interface_shop_0001_mob[1], s_interface_shop_shop_00_txb[1],
     s_interface_shop_msg_bin[1], s_interface_shop_shopList_bin[1];
@@ -185,7 +185,7 @@ void *Shop_LoadAssets(void *menuArg)
     Setup(&menu->aC60, 0x1340004, 14);
     ScrollBar_SetupEx((ScrollBar *)menu->bar, 133.0f, 133.0f, 0xFF92C928, 0xFF293E00, 0.0f, 1, 14);
     MenuIndicator_Init((Layout *)menu->ind);
-    menu->shopkeeper = Var_Get(1);
+    menu->shopkeeper = Var_Get(VAR_CHAPTER);
     Shop_PlayFirstVoice((Shop *)menu);
     Shop_SetState((ScreenState *)menu->seq, Shop_UpdateTopMenu_method, 0);
     return menu;

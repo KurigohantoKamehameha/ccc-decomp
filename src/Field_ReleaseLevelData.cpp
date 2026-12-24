@@ -5,6 +5,7 @@
 #include "game/mem_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/sound_globals.h"
+#include "game/level_globals.h"
 
 extern "C" {
 struct Arr1 {
@@ -14,32 +15,28 @@ struct Arr1 {
         int bankId;
     } **data;
 };
-extern struct Arr1 g_LevelSoundBanks;
-extern FieldPackList g_LevelEffects;
-extern void *g_LevelFile;
-extern unsigned char g_LevelRequested;
 
 void Field_ReleaseLevelData(void)
 {
-    if (g_LevelSoundBanks.count > 0 && g_LevelSoundBanks.data) {
+    if (((Arr1 *)&g_LevelSoundBanks)->count > 0 && ((Arr1 *)&g_LevelSoundBanks)->data) {
         int i;
-        for (i = 0; i < g_LevelSoundBanks.count; i++) {
-            if (g_LevelSoundBanks.data[i]) {
-                if (g_LevelSoundBanks.data[i]->bankId >= 0) {
-                    Sound_FreeBank((Sound *)g_Sound, g_LevelSoundBanks.data[i]->bankId);
+        for (i = 0; i < ((Arr1 *)&g_LevelSoundBanks)->count; i++) {
+            if (((Arr1 *)&g_LevelSoundBanks)->data[i]) {
+                if (((Arr1 *)&g_LevelSoundBanks)->data[i]->bankId >= 0) {
+                    Sound_FreeBank((Sound *)g_Sound, ((Arr1 *)&g_LevelSoundBanks)->data[i]->bankId);
                 }
-                if (g_LevelSoundBanks.data[i]) {
-                    Mem_Free(g_LevelSoundBanks.data[i]);
-                    g_LevelSoundBanks.data[i] = 0;
+                if (((Arr1 *)&g_LevelSoundBanks)->data[i]) {
+                    Mem_Free(((Arr1 *)&g_LevelSoundBanks)->data[i]);
+                    ((Arr1 *)&g_LevelSoundBanks)->data[i] = 0;
                 }
-                g_LevelSoundBanks.data[i] = 0;
+                ((Arr1 *)&g_LevelSoundBanks)->data[i] = 0;
             }
         }
-        if (g_LevelSoundBanks.data) {
-            Mem_FreeHeap3(g_LevelSoundBanks.data);
-            g_LevelSoundBanks.data = 0;
+        if (((Arr1 *)&g_LevelSoundBanks)->data) {
+            Mem_FreeHeap3(((Arr1 *)&g_LevelSoundBanks)->data);
+            ((Arr1 *)&g_LevelSoundBanks)->data = 0;
         }
-        g_LevelSoundBanks.data = 0;
+        ((Arr1 *)&g_LevelSoundBanks)->data = 0;
     }
     if (g_LevelEffects.count > 0 && g_LevelEffects.data) {
         int i;
@@ -63,8 +60,8 @@ void Field_ReleaseLevelData(void)
         }
         g_LevelEffects.data = 0;
     }
-    if (g_LevelFile) {
-        File_Free(g_LevelFile);
+    if (((void *)g_LevelFile)) {
+        File_Free(((void *)g_LevelFile));
         g_LevelFile = 0;
     }
     g_LevelRequested = 0;

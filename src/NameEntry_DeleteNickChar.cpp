@@ -2,6 +2,7 @@
 #include "game/libc_funcs.h"
 #include "game/name_entry_funcs.h"
 #include "game/se_funcs.h"
+#include "game/se_ids.h"
 
 extern "C" {
 void NameEntry_DeleteNickChar(NameScreen *screen)
@@ -27,7 +28,7 @@ void NameEntry_DeleteNickChar(NameScreen *screen)
             --screen->nick;
         }
         NameEntry_SetParam((NameEntryView *)screen->state, &request);
-        Se_Play(5);
+        Se_Play(SE_CANCEL);
     }
 }
 }

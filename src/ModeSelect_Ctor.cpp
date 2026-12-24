@@ -7,7 +7,6 @@
 #include "game/task_globals.h"
 
 extern "C" {
-extern int ModeSelect_vtable;
 int PopupDialog_CtorEx(int param_1, unsigned int param_2, unsigned int param_3);
 
 int ModeSelect_Ctor(int menu)

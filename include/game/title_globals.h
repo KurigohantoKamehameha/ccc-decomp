@@ -11,6 +11,7 @@ extern int g_TitleEffectPack;
 extern int g_TitleResult;
 extern int g_TitleText;
 extern unsigned int g_TitleTextSize;
+extern char Title_vtable[];
 #ifdef __cplusplus
 }
 #endif

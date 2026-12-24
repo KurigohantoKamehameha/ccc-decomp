@@ -3,6 +3,7 @@
 #include "game/lens_flare_funcs.h"
 #include "game/vfpu_funcs.h"
 #include "game/force_anim_globals.h"
+#include "game/effect_globals.h"
 
 extern "C" {
 typedef struct Key {
@@ -23,8 +24,6 @@ typedef struct Cam {
     float shift;
 } Cam;
 
-extern Cam g_EffectWorkBuffer;
-
 int LensFlare_BuildKeys(Vec3 *out, int n, Trail *trail, Vec3 *from, Vec3 *to)
 {
     Vec3 d;
@@ -43,7 +42,7 @@ int LensFlare_BuildKeys(Vec3 *out, int n, Trail *trail, Vec3 *from, Vec3 *to)
     } else {
         k = 0.0f;
     }
-    g_EffectWorkBuffer.shift = k;
+    ((Cam *)g_EffectWorkBuffer)->shift = k;
     for (i = 0; i < n; i++) {
         key = (Key *)KeyAnim_GetKey((int)trail->keys, 0x20, i);
         Vfpu_Vec3Scale(&s, &d, key->f);

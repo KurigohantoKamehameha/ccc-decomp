@@ -1,10 +1,10 @@
 #include "game/chara_rotation_list.h"
 #include "game/chara_rotation_list_funcs.h"
+#include "game/chara_rotation_list_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int CharaRotationList_vtable;
 
 void *CharaRotationList_Ctor(CharaRotationList *list)
 {

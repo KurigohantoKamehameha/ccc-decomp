@@ -6,6 +6,7 @@
 #include "game/vfpu_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/layout_globals.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -59,8 +60,6 @@ typedef struct Elem {
 } Elem;
 
 extern int (*D_08A2A178[1])(MobLayout *, Elem *);
-extern Cam *g_LayoutCamera;
-extern Mat g_LayoutCameraMatrix;
 void Gfx_DrawTiledImage(TexColorVertex *, int, int, int, int, int, float, float);
 void Gfx_DrawPoly(TexColorVertex *, int, int, int, int, int, float, float);
 
@@ -76,14 +75,14 @@ void RenderTask_Draw(MobLayout *mobLayout, Elem *e)
         memcpy(&m, e->mat, 0x40);
         if (e->flags & 0x20) {
             Vec2W a, b, d, q;
-            d.x = m.t.x - g_LayoutCamera->x;
-            d.y = m.t.y - g_LayoutCamera->y;
+            d.x = m.t.x - ((Cam *)g_LayoutCamera)->x;
+            d.y = m.t.y - ((Cam *)g_LayoutCamera)->y;
             b = d;
             a = b;
             m.t.x = a.x;
             m.t.y = a.y;
-            if (g_LayoutCamera->zoom != 1.0f)
-                Vfpu_Mat4Mul(&m, &g_LayoutCameraMatrix, &m);
+            if (((Cam *)g_LayoutCamera)->zoom != 1.0f)
+                Vfpu_Mat4Mul(&m, ((Mat *)&g_LayoutCameraMatrix), &m);
             e->x = m.t.x;
             e->y = m.t.y;
             e->z = ((FMat *)&m)->z;

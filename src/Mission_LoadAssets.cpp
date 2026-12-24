@@ -4,13 +4,13 @@
 #include "game/mission_funcs.h"
 #include "game/res_table_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/mission_globals.h"
 
 extern "C" {
 typedef struct Assets {
     void *a, *b;
 } Assets;
 
-extern Assets g_MissionText;
 extern const char s_interface_mission_mission_dat[1], s_interface_mission_mission_mot_mob[1],
     s_interface_mission_mission_txb[1];
 extern const ScreenStateFunc Mission_Unload_method;
@@ -22,8 +22,8 @@ void Mission_LoadAssets(Mission *mission)
     char *request;
     if (mission->state.phase)
         return;
-    assets = &g_MissionText;
-    g_MissionText.a = 0;
+    assets = ((Assets *)&g_MissionText);
+    ((Assets *)&g_MissionText)->a = 0;
     assets->b = 0;
 
     int loaded = (int)LayoutRes_Load(s_interface_mission_mission_dat, 0x43E, (void *)1);

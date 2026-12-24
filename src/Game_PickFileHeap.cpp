@@ -1,6 +1,7 @@
 #include "game/save.h"
 #include "game/game_funcs.h"
 #include "game/str_funcs.h"
+#include "game/chara_ids.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -24,19 +25,19 @@ int Game_PickFileHeap(void *v)
         break;
     }
     switch (g_Save.servantId) {
-    case 0x11:
+    case CHARA_SABER:
         if (HasFlag(v, D_08A29698, 5))
             return 5;
         break;
-    case 0x12:
+    case CHARA_ARCHER:
         if (HasFlag(v, D_08A296AC, 5))
             return 5;
         break;
-    case 0x13:
+    case CHARA_CASTER:
         if (HasFlag(v, D_08A296C0, 5))
             return 5;
         break;
-    case 0x14:
+    case CHARA_GILGAMESH:
         if (HasFlag(v, D_08A296D4, 4))
             return 5;
         break;

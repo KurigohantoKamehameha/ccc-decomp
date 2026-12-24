@@ -3,6 +3,7 @@
 #include "game/event_res_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/event_res_globals.h"
+#include "game/chara_ids.h"
 
 extern "C" {
 
@@ -23,11 +24,11 @@ int EventRes_RefreshCharaPaks(EventRes *eventRes, int arg)
         v = EventRes_GetServantPakId(eventRes, arg, k);
         if (k < 6 || k >= 9)
             continue;
-        if (g_Save.chosenServantId == 0x11)
+        if (g_Save.chosenServantId == CHARA_SABER)
             sprintf(buf, D_089BD724, k, arg);
-        else if (g_Save.chosenServantId == 0x12)
+        else if (g_Save.chosenServantId == CHARA_ARCHER)
             sprintf(buf, D_089BD738, k, arg);
-        else if (g_Save.chosenServantId == 0x13)
+        else if (g_Save.chosenServantId == CHARA_CASTER)
             sprintf(buf, D_089BD74C, k, arg);
         else
             sprintf(buf, D_089BD760, k, arg);

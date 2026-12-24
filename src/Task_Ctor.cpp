@@ -1,6 +1,6 @@
 #include "game/stl.h"
 #include "game/mem_funcs.h"
-extern "C" char Task_vtable[1];
+#include "game/task_globals.h"
 struct Item;
 typedef TNode<Item *> Node;
 typedef List<Item *>::iterator Iter;

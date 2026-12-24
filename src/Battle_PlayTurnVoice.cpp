@@ -9,6 +9,8 @@
 #include "game/battle_funcs.h"
 #include "game/chara_funcs.h"
 #include "game/sound_globals.h"
+#include "game/chara_ids.h"
+#include "game/story_flags.h"
 
 struct BattleUnitView : BattleUnit {
     BattleUnitView *Sub() const { return (BattleUnitView *)master; }
@@ -31,7 +33,7 @@ int func_08821E40(int);
 
 inline int Is4(int id)
 {
-    if (id == 0x11 || id == 0x12 || id == 0x13 || id == 0x14)
+    if (id == CHARA_SABER || id == CHARA_ARCHER || id == CHARA_CASTER || id == CHARA_GILGAMESH)
         return 1;
     return 0;
 }
@@ -39,7 +41,7 @@ inline int Is4(int id)
 inline unsigned char Is5(int id)
 {
     int r = 0;
-    if (id == 0x11 || id == 0x12 || id == 0x13 || id == 0x14 || id == 0x26)
+    if (id == CHARA_SABER || id == CHARA_ARCHER || id == CHARA_CASTER || id == CHARA_GILGAMESH || id == CHARA_ELIZABETH_PARTNER)
         r = 1;
     return r;
 }
@@ -130,7 +132,7 @@ void Battle_PlayTurnVoice(Battle *battle)
                 mode = p->v;
             }
             if (u) {
-                if (Is4(u->kind) && Flag_Get(0x41))
+                if (Is4(u->kind) && Flag_Get(FLAG_AI_MOTIONS_OFF))
                     vo = -1;
                 else if (ids[0] == 0x11) {
                     if (k == 0 && kd[1] != 1)
@@ -400,7 +402,7 @@ void Battle_PlayTurnVoice(Battle *battle)
         }
     }
     if (who && v != -1) {
-        if (Is4(who->kind) && Flag_Get(0x41))
+        if (Is4(who->kind) && Flag_Get(FLAG_AI_MOTIONS_OFF))
             return;
         BattleUnit_PlayVoice(who, v, arg);
     }

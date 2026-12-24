@@ -1,5 +1,6 @@
 #include "game/save.h"
 #include "game/sg_entry_funcs.h"
+#include "game/chara_ids.h"
 
 extern "C" {
 extern const char s_zin_2[1];
@@ -28,16 +29,16 @@ const char *SgEntry_GetCharaCode(int selection)
         break;
     case 6:
         switch (g_Save.chosenServantId) {
-        case 0x11:
+        case CHARA_SABER:
             chapter = 0x11;
             break;
-        case 0x12:
+        case CHARA_ARCHER:
             chapter = 0x12;
             break;
-        case 0x13:
+        case CHARA_CASTER:
             chapter = 0x13;
             break;
-        case 0x14:
+        case CHARA_GILGAMESH:
             chapter = 0x14;
             break;
         }

@@ -3,25 +3,8 @@
 #include "game/actor_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/vec_ops_copy.h"
 extern "C" float Angle_AbsDiffRad(float, float);
-
-inline void Sub(Vec3W &o, const Vec3W &a, const Vec3W &b)
-{
-    Vec3Copy r;
-    Vfpu_Vec3Sub(&r, &a, &b);
-    o.x = r.x;
-    o.y = r.y;
-    o.z = r.z;
-}
-
-inline void Normalize(Vec3W &o, const Vec3W &v)
-{
-    Vec3Copy r;
-    Vfpu_Vec3Normalize(&r, &v);
-    o.x = r.x;
-    o.y = r.y;
-    o.z = r.z;
-}
 
 int Actor_IsWithinFacingArc(Actor *actor, float arc)
 {

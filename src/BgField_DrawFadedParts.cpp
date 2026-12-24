@@ -1,6 +1,7 @@
 #include "game/vec.h"
 #include "game/actor_funcs.h"
 #include "game/bg_field_funcs.h"
+#include "game/camera_globals.h"
 
 struct V {
     float x, y, z;
@@ -25,16 +26,14 @@ struct G {
     int kind;
 };
 
-extern "C" G *g_Camera;
-
 void BgField_DrawFadedParts(int arg0)
 {
     V v(0.0f, 0.0f, 0.0f);
-    A *a = (A *)Actor_FindByKind(g_Camera->kind);
+    A *a = (A *)Actor_FindByKind(((G *)g_Camera)->kind);
     if (a)
         v = a->pos;
     else
-        v = V(g_Camera->pos);
+        v = V(((G *)g_Camera)->pos);
     if (BgField_IsDrawStep())
         BgField_DrawCurrentFaded((int)&v);
 }

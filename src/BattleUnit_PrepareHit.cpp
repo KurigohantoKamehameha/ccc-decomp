@@ -108,7 +108,7 @@ inline int Rate(Tab *t, int k)
     return t->r[0];
 }
 
-inline int Mul(int a, int b, int c, bool d)
+inline int Scale(int a, int b, int c, bool d)
 {
     return Param_AddPercent(a, b, c, d);
 }
@@ -171,7 +171,7 @@ void BattleUnit_PrepareHit(BattleUnitView *unit, int unused, unsigned char flag,
         int who = 1;
         if (unit->side == 0)
             who = 0;
-        dmg = Mul(dmg, who, unit->ailmentValue, false);
+        dmg = Scale(dmg, who, unit->ailmentValue, false);
     }
     r.dmg = dmg;
     r.action = f4;

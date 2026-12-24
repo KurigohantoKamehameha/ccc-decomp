@@ -6,7 +6,6 @@
 #include "game/popup_dialog_funcs.h"
 #include "game/task_funcs.h"
 #include "game/mode_select_globals.h"
-extern "C" char ModeSelect_vtable[1];
 extern "C" void Layout_Dtor(void *, int);
 
 void ModeSelect_Dtor(ModeSelect *select, int f)

@@ -1,8 +1,8 @@
 #include "game/battle_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/battle.h"
 
 struct T;
-extern "C" T *g_Battle;
 
 bool Battle_New(BattleParam *battleParam)
 {
@@ -14,7 +14,7 @@ bool Battle_New(BattleParam *battleParam)
             Battle_Ctor((Battle *)p, (int)battleParam);
             r = p;
         }
-        g_Battle = r;
+        g_Battle = (Battle *)r;
     }
     return g_Battle != 0;
 }

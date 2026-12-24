@@ -10,6 +10,7 @@
 #include "game/battle_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/battle_action_funcs.h"
+#include "game/story_vars.h"
 
 struct BattleView : Battle {
     int W() const { return skillSide; }
@@ -46,13 +47,13 @@ int Battle_StartUnitAction(BattleView *view, int idx, int arg)
         if (view->side[idx].action == 0x1F) {
             r = Chara_GetSkill((int)u->actor, 10, 1, 0);
             if (idx == 0)
-                Var_AddClamp(0x29, 1, 0, 0x98967F);
+                Var_AddClamp(VAR_HOUGU_USED, 1, 0, 0x98967F);
             view->f458 = 1;
         } else {
             int kd = BattleAction_GetSkillSlot(view->side[idx].action);
             r = Chara_GetSkill((int)u->actor, kd, 1, 0);
             if (idx == 0)
-                Var_AddClamp(0x2B, 1, 0, 0x98967F);
+                Var_AddClamp(VAR_SKILLS_USED, 1, 0, 0x98967F);
         }
         Battle_StartSkill((BattleView *)g_Battle, idx, r);
         view->unitFlags[idx] |= 1;

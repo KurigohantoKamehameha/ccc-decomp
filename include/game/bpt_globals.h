@@ -7,6 +7,7 @@ typedef struct Bpt Bpt;
 extern "C" {
 #endif
 extern Bpt *g_Bpt;
+extern char Bpt_vtable[];
 #ifdef __cplusplus
 }
 #endif

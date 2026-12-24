@@ -1,3 +1,4 @@
+#include "game/chara_ids.h"
 #include "game/screen_state.h"
 #include "game/save.h"
 #include "game/layout.h"
@@ -10,6 +11,7 @@
 #include "game/layout_funcs.h"
 #include "game/chara_param_funcs.h"
 #include "game/level_funcs.h"
+#include "game/story_vars.h"
 extern "C" {
 struct S {
     char p[0x50];
@@ -40,14 +42,14 @@ void Var_Set(int, int);
 
 inline int Level(int r)
 {
-    if (r == 0x11 && Var_Get(0x5B) > 0)
-        return Var_Get(0x5B);
-    if (r == 0x12 && Var_Get(0x5C) > 0)
-        return Var_Get(0x5C);
-    if (r == 0x13 && Var_Get(0x5D) > 0)
-        return Var_Get(0x5D);
-    if (r == 0x14 && Var_Get(0x5E) > 0)
-        return Var_Get(0x5E);
+    if (r == CHARA_SABER && Var_Get(VAR_SABER_CLEAR_LEVEL) > 0)
+        return Var_Get(VAR_SABER_CLEAR_LEVEL);
+    if (r == CHARA_ARCHER && Var_Get(VAR_ARCHER_CLEAR_LEVEL) > 0)
+        return Var_Get(VAR_ARCHER_CLEAR_LEVEL);
+    if (r == CHARA_CASTER && Var_Get(VAR_CASTER_CLEAR_LEVEL) > 0)
+        return Var_Get(VAR_CASTER_CLEAR_LEVEL);
+    if (r == CHARA_GILGAMESH && Var_Get(VAR_GILGAMESH_CLEAR_LEVEL) > 0)
+        return Var_Get(VAR_GILGAMESH_CLEAR_LEVEL);
     return 0;
 }
 
@@ -83,16 +85,16 @@ void SvtSelect_UpdateClose(void *sArg)
             g_Save.chosenServantId = r;
             g_Save.chosenServantCostume = 0;
             ServantParam_Copy((ServantParam *)g_Save.servantParam, CharaParam_FindIndex(r), g_Save.servantLevel);
-            Var_Set(0x15, r);
+            Var_Set(VAR_SERVANT_ID, r);
             int lv = 0;
-            if (r == 0x11 && Var_Get(0x5B) > 0)
-                lv = Var_Get(0x5B);
-            else if (r == 0x12 && Var_Get(0x5C) > 0)
-                lv = Var_Get(0x5C);
-            else if (r == 0x13 && Var_Get(0x5D) > 0)
-                lv = Var_Get(0x5D);
-            else if (r == 0x14 && Var_Get(0x5E) > 0)
-                lv = Var_Get(0x5E);
+            if (r == CHARA_SABER && Var_Get(VAR_SABER_CLEAR_LEVEL) > 0)
+                lv = Var_Get(VAR_SABER_CLEAR_LEVEL);
+            else if (r == CHARA_ARCHER && Var_Get(VAR_ARCHER_CLEAR_LEVEL) > 0)
+                lv = Var_Get(VAR_ARCHER_CLEAR_LEVEL);
+            else if (r == CHARA_CASTER && Var_Get(VAR_CASTER_CLEAR_LEVEL) > 0)
+                lv = Var_Get(VAR_CASTER_CLEAR_LEVEL);
+            else if (r == CHARA_GILGAMESH && Var_Get(VAR_GILGAMESH_CLEAR_LEVEL) > 0)
+                lv = Var_Get(VAR_GILGAMESH_CLEAR_LEVEL);
             if (lv > 0) {
                 g_Save.servantLevel = lv;
                 Save_RecalcParams(g_Save.servantLevel);

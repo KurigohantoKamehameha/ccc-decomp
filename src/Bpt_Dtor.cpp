@@ -2,7 +2,7 @@
 #include "game/bpt_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char Bpt_vtable[1];
+#include "game/bpt_globals.h"
 
 void Bpt_Dtor(Bpt *bpt, int f)
 {

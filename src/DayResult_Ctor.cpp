@@ -7,14 +7,13 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int DayResult_vtable;
 
 void *DayResult_Ctor(void *arg0)
 {
     void *temp_s1;
 
     Task_Ctor((Task *)arg0, 0);
-    (*(int **)((char *)arg0 + 0x44)) = &DayResult_vtable;
+    (*(int **)((char *)arg0 + 0x44)) = (int *)&DayResult_vtable;
     temp_s1 = ((void *)((signed char *)arg0 + 0x50));
     Surface_Ctor((Surface *)temp_s1);
     FileBuf_Ctor((FileRef *)(void *)((signed char *)arg0 + 0xB8));

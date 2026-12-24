@@ -8,25 +8,7 @@
 #include "game/design_data_funcs.h"
 #include "game/field_funcs.h"
 #include "game/vfpu_funcs.h"
-inline void Copy(Vec3WA &o, const Vec3A &r)
-{
-    o.x = r.x;
-    o.y = r.y;
-    o.z = r.z;
-}
-
-inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
-{
-    Vec3A r;
-    Vfpu_Vec3Sub(&r, &a, &b);
-    Copy(o, r);
-}
-
-inline float Len(const Vec3WA &v)
-{
-    return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
-}
-
+#include "game/vec_ops.h"
 struct Ent {
     int f0;
     unsigned char on;
@@ -35,10 +17,6 @@ struct Ent {
     char q[0xC];
     Vec3WA *pos;
 };
-
-extern "C" {
-extern GameState g_GameState;
-}
 
 void BgField_UpdatePartFades(BgField *bgField, Vec3WA *pos, float size)
 {
@@ -102,7 +80,7 @@ void BgField_UpdatePartFades(BgField *bgField, Vec3WA *pos, float size)
                                 Sub(t, *e->pos, *pos);
                                 d = t;
                                 d.y = zero;
-                                float len = Vfpu_Fabsf(Len(d));
+                                float len = Vfpu_Fabsf(Length(d));
                                 if (dist <= len) {
                                     len -= dist;
                                     if (!(len < 5.0f)) {

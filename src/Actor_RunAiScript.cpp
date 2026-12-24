@@ -6,6 +6,8 @@
 #include "game/field_obj_funcs.h"
 #include "game/field_scene_funcs.h"
 #include "game/flag_funcs.h"
+#include "game/chara_ids.h"
+#include "game/story_flags.h"
 
 inline Actor *Foe(Actor *s)
 {
@@ -107,7 +109,7 @@ void Actor_RunAiScript(Actor *actor, int *prog, int hold)
                 break;
             case 8: {
                 int n = p[1];
-                if (!Flag_Get(0x41)) {
+                if (!Flag_Get(FLAG_AI_MOTIONS_OFF)) {
                     int *m = p + 2;
                     Rng r;
                     int k = r.Next() % n;
@@ -123,7 +125,7 @@ void Actor_RunAiScript(Actor *actor, int *prog, int hold)
             }
             case 9: {
                 int n = p[1];
-                if (!Flag_Get(0x41) && !p[2]) {
+                if (!Flag_Get(FLAG_AI_MOTIONS_OFF) && !p[2]) {
                     int *m = p + 3;
                     Rng r;
                     int k = r.Next() % n;
@@ -155,7 +157,7 @@ void Actor_RunAiScript(Actor *actor, int *prog, int hold)
             }
             case 13: {
                 int n = p[1];
-                if (!Flag_Get(0x41)) {
+                if (!Flag_Get(FLAG_AI_MOTIONS_OFF)) {
                     int *m = p + 2;
                     Rng r;
                     int k = r.Next() % n;
@@ -179,16 +181,16 @@ void Actor_RunAiScript(Actor *actor, int *prog, int hold)
             }
             case 14: {
                 int *m = p + 2;
-                if (!Flag_Get(0x41) && !p[1]) {
+                if (!Flag_Get(FLAG_AI_MOTIONS_OFF) && !p[1]) {
                     int k = 0;
                     switch (g_Save.servantId) {
-                    case 17:
+                    case CHARA_SABER:
                         k = 0;
                         break;
-                    case 18:
+                    case CHARA_ARCHER:
                         k = 1;
                         break;
-                    case 19:
+                    case CHARA_CASTER:
                         k = 2;
                         break;
                     default:
@@ -208,19 +210,19 @@ void Actor_RunAiScript(Actor *actor, int *prog, int hold)
             }
             case 15: {
                 int *m = p + 1;
-                if (!Flag_Get(0x41)) {
+                if (!Flag_Get(FLAG_AI_MOTIONS_OFF)) {
                     int k = 0;
                     switch (g_Save.servantId) {
-                    case 17:
+                    case CHARA_SABER:
                         k = 0;
                         break;
-                    case 18:
+                    case CHARA_ARCHER:
                         k = 1;
                         break;
-                    case 19:
+                    case CHARA_CASTER:
                         k = 2;
                         break;
-                    case 20:
+                    case CHARA_GILGAMESH:
                         k = 3;
                         break;
                     default:
@@ -258,7 +260,7 @@ void Actor_RunAiScript(Actor *actor, int *prog, int hold)
                     n -= 200;
                 }
                 run = Actor_CheckAiCondition(subject, n, v);
-                if (run && !Flag_Get(0x41) && !once) {
+                if (run && !Flag_Get(FLAG_AI_MOTIONS_OFF) && !once) {
                     int *m = p + 5;
                     Rng r;
                     int k = r.Next() % cnt;
@@ -282,7 +284,7 @@ void Actor_RunAiScript(Actor *actor, int *prog, int hold)
             }
             case 19: {
                 int n = p[1];
-                if (!Flag_Get(0x41) && !p[2]) {
+                if (!Flag_Get(FLAG_AI_MOTIONS_OFF) && !p[2]) {
                     int *m = p + 3;
                     for (int i = 0; i < n; i++)
                         if (m[i * 4] != -1) {

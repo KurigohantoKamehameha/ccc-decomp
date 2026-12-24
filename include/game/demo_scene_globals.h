@@ -7,6 +7,7 @@ typedef struct DemoScene DemoScene;
 extern "C" {
 #endif
 extern DemoScene *g_DemoScene;
+extern char DemoScene_vtable[];
 #ifdef __cplusplus
 }
 #endif

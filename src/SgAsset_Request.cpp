@@ -1,6 +1,7 @@
 #include "game/save.h"
 #include "game/pak_funcs.h"
 #include "game/sg_asset_funcs.h"
+#include "game/chara_ids.h"
 
 struct Ent {
     const char *pak;
@@ -66,22 +67,22 @@ bool SgAsset_Request(void *assetArg, int kind, int who)
         break;
     case 6:
         switch (g_Save.chosenServantId) {
-        case 0x11:
+        case CHARA_SABER:
             asset->pakName = D_089B92E0[0].pak;
             asset->txbName = D_089B92E0[0].tex;
             asset->bank = 0x25F;
             break;
-        case 0x14:
+        case CHARA_GILGAMESH:
             asset->pakName = D_089B92E0[3].pak;
             asset->txbName = D_089B92E0[3].tex;
             asset->bank = 0x25B;
             break;
-        case 0x12:
+        case CHARA_ARCHER:
             asset->pakName = D_089B92E0[1].pak;
             asset->txbName = D_089B92E0[1].tex;
             asset->bank = 0x25A;
             break;
-        case 0x13:
+        case CHARA_CASTER:
             asset->pakName = D_089B92E0[2].pak;
             asset->txbName = D_089B92E0[2].tex;
             asset->bank = 0x263;

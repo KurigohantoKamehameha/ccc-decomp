@@ -2,6 +2,7 @@
 #include "game/battle_funcs.h"
 #include "game/battle_side_funcs.h"
 #include "game/chara_param_funcs.h"
+#include "game/battle_globals.h"
 
 extern "C" {
 struct Row {
@@ -10,7 +11,6 @@ struct Row {
 };
 
 extern Row g_BattleCameraPresets[1];
-extern void *Battle_vtable[1];
 void Task_Ctor(Battle *, void *);
 void __vec_new(void *, int, int, void *(*)(void *));
 

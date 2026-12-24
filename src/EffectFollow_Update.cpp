@@ -8,6 +8,7 @@
 #include "game/particle_list_funcs.h"
 #include "game/particle_pool_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/effect_follow_globals.h"
 
 struct Mat {
     float m[12];
@@ -52,14 +53,13 @@ struct Eff {
 };
 
 extern "C" {
-extern Src *g_EffectFollowTarget;
 
 int EffectFollow_Update(void *eff)
 {
     Mat m;
     Vfpu_Mat4Identity(&m);
-    if (g_EffectFollowTarget) {
-        Vec2WA pos = g_EffectFollowTarget->Get();
+    if ((*(Src * *)&g_EffectFollowTarget)) {
+        Vec2WA pos = (*(Src * *)&g_EffectFollowTarget)->Get();
         pos.x -= 240.0f;
         pos.y -= 136.0f;
         pos.y = -pos.y;

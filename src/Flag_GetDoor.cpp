@@ -1,15 +1,8 @@
 #include "game/area_funcs.h"
 #include "game/flag_funcs.h"
+#include "game/save.h"
 
 extern "C" {
-typedef struct G2 {
-    int a;
-    unsigned int f;
-    char p8[0x1C - 8];
-    int area;
-} G2;
-
-extern G2 g_GameState;
 
 int Flag_GetDoor(int id)
 {

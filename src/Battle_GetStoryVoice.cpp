@@ -1,5 +1,6 @@
 #include "game/battle.h"
 #include "game/battle_funcs.h"
+#include "game/chara_ids.h"
 
 struct In {
     char pad0[0x1B90];
@@ -49,7 +50,7 @@ int Battle_GetStoryVoice(Battle *battle)
             }
         }
     }
-    if (k[0] == 0x11) {
+    if (k[0] == CHARA_SABER) {
         if (w[1] == 0x42)
             r = 0;
         else if (w[1] == 0x44)
@@ -82,7 +83,7 @@ int Battle_GetStoryVoice(Battle *battle)
             r = 53;
         else if (w[1] == 0x66)
             r = 54;
-    } else if (k[0] == 0x12) {
+    } else if (k[0] == CHARA_ARCHER) {
         if (w[1] == 0x42)
             r = 1;
         else if (w[1] == 0x44)
@@ -115,7 +116,7 @@ int Battle_GetStoryVoice(Battle *battle)
             r = 53;
         else if (w[1] == 0x66)
             r = 54;
-    } else if (k[0] == 0x13) {
+    } else if (k[0] == CHARA_CASTER) {
         if (w[1] == 0x42)
             r = 2;
         else if (w[1] == 0x44)
@@ -148,7 +149,7 @@ int Battle_GetStoryVoice(Battle *battle)
             r = 53;
         else if (w[1] == 0x66)
             r = 54;
-    } else if (k[0] == 0x14) {
+    } else if (k[0] == CHARA_GILGAMESH) {
         if (w[1] == 0x42)
             r = 3;
         else if (w[1] == 0x44)
@@ -181,7 +182,7 @@ int Battle_GetStoryVoice(Battle *battle)
             r = 53;
         else if (w[1] == 0x66)
             r = 54;
-    } else if (k[0] == 0x26) {
+    } else if (k[0] == CHARA_ELIZABETH_PARTNER) {
         if (w[1] == 0x76 || w[1] == 0x79 || w[1] == 0x7C || w[1] == 0x7F)
             r = 0x31;
     }

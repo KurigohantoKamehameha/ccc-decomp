@@ -2,7 +2,7 @@
 #include "game/load_wait_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char LoadWait_vtable[1];
+#include "game/load_wait_globals.h"
 
 void LoadWait_Dtor(LoadWait *loadWait, int f)
 {

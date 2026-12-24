@@ -10,6 +10,7 @@ extern "C" {
 #endif
 extern SvtSelect *g_SvtSelect;
 extern AssetBuffer g_SvtSelectText;
+extern char SvtSelect_vtable[];
 #ifdef __cplusplus
 }
 #endif

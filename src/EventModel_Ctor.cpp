@@ -2,9 +2,9 @@
 #include "game/libc_funcs.h"
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
+#include "game/event_model_globals.h"
 
 extern "C" {
-extern int EventModel_vtable;
 
 int EventModel_Ctor(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5)
 {

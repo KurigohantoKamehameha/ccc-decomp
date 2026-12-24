@@ -5,6 +5,7 @@
 #include "game/battle_funcs.h"
 #include "game/battle_unit_funcs.h"
 #include "game/game_camera_funcs.h"
+#include "game/chara_ids.h"
 
 struct GameCameraView : GameCamera {
     void PutAt(Vec3WA *r) const
@@ -28,7 +29,7 @@ struct UnitList {
     BattleUnit *Get(const int &i) { return Pick(list, i); }
 };
 
-inline float MaxR(const float &v, const float &lo)
+inline float Max(const float &v, const float &lo)
 {
     return v < lo ? lo : v;
 }
@@ -36,7 +37,7 @@ inline float MaxR(const float &v, const float &lo)
 inline void Calc(GameCameraView *o, Vec3WA *eye, Vec3WA *at, const BattleCameraKey &c)
 {
     GameCamera_GetUnitPoint(o, c.unit, c.part, (Vec3A *)at, 0.0f, 0.0f, 0.0f);
-    at->y = MaxR(at->y, 0.0f);
+    at->y = Max(at->y, 0.0f);
     float dist = c.dist, pitch = c.pitch, yaw = c.yaw, roll = c.roll;
     GameCamera_PlaceAround((Camera *)o, eye, at, ((Vec3WA *)&o->shotForward), dist, pitch, yaw, roll);
     if (c.offsetX != 0.0f || c.offsetY != 0.0f || c.offsetZ != 0.0f)
@@ -51,11 +52,11 @@ void GameCamera_StartKeyShot(GameCameraView *view, int kind)
     Vec3WA t;
     int who;
     BattleCameraKey p;
-    if (kind == 0x11)
+    if (kind == CHARA_SABER)
         p = ((Battle *)b)->camera->keys[0];
-    else if (kind == 0x12)
+    else if (kind == CHARA_ARCHER)
         p = ((Battle *)b)->camera->keys[2];
-    else if (kind == 0x13)
+    else if (kind == CHARA_CASTER)
         p = ((Battle *)b)->camera->keys[1];
     else
         p = ((Battle *)b)->camera->keys[0];

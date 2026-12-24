@@ -105,7 +105,7 @@ inline void Add(Pos3W &o, const Pos3W &a, const Pos3W &b)
     Copy(o, r);
 }
 
-inline void Mul(Pos3W &o, const Pos3W &a, float k)
+inline void Scale(Pos3W &o, const Pos3W &a, float k)
 {
     Pos3W r;
     const Pos3W *q = &a;
@@ -128,14 +128,14 @@ inline void operator+=(Pos3W &a, const Pos3W &b)
     a = n;
 }
 
-inline float Sq(float a)
+inline float LengthSquared(float a)
 {
     return a * a;
 }
 
-inline float Len(const Pos3W &d)
+inline float Length(const Pos3W &d)
 {
-    return Vfpu_Sqrtf(Sq(d.x) + Sq(d.y) + Sq(d.z));
+    return Vfpu_Sqrtf(LengthSquared(d.x) + LengthSquared(d.y) + LengthSquared(d.z));
 }
 
 inline void Zx(Pos3W &d, const M4 &m)
@@ -244,7 +244,7 @@ extern "C" M4 BattleUnit_GetEffectMatrix(BattleUnitView *unit, int kind, Pos3W *
         Wx(p, m);
         float len = kind != 0xC ? 0.25f : 0.0f;
         Vec3_NormalizeXZ(&d, &n);
-        Mul(t, n, len);
+        Scale(t, n, len);
         Add(r, p, t);
         if (kind == 0xB) {
             Pos3W c, f, q;
@@ -257,7 +257,7 @@ extern "C" M4 BattleUnit_GetEffectMatrix(BattleUnitView *unit, int kind, Pos3W *
             Sub(c, *rp, *pp);
             Rp(ps, c, up, 90.0f);
             NrmTo(q, *ps);
-            Mul(f, q, a);
+            Scale(f, q, a);
             r += f;
             r.y += b;
         }
@@ -317,7 +317,7 @@ extern "C" M4 BattleUnit_GetEffectMatrix(BattleUnitView *unit, int kind, Pos3W *
             len = 2.0f;
         Pos3W p(m.w.x, m.w.y, m.w.z);
         Vec3_NormalizeXZ(dp, &n);
-        Mul(t, n, len);
+        Scale(t, n, len);
         Pos3W r = p + t;
         Put(m, r);
         break;
@@ -338,7 +338,7 @@ extern "C" M4 BattleUnit_GetEffectMatrix(BattleUnitView *unit, int kind, Pos3W *
         Wx(a, m);
         Wx(b, m2);
         Sub(d, a, b);
-        float len = Len(d);
+        float len = Length(d);
         NrmTo(q, d);
         Mh2(f, q, len);
         Add(c, b, f);
@@ -381,7 +381,7 @@ extern "C" M4 BattleUnit_GetEffectMatrix(BattleUnitView *unit, int kind, Pos3W *
         float v = kind == 0xF || kind == 0x10 ? -w : w;
         Vec3_NormalizeXZ(&d, &n);
         Pos3W r;
-        Mul(t, n, len);
+        Scale(t, n, len);
         Add(r, p, t);
         Pos3W *rp = &r;
         {
@@ -392,7 +392,7 @@ extern "C" M4 BattleUnit_GetEffectMatrix(BattleUnitView *unit, int kind, Pos3W *
             Sub(c, *rp, p);
             Rp(ps, c, up, -90.0f);
             NrmTo(q, *ps);
-            Mul(f, q, v);
+            Scale(f, q, v);
             r += f;
             r.y = h;
         }
@@ -426,7 +426,7 @@ extern "C" M4 BattleUnit_GetEffectMatrix(BattleUnitView *unit, int kind, Pos3W *
             len = 28.7780895f;
         }
         Vec3_NormalizeXZ(&d, &n);
-        Mul(t, n, len);
+        Scale(t, n, len);
         Pos3W r = p + t;
         Pos3W *rp = &r;
         {
@@ -437,7 +437,7 @@ extern "C" M4 BattleUnit_GetEffectMatrix(BattleUnitView *unit, int kind, Pos3W *
             Sub(c, *rp, p);
             Rp(ps, c, up, -90.0f);
             NrmTo(q, *ps);
-            Mul(f, q, w);
+            Scale(f, q, w);
             r += f;
             r.y = h;
         }
@@ -476,7 +476,7 @@ extern "C" M4 BattleUnit_GetEffectMatrix(BattleUnitView *unit, int kind, Pos3W *
         Bone(unit, 8, &m);
         Pos3W p(m.w.x, m.w.y, m.w.z);
         Vec3_NormalizeXZ(&d, &n);
-        Mul(t, n, 1.5f);
+        Scale(t, n, 1.5f);
         Pos3W r = p + t;
         Pos3W *rp = &r;
         Rn g;
@@ -488,7 +488,7 @@ extern "C" M4 BattleUnit_GetEffectMatrix(BattleUnitView *unit, int kind, Pos3W *
         Sub(n, *rp, p);
         Rp(ps, n, up, 90.0f);
         NrmTo(q, *ps);
-        Mul(t, q, a);
+        Scale(t, q, a);
         r += t;
         r.y += b;
         Put(m, r);
@@ -508,7 +508,7 @@ extern "C" M4 BattleUnit_GetEffectMatrix(BattleUnitView *unit, int kind, Pos3W *
         fl = 1;
         Pos3W p(m.w.x, m.w.y, m.w.z);
         Vec3_NormalizeXZ(&d, &n);
-        Mul(t, n, 1.0f);
+        Scale(t, n, 1.0f);
         Pos3W r = p + t;
         Put(m, r);
         break;
@@ -529,7 +529,7 @@ extern "C" M4 BattleUnit_GetEffectMatrix(BattleUnitView *unit, int kind, Pos3W *
             Bone(unit, 0x384, &m);
         Pos3W p(m.w.x, 0.0f, m.w.z);
         Vec3_NormalizeXZ(dp, &n);
-        Mul(t, n, -1.0f);
+        Scale(t, n, -1.0f);
         Pos3W r = p + t;
         m.w.x = r.x;
         m.w.y = 0.3f;

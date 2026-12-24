@@ -8,10 +8,10 @@
 #include "game/layout_funcs.h"
 #include "game/save_menu_funcs.h"
 #include "game/task_funcs.h"
+#include "game/save_menu_globals.h"
 
 extern "C" {
 typedef int code();
-extern int SaveMenu_vtable;
 
 void SaveMenu_Dtor(int param_1, unsigned int param_2)
 {

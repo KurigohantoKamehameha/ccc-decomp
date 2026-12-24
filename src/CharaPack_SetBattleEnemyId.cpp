@@ -1,4 +1,5 @@
 #include "game/chara_pack_funcs.h"
+#include "game/chara_pack_entry.h"
 
 struct Entry {
     int used;
@@ -10,13 +11,11 @@ struct Entry {
     char q[32];
 };
 
-extern "C" Entry *g_CharaPackEntries;
-
 void CharaPack_SetBattleEnemyId(int id, int value)
 {
     Entry *entry = 0;
     int i = 0;
-    Entry *cursor = g_CharaPackEntries + i;
+    Entry *cursor = (Entry *)(g_CharaPackEntries + i);
     do {
         entry = cursor;
         if (entry->used && entry->id == id) {

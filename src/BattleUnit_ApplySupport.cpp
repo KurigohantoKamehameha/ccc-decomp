@@ -72,7 +72,7 @@ struct Bv {
     unsigned char v[0x44];
 };
 
-inline int Pos(int v)
+inline int SetPos(int v)
 {
     int r = -1;
     if (v > 0)
@@ -126,7 +126,7 @@ extern "C" void BattleUnit_ApplySupport(BattleUnit *unit, BattleUnit *battle, R 
         if (!((Bv *)&b)->v[0x20])
             AddC(unit->turnDamage, b.hp);
         if (((Bv *)&b)->v[0x20]) {
-            int d = Pos(b.hp), e = Pos(b.mp);
+            int d = SetPos(b.hp), e = SetPos(b.mp);
             Battle *bt = Battle_Get();
             if (bt)
                 BattleHud_ShowRecovery(bt->hud, battle->side, d, e, 0xC, 0, 0, battle->hitFlags);

@@ -10,10 +10,10 @@
 #include "game/model_funcs.h"
 #include "game/palette_anim_funcs.h"
 #include "game/script_funcs.h"
+#include "game/actor_globals.h"
 
 extern "C" {
 void *__vec_new(void *, int, int, void *);
-extern int Actor_vtable;
 
 Actor *Actor_Ctor(Actor *actor)
 {

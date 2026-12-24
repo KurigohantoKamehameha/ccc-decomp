@@ -7,7 +7,7 @@
 #include "game/option_menu_state_funcs.h"
 #include "game/surface_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char OptionMenu_vtable[1];
+#include "game/option_menu_globals.h"
 extern "C" void __vec_delete(void *, int, int, void *, int, int);
 
 void OptionMenu_Dtor(OptionMenu *menu, int f)

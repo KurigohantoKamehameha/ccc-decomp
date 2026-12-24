@@ -11,6 +11,7 @@
 #include "game/sound_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/sound_globals.h"
+#include "game/save.h"
 
 struct It {
     unsigned flags;
@@ -31,7 +32,6 @@ struct Pad {
 
 extern "C" {
 extern Pad g_Pad;
-extern int g_GameState;
 }
 
 inline void PlaySe(int id, bool b, int c, int d, int e)
@@ -110,7 +110,7 @@ void Backlog_Update(Backlog *s)
         break;
     case 31:
         Field_ClearFlag(0x80);
-        g_GameState = 0;
+        (*(int *)&g_GameState) = 0;
         EffectSystem_SetPaused(0);
         Frame_SetEffectsBeforeUi(0);
         return;

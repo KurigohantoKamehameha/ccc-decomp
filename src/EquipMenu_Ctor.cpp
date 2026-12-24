@@ -9,10 +9,10 @@
 #include "game/list_cursor_funcs.h"
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
+#include "game/equip_menu_globals.h"
 
 extern "C" {
 extern const ScreenStateFunc EquipMenu_LoadPack_method;
-extern int EquipMenu_vtable;
 int __vec_new(...);
 int EquipMenuState_Ctor(...);
 

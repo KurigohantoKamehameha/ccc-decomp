@@ -2,7 +2,7 @@
 #include "game/field_map_funcs.h"
 #include "game/field_settings_funcs.h"
 #include "game/mem_funcs.h"
-extern "C" char FieldMap_vtable[1];
+#include "game/field_map_globals.h"
 
 void FieldMap_Dtor(FieldMap *map, int f)
 {

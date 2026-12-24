@@ -2,9 +2,10 @@
 #include "game/libc_funcs.h"
 #include "game/name_entry_funcs.h"
 #include "game/se_funcs.h"
+#include "game/name_request.h"
+#include "game/se_ids.h"
 
 extern "C" {
-extern const char *g_NameEntryBlankChar;
 
 void NameEntry_DeleteFamilyNameChar(NameEntry *screen)
 {
@@ -24,7 +25,7 @@ void NameEntry_DeleteFamilyNameChar(NameEntry *screen)
         --screen->familyCursor;
         screen->familyCursor = screen->familyCursor < 0 ? 0 : screen->familyCursor;
         NameEntry_SetParam((NameEntryView *)&screen->state, (NameRequest *)&request);
-        Se_Play(5);
+        Se_Play(SE_CANCEL);
     }
 }
 }

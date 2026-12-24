@@ -7,6 +7,7 @@ typedef struct SystemDialog SystemDialog;
 extern "C" {
 #endif
 extern SystemDialog *g_SystemDialog;
+extern char SystemDialog_vtable[];
 #ifdef __cplusplus
 }
 #endif

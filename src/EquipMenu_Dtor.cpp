@@ -10,7 +10,7 @@
 #include "game/scroll_bar_funcs.h"
 #include "game/surface_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char EquipMenu_vtable[1];
+#include "game/equip_menu_globals.h"
 extern "C" void __vec_delete(void *, int, int, void *, int, int);
 
 void EquipMenu_Dtor(EquipMenu *menu, int f)

@@ -2,11 +2,11 @@
 #include "game/layout_funcs.h"
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
+#include "game/day_end_globals.h"
 struct DayEnd;
 
 extern "C" {
 extern int D_089BBBD8;
-extern int DayEnd_vtable;
 void DayEnd_SetState(unsigned int param_1, unsigned int *param_2, unsigned char param_3);
 
 int DayEnd_Ctor(DayEnd *dayEnd)

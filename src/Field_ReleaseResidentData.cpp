@@ -5,6 +5,7 @@
 #include "game/mem_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/sound_globals.h"
+#include "game/field_globals.h"
 
 extern "C" {
 struct Arr1 {
@@ -14,32 +15,28 @@ struct Arr1 {
         int bankId;
     } **data;
 };
-extern struct Arr1 g_ResidentSoundBanks;
-extern FieldPackList g_ResidentEffects;
-extern void *g_ResidentFile;
-extern unsigned char g_ResidentRequested;
 
 void Field_ReleaseResidentData(void)
 {
-    if (g_ResidentSoundBanks.count > 0 && g_ResidentSoundBanks.data) {
+    if (((Arr1 *)&g_ResidentSoundBanks)->count > 0 && ((Arr1 *)&g_ResidentSoundBanks)->data) {
         int i;
-        for (i = 0; i < g_ResidentSoundBanks.count; i++) {
-            if (g_ResidentSoundBanks.data[i]) {
-                if (g_ResidentSoundBanks.data[i]->bankId >= 0) {
-                    Sound_FreeBank((Sound *)g_Sound, g_ResidentSoundBanks.data[i]->bankId);
+        for (i = 0; i < ((Arr1 *)&g_ResidentSoundBanks)->count; i++) {
+            if (((Arr1 *)&g_ResidentSoundBanks)->data[i]) {
+                if (((Arr1 *)&g_ResidentSoundBanks)->data[i]->bankId >= 0) {
+                    Sound_FreeBank((Sound *)g_Sound, ((Arr1 *)&g_ResidentSoundBanks)->data[i]->bankId);
                 }
-                if (g_ResidentSoundBanks.data[i]) {
-                    Mem_Free(g_ResidentSoundBanks.data[i]);
-                    g_ResidentSoundBanks.data[i] = 0;
+                if (((Arr1 *)&g_ResidentSoundBanks)->data[i]) {
+                    Mem_Free(((Arr1 *)&g_ResidentSoundBanks)->data[i]);
+                    ((Arr1 *)&g_ResidentSoundBanks)->data[i] = 0;
                 }
-                g_ResidentSoundBanks.data[i] = 0;
+                ((Arr1 *)&g_ResidentSoundBanks)->data[i] = 0;
             }
         }
-        if (g_ResidentSoundBanks.data) {
-            Mem_FreeHeap3(g_ResidentSoundBanks.data);
-            g_ResidentSoundBanks.data = 0;
+        if (((Arr1 *)&g_ResidentSoundBanks)->data) {
+            Mem_FreeHeap3(((Arr1 *)&g_ResidentSoundBanks)->data);
+            ((Arr1 *)&g_ResidentSoundBanks)->data = 0;
         }
-        g_ResidentSoundBanks.data = 0;
+        ((Arr1 *)&g_ResidentSoundBanks)->data = 0;
     }
     if (g_ResidentEffects.count > 0 && g_ResidentEffects.data) {
         int i;

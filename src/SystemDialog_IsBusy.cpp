@@ -2,6 +2,7 @@
 #include "game/save_dialog_task.h"
 #include "game/msg_dialog_funcs.h"
 #include "game/system_dialog_funcs.h"
+#include "game/msg_dialog_globals.h"
 
 extern "C" {
 typedef struct Data {
@@ -19,8 +20,6 @@ typedef struct Src {
     unsigned char a, b;
     Data d;
 } Src;
-
-extern char MsgDialog_vtable[1];
 
 int SystemDialog_IsBusy(SystemDialog *systemDialog)
 {

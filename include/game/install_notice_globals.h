@@ -7,6 +7,7 @@ typedef struct InstallNotice InstallNotice;
 extern "C" {
 #endif
 extern InstallNotice *g_InstallNotice;
+extern char InstallNotice_vtable[];
 #ifdef __cplusplus
 }
 #endif

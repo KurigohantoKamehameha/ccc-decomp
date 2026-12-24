@@ -1,5 +1,6 @@
 #include "game/area_funcs.h"
 #include "game/var_funcs.h"
+#include "game/story_vars.h"
 
 int Area_GetChapter(int id)
 {
@@ -75,11 +76,11 @@ int Area_GetChapter(int id)
     case 0x3B + 0x62:
         return 0x11;
     case 0x3B + 0xB:
-        if (Var_Get(1) == 2)
+        if (Var_Get(VAR_CHAPTER) == 2)
             return 2;
-        if (Var_Get(1) == 4)
+        if (Var_Get(VAR_CHAPTER) == 4)
             return 4;
-        if (Var_Get(1) == 5)
+        if (Var_Get(VAR_CHAPTER) == 5)
             return 5;
         return -1;
     default:

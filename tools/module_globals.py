@@ -105,7 +105,7 @@ def scan():
     for h in sorted(os.listdir(M.INC)):
         if not h.endswith('_globals.h'):
             for n in declared(open(M.INC + h).read()):
-                fixed[n] = h
+                fixed[n] = h, declared(open(M.INC + h).read())[n]
     for p, r in rows.items():
         if readability.is_game(p, r[0]):
             text = open(ROOT + '/' + p).read()
@@ -117,12 +117,22 @@ def scan():
     for h in sorted(os.listdir(M.INC)):
         if h.endswith('_globals.h'):
             for n, (t, d) in declared(open(M.INC + h).read()).items():
+                if n[:2] not in ('g_', 'D_') and not n.lower().endswith('vtable'):
+                    continue
                 ht, hm = by_hand.get(n, ('', ''))
                 m = re.match(r'(.*?)\s*((?:\[.*\])?)$', ht)
                 out[n] = {'type': m[1] or t, 'dims': m[2] if ht else d, 'mod': hm or h[:-len('_globals.h')],
                           'uses': [u[0] for u in use.get(n, [])], 'seen': {}}
     for n, us in use.items():
-        if n in out or n in fixed or n.startswith('s_') or n.endswith(('_method', '_vtable')) or '_vtable' in n or (len(us) < 2 and n not in by_hand):
+        if n in fixed:
+            t, d = fixed[n][1]
+            out[n] = {'type': t, 'dims': d, 'mod': '', 'home': fixed[n][0], 'uses': [u[0] for u in us], 'seen': {}}
+            continue
+        if n in out or len(us) < 2 and n not in by_hand:
+            continue
+        if re.search(r'_(?:iface)?[Vv]table$', n):
+            by_hand[n] = 'char[]', ''
+        elif n[:2] not in ('g_', 'D_') or n.endswith('_method'):
             continue
         votes = collections.Counter()
         for p, t, d in us:
@@ -142,7 +152,7 @@ def scan():
         if ht:
             m = re.match(r'(.*?)\s*((?:\[.*\])?)$', ht)
             t, ds = m[1], m[2]
-        words = M.snake(n[2:]).split('_') if n.startswith('g_') else []
+        words = M.snake(n[2:] if n[:2] == 'g_' else n).split('_') if n[:2] != 'D_' else []
         mod = next(('_'.join(words[:k]) for k in range(len(words), 0, -1) if '_'.join(words[:k]) in mods), '')
         if not mod:
             c = collections.Counter(st.get(os.path.basename(p).rsplit('.', 1)[0], '')[:-len('_funcs.h')] for p, _, _ in us)
@@ -164,7 +174,8 @@ def write(gl):
             os.remove(M.INC + f)
     mods = collections.defaultdict(list)
     for n in gl:
-        mods[gl[n]['mod']].append(n)
+        if 'home' not in gl[n]:
+            mods[gl[n]['mod']].append(n)
     for mod, ns in sorted(mods.items()):
         inc, fwd, body = set(), set(), []
         for n in sorted(ns, key=lambda n: (n[:2] != 'g_', n)):
@@ -235,6 +246,8 @@ def by_offset(text, g, mine, real, ctx):
 def with_cast(text, g, old, dims, new, ndims):
     """The uses keep the type the source gave the global."""
     if dims or ndims or '*' not in old or '*' not in new:
+        if not dims:
+            text = re.sub(r'\b%s\.' % g, '((%s *)%s\0)->' % (old, '' if ndims else '&'), text)
         t = '((%s *)%s%s)' % (old, '' if ndims else '&', g) if dims else '(*(%s *)%s%s)' % (old, '' if ndims else '&', g)
         text = re.sub(r'&\s*%s\b(?!\s*[\[.])' % g, '((%s *)%s\0)' % (old, '' if ndims else '&'), text)
         return re.sub(r'\b%s\b' % g, lambda m: t, text).replace('\0', g)
@@ -264,12 +277,16 @@ def attempt(text, name, headers, choice, gl, seen, ctx, flags):
     return ok, new, why
 
 
+def home(g):
+    return g.get('home') or g['mod'] + '_globals.h'
+
+
 def adopt_job(job):
     path, flags, gl, homes, ctx = job
     text = M.unsplit(open(ROOT + '/' + path).read())
     name = os.path.basename(path).rsplit('.', 1)[0]
     left, done = [], 0
-    for h in sorted({gl[g]['mod'] for g in declared(text) if g in gl}):
+    for h in sorted({home(gl[g]) for g in declared(text) if g in gl}):
         seen = {g: v for g, v in declared(text).items() if g in homes[h]}
         own = struct_bodies(text)
         ways, why = {}, ''
@@ -277,7 +294,7 @@ def adopt_job(job):
             mine, real = struct_name(old), struct_name(gl[g]['type'])
             w = ['plain']
             if mine in own:
-                w = ['field', 'plain'] if real not in PRIM else ['plain']
+                w = ['field', 'plain', 'cast'] if real not in PRIM else ['plain', 'cast']
             elif clean(old) != gl[g]['type'] or dims != gl[g]['dims']:
                 w.append('cast')
             ways[g] = w
@@ -287,7 +304,7 @@ def adopt_job(job):
         got = None
         for c in [dict(t) for t in dict.fromkeys(tuple(t.items()) for t in tries)][:48]:
             try:
-                ok, new, w = attempt(text, name, [h + '_globals.h'], c, gl, seen, ctx, flags)
+                ok, new, w = attempt(text, name, [h], c, gl, seen, ctx, flags)
             except (KeyError, AttributeError, IndexError, SyntaxError, NameError, ZeroDivisionError, ValueError) as e:
                 ok, w = False, '%s %s' % (type(e).__name__, e)
             if ok:
@@ -319,7 +336,7 @@ def main():
         TYPES.update(known_types())
         homes = collections.defaultdict(set)
         for g in gl:
-            homes[gl[g]['mod']].add(g)
+            homes[home(gl[g])].add(g)
         jobs = [(p, matches.flagset(*rows[p][1:]), gl, homes, ctx) for p in sorted({p for g in gl.values() for p in g['uses']})
                 if re.search(a.files, os.path.basename(p)) and p in rows]
         full = part = 0

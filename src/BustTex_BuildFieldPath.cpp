@@ -3,14 +3,15 @@
 #include "game/libc_funcs.h"
 #include "game/var_funcs.h"
 #include "game/bust_tex_globals.h"
+#include "game/chara_ids.h"
+#include "game/story_vars.h"
 
 extern "C" {
-extern Save g_Save;
 extern const char D_08A1FC94[1], D_08A1FCAC[1], D_08A1FCB0[1], D_08A1FCB4[1], D_08A1FCB8[1];
 
 static inline void GetFloor(int *mode, int *sub)
 {
-    if (g_Save.servantId == 0x26) {
+    if (g_Save.servantId == CHARA_ELIZABETH_PARTNER) {
         *mode = g_Save.chosenServantId;
         *sub = g_Save.chosenServantCostume;
     } else {
@@ -37,7 +38,7 @@ void BustTex_BuildFieldPath(char *p, unsigned int size, int kind)
         }
         break;
     case 1:
-        sprintf(p, (const char *)BustTex_GetPath(0x69), Var_Get(13));
+        sprintf(p, (const char *)BustTex_GetPath(0x69), Var_Get(VAR_SAKURA_COSTUME));
         break;
     case 2:
         sprintf(p, (const char *)BustTex_GetPath(0x50), 0);

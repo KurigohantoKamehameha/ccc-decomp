@@ -7,7 +7,7 @@
 #include "game/mem_funcs.h"
 #include "game/surface_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char InfoMatPop_vtable[1];
+#include "game/info_mat_pop_globals.h"
 extern "C" void __vec_delete(void *, int, int, void *, int, int);
 
 void InfoMatPop_Dtor(InfoMatPop *pop, int f)

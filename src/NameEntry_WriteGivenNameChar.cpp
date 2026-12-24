@@ -1,6 +1,7 @@
 #include "game/name_entry.h"
 #include "game/name_entry_funcs.h"
 #include "game/se_funcs.h"
+#include "game/se_ids.h"
 
 extern "C" {
 void NameEntry_WriteGivenNameChar(NameEntry *screen, const char *ch)
@@ -9,7 +10,7 @@ void NameEntry_WriteGivenNameChar(NameEntry *screen, const char *ch)
     int i;
     if (!ch)
         return;
-    Se_Play(8);
+    Se_Play(SE_ENTER_CHAR);
     int next = screen->givenCursor + 1;
     if (next >= 5) {
         NameEntryParams full;

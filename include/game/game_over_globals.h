@@ -10,6 +10,7 @@ extern "C" {
 extern GameOverScene *g_GameOver;
 extern int g_GameOverResult;
 extern GameOver *g_GameOverScreen;
+extern char GameOver_vtable[];
 #ifdef __cplusplus
 }
 #endif

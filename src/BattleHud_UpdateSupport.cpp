@@ -18,6 +18,8 @@
 #include "game/layout_funcs.h"
 #include "game/hud_globals.h"
 #include "game/sound_globals.h"
+#include "game/battle_hud_globals.h"
+#include "game/story_flags.h"
 
 struct Color4 {
     unsigned char a, b, c, d;
@@ -86,7 +88,6 @@ struct Pad {
 
 extern "C" {
 extern Pad g_Pad;
-extern unsigned char g_BattleHelpVisible;
 
 struct G1 {
     unsigned char on;
@@ -96,7 +97,6 @@ struct G1 {
     void SetB(bool b) { on = b; }
 };
 
-extern G1 g_SupportOpenHeld;
 extern const char s_btl_spt_00[1], s_btl_spt_01[1];
 int Chara_GetSkill(int, int, int, int);
 void MenuIndicator_Update(Layout *);
@@ -200,7 +200,7 @@ extern "C" void BattleHud_UpdateSupport(BattleHudView *battleHud)
                                     b->Push(kind, over);
                                     done = true;
                                     b->Add(cost);
-                                    g_SupportOpenHeld.on = 1;
+                                    ((G1 *)&g_SupportOpenHeld)->on = 1;
                                     ok = true;
                                     if (SkillData_Get04(id) == 3)
                                         b->side[0].houguCount++;
@@ -225,7 +225,7 @@ extern "C" void BattleHud_UpdateSupport(BattleHudView *battleHud)
                             }
                         }
                     } else if (battleHud->supportKind == 2) {
-                        if (Flag_Get(0x42)) {
+                        if (Flag_Get(FLAG_ITEMS_LOCKED)) {
                             err = true;
                         } else {
                             ItemParam *it = (ItemParam *)Item_GetOwnedInCategory(battleHud->supportCursor[battleHud->supportKind], 0, 0);

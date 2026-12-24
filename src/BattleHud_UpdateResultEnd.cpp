@@ -5,6 +5,7 @@ extern "C" {
 #include "game/battle_hud_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/sound_globals.h"
+#include "game/pad.h"
 
 typedef struct G64 {
     char p[0x54];
@@ -12,8 +13,6 @@ typedef struct G64 {
     char p58[4];
     int pressed10;
 } G64;
-
-extern G64 g_Pad;
 
 inline bool IsZero(int v)
 {
@@ -23,7 +22,7 @@ inline bool IsZero(int v)
 int BattleHud_UpdateResultEnd(BattleHud *hud)
 {
     if (hud->resultState == 4) {
-        G64 *g = &g_Pad;
+        G64 *g = ((G64 *)&g_Pad);
         if (IsZero(g->pressed9) || IsZero(g->pressed10)) {
             int on = 1;
             Sound_PlaySeIndex((Sound *)g_Sound, 4, on, 0, 0x7F, 0x40);

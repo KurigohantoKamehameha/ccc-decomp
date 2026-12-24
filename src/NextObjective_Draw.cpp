@@ -6,6 +6,7 @@
 #include "game/next_objective_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/layout_globals.h"
+#include "game/story_flags.h"
 
 extern "C" {
 extern const char s_next_03[1], s_font_01[1];
@@ -36,7 +37,7 @@ void NextObjective_Draw(char *s)
                 const char *part = s_next_03;
                 Layout_SetPartNamed(lay, part, -1);
                 Layout_ShowPartNamed(lay, part, 0);
-                if (on && !Flag_Get(0x44)) {
+                if (on && !Flag_Get(FLAG_DUNGEON_MENU_LOCKED)) {
                     Layout_SetPartNamed(lay, part, 0x1900AC);
                     Layout_ShowPartNamed(lay, part, 1);
                 }

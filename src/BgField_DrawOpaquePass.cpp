@@ -4,6 +4,7 @@
 #include "game/bg_field_funcs.h"
 #include "game/chara_res_funcs.h"
 #include "game/field_funcs.h"
+#include "game/camera_globals.h"
 
 struct V {
     float x, y, z;
@@ -28,8 +29,6 @@ struct G {
     int kind;
 };
 
-extern "C" G *g_Camera;
-
 void BgField_DrawOpaquePass(BgField *bgField)
 {
     if (!CharaRes_AllReady())
@@ -39,11 +38,11 @@ void BgField_DrawOpaquePass(BgField *bgField)
     if (Field_HasFlag(0x8000))
         return;
     V v(0.0f, 0.0f, 0.0f);
-    A *a = (A *)Actor_FindByKind(g_Camera->kind);
+    A *a = (A *)Actor_FindByKind(((G *)g_Camera)->kind);
     if (a)
         v = a->pos;
     else
-        v = V(g_Camera->pos);
+        v = V(((G *)g_Camera)->pos);
     if (BgField_IsDrawStep())
         BgField_DrawOpaquePartList(bgField, &v);
 }

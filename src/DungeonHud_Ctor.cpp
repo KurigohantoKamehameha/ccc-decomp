@@ -6,6 +6,7 @@
 #include "game/popup_dialog_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/task_funcs.h"
+#include "game/dungeon_hud_globals.h"
 
 struct Obj {
     char pad0[0x44];
@@ -54,7 +55,6 @@ struct Obj {
 };
 
 extern "C" {
-extern char DungeonHud_vtable[1];
 void __vec_new(void *, int, int, void (*)(void *));
 }
 

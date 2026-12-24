@@ -3,6 +3,7 @@ extern "C" {
 #include "game/servant_skill_funcs.h"
 #include "game/flag_funcs.h"
 #include "game/servant_skill_globals.h"
+#include "game/story_flags.h"
 }
 
 struct SkillEntry {
@@ -40,13 +41,13 @@ int ServantSkill_Get(int character, int set, int group, int index, unsigned char
         break;
     case 5: {
         int available = 1;
-        if (set >= 40 && set < 46 && !Flag_Get(31))
+        if (set >= 40 && set < 46 && !Flag_Get(FLAG_SABER_SKILLS_OPEN))
             available = 0;
-        else if (set >= 46 && set < 52 && !Flag_Get(32))
+        else if (set >= 46 && set < 52 && !Flag_Get(FLAG_ARCHER_SKILLS_OPEN))
             available = 0;
-        else if (set >= 52 && set < 58 && !Flag_Get(33))
+        else if (set >= 52 && set < 58 && !Flag_Get(FLAG_CASTER_SKILLS_OPEN))
             available = 0;
-        else if (set >= 58 && set < 64 && !Flag_Get(34))
+        else if (set >= 58 && set < 64 && !Flag_Get(FLAG_GILGAMESH_SKILLS_OPEN))
             available = 0;
         if (unlock)
             available = 1;

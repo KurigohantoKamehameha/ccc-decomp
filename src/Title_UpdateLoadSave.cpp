@@ -8,6 +8,7 @@
 #include "game/title_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/sound_globals.h"
+#include "game/system_dialog_globals.h"
 
 struct SaveSlot {
     char pad0[0x48];
@@ -19,20 +20,18 @@ struct SaveMenu {
     SaveSlot *slot;
 };
 
-extern "C" SaveMenu *g_SystemDialog;
-
 void Title_UpdateLoadSave(Title *shop)
 {
     switch (shop->installState) {
     case 0:
         Mob_Play(shop->mob, -1, 0, 0);
-        SaveDialogTask_Request((SaveDialogTask *)g_SystemDialog->slot, 1);
+        SaveDialogTask_Request((SaveDialogTask *)((SaveMenu *)g_SystemDialog)->slot, 1);
         shop->installState = 10;
         break;
     case 10:
-        if (SystemDialog_IsBusy((SystemDialog *)g_SystemDialog))
+        if (SystemDialog_IsBusy((SystemDialog *)((SaveMenu *)g_SystemDialog)))
             break;
-        if (!SaveDialog_GetResult((SaveDialog *)g_SystemDialog->slot->data, 0)) {
+        if (!SaveDialog_GetResult((SaveDialog *)((SaveMenu *)g_SystemDialog)->slot->data, 0)) {
             Save_LoadFromDialog();
             shop->installState = 60;
             Title_StartFade(shop, 0, 0xFF, 0x1E);

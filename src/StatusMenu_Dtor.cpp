@@ -7,9 +7,9 @@
 #include "game/status_menu_funcs.h"
 #include "game/surface_funcs.h"
 #include "game/task_funcs.h"
+#include "game/status_menu_globals.h"
 
 extern "C" {
-extern int StatusMenu_vtable;
 int __vec_delete(...);
 
 void StatusMenu_Dtor(int param_1, unsigned int param_2)

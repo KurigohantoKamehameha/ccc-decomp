@@ -9,13 +9,7 @@
 #include "game/collision_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/field_obj_globals.h"
-
-inline void Copy(Vec3A &o, const Vec3A &r)
-{
-    o.x = r.x;
-    o.y = r.y;
-    o.z = r.z;
-}
+#include "game/vec_ops.h"
 
 struct Mat {
     Vec4A r[4];
@@ -38,16 +32,6 @@ inline void Set(Vec3A &v, float x, float y, float z)
     v.x = x;
     v.y = y;
     v.z = z;
-}
-
-inline void operator*=(Vec3A &a, float k)
-{
-    Vec3A n;
-    Vec3A *p = &n;
-    Vec3A r;
-    Vfpu_Vec3Scale(&r, &a, k);
-    Copy(n, r);
-    a = n;
 }
 
 void FieldObj_CollideActor(Actor *a)

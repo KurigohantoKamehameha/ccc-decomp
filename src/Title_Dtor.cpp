@@ -3,7 +3,7 @@
 #include "game/mem_funcs.h"
 #include "game/task_funcs.h"
 #include "game/title_funcs.h"
-extern "C" char Title_vtable[1];
+#include "game/title_globals.h"
 
 void Title_Dtor(Title *title, int f)
 {

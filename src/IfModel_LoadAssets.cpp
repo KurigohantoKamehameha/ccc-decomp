@@ -28,7 +28,7 @@ static __inline void SetK(MobHead *m, int k)
     *m->f1C = k;
 }
 
-static __inline void Setz(Vec4 *p, float z, float y, float x)
+static __inline void SetZyx(Vec4 *p, float z, float y, float x)
 {
     p->x = x;
     p->y = y;
@@ -42,7 +42,7 @@ static __inline void Set(Vec4 *p, float x, float y, float z)
     p->z = z;
 }
 
-static __inline void Pos(void *l, Vec4 *p)
+static __inline void SetPos(void *l, Vec4 *p)
 {
     Mob_MoveRootParts((Script *)l, (const Vec3A *)p);
 }

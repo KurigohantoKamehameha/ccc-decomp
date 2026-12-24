@@ -24,8 +24,6 @@ typedef struct Logo {
     int fA0, fA4, fA8, fAC, fB0, fB4, fB8, index;
 } Logo;
 
-extern char Logo_vtable[1];
-
 Logo *Logo_Update(Logo *logo)
 {
     Task_Ctor((Task *)logo, 0);

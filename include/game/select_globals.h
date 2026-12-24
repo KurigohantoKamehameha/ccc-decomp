@@ -7,6 +7,7 @@ extern "C" {
 extern char D_089BCB64[];
 extern int D_08A29520;
 extern void *D_08A29524;
+extern char Select_vtable[];
 #ifdef __cplusplus
 }
 #endif

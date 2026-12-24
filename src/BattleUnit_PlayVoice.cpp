@@ -6,6 +6,8 @@
 #include "game/libc_funcs.h"
 #include "game/story_funcs.h"
 #include "game/battle_unit_globals.h"
+#include "game/chara_ids.h"
+#include "game/story_flags.h"
 
 struct Act {
     char pad0[0x1B90];
@@ -30,7 +32,7 @@ inline int Cn(Rng &g, int a, int b)
 
 inline int Is4(int id)
 {
-    if (id == 0x11 || id == 0x12 || id == 0x13 || id == 0x14)
+    if (id == CHARA_SABER || id == CHARA_ARCHER || id == CHARA_CASTER || id == CHARA_GILGAMESH)
         return 1;
     return 0;
 }
@@ -39,7 +41,7 @@ inline int Fv(BattleUnitView *u)
 {
     int v = 0x48;
     BattleUnitView *t;
-    if (u->kind == 0x1F && (t = (BattleUnitView *)u->foe) && t->master && t->Sub()->kind == 1)
+    if (u->kind == CHARA_GAWAIN_2 && (t = (BattleUnitView *)u->foe) && t->master && t->Sub()->kind == 1)
         v = 0x49;
     return v;
 }
@@ -52,7 +54,7 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
     int p = Is4(id);
     int bd = Story_IsEarly();
     int n;
-    if (p && Flag_Get(0x41)) {
+    if (p && Flag_Get(FLAG_AI_MOTIONS_OFF)) {
         switch (kind) {
         case 0:
             v = 0xA8;
@@ -82,7 +84,7 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
             v = 0xB0;
             break;
         case 7:
-            v = unit->kind == 0x13 ? 0x32 : 0x31;
+            v = unit->kind == CHARA_CASTER ? 0x32 : 0x31;
             break;
         }
         if (v != -1)
@@ -118,7 +120,7 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
             v = g.Next() % 100 < 50 ? 0x98 : 0x99;
             break;
         case 7:
-            if (unit->kind == 0x12 || unit->kind == 0x21)
+            if (unit->kind == CHARA_ARCHER || unit->kind == CHARA_ARCHER_3)
                 v = 0x2F;
             else
                 v = g.Next() % 100 < 50 ? 0x2F : 0x30;
@@ -172,7 +174,7 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
                     a[2] = 0x4A;
                     n = 3;
                     v = a[g.Next() % n];
-                } else if (unit->kind == 0x12 && unit->master && unit->master->kind == 1) {
+                } else if (unit->kind == CHARA_ARCHER && unit->master && unit->master->kind == 1) {
                     int a[3];
                     a[0] = 0x4B;
                     a[1] = 0x4C;
@@ -194,7 +196,7 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
         case 0xF:
             if (p) {
                 if (bd) {
-                    if (unit->kind == 0x12 && unit->master && unit->master->kind == 1) {
+                    if (unit->kind == CHARA_ARCHER && unit->master && unit->master->kind == 1) {
                         int a[3];
                         a[0] = 0x4E;
                         a[1] = 0x4F;
@@ -283,7 +285,7 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
             if (p) {
                 v = bd ? 0x1A : 0x1B;
             } else {
-                if (id == 0x24) {
+                if (id == CHARA_ELIZABETH) {
                     v = Cn(g, 0x1A, 0xB5);
                     break;
                 }
@@ -309,7 +311,7 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
                     v = a[g.Next() % n];
                 }
             } else {
-                if (id == 0x26) {
+                if (id == CHARA_ELIZABETH_PARTNER) {
                     v = Cn(g, 0x1C, 0x1D);
                     break;
                 }
@@ -317,7 +319,7 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
             }
             break;
         case 0x19:
-            if (unit->kind == 0x26)
+            if (unit->kind == CHARA_ELIZABETH_PARTNER)
                 v = 0x40;
             else if (bd) {
                 int a[2];
@@ -325,7 +327,7 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
                 a[1] = 0x42;
                 n = 2;
                 v = a[g.Next() % n];
-            } else if (unit->kind == 0x11 && unit->master && unit->master->kind == 1) {
+            } else if (unit->kind == CHARA_SABER && unit->master && unit->master->kind == 1) {
                 int a[2];
                 a[0] = 0x41;
                 a[1] = 0x44;
@@ -340,7 +342,7 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
             }
             break;
         case 0x1A:
-            if (unit->kind == 0x26) {
+            if (unit->kind == CHARA_ELIZABETH_PARTNER) {
                 int a[4];
                 a[0] = 0xB6;
                 a[1] = 0xB7;
@@ -363,7 +365,7 @@ int BattleUnit_PlayVoice(BattleUnit *unit, int kind, int x)
             }
             break;
         case 0x1B:
-            if (unit->kind == 0x26) {
+            if (unit->kind == CHARA_ELIZABETH_PARTNER) {
                 int a[2];
                 a[0] = 0xBA;
                 a[1] = 0xBB;

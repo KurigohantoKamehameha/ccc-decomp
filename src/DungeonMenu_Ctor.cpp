@@ -3,9 +3,9 @@
 #include "game/scroll_bar_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/task_funcs.h"
+#include "game/dungeon_menu_globals.h"
 
 extern "C" {
-extern int DungeonMenu_vtable;
 
 int DungeonMenu_Ctor(DungeonMenu *dungeonMenu)
 {

@@ -15,7 +15,7 @@ struct Turn {
     int kind;
 };
 
-inline float MaxR(const float &v, const float &lo)
+inline float Max(const float &v, const float &lo)
 {
     return v < lo ? lo : v;
 }
@@ -41,7 +41,7 @@ extern "C" bool GameCamera_PlaceForShot(GameCamera *camera, Pos3W *a, Vec3W *tar
     if (b == 0)
         return false;
     GameCamera_AddShotOffset(camera, c.idx, target, 0.0f, 0.0f, 0.0f);
-    target->y = MaxR(target->y, 0.0f);
+    target->y = Max(target->y, 0.0f);
     int kind = ((Turn *)b->shotUnit)->kind;
     float z = c.f14, x = c.fC, y = Mirror(kind, c.f10), w = c.f18;
     GameCamera_PlaceAround((Camera *)camera, (Vec3WA *)a, (const Vec3WA *)target, (const Vec3WA *)&camera->shotForward, z, x, y, w);

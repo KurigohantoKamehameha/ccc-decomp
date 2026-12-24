@@ -12,6 +12,9 @@
 #include "game/vfpu_funcs.h"
 #include "game/segment_funcs.h"
 #include "game/collision_group_funcs.h"
+#include "game/camera_globals.h"
+#include "game/pad.h"
+#include "game/vec_ops_plain.h"
 
 struct GameCamera {
     char p00[0x48];
@@ -52,46 +55,7 @@ extern "C" {
 float Angle_AbsDiffRad(float, float);
 void *BgField_GetCollision(void);
 void *BgField_GetCollisionList(void);
-extern Pd g_Pad;
-extern Tm *g_CameraParams;
 extern const double D_089B0360, D_089B0368;
-}
-
-inline void Copy(Pos3W &o, const Pos3W &r)
-{
-    o.x = r.x;
-    o.y = r.y;
-    o.z = r.z;
-}
-
-inline Pos3W operator-(const Pos3W &a, const Pos3W &b)
-{
-    Pos3W o;
-    Pos3W r;
-    Vfpu_Vec3Sub(&r, &a, &b);
-    Copy(o, r);
-    return o;
-}
-
-inline Pos3W operator+(const Pos3W &a, const Pos3W &b)
-{
-    Pos3W o;
-    Pos3W r;
-    Vfpu_Vec3Add(&r, &a, &b);
-    Copy(o, r);
-    return o;
-}
-
-inline Pos3W operator*(const Pos3W &a, float k)
-{
-    Pos3W o;
-    Pos3W r;
-    {
-        const Pos3W *q = &a;
-        Vfpu_Vec3Scale(&r, q, k);
-    }
-    Copy(o, r);
-    return o;
 }
 
 inline Pos3W MulP(const Pos3W &a, float k)
@@ -101,34 +65,6 @@ inline Pos3W MulP(const Pos3W &a, float k)
     Vfpu_Vec3Scale(&r, &a, k);
     Copy(o, r);
     return o;
-}
-
-inline Pos3W Nrm(const Pos3W &a)
-{
-    Pos3W o;
-    Pos3W r;
-    Vfpu_Vec3Normalize(&r, &a);
-    Copy(o, r);
-    return o;
-}
-
-inline void Add(Pos3W &o, const Pos3W &a, const Pos3W &b)
-{
-    Pos3W r;
-    Vfpu_Vec3Add(&r, &a, &b);
-    Copy(o, r);
-}
-
-inline void Sub(Pos3W &o, const Pos3W &a, const Pos3W &b)
-{
-    Pos3W r;
-    Vfpu_Vec3Sub(&r, &a, &b);
-    Copy(o, r);
-}
-
-inline float Len(const Pos3W &d)
-{
-    return Vfpu_Sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);
 }
 
 inline void Set(Pos3W &o, float x, float y, float z)
@@ -182,7 +118,7 @@ extern "C" void GameCamera_UpdateFollow(GameCamera *cam)
                         if (Segment_ClosestPoint((Vec3WA *)&hit, (const Vec3WA *)&pts[0], (const Vec3WA *)&pts[1], (const Vec3WA *)&from)) {
                             Pos3W d;
                             d = hit - from;
-                            float len = Len(d);
+                            float len = Length(d);
                             if (best_d <= len)
                                 goto skip;
                             best_d = len;
@@ -203,20 +139,20 @@ extern "C" void GameCamera_UpdateFollow(GameCamera *cam)
             int dir = 1;
             if (g_Save.config.cameraReversed)
                 dir = -1;
-            if (Off(g_Pad.pressed7) && Off(g_Pad.pressed6)) {
+            if (Off(((Pd *)&g_Pad)->pressed7) && Off(((Pd *)&g_Pad)->pressed6)) {
                 cam->goalYaw = yaw + 3.1415927f;
                 cam->flags |= 4;
                 cam->flags |= 0x200;
             } else {
-                if (Off(g_Pad.pressed7)) {
-                    cam->smoothYaw -= g_CameraParams->fC * 0.017453292f * (float)dir;
+                if (Off(((Pd *)&g_Pad)->pressed7)) {
+                    cam->smoothYaw -= ((Tm *)g_CameraParams)->fC * 0.017453292f * (float)dir;
                     if (cam->smoothYaw <= -6.2831855f)
                         cam->smoothYaw += 6.2831855f;
                     cam->flags &= ~4;
                     cam->flags |= 0x200;
                 }
-                if (Off(g_Pad.pressed6)) {
-                    cam->smoothYaw += g_CameraParams->fC * 0.017453292f * (float)dir;
+                if (Off(((Pd *)&g_Pad)->pressed6)) {
+                    cam->smoothYaw += ((Tm *)g_CameraParams)->fC * 0.017453292f * (float)dir;
                     if (cam->smoothYaw >= 6.2831855f)
                         cam->smoothYaw -= 6.2831855f;
                     cam->flags &= ~4;
@@ -284,7 +220,7 @@ extern "C" void GameCamera_UpdateFollow(GameCamera *cam)
         eye.y += cam->EyeHeight();
         Sub(n, eye, at);
         pos = n;
-        Add(n, at, MulP(Nrm(pos), cam->smoothDistance));
+        Add(n, at, MulP(Normalized(pos), cam->smoothDistance));
         eye = n;
         if (BgField_GetCollision() && ((*(int *)&g_GameState.flags) & GAME_DUNGEON)) {
             Pos3W o2, o1;
@@ -294,7 +230,7 @@ extern "C" void GameCamera_UpdateFollow(GameCamera *cam)
                 k = 1.0f;
                 Pos3W df = eye - at;
                 float z = 0.0f;
-                float t = 1.0f - Len(df) / cam->smoothDistance;
+                float t = 1.0f - Length(df) / cam->smoothDistance;
                 if (t < z)
                     t = z;
                 if (cam->mode != 0xD) {

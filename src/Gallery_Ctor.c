@@ -9,9 +9,9 @@
 #include "game/surface_funcs.h"
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
+#include "game/gallery_globals.h"
 
 extern const ScreenStateFunc Gallery_LoadPack_method;
-extern int Gallery_vtable;
 unsigned int *GalleryState_Ctor(unsigned int *param_1);
 
 int Gallery_Ctor(GalleryScreen *screen)

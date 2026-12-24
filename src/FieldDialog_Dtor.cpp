@@ -3,7 +3,7 @@
 #include "game/mem_funcs.h"
 #include "game/popup_dialog_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char FieldDialog_vtable[1];
+#include "game/field_dialog_globals.h"
 
 void FieldDialog_Dtor(FieldDialog *fieldDialog, int flag)
 {

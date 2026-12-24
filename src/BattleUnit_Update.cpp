@@ -7,6 +7,7 @@
 #include "game/battle_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/mat4_funcs.h"
+#include "game/chara_ids.h"
 
 extern "C" {
 struct Model {
@@ -110,9 +111,9 @@ void BattleUnit_Update(BattleUnit *unit)
             }
         }
     }
-    if ((unit->kind == 0x12 || unit->kind == 0x21) && unit->state == 0x1F)
+    if ((unit->kind == CHARA_ARCHER || unit->kind == CHARA_ARCHER_3) && unit->state == 0x1F)
         Layout_Update((Layout *)((int *)unit->layout));
-    if (unit->kind == 0x12 && unit->state == 0x1C) {
+    if (unit->kind == CHARA_ARCHER && unit->state == 0x1C) {
         if (unit->frame == 0x89 || unit->frame == 0x8B || unit->frame == 0x8D) {
             if (Battle_IsSkillClashFor(unit->side, 0) || Battle_IsExtraAttackFor(unit->side))
                 BattleUnit_CreateEffect((EventState *)unit, 0x1002000, 0x19, -1, 0, 0);
@@ -122,7 +123,7 @@ void BattleUnit_Update(BattleUnit *unit)
     }
     if (unit->prop) {
         BattleProp_Update();
-        if (unit->kind == 0x28) {
+        if (unit->kind == CHARA_KIARA) {
             Mat4A m;
             Model_GetWorldMatrixById((Model *)(&((Base *)unit->actor)->model), 0x3E7, &m);
             Mat4A o;

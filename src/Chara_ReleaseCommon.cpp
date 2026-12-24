@@ -4,6 +4,7 @@
 #include "game/model_funcs.h"
 #include "game/script_context_funcs.h"
 #include "game/script_task_funcs.h"
+#include "game/chara_globals.h"
 
 struct B {
     char pad[0x44];
@@ -20,18 +21,15 @@ struct C : B {
     } e[5];
 };
 
-extern "C" char g_CommonModelB[1], g_CommonModelA[1];
-extern "C" C *g_CharaTask;
-
 void Chara_ReleaseCommon(void)
 {
-    if (g_CharaTask) {
-        Model_Unload((Model *)g_CommonModelB);
-        Model_Unload((Model *)g_CommonModelA);
+    if (((C *)g_CharaTask)) {
+        Model_Unload((Model *)((char *)&g_CommonModelB));
+        Model_Unload((Model *)((char *)&g_CommonModelA));
         ActorMgr_ClearHiddenRequests();
         ActorMgr_ReleaseActors();
-        ScriptTask_Release((ScriptTask *)g_CharaTask);
-        delete g_CharaTask;
+        ScriptTask_Release((ScriptTask *)((C *)g_CharaTask));
+        delete ((C *)g_CharaTask);
         g_CharaTask = 0;
     }
     CharaData_FreeAll();

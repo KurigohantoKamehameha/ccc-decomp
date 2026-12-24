@@ -1,6 +1,8 @@
 #include "game/chara_pack_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/pak_funcs.h"
+#include "game/character_data.h"
+#include "game/chara_ids.h"
 
 struct Entry {
     char pad00[0x7C];
@@ -12,7 +14,6 @@ struct Entry {
 };
 
 extern "C" {
-extern char g_CharaNames[1][5];
 extern const char s_pack_chara_pack_s_1d[1], s_pack_chara_pack_s_1d_1d[1], s_pack_chara_pack_s_d[1],
     s_pack_chara_pack_s[1], s_pack_chara_pack_s_d_2[1], s_pack_chara_pack_ner_2[1], s_pack_chara_pack_emi_2[1],
     s_pack_chara_pack_emi_3[1], s_pack_chara_pack_tam_2[1], s_pack_chara_pack_tam_3[1], s_pack_chara_pack_rin_2[1],
@@ -32,23 +33,23 @@ void CharaPack_Request(CharaPackInfo *charaPackInfo)
         }
     } else if (((Entry *)charaPackInfo)->kind == 0x2A) {
         sprintf(name, s_pack_chara_pack_ner_2);
-    } else if (((Entry *)charaPackInfo)->kind == 0x2B) {
+    } else if (((Entry *)charaPackInfo)->kind == CHARA_ARCHER_2) {
         sprintf(name, s_pack_chara_pack_emi_2);
-    } else if (((Entry *)charaPackInfo)->kind == 0x21) {
+    } else if (((Entry *)charaPackInfo)->kind == CHARA_ARCHER_3) {
         sprintf(name, s_pack_chara_pack_emi_3);
-    } else if (((Entry *)charaPackInfo)->kind == 0x2C) {
+    } else if (((Entry *)charaPackInfo)->kind == CHARA_CASTER_2) {
         sprintf(name, s_pack_chara_pack_tam_2);
-    } else if (((Entry *)charaPackInfo)->kind == 0x2D) {
+    } else if (((Entry *)charaPackInfo)->kind == CHARA_CASTER_3) {
         sprintf(name, s_pack_chara_pack_tam_3);
     } else if (((Entry *)charaPackInfo)->kind == 0xA) {
         sprintf(name, s_pack_chara_pack_rin_2);
-    } else if (((Entry *)charaPackInfo)->kind == 0x2E) {
+    } else if (((Entry *)charaPackInfo)->kind == CHARA_GILGAMESH_2) {
         sprintf(name, s_pack_chara_pack_gil_2);
-    } else if (((Entry *)charaPackInfo)->kind == 0x1F) {
+    } else if (((Entry *)charaPackInfo)->kind == CHARA_GAWAIN_2) {
         sprintf(name, s_pack_chara_pack_gaw_2);
-    } else if (((Entry *)charaPackInfo)->kind == 0x1A) {
+    } else if (((Entry *)charaPackInfo)->kind == CHARA_ROBIN_2) {
         sprintf(name, s_pack_chara_pack_rob_2);
-    } else if (((Entry *)charaPackInfo)->kind == 0x18) {
+    } else if (((Entry *)charaPackInfo)->kind == CHARA_ROBIN) {
         if (((Entry *)charaPackInfo)->sub != 1)
             sprintf(name, s_pack_chara_pack_s_d, ((Entry *)charaPackInfo)->kind[g_CharaNames], ((Entry *)charaPackInfo)->sub);
         else
@@ -59,7 +60,7 @@ void CharaPack_Request(CharaPackInfo *charaPackInfo)
         else
             sprintf(name, s_pack_chara_pack_s, ((Entry *)charaPackInfo)->kind[g_CharaNames]);
     }
-    if (((Entry *)charaPackInfo)->kind == 1 || ((Entry *)charaPackInfo)->kind == 0 || ((Entry *)charaPackInfo)->kind == 0x11 || ((Entry *)charaPackInfo)->kind == 0x12 || ((Entry *)charaPackInfo)->kind == 0x13 || ((Entry *)charaPackInfo)->kind == 0x14)
+    if (((Entry *)charaPackInfo)->kind == 1 || ((Entry *)charaPackInfo)->kind == 0 || ((Entry *)charaPackInfo)->kind == CHARA_SABER || ((Entry *)charaPackInfo)->kind == CHARA_ARCHER || ((Entry *)charaPackInfo)->kind == CHARA_CASTER || ((Entry *)charaPackInfo)->kind == CHARA_GILGAMESH)
         Pak_Request(name, 0, -1, 0, 0);
     else if (((Entry *)charaPackInfo)->async)
         Pak_Request(name, 4, -1, 0, 0);

@@ -6,6 +6,7 @@
 #include "game/pad_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/sound_globals.h"
+#include "game/pad.h"
 
 struct Pd {
     char _0[0x3C];
@@ -50,10 +51,6 @@ struct BattleHudView : BattleHud {
     bool On() const { return supportFlags & 1; }
 };
 
-extern "C" {
-extern Pd g_Pad;
-}
-
 inline bool P3C(const Pd &p)
 {
     return p.pressed6 == 0;
@@ -94,7 +91,7 @@ int Battle_UpdateCmdSelect(Battle *battle)
         return res;
     switch (battle->cmdSelectStep) {
     case 0:
-        if (P3C(g_Pad)) {
+        if (P3C((*(Pd *)&g_Pad))) {
             if (battle->actionIdx >= 6)
                 Se(7);
             else if (Battle_IsFoeFlagged() == 1 && !((BattleHudView *)battle->hud)->On()) {
@@ -121,7 +118,7 @@ int Battle_UpdateCmdSelect(Battle *battle)
     bool top = false;
     int v = 0;
     if (*c >= 6) {
-        if (P54(g_Pad) && !((BattleHudView *)battle->hud)->On()) {
+        if (P54((*(Pd *)&g_Pad)) && !((BattleHudView *)battle->hud)->On()) {
             BattleHud_OpenCmdPanel(((BattleHudView *)battle->hud), 3, 1, 0, 1);
             for (int i = 0; i < 6; i++)
                 Battle_ResolveFoeCmd(battle, ((int *)&battle->side), (BattleCmds *)&battle->side[1].cmd[0], i);
@@ -141,7 +138,7 @@ int Battle_UpdateCmdSelect(Battle *battle)
             BattleHud_OpenCmdPanel(((BattleHudView *)battle->hud), 2, 1, 0, 1);
         }
     }
-    if (ok && Pad_IsFastRepeat((PadRepeat *)&g_Pad, 0xA) && !((BattleHudView *)battle->hud)->On()) {
+    if (ok && Pad_IsFastRepeat((PadRepeat *)((Pd *)&g_Pad), 0xA) && !((BattleHudView *)battle->hud)->On()) {
         if (*c < 6) {
             if (*c == 0 && ((Iv *)&((Iv *)battle)->v[*c])->v[0x41] == 0) {
                 if (battle->side[0].supportAction == *c && ((Iv *)battle)->v[0x7F] != -1)

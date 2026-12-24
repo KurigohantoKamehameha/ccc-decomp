@@ -1,6 +1,7 @@
 #include "game/battle_funcs.h"
 #include "game/chara_funcs.h"
 #include "game/var_funcs.h"
+#include "game/story_vars.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -8,7 +9,7 @@ extern "C" {
 
 void Battle_StartPlayerHougu(signed char *battle)
 {
-    Var_AddClamp(0x29, 1, 0, 0x98967F);
+    Var_AddClamp(VAR_HOUGU_USED, 1, 0, 0x98967F);
     Battle_StartSkill((Battle *)battle, 0, Chara_GetSkill(*(*(int **)((char *)battle + 0xF4)), 0xA, 1, 0));
 }
 

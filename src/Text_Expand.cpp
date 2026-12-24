@@ -8,6 +8,7 @@
 #include "game/libc_funcs.h"
 #include "game/text_funcs.h"
 #include "game/text_globals.h"
+#include "game/chara_ids.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -133,13 +134,13 @@ char *Text_Expand(const char *src, char *out, int size)
                 if (end) {
                     const char *q;
                     switch (g_Save.chosenServantId) {
-                    case 0x11:
+                    case CHARA_SABER:
                         q = p + 5;
                         break;
-                    case 0x12:
+                    case CHARA_ARCHER:
                         q = strstr(p, D_089BE174) + 2;
                         break;
-                    case 0x13:
+                    case CHARA_CASTER:
                         q = strstr(p, D_089BE174) + 2;
                         q = strstr(q, D_089BE174) + 2;
                         break;

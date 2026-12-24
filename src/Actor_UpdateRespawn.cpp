@@ -8,6 +8,7 @@ extern "C" {
 #include "game/sound_funcs.h"
 #include "game/vfpu_funcs.h"
 #include "game/sound_globals.h"
+#include "game/story_flags.h"
 
 static inline void PlaySpawnSound(Vec3A &origin, const Vec3A *position)
 {
@@ -18,7 +19,7 @@ static inline void PlaySpawnSound(Vec3A &origin, const Vec3A *position)
 
 void Actor_UpdateRespawn(Actor *actor)
 {
-    if (Flag_Get(73))
+    if (Flag_Get(FLAG_NO_RESPAWN))
         return;
     if (!(actor->flags & ACTOR_WAITING_RESPAWN))
         return;

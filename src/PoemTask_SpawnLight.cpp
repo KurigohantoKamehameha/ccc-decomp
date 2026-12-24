@@ -6,6 +6,10 @@
 #include "game/effect_globals.h"
 #include "game/poem_task_globals.h"
 
+extern "C" char EffectFollow_Init[];
+
+extern "C" char EffectFollow_Update[];
+
 extern "C" {
 struct R {
     char a, b, c;

@@ -2,13 +2,12 @@
 #include "game/msg_dialog_task_funcs.h"
 #include "game/msg_dialog_funcs.h"
 #include "game/task_funcs.h"
+#include "game/msg_dialog_task_globals.h"
 
 struct M {
     unsigned char b0, b1;
     char p[2];
 };
-
-extern "C" char MsgDialogTask_vtable[];
 
 MsgDialogTask *MsgDialogTask_Ctor(MsgDialogTask *msgDialogTask)
 {

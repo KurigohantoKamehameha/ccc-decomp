@@ -1,9 +1,9 @@
 #include "game/save_funcs.h"
+#include "game/save.h"
 
-extern "C" char g_Save[1];
 extern "C" void CharaParam_SetLevel(int, void *, void *);
 
 void Save_RecalcParams(int a)
 {
-    CharaParam_SetLevel(a, g_Save + 0xEB0, g_Save + 0xCC4);
+    CharaParam_SetLevel(a, ((char *)&g_Save) + 0xEB0, ((char *)&g_Save) + 0xCC4);
 }

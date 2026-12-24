@@ -3,7 +3,6 @@
 #include "game/system_dialog_funcs.h"
 #include "game/task_funcs.h"
 #include "game/system_dialog_globals.h"
-extern "C" char SystemDialog_vtable[1];
 
 void SystemDialog_Dtor(SystemDialog *systemDialog, int f)
 {

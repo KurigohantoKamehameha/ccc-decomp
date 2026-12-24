@@ -10,7 +10,7 @@
 #include "game/mem_funcs.h"
 #include "game/scroll_bar_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char ItemMenu_vtable[1];
+#include "game/item_menu_globals.h"
 extern "C" void __vec_delete(void *, int, int, void *, int, int);
 
 void ItemMenu_Dtor(ItemMenu *menu, int f)

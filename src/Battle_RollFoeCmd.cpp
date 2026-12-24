@@ -6,6 +6,7 @@
 #include "game/battle_cmd_funcs.h"
 #include "game/battle_funcs.h"
 #include "game/sound_globals.h"
+#include "game/pad.h"
 extern "C" {
 struct LocalPad {
     char p0[0x44];
@@ -16,7 +17,6 @@ struct LocalPad {
     int pressed11;
 };
 
-extern LocalPad g_Pad;
 extern int g_RollCmdActions[1];
 void BattleHud_OpenSupport(BattleHud *, int);
 
@@ -75,11 +75,11 @@ int Battle_RollFoeCmd(Battle *battle, int side, int *act, int idx)
         }
     } else {
         BattleCmd_ChangeByInput(&battle->side[side].pickedCmd, ((BattleHud *)battle->hud));
-        if (Trig(g_Pad.pressed7)) {
+        if (Trig(((LocalPad *)&g_Pad)->pressed7)) {
             Battle_SetCmdRolling(battle, (unsigned char)((void *)1));
             Battle_StartCmdRollTimer(battle, 2);
             back = 1;
-        } else if (Trig(g_Pad.pressed9)) {
+        } else if (Trig(((LocalPad *)&g_Pad)->pressed9)) {
             switch (battle->side[side].pickedCmd) {
             case 1:
                 r = used = 1;
@@ -98,13 +98,13 @@ int Battle_RollFoeCmd(Battle *battle, int side, int *act, int idx)
                     r = 1;
                 break;
             }
-        } else if (Trig(g_Pad.pressed11)) {
+        } else if (Trig(((LocalPad *)&g_Pad)->pressed11)) {
             {
                 int v = (((BattleHud *)battle->hud)->supportFlags & 1) ^ 1;
                 BattleHud_OpenSupport(((BattleHud *)battle->hud), v != 0);
             }
             battle->side[side].pickedCmd = 0;
-            Pad_Clear((PadRepeat *)&g_Pad);
+            Pad_Clear((PadRepeat *)((LocalPad *)&g_Pad));
             Play(0, true);
         }
     }

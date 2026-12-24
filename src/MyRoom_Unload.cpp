@@ -11,6 +11,7 @@
 #include "game/sound_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/sound_globals.h"
+#include "game/my_room_globals.h"
 
 struct B {
     char pad[0x34];
@@ -24,7 +25,6 @@ struct P2 {
     int b;
 };
 
-extern "C" P2 g_MyRoomPos;
 extern "C" const ScreenStateFunc D_089BCDC0;
 
 void MyRoom_Unload(MyRoom *myRoom)
@@ -39,10 +39,10 @@ void MyRoom_Unload(MyRoom *myRoom)
     NpcPack_Release();
     Layout_Release((Layout *)((char *)myRoom + 0xB0));
     Layout_Release((Layout *)((char *)myRoom + 0x50));
-    FileRef_Free((FileRef *)&g_MyRoomPos);
-    g_MyRoomPos.a = 0;
-    g_MyRoomPos.b = 0;
-    FileRef_Free((FileRef *)&g_MyRoomPos);
+    FileRef_Free((FileRef *)((P2 *)&g_MyRoomPos));
+    ((P2 *)&g_MyRoomPos)->a = 0;
+    ((P2 *)&g_MyRoomPos)->b = 0;
+    FileRef_Free((FileRef *)((P2 *)&g_MyRoomPos));
     Sound_FreeBank((Sound *)g_Sound, 4);
     Sound_FreeBank((Sound *)g_Sound, 0x58);
     MyRoom_FreeTexBank(myRoom);

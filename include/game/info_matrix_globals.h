@@ -12,6 +12,7 @@ extern "C" {
 extern InfoMatrix *g_InfoMatrix;
 extern InfoMatrixFiles g_InfoMatrixFiles;
 extern Pos2 g_InfoMatrixTextSize;
+extern char InfoMatrix_vtable[];
 #ifdef __cplusplus
 }
 #endif

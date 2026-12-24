@@ -1,25 +1,26 @@
 #include "game/chara_id_funcs.h"
+#include "game/chara_ids.h"
 
 extern "C" {
 int CharaId_GetClass(int kind)
 {
     switch (kind) {
-    case 0x11:
-    case 0x1E:
+    case CHARA_SABER:
+    case CHARA_GAWAIN:
         return 0;
-    case 0x12:
+    case CHARA_ARCHER:
         return 1;
-    case 0x13:
+    case CHARA_CASTER:
         return 6;
-    case 0x14:
+    case CHARA_GILGAMESH:
         return 0x23;
-    case 0x15:
+    case CHARA_CU_CHULAINN:
         return 2;
     case 0x16:
         return 3;
     case 0x17:
         return 5;
-    case 0x18:
+    case CHARA_ROBIN:
         return 1;
     case 0x19:
         return 6;
@@ -29,19 +30,19 @@ int CharaId_GetClass(int kind)
         return 4;
     case 0x1D:
         return 3;
-    case 0x22:
+    case CHARA_PASSIONLIP:
         return 0x20;
-    case 0x23:
+    case CHARA_MELTLILITH:
         return 0x20;
-    case 0x20:
+    case CHARA_BB_MOONCANCER:
         return 0x21;
-    case 0x27:
+    case CHARA_BB:
         return 0x21;
-    case 0x24:
+    case CHARA_ELIZABETH:
         return 2;
-    case 0x28:
+    case CHARA_KIARA:
         return 8;
-    case 0x25:
+    case CHARA_ELIZABETH_2:
         return 3;
     }
     return -1;

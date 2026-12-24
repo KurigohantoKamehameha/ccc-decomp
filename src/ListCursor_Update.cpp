@@ -4,6 +4,7 @@ extern "C" {
 #include "game/list_cursor_funcs.h"
 #include "game/pad_funcs.h"
 #include "game/se_funcs.h"
+#include "game/se_ids.h"
 }
 
 inline bool Held(Pad *p, int i)
@@ -72,7 +73,7 @@ int ListCursor_Update(ListCursor *cursor, int count, int rows, unsigned char *wr
             r = 2;
         }
         if (cursor->index != old)
-            Se_Play(2);
+            Se_Play(SE_CURSOR);
     }
     return r;
 }

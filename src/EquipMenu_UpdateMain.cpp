@@ -18,6 +18,7 @@
 #include "game/equip_menu_globals.h"
 #include "game/layout_globals.h"
 #include "game/surface_globals.h"
+#include "game/se_ids.h"
 
 inline unsigned int Rgba(int r, int g, int b, int a)
 {
@@ -213,7 +214,7 @@ void EquipMenu_UpdateMain(EquipMenuView *menu)
             EquipMenu_UpdateTab((EquipMenu *)menu);
             Se_Play(31);
         } else if (MenuInput_IsCrossPressed(0) == 1) {
-            Se_Play(5);
+            Se_Play(SE_CANCEL);
             Task_SetPhase((ScreenState *)&menu->t, 3);
         } else {
             Args p = menu->t.args;

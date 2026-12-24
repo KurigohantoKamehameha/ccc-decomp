@@ -10,6 +10,7 @@ extern "C" {
 #endif
 extern SgDir *g_SgDir;
 extern AssetBuffer g_SgDirText;
+extern char SgDir_vtable[];
 #ifdef __cplusplus
 }
 #endif

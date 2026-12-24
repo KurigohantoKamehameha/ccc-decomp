@@ -1,4 +1,5 @@
 #include "game/se_voice_funcs.h"
+#include "game/se_globals.h"
 
 extern "C" {
 struct E {
@@ -8,14 +9,13 @@ struct E {
     unsigned char used;
     char r[3];
 };
-extern struct E *g_SeVoices;
 
 int SeVoice_Find(int key)
 {
     int i;
     int r = -1;
     for (i = 0; i < 32; i++) {
-        if (g_SeVoices[i].used && g_SeVoices[i].serial == key) {
+        if (((E *)g_SeVoices)[i].used && ((E *)g_SeVoices)[i].serial == key) {
             r = i;
             break;
         }

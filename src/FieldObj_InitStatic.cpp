@@ -1,8 +1,8 @@
 #include "game/script.h"
 #include "game/field_obj_funcs.h"
 #include "game/script_funcs.h"
+#include "game/field_obj_globals.h"
 
-extern "C" Script g_FieldObjScripts[0x20];
 extern "C" char D_08A29668[];
 
 extern "C" void __vec_new(void *, int, int, Script *(*)(Script *));

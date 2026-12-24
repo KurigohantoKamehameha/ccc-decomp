@@ -12,9 +12,9 @@
 #include "game/mem_funcs.h"
 #include "game/popup_dialog_funcs.h"
 #include "game/task_funcs.h"
+#include "game/dungeon_select_globals.h"
 
 extern "C" {
-extern char DungeonSelect_vtable[1];
 void Layout_Dtor(Layout *, int);
 
 void DungeonSelect_Dtor(DungeonSelect *dungeonSelect, int flag)

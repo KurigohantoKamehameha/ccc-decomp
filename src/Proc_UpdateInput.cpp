@@ -9,13 +9,13 @@
 #include "game/model_funcs.h"
 #include "game/event_funcs.h"
 #include "game/camera_globals.h"
+#include "game/actor_flag_groups.h"
 
 struct V4 {
     float x, y, z, r;
 } __attribute__((aligned(16)));
 
 extern "C" {
-extern Actor g_ActorMgr[4];
 int Camera_TestSphere(int *, V4 *, float);
 }
 

@@ -3,7 +3,7 @@
 #include "game/mem_funcs.h"
 #include "game/script_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char FieldScene_vtable[1];
+#include "game/field_scene_globals.h"
 
 void FieldScene_Dtor(FieldScene *fieldScene, int f)
 {

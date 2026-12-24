@@ -10,6 +10,8 @@
 #include "game/field_status_funcs.h"
 #include "game/event_funcs.h"
 #include "game/chara_funcs.h"
+#include "game/render_queue_globals.h"
+#include "game/actor_flag_groups.h"
 
 struct ActorClass {
     char pad[0x1C04];
@@ -28,20 +30,18 @@ struct Ge {
 };
 
 extern "C" {
-extern Actor g_ActorMgr[4];
-extern Ge *g_RenderQueue;
 void DungeonHud_DrawNumberAt(Vec4 *, float, int, int, int, int, int, int);
 }
 
 template <class T> inline void Callback(void (*fn)(T *), void *arg)
 {
     RenderQueue_Select(1);
-    Cmd *c = g_RenderQueue->cur;
+    Cmd *c = ((Ge *)g_RenderQueue)->cur;
     c->op = 0x1B;
     c->fn = (void *)fn;
     c->arg = arg;
-    g_RenderQueue->cur++;
-    g_RenderQueue->cur->op = 0;
+    ((Ge *)g_RenderQueue)->cur++;
+    ((Ge *)g_RenderQueue)->cur->op = 0;
 }
 
 void Proc_Render3D(void)

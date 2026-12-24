@@ -7,10 +7,10 @@
 #include "game/surface_funcs.h"
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
+#include "game/status_menu_globals.h"
 
 extern "C" {
 struct List;
-extern char StatusMenu_vtable[1];
 extern const ScreenStateFunc StatusMenu_LoadPack_method;
 void *__vec_new(void *, int, int, void *(*)(void *));
 void *StatusMenuState_Ctor(void *);

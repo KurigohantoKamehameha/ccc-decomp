@@ -6,14 +6,10 @@
 #include "game/res_table_funcs.h"
 #include "game/status_menu_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/status_menu_globals.h"
 
 extern "C" {
-typedef struct AssetBuffer {
-    void *data;
-    unsigned int size;
-} AssetBuffer;
 
-extern AssetBuffer g_StatusMenuText;
 extern const ScreenStateFunc StatusMenu_UpdateOpen_method;
 extern const ScreenStateFunc StatusMenu_Unload_method;
 extern char s_interface_status_msg_bin[1];

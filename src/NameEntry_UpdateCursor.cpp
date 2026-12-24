@@ -6,6 +6,7 @@
 #include "game/menu_input_funcs.h"
 #include "game/char_table_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/se_ids.h"
 
 extern "C" {
 struct P2 {
@@ -51,7 +52,7 @@ bool NameEntry_UpdateCursor(NameEntryView *entry)
                     v.y = y * 21.0f;
                     Layout_SetPartOffsetNamed(&entry->lay, s_tab_add, (const Vec2 *)&v);
                     entry->prevCursor = entry->cursor;
-                    Se_Play(3);
+                    Se_Play(SE_CONFIRM);
                     Show(entry, 101.0f, 0.0f, 0.0f);
                     return true;
                 }
@@ -90,14 +91,14 @@ bool NameEntry_UpdateCursor(NameEntryView *entry)
                         return true;
                     }
                 }
-                Se_Play(7);
+                Se_Play(SE_REFUSED);
             }
         } else if (MenuInput_IsCrossPressed(0)) {
             if (entry->tableMode == 3) {
                 entry->tableMode = 0;
                 entry->cursor = entry->savedCursor;
                 Show(entry, 101.0f, 0.0f, 0.0f);
-                Se_Play(5);
+                Se_Play(SE_CANCEL);
                 return true;
             }
         }

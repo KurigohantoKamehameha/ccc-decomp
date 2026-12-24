@@ -7,7 +7,6 @@
 
 extern "C" {
 extern const ScreenStateFunc D_089BD5D0;
-extern int PoemTask_vtable;
 
 int PoemTask_Ctor(PoemTask *poemTask)
 {

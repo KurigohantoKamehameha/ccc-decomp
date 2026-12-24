@@ -1,5 +1,6 @@
 #include "game/area_funcs.h"
 #include "game/var_funcs.h"
+#include "game/story_vars.h"
 
 extern "C" {
 extern struct {
@@ -9,7 +10,7 @@ extern struct {
 
 int Area_IsStoryPast(void)
 {
-    int v = Var_Get(0);
+    int v = Var_Get(VAR_STORY_PROGRESS);
     switch (g_GameState.area) {
     case 0x5A:
         return v >= 0x4BB;

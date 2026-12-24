@@ -1,7 +1,7 @@
 #include "game/day_funcs.h"
+#include "game/save.h"
 
 extern "C" {
-extern int g_Save;
 
 int Day_GetNumberInRound(int arg0)
 {

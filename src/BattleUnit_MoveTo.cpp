@@ -39,7 +39,7 @@ struct Battle {
     }
 };
 
-inline void Norm(Pos3 &d, const Pos3 &a)
+inline void Normalize(Pos3 &d, const Pos3 &a)
 {
     Pos3 t;
     Vfpu_Vec3Normalize(&t, &a);
@@ -88,13 +88,13 @@ int BattleUnit_MoveTo(Unit *unit, int mode, int kind, int id, float x, float y, 
         } else if (kind == 2) {
             Pos3 dir, off, side, n, fwd, pos;
             BattleUnit_GetForward((BattleUnit *)unit, (Vec3 *)&dir);
-            Norm(fwd, dir);
+            Normalize(fwd, dir);
             Pos3 *pf = &fwd;
             pos.x = unit->pos.x;
             pos.y = unit->pos.y;
             pos.z = unit->pos.z;
             Pos3 *pp = &pos, *ps = &side;
-            Norm(n, *pf);
+            Normalize(n, *pf);
             Vec3_RotateY((Vec3 *)ps, (Vec3 *)&n, 1.5707964f);
             Scale(off, *ps, x);
             Add(pos, *pp, off);
@@ -118,13 +118,13 @@ int BattleUnit_MoveTo(Unit *unit, int mode, int kind, int id, float x, float y, 
         } else if (kind == 1) {
             Pos3 dir, off, side, n, fwd, pos;
             BattleUnit_GetForward((BattleUnit *)unit, (Vec3 *)&dir);
-            Norm(fwd, dir);
+            Normalize(fwd, dir);
             Pos3 *pf = &fwd;
             pos.x = unit->pos.x;
             pos.y = unit->pos.y;
             pos.z = unit->pos.z;
             Pos3 *pp = &pos, *ps = &side;
-            Norm(n, *pf);
+            Normalize(n, *pf);
             Vec3_RotateY((Vec3 *)ps, (Vec3 *)&n, 1.5707964f);
             Scale(off, *ps, x);
             Add(pos, *pp, off);

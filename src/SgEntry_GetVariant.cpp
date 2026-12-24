@@ -1,5 +1,6 @@
 #include "game/save.h"
 #include "game/sg_entry_funcs.h"
+#include "game/chara_ids.h"
 
 extern "C" {
 int SgEntry_GetVariant(int id)
@@ -19,13 +20,13 @@ int SgEntry_GetVariant(int id)
         return 5;
     case 6:
         switch (g_Save.chosenServantId) {
-        case 17:
+        case CHARA_SABER:
             return 8;
-        case 18:
+        case CHARA_ARCHER:
             return 9;
-        case 19:
+        case CHARA_CASTER:
             return 10;
-        case 20:
+        case CHARA_GILGAMESH:
             return 11;
         }
         break;

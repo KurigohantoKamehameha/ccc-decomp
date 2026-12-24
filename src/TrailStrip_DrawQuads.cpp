@@ -5,47 +5,13 @@
 #include "game/trail_strip_funcs.h"
 #include "game/vfpu_funcs.h"
 #include "game/camera_globals.h"
+#include "game/vec_ops_plain.h"
 
 struct Vtx {
     float u, v;
     int col;
     Vec3 p;
 };
-
-inline void Copy(Vec3WA &o, const Vec3Copy &r)
-{
-    o.x = r.x;
-    o.y = r.y;
-    o.z = r.z;
-}
-
-inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
-{
-    Vec3Copy r;
-    Vfpu_Vec3Sub(&r, &a, &b);
-    Copy(o, r);
-}
-
-inline void Add(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
-{
-    Vec3Copy r;
-    Vfpu_Vec3Add(&r, &a, &b);
-    Copy(o, r);
-}
-
-inline void Mul(Vec3WA &o, const Vec3WA &a, float k)
-{
-    Vec3Copy r;
-    Vfpu_Vec3Scale(&r, &a, k);
-    Copy(o, r);
-}
-
-inline void Nrm(Vec3WA &o, const Vec3WA &a)
-{
-    Vec3Copy r;
-    Vfpu_Vec3Normalize(&r, &a);
-    Copy(o, r);
-}
 
 void TrailStrip_DrawQuads(const Vec3WA *pts, int n, int idx, int mask, int c1, int c2, float w)
 {
@@ -86,7 +52,7 @@ void TrailStrip_DrawQuads(const Vec3WA *pts, int n, int idx, int mask, int c1, i
         Sub(e, *a, *b);
         Vfpu_Vec3Cross(&cr, &e, &dir);
         nn = cr;
-        Nrm(cr, nn);
+        Normalize(cr, nn);
         nn = cr;
         v->p = *(const Vec3 *)a;
         v->col = c1;
@@ -94,7 +60,7 @@ void TrailStrip_DrawQuads(const Vec3WA *pts, int n, int idx, int mask, int c1, i
         Vec3 *q = &v2->p;
         float kk = k;
         Vec3WA *p2 = &s;
-        Mul(s, nn, kk);
+        Scale(s, nn, kk);
         Add(e, *a, s);
         *q = *(const Vec3 *)&e;
         v2->col = c2;
@@ -121,14 +87,14 @@ void TrailStrip_DrawQuads(const Vec3WA *pts, int n, int idx, int mask, int c1, i
         Sub(e2, *a, *b);
         Vfpu_Vec3Cross(&cr2, &e2, &dir);
         nn = cr2;
-        Nrm(cr2, nn);
+        Normalize(cr2, nn);
         nn = cr2;
         v->p = *(const Vec3 *)a;
         v->col = c1;
         Vtx *v2 = v + 1;
         Vec3 *q = &v2->p;
         Vec3WA *p2 = &s2;
-        Mul(s2, nn, -w);
+        Scale(s2, nn, -w);
         Add(e2, *a, s2);
         *q = *(const Vec3 *)&e2;
         v2->col = c2;

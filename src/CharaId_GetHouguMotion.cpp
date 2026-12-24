@@ -1,22 +1,23 @@
 #include "game/chara_id_funcs.h"
+#include "game/chara_ids.h"
 
 extern "C" {
 int CharaId_GetHouguMotion(int id)
 {
     int r = -1;
-    if (id == 0x11)
+    if (id == CHARA_SABER)
         r = 7;
-    else if (id == 0x12)
+    else if (id == CHARA_ARCHER)
         r = 7;
-    else if (id == 0x13)
+    else if (id == CHARA_CASTER)
         r = 7;
-    else if (id == 0x15)
+    else if (id == CHARA_CU_CHULAINN)
         r = 7;
     else if (id == 0x16)
         r = 7;
     else if (id == 0x17)
         r = 7;
-    else if (id == 0x18)
+    else if (id == CHARA_ROBIN)
         r = 7;
     else if (id == 0x19)
         r = 7;
@@ -26,31 +27,31 @@ int CharaId_GetHouguMotion(int id)
         r = 7;
     else if (id == 0x1D)
         r = 7;
-    else if (id == 0x1E)
+    else if (id == CHARA_GAWAIN)
         r = 7;
-    else if (id == 0x24)
+    else if (id == CHARA_ELIZABETH)
         r = 7;
-    else if (id == 0x25)
+    else if (id == CHARA_ELIZABETH_2)
         r = 7;
-    else if (id == 0x26)
+    else if (id == CHARA_ELIZABETH_PARTNER)
         r = 7;
-    else if (id == 0x23)
+    else if (id == CHARA_MELTLILITH)
         r = 7;
-    else if (id == 0x27)
+    else if (id == CHARA_BB)
         r = 7;
-    else if (id == 0x28)
+    else if (id == CHARA_KIARA)
         r = 7;
-    else if (id == 0x22)
+    else if (id == CHARA_PASSIONLIP)
         r = 7;
-    else if (id == 0x29)
+    else if (id == CHARA_KARNA)
         r = 7;
-    else if (id == 0x14)
+    else if (id == CHARA_GILGAMESH)
         r = 7;
-    else if (id == 0x21)
+    else if (id == CHARA_ARCHER_3)
         r = 7;
-    else if (id == 0x2D)
+    else if (id == CHARA_CASTER_3)
         r = 7;
-    else if (id == 0x1F)
+    else if (id == CHARA_GAWAIN_2)
         r = 7;
     return r;
 }

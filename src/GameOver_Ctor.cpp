@@ -3,11 +3,11 @@
 #include "game/game_over_funcs.h"
 #include "game/file_buf_funcs.h"
 #include "game/task_funcs.h"
+#include "game/game_over_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int GameOver_vtable;
 
 void *GameOver_Ctor(GameOver *over)
 {

@@ -3,7 +3,7 @@
 #include "game/mem_funcs.h"
 #include "game/surface_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char Logo_vtable[1];
+#include "game/logo_globals.h"
 
 void Logo_Dtor(Logo *logo, int f)
 {

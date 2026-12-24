@@ -2,19 +2,7 @@
 #include "game/model.h"
 #include "game/model_data.h"
 #include "game/vfpu_funcs.h"
-
-struct __attribute__((aligned(16))) PosVec {
-    float x, y, z;
-
-    PosVec() {}
-
-    PosVec(float a, float b, float c)
-    {
-        x = a;
-        y = b;
-        z = c;
-    }
-};
+#include "game/vec_copy.h"
 
 extern "C" Vec3 Model_GetBoneOffset(Model *o, int idx)
 {
@@ -31,8 +19,8 @@ extern "C" Vec3 Model_GetBoneOffset(Model *o, int idx)
         for (int i = 0; i < ((ModelData *)((Model *)o->baseModel)->data)->boneCount; i++) {
             if (e->id == ((ModelData *)((Model *)o->baseModel)->data)->bones[i].id) {
                 ModelBone *f = &((ModelData *)((Model *)o->baseModel)->data)->bones[i];
-                PosVec t;
-                PosVec p(e->position.x, e->position.y, e->position.z), q(f->position.x, f->position.y, f->position.z),
+                Pos3 t;
+                Pos3 p(e->position.x, e->position.y, e->position.z), q(f->position.x, f->position.y, f->position.z),
                     d;
                 Vfpu_Vec3Sub(&d, &p, &q);
                 t.x = d.x;

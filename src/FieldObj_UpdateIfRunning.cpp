@@ -1,10 +1,9 @@
 #include "game/field_obj_funcs.h"
-
-extern "C" int g_GameState;
+#include "game/save.h"
 
 void FieldObj_UpdateIfRunning(void)
 {
-    if (g_GameState != 0) {
+    if ((*(int *)&g_GameState) != 0) {
         return;
     }
     FieldObj_UpdateManual();

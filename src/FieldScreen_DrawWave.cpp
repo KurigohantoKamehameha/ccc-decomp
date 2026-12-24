@@ -14,14 +14,14 @@ extern "C" {
 
 char *sceGeEdramGetAddr(void);
 
-static inline void Pos(TexColorVertex *v, float x, float y, float z)
+static inline void SetPos(TexColorVertex *v, float x, float y, float z)
 {
     v->x = x;
     v->y = y;
     v->z = z;
 }
 
-static inline void Uv(TexColorVertex *v, float s, float t)
+static inline void SetUv(TexColorVertex *v, float s, float t)
 {
     v->u = s;
     v->v = t;
@@ -29,10 +29,10 @@ static inline void Uv(TexColorVertex *v, float s, float t)
 
 static inline void Rect(TexColorVertex *v, float x0, float y0, float x1, float y1)
 {
-    Pos(&v[0], x0, y0, 0.0f);
-    Pos(&v[1], x1, y0, 0.0f);
-    Pos(&v[2], x0, y1, 0.0f);
-    Pos(&v[3], x1, y1, 0.0f);
+    SetPos(&v[0], x0, y0, 0.0f);
+    SetPos(&v[1], x1, y0, 0.0f);
+    SetPos(&v[2], x0, y1, 0.0f);
+    SetPos(&v[3], x1, y1, 0.0f);
 }
 
 static inline int Index(void)
@@ -83,10 +83,10 @@ void FieldScreen_DrawWave(void)
         Rect(v, 0.0f, 0.0f, 256.0f, 256.0f);
         for (int i = 0; i < 4; i++)
             v[i].color = -1;
-        Uv(&v[0], 0.0f, 0.0f);
-        Uv(&v[1], 480.0f, 0.0f);
-        Uv(&v[2], 0.0f, 272.0f);
-        Uv(&v[3], 480.0f, 272.0f);
+        SetUv(&v[0], 0.0f, 0.0f);
+        SetUv(&v[1], 480.0f, 0.0f);
+        SetUv(&v[2], 0.0f, 272.0f);
+        SetUv(&v[3], 480.0f, 272.0f);
         sceGuDrawArray(4, (void *)0x80019F, 4, 0, v);
     }
     scroll = Back();
@@ -126,8 +126,8 @@ void FieldScreen_DrawWave(void)
         float t = 30.117647f;
         t *= row;
         for (TexColorVertex *q = v; i < 32; i += 2, q += 2) {
-            Pos(&q[0], x, y, 0.0f);
-            Pos(&q[1], x, q[0].y + 32.0f, 0.0f);
+            SetPos(&q[0], x, y, 0.0f);
+            SetPos(&q[1], x, q[0].y + 32.0f, 0.0f);
             {
                 int c = w->color;
                 q[0].color = c;

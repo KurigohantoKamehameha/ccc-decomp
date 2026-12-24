@@ -7,6 +7,7 @@ typedef struct DeadEnd DeadEnd;
 extern "C" {
 #endif
 extern DeadEnd *g_DeadEnd;
+extern char DeadEnd_vtable[];
 #ifdef __cplusplus
 }
 #endif

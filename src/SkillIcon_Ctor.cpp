@@ -7,9 +7,10 @@
 #include "game/task_funcs.h"
 #include "game/layout_globals.h"
 #include "game/task_globals.h"
+#include "game/skill_icon_globals.h"
 
 extern "C" {
-extern char SkillIcon_vtable[1], s_interface_cmn_i_con_ski_dat[1];
+extern char s_interface_cmn_i_con_ski_dat[1];
 extern const ScreenStateFunc g_SkillIconStateNone;
 void SkillIconState_Ctor(void *);
 

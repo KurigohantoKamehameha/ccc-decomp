@@ -1,6 +1,7 @@
 #include "game/effect_lists_funcs.h"
 #include "game/effect_pack_pool_funcs.h"
 #include "game/effect_system_funcs.h"
+#include "game/effect_system_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -13,8 +14,6 @@ typedef struct Hdr {
     unsigned short off;
 } Hdr;
 
-extern Flags g_EffectSystem;
-
 int EffectSystem_CreateByName(void *p, int z)
 {
     int n;
@@ -24,7 +23,7 @@ int EffectSystem_CreateByName(void *p, int z)
         char *c;
     } u;
 
-    if ((g_EffectSystem.b2 || g_EffectSystem.b3) && p) {
+    if ((((Flags *)&g_EffectSystem)->b2 || ((Flags *)&g_EffectSystem)->b3) && p) {
         if (EffectPackPool_FindEffect((EffectPack **)&n, (int *)&u, (int)p)) {
             if (u.h->off)
                 return (int)EffectLists_NewEffect((int)u.h, (int)(u.c + u.h->off), (EffectPack *)n, z);

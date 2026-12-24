@@ -67,3 +67,13 @@ g_SvtSelectText	AssetBuffer
 g_SgDirText	AssetBuffer	
 g_ProgressText	AssetBuffer	
 g_SkillIconText	AssetBuffer	
+g_AssetModels	int *	asset_table
+g_AssetCollisions	int *	asset_table
+g_MyRoomPos	AssetBuffer	my_room
+g_PoemPos	AssetBuffer	poem
+g_DayEndPos	AssetBuffer	day_end
+g_InfoMatPopText	AssetBuffer	info_mat_pop
+g_ShopPanelParts	const char *[3]	shop_panel
+g_BattleMemBase	void *	battle_mem
+D_08A295A0	const char *[6]	my_room
+D_089BD460	char[]	poem

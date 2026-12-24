@@ -6,12 +6,11 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int HuntingGet_vtable;
 
 void *HuntingGet_Ctor(void *arg0, int arg1)
 {
     Task_Ctor((Task *)arg0, 0);
-    (*(int **)((char *)arg0 + 0x44)) = &HuntingGet_vtable;
+    (*(int **)((char *)arg0 + 0x44)) = (int *)&HuntingGet_vtable;
     (*(int *)((char *)arg0 + 0x4C)) = 0;
     (*(int *)((char *)arg0 + 0x50)) = arg1;
     (*(int *)((char *)arg0 + 0x48)) = 0;

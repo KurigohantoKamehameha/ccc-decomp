@@ -12,11 +12,13 @@
 #include "game/enemy_id_funcs.h"
 #include "game/screen_fx_funcs.h"
 #include "game/inventory_funcs.h"
+#include "game/chara_ids.h"
+#include "game/story_vars.h"
 
 struct BattleUnitView : BattleUnit {
     void Ad(int n) { totalDamage += n; }
 
-    bool Save() const { return Id() == 0x11 || Id() == 0x13 || Id() == 0x12 || Id() == 0x14; }
+    bool Save() const { return Id() == CHARA_SABER || Id() == CHARA_CASTER || Id() == CHARA_ARCHER || Id() == CHARA_GILGAMESH; }
 
     int Id() const { return kind; }
 
@@ -94,12 +96,12 @@ inline void Inc(int &r, int a, int lo, int hi)
 
 inline bool Sv5(const BattleUnitView &u)
 {
-    return u.Id() == 0x11 || u.Id() == 0x13 || u.Id() == 0x12 || u.Id() == 0x14;
+    return u.Id() == CHARA_SABER || u.Id() == CHARA_CASTER || u.Id() == CHARA_ARCHER || u.Id() == CHARA_GILGAMESH;
 }
 
 inline bool Sv4(BattleUnitView *u)
 {
-    return u->Id() == 0x11 || u->Id() == 0x13 || u->Id() == 0x12 || u->Id() == 0x14;
+    return u->Id() == CHARA_SABER || u->Id() == CHARA_CASTER || u->Id() == CHARA_ARCHER || u->Id() == CHARA_GILGAMESH;
 }
 
 inline int Clamp(const int &v, const int &lo, const int &hi)
@@ -109,11 +111,11 @@ inline int Clamp(const int &v, const int &lo, const int &hi)
 
 inline int Kx(BattleUnitView *u)
 {
-    if (u->Id() == 0x11)
+    if (u->Id() == CHARA_SABER)
         return 0;
-    if (u->Id() == 0x12)
+    if (u->Id() == CHARA_ARCHER)
         return 1;
-    if (u->Id() == 0x13)
+    if (u->Id() == CHARA_CASTER)
         return 2;
     return 3;
 }
@@ -136,8 +138,8 @@ void Battle_StartResult(Battle *battle)
         aa = 0;
         zz = 0;
         BattleUnitArray &l = battle->units;
-        if (((BattleUnitView *)l.u[0])->Id() == 0x11 || ((BattleUnitView *)l.u[0])->Id() == 0x13 ||
-            ((BattleUnitView *)l.u[0])->Id() == 0x12 || ((BattleUnitView *)l.u[0])->Id() == 0x14) {
+        if (((BattleUnitView *)l.u[0])->Id() == CHARA_SABER || ((BattleUnitView *)l.u[0])->Id() == CHARA_CASTER ||
+            ((BattleUnitView *)l.u[0])->Id() == CHARA_ARCHER || ((BattleUnitView *)l.u[0])->Id() == CHARA_GILGAMESH) {
             int z0 = 0;
             for (int j = 0; j < 6; j++) {
                 int sk = Chara_GetExtraSkill(((int)l.u[0]->actor), j, z0);
@@ -176,11 +178,11 @@ void Battle_StartResult(Battle *battle)
             one = l.u[2]->kind == 1;
         }
         int kd = 0;
-        if (((BattleUnitView *)l.u[0])->Id() == 0x11)
+        if (((BattleUnitView *)l.u[0])->Id() == CHARA_SABER)
             kd = 0;
-        else if (((BattleUnitView *)l.u[0])->Id() == 0x12)
+        else if (((BattleUnitView *)l.u[0])->Id() == CHARA_ARCHER)
             kd = 1;
-        else if (((BattleUnitView *)l.u[0])->Id() == 0x13)
+        else if (((BattleUnitView *)l.u[0])->Id() == CHARA_CASTER)
             kd = 2;
         else
             kd = 3;
@@ -247,7 +249,7 @@ void Battle_StartResult(Battle *battle)
         int k;
         if (battle->perfectFlags & 1) {
             if (l.u[1]->kind != 0x2F)
-                Var_AddClamp(0x25, 1, 0, 9999999);
+                Var_AddClamp(VAR_PERFECT_WINS, 1, 0, 9999999);
             k = 0;
         } else {
             if (Chara_GetHpPercent(((int)l.u[0]->actor)) <= 30.0f)

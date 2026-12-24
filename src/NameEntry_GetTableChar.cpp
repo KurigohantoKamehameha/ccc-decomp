@@ -2,9 +2,9 @@
 #include "game/libc_funcs.h"
 #include "game/name_entry_funcs.h"
 #include "game/string_list_funcs.h"
+#include "game/name_request.h"
 
 extern "C" {
-extern char *g_NameEntryBlankChar;
 extern char g_NameEntryTableChar[3];
 }
 

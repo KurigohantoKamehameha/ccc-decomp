@@ -38,7 +38,7 @@ inline void Kill(BattleUnit *u)
     List_ClearNoFail_0899FA18((ListHead *)&u->events1244);
 }
 
-inline bool Pos(int v)
+inline bool SetPos(int v)
 {
     return v > 0;
 }
@@ -167,7 +167,7 @@ int Battle_UpdateUnitActions(Battle *battle)
     if (!(battle->endFlags & 1) && !(battle->endFlags & 2))
         for (int i = 0; i < 2; i++)
             if ((battle->unitFlags[i] & 4) && !BattleUnit_IsTurning(Battle_UnitAt(battle->units, i)) &&
-                (a = Battle_UnitAt(battle->units, i), !Pos(a->f128)))
+                (a = Battle_UnitAt(battle->units, i), !SetPos(a->f128)))
                 n++;
     int go = 0;
     if (n >= 2 || b4 || battle->winFlags)

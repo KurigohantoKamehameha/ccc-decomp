@@ -4,6 +4,8 @@
 #include "game/field_obj_globals.h"
 #include "game/layout_res_globals.h"
 
+extern "C" char Script_Dtor[];
+
 extern "C" {
 void __vec_delete(void *, int, int, void *, int, int);
 

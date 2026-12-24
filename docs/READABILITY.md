@@ -19,13 +19,15 @@ While a step is in progress nobody else edits game sources. Library work can go 
 | 1. Format | `format.py` over all game code | 5,758 files; 300 of 300 tried still match | done |
 | 2. One language | Compile as C++ with `-O2` where that matches, instead of three settings | 445 of 500 tried match | done |
 | 3. Module headers | One struct header and one function header per module (`draft_funcs.py`, `adopt_decls.py`), most used first | 9,567 declarations of 4,214 functions; 1,125 have more than one version; the first 20 modules cover 40% | done |
-| 4. Globals | Each global declared once, with its real type, in its module's header | 2,124 declarations of 593 globals, 251 with more than one type | open |
-| 5. Vectors | One set of vector types and helpers in `vec.h` and `vec_ops.h` | 348 private helpers | open |
-| 6. Shared numbers | Story flags, character, item, skill and sound ids, script and AI conditions (`name_constants.py`) | 138 uses of 79 story flags; the rest not counted yet | open |
+| 4. Globals | Each global declared once, with its real type, in its module's header | 2,124 declarations of 593 globals, 251 with more than one type | done |
+| 5. Vectors | One set of vector types and helpers in `vec.h` and `vec_ops.h` | 348 private helpers | done |
+| 6. Shared numbers | Story flags, character, item, skill and sound ids, script and AI conditions (`name_constants.py`) | 138 uses of 79 story flags; the rest not counted yet | done |
 | 7. One file per module | Join the functions of a module in address order, in a folder per system | 5,758 files; 248 of 305 tried match when joined as they are | open |
 
 - **Step 3** also removes `funcs.h` and `protos.h`, the old collections that 995 files still use and that conflict with the real headers.
-- **Step 6** names only what the code, a string or the game's data proves.
+- **Steps 4 and 5** leave state methods (`..._method`), strings (`s_...`) and helpers with a different shape in the sources that use them.
+- **Step 6** names only what the code, a string or the game's data proves. The headers are `chara_ids.h`, `se_ids.h`, `story_flags.h`,
+  `story_vars.h`, `ai_conditions.h` and `game_flags.h`. Script operation numbers are left for the packet that owns `ScriptOp`.
 - **Step 7** gives the biggest change for the reader: one function per file is how matching works, not how anybody writes code. Most of
   the functions that failed the trial should fit once steps 2 to 5 have removed clashing declarations. The tools come first, because
   `symbols/matches.tsv` and the checks expect one function per file. Start with one small module (`FieldTrigger`: 19 of 19 matched), then `Actor`,

@@ -10,6 +10,7 @@
 #include "game/scroll_bar_funcs.h"
 #include "game/sg_funcs.h"
 #include "game/tex_bank_funcs.h"
+#include "game/sg_globals.h"
 
 struct Res {
     int general, generalSize, records, recordsSize, extra, extraSize;
@@ -18,7 +19,6 @@ struct Res {
 };
 
 extern "C" {
-extern Res g_SgFiles;
 extern const ScreenStateFunc Sg_ReleasePack_method;
 
 void Sg_Unload(Sg *sg)
@@ -31,18 +31,18 @@ void Sg_Unload(Sg *sg)
     Layout_Release(&sg->layout110);
     Layout_Release(&sg->layoutB0);
     Layout_Release(&sg->layout);
-    File_Free((void *)g_SgFiles.records);
-    FileRef_Free((FileRef *)&g_SgFiles);
-    g_SgFiles.general = 0;
-    g_SgFiles.generalSize = 0;
-    g_SgFiles.records = 0;
-    g_SgFiles.recordsSize = 0;
-    g_SgFiles.extra = 0;
-    g_SgFiles.extraSize = 0;
+    File_Free((void *)((Res *)&g_SgFiles)->records);
+    FileRef_Free((FileRef *)((Res *)&g_SgFiles));
+    ((Res *)&g_SgFiles)->general = 0;
+    ((Res *)&g_SgFiles)->generalSize = 0;
+    ((Res *)&g_SgFiles)->records = 0;
+    ((Res *)&g_SgFiles)->recordsSize = 0;
+    ((Res *)&g_SgFiles)->extra = 0;
+    ((Res *)&g_SgFiles)->extraSize = 0;
     for (unsigned int i = 0; i < 5; i++)
-        g_SgFiles.ids[i] = 0;
+        ((Res *)&g_SgFiles)->ids[i] = 0;
     for (unsigned int i = 0; i < 5; i++)
-        g_SgFiles.slots[i] = 0;
+        ((Res *)&g_SgFiles)->slots[i] = 0;
     TexBank_Free(0x258);
     ResTable_Remove(0x42D);
     ResTable_Remove(0x42B);

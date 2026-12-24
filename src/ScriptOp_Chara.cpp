@@ -37,6 +37,7 @@
 #include "game/list_link_funcs.h"
 #include "game/chara_param_funcs.h"
 #include "game/script_context_globals.h"
+#include "game/story_vars.h"
 
 struct V3 {
     float x, y, z;
@@ -1910,11 +1911,11 @@ int *ScriptOp_Chara(Script *s)
             int current = slot;
             if (slot == 0) {
                 pp = g_Save.masterId;
-                Var_Set(0x12, v);
+                Var_Set(VAR_PLAYER_OUTFIT, v);
                 mode = 0;
             } else if (current == second) {
                 pp = g_Save.servantParam;
-                Var_Set(0x13, v);
+                Var_Set(VAR_SERVANT_COSTUME, v);
                 mode = 1;
             } else if (slot == 2) {
                 mode = 2;

@@ -4,7 +4,7 @@
 #include "game/mem_funcs.h"
 #include "game/surface_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char DeadEnd_vtable[1];
+#include "game/dead_end_globals.h"
 
 void DeadEnd_Dtor(DeadEnd *end, int f)
 {

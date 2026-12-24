@@ -2,6 +2,7 @@
 #include "game/mem_funcs.h"
 #include "game/task_funcs.h"
 #include "game/task_list_funcs.h"
+#include "game/task_globals.h"
 
 struct Reg {
     int magic;
@@ -17,7 +18,6 @@ struct Task {
     void *vt;
 };
 
-extern "C" void *Task_vtable;
 extern "C" int D_08A29A4C;
 extern "C" void Task_DeleteChildren(Task *);
 

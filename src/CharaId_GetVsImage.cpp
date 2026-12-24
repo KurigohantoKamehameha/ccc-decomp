@@ -1,25 +1,26 @@
 #include "game/chara_id_funcs.h"
+#include "game/chara_ids.h"
 
 extern "C" {
 void CharaId_GetVsImage(int kind, int *out)
 {
     switch (kind) {
-    case 0x11:
+    case CHARA_SABER:
         *out = 0x1F80012;
         break;
-    case 0x12:
+    case CHARA_ARCHER:
         *out = 0x1F8000C;
         break;
-    case 0x13:
+    case CHARA_CASTER:
         *out = 0x1F8000F;
         break;
-    case 0x14:
+    case CHARA_GILGAMESH:
         *out = 0x1F8001E;
         break;
-    case 0x26:
+    case CHARA_ELIZABETH_PARTNER:
         *out = 0x1F8001C;
         break;
-    case 0x1E:
+    case CHARA_GAWAIN:
         *out = 0x1F80012;
         break;
     default:

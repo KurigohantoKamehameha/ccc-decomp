@@ -7,6 +7,7 @@ typedef struct FieldDialog FieldDialog;
 extern "C" {
 #endif
 extern FieldDialog *g_FieldDialog;
+extern char FieldDialog_vtable[];
 #ifdef __cplusplus
 }
 #endif

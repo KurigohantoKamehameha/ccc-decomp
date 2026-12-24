@@ -37,14 +37,14 @@ static inline void Set(Vec3WA *v, float x, float y, float z)
     v->w = 0;
 }
 
-static inline void Pos(Vtx *v, float x, float y, float z)
+static inline void SetPos(Vtx *v, float x, float y, float z)
 {
     v->x = x;
     v->y = y;
     v->z = z;
 }
 
-static inline void Uv(Vtx *v, float a, float b)
+static inline void SetUv(Vtx *v, float a, float b)
 {
     v->u = a;
     v->v = b;
@@ -132,12 +132,12 @@ void EffectScreen_DrawZoomBlur(ZoomBlur *zoomBlur)
         if (n >= 4) {
             if (n == 4) {
                 v = (Vtx *)sceGuGetMemory(0x30);
-                Pos(&v[0], x0, y0, 0.0f);
-                Uv(&v[0], 0.0f, 0.0f);
+                SetPos(&v[0], x0, y0, 0.0f);
+                SetUv(&v[0], 0.0f, 0.0f);
                 v[0].color = COL;
                 Vtx *second = v + 1;
-                Pos(second, x1, y1, 0.0f);
-                Uv(second, 256.0f, 128.0f);
+                SetPos(second, x1, y1, 0.0f);
+                SetUv(second, 256.0f, 128.0f);
                 second->color = COL;
                 sceGuDrawArray(6, 0x80019F, 2, 0, v);
             } else {
@@ -147,17 +147,17 @@ void EffectScreen_DrawZoomBlur(ZoomBlur *zoomBlur)
                 du = 256.0f / cnt;
                 for (j = 0; j < n / 4; j++) {
                     Vtx *q0 = v + j * 4, *q1 = v + j * 4 + 1, *q2 = v + j * 4 + 2, *q3 = v + j * 4 + 3;
-                    Pos(&q0[0], x0 + dw * j, y0, 0.0f);
-                    Uv(&q0[0], du * j, 0.0f);
+                    SetPos(&q0[0], x0 + dw * j, y0, 0.0f);
+                    SetUv(&q0[0], du * j, 0.0f);
                     q0[0].color = COL;
-                    Pos(&q1[0], x0 + dw * (j + 1), y1 * 0.5f, 0.0f);
-                    Uv(&q1[0], du * (j + 1), 64.0f);
+                    SetPos(&q1[0], x0 + dw * (j + 1), y1 * 0.5f, 0.0f);
+                    SetUv(&q1[0], du * (j + 1), 64.0f);
                     q1[0].color = COL;
-                    Pos(&q2[0], x0 + dw * j, y1 * 0.5f, 0.0f);
-                    Uv(&q2[0], du * j, 64.0f);
+                    SetPos(&q2[0], x0 + dw * j, y1 * 0.5f, 0.0f);
+                    SetUv(&q2[0], du * j, 64.0f);
                     q2[0].color = COL;
-                    Pos(&q3[0], x0 + dw * (j + 1), y1, 0.0f);
-                    Uv(&q3[0], du * (j + 1), 128.0f);
+                    SetPos(&q3[0], x0 + dw * (j + 1), y1, 0.0f);
+                    SetUv(&q3[0], du * (j + 1), 128.0f);
                     q3[0].color = COL;
                 }
                 sceGuDrawArrayN(6, 0x80019F, 4, cnt, 0, v);

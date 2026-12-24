@@ -11,6 +11,7 @@
 #include "game/tex_pack_funcs.h"
 #include "game/uv_anim_pak_funcs.h"
 #include "game/chara_data_globals.h"
+#include "game/character_data.h"
 
 struct Model {
     int id, group, flags, variant, costume;
@@ -22,7 +23,6 @@ struct Model {
 };
 
 extern "C" {
-extern char g_CharaNames[1][5];
 extern const char s_chr_s_04d_1d_1d_psp_ex_Im_2[1];
 extern const char s_chr_s_04d_1d_1d_psp_Im_2[1];
 extern const char s_chr_s_04d_psp_Im_2[1];

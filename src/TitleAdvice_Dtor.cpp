@@ -4,7 +4,6 @@
 #include "game/task_funcs.h"
 #include "game/title_advice_funcs.h"
 #include "game/title_advice_globals.h"
-extern "C" char TitleAdvice_vtable[1];
 
 void TitleAdvice_Dtor(TitleAdvice *advice, int f)
 {

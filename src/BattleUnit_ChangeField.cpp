@@ -5,6 +5,7 @@
 #include "game/battle_unit_funcs.h"
 #include "game/field_map_funcs.h"
 #include "game/flag_funcs.h"
+#include "game/chara_ids.h"
 struct Chara;
 
 struct BattleUnitView : BattleUnit {
@@ -54,12 +55,12 @@ int BattleUnit_ChangeField(BattleUnit *unit, int a, int b)
             if (BattleEffect_GetFieldSlot() != 3) {
                 if ((k == 1 || k == 2) && a != -1) {
                     int v = 3;
-                    if (((BattleUnitView *)unit)->kind == 0x13 || ((BattleUnitView *)unit)->kind == 0x2D)
+                    if (((BattleUnitView *)unit)->kind == CHARA_CASTER || ((BattleUnitView *)unit)->kind == CHARA_CASTER_3)
                         v = 1;
                     bt->houguFieldTurns = v;
-                    if (((BattleUnitView *)unit)->kind == 0x12 || ((BattleUnitView *)unit)->kind == 0x21) {
+                    if (((BattleUnitView *)unit)->kind == CHARA_ARCHER || ((BattleUnitView *)unit)->kind == CHARA_ARCHER_3) {
                         ((BattleUnitView *)unit)->chargeLevel = 10;
-                        if (((BattleUnitView *)unit)->K() == 0x21 && ((BattleUnitView *)unit)->side == 1) {
+                        if (((BattleUnitView *)unit)->K() == CHARA_ARCHER_3 && ((BattleUnitView *)unit)->side == 1) {
                             Battle *q = Battle_Get();
                             if (q)
                                 q->timeFlags |= 8;

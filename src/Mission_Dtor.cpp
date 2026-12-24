@@ -5,7 +5,7 @@
 #include "game/mission_funcs.h"
 #include "game/mission_state_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char Mission_vtable[1];
+#include "game/mission_globals.h"
 
 void Mission_Dtor(Mission *mission, int f)
 {

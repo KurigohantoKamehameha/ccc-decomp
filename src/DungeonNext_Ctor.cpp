@@ -6,12 +6,12 @@
 #include "game/task_funcs.h"
 #include "game/layout_globals.h"
 #include "game/task_globals.h"
+#include "game/dungeon_next_globals.h"
 
 extern "C" {
 extern int D_089B8530;
 extern char s_interface_dungeon_i_dun_next_dat[1];
 extern char s_interface_dungeon_msg_bin[1];
-extern int DungeonNext_vtable;
 
 int DungeonNext_Ctor(DungeonNext *dungeonNext)
 {

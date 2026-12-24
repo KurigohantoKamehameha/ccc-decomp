@@ -10,6 +10,7 @@ extern "C" {
 #endif
 extern GalleryScreen *g_Gallery;
 extern AssetBuffer g_GalleryText;
+extern char Gallery_vtable[];
 #ifdef __cplusplus
 }
 #endif

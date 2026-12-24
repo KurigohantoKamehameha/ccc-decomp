@@ -5,6 +5,8 @@
 #include "game/save_dialog_task_funcs.h"
 #include "game/save_menu_funcs.h"
 #include "game/system_dialog_funcs.h"
+#include "game/system_dialog_globals.h"
+#include "game/story_flags.h"
 
 extern "C" {
 typedef struct Resource {
@@ -12,7 +14,6 @@ typedef struct Resource {
     char *task;
 } Resource;
 
-extern Resource *g_SystemDialog;
 extern const ScreenStateFunc SaveMenu_Finish_method;
 
 void SaveMenu_UpdateAutoSave(SaveMenu *menu)
@@ -20,12 +21,12 @@ void SaveMenu_UpdateAutoSave(SaveMenu *menu)
     switch (menu->state.phase) {
     case 0:
         SaveMenu_SetPhase(&menu->state, 1);
-        SaveDialogTask_Request((SaveDialogTask *)g_SystemDialog->task, 3);
+        SaveDialogTask_Request((SaveDialogTask *)((Resource *)g_SystemDialog)->task, 3);
         break;
     case 1:
-        if (!SystemDialog_IsBusy((SystemDialog *)g_SystemDialog)) {
-            if (!SaveDialog_GetResult((SaveDialog *)(g_SystemDialog->task + 0x48), 0))
-                Flag_Set(0x7B, 1);
+        if (!SystemDialog_IsBusy((SystemDialog *)((Resource *)g_SystemDialog))) {
+            if (!SaveDialog_GetResult((SaveDialog *)(((Resource *)g_SystemDialog)->task + 0x48), 0))
+                Flag_Set(FLAG_AUTO_SAVED, 1);
             SaveMenu_SetPhase(&menu->state, 2);
         }
         break;

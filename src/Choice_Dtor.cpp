@@ -3,7 +3,7 @@
 #include "game/choice_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char Choice_vtable[1];
+#include "game/choice_globals.h"
 extern "C" void Layout_Dtor(void *, int);
 
 void Choice_Dtor(Choice *t, int f)

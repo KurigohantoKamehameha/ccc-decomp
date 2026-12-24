@@ -3,6 +3,7 @@
 #include "game/actor_funcs.h"
 #include "game/battle_funcs.h"
 #include "game/battle_unit_funcs.h"
+#include "game/camera_globals.h"
 
 struct __attribute__((aligned(16))) V {
     float x, y, z;
@@ -19,10 +20,6 @@ struct Cam {
     char _0[0x330];
     V target, eye;
 };
-
-extern "C" {
-extern Cam *g_Camera;
-}
 
 inline void Copy(V &o, const V &r)
 {
@@ -90,12 +87,12 @@ int BattleUnit_GetTurnTargetPos(BattleUnit *unit, int k, void *o)
         break;
     }
     case 5:
-        Copy(c, g_Camera->eye);
+        Copy(c, ((Cam *)g_Camera)->eye);
         *((V *)o) = c;
         r = 1;
         break;
     case 6:
-        Copy(c, g_Camera->target);
+        Copy(c, ((Cam *)g_Camera)->target);
         *((V *)o) = c;
         r = 1;
         break;

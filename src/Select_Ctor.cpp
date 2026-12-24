@@ -2,9 +2,9 @@
 #include "game/select_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/task_funcs.h"
+#include "game/select_globals.h"
 
 extern "C" {
-extern int Select_vtable;
 
 int Select_Ctor(int param_1)
 {

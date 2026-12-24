@@ -2,10 +2,7 @@
 #include "game/dungeon_icon_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/bust_tex_globals.h"
-extern "C" {
-extern Save g_Save;
-}
-
+#include "game/chara_ids.h"
 inline void Put(char *o, int id)
 {
     sprintf(o, D_08A1FC90, DungeonIcon_FindByChara(id, 0));
@@ -70,13 +67,13 @@ void DungeonIcon_BuildFieldPath(char *out, int n, int kind)
         break;
     case 0: {
         int k = g_Save.chosenServantId;
-        if (k == 0x11) {
+        if (k == CHARA_SABER) {
             Put(out, g_Save.chosenServantCostume + 0x2CE);
-        } else if (k == 0x12) {
+        } else if (k == CHARA_ARCHER) {
             Put(out, g_Save.chosenServantCostume + 0x2BD);
-        } else if (k == 0x13) {
+        } else if (k == CHARA_CASTER) {
             Put(out, g_Save.chosenServantCostume + 0x2DA);
-        } else if (k == 0x14) {
+        } else if (k == CHARA_GILGAMESH) {
             Put(out, g_Save.chosenServantCostume + 0x2C4);
         } else {
             Put(out, g_Save.chosenServantCostume + 0x2CE);

@@ -29,7 +29,7 @@ inline void Add(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
     Copy(o, r);
 }
 
-inline void Norm(Vec3WA &o, const Vec3WA &a)
+inline void Normalize(Vec3WA &o, const Vec3WA &a)
 {
     const Vec3WA *q = &a;
     Vec3WA r;
@@ -66,7 +66,7 @@ void GameCamera_UpdateOrbit(GameCamera *camera)
         camera->dollyFrames--;
         Copy(at, camera->eye);
         Sub(diff, camera->eye, camera->target);
-        Norm(dir, diff);
+        Normalize(dir, diff);
         Scale(off, dir, camera->dollyStep);
         Vec3WA *pp = &pos;
         Add(pos, at, off);

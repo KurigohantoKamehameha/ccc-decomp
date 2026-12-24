@@ -7,6 +7,7 @@ typedef struct LoadScreen LoadScreen;
 extern "C" {
 #endif
 extern LoadScreen *g_LoadScreen;
+extern char LoadScreen_vtable[];
 #ifdef __cplusplus
 }
 #endif

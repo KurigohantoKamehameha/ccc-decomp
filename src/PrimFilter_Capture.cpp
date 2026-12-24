@@ -23,7 +23,7 @@ inline char *Back(void)
     return b;
 }
 
-inline void Pos(TexColorVertex *v, float w, float h)
+inline void SetPos(TexColorVertex *v, float w, float h)
 {
     v[0].x = 0.0f;
     v[0].y = 0.0f;
@@ -39,7 +39,7 @@ inline void Pos(TexColorVertex *v, float w, float h)
     v[3].z = 0.0f;
 }
 
-inline void Uv(TexColorVertex *v, float w, float h)
+inline void SetUv(TexColorVertex *v, float w, float h)
 {
     v[0].u = 0.0f;
     v[0].v = 0.0f;
@@ -82,9 +82,9 @@ void PrimFilter_Capture(void)
     char *ed = sceGeEdramGetAddr();
     sceGuTexImage(0, 0x200, 0x200, 0x200, Back() + (int)ed);
     TexColorVertex *v = (TexColorVertex *)sceGuGetMemory(0x60);
-    Pos(v, 256.0f, 128.0f);
+    SetPos(v, 256.0f, 128.0f);
     Col(v, 0xFFFFFFFF);
-    Uv(v, 480.0f, 272.0f);
+    SetUv(v, 480.0f, 272.0f);
     sceGuDrawArray(4, (void *)0x80019F, 4, 0, v);
     sceGuClearColor(0);
     sceGuEnable(4);
@@ -110,7 +110,7 @@ void PrimFilter_Capture(void)
         of[2].y = 0.5f;
         of[3].x = 0.5f;
         of[3].y = 0.5f;
-        Pos(v, 256.0f, 128.0f);
+        SetPos(v, 256.0f, 128.0f);
         for (int j = 0; j < 4; j++) {
             if (blur) {
                 v[j].x += of[i].x;
@@ -120,7 +120,7 @@ void PrimFilter_Capture(void)
                 v[j].color = 0xFFFFFFFF;
             }
         }
-        Uv(v, 256.0f, 128.0f);
+        SetUv(v, 256.0f, 128.0f);
         sceGuDrawArray(4, (void *)0x80019F, 4, 0, v);
     }
     sceGuCopyImage(1, 0, 0, 0x100, 0x80, 0x100, (char *)((unsigned)ed + 0xDC000u), 0, 0, 0x100, g_PrimFilterBuffer);

@@ -6,11 +6,10 @@
 #include "game/pad_funcs.h"
 #include "game/scroll_bar_funcs.h"
 #include "game/se_funcs.h"
+#include "game/pad.h"
+#include "game/se_ids.h"
 
 extern "C" {
-struct Pad {
-    int f[0x20];
-};
 
 struct Pos {
     int row, col;
@@ -33,7 +32,6 @@ struct NameEntryView {
     unsigned char scrollLocked;
 };
 
-extern Pad g_Pad;
 extern const char s_tab_add[1], s_select_base_add[1];
 extern const ScreenStateFunc NameEntry_UpdateMessage_method;
 }
@@ -59,9 +57,9 @@ void NameEntry_UpdateListScroll(NameEntryView *entry)
         return;
     if (entry->tableOpen != 1)
         return;
-    int up = g_Pad.f[9] == 0;
+    int up = ((int *)&g_Pad.f0)[9] == 0;
     int upR = Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 3);
-    int dn = g_Pad.f[13] == 0;
+    int dn = ((int *)&g_Pad.f0)[13] == 0;
     int dnR = Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 5);
     int old = entry->cur.row;
     if (up | upR) {
@@ -76,10 +74,10 @@ void NameEntry_UpdateListScroll(NameEntryView *entry)
             entry->cur.row = dn ? 20 : 0;
     }
     if (old != entry->cur.row)
-        Se_Play(2);
-    int right = g_Pad.f[11] == 0;
+        Se_Play(SE_CURSOR);
+    int right = ((int *)&g_Pad.f0)[11] == 0;
     int rightR = Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 4);
-    int left = g_Pad.f[7] == 0;
+    int left = ((int *)&g_Pad.f0)[7] == 0;
     int leftR = Pad_IsMenuRepeat((PadRepeat *)&g_Pad, 2);
     int col = entry->cur.col;
     int moved = 0;
@@ -157,7 +155,7 @@ void NameEntry_UpdateListScroll(NameEntryView *entry)
     if (col != entry->cur.col)
         moved = 1;
     if (moved == 1)
-        Se_Play(2);
+        Se_Play(SE_CURSOR);
     if (old == 0 && entry->cur.row != 0) {
         int d = entry->lastColumn - entry->cur.col;
         if (d < 0)

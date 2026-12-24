@@ -3,6 +3,7 @@ extern "C" {
 #include "game/menu_input_funcs.h"
 #include "game/pad_funcs.h"
 #include "game/se_funcs.h"
+#include "game/se_ids.h"
 }
 
 static inline unsigned char Released(Pad *pad, int i)
@@ -26,13 +27,13 @@ int MenuInput_SelectUpDown(int *cur, int max, int min, unsigned char wrap)
             *cur = next ? (wrap ? min : max) : max;
         r = 2;
         if (old != *cur)
-            Se_Play(2);
+            Se_Play(SE_CURSOR);
     } else if (prev | prevRepeat) {
         if (--*cur < 0)
             *cur = prev ? (wrap ? max : min) : min;
         r = 1;
         if (old != *cur)
-            Se_Play(2);
+            Se_Play(SE_CURSOR);
     }
     return r;
 }

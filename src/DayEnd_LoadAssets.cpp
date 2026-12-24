@@ -4,13 +4,16 @@
 #include "game/res_table_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/tex_bank_funcs.h"
-#include "game/day_end_globals.h"
 #include "game/sound_globals.h"
 
 extern "C" {
+extern const ScreenStateFunc D_089BBBC0;
+extern const ScreenStateFunc D_089BBBE0;
 extern char D_089BBBF0[1];
 extern char D_089BBC0C[1];
 extern char D_089BBC2C[1];
+
+extern int g_DayEndPos[2];
 
 void DayEnd_LoadAssets(int param_1)
 {

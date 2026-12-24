@@ -1,12 +1,12 @@
 #include "game/msg_dialog_task.h"
 #include "game/pad_funcs.h"
+#include "game/pad.h"
 
 extern "C" {
 typedef struct MsgParam {
     int f0[0xA7];
 } MsgParam;
 
-extern char g_Pad[];
 int MsgDialog_Start(void *, MsgParam);
 
 void MsgDialogTask_Start(MsgDialogTask *obj, MsgParam p)

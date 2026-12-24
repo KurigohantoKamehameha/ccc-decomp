@@ -8,8 +8,8 @@
 #include "game/poem_globals.h"
 #include "game/poem_base_globals.h"
 #include "game/poem_task_globals.h"
+
 extern "C" {
-extern char Poem_vtable[1], PoemTask_vtable[1];
 
 typedef struct Iface {
     void *vt;

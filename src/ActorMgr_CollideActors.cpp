@@ -9,13 +9,13 @@
 #include "game/script_funcs.h"
 #include "game/event_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/actor_flag_groups.h"
 
 struct __attribute__((aligned(16))) Mat {
     Vec3WA x, y, z, w;
 };
 
 extern "C" {
-extern Actor g_ActorMgr[4];
 int Sphere_GetOverlap(Vec3WA *, Vec3WA *, float, float, float *);
 }
 
@@ -40,14 +40,14 @@ inline void Add(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
     Copy(o, r);
 }
 
-inline void Mul(Vec3WA &o, const Vec3WA &a, float k)
+inline void Scale(Vec3WA &o, const Vec3WA &a, float k)
 {
     Vec3WA r;
     Vfpu_Vec3Scale(&r, &a, k);
     Copy(o, r);
 }
 
-inline void Nrm(Vec3WA &o, const Vec3WA &a)
+inline void Normalize(Vec3WA &o, const Vec3WA &a)
 {
     Vec3WA r;
     Vfpu_Vec3Normalize(&r, &a);
@@ -163,13 +163,13 @@ void ActorMgr_CollideActors(void)
                         Vec3WA *pt = &t;
                         Sub(t, pa, pb);
                         dir = t;
-                        Nrm(t, dir);
+                        Normalize(t, dir);
                         dir = t;
                         if (second->flags & (ACTOR_IMMOVABLE | ACTOR_IN_AUTO_BATTLE)) {
                             Actor_GetPos(first, &pa);
                             Vec3WA u;
                             Vec3WA *q = &u;
-                            Mul(u, dir, pen);
+                            Scale(u, dir, pen);
                             pa += u;
                             pa.y = first->pos.y;
                             Actor_SetPosVec(first, &pa);
@@ -178,11 +178,11 @@ void ActorMgr_CollideActors(void)
                             Actor_GetPos(first, &pa);
                             Actor_GetPos(second, &pb);
                             Vec3WA u;
-                            Mul(u, dir, pen * wb / sum);
+                            Scale(u, dir, pen * wb / sum);
                             pa += u;
                             Vec3WA q;
-                            Mul(q, dir, pen * wa / sum);
-                            Mul(u, q, -1.0f);
+                            Scale(q, dir, pen * wa / sum);
+                            Scale(u, q, -1.0f);
                             pb += u;
                             pa.y = first->pos.y;
                             Actor_SetPosVec(first, &pa);
@@ -196,7 +196,7 @@ void ActorMgr_CollideActors(void)
                         Vec3WA *pt = &t;
                         Sub(t, pa, pb);
                         dir = t;
-                        Nrm(t, dir);
+                        Normalize(t, dir);
                         dir = t;
                         Actor_GetPos(first, &pa);
                         pa.y = first->pos.y;

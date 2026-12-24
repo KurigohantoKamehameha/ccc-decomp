@@ -7,6 +7,7 @@ extern "C" {
 #include "game/footstep_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/sound_globals.h"
+#include "game/chara_ids.h"
 
 void Actor_PlayFootstep(Actor *actor, int stepped)
 {
@@ -14,7 +15,7 @@ void Actor_PlayFootstep(Actor *actor, int stepped)
         return;
     if (actor->stateFlags & ACTOR_STATE_SILENT_STEPS)
         return;
-    if (actor->id == 20 && !actor->variant) {
+    if (actor->id == CHARA_GILGAMESH && !actor->variant) {
         int sound = 49;
         if (actor->stateFlags & ACTOR_STATE_SECOND_FOOT_RAISED)
             sound = 50;

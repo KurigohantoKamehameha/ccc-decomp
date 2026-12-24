@@ -10,6 +10,7 @@
 #include "game/selection_parts.h"
 #include "game/layout_globals.h"
 #include "game/text_globals.h"
+#include "game/se_ids.h"
 
 union Color {
     struct {
@@ -246,7 +247,7 @@ extern "C" void InfoMatrix_UpdateDetail(InfoMatrixView *matrix)
                     if (!matrix->tabMoving)
                         mv = MenuInput_SelectLeftRightShoulder(&matrix->tab, 3, 0, 1, 0);
                     if (mv) {
-                        Se_Play(15);
+                        Se_Play(SE_SWITCH_TAB);
                         Sel h = matrix->st.sel;
                         h.b = 0;
                         h.c = 0;

@@ -2,15 +2,15 @@
 #include "game/libc_funcs.h"
 #include "game/save_funcs.h"
 #include "game/checkpoint_globals.h"
+#include "game/save.h"
 
 extern "C" {
-extern unsigned char g_Save;
 
 void Checkpoint_Load(void)
 {
     int *new_var;
     new_var = &g_Checkpoint;
-    memcpy((&g_Save) + 0x5C, &g_Checkpoint, 0x339D8);
+    memcpy((((unsigned char *)&g_Save)) + 0x5C, &g_Checkpoint, 0x339D8);
     Save_ApplyLoaded();
 }
 }

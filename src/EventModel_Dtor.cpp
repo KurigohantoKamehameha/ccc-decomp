@@ -2,7 +2,7 @@
 #include "game/event_model_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char EventModel_vtable[1];
+#include "game/event_model_globals.h"
 
 void EventModel_Dtor(EventModel *eventModel, int f)
 {

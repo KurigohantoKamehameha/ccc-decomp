@@ -6,6 +6,7 @@
 #include "game/pak_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/sound_globals.h"
+#include "game/chara_ids.h"
 
 extern "C" {
 extern const char s_pack_btl_s_1d_hougu[1], s_pack_btl_s_hougu[1];
@@ -29,9 +30,9 @@ void BattleUnit_RequestHougu(BattleUnit *unit)
     if (((int)unit->actor))
         n = Actor_GetVariant(unit->actor);
     if (n < 0) {
-        if (unit->kind == 0x2D)
+        if (unit->kind == CHARA_CASTER_3)
             sprintf(path, s_pack_btl_s_1d_hougu, Chara_GetSlot(0x13), 1);
-        else if (unit->kind == 0x21)
+        else if (unit->kind == CHARA_ARCHER_3)
             sprintf(path, s_pack_btl_s_1d_hougu, Chara_GetSlot(0x12), 1);
         else {
             sprintf(path, s_pack_btl_s_hougu, Slot(unit), n);
@@ -42,13 +43,13 @@ void BattleUnit_RequestHougu(BattleUnit *unit)
     LoadScreen_SetMode(0);
     Pak_Request(path, 0x200, -1, 0, 0);
     unit->active = 0;
-    if (unit->kind == 0x11)
+    if (unit->kind == CHARA_SABER)
         PlayVoice(0x33, 0, 0, 0, 0x7F);
-    else if (unit->kind == 0x12 || unit->kind == 0x21)
+    else if (unit->kind == CHARA_ARCHER || unit->kind == CHARA_ARCHER_3)
         PlayVoice(0x32, 0, 0, 0, 0x7F);
-    else if (unit->kind == 0x13 || unit->kind == 0x2D)
+    else if (unit->kind == CHARA_CASTER || unit->kind == CHARA_CASTER_3)
         PlayVoice(0x34, 0, 0, 0, 0x7F);
-    else if (unit->kind == 0x14)
+    else if (unit->kind == CHARA_GILGAMESH)
         PlayVoice(0x25, 0, 0, 0, 0x7F);
 }
 }

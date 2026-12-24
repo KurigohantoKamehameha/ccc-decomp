@@ -7,6 +7,7 @@
 #include "game/vfpu_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/layout_globals.h"
 
 struct Frame {
     int id;
@@ -30,8 +31,6 @@ struct ImgB {
 };
 
 extern "C" {
-extern Cam *g_LayoutCamera;
-extern Mat44A g_LayoutCameraMatrix;
 int Layout_DrawPartA(MobLayout *, MobPart *, int, int, float, float);
 int Gfx_DrawPoly(float, float, TexColorVertex *, int, int, int, int, int);
 int Gfx_DrawTriangle(float, float, TexColorVertex *, int, int, int, int, int);
@@ -40,8 +39,8 @@ int Gfx_DrawTriangle(float, float, TexColorVertex *, int, int, int, int, int);
 inline Vec2WA ToCam(float x, float y)
 {
     Vec2WA r;
-    r.x = x - g_LayoutCamera->x;
-    r.y = y - g_LayoutCamera->y;
+    r.x = x - ((Cam *)g_LayoutCamera)->x;
+    r.y = y - ((Cam *)g_LayoutCamera)->y;
     return r;
 }
 
@@ -51,7 +50,7 @@ inline Vec2WA ToCam(float x, float y)
         d = ToCam(M.m[3][0], M.m[3][1]);                                                                               \
         M.m[3][0] = d.x;                                                                                               \
         M.m[3][1] = d.y;                                                                                               \
-        if (g_LayoutCamera->scale != 1.0f)                                                                             \
+        if (((Cam *)g_LayoutCamera)->scale != 1.0f)                                                                             \
             Vfpu_Mat4Mul(&M, &g_LayoutCameraMatrix, &M);                                                               \
         E->baseX = M.m[3][0];                                                                                          \
         E->baseY = M.m[3][1];                                                                                          \
@@ -107,7 +106,7 @@ int Layout_DrawPartA(MobLayout *mobLayout, MobPart *mobPart, int color, int no, 
             Vfpu_Mat4Translate(&r, &r, &t);
             Vfpu_Mat4Mul(&pm, &pm, &r);
             memcpy(&q, ((Mat44A *)&par->mtx), sizeof(Mat44A));
-            if (g_LayoutCamera->scale != 1.0f)
+            if (((Cam *)g_LayoutCamera)->scale != 1.0f)
                 Vfpu_Mat4Mul(&q, &g_LayoutCameraMatrix, &q);
             q.m[3][0] = 0.0f;
             q.m[3][1] = 0.0f;

@@ -1,6 +1,7 @@
 #include "game/name_entry.h"
 #include "game/name_entry_funcs.h"
 #include "game/se_funcs.h"
+#include "game/se_ids.h"
 
 extern "C" {
 void NameEntry_WriteFamilyNameChar(NameEntry *entry, const char *character)
@@ -13,7 +14,7 @@ void NameEntry_WriteFamilyNameChar(NameEntry *entry, const char *character)
     else if (next > 4)
         return;
     NameEntryParams values;
-    Se_Play(8);
+    Se_Play(SE_ENTER_CHAR);
     values.index = entry->params.index;
     int aI = 0;
     do {

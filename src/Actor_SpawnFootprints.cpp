@@ -12,7 +12,7 @@
 #include "game/vec3_funcs.h"
 #include "game/vfpu_funcs.h"
 
-inline float Fabs(float v)
+inline float Abs(float v)
 {
     return __builtin_allegrex_abs_s(v);
 }
@@ -61,7 +61,7 @@ void Actor_SpawnFootprints(Actor *actor, int air, unsigned char step)
         float limit, offset;
         offset = pos.y - bone.pos.y + actor->footRestHeight;
         limit = 0.025f;
-        offset = Fabs(offset);
+        offset = Abs(offset);
         if (Flag_Get(0x62))
             limit = 0.0125f;
         else if (Flag_Get(0x7E)) {

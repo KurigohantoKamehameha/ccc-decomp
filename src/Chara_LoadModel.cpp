@@ -25,6 +25,8 @@
 #include "game/heap3_funcs.h"
 #include "game/chara_anim_paks_funcs.h"
 #include "game/chara_globals.h"
+#include "game/actor_flag_groups.h"
+#include "game/character_data.h"
 
 struct Mat {
     Vec4A x, y, z, w;
@@ -37,8 +39,6 @@ struct Eq {
 struct ScriptS;
 
 extern "C" {
-extern Actor g_ActorMgr[4];
-extern char g_CharaNames[1][5];
 extern char *g_ArrayHeaderSize;
 extern const char s_chr_s_0000_ex_dat[1];
 extern const char s_chr_s_0000_dat[1];

@@ -14,6 +14,7 @@
 #include "game/var_funcs.h"
 #include "game/sound_globals.h"
 #include "game/treasure_globals.h"
+#include "game/story_vars.h"
 
 struct TreasureEntry {
     short silent;
@@ -61,7 +62,7 @@ int Treasure_Open(int unused, int a1)
     FieldObj *fo = obj->fieldObj;
     if (FieldObj_IsRareTreasure((int)fo)) {
         Flag_SetRareTreasure(e->flagId);
-        Var_AddClamp(0x4F, 1, 0, 9999999);
+        Var_AddClamp(VAR_RARE_TREASURES, 1, 0, 9999999);
     } else {
         Flag_SetTreasure(e->flagId);
     }
@@ -96,6 +97,6 @@ int Treasure_Open(int unused, int a1)
         act->treasureCount++;
     }
     PlaySe(0x40);
-    Var_AddClamp(0x2C, 1, 0, 9999999);
+    Var_AddClamp(VAR_TREASURES_OPENED, 1, 0, 9999999);
     return res;
 }

@@ -4,6 +4,7 @@
 #include "game/field_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/var_funcs.h"
+#include "game/story_vars.h"
 
 extern "C" {
 extern char D_08A1FFF8[1], D_08A2001C[1], D_08A20040[1], D_08A20064[1], D_08A20088[1], D_08A200AC[1];
@@ -29,7 +30,7 @@ void Field_MakeSubMapPakName(FieldMapPack *fieldMapPack, int path, char *out, in
         else
             sprintf(out, D_08A20064, path, v);
     } else if (d.hasVarVariant) {
-        sprintf(out, D_08A20088, path, Var_Get(0xD));
+        sprintf(out, D_08A20088, path, Var_Get(VAR_SAKURA_COSTUME));
     } else {
         sprintf(out, D_08A200AC, path);
     }

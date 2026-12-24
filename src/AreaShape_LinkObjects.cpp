@@ -3,6 +3,7 @@
 #include "game/area_shape.h"
 #include "game/field_obj.h"
 #include "game/area_shape_funcs.h"
+#include "game/field_obj_globals.h"
 
 extern "C" {
 struct ActorList {
@@ -33,7 +34,6 @@ struct FieldList {
 };
 
 extern ActorMgr g_ActorMgr;
-extern FieldList *g_FieldObjLists[4];
 
 void AreaShape_LinkObjects(void)
 {
@@ -49,7 +49,7 @@ void AreaShape_LinkObjects(void)
         }
     }
     for (int j = 0; j < 4; j++) {
-        for (it = g_FieldObjLists[j]->list.Begin(); it != g_FieldObjLists[j]->list.End(); it = it->next) {
+        for (it = ((FieldList * *)g_FieldObjLists)[j]->list.Begin(); it != ((FieldList * *)g_FieldObjLists)[j]->list.End(); it = it->next) {
             FieldObj *o = (FieldObj *)it->data;
             if (o->markerId != -1) {
                 AreaShape *t = (AreaShape *)AreaShape_FindById(o->markerId);

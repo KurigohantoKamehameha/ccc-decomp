@@ -1,21 +1,22 @@
 #include "game/save.h"
 #include "game/sg_funcs.h"
+#include "game/chara_ids.h"
 
 extern "C" {
 int Sg_GetServantImage(Sg *sg)
 {
     int r = -1;
     switch (g_Save.chosenServantId) {
-    case 0x11:
+    case CHARA_SABER:
         r = 0x2580012;
         break;
-    case 0x12:
+    case CHARA_ARCHER:
         r = 0x2580008;
         break;
-    case 0x13:
+    case CHARA_CASTER:
         r = 0x258001A;
         break;
-    case 0x14:
+    case CHARA_GILGAMESH:
         r = 0x258000A;
         break;
     }

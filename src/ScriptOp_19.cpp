@@ -13,6 +13,7 @@
 #include "game/libc_funcs.h"
 #include "game/camera_globals.h"
 #include "game/script_context_globals.h"
+#include "game/actor_flag_groups.h"
 
 struct AI {
     float facingArc, pathRange, facingArc2, pathRange2;
@@ -77,7 +78,6 @@ struct AMgr {
     DListNode list;
 };
 
-extern "C" AMgr g_ActorMgr;
 extern "C" float Camera_GetYaw(void *);
 extern "C" void *BgField_GetCollisionList(void);
 extern "C" int CollisionGroup_SphereCast(void *, Vec3WA *, float, int, int, Vec3WA *, Vec3WA *, int);
@@ -90,7 +90,7 @@ extern "C" int NavGrid_GetDirection(void *, Vec3WA *, Vec3WA *);
 extern "C" void NavGrid_GetCellCenter(void *, Vec3WA *, Vec3WA *);
 extern "C" void NavGrid_DirToVec(Vec3WA *, unsigned char);
 
-inline void SubTo(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
+inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
 {
     Vec3A r;
     Vfpu_Vec3Sub(&r, &a, &b);
@@ -118,7 +118,7 @@ inline void ScaleTo(Vec3WA &o, const Vec3WA &v, float f)
     o.z = r.z;
 }
 
-inline void AddTo(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
+inline void Add(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
 {
     const Vec3WA *pb = &b;
     Vec3A r;
@@ -128,7 +128,7 @@ inline void AddTo(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
     o.z = r.z;
 }
 
-inline Vec4A Xform(Mat4A &m, const Vec3WA &v)
+inline Vec4A Transform(Mat4A &m, const Vec3WA &v)
 {
     Vec4A o;
     Vec4A q;
@@ -240,7 +240,7 @@ inline float Clamp3(const float &v)
     return ClampR(v, 0.0f, 3.0f);
 }
 
-inline float Len(const Vec3WA &v)
+inline float Length(const Vec3WA &v)
 {
     return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
 }
@@ -407,7 +407,7 @@ int *ScriptOp_19(Script *s)
         s->pc = Script_ReadOpOperand(s, s->pc, (int **)&f);
         Actor_GetPos((Actor *)A, &p);
         t = A->mv;
-        SubTo(ad, t, p);
+        Sub(ad, t, p);
         e = ad;
         e.y = 0.0f;
         NormTo(n, e);
@@ -507,7 +507,7 @@ int *ScriptOp_19(Script *s)
                 t1.z = 0.0f;
                 ad = t1;
             } else {
-                SubTo(t2, pl->home, p);
+                Sub(t2, pl->home, p);
                 ad = t2;
                 NormTo(t2, ad);
                 ad = t2;
@@ -530,11 +530,11 @@ int *ScriptOp_19(Script *s)
             ad.x = pl->pos.x;
             ad.y = pl->pos.y + 2.0f;
             ad.z = pl->pos.z;
-            SubTo(t3, p, ad);
+            Sub(t3, p, ad);
             p = t3;
             NormTo(u, p);
             ScaleTo(v, u, 3.0f);
-            AddTo(t3, ad, v);
+            Add(t3, ad, v);
             p = t3;
             pl->tgt = p;
             reach = 0.1f + pl->settings->width;
@@ -586,9 +586,9 @@ int *ScriptOp_19(Script *s)
             bd = 99999.9f;
             best = 0;
             Actor_GetPos((Actor *)pl, &p);
-            DListNode *l = &g_ActorMgr.list;
+            DListNode *l = &((AMgr *)g_ActorMgr)->list;
             Act *self = pl;
-            n = g_ActorMgr.list.next;
+            n = ((AMgr *)g_ActorMgr)->list.next;
             dst = &self->tgt;
             for (; n != l; n = n->next) {
                 void *o = n->data;
@@ -602,9 +602,9 @@ int *ScriptOp_19(Script *s)
                 if (-1 == k || k < 4) {
                     Vec3WA u;
                     Vec3WA *pu = &u;
-                    SubTo(u, p, q);
+                    Sub(u, p, q);
                     t = u;
-                    d = Len(t);
+                    d = Length(t);
                 } else
                     d = (float)(k << 2);
                 if (d > bd)
@@ -685,9 +685,9 @@ int *ScriptOp_19(Script *s)
                         Vec3WA u;
                         Vec3WA *pu;
                         pu = &u;
-                        SubTo(u, *q, *op);
+                        Sub(u, *q, *op);
                         t = u;
-                        dist = Len(t);
+                        dist = Length(t);
                     } else {
                         dist = (float)(cells << 2);
                     }
@@ -728,9 +728,9 @@ int *ScriptOp_19(Script *s)
                         Vec3WA *pk_u;
                         Vec3WA *pu;
                         pu = &u;
-                        SubTo(u, *q, *op);
+                        Sub(u, *q, *op);
                         t = u;
-                        dist = Len(t);
+                        dist = Length(t);
                     } else {
                         dist = (float)(cells << 2);
                     }
@@ -771,7 +771,7 @@ int *ScriptOp_19(Script *s)
             w = 0;
             Act *o;
             o = (Act *)Actor_FindByKind(0);
-            SubTo(t, pl->pos, o->pos);
+            Sub(t, pl->pos, o->pos);
             p = t;
             NormTo(t, p);
             p = t;
@@ -787,11 +787,11 @@ int *ScriptOp_19(Script *s)
             b.x = pl->pos.x;
             b.y = 2.0f + pl->pos.y;
             b.z = pl->pos.z;
-            SubTo(t3, p, b);
+            Sub(t3, p, b);
             p = t3;
             NormTo(u, p);
             ScaleTo(v, u, 3.0f);
-            AddTo(t3, b, v);
+            Add(t3, b, v);
             p = t3;
             pl->tgt = p;
             reach = 0.1f + pl->settings->width;
@@ -862,7 +862,7 @@ int *ScriptOp_19(Script *s)
                 NavGrid_DirToVec(&dir, aak);
                 t = dir;
                 ScaleP(t, t, 4.0f);
-                AddTo(dir, t, c);
+                Add(dir, t, c);
                 A->mv = dir;
             }
         } else {
@@ -891,9 +891,9 @@ int *ScriptOp_19(Script *s)
         Vec3WA p;
         Vec3WA ad;
         Actor_GetPos((Actor *)A, &p);
-        SubTo(t, A->home, p);
+        Sub(t, A->home, p);
         ad = t;
-        s->res2 = (Len(ad) > A->range) ? (s->res = 0) : (s->res = 1);
+        s->res2 = (Length(ad) > A->range) ? (s->res = 0) : (s->res = 1);
         s->pc += 1;
         break;
     }
@@ -937,9 +937,9 @@ int *ScriptOp_19(Script *s)
         Vec3WA p;
         Vec3WA ad;
         Actor_GetPos((Actor *)A, &p);
-        SubTo(t, A->home, p);
+        Sub(t, A->home, p);
         ad = t;
-        s->res2 = (Len(ad) > A->arriveDistance) ? (s->res = 0) : (s->res = 1);
+        s->res2 = (Length(ad) > A->arriveDistance) ? (s->res = 0) : (s->res = 1);
         s->pc += 1;
         break;
     }
@@ -1020,8 +1020,8 @@ int *ScriptOp_19(Script *s)
     }
     case 30: {
         Vec3WA t;
-        SubTo(t, A->home, A->tgt);
-        s->res2 = (Len(t) < A->arriveDistance) ? (s->res = 1) : (s->res = 0);
+        Sub(t, A->home, A->tgt);
+        s->res2 = (Length(t) < A->arriveDistance) ? (s->res = 1) : (s->res = 0);
         s->pc += 1;
         break;
     }
@@ -1093,7 +1093,7 @@ int *ScriptOp_19(Script *s)
         float bd = 99999.9f;
         Actor_GetPos((Actor *)pl, &p);
         s->res2 = s->res = 0;
-        for (n = g_ActorMgr.list.next; n != &g_ActorMgr.list; n = n->next) {
+        for (n = ((AMgr *)g_ActorMgr)->list.next; n != &((AMgr *)g_ActorMgr)->list; n = n->next) {
             void *o = n->data;
             float d;
             if (strcmp((char *)o + 0x990, (char *)s->pc + 4) != 0 || !Actor_IsTargetable((Actor *)o, 0))
@@ -1103,9 +1103,9 @@ int *ScriptOp_19(Script *s)
             if (k == -1 || k < 4) {
                 Vec3WA u;
                 Vec3WA *pu = &u;
-                SubTo(u, p, q);
+                Sub(u, p, q);
                 t = u;
-                d = Len(t);
+                d = Length(t);
             } else
                 d = (float)(k << 2);
             if (d > bd)

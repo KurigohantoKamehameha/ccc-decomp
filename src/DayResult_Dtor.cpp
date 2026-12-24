@@ -4,7 +4,7 @@
 #include "game/mem_funcs.h"
 #include "game/surface_funcs.h"
 #include "game/task_funcs.h"
-extern "C" char DayResult_vtable[1];
+#include "game/day_result_globals.h"
 
 void DayResult_Dtor(DayResult *dayResult, int f)
 {

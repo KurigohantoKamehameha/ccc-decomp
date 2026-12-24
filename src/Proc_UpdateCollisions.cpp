@@ -16,13 +16,13 @@
 #include "game/shadow_funcs.h"
 #include "game/camera_globals.h"
 #include "game/frame_globals.h"
+#include "game/actor_flag_groups.h"
 
 struct Eff {
     int flags;
 };
 
 extern "C" {
-extern Actor g_ActorMgr[4];
 extern const double D_089AF150;
 }
 

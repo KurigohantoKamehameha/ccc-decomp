@@ -9,34 +9,12 @@
 #include "game/field_funcs.h"
 #include "game/model_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/vec_ops.h"
 
 struct Cell {
     int n;
     int idx[6];
 };
-
-extern "C" {
-extern GameState g_GameState;
-}
-
-inline void Copy(Vec3WA &o, const Vec3A &r)
-{
-    o.x = r.x;
-    o.y = r.y;
-    o.z = r.z;
-}
-
-inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
-{
-    Vec3A r;
-    Vfpu_Vec3Sub(&r, &a, &b);
-    Copy(o, r);
-}
-
-inline float Len(const Vec3WA &v)
-{
-    return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
-}
 
 struct Ref {
     Vec3WA pos;
@@ -178,7 +156,7 @@ void BgField_CollectParts(BgField *bgField, Vec3WA *pos, float size)
                                 Sub(t, f->pos, *pos);
                                 d = t;
                                 d.y = zero;
-                                float len = Vfpu_Fabsf(Len(d));
+                                float len = Vfpu_Fabsf(Length(d));
                                 if (!(len < dist)) {
                                     len -= dist;
                                     if (!ents[k].instant) {

@@ -5,6 +5,7 @@
 #include "game/se_funcs.h"
 #include "game/menu_input_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/se_ids.h"
 
 struct PopupDialogView : PopupDialog {
     int Se() const { return choice == 0 ? (yesSound >= 0 ? yesSound : 3) : (noSound >= 0 ? noSound : 3); }
@@ -87,7 +88,7 @@ void PopupDialog_Update(SvtSelect *svtSelect)
                     if (view->mode == 3 || view->mode == 4 || view->mode == 5 || view->mode == 6)
                         Se_Play(view->Se());
                     else
-                        Se_Play(3);
+                        Se_Play(SE_CONFIRM);
                     view->motionStarted = false;
                     view->state = 3;
                 }

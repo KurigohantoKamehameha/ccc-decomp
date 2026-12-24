@@ -8,6 +8,7 @@
 #include "game/se_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/item_menu_funcs.h"
+#include "game/se_ids.h"
 
 struct Bar {
     char p[0x80];
@@ -41,7 +42,7 @@ void ItemMenu_UpdateMain(ItemMenu *menu)
     if (MenuInput_IsCrossPressed(true))
         ItemMenu_SetState(&menu->state, ItemMenu_UpdateClose_method, false);
     else if (MenuInput_IsLeftRightShoulderPressed(0)) {
-        Se_Play(15);
+        Se_Play(SE_SWITCH_TAB);
         menu->tab = menu->tab == 0;
         Layout_SetPartNamed(&menu->layout, g_ItemMenuItemTab00Part, menu->tab == 0 ? 0x1350008 : 0x1350009);
         Layout_SetPartNamed(&menu->layout, g_ItemMenuItemTtl02Part, menu->tab == 0 ? 0x135000C : 0x135000D);

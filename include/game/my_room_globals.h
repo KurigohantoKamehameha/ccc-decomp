@@ -1,6 +1,7 @@
 #ifndef GAME_MY_ROOM_GLOBALS_H
 #define GAME_MY_ROOM_GLOBALS_H
 
+#include "game/asset_buffer.h"
 #include "game/my_room_param.h"
 #include "game/screen_state.h"
 
@@ -10,7 +11,7 @@ typedef struct MyRoom MyRoom;
 extern "C" {
 #endif
 extern MyRoom *g_MyRoom;
-extern char g_MyRoomPos;
+extern AssetBuffer g_MyRoomPos;
 extern ScreenStateFunc D_089BCD98;
 extern ScreenStateFunc D_089BCDB8;
 extern MyRoomPartNames D_089BCF78[6];

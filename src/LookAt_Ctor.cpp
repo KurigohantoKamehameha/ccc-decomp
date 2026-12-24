@@ -3,8 +3,8 @@
 #include "game/look_turn_funcs.h"
 #include "game/motion_keys_funcs.h"
 #include "game/vfpu_funcs.h"
+#include "game/look_at_globals.h"
 
-extern "C" char LookAt_vtable[1];
 extern "C" void *func_0881037C(void *);
 
 static inline void ClearXYZ(Vec4 *v)

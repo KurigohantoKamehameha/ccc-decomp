@@ -17,6 +17,7 @@
 #include "game/status_menu_globals.h"
 #include "game/surface_globals.h"
 #include "game/text_globals.h"
+#include "game/story_flags.h"
 extern "C" {
 union Color {
     int word;
@@ -271,7 +272,7 @@ extern "C" void StatusMenu_DrawProfile(StatusMenu *statusMenu)
         sel = best;
     } else {
         int k = ServantSkill_Count(0, 1);
-        if (Flag_Get(0x1F) || Flag_Get(0x20) || Flag_Get(0x21) || Flag_Get(0x22))
+        if (Flag_Get(FLAG_SABER_SKILLS_OPEN) || Flag_Get(FLAG_ARCHER_SKILLS_OPEN) || Flag_Get(FLAG_CASTER_SKILLS_OPEN) || Flag_Get(FLAG_GILGAMESH_SKILLS_OPEN))
             k--;
         if (n < k) {
             int id = ServantSkill_GetNth(n, 0);

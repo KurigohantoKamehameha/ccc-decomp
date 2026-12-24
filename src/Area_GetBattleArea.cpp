@@ -1,5 +1,6 @@
 #include "game/area_funcs.h"
 #include "game/var_funcs.h"
+#include "game/story_vars.h"
 
 extern "C" {
 int Area_GetBattleArea(int p0)
@@ -125,13 +126,13 @@ int Area_GetBattleArea(int p0)
         res = 0x8C;
         break;
     case 0x45:
-        if (Var_Get(0x15) == 0x11) {
+        if (Var_Get(VAR_SERVANT_ID) == 0x11) {
             res = 0x9E;
-        } else if (Var_Get(0x15) == 0x12) {
+        } else if (Var_Get(VAR_SERVANT_ID) == 0x12) {
             res = 0x9F;
-        } else if (Var_Get(0x15) == 0x13) {
+        } else if (Var_Get(VAR_SERVANT_ID) == 0x13) {
             res = 0xA0;
-        } else if (Var_Get(0x15) == 0x14) {
+        } else if (Var_Get(VAR_SERVANT_ID) == 0x14) {
             res = 0xA1;
         }
         break;

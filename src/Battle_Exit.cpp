@@ -2,13 +2,12 @@
 #include "game/battle_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/task_funcs.h"
+#include "game/battle_globals.h"
 
 struct T {
     char p0[0x44];
     void *vt;
 };
-
-extern "C" char Battle_vtable[1];
 
 void Battle_Exit(void *battle, int f)
 {

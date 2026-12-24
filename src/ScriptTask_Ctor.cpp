@@ -7,6 +7,7 @@
 #include "game/list_link_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/task_funcs.h"
+#include "game/script_task_globals.h"
 
 extern "C" {
 typedef struct Scr {
@@ -21,7 +22,6 @@ typedef struct Task {
     char d[0x1E0];
 } Task;
 
-extern char ScriptTask_vtable[];
 extern void *__vec_new(void *, int, int, void *);
 
 ScriptTask *ScriptTask_Ctor(ScriptTask *scriptTask, int count, int nscr, int ntask)

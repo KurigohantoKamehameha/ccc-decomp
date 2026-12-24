@@ -8,9 +8,9 @@
 #include "game/model_funcs.h"
 #include "game/palette_anim_funcs.h"
 #include "game/script_funcs.h"
+#include "game/actor_globals.h"
 
 extern "C" {
-extern int Actor_vtable;
 
 void __vec_delete(void *, int, int, void (*)(PaletteAnim *), int, int);
 

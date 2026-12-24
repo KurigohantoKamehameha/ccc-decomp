@@ -1,4 +1,5 @@
 #include "game/battle_hud_funcs.h"
+#include "game/battle_hud_globals.h"
 
 extern "C" {
 struct Counter;
@@ -13,8 +14,6 @@ struct Labels {
     Pairs pairs;
 };
 
-extern Labels g_ResultPartNames;
-
 static inline void Clamp(int &value, const int &low, const int &high)
 {
     if (value < low)
@@ -28,10 +27,10 @@ void BattleHud_SetResultLevels(BattleHud *counter, int first, int second)
     Clamp(first, 0, 99);
     Clamp(second, 0, 99);
     Pairs labels;
-    labels.secondTens = g_ResultPartNames.pairs.secondTens;
-    labels.secondOnes = g_ResultPartNames.pairs.secondOnes;
-    labels.firstTens = g_ResultPartNames.pairs.firstTens;
-    labels.firstOnes = g_ResultPartNames.pairs.firstOnes;
+    labels.secondTens = ((Labels *)g_ResultPartNames)->pairs.secondTens;
+    labels.secondOnes = ((Labels *)g_ResultPartNames)->pairs.secondOnes;
+    labels.firstTens = ((Labels *)g_ResultPartNames)->pairs.firstTens;
+    labels.firstOnes = ((Labels *)g_ResultPartNames)->pairs.firstOnes;
     BattleHud_SetTwoDigits((BattleHud *)((Counter *)counter), first, labels.firstTens, labels.firstOnes);
     BattleHud_SetTwoDigits((BattleHud *)((Counter *)counter), second, labels.secondTens, labels.secondOnes);
 }

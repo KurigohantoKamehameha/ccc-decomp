@@ -4,6 +4,7 @@
 #include "game/model_funcs.h"
 #include "game/motion_pak_funcs.h"
 #include "game/uv_anim_data_funcs.h"
+#include "game/chara_ids.h"
 
 extern "C" {
 typedef struct Record
@@ -36,7 +37,7 @@ void BattleUnit_RelocateModels(BattleUnit *unit)
         CamBank_Relocate((CamBank *)unit->camBank);
     if (unit->prop) {
         Model_Relocate((Model *)(*(void **)((Record *)unit->prop)->model));
-        if (unit->kind == 0x28)
+        if (unit->kind == CHARA_KIARA)
             UvAnimData_Relocate((UvAnimData *)((char *)((Record *)unit->prop)->model + 0x24));
         Record *r = (Record *)unit->prop;
         if (*(unsigned int *)((char *)r + 4))

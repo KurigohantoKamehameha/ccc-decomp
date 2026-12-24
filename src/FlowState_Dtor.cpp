@@ -1,11 +1,10 @@
 #include "game/flow_state_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/flow_state_globals.h"
 
 struct T {
     void *vt;
 };
-
-extern "C" char FlowState_vtable[1];
 
 void FlowState_Dtor(void *tArg, int f)
 {

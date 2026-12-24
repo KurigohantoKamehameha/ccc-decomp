@@ -3,7 +3,7 @@
 
 typedef struct AssetBuffer {
     void *data;
-    int size;
+    unsigned int size;
 } AssetBuffer;
 
 #endif

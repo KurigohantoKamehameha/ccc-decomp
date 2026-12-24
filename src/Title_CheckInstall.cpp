@@ -15,6 +15,7 @@ extern "C" {
 #include "game/sound_globals.h"
 #include "game/system_dialog.h"
 #include "game/system_dialog_globals.h"
+#include "game/se_ids.h"
 
 struct Buf {
     int a[4];
@@ -44,7 +45,7 @@ void Title_CheckInstall(Title *title)
         if (Hit(10)) {
             Mob_Play(self->mob, -1, 13, 0);
             self->installState = 50;
-            Se_Play(5);
+            Se_Play(SE_CANCEL);
         } else if (Hit(9)) {
             Buf b;
             InstallEntry_Ctor(&b, s_GAME_DNS, 1);
@@ -55,11 +56,11 @@ void Title_CheckInstall(Title *title)
                 InstallTask_Start((InstallTask *)p);
             self->installState = 11;
             Sound_StopVoiceById((int)g_Sound, 0, 30);
-            Se_Play(3);
+            Se_Play(SE_CONFIRM);
             InstallEntry_Dtor(&b, 2);
         } else if (Hit(11)) {
             SaveDialogTask_Request((SaveDialogTask *)g_SystemDialog->saveDialog, 2);
-            Se_Play(3);
+            Se_Play(SE_CONFIRM);
             self->installState = 80;
         }
         break;
@@ -74,7 +75,7 @@ void Title_CheckInstall(Title *title)
             } else {
                 self->installState = 40;
                 if (r == 1)
-                    Se_Play(5);
+                    Se_Play(SE_CANCEL);
             }
             if (30 == self->installState || self->installState == 40)
                 InstallTask_Destroy();

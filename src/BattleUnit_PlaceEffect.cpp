@@ -7,6 +7,7 @@
 #include "game/sound_funcs.h"
 #include "game/vfpu_funcs.h"
 #include "game/sound_globals.h"
+#include "game/chara_ids.h"
 
 struct __attribute__((aligned(16))) Mat {
     Vec4A a, b, c, d;
@@ -40,7 +41,7 @@ inline int Se(int id)
     return Sound_PlaySeIndex((Sound *)g_Sound, id, a, 0, 0x7F, 0x40);
 }
 
-inline void Pos(Out *o, const Vec3 &p)
+inline void SetPos(Out *o, const Vec3 &p)
 {
     if (o)
         o->position = p;
@@ -101,7 +102,7 @@ int BattleUnit_PlaceEffect(BattleUnit *unit, BattleObject *battleObject, int st,
             z.y = 0.0f;
             z.z = 0.0f;
             rot = z;
-        } else if (unit->kind == 0x11 && unit->frame == 0) {
+        } else if (unit->kind == CHARA_SABER && unit->frame == 0) {
             if (unit->state == 0x1F) {
                 Pos3W z;
                 Pos3W *pz = &z;
@@ -128,7 +129,7 @@ int BattleUnit_PlaceEffect(BattleUnit *unit, BattleObject *battleObject, int st,
             }
         }
         Vec3 a = *(Vec3 *)pp;
-        Pos((Out *)battleObject, a);
+        SetPos((Out *)battleObject, a);
         Vec3 b = *(Vec3 *)pr;
         Ang((Out *)battleObject, b);
     }

@@ -23,7 +23,6 @@ typedef struct Own {
     Grid *grid;
 } Own;
 
-extern GameState g_GameState;
 #define CELL(p)                                                                                                        \
     x = (int)((p->x - ox) * 0.25f);                                                                                    \
     z = (int)((p->z - oz) * 0.25f);                                                                                    \
