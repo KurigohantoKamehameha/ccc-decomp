@@ -6708,3 +6708,15 @@ src/libc/func_08987B04.c	08987B04	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mab
 src/libs/func_0899BF44.c	0899BF44	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers -fno-strict-aliasing
 src/cri/func_08981658.c	08981658	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -funroll-loops -fno-strict-aliasing
 src/cri/func_0898264C.c	0898264C	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -funroll-loops -fno-strict-aliasing
+src/libc/vsnprintf.c	0898C5E8	SNC 1.2.7503.0	-O3
+src/libc/memset.c	0898D2BC	SNC 1.2.7503.0	-O2
+src/libc/memchr.c	089932E4	SNC 1.2.7503.0	-O2
+src/libgcc/__unpack_f.c	089953AC	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
+src/gu/func_08996750.c	08996750	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
+src/gu/func_0899829C.c	0899829C	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -frename-registers
+src/libc/__record_needed_destruction.c	08987F38	SNC 1.2.7503.0	-O2 -g
+src/libc/__abort_execution.c	08988094	SNC 1.2.7503.0	-O2 -g
+src/libc/__0FKfree_arrayPvUiPFPvi_vPFPv_viTC.c	08988290	SNC 1.2.7503.0	-O2 -g
+src/libc/func_089933D8.c	089933D8	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
+src/libgcc/__unpack_d.c	08995748	Sony psp-gcc 1.3.1 (GCC 3.3.3)	-O2 -G0
+src/gu/__pack_f.c	089959C8	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
