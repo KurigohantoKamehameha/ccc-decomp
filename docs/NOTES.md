@@ -1359,3 +1359,18 @@ patch there first (`git checkout gcc-3.3.3 -- gcc`, then `git apply` the new one
 ## func_089933E4 (2026-12-24)
 - `return p ? -1 : 0` plus two `nop`s before the return that no C gives; tools/guard.py allows inline asm in this file for those two
   words only. `-fno-if-conversion` keeps the branch that GCC would turn into `movz`.
+
+## func_0899A948 (ADPCM decoder), and what is left in _sceSsSndp_calcAddPitch (2026-12-24)
+
+- func_0899A948 matches with `-frename-registers -mmadd`. The GCC build in tools/gcc33 now has `-mmadd`: one `madd` and one `msub`
+  pattern that only accumulate in LO. **Rebuild cc1 after pulling** (undo the old patch first). Nothing else changed: all other
+  gcc33 matches were verified again with the new build.
+- psp-as writes `madd` with another CPU's encoding, so tools/lmrun.py encodes `madd` and `msub` itself, as it already does for `lwl`.
+- Clamping in place (`x >>= 6; x = MAX(x, ..); x = MIN(x, ..);`) lets `x` keep one register. Nested calls make block-local
+  temporaries that take the first register before `x` is allocated, and here that cost a saved register.
+- One variable used for two values (`flag` holds the header byte first) is allocated globally instead of locally. That was the last
+  difference in the table address.
+- _sceSsSndp_calcAddPitch (0x0899AA24) has the right length and order, only registers differ. In the first half the chain that
+  ends in the pitch sum gets priority 2250 and the 0x51EB851F chain 2045, so the sum takes s0. Forcing the opposite order in the
+  allocator removes about half of the differences. The rest suggests the last argument of the second call is sign-extended later in
+  the first scheduling pass than in our source. Types, inline helpers and compiler flags do not change it.

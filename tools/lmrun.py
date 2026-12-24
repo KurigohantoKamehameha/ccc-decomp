@@ -38,6 +38,9 @@ def fix_lwlr(s):
         return '\t.word\t0x%08X' % ((ops[m.group(1)] << 26) | (reg(m.group(4)) << 21) | (reg(m.group(2)) << 16) | (off & 0xffff))
     t = open(s).read()
     t2 = re.sub(r'^\s*(lwl|lwr|swl|swr)\s+(\$\w+)\s*,\s*(-?\w+)\s*\((\$\w+)\)', enc, t, flags=re.M)
+    # psp-as writes madd/msub with another CPU's encoding
+    t2 = re.sub(r'^[ \t]*(madd|msub)[ \t]+(\$\w+)[ \t]*,[ \t]*(\$\w+)[ \t]*$',
+                lambda m: '\t.word\t0x%08X' % ((reg(m.group(2)) << 21) | (reg(m.group(3)) << 16) | {'madd': 0x1C, 'msub': 0x2E}[m.group(1)]), t2, flags=re.M)
     if t2 != t:
         open(s, 'w').write(t2)
 

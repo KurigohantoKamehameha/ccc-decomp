@@ -6659,6 +6659,7 @@ src/libgcc/func_089951E8.c	089951E8	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/libgcc/func_089952BC.c	089952BC	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/libgcc/func_08995300.c	08995300	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/libgcc/func_08995864.c	08995864	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
+src/libs/func_0899A948.c	0899A948	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -frename-registers -mmadd
 src/libs/_sceSsSdphd_getToneParam.c	0899C20C	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
 src/libs/_sceSsSmf_atick.c	0899C538	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -frename-registers -mno-check-zero-division
 src/libs/_sceSsVoice_allocVoice.c	0899D570	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers

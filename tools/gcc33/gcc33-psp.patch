@@ -258,10 +258,39 @@ index 44024f2..c8791bf 100644
 +  return (m & (m + 1)) == 0;
 +}
 diff --git a/gcc/config/mips/mips.h b/gcc/config/mips/mips.h
-index 0de8bbf..5b0cb0f 100644
+index 0de8bbf..4235180 100644
 --- a/gcc/config/mips/mips.h
 +++ b/gcc/config/mips/mips.h
-@@ -811,7 +811,10 @@ extern void		sbss_section PARAMS ((void));
+@@ -241,6 +241,8 @@ extern void		sbss_section PARAMS ((void));
+ 					   instructions.  */
+ 
+ 					/* Debug switches, not documented */
++#define MASK_PSP_MADD	   0x04000000	/* Generate madd/msub.  */
++
+ #define MASK_DEBUG	0		/* unused */
+ #define MASK_DEBUG_A	0		/* don't allow <label>($reg) addrs */
+ #define MASK_DEBUG_B	0		/* GO_IF_LEGITIMATE_ADDRESS debug */
+@@ -522,6 +524,8 @@ extern void		sbss_section PARAMS ((void));
+    where VALUE is the bits to set or minus the bits to clear.
+    An empty string NAME is used to identify the default VALUE.  */
+ 
++#define TARGET_PSP_MADD		(target_flags & MASK_PSP_MADD)
++
+ #define TARGET_SWITCHES							\
+ {									\
+   {"no-crt0",          0,                                               \
+@@ -616,6 +620,10 @@ extern void		sbss_section PARAMS ((void));
+      N_("Work around early 4300 hardware bug")},			\
+   {"no-fix4300",         -MASK_4300_MUL_FIX,				\
+      N_("Don't work around early 4300 hardware bug")},			\
++  {"madd",		  MASK_PSP_MADD,				\
++     N_("Use integer madd and msub")},					\
++  {"no-madd",		 -MASK_PSP_MADD,				\
++     N_("Do not use integer madd and msub")},				\
+   {"check-zero-division",-MASK_NO_CHECK_ZERO_DIV,			\
+      N_("Trap on integer divide by zero")},				\
+   {"no-check-zero-division", MASK_NO_CHECK_ZERO_DIV,			\
+@@ -811,7 +819,10 @@ extern void		sbss_section PARAMS ((void));
  				 && !TARGET_MIPS16)
  
  /* ISA has just the integer condition move instructions (movn,movz) */
@@ -273,7 +302,7 @@ index 0de8bbf..5b0cb0f 100644
  
  /* ISA has the mips4 FP condition code instructions: FP-compare to CC,
     branch on CC, and move (both FP and non-FP) on CC.  */
-@@ -1504,7 +1507,8 @@ do {							\
+@@ -1504,7 +1515,8 @@ do {							\
  /* The largest size of value that can be held in floating-point
     registers.  */
  #define UNITS_PER_FPVALUE \
@@ -283,7 +312,7 @@ index 0de8bbf..5b0cb0f 100644
  
  /* The number of bytes in a double.  */
  #define UNITS_PER_DOUBLE (TYPE_PRECISION (double_type_node) / BITS_PER_UNIT)
-@@ -2570,8 +2574,9 @@ extern enum reg_class mips_char_to_class[256];
+@@ -2570,8 +2582,9 @@ extern enum reg_class mips_char_to_class[256];
     `current_function_outgoing_args_size'.  */
  #define OUTGOING_REG_PARM_STACK_SPACE
  
@@ -294,7 +323,7 @@ index 0de8bbf..5b0cb0f 100644
     ? 64 : 128)
  
  /* Make sure 4 words are always allocated on the stack.  */
-@@ -2874,7 +2879,7 @@ typedef struct mips_args {
+@@ -2874,7 +2887,7 @@ typedef struct mips_args {
  /* Treat LOC as a byte offset from the stack pointer and round it up
     to the next fully-aligned offset.  */
  #define MIPS_STACK_ALIGN(LOC)						\
@@ -303,7 +332,7 @@ index 0de8bbf..5b0cb0f 100644
     ? ((LOC) + 7) & ~7							\
     : ((LOC) + 15) & ~15)
  
-@@ -3613,7 +3618,7 @@ typedef struct mips_args {
+@@ -3613,7 +3626,7 @@ typedef struct mips_args {
        else if (TUNE_MIPS5000)						\
  	return COSTS_N_INSNS (5);					\
        else								\
@@ -312,7 +341,7 @@ index 0de8bbf..5b0cb0f 100644
      }									\
  									\
    case DIV:								\
-@@ -3759,10 +3764,13 @@ typedef struct mips_args {
+@@ -3759,10 +3772,13 @@ typedef struct mips_args {
     1 is the default; other values are interpreted relative to that.  */
  
  /* ??? Fix this to be right for the R8000.  */
@@ -328,7 +357,7 @@ index 0de8bbf..5b0cb0f 100644
  /* If defined, modifies the length assigned to instruction INSN as a
     function of the context in which it is used.  LENGTH is an lvalue
 diff --git a/gcc/config/mips/mips.md b/gcc/config/mips/mips.md
-index f90722e..a41fe90 100644
+index f90722e..dea9414 100644
 --- a/gcc/config/mips/mips.md
 +++ b/gcc/config/mips/mips.md
 @@ -47,7 +47,9 @@
@@ -697,7 +726,39 @@ index f90722e..a41fe90 100644
  ;; Include scheduling descriptions.
  
  (include "5400.md")
-@@ -2329,7 +2013,7 @@
+@@ -1902,6 +1586,31 @@
+    (set_attr "mode"	"SI")
+    (set_attr "length"	"4,4,8")])
+ 
++;; The PSP's madd and msub only accumulate in LO.
++(define_insn "*psp_mul_acc_si"
++  [(set (match_operand:SI 0 "register_operand" "=l")
++	(plus:SI (mult:SI (match_operand:SI 1 "register_operand" "d")
++			  (match_operand:SI 2 "register_operand" "d"))
++		 (match_operand:SI 3 "register_operand" "0")))
++   (clobber (match_scratch:SI 4 "=h"))
++   (clobber (match_scratch:SI 5 "=a"))]
++  "TARGET_PSP_MADD"
++  "madd\\t%1,%2"
++  [(set_attr "type"	"imadd")
++   (set_attr "mode"	"SI")])
++
++(define_insn "*psp_mul_sub_si"
++  [(set (match_operand:SI 0 "register_operand" "=l")
++	(minus:SI (match_operand:SI 1 "register_operand" "0")
++		  (mult:SI (match_operand:SI 2 "register_operand" "d")
++			   (match_operand:SI 3 "register_operand" "d"))))
++   (clobber (match_scratch:SI 4 "=h"))
++   (clobber (match_scratch:SI 5 "=a"))]
++  "TARGET_PSP_MADD"
++  "msub\\t%2,%3"
++  [(set_attr "type"	"imadd")
++   (set_attr "mode"	"SI")])
++
+ ;; Split the above insn if we failed to get LO allocated.
+ (define_split
+   [(set (match_operand:SI 0 "register_operand" "")
+@@ -2329,7 +2038,7 @@
    else
      return \"multu\\t%1,%2\";
  }"
@@ -706,7 +767,7 @@ index f90722e..a41fe90 100644
     (set_attr "mode"	"SI")])
  
  (define_insn "xmulsi3_highpart_mulhi"
-@@ -3577,6 +3261,27 @@ move\\t%0,%z4\\n\\
+@@ -3577,6 +3286,27 @@ move\\t%0,%z4\\n\\
    "TARGET_64BIT || !TARGET_DEBUG_G_MODE"
    "
  {
@@ -734,7 +795,7 @@ index f90722e..a41fe90 100644
    if (TARGET_MIPS16)
      {
        operands[1] = force_reg (DImode, operands[1]);
-@@ -4374,6 +4079,118 @@ move\\t%0,%z4\\n\\
+@@ -4374,6 +4104,118 @@ move\\t%0,%z4\\n\\
     (set_attr "mode"	"DI")
     (set_attr "length"	"4,8")])
  
@@ -853,7 +914,7 @@ index f90722e..a41fe90 100644
  (define_expand "extendhisi2"
    [(set (match_operand:SI 0 "register_operand" "")
  	(sign_extend:SI (match_operand:HI 1 "nonimmediate_operand" "")))]
-@@ -4385,6 +4202,9 @@ move\\t%0,%z4\\n\\
+@@ -4385,6 +4227,9 @@ move\\t%0,%z4\\n\\
  
    if (GET_CODE (operands[1]) != MEM)
      {
@@ -863,7 +924,7 @@ index f90722e..a41fe90 100644
        rtx op1   = gen_lowpart (SImode, operands[1]);
        rtx temp  = gen_reg_rtx (SImode);
        rtx shift = GEN_INT (16);
-@@ -4436,6 +4256,14 @@ move\\t%0,%z4\\n\\
+@@ -4436,6 +4281,14 @@ move\\t%0,%z4\\n\\
     (set_attr "length"	"4,8")])
  
  
@@ -878,7 +939,7 @@ index f90722e..a41fe90 100644
  (define_expand "extendqisi2"
    [(set (match_operand:SI 0 "register_operand" "")
  	(sign_extend:SI (match_operand:QI 1 "nonimmediate_operand" "")))]
-@@ -4447,6 +4275,9 @@ move\\t%0,%z4\\n\\
+@@ -4447,6 +4300,9 @@ move\\t%0,%z4\\n\\
  
    if (GET_CODE (operands[1]) != MEM)
      {
@@ -888,7 +949,7 @@ index f90722e..a41fe90 100644
        rtx op1   = gen_lowpart (SImode, operands[1]);
        rtx temp  = gen_reg_rtx (SImode);
        rtx shift = GEN_INT (24);
-@@ -4895,13 +4726,26 @@ move\\t%0,%z4\\n\\
+@@ -4895,13 +4751,26 @@ move\\t%0,%z4\\n\\
  
  ;; Only specify the mode operand 1, the rest are assumed to be word_mode.
  (define_expand "extzv"
@@ -917,7 +978,7 @@ index f90722e..a41fe90 100644
    /* If the field does not start on a byte boundary, then fail.  */
    if (INTVAL (operands[3]) % 8 != 0)
      FAIL;
-@@ -4944,13 +4788,28 @@ move\\t%0,%z4\\n\\
+@@ -4944,13 +4813,28 @@ move\\t%0,%z4\\n\\
  
  ;; Only specify the mode operands 0, the rest are assumed to be word_mode.
  (define_expand "insv"
@@ -948,7 +1009,7 @@ index f90722e..a41fe90 100644
    /* If the field does not start on a byte boundary, then fail.  */
    if (INTVAL (operands[2]) % 8 != 0)
      FAIL;
-@@ -10892,6 +10751,9 @@ ld\\t%2,%1-%S1(%2)\;daddu\\t%2,%2,$31\\n\\t%*j\\t%2"
+@@ -10892,6 +10776,9 @@ ld\\t%2,%1-%S1(%2)\;daddu\\t%2,%2,$31\\n\\t%*j\\t%2"
    "ISA_HAS_CONDMOVE || ISA_HAS_INT_CONDMOVE"
    "
  {
@@ -958,7 +1019,7 @@ index f90722e..a41fe90 100644
    gen_conditional_move (operands);
    DONE;
  }")
-@@ -10905,6 +10767,9 @@ ld\\t%2,%1-%S1(%2)\;daddu\\t%2,%2,$31\\n\\t%*j\\t%2"
+@@ -10905,6 +10792,9 @@ ld\\t%2,%1-%S1(%2)\;daddu\\t%2,%2,$31\\n\\t%*j\\t%2"
    "(ISA_HAS_CONDMOVE || ISA_HAS_INT_CONDMOVE) && TARGET_64BIT"
    "
  {
