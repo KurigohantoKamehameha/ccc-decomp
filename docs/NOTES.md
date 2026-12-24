@@ -1228,8 +1228,7 @@ Method: compile the functions that matched only with Sony's own psp-gcc and look
 or if-conversion decision that differs. Their source is known to be right, so every difference is a
 difference between the compilers. **Rebuild cc1 (tools/gcc33/build.sh) after pulling this.**
 
-- The high-part multiply used for division by a constant (`x * 127 / 100`) costs one more cycle before
-  register allocation (6 instead of 5), as if its `mfhi` were a separate instruction already.
+- (Withdrawn on 2026-12-25, see "The high-part multiply" below: it does not cost an extra cycle.)
 - A multiply keeps the multiply unit busy for 5 cycles, not 4.
 - If-conversion moves blocks of up to 3 instructions above a branch (GCC's limit here was 2). Seen in the
   original as argument or struct copy set-up standing before the null check that guards it.
@@ -1431,3 +1430,15 @@ patch there first (`git checkout gcc-3.3.3 -- gcc`, then `git apply` the new one
 - `double t = v;` inside the digit loop keeps SNC from moving the `(int)t` conversion out of the loop, and `eps = eps * 10.0` has to
   stay inside the loop or it is folded into a constant.
 - The position of `int elen = m;` (just before `eps` is set) decides the whole stack frame.
+
+## The high-part multiply in tools/gcc33, and _sceSsSndp_calcAddPitch (2026-12-25)
+
+- **Rebuild cc1 after pulling** (undo the old patch first). The extra cycle that session 45 gave to the `mfhi` of a high-part multiply
+  was wrong and is gone from gcc33-psp.patch. Everything that names our build in symbols/matches.tsv verifies without it (src/cri 201,
+  src/gu 42, src/libs 16, src/libc 5).
+- func_0899CC20 matches with our build too now; before it was 74 off. The other five that need Sony's compiler still do.
+- _sceSsSndp_calcAddPitch matches with `-frename-registers`; before the fix its best draft was 46 off. `pitch = 0` has to stand in both
+  branches, and the scaled bend of the lower half is computed into its own variable before the fine tune is added.
+- func_0899CE68 goes from 47 to 4 off. The loop that is left has to hide its count from the compiler:
+  `for (i = 0; ; ) { ...; if (++i >= 32) break; }`. What differs is the register of one table address (v1, the target has a1), twice.
+- Drafts tuned with the old timing are misleading: start again from the plainest source.
