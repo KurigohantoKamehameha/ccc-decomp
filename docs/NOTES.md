@@ -1322,3 +1322,7 @@ patch there first (`git checkout gcc-3.3.3 -- gcc`, then `git apply` the new one
   (`set_preference` in global.c). In `sceGupDepthRange` that preference went away once the sum was stored
   back into `z` (`z = z + (float)offset`), which fixed the last float registers. When only a few registers
   differ, enumerate which intermediate values share a variable before trying anything else.
+- The rename sequence also gives the order of `case` bodies in the source, even though the final layout is
+  the same for several orders: `func_08995ED0` has case 0, then 2/4, then 1/3. Its error codes go through
+  one result variable that is set before each test (`result = code; if (...) goto out;`), and the extra
+  constant shifts every later register by one.

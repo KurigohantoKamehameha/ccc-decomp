@@ -33,7 +33,7 @@ bytes, not by number of functions.
 | Module | Matched | Functions | Code bytes | % of code |
 |---|--:|--:|--:|--:|
 | CRI middleware | 647 | 648 | 98,092 | 99.30% |
-| libc, libm, libgcc | 170 | 179 | 64,532 | 91.84% |
+| libc, libm, libgcc | 171 | 179 | 64,532 | 92.28% |
 | libsas and other SDK | 110 | 114 | 24,160 | 82.48% |
 | libgu | 122 | 122 | 12,476 | 100.00% |
-| **Total** | **1,049** | **1,063** | **199,260** | **94.89%** |
+| **Total** | **1,050** | **1,063** | **199,260** | **95.03%** |
