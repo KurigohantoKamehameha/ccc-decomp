@@ -1,6 +1,7 @@
 #ifndef GAME_SHOP_H
 #define GAME_SHOP_H
 
+#include "game/byte_flag.h"
 #include "game/layout.h"
 #include "game/state_prop.h"
 #include "game/panel_surface.h"
@@ -25,12 +26,12 @@ typedef struct ShopParams {
     unsigned char f59;
     unsigned char f5A;
     unsigned char f5B;
-    unsigned char f5C;
-#ifdef __cplusplus
-    ShopParams() {}
-    ShopParams(const ShopParams &o) { selling = o.selling; menuRow = o.menuRow; f8 = o.f8; fC = o.fC; scroll = o.scroll; row = o.row; quantity = o.quantity; itemCategory = o.itemCategory; itemId = o.itemId; f24 = o.f24; for (int i = 0; i < 48; i++) list[i] = o.list[i]; f58 = o.f58; f59 = o.f59; f5A = o.f5A; f5B = o.f5B; f5C = o.f5C; }
-#endif
+    ByteFlag f5C;
 } ShopParams;
+
+typedef struct ShopSlot {
+    char pad0[0x18];
+} ShopSlot;
 
 typedef struct Shop {
     char pad0[0x34];
@@ -44,7 +45,7 @@ typedef struct Shop {
     PopupDialog dialog;
     ListCursor cursor;
     ListCursor cursor2;
-    char pad228[0x18];
+    ShopSlot slot;
     Layout layout;
     Layout listLayout;
     Surface equipIcons[3];
@@ -59,13 +60,18 @@ typedef struct Shop {
     ShopParams params;
     FileRef text;
     ScrollBar scrollBar;
-    char padDC0[0x4];
+    const char *cursorPart;
     int shopkeeper;
     char padDC8[0x4];
     int helpTab;
-    char padDD0[0x8];
+    int repeatDelay;
+    unsigned char fDD4;
+    unsigned char fDD5;
+    unsigned char itemListReady;
+    unsigned char equipListReady;
     unsigned char confirmOpen;
-    char padDD9[0x7];
+    unsigned char limitBuzzed;
+    char padDDA[0x6];
 } Shop;
 
 #endif

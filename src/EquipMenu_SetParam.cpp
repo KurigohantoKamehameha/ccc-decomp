@@ -1,13 +1,10 @@
-struct T {
-    int a; int b; int c; int d; int e; int x; unsigned char f; unsigned char g;
-    bool operator==(const T &o) const { return a == o.a && b == o.b && c == o.c && d == o.d && e == o.e && f == o.f && g == o.g; }
-    bool operator!=(const T &o) const { return !(*this == o); }
-};
-struct O { char p[0x14]; T cur; };
-extern "C" void EquipMenu_SetParam(O *o, const T *v)
+#include "game/equip_menu.h"
+#include "game/state_of.h"
+
+extern "C" void EquipMenu_SetParam(StateOf<EquipMenuParams> *state, const EquipMenuParams *v)
 {
-    if (*v != o->cur) {
-        T *c = &o->cur;
-        *c = *v;
+    if (*v != state->params) {
+        EquipMenuParams *params = &state->params;
+        *params = *v;
     }
 }

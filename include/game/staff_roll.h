@@ -1,16 +1,13 @@
 #ifndef GAME_STAFF_ROLL_H
 #define GAME_STAFF_ROLL_H
 
+#include "game/byte_flag.h"
 #include "game/layout.h"
 #include "game/state_prop.h"
 
 typedef struct StaffRollParams {
     unsigned char f0;
-    unsigned char f1;
-#ifdef __cplusplus
-    StaffRollParams() {}
-    StaffRollParams(const StaffRollParams &o) { f0 = o.f0; f1 = o.f1; }
-#endif
+    ByteFlag f1;
 } StaffRollParams;
 
 typedef struct StaffRoll {

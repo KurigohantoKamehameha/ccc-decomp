@@ -1,6 +1,6 @@
 #include "game/layout.h"
+#include "game/state_prop.h"
 
-struct PMF { int off; void *fn; };
 struct Info { int a, b, c, d, e, f, g; bool h, i; Info(const Info &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), f(o.f), g(o.g), h(o.h), i(o.i) {}
     int Index() const { return a * 2 + b; } };
 struct Ent { int flag; int image; int tex; const char *path; unsigned char kind; };
@@ -9,7 +9,7 @@ struct Tex { int id[4]; unsigned char kind[4]; int n, cur; bool f1C; void Next()
 struct Surface { char p[0x2C]; int image, f30, flags; char q[0x18]; };
 struct S { char p[0x50]; char l50[0x60]; Surface sB0; char state[0x10]; int f110; Info info; char q[0x70]; Tex tex; };
 extern "C" {
-extern const PMF Gallery_UpdateSelect_method;
+extern const MethodPtr Gallery_UpdateSelect_method;
 extern int g_SurfaceHidden;
 extern const char s_s_pak[1];
 void Layout_PlayMotion(void *, int, int, int);
@@ -32,7 +32,7 @@ void TexBank_Free(int);
 void *memset(void *, int, unsigned int);
 int sprintf(char *, const char *, ...);
 void Pak_Release(char *);
-void Gallery_SetState(void *, const PMF &, bool);
+void Gallery_SetState(void *, const MethodPtr &, bool);
 }
 extern "C" void Gallery_UpdateView(S *s)
 {

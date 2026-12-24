@@ -1,6 +1,7 @@
 #ifndef GAME_EQUIP_MENU_H
 #define GAME_EQUIP_MENU_H
 
+#include "game/byte_flag.h"
 #include "game/layout.h"
 #include "game/state_prop.h"
 #include "game/panel_surface.h"
@@ -16,10 +17,10 @@ typedef struct EquipMenuParams {
     int slot;
     int f14;
     unsigned char started;
-    unsigned char initialized;
-#ifdef __cplusplus
-    EquipMenuParams() {}
-    EquipMenuParams(const EquipMenuParams &o) { scroll = o.scroll; row = o.row; startScroll = o.startScroll; startRow = o.startRow; slot = o.slot; f14 = o.f14; started = o.started; initialized = o.initialized; }
+    ByteFlag initialized;
+#if defined(__cplusplus) && (defined(__GNUC__) || !defined(__SNC__))
+    bool operator==(const EquipMenuParams &o) const { return scroll == o.scroll && row == o.row && startScroll == o.startScroll && startRow == o.startRow && slot == o.slot && started == o.started && initialized == o.initialized; }
+    bool operator!=(const EquipMenuParams &o) const { return !(*this == o); }
 #endif
 } EquipMenuParams;
 
@@ -46,7 +47,9 @@ typedef struct EquipMenu {
     ScrollBar scrollBar;
     PopupDialog dialog;
     int helpTab;
-    char padAF4[0xC];
+    int savedScroll;
+    int savedRow;
+    int repeatDelay;
     unsigned char finished;
     char padB01[0xF];
 } EquipMenu;

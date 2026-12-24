@@ -230,8 +230,8 @@ def rewrite(text, ptype, tname, header, ctx):
         tail = '' if cast.startswith('!') else r'(?!\s*[.\[])'
         cast = cast.lstrip('!')
         new = re.sub(r'(&?)\b((?:\w+(?:\([^()]*\))?(?:\[[^\]]*\])?(?:->|\.))+)%s\b%s' % (re.escape(f), tail), lambda m: m.group(0) if re.match(r'\w+', m.group(2)).group(0) in others and m.group(2).count('->') + m.group(2).count('.') == 1
-                     else m.group(1) + '(%s)' % (cast % m.group(2)) if not m.group(1) or not cast.startswith('*') or re.match(r'\s*[.\[]', m.string[m.end():])
-                     else '(%s)' % (cast % m.group(2)).lstrip('*'), new)
+                     else m.group(1) + '(%s)' % (cast % (m.group(2) + '\x01')) if not m.group(1) or not cast.startswith('*') or re.match(r'\s*[.\[]', m.string[m.end():])
+                     else '(%s)' % (cast % (m.group(2) + '\x01')).lstrip('*'), new)
     mine = set(re.findall(r'\b%s\s*[*&]\s*(\w+)' % re.escape(ptype), text))
 
     def chained(m):
@@ -242,6 +242,7 @@ def rewrite(text, ptype, tname, header, ctx):
         pat = '|'.join(r'\s*'.join(re.escape(t) for t in re.findall(r'\w+|\W', k)) for k in keys)
         new = re.sub(r'(\w*)(\s*(?:->|\.))\s*(%s)(?!\w)' % pat, lambda m: m.group(0) if m.group(1) in others or chained(m)
                      else m.group(1) + m.group(2) + ren[re.sub(r'\s+', '', m.group(3))], new)
+    new = new.replace('\x01', '')
     if ptype != tname:
         new = re.sub(r'\bstruct\s+%s\s*;[ \t]*\n?' % re.escape(ptype), '', new)
         new = re.sub(r'\b%s\b' % re.escape(ptype), tname, new)

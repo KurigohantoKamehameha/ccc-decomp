@@ -1,6 +1,7 @@
 #ifndef GAME_ITEM_MENU_H
 #define GAME_ITEM_MENU_H
 
+#include "game/byte_flag.h"
 #include "game/layout.h"
 #include "game/state_prop.h"
 #include "game/panel_surface.h"
@@ -27,10 +28,10 @@ typedef struct ItemMenuParams {
     int equipRow;
     int f10;
     int f14;
-    unsigned char started;
-#ifdef __cplusplus
-    ItemMenuParams() {}
-    ItemMenuParams(const ItemMenuParams &o) { itemScroll = o.itemScroll; itemRow = o.itemRow; equipScroll = o.equipScroll; equipRow = o.equipRow; f10 = o.f10; f14 = o.f14; started = o.started; }
+    ByteFlag started;
+#if defined(__cplusplus) && (defined(__GNUC__) || !defined(__SNC__))
+    bool operator==(const ItemMenuParams &o) const { return itemScroll == o.itemScroll && itemRow == o.itemRow && equipScroll == o.equipScroll && equipRow == o.equipRow && started == o.started && f10 == o.f10 && f14 == o.f14; }
+    bool operator!=(const ItemMenuParams &o) const { return !(*this == o); }
 #endif
 } ItemMenuParams;
 

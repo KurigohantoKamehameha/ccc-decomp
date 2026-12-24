@@ -2,14 +2,15 @@
 #define GAME_GAME_OVER_H
 
 #include "game/popup_dialog.h"
+#include "game/mob.h"
 
 typedef struct GameOver {
     char pad0[0x34];
     unsigned char done;
     char pad35[0xF];
     void *vtable;
-    void * mob;
-    void * loadMob;
+    Mob *mob;
+    Mob *loadMob;
     int flags;
     int step;
     int choice;

@@ -1,8 +1,8 @@
 #include "game/battle.h"
 #include "game/layout.h"
 #include "game/battle_hud.h"
+#include "game/vec_copy.h"
 
-struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 union LocalColor { struct { unsigned char r, g, b, a; }; int v; };
 extern "C" int BattleHud_DrawSprite(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
 struct Rect { float x, y, w, h; };
@@ -28,9 +28,9 @@ void BattleHud_DrawHelp(void);
 void BattleHud_DrawSupport(BattleHud *);
 void FadeRect_SetRect(void *, Rect *);
 void FadeRect_Draw(void *);
-extern P2 g_LayoutTextScale;
+extern Pos2 g_LayoutTextScale;
 int Text_Measure(const char *, int, int);
-void Layout_DrawText(void *, P2 *, P2 *, const char *, int, int, int);
+void Layout_DrawText(void *, Pos2 *, Pos2 *, const char *, int, int, int);
 void PopupDialog_Draw(void *);
 }
 extern "C" void BattleHud_Draw(BattleHud *hud)
@@ -87,8 +87,8 @@ extern "C" void BattleHud_Draw(BattleHud *hud)
                 al = ((hud->logFadeFrame - 1) * hud->logFadeFrame / 2) * 255 / 15;
             }
             unsigned int col = (al << 24) | 0xFFFFFF;
-            P2 at(145.0f, 256.0f);
-            P2 dum;
+            Pos2 at(145.0f, 256.0f);
+            Pos2 dum;
             BattleHud_DrawSprite(at.x, at.y, 1.0f, 1.0f, 0.0f, col, 0, 0, 0x1F400A4, 0, 12, true, true);
             BattleHud_HideLogParts(hud);
             Layout_SetFlags(&hud->helpLayout, g_LayoutHidden);
@@ -116,7 +116,7 @@ extern "C" void BattleHud_Draw(BattleHud *hud)
             r.h = 272.0f;
             FadeRect_SetRect(hud->messageFade, &r);
             FadeRect_Draw(hud->messageFade);
-            P2 pos(240.0f, (r.y + r.h) * 0.5f);
+            Pos2 pos(240.0f, (r.y + r.h) * 0.5f);
             const char *text = hud->message;
             int w = Text_Measure(text, (int)g_LayoutTextScale.x, -1);
             pos.x -= (float)(w >> 1);

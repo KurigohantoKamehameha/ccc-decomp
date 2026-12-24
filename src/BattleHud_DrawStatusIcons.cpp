@@ -2,8 +2,8 @@
 #include "game/battle.h"
 #include "game/layout.h"
 #include "game/battle_hud.h"
+#include "game/vec_copy.h"
 union LocalColor { struct { unsigned char r, g, b, a; }; int v; };
-struct __attribute__((aligned(16))) LocalVec3 { float x, y, z; int X() const { return (int)x; } int Y() const { return (int)y; } };
 extern "C" void Flag_Split(unsigned int, int *, int *);
 struct BattleUnitView : BattleUnit {
     bool Has(int m) const { return (ailmentFlags & m) != 0; }
@@ -24,7 +24,7 @@ struct BattleView : Battle {
 extern "C" {
 extern const char s_bst_icon_00[1], s_bst_icon_01[1];
 int Layout_FindPart(void *, const char *);
-void Layout_ReadPartPos3(void *, int, LocalVec3 *);
+void Layout_ReadPartPos3(void *, int, Pos3 *);
 LocalColor Layout_GetPartColorNamed(void *, const char *);
 int BattleHud_DrawSprite(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
 extern const int g_StatusIconEffects[20];
@@ -35,7 +35,7 @@ extern "C" void BattleHud_DrawStatusIcons(BattleHud *hud, int who)
     if (!b)
         return;
     BattleUnitView *u = (BattleUnitView *)b->Get(who);
-    LocalVec3 pos;
+    Pos3 pos;
     LocalColor c;
     pos.x = 0.0f;
     pos.y = 0.0f;

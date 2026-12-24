@@ -1,12 +1,8 @@
 #include "game/actor.h"
 #include "game/save.h"
+#include "game/rng.h"
 
 extern "C" int rand(void);
-struct Random {
-    unsigned int state;
-    Random() : state(rand()) {}
-    unsigned short Next() { state = state * 0x343FDu + 0x269EC3u; return (state >> 16) & 0x7FFF; }
-};
 
 extern "C" {
 Actor *Actor_FindByKind(int); int Actor_CheckAiCondition(Actor *, int, int); int ActorMgr_CountEnemies(void); int FieldObj_CountByFlags(int, int); int Actor_IsTargetable(Actor *, int);
@@ -73,7 +69,7 @@ extern "C" void Actor_RunAiScript(Actor *actor, int *prog, int hold)
             case 8: {
                 int n = p[1];
                 if (!Flag_Get(0x41)) {
-                    int *m = p + 2; Random r; int k = r.Next() % n;
+                    int *m = p + 2; Rng r; int k = r.Next() % n;
                     if (m[k * 4] != -1) { int txt = (m + 3)[k * 4]; int *q = (int *)((int)actor->script.base + txt); DungeonHud_PushLog((m + 0)[k * 4], (int)actor->script.base + (m + 1)[k * 4], *q, (m + 2)[k * 4], 0); }
                 }
                 p += n * 4 + 2;
@@ -82,7 +78,7 @@ extern "C" void Actor_RunAiScript(Actor *actor, int *prog, int hold)
             case 9: {
                 int n = p[1];
                 if (!Flag_Get(0x41) && !p[2]) {
-                    int *m = p + 3; Random r; int k = r.Next() % n;
+                    int *m = p + 3; Rng r; int k = r.Next() % n;
                     if (m[k * 4] != -1) { int txt = (m + 3)[k * 4]; int *q = (int *)((int)actor->script.base + txt); DungeonHud_PushLog((m + 0)[k * 4], (int)actor->script.base + (m + 1)[k * 4], *q, (m + 2)[k * 4], 0); }
                     p[2] = 1;
                 }
@@ -98,7 +94,7 @@ extern "C" void Actor_RunAiScript(Actor *actor, int *prog, int hold)
                 p += 2;
                 break;
             case 12: {
-                int lo = p[1]; Random r;
+                int lo = p[1]; Rng r;
                 actor->aiRandomTimer = lo + r.Next() % (p[2] - p[1]);
                 p += 3;
                 break;
@@ -106,7 +102,7 @@ extern "C" void Actor_RunAiScript(Actor *actor, int *prog, int hold)
             case 13: {
                 int n = p[1];
                 if (!Flag_Get(0x41)) {
-                    int *m = p + 2; Random r; int k = r.Next() % n;
+                    int *m = p + 2; Rng r; int k = r.Next() % n;
                     if (m[k * 8] != -1) {
                         { int txt = (m + 3)[k * 8]; int *q = (int *)((int)actor->script.base + txt); DungeonHud_PushLog((m + 0)[k * 8], (int)actor->script.base + (m + 1)[k * 8], *q, (m + 2)[k * 8], 0); }
                         if ((m + 4)[k * 8] != -1) { int txt = (m + 7)[k * 8]; int *q = (int *)((int)actor->script.base + txt); DungeonHud_PushLog((m + 4)[k * 8], (int)actor->script.base + (m + 5)[k * 8], *q, (m + 6)[k * 8], 0); }
@@ -149,7 +145,7 @@ extern "C" void Actor_RunAiScript(Actor *actor, int *prog, int hold)
                 if (n >= 200) { a = Foe(actor); n -= 200; }
                 run = Actor_CheckAiCondition(a, n, v);
                 if (run && !Flag_Get(0x41) && !once) {
-                    int *m = p + 5; Random r; int k = r.Next() % cnt;
+                    int *m = p + 5; Rng r; int k = r.Next() % cnt;
                     if (m[k * 4] != -1) { int txt = (m + 3)[k * 4]; int *q = (int *)((int)actor->script.base + txt); DungeonHud_PushLog((m + 0)[k * 4], (int)actor->script.base + (m + 1)[k * 4], *q, (m + 2)[k * 4], 0); }
                     p[4] = 1;
                 }

@@ -1,13 +1,10 @@
-struct T {
-    int a; int b; int c; unsigned char d; unsigned char e;
-    bool operator==(const T &o) const { return a == o.a && b == o.b && c == o.c && d == o.d && e == o.e; }
-    bool operator!=(const T &o) const { return !(*this == o); }
-};
-struct O { char p[0x14]; T cur; };
-extern "C" void InfoMatrix_SetParam(O *o, const T *v)
+#include "game/info_matrix.h"
+#include "game/state_of.h"
+
+extern "C" void InfoMatrix_SetParam(StateOf<InfoMatrixParams> *state, const InfoMatrixParams *v)
 {
-    if (*v != o->cur) {
-        T *c = &o->cur;
-        *c = *v;
+    if (*v != state->params) {
+        InfoMatrixParams *params = &state->params;
+        *params = *v;
     }
 }

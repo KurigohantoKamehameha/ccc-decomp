@@ -1,16 +1,17 @@
 #ifndef GAME_SVT_SELECT_H
 #define GAME_SVT_SELECT_H
 
+#include "game/byte_flag.h"
 #include "game/layout.h"
 #include "game/state_prop.h"
 #include "game/popup_dialog.h"
 
 typedef struct SvtSelectParams {
     int cursor;
-    unsigned char finished;
-#ifdef __cplusplus
-    SvtSelectParams() {}
-    SvtSelectParams(const SvtSelectParams &o) { cursor = o.cursor; finished = o.finished; }
+    ByteFlag finished;
+#if defined(__cplusplus) && (defined(__GNUC__) || !defined(__SNC__))
+    bool operator==(const SvtSelectParams &o) const { return cursor == o.cursor && finished == o.finished; }
+    bool operator!=(const SvtSelectParams &o) const { return !(*this == o); }
 #endif
 } SvtSelectParams;
 

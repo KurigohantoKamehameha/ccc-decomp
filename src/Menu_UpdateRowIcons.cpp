@@ -1,7 +1,7 @@
 #include "game/funcs.h"
 #include "game/layout.h"
+#include "game/vec_copy.h"
 typedef union { unsigned int word; unsigned char rgba[4]; } Color;
-struct Point { float x; float y; Point(float px, float py) : x(px), y(py) {} } __attribute__((aligned(16)));
 extern "C" void Layout_SetPartAlpha(Layout *, int, Color);
 struct Panel {
     char pad[0x50];
@@ -16,7 +16,7 @@ struct Panel {
     char gap6[0x14];
     unsigned char active;
 
-    void positionAndTint(Color color, Point &point, float y) {
+    void positionAndTint(Color color, Pos2 &point, float y) {
         int i = 0;
         int count = icons.partCount;
         point.y = y;
@@ -45,11 +45,11 @@ extern "C" void Menu_UpdateRowIcons(Panel *panel)
     MenuIndicator_Update(&panel->icons);
     int *row = &panel->row;
     Color color = Layout_GetPartColorNamed(&panel->layout, s_shar_32x32_00_5);
-    Point pos(0.0f, 0.0f);
+    Pos2 pos(0.0f, 0.0f);
     Layout_GetPartPos(&panel->layout, Layout_FindPart(&panel->layout, (int)(g_MenuCursorPart)), &pos);
     float y = pos.y + *row * 21.0f;
     panel->positionAndTint(color, pos, y);
-    *(Point *)&panel->icons.pos = pos;
+    *(Pos2 *)&panel->icons.pos = pos;
     if (panel->active == 1)
         SaveMenu_Close();
 }

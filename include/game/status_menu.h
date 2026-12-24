@@ -1,6 +1,7 @@
 #ifndef GAME_STATUS_MENU_H
 #define GAME_STATUS_MENU_H
 
+#include "game/byte_flag.h"
 #include "game/layout.h"
 #include "game/state_prop.h"
 #include "game/panel_surface.h"
@@ -35,11 +36,7 @@ typedef struct StatusExtraPanel {
 } StatusExtraPanel;
 
 typedef struct StatusMenuParams {
-    unsigned char started;
-#ifdef __cplusplus
-    StatusMenuParams() {}
-    StatusMenuParams(const StatusMenuParams &o) { started = o.started; }
-#endif
+    ByteFlag started;
 } StatusMenuParams;
 
 typedef struct StatusMenu {

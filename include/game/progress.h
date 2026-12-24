@@ -1,15 +1,12 @@
 #ifndef GAME_PROGRESS_H
 #define GAME_PROGRESS_H
 
+#include "game/byte_flag.h"
 #include "game/layout.h"
 #include "game/state_prop.h"
 
 typedef struct ProgressParams {
-    unsigned char finished;
-#ifdef __cplusplus
-    ProgressParams() {}
-    ProgressParams(const ProgressParams &o) { finished = o.finished; }
-#endif
+    ByteFlag finished;
 } ProgressParams;
 
 typedef struct Progress {

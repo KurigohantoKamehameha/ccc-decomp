@@ -1,7 +1,7 @@
 #include "game/layout.h"
+#include "game/vec_copy.h"
 
 typedef union { unsigned int word; unsigned char rgba[4]; } Color;
-struct Point { float x; float y; Point(float px, float py) : x(px), y(py) {} } __attribute__((aligned(16)));
 extern "C" void Layout_SetPartColor(Layout *, int, Color);
 
 struct Menu {
@@ -31,15 +31,15 @@ extern "C" void FadeRect_Update(void *);
 extern "C" void Layout_Update(Layout *);
 extern "C" void PopupDialog_Update(void *);
 extern "C" void ScrollBar_SetAlphaFromColor(void *, unsigned);
-extern "C" void ScrollBar_SetPos(void *, const Point *);
+extern "C" void ScrollBar_SetPos(void *, const Pos2 *);
 extern "C" void ScrollBar_Update(void *);
 extern "C" int Shop_IsState(void *, const char *);
-extern "C" void Layout_SetAllPartOffsets(Layout *, const Point *);
+extern "C" void Layout_SetAllPartOffsets(Layout *, const Pos2 *);
 extern "C" void MenuIndicator_Update(Layout *);
 extern "C" void Shop_Close();
 extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);
 extern "C" int Layout_FindPart(Layout *, const char *);
-extern "C" void Layout_GetPartPos(Layout *, int, Point *);
+extern "C" void Layout_GetPartPos(Layout *, int, Pos2 *);
 
 extern "C" void Shop_Update(Menu *menu)
 {
@@ -50,12 +50,12 @@ extern "C" void Shop_Update(Menu *menu)
     PopupDialog_Update(menu->list);
     Color label = Layout_GetPartColorNamed(&menu->second, g_ShopShar32x3214Part);
     ScrollBar_SetAlphaFromColor(menu->label, label.word);
-    Point anchor(0.0f, 0.0f);
+    Pos2 anchor(0.0f, 0.0f);
     Layout_GetPartPos(&menu->second, Layout_FindPart(&menu->second, g_ShopShar32x3214Part), &anchor);
     ScrollBar_SetPos(menu->label, &anchor);
     ScrollBar_Update(menu->label);
 
-    Point pos(0.0f, 0.0f);
+    Pos2 pos(0.0f, 0.0f);
     Color color;
     color.word = 0;
     if (Shop_IsState(menu->sequence, Shop_UpdateTopMenu_method) || Shop_IsState(menu->sequence, Shop_UpdateCategoryMenu_method)) {

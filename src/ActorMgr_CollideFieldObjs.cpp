@@ -1,22 +1,22 @@
 #include "game/actor.h"
+#include "game/vec_copy.h"
 
-struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" {
-void Vfpu_Vec3Sub(V *, const V *, const V *);
-void Vfpu_Vec3Add(V *, const V *, const V *);
-void Vfpu_Vec3Scale(V *, const V *, float);
-void Vfpu_Vec3Normalize(V *, const V *);
+void Vfpu_Vec3Sub(Pos3W *, const Pos3W *, const Pos3W *);
+void Vfpu_Vec3Add(Pos3W *, const Pos3W *, const Pos3W *);
+void Vfpu_Vec3Scale(Pos3W *, const Pos3W *, float);
+void Vfpu_Vec3Normalize(Pos3W *, const Pos3W *);
 }
-inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Add(V &o, const V &a, const V &b) { V r; const V *q = &b; Vfpu_Vec3Add(&r, &a, q); Copy(o, r); }
-inline V operator-(const V &a, const V &b) { V o; V r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); return o; }
-inline V operator+(const V &a, const V &b) { V o; V r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); return o; }
-inline V operator*(const V &a, float k) { V o; V r; const V *q = &a; Vfpu_Vec3Scale(&r, q, k); Copy(o, r); return o; }
-inline void operator+=(V &a, const V &b) { V n; V *p = &n; Add(n, a, b); a = n; }
-inline void Sub(V &o, const V &a, const V &b) { V r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
-inline void Nrm(V &o, const V &a) { V r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
+inline void Copy(Pos3W &o, const Pos3W &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
+inline void Add(Pos3W &o, const Pos3W &a, const Pos3W &b) { Pos3W r; const Pos3W *q = &b; Vfpu_Vec3Add(&r, &a, q); Copy(o, r); }
+inline Pos3W operator-(const Pos3W &a, const Pos3W &b) { Pos3W o; Pos3W r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); return o; }
+inline Pos3W operator+(const Pos3W &a, const Pos3W &b) { Pos3W o; Pos3W r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); return o; }
+inline Pos3W operator*(const Pos3W &a, float k) { Pos3W o; Pos3W r; const Pos3W *q = &a; Vfpu_Vec3Scale(&r, q, k); Copy(o, r); return o; }
+inline void operator+=(Pos3W &a, const Pos3W &b) { Pos3W n; Pos3W *p = &n; Add(n, a, b); a = n; }
+inline void Sub(Pos3W &o, const Pos3W &a, const Pos3W &b) { Pos3W r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
+inline void Nrm(Pos3W &o, const Pos3W &a) { Pos3W r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
 
-struct Fobj { char p00[0xEC]; int flags; char pF0[0x80]; V pos; char p180[0x24]; float radius; };
+struct Fobj { char p00[0xEC]; int flags; char pF0[0x80]; Pos3W pos; char p180[0x24]; float radius; };
 struct Node { Actor *actor; Node *next; };
 struct FNode { Fobj *obj; FNode *next; };
 struct Group { char p[0x910]; Node head; char q[0x12F8]; };
@@ -26,9 +26,9 @@ extern "C" {
 extern Group g_ActorMgr[4];
 extern FList *g_FieldObjLists[4];
 int Field_HasFlag(int);
-void Actor_GetPos(Actor *, V *);
-void Actor_SetPosVec(Actor *, const V *);
-int Sphere_GetOverlap(const V *, const V *, float, float, float *);
+void Actor_GetPos(Actor *, Pos3W *);
+void Actor_SetPosVec(Actor *, const Pos3W *);
+int Sphere_GetOverlap(const Pos3W *, const Pos3W *, float, float, float *);
 void ActorMgr_CollideFieldObjs(void)
 {
     if (Field_HasFlag(0x10000000))
@@ -51,10 +51,10 @@ void ActorMgr_CollideFieldObjs(void)
                         continue;
                     if (a->flags & 0x40)
                         continue;
-                    V pos, q, dir;
+                    Pos3W pos, q, dir;
                     float push;
-                    V n;
-                    V *pn = &n;
+                    Pos3W n;
+                    Pos3W *pn = &n;
                     Actor_GetPos(a, &pos);
                     q = o->pos;
                     q.y = 0.0f;

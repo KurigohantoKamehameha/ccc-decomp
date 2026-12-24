@@ -2,6 +2,7 @@
 #define GAME_TITLE_SCREEN_H
 
 #include "game/file_ref.h"
+#include "game/mob.h"
 
 typedef struct Title {
     char pad0[0x34];
@@ -9,16 +10,18 @@ typedef struct Title {
     char pad35[0xF];
     void *vtable;
     int state;
-    char pad4C[0x4];
+    int step;
     int installState;
     int flags;
-    char pad58[0x8];
-    void * mob;
-    int menuMob;
+    int idleTimer;
+    int bgm;
+    Mob *mob;
+    Mob *menuMob;
     FileRef text;
     int effects[6];
     int startEffect;
-    char pad90[0x8];
+    int cursor;
+    int stateFrame;
     int fadeFrame;
     int fadeFrames;
     int fadeFrom;

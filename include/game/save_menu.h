@@ -1,6 +1,7 @@
 #ifndef GAME_SAVE_MENU_H
 #define GAME_SAVE_MENU_H
 
+#include "game/byte_flag.h"
 #include "game/layout.h"
 #include "game/state_prop.h"
 #include "game/popup_dialog.h"
@@ -11,10 +12,10 @@ typedef struct SaveMenuParams {
     int cursor;
     int f4;
     unsigned char initialized;
-    unsigned char f9;
-#ifdef __cplusplus
-    SaveMenuParams() {}
-    SaveMenuParams(const SaveMenuParams &o) { cursor = o.cursor; f4 = o.f4; initialized = o.initialized; f9 = o.f9; }
+    ByteFlag f9;
+#if defined(__cplusplus) && (defined(__GNUC__) || !defined(__SNC__))
+    bool operator==(const SaveMenuParams &o) const { return cursor == o.cursor && f4 == o.f4 && initialized == o.initialized && f9 == o.f9; }
+    bool operator!=(const SaveMenuParams &o) const { return !(*this == o); }
 #endif
 } SaveMenuParams;
 
@@ -35,10 +36,13 @@ typedef struct SaveMenu {
     int mode;
     int view;
     int entryCount;
-    char pad2AC[0xC];
+    void (*finishCallback)(void);
+    int resumeArea;
+    int resumeEntry;
     unsigned char finished;
     unsigned char resetsState;
-    char pad2BA[0x6];
+    char flagGuard[2];
+    char pad2BC[0x4];
 } SaveMenu;
 
 #endif

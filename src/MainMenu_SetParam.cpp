@@ -1,13 +1,10 @@
-struct T {
-    int a; float b;
-    bool operator==(const T &o) const { return a == o.a && b == o.b; }
-    bool operator!=(const T &o) const { return !(*this == o); }
-};
-struct O { char p[0x14]; T cur; };
-extern "C" void MainMenu_SetParam(O *o, const T *v)
+#include "game/main_menu.h"
+#include "game/state_of.h"
+
+extern "C" void MainMenu_SetParam(StateOf<MainMenuParams> *state, const MainMenuParams *v)
 {
-    if (*v != o->cur) {
-        T *c = &o->cur;
-        *c = *v;
+    if (*v != state->params) {
+        MainMenuParams *params = &state->params;
+        *params = *v;
     }
 }

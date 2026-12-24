@@ -1,5 +1,6 @@
 #include "game/vec.h"
 #include "game/game_camera.h"
+#include "game/rng.h"
 struct Actor;
 struct Battle;
 extern "C" {
@@ -11,7 +12,6 @@ void GameCamera_SetBattleMode(GameCamera *, int);
 Battle *Battle_Get(void);
 int Battle_TakeNextShot(Battle *);
 }
-struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 extern "C" void GameCamera_SetMode(GameCamera *camera, int mode, bool force)
 {
     camera->smoothFrame = 0;
@@ -86,7 +86,7 @@ extern "C" void GameCamera_SetMode(GameCamera *camera, int mode, bool force)
                 int v;
                 do
                 {
-                    v = g.next() % 3;
+                    v = g.Next() % 3;
                     if (v != camera->lastRandomShot)
                     {
                         camera->lastRandomShot = v;

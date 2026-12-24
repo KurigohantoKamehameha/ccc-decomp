@@ -1,8 +1,8 @@
 #include "game/layout.h"
+#include "game/vec_copy.h"
 
 extern "C" {
 enum E4 { E40, E41 };
-struct __attribute__((aligned(16))) V { float x, y; int z, w; V() {} V(float a, float b) { x = a; y = b; } };
 struct Uc { unsigned char v; Uc() {} Uc(const Uc &o) { v = o.v; } };
 struct Q { int a, b, c, d, e; unsigned char f, g, h; Uc i; };
 struct Fl { unsigned char d, e; }; struct G { int a, b, c; Fl f; };
@@ -11,8 +11,8 @@ struct Pool { int files[4]; int lines, linesSize; int texts[5], textSizes[5]; };
 struct Voc { char p[0x20]; int voice; }; struct Snd { int a; Voc stream; };
 struct S { char p[0x50]; Layout layout, layoutB0, layout110, profileLayout, profileBarLayout; char seq[0x10]; int state; Q q; char r[0x84]; char fade[0x30]; char scrollBar[0xAC0]; char text0[0x800], text1[0x800], text2[0x800], text3[0x1060]; int entryIds[27]; int entryCount; char t[0x40]; int mode; unsigned int openMode; int f36E8, savedVoice; };
 extern const char s_sg01_b[1], s_sg02_b[1], s_sg03_b[1], s_sg04_a[1], s_sg04_b[1], s_point4[1], s_help[1], Sg_UpdateClose_method[1], s_fmt_s_s_3[1], s_pak_2[1]; extern const char *g_LayoutHidden; extern Pool g_SgFiles; extern Snd *g_Sound; extern float g_DefaultTextSize;
-extern unsigned int D_08A2E0A0, D_08A2E0C0, D_08A2E0E0, D_08A2E100; extern V D_08A2E0B0, D_08A2E0D0, D_08A2E0F0, D_08A2E110;
-int Sg_GetSelectedEntry(S *); G SgEntry_Get(int); int Flag_Get(int); int SgEntry_IsUnlockedByFlag71(int); void Layout_ShowPartNamed(Layout *, const char *, int); int Sg_GetSelectedUnlockedIndex(S *); int MenuInput_IsCrossPressed(int); int MenuInput_IsCirclePressed(int); void Layout_PlayMotion(Layout *, int, unsigned char, unsigned char); void Sg_SetPhase(void *, int); void Se_Play(int); int TextField_CalcHeight(void *, int); void ScrollBar_SetupEx(void *, float, float, int, int, float, int, int); void ScrollBar_SetPos(void *, V *); void ScrollBar_SetAdditive(void *); void MenuInput_SelectUpDownWrap(int *, int, int); int Layout_IsMotionStop(Layout *); void Sg_SetState(void *, const char *, int); void Layout_Release(Layout *); void File_Free(int); void TexBank_Free(int); void ResTable_Remove(int); void LayoutRes_Unload(int); const char *Sg_GetCharaPakName(S *, int); void *memset(void *, int, unsigned int); int sprintf(char *, const char *, ...); void Pak_Release(char *); void Layout_SetFlags(Layout *, const char *); void Layout_ClearFlags(Layout *, const char *); void FadeRect_FadeIn(void *); void FadeRect_FadeOut(void *); void Sound_StopVoice(Snd *, int, int); int Sg_GetEntryText(S *, int, int); void Sg_PlayVoice(S *, int); void Sound_PlayVoice(Snd *, int, int, bool, int, int); void Sg_SetParam(void *, Q *); void SgEntry_Dtor(G *, int);
+extern unsigned int D_08A2E0A0, D_08A2E0C0, D_08A2E0E0, D_08A2E100; extern Pos2W D_08A2E0B0, D_08A2E0D0, D_08A2E0F0, D_08A2E110;
+int Sg_GetSelectedEntry(S *); G SgEntry_Get(int); int Flag_Get(int); int SgEntry_IsUnlockedByFlag71(int); void Layout_ShowPartNamed(Layout *, const char *, int); int Sg_GetSelectedUnlockedIndex(S *); int MenuInput_IsCrossPressed(int); int MenuInput_IsCirclePressed(int); void Layout_PlayMotion(Layout *, int, unsigned char, unsigned char); void Sg_SetPhase(void *, int); void Se_Play(int); int TextField_CalcHeight(void *, int); void ScrollBar_SetupEx(void *, float, float, int, int, float, int, int); void ScrollBar_SetPos(void *, Pos2W *); void ScrollBar_SetAdditive(void *); void MenuInput_SelectUpDownWrap(int *, int, int); int Layout_IsMotionStop(Layout *); void Sg_SetState(void *, const char *, int); void Layout_Release(Layout *); void File_Free(int); void TexBank_Free(int); void ResTable_Remove(int); void LayoutRes_Unload(int); const char *Sg_GetCharaPakName(S *, int); void *memset(void *, int, unsigned int); int sprintf(char *, const char *, ...); void Pak_Release(char *); void Layout_SetFlags(Layout *, const char *); void Layout_ClearFlags(Layout *, const char *); void FadeRect_FadeIn(void *); void FadeRect_FadeOut(void *); void Sound_StopVoice(Snd *, int, int); int Sg_GetEntryText(S *, int, int); void Sg_PlayVoice(S *, int); void Sound_PlayVoice(Snd *, int, int, bool, int, int); void Sg_SetParam(void *, Q *); void SgEntry_Dtor(G *, int);
 }
 inline int Current(S *s) { int r = 9; Q *q = &s->q; int i = q->a; if (i >= 0 && i < s->entryCount) r = s->entryIds[i]; return r; }
 inline void FreePool(Pool *p) { for (int i = 4; i >= 0; i--) { File_Free(p->texts[i]); p->texts[i] = 0; p->textSizes[i] = 0; } if (p->lines) { File_Free(p->lines); p->lines = 0; p->linesSize = 0; } }
@@ -67,7 +67,7 @@ extern "C" void Sg_UpdateProfile(S *sg)
                 }
                 int n = TextField_CalcHeight(sg->text0, 0x1C);
                 ScrollBar_SetupEx(sg->scrollBar, 177.0f, n * D_08A2E0B0.y, 0xFFBEB450, 0xFF323232, n - 7, 1, 8);
-                V o;
+                Pos2W o;
                 o.x = 452.0f;
                 o.y = 58.0f;
                 ScrollBar_SetPos(sg->scrollBar, &o);
@@ -86,7 +86,7 @@ extern "C" void Sg_UpdateProfile(S *sg)
                 }
                 int n = TextField_CalcHeight(sg->text1, 0x1C);
                 ScrollBar_SetupEx(sg->scrollBar, 177.0f, n * D_08A2E0D0.y, 0xFFBEB450, 0xFF323232, n - 7, 1, 8);
-                V o;
+                Pos2W o;
                 o.x = 452.0f;
                 o.y = 58.0f;
                 ScrollBar_SetPos(sg->scrollBar, &o);
@@ -105,7 +105,7 @@ extern "C" void Sg_UpdateProfile(S *sg)
                 }
                 int n = TextField_CalcHeight(sg->text2, 0x1C);
                 ScrollBar_SetupEx(sg->scrollBar, 177.0f, n * D_08A2E0F0.y, 0xFFBEB450, 0xFF323232, n - 7, 1, 8);
-                V o;
+                Pos2W o;
                 o.x = 452.0f;
                 o.y = 58.0f;
                 ScrollBar_SetPos(sg->scrollBar, &o);
@@ -124,7 +124,7 @@ extern "C" void Sg_UpdateProfile(S *sg)
                 }
                 int n = TextField_CalcHeight(sg->text3, 0x1C);
                 ScrollBar_SetupEx(sg->scrollBar, 177.0f, n * D_08A2E110.y, 0xFFBEB450, 0xFF323232, n - 7, 1, 8);
-                V o;
+                Pos2W o;
                 o.x = 452.0f;
                 o.y = 58.0f;
                 ScrollBar_SetPos(sg->scrollBar, &o);

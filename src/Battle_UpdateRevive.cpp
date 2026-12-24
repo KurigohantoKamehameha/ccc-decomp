@@ -1,7 +1,7 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
-struct V { float x, y, z; int w; V() {} V(float a, float b, float c) : x(a), y(b), z(c) {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} } __attribute__((aligned(16)));
-struct Hit { int frame, source, sound, bone, effect, addsEffect, action; V v; unsigned char applies, mode; Hit() { action = -1; addsEffect = -1; effect = -1; bone = -1; frame = -1; source = 0; v = V(0.0f, 0.0f, 0.0f); applies = 1; mode = 0; sound = 100;  } };
+#include "game/vec_copy.h"
+struct Hit { int frame, source, sound, bone, effect, addsEffect, action; Pos3W v; unsigned char applies, mode; Hit() { action = -1; addsEffect = -1; effect = -1; bone = -1; frame = -1; source = 0; v = Pos3W(0.0f, 0.0f, 0.0f); applies = 1; mode = 0; sound = 100;  } };
 extern "C" {
 struct Hud;
 

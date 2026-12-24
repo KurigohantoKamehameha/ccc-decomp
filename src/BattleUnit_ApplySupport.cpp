@@ -1,7 +1,7 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
-struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
-struct R { int frame; BattleUnit *source; int sound, bone, effect, addsEffect, action; V v; unsigned char applies, mode; R(const R &o) : frame(o.frame), source(o.source), sound(o.sound), bone(o.bone), effect(o.effect), addsEffect(o.addsEffect), action(o.action), v(o.v), applies(o.applies), mode(o.mode) {} R() {} };
+#include "game/vec_copy.h"
+struct R { int frame; BattleUnit *source; int sound, bone, effect, addsEffect, action; Pos3W v; unsigned char applies, mode; R(const R &o) : frame(o.frame), source(o.source), sound(o.sound), bone(o.bone), effect(o.effect), addsEffect(o.addsEffect), action(o.action), v(o.v), applies(o.applies), mode(o.mode) {} R() {} };
 struct Bb { unsigned char preview; int kind, category, item, skill, hp, mp, reduction; unsigned char recovery; int effect0, effect1, effect2, effect3, effect4, effect5; float resistance; int defense; int Is20() const { return recovery; } };
 
 extern "C" { float BattleUnit_GetMagicDefenseMod(BattleUnit *); int BattleUnit_GetDamageCut(BattleUnit *); unsigned char Action_Apply(int, int, Bb *, int *); int BattleUnit_ApplyCure(BattleUnit *, int, int); void BattleHud_ShowDamage(struct BattleHud *, int, int, int, int, int, int); int BattleUnit_TryAddEffect(BattleUnit *, int, int, int, int, int, int, int, int); int BattleUnit_IsServant(BattleUnit *); void BattleUnit_PlayVoice(BattleUnit *, int, int);

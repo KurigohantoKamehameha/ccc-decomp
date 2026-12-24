@@ -1,8 +1,8 @@
 #include "game/battle.h"
 #include "game/battle_camera.h"
 #include "game/vec.h"
+#include "game/vec_copy.h"
 
-struct __attribute__((aligned(16))) A3 { float x, y, z; A3() {} A3(float a, float b, float c) { x = a; y = b; z = c; } void Set(float a, float b, float c) { x = a; y = b; z = c; } };
 extern "C" int CamBank_Find(int, int);
 struct BattleUnitView : BattleUnit {
     int Model() const { return camBank; }
@@ -18,8 +18,8 @@ extern "C" {
 extern Camera *g_Camera;
 bool BattleUnit_CheckCond(BattleUnitView *, int);
 int CamBank_Find(int, int);
-void BattleUnit_GetForward(BattleUnitView *, A3 *);
-float Vec3_YawDiff(const A3 *, const A3 *);
+void BattleUnit_GetForward(BattleUnitView *, Pos3 *);
+float Vec3_YawDiff(const Pos3 *, const Pos3 *);
 void GameCamera_SetMode(Camera *, int, void *);
 void BattleUnit_SetTurnTarget(BattleUnitView *, int, int);
 void GameCamera_StartShot(Camera *, int);
@@ -42,8 +42,8 @@ extern "C" int BattleUnit_StartShot(BattleUnitView *unit, int id, int pri, int c
         if (r) {
             g_Camera->shotPriority = pri;
             if (d) {
-                A3 dir;
-                A3 v(0.0f, 0.0f, 1.0f);
+                Pos3 dir;
+                Pos3 v(0.0f, 0.0f, 1.0f);
                 Camera *cam = g_Camera;
                 int n = CamBank_Find(unit->camBank, id);
                 BattleUnit_GetForward(unit, &dir);

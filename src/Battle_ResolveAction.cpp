@@ -1,13 +1,13 @@
 #define BATTLE_UNIT_ARRAY
 #include "game/battle.h"
 #include "game/battle_hud.h"
+#include "game/rng.h"
 
 struct Turns { HudTurn v[2]; int At(int i) const { if (i < 0 || (unsigned int)i >= 2) return 0; return v[i].id; } };
 struct BattleHudView : BattleHud { const HudSlot &Ge(int i) const { return logSlots[i]; } int Gv(int i) const { if (i < 0 || (unsigned int)i >= 2) return 0; const HudTurn &p = logTurns[i]; return p.id; } int Gw(int i) const { return ((const Turns *)logTurns)->At(i); } int Gx(int i) const { return i < 0 || (unsigned int)i >= 2 ? 0 : logTurns[i].id; } void St(int i, int s) { logTurns[i].id = s; logTurns[i].state = 0; logTurns[i].time = 0; } void Hit(int i) { logSlots[i].b = -1; logSlots[i].c = 0; logSlots[i].d = 2; } void One(int a, int b, int c) { logLevel = a; logFrame = b; logId = c; } };
 
 inline bool Bt(unsigned int v, unsigned int b) { return (v & b) != 0; }
 extern "C" int rand(void);
-struct Rn { unsigned int s; Rn() : s(rand()) {} unsigned short Next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 extern "C" { extern void *g_Camera; extern void *g_Sound; int Sound_PlaySeIndex(void *, int, bool, int, int, int);
 void GameCamera_SetMode(void *, int, int); void GameCamera_StartKeyShot(void *, int); int Battle_GetActionTime(int, int); void Battle_SelectUnitAction(Battle *, int, int, int); void Battle_SetChain(Battle *, int); void BattleUnit_StartAction(BattleUnit *, int); int Battle_IsUnitUp(Battle *, int, int); int BattleAction_IsBreak(int); int BattleAction_IsGuard(int); int Battle_GetChain(Battle *); void BattleHud_ShowEven(void *); int BattleAction_IsSkill(int); void BattleUnit_ClearHits(BattleUnit *); int BattleCmd_IsAttack(void *); int BattleCmd_IsBreak(void *); int BattleCmd_IsGuard(void *); int BattleCmd_IsSkill(void *); int Battle_JudgeSkills(Battle *, void **, int, unsigned char *); int Battle_JudgeCmds(Battle *, void **); int Battle_GetUnitActionForCmd(Battle *, int, void *, int); void BattleUnit_UpdateScript(BattleUnit *); void BattleUnit_Update(BattleUnit *); void Battle_StartActions(Battle *); }
 struct Hv { BattleHudView *v[256]; }; struct Hw { BattleHudView *h; };
@@ -103,7 +103,7 @@ extern "C" void Battle_ResolveAction(Battle *battle)
             }
             if (ids[0] == 8 || ids[1] == 8) { for (int j = 0; j < 2; j++) battle->unitFlags[j] |= 8; }
             else {
-                Rn g; int p = g.Next() % 100 + 1; int th = 0x32;
+                Rng g; int p = g.Next() % 100 + 1; int th = 0x32;
                 if (BattleAction_IsBreak(ids[0]) && BattleAction_IsBreak(ids[1])) th = 0x14;
                 else if (BattleAction_IsGuard(ids[0]) && BattleAction_IsGuard(ids[1])) th = 0x21;
                 if (th >= p) same = 1;

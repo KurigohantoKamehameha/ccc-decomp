@@ -1,8 +1,8 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
+#include "game/rng.h"
 extern "C" {
 int rand(void);
-struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 
 extern void *g_Sound;
 extern int g_BattleStartVoices[1][2];
@@ -16,7 +16,7 @@ int func_08821E40(int);
 void CharaSound_PlayVoice(int, int, void *, int);
 inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
 inline bool Has(BattleUnit **u, int i) { bool r = At(u, i) != 0; return r; }
-inline int Pick(Rng &r, const int *t, int k) { int n = k; return t[r.next() % n]; }
+inline int Pick(Rng &r, const int *t, int k) { int n = k; return t[r.Next() % n]; }
 struct T { int kind[2]; int type[2]; };
 inline int Sp(int k) { if (k == 0x11 || k == 0x12 || k == 0x13 || k == 0x14) return 1; return 0; }
 void Battle_PlayStartVoice(Battle *battle, int who)
@@ -75,7 +75,7 @@ void Battle_PlayStartVoice(Battle *battle, int who)
                 if (battle->flags & 8)
                     tgt = us[1];
                 else if (us[1]->master) {
-                    tgt = r.next() % 2 == 0 ? us[1] : us[1]->master;
+                    tgt = r.Next() % 2 == 0 ? us[1] : us[1]->master;
                 } else
                     tgt = us[1];
             } else if (t.kind[1] == 0x65) {

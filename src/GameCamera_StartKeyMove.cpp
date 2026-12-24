@@ -1,56 +1,56 @@
 #include "game/battle.h"
 #include "game/battle_camera.h"
+#include "game/vec_copy.h"
 
-struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
-inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
+inline void Copy(Pos3W &o, const Pos3W &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 struct BattleView : Battle {
     BattleUnit **Us() { return units; }
     BattleCameraData *Tab() const { return camera; }
 };
 struct Cam {
-    char pad0[0x48]; int flags; char pad4C[0x2E4]; V target, eye; char pad350[0xB0]; V shotForward; int shotFrame; char pad414[0x30]; int lastRandomShot; char pad448[0x48]; V moveFromEye, moveFromTarget, moveToEye, moveToTarget; char pad4D0[4]; int moveFrames, moveEase;
+    char pad0[0x48]; int flags; char pad4C[0x2E4]; Pos3W target, eye; char pad350[0xB0]; Pos3W shotForward; int shotFrame; char pad414[0x30]; int lastRandomShot; char pad448[0x48]; Pos3W moveFromEye, moveFromTarget, moveToEye, moveToTarget; char pad4D0[4]; int moveFrames, moveEase;
 };
 struct CamM : Cam {
     void S4(int v) { moveEase = v; flags |= 0x20; }
     void S3(int v) { moveFrames = v; flags |= 0x20; }
-    void Pa(const V &v) { moveFromEye = v; flags |= 0x20; }
-    void Pb(const V &v) { moveFromTarget = v; flags |= 0x20; }
-    void Pc(const V &v) { moveToEye = v; flags |= 0x20; }
-    void Pd(const V &v) { moveToTarget = v; flags |= 0x20; }
+    void Pa(const Pos3W &v) { moveFromEye = v; flags |= 0x20; }
+    void Pb(const Pos3W &v) { moveFromTarget = v; flags |= 0x20; }
+    void Pc(const Pos3W &v) { moveToEye = v; flags |= 0x20; }
+    void Pd(const Pos3W &v) { moveToTarget = v; flags |= 0x20; }
 };
 struct CamN : CamM { };
 extern "C" {
 
 void GameCamera_SetRoll(CamM *, float);
 void GameCamera_StartRollStep(CamM *, int, float);
-void BattleUnit_GetForward(BattleUnit *, V *);
-void GameCamera_GetUnitPoint(CamM *, int, int, V *, float, float, float);
-void GameCamera_PlaceAround(CamM *, V *, V *, V *, float, float, float, float);
+void BattleUnit_GetForward(BattleUnit *, Pos3W *);
+void GameCamera_GetUnitPoint(CamM *, int, int, Pos3W *, float, float, float);
+void GameCamera_PlaceAround(CamM *, Pos3W *, Pos3W *, Pos3W *, float, float, float, float);
 void GameCamera_SetMode(CamM *, int, int);
 void GameCamera_ClearMove(CamM *);
 }
 inline float MaxR(const float &a, const float &b) { return a < b ? b : a; }
 inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
-inline void ClampLo(V *p) { p->y = MaxR(p->y, 0.0f); }
+inline void ClampLo(Pos3W *p) { p->y = MaxR(p->y, 0.0f); }
 extern "C" void GameCamera_StartKeyMove(CamN *cam, int alt)
 {
     cam->shotFrame = 0;
     BattleView *b = ((BattleView *)Battle_Get());
     if (!b) return;
-    V t, eye, at; V *pt = &t; Copy(t, cam->eye); eye = t; CamN *c2 = cam; t.x = c2->target.x; t.y = c2->target.y; t.z = c2->target.z; at = t;
+    Pos3W t, eye, at; Pos3W *pt = &t; Copy(t, cam->eye); eye = t; CamN *c2 = cam; t.x = c2->target.x; t.y = c2->target.y; t.z = c2->target.z; at = t;
     {
         GameCamera_SetRoll(cam, 0.0f);
         GameCamera_StartRollStep(cam, 0, 0.0f);
                 BattleCameraMove sh; if (!alt) sh = b->Tab()->endMoves[1]; else sh = b->Tab()->endMoves[0];
         BattleCameraKey k0 = sh.from, k1 = sh.to;
         if (!At(b->Us(), k0.unit)) return;
-        V ea, eb, ta, tb, dir; int un; BattleCameraKey e; int *pun = &un;
+        Pos3W ea, eb, ta, tb, dir; int un; BattleCameraKey e; int *pun = &un;
         for (int i = 0; i < 2; i++) {
             BattleCameraKey *p = i == 0 ? &k0 : &k1;
             e = *p;
             BattleUnit *u = At(b->Us(), e.unit);
             if (!u) return;
-            V *pa, *pe;
+            Pos3W *pa, *pe;
             if (i == 0) { pa = &ea; pe = &eb; } else { pa = &ta; pe = &tb; }
             BattleUnit_GetForward(u, &dir);
             cam->shotForward = dir;

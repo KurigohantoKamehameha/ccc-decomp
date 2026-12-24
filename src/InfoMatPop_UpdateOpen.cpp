@@ -2,14 +2,14 @@
 #include "game/panel_surface.h"
 #include "game/surface_setup.h"
 #include "game/info_mat_pop.h"
+#include "game/part_id.h"
 struct State { char p[0x10]; int f10; char q[4]; };
-struct PartRef { const char *name; int id; };
 struct Assets { int a, b; };
 struct GameState { int f0, f4; void On(int f) { f4 |= f; } void Off(int f) { f4 &= ~f; } };
 
 extern "C" {
 extern const char s_pack_infomatrix_pop[1], s_font_00_2[1], s_shar_mtx_icon_00[1], s_shar_mtx_icon_01[1], s_mtx_lv_00[1], s_mtx_lv_01[1], s_pack_infomatrix_pop_pak[1];
-extern const PartRef D_089B7264[5];
+extern const PartId D_089B7264[5];
 extern Assets g_InfoMatPopText;
 extern GameState g_GameState;
 void Pak_Request(const char *, int, int, int, int);

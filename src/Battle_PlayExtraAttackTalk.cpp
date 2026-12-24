@@ -1,8 +1,8 @@
 #include "game/battle_unit.h"
+#include "game/rng.h"
 
 extern "C" {
 int rand(void);
-struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 
 int Chara_GetKind(struct Actor *);
 int func_08821E40(int);
@@ -26,11 +26,11 @@ void Battle_PlayExtraAttackTalk(int act, int who, BattleUnit *self, BattleUnit *
             if (who == 0) {
                 int sel = -1;
                 if (z_t.type[1] == 1) {
-                    if (act == 2 && er.next() % 2 == 0)
+                    if (act == 2 && er.Next() % 2 == 0)
                         sel = 0;
                     else if (other->master) {
                         if (BattleUnit_IsServant(other))
-                            sel = er.next() % 2 + 1;
+                            sel = er.Next() % 2 + 1;
                         else {
                             sel = 1;
                         }
@@ -38,7 +38,7 @@ void Battle_PlayExtraAttackTalk(int act, int who, BattleUnit *self, BattleUnit *
                         sel = 2;
                 } else if (z_t.kind[1] == 0x65 && other->master) {
                     int x = 0;
-                    if (act != 2 || er.next() % 2)
+                    if (act != 2 || er.Next() % 2)
                         x = 1;
                     sel = x;
                 } else if (act == 2)
@@ -56,7 +56,7 @@ void Battle_PlayExtraAttackTalk(int act, int who, BattleUnit *self, BattleUnit *
                 int sel;
                 if (z_t.type[1] == 1) {
                     if (self->master) {
-                        sel = (BattleUnit_IsServant(self)) ? er.next() % 2 : 0;
+                        sel = (BattleUnit_IsServant(self)) ? er.Next() % 2 : 0;
                     } else {
                         sel = 0;
                     }

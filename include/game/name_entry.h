@@ -38,12 +38,14 @@ typedef struct NameEntry {
     StateProp state;
     NameEntryParams params;
     char pad2E8[0x8];
-    char cursorOffset[32];
+    Vec2A cursorOffset;
+    char pad300[0x10];
     int column;
     int tab;
-    char pad318[0x4];
-    int currentTab;
-    char pad320[0x8];
+    int prevColumn;
+    int prevTab;
+    int savedColumn;
+    int savedTab;
     int familyCursor;
     int givenCursor;
     int nickCursor;

@@ -8,8 +8,8 @@ extern char Surface_vtable[1];
 struct O *Surface_CtorWithImage(Surface *surface, struct Vec2 *p, int id, int color, int priority, int enabled)
 {
     surface->vtable = Surface_vtable;
-    surface->x = p->x;
-    surface->y = p->y;
+    surface->pos.x = p->x;
+    surface->pos.y = p->y;
     surface->scaleX = 1.0f;
     surface->scaleY = 1.0f;
     surface->color = color;

@@ -1,10 +1,10 @@
 #include "game/funcs.h"
-struct T { char pad[68]; void *vt; };
+#include "game/panel_surface.h"
 extern "C" char Surface_vtable[1];
-extern "C" void Surface_Dtor(struct T *t, int f)
+extern "C" void Surface_Dtor(struct Surface *t, int f)
 {
     if (t) {
-        t->vt = Surface_vtable;
+        t->vtable = Surface_vtable;
         if (f & 1) Mem_Free(t);
     }
 }

@@ -1,10 +1,9 @@
 #include "game/battle.h"
 #include "game/layout.h"
+#include "game/vec_copy.h"
 
-struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 union LocalColor { struct { unsigned char r, g, b, a; }; int v; };
-struct __attribute__((aligned(16))) P3 { float x, y, z; P3(float a, float b, float c) { x = a; y = b; z = c; } };
-struct LocalSurface { P2 pos; char p[0x10]; LocalColor col; char q[0x20]; void Set(LocalColor k) { col.v = k.v; } virtual ~LocalSurface(); virtual void Draw(); };
+struct LocalSurface { Pos2 pos; char p[0x10]; LocalColor col; char q[0x20]; void Set(LocalColor k) { col.v = k.v; } virtual ~LocalSurface(); virtual void Draw(); };
 struct Msg { int frame, side, part, fC; };
 struct Hud { void *L60() { return l60; } char p[0x60]; char l60[0x420]; char l480[0x60]; LocalSurface surf[7]; char q[0x10]; Msg msg; };
 
@@ -24,7 +23,7 @@ void Layout_PlayMotion(Layout *, int, int, int);
 bool Layout_IsMotionStop(Layout *);
 void HudHelp_Clear(Msg *);
 int Layout_FindPart(Layout *, const char *);
-void Layout_GetPartPos(Layout *, int, P2 *);
+void Layout_GetPartPos(Layout *, int, Pos2 *);
 int Text_Measure(const char *, int, int);
 void Text_DrawFormatted(float, float, float, float, int, int, int, int, int, int, const char *, int, int, int, int, int, int, int, int);
 void Layout_ShowPartNamed(Layout *, const char *, bool);
@@ -41,7 +40,7 @@ extern "C" void BattleHud_DrawHelp(void)
         return;
     Layout *l480 = (Layout *)s->l480;
     LocalColor c = Layout_GetPartColorNamed(l480, s_dmg_no);
-    P3 at(240.0f, 248.0f, 0.0f);
+    Pos3 at(240.0f, 248.0f, 0.0f);
     Layout *l60;
     const char *nm;
     bool on = g_BattleHelpVisible;
@@ -52,7 +51,7 @@ extern "C" void BattleHud_DrawHelp(void)
         int n = Digits(g_BattleHelpValue);
         TexBank_GetImage(g_BattleHelpImage);
         float w = 19.0f;
-        P2 p(at.x - (float)n * w * 0.5f, at.y);
+        Pos2 p(at.x - (float)n * w * 0.5f, at.y);
         int d[5];
         bool on[5];
         for (int i = 0; i < 5; i++)
@@ -127,7 +126,7 @@ extern "C" void BattleHud_DrawHelp(void)
     if (s->msg.frame >= 0 && s->msg.fC != 2)
     {
         int part = Layout_FindPart(l480, s->msg.side == 0 ? s_skl_font_pc : s_skl_font_enm);
-        P2 p(0.0f, 0.0f);
+        Pos2 p(0.0f, 0.0f);
         Layout_GetPartPos(l480, part, &p);
         if (s->msg.side == 1)
         {
@@ -144,7 +143,7 @@ extern "C" void BattleHud_DrawHelp(void)
         int part = Layout_FindPart(l60, s_help_font);
         LocalColor t = Layout_GetPartColor(l60, part);
         int cv = t.v;
-        P2 p(0.0f, 0.0f);
+        Pos2 p(0.0f, 0.0f);
         Layout_GetPartPos(l60, part, &p);
         p.y += 8.0f;
         Text_DrawFormatted(p.x, p.y, 1.0f, 1.0f, 15, 15, 4, 2, -1, 0x63, g_BattleHelpText, 16, cv, 0, 0x200000, 0, 14, 0, 0);

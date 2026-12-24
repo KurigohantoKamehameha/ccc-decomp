@@ -1,40 +1,27 @@
 #include "game/funcs.h"
-typedef struct {
-    int index;
-    char last[12], first[12], nick[12];
-    unsigned char x, y;
-} Request;
-
-typedef struct {
-    char pad[0x2A8];
-    char state[0x14];
-    Request request;
-    char gap2E8[0x40];
-    int first;
-} Screen;
-
-extern void NameEntry_SetParam(void *, Request *);
+#include "game/name_entry.h"
+extern void NameEntry_SetParam(void *, NameEntryParams *);
 extern const char *g_NameEntryBlankChar;
 extern void *memcpy(void *, const void *, unsigned);
 
-void NameEntry_DeleteFamilyNameChar(Screen *screen)
+void NameEntry_DeleteFamilyNameChar(NameEntry *screen)
 {
-    if (screen->first >= 0) {
-        Request request;
+    if (screen->familyCursor >= 0) {
+        NameEntryParams request;
         int i;
-        request.index = screen->request.index;
+        request.index = screen->params.index;
         for (i = 0; i < 12; ++i)
-            request.last[i] = screen->request.last[i];
+            request.givenName[i] = screen->params.givenName[i];
         for (i = 0; i < 12; ++i)
-            request.first[i] = screen->request.first[i];
+            request.familyName[i] = screen->params.familyName[i];
         for (i = 0; i < 12; ++i)
-            request.nick[i] = screen->request.nick[i];
-        request.x = screen->request.x;
-        request.y = screen->request.y;
-        memcpy(&request.first[screen->first * 2], g_NameEntryBlankChar, 2);
-        --screen->first;
-        screen->first = screen->first < 0 ? 0 : screen->first;
-        NameEntry_SetParam(screen->state, &request);
+            request.nickName[i] = screen->params.nickName[i];
+        request.tableColumn = screen->params.tableColumn;
+        request.tableRow = screen->params.tableRow;
+        memcpy(&request.familyName[screen->familyCursor * 2], g_NameEntryBlankChar, 2);
+        --screen->familyCursor;
+        screen->familyCursor = screen->familyCursor < 0 ? 0 : screen->familyCursor;
+        NameEntry_SetParam(((char *)&screen->state), &request);
         Se_Play(5);
     }
 }

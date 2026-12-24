@@ -1,25 +1,25 @@
-struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
+#include "game/vec_copy.h"
 extern "C" {
-void Vfpu_Vec3Sub(V *, const V *, const V *);
-void Vfpu_Vec3Add(V *, const V *, const V *);
-void Vfpu_Vec3Scale(V *, const V *, float);
+void Vfpu_Vec3Sub(Pos3W *, const Pos3W *, const Pos3W *);
+void Vfpu_Vec3Add(Pos3W *, const Pos3W *, const Pos3W *);
+void Vfpu_Vec3Scale(Pos3W *, const Pos3W *, float);
 }
-inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-inline V operator-(const V &a, const V &b) { V o; V r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); return o; }
-inline V operator+(const V &a, const V &b) { V o; V r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); return o; }
-inline V operator*(const V &a, float k) { V o; V r; { const V *q = &a; Vfpu_Vec3Scale(&r, q, k); } Copy(o, r); return o; }
-inline void Add(V &o, const V &a, const V &b) { V r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); }
-struct Cam { char p00[0x70]; V viewEye, viewTarget; char p90[0x2A0]; V target, eye; char p350[0x8C]; int mode; char p3E0[4]; float aroundAngle; char p3E8[8]; int viewKind;
-    void PutEye(V *r) const { r->x = eye.x; r->y = eye.y; r->z = eye.z; }
+inline void Copy(Pos3W &o, const Pos3W &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
+inline Pos3W operator-(const Pos3W &a, const Pos3W &b) { Pos3W o; Pos3W r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); return o; }
+inline Pos3W operator+(const Pos3W &a, const Pos3W &b) { Pos3W o; Pos3W r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); return o; }
+inline Pos3W operator*(const Pos3W &a, float k) { Pos3W o; Pos3W r; { const Pos3W *q = &a; Vfpu_Vec3Scale(&r, q, k); } Copy(o, r); return o; }
+inline void Add(Pos3W &o, const Pos3W &a, const Pos3W &b) { Pos3W r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); }
+struct Cam { char p00[0x70]; Pos3W viewEye, viewTarget; char p90[0x2A0]; Pos3W target, eye; char p350[0x8C]; int mode; char p3E0[4]; float aroundAngle; char p3E8[8]; int viewKind;
+    void PutEye(Pos3W *r) const { r->x = eye.x; r->y = eye.y; r->z = eye.z; }
     int Mode() const { return mode; }
-    void PutAt(V *r) const { r->x = target.x; r->y = target.y; r->z = target.z; } };
+    void PutAt(Pos3W *r) const { r->x = target.x; r->y = target.y; r->z = target.z; } };
 extern "C" {
-void GameCamera_GetBattleView(Cam *, V *, V *, int);
+void GameCamera_GetBattleView(Cam *, Pos3W *, Pos3W *, int);
 void GameCamera_SetBattleMode(Cam *, int);
 void GameCamera_UpdateBattle(Cam *cam)
 {
-    V t, eye, at, n;
-    V *pt = &t, *pn = &n;
+    Pos3W t, eye, at, n;
+    Pos3W *pt = &t, *pn = &n;
     Copy(t, cam->eye);
     eye = t;
     cam->PutAt(&t);

@@ -1,11 +1,11 @@
 #include "game/layout.h"
 #include "game/save_menu.h"
+#include "game/part_id.h"
 struct Color { unsigned char r, g, b, a; Color() {} Color(int x) { *(int *)this = x; } int V() const { return *(const int *)this; } };
-struct Named { const char *name; int id; };
 
 extern "C" {
 extern const char *D_08A2933C, *g_MenuCursorPart;
-extern const Named D_089B90B8[4], D_089B90D8[3];
+extern const PartId D_089B90B8[4], D_089B90D8[3];
 extern const char s_stm_cgr_00_00[1], s_stm_cgr_01_00[1], SaveMenu_Update_method[1];
 void SaveMenu_Start(void);
 void Layout_Setup(Layout *, int, int, int, int, int);

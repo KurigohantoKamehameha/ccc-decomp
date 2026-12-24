@@ -1,8 +1,8 @@
 #include "game/funcs.h"
 #include "game/layout.h"
 #include "game/sg.h"
+#include "game/vec_copy.h"
 typedef union { unsigned int word; unsigned char rgba[4]; } Color;
-struct Point { float x; float y; Point(float px, float py) : x(px), y(py) {} } __attribute__((aligned(16)));
 struct State { int step; int kind; };
 
 extern "C" char s_profile[1];
@@ -34,13 +34,13 @@ extern "C" void Sg_PositionProfileIcons(Sg *panel)
         break;
     }
     if (part) {
-        Point pos(0.0f, 0.0f);
+        Pos2 pos(0.0f, 0.0f);
         Layout_GetPartPos(&panel->profileLayout, Layout_FindPart(&panel->profileLayout, (int)(part)), &pos);
         Color color = Layout_GetPartColorNamed(&panel->profileLayout, part);
         int count = panel->profileBarLayout.partCount;
         for (int i = 0; i < count; i++) {
             Layout_SetPartAlpha(&panel->profileBarLayout, i, color);
         }
-        *(Point *)&panel->profileBarLayout.pos = pos;
+        *(Pos2 *)&panel->profileBarLayout.pos = pos;
     }
 }

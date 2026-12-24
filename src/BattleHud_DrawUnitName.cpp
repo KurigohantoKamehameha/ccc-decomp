@@ -1,8 +1,8 @@
 #include "game/actor.h"
 #include "game/battle.h"
 #include "game/layout.h"
+#include "game/vec_copy.h"
 union LocalColor { struct { unsigned char r, g, b, a; }; int v; };
-struct __attribute__((aligned(16))) PartPos { float x, y, z; float X() const { return x; } float Y() const { return y; } };
 
 struct BattleUnitView : BattleUnit {
     int Id() const { return kind; }
@@ -12,14 +12,14 @@ struct BattleUnitView : BattleUnit {
 extern "C" {
 extern const char s_btl_name_00[1], s_btl_name_01[1];
 int Layout_FindPart(Layout *, const char *);
-void Layout_ReadPartPos3(Layout *, int, PartPos *);
+void Layout_ReadPartPos3(Layout *, int, Pos3 *);
 LocalColor Layout_GetPartColorNamed(Layout *, const char *);
 int Chara_GetKind(Actor *);
 int BattleHud_DrawImageRect(unsigned int, int, int, int, int, float, float, float, float, float, float);
 }
 extern "C" void BattleHud_DrawUnitName(BattleUnitView *view, int which, int pri)
 {
-    PartPos pos; LocalColor c;
+    Pos3 pos; LocalColor c;
     pos.x = 0.0f; pos.y = 0.0f; pos.z = 0.0f; c.v = 0;
     Battle *b = Battle_Get();
     int v = 0, u = 0, w = 80;

@@ -2,7 +2,7 @@
 #include "game/battle.h"
 #include "game/layout.h"
 #include "game/battle_hud.h"
-struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
+#include "game/vec_copy.h"
 union LocalColor { struct { unsigned char r, g, b, a; }; int v; };
 extern "C" int BattleHud_DrawSprite(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
 struct Actor; struct Hand { Actor *a; };
@@ -14,7 +14,7 @@ extern "C" {
 void Layout_ReadPartPosColor(void *, int, Vec3A *, LocalColor *);
 extern const char s_mp[1], s_list_no_00[1], s_icon[1], s_list_font[1], s_master_2[1], s_mst_mp[1], s_mst_mpgage[1];
 int Layout_FindPart(void *, const char *);
-void Layout_GetPartPos(void *, int, P2 *);
+void Layout_GetPartPos(void *, int, Pos2 *);
 LocalColor Layout_GetPartColorNamed(void *, const char *);
 int Master_GetEquipSkill(Actor *, int, int);
 int Skill_TryPayMp(int, void *, unsigned char);
@@ -42,13 +42,13 @@ extern "C" void BattleHud_DrawSkillList(BattleHud *hud)
     v.y = 0.0f;
     v.z = 0.0f;
     Layout_ReadPartPosColor(((char *)&hud->supportLayout), 4, &v, &c);
-    P2 icon(0.0f, 0.0f);
+    Pos2 icon(0.0f, 0.0f);
     Layout_GetPartPos(((char *)&hud->supportLayout), Layout_FindPart(((char *)&hud->supportLayout), s_mp), &icon);
-    P2 cost(0.0f, 0.0f);
+    Pos2 cost(0.0f, 0.0f);
     Layout_GetPartPos(((char *)&hud->supportLayout), Layout_FindPart(((char *)&hud->supportLayout), s_list_no_00), &cost);
-    P2 ic(0.0f, 0.0f);
+    Pos2 ic(0.0f, 0.0f);
     Layout_GetPartPos(((char *)&hud->supportLayout), Layout_FindPart(((char *)&hud->supportLayout), s_icon), &ic);
-    P2 name(0.0f, 0.0f);
+    Pos2 name(0.0f, 0.0f);
     Layout_GetPartPos(((char *)&hud->supportLayout), Layout_FindPart(((char *)&hud->supportLayout), s_list_font), &name);
     int top = hud->supportKind[hud->supportCursor] - hud->supportKind[hud->supportRow];
     int none = 1;
@@ -81,14 +81,14 @@ extern "C" void BattleHud_DrawSkillList(BattleHud *hud)
     int pct = 0;
     if (hp > 0)
         pct = (int)((float)max / (float)hp * 100.0f);
-    P2 q(0.0f, 0.0f);
+    Pos2 q(0.0f, 0.0f);
     Layout_GetPartPos(((char *)&hud->supportLayout), Layout_FindPart(((char *)&hud->supportLayout), s_master_2), &q);
     BattleHud_DrawSprite(q.x, q.y, 1.0f, 1.0f, 0.0f, (c.a << 24) | 0xFFFFFF, 0, 0, 0x1F40074, 0, 14, true, true);
-    P2 num(0.0f, 0.0f);
+    Pos2 num(0.0f, 0.0f);
     Layout_GetPartPos(((char *)&hud->supportLayout), Layout_FindPart(((char *)&hud->supportLayout), s_mst_mp), &num);
     c = Layout_GetPartColorNamed(((char *)&hud->supportLayout), s_mst_mp);
     BattleHud_DrawNumber4(max, (int)num.x, (int)num.y, c, 14, 0x1340016, 12);
-    P2 bar(0.0f, 0.0f);
+    Pos2 bar(0.0f, 0.0f);
     Layout_GetPartPos(((char *)&hud->supportLayout), Layout_FindPart(((char *)&hud->supportLayout), s_mst_mpgage), &bar);
     int bx = (int)bar.x, by = (int)bar.y;
     float fp = (float)pct;

@@ -1,12 +1,12 @@
 #include "game/battle_unit.h"
+#include "game/rng.h"
 struct Act { char pad0[0x1B90]; int charaId; char pad1B94[0x6C]; };
 struct BattleUnitView : BattleUnit {
     BattleUnitView *Sub() const { return (BattleUnitView *)master; }
 };
 extern "C" { int Story_IsEarly(void); int Flag_Get(int); int rand(void); int CharaSound_PlayVoice(int, int, int, int); extern int g_UnitVoicesPlayed; }
-struct Rn { unsigned int s; Rn() : s(rand()) {} unsigned short Next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 
-inline int Cn(Rn &g, int a, int b) { int i = g.Next() % 2; int r; if (i == 0) r = a; else r = b; return r; }
+inline int Cn(Rng &g, int a, int b) { int i = g.Next() % 2; int r; if (i == 0) r = a; else r = b; return r; }
 inline int Is4(int id) { if (id == 0x11 || id == 0x12 || id == 0x13 || id == 0x14) return 1; return 0; }
 inline int Fv(BattleUnitView *u) { int v = 0x48; BattleUnitView *t; if (u->kind == 0x1F && (t = (BattleUnitView *)u->foe) && t->master && t->Sub()->kind == 1) v = 0x49; return v; }
 extern "C" int BattleUnit_PlayVoice(BattleUnitView *unit, int kind, int x)
@@ -21,7 +21,7 @@ extern "C" int BattleUnit_PlayVoice(BattleUnitView *unit, int kind, int x)
         }
         if (v != -1) r = CharaSound_PlayVoice(unit->kind, v, 0, 0x7F);
     } else {
-    Rn g;
+    Rng g;
     switch (kind) {
     case 0x0: v = g.Next() % 100 < 50 ? 0x21 : 0x22; break;
     case 0x1: v = g.Next() % 100 < 50 ? 0x23 : 0x24; break;

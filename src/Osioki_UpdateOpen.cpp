@@ -1,6 +1,6 @@
 #include "game/layout.h"
 #include "game/osioki.h"
-struct Named { const char *name; int id; };
+#include "game/part_id.h"
 
 extern "C" {
 extern const char s_os_hp_00[1], s_sg_bg[1], s_bg_00[1], Osioki_UpdateMain_method[1];
@@ -26,10 +26,10 @@ void Osioki_UpdateOpen(Osioki *osioki)
         Layout_Setup(((char *)&osioki->sgLayout), 0x42C, 0x42C, 0x265, 0, 1);
         Layout_Setup(((char *)&osioki->hpLayout), 0x437, 0x433, 0x294, 0, 1);
         Layout_ShowPartNamed(((char *)&osioki->hpLayout), s_os_hp_00, 0);
-        Named a[1] = { { s_sg_bg, 0x134000C } };
+        PartId a[1] = { { s_sg_bg, 0x134000C } };
         for (unsigned int i = 0; i < 1; i++)
             Layout_SetPartNamed(((char *)&osioki->charaLayout), a[i].name, a[i].id);
-        Named b[1] = { { s_bg_00, 0x134000C } };
+        PartId b[1] = { { s_bg_00, 0x134000C } };
         for (unsigned int i = 0; i < 1; i++)
             Layout_SetPartNamed(((char *)&osioki->filterLayout), b[i].name, b[i].id);
         Layout_SetFlags(((char *)&osioki->startLayout), g_LayoutHidden);

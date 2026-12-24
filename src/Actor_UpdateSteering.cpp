@@ -1,19 +1,19 @@
 #include "game/vec.h"
 #include "game/actor.h"
 #include "game/game_camera.h"
+#include "game/vec_copy.h"
 extern "C" GameCamera *g_Camera;
-struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" {
-void Vfpu_Vec3Sub(V *, const V *, const V *);
-void Vfpu_Vec3Add(V *, const V *, const V *);
-void Vfpu_Vec3Scale(V *, const V *, float);
+void Vfpu_Vec3Sub(Pos3W *, const Pos3W *, const Pos3W *);
+void Vfpu_Vec3Add(Pos3W *, const Pos3W *, const Pos3W *);
+void Vfpu_Vec3Scale(Pos3W *, const Pos3W *, float);
 }
-inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Add(V &o, const V &a, const V &b) { V r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); }
-inline V operator-(const V &a, const V &b) { V o; V r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); return o; }
-inline V operator+(const V &a, const V &b) { V o; V r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); return o; }
-inline V operator*(const V &a, float k) { V o; V r; const V *q = &a; Vfpu_Vec3Scale(&r, q, k); Copy(o, r); return o; }
-inline void operator+=(V &a, const V &b) { V n; V *p = &n; Add(n, a, b); a = n; }
+inline void Copy(Pos3W &o, const Pos3W &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
+inline void Add(Pos3W &o, const Pos3W &a, const Pos3W &b) { Pos3W r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); }
+inline Pos3W operator-(const Pos3W &a, const Pos3W &b) { Pos3W o; Pos3W r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); return o; }
+inline Pos3W operator+(const Pos3W &a, const Pos3W &b) { Pos3W o; Pos3W r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); return o; }
+inline Pos3W operator*(const Pos3W &a, float k) { Pos3W o; Pos3W r; const Pos3W *q = &a; Vfpu_Vec3Scale(&r, q, k); Copy(o, r); return o; }
+inline void operator+=(Pos3W &a, const Pos3W &b) { Pos3W n; Pos3W *p = &n; Add(n, a, b); a = n; }
 struct Mat { Vec4A r[4]; };
 extern "C" { void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotX(Mat *, Mat *, float); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998CAC(Mat *, Mat *, Vec4A *); void func_08998BD4(Vec4A *, Mat *, Vec4A *); void *memcpy(void *, const void *, unsigned); double fabs(double); float sceVfpuScalarAtan2(float, float); }
 inline float WL(float a) { if (a < -3.1415927f) a += 6.2831855f; return a; }
@@ -21,7 +21,7 @@ inline float Wrap(float a) { if (a > 3.1415927f) a -= 6.2831855f; else a = WL(a)
 
 extern "C" {
 extern int g_StickSteerFlags; extern float g_StickSteerYaw;
-float Camera_GetYaw(void *); float Actor_GetStickTurn(Actor *, int *); float func_08988F74(float); float func_08988E4C(float); void Actor_SetRotationVec(Actor *, V *);
+float Camera_GetYaw(void *); float Actor_GetStickTurn(Actor *, int *); float func_08988F74(float); float func_08988E4C(float); void Actor_SetRotationVec(Actor *, Pos3W *);
 }
 extern "C" void Actor_UpdateSteering(Actor *actor)
 {
@@ -78,7 +78,7 @@ extern "C" void Actor_UpdateSteering(Actor *actor)
             ang += base;
             ang = Wrap(ang);
             Vec4A pos;
-            V rot;
+            Pos3W rot;
             Mat m;
             float x = actor->pos.x + actor->speed * actor->speedScale * func_08988F74(ang) * dt;
             float z = actor->pos.z + actor->speed * actor->speedScale * func_08988E4C(ang) * dt;

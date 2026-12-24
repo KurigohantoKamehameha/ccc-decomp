@@ -3,6 +3,7 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
 #include "game/game_camera.h"
+#include "game/battle_camera.h"
 extern "C" {
 void Vfpu_Vec3Sub(Vec3A *, const Vec3A *, const Vec3A *);
 void Vfpu_Vec3Add(Vec3A *, const Vec3A *, const Vec3A *);
@@ -14,13 +15,12 @@ inline void Copy(Vec3A &o, const Vec3A &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 inline void Add(Vec3A &o, const Vec3A &a, const Vec3A &b) { Vec3A r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); }
 inline void Mul(Vec3A &o, const Vec3A &a, float k) { Vec3A r; Vfpu_Vec3Scale(&r, &a, k); Copy(o, r); }
 inline void Nrm(Vec3A &o, const Vec3A &a) { const Vec3A *q = &a; Vec3A r; Vfpu_Vec3Normalize(&r, q); Copy(o, r); }
-struct Param { int who, kind; float f8, fC, f10, f14, f18, f1C, f20, f24; };
 
 struct BattleUnitView : BattleUnit {
     void Put(Vec3A *r) const { r->x = position.x; r->y = position.y; r->z = position.z; }
 };
 
-struct Pair { Param s[2]; int mode, frames; };
+struct Pair { BattleCameraKey s[2]; int mode, frames; };
 struct Table { char p00[0x7AC]; Pair a, b; };
 inline BattleUnitView *Pick(BattleUnitView **l, int i) { if (i < 0 || i >= 4) return 0; return l[i]; }
 struct UnitList { BattleUnit *list[4]; BattleUnit *Get(int i) { return Pick((BattleUnitView **)list, i); } };

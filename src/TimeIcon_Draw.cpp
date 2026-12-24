@@ -1,7 +1,7 @@
 #include "game/layout.h"
+#include "game/vec_copy.h"
 
-struct __attribute__((aligned(16))) Pos { float x, y; int z, w; Pos() {} Pos(float a, float b) { x = a; y = b; } };
-struct Surf0 { Pos pos; char p[0x10]; int color; char q[0x20]; virtual void v0(); virtual void v1(); };
+struct Surf0 { Pos2W pos; char p[0x10]; int color; char q[0x20]; virtual void v0(); virtual void v1(); };
 struct Surf : Surf0 { };
 struct S { char p[0x50]; char lay[0x60]; Surf surf[3]; };
 struct Info;
@@ -13,7 +13,7 @@ void SgEntry_Dtor(Info *, int);
 void Layout_SetPartNamed(Layout *, const char *, int);
 void Layout_Draw(Layout *);
 void *Layout_FindPart(Layout *, const char *);
-void Layout_GetPartPos(Layout *, void *, Pos *);
+void Layout_GetPartPos(Layout *, void *, Pos2W *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
 void Surface_SetResource(void *, int);
 extern const char s_0[1], s_day_no[1];
@@ -34,7 +34,7 @@ extern "C" void TimeIcon_Draw(S *s)
     Layout_SetPartNamed(lay, s_0, res);
     Layout_SetPartNamed(lay, s_day_no, n + res);
     Layout_Draw(lay);
-    Pos pos(0.0f, 0.0f);
+    Pos2W pos(0.0f, 0.0f);
     Layout_GetPartPos(lay, Layout_FindPart(lay, g_TimeIconPart), &pos);
     Color c = Layout_GetPartColorNamed(lay, g_TimeIconPart);
     int v = c.word;

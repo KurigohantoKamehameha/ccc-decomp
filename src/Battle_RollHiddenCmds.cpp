@@ -1,8 +1,8 @@
 #include "game/battle.h"
+#include "game/rng.h"
 
 
 extern "C" { int InfoRank_RollShownCount(int); void Battle_PickShownCmds(Battle *, int, int *, int); int Battle_GetInfoRank(Battle *, int, int, int); int rand(void); }
-struct Rn { unsigned int s; Rn() : s(rand()) {} unsigned short Next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 extern "C" void Battle_RollHiddenCmds(Battle *battle, int side)
 {
     if (battle->units[side]) {
@@ -15,7 +15,7 @@ extern "C" void Battle_RollHiddenCmds(Battle *battle, int side)
         ids[4] = 4;
         ids[5] = 5;
         Battle_PickShownCmds(battle, side, ids, n);
-        Rn g;
+        Rng g;
         for (int j = 0; j < 6; j++) {
             battle->side[side].used[j] = 1;
             for (int k = 0; k < n; k++)

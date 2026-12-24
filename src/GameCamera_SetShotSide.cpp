@@ -1,24 +1,20 @@
+#include "game/vec_copy.h"
 extern "C" {
 #include "game/battle.h"
 #include "game/game_camera.h"
 }
 
-struct __attribute__((aligned(16))) Position {
-    float x, y, z;
-    Position() {}
-    Position(const Position &p) : x(p.x), y(p.y), z(p.z) {}
-};
 
 struct Fighter {
     char pad00[4];
     Fighter *opponent;
     char pad08[0x28];
-    Position position;
+    Pos3 position;
 };
 
 
 
-extern "C" void Vfpu_Vec3Sub(Position *, const Position *, const Position *);
+extern "C" void Vfpu_Vec3Sub(Pos3 *, const Pos3 *, const Pos3 *);
 
 extern "C" void GameCamera_SetShotSide(GameCamera *view, int side)
 {
@@ -26,23 +22,23 @@ extern "C" void GameCamera_SetShotSide(GameCamera *view, int side)
     if (!battle) return;
     Fighter *fighter = (Fighter *)battle->shotUnit;
     Fighter *opponent = fighter->opponent;
-    Position first(fighter->position);
-    Position second(opponent->position);
-    Position forward, backward, delta, reverse;
+    Pos3 first(fighter->position);
+    Pos3 second(opponent->position);
+    Pos3 forward, backward, delta, reverse;
     switch (side) {
     case 0:
         Vfpu_Vec3Sub(&delta, &first, &second);
         forward.x = delta.x;
         forward.y = delta.y;
         forward.z = delta.z;
-        (*(Position *)&view->shotForward) = forward;
+        (*(Pos3 *)&view->shotForward) = forward;
         break;
     case 1:
         Vfpu_Vec3Sub(&reverse, &second, &first);
         backward.x = reverse.x;
         backward.y = reverse.y;
         backward.z = reverse.z;
-        (*(Position *)&view->shotForward) = backward;
+        (*(Pos3 *)&view->shotForward) = backward;
         break;
     }
 }

@@ -1,54 +1,42 @@
+#include "game/name_entry.h"
+
 extern "C" {
 
-typedef struct {
-    int index;
-    char family[12];
-    char given[12];
-    char nickname[12];
-    unsigned char option, variant;
-} NameValues;
 
-typedef struct {
-    char pad00[0x2A8];
-    char state[0x14];
-    NameValues names;
-    char pad2E8[0x40];
-    int first, last, nick;
-    char pad334[0xC];
-    unsigned char nextField;
-} NameEntry;
 
-extern void NameEntry_SetParam(void *, const NameValues *);
+
+
+extern void NameEntry_SetParam(void *, const NameEntryParams *);
 extern void Se_Play(int);
 
 void NameEntry_WriteFamilyNameChar(NameEntry *entry, const char *character)
 {
     if (!character)
         return;
-    int next = entry->first + 1;
+    int next = entry->familyCursor + 1;
     if (next == 4)
-        entry->nextField = 1;
+        entry->edited = 1;
     else if (next > 4)
         return;
-    NameValues values;
+    NameEntryParams values;
     Se_Play(8);
-    values.index = entry->names.index;
+    values.index = entry->params.index;
     int aI = 0;
     do {
-        values.family[aI] = entry->names.family[aI];
+        values.givenName[aI] = entry->params.givenName[aI];
         aI++;
     } while (aI < 12);
     for (int aI = 0; aI <= 11; aI++)
-        values.given[aI] = entry->names.given[aI];
+        values.familyName[aI] = entry->params.familyName[aI];
     for (int aI = 0; aI <= 11; ++aI)
-        values.nickname[aI] = entry->names.nickname[aI];
-    values.option = entry->names.option;
-    values.variant = entry->names.variant;
-    next = 2 * entry->first;
-    values.given[next] = character[0];
-    values.given[next + 1] = character[1];
-    ++entry->first;
-    NameEntry_SetParam(entry->state, &values);
+        values.nickName[aI] = entry->params.nickName[aI];
+    values.tableColumn = entry->params.tableColumn;
+    values.tableRow = entry->params.tableRow;
+    next = 2 * entry->familyCursor;
+    values.familyName[next] = character[0];
+    values.familyName[next + 1] = character[1];
+    ++entry->familyCursor;
+    NameEntry_SetParam(((char *)&entry->state), &values);
 }
 
 }

@@ -2,11 +2,11 @@
 #include "game/protos.h"
 #include "game/layout.h"
 #include "game/sg_dir.h"
-struct PMF { short d; short i; void *f; };
+#include "game/state_prop.h"
 
-extern "C" struct PMF SgDir_Unload_method;
+extern "C" Pmf SgDir_Unload_method;
 extern "C" void SgDir_SetPhase(void *, int);
-extern "C" void SgDir_SetState(void *, const struct PMF *, bool);
+extern "C" void SgDir_SetState(void *, const Pmf *, bool);
 extern "C" void SgDir_UpdateClose(struct SgDir *dir)
 {
     switch (dir->state.phase) {

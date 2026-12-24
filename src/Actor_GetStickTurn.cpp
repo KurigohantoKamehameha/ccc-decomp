@@ -1,26 +1,26 @@
 #include "game/vec.h"
 #include "game/actor.h"
 #include "game/game_camera.h"
+#include "game/vec_copy.h"
 extern "C" GameCamera *g_Camera;
-struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" {
-void Vfpu_Vec3Normalize(V *, const V *);
+void Vfpu_Vec3Normalize(Pos3W *, const Pos3W *);
 }
-inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Nrm(V &o, const V &a) { V r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
+inline void Copy(Pos3W &o, const Pos3W &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
+inline void Nrm(Pos3W &o, const Pos3W &a) { Pos3W r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
 struct Mat { Vec4A r[4]; };
 
 extern "C" {
 void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998BD4(Vec4A *, Mat *, Vec4A *); float sceVfpuScalarAtan2(float, float);
-float func_08998954(const V *, const V *); void func_08998984(V *, const V *, const V *); float func_0898946C(float); float Camera_GetYaw(void *);
+float func_08998954(const Pos3W *, const Pos3W *); void func_08998984(Pos3W *, const Pos3W *, const Pos3W *); float func_0898946C(float); float Camera_GetYaw(void *);
 extern int g_StickSteerFlags; extern float g_StickSteerYaw;
 }
-inline void Apply(V &v, Mat &m) { Vec4A r, q; q.x = v.x; q.y = v.y; q.z = v.z; q.w = 1.0f; func_08998BD4(&r, &m, &q); if (r.w != 0.0f) { v.x = r.x / r.w; v.y = r.y / r.w; v.z = r.z / r.w; } else { v.x = r.x; v.y = r.y; v.z = r.z; } }
+inline void Apply(Pos3W &v, Mat &m) { Vec4A r, q; q.x = v.x; q.y = v.y; q.z = v.z; q.w = 1.0f; func_08998BD4(&r, &m, &q); if (r.w != 0.0f) { v.x = r.x / r.w; v.y = r.y / r.w; v.z = r.z / r.w; } else { v.x = r.x; v.y = r.y; v.z = r.z; } }
 extern "C" float Actor_GetStickTurn(Actor *actor, int *out)
 {
-    V t;
+    Pos3W t;
     Mat m;
-    V fwd, in, n;
+    Pos3W fwd, in, n;
     char *view = ((char *)&g_Camera->camera);
     int moved = 0;
     fwd.x = 0.0f;
@@ -64,7 +64,7 @@ extern "C" float Actor_GetStickTurn(Actor *actor, int *out)
         *out = moved;
     if (moved) {
         Nrm(n, in);
-        V *pn = &n;
+        Pos3W *pn = &n;
         in = n;
         float yaw;
         if (actor->kind != 0 || !(g_StickSteerFlags & 1))

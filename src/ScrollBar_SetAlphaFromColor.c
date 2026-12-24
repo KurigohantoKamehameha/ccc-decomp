@@ -1,7 +1,7 @@
 #include "game/scroll_bar.h"
+#include "game/types.h"
 
-typedef struct Col { unsigned char r, g, b, a; } Col;
-typedef union UC { unsigned int i; Col c; } UC;
+typedef union UC { unsigned int i; Color c; } UC;
 
 
 void ScrollBar_SetAlphaFromColor(ScrollBar *bar, int col)

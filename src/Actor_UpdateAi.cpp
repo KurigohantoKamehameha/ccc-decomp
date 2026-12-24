@@ -1,6 +1,7 @@
 #include "game/actor.h"
 #include "game/script.h"
 #include "game/save.h"
+#include "game/rng.h"
 struct Par { char p[0x24]; int attackRate, pauseRate, pauseMax, pauseMin; };
 
 extern "C" {
@@ -16,7 +17,6 @@ void Actor_ResetAiPause(Actor *);
 void Actor_HaltMove(Actor *);
 void Actor_RestartAiCycle(Actor *);
 }
-struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 inline int Range(int hi, int lo) { int n = hi - lo; if (n == 0) return lo; return lo + rand() % n; }
 extern "C" void Actor_UpdateAi(Actor *actor)
 {
@@ -67,7 +67,7 @@ extern "C" void Actor_UpdateAi(Actor *actor)
                     Actor_RestartAiCycle(actor);
             } else if (actor->aiCycleWait && --actor->aiCycleWait == 0) {
                 Rng g;
-                actor->aiCycleActive = g.next() % 90 + 60;
+                actor->aiCycleActive = g.Next() % 90 + 60;
             }
         }
     }

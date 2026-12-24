@@ -1,6 +1,7 @@
 #ifndef GAME_INFO_MATRIX_H
 #define GAME_INFO_MATRIX_H
 
+#include "game/byte_flag.h"
 #include "game/layout.h"
 #include "game/state_prop.h"
 #include "game/panel_surface.h"
@@ -13,10 +14,10 @@ typedef struct InfoMatrixParams {
     int scroll;
     int slot;
     unsigned char finished;
-    unsigned char fD;
-#ifdef __cplusplus
-    InfoMatrixParams() {}
-    InfoMatrixParams(const InfoMatrixParams &o) { chara = o.chara; scroll = o.scroll; slot = o.slot; finished = o.finished; fD = o.fD; }
+    ByteFlag fD;
+#if defined(__cplusplus) && (defined(__GNUC__) || !defined(__SNC__))
+    bool operator==(const InfoMatrixParams &o) const { return chara == o.chara && scroll == o.scroll && slot == o.slot && finished == o.finished && fD == o.fD; }
+    bool operator!=(const InfoMatrixParams &o) const { return !(*this == o); }
 #endif
 } InfoMatrixParams;
 

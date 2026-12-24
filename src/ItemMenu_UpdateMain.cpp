@@ -1,7 +1,7 @@
 #include "game/layout.h"
 #include "game/item_menu.h"
-struct PMF { int off; void *fn; };
-struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
+#include "game/vec_copy.h"
+#include "game/state_prop.h"
 
 
 struct Bar { char p[0x80]; bool f80; char q[0x1B]; };
@@ -12,8 +12,8 @@ int ItemMenu_CountEquips(ItemMenu *);
 bool MenuInput_IsCrossPressed(bool);
 bool MenuInput_IsLeftRightShoulderPressed(int);
 bool MenuInput_IsSquarePressed(int);
-extern const PMF ItemMenu_UpdateClose_method;
-void ItemMenu_SetState(void *, const PMF &, bool);
+extern const MethodPtr ItemMenu_UpdateClose_method;
+void ItemMenu_SetState(void *, const MethodPtr &, bool);
 void ItemMenu_SetParam(void *, const ItemMenuParams *);
 void Se_Play(int);
 extern const char *g_ItemMenuShar32x32CsrPart, *g_ItemMenuItemTab00Part, *g_ItemMenuItemTtl02Part;
@@ -27,7 +27,7 @@ void ScrollBar_ToTop(void *);
 void ScrollBar_ScrollDown(void *, bool);
 void ScrollBar_ToEnd(void *);
 void ScrollBar_ScrollUp(void *, bool);
-void Layout_SetPartOffsetNamed(void *, const char *, P2 *);
+void Layout_SetPartOffsetNamed(void *, const char *, Pos2 *);
 }
 inline int Count(ItemMenu *s) { return s->tab == 0 ? ItemMenu_CountItems(s) : ItemMenu_CountEquips(s); }
 inline int Min(int a, int b) { return a < b ? a : b; }
@@ -103,7 +103,7 @@ extern "C" void ItemMenu_UpdateMain(ItemMenu *menu)
         }
     }
     int row = menu->tab == 0 ? t.itemRow : t.equipRow;
-    P2 pos(0.0f, (float)row * 21.0f);
+    Pos2 pos(0.0f, (float)row * 21.0f);
     Layout_SetPartOffsetNamed(((char *)&menu->layout), g_ItemMenuShar32x32CsrPart, &pos);
     ItemMenu_SetParam(((char *)&menu->state), &t);
 }

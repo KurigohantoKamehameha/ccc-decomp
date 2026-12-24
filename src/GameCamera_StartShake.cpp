@@ -1,15 +1,12 @@
-struct __attribute__((aligned(16))) Position {
-    float x, y, z;
-    Position(const Position &p) : x(p.x), y(p.y), z(p.z) {}
-};
+#include "game/vec_copy.h"
 
 typedef struct {
     char pad00[0x48];
     unsigned flags;
     char pad4C[0x330 - 0x4C];
-    Position center, point;
+    Pos3 center, point;
     char pad350[0x190];
-    Position startPoint, startCenter;
+    Pos3 startPoint, startCenter;
     int elapsed, duration;
     float first, second;
     int mode;
@@ -24,8 +21,8 @@ extern float g_CameraShakePhaseX, g_CameraShakePhaseY;
 void GameCamera_StartShake(OrbitState *state, int mode, int duration, float first, float second)
 {
     OrbitState *stateValue = state;
-    state->startPoint = Position(state->point);
-    stateValue->startCenter = Position(stateValue->center);
+    state->startPoint = Pos3(state->point);
+    stateValue->startCenter = Pos3(stateValue->center);
     state->mode = mode;
     if (duration == -1)
         state->immediate = 1;

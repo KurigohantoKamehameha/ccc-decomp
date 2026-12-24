@@ -9,6 +9,10 @@ struct BattleView : Battle {
 
 
 
+
+
+
+
 struct H { char pad0[0x74]; int link; };
 
 struct Gs { char pad0[0x4]; int flags; };

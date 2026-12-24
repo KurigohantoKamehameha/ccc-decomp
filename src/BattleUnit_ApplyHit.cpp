@@ -1,13 +1,13 @@
+#include "game/vec_copy.h"
 struct Group { unsigned int flags[3]; };
 struct Unit;
 struct Res { int dmg, action; Unit *src; unsigned sound; int bone, effect, slot, extra; };
-struct V { float x, y, z; int w; V() {} V(float a, float b, float c) : x(a), y(b), z(c) {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} } __attribute__((aligned(16)));
 struct Id { int v; }; inline Id IdM(int a) { Id r; r.v = a; return r; }
 union Iu { int v; unsigned u; void operator=(int a) { v = a; } };
 struct Sx { int x; };
 struct Sa { int x; }; struct Sb { int x; }; struct Sc { unsigned x; }; struct Sd { long x; }; union Ua { int x; unsigned y; }; struct Sh { unsigned x : 32; }; struct Bf { int x : 32; };
 union Bits { Sa sa; Sb sb; Sc sc; Sd sd; Ua ua; Sh sh; Bf bf; int v; unsigned int u; long l; unsigned long ul; Sx s; void Set(int m) { v |= m; } void Clear(int m) { v &= ~m; } bool Has(unsigned int m) const { return (u & m) != 0; } void Set2(int m) { l |= m; } void Clear2(int m) { s.x &= ~m; } bool Has2(unsigned int m) const { return (u & m) != 0; } };
-struct A { int frame, source; Bits sound; int bone, effect, addsEffect, action; V v; unsigned char b30, b31; A() { action = -1; addsEffect = -1; frame = -1; source = 0; v = V(0.0f, 0.0f, 0.0f); b30 = 1; b31 = 0; } };
+struct A { int frame, source; Bits sound; int bone, effect, addsEffect, action; Pos3W v; unsigned char b30, b31; A() { action = -1; addsEffect = -1; frame = -1; source = 0; v = Pos3W(0.0f, 0.0f, 0.0f); b30 = 1; b31 = 0; } };
 struct Contrib { int count; int turns[2]; int vals[2]; Contrib() { count = 0; for (int i = 0; i < 2; i++) { vals[i] = 0; turns[i] = 0; } } };
 struct Args { Unit *src, *dst; int slot; Contrib c0, c1, c2, c3, c4, c5, c6; };
 inline int Clamp(const int &v, const int &lo, const int &hi) { return v < lo ? lo : hi < v ? hi : v; }

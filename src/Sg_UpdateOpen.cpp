@@ -1,15 +1,15 @@
 #include "game/layout.h"
+#include "game/vec_copy.h"
 
 extern "C" {
 struct Uc { unsigned char v; Uc() {} Uc(const Uc &o) { v = o.v; } };
 struct Info { int a, b, c, d, e; unsigned char f, g, h; Uc i; };
 struct T { int w[0x40]; };
-struct __attribute__((aligned(16))) V { float x, y; V() {} V(float a, float b) { x = a; y = b; } };
 union Color { int word; unsigned char rgba[4]; };
 
 struct S { char p[0x50]; char layout[0x60], layoutB0[0x60], layout110[0x60], profileLayout[0x60], profileBarLayout[0x60]; char seq[0x10]; int state; Info info; char f25C[4]; Layout ind; char asset[0x32E0]; T t; char q[0x44]; int openMode, openChara, savedVoice; char profileReady; };
 extern int g_LayoutHidden; extern const char Sg_UpdateMain_method[1], Sg_Unload_method[1];
-T SgList_Get(void); void SgList_Dtor(T *, int); void Layout_Setup(void *, int, int, int, unsigned char, unsigned char); void Layout_SetLayer(void *, int); void Layout_SetFlags(void *, int); void Layout_ClearFlags(void *, int); void Sg_SetupListParts(S *); void SgAsset_Request(void *, int, int); void MenuIndicator_Init(Layout *); void Layout_OverridePartColor(void *, int, Color); void Layout_SetAllPartOffsets(void *, V *); void Layout_SetPriority(void *, int); void Layout_PlayMotion(void *, int, unsigned char, unsigned char); void Sg_SetPhase(void *, int); const char *Sg_GetCharaPakName(S *, int); void Pak_Request(const char *, int, int, int, int); void Layout_SkipToEnd(void *); void Sg_SetParam(void *, Info *); int Layout_IsMotionStop(void *); void Sg_SetState(void *, const char *, int); int Pak_PendingCount(void); bool Sg_LoadChara(S *, int);
+T SgList_Get(void); void SgList_Dtor(T *, int); void Layout_Setup(void *, int, int, int, unsigned char, unsigned char); void Layout_SetLayer(void *, int); void Layout_SetFlags(void *, int); void Layout_ClearFlags(void *, int); void Sg_SetupListParts(S *); void SgAsset_Request(void *, int, int); void MenuIndicator_Init(Layout *); void Layout_OverridePartColor(void *, int, Color); void Layout_SetAllPartOffsets(void *, Pos2 *); void Layout_SetPriority(void *, int); void Layout_PlayMotion(void *, int, unsigned char, unsigned char); void Sg_SetPhase(void *, int); const char *Sg_GetCharaPakName(S *, int); void Pak_Request(const char *, int, int, int, int); void Layout_SkipToEnd(void *); void Sg_SetParam(void *, Info *); int Layout_IsMotionStop(void *); void Sg_SetState(void *, const char *, int); int Pak_PendingCount(void); bool Sg_LoadChara(S *, int);
 }
 inline void Tint3(S *s, Layout *d, Color c) { for (int i = 0; i < s->ind.partCount; i++) Layout_OverridePartColor(d, i, c); }
 extern "C" void Sg_UpdateOpen(S *menu)
@@ -19,7 +19,7 @@ extern "C" void Sg_UpdateOpen(S *menu)
     switch (menu->state) {
     case 0: {
         T t = SgList_Get();
-        V p;
+        Pos2 p;
         menu->t = t;
         SgList_Dtor(&t, 2);
         Layout_Setup(menu->layout, 0x429, 0x429, 0x258, 0, 1);

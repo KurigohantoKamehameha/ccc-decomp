@@ -1,13 +1,10 @@
 #include "game/vec.h"
+#include "game/chara_rotation_list.h"
+
 
 typedef struct {
     int id;
-    float x, y, z, speed, angle;
-} Rotation;
-
-typedef struct {
-    int id;
-    Rotation *entries;
+    CharaRotation *entries;
     int count;
     unsigned char active;
 } RotationList;
@@ -25,7 +22,7 @@ void CharaRotationList_UpdatePart(RotationList *list, int index, Part *part, int
     int i;
     for (i = 0; i < list->count; ++i) {
         if (part->id == list->entries[i].id) {
-            Rotation *entry = &list->entries[i];
+            CharaRotation *entry = &list->entries[i];
             list->entries[i].angle += entry->speed;
             Vec4A axis;
             axis.x = 0.0f;

@@ -1,24 +1,24 @@
 #include "game/layout.h"
+#include "game/vec_copy.h"
 
-struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 union Color { struct { unsigned char r, g, b, a; }; int v; };
-struct Surface { P2 pos; char p[0x10]; union { int col; Color c; }; int layer, priority, image, f30, flags; void Show(); void SetCol(Color k) { col = k.v; } void SetCol2(const Color &k) { col = k.v; } void SetC(Color k) { c = k; } void SetCR(const Color &k) { c = k; } void SetCP(const Color *k) { c = *k; } void SetPos(const P2 &p) { pos = p; } void SetPos2(P2 p) { pos = p; } };
+struct Surface { Pos2 pos; char p[0x10]; union { int col; Color c; }; int layer, priority, image, f30, flags; void Show(); void SetCol(Color k) { col = k.v; } void SetCol2(const Color &k) { col = k.v; } void SetC(Color k) { c = k; } void SetCR(const Color &k) { c = k; } void SetCP(const Color *k) { c = *k; } void SetPos(const Pos2 &p) { pos = p; } void SetPos2(Pos2 p) { pos = p; } };
 struct S { char p[0xB0]; Layout lB0; char pad110[0x17FC]; char texts[0x234]; float pulse; };
 extern "C" {
 extern int D_08A2D960, D_08A2D964, D_08A2D968, D_08A2D96C, D_08A2D970;
-extern P2 D_08A2D980, D_08A2D990, D_08A2D9A0, D_08A2D9B0, D_08A2D9C0;
+extern Pos2 D_08A2D980, D_08A2D990, D_08A2D9A0, D_08A2D9B0, D_08A2D9C0;
 extern float g_DefaultTextSize;
 extern int g_SurfaceHidden;
 int Layout_FindPart(Layout *, const char *);
-void Layout_GetPartPos(Layout *, int, P2 *);
+void Layout_GetPartPos(Layout *, int, Pos2 *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
-void Text_DrawFormattedVec(P2 *, P2 *, P2 *, const char *, int, Color, int, int, int);
+void Text_DrawFormattedVec(Pos2 *, Pos2 *, Pos2 *, const char *, int, Color, int, int, int);
 }
 inline void Surface::Show() { flags &= ~g_SurfaceHidden; }
-extern "C" P2 func_089986A8(const P2 &, const P2 &);
-inline P2 operator+(const P2 &a, const P2 &b) { return func_089986A8(a, b); }
-inline P2 &operator+=(P2 &a, const P2 &b) { a = a + b; return a; }
-extern "C" void InfoMatrix_DrawEntry(S *s, const char *text1, const char *text2, const char *part1, const char *part2, const char *part3, const P2 &off1, const P2 &off2, const P2 &off3, int unused, Surface *surf, bool icon, bool sel)
+extern "C" Pos2 func_089986A8(const Pos2 &, const Pos2 &);
+inline Pos2 operator+(const Pos2 &a, const Pos2 &b) { return func_089986A8(a, b); }
+inline Pos2 &operator+=(Pos2 &a, const Pos2 &b) { a = a + b; return a; }
+extern "C" void InfoMatrix_DrawEntry(S *s, const char *text1, const char *text2, const char *part1, const char *part2, const char *part3, const Pos2 &off1, const Pos2 &off2, const Pos2 &off3, int unused, Surface *surf, bool icon, bool sel)
 {
     if (!D_08A2D960)
     {
@@ -58,7 +58,7 @@ extern "C" void InfoMatrix_DrawEntry(S *s, const char *text1, const char *text2,
     }
     if (text1 && text2 && part1 && part2 && part3)
     {
-        P2 pos(0.0f, 0.0f);
+        Pos2 pos(0.0f, 0.0f);
         Color c;
         Layout_GetPartPos(&s->lB0, Layout_FindPart(&s->lB0, part1), &pos);
         pos += off1;

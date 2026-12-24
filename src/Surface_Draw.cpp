@@ -28,8 +28,8 @@ extern "C" void Surface_Draw(Surface *surface)
     int flip = 0;
     if (HasFlag(surface->flags, 4)) flip |= 1;
     if (HasFlag(surface->flags, 8)) flip |= 2;
-    float x = surface->x;
-    float y = surface->y;
+    float x = surface->pos.x;
+    float y = surface->pos.y;
     int width = 0, height = 0;
     if (surface->enabled == 1) {
         width = surface->width;

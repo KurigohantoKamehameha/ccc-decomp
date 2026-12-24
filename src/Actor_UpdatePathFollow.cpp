@@ -1,27 +1,27 @@
 #include "game/vec.h"
 #include "game/actor.h"
-struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
+#include "game/vec_copy.h"
 extern "C" {
-void Vfpu_Vec3Sub(V *, const V *, const V *);
-void Vfpu_Vec3Add(V *, const V *, const V *);
-void Vfpu_Vec3Scale(V *, const V *, float);
-void Vfpu_Vec3Normalize(V *, const V *);
+void Vfpu_Vec3Sub(Pos3W *, const Pos3W *, const Pos3W *);
+void Vfpu_Vec3Add(Pos3W *, const Pos3W *, const Pos3W *);
+void Vfpu_Vec3Scale(Pos3W *, const Pos3W *, float);
+void Vfpu_Vec3Normalize(Pos3W *, const Pos3W *);
 float Vfpu_Sqrtf(float);
 }
-inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Sub(V &o, const V &a, const V &b) { V r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
-inline void Add(V &o, const V &a, const V &b) { const V *q = &b; V r; Vfpu_Vec3Add(&r, &a, q); Copy(o, r); }
-inline void Mul(V &o, const V &a, float k) { V r; Vfpu_Vec3Scale(&r, &a, k); Copy(o, r); }
-inline void Nrm(V &o, const V &a) { V r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
-inline float Len(const V &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
+inline void Copy(Pos3W &o, const Pos3W &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
+inline void Sub(Pos3W &o, const Pos3W &a, const Pos3W &b) { Pos3W r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
+inline void Add(Pos3W &o, const Pos3W &a, const Pos3W &b) { const Pos3W *q = &b; Pos3W r; Vfpu_Vec3Add(&r, &a, q); Copy(o, r); }
+inline void Mul(Pos3W &o, const Pos3W &a, float k) { Pos3W r; Vfpu_Vec3Scale(&r, &a, k); Copy(o, r); }
+inline void Nrm(Pos3W &o, const Pos3W &a) { Pos3W r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
+inline float Len(const Pos3W &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
 
 extern "C" { const Vec3 *Field_GetPoint(int, int *); void Actor_SetPos(Actor *, float, float, float); void Actor_SetRotY(Actor *, float); float Actor_GetYaw(Actor *); float sceVfpuScalarAtan2(float, float); float Angle_AbsDiffRad(float, float); double fabs(double); extern const double g_PathTurnEpsilon; }
 extern "C" void Actor_UpdatePathFollow(Actor *actor)
 {
-    V p0, p1, dir, d;
+    Pos3W p0, p1, dir, d;
     int count;
-    V t, n, t2;
-    V *pt = &t, *pt2 = &t2;
+    Pos3W t, n, t2;
+    Pos3W *pt = &t, *pt2 = &t2;
     if (!(actor->followFlags & 1) || (actor->followFlags & 2))
         return;
     const Vec3 *pts = Field_GetPoint(actor->followPath, &count);
@@ -39,7 +39,7 @@ extern "C" void Actor_UpdatePathFollow(Actor *actor)
     float seg = Len(dir);
     Nrm(t, dir);
     dir = t;
-    Sub(t, *(V *)&actor->position, p0);
+    Sub(t, *(Pos3W *)&actor->position, p0);
     d = t;
     float dist = Len(d);
     float step;
@@ -75,7 +75,7 @@ extern "C" void Actor_UpdatePathFollow(Actor *actor)
     } else
         step = actor->followSpeed;
     Mul(n, dir, step);
-    Add(t, *(V *)&actor->position, n);
+    Add(t, *(Pos3W *)&actor->position, n);
     p0 = t;
     Actor_SetPos(actor, p0.x, p0.y, p0.z);
     if (actor->followFlags & 8) {

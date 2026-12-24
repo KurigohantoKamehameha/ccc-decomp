@@ -1,18 +1,10 @@
 #include "game/actor.h"
+#include "game/rng.h"
 
 extern "C" int rand(void);
 
 namespace {
 
-struct Random {
-    unsigned int state;
-    Random() : state(rand()) {}
-    unsigned short Next()
-    {
-        state = state * 0x343FDu + 0x269EC3u;
-        return (state >> 16) & 0x7FFF;
-    }
-};
 
 }
 
@@ -33,7 +25,7 @@ extern "C" int Actor_RollPartnerGuard(Actor *actor)
     if (FieldStatus_GetFlags() & 0x20) {
         return 1;
     }
-    Random random;
+    Rng random;
     if (random.Next() % 30 < 10) {
         return 1;
     }

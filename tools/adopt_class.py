@@ -10,22 +10,27 @@ and named fXXX by offset. Nothing is written unless the source still compiles to
 --absorb names an older header whose structs the new one replaces.
 
   python3 tools/adopt_class.py game/osioki.h Osioki --prefix Osioki_ --global g_Osioki [files...]
+  python3 tools/adopt_class.py --list list.txt    lines of HEADER TYPE PREFIX GLOBAL, all sources at once, headers unchanged
 """
 import argparse
+import multiprocessing as mp
 import os
 import re
 import sys
+from concurrent.futures import ProcessPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import adopt_types as at
 import adopt_vectors
 import matches
+import rename_private
 from adopt_header import Layout, PRIM, strip_methods
 
 ROOT = matches.ROOT
 PLAN = at.plan
 PATHS = {}
 FORCED = []
+KEEP = []
 NUM = r'(?:0x[0-9A-Fa-f]+|\d+)'
 SCALAR = {'undefined4': 'int', 'undefined2': 'unsigned short', 'undefined1': 'unsigned char', 'undefined': 'unsigned char',
           'uint': 'unsigned int', 'ushort': 'unsigned short', 'byte': 'unsigned char', 'uchar': 'unsigned char',
@@ -98,7 +103,7 @@ class Raw:
             return '%s->%s' % (self.var, p), None
         if leaf_at(self.lay, self.tname, off, size, None):
             raise KeyError('kind of 0x%X' % off)
-        if off < 0x30 and self.big:
+        if off < 0x34 and self.big:
             raise KeyError('offset 0x%X is in the list base' % off)
         self.add[off] = (size, '%s f%X;' % ('void *' if ptr else base, off))
         return '%s->f%X' % (self.var, off), None
@@ -207,6 +212,8 @@ def plan_cast(rest, ptype, tname, lay_file, lay_h):
                 ren[fname] = path
                 continue
         elif any(a <= off and off + s * n <= b for a, b in pads) and off + s * n <= tsize:
+            if off < 0x34 and any(f[0] == 'vtable' and f[1] == 0x44 for f in lay_h.layout(tname)[0]):
+                return None, 'field %s at 0x%X is in the task base' % (fname, off)
             path = 'f%X' % off
             ct = types.get(fname, 'int') if kind[0] != 'struct' and types.get(fname) else 'char'
             if ct.endswith('*'):
@@ -306,6 +313,8 @@ def write(path, text):
 def attempt(path, name, flags, tname, header, new, add):
     hpath = os.path.join(ROOT, 'include', header)
     old = open(hpath).read()
+    if add and KEEP:
+        return False, 'needs new fields ' + ' '.join(d for _, d in add.values())
     try:
         if add:
             write(hpath, at.insert_fields(old, tname, add))
@@ -318,6 +327,10 @@ def attempt(path, name, flags, tname, header, new, add):
     except KeyError as e:
         ok, why = False, 'header: %s' % e
     if ok:
+        for cast in (r'\(\((?:char|int|void) \*\)(&[\w.>\[\]-]+)\)', r'\(\*\((?:int|void \*|unsigned char) \*\)&([\w.>\[\]-]+)\)'):
+            tidy = re.sub(cast, r'\1', new)
+            if tidy != new and at.compare(name, tidy, flags)[0]:
+                new = tidy
         write(path, new)
         at.HEADERS.clear()
         return True, ''
@@ -343,21 +356,15 @@ def unify(text, ptype, tname, ctx):
             meth = methods_of(mine[q][0])
             if re.search(r'\b(?!%s\b)\w+\s*\(' % re.escape(q), re.sub(r'\{.*?\}', '', re.sub(r':[^{]*', '', meth), flags=re.S)):
                 continue
-            theirs = {(o, z, at.kind_of(k)): p for o, z, k, p in lay_h.leaves(h) if not p.split('.')[-1].startswith('pad')}
-            ren = {}
-            for o, z, k, p in lay_file.leaves(q):
-                new = theirs.get((o, z, at.kind_of(k)))
-                if new and new != p:
-                    ren[p] = new
-            a, b = mine[q][1:]
-            new = text[:a] + text[b:]
-            own = set(re.findall(r'\b%s\s*(?:const\s*)?[*&]*\s*(?:const\s+)?(\w+)\s*(?=[;,=()\[{])' % re.escape(q), new)) | {fname}
-            for decl in re.findall(r'\b%s\s+([^;(){}]*);' % re.escape(q), new):
-                own |= set(re.findall(r'\w+', re.sub(r'\[[^\]]*\]|=[^,]*', '', decl)))
+            theirs = {(o, z): f for f, o, z, k, d in lay_h.layout(h)[0] if not f.startswith('pad')}
+            ren = {f: theirs[o, z] for f, o, z, k, d in lay_file.layout(q)[0] if theirs.get((o, z), f) != f}
+            new = text
             if ren:
-                pat = '|'.join(re.escape(x) for x in sorted(ren, key=len, reverse=True))
-                new = re.sub(r'\b(%s)((?:\[[^\]]*\])?\s*(?:\.|->)\s*)(%s)(?![\w\[])' % ('|'.join(map(re.escape, own)), pat),
-                             lambda m: m.group(1) + m.group(2) + ren[m.group(3)], new)
+                new, note = rename_private.rename(new, q, ren)
+                if note and not note.startswith('no '):
+                    continue
+            a, b = Layout(new).bodies[q][1:]
+            new = new[:a] + new[b:]
             new = re.sub(r'\bstruct\s+%s\s*;[ \t]*\n?' % re.escape(q), '', new)
             new = re.sub(r'\b(?:struct\s+)?%s\b' % re.escape(q), h, new)
             text = new.lstrip('\n')
@@ -473,7 +480,35 @@ def convert(path, flags, tname, header, prefixes, globs, olds=()):
     return 'skip: ' + '; '.join(dict.fromkeys(why)) if why else ''
 
 
+def one(job):
+    path, flags, prefix, globs, private, tname, header = job
+    FORCED[:] = private
+    KEEP[:] = [1]
+    try:
+        return path, tname, convert(os.path.join(ROOT, path), flags, tname, header, prefix, globs)
+    except Exception as e:
+        return path, tname, 'skip: %s %s' % (type(e).__name__, e)
+
+
+def many(listing):
+    """One line per class: HEADER TYPE PREFIX GLOBAL. Headers stay as they are, so the sources are independent."""
+    rows, jobs = matches.load(), []
+    for line in open(listing):
+        h, tname, prefix, *globs = line.split()
+        for p in sorted(rows):
+            if p.count('/') == 1 and os.path.basename(p).startswith(prefix) and re.search(r'\bstruct\b[^;(){}]*(?:\(\([^{}]*\)\)[^;(){}]*)?\{', open(os.path.join(ROOT, p)).read()):
+                jobs.append((p, matches.flagset(*rows[p][1:]), [prefix], globs, [], tname, 'game/%s.h' % h))
+    n = 0
+    with ProcessPoolExecutor(min(8, os.cpu_count() or 1), mp_context=mp.get_context('fork'), initializer=adopt_vectors.start) as ex:
+        for path, tname, r in ex.map(one, jobs):
+            n += r.startswith('changed')
+            print(path, tname, r, flush=True)
+    print('%d of %d changed' % (n, len(jobs)))
+
+
 def main():
+    if len(sys.argv) == 3 and sys.argv[1] == '--list':
+        return many(sys.argv[2])
     ap = argparse.ArgumentParser()
     ap.add_argument('header')
     ap.add_argument('type')

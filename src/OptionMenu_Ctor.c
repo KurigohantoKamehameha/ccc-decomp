@@ -14,7 +14,7 @@ struct OptionMenu *OptionMenu_Ctor(struct OptionMenu *menu, int k)
     Layout_Ctor(&menu->indicator);
     FileBuf_Ctor(((char *)&menu->text));
     OptionMenuState_Ctor(((char *)&menu->state));
-    OptionConfig_Ctor(menu->config);
+    OptionConfig_Ctor(&menu->config);
     menu->cursor = 0;
     menu->helpChars = 0;
     menu->layer = k;

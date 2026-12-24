@@ -1,4 +1,5 @@
 #include "game/actor.h"
+#include "game/rng.h"
 
 extern "C" {
 int rand(void);
@@ -11,7 +12,6 @@ int Blink_ShouldRepeat(Actor *);
 void Model_ReplaceTexture(void *, const char *, void *);
 void Model_RestoreTexture(void *, const char *);
 void Actor_UpdateHiShape(Actor *, int);
-struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 inline Key *Pick(Actor *a, int i) { return &((Set *)a->textureSet)->entries[i]; }
 void Actor_BlinkTexture(Actor *actor)
 {
@@ -28,7 +28,7 @@ void Actor_BlinkTexture(Actor *actor)
             case 3:
                 r = 0;
                 Rng g;
-                int t = g.next() % 5 + 5;
+                int t = g.Next() % 5 + 5;
                 actor->hiStep = 1;
                 actor->hiWait = t;
                 break;

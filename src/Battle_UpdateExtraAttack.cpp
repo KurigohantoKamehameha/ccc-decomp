@@ -6,6 +6,10 @@ struct BattleView : Battle {
 
 
 
+
+
+
+
 extern "C" {
 struct Flags { unsigned int v; void Clear(unsigned int m) { v &= ~m; } };
 

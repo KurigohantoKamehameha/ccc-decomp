@@ -1,7 +1,8 @@
 #include "game/layout.h"
+#include "game/vec_copy.h"
+#include "game/part_id.h"
 
 extern "C" { extern unsigned int g_SurfaceHidden; void Surface_SetResource(void *, int); }
-struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 union Color { struct { unsigned char r, g, b, a; }; int v; Color() {} Color(int c) { v = c; } };
 struct Surface { char p[0x20]; Color col; int layer, priority, image, f30, flags, enabled; char q[0x14];
     void SetRes(int r) { Surface_SetResource(this, r); }
@@ -9,7 +10,6 @@ struct Surface { char p[0x20]; Color col; int layer, priority, image, f30, flags
     void Init() { priority = 14; enabled = 1; flags |= g_SurfaceHidden; }
     void SetAlphaI(int a) { int v = col.v; col.v = ((a & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF); } };
 
-struct Part { const char *name; int id; };
 struct Sel { int a, b, c; bool d, e; Sel(const Sel &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e) {} };
 struct State { char p[0x14]; Sel sel; char q[0xC]; };
 extern "C" {
@@ -17,7 +17,7 @@ void Layout_Setup(Layout *, int, int, int, int, bool);
 extern int g_LayoutHidden;
 extern unsigned int g_SurfaceHidden;
 void Layout_SetFlags(Layout *, int);
-extern const Part D_089B6C50[1], D_089B6C80[4], D_089B6CAC[1], D_089B6D94[16];
+extern const PartId D_089B6C50[1], D_089B6C80[4], D_089B6CAC[1], D_089B6D94[16];
 extern const char *g_InfoMatrixOpenParts[6];
 extern const int g_InfoMatrixNumberImages[8];
 extern const char InfoMatrix_UpdateMain_method[1];
@@ -26,7 +26,7 @@ void Layout_ClearPartImageNamed(Layout *, const char *);
 void Layout_SetLayer(Layout *, int);
 void MenuIndicator_Init(void *);
 void Layout_OverridePartColor(Layout *, int, int);
-void Layout_SetAllPartOffsets(Layout *, const P2 *);
+void Layout_SetAllPartOffsets(Layout *, const Pos2 *);
 void Surface_SetResource(void *, int);
 void InfoMatrix_UpdateCharaPanel(void *);
 void InfoMatrix_SelectChara(void *, int);
@@ -40,8 +40,8 @@ void InfoMatrix_SetState(void *, const char *, int);
 }
 struct Ind : Layout {
     void SetC(Color c) { for (int i = 0; i < partCount; i++) Layout_OverridePartColor(this, i, c.v); }
-    void Setup(Color c, const P2 &p) { MenuIndicator_Init(this); SetC(c); Layout_SetAllPartOffsets(this, &p); }
-    void SetPos(float x, float y) { P2 p(x, y); Layout_SetAllPartOffsets(this, &p); }
+    void Setup(Color c, const Pos2 &p) { MenuIndicator_Init(this); SetC(c); Layout_SetAllPartOffsets(this, &p); }
+    void SetPos(float x, float y) { Pos2 p(x, y); Layout_SetAllPartOffsets(this, &p); }
     void Fill(Color c) { SetC(c); } };
 struct Group { char p[0x810]; };
 struct S { char p[0x50]; Layout l50, lB0, l110, l170; Surface s1D0[8], s450[8], s6D0[5], s860[8], sAE0[13], sEF0[3], sFE0[3], s10D0, s1120[3]; State st; Ind i1240, i12A0; int openStep; char r[8]; int charaPanelState, openedFromGame; char t[0xE28]; Group g[8]; char w[0x98]; int startChara; };
@@ -66,7 +66,7 @@ extern "C" void InfoMatrix_UpdateOpen(S *matrix)
     Layout_SetLayer(&matrix->l170, 1);
     for (int i = 0; i < sizeof(D_089B6D94) / sizeof(D_089B6D94[0]); i++)
         Layout_SetPartNamed(&matrix->l170, D_089B6D94[i].name, D_089B6D94[i].id);
-    P2 p;
+    Pos2 p;
     Color c;
     MenuIndicator_Init(&matrix->i1240);
     c.v = 0;

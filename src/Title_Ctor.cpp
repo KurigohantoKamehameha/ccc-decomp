@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/rng.h"
 typedef struct {
     char pad[0x44];
     const void *type;
@@ -17,15 +18,6 @@ extern "C" void FileRef_Set(void *, void *, unsigned int);
 
 namespace {
 
-struct Rng {
-    unsigned int state;
-    Rng() : state(rand()) {}
-    unsigned short Next()
-    {
-        state = state * 0x343FDu + 0x269EC3u;
-        return (state >> 16) & 0x7FFF;
-    }
-};
 
 }
 

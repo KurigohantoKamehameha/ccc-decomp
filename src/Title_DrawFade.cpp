@@ -1,13 +1,9 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/title_screen.h"
+#include "game/gfx_vertex.h"
 extern "C" {
 
-struct Vertex {
-    float u, v;
-    unsigned int color;
-    float x, y, z;
-};
 
 
 
@@ -16,7 +12,7 @@ extern void *memset(void *, int, unsigned int);
 void Title_DrawFade(Title *fade)
 {
     if (fade->fadeFrames) {
-        Vertex vertices[4];
+        TexColorVertex vertices[4];
         memset(vertices, 0, sizeof(vertices));
         vertices[0].x = 0.0f;
         vertices[0].y = 0.0f;

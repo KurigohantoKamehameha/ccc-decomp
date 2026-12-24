@@ -1,6 +1,6 @@
 #include "game/layout.h"
+#include "game/state_prop.h"
 
-struct PMF { short d; short i; void *f; };
 struct __attribute__((aligned(16))) V { float x, y; V() {} V(float a, float b) { x = a; y = b; } };
 struct Color { unsigned char r, g, b, a; Color() {} Color(int v) { *(int *)this = v; } void Set(int x, int y, int z) { r = x; g = y; b = z; } int V() const { return *(const int *)this; } };
 struct Base { char p[0x44]; virtual void v0(); virtual void v1(); };
@@ -10,10 +10,10 @@ struct Pic { int f0; char big[16][0x1800]; char small[16][0x44]; };
 struct Sel { int id, f4, slot; };
 struct S { char p00[0x50]; Layout l50, lB0, l110, l170; Surf f1D0[8], f450[8], f6D0[5], f860[8], fAE0[13], surfacesEF0[3], surfacesFE0[3]; char f10D0[0x50]; Surf f1120[3]; char seq[0x14]; Sel sel; char p1230[0x10]; Layout f1240, f12A0; int f1300, tab, viewMode, f130C, f1310; char textRef[0xC]; char rules[0xE4]; char text[10][0x80]; char p1904[8]; Pic *pics[8]; char current[0x810]; };
 extern "C" {
-extern const PMF InfoMatrix_UpdateOpen_method, InfoMatrix_UpdateMain_method, InfoMatrix_UpdateClose_method; extern const float g_DefaultTextSize; extern const int g_SurfaceHidden;
+extern const Pmf InfoMatrix_UpdateOpen_method, InfoMatrix_UpdateMain_method, InfoMatrix_UpdateClose_method; extern const float g_DefaultTextSize; extern const int g_SurfaceHidden;
 extern const char s_mtx_a03[1], s_mtx_a04[1], s_mtx_a05[1], s_mtx_a01[1], s_mtx_a02[1];
 extern const char *g_InfoMatrixFont07Part, *g_InfoMatrixFont08Part, *g_InfoMatrixFont09Part, *g_InfoMatrixFont10Part, *g_InfoMatrixFont11Part, *g_InfoMatrixFont12Part, *g_InfoMatrixFont00Part, *g_InfoMatrixFont01Part, *g_InfoMatrixMtxWiseup08Part, *g_InfoMatrixMtxWiseup09Part, *g_InfoMatrixMtxWiseup10Part, *g_InfoMatrixMtxWiseup11Part, *g_InfoMatrixMtxWiseup12Part;
-bool InfoMatrix_IsState(void *, PMF); int InfoMatrix_CheckRule(void *, int, int); int Text_HasRuby(char *); int InfoMatrixEx_SelectAvailableGroup(void *, int, int);
+bool InfoMatrix_IsState(void *, Pmf); int InfoMatrix_CheckRule(void *, int, int); int Text_HasRuby(char *); int InfoMatrixEx_SelectAvailableGroup(void *, int, int);
 void InfoMatrix_DrawEntry(S *, char *, char *, const char *, const char *, const char *, const V &, const V &, const V &, int, Surf *, int, bool);
 void InfoMatrix_DrawHeader(S *, char *, char *, const char *, const char *); int InfoMatrix_GetEntryState(S *, int); char *Chunk_Find(void *, int);
 int Layout_GetPartColorNamed(void *, const char *); void Layout_SetPartColorNamed(void *, const char *, int); void Layout_Draw(void *); void MenuIndicator_Draw(void *); void Surface_Draw(void *);

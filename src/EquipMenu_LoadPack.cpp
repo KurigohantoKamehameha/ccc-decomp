@@ -1,13 +1,13 @@
 #include "game/equip_menu.h"
+#include "game/state_prop.h"
 
-struct PMF { short d; short i; void *f; };
 
 extern "C" char s_pack_equip[1];
-extern "C" struct PMF Equip_LoadAssets_method;
+extern "C" Pmf Equip_LoadAssets_method;
 extern "C" void Pak_Request(const char *, int, int, int, int);
 extern "C" void Task_SetPhase(void *, int);
 extern "C" int Pak_PendingCount(void);
-extern "C" void Task_SetState(void *, const struct PMF *, bool);
+extern "C" void Task_SetState(void *, const Pmf *, bool);
 extern "C" void EquipMenu_LoadPack(struct EquipMenu *menu)
 {
     switch (menu->state.phase) {

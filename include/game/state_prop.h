@@ -7,6 +7,11 @@ typedef struct Pmf {
     void *fn;
 } Pmf;
 
+typedef struct MethodPtr {
+    int offset;
+    void *fn;
+} MethodPtr;
+
 typedef struct StateProp {
     Pmf cur;
     Pmf prev;

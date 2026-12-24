@@ -1,18 +1,17 @@
 #ifndef GAME_OPTION_MENU_H
 #define GAME_OPTION_MENU_H
 
+#include "game/byte_flag.h"
 #include "game/layout.h"
 #include "game/state_prop.h"
 #include "game/panel_surface.h"
 #include "game/file_ref.h"
+#include "game/option_config.h"
+#include "game/save.h"
 
 typedef struct OptionMenuParams {
     unsigned char started;
-    unsigned char finished;
-#ifdef __cplusplus
-    OptionMenuParams() {}
-    OptionMenuParams(const OptionMenuParams &o) { started = o.started; finished = o.finished; }
-#endif
+    ByteFlag finished;
 } OptionMenuParams;
 
 typedef struct OptionMenu {
@@ -31,12 +30,14 @@ typedef struct OptionMenu {
     StateProp state;
     OptionMenuParams params;
     char pad872[0x2];
-    char config[28];
+    OptionConfig config;
     int cursor;
     int helpChars;
-    char pad898[0x20];
+    int speedRates[4][2];
     int layer;
-    char pad8BC[0x44];
+    SaveConfig defaults;
+    SaveConfig current;
+    char pad8F4[0xC];
 } OptionMenu;
 
 #endif

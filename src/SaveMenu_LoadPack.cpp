@@ -1,13 +1,13 @@
 #include "game/save_menu.h"
+#include "game/state_prop.h"
 
-struct PMF { short d; short i; void *f; };
 
 extern "C" char s_pack_savemenu[1];
-extern "C" struct PMF SaveMenu_LoadAssets_method;
+extern "C" Pmf SaveMenu_LoadAssets_method;
 extern "C" void Pak_Request(const char *, int, int, int, int);
 extern "C" void SaveMenu_SetPhase(void *, int);
 extern "C" int Pak_PendingCount(void);
-extern "C" void SaveMenu_SetState(void *, const struct PMF *, bool);
+extern "C" void SaveMenu_SetState(void *, const Pmf *, bool);
 extern "C" void SaveMenu_LoadPack(struct SaveMenu *menu)
 {
     switch (menu->state.phase) {

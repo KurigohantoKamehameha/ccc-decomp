@@ -1,4 +1,5 @@
 #include "game/battle.h"
+#include "game/rng.h"
 
 struct Group { unsigned int flags[3]; };
 
@@ -27,7 +28,6 @@ inline bool HasAt(Group *g, int i, int j) { int word, bit; Flag_Split(j, &word, 
 inline bool Has0(Group *g, int j) { int word, bit; Flag_Split(j, &word, &bit); unsigned int *p = &g->flags[word]; int b = bit; return (*p & (1 << b)) != 0; }
 inline bool AnyAt(Group *g, int j) { int n = 0; for (int i = 0; i < 7; i++) if (HasAt(g, i, j)) n++; return n > 0; }
 inline int Clamp(const int &v, const int &lo, const int &hi) { return v < lo ? lo : hi < v ? hi : v; }
-struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 inline bool Bit(BattleUnit *u, unsigned int m) { return (u->ailmentFlags & m) != 0; }
 inline BattleUnit *At(Units *p, int i) { if (i < 0 || i >= 4) return 0; return p->u[i]; }
 inline BattleUnit *AtP(BattleUnit **p, int i) { return i < 0 || i >= 4 ? 0 : p[i]; }
@@ -78,7 +78,7 @@ extern "C" int BattleUnit_TryAddEffect(BattleUnit *unit, int kind, int power, in
             }
             if (t->kind == 0x12) { float f = (float)rate; float k = Boost(t->chargeLevel); rate = (int)(f * k); };
             Rng g;
-            res = rate >= g.next() % 100;
+            res = rate >= g.Next() % 100;
         }
     }
     if (res) {

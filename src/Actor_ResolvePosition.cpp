@@ -1,29 +1,29 @@
 #include "game/vec.h"
 #include "game/actor.h"
 #include "game/save.h"
-struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
+#include "game/vec_copy.h"
 extern "C" {
-void Vfpu_Vec3Sub(V *, const V *, const V *);
-void Vfpu_Vec3Add(V *, const V *, const V *);
-void Vfpu_Vec3Scale(V *, const V *, float);
+void Vfpu_Vec3Sub(Pos3W *, const Pos3W *, const Pos3W *);
+void Vfpu_Vec3Add(Pos3W *, const Pos3W *, const Pos3W *);
+void Vfpu_Vec3Scale(Pos3W *, const Pos3W *, float);
 }
-inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Add(V &o, const V &a, const V &b) { V r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); }
-inline V operator-(const V &a, const V &b) { V o; V r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); return o; }
-inline V operator+(const V &a, const V &b) { V o; V r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); return o; }
-inline V operator*(const V &a, float k) { V o; V r; const V *q = &a; Vfpu_Vec3Scale(&r, q, k); Copy(o, r); return o; }
-inline void operator+=(V &a, const V &b) { V n; V *p = &n; Add(n, a, b); a = n; }
-struct Mat { V a, b, c, pos; };
+inline void Copy(Pos3W &o, const Pos3W &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
+inline void Add(Pos3W &o, const Pos3W &a, const Pos3W &b) { Pos3W r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); }
+inline Pos3W operator-(const Pos3W &a, const Pos3W &b) { Pos3W o; Pos3W r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); return o; }
+inline Pos3W operator+(const Pos3W &a, const Pos3W &b) { Pos3W o; Pos3W r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); return o; }
+inline Pos3W operator*(const Pos3W &a, float k) { Pos3W o; Pos3W r; const Pos3W *q = &a; Vfpu_Vec3Scale(&r, q, k); Copy(o, r); return o; }
+inline void operator+=(Pos3W &a, const Pos3W &b) { Pos3W n; Pos3W *p = &n; Add(n, a, b); a = n; }
+struct Mat { Pos3W a, b, c, pos; };
 
 extern "C" {
-void Actor_GetPos(Actor *, V *); float Actor_GetYaw(Actor *); float func_08988F74(float); float func_08988E4C(float);
-void *BgField_GetDesign(void); V *DesignData_FindStartMarker(void *, int); void Model_GetWorldMatrixById(void *, int, Mat *); Actor *Actor_FindByKind(int); void *BgField_GetNavigation(void); int NavGrid_FindNearbyCell(void *, V *, int, V *);
+void Actor_GetPos(Actor *, Pos3W *); float Actor_GetYaw(Actor *); float func_08988F74(float); float func_08988E4C(float);
+void *BgField_GetDesign(void); Pos3W *DesignData_FindStartMarker(void *, int); void Model_GetWorldMatrixById(void *, int, Mat *); Actor *Actor_FindByKind(int); void *BgField_GetNavigation(void); int NavGrid_FindNearbyCell(void *, Pos3W *, int, Pos3W *);
 inline int Id2(const int &side) { int id = 0; switch (side) { case 0: id = g_GameState.entryPoint; break; case 1: id = 1; break; } return id; }
-V *Actor_ResolvePosition(Actor *actor, int kind, V *out, float x, float y, float z)
+Pos3W *Actor_ResolvePosition(Actor *actor, int kind, Pos3W *out, float x, float y, float z)
 {
-    V t, p;
+    Pos3W t, p;
     Mat m;
-    V found;
+    Pos3W found;
     switch (kind) {
     case 0:
         t.x = x; t.y = y; t.z = z;
@@ -56,7 +56,7 @@ V *Actor_ResolvePosition(Actor *actor, int kind, V *out, float x, float y, float
     case 4:
         if (actor->flags & 0x4000) {
             void *map = BgField_GetDesign();
-            V *q; int id = Id2(actor->group); q = DesignData_FindStartMarker(map, id);
+            Pos3W *q; int id = Id2(actor->group); q = DesignData_FindStartMarker(map, id);
             if (q) *out = *q;
             else { out->x = 0.0f; out->y = 0.0f; out->z = 0.0f; }
         } else return Actor_ResolvePosition(actor, 3, out, -1.5f, 0.0f, 0.0f);
@@ -69,12 +69,12 @@ V *Actor_ResolvePosition(Actor *actor, int kind, V *out, float x, float y, float
         int ok = 0;
         Actor *b = Actor_FindByKind((actor->group ^ 1) * 2);
         if (b) {
-            if (NavGrid_FindNearbyCell(BgField_GetNavigation(), (V *)&b->position, 2, &found)) {
+            if (NavGrid_FindNearbyCell(BgField_GetNavigation(), (Pos3W *)&b->position, 2, &found)) {
                 Copy(*out, found);
                 ok = 1;
             }
         }
-        if (!ok) *out = *(V *)&actor->position;
+        if (!ok) *out = *(Pos3W *)&actor->position;
         break;
     }
     }

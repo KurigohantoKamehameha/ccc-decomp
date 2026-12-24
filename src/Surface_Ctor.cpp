@@ -1,15 +1,15 @@
 #include "game/panel_surface.h"
 
 extern "C" {
-extern int Surface_vtable;
+extern void *Surface_vtable;
 void Surface_SetResource(Surface *, int);
 }
 
 extern "C" Surface *Surface_Ctor(Surface *surface)
 {
-    surface->vtable = (int)&Surface_vtable;
-    surface->x = 0.0f;
-    surface->y = 0.0f;
+    surface->vtable = &Surface_vtable;
+    surface->pos.x = 0.0f;
+    surface->pos.y = 0.0f;
     surface->scaleX = 1.0f;
     surface->scaleY = 1.0f;
     surface->color = -1;

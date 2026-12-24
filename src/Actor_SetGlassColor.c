@@ -1,4 +1,5 @@
 #include "game/actor.h"
+#include "game/types.h"
 
 typedef struct {
     char pad[12];
@@ -12,9 +13,6 @@ typedef struct {
 
 
 
-typedef struct {
-    unsigned char red, green, blue, alpha;
-} Color;
 
 extern char s_glass[1];
 extern int Model_FindTextureIndexLike(void *, const char *);
@@ -42,8 +40,8 @@ void Actor_SetGlassColor(Actor *actor, const Color *colors, int count)
     int colorIndex = 0;
     if (colorIndex < count) do {
         Palette_SetColor(first, second, part->mesh->value, colorIndex,
-                      colors[colorIndex].red, colors[colorIndex].green,
-                      colors[colorIndex].blue, colors[colorIndex].alpha);
+                      colors[colorIndex].r, colors[colorIndex].g,
+                      colors[colorIndex].b, colors[colorIndex].a);
         ++colorIndex;
     } while (colorIndex < count);
 }

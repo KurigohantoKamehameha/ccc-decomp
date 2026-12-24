@@ -1,9 +1,9 @@
 #include "game/layout.h"
+#include "game/part_id.h"
+#include "game/state_prop.h"
 
 struct Surface { char p[0x20]; int color; int layer, priority, image, f30, flags, enabled; char q[0x14];
     void Dark() { int c = color; color = (((c >> 16) & 0xFF) << 16) | (((c >> 8) & 0xFF) << 8) | (c & 0xFF); } };
-struct PMF { int off; void *fn; };
-struct PartRef { const char *name; int id; };
 struct Row { Surface a, b, c, d; };
 struct Pair { Surface a, b; };
 struct Data { int a, b, c, d, e, f; unsigned char g; };
@@ -11,7 +11,7 @@ struct S { char p[0x50]; char l50[0x60]; Row row[6]; Pair pair[2]; char indicato
 extern "C" {
 void ItemMenu_SetPhase(void *, int);
 void Layout_Setup(void *, int, int, int, bool, bool);
-extern const PartRef D_089B757C[7];
+extern const PartId D_089B757C[7];
 extern const char *g_ItemMenuOpenParts[4];
 void Layout_SetPartNamed(void *, const char *, int);
 void Layout_ShowPartNamed(void *, const char *, bool);
@@ -25,8 +25,8 @@ int ItemMenu_CountEquips(S *);
 void ScrollBar_SetupEx(void *, float, float, int, int, float, int, int);
 void ScrollBar_SetAdditive(void *);
 int Layout_IsMotionStop(void *);
-extern const PMF ItemMenu_UpdateMain_method;
-void ItemMenu_SetState(void *, const PMF &, bool);
+extern const MethodPtr ItemMenu_UpdateMain_method;
+void ItemMenu_SetState(void *, const MethodPtr &, bool);
 }
 inline void I13(Surface *f, int id) { Surface_SetResource(f, id); f->enabled = 1; f->priority = 13; f->Dark(); }
 inline void I14(Surface *f, int id) { Surface_SetResource(f, id); f->enabled = 1; f->priority = 14; f->Dark(); }

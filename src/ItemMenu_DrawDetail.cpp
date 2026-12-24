@@ -1,8 +1,8 @@
 #include "game/vec.h"
 #include "game/layout.h"
+#include "game/vec_copy.h"
 
 extern "C" { extern unsigned int g_SurfaceHidden; void Surface_SetResource(void *, int); }
-struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 union Color { struct { unsigned char r, g, b, a; }; int v; };
 struct Surface { char p[0x20]; Color col; int layer, priority, image, f30, flags, enabled; char q[0x14];
     void SetRes(int r) { Surface_SetResource(this, r); }
@@ -21,7 +21,7 @@ void Equip_GetSkillIcons(char *, int, int *, int *);
 void Equip_GetEffectIcons(char *, int, int *, int *);
 extern const char *g_ItemMenuFont01Part, *g_ItemMenuFont02Part, *g_ItemMenuMpNoPart, *g_ItemMenuItemHelp00Part;
 extern const Vec2 g_LayoutTextScale;
-void Layout_DrawTextNamed(void *, const char *, const Vec2 *, const char *, const P2 *, int, unsigned int, unsigned int, unsigned int);
+void Layout_DrawTextNamed(void *, const char *, const Vec2 *, const char *, const Pos2 *, int, unsigned int, unsigned int, unsigned int);
 const char *Command_FormatBoostMp(char *);
 void Equip_FormatEffectText(char *, const char **, int *, int *);
 void Equip_GetSkillTexts(char *, const char **, int *, int *);
@@ -32,21 +32,21 @@ int ItemMenu_CountItems(S *);
 extern unsigned int g_SurfaceHidden;
 void Layout_ShowPart(void *, int, bool);
 int Layout_FindPart(void *, const char *);
-void Layout_GetPartPos(void *, int, P2 *);
+void Layout_GetPartPos(void *, int, Pos2 *);
 Color Layout_GetPartColorNamed(void *, const char *);
 extern char g_ItemDetailMpText[0x40];
 extern const char s_fmt_02d_2[1];
 void *memset(void *, int, unsigned int);
 int sprintf(char *, const char *, ...);
-void Layout_DrawText(void *, const P2 *, const Vec2 *, const char *, int, int, int);
+void Layout_DrawText(void *, const Pos2 *, const Vec2 *, const char *, int, int, int);
 void Layout_SetPartNamed(void *, const char *, int);
 }
 inline int Res(int m) { int r = -1; if (m == 0) r = 0x1340011; else if (m == 1) r = 0x1340012; return r; }
 extern "C" void ItemMenu_DrawDetail(S *s)
 {
     Data *d = &s->d;
-    P2 pos;
-    P2 *pp = &pos;
+    Pos2 pos;
+    Pos2 *pp = &pos;
     int x, y;
     x = s->tab == 0 ? d->a : d->c;
     y = s->tab == 0 ? d->b : d->d;
@@ -138,7 +138,7 @@ extern "C" void ItemMenu_DrawDetail(S *s)
         }
         if (s->helpTab == 0 && s->pr[1].icon.image >= 0) {
             Layout_ShowPart(s->l50, 0x1B, true);
-            P2 p(0.0f, 0.0f);
+            Pos2 p(0.0f, 0.0f);
             Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, g_ItemMenuMpNoPart), &p);
             p.x -= g_LayoutTextScale.x * 0.5f;
             p.y += g_LayoutTextScale.y * 0.75f;

@@ -1,10 +1,10 @@
 #include "game/vec.h"
 #include "game/layout.h"
+#include "game/vec_copy.h"
 
 extern "C" { extern unsigned int g_SurfaceHidden; void Surface_SetResource(void *, int); }
-struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 union Color { struct { unsigned char r, g, b, a; }; int v; };
-struct Surface { P2 pos; char p[0x10]; Color col; int layer, priority, image, f30, flags, enabled; char q[0x14];
+struct Surface { Pos2 pos; char p[0x10]; Color col; int layer, priority, image, f30, flags, enabled; char q[0x14];
     void SetRes(int r) { Surface_SetResource(this, r); }
     void SetAlpha(const Color &c) { int v = col.v; col.v = (((c.v >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF); }
     void SetCol(int c) { col.v = c; }
@@ -19,20 +19,20 @@ int ItemMenu_CountItems(S *);
 int ItemMenu_CountEquips(S *);
 extern const char *g_ItemMenuFont00Part, *g_ItemMenuListSharCsr00Part, *g_ItemMenuSharX00Part, *g_ItemMenuSharNo01Part, *g_ItemMenuItemIcon00Part;
 int Layout_FindPart(void *, const char *);
-void Layout_GetPartPos(void *, int, P2 *);
+void Layout_GetPartPos(void *, int, Pos2 *);
 Color Layout_GetPartColorNamed(void *, const char *);
 extern const float g_SmallDigitWidth, D_089B85DC;
 extern const Vec2 g_LayoutTextScale;
-void Layout_DrawText(void *, const P2 *, const Vec2 *, const char *, unsigned int, int, int);
+void Layout_DrawText(void *, const Pos2 *, const Vec2 *, const char *, unsigned int, int, int);
 extern const char D_089A7898[1], g_ItemDigitImages[1];
 Item *ItemMenu_GetItemAt(S *, int, int *);
 Item *ItemMenu_GetEquipAt(S *, int, int *);
 int Item_GetIconImage(int, int);
-void Number_DrawEx(const char *, const P2 *, const P2 *, int, int, int, unsigned int, int, int, int, int);
+void Number_DrawEx(const char *, const Pos2 *, const Pos2 *, int, int, int, unsigned int, int, int, int, int);
 int Equip_IsEquipped(Item *);
 }
 inline int Count(S *s) { return s->tab == 0 ? ItemMenu_CountItems(s) : ItemMenu_CountEquips(s); }
-inline P2 Scale() { P2 r(g_SmallDigitWidth, D_089B85DC); return r; }
+inline Pos2 Scale() { Pos2 r(g_SmallDigitWidth, D_089B85DC); return r; }
 extern "C" void ItemMenu_DrawList(S *s)
 {
     Data *d = &s->d;
@@ -41,22 +41,22 @@ extern "C" void ItemMenu_DrawList(S *s)
         n = 6;
     for (int i = 0; i < 6; i++)
         s->rows[i].c.Hide();
-    P2 p0(0.0f, 0.0f);
+    Pos2 p0(0.0f, 0.0f);
     Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, g_ItemMenuFont00Part), &p0);
     p0.x -= 8.0f;
     Color c0 = Layout_GetPartColorNamed(s->l50, g_ItemMenuFont00Part);
-    P2 p1(0.0f, 0.0f);
+    Pos2 p1(0.0f, 0.0f);
     Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, g_ItemMenuListSharCsr00Part), &p1);
     Color c1 = Layout_GetPartColorNamed(s->l50, g_ItemMenuListSharCsr00Part);
-    P2 p2(0.0f, 0.0f);
+    Pos2 p2(0.0f, 0.0f);
     Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, g_ItemMenuSharX00Part), &p2);
     Color c2 = Layout_GetPartColorNamed(s->l50, g_ItemMenuSharX00Part);
-    P2 p3(0.0f, 0.0f);
+    Pos2 p3(0.0f, 0.0f);
     Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, g_ItemMenuSharNo01Part), &p3);
     p3.x += g_SmallDigitWidth;
     p3.y -= 2.0f;
     Color c3 = Layout_GetPartColorNamed(s->l50, g_ItemMenuSharNo01Part);
-    P2 p4(0.0f, 0.0f);
+    Pos2 p4(0.0f, 0.0f);
     Layout_GetPartPos(s->l50, Layout_FindPart(s->l50, g_ItemMenuItemIcon00Part), &p4);
     p4.x -= 2.0f;
     Color c4 = Layout_GetPartColorNamed(s->l50, g_ItemMenuItemIcon00Part);
@@ -95,7 +95,7 @@ extern "C" void ItemMenu_DrawList(S *s)
             s->rows[i].b.SetAlpha(c4);
             s->rows[i].b.Show();
             p4.y += 21.0f;
-            P2 sc = Scale();
+            Pos2 sc = Scale();
             Number_DrawEx(g_ItemDigitImages, &sc, &p3, e, 1, 1, k2, 1, 15, 0, 0);
             p3.y += 21.0f;
         }
@@ -132,7 +132,7 @@ extern "C" void ItemMenu_DrawList(S *s)
                 s->rows[i].c.Show();
             }
             p4.y += 21.0f;
-            P2 sc = Scale();
+            Pos2 sc = Scale();
             Number_DrawEx(g_ItemDigitImages, &sc, &p3, e, 1, 1, k2, 1, 15, 0, 0);
             p3.y += 21.0f;
         }

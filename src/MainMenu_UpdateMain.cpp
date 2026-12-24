@@ -1,6 +1,6 @@
 #include "game/layout.h"
+#include "game/state_prop.h"
 
-struct PMF { int off; void *fn; };
 struct Pair { int a; float b; };
 struct St { char p[0x10]; int phase; Pair params; bool saveFinished, f1D; };
 struct S { char p[0x120]; char l120[0x60]; char l180[0x30C]; int selection, f490, moveDir, f498; bool equipRequested; bool Is(int k) const { return selection == k; } char q[0x17]; St st; };
@@ -20,8 +20,8 @@ void MainMenu_ResetAndReleaseEquip(void);
 int Layout_IsMotionStop(void *);
 bool MenuInput_IsCirclePressed(int);
 bool Flag_Get(int);
-void MainMenu_SetState(void *, const PMF &, bool);
-extern const PMF MainMenu_UpdateStatus_method, MainMenu_UpdateSg_method, MainMenu_UpdateEquip_method, MainMenu_UpdateItem_method, MainMenu_UpdateSave_method;
+void MainMenu_SetState(void *, const MethodPtr &, bool);
+extern const MethodPtr MainMenu_UpdateStatus_method, MainMenu_UpdateSg_method, MainMenu_UpdateEquip_method, MainMenu_UpdateItem_method, MainMenu_UpdateSave_method;
 bool MenuInput_IsCrossPressed(int);
 void Layout_StartFadeOut(void *, float, float);
 int MenuInput_SelectUpDownWrap(int *, int, int);

@@ -1,6 +1,7 @@
 #ifndef GAME_GALLERY_SCREEN_H
 #define GAME_GALLERY_SCREEN_H
 
+#include "game/byte_flag.h"
 #include "game/layout.h"
 #include "game/state_prop.h"
 #include "game/panel_surface.h"
@@ -15,10 +16,10 @@ typedef struct GalleryScreenParams {
     int index;
     int voice;
     unsigned char active;
-    unsigned char variant;
-#ifdef __cplusplus
-    GalleryScreenParams() {}
-    GalleryScreenParams(const GalleryScreenParams &o) { column = o.column; row = o.row; image = o.image; motion = o.motion; option = o.option; index = o.index; voice = o.voice; active = o.active; variant = o.variant; }
+    ByteFlag variant;
+#if defined(__cplusplus) && (defined(__GNUC__) || !defined(__SNC__))
+    bool operator==(const GalleryScreenParams &o) const { return column == o.column && row == o.row && image == o.image && motion == o.motion && option == o.option && index == o.index && voice == o.voice && active == o.active && variant == o.variant; }
+    bool operator!=(const GalleryScreenParams &o) const { return !(*this == o); }
 #endif
 } GalleryScreenParams;
 

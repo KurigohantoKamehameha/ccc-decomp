@@ -2,8 +2,8 @@
 #include "game/actor.h"
 #include "game/save.h"
 #include "game/chara_pack_entry.h"
+#include "game/vec_copy.h"
 extern "C" {
-struct AVec { float x, y, z; int w; AVec() {} AVec &operator=(const Vec3 &o) { x = o.x; y = o.y; z = o.z; return *this; } AVec(float a, float b, float c) { x = a; y = b; z = c; } } __attribute__((aligned(16)));
 
 
 struct Pt { float x, y, z; int w; int f10; float yaw; };
@@ -16,13 +16,13 @@ void *Chara_GetSlot(int);
 void *memcpy(void *, const void *, unsigned int);
 Actor *Actor_FindByKind(int);
 void Actor_SyncLookAt(Actor *);
-void Actor_GetPos(Actor *, AVec *);
-void BgField_UpdateCurrentVisibility(AVec *);
+void Actor_GetPos(Actor *, Pos3W *);
+void BgField_UpdateCurrentVisibility(Pos3W *);
 void Actor_ResetAi(Actor *);
 inline void *Slot(CharaPackInfo *s) { return Chara_GetSlot(s->secondaryId); }
-inline void Set(AVec *p, float x, float y, float z) { p->x = x; p->y = y; p->z = z; }
-inline void Set2(AVec &p, const float &x, const float &y, const float &z) { p.x = x; p.y = y; p.z = z; }
-inline void Copy(AVec *p, const float *f) { p->x = f[0]; p->y = f[1]; p->z = f[2]; }
+inline void Set(Pos3W *p, float x, float y, float z) { p->x = x; p->y = y; p->z = z; }
+inline void Set2(Pos3W &p, const float &x, const float &y, const float &z) { p.x = x; p.y = y; p.z = z; }
+inline void Copy(Pos3W *p, const float *f) { p->x = f[0]; p->y = f[1]; p->z = f[2]; }
 inline void CopySlot(CharaPackInfo *s, void *d) { void *q = Chara_GetSlot(s->secondaryId); memcpy(d, q, 0x20); }
 void CharaPackEntry_SetupMaster(CharaPackInfo *info)
 {
@@ -31,9 +31,9 @@ void CharaPackEntry_SetupMaster(CharaPackInfo *info)
     if (info->role == 2)
         ((Actor *)info->obj)->flags |= 0x800000;
     if (info->role == 0 && ((*(int *)&g_GameState.flags) & 0x800)) {
-        AVec p;
+        Pos3W p;
         float x = g_Save.resumeX, y = g_Save.resumeY;
-        AVec *pPtr = &p;
+        Pos3W *pPtr = &p;
         pPtr->x = x;
         float z = g_Save.resumeZ;
         pPtr->y = y;
@@ -49,7 +49,7 @@ void CharaPackEntry_SetupMaster(CharaPackInfo *info)
             Actor_SetPosVec(((Actor *)info->obj), q);
             Actor_SetRotY(((Actor *)info->obj), q->yaw);
         } else {
-            AVec z(0, 0, 0);
+            Pos3W z(0, 0, 0);
             Actor_SetPosVec(((Actor *)info->obj), &z);
             Actor_SetRotY(((Actor *)info->obj), 0);
         }
@@ -78,7 +78,7 @@ void CharaPackEntry_SetupMaster(CharaPackInfo *info)
     Actor_SyncLookAt(((Actor *)info->obj));
     ((Actor *)info->obj)->footprintDelay = 4;
     if ((*(int *)&g_GameState.flags) & 0x40) {
-        AVec p;
+        Pos3W p;
         Actor_GetPos(((Actor *)info->obj), &p);
         BgField_UpdateCurrentVisibility(&p);
     }

@@ -1,16 +1,8 @@
+#include "game/rng.h"
 extern "C" int rand(void);
 
 namespace {
 
-struct Random {
-    unsigned int state;
-    Random() : state(rand()) {}
-    unsigned short Next()
-    {
-        state = state * 0x343FDu + 0x269EC3u;
-        return (state >> 16) & 0x7FFF;
-    }
-};
 
 }
 
@@ -19,7 +11,7 @@ struct Random {
 extern "C" void Battle_RollExtraSkills(Battle *battle, int threshold)
 {
     battle->extraSkillFlags = 0;
-    Random random;
+    Rng random;
     int i = 0;
     do {
         int roll = random.Next() % 100;

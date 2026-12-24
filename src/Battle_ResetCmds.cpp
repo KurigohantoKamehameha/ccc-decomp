@@ -1,11 +1,11 @@
 #define BATTLE_UNIT_ARRAY
 #include "game/battle.h"
+#include "game/rng.h"
 struct BattleUnitView : BattleUnit {
     bool Has(unsigned int m) const { return (ailmentFlags & m) != 0; }
     void Fold() { int d = turnDamage; turnDamage = 0; totalDamage += d; }
 };
 extern "C" { int Chara_GetHp(Actor *); void *memset(void *, int, int); int rand(void); void Battle_RollExtraSkills(Battle *, int); }
-struct Rn { unsigned int s; Rn() : s(rand()) {} unsigned short Next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } bool Roll(int p) { return Next() % 100 <= p; } };
 extern "C" void Battle_ResetCmds(Battle *battle)
 {
     BattleUnitArray &l = battle->units;
@@ -46,7 +46,7 @@ extern "C" void Battle_ResetCmds(Battle *battle)
             memset((&u->hasTickResult), 0, 0x10);
             if (i < 2 && u->Has(8)) {
                 int p = u->ailmentValue;
-                Rn g;
+                Rng g;
                 for (int j = 0; j < 6; j++)
                     battle->side[i].paralyzed[j] = g.Next() % 100 <= p;
             } else if (i == 0 && u->Has(0x40))

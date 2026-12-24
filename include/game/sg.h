@@ -46,6 +46,10 @@ typedef struct SgParams {
     SgParams() {}
     SgParams(const SgParams &o) { entry = o.entry; menuRow = o.menuRow; voiceRow = o.voiceRow; scroll = o.scroll; textPage = o.textPage; started = o.started; finished = o.finished; f16 = o.f16; f17 = o.f17; }
 #endif
+#if defined(__cplusplus) && (defined(__GNUC__) || !defined(__SNC__))
+    bool operator==(const SgParams &o) const { return entry == o.entry && menuRow == o.menuRow && voiceRow == o.voiceRow && scroll == o.scroll && textPage == o.textPage && started == o.started && finished == o.finished && f16 == o.f16 && f17 == o.f17; }
+    bool operator!=(const SgParams &o) const { return !(*this == o); }
+#endif
 } SgParams;
 
 typedef struct Sg {

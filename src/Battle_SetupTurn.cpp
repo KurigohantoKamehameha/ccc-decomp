@@ -7,6 +7,10 @@ struct BattleView : Battle {
 
 
 
+
+
+
+
 extern "C" {
 
 struct Hud;

@@ -1,16 +1,12 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/fade_rect.h"
+#include "game/gfx_vertex.h"
 extern "C" {
 
-struct Vertex {
-    float u, v;
-    unsigned int color;
-    float x, y, z;
-};
 
 struct Quad {
-    Vertex v[4];
+    TexColorVertex v[4];
 };
 
 
@@ -21,7 +17,7 @@ extern void *memcpy(void *, const void *, unsigned int);
 void FadeRect_Draw(FadeRect *rect)
 {
     if (rect->flags & 3) {
-        Vertex v[4];
+        TexColorVertex v[4];
         memcpy(v, &g_FadeRectQuad, sizeof(v));
         v[0].x = rect->left;
         v[0].y = rect->bottom;

@@ -7,6 +7,10 @@ struct GameCameraView : GameCamera {
 
 
 
+
+
+
+
 inline void Copy(Vec3WA &o, const Vec3WA &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 inline BattleUnit *Pick(BattleUnit **l, int i) { if (i < 0 || i >= 4) return 0; return l[i]; }
 struct UnitList { BattleUnit *list[4]; BattleUnit *Get(int i) { return Pick(list, i); } };

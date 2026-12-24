@@ -8,6 +8,10 @@ struct BattleView : Battle {
 
 
 
+
+
+
+
 extern "C" {
 struct BattleHudView;
 void Battle_StartSkill(BattleView *, bool, int);

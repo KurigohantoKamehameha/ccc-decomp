@@ -1,4 +1,5 @@
 #include "game/battle.h"
+#include "game/rng.h"
 
 extern "C" { struct BattleUnitView; struct Battle; void Flag_Split(unsigned int, int *, int *); int Chara_GetKind(Actor *); void BattleUnit_ClearAilment(BattleUnitView *); void Battle_RollExtraSkills(Battle *, int); int rand(void); void BattleUnit_DeleteEffects(BattleUnitView *, int); int CharaId_GetBase(int); void BattleUnit_CreateEffect(BattleUnitView *, int, int, int, int, int); void Chara_SetHp(void *, int); }
 
@@ -10,7 +11,6 @@ struct BattleUnitView : BattleUnit {
     void Buff(int bit, int b, int c, int d, int e) { int keep = ailmentStacks; BattleUnit_ClearAilment(this); ailmentStacks = keep; ailmentFlags |= bit; ailmentKind = b; ailmentTurns = c; ailmentValue = d; ailmentSource = e; }
     void Part(int i, int b, int c) { statusMask |= 1 << i; statusTypes[i] = b; statusValues[i] = c; }
 };
-struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short Next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 extern "C" bool BattleUnit_AddEffect(BattleUnitView *unit, int op, int a, int slot, int b, int c, int threshold, int e)
 {
     if (op <= 0 && op >= 0x3A) return false;

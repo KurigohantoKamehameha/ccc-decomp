@@ -1,9 +1,9 @@
 #include "game/battle.h"
 #include "game/vec.h"
+#include "game/vec_copy.h"
 
-struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" {
-void Vfpu_Vec3Sub(V *, const V *, const V *); void Vfpu_Vec3Add(V *, const V *, const V *); void Vfpu_Vec3Scale(V *, const V *, float); void Vfpu_Vec3Normalize(V *, const V *);
+void Vfpu_Vec3Sub(Pos3W *, const Pos3W *, const Pos3W *); void Vfpu_Vec3Add(Pos3W *, const Pos3W *, const Pos3W *); void Vfpu_Vec3Scale(Pos3W *, const Pos3W *, float); void Vfpu_Vec3Normalize(Pos3W *, const Pos3W *);
 }
 struct __attribute__((aligned(16))) Mat { Vec4A a, b, c, d; };
 typedef Mat Mi;
@@ -11,7 +11,7 @@ typedef Mat Mi;
 struct Out { char pad0[0x108]; Vec3 position; Vec3 rotation; };
 extern "C" {
 extern int *g_Sound; int Sound_PlaySeIndex(int *, int, int, int, int, int); Mi BattleUnit_GetEffectMatrix(BattleUnit *, int, int); void Vfpu_Mat4Identity(Mat *); void Vfpu_Mat4Mul(Mi *, Mi *, Mat *);
-void Effect_SetMatrix(Out *, Mi *); void BattleUnit_GetBonePos(BattleUnit *, V *, int, V *); }
+void Effect_SetMatrix(Out *, Mi *); void BattleUnit_GetBonePos(BattleUnit *, Pos3W *, int, Pos3W *); }
 inline void Sc(Mi &m, Vec4A &s) { Mat r; Vfpu_Mat4Identity(&r); r.a.x = s.x; r.b.y = s.y; r.c.z = s.z; Vfpu_Mat4Mul(&m, &m, &r); }
 inline int Se(int id) { int a = 0; return Sound_PlaySeIndex(g_Sound, id, a, 0, 0x7F, 0x40); }
 inline void Pos(Out *o, const Vec3 &p) { if (o) o->position = p; }
@@ -33,14 +33,14 @@ extern "C" int BattleUnit_PlaceEffect(BattleUnit *unit, Out *o, int st, int snd,
         Mi c = t;
         if (o) Effect_SetMatrix(o, &c);
     } else if (p) {
-        V rot, pos; V *pp = &pos, *pr = &rot;
+        Pos3W rot, pos; Pos3W *pp = &pos, *pr = &rot;
         BattleUnit_GetBonePos(unit, pp, st, pr);
-        if (unit->kind == 0x16 && unit->state == 0x1F && unit->frame == 0) { V z; V *pz = &z; z.x = 0.0f; z.y = 0.0f; z.z = 0.0f; rot = z; }
+        if (unit->kind == 0x16 && unit->state == 0x1F && unit->frame == 0) { Pos3W z; Pos3W *pz = &z; z.x = 0.0f; z.y = 0.0f; z.z = 0.0f; rot = z; }
         else if (unit->kind == 0x11 && unit->frame == 0) {
-            if (unit->state == 0x1F) { V z; V *pz = &z; z.x = 0.0f; z.y = 0.0f; z.z = 0.0f; rot = z; }
+            if (unit->state == 0x1F) { Pos3W z; Pos3W *pz = &z; z.x = 0.0f; z.y = 0.0f; z.z = 0.0f; rot = z; }
             else if (unit->state == 0x18 || unit->state == 0x19 || unit->state == 0x1A) {
-                if (!Battle_Get()) { V z; V *pz = &z; z.x = 0.0f; z.y = 0.0f; z.z = 0.0f; rot = z; }
-                else if (unit->side == 0 || unit->side == 2) { V z; V *pz = &z; z.x = 0.0f; z.y = 1.5708f; z.z = 0.0f; rot = z; }
+                if (!Battle_Get()) { Pos3W z; Pos3W *pz = &z; z.x = 0.0f; z.y = 0.0f; z.z = 0.0f; rot = z; }
+                else if (unit->side == 0 || unit->side == 2) { Pos3W z; Pos3W *pz = &z; z.x = 0.0f; z.y = 1.5708f; z.z = 0.0f; rot = z; }
             }
         }
         Vec3 a = *(Vec3 *)pp; Pos(o, a);

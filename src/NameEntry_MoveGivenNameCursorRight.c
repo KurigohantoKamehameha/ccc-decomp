@@ -1,26 +1,22 @@
 #include "game/funcs.h"
-typedef struct { int index; char a[12], b[12], c[12]; unsigned char x,y; } Request;
-typedef struct {
-    char pad[0x2A8]; char state[0x14]; Request request;
-    char gap2E8[0x44]; int last,nick;
-} Screen;
-extern void NameEntry_SetParam(void *, Request *);
-void NameEntry_MoveGivenNameCursorRight(Screen *screen)
+#include "game/name_entry.h"
+extern void NameEntry_SetParam(void *, NameEntryParams *);
+void NameEntry_MoveGivenNameCursorRight(NameEntry *screen)
 {
-    if (screen->last + 1 < 4) {
-        Request r;
+    if (screen->givenCursor + 1 < 4) {
+        NameEntryParams r;
         int i;
         Se_Play(10);
-        r.index = screen->request.index;
+        r.index = screen->params.index;
         for (i = 0; i < 12; ++i)
-            r.a[i] = screen->request.a[i];
+            r.givenName[i] = screen->params.givenName[i];
         for (i = 0; i < 12; ++i)
-            r.b[i] = screen->request.b[i];
+            r.familyName[i] = screen->params.familyName[i];
         for (i = 0; i < 12; ++i)
-            r.c[i] = screen->request.c[i];
-        r.x = screen->request.x;
-        r.y = screen->request.y;
-        ++screen->last;
-        NameEntry_SetParam(screen->state, &r);
+            r.nickName[i] = screen->params.nickName[i];
+        r.tableColumn = screen->params.tableColumn;
+        r.tableRow = screen->params.tableRow;
+        ++screen->givenCursor;
+        NameEntry_SetParam(((char *)&screen->state), &r);
     }
 }

@@ -1,15 +1,15 @@
 #include "game/layout.h"
 #include "game/save.h"
+#include "game/vec_copy.h"
 
 extern "C" {
-struct __attribute__((aligned(16))) V { float x, y; int z, w; V() {} V(float a, float b) { x = a; y = b; } };
 union Color { int word; unsigned char rgba[4]; };
-struct Surf { V pos; char p[0x10]; int color; char q[0x10]; int flags; char r[0x18]; };
+struct Surf { Pos2W pos; char p[0x10]; int color; char q[0x10]; int flags; char r[0x18]; };
 struct Para { char p[0x48]; int maxHp, maxMp, hp, mp, strength, endurance, agility, magic; short luck; };
 struct S { char p[0x50]; char lay[0x630]; Surf s680[5]; char q[0x190]; Surf s9A0, s9F0, sA40; char gA90[0x40], gAD0[0x4B0]; char text[0x28]; int shownPage; };
-extern int D_08A2E280; extern V D_08A2E290, g_LayoutTextScale; extern int g_RankImages[9], g_StatusDigitImages[1], g_ServantClassImages[1];
+extern int D_08A2E280; extern Pos2W D_08A2E290, g_LayoutTextScale; extern int g_RankImages[9], g_StatusDigitImages[1], g_ServantClassImages[1];
 extern const char *g_StatusMenuStHpGage00Part, *g_StatusMenuSharNo0001Part, *g_StatusMenuSharNo0010Part, *g_StatusMenuSharNo0000Part, *g_StatusMenuStMpGage00Part, *g_StatusMenuSharNo0011Part, *g_StatusMenuSharNo0003Part, *g_StatusMenuSharNo0002Part, *g_StatusMenuStNo00Part, *g_StatusMenuIcon03Part, *g_StatusMenuFont03Part;
-int StatusMenu_GetServantTextId(S *, int, int); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void Number_DrawEx(int *, V *, V *, int, int, int, int, int, int, bool, int); void Gauge_SetPos(void *, V *); void Gauge_SetColor(void *, Color); void Gauge_SetRate(void *, float); int EnemyId_GetBand(int); void Surface_SetResource(Surf *, int); const char *Chunk_Find(void *, int); void Layout_DrawText(void *, V *, V *, const char *, int, int, int);
+int StatusMenu_GetServantTextId(S *, int, int); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, Pos2W *); Color Layout_GetPartColorNamed(void *, const char *); void Number_DrawEx(int *, Pos2W *, Pos2W *, int, int, int, int, int, int, bool, int); void Gauge_SetPos(void *, Pos2W *); void Gauge_SetColor(void *, Color); void Gauge_SetRate(void *, float); int EnemyId_GetBand(int); void Surface_SetResource(Surf *, int); const char *Chunk_Find(void *, int); void Layout_DrawText(void *, Pos2W *, Pos2W *, const char *, int, int, int);
 }
 inline int Shade(Color &c) { return c.rgba[1] << 8 | c.rgba[0] | c.rgba[2] << 16 | (c.rgba[3] < 0x96 ? c.rgba[3] << 24 : 0x96000000); }
 inline unsigned int Clamp(int v, unsigned int lo, unsigned int hi) { bool b = v < (int)lo; unsigned int r; if (b) r = lo; else { r = hi; r = r < (unsigned int)v ? r : v; } return r; }
@@ -29,7 +29,7 @@ Para *t = &(*(Para *)&g->servantParam);
     {
         int now = t->hp;
         {
-            V p(0.0f, 0.0f);
+            Pos2W p(0.0f, 0.0f);
             Layout_GetPartPos(o->lay, Layout_FindPart(o->lay, g_StatusMenuSharNo0001Part), &p);
             p.y += 2.0f;
             p.x -= D_08A2E290.x * 2.0f;
@@ -38,7 +38,7 @@ Para *t = &(*(Para *)&g->servantParam);
             Number_DrawEx(g_StatusDigitImages, &D_08A2E290, &p, now, 3, 0, c.word, 1, 15, 1, Shade(c));
         }
         {
-            V p(0.0f, 0.0f);
+            Pos2W p(0.0f, 0.0f);
             Layout_GetPartPos(o->lay, Layout_FindPart(o->lay, g_StatusMenuSharNo0010Part), &p);
             Color c = Layout_GetPartColorNamed(o->lay, g_StatusMenuSharNo0010Part);
             o->s9A0.pos = p;
@@ -46,7 +46,7 @@ Para *t = &(*(Para *)&g->servantParam);
         }
         int max = t->maxHp;
         {
-            V p(0.0f, 0.0f);
+            Pos2W p(0.0f, 0.0f);
             Layout_GetPartPos(o->lay, Layout_FindPart(o->lay, g_StatusMenuSharNo0000Part), &p);
             p.x -= D_08A2E290.x * 2.0f;
             p.x += 8.0f;
@@ -54,7 +54,7 @@ Para *t = &(*(Para *)&g->servantParam);
             Color c = Layout_GetPartColorNamed(o->lay, g_StatusMenuSharNo0000Part);
             Number_DrawEx(g_StatusDigitImages, &D_08A2E290, &p, max, 3, 1, c.word, 1, 15, 1, Shade(c));
         }
-        V p(0.0f, 0.0f);
+        Pos2W p(0.0f, 0.0f);
         Layout_GetPartPos(o->lay, Layout_FindPart(o->lay, g_StatusMenuStHpGage00Part), &p);
         Color c = Layout_GetPartColorNamed(o->lay, g_StatusMenuStHpGage00Part);
         Gauge_SetPos(o->gA90, &p);
@@ -63,7 +63,7 @@ Para *t = &(*(Para *)&g->servantParam);
     }
     {
         {
-            V p(0.0f, 0.0f);
+            Pos2W p(0.0f, 0.0f);
             Layout_GetPartPos(o->lay, Layout_FindPart(o->lay, g_StatusMenuSharNo0011Part), &p);
             o->s9F0.pos = p;
             Color c = Layout_GetPartColorNamed(o->lay, g_StatusMenuSharNo0011Part);
@@ -71,7 +71,7 @@ Para *t = &(*(Para *)&g->servantParam);
         }
         int now = t->mp;
         {
-            V p(0.0f, 0.0f);
+            Pos2W p(0.0f, 0.0f);
             Layout_GetPartPos(o->lay, Layout_FindPart(o->lay, g_StatusMenuSharNo0003Part), &p);
             p.y += 2.0f;
             p.x -= D_08A2E290.x * 2.0f;
@@ -81,7 +81,7 @@ Para *t = &(*(Para *)&g->servantParam);
         }
         int max = t->maxMp;
         {
-            V p(0.0f, 0.0f);
+            Pos2W p(0.0f, 0.0f);
             Layout_GetPartPos(o->lay, Layout_FindPart(o->lay, g_StatusMenuSharNo0002Part), &p);
             p.y += 2.0f;
             p.x -= D_08A2E290.x * 2.0f;
@@ -89,7 +89,7 @@ Para *t = &(*(Para *)&g->servantParam);
             Color c = Layout_GetPartColorNamed(o->lay, g_StatusMenuSharNo0002Part);
             Number_DrawEx(g_StatusDigitImages, &D_08A2E290, &p, max, 3, 0, c.word, 1, 15, 1, Shade(c));
         }
-        V p(0.0f, 0.0f);
+        Pos2W p(0.0f, 0.0f);
         Layout_GetPartPos(o->lay, Layout_FindPart(o->lay, g_StatusMenuStMpGage00Part), &p);
         Color c = Layout_GetPartColorNamed(o->lay, g_StatusMenuStMpGage00Part);
         Gauge_SetPos(o->gAD0, &p);
@@ -102,14 +102,14 @@ Para *t = &(*(Para *)&g->servantParam);
     { unsigned int k = Rank(t->magic); Surface_SetResource(&o->s680[3], g_RankImages[k]); }
     { unsigned int k = Rank(t->luck); Surface_SetResource(&o->s680[4], g_RankImages[k]); }
     {
-        V u;
-        V p(0.0f, 0.0f);
+        Pos2W u;
+        Pos2W p(0.0f, 0.0f);
         Layout_GetPartPos(o->lay, Layout_FindPart(o->lay, g_StatusMenuStNo00Part), &p);
         p.y += 2.0f;
         Color c = Layout_GetPartColorNamed(o->lay, g_StatusMenuStNo00Part);
         Color d = c;
         if (d.rgba[3] > 0x96) d.rgba[3] = 0x96;
-        V z(12.0f, 12.0f);
+        Pos2W z(12.0f, 12.0f);
         p.x -= z.x * 1.5f;
         Number_DrawEx(g_ServantClassImages, &z, &p, t->strength, 2, 0, c.word, 1, 15, 1, d.word);
         p.y += 22.0f;
@@ -123,14 +123,14 @@ Para *t = &(*(Para *)&g->servantParam);
         p.y += 22.0f;
     }
     {
-        V p(0.0f, 0.0f);
+        Pos2W p(0.0f, 0.0f);
         Layout_GetPartPos(o->lay, Layout_FindPart(o->lay, g_StatusMenuIcon03Part), &p);
         Color c = Layout_GetPartColorNamed(o->lay, g_StatusMenuIcon03Part);
         o->sA40.pos = p;
         SetA(&o->sA40, c.word);
     }
     {
-        V p(0.0f, 0.0f);
+        Pos2W p(0.0f, 0.0f);
         Layout_GetPartPos(o->lay, Layout_FindPart(o->lay, g_StatusMenuFont03Part), &p);
         Color c = Layout_GetPartColorNamed(o->lay, g_StatusMenuFont03Part);
         c.rgba[0] = 0xF0;

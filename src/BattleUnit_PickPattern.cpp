@@ -1,4 +1,5 @@
 #include "game/unit_events.h"
+#include "game/rng.h"
 extern "C" {
 void List_ClearNoFail_0899FE38(void *);
 int UnitPattern_CheckConds(BattleUnit *, int, int, int, int, int, int, int, int);
@@ -8,7 +9,6 @@ int rand(void);
 }
 struct Al { Al() {} Al(const Al &) {} };
 struct TList : List<UnitPattern> { TList(const Al &a = Al()) { Al t; Al t2(t); head = 0; TNode<UnitPattern> *n = (TNode<UnitPattern> *)Mem_New(sizeof(TNode<UnitPattern>)); n->next = n; n->prev = n; head = n; List_ClearNoFail_0899FE38(this); } ~TList() { List_ClearNoFail_0899FE38(this); if (head) Mem_Free(head); } };
-struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 extern "C" void BattleUnit_PickPattern(UnitPattern *ret, BattleUnit *unit, int *out, int *o1, int *o2, int *o3, int *o4)
 {
     bool found = false;
@@ -56,7 +56,7 @@ extern "C" void BattleUnit_PickPattern(UnitPattern *ret, BattleUnit *unit, int *
             }
             int acc = 0;
             Rng g;
-            int r = g.next() % total + 1;
+            int r = g.Next() % total + 1;
             int n = 0;
             for (it = tmp.begin(); it != tmp.end(); ++it) {
                 UnitPattern e = *it;

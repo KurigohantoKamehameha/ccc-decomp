@@ -1,7 +1,7 @@
 #include "game/vec.h"
 #include "game/layout.h"
 #include "game/main_menu.h"
-struct PartRef { const char *name; int id; };
+#include "game/part_id.h"
 
 extern "C" {
 void Layout_Setup(Layout *, int, int, int, bool, bool);
@@ -14,7 +14,7 @@ void Gauge_Setup(void *, Vec2A *, Vec2A *, const char *, int, int, float);
 void Surface_SetResource(void *, int);
 extern const char *const g_MainMenuGaugeImages[3];
 extern int D_089BB8A8;
-extern const PartRef D_089B793C[11];
+extern const PartId D_089B793C[11];
 void *memcpy(void *, const void *, unsigned int);
 void Layout_SetPartNamed(Layout *, const char *, int);
 void Layout_ShowPartNamed(Layout *, const char *, bool);
@@ -47,7 +47,7 @@ extern "C" void MainMenu_SetupLayouts(MainMenu *menu)
     menu->sgImage.flags |= D_089BB8A8;
     for (int i = 0; i < 3; i++)
         Init(&menu->slashes[i], 0x1340020);
-    PartRef parts[11];
+    PartId parts[11];
     memcpy(parts, D_089B793C, sizeof(parts));
     for (unsigned int i = 0; i < 11; i++)
         Layout_SetPartNamed(&menu->mainLayout, parts[i].name, parts[i].id);

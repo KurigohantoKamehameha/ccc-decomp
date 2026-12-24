@@ -8,6 +8,10 @@ struct BattleView : Battle {
 
 
 
+
+
+
+
 extern "C" void HudHelp_Set(int *, int, int, int);
 extern "C" {
 

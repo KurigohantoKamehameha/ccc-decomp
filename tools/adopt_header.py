@@ -96,6 +96,9 @@ def struct_bodies(text):
 class Layout:
     def __init__(self, text):
         self.bodies = struct_bodies(text)
+        self.alias = {}
+        for a, b in re.findall(r'^typedef (\w+) (\w+);', text, re.M):
+            self.alias.setdefault(b, a)
         self.cache = {}
 
     def size_align(self, t):
@@ -109,6 +112,8 @@ class Layout:
         if t in self.bodies:
             fields, size, align = self.layout(t)
             return size, align, ('struct', t)
+        if t in self.alias:
+            return self.size_align(self.alias[t])
         raise KeyError(t)
 
     def layout(self, name):

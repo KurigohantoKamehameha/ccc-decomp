@@ -1,11 +1,7 @@
 #include "game/actor.h"
+#include "game/rng.h"
 
 extern "C" int rand(void);
-struct Random {
-    unsigned int state;
-    Random() : state(rand()) {}
-    unsigned short Next() { state = state * 0x343FDu + 0x269EC3u; return (state >> 16) & 0x7FFF; }
-};
 
 extern "C" {
 int Blink_GetRandomWait(Actor *);
@@ -44,7 +40,7 @@ void Actor_BlinkShape(Actor *actor)
                 break;
             case 3:
                 shape = 0;
-                Random r;
+                Rng r;
                 actor->hiWait = r.Next() % 5 + 5;
                 actor->hiStep = 1;
                 break;

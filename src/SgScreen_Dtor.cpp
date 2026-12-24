@@ -1,12 +1,9 @@
 #include "game/funcs.h"
+#include "game/part_id.h"
 extern "C" {
-struct ResourceName {
-    const char *name;
-    int id;
-};
 
-extern const ResourceName D_089B9460[8];
-extern const ResourceName D_089B92E0[4];
+extern const PartId D_089B9460[8];
+extern const PartId D_089B92E0[4];
 extern const char *g_SgPakExt;
 void SgAsset_Release(void *);
 void *memset(void *, int, unsigned int);

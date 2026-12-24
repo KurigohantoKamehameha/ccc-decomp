@@ -1,9 +1,5 @@
+#include "game/rng.h"
 extern "C" int rand(void);
-struct Random {
-    unsigned int state;
-    Random() : state(rand()) {}
-    unsigned short Next() { state = state * 0x343FDu + 0x269EC3u; return (state >> 16) & 0x7FFF; }
-};
 extern "C" int Chara_GetSkill(void *, int, bool, int);
 extern "C" short SkillData_Get1A(int);
 extern "C" int Chara_PickSkillCmd(void *a, int kind)
@@ -27,7 +23,7 @@ extern "C" int Chara_PickSkillCmd(void *a, int kind)
         }
     }
     if (n > 0) {
-        Random r;
+        Rng r;
         result = list[r.Next() % n];
     }
     return result;

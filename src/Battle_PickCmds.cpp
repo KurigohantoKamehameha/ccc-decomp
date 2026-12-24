@@ -1,7 +1,7 @@
 #include "game/battle.h"
 #include "game/battle_unit.h"
+#include "game/rng.h"
 extern "C" int rand(void);
-struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 extern "C" {
 BattlePattern BattleUnit_PickPattern(BattleUnit *, BattleSide *, int *, int *, int *, int *);
 int Battle_IsAutoBattle(void);
@@ -15,7 +15,7 @@ inline int Pick(BattleUnit *t) {
     int n = 0;
     for (int k = 0; k < 4; k++) { int m = Master_GetEquipSkillAt(((int)t->actor), k, 2); if (m != -1) a[n++] = m; }
     int r = -1;
-    if (n > 0) { Rng g; r = a[g.next() % n]; }
+    if (n > 0) { Rng g; r = a[g.Next() % n]; }
     return r;
 }
 void Battle_PickCmds(Battle *battle, int idx)
@@ -39,7 +39,7 @@ void Battle_PickCmds(Battle *battle, int idx)
             hit = true;
         else {
             Rng r;
-            hit = rate >= r.next() % 100 + 1;
+            hit = rate >= r.Next() % 100 + 1;
         }
         if (hit) {
             if (cmd == 5) {
@@ -54,7 +54,7 @@ void Battle_PickCmds(Battle *battle, int idx)
                 }
                 if (n > 0) {
                     Rng g;
-                    slot = a[g.next() % n];
+                    slot = a[g.Next() % n];
                 }
             } else
                 slot = Master_GetEquipSkillAt(((int)t->actor), cmd - 1, 2);

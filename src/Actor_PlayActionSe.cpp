@@ -1,18 +1,10 @@
 #include "game/actor.h"
+#include "game/rng.h"
 
 extern "C" int rand(void);
 
 namespace {
 
-struct Random {
-    unsigned int state;
-    Random() : state(rand()) {}
-    unsigned short Next()
-    {
-        state = state * 0x343FDu + 0x269EC3u;
-        return (state >> 16) & 0x7FFF;
-    }
-};
 
 }
 
@@ -24,7 +16,7 @@ extern "C" void Actor_PlayActionSe(Actor *actor, int type)
     int cue = -1;
     switch (type) {
     case 0: {
-        Random random;
+        Rng random;
         int roll = random.Next() % 100;
         if (roll < 33) {
             cue = 16;
@@ -39,7 +31,7 @@ extern "C" void Actor_PlayActionSe(Actor *actor, int type)
         cue = 19;
         break;
     case 2: {
-        Random random;
+        Rng random;
         int roll = random.Next() % 100;
         if (roll < 33) {
             cue = 13;

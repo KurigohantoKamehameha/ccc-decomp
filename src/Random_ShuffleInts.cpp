@@ -1,22 +1,14 @@
+#include "game/rng.h"
 extern "C" int rand(void);
 
 namespace {
 
-struct Random {
-    unsigned int state;
-    Random() : state(rand()) {}
-    unsigned short Next()
-    {
-        state = state * 0x343FDu + 0x269EC3u;
-        return (state >> 16) & 0x7FFF;
-    }
-};
 
 }
 
 extern "C" void Random_ShuffleInts(int *values, int count)
 {
-    Random random;
+    Rng random;
     int index = 0;
     if (index < count) {
         do {

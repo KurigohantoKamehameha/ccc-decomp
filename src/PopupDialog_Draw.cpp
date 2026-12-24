@@ -1,4 +1,5 @@
 #include "game/layout.h"
+#include "game/gfx_vertex.h"
 
 struct Point { float x; float y; Point() {} void Set(float a, float b) { x = a; y = b; } void SetR(const float &a, const float &b) { x = a; y = b; } void SetYX(float a, float b) { y = b; x = a; } void X(float a) { x = a; } void Y(float a) { y = a; } Point(float px, float py) : x(px), y(py) {} } __attribute__((aligned(16)));
 extern "C" Point *func_089986A8(Point *, const Point *, const Point *);
@@ -7,12 +8,11 @@ inline Point &operator+=(Point &pos, const Point &offset) { pos = pos + offset; 
 struct PointN : Point { PointN(float h) { x = -h; y = 0.0f; } };
 struct Color { unsigned int v; };
 struct LayoutView : Layout { void SetC(Color c); };
-struct Vertex { float u, v; unsigned int c; float x, y, z; };
 struct S { char p[0x10]; LayoutView l10, l70; Point offset; const char *messages[6]; int noPause, mode, state, choice, yesSound, noSound; float fade; int layer, icon1, icon2; bool hideDim, motionStarted; };
 extern "C" {
-extern int g_GameState; extern const Vertex g_DialogDimQuad[4]; extern const float g_DefaultTextSize; extern Point g_LayoutTextScale;
+extern int g_GameState; extern const TexColorVertex g_DialogDimQuad[4]; extern const float g_DefaultTextSize; extern Point g_LayoutTextScale;
 extern const char *g_PopupDialogSharCsr00Part, *g_PopupDialogFont00Part, *g_PopupDialogFont01Part, *g_PopupDialogFont02Part, *g_PopupDialogFont03Part, *g_PopupDialogFont04Part, *g_PopupDialogFont05Part, *g_PopupDialogFont03Part2, *g_PopupDialogFont04Part2, *g_PopupDialogFont05Part2;
-void *memcpy(void *, const void *, unsigned int); int Gfx_DrawPoly(Vertex *, int, int, int, int, int, float, float); void Layout_SetLayer(Layout *, int); void Layout_SetPriority(Layout *, int); void Layout_Draw(Layout *); Color Layout_GetPartColorNamed(Layout *, const char *); void Layout_SetPartColor(Layout *, int, Color); void MenuIndicator_Draw(Layout *);
+void *memcpy(void *, const void *, unsigned int); int Gfx_DrawPoly(TexColorVertex *, int, int, int, int, int, float, float); void Layout_SetLayer(Layout *, int); void Layout_SetPriority(Layout *, int); void Layout_Draw(Layout *); Color Layout_GetPartColorNamed(Layout *, const char *); void Layout_SetPartColor(Layout *, int, Color); void MenuIndicator_Draw(Layout *);
 int Text_Measure(const char *, int, int); void Layout_DrawTextNamed(Layout *, const char *, const Point *, const char *, const Point *, int, int, unsigned int, bool); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, Point *); int Gfx_DrawSprite(unsigned int, int, int, int, float, float, float, float, float, int, int); void Layout_DrawText(Layout *, const Point *, const Point *, const char *, unsigned int, int, int); const char *Chunk_Find(S *, int);
 }
 inline void LayoutView::SetC(Color c) { for (int i = 0; i < partCount; i++) Layout_SetPartColor(this, i, c); }
@@ -24,10 +24,10 @@ extern "C" void PopupDialog_Draw(S *s)
     if ((s->mode != 0 || g_GameState == 0) && s->mode != -1 && s->state != 0) {
         Layout *l = &s->l10;
         if (s->mode != 0 && !s->hideDim) {
-            Vertex v[4];
+            TexColorVertex v[4];
             memcpy(v, g_DialogDimQuad, sizeof(v));
             int a = (int)(s->fade * 102.0f);
-            for (int i = 0; i < 4; i++) { unsigned char al = a; v[i].c = al << 24; }
+            for (int i = 0; i < 4; i++) { unsigned char al = a; v[i].color = al << 24; }
             Gfx_DrawPoly(v, 0, 0, -1, s->layer, 9, 0.0f, 0.0f);
         }
         Layout_SetLayer(l, s->layer);

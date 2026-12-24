@@ -1,3 +1,4 @@
+#include "game/rng.h"
 struct Ent { int id, start, end; unsigned char stop; int f10; };
 struct Eff { char p[0x90]; short flags; };
 struct Obj { int flags; void *mob; };
@@ -15,7 +16,6 @@ void Mob_Update(Obj *);
 void Mob_UpdateParts(void *, int, int, int);
 void Title_DrawPressStart(S *);
 }
-struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 extern "C" void Title_Update(S *title)
 {
     switch (title->state) {
@@ -55,7 +55,7 @@ extern "C" void Title_Update(S *title)
     }
     if (title->step != 0x32 && title->idleTimer && --title->idleTimer == 0) {
         Rng g;
-        title->idleTimer = g.next() % 150 + 250;
+        title->idleTimer = g.Next() % 150 + 250;
     }
     Mob_Update(title->mob);
     Mob_UpdateParts(title->mob->mob, 0, 0, 0);

@@ -4,8 +4,7 @@
 #include "game/layout.h"
 #include "game/battle_hud.h"
 #include "game/save.h"
-struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
-struct __attribute__((aligned(16))) P3 { float x, y, z; P3(float a, float b, float c) { x = a; y = b; z = c; } };
+#include "game/vec_copy.h"
 union LocalColor { struct { unsigned char r, g, b, a; }; int v; };
 
 struct Units { BattleUnit *u[4]; BattleUnit *At(int i) { BattleUnit **p = u; return p[i]; } };
@@ -21,7 +20,7 @@ void FadeRect_Draw(void *);
 void BattleHud_SetResultLevels(BattleHud *, int, int);
 extern int g_ResultParts[36];
 extern const char *g_ResultPartNames[36];
-void Layout_ReadPartPos3(Layout *, int, P3 *);
+void Layout_ReadPartPos3(Layout *, int, Pos3 *);
 LocalColor Layout_GetPartColor(Layout *, int);
 LocalColor Layout_GetPartColorNamed(Layout *, const char *);
 int sprintf(char *, const char *, ...);
@@ -42,11 +41,11 @@ extern void *g_Sound;
 void Sound_PlaySeIndex(void *, int, int, int, int, int);
 int Skill_GetIcon(int);
 int Layout_FindPart(Layout *, const char *);
-void Layout_GetPartPos(Layout *, int, P2 *);
+void Layout_GetPartPos(Layout *, int, Pos2 *);
 int BattleHud_DrawSprite(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
 const char *ChaData_Text0(int);
 extern const Vec2 g_LayoutTextScale;
-void Layout_DrawTextNamed(Layout *, const char *, const Vec2 *, const char *, const P2 *, int, unsigned int, unsigned int, unsigned int);
+void Layout_DrawTextNamed(Layout *, const char *, const Vec2 *, const char *, const Pos2 *, int, unsigned int, unsigned int, unsigned int);
 int Level_GetNextExp(int);
 void BattleHud_DrawImageRect(unsigned int, int, int, int, int, float, float, float, float, float, float);
 int Chara_GetMaxMp(void *);
@@ -63,7 +62,7 @@ extern "C" void BattleHud_DrawResult(BattleHud *hud)
 {
     if (hud->resultState <= 0) return;
     FadeRect_Draw(hud->resultFade);
-    P3 p(0.0f, 0.0f, 0.0f);
+    Pos3 p(0.0f, 0.0f, 0.0f);
     BattleHud_SetResultLevels(hud, hud->resultLevel, hud->prevLevel);
     Layout *l = &hud->resultLayout;
     Layout_ReadPartPos3(l, g_ResultParts[4], &p);
@@ -124,7 +123,7 @@ extern "C" void BattleHud_DrawResult(BattleHud *hud)
         const char *nm = g_ResultPartNames[31];
         if (nm) {
             int tex = Skill_GetIcon(hud->newSkill);
-            P2 q(0.0f, 0.0f);
+            Pos2 q(0.0f, 0.0f);
             Layout_GetPartPos(l, Layout_FindPart(l, nm), &q);
             LocalColor t = Layout_GetPartColorNamed(l, nm);
             BattleHud_DrawSprite(q.x, q.y, 1.0f, 1.0f, 0.0f, t.v, 0, 0, tex, 0, 13, true, true);
@@ -133,7 +132,7 @@ extern "C" void BattleHud_DrawResult(BattleHud *hud)
         if (nm) {
             const char *t = ChaData_Text0(hud->newSkill);
             if (t) {
-                P2 at(0.0f, g_LayoutTextScale.y * 0.5f);
+                Pos2 at(0.0f, g_LayoutTextScale.y * 0.5f);
                 Layout_DrawTextNamed(l, nm, &g_LayoutTextScale, t, &at, 0, 3, -1, 0);
             }
         }

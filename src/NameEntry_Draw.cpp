@@ -26,7 +26,7 @@ inline void Tint(NameEntry *s, const char *part) {
 void NameEntry_Draw(NameEntry *entry)
 {
     if (NameEntry_IsState(((char *)&entry->state), NameEntry_UpdateName_method) || NameEntry_IsState(((char *)&entry->state), NameEntry_UpdateNick_method) || NameEntry_IsState(((char *)&entry->state), NameEntry_UpdateMessage_method))
-        NameEntry_DrawTable(entry, entry->tableOpen, entry->cursorOffset);
+        NameEntry_DrawTable(entry, entry->tableOpen, (&entry->cursorOffset));
     Color un;
     un.word = 0;
     Color base = Layout_GetPartColorNamed(&entry->layout, s_tab_add);
@@ -52,7 +52,7 @@ void NameEntry_Draw(NameEntry *entry)
         p1 = NameEntry_GetTabPart(entry, entry->tab);
     if (p1)
         Tint(entry, p1);
-    const char *part = NameEntry_GetTabPart(entry, entry->currentTab);
+    const char *part = NameEntry_GetTabPart(entry, entry->prevTab);
     if (part)
         Tint(entry, part);
     Layout_Draw(&entry->layout);

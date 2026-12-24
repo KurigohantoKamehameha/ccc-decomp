@@ -1,8 +1,8 @@
 #include "game/layout.h"
 #include "game/shop.h"
+#include "game/vec_copy.h"
 union Color { int word; unsigned char rgba[4]; };
 extern "C" {
-struct __attribute__((aligned(16))) Pos { float x, y; int z, w; Pos() {} Pos(float a, float b) { x = a; y = b; } };
 struct St { int mode; int a[3]; int row, top; };
 struct Item { int id, kind; };
 
@@ -19,13 +19,13 @@ void Equip_FindOwned(int, int, Item **, int *);
 void Item_GetOwned(int, Item **, int *);
 void Equip_GetOwned(int, Item **, int *);
 void *Layout_FindPart(Layout *, const char *);
-void Layout_GetPartPos(Layout *, void *, Pos *);
+void Layout_GetPartPos(Layout *, void *, Pos2W *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
-void Number_DrawEx(const int *, const Pos *, const Pos *, int, int, int, int, int, int, unsigned char, int);
-inline Pos Size() { Pos r(g_SmallDigitWidth, D_089B85DC); return r; }
+void Number_DrawEx(const int *, const Pos2W *, const Pos2W *, int, int, int, int, int, int, unsigned char, int);
+inline Pos2W Size() { Pos2W r(g_SmallDigitWidth, D_089B85DC); return r; }
 void Shop_DrawOwnedCount(Shop *shop)
 {
-    Pos size;
+    Pos2W size;
     St *st = ((St *)&shop->params);
     int idx = st->row + st->top;
     int number = 0;
@@ -59,7 +59,7 @@ void Shop_DrawOwnedCount(Shop *shop)
         }
     }
     Layout *lay = &shop->listLayout;
-    Pos pos(0.0f, 0.0f);
+    Pos2W pos(0.0f, 0.0f);
     Layout_GetPartPos(lay, Layout_FindPart(lay, g_ShopSharNo0106Part), &pos);
     pos.x += g_DigitWidth;
     pos.x += 3.0f;

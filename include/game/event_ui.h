@@ -1,16 +1,13 @@
 #ifndef GAME_EVENT_UI_H
 #define GAME_EVENT_UI_H
 
+#include "game/byte_flag.h"
 #include "game/layout.h"
 #include "game/state_prop.h"
 
 typedef struct EventUIParams {
     unsigned char finished;
-    unsigned char f1;
-#ifdef __cplusplus
-    EventUIParams() {}
-    EventUIParams(const EventUIParams &o) { finished = o.finished; f1 = o.f1; }
-#endif
+    ByteFlag f1;
 } EventUIParams;
 
 typedef struct EventUI {

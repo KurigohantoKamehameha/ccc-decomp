@@ -1,4 +1,5 @@
 #include "game/battle.h"
+#include "game/rng.h"
 
 extern "C" { void Flag_Split(unsigned, int *, int *); }
 struct Chara;
@@ -8,7 +9,6 @@ struct BattleUnitView : BattleUnit {
 };
 inline bool HasAt(EffectGroup *g, int i, int j) { int word, bit; Flag_Split(j, &word, &bit); return (g[i].flags[word] & (1 << bit)) != 0; }
 extern "C" int rand(void);
-struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 extern "C" const int g_BuffEffects[21];
 inline bool AnyAt(EffectGroup *g, int j) { int n = 0; for (int i = 0; i < 7; i++) if (HasAt(g, i, j)) n++; return n > 0; }
 extern "C" bool BattleUnit_RemoveBuffs(BattleUnitView *unit, int mode)
@@ -22,7 +22,7 @@ extern "C" bool BattleUnit_RemoveBuffs(BattleUnitView *unit, int mode)
                 ids[n++] = g_BuffEffects[k];
         if (n > 0) {
             Rng g;
-            int x = g.next() % n;
+            int x = g.Next() % n;
             for (int i = 0; i < 7; i++) {
                 if (HasAt(unit->effects, i, ids[x]))
                     r = true;

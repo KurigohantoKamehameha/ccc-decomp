@@ -1,11 +1,11 @@
 #include "game/battle.h"
+#include "game/vec_copy.h"
 
-struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" {
-void Vfpu_Vec3Sub(V *, const V *, const V *); void Vfpu_Vec3Add(V *, const V *, const V *); void Vfpu_Vec3Scale(V *, const V *, float); void Vfpu_Vec3Normalize(V *, const V *);
+void Vfpu_Vec3Sub(Pos3W *, const Pos3W *, const Pos3W *); void Vfpu_Vec3Add(Pos3W *, const Pos3W *, const Pos3W *); void Vfpu_Vec3Scale(Pos3W *, const Pos3W *, float); void Vfpu_Vec3Normalize(Pos3W *, const Pos3W *);
 }
 
-struct R { int frame; BattleUnit *source; int sound, bone, effect, addsEffect, action; V v; unsigned char applies, mode; R(const R &o) : frame(o.frame), source(o.source), sound(o.sound), bone(o.bone), effect(o.effect), addsEffect(o.addsEffect), action(o.action), v(o.v), applies(o.applies), mode(o.mode) {} R() {} };
+struct R { int frame; BattleUnit *source; int sound, bone, effect, addsEffect, action; Pos3W v; unsigned char applies, mode; R(const R &o) : frame(o.frame), source(o.source), sound(o.sound), bone(o.bone), effect(o.effect), addsEffect(o.addsEffect), action(o.action), v(o.v), applies(o.applies), mode(o.mode) {} R() {} };
 struct A { unsigned char preview; int skill, crit, hp, mp, reduction; float magicAttackMod, magicDefenseMod, attackMod, defenseMod, critMod, targetCritMod, multiplier; int damageCut, startHp; };
 struct Bb { unsigned char preview; int v[16]; };
 

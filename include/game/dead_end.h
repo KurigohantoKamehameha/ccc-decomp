@@ -1,16 +1,13 @@
 #ifndef GAME_DEAD_END_H
 #define GAME_DEAD_END_H
 
+#include "game/byte_flag.h"
 #include "game/panel_surface.h"
 #include "game/state_prop.h"
 
 typedef struct DeadEndParams {
     unsigned char busy;
-    unsigned char finished;
-#ifdef __cplusplus
-    DeadEndParams() {}
-    DeadEndParams(const DeadEndParams &o) { busy = o.busy; finished = o.finished; }
-#endif
+    ByteFlag finished;
 } DeadEndParams;
 
 typedef struct DeadEnd {

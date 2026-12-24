@@ -1,34 +1,34 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
-struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
+#include "game/vec_copy.h"
 extern "C" {
-void Vfpu_Vec3Sub(V *, const V *, const V *); void Vfpu_Vec3Add(V *, const V *, const V *); void Vfpu_Vec3Scale(V *, const V *, float); void Vfpu_Vec3Normalize(V *, const V *);
-void Vec3_RotateY(V *, float, const V *);
+void Vfpu_Vec3Sub(Pos3W *, const Pos3W *, const Pos3W *); void Vfpu_Vec3Add(Pos3W *, const Pos3W *, const Pos3W *); void Vfpu_Vec3Scale(Pos3W *, const Pos3W *, float); void Vfpu_Vec3Normalize(Pos3W *, const Pos3W *);
+void Vec3_RotateY(Pos3W *, float, const Pos3W *);
 }
-inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Add(V &o, const V &a, const V &b) { const V *q = &b; V r; Vfpu_Vec3Add(&r, &a, q); Copy(o, r); }
-inline void Mul(V &o, const V &a, float k) { const V *q = &a; V r; Vfpu_Vec3Scale(&r, q, k); Copy(o, r); }
-inline void Nrm(V &o, const V &a) { V r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
-inline void AddEq(V &a, const V &b) { V n; V *p = &n; Add(n, a, b); a = n; }
-inline void Rot(V &q, const V &a, float k, V &n) { V *w = &q; Nrm(n, a); Vec3_RotateY(w, k, &n); }
+inline void Copy(Pos3W &o, const Pos3W &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
+inline void Add(Pos3W &o, const Pos3W &a, const Pos3W &b) { const Pos3W *q = &b; Pos3W r; Vfpu_Vec3Add(&r, &a, q); Copy(o, r); }
+inline void Mul(Pos3W &o, const Pos3W &a, float k) { const Pos3W *q = &a; Pos3W r; Vfpu_Vec3Scale(&r, q, k); Copy(o, r); }
+inline void Nrm(Pos3W &o, const Pos3W &a) { Pos3W r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
+inline void AddEq(Pos3W &a, const Pos3W &b) { Pos3W n; Pos3W *p = &n; Add(n, a, b); a = n; }
+inline void Rot(Pos3W &q, const Pos3W &a, float k, Pos3W &n) { Pos3W *w = &q; Nrm(n, a); Vec3_RotateY(w, k, &n); }
 
 
 inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
-extern "C" void Battle_OffsetSupportPos(Battle *battle, V *dir, V *pos, bool side, int flag)
+extern "C" void Battle_OffsetSupportPos(Battle *battle, Pos3W *dir, Pos3W *pos, bool side, int flag)
 {
     float w = 0.4f, f;
     if (!flag) f = -1.0f; else f = -4.7f;
     if (side && At(battle->units, 1)) { if (At(battle->units, 1)->kind == 0x28) { w = 1.0f; f = -1.0f; } }
     else if (!side && At(battle->units, 0)) { if (At(battle->units, 0)->kind == 0x12 || At(battle->units, 0)->kind == 0x14) { if (!flag) f = -1.3f; } }
     if (!flag) {
-        V s, n;
-        if (side) { V s, q, n; Rot(q, *dir, 1.57079637f, n); Mul(s, q, w); AddEq(*pos, s); }
-        else { V s, q, n; Rot(q, *dir, -1.57079637f, n); Mul(s, q, w); AddEq(*pos, s); }
+        Pos3W s, n;
+        if (side) { Pos3W s, q, n; Rot(q, *dir, 1.57079637f, n); Mul(s, q, w); AddEq(*pos, s); }
+        else { Pos3W s, q, n; Rot(q, *dir, -1.57079637f, n); Mul(s, q, w); AddEq(*pos, s); }
         Nrm(n, *dir); Mul(s, n, f); AddEq(*pos, s);
     } else {
-        V s, n;
-        if (side) { V s, q, n; Rot(q, *dir, 1.57079637f, n); Mul(s, q, w); AddEq(*pos, s); }
-        else { V s, q, n; Rot(q, *dir, -1.57079637f, n); Mul(s, q, w); AddEq(*pos, s); }
+        Pos3W s, n;
+        if (side) { Pos3W s, q, n; Rot(q, *dir, 1.57079637f, n); Mul(s, q, w); AddEq(*pos, s); }
+        else { Pos3W s, q, n; Rot(q, *dir, -1.57079637f, n); Mul(s, q, w); AddEq(*pos, s); }
         Nrm(n, *dir); Mul(s, n, f); AddEq(*pos, s);
     }
 }

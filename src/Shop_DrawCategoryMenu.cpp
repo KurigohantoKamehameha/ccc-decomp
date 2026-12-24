@@ -1,21 +1,20 @@
 #include "game/layout.h"
 #include "game/shop.h"
-struct __attribute__((aligned(16))) Pos { float x, y; Pos(float a, float b) : x(a), y(b) {} };
+#include "game/vec_copy.h"
 struct Color4 { int v; Color4() {} Color4(int x) { v = x; } };
 extern "C" {
-struct Size { float w, h; };
 
 extern const char Shop_UpdateCategoryMenu_method[1], s_shop_cgr_06[1], s_shop_cgr_08[1], s_shop_cgr_09_01[1];
 extern const char *g_ShopCategoryMenuFont00Part, *g_ShopCategoryMenuFont01Part, *g_ShopCategoryMenuFont02Part;
-extern Size g_LayoutTextScale;
+extern Size2 g_LayoutTextScale;
 int Shop_IsState(void *, const char *);
 const char *Chunk_Find(void *, int);
-void Layout_DrawTextNamed(Layout *, const char *, const Size *, const char *, const Pos *, int, unsigned int, unsigned int, unsigned char);
+void Layout_DrawTextNamed(Layout *, const char *, const Size2 *, const char *, const Pos2 *, int, unsigned int, unsigned int, unsigned char);
 void Layout_SetPartRgbNamed(Layout *, const char *, Color4);
-inline void Item(Layout *lay, const char *const &name, const Size *size, const char *text, int on, const char *part)
+inline void Item(Layout *lay, const char *const &name, const Size2 *size, const char *text, int on, const char *part)
 {
     int color = on ? 0xFF48300D : -1;
-    Pos p(0, 0);
+    Pos2 p(0, 0);
     Layout_DrawTextNamed(lay, name, size, text, &p, 0, 3, color, 1);
     if (on) Layout_SetPartRgbNamed(lay, part, Color4(color));
 }

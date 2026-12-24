@@ -14,6 +14,10 @@ typedef struct MainMenuParams {
     MainMenuParams() {}
     MainMenuParams(const MainMenuParams &o) { page = o.page; f4 = o.f4; }
 #endif
+#if defined(__cplusplus) && (defined(__GNUC__) || !defined(__SNC__))
+    bool operator==(const MainMenuParams &o) const { return page == o.page && f4 == o.f4; }
+    bool operator!=(const MainMenuParams &o) const { return !(*this == o); }
+#endif
 } MainMenuParams;
 
 typedef struct MainMenu {

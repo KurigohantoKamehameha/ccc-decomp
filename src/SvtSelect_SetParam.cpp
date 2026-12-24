@@ -1,14 +1,10 @@
-struct T {
-    int a;
-    unsigned char b;
-    bool operator==(const T &o) const { return a == o.a && b == o.b; }
-    bool operator!=(const T &o) const { return !(*this == o); }
-};
-struct O { char p[0x14]; T cur; };
-extern "C" void SvtSelect_SetParam(O *o, const T *v)
+#include "game/svt_select.h"
+#include "game/state_of.h"
+
+extern "C" void SvtSelect_SetParam(StateOf<SvtSelectParams> *state, const SvtSelectParams *v)
 {
-    if (*v != o->cur) {
-        T *c = &o->cur;
-        *c = *v;
+    if (*v != state->params) {
+        SvtSelectParams *params = &state->params;
+        *params = *v;
     }
 }

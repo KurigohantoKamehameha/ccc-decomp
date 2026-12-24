@@ -1,4 +1,4 @@
-struct __attribute__((aligned(16))) P { float x, y, z, w; P() {} P(float a, float b, float c) { x = a; y = b; z = c; } };
+#include "game/vec_copy.h"
 struct Lay { int f0; void *mob; };
 struct Color { unsigned char b[4]; Color() {} Color(int v) { *(int *)this = v; } };
 struct S { char p[0x48]; Lay *lay, *list; int flags, state, mode, sub; char q[0x10]; char dlg[4]; };
@@ -8,13 +8,13 @@ int Mob_FindPart(void *, const char *);
 int Mob_GetPartColor(void *, int);
 void Mob_SetPartColor(void *, int, int);
 void Mob_Draw(void *, int, float, float);
-void Mob_GetPartPos(void *, int, P *);
+void Mob_GetPartPos(void *, int, Vec3Copy *);
 void PopupDialog_Draw(void *);
-inline void GetPos(Lay *l, P *p, int part) { Mob_GetPartPos(l->mob, part, p); }
+inline void GetPos(Lay *l, Vec3Copy *p, int part) { Mob_GetPartPos(l->mob, part, p); }
 void GameOverMenu_Draw(S *s)
 {
     Color c;
-    P p;
+    Vec3Copy p;
     int part = -1;
     switch (s->mode) {
     case 0:
@@ -37,7 +37,7 @@ void GameOverMenu_Draw(S *s)
         p.x = 0;
         p.y = 0;
         p.z = 0;
-        P *q = &p;
+        Vec3Copy *q = &p;
         if (id != -1)
             GetPos(s->lay, q, id);
         Mob_Draw(s->list->mob, 0, p.x, p.y + s->mode * 20);

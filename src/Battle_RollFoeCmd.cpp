@@ -1,8 +1,8 @@
 #include "game/battle.h"
 #include "game/battle_hud.h"
+#include "game/rng.h"
 extern "C" {
 int rand(void);
-struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 
 
 
@@ -44,7 +44,7 @@ int Battle_RollFoeCmd(Battle *battle, int side, int *act, int idx)
                 else if (BattleCmd_IsNone(c)) { used = 1; *act = 2; }
                 else pick = 1;
             } else { pick = 1; used = pick; }
-            if (pick) { Rng g; unsigned short k = g.next() % 3u; *act = g_RollCmdActions[k]; }
+            if (pick) { Rng g; unsigned short k = g.Next() % 3u; *act = g_RollCmdActions[k]; }
             if (idx == 5) Battle_SetCmdRolling(battle, 0);
             r = 1;
         }

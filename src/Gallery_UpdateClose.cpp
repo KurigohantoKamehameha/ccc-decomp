@@ -2,11 +2,11 @@
 #include "game/protos.h"
 #include "game/layout.h"
 #include "game/gallery_screen.h"
-struct PMF { short d; short i; void *f; };
+#include "game/state_prop.h"
 
-extern "C" struct PMF Gallery_Unload_method;
+extern "C" Pmf Gallery_Unload_method;
 extern "C" void Gallery_SetPhase(void *, int);
-extern "C" void Gallery_SetState(void *, const struct PMF *, bool);
+extern "C" void Gallery_SetState(void *, const Pmf *, bool);
 extern "C" void Gallery_UpdateClose(struct GalleryScreen *screen)
 {
     switch (screen->state.phase) {

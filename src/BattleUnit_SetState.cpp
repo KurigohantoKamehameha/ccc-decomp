@@ -2,25 +2,25 @@
 #include "game/battle.h"
 #include "game/battle_unit.h"
 #include "game/layout.h"
-struct __attribute__((aligned(16))) V { float x, y, z; int w; V() {} V(const V &o) : x(o.x), y(o.y), z(o.z) {} };
+#include "game/vec_copy.h"
 extern "C" {
-void Vfpu_Vec3Sub(V *, const V *, const V *); void Vfpu_Vec3Add(V *, const V *, const V *); void Vfpu_Vec3Scale(V *, const V *, float); void Vfpu_Vec3Normalize(V *, const V *);
+void Vfpu_Vec3Sub(Pos3W *, const Pos3W *, const Pos3W *); void Vfpu_Vec3Add(Pos3W *, const Pos3W *, const Pos3W *); void Vfpu_Vec3Scale(Pos3W *, const Pos3W *, float); void Vfpu_Vec3Normalize(Pos3W *, const Pos3W *);
 }
-inline void Copy(V &o, const V &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Add(V &o, const V &a, const V &b) { const V *q = &b; V r; Vfpu_Vec3Add(&r, &a, q); Copy(o, r); }
-inline void Mul(V &o, const V &a, float k) { const V *q = &a; V r; Vfpu_Vec3Scale(&r, q, k); Copy(o, r); }
-inline void Nrm(V &o, const V &a) { V r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
+inline void Copy(Pos3W &o, const Pos3W &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
+inline void Add(Pos3W &o, const Pos3W &a, const Pos3W &b) { const Pos3W *q = &b; Pos3W r; Vfpu_Vec3Add(&r, &a, q); Copy(o, r); }
+inline void Mul(Pos3W &o, const Pos3W &a, float k) { const Pos3W *q = &a; Pos3W r; Vfpu_Vec3Scale(&r, q, k); Copy(o, r); }
+inline void Nrm(Pos3W &o, const Pos3W &a) { Pos3W r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
 struct Fl { int w[3]; };
 
 struct BattleUnitView : BattleUnit {
     void Up() { int *p = &houguUses; *p = *p + 1; }
-    void PutPos(V *r) const { r->x = position.x; r->y = position.y; r->z = position.z; }
+    void PutPos(Pos3W *r) const { r->x = position.x; r->y = position.y; r->z = position.z; }
 };
 
 extern "C" {
 void BattleUnit_Show(BattleUnitView *, int, int, int); void BattleUnit_ClearEvents(void *, int); void BattleUnit_SetTurnTarget(BattleUnitView *, int, int);
-void Layout_PlayMotion(void *, int, int, int); void Actor_SetRotationVec(Actor *, V *); void BattleUnit_Update(BattleUnitView *); void Actor_SetSpeed(Actor *, float);
-int CharaId_HasAdvanceCam(int); int CharaId_HasReturnCam(int); void BattleUnit_GetForward(BattleUnitView *, V *); void BattleUnit_StartMotionCamera(BattleUnitView *, int); void BattleUnit_DeleteEffects(BattleUnitView *, int);
+void Layout_PlayMotion(void *, int, int, int); void Actor_SetRotationVec(Actor *, Pos3W *); void BattleUnit_Update(BattleUnitView *); void Actor_SetSpeed(Actor *, float);
+int CharaId_HasAdvanceCam(int); int CharaId_HasReturnCam(int); void BattleUnit_GetForward(BattleUnitView *, Pos3W *); void BattleUnit_StartMotionCamera(BattleUnitView *, int); void BattleUnit_DeleteEffects(BattleUnitView *, int);
 void BattleUnit_CreateEffect(BattleUnitView *, int, int, int, int, int); int BattleUnit_PlayStateMotion(BattleUnitView *, int); void BattleUnit_PlayMotion(BattleUnitView *, int, int); int BattleUnit_IsServant(BattleUnitView *);
 int BattleUnit_PlayActionVoice(BattleUnitView *, int); void BattleUnit_PlayVoice(BattleUnitView *, int, int); void Actor_SetBlinkMode(Actor *, int); void Flag_Split(int, int *, int *);
 void List_ClearNoFail_0899EFF8(int *); void List_ClearNoFail_0899FA78(int *); void List_ClearNoFail_0899F058(int *); void List_ClearNoFail_0899F0B8(int *); void List_ClearNoFail_0899F118(int *); void List_ClearNoFail_0899F178(int *); void List_ClearNoFail_0899F1D8(int *); void List_ClearNoFail_0899F238(int *); void List_ClearNoFail_0899F298(int *); void List_ClearNoFail_0899F2F8(int *); void List_ClearNoFail_0899F358(int *); void List_ClearNoFail_0899F3B8(int *); void List_ClearNoFail_0899F418(int *); void List_ClearNoFail_0899F478(int *); void List_ClearNoFail_0899F4D8(int *); void List_ClearNoFail_0899F538(int *); void List_ClearNoFail_0899F598(int *); void List_ClearNoFail_0899F5F8(int *); void List_ClearNoFail_0899F658(int *); void List_ClearNoFail_0899F6B8(int *); void List_ClearNoFail_0899F718(int *); void List_ClearNoFail_0899F778(int *); void List_ClearNoFail_0899F7D8(int *); void List_ClearNoFail_0899F838(int *); void List_ClearNoFail_0899F898(int *); void List_ClearNoFail_0899F8F8(int *); void List_ClearNoFail_0899F958(int *); void List_ClearNoFail_0899F9B8(int *); void List_ClearNoFail_0899FA18(int *);
@@ -37,7 +37,7 @@ extern "C" void BattleUnit_SetState(BattleUnitView *unit, int st, int arg)
 
     if (unit->kind == 0x19 && unit->master && unit->master->kind == 6 && unit->state == 0x1F) BattleUnit_Show((BattleUnitView *)unit->master, 0, 0, 0);
     if (unit->kind == 0x15 && unit->state == 0x1F && unit->foe) BattleUnit_ClearEvents(unit->foe, 0);
-    if (unit->positionSaved && unit->state != st && Battle_Get()) { (*(V *)&unit->position) = (*(V *)&unit->savedPosition); BattleUnit_SetTurnTarget(unit, 1, 1); unit->positionSaved = 0; }
+    if (unit->positionSaved && unit->state != st && Battle_Get()) { (*(Pos3W *)&unit->position) = (*(Pos3W *)&unit->savedPosition); BattleUnit_SetTurnTarget(unit, 1, 1); unit->positionSaved = 0; }
 
     int hit = 0;
     if (st == 0x1F) {
@@ -61,14 +61,14 @@ extern "C" void BattleUnit_SetState(BattleUnitView *unit, int st, int arg)
     if ((unit->kind == 0x61 || unit->kind == 0x62 || unit->kind == 0x63 || unit->kind == 0x64 || unit->kind == 0x65) && (st == 0x18)) hit = 1;
     if ((unit->kind == 0x11) && (st == 0x1A || st == 0x1B)) hit = 1;
     if (hit && !unit->positionSaved) {
-        V t, z; V *pt = &t, *pz = &z;
+        Pos3W t, z; Pos3W *pt = &t, *pz = &z;
         unit->positionSaved = 1; unit->PutPos(&t);
-        (*(V *)&unit->savedPosition) = t;
+        (*(Pos3W *)&unit->savedPosition) = t;
         z.x = 0.0f; z.y = 0.0f; z.z = 0.0f;
-        (*(V *)&unit->position) = z;
+        (*(Pos3W *)&unit->position) = z;
         t.x = 0.0f; t.y = 0.0f; t.z = 0.0f;
-        (*(V *)(V *)&unit->rotation) = t;
-        Actor_SetRotationVec(unit->actor, (V *)&unit->rotation);
+        (*(Pos3W *)(Pos3W *)&unit->rotation) = t;
+        Actor_SetRotationVec(unit->actor, (Pos3W *)&unit->rotation);
         BattleUnit_SetTurnTarget(unit, 0, 0);
         BattleUnit_Update(unit);
     }
@@ -112,11 +112,11 @@ extern "C" void BattleUnit_SetState(BattleUnitView *unit, int st, int arg)
     Actor_SetSpeed(unit->actor, 1.0f);
     switch (st) {
     case 1: case 2:
-        unit->moveTime = 0; unit->moveLength = unit->frames; (*(V *)&unit->moveStart) = (*(V *)&unit->position);
+        unit->moveTime = 0; unit->moveLength = unit->frames; (*(Pos3W *)&unit->moveStart) = (*(Pos3W *)&unit->position);
         if (unit->state == 1) {
-            if (!CharaId_HasAdvanceCam(unit->kind)) { V p, h, n, d; V *w = &d, *pp = &p; BattleUnit_GetForward(unit, w); Nrm(n, d); Mul(h, n, unit->speed); Add(p, (*(V *)&unit->position), h); (*(V *)&unit->moveTarget) = p; }
+            if (!CharaId_HasAdvanceCam(unit->kind)) { Pos3W p, h, n, d; Pos3W *w = &d, *pp = &p; BattleUnit_GetForward(unit, w); Nrm(n, d); Mul(h, n, unit->speed); Add(p, (*(Pos3W *)&unit->position), h); (*(Pos3W *)&unit->moveTarget) = p; }
             else BattleUnit_StartMotionCamera(unit, 0x3EB);
-        } else if (!CharaId_HasReturnCam(unit->kind)) { V p, h, m, n, d; V *w = &d, *pp = &p; BattleUnit_GetForward(unit, w); Nrm(n, d); m.x = -n.x; m.y = -n.y; m.z = -n.z; Mul(h, m, unit->speed); Add(p, (*(V *)&unit->position), h); (*(V *)&unit->moveTarget) = p; }
+        } else if (!CharaId_HasReturnCam(unit->kind)) { Pos3W p, h, m, n, d; Pos3W *w = &d, *pp = &p; BattleUnit_GetForward(unit, w); Nrm(n, d); m.x = -n.x; m.y = -n.y; m.z = -n.z; Mul(h, m, unit->speed); Add(p, (*(Pos3W *)&unit->position), h); (*(Pos3W *)&unit->moveTarget) = p; }
     case 3: break;
     case 6: BattleUnit_DeleteEffects(unit, 4); break;
     case 8: if (unit->kind == 0x29) BattleUnit_CreateEffect(unit, 0x336601E, 0, -1, 1, 4); break;

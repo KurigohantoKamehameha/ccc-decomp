@@ -8,6 +8,10 @@ struct PopupDialogView : PopupDialog {
 
 
 
+
+
+
+
 extern "C" {
 void Layout_PlayMotion(void *, int, int, int);
 int Layout_IsMotionStopAt(void *, int);
@@ -30,15 +34,15 @@ extern "C" void PopupDialog_Update(PopupDialogView *view)
         case 1:
             if (!view->motionStarted) {
                 switch (view->mode) {
-                case 0: case 1: case 2: Layout_PlayMotion(((char *)&view->layout), 0, 1, 0); view->motionStarted = true; break;
-                case 3: case 4: Layout_PlayMotion(((char *)&view->layout), 1, 1, 0); view->motionStarted = true; break;
-                case 5: case 6: Layout_PlayMotion(((char *)&view->layout), 2, 1, 0); view->motionStarted = true; break;
+                case 0: case 1: case 2: Layout_PlayMotion(&view->layout, 0, 1, 0); view->motionStarted = true; break;
+                case 3: case 4: Layout_PlayMotion(&view->layout, 1, 1, 0); view->motionStarted = true; break;
+                case 5: case 6: Layout_PlayMotion(&view->layout, 2, 1, 0); view->motionStarted = true; break;
                 }
             } else {
                 switch (view->mode) {
-                case 0: case 1: case 2: if (Layout_IsMotionStopAt(((char *)&view->layout), 0) == 1) view->state = 2; break;
-                case 3: case 4: if (Layout_IsMotionStopAt(((char *)&view->layout), 1) == 1) view->state = 2; break;
-                case 5: case 6: if (Layout_IsMotionStopAt(((char *)&view->layout), 2) == 1) view->state = 2; break;
+                case 0: case 1: case 2: if (Layout_IsMotionStopAt(&view->layout, 0) == 1) view->state = 2; break;
+                case 3: case 4: if (Layout_IsMotionStopAt(&view->layout, 1) == 1) view->state = 2; break;
+                case 5: case 6: if (Layout_IsMotionStopAt(&view->layout, 2) == 1) view->state = 2; break;
                 }
                 view->fade += 0.25f;
                 if (!(view->fade < 1.0f)) view->fade = 1.0f;
@@ -64,23 +68,23 @@ extern "C" void PopupDialog_Update(PopupDialogView *view)
             if (view->fade <= 0.05f) view->fade = 0.0f;
             if (!view->motionStarted) {
                 switch (view->mode) {
-                case 0: case 1: case 2: Layout_PlayMotion(((char *)&view->layout), 0, 1, 1); break;
-                case 3: case 4: Layout_PlayMotion(((char *)&view->layout), 1, 1, 1); break;
-                case 5: case 6: Layout_PlayMotion(((char *)&view->layout), 2, 1, 1); break;
+                case 0: case 1: case 2: Layout_PlayMotion(&view->layout, 0, 1, 1); break;
+                case 3: case 4: Layout_PlayMotion(&view->layout, 1, 1, 1); break;
+                case 5: case 6: Layout_PlayMotion(&view->layout, 2, 1, 1); break;
                 }
                 view->motionStarted = true;
-            } else if (Layout_IsMotionStop(((char *)&view->layout)) == 1) {
+            } else if (Layout_IsMotionStop(&view->layout) == 1) {
                 view->motionStarted = false;
                 if (view->noPause == 0) g_GameState.pauseMode = 0;
                 for (int i = 5; i >= 0; i--) view->messages[i] = 0;
                 view->state = 0;
-                MenuIndicator_Release(((char *)&view->indicator));
-                Layout_Release(((char *)&view->layout));
+                MenuIndicator_Release(&view->indicator);
+                Layout_Release(&view->layout);
             }
             break;
         }
         PopupDialog_PositionIcons(view);
-        Layout_Update(((char *)&view->layout));
-        MenuIndicator_Update(((char *)&view->indicator));
+        Layout_Update(&view->layout);
+        MenuIndicator_Update(&view->indicator);
     }
 }

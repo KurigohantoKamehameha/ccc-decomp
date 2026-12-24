@@ -1,10 +1,10 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-struct PMF { short d; short i; void *f; };
+#include "game/state_prop.h"
 struct S { char pad[0x50]; char m50[(0xB0) + 2444]; char m100[0x10]; int st; };
-extern "C" struct PMF ItemMenu_Unload_method;
+extern "C" Pmf ItemMenu_Unload_method;
 extern "C" void ItemMenu_SetPhase(void *, int);
-extern "C" void ItemMenu_SetState(void *, const struct PMF *, bool);
+extern "C" void ItemMenu_SetState(void *, const Pmf *, bool);
 extern "C" void ItemMenu_UpdateClose(struct S *s)
 {
     switch (s->st) {

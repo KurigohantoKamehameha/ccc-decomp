@@ -1,7 +1,7 @@
 #include "game/battle.h"
 #include "game/battle_unit.h"
+#include "game/rng.h"
 extern "C" int rand(void);
-struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
 extern "C" {
 
 
@@ -71,7 +71,7 @@ void Battle_ResolveRandomCmds(Battle *battle, int idx)
             }
         } else if (c == 0x28 || c == 0x29 || c == 0x2A) {
             Rng g;
-            int r = g.next() % 2;
+            int r = g.Next() % 2;
             if (battle->side[idx].cmd[i] == 0x28)
                 battle->side[idx].cmd[i] = r == 0 ? 2 : 1;
             else if (battle->side[idx].cmd[i] == 0x29)
