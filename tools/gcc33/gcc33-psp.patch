@@ -286,7 +286,7 @@ index 0de8bbf..5b0cb0f 100644
  /* If defined, modifies the length assigned to instruction INSN as a
     function of the context in which it is used.  LENGTH is an lvalue
 diff --git a/gcc/config/mips/mips.md b/gcc/config/mips/mips.md
-index f90722e..057c475 100644
+index f90722e..8da1fd3 100644
 --- a/gcc/config/mips/mips.md
 +++ b/gcc/config/mips/mips.md
 @@ -47,7 +47,9 @@
@@ -705,7 +705,7 @@ index f90722e..057c475 100644
 +  [(set (match_operand:SI 0 "register_operand" "=d")
 +	(and:SI (match_operand:SI 1 "register_operand" "0")
 +		(match_operand:SI 2 "const_int_operand" "")))]
-+  "mips_allegrex_clear_field_p (operands[2])"
++  "!flag_psp_no_ins && mips_allegrex_clear_field_p (operands[2])"
 +  "*
 +{
 +  unsigned HOST_WIDE_INT m = ~(unsigned HOST_WIDE_INT) INTVAL (operands[2]) & 0xffffffff;
@@ -734,7 +734,7 @@ index f90722e..057c475 100644
 +			 (match_operand:SI 1 "const_int_operand" "")
 +			 (match_operand:SI 2 "const_int_operand" ""))
 +	(match_operand:SI 3 "reg_or_0_operand" "dJ"))]
-+  "INTVAL (operands[1]) > 0 && INTVAL (operands[1]) + INTVAL (operands[2]) <= 32"
++  "!flag_psp_no_ins && INTVAL (operands[1]) > 0 && INTVAL (operands[1]) + INTVAL (operands[2]) <= 32"
 +  "ins\t%0,%z3,%2,%1"
 +  [(set_attr "type"	"arith")
 +   (set_attr "mode"	"SI")])
@@ -902,10 +902,18 @@ index f90722e..057c475 100644
    DONE;
  }")
 diff --git a/gcc/expmed.c b/gcc/expmed.c
-index 2274bda..6b84c2e 100644
+index 2274bda..2f861b7 100644
 --- a/gcc/expmed.c
 +++ b/gcc/expmed.c
-@@ -3298,7 +3298,7 @@ expand_divmod (rem_flag, code, mode, op0, op1, target, unsignedp)
+@@ -542,6 +542,7 @@ store_bit_field (str_rtx, bitsize, bitnum, fieldmode, value, total_size)
+      and is therefore always measured in bytes.  */
+ 
+   if (HAVE_insv
++      && ! flag_psp_no_ins
+       && GET_MODE (value) != BLKmode
+       && !(bitsize == 1 && GET_CODE (value) == CONST_INT)
+       /* Ensure insv's size is wide enough for this field.  */
+@@ -3298,7 +3299,7 @@ expand_divmod (rem_flag, code, mode, op0, op1, target, unsignedp)
  		else if (EXACT_POWER_OF_2_OR_ZERO_P (abs_d))
  		  {
  		    lgup = floor_log2 (abs_d);
@@ -915,10 +923,10 @@ index 2274bda..6b84c2e 100644
  			rtx label = gen_label_rtx ();
  			rtx t1;
 diff --git a/gcc/flags.h b/gcc/flags.h
-index 0a8979d..afb9e0d 100644
+index 0a8979d..b890263 100644
 --- a/gcc/flags.h
 +++ b/gcc/flags.h
-@@ -216,6 +216,13 @@ extern int flag_reorder_functions;
+@@ -216,6 +216,14 @@ extern int flag_reorder_functions;
  /* Nonzero if registers should be renamed.  */
  
  extern int flag_rename_registers;
@@ -928,6 +936,7 @@ index 0a8979d..afb9e0d 100644
 +extern int flag_rename_registers_tick;
 +extern int flag_psp_store_order;
 +extern int flag_psp_stack_align16;
++extern int flag_psp_no_ins;
 +extern int flag_psp_simplify;
  
  /* Nonzero for -pedantic switch: warn about anything
@@ -1103,10 +1112,10 @@ index e261608..b388a0e 100644
  
  	      pending = XEXP (pending, 1);
 diff --git a/gcc/toplev.c b/gcc/toplev.c
-index 128eee0..a383bcd 100644
+index 128eee0..28962cf 100644
 --- a/gcc/toplev.c
 +++ b/gcc/toplev.c
-@@ -396,6 +396,27 @@ int flag_reorder_functions = 0;
+@@ -396,6 +396,30 @@ int flag_reorder_functions = 0;
  /* Nonzero if registers should be renamed.  */
  
  int flag_rename_registers = 0;
@@ -1129,17 +1138,22 @@ index 128eee0..a383bcd 100644
 +/* PSP: 16-byte stack slots for 8-byte aligned locals.  */
 +int flag_psp_stack_align16 = 0;
 +
++/* PSP: never use ins (Sony's libgcc was built without the Allegrex instructions).  */
++int flag_psp_no_ins = 0;
++
 +/* PSP: drop identity AND/IOR/XOR when expanding.  */
 +int flag_psp_simplify = 0;
  int flag_cprop_registers = 0;
  
  /* Nonzero for -pedantic switch: warn about anything
-@@ -1102,6 +1123,20 @@ static const lang_independent_options f_options[] =
+@@ -1102,6 +1126,22 @@ static const lang_independent_options f_options[] =
     N_("Reorder basic blocks to improve code placement") },
    {"reorder-functions", &flag_reorder_functions, 1,
     N_("Reorder functions to improve code placement") },
 +  {"psp-simplify", &flag_psp_simplify, 1,
 +   N_("Drop identity AND/IOR/XOR at expand time (PSP SDK gcc)") },
++  {"psp-no-ins", &flag_psp_no_ins, 1,
++   N_("Do not use the ins instruction (PSP SDK gcc, libgcc)") },
 +  {"psp-stack-align16", &flag_psp_stack_align16, 1,
 +   N_("16-byte stack slots for 8-byte aligned locals (PSP SDK gcc)") },
 +  {"psp-store-order", &flag_psp_store_order, 1,

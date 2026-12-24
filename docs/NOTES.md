@@ -1237,3 +1237,18 @@ difference between the compilers. **Rebuild cc1 (tools/gcc33/build.sh) after pul
 - Near misses drafted before this fix were tuned against wrong timing: go back to the plainest source first.
 - -frename-registers never gives a value the register it had before the pass, so a target register that
   looks skipped tells which register the allocator had chosen.
+
+## Session 46: library near misses solved by facts, not by permuting
+
+**Rebuild cc1 (tools/gcc33/build.sh) after pulling: the patch has a new switch, `-fpsp-no-ins`.**
+
+- `__pack_d`: Sony's libgcc never uses the PSP-only `ins` instruction. With `-fpsp-no-ins` bitfield stores
+  go through the generic and/or code and the plain GCC source matches.
+- func_0897C868: GCC 3.3 marks a function as pure when its body was compiled earlier in the same file and only
+  reads memory. The scheduler then treats a call to it differently (here: the prologue goes before a `char`
+  store). When the store and the first call are in the wrong order around the prologue, declare the small getter
+  `__attribute__((pure))` or put it in the file.
+- func_0897CBD0: a value that sits in an argument register for no visible reason ($t2 = sixth argument) is an
+  argument the draft leaves out. Compare the prototype with the other calls through the same pointer.
+- func_0898C344 is SNC, not GCC (its neighbours are the libc files). It reads an uninitialised local: SNC uses `$zero`
+  for it, which gives `b` over the dead branch and `lw v0, 4(zero)`. Check the compiler of the neighbours first.
