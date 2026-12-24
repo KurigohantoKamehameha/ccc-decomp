@@ -6501,6 +6501,7 @@ src/libc/__0FKfree_arrayPvUiPFPvi_vPFPv_viTC.c	08988290	SNC 1.2.7503.0	-O2 -g
 src/libc/__abort_execution.c	08988094	SNC 1.2.7503.0	-O2 -g
 src/libc/__already_marked_for_destruction.c	08987F1C	SNC 1.2.7503.0	-O2
 src/libc/__errno.cpp	0898C338	SNC 1.2.7503.0	-O2 -Xc=cp
+src/libc/__ieee754_asinf.c	0898A3FC	SNC 1.2.7503.0	-O2
 src/libc/__malloc_lock.cpp	08992034	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/__malloc_unlock.cpp	08992070	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/__record_needed_destruction.c	08987F38	SNC 1.2.7503.0	-O2 -g
@@ -6508,6 +6509,7 @@ src/libc/__vec_delete.cpp	08988760	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/__vec_new.cpp	08988594	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/_localeconv_r.cpp	08992008	SNC 1.2.7503.0	-O2 -Xc=cp
 src/libc/_malloc_r.c	089913AC	SNC 1.2.7503.0	-O2
+src/libc/_mbtowc_r.c	0898C848	SNC 1.2.7503.0	-O2
 src/libc/_memalign_r.c	08991E3C	SNC 1.2.7503.0	-O3
 src/libc/_pure_error_.cpp	089880C0	SNC 1.2.7503.0	-O2 -g -Xc=cp
 src/libc/_reclaim_reent.c	0898C3B8	SNC 1.2.7503.0	-O2
