@@ -557,6 +557,8 @@
   (symbols/merged_funcs.txt). The singleton teardowns match with a real `delete D`; two earlier
   "matches" (func_0880F730, func_088942AC) never produced the tail and were taken back out of
   src/ (2 instructions off). func_08911C9C still needs the construct.
+  func_088942AC (Number_Delete) came back in 32d1bb07 without the tail; it now matches in full with
+  `delete` through an inline getter that repeats the null check, like CharaAnimPaks_Release.
   More of the spill pattern: a value kept on the stack across a call is often a pointer held
   in a 4-byte wrapper object (`template<class T> struct R { T *p; R(T *q) : p(q) {} };`).
   Matched with it: func_0889A6B4 (`R r(&s->m50)`), func_08910808 (`R<S> r(s)` inside the if),

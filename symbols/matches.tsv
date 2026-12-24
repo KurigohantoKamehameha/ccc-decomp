@@ -4139,7 +4139,7 @@ src/NpcPack_Request.c	08817B94	SNC 1.2.7503.0	-O2
 src/Number_CountDigits.cpp	088946E0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/Number_Create.cpp	08894244	SNC 1.2.7503.0	-O2 CPP
 src/Number_Ctor.cpp	08894708	SNC 1.2.7503.0	-O2 -Xc=cp
-src/Number_Delete.c	088942AC	SNC 1.2.7503.0	-O2
+src/Number_Delete.cpp	088942AC	SNC 1.2.7503.0	-O2 CPP
 src/Number_Draw.c	088942EC	SNC 1.2.7503.0	-O2
 src/Number_DrawEx.cpp	08894350	SNC 1.2.7503.0	-O2 CPP
 src/Number_Dtor.cpp	08894710	SNC 1.2.7503.0	-O2 -Xc=cp
