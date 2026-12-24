@@ -1,8 +1,18 @@
 #include "game/funcs.h"
 #include "game/script.h"
-typedef struct { int v; char p[20]; } Cell;
-typedef struct { char pad[0x150]; Cell c[1][20]; } Grid;
+
+typedef struct {
+    int v;
+    char p[20];
+} Cell;
+
+typedef struct {
+    char pad[0x150];
+    Cell c[1][20];
+} Grid;
+
 void RenderTask_StartWave(Script *s, int a, int b, int c, int d, int e, int f, int mode);
+
 int *ScriptOp_25(Script *s)
 {
     int *pc = s->pc;

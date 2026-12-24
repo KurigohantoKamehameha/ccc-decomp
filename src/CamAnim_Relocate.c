@@ -1,10 +1,26 @@
-typedef struct Ref { int off; int pad[2]; } Ref;
-typedef struct Res { int pad[2]; Ref a[3]; Ref b[3]; Ref c[3]; Ref d; int e; int pad2; int flags; } Res;
+typedef struct Ref {
+    int off;
+    int pad[2];
+} Ref;
+
+typedef struct Res {
+    int pad[2];
+    Ref a[3];
+    Ref b[3];
+    Ref c[3];
+    Ref d;
+    int e;
+    int pad2;
+    int flags;
+} Res;
+
 void CamAnim_Relocate(Res *r)
 {
     int i;
-    if (r == 0) return;
-    if (r->flags & 1) return;
+    if (r == 0)
+        return;
+    if (r->flags & 1)
+        return;
     for (i = 0; i < 3; i++) {
         r->a[i].off = r->a[i].off ? r->a[i].off + (int)&r->a[i].off : 0;
         r->b[i].off = r->b[i].off ? r->b[i].off + (int)&r->b[i].off : 0;

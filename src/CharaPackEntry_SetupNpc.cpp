@@ -3,7 +3,11 @@ extern "C" {
 #include "game/actor_funcs.h"
 #include "game/chara_pack_entry.h"
 #include "game/game_flags.h"
-typedef struct { char p[0xC]; Actor *actor; } Link;
+
+typedef struct {
+    char p[0xC];
+    Actor *actor;
+} Link;
 
 extern int CharaId_IsNpc(int);
 extern Link *AreaShape_FindById(int);
@@ -11,6 +15,7 @@ extern void *Chara_GetSlot(int);
 extern void *memcpy(void *, const void *, unsigned int);
 extern unsigned int strlen(const char *);
 extern char *strcpy(char *, const char *);
+
 void CharaPackEntry_SetupNpc(CharaPackInfo *info)
 {
     if ((Actor *)info->obj) {

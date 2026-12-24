@@ -1,4 +1,5 @@
 int Gallery_GetPageTable();
+
 int Gallery_GetEntry(int a, unsigned int kind, int idx)
 {
     int ok;

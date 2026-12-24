@@ -1,19 +1,43 @@
 #include "game/save.h"
 #include "game/screen_filter.h"
 #include "game/field_wave.h"
-typedef struct C { int on; int color; float near; float far; int f10; } C;
+
+typedef struct C {
+    int on;
+    int color;
+    float near;
+    float far;
+    int f10;
+} C;
 
 typedef struct Bk {
-    int waveOn; float waveAmplitude; float waveSpeed; int wavePhase; int waveStep; int waveColor; int waveFlash; float waveFade; float waveSteps;
-    int fogOn; int fogColor; float fogNear; float fogFar; int f34;
-    int bloomOn; int bloomBrightness; int bloomSmoothing; int bloomAlpha;
+    int waveOn;
+    float waveAmplitude;
+    float waveSpeed;
+    int wavePhase;
+    int waveStep;
+    int waveColor;
+    int waveFlash;
+    float waveFade;
+    float waveSteps;
+    int fogOn;
+    int fogColor;
+    float fogNear;
+    float fogFar;
+    int f34;
+    int bloomOn;
+    int bloomBrightness;
+    int bloomSmoothing;
+    int bloomAlpha;
 } Bk;
+
 extern Bk g_SavedFieldState;
 extern ScreenFilter g_SavedScreenFilter;
 ScreenFilter *ScreenFilter_Get(void);
 FieldWave *BgField_GetWave(void);
 C *BgField_GetFog(void);
 void *memcpy(void *, const void *, unsigned int);
+
 void FieldScreen_SaveOrRestore(unsigned char restore)
 {
     ScreenFilter *a = ScreenFilter_Get();

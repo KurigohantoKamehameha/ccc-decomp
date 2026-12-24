@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+
 typedef struct {
     void *data;
     int size;

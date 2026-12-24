@@ -10,7 +10,13 @@ int ScriptOp_RenderTaskStub5();
 void TexBank_New(int a, int b);
 void PrimFilter_SetFlags(int a);
 void PrimFilter_ClearFlags(int a);
-#define SKIP_STR(o) do { int *p_ = s->pc; int n_ = strlen((const char *)(p_ + (o))) + 1; s->pc = (int *)((char *)p_ + ((((n_ + 3) & ~3) / 4) * sizeof(int) + (o) * sizeof(int))); } while (0)
+#define SKIP_STR(o)                                                                                                    \
+    do {                                                                                                               \
+        int *p_ = s->pc;                                                                                               \
+        int n_ = strlen((const char *)(p_ + (o))) + 1;                                                                 \
+        s->pc = (int *)((char *)p_ + ((((n_ + 3) & ~3) / 4) * sizeof(int) + (o) * sizeof(int)));                       \
+    } while (0)
+
 int *ScriptOp_RenderTask(Script *s)
 {
     int *a;
@@ -20,20 +26,24 @@ int *ScriptOp_RenderTask(Script *s)
         int i;
         s->owner->taskCount = Script_Arg(s, s->pc[1]);
         s->owner->tasks = (RenderTask *)__vec_new(0, s->owner->taskCount, sizeof(RenderTask), 0);
-        for (i = 0; i < s->owner->taskCount; i++) RenderTask_Clear(&((RenderTask *)s->owner->tasks)[i]);
+        for (i = 0; i < s->owner->taskCount; i++)
+            RenderTask_Clear(&((RenderTask *)s->owner->tasks)[i]);
         s->pc += 2;
         break;
     }
     case 1:
         if ((RenderTask *)s->owner->tasks) {
-            if (!(s->flags & 0x20)) __vec_delete(((RenderTask *)s->owner->tasks), -1, sizeof(RenderTask), 0, 1, 0);
+            if (!(s->flags & 0x20))
+                __vec_delete(((RenderTask *)s->owner->tasks), -1, sizeof(RenderTask), 0, 1, 0);
             s->owner->tasks = 0;
             s->owner->taskCount = 0;
         }
         s->pc += 1;
         break;
-    case 2:
-        { int x = Script_Arg(s, s->pc[1]); ScriptOp_RenderTaskStub2(s->pc + 2, x); }
+    case 2: {
+        int x = Script_Arg(s, s->pc[1]);
+        ScriptOp_RenderTaskStub2(s->pc + 2, x);
+    }
         SKIP_STR(2);
         break;
     case 3:
@@ -47,12 +57,11 @@ int *ScriptOp_RenderTask(Script *s)
         s->pc += 3;
         break;
     }
-    case 5:
-        {
-            int x = Script_Arg(s, s->pc[1]);
-            int y = Script_Arg(s, s->pc[2]);
-            ScriptOp_RenderTaskStub5(x, s->pc + 3, y);
-        }
+    case 5: {
+        int x = Script_Arg(s, s->pc[1]);
+        int y = Script_Arg(s, s->pc[2]);
+        ScriptOp_RenderTaskStub5(x, s->pc + 3, y);
+    }
         SKIP_STR(3);
         break;
     case 6: {
@@ -73,7 +82,8 @@ int *ScriptOp_RenderTask(Script *s)
             int i;
             s->owner->taskCount = Script_Arg(s, s->pc[1]);
             s->owner->tasks = (RenderTask *)__vec_new(0, s->owner->taskCount, sizeof(RenderTask), 0);
-            for (i = 0; i < s->owner->taskCount; i++) RenderTask_Clear(&((RenderTask *)s->owner->tasks)[i]);
+            for (i = 0; i < s->owner->taskCount; i++)
+                RenderTask_Clear(&((RenderTask *)s->owner->tasks)[i]);
             s->res = 0;
             s->res2 = 0;
         }
@@ -91,8 +101,10 @@ int *ScriptOp_RenderTask(Script *s)
         s->pc += 5;
         break;
     }
-    case 11:
-        { int i = Script_Arg(s, s->pc[1]); RenderTask_Clear(&((RenderTask *)s->owner->tasks)[i]); }
+    case 11: {
+        int i = Script_Arg(s, s->pc[1]);
+        RenderTask_Clear(&((RenderTask *)s->owner->tasks)[i]);
+    }
         s->pc += 2;
         break;
     case 12: {

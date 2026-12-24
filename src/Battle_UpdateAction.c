@@ -32,6 +32,7 @@ int Battle_UpdateAction(Battle *battle)
     } else if (battle->stateFlags & 0x100) {
         result = Battle_UpdateExtraSkill(battle);
     }
-    if (battle->resultFlags) Battle_Finish(battle);
+    if (battle->resultFlags)
+        Battle_Finish(battle);
     return result;
 }

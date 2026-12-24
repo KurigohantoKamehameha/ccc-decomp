@@ -1,6 +1,7 @@
 #include "game/model.h"
 #include "game/model_data.h"
 #include "game/model_parts.h"
+
 struct CmdBuf {
     unsigned int *cur;
 };
@@ -11,7 +12,9 @@ void sceVfpuMemcpy(void *, void *, int);
 void sceGuSetMatrix(int, void *);
 void sceGuCallMode(int);
 void sceGuCallList(void *);
-void Model_QueueDraw(struct Model *a0) {
+
+void Model_QueueDraw(struct Model *a0)
+{
     int i;
     unsigned int *p;
     RenderQueue_Select(1);
@@ -27,7 +30,13 @@ void Model_QueueDraw(struct Model *a0) {
         int j;
         int flag = 0;
         void *dl;
-        for (j = 0; j < sub->count; j++) { struct MeshGroup *e = &sub->groups[j]; if (e->material != -1 && (((ModelMaterialCmds *)a0->materials)[e->material].flags & 3)) { flag = 1; break; } }
+        for (j = 0; j < sub->count; j++) {
+            struct MeshGroup *e = &sub->groups[j];
+            if (e->material != -1 && (((ModelMaterialCmds *)a0->materials)[e->material].flags & 3)) {
+                flag = 1;
+                break;
+            }
+        }
         dl = ((void *)((ModelPartCmds *)a0->parts)[i].commands);
         if (flag) {
             unsigned int *q = g_RenderQueue->cur;

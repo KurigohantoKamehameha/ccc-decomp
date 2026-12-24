@@ -1,8 +1,24 @@
-typedef struct E { unsigned short id; unsigned short p2; unsigned short flag; } E;
-typedef struct O { char *data; E *list; char p8[0x8A]; short slot[0x20]; unsigned char count; char pD3; char pD4[4]; float *pos; } O;
+typedef struct E {
+    unsigned short id;
+    unsigned short p2;
+    unsigned short flag;
+} E;
+
+typedef struct O {
+    char *data;
+    E *list;
+    char p8[0x8A];
+    short slot[0x20];
+    unsigned char count;
+    char pD3;
+    char pD4[4];
+    float *pos;
+} O;
+
 int EffectList_GetLightOffset(E *);
 int EffectTrackPool_New(char *, E *);
 float *EffectHeap_New(int);
+
 void Effect_CreateTracks(O *o)
 {
     E *list = o->list;
@@ -10,7 +26,8 @@ void Effect_CreateTracks(O *o)
     float *src = 0;
     int any;
     int i;
-    if (EffectList_GetLightOffset(e)) src = (float *)(o->data + EffectList_GetLightOffset(list));
+    if (EffectList_GetLightOffset(e))
+        src = (float *)(o->data + EffectList_GetLightOffset(list));
     any = 0;
     i = 0;
     while (e->id != 0x4000) {
@@ -20,7 +37,8 @@ void Effect_CreateTracks(O *o)
                 o->slot[i] = r;
                 o->count++;
             }
-            if (e->flag && !any) any = 1;
+            if (e->flag && !any)
+                any = 1;
         }
         e++;
         i++;

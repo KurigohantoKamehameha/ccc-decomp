@@ -1,7 +1,8 @@
 unsigned short Color565_ToSepia(unsigned short c)
 {
     unsigned short r;
-    if (c == 0x7E0) r = 0;
+    if (c == 0x7E0)
+        r = 0;
     else {
         float y = (c & 0x1F) * 0.299f + ((c >> 5) & 0x3F) * 0.587f + ((c >> 11) & 0x1F) * 0.114f;
         unsigned char cr = (int)(y * (240.0f / 255.0f));

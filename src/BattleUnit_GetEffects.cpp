@@ -1,12 +1,32 @@
 #include "game/battle.h"
 
 extern "C" void Flag_Split(unsigned, int *, int *);
-struct Group { unsigned int flags[3]; };
-struct BattleUnitView : BattleUnit {
-    int Turn(int g, int j) { int *v = effectTurns[0]; return v[g * 35 + j]; }
-    int Val(int g, int j) { int *v = effectIds[0]; return v[g * 35 + j]; }
+
+struct Group {
+    unsigned int flags[3];
 };
-inline bool Has(Group *g, int i, int id) { int word, bit; Flag_Split(id, &word, &bit); return (g[i].flags[word] & (1 << bit)) != 0; }
+
+struct BattleUnitView : BattleUnit {
+    int Turn(int g, int j)
+    {
+        int *v = effectTurns[0];
+        return v[g * 35 + j];
+    }
+
+    int Val(int g, int j)
+    {
+        int *v = effectIds[0];
+        return v[g * 35 + j];
+    }
+};
+
+inline bool Has(Group *g, int i, int id)
+{
+    int word, bit;
+    Flag_Split(id, &word, &bit);
+    return (g[i].flags[word] & (1 << bit)) != 0;
+}
+
 extern "C" int BattleUnit_GetEffects(BattleUnitView *unit, int *turns, int *vals, int mode, int id)
 {
     int n = 0;

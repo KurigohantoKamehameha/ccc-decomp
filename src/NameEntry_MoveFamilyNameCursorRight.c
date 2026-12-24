@@ -1,11 +1,14 @@
 #include "game/funcs.h"
 #include "game/name_entry.h"
 extern void NameEntry_SetParam(void *, NameEntryParams *);
+
 void NameEntry_MoveFamilyNameCursorRight(NameEntry *screen)
 {
     int next = screen->familyCursor + 1;
-    if (next == 4) screen->edited = 1;
-    else if (next >= 5) return;
+    if (next == 4)
+        screen->edited = 1;
+    else if (next >= 5)
+        return;
     {
         NameEntryParams r;
         int i;

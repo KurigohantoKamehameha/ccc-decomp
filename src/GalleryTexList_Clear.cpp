@@ -2,8 +2,10 @@
 
 extern "C" void GalleryTexList_Clear(GalleryTexList *list)
 {
-    for (unsigned int i = 0; i < 4; i++) list->textures[i] = -1;
-    for (unsigned int i = 0; i < 4; i++) list->flags[i] = 0;
+    for (unsigned int i = 0; i < 4; i++)
+        list->textures[i] = -1;
+    for (unsigned int i = 0; i < 4; i++)
+        list->flags[i] = 0;
     list->f1C = 0;
     list->count = 0;
     list->current = 0;

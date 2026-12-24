@@ -28,17 +28,23 @@ void Surface_SetResource(Surface *surface, int id)
     surface->height = 0;
     unsigned int clear = ~g_SurfaceFlagsAlways;
     surface->flags &= clear;
-    if (id == -1) return;
+    if (id == -1)
+        return;
     Resource *resource = TexBank_GetImage(id);
-    if (!resource) return;
+    if (!resource)
+        return;
     surface->width = resource->width;
     surface->height = resource->height;
-    if (surface->width <= 0) return;
-    if (surface->height <= 0) return;
+    if (surface->width <= 0)
+        return;
+    if (surface->height <= 0)
+        return;
     Image *image = resource->image;
-    if (!image) return;
+    if (!image)
+        return;
     Tile *tile = image->tile;
-    if (!tile) return;
+    if (!tile)
+        return;
     if (tile->flags & 1u) {
         surface->flags |= 1u;
     } else {

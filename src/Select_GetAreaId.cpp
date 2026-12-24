@@ -1,11 +1,15 @@
 #include "game/funcs.h"
 extern "C" {
 
-int Select_GetAreaId(int p0, int p1) {
+int Select_GetAreaId(int p0, int p1)
+{
     switch (p1) {
-    case 0: return 0x19;
-    case 1: return 0x1A;
-    case 2: return 0x18;
+    case 0:
+        return 0x19;
+    case 1:
+        return 0x1A;
+    case 2:
+        return 0x18;
     case 3: {
         int r = -1;
         if (!Flag_Get(0x11DB)) {
@@ -15,7 +19,8 @@ int Select_GetAreaId(int p0, int p1) {
     }
     case 4: {
         if (Flag_Get(0x2A)) {
-            if (Flag_Get(0x11DB)) return 0x1E;
+            if (Flag_Get(0x11DB))
+                return 0x1E;
             return -1;
         }
         return Flag_Get(0x66) ? 0x23 : 0x1E;
@@ -23,5 +28,4 @@ int Select_GetAreaId(int p0, int p1) {
     }
     return -1;
 }
-
 }

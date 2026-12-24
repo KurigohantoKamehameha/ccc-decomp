@@ -1,7 +1,11 @@
 #include "game/layout.h"
 #include "game/vec_copy.h"
 
-typedef union { unsigned int word; unsigned char rgba[4]; } Color;
+typedef union {
+    unsigned int word;
+    unsigned char rgba[4];
+} Color;
+
 extern "C" void Layout_SetPartColor(Layout *, int, Color);
 
 struct Menu {
@@ -13,19 +17,26 @@ struct Menu {
     Layout second;
     char gap300[0x9B0];
     char sequence[0x14];
-    struct Control { char pad[0x59]; unsigned char active; } control;
+
+    struct Control {
+        char pad[0x59];
+        unsigned char active;
+    } control;
+
     char gapD1E[0x12];
     char label[0x90];
     const char *part;
 
-    void tint(Color color) {
+    void tint(Color color)
+    {
         for (int i = 0; i < icons.partCount; ++i)
             Layout_SetPartColor(&icons, i, color);
     }
 };
 
 extern "C" const char *g_ShopShar32x3214Part;
-extern "C" const char Shop_UpdateTopMenu_method[1], Shop_UpdateCategoryMenu_method[1], Shop_UpdateItemList_method[1], Shop_UpdateEquipList_method[1];
+extern "C" const char Shop_UpdateTopMenu_method[1], Shop_UpdateCategoryMenu_method[1], Shop_UpdateItemList_method[1],
+    Shop_UpdateEquipList_method[1];
 extern "C" void Shop_CallState(void *, Menu *);
 extern "C" void FadeRect_Update(void *);
 extern "C" void Layout_Update(Layout *);
@@ -58,10 +69,12 @@ extern "C" void Shop_Update(Menu *menu)
     Pos2 pos(0.0f, 0.0f);
     Color color;
     color.word = 0;
-    if (Shop_IsState(menu->sequence, Shop_UpdateTopMenu_method) || Shop_IsState(menu->sequence, Shop_UpdateCategoryMenu_method)) {
+    if (Shop_IsState(menu->sequence, Shop_UpdateTopMenu_method) ||
+        Shop_IsState(menu->sequence, Shop_UpdateCategoryMenu_method)) {
         Layout_GetPartPos(&menu->first, Layout_FindPart(&menu->first, menu->part), &pos);
         color = Layout_GetPartColorNamed(&menu->first, menu->part);
-    } else if (Shop_IsState(menu->sequence, Shop_UpdateItemList_method) || Shop_IsState(menu->sequence, Shop_UpdateEquipList_method)) {
+    } else if (Shop_IsState(menu->sequence, Shop_UpdateItemList_method) ||
+               Shop_IsState(menu->sequence, Shop_UpdateEquipList_method)) {
         Layout_GetPartPos(&menu->second, Layout_FindPart(&menu->second, menu->part), &pos);
         pos.x -= 1.0f;
         color = Layout_GetPartColorNamed(&menu->second, menu->part);
@@ -70,5 +83,6 @@ extern "C" void Shop_Update(Menu *menu)
     MenuIndicator_Update(&menu->icons);
     menu->tint(color);
     Menu::Control *control = &menu->control;
-    if (control->active == 1) Shop_Close();
+    if (control->active == 1)
+        Shop_Close();
 }

@@ -17,7 +17,8 @@ extern "C" void Shop_DrawEquipConfirm(ShopMenu *menu)
     int count = 0;
     Equip_FindOwned(request.item, request.kind, &entry, &count);
     if (entry) {
-        if (Equip_IsEquipped(entry) && request.selling == 1) --count;
+        if (Equip_IsEquipped(entry) && request.selling == 1)
+            --count;
         int total = 0;
         int balance = 0;
         int message = 0;

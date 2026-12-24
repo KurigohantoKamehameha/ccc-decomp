@@ -2,6 +2,7 @@
 #include "game/texture.h"
 
 unsigned int TexRef_GetClutBlocks(TexRef *);
+
 unsigned int *TexRef_WriteClutCmds(TexRef *o, unsigned int *c)
 {
     unsigned short f = ((TexImage *)((Texture *)o->texture)->image)->format;

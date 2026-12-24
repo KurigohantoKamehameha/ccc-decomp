@@ -4,8 +4,9 @@ extern "C" char s_interface_sg_2[];
 extern "C" char s_sg[];
 extern "C" char s_txb[];
 extern "C" int Sg_GetCharaCode();
-extern "C" int memset(void*, int, int);
-extern "C" int sprintf(void*, void*, void*, void*, int, void*);
+extern "C" int memset(void *, int, int);
+extern "C" int sprintf(void *, void *, void *, void *, int, void *);
+
 extern "C" void *SgChara_MakeTxbPath(void)
 {
     int result = Sg_GetCharaCode();

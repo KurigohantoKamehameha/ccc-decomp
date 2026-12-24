@@ -16,11 +16,44 @@ void UvAnimData_Relocate(void *);
 const char *PackFile_GetName(void *, int);
 int atoi(const char *);
 }
-struct Elem { char p0[0x1C]; void *data; int id; };
-struct Res { void *file; Elem *anims; int count; int refCount; static void *operator new(unsigned n) { return Mem_New(n); } static void *operator new(unsigned n, int k) { return Heap3_NewTagged(n, k); } };
-inline void *New(unsigned size) { unsigned n = size; return Heap_NewOrFail(Heap_Get(3), n, 0x25, 0x10, D_089BE4A0, 0x9D); }
-inline Elem *NewPool(int c) { Elem *r = 0; int n; int p = (int)New((n = c) * sizeof(Elem) + g_ArrayHeaderSize); if (p) { int zd = g_ArrayHeaderSize; r = (Elem *)func_0898854C((char *)(p + zd), n, sizeof(Elem), UvAnimData_Ctor, 0); } return r; }
-extern "C" Res *UvAnimPak_Load(void *name, unsigned char pooled) {
+
+struct Elem {
+    char p0[0x1C];
+    void *data;
+    int id;
+};
+
+struct Res {
+    void *file;
+    Elem *anims;
+    int count;
+    int refCount;
+
+    static void *operator new(unsigned n) { return Mem_New(n); }
+
+    static void *operator new(unsigned n, int k) { return Heap3_NewTagged(n, k); }
+};
+
+inline void *New(unsigned size)
+{
+    unsigned n = size;
+    return Heap_NewOrFail(Heap_Get(3), n, 0x25, 0x10, D_089BE4A0, 0x9D);
+}
+
+inline Elem *NewPool(int c)
+{
+    Elem *r = 0;
+    int n;
+    int p = (int)New((n = c) * sizeof(Elem) + g_ArrayHeaderSize);
+    if (p) {
+        int zd = g_ArrayHeaderSize;
+        r = (Elem *)func_0898854C((char *)(p + zd), n, sizeof(Elem), UvAnimData_Ctor, 0);
+    }
+    return r;
+}
+
+extern "C" Res *UvAnimPak_Load(void *name, unsigned char pooled)
+{
     Res *r;
     if (pooled) {
         r = new (1) Res;

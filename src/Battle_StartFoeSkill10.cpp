@@ -12,17 +12,58 @@ int strcmp(const char *, const char *);
 void Flag_Split(unsigned, int *, int *);
 void BattleUnit_DeleteEffects(void *, int);
 }
+
 struct BattleUnitView : BattleUnit {
-    void Done() { stunTurns = 0; BattleUnit_DeleteEffects(this, 4); }
-    void Clear(int j) { int word, bit; Flag_Split(j, &word, &bit); effects[0].flags[word] &= ~(1 << bit); effectTurns[0][j] = 0; effectAmounts[0][j] = 0; effectTypes[0][j] = 0; effectIds[0][j] = 0; }
+    void Done()
+    {
+        stunTurns = 0;
+        BattleUnit_DeleteEffects(this, 4);
+    }
+
+    void Clear(int j)
+    {
+        int word, bit;
+        Flag_Split(j, &word, &bit);
+        effects[0].flags[word] &= ~(1 << bit);
+        effectTurns[0][j] = 0;
+        effectAmounts[0][j] = 0;
+        effectTypes[0][j] = 0;
+        effectIds[0][j] = 0;
+    }
 };
 
-struct BattleHudView : BattleHud { void Set(int i) { logSlots[i].b = -1; logSlots[i].c = 0; logSlots[i].d = 2; }     HudSlot *At(int i) { HudSlot *s = logSlots; s += i; return s; }     void Reset() { for (int i = 0; i < 2; i++) { if (logSlots[i].d != -1 && logSlots[i].a != -1) Set(i); } } };
-struct Units { BattleUnitView *me, *foe, *c, *d; };
+struct BattleHudView : BattleHud {
+    void Set(int i)
+    {
+        logSlots[i].b = -1;
+        logSlots[i].c = 0;
+        logSlots[i].d = 2;
+    }
+
+    HudSlot *At(int i)
+    {
+        HudSlot *s = logSlots;
+        s += i;
+        return s;
+    }
+
+    void Reset()
+    {
+        for (int i = 0; i < 2; i++) {
+            if (logSlots[i].d != -1 && logSlots[i].a != -1)
+                Set(i);
+        }
+    }
+};
+
+struct Units {
+    BattleUnitView *me, *foe, *c, *d;
+};
 
 extern "C" {
 void BattleHud_SetHelpText(BattleHudView *, const char *, int);
 void BattleUnit_StartAction(BattleUnitView *, int);
+
 void Battle_StartFoeSkill10(Battle *battle)
 {
     g_FoeSkill10Used = 1;

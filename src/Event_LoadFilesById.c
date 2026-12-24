@@ -19,6 +19,7 @@ void EventRes_AddEffectFile(EventRes *, char *, int);
 void EventRes_AddSoundBank(EventRes *, char *, int);
 void EventRes_AddCamBank(EventRes *, char *, int);
 void EventRes_AddActor(EventRes *, int, int, int);
+
 void Event_LoadFilesById(EventRes *m, int id)
 {
     char name[128];
@@ -29,8 +30,10 @@ void Event_LoadFilesById(EventRes *m, int id)
         int key, j;
         EventLoadCmd *c;
         EventLoadList *f;
-        if (!strlen(m->files2[i].name)) continue;
-        if (m->files2[i].id != id) continue;
+        if (!strlen(m->files2[i].name))
+            continue;
+        if (m->files2[i].id != id)
+            continue;
         memset(name, 0, sizeof(name));
         memset(base, 0, sizeof(base));
         memset(path, 0, sizeof(path));
@@ -40,11 +43,13 @@ void Event_LoadFilesById(EventRes *m, int id)
         sprintf(path, D_089BD888, base);
         key = m->files2[i].id;
         f = File_Load(path, 0, 0, -1, 0, 0);
-        if (!f) continue;
+        if (!f)
+            continue;
         EventRes_AddPak(m, f, key);
         c = f->cmds;
         for (j = 0; j < f->count; j++, c++) {
-            if (!c) continue;
+            if (!c)
+                continue;
             switch (c->type) {
             case 0:
                 EventRes_AddModel(m, c->data, key);
@@ -62,13 +67,15 @@ void Event_LoadFilesById(EventRes *m, int id)
                 EventRes_AddEffectFile(m, c->data, key);
                 break;
             case 5:
-                if (g_Sound) EventRes_AddSoundBank(m, c->data, key);
+                if (g_Sound)
+                    EventRes_AddSoundBank(m, c->data, key);
                 break;
             case 6:
                 EventRes_AddCamBank(m, c->data, key);
                 break;
             case 7:
-                if (m->ready) EventRes_AddActor(m, c->charaId, c->variant, key);
+                if (m->ready)
+                    EventRes_AddActor(m, c->charaId, c->variant, key);
                 break;
             }
         }

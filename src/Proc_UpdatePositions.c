@@ -6,7 +6,9 @@ extern void *g_Camera;
 extern int CharaRes_AllReady(void);
 extern void GameCamera_SmoothYaw(void *);
 extern int Event_IsActive(void);
-extern void Actor_UpdatePathFollow(Actor *), Actor_UpdateMovement(Actor *), Actor_UpdateFade(Actor *), Actor_UpdateFace(Actor *), Actor_UpdateTint(Actor *), Actor_UpdateOverlay(Actor *), Actor_UpdateSteering(Actor *);
+extern void Actor_UpdatePathFollow(Actor *), Actor_UpdateMovement(Actor *), Actor_UpdateFade(Actor *),
+    Actor_UpdateFace(Actor *), Actor_UpdateTint(Actor *), Actor_UpdateOverlay(Actor *), Actor_UpdateSteering(Actor *);
+
 void Proc_UpdatePositions(void)
 {
     int i;

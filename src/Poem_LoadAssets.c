@@ -1,7 +1,16 @@
 #include "game/layout.h"
 #include "game/poem.h"
-struct Pair { int a; int b; };
-struct Ent { int a; int b; int c; };
+
+struct Pair {
+    int a;
+    int b;
+};
+
+struct Ent {
+    int a;
+    int b;
+    int c;
+};
 
 extern void *g_Sound;
 extern void *g_RootTask;
@@ -9,11 +18,27 @@ extern int g_LayoutHidden;
 extern char D_089BD4CC[1], D_089BD4E8[1], D_089BD504[1], D_089BD524[1], D_089BD554[1];
 extern struct Pair D_089BD54C[1];
 extern struct Ent D_089BD460[9];
-void FadeRect_FadeIn(void *); void Sound_LoadBank(void *, int); void *File_Load(char *, int, void *, int, void *, int); void EffectSystem_AddPack(void *, int, int); int EffectSystem_IsOpen(void); void EffectSystem_Open(void);
-char *Poem_MakeDatPath(struct Poem *); char *Poem_MakeMobPath(struct Poem *); char *Poem_MakeTxbPath(struct Poem *); int Poem_GetTextId(struct Poem *);
-int LayoutRes_Load(char *, int, int); int ResTable_Add(char *, int); int TexBank_Load(char *, int, int);
-void Layout_Setup(Layout *, int, int, int, int, int); void Layout_SetLayer(Layout *, int); void Layout_SetPartNamed(Layout *, int, int); void Layout_SetFlags(Layout *, int); void Layout_ShowPartNamed(Layout *, char *, int);
-void Task_AddChild(void *, void *); void Task_SetPriority(void *, int);
+void FadeRect_FadeIn(void *);
+void Sound_LoadBank(void *, int);
+void *File_Load(char *, int, void *, int, void *, int);
+void EffectSystem_AddPack(void *, int, int);
+int EffectSystem_IsOpen(void);
+void EffectSystem_Open(void);
+char *Poem_MakeDatPath(struct Poem *);
+char *Poem_MakeMobPath(struct Poem *);
+char *Poem_MakeTxbPath(struct Poem *);
+int Poem_GetTextId(struct Poem *);
+int LayoutRes_Load(char *, int, int);
+int ResTable_Add(char *, int);
+int TexBank_Load(char *, int, int);
+void Layout_Setup(Layout *, int, int, int, int, int);
+void Layout_SetLayer(Layout *, int);
+void Layout_SetPartNamed(Layout *, int, int);
+void Layout_SetFlags(Layout *, int);
+void Layout_ShowPartNamed(Layout *, char *, int);
+void Task_AddChild(void *, void *);
+void Task_SetPriority(void *, int);
+
 void Poem_LoadAssets(struct Poem *o)
 {
     char *lay;

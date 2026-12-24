@@ -2,14 +2,18 @@
 #include "game/layout.h"
 #include "game/actor_funcs.h"
 
-struct A { char p[0x8DC]; int model; };
+struct A {
+    char p[0x8DC];
+    int model;
+};
 
 struct BattleUnitView : BattleUnit {
     int Id() const { return kind; }
 };
 
 extern "C" {
-extern const char s_chr_s_0004_mob[1], s_chr_s_0004_1d_mob[1], s_effect_battle_eb_sp_s_efp[1], s_battle_interface_s_hougu_dat[1], s_battle_interface_s_hougu_mob[1], s_battle_interface_s_0001_txb[1];
+extern const char s_chr_s_0004_mob[1], s_chr_s_0004_1d_mob[1], s_effect_battle_eb_sp_s_efp[1],
+    s_battle_interface_s_hougu_dat[1], s_battle_interface_s_hougu_mob[1], s_battle_interface_s_0001_txb[1];
 int Sound_GetAt3State(bool);
 int Pak_PendingCount(void);
 void BattleEffect_LoadHouguFields(void);
@@ -25,6 +29,7 @@ void TexBank_Load(const char *, int, int);
 void Layout_Setup(void *, int, int, int, bool, bool);
 int CharaId_GetHouguMotion(int);
 void BattleUnit_PlayVoice(BattleUnitView *, int, int);
+
 int BattleUnit_UpdateHouguLoad(BattleUnitView *unit)
 {
     char buf[0x100];

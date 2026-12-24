@@ -1,8 +1,18 @@
 extern "C" {
-struct E { char p[0x10]; short no[2], yes[2], var, value; };
-struct L { char p[0xC]; E *list; int count; };
+struct E {
+    char p[0x10];
+    short no[2], yes[2], var, value;
+};
+
+struct L {
+    char p[0xC];
+    E *list;
+    int count;
+};
+
 extern L g_ShopFiles;
-int Flag_Get(int); int Var_Get(int);
+int Flag_Get(int);
+int Var_Get(int);
 }
 
 extern "C" int Shop_IsEntryAvailable(void *self, int index)

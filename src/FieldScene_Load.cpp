@@ -4,8 +4,6 @@
 #include "game/game_flags.h"
 extern "C" {
 
-
-
 typedef struct {
     char pad00[0x48];
     unsigned int flags;
@@ -32,6 +30,7 @@ typedef struct {
     char pad158[0x70];
     int battleArea;
 } Scene;
+
 typedef struct {
     int pauseMode;
     unsigned int flags;
@@ -45,12 +44,14 @@ typedef struct {
     char pad24[0x10];
     int screenParams[3];
 } GameState;
+
 typedef struct {
     char pad00[0x64];
     int checkpointArea;
     char pad68[0xC5E];
     short servantLevel;
 } Save;
+
 extern GameState g_GameState;
 extern Save g_Save;
 extern char D_08A20388[1];
@@ -82,7 +83,9 @@ extern void TexBank_Load(const char *, int, int);
 extern void FieldTrigger_Init(void);
 extern void ScreenFx_SaveOrRestore(int);
 extern int Area_GetBattleArea(int);
-void FieldScene_Load(Scene *s, int id) {
+
+void FieldScene_Load(Scene *s, int id)
+{
     char buf0[0x100];
     char buf1[0x100];
     char buf2[0x100];
@@ -146,5 +149,4 @@ void FieldScene_Load(Scene *s, int id) {
     ScreenFx_SaveOrRestore(0);
     s->battleArea = Area_GetBattleArea(g_GameState.area);
 }
-
 }

@@ -5,15 +5,23 @@ int Event_IsActive(void);
 void *memcpy(void *, const void *, unsigned int);
 void Effect_SetMatrix(struct Effect *, struct Mat44A *);
 void FieldEffect_IsVisible(void);
-static inline int check_flags(struct Actor *p1) {
+
+static inline int check_flags(struct Actor *p1)
+{
     int flag = 1;
-    if (p1->stateFlags & 0x02000000) flag = 0;
-    if (p1->flags & 0x20) flag = 0;
-    if (Event_IsActive()) flag = 0;
-    if (!(p1->flags & 0x1000) && (p1->flags & 4) && !Event_IsActive()) flag = 0;
+    if (p1->stateFlags & 0x02000000)
+        flag = 0;
+    if (p1->flags & 0x20)
+        flag = 0;
+    if (Event_IsActive())
+        flag = 0;
+    if (!(p1->flags & 0x1000) && (p1->flags & 4) && !Event_IsActive())
+        flag = 0;
     return flag;
 }
-int FieldEffect_FollowActorAlways(struct Effect *a0, struct Actor *a1) {
+
+int FieldEffect_FollowActorAlways(struct Effect *a0, struct Actor *a1)
+{
     struct Actor *p1 = a1;
     int flag = check_flags(p1);
     struct Vec4A col;
@@ -33,10 +41,16 @@ int FieldEffect_FollowActorAlways(struct Effect *a0, struct Actor *a1) {
     }
     if (!flag || p1->fadeStep == 5) {
         a0->drawCallback = FieldEffect_IsVisible;
-        switch (p1->hidden) { case 0: return 1; }
+        switch (p1->hidden) {
+        case 0:
+            return 1;
+        }
     } else {
         a0->drawCallback = 0;
-        switch (p1->hidden) { case 0: return 1; }
+        switch (p1->hidden) {
+        case 0:
+            return 1;
+        }
     }
     return 0;
 }

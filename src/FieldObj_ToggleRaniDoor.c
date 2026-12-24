@@ -4,7 +4,9 @@ extern char *g_FieldObjLists[1];
 extern char D_089BDA60[1];
 int strcmp(const char *, const char *);
 int Flag_SetFloorObject(int, unsigned char);
-void FieldObj_ToggleRaniDoor(int id, int on) {
+
+void FieldObj_ToggleRaniDoor(int id, int on)
+{
     FieldObjNode *n = 0;
     FieldObj *o = 0;
     int i;

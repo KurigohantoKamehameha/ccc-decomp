@@ -1,6 +1,7 @@
 #include "game/reizyu.h"
 
-extern "C" Reizyu* g_Reizyu;
+extern "C" Reizyu *g_Reizyu;
+
 extern "C" void Reizyu_Close(void)
 {
     if (g_Reizyu != 0) {

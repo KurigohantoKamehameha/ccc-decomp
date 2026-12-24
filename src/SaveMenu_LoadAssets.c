@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/save_menu.h"
+
 typedef struct {
     void *data;
     unsigned int size;
@@ -36,9 +37,7 @@ void SaveMenu_LoadAssets(SaveMenu *menu)
             textures = g_SaveMenuFiles1.textures;
             menu->entryCount = 1;
         }
-        if (!LayoutRes_Load(layout, 0x405, 1) ||
-            !ResTable_Add(motion, 0x405) ||
-            !TexBank_Load(textures, 0x133, 0)) {
+        if (!LayoutRes_Load(layout, 0x405, 1) || !ResTable_Add(motion, 0x405) || !TexBank_Load(textures, 0x133, 0)) {
             SaveMenu_SetState(((char *)&menu->state), SaveMenu_Unload_method, 0);
         } else {
             SaveMenu_SetPhase(((char *)&menu->state), 1);

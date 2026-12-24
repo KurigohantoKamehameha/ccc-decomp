@@ -1,13 +1,30 @@
 #include "game/layout.h"
 #include "game/info_matrix.h"
-struct G { int a, b; void *rules[8]; void *images[8]; };
 
-extern struct G g_InfoMatrixFiles; extern char InfoMatrix_ReleasePack_method[1];
-void GameState_Set(int); void ScrollBar_Release(void *); void MenuIndicator_Release(void *); void Layout_Release(Layout *); void TexBank_Free(int); void ResTable_Remove(int); void LayoutRes_Unload(int); void File_Free(void *); void FileRef_Free(struct G *); void InfoMatrix_SetState(void *, char *, unsigned int);
+struct G {
+    int a, b;
+    void *rules[8];
+    void *images[8];
+};
+
+extern struct G g_InfoMatrixFiles;
+extern char InfoMatrix_ReleasePack_method[1];
+void GameState_Set(int);
+void ScrollBar_Release(void *);
+void MenuIndicator_Release(void *);
+void Layout_Release(Layout *);
+void TexBank_Free(int);
+void ResTable_Remove(int);
+void LayoutRes_Unload(int);
+void File_Free(void *);
+void FileRef_Free(struct G *);
+void InfoMatrix_SetState(void *, char *, unsigned int);
+
 void InfoMatrix_Unload(struct InfoMatrix *matrix)
 {
     int i, j;
-    if (matrix->openedFromGame == 1) GameState_Set(0);
+    if (matrix->openedFromGame == 1)
+        GameState_Set(0);
     ScrollBar_Release(((char *)&matrix->scrollBar));
     MenuIndicator_Release(((char *)&matrix->indicator12A0));
     MenuIndicator_Release(((char *)&matrix->indicator1240));
@@ -15,7 +32,8 @@ void InfoMatrix_Unload(struct InfoMatrix *matrix)
     Layout_Release(&matrix->mainLayout);
     Layout_Release(&matrix->tabLayout);
     Layout_Release(&matrix->layout);
-    for (i = 7; i >= 0; i--) TexBank_Free(i + 0x13E);
+    for (i = 7; i >= 0; i--)
+        TexBank_Free(i + 0x13E);
     TexBank_Free(0x13D);
     ResTable_Remove(0x423);
     ResTable_Remove(0x422);

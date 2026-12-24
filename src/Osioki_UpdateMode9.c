@@ -10,6 +10,7 @@ void Osioki_UpdateMode9(OsiokiScreen *screen)
         OsiokiValue next;
         OsiokiScreen *owner;
     } local;
+
     local.owner = screen;
     int ready = Layout_IsMotionStop(&screen->layout1D0);
     OsiokiScreen *owner = local.owner;

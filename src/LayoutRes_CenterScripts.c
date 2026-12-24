@@ -1,6 +1,7 @@
 #include "game/layout_funcs.h"
 
 extern Vec3A g_ScreenCenter;
+
 int LayoutRes_CenterScripts(int id)
 {
     LayoutRes *res = LayoutRes_Find(id);
@@ -17,8 +18,7 @@ int LayoutRes_CenterScripts(int id)
                     Mob_MoveRootParts(script, &v);
                 }
                 ++i;
-            }
-            while (i < res->count);
+            } while (i < res->count);
         }
         return 1;
     }

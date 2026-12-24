@@ -3,6 +3,7 @@
 
 extern int Chara_GetKind(Actor *);
 extern int Save_GetDifficulty(void);
+
 int Chara_GetScaledMaxHp(Actor *actor)
 {
     int result = -1;

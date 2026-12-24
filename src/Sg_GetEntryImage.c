@@ -1,7 +1,10 @@
-int Sg_IsUnlocked(int, int, int, int); int Sg_GetServantImage(int);
+int Sg_IsUnlocked(int, int, int, int);
+int Sg_GetServantImage(int);
+
 int Sg_GetEntryImage(int a, int k, int c, int d)
 {
-    if (!Sg_IsUnlocked(a, k, c, d)) return 0x2580001;
+    if (!Sg_IsUnlocked(a, k, c, d))
+        return 0x2580001;
     switch (k) {
     case 8:
         return 0x258000C;

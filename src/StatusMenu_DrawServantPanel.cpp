@@ -5,6 +5,7 @@ struct Widget {
     virtual ~Widget();
     virtual void draw();
 };
+
 struct Part : Widget {
     int f48;
     int f4C;
@@ -13,6 +14,7 @@ struct Part : Widget {
 struct Gauge {
     char pad[0x40];
 };
+
 struct Board {
     Part a[5];
     Part b[5];
@@ -23,6 +25,7 @@ struct Board {
     Gauge left;
     Gauge right;
 };
+
 extern "C" void Surface_Draw(Surface *);
 extern "C" void Gauge_Draw(Gauge *);
 
@@ -34,7 +37,8 @@ extern "C" void StatusMenu_DrawServantPanel(Board *board)
         board->c[i].draw();
         board->d[i].draw();
     }
-    for (int i = 0; i < 2; i++) board->e[i].draw();
+    for (int i = 0; i < 2; i++)
+        board->e[i].draw();
     Surface_Draw(&board->back);
     Gauge_Draw(&board->left);
     Gauge_Draw(&board->right);

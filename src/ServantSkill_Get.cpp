@@ -21,7 +21,8 @@ extern "C" int ServantSkill_Get(int character, int set, int group, int index, un
 {
     int result = -1;
     int row = set - 40;
-    if (row >= 26) return -1;
+    if (row >= 26)
+        return -1;
     int servant = g_Save.servantLevel;
     switch (group) {
     case 0:
@@ -38,13 +39,20 @@ extern "C" int ServantSkill_Get(int character, int set, int group, int index, un
         break;
     case 5: {
         int available = 1;
-        if (set >= 40 && set < 46 && !Flag_Get(31)) available = 0;
-        else if (set >= 46 && set < 52 && !Flag_Get(32)) available = 0;
-        else if (set >= 52 && set < 58 && !Flag_Get(33)) available = 0;
-        else if (set >= 58 && set < 64 && !Flag_Get(34)) available = 0;
-        if (unlock) available = 1;
-        if (available) result = g_ServantSkillTables[row]->special;
-        else result = -1;
+        if (set >= 40 && set < 46 && !Flag_Get(31))
+            available = 0;
+        else if (set >= 46 && set < 52 && !Flag_Get(32))
+            available = 0;
+        else if (set >= 52 && set < 58 && !Flag_Get(33))
+            available = 0;
+        else if (set >= 58 && set < 64 && !Flag_Get(34))
+            available = 0;
+        if (unlock)
+            available = 1;
+        if (available)
+            result = g_ServantSkillTables[row]->special;
+        else
+            result = -1;
         break;
     }
     }

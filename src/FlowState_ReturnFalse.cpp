@@ -1,1 +1,4 @@
-extern "C" int FlowState_ReturnFalse(void){ return 0; }
+extern "C" int FlowState_ReturnFalse(void)
+{
+    return 0;
+}

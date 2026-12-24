@@ -1,11 +1,16 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-typedef struct Vtx { int color; short x, y, z, w; } Vtx;
+typedef struct Vtx {
+    int color;
+    short x, y, z, w;
+} Vtx;
+
 extern int D_08A2A400[4][256];
 int Random_Next(void);
 void *sceGuGetMemory(int);
 void sceGuDrawArrayN(int, int, int, int, const void *, const void *);
+
 void EffectScreen_DrawNoise(unsigned char alpha)
 {
     int x = 0, y = 0;

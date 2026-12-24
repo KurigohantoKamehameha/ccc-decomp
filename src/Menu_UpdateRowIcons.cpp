@@ -1,8 +1,14 @@
 #include "game/funcs.h"
 #include "game/layout.h"
 #include "game/vec_copy.h"
-typedef union { unsigned int word; unsigned char rgba[4]; } Color;
+
+typedef union {
+    unsigned int word;
+    unsigned char rgba[4];
+} Color;
+
 extern "C" void Layout_SetPartAlpha(Layout *, int, Color);
+
 struct Panel {
     char pad[0x50];
     Layout layout;
@@ -16,16 +22,19 @@ struct Panel {
     char gap6[0x14];
     unsigned char active;
 
-    void positionAndTint(Color color, Pos2 &point, float y) {
+    void positionAndTint(Color color, Pos2 &point, float y)
+    {
         int i = 0;
         int count = icons.partCount;
         point.y = y;
-        if (i < count) do {
-            Layout_SetPartAlpha(&icons, i, color);
-            ++i;
-        } while (i < icons.partCount);
+        if (i < count)
+            do {
+                Layout_SetPartAlpha(&icons, i, color);
+                ++i;
+            } while (i < icons.partCount);
     }
 };
+
 extern "C" char s_shar_32x32_00_5[1];
 extern "C" const char *g_MenuCursorPart;
 extern "C" void SaveMenu_CallState(void *, Panel *);
@@ -35,6 +44,7 @@ extern "C" void PopupDialog_Update(void *);
 extern "C" void MenuIndicator_Update(Layout *);
 extern "C" void SaveMenu_Close();
 extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);
+
 extern "C" void Menu_UpdateRowIcons(Panel *panel)
 {
     SaveMenu_CallState(panel->sequence, panel);

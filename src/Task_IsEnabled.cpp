@@ -1,3 +1,19 @@
-struct E8 { int a; unsigned char b; char p[3]; };
-struct O { char pad[0x20]; E8 e[2]; };
-extern "C" unsigned char Task_IsEnabled(O* o){ unsigned char r = 0; int i; for (i = 0; i < 2; i++) r = r || o->e[i].b; return r; }
+struct E8 {
+    int a;
+    unsigned char b;
+    char p[3];
+};
+
+struct O {
+    char pad[0x20];
+    E8 e[2];
+};
+
+extern "C" unsigned char Task_IsEnabled(O *o)
+{
+    unsigned char r = 0;
+    int i;
+    for (i = 0; i < 2; i++)
+        r = r || o->e[i].b;
+    return r;
+}

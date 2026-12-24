@@ -1,4 +1,7 @@
-extern float g_ScreenCenter[3]; extern float g_LayoutTextOffsetY; extern float g_LayoutTextScale[2];
+extern float g_ScreenCenter[3];
+extern float g_LayoutTextOffsetY;
+extern float g_LayoutTextScale[2];
+
 void Layout_InitGlobals(void)
 {
     g_ScreenCenter[0] = 240.0f;

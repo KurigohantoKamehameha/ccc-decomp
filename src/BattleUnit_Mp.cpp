@@ -21,5 +21,4 @@ int BattleUnit_Mp(int index)
     BattleSide *sides = battle->side;
     return extra + (base - sides[index].mpUsed);
 }
-
 }

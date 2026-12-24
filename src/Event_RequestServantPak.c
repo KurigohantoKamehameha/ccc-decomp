@@ -1,7 +1,10 @@
 #include "game/save.h"
 #include "game/event.h"
 extern char D_089BD828[1], D_089BD83C[1], D_089BD850[1], D_089BD864[1];
-void *memset(void *, int, unsigned int); int sprintf(char *, const char *, ...); void EventRes_RequestPak(void *, char *, int, int, int);
+void *memset(void *, int, unsigned int);
+int sprintf(char *, const char *, ...);
+void EventRes_RequestPak(void *, char *, int, int, int);
+
 void Event_RequestServantPak(struct Event *o, int k)
 {
     if (k == 2) {

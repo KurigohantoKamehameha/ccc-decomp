@@ -2,6 +2,7 @@
 #include "game/actor.h"
 
 int Chara_GetKind(struct Actor *);
+
 int Chara_GetBaseId(struct Actor *actor)
 {
     int r = 0x22;

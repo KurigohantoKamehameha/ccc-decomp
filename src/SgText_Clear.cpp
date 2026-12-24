@@ -1,4 +1,5 @@
 extern "C" int memset(int, int, int);
+
 extern "C" int SgText_Clear(int p0)
 {
     memset(p0, 0, 0x30);

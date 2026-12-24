@@ -5,7 +5,9 @@
 
 extern void *memcpy(void *, const void *, unsigned int);
 extern void Vfpu_Mat4TransformVec4(Vec4A *, Mat44A *, Vec4A *);
-static inline void xform(Vec3 *v, Mat44A *m) {
+
+static inline void xform(Vec3 *v, Mat44A *m)
+{
     Vec4A out, in;
     in.x = v->x;
     in.y = v->y;
@@ -22,7 +24,9 @@ static inline void xform(Vec3 *v, Mat44A *m) {
         v->z = out.z;
     }
 }
-Vec3 *Camera_Project(Camera *cam, Vec3 *dst, Vec3 *src) {
+
+Vec3 *Camera_Project(Camera *cam, Vec3 *dst, Vec3 *src)
+{
     Mat44A m;
     Vec3 v;
     Vec3 *pv = &v;

@@ -22,7 +22,8 @@ void BattleUnit_StartTurn(BattleUnit *unit, int target, unsigned char track, int
     point.x = 0.0f;
     point.y = 0.0f;
     point.z = 0.0f;
-    if (!BattleUnit_GetTurnTargetPos(unit, target, &point)) return;
+    if (!BattleUnit_GetTurnTargetPos(unit, target, &point))
+        return;
     unit->turnTarget = target;
     unit->turnMode = track ? 3 : 2;
     unit->moveTime = 0;

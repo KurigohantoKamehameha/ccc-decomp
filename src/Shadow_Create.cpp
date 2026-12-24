@@ -3,12 +3,18 @@
 #include "game/vec.h"
 
 extern "C" {
-struct CameraHead { int dirty; int left; int top; };
+struct CameraHead {
+    int dirty;
+    int left;
+    int top;
+};
+
 void Camera_Ctor(CameraHead *);
 void Camera_SetWidth(CameraHead *, int);
 void Camera_SetHeight(CameraHead *, int);
 void Camera_SetUp(CameraHead *, Vec4 *);
 }
+
 struct Fx {
     unsigned int flags;
     int model;
@@ -19,8 +25,10 @@ struct Fx {
     int copyList;
     void *texture;
     char pad2E8[8];
+
     Fx() { Camera_Ctor(&camera); }
 };
+
 extern "C" {
 extern char D_089BE4D8[];
 extern char D_089BE4E4[];

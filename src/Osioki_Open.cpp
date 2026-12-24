@@ -1,7 +1,10 @@
 #include "game/funcs.h"
 struct T;
-extern "C" T *g_Osioki; extern "C" int g_OsiokiChoice;
-extern "C" void Osioki_Ctor(T *, int); extern "C" int Osioki_IsValidStage(int);
+extern "C" T *g_Osioki;
+extern "C" int g_OsiokiChoice;
+extern "C" void Osioki_Ctor(T *, int);
+extern "C" int Osioki_IsValidStage(int);
+
 extern "C" bool Osioki_Open(int a)
 {
     if (!g_Osioki && Osioki_IsValidStage(a)) {

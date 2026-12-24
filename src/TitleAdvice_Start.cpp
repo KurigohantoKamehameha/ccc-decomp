@@ -4,6 +4,7 @@
 extern "C" {
 #endif
 void LoadScreen_SetMode(int);
+
 void TitleAdvice_Start(TitleAdvice *advice)
 {
     advice->state = 0;

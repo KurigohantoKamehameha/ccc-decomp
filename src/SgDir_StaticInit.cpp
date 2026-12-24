@@ -3,14 +3,14 @@ extern "C" {
 int __record_needed_destruction(int *, int *);
 extern int g_SgDirGlobalDtorNode;
 extern int g_SgDirText;
+
 void SgDir_StaticInit(void)
 {
-  int *new_var;
-  new_var = &g_SgDirText;
-  *((int *) (((signed char *) (&g_SgDirText)) + 0)) = 0;
-  *((int *) (((signed char *) new_var) + 4)) = 0;
-  new_var = &g_SgDirGlobalDtorNode;
-  __record_needed_destruction(new_var, &g_SgDirText);
+    int *new_var;
+    new_var = &g_SgDirText;
+    *((int *)(((signed char *)(&g_SgDirText)) + 0)) = 0;
+    *((int *)(((signed char *)new_var) + 4)) = 0;
+    new_var = &g_SgDirGlobalDtorNode;
+    __record_needed_destruction(new_var, &g_SgDirText);
 }
-
 }

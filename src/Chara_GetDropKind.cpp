@@ -10,14 +10,18 @@ extern "C" int Chara_GetDropKind(Actor *actor, int alternate)
         switch (Chara_GetKind(actor)) {
         case 1: {
             ServantParam *params = (ServantParam *)actor->data;
-            if (!alternate) result = params->dropKind;
-            else result = params->otherDropKind;
+            if (!alternate)
+                result = params->dropKind;
+            else
+                result = params->otherDropKind;
             break;
         }
         case 2: {
             EnemyParam *params = (EnemyParam *)actor->data;
-            if (!alternate) result = params->dropKind;
-            else result = params->otherDropKind;
+            if (!alternate)
+                result = params->dropKind;
+            else
+                result = params->otherDropKind;
             break;
         }
         }

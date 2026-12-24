@@ -4,6 +4,7 @@ extern int BattleUnit_CheckCond(BattleUnit *, int);
 extern void BattleUnit_CreateEffectAt(BattleUnit *, int, int, void *, float, float, float);
 extern int Effect_NeedsUnitMatrix(int, int);
 extern void Model_GetWorldMatrixById(void *, void *, void *);
+
 int BattleUnit_StartEffectAt(BattleUnit *unit, int id, int b, int c, float x, float y, float z)
 {
     int result = BattleUnit_CheckCond(unit, c);

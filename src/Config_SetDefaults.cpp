@@ -8,5 +8,4 @@ void Config_SetDefaults(void)
     SaveConfig_SetDefaults(&c);
     g_Save.config = c;
 }
-
 }

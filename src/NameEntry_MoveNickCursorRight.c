@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 #include "game/name_entry.h"
 extern void NameEntry_SetParam(void *, NameEntryParams *);
+
 void NameEntry_MoveNickCursorRight(NameEntry *screen)
 {
     if (screen->nickCursor + 1 < 4) {

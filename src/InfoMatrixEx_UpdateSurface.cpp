@@ -2,6 +2,7 @@
 
 extern "C" int InfoMatrixEx_GetResourceId();
 extern "C" int Surface_SetResource(void *, int);
+
 extern "C" int InfoMatrixEx_UpdateSurface(InfoMatrix *matrix)
 {
     int r0 = InfoMatrixEx_GetResourceId();

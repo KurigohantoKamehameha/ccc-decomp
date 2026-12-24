@@ -26,9 +26,12 @@ extern DListNode g_FileTaskList;
 extern int g_FileTaskPool, g_FileTaskLoader;
 extern const long long D_089BE708;
 extern const char D_089BE720[1];
-void FileTask_Update(void) {
+
+void FileTask_Update(void)
+{
     Binder_UpdateSwitch();
-    if (Binder_IsSwitching()) return;
+    if (Binder_IsSwitching())
+        return;
     if (Binder_CheckLoader()) {
         Binder_FallBackToDisc();
         g_Save.config.useSavedData = 0;
@@ -43,26 +46,38 @@ void FileTask_Update(void) {
         switch ((int)t->state) {
         case 0:
             Binder_GetFileSize(path, &t->size);
-            if (t->flags & 0x10) t->data = Heap_NewTaggedOrFail(Heap_Get(t->heap), (int)t->size, 3, 0x10, D_089BE720, 0xF7);
-            else if (t->flags & 4) t->data = Heap_NewTaggedOrFail(Heap_Get(t->heap), (int)t->size, 3, 0x10, D_089BE720, 0xFE);
-            else t->data = Heap_NewOrFail(Heap_Get(t->heap), (int)t->size, 3, 0x10, D_089BE720, 0x104);
-            if (!t->data) break;
+            if (t->flags & 0x10)
+                t->data = Heap_NewTaggedOrFail(Heap_Get(t->heap), (int)t->size, 3, 0x10, D_089BE720, 0xF7);
+            else if (t->flags & 4)
+                t->data = Heap_NewTaggedOrFail(Heap_Get(t->heap), (int)t->size, 3, 0x10, D_089BE720, 0xFE);
+            else
+                t->data = Heap_NewOrFail(Heap_Get(t->heap), (int)t->size, 3, 0x10, D_089BE720, 0x104);
+            if (!t->data)
+                break;
             t->state = 0xA;
         case 0xA:
-            if (Binder_LoadFile(g_FileTaskLoader, path, D_089BE708, t->size, t->data, t->size)) break;
+            if (Binder_LoadFile(g_FileTaskLoader, path, D_089BE708, t->size, t->data, t->size))
+                break;
             t->state = 0x14;
         case 0x14:
             func_0897C300(g_FileTaskLoader, &st);
-            if (st == 2) t->state = 0x1E;
-            else if (st == 3) t->state = 0xA;
-            if ((int)t->state != 0x1E) break;
+            if (st == 2)
+                t->state = 0x1E;
+            else if (st == 3)
+                t->state = 0xA;
+            if ((int)t->state != 0x1E)
+                break;
         case 0x1E:
-            if (!Binder_IsDiscReady()) break;
+            if (!Binder_IsDiscReady())
+                break;
             t->state = 0x28;
         case 0x28: {
-            if (t->flags & 0x40) ObjFile_CreateEntry(t, t->data, t->flags, (int)t->size, t->heap);
-            else if (t->flags & 0x10) ObjFile_CreateBufferEntry(t, t->data, t->flags, (int)t->size, t->heap);
-            else ObjFile_CreatePackEntry(t, t->data, t->flags, (int)t->size, t->heap, t->create, t->release);
+            if (t->flags & 0x40)
+                ObjFile_CreateEntry(t, t->data, t->flags, (int)t->size, t->heap);
+            else if (t->flags & 0x10)
+                ObjFile_CreateBufferEntry(t, t->data, t->flags, (int)t->size, t->heap);
+            else
+                ObjFile_CreatePackEntry(t, t->data, t->flags, (int)t->size, t->heap, t->create, t->release);
             DList_Remove(&t->link);
             FixedPool_Return(g_FileTaskPool, t);
             break;
@@ -72,7 +87,8 @@ void FileTask_Update(void) {
             t->state = 0x33;
         case 0x33:
             func_0897C300(g_FileTaskLoader, &st2);
-            if (st2) break;
+            if (st2)
+                break;
             FileTask_Remove(t);
             break;
         }

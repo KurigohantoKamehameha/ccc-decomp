@@ -2,6 +2,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/trail.h"
+
 struct ArrItem {
     float position[3];
     float offset[3];
@@ -17,8 +18,11 @@ struct Vtx {
     unsigned char a;
     char pad[3];
 };
+
 void sceVfpuMemcpy(void *, void *, int);
-int Trail_BuildTexVertices(struct Trail *s, struct Vtx *out, struct Rgba *col) {
+
+int Trail_BuildTexVertices(struct Trail *s, struct Vtx *out, struct Rgba *col)
+{
     float inv8 = 1.0f / s->length;
     float inv18 = 0.0f;
     unsigned int i;
@@ -34,7 +38,8 @@ int Trail_BuildTexVertices(struct Trail *s, struct Vtx *out, struct Rgba *col) {
             unsigned char a;
             float u;
             sceVfpuMemcpy(out[total].p, ((struct ArrItem *)s->segments)[i].position, 0xC);
-            Vfpu_Vec3Sub(out[total + 1].p, ((struct ArrItem *)s->segments)[i].position, ((struct ArrItem *)s->segments)[i].offset);
+            Vfpu_Vec3Sub(out[total + 1].p, ((struct ArrItem *)s->segments)[i].position,
+                ((struct ArrItem *)s->segments)[i].offset);
             a = (unsigned char)(int)((float)col->a * (1.0f - ((struct ArrItem *)s->segments)[i].age * inv18));
             out[total].a = a;
             out[total + 1].a = a;

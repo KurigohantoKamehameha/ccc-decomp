@@ -2,6 +2,7 @@
 #include "game/gallery_screen.h"
 extern "C" struct GalleryScreen *g_Gallery;
 extern "C" void Gallery_Ctor(struct GalleryScreen *);
+
 extern "C" bool Gallery_Open(void)
 {
     if (!g_Gallery) {

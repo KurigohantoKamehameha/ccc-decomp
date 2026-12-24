@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 extern "C" char Palette16x32_Dtor[];
-extern "C" int __vec_delete(int, int, int, void*, int, int);
+extern "C" int __vec_delete(int, int, int, void *, int, int);
+
 extern "C" void CostumePalettes_Dtor(int p0, int p1)
 {
     if (p0 == 0) {

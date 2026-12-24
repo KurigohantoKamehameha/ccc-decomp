@@ -1,11 +1,24 @@
 #include "game/vec.h"
 #include "game/trail.h"
-template<class Trail> struct R { Trail *p; R() {} R(Trail *q) : p(q) {} };
-struct I { int v; I(int x) : v(x) {} };
+
+template <class Trail> struct R {
+    Trail *p;
+
+    R() {}
+
+    R(Trail *q) : p(q) {}
+};
+
+struct I {
+    int v;
+
+    I(int x) : v(x) {}
+};
 
 extern "C" void *EffectHeap_New(unsigned int);
 extern "C" void sceVfpuMemset(void *, int, unsigned int);
 extern "C" void sceVfpuMemcpy(void *, const void *, unsigned int);
+
 extern "C" Trail *Trail_New(int n, const Vec3 *v)
 {
     R<Trail> rt;

@@ -1,11 +1,25 @@
 #define BATTLE_UNIT_ARRAY
 #include "game/battle.h"
 #include "game/rng.h"
+
 struct BattleUnitView : BattleUnit {
     bool Has(unsigned int m) const { return (ailmentFlags & m) != 0; }
-    void Fold() { int d = turnDamage; turnDamage = 0; totalDamage += d; }
+
+    void Fold()
+    {
+        int d = turnDamage;
+        turnDamage = 0;
+        totalDamage += d;
+    }
 };
-extern "C" { int Chara_GetHp(Actor *); void *memset(void *, int, int); int rand(void); void Battle_RollExtraSkills(Battle *, int); }
+
+extern "C" {
+int Chara_GetHp(Actor *);
+void *memset(void *, int, int);
+int rand(void);
+void Battle_RollExtraSkills(Battle *, int);
+}
+
 extern "C" void Battle_ResetCmds(Battle *battle)
 {
     BattleUnitArray &l = battle->units;

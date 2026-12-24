@@ -8,7 +8,7 @@ extern int D_FFEFFFFF;
 void GameFlagGuard_Restore(unsigned char *arg0)
 {
     if (*arg0 == 0) {
-        g_GameState.flags = (int) (g_GameState.flags & (int) &D_FFEFFFFF);
+        g_GameState.flags = (int)(g_GameState.flags & (int)&D_FFEFFFFF);
     }
 }
 

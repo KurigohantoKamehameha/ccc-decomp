@@ -1,8 +1,10 @@
 #include "game/vec.h"
 #include "game/effect.h"
+
 struct Mtx4 {
     int m[16];
 };
+
 struct Global211 {
     char pad0[0x1C];
     int effectFlags;
@@ -16,11 +18,14 @@ struct Global211 {
 
 extern struct Global211 g_ScriptContext;
 void Effect_SetMatrix(struct Effect *, struct Mtx4 *);
-void Effect_ApplySpawnParams(struct Effect *a0) {
+
+void Effect_ApplySpawnParams(struct Effect *a0)
+{
     struct Vec3W z;
     struct Mtx4 m;
     if (g_ScriptContext.effectFlags & 1) {
-        a0->position = *(struct Vec3 *)&g_ScriptContext.effectPosition; a0->rotation = *(struct Vec3 *)&g_ScriptContext.effectRotation;
+        a0->position = *(struct Vec3 *)&g_ScriptContext.effectPosition;
+        a0->rotation = *(struct Vec3 *)&g_ScriptContext.effectRotation;
         g_ScriptContext.effectPosition = z;
         g_ScriptContext.effectRotation = z;
         g_ScriptContext.effectFlags &= ~1;

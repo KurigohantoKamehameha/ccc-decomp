@@ -1,1 +1,3 @@
-extern "C" void ScriptOp_Motion62Stub(void){ }
+extern "C" void ScriptOp_Motion62Stub(void)
+{
+}

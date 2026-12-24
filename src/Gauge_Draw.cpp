@@ -4,6 +4,7 @@
 extern "C" const TexColorVertex g_GaugeQuad[4];
 extern "C" void *memcpy(void *, const void *, unsigned int);
 extern "C" void Gfx_DrawPoly(TexColorVertex *, float, float, float, int, int, int, int, int);
+
 extern "C" void Gauge_Draw(Gauge *gauge)
 {
     TexColorVertex q[4];

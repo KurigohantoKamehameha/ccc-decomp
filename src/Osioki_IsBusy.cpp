@@ -1,5 +1,6 @@
 extern "C" int g_Osioki;
 extern "C" int Osioki_GetModeDone(int);
+
 extern "C" int Osioki_IsBusy(void)
 {
     if (g_Osioki == 0) {

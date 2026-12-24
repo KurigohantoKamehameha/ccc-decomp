@@ -21,7 +21,8 @@ extern "C" void Frame_SetEffectsBeforeUi(int);
 
 extern "C" void Title_Close(void)
 {
-    if (!g_Title) return;
+    if (!g_Title)
+        return;
     GameCamera_SetMode(g_Camera, 1, 0);
     Vec3W v;
     v.x = 0.0f;
@@ -33,7 +34,8 @@ extern "C" void Title_Close(void)
     v.z = 0.0f;
     (*(Vec3W *)&g_Camera->target) = v;
     Sound_StopStream(g_Sound);
-    if (EffectSystem_IsOpen()) EffectSystem_Close();
+    if (EffectSystem_IsOpen())
+        EffectSystem_Close();
     if (g_TitleEffectPack) {
         EffectSystem_RemovePack();
         File_Free(g_TitleEffectPack);

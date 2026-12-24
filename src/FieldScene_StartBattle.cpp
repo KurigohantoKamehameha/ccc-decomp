@@ -13,7 +13,9 @@ extern void Chara_InitParams(Actor *, int, int, int);
 extern void Event_ReleaseRes(void *);
 extern int EnemyId_GetRank(int, int);
 }
-extern "C" void FieldScene_StartBattle(FieldScene *a0, Actor *a1, Actor *a2, int a3, int a4) {
+
+extern "C" void FieldScene_StartBattle(FieldScene *a0, Actor *a1, Actor *a2, int a3, int a4)
+{
     if (a0->flags & 0x400) {
         return;
     }

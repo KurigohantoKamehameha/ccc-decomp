@@ -2,6 +2,7 @@
 struct T;
 extern "C" struct T *g_IfModel;
 extern "C" void IfModel_Ctor(struct T *, int, int, int);
+
 extern "C" void IfModel_Open(int a, int b, int c)
 {
     if (!g_IfModel) {

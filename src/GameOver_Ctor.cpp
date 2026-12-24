@@ -5,7 +5,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void * PopupDialog_CtorEx(void *, int, int);
+void *PopupDialog_CtorEx(void *, int, int);
 extern int GameOver_vtable;
 
 void *GameOver_Ctor(GameOver *over)

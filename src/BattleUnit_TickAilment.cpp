@@ -1,8 +1,11 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
+
 struct BattleUnitView : BattleUnit {
     bool Is(int k) const { return side == k; }
+
     int Side() const { return side; }
+
     bool Has(int m) const { return (ailmentFlags & m) != 0; }
 };
 
@@ -16,7 +19,14 @@ void Chara_AddHp(Actor *, int);
 void Chara_SetHp(Actor *, int);
 void BattleUnit_ClearAilment(BattleUnitView *);
 }
-inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
+
+inline BattleUnit *At(BattleUnit **u, int i)
+{
+    if (i < 0 || i >= 4)
+        return 0;
+    return u[i];
+}
+
 extern "C" void BattleUnit_TickAilment(BattleUnitView *unit, bool side)
 {
     if (unit->ailmentFlags) {

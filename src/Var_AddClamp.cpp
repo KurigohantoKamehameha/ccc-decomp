@@ -3,8 +3,14 @@ struct SaveVars {
     int flags[0x100];
     int vars[0x100];
 };
+
 extern "C" SaveVars g_Save;
-inline int Clamp(const int &v, const int &lo, const int &hi) { return v < lo ? lo : (hi < v ? hi : v); }
+
+inline int Clamp(const int &v, const int &lo, const int &hi)
+{
+    return v < lo ? lo : (hi < v ? hi : v);
+}
+
 extern "C" int Var_AddClamp(int id, int add, int lo, int hi)
 {
     g_Save.vars[id] += add;

@@ -1,11 +1,13 @@
 #include "game/funcs.h"
 extern int InfoMatPop_GetFlagTables(int id, int *flags, int *extra);
+
 int InfoMatrix_GetFirstLevel(void)
 {
     struct {
         int words[8];
         int extra[7];
     } scratch;
+
     unsigned int i;
     int count;
     const int *cursor;

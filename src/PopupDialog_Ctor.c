@@ -5,6 +5,7 @@ extern void Layout_Init(Layout *);
 extern void Layout_Ctor(Layout *);
 extern void FileRef_Set(PopupDialog *, int, int);
 extern int g_DialogText, g_DialogTextSize;
+
 PopupDialog *PopupDialog_Ctor(PopupDialog *self)
 {
     int i;

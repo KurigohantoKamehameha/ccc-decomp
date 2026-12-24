@@ -1,1 +1,4 @@
-extern "C" int ScriptOp_FieldSceneStub(void){ return 0; }
+extern "C" int ScriptOp_FieldSceneStub(void)
+{
+    return 0;
+}

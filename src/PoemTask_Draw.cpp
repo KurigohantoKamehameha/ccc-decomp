@@ -5,8 +5,7 @@ extern "C" {
 
 extern "C" void Layout_Draw(Layout *);
 
-
-extern "C" void PoemTask_Draw(PoemTask* s)
+extern "C" void PoemTask_Draw(PoemTask *s)
 {
     Layout_Draw(&s->layout);
 }

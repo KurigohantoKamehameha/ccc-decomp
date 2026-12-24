@@ -1,4 +1,5 @@
 #include "game/battle.h"
+
 extern "C" int Battle_HasExtraSkillAt(Battle *battle, int n)
 {
     int k = Battle_UnitAt(battle->units, 1)->kind;

@@ -1,6 +1,7 @@
 #include "game/unit_events.h"
 
 extern "C" void BattleUnit_ShowDamageNumber(BattleUnit *, int, int, int, int);
+
 extern "C" int BattleUnit_RunDamageNumberEvents(BattleUnit *unit)
 {
     if (unit->events1214.size()) {
@@ -11,7 +12,8 @@ extern "C" int BattleUnit_RunDamageNumberEvents(BattleUnit *unit)
                 UnitEvent1214 e = *it;
                 BattleUnit_ShowDamageNumber(unit, e.a, e.b, e.c, e.cond);
                 it = unit->events1214.erase(it);
-            } else ++it;
+            } else
+                ++it;
         }
     }
     return 0;

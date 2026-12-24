@@ -1,5 +1,15 @@
-struct Entry { int used; char p4[0x74]; int id; int kind; char p80[32]; int value; char q[28]; };
+struct Entry {
+    int used;
+    char p4[0x74];
+    int id;
+    int kind;
+    char p80[32];
+    int value;
+    char q[28];
+};
+
 extern "C" Entry *g_CharaPackEntries;
+
 extern "C" void CharaPack_SetScriptMarker(int id, int value)
 {
     Entry *entry = 0;

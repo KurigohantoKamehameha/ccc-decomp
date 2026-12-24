@@ -1,5 +1,9 @@
 extern "C" {
-struct Vert { unsigned short u, v; short x, y, z; };
+struct Vert {
+    unsigned short u, v;
+    short x, y, z;
+};
+
 extern void *g_GuPixelFormat;
 void *sceGeEdramGetAddr(void);
 void sceGuTexImage(int, int, int, int, void *);
@@ -8,6 +12,7 @@ void sceGuScissor(int, int, int, int);
 void *sceGuGetMemory(int);
 void sceGuDrawArray(int, int, int, const void *, const void *);
 }
+
 extern "C" void ScreenFx_BlurInto(void *dst, int stride, int src, int sw, int ox, int oy)
 {
     sceGuTexImage(0, sw, sw, sw, (char *)sceGeEdramGetAddr() + src);
@@ -34,7 +39,8 @@ extern "C" void ScreenFx_BlurInto(void *dst, int stride, int src, int sw, int ox
     y[7] = -oy;
     for (int v = 0; v < sh; v += step) {
         int n = sh - v;
-        if (n > step) n = step;
+        if (n > step)
+            n = step;
         int top = stride * v / sw;
         for (int i = 0; i < 8; i++) {
             int xofs = x[i], yofs = y[i];

@@ -2,4 +2,17 @@
 #include "game/field_dialog.h"
 extern "C" struct FieldDialog *g_FieldDialog;
 extern "C" void FieldDialog_Ctor(struct FieldDialog *);
-extern "C" bool FieldDialog_Create(void){ if (!g_FieldDialog) { struct FieldDialog *r = 0; struct FieldDialog *p = (struct FieldDialog *)Mem_New(0x180); if (p) { FieldDialog_Ctor(p); r = p; } g_FieldDialog = r; } return g_FieldDialog != 0; }
+
+extern "C" bool FieldDialog_Create(void)
+{
+    if (!g_FieldDialog) {
+        struct FieldDialog *r = 0;
+        struct FieldDialog *p = (struct FieldDialog *)Mem_New(0x180);
+        if (p) {
+            FieldDialog_Ctor(p);
+            r = p;
+        }
+        g_FieldDialog = r;
+    }
+    return g_FieldDialog != 0;
+}

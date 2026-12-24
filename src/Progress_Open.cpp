@@ -2,6 +2,7 @@ struct T;
 extern "C" struct T *g_Progress;
 extern "C" void *Mem_New(unsigned);
 extern "C" void Progress_Ctor(struct T *, int);
+
 extern "C" bool Progress_Open(int a)
 {
     if (!g_Progress) {

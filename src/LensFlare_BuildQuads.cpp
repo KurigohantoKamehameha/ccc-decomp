@@ -8,12 +8,14 @@ struct Sub10 {
     unsigned short b;
     unsigned short a;
 };
+
 struct Sub20 {
     float f00;
     float f04;
     float w;
     float h;
 };
+
 struct Obj4EF {
     int f00;
     int f04;
@@ -21,9 +23,11 @@ struct Obj4EF {
     char pad0C[0x1C];
     void *colorKeys;
 };
+
 struct Quad {
     struct TexVertex v[4];
 };
+
 struct Global4EF {
     char pad0[0x38C];
     float rotation;
@@ -33,7 +37,9 @@ void *KeyAnim_GetKey(void *, int, int);
 void Vfpu_Mat4Identity(struct Mat4 *);
 void sceVfpuMatrix4RotZ(struct Mat4 *, struct Mat4 *, float);
 void sceKernelDcacheWritebackRange(void *, int);
-void LensFlare_BuildQuads(struct Quad *a0, unsigned int *a1, int a2, struct Vec3 *a3, struct Obj4EF *t0) {
+
+void LensFlare_BuildQuads(struct Quad *a0, unsigned int *a1, int a2, struct Vec3 *a3, struct Obj4EF *t0)
+{
     int i;
     float half = 0.5f;
     i = 0;

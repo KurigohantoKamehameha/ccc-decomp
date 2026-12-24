@@ -6,6 +6,7 @@ extern "C" {
 #endif
 int MainMenuPacks_Request(void);
 int SgPack_Request(void);
+
 void MainMenu_RequestEquip(MainMenu *menu)
 {
     if (menu->equipRequested == 0) {

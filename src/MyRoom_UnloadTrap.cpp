@@ -1,1 +1,5 @@
-extern "C" void MyRoom_UnloadTrap(void){ for(;;); }
+extern "C" void MyRoom_UnloadTrap(void)
+{
+    for (;;)
+        ;
+}

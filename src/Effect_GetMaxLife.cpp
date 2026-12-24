@@ -1,6 +1,13 @@
-typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
-typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
-typedef long long s64; typedef unsigned long long u64;
+typedef int s32;
+typedef unsigned int u32;
+typedef short s16;
+typedef unsigned short u16;
+typedef signed char s8;
+typedef unsigned char u8;
+typedef float f32;
+typedef double f64;
+typedef long long s64;
+typedef unsigned long long u64;
 
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
@@ -10,7 +17,8 @@ extern "C" {
 f32 EffectTrack_GetMaxLife(s32);
 s32 EffectTrackPool_Get(s16);
 
-f32 Effect_GetMaxLife(void *arg0) {
+f32 Effect_GetMaxLife(void *arg0)
+{
     f32 temp_f0;
     f32 var_f20;
     s32 temp_v0;
@@ -18,7 +26,7 @@ f32 Effect_GetMaxLife(void *arg0) {
     void *var_s0;
 
     var_f20 = 0.0f;
-    if ((s32) M2C_FIELD(arg0, u8 *, 0xD2) > 0) {
+    if ((s32)M2C_FIELD(arg0, u8 *, 0xD2) > 0) {
         var_s1 = 0;
         var_s0 = arg0;
         do {

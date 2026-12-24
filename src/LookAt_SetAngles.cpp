@@ -1,6 +1,34 @@
-struct Ax { float cur; char p4[8]; int time, elapsed; float from, to, off; int mode; char p24[0xC]; };
-struct S0 { char p[0x10]; struct Ax a[2]; char q[0x160]; float d[2]; char p1D8[0x38]; float targetX, targetY, targetZ; int f21C, state; char p224[0x1D]; unsigned char active; };
-inline void Start(struct Ax *a, float to, int time, int mode, const float &d) { a->elapsed = 0; a->time = time; a->mode = mode; a->from = a->cur; a->to = to; a->off = d + a->cur; }
+struct Ax {
+    float cur;
+    char p4[8];
+    int time, elapsed;
+    float from, to, off;
+    int mode;
+    char p24[0xC];
+};
+
+struct S0 {
+    char p[0x10];
+    struct Ax a[2];
+    char q[0x160];
+    float d[2];
+    char p1D8[0x38];
+    float targetX, targetY, targetZ;
+    int f21C, state;
+    char p224[0x1D];
+    unsigned char active;
+};
+
+inline void Start(struct Ax *a, float to, int time, int mode, const float &d)
+{
+    a->elapsed = 0;
+    a->time = time;
+    a->mode = mode;
+    a->from = a->cur;
+    a->to = to;
+    a->off = d + a->cur;
+}
+
 extern "C" void LookAt_SetAngles(struct S0 *s, int time, int mode, float x, float y, float z)
 {
     int k = 3;

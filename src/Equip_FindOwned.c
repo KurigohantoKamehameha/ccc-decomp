@@ -18,8 +18,8 @@ int Equip_FindOwned(int group, int id, const EquipParam **entry, int *quantity)
     int index = 0;
     if (index < length) {
         do {
-            if (Equip_GetOwned(index, &owned, &count)
-                && selected->category == owned->category && selected->id == owned->id) {
+            if (Equip_GetOwned(index, &owned, &count) && selected->category == owned->category &&
+                selected->id == owned->id) {
                 *entry = owned;
                 *quantity = count;
                 return 1;

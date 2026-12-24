@@ -1,11 +1,16 @@
-struct S1 { char pad0[0x3AC]; unsigned char loaded; };
+struct S1 {
+    char pad0[0x3AC];
+    unsigned char loaded;
+};
+
 extern "C" char s_effect_battle_eb_cmn_efp[];
 extern "C" int Pak_PendingCount();
-extern "C" int ObjFile_FindDataByName(void*, int, int);
+extern "C" int ObjFile_FindDataByName(void *, int, int);
 extern "C" int EffectSystem_AddPack(int, int, int);
 extern "C" int BattleEffect_RequestHouguFields();
 extern "C" int CharaAssets_Request();
 extern "C" int CharaAssets_Update();
+
 extern "C" void BattleEffect_UpdateLoad(S1 *p0)
 {
     int r0 = Pak_PendingCount();

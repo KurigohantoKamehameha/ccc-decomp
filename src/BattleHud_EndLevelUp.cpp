@@ -30,10 +30,12 @@ void BattleHud_EndLevelUp(BattleHud *hud)
             hud->supportFlags |= 4;
         }
     }
-    if (hud->levelUps <= 0) Layout_PlayMotion(l, 0xB, 1, 0);
-    else if (changed) Layout_PlayMotion(l, 0xC, 1, 0);
-    else Layout_PlayMotion(l, 0xD, 1, 0);
+    if (hud->levelUps <= 0)
+        Layout_PlayMotion(l, 0xB, 1, 0);
+    else if (changed)
+        Layout_PlayMotion(l, 0xC, 1, 0);
+    else
+        Layout_PlayMotion(l, 0xD, 1, 0);
     hud->levelUps++;
 }
-
 }

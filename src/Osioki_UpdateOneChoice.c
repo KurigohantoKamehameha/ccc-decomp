@@ -6,11 +6,13 @@ typedef struct {
     unsigned char enabled;
     unsigned char kind;
 } Selection;
+
 typedef struct {
     char pad00[0x10];
     int step;
     Selection current;
 } Property;
+
 typedef struct {
     char pad00[0xB0];
     Layout front;

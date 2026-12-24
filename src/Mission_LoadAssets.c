@@ -1,11 +1,16 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/mission.h"
-typedef struct { void *a, *b; } Assets;
+
+typedef struct {
+    void *a, *b;
+} Assets;
 
 extern Assets g_MissionText;
-extern const char s_interface_mission_mission_dat[1], s_interface_mission_mission_mot_mob[1], s_interface_mission_mission_txb[1], Mission_Unload_method[1], Mission_UpdateMotion_method[1];
+extern const char s_interface_mission_mission_dat[1], s_interface_mission_mission_mot_mob[1],
+    s_interface_mission_mission_txb[1], Mission_Unload_method[1], Mission_UpdateMotion_method[1];
 extern void Mission_SetState(void *, const char *, void *);
+
 void Mission_LoadAssets(Mission *mission)
 {
     Assets *assets;

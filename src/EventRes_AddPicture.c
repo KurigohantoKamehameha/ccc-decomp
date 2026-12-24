@@ -3,9 +3,42 @@
 
 extern char D_FFFFFF[];
 extern unsigned int g_SurfaceHidden;
-typedef struct Spr { Vec2A pos; char pad[0x10]; union { int color; struct { int c; } k; } u; int pad1; int priority; char pad2[8]; unsigned int flags; int enabled; char pad3[0x14]; } Spr;
-typedef struct Slot { int id; char pad[0xC]; Spr spr; int x; char pad1[0xC]; } Slot;
-typedef struct O { char pad[0x2140]; Slot slots[10]; char pad2[0x2CDC - 0x2140 - 10 * 0x70]; int count; } O;
+
+typedef struct Spr {
+    Vec2A pos;
+    char pad[0x10];
+
+    union {
+        int color;
+
+        struct {
+            int c;
+        } k;
+    } u;
+
+    int pad1;
+    int priority;
+    char pad2[8];
+    unsigned int flags;
+    int enabled;
+    char pad3[0x14];
+} Spr;
+
+typedef struct Slot {
+    int id;
+    char pad[0xC];
+    Spr spr;
+    int x;
+    char pad1[0xC];
+} Slot;
+
+typedef struct O {
+    char pad[0x2140];
+    Slot slots[10];
+    char pad2[0x2CDC - 0x2140 - 10 * 0x70];
+    int count;
+} O;
+
 void EventRes_AddPicture(O *o, char *path, int x)
 {
     if (o->count < 10) {
@@ -14,7 +47,8 @@ void EventRes_AddPicture(O *o, char *path, int x)
         Spr *s;
         Vec2A v;
         for (i = 0; i < 10; i++) {
-            if (o->slots[i].id < 0) break;
+            if (o->slots[i].id < 0)
+                break;
             j++;
         }
         id = o->count + 1000;

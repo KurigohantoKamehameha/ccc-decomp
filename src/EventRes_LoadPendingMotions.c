@@ -4,8 +4,8 @@ typedef unsigned int size_t;
 size_t strlen(const char *);
 void *memset(void *, int, size_t);
 
-
 int EventRes_AddMotion(EventRes *, char *, int);
+
 void EventRes_LoadPendingMotions(EventRes *o)
 {
     int i;

@@ -4,13 +4,19 @@
 extern "C" {
 #endif
 
-
 extern EmitterPool g_EmitterPool;
 void Emitter_Clear(Emitter *);
-static inline void SetId(Emitter *e, short id) { e->id = id; }
-Emitter *Elem_NewOrFail(void) {
+
+static inline void SetId(Emitter *e, short id)
+{
+    e->id = id;
+}
+
+Emitter *Elem_NewOrFail(void)
+{
     if (g_EmitterPool.count < g_EmitterPool.capacity) {
-        int start = g_EmitterPool.last; int i = start;
+        int start = g_EmitterPool.last;
+        int i = start;
         for (;;) {
             Emitter *e = &g_EmitterPool.items[i];
             if (e->id < 0) {
@@ -23,7 +29,8 @@ Emitter *Elem_NewOrFail(void) {
                 return r;
             }
             i = (i + 1) % g_EmitterPool.capacity;
-            if (i == start) break;
+            if (i == start)
+                break;
         }
     }
     return 0;

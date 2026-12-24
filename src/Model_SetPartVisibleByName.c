@@ -4,7 +4,9 @@
 
 int strcmp(const char *, const char *);
 int sceKernelDcacheWritebackRange(const void *, unsigned int);
-void Model_SetPartVisibleByName(Model *o, const char *name, unsigned char on) {
+
+void Model_SetPartVisibleByName(Model *o, const char *name, unsigned char on)
+{
     int i;
     for (i = 0; i < ((ModelData *)o->data)->meshCount; i++) {
         ModelMesh *e = &((ModelData *)o->data)->meshes[i];

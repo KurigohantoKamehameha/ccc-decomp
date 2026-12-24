@@ -2,7 +2,8 @@
 
 extern "C" void BattleUnit_QueueScreenFade(BattleUnit *unit, int frame, int b, int c, int d, int e, int cond)
 {
-    if (frame < 0) return;
+    if (frame < 0)
+        return;
     UnitEvent121C it;
     it.frame = frame;
     it.a = b;

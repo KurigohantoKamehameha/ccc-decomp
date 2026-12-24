@@ -2,15 +2,67 @@
 #include "game/layout.h"
 #include "game/name_entry.h"
 extern "C" {
-struct __attribute__((aligned(16))) V { float x, y; V() { x = 0.0f; y = 0.0f; } V(float a, float b) { x = a; y = b; } };
-struct P2 { int x, y; P2() { x = 0; y = 0; } };
-union Color { int word; unsigned char rgba[4]; };
+struct __attribute__((aligned(16))) V {
+    float x, y;
 
-extern const char s_tab_font00[1], s_font_00_4[1], s_select_add00[1], s_select_add01[1]; extern int g_NameEntryColorReady0, g_NameEntryColorReady1, g_NameEntryColorReady2; extern Vec2 g_NameEntryColorPos0, g_NameEntryColorPos1, g_NameEntryColorPos2; extern const char *g_NameEntryHelp00Part;
-int Layout_FindPart(Layout *, const char *); Color Layout_GetPartColor(Layout *, int); void Layout_GetPartPos(Layout *, int, V *); int NameEntry_FindKanjiRow(NameEntry *, void *, P2 *); int CharTable_GetRowLength(void *, int); int CharTable_Get(void *, char **, int, int); void *memset(void *, int, unsigned int); void Layout_SetPartOffsetNamed(Layout *, const char *, V *); void Layout_ShowPartNamed(Layout *, const char *, int);
+    V()
+    {
+        x = 0.0f;
+        y = 0.0f;
+    }
+
+    V(float a, float b)
+    {
+        x = a;
+        y = b;
+    }
+};
+
+struct P2 {
+    int x, y;
+
+    P2()
+    {
+        x = 0;
+        y = 0;
+    }
+};
+
+union Color {
+    int word;
+    unsigned char rgba[4];
+};
+
+extern const char s_tab_font00[1], s_font_00_4[1], s_select_add00[1], s_select_add01[1];
+extern int g_NameEntryColorReady0, g_NameEntryColorReady1, g_NameEntryColorReady2;
+extern Vec2 g_NameEntryColorPos0, g_NameEntryColorPos1, g_NameEntryColorPos2;
+extern const char *g_NameEntryHelp00Part;
+int Layout_FindPart(Layout *, const char *);
+Color Layout_GetPartColor(Layout *, int);
+void Layout_GetPartPos(Layout *, int, V *);
+int NameEntry_FindKanjiRow(NameEntry *, void *, P2 *);
+int CharTable_GetRowLength(void *, int);
+int CharTable_Get(void *, char **, int, int);
+void *memset(void *, int, unsigned int);
+void Layout_SetPartOffsetNamed(Layout *, const char *, V *);
+void Layout_ShowPartNamed(Layout *, const char *, int);
 void Layout_DrawText(Layout *, V *, Vec2 *, char *, int, int, int);
-inline int At(NameEntry *s) { int x = s->column; int y = s->tab; return y * 20 + x + s->kanjiScroll * 20; }
-inline int Sel(NameEntry *s) { int n = -1; if (s->column > 0) n = At(s); return n; }
+
+inline int At(NameEntry *s)
+{
+    int x = s->column;
+    int y = s->tab;
+    return y * 20 + x + s->kanjiScroll * 20;
+}
+
+inline int Sel(NameEntry *s)
+{
+    int n = -1;
+    if (s->column > 0)
+        n = At(s);
+    return n;
+}
+
 void NameEntry_UpdateTextColors(NameEntry *entry)
 {
     unsigned char al = Layout_GetPartColor(&entry->layout, Layout_FindPart(&entry->layout, s_tab_font00)).rgba[3];
@@ -35,7 +87,7 @@ void NameEntry_UpdateTextColors(NameEntry *entry)
         base.y += g_NameEntryColorPos2.y * 0.5f - 1.0f;
         if (entry->tableMode == 3) {
             P2 at;
-            if (NameEntry_FindKanjiRow(entry, (*(void * *)&entry->kanjiKey), &at) == 1) {
+            if (NameEntry_FindKanjiRow(entry, (*(void **)&entry->kanjiKey), &at) == 1) {
                 int n = CharTable_GetRowLength(((char *)&entry->kanjiTable), at.x);
                 int total = 0, col = 0, row = 0;
                 for (int i = entry->kanjiScroll * 20 + 1; i < n; i++) {

@@ -8,10 +8,28 @@ extern void *g_Sound;
 int BattleHud_CountSupport(void *);
 void Sound_PlaySeIndex(void *, int, bool, bool, int, int);
 }
-inline bool Held(Pad *p, int i) { return p->btn[i].pressed == 0 || p->btn[i].pressed == 1; }
-inline int Min(int a, int b) { return a < b ? a : b; }
-inline void Touch() { g_BattleHelpVisible = 0; g_BattleListFlags |= 1; }
-inline void Play2(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
+
+inline bool Held(Pad *p, int i)
+{
+    return p->btn[i].pressed == 0 || p->btn[i].pressed == 1;
+}
+
+inline int Min(int a, int b)
+{
+    return a < b ? a : b;
+}
+
+inline void Touch()
+{
+    g_BattleHelpVisible = 0;
+    g_BattleListFlags |= 1;
+}
+
+inline void Play2(int id, bool ch)
+{
+    Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
+}
+
 extern "C" void BattleHud_UpdateListCursor(void *s, int *cur, int *top)
 {
     int n = BattleHud_CountSupport(s);

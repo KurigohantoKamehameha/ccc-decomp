@@ -8,7 +8,9 @@ extern char *g_FieldObjLists[4];
 int Field_HasFlag(int);
 
 void FieldObj_Draw(struct FieldObj *);
-void FieldObj_DrawNormal(void) {
+
+void FieldObj_DrawNormal(void)
+{
     int i, j, k;
     if (Field_HasFlag(0x1100)) {
         return;

@@ -12,7 +12,9 @@ extern unsigned int D_08A2A168;
 extern unsigned int D_08A2A16C;
 extern MoviePlayback g_MoviePlayback;
 int sceCtrlReadBufferPositive(SceCtrlData *, int);
-int Movie_ReadPad(void) {
+
+int Movie_ReadPad(void)
+{
     SceCtrlData pad;
     D_08A2A168 = D_08A2A16C;
     sceCtrlReadBufferPositive(&pad, 1);

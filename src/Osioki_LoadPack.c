@@ -6,6 +6,7 @@ extern int Pak_PendingCount(void);
 extern const char *Osioki_MakePakPath(Osioki *, int, unsigned char);
 extern void Osioki_SetPhase(void *, int);
 extern void Osioki_SetState(void *, const char *, void *);
+
 void Osioki_LoadPack(Osioki *osioki)
 {
     switch (osioki->state.phase) {

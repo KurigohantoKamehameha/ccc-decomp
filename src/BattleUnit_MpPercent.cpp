@@ -11,11 +11,11 @@ float BattleUnit_MpPercent(int index)
         if (u) {
             int id = (int)u->actor;
             int hp = BattleUnit_Mp(index);
-            if (hp <= 0 || Chara_GetMaxMp(id) <= 0) return 0.0f;
+            if (hp <= 0 || Chara_GetMaxMp(id) <= 0)
+                return 0.0f;
             return (float)hp / (float)Chara_GetMaxMp(id) * 100.0f;
         }
     }
     return 0.0f;
 }
-
 }

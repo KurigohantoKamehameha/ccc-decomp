@@ -1,8 +1,14 @@
 struct T;
-extern "C" T *g_CharaTask; extern "C" void *Mem_New(unsigned);
-extern "C" void ScriptTask_Init(T *); extern "C" void ScriptTask_LoadFile(T *, const char *); extern "C" void Task_SetPriority(T *, int);
-extern "C" char s_chr_cmn_proc_dat_2[1], s_chr_cmn_base00_psp_Im_2[1], s_chr_cmn_base01_psp_Im_2[1], g_CommonModelA[1], g_CommonModelB[1], g_HiddenRequests[1];
-extern "C" void Model_Load(void *, const char *, int, int); extern "C" void DList_Init(void *);
+extern "C" T *g_CharaTask;
+extern "C" void *Mem_New(unsigned);
+extern "C" void ScriptTask_Init(T *);
+extern "C" void ScriptTask_LoadFile(T *, const char *);
+extern "C" void Task_SetPriority(T *, int);
+extern "C" char s_chr_cmn_proc_dat_2[1], s_chr_cmn_base00_psp_Im_2[1], s_chr_cmn_base01_psp_Im_2[1], g_CommonModelA[1],
+    g_CommonModelB[1], g_HiddenRequests[1];
+extern "C" void Model_Load(void *, const char *, int, int);
+extern "C" void DList_Init(void *);
+
 extern "C" void Chara_InitCommon(void)
 {
     if (!g_CharaTask) {

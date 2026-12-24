@@ -1,6 +1,16 @@
-struct Item { char pad0[0x30]; char model[0x230]; };
-struct Block { char data[0x30]; };
-template <class T> struct Vector { T *first, *last, *limit; };
+struct Item {
+    char pad0[0x30];
+    char model[0x230];
+};
+
+struct Block {
+    char data[0x30];
+};
+
+template <class T> struct Vector {
+    T *first, *last, *limit;
+};
+
 struct Obj {
     char pad0[8];
     void *cells;
@@ -12,6 +22,7 @@ struct Obj {
     Vector<Item> items;
     Vector<int> soundBanks;
 };
+
 extern "C" {
 void BgField_Unload(Obj *);
 void Field_ReleaseMapPak(Obj *);
@@ -23,34 +34,47 @@ void Model_Dtor(void *, int);
 void Mem_Free(void *);
 extern int g_BgField;
 }
+
 static inline void DestroyModel(char *m)
 {
     Model_Unload(m);
     Model_Dtor(m, 2);
 }
+
 static inline void Destroy(Item *p)
 {
-    if (p) DestroyModel(p->model);
+    if (p)
+        DestroyModel(p->model);
 }
+
 static inline void DestroyRange(Item *a, Item *b)
 {
     Item *last = b;
     Item *p = a;
-    for (; p != last; p++) Destroy(p);
+    for (; p != last; p++)
+        Destroy(p);
 }
+
 static inline void DestroyRange(Block *a, Block *b)
 {
     Block *p = a;
-    for (; p != b; p++) ;
+    for (; p != b; p++)
+        ;
 }
-static inline void DestroyRange(int *, int *) {}
-#define FREE_VECTOR(v) \
-    if (&(v)) { \
-        DestroyRange((v).first, (v).last); \
-        if (&(v)) { \
-            if ((v).first) Mem_Free((v).first); \
-        } \
+
+static inline void DestroyRange(int *, int *)
+{
+}
+
+#define FREE_VECTOR(v)                                                                                                 \
+    if (&(v)) {                                                                                                        \
+        DestroyRange((v).first, (v).last);                                                                             \
+        if (&(v)) {                                                                                                    \
+            if ((v).first)                                                                                             \
+                Mem_Free((v).first);                                                                                   \
+        }                                                                                                              \
     }
+
 extern "C" void BgField_Dtor(Obj *o, int flags)
 {
     if (o) {
@@ -67,6 +91,7 @@ extern "C" void BgField_Dtor(Obj *o, int flags)
         FREE_VECTOR(o->frontModels);
         FREE_VECTOR(o->mainModels);
         __vec_delete(o->slots, 5, 8, (void *)PaletteList_Dtor, 0, 0);
-        if (flags & 1) Mem_Free(o);
+        if (flags & 1)
+            Mem_Free(o);
     }
 }

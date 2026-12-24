@@ -34,7 +34,8 @@ void NameEntry_UpdateMessage(CursorScreen *screen)
             screen->x = (float)(screen->first * 18);
         } else {
             int last = screen->last;
-            if (last >= 4) last = 3;
+            if (last >= 4)
+                last = 3;
             screen->x = (float)(last * 18 + 80);
         }
     } else if (NameEntry_IsPrevState(screen->state, NameEntry_UpdateNick_method) == 1) {
@@ -54,7 +55,8 @@ void NameEntry_UpdateMessage(CursorScreen *screen)
         break;
     }
     case 1:
-        if (!PopupDialog_IsOpen(screen->panel)) NameEntry_SetPhase(screen->state, 2);
+        if (!PopupDialog_IsOpen(screen->panel))
+            NameEntry_SetPhase(screen->state, 2);
         break;
     case 2:
         NameEntry_RestoreState(screen->state);

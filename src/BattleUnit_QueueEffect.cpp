@@ -1,7 +1,9 @@
 #include "game/unit_events.h"
 
 extern "C" void BattleUnit_RunEffectEvents(BattleUnit *);
-extern "C" void BattleUnit_QueueEffect(BattleUnit *owner, int index, int value, int target, int extra, int flags, int mode, int state)
+
+extern "C" void BattleUnit_QueueEffect(
+    BattleUnit *owner, int index, int value, int target, int extra, int flags, int mode, int state)
 {
     if ((index | target) < 0) {
         return;

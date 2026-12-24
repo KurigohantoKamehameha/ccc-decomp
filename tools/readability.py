@@ -30,6 +30,10 @@ SKIP = ('/libs/', '/cri/', '/vfpu/')
 LIBS = (0x0896DDD4, 0x0899EFF8)
 
 
+def is_game(path, addr):
+    return path.startswith('src/') and not any(s in path for s in SKIP) and not LIBS[0] <= addr < LIBS[1]
+
+
 def packets():
     t = open(matches.ROOT + '/docs/READABILITY.md').read()
     return [(m[1], int(m[2], 16), int(m[3], 16)) for m in
@@ -48,7 +52,7 @@ def main():
     out, order = {}, {}
     for path, row in matches.load().items():
         name = path.split('/')[-1]
-        if not path.startswith('src/') or any(s in path for s in SKIP) or not lo <= row[0] < hi or LIBS[0] <= row[0] < LIBS[1]:
+        if not is_game(path, row[0]) or not lo <= row[0] < hi:
             continue
         if a.names and not any(fnmatch.fnmatch(name, g) for g in a.names):
             continue

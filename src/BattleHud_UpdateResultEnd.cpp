@@ -1,10 +1,21 @@
 extern "C" {
 #include "game/battle.h"
 #include "game/battle_hud.h"
-typedef struct G64 { char p[0x54]; int pressed9; char p58[4]; int pressed10; } G64;
+
+typedef struct G64 {
+    char p[0x54];
+    int pressed9;
+    char p58[4];
+    int pressed10;
+} G64;
 
 extern G64 g_Pad;
-inline bool IsZero(int v) { return v == 0; }
+
+inline bool IsZero(int v)
+{
+    return v == 0;
+}
+
 extern void *g_Sound;
 extern int Sound_PlaySeIndex(void *, int, unsigned char, int, int, int);
 
@@ -19,10 +30,10 @@ int BattleHud_UpdateResultEnd(BattleHud *hud)
         }
     } else if (hud->resultState == 5 && hud->resultPage != 1) {
         Battle *b = Battle_Get();
-        if (b) b->flags |= 0x8000;
+        if (b)
+            b->flags |= 0x8000;
         hud->resultPage = 1;
     }
     return 0;
 }
-
 }

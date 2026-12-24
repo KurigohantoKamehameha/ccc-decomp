@@ -4,7 +4,9 @@
 #include "game/save.h"
 extern char g_SavedPlayerPos[1];
 extern float g_SavedPlayerYaw;
-extern Actor *Chara_LoadModel(void *,void *,int,int,int,int,void *,short,void *,int,int,void *,void *,void *,void *);
+extern Actor *Chara_LoadModel(
+    void *, void *, int, int, int, int, void *, short, void *, int, int, void *, void *, void *, void *);
+
 void Player_LoadModel(int model)
 {
     Save *save = &g_Save;

@@ -1,6 +1,9 @@
 #include "game/screen_buffers.h"
 
-struct Vtx { unsigned short x, y, z; };
+struct Vtx {
+    unsigned short x, y, z;
+};
+
 extern int g_FrameIndex;
 extern int g_GuPixelFormat;
 void *sceGuGetAllStatus(void);
@@ -13,7 +16,9 @@ void sceGuSetAllStatus(int);
 void sceGuLogicalOp(int);
 void *sceGuGetMemory(int);
 void sceGuDrawArray(int, int, int, void *, void *);
-void ScreenFx_Begin(struct ScreenBuffers *s) {
+
+void ScreenFx_Begin(struct ScreenBuffers *s)
+{
     int f = (g_FrameIndex & 1) ? 1 : 0;
     struct Vtx *v;
     s->allStatus = sceGuGetAllStatus();

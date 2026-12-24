@@ -1,7 +1,14 @@
 #include "game/funcs.h"
-typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
-typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
-typedef long long s64; typedef unsigned long long u64;
+typedef int s32;
+typedef unsigned int u32;
+typedef short s16;
+typedef unsigned short u16;
+typedef signed char s8;
+typedef unsigned char u8;
+typedef float f32;
+typedef double f64;
+typedef long long s64;
+typedef unsigned long long u64;
 
 typedef s32 M2C_UNK;
 
@@ -12,7 +19,8 @@ extern "C" {
 #endif
 extern M2C_UNK HuntingHud_vtable;
 
-void *HuntingHud_Ctor(void *arg0) {
+void *HuntingHud_Ctor(void *arg0)
+{
     Task_Ctor(arg0, 0);
     M2C_FIELD(arg0, M2C_UNK **, 0x44) = &HuntingHud_vtable;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;

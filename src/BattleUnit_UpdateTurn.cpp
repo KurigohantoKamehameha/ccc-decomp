@@ -1,11 +1,22 @@
 #include "game/battle_unit.h"
+
 struct BattleUnitView : BattleUnit {
-    void Get(Vec3WA *r) const { r->x = position.x; r->y = position.y; r->z = position.z; }
-    void Get2(Vec3WA &r) const { r.x = position.x; r.y = position.y; r.z = position.z; }
+    void Get(Vec3WA *r) const
+    {
+        r->x = position.x;
+        r->y = position.y;
+        r->z = position.z;
+    }
+
+    void Get2(Vec3WA &r) const
+    {
+        r.x = position.x;
+        r.y = position.y;
+        r.z = position.z;
+    }
 };
 
 extern "C" {
-
 }
 extern "C" {
 int BattleUnit_GetTurnTargetPos(BattleUnitView *, int, Vec3WA *);

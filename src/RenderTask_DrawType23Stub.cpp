@@ -1,1 +1,4 @@
-extern "C" int RenderTask_DrawType23Stub(void){ return 0; }
+extern "C" int RenderTask_DrawType23Stub(void)
+{
+    return 0;
+}

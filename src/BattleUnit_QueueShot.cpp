@@ -2,7 +2,8 @@
 
 extern "C" void BattleUnit_QueueShot(BattleUnit *unit, int a, int b, int c, int d, int e)
 {
-    if (a < 0 || c < 0) return;
+    if (a < 0 || c < 0)
+        return;
     UnitCameraEvent it;
     it.frame = a;
     it.a = b;

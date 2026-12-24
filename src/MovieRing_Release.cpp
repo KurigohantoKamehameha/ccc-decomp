@@ -1,1 +1,4 @@
-extern "C" int MovieRing_Release(void){ return 0; }
+extern "C" int MovieRing_Release(void)
+{
+    return 0;
+}

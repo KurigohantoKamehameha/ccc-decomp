@@ -1,6 +1,7 @@
 #include "game/bpt.h"
 
-extern "C" int Task_SetEnabled(Bpt*, int);
+extern "C" int Task_SetEnabled(Bpt *, int);
+
 extern "C" int Bpt_Reset(Bpt *bpt)
 {
     bpt->text = 0;

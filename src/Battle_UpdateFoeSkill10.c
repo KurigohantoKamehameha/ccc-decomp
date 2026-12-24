@@ -4,6 +4,7 @@ extern int BattleUnit_IsActionDone(void *), Battle_CheckDown(Battle *, void *);
 extern void BattleHud_SetHelpText(void *, void *, void *);
 extern int Battle_HasRevive(Battle *), Battle_IsHouguFieldOver(Battle *), Battle_NextAction(Battle *);
 extern void Battle_StartRevive(Battle *), Battle_StartHouguFieldEnd(Battle *);
+
 int Battle_UpdateFoeSkill10(Battle *battle)
 {
     int result = 0;

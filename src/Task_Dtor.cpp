@@ -1,11 +1,25 @@
 #include "game/stl.h"
 struct Task;
-struct Reg { int magic; List<Task *> l; };
-struct Task { int magic; List<int> l; char p8[8]; Reg *parent; char p14[0x44 - 0x14]; void *vt; };
+
+struct Reg {
+    int magic;
+    List<Task *> l;
+};
+
+struct Task {
+    int magic;
+    List<int> l;
+    char p8[8];
+    Reg *parent;
+    char p14[0x44 - 0x14];
+    void *vt;
+};
+
 extern "C" void *Task_vtable;
 extern "C" int D_08A29A4C;
 extern "C" void Task_DeleteChildren(Task *);
 extern "C" void TaskList_Clear(List<int> *);
+
 extern "C" void Task_Dtor(Task *o, int flags)
 {
     if (o) {

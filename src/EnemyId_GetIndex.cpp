@@ -1,4 +1,8 @@
-inline int ClampR(const int &v, const int &lo, const int &hi) { return v < lo ? lo : (hi < v ? hi : v); }
+inline int ClampR(const int &v, const int &lo, const int &hi)
+{
+    return v < lo ? lo : (hi < v ? hi : v);
+}
+
 extern "C" int EnemyId_GetIndex(int item)
 {
     int id = item;

@@ -11,19 +11,22 @@ void BattleHud_DrawFiveDigits(int value, int origin, int y, unsigned color, bool
     Digits_Split5(value, digits);
     int base = 0x1340016;
     int x = origin - 48;
-    if (prefix) BattleHud_DrawSprite(x - 16, y, 1.0f, 1.0f, 0.0f, color, 0, 0, 0x134002D, 0, 13, 1, 1);
+    if (prefix)
+        BattleHud_DrawSprite(x - 16, y, 1.0f, 1.0f, 0.0f, color, 0, 0, 0x134002D, 0, 13, 1, 1);
     for (int i = 0; i < 5; ++i) {
         int show = 0;
         int digit = digits[i];
         if (i == 0) {
-            if (digit > 0) show = 1;
+            if (digit > 0)
+                show = 1;
         } else if (i == 4) {
             show = 1;
         } else if (digit > 0 || visible[i - 1]) {
             show = 1;
         }
         int sprite = base + digit;
-        if (show) BattleHud_DrawSprite(x, y, 1.0f, 1.0f, 0.0f, color, 0, 0, sprite, 0, 13, 1, 1);
+        if (show)
+            BattleHud_DrawSprite(x, y, 1.0f, 1.0f, 0.0f, color, 0, 0, sprite, 0, 13, 1, 1);
         visible[i] = show;
         x += 12;
     }

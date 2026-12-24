@@ -1,7 +1,13 @@
 #include "game/funcs.h"
 #include "game/tex_bank.h"
-struct CharaTextures { void *model; TexBankEntry bank; };
+
+struct CharaTextures {
+    void *model;
+    TexBankEntry bank;
+};
+
 extern "C" int TexBank_Destroy(void *);
+
 extern "C" void Chara_FreeTextures(CharaTextures *set)
 {
     if (set == 0) {

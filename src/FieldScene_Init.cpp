@@ -1,7 +1,17 @@
 #include "game/funcs.h"
 #include "game/stl.h"
 struct Item;
-struct Obj { int f0; List<Item *> l; char p8[0x54 - 8]; int pointTable; int pointNames; char p5C[0x1EC - 0x5C]; int f1EC; };
+
+struct Obj {
+    int f0;
+    List<Item *> l;
+    char p8[0x54 - 8];
+    int pointTable;
+    int pointNames;
+    char p5C[0x1EC - 0x5C];
+    int f1EC;
+};
+
 extern "C" void Choice_Open(void);
 extern "C" void Select_Open(void);
 extern "C" void Bpt_Create(void);
@@ -17,6 +27,7 @@ extern "C" void *Task_GetChild(Obj *, int);
 extern "C" void Task_SetEnabled(void *, unsigned char);
 extern "C" void Task_SetPriority(void *, int);
 extern "C" void *g_RootTask;
+
 extern "C" void FieldScene_Init(Obj *o)
 {
     Choice_Open();

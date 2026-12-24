@@ -1,4 +1,6 @@
-typedef struct { int id; } BgField;
+typedef struct {
+    int id;
+} BgField;
 
 extern BgField *BgField_Get(void);
 extern int Area_GetChapter(int);
@@ -31,14 +33,30 @@ int Footstep_GetEffectId(void)
         }
         if (resource < 0) {
             switch (Area_GetChapter(field->id)) {
-            case 1: resource = 0x200200A; break;
-            case 2: resource = 0x2002014; break;
-            case 3: resource = 0x200201E; break;
-            case 4: resource = 0x2002028; break;
-            case 5: resource = 0x2002050; break;
-            case 6: resource = 0x2002032; break;
-            case 7: resource = 0x200203C; break;
-            case 8: resource = 0x2002064; break;
+            case 1:
+                resource = 0x200200A;
+                break;
+            case 2:
+                resource = 0x2002014;
+                break;
+            case 3:
+                resource = 0x200201E;
+                break;
+            case 4:
+                resource = 0x2002028;
+                break;
+            case 5:
+                resource = 0x2002050;
+                break;
+            case 6:
+                resource = 0x2002032;
+                break;
+            case 7:
+                resource = 0x200203C;
+                break;
+            case 8:
+                resource = 0x2002064;
+                break;
             }
         }
     }

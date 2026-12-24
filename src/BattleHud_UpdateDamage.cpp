@@ -5,7 +5,13 @@
 extern "C" Pos2W BattleHud_GetMarkerPos(BattleHud *, HudMarker *);
 extern "C" int Layout_IsMotionStop(void *);
 extern "C" void Layout_Update(void *);
-inline void SetPos(Layout *l, const Pos2W &v) { Pos2W *d = (Pos2W *)&l->pos; *d = v; }
+
+inline void SetPos(Layout *l, const Pos2W &v)
+{
+    Pos2W *d = (Pos2W *)&l->pos;
+    *d = v;
+}
+
 extern "C" void BattleHud_UpdateDamage(BattleHud *hud)
 {
     Pos2W pos;

@@ -1,6 +1,7 @@
 #include "game/title_screen.h"
 
-extern "C" Title* g_Title;
+extern "C" Title *g_Title;
+
 extern "C" int Title_IsDone(void)
 {
     if (g_Title == 0) {

@@ -6,21 +6,61 @@
 #include "game/vec_ops.h"
 
 struct BattleUnitView : BattleUnit {
-    void Put(Vec3A *r) const { r->x = position.x; r->y = position.y; r->z = position.z; }
+    void Put(Vec3A *r) const
+    {
+        r->x = position.x;
+        r->y = position.y;
+        r->z = position.z;
+    }
 };
 
-inline BattleUnitView *Pick(BattleUnitView **l, int i) { if (i < 0 || i >= 4) return 0; return l[i]; }
-struct UnitList { BattleUnit *list[4]; BattleUnit *Get(int i) { return Pick((BattleUnitView **)list, i); } };
+inline BattleUnitView *Pick(BattleUnitView **l, int i)
+{
+    if (i < 0 || i >= 4)
+        return 0;
+    return l[i];
+}
+
+struct UnitList {
+    BattleUnit *list[4];
+
+    BattleUnit *Get(int i) { return Pick((BattleUnitView **)list, i); }
+};
 
 extern "C" {
 void BattleUnit_GetForward(BattleUnitView *, Vec3A *);
 }
 
-struct IMat { int m[16]; };
-struct Rows { float m[12]; float px, py, pz, pw; } __attribute__((aligned(16)));
-union Mat { IMat i; Rows r; };
-extern "C" { extern IMat g_IdentityMatrix; int Chara_GetKind(Actor *); void Model_GetWorldMatrixById(Model *, int, Mat *); void Battle_GetAxis(Battle *, Vec3A *, Vec3A *); void Vec3_RotateY(Vec3A *, const Vec3A *, float); }
-inline void SetV(Vec3A &o, Vec3A &t, float x, float y, float z) { t.x = x; t.y = y; t.z = z; o = t; }
+struct IMat {
+    int m[16];
+};
+
+struct Rows {
+    float m[12];
+    float px, py, pz, pw;
+} __attribute__((aligned(16)));
+
+union Mat {
+    IMat i;
+    Rows r;
+};
+
+extern "C" {
+extern IMat g_IdentityMatrix;
+int Chara_GetKind(Actor *);
+void Model_GetWorldMatrixById(Model *, int, Mat *);
+void Battle_GetAxis(Battle *, Vec3A *, Vec3A *);
+void Vec3_RotateY(Vec3A *, const Vec3A *, float);
+}
+
+inline void SetV(Vec3A &o, Vec3A &t, float x, float y, float z)
+{
+    t.x = x;
+    t.y = y;
+    t.z = z;
+    o = t;
+}
+
 extern "C" void GameCamera_GetUnitPoint(GameCamera *camera, int who, int kind, Vec3A *out, float x, float y, float z)
 {
     Battle *mb = Battle_Get();
@@ -38,13 +78,16 @@ extern "C" void GameCamera_GetUnitPoint(GameCamera *camera, int who, int kind, V
     m.i = g_IdentityMatrix;
     Vec3A *pn = &n;
     out->x = out->y = out->z = 0.0f;
-    Vec3A *pt;     switch (kind)
-    {
-    case 0:
-        { pt = &t;         a->Put(&t); *out = t;
-        } break;
-    case 1:
-        { pt = &t;         if (Chara_GetKind(a->actor) != 2)
+    Vec3A *pt;
+    switch (kind) {
+    case 0: {
+        pt = &t;
+        a->Put(&t);
+        *out = t;
+    } break;
+    case 1: {
+        pt = &t;
+        if (Chara_GetKind(a->actor) != 2)
             Model_GetWorldMatrixById(&a->actor->model, 4, &m);
         else
             Model_GetWorldMatrixById(&a->actor->model, 0x385, &m);
@@ -53,51 +96,62 @@ extern "C" void GameCamera_GetUnitPoint(GameCamera *camera, int who, int kind, V
             out->y += 1.0f;
         if (a->kind == 0x7F || a->kind == 0x80 || a->kind == 0x81 || a->kind == 0x82 || a->kind == 0x83)
             out->y += 0.5f;
-        } break;
-    case 2:
-        { pt = &t;         Model_GetWorldMatrixById(&a->actor->model, 0, &m);
+    } break;
+    case 2: {
+        pt = &t;
+        Model_GetWorldMatrixById(&a->actor->model, 0, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
-        } break;
-    case 3:
-        { pt = &t;         {
-            Battle_GetAxis(mb, pt, out); n = t;
+    } break;
+    case 3: {
+        pt = &t;
+        {
+            Battle_GetAxis(mb, pt, out);
+            n = t;
         }
-        } break;
-    case 4:
-        { pt = &t;         Model_GetWorldMatrixById(&a->actor->model, 0xcd, &m);
+    } break;
+    case 4: {
+        pt = &t;
+        Model_GetWorldMatrixById(&a->actor->model, 0xcd, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
-        } break;
-    case 5:
-        { pt = &t;         Model_GetWorldMatrixById(&a->actor->model, 0xce, &m);
+    } break;
+    case 5: {
+        pt = &t;
+        Model_GetWorldMatrixById(&a->actor->model, 0xce, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
-        } break;
-    case 6:
-        { pt = &t;         Model_GetWorldMatrixById(&a->actor->model, 0xcf, &m);
+    } break;
+    case 6: {
+        pt = &t;
+        Model_GetWorldMatrixById(&a->actor->model, 0xcf, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
-        } break;
-    case 7:
-        { pt = &t;         Model_GetWorldMatrixById(&a->actor->model, 0xd0, &m);
+    } break;
+    case 7: {
+        pt = &t;
+        Model_GetWorldMatrixById(&a->actor->model, 0xd0, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
-        } break;
-    case 8:
-        { pt = &t;         Model_GetWorldMatrixById(&a->actor->model, 0xd1, &m);
+    } break;
+    case 8: {
+        pt = &t;
+        Model_GetWorldMatrixById(&a->actor->model, 0xd1, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
-        } break;
-    case 9:
-        { pt = &t;         Model_GetWorldMatrixById(&a->actor->model, 0xd2, &m);
+    } break;
+    case 9: {
+        pt = &t;
+        Model_GetWorldMatrixById(&a->actor->model, 0xd2, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
-        } break;
-    case 10:
-        { pt = &t;         Model_GetWorldMatrixById(&a->actor->model, 0xd3, &m);
+    } break;
+    case 10: {
+        pt = &t;
+        Model_GetWorldMatrixById(&a->actor->model, 0xd3, &m);
         SetV(*out, t, m.r.px, m.r.py, m.r.pz);
-        } break;
-    case 11:
-        { pt = &t;         if (Chara_GetKind(a->actor) != 2)
+    } break;
+    case 11: {
+        pt = &t;
+        if (Chara_GetKind(a->actor) != 2)
             Model_GetWorldMatrixById(&a->actor->model, 4, &m);
         else
             Model_GetWorldMatrixById(&a->actor->model, 0x385, &m);
         SetV(*out, t, m.r.px, m.r.py, 0.0f);
-        } break;
+    } break;
     }
     if (x == 0.0f && y == 0.0f && z == 0.0f)
         return;

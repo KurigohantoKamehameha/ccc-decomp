@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 extern "C" int g_EquipPackRequested;
 extern "C" char s_pack_equip[];
+
 extern "C" void Equip_RequestPack(void)
 {
     if (g_EquipPackRequested != 0) {

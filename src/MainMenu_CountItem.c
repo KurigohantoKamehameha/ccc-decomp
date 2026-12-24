@@ -2,6 +2,7 @@
 
 extern int Item_CountOwnedInCategory(int);
 extern ItemParam *Item_GetOwnedInCategory(int, int, int *);
+
 int MainMenu_CountItem(void *s, int kind, int id)
 {
     int n = 0, count = Item_CountOwnedInCategory(2), i;

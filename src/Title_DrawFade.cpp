@@ -35,5 +35,4 @@ void Title_DrawFade(Title *fade)
         Gfx_DrawPoly(vertices, 0, 0, -1, 0, 6, 0.0f, 0.0f);
     }
 }
-
 }

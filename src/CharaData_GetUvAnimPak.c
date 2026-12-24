@@ -1,6 +1,8 @@
 #include "game/character_data.h"
 
-int UvAnimPak_AddRef(int, int); int UvAnimPak_Load(int, void *);
+int UvAnimPak_AddRef(int, int);
+int UvAnimPak_Load(int, void *);
+
 int CharaData_GetUvAnimPak(struct CharacterData *data, int *out, int name, unsigned char flag)
 {
     int r = 1;

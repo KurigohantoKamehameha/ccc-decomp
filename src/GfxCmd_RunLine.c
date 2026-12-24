@@ -1,6 +1,18 @@
 #include "game/gfx_vertex.h"
-struct O { char p[8]; float x0, y0, x1, y1; int blend; unsigned int color0; unsigned int color1; };
-struct ColorVertex *sceGuGetMemory(int); void sceGuDisable(int); void Gfx_BindTexture(int, int, int); void sceGuDrawArray(int, int, int, void *, void *); void sceGuEnable(int);
+
+struct O {
+    char p[8];
+    float x0, y0, x1, y1;
+    int blend;
+    unsigned int color0;
+    unsigned int color1;
+};
+struct ColorVertex *sceGuGetMemory(int);
+void sceGuDisable(int);
+void Gfx_BindTexture(int, int, int);
+void sceGuDrawArray(int, int, int, void *, void *);
+void sceGuEnable(int);
+
 int GfxCmd_RunLine(struct O *o)
 {
     struct ColorVertex *v = sceGuGetMemory(0x20);

@@ -5,6 +5,7 @@
 extern "C" TexColorVertex *sceGuGetMemory(int);
 extern "C" void *memcpy(void *, const void *, unsigned int);
 extern "C" void Gfx_FlipQuad(TexColorVertex *v, int b);
+
 extern "C" int Gfx_DrawTriangle(TexColorVertex *src, int a, int b, int c, int layer, int pri, float dx, float dy)
 {
     GfxPolyCmd *cmd = (GfxPolyCmd *)GfxCmd_New(0x20);

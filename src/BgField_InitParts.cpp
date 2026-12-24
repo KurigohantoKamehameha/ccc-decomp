@@ -3,7 +3,13 @@
 
 extern "C" {
 
-struct Slot { int state; char a; char b; char pad0[0x12]; int id; };
+struct Slot {
+    int state;
+    char a;
+    char b;
+    char pad0[0x12];
+    int id;
+};
 
 int DesignData_GetPartCount(void *);
 int DesignData_GetPart(void *, int);
@@ -21,5 +27,4 @@ void BgField_InitParts(BgField *o)
         }
     }
 }
-
 }

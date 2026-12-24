@@ -2,10 +2,12 @@
 
 extern "C" FieldScene *Field_Get(void);
 
-extern "C" void FieldTrap_ClearZoneOn(void) {
+extern "C" void FieldTrap_ClearZoneOn(void)
+{
     FieldScene *scene = Field_Get();
     if (scene) {
         BattleParam *param = &scene->battle;
-        if (param) param->flags &= ~0x100000;
+        if (param)
+            param->flags &= ~0x100000;
     }
 }

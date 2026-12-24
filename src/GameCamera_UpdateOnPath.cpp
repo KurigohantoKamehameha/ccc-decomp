@@ -8,18 +8,62 @@ void Vfpu_Vec3Scale(Vec3A *, const Vec3WA *, float);
 void Vfpu_Vec3Normalize(Vec3A *, const Vec3WA *);
 float Vfpu_Sqrtf(float);
 }
-inline void Copy(Vec3WA &o, const Vec3A &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3A r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
-inline void Add(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3A r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); }
-inline void Mul(Vec3WA &o, const Vec3WA &a, float k) { const Vec3WA *q = &a; Vec3A r; Vfpu_Vec3Scale(&r, q, k); Copy(o, r); }
-inline void Nrm(Vec3WA &o, const Vec3WA &a) { Vec3A r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
-inline float Len(const Vec3WA &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
+
+inline void Copy(Vec3WA &o, const Vec3A &r)
+{
+    o.x = r.x;
+    o.y = r.y;
+    o.z = r.z;
+}
+
+inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
+{
+    Vec3A r;
+    Vfpu_Vec3Sub(&r, &a, &b);
+    Copy(o, r);
+}
+
+inline void Add(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
+{
+    Vec3A r;
+    Vfpu_Vec3Add(&r, &a, &b);
+    Copy(o, r);
+}
+
+inline void Mul(Vec3WA &o, const Vec3WA &a, float k)
+{
+    const Vec3WA *q = &a;
+    Vec3A r;
+    Vfpu_Vec3Scale(&r, q, k);
+    Copy(o, r);
+}
+
+inline void Nrm(Vec3WA &o, const Vec3WA &a)
+{
+    Vec3A r;
+    Vfpu_Vec3Normalize(&r, &a);
+    Copy(o, r);
+}
+
+inline float Len(const Vec3WA &v)
+{
+    return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
+}
 
 extern "C" {
 const Vec3 *Field_GetPoint(int, int *);
-int Segment_ClosestPoint(Vec3WA *, Vec3WA *, Vec3WA *, Vec3WA *); void GameCamera_ClampYaw(GameCamera *, Vec3WA *);
+int Segment_ClosestPoint(Vec3WA *, Vec3WA *, Vec3WA *, Vec3WA *);
+void GameCamera_ClampYaw(GameCamera *, Vec3WA *);
 }
-inline void operator+=(Vec3WA &a, const Vec3WA &b) { Vec3WA n; Vec3WA *p = &n; Add(n, a, b); a = n; }
+
+inline void operator+=(Vec3WA &a, const Vec3WA &b)
+{
+    Vec3WA n;
+    Vec3WA *p = &n;
+    Add(n, a, b);
+    a = n;
+}
+
 extern "C" void GameCamera_UpdateOnPath(GameCamera *camera)
 {
     Vec3WA p, d, seg[2], c, eye, at, pos;

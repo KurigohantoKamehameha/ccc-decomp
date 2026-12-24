@@ -1,6 +1,7 @@
 #include "game/battle_unit.h"
 
 extern "C" int Chara_GetKind(int);
+
 extern "C" int BattleUnit_GetCharaKind(BattleUnit *unit)
 {
     if (!(((int)unit->actor) != 0)) {

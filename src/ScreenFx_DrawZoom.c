@@ -4,6 +4,7 @@ void sceGuSetStatus(int state, int on);
 void sceGuBlendFunc(int op, int src, int dst, int srcfix, int dstfix);
 void sceGuColor(int color);
 void ScreenFx_DrawRect(int dst, int dstw, int src, int srcw, Rect *to, Rect *from);
+
 void ScreenFx_DrawZoom(ScreenBuffers *b, int alpha, float scale)
 {
     Rect from;

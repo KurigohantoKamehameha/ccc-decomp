@@ -30,7 +30,12 @@ extern void BattleUnit_RunTextEvents(BattleUnit *);
 extern void BattleUnit_RunPropShowEvents(BattleUnit *);
 extern void BattleUnit_RunEffectEvents(BattleUnit *);
 
-typedef struct { BattleUnit *unit; BattleUnit **slots; int index; } UnitStep;
+typedef struct {
+    BattleUnit *unit;
+    BattleUnit **slots;
+    int index;
+} UnitStep;
+
 void Battle_RunUnitEvents(Battle *battle)
 {
     int index = 0;
@@ -79,5 +84,4 @@ void Battle_RunUnitEvents(Battle *battle)
         inRange = index < 4;
     } while (inRange);
 }
-
 }

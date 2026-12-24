@@ -1,5 +1,6 @@
 #include "game/script_state.h"
 extern "C" void *memset(void *, int, unsigned int);
+
 extern "C" void Script_PrepareSubAt(Script *o, int i, int d)
 {
     Script *p = &o->subs[i];

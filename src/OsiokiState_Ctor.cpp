@@ -3,7 +3,8 @@
 
 extern "C" MethodPtr D_089B8B88;
 
-extern "C" StateOf<OsiokiParams> *OsiokiState_Ctor(StateOf<OsiokiParams> *s) {
+extern "C" StateOf<OsiokiParams> *OsiokiState_Ctor(StateOf<OsiokiParams> *s)
+{
     s->state.current = D_089B8B88;
     s->state.previous = D_089B8B88;
     s->state.phase = 0;

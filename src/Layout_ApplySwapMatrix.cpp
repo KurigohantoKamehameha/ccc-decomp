@@ -1,6 +1,12 @@
 #include "game/layout_funcs.h"
 
-inline void Swap(float *a, float *b) { float t = *a; *a = *b; *b = t; }
+inline void Swap(float *a, float *b)
+{
+    float t = *a;
+    *a = *b;
+    *b = t;
+}
+
 void Layout_ApplySwapMatrix(Layout *layout, LayoutBind *bind)
 {
     int i = bind->first;

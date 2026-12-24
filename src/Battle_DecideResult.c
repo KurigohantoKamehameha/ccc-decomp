@@ -1,6 +1,7 @@
 #include "game/battle.h"
 
 extern int BattleUnit_IsDead(void *);
+
 void Battle_DecideResult(Battle *battle)
 {
     unsigned int flags = battle->resultFlags;

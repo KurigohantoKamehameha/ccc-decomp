@@ -3,6 +3,7 @@
 #include "game/game_flags.h"
 
 extern "C" struct DeadEnd *g_DeadEnd;
+
 extern "C" void DeadEnd_Close(void)
 {
     if (g_DeadEnd) {

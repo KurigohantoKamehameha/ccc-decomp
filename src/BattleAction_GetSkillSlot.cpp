@@ -1,4 +1,5 @@
 extern "C" int BattleAction_IsSkill();
+
 extern "C" int BattleAction_GetSkillSlot(int p0)
 {
     int ret = -1;

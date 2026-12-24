@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 extern "C" int g_BattleBgmTable;
+
 extern "C" void BattleBgm_FreeTable(void)
 {
     if (g_BattleBgmTable == 0) {

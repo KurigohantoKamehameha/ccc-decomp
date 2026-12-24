@@ -1,6 +1,15 @@
-struct N { int id; const char *name; int x; };
-extern "C" N g_BustNames[1]; extern "C" void memset(void *, int, int); extern "C" void Path_StripExt(const char *, char *);
-extern "C" void Path_GetFileName(char *, char *); extern "C" int strcmp(const char *, const char *);
+struct N {
+    int id;
+    const char *name;
+    int x;
+};
+
+extern "C" N g_BustNames[1];
+extern "C" void memset(void *, int, int);
+extern "C" void Path_StripExt(const char *, char *);
+extern "C" void Path_GetFileName(char *, char *);
+extern "C" int strcmp(const char *, const char *);
+
 extern "C" int BustTex_FindIdByPath(const char *s)
 {
     char b[0x100];

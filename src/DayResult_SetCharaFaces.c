@@ -4,6 +4,7 @@ extern const char *D_08A294BC[];
 void DayResult_GetCharaFaces(DayResult *, int *, int *);
 int Mob_FindPart(int, const char *);
 void Mob_SetPartImage(int, int, int, int);
+
 void DayResult_SetCharaFaces(DayResult *o)
 {
     int a = -1;
@@ -12,10 +13,12 @@ void DayResult_SetCharaFaces(DayResult *o)
     DayResult_GetCharaFaces(o, &a, &b);
     if (a != -1) {
         p = Mob_FindPart(((Mob *)o->mob)->layout, D_08A294BC[1]);
-        if (p != -1) Mob_SetPartImage(((Mob *)o->mob)->layout, p, 0, a);
+        if (p != -1)
+            Mob_SetPartImage(((Mob *)o->mob)->layout, p, 0, a);
     }
     if (b != -1) {
         p = Mob_FindPart(((Mob *)o->mob)->layout, D_08A294BC[0]);
-        if (p != -1) Mob_SetPartImage(((Mob *)o->mob)->layout, p, 0, b);
+        if (p != -1)
+            Mob_SetPartImage(((Mob *)o->mob)->layout, p, 0, b);
     }
 }

@@ -3,6 +3,7 @@
 extern "C" struct StaffRoll *g_StaffRoll;
 extern "C" void *Mem_New(unsigned);
 extern "C" void StaffRoll_Ctor(struct StaffRoll *);
+
 extern "C" bool StaffRoll_Open(void)
 {
     if (!g_StaffRoll) {

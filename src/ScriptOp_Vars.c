@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 #include "game/script.h"
 int Script_VarIndex(Script *s, int a);
+
 int *ScriptOp_Vars(Script *s)
 {
     int v = Script_Arg(s, s->pc[1]);

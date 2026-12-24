@@ -1,4 +1,12 @@
-struct Entry { char pad00[0x7C]; int kind; char pad80[8]; int id, sub; char pad90[0x1E]; unsigned char busy; };
+struct Entry {
+    char pad00[0x7C];
+    int kind;
+    char pad80[8];
+    int id, sub;
+    char pad90[0x1E];
+    unsigned char busy;
+};
+
 extern "C" {
 void *memset(void *, int, unsigned);
 int sprintf(char *, const char *, ...);
@@ -6,8 +14,12 @@ unsigned strlen(const char *);
 void Pak_ReleaseByName(char *);
 void Pak_Release(char *);
 extern char g_CharaNames[1][5];
-extern const char s_pack_chara_pack_s_1d_pak[1], s_pack_chara_pack_s_1d_1d_pak[1], s_pack_chara_pack_s_d_pak[1], s_pack_chara_pack_s_pak[1], s_pack_chara_pack_s_d_pak_2[1];
-extern const char s_pack_chara_pack_ner_2_pak[1], s_pack_chara_pack_emi_2_pak[1], s_pack_chara_pack_emi_3_pak[1], s_pack_chara_pack_tam_2_pak[1], s_pack_chara_pack_tam_3_pak[1], s_pack_chara_pack_rin_2_pak[1], s_pack_chara_pack_gil_2_pak[1], s_pack_chara_pack_gaw_2_pak[1], s_pack_chara_pack_rob_2_pak[1];
+extern const char s_pack_chara_pack_s_1d_pak[1], s_pack_chara_pack_s_1d_1d_pak[1], s_pack_chara_pack_s_d_pak[1],
+    s_pack_chara_pack_s_pak[1], s_pack_chara_pack_s_d_pak_2[1];
+extern const char s_pack_chara_pack_ner_2_pak[1], s_pack_chara_pack_emi_2_pak[1], s_pack_chara_pack_emi_3_pak[1],
+    s_pack_chara_pack_tam_2_pak[1], s_pack_chara_pack_tam_3_pak[1], s_pack_chara_pack_rin_2_pak[1],
+    s_pack_chara_pack_gil_2_pak[1], s_pack_chara_pack_gaw_2_pak[1], s_pack_chara_pack_rob_2_pak[1];
+
 void CharaPack_Release2(Entry *e)
 {
     char name[0x100];

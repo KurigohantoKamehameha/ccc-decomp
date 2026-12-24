@@ -4,9 +4,24 @@
 #include "game/vec.h"
 #include "game/script.h"
 #include "game/render_task.h"
-typedef struct Layout { char p[0x88]; RenderTask *rows; } Layout;
-typedef struct { char p0[0x1C]; Layout *layout; int type; int param; char tail[0x1B8]; } Row;
-typedef struct { char p[0x10]; char *names; } Names;
+
+typedef struct Layout {
+    char p[0x88];
+    RenderTask *rows;
+} Layout;
+
+typedef struct {
+    char p0[0x1C];
+    Layout *layout;
+    int type;
+    int param;
+    char tail[0x1B8];
+} Row;
+
+typedef struct {
+    char p[0x10];
+    char *names;
+} Names;
 
 extern ScriptContext g_ScriptContext;
 unsigned int strlen(const char *s);
@@ -18,6 +33,7 @@ void Mob_MoveRootParts(Layout *l, Vec3A *v);
 void Mob_SetPartImage(Layout *l, int a, int b, int c);
 void Mob_SetPartFlags(Layout *l, int a);
 void Mob_ClearPartFlags(Layout *l, int a);
+
 int *ScriptOp_ExtData(Script *s)
 {
     int *pc;
@@ -45,7 +61,8 @@ int *ScriptOp_ExtData(Script *s)
         ((Row *)s->owner->tasks)[i].type = 10;
         ((Row *)s->owner->tasks)[i].layout = LayoutRes_Get(a, b);
         ((Row *)s->owner->tasks)[i].param = 0;
-        if (a == 0x34 || a == 0x35) ((Row *)s->owner->tasks)[i].type = 0x1D;
+        if (a == 0x34 || a == 0x35)
+            ((Row *)s->owner->tasks)[i].type = 0x1D;
         s->pc += 4;
         break;
     }
@@ -53,7 +70,8 @@ int *ScriptOp_ExtData(Script *s)
         int i = Script_Arg(s, s->pc[1]);
         int a = Script_Arg(s, s->pc[2]);
         Layout *l = ((Row *)s->owner->tasks)[i].layout;
-        if (l) LayoutRes_ReturnCopy(a, l);
+        if (l)
+            LayoutRes_ReturnCopy(a, l);
         s->pc += 3;
         break;
     }

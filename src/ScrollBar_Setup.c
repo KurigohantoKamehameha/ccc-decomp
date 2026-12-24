@@ -1,4 +1,7 @@
-int ScrollBar_GetLayer(void *); int ScrollBar_GetPriority(void *); void ScrollBar_SetupEx(void *, float, float, int, float, int, int, int);
+int ScrollBar_GetLayer(void *);
+int ScrollBar_GetPriority(void *);
+void ScrollBar_SetupEx(void *, float, float, int, float, int, int, int);
+
 void ScrollBar_Setup(void *bar, int b, int c, float x, float y, float z)
 {
     int r1 = ScrollBar_GetLayer(bar);

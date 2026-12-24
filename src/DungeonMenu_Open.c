@@ -7,6 +7,7 @@ extern void Mob_MoveRootParts(void *, float *);
 extern void Mob_SetPriority(void *, int);
 extern void DungeonMenu_Ctor(DungeonMenu *);
 extern void DungeonMenu_SetupMob(DungeonMenu *);
+
 void DungeonMenu_Open(void)
 {
     float pos[4];

@@ -1,10 +1,15 @@
 #include "game/event_res.h"
 
-
 extern char D_089BD700[1];
-unsigned int strlen(const char *); void *memset(void *, int, unsigned int); int sprintf(char *, const char *, ...);
-void Pak_ReleaseByName(char *); void Pak_Release(char *); void EventRes_ClearName(EventRes *, char *);
-void EventRes_ReleaseAllPaks(EventRes *o) {
+unsigned int strlen(const char *);
+void *memset(void *, int, unsigned int);
+int sprintf(char *, const char *, ...);
+void Pak_ReleaseByName(char *);
+void Pak_Release(char *);
+void EventRes_ClearName(EventRes *, char *);
+
+void EventRes_ReleaseAllPaks(EventRes *o)
+{
     char p1[256], p2[256];
     int i;
     for (i = 0; i < 15; i++) {

@@ -1,12 +1,14 @@
 #include "game/block_heap.h"
 
-
-
 void *memset(void *, int, int);
-int BlockHeap_Init(struct BlockHeap *a, struct BlockHeapBlock *b, int size, int p3) {
-    struct BlockHeap *pa = a; struct BlockHeapBlock *pb = b;
+
+int BlockHeap_Init(struct BlockHeap *a, struct BlockHeapBlock *b, int size, int p3)
+{
+    struct BlockHeap *pa = a;
+    struct BlockHeapBlock *pb = b;
     memset(pb, 0xCD, size);
-    if (!pb) return 0;
+    if (!pb)
+        return 0;
     a->size = size;
     a->freeSize = size;
     a->isExternal = p3;

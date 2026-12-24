@@ -1,1 +1,3 @@
-extern "C" void Shadow_RenderModelStub(void){ }
+extern "C" void Shadow_RenderModelStub(void)
+{
+}

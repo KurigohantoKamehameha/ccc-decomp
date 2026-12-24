@@ -1,1 +1,3 @@
-extern "C" void GameOverState_Update(void){ }
+extern "C" void GameOverState_Update(void)
+{
+}

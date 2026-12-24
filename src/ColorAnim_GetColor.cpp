@@ -1,15 +1,13 @@
 #include "game/vec.h"
 #include "game/color.h"
+
 struct Vec4View : Vec4 {
     float &operator[](int i) { return (&x)[i]; }
 };
 
-
-
-
-
 struct Material;
 extern Rgba D_08AEFEE0;
+
 extern "C" Rgba ColorAnim_GetColor(Material *m, Vec4View *t)
 {
     Vec4View c;

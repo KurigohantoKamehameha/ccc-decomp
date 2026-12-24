@@ -2,10 +2,6 @@
 
 extern "C" {
 
-
-
-
-
 extern void *__vec_new(void *, int, int, void *);
 extern void EventPakRequest_Ctor(void);
 extern void EventPakName_Ctor(void);
@@ -21,7 +17,9 @@ extern void EventActor_Ctor(void);
 extern void EventMotionStart_Ctor(void);
 extern void EventRes_ClearName(EventRes *, EventFile *);
 extern void *memset(void *, int, unsigned int);
-EventRes *EventRes_Ctor(EventRes *s) {
+
+EventRes *EventRes_Ctor(EventRes *s)
+{
     __vec_new(s->files, 0xF, 0x88, (void *)EventPakRequest_Ctor);
     __vec_new(s->files2, 0xF, 0x88, (void *)EventPakRequest_Ctor);
     __vec_new(s->files3, 0xF, 0x88, (void *)EventPakRequest_Ctor);
@@ -61,5 +59,4 @@ EventRes *EventRes_Ctor(EventRes *s) {
     }
     return s;
 }
-
 }

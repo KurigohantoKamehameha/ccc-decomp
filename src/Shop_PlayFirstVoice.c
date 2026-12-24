@@ -44,7 +44,8 @@ void Shop_PlayFirstVoice(Shop *menu)
         }
         break;
     case 7:
-        if (!Flag_Get(0x58B)) return;
+        if (!Flag_Get(0x58B))
+            return;
         if (!Flag_Get(111)) {
             Flag_Set(111, 1);
             voice = g_Save.servantId == 20 ? 0x2A57 : 0x2A50;

@@ -2,12 +2,31 @@
 #include "game/layout.h"
 #include "game/svt_select.h"
 extern "C" {
-struct Info { int a; unsigned char b; };
+struct Info {
+    int a;
+    unsigned char b;
+};
 
 extern const char SvtSelect_UpdateClose_method[1];
-void Layout_PlayMotion(Layout *, int, int, int); void SvtSelect_SetPhase(void *, int); void SvtSelect_SetState(void *, const char *, int); void SvtSelect_SetParam(void *, Info *);
-int MenuInput_IsCirclePressed(int); int MenuInput_SelectUpDownWrap(int *, int, int); void Var_Set(int, int); void PopupDialog_SetMode(void *, int); void PopupDialog_SetNoPause(void *, int); void PopupDialog_SetLayer(void *, int); void PopupDialog_SetText(void *, void *, int); void *Chunk_Find(void *, int);
-inline void Serv(int v) { g_Save.servantId = v; g_Save.chosenServantId = v; }
+void Layout_PlayMotion(Layout *, int, int, int);
+void SvtSelect_SetPhase(void *, int);
+void SvtSelect_SetState(void *, const char *, int);
+void SvtSelect_SetParam(void *, Info *);
+int MenuInput_IsCirclePressed(int);
+int MenuInput_SelectUpDownWrap(int *, int, int);
+void Var_Set(int, int);
+void PopupDialog_SetMode(void *, int);
+void PopupDialog_SetNoPause(void *, int);
+void PopupDialog_SetLayer(void *, int);
+void PopupDialog_SetText(void *, void *, int);
+void *Chunk_Find(void *, int);
+
+inline void Serv(int v)
+{
+    g_Save.servantId = v;
+    g_Save.chosenServantId = v;
+}
+
 void SvtSelect_UpdateMain(SvtSelect *s)
 {
     switch (s->state.phase) {

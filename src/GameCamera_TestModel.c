@@ -3,6 +3,7 @@
 extern void Model_GetBoundSphere(void *, Vec4 *, float *);
 extern void Model_GetBoneWorldMatrix(void *, void *, Mat4 *);
 extern void Camera_TestSphere(void *, Vec4 *, float);
+
 void GameCamera_TestModel(char *s, void *actor)
 {
     Vec4 pos;

@@ -1,7 +1,15 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
-extern "C" { int Save_GetDifficulty(void); int Chara_GetInfoRank(int, int, int, int, int); }
-inline int Clamp(const int &v, const int &lo, const int &hi) { return v < lo ? lo : hi < v ? hi : v; }
+extern "C" {
+int Save_GetDifficulty(void);
+int Chara_GetInfoRank(int, int, int, int, int);
+}
+
+inline int Clamp(const int &v, const int &lo, const int &hi)
+{
+    return v < lo ? lo : hi < v ? hi : v;
+}
+
 extern "C" int Battle_GetInfoRank(Battle *battle, int i, int maximum, int skipBonus)
 {
     BattleUnit *u = battle->units[i];

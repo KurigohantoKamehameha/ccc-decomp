@@ -21,7 +21,9 @@ void StatusMenu_Draw(int menu)
 
     Layout_Draw((Layout *)(menu + 0x50));
     temp_s1 = menu + 0xF8C;
-    if ((StatusMenu_IsState(temp_s1, &StatusMenu_UpdateOpen_method) != 0) || (StatusMenu_IsState(temp_s1, &StatusMenu_UpdateMain_method) != 0) || (StatusMenu_IsState(temp_s1, &StatusMenu_UpdateClose_method) != 0)) {
+    if ((StatusMenu_IsState(temp_s1, &StatusMenu_UpdateOpen_method) != 0) ||
+        (StatusMenu_IsState(temp_s1, &StatusMenu_UpdateMain_method) != 0) ||
+        (StatusMenu_IsState(temp_s1, &StatusMenu_UpdateClose_method) != 0)) {
         StatusMenu_DrawProfile(menu);
         StatusMenu_DrawServantProfile(menu);
         StatusMenu_DrawExtraProfile(menu);

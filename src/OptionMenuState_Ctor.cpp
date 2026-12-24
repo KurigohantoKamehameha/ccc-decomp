@@ -3,7 +3,8 @@
 
 extern "C" MethodPtr D_089B8860;
 
-extern "C" StateOf<OptionMenuParams> *OptionMenuState_Ctor(StateOf<OptionMenuParams> *s) {
+extern "C" StateOf<OptionMenuParams> *OptionMenuState_Ctor(StateOf<OptionMenuParams> *s)
+{
     s->state.current = D_089B8860;
     s->state.previous = D_089B8860;
     s->state.phase = 0;

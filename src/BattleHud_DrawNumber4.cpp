@@ -4,7 +4,10 @@
 extern "C" {
 void Digits_Split4(int, int *);
 
-union DigitColor { unsigned rgba; Color channels; };
+union DigitColor {
+    unsigned rgba;
+    Color channels;
+};
 
 void BattleHud_DrawNumber4(int value, int origin, int y, DigitColor input, int priority, int base, int spacing)
 {
@@ -29,7 +32,8 @@ void BattleHud_DrawNumber4(int value, int origin, int y, DigitColor input, int p
         int show = 0;
         int digit = digits[i];
         if (i == 0) {
-            if (digit > 0) show = 1;
+            if (digit > 0)
+                show = 1;
         } else if (i == 3) {
             show = 1;
         } else if (digit > 0 || visible[i - 1]) {

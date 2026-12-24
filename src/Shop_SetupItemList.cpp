@@ -4,7 +4,8 @@
 #include "game/shop.h"
 
 extern "C" {
-extern const char *g_LayoutHidden, *g_ShopItemListShopTtl01Part, *g_ShopItemListShopCgr03Part, *g_ShopShar32x3212Part, *g_ShopItemListSharCsr03Part, *g_ShopShopHelp00Part;
+extern const char *g_LayoutHidden, *g_ShopItemListShopTtl01Part, *g_ShopItemListShopCgr03Part, *g_ShopShar32x3212Part,
+    *g_ShopItemListSharCsr03Part, *g_ShopShopHelp00Part;
 void Layout_SetFlags(void *, const char *);
 void Layout_ClearFlags(void *, const char *);
 void Layout_PlayMotion(void *, int, bool, int);
@@ -16,7 +17,12 @@ int Item_CountOwned(void);
 void ScrollBar_SetupEx(void *, float, float, int, int, float, int, int);
 void Shop_SetParam(void *, ShopParams *);
 }
-inline void SetBar(Shop *s, int n) { ScrollBar_SetupEx(((char *)&s->scrollBar), 133.0f, n * 19.0f, 0xFF92C928, 0xFF293E00, n, 1, 14); }
+
+inline void SetBar(Shop *s, int n)
+{
+    ScrollBar_SetupEx(((char *)&s->scrollBar), 133.0f, n * 19.0f, 0xFF92C928, 0xFF293E00, n, 1, 14);
+}
+
 extern "C" void Shop_SetupItemList(Shop *s, int motion)
 {
     s->itemListReady = 0;

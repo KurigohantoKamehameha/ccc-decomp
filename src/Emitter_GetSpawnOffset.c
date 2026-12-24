@@ -1,7 +1,11 @@
 #include "game/vec.h"
 #include "game/emitter.h"
 #include "game/effect.h"
-typedef struct Joint { char pad[0x134]; Vec3 rot; } Joint;
+
+typedef struct Joint {
+    char pad[0x134];
+    Vec3 rot;
+} Joint;
 
 Effect *EffectContext_GetEffect(void);
 int ShapeKeys_GetShape(void *);
@@ -15,6 +19,7 @@ void Random_VecInSphere(Mat4A *, float *);
 void sceVfpuMatrix4Rot(Mat4A *, Mat4A *, Vec3 *);
 void Mat4_TransformDir(Mat4A *, Mat4A *, Mat4A *);
 void Bone_LoadRotation(Mat4A *, void *, int);
+
 void Emitter_GetSpawnOffset(Emitter *n, Mat4A *out, Joint *j, float *val, Mat4A *m)
 {
     Effect *c = EffectContext_GetEffect();

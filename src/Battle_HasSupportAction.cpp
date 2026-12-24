@@ -1,6 +1,7 @@
 extern "C" {
 
 #include "game/battle.h"
+
 int Battle_HasSupportAction(Battle *battle)
 {
     int i, r = 0;
@@ -8,7 +9,8 @@ int Battle_HasSupportAction(Battle *battle)
     for (i = 0; i < 2; i++) {
         switch (battle->side[i].supportKind) {
         case 0:
-            if (battle->side[i].supportAction == battle->actionIdx && battle->side[i].supportCategory != -1 && battle->side[i].supportItem != -1)
+            if (battle->side[i].supportAction == battle->actionIdx && battle->side[i].supportCategory != -1 &&
+                battle->side[i].supportItem != -1)
                 r = 1;
             break;
         case 1:
@@ -19,5 +21,4 @@ int Battle_HasSupportAction(Battle *battle)
     }
     return r;
 }
-
 }

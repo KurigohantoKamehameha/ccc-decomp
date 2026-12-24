@@ -11,9 +11,36 @@ void Chara_SetHp(int, int);
 void BattleUnit_PlayVoice(BattleUnit *, int, int);
 void BattleUnit_StartAction(BattleUnit *, int);
 }
-struct Hit { int f0, f4, f8, fC, f10, f14, f18; Pos3W v; unsigned char b30, b31; Hit() { f18 = -1; f14 = -1; f0 = -1; f4 = 0; v = Pos3W(0.0f, 0.0f, 0.0f); b30 = 1; b31 = 0; f8 = 100; fC = 0; f10 = 0x103401E; } };
+
+struct Hit {
+    int f0, f4, f8, fC, f10, f14, f18;
+    Pos3W v;
+    unsigned char b30, b31;
+
+    Hit()
+    {
+        f18 = -1;
+        f14 = -1;
+        f0 = -1;
+        f4 = 0;
+        v = Pos3W(0.0f, 0.0f, 0.0f);
+        b30 = 1;
+        b31 = 0;
+        f8 = 100;
+        fC = 0;
+        f10 = 0x103401E;
+    }
+};
+
 extern "C" void BattleUnit_StartHitEffect(BattleUnit *, Hit);
-inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
+
+inline BattleUnit *At(BattleUnit **u, int i)
+{
+    if (i < 0 || i >= 4)
+        return 0;
+    return u[i];
+}
+
 extern "C" void Battle_StartRevive(Battle *battle)
 {
     BattleUnit **units = battle->units;

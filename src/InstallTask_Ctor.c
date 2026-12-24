@@ -13,20 +13,22 @@ void Install_SetTitle(int param_1, char *param_2);
 void Install_SetSaveTitle(int param_1, char *param_2);
 void Install_SetDetail(int param_1, char *param_2);
 void Install_SetParentalLevel(int param_1, volatile unsigned int param_2);
-int InstallTask_Ctor(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6, undefined4 param_7, undefined4 param_8, undefined2 uStackX_0)
+
+int InstallTask_Ctor(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5,
+    undefined4 param_6, undefined4 param_7, undefined4 param_8, undefined2 uStackX_0)
 {
-  int iVar1;
-  Task_Ctor(param_1, 0);
-  *((undefined **) (param_1 + 0x44)) = &InstallTask_vtable;
-  iVar1 = param_1 + 0x48;
-  Install_Init(iVar1, param_2, param_3);
-  Task_AddChild(g_RootTask, param_1);
-  Task_SetPriority(param_1, 7);
-  Install_SetTitleId(iVar1, param_4);
-  Install_SetDirName(iVar1, param_5);
-  Install_SetTitle(iVar1, param_6);
-  Install_SetSaveTitle(iVar1, param_7);
-  Install_SetDetail(iVar1, param_8);
-  Install_SetParentalLevel(iVar1, uStackX_0);
-  return param_1;
+    int iVar1;
+    Task_Ctor(param_1, 0);
+    *((undefined **)(param_1 + 0x44)) = &InstallTask_vtable;
+    iVar1 = param_1 + 0x48;
+    Install_Init(iVar1, param_2, param_3);
+    Task_AddChild(g_RootTask, param_1);
+    Task_SetPriority(param_1, 7);
+    Install_SetTitleId(iVar1, param_4);
+    Install_SetDirName(iVar1, param_5);
+    Install_SetTitle(iVar1, param_6);
+    Install_SetSaveTitle(iVar1, param_7);
+    Install_SetDetail(iVar1, param_8);
+    Install_SetParentalLevel(iVar1, uStackX_0);
+    return param_1;
 }

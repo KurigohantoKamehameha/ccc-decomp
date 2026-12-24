@@ -5,9 +5,9 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void * Layout_Init(void *);
+void *Layout_Init(void *);
 void Task_SetPriority(void *, int);
-void * EventUIState_Ctor(void *);
+void *EventUIState_Ctor(void *);
 extern int g_RootTask;
 extern int EventUI_vtable;
 

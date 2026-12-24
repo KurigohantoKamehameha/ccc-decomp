@@ -1,16 +1,30 @@
-typedef struct F { unsigned short lo : 7, f7 : 1, f8 : 1, f9 : 1, f10 : 1, f11 : 1, hi : 4; } F;
+typedef struct F {
+    unsigned short lo : 7, f7 : 1, f8 : 1, f9 : 1, f10 : 1, f11 : 1, hi : 4;
+} F;
+
 typedef struct O {
-    int a; int b; int c; float t;
+    int a;
+    int b;
+    int c;
+    float t;
     char pad[0x90 - 0x10];
-    union { short all; F f; } u;
+
+    union {
+        short all;
+        F f;
+    } u;
+
     char pad2[0xD4 - 0x92];
     int d4;
 } O;
+
 unsigned char func_089560A4(int);
 void Effect_CreateTracks(O *);
+
 int Effect_Setup(O *o, int a, int b, int c, int d)
 {
-    if (a == 0 || b == 0) return 0;
+    if (a == 0 || b == 0)
+        return 0;
     o->a = a;
     o->t = 0.0f;
     o->b = b;

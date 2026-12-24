@@ -1,9 +1,16 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/script.h"
-typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
-typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
-typedef long long s64; typedef unsigned long long u64;
+typedef int s32;
+typedef unsigned int u32;
+typedef short s16;
+typedef unsigned short u16;
+typedef signed char s8;
+typedef unsigned char u8;
+typedef float f32;
+typedef double f64;
+typedef long long s64;
+typedef unsigned long long u64;
 
 typedef s32 M2C_UNK;
 
@@ -16,7 +23,8 @@ M2C_UNK FixedPool_Return(s32, void *);
 extern M2C_UNK g_ScriptContext;
 extern s32 g_FieldObjPool;
 
-void FieldObj_Delete(void *arg0) {
+void FieldObj_Delete(void *arg0)
+{
     M2C_FIELD(&g_ScriptContext, void **, 0x18) = arg0;
     Script_Run((Script *)arg0);
     if (!(M2C_FIELD(arg0, s32 *, 0xEC) & 2)) {

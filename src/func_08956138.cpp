@@ -1,1 +1,5 @@
-extern "C" int func_08956138(char *p){ p -= 20; return *(int *)p; }
+extern "C" int func_08956138(char *p)
+{
+    p -= 20;
+    return *(int *)p;
+}

@@ -4,14 +4,28 @@
 #include "game/particle_spawn.h"
 typedef struct M4 M4;
 
-
-
-void sceVfpuMemset(void *, int, int); Emitter *EmitterPool_GetParent(short); float EffectTime_GetStep(void); M4 *Emitter_BuildRotation(Emitter *, void *); Particle *ParticleList_First(void *); Particle *ParticleList_Next(void *);
+void sceVfpuMemset(void *, int, int);
+Emitter *EmitterPool_GetParent(short);
+float EffectTime_GetStep(void);
+M4 *Emitter_BuildRotation(Emitter *, void *);
+Particle *ParticleList_First(void *);
+Particle *ParticleList_Next(void *);
 void Emitter_GetSpawnBase(Emitter *, Vec3 *, Vec3 *, void *, void *);
-void Emitter_GetSpawnOffset(Emitter *, Vec3 *, Particle *, Vec3 *, M4 *); void Vfpu_Vec3Add(Vec3 *, Vec3 *, Vec3 *);
-void Emitter_GetSpawnDirection(Emitter *, Vec3 *, void *, Vec3 *, Vec3 *, Vec3 *, float, float); void ParticleList_Spawn(void *, ParticleSpawn *);
-static __inline float Get(Particle *q, unsigned char i) { return q->spawnTimes[i]; }
-static __inline void Set(Particle *q, unsigned char i, float v) { q->spawnTimes[i] = v; }
+void Emitter_GetSpawnOffset(Emitter *, Vec3 *, Particle *, Vec3 *, M4 *);
+void Vfpu_Vec3Add(Vec3 *, Vec3 *, Vec3 *);
+void Emitter_GetSpawnDirection(Emitter *, Vec3 *, void *, Vec3 *, Vec3 *, Vec3 *, float, float);
+void ParticleList_Spawn(void *, ParticleSpawn *);
+
+static __inline float Get(Particle *q, unsigned char i)
+{
+    return q->spawnTimes[i];
+}
+
+static __inline void Set(Particle *q, unsigned char i, float v)
+{
+    q->spawnTimes[i] = v;
+}
+
 void Emitter_SpawnFromParent(Emitter *o)
 {
     Emitter *sa;
@@ -42,7 +56,8 @@ void Emitter_SpawnFromParent(Emitter *o)
         va = sa->time - step;
         c2 = va - last;
         if (c2 < o->startTime || (!(c2 < o->endTime) && !((unsigned)o->flags & 2))) {
-            if (c2 < o->startTime || (o->flags2 & 0x20)) continue;
+            if (c2 < o->startTime || (o->flags2 & 0x20))
+                continue;
         }
         if (o->rate.interval > 0.0f) {
             Vec3 pos;
@@ -52,19 +67,23 @@ void Emitter_SpawnFromParent(Emitter *o)
             float prev = Get(q, o->index);
             s = c2 - o->startTime;
             d2 = prev;
-            if (s < step) ta = 1;
+            if (s < step)
+                ta = 1;
             ja = va - d2;
-            if (!ta && ja < o->rate.interval) continue;
+            if (!ta && ja < o->rate.interval)
+                continue;
             arg.parent = q->node;
             Emitter_GetSpawnBase(o, &pos, &arg.origin, q, &o->position.position);
             for (ax = 0.0f; ax < step; ax += gap) {
                 if (!(o->flags & 2) && !(o->time + ax < o->endTime) && ax != 0.0f) {
-                    if (o->flags2 & 0x20) break;
+                    if (o->flags2 & 0x20)
+                        break;
                 }
                 for (zn = 0; zn < o->rate.count; zn = zn + 1) {
                     Emitter_GetSpawnOffset(o, &rel, q, &o->shape.size, en);
                     Vfpu_Vec3Add(&arg.position, &pos, &rel);
-                    Emitter_GetSpawnDirection(o, &arg.velocity, q, &o->direction.direction, &arg.position, &arg.position, o->direction.spreadAngle, o->direction.spreadRandom);
+                    Emitter_GetSpawnDirection(o, &arg.velocity, q, &o->direction.direction, &arg.position,
+                        &arg.position, o->direction.spreadAngle, o->direction.spreadRandom);
                     if (o->flags & 0x10) {
                         arg.origin.z = 0.0f;
                         arg.position.z = 0.0f;
@@ -74,8 +93,7 @@ void Emitter_SpawnFromParent(Emitter *o)
                 }
             }
             Set(q, o->index, va);
-        }
-        else if (0x40 & q->state) {
+        } else if (0x40 & q->state) {
             arg.parent = q->node;
             Vec3 pos;
             Emitter_GetSpawnBase(o, &pos, &arg.origin, q, &o->position.position);
@@ -83,7 +101,8 @@ void Emitter_SpawnFromParent(Emitter *o)
             for (zn = 0; o->rate.count > zn; ++zn) {
                 Emitter_GetSpawnOffset(o, &rel, q, &o->shape.size, en);
                 Vfpu_Vec3Add(&arg.position, &pos, &rel);
-                Emitter_GetSpawnDirection(o, &arg.velocity, q, &o->direction.direction, &arg.position, &arg.position, o->direction.spreadAngle, o->direction.spreadRandom);
+                Emitter_GetSpawnDirection(o, &arg.velocity, q, &o->direction.direction, &arg.position, &arg.position,
+                    o->direction.spreadAngle, o->direction.spreadRandom);
                 if (o->flags & 0x10) {
                     arg.origin.z = 0.0f;
                     arg.position.z = 0.0f;

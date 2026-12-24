@@ -1,6 +1,7 @@
 extern "C" int g_TitleAdvice;
 extern "C" int Mem_New(int);
 extern "C" int TitleAdvice_Ctor(int);
+
 extern "C" void TitleAdvice_Open(void)
 {
     if (g_TitleAdvice != 0) {

@@ -4,13 +4,42 @@
 extern "C" {
 typedef bool T;
 
-struct Files { char p[0x10]; void *lines; int linesSize; void *text[5]; int size[5]; };
+struct Files {
+    char p[0x10];
+    void *lines;
+    int linesSize;
+    void *text[5];
+    int size[5];
+};
 
-extern Files g_SgFiles; extern int g_LayoutHidden;
-const char *SgChara_MakeDatPath(Sg *, int); const char *SgChara_MakeMobPath(Sg *, int); const char *SgChara_MakeTxbPath(Sg *, int); const char *SgChara_MakeBinPath(Sg *, int); const char *SgChara_MakeText1Path(Sg *, int); const char *SgChara_MakeText2Path(Sg *, int); const char *SgChara_MakeText3Path(Sg *, int); const char *SgChara_MakeText4Path(Sg *, int); const char *SgChara_MakeTextExPath(Sg *, int);
-void File_Free(void *); void *File_Load(const char *, int, int *, int, int, int); int LayoutRes_Load(const char *, int, int); int ResTable_Add(const char *, int); int TexBank_Load(const char *, int, int); int LayoutRes_CenterScripts(int); void Sg_SetParam(void *, SgParams *);
-void Layout_Setup(void *, int, int, int, T, T); void Layout_PlayMotion(void *, int, T, T); void Layout_SetAllPartOffsets(void *, Vec2A *); void Layout_SetFlags(void *, int); void Layout_ClearFlags(void *, int); void Layout_TryPlayMotion(void *, int, T, T); void SgLines_Clear(void *); void *memcpy(void *, const void *, unsigned int);
+extern Files g_SgFiles;
+extern int g_LayoutHidden;
+const char *SgChara_MakeDatPath(Sg *, int);
+const char *SgChara_MakeMobPath(Sg *, int);
+const char *SgChara_MakeTxbPath(Sg *, int);
+const char *SgChara_MakeBinPath(Sg *, int);
+const char *SgChara_MakeText1Path(Sg *, int);
+const char *SgChara_MakeText2Path(Sg *, int);
+const char *SgChara_MakeText3Path(Sg *, int);
+const char *SgChara_MakeText4Path(Sg *, int);
+const char *SgChara_MakeTextExPath(Sg *, int);
+void File_Free(void *);
+void *File_Load(const char *, int, int *, int, int, int);
+int LayoutRes_Load(const char *, int, int);
+int ResTable_Add(const char *, int);
+int TexBank_Load(const char *, int, int);
+int LayoutRes_CenterScripts(int);
+void Sg_SetParam(void *, SgParams *);
+void Layout_Setup(void *, int, int, int, T, T);
+void Layout_PlayMotion(void *, int, T, T);
+void Layout_SetAllPartOffsets(void *, Vec2A *);
+void Layout_SetFlags(void *, int);
+void Layout_ClearFlags(void *, int);
+void Layout_TryPlayMotion(void *, int, T, T);
+void SgLines_Clear(void *);
+void *memcpy(void *, const void *, unsigned int);
 }
+
 inline void Clear(Files *d)
 {
     for (int i = 4; i >= 0; i--) {
@@ -24,6 +53,7 @@ inline void Clear(Files *d)
         d->linesSize = 0;
     }
 }
+
 extern "C" bool Sg_LoadChara(Sg *sg, int id)
 {
     const char *dat = SgChara_MakeDatPath(sg, id);
@@ -50,7 +80,9 @@ extern "C" bool Sg_LoadChara(Sg *sg, int id)
         d->text[4] = 0;
         d->size[4] = 0;
     }
-    if (LayoutRes_Load(dat, 0x42C, 1) && ResTable_Add(mob, 0x42C) && TexBank_Load(txb, 0x265, 0) && d->lines && d->linesSize == 0x580 && d->text[0] && d->size[0] == 0x800 && d->text[1] && d->size[1] == 0x800 && d->text[2] && d->size[2] == 0x800 && d->text[3] && d->size[3] == 0x800 && LayoutRes_CenterScripts(0x42C)) {
+    if (LayoutRes_Load(dat, 0x42C, 1) && ResTable_Add(mob, 0x42C) && TexBank_Load(txb, 0x265, 0) && d->lines &&
+        d->linesSize == 0x580 && d->text[0] && d->size[0] == 0x800 && d->text[1] && d->size[1] == 0x800 && d->text[2] &&
+        d->size[2] == 0x800 && d->text[3] && d->size[3] == 0x800 && LayoutRes_CenterScripts(0x42C)) {
         Vec2A pos;
         SgParams m(sg->params);
         m.menuRow = 0;

@@ -2,7 +2,18 @@
 
 extern "C" int rand(void);
 extern "C" void Random_ShuffleInts(int *, int);
-struct Rng { unsigned long s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
+
+struct Rng {
+    unsigned long s;
+
+    Rng() : s(rand()) {}
+
+    unsigned short next()
+    {
+        s = s * 0x343FD + 0x269EC3;
+        return (s >> 16) & 0x7FFF;
+    }
+};
 
 extern "C" void Battle_PickShownCmds(Battle *battle, int side, int *out, int n)
 {

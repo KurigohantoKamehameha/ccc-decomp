@@ -1,10 +1,26 @@
 #include "game/save.h"
 #include "game/battle_unit.h"
 #include "game/battle.h"
-struct Ls { BattleUnit *u[4]; };
 
-extern "C" { int Level_GetNextExp(int); void Chara_SetLevel(int, int); void Save_RecalcParams(int); void Save_FillMasterMp(void); void Save_FillServantHpMp(void); }
-inline int Min(int a, int b) { if (a < b) return a; return b; }
+struct Ls {
+    BattleUnit *u[4];
+};
+
+extern "C" {
+int Level_GetNextExp(int);
+void Chara_SetLevel(int, int);
+void Save_RecalcParams(int);
+void Save_FillMasterMp(void);
+void Save_FillServantHpMp(void);
+}
+
+inline int Min(int a, int b)
+{
+    if (a < b)
+        return a;
+    return b;
+}
+
 extern "C" int Save_StepLevelUp(int *exp, int *level)
 {
     if (*level >= 99)

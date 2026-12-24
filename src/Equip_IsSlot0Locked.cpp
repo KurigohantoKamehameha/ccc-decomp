@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+
 extern "C" int Equip_IsSlot0Locked(void)
 {
     int result = Flag_Get(0x3B);

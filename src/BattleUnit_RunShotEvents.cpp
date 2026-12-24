@@ -1,6 +1,7 @@
 #include "game/unit_events.h"
 
 extern "C" void BattleUnit_StartShot(BattleUnit *, int, int, int, int);
+
 extern "C" int BattleUnit_RunShotEvents(BattleUnit *unit)
 {
     if (unit && unit->cameraEvents.size()) {
@@ -11,7 +12,8 @@ extern "C" int BattleUnit_RunShotEvents(BattleUnit *unit)
                 UnitCameraEvent e = *it;
                 BattleUnit_StartShot(unit, e.a, e.b, e.c, e.cond);
                 it = unit->cameraEvents.erase(it);
-            } else ++it;
+            } else
+                ++it;
         }
     }
     return 0;

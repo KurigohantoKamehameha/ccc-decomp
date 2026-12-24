@@ -1,7 +1,16 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/field_map.h"
-typedef struct E { int f0; char p4[0xC]; char m10[0x240 - 0x10]; char m240[0x264 - 0x240]; char m264[8]; char m26C[8]; char m274[0x6C0 - 0x274]; } E;
+
+typedef struct E {
+    int f0;
+    char p4[0xC];
+    char m10[0x240 - 0x10];
+    char m240[0x264 - 0x240];
+    char m264[8];
+    char m26C[8];
+    char m274[0x6C0 - 0x274];
+} E;
 
 extern void ColorAnim_Unload(void *);
 extern void Model_Unload(void *);
@@ -12,10 +21,12 @@ extern void MaterialAnim_Release(void *);
 extern void UvAnimData_Release(void *);
 extern void Script_Dtor(void *, int);
 extern int BgField_GetId(void);
+
 void FieldMap_Release(FieldMap *map)
 {
     int i;
-    if (map->extraFile) File_Free(map->extraFile);
+    if (map->extraFile)
+        File_Free(map->extraFile);
     if (BgField_GetId() == map->mapId) {
         for (i = 0; i < 5; i++) {
             E *e = &map->models[i];

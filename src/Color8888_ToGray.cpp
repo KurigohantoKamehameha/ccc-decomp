@@ -1,4 +1,5 @@
 #include "game/color.h"
+
 extern "C" Rgba Color8888_ToGray(Rgba c)
 {
     if (c.r == 0 && c.g == 0xFF && c.b == 0) {

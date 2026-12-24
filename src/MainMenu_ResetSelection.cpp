@@ -1,4 +1,10 @@
-struct S1 { char pad0[0x36C]; int selection; char pad370[0x8]; int f378; };
+struct S1 {
+    char pad0[0x36C];
+    int selection;
+    char pad370[0x8];
+    int f378;
+};
+
 extern "C" void MainMenu_ResetSelection(S1 *p0)
 {
     p0->selection = 0;

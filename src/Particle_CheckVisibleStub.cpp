@@ -1,1 +1,3 @@
-extern "C" void Particle_CheckVisibleStub(void){ }
+extern "C" void Particle_CheckVisibleStub(void)
+{
+}

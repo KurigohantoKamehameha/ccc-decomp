@@ -1,14 +1,28 @@
 #include "game/battle.h"
 #include "game/layout.h"
 #include "game/battle_hud.h"
-extern "C" { void Layout_PlayMotion(void *, int, int, int); void Layout_Update(void *); }
+extern "C" {
+void Layout_PlayMotion(void *, int, int, int);
+void Layout_Update(void *);
+}
 
 struct BattleSideView : BattleSide {
-    int Count() const { int n = 0; for (int i = 0; i < 6; i++) if (!used[i]) n++; return n; }
+    int Count() const
+    {
+        int n = 0;
+        for (int i = 0; i < 6; i++)
+            if (!used[i])
+                n++;
+        return n;
+    }
 };
 
-extern "C" { void Battle_PlayTurnVoice(Battle *); }
-extern "C" void BattleHud_OpenCmdPanel(BattleHud *hud, int kind, unsigned char restart, unsigned char skip, unsigned char on)
+extern "C" {
+void Battle_PlayTurnVoice(Battle *);
+}
+
+extern "C" void BattleHud_OpenCmdPanel(
+    BattleHud *hud, int kind, unsigned char restart, unsigned char skip, unsigned char on)
 {
     Battle *b = Battle_Get();
     if (b) {

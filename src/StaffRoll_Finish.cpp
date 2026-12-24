@@ -1,8 +1,12 @@
 #include "game/staff_roll.h"
 
-struct V { unsigned char v; bool f; };
+struct V {
+    unsigned char v;
+    bool f;
+};
 
 extern "C" void StaffRoll_SetParam(void *, struct V *);
+
 extern "C" void StaffRoll_Finish(struct StaffRoll *roll)
 {
     struct V t;

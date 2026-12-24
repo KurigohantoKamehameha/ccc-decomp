@@ -6,6 +6,7 @@
 
 extern "C" void MyRoom_SetParam(void *, struct MyRoomParam *);
 extern "C" void MyRoom_SetPhase(void *, int);
+
 extern "C" void MyRoom_OpenCostumePage(struct MyRoom *s)
 {
     struct MyRoomParam r;

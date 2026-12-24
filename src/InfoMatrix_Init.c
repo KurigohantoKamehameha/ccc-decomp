@@ -1,6 +1,11 @@
 #include "game/layout.h"
 #include "game/info_matrix.h"
-struct S1 { char pad0[0x190C]; int texts; };
+
+struct S1 {
+    char pad0[0x190C];
+    int texts;
+};
+
 int Layout_Init(Layout *);
 int Task_Ctor(void *, int);
 int Task_AddChild(int, void *, int);

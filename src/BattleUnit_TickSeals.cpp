@@ -8,7 +8,8 @@ extern "C" int EffectType_TicksInPhase(int, unsigned char);
 
 extern "C" void BattleUnit_TickSeals(BattleUnitView *unit, unsigned char phase)
 {
-    if (!unit->statusMask) return;
+    if (!unit->statusMask)
+        return;
     for (int i = 0; i < 4; ++i) {
         if (unit->active(i)) {
             int tick = EffectType_TicksInPhase(unit->statusTypes[i], phase);

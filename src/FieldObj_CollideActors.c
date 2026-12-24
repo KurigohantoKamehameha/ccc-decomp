@@ -3,40 +3,70 @@
 #include "game/field_obj.h"
 #include "game/actor.h"
 #include "game/game_flags.h"
-struct ANode { struct Actor *a; struct ANode *next; };
-struct L { struct ANode head; char p[0x1C10 - 8]; };
-struct M { char p[0x910]; struct L l[4]; };
+
+struct ANode {
+    struct Actor *a;
+    struct ANode *next;
+};
+
+struct L {
+    struct ANode head;
+    char p[0x1C10 - 8];
+};
+
+struct M {
+    char p[0x910];
+    struct L l[4];
+};
 
 extern struct M g_ActorMgr;
 extern char *g_FieldObjLists[1];
 int Event_IsActive(void);
 int FieldObj_IsActorInside(FieldObj *, struct Actor *);
 void FieldObj_HitActor(FieldObj *, struct Actor *);
-void FieldObj_CollideActors(void) {
+
+void FieldObj_CollideActors(void)
+{
     int i, j;
-    if (g_GameState.flags & GAME_BATTLE_PENDING) return;
+    if (g_GameState.flags & GAME_BATTLE_PENDING)
+        return;
     for (i = 0; i < 4; i++) {
         struct ANode *h = &g_ActorMgr.l[i].head;
         struct ANode *an;
         for (an = h->next; an != h; an = an->next) {
             struct Actor *a = an->a;
-            if (a->stateFlags & 0x4000) continue;
-            if (!(a->flags & 0x1000) && a->fadeStep == 5) continue;
+            if (a->stateFlags & 0x4000)
+                continue;
+            if (!(a->flags & 0x1000) && a->fadeStep == 5)
+                continue;
             for (j = 0; j < 4; j++) {
                 FieldObjNode *n;
-                if (i == j) continue;
-                for (n = ((FieldObjNode *)(g_FieldObjLists[j] + 0x230))->next; n != (FieldObjNode *)(g_FieldObjLists[j] + 0x230); n = n->next) {
+                if (i == j)
+                    continue;
+                for (n = ((FieldObjNode *)(g_FieldObjLists[j] + 0x230))->next;
+                    n != (FieldObjNode *)(g_FieldObjLists[j] + 0x230); n = n->next) {
                     FieldObj *o = n->obj;
-                    if (o->flags & 0x10200) continue;
+                    if (o->flags & 0x10200)
+                        continue;
                     if (o->flags & 0x80000000) {
-                        if (a->kind) continue;
-                    } else if (Event_IsActive()) continue;
-                    if ((o->flags & 0x400000) && !(a->flags & 0x4000)) continue;
-                    if (!(o->flags & 0x140)) continue;
-                    if (!FieldObj_IsActorInside(o, a)) continue;
-                    if (!a->group) o->flags |= 0x400; else o->flags |= 0x800;
-                    if (o->flags & 0x40) o->flags |= 0x80;
-                    if (o->flags & 0x100) FieldObj_HitActor(o, a);
+                        if (a->kind)
+                            continue;
+                    } else if (Event_IsActive())
+                        continue;
+                    if ((o->flags & 0x400000) && !(a->flags & 0x4000))
+                        continue;
+                    if (!(o->flags & 0x140))
+                        continue;
+                    if (!FieldObj_IsActorInside(o, a))
+                        continue;
+                    if (!a->group)
+                        o->flags |= 0x400;
+                    else
+                        o->flags |= 0x800;
+                    if (o->flags & 0x40)
+                        o->flags |= 0x80;
+                    if (o->flags & 0x100)
+                        FieldObj_HitActor(o, a);
                 }
             }
         }

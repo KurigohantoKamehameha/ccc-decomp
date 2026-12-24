@@ -13,6 +13,7 @@ int Number_CountDigits(int);
 void memmove(char *, const short *, unsigned int);
 const char *ChaData_Text3(int);
 const char *ChaData_Text4(int);
+
 void Equip_FormatEffectText(EquipParam *it, char **number, const char **a, const char **b)
 {
     if (it) {

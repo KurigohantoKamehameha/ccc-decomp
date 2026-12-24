@@ -6,7 +6,16 @@ extern "C" void Vfpu_QuatConjugate(Vec4 *, Vec4 *);
 extern "C" void Vfpu_QuatMul(Vec4 *, Vec4 *, Vec4 *);
 extern "C" void Vfpu_Vec3Normalize(Vec3Copy *, const Vec3W *);
 extern "C" float Vfpu_Sqrtf(float);
-inline void Normalize(Vec3W &o, const Vec3W &v) { Vec3Copy r; Vfpu_Vec3Normalize(&r, &v); o.x = r.x; o.y = r.y; o.z = r.z; }
+
+inline void Normalize(Vec3W &o, const Vec3W &v)
+{
+    Vec3Copy r;
+    Vfpu_Vec3Normalize(&r, &v);
+    o.x = r.x;
+    o.y = r.y;
+    o.z = r.z;
+}
+
 extern "C" void Vec3_RotateAxis(Vec3W *out, Vec3W *v, Vec3W *axis, float angle)
 {
     Vec4 a;

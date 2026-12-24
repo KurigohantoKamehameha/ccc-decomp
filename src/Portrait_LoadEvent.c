@@ -3,11 +3,13 @@ typedef struct {
     void *context;
     const char *format;
 } Entry;
+
 extern Entry *Portrait_FindEvent(int);
 extern const char s_fmt_s[1];
 extern void *memset(void *, int, unsigned int);
 extern int sprintf(char *, const char *, ...);
 extern void Portrait_LoadTexture(void *, char *, void *, void *);
+
 int Portrait_LoadEvent(int id, void *data, int n)
 {
     char path[128];

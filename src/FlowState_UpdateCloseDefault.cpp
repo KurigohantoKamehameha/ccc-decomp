@@ -1,1 +1,4 @@
-extern "C" int FlowState_UpdateCloseDefault(void){ return 1; }
+extern "C" int FlowState_UpdateCloseDefault(void)
+{
+    return 1;
+}

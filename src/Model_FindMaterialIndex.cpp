@@ -2,6 +2,7 @@
 #include "game/model_data.h"
 extern "C" {
 extern int strcmp(const char *, const char *);
+
 int Model_FindMaterialIndex(Model *o, const char *name)
 {
     int r = -1;
@@ -16,5 +17,4 @@ int Model_FindMaterialIndex(Model *o, const char *name)
     }
     return r;
 }
-
 }

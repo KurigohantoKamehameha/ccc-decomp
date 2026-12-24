@@ -31,7 +31,8 @@ extern "C" int ServantSkill_GetNth(int requested, unsigned char variant)
         }
         if (result == -1) {
             int skill = ServantSkill_Get(g_Save.servantId, set, 5, 0, variant);
-            if (skill != -1 && requested == count) result = skill;
+            if (skill != -1 && requested == count)
+                result = skill;
         }
     }
     return result;

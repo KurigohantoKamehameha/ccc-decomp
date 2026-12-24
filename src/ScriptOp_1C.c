@@ -1,9 +1,15 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/script.h"
-typedef struct Inv { int f0; int count; } Inv;
+
+typedef struct Inv {
+    int f0;
+    int count;
+} Inv;
+
 int Inventory_GetFreeSpace(int a, int b);
 int Inventory_Add(int a, int b, int c);
+
 int *ScriptOp_1C(Script *s)
 {
     int *a;

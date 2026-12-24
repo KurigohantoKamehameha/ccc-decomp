@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/script.h"
+
 int *ScriptOp_05(Script *s)
 {
     int op = (s->pc[0] >> 8) & 0xFF;

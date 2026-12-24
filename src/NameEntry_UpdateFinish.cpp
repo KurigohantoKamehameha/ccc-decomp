@@ -5,23 +5,57 @@ extern "C" {
 }
 extern "C" {
 extern int g_LayoutHidden;
-void Layout_PlayMotion(void *, int, unsigned char, unsigned char); int Layout_IsMotionStop(void *); void Layout_SetFlags(void *, int); void NameEntry_SetPhase(void *, int);
-int strlen(const char *); void Save_SetPlayer(int); int CharaParam_FindIndex(int); int MasterParam_Copy(void *, int);
+void Layout_PlayMotion(void *, int, unsigned char, unsigned char);
+int Layout_IsMotionStop(void *);
+void Layout_SetFlags(void *, int);
+void NameEntry_SetPhase(void *, int);
+int strlen(const char *);
+void Save_SetPlayer(int);
+int CharaParam_FindIndex(int);
+int MasterParam_Copy(void *, int);
 }
-struct Names { char a[12], b[12], c[12]; };
-struct H { void *p; H() {} H(Layout *q) : p(q) {} };
-struct S { char p[0x60]; Layout lay; char padC0[0x1E8]; char seq[0x10]; int state; NameRequest req; };
+
+struct Names {
+    char a[12], b[12], c[12];
+};
+
+struct H {
+    void *p;
+
+    H() {}
+
+    H(Layout *q) : p(q) {}
+};
+
+struct S {
+    char p[0x60];
+    Layout lay;
+    char padC0[0x1E8];
+    char seq[0x10];
+    int state;
+    NameRequest req;
+};
+
 inline void Trim(char *s)
 {
     int i = strlen(s) - 2;
     while (i >= 0) {
-        if (memcmp(s + i, g_NameEntryBlankChar, 2) != 0) break;
+        if (memcmp(s + i, g_NameEntryBlankChar, 2) != 0)
+            break;
         s[i] = 0;
         s[i + 1] = 0;
         i -= 2;
     }
 }
-#define TRIM(s) for (int i = strlen(s) - 2; i >= 0; i -= 2) { if (memcmp(&s[i], g_NameEntryBlankChar, 2) != 0) break; s[i] = 0; s[i + 1] = 0; }
+
+#define TRIM(s)                                                                                                        \
+    for (int i = strlen(s) - 2; i >= 0; i -= 2) {                                                                      \
+        if (memcmp(&s[i], g_NameEntryBlankChar, 2) != 0)                                                               \
+            break;                                                                                                     \
+        s[i] = 0;                                                                                                      \
+        s[i + 1] = 0;                                                                                                  \
+    }
+
 extern "C" void NameEntry_UpdateFinish(S *s)
 {
     NameRequest r;

@@ -1,11 +1,13 @@
 #include "game/bg_field.h"
 #include "game/bg_field_model.h"
+
 struct Obj {
     int id, flags;
     BgFieldModel *entries;
     int map, partCollisions, collision, shadowCollision, shadowSeen;
     char pad20[0x60];
-    int design, navigation, fogEnabled; unsigned int fogColor;
+    int design, navigation, fogEnabled;
+    unsigned int fogColor;
     float fogNear, fogFar;
     int f98, f9C, lightBox, lightOn, fA8, fAC;
     float lightDirX, lightDirY, lightDirZ, fBC;
@@ -32,6 +34,7 @@ struct Obj {
     char pad1B8[8];
     char pakPath[0x40];
 };
+
 extern "C" {
 void *__vec_new(void *, int, int, void (*)(void *));
 void PaletteList_Ctor(void *);
@@ -43,8 +46,11 @@ void BgField_ClearParts(void *);
 void BgSoundBankList_Reserve(void *, int);
 void BgModelList_Reserve(void *, int);
 }
-extern "C" Obj *BgField_Ctor(Obj *o) {
-    const int none = -1; int *p138, *p144, *p168;
+
+extern "C" Obj *BgField_Ctor(Obj *o)
+{
+    const int none = -1;
+    int *p138, *p144, *p168;
     o->id = none;
     o->flags = 0;
     o->entries = 0;
@@ -118,7 +124,17 @@ extern "C" Obj *BgField_Ctor(Obj *o) {
     o->trapEnterSub = none;
     memset(o->pakPath, 0, 0x40);
     o->entries = (BgFieldModel *)__vec_new(0, 5, 0x6C0, FieldModelSlot_Ctor);
-    { int j; BgFieldModel *e; for (j = 0; j < 5; j++) { e = &o->entries[j]; if (e) e->flags = 0; o->slots[j].entries = (void *)0; o->slots[j].count = 0; } }
+    {
+        int j;
+        BgFieldModel *e;
+        for (j = 0; j < 5; j++) {
+            e = &o->entries[j];
+            if (e)
+                e->flags = 0;
+            o->slots[j].entries = (void *)0;
+            o->slots[j].count = 0;
+        }
+    }
     BgField_ResetState(o);
     BgField_ReserveParts(o);
     BgField_ClearParts(o);

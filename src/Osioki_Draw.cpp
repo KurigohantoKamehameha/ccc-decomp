@@ -2,16 +2,43 @@
 #include "game/layout.h"
 #include "game/osioki.h"
 extern "C" {
-struct __attribute__((aligned(16))) VZ : Vec2WA { VZ() { x = 0.0f; y = 0.0f; } };
-union Color { int word; unsigned char rgba[4]; };
+struct __attribute__((aligned(16))) VZ : Vec2WA {
+    VZ()
+    {
+        x = 0.0f;
+        y = 0.0f;
+    }
+};
 
-extern Osioki *g_Osioki; extern const char Osioki_UpdateOpen_method[1], Osioki_UpdateMain_method[1], Osioki_UpdateClose_method[1], s_list_add02_01[1], s_list_add02_02[1], s_cursor00[1]; extern const char *g_OsiokiListFont00Part, *g_OsiokiListFont01Part, *g_OsiokiListFont02Part, *g_OsiokiListFont00Part2; extern int g_LayoutHidden; extern Vec2WA g_LayoutTextScale;
-bool Osioki_IsState(void *, const char *); void Layout_Draw(Layout *); void Layout_ShowPartNamed(Layout *, const char *, bool); bool Layout_HasFlags(Layout *, int); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, Vec2WA *); Color Layout_GetPartColorNamed(Layout *, const char *); const char *Chunk_Find(void *, int); void Layout_DrawText(Layout *, Vec2WA *, Vec2WA *, const char *, Color, int, int); void Layout_SetPartColor(Layout *, int, Color);
+union Color {
+    int word;
+    unsigned char rgba[4];
+};
+
+extern Osioki *g_Osioki;
+extern const char Osioki_UpdateOpen_method[1], Osioki_UpdateMain_method[1], Osioki_UpdateClose_method[1],
+    s_list_add02_01[1], s_list_add02_02[1], s_cursor00[1];
+extern const char *g_OsiokiListFont00Part, *g_OsiokiListFont01Part, *g_OsiokiListFont02Part, *g_OsiokiListFont00Part2;
+extern int g_LayoutHidden;
+extern Vec2WA g_LayoutTextScale;
+bool Osioki_IsState(void *, const char *);
+void Layout_Draw(Layout *);
+void Layout_ShowPartNamed(Layout *, const char *, bool);
+bool Layout_HasFlags(Layout *, int);
+int Layout_FindPart(Layout *, const char *);
+void Layout_GetPartPos(Layout *, int, Vec2WA *);
+Color Layout_GetPartColorNamed(Layout *, const char *);
+const char *Chunk_Find(void *, int);
+void Layout_DrawText(Layout *, Vec2WA *, Vec2WA *, const char *, Color, int, int);
+void Layout_SetPartColor(Layout *, int, Color);
 }
+
 extern "C" void Osioki_Draw(Osioki *osioki)
 {
     OsiokiParams prev(g_Osioki->params);
-    if (Osioki_IsState(((char *)&osioki->state), Osioki_UpdateOpen_method) || Osioki_IsState(((char *)&osioki->state), Osioki_UpdateMain_method) || Osioki_IsState(((char *)&osioki->state), Osioki_UpdateClose_method)) {
+    if (Osioki_IsState(((char *)&osioki->state), Osioki_UpdateOpen_method) ||
+        Osioki_IsState(((char *)&osioki->state), Osioki_UpdateMain_method) ||
+        Osioki_IsState(((char *)&osioki->state), Osioki_UpdateClose_method)) {
         OsiokiParams cur(osioki->params);
         int which = cur.cursor;
         Layout_Draw(&osioki->sgLayout);
@@ -31,7 +58,8 @@ extern "C" void Osioki_Draw(Osioki *osioki)
                 const char *t = Chunk_Find(((char *)&osioki->text), id);
                 if (t)
                     Layout_DrawText(l, &p, &g_LayoutTextScale, t, c, 0, 3);
-            } else if (osioki->mode == 5 || osioki->mode == 6 || osioki->mode == 7 || osioki->mode == 8 || osioki->mode == 13 || osioki->mode == 14) {
+            } else if (osioki->mode == 5 || osioki->mode == 6 || osioki->mode == 7 || osioki->mode == 8 ||
+                       osioki->mode == 13 || osioki->mode == 14) {
                 if (osioki->modeStep == 0) {
                     int a = 1, b = 2;
                     if (osioki->mode == 6) {

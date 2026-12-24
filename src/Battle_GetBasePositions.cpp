@@ -1,6 +1,9 @@
 #include "game/battle_movement.h"
 
-static inline int Kind(const BattleUnit *unit) { return unit->kind; }
+static inline int Kind(const BattleUnit *unit)
+{
+    return unit->kind;
+}
 
 static inline void ClearPosition(UnitPosition &position)
 {
@@ -38,16 +41,10 @@ extern "C" void Battle_GetBasePositions(Battle *battle, int mode, UnitPosition *
     if (units[0] && units[0]->kind == 0x72)
         left->x -= 1.1f;
     if (units[1]) {
-        if (Kind(units[1]) == 0x70 ||
-            Kind(units[1]) == 0x71 ||
-            Kind(units[1]) == 0x72 ||
-            Kind(units[1]) == 0x73 ||
+        if (Kind(units[1]) == 0x70 || Kind(units[1]) == 0x71 || Kind(units[1]) == 0x72 || Kind(units[1]) == 0x73 ||
             Kind(units[1]) == 0x74)
             right->x += 1.1f;
-        if (Kind(units[1]) == 0x89 ||
-            Kind(units[1]) == 0x8A ||
-            Kind(units[1]) == 0x8B ||
-            Kind(units[1]) == 0x8C ||
+        if (Kind(units[1]) == 0x89 || Kind(units[1]) == 0x8A || Kind(units[1]) == 0x8B || Kind(units[1]) == 0x8C ||
             Kind(units[1]) == 0x8D)
             right->x += 1.0f;
     }

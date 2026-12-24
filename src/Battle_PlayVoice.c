@@ -1,7 +1,10 @@
 #include "game/battle.h"
 
-extern char *g_BattleVoiceBases[1]; extern void *g_Sound;
-int Battle_GetStoryVoice(struct Battle *); void Sound_PlayVoice(void *, char *, unsigned char, int, void *, int);
+extern char *g_BattleVoiceBases[1];
+extern void *g_Sound;
+int Battle_GetStoryVoice(struct Battle *);
+void Sound_PlayVoice(void *, char *, unsigned char, int, void *, int);
+
 void Battle_PlayVoice(struct Battle *battle)
 {
     int v;

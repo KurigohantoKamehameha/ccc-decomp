@@ -2,6 +2,7 @@
 #include "game/model.h"
 
 int sceKernelDcacheWritebackRange(const void *, unsigned int);
+
 void Model_SetPartVisible(Model *o, int i, unsigned char on)
 {
     unsigned int *cmd = ((ModelPartCmds *)o->parts)[i].commands;

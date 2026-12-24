@@ -25,18 +25,30 @@ void sceGuSetStatus(int, int);
 void *sceGuGetMemory(int);
 void EffectCamera_GetProjection(struct Mat44A *);
 struct Mat44A *EffectCamera_GetView(struct Mat44A *);
-void ScreenBreak_DrawQuads(void) {
+
+void ScreenBreak_DrawQuads(void)
+{
     unsigned int rgb = 0x00FFFF00;
     int st;
     struct Mat44A m0, m1, m2;
     struct Vec3WA at, eye, up;
     struct Mat44A m3, m4;
-    if (!(g_ScreenBreak.flags & 1) || !(g_ScreenBreak.flags & 2) || !g_ScreenBreak.work) return;
+    if (!(g_ScreenBreak.flags & 1) || !(g_ScreenBreak.flags & 2) || !g_ScreenBreak.work)
+        return;
     st = sceGuGetAllStatus();
     sceGuSetAllStatus(0);
-    at.x = 0.0f; at.y = 0.0f; at.z = 0.0f; at.w = 0;
-    eye.x = 0.0f; eye.y = 0.0f; eye.z = 50.0f; eye.w = 0;
-    up.x = 0.0f; up.y = 1.0f; up.z = 0.0f; up.w = 0;
+    at.x = 0.0f;
+    at.y = 0.0f;
+    at.z = 0.0f;
+    at.w = 0;
+    eye.x = 0.0f;
+    eye.y = 0.0f;
+    eye.z = 50.0f;
+    eye.w = 0;
+    up.x = 0.0f;
+    up.y = 1.0f;
+    up.z = 0.0f;
+    up.w = 0;
     Vfpu_Mat4Identity(&m0);
     sceGuSetMatrix(3, &m0);
     Vfpu_Mat4Identity(&m0);
@@ -81,7 +93,8 @@ void ScreenBreak_DrawQuads(void) {
             idx++;
             v[idx].x = g_ScreenBreak.work->quads[i].v[3].x;
             v[idx].y = g_ScreenBreak.work->quads[i].v[3].y;
-            v[idx].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb; v[idx].z = 0.0f;
+            v[idx].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
+            v[idx].z = 0.0f;
             idx++;
             v[idx].x = g_ScreenBreak.work->quads[i].v[2].x;
             v[idx].y = g_ScreenBreak.work->quads[i].v[2].y;

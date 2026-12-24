@@ -1,8 +1,12 @@
-struct P2 { int a, b; };
+struct P2 {
+    int a, b;
+};
 struct T;
-extern "C" T *g_SgDir; extern "C" P2 g_SgDirText;
+extern "C" T *g_SgDir;
+extern "C" P2 g_SgDirText;
 extern "C" void *Mem_New(unsigned);
 extern "C" void SgDir_Ctor(T *, int);
+
 extern "C" bool SgDir_Open(int selection)
 {
     if (!g_SgDir) {

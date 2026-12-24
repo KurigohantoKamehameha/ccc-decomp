@@ -4,6 +4,7 @@ extern FieldObjList *g_FieldObjLists[];
 extern char D_089BDAC4[];
 extern char D_089BDAD0[];
 char *strstr(const char *, const char *);
+
 int FieldObj_IsShinjiWallOrRoadblock(int id)
 {
     int i;

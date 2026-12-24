@@ -9,6 +9,7 @@ extern "C" void __vec_delete(void *, int, int, void *, int, int);
 extern "C" void OptionMenuState_Dtor(void *, int);
 extern "C" void Surface_Dtor(void);
 extern "C" void Mem_Free(void *);
+
 extern "C" void OptionMenu_Dtor(struct OptionMenu *menu, int f)
 {
     if (menu) {
@@ -22,6 +23,7 @@ extern "C" void OptionMenu_Dtor(struct OptionMenu *menu, int f)
         Layout_Delete(((char *)&menu->layoutB0), 2);
         Layout_Delete(((char *)&menu->layout), 2);
         Task_Dtor(menu, 0);
-        if (f & 1) Mem_Free(menu);
+        if (f & 1)
+            Mem_Free(menu);
     }
 }

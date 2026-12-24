@@ -1,5 +1,10 @@
 #include "game/obj_file.h"
-struct F { int a; struct F *next; int flags; };
+
+struct F {
+    int a;
+    struct F *next;
+    int flags;
+};
 
 #ifdef __cplusplus
 extern "C" {
@@ -10,7 +15,9 @@ extern struct ObjFileList g_ObjFileList;
 void ObjFile_FreeBuffers(struct F *);
 void ListLink_Remove(struct F *);
 void ListLink_Dtor(struct F *, int);
-int ObjFile_ReleaseByFlags(int mask, int skip) {
+
+int ObjFile_ReleaseByFlags(int mask, int skip)
+{
     int n = 0;
     struct F *f, *next;
     for (f = ((F *)g_ObjFileList.first); f; f = next) {

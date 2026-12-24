@@ -3,6 +3,7 @@
 #include "game/game_flags.h"
 extern Shop *g_Shop;
 extern void Field_RunScript(int);
+
 void Shop_Close(void)
 {
     if (g_Shop) {

@@ -2,7 +2,11 @@
 #include "game/protos.h"
 #include "game/layout.h"
 #include "game/save_menu.h"
-typedef struct { int a, b; unsigned char c, d; } Request;
+
+typedef struct {
+    int a, b;
+    unsigned char c, d;
+} Request;
 
 extern char g_SaveMenuText[1];
 extern const char SaveMenu_ReleasePack_method[1];
@@ -10,6 +14,7 @@ extern void Field_RunScript(void *);
 extern void SaveMenu_SetParam(void *, Request *);
 extern void MenuIndicator_Release(void *);
 extern void SaveMenu_SetState(void *, const char *, void *);
+
 void SaveMenu_Unload(SaveMenu *menu)
 {
     Request request;

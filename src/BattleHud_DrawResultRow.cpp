@@ -1,13 +1,41 @@
 #include "game/layout.h"
 #include "game/battle_hud.h"
 
-struct P { float x, y, z, w; P() {} P(float a, float b, float c) { x = a; y = b; z = c; } };
-struct Color { unsigned char b[4]; Color() {} Color(int v) { *(int *)this = v; } unsigned int Value() { unsigned int v = b[1] << 8 | b[0]; v |= b[3] << 24; v |= b[2] << 16; return v; } };
+struct P {
+    float x, y, z, w;
+
+    P() {}
+
+    P(float a, float b, float c)
+    {
+        x = a;
+        y = b;
+        z = c;
+    }
+};
+
+struct Color {
+    unsigned char b[4];
+
+    Color() {}
+
+    Color(int v) { *(int *)this = v; }
+
+    unsigned int Value()
+    {
+        unsigned int v = b[1] << 8 | b[0];
+        v |= b[3] << 24;
+        v |= b[2] << 16;
+        return v;
+    }
+};
+
 extern "C" {
 extern int g_ResultParts[1];
 void Layout_ReadPartPos3(Layout *, int, P *);
 int Layout_GetPartColor(Layout *, int);
 void BattleHud_DrawFiveDigits(int, int, int, unsigned int, int);
+
 void BattleHud_DrawResultRow(BattleHud *hud, int *values, int kind)
 {
     P p(0, 0, 0);

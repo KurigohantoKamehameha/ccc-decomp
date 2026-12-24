@@ -1,1 +1,5 @@
-extern "C" void FieldDialog_DestroyTrap(void){ for(;;); }
+extern "C" void FieldDialog_DestroyTrap(void)
+{
+    for (;;)
+        ;
+}

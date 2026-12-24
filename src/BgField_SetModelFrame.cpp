@@ -2,10 +2,10 @@
 #include "game/bg_field_model.h"
 extern "C" {
 
-
-
 float Motion_GetLength(void *);
-void BgField_SetModelFrame(BgField *m, int idx, int val) {
+
+void BgField_SetModelFrame(BgField *m, int idx, int val)
+{
     BgFieldModel *e = &((BgFieldModel *)m->models)[idx];
     if (e != 0 && (e->flags & 1)) {
         float f = (float)val;
@@ -15,5 +15,4 @@ void BgField_SetModelFrame(BgField *m, int idx, int val) {
         e->model.frame = f;
     }
 }
-
 }

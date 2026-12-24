@@ -7,6 +7,7 @@
 extern "C" MethodPtr Gallery_Unload_method;
 extern "C" void Gallery_SetPhase(void *, int);
 extern "C" void Gallery_SetState(void *, const MethodPtr *, bool);
+
 extern "C" void Gallery_UpdateClose(struct GalleryScreen *screen)
 {
     switch (screen->state.phase) {
@@ -15,7 +16,8 @@ extern "C" void Gallery_UpdateClose(struct GalleryScreen *screen)
         Gallery_SetPhase(((char *)&screen->state), 1);
         break;
     case 1:
-        if (Layout_IsMotionStop(&screen->layout)) Gallery_SetState(((char *)&screen->state), &Gallery_Unload_method, false);
+        if (Layout_IsMotionStop(&screen->layout))
+            Gallery_SetState(((char *)&screen->state), &Gallery_Unload_method, false);
         break;
     }
 }

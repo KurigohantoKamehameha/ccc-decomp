@@ -3,6 +3,7 @@
 void *Model_GetVertexFormat(void *ctx, int a, int b);
 int ModelClip_ClipTriangle(void *ctx, void *a, int b, TexColorVertex *v);
 void sceGuDrawArray(int prim, void *vtype, int count, void *idx, void *verts);
+
 int ModelClip_DrawStrip(void *ctx, void *a, int b, int c, TexColorVertex *v, unsigned int n)
 {
     void *vt = Model_GetVertexFormat(ctx, 0, c);

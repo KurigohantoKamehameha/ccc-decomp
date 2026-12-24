@@ -2,6 +2,22 @@
 #include "game/effect.h"
 #include "game/effect_track.h"
 
+Emitter *EmitterPool_Get(int);
+void Emitter_Draw(Emitter *, int);
 
-Emitter *EmitterPool_Get(int); void Emitter_Draw(Emitter *, int);
-void EffectTrack_Draw(struct EffectTrack *o, Effect *p){ int i; for (i = 0; i < o->emitterCount; i++) { Emitter *u = EmitterPool_Get(o->emitterIds[i]); if (!u) continue; if (u->particles.count == 0) continue; if (u->kind == 3) continue; if (p->color.w == 0.0f && u->kind != 5) continue; Emitter_Draw(u, p->tracks); } }
+void EffectTrack_Draw(struct EffectTrack *o, Effect *p)
+{
+    int i;
+    for (i = 0; i < o->emitterCount; i++) {
+        Emitter *u = EmitterPool_Get(o->emitterIds[i]);
+        if (!u)
+            continue;
+        if (u->particles.count == 0)
+            continue;
+        if (u->kind == 3)
+            continue;
+        if (p->color.w == 0.0f && u->kind != 5)
+            continue;
+        Emitter_Draw(u, p->tracks);
+    }
+}

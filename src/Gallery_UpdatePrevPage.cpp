@@ -58,7 +58,7 @@ struct TransitionSelection {
     }
 };
 
-}
+} // namespace
 
 extern "C" void Gallery_UpdatePrevPage(Gallery *gallery)
 {

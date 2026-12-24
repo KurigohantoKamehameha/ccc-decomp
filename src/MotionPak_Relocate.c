@@ -4,10 +4,12 @@ int PackFile_GetData(void *, int);
 void Motion_Relocate(Motion *);
 const char *PackFile_GetName(void *, int);
 int atoi(const char *);
+
 void MotionPak_Relocate(MotionPak *s)
 {
     int i;
-    if (s == 0) return;
+    if (s == 0)
+        return;
     for (i = 0; i < s->count; i++) {
         int k = PackFile_GetData(s->file, i);
         if (k) {

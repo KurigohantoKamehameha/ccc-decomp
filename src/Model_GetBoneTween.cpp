@@ -22,15 +22,20 @@ struct Node {
     int rotationMode;
     char pad3[0x3C];
     Pos3W rotation;
+
     Node() {}
+
     static void *operator new(unsigned int n) { return Mem_New(n); }
+
     static void *operator new(unsigned int n, int a) { return Heap3_NewTagged(n, a); }
 };
 
-extern "C" Node *Model_GetBoneTween(Model *s, const char *name) {
+extern "C" Node *Model_GetBoneTween(Model *s, const char *name)
+{
     Node *res = 0;
     int i;
-    if (!((ModelPartCmds *)s->parts)) return 0;
+    if (!((ModelPartCmds *)s->parts))
+        return 0;
     for (i = 0; i < ((ModelData *)s->data)->meshCount; i++) {
         char buf[0x21];
         ModelMesh *e = &((ModelData *)s->data)->meshes[i];
@@ -41,7 +46,8 @@ extern "C" Node *Model_GetBoneTween(Model *s, const char *name) {
             break;
         }
     }
-    if (i == ((ModelData *)s->data)->meshCount) return 0;
+    if (i == ((ModelData *)s->data)->meshCount)
+        return 0;
     if (!res) {
         if (s->useTaggedHeap) {
             ((ModelPartCmds *)s->parts)[i].tweens = (BoneTweens *)(new (1) Node);

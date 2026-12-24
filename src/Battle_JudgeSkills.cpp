@@ -1,8 +1,34 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
-extern "C" { int BattleCmd_IsSkill(int); int Battle_GetUnitActionForCmd(Battle *, int, int, int); void Flag_Split(int, int *, int *); int Chara_GetSkill(int, int, unsigned char, int); int BattleAction_GetSkillSlot(int); bool BattleUnit_CanUseSkill(BattleUnit *, int, int); int Chara_GetAgility(int); int SkillData_Get1C(int); int SkillData_Get1A(int); }
-inline bool Bt(const int (*f)[3], int i, int n) { int w, k; Flag_Split(n, &w, &k); return (f[i][w] & (1 << k)) != 0; }
-inline bool Any(const int *u, int f) { const int (*p)[3] = (const int (*)[3])u; int n = 0; for (int i = 0; i < 7; i++) if (Bt(p, i, f)) n++; return n > 0; }
+extern "C" {
+int BattleCmd_IsSkill(int);
+int Battle_GetUnitActionForCmd(Battle *, int, int, int);
+void Flag_Split(int, int *, int *);
+int Chara_GetSkill(int, int, unsigned char, int);
+int BattleAction_GetSkillSlot(int);
+bool BattleUnit_CanUseSkill(BattleUnit *, int, int);
+int Chara_GetAgility(int);
+int SkillData_Get1C(int);
+int SkillData_Get1A(int);
+}
+
+inline bool Bt(const int (*f)[3], int i, int n)
+{
+    int w, k;
+    Flag_Split(n, &w, &k);
+    return (f[i][w] & (1 << k)) != 0;
+}
+
+inline bool Any(const int *u, int f)
+{
+    const int (*p)[3] = (const int (*)[3])u;
+    int n = 0;
+    for (int i = 0; i < 7; i++)
+        if (Bt(p, i, f))
+            n++;
+    return n > 0;
+}
+
 extern "C" int Battle_JudgeSkills(Battle *battle, int *act, int slot, unsigned char *out)
 {
     int res = -1;
@@ -104,7 +130,8 @@ extern "C" int Battle_JudgeSkills(Battle *battle, int *act, int slot, unsigned c
                 }
                 if (k != -1) {
                     if (k == 0x24 || k == 0x97 || k == 0x157) {
-                        if (((act[i ? 0 : 1]) == 2 || (act[i ? 0 : 1]) == 3) && BattleUnit_CanUseSkill(Battle_UnitAt(battle->units, i), k, slot))
+                        if (((act[i ? 0 : 1]) == 2 || (act[i ? 0 : 1]) == 3) &&
+                            BattleUnit_CanUseSkill(Battle_UnitAt(battle->units, i), k, slot))
                             return i == 0 ? 7 : 8;
                         battle->unitFlags[i] |= 2;
                         *out = 1;

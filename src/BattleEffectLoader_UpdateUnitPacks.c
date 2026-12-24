@@ -16,26 +16,30 @@ void BattleEffectLoader_UpdateUnitPacks(BattleEffectLoader *loader)
         int i = 0;
         for (; i < 4; ++i) {
             char *path = BattleEffectPaths_GetUnit(&loader->paths, i);
-            if (path) Pak_Request(path, flags, -1, 0, 0);
+            if (path)
+                Pak_Request(path, flags, -1, 0, 0);
         }
         ++loader->state;
         break;
     }
     case 1:
-        if (!Pak_PendingCount()) loader->state = 2;
+        if (!Pak_PendingCount())
+            loader->state = 2;
         break;
     case 2:
         if (!Pak_PendingCount()) {
             int i = 0;
             for (; i < 4; ++i) {
                 char *path = BattleEffectPaths_GetUnit(&loader->paths, i);
-                if (path) Pak_Request(path, 0x40000, -1, BattleMem_New, BattleMem_Free);
+                if (path)
+                    Pak_Request(path, 0x40000, -1, BattleMem_New, BattleMem_Free);
             }
             ++loader->state;
         }
         break;
     case 3:
-        if (!Pak_PendingCount()) ++loader->state;
+        if (!Pak_PendingCount())
+            ++loader->state;
         break;
     case 4:
         break;

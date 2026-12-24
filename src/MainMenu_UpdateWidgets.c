@@ -20,7 +20,8 @@ void MainMenu_UpdateWidgets(Layout *widgets)
             position.y = y;
             unsigned char loop = 0;
             widget->pos = position;
-            if (!(point->y < 120.0f)) loop = 1;
+            if (!(point->y < 120.0f))
+                loop = 1;
             Layout_PlayMotion(widget, 0, 1, loop);
         }
         ++index;

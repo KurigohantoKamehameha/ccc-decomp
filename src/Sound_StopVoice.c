@@ -1,8 +1,28 @@
-typedef struct Ch { int state; float t; float rate; int pad; } Ch;
-typedef struct Bank { int pad[9]; int id; int pad2[6]; } Bank;
-typedef union Snd { Bank bank[8]; struct { char pad[0x84]; Ch ch[8]; } c; } Snd;
+typedef struct Ch {
+    int state;
+    float t;
+    float rate;
+    int pad;
+} Ch;
+
+typedef struct Bank {
+    int pad[9];
+    int id;
+    int pad2[6];
+} Bank;
+
+typedef union Snd {
+    Bank bank[8];
+
+    struct {
+        char pad[0x84];
+        Ch ch[8];
+    } c;
+} Snd;
+
 int Sound_IsStreamPlaying(void *, int);
 void Sound_StopAt3(int);
+
 void Sound_StopVoice(Snd *s, int i, int n)
 {
     if (Sound_IsStreamPlaying(s, i)) {

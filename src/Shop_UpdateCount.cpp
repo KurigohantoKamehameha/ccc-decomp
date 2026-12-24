@@ -10,6 +10,7 @@ int MenuInput_IsDownRepeat(int);
 int MenuInput_IsRightRepeat(int);
 int Se_Play(int);
 void Shop_SetParam(void *, ShopParams *);
+
 void Shop_UpdateCount(Shop *s, int have, int price, int x, int y)
 {
     ShopParams st = s->params;

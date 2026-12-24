@@ -9,6 +9,7 @@ typedef struct {
     char pad00[0x14];
     void *collision;
 } Sub4C;
+
 typedef struct {
     char pad00[0x4C];
     Sub4C *shapeLink;
@@ -22,12 +23,12 @@ typedef struct {
     void *collisionData;
     void *collision;
 } Actor;
+
 typedef struct {
     Actor *owner;
     void *data;
     void *collision;
 } Slot;
-
 
 extern const char *D_08A2B584[0x1A];
 extern char D_08A1FFC8[1];
@@ -40,7 +41,9 @@ extern void *CollisionData_Load(const char *, int);
 extern void sceVfpuMatrix4RotY(Mat44A *, Mat44A *, float);
 extern void Vfpu_Mat4Translate(Mat44A *, Mat44A *, Vec4A *);
 extern void *FieldAsset_AddCollision(void *, int, Mat44A *);
-void Field_LoadFld(BgField *s, Actor *a, int id) {
+
+void Field_LoadFld(BgField *s, Actor *a, int id)
+{
     const char *tbl[0x1A];
     char buf0[0x100];
     char buf1[0x100];
@@ -92,5 +95,4 @@ found:
         a->shapeLink->collision = ((Slot *)s->partCollisions)[idx].collision;
     }
 }
-
 }

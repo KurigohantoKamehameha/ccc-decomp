@@ -1,7 +1,14 @@
 #include "game/layout_funcs.h"
 
 extern "C" Vec2A *Vfpu_Vec2Scale(Vec2A *, const Vec2A *, float);
-static inline Vec2A Scaled(const Vec2A &v, float factor) { Vec2A r; Vfpu_Vec2Scale(&r, &v, factor); return r; }
+
+static inline Vec2A Scaled(const Vec2A &v, float factor)
+{
+    Vec2A r;
+    Vfpu_Vec2Scale(&r, &v, factor);
+    return r;
+}
+
 void Layout_SetPartScale(Layout *layout, int part, const Vec2A *scale)
 {
     if (layout->mob) {

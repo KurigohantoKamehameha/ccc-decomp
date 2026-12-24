@@ -1,4 +1,8 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/day_end.h"
-extern "C" void DayEnd_Draw(DayEnd* s){ Layout_Draw(((char *)&s->layout)); }
+
+extern "C" void DayEnd_Draw(DayEnd *s)
+{
+    Layout_Draw(((char *)&s->layout));
+}

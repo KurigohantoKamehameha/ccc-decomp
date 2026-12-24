@@ -53,7 +53,7 @@ struct TransitionSelection {
     }
 };
 
-}
+} // namespace
 
 extern "C" void Osioki_UpdateTwoChoices(SelectionScreen *screen)
 {

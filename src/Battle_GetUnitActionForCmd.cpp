@@ -1,6 +1,7 @@
 #include "game/battle.h"
 extern "C" int BattleUnit_GetActionForCmd(BattleUnit *, int, int);
 extern "C" int BattleUnit_GetAtkForAction(BattleUnit *, int);
+
 extern "C" int Battle_GetUnitActionForCmd(Battle *battle, int i, int command, int variant)
 {
     BattleUnit *u = Battle_UnitAt(battle->units, i);

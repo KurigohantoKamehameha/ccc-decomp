@@ -1,6 +1,7 @@
 #include "game/battle_unit.h"
 
 int BattleUnit_IsHealthy(struct BattleUnit *);
+
 int BattleUnit_PlayStateMotion(struct BattleUnit *unit, unsigned int k)
 {
     int r;

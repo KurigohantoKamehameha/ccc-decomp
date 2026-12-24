@@ -1,6 +1,13 @@
-typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
-typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
-typedef long long s64; typedef unsigned long long u64;
+typedef int s32;
+typedef unsigned int u32;
+typedef short s16;
+typedef unsigned short u16;
+typedef signed char s8;
+typedef unsigned char u8;
+typedef float f32;
+typedef double f64;
+typedef long long s64;
+typedef unsigned long long u64;
 
 typedef s32 M2C_UNK;
 
@@ -14,7 +21,8 @@ M2C_UNK func_0899B8AC(s32, M2C_UNK);
 M2C_UNK func_0899B9CC(s32, M2C_UNK);
 extern s32 g_SeVoices;
 
-void SeVoice_SetPan(M2C_UNK arg0, M2C_UNK arg1) {
+void SeVoice_SetPan(M2C_UNK arg0, M2C_UNK arg1)
+{
     s32 temp_s1;
     s32 temp_v0;
 

@@ -11,8 +11,10 @@ struct Entry {
     unsigned char ready;
     char pAF[0x11];
 };
+
 extern "C" Entry *g_CharaPackEntries;
 extern "C" int CharaPack_RequestByName(Entry *, const char *, int);
+
 extern "C" void CharaPack_RequestNew(const char *name, int a)
 {
     for (int i = 0; i < 50; i++) {

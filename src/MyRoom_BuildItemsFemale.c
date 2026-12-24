@@ -4,11 +4,14 @@
 extern const char *D_08A295A0[6];
 extern struct MyRoomPartNames D_089BCF78[6];
 int Item_IsOwned(int, int);
-void MyRoom_BuildItemsFemale(struct MyRoom *s) {
+
+void MyRoom_BuildItemsFemale(struct MyRoom *s)
+{
     int idx;
     float y;
     int id1, id2;
-    if (s->femaleItemCount > 0) return;
+    if (s->femaleItemCount > 0)
+        return;
     y = 0.0f;
     idx = 0;
     id1 = 0x64;

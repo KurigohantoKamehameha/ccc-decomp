@@ -3,10 +3,30 @@
 
 extern "C" {
 extern const char Sg_UpdateClose_method[1], s_chr_img[1];
-int MenuInput_IsCrossPressed(unsigned int); int MenuInput_IsCirclePressed(int); void Sg_SetState(void *, const char *, int); void Sg_SetPhase(void *, int); void Sg_SetParam(void *, SgParams *); char *Sg_GetCharaPakName(Sg *, int); void Pak_Request(char *, int, int, int, int);
-void Layout_PlayMotion(Layout *, int, bool, bool); int Layout_IsMotionStop(Layout *); int MenuInput_SelectUpDownWrap(SgParams *, int, int); void SgAsset_Request(void *, int, int); int Sg_IsAllUnlocked(Sg *); void Sg_RotateListForward(Sg *); void Sg_RotateListBack(Sg *);
-int Layout_GetFrame(Layout *); void Sg_RefreshListParts(Sg *); void Sg_RefreshUnlockedList(Sg *); int Pak_PendingCount(void); void Sg_LoadChara(Sg *, int); int SgAsset_IsLoaded(void *); void Layout_SetPartNamed(Layout *, const char *, int);
-inline void Finish(Sg *s, SgParams *cur, void *asset) {
+int MenuInput_IsCrossPressed(unsigned int);
+int MenuInput_IsCirclePressed(int);
+void Sg_SetState(void *, const char *, int);
+void Sg_SetPhase(void *, int);
+void Sg_SetParam(void *, SgParams *);
+char *Sg_GetCharaPakName(Sg *, int);
+void Pak_Request(char *, int, int, int, int);
+void Layout_PlayMotion(Layout *, int, bool, bool);
+int Layout_IsMotionStop(Layout *);
+int MenuInput_SelectUpDownWrap(SgParams *, int, int);
+void SgAsset_Request(void *, int, int);
+int Sg_IsAllUnlocked(Sg *);
+void Sg_RotateListForward(Sg *);
+void Sg_RotateListBack(Sg *);
+int Layout_GetFrame(Layout *);
+void Sg_RefreshListParts(Sg *);
+void Sg_RefreshUnlockedList(Sg *);
+int Pak_PendingCount(void);
+void Sg_LoadChara(Sg *, int);
+int SgAsset_IsLoaded(void *);
+void Layout_SetPartNamed(Layout *, const char *, int);
+
+inline void Finish(Sg *s, SgParams *cur, void *asset)
+{
     if (SgAsset_IsLoaded(&s->asset)) {
         if (!cur->imageShown) {
             Layout_SetPartNamed(&s->layout, s_chr_img, s->asset.bank << 16);
@@ -16,7 +36,13 @@ inline void Finish(Sg *s, SgParams *cur, void *asset) {
         cur->imageShown = 0;
     }
 }
-enum { NONE, NEXT, PREV };
+
+enum {
+    NONE,
+    NEXT,
+    PREV
+};
+
 void Sg_UpdateSelect(Sg *menu)
 {
     SgParams cur = menu->params;
@@ -32,7 +58,10 @@ void Sg_UpdateSelect(Sg *menu)
                 Sg_SetPhase(&menu->state, 2);
             }
         } else {
-            int n = menu->entryCount; if (n >= 2) { int cur0 = cur.entry; int old = n - 1;
+            int n = menu->entryCount;
+            if (n >= 2) {
+                int cur0 = cur.entry;
+                int old = n - 1;
                 int r = MenuInput_SelectUpDownWrap(&cur, old, 0);
                 if (r) {
                     SgAsset_Request(&menu->asset, cur.entry, menu->entryIds[cur.entry]);
@@ -67,11 +96,16 @@ void Sg_UpdateSelect(Sg *menu)
         int m = menu->layout.motion;
         if (Layout_GetFrame(l) == 5) {
             switch (m) {
-            case 3: Sg_RefreshListParts(menu); break;
-            case 4: Sg_RefreshUnlockedList(menu); break;
+            case 3:
+                Sg_RefreshListParts(menu);
+                break;
+            case 4:
+                Sg_RefreshUnlockedList(menu);
+                break;
             }
         }
-        if (Layout_IsMotionStop(l)) Sg_SetPhase(&menu->state, 0);
+        if (Layout_IsMotionStop(l))
+            Sg_SetPhase(&menu->state, 0);
         break;
     }
     case 2:

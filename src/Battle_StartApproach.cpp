@@ -16,7 +16,9 @@ int rand(void);
 
 struct Random {
     unsigned state;
+
     Random() : state(rand()) {}
+
     unsigned short Next()
     {
         state = state * 0x343FDu + 0x269EC3u;
@@ -37,7 +39,8 @@ void Battle_StartApproach(Battle *battle)
     first->frames = 10;
     BattleUnit_Show(units[1], 0, 0, 0);
     BattleUnit_Show(units[1], 0, 2, 0);
-    if (!BattleUnit_IsServant(units[0])) return;
+    if (!BattleUnit_IsServant(units[0]))
+        return;
     BattleUnit *selected = 0;
     if (BattleUnit_IsServant(units[1])) {
         Random random;
@@ -52,6 +55,7 @@ void Battle_StartApproach(Battle *battle)
     } else if (Chara_GetHpPercent(units[0]->actor) >= 30.0f) {
         selected = units[0];
     }
-    if (selected) BattleUnit_PlayVoice(selected, 19, 0);
+    if (selected)
+        BattleUnit_PlayVoice(selected, 19, 0);
 }
 }

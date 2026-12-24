@@ -1,7 +1,16 @@
 #include "game/funcs.h"
-template<class T> struct R { T *p; R(T *q) : p(q) {} };
 
-struct O { int a, b; void *buf; };
+template <class T> struct R {
+    T *p;
+
+    R(T *q) : p(q) {}
+};
+
+struct O {
+    int a, b;
+    void *buf;
+};
+
 extern "C" int MovieTime_Release(O *o)
 {
     if (o->buf) {

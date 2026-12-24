@@ -4,15 +4,14 @@
 #include "game/zoom_blur.h"
 extern "C" {
 
-
-
-
 extern int ColorKeys_GetBlend(int);
 extern void sceGuBlendFunc(int, int, int, unsigned int, unsigned int);
 extern float ScaleKeys_GetRandomX(void *);
 extern float ScaleKeys_GetRandomY(void *);
 extern void EffectScreen_DrawZoomBlur(ZoomBlur *);
-void Particle_DrawBlur(Particle *a, Emitter *b) {
+
+void Particle_DrawBlur(Particle *a, Emitter *b)
+{
     if (!b || !a) {
         return;
     }
@@ -34,7 +33,8 @@ void Particle_DrawBlur(Particle *a, Emitter *b) {
     int c1 = a->green;
     int c2 = a->blue;
     int c3 = a->alpha;
-    int id = b->rate.count; Vec3 v3 = a->scale;
+    int id = b->rate.count;
+    Vec3 v3 = a->scale;
     Vec3 *pv3 = &v3;
     float px = v3.x;
     float py = v3.y;
@@ -65,5 +65,4 @@ void Particle_DrawBlur(Particle *a, Emitter *b) {
     p.offsetY = u1;
     EffectScreen_DrawZoomBlur(&p);
 }
-
 }

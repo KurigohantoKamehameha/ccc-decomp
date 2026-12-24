@@ -1,6 +1,7 @@
 #include "game/layout_funcs.h"
 
 extern unsigned int g_PartOverrideRgb;
+
 void Layout_OverridePartRgb(Layout *layout, int part, LayoutColor target)
 {
     LayoutPart *p = Layout_GetPartInfo(layout, part);

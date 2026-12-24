@@ -1,9 +1,31 @@
-struct ItemEnt { int kind, id; char p[0xE4 - 8]; };
-struct EquipEnt { int kind, id; char p[0xB8 - 8]; };
-template<class T> struct Tbl { int n; T *e;
-    T *Find(int kind, int id) { for (int i = 0; i < n; i++) { T *t = &e[i]; if (t->kind == kind && t->id == id) return t; } return 0; } };
+struct ItemEnt {
+    int kind, id;
+    char p[0xE4 - 8];
+};
+
+struct EquipEnt {
+    int kind, id;
+    char p[0xB8 - 8];
+};
+
+template <class T> struct Tbl {
+    int n;
+    T *e;
+
+    T *Find(int kind, int id)
+    {
+        for (int i = 0; i < n; i++) {
+            T *t = &e[i];
+            if (t->kind == kind && t->id == id)
+                return t;
+        }
+        return 0;
+    }
+};
+
 extern "C" Tbl<ItemEnt> *g_ItemTable;
 extern "C" Tbl<EquipEnt> *g_EquipTable;
+
 extern "C" void *ItemParam_FindData(int kind, int id)
 {
     for (int i = 0; i < g_ItemTable->n; i++)

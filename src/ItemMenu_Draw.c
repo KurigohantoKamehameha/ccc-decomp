@@ -1,8 +1,17 @@
 #include "game/layout.h"
 #include "game/item_menu.h"
-struct L { char d[0x50]; };
 
-void ItemMenu_DrawDetail(void); void Layout_Draw(Layout *); void MenuIndicator_Draw(void *); void ScrollBar_Draw(void *); void ItemMenu_DrawList(struct ItemMenu *); void Surface_Draw(struct L *);
+struct L {
+    char d[0x50];
+};
+
+void ItemMenu_DrawDetail(void);
+void Layout_Draw(Layout *);
+void MenuIndicator_Draw(void *);
+void ScrollBar_Draw(void *);
+void ItemMenu_DrawList(struct ItemMenu *);
+void Surface_Draw(struct L *);
+
 void ItemMenu_Draw(struct ItemMenu *o)
 {
     int i;

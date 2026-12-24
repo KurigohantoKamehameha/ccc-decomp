@@ -3,17 +3,102 @@
 #include "game/vec.h"
 #include "game/layout.h"
 
-struct Color { int v; };
-struct Msg { int a; int b; unsigned char c; Msg(const Msg &o) : a(o.a), b(o.b), c(o.c) {} };
-struct SM { char p[16]; int v; Msg m; };
+struct Color {
+    int v;
+};
 
-struct Ent { char p[132]; int seenFlag; };
+struct Msg {
+    int a;
+    int b;
+    unsigned char c;
+
+    Msg(const Msg &o) : a(o.a), b(o.b), c(o.c) {}
+};
+
+struct SM {
+    char p[16];
+    int v;
+    Msg m;
+};
+
+struct Ent {
+    char p[132];
+    int seenFlag;
+};
 struct Ind;
-extern "C" { extern int D_08A2933C; extern const MethodPtr DungeonSelect_UpdateSelect_method; extern const char D_089BCA10[], D_089BCA20[], D_089BCA40[], D_089BCA90[], D_089BCAA0[]; void Layout_Setup(void *, int, int, int, int, bool); void Layout_SetFlags(void *, int); int Layout_PlayMotion(void *, int, int, int); int Layout_TryPlayMotion(void *, int, int, int); int Layout_IsMotionStop(void *); void Layout_SetPartNamed(void *, const char *, int); int Layout_GetPartPriorityNamed(void *, const char *); void Layout_SetPartPriorityNamed(void *, const char *, int); void FadeRect_FadeIn(void *); int Layout_SetPartOffsetNamed(void *, const char *, float *); void MenuIndicator_Init(Ind *); void Layout_OverridePartColor(void *, int, Color); void Layout_SetAllPartOffsets(void *, Vec2A *); void Layout_SetLayer(void *, int); void Layout_SetPriority(void *, int); void DungeonSelect_SetState(SM *, MethodPtr, bool); void DungeonSelect_SetPhase(SM *, int); void DungeonSelect_SetParam(SM *, const Msg *); void PopupDialog_SetNoPause(void *, int); void PopupDialog_SetMode(void *, int); void PopupDialog_SetLayer(void *, int); void PopupDialog_SetText(void *, void *, int); void Se_Play(int); void Flag_Set(int, int); }
-struct Ind { char p[0x24]; int n; char q[0x38]; void SetC(Color c) { for (int i = 0; i < n; i++) Layout_OverridePartColor(this, i, c); } void Fill(Color c) { SetC(c); } };
-struct C { char p[80]; Layout a, b; SM sm; Ind ind; char d190[256]; int dialogState; char q[0x2C]; char fade[0x30]; float scrollX, scrollY; char r[20]; int requestArea, requestEntry, chapter; };
-extern "C" { void DungeonSelect_RefreshFloors(C *, int); void DungeonSelect_ShowChapterParts(C *, int); int DungeonSelect_CountOpenFloors(C *); Ent *DungeonSelect_GetFloor(C *, int); int DungeonSelect_GetMaxChapter(C *); void *DungeonSelect_GetNewFloorChapter(C *); Ent *DungeonSelect_FindNewFloor(C *); }
-inline void Bump(Layout *l, const char *n, int d) { Layout_SetPartPriorityNamed(l, n, Layout_GetPartPriorityNamed(l, n) + d); }
+extern "C" {
+extern int D_08A2933C;
+extern const MethodPtr DungeonSelect_UpdateSelect_method;
+extern const char D_089BCA10[], D_089BCA20[], D_089BCA40[], D_089BCA90[], D_089BCAA0[];
+void Layout_Setup(void *, int, int, int, int, bool);
+void Layout_SetFlags(void *, int);
+int Layout_PlayMotion(void *, int, int, int);
+int Layout_TryPlayMotion(void *, int, int, int);
+int Layout_IsMotionStop(void *);
+void Layout_SetPartNamed(void *, const char *, int);
+int Layout_GetPartPriorityNamed(void *, const char *);
+void Layout_SetPartPriorityNamed(void *, const char *, int);
+void FadeRect_FadeIn(void *);
+int Layout_SetPartOffsetNamed(void *, const char *, float *);
+void MenuIndicator_Init(Ind *);
+void Layout_OverridePartColor(void *, int, Color);
+void Layout_SetAllPartOffsets(void *, Vec2A *);
+void Layout_SetLayer(void *, int);
+void Layout_SetPriority(void *, int);
+void DungeonSelect_SetState(SM *, MethodPtr, bool);
+void DungeonSelect_SetPhase(SM *, int);
+void DungeonSelect_SetParam(SM *, const Msg *);
+void PopupDialog_SetNoPause(void *, int);
+void PopupDialog_SetMode(void *, int);
+void PopupDialog_SetLayer(void *, int);
+void PopupDialog_SetText(void *, void *, int);
+void Se_Play(int);
+void Flag_Set(int, int);
+}
+
+struct Ind {
+    char p[0x24];
+    int n;
+    char q[0x38];
+
+    void SetC(Color c)
+    {
+        for (int i = 0; i < n; i++)
+            Layout_OverridePartColor(this, i, c);
+    }
+
+    void Fill(Color c) { SetC(c); }
+};
+
+struct C {
+    char p[80];
+    Layout a, b;
+    SM sm;
+    Ind ind;
+    char d190[256];
+    int dialogState;
+    char q[0x2C];
+    char fade[0x30];
+    float scrollX, scrollY;
+    char r[20];
+    int requestArea, requestEntry, chapter;
+};
+
+extern "C" {
+void DungeonSelect_RefreshFloors(C *, int);
+void DungeonSelect_ShowChapterParts(C *, int);
+int DungeonSelect_CountOpenFloors(C *);
+Ent *DungeonSelect_GetFloor(C *, int);
+int DungeonSelect_GetMaxChapter(C *);
+void *DungeonSelect_GetNewFloorChapter(C *);
+Ent *DungeonSelect_FindNewFloor(C *);
+}
+
+inline void Bump(Layout *l, const char *n, int d)
+{
+    Layout_SetPartPriorityNamed(l, n, Layout_GetPartPriorityNamed(l, n) + d);
+}
+
 extern "C" void DungeonSelect_UpdateIntro(C *c)
 {
     switch (c->sm.v) {
@@ -24,8 +109,9 @@ extern "C" void DungeonSelect_UpdateIntro(C *c)
         Layout_PlayMotion(&c->a, 0, 0, 0);
         Layout_Setup(&c->b, 0x42F, 0x42E, 0x26C, 0, true);
         Layout_PlayMotion(&c->b, 3, 0, 0);
-        NamedId t[2] = { { D_089BCA90, 0x1340058 }, { D_089BCA40, 0x1340058 } };
-        for (int i = 0; i < sizeof(t) / sizeof(t[0]); i++) Layout_SetPartNamed(&c->b, t[i].name, t[i].id);
+        NamedId t[2] = {{D_089BCA90, 0x1340058}, {D_089BCA40, 0x1340058}};
+        for (int i = 0; i < sizeof(t) / sizeof(t[0]); i++)
+            Layout_SetPartNamed(&c->b, t[i].name, t[i].id);
         Bump(&c->b, D_089BCA10, 2);
         Bump(&c->b, D_089BCA20, 2);
         Bump(&c->b, D_089BCA90, 1);
@@ -80,7 +166,8 @@ extern "C" void DungeonSelect_UpdateIntro(C *c)
     case 2:
         if (c->dialogState == 3) {
             Ent *e = DungeonSelect_FindNewFloor(c);
-            if (e) Flag_Set(e->seenFlag, 1);
+            if (e)
+                Flag_Set(e->seenFlag, 1);
             Layout_TryPlayMotion(&c->b, 5, 0, 0);
             DungeonSelect_SetState(&c->sm, DungeonSelect_UpdateSelect_method, 0);
         }

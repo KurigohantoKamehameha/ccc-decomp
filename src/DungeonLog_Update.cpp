@@ -11,17 +11,22 @@ void Mob_UpdateParts(void *, int, int, int);
 int Sound_GetAt3State(int);
 int Sound_IsChannelStarted(void *, int);
 }
+
 static inline void PlayVoice(int id, bool k)
 {
     Sound_PlayVoice(g_Sound, id, 1, k, 0, 0x7F);
 }
+
 extern "C" void DungeonLog_Update(DungeonHud *s)
 {
     switch (s->lineVisible) {
     case 0:
-        if (!DungeonLog_Pop(s)) break;
-        if (s->lineVoice != -1 && g_Save.config.voiceEnabled) PlayVoice(s->lineVoice, 0);
-        if (!g_Save.config.voiceEnabled && s->lineTime < 0) s->lineTimer = 90;
+        if (!DungeonLog_Pop(s))
+            break;
+        if (s->lineVoice != -1 && g_Save.config.voiceEnabled)
+            PlayVoice(s->lineVoice, 0);
+        if (!g_Save.config.voiceEnabled && s->lineTime < 0)
+            s->lineTimer = 90;
         Mob_Play(((Mob *)s->logMob), -1, 4, 0);
         s->lineVisible++;
     case 1:
@@ -37,9 +42,12 @@ extern "C" void DungeonLog_Update(DungeonHud *s)
         int playing = Sound_GetAt3State(1);
         if (s->lineTime == -3 || s->lineTime == -2 || s->lineTime == -1 || s->logLineTime >= s->lineTime) {
             if (s->lineTimer == -1) {
-                if (s->lineTime == -1 && Sound_IsChannelStarted(g_Sound, 1)) break;
-                if (s->lineTime == -2 && (playing || Sound_IsChannelStarted(g_Sound, 1))) break;
-                if (s->lineTime == -3 && (playing || Sound_IsChannelStarted(g_Sound, 1))) break;
+                if (s->lineTime == -1 && Sound_IsChannelStarted(g_Sound, 1))
+                    break;
+                if (s->lineTime == -2 && (playing || Sound_IsChannelStarted(g_Sound, 1)))
+                    break;
+                if (s->lineTime == -3 && (playing || Sound_IsChannelStarted(g_Sound, 1)))
+                    break;
                 if (s->lineTime == -2) {
                     s->logLineTime = 0;
                     s->lineTime = 15;
@@ -47,18 +55,23 @@ extern "C" void DungeonLog_Update(DungeonHud *s)
                 }
             } else if (s->lineTimer) {
                 s->lineTimer--;
-                if (s->lineTime == -2 || s->lineTime == -3) break;
+                if (s->lineTime == -2 || s->lineTime == -3)
+                    break;
                 waiting = true;
             }
             if (DungeonLog_Pop(s)) {
                 s->logLineTime = 0;
-                if (s->lineVoice != -1 && g_Save.config.voiceEnabled) PlayVoice(s->lineVoice, 0);
-                if (!g_Save.config.voiceEnabled && s->lineTime < 0) s->lineTimer = 90;
+                if (s->lineVoice != -1 && g_Save.config.voiceEnabled)
+                    PlayVoice(s->lineVoice, 0);
+                if (!g_Save.config.voiceEnabled && s->lineTime < 0)
+                    s->lineTimer = 90;
                 break;
             }
             int held = 1;
-            if (waiting == held) break;
-            if (playing) break;
+            if (waiting == held)
+                break;
+            if (playing)
+                break;
             Mob_Play(((Mob *)s->logMob), -1, 5, 0);
             s->lineVisible++;
         } else {
@@ -66,7 +79,8 @@ extern "C" void DungeonLog_Update(DungeonHud *s)
             if (s->lineVoice != -1) {
                 switch (playing) {
                 case 0:
-                    if (Sound_IsChannelStarted(g_Sound, 1)) break;
+                    if (Sound_IsChannelStarted(g_Sound, 1))
+                        break;
                 case 3:
                     done = 1;
                     break;
@@ -74,7 +88,8 @@ extern "C" void DungeonLog_Update(DungeonHud *s)
             } else {
                 done = 1;
             }
-            if (done) s->logLineTime++;
+            if (done)
+                s->logLineTime++;
         }
         break;
     }

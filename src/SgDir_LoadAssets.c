@@ -14,23 +14,22 @@ int Sound_LoadBank();
 int SgDir_SetState();
 
 extern int g_SgDirText[2];
+
 void SgDir_LoadAssets(SgDir *dir)
 {
-  int iVar1;
+    int iVar1;
 
-  if (dir->state.phase == 0) {
-    g_SgDirText[0] = 0;
-    g_SgDirText[1] = 0;
-    iVar1 = LayoutRes_Load(s_interface_sg_dir_sg_dir_all_dat,0x428,1);
-    if (((iVar1 == 0) ||
-        (iVar1 = ResTable_Add(s_interface_sg_dir_sg_dir_mot_mob,0x428), iVar1 == 0)) ||
-       (iVar1 = TexBank_Load(s_interface_sg_dir_sg_dir_txb,0x266,0), iVar1 == 0)) {
-      SgDir_SetState( (char *)&dir->state,&SgDir_Unload_method,0);
+    if (dir->state.phase == 0) {
+        g_SgDirText[0] = 0;
+        g_SgDirText[1] = 0;
+        iVar1 = LayoutRes_Load(s_interface_sg_dir_sg_dir_all_dat, 0x428, 1);
+        if (((iVar1 == 0) || (iVar1 = ResTable_Add(s_interface_sg_dir_sg_dir_mot_mob, 0x428), iVar1 == 0)) ||
+            (iVar1 = TexBank_Load(s_interface_sg_dir_sg_dir_txb, 0x266, 0), iVar1 == 0)) {
+            SgDir_SetState((char *)&dir->state, &SgDir_Unload_method, 0);
+        } else {
+            Sound_LoadBank(g_Sound, 0xd);
+            SgDir_SetState((char *)&dir->state, &SgDir_UpdateOpen_method, 0);
+        }
     }
-    else {
-      Sound_LoadBank(g_Sound,0xd);
-      SgDir_SetState( (char *)&dir->state,&SgDir_UpdateOpen_method,0);
-    }
-  }
-  return;
+    return;
 }

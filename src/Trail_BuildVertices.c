@@ -2,10 +2,22 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/trail.h"
-typedef struct Seg { float a[3]; float b[3]; float len; unsigned char on; } Seg;
 
-typedef struct Vtx { float pos[3]; char pad[8]; unsigned char a; } Vtx;
+typedef struct Seg {
+    float a[3];
+    float b[3];
+    float len;
+    unsigned char on;
+} Seg;
+
+typedef struct Vtx {
+    float pos[3];
+    char pad[8];
+    unsigned char a;
+} Vtx;
+
 void sceVfpuMemcpy(void *, const void *, int);
+
 int Trail_BuildVertices(Trail *t, Vtx *v, Rgba *c)
 {
     float inv = 0.0f;

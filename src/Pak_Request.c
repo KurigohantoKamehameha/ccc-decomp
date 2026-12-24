@@ -1,6 +1,11 @@
 #include "game/file_task.h"
 
-typedef struct Node { char p[0x10]; void *data; int size; } Node;
+typedef struct Node {
+    char p[0x10];
+    void *data;
+    int size;
+} Node;
+
 extern char D_089BE710[];
 extern char D_089BE718[];
 extern long long D_089BE708;
@@ -16,15 +21,18 @@ void *ObjFile_CreatePackEntry(const char *, void *, unsigned int, int, int, void
 FileTask *FixedPool_Take(void *);
 void DList_Init(DListNode *);
 void DList_InsertBefore(DListNode *, DListNode *);
+
 int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(int, int), void (*release)(void *))
 {
     char path[256];
     int size;
     Node *n;
     FileTask *r;
-    if (FileTask_FindByBaseName(name)) return 1;
+    if (FileTask_FindByBaseName(name))
+        return 1;
     sprintf(path, D_089BE710, name);
-    if (ObjFile_FindEntry(path)) return 2;
+    if (ObjFile_FindEntry(path))
+        return 2;
     sprintf(path, D_089BE718, name);
     n = ObjFile_FindEntry(path);
     if (n) {
@@ -33,7 +41,8 @@ int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(
         size = 0;
         buf = Lz_Decode(n->data, n->size, &size, create, release);
         sprintf(path, D_089BE710, name);
-        if (create && release) flags |= 0x20000;
+        if (create && release)
+            flags |= 0x20000;
         h = File_PickHeap(heap, path);
         ObjFile_CreatePackEntry(path, buf, flags, size, h, create, release);
         return 1;
@@ -57,7 +66,8 @@ int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(
             r->release = release;
             r->flags |= 0x20000;
         }
-        if (flags & 0x40) strcpy(r->name, name);
+        if (flags & 0x40)
+            strcpy(r->name, name);
         else if (flags & 0x10) {
             r->flags |= 4;
             sprintf(r->name, D_089BE718, name);

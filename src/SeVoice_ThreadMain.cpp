@@ -2,7 +2,6 @@
 
 extern "C" {
 
-
 struct SndSys {
     unsigned int h00;
     int h04;
@@ -20,15 +19,18 @@ void Sound_StopNote(int, unsigned int);
 void sceKernelExitThread(int);
 }
 
-static inline unsigned char LerpU8(const unsigned char &a, const unsigned char &b, const float &t) {
+static inline unsigned char LerpU8(const unsigned char &a, const unsigned char &b, const float &t)
+{
     return (unsigned char)(int)((float)a + (float)(b - a) * t);
 }
 
-static inline float ClampF(const float &v, const float &lo, const float &hi) {
+static inline float ClampF(const float &v, const float &lo, const float &hi)
+{
     return v < lo ? lo : (v <= hi ? v : hi);
 }
 
-extern "C" int SeVoice_ThreadMain(void) {
+extern "C" int SeVoice_ThreadMain(void)
+{
     int buf = 0;
     while (g_SeVoiceThreadRunning) {
         int i;
@@ -38,7 +40,8 @@ extern "C" int SeVoice_ThreadMain(void) {
         for (i = 0; i < 32; i++) {
             unsigned int state, flags;
             int timer, vol, changed;
-            if (!g_SeVoices->ch[i].used) continue;
+            if (!g_SeVoices->ch[i].used)
+                continue;
             state = g_SeVoices->ch[i].fade;
             flags = state >> 16;
             timer = state & 0xFFFF;
@@ -55,7 +58,8 @@ extern "C" int SeVoice_ThreadMain(void) {
                 vol = LerpU8(g_SeVoices->ch[i].startVolume, g_SeVoices->ch[i].targetVolume, g_SeVoices->ch[i].current);
                 changed = 1;
             }
-            if (!changed) continue;
+            if (!changed)
+                continue;
             g_SeVoices->ch[i].current += g_SeVoices->ch[i].step;
             timer--;
             g_SeVoices->ch[i].current = ClampF(g_SeVoices->ch[i].current, 0.0f, 1.0f);
@@ -68,7 +72,8 @@ extern "C" int SeVoice_ThreadMain(void) {
             }
             {
                 int neg = timer < 0;
-                if (neg) timer = 0;
+                if (neg)
+                    timer = 0;
             }
             g_SeVoices->ch[i].fade = (flags << 16) | timer;
         }

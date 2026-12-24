@@ -3,7 +3,8 @@
 
 extern "C" MethodPtr D_089B533C;
 
-extern "C" StateOf<EventUIParams> *EventUIState_Ctor(StateOf<EventUIParams> *s) {
+extern "C" StateOf<EventUIParams> *EventUIState_Ctor(StateOf<EventUIParams> *s)
+{
     s->state.current = D_089B533C;
     s->state.previous = D_089B533C;
     s->state.phase = 0;

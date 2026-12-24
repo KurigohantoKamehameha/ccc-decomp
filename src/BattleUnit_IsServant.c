@@ -2,6 +2,7 @@
 
 extern int Chara_GetKind(void *);
 extern int func_08821E40(int);
+
 int BattleUnit_IsServant(BattleUnit *unit)
 {
     if (!unit) {

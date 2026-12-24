@@ -6,11 +6,13 @@ extern "C" void Mob_Play(Mob *, int, int, int);
 extern "C" void Mob_Update(Mob *);
 extern "C" void Mob_UpdateParts(void *, int, int *, int *);
 extern "C" void TriggerUse_PlaySe(TriggerUse *);
+
 extern "C" void TriggerUse_Update(TriggerUse *o)
 {
     switch (o->state) {
     case 0:
-        if (Pak_PendingCount() != 0) break;
+        if (Pak_PendingCount() != 0)
+            break;
         TriggerUse_LoadAssets(o);
         o->state = 10;
     case 10:

@@ -3,9 +3,15 @@
 #include "game/protos.h"
 #include "game/script.h"
 #include "game/mob.h"
-typedef struct { char p[0x84]; int count; } Res;
+
+typedef struct {
+    char p[0x84];
+    int count;
+} Res;
+
 unsigned int strlen(const char *s);
 void Mob_SetTime(Mob *m, int v);
+
 int *ScriptOp_MobCtrl(Script *s)
 {
     int *pc;
@@ -56,8 +62,10 @@ int *ScriptOp_MobCtrl(Script *s)
         int on = Script_Arg(s, s->pc[3]);
         Mob *m = ((Mob *)((RenderTask *)s->owner->tasks)[i].param);
         Mob_Play(m, -1, a, 0);
-        if (on) m->flags |= 1;
-        else m->flags &= ~1;
+        if (on)
+            m->flags |= 1;
+        else
+            m->flags &= ~1;
         s->pc += 4;
         break;
     }
@@ -69,7 +77,8 @@ int *ScriptOp_MobCtrl(Script *s)
             s->pc += 2;
             return 0;
         }
-        if (!(m->flags & 1) && !(m->flags & 2)) return 0;
+        if (!(m->flags & 1) && !(m->flags & 2))
+            return 0;
         s->pc += 2;
         break;
     }
@@ -120,8 +129,10 @@ int *ScriptOp_MobCtrl(Script *s)
         Mob *m = ((Mob *)((RenderTask *)s->owner->tasks)[i].param);
         if (m->animIndex != a) {
             Mob_Play(m, -1, a, 0);
-            if (on) m->flags |= 1;
-            else m->flags &= ~1;
+            if (on)
+                m->flags |= 1;
+            else
+                m->flags &= ~1;
         }
         s->pc += 4;
         break;

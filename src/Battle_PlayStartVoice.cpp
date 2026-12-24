@@ -13,11 +13,38 @@ int Story_IsEarly(void);
 float Chara_GetHpPercent(int);
 int func_08821E40(int);
 void CharaSound_PlayVoice(int, int, void *, int);
-inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
-inline bool Has(BattleUnit **u, int i) { bool r = At(u, i) != 0; return r; }
-inline int Pick(Rng &r, const int *t, int k) { int n = k; return t[r.Next() % n]; }
-struct T { int kind[2]; int type[2]; };
-inline int Sp(int k) { if (k == 0x11 || k == 0x12 || k == 0x13 || k == 0x14) return 1; return 0; }
+
+inline BattleUnit *At(BattleUnit **u, int i)
+{
+    if (i < 0 || i >= 4)
+        return 0;
+    return u[i];
+}
+
+inline bool Has(BattleUnit **u, int i)
+{
+    bool r = At(u, i) != 0;
+    return r;
+}
+
+inline int Pick(Rng &r, const int *t, int k)
+{
+    int n = k;
+    return t[r.Next() % n];
+}
+
+struct T {
+    int kind[2];
+    int type[2];
+};
+
+inline int Sp(int k)
+{
+    if (k == 0x11 || k == 0x12 || k == 0x13 || k == 0x14)
+        return 1;
+    return 0;
+}
+
 void Battle_PlayStartVoice(Battle *battle, int who)
 {
     battle->startVoice = -1;
@@ -57,15 +84,15 @@ void Battle_PlayStartVoice(Battle *battle, int who)
                     tgt = us[0];
                     int kd = t.kind[0];
                     if (kd == 0x26) {
-                        int a[2] = { 0x6A, 0x6B };
+                        int a[2] = {0x6A, 0x6B};
                         line = Pick(r, a, 2);
                     } else if (kd == 0x1E || kd == 0x1F)
                         line = 0x6A;
                     else if (q) {
-                        int a[3] = { 0x6A, 0x6B, 0x6C };
+                        int a[3] = {0x6A, 0x6B, 0x6C};
                         line = Pick(r, a, 3);
                     } else {
-                        int a[3] = { 0x6D, 0x6E, 0x6F };
+                        int a[3] = {0x6D, 0x6E, 0x6F};
                         line = Pick(r, a, 3);
                     }
                 }

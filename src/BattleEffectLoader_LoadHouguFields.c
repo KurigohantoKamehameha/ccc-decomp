@@ -1,8 +1,15 @@
-typedef struct { char p[0x3A4]; int ids[2]; char x; unsigned char done; } S;
+typedef struct {
+    char p[0x3A4];
+    int ids[2];
+    char x;
+    unsigned char done;
+} S;
+
 extern int BattleEffect_SetFieldSlot(int);
 extern void *BattleEffect_GetField(int);
 extern void FieldMap_Load(void *, int, int, int);
 extern void FieldMap_RestoreBloom(void *);
+
 void BattleEffectLoader_LoadHouguFields(S *s)
 {
     if (!s->done) {

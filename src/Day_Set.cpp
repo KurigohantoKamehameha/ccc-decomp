@@ -9,7 +9,7 @@ void Day_Set(int arg0)
 {
     (*(int *)((char *)(&g_Save) + 0x68)) = arg0;
     (*(int *)((char *)(&g_GameState) + 8)) = -1;
-    (*(int *)((char *)(&g_GameState) + 4)) = (int) ((*(int *)((char *)(&g_GameState) + 4)) | (int) &D_4000200);
+    (*(int *)((char *)(&g_GameState) + 4)) = (int)((*(int *)((char *)(&g_GameState) + 4)) | (int)&D_4000200);
 }
 
 #ifdef __cplusplus

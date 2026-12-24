@@ -7,6 +7,7 @@ void SaveDialog_SetupLoad(SaveDialog *d, void *params);
 void SaveDialog_SetupDelete(SaveDialog *d, void *params);
 int sceUtilitySavedataInitStart(void *params);
 void SaveDialog_FreeIcons(SaveDialog *d);
+
 int SaveDialog_Start(SaveDialog *d, int mode)
 {
     d->mode = mode;

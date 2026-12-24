@@ -3,24 +3,60 @@
 #include "game/layout.h"
 
 extern "C" {
-struct Model { int flags; char p4[0x140]; unsigned char alpha; char p145[0x16C7]; };
-struct Base { char p0[0x3F0]; int model; char p3F4[0x140]; unsigned char alpha; char p535[0x16CF]; virtual void Tick(); };
-struct __attribute__((aligned(16))) V4 { float x, y, z, w; V4() {} V4(float f) : x(f), y(f), z(f), w(f) {} };
+struct Model {
+    int flags;
+    char p4[0x140];
+    unsigned char alpha;
+    char p145[0x16C7];
+};
+
+struct Base {
+    char p0[0x3F0];
+    int model;
+    char p3F4[0x140];
+    unsigned char alpha;
+    char p535[0x16CF];
+    virtual void Tick();
+};
+
+struct __attribute__((aligned(16))) V4 {
+    float x, y, z, w;
+
+    V4() {}
+
+    V4(float f) : x(f), y(f), z(f), w(f) {}
+};
 
 extern char s_e_shi_M[1], s_e_shi_M_IES_CULL_NONE[1];
-void BattleUnit_UpdateIdleMotion(BattleUnit *); void BattleUnit_UpdateTransform(BattleUnit *); void BattleUnit_UpdateEffects(BattleUnit *);
+void BattleUnit_UpdateIdleMotion(BattleUnit *);
+void BattleUnit_UpdateTransform(BattleUnit *);
+void BattleUnit_UpdateEffects(BattleUnit *);
 void Model_SetMaterialAlphaByName(int *, char *, unsigned char);
 void Layout_Update(void *);
-int Battle_IsSkillClashFor(int, void *); int Battle_IsExtraAttackFor(int);
+int Battle_IsSkillClashFor(int, void *);
+int Battle_IsExtraAttackFor(int);
 void BattleUnit_CreateEffect(BattleUnit *, int, int, int, void *, void *);
 void BattleUnit_Show(BattleUnit *, int, void *, void *);
 void BattleProp_Update(void);
 void Model_GetWorldMatrixById(int *, int, Mat4A *);
-void Mat4_Set(Mat4A *, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float);
-void Vfpu_Mat4Identity(Mat4A *); void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *);
+void Mat4_Set(Mat4A *, float, float, float, float, float, float, float, float, float, float, float, float, float, float,
+    float, float);
+void Vfpu_Mat4Identity(Mat4A *);
+void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *);
 void BattleProp_SetMatrix(int, Mat4A *);
-inline float Lerp(const float &a, const float &b, const float &t) { return a + (b - a) * t; }
-inline int Flag(Battle *b, int i) { unsigned char *p = b->undying; p += i; return *p; }
+
+inline float Lerp(const float &a, const float &b, const float &t)
+{
+    return a + (b - a) * t;
+}
+
+inline int Flag(Battle *b, int i)
+{
+    unsigned char *p = b->undying;
+    p += i;
+    return *p;
+}
+
 void BattleUnit_Update(BattleUnit *unit)
 {
     int run = 0;
@@ -98,7 +134,8 @@ void BattleUnit_Update(BattleUnit *unit)
             Mat4A m;
             Model_GetWorldMatrixById(&((Base *)unit->actor)->model, 0x3E7, &m);
             Mat4A o;
-            Mat4_Set(&o, m.m[0], m.m[1], m.m[2], m.m[3], m.m[4], m.m[5], m.m[6], m.m[7], m.m[8], m.m[9], m.m[10], m.m[11], m.m[12], m.m[13], m.m[14], m.m[15]);
+            Mat4_Set(&o, m.m[0], m.m[1], m.m[2], m.m[3], m.m[4], m.m[5], m.m[6], m.m[7], m.m[8], m.m[9], m.m[10],
+                m.m[11], m.m[12], m.m[13], m.m[14], m.m[15]);
             V4 v(10.0f);
             Mat4A q;
             Vfpu_Mat4Identity(&q);

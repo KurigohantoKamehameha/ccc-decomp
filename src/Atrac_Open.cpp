@@ -10,6 +10,7 @@ extern "C" int sceAtracGetLoopStatus(int, int *, unsigned int *);
 extern "C" int sceAtracSetLoopNum(int, int);
 extern "C" int Atrac_Rewind(Atrac *, int *, int, int);
 extern "C" void Atrac_Close(Atrac *);
+
 extern "C" int Atrac_Open(Atrac *a)
 {
     int ok, n;
@@ -19,20 +20,26 @@ extern "C" int Atrac_Open(Atrac *a)
     if (a->memFile) {
         n = MemFile_Read(a->memFile, a->memFileSize, a->heapBuffer, 0, a->bufferSize);
     } else {
-        if (func_0897AA14(&a->binder)) ok = 0;
+        if (func_0897AA14(&a->binder))
+            ok = 0;
         n = File_ReadAsync(a->binder, a->name, a->heapBuffer, 0, a->bufferSize, 1);
     }
     a->atracId = -1;
     if (ok) {
         a->atracId = sceAtracSetDataAndGetID(a->heapBuffer, n);
-        if (a->atracId < 0) ok = 0;
-        else Atrac_Rewind(a, &a->f10, a->atracId, a->loopFiles[a->loopIndex]);
+        if (a->atracId < 0)
+            ok = 0;
+        else
+            Atrac_Rewind(a, &a->f10, a->atracId, a->loopFiles[a->loopIndex]);
     }
     if (ok && a->loop) {
         int st = 0;
         unsigned int lp = 0;
         sceAtracGetLoopStatus(a->atracId, &st, &lp);
-        int num = 0; if (a->loop == 1) num = -1; sceAtracSetLoopNum(a->atracId, num);
+        int num = 0;
+        if (a->loop == 1)
+            num = -1;
+        sceAtracSetLoopNum(a->atracId, num);
     }
     if (!ok) {
         Atrac_Close(a);

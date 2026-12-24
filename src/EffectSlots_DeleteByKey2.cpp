@@ -3,7 +3,9 @@
 
 extern "C" EffectSlot g_EffectSlots[1];
 extern "C" void Effect_Delete(Effect *);
-extern "C" void EffectSlots_DeleteByKey2(int key) {
+
+extern "C" void EffectSlots_DeleteByKey2(int key)
+{
     int i;
     EffectSlot *e;
     for (i = 0, e = g_EffectSlots; i < 36; i++, e++) {

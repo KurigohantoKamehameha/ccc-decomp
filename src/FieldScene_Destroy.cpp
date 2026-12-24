@@ -15,11 +15,13 @@ extern "C" void Choice_Close(void);
 extern "C" void FieldAsset_Clear(void);
 extern "C" void Bpt_Delete(void);
 extern "C" void FieldScene_DestroyStub(void);
+
 extern "C" void FieldScene_Destroy(void)
 {
     if (g_FieldScene) {
         FieldScene_Unload(g_FieldScene);
-        if (g_FieldScene->screenTask) ScriptTask_Release(g_FieldScene->screenTask);
+        if (g_FieldScene->screenTask)
+            ScriptTask_Release(g_FieldScene->screenTask);
         g_FieldScene->done = 1;
         g_FieldScene = 0;
         Chara_ReleaseCommon();

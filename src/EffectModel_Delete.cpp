@@ -4,9 +4,6 @@
 #include "game/motion.h"
 extern "C" char FileBuffer_vtable[1];
 
-
-
-
 extern "C" {
 void UvAnimData_Dtor(void *, int);
 void Motion_Dtor(void *, int);
@@ -14,7 +11,9 @@ void Model_Dtor(void *, int);
 void *Heap_Get(int);
 void Heap_FreeOrFail(void *, void *);
 void EffectHeap_Free(void *);
-void EffectModel_Delete(struct EffectModel *h) {
+
+void EffectModel_Delete(struct EffectModel *h)
+{
     if (h) {
         if (((struct UvAnimData *)h->uvAnim)) {
             struct UvAnimData *c = ((struct UvAnimData *)h->uvAnim);
@@ -28,7 +27,8 @@ void EffectModel_Delete(struct EffectModel *h) {
         }
         if (((struct Motion *)h->motion)) {
             struct Motion *b = ((struct Motion *)h->motion);
-            if (b->data) b->data = 0;
+            if (b->data)
+                b->data = 0;
             Motion_Dtor(b, 0);
             Heap_FreeOrFail(Heap_Get(3), b);
         }

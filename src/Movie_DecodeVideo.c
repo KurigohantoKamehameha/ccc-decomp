@@ -1,9 +1,23 @@
 #include "game/movie_time.h"
 
-typedef struct Au { int f0; int pts; } Au;
-typedef struct Stream { void *stream; Au *au; } Stream;
+typedef struct Au {
+    int f0;
+    int pts;
+} Au;
 
-typedef struct Detail { int f0; int f4; int w; int h; int f10[12]; } Detail;
+typedef struct Stream {
+    void *stream;
+    Au *au;
+} Stream;
+
+typedef struct Detail {
+    int f0;
+    int f4;
+    int w;
+    int h;
+    int f10[12];
+} Detail;
+
 extern int g_MovieDecodeTarget;
 int MovieVideo_GetFreeCount(void *b);
 int sceMpegGetAvcAu(void *mpeg, void *a, Au *au, int *attr);
@@ -15,6 +29,7 @@ void MovieTime_Push(MovieTime *c, int pts);
 void MovieTime_Pop(MovieTime *c, int *out);
 void MovieVideo_SetTime(void *b, int v);
 void MovieVideo_Push(void *b);
+
 int Movie_DecodeVideo(void *mpeg, Stream *st, MovieTime *c)
 {
     int buf;

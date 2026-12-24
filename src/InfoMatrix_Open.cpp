@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 struct T;
 extern "C" struct T *g_InfoMatrix;
+
 extern "C" bool InfoMatrix_Open(int a, int b)
 {
     if (!g_InfoMatrix) {

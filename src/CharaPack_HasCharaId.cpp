@@ -1,5 +1,6 @@
 extern "C" {
 #include "game/chara_pack_entry.h"
+
 int CharaPack_HasCharaId(int id)
 {
     CharaPackEntry *entry = 0;

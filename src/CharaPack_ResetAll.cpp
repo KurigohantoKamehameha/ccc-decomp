@@ -3,6 +3,7 @@ extern "C" {
 void CharaPackEntry_Ctor(CharaPackEntry *);
 void CharaPackEntry_Dtor(CharaPackEntry *, int);
 void CharaPack_Release2(CharaPackEntry *);
+
 void CharaPack_ResetAll(void)
 {
     CharaPackEntry *entry = 0;

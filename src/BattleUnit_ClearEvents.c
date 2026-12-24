@@ -2,6 +2,7 @@
 #include "game/script.h"
 
 typedef struct Camera Camera;
+
 typedef struct {
     unsigned int flags;
     char pad04[0x140];

@@ -46,5 +46,4 @@ void InfoMatrixEx_UpdateIcons(InfoMatrix *menu)
         Surface_SetResource(&menu->icons[4], g_InfoMatrixIconImages[index]);
     }
 }
-
 }

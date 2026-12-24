@@ -12,13 +12,16 @@ extern float cosf(float);
 extern float sinf(float);
 extern void sceGuDrawArray(int, int, int, void *, void *);
 extern void sceGuEnable(int);
-int GfxCmd_RunRing(GfxRingCmd *c) {
+
+int GfxCmd_RunRing(GfxRingCmd *c)
+{
     int i;
     TexColorVertex *b;
     void *k;
     float angle, add;
     k = Gfx_UseTexture(c->texture);
-    if (!k) sceGuDisable(9);
+    if (!k)
+        sceGuDisable(9);
     b = (TexColorVertex *)sceGuGetMemory(sizeof(TexColorVertex) * (c->segments * 4 + 1));
     Gfx_BindTexture(k, c->blend, c->texture);
     angle = 0.0f;
@@ -51,7 +54,8 @@ int GfxCmd_RunRing(GfxRingCmd *c) {
         angle += add;
         sceGuDrawArray(4, 0x80019F, 4, 0, &b[i]);
     }
-    if (!k) sceGuEnable(9);
+    if (!k)
+        sceGuEnable(9);
     return 1;
 }
 #ifdef __cplusplus

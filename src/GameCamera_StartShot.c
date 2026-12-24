@@ -5,6 +5,7 @@
 #include "game/game_camera.h"
 extern void GameCamera_SetShotSide(GameCamera *, int);
 extern void GameCamera_UpdateShot(GameCamera *);
+
 void GameCamera_StartShot(GameCamera *camera, int id)
 {
     Battle *b;

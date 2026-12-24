@@ -1,9 +1,26 @@
 #include "game/funcs.h"
 #include "game/script.h"
-typedef struct { float a; float b; float x; float y; float z; unsigned int flags; char p[8]; } Cell;
-typedef struct { unsigned int flags; char pad[0x34 - 4]; Cell c[13]; char tail[480 - 0x34 - 13 * 32]; } Row;
+
+typedef struct {
+    float a;
+    float b;
+    float x;
+    float y;
+    float z;
+    unsigned int flags;
+    char p[8];
+} Cell;
+
+typedef struct {
+    unsigned int flags;
+    char pad[0x34 - 4];
+    Cell c[13];
+    char tail[480 - 0x34 - 13 * 32];
+} Row;
+
 int Script_VarIndex(Script *s, int a);
 void RenderTask_AnimatePos(Script *s, int a, int b, int c, int d, int mode);
+
 int *ScriptOp_21(Script *s)
 {
     switch ((s->pc[0] >> 8) & 0xFF) {

@@ -1,6 +1,11 @@
 #include "game/layout_funcs.h"
 
-template<class T> struct R { T *p; R(T *q) : p(q) {} };
+template <class T> struct R {
+    T *p;
+
+    R(T *q) : p(q) {}
+};
+
 extern "C" void Layout_SetVar(Layout *layout, int var, int value)
 {
     if (var >= 0) {

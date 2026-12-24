@@ -1,1 +1,3 @@
-extern "C" void Task_UpdateDefault(void){ }
+extern "C" void Task_UpdateDefault(void)
+{
+}

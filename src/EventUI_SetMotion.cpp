@@ -1,6 +1,7 @@
 #include "game/event_ui.h"
 
-extern "C" int EventUI_PlayMotion(EventUI*, int, int);
+extern "C" int EventUI_PlayMotion(EventUI *, int, int);
+
 extern "C" int EventUI_SetMotion(EventUI *event, int motion, int p2)
 {
     event->motion = motion;

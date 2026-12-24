@@ -1,6 +1,7 @@
 #include "game/unit_events.h"
 
-extern "C" void BattleUnit_QueueShake(BattleUnit *owner, int index, int value, int extra, int flags, float first, float second)
+extern "C" void BattleUnit_QueueShake(
+    BattleUnit *owner, int index, int value, int extra, int flags, float first, float second)
 {
     if (index < 0) {
         return;

@@ -3,6 +3,7 @@
 #include "game/actor_funcs.h"
 extern "C" void Vfpu_Vec3Add(Vec3W *, Vec3W *, Vec3W *);
 extern "C" void GameCamera_ClampYaw(GameCamera *, Vec3W *);
+
 extern "C" void GameCamera_UpdateFixed(GameCamera *camera)
 {
     Vec3W pos;

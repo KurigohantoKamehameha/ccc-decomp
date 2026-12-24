@@ -2,6 +2,7 @@
 #include "game/game_camera.h"
 #include "game/actor_funcs.h"
 #include "game/game_flags.h"
+
 typedef struct {
     float fieldDistance;
     float fieldEyeHeight;
@@ -14,15 +15,19 @@ typedef struct {
     float dungeonTurnSpeed;
     float dungeonFov;
 } Data967;
+
 extern struct {
     int pauseMode;
     int flags;
 } g_GameState;
+
 extern Data967 *g_CameraParams;
 extern GameCamera *g_Camera;
 void GameCamera_SetFov(float, GameCamera *);
 void GameCamera_SetRoll(GameCamera *, float);
-void FieldScene_ResetCamera(int *obj) {
+
+void FieldScene_ResetCamera(int *obj)
+{
     Vec3WA rot;
     void *actor;
     rot.x = 0.0f;

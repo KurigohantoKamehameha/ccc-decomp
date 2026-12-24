@@ -2,6 +2,7 @@
 void LookAt_ReadHeadPose(void *, int);
 void LookAt_SetRange(void *, float);
 void LookAt_SetHold(void *);
+
 void LookAt_Suspend(void *p)
 {
     if (!F(unsigned char, 0x242)) {

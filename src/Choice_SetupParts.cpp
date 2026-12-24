@@ -6,8 +6,6 @@
 #include "game/mob.h"
 extern "C" {
 
-
-
 extern const char *D_08A29554[1];
 extern char D_089BCD20[1];
 extern int Mob_FindPart(MobLayout *, const char *);
@@ -17,11 +15,14 @@ extern void Task_SetEnabled(Choice *, int);
 extern void MenuIndicator_Init(void *);
 extern void Layout_SetPriority(void *, int);
 extern void Layout_SetLayer(void *, int);
-void Choice_SetupParts(Choice *s0, int s1) {
+
+void Choice_SetupParts(Choice *s0, int s1)
+{
     for (int zi = 0; zi < s0->rowCount; zi++) {
         int idx = Mob_FindPart(((MobLayout *)((Mob *)s0->mob)->layout), D_08A29554[zi]);
         if (idx >= 0) {
-            ((MobPart *)((MobLayout *)((Mob *)s0->mob)->layout)->parts)[idx].flags = ((MobPart *)((MobLayout *)((Mob *)s0->mob)->layout)->parts)[idx].flags & ~4;
+            ((MobPart *)((MobLayout *)((Mob *)s0->mob)->layout)->parts)[idx].flags =
+                ((MobPart *)((MobLayout *)((Mob *)s0->mob)->layout)->parts)[idx].flags & ~4;
         }
     }
     for (int zi = s0->rowCount; zi < 6; zi++) {
@@ -51,5 +52,4 @@ void Choice_SetupParts(Choice *s0, int s1) {
     Layout_SetPriority(s0->surface, 0xC);
     Layout_SetLayer(s0->surface, 0);
 }
-
 }

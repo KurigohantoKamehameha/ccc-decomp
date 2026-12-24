@@ -1,5 +1,6 @@
 #include "game/color_anim.h"
 #include "game/anim_timing.h"
+
 typedef struct {
     int frame;
     float r;
@@ -7,22 +8,31 @@ typedef struct {
     float b;
     float a;
 } Key;
+
 typedef struct {
     char pad00[0x28];
     unsigned char hasColor;
     unsigned char hasAlpha;
 } Track;
+
 extern Track *ColorAnim_FindKeys(ColorAnim *, int, Key **, Key **);
 extern float Vfpu_Fabsf(float);
 extern void Math_Lerp(float *, float, float, float);
-void ColorAnim_WriteColor(ColorAnim *a0, int a1, unsigned int *dst, float time) {
+
+void ColorAnim_WriteColor(ColorAnim *a0, int a1, unsigned int *dst, float time)
+{
     float rgba[4];
     Key *k0;
     Key *k1;
     float step;
     Track *tr;
     float t;
-    float z = 0.0f; step = ((AnimTiming *)a0->data)->frameTime; rgba[0] = z; rgba[1] = z; rgba[2] = z; rgba[3] = z;
+    float z = 0.0f;
+    step = ((AnimTiming *)a0->data)->frameTime;
+    rgba[0] = z;
+    rgba[1] = z;
+    rgba[2] = z;
+    rgba[3] = z;
     k0 = 0;
     k1 = 0;
     tr = ColorAnim_FindKeys(a0, a1, &k0, &k1);

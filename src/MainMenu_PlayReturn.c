@@ -3,6 +3,7 @@
 extern void Layout_PlayMotion(Layout *, int, int, int);
 extern void Layout_ResetParts(Layout *);
 extern void Layout_ClearFade(Layout *);
+
 void MainMenu_PlayReturn(MainMenu *menu)
 {
     int motion = 2;

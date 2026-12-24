@@ -2,11 +2,30 @@
 #include "game/layout.h"
 #include "game/battle_hud.h"
 
-struct BarData { int a, b, c, d; float e, f, g, h, i, j; int k, l, m, n, o, p; };
+struct BarData {
+    int a, b, c, d;
+    float e, f, g, h, i, j;
+    int k, l, m, n, o, p;
+};
 struct Bar;
 extern "C" void ScrollBarState_Dtor(void *, int);
 extern "C" void ScrollBarState_Assign(BarData *, const BarData *);
-struct Bar : BarData { ~Bar() { ScrollBarState_Dtor(this, 2); } Bar() {} void Set(const BarData *p) { BarData r; ScrollBarState_Assign(&r, p); *(BarData *)this = r; } Bar(const BarData &o) { *(BarData *)this = o; } };
+
+struct Bar : BarData {
+    ~Bar() { ScrollBarState_Dtor(this, 2); }
+
+    Bar() {}
+
+    void Set(const BarData *p)
+    {
+        BarData r;
+        ScrollBarState_Assign(&r, p);
+        *(BarData *)this = r;
+    }
+
+    Bar(const BarData &o) { *(BarData *)this = o; }
+};
+
 extern "C" {
 extern void *g_Sound;
 extern unsigned char g_BattleHelpVisible, g_SupportOpenHeld;
@@ -15,7 +34,12 @@ void Sound_PlaySeIndex(void *, int, bool, bool, int, int);
 int BattleHud_CountSupport(void *);
 void ScrollBar_SetupEx(BarData *, float, float, int, int, float, int, int);
 void ScrollBarState_Assign(BarData *, const BarData *);
-inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
+
+inline void Play(int id, bool ch)
+{
+    Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
+}
+
 void BattleHud_OpenSupport(BattleHud *hud, bool on)
 {
     if (on) {

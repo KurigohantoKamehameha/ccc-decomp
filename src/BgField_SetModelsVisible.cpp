@@ -7,7 +7,9 @@ struct Unit {
     char pad0[0x151];
     bool visible;
     char pad1[0x6C0 - 0x156];
+
     bool Active() const { return flags & 1; }
+
     void SetVisible(int v) { visible = v; }
 };
 
@@ -15,8 +17,8 @@ void BgField_SetModelsVisible(BgField *o, bool visible)
 {
     for (int i = 0; i < 5; i++) {
         Unit *u = &((Unit *)o->models)[i];
-        if (u && u->Active()) u->SetVisible(visible);
+        if (u && u->Active())
+            u->SetVisible(visible);
     }
 }
-
 }

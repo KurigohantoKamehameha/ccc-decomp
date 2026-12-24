@@ -4,13 +4,19 @@
 extern "C" {
 #endif
 
-
 extern EffectTrackPool g_EffectTrackPool;
 void EffectTrack_Clear(EffectTrack *);
-static inline void SetId(EffectTrack *e, short id) { e->id = id; }
-EffectTrack *EffectTrackPool_Take(void) {
+
+static inline void SetId(EffectTrack *e, short id)
+{
+    e->id = id;
+}
+
+EffectTrack *EffectTrackPool_Take(void)
+{
     if (g_EffectTrackPool.count < g_EffectTrackPool.capacity) {
-        int start = g_EffectTrackPool.last; int i = start;
+        int start = g_EffectTrackPool.last;
+        int i = start;
         for (;;) {
             EffectTrack *e = &g_EffectTrackPool.items[i];
             if (e->id < 0) {
@@ -23,7 +29,8 @@ EffectTrack *EffectTrackPool_Take(void) {
                 return r;
             }
             i = (i + 1) % g_EffectTrackPool.capacity;
-            if (i == start) break;
+            if (i == start)
+                break;
         }
     }
     return 0;

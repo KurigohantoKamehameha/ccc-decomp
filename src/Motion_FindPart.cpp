@@ -1,7 +1,17 @@
 #include "game/motion.h"
 
-struct Part { char pad00[0x28]; short id; char pad2A[0x26]; };
-struct MotionData { int frames; volatile int partCount; float step; Part *parts; };
+struct Part {
+    char pad00[0x28];
+    short id;
+    char pad2A[0x26];
+};
+
+struct MotionData {
+    int frames;
+    volatile int partCount;
+    float step;
+    Part *parts;
+};
 
 extern "C" int Motion_FindPart(Motion *motion, int id)
 {

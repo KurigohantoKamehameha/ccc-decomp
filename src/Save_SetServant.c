@@ -3,6 +3,7 @@
 extern void *CharaParam_FindIndex(int);
 extern void Save_RecalcParams(int);
 extern void Save_FillServantHpMp(void);
+
 void Save_SetServant(int id)
 {
     Save *s = &g_Save;

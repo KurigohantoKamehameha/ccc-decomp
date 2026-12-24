@@ -3,14 +3,30 @@
 #include "game/battle_hud.h"
 extern "C" {
 
-struct BattleHudView : BattleHud { void Set(int i, int v) { logSlots[i].a = v; logSlots[i].b = -1; logSlots[i].c = 0; logSlots[i].d = 2; } };
+struct BattleHudView : BattleHud {
+    void Set(int i, int v)
+    {
+        logSlots[i].a = v;
+        logSlots[i].b = -1;
+        logSlots[i].c = 0;
+        logSlots[i].d = 2;
+    }
+};
+
 extern void *g_Sound;
 int Battle_SetUnitAction(Battle *, int, int, bool, bool, int);
 void Battle_PrepareUnitHit(Battle *, int, int, int);
 void BattleHud_ShowExtraAttack(BattleHudView *);
 void Sound_PlaySeIndex(void *, int, int, int, int, int);
 void Battle_PlayExtraAttackTalk(int, int, BattleUnit *, int);
-inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
+
+inline BattleUnit *At(BattleUnit **u, int i)
+{
+    if (i < 0 || i >= 4)
+        return 0;
+    return u[i];
+}
+
 void Battle_StartExtraAttack(Battle *battle)
 {
     BattleUnit *unit = At(battle->units, battle->extraAttacker);
@@ -36,7 +52,8 @@ void Battle_StartExtraAttack(Battle *battle)
     h->logFrame = 0;
     h->logId = 0;
     if (battle->extraAttacker == 0) {
-        ((BattleHudView *)battle->hud)->Set(battle->extraAttacker, (battle->side[battle->extraAttacker].chainCount - 1) % 6 + 1);
+        ((BattleHudView *)battle->hud)
+            ->Set(battle->extraAttacker, (battle->side[battle->extraAttacker].chainCount - 1) % 6 + 1);
     }
     Battle_PlayExtraAttackTalk(n, battle->extraAttacker, unit, f4);
 }

@@ -14,6 +14,7 @@ void StatusMenu_SetPhase(void *, int);
 void StatusMenu_SetState(void *, const char *, int);
 void MenuInput_SelectUpDown(void *, int, int, int);
 int Se_Play(int);
+
 void StatusMenu_UpdateMain(StatusMenu *menu)
 {
     switch (menu->state.phase) {

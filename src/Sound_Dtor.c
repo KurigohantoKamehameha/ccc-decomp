@@ -6,6 +6,7 @@ void Sound_ReleaseAllBanks(Sound *);
 void Sound_CloseStreams(Sound *);
 void Sound_Shutdown(Sound *);
 void List_ClearNoFail_089A51C0(Sound *);
+
 void Sound_Dtor(Sound *s, int flag)
 {
     if (s) {
@@ -15,7 +16,9 @@ void Sound_Dtor(Sound *s, int flag)
         g_Sound = 0;
         Sound_Shutdown(s);
         List_ClearNoFail_089A51C0(s);
-        if (s->bankList) Mem_Free(s->bankList);
-        if (flag & 1) Mem_Free(s);
+        if (s->bankList)
+            Mem_Free(s->bankList);
+        if (flag & 1)
+            Mem_Free(s);
     }
 }

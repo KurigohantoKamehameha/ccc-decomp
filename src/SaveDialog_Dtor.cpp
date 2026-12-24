@@ -6,11 +6,18 @@ void Heap_FreeOrFail(void *, void *);
 void SaveDialog_FreeIcons(SaveDialog *);
 void Mem_Free(void *);
 }
+
 struct Holder {
     int flags;
     SaveDialog *self;
-    Holder(SaveDialog *s, int f) { self = s; flags = f; }
+
+    Holder(SaveDialog *s, int f)
+    {
+        self = s;
+        flags = f;
+    }
 };
+
 extern "C" void SaveDialog_Dtor(SaveDialog *self, int flags)
 {
     int g = flags;

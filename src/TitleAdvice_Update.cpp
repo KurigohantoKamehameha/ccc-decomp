@@ -2,6 +2,7 @@ extern "C" {
 
 #include "game/pad.h"
 #include "game/title_advice.h"
+
 struct Animation {
     unsigned int flags;
     void *layout;
@@ -22,7 +23,8 @@ void TitleAdvice_Update(TitleAdvice *advice)
 {
     switch (advice->state) {
     case 0:
-        if (Pak_PendingCount()) break;
+        if (Pak_PendingCount())
+            break;
         Advice_LoadAssets(advice);
         advice->state = 10;
     case 10:
@@ -32,7 +34,8 @@ void TitleAdvice_Update(TitleAdvice *advice)
             advice->step = 11;
             break;
         case 11:
-            if (((Animation *)advice->mob)->flags & 2) advice->step = 12;
+            if (((Animation *)advice->mob)->flags & 2)
+                advice->step = 12;
             break;
         case 12:
             ++advice->stepFrames;
@@ -73,5 +76,4 @@ void TitleAdvice_Update(TitleAdvice *advice)
         break;
     }
 }
-
 }

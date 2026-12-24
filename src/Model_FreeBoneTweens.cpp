@@ -3,4 +3,17 @@
 #include "game/model.h"
 #include "game/model_parts.h"
 
-extern "C" void Model_FreeBoneTweens(Model *s){ if (((ModelPartCmds *)s->parts)) { if (((ModelData *)s->data)) { for (int i = 0; i < ((ModelData *)s->data)->meshCount; i++) { if (((ModelPartCmds *)s->parts)[i].tweens) { Mem_Free(((ModelPartCmds *)s->parts)[i].tweens); ((ModelPartCmds *)s->parts)[i].tweens = 0; } } } s->flags &= ~0x200; } }
+extern "C" void Model_FreeBoneTweens(Model *s)
+{
+    if (((ModelPartCmds *)s->parts)) {
+        if (((ModelData *)s->data)) {
+            for (int i = 0; i < ((ModelData *)s->data)->meshCount; i++) {
+                if (((ModelPartCmds *)s->parts)[i].tweens) {
+                    Mem_Free(((ModelPartCmds *)s->parts)[i].tweens);
+                    ((ModelPartCmds *)s->parts)[i].tweens = 0;
+                }
+            }
+        }
+        s->flags &= ~0x200;
+    }
+}

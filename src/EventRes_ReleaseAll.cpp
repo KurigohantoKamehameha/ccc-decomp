@@ -8,12 +8,57 @@
 #include "game/actor_funcs.h"
 extern "C" void File_Free(void *);
 
-struct A { char p0[0x14]; int id; char p18[0x3D8]; char s3F0[0x80]; Motion *motion; char p474[0xC1]; unsigned char b535; char p536[0x3A6]; MotionSet *motionSet; };
+struct A {
+    char p0[0x14];
+    int id;
+    char p18[0x3D8];
+    char s3F0[0x80];
+    Motion *motion;
+    char p474[0xC1];
+    unsigned char b535;
+    char p536[0x3A6];
+    MotionSet *motionSet;
+};
 
-extern "C" { extern GameCamera *g_Camera; extern int g_Sound; void CamBank_Delete(int); void Sound_FreeBank(int, int); void EffectSystem_RemovePack(void *); void File_Free(void *); void *CharaData_Find(int); void EventRes_AddMotionStart(EventRes *, int, int, int, bool); void Model_RemoveMotion(void *, Motion *); void MotionPak_Release(MotionPak *); void *memset(void *, int, unsigned); void TexBank_Free(int); void Chara_ReleaseResources(A *, int); void CharaData_Free(void *); void CharaPack_ReleaseByCharaId(int); }
-inline int Mid(A *a) { if (a->motion) return a->motion->id; return -1; }
-inline void Del(Task *&p) { if (p) { delete p; p = 0; } }
-inline void Del2(Task *p) { if (p) delete p; }
+extern "C" {
+extern GameCamera *g_Camera;
+extern int g_Sound;
+void CamBank_Delete(int);
+void Sound_FreeBank(int, int);
+void EffectSystem_RemovePack(void *);
+void File_Free(void *);
+void *CharaData_Find(int);
+void EventRes_AddMotionStart(EventRes *, int, int, int, bool);
+void Model_RemoveMotion(void *, Motion *);
+void MotionPak_Release(MotionPak *);
+void *memset(void *, int, unsigned);
+void TexBank_Free(int);
+void Chara_ReleaseResources(A *, int);
+void CharaData_Free(void *);
+void CharaPack_ReleaseByCharaId(int);
+}
+
+inline int Mid(A *a)
+{
+    if (a->motion)
+        return a->motion->id;
+    return -1;
+}
+
+inline void Del(Task *&p)
+{
+    if (p) {
+        delete p;
+        p = 0;
+    }
+}
+
+inline void Del2(Task *p)
+{
+    if (p)
+        delete p;
+}
+
 extern "C" void EventRes_ReleaseAll(EventRes *r, unsigned char ev)
 {
     if (r->camBankCount > 0) {
@@ -92,7 +137,8 @@ extern "C" void EventRes_ReleaseAll(EventRes *r, unsigned char ev)
     if (r->modelCount > 0) {
         for (int i = 0; i < 10; i++) {
             if (((Task *)r->models[i].model)) {
-                if (((Task *)r->models[i].model)) delete ((Task *)r->models[i].model);
+                if (((Task *)r->models[i].model))
+                    delete ((Task *)r->models[i].model);
                 r->models[i].model = (void *)0;
                 r->models[i].f0 = -1;
             }
@@ -103,9 +149,11 @@ extern "C" void EventRes_ReleaseAll(EventRes *r, unsigned char ev)
         for (int i = 0; i < 7; i++) {
             if (r->actors[i].handle >= 0) {
                 A *a = (A *)Actor_FindById(r->actors[i].handle);
-                if (a) Chara_ReleaseResources(a, 1);
+                if (a)
+                    Chara_ReleaseResources(a, 1);
                 void *d = CharaData_Find(r->actors[i].handle);
-                if (d) CharaData_Free(d);
+                if (d)
+                    CharaData_Free(d);
                 CharaPack_ReleaseByCharaId(r->actors[i].handle);
                 r->actors[i].handle = -1;
             }

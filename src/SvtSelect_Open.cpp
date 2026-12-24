@@ -3,6 +3,7 @@
 extern "C" struct SvtSelect *g_SvtSelect;
 extern "C" void *Mem_New(unsigned);
 extern "C" void SvtSelect_Ctor(struct SvtSelect *);
+
 extern "C" bool SvtSelect_Open(void)
 {
     if (!g_SvtSelect) {

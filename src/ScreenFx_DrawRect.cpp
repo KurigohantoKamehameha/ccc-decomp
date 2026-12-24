@@ -1,10 +1,29 @@
 extern "C" {
-struct Vtx { short u, v, x, y, z; };
-struct Rc { int x0, y0, x1, y1; };
+struct Vtx {
+    short u, v, x, y, z;
+};
+
+struct Rc {
+    int x0, y0, x1, y1;
+};
+
 extern int g_GuPixelFormat;
-char *sceGeEdramGetAddr(void); void sceGuTexImage(int, int, int, int, void *); void sceGuDrawBufferList(int, int, int); void *sceGuGetMemory(int); void sceGuDrawArray(int, int, int, void *, void *);
-inline int Min(int a, int b) { return a > b ? b : a; }
-inline int Conv(int a, int b) { return a * b / 512; }
+char *sceGeEdramGetAddr(void);
+void sceGuTexImage(int, int, int, int, void *);
+void sceGuDrawBufferList(int, int, int);
+void *sceGuGetMemory(int);
+void sceGuDrawArray(int, int, int, void *, void *);
+
+inline int Min(int a, int b)
+{
+    return a > b ? b : a;
+}
+
+inline int Conv(int a, int b)
+{
+    return a * b / 512;
+}
+
 void ScreenFx_DrawRect(int buf, int bw, int off, int size, Rc *dst, Rc *src)
 {
     sceGuTexImage(0, size, size, size, sceGeEdramGetAddr() + off);
@@ -25,7 +44,8 @@ void ScreenFx_DrawRect(int buf, int bw, int off, int size, Rc *dst, Rc *src)
         int e = h + i;
         v[1].u = e;
         v[1].v = Conv(src->y1, size);
-        int x = (e - Conv(src->x0, size)) * dw / sw; v[1].x = x + Conv(dst->x0, bw);
+        int x = (e - Conv(src->x0, size)) * dw / sw;
+        v[1].x = x + Conv(dst->x0, bw);
         v[1].y = Conv(dst->y1, bw);
         v[1].z = 0;
         sceGuDrawArray(6, 0x800102, 2, 0, v);

@@ -5,6 +5,7 @@
 
 typedef union {
     unsigned int word;
+
     struct {
         unsigned char : 8;
         unsigned char : 8;
@@ -33,8 +34,10 @@ void MainMenu_UpdateDigits(unsigned char *screen)
         Layout *layout = screen + 0x120;
         int part = Layout_FindPart(layout, s_main_no_00_01);
         int tens = value / 10;
-        if (tens < 0) tens = 0;
-        else if (tens >= 10) tens = 9;
+        if (tens < 0)
+            tens = 0;
+        else if (tens >= 10)
+            tens = 9;
         Layout_SetPart(layout, part, g_MainMenuDigitImages[tens]);
         if (!tens) {
             Opacity dim;

@@ -2,6 +2,7 @@
 
 extern struct EquipMenu *g_EquipMenu;
 void EquipMenu_SetParam(void *, EquipMenuParams *);
+
 void EquipMenu_Start(void)
 {
     if (g_EquipMenu) {

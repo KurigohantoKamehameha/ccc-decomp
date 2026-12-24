@@ -7,13 +7,13 @@ struct __attribute__((aligned(16))) DigitSize {
     float height;
 };
 
-}
+} // namespace
 
 extern "C" const int g_ShopDigitImages[10];
 extern "C" const float g_SmallDigitWidth;
 extern "C" const float D_089B85DC;
-extern "C" void Number_DrawEx(const int *, const DigitSize *, const Vec2 *,
-                             int, int, int, int, int, int, unsigned char, int);
+extern "C" void Number_DrawEx(
+    const int *, const DigitSize *, const Vec2 *, int, int, int, int, int, int, unsigned char, int);
 
 static inline DigitSize CounterDigitSize()
 {

@@ -2,7 +2,12 @@
 
 extern "C" {
 int Chara_GetHp(Actor *);
-inline int Dead(Actor *a) { return a->flags & ACTOR_DEFEATED; }
+
+inline int Dead(Actor *a)
+{
+    return a->flags & ACTOR_DEFEATED;
+}
+
 int Party_IsDown(void)
 {
     Actor *a = Actor_FindByKind(0);

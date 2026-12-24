@@ -6,13 +6,16 @@ int memset();
 
 unsigned int Command_FormatBoostMp(EquipParam *equip)
 {
-  unsigned int uVar1;
+    unsigned int uVar1;
 
-  if (!equip) {
-    return 0;
-  }
-  uVar1 = equip->maxMp;
-  memset(0x8a2e2a0,0,0x100);
-  sprintf(0x8a2e2a0,D_089BB8D4,uVar1);
-  { int ret_v = 0x8a2e2a0; return ret_v; }
+    if (!equip) {
+        return 0;
+    }
+    uVar1 = equip->maxMp;
+    memset(0x8a2e2a0, 0, 0x100);
+    sprintf(0x8a2e2a0, D_089BB8D4, uVar1);
+    {
+        int ret_v = 0x8a2e2a0;
+        return ret_v;
+    }
 }

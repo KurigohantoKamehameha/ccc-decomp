@@ -3,7 +3,19 @@
 #include "game/script_context.h"
 #include "game/vec.h"
 #include "game/script.h"
-struct AI { float facingArc, pathRange, facingArc2, pathRange2; int pad10; int alertTime; float pathRange3; char p1C[0xC]; int pauseRate; int pauseMin; int pauseMax; char p34[0x8]; float pathRange4; };
+
+struct AI {
+    float facingArc, pathRange, facingArc2, pathRange2;
+    int pad10;
+    int alertTime;
+    float pathRange3;
+    char p1C[0xC];
+    int pauseRate;
+    int pauseMin;
+    int pauseMax;
+    char p34[0x8];
+    float pathRange4;
+};
 
 struct Act {
     char p0[0x18];
@@ -44,11 +56,20 @@ struct Act {
     char name[0x90];
     Vec3WA pos;
 };
-struct Obj { char p[0x170]; Vec3WA pos; };
+
+struct Obj {
+    char p[0x170];
+    Vec3WA pos;
+};
 
 extern "C" ScriptContext g_ScriptContext;
 extern "C" char *g_Camera;
-struct AMgr { char pad[0x2520]; DListNode list; };
+
+struct AMgr {
+    char pad[0x2520];
+    DListNode list;
+};
+
 extern "C" AMgr g_ActorMgr;
 extern "C" unsigned int strlen(const char *);
 extern "C" int strcmp(const char *, const char *);
@@ -94,31 +115,225 @@ extern "C" void Actor_HaltMove(Act *);
 extern "C" int Actor_IsMoveDone(Act *);
 extern "C" int Actor_IsOnPath(Act *);
 extern "C" int Actor_IsTargetable(void *, int);
-inline void SubTo(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3A r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void NormTo(Vec3WA &o, const Vec3WA &v) { Vec3A r; Vfpu_Vec3Normalize(&r, &v); o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void ScaleTo(Vec3WA &o, const Vec3WA &v, float f) { const Vec3WA *pv = &v; Vec3A r; Vfpu_Vec3Scale(&r, pv, f); o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void AddTo(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { const Vec3WA *pb = &b; Vec3A r; Vfpu_Vec3Add(&r, &a, pb); o.x = r.x; o.y = r.y; o.z = r.z; }
-inline Vec4A Xform(Mat4A &m, const Vec3WA &v) { Vec4A o; Vec4A q; q.x = v.x; q.y = v.y; q.z = v.z; q.w = 1.0f; Vfpu_Mat4TransformVec4(&o, &m, &q); return o; }
-inline void Proj2(Mat4A &m, const Vec3WA &v, float &x, float &z) { Vec4A o; Vec4A q; q.x = v.x; q.y = v.y; q.z = v.z; q.w = 1.0f; Vfpu_Mat4TransformVec4(&o, &m, &q); if (o.w == 0.0f) { x = o.x; z = o.z; } else { x = o.x / o.w; z = o.z / o.w; } }
-inline void Proj3(Mat4A &m, const Vec3WA &v, float &x, float &y, float &z) { Vec4A o; Vec4A q; q.x = v.x; q.y = v.y; q.z = v.z; q.w = 1.0f; Vfpu_Mat4TransformVec4(&o, &m, &q); if (o.w == 0.0f) { x = o.x; y = o.y; z = o.z; } else { y = o.y / o.w; x = o.x / o.w; z = o.z / o.w; } }
-inline void ProjP(Mat4A &m, const Vec3WA &v, Vec3WA &r) { Vec4A o; Vec4A q; q.x = v.x; q.y = v.y; q.z = v.z; q.w = 1.0f; Vfpu_Mat4TransformVec4(&o, &m, &q); if (o.w != 0.0f) { r.x = o.x / o.w; r.y = o.y / o.w; r.z = o.z / o.w; } else { r.x = o.x; r.y = o.y; r.z = o.z; } }
-inline void ScaleP(Vec3WA &out, const Vec3WA &v, float f) { Vec3WA o; Vec3A r; Vfpu_Vec3Scale(&r, &v, f); o.x = r.x; o.y = r.y; o.z = r.z; out = o; }
-inline bool Eq(const Vec3WA &a, const Vec3WA &b) { return a.x == b.x && a.y == b.y && a.z == b.z; }
-inline float MaxF(float a, float b) { float r = b; if (!(a < b)) r = a; return r; }
-inline float MinF(float a, float b) { float r = b; if (a <= b) r = a; return r; }
-inline float ClampR(const float &v, const float &lo, const float &hi) { return v < lo ? lo : (v <= hi ? v : hi); }
-inline float Clamp3(const float &v) { return ClampR(v, 0.0f, 3.0f); }
-inline float Len(const Vec3WA &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
+
+inline void SubTo(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
+{
+    Vec3A r;
+    Vfpu_Vec3Sub(&r, &a, &b);
+    o.x = r.x;
+    o.y = r.y;
+    o.z = r.z;
+}
+
+inline void NormTo(Vec3WA &o, const Vec3WA &v)
+{
+    Vec3A r;
+    Vfpu_Vec3Normalize(&r, &v);
+    o.x = r.x;
+    o.y = r.y;
+    o.z = r.z;
+}
+
+inline void ScaleTo(Vec3WA &o, const Vec3WA &v, float f)
+{
+    const Vec3WA *pv = &v;
+    Vec3A r;
+    Vfpu_Vec3Scale(&r, pv, f);
+    o.x = r.x;
+    o.y = r.y;
+    o.z = r.z;
+}
+
+inline void AddTo(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
+{
+    const Vec3WA *pb = &b;
+    Vec3A r;
+    Vfpu_Vec3Add(&r, &a, pb);
+    o.x = r.x;
+    o.y = r.y;
+    o.z = r.z;
+}
+
+inline Vec4A Xform(Mat4A &m, const Vec3WA &v)
+{
+    Vec4A o;
+    Vec4A q;
+    q.x = v.x;
+    q.y = v.y;
+    q.z = v.z;
+    q.w = 1.0f;
+    Vfpu_Mat4TransformVec4(&o, &m, &q);
+    return o;
+}
+
+inline void Proj2(Mat4A &m, const Vec3WA &v, float &x, float &z)
+{
+    Vec4A o;
+    Vec4A q;
+    q.x = v.x;
+    q.y = v.y;
+    q.z = v.z;
+    q.w = 1.0f;
+    Vfpu_Mat4TransformVec4(&o, &m, &q);
+    if (o.w == 0.0f) {
+        x = o.x;
+        z = o.z;
+    } else {
+        x = o.x / o.w;
+        z = o.z / o.w;
+    }
+}
+
+inline void Proj3(Mat4A &m, const Vec3WA &v, float &x, float &y, float &z)
+{
+    Vec4A o;
+    Vec4A q;
+    q.x = v.x;
+    q.y = v.y;
+    q.z = v.z;
+    q.w = 1.0f;
+    Vfpu_Mat4TransformVec4(&o, &m, &q);
+    if (o.w == 0.0f) {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+    } else {
+        y = o.y / o.w;
+        x = o.x / o.w;
+        z = o.z / o.w;
+    }
+}
+
+inline void ProjP(Mat4A &m, const Vec3WA &v, Vec3WA &r)
+{
+    Vec4A o;
+    Vec4A q;
+    q.x = v.x;
+    q.y = v.y;
+    q.z = v.z;
+    q.w = 1.0f;
+    Vfpu_Mat4TransformVec4(&o, &m, &q);
+    if (o.w != 0.0f) {
+        r.x = o.x / o.w;
+        r.y = o.y / o.w;
+        r.z = o.z / o.w;
+    } else {
+        r.x = o.x;
+        r.y = o.y;
+        r.z = o.z;
+    }
+}
+
+inline void ScaleP(Vec3WA &out, const Vec3WA &v, float f)
+{
+    Vec3WA o;
+    Vec3A r;
+    Vfpu_Vec3Scale(&r, &v, f);
+    o.x = r.x;
+    o.y = r.y;
+    o.z = r.z;
+    out = o;
+}
+
+inline bool Eq(const Vec3WA &a, const Vec3WA &b)
+{
+    return a.x == b.x && a.y == b.y && a.z == b.z;
+}
+
+inline float MaxF(float a, float b)
+{
+    float r = b;
+    if (!(a < b))
+        r = a;
+    return r;
+}
+
+inline float MinF(float a, float b)
+{
+    float r = b;
+    if (a <= b)
+        r = a;
+    return r;
+}
+
+inline float ClampR(const float &v, const float &lo, const float &hi)
+{
+    return v < lo ? lo : (v <= hi ? v : hi);
+}
+
+inline float Clamp3(const float &v)
+{
+    return ClampR(v, 0.0f, 3.0f);
+}
+
+inline float Len(const Vec3WA &v)
+{
+    return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
+}
+
 #define A ((Act *)g_ScriptContext.actor)
 #define FAR 99999.0f
-#define SETFAR(dst) do { Vec3WA f_; Vec3WA *pf_ = &f_; f_.x = FAR; f_.y = FAR; f_.z = FAR; dst = f_; } while (0)
-#define SKIPSTR() do { int *q_ = s->pc; int n_ = strlen((const char *)q_) + 1; s->pc = q_ + ((n_ + 3) & ~3) / 4; } while (0)
-inline void ScaleE(Vec3WA &o, const Vec3WA &v, float *&f) { const Vec3WA *pv = &v; Vec3A r; Vfpu_Vec3Scale(&r, pv, *f); o.x = r.x; o.y = r.y; o.z = r.z; }
-inline DListNode *First(AMgr *m) { return m->list.next; }
-inline DListNode *End(AMgr *m) { return &m->list; }
-inline void Fin(Script *s, void *best, Vec3WA *dst) { if (best) { Actor_GetPos(best, dst); s->res2 = s->res = 1; } else { SETFAR(*dst); } }
-inline void FinR(Script *s, void *best, Vec3WA &dst) { if (best) { Actor_GetPos(best, &dst); s->res2 = s->res = 1; } else { SETFAR(dst); } }
-inline DListNode *Head(AMgr *m) { return &m->list; }
+#define SETFAR(dst)                                                                                                    \
+    do {                                                                                                               \
+        Vec3WA f_;                                                                                                     \
+        Vec3WA *pf_ = &f_;                                                                                             \
+        f_.x = FAR;                                                                                                    \
+        f_.y = FAR;                                                                                                    \
+        f_.z = FAR;                                                                                                    \
+        dst = f_;                                                                                                      \
+    } while (0)
+#define SKIPSTR()                                                                                                      \
+    do {                                                                                                               \
+        int *q_ = s->pc;                                                                                               \
+        int n_ = strlen((const char *)q_) + 1;                                                                         \
+        s->pc = q_ + ((n_ + 3) & ~3) / 4;                                                                              \
+    } while (0)
+
+inline void ScaleE(Vec3WA &o, const Vec3WA &v, float *&f)
+{
+    const Vec3WA *pv = &v;
+    Vec3A r;
+    Vfpu_Vec3Scale(&r, pv, *f);
+    o.x = r.x;
+    o.y = r.y;
+    o.z = r.z;
+}
+
+inline DListNode *First(AMgr *m)
+{
+    return m->list.next;
+}
+
+inline DListNode *End(AMgr *m)
+{
+    return &m->list;
+}
+
+inline void Fin(Script *s, void *best, Vec3WA *dst)
+{
+    if (best) {
+        Actor_GetPos(best, dst);
+        s->res2 = s->res = 1;
+    } else {
+        SETFAR(*dst);
+    }
+}
+
+inline void FinR(Script *s, void *best, Vec3WA &dst)
+{
+    if (best) {
+        Actor_GetPos(best, &dst);
+        s->res2 = s->res = 1;
+    } else {
+        SETFAR(dst);
+    }
+}
+
+inline DListNode *Head(AMgr *m)
+{
+    return &m->list;
+}
+
 extern "C" int *ScriptOp_19(Script *s)
 {
     int zr;
@@ -388,21 +603,47 @@ extern "C" int *ScriptOp_19(Script *s)
             pl->tgt = pl->save;
             break;
         case 9: {
-            Vec3WA q; Vec3WA t; void *best; DListNode *n; float bd; Vec3WA *dst;
-            bd = 99999.9f; best = 0; Actor_GetPos(pl, &p); DListNode *l = &g_ActorMgr.list; Act *self = pl; n = g_ActorMgr.list.next; dst = &self->tgt; for (; n != l; n = n->next) {
+            Vec3WA q;
+            Vec3WA t;
+            void *best;
+            DListNode *n;
+            float bd;
+            Vec3WA *dst;
+            bd = 99999.9f;
+            best = 0;
+            Actor_GetPos(pl, &p);
+            DListNode *l = &g_ActorMgr.list;
+            Act *self = pl;
+            n = g_ActorMgr.list.next;
+            dst = &self->tgt;
+            for (; n != l; n = n->next) {
                 void *o = n->data;
                 float d;
-                if (*(int *)((char *)o + 0xC) == 2) continue;
-                if (*(int *)((char *)o + 0xC) == 3 || !Actor_IsTargetable(o, 0)) continue;
+                if (*(int *)((char *)o + 0xC) == 2)
+                    continue;
+                if (*(int *)((char *)o + 0xC) == 3 || !Actor_IsTargetable(o, 0))
+                    continue;
                 Actor_GetPos(o, &q);
                 int k = NavGrid_GetDistance(BgField_GetNavigation(), &p, &q);
-                if (-1 == k || k < 4) { Vec3WA u; Vec3WA *pu = &u; SubTo(u, p, q); t = u; d = Len(t); }
-                else d = (float)(k << 2);
-                if (d > bd) continue;
+                if (-1 == k || k < 4) {
+                    Vec3WA u;
+                    Vec3WA *pu = &u;
+                    SubTo(u, p, q);
+                    t = u;
+                    d = Len(t);
+                } else
+                    d = (float)(k << 2);
+                if (d > bd)
+                    continue;
                 bd = d;
                 best = o;
             }
-            if (best) { Actor_GetPos(best, dst); s->res2 = s->res = 1; } else { SETFAR(*dst); }
+            if (best) {
+                Actor_GetPos(best, dst);
+                s->res2 = s->res = 1;
+            } else {
+                SETFAR(*dst);
+            }
             break;
         }
         case 10: {
@@ -626,8 +867,7 @@ extern "C" int *ScriptOp_19(Script *s)
             zar = NavGrid_GetDistance(BgField_GetNavigation(), &p, &t);
             if (zar < 2) {
                 okFlag = 1;
-            }
-            else if (zar < 4) {
+            } else if (zar < 4) {
                 void *w;
                 w = BgField_GetCollisionList();
                 Vec3WA a0;
@@ -882,17 +1122,32 @@ extern "C" int *ScriptOp_19(Script *s)
         for (n = g_ActorMgr.list.next; n != &g_ActorMgr.list; n = n->next) {
             void *o = n->data;
             float d;
-            if (strcmp((char *)o + 0x990, (char *)s->pc + 4) != 0 || !Actor_IsTargetable(o, 0)) continue;
+            if (strcmp((char *)o + 0x990, (char *)s->pc + 4) != 0 || !Actor_IsTargetable(o, 0))
+                continue;
             Actor_GetPos(o, &q);
             int k = NavGrid_GetDistance(BgField_GetNavigation(), &p, &q);
-            if (k == -1 || k < 4) { Vec3WA u; Vec3WA *pu = &u; SubTo(u, p, q); t = u; d = Len(t); }
-            else d = (float)(k << 2);
-            if (d > bd) continue; bd = d; best = o;
+            if (k == -1 || k < 4) {
+                Vec3WA u;
+                Vec3WA *pu = &u;
+                SubTo(u, p, q);
+                t = u;
+                d = Len(t);
+            } else
+                d = (float)(k << 2);
+            if (d > bd)
+                continue;
+            bd = d;
+            best = o;
         }
-        if (best) { Actor_GetPos(best, &pl->tgt); s->res2 = s->res = 1; }
-        else { SETFAR(pl->tgt); }
+        if (best) {
+            Actor_GetPos(best, &pl->tgt);
+            s->res2 = s->res = 1;
+        } else {
+            SETFAR(pl->tgt);
+        }
         int n_;
-        s->pc = (int *)((char *)s->pc + (((((n_ = strlen((char *)s->pc + 4) + 1) + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
+        s->pc = (int *)((char *)s->pc +
+                        (((((n_ = strlen((char *)s->pc + 4) + 1) + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
         break;
     }
     case 42: {

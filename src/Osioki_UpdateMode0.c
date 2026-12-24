@@ -2,10 +2,15 @@
 #include "game/layout.h"
 extern int Layout_IsMotionStop(Layout *);
 extern void Osioki_SetParam(OsiokiProperty *property, const OsiokiValue *value);
+
 void Osioki_UpdateMode0(OsiokiScreen *screen)
 {
     if (*(int *)((char *)screen + 0x340) == 0) {
-        struct { OsiokiValue next; OsiokiScreen *owner; } local;
+        struct {
+            OsiokiValue next;
+            OsiokiScreen *owner;
+        } local;
+
         OsiokiScreen *owner;
         local.owner = screen;
         int ready = Layout_IsMotionStop((char *)screen + 0x50);

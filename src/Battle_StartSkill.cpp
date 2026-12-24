@@ -1,4 +1,5 @@
 #include "game/battle.h"
+
 struct Params {
     unsigned char f0;
     int f4;
@@ -6,6 +7,7 @@ struct Params {
     int fC, f10, f14;
     float f18, f1C, f20, f24, f28, f2C, f30;
     int f34, f38;
+
     Params()
     {
         f0 = 0;
@@ -25,7 +27,9 @@ struct Params {
         f30 = -1.0f;
     }
 };
+
 extern "C" void BattleUnit_StartSkill(BattleUnit *, int, Params *);
+
 extern "C" void Battle_StartSkill(Battle *battle, int index, int id)
 {
     Params params;

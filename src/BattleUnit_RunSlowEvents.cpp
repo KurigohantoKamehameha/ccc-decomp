@@ -1,6 +1,7 @@
 #include "game/unit_events.h"
 
 extern "C" void BattleUnit_StartSlow(BattleUnit *, int, int, int);
+
 extern "C" int BattleUnit_RunSlowEvents(BattleUnit *unit)
 {
     if (unit->events11EC.size()) {

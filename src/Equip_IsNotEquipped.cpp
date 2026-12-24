@@ -1,6 +1,7 @@
 extern "C" int Equip_GetSlot0();
 extern "C" int Equip_GetSlot1();
 extern "C" int Equip_IsSame(int, int);
+
 extern "C" int Equip_IsNotEquipped(int p0)
 {
     if (p0 == 0) {

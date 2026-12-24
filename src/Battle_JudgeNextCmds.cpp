@@ -1,5 +1,6 @@
 #include "game/battle.h"
 #include "game/battle_unit.h"
+
 struct BattleUnitView : BattleUnit {
     bool Has() { return (condFlags & 0x10) != 0; }
 };
@@ -13,8 +14,19 @@ int Battle_JudgeSkills(Battle *, int *, int, unsigned char *);
 int Battle_IsUnitUp(Battle *, int, int);
 int Battle_JudgeCmds(Battle *, int *);
 }
-inline BattleUnitView *At(BattleUnitView **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
-inline int At2(int *c, int i) { return c[i]; }
+
+inline BattleUnitView *At(BattleUnitView **u, int i)
+{
+    if (i < 0 || i >= 4)
+        return 0;
+    return u[i];
+}
+
+inline int At2(int *c, int i)
+{
+    return c[i];
+}
+
 extern "C" void Battle_JudgeNextCmds(Battle *battle)
 {
     int next = battle->actionIdx + 1;

@@ -3,21 +3,141 @@
 #include "game/vec_copy.h"
 
 extern "C" {
-enum E4 { E40, E41 };
-struct Q { int a, b, c, d, e; unsigned char f, g, h; ByteFlag i; };
-struct Fl { unsigned char d, e; }; struct G { int a, b, c; Fl f; };
-struct Pool { int files[4]; int lines, linesSize; int texts[5], textSizes[5]; };
+enum E4 {
+    E40,
+    E41
+};
 
-struct Voc { char p[0x20]; int voice; }; struct Snd { int a; Voc stream; };
-struct S { char p[0x50]; Layout layout, layoutB0, layout110, profileLayout, profileBarLayout; char seq[0x10]; int state; Q q; char r[0x84]; char fade[0x30]; char scrollBar[0xAC0]; char text0[0x800], text1[0x800], text2[0x800], text3[0x1060]; int entryIds[27]; int entryCount; char t[0x40]; int mode; unsigned int openMode; int f36E8, savedVoice; };
-extern const char s_sg01_b[1], s_sg02_b[1], s_sg03_b[1], s_sg04_a[1], s_sg04_b[1], s_point4[1], s_help[1], Sg_UpdateClose_method[1], s_fmt_s_s_3[1], s_pak_2[1]; extern const char *g_LayoutHidden; extern Pool g_SgFiles; extern Snd *g_Sound; extern float g_DefaultTextSize;
-extern unsigned int D_08A2E0A0, D_08A2E0C0, D_08A2E0E0, D_08A2E100; extern Pos2W D_08A2E0B0, D_08A2E0D0, D_08A2E0F0, D_08A2E110;
-int Sg_GetSelectedEntry(S *); G SgEntry_Get(int); int Flag_Get(int); int SgEntry_IsUnlockedByFlag71(int); void Layout_ShowPartNamed(Layout *, const char *, int); int Sg_GetSelectedUnlockedIndex(S *); int MenuInput_IsCrossPressed(int); int MenuInput_IsCirclePressed(int); void Layout_PlayMotion(Layout *, int, unsigned char, unsigned char); void Sg_SetPhase(void *, int); void Se_Play(int); int TextField_CalcHeight(void *, int); void ScrollBar_SetupEx(void *, float, float, int, int, float, int, int); void ScrollBar_SetPos(void *, Pos2W *); void ScrollBar_SetAdditive(void *); void MenuInput_SelectUpDownWrap(int *, int, int); int Layout_IsMotionStop(Layout *); void Sg_SetState(void *, const char *, int); void Layout_Release(Layout *); void File_Free(int); void TexBank_Free(int); void ResTable_Remove(int); void LayoutRes_Unload(int); const char *Sg_GetCharaPakName(S *, int); void *memset(void *, int, unsigned int); int sprintf(char *, const char *, ...); void Pak_Release(char *); void Layout_SetFlags(Layout *, const char *); void Layout_ClearFlags(Layout *, const char *); void FadeRect_FadeIn(void *); void FadeRect_FadeOut(void *); void Sound_StopVoice(Snd *, int, int); int Sg_GetEntryText(S *, int, int); void Sg_PlayVoice(S *, int); void Sound_PlayVoice(Snd *, int, int, bool, int, int); void Sg_SetParam(void *, Q *); void SgEntry_Dtor(G *, int);
+struct Q {
+    int a, b, c, d, e;
+    unsigned char f, g, h;
+    ByteFlag i;
+};
+
+struct Fl {
+    unsigned char d, e;
+};
+
+struct G {
+    int a, b, c;
+    Fl f;
+};
+
+struct Pool {
+    int files[4];
+    int lines, linesSize;
+    int texts[5], textSizes[5];
+};
+
+struct Voc {
+    char p[0x20];
+    int voice;
+};
+
+struct Snd {
+    int a;
+    Voc stream;
+};
+
+struct S {
+    char p[0x50];
+    Layout layout, layoutB0, layout110, profileLayout, profileBarLayout;
+    char seq[0x10];
+    int state;
+    Q q;
+    char r[0x84];
+    char fade[0x30];
+    char scrollBar[0xAC0];
+    char text0[0x800], text1[0x800], text2[0x800], text3[0x1060];
+    int entryIds[27];
+    int entryCount;
+    char t[0x40];
+    int mode;
+    unsigned int openMode;
+    int f36E8, savedVoice;
+};
+
+extern const char s_sg01_b[1], s_sg02_b[1], s_sg03_b[1], s_sg04_a[1], s_sg04_b[1], s_point4[1], s_help[1],
+    Sg_UpdateClose_method[1], s_fmt_s_s_3[1], s_pak_2[1];
+extern const char *g_LayoutHidden;
+extern Pool g_SgFiles;
+extern Snd *g_Sound;
+extern float g_DefaultTextSize;
+extern unsigned int D_08A2E0A0, D_08A2E0C0, D_08A2E0E0, D_08A2E100;
+extern Pos2W D_08A2E0B0, D_08A2E0D0, D_08A2E0F0, D_08A2E110;
+int Sg_GetSelectedEntry(S *);
+G SgEntry_Get(int);
+int Flag_Get(int);
+int SgEntry_IsUnlockedByFlag71(int);
+void Layout_ShowPartNamed(Layout *, const char *, int);
+int Sg_GetSelectedUnlockedIndex(S *);
+int MenuInput_IsCrossPressed(int);
+int MenuInput_IsCirclePressed(int);
+void Layout_PlayMotion(Layout *, int, unsigned char, unsigned char);
+void Sg_SetPhase(void *, int);
+void Se_Play(int);
+int TextField_CalcHeight(void *, int);
+void ScrollBar_SetupEx(void *, float, float, int, int, float, int, int);
+void ScrollBar_SetPos(void *, Pos2W *);
+void ScrollBar_SetAdditive(void *);
+void MenuInput_SelectUpDownWrap(int *, int, int);
+int Layout_IsMotionStop(Layout *);
+void Sg_SetState(void *, const char *, int);
+void Layout_Release(Layout *);
+void File_Free(int);
+void TexBank_Free(int);
+void ResTable_Remove(int);
+void LayoutRes_Unload(int);
+const char *Sg_GetCharaPakName(S *, int);
+void *memset(void *, int, unsigned int);
+int sprintf(char *, const char *, ...);
+void Pak_Release(char *);
+void Layout_SetFlags(Layout *, const char *);
+void Layout_ClearFlags(Layout *, const char *);
+void FadeRect_FadeIn(void *);
+void FadeRect_FadeOut(void *);
+void Sound_StopVoice(Snd *, int, int);
+int Sg_GetEntryText(S *, int, int);
+void Sg_PlayVoice(S *, int);
+void Sound_PlayVoice(Snd *, int, int, bool, int, int);
+void Sg_SetParam(void *, Q *);
+void SgEntry_Dtor(G *, int);
 }
-inline int Current(S *s) { int r = 9; Q *q = &s->q; int i = q->a; if (i >= 0 && i < s->entryCount) r = s->entryIds[i]; return r; }
-inline void FreePool(Pool *p) { for (int i = 4; i >= 0; i--) { File_Free(p->texts[i]); p->texts[i] = 0; p->textSizes[i] = 0; } if (p->lines) { File_Free(p->lines); p->lines = 0; p->linesSize = 0; } }
-inline void Voice(Snd *p, int v, int a, bool b, int c, int d) { Sound_PlayVoice(p, v, a, b, c, d); }
-inline void Help(Q &q, signed char n) { q.e = n; }
+
+inline int Current(S *s)
+{
+    int r = 9;
+    Q *q = &s->q;
+    int i = q->a;
+    if (i >= 0 && i < s->entryCount)
+        r = s->entryIds[i];
+    return r;
+}
+
+inline void FreePool(Pool *p)
+{
+    for (int i = 4; i >= 0; i--) {
+        File_Free(p->texts[i]);
+        p->texts[i] = 0;
+        p->textSizes[i] = 0;
+    }
+    if (p->lines) {
+        File_Free(p->lines);
+        p->lines = 0;
+        p->linesSize = 0;
+    }
+}
+
+inline void Voice(Snd *p, int v, int a, bool b, int c, int d)
+{
+    Sound_PlayVoice(p, v, a, b, c, d);
+}
+
+inline void Help(Q &q, signed char n)
+{
+    q.e = n;
+}
+
 extern "C" void Sg_UpdateProfile(S *sg)
 {
     Q q = sg->q;
@@ -40,10 +160,13 @@ extern "C" void Sg_UpdateProfile(S *sg)
             Layout_ShowPartNamed(&sg->profileLayout, s_sg04_b, 1);
             Layout_ShowPartNamed(&sg->profileLayout, s_point4, 1);
             Layout_ShowPartNamed(&sg->profileLayout, s_sg03_b, 0);
-            if (Sg_GetSelectedUnlockedIndex(sg) == 7) Layout_ShowPartNamed(&sg->profileLayout, s_help, 0);
+            if (Sg_GetSelectedUnlockedIndex(sg) == 7)
+                Layout_ShowPartNamed(&sg->profileLayout, s_help, 0);
         }
-        if (lv >= 2) Layout_ShowPartNamed(&sg->profileLayout, s_sg02_b, 0);
-        if (lv > 0) Layout_ShowPartNamed(&sg->profileLayout, s_sg01_b, 0);
+        if (lv >= 2)
+            Layout_ShowPartNamed(&sg->profileLayout, s_sg02_b, 0);
+        if (lv > 0)
+            Layout_ShowPartNamed(&sg->profileLayout, s_sg01_b, 0);
     }
     Layout *l;
     switch (sg->state) {
@@ -138,7 +261,8 @@ extern "C" void Sg_UpdateProfile(S *sg)
             int n = g.b;
             if (n > 0) {
                 int u = Sg_GetSelectedUnlockedIndex(sg);
-                if (n == 3 && u == 8) n = 4;
+                if (n == 3 && u == 8)
+                    n = 4;
                 MenuInput_SelectUpDownWrap(&q.b, n, 0);
             }
         }
@@ -180,19 +304,25 @@ extern "C" void Sg_UpdateProfile(S *sg)
         Layout_ClearFlags(&sg->layoutB0, g_LayoutHidden);
         FadeRect_FadeIn(sg->fade);
         Sg_SetPhase(sg->seq, 4);
-        { Voc *v = &g_Sound->stream; sg->savedVoice = v->voice; }
+        {
+            Voc *v = &g_Sound->stream;
+            sg->savedVoice = v->voice;
+        }
         Sound_StopVoice(g_Sound, 0, 0x1E);
         break;
     case 4:
-        if (Layout_IsMotionStop(&sg->layoutB0)) Sg_SetPhase(sg->seq, 5);
+        if (Layout_IsMotionStop(&sg->layoutB0))
+            Sg_SetPhase(sg->seq, 5);
         break;
     case 5:
         if (MenuInput_IsCrossPressed(1)) {
             Sg_SetPhase(sg->seq, 6);
         } else if (MenuInput_IsCirclePressed(-1)) {
             int n = q.c;
-            if (Sg_GetEntryText(sg, n, 0)) Sg_PlayVoice(sg, n);
-            else Se_Play(7);
+            if (Sg_GetEntryText(sg, n, 0))
+                Sg_PlayVoice(sg, n);
+            else
+                Se_Play(7);
         } else {
             MenuInput_SelectUpDownWrap(&q.c, 10, 0);
         }
@@ -202,14 +332,18 @@ extern "C" void Sg_UpdateProfile(S *sg)
         FadeRect_FadeOut(sg->fade);
         Sg_SetPhase(sg->seq, 7);
         break;
-    case 7:
-{
-{ Layout *l = &sg->layoutB0; int e = Layout_IsMotionStop(l); if (e) { Layout_SetFlags(l, g_LayoutHidden);
-            Sg_SetPhase(sg->seq, 0);
-            int v = sg->savedVoice;
-            if (v >= 0) Voice(g_Sound, v, 0, 1, 0x1E, 0x7F);
+    case 7: {
+        {
+            Layout *l = &sg->layoutB0;
+            int e = Layout_IsMotionStop(l);
+            if (e) {
+                Layout_SetFlags(l, g_LayoutHidden);
+                Sg_SetPhase(sg->seq, 0);
+                int v = sg->savedVoice;
+                if (v >= 0)
+                    Voice(g_Sound, v, 0, 1, 0x1E, 0x7F);
+            }
         }
-}
         break;
     }
     case 8:
@@ -220,10 +354,12 @@ extern "C" void Sg_UpdateProfile(S *sg)
         Sg_SetPhase(sg->seq, 9);
         break;
     case 9:
-        if (Layout_IsMotionStop(&sg->layout110)) Sg_SetPhase(sg->seq, 10);
+        if (Layout_IsMotionStop(&sg->layout110))
+            Sg_SetPhase(sg->seq, 10);
         break;
     case 10:
-        if (MenuInput_IsCrossPressed(1)) Sg_SetPhase(sg->seq, 11);
+        if (MenuInput_IsCrossPressed(1))
+            Sg_SetPhase(sg->seq, 11);
         break;
     case 11:
         Layout_PlayMotion(&sg->layout110, 1, 1, 0);
@@ -245,10 +381,12 @@ extern "C" void Sg_UpdateProfile(S *sg)
         Sg_SetPhase(sg->seq, 14);
         break;
     case 14:
-        if (Layout_IsMotionStop(&sg->layout110)) Sg_SetPhase(sg->seq, 15);
+        if (Layout_IsMotionStop(&sg->layout110))
+            Sg_SetPhase(sg->seq, 15);
         break;
     case 15:
-        if (MenuInput_IsCrossPressed(1)) Sg_SetPhase(sg->seq, 16);
+        if (MenuInput_IsCrossPressed(1))
+            Sg_SetPhase(sg->seq, 16);
         break;
     case 16:
         Layout_PlayMotion(&sg->layout110, 1, 1, 0);
@@ -270,10 +408,12 @@ extern "C" void Sg_UpdateProfile(S *sg)
         Sg_SetPhase(sg->seq, 19);
         break;
     case 19:
-        if (Layout_IsMotionStop(&sg->layout110)) Sg_SetPhase(sg->seq, 20);
+        if (Layout_IsMotionStop(&sg->layout110))
+            Sg_SetPhase(sg->seq, 20);
         break;
     case 20:
-        if (MenuInput_IsCrossPressed(1)) Sg_SetPhase(sg->seq, 21);
+        if (MenuInput_IsCrossPressed(1))
+            Sg_SetPhase(sg->seq, 21);
         break;
     case 21:
         Layout_PlayMotion(&sg->layout110, 1, 1, 0);
@@ -295,10 +435,12 @@ extern "C" void Sg_UpdateProfile(S *sg)
         Sg_SetPhase(sg->seq, 24);
         break;
     case 24:
-        if (Layout_IsMotionStop(&sg->layout110)) Sg_SetPhase(sg->seq, 25);
+        if (Layout_IsMotionStop(&sg->layout110))
+            Sg_SetPhase(sg->seq, 25);
         break;
     case 25:
-        if (MenuInput_IsCrossPressed(1)) Sg_SetPhase(sg->seq, 26);
+        if (MenuInput_IsCrossPressed(1))
+            Sg_SetPhase(sg->seq, 26);
         break;
     case 26:
         Layout_PlayMotion(&sg->layout110, 1, 1, 0);

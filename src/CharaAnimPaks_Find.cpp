@@ -1,9 +1,22 @@
 #include "game/chara_anim_paks.h"
 
-struct Row { int a, b, c; };
+struct Row {
+    int a, b, c;
+};
 
-struct Dir { int v[8]; Dir(); ~Dir(); };
-struct Entry { int a; char name[0x7C]; Entry(); ~Entry(); };
+struct Dir {
+    int v[8];
+    Dir();
+    ~Dir();
+};
+
+struct Entry {
+    int a;
+    char name[0x7C];
+    Entry();
+    ~Entry();
+};
+
 extern "C" {
 extern const char s_fmt_04d[1];
 void AnimArcHeader_Ctor(void *);
@@ -18,10 +31,27 @@ int sprintf(char *, const char *, ...);
 void *memset(void *, int, unsigned int);
 int strncmp(const char *, const char *, unsigned int);
 }
-inline Dir::Dir() { AnimArcHeader_Ctor(this); }
-inline Dir::~Dir() { AnimArcHeader_Dtor(this, 2); }
-inline Entry::Entry() { AnimArcEntry_Ctor(this); }
-inline Entry::~Entry() { AnimArcEntry_Dtor(this, 2); }
+
+inline Dir::Dir()
+{
+    AnimArcHeader_Ctor(this);
+}
+
+inline Dir::~Dir()
+{
+    AnimArcHeader_Dtor(this, 2);
+}
+
+inline Entry::Entry()
+{
+    AnimArcEntry_Ctor(this);
+}
+
+inline Entry::~Entry()
+{
+    AnimArcEntry_Dtor(this, 2);
+}
+
 extern "C" Row *CharaAnimPaks_Find(CharaAnimPaks *paks, int id)
 {
     if (!(*(int *)&paks->file))

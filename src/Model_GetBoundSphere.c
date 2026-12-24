@@ -1,7 +1,9 @@
 #include "game/vec.h"
 #include "game/model.h"
 #include "game/model_data.h"
-void Model_GetBoundSphere(struct Model *o, struct Vec3 *outPos, float *outW) {
+
+void Model_GetBoundSphere(struct Model *o, struct Vec3 *outPos, float *outW)
+{
     struct Vec3 pos;
     float w;
     pos.x = ((struct ModelData *)o->data)->center.x;
@@ -13,6 +15,7 @@ void Model_GetBoundSphere(struct Model *o, struct Vec3 *outPos, float *outW) {
         outPos->y = pos.y;
         outPos->z = pos.z;
     }
-    if (!outW) return;
+    if (!outW)
+        return;
     *outW = w;
 }

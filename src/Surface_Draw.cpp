@@ -18,16 +18,22 @@ extern "C" int Gfx_DrawTiledImage(void *, int, int, int, int, int, float, float)
 
 extern "C" void Surface_Draw(Surface *surface)
 {
-    if (HasFlag(surface->flags, 16)) return;
+    if (HasFlag(surface->flags, 16))
+        return;
+
     struct {
         char pad00[8];
         Vertex vertices[4];
     } quad;
+
     int mode = 0;
-    if (HasFlag(surface->flags, 32)) mode = 256;
+    if (HasFlag(surface->flags, 32))
+        mode = 256;
     int flip = 0;
-    if (HasFlag(surface->flags, 4)) flip |= 1;
-    if (HasFlag(surface->flags, 8)) flip |= 2;
+    if (HasFlag(surface->flags, 4))
+        flip |= 1;
+    if (HasFlag(surface->flags, 8))
+        flip |= 2;
     float x = surface->pos.x;
     float y = surface->pos.y;
     int width = 0, height = 0;

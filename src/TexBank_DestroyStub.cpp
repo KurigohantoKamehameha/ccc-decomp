@@ -1,1 +1,3 @@
-extern "C" void TexBank_DestroyStub(void){}
+extern "C" void TexBank_DestroyStub(void)
+{
+}

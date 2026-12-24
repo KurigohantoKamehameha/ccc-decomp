@@ -1,7 +1,14 @@
 #include "game/funcs.h"
-typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
-typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
-typedef long long s64; typedef unsigned long long u64;
+typedef int s32;
+typedef unsigned int u32;
+typedef short s16;
+typedef unsigned short u16;
+typedef signed char s8;
+typedef unsigned char u8;
+typedef float f32;
+typedef double f64;
+typedef long long s64;
+typedef unsigned long long u64;
 
 typedef s32 M2C_UNK;
 
@@ -22,7 +29,8 @@ extern M2C_UNK *D_08A29A50;
 extern s32 g_SystemDialog;
 extern M2C_UNK D_67418;
 
-void SaveData_InitParams(s32 *arg0, void *arg1) {
+void SaveData_InitParams(s32 *arg0, void *arg1)
+{
     memset(arg1, 0, 0x600);
     SaveData_SetSystemParams(g_SystemDialog, arg1);
     M2C_FIELD(arg1, s32 *, 0) = 0x600;
@@ -31,7 +39,7 @@ void SaveData_InitParams(s32 *arg0, void *arg1) {
     strcpy(((void *)((s8 *)arg1 + 0x4C)), &D_08A1D03C);
     M2C_FIELD(arg1, M2C_UNK **, 0x60) = &D_08A1C858;
     strcpy(((void *)((s8 *)arg1 + 0x64)), &D_08A1D090);
-    M2C_FIELD(arg1, s32 *, 0x74) = (s32) *arg0;
+    M2C_FIELD(arg1, s32 *, 0x74) = (s32)*arg0;
     M2C_FIELD(arg1, M2C_UNK **, 0x78) = &D_67418;
     M2C_FIELD(arg1, M2C_UNK **, 0x7C) = &D_67418;
     strcpy(((void *)((s8 *)arg1 + 0x80)), D_08A29A50);

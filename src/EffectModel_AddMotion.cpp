@@ -9,20 +9,47 @@ void Motion_Ctor(Anim *);
 void Motion_Relocate(Anim *);
 int EffectModel_AddMotion(struct EffectModel *, void *, int, int *);
 }
-inline void *operator new(unsigned int, void *p) { return p; }
-struct Anim { void *data; int index; int f08, f0C; Anim() { Motion_Ctor(this); } };
 
-template<class T> struct R { T *p; R() {} R(T *q) { p = q; } };
-int EffectModel_AddMotion(EffectModel *h, void *data, int unused, int *out) {
+inline void *operator new(unsigned int, void *p)
+{
+    return p;
+}
+
+struct Anim {
+    void *data;
+    int index;
+    int f08, f0C;
+
+    Anim() { Motion_Ctor(this); }
+};
+
+template <class T> struct R {
+    T *p;
+
+    R() {}
+
+    R(T *q) { p = q; }
+};
+
+int EffectModel_AddMotion(EffectModel *h, void *data, int unused, int *out)
+{
     Anim *z = 0;
     R<Anim> r(z);
     Anim *a = (Anim *)Heap_NewOrFail(Heap_Get(3), 0x10, 0x24, 0x10, D_08A1F760, 0x9D);
-    { Anim *c = r.p; if (a) { Motion_Ctor(a); c = a; } a = c; }
+    {
+        Anim *c = r.p;
+        if (a) {
+            Motion_Ctor(a);
+            c = a;
+        }
+        a = c;
+    }
     if (a && data) {
         a->data = data;
         Motion_Relocate(a);
         a->index = 0;
-        if (out) *out = a->index;
+        if (out)
+            *out = a->index;
         h->motion = a;
         return 1;
     }

@@ -1,9 +1,16 @@
 #include "game/actor_funcs.h"
 
 #define NULL 0
-typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
-typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
-typedef long long s64; typedef unsigned long long u64;
+typedef int s32;
+typedef unsigned int u32;
+typedef short s16;
+typedef unsigned short u16;
+typedef signed char s8;
+typedef unsigned char u8;
+typedef float f32;
+typedef double f64;
+typedef long long s64;
+typedef unsigned long long u64;
 
 typedef s32 M2C_UNK;
 
@@ -15,7 +22,8 @@ extern "C" {
 s32 CharaId_IsEnemy(s32);
 M2C_UNK Event_AddHiddenActor(s32, void *);
 
-void Event_HideActors(s32 arg0) {
+void Event_HideActors(s32 arg0)
+{
     s32 temp_a0;
     s32 var_s2;
     void *temp_v0;
@@ -27,7 +35,7 @@ loop_1:
         if ((temp_v0 != NULL) && (CharaId_IsEnemy(M2C_FIELD(temp_v0, s32 *, 0x14)) != 0)) {
             temp_a0 = M2C_FIELD(temp_v0, s32 *, 0x40);
             if (!(temp_a0 & 0x4000)) {
-                M2C_FIELD(temp_v0, s32 *, 0x40) = (s32) (temp_a0 | 0x4000);
+                M2C_FIELD(temp_v0, s32 *, 0x40) = (s32)(temp_a0 | 0x4000);
                 Event_AddHiddenActor(arg0, temp_v0);
             }
         }

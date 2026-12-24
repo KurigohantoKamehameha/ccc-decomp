@@ -7,6 +7,7 @@ extern "C" void Pak_Request(const char *, int, int, int, int);
 extern "C" void InfoMatrix_SetPhase(void *, int);
 extern "C" int Pak_PendingCount(void);
 extern "C" void InfoMatrix_SetState(void *, const MethodPtr *, bool);
+
 extern "C" void InfoMatrix_LoadPack(struct InfoMatrix *matrix)
 {
     switch (matrix->state.phase) {
@@ -15,7 +16,8 @@ extern "C" void InfoMatrix_LoadPack(struct InfoMatrix *matrix)
         InfoMatrix_SetPhase(((char *)&matrix->state), 1);
         break;
     case 1:
-        if (!Pak_PendingCount()) InfoMatrix_SetState(((char *)&matrix->state), &InfoMatrix_LoadAssets_method, false);
+        if (!Pak_PendingCount())
+            InfoMatrix_SetState(((char *)&matrix->state), &InfoMatrix_LoadAssets_method, false);
         break;
     }
 }

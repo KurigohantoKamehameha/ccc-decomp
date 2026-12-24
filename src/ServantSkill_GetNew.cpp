@@ -12,6 +12,7 @@ struct SkillTable {
 };
 
 extern "C" SkillTable *g_ServantSkillTables[26];
+
 extern "C" int ServantSkill_GetNew(void)
 {
     int result = -1;

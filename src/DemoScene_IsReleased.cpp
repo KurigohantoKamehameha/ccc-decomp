@@ -1,1 +1,4 @@
-extern "C" int DemoScene_IsReleased(void){ return 1; }
+extern "C" int DemoScene_IsReleased(void)
+{
+    return 1;
+}

@@ -12,6 +12,7 @@ extern "C" void Task_Dtor(void *, int);
 extern "C" void SgState_Dtor(void *, int);
 extern "C" void IntRing_Dtor(void *, int);
 extern "C" void Mem_Free(void *);
+
 extern "C" void Sg_Dtor(struct Sg *sg, int f)
 {
     if (sg) {
@@ -33,6 +34,7 @@ extern "C" void Sg_Dtor(struct Sg *sg, int f)
         Layout_Delete(((char *)&sg->layoutB0), 2);
         Layout_Delete(((char *)&sg->layout), 2);
         Task_Dtor(sg, 0);
-        if (f & 1) Mem_Free(sg);
+        if (f & 1)
+            Mem_Free(sg);
     }
 }

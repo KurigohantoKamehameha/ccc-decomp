@@ -11,13 +11,15 @@ extern void Layout_SetPart(Layout *, int, int);
 extern void Layout_ShowPart(Layout *, int, int);
 extern void Layout_PlayMotion(Layout *, int, int, int);
 extern void Layout_Update(Layout *);
+
 void BattleHud_LoadResult(BattleHud *hud)
 {
     TexBank_Load(s_battle_interface_result_00_txb, 0x1F5, 0);
     LayoutRes_Load(s_battle_interface_result_all_00_dat, 0x7D4, 1);
     Layout_Setup(&hud->resultLayout, 0x7D4, 0x7D0, 0x1F5, 1, 1);
     int i;
-    for (i = 0; i < 36; i++) g_ResultParts[i] = Layout_FindPartIndex(&hud->resultLayout, g_ResultPartNames[i]);
+    for (i = 0; i < 36; i++)
+        g_ResultParts[i] = Layout_FindPartIndex(&hud->resultLayout, g_ResultPartNames[i]);
     Layout_ShowPartNamed(&hud->resultLayout, g_ResultPartNames[18], 0);
     Layout_SetPart(&hud->resultLayout, 0, 0x134000B);
     Layout_SetPart(&hud->resultLayout, 0x3C, 0x1340042);

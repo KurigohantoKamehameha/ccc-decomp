@@ -3,6 +3,7 @@
 extern char s_pack_chara_pack_man0[1], s_pack_chara_pack_wma0[1], s_pack_chara_pack_man1[1], s_pack_chara_pack_wma1[1];
 extern char s_pack_chara_pack_man2[1], s_pack_chara_pack_wma2[1], s_pack_chara_pack_man3[1], s_pack_chara_pack_wma3[1];
 extern void NpcPack_Release(void), Player_ReleaseModel(void);
+
 int NpcPack_Request(int phase)
 {
     Save *save = &g_Save;

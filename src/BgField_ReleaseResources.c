@@ -12,6 +12,7 @@ char *strstr(const char *s, const char *t);
 int strcmp(const char *a, const char *b);
 int BustTex_FindIdByPath(char *name);
 int DungeonIcon_FindIdByPath(char *name);
+
 void BgField_ReleaseResources(int *path)
 {
     FieldDirectory d;

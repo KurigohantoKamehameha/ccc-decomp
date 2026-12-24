@@ -2,7 +2,9 @@
 
 void Field_GetBattleParam(BattleParam *);
 void Field_SetBattleParam(BattleParam *);
-void BattleStart_SetParam(int a) {
+
+void BattleStart_SetParam(int a)
+{
     BattleParam t, u;
     Field_GetBattleParam(&u);
     t = u;

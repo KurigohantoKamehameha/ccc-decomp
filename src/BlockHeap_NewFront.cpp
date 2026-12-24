@@ -1,7 +1,15 @@
 #include "game/block_heap.h"
 extern "C" {
-int strlen(const char *); int sprintf(char *, const char *, ...); void *memset(void *, int, unsigned int); extern char D_089BE6A0[1];
-static inline char *Al(char *a, int al) { return (char *)((int)(a + al + 0x58 + al - 1) & -al); }
+int strlen(const char *);
+int sprintf(char *, const char *, ...);
+void *memset(void *, int, unsigned int);
+extern char D_089BE6A0[1];
+
+static inline char *Al(char *a, int al)
+{
+    return (char *)((int)(a + al + 0x58 + al - 1) & -al);
+}
+
 void *BlockHeap_NewFront(BlockHeap *h, int size0, int unit, const char *file, int line)
 {
     int sz = (int)Al((char *)size0, unit);
@@ -29,7 +37,8 @@ void *BlockHeap_NewFront(BlockHeap *h, int size0, int unit, const char *file, in
             }
             b->owner = h;
             int len = strlen(file);
-            if (len > 16) len = 16;
+            if (len > 16)
+                len = 16;
             sprintf(b->name, D_089BE6A0, &file[strlen(file) - len], line, size0);
             h->current = b;
             int off = (((int)b + unit + 87) & -unit) - (int)b - 88;
@@ -43,5 +52,4 @@ void *BlockHeap_NewFront(BlockHeap *h, int size0, int unit, const char *file, in
     } while (b != h->current);
     return 0;
 }
-
 }

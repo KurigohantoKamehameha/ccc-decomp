@@ -1,1 +1,3 @@
-extern "C" void Field_PlayEncounterEffectStub(void){ }
+extern "C" void Field_PlayEncounterEffectStub(void)
+{
+}

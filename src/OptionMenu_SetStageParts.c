@@ -2,7 +2,9 @@
 #include "game/protos.h"
 #include "game/layout.h"
 #include "game/option_menu.h"
-extern int g_OptionStageImages[1], g_OptionDifficultyImages[1]; extern char s_opt_stg_00[1], s_opt_stg_03[1], s_opt_stg_05[1], s_opt_stg_06[1], s_opt_stg_07[1];
+extern int g_OptionStageImages[1], g_OptionDifficultyImages[1];
+extern char s_opt_stg_00[1], s_opt_stg_03[1], s_opt_stg_05[1], s_opt_stg_06[1], s_opt_stg_07[1];
+
 void OptionMenu_SetStageParts(struct OptionMenu *o)
 {
     Layout_SetPartNamed(&o->layout, s_opt_stg_00, g_OptionStageImages[o->config.messageSpeed]);

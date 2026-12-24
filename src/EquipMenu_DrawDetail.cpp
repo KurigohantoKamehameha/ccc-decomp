@@ -2,11 +2,51 @@
 #include "game/item_param.h"
 #include "game/panel_surface.h"
 #include "game/equip_menu.h"
-struct __attribute__((aligned(16))) P2 { float x, y; void Down(float d) { y -= d; } P2() {} P2(float a, float b) { x = a; y = b; } };
-union Color { struct { unsigned char r, g, b, a; }; int v; };
 
-struct Texts { const char *a, *b, *c; Texts() { a = 0; b = 0; c = 0; } };
-struct Cur { int id; int Id() const { const Cur *t = this; return t->id; } Cur Cp() const { return *this; } };
+struct __attribute__((aligned(16))) P2 {
+    float x, y;
+
+    void Down(float d) { y -= d; }
+
+    P2() {}
+
+    P2(float a, float b)
+    {
+        x = a;
+        y = b;
+    }
+};
+
+union Color {
+    struct {
+        unsigned char r, g, b, a;
+    };
+
+    int v;
+};
+
+struct Texts {
+    const char *a, *b, *c;
+
+    Texts()
+    {
+        a = 0;
+        b = 0;
+        c = 0;
+    }
+};
+
+struct Cur {
+    int id;
+
+    int Id() const
+    {
+        const Cur *t = this;
+        return t->id;
+    }
+
+    Cur Cp() const { return *this; }
+};
 
 extern "C" {
 int Equip_ListOwned(EquipEntry *, int, int);
@@ -33,6 +73,7 @@ int sprintf(char *, const char *, ...);
 extern P2 g_EquipDetailTextSize;
 void Layout_DrawText(void *, P2 *, P2 *, const char *, int, int, int);
 }
+
 extern "C" void EquipMenu_DrawDetail(EquipMenu *s, EquipParam *it)
 {
     int ok = 1;
@@ -63,20 +104,26 @@ extern "C" void EquipMenu_DrawDetail(EquipMenu *s, EquipParam *it)
             P2 pos(-8.0f, 0.0f);
             Texts t;
             Equip_FormatEffectText(it, &t.a, &t.b, &t.c);
-            Layout_DrawTextNamed(((char *)&s->layout), g_EquipMenuFont04Part, &g_LayoutTextScale, mp, &pos, 16, 3, -1, false);
-            Layout_DrawTextNamed(((char *)&s->layout), g_EquipMenuFont05Part, &g_LayoutTextScale, t.a, &pos, 16, 3, -1, false);
+            Layout_DrawTextNamed(
+                ((char *)&s->layout), g_EquipMenuFont04Part, &g_LayoutTextScale, mp, &pos, 16, 3, -1, false);
+            Layout_DrawTextNamed(
+                ((char *)&s->layout), g_EquipMenuFont05Part, &g_LayoutTextScale, t.a, &pos, 16, 3, -1, false);
             Surface_SetResource(&s->effectIcons[0], f);
             pos.y = 21.0f;
             Equip_GetSkillTexts(it, &t.a, &t.b, &t.c);
-            Layout_DrawTextNamed(((char *)&s->layout), g_EquipMenuFont04Part, &g_LayoutTextScale, text, &pos, 16, 3, -1, false);
-            Layout_DrawTextNamed(((char *)&s->layout), g_EquipMenuFont05Part, &g_LayoutTextScale, t.a, &pos, 16, 3, -1, false);
+            Layout_DrawTextNamed(
+                ((char *)&s->layout), g_EquipMenuFont04Part, &g_LayoutTextScale, text, &pos, 16, 3, -1, false);
+            Layout_DrawTextNamed(
+                ((char *)&s->layout), g_EquipMenuFont05Part, &g_LayoutTextScale, t.a, &pos, 16, 3, -1, false);
             Surface_SetResource(&s->effectIcons[1], e);
         } else {
             P2 pos(-8.0f, 0.0f);
             const char *t1 = it->help, *t2 = it->help2;
-            Layout_DrawTextNamed(((char *)&s->layout), g_EquipMenuFont04Part, &g_LayoutTextScale, t1, &pos, 16, 3, -1, false);
+            Layout_DrawTextNamed(
+                ((char *)&s->layout), g_EquipMenuFont04Part, &g_LayoutTextScale, t1, &pos, 16, 3, -1, false);
             pos.y += 21.0f;
-            Layout_DrawTextNamed(((char *)&s->layout), g_EquipMenuFont04Part, &g_LayoutTextScale, t2, &pos, 16, 3, -1, false);
+            Layout_DrawTextNamed(
+                ((char *)&s->layout), g_EquipMenuFont04Part, &g_LayoutTextScale, t2, &pos, 16, 3, -1, false);
         }
         if (s->helpTab == 0 && text) {
             Layout_ShowPart(((char *)&s->layout), 0x2A, true);

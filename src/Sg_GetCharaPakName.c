@@ -25,10 +25,14 @@ char *Sg_GetCharaPakName(struct MenuState *menu, int entry)
             return s_pack_sg_chr_ksk;
         case 6:
             switch (g_Save.chosenServantId) {
-            case 17: return s_pack_sg_chr_ner;
-            case 18: return s_pack_sg_chr_emi;
-            case 19: return s_pack_sg_chr_tam;
-            case 20: return s_pack_sg_chr_gil;
+            case 17:
+                return s_pack_sg_chr_ner;
+            case 18:
+                return s_pack_sg_chr_emi;
+            case 19:
+                return s_pack_sg_chr_tam;
+            case 20:
+                return s_pack_sg_chr_gil;
             }
             break;
         case 5:

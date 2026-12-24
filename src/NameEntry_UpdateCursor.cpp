@@ -2,12 +2,44 @@
 #include "game/layout.h"
 
 extern "C" {
-struct P2 { int x, y; };
-struct S { char p[0x60]; Layout lay; char padC0[0x130]; char scrollBar[0x9C]; char kanjiTable[0x10]; int kanjiScroll; void *kanjiKey; char f2A4[4]; char seq[0x68]; P2 cursor, prevCursor, savedCursor; char q[0x14]; int tableMode; };
-extern const char NameEntry_UpdateMessage_method[1], s_tab_add[1]; extern int g_NameEntryCursorReady; extern Vec2 g_NameEntryCursorStep;
-int NameEntry_IsState(void *, const char *); int MenuInput_IsCirclePressed(int); int MenuInput_IsTrianglePressed(int); int MenuInput_IsCrossPressed(int); void Layout_SetPartOffsetNamed(Layout *, const char *, Vec2WA *); int Se_Play(int); void ScrollBar_Setup(void *, float, float, float, int, int);
-void *NameEntry_GetTableChar(S *, int); int NameEntry_FindKanjiRow(S *, void *, P2 *); int CharTable_GetRowLength(void *, int);
-inline void Show(S *s, float x, float y, float z) { ScrollBar_Setup(s->scrollBar, x, y, z, 0xFFB2E463, 0xFF323800); }
+struct P2 {
+    int x, y;
+};
+
+struct S {
+    char p[0x60];
+    Layout lay;
+    char padC0[0x130];
+    char scrollBar[0x9C];
+    char kanjiTable[0x10];
+    int kanjiScroll;
+    void *kanjiKey;
+    char f2A4[4];
+    char seq[0x68];
+    P2 cursor, prevCursor, savedCursor;
+    char q[0x14];
+    int tableMode;
+};
+
+extern const char NameEntry_UpdateMessage_method[1], s_tab_add[1];
+extern int g_NameEntryCursorReady;
+extern Vec2 g_NameEntryCursorStep;
+int NameEntry_IsState(void *, const char *);
+int MenuInput_IsCirclePressed(int);
+int MenuInput_IsTrianglePressed(int);
+int MenuInput_IsCrossPressed(int);
+void Layout_SetPartOffsetNamed(Layout *, const char *, Vec2WA *);
+int Se_Play(int);
+void ScrollBar_Setup(void *, float, float, float, int, int);
+void *NameEntry_GetTableChar(S *, int);
+int NameEntry_FindKanjiRow(S *, void *, P2 *);
+int CharTable_GetRowLength(void *, int);
+
+inline void Show(S *s, float x, float y, float z)
+{
+    ScrollBar_Setup(s->scrollBar, x, y, z, 0xFFB2E463, 0xFF323800);
+}
+
 bool NameEntry_UpdateCursor(S *entry)
 {
     if (!NameEntry_IsState(entry->seq, NameEntry_UpdateMessage_method)) {

@@ -2,12 +2,45 @@
 #include "game/part_id.h"
 #include "game/state_prop.h"
 
-struct Surface { char p[0x20]; int color; int layer, priority, image, f30, flags, enabled; char q[0x14];
-    void Dark() { int c = color; color = (((c >> 16) & 0xFF) << 16) | (((c >> 8) & 0xFF) << 8) | (c & 0xFF); } };
-struct Row { Surface a, b, c, d; };
-struct Pair { Surface a, b; };
-struct Data { int a, b, c, d, e, f; unsigned char g; };
-struct S { char p[0x50]; char l50[0x60]; Row row[6]; Pair pair[2]; char indicator[0x80]; char scrollBar[0x9C]; char state[0x10]; int phase; Data d; int tab; };
+struct Surface {
+    char p[0x20];
+    int color;
+    int layer, priority, image, f30, flags, enabled;
+    char q[0x14];
+
+    void Dark()
+    {
+        int c = color;
+        color = (((c >> 16) & 0xFF) << 16) | (((c >> 8) & 0xFF) << 8) | (c & 0xFF);
+    }
+};
+
+struct Row {
+    Surface a, b, c, d;
+};
+
+struct Pair {
+    Surface a, b;
+};
+
+struct Data {
+    int a, b, c, d, e, f;
+    unsigned char g;
+};
+
+struct S {
+    char p[0x50];
+    char l50[0x60];
+    Row row[6];
+    Pair pair[2];
+    char indicator[0x80];
+    char scrollBar[0x9C];
+    char state[0x10];
+    int phase;
+    Data d;
+    int tab;
+};
+
 extern "C" {
 void ItemMenu_SetPhase(void *, int);
 void Layout_Setup(void *, int, int, int, bool, bool);
@@ -28,29 +61,79 @@ int Layout_IsMotionStop(void *);
 extern const MethodValue ItemMenu_UpdateMain_method;
 void ItemMenu_SetState(void *, const MethodValue &, bool);
 }
-inline void I13(Surface *f, int id) { Surface_SetResource(f, id); f->enabled = 1; f->priority = 13; f->Dark(); }
-inline void I14(Surface *f, int id) { Surface_SetResource(f, id); f->enabled = 1; f->priority = 14; f->Dark(); }
-inline void Kd(Surface *f, int k) { f->priority = k; }
-inline void Rs(Surface *f, int id) { Surface_SetResource(f, id); f->enabled = 1; }
-inline void K2(Surface *f, int id, int k) { Rs(f, id); Kd(f, k); f->Dark(); }
-inline void Kl(Surface *f, int id) { int k = 13; Surface_SetResource(f, id); f->enabled = 1; f->priority = k; f->Dark(); }
-inline void Fl(Surface *f, int k) { f->flags |= k; }
-inline int Count(S *s) { return s->tab == 0 ? ItemMenu_CountItems(s) : ItemMenu_CountEquips(s); }
+
+inline void I13(Surface *f, int id)
+{
+    Surface_SetResource(f, id);
+    f->enabled = 1;
+    f->priority = 13;
+    f->Dark();
+}
+
+inline void I14(Surface *f, int id)
+{
+    Surface_SetResource(f, id);
+    f->enabled = 1;
+    f->priority = 14;
+    f->Dark();
+}
+
+inline void Kd(Surface *f, int k)
+{
+    f->priority = k;
+}
+
+inline void Rs(Surface *f, int id)
+{
+    Surface_SetResource(f, id);
+    f->enabled = 1;
+}
+
+inline void K2(Surface *f, int id, int k)
+{
+    Rs(f, id);
+    Kd(f, k);
+    f->Dark();
+}
+
+inline void Kl(Surface *f, int id)
+{
+    int k = 13;
+    Surface_SetResource(f, id);
+    f->enabled = 1;
+    f->priority = k;
+    f->Dark();
+}
+
+inline void Fl(Surface *f, int k)
+{
+    f->flags |= k;
+}
+
+inline int Count(S *s)
+{
+    return s->tab == 0 ? ItemMenu_CountItems(s) : ItemMenu_CountEquips(s);
+}
+
 extern "C" void ItemMenu_UpdateOpen(S *s)
 {
     switch (s->phase) {
     case 0: {
         Data *d = &s->d;
-        if (d->g == 1) ItemMenu_SetPhase(s->state, 1);
+        if (d->g == 1)
+            ItemMenu_SetPhase(s->state, 1);
         break;
     }
     case 1: {
         Layout_Setup(s->l50, 0x406, 0x406, 0x135, true, true);
-        for (unsigned int i = 0; i < 7; i++) Layout_SetPartNamed(s->l50, D_089B757C[i].name, D_089B757C[i].id);
-        for (unsigned int i = 0; i < 4; i++) Layout_ShowPartNamed(s->l50, g_ItemMenuOpenParts[i], false);
+        for (unsigned int i = 0; i < 7; i++)
+            Layout_SetPartNamed(s->l50, D_089B757C[i].name, D_089B757C[i].id);
+        for (unsigned int i = 0; i < 4; i++)
+            Layout_ShowPartNamed(s->l50, g_ItemMenuOpenParts[i], false);
         Layout_PlayMotion(s->l50, 0, 0, 0);
         for (int i = 0; i < 6; i++) {
-            K2(&s->row[i].a, 0x1350015, 13); Fl(&s->row[i].a, D_089BB8A8);
+            K2(&s->row[i].a, 0x1350015, 13);
+            Fl(&s->row[i].a, D_089BB8A8);
             I13(&s->row[i].b, 0x1340005);
             I13(&s->row[i].c, 0x1340004);
             Kl(&s->row[i].d, 0x1340044);
@@ -69,7 +152,8 @@ extern "C" void ItemMenu_UpdateOpen(S *s)
         break;
     }
     case 2:
-        if (Layout_IsMotionStop(s->l50) == 1) ItemMenu_SetState(s->state, ItemMenu_UpdateMain_method, false);
+        if (Layout_IsMotionStop(s->l50) == 1)
+            ItemMenu_SetState(s->state, ItemMenu_UpdateMain_method, false);
         break;
     }
 }

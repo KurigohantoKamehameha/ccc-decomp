@@ -1,21 +1,43 @@
 #include "game/status_list.h"
 #include "game/vec.h"
 #include "game/actor_funcs.h"
-extern "C" { extern int g_StatusPool; extern DListNode g_StatusList; extern void *g_Sound; extern double D_08A202F8;
-float *BgField_GetPoisonRate(void); int Chara_GetMaxMp(Actor *); void Chara_AddMp(Actor *, int); void DungeonDamage_Show(Vec3WA *, int, int, int, int);
-void Sound_PlaySeIndex(void *, int, bool, int, int, int); void Chara_AddHp(Actor *, int); int Chara_GetHp(Actor *); void Chara_SetHp(Actor *, int);
-void FieldTrap_ClearPoisonOn(void); void FieldTrap_ClearStanOn(void); void StatusList_Remove(FieldStatus *); void FieldEffect_SpawnAt(int, Vec3WA *); void DungeonHud_PushCharaMsg(int); }
-inline void Se(int id, bool f = false) { Sound_PlaySeIndex(g_Sound, id, f, 0, 0x7F, 0x40); }
+extern "C" {
+extern int g_StatusPool;
+extern DListNode g_StatusList;
+extern void *g_Sound;
+extern double D_08A202F8;
+float *BgField_GetPoisonRate(void);
+int Chara_GetMaxMp(Actor *);
+void Chara_AddMp(Actor *, int);
+void DungeonDamage_Show(Vec3WA *, int, int, int, int);
+void Sound_PlaySeIndex(void *, int, bool, int, int, int);
+void Chara_AddHp(Actor *, int);
+int Chara_GetHp(Actor *);
+void Chara_SetHp(Actor *, int);
+void FieldTrap_ClearPoisonOn(void);
+void FieldTrap_ClearStanOn(void);
+void StatusList_Remove(FieldStatus *);
+void FieldEffect_SpawnAt(int, Vec3WA *);
+void DungeonHud_PushCharaMsg(int);
+}
+
+inline void Se(int id, bool f = false)
+{
+    Sound_PlaySeIndex(g_Sound, id, f, 0, 0x7F, 0x40);
+}
+
 inline void HitB(int dmg, int col)
 {
     Actor *b = Actor_FindByKind(1);
     if (b) {
         Chara_AddHp(b, -dmg);
-        if (Chara_GetHp(b) <= 0) Chara_SetHp(b, 1);
+        if (Chara_GetHp(b) <= 0)
+            Chara_SetHp(b, 1);
         Chara_AddMp(b, -dmg);
         Actor_StartTint(b, 2, col, 0xFF969696, 0x18);
     }
 }
+
 inline void HitA(Actor *a, int dmg, int col)
 {
     Chara_AddMp(a, -dmg);
@@ -25,9 +47,11 @@ inline void HitA(Actor *a, int dmg, int col)
     Se(0x50);
     Actor_StartTint(a, 2, col, 0xFF969696, 0x18);
 }
+
 extern "C" void StatusList_Update(void)
 {
-    if (!g_StatusPool) return;
+    if (!g_StatusPool)
+        return;
     DListNode *next;
     for (DListNode *it = g_StatusList.next; it != &g_StatusList; it = next) {
         FieldStatus *t = (FieldStatus *)it->data;
@@ -63,7 +87,8 @@ extern "C" void StatusList_Update(void)
                     dmg = 10;
                     col = 0xFF2020FF;
                 }
-                if (a) HitA(a, dmg, col);
+                if (a)
+                    HitA(a, dmg, col);
                 HitB(dmg, col);
                 t->timer = 0;
             }

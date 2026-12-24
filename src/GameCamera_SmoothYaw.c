@@ -7,7 +7,8 @@ extern float Angle_AbsDiffRad(float, float);
 
 void GameCamera_SmoothYaw(GameCamera *motion)
 {
-    if (Event_IsActive() || !(g_GameState.flags & GAME_FIELD_ACTIVE)) return;
+    if (Event_IsActive() || !(g_GameState.flags & GAME_FIELD_ACTIVE))
+        return;
     switch (motion->mode) {
     case 3:
     case 5:

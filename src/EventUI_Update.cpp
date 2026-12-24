@@ -2,6 +2,7 @@
 
 extern "C" int EventUI_CallState(int, int);
 extern "C" int Layout_Update(Layout *);
+
 extern "C" int EventUI_Update(int p0)
 {
     EventUI_CallState((p0 + 176), p0);

@@ -1,12 +1,17 @@
 #include "game/field_map.h"
 
-typedef struct { unsigned int flags; char pad[0xC]; char data[0x6B0]; } Entry;
+typedef struct {
+    unsigned int flags;
+    char pad[0xC];
+    char data[0x6B0];
+} Entry;
 
 extern void RenderTask_UpdateAll(void *);
 extern void BgField_ApplyCurrentFog(void);
 extern void Model_Draw(void *);
 extern void ScreenFx_DrawWave(void);
 extern void FieldMap_SetColor(FieldMap *, int);
+
 void FieldMap_Draw(FieldMap *map)
 {
     if (map->script) {

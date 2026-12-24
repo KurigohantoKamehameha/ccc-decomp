@@ -1,13 +1,21 @@
 #include "game/effect_slot.h"
 
-struct P { void *a; void *b; void *c; bool Ready() const { return a && b && c; } };
+struct P {
+    void *a;
+    void *b;
+    void *c;
+
+    bool Ready() const { return a && b && c; }
+};
 
 extern "C" EffectSlot g_EffectSlots[0x24];
+
 extern "C" void EffectSlots_RemoveFinished(void)
 {
     EffectSlot *e;
     int i;
     for (i = 0, e = g_EffectSlots; i < 0x24; i++, e++) {
-        if (((P *)e->effect) && !((P *)e->effect)->Ready()) *e = EffectSlot();
+        if (((P *)e->effect) && !((P *)e->effect)->Ready())
+            *e = EffectSlot();
     }
 }

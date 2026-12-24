@@ -7,6 +7,7 @@ extern "C" void Pak_Request(const char *, int, int, int, int);
 extern "C" void Task_SetPhase(void *, int);
 extern "C" int Pak_PendingCount(void);
 extern "C" void Task_SetState(void *, const MethodPtr *, bool);
+
 extern "C" void EquipMenu_LoadPack(struct EquipMenu *menu)
 {
     switch (menu->state.phase) {
@@ -15,7 +16,8 @@ extern "C" void EquipMenu_LoadPack(struct EquipMenu *menu)
         Task_SetPhase(((char *)&menu->state), 1);
         break;
     case 1:
-        if (!Pak_PendingCount()) Task_SetState(((char *)&menu->state), &Equip_LoadAssets_method, false);
+        if (!Pak_PendingCount())
+            Task_SetState(((char *)&menu->state), &Equip_LoadAssets_method, false);
         break;
     }
 }

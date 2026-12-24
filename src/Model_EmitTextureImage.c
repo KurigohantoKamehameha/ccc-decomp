@@ -2,11 +2,9 @@
 #include "game/tex_ref.h"
 #include "game/model_data.h"
 
-
-
-
 int TexRef_WriteImageCmds(TexRef *, int, int);
 int TexRef_WriteClutCmds(TexRef *, int);
+
 int Model_EmitTextureImage(Model *o, int v, int idx)
 {
     ModelMaterial *e = &((ModelData *)o->data)->materials[idx];

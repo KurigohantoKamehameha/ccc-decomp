@@ -1,6 +1,7 @@
 #include "game/vec.h"
 
-void Mat4_InverseTransform(struct Mat44 *dst, const struct Mat44 *src) {
+void Mat4_InverseTransform(struct Mat44 *dst, const struct Mat44 *src)
+{
     float c00 = src->m[1][1] * src->m[2][2] - src->m[2][1] * src->m[1][2];
     float c01 = src->m[2][1] * src->m[0][2] - src->m[0][1] * src->m[2][2];
     float c02 = src->m[0][1] * src->m[1][2] - src->m[1][1] * src->m[0][2];
@@ -12,10 +13,22 @@ void Mat4_InverseTransform(struct Mat44 *dst, const struct Mat44 *src) {
     float c22 = src->m[0][0] * src->m[1][1] - src->m[1][0] * src->m[0][1];
     float det = c00 * src->m[0][0] + c01 * src->m[1][0] + c02 * src->m[2][0];
     if (det == 0.0f) {
-        dst->m[0][0] = 1.0f; dst->m[0][1] = 0.0f; dst->m[0][2] = 0.0f; dst->m[0][3] = 0.0f;
-        dst->m[1][0] = 0.0f; dst->m[1][1] = 1.0f; dst->m[1][2] = 0.0f; dst->m[1][3] = 0.0f;
-        dst->m[2][0] = 0.0f; dst->m[2][1] = 0.0f; dst->m[2][2] = 1.0f; dst->m[2][3] = 0.0f;
-        dst->m[3][0] = 0.0f; dst->m[3][1] = 0.0f; dst->m[3][2] = 0.0f; dst->m[3][3] = 1.0f;
+        dst->m[0][0] = 1.0f;
+        dst->m[0][1] = 0.0f;
+        dst->m[0][2] = 0.0f;
+        dst->m[0][3] = 0.0f;
+        dst->m[1][0] = 0.0f;
+        dst->m[1][1] = 1.0f;
+        dst->m[1][2] = 0.0f;
+        dst->m[1][3] = 0.0f;
+        dst->m[2][0] = 0.0f;
+        dst->m[2][1] = 0.0f;
+        dst->m[2][2] = 1.0f;
+        dst->m[2][3] = 0.0f;
+        dst->m[3][0] = 0.0f;
+        dst->m[3][1] = 0.0f;
+        dst->m[3][2] = 0.0f;
+        dst->m[3][3] = 1.0f;
     } else {
         float inv = 1.0f / det;
         dst->m[0][0] = c00 * inv;
@@ -33,6 +46,9 @@ void Mat4_InverseTransform(struct Mat44 *dst, const struct Mat44 *src) {
         dst->m[3][0] = tx * dst->m[0][0] + ty * dst->m[1][0] + tz * dst->m[2][0];
         dst->m[3][1] = tx * dst->m[0][1] + ty * dst->m[1][1] + tz * dst->m[2][1];
         dst->m[3][2] = tx * dst->m[0][2] + ty * dst->m[1][2] + tz * dst->m[2][2];
-        dst->m[2][3] = 0.0f; dst->m[1][3] = 0.0f; dst->m[0][3] = 0.0f; dst->m[3][3] = 1.0f;
+        dst->m[2][3] = 0.0f;
+        dst->m[1][3] = 0.0f;
+        dst->m[0][3] = 0.0f;
+        dst->m[3][3] = 1.0f;
     }
 }

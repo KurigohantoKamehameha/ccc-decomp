@@ -5,11 +5,25 @@ extern "C" {
 struct Img;
 struct Pal;
 
-struct Set { int id; int count; TexRef *items; void *data; };
+struct Set {
+    int id;
+    int count;
+    TexRef *items;
+    void *data;
+};
 
+struct Pal {
+    int a[4];
+    char *data;
+};
 
-struct Pal { int a[4]; char *data; };
-struct Img { int imageCount, paletteCount; TexImage *image; Palette *palette; TexImage recs[1]; };
+struct Img {
+    int imageCount, paletteCount;
+    TexImage *image;
+    Palette *palette;
+    TexImage recs[1];
+};
+
 extern int g_ArrayHeaderSize;
 void *Heap3_NewArrayTagged(unsigned, int);
 void *func_0898854C(char *, int, int, TexRef *(*)(TexRef *), int);
@@ -21,23 +35,31 @@ Img *PackFile_GetData(void *, int);
 void Palette_ClearKeyColor(void *, int, int, int);
 }
 
-inline TexRef *NewItems(int n) {
+inline TexRef *NewItems(int n)
+{
     TexRef *r = 0;
     int s = n;
     void *p = Heap3_NewArrayTagged(s * sizeof(TexRef) + g_ArrayHeaderSize, 1);
-    if (p) r = (TexRef *)func_0898854C((char *)p + g_ArrayHeaderSize, s, sizeof(TexRef), TexRef_Ctor, 0);
+    if (p)
+        r = (TexRef *)func_0898854C((char *)p + g_ArrayHeaderSize, s, sizeof(TexRef), TexRef_Ctor, 0);
     return r;
 }
 
-extern "C" Set *TexPack_Load(const char *name, Set *set, unsigned char tmp) {
+extern "C" Set *TexPack_Load(const char *name, Set *set, unsigned char tmp)
+{
     void *buf;
     int n, i, j;
-    if (tmp) buf = PackFile_Load(name, 0, 0, -1, 0, 0, tmp);
-    else buf = PackFile_Load(name, 0, 0, -1, 0, 0, 0);
-    if (!buf) return 0;
+    if (tmp)
+        buf = PackFile_Load(name, 0, 0, -1, 0, 0, tmp);
+    else
+        buf = PackFile_Load(name, 0, 0, -1, 0, 0, 0);
+    if (!buf)
+        return 0;
     n = PackFile_GetCount(buf);
-    if (tmp) set->items = NewItems(n);
-    else set->items = (TexRef *)__vec_new(0, n, sizeof(TexRef), TexRef_Ctor);
+    if (tmp)
+        set->items = NewItems(n);
+    else
+        set->items = (TexRef *)__vec_new(0, n, sizeof(TexRef), TexRef_Ctor);
     for (i = 0; i < n; i++) {
         Img *m = PackFile_GetData(buf, i);
         if (m) {
@@ -67,7 +89,8 @@ extern "C" Set *TexPack_Load(const char *name, Set *set, unsigned char tmp) {
                 unsigned char *d = (unsigned char *)((char *)b->colors);
                 e = b->count;
                 for (j = 0; j < e; j++, d += 4, e = b->count) {
-                    if (d[0] == 0 && d[1] == 0xFF && d[2] == 0) *(int *)d = 0;
+                    if (d[0] == 0 && d[1] == 0xFF && d[2] == 0)
+                        *(int *)d = 0;
                 }
                 break;
             }
@@ -75,13 +98,15 @@ extern "C" Set *TexPack_Load(const char *name, Set *set, unsigned char tmp) {
                 c = (short *)((char *)b->colors);
                 e = b->count;
                 for (k = 0; k < e; c++, k++, e = b->count) {
-                    if ((unsigned short)*c == 0x83E0) *c = 0;
+                    if ((unsigned short)*c == 0x83E0)
+                        *c = 0;
                 }
                 break;
             case 0:
                 c = (short *)((char *)b->colors);
                 for (k = 0; k < b->count; c++, k++) {
-                    if ((unsigned short)*c == 0x7E0) *c = 0;
+                    if ((unsigned short)*c == 0x7E0)
+                        *c = 0;
                 }
                 break;
             case 2: {
@@ -89,7 +114,8 @@ extern "C" Set *TexPack_Load(const char *name, Set *set, unsigned char tmp) {
                 e = b->count;
                 short *s = (short *)((char *)b->colors);
                 for (q = 0; q < e; q++, s++, e = b->count) {
-                    if ((unsigned short)*s == 0xF0F0) *s = 0;
+                    if ((unsigned short)*s == 0xF0F0)
+                        *s = 0;
                 }
                 break;
             }

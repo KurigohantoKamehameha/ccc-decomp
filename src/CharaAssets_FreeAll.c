@@ -1,7 +1,13 @@
 #include "game/character_assets.h"
 
 extern char *g_CharaAssetsPakExt, *g_CharaAssetsPakExt2;
-void TexBank_Free(int); void *memset(void *, int, unsigned int); unsigned int strlen(const char *); void *memcpy(void *, const void *, unsigned int); void Pak_ReleaseByName(char *); void Pak_Release(char *);
+void TexBank_Free(int);
+void *memset(void *, int, unsigned int);
+unsigned int strlen(const char *);
+void *memcpy(void *, const void *, unsigned int);
+void Pak_ReleaseByName(char *);
+void Pak_Release(char *);
+
 void CharaAssets_FreeAll(struct CharacterAssets *assets)
 {
     char a[128], b[128];

@@ -4,9 +4,10 @@ extern "C" char g_ItemMenuText[];
 extern "C" char ItemMenu_ReleasePack_method[];
 extern "C" int ScrollBar_Release(void *);
 extern "C" int MenuIndicator_Release(void *);
-extern "C" int FileRef_Free(void*);
+extern "C" int FileRef_Free(void *);
 extern "C" int ResTable_Remove(int);
-extern "C" int ItemMenu_SetState(void *, void*, int);
+extern "C" int ItemMenu_SetState(void *, void *, int);
+
 extern "C" int ItemMenu_Unload(ItemMenu *menu)
 {
     ScrollBar_Release(((char *)&menu->scrollBar));

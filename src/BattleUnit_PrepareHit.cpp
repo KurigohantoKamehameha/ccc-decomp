@@ -1,17 +1,73 @@
 #include "game/unit_events.h"
 struct BattleUnitView;
-struct Group { unsigned int flags[3]; };
-struct Tab { char p[0x5C]; int r[7]; };
+
+struct Group {
+    unsigned int flags[3];
+};
+
+struct Tab {
+    char p[0x5C];
+    int r[7];
+};
 struct BattleUnitView;
-struct Res { int dmg, action; BattleUnitView *src; int sound, bone, effect, slot, extra; Res() { dmg = 0; src = 0; action = -1; sound = bone = effect = -1; slot = 0; extra = 0; } };
-struct Info { bool Hit() const { return isCrit; } int Dmg() const { return damage; } bool crit; int power; bool isCrit; int damage, mp, reduction; float attackMod, defenseMod, critMod; bool canCrit; float multiplier; int damageCut, critBonus; Info() { crit = false; power = 0; isCrit = false; damage = mp = 0; reduction = 0; attackMod = defenseMod = critMod = 0.0f; damageCut = 0; canCrit = true; multiplier = -1.0f; critBonus = 0; } };
+
+struct Res {
+    int dmg, action;
+    BattleUnitView *src;
+    int sound, bone, effect, slot, extra;
+
+    Res()
+    {
+        dmg = 0;
+        src = 0;
+        action = -1;
+        sound = bone = effect = -1;
+        slot = 0;
+        extra = 0;
+    }
+};
+
+struct Info {
+    bool Hit() const { return isCrit; }
+
+    int Dmg() const { return damage; }
+
+    bool crit;
+    int power;
+    bool isCrit;
+    int damage, mp, reduction;
+    float attackMod, defenseMod, critMod;
+    bool canCrit;
+    float multiplier;
+    int damageCut, critBonus;
+
+    Info()
+    {
+        crit = false;
+        power = 0;
+        isCrit = false;
+        damage = mp = 0;
+        reduction = 0;
+        attackMod = defenseMod = critMod = 0.0f;
+        damageCut = 0;
+        canCrit = true;
+        multiplier = -1.0f;
+        critBonus = 0;
+    }
+};
+
 struct BattleUnitView : BattleUnit {
     BattleUnitView *Foe() const { return ((BattleUnitView *)foe); }
+
     int F1124() const { return actionAtk; }
+
     int F18() const { return kind; }
+
     Tab *T() const { return ((Tab *)actionTimes); }
+
     void *F0() const { return actor; }
 };
+
 extern "C" {
 void Flag_Split(unsigned, int *, int *);
 int BattleUnit_FindNextHit(BattleUnitView *, PendingEntry *);
@@ -25,10 +81,45 @@ int Chara_GetHp(void *);
 void Damage_CalcPhysical(void *, void *, Info *);
 int Param_AddPercent(int, int, int, bool);
 }
-inline bool HasAt(Group *g, int i, int j) { int word, bit; Flag_Split(j, &word, &bit); return (g[i].flags[word] & (1 << bit)) != 0; }
-inline bool AnyAt(Group *g, int j) { int n = 0; for (int i = 0; i < 7; i++) if (HasAt(g, i, j)) n++; return n > 0; }
-inline int Rate(Tab *t, int k) { if (k == 1) return t->r[1]; if (k == 2) return t->r[2]; if (k == 3) return t->r[3]; if (k == 4) return t->r[4]; if (k == 5) return t->r[5]; if (k == 6) return t->r[6]; return t->r[0]; }
-inline int Mul(int a, int b, int c, bool d) { return Param_AddPercent(a, b, c, d); }
+
+inline bool HasAt(Group *g, int i, int j)
+{
+    int word, bit;
+    Flag_Split(j, &word, &bit);
+    return (g[i].flags[word] & (1 << bit)) != 0;
+}
+
+inline bool AnyAt(Group *g, int j)
+{
+    int n = 0;
+    for (int i = 0; i < 7; i++)
+        if (HasAt(g, i, j))
+            n++;
+    return n > 0;
+}
+
+inline int Rate(Tab *t, int k)
+{
+    if (k == 1)
+        return t->r[1];
+    if (k == 2)
+        return t->r[2];
+    if (k == 3)
+        return t->r[3];
+    if (k == 4)
+        return t->r[4];
+    if (k == 5)
+        return t->r[5];
+    if (k == 6)
+        return t->r[6];
+    return t->r[0];
+}
+
+inline int Mul(int a, int b, int c, bool d)
+{
+    return Param_AddPercent(a, b, c, d);
+}
+
 extern "C" void BattleUnit_PrepareHit(BattleUnitView *unit, int unused, unsigned char flag, int slot, int kind)
 {
     PendingEntry e;

@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 extern "C" int Equip_GetSkillId();
+
 extern "C" int Equip_GetSkillData08(void)
 {
     int r0 = Equip_GetSkillId();

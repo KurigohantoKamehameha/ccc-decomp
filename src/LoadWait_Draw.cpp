@@ -1,1 +1,3 @@
-extern "C" void LoadWait_Draw(void){ }
+extern "C" void LoadWait_Draw(void)
+{
+}

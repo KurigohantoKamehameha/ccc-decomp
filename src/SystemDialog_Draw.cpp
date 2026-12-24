@@ -1,1 +1,3 @@
-extern "C" void SystemDialog_Draw(void){ }
+extern "C" void SystemDialog_Draw(void)
+{
+}

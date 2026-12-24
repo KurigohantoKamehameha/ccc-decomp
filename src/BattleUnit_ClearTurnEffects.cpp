@@ -1,11 +1,27 @@
 #include "game/battle_skills.h"
 
-struct Bits { unsigned v; void Clear(int i) { v &= ~(1u << i); } void Clear2(int i) { unsigned b = 1u << i; v &= ~b; } };
+struct Bits {
+    unsigned v;
+
+    void Clear(int i) { v &= ~(1u << i); }
+
+    void Clear2(int i)
+    {
+        unsigned b = 1u << i;
+        v &= ~b;
+    }
+};
+
 struct Unit {
     char pad[0x140];
     int active, type;
     char gap[0x10];
-    union { unsigned mask; Bits bits; };
+
+    union {
+        unsigned mask;
+        Bits bits;
+    };
+
     int kinds[4], values[4];
     int pending;
     Effects effects;
@@ -19,7 +35,8 @@ static inline int AnyEffects(Unit *unit)
 {
     for (int i = 0; i < 7; ++i)
         for (int j = 0; j < 3; ++j)
-            if (unit->effects.groups[i].flags[j]) return 1;
+            if (unit->effects.groups[i].flags[j])
+                return 1;
     return 0;
 }
 

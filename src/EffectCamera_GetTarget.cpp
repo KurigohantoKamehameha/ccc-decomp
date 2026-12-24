@@ -4,7 +4,9 @@
 extern "C" {
 
 extern GameCamera *g_Camera;
-Vec3 *EffectCamera_GetTarget(Vec3 *out) {
+
+Vec3 *EffectCamera_GetTarget(Vec3 *out)
+{
     if (out && g_Camera) {
         Vec3 v;
         Vec3 *pv = &v;
@@ -18,5 +20,4 @@ Vec3 *EffectCamera_GetTarget(Vec3 *out) {
     }
     return 0;
 }
-
 }

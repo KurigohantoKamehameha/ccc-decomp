@@ -23,12 +23,15 @@ Sub8E5 *MobAnim_GetTracks(MobAnim *);
 int MobAnim_GetTrackKeys(MobAnim *, int);
 const char *PackFile_GetName(ResTableEntry *, int);
 int atoi(const char *);
-int ResTable_LoadFile(const char *path, ResTableEntry *o, int a2) {
+
+int ResTable_LoadFile(const char *path, ResTableEntry *o, int a2)
+{
     int i;
     Entry8E5 *x;
     int *flags;
     o->data = File_Load(path, 0, 0, -1, 0, 0);
-    if (!o->data) return 0;
+    if (!o->data)
+        return 0;
     o->count = PackFile_GetCount(o);
     x = (Entry8E5 *)Mem_NewArray(o->count * 8);
     memset(x, 0, o->count * 8);
@@ -44,7 +47,8 @@ int ResTable_LoadFile(const char *path, ResTableEntry *o, int a2) {
             }
             id = i;
             s = PackFile_GetName(o, i);
-            if (s) id = atoi(s);
+            if (s)
+                id = atoi(s);
             x[i].id = id;
         } else {
             x[i].item = 0;

@@ -2,6 +2,7 @@
 #include "game/funcs.h"
 #include "game/actor_funcs.h"
 #include "game/motion_set.h"
+
 typedef struct {
     char pad00[12];
     void *owner;
@@ -44,9 +45,11 @@ void Chara_ReleaseResources(Actor *actor, unsigned char full)
     }
     if (actor->linkId != -1) {
         AreaShapeOwner *shape = AreaShape_FindById(actor->linkId);
-        if (shape) shape->owner = 0;
+        if (shape)
+            shape->owner = 0;
     }
-    if (!actor->kind) Actor_ReleaseLookAt(actor);
+    if (!actor->kind)
+        Actor_ReleaseLookAt(actor);
     Actor_ClearRotationList(actor);
     if (full) {
         ActorMgr_Remove(actor);
@@ -69,18 +72,23 @@ void Chara_ReleaseResources(Actor *actor, unsigned char full)
         Mem_Free(actor->data);
         actor->data = 0;
     }
-    if (actor->effect) Shadow_Delete(actor->effect);
-    if (actor->textures) Chara_FreeTextures(actor->textures);
+    if (actor->effect)
+        Shadow_Delete(actor->effect);
+    if (actor->textures)
+        Chara_FreeTextures(actor->textures);
     MotionSet_SetPak(actor->motionSet, 2, 0);
     for (i = 0; i < ((MotionSet *)actor->motionSet)->count; ++i) {
         void *pak = ((MotionSet *)actor->motionSet)->paks[i];
-        if (pak) CharaData_ReleaseMotionPak(entry, pak, i);
+        if (pak)
+            CharaData_ReleaseMotionPak(entry, pak, i);
     }
     MotionSet_Delete(actor->motionSet);
-    if (actor->attachment) CharaData_ReleaseUvAnimPak(entry, actor->attachment);
+    if (actor->attachment)
+        CharaData_ReleaseUvAnimPak(entry, actor->attachment);
     if ((actor->settings->flags & 2) && full) {
         int slot = actor->scriptSlot + 10;
-        if (slot < 32) FieldObj_LoadScript(0, slot);
+        if (slot < 32)
+            FieldObj_LoadScript(0, slot);
     }
     Script_Release(&actor->script);
     Actor_Dtor(actor, 3);

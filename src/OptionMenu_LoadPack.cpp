@@ -7,6 +7,7 @@ extern "C" void Pak_Request(const char *, int, int, int, int);
 extern "C" void OptionMenu_SetPhase(void *, int);
 extern "C" int Pak_PendingCount(void);
 extern "C" void OptionMenu_SetState(void *, const MethodPtr *, bool);
+
 extern "C" void OptionMenu_LoadPack(struct OptionMenu *menu)
 {
     switch (menu->state.phase) {
@@ -15,7 +16,8 @@ extern "C" void OptionMenu_LoadPack(struct OptionMenu *menu)
         OptionMenu_SetPhase(((char *)&menu->state), 1);
         break;
     case 1:
-        if (!Pak_PendingCount()) OptionMenu_SetState(((char *)&menu->state), &OptionMenu_LoadAssets_method, false);
+        if (!Pak_PendingCount())
+            OptionMenu_SetState(((char *)&menu->state), &OptionMenu_LoadAssets_method, false);
         break;
     }
 }

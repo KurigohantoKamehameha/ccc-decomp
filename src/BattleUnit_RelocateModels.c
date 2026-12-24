@@ -1,12 +1,26 @@
 #include "game/battle_unit.h"
 
-typedef struct { void *model,*resource; } Record;
-typedef struct { char pad[8]; Record *record; } Holder;
-typedef struct { char pad[0x3F0]; int state; char gap[0x4E8]; Holder *holder; } Unit;
+typedef struct {
+    void *model, *resource;
+} Record;
+
+typedef struct {
+    char pad[8];
+    Record *record;
+} Holder;
+
+typedef struct {
+    char pad[0x3F0];
+    int state;
+    char gap[0x4E8];
+    Holder *holder;
+} Unit;
+
 extern void Model_Relocate(void *);
 extern void MotionPak_Relocate(void *);
 extern void CamBank_Relocate(void *);
 extern void UvAnimData_Relocate(void *);
+
 void BattleUnit_RelocateModels(BattleUnit *unit)
 {
     if (unit->actor) {

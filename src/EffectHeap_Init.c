@@ -1,8 +1,15 @@
 extern char *D_08AF08A8;
 extern int D_08A2A3B4;
 extern char *g_EffectHeap;
-typedef struct Arena { void *self; int size; int magic; } Arena;
+
+typedef struct Arena {
+    void *self;
+    int size;
+    int magic;
+} Arena;
+
 void *memset(void *, int, unsigned int);
+
 void EffectHeap_Init(char *buf, int size)
 {
     Arena *a;

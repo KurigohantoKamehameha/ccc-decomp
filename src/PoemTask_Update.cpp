@@ -3,7 +3,9 @@ extern "C" {
 #include "game/poem_task.h"
 }
 
-struct M { int x; };
+struct M {
+    int x;
+};
 
 extern "C" void PoemTask_CallState(M *, PoemTask *);
 extern "C" int PoemTask_IsState(M *, const char *);
@@ -15,6 +17,8 @@ extern "C" void PoemTask_Update(PoemTask *s)
 {
     M *m = ((M *)&s->state);
     PoemTask_CallState(m, s);
-    if (PoemTask_IsState(m, D_089BD5C8)) Layout_Update(&s->layout);
-    if (s->finished == 1) Poem_Close();
+    if (PoemTask_IsState(m, D_089BD5C8))
+        Layout_Update(&s->layout);
+    if (s->finished == 1)
+        Poem_Close();
 }

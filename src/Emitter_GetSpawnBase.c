@@ -2,75 +2,97 @@
 #include "game/particle.h"
 #include "game/emitter.h"
 #include "game/effect.h"
-    Effect *EffectContext_GetEffect(void); unsigned PositionKeys_GetAttachKind(char *); Emitter *EmitterPool_GetParent(short); void Particle_GetAttachPos(Particle *, Vec3 *, Emitter *, void *, int); void Vfpu_Vec3Add(Vec3 *, Vec3 *, Vec3 *); void Vfpu_Vec3Sub(Vec3 *, Vec3 *, Vec3 *);
-    void EffectCamera_GetBasis(Mat4A *); void EffectCamera_GetEye(Vec3 *); void Mat4_TransformDir(Vec3 *, Vec3 *, Mat4A *); void Vfpu_Mat4Identity(Mat4A *); void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *); float Math_DegToRad(float); void sceVfpuMatrix4RotY(Mat4A *, Mat4A *, float);
-    void Model_GetPosition(void *, Vec3 *); int BoneRef_IsValid(void *); void Bone_LoadPositionOrZero(Vec3 *, void *, int);
-static __inline unsigned char Mode(Emitter *o) { return ((unsigned)(o->flags2 & 6)) >> 1; }
+Effect *EffectContext_GetEffect(void);
+unsigned PositionKeys_GetAttachKind(char *);
+Emitter *EmitterPool_GetParent(short);
+void Particle_GetAttachPos(Particle *, Vec3 *, Emitter *, void *, int);
+void Vfpu_Vec3Add(Vec3 *, Vec3 *, Vec3 *);
+void Vfpu_Vec3Sub(Vec3 *, Vec3 *, Vec3 *);
+void EffectCamera_GetBasis(Mat4A *);
+void EffectCamera_GetEye(Vec3 *);
+void Mat4_TransformDir(Vec3 *, Vec3 *, Mat4A *);
+void Vfpu_Mat4Identity(Mat4A *);
+void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *);
+float Math_DegToRad(float);
+void sceVfpuMatrix4RotY(Mat4A *, Mat4A *, float);
+void Model_GetPosition(void *, Vec3 *);
+int BoneRef_IsValid(void *);
+void Bone_LoadPositionOrZero(Vec3 *, void *, int);
+
+static __inline unsigned char Mode(Emitter *o)
+{
+    return ((unsigned)(o->flags2 & 6)) >> 1;
+}
+
 void Emitter_GetSpawnBase(Emitter *o, Vec3 *out, Vec3 *d, Particle *q, Vec3 *src)
 {
     Effect *g = EffectContext_GetEffect();
     unsigned m = PositionKeys_GetAttachKind(o->positionKeys);
     switch (m) {
-        case 0: case 12:
+    case 0:
+    case 12:
         *out = *src;
         break;
-        case 6:
+    case 6:
         if (q && !(o->flags2 & 6)) {
             Vec3 t;
             if (Mode(EmitterPool_GetParent(o->id))) {
                 Particle_GetAttachPos(q, &t, o, g->tracks, o->rate.interval <= 0.0f);
             } else {
-                Vec3 *w = !(o->rate.interval <= 0.0f) ? &q->position : &q->previousPosition; t = *w;
+                Vec3 *w = !(o->rate.interval <= 0.0f) ? &q->position : &q->previousPosition;
+                t = *w;
             }
             Vfpu_Vec3Add(out, &t, src);
         } else {
             *out = *src;
         }
         break;
-        case 11:
+    case 11:
         out->x = src->x + 240.0f;
         out->y = src->y + 136.0f;
         out->z = src->z;
         break;
-        case 16: {
-            Mat4A a;
+    case 16: {
+        Mat4A a;
+        Vec3 v;
+        EffectCamera_GetBasis(&a);
+        EffectCamera_GetEye(&v);
+        out->x = src->x;
+        out->y = 0.0f;
+        out->z = src->z;
+        Mat4_TransformDir(out, out, &a);
+        out->x += v.x;
+        out->y = src->y;
+        out->z += v.z;
+        break;
+    }
+    case 17:
+    case 18: {
+        int k = o->flags2 & 6;
+        if (k == 0) {
+            Mat4A a, b, c;
             Vec3 v;
+            Vfpu_Mat4Identity(&b);
+            Vfpu_Mat4Identity(&a);
             EffectCamera_GetBasis(&a);
             EffectCamera_GetEye(&v);
-            out->x = src->x;
-            out->y = 0.0f;
-            out->z = src->z;
-            Mat4_TransformDir(out, out, &a);
-            out->x += v.x;
-            out->y = src->y;
-            out->z += v.z;
-            break;
+            sceVfpuMatrix4RotY(&b, &b, Math_DegToRad(180.0f));
+            Vfpu_Mat4Mul(&c, &a, &b);
+            Mat4_TransformDir(out, src, &c);
+            Vfpu_Vec3Add(out, &v, out);
+        } else if (k == 2) {
+            Mat4A a, b, c;
+            Vfpu_Mat4Identity(&b);
+            Vfpu_Mat4Identity(&a);
+            EffectCamera_GetBasis(&a);
+            sceVfpuMatrix4RotY(&b, &b, Math_DegToRad(180.0f));
+            Vfpu_Mat4Mul(&c, &a, &b);
+            Mat4_TransformDir(out, src, &c);
+        } else {
+            *out = *src;
         }
-        case 17: case 18:
-        { int k = o->flags2 & 6; if (k == 0) {
-                Mat4A a, b, c;
-                Vec3 v;
-                Vfpu_Mat4Identity(&b);
-                Vfpu_Mat4Identity(&a);
-                EffectCamera_GetBasis(&a);
-                EffectCamera_GetEye(&v);
-                sceVfpuMatrix4RotY(&b, &b, Math_DegToRad(180.0f));
-                Vfpu_Mat4Mul(&c, &a, &b);
-                Mat4_TransformDir(out, src, &c);
-                Vfpu_Vec3Add(out, &v, out);
-            } else if (k == 2) {
-                Mat4A a, b, c;
-                Vfpu_Mat4Identity(&b);
-                Vfpu_Mat4Identity(&a);
-                EffectCamera_GetBasis(&a);
-                sceVfpuMatrix4RotY(&b, &b, Math_DegToRad(180.0f));
-                Vfpu_Mat4Mul(&c, &a, &b);
-                Mat4_TransformDir(out, src, &c);
-            } else {
-                *out = *src;
-            } }
-        break;
-        case 21:
+    } break;
+    case 21:
         if (g->skeleton && !(o->flags2 & 6)) {
             Vec3 t;
             Model_GetPosition(g->skeleton, &t);
@@ -79,7 +101,7 @@ void Emitter_GetSpawnBase(Emitter *o, Vec3 *out, Vec3 *d, Particle *q, Vec3 *src
             *out = *src;
         }
         break;
-        case 22:
+    case 22:
         if (g->skeleton && !(o->flags2 & 6)) {
             Vec3 t;
             Model_GetPosition(g->skeleton, &t);
@@ -90,7 +112,7 @@ void Emitter_GetSpawnBase(Emitter *o, Vec3 *out, Vec3 *d, Particle *q, Vec3 *src
             *out = *src;
         }
         break;
-        default:
+    default:
         if (m >= 0x1A && m < 0x402) {
             if (BoneRef_IsValid(g->skeleton) && !(o->flags2 & 6)) {
                 Vec3 t;
@@ -107,7 +129,9 @@ void Emitter_GetSpawnBase(Emitter *o, Vec3 *out, Vec3 *d, Particle *q, Vec3 *src
         break;
     }
     if (d) {
-        if (src->x != out->x || src->y != out->y || src->z != out->z) Vfpu_Vec3Sub(d, out, src);
-        else *d = *out;
+        if (src->x != out->x || src->y != out->y || src->z != out->z)
+            Vfpu_Vec3Sub(d, out, src);
+        else
+            *d = *out;
     }
 }

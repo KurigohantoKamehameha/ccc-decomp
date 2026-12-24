@@ -4,8 +4,30 @@
 #include "game/battle_hud.h"
 extern "C" {
 
-struct In { int v[4]; int Part() const { int r = -1; if (v[1] >= 0 && v[2] >= 0) r = 0x1F400CE; else if (v[3] >= 0) r = 0x1F400CA; return r; } };
-struct BattleHudView : BattleHud { int *Bp() { return &helpFrame; }     inline int Cc(int i) { HudSlot *p = logSlots; return p[i].d; } };
+struct In {
+    int v[4];
+
+    int Part() const
+    {
+        int r = -1;
+        if (v[1] >= 0 && v[2] >= 0)
+            r = 0x1F400CE;
+        else if (v[3] >= 0)
+            r = 0x1F400CA;
+        return r;
+    }
+};
+
+struct BattleHudView : BattleHud {
+    int *Bp() { return &helpFrame; }
+
+    inline int Cc(int i)
+    {
+        HudSlot *p = logSlots;
+        return p[i].d;
+    }
+};
+
 extern char s_skl_name_pc[1], s_skl_name_enm[1];
 void BattleUnit_Show(BattleUnit *, int, int, void *);
 void Battle_PlaceSupportUnit(Battle *, int);
@@ -19,14 +41,75 @@ void BattleUnit_Hold(BattleUnit *, int, int, void *);
 void HudHelp_Set(int *, int, int, int);
 void Layout_ShowPartNamed(void *, char *, bool);
 void Layout_SetPartNamed(void *, char *, int);
-inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
-struct Act { int v[4]; int Part() const { if (v[1] >= 0 && v[2] >= 0) return 0x1F400CE; if (v[3] >= 0) return 0x1F400CA; return -1; } int Part2() { Act *p = this; int r = -1; if (p->v[1] >= 0 && p->v[2] >= 0) r = 0x1F400CE; else if (p->v[3] >= 0) r = 0x1F400CA; return r; } };
-inline int Part(Act a) { Act *p = &a; int r = -1; if (p->v[1] >= 0 && p->v[2] >= 0) r = 0x1F400CE; else if (p->v[3] >= 0) r = 0x1F400CA; return r; }
-inline In Id(In a) { return a; }
-struct A { int k; int v1, v2, v3; };
-inline A GA(Battle *b, int i) { return *(A *)(In *)&b->side[i].supportKind; }
-inline bool On(Battle *b) { return (b->stateFlags & 8) != 0; }
-inline Act Get(Battle *b, int i) { Act a = *(Act *)(In *)&b->side[i].supportKind; return a; }
+
+inline BattleUnit *At(BattleUnit **u, int i)
+{
+    if (i < 0 || i >= 4)
+        return 0;
+    return u[i];
+}
+
+struct Act {
+    int v[4];
+
+    int Part() const
+    {
+        if (v[1] >= 0 && v[2] >= 0)
+            return 0x1F400CE;
+        if (v[3] >= 0)
+            return 0x1F400CA;
+        return -1;
+    }
+
+    int Part2()
+    {
+        Act *p = this;
+        int r = -1;
+        if (p->v[1] >= 0 && p->v[2] >= 0)
+            r = 0x1F400CE;
+        else if (p->v[3] >= 0)
+            r = 0x1F400CA;
+        return r;
+    }
+};
+
+inline int Part(Act a)
+{
+    Act *p = &a;
+    int r = -1;
+    if (p->v[1] >= 0 && p->v[2] >= 0)
+        r = 0x1F400CE;
+    else if (p->v[3] >= 0)
+        r = 0x1F400CA;
+    return r;
+}
+
+inline In Id(In a)
+{
+    return a;
+}
+
+struct A {
+    int k;
+    int v1, v2, v3;
+};
+
+inline A GA(Battle *b, int i)
+{
+    return *(A *)(In *)&b->side[i].supportKind;
+}
+
+inline bool On(Battle *b)
+{
+    return (b->stateFlags & 8) != 0;
+}
+
+inline Act Get(Battle *b, int i)
+{
+    Act a = *(Act *)(In *)&b->side[i].supportKind;
+    return a;
+}
+
 void Battle_StartSupportAction(Battle *battle)
 {
     for (int i = 0; i < 4; i++) {
@@ -99,11 +182,13 @@ void Battle_StartSupportAction(Battle *battle)
                 if (i == 0) {
                     Layout_ShowPartNamed(&((BattleHudView *)battle->hud)->helpLayout, s_skl_name_pc, 1);
                     Layout_ShowPartNamed(&((BattleHudView *)battle->hud)->helpLayout, s_skl_name_enm, 0);
-                    Layout_SetPartNamed(&((BattleHudView *)battle->hud)->helpLayout, s_skl_name_pc, ((BattleHudView *)battle->hud)->helpPart);
+                    Layout_SetPartNamed(&((BattleHudView *)battle->hud)->helpLayout, s_skl_name_pc,
+                        ((BattleHudView *)battle->hud)->helpPart);
                 } else if (i == 1) {
                     Layout_ShowPartNamed(&((BattleHudView *)battle->hud)->helpLayout, s_skl_name_enm, 1);
                     Layout_ShowPartNamed(&((BattleHudView *)battle->hud)->helpLayout, s_skl_name_pc, 0);
-                    Layout_SetPartNamed(&((BattleHudView *)battle->hud)->helpLayout, s_skl_name_enm, ((BattleHudView *)battle->hud)->helpPart);
+                    Layout_SetPartNamed(&((BattleHudView *)battle->hud)->helpLayout, s_skl_name_enm,
+                        ((BattleHudView *)battle->hud)->helpPart);
                 }
             }
         }

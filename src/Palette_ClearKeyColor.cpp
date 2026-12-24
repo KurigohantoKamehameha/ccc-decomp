@@ -3,17 +3,26 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-union Pixel { struct { u8 r, g, b, a; } c; int word; };
+union Pixel {
+    struct {
+        u8 r, g, b, a;
+    } c;
+
+    int word;
+};
+
 #define PACK565(r, g, b) (u16)((b >> 3) << 11 | (g >> 2) << 5 | r >> 3)
 #define PACK5551(r, g, b) (u16)(0x8000 | (b >> 3) << 10 | (g >> 3) << 5 | r >> 3)
 #define PACK4444(r, g, b) (u16)(0xF000 | (b >> 4) << 8 | (g >> 4) << 4 | r >> 4)
-#define CLEAR_KEY(PACK) { \
-    short *pixels = ((short *)t->colors); \
-    for (int i = 0; i < t->count; i++) { \
-        if (PACK(r, g, b) == (u16)pixels[i]) \
-            pixels[i] = 0; \
-    } \
-}
+#define CLEAR_KEY(PACK)                                                                                                \
+    {                                                                                                                  \
+        short *pixels = ((short *)t->colors);                                                                          \
+        for (int i = 0; i < t->count; i++) {                                                                           \
+            if (PACK(r, g, b) == (u16)pixels[i])                                                                       \
+                pixels[i] = 0;                                                                                         \
+        }                                                                                                              \
+    }
+
 extern "C" void Palette_ClearKeyColor(Palette *t, u8 r, u8 g, u8 b)
 {
     switch (t->format) {

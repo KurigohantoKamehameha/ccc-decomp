@@ -36,9 +36,12 @@ static inline int IsSpecial(int id)
 
 static inline int SupportsVariant(int id)
 {
-    if (IsPlayer(id)) return 1;
-    if (IsServant(id)) return 1;
-    if (IsSpecial(id)) return 1;
+    if (IsPlayer(id))
+        return 1;
+    if (IsServant(id))
+        return 1;
+    if (IsSpecial(id))
+        return 1;
     return 0;
 }
 
@@ -51,9 +54,11 @@ void BattleEffectLoader_StartLoad(BattleEffectLoader *loader)
     BattleEffectPaths_SetCommon(paths, s_pack_0000_btl_cmn_eft);
     for (i = 0; i < 4; ++i) {
         int id = loader->unitIds[i];
-        if (id < 0) continue;
+        if (id < 0)
+            continue;
         const char *name = Chara_GetSlot(id);
-        if (!name) continue;
+        if (!name)
+            continue;
         int variant = loader->unitVariants[i];
         memset(path, 0, sizeof(path));
         if (SupportsVariant(id) && variant >= 0)

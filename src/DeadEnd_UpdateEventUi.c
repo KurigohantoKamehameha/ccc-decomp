@@ -10,6 +10,7 @@ extern void *EventUI_Get(void);
 extern void EventUI_SetMotion(void *, int, unsigned char);
 extern int EventUI_IsReady(void);
 extern void EventUI_Close(void);
+
 void DeadEnd_UpdateEventUi(DeadEnd *end)
 {
     unsigned char *busy;
@@ -59,5 +60,6 @@ void DeadEnd_UpdateEventUi(DeadEnd *end)
         break;
     }
     signed char a = end->alpha & 0xFF;
-    end->image.color = (a & 0xFF) << 24 | (end->image.color >> 16 & 0xFF) << 16 | (end->image.color >> 8 & 0xFF) << 8 | (end->image.color & 0xFF);
+    end->image.color = (a & 0xFF) << 24 | (end->image.color >> 16 & 0xFF) << 16 | (end->image.color >> 8 & 0xFF) << 8 |
+                       (end->image.color & 0xFF);
 }

@@ -1,5 +1,19 @@
-struct In { int messageSpeed; unsigned char voiceEnabled; char p5[3]; int bgmVolume; int voiceVolume; unsigned char cameraReversed; char p11[3]; int difficulty; unsigned char useSavedData; };
-struct Out { int messageSpeed, voiceEnabled, bgmVolume, voiceVolume, cameraReversed, difficulty, useSavedData; };
+struct In {
+    int messageSpeed;
+    unsigned char voiceEnabled;
+    char p5[3];
+    int bgmVolume;
+    int voiceVolume;
+    unsigned char cameraReversed;
+    char p11[3];
+    int difficulty;
+    unsigned char useSavedData;
+};
+
+struct Out {
+    int messageSpeed, voiceEnabled, bgmVolume, voiceVolume, cameraReversed, difficulty, useSavedData;
+};
+
 void OptionConfig_ToSaveConfig(struct Out *o, struct In *in)
 {
     int a = in->messageSpeed;

@@ -2,6 +2,7 @@
 #include "game/script.h"
 #include "game/field_scene.h"
 extern void *FieldScene_vtable[];
+
 FieldScene *FieldScene_Ctor(FieldScene *o, unsigned char k)
 {
     int i;

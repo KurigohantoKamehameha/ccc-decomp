@@ -1,3 +1,9 @@
 extern "C" int Vfpu_Mat4Identity(int);
 extern "C" int Bone_GetRotation(int, int, int);
-extern "C" int Bone_LoadRotation(int p0, int p1, int p2){ Vfpu_Mat4Identity(p0); Bone_GetRotation(p1, p0, p2); return 0x1; }
+
+extern "C" int Bone_LoadRotation(int p0, int p1, int p2)
+{
+    Vfpu_Mat4Identity(p0);
+    Bone_GetRotation(p1, p0, p2);
+    return 0x1;
+}

@@ -5,6 +5,7 @@ extern void DeadEnd_CallState(void *, DeadEnd *);
 extern void DeadEnd_Close(void);
 extern int GameFlow_Get(void);
 extern void GameFlow_RequestNext(int);
+
 void DeadEnd_Update(DeadEnd *end)
 {
     DeadEndParams *s;

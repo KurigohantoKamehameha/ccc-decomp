@@ -1,5 +1,10 @@
-struct S1 { char pad0[0x8]; int rules[1]; };
+struct S1 {
+    char pad0[0x8];
+    int rules[1];
+};
+
 extern "C" S1 g_InfoMatrixFiles;
+
 extern "C" int InfoMatrix_GetRules(int p0)
 {
     if (p0 < 0) {

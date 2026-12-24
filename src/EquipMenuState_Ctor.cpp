@@ -3,7 +3,8 @@
 
 extern "C" MethodPtr D_089B50FC;
 
-extern "C" StateOf<EquipMenuParams> *EquipMenuState_Ctor(StateOf<EquipMenuParams> *s) {
+extern "C" StateOf<EquipMenuParams> *EquipMenuState_Ctor(StateOf<EquipMenuParams> *s)
+{
     s->state.current = D_089B50FC;
     s->state.previous = D_089B50FC;
     s->state.phase = 0;

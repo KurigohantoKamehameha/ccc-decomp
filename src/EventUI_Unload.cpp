@@ -2,7 +2,8 @@
 #include "game/event_ui.h"
 extern "C" char EventUI_Finish_method[];
 extern "C" int ResTable_Remove(int);
-extern "C" int EventUI_SetState(void *, void*, int);
+extern "C" int EventUI_SetState(void *, void *, int);
+
 extern "C" int EventUI_Unload(EventUI *event)
 {
     Layout_Release((void *)(((char *)&event->layout)));

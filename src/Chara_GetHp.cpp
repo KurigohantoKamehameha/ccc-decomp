@@ -2,6 +2,7 @@
 #include "game/actor.h"
 
 extern "C" int Chara_GetKind(struct Actor *);
+
 extern "C" int Chara_GetHp(struct Actor *actor)
 {
     int r = -1;

@@ -9,6 +9,7 @@ void sceGuTexOffset(float, float);
 void sceGuTexFilter(int, int);
 int UvAnimData_GetMatrix(int, int, float *, float);
 void Model_DrawLists(Model *);
+
 void EffectModel_Draw(EffectModel *x)
 {
     if (x->visible) {
@@ -23,8 +24,10 @@ void EffectModel_Draw(EffectModel *x)
         sceGuDisable(7);
         sceGuEnable(10);
         if (y->uvAnim) {
-            if (UvAnimData_GetMatrix(y->uvAnim, 0, m, y->uvTime)) sceGuTexOffset(-m[12], m[13]);
-            else sceGuTexOffset(0.0f, 0.0f);
+            if (UvAnimData_GetMatrix(y->uvAnim, 0, m, y->uvTime))
+                sceGuTexOffset(-m[12], m[13]);
+            else
+                sceGuTexOffset(0.0f, 0.0f);
         } else {
             sceGuTexOffset(0.0f, 0.0f);
         }

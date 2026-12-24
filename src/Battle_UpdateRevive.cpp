@@ -1,7 +1,27 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
 #include "game/vec_copy.h"
-struct Hit { int frame, source, sound, bone, effect, addsEffect, action; Pos3W v; unsigned char applies, mode; Hit() { action = -1; addsEffect = -1; effect = -1; bone = -1; frame = -1; source = 0; v = Pos3W(0.0f, 0.0f, 0.0f); applies = 1; mode = 0; sound = 100;  } };
+
+struct Hit {
+    int frame, source, sound, bone, effect, addsEffect, action;
+    Pos3W v;
+    unsigned char applies, mode;
+
+    Hit()
+    {
+        action = -1;
+        addsEffect = -1;
+        effect = -1;
+        bone = -1;
+        frame = -1;
+        source = 0;
+        v = Pos3W(0.0f, 0.0f, 0.0f);
+        applies = 1;
+        mode = 0;
+        sound = 100;
+    }
+};
+
 extern "C" {
 struct Hud;
 
@@ -21,7 +41,14 @@ void Battle_StartFoeSkill10(Battle *);
 int Battle_IsHouguFieldOver(Battle *);
 void Battle_StartHouguFieldEnd(Battle *);
 int Battle_NextAction(Battle *);
-inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
+
+inline BattleUnit *At(BattleUnit **u, int i)
+{
+    if (i < 0 || i >= 4)
+        return 0;
+    return u[i];
+}
+
 int Battle_UpdateRevive(Battle *battle)
 {
     int res = 0;

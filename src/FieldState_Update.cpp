@@ -1,1 +1,3 @@
-extern "C" void FieldState_Update(void){ }
+extern "C" void FieldState_Update(void)
+{
+}

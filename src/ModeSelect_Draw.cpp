@@ -1,8 +1,18 @@
 #include "game/mode_select.h"
 
-struct Lay { int f0; void *mob; };
+struct Lay {
+    int f0;
+    void *mob;
+};
 
-struct Color { unsigned char b[4]; Color() {} Color(int v) { *(int *)this = v; } };
+struct Color {
+    unsigned char b[4];
+
+    Color() {}
+
+    Color(int v) { *(int *)this = v; }
+};
+
 extern "C" {
 extern int g_ModeEasyParts[2], g_ModeNormalParts[2], g_ModeManiacParts[2];
 int Mob_FindPart(void *, int);
@@ -12,6 +22,7 @@ void Mob_Draw(void *, int, float, float);
 void MenuIndicator_Draw(void *);
 void PopupDialog_Draw(void *);
 void ModeSelect_DrawText(ModeSelect *);
+
 void ModeSelect_Draw(ModeSelect *select)
 {
     if (select->state != 30) {

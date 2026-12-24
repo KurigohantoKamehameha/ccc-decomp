@@ -8,7 +8,9 @@ int MyRoom_CountCostumes(int);
 int MyRoom_CountOwnedCostumes(int);
 int MyRoom_CountExtraItems(int);
 }
-static inline int GetCase2(void) {
+
+static inline int GetCase2(void)
+{
     int r = 0;
     switch (g_Save.playerId) {
     case 0:
@@ -28,7 +30,9 @@ static inline int GetCase2(void) {
     }
     return r;
 }
-static inline int GetCase3(void) {
+
+static inline int GetCase3(void)
+{
     int r = 0;
     switch (g_Save.servantId) {
     case 0x11:
@@ -48,7 +52,9 @@ static inline int GetCase3(void) {
     }
     return r;
 }
-extern "C" int MyRoom_GetItemCount(MyRoom *a0) {
+
+extern "C" int MyRoom_GetItemCount(MyRoom *a0)
+{
     int r = 0;
     switch (a0->mode) {
     case 0:

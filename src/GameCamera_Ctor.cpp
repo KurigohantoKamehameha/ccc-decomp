@@ -5,7 +5,7 @@
 extern "C" {
 #endif
 int GameCamera_Register(int);
-void * Camera_Ctor(void *);
+void *Camera_Ctor(void *);
 extern int GameCamera_vtable;
 
 void *GameCamera_Ctor(GameCamera *camera)
@@ -13,7 +13,7 @@ void *GameCamera_Ctor(GameCamera *camera)
     Task_Ctor(camera, 0);
     camera->vtable = &GameCamera_vtable;
     Camera_Ctor(((void *)((char *)&camera->camera)));
-    GameCamera_Register((int) camera);
+    GameCamera_Register((int)camera);
     return camera;
 }
 

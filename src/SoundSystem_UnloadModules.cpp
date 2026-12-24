@@ -1,2 +1,12 @@
 extern "C" int sceUtilityUnloadModule(int);
-extern "C" int SoundSystem_UnloadModules(void){ int r = sceUtilityUnloadModule(0x302); if (r < 0) return r; r = sceUtilityUnloadModule(0x300); if (r < 0) return r; return sceUtilityUnloadModule(0x301); }
+
+extern "C" int SoundSystem_UnloadModules(void)
+{
+    int r = sceUtilityUnloadModule(0x302);
+    if (r < 0)
+        return r;
+    r = sceUtilityUnloadModule(0x300);
+    if (r < 0)
+        return r;
+    return sceUtilityUnloadModule(0x301);
+}

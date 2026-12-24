@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/equip_menu.h"
+
 typedef struct {
     void *data;
     unsigned int size;

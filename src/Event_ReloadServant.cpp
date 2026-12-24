@@ -3,9 +3,25 @@
 #include "game/actor_funcs.h"
 #include "game/save.h"
 
-extern "C" { extern const char D_089BD878[];int CharaParam_FindIndex(int); int Chara_GetLevel(Actor *); void Chara_ReleaseResources(Actor *, unsigned char); int CharaData_Find(int); void CharaData_Free(int); void Var_Set(int, int); void CharaPack_ReleaseByCharaId(int);
-void CharaPack_Spawn(int, int, int, int, int, int, unsigned char, void *, int, int, int, int, int, int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char);
-int EventRes_HasPakId(void *, int); int EventRes_GetServantPakIndex(void *, int); void EventRes_ReleaseById(void *, int, int); void EventRes_ReleasePakById(void *, int); void Event_LoadFiles2(void *); void Event_LoadFilesById(void *, int); }
+extern "C" {
+extern const char D_089BD878[];
+int CharaParam_FindIndex(int);
+int Chara_GetLevel(Actor *);
+void Chara_ReleaseResources(Actor *, unsigned char);
+int CharaData_Find(int);
+void CharaData_Free(int);
+void Var_Set(int, int);
+void CharaPack_ReleaseByCharaId(int);
+void CharaPack_Spawn(int, int, int, int, int, int, unsigned char, void *, int, int, int, int, int, int, unsigned char,
+    unsigned char, unsigned char, unsigned char, unsigned char);
+int EventRes_HasPakId(void *, int);
+int EventRes_GetServantPakIndex(void *, int);
+void EventRes_ReleaseById(void *, int, int);
+void EventRes_ReleasePakById(void *, int);
+void Event_LoadFiles2(void *);
+void Event_LoadFilesById(void *, int);
+}
+
 extern "C" void Event_ReloadServant(Event *o, int kind)
 {
     int who = kind;
@@ -21,14 +37,17 @@ extern "C" void Event_ReloadServant(Event *o, int kind)
         int n80 = CharaParam_FindIndex(id);
         int m = Chara_GetLevel(a);
         Vec3WA *p = Actor_BackupPos(a);
-        if (p) pos = *p;
+        if (p)
+            pos = *p;
         Vec3WA *q = (Vec3WA *)Actor_GetRotation(a);
-        if (q) rot = *q;
+        if (q)
+            rot = *q;
         int x = -1;
         char *w = 0;
         Chara_ReleaseResources(a, 1);
         int r = CharaData_Find(id);
-        if (r) CharaData_Free(r);
+        if (r)
+            CharaData_Free(r);
         if (k == 1) {
             w = ((char *)&g_Save.servantParam);
             Var_Set(0x13, who);

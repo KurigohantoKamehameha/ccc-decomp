@@ -1,1 +1,3 @@
-extern "C" void GameOver_Draw(void){ }
+extern "C" void GameOver_Draw(void)
+{
+}

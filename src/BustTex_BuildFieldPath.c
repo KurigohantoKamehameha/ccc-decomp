@@ -5,6 +5,7 @@ void *memset(void *, int, unsigned int);
 int sprintf(char *, const char *, ...);
 char *BustTex_GetPath(int);
 int Var_Get(int);
+
 static inline void GetFloor(int *mode, int *sub)
 {
     if (g_Save.servantId == 0x26) {
@@ -15,6 +16,7 @@ static inline void GetFloor(int *mode, int *sub)
         *sub = g_Save.servantCostume;
     }
 }
+
 void BustTex_BuildFieldPath(char *p, unsigned int size, int kind)
 {
     int mode, sub;

@@ -37,7 +37,9 @@ extern void sceGuSync(int, int);
 extern void sceGuDisplay(int);
 extern void Edram_Init(void);
 extern void scePowerSetClockFrequency630(int, int, int);
-void Gfx_Init(void) {
+
+void Gfx_Init(void)
+{
     GfxLight l;
     RenderQueue_Init();
     Gfx_InitMatrixStack();

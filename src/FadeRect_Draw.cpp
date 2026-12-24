@@ -24,9 +24,9 @@ void FadeRect_Draw(FadeRect *rect)
         v[2].y = rect->top;
         v[3].x = rect->right;
         v[3].y = rect->top;
-        for (int i = 0; i < 4; i++) v[i].color = rect->color;
+        for (int i = 0; i < 4; i++)
+            v[i].color = rect->color;
         Gfx_DrawPoly(v, 0, 0, -1, rect->layer, rect->priority, 0.0f, 0.0f);
     }
 }
-
 }

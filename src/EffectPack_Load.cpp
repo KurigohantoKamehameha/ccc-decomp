@@ -1,7 +1,33 @@
-typedef struct Chunk { int size; unsigned char type; char pad05[3]; char name[24]; char data[1]; } Chunk;
-typedef struct Head { char pad00[0xC]; unsigned char effectCount, modelCount, pad0E, textureCount; } Head;
-typedef struct Pair { char *name; void *data; } Pair;
-typedef struct Pack { Head *head; const char *name; Pair *effects; void **textures; void **models; int f14; unsigned b0 : 1, b1 : 1, b2 : 1, rest : 29; short refCount; unsigned char effectCount, textureCount, modelCount; } Pack;
+typedef struct Chunk {
+    int size;
+    unsigned char type;
+    char pad05[3];
+    char name[24];
+    char data[1];
+} Chunk;
+
+typedef struct Head {
+    char pad00[0xC];
+    unsigned char effectCount, modelCount, pad0E, textureCount;
+} Head;
+
+typedef struct Pair {
+    char *name;
+    void *data;
+} Pair;
+
+typedef struct Pack {
+    Head *head;
+    const char *name;
+    Pair *effects;
+    void **textures;
+    void **models;
+    int f14;
+    unsigned b0 : 1, b1 : 1, b2 : 1, rest : 29;
+    short refCount;
+    unsigned char effectCount, textureCount, modelCount;
+} Pack;
+
 extern "C" {
 extern char D_08A1FA28[], D_08A1FA2C[], D_08A1FA34[], D_08A1FA3C[];
 int EffectPack_IsValid(Pack *, Chunk *);
@@ -15,18 +41,22 @@ int EffectModel_AddMotion(void *, void *, int, int *);
 int EffectModel_AddTexAnim(void *, void *, int, int *, int);
 void EffectPack_Release(Pack *);
 
-static inline Chunk *NextChunk(Chunk *node) {
+static inline Chunk *NextChunk(Chunk *node)
+{
     return (Chunk *)((char *)node + node->size);
 }
 
-static inline char *Ext(Chunk *node) {
+static inline char *Ext(Chunk *node)
+{
     int i;
     for (i = strlen(node->name); i >= 0; i--)
-        if (node->name[i] == '.') break;
+        if (node->name[i] == '.')
+            break;
     return &node->name[i];
 }
 
-static inline void AddData(void *obj, Chunk *node, int flag) {
+static inline void AddData(void *obj, Chunk *node, int flag)
+{
     char *ext = Ext(node);
     if (strcasecmp(ext, D_08A1FA2C) == 0 || strcasecmp(ext, D_08A1FA34) == 0)
         EffectModel_AddMotion(obj, node->data, node->size - 0x20, 0);
@@ -34,8 +64,10 @@ static inline void AddData(void *obj, Chunk *node, int flag) {
         EffectModel_AddTexAnim(obj, node->data, node->size - 0x20, 0, flag);
 }
 
-static inline Chunk *AddAll(Pack *p, void *obj, Chunk *node, int flag) {
-    if (!node) return node;
+static inline Chunk *AddAll(Pack *p, void *obj, Chunk *node, int flag)
+{
+    if (!node)
+        return node;
     while (node->type == 3) {
         AddData(obj, node, flag);
         node = NextChunk(node);
@@ -44,7 +76,8 @@ static inline Chunk *AddAll(Pack *p, void *obj, Chunk *node, int flag) {
     return node;
 }
 
-int EffectPack_Load(Pack *p, Head *t, unsigned int b1, unsigned int b2, int flag) {
+int EffectPack_Load(Pack *p, Head *t, unsigned int b1, unsigned int b2, int flag)
+{
     int index = 0;
     Chunk *node = (Chunk *)t;
     int type;

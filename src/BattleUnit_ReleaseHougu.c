@@ -2,11 +2,12 @@
 #include "game/battle_unit.h"
 #include "game/layout.h"
 #include "game/motion_set.h"
-extern void MotionPak_Release(void *), MotionSet_SetPak(MotionSet *, int, void *), BattleUnit_DeleteEffects(BattleUnit *, int),
-    EffectSystem_RemovePack(void *), File_Free(void *);
+extern void MotionPak_Release(void *), MotionSet_SetPak(MotionSet *, int, void *),
+    BattleUnit_DeleteEffects(BattleUnit *, int), EffectSystem_RemovePack(void *), File_Free(void *);
 extern void Layout_Release(Layout *), TexBank_Free(int), ResTable_Remove(int), LayoutRes_Unload(int),
     Sound_StopVoice(void *, int, void *), ObjFile_ReleaseByFlags(int, void *);
 extern void *g_Sound;
+
 void BattleUnit_ReleaseHougu(BattleUnit *unit)
 {
     if (((MotionSet *)unit->actor->motionSet)->paks[3]) {

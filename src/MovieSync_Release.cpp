@@ -1,8 +1,19 @@
 #include "game/funcs.h"
-struct Sync { int flag; void *buf; };
-template<class T> struct R { T *p; R(T *q) : p(q) {} };
+
+struct Sync {
+    int flag;
+    void *buf;
+};
+
+template <class T> struct R {
+    T *p;
+
+    R(T *q) : p(q) {}
+};
+
 extern "C" void MovieFlags_Release(void *p);
 extern "C" int sceKernelDeleteEventFlag(int id);
+
 extern "C" int MovieSync_Release(Sync *s)
 {
     int r = 0;

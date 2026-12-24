@@ -2,7 +2,14 @@
 #include "game/battle_hud.h"
 extern "C" int Layout_IsMotionStop(void *);
 extern "C" void Layout_Update(void *);
-struct H { BattleHud *s; void *l; H(BattleHud *a) : s(a), l(((char *)&a->evenLayout)) {} };
+
+struct H {
+    BattleHud *s;
+    void *l;
+
+    H(BattleHud *a) : s(a), l(((char *)&a->evenLayout)) {}
+};
+
 extern "C" void BattleHud_UpdateEven(BattleHud *hud)
 {
     if (hud->evenVisible) {

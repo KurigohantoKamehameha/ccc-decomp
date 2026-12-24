@@ -1,11 +1,17 @@
 #include "game/bg_field.h"
 
 extern "C" {
-typedef struct Cmd { int op; int a; float x; float y; } Cmd;
+typedef struct Cmd {
+    int op;
+    int a;
+    float x;
+    float y;
+} Cmd;
 
 extern int *g_RenderQueue;
 void RenderQueue_Select(int);
 void RenderQueue_Flush(void);
+
 inline void Put(BgField *o)
 {
     float x = o->fogNear;
@@ -19,6 +25,7 @@ inline void Put(BgField *o)
     *g_RenderQueue += 0x10;
     *(int *)*g_RenderQueue = 0;
 }
+
 void BgField_ApplyFog(BgField *o)
 {
     RenderQueue_Select(1);
@@ -27,5 +34,4 @@ void BgField_ApplyFog(BgField *o)
     Put(o);
     RenderQueue_Flush();
 }
-
 }

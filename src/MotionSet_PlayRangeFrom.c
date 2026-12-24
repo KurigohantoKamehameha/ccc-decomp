@@ -1,11 +1,11 @@
 #include "game/motion_set.h"
 #include "game/motion.h"
+
 struct Group {
     int f0;
     struct Motion *items;
     int count;
 };
-
 
 void Model_EnableBoneOffsets(void *);
 void Model_SetRootMode(void *, int);
@@ -14,11 +14,15 @@ void Model_ClearMotions(void *);
 void Model_AddMotion(void *, struct Motion *);
 void Model_PlayMotionRange(void *, int, int, unsigned char, unsigned char, float, float, float, float);
 void UvAnimPak_Play(void *, void *, int, float);
-int MotionSet_PlayRangeFrom(struct MotionSet *s, struct MotionSet *tbl, int idx, int id, int unused4, int flag5, int flag6, float f12, float f13, float f14, float f15) {
+
+int MotionSet_PlayRangeFrom(struct MotionSet *s, struct MotionSet *tbl, int idx, int id, int unused4, int flag5,
+    int flag6, float f12, float f13, float f14, float f15)
+{
     struct Motion *found = 0;
     int ret;
     int i, end;
-    if (!s || !tbl) return 0;
+    if (!s || !tbl)
+        return 0;
     ret = 1;
     if (idx == -1) {
         i = 0;
@@ -52,7 +56,8 @@ int MotionSet_PlayRangeFrom(struct MotionSet *s, struct MotionSet *tbl, int idx,
         Model_ClearMotions(s->model);
         Model_AddMotion(s->model, found);
         Model_PlayMotionRange(s->model, 1, id, flag5 != 0, (s->flags & 4) != 0, f12, f13, f14, f15);
-        if (s->uvAnims) goto do_fc;
+        if (s->uvAnims)
+            goto do_fc;
         goto do_clear;
     }
     return ret;

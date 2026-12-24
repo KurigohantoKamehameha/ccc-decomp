@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+
 typedef struct {
     int group;
     int id;
@@ -22,8 +23,7 @@ int Item_FindOwned(int group, int id, const Entry **entry, int *quantity)
     int index = 0;
     if (index < length) {
         do {
-            if (Item_GetOwned(index, &owned, &count)
-                && selected->group == owned->group && selected->id == owned->id) {
+            if (Item_GetOwned(index, &owned, &count) && selected->group == owned->group && selected->id == owned->id) {
                 *entry = owned;
                 *quantity = count;
                 return 1;

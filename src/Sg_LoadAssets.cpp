@@ -58,17 +58,13 @@ void Sg_LoadAssets(Sg *menu)
             !LayoutRes_Load((void *)(s_interface_sg_sg_prof_dat), 0x42A, (void *)(1)) ||
             !LayoutRes_Load((void *)(s_interface_sg_sg_details_dat), 0x42B, (void *)(1)) ||
             !LayoutRes_Load((void *)(s_interface_sg_sg_cursol_dat), 0x42D, (void *)(1)) ||
-            !ResTable_Add(s_interface_sg_sgselect_mob, 0x429) ||
-            !ResTable_Add(s_interface_sg_sg_prof_mob, 0x42A) ||
-            !ResTable_Add(s_interface_sg_sg_details_mob, 0x42B) ||
-            !ResTable_Add(s_interface_sg_sg_mot_mob_2, 0x42D) ||
+            !ResTable_Add(s_interface_sg_sgselect_mob, 0x429) || !ResTable_Add(s_interface_sg_sg_prof_mob, 0x42A) ||
+            !ResTable_Add(s_interface_sg_sg_details_mob, 0x42B) || !ResTable_Add(s_interface_sg_sg_mot_mob_2, 0x42D) ||
             !TexBank_Load((void *)(s_interface_sg_sgselect_tex_txb), 0x258, 0)) {
             Sg_SetState(&menu->state, &Sg_Unload_method, 0);
             break;
         }
-        if (!LayoutRes_CenterScripts(0x429) ||
-            !LayoutRes_CenterScripts(0x42A) ||
-            !LayoutRes_CenterScripts(0x42B)) {
+        if (!LayoutRes_CenterScripts(0x429) || !LayoutRes_CenterScripts(0x42A) || !LayoutRes_CenterScripts(0x42B)) {
             Sg_SetState(&menu->state, &Sg_Unload_method, 0);
             return;
         }
@@ -77,7 +73,8 @@ void Sg_LoadAssets(Sg *menu)
     }
     case 1: {
         g_SgFiles.records.size = 0;
-        g_SgFiles.records.data = File_Load((void *)(s_interface_sg_0000_bin), 0, (int)(&g_SgFiles.records.size), -1, 0, 0);
+        g_SgFiles.records.data =
+            File_Load((void *)(s_interface_sg_0000_bin), 0, (int)(&g_SgFiles.records.size), -1, 0, 0);
         ScreenState *sequence = &menu->state;
         const unsigned char *file = static_cast<const unsigned char *>(g_SgFiles.records.data);
         if (!file || !g_SgFiles.records.size) {
@@ -102,5 +99,4 @@ void Sg_LoadAssets(Sg *menu)
     }
     }
 }
-
 }

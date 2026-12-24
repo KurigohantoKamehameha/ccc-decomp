@@ -1,1 +1,3 @@
-extern "C" void EffectSystem_InitStub(void){ }
+extern "C" void EffectSystem_InitStub(void)
+{
+}

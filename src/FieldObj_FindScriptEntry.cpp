@@ -10,21 +10,28 @@ typedef struct {
 
 extern Script g_FieldObjScripts[0x20];
 int strcmp(const char *, const char *);
-int FieldObj_FindScriptEntry(int unused, const char *name, int *outSlot, int *outIndex) {
+
+int FieldObj_FindScriptEntry(int unused, const char *name, int *outSlot, int *outIndex)
+{
     int i = 0;
     Script *s = &g_FieldObjScripts[i];
     do {
         if (((Sub80 *)s->file)) {
-            int j; int *p = (int *)(((char *)s->base) + ((Sub80 *)s->file)->namesOffset); for (j = 0; *p; j++) {
+            int j;
+            int *p = (int *)(((char *)s->base) + ((Sub80 *)s->file)->namesOffset);
+            for (j = 0; *p; j++) {
                 if (strcmp(((char *)s->base) + *p, name) == 0) {
-                    if (outSlot) *outSlot = i;
-                    if (outIndex) *outIndex = j;
+                    if (outSlot)
+                        *outSlot = i;
+                    if (outIndex)
+                        *outIndex = j;
                     return 1;
                 }
                 p++;
             }
         }
-        ++i; ++s;
+        ++i;
+        ++s;
     } while (i < 0x20);
     return 0;
 }

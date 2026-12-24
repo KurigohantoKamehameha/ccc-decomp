@@ -2,16 +2,48 @@
 #include "game/vec_copy.h"
 #include "game/shop.h"
 extern "C" {
-struct __attribute__((aligned(16))) VZ : Pos2W { VZ() { x = 0.0f; y = 0.0f; } };
-union Color { int word; unsigned char rgba[4]; };
+struct __attribute__((aligned(16))) VZ : Pos2W {
+    VZ()
+    {
+        x = 0.0f;
+        y = 0.0f;
+    }
+};
 
-struct Sel { char p[0x1C]; int itemCategory, itemId; };
+union Color {
+    int word;
+    unsigned char rgba[4];
+};
 
-extern const char *g_ShopFont04Part, *g_ShopFont05Part, *g_ShopItemIcon02Part, *g_ShopSharNo0100Part, *g_ShopSharNo0101Part, *g_ShopSharNo0104Part, *g_ShopSharNo0105Part; extern Pos2W g_LayoutTextScale; extern float g_LayoutTextOffsetY, g_DigitWidth; extern int g_SurfaceHidden; extern const float g_SmallDigitWidth, D_089B85DC; extern int g_ShopDigitImages[1];
-const char *Chunk_Find(void *, int); int Text_MeasureExpanded(const char *, int); void Layout_DrawTextNamed(Layout *, const char *, Pos2W *, const char *, Pos2W *, int, int, int, unsigned char); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, Pos2W *); Color Layout_GetPartColorNamed(Layout *, const char *); int Item_GetIconImage(int, int); void Surface_SetResource(Surface *, int);
+struct Sel {
+    char p[0x1C];
+    int itemCategory, itemId;
+};
+
+extern const char *g_ShopFont04Part, *g_ShopFont05Part, *g_ShopItemIcon02Part, *g_ShopSharNo0100Part,
+    *g_ShopSharNo0101Part, *g_ShopSharNo0104Part, *g_ShopSharNo0105Part;
+extern Pos2W g_LayoutTextScale;
+extern float g_LayoutTextOffsetY, g_DigitWidth;
+extern int g_SurfaceHidden;
+extern const float g_SmallDigitWidth, D_089B85DC;
+extern int g_ShopDigitImages[1];
+const char *Chunk_Find(void *, int);
+int Text_MeasureExpanded(const char *, int);
+void Layout_DrawTextNamed(Layout *, const char *, Pos2W *, const char *, Pos2W *, int, int, int, unsigned char);
+int Layout_FindPart(Layout *, const char *);
+void Layout_GetPartPos(Layout *, int, Pos2W *);
+Color Layout_GetPartColorNamed(Layout *, const char *);
+int Item_GetIconImage(int, int);
+void Surface_SetResource(Surface *, int);
 void Number_DrawEx(int *, Pos2W *, Pos2W *, int, int, int, int, int, int, bool, int);
 }
-inline Pos2W DigitSize() { Pos2W r(g_SmallDigitWidth, D_089B85DC); return r; }
+
+inline Pos2W DigitSize()
+{
+    Pos2W r(g_SmallDigitWidth, D_089B85DC);
+    return r;
+}
+
 extern "C" void Shop_DrawConfirmText(Shop *s, int val, int b, int c, int d, int id, const char *extra)
 {
     const char *text = Chunk_Find(((char *)&s->text), id);

@@ -1,8 +1,13 @@
 #include "game/save.h"
-typedef struct { int count; } Equip;
+
+typedef struct {
+    int count;
+} Equip;
+
 extern Equip *g_EquipTable;
 extern int Item_Count(void);
 extern void *Equip_GetByIndex(int);
+
 void *Equip_GetOwnedAt(int n, int *count)
 {
     int base = Item_Count();

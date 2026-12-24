@@ -2,6 +2,7 @@
 
 extern "C" int Effect_Delete(int);
 extern "C" int EffectSystem_CloseBattle();
+
 extern "C" int Battle_CloseEffects(Battle *battle)
 {
     if (!(battle->effect == 0)) {

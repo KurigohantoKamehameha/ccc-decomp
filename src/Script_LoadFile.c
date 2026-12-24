@@ -8,7 +8,8 @@ int Script_LoadFile(Script *s, const char *path)
     int *header;
     s->file = File_Load(path, 0, 0, -1, 0, 0);
     header = (int *)s->file;
-    if (!header) return 0;
+    if (!header)
+        return 0;
     s->owner = s;
     s->base = (char *)header;
     {

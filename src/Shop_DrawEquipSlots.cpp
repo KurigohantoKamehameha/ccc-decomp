@@ -3,18 +3,95 @@
 #include "game/actor_funcs.h"
 
 extern "C" {
-struct __attribute__((aligned(16))) VZ : Vec2WA { VZ() { x = 0.0f; y = 0.0f; } VZ(float a, float b) { x = a; y = b; } };
-struct __attribute__((aligned(16))) VN : Vec2WA { VN(float a, float b) { x = a; y = b; } };
-union Color { int word; unsigned char rgba[4]; };
-struct Surf { Vec2WA pos; char p[0x10]; int color; char q[0x10]; int flags; char r[0x18]; };
-struct Entry { int a, b; char name[4]; };
-struct Sel { char p[0xC]; int equipSlot; char q[0xC]; int itemCategory, itemId; };
-struct S { char p[0x2A0]; Layout lay; Surf a, b, c, d, e; char q[0x834]; Sel sel; };
-extern const char *g_EquipSlotEmptyText, *g_ShopFont07Part, *g_ShopSlot01Part, *g_ShopSlot02Part, *g_ShopItemIcon00Part, *g_ShopSharNo0600Part, *g_ShopSharNo0601Part, *g_ShopEquipSlotsFont00Part, *g_ShopItemIcon01Part; extern Vec2WA g_LayoutTextScale; extern int g_SurfaceHidden; extern unsigned int g_StatUpColor, g_StatDownColor;
-Entry *Equip_GetSlot0(void); Entry *Equip_GetSlot1(void); int Equip_GetOwnedCount(Entry *); void Layout_DrawTextNamed(Layout *, const char *, Vec2WA *, const char *, Vec2WA *, int, int, int, unsigned char); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, Vec2WA *); Color Layout_GetPartColorNamed(Layout *, const char *); void Layout_OverridePartColorNamed(Layout *, const char *, Color); int Chara_GetMaxMp(void *); void Shop_DrawCounter(S *, Vec2WA *, int, Color); int Equip_FindOwned(int, int, Entry **, int *); int Equip_GetBoostedMpSlot0(Entry *); int Equip_GetBoostedMpSlot1(Entry *); int Equip_IsEquipped(Entry *);
+struct __attribute__((aligned(16))) VZ : Vec2WA {
+    VZ()
+    {
+        x = 0.0f;
+        y = 0.0f;
+    }
+
+    VZ(float a, float b)
+    {
+        x = a;
+        y = b;
+    }
+};
+
+struct __attribute__((aligned(16))) VN : Vec2WA {
+    VN(float a, float b)
+    {
+        x = a;
+        y = b;
+    }
+};
+
+union Color {
+    int word;
+    unsigned char rgba[4];
+};
+
+struct Surf {
+    Vec2WA pos;
+    char p[0x10];
+    int color;
+    char q[0x10];
+    int flags;
+    char r[0x18];
+};
+
+struct Entry {
+    int a, b;
+    char name[4];
+};
+
+struct Sel {
+    char p[0xC];
+    int equipSlot;
+    char q[0xC];
+    int itemCategory, itemId;
+};
+
+struct S {
+    char p[0x2A0];
+    Layout lay;
+    Surf a, b, c, d, e;
+    char q[0x834];
+    Sel sel;
+};
+
+extern const char *g_EquipSlotEmptyText, *g_ShopFont07Part, *g_ShopSlot01Part, *g_ShopSlot02Part, *g_ShopItemIcon00Part,
+    *g_ShopSharNo0600Part, *g_ShopSharNo0601Part, *g_ShopEquipSlotsFont00Part, *g_ShopItemIcon01Part;
+extern Vec2WA g_LayoutTextScale;
+extern int g_SurfaceHidden;
+extern unsigned int g_StatUpColor, g_StatDownColor;
+Entry *Equip_GetSlot0(void);
+Entry *Equip_GetSlot1(void);
+int Equip_GetOwnedCount(Entry *);
+void Layout_DrawTextNamed(Layout *, const char *, Vec2WA *, const char *, Vec2WA *, int, int, int, unsigned char);
+int Layout_FindPart(Layout *, const char *);
+void Layout_GetPartPos(Layout *, int, Vec2WA *);
+Color Layout_GetPartColorNamed(Layout *, const char *);
+void Layout_OverridePartColorNamed(Layout *, const char *, Color);
+int Chara_GetMaxMp(void *);
+void Shop_DrawCounter(S *, Vec2WA *, int, Color);
+int Equip_FindOwned(int, int, Entry **, int *);
+int Equip_GetBoostedMpSlot0(Entry *);
+int Equip_GetBoostedMpSlot1(Entry *);
+int Equip_IsEquipped(Entry *);
 }
-inline void SetRgb(Color &c, int r, int g, int b) { c.rgba[0] = r; c.rgba[1] = g; c.rgba[2] = b; }
-inline void Rgb(Color &c, unsigned int v) { SetRgb(c, v & 0xFF, (v >> 8) & 0xFF, (v >> 16) & 0xFF); }
+
+inline void SetRgb(Color &c, int r, int g, int b)
+{
+    c.rgba[0] = r;
+    c.rgba[1] = g;
+    c.rgba[2] = b;
+}
+
+inline void Rgb(Color &c, unsigned int v)
+{
+    SetRgb(c, v & 0xFF, (v >> 8) & 0xFF, (v >> 16) & 0xFF);
+}
+
 extern "C" void Shop_DrawEquipSlots(S *s)
 {
     Sel *sel = &s->sel;

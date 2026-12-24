@@ -4,7 +4,12 @@
 #include "game/battle_hud.h"
 extern "C" {
 
-struct BattleHudView : BattleHud { void Show(bool on, int kind, int part); bool Neg() const { return helpFrame < 0; } };
+struct BattleHudView : BattleHud {
+    void Show(bool on, int kind, int part);
+
+    bool Neg() const { return helpFrame < 0; }
+};
+
 extern const char s_skl_name_pc_2[1], s_skl_name_enm_2[1];
 int Chara_GetSkill(int, int, bool, int);
 void Battle_StartSkill(Battle *, int, int);
@@ -17,10 +22,23 @@ void BattleUnit_DeleteEffects(BattleUnit *, int);
 void HudHelp_Set(int *, bool, int, int);
 void Layout_ShowPartNamed(void *, const char *, bool);
 void Layout_SetPartNamed(void *, const char *, int);
-inline void BattleHudView::Show(bool on, int kind, int part) { HudHelp_Set(&helpFrame, on, kind, part); }
+
+inline void BattleHudView::Show(bool on, int kind, int part)
+{
+    HudHelp_Set(&helpFrame, on, kind, part);
 }
-inline void Bar(BattleHudView *h, bool k, int i, int p) { HudHelp_Set(&h->helpFrame, k, i, p); }
-inline void Bar(BattleHudView *h, int i, int p) { HudHelp_Set(&h->helpFrame, 1, i, p); }
+}
+
+inline void Bar(BattleHudView *h, bool k, int i, int p)
+{
+    HudHelp_Set(&h->helpFrame, k, i, p);
+}
+
+inline void Bar(BattleHudView *h, int i, int p)
+{
+    HudHelp_Set(&h->helpFrame, 1, i, p);
+}
+
 extern "C" {
 void Battle_StartFoeHougu(Battle *battle)
 {
@@ -46,11 +64,13 @@ void Battle_StartFoeHougu(Battle *battle)
         if (kind == 0) {
             Layout_ShowPartNamed(&((BattleHudView *)battle->hud)->helpLayout, s_skl_name_pc_2, 1);
             Layout_ShowPartNamed(&((BattleHudView *)battle->hud)->helpLayout, s_skl_name_enm_2, 0);
-            Layout_SetPartNamed(&((BattleHudView *)battle->hud)->helpLayout, s_skl_name_pc_2, ((BattleHudView *)battle->hud)->helpPart);
+            Layout_SetPartNamed(
+                &((BattleHudView *)battle->hud)->helpLayout, s_skl_name_pc_2, ((BattleHudView *)battle->hud)->helpPart);
         } else if (kind == 1) {
             Layout_ShowPartNamed(&((BattleHudView *)battle->hud)->helpLayout, s_skl_name_enm_2, 1);
             Layout_ShowPartNamed(&((BattleHudView *)battle->hud)->helpLayout, s_skl_name_pc_2, 0);
-            Layout_SetPartNamed(&((BattleHudView *)battle->hud)->helpLayout, s_skl_name_enm_2, ((BattleHudView *)battle->hud)->helpPart);
+            Layout_SetPartNamed(&((BattleHudView *)battle->hud)->helpLayout, s_skl_name_enm_2,
+                ((BattleHudView *)battle->hud)->helpPart);
         }
     }
 }

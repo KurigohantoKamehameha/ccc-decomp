@@ -4,7 +4,9 @@
 extern "C" {
 #endif
 float sqrtf(float);
-void ModelClip_TransformPlane(Vec4 *out, Vec4 *plane, Vec4 *m) {
+
+void ModelClip_TransformPlane(Vec4 *out, Vec4 *plane, Vec4 *m)
+{
     float depth;
     depth = plane->z;
     float len = plane->w;

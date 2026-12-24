@@ -1,12 +1,15 @@
 extern "C" unsigned char *g_SkillDataTbl;
+
 extern "C" short SkillData_Get0C(int i)
 {
-    if (i < 0 || i >= 0x212) return -1;
+    if (i < 0 || i >= 0x212)
+        return -1;
+
     union {
         unsigned char b[2];
         unsigned short s;
-    }
-    u;
+    } u;
+
     unsigned char *p = g_SkillDataTbl + i * 48 + 0xC;
     u.b[0] = p[0];
     u.b[1] = p[1];

@@ -1,6 +1,7 @@
 extern "C" int g_AreaRoute;
 extern "C" int Mem_New(int);
 extern "C" int AreaRoute_Ctor(int);
+
 extern "C" void AreaRoute_Open(void)
 {
     if (g_AreaRoute != 0) {

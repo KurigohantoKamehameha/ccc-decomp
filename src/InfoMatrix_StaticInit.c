@@ -1,6 +1,13 @@
-struct A { int text; int textSize; int rules[8]; int images[8]; };
+struct A {
+    int text;
+    int textSize;
+    int rules[8];
+    int images[8];
+};
 extern struct A g_InfoMatrixFiles;
-extern float g_InfoMatrixTextSize[2]; extern float g_DefaultTextSize;
+extern float g_InfoMatrixTextSize[2];
+extern float g_DefaultTextSize;
+
 void InfoMatrix_StaticInit(void)
 {
     int i;

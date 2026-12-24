@@ -2,6 +2,7 @@
 #include "game/actor.h"
 
 extern int Chara_GetKind(Actor *);
+
 float Chara_GetHpPercent(Actor *actor)
 {
     float ratio = 0.0f;

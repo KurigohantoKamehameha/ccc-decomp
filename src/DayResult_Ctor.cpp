@@ -1,8 +1,15 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
-typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
-typedef long long s64; typedef unsigned long long u64;
+typedef int s32;
+typedef unsigned int u32;
+typedef short s16;
+typedef unsigned short u16;
+typedef signed char s8;
+typedef unsigned char u8;
+typedef float f32;
+typedef double f64;
+typedef long long s64;
+typedef unsigned long long u64;
 
 typedef s32 M2C_UNK;
 
@@ -14,7 +21,8 @@ extern "C" {
 extern s32 D_089BB8A8;
 extern M2C_UNK DayResult_vtable;
 
-void *DayResult_Ctor(void *arg0) {
+void *DayResult_Ctor(void *arg0)
+{
     void *temp_s1;
 
     Task_Ctor(arg0, 0);
@@ -32,7 +40,7 @@ void *DayResult_Ctor(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x74) = 1;
     M2C_FIELD(arg0, s32 *, 0x78) = 0xE;
     M2C_FIELD(arg0, s32 *, 0x88) = 1;
-    M2C_FIELD(arg0, s32 *, 0x84) = (s32) (M2C_FIELD(arg0, s32 *, 0x84) | D_089BB8A8);
+    M2C_FIELD(arg0, s32 *, 0x84) = (s32)(M2C_FIELD(arg0, s32 *, 0x84) | D_089BB8A8);
     return arg0;
 }
 

@@ -2,6 +2,7 @@
 #include "game/motion_set.h"
 void *Heap3_NewTagged(int, int);
 void *Heap3_NewArrayTagged(int, int);
+
 MotionSet *MotionSet_New(int owner, int n, unsigned char pooled)
 {
     MotionSet *a;
@@ -17,6 +18,7 @@ MotionSet *MotionSet_New(int owner, int n, unsigned char pooled)
     a->flags = 0;
     a->count = n;
     a->uvAnims = 0;
-    for (i = 0; i < n; i++) a->paks[i] = 0;
+    for (i = 0; i < n; i++)
+        a->paks[i] = 0;
     return a;
 }

@@ -2,6 +2,7 @@
 #include "game/equip_menu.h"
 extern "C" struct EquipMenu *g_EquipMenu;
 extern "C" void EquipMenu_Ctor(struct EquipMenu *, int, int);
+
 extern "C" bool EquipMenu_Open(int a, int b)
 {
     if (!g_EquipMenu) {

@@ -4,9 +4,12 @@ extern void *Chara_LoadModel(int, int, int, int, int, int, int, int, int, int, i
 extern void CharaPackEntry_SetupMaster(CharaPackInfo *);
 extern void CharaPackEntry_SetupServant(CharaPackInfo *);
 extern void CharaPackEntry_SetupNpc(CharaPackInfo *);
+
 void CharaPackEntry_CreateActor(CharaPackInfo *info)
 {
-    info->obj = Chara_LoadModel(info->side, info->id, info->secondaryId, info->linkId, info->paramIndex, info->player, info->params, info->level, info->f98, info->costume, info->variant, info->quiet, info->force, info->altData, info->async);
+    info->obj = Chara_LoadModel(info->side, info->id, info->secondaryId, info->linkId, info->paramIndex, info->player,
+        info->params, info->level, info->f98, info->costume, info->variant, info->quiet, info->force, info->altData,
+        info->async);
     switch (info->role) {
     case 0:
     case 2:

@@ -3,6 +3,7 @@
 void *CharaData_Find(void);
 void CharaData_GetMotionPak(void *, int, int *, void *, void *, void *);
 void MotionSet_SetPak(int, int, int);
+
 void EventRes_AttachMotions(EventRes *o, Actor *a)
 {
     int i;

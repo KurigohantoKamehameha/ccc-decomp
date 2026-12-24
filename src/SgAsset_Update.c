@@ -4,6 +4,7 @@ extern int Pak_Request(char *, int, int, int, int);
 extern int Pak_PendingCount(void);
 extern int TexBank_Load(char *, int, int);
 extern void SgAsset_Release(SgAsset *);
+
 void SgAsset_Update(SgAsset *asset)
 {
     switch (asset->step) {

@@ -1,6 +1,12 @@
-typedef struct { char p[0x32]; short v[9]; char q[0x14]; } Param;
+typedef struct {
+    char p[0x32];
+    short v[9];
+    char q[0x14];
+} Param;
+
 extern int CharaId_Kind(int);
 extern int EnemyParam_Copy(Param *, int, int);
+
 int EnemyId_GetRankForKills(int id, int n)
 {
     Param p;

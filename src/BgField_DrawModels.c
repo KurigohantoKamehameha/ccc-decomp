@@ -1,7 +1,6 @@
 #include "game/bg_field_model.h"
 #include "game/bg_field.h"
 
-
 void BgField_ApplyFog(BgField *);
 void PaletteAnim_Apply(void *);
 void Model_Draw(void *);

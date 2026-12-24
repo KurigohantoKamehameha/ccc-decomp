@@ -4,13 +4,26 @@
 #include "game/vec_copy.h"
 
 extern "C" int CamBank_Find(int, int);
+
 struct BattleUnitView : BattleUnit {
     int Model() const { return camBank; }
+
     int Mot(int k) { return CamBank_Find(camBank, k); }
 };
+
 struct BattleView : Battle {
-    void Mark(int a, int b, int c) { nextShotDelay = a; nextShotId = b; nextShotUnit = c; }
-    int Kind(int i) { int *p = actions; return p[i]; }
+    void Mark(int a, int b, int c)
+    {
+        nextShotDelay = a;
+        nextShotId = b;
+        nextShotUnit = c;
+    }
+
+    int Kind(int i)
+    {
+        int *p = actions;
+        return p[i];
+    }
 };
 struct Camera;
 extern "C" {
@@ -26,8 +39,34 @@ void GameCamera_StartShot(Camera *, int);
 void GameCamera_SetViewMode(Camera *, int, int);
 void GameCamera_SetBattleMode(Camera *, int);
 }
-struct Camera { char p[0x48]; int flags; char q[0x3F4]; int shotPriority; char r[0x114]; float camAnimTime; int camAnim; bool camAnimPaused, camAnimLoop; char t[0xE]; Vec3W moveTarget; float moveYaw, moveScale;
-    void Set(int id, bool a, const Vec3W &pos, float ang) { GameCamera_SetMode(this, 12, 0); camAnim = id; camAnimTime = 0.0f; camAnimPaused = false; camAnimLoop = a; moveTarget = pos; moveYaw = ang; moveScale = 1.0f; flags |= 0x20; } };
+
+struct Camera {
+    char p[0x48];
+    int flags;
+    char q[0x3F4];
+    int shotPriority;
+    char r[0x114];
+    float camAnimTime;
+    int camAnim;
+    bool camAnimPaused, camAnimLoop;
+    char t[0xE];
+    Vec3W moveTarget;
+    float moveYaw, moveScale;
+
+    void Set(int id, bool a, const Vec3W &pos, float ang)
+    {
+        GameCamera_SetMode(this, 12, 0);
+        camAnim = id;
+        camAnimTime = 0.0f;
+        camAnimPaused = false;
+        camAnimLoop = a;
+        moveTarget = pos;
+        moveYaw = ang;
+        moveScale = 1.0f;
+        flags |= 0x20;
+    }
+};
+
 extern "C" int BattleUnit_StartShot(BattleUnitView *unit, int id, int pri, int c, int d)
 {
     BattleView *b = ((BattleView *)Battle_Get());

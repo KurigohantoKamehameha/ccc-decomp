@@ -1,4 +1,5 @@
 #define FL ((int *)0x08B28E4C)
+
 int Flag_Get(int id)
 {
     if (id < 0)

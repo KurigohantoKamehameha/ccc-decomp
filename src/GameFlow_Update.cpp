@@ -7,6 +7,7 @@ struct Scene {
     virtual int UpdateClose();
     virtual Scene *NewNextState();
 };
+
 struct SceneMgr {
     Scene *scene;
     int phase;
@@ -15,8 +16,11 @@ struct SceneMgr {
     Scene *loadScene;
     int loadPhase;
 };
+
 extern "C" void GameFlow_Update(SceneMgr *s);
-void GameFlow_Update(SceneMgr *s) {
+
+void GameFlow_Update(SceneMgr *s)
+{
     if (s->loadScene) {
         switch (s->loadPhase) {
         case 2:

@@ -6,6 +6,7 @@ float Angle_Wrap360(float);
 float Angle_AbsDiff(float, float);
 void LookTurn_Return(MotionAxis *);
 double fabs(double);
+
 void LookTurn_StepYaw(MotionAxis *axis, int mode, unsigned char b, unsigned char c)
 {
     axis->yawDir = mode;

@@ -1,8 +1,29 @@
 #include "game/model_data.h"
 #include "game/model.h"
-struct Skel { int n; ModelBone* b; int n8; int pad[1]; int f10; };
-struct E16 { int a, b, c; unsigned char bC; char pad[3]; };
-struct E24 { int w[6]; };
-struct E64 { int w[16]; };
 
-extern "C" void Model_DisableBoneOffsets(Model* o){ o->useBoneOffsets = 0; }
+struct Skel {
+    int n;
+    ModelBone *b;
+    int n8;
+    int pad[1];
+    int f10;
+};
+
+struct E16 {
+    int a, b, c;
+    unsigned char bC;
+    char pad[3];
+};
+
+struct E24 {
+    int w[6];
+};
+
+struct E64 {
+    int w[16];
+};
+
+extern "C" void Model_DisableBoneOffsets(Model *o)
+{
+    o->useBoneOffsets = 0;
+}

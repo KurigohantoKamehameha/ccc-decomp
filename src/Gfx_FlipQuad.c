@@ -1,6 +1,14 @@
 #include "game/gfx_vertex.h"
 
-#define SWAP(a, b) { float tu = (a).u, tv = (a).v; (a).u = (b).u; (a).v = (b).v; (b).u = tu; (b).v = tv; }
+#define SWAP(a, b)                                                                                                     \
+    {                                                                                                                  \
+        float tu = (a).u, tv = (a).v;                                                                                  \
+        (a).u = (b).u;                                                                                                 \
+        (a).v = (b).v;                                                                                                 \
+        (b).u = tu;                                                                                                    \
+        (b).v = tv;                                                                                                    \
+    }
+
 void Gfx_FlipQuad(TexColorVertex *q, int mode)
 {
     switch (mode) {

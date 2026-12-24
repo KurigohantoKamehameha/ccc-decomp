@@ -1,1 +1,3 @@
-extern "C" void GameFlow_InitOnCloseStub(void){ }
+extern "C" void GameFlow_InitOnCloseStub(void)
+{
+}

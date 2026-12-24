@@ -2,9 +2,19 @@
 #include "game/protos.h"
 #include "game/vec.h"
 
-typedef struct { char b[0x30]; } Quad0;
-typedef struct { char b[0x50]; } Quad1;
-typedef struct Src { float mtx[16]; unsigned char c[4]; } Src;
+typedef struct {
+    char b[0x30];
+} Quad0;
+
+typedef struct {
+    char b[0x50];
+} Quad1;
+
+typedef struct Src {
+    float mtx[16];
+    unsigned char c[4];
+} Src;
+
 extern unsigned int g_EffectColor;
 extern Quad0 D_08A1F7C8;
 extern Quad1 D_08A1F7F8;
@@ -17,6 +27,7 @@ void *sceVfpuMemcpy(void *, const void *, unsigned int);
 void sceGuDrawArray(int, int, int, const void *, const void *);
 void sceGuEnable(int);
 void sceGuDisable(int);
+
 void Particle_DrawShape(int a, int mode, int b, Src *s)
 {
     Mat4 m;

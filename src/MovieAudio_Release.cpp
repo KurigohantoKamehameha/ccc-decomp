@@ -7,7 +7,9 @@ void *Heap_Get(int);
 void Heap_FreeOrFail(void *, void *);
 int sceKernelDeleteSema(int);
 extern void *g_MovieAudioOutput[2];
-int MovieAudio_Release(struct MovieAudio *s) {
+
+int MovieAudio_Release(struct MovieAudio *s)
+{
     int i;
     sceKernelDeleteSema(s->sema);
     if (((void **)s->buffers)) {

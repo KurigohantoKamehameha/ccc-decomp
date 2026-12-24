@@ -1,6 +1,7 @@
 #include "game/option_config.h"
 
-extern "C" void OptionConfig_Set(OptionConfig *config, int messageSpeed, int voiceEnabled, int bgmVolume, int voiceVolume, int p5, int difficulty, int p7)
+extern "C" void OptionConfig_Set(OptionConfig *config, int messageSpeed, int voiceEnabled, int bgmVolume,
+    int voiceVolume, int p5, int difficulty, int p7)
 {
     config->messageSpeed = messageSpeed;
     config->voiceEnabled = (voiceEnabled != 0);

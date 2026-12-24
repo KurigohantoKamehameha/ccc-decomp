@@ -4,6 +4,7 @@ extern char *strcpy(char *, const char *);
 extern int Event_IsActive(void);
 extern void DungeonLog_SetCharaFace(DungeonHud *, int, int);
 extern int Save_SelectByPlayer(int);
+
 int DungeonLog_Pop(DungeonHud *m)
 {
     int i;

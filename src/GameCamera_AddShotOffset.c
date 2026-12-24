@@ -14,7 +14,8 @@ extern void GameCamera_GetUnitPoint(void *, int, int, int, float, float, float);
 void GameCamera_AddShotOffset(void *context, int target, int mode, float x, float y, float z)
 {
     Battle *battle = Battle_Get();
-    if (!battle) return;
+    if (!battle)
+        return;
     Participant *first = (Participant *)battle->shotUnit;
     Participant *second = first->opponent;
     Participant *left = first->partner ? first->partner : first->fallback;
@@ -22,10 +23,12 @@ void GameCamera_AddShotOffset(void *context, int target, int mode, float x, floa
     int firstId = first->id;
     int secondId = second->id;
     int leftValue = -1;
-    if (left) leftValue = left->id;
+    if (left)
+        leftValue = left->id;
     unsigned int leftId = leftValue;
     int rightValue = -1;
-    if (right) rightValue = right->id;
+    if (right)
+        rightValue = right->id;
     unsigned int rightId = rightValue;
 
     switch (target) {
@@ -48,22 +51,28 @@ void GameCamera_AddShotOffset(void *context, int target, int mode, float x, floa
         GameCamera_GetUnitPoint(context, secondId, 2, mode, x, y, z);
         break;
     case 6:
-        if (leftValue != -1) GameCamera_GetUnitPoint(context, leftId, 0, mode, x, y, z);
+        if (leftValue != -1)
+            GameCamera_GetUnitPoint(context, leftId, 0, mode, x, y, z);
         break;
     case 7:
-        if (leftValue != -1) GameCamera_GetUnitPoint(context, leftId, 1, mode, x, y, z);
+        if (leftValue != -1)
+            GameCamera_GetUnitPoint(context, leftId, 1, mode, x, y, z);
         break;
     case 8:
-        if (leftValue != -1) GameCamera_GetUnitPoint(context, leftId, 2, mode, x, y, z);
+        if (leftValue != -1)
+            GameCamera_GetUnitPoint(context, leftId, 2, mode, x, y, z);
         break;
     case 9:
-        if (rightValue != -1) GameCamera_GetUnitPoint(context, rightId, 0, mode, x, y, z);
+        if (rightValue != -1)
+            GameCamera_GetUnitPoint(context, rightId, 0, mode, x, y, z);
         break;
     case 10:
-        if (rightValue != -1) GameCamera_GetUnitPoint(context, rightId, 1, mode, x, y, z);
+        if (rightValue != -1)
+            GameCamera_GetUnitPoint(context, rightId, 1, mode, x, y, z);
         break;
     case 11:
-        if (rightValue != -1) GameCamera_GetUnitPoint(context, rightId, 2, mode, x, y, z);
+        if (rightValue != -1)
+            GameCamera_GetUnitPoint(context, rightId, 2, mode, x, y, z);
         break;
     }
 }

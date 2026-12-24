@@ -1,6 +1,7 @@
 extern "C" int LookAt_IsMotionAllowed();
 extern "C" int LookAt_IsBodyAllowed(int);
 extern "C" int LookAt_ReadBodyYaw(int);
+
 extern "C" void LookAt_SyncBody(int motion)
 {
     int r0 = LookAt_IsMotionAllowed();

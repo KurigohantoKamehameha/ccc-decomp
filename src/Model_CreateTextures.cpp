@@ -7,18 +7,34 @@ int *Model_NewMemoryOrFail(Model *, int);
 void *memset(void *, int, unsigned);
 int TexBank_CreateResource(int);
 }
+
 struct Holder {
     int c, b, i, size;
+
     Holder() {}
-    Holder &Size(int s) { size = s; return *this; }
-    Holder &Loop(int i_, int b_, int c_) { i = i_; b = b_; c = c_; return *this; }
+
+    Holder &Size(int s)
+    {
+        size = s;
+        return *this;
+    }
+
+    Holder &Loop(int i_, int b_, int c_)
+    {
+        i = i_;
+        b = b_;
+        c = c_;
+        return *this;
+    }
 };
+
 inline void *Clear(int *q, unsigned size)
 {
     int *a = q;
     unsigned n = size;
     return memset(a, 0, n);
 }
+
 extern "C" void Model_CreateTextures(Model *s)
 {
     Holder h;

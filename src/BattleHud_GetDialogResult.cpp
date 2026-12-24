@@ -1,4 +1,9 @@
-struct S1 { char pad0[0x6E0]; int dialogState; int dialogChoice; };
+struct S1 {
+    char pad0[0x6E0];
+    int dialogState;
+    int dialogChoice;
+};
+
 extern "C" int BattleHud_GetDialogResult(S1 *p0)
 {
     if (!(p0->dialogState != 0)) {

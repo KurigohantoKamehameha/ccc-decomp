@@ -1,1 +1,4 @@
-extern "C" void* FieldStatus_GetDuration(void* p){ return p; }
+extern "C" void *FieldStatus_GetDuration(void *p)
+{
+    return p;
+}

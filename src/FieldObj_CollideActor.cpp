@@ -4,13 +4,33 @@
 #include "game/field_obj.h"
 #include "game/field_obj_list.h"
 extern "C" void Vfpu_Vec3Scale(Vec3A *, const Vec3A *, float);
-inline void Copy(Vec3A &o, const Vec3A &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-struct Mat { Vec4A r[4]; };
-extern "C" { void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void Vfpu_Mat4Translate(Mat *, Mat *, Vec4A *); void *memcpy(void *, const void *, unsigned); float sceVfpuScalarAtan2(float, float); }
 
+inline void Copy(Vec3A &o, const Vec3A &r)
+{
+    o.x = r.x;
+    o.y = r.y;
+    o.z = r.z;
+}
 
+struct Mat {
+    Vec4A r[4];
+};
 
-struct List { DListNode head; DListNode *Begin() { return head.next; } DListNode *End() { return &head; } };
+extern "C" {
+void Vfpu_Mat4Identity(Mat *);
+void sceVfpuMatrix4RotY(Mat *, Mat *, float);
+void Vfpu_Mat4Translate(Mat *, Mat *, Vec4A *);
+void *memcpy(void *, const void *, unsigned);
+float sceVfpuScalarAtan2(float, float);
+}
+
+struct List {
+    DListNode head;
+
+    DListNode *Begin() { return head.next; }
+
+    DListNode *End() { return &head; }
+};
 
 extern "C" {
 extern FieldObjList *g_FieldObjLists[4];
@@ -19,8 +39,24 @@ int CollisionData_RayCast(void *, Vec3A *, Vec3A *, int, int, Vec4A *, Vec3A *, 
 int Collision_RayCast(void *, Vec3A *, Vec3A *, int, Vec4A *, Vec3A *, int);
 int Collision_SphereCast(void *, Vec3A *, int, int, Vec4A *, Vec3A *, int *, float);
 }
-inline void Set(Vec3A &v, float x, float y, float z) { v.x = x; v.y = y; v.z = z; }
-inline void operator*=(Vec3A &a, float k) { Vec3A n; Vec3A *p = &n; Vec3A r; Vfpu_Vec3Scale(&r, &a, k); Copy(n, r); a = n; }
+
+inline void Set(Vec3A &v, float x, float y, float z)
+{
+    v.x = x;
+    v.y = y;
+    v.z = z;
+}
+
+inline void operator*=(Vec3A &a, float k)
+{
+    Vec3A n;
+    Vec3A *p = &n;
+    Vec3A r;
+    Vfpu_Vec3Scale(&r, &a, k);
+    Copy(n, r);
+    a = n;
+}
+
 extern "C" void FieldObj_CollideActor(Actor *a)
 {
     if (Field_HasFlag(0x10000000))
@@ -28,13 +64,14 @@ extern "C" void FieldObj_CollideActor(Actor *a)
     if ((*(int *)&a->flags) & 0x100)
         return;
     for (int k = 0; k < 4; k++) {
-        for (DListNode *nd = (*(List *)&g_FieldObjLists[k]->head).Begin(); nd != (*(List *)&g_FieldObjLists[k]->head).End(); nd = nd->next) {
+        for (DListNode *nd = (*(List *)&g_FieldObjLists[k]->head).Begin();
+            nd != (*(List *)&g_FieldObjLists[k]->head).End(); nd = nd->next) {
             FieldObj *o = (FieldObj *)nd->data;
             if (!o)
                 continue;
             if ((*(int *)&o->flags) & 0x10008)
                 continue;
-            if (!(*(void * *)&o->collisionData))
+            if (!(*(void **)&o->collisionData))
                 continue;
             if (!o->collision)
                 continue;
@@ -62,7 +99,8 @@ extern "C" void FieldObj_CollideActor(Actor *a)
                     from.y = a->pos.y + 100.0f;
                     from.z = a->pos.z;
                     Set(to, a->pos.x, a->pos.y - 100.0f, a->pos.z);
-                    a->onGround = CollisionData_RayCast((*(void * *)&o->collisionData), &from, &to, 1, 1, &hit, &a->groundNormal, &a->groundAttr, 0);
+                    a->onGround = CollisionData_RayCast(
+                        (*(void **)&o->collisionData), &from, &to, 1, 1, &hit, &a->groundNormal, &a->groundAttr, 0);
                     if (a->onGround)
                         a->pos.y = hit.y;
                 }

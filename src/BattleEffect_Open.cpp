@@ -1,7 +1,11 @@
 #include "game/funcs.h"
-struct T { char b[944]; };
+
+struct T {
+    char b[944];
+};
 extern "C" struct T *g_BattleEffectLoader;
 extern "C" void BattleEffect_Ctor(struct T *, int);
+
 extern "C" bool BattleEffect_Open(int config)
 {
     if (!g_BattleEffectLoader) {

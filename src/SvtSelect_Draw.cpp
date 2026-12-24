@@ -2,9 +2,15 @@
 #include "game/layout.h"
 #include "game/svt_select.h"
 #include "game/vec_copy.h"
-typedef union { unsigned int word; unsigned char rgba[4]; } Color;
 
-struct Ref { int id; };
+typedef union {
+    unsigned int word;
+    unsigned char rgba[4];
+} Color;
+
+struct Ref {
+    int id;
+};
 
 extern "C" const char *g_SvtSelectHelpPart;
 extern "C" Size2 g_LayoutTextScale;
@@ -15,10 +21,13 @@ extern "C" int SvtSelect_IsState(ScreenState *, const char *);
 extern "C" void Layout_Draw(Layout *);
 extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);
 extern "C" void Layout_DrawText(Layout *, const Pos2 *, const Size2 *, const char *, unsigned int, int, unsigned int);
+
 extern "C" void SvtSelect_Draw(SvtSelect *dialog)
 {
     ScreenState *state = &dialog->state;
-    if (SvtSelect_IsState(state, SvtSelect_UpdateOpen_method) || SvtSelect_IsState(state, SvtSelect_UpdateMain_method) || SvtSelect_IsState(state, SvtSelect_UpdateClose_method)) {
+    if (SvtSelect_IsState(state, SvtSelect_UpdateOpen_method) ||
+        SvtSelect_IsState(state, SvtSelect_UpdateMain_method) ||
+        SvtSelect_IsState(state, SvtSelect_UpdateClose_method)) {
         Layout_Draw(&dialog->layout);
         PopupDialog_Draw(((char *)&dialog->dialog));
         Ref *ref = ((Ref *)&dialog->params);

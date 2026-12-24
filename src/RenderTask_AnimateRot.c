@@ -4,7 +4,8 @@
 
 void RenderTask_AnimateRot(Script *o, int i, int j, int t, int arg, int bit)
 {
-    ((RenderTask *)((MobLayout *)o->owner)->parts)[i].rotation[j].from = ((RenderTask *)((MobLayout *)o->owner)->parts)[i].rotation[j].current;
+    ((RenderTask *)((MobLayout *)o->owner)->parts)[i].rotation[j].from =
+        ((RenderTask *)((MobLayout *)o->owner)->parts)[i].rotation[j].current;
     ((RenderTask *)((MobLayout *)o->owner)->parts)[i].rotation[j].to = t;
     ((RenderTask *)((MobLayout *)o->owner)->parts)[i].rotation[j].duration = arg;
     ((RenderTask *)((MobLayout *)o->owner)->parts)[i].rotation[j].time = 0;

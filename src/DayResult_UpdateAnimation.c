@@ -5,6 +5,7 @@ int Day_GetRound(void);
 void Task_SetEnabled(DayResult *, int);
 void DayResult_SetState(DayResult *, int);
 void SgPack_Update(void);
+
 void DayResult_UpdateAnimation(DayResult *o)
 {
     int id;
@@ -15,8 +16,10 @@ void DayResult_UpdateAnimation(DayResult *o)
         break;
     case 10:
         id = ((Mob *)o->mob)->time / 256;
-        if (id == 0x23 || id == 0x7D) Se_Play(0x21B);
-        if (((Mob *)o->mob)->flags & 2) o->state = 20;
+        if (id == 0x23 || id == 0x7D)
+            Se_Play(0x21B);
+        if (((Mob *)o->mob)->flags & 2)
+            o->state = 20;
         break;
     case 20:
         if (((Mob *)o->mob)->flags & 2) {

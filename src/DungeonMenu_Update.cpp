@@ -2,8 +2,16 @@
 #include "game/vec.h"
 
 struct Model;
-struct LayoutData { int pad; Model *model; };
-struct Layout { LayoutData *data; };
+
+struct LayoutData {
+    int pad;
+    Model *model;
+};
+
+struct Layout {
+    LayoutData *data;
+};
+
 extern "C" char D_089BBAE8[1];
 extern "C" void Mob_Update(LayoutData *);
 extern "C" void Mob_UpdateParts(Model *, int, int *, int *);
@@ -14,7 +22,16 @@ extern "C" void Mob_GetPartPos(Model *, int, Vec2A *);
 extern "C" void Layout_SetPartAlpha(Layout *, int, LayoutColor);
 struct Card;
 extern "C" void DungeonMenu_UpdateOpen(Card *);
-struct Card { char pad[0x48]; Layout frame; char pad1[4]; Layout layout; char pad2[0x74 - 0x54]; int iconCount; char pad3[0x90 - 0x78]; Vec2A pos;
+
+struct Card {
+    char pad[0x48];
+    Layout frame;
+    char pad1[4];
+    Layout layout;
+    char pad2[0x74 - 0x54];
+    int iconCount;
+    char pad3[0x90 - 0x78];
+    Vec2A pos;
     char gap[0x1C];
     int mode;
     char gap2[0x14];
@@ -23,7 +40,15 @@ struct Card { char pad[0x48]; Layout frame; char pad1[4]; Layout layout; char pa
     int second;
     char gap4[8];
     char label[4];
-    void tint(LayoutColor c) { for (int i = 0; i < iconCount; i++) { Layout_SetPartAlpha(&layout, i, c); } } };
+
+    void tint(LayoutColor c)
+    {
+        for (int i = 0; i < iconCount; i++) {
+            Layout_SetPartAlpha(&layout, i, c);
+        }
+    }
+};
+
 extern "C" char D_089BBABC[1];
 extern "C" void ScrollBar_Update(void *);
 extern "C" void ScrollBar_SetAlpha(void *, unsigned char);

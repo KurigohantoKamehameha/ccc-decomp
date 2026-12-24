@@ -8,7 +8,9 @@ extern char D_089BD74C[1];
 extern char D_089BD760[1];
 int sprintf(char *, const char *, ...);
 int EventRes_HasPakId(void *, int);
-void Event_RequestCharaPak(Event *a0, int a1, unsigned char a2, int a3, unsigned char a4) {
+
+void Event_RequestCharaPak(Event *a0, int a1, unsigned char a2, int a3, unsigned char a4)
+{
     char buf[0x80];
     int s4 = -1;
     int s5 = a3;

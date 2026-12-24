@@ -1,8 +1,13 @@
 #include "game/funcs.h"
-struct P2 { int a, b; };
+
+struct P2 {
+    int a, b;
+};
 struct T;
-extern "C" T *g_SaveMenu; extern "C" P2 g_SaveMenuText;
+extern "C" T *g_SaveMenu;
+extern "C" P2 g_SaveMenuText;
 extern "C" void SaveMenu_Ctor(T *, int, int, int);
+
 extern "C" bool SaveMenu_Open(int kind, int first, int second)
 {
     if (!g_SaveMenu) {

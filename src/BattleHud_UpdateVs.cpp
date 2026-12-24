@@ -5,6 +5,7 @@
 extern "C" {
 #endif
 void Layout_Update(void *);
+
 void BattleHud_UpdateVs(BattleHud *hud)
 {
     if (hud->vsStep != -1) {

@@ -16,7 +16,8 @@ extern "C" void Vfpu_Vec3Sub(Pos3 *, const Pos3 *, const Pos3 *);
 extern "C" void GameCamera_SetShotSide(GameCamera *view, int side)
 {
     Battle *battle = Battle_Get();
-    if (!battle) return;
+    if (!battle)
+        return;
     Fighter *fighter = (Fighter *)battle->shotUnit;
     Fighter *opponent = fighter->opponent;
     Pos3 first(fighter->position);

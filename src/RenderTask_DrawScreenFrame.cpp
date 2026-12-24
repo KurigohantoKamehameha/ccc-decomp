@@ -8,7 +8,9 @@ extern int g_DialogWindowLayer;
 extern void Gfx_DrawPoly(float, float, TexColorVertex *, int, int, int, int, int);
 extern void *SkillIcon_Get(void);
 extern void SkillIcon_RequestFromFrame(void *);
-int RenderTask_DrawScreenFrame(MobLayout *a0, MobPart *a1) {
+
+int RenderTask_DrawScreenFrame(MobLayout *a0, MobPart *a1)
+{
     TexColorVertex v[4];
     if (a1->color.rgba[3] == 0) {
         return 1;

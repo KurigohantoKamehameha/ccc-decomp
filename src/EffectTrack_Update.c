@@ -1,13 +1,26 @@
 #include "game/emitter.h"
 
-struct S { int data; short flags; unsigned short startFrame; short emitterIds[33]; unsigned char liveCount; };
+struct S {
+    int data;
+    short flags;
+    unsigned short startFrame;
+    short emitterIds[33];
+    unsigned char liveCount;
+};
+
 void EffectTrack_CreateEmitters(struct S *, int);
 struct Emitter *EmitterPool_Get(short);
 int EffectTrack_UpdateEmitters(struct S *, float);
-int EffectTrack_Update(struct S *s, unsigned int a1, int v, float c) {
+
+int EffectTrack_Update(struct S *s, unsigned int a1, int v, float c)
+{
     if (a1 >= s->startFrame) {
         if (!(s->flags & 1)) {
-            int j = 0; int i; int best; int lo; struct Emitter *it;
+            int j = 0;
+            int i;
+            int best;
+            int lo;
+            struct Emitter *it;
             short t;
             EffectTrack_CreateEmitters(s, v);
             for (i = 0; i < s->liveCount - 1; i++) {
@@ -28,7 +41,8 @@ int EffectTrack_Update(struct S *s, unsigned int a1, int v, float c) {
                 }
             }
         }
-        if (s->liveCount == 0) return 0;
+        if (s->liveCount == 0)
+            return 0;
         EffectTrack_UpdateEmitters(s, c);
     }
     return 1;

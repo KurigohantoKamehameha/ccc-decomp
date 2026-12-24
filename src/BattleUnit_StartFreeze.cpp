@@ -1,12 +1,13 @@
 #include "game/battle.h"
 
 extern "C" int BattleUnit_CheckCond(int, int);
+
 extern "C" int BattleUnit_StartFreeze(int unit, int freezeFrames, int p2)
 {
     if (freezeFrames <= 0) {
         return 0;
     }
-    Battle* r0 = Battle_Get();
+    Battle *r0 = Battle_Get();
     if (r0 == 0) {
         return 0;
     }

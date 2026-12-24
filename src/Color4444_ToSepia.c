@@ -1,7 +1,8 @@
 unsigned short Color4444_ToSepia(unsigned short c)
 {
     unsigned short r;
-    if (c == 0xF0F0 || c == 0xF0) r = 0;
+    if (c == 0xF0F0 || c == 0xF0)
+        r = 0;
     else {
         float y = (c & 0xF) * 0.299f + ((c >> 4) & 0xF) * 0.587f + ((c >> 8) & 0xF) * 0.114f;
         unsigned char cr = (int)(y * (240.0f / 255.0f));

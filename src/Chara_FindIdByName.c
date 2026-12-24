@@ -1,6 +1,7 @@
 extern int g_CharaNameCount;
 extern char g_CharaNames[1][5];
 extern int strcmp(const char *, const char *);
+
 int Chara_FindIdByName(const char *name)
 {
     int i = 0;

@@ -1,9 +1,23 @@
 #include "game/state_prop.h"
-struct Info { int a, b, c, d, e, f, g; bool h, i; Info(const Info &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), f(o.f), g(o.g), h(o.h), i(o.i) {}
-    int Index() const { return a * 2 + b; } };
-struct S { char p[0x100]; char state[0x14]; Info info; };
+
+struct Info {
+    int a, b, c, d, e, f, g;
+    bool h, i;
+
+    Info(const Info &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), f(o.f), g(o.g), h(o.h), i(o.i) {}
+
+    int Index() const { return a * 2 + b; }
+};
+
+struct S {
+    char p[0x100];
+    char state[0x14];
+    Info info;
+};
+
 extern "C" {
-extern const MethodValue Gallery_UpdatePrevPage_method, Gallery_UpdateNextPage_method, Gallery_UpdateView_method, Gallery_UpdateMovie_method, Gallery_UpdateClose_method;
+extern const MethodValue Gallery_UpdatePrevPage_method, Gallery_UpdateNextPage_method, Gallery_UpdateView_method,
+    Gallery_UpdateMovie_method, Gallery_UpdateClose_method;
 bool MenuInput_IsCrossPressed(int);
 bool MenuInput_IsCirclePressed(int);
 bool MenuInput_IsLPressed(int);
@@ -16,6 +30,7 @@ const char *Gallery_GetEntryPath(S *, int, int);
 int Gallery_GetEntryMovie(S *, int, int);
 void Se_Play(int);
 }
+
 extern "C" void Gallery_UpdateSelect(S *s)
 {
     Info *cur = &s->info;

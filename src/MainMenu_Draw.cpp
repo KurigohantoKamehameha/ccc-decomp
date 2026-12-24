@@ -1,35 +1,174 @@
 #include "game/layout.h"
 
-struct __attribute__((aligned(16))) Pos { float x, y; int z, w; Pos() {} Pos(float a, float b) { x = a; y = b; } Pos(const Pos &o) { x = o.x; y = o.y; } void Set(float a, float b) { x = a; y = b; } void Copy(const Pos &o) { x = o.x; y = o.y; } };
-union Color { int word; unsigned char rgba[4]; };
-struct Surf0 { Pos pos; char p[0x10]; int color; int layer, priority; char q[0x10]; int width, height; virtual void v0(); virtual void v1(); void SetPos(const Pos &p) { pos = p; } void Put(const Pos &p, int c) { pos = p; color = c; v1(); } };
-struct Surf : Surf0 { };
+struct __attribute__((aligned(16))) Pos {
+    float x, y;
+    int z, w;
 
-struct Gauge { char p[0x40]; };
-struct S { char p[0x120]; Layout l120, l180; Surf s1E0, s230, s280, s2D0, s320, s370; Gauge g3C0, g400, g440; char chunk[0xC]; int selection; char q[0xC]; unsigned char equipRequested; };
-struct R { int a, n, c; unsigned char ok, busy, x, y; };
+    Pos() {}
+
+    Pos(float a, float b)
+    {
+        x = a;
+        y = b;
+    }
+
+    Pos(const Pos &o)
+    {
+        x = o.x;
+        y = o.y;
+    }
+
+    void Set(float a, float b)
+    {
+        x = a;
+        y = b;
+    }
+
+    void Copy(const Pos &o)
+    {
+        x = o.x;
+        y = o.y;
+    }
+};
+
+union Color {
+    int word;
+    unsigned char rgba[4];
+};
+
+struct Surf0 {
+    Pos pos;
+    char p[0x10];
+    int color;
+    int layer, priority;
+    char q[0x10];
+    int width, height;
+    virtual void v0();
+    virtual void v1();
+
+    void SetPos(const Pos &p) { pos = p; }
+
+    void Put(const Pos &p, int c)
+    {
+        pos = p;
+        color = c;
+        v1();
+    }
+};
+
+struct Surf : Surf0 {};
+
+struct Gauge {
+    char p[0x40];
+};
+
+struct S {
+    char p[0x120];
+    Layout l120, l180;
+    Surf s1E0, s230, s280, s2D0, s320, s370;
+    Gauge g3C0, g400, g440;
+    char chunk[0xC];
+    int selection;
+    char q[0xC];
+    unsigned char equipRequested;
+};
+
+struct R {
+    int a, n, c;
+    unsigned char ok, busy, x, y;
+};
 struct Info;
-struct Stat { char p[0x48]; int maxHp, maxMp, hp, mp; };
-struct Para { char p[0x12]; short maxMp, mp; };
-struct Chara { char p[0x14]; int money; char q[0xC50]; Para master; char r[0x1D4]; Stat servant; };
-struct Save { char p[0x24]; int servantId; char q[0x34]; Chara player; };
+
+struct Stat {
+    char p[0x48];
+    int maxHp, maxMp, hp, mp;
+};
+
+struct Para {
+    char p[0x12];
+    short maxMp, mp;
+};
+
+struct Chara {
+    char p[0x14];
+    int money;
+    char q[0xC50];
+    Para master;
+    char r[0x1D4];
+    Stat servant;
+};
+
+struct Save {
+    char p[0x24];
+    int servantId;
+    char q[0x34];
+    Chara player;
+};
+
 extern "C" {
-R SgList_GetCurrent(void); void SgEntry_Dtor(Info *, int);
+R SgList_GetCurrent(void);
+void SgEntry_Dtor(Info *, int);
 extern Save g_Save;
-extern const char *g_MainMenuMainTrigger00Part, *g_MainMenuMainServantImgPart, *g_MainMenuSharNo0001Part, *g_MainMenuMainMasterImgPart, *g_MainMenuSharNo0002Part, *g_MainMenuSharNo0100Part, *g_MainMenuMainMoneyPart, *g_MainMenuFont00Part, *g_MainMenuSharNo0000Part, *g_MainMenuMainHpGatePart, *g_MainMenuSharNo0001Part2, *g_MainMenuMainMpGage00Part, *g_MainMenuSharNo0002Part2, *g_MainMenuMainMpGage01Part;
-extern const char s_main_comp[1], s_main_trigger[1], s_main_sgno[1], s_main_sg1[1], s_main_sg2[1], s_main_sg3[1], s_main_cgr_01[1];
+extern const char *g_MainMenuMainTrigger00Part, *g_MainMenuMainServantImgPart, *g_MainMenuSharNo0001Part,
+    *g_MainMenuMainMasterImgPart, *g_MainMenuSharNo0002Part, *g_MainMenuSharNo0100Part, *g_MainMenuMainMoneyPart,
+    *g_MainMenuFont00Part, *g_MainMenuSharNo0000Part, *g_MainMenuMainHpGatePart, *g_MainMenuSharNo0001Part2,
+    *g_MainMenuMainMpGage00Part, *g_MainMenuSharNo0002Part2, *g_MainMenuMainMpGage01Part;
+extern const char s_main_comp[1], s_main_trigger[1], s_main_sgno[1], s_main_sg1[1], s_main_sg2[1], s_main_sg3[1],
+    s_main_cgr_01[1];
 extern int D_089B7B00[1], D_089B7B30[1];
-void Layout_ShowPartNamed(Layout *, const char *, bool); int Layout_GetPartPriorityNamed(Layout *, const char *); void Layout_SetPartPriorityNamed(Layout *, const char *, int); void Layout_SetPartNamed(Layout *, const char *, int);
-void MainMenu_DrawTextAtPart(S *, int, int, const char *); int Layout_FindPart(Layout *, const char *); Color Layout_GetPartColor(Layout *, int); void Layout_SetPartColor(Layout *, int, Color); int Flag_Get(int); void Layout_Draw(Layout *);
-int SgPack_IsLoaded(void); int SgPack_GetImage(void); void Surface_SetResource(Surf *, int); void Layout_GetPartPos(Layout *, int, Pos *); Color Layout_GetPartColorNamed(Layout *, const char *); void Surface_Draw(Surf *);
-int MainMenuPacks_IsLoaded(void); int MainMenuPacks_GetPartnerImage(void); int MainMenuPacks_GetPlayerImage(void); int Number_CountDigits(int); void Layout_SetPartOffsetNamed(Layout *, const char *, Pos *); const char *Chunk_Find(void *, int); void Layout_DrawText(Layout *, Pos *, Pos *, const char *, int, int, int);
+void Layout_ShowPartNamed(Layout *, const char *, bool);
+int Layout_GetPartPriorityNamed(Layout *, const char *);
+void Layout_SetPartPriorityNamed(Layout *, const char *, int);
+void Layout_SetPartNamed(Layout *, const char *, int);
+void MainMenu_DrawTextAtPart(S *, int, int, const char *);
+int Layout_FindPart(Layout *, const char *);
+Color Layout_GetPartColor(Layout *, int);
+void Layout_SetPartColor(Layout *, int, Color);
+int Flag_Get(int);
+void Layout_Draw(Layout *);
+int SgPack_IsLoaded(void);
+int SgPack_GetImage(void);
+void Surface_SetResource(Surf *, int);
+void Layout_GetPartPos(Layout *, int, Pos *);
+Color Layout_GetPartColorNamed(Layout *, const char *);
+void Surface_Draw(Surf *);
+int MainMenuPacks_IsLoaded(void);
+int MainMenuPacks_GetPartnerImage(void);
+int MainMenuPacks_GetPlayerImage(void);
+int Number_CountDigits(int);
+void Layout_SetPartOffsetNamed(Layout *, const char *, Pos *);
+const char *Chunk_Find(void *, int);
+void Layout_DrawText(Layout *, Pos *, Pos *, const char *, int, int, int);
 void Number_DrawEx(int *, Pos *, Pos *, int, int, int, int, int, int, bool, int);
-void Gauge_SetRate(Gauge *, float); void Gauge_SetPos(Gauge *, Pos *); void Gauge_SetColor(Gauge *, int); void Gauge_Draw(Gauge *); void MainMenu_PollPacks(void);
+void Gauge_SetRate(Gauge *, float);
+void Gauge_SetPos(Gauge *, Pos *);
+void Gauge_SetColor(Gauge *, int);
+void Gauge_Draw(Gauge *);
+void MainMenu_PollPacks(void);
 }
-struct Info : R { Info() {} ~Info() { SgEntry_Dtor(this, 2); } };
-inline int Shade(Color &c) { return c.rgba[1] << 8 | c.rgba[0] | c.rgba[2] << 16 | (c.rgba[3] < 0x96 ? c.rgba[3] << 24 : 0x96000000); }
-inline int Alpha(int k) { return (k >> 24) & 0xFF; }
-inline void SetFade(Surf &s, int k) { int a = Alpha(k); s.color = a << 24 | ((s.color >> 16) & 0xFF) << 16 | ((s.color >> 8) & 0xFF) << 8 | (s.color & 0xFF); }
+
+struct Info : R {
+    Info() {}
+
+    ~Info() { SgEntry_Dtor(this, 2); }
+};
+
+inline int Shade(Color &c)
+{
+    return c.rgba[1] << 8 | c.rgba[0] | c.rgba[2] << 16 | (c.rgba[3] < 0x96 ? c.rgba[3] << 24 : 0x96000000);
+}
+
+inline int Alpha(int k)
+{
+    return (k >> 24) & 0xFF;
+}
+
+inline void SetFade(Surf &s, int k)
+{
+    int a = Alpha(k);
+    s.color = a << 24 | ((s.color >> 16) & 0xFF) << 16 | ((s.color >> 8) & 0xFF) << 8 | (s.color & 0xFF);
+}
+
 extern "C" void MainMenu_Draw(S *menu)
 {
     if (menu->equipRequested == 1) {
@@ -155,7 +294,7 @@ extern "C" void MainMenu_Draw(S *menu)
             Layout_GetPartPos(l2, Layout_FindPart(l2, g_MainMenuSharNo0100Part), &p);
             p.x -= (float)n * size.x - size.y;
             Number_DrawEx(D_089B7B00, &size, &p, val, n - 1, 0, c.word, 1, 15, false, 0);
-            Pos q((float) - n * 11.0f + 6.0f, 0.0f);
+            Pos q((float)-n * 11.0f + 6.0f, 0.0f);
             Layout_SetPartOffsetNamed(l2, g_MainMenuMainMoneyPart, &q);
         }
         {

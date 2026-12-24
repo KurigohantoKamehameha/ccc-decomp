@@ -3,6 +3,7 @@
 extern "C" struct ReizyuLeo *g_ReizyuLeo;
 extern "C" void *Mem_New(unsigned);
 extern "C" void ReizyuLeo_LoadAssets(struct ReizyuLeo *);
+
 extern "C" bool ReizyuLeo_Open(void)
 {
     if (!g_ReizyuLeo) {

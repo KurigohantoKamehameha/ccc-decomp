@@ -7,13 +7,16 @@
 #include "game/field_obj.h"
 #include "game/actor_funcs.h"
 #include "game/game_flags.h"
+
 struct Sub168 {
     char pad[0x40];
     struct Mat44A mat;
 };
 
 extern struct ScriptContext g_ScriptContext;
-int FieldObj_Update(struct FieldObj *s) {
+
+int FieldObj_Update(struct FieldObj *s)
+{
     int res;
     if ((s->flags & 0x10) && !(g_GameState.flags & GAME_FIELD_ACTIVE)) {
         return 1;

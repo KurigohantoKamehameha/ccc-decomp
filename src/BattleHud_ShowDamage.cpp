@@ -11,8 +11,19 @@ Vec2A BattleHud_GetMarkerPos(BattleHud *, HudMarker *);
 void BattleHud_SetNumber(Layout *, int, int);
 void Layout_ShowPart(void *, int, void *);
 void BattleHud_SetHitIcons(Layout *, unsigned int);
-inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
-inline int Clamp(const int &v, const int &lo, const int &hi) { return v < lo ? lo : hi < v ? hi : v; }
+
+inline BattleUnit *At(BattleUnit **u, int i)
+{
+    if (i < 0 || i >= 4)
+        return 0;
+    return u[i];
+}
+
+inline int Clamp(const int &v, const int &lo, const int &hi)
+{
+    return v < lo ? lo : hi < v ? hi : v;
+}
+
 void BattleHud_ShowDamage(BattleHud *hud, int idx, int value, int x, int y, int z, unsigned int flags)
 {
     Battle *b = 0;

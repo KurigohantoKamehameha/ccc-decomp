@@ -3,8 +3,6 @@
 #include "game/backlog_buffer.h"
 extern "C" {
 
-
-
 struct Res {
     char pad00[0x780];
     unsigned int part4Flags;
@@ -22,8 +20,6 @@ struct Lo {
     Lay *lay;
 };
 
-
-
 extern int g_GameState;
 extern void *g_Sound;
 
@@ -39,22 +35,28 @@ void ScrollBar_ToEnd(void *);
 void Sound_PlaySeIndex(void *, int, bool, int, int, int);
 }
 
-static inline void PlaySe(int id, bool ch) {
+static inline void PlaySe(int id, bool ch)
+{
     Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
 }
 
-extern "C" void Backlog_Open(Backlog *s) {
-    if (!((BacklogBuffer *)s->log)) return;
+extern "C" void Backlog_Open(Backlog *s)
+{
+    if (!((BacklogBuffer *)s->log))
+        return;
     int n = ((BacklogBuffer *)s->log)->count;
     switch (s->state) {
     case 1:
-        if (n - 1 <= 0) return;
+        if (n - 1 <= 0)
+            return;
         break;
     case 2:
-        if (n - 2 <= 0) return;
+        if (n - 2 <= 0)
+            return;
         break;
     default:
-        if (!n) return;
+        if (!n)
+            return;
         break;
     }
     Field_SetFlag(0x80);

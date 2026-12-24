@@ -1,7 +1,24 @@
 #include "game/rng.h"
 #include "game/title_screen.h"
-struct Ent { int id, start, end; unsigned char stop; int f10; };
-struct S { char p[0x48]; int state, step; char q[8]; int idleTimer, bgm; Mob *mob, *menuMob; char r[0xC]; Effect *effects[6]; char t[0x1C]; int blinkFrame, effectFrame; };
+
+struct Ent {
+    int id, start, end;
+    unsigned char stop;
+    int f10;
+};
+
+struct S {
+    char p[0x48];
+    int state, step;
+    char q[8];
+    int idleTimer, bgm;
+    Mob *mob, *menuMob;
+    char r[0xC];
+    Effect *effects[6];
+    char t[0x1C];
+    int blinkFrame, effectFrame;
+};
+
 extern "C" {
 extern const Ent g_TitleEffects[6];
 void Title_UpdateMenu(S *);
@@ -14,6 +31,7 @@ void Mob_Update(Mob *);
 void Mob_UpdateParts(void *, int, int, int);
 void Title_DrawPressStart(S *);
 }
+
 extern "C" void Title_Update(S *title)
 {
     switch (title->state) {

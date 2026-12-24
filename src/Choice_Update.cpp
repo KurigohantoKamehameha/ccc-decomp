@@ -2,8 +2,16 @@
 #include "game/vec.h"
 
 struct Model;
-struct LayoutData { int pad; Model *model; };
-struct Layout { LayoutData *data; };
+
+struct LayoutData {
+    int pad;
+    Model *model;
+};
+
+struct Layout {
+    LayoutData *data;
+};
+
 extern "C" void *g_GameState;
 extern "C" char D_089BCD18[1];
 extern "C" void Mob_Update(LayoutData *);
@@ -16,7 +24,25 @@ extern "C" void Mob_GetPartPos(Model *, int, Vec2A *);
 extern "C" void Layout_SetPartAlpha(Layout *, int, LayoutColor);
 struct Card;
 extern "C" void Choice_UpdateInput(Card *);
-struct Card { char pad[0x48]; Layout frame; char pad1[4]; Layout layout; char pad2[0x74 - 0x54]; int iconCount; char pad3[0x90 - 0x78]; Vec2A pos; void tint(LayoutColor c) { for (int i = 0; i < iconCount; i++) { Layout_SetPartAlpha(&layout, i, c); } } };
+
+struct Card {
+    char pad[0x48];
+    Layout frame;
+    char pad1[4];
+    Layout layout;
+    char pad2[0x74 - 0x54];
+    int iconCount;
+    char pad3[0x90 - 0x78];
+    Vec2A pos;
+
+    void tint(LayoutColor c)
+    {
+        for (int i = 0; i < iconCount; i++) {
+            Layout_SetPartAlpha(&layout, i, c);
+        }
+    }
+};
+
 extern "C" void Choice_Update(Card *card)
 {
     Vec2A pos;

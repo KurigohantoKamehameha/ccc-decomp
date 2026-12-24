@@ -1,7 +1,20 @@
 #include "game/layout.h"
 #include "game/skill_icon.h"
-extern char SkillIcon_vtable[1], s_interface_cmn_i_con_ski_dat[1], g_SkillIconStateNone[1]; extern void *g_RootTask; extern int g_LayoutHidden;
-void Task_Ctor(struct SkillIcon *, int); void Layout_Init(Layout *); void SkillIconState_Ctor(void *); void Task_AddChild(void *, struct SkillIcon *); void Task_SetPriority(struct SkillIcon *, int); void LayoutRes_Load(char *, int, int); void Layout_Setup(Layout *, int, int, int, int, int); void Layout_SetFlags(Layout *, int); void Layout_SetPartOffset(Layout *, void *, float *); void Layout_SetPriority(Layout *, int); void SkillIcon_SetState(void *, char *, void *);
+extern char SkillIcon_vtable[1], s_interface_cmn_i_con_ski_dat[1], g_SkillIconStateNone[1];
+extern void *g_RootTask;
+extern int g_LayoutHidden;
+void Task_Ctor(struct SkillIcon *, int);
+void Layout_Init(Layout *);
+void SkillIconState_Ctor(void *);
+void Task_AddChild(void *, struct SkillIcon *);
+void Task_SetPriority(struct SkillIcon *, int);
+void LayoutRes_Load(char *, int, int);
+void Layout_Setup(Layout *, int, int, int, int, int);
+void Layout_SetFlags(Layout *, int);
+void Layout_SetPartOffset(Layout *, void *, float *);
+void Layout_SetPriority(Layout *, int);
+void SkillIcon_SetState(void *, char *, void *);
+
 struct SkillIcon *SkillIcon_Ctor(struct SkillIcon *icon)
 {
     float v[4];

@@ -1,6 +1,7 @@
 #include "game/unit_events.h"
 
 extern "C" void BattleUnit_ShowProp(BattleUnit *, unsigned char, int, int);
+
 extern "C" int BattleUnit_RunPropShowEvents(BattleUnit *unit)
 {
     if (unit->events1244.size()) {
@@ -10,7 +11,8 @@ extern "C" int BattleUnit_RunPropShowEvents(BattleUnit *unit)
                 UnitEvent1244 e = *it;
                 BattleUnit_ShowProp(unit, e.a, e.b, e.cond);
                 it = unit->events1244.erase(it);
-            } else ++it;
+            } else
+                ++it;
         }
     }
     return 0;

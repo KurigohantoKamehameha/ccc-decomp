@@ -9,8 +9,8 @@ struct BattleVertex {
 
 void *memset(void *, int, unsigned);
 
-int BattleHud_DrawImageRect(unsigned color, int texture, int, int mode, int priority,
-                  float x, float y, float width, float height, float u, float v)
+int BattleHud_DrawImageRect(unsigned color, int texture, int, int mode, int priority, float x, float y, float width,
+    float height, float u, float v)
 {
     BattleVertex quad[4];
     memset(quad, 0, sizeof(quad));
@@ -34,7 +34,8 @@ int BattleHud_DrawImageRect(unsigned color, int texture, int, int mode, int prio
     quad[3].z = 0.0f;
     quad[3].u = u + width;
     quad[3].v = v + height;
-    for (int i = 0; i < 4; ++i) quad[i].color = color;
+    for (int i = 0; i < 4; ++i)
+        quad[i].color = color;
     return Gfx_DrawPoly(quad, 0, mode, texture, 0, priority, 0.0f, 0.0f);
 }
 }

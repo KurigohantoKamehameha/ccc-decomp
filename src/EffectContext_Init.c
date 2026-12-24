@@ -6,6 +6,7 @@ extern Mat4 g_EffectContext[4];
 extern float Math_DegToRad(float);
 extern void sceVfpuMatrix4RotX(Mat4 *, float, Mat4 *);
 extern void sceVfpuMatrix4RotY(Mat4 *, float, Mat4 *);
+
 void EffectContext_Init(void)
 {
     Mat4 *m = g_EffectContext;

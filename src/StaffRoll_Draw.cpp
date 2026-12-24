@@ -4,6 +4,7 @@
 extern "C" int Layout_NegatePriorities(Layout *);
 extern "C" int Layout_Draw(Layout *);
 extern "C" int Layout_RestorePriorities(Layout *);
+
 extern "C" int StaffRoll_Draw(StaffRoll *roll)
 {
     Layout_NegatePriorities((Layout *)((char *)&roll->layout));

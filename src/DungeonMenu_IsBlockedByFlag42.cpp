@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 extern "C" int Item_IsInFlag42List();
+
 extern "C" int DungeonMenu_IsBlockedByFlag42(void)
 {
     int r0 = Item_IsInFlag42List();

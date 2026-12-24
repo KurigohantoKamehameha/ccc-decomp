@@ -1,6 +1,19 @@
-struct E { char pad[0x10]; };
-struct S { E e[9]; int f90[9]; int fB4[9]; void *fD8[9]; int fFC; };
-extern "C" void SgEntry_Ctor(void *); extern "C" void __vec_new(void *, int, int, void (*)(void *)); extern "C" char D_2580001[];
+struct E {
+    char pad[0x10];
+};
+
+struct S {
+    E e[9];
+    int f90[9];
+    int fB4[9];
+    void *fD8[9];
+    int fFC;
+};
+
+extern "C" void SgEntry_Ctor(void *);
+extern "C" void __vec_new(void *, int, int, void (*)(void *));
+extern "C" char D_2580001[];
+
 extern "C" S *SgList_Ctor(S *s)
 {
     __vec_new(s, 9, 0x10, SgEntry_Ctor);

@@ -1,6 +1,7 @@
 #include "game/mob_part.h"
 #include "game/funcs.h"
 #include "game/script.h"
+
 int *ScriptOp_RenderAnim(Script *s)
 {
     int *pc = s->pc;

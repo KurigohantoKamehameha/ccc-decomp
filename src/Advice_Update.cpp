@@ -3,7 +3,9 @@ extern "C" {
 #include "game/advice.h"
 }
 
-struct C { unsigned char st; };
+struct C {
+    unsigned char st;
+};
 
 extern "C" void Advice_CallState(Advice *, Advice *);
 extern "C" int Advice_IsState(Advice *, const char *);
@@ -19,5 +21,6 @@ extern "C" void Advice_Update(Advice *advice)
         Layout_Update(&advice->layout);
     }
     C *c = ((C *)&advice->params);
-    if (c->st == 1) Advice_Close();
+    if (c->st == 1)
+        Advice_Close();
 }

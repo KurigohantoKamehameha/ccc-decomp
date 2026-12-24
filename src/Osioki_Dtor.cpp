@@ -6,6 +6,7 @@ extern "C" void Layout_Delete(void *, int);
 extern "C" void Task_Dtor(void *, int);
 extern "C" void OsiokiState_Dtor(void *, int);
 extern "C" void Mem_Free(void *);
+
 extern "C" void Osioki_Dtor(struct Osioki *osioki, int f)
 {
     if (osioki) {
@@ -20,6 +21,7 @@ extern "C" void Osioki_Dtor(struct Osioki *osioki, int f)
         Layout_Delete(((char *)&osioki->selectLayout), 2);
         Layout_Delete(((char *)&osioki->startLayout), 2);
         Task_Dtor(osioki, 0);
-        if (f & 1) Mem_Free(osioki);
+        if (f & 1)
+            Mem_Free(osioki);
     }
 }

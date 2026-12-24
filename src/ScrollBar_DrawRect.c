@@ -1,10 +1,14 @@
 #include "game/scroll_bar.h"
 
-typedef struct { int f0,f4,color; float x,y,z; } Vertex;
+typedef struct {
+    int f0, f4, color;
+    float x, y, z;
+} Vertex;
 
 extern Vertex g_ScrollBarQuad[4];
 extern void *memcpy(void *, const void *, unsigned int);
 extern void Gfx_DrawPoly(Vertex *, void *, void *, int, int, int, float, float);
+
 void ScrollBar_DrawRect(ScrollBar *bar, int color, float x, float y, float dx, float dy)
 {
     float base = x;

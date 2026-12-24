@@ -4,17 +4,79 @@
 
 extern "C" {
 
-int *Mem_New(int); void Layout_Init(void *); void BattleUnit_Reset(BattleUnit *, int);
-struct Al { };
-inline int *Nw(const Al &, int n) { return Mem_New(n); }
-inline void Li2(int *p, int n, const Al &a) { *p = 0; int k = n; int *q = Nw(Al(), k); q[0] = (int)q; q[1] = (int)q; *p = (int)q; }
-inline void Li(int *p, int n) { Li2(p, n, Al()); }
-inline void SetV(Vec3WA &o, float x, float y, float z) { Vec3WA t; t.x = x; t.y = y; t.z = z; o = t; }
-inline Vec3WA Vz(float x, float y, float z) { Vec3WA t; t.x = x; t.y = y; t.z = z; return t; }
-inline void Vs(Vec3WA *q) { Vec3WA t; t.x = t.y = t.z = 0.0f; *q = t; }
-inline void Vr(Vec3WA &q) { Vec3WA t; t.x = t.y = t.z = 0.0f; q = t; }
-struct Q { int n; char p[0x18]; Vec3WA v; };
-inline void Vx(int *p, int n) { Q *q = (Q *)p; q->n = n; Vec3WA t; t.x = t.y = t.z = 0.0f; q->v = t; }
+int *Mem_New(int);
+void Layout_Init(void *);
+void BattleUnit_Reset(BattleUnit *, int);
+
+struct Al {};
+
+inline int *Nw(const Al &, int n)
+{
+    return Mem_New(n);
+}
+
+inline void Li2(int *p, int n, const Al &a)
+{
+    *p = 0;
+    int k = n;
+    int *q = Nw(Al(), k);
+    q[0] = (int)q;
+    q[1] = (int)q;
+    *p = (int)q;
+}
+
+inline void Li(int *p, int n)
+{
+    Li2(p, n, Al());
+}
+
+inline void SetV(Vec3WA &o, float x, float y, float z)
+{
+    Vec3WA t;
+    t.x = x;
+    t.y = y;
+    t.z = z;
+    o = t;
+}
+
+inline Vec3WA Vz(float x, float y, float z)
+{
+    Vec3WA t;
+    t.x = x;
+    t.y = y;
+    t.z = z;
+    return t;
+}
+
+inline void Vs(Vec3WA *q)
+{
+    Vec3WA t;
+    t.x = t.y = t.z = 0.0f;
+    *q = t;
+}
+
+inline void Vr(Vec3WA &q)
+{
+    Vec3WA t;
+    t.x = t.y = t.z = 0.0f;
+    q = t;
+}
+
+struct Q {
+    int n;
+    char p[0x18];
+    Vec3WA v;
+};
+
+inline void Vx(int *p, int n)
+{
+    Q *q = (Q *)p;
+    q->n = n;
+    Vec3WA t;
+    t.x = t.y = t.z = 0.0f;
+    q->v = t;
+}
+
 BattleUnit *BattleUnit_Ctor(BattleUnit *unit, int arg)
 {
     unit->actor = 0;
@@ -37,7 +99,8 @@ BattleUnit *BattleUnit_Ctor(BattleUnit *unit, int arg)
     unit->hitSound = unit->hitBone = unit->hitEffect = -1;
     unit->hitCmdKind = 0;
     unit->script = (void *)(unit->hitExtra = 0);
-    unit->houguCond1 = unit->houguJoin1 = unit->houguCond2 = unit->houguJoin2 = unit->houguCond3 = unit->houguValue1 = unit->houguValue2 = unit->houguValue3 = 0;
+    unit->houguCond1 = unit->houguJoin1 = unit->houguCond2 = unit->houguJoin2 = unit->houguCond3 = unit->houguValue1 =
+        unit->houguValue2 = unit->houguValue3 = 0;
     Li(&unit->patterns, 0x6C);
     Li(&unit->cameraEvents, 0x1C);
     Li(&unit->events11DC, 0x20);
@@ -66,7 +129,15 @@ BattleUnit *BattleUnit_Ctor(BattleUnit *unit, int arg)
     Li(&unit->events123C, 0x20);
     Li(&unit->textEvents, 0x74);
     Li(&unit->events1244, 0x18);
-unit->chainRateBonus = 0; Li(&unit->messages, 0x50); Vec3WA *bq = &unit->skillHitPosition; unit->skillHitSound = unit->skillHitBone = unit->skillHitEffect = unit->skillHitAddsEffect = unit->skillHitAction = -1; unit->skillHitFrame = -1; unit->skillHitSource = 0; Vs(bq);    unit->skillHitApplies = 1;
+    unit->chainRateBonus = 0;
+    Li(&unit->messages, 0x50);
+    Vec3WA *bq = &unit->skillHitPosition;
+    unit->skillHitSound = unit->skillHitBone = unit->skillHitEffect = unit->skillHitAddsEffect = unit->skillHitAction =
+        -1;
+    unit->skillHitFrame = -1;
+    unit->skillHitSource = 0;
+    Vs(bq);
+    unit->skillHitApplies = 1;
     unit->skillHitMode = 0;
     unit->supportKind = -1;
     unit->supportCategory = unit->supportItem = unit->supportSkill = -1;
@@ -74,7 +145,8 @@ unit->chainRateBonus = 0; Li(&unit->messages, 0x50); Vec3WA *bq = &unit->skillHi
     unit->supportHp = unit->supportMp = 0;
     unit->supportRecovery = unit->supportReduction = 0;
     unit->supportDefense = 0;
-    unit->supportEffect0 = unit->supportEffect1 = unit->supportEffect2 = unit->supportEffect3 = unit->supportEffect4 = unit->supportEffect5 = 0;
+    unit->supportEffect0 = unit->supportEffect1 = unit->supportEffect2 = unit->supportEffect3 = unit->supportEffect4 =
+        unit->supportEffect5 = 0;
     unit->supportResistance = 0.0f;
     unit->houguPack = 0;
     Layout_Init((int *)unit->layout);

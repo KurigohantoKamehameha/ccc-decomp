@@ -1,11 +1,21 @@
 #include "game/item_param.h"
 
-struct S2 { int text; };
-struct S3 { int text; };
-struct S4 { int text; };
+struct S2 {
+    int text;
+};
+
+struct S3 {
+    int text;
+};
+
+struct S4 {
+    int text;
+};
+
 extern "C" int ChaData_Text2(int);
 extern "C" int ChaData_Text3(int);
 extern "C" int ChaData_Text4(int);
+
 extern "C" void Equip_GetSkillTexts(EquipParam *equip, S2 *p1, S3 *p2, S4 *p3)
 {
     if (equip == 0) {

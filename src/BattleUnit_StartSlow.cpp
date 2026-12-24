@@ -1,6 +1,7 @@
 #include "game/battle.h"
 
 extern "C" int BattleUnit_CheckCond(int, int);
+
 extern "C" int BattleUnit_StartSlow(int unit, int slowFrames, int slowRate, int p3)
 {
     if (slowFrames <= 0) {
@@ -8,7 +9,7 @@ extern "C" int BattleUnit_StartSlow(int unit, int slowFrames, int slowRate, int 
     }
     int r0 = BattleUnit_CheckCond(unit, p3);
     if (r0 != 0) {
-        Battle* r1 = Battle_Get();
+        Battle *r1 = Battle_Get();
         if (r1 == 0) {
             return r0;
         }

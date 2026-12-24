@@ -11,6 +11,7 @@ void criFs_BeginGroup(char *name, int a);
 void criFs_EndGroup(void);
 void Pak_Release(int *name);
 unsigned int strlen(const char *s);
+
 int *ScriptOp_Pak(Script *s)
 {
     int *a;
@@ -43,14 +44,17 @@ int *ScriptOp_Pak(Script *s)
         pc = s->pc;
         break;
     case 3:
-        if (Pak_PendingCount()) return 0;
+        if (Pak_PendingCount())
+            return 0;
         pc = s->pc + 1;
         s->pc = pc;
         break;
     case 10: {
         int n = Day_GetRound();
-        if (n == -1) sprintf(buf, D_08A1D950, g_Save.chapter);
-        else sprintf(buf, D_08A1D95C, n);
+        if (n == -1)
+            sprintf(buf, D_08A1D950, g_Save.chapter);
+        else
+            sprintf(buf, D_08A1D95C, n);
         criFs_BeginGroup(buf, 0);
         pc = s->pc + 1;
         s->pc = pc;

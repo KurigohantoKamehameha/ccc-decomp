@@ -1,6 +1,25 @@
-extern "C" { int NameEntryRes_Release(void *); void Mem_Free(void *); }
-template<class T> struct R { T p; R(T q) : p(q) {} };
-struct H { int flags; void *self; H(void *s, int f) { self = s; flags = f; } };
+extern "C" {
+int NameEntryRes_Release(void *);
+void Mem_Free(void *);
+}
+
+template <class T> struct R {
+    T p;
+
+    R(T q) : p(q) {}
+};
+
+struct H {
+    int flags;
+    void *self;
+
+    H(void *s, int f)
+    {
+        self = s;
+        flags = f;
+    }
+};
+
 extern "C" void NameEntryRes_Dtor(void *self, int flags)
 {
     int g = flags;

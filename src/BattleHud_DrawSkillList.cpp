@@ -3,12 +3,36 @@
 #include "game/layout.h"
 #include "game/battle_hud.h"
 #include "game/vec_copy.h"
-union LocalColor { struct { unsigned char r, g, b, a; }; int v; };
-extern "C" int BattleHud_DrawSprite(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
-struct Actor; struct Hand { Actor *a; };
-struct Side { int actor, foe; Hand *master; };
 
-union Flags { int v; struct { int k; } b; };
+union LocalColor {
+    struct {
+        unsigned char r, g, b, a;
+    };
+
+    int v;
+};
+
+extern "C" int BattleHud_DrawSprite(
+    float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
+struct Actor;
+
+struct Hand {
+    Actor *a;
+};
+
+struct Side {
+    int actor, foe;
+    Hand *master;
+};
+
+union Flags {
+    int v;
+
+    struct {
+        int k;
+    } b;
+};
+
 extern "C" {
 void Layout_ReadPartPosColor(void *, int, Vec3A *, LocalColor *);
 extern const char s_mp[1], s_list_no_00[1], s_icon[1], s_list_font[1], s_master_2[1], s_mst_mp[1], s_mst_mpgage[1];
@@ -26,6 +50,7 @@ int Chara_GetMaxMp(Actor *);
 void BattleHud_DrawNumber4(int, int, int, LocalColor, int, int, int);
 void BattleHud_DrawPercentBar(int, int, unsigned int, int, int, int, int, unsigned int, float, float);
 }
+
 extern "C" void BattleHud_DrawSkillList(BattleHud *hud)
 {
     Battle *b = Battle_Get();
@@ -44,11 +69,13 @@ extern "C" void BattleHud_DrawSkillList(BattleHud *hud)
     Pos2 icon(0.0f, 0.0f);
     Layout_GetPartPos(((char *)&hud->supportLayout), Layout_FindPart(((char *)&hud->supportLayout), s_mp), &icon);
     Pos2 cost(0.0f, 0.0f);
-    Layout_GetPartPos(((char *)&hud->supportLayout), Layout_FindPart(((char *)&hud->supportLayout), s_list_no_00), &cost);
+    Layout_GetPartPos(
+        ((char *)&hud->supportLayout), Layout_FindPart(((char *)&hud->supportLayout), s_list_no_00), &cost);
     Pos2 ic(0.0f, 0.0f);
     Layout_GetPartPos(((char *)&hud->supportLayout), Layout_FindPart(((char *)&hud->supportLayout), s_icon), &ic);
     Pos2 name(0.0f, 0.0f);
-    Layout_GetPartPos(((char *)&hud->supportLayout), Layout_FindPart(((char *)&hud->supportLayout), s_list_font), &name);
+    Layout_GetPartPos(
+        ((char *)&hud->supportLayout), Layout_FindPart(((char *)&hud->supportLayout), s_list_font), &name);
     int top = hud->supportKind[hud->supportCursor] - hud->supportKind[hud->supportRow];
     int none = 1;
     for (int i = 0; i < 6; i++) {
@@ -63,8 +90,10 @@ extern "C" void BattleHud_DrawSkillList(BattleHud *hud)
                 col = (c.a << 24) | 0x969696;
             if (Skill_IsBlocked(sk))
                 col = (c.a << 24) | 0x969696;
-            BattleHud_DrawSprite(icon.x, icon.y + (float)(i * 21), 1.0f, 1.0f, 0.0f, col, 0, 0, 0x1090020, 0, 15, true, true);
-            BattleHud_DrawSkillRow((int)ic.x, (int)ic.y, (int)name.x, (int)name.y, (int)cost.x, (int)cost.y, sk, col, i, h->a, hud->supportKind[hud->supportRow] == i, c.v);
+            BattleHud_DrawSprite(
+                icon.x, icon.y + (float)(i * 21), 1.0f, 1.0f, 0.0f, col, 0, 0, 0x1090020, 0, 15, true, true);
+            BattleHud_DrawSkillRow((int)ic.x, (int)ic.y, (int)name.x, (int)name.y, (int)cost.x, (int)cost.y, sk, col, i,
+                h->a, hud->supportKind[hud->supportRow] == i, c.v);
             none = 0;
         }
     }
@@ -88,7 +117,8 @@ extern "C" void BattleHud_DrawSkillList(BattleHud *hud)
     c = Layout_GetPartColorNamed(((char *)&hud->supportLayout), s_mst_mp);
     BattleHud_DrawNumber4(max, (int)num.x, (int)num.y, c, 14, 0x1340016, 12);
     Pos2 bar(0.0f, 0.0f);
-    Layout_GetPartPos(((char *)&hud->supportLayout), Layout_FindPart(((char *)&hud->supportLayout), s_mst_mpgage), &bar);
+    Layout_GetPartPos(
+        ((char *)&hud->supportLayout), Layout_FindPart(((char *)&hud->supportLayout), s_mst_mpgage), &bar);
     int bx = (int)bar.x, by = (int)bar.y;
     float fp = (float)pct;
     BattleHud_DrawPercentBar(bx, by, (c.a << 24) | 0xFFFFFF, 0x1F40028, 0, 0, 14, 0, fp, 0.0f);

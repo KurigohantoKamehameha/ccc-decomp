@@ -2,8 +2,15 @@ extern "C" {
 #include "game/save.h"
 #include "game/actor_motion.h"
 #include "game/game_flags.h"
-typedef struct { int f0, id; } R;
-typedef struct { char p[0x80]; R *motion; } Model;
+
+typedef struct {
+    int f0, id;
+} R;
+
+typedef struct {
+    char p[0x80];
+    R *motion;
+} Model;
 
 extern void LookAt_ApplyPendingSync(ActorMotion *);
 extern int Model_FindBone(Model *, int);
@@ -14,6 +21,7 @@ extern void LookAt_SyncBody(ActorMotion *);
 extern void LookAt_ApplyBones(ActorMotion *, Model *);
 extern void LookAt_SkipBonesStubA(ActorMotion *, Model *);
 extern void LookAt_SkipBonesStubB(ActorMotion *, Model *);
+
 void LookAt_UpdateBones(ActorMotion *motion, Model *model)
 {
     LookAt_ApplyPendingSync(motion);

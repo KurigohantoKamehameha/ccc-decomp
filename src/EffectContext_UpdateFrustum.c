@@ -2,8 +2,19 @@
 #include "game/protos.h"
 #include "game/vec.h"
 
-typedef struct __attribute__((aligned(16))) M4 { Vec4A r[4]; } M4;
-typedef struct View { M4 view; M4 rot; char pad80[0x190 - 0x80]; float dist; float depth; Vec3 corner[4]; } View;
+typedef struct __attribute__((aligned(16))) M4 {
+    Vec4A r[4];
+} M4;
+
+typedef struct View {
+    M4 view;
+    M4 rot;
+    char pad80[0x190 - 0x80];
+    float dist;
+    float depth;
+    Vec3 corner[4];
+} View;
+
 extern View g_EffectContext;
 extern float D_08A1F750;
 void EffectCamera_GetView(M4 *);
@@ -17,6 +28,7 @@ void EffectCamera_GetVec2B0(Vec4A *);
 float EffectCamera_GetFov(void);
 float Vfpu_Tanf(float);
 void Vfpu_Vec3Set(Vec3 *, float, float, float);
+
 void EffectContext_UpdateFrustum(void)
 {
     M4 m;
@@ -40,9 +52,11 @@ void EffectContext_UpdateFrustum(void)
     Vfpu_Vec3Sub(&dir, &at, &eye);
     Vfpu_Mat4Identity(&g_EffectContext.rot);
     if (dir.x > 0.0f) {
-        sceVfpuMatrix4RotY(&g_EffectContext.rot, &g_EffectContext.rot, -sceVfpuScalarAtan(dir.z / dir.x) - D_08A1F750 * 0.5f);
+        sceVfpuMatrix4RotY(
+            &g_EffectContext.rot, &g_EffectContext.rot, -sceVfpuScalarAtan(dir.z / dir.x) - D_08A1F750 * 0.5f);
     } else if (dir.x < 0.0f) {
-        sceVfpuMatrix4RotY(&g_EffectContext.rot, &g_EffectContext.rot, D_08A1F750 * 0.5f - sceVfpuScalarAtan(dir.z / dir.x));
+        sceVfpuMatrix4RotY(
+            &g_EffectContext.rot, &g_EffectContext.rot, D_08A1F750 * 0.5f - sceVfpuScalarAtan(dir.z / dir.x));
     }
     g_EffectContext.rot.r[3].x = 0.0f;
     g_EffectContext.rot.r[3].y = 0.0f;

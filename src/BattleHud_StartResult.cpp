@@ -3,7 +3,9 @@
 #include "game/battle.h"
 #include "game/battle_hud.h"
 extern "C" {
-struct Arg { int v[7]; };
+struct Arg {
+    int v[7];
+};
 
 extern int g_Pad, g_ResultSe, g_ResultPhase;
 extern unsigned char g_ResultHasMoney;
@@ -14,6 +16,7 @@ int Chara_GetMaxMp(int);
 int Chara_GetMaxHp(int);
 void Sound_ReleaseSe(void *, int, int);
 void FadeRect_FadeIn(void *);
+
 void BattleHud_StartResult(BattleHud *hud, Arg arg)
 {
     BattleHud_OpenCmdPanel(hud, -1, 1, 0, 1);

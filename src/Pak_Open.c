@@ -1,4 +1,9 @@
-typedef struct Ent { char pad[0x10]; int data; int length; } Ent;
+typedef struct Ent {
+    char pad[0x10];
+    int data;
+    int length;
+} Ent;
+
 extern char D_089BE718[];
 extern char D_089BE710[];
 extern int sprintf(char *, const char *, ...);
@@ -7,6 +12,7 @@ extern int Lz_Decode(int, int, int *, int, int);
 extern int File_PickHeap(int, const char *);
 extern void ObjFile_ResetPackRefs(Ent *, const char *, int, unsigned int, int, int, int, int);
 extern void ObjFile_CreatePackEntry(const char *, int, unsigned int, int, int, int, int);
+
 int Pak_Open(const char *name, unsigned int flags, int mode, int a, int b)
 {
     char path[0x100];

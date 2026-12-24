@@ -2,6 +2,7 @@
 #include "game/save.h"
 #include "game/game_camera.h"
 #include "game/game_flags.h"
+
 typedef struct {
     char pad00[0x10];
     float fieldFov;

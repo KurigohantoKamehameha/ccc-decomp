@@ -2,16 +2,78 @@
 #include "game/vec_copy.h"
 
 extern "C" {
-union Color { int word; unsigned char rgba[4]; };
-struct Surf { Pos2W pos; char p[0x10]; int color; char q[0x10]; int flags; char r[0xC]; virtual void f8(); virtual void Draw(); };
-struct Ind { char p[0x24]; int count; };
-struct S { char p[0x50]; char lay[0xAC0]; Surf surf[10]; Surf icon; char q[0xA0]; Ind ind; char q2[0x68]; int column, row; };
-extern const char *g_StatusMenuExtraProfileShar32x3200Part, *g_StatusMenuExtraProfileShar32x3202Part, *g_StatusMenuPositionSurfacesSharCsr00Part; extern float g_LayoutTextOffsetY; extern int g_SurfaceHidden; extern Pos2W g_LayoutTextScale;
-int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, Pos2W *); Color Layout_GetPartColorNamed(void *, const char *); int ServantSkill_Count(int, unsigned char); int ServantSkill_GetNth(int, int); const char *ChaData_Text0(int); const char *ChaData_Text1(int); int SkillData_Get04(int); int Skill_GetIcon(int); void Surface_SetResource(Surf *, int); void Layout_DrawText(void *, Pos2W *, Pos2W *, const char *, int, int, int); int Text_HasRuby(const char *); void Layout_DrawFormattedText(void *, Pos2W *, Pos2W *, const char *, int, int, int, int); void Layout_SetPartAlpha(void *, int, Color); void MenuIndicator_Draw(Ind *);
+union Color {
+    int word;
+    unsigned char rgba[4];
+};
+
+struct Surf {
+    Pos2W pos;
+    char p[0x10];
+    int color;
+    char q[0x10];
+    int flags;
+    char r[0xC];
+    virtual void f8();
+    virtual void Draw();
+};
+
+struct Ind {
+    char p[0x24];
+    int count;
+};
+
+struct S {
+    char p[0x50];
+    char lay[0xAC0];
+    Surf surf[10];
+    Surf icon;
+    char q[0xA0];
+    Ind ind;
+    char q2[0x68];
+    int column, row;
+};
+
+extern const char *g_StatusMenuExtraProfileShar32x3200Part, *g_StatusMenuExtraProfileShar32x3202Part,
+    *g_StatusMenuPositionSurfacesSharCsr00Part;
+extern float g_LayoutTextOffsetY;
+extern int g_SurfaceHidden;
+extern Pos2W g_LayoutTextScale;
+int Layout_FindPart(void *, const char *);
+void Layout_GetPartPos(void *, int, Pos2W *);
+Color Layout_GetPartColorNamed(void *, const char *);
+int ServantSkill_Count(int, unsigned char);
+int ServantSkill_GetNth(int, int);
+const char *ChaData_Text0(int);
+const char *ChaData_Text1(int);
+int SkillData_Get04(int);
+int Skill_GetIcon(int);
+void Surface_SetResource(Surf *, int);
+void Layout_DrawText(void *, Pos2W *, Pos2W *, const char *, int, int, int);
+int Text_HasRuby(const char *);
+void Layout_DrawFormattedText(void *, Pos2W *, Pos2W *, const char *, int, int, int, int);
+void Layout_SetPartAlpha(void *, int, Color);
+void MenuIndicator_Draw(Ind *);
 }
-inline void Tint2(S *s, Color c) { for (int i = 0; i < s->ind.count; i++) Layout_SetPartAlpha(&s->ind, i, c); }
-inline void Show(Surf *v) { v->flags &= ~g_SurfaceHidden; }
-inline void Place(Surf *v, Pos2W *p) { v->flags |= g_SurfaceHidden; v->pos = *p; p->y += 21.0f; }
+
+inline void Tint2(S *s, Color c)
+{
+    for (int i = 0; i < s->ind.count; i++)
+        Layout_SetPartAlpha(&s->ind, i, c);
+}
+
+inline void Show(Surf *v)
+{
+    v->flags &= ~g_SurfaceHidden;
+}
+
+inline void Place(Surf *v, Pos2W *p)
+{
+    v->flags |= g_SurfaceHidden;
+    v->pos = *p;
+    p->y += 21.0f;
+}
+
 extern "C" void StatusMenu_DrawExtraProfile(S *s)
 {
     Pos2W p(0.0f, 0.0f);

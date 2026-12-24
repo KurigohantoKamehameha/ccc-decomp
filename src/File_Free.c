@@ -1,13 +1,14 @@
 #include "game/obj_file.h"
 
-
 extern struct ObjFileList g_ObjFileList;
 void *PackFile_GetData(void *, int);
 void *Heap_Get(int);
 void Heap_FreeOrFail(void *, void *);
 void ListLink_Remove(ObjFileEntry *);
 void ListLink_Dtor(ObjFileEntry *, int);
-int File_Free(void *ptr) {
+
+int File_Free(void *ptr)
+{
     ObjFileEntry *n = g_ObjFileList.first;
     while (n) {
         if (n->flags & 1) {
@@ -15,7 +16,8 @@ int File_Free(void *ptr) {
             for (i = 0; i < n->pack.count; i++) {
                 if (ptr == PackFile_GetData(&n->pack, i)) {
                     n->packRefs[i]--;
-                    if (n->packRefs[i] == 0) goto ret0;
+                    if (n->packRefs[i] == 0)
+                        goto ret0;
                     return 1;
                 }
             }

@@ -1,6 +1,7 @@
 extern "C" int EnemyId_GetIndex(int);
 extern "C" int EnemyId_GetKillCount(int);
 extern "C" int EnemyId_GetRankForKills(int, int);
+
 extern "C" int EnemyId_GetRank(int id, int item)
 {
     int ret = 0;

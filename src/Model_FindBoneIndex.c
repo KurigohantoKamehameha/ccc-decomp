@@ -1,8 +1,6 @@
 #include "game/model.h"
 #include "game/model_data.h"
 
-
-
 int Model_FindBoneIndex(Model *o, int id)
 {
     ModelData *l = o->data;

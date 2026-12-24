@@ -7,12 +7,17 @@ extern const int D_089B6EF0[6];
 extern const int D_089B6F08[6];
 extern const int D_089B6F20[4];
 }
+
 inline bool Any(Groups *g, const int *t, int n, int idx)
 {
-    for (int i = 0; i < n; i++) if (InfoMatrixEx_SelectAvailableGroup(g, t[i], idx)) return true;
+    for (int i = 0; i < n; i++)
+        if (InfoMatrixEx_SelectAvailableGroup(g, t[i], idx))
+            return true;
     return false;
 }
-extern "C" void InfoMatrix_GetTabNames(Groups *groups, int idx, int kind, char **n0, bool *b0, char **n1, bool *b1, char **n2, bool *b2)
+
+extern "C" void InfoMatrix_GetTabNames(
+    Groups *groups, int idx, int kind, char **n0, bool *b0, char **n1, bool *b1, char **n2, bool *b2)
 {
     unsigned int i;
     bool all = false;
@@ -41,7 +46,7 @@ extern "C" void InfoMatrix_GetTabNames(Groups *groups, int idx, int kind, char *
         }
     switch (kind) {
     case 0:
-        char *n[3] = { g_InfoMatrixTabParts[3], g_InfoMatrixTabParts[4], g_InfoMatrixTabParts[5] };
+        char *n[3] = {g_InfoMatrixTabParts[3], g_InfoMatrixTabParts[4], g_InfoMatrixTabParts[5]};
         *n0 = n[0];
         *b0 = a;
         *n1 = n[1];
@@ -49,38 +54,35 @@ extern "C" void InfoMatrix_GetTabNames(Groups *groups, int idx, int kind, char *
         *n2 = n[2];
         *b2 = c;
         break;
-    case 1:
-        {
-            char *n[3] = { g_InfoMatrixTabParts[0], g_InfoMatrixTabParts[4], g_InfoMatrixTabParts[5] };
-            *b0 = all;
-            *n0 = n[0];
-            *b1 = b;
-            *n1 = n[1];
-            *b2 = c;
-            *n2 = n[2];
-            break;
-        }
-    case 2:
-        {
-            char *n[3] = { g_InfoMatrixTabParts[0], g_InfoMatrixTabParts[1], g_InfoMatrixTabParts[5] };
-            *b0 = all;
-            *n0 = n[0];
-            *b1 = a;
-            *n1 = n[1];
-            *b2 = c;
-            *n2 = n[2];
-            break;
-        }
-    case 3:
-        {
-            char *n[3] = { g_InfoMatrixTabParts[0], g_InfoMatrixTabParts[1], g_InfoMatrixTabParts[2] };
-            *b0 = all;
-            *n0 = n[0];
-            *b1 = a;
-            *n1 = n[1];
-            *b2 = b;
-            *n2 = n[2];
-            break;
-        }
+    case 1: {
+        char *n[3] = {g_InfoMatrixTabParts[0], g_InfoMatrixTabParts[4], g_InfoMatrixTabParts[5]};
+        *b0 = all;
+        *n0 = n[0];
+        *b1 = b;
+        *n1 = n[1];
+        *b2 = c;
+        *n2 = n[2];
+        break;
+    }
+    case 2: {
+        char *n[3] = {g_InfoMatrixTabParts[0], g_InfoMatrixTabParts[1], g_InfoMatrixTabParts[5]};
+        *b0 = all;
+        *n0 = n[0];
+        *b1 = a;
+        *n1 = n[1];
+        *b2 = c;
+        *n2 = n[2];
+        break;
+    }
+    case 3: {
+        char *n[3] = {g_InfoMatrixTabParts[0], g_InfoMatrixTabParts[1], g_InfoMatrixTabParts[2]};
+        *b0 = all;
+        *n0 = n[0];
+        *b1 = a;
+        *n1 = n[1];
+        *b2 = b;
+        *n2 = n[2];
+        break;
+    }
     }
 }

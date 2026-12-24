@@ -6,7 +6,7 @@ extern const unsigned long long g_PlayTimeMax;
 void PlayTime_Tick(void)
 {
     g_Save.playTime += g_PlayTimeStep;
-    if (g_Save.playTime > g_PlayTimeMax) g_Save.playTime = g_PlayTimeMax;
+    if (g_Save.playTime > g_PlayTimeMax)
+        g_Save.playTime = g_PlayTimeMax;
 }
-
 }

@@ -5,6 +5,7 @@ extern const char *g_SgPackPakExt;
 extern void *memset(void *, int, unsigned int);
 extern void *memcpy(void *, const void *, unsigned int);
 extern unsigned int strlen(const char *);
+
 void SgPack_Free(SgPack *pack)
 {
     char name[128];

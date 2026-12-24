@@ -1,8 +1,12 @@
 #include "game/option_menu.h"
 
-struct V { unsigned char v; bool f; };
+struct V {
+    unsigned char v;
+    bool f;
+};
 
 extern "C" void OptionMenu_SetParam(void *, struct V *);
+
 extern "C" void OptionMenu_Finish(struct OptionMenu *menu)
 {
     struct V t;

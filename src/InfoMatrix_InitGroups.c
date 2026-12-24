@@ -12,11 +12,12 @@ void InfoMatrix_InitGroups(MenuGroups *groups, int id, const MenuGroupData *data
     memset(groups->related, -1, sizeof(groups->related));
     memset(groups->blocked, -1, sizeof(groups->blocked));
     memset(groups->slots, -1, sizeof(groups->slots));
-    for (i = 0; i < 6; ++i) groups->selected[i] = 0;
+    for (i = 0; i < 6; ++i)
+        groups->selected[i] = 0;
     InfoMatrixGroups_MarkSeen(groups);
     groups->data = *data;
-    int first[6] = { -1 };
-    int second[6] = { -1 };
+    int first[6] = {-1};
+    int second[6] = {-1};
     if (InfoMatPop_GetFlagTables(id, first, second)) {
         InfoMatrixGroups_Setup(groups, first, second, id);
     }

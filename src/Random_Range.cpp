@@ -1,5 +1,12 @@
 #include "game/rng.h"
-inline int Roll(int lo, int n) { Rng r; int m = n + 1; return lo + r.Next() % m; }
+
+inline int Roll(int lo, int n)
+{
+    Rng r;
+    int m = n + 1;
+    return lo + r.Next() % m;
+}
+
 extern "C" int Random_Range(int a, int lo, int hi)
 {
     int base = lo;

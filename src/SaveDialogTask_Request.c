@@ -3,13 +3,21 @@
 extern void *g_SystemDialog;
 int SystemDialog_IsBusy(void *);
 void SaveDialogTask_Start(SaveDialogTask *, int);
+
 void SaveDialogTask_Request(SaveDialogTask *m, int mode)
 {
     if (!m->locked && !m->busy && !SystemDialog_IsBusy(g_SystemDialog)) {
         int ok;
         switch (mode) {
-        case 0: case 1: case 2: case 3: ok = 1; break;
-        default: ok = 0; break;
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+            ok = 1;
+            break;
+        default:
+            ok = 0;
+            break;
         }
         if (ok) {
             SaveDialogTask_Start(m, mode);

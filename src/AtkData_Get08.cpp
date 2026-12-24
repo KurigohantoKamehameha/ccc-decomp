@@ -1,12 +1,15 @@
 extern "C" unsigned char *g_AtkDataTbl;
+
 extern "C" short AtkData_Get08(int i)
 {
-    if (i < 0 || i >= 0x346) return -1;
+    if (i < 0 || i >= 0x346)
+        return -1;
+
     union {
         unsigned char b[2];
         unsigned short s;
-    }
-    u;
+    } u;
+
     unsigned char *p = g_AtkDataTbl + i * 14 + 8;
     u.b[0] = p[0];
     u.b[1] = p[1];

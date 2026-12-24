@@ -1,9 +1,38 @@
 #include "game/pad_repeat.h"
 
-struct __attribute__((aligned(16))) V { float x, y, z, w; V() {} V(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; } };
-struct Ctrl { unsigned int time; unsigned int buttons; unsigned char lx, ly; unsigned char rest[6]; };
+struct __attribute__((aligned(16))) V {
+    float x, y, z, w;
 
-struct Pad { unsigned char enabled; int buttons; int masked; PadRepeatButton e[16]; int f8C; float x, y; V stick; Ctrl cur; Ctrl prev; };
+    V() {}
+
+    V(float a, float b, float c, float d)
+    {
+        x = a;
+        y = b;
+        z = c;
+        w = d;
+    }
+};
+
+struct Ctrl {
+    unsigned int time;
+    unsigned int buttons;
+    unsigned char lx, ly;
+    unsigned char rest[6];
+};
+
+struct Pad {
+    unsigned char enabled;
+    int buttons;
+    int masked;
+    PadRepeatButton e[16];
+    int f8C;
+    float x, y;
+    V stick;
+    Ctrl cur;
+    Ctrl prev;
+};
+
 extern "C" {
 extern int D_089BE7A8[16];
 int sceCtrlReadBufferPositive(Ctrl *, int);
@@ -11,14 +40,55 @@ void Pad_Clear(Pad *);
 void Vec3_GetNormalizedXZ(V *, const V *);
 void Vfpu_Vec4Scale(V *, const V *, float);
 }
-static inline bool IsDown(Pad *p, int i) { return p->e[i].state == 0 || p->e[i].state == 1; }
-static inline bool IsUp(Pad *p, int i) { return p->e[i].state == 2 || p->e[i].state == 3; }
-static inline int Abs(int v) { return v < 0 ? -v : v; }
-static inline float AbsF(float v) { return v < 0.0f ? -v : v; }
-static inline float MaxF(float a, float b) { float r = b; if (!(a <= b)) r = a; return r; }
-static inline int Center(int v) { v -= v > 128; return v - 127; }
-static inline float Axis(int v) { if (Abs(v) < 48) return 0.0f; return (float)(v - (v < 0 ? -48 : 48)) / 79.0f; }
-static inline V operator*(const V &a, float k) { V r; Vfpu_Vec4Scale(&r, &a, k); return r; }
+
+static inline bool IsDown(Pad *p, int i)
+{
+    return p->e[i].state == 0 || p->e[i].state == 1;
+}
+
+static inline bool IsUp(Pad *p, int i)
+{
+    return p->e[i].state == 2 || p->e[i].state == 3;
+}
+
+static inline int Abs(int v)
+{
+    return v < 0 ? -v : v;
+}
+
+static inline float AbsF(float v)
+{
+    return v < 0.0f ? -v : v;
+}
+
+static inline float MaxF(float a, float b)
+{
+    float r = b;
+    if (!(a <= b))
+        r = a;
+    return r;
+}
+
+static inline int Center(int v)
+{
+    v -= v > 128;
+    return v - 127;
+}
+
+static inline float Axis(int v)
+{
+    if (Abs(v) < 48)
+        return 0.0f;
+    return (float)(v - (v < 0 ? -48 : 48)) / 79.0f;
+}
+
+static inline V operator*(const V &a, float k)
+{
+    V r;
+    Vfpu_Vec4Scale(&r, &a, k);
+    return r;
+}
+
 extern "C" void Pad_Update(Pad *p)
 {
     V unused, unused2;
@@ -36,7 +106,8 @@ extern "C" void Pad_Update(Pad *p)
         p->stick.w = 0.0f;
         return;
     }
-    if (!p->enabled) return;
+    if (!p->enabled)
+        return;
     {
         int x = Center(p->cur.lx);
         int y = Center(p->cur.ly);
@@ -61,7 +132,10 @@ extern "C" void Pad_Update(Pad *p)
         }
         float m = MaxF(AbsF(fx), AbsF(fy));
         float k;
-        if (!(dead < m)) k = 0.0f; else k = (m - dead) / (1.0f - dead);
+        if (!(dead < m))
+            k = 0.0f;
+        else
+            k = (m - dead) / (1.0f - dead);
         p->stick = dir * k;
         unsigned int b = p->cur.buttons;
         b |= (p->y > 0.0f) << 18;
@@ -72,8 +146,14 @@ extern "C" void Pad_Update(Pad *p)
             p->masked &= b;
             b &= ~p->masked;
             if (p->masked & 0xF) {
-                if ((p->y < 0.0f && (p->masked & 0xC)) || (p->y > 0.0f && (p->masked & 0xE))) { p->y = 0.0f; p->stick.z = 0.0f; }
-                if (p->x < 0.0f || (p->x > 0.0f && (p->masked & 0xD))) { p->x = 0.0f; p->stick.x = 0.0f; }
+                if ((p->y < 0.0f && (p->masked & 0xC)) || (p->y > 0.0f && (p->masked & 0xE))) {
+                    p->y = 0.0f;
+                    p->stick.z = 0.0f;
+                }
+                if (p->x < 0.0f || (p->x > 0.0f && (p->masked & 0xD))) {
+                    p->x = 0.0f;
+                    p->stick.x = 0.0f;
+                }
             }
         }
         p->buttons = b;

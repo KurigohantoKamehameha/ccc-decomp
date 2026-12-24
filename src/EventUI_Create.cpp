@@ -2,6 +2,7 @@
 #include "game/event_ui.h"
 extern "C" struct EventUI *g_EventUI;
 extern "C" void EventUI_Ctor(struct EventUI *);
+
 extern "C" bool EventUI_Create(void)
 {
     if (!g_EventUI) {

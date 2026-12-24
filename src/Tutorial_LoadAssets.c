@@ -1,6 +1,10 @@
 #include "game/tutorial.h"
 
-typedef struct { char pad[12]; void *data; } Bank;
+typedef struct {
+    char pad[12];
+    void *data;
+} Bank;
+
 extern int Pak_PendingCount(void);
 extern const char *g_TutorialNames[1];
 extern const char s_interface_tutorial_tutorial_s_txb[1];
@@ -9,6 +13,7 @@ extern void TexBank_Load(char *, int, void *);
 extern Bank *TexBank_Get(int);
 extern void *PackFile_GetCount(void *);
 extern void LoadScreen_SetMode(void *);
+
 int Tutorial_LoadAssets(Tutorial *self)
 {
     char path[256];

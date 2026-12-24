@@ -10,6 +10,7 @@ extern void Mob_Draw(void *, int, float, float);
 extern int StringList_Get(void *, int);
 extern void Select_DrawTextAtPart(Select *, Mob *, int, int, int, int, unsigned int);
 extern void MenuIndicator_Draw(void *);
+
 void Select_UpdateItemColors(Select *m)
 {
     unsigned int col[5];

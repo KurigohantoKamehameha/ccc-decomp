@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 #include "game/vec.h"
 #include "game/panel_surface.h"
+
 struct Obj {
     char pad0[0x44];
     void *vptr;
@@ -46,6 +47,7 @@ struct Obj {
     int f2734;
     bool visible;
 };
+
 extern "C" {
 extern char DungeonHud_vtable[1];
 void __vec_new(void *, int, int, void (*)(void *));
@@ -55,7 +57,9 @@ void PopupDialog_CtorEx(void *, int, int);
 void *memset(void *, int, int);
 void Surface_SetResource(void *, int);
 }
-extern "C" Obj *DungeonHud_Ctor(Obj *o) {
+
+extern "C" Obj *DungeonHud_Ctor(Obj *o)
+{
     unsigned int i;
     Task_Ctor(o, 0);
     o->vptr = DungeonHud_vtable;

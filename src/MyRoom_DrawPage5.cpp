@@ -15,7 +15,9 @@ void MyRoom_HighlightPart(struct MyRoom *, int, bool);
 int MyRoom_HasAccessory(struct MyRoom *);
 void MyRoom_DrawPage5(struct MyRoom *);
 }
-void MyRoom_DrawPage5(struct MyRoom *s) {
+
+void MyRoom_DrawPage5(struct MyRoom *s)
+{
     int i;
     int *p124 = &s->param[0];
     for (i = 0; i < 3; i++) {

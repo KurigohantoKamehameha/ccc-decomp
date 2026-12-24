@@ -4,6 +4,7 @@
 extern char s_interface_cmn_i_load_txb[1];
 extern char s_interface_cmn_i_load_dat[1];
 extern char s_interface_cmn_i_load_mob[1];
+
 typedef struct {
     unsigned int flags;
     char pad04[0x18];

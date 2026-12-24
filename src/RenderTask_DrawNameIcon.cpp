@@ -19,21 +19,33 @@ void Surface_SetResource(Surface *, int);
 void Surface_Draw(Surface *);
 int RenderTask_DrawNameIcon(MobLayout *, RenderTask *);
 }
-static inline void SetPrio(Surface *s, int p) { s->layer = p; }
-int RenderTask_DrawNameIcon(MobLayout *res, RenderTask *s) {
+
+static inline void SetPrio(Surface *s, int p)
+{
+    s->layer = p;
+}
+
+int RenderTask_DrawNameIcon(MobLayout *res, RenderTask *s)
+{
     const char *name = (const char *)s->data;
     int r = 1;
-    if (!name || ((MobPart *)res->parts)[(int)s->param].frame == -1) return r;
+    if (!name || ((MobPart *)res->parts)[(int)s->param].frame == -1)
+        return r;
     {
         MobPart *p = &((MobPart *)LayoutRes_Get(0x20, 1)->parts)[s->param2];
-        if (!p->color.rgba[3]) return r;
+        if (!p->color.rgba[3])
+            return r;
         {
             void *q = SkillIcon_Get();
-            if (q) SkillIcon_RequestFromNamePlate(q);
+            if (q)
+                SkillIcon_RequestFromNamePlate(q);
             int id = NamePlate_FindIconId(name);
-            if (id != -1) D_08A2A388 = id;
+            if (id != -1)
+                D_08A2A388 = id;
             SurfacePos pos;
-            float x = p->mtx[12], y = p->mtx[13]; pos.x = x; pos.y = y;
+            float x = p->mtx[12], y = p->mtx[13];
+            pos.x = x;
+            pos.y = y;
             if (!D_08AEFE10) {
                 D_08AEFE10 = r;
                 Surface_CtorWithImage(&D_08AEFE20, &pos, D_08A2A388, p->color.word, p->priority + 1, true);
@@ -42,7 +54,10 @@ int RenderTask_DrawNameIcon(MobLayout *res, RenderTask *s) {
             D_08AEFE20.pos = pos;
             Surface_SetResource(&D_08AEFE20, D_08A2A388);
             D_08AEFE20.color = p->color.word;
-            if (g_NamePlateLayer < 0) SetPrio(&D_08AEFE20, 0); else SetPrio(&D_08AEFE20, g_NamePlateLayer);
+            if (g_NamePlateLayer < 0)
+                SetPrio(&D_08AEFE20, 0);
+            else
+                SetPrio(&D_08AEFE20, g_NamePlateLayer);
             Surface_Draw(&D_08AEFE20);
         }
     }

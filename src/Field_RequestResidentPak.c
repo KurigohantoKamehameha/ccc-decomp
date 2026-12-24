@@ -5,6 +5,7 @@ extern unsigned char g_ResidentRequested;
 int Area_IsDungeon(int id);
 int Area_UsesDungeonPaks(int id);
 int sprintf(char *buf, const char *fmt, ...);
+
 int Field_RequestResidentPak(int id)
 {
     char a[256], b[256];

@@ -1,5 +1,6 @@
 #include "game/layout.h"
 #include "game/mode_select.h"
+
 typedef struct {
     int field0;
     void *mob;
@@ -7,7 +8,8 @@ typedef struct {
     int *motion;
 } Display;
 
-extern const char s_interface_modeselect_modeselect_bin[1], s_interface_modeselect_modeselect_txb[1], s_interface_modeselect_modeselect_00_dat[1], s_interface_modeselect_0000_mob[1];
+extern const char s_interface_modeselect_modeselect_bin[1], s_interface_modeselect_modeselect_txb[1],
+    s_interface_modeselect_modeselect_00_dat[1], s_interface_modeselect_0000_mob[1];
 extern const char s_shar_32x32[1], s_mode_ttl02[1], s_shar_icon[1];
 extern void FileBuf_Load(void *, const char *);
 extern int TexBank_Load(const char *, int, int);

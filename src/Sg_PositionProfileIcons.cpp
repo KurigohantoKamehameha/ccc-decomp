@@ -2,8 +2,16 @@
 #include "game/layout.h"
 #include "game/sg.h"
 #include "game/vec_copy.h"
-typedef union { unsigned int word; unsigned char rgba[4]; } Color;
-struct State { int step; int kind; };
+
+typedef union {
+    unsigned int word;
+    unsigned char rgba[4];
+} Color;
+
+struct State {
+    int step;
+    int kind;
+};
 
 extern "C" char s_profile[1];
 extern "C" char s_sg01_a[1];
@@ -12,6 +20,7 @@ extern "C" char s_sg03_a[1];
 extern "C" char s_sg04_a[1];
 extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);
 extern "C" void Layout_SetPartAlpha(Layout *, int, Color);
+
 extern "C" void Sg_PositionProfileIcons(Sg *panel)
 {
     const char *part = 0;

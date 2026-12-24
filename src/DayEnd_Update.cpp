@@ -6,7 +6,10 @@ extern "C" {
 extern "C" {
 typedef struct M M;
 typedef struct DayEnd DayEnd;
-struct M { int x; };
+
+struct M {
+    int x;
+};
 
 extern void DayEnd_CallState(M *, DayEnd *);
 extern int DayEnd_IsState(M *, const char *);
@@ -18,8 +21,9 @@ extern void DayEnd_Update(DayEnd *s)
 {
     M *m = ((M *)&s->state);
     DayEnd_CallState(m, s);
-    if (DayEnd_IsState(m, D_089BBBC0) || DayEnd_IsState(m, D_089BBBC8) || DayEnd_IsState(m, D_089BBBD0)) Layout_Update(&s->layout);
-    if (s->finished == 1) DayEnd_Detach();
+    if (DayEnd_IsState(m, D_089BBBC0) || DayEnd_IsState(m, D_089BBBC8) || DayEnd_IsState(m, D_089BBBD0))
+        Layout_Update(&s->layout);
+    if (s->finished == 1)
+        DayEnd_Detach();
 }
-
 }

@@ -2,17 +2,60 @@
 #include "game/layout.h"
 #include "game/vec_copy.h"
 
-extern "C" { extern unsigned int g_SurfaceHidden; void Surface_SetResource(void *, int); }
-union Color { struct { unsigned char r, g, b, a; }; int v; };
-struct Surface { char p[0x20]; Color col; int layer, priority, image, f30, flags, enabled; char q[0x14];
+extern "C" {
+extern unsigned int g_SurfaceHidden;
+void Surface_SetResource(void *, int);
+}
+
+union Color {
+    struct {
+        unsigned char r, g, b, a;
+    };
+
+    int v;
+};
+
+struct Surface {
+    char p[0x20];
+    Color col;
+    int layer, priority, image, f30, flags, enabled;
+    char q[0x14];
+
     void SetRes(int r) { Surface_SetResource(this, r); }
+
     void Show() { flags &= ~g_SurfaceHidden; }
-    void Hide() { flags |= g_SurfaceHidden; } };
-struct Pair { Surface frame, icon; };
-struct Eq { char p[0x64]; char a[0x30], b[0x30], c[0x30]; };
-struct It { char p[0x58]; char a[0x30], b[0x30]; };
-struct Data { int a, b, c, d, e, f; bool g; };
-struct S { char p[0x50]; char l50[0x7E0]; Pair pr[2]; char x[0x130]; Data d; int tab, helpTab; };
+
+    void Hide() { flags |= g_SurfaceHidden; }
+};
+
+struct Pair {
+    Surface frame, icon;
+};
+
+struct Eq {
+    char p[0x64];
+    char a[0x30], b[0x30], c[0x30];
+};
+
+struct It {
+    char p[0x58];
+    char a[0x30], b[0x30];
+};
+
+struct Data {
+    int a, b, c, d, e, f;
+    bool g;
+};
+
+struct S {
+    char p[0x50];
+    char l50[0x7E0];
+    Pair pr[2];
+    char x[0x130];
+    Data d;
+    int tab, helpTab;
+};
+
 extern "C" {
 void Surface_SetResource(void *, int);
 char *ItemMenu_GetEquipAt(S *, int, int *);
@@ -21,7 +64,8 @@ void Equip_GetSkillIcons(char *, int, int *, int *);
 void Equip_GetEffectIcons(char *, int, int *, int *);
 extern const char *g_ItemMenuFont01Part, *g_ItemMenuFont02Part, *g_ItemMenuMpNoPart, *g_ItemMenuItemHelp00Part;
 extern const Vec2 g_LayoutTextScale;
-void Layout_DrawTextNamed(void *, const char *, const Vec2 *, const char *, const Pos2 *, int, unsigned int, unsigned int, unsigned int);
+void Layout_DrawTextNamed(
+    void *, const char *, const Vec2 *, const char *, const Pos2 *, int, unsigned int, unsigned int, unsigned int);
 const char *Command_FormatBoostMp(char *);
 void Equip_FormatEffectText(char *, const char **, int *, int *);
 void Equip_GetSkillTexts(char *, const char **, int *, int *);
@@ -41,7 +85,17 @@ int sprintf(char *, const char *, ...);
 void Layout_DrawText(void *, const Pos2 *, const Vec2 *, const char *, int, int, int);
 void Layout_SetPartNamed(void *, const char *, int);
 }
-inline int Res(int m) { int r = -1; if (m == 0) r = 0x1340011; else if (m == 1) r = 0x1340012; return r; }
+
+inline int Res(int m)
+{
+    int r = -1;
+    if (m == 0)
+        r = 0x1340011;
+    else if (m == 1)
+        r = 0x1340012;
+    return r;
+}
+
 extern "C" void ItemMenu_DrawDetail(S *s)
 {
     Data *d = &s->d;
@@ -70,7 +124,8 @@ extern "C" void ItemMenu_DrawDetail(S *s)
         char *h = ItemMenu_GetItemAt(s, idx, &e);
         if (h) {
             if (s->helpTab == 0)
-                Layout_DrawTextNamed(s->l50, g_ItemMenuFont01Part, &g_LayoutTextScale, ((Eq *)h)->a, &pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed(
+                    s->l50, g_ItemMenuFont01Part, &g_LayoutTextScale, ((Eq *)h)->a, &pos, 16, 3, -1, 0);
             else {
                 const char *t1 = h + 0x94;
                 h += 0xC4;
@@ -98,7 +153,8 @@ extern "C" void ItemMenu_DrawDetail(S *s)
                 Layout_DrawTextNamed(s->l50, g_ItemMenuFont02Part, &g_LayoutTextScale, u, &pos, 16, 3, -1, 0);
             } else {
                 const char *t2 = h + 0x58, *t3 = h + 0x88;
-                Layout_DrawTextNamed(s->l50, g_ItemMenuFont01Part, &g_LayoutTextScale, ((It *)h)->a, &pos, 16, 3, -1, 0);
+                Layout_DrawTextNamed(
+                    s->l50, g_ItemMenuFont01Part, &g_LayoutTextScale, ((It *)h)->a, &pos, 16, 3, -1, 0);
                 pos.y += 21.0f;
                 Layout_DrawTextNamed(s->l50, g_ItemMenuFont01Part, &g_LayoutTextScale, t3, &pos, 16, 3, -1, 0);
             }

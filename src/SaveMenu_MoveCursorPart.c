@@ -3,6 +3,7 @@
 #include "game/save_menu.h"
 extern char s_shar_32x32_00_5[1];
 extern void Layout_SetPartOffsetNamed(Layout *, char *, Vec4 *);
+
 void SaveMenu_MoveCursorPart(SaveMenu *menu)
 {
     Vec4 v;

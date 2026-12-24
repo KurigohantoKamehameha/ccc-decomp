@@ -4,6 +4,7 @@ extern "C" int Camera_SetEye(int, int);
 extern "C" int Camera_SetTarget(int, int);
 extern "C" int Camera_GetProjection(int);
 extern "C" int Camera_GetView(int);
+
 extern "C" int GameCamera_ApplyToCamera(GameCamera *camera)
 {
     Camera_SetEye(((int)&camera->camera), ((int)&camera->eye));

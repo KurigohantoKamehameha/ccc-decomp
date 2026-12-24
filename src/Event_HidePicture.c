@@ -1,10 +1,15 @@
 #include "game/event.h"
 
-typedef struct Slot { int id; char pad4[0x40]; unsigned int flags; } Slot;
+typedef struct Slot {
+    int id;
+    char pad4[0x40];
+    unsigned int flags;
+} Slot;
 
 extern unsigned int g_SurfaceHidden;
 int EventRes_GetCount(void *res, int a);
 Slot *EventRes_GetPicture(void *res, int i);
+
 void Event_HidePicture(Event *e, int id)
 {
     if (EventRes_GetCount(e->res, 2) > 0) {

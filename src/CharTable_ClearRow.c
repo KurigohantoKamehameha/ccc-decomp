@@ -1,7 +1,11 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/char_table.h"
-typedef struct Slot { void *p; int v; } Slot;
+
+typedef struct Slot {
+    void *p;
+    int v;
+} Slot;
 
 void CharTable_ClearRow(CharTable *t, unsigned int i)
 {

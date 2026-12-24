@@ -1,8 +1,9 @@
 #include "game/funcs.h"
 #include "game/bpt.h"
 extern "C" int g_RootTask;
-extern "C" int Task_SetPriority(Bpt*, int);
-extern "C" int Task_SetEnabled(Bpt*, int);
+extern "C" int Task_SetPriority(Bpt *, int);
+extern "C" int Task_SetEnabled(Bpt *, int);
+
 extern "C" int Bpt_Init(Bpt *bpt)
 {
     bpt->state = 0;

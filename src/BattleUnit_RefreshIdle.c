@@ -2,6 +2,7 @@
 
 int BattleUnit_IsHealthy(BattleUnit *);
 void BattleUnit_StartAction(BattleUnit *, int);
+
 void BattleUnit_RefreshIdle(BattleUnit *unit)
 {
     int r = 0;

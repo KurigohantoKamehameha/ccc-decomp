@@ -17,7 +17,8 @@ extern void Vfpu_QuatFromAxisAngle(void *, Vec4A *, float);
 
 void CharaRotationList_UpdatePart(RotationList *list, int index, Part *part, int flags, void *output)
 {
-    if (!list->active || !list->entries || list->count <= 0) return;
+    if (!list->active || !list->entries || list->count <= 0)
+        return;
     int i;
     for (i = 0; i < list->count; ++i) {
         if (part->id == list->entries[i].id) {

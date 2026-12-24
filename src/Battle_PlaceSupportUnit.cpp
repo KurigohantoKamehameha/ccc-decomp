@@ -10,11 +10,14 @@ void BattleUnit_Update(BattleUnit *);
 
 void Battle_PlaceSupportUnit(Battle *battle, int slot)
 {
-    if (slot < 2 || slot >= 4) return;
+    if (slot < 2 || slot >= 4)
+        return;
     BattleUnit *unit = Battle_UnitAt(battle->units, slot);
-    if (!unit) return;
+    if (!unit)
+        return;
     BattleUnit *baseUnit = unit->servant;
-    if (!baseUnit) return;
+    if (!baseUnit)
+        return;
 
     UnitPosition reference, position, offset, delta;
     UnitPosition *referencePos = &reference;

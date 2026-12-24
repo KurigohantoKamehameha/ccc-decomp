@@ -17,8 +17,10 @@ void Chara_LoadMotion(Actor *actor)
         int variant = Actor_GetVariant(actor);
         int id = actor->id;
         char *name = g_CharaNames[CharaId_GetBase(id)];
-        if (variant >= 0) sprintf(path, s_chr_s_0003_d_mob, name, variant);
-        else sprintf(path, s_chr_s_0003_mob, name);
+        if (variant >= 0)
+            sprintf(path, s_chr_s_0003_d_mob, name, variant);
+        else
+            sprintf(path, s_chr_s_0003_mob, name);
         CharacterData *entry = CharaData_Find(id);
         if (entry) {
             void *motion = 0;

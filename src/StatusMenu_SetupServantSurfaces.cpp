@@ -3,6 +3,7 @@ extern "C" {
 #include "game/vec.h"
 #include "game/status_menu.h"
 extern void Gauge_Setup(void *, Vec2A *, Vec2A *, int, int, int, float);
+
 static inline void ShowSurface(Surface *surface, int layer)
 {
     surface->enabled = 1;
@@ -12,6 +13,7 @@ static inline void ShowSurface(Surface *surface, int layer)
     int green = (color >> 8) & 255;
     surface->color = (red << 16) | (green << 8) | (color & 255);
 }
+
 void StatusMenu_SetupServantSurfaces(StatusServantPanel *panel)
 {
     for (int i = 0; i < 5; ++i) {

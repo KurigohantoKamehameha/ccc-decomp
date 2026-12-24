@@ -5,14 +5,21 @@
 #include "game/vec_copy.h"
 #include "game/my_room.h"
 #include "game/actor_funcs.h"
-struct Cur { int cursor, nextCursor, glassColumn, glassRow, legColumn, legRow; };
+
+struct Cur {
+    int cursor, nextCursor, glassColumn, glassRow, legColumn, legRow;
+};
 
 extern "C" {
-extern Vec2Zero g_LayoutTextScale; extern const char D_089BD0A8[1]; extern const char *D_08A295B8[12]; extern int D_08A295E8[12];
+extern Vec2Zero g_LayoutTextScale;
+extern const char D_089BD0A8[1];
+extern const char *D_08A295B8[12];
+extern int D_08A295E8[12];
 ColorValue Layout_GetPartColorNamed(Layout *, const char *);
 void Layout_DrawText(Layout *, Vec2Zero *, Vec2Zero *, void *, unsigned int, int, int);
 void MyRoom_HighlightPart(MyRoom *, int, bool);
 }
+
 extern "C" void MyRoom_DrawPage10(MyRoom *s)
 {
     Cur *c = ((Cur *)&s->param);
@@ -25,18 +32,35 @@ extern "C" void MyRoom_DrawPage10(MyRoom *s)
             pos.y += g_LayoutTextScale.y * 0.5f;
             col = Layout_GetPartColorNamed(&s->background, D_08A295B8[i]);
             int sel = 0;
-            if (s->glassPickerActive) sel = c->glassColumn * 6 + c->glassRow;
-            else if (s->legPickerActive) sel = c->legColumn * 6 + c->legRow;
+            if (s->glassPickerActive)
+                sel = c->glassColumn * 6 + c->glassRow;
+            else if (s->legPickerActive)
+                sel = c->legColumn * 6 + c->legRow;
             bool off = false;
             int r = (int)Actor_FindById(g_Save.playerId);
             if (r) {
                 switch (s->mode) {
-                case 6: if (i + 1 == Actor_GetGlassColorId((Actor *)r)) off = true; break;
-                case 10: case 8: if (i + 1 == Actor_GetLegColorId((Actor *)r)) off = true; break;
+                case 6:
+                    if (i + 1 == Actor_GetGlassColorId((Actor *)r))
+                        off = true;
+                    break;
+                case 10:
+                case 8:
+                    if (i + 1 == Actor_GetLegColorId((Actor *)r))
+                        off = true;
+                    break;
                 }
             }
-            if (off) { col.c.r = 0x96; col.c.g = 0x96; col.c.b = 0x96; }
-            else if (i == sel) { col.c.r = 0xD; col.c.g = 0x30; col.c.b = 0x48; MyRoom_HighlightPart(s, D_08A295E8[i], false); }
+            if (off) {
+                col.c.r = 0x96;
+                col.c.g = 0x96;
+                col.c.b = 0x96;
+            } else if (i == sel) {
+                col.c.r = 0xD;
+                col.c.g = 0x30;
+                col.c.b = 0x48;
+                MyRoom_HighlightPart(s, D_08A295E8[i], false);
+            }
             if (i == sel) {
                 void *txt2 = Chunk_Find((int *)&s->file, i + 1110);
                 if (txt2) {

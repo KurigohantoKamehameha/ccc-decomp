@@ -1,8 +1,14 @@
 #include "game/save.h"
-typedef struct { char p[0x54]; int kind; } Item;
+
+typedef struct {
+    char p[0x54];
+    int kind;
+} Item;
+
 extern int Item_Count(void);
 extern Item *Item_GetByIndex(int);
 extern int UseScope_Matches(int, int);
+
 void *Item_GetOwnedInCategory(int n, int category, int *count)
 {
     int end = Item_Count();

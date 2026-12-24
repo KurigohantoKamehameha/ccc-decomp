@@ -1,7 +1,14 @@
 #include "game/save.h"
-typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
-typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
-typedef long long s64; typedef unsigned long long u64;
+typedef int s32;
+typedef unsigned int u32;
+typedef short s16;
+typedef unsigned short u16;
+typedef signed char s8;
+typedef unsigned char u8;
+typedef float f32;
+typedef double f64;
+typedef long long s64;
+typedef unsigned long long u64;
 
 typedef s32 M2C_UNK;
 
@@ -16,7 +23,8 @@ M2C_UNK PopupDialog_SetNoPause(s32, M2C_UNK);
 M2C_UNK PopupDialog_SetMode(s32, M2C_UNK);
 s32 Text_GetNumberVar(M2C_UNK);
 
-void FieldDialog_OpenItem(void *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
+void FieldDialog_OpenItem(void *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3)
+{
     s32 temp_s1;
     s32 temp_s3;
 
@@ -27,7 +35,7 @@ void FieldDialog_OpenItem(void *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) 
     temp_s1 = Text_GetNumberVar(0);
     M2C_FIELD(arg0, s32 *, 0x168) = Item_GetIconImage(temp_s1, Text_GetNumberVar(1));
     M2C_FIELD(arg0, s32 *, 0x16C) = -1;
-    g_GameState.flags = (s32) (g_GameState.flags | 0x100000);
+    g_GameState.flags = (s32)(g_GameState.flags | 0x100000);
 }
 
 #ifdef __cplusplus

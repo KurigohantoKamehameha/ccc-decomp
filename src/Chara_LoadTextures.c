@@ -17,20 +17,26 @@ CharacterTexture *Chara_LoadTextures(int character, int variant, int kind, int s
 {
     char path[256];
     CharacterTexture *entry;
-    if (mode) entry = Heap3_NewTagged(sizeof(CharacterTexture), 1);
-    else entry = Mem_New(sizeof(CharacterTexture));
+    if (mode)
+        entry = Heap3_NewTagged(sizeof(CharacterTexture), 1);
+    else
+        entry = Mem_New(sizeof(CharacterTexture));
     entry->kind = kind;
     entry->character = character;
     entry->slot = slot;
 
     switch (kind) {
     case 2:
-        if (variant >= 0) sprintf(path, s_chr_s_0004_d0_txb, Chara_GetSlot(character), variant);
-        else sprintf(path, s_chr_s_0004_txb, Chara_GetSlot(character));
+        if (variant >= 0)
+            sprintf(path, s_chr_s_0004_d0_txb, Chara_GetSlot(character), variant);
+        else
+            sprintf(path, s_chr_s_0004_txb, Chara_GetSlot(character));
         break;
     case 3:
-        if (variant >= 0) sprintf(path, s_chr_s_0006_d0_txb, Chara_GetSlot(character), variant);
-        else sprintf(path, s_chr_s_0006_txb, Chara_GetSlot(character));
+        if (variant >= 0)
+            sprintf(path, s_chr_s_0006_d0_txb, Chara_GetSlot(character), variant);
+        else
+            sprintf(path, s_chr_s_0006_txb, Chara_GetSlot(character));
         break;
     }
     if (!TexPack_Load(path, entry->texture, mode)) {

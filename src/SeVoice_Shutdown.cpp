@@ -7,16 +7,21 @@ int func_0899ADCC(void);
 extern void *g_SeVoices;
 extern void *g_SeVoiceBuffers[2];
 }
+
 struct Holder {
     int i;
+
     Holder(int k) { i = k; }
 };
+
 extern "C" int SeVoice_Shutdown(void)
 {
     int a = SeVoice_EndThread();
-    if (a < 0) return a;
+    if (a < 0)
+        return a;
     int b = func_0899ADCC();
-    if (b < 0) return b;
+    if (b < 0)
+        return b;
     void **p = g_SeVoiceBuffers;
     if (g_SeVoices) {
         Mem_Free(g_SeVoices);

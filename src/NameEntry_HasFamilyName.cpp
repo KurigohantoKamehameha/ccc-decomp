@@ -3,6 +3,7 @@
 extern "C" int memcmp(const void *, const void *, unsigned);
 
 extern "C" char *g_NameEntryBlankName;
+
 extern "C" bool NameEntry_HasFamilyName(struct NameEntry *entry)
 {
     char *p = ((char *)&entry->params);

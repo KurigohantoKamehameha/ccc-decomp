@@ -3,9 +3,19 @@
 #include "game/part_collision.h"
 extern "C" {
 
+struct Ent {
+    int flags;
+    char p4[0xC];
+    char model[0x230];
+    char uvAnim[0x24];
+    char colorAnim[8];
+    char motion[8];
+    char materialAnim[0xC];
+    char paletteAnim[0x420];
+    int fadeActive;
+    char p6A4[0x1C];
+};
 
-
-struct Ent { int flags; char p4[0xC]; char model[0x230]; char uvAnim[0x24]; char colorAnim[8]; char motion[8]; char materialAnim[0xC]; char paletteAnim[0x420]; int fadeActive; char p6A4[0x1C]; };
 void PaletteList_Clear(PaletteList *);
 void BgField_ClearParts(void *);
 void Collision_Delete(void *);
@@ -27,7 +37,13 @@ void Model_Unload(void *);
 void Model_Reset(void *);
 void Model_ClearMotions(void *);
 void __vec_delete(void *, int, int, void *, int, int);
-struct Dir { int n; char e[1][0x30]; char pad[0x37D8]; };
+
+struct Dir {
+    int n;
+    char e[1][0x30];
+    char pad[0x37D8];
+};
+
 void FieldDirectory_Ctor(Dir *);
 void FieldDirectory_Dtor(Dir *, int);
 int FieldDirectory_Find(int, Dir *);
@@ -41,55 +57,153 @@ void Sound_FreeBank(void *, int);
 extern void *g_Sound;
 extern const char D_08A1FE54[1], D_08A1FE24[1], D_08A1FE34[1];
 }
-struct F { bool b; F() : b(false) {} };
-struct D2 : Dir { D2() { FieldDirectory_Ctor(this); } ~D2() { FieldDirectory_Dtor(this, 2); } };
-struct Vec { int *begin, *end, *cap;
+
+struct F {
+    bool b;
+
+    F() : b(false) {}
+};
+
+struct D2 : Dir {
+    D2() { FieldDirectory_Ctor(this); }
+
+    ~D2() { FieldDirectory_Dtor(this, 2); }
+};
+
+struct Vec {
+    int *begin, *end, *cap;
+
     unsigned size() const { return end - begin; }
-    static void D1(int *a, int *b, const F &) { }
-    static void D2(int *a, int *b, const F &, const F &) { }
+
+    static void D1(int *a, int *b, const F &) {}
+
+    static void D2(int *a, int *b, const F &, const F &) {}
+
     static void D0(int *a, int *b, const F &) { D1(a, b, F()); }
-    static void Clr2(Vec *a, Vec *b) { int *x = a->begin, *y = b->begin; D0(x, a->end, F()); a->end = x; D0(y, b->end, F()); b->end = y; }
-    static int *E(int *a, int *b) { D0(a, b, F()); return a; }
-    void clear() { D2(begin, end, F(), F()); end = begin; } };
-struct Obj { int id, flags; Ent *models; DungeonMap *map; PartCollision *partCollisions; void *collision, *shadowCollision, *shadowSeen; char collisionList[0x60]; void *design, *navigation; char p88[0x18]; void *lightBox; char pA4[0x6C]; PaletteList palettes[5]; Vec mainModels, frontModels, partList, animPartList, soundBanks; int paletteFrom, paletteTo, paletteTime, paletteDuration; char paletteFadeActive; char p185[0x1B]; int modelCount; };
-extern "C" void BgField_Unload(Obj *o) {
-    if (o->id == -1) return;
-    for (int i = 0; i < 5; i++) PaletteList_Clear(&o->palettes[i]);
-    o->paletteFrom = -1; o->paletteTo = -1; o->paletteTime = 0; o->paletteDuration = 0; o->paletteFadeActive = 0;
+
+    static void Clr2(Vec *a, Vec *b)
+    {
+        int *x = a->begin, *y = b->begin;
+        D0(x, a->end, F());
+        a->end = x;
+        D0(y, b->end, F());
+        b->end = y;
+    }
+
+    static int *E(int *a, int *b)
+    {
+        D0(a, b, F());
+        return a;
+    }
+
+    void clear()
+    {
+        D2(begin, end, F(), F());
+        end = begin;
+    }
+};
+
+struct Obj {
+    int id, flags;
+    Ent *models;
+    DungeonMap *map;
+    PartCollision *partCollisions;
+    void *collision, *shadowCollision, *shadowSeen;
+    char collisionList[0x60];
+    void *design, *navigation;
+    char p88[0x18];
+    void *lightBox;
+    char pA4[0x6C];
+    PaletteList palettes[5];
+    Vec mainModels, frontModels, partList, animPartList, soundBanks;
+    int paletteFrom, paletteTo, paletteTime, paletteDuration;
+    char paletteFadeActive;
+    char p185[0x1B];
+    int modelCount;
+};
+
+extern "C" void BgField_Unload(Obj *o)
+{
+    if (o->id == -1)
+        return;
+    for (int i = 0; i < 5; i++)
+        PaletteList_Clear(&o->palettes[i]);
+    o->paletteFrom = -1;
+    o->paletteTo = -1;
+    o->paletteTime = 0;
+    o->paletteDuration = 0;
+    o->paletteFadeActive = 0;
     BgField_ClearParts(o);
     if (o->partCollisions) {
         for (int i = 0; i < o->modelCount; i++) {
-            if (o->partCollisions[i].collision) Collision_Delete(o->partCollisions[i].collision);
-            if (o->partCollisions[i].data) CollisionData_Free(o->partCollisions[i].data);
+            if (o->partCollisions[i].collision)
+                Collision_Delete(o->partCollisions[i].collision);
+            if (o->partCollisions[i].data)
+                CollisionData_Free(o->partCollisions[i].data);
         }
         __vec_delete(o->partCollisions, -1, 0xC, 0, 1, 0);
         o->partCollisions = 0;
     }
-    if (o->shadowCollision) { CollisionData_Free(o->shadowCollision); o->shadowCollision = 0; }
-    if (o->shadowSeen) { CollisionData_DeleteSeenFlags(o->shadowSeen); o->shadowSeen = 0; }
+    if (o->shadowCollision) {
+        CollisionData_Free(o->shadowCollision);
+        o->shadowCollision = 0;
+    }
+    if (o->shadowSeen) {
+        CollisionData_DeleteSeenFlags(o->shadowSeen);
+        o->shadowSeen = 0;
+    }
     if (o->soundBanks.size()) {
-        for (int *p = o->soundBanks.begin, *e = o->soundBanks.end; p != e; ++p) Sound_FreeBank(g_Sound, *p);
+        for (int *p = o->soundBanks.begin, *e = o->soundBanks.end; p != e; ++p)
+            Sound_FreeBank(g_Sound, *p);
         o->soundBanks.clear();
     }
-    if (o->lightBox) { File_Free(o->lightBox); o->lightBox = 0; }
+    if (o->lightBox) {
+        File_Free(o->lightBox);
+        o->lightBox = 0;
+    }
     CollisionGroup_Clear(o->collisionList);
-    if (o->navigation) { NavGrid_Free(o->navigation); o->navigation = 0; }
+    if (o->navigation) {
+        NavGrid_Free(o->navigation);
+        o->navigation = 0;
+    }
     if (o->map) {
         int n = DesignData_GetModelCount(o->map->design);
-        if (n > 0 && o->map->models) for (int i = 0; i < n; i++) FieldModel_Delete(o->map->models[i]);
-        if (o->map->models) { Mem_FreeHeap3(o->map->models); o->map->models = 0; }
+        if (n > 0 && o->map->models)
+            for (int i = 0; i < n; i++)
+                FieldModel_Delete(o->map->models[i]);
+        if (o->map->models) {
+            Mem_FreeHeap3(o->map->models);
+            o->map->models = 0;
+        }
         File_Free(o->map);
         o->map = 0;
     }
-    if (o->design) { DesignData_Free(o->design); o->design = 0; }
-    if (o->collision) { CollisionData_Free(o->collision); o->collision = 0; }
-    { int *a = o->mainModels.begin, *b = o->frontModels.begin; o->mainModels.end = Vec::E(a, o->mainModels.end); o->frontModels.end = Vec::E(b, o->frontModels.end); }
+    if (o->design) {
+        DesignData_Free(o->design);
+        o->design = 0;
+    }
+    if (o->collision) {
+        CollisionData_Free(o->collision);
+        o->collision = 0;
+    }
+    {
+        int *a = o->mainModels.begin, *b = o->frontModels.begin;
+        o->mainModels.end = Vec::E(a, o->mainModels.end);
+        o->frontModels.end = Vec::E(b, o->frontModels.end);
+    }
     for (int i = 0; i < 5; i++) {
         Ent *p = &o->models[i];
         if (p) {
-            ColorAnim_Unload(p->colorAnim); Motion_Release(p->motion); MaterialAnim_Release(p->materialAnim); UvAnimData_Release(p->uvAnim); PaletteAnim_Clear(p->paletteAnim);
-            Model_Unload(p->model); Model_Reset(p->model); Model_ClearMotions(p->model);
-            p->fadeActive = 0; p->flags = 0;
+            ColorAnim_Unload(p->colorAnim);
+            Motion_Release(p->motion);
+            MaterialAnim_Release(p->materialAnim);
+            UvAnimData_Release(p->uvAnim);
+            PaletteAnim_Clear(p->paletteAnim);
+            Model_Unload(p->model);
+            Model_Reset(p->model);
+            Model_ClearMotions(p->model);
+            p->fadeActive = 0;
+            p->flags = 0;
         }
     }
     {
@@ -99,8 +213,15 @@ extern "C" void BgField_Unload(Obj *o) {
                 char *name = dir.e[i];
                 char *ext = Path_GetExt(name);
                 if (ext) {
-                    if (!strcmp(ext, D_08A1FE54) && strstr(name, D_08A1FE24)) { int id = BustTex_FindIdByPath(name); if (id >= 0) TexBank_Free(id); }
-                    else if (!strcmp(ext, D_08A1FE54) && strstr(name, D_08A1FE34)) { int id = DungeonIcon_FindIdByPath(name); if (id >= 0) TexBank_Free(id); }
+                    if (!strcmp(ext, D_08A1FE54) && strstr(name, D_08A1FE24)) {
+                        int id = BustTex_FindIdByPath(name);
+                        if (id >= 0)
+                            TexBank_Free(id);
+                    } else if (!strcmp(ext, D_08A1FE54) && strstr(name, D_08A1FE34)) {
+                        int id = DungeonIcon_FindIdByPath(name);
+                        if (id >= 0)
+                            TexBank_Free(id);
+                    }
                 }
             }
         }

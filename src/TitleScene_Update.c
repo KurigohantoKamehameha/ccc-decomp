@@ -12,6 +12,7 @@ extern void GameFlow_RequestNext(int);
 extern int ModeSelect_IsOpen(void);
 extern void TitleAdvice_Open(void);
 extern int TitleAdvice_IsOpen(void);
+
 void TitleScene_Update(TitleScene *b)
 {
     switch (b->step) {

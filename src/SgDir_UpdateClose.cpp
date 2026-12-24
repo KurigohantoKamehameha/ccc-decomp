@@ -7,6 +7,7 @@
 extern "C" MethodPtr SgDir_Unload_method;
 extern "C" void SgDir_SetPhase(void *, int);
 extern "C" void SgDir_SetState(void *, const MethodPtr *, bool);
+
 extern "C" void SgDir_UpdateClose(struct SgDir *dir)
 {
     switch (dir->state.phase) {
@@ -15,7 +16,8 @@ extern "C" void SgDir_UpdateClose(struct SgDir *dir)
         SgDir_SetPhase(((char *)&dir->state), 1);
         break;
     case 1:
-        if (Layout_IsMotionStop(&dir->layout)) SgDir_SetState(((char *)&dir->state), &SgDir_Unload_method, false);
+        if (Layout_IsMotionStop(&dir->layout))
+            SgDir_SetState(((char *)&dir->state), &SgDir_Unload_method, false);
         break;
     }
 }

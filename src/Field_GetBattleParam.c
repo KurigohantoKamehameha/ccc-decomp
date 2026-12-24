@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/battle_param.h"
+
 BattleParam Field_GetBattleParam(void)
 {
     BattleParam s;

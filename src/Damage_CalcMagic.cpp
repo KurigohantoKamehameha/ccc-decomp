@@ -29,7 +29,8 @@ static inline int AtLeast(const int &amount, const int &minimum)
 int Damage_CalcMagic(Actor *source, Actor *target, SkillDamage *hit, unsigned char drainMp)
 {
     float base = Chara_GetMagic(source);
-    if (base >= 128.0f) base = (base - 128.0f) * 0.25f + 128.0f;
+    if (base >= 128.0f)
+        base = (base - 128.0f) * 0.25f + 128.0f;
     float power = Chara_GetLevel(source) + base;
     float attack = power * Chara_GetLevel(source) / 8.0f + base;
     float scale = (320.0f - Chara_GetMagic(target)) / 256.0f;
@@ -38,8 +39,8 @@ int Damage_CalcMagic(Actor *source, Actor *target, SkillDamage *hit, unsigned ch
         attack = hit->multiplier * attack;
     else
         attack = (SkillData_Get10(hit->skill) / 100.0f) * attack;
-    float modifier = (hit->bonus + 16.0f) / 16.0f * (16.0f - hit->resistance) / 16.0f
-                   * (int)(256u - hit->defense) / 256.0f;
+    float modifier =
+        (hit->bonus + 16.0f) / 16.0f * (16.0f - hit->resistance) / 16.0f * (int)(256u - hit->defense) / 256.0f;
     float factor = 1.0f;
     unsigned char kind = 0;
     int roll = Random_Range(kind, 240, 271);
@@ -47,8 +48,10 @@ int Damage_CalcMagic(Actor *source, Actor *target, SkillDamage *hit, unsigned ch
     int hp = amount;
     int mp = 0;
     hp = AtLeast(hp, 0);
-    if (hit->reduction == 1) hp = (int)(hp / 16.0f);
-    else if (hit->reduction == 2) hp = (int)(hp * 0.5f);
+    if (hit->reduction == 1)
+        hp = (int)(hp / 16.0f);
+    else if (hit->reduction == 2)
+        hp = (int)(hp * 0.5f);
     if (drainMp) {
         mp = hp;
         hit->mp = mp;
@@ -56,14 +59,17 @@ int Damage_CalcMagic(Actor *source, Actor *target, SkillDamage *hit, unsigned ch
         hit->hp = hp;
     }
     int result = hp > 0;
-    if (hit->reduction) result = 0;
+    if (hit->reduction)
+        result = 0;
     if (hit->preview) {
         hp = 0;
         mp = 0;
     }
     if (drainMp) {
-        if (mp > 0) Chara_AddMp(target, -mp);
-    } else if (hp > 0) Chara_AddHp(target, -hp);
+        if (mp > 0)
+            Chara_AddMp(target, -mp);
+    } else if (hp > 0)
+        Chara_AddHp(target, -hp);
     return result;
 }
 }

@@ -11,7 +11,8 @@ extern "C" void AreaRoute_Update(AreaRoute *a)
 {
     switch (a->state) {
     case 0:
-        if (Pak_PendingCount()) return;
+        if (Pak_PendingCount())
+            return;
         AreaRoute_LoadAssets(a);
         a->state = 10;
     case 10:
@@ -36,7 +37,8 @@ extern "C" void AreaRoute_Update(AreaRoute *a)
         }
         Mob_Update(((Mob *)a->mob));
         Mob_UpdateParts(((Mob *)a->mob)->layout, 0, 0, 0);
-        if (a->step == 11) AreaRoute_UpdateStub(a);
+        if (a->step == 11)
+            AreaRoute_UpdateStub(a);
         break;
     }
 }

@@ -1,1 +1,3 @@
-extern "C" void LoadWaitState_Close(void){ }
+extern "C" void LoadWaitState_Close(void)
+{
+}

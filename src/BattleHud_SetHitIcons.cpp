@@ -18,7 +18,8 @@ void BattleHud_SetHitIcons(Layout *layout, unsigned int mask)
                 int image = icon;
                 Layout_SetPart(layout, part, image);
                 Layout_ShowPart(layout, (void *)(part), 1);
-                if (++shown >= 2) break;
+                if (++shown >= 2)
+                    break;
             }
         }
     }

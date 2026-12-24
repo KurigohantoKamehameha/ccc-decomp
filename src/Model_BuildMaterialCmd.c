@@ -4,9 +4,14 @@
 #define GE(op, v) ((op) << 24 | ((v) & 0xFFFFFF))
 #define GEI(op, v) ((op) << 24 | (v))
 
-typedef union GeFloat { float f; unsigned int u; } GeFloat;
+typedef union GeFloat {
+    float f;
+    unsigned int u;
+} GeFloat;
+
 unsigned int *TexRef_WriteImageCmds(TexRef *, unsigned int *, int);
 unsigned int *TexRef_WriteClutCmds(TexRef *, unsigned int *);
+
 unsigned int *Model_BuildMaterialCmd(Model *o, unsigned int *p, int idx)
 {
     ModelMaterial *m = &((ModelData *)o->data)->materials[idx];

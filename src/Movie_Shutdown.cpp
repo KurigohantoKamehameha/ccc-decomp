@@ -36,7 +36,9 @@ extern void sceMpegDelete(void *);
 extern void sceMpegRingbufferDestruct(void *);
 extern void sceMpegFinish(void);
 extern void Movie_UnloadModules(void);
-int Movie_Shutdown(void) {
+
+int Movie_Shutdown(void)
+{
     if (g_MovieHasAudio == 1) {
         sceKernelWaitThreadEnd(g_MovieAudioThread, 0);
     }

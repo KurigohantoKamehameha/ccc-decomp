@@ -1,9 +1,27 @@
 #include "game/layout.h"
 #include "game/main_menu.h"
-struct P { int a; float b; };
+
+struct P {
+    int a;
+    float b;
+};
 
 extern char MainMenu_UpdateMain_method[1];
-void MainMenu_SetParam(void *, struct P *); void MainMenuStatusPage_Enter(void *); void MainMenu_SetPhase(void *, int); void StatusMenu_Open(void); void MainMenu_PlayLeave(struct MainMenu *); int StatusMenu_IsReady(void); int MainMenu_IsLeaveDone(struct MainMenu *); void StatusMenu_Start(void); int StatusMenu_IsDone(void); void MainMenu_PlayReturn(struct MainMenu *); int MainMenu_IsReturnDone(struct MainMenu *); void MainMenu_SetState(void *, char *, int); void MainMenuStatusPage_Leave(void *); void Layout_Update(Layout *);
+void MainMenu_SetParam(void *, struct P *);
+void MainMenuStatusPage_Enter(void *);
+void MainMenu_SetPhase(void *, int);
+void StatusMenu_Open(void);
+void MainMenu_PlayLeave(struct MainMenu *);
+int StatusMenu_IsReady(void);
+int MainMenu_IsLeaveDone(struct MainMenu *);
+void StatusMenu_Start(void);
+int StatusMenu_IsDone(void);
+void MainMenu_PlayReturn(struct MainMenu *);
+int MainMenu_IsReturnDone(struct MainMenu *);
+void MainMenu_SetState(void *, char *, int);
+void MainMenuStatusPage_Leave(void *);
+void Layout_Update(Layout *);
+
 void MainMenu_UpdateStatus(struct MainMenu *menu)
 {
     struct P p;
@@ -27,14 +45,16 @@ void MainMenu_UpdateStatus(struct MainMenu *menu)
         }
         break;
     case 3:
-        if (StatusMenu_IsDone()) MainMenu_SetPhase(((char *)&menu->state), 4);
+        if (StatusMenu_IsDone())
+            MainMenu_SetPhase(((char *)&menu->state), 4);
         break;
     case 4:
         MainMenu_PlayReturn(menu);
         MainMenu_SetPhase(((char *)&menu->state), 5);
         break;
     case 5:
-        if (MainMenu_IsReturnDone(menu)) MainMenu_SetPhase(((char *)&menu->state), 6);
+        if (MainMenu_IsReturnDone(menu))
+            MainMenu_SetPhase(((char *)&menu->state), 6);
         break;
     case 6:
         MainMenu_SetState(((char *)&menu->state), MainMenu_UpdateMain_method, 0);

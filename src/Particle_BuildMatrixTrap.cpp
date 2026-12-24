@@ -1,1 +1,5 @@
-extern "C" void Particle_BuildMatrixTrap(void){ for(;;); }
+extern "C" void Particle_BuildMatrixTrap(void)
+{
+    for (;;)
+        ;
+}

@@ -16,12 +16,16 @@ int InfoMatrixEx_GetResourceId(InfoMatrix *menu, int index)
             image = 0x13D001E;
             break;
         case 2:
-            if (first) image = 0x13D001A;
-            else if (second) image = 0x13D001D;
+            if (first)
+                image = 0x13D001A;
+            else if (second)
+                image = 0x13D001D;
             break;
         case 3:
-            if (first) image = 0x13D001F;
-            else if (second) image = 0x13D001D;
+            if (first)
+                image = 0x13D001F;
+            else if (second)
+                image = 0x13D001D;
             break;
         case 4:
             image = 0x13D001E;

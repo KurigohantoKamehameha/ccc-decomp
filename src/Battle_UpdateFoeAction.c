@@ -1,6 +1,8 @@
 #include "game/battle.h"
 
-int BattleUnit_IsActionDone(BattleUnit *); void Battle_Finish(Battle *);
+int BattleUnit_IsActionDone(BattleUnit *);
+void Battle_Finish(Battle *);
+
 int Battle_UpdateFoeAction(Battle *battle)
 {
     BattleUnit **units = battle->units;

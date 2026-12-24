@@ -63,7 +63,13 @@ int BattleHud_LoadVs();
 int ScreenBreak_IsDone();
 void Battle_SetCameraPoint(Battle *b, int x, int y, float f, float g, float h);
 void Battle_SetCameraAngles(Battle *b, float f, float g, float h, float i);
-#define SKIP_STR(p) do { int *p_ = (p); int n_ = strlen((const char *)p_) + 1; (p) = p_ + ((n_ + 3) & ~3) / 4; } while (0)
+#define SKIP_STR(p)                                                                                                    \
+    do {                                                                                                               \
+        int *p_ = (p);                                                                                                 \
+        int n_ = strlen((const char *)p_) + 1;                                                                         \
+        (p) = p_ + ((n_ + 3) & ~3) / 4;                                                                                \
+    } while (0)
+
 int *ScriptOp_Battle(Script *s)
 {
     int *a;
@@ -71,7 +77,8 @@ int *ScriptOp_Battle(Script *s)
     unsigned char flags[4];
     int r;
     Battle *b = Battle_Get();
-    if (!b) return s->pc;
+    if (!b)
+        return s->pc;
     switch ((s->pc[0] >> 8) & 0xFF) {
     case 0:
         r = Battle_Load(b);
@@ -198,7 +205,8 @@ int *ScriptOp_Battle(Script *s)
         s->pc += 1;
         break;
     case 29:
-        if (Battle_ShowTickResults(b) == 0) return 0;
+        if (Battle_ShowTickResults(b) == 0)
+            return 0;
         s->pc += 1;
         break;
     case 30:
@@ -206,7 +214,8 @@ int *ScriptOp_Battle(Script *s)
         s->pc += 1;
         break;
     case 31:
-        if (BattleHud_LoadVs(b->hud) == 0) return 0;
+        if (BattleHud_LoadVs(b->hud) == 0)
+            return 0;
         s->pc += 1;
         break;
     case 32:
@@ -214,22 +223,24 @@ int *ScriptOp_Battle(Script *s)
         BattleHud_PlayVs(b->hud, *a);
         break;
     case 33:
-        if (BattleHud_IsVsDone(b->hud) == 0) return 0;
+        if (BattleHud_IsVsDone(b->hud) == 0)
+            return 0;
         s->pc += 1;
         break;
     case 34:
         BattleHud_ReleaseVs(b->hud);
         s->pc += 1;
         break;
-    case 35:
-        {
-            int one = 1;
-            if (Sound_GetAt3State(one) == 1) return 0;
-        }
+    case 35: {
+        int one = 1;
+        if (Sound_GetAt3State(one) == 1)
+            return 0;
+    }
         s->pc += 1;
         break;
     case 36:
-        if (Sound_GetAt3State(1) != 0) return 0;
+        if (Sound_GetAt3State(1) != 0)
+            return 0;
         s->pc += 1;
         break;
     case 37:
@@ -237,7 +248,8 @@ int *ScriptOp_Battle(Script *s)
         Battle_PlayVoice(b, *a, *c);
         break;
     case 38:
-        if (Battle_IsVoicePlaying(b) != 0) return 0;
+        if (Battle_IsVoicePlaying(b) != 0)
+            return 0;
         s->pc += 1;
         break;
     case 39:
@@ -300,7 +312,8 @@ int *ScriptOp_Battle(Script *s)
         Battle_PlayStartVoice(b, *a);
         break;
     case 51:
-        if (Battle_IsStartVoicePlaying(b) != 0) return 0;
+        if (Battle_IsStartVoicePlaying(b) != 0)
+            return 0;
         s->pc += 1;
         break;
     case 52:
@@ -312,7 +325,8 @@ int *ScriptOp_Battle(Script *s)
         s->pc += 1;
         break;
     case 61:
-        if (Battle_IsEffectLoadDone(b) != 1) return 0;
+        if (Battle_IsEffectLoadDone(b) != 1)
+            return 0;
         s->pc += 1;
         break;
     case 90:
@@ -357,35 +371,34 @@ int *ScriptOp_Battle(Script *s)
         Battle_PlaceNextCamera(b);
         s->pc += 1;
         break;
-    case 106:
-        {
-            int i;
-            int *p = s->pc;
-            for (i = 0; i < 4; i++) {
-                p++;
-                flags[i] = *p != 0;
-            }
-            Battle_ShowUnits(b, flags);
-            s->pc += 5;
+    case 106: {
+        int i;
+        int *p = s->pc;
+        for (i = 0; i < 4; i++) {
+            p++;
+            flags[i] = *p != 0;
         }
-        break;
-    case 112:
-        {
-            int i = s->pc[1];
-            int arg = s->pc[2];
-            void *u;
-            if (i < 0 || i > 3) u = 0;
-            else {
-                void **t = b->units;
-                t += i;
-                u = *t;
-            }
-            if (u) BattleUnit_StartAction(u, arg);
-            s->pc += 3;
+        Battle_ShowUnits(b, flags);
+        s->pc += 5;
+    } break;
+    case 112: {
+        int i = s->pc[1];
+        int arg = s->pc[2];
+        void *u;
+        if (i < 0 || i > 3)
+            u = 0;
+        else {
+            void **t = b->units;
+            t += i;
+            u = *t;
         }
-        break;
+        if (u)
+            BattleUnit_StartAction(u, arg);
+        s->pc += 3;
+    } break;
     case 113:
-        if (ScreenBreak_IsDone() == 0) return 0;
+        if (ScreenBreak_IsDone() == 0)
+            return 0;
         s->pc += 1;
         break;
     case 114:
@@ -397,10 +410,9 @@ int *ScriptOp_Battle(Script *s)
         s->res2 = r;
         s->pc += 1;
         break;
-    case 116:
-        {
-            s->res2 = (s->pc[1] == b->vsType) ? (s->res = 1) : (s->res = 0);
-        }
+    case 116: {
+        s->res2 = (s->pc[1] == b->vsType) ? (s->res = 1) : (s->res = 0);
+    }
         s->pc += 2;
         break;
     case 117:
@@ -424,14 +436,16 @@ int *ScriptOp_Battle(Script *s)
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &c);
         {
             int **t = (int **)BattleEffect_GetField(BattleEffect_GetFieldSlot());
-            if (t) *(int *)((char *)*t + *a * 0x6C0) = *c;
+            if (t)
+                *(int *)((char *)*t + *a * 0x6C0) = *c;
         }
         break;
     case 151:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &c);
         {
             int **t = (int **)BattleEffect_GetField(BattleEffect_GetFieldSlot());
-            if (t) *(int *)((char *)*t + *a * 0x6C0) |= *c;
+            if (t)
+                *(int *)((char *)*t + *a * 0x6C0) |= *c;
         }
         break;
     case 152:

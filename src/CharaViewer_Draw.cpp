@@ -19,7 +19,9 @@ extern void sceGuSetMatrix(int, Mat44A *);
 extern void Vfpu_Mat4LookAt(Mat44A *, Vec3WA *, Vec3WA *, Vec3WA *);
 extern void sceVfpuMatrix4RotY(Mat44A *, Mat44A *, float);
 extern void Vfpu_Mat4Translate(Mat44A *, Mat44A *, Vec3WA *);
-void CharaViewer_Draw(CharaViewer *s) {
+
+void CharaViewer_Draw(CharaViewer *s)
+{
     if (!s->active) {
         return;
     }
@@ -67,5 +69,4 @@ void CharaViewer_Draw(CharaViewer *s) {
     ((ViewerActor *)a)->matrix = world;
     ((ViewerActor *)a)->v1();
 }
-
 }

@@ -1,7 +1,8 @@
 #include "game/sg.h"
 
-extern "C" int Sg_UpdateProfile(Sg*, int);
-extern "C" int Sg_UpdateSelect(Sg*, int);
+extern "C" int Sg_UpdateProfile(Sg *, int);
+extern "C" int Sg_UpdateSelect(Sg *, int);
+
 extern "C" void Sg_UpdateMain(Sg *sg)
 {
     if (!(sg->mode > 0)) {

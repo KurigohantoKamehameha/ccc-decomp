@@ -1,6 +1,7 @@
 #include "game/recovery.h"
 #include "game/funcs.h"
 #include "game/item_param.h"
+
 typedef struct {
     unsigned char preview;
     char pad01[3];
@@ -38,9 +39,11 @@ int Action_Apply(Actor *source, Actor *target, Action *action, int *mode)
     switch (action->data.kind) {
     case 0: {
         ItemParam *item;
-        if (action->data.category == -1 || action->data.item == -1) break;
+        if (action->data.category == -1 || action->data.item == -1)
+            break;
         item = Item_Find(action->data.category, action->data.item);
-        if (!item || item->effectOp == -1) break;
+        if (!item || item->effectOp == -1)
+            break;
         *mode = item->effectOp;
         value = item->value;
         action->data.effects[0] = item->effect1;
@@ -53,7 +56,8 @@ int Action_Apply(Actor *source, Actor *target, Action *action, int *mode)
         break;
     }
     case 1:
-        if (action->data.skill == -1) break;
+        if (action->data.skill == -1)
+            break;
         *mode = SkillData_Get0E(action->data.skill);
         value = SkillData_Get10(action->data.skill);
         action->data.effects[0] = SkillData_Get12(action->data.skill);
@@ -68,12 +72,21 @@ int Action_Apply(Actor *source, Actor *target, Action *action, int *mode)
     int result = 0;
     if (ready && *mode != -1 && value != -1) {
         switch (*mode) {
-        case 13: case 14: case 34: {
+        case 13:
+        case 14:
+        case 34: {
             unsigned char drain = *mode == 34;
             result = Damage_CalcItem((void *)*mode, value, source, target, &action->damage, drain);
             break;
         }
-        case 0: case 1: case 2: case 3: case 4: case 5: case 7: case 8:
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 7:
+        case 8:
             action->data.recovery = 1;
             if (!action->data.kind) {
                 Recovery_ApplyExact(target, &action->recovery, *mode, value);

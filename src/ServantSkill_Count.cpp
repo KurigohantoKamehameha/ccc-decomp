@@ -7,9 +7,11 @@ extern "C" int ServantSkill_Count(unsigned char variant, unsigned char includeSp
     if (UsesSkillSet(character)) {
         int set = CharaParam_FindIndex(character);
         for (int i = 0; i < 10; ++i)
-            if (ServantSkill_Get(g_Save.servantId, set, 0, i, variant) != -1) ++count;
+            if (ServantSkill_Get(g_Save.servantId, set, 0, i, variant) != -1)
+                ++count;
         for (int i = 0; i < 6; ++i)
-            if (ServantSkill_Get(g_Save.servantId, set, 1, i, variant) != -1) ++count;
+            if (ServantSkill_Get(g_Save.servantId, set, 1, i, variant) != -1)
+                ++count;
         if (includeSpecial && ServantSkill_Get(g_Save.servantId, set, 5, 0, variant) != -1)
             ++count;
     }

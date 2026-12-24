@@ -13,7 +13,7 @@ Entry *Sg_GetAvailableEntry(Sg *menu, int row, int column)
     int flag;
     if (row < 0 || row >= 11 || column < 0 || column >= 2)
         goto failed;
-    entry = (Entry *)((char *)((Entry (*)[2])&menu->lines) + (row << 7));
+    entry = (Entry *)((char *)((Entry(*)[2]) & menu->lines) + (row << 7));
     entry = (Entry *)((char *)entry + (column << 6));
     flag = entry->flag;
     if (flag < 0 || Flag_Get(flag))

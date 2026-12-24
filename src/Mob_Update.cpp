@@ -6,11 +6,10 @@
 
 extern "C" {
 
-
-
 int Mob_SampleTrack(Mob *, MobKey *, MobAnim *, int, int, int);
 void Vfpu_Mat4Mul(Mat44A *, const Mat44A *, const Mat44A *);
 void *memcpy(void *, const void *, unsigned int);
+
 static inline void Apply(Mob *o, MobPart *p, MobAnim *h, int i, int t, MobKey *k)
 {
     if (Mob_SampleTrack(o, &k[i], h, i, t, 0)) {
@@ -19,12 +18,14 @@ static inline void Apply(Mob *o, MobPart *p, MobAnim *h, int i, int t, MobKey *k
         p->color.word = ((MobKey *)o->keys)[i].color.word;
     }
 }
+
 void Mob_Update(Mob *o)
 {
     Script *m = o->layout;
     Mat44A a;
     int i;
-    if (!((MobAnimEntry *)o->anim)) return;
+    if (!((MobAnimEntry *)o->anim))
+        return;
     if (((int)o->flags) & 0x20) {
         o->time -= o->step;
         o->flags &= ~0x40;
@@ -65,8 +66,10 @@ void Mob_Update(Mob *o)
     for (i = 0; i < m->taskCount; i++) {
         MobPart *p = &((MobPart *)m->tasks)[i];
         if (p->flags & 1) {
-            if (((MobAnimEntry *)o->anim)->anim->flags & 2) Apply(o, p, ((MobAnimEntry *)o->anim)->anim, i, o->time, ((MobKey *)o->keys));
-            else Apply(o, p, ((MobAnimEntry *)o->anim)->anim, i, o->time, ((MobKey *)o->keys));
+            if (((MobAnimEntry *)o->anim)->anim->flags & 2)
+                Apply(o, p, ((MobAnimEntry *)o->anim)->anim, i, o->time, ((MobKey *)o->keys));
+            else
+                Apply(o, p, ((MobAnimEntry *)o->anim)->anim, i, o->time, ((MobKey *)o->keys));
         }
     }
 }

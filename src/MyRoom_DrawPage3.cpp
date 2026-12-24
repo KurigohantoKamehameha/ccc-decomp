@@ -4,7 +4,6 @@
 #include "game/my_room.h"
 #include "game/layout.h"
 
-
 extern "C" {
 extern Vec2Zero g_LayoutTextScale;
 extern const char D_089BD0A8[1];
@@ -14,7 +13,9 @@ void MyRoom_HighlightPart(struct MyRoom *, int, bool);
 int MyRoom_IsServantCostume(struct MyRoom *, int);
 void MyRoom_DrawPage3(struct MyRoom *);
 }
-void MyRoom_DrawPage3(struct MyRoom *s) {
+
+void MyRoom_DrawPage3(struct MyRoom *s)
+{
     int i;
     int *p124 = &s->param[0];
     struct MyRoomItem *it = s->servantCostumes;
@@ -42,7 +43,8 @@ void MyRoom_DrawPage3(struct MyRoom *s) {
                 if (txt2) {
                     Vec2Zero pos2;
                     ColorValue col2;
-                    Layout_GetPartPos(((char *)&s->background), Layout_FindPart(((char *)&s->background), (int)(D_089BD0A8)), &pos2);
+                    Layout_GetPartPos(
+                        ((char *)&s->background), Layout_FindPart(((char *)&s->background), (int)(D_089BD0A8)), &pos2);
                     pos2.y += g_LayoutTextScale.y * 0.5f;
                     col2 = Layout_GetPartColorNamed(((char *)&s->background), D_089BD0A8);
                     Layout_DrawText(((char *)&s->background), &pos2, &g_LayoutTextScale, txt2, col2.word, 0x10, 3);

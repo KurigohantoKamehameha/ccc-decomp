@@ -10,7 +10,8 @@ float Emitter_GetMaxLife(Emitter *o)
         void *l = ((char *)&o->particles);
         Particle *e;
         for (e = ParticleList_First(l); e; e = ParticleList_Next(l)) {
-            if (!(e->life <= m)) m = e->life;
+            if (!(e->life <= m))
+                m = e->life;
         }
     }
     return m;

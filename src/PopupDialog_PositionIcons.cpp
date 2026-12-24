@@ -2,14 +2,21 @@
 #include "game/layout.h"
 #include "game/popup_dialog.h"
 #include "game/vec_copy.h"
-typedef union { unsigned int word; unsigned char rgba[4]; } Color;
+
+typedef union {
+    unsigned int word;
+    unsigned char rgba[4];
+} Color;
+
 extern "C" Pos2 *Vfpu_Vec2Add(Pos2 *, const Pos2 *, const Pos2 *);
+
 inline Pos2 operator+(const Pos2 &a, const Pos2 &b)
 {
     Pos2 r;
     Vfpu_Vec2Add(&r, &a, &b);
     return r;
 }
+
 inline Pos2 &operator+=(Pos2 &pos, const Pos2 &offset)
 {
     pos = pos + offset;
@@ -34,7 +41,8 @@ extern "C" void PopupDialog_PositionIcons(PopupDialog *panel)
         Pos2 pos(0.0f, 0.0f);
         Layout_GetPartPos(&panel->layout, Layout_FindPart(&panel->layout, (int)(g_PopupDialogSharCsr00Part)), &pos);
         Pos2 shift(0.0f, 0.0f);
-        if (panel->choice == 1) shift.y = 20.0f;
+        if (panel->choice == 1)
+            shift.y = 20.0f;
         Layout_SetPartOffsetNamed(&panel->layout, s_shar_32x32_02_2, &shift);
         GetPartColor(&panel->layout, g_PopupDialogSharCsr00Part);
         Layout_SetPriority(&panel->indicator, 14);

@@ -8,6 +8,7 @@ typedef struct {
     int blend;
     unsigned int colors[12];
 } Obj;
+
 extern Obj g_ScreenFilter;
 extern int sceGuGetAllStatus(void);
 extern void sceGuEnable(int);
@@ -22,7 +23,9 @@ extern void sceGuSetStatus(int, int);
 extern void *sceGuGetMemory(int);
 extern void sceGuDrawArray(int, int, int, void *, void *);
 extern void sceGuSetAllStatus(int);
-void ScreenFilter_Draw(Obj *a0) {
+
+void ScreenFilter_Draw(Obj *a0)
+{
     Vec4A pts[6];
     pts[0].x = 0.0f;
     pts[0].y = 0.0f;
@@ -99,5 +102,4 @@ void ScreenFilter_Draw(Obj *a0) {
     sceGuEnable(9);
     sceGuSetAllStatus(s1);
 }
-
 }

@@ -3,8 +3,9 @@
 extern void SgEntry_Ctor(AssetSelection *);
 extern const int *SgEntry_GetLevelFlags(int);
 extern int Flag_Get(int);
-extern unsigned char SgEntry_IsUnlocked(int),SgEntry_IsCleared(int);
-void SgEntry_Get(AssetSelection *out,int id)
+extern unsigned char SgEntry_IsUnlocked(int), SgEntry_IsCleared(int);
+
+void SgEntry_Get(AssetSelection *out, int id)
 {
     int i = 0;
     AssetSelection data;
@@ -14,7 +15,7 @@ void SgEntry_Get(AssetSelection *out,int id)
     int aqcount = 0;
     int aOffset = value + id;
     if (flags) {
-        for (i = 0; i<3; ++flags) {
+        for (i = 0; i < 3; ++flags) {
             if (Flag_Get(*flags))
                 ++aqcount;
             ++i;

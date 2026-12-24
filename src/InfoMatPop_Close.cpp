@@ -1,6 +1,7 @@
 #include "game/info_mat_pop.h"
 
-extern "C" InfoMatPop* g_InfoMatPop;
+extern "C" InfoMatPop *g_InfoMatPop;
+
 extern "C" void InfoMatPop_Close(void)
 {
     if (g_InfoMatPop) {

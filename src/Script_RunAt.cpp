@@ -8,7 +8,8 @@ extern "C" int *Script_RunAt(Script *s, int *pc)
     s->pc = pc;
     if (s->pc) {
         do {
-            if (!g_ScriptOpGroups[*s->pc & 0xFF](s)) break;
+            if (!g_ScriptOpGroups[*s->pc & 0xFF](s))
+                break;
         } while (s->pc);
     }
     int *end = s->pc;

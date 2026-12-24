@@ -1,6 +1,7 @@
 #include "game/unit_events.h"
 
 extern "C" void BattleUnit_SetNear(BattleUnit *, int, float);
+
 extern "C" int BattleUnit_RunNearEvents(BattleUnit *unit)
 {
     if (unit->events11FC.size()) {
@@ -11,7 +12,8 @@ extern "C" int BattleUnit_RunNearEvents(BattleUnit *unit)
                 UnitEvent11FC e = *it;
                 BattleUnit_SetNear(unit, e.cond, e.f);
                 it = unit->events11FC.erase(it);
-            } else ++it;
+            } else
+                ++it;
         }
     }
     return 0;

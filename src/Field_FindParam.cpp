@@ -1,10 +1,20 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-typedef struct Entry { int id; int data[30]; } Entry;
-typedef struct Table { int count; int pad[3]; } Table;
+typedef struct Entry {
+    int id;
+    int data[30];
+} Entry;
+
+typedef struct Table {
+    int count;
+    int pad[3];
+} Table;
+
 extern Table *g_FieldParamTable;
-int Field_FindParam(int id, Entry *out) {
+
+int Field_FindParam(int id, Entry *out)
+{
     Table *d020;
     int y40;
     Entry *e;

@@ -2,18 +2,88 @@
 #include "game/vec_copy.h"
 
 extern "C" {
-union Color { int word; unsigned char rgba[4]; };
-struct Surf { Pos2W pos; char p[0x10]; int color; char q[0x10]; int flags; char r[0x18]; };
-struct Lay { char p[0x24]; int count; char q[0x18]; Pos2W pos; char r[0x10]; };
-struct Flag { unsigned char a, b; };
-struct S { char p[0x50]; Lay l50, lB0; Surf s110[10], s430[10]; char q[0xA0]; Lay ind; char r[0xC]; char seq[0x14]; Flag params; char t[0xA]; int bgmVolume, voiceVolume, f884, f888, f88C, cursor; };
-extern const char *g_OptionBgParts[8], *g_OptionMenuShar32x3201Part, *g_OptionMenuOptCsr01Part, *g_OptionMenuOptCsr02Part; extern const char s_shar_csr_00_3[1], s_opt_csr_l[1]; extern int g_LayoutHidden, g_SurfaceHidden;
-void OptionMenu_CallState(void *, S *); void Layout_Update(void *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, Pos2W *); Pos2W Vfpu_Vec2Add(const Pos2W *, const Pos2W *); void Layout_SetPartPos(void *, int, Pos2W *); Color Layout_GetPartColor(void *, int); void MenuIndicator_Update(Lay *); void Layout_SetPartAlpha(void *, int, Color); void Layout_SetAllPartOffsets(void *, Pos2W *); void Layout_SetFlags(void *, int); void Layout_ClearFlags(void *, int); Color Layout_GetPartColorNamed(void *, const char *); void Layout_SetPartColor(void *, int, Color); void OptionMenu_Close(void);
+union Color {
+    int word;
+    unsigned char rgba[4];
+};
+
+struct Surf {
+    Pos2W pos;
+    char p[0x10];
+    int color;
+    char q[0x10];
+    int flags;
+    char r[0x18];
+};
+
+struct Lay {
+    char p[0x24];
+    int count;
+    char q[0x18];
+    Pos2W pos;
+    char r[0x10];
+};
+
+struct Flag {
+    unsigned char a, b;
+};
+
+struct S {
+    char p[0x50];
+    Lay l50, lB0;
+    Surf s110[10], s430[10];
+    char q[0xA0];
+    Lay ind;
+    char r[0xC];
+    char seq[0x14];
+    Flag params;
+    char t[0xA];
+    int bgmVolume, voiceVolume, f884, f888, f88C, cursor;
+};
+
+extern const char *g_OptionBgParts[8], *g_OptionMenuShar32x3201Part, *g_OptionMenuOptCsr01Part,
+    *g_OptionMenuOptCsr02Part;
+extern const char s_shar_csr_00_3[1], s_opt_csr_l[1];
+extern int g_LayoutHidden, g_SurfaceHidden;
+void OptionMenu_CallState(void *, S *);
+void Layout_Update(void *);
+int Layout_FindPart(void *, const char *);
+void Layout_GetPartPos(void *, int, Pos2W *);
+Pos2W Vfpu_Vec2Add(const Pos2W *, const Pos2W *);
+void Layout_SetPartPos(void *, int, Pos2W *);
+Color Layout_GetPartColor(void *, int);
+void MenuIndicator_Update(Lay *);
+void Layout_SetPartAlpha(void *, int, Color);
+void Layout_SetAllPartOffsets(void *, Pos2W *);
+void Layout_SetFlags(void *, int);
+void Layout_ClearFlags(void *, int);
+Color Layout_GetPartColorNamed(void *, const char *);
+void Layout_SetPartColor(void *, int, Color);
+void OptionMenu_Close(void);
 }
-inline void Tint(Lay *d, Color c) { for (int i = 0; i < d->count; i++) Layout_SetPartAlpha(d, i, c); }
-inline int Min(int a, int b) { return a < b ? a : b; }
-inline Pos2W Add(const Pos2W &a, const Pos2W &b) { Pos2W r = Vfpu_Vec2Add(&a, &b); return r; }
-inline int Fade(int c, int k) { return ((k >> 24) & 0xFF) << 24 | ((c >> 16) & 0xFF) << 16 | ((c >> 8) & 0xFF) << 8 | (c & 0xFF); }
+
+inline void Tint(Lay *d, Color c)
+{
+    for (int i = 0; i < d->count; i++)
+        Layout_SetPartAlpha(d, i, c);
+}
+
+inline int Min(int a, int b)
+{
+    return a < b ? a : b;
+}
+
+inline Pos2W Add(const Pos2W &a, const Pos2W &b)
+{
+    Pos2W r = Vfpu_Vec2Add(&a, &b);
+    return r;
+}
+
+inline int Fade(int c, int k)
+{
+    return ((k >> 24) & 0xFF) << 24 | ((c >> 16) & 0xFF) << 16 | ((c >> 8) & 0xFF) << 8 | (c & 0xFF);
+}
+
 extern "C" void OptionMenu_Update(S *s)
 {
     OptionMenu_CallState(s->seq, s);

@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/rng.h"
+
 typedef struct {
     char pad[0x44];
     const void *type;

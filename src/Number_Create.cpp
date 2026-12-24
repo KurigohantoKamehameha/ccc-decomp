@@ -1,7 +1,11 @@
 #include "game/funcs.h"
-struct T { char b[0x1]; };
+
+struct T {
+    char b[0x1];
+};
 extern "C" struct T *g_Number;
 extern "C" void Number_Ctor(struct T *);
+
 extern "C" bool Number_Create(void)
 {
     if (!g_Number) {

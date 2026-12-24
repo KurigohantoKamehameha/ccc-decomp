@@ -1,7 +1,10 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-typedef struct Flags { unsigned int b0 : 1, b1 : 3, b4 : 1, rest : 27; } Flags;
+typedef struct Flags {
+    unsigned int b0 : 1, b1 : 3, b4 : 1, rest : 27;
+} Flags;
+
 extern char *g_HeapsReady;
 extern Flags g_EffectSystem;
 char *EffectPackPool_Init(char *, int);
@@ -13,7 +16,9 @@ int EffectContext_Init(void);
 void EffectHeap_Init(char *, int);
 int EffectSystem_InitStub(void);
 int EffectScreen_Init(void);
-char *EffectSystem_Init(void) {
+
+char *EffectSystem_Init(void)
+{
     unsigned int limit = 0x80000;
     char *base = g_HeapsReady;
     char *p = EffectPackPool_Init(base, 0x20);
@@ -23,7 +28,8 @@ char *EffectSystem_Init(void) {
     unsigned int used = p - base;
     char *end = p;
     unsigned int size = limit;
-    if (used > limit) return 0;
+    if (used > limit)
+        return 0;
     Random_Init();
     EffectContext_Init();
     g_EffectSystem.b0 = 1;

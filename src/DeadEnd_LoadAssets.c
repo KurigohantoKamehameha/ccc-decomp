@@ -44,7 +44,8 @@ void DeadEnd_LoadAssets(Menu *menu)
 {
     switch (menu->sequence.step) {
     case 0: {
-        const char *paths[5] = { s_interface_deadend_deadend_txb, s_interface_deadend_badend_txb, s_interface_deadend_neverend_txb, s_interface_deadend_fin_txb, s_interface_deadend_continued_txb };
+        const char *paths[5] = {s_interface_deadend_deadend_txb, s_interface_deadend_badend_txb,
+            s_interface_deadend_neverend_txb, s_interface_deadend_fin_txb, s_interface_deadend_continued_txb};
         int reason = menu->reason;
         if (reason < 0) {
             reason = 0;

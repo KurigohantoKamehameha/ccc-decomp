@@ -24,7 +24,8 @@ void Battle_PlaceUnits(Battle *battle, int mode)
     }
     for (int i = 0; i < 4; ++i) {
         BattleUnit *unit = Battle_UnitAt(battle->units, i);
-        if (unit) BattleUnit_Update(unit);
+        if (unit)
+            BattleUnit_Update(unit);
     }
 }
 }

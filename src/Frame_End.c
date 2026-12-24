@@ -23,6 +23,7 @@ extern void SystemDialog_UpdateDialogs(void *);
 extern void *InstallTask_Get(void);
 extern void InstallTask_UpdateDialog(void *);
 extern void Gfx_SwapBuffers(void);
+
 void Frame_End(void)
 {
     Gfx_FlushDisplayLists();
@@ -37,7 +38,8 @@ void Frame_End(void)
         ScreenFx_Ctor(&fx);
         ScreenFx_Begin(&fx);
         if (g_GameState.screenParams[0])
-            ScreenFx_DrawBloom(&fx, g_GameState.screenParams[1], g_GameState.screenParams[2], g_GameState.screenParams[3]);
+            ScreenFx_DrawBloom(
+                &fx, g_GameState.screenParams[1], g_GameState.screenParams[2], g_GameState.screenParams[3]);
         if (g_GameState.screenParams[4])
             ScreenFx_DrawZoom(&fx, g_GameState.screenParams[6], (float)g_GameState.screenParams[5]);
         if (g_GameState.screenParams[7])

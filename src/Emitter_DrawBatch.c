@@ -16,6 +16,7 @@ extern void sceVfpuMemcpy(void *, const void *, int);
 extern void sceGuEnable(int);
 extern void sceGuDrawArrayN(int, int, int, int, const void *, const void *);
 extern void sceGuDisable(int);
+
 void Emitter_DrawBatch(Emitter *b, void *dst)
 {
     Mat4 m;

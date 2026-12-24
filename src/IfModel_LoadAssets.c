@@ -1,6 +1,11 @@
 #include "game/vec.h"
 #include "game/if_model.h"
-typedef struct { unsigned int flags; char p[0x18]; int *f1C; } Mob;
+
+typedef struct {
+    unsigned int flags;
+    char p[0x18];
+    int *f1C;
+} Mob;
 
 extern char *g_IfModelNames[1];
 extern const char s_interface_ifmodel_s_txb[1], s_interface_ifmodel_s_dat[1], s_interface_ifmodel_s_mob[1];
@@ -14,11 +19,36 @@ extern void Mob_SetFrame(void *, int);
 extern void Mob_SetPriority(void *, int);
 extern Mob *Mob_CreateOrFail(int, void *, int, int, int);
 extern void Mob_Play(Mob *, int, int, int);
-static __inline int G58(IfModel **p) { return (*p)->priority; }
-static __inline void SetK(Mob *m, int k) { *m->f1C = k; }
-static __inline void Setz(Vec4 *p, float z, float y, float x) { p->x = x; p->y = y; p->z = z; }
-static __inline void Set(Vec4 *p, float x, float y, float z) { p->x = x; p->y = y; p->z = z; }
-static __inline void Pos(void *l, Vec4 *p) { Mob_MoveRootParts(l, p); }
+
+static __inline int G58(IfModel **p)
+{
+    return (*p)->priority;
+}
+
+static __inline void SetK(Mob *m, int k)
+{
+    *m->f1C = k;
+}
+
+static __inline void Setz(Vec4 *p, float z, float y, float x)
+{
+    p->x = x;
+    p->y = y;
+    p->z = z;
+}
+
+static __inline void Set(Vec4 *p, float x, float y, float z)
+{
+    p->x = x;
+    p->y = y;
+    p->z = z;
+}
+
+static __inline void Pos(void *l, Vec4 *p)
+{
+    Mob_MoveRootParts(l, p);
+}
+
 void IfModel_LoadAssets(IfModel *model)
 {
     char path[0x100];

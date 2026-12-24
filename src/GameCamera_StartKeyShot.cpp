@@ -4,11 +4,26 @@
 #include "game/vec_ops.h"
 
 struct GameCameraView : GameCamera {
-    void PutAt(Vec3WA *r) const { r->x = target.x; r->y = target.y; r->z = target.z; }
+    void PutAt(Vec3WA *r) const
+    {
+        r->x = target.x;
+        r->y = target.y;
+        r->z = target.z;
+    }
 };
 
-inline BattleUnit *Pick(BattleUnit **l, int i) { if (i < 0 || i >= 4) return 0; return l[i]; }
-struct UnitList { BattleUnit *list[4]; BattleUnit *Get(const int &i) { return Pick(list, i); } };
+inline BattleUnit *Pick(BattleUnit **l, int i)
+{
+    if (i < 0 || i >= 4)
+        return 0;
+    return l[i];
+}
+
+struct UnitList {
+    BattleUnit *list[4];
+
+    BattleUnit *Get(const int &i) { return Pick(list, i); }
+};
 
 extern "C" {
 void BattleUnit_GetForward(BattleUnit *, Vec3WA *);
@@ -18,7 +33,11 @@ void GameCamera_SetRoll(GameCameraView *, float);
 void GameCamera_SetMode(GameCameraView *, int, int);
 }
 
-inline float MaxR(const float &v, const float &lo) { return v < lo ? lo : v; }
+inline float MaxR(const float &v, const float &lo)
+{
+    return v < lo ? lo : v;
+}
+
 inline void Calc(GameCameraView *o, Vec3WA *eye, Vec3WA *at, const BattleCameraKey &c)
 {
     GameCamera_GetUnitPoint(o, c.unit, c.part, at, 0.0f, 0.0f, 0.0f);

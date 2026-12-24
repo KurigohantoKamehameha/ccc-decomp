@@ -1,9 +1,12 @@
 #include "game/vec.h"
 
-struct P { int a, b; };
+struct P {
+    int a, b;
+};
 extern "C" struct P g_OsiokiText;
 extern "C" struct Vec2 g_OsiokiTextSize;
 extern "C" float g_DefaultTextSize;
+
 extern "C" void Osioki_StaticInit(void)
 {
     g_OsiokiText.a = 0;

@@ -1,8 +1,26 @@
 #include "game/mob.h"
 
-struct O { char p[0x48]; struct Mob *mob; unsigned int flags; int state; };
-extern char D_089BC088[1], D_089BC0AC[1], D_089BC0D4[1], D_089BC0F8[1], D_089BC11C[1], D_089BC144[1], D_089BC168[1], D_089BC178[1], D_089BC188[1];
-int TexBank_Load(char *, int, int); void *LayoutRes_Load(char *, int, int); void *ResTable_Add(char *, int); void *LayoutRes_Get(int, int); void Mob_MoveRootParts(void *, float *); void Mob_SetFrame(void *, int); void Mob_SetPriority(void *, int); struct Mob *Mob_CreateOrFail(int, void *, int, int, void *); int Mob_FindPart(void *, char *); void Mob_SetPartFrame(void *, int, int); void Mob_SetPartImage(void *, int, int, int);
+struct O {
+    char p[0x48];
+    struct Mob *mob;
+    unsigned int flags;
+    int state;
+};
+
+extern char D_089BC088[1], D_089BC0AC[1], D_089BC0D4[1], D_089BC0F8[1], D_089BC11C[1], D_089BC144[1], D_089BC168[1],
+    D_089BC178[1], D_089BC188[1];
+int TexBank_Load(char *, int, int);
+void *LayoutRes_Load(char *, int, int);
+void *ResTable_Add(char *, int);
+void *LayoutRes_Get(int, int);
+void Mob_MoveRootParts(void *, float *);
+void Mob_SetFrame(void *, int);
+void Mob_SetPriority(void *, int);
+struct Mob *Mob_CreateOrFail(int, void *, int, int, void *);
+int Mob_FindPart(void *, char *);
+void Mob_SetPartFrame(void *, int, int);
+void Mob_SetPartImage(void *, int, int, int);
+
 void Hunting_LoadAssets2(struct O *o)
 {
     float v[4];

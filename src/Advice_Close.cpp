@@ -1,6 +1,7 @@
 #include "game/advice.h"
 
-extern "C" Advice* g_Advice;
+extern "C" Advice *g_Advice;
+
 extern "C" void Advice_Close(void)
 {
     if (g_Advice) {

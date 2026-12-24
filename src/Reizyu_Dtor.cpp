@@ -2,6 +2,7 @@
 #include "game/reizyu.h"
 extern "C" char Reizyu_vtable[1];
 extern "C" void ResTable_Remove(int);
+
 extern "C" void Reizyu_Dtor(struct Reizyu *reizyu, int f)
 {
     if (reizyu) {
@@ -12,6 +13,7 @@ extern "C" void Reizyu_Dtor(struct Reizyu *reizyu, int f)
         LayoutRes_Unload(0x417);
         Layout_Delete((int)(((char *)&reizyu->layout)), 2);
         Task_Dtor(reizyu, 0);
-        if (f & 1) Mem_Free(reizyu);
+        if (f & 1)
+            Mem_Free(reizyu);
     }
 }

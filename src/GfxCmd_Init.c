@@ -1,15 +1,18 @@
 #include "game/tex_bank.h"
 #include "game/funcs.h"
 #include "game/gfx_cmd.h"
+
 typedef struct {
     int flags;
     char pad04[0x14];
 } Sub18;
+
 typedef struct {
     int id;
     int count;
     Sub18 *textures;
 } Obj08;
+
 extern void *g_GfxCmdBuffer;
 extern int g_GfxLayerCount;
 extern int g_GfxPriorityCount;
@@ -22,7 +25,9 @@ extern TexBankEntry g_TexBankEntries[0x80];
 extern void *memset(void *, int, unsigned int);
 extern void PrimFilter_InitBuffer(void);
 extern Obj08 *TexBank_New(int, int);
-int GfxCmd_Init(int a0, int a1, int a2) {
+
+int GfxCmd_Init(int a0, int a1, int a2)
+{
     int i;
     Obj08 *o;
     if (g_GfxCmdBuffer != 0) {

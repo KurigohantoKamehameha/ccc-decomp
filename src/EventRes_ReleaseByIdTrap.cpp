@@ -1,1 +1,5 @@
-extern "C" void EventRes_ReleaseByIdTrap(void){ for(;;); }
+extern "C" void EventRes_ReleaseByIdTrap(void)
+{
+    for (;;)
+        ;
+}

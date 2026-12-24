@@ -2,6 +2,7 @@
 #include "game/event_ui.h"
 extern "C" int Layout_TryPlayMotion(void *, int, int, int);
 extern "C" int Layout_PlayMotion(void *, int, int, int);
+
 extern "C" int EventUI_PlayMotion(EventUI *event)
 {
     if (!(event->keepMotion != 0)) {

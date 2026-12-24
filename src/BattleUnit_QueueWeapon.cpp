@@ -2,7 +2,8 @@
 
 extern "C" void BattleUnit_QueueWeapon(BattleUnit *unit, int a, int b, int c, int d)
 {
-    if (a < 0 || b < 0 || c < 0) return;
+    if (a < 0 || b < 0 || c < 0)
+        return;
     UnitWeaponEvent it;
     it.frame = a;
     it.a = b;

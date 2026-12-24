@@ -1,8 +1,14 @@
 #include "game/funcs.h"
 #include "game/sound.h"
-typedef struct SeEntry { int bank; int a; int b; } SeEntry;
+
+typedef struct SeEntry {
+    int bank;
+    int a;
+    int b;
+} SeEntry;
 
 extern SeEntry g_SeTable[0x351];
+
 int Sound_PlaySeIndex(Sound *s, int id, unsigned char c, int d, int e, int f)
 {
     if (id >= 0 && id < 0x351) {

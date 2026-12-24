@@ -3,7 +3,6 @@
 #include "game/field_file.h"
 extern "C" {
 
-
 struct Pak {
     int count;
     int f04;
@@ -15,12 +14,15 @@ struct Pak {
 struct Res {
     int id;
     void *data;
+
     Res() : id(-1), data(0) {}
 };
 
 struct Snd {
     int id;
+
     Snd() : id(-1) {}
+
     void Load(int);
 };
 
@@ -33,9 +35,6 @@ struct SVec {
     int n;
     Snd **items;
 };
-
-
-
 
 extern Pak *g_ResidentFile;
 extern RVec g_ResidentEffects;
@@ -57,20 +56,24 @@ void Sound_LoadBank(void *, int);
 void EffectSystem_AddPack(void *, int, int);
 }
 
-inline void *operator new(unsigned int n) {
+inline void *operator new(unsigned int n)
+{
     return Mem_New(n);
 }
 
-inline void *operator new[](unsigned int n) {
+inline void *operator new[](unsigned int n)
+{
     return Mem_NewArray(n);
 }
 
-inline void Snd::Load(int k) {
+inline void Snd::Load(int k)
+{
     Sound_LoadBank(g_Sound, k);
     id = k;
 }
 
-inline int FindBank(const char *name) {
+inline int FindBank(const char *name)
+{
     NamedId tab[2];
     tab[0].name = D_08A202D0;
     tab[0].id = 0x3E;
@@ -86,9 +89,11 @@ inline int FindBank(const char *name) {
     return id;
 }
 
-extern "C" void Field_LoadResident(void) {
+extern "C" void Field_LoadResident(void)
+{
     BgField *f = BgField_Get();
-    if (!f) return;
+    if (!f)
+        return;
     char path[0x100];
     int kind = f->residentKind;
     memset(path, 0, 0xFF);
@@ -98,11 +103,13 @@ extern "C" void Field_LoadResident(void) {
         sprintf(path, D_08A202AC);
     }
     g_ResidentFile = (Pak *)File_Load(path, 0, 0, -1, 0, 0);
-    if (!g_ResidentFile) return;
+    if (!g_ResidentFile)
+        return;
     FieldFileEntry *recs = g_ResidentFile->recs;
     FieldFileEntry *r = recs;
     for (int i = 0; i < g_ResidentFile->count; i++, r++) {
-        if (!r) continue;
+        if (!r)
+            continue;
         switch (r->type) {
         case 2:
             g_ResidentSoundBanks.n++;
@@ -123,7 +130,8 @@ extern "C" void Field_LoadResident(void) {
     }
     int ia = 0, ib = 0;
     for (int i = 0; i < g_ResidentFile->count; i++, r++) {
-        if (!r) continue;
+        if (!r)
+            continue;
         switch (r->type) {
         case 2: {
             Snd *s = new Snd;

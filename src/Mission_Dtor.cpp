@@ -3,6 +3,7 @@
 #include "game/mission.h"
 extern "C" char Mission_vtable[1];
 extern "C" void MissionState_Dtor(void *, int);
+
 extern "C" void Mission_Dtor(struct Mission *mission, int f)
 {
     if (mission) {
@@ -10,6 +11,7 @@ extern "C" void Mission_Dtor(struct Mission *mission, int f)
         MissionState_Dtor(((char *)&mission->state), 2);
         Layout_Delete((int)(&mission->layout), 2);
         Task_Dtor(mission, 0);
-        if (f & 1) Mem_Free(mission);
+        if (f & 1)
+            Mem_Free(mission);
     }
 }

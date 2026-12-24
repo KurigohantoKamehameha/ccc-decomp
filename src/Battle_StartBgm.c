@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 #include "game/battle_unit.h"
 #include "game/battle.h"
+
 typedef struct {
     char pad[0x20];
     int track;

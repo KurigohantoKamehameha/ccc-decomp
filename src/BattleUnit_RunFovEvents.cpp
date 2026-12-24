@@ -1,6 +1,7 @@
 #include "game/unit_events.h"
 
 extern "C" void BattleUnit_StartFov(BattleUnit *, int, int, float);
+
 extern "C" int BattleUnit_RunFovEvents(BattleUnit *unit)
 {
     if (unit->events11F8.size()) {
@@ -11,7 +12,8 @@ extern "C" int BattleUnit_RunFovEvents(BattleUnit *unit)
                 UnitEvent11F8 e = *it;
                 BattleUnit_StartFov(unit, e.b, e.cond, e.f);
                 it = unit->events11F8.erase(it);
-            } else ++it;
+            } else
+                ++it;
         }
     }
     return 0;

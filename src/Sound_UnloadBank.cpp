@@ -1,8 +1,20 @@
 #include "game/funcs.h"
 #include "game/stl.h"
-struct Bank { int f0; int f4; void *pbd; void *pbs; int id; };
-struct Snd { List<Bank *> l; };
+
+struct Bank {
+    int f0;
+    int f4;
+    void *pbd;
+    void *pbs;
+    int id;
+};
+
+struct Snd {
+    List<Bank *> l;
+};
+
 extern "C" void SeVoice_UnbindBank(int);
+
 extern "C" int Sound_UnloadBank(Snd *s, int id)
 {
     if (!s->l.size())

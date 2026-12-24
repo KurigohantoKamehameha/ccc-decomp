@@ -1,6 +1,13 @@
 #include "game/funcs.h"
 #include "game/dungeon_select.h"
-typedef struct E { char p[0x7C]; int openFlag; int clearFlag; int seenFlag; char p2[0x90 - 0x88]; } E;
+
+typedef struct E {
+    char p[0x7C];
+    int openFlag;
+    int clearFlag;
+    int seenFlag;
+    char p2[0x90 - 0x88];
+} E;
 
 E *DungeonSelect_FindNewFloor(DungeonSelect *o)
 {

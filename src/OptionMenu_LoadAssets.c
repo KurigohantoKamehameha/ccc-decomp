@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/option_menu.h"
+
 typedef struct {
     void *data;
     unsigned int size;
@@ -27,8 +28,7 @@ void OptionMenu_LoadAssets(OptionMenu *menu)
         g_OptionMenuText.size = 0;
         if (!LayoutRes_Load(s_interface_option_0000_dat, 0x415, (void *)1) ||
             !LayoutRes_Load(s_interface_option_0001_dat, 0x416, (void *)1) ||
-            !ResTable_Add(s_interface_option_0000_mob, 0x415) ||
-            !ResTable_Add(s_interface_option_0001_mob, 0x416) ||
+            !ResTable_Add(s_interface_option_0000_mob, 0x415) || !ResTable_Add(s_interface_option_0001_mob, 0x416) ||
             !TexBank_Load(s_interface_option_option_00_txb, 0x13B, 0)) {
             OptionMenu_SetState(((char *)&menu->state), OptionMenu_Unload_method, 0);
         } else {

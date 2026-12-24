@@ -8,7 +8,8 @@ struct Combatant {
 
 static inline int HasUnit(BattleUnit **units, int i)
 {
-    if (i < 0 || i >= 4) return 0;
+    if (i < 0 || i >= 4)
+        return 0;
     return units[i] != 0;
 }
 
@@ -29,12 +30,17 @@ int Battle_GetPairVoice(Battle *battle)
             character[i] = -1;
         }
     }
-    if (kind[0] == 17 && character[1] == 246) result = 0;
-    else if (kind[0] == 18 && character[1] == 246) result = 1;
-    else if (kind[0] == 19 && character[1] == 246) result = 2;
-    else if (kind[0] == 20 && character[1] == 246) result = 3;
-    else if (kind[0] == 38 && (character[1] == 118 || character[1] == 121 ||
-             character[1] == 124 || character[1] == 127)) result = 4;
+    if (kind[0] == 17 && character[1] == 246)
+        result = 0;
+    else if (kind[0] == 18 && character[1] == 246)
+        result = 1;
+    else if (kind[0] == 19 && character[1] == 246)
+        result = 2;
+    else if (kind[0] == 20 && character[1] == 246)
+        result = 3;
+    else if (kind[0] == 38 &&
+             (character[1] == 118 || character[1] == 121 || character[1] == 124 || character[1] == 127))
+        result = 4;
     return result;
 }
 }

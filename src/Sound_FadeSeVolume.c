@@ -1,6 +1,7 @@
 #include "game/sound.h"
 
 void SeVoice_FadeVolume(void *, int, int);
+
 void Sound_FadeSeVolume(Sound *s, void *ch, int vol, int arg)
 {
     if (ch) {
@@ -9,7 +10,8 @@ void Sound_FadeSeVolume(Sound *s, void *ch, int vol, int arg)
         int r = 0;
         if (!neg) {
             r = v;
-            if ((0x7F < r) != 0) r = 0x7F;
+            if ((0x7F < r) != 0)
+                r = 0x7F;
         }
         SeVoice_FadeVolume(ch, r, arg);
     }

@@ -17,7 +17,9 @@ void BgField_UpdateDungeonModels(struct BgField *);
 void BgField_UpdateModels(struct BgField *);
 void BgField_UpdatePaletteFade(struct BgField *);
 void BgField_UpdateColorFade(struct BgField *);
-void BgField_Update(struct BgField *s) {
+
+void BgField_Update(struct BgField *s)
+{
     if (((struct DungeonMap *)s->map)) {
         struct Vec3WA pos;
         void *act = Actor_FindByKind(g_Camera->actorKind);

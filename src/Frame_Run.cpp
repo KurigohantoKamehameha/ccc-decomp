@@ -36,5 +36,4 @@ void Frame_Run(void)
     }
     Gfx_WaitVblank(g_FrameInterval);
 }
-
 }

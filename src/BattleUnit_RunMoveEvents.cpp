@@ -1,6 +1,7 @@
 #include "game/unit_events.h"
 
 extern "C" void BattleUnit_MoveTo(BattleUnit *, int, int, int, float, float, float);
+
 extern "C" int BattleUnit_RunMoveEvents(BattleUnit *unit)
 {
     if (unit->moveEvents.size()) {
@@ -11,7 +12,8 @@ extern "C" int BattleUnit_RunMoveEvents(BattleUnit *unit)
                 UnitMoveEvent e = *it;
                 BattleUnit_MoveTo(unit, e.a, e.b, e.cond, e.x, e.y, e.z);
                 it = unit->moveEvents.erase(it);
-            } else ++it;
+            } else
+                ++it;
         }
     }
     return 0;

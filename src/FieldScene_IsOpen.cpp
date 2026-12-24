@@ -1,1 +1,4 @@
-extern "C" int FieldScene_IsOpen(void){ return 1; }
+extern "C" int FieldScene_IsOpen(void)
+{
+    return 1;
+}

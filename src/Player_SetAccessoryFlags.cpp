@@ -1,6 +1,7 @@
 #include "game/save.h"
 #include "game/actor_funcs.h"
 extern "C" char s_player[];
+
 extern "C" void Player_SetAccessoryFlags(int accessoryFlags, int p1)
 {
     int result = (int)Actor_FindByName((const char *)(&s_player));

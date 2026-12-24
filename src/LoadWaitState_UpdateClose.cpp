@@ -1,1 +1,4 @@
-extern "C" int LoadWaitState_UpdateClose(void){ return 1; }
+extern "C" int LoadWaitState_UpdateClose(void)
+{
+    return 1;
+}

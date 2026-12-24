@@ -5,8 +5,18 @@
 
 struct A;
 
-struct Ev { char p[0x28]; int f28; short Id() const { return f28 & 0xFFFF; } };
-struct Eo { char p[0xC]; A *actor; };
+struct Ev {
+    char p[0x28];
+    int f28;
+
+    short Id() const { return f28 & 0xFFFF; }
+};
+
+struct Eo {
+    char p[0xC];
+    A *actor;
+};
+
 extern "C" {
 float Angle_AbsDiff(float, float);
 int Field_IsActive(void);
@@ -16,8 +26,18 @@ void LookAt_FilterTarget(Pos3W *, const Pos3W *, const Pos3W *);
 void LookAt_UpdateTargetStub(ActorMotion *);
 }
 
-inline void Near2(float &v, const float &t) { if (!(__builtin_allegrex_abs_s(v - t) < 0.1f)) v = t; }
-inline void NearA(float &v, const float &t) { if (!(Angle_AbsDiff(v, t) < 2.0f)) v = t; }
+inline void Near2(float &v, const float &t)
+{
+    if (!(__builtin_allegrex_abs_s(v - t) < 0.1f))
+        v = t;
+}
+
+inline void NearA(float &v, const float &t)
+{
+    if (!(Angle_AbsDiff(v, t) < 2.0f))
+        v = t;
+}
+
 extern "C" void LookAt_UpdateTarget(ActorMotion *motion, const Pos3W *pos, const Pos3W *rot)
 {
     Near2(motion->ownerPos.x, pos->x);
@@ -63,15 +83,14 @@ extern "C" void LookAt_UpdateTarget(ActorMotion *motion, const Pos3W *pos, const
             motion->hasTarget = 1;
         }
         break;
-    case 1:
-        {
-            Pos3W u;
-            Pos3W *dst = ((Pos3W *)&motion->position);
-            LookAt_FilterTarget(&u, dst, (Pos3W *)&motion->targetPoint);
-            *dst = u;
-            motion->hasTarget = 1;
-            break;
-        }
+    case 1: {
+        Pos3W u;
+        Pos3W *dst = ((Pos3W *)&motion->position);
+        LookAt_FilterTarget(&u, dst, (Pos3W *)&motion->targetPoint);
+        *dst = u;
+        motion->hasTarget = 1;
+        break;
+    }
     case 2:
         A *a = (A *)Actor_FindById(motion->mode);
         if (a) {

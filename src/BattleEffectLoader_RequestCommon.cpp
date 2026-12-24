@@ -2,6 +2,7 @@
 
 extern "C" int BattleEffectPaths_GetCommon(void *);
 extern "C" int Pak_Request(int, int, int, int, int);
+
 extern "C" int BattleEffectLoader_RequestCommon(BattleEffectLoader *loader)
 {
     int r0 = BattleEffectPaths_GetCommon(((char *)&loader->paths));

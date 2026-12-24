@@ -12,7 +12,8 @@ void CharaPack_SetRotation(int id, const CharaPackVector *value)
         if (entry->fields.data && entry->fields.id == id) {
             entry->fields.rotation = *value;
             entry->fields.rotationDirty = 1;
-            if (entry->fields.obj) Actor_SetRotationVec((Actor *)entry->fields.obj, value);
+            if (entry->fields.obj)
+                Actor_SetRotationVec((Actor *)entry->fields.obj, value);
             return;
         }
         ++i;

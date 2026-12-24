@@ -4,7 +4,8 @@ int __vec_delete();
 int TexBank_SetSlot(int, int);
 int TexBank_DestroyStub();
 
-void TexBank_Destroy(struct TexBankEntry *arg0) {
+void TexBank_Destroy(struct TexBankEntry *arg0)
+{
     int *temp_a0;
     int temp_a0_2;
 

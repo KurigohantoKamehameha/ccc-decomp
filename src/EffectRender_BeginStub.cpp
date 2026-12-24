@@ -1,1 +1,3 @@
-extern "C" void EffectRender_BeginStub(void){ }
+extern "C" void EffectRender_BeginStub(void)
+{
+}

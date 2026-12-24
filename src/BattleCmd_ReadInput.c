@@ -1,8 +1,16 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct { char pad[0x7CD]; unsigned char active; char gap7CE[0xA]; float time; } State;
+
+typedef struct {
+    char pad[0x7CD];
+    unsigned char active;
+    char gap7CE[0xA];
+    float time;
+} State;
+
 extern unsigned char BattleCmd_IsPressed(int);
 extern void *g_Sound;
+
 int BattleCmd_ReadInput(int *out, State *s)
 {
     int done = 0;

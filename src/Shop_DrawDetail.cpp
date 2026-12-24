@@ -2,13 +2,44 @@
 #include "game/vec_copy.h"
 #include "game/shop.h"
 extern "C" {
-union Color { int word; unsigned char rgba[4]; };
+union Color {
+    int word;
+    unsigned char rgba[4];
+};
 
-extern const char Shop_UpdateItemList_method[1], Shop_UpdateEquipList_method[1]; extern const char *g_ShopItemIcon04Part, *g_ShopEqpColonPart, *g_ShopFont08Part, *g_ShopFont09Part; extern Pos2W g_LayoutTextScale;
-bool Shop_IsState(void *, const char *); char *Shop_GetItemAt(Shop *, int); char *Shop_GetEquipAt(Shop *, int); int Item_GetOwned(int, char **, int *); int Equip_GetOwned(int, char **, int *); int Layout_FindPart(Layout *, const char *); void Layout_GetPartPos(Layout *, int, Pos2W *); Color Layout_GetPartColorNamed(Layout *, const char *); void Surface_SetResource(Surface *, int); void Layout_DrawTextNamed(Layout *, const char *, Pos2W *, const char *, Pos2W *, int, int, int, unsigned char); char *Equip_GetSlot0(void); char *Equip_GetSlot1(void); void Equip_GetEffectIcons(char *, int, int *, int *); void Equip_GetSkillIcons(char *, int, int *, int *); const char *Command_FormatBoostMp(char *); void Equip_FormatEffectText(char *, const char **, const char **, const char **); void Equip_GetSkillTexts(char *, const char **, const char **, const char **); const char *Equip_GetSkillName(char *);
+extern const char Shop_UpdateItemList_method[1], Shop_UpdateEquipList_method[1];
+extern const char *g_ShopItemIcon04Part, *g_ShopEqpColonPart, *g_ShopFont08Part, *g_ShopFont09Part;
+extern Pos2W g_LayoutTextScale;
+bool Shop_IsState(void *, const char *);
+char *Shop_GetItemAt(Shop *, int);
+char *Shop_GetEquipAt(Shop *, int);
+int Item_GetOwned(int, char **, int *);
+int Equip_GetOwned(int, char **, int *);
+int Layout_FindPart(Layout *, const char *);
+void Layout_GetPartPos(Layout *, int, Pos2W *);
+Color Layout_GetPartColorNamed(Layout *, const char *);
+void Surface_SetResource(Surface *, int);
+void Layout_DrawTextNamed(Layout *, const char *, Pos2W *, const char *, Pos2W *, int, int, int, unsigned char);
+char *Equip_GetSlot0(void);
+char *Equip_GetSlot1(void);
+void Equip_GetEffectIcons(char *, int, int *, int *);
+void Equip_GetSkillIcons(char *, int, int *, int *);
+const char *Command_FormatBoostMp(char *);
+void Equip_FormatEffectText(char *, const char **, const char **, const char **);
+void Equip_GetSkillTexts(char *, const char **, const char **, const char **);
+const char *Equip_GetSkillName(char *);
 }
-inline int NoAlpha(int c) { return ((c >> 16) & 0xFF) << 16 | ((c >> 8) & 0xFF) << 8 | (c & 0xFF); }
-inline int Fade(int c, int k) { return ((k >> 24) & 0xFF) << 24 | ((c >> 16) & 0xFF) << 16 | ((c >> 8) & 0xFF) << 8 | (c & 0xFF); }
+
+inline int NoAlpha(int c)
+{
+    return ((c >> 16) & 0xFF) << 16 | ((c >> 8) & 0xFF) << 8 | (c & 0xFF);
+}
+
+inline int Fade(int c, int k)
+{
+    return ((k >> 24) & 0xFF) << 24 | ((c >> 16) & 0xFF) << 16 | ((c >> 8) & 0xFF) << 8 | (c & 0xFF);
+}
+
 extern "C" void Shop_DrawDetail(Shop *shop)
 {
     for (int i = 0; i < 2; i++) {
@@ -17,7 +48,8 @@ extern "C" void Shop_DrawDetail(Shop *shop)
         u->color = NoAlpha(u->color);
         v->color = NoAlpha(v->color);
     }
-    if (!Shop_IsState(((char *)&shop->state), Shop_UpdateItemList_method) && !Shop_IsState(((char *)&shop->state), Shop_UpdateEquipList_method))
+    if (!Shop_IsState(((char *)&shop->state), Shop_UpdateItemList_method) &&
+        !Shop_IsState(((char *)&shop->state), Shop_UpdateEquipList_method))
         return;
     ShopParams *r = &shop->params;
     int idx = r->row + r->scroll;

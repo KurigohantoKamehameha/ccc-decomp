@@ -1,8 +1,19 @@
 #include "game/funcs.h"
 #include "game/vec.h"
 #include "game/mob.h"
-typedef struct Owner { char pad[0x50]; void *buf; char pad54[0x84 - 0x54]; int cap; } Owner;
-typedef struct Src { int f0; int f4; void *buf; } Src;
+
+typedef struct Owner {
+    char pad[0x50];
+    void *buf;
+    char pad54[0x84 - 0x54];
+    int cap;
+} Owner;
+
+typedef struct Src {
+    int f0;
+    int f4;
+    void *buf;
+} Src;
 
 void *memset(void *, int, unsigned int);
 void *memcpy(void *, const void *, unsigned int);

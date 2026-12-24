@@ -5,7 +5,9 @@
 extern "C" {
 void EventRes_ReplacePak(void *, void *);
 void EventRes_ReleaseById(void *, int, int);
-void Event_LoadPak(Event *e, void *arg) {
+
+void Event_LoadPak(Event *e, void *arg)
+{
     if (e->replaceNextPak != 0) {
         EventRes_ReplacePak(e->res, arg);
         e->replaceNextPak = 0;
@@ -17,5 +19,4 @@ void Event_LoadPak(Event *e, void *arg) {
     }
     e->state = 1;
 }
-
 }

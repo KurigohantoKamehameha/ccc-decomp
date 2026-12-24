@@ -17,5 +17,4 @@ FadeRect *FadeRect_Ctor(FadeRect *rect, int baseColor, int duration, int layer, 
     rect->baseColor = baseColor;
     return rect;
 }
-
 }

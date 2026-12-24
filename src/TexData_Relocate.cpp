@@ -1,20 +1,52 @@
 extern "C" {
-typedef struct A { char p0[0x10]; int rel; char p14[0xC]; } A;
-typedef struct B { char p0[0xC]; int rel; } B;
-typedef struct Hdr { int na, nb; int a, b; } Hdr;
-typedef struct Obj { char p0[0x20]; int hdr; } Obj;
+typedef struct A {
+    char p0[0x10];
+    int rel;
+    char p14[0xC];
+} A;
+
+typedef struct B {
+    char p0[0xC];
+    int rel;
+} B;
+
+typedef struct Hdr {
+    int na, nb;
+    int a, b;
+} Hdr;
+
+typedef struct Obj {
+    char p0[0x20];
+    int hdr;
+} Obj;
+
 void Palette_ClearKeyColor(void *, int, int, int);
 }
 #define R(p) (p) = (p) ? (p) + (int)&(p) : 0
-extern "C" void TexData_Relocate(Obj *o) {
-    B *b = 0; int i; Hdr *h;
+
+extern "C" void TexData_Relocate(Obj *o)
+{
+    B *b = 0;
+    int i;
+    Hdr *h;
     R(o->hdr);
     h = (Hdr *)o->hdr;
     if (h->na) {
         R(h->a);
-        { A *a = (A *)h->a; for (i = 0; i < h->na; i++) R(a[i].rel); }
+        {
+            A *a = (A *)h->a;
+            for (i = 0; i < h->na; i++)
+                R(a[i].rel);
+        }
     }
     if (h->nb) {
-        { h->b = h->b ? h->b + (int)&h->b : 0; b = (B *)h->b; for (i = 0; i < h->nb; i++) { R(b[i].rel); Palette_ClearKeyColor(&b[i], 0, 0xFF, 0); } }
+        {
+            h->b = h->b ? h->b + (int)&h->b : 0;
+            b = (B *)h->b;
+            for (i = 0; i < h->nb; i++) {
+                R(b[i].rel);
+                Palette_ClearKeyColor(&b[i], 0, 0xFF, 0);
+            }
+        }
     }
 }

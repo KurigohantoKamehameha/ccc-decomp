@@ -2,7 +2,9 @@
 #include "game/vec.h"
 
 extern GameCamera *g_Camera;
-Vec3 *EffectCamera_GetEye(Vec3 *out) {
+
+Vec3 *EffectCamera_GetEye(Vec3 *out)
+{
     if (out && g_Camera) {
         Vec3 v;
         Vec3 *pv = &v;

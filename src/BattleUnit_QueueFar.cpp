@@ -2,7 +2,8 @@
 
 extern "C" void BattleUnit_QueueFar(BattleUnit *unit, int frame, float f, int cond)
 {
-    if (frame < 0 || f < 0.0f) return;
+    if (frame < 0 || f < 0.0f)
+        return;
     UnitEvent1200 it;
     it.frame = frame;
     it.f = f;

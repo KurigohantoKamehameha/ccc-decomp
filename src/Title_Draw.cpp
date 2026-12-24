@@ -2,7 +2,10 @@
 #include "game/mob.h"
 #include "game/title_screen.h"
 extern "C" {
-union Color { int word; unsigned char rgba[4]; };
+union Color {
+    int word;
+    unsigned char rgba[4];
+};
 
 extern const char s_font[1];
 extern const float g_DefaultTextSize;
@@ -18,6 +21,7 @@ int Text_Measure(const char *, int, int);
 int sprintf(char *, const char *, ...);
 void Text_DrawVec(Pos2 *, Pos2 *, int *, char *, unsigned int, int, int, int);
 void Title_DrawFade(Title *);
+
 void Title_Draw(Title *title)
 {
     if (title->flags & 1)

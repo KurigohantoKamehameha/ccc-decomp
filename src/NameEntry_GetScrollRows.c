@@ -1,9 +1,13 @@
 #include "game/name_entry.h"
 
-typedef struct T { int a; int b; } T;
+typedef struct T {
+    int a;
+    int b;
+} T;
 
 int NameEntry_FindKanjiRow(NameEntry *, int, T *);
 int CharTable_GetRowLength(void *, int);
+
 int NameEntry_GetScrollRows(NameEntry *entry)
 {
     T t;

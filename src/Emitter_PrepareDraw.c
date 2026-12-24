@@ -1,5 +1,6 @@
 #include "game/particle.h"
 #include "game/effect_render.h"
+
 struct Obj {
     int depthFade;
     int positionKeys;
@@ -18,6 +19,7 @@ struct Obj {
     char padEC[4];
     unsigned short quadCount;
 };
+
 struct Res {
     char pad00[0x90];
     short flags;
@@ -33,8 +35,14 @@ struct Particle *ParticleList_First(char *);
 struct Particle *ParticleList_Next(char *);
 void Particle_PrepareDraw(struct Particle *);
 void Particle_CheckVisible(struct Particle *, struct Obj *, int);
-static __inline int HasFlag(struct Res *r) { return ((unsigned int)r->flags & 0x10) >> 4; }
-void Emitter_PrepareDraw(struct Obj *a0, void *a1) {
+
+static __inline int HasFlag(struct Res *r)
+{
+    return ((unsigned int)r->flags & 0x10) >> 4;
+}
+
+void Emitter_PrepareDraw(struct Obj *a0, void *a1)
+{
     struct EffectRenderContext *s;
     struct Particle *p;
     if (a0->particleCount == 0) {
@@ -51,7 +59,10 @@ void Emitter_PrepareDraw(struct Obj *a0, void *a1) {
         s->space = RotationKeys_GetMode(a0->rotationKeys);
     }
     s->follow = ((unsigned int)a0->flags2 & 6) >> 1;
-    s->noScale = (PositionKeys_GetAttachKind(a0->positionKeys) == 0x10 || PositionKeys_GetAttachKind(a0->positionKeys) == 0x11) ? 1 : 0;
+    s->noScale =
+        (PositionKeys_GetAttachKind(a0->positionKeys) == 0x10 || PositionKeys_GetAttachKind(a0->positionKeys) == 0x11)
+            ? 1
+            : 0;
     s->useScale = ((unsigned int)a0->flags & 0x10) >> 4;
     if (a0->offsetKeys) {
         s->ofsScale = OffsetKeys_IsScaled(a0->offsetKeys);

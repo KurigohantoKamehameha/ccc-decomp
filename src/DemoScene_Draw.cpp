@@ -1,1 +1,3 @@
-extern "C" void DemoScene_Draw(void){ }
+extern "C" void DemoScene_Draw(void)
+{
+}

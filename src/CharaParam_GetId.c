@@ -1,13 +1,26 @@
 #include "game/save.h"
-typedef struct { short id; char pad[0x16]; } First;
-typedef struct { short id; char pad[0x6A]; } Servant;
-typedef struct { short id; char pad[0x56]; } Other;
+
+typedef struct {
+    short id;
+    char pad[0x16];
+} First;
+
+typedef struct {
+    short id;
+    char pad[0x6A];
+} Servant;
+
+typedef struct {
+    short id;
+    char pad[0x56];
+} Other;
 
 extern int CharaId_Kind(int);
 extern int MasterParam_Copy(First *, int);
 extern void ServantParam_Ctor(Servant *);
 extern int ServantParam_Copy(Servant *, int, int);
-extern int EnemyParam_Copy(Other *,int,int);
+extern int EnemyParam_Copy(Other *, int, int);
+
 int CharaParam_GetId(int id)
 {
     First first;

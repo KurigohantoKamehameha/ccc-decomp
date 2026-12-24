@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 #include "game/layout.h"
 #include "game/status_menu.h"
+
 struct PartFlag {
     int part;
     int flag;
@@ -25,13 +26,16 @@ extern "C" void StatusMenu_UpdateOpen(StatusMenu *status)
     switch (status->state.phase) {
     case 0:
         unsigned char *ready = &status->params.started.v;
-        if (*ready == 1) StatusMenu_SetPhase(&status->state, 1);
+        if (*ready == 1)
+            StatusMenu_SetPhase(&status->state, 1);
         break;
     case 1: {
         Layout *layout = &status->layout;
         Layout_Setup(layout, 0x407, 0x407, 0x136, 1, 1);
-        for (unsigned int i = 0; i < 18; i++) Layout_SetPartNamed(layout, D_089BAF1C[i].part, D_089BAF1C[i].flag);
-        for (unsigned int i = 0; i < 24; i++) Layout_ShowPartNamed(layout, (int)(g_StatusMenuParts[i]), 0);
+        for (unsigned int i = 0; i < 18; i++)
+            Layout_SetPartNamed(layout, D_089BAF1C[i].part, D_089BAF1C[i].flag);
+        for (unsigned int i = 0; i < 24; i++)
+            Layout_ShowPartNamed(layout, (int)(g_StatusMenuParts[i]), 0);
         StatusMenu_SetupSurfaces(&status->player);
         StatusMenu_SetupServantSurfaces(&status->servant);
         StatusMenu_SetupExtraSurfaces(&status->extra);

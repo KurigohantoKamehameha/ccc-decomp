@@ -4,6 +4,7 @@
 extern "C" int g_LayoutHidden;
 extern "C" int Layout_SetFlags(Layout *, int, int);
 extern "C" int Layout_ClearFlags(Layout *, int, int);
+
 extern "C" int Osioki_ToggleLayoutFlags(Osioki *osioki, int p1)
 {
     if (!((p1 & 0xFF) == 0)) {

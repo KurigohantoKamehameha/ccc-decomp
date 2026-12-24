@@ -1,14 +1,24 @@
 #include "game/funcs.h"
 #include "game/layout_res.h"
-typedef struct E { char pad[0x60]; void *varBase; char pad2[0x20]; int taskCount; char pad3[0x58]; } E;
+
+typedef struct E {
+    char pad[0x60];
+    void *varBase;
+    char pad2[0x20];
+    int taskCount;
+    char pad3[0x58];
+} E;
 
 extern void *memset(void *, int, unsigned int);
+
 int LayoutRes_CreateVars(LayoutResEntry *o)
 {
     int i;
-    if (o->vars) return 1;
+    if (o->vars)
+        return 1;
     o->vars = Mem_NewArray(((E *)o->scripts)->taskCount * 4);
-    if (o->vars == 0) return 0;
+    if (o->vars == 0)
+        return 0;
     memset(o->vars, 0, ((E *)o->scripts)->taskCount * 4);
     ((E *)o->scripts)->varBase = o->vars;
     for (i = 1; i < o->count; i++) {

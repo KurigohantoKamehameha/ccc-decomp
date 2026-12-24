@@ -13,7 +13,8 @@ struct MenuState {
 
 struct Screen {
     char pad00[0xB0];
-    Layout first; Layout second;
+    Layout first;
+    Layout second;
     char pad170[0x1210 - 0x170];
     MenuState state;
     char pad1234[0x1300 - 0x1234];
@@ -48,7 +49,8 @@ void InfoMatrix_UpdateList(Screen *screen)
         InfoMatrix_SetPhase(&screen->state, 1);
         break;
     case 1:
-        if (InfoMatrixEx_IsMotionStop(screen, 1)) InfoMatrix_SetPhase(&screen->state, 2);
+        if (InfoMatrixEx_IsMotionStop(screen, 1))
+            InfoMatrix_SetPhase(&screen->state, 2);
         break;
     case 2: {
         AssetSelection *selection = &screen->state.selection;
@@ -99,9 +101,9 @@ void InfoMatrix_UpdateList(Screen *screen)
         InfoMatrix_SetPhase(&screen->state, 6);
         break;
     case 6:
-        if (InfoMatrixEx_IsMotionStop(screen, 2)) InfoMatrix_SetState(&screen->state, InfoMatrix_UpdateClose_method, 0);
+        if (InfoMatrixEx_IsMotionStop(screen, 2))
+            InfoMatrix_SetState(&screen->state, InfoMatrix_UpdateClose_method, 0);
         break;
     }
 }
-
 }

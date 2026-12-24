@@ -6,8 +6,34 @@ int UnitPattern_CheckConds(BattleUnit *, int, int, int, int, int, int, int, int)
 int UnitPattern_IsCommandAllowed(int, int);
 int UnitPattern_GetPriority(int);
 }
-struct Al { Al() {} Al(const Al &) {} };
-struct TList : List<UnitPattern> { TList(const Al &a = Al()) { Al t; Al t2(t); head = 0; TNode<UnitPattern> *n = (TNode<UnitPattern> *)Mem_New(sizeof(TNode<UnitPattern>)); n->next = n; n->prev = n; head = n; List_ClearNoFail_0899FE38(this); } ~TList() { List_ClearNoFail_0899FE38(this); if (head) Mem_Free(head); } };
+
+struct Al {
+    Al() {}
+
+    Al(const Al &) {}
+};
+
+struct TList : List<UnitPattern> {
+    TList(const Al &a = Al())
+    {
+        Al t;
+        Al t2(t);
+        head = 0;
+        TNode<UnitPattern> *n = (TNode<UnitPattern> *)Mem_New(sizeof(TNode<UnitPattern>));
+        n->next = n;
+        n->prev = n;
+        head = n;
+        List_ClearNoFail_0899FE38(this);
+    }
+
+    ~TList()
+    {
+        List_ClearNoFail_0899FE38(this);
+        if (head)
+            Mem_Free(head);
+    }
+};
+
 extern "C" void BattleUnit_PickPattern(UnitPattern *ret, BattleUnit *unit, int *out, int *o1, int *o2, int *o3, int *o4)
 {
     bool found = false;
@@ -28,7 +54,8 @@ extern "C" void BattleUnit_PickPattern(UnitPattern *ret, BattleUnit *unit, int *
             if (e.weight == 0) {
                 last = e;
                 any = true;
-            } else if (UnitPattern_CheckConds(unit, e.cond.a, e.cond.b, e.cond.c, e.cond.d, e.cond.e, e.cond.f, e.cond.g, e.cond.h)) {
+            } else if (UnitPattern_CheckConds(
+                           unit, e.cond.a, e.cond.b, e.cond.c, e.cond.d, e.cond.e, e.cond.f, e.cond.g, e.cond.h)) {
                 for (int i = 0; i < 6; i++)
                     if (!UnitPattern_IsCommandAllowed(e.commands[i], unit->side)) {
                         ok = false;

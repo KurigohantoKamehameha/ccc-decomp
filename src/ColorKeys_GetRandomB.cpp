@@ -1,1 +1,4 @@
-extern "C" float ColorKeys_GetRandomB(char* p){ return *(float*)(p - 8); }
+extern "C" float ColorKeys_GetRandomB(char *p)
+{
+    return *(float *)(p - 8);
+}

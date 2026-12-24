@@ -2,6 +2,7 @@
 #include "game/game_flags.h"
 void Chara_RecalcMaxMp(void *, int);
 void Chara_FillMp(void *, int, int);
+
 void Chara_InitMp(void *actor)
 {
     Chara_RecalcMaxMp(actor, 0);

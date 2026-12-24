@@ -6,6 +6,7 @@ extern int g_BattleSuspended;
 extern void *Battle_Get(void);
 extern void Battle_OnResume(void *);
 extern void Battle_OnSuspend(void *);
+
 void Battle_HandleSuspend(void)
 {
     unsigned char a = g_BattleSuspendRequested, b = g_BattleResumeRequested;

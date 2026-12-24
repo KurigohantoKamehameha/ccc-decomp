@@ -32,8 +32,10 @@ int Damage_CalcItem(void *context, int power, Actor *source, Actor *target, Dama
     int amount = (int)(attack * modifier * roll / 256.0f);
     int mp = 0;
     int hp = AtLeast(amount, 0);
-    if (hit->reduction == 1) hp = (int)(hp / 16.0f);
-    else if (hit->reduction == 2) hp = (int)(hp * 0.5f);
+    if (hit->reduction == 1)
+        hp = (int)(hp / 16.0f);
+    else if (hit->reduction == 2)
+        hp = (int)(hp * 0.5f);
     if (drainMp) {
         mp = hp;
         hit->mp = mp;
@@ -46,8 +48,10 @@ int Damage_CalcItem(void *context, int power, Actor *source, Actor *target, Dama
         mp = 0;
     }
     if (drainMp) {
-        if (mp > 0) Chara_AddMp(target, -mp);
-    } else if (hp > 0) Chara_AddHp(target, -hp);
+        if (mp > 0)
+            Chara_AddMp(target, -mp);
+    } else if (hp > 0)
+        Chara_AddHp(target, -hp);
     return result;
 }
 }

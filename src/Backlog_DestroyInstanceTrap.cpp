@@ -1,1 +1,5 @@
-extern "C" void Backlog_DestroyInstanceTrap(void){ for(;;); }
+extern "C" void Backlog_DestroyInstanceTrap(void)
+{
+    for (;;)
+        ;
+}

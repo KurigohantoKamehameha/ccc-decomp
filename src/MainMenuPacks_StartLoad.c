@@ -35,7 +35,8 @@ int MainMenuPacks_StartLoad(CharacterAssets *assets)
     sprintf(assets->playerTexture, s_interface_mainmenu_main_s_02d_txb, assetName, outfit);
     int kind = g_Save.servantId;
     int costume = g_Save.servantCostume;
-    if (kind == 0x26) costume = 0;
+    if (kind == 0x26)
+        costume = 0;
     assetName = Chara_GetSlot(kind);
     if (assetName) {
         sprintf(assets->partnerPack, s_pack_mainmenu_s_02d, assetName, costume);
@@ -46,11 +47,21 @@ int MainMenuPacks_StartLoad(CharacterAssets *assets)
     assets->playerId += outfit;
     assets->playerId <<= 16;
     switch (kind) {
-    case 0x11: assets->partnerId = 0x154; break;
-    case 0x12: assets->partnerId = 0x159; break;
-    case 0x13: assets->partnerId = 0x15E; break;
-    case 0x14: assets->partnerId = 0x163; break;
-    case 0x26: assets->partnerId = 0x185; break;
+    case 0x11:
+        assets->partnerId = 0x154;
+        break;
+    case 0x12:
+        assets->partnerId = 0x159;
+        break;
+    case 0x13:
+        assets->partnerId = 0x15E;
+        break;
+    case 0x14:
+        assets->partnerId = 0x163;
+        break;
+    case 0x26:
+        assets->partnerId = 0x185;
+        break;
     }
     assets->partnerId += costume;
     assets->partnerId <<= 16;

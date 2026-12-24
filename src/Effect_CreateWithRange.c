@@ -5,6 +5,7 @@ void FieldEffect_Add();
 void FieldEffect_FadeByRange();
 void FieldEffect_FadeByRangeOnce();
 void Effect_ApplySpawnParams(Effect *);
+
 Effect *Effect_CreateWithRange(int kind, int mode, Vec2 *v)
 {
     Effect *o = EffectSystem_CreateWithCallback(kind, 1, FieldEffect_Add);

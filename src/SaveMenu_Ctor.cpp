@@ -58,7 +58,8 @@ SaveMenu *SaveMenu_Ctor(SaveMenu *screen, int kind, int first, int second)
         Field_RunScript(2);
         GameState_Set(1);
     }
-    if (SaveMenu_HasTwoEntries(screen)) screen->view = 0;
+    if (SaveMenu_HasTwoEntries(screen))
+        screen->view = 0;
     GameFlagGuard_Set(screen->flagGuard);
     return screen;
 }

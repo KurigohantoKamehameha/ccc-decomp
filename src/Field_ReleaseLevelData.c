@@ -1,9 +1,13 @@
 #include "game/field_file.h"
 #include "game/funcs.h"
 #include "game/protos.h"
+
 struct Arr1 {
     int count;
-    struct E1 { int bankId; } **data;
+
+    struct E1 {
+        int bankId;
+    } **data;
 };
 extern struct Arr1 g_LevelSoundBanks;
 extern FieldPackList g_LevelEffects;
@@ -11,7 +15,9 @@ extern void *g_Sound;
 extern void *g_LevelFile;
 extern unsigned char g_LevelRequested;
 void EffectSystem_RemovePack(void *);
-void Field_ReleaseLevelData(void) {
+
+void Field_ReleaseLevelData(void)
+{
     if (g_LevelSoundBanks.count > 0 && g_LevelSoundBanks.data) {
         int i;
         for (i = 0; i < g_LevelSoundBanks.count; i++) {

@@ -27,6 +27,7 @@ void CharaPack_ResetAll(void);
 void ScreenFilter_Clear(void);
 void EffectSystem_Close(void);
 void GameCamera_Reset(int a);
+
 void FieldScene_Unload(FieldScene *m)
 {
     void *e;

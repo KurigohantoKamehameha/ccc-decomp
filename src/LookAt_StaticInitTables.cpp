@@ -1,5 +1,20 @@
-struct V4 { float x, y, z, w; void Set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; } };
-struct Entry { int p[4]; V4 v;  };
+struct V4 {
+    float x, y, z, w;
+
+    void Set(float a, float b, float c, float d)
+    {
+        x = a;
+        y = b;
+        z = c;
+        w = d;
+    }
+};
+
+struct Entry {
+    int p[4];
+    V4 v;
+};
+
 extern "C" {
 extern Entry D_08A274C0[11];
 extern Entry D_08A27620[12];
@@ -16,6 +31,7 @@ extern Entry D_08A280C0[8];
 extern Entry D_08A281C0[5];
 extern Entry D_08A28260[3];
 }
+
 extern "C" void LookAt_StaticInitTables(void)
 {
     D_08A274C0[0].v.Set(0.0f, 0.0f, 0.0f, 3.14f);

@@ -4,7 +4,10 @@
 struct GfxTextCmd *GfxCmd_New(int);
 void GfxCmd_Push(struct GfxTextCmd *, int, int);
 struct TexColorVertex *sceGuGetMemory(int);
-int Text_Draw(float x, float y, int w, int h, const char *str, int align, unsigned int color, float sx, float sy, int blend, unsigned int f1C, int a7, int s5, int s4, int s3) {
+
+int Text_Draw(float x, float y, int w, int h, const char *str, int align, unsigned int color, float sx, float sy,
+    int blend, unsigned int f1C, int a7, int s5, int s4, int s3)
+{
     if (str) {
         struct GfxTextCmd *o = GfxCmd_New(0x58);
         if (o) {
@@ -27,8 +30,14 @@ int Text_Draw(float x, float y, int w, int h, const char *str, int align, unsign
             o->charTimes = 0;
             o->font = s4;
             o->rubyFont = s3;
-            if (w == -1) o->charWidth = 0x10; else o->charWidth = w;
-            if (h == -1) o->charHeight = 0x18; else o->charHeight = h;
+            if (w == -1)
+                o->charWidth = 0x10;
+            else
+                o->charWidth = w;
+            if (h == -1)
+                o->charHeight = 0x18;
+            else
+                o->charHeight = h;
             o->glyphCount = Text_Parse(str, o->charWidth, o->charHeight, -1, -1, 0, 0, 0, 0, &len, 10);
             o->text = Text_Expand(str, 0, len + 1);
             o->vertices = sceGuGetMemory(o->glyphCount * 0x60);

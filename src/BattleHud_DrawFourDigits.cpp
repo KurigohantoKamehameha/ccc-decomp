@@ -19,14 +19,16 @@ void BattleHud_DrawFourDigits(int value, int origin, int y, unsigned color, int 
         int show = 0;
         int digit = digits[i];
         if (i == 0) {
-            if (digit > 0) show = 1;
+            if (digit > 0)
+                show = 1;
         } else if (i == 3) {
             show = 1;
         } else if (digit > 0 || visible[i - 1]) {
             show = 1;
         }
         int sprite = base + digit;
-        if (show) BattleHud_DrawSprite(x, y, 1.0f, 1.0f, 0.0f, color, 0, 0, sprite, 0, priority, 1, 1);
+        if (show)
+            BattleHud_DrawSprite(x, y, 1.0f, 1.0f, 0.0f, color, 0, 0, sprite, 0, priority, 1, 1);
         visible[i] = show;
         x += 11;
     }

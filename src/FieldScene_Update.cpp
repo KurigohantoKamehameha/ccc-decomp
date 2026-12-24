@@ -10,8 +10,11 @@ struct Pad {
     int f4C;
     char p50[0x14];
     int f64;
+
     bool A() const { return f4C == 0; }
+
     bool B() const { return f64 == 0; }
+
     bool C() const { return f14 == 0; }
 };
 
@@ -26,6 +29,7 @@ struct Field {
     char script[0xE0];
     char battleParam[0x94];
     int fadeOutFrames;
+
     bool Is80() const { return (flags & 0x80) != 0; }
 };
 
@@ -77,13 +81,15 @@ void BgField_ReleaseMapPak(void);
 void Field_ReleaseLevelIfChanged(void);
 void Field_ReleaseResidentIfChanged(void);
 
-void FieldScene_Update(Field *s) {
+void FieldScene_Update(Field *s)
+{
     switch (s->state) {
     case 0:
         break;
     case 1: {
         int n = 3;
-        if (Field_RequestResidentPak(s->areaId)) n = 2;
+        if (Field_RequestResidentPak(s->areaId))
+            n = 2;
         s->state = n;
         break;
     }
@@ -95,7 +101,8 @@ void FieldScene_Update(Field *s) {
         break;
     case 3: {
         int n = 5;
-        if (Field_RequestLevelPak(s->areaId)) n = 4;
+        if (Field_RequestLevelPak(s->areaId))
+            n = 4;
         s->state = n;
         break;
     }
@@ -123,7 +130,8 @@ void FieldScene_Update(Field *s) {
             if (ScreenFx_IsFadeDone() && ScreenFx_IsFieldFadeDone() && g_GameState.pauseMode == 0 && !Event_Get()) {
                 Field_UpdateObjectiveTimer();
                 if (!(g_GameState.flags & GAME_BATTLE_PENDING) && g_Pad.A()) {
-                    if (!(s->flags & 1)) return;
+                    if (!(s->flags & 1))
+                        return;
                     if (!(g_GameState.flags & 0x4000)) {
                         Actor *a = Actor_FindByKind(0);
                         if (a && !(a->stateFlags & 2)) {
@@ -138,29 +146,35 @@ void FieldScene_Update(Field *s) {
                         }
                     }
                 } else if (!(g_GameState.flags & GAME_BATTLE_PENDING) && g_Pad.B()) {
-                    if (!(s->flags & 1)) return;
+                    if (!(s->flags & 1))
+                        return;
                     if (g_GameState.flags & GAME_DUNGEON) {
                         if (!Flag_Get(0x44)) {
                             Field_HideObjective();
                             if (!(g_GameState.flags & 0x8000)) {
                                 Actor *a = Actor_FindByKind(0);
-                                if (a && !(a->stateFlags & 2) && DungeonMenu_Show()) GameState_Set(1);
+                                if (a && !(a->stateFlags & 2) && DungeonMenu_Show())
+                                    GameState_Set(1);
                             }
                         }
                     } else if (!Flag_Get(0x40)) {
                         Field_HideObjective();
-                        if (Select_Show()) GameState_Set(1);
+                        if (Select_Show())
+                            GameState_Set(1);
                     }
                 } else if (!(g_GameState.flags & GAME_BATTLE_PENDING) && g_Pad.C()) {
-                    if (!(s->flags & 1)) return;
+                    if (!(s->flags & 1))
+                        return;
                     Field_ShowObjective();
                 }
             }
         } else {
-            if (g_GameState.pauseMode) return;
+            if (g_GameState.pauseMode)
+                return;
             if (g_Pad.B() & !s->Is80()) {
                 unsigned int f = g_GameState.flags;
-                if (!(f & 0x100000) && !(f & 0x40200)) Backlog_OpenCurrent();
+                if (!(f & 0x100000) && !(f & 0x40200))
+                    Backlog_OpenCurrent();
             }
         }
         {
@@ -170,7 +184,8 @@ void FieldScene_Update(Field *s) {
                 g_GameState.pauseMode = 0;
                 g_GameState.flags = f & ~4;
                 v = 0;
-                if (s->enemyKind == 2 || s->enemyKind == 3) v = 0x20000000;
+                if (s->enemyKind == 2 || s->enemyKind == 3)
+                    v = 0x20000000;
                 FieldObj_DeleteByFlags(v);
                 DungeonHud_ClearLog();
                 DungeonNext_Hide(DungeonNext_Get());
@@ -181,13 +196,15 @@ void FieldScene_Update(Field *s) {
             if (!(s->flags & 0x80) && !(f & 0x20000000)) {
                 FieldScene_UpdatePadToggle(s);
                 if (!Event_Get()) {
-                    if (g_GameState.pauseMode == 0) Script_Update((Script *)s->script, 0);
+                    if (g_GameState.pauseMode == 0)
+                        Script_Update((Script *)s->script, 0);
                     RenderTask_UpdateAll(s->script);
                 }
             }
         }
         MainMenu_UpdateDigits(MainMenu_GetInstance());
-        if (g_GameState.pauseMode == 0 && !Event_IsActive()) FieldStatus_Update();
+        if (g_GameState.pauseMode == 0 && !Event_IsActive())
+            FieldStatus_Update();
         break;
     case 8:
         if (!Event_Get()) {
@@ -216,6 +233,7 @@ void FieldScene_Update(Field *s) {
         }
         break;
     }
-    if (Event_Get()) Event_Update(Event_Get());
+    if (Event_Get())
+        Event_Update(Event_Get());
 }
 }

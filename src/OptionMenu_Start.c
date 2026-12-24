@@ -2,6 +2,7 @@
 
 extern OptionMenu *g_OptionMenu;
 extern void OptionMenu_SetParam(void *, OptionMenuParams *);
+
 void OptionMenu_Start(void)
 {
     OptionMenuParams p;

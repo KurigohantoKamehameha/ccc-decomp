@@ -1,9 +1,15 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct { void *left, *right; } Assets;
+
+typedef struct {
+    void *left, *right;
+} Assets;
+
 extern Assets g_InfoMatPopText;
-extern const char s_interface_infomatpop_0000_dat[1], s_interface_infomatpop_0000_mob[1], s_interface_infomatpop_0000_txb[1], s_interface_infomatpop_msg_bin[1];
+extern const char s_interface_infomatpop_0000_dat[1], s_interface_infomatpop_0000_mob[1],
+    s_interface_infomatpop_0000_txb[1], s_interface_infomatpop_msg_bin[1];
 extern void LayoutRes_CenterScripts(int);
+
 unsigned char InfoMatPop_LoadAssets(void)
 {
     Assets *assets = &g_InfoMatPopText;

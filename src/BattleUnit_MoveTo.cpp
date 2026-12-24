@@ -1,6 +1,40 @@
 #include "game/vec_copy.h"
-struct Unit { int actor; Unit *foe, *master, *servant; int prop, side, kind, charaId, state; char p[0xC]; Pos3 pos; void SetP(const Pos3 &v) { pos = v; } int K() const { return state; } Unit *F4() const { return foe; } };
-struct Battle { char p[0xF4]; Unit *side[2]; char q[0x228]; int actionIdx; char r[0xE0]; int actions[1]; int At(int i) { int *t = actions; return t[i]; } Unit *Side(int i) { Unit **t = side; return t[i]; } };
+
+struct Unit {
+    int actor;
+    Unit *foe, *master, *servant;
+    int prop, side, kind, charaId, state;
+    char p[0xC];
+    Pos3 pos;
+
+    void SetP(const Pos3 &v) { pos = v; }
+
+    int K() const { return state; }
+
+    Unit *F4() const { return foe; }
+};
+
+struct Battle {
+    char p[0xF4];
+    Unit *side[2];
+    char q[0x228];
+    int actionIdx;
+    char r[0xE0];
+    int actions[1];
+
+    int At(int i)
+    {
+        int *t = actions;
+        return t[i];
+    }
+
+    Unit *Side(int i)
+    {
+        Unit **t = side;
+        return t[i];
+    }
+};
+
 extern "C" {
 Battle *Battle_Get(void);
 bool BattleUnit_CheckCond(Unit *, int);
@@ -12,9 +46,36 @@ void Vfpu_Vec3Scale(Pos3 *, const Pos3 *, float);
 void Vfpu_Vec3Add(Pos3 *, const Pos3 *, const Pos3 *);
 void Battle_GetBasePositions(Battle *, int, Pos3 *, Pos3 *);
 }
-inline void Norm(Pos3 &d, const Pos3 &a) { Pos3 t; Vfpu_Vec3Normalize(&t, &a); d.x = t.x; d.y = t.y; d.z = t.z; }
-inline void Scale(Pos3 &d, const Pos3 &a, float k) { Pos3 t; Vfpu_Vec3Scale(&t, &a, k); d.x = t.x; d.y = t.y; d.z = t.z; }
-inline void Add(Pos3 &d, const Pos3 &a, const Pos3 &b) { Pos3 r, t; const Pos3 *q = &b; Vfpu_Vec3Add(&t, &a, q); r.x = t.x; r.y = t.y; r.z = t.z; d = r; }
+
+inline void Norm(Pos3 &d, const Pos3 &a)
+{
+    Pos3 t;
+    Vfpu_Vec3Normalize(&t, &a);
+    d.x = t.x;
+    d.y = t.y;
+    d.z = t.z;
+}
+
+inline void Scale(Pos3 &d, const Pos3 &a, float k)
+{
+    Pos3 t;
+    Vfpu_Vec3Scale(&t, &a, k);
+    d.x = t.x;
+    d.y = t.y;
+    d.z = t.z;
+}
+
+inline void Add(Pos3 &d, const Pos3 &a, const Pos3 &b)
+{
+    Pos3 r, t;
+    const Pos3 *q = &b;
+    Vfpu_Vec3Add(&t, &a, q);
+    r.x = t.x;
+    r.y = t.y;
+    r.z = t.z;
+    d = r;
+}
+
 extern "C" int BattleUnit_MoveTo(Unit *unit, int mode, int kind, int id, float x, float y, float z)
 {
     Battle *b = Battle_Get();

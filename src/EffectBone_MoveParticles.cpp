@@ -1,15 +1,69 @@
 typedef signed char signed_char;
-struct __attribute__((aligned(16))) Mi { int m[16]; };
-struct __attribute__((aligned(16))) Mt { float m[3][4]; float x, y, z, w; };
-struct Obj { char pad0[0x92]; short trackIds[32]; };
-struct Nd { char pad0[0x8]; short emitterIds[33]; char pad4A[0x1]; unsigned char emitterCount; char pad4C[0x14]; };
-struct Lk { int a; };
-struct Tg { char pad0[0xE0]; Lk particles; };
-struct Yv { char pad0[0x30]; float x; float y; float z; };
-struct Xn { char pad0[0x40]; Mi matrix; char pad80[0x124]; int* model; char pad1A8[0x94]; signed_char state; signed_char flags; short node; };
+
+struct __attribute__((aligned(16))) Mi {
+    int m[16];
+};
+
+struct __attribute__((aligned(16))) Mt {
+    float m[3][4];
+    float x, y, z, w;
+};
+
+struct Obj {
+    char pad0[0x92];
+    short trackIds[32];
+};
+
+struct Nd {
+    char pad0[0x8];
+    short emitterIds[33];
+    char pad4A[0x1];
+    unsigned char emitterCount;
+    char pad4C[0x14];
+};
+
+struct Lk {
+    int a;
+};
+
+struct Tg {
+    char pad0[0xE0];
+    Lk particles;
+};
+
+struct Yv {
+    char pad0[0x30];
+    float x;
+    float y;
+    float z;
+};
+
+struct Xn {
+    char pad0[0x40];
+    Mi matrix;
+    char pad80[0x124];
+    int *model;
+    char pad1A8[0x94];
+    signed_char state;
+    signed_char flags;
+    short node;
+};
+
 extern "C" {
-Mi EffectBone_GetTranslation(Obj *); void EffectContext_UpdateFrustum(void); void EffectContext_BeginUpdate(Obj *); Nd *EffectTrackPool_Get(short); Tg *EmitterPool_Get(short); Xn *ParticleList_First(void *); Xn *ParticleList_Next(void *);
-void Vfpu_Mat4Copy(Mt *, Mi *); Yv *ParticlePool_GetMatrix(short); void EffectModel_SetScale(int *, float, float, float); void EffectModel_SetRotation(int *, Yv *); void EffectModel_UpdateMatrix(int *); void Emitter_BuildQuads(Tg *);
+Mi EffectBone_GetTranslation(Obj *);
+void EffectContext_UpdateFrustum(void);
+void EffectContext_BeginUpdate(Obj *);
+Nd *EffectTrackPool_Get(short);
+Tg *EmitterPool_Get(short);
+Xn *ParticleList_First(void *);
+Xn *ParticleList_Next(void *);
+void Vfpu_Mat4Copy(Mt *, Mi *);
+Yv *ParticlePool_GetMatrix(short);
+void EffectModel_SetScale(int *, float, float, float);
+void EffectModel_SetRotation(int *, Yv *);
+void EffectModel_UpdateMatrix(int *);
+void Emitter_BuildQuads(Tg *);
+
 int EffectBone_MoveParticles(Obj *o)
 {
     if (o) {

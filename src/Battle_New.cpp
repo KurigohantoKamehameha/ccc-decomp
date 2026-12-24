@@ -3,6 +3,7 @@ struct T;
 extern "C" T *g_Battle;
 extern "C" void Battle_Ctor(T *, int);
 extern "C" void Battle_NewStub(void);
+
 extern "C" bool Battle_New(int a)
 {
     if (!g_Battle) {

@@ -26,7 +26,8 @@ void Gallery_SetPage(GalleryScreen *gallery, int page)
 {
     GalleryPart *parts = 0;
     int count = 0;
-    if (!Gallery_GetPageTable(gallery, page, &parts, &count)) return;
+    if (!Gallery_GetPageTable(gallery, page, &parts, &count))
+        return;
     Layout *layout = &gallery->layout;
     int pageBase = 0x1340017;
     Layout_SetPartNamed(layout, g_GalleryPage01Part, page + pageBase);
@@ -50,6 +51,7 @@ void Gallery_SetPage(GalleryScreen *gallery, int page)
                 break;
             }
         }
-        if (!found) Layout_SetPartImageNamed(layout, name, 0x2EE0005);
+        if (!found)
+            Layout_SetPartImageNamed(layout, name, 0x2EE0005);
     }
 }

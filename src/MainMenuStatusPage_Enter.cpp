@@ -1,4 +1,7 @@
-struct S { int v; };
+struct S {
+    int v;
+};
+
 extern "C" void MainMenuStatusPage_Enter(S *s)
 {
     s->v = 0;

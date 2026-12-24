@@ -1,5 +1,6 @@
 #include "game/text_scroll.h"
 #include "game/mob_layout.h"
+
 struct Sub1 {
     int flags;
     int frame;
@@ -18,19 +19,26 @@ struct Sub1 {
     char pad9C[0x18];
     float baseScaleY;
     char padB8[0xCC];
+
     union {
         unsigned int color;
-        struct { unsigned char r, g, b, a; } c;
+
+        struct {
+            unsigned char r, g, b, a;
+        } c;
     } u;
 };
 
 extern int g_DialogTextLayer;
 extern int g_DialogWindowLayer;
 extern int g_DialogOutline;
-void Text_DrawFormatted(float, float, float, float, int, int, int, int, int, int, int, int, unsigned int, int, int, int, int, int, int);
+void Text_DrawFormatted(
+    float, float, float, float, int, int, int, int, int, int, int, int, unsigned int, int, int, int, int, int, int);
 void *SkillIcon_Get(void);
 void SkillIcon_RequestFromDialog(void *);
-int DialogBox_DrawText(struct MobLayout *a0, struct Sub1 *a1) {
+
+int DialogBox_DrawText(struct MobLayout *a0, struct Sub1 *a1)
+{
     struct TextScroll *info = a1->scroll;
     void *p;
     if (!info) {
@@ -42,30 +50,26 @@ int DialogBox_DrawText(struct MobLayout *a0, struct Sub1 *a1) {
             for (y = -1; y < 2; y++) {
                 for (x = -1; x < 2; x++) {
                     if (x || y) {
-                        Text_DrawFormatted(
-                            a1->baseX + (float)(x * 2), a1->baseY + (float)(y * 2),
-                            a1->baseScaleX, a1->baseScaleY,
-                            info->width, info->height, info->fadeSpan << 8, info->charDelay << 8,
-                            info->position, info->wrap, a1->data, info->align | 0x40,
-                            (unsigned int)a1->u.c.a << 24, 0, a1->frame, a0->layer, a1->priority, 0, 0);
+                        Text_DrawFormatted(a1->baseX + (float)(x * 2), a1->baseY + (float)(y * 2), a1->baseScaleX,
+                            a1->baseScaleY, info->width, info->height, info->fadeSpan << 8, info->charDelay << 8,
+                            info->position, info->wrap, a1->data, info->align | 0x40, (unsigned int)a1->u.c.a << 24, 0,
+                            a1->frame, a0->layer, a1->priority, 0, 0);
                     }
                 }
             }
         }
-        Text_DrawFormatted(
-            a1->baseX, a1->baseY,
-            a1->baseScaleX, a1->baseScaleY,
-            info->width, info->height, info->fadeSpan << 8, info->charDelay << 8,
-            info->position, info->wrap, a1->data, info->align | 0x80,
+        Text_DrawFormatted(a1->baseX, a1->baseY, a1->baseScaleX, a1->baseScaleY, info->width, info->height,
+            info->fadeSpan << 8, info->charDelay << 8, info->position, info->wrap, a1->data, info->align | 0x80,
             a1->u.color, 0, a1->frame, a0->layer, a1->priority, 0, 0);
     } else {
         int lim;
-        if (g_DialogTextLayer < g_DialogWindowLayer) { lim = g_DialogWindowLayer; } else { lim = g_DialogTextLayer; }
-        Text_DrawFormatted(
-            a1->baseX, a1->baseY,
-            a1->baseScaleX, a1->baseScaleY,
-            info->width, info->height, info->fadeSpan << 8, info->charDelay << 8,
-            info->position, info->wrap, a1->data, info->align | 0x80,
+        if (g_DialogTextLayer < g_DialogWindowLayer) {
+            lim = g_DialogWindowLayer;
+        } else {
+            lim = g_DialogTextLayer;
+        }
+        Text_DrawFormatted(a1->baseX, a1->baseY, a1->baseScaleX, a1->baseScaleY, info->width, info->height,
+            info->fadeSpan << 8, info->charDelay << 8, info->position, info->wrap, a1->data, info->align | 0x80,
             a1->u.color, 0, a1->frame, lim + 1, a1->priority, 0, 0);
     }
     p = SkillIcon_Get();

@@ -1,9 +1,50 @@
-typedef struct FileData { void *buf; int bufSize; int size; int unk; } FileData;
-typedef struct Param { char p0[0x30]; int mode; char p34[0x550]; FileData icon0; FileData icon1; FileData pic1; FileData snd0; FileData *data; } Param;
-typedef struct Img { void *buf; int size; } Img;
-typedef struct Data { void *buf; int bufSize; int size; int unk; int unk2; } Data;
-typedef struct Info { char p0[8]; char data[0x2C]; int clearCount; } Info;
-typedef struct Ctx { Info *info; char p4[0x608]; Img icon0; Img icon1; Img pic1; Img snd0; Data data; int dataSize; } Ctx;
+typedef struct FileData {
+    void *buf;
+    int bufSize;
+    int size;
+    int unk;
+} FileData;
+
+typedef struct Param {
+    char p0[0x30];
+    int mode;
+    char p34[0x550];
+    FileData icon0;
+    FileData icon1;
+    FileData pic1;
+    FileData snd0;
+    FileData *data;
+} Param;
+
+typedef struct Img {
+    void *buf;
+    int size;
+} Img;
+
+typedef struct Data {
+    void *buf;
+    int bufSize;
+    int size;
+    int unk;
+    int unk2;
+} Data;
+
+typedef struct Info {
+    char p0[8];
+    char data[0x2C];
+    int clearCount;
+} Info;
+
+typedef struct Ctx {
+    Info *info;
+    char p4[0x608];
+    Img icon0;
+    Img icon1;
+    Img pic1;
+    Img snd0;
+    Data data;
+    int dataSize;
+} Ctx;
 struct Save;
 extern struct Save g_Save;
 extern char D_67418[];
@@ -11,6 +52,7 @@ void sceVfpuMemcpy(void *, const void *, int);
 void sceVfpuMemset(void *, int, int);
 void SaveData_FormatSfo(Ctx *, Param *);
 void *SaveData_LoadIconFile(Ctx *, int, int *);
+
 void SaveDialog_SetupSave(Ctx *c, Param *p)
 {
     p->mode = 5;
@@ -22,8 +64,10 @@ void SaveDialog_SetupSave(Ctx *c, Param *p)
     c->data.size = c->dataSize;
     c->data.unk2 = 0;
     p->data = (FileData *)&c->data;
-    if (!c->info->clearCount) c->icon0.buf = SaveData_LoadIconFile(c, 0, &c->icon0.size);
-    else c->icon0.buf = SaveData_LoadIconFile(c, 1, &c->icon0.size);
+    if (!c->info->clearCount)
+        c->icon0.buf = SaveData_LoadIconFile(c, 0, &c->icon0.size);
+    else
+        c->icon0.buf = SaveData_LoadIconFile(c, 1, &c->icon0.size);
     c->icon1.buf = 0;
     c->pic1.buf = SaveData_LoadIconFile(c, 4, &c->pic1.size);
     c->snd0.buf = 0;

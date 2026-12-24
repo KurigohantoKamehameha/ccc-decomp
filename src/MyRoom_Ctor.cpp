@@ -1,8 +1,10 @@
 #include "game/funcs.h"
 #include "game/layout.h"
 #include "game/my_room.h"
+
 struct MyRoomItemView : MyRoomItem {
-    void clear() {
+    void clear()
+    {
         name = 0;
         part = 0;
         part2 = 0;
@@ -13,8 +15,8 @@ struct MyRoomItemView : MyRoomItem {
         costumeId = -1;
     }
 };
-extern "C" {
 
+extern "C" {
 
 typedef struct {
     char pad00[0x44];
@@ -50,6 +52,7 @@ typedef struct {
     unsigned char ready;
     unsigned char iconVisible;
 } Menu;
+
 extern char D_08A2CEF0[1];
 extern void *g_RootTask;
 extern char D_089BCDB0[1];
@@ -67,11 +70,13 @@ extern void MyRoom_BuildItemsMale(Menu *);
 extern void MyRoom_BuildItemsFemale(Menu *);
 extern void Task_SetPriority(Menu *, int);
 extern void MyRoom_SetState(void *, const char *, int);
-#define CLEAR_ITEMS(arr, n) \
-    for (unsigned int i = 0; i < (n); i++) { \
-        (arr)[i].clear(); \
+#define CLEAR_ITEMS(arr, n)                                                                                            \
+    for (unsigned int i = 0; i < (n); i++) {                                                                           \
+        (arr)[i].clear();                                                                                              \
     }
-Menu *MyRoom_Ctor(Menu *s) {
+
+Menu *MyRoom_Ctor(Menu *s)
+{
     Task_Ctor(s, 0);
     s->vtable = D_08A2CEF0;
     Layout_Init(s->background);
@@ -123,5 +128,4 @@ Menu *MyRoom_Ctor(Menu *s) {
     MyRoom_SetState(p110, D_089BCDB0, 0);
     return s;
 }
-
 }

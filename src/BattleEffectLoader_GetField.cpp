@@ -1,4 +1,8 @@
-struct S1 { char pad0[0x390]; int fields[1]; };
+struct S1 {
+    char pad0[0x390];
+    int fields[1];
+};
+
 extern "C" int BattleEffectLoader_GetField(S1 *p0, int p1)
 {
     if (p1 < 0) {

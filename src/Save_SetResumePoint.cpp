@@ -8,8 +8,20 @@ void Flag_Set(int, int);
 int Flag_Get(int);
 void Var_Set(int, int);
 }
-inline int Fix(int v) { int r = -1; if (v >= 0) r = v; return r; }
-inline int Clamp(const int &v, const int &lo, const int &hi) { return v < lo ? lo : hi < v ? hi : v; }
+
+inline int Fix(int v)
+{
+    int r = -1;
+    if (v >= 0)
+        r = v;
+    return r;
+}
+
+inline int Clamp(const int &v, const int &lo, const int &hi)
+{
+    return v < lo ? lo : hi < v ? hi : v;
+}
+
 extern "C" void Save_SetResumePoint(int mode, int a, int b)
 {
     g_Save.startFlags &= ~7;

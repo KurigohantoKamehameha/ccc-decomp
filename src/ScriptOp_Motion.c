@@ -21,6 +21,7 @@ void TextTask_SetSize(RenderTask *r, int a, int b);
 void ScreenFilter_Set(char *p);
 void ScriptOp_Motion67Stub(Script *s, RenderTask *r);
 void DialogBox_SetOutline(int a);
+
 int *ScriptOp_Motion(Script *s)
 {
     int x;
@@ -235,11 +236,10 @@ int *ScriptOp_Motion(Script *s)
         s->pc += 3;
         break;
     }
-    case 59:
-        {
-            int o1 = s->pc[1];
-            ScriptOp_Motion59Stub(s->base + o1, s->base + s->pc[2]);
-        }
+    case 59: {
+        int o1 = s->pc[1];
+        ScriptOp_Motion59Stub(s->base + o1, s->base + s->pc[2]);
+    }
         s->pc += 3;
         break;
     case 60: {
@@ -295,11 +295,10 @@ int *ScriptOp_Motion(Script *s)
         s->pc += 4;
         break;
     }
-    case 66:
-        {
-            int off = s->pc[1];
-            ScreenFilter_Set(s->base + off);
-        }
+    case 66: {
+        int off = s->pc[1];
+        ScreenFilter_Set(s->base + off);
+    }
         s->pc += 2;
         break;
     case 67: {

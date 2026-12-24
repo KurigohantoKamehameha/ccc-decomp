@@ -1,3 +1,6 @@
 #include "game/dungeon_select.h"
 
-extern "C" void DungeonSelect_SetPhase(DungeonSelect* s, int x){ s->phase = x; }
+extern "C" void DungeonSelect_SetPhase(DungeonSelect *s, int x)
+{
+    s->phase = x;
+}

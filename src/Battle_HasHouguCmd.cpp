@@ -5,7 +5,8 @@ int BattleCmd_IsHougu(int);
 int Battle_HasHouguCmd(int index, unsigned char includeUsed)
 {
     Battle *battle = Battle_Get();
-    if (!battle) return 0;
+    if (!battle)
+        return 0;
     int found = 0;
     int i = 0;
     BattleSide *sides = battle->side;

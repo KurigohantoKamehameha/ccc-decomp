@@ -1,11 +1,38 @@
 #include "game/layout.h"
 
-struct B0 { char p[0x44]; virtual void v0(); virtual void v1(); };
-struct B : B0 { char q[0x50 - 0x48]; };
-struct C { float a; float b; } __attribute__((aligned(16)));
-struct O { char p[0x50]; char layout[0x60]; B b[4]; char q[0x200 - 0x1F0]; int phase; char r[4]; char text[0x14]; int iconCount; };
-extern "C" float g_LayoutTextOffsetY; extern "C" char s_font_00_2[1]; extern "C" float g_LayoutTextScale[1];
-extern "C" void Layout_Draw(void *); extern "C" unsigned char *Chunk_Find(void *, int); extern "C" void Layout_DrawTextNamed(void *, char *, float *, unsigned char *, C *, int, int, int, int);
+struct B0 {
+    char p[0x44];
+    virtual void v0();
+    virtual void v1();
+};
+
+struct B : B0 {
+    char q[0x50 - 0x48];
+};
+
+struct C {
+    float a;
+    float b;
+} __attribute__((aligned(16)));
+
+struct O {
+    char p[0x50];
+    char layout[0x60];
+    B b[4];
+    char q[0x200 - 0x1F0];
+    int phase;
+    char r[4];
+    char text[0x14];
+    int iconCount;
+};
+
+extern "C" float g_LayoutTextOffsetY;
+extern "C" char s_font_00_2[1];
+extern "C" float g_LayoutTextScale[1];
+extern "C" void Layout_Draw(void *);
+extern "C" unsigned char *Chunk_Find(void *, int);
+extern "C" void Layout_DrawTextNamed(void *, char *, float *, unsigned char *, C *, int, int, int, int);
+
 extern "C" void InfoMatPop_Draw(O *o)
 {
     if (o->phase != 4) {
@@ -13,7 +40,8 @@ extern "C" void InfoMatPop_Draw(O *o)
         unsigned char *ch;
         C c;
         Layout_Draw(o->layout);
-        for (i = 0; i < o->iconCount; i++) o->b[i].v1();
+        for (i = 0; i < o->iconCount; i++)
+            o->b[i].v1();
         ch = Chunk_Find(o->text, 0);
         c.a = 0;
         c.b = g_LayoutTextOffsetY;

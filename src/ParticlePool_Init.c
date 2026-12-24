@@ -1,9 +1,15 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct Mtx { float m[16]; int pad[4]; } Mtx;
+
+typedef struct Mtx {
+    float m[16];
+    int pad[4];
+} Mtx;
+
 extern Mtx *D_08AF08F8;
 int ParticlePool_InitList(int a, int n);
 void sceVfpuMemset(void *p, int c, int n);
+
 Mtx *ParticlePool_Init(int a, int n)
 {
     int i;

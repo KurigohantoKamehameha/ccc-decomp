@@ -1,7 +1,6 @@
 #include "game/effect.h"
 #include "game/effect_track.h"
 
-
 void Effect_UpdateFlags(Effect *);
 void Effect_UpdateMatrix(Effect *);
 void EffectContext_UpdateFrustum(void);
@@ -10,9 +9,12 @@ struct EffectTrack *EffectTrackPool_Get(short);
 int EffectTrack_Update(struct EffectTrack *, unsigned int, int, float);
 void Effect_FreeTracks(Effect *);
 void Effect_Delete(Effect *);
-void Effect_Update(Effect *o, float dt) {
+
+void Effect_Update(Effect *o, float dt)
+{
     if (o->updateCallback && !(o->callbackFlags & 1)) {
-        if (!(*(int (**)(Effect *, void *))&o->updateCallback)(o, o->updateArg)) return;
+        if (!(*(int (**)(Effect *, void *))&o->updateCallback)(o, o->updateArg))
+            return;
     }
     if (o->trackCount && !(o->flags & 0x2000)) {
         int active = 0;

@@ -2,10 +2,14 @@
 #include "game/protos.h"
 #include "game/vec.h"
 
-struct __attribute__((aligned(16))) M3 { float m[12]; };
+struct __attribute__((aligned(16))) M3 {
+    float m[12];
+};
+
 extern "C" Mat4 *EffectCamera_GetView(Mat4 *);
 extern "C" Mat4 *EffectCamera_GetProjection(Mat4 *);
 extern "C" void Mat4_TransformPoint(Vec3 *, Vec3 *, Mat4 *);
+
 extern "C" Vec3 *EffectCamera_ProjectPoint(Vec3 *out, Vec3 *in)
 {
     Mat4 proj;
@@ -21,7 +25,8 @@ extern "C" Vec3 *EffectCamera_ProjectPoint(Vec3 *out, Vec3 *in)
     q.x = p.x;
     q.y = p.y;
     q.z = p.z;
-    if (q.z == 0.0f) return 0;
+    if (q.z == 0.0f)
+        return 0;
     float w = 1.0f / -q.z;
     Mat4_TransformPoint(&q, &q, EffectCamera_GetProjection(&cam));
     Vfpu_Vec3Scale(&q, &q, w);

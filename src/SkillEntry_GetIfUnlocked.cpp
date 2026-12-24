@@ -1,5 +1,13 @@
-struct Item { short id, count; };
-struct Rec { short v[5]; short id, count; short w[3]; };
+struct Item {
+    short id, count;
+};
+
+struct Rec {
+    short v[5];
+    short id, count;
+    short w[3];
+};
+
 extern "C" int SkillEntry_GetIfUnlocked(Item *item, int n, bool any)
 {
     Rec it;

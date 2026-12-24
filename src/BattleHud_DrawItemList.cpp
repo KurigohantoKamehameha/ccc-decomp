@@ -2,7 +2,16 @@
 #include "game/battle_hud.h"
 #include "game/types.h"
 #include "game/vec_copy.h"
-struct __attribute__((aligned(16))) P2 { float x, y; P2() { x = 0; y = 0; } };
+
+struct __attribute__((aligned(16))) P2 {
+    float x, y;
+
+    P2()
+    {
+        x = 0;
+        y = 0;
+    }
+};
 
 extern "C" {
 extern const char s_icon[1], s_list_font[1], s_list_no_00[1], s_stock[1];
@@ -14,6 +23,7 @@ void Layout_GetPartPos(Layout *, int, P2 *);
 int Flag_Get(int);
 void *Item_GetOwnedInCategory(int, int, int *);
 void BattleHud_DrawItemRow(int, int, int, int, int, int, int, int, void *, int, bool, int, int, int);
+
 void BattleHud_DrawItemList(BattleHud *hud)
 {
     Pos3W v(0, 0, 0);
@@ -38,7 +48,8 @@ void BattleHud_DrawItemList(BattleHud *hud)
             col = c.a << 24 | 0x969696;
         void *it = Item_GetOwnedInCategory((int)((unsigned)top + i), 0, &count);
         if (it) {
-            BattleHud_DrawItemRow(a.x, a.y, b.x, b.y, d.x, d.y, e.x, e.y, it, i, hud->supportKind[hud->supportRow] == i, count, col, *(int *)&c);
+            BattleHud_DrawItemRow(a.x, a.y, b.x, b.y, d.x, d.y, e.x, e.y, it, i, hud->supportKind[hud->supportRow] == i,
+                count, col, *(int *)&c);
             none = 0;
         }
     }

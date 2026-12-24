@@ -7,13 +7,12 @@ void Layout_PlayMotion(Layout *, int, int, int);
 bool Layout_IsMotionStopAt(Layout *, int);
 extern int g_LayoutHidden;
 }
+
 extern "C" bool InfoMatrixEx_IsMotionStop(InfoMatrix *matrix, int step)
 {
-    switch (step)
-    {
+    switch (step) {
     case 0:
-        if (Layout_IsMotionStop(&matrix->mainLayout))
-        {
+        if (Layout_IsMotionStop(&matrix->mainLayout)) {
             Layout_ClearFlags(&matrix->tabLayout, g_LayoutHidden);
             Layout_PlayMotion(&matrix->tabLayout, 6, 0, 0);
         }
@@ -25,14 +24,13 @@ extern "C" bool InfoMatrixEx_IsMotionStop(InfoMatrix *matrix, int step)
             return true;
         break;
     case 2:
-        if (matrix->openedFromGame == 0)
-        {
-            if (Layout_IsMotionStopAt(&matrix->mainLayout, 2) && Layout_IsMotionStopAt(&matrix->layout, 2) && Layout_IsMotionStopAt(&matrix->tabLayout, 8))
+        if (matrix->openedFromGame == 0) {
+            if (Layout_IsMotionStopAt(&matrix->mainLayout, 2) && Layout_IsMotionStopAt(&matrix->layout, 2) &&
+                Layout_IsMotionStopAt(&matrix->tabLayout, 8))
                 return true;
-        }
-        else
-        {
-            if (Layout_IsMotionStopAt(&matrix->mainLayout, 1) && Layout_IsMotionStopAt(&matrix->layout, 3) && Layout_IsMotionStopAt(&matrix->tabLayout, 9))
+        } else {
+            if (Layout_IsMotionStopAt(&matrix->mainLayout, 1) && Layout_IsMotionStopAt(&matrix->layout, 3) &&
+                Layout_IsMotionStopAt(&matrix->tabLayout, 9))
                 return true;
         }
         break;

@@ -1,10 +1,15 @@
 #include "game/choice.h"
 #include "game/types.h"
-typedef struct LayoutSlot { int f0; void *mob; } LayoutSlot;
+
+typedef struct LayoutSlot {
+    int f0;
+    void *mob;
+} LayoutSlot;
 
 extern char D_089BCD28[1], D_089BCD34[1], D_089BCD18[1];
 int Mob_FindPart(void *, const char *);
 void Mob_SetPartOffset(void *, int, Vec4 *);
+
 void Choice_PositionCursor(Choice *screen)
 {
     Vec4 position;

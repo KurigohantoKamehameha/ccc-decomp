@@ -2,23 +2,106 @@
 #include "game/vec_copy.h"
 
 extern "C" {
-void Vfpu_Vec3Sub(Pos3W *, const Pos3W *, const Pos3W *); void Vfpu_Vec3Add(Pos3W *, const Pos3W *, const Pos3W *); void Vfpu_Vec3Scale(Pos3W *, const Pos3W *, float); void Vfpu_Vec3Normalize(Pos3W *, const Pos3W *);
+void Vfpu_Vec3Sub(Pos3W *, const Pos3W *, const Pos3W *);
+void Vfpu_Vec3Add(Pos3W *, const Pos3W *, const Pos3W *);
+void Vfpu_Vec3Scale(Pos3W *, const Pos3W *, float);
+void Vfpu_Vec3Normalize(Pos3W *, const Pos3W *);
 }
 
-struct R { int frame; BattleUnit *source; int sound, bone, effect, addsEffect, action; Pos3W v; unsigned char applies, mode; R(const R &o) : frame(o.frame), source(o.source), sound(o.sound), bone(o.bone), effect(o.effect), addsEffect(o.addsEffect), action(o.action), v(o.v), applies(o.applies), mode(o.mode) {} R() {} };
-struct A { unsigned char preview; int skill, crit, hp, mp, reduction; float magicAttackMod, magicDefenseMod, attackMod, defenseMod, critMod, targetCritMod, multiplier; int damageCut, startHp; };
-struct Bb { unsigned char preview; int v[16]; };
+struct R {
+    int frame;
+    BattleUnit *source;
+    int sound, bone, effect, addsEffect, action;
+    Pos3W v;
+    unsigned char applies, mode;
+
+    R(const R &o)
+        : frame(o.frame), source(o.source), sound(o.sound), bone(o.bone), effect(o.effect), addsEffect(o.addsEffect),
+          action(o.action), v(o.v), applies(o.applies), mode(o.mode)
+    {
+    }
+
+    R() {}
+};
+
+struct A {
+    unsigned char preview;
+    int skill, crit, hp, mp, reduction;
+    float magicAttackMod, magicDefenseMod, attackMod, defenseMod, critMod, targetCritMod, multiplier;
+    int damageCut, startHp;
+};
+
+struct Bb {
+    unsigned char preview;
+    int v[16];
+};
 
 struct BattleUnitView : BattleUnit {
-    void Rd(R *a) const { a->frame = skillHitFrame; a->source = (BattleUnit *)skillHitSource; a->sound = skillHitSound; a->bone = skillHitBone; a->effect = skillHitEffect; a->addsEffect = skillHitAddsEffect; a->action = skillHitAction; a->v.x = skillHitPosition.x; a->v.y = skillHitPosition.y; a->v.z = skillHitPosition.z; a->applies = skillHitApplies; a->mode = skillHitMode; }
+    void Rd(R *a) const
+    {
+        a->frame = skillHitFrame;
+        a->source = (BattleUnit *)skillHitSource;
+        a->sound = skillHitSound;
+        a->bone = skillHitBone;
+        a->effect = skillHitEffect;
+        a->addsEffect = skillHitAddsEffect;
+        a->action = skillHitAction;
+        a->v.x = skillHitPosition.x;
+        a->v.y = skillHitPosition.y;
+        a->v.z = skillHitPosition.z;
+        a->applies = skillHitApplies;
+        a->mode = skillHitMode;
+    }
 };
-struct Rq { A a; Bb b; Rq() {} Rq(A x, Bb y) : a(x), b(y) {} };
-extern "C" { int SkillData_Get0A(int); int SkillData_Get0C(int); void Action_GetTargets(int *, int *, int *); BattleUnit *BattleUnit_GetMasterOrServant(BattleUnit *, int); void Flag_Split(int, int *, int *);
-void BattleUnit_ApplySkill(BattleUnit *, BattleUnit *, R, A *); void BattleUnit_ApplySupport(BattleUnit *, BattleUnit *, R, Bb *); }
-inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
-inline bool Has(BattleUnit **u, int i) { bool r = At(u, i) != 0; return r; }
-inline bool Bt(const int (*f)[3], int i, int n) { int w, k; Flag_Split(n, &w, &k); return (f[i][w] & (1 << k)) != 0; }
-inline bool Any(BattleUnit *u) { int n = 0; for (int i = 0; i < 7; i++) if (Bt((const int (*)[3])u->effects, i, 0x18)) n++; return n > 0; }
+
+struct Rq {
+    A a;
+    Bb b;
+
+    Rq() {}
+
+    Rq(A x, Bb y) : a(x), b(y) {}
+};
+
+extern "C" {
+int SkillData_Get0A(int);
+int SkillData_Get0C(int);
+void Action_GetTargets(int *, int *, int *);
+BattleUnit *BattleUnit_GetMasterOrServant(BattleUnit *, int);
+void Flag_Split(int, int *, int *);
+void BattleUnit_ApplySkill(BattleUnit *, BattleUnit *, R, A *);
+void BattleUnit_ApplySupport(BattleUnit *, BattleUnit *, R, Bb *);
+}
+
+inline BattleUnit *At(BattleUnit **u, int i)
+{
+    if (i < 0 || i >= 4)
+        return 0;
+    return u[i];
+}
+
+inline bool Has(BattleUnit **u, int i)
+{
+    bool r = At(u, i) != 0;
+    return r;
+}
+
+inline bool Bt(const int (*f)[3], int i, int n)
+{
+    int w, k;
+    Flag_Split(n, &w, &k);
+    return (f[i][w] & (1 << k)) != 0;
+}
+
+inline bool Any(BattleUnit *u)
+{
+    int n = 0;
+    for (int i = 0; i < 7; i++)
+        if (Bt((const int (*)[3])u->effects, i, 0x18))
+            n++;
+    return n > 0;
+}
+
 extern "C" void Battle_ApplySkillHit(Battle *battle, BattleUnitView *view)
 {
     R r;

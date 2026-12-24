@@ -1,8 +1,23 @@
 #include "game/uv_anim_data.h"
 
-typedef struct Key { int t; int pad[3]; } Key;
-typedef struct Track { char pad[0x40]; int id; int n; Key *keys; } Track;
-typedef struct Anim { int pad; float rate; int n; Track *tracks; } Anim;
+typedef struct Key {
+    int t;
+    int pad[3];
+} Key;
+
+typedef struct Track {
+    char pad[0x40];
+    int id;
+    int n;
+    Key *keys;
+} Track;
+
+typedef struct Anim {
+    int pad;
+    float rate;
+    int n;
+    Track *tracks;
+} Anim;
 
 void UvAnimData_FindKeys(UvAnimData *o, int id, Key **prev, Key **next, float t)
 {
@@ -17,7 +32,8 @@ void UvAnimData_FindKeys(UvAnimData *o, int id, Key **prev, Key **next, float t)
             break;
         }
     }
-    if (tr == 0) return;
+    if (tr == 0)
+        return;
     k = tr->keys;
     for (i = 0; i < tr->n; i++, k++) {
         if (!(rate * k->t < t)) {

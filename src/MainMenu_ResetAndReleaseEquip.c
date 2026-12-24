@@ -1,5 +1,10 @@
 #include "game/funcs.h"
-typedef struct { int id; float time; } Request;
+
+typedef struct {
+    int id;
+    float time;
+} Request;
+
 typedef struct {
     char pad[0x49C];
     unsigned char ready;
@@ -8,6 +13,7 @@ typedef struct {
     float time;
     unsigned char done;
 } State;
+
 extern State g_MainMenu;
 extern const char MainMenu_UpdateMain_method[1];
 extern void MainMenu_SetState(void *, const char *, void *);
@@ -21,6 +27,7 @@ extern void MainMenu_SetParam(void *, Request *);
 extern void MainMenu_CloseStub(void *);
 extern void SgPack_Release(void);
 extern void MainMenuPacks_Release(void);
+
 void MainMenu_ResetAndReleaseEquip(void)
 {
     State *obj = &g_MainMenu;

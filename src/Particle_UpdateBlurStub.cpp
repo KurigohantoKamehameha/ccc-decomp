@@ -1,1 +1,3 @@
-extern "C" void Particle_UpdateBlurStub(void){ }
+extern "C" void Particle_UpdateBlurStub(void)
+{
+}

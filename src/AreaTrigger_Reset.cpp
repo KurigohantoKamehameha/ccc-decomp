@@ -6,4 +6,15 @@ extern "C" int g_TriggerCurrentId;
 extern "C" int g_TriggerLastId;
 extern "C" int g_TriggerScriptValue;
 extern "C" int g_TriggerScripts;
-extern "C" void AreaTrigger_Reset(void){ g_TriggerZone = 0; g_TriggerZoneLeaveScript = 0; g_TriggerCurrent = 0; g_TriggerLeaveScript = 0; g_TriggerCurrentId = -1; g_TriggerLastId = -1; g_TriggerScriptValue = 0; g_TriggerScripts = 0; }
+
+extern "C" void AreaTrigger_Reset(void)
+{
+    g_TriggerZone = 0;
+    g_TriggerZoneLeaveScript = 0;
+    g_TriggerCurrent = 0;
+    g_TriggerLeaveScript = 0;
+    g_TriggerCurrentId = -1;
+    g_TriggerLastId = -1;
+    g_TriggerScriptValue = 0;
+    g_TriggerScripts = 0;
+}

@@ -5,6 +5,7 @@ extern void DeadEnd_SetPhase(ScreenState *, int);
 extern void DeadEnd_SetState(ScreenState *, void *, int);
 extern int MenuInput_IsCirclePressed(int);
 extern void DeadEnd_StartClose(DeadEnd *);
+
 void DeadEnd_UpdateImage(DeadEnd *end)
 {
     unsigned char *busy;
@@ -40,5 +41,6 @@ void DeadEnd_UpdateImage(DeadEnd *end)
         break;
     }
     signed char a = end->alpha & 0xFF;
-    end->image.color = (a & 0xFF) << 24 | (end->image.color >> 16 & 0xFF) << 16 | (end->image.color >> 8 & 0xFF) << 8 | (end->image.color & 0xFF);
+    end->image.color = (a & 0xFF) << 24 | (end->image.color >> 16 & 0xFF) << 16 | (end->image.color >> 8 & 0xFF) << 8 |
+                       (end->image.color & 0xFF);
 }

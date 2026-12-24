@@ -3,10 +3,18 @@
 struct Side;
 extern "C" void BattleSide_Ctor(Side *);
 extern "C" void BattleSide_Dtor(Side *, int);
-struct Side { int w[67]; Side() { BattleSide_Ctor(this); } ~Side() { BattleSide_Dtor(this, 2); } };
+
+struct Side {
+    int w[67];
+
+    Side() { BattleSide_Ctor(this); }
+
+    ~Side() { BattleSide_Dtor(this, 2); }
+};
 
 extern "C" {
-extern const char s_chain_pc[1], s_chain_no_pc[1], s_chain_enm[1], s_chain_no_enm[1], s_log_enm_bg[1], s_cmd_enm_00[1], s_cmd_pc_00[1], s_cmd_pc_01[1], s_cmd_enm_01[1], s_log_pc_bg[1];
+extern const char s_chain_pc[1], s_chain_no_pc[1], s_chain_enm[1], s_chain_no_enm[1], s_log_enm_bg[1], s_cmd_enm_00[1],
+    s_cmd_pc_00[1], s_cmd_pc_01[1], s_cmd_enm_01[1], s_log_pc_bg[1];
 extern int g_LayoutHidden;
 void Layout_ClearFlags(Layout *, int);
 void Layout_ShowPartNamed(Layout *, const char *, bool);
@@ -19,6 +27,7 @@ bool BattleCmd_IsGuard(int);
 bool BattleCmd_IsSkill(int);
 bool BattleCmd_IsHougu(int);
 }
+
 extern "C" void BattleHud_SetLog(BattleHud *hud, int who, bool hide)
 {
     Layout_ClearFlags(&hud->helpLayout, g_LayoutHidden);

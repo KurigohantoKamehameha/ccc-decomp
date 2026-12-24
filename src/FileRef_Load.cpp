@@ -1,5 +1,9 @@
-struct S1 { int data; };
+struct S1 {
+    int data;
+};
+
 extern "C" int File_Load(int, int, int, int, int, int);
+
 extern "C" int FileRef_Load(int name, S1 *p1, int outSize)
 {
     if (name == 0) {

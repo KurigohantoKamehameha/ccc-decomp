@@ -1,11 +1,40 @@
 #include "game/vec.h"
 #include "game/mob_layout.h"
-typedef union C { unsigned int u; struct { char p[3]; unsigned char a; } b; } C;
-typedef struct B { char p0[8]; int blend; char pC[4]; int priority; char p14[8]; const char *data; char p20[4]; C c24; C c28; char p2C[0x6C]; float baseScaleX; char p9C[0x18]; float baseScaleY; char pB8[0xCC]; C color; char p188[0x18]; Mat4A matrix; } B;
+
+typedef union C {
+    unsigned int u;
+
+    struct {
+        char p[3];
+        unsigned char a;
+    } b;
+} C;
+
+typedef struct B {
+    char p0[8];
+    int blend;
+    char pC[4];
+    int priority;
+    char p14[8];
+    const char *data;
+    char p20[4];
+    C c24;
+    C c28;
+    char p2C[0x6C];
+    float baseScaleX;
+    char p9C[0x18];
+    float baseScaleY;
+    char pB8[0xCC];
+    C color;
+    char p188[0x18];
+    Mat4A matrix;
+} B;
 
 void *memcpy(void *, const void *, unsigned int);
 void RenderTask_ApplyCamera(Mat4A *, B *);
-void Text_DrawTwoColor(float, float, float, float, int, int, const char *, int, unsigned int, unsigned int, int, unsigned int, int, int, int, int);
+void Text_DrawTwoColor(float, float, float, float, int, int, const char *, int, unsigned int, unsigned int, int,
+    unsigned int, int, int, int, int);
+
 int RenderTask_DrawText2Color(MobLayout *a, B *b)
 {
     int r = 1;
@@ -18,7 +47,8 @@ int RenderTask_DrawText2Color(MobLayout *a, B *b)
         c2.u = b->c28.u;
         c1.b.a = b->color.b.a;
         c2.b.a = b->color.b.a;
-        Text_DrawTwoColor(m.m[12], m.m[13], b->baseScaleX, b->baseScaleY, -1, -1, b->data, 0, c1.u, c2.u, b->blend, 0x200000, a->layer, b->priority, 0, 0);
+        Text_DrawTwoColor(m.m[12], m.m[13], b->baseScaleX, b->baseScaleY, -1, -1, b->data, 0, c1.u, c2.u, b->blend,
+            0x200000, a->layer, b->priority, 0, 0);
     }
     return r;
 }

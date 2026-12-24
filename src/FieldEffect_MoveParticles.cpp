@@ -2,7 +2,14 @@
 #include "game/vec.h"
 #include "game/emitter.h"
 #include "game/effect_track.h"
-struct Mdl { char p0[0x40]; float x, y, z; char p4C[0x44]; short flags; short ids[32]; };
+
+struct Mdl {
+    char p0[0x40];
+    float x, y, z;
+    char p4C[0x44];
+    short flags;
+    short ids[32];
+};
 
 extern "C" {
 Mat44A EffectBone_GetTranslation(Mdl *);
@@ -18,21 +25,28 @@ void EffectModel_SetScale(void *, float, float, float);
 void EffectModel_SetRotation(void *, Mat44A *);
 void EffectModel_UpdateMatrix(void *);
 void Emitter_BuildQuads(Emitter *);
-int FieldEffect_MoveParticles(Mdl *mdl) {
-    if (!mdl) return 1;
+
+int FieldEffect_MoveParticles(Mdl *mdl)
+{
+    if (!mdl)
+        return 1;
     Mat44A a = EffectBone_GetTranslation(mdl);
     EffectContext_UpdateFrustum();
     EffectContext_BeginUpdate(mdl);
     int changed = 0;
     for (int i = 0; i < 32; i++) {
         EffectTrack *g = EffectTrackPool_Get(mdl->ids[i]);
-        if (!g) continue;
+        if (!g)
+            continue;
         for (int j = 0; j < g->emitterCount; j++) {
             Emitter *o = EmitterPool_Get(g->emitterIds[j]);
-            if (!o) continue;
-            for (Particle *q = ParticleList_First(((char *)&o->particles)); q; q = ParticleList_Next(((char *)&o->particles))) {
+            if (!o)
+                continue;
+            for (Particle *q = ParticleList_First(((char *)&o->particles)); q;
+                q = ParticleList_Next(((char *)&o->particles))) {
                 Mat44A b;
-                if (q->state & 2) continue;
+                if (q->state & 2)
+                    continue;
                 if (q->flags & 0x10) {
                     q->flags |= 0x40;
                     q->attachMatrix = a;
@@ -51,7 +65,8 @@ int FieldEffect_MoveParticles(Mdl *mdl) {
                     changed = 1;
                 }
             }
-            if (changed) Emitter_BuildQuads(o);
+            if (changed)
+                Emitter_BuildQuads(o);
         }
     }
     mdl->x = a.m[3][0];

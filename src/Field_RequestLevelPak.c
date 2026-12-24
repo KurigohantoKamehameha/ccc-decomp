@@ -9,6 +9,7 @@ int Area_GetChapter(int id);
 int Area_GetPakKind(int id);
 void *memset(void *p, int c, unsigned int n);
 int sprintf(char *buf, const char *fmt, ...);
+
 int Field_RequestLevelPak(int id)
 {
     BgField *bg;

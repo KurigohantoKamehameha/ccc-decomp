@@ -9,7 +9,8 @@ extern void Effect_SetMatrix(BoneModel *, Mat4 *);
 int EffectBone_FollowActor(BoneModel *model)
 {
     int result = 1;
-    if (!model) return result;
+    if (!model)
+        return result;
 
     {
         BoneTransform transform;
@@ -27,7 +28,8 @@ int EffectBone_FollowActor(BoneModel *model)
                 BoneRotation rotation;
                 Vec4 angles;
                 BoneRotation *source = Actor_GetRotation(actor);
-                if (source) rotation = *source;
+                if (source)
+                    rotation = *source;
                 angles.x = rotation.x;
                 angles.y = rotation.y;
                 angles.z = rotation.z;

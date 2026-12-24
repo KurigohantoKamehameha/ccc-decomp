@@ -2,8 +2,9 @@
 #include "game/battle_unit.h"
 #include "game/battle.h"
 extern "C" Vec3W g_BattleBasePositions[2];
-extern "C" void BattleUnit_SetState(BattleUnit *,void *,void *);
-extern "C" int BattleUnit_Show(BattleUnit *,unsigned char,int,int);
+extern "C" void BattleUnit_SetState(BattleUnit *, void *, void *);
+extern "C" int BattleUnit_Show(BattleUnit *, unsigned char, int, int);
+
 extern "C" void Battle_FinishApproach(Battle *battle)
 {
     BattleUnit **units = battle->units;

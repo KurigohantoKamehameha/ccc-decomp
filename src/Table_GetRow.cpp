@@ -1,4 +1,9 @@
-struct Arr { int a, b, c; unsigned short stride; unsigned short x; char data[1]; };
+struct Arr {
+    int a, b, c;
+    unsigned short stride;
+    unsigned short x;
+    char data[1];
+};
 
 extern "C" char *Table_GetRow(Arr *p, int i)
 {

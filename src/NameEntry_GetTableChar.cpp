@@ -2,10 +2,19 @@
 
 extern "C" {
 
-extern char *g_NameEntryBlankChar; extern char g_NameEntryTableChar[3];
-char *StringList_Find(int, int); void *memset(void *, int, unsigned int); unsigned int strlen(const char *); int memcmp(const void *, const void *, unsigned int);
+extern char *g_NameEntryBlankChar;
+extern char g_NameEntryTableChar[3];
+char *StringList_Find(int, int);
+void *memset(void *, int, unsigned int);
+unsigned int strlen(const char *);
+int memcmp(const void *, const void *, unsigned int);
 }
-inline bool Lt(int r) { return r < 19; }
+
+inline bool Lt(int r)
+{
+    return r < 19;
+}
+
 extern "C" char *NameEntry_GetTableChar(NameEntry *entry, int mode)
 {
     int id = (*(int *)&entry->strings);

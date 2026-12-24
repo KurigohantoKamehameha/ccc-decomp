@@ -4,7 +4,9 @@ extern float g_ProjectionMatrix[16];
 float cosf(float);
 float sinf(float);
 void Gfx_SetProjectionMatrix(float *);
-void Gfx_SetPerspective(float fov, float width, float height, float znear, float zfar) {
+
+void Gfx_SetPerspective(float fov, float width, float height, float znear, float zfar)
+{
     float c, s, cot, asp, d, sum;
     g_ScreenWidth = width;
     D_08A2972C = height;

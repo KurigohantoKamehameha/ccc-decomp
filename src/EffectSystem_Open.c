@@ -3,6 +3,7 @@ void EffectLists_Create(int);
 void Slot_StopById(int);
 void EffectSystem_InitStub(void);
 void EffectSystem_Close(void);
+
 void EffectSystem_Open(void)
 {
     if (g_EffectSystem & 1) {

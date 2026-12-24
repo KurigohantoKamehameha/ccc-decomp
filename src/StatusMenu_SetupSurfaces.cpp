@@ -5,7 +5,10 @@ extern "C" {
 
 typedef struct {
     Surface surfaces[7];
-    struct Control { char data[0x40]; } first;
+
+    struct Control {
+        char data[0x40];
+    } first;
     struct Control second;
 } Panel;
 
@@ -36,5 +39,4 @@ void StatusMenu_SetupSurfaces(Panel *panel)
     start.y = 0.0f;
     Gauge_Setup(second, &end, &start, 0x1360048, 1, 8, 1.0f);
 }
-
 }

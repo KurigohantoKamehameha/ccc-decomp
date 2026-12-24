@@ -1,5 +1,6 @@
 extern "C" int BattleUnit_CheckCond(int, int);
 extern "C" int BattleUnit_PlayActionVoice(int, int);
+
 extern "C" int BattleUnit_ActionVoiceIf(int unit, int mode, int p2)
 {
     int result = BattleUnit_CheckCond(unit, p2);

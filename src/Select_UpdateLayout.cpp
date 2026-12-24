@@ -6,6 +6,7 @@ typedef struct {
     float x, y;
     int w, h;
 } Rect;
+
 typedef struct {
     int rgba;
 } Color;
@@ -21,6 +22,7 @@ typedef struct {
     int row;
     int previousRow;
 } Obj;
+
 extern char D_089BCB6C[1];
 extern char D_089BCAE0[1];
 extern char D_089BCB1C[1];
@@ -29,7 +31,9 @@ extern int Mob_FindPart(void *, const char *);
 extern void Mob_GetPartPos(void *, int, Rect *);
 extern Color Mob_GetPartColor(void *, int);
 extern void Layout_SetPartAlpha(void *, int, Color);
-void Select_UpdateLayout(Obj *s) {
+
+void Select_UpdateLayout(Obj *s)
+{
     int p0 = Mob_FindPart(s->mob->layout, D_089BCB6C);
     int p1 = Mob_FindPart(s->mob->layout, D_089BCAE0);
     int p2 = Mob_FindPart(s->mob->layout, D_089BCB1C);
@@ -72,5 +76,4 @@ void Select_UpdateLayout(Obj *s) {
         s->indicatorPos = rA0;
     }
 }
-
 }

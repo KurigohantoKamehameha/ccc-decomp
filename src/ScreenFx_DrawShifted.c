@@ -5,6 +5,7 @@ void sceGuBlendFunc(int op, int src, int dst, int srcfix, int dstfix);
 void sceGuColor(int color);
 void ScreenFx_DrawToBuffer(int dst, int dstw, int src, int srcw, int x, int y);
 void ScreenFx_DrawRect(int dst, int dstw, int src, int srcw, Rect *to, Rect *from);
+
 void ScreenFx_DrawShifted(ScreenBuffers *b, int dx, int dy)
 {
     Rect from;

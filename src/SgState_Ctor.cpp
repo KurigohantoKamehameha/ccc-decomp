@@ -3,7 +3,8 @@
 
 extern "C" MethodPtr D_089B9B44;
 
-extern "C" StateOf<SgParams> *SgState_Ctor(StateOf<SgParams> *s) {
+extern "C" StateOf<SgParams> *SgState_Ctor(StateOf<SgParams> *s)
+{
     s->state.current = D_089B9B44;
     s->state.previous = D_089B9B44;
     s->state.phase = 0;

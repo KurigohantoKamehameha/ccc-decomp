@@ -1,12 +1,12 @@
 #include "game/sound.h"
 
-
-
 #ifdef __cplusplus
 extern "C" {
 #endif
 void Sound_StopAt3(int);
-void Sound_FadeOutStreams(struct Sound *s, int frames) {
+
+void Sound_FadeOutStreams(struct Sound *s, int frames)
+{
     int i;
     for (i = 0; i < 2; i++) {
         if (frames == 0) {

@@ -1,12 +1,22 @@
-typedef struct { int words[2]; } Block;
+typedef struct {
+    int words[2];
+} Block;
+
 typedef union {
-    struct { void *data; char pad[0x74]; int id1, id2; } fields;
+    struct {
+        void *data;
+        char pad[0x74];
+        int id1, id2;
+    } fields;
+
     Block blocks[24];
 } Entry;
+
 extern Entry *g_CharaPackEntries;
 extern void CharaPack_Release(Entry *);
 extern void CharaPackEntry_Ctor(Entry *);
 extern void CharaPackEntry_Dtor(Entry *, int);
+
 void CharaPack_ReleaseByKind(int id)
 {
     Entry tmp;

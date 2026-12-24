@@ -2,6 +2,7 @@
 
 extern int CharaId_HasAdvanceCam(int);
 extern int CharaId_HasReturnCam(int);
+
 int BattleUnit_IsMoveDone(BattleUnit *unit)
 {
     int result = 0;

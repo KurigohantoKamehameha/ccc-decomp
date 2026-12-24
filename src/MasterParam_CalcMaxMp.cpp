@@ -1,10 +1,17 @@
 #include "game/item_param.h"
 
-struct Param { short f0, a, b, c, f8, d, e, f, g, result; };
-struct State { Param *p; int id; };
+struct Param {
+    short f0, a, b, c, f8, d, e, f, g, result;
+};
+
+struct State {
+    Param *p;
+    int id;
+};
 
 extern "C" int CharaId_Kind(int);
 extern "C" EquipParam *Equip_Find(int, int);
+
 extern "C" void MasterParam_CalcMaxMp(State *s)
 {
     State unused;

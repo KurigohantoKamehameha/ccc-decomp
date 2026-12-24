@@ -5,6 +5,7 @@ extern "C" {
 #endif
 void DeadEnd_UpdateImage(void *);
 void DeadEnd_UpdateEventUi(void *);
+
 void DeadEnd_UpdateMain(DeadEnd *end)
 {
     if (end->kind == 2) {

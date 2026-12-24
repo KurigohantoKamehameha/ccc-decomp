@@ -7,13 +7,16 @@ void Model_UpdateDrawLists(Model *);
 void sceGuCallMode(int);
 void sceGuSetMatrix(int, const float *);
 void sceGuCallList(const void *);
+
 void Model_DrawLists(Model *o)
 {
     int i;
     if (o->flags & 0x8000) {
-        if (ModelClip_Draw(o)) return;
+        if (ModelClip_Draw(o))
+            return;
     }
-    if (!(o->flags & 0x100)) Model_UpdateDrawLists(o);
+    if (!(o->flags & 0x100))
+        Model_UpdateDrawLists(o);
     sceGuCallMode(0);
     if (!(o->flags & 0x18)) {
         for (i = 0; i < ((ModelData *)o->data)->meshCount; i++) {

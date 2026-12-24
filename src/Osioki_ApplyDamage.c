@@ -2,6 +2,7 @@
 #include "game/osioki.h"
 extern int g_OsiokiHp;
 extern void Layout_PlayMotion(Layout *, int, int, int);
+
 void Osioki_ApplyDamage(Osioki *osioki, int n)
 {
     if (osioki->hp > 0) {

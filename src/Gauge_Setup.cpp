@@ -3,6 +3,7 @@
 extern "C" void Gauge_SetImage(Gauge *, int);
 extern "C" void Gauge_SetRate(Gauge *, float);
 extern "C" void Gauge_SetPos(Gauge *, void *);
+
 extern "C" void Gauge_Setup(Gauge *gauge, const Vec2W *v, void *src, int a, int layer, int priority, float f)
 {
     Gauge_SetImage(gauge, a);

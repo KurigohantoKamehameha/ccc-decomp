@@ -3,7 +3,8 @@
 extern "C" int g_Sound;
 extern "C" char SgDir_Finish_method[];
 extern "C" int ResTable_Remove(int);
-extern "C" int SgDir_SetState(void *, void*, int);
+extern "C" int SgDir_SetState(void *, void *, int);
+
 extern "C" int SgDir_Unload(SgDir *dir)
 {
     Layout_Release((void *)(((char *)&dir->layout)));

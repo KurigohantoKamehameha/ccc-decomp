@@ -66,6 +66,7 @@ int Save_SetResumePoint();
 int IfModel_ReleaseAllPacks();
 int FieldObj_DeleteByFlags();
 int ObjFile_ReleaseByFlags();
+
 int *ScriptOp_Save(Script *s)
 {
     int *a;
@@ -77,17 +78,17 @@ int *ScriptOp_Save(Script *s)
         FieldObj_DeleteByFlags(0x20000000);
         s->pc += 1;
         break;
-    case 1:
-        {
-            unsigned int f = g_GameState.flags;
-            if (!(f & 0x40200) && (f & 0x100)) {
-                if (f & 0x40) ActorMgr_DisableLookAt(1);
-                Event_SetActive(0);
-                g_Camera->smoothFrame = 0x1E;
-                g_Camera->flags |= 0x40;
-                IfModel_ReleaseAllPacks();
-            }
+    case 1: {
+        unsigned int f = g_GameState.flags;
+        if (!(f & 0x40200) && (f & 0x100)) {
+            if (f & 0x40)
+                ActorMgr_DisableLookAt(1);
+            Event_SetActive(0);
+            g_Camera->smoothFrame = 0x1E;
+            g_Camera->flags |= 0x40;
+            IfModel_ReleaseAllPacks();
         }
+    }
         s->pc += 1;
         break;
     case 2:
@@ -98,26 +99,25 @@ int *ScriptOp_Save(Script *s)
         Game_ReleaseAll();
         s->pc += 2;
         break;
-    case 4:
-        {
-            char buf[32];
-            ScriptTask *t;
-            ScriptTask *m;
-            GameState *gs;
-            gs = 0;
-            t = 0;
-            m = (ScriptTask *)Mem_New(0x140);
-            gs = &g_GameState;
-            if (m) {
-                ScriptTask_Init(m);
-                t = m;
-            }
-            gs->flags &= 0x800;
-            sprintf(buf, D_08A1DDA8);
-            r = ScriptTask_LoadFile(t, buf);
-            s->res = r;
-            s->res2 = r;
+    case 4: {
+        char buf[32];
+        ScriptTask *t;
+        ScriptTask *m;
+        GameState *gs;
+        gs = 0;
+        t = 0;
+        m = (ScriptTask *)Mem_New(0x140);
+        gs = &g_GameState;
+        if (m) {
+            ScriptTask_Init(m);
+            t = m;
         }
+        gs->flags &= 0x800;
+        sprintf(buf, D_08A1DDA8);
+        r = ScriptTask_LoadFile(t, buf);
+        s->res = r;
+        s->res2 = r;
+    }
         s->pc += 1;
         break;
     case 5:
@@ -366,36 +366,34 @@ int *ScriptOp_Save(Script *s)
         s->res = r;
         s->res2 = r;
         break;
-    case 108:
-        {
-            int arg = s->pc[1];
-            int x = s->pc[2];
-            int y = s->pc[3];
-            if (Flag_Get(arg)) {
-                Var_Set(x, y);
-                s->res = 1;
-                s->res2 = 1;
-            } else {
-                s->res = 0;
-                s->res2 = 0;
-            }
+    case 108: {
+        int arg = s->pc[1];
+        int x = s->pc[2];
+        int y = s->pc[3];
+        if (Flag_Get(arg)) {
+            Var_Set(x, y);
+            s->res = 1;
+            s->res2 = 1;
+        } else {
+            s->res = 0;
+            s->res2 = 0;
         }
+    }
         s->pc += 4;
         break;
-    case 109:
-        {
-            int arg = s->pc[1];
-            int x = s->pc[2];
-            int y = s->pc[3];
-            if (!Flag_Get(arg)) {
-                Var_Set(x, y);
-                s->res = 1;
-                s->res2 = 1;
-            } else {
-                s->res = 0;
-                s->res2 = 0;
-            }
+    case 109: {
+        int arg = s->pc[1];
+        int x = s->pc[2];
+        int y = s->pc[3];
+        if (!Flag_Get(arg)) {
+            Var_Set(x, y);
+            s->res = 1;
+            s->res2 = 1;
+        } else {
+            s->res = 0;
+            s->res2 = 0;
         }
+    }
         s->pc += 4;
         break;
     case 120:
@@ -408,44 +406,40 @@ int *ScriptOp_Save(Script *s)
         s->res2 = 0;
         s->pc += 1;
         break;
-    case 122:
-        {
-            int arg = s->pc[1];
-            int hi = s->pc[3];
-            int lo = s->pc[2];
-            int v = Var_Get(arg);
-            s->res2 = (v > lo && v < hi) ? (s->res = 1) : (s->res = 0);
-        }
+    case 122: {
+        int arg = s->pc[1];
+        int hi = s->pc[3];
+        int lo = s->pc[2];
+        int v = Var_Get(arg);
+        s->res2 = (v > lo && v < hi) ? (s->res = 1) : (s->res = 0);
+    }
         s->pc += 4;
         break;
-    case 123:
-        {
-            int arg = s->pc[1];
-            int hi = s->pc[3];
-            int lo = s->pc[2];
-            int v = Var_Get(arg);
-            s->res2 = (v >= lo && v <= hi) ? (s->res = 1) : (s->res = 0);
-        }
+    case 123: {
+        int arg = s->pc[1];
+        int hi = s->pc[3];
+        int lo = s->pc[2];
+        int v = Var_Get(arg);
+        s->res2 = (v >= lo && v <= hi) ? (s->res = 1) : (s->res = 0);
+    }
         s->pc += 4;
         break;
-    case 124:
-        {
-            int arg = s->pc[1];
-            int hi = s->pc[3];
-            int lo = s->pc[2];
-            int v = Var_Get(arg);
-            s->res2 = (v >= lo && v < hi) ? (s->res = 1) : (s->res = 0);
-        }
+    case 124: {
+        int arg = s->pc[1];
+        int hi = s->pc[3];
+        int lo = s->pc[2];
+        int v = Var_Get(arg);
+        s->res2 = (v >= lo && v < hi) ? (s->res = 1) : (s->res = 0);
+    }
         s->pc += 4;
         break;
-    case 125:
-        {
-            int arg = s->pc[1];
-            int hi = s->pc[3];
-            int lo = s->pc[2];
-            int v = Var_Get(arg);
-            s->res2 = (v > lo && v <= hi) ? (s->res = 1) : (s->res = 0);
-        }
+    case 125: {
+        int arg = s->pc[1];
+        int hi = s->pc[3];
+        int lo = s->pc[2];
+        int v = Var_Get(arg);
+        s->res2 = (v > lo && v <= hi) ? (s->res = 1) : (s->res = 0);
+    }
         s->pc += 4;
         break;
     }

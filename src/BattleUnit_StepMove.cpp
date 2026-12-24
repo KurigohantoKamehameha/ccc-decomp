@@ -6,11 +6,39 @@ extern "C" {
 void Vec3_RotateY(Vec3WA *, float, const Vec3WA *);
 }
 
-inline void Mul(Vec3WA &o, const Vec3WA &a, float k) { const Vec3WA *q = &a; Vec3WA r; Vfpu_Vec3Scale(&r, q, k); Copy(o, r); }
+inline void Mul(Vec3WA &o, const Vec3WA &a, float k)
+{
+    const Vec3WA *q = &a;
+    Vec3WA r;
+    Vfpu_Vec3Scale(&r, q, k);
+    Copy(o, r);
+}
 
-inline void HalfD(Vec3WA &o, const Vec3WA &a, int m) { const Vec3WA *q = &a; Vec3WA r; float k = (float)(m / 2); Vfpu_Vec3Scale(&r, q, 1.0f / k); Copy(o, r); }
-inline void Half(Vec3WA &o, const Vec3WA &a, int m) { const Vec3WA *q = &a; Vec3WA r; m /= 2; Vfpu_Vec3Scale(&r, q, (float)m); Copy(o, r); }
-inline void Rot(Vec3WA &q, const Vec3WA &a, const Vec3WA &b, float k, Vec3WA &n) { Vec3WA *w = &q; Sub(n, a, b); Vec3_RotateY(w, k, &n); }
+inline void HalfD(Vec3WA &o, const Vec3WA &a, int m)
+{
+    const Vec3WA *q = &a;
+    Vec3WA r;
+    float k = (float)(m / 2);
+    Vfpu_Vec3Scale(&r, q, 1.0f / k);
+    Copy(o, r);
+}
+
+inline void Half(Vec3WA &o, const Vec3WA &a, int m)
+{
+    const Vec3WA *q = &a;
+    Vec3WA r;
+    m /= 2;
+    Vfpu_Vec3Scale(&r, q, (float)m);
+    Copy(o, r);
+}
+
+inline void Rot(Vec3WA &q, const Vec3WA &a, const Vec3WA &b, float k, Vec3WA &n)
+{
+    Vec3WA *w = &q;
+    Sub(n, a, b);
+    Vec3_RotateY(w, k, &n);
+}
+
 extern "C" int BattleUnit_StepMove(BattleUnit *unit, int mode, int n)
 {
     Vec3WA p, a, b, c, d, e, q;

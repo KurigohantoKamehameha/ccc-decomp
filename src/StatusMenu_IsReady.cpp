@@ -1,6 +1,7 @@
 extern "C" int g_StatusMenu;
 extern "C" char StatusMenu_UpdateOpen_method[];
-extern "C" int StatusMenu_IsState(int, void*);
+extern "C" int StatusMenu_IsState(int, void *);
+
 extern "C" int StatusMenu_IsReady(void)
 {
     if (g_StatusMenu == 0) {

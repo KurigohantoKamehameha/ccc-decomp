@@ -2,6 +2,7 @@
 #include "game/protos.h"
 #include "game/battle_hud.h"
 extern "C" int BattleEffect_ReleaseVs();
+
 extern "C" int BattleHud_ReleaseVs(BattleHud *hud)
 {
     Layout_Release(((char *)&hud->vsLayout));

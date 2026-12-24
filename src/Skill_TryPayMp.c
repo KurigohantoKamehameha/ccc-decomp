@@ -1,6 +1,7 @@
 extern int Skill_GetMpCost(int, void *, void *);
 extern int Chara_GetMp(void *);
 extern void Chara_AddMp(void *, int);
+
 int Skill_TryPayMp(int id, void *actor, unsigned char apply)
 {
     int cost, result;

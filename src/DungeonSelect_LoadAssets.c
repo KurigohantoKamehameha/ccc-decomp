@@ -1,6 +1,7 @@
 #include "game/dungeon_select.h"
 
-extern char D_089BC8DC[1], D_089BC904[1], D_089BC92C[1], D_089BC954[1], D_089BC980[1], D_089BC788[1], DungeonSelect_UpdateIntro_method[1];
+extern char D_089BC8DC[1], D_089BC904[1], D_089BC92C[1], D_089BC954[1], D_089BC980[1], D_089BC788[1],
+    DungeonSelect_UpdateIntro_method[1];
 extern void *g_Sound;
 
 int LayoutRes_Load(char *path, int id, int mode);
@@ -11,6 +12,7 @@ void Sound_LoadBank(void *s, int id);
 void DungeonSelect_SetState(void *msg, char *text, int a);
 void DungeonSelect_SetPhase(void *msg, int a);
 void *File_Load(char *path, int a, unsigned int *size, int b, int c, int d);
+
 void DungeonSelect_LoadAssets(DungeonSelect *s)
 {
     switch (s->step) {

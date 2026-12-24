@@ -66,6 +66,7 @@ int CharaSound_PlaySe(int groupId, int id, int position, int volume, int pan)
         int finalVolume = volume;
         void *sound = g_Sound;
         const SoundEffect *effect = &g_SeTable[found->cue];
-        return Sound_PlaySe(sound, effect->bank, effect->cue, effect->priority, channel, position, finalVolume, finalPan);
+        return Sound_PlaySe(
+            sound, effect->bank, effect->cue, effect->priority, channel, position, finalVolume, finalPan);
     }
 }

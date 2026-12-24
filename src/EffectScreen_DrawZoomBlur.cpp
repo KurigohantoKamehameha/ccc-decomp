@@ -4,7 +4,11 @@
 extern "C" {
 #endif
 
-typedef struct Vtx { float u, v; int color; float x, y, z; } Vtx;
+typedef struct Vtx {
+    float u, v;
+    int color;
+    float x, y, z;
+} Vtx;
 
 int sceGuGetAllStatus(void);
 void Vfpu_Mat4Identity(Mat44A *);
@@ -26,11 +30,32 @@ void *sceGuGetMemory(int);
 void sceGuDrawArray(int, int, int, const void *, const void *);
 void sceGuDrawArrayN(int, int, int, int, const void *, const void *);
 void sceGuSetAllStatus(int);
-static inline void Set(Vec3WA *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; v->w = 0; }
-static inline void Pos(Vtx *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
-static inline void Uv(Vtx *v, float a, float b) { v->u = a; v->v = b; }
+
+static inline void Set(Vec3WA *v, float x, float y, float z)
+{
+    v->x = x;
+    v->y = y;
+    v->z = z;
+    v->w = 0;
+}
+
+static inline void Pos(Vtx *v, float x, float y, float z)
+{
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}
+
+static inline void Uv(Vtx *v, float a, float b)
+{
+    v->u = a;
+    v->v = b;
+}
+
 #define COL ((alpha << 24 | b << 16) | (g << 8 | r))
-void EffectScreen_DrawZoomBlur(ZoomBlur *s) {
+
+void EffectScreen_DrawZoomBlur(ZoomBlur *s)
+{
     Mat44A proj, view, world;
     Vec3WA at, eye, up;
     int st = sceGuGetAllStatus();

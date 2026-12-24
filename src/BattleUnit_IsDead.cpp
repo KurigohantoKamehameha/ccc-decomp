@@ -1,6 +1,7 @@
 #include "game/battle_unit.h"
 
 extern "C" int Chara_GetHp(int);
+
 extern "C" int BattleUnit_IsDead(BattleUnit *unit)
 {
     int ret = 0;

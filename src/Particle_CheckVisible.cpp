@@ -14,6 +14,7 @@ unsigned char Particle_CheckVisibleScreen(Obj *, Emitter *, int *);
 unsigned char Particle_CheckVisibleModel(Obj *, Emitter *, int *);
 unsigned char Particle_CheckVisibleTrail(Obj *, Emitter *, int *, int);
 unsigned char Particle_GetDepth(Obj *, Emitter *, int *, int);
+
 unsigned char Particle_CheckVisible(Obj *o, Emitter *s, int z)
 {
     int *a = ParticlePool_GetMatrixOrNull(o->node);
@@ -23,12 +24,16 @@ unsigned char Particle_CheckVisible(Obj *o, Emitter *s, int z)
         case 0:
         case 4:
         case 6:
-            if (!(s->flags & 0x10)) r = Particle_CheckVisibleBillboard(o, s, a, z);
-            else r = Particle_CheckVisibleScreen(o, s, a);
+            if (!(s->flags & 0x10))
+                r = Particle_CheckVisibleBillboard(o, s, a, z);
+            else
+                r = Particle_CheckVisibleScreen(o, s, a);
             break;
         case 2:
-            if (!(s->flags & 0x10)) r = Particle_CheckVisibleModel(o, s, a);
-            else r = Particle_CheckVisibleScreen(o, s, a);
+            if (!(s->flags & 0x10))
+                r = Particle_CheckVisibleModel(o, s, a);
+            else
+                r = Particle_CheckVisibleScreen(o, s, a);
             break;
         case 1:
             r = Particle_CheckVisibleTrail(o, s, a, z);

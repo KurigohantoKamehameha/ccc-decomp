@@ -1,9 +1,27 @@
 #include "game/vec.h"
 #include "game/game_camera.h"
 #include "game/rng.h"
-extern "C" { float sinf(float); float cosf(float); int rand(void); int Event_Get(void); extern int g_CameraShakeFrame; extern float g_CameraShakePhaseX, g_CameraShakePhaseY; }
-inline float Lerp(float a, float b, float t) { return a + (b - a) * t; }
-inline float Max(float a, float b) { if (!(a < b)) b = a; return b; }
+extern "C" {
+float sinf(float);
+float cosf(float);
+int rand(void);
+int Event_Get(void);
+extern int g_CameraShakeFrame;
+extern float g_CameraShakePhaseX, g_CameraShakePhaseY;
+}
+
+inline float Lerp(float a, float b, float t)
+{
+    return a + (b - a) * t;
+}
+
+inline float Max(float a, float b)
+{
+    if (!(a < b))
+        b = a;
+    return b;
+}
+
 extern "C" void GameCamera_UpdateShake(GameCamera *camera)
 {
     if (!camera->shakeForever) {
@@ -33,13 +51,12 @@ extern "C" void GameCamera_UpdateShake(GameCamera *camera)
         ax = Lerp(camera->shakeX, zero, t);
         ay = Lerp(camera->shakeY, zero, t);
         break;
-    case 2:
-        {
-            float t = (float)camera->shakeFrame / (float)camera->shakeFrames;
-            ax = Lerp(zero, camera->shakeX, t);
-            ay = Lerp(zero, camera->shakeY, t);
-            break;
-        }
+    case 2: {
+        float t = (float)camera->shakeFrame / (float)camera->shakeFrames;
+        ax = Lerp(zero, camera->shakeX, t);
+        ay = Lerp(zero, camera->shakeY, t);
+        break;
+    }
     case 3:
         alt = 0;
         ax = camera->shakeX * sinf(g_CameraShakePhaseX * 0.017453292f);

@@ -1,8 +1,13 @@
-typedef struct Ent { int used; const char *name; } Ent;
+typedef struct Ent {
+    int used;
+    const char *name;
+} Ent;
+
 extern char D_08B6C988[];
 extern char D_08A1FA1C[];
 Ent *EffectName_FindPrefix(int);
 int sprintf(char *, const char *, ...);
+
 char *EffectName_FromId(int id)
 {
     int type = (id >> 24) & 0xFF;

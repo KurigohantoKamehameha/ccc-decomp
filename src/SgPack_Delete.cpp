@@ -1,5 +1,6 @@
 extern "C" int g_SgPack;
 extern "C" int SgPack_Dtor(int, int);
+
 extern "C" void SgPack_Delete(void)
 {
     if (g_SgPack == 0) {

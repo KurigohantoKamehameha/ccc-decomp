@@ -1,6 +1,7 @@
 extern int Chara_GetLevel(void *);
 extern int Random_Range(unsigned char, int, int);
 extern void Chara_AddHp(void *, int);
+
 int Recovery_HealHp(void *source, void *target, int amount, unsigned char kind)
 {
     int base = Chara_GetLevel(source);

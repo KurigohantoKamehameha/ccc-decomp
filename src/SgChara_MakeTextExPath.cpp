@@ -1,8 +1,9 @@
 extern "C" char g_SgCharaTextExPath[];
 extern "C" char s_ssg_kia_textEx_bin[];
 extern "C" char s_interface_sg_2[];
-extern "C" int memset(void*, int, int);
-extern "C" int sprintf(void*, void*, void*);
+extern "C" int memset(void *, int, int);
+extern "C" int sprintf(void *, void *, void *);
+
 extern "C" void *SgChara_MakeTextExPath(int p0, int p1)
 {
     if (p1 != 8) {

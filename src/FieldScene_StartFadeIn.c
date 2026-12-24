@@ -1,6 +1,7 @@
 #include "game/field_scene.h"
 
 extern void ScreenFx_StartFieldFade(unsigned int, unsigned int, int);
+
 void FieldScene_StartFadeIn(FieldScene *o)
 {
     int t = o->fadeInFrames;

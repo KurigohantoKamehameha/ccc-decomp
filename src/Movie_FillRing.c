@@ -14,13 +14,15 @@ void MovieRing_SetReadEnd(MovieRing *);
 void sceKernelDelayThread(int);
 void sceKernelExitThread(int);
 
-int Movie_FillRing(int argc, MovieRing **argp) {
+int Movie_FillRing(int argc, MovieRing **argp)
+{
     int size = 0;
     MovieRing *p = *argp;
     int pos = 0;
     while (1) {
         MovieRing_UpdateState(p);
-        if (MovieRing_GetState(p) == 3) break;
+        if (MovieRing_GetState(p) == 3)
+            break;
         size = sceMpegRingbufferAvailableSize(p->ring);
         if (MovieRing_GetState(p) == 1) {
             size = sceMpegRingbufferPut(p->ring, 0x20, size);

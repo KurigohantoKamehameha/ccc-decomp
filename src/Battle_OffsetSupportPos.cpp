@@ -7,26 +7,85 @@ extern "C" {
 void Vec3_RotateY(Pos3W *, float, const Pos3W *);
 }
 
-inline void Mul(Pos3W &o, const Pos3W &a, float k) { const Pos3W *q = &a; Pos3W r; Vfpu_Vec3Scale(&r, q, k); Copy(o, r); }
-inline void AddEq(Pos3W &a, const Pos3W &b) { Pos3W n; Pos3W *p = &n; Add(n, a, b); a = n; }
-inline void Rot(Pos3W &q, const Pos3W &a, float k, Pos3W &n) { Pos3W *w = &q; Normalize(n, a); Vec3_RotateY(w, k, &n); }
+inline void Mul(Pos3W &o, const Pos3W &a, float k)
+{
+    const Pos3W *q = &a;
+    Pos3W r;
+    Vfpu_Vec3Scale(&r, q, k);
+    Copy(o, r);
+}
 
-inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
+inline void AddEq(Pos3W &a, const Pos3W &b)
+{
+    Pos3W n;
+    Pos3W *p = &n;
+    Add(n, a, b);
+    a = n;
+}
+
+inline void Rot(Pos3W &q, const Pos3W &a, float k, Pos3W &n)
+{
+    Pos3W *w = &q;
+    Normalize(n, a);
+    Vec3_RotateY(w, k, &n);
+}
+
+inline BattleUnit *At(BattleUnit **u, int i)
+{
+    if (i < 0 || i >= 4)
+        return 0;
+    return u[i];
+}
+
 extern "C" void Battle_OffsetSupportPos(Battle *battle, Pos3W *dir, Pos3W *pos, bool side, int flag)
 {
     float w = 0.4f, f;
-    if (!flag) f = -1.0f; else f = -4.7f;
-    if (side && At(battle->units, 1)) { if (At(battle->units, 1)->kind == 0x28) { w = 1.0f; f = -1.0f; } }
-    else if (!side && At(battle->units, 0)) { if (At(battle->units, 0)->kind == 0x12 || At(battle->units, 0)->kind == 0x14) { if (!flag) f = -1.3f; } }
+    if (!flag)
+        f = -1.0f;
+    else
+        f = -4.7f;
+    if (side && At(battle->units, 1)) {
+        if (At(battle->units, 1)->kind == 0x28) {
+            w = 1.0f;
+            f = -1.0f;
+        }
+    } else if (!side && At(battle->units, 0)) {
+        if (At(battle->units, 0)->kind == 0x12 || At(battle->units, 0)->kind == 0x14) {
+            if (!flag)
+                f = -1.3f;
+        }
+    }
     if (!flag) {
         Pos3W s, n;
-        if (side) { Pos3W s, q, n; Rot(q, *dir, 1.57079637f, n); Mul(s, q, w); AddEq(*pos, s); }
-        else { Pos3W s, q, n; Rot(q, *dir, -1.57079637f, n); Mul(s, q, w); AddEq(*pos, s); }
-        Normalize(n, *dir); Mul(s, n, f); AddEq(*pos, s);
+        if (side) {
+            Pos3W s, q, n;
+            Rot(q, *dir, 1.57079637f, n);
+            Mul(s, q, w);
+            AddEq(*pos, s);
+        } else {
+            Pos3W s, q, n;
+            Rot(q, *dir, -1.57079637f, n);
+            Mul(s, q, w);
+            AddEq(*pos, s);
+        }
+        Normalize(n, *dir);
+        Mul(s, n, f);
+        AddEq(*pos, s);
     } else {
         Pos3W s, n;
-        if (side) { Pos3W s, q, n; Rot(q, *dir, 1.57079637f, n); Mul(s, q, w); AddEq(*pos, s); }
-        else { Pos3W s, q, n; Rot(q, *dir, -1.57079637f, n); Mul(s, q, w); AddEq(*pos, s); }
-        Normalize(n, *dir); Mul(s, n, f); AddEq(*pos, s);
+        if (side) {
+            Pos3W s, q, n;
+            Rot(q, *dir, 1.57079637f, n);
+            Mul(s, q, w);
+            AddEq(*pos, s);
+        } else {
+            Pos3W s, q, n;
+            Rot(q, *dir, -1.57079637f, n);
+            Mul(s, q, w);
+            AddEq(*pos, s);
+        }
+        Normalize(n, *dir);
+        Mul(s, n, f);
+        AddEq(*pos, s);
     }
 }

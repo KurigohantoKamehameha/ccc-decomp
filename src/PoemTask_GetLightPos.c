@@ -3,7 +3,9 @@
 #include "game/layout.h"
 
 extern const char D_089BD5E8[1];
-void PoemTask_GetLightPos(Vec2W *out, char *obj) {
+
+void PoemTask_GetLightPos(Vec2W *out, char *obj)
+{
     Vec2W pos;
     Layout *l = obj + 0x50;
     pos.x = 0.0f;

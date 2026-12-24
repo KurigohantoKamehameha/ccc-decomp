@@ -3,7 +3,11 @@ extern "C" {
 #include "game/battle_unit.h"
 }
 
-extern "C" int BattleUnit_CheckCond(BattleUnit *, int); extern "C" void *BattleEffect_GetField(int); extern "C" void FieldMap_FadeDark(void *, int); extern "C" void FieldMap_FadeBack(void *, int);
+extern "C" int BattleUnit_CheckCond(BattleUnit *, int);
+extern "C" void *BattleEffect_GetField(int);
+extern "C" void FieldMap_FadeDark(void *, int);
+extern "C" void FieldMap_FadeBack(void *, int);
+
 extern "C" int BattleUnit_StartFieldFade(BattleUnit *unit, int a, int b, int c)
 {
     Battle *bt = Battle_Get();
@@ -27,8 +31,10 @@ extern "C" int BattleUnit_StartFieldFade(BattleUnit *unit, int a, int b, int c)
     for (int i = 0; i < 3; i++) {
         void *x = BattleEffect_GetField(i);
         if (x) {
-            if (a == 0) FieldMap_FadeDark(x, b);
-            else if (a == 1) FieldMap_FadeBack(x, b);
+            if (a == 0)
+                FieldMap_FadeDark(x, b);
+            else if (a == 1)
+                FieldMap_FadeBack(x, b);
         }
     }
     return 0;

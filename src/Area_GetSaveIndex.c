@@ -1,4 +1,5 @@
-int Area_GetSaveIndex(int p0) {
+int Area_GetSaveIndex(int p0)
+{
     switch (p0) {
     case 0x5A:
         return 0x0;

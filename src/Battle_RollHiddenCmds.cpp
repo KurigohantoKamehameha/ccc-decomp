@@ -1,7 +1,13 @@
 #include "game/battle.h"
 #include "game/rng.h"
 
-extern "C" { int InfoRank_RollShownCount(int); void Battle_PickShownCmds(Battle *, int, int *, int); int Battle_GetInfoRank(Battle *, int, int, int); int rand(void); }
+extern "C" {
+int InfoRank_RollShownCount(int);
+void Battle_PickShownCmds(Battle *, int, int *, int);
+int Battle_GetInfoRank(Battle *, int, int, int);
+int rand(void);
+}
+
 extern "C" void Battle_RollHiddenCmds(Battle *battle, int side)
 {
     if (battle->units[side]) {

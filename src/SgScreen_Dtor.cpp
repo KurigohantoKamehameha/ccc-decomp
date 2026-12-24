@@ -24,7 +24,8 @@ static inline void ReleasePak(const char *name)
 
 void SgScreen_Dtor(void *screen, int flags)
 {
-    if (!screen) return;
+    if (!screen)
+        return;
     SgAsset_Release(screen);
     for (int i = 11; i >= 0; --i) {
         TexBank_Free(0x259 + i);
@@ -35,6 +36,7 @@ void SgScreen_Dtor(void *screen, int flags)
     for (int i = 3; i >= 0; --i) {
         ReleasePak(D_089B92E0[i].name);
     }
-    if (flags & 1) Mem_Free(screen);
+    if (flags & 1)
+        Mem_Free(screen);
 }
 }

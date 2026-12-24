@@ -1,6 +1,7 @@
 #include "game/unit_events.h"
 
 extern "C" void BattleUnit_Hold(BattleUnit *, int, int, int);
+
 extern "C" int BattleUnit_RunHoldEvents(BattleUnit *unit)
 {
     if (unit->events1220.size()) {
@@ -11,7 +12,8 @@ extern "C" int BattleUnit_RunHoldEvents(BattleUnit *unit)
                 UnitEvent1220 e = *it;
                 BattleUnit_Hold(unit, e.a, e.b, e.cond);
                 it = unit->events1220.erase(it);
-            } else ++it;
+            } else
+                ++it;
         }
     }
     return 0;

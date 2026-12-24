@@ -5,6 +5,7 @@ void ScreenFilter_SetEnabled(int a);
 void FieldObj_PushDrawFlags(int a);
 void FieldObj_PopDrawFlags(void);
 void CharaViewer_SetActive(void *view, unsigned char on);
+
 void MyRoom_SetViewerActive(MyRoom *p, unsigned char on)
 {
     unsigned char prev = p->viewerActive;

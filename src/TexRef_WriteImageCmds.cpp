@@ -1,19 +1,25 @@
 #include "game/tex_ref.h"
 #include "game/texture.h"
 
-
 extern "C" {
 unsigned int *TexRef_WriteImageCmds(TexRef *o, unsigned int *p);
 }
-inline int Log2(int v) { return 31 - __builtin_allegrex_clz(v); }
+
+inline int Log2(int v)
+{
+    return 31 - __builtin_allegrex_clz(v);
+}
+
 unsigned int *TexRef_WriteImageCmds(TexRef *o, unsigned int *p)
 {
-
     *p++ = ((TexImage *)((Texture *)o->texture)->image)->swizzled | 0xC2000000;
-    *p++ = 0xC3000000 | (((((TexImage *)((Texture *)o->texture)->image)->format >> 8) & 1) << 8) | ((TexImage *)((Texture *)o->texture)->image)->format;
-    int hb = __builtin_allegrex_clz(((TexImage *)((Texture *)o->texture)->image)->height); unsigned int c = (unsigned int)((TexImage *)((Texture *)o->texture)->image)->data;
+    *p++ = 0xC3000000 | (((((TexImage *)((Texture *)o->texture)->image)->format >> 8) & 1) << 8) |
+           ((TexImage *)((Texture *)o->texture)->image)->format;
+    int hb = __builtin_allegrex_clz(((TexImage *)((Texture *)o->texture)->image)->height);
+    unsigned int c = (unsigned int)((TexImage *)((Texture *)o->texture)->image)->data;
     int wb = __builtin_allegrex_clz(((TexImage *)((Texture *)o->texture)->image)->width);
-    int tw = 31 - wb; int th = 31 - hb;
+    int tw = 31 - wb;
+    int th = 31 - hb;
     int pitch = ((TexImage *)((Texture *)o->texture)->image)->bufferWidth;
     *p++ = (((c >> 24) & 0xF) << 16) | 0xA8000000 | pitch;
     *p++ = (c & 0xFFFFFF) | 0xA0000000;

@@ -1,6 +1,7 @@
 #include "game/layout_res.h"
 
 extern LayoutResEntry g_LayoutRes[0x100];
+
 void *LayoutRes_Get(int id, int mode)
 {
     int i;

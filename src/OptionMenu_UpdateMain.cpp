@@ -5,8 +5,23 @@ extern "C" {
 typedef unsigned char T;
 
 extern const char OptionMenu_UpdateClose_method[1];
-int MenuInput_IsCrossPressed(unsigned char); int MenuInput_IsSquarePressed(unsigned char); void OptionMenu_SetState(void *, const char *, int); void OptionMenu_ApplyVolume(OptionMenu *, SaveConfig *); void OptionConfig_Set(OptionConfig *, int, int, int, int, int, int, int); SaveConfig OptionConfig_ToSaveConfig(OptionConfig *); int MenuInput_SelectUpDown(int *, int, int, T); int MenuInput_SelectLeftRight(int *, int, int, T, T); int MenuInput_SelectLeftRightRepeat(int *, int, int, T); int MenuInput_IsLeftPressed(unsigned char); int MenuInput_IsRightPressed(unsigned char); int MenuInput_IsCirclePressed(int); void Layout_PlayMotion(Layout *, int, int, int); void Se_Play(int); void OptionMenu_SetStageParts(OptionMenu *);
+int MenuInput_IsCrossPressed(unsigned char);
+int MenuInput_IsSquarePressed(unsigned char);
+void OptionMenu_SetState(void *, const char *, int);
+void OptionMenu_ApplyVolume(OptionMenu *, SaveConfig *);
+void OptionConfig_Set(OptionConfig *, int, int, int, int, int, int, int);
+SaveConfig OptionConfig_ToSaveConfig(OptionConfig *);
+int MenuInput_SelectUpDown(int *, int, int, T);
+int MenuInput_SelectLeftRight(int *, int, int, T, T);
+int MenuInput_SelectLeftRightRepeat(int *, int, int, T);
+int MenuInput_IsLeftPressed(unsigned char);
+int MenuInput_IsRightPressed(unsigned char);
+int MenuInput_IsCirclePressed(int);
+void Layout_PlayMotion(Layout *, int, int, int);
+void Se_Play(int);
+void OptionMenu_SetStageParts(OptionMenu *);
 }
+
 inline void Toggle(OptionMenu *s, unsigned char &v)
 {
     if (MenuInput_IsLeftPressed(1)) {
@@ -17,6 +32,7 @@ inline void Toggle(OptionMenu *s, unsigned char &v)
         v = !v;
     }
 }
+
 inline void Pick(OptionMenu *s, int *v, int n)
 {
     int r = MenuInput_SelectLeftRight(v, n, 0, 1, 1);
@@ -28,6 +44,7 @@ inline void Pick(OptionMenu *s, int *v, int n)
         s->helpChars = 0;
     }
 }
+
 extern "C" void OptionMenu_UpdateMain(OptionMenu *s)
 {
     if (MenuInput_IsCrossPressed(1)) {
@@ -35,7 +52,8 @@ extern "C" void OptionMenu_UpdateMain(OptionMenu *s)
         OptionMenu_ApplyVolume(s, &s->current);
     } else if (MenuInput_IsSquarePressed(1)) {
         OptionConfig *o = &s->config;
-        OptionConfig_Set(o, s->defaults.messageSpeed, s->defaults.voiceEnabled, s->defaults.bgmVolume, s->defaults.voiceVolume, s->defaults.cameraReversed, s->defaults.difficulty, s->defaults.useSavedData);
+        OptionConfig_Set(o, s->defaults.messageSpeed, s->defaults.voiceEnabled, s->defaults.bgmVolume,
+            s->defaults.voiceVolume, s->defaults.cameraReversed, s->defaults.difficulty, s->defaults.useSavedData);
         {
             SaveConfig c;
             c = OptionConfig_ToSaveConfig(&s->config);
@@ -43,7 +61,8 @@ extern "C" void OptionMenu_UpdateMain(OptionMenu *s)
         }
     } else {
         int old = s->cursor;
-        if (MenuInput_SelectUpDown(&s->cursor, 7, 0, 1) && old != s->cursor) s->helpChars = 0;
+        if (MenuInput_SelectUpDown(&s->cursor, 7, 0, 1) && old != s->cursor)
+            s->helpChars = 0;
         OptionConfig *o;
         int prev;
         switch (s->cursor) {
@@ -65,15 +84,15 @@ extern "C" void OptionMenu_UpdateMain(OptionMenu *s)
                     Layout_PlayMotion(&s->layoutB0, 1, 1, 0);
                 }
                 {
-            SaveConfig c;
-            c = OptionConfig_ToSaveConfig(&s->config);
-            OptionMenu_ApplyVolume(s, &c);
-        }
+                    SaveConfig c;
+                    c = OptionConfig_ToSaveConfig(&s->config);
+                    OptionMenu_ApplyVolume(s, &c);
+                }
             }
             break;
         }
         case 3: {
-                        prev = s->config.voiceVolume;
+            prev = s->config.voiceVolume;
             int r = MenuInput_SelectLeftRightRepeat(&s->config.voiceVolume, 10, 0, 0);
             if (prev != s->config.voiceVolume) {
                 int up = 0, down = 0;
@@ -85,12 +104,14 @@ extern "C" void OptionMenu_UpdateMain(OptionMenu *s)
                     Layout_PlayMotion(&s->layoutB0, 1, 1, 0);
                 }
                 {
-            SaveConfig c;
-            c = OptionConfig_ToSaveConfig(&s->config);
-            OptionMenu_ApplyVolume(s, &c);
-        }
-                if (up == 1) Se_Play(9);
-                if (down == 1) Se_Play(10);
+                    SaveConfig c;
+                    c = OptionConfig_ToSaveConfig(&s->config);
+                    OptionMenu_ApplyVolume(s, &c);
+                }
+                if (up == 1)
+                    Se_Play(9);
+                if (down == 1)
+                    Se_Play(10);
             }
             break;
         }
@@ -106,11 +127,11 @@ extern "C" void OptionMenu_UpdateMain(OptionMenu *s)
         case 7:
             if (MenuInput_IsCirclePressed(-1)) {
                 {
-            SaveConfig c;
-            g_Save.config = OptionConfig_ToSaveConfig(&s->config);
-            c = OptionConfig_ToSaveConfig(&s->config);
-            OptionMenu_ApplyVolume(s, &c);
-        }
+                    SaveConfig c;
+                    g_Save.config = OptionConfig_ToSaveConfig(&s->config);
+                    c = OptionConfig_ToSaveConfig(&s->config);
+                    OptionMenu_ApplyVolume(s, &c);
+                }
                 OptionMenu_SetState(((char *)&s->state), OptionMenu_UpdateClose_method, 0);
                 Se_Play(4);
             }

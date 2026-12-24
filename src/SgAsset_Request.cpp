@@ -1,24 +1,39 @@
 #include "game/save.h"
-struct Ent { const char *pak; const char *tex; };
-struct S { const char *pakName, *txbName; int kind, chara, step, bank; void Set(const Ent *e, int id) { pakName = e->pak; txbName = e->tex; bank = id; } };
+
+struct Ent {
+    const char *pak;
+    const char *tex;
+};
+
+struct S {
+    const char *pakName, *txbName;
+    int kind, chara, step, bank;
+
+    void Set(const Ent *e, int id)
+    {
+        pakName = e->pak;
+        txbName = e->tex;
+        bank = id;
+    }
+};
+
 extern "C" {
 extern const Ent D_089B9460[8], D_089B92E0[4];
 void Pak_ReleaseByName(const char *);
 void Pak_Release(const char *);
 void SgAsset_Release(S *);
+
 bool SgAsset_Request(S *asset, int kind, int who)
 {
     if (asset->kind == kind || kind < 0 || kind >= 9 || who > 8)
         return 0;
-    if (asset->step == 2 && asset->kind != kind)
-    {
+    if (asset->step == 2 && asset->kind != kind) {
         Pak_ReleaseByName(asset->pakName);
         Pak_Release(asset->pakName);
     }
     SgAsset_Release(asset);
     asset->kind = kind;
-    switch (who)
-    {
+    switch (who) {
     case 0:
         asset->pakName = D_089B9460[0].pak;
         asset->txbName = D_089B9460[0].tex;
@@ -50,8 +65,7 @@ bool SgAsset_Request(S *asset, int kind, int who)
         asset->bank = 0x25E;
         break;
     case 6:
-        switch (g_Save.chosenServantId)
-        {
+        switch (g_Save.chosenServantId) {
         case 0x11:
             asset->pakName = D_089B92E0[0].pak;
             asset->txbName = D_089B92E0[0].tex;

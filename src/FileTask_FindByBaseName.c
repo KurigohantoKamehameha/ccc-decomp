@@ -3,6 +3,7 @@
 #include "game/protos.h"
 extern DListNode g_FileTaskList;
 int strcmp(const char *a, const char *b);
+
 FileTask *FileTask_FindByBaseName(const char *name)
 {
     DListNode *n;

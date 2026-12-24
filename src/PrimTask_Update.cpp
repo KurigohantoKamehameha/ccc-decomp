@@ -1,1 +1,3 @@
-extern "C" void PrimTask_Update(void){ }
+extern "C" void PrimTask_Update(void)
+{
+}

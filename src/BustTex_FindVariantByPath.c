@@ -3,12 +3,15 @@
 extern void *memset(void *, int, unsigned int);
 extern int strcmp(const char *, const char *);
 extern void Path_GetFileName(char *, char *);
+
 typedef struct {
     int f0;
     const char *name;
     int id;
 } Entry;
+
 extern const Entry g_BustNames[1];
+
 int BustTex_FindVariantByPath(const char *name)
 {
     char buf[255];

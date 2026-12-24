@@ -1,6 +1,8 @@
 #include "game/funcs.h"
-extern char s_paramData_ServentParamTbl_bin[1], s_paramData_MasterParamTbl_bin[1], s_paramData_EnemyParamTbl_bin[1], s_paramData_AtkDataTbl_bin[1], s_paramData_EnemyAtkTbl_bin[1];
-extern char s_paramData_MySvtSkillTbl_bin[1], s_paramData_ServentAtkTbl_bin[1], s_paramData_SkillDataTbl_bin[1], s_paramData_chaDataTbl_sjis[1], s_paramData_chrParamEx_cpxb[1];
+extern char s_paramData_ServentParamTbl_bin[1], s_paramData_MasterParamTbl_bin[1], s_paramData_EnemyParamTbl_bin[1],
+    s_paramData_AtkDataTbl_bin[1], s_paramData_EnemyAtkTbl_bin[1];
+extern char s_paramData_MySvtSkillTbl_bin[1], s_paramData_ServentAtkTbl_bin[1], s_paramData_SkillDataTbl_bin[1],
+    s_paramData_chaDataTbl_sjis[1], s_paramData_chrParamEx_cpxb[1];
 extern char *g_ServantParamTbl, *g_MasterParamTbl, *g_EnemyParamTbl, *g_AtkDataTbl;
 extern char *g_EnemyAtkTbl, *g_MySvtSkillTbl, *g_ServantAtkTbl, *g_SkillDataTbl;
 extern char *g_ChaDataText, *g_CharaFlagTbl;

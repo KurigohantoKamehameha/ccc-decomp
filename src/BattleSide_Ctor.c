@@ -1,4 +1,13 @@
-typedef struct { int cmd[6], lastCmds[6]; unsigned char used[6], hiddenRolls[6], paralyzed[6], freeCmds[6]; int pickedCmd, cmdCount, mpUsed, supportCmd, supportCmdAction, supportRate, commands[6], rates[6], condA, condB, condC, condD, condE, condF, condG, condH, weight, priority, houguCount, action; unsigned char acting, skillUsed[6], prevSkillUsed[9]; int chainCount, chainPos, extraAttackCount, results[6], startHp, supportAction, supportKind, supportCategory, supportItem, supportSkill; } Side;
+typedef struct {
+    int cmd[6], lastCmds[6];
+    unsigned char used[6], hiddenRolls[6], paralyzed[6], freeCmds[6];
+    int pickedCmd, cmdCount, mpUsed, supportCmd, supportCmdAction, supportRate, commands[6], rates[6], condA, condB,
+        condC, condD, condE, condF, condG, condH, weight, priority, houguCount, action;
+    unsigned char acting, skillUsed[6], prevSkillUsed[9];
+    int chainCount, chainPos, extraAttackCount, results[6], startHp, supportAction, supportKind, supportCategory,
+        supportItem, supportSkill;
+} Side;
+
 Side *BattleSide_Ctor(Side *a)
 {
     a->pickedCmd = 0;

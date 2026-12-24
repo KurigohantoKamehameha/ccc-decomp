@@ -1,5 +1,14 @@
-struct S { char p[0x17C]; union { int n; unsigned int u; }; };
+struct S {
+    char p[0x17C];
+
+    union {
+        int n;
+        unsigned int u;
+    };
+};
+
 extern "C" void BattleUnit_DeleteEffects(S *, int);
+
 extern "C" void BattleUnit_TickStun(S *unit, unsigned char all)
 {
     int r = 0;

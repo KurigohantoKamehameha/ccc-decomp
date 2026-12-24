@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 #include "game/camera.h"
 void *memset(void *, int, unsigned int);
+
 Camera *Camera_Ctor(Camera *c)
 {
     c->dirty = 0;

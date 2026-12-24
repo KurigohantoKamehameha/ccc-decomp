@@ -1,11 +1,23 @@
 #include "game/actor.h"
 #include "game/battle_unit.h"
 
-struct Tint { int f0; int color; };
-struct FieldLink { char pad0[0x10]; Tint tint; };
+struct Tint {
+    int f0;
+    int color;
+};
+
+struct FieldLink {
+    char pad0[0x10];
+    Tint tint;
+};
 
 struct TintedModel : Model {
-    void SetColor(int value) { flags |= 0x80; color = value; }
+    void SetColor(int value)
+    {
+        flags |= 0x80;
+        color = value;
+    }
+
     void Blend(int target)
     {
         float rate = 0.15f;

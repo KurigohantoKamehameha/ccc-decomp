@@ -11,7 +11,8 @@ int Master_ScaleMpCost(int value, Actor *actor)
         int second = 0;
         Master_GetEquipMpEffects(actor, &first, &second, 0);
         if (!first) {
-            if (!second) return value;
+            if (!second)
+                return value;
         }
         if (first == 2 || second == 2) {
             value = 1;

@@ -1,5 +1,20 @@
 #include "game/funcs.h"
-inline void *operator new(unsigned n) { return Mem_New(n); }
-struct X { char d[0x5F0]; X(int, int, int, int, int, int, int, unsigned short); };
+
+inline void *operator new(unsigned n)
+{
+    return Mem_New(n);
+}
+
+struct X {
+    char d[0x5F0];
+    X(int, int, int, int, int, int, int, unsigned short);
+};
+
 extern "C" X *g_InstallTask;
-extern "C" int InstallTask_Create(int a, int b, int c, int d, int e, int f, int g, unsigned short h){ if (!g_InstallTask) g_InstallTask = new X(a, b, c, d, e, f, g, h); return g_InstallTask != 0; }
+
+extern "C" int InstallTask_Create(int a, int b, int c, int d, int e, int f, int g, unsigned short h)
+{
+    if (!g_InstallTask)
+        g_InstallTask = new X(a, b, c, d, e, f, g, h);
+    return g_InstallTask != 0;
+}

@@ -1,5 +1,12 @@
-struct R { int x; int y; int z; int key; };
+struct R {
+    int x;
+    int y;
+    int z;
+    int key;
+};
+
 extern "C" R D_089AC860[1];
+
 extern "C" int LookAtNpc_FindInTable1(int k, int *x, int *y)
 {
     for (unsigned i = 0; i < 7; i++) {

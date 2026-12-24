@@ -1,5 +1,9 @@
 #include "game/save.h"
-typedef struct O { char pad[0x4C]; unsigned char done; } O;
+
+typedef struct O {
+    char pad[0x4C];
+    unsigned char done;
+} O;
 
 extern char D_08A21108[1];
 void *memset(void *, int, unsigned int);
@@ -7,6 +11,7 @@ int sprintf(char *, const char *, ...);
 void Movie_Play(char *);
 int GameFlow_Get(void);
 void GameFlow_RequestNext(int);
+
 void Movie_StartDemo(O *o)
 {
     if (!o->done) {

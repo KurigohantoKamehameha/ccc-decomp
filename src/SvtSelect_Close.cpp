@@ -1,6 +1,7 @@
 #include "game/svt_select.h"
 
-extern "C" SvtSelect* g_SvtSelect;
+extern "C" SvtSelect *g_SvtSelect;
+
 extern "C" void SvtSelect_Close(void)
 {
     if (g_SvtSelect) {

@@ -10,6 +10,7 @@ void EffectFollow_ClearTarget(void);
 void PoemTask_SpawnLight(PoemTask *);
 void PoemTask_SetPhase(void *, int);
 void PoemTask_SetState(void *, const char *, int);
+
 void PoemTask_UpdateOpen(PoemTask *o)
 {
     switch (o->step) {

@@ -2,6 +2,7 @@
 #include "game/field_obj.h"
 extern char *g_FieldObjLists[4];
 int strcmp(const char *, const char *);
+
 FieldObj *FieldObj_FindByName(const char *name, int id)
 {
     char **w;

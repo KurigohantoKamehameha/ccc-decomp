@@ -8,6 +8,7 @@ extern "C" void ResTable_Remove(int);
 extern "C" void TexBank_Free(int);
 extern "C" void Task_Dtor(void *, int);
 extern "C" void Mem_Free(void *);
+
 extern "C" void ReizyuLeo_Dtor(struct ReizyuLeo *leo, int f)
 {
     if (leo) {
@@ -18,6 +19,7 @@ extern "C" void ReizyuLeo_Dtor(struct ReizyuLeo *leo, int f)
         LayoutRes_Unload(0x447);
         Layout_Delete(((char *)&leo->layout), 2);
         Task_Dtor(leo, 0);
-        if (f & 1) Mem_Free(leo);
+        if (f & 1)
+            Mem_Free(leo);
     }
 }

@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 extern "C" int CharaAnimPaks_Release(int);
+
 extern "C" void CharaAnimPaks_Dtor(int p0, int p1)
 {
     if (p0 == 0) {

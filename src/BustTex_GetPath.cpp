@@ -1,5 +1,9 @@
-struct R { int a, b, c; };
+struct R {
+    int a, b, c;
+};
+
 extern "C" void BustTex_FindById(struct R *, int);
+
 extern "C" int BustTex_GetPath(int a)
 {
     struct R r;

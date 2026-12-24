@@ -12,6 +12,7 @@ extern "C" void ItemMenuState_Dtor(void *, int);
 extern "C" void ItemMenuRow_Dtor(void);
 extern "C" void ItemMenuIcon_Dtor(void);
 extern "C" void Mem_Free(void *);
+
 extern "C" void ItemMenu_Dtor(struct ItemMenu *menu, int f)
 {
     if (menu) {
@@ -26,6 +27,7 @@ extern "C" void ItemMenu_Dtor(struct ItemMenu *menu, int f)
         __vec_delete(((char *)&menu->rows), 6, 0x140, ItemMenuRow_Dtor, 0, 0);
         Layout_Delete(((char *)&menu->layout), 2);
         Task_Dtor(menu, 0);
-        if (f & 1) Mem_Free(menu);
+        if (f & 1)
+            Mem_Free(menu);
     }
 }

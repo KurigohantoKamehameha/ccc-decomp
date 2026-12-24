@@ -3,14 +3,24 @@
 #include "game/protos.h"
 #include "game/gfx_cmds.h"
 struct TexColorVertex *sceGuGetMemory(int);
-int Text_DrawTwoColor(float x, float y, int w, int h, const char *str, int align, unsigned int col1, unsigned int col2, float sx, float sy, int blend, unsigned int f1C, int s7, int s6, int s5, int s4) {
+
+int Text_DrawTwoColor(float x, float y, int w, int h, const char *str, int align, unsigned int col1, unsigned int col2,
+    float sx, float sy, int blend, unsigned int f1C, int s7, int s6, int s5, int s4)
+{
     struct GfxTextCmd *o = GfxCmd_New(0x58);
     if (o) {
         int len;
         int i;
         GfxCmd_Push(o, s7, s6);
         o->type = 4;
-        { o->x = (float)(int)x; o->y = (float)(int)y; o->scaleX = sx; o->scaleY = sy; o->blend = blend; o->image = f1C; }
+        {
+            o->x = (float)(int)x;
+            o->y = (float)(int)y;
+            o->scaleX = sx;
+            o->scaleY = sy;
+            o->blend = blend;
+            o->image = f1C;
+        }
         o->align = align;
         o->wrap = -1;
         o->fadeSpan = 0;
@@ -20,8 +30,14 @@ int Text_DrawTwoColor(float x, float y, int w, int h, const char *str, int align
         o->charTimes = 0;
         o->font = s5;
         o->rubyFont = s4;
-        if (w == -1) o->charWidth = 0x10; else o->charWidth = w;
-        if (h == -1) o->charHeight = 0x18; else o->charHeight = h;
+        if (w == -1)
+            o->charWidth = 0x10;
+        else
+            o->charWidth = w;
+        if (h == -1)
+            o->charHeight = 0x18;
+        else
+            o->charHeight = h;
         o->glyphCount = Text_Parse(str, 0x10, 0x18, -1, -1, 0, 0, 0, 0, &len, 10);
         o->text = Text_Expand(str, 0, len + 1);
         o->vertices = sceGuGetMemory(o->glyphCount * 0x60);

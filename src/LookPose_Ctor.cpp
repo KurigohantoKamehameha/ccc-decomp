@@ -2,6 +2,7 @@
 #include "game/protos.h"
 #include "game/vec.h"
 #include "game/look_pose.h"
+
 extern "C" LookPose *LookPose_Ctor(LookPose *state)
 {
     state->id = -1;

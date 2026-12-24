@@ -14,7 +14,8 @@ void BattleUnit_CreateEffectAt(EventState *state, int id, int, int flags, float 
         state->events.erase(it);
     }
     BattleObject *object = 0;
-    if (id != -1) object = EffectSystem_Create(id, 1);
+    if (id != -1)
+        object = EffectSystem_Create(id, 1);
     if (object) {
         object->bone = -1;
         object->target = 0;
@@ -24,7 +25,8 @@ void BattleUnit_CreateEffectAt(EventState *state, int id, int, int flags, float 
         BattleEvent event;
         event.object = object;
         event.owner = state;
-        if (state->kind == 31 || state->kind == 32) event.flags |= 1;
+        if (state->kind == 31 || state->kind == 32)
+            event.flags |= 1;
         Battle *battle = Battle_Get();
         if (battle) {
             int *actions = battle->actions;

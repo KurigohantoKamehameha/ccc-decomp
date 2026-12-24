@@ -1,1 +1,3 @@
-extern "C" void MsgDialogTask_Draw(void){ }
+extern "C" void MsgDialogTask_Draw(void)
+{
+}

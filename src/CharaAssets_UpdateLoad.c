@@ -9,8 +9,7 @@ void CharaAssets_UpdateLoad(CharacterAssets *assets)
 {
     switch (assets->state) {
     case 1:
-        if (!Pak_Request(assets->playerPack, 0, -1, 0, 0) ||
-            !Pak_Request(assets->partnerPack, 0, -1, 0, 0)) {
+        if (!Pak_Request(assets->playerPack, 0, -1, 0, 0) || !Pak_Request(assets->partnerPack, 0, -1, 0, 0)) {
             assets->state = 0;
             CharaAssets_Free();
         } else {
@@ -18,7 +17,8 @@ void CharaAssets_UpdateLoad(CharacterAssets *assets)
         }
         break;
     case 2:
-        if (!Pak_PendingCount()) ++assets->state;
+        if (!Pak_PendingCount())
+            ++assets->state;
         break;
     case 3:
         if (TexBank_Load(assets->playerTexture, (int)assets->playerId >> 16, 0) &&

@@ -1,8 +1,19 @@
 #include "game/vec.h"
 
 extern "C" {
-typedef struct Vtx { float u, v; int color; float x, y, z; } Vtx;
-typedef struct Arg { int r, g, b, a; Vec3 pos; float zoom; float amount; } Arg;
+typedef struct Vtx {
+    float u, v;
+    int color;
+    float x, y, z;
+} Vtx;
+
+typedef struct Arg {
+    int r, g, b, a;
+    Vec3 pos;
+    float zoom;
+    float amount;
+} Arg;
+
 void Vfpu_Mat4Identity(Mat44A *);
 void sceVfpuOrthoMatrix(Mat44A *, float, float, float, float, float, float);
 void sceGuSetMatrix(int, Mat44A *);
@@ -21,15 +32,43 @@ void sceGuDepthMask(int);
 int EffectScreen_UseShownBuffer(void);
 void sceGuSetAllStatus(int);
 void sceGuTexScale(float, float);
-static inline void Set(Vec3WA *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; v->w = 0; }
+
+static inline void Set(Vec3WA *v, float x, float y, float z)
+{
+    v->x = x;
+    v->y = y;
+    v->z = z;
+    v->w = 0;
+}
+
 void sceGuTexWrap(int, int);
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
-static inline int Ceil(float f) { if (f - (float)(int)f != 0.0f) f += 1.0f; return (int)f; }
+
+static inline int Ceil(float f)
+{
+    if (f - (float)(int)f != 0.0f)
+        f += 1.0f;
+    return (int)f;
+}
+
 #define COLOR(a) (((a) << 24 | b << 16) | (g << 8 | r))
-#define VTX(q, a_, b_, c, d) a_ = MIN(MAX(a_, 0.0f), 1.0f); b_ = MIN(MAX(b_, 0.0f), 1.0f); (q)->u = a_; (q)->v = b_; (q)->x = c; (q)->y = d; (q)->z = 0.0f; (q)->color = COLOR(a); n++; q++
-void EffectScreen_DrawKind9(Arg *s) {
-    Mat44A proj, view, world; Vec3WA at, eye, up;
+#define VTX(q, a_, b_, c, d)                                                                                           \
+    a_ = MIN(MAX(a_, 0.0f), 1.0f);                                                                                     \
+    b_ = MIN(MAX(b_, 0.0f), 1.0f);                                                                                     \
+    (q)->u = a_;                                                                                                       \
+    (q)->v = b_;                                                                                                       \
+    (q)->x = c;                                                                                                        \
+    (q)->y = d;                                                                                                        \
+    (q)->z = 0.0f;                                                                                                     \
+    (q)->color = COLOR(a);                                                                                             \
+    n++;                                                                                                               \
+    q++
+
+void EffectScreen_DrawKind9(Arg *s)
+{
+    Mat44A proj, view, world;
+    Vec3WA at, eye, up;
     int st = sceGuGetAllStatus();
     int n, ny, r, g, b, a;
     float w, h, sp, wx, zoom, wy, hx, hy, zx, zy, t, u, tv, x, y;
@@ -55,12 +94,32 @@ void EffectScreen_DrawKind9(Arg *s) {
     sceGuEnable(9);
     sceGuDepthMask(1);
     EffectScreen_UseShownBuffer();
-    w = 512.0f; h = w; wx = 3.0f;
+    w = 512.0f;
+    h = w;
+    wx = 3.0f;
     zoom = s->zoom;
-    Vec3 pos; pos.x = s->pos.x; pos.y = s->pos.y; pos.z = s->pos.z;
-    r = s->r; g = s->g; b = s->b; hx = w * 0.5f; hy = h * 0.5f; wy = h * wx / w; a = s->a; t = w / wx; zy = w * zoom / h;
-    int nx = Ceil(t) * 2 + 2; ny = Ceil(h / wy); v = (Vtx *)sceGuGetMemory((nx + ny * 2) * sizeof(Vtx));
-    v->u = pos.x / w; v->v = pos.y / h; v->x = pos.x; v->y = pos.y; v->z = 0.0f; v->color = b << 16 | g << 8 | r;
+    Vec3 pos;
+    pos.x = s->pos.x;
+    pos.y = s->pos.y;
+    pos.z = s->pos.z;
+    r = s->r;
+    g = s->g;
+    b = s->b;
+    hx = w * 0.5f;
+    hy = h * 0.5f;
+    wy = h * wx / w;
+    a = s->a;
+    t = w / wx;
+    zy = w * zoom / h;
+    int nx = Ceil(t) * 2 + 2;
+    ny = Ceil(h / wy);
+    v = (Vtx *)sceGuGetMemory((nx + ny * 2) * sizeof(Vtx));
+    v->u = pos.x / w;
+    v->v = pos.y / h;
+    v->x = pos.x;
+    v->y = pos.y;
+    v->z = 0.0f;
+    v->color = b << 16 | g << 8 | r;
     n = 1;
     q = v + 1;
     for (t = 0.0f; t < w; t += wx) {
@@ -69,19 +128,31 @@ void EffectScreen_DrawKind9(Arg *s) {
         VTX(q, u, tv, (float)(int)t, (float)(int)h);
     }
     for (t = 0.0f; t < h; t += wy) {
-        tv = 1.0f - t / h; u = 1.0f - s->amount * zoom * ((w - v->x) / hx); y = h - t; tv -= s->amount * zy * ((y - v->y) / hy);
+        tv = 1.0f - t / h;
+        u = 1.0f - s->amount * zoom * ((w - v->x) / hx);
+        y = h - t;
+        tv -= s->amount * zy * ((y - v->y) / hy);
         VTX(q, u, tv, (float)(int)w, (float)(int)y);
     }
     for (t = 0.0f; t < w; t += wx) {
         x = w - t;
-        u = 1.0f - t / w - s->amount * zoom * ((x - v->x) / hx); tv = 0.0f; tv += s->amount * zy * v->y / hy;
+        u = 1.0f - t / w - s->amount * zoom * ((x - v->x) / hx);
+        tv = 0.0f;
+        tv += s->amount * zy * v->y / hy;
         VTX(q, u, tv, (float)(int)x, 0.0f);
     }
     for (t = 0.0f; t < h; t += wy) {
-        u = 0.0f; u += s->amount * zoom * pos.x / hx; tv = t / h - s->amount * zy * ((t - pos.y) / hy);
+        u = 0.0f;
+        u += s->amount * zoom * pos.x / hx;
+        tv = t / h - s->amount * zy * ((t - pos.y) / hy);
         VTX(q, u, tv, 0.0f, (float)(int)t);
     }
-    q->u = v[1].u; q->v = v[1].v; q->x = v[1].x; q->y = v[1].y; q->z = v[1].z; q->color = v[1].color;
+    q->u = v[1].u;
+    q->v = v[1].v;
+    q->x = v[1].x;
+    q->y = v[1].y;
+    q->z = v[1].z;
+    q->color = v[1].color;
     n++;
     sceGuTexWrap(1, 1);
     sceGuEnable(4);

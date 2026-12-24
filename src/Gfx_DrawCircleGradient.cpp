@@ -1,7 +1,9 @@
 #include "game/gfx_cmds.h"
 #include "game/funcs.h"
 #include "game/protos.h"
-extern "C" int Gfx_DrawCircleGradient(int a, int b, int c, int d, int e, int layer, int pri, float x0, float y0, float x1, float y1, float x2)
+
+extern "C" int Gfx_DrawCircleGradient(
+    int a, int b, int c, int d, int e, int layer, int pri, float x0, float y0, float x1, float y1, float x2)
 {
     GfxCircleCmd *cmd = (GfxCircleCmd *)GfxCmd_New(0x30);
     if (!cmd)

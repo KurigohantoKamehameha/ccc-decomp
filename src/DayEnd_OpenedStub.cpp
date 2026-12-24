@@ -1,1 +1,3 @@
-extern "C" void DayEnd_OpenedStub(void){ }
+extern "C" void DayEnd_OpenedStub(void)
+{
+}

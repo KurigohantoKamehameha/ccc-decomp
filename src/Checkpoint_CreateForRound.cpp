@@ -2,6 +2,7 @@
 #include "game/save.h"
 extern "C" int Day_GetRound();
 extern "C" int Checkpoint_Create(int);
+
 extern "C" void Checkpoint_CreateForRound(void)
 {
     int result = Day_GetRound();

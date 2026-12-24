@@ -2,7 +2,8 @@
 
 extern "C" void BattleUnit_QueueFieldFade(BattleUnit *unit, int frame, int b, int c, int d)
 {
-    if (frame < 0) return;
+    if (frame < 0)
+        return;
     UnitEvent1224 it;
     it.frame = frame;
     it.a = b;

@@ -4,6 +4,7 @@
 extern void *Master_GetEquipSkill(void *, int, int);
 extern int DungeonMenu_IsSkillBlocked(DungeonMenu *, void *);
 extern int DungeonMenu_CanApplyEffect(DungeonMenu *, int, int);
+
 int DungeonMenu_CanUseSkill(DungeonMenu *s, int id)
 {
     void *actor = Actor_FindByKind(0);

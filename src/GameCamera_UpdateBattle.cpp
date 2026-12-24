@@ -1,12 +1,38 @@
 #include "game/vec_ops.h"
 
-struct Cam { char p00[0x70]; Pos3W viewEye, viewTarget; char p90[0x2A0]; Pos3W target, eye; char p350[0x8C]; int mode; char p3E0[4]; float aroundAngle; char p3E8[8]; int viewKind;
-    void PutEye(Pos3W *r) const { r->x = eye.x; r->y = eye.y; r->z = eye.z; }
+struct Cam {
+    char p00[0x70];
+    Pos3W viewEye, viewTarget;
+    char p90[0x2A0];
+    Pos3W target, eye;
+    char p350[0x8C];
+    int mode;
+    char p3E0[4];
+    float aroundAngle;
+    char p3E8[8];
+    int viewKind;
+
+    void PutEye(Pos3W *r) const
+    {
+        r->x = eye.x;
+        r->y = eye.y;
+        r->z = eye.z;
+    }
+
     int Mode() const { return mode; }
-    void PutAt(Pos3W *r) const { r->x = target.x; r->y = target.y; r->z = target.z; } };
+
+    void PutAt(Pos3W *r) const
+    {
+        r->x = target.x;
+        r->y = target.y;
+        r->z = target.z;
+    }
+};
+
 extern "C" {
 void GameCamera_GetBattleView(Cam *, Pos3W *, Pos3W *, int);
 void GameCamera_SetBattleMode(Cam *, int);
+
 void GameCamera_UpdateBattle(Cam *cam)
 {
     Pos3W t, eye, at, n;

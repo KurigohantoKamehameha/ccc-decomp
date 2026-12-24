@@ -1,4 +1,5 @@
 #include "game/save.h"
+
 extern "C" void Save_SetDifficulty(int difficulty)
 {
     if (difficulty < 0) {

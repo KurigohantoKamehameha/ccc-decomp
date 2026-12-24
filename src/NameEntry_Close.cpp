@@ -2,6 +2,7 @@
 #include "game/name_entry.h"
 #include "game/game_flags.h"
 extern "C" NameEntry *g_NameEntry;
+
 extern "C" void NameEntry_Close(void)
 {
     if (g_NameEntry) {

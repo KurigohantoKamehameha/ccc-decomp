@@ -7,7 +7,12 @@ int Chara_GetKind(struct Actor *);
 int func_08821E40(int);
 int BattleUnit_IsServant(BattleUnit *);
 void BattleUnit_PlayVoice(BattleUnit *, int, void *);
-struct T { int kind[2]; int type[2]; };
+
+struct T {
+    int kind[2];
+    int type[2];
+};
+
 void Battle_PlayExtraAttackTalk(int act, int who, BattleUnit *self, BattleUnit *other)
 {
     if (self && other) {

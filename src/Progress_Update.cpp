@@ -3,7 +3,9 @@ extern "C" {
 #include "game/progress.h"
 }
 
-struct C { unsigned char st; };
+struct C {
+    unsigned char st;
+};
 
 extern "C" void Progress_CallState(Progress *, Progress *);
 extern "C" int Progress_IsState(Progress *, const char *);
@@ -19,5 +21,6 @@ extern "C" void Progress_Update(Progress *progress)
         Layout_Update(&progress->layout);
     }
     C *c = ((C *)&progress->params);
-    if (c->st == 1) Progress_Close();
+    if (c->st == 1)
+        Progress_Close();
 }

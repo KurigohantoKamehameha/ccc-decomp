@@ -1,5 +1,11 @@
-struct E { int f0, id; int value; int fC, f10; };
+struct E {
+    int f0, id;
+    int value;
+    int fC, f10;
+};
+
 extern "C" E g_DungeonIcons[36], g_DungeonIconsEx[4];
+
 extern "C" int DungeonIcon_FindByChara(int id, bool alt)
 {
     if (alt) {

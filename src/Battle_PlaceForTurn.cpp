@@ -9,7 +9,8 @@ void BattleUnit_SetTurnTarget(BattleUnit *, int, int);
 
 static inline int HasUnit(BattleUnit **units, int i)
 {
-    if (i < 0 || i >= 4) return 0;
+    if (i < 0 || i >= 4)
+        return 0;
     return units[i] != 0;
 }
 
@@ -38,7 +39,8 @@ void Battle_PlaceForTurn(Battle *battle)
         if (HasUnit(units, i)) {
             BattleUnit *unit = Battle_UnitAt(units, i);
             Actor_SetBlinkMode(unit->actor, 2);
-            if (i >= 2) BattleUnit_SetTurnTarget(Battle_UnitAt(units, i), 0, 0);
+            if (i >= 2)
+                BattleUnit_SetTurnTarget(Battle_UnitAt(units, i), 0, 0);
         }
     }
 }

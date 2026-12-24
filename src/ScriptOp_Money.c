@@ -2,6 +2,7 @@
 #include "game/protos.h"
 #include "game/save.h"
 #include "game/script.h"
+
 int *ScriptOp_Money(Script *s)
 {
     int *val = 0;
@@ -11,7 +12,10 @@ int *ScriptOp_Money(Script *s)
         s->pc = Script_ReadOpOperand(s, s->pc, &val);
         s->res = 0;
         s->res2 = 0;
-        { int m = g_Save.money; r = *val < m; }
+        {
+            int m = g_Save.money;
+            r = *val < m;
+        }
         s->res = r;
         s->res2 = r;
         break;

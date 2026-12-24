@@ -1,5 +1,10 @@
 #include "game/funcs.h"
-typedef struct FsConfig { int threadModel, numBinders, numLoaders, numGroupLoaders, numStdioHandles, numInstallers, maxBinds, maxFiles, maxPath; } FsConfig;
+
+typedef struct FsConfig {
+    int threadModel, numBinders, numLoaders, numGroupLoaders, numStdioHandles, numInstallers, maxBinds, maxFiles,
+        maxPath;
+} FsConfig;
+
 extern char D_089BE6B0[1], D_089BE6B8[1];
 extern void *D_08B6C450;
 extern int g_FileLoader, D_08B6C458;
@@ -17,6 +22,7 @@ void Binder_Init(void);
 void Binder_UseSavedData(int);
 void Binder_WaitSwitch(void);
 int func_0897AA14(int *);
+
 void FileSys_Init(void)
 {
     FsConfig cfg;

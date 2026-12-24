@@ -1,6 +1,7 @@
 #include "game/progress.h"
 
-extern "C" int Progress_SetParam(void*, void*);
+extern "C" int Progress_SetParam(void *, void *);
+
 extern "C" int Progress_Finish(Progress *progress)
 {
     unsigned char l0;

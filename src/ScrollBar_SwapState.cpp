@@ -27,5 +27,4 @@ void ScrollBar_SwapState(ScrollBar *state)
     (*(Snapshot *)&state->current) = (*(Snapshot *)&state->saved);
     (*(Snapshot *)&state->saved) = previous;
 }
-
 }

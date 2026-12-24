@@ -5,10 +5,14 @@ extern "C" {
 extern void *sceGeEdramGetAddr(void);
 extern unsigned int *Shadow_WriteAddress(unsigned int *, int, int, unsigned short, unsigned int);
 extern void sceKernelDcacheWritebackRange(void *, unsigned int);
-static inline int ilog2(int x) {
+
+static inline int ilog2(int x)
+{
     return 31 - __builtin_allegrex_clz(x);
 }
-void *Shadow_BuildCopyList(void) {
+
+void *Shadow_BuildCopyList(void)
+{
     unsigned int edram = (unsigned int)sceGeEdramGetAddr();
     unsigned int size = 0xA8;
     unsigned int *buf = (unsigned int *)Mem_NewArray(size);
@@ -57,5 +61,4 @@ void *Shadow_BuildCopyList(void) {
     sceKernelDcacheWritebackRange(buf, size);
     return buf;
 }
-
 }

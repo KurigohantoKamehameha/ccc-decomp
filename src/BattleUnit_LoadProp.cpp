@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+
 struct Data {
     char bytes[16];
 

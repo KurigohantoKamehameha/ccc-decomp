@@ -13,12 +13,11 @@ int Skill_IsBlocked(int arg0)
     if (Flag_Get(0x3D) != 0) {
         var_a1 = 0;
         var_a0 = &g_BlockedSkills;
-loop_2:
+    loop_2:
         var_a1 += 1;
         if (arg0 != *var_a0) {
             var_a0 += 1;
             if (var_a1 >= 6U) {
-
                 return 0;
             }
             goto loop_2;

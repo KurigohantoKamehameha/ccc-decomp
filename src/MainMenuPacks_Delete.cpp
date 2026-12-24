@@ -1,5 +1,6 @@
 extern "C" int g_MainMenuPacks;
 extern "C" int MainMenuPacks_Dtor(int, int);
+
 extern "C" void MainMenuPacks_Delete(void)
 {
     if (g_MainMenuPacks == 0) {

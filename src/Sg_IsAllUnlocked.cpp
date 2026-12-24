@@ -1,4 +1,5 @@
 extern "C" int Sg_CountUnlocked();
+
 extern "C" int Sg_IsAllUnlocked(void)
 {
     int result = Sg_CountUnlocked();

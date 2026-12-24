@@ -1,8 +1,10 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/save.h"
-extern char s_pack_chara_pack_man0_pak[1], s_pack_chara_pack_wma0_pak[1], s_pack_chara_pack_man1_pak[1], s_pack_chara_pack_wma1_pak[1], s_pack_chara_pack_man2_pak[1],
-    s_pack_chara_pack_wma2_pak[1], s_pack_chara_pack_man3_pak[1], s_pack_chara_pack_wma3_pak[1];
+extern char s_pack_chara_pack_man0_pak[1], s_pack_chara_pack_wma0_pak[1], s_pack_chara_pack_man1_pak[1],
+    s_pack_chara_pack_wma1_pak[1], s_pack_chara_pack_man2_pak[1], s_pack_chara_pack_wma2_pak[1],
+    s_pack_chara_pack_man3_pak[1], s_pack_chara_pack_wma3_pak[1];
+
 void NpcPack_Release(void)
 {
     Save *s = &g_Save;

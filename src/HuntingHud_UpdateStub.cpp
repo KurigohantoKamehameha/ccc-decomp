@@ -1,1 +1,3 @@
-extern "C" void HuntingHud_UpdateStub(void){ }
+extern "C" void HuntingHud_UpdateStub(void)
+{
+}

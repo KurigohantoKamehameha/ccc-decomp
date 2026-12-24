@@ -17,8 +17,7 @@ int MyRoom_CountCostumes(int mode)
         if (mode == 0 || mode == 1) {
             if (Item_IsPlayerCostume(item[0], item[1], mode))
                 ++count;
-        } else if (mode == 0x11 || mode == 0x12 || mode == 0x13 ||
-                   mode == 0x14) {
+        } else if (mode == 0x11 || mode == 0x12 || mode == 0x13 || mode == 0x14) {
             if (Item_IsServantCostume(item[0], item[1], mode))
                 ++count;
         }

@@ -2,9 +2,11 @@
 #include "game/protos.h"
 #include "game/vec.h"
 #include "game/emitter.h"
+
 typedef struct {
     char pad00[0x50];
 } Strip;
+
 typedef struct {
     char pad00[0x40];
     unsigned char count;
@@ -29,7 +31,9 @@ extern void sceGuDisable(int);
 extern void EffectPack_BindTexture(void *, int, int, void *);
 extern void sceGuColor(int);
 extern void sceGuDrawArray(int, int, int, void *, void *);
-void Emitter_DrawFlares(Emitter *s0, void *s1) {
+
+void Emitter_DrawFlares(Emitter *s0, void *s1)
+{
     unsigned int edram = (unsigned int)sceGeEdramGetAddr();
     int v = (edram + (int)g_EffectWorkBuffer.screenY + (int)g_EffectWorkBuffer.screenX + 0x883C0) & 0xFFFF;
     unsigned short *p = (unsigned short *)KeyAnim_GetKey(s0->directionKeys, 0x1C, 0);

@@ -45,7 +45,8 @@ void Logo_UpdateTask(Slideshow *show)
         const Timing &timing = g_LogoFrames[show->index];
         int wait = timing.wait;
         int hold = timing.hold;
-        if (++show->timer == (int)((unsigned int)wait + hold)) ++show->step;
+        if (++show->timer == (int)((unsigned int)wait + hold))
+            ++show->step;
         break;
     }
     case 13:
@@ -71,15 +72,13 @@ void Logo_UpdateTask(Slideshow *show)
         float alpha = (int)(show->start + (show->end - show->start) * progress);
         int color = show->image.color;
         int opacity = (int)((unsigned int)(int)alpha << 24) >> 24;
-        show->image.color = (((unsigned int)opacity & 255) << 24)
-            | (((color >> 16) & 255) << 16)
-            | (((color >> 8) & 255) << 8)
-            | (color & 255);
+        show->image.color = (((unsigned int)opacity & 255) << 24) | (((color >> 16) & 255) << 16) |
+                            (((color >> 8) & 255) << 8) | (color & 255);
     }
     if (show->step == 12) {
         int wait = g_LogoFrames[show->index].wait;
-        if ((!wait || show->timer >= wait) && Logo_IsSkipPressed()) show->step = 13;
+        if ((!wait || show->timer >= wait) && Logo_IsSkipPressed())
+            show->step = 13;
     }
 }
-
 }

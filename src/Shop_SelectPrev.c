@@ -5,7 +5,9 @@ extern int Layout_FindPart(void *, int);
 extern void Layout_ResetParts(void *);
 extern void Layout_BindSwapX(void *, int, int);
 
-typedef struct { int current; } Selection;
+typedef struct {
+    int current;
+} Selection;
 
 static inline void BindPart(Shop *s, const int *ids, int slot, int index)
 {
@@ -21,7 +23,8 @@ void Shop_SelectPrev(Shop *shop)
     int current = selection->current;
     int candidate = current - 1;
     int next = 2;
-    if (candidate >= 0) next = candidate;
+    if (candidate >= 0)
+        next = candidate;
     Layout_ResetParts(((char *)&shop->layout));
     if (current == 2) {
         BindPart(shop, g_ShopBgParts, 1, current);

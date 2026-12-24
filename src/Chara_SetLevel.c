@@ -2,9 +2,11 @@
 #include "game/actor.h"
 
 int Chara_GetKind(struct Actor *);
+
 void Chara_SetLevel(struct Actor *actor, int v)
 {
-    if (!actor->data) return;
+    if (!actor->data)
+        return;
     switch (Chara_GetKind(actor)) {
     case 0:
         ((MasterParam *)actor->data)->level = v;

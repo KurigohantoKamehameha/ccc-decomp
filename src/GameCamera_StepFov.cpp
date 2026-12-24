@@ -12,7 +12,7 @@ void GameCamera_StepFov(GameCamera *camera)
 
     temp_a0 = camera->fovFrames;
     if (temp_a0 > 0) {
-        camera->fovFrames = (int) (temp_a0 - 1);
+        camera->fovFrames = (int)(temp_a0 - 1);
         GameCamera_SetFov(GameCamera_GetFov(camera) + (camera->fovStep * 0.017453292f), camera);
     }
 }

@@ -1,15 +1,109 @@
 #include "game/script.h"
 
-struct Mo { int f0; int *P() { return &f0; } char _4[0x84]; int f88; char _8[0x154]; int f1E0; };
-struct Md { int f0; char _4[0xC]; Mo f10; char _1[0x4C]; int f240; char _2[0x20]; int f264; char _3[4]; int f26C, f270, f274; char _5[0x448]; int F10() { return f10.f0; } };
-struct Dir { int n; char e[288][0x30]; char pad[0x208]; };
-struct S { Md* f0; Script* f4; unsigned char hideEffects; char pad9[0x4B]; int modelColors[8]; int extraFile; int mapId; };
-extern "C" { extern const char s_field_new_03d[1]; extern const char s_field_new_03d_1000_dat[1]; extern const char s_field_new_03d_0000_dat[1]; extern const char s_fmt_s_s[1]; extern const char s_Im[1]; extern const char s_floor00Shape[1]; extern const char s_Imm[1]; extern const char s_Imta[1]; extern const char s_Impt[1]; extern const char s_Imma[1]; extern const char s_bin[1]; extern const char s_ev_hasu_waterShape[1]; extern const char s_ev_hasu_under10Shape[1]; extern const char s_ev_water_AShape[1]; extern const char s_ev_water_BShape[1]; extern const char s_ev_hasu_bg01Shape[1]; extern const char s_ev_hasuShape[1]; extern const char s_ev_hasu_lightShape[1];
-int sprintf(char *, const char *, ...); void *Mem_New(int); int Area_UsesDungeonPaks(int); void FieldDirectory_Ctor(Dir *); void FieldDirectory_Dtor(Dir *, int); int BgField_GetId(void); Md *BgField_GetModels(void);
-void Model_InitFrom(Mo *, Mo *, int, int); void Model_CopyAnims(Mo *, Mo *); void Model_SetScale(Mo *, float); void Model_PlayMotion(Mo *, float, int, int, int, int); int FieldDirectory_Find(int, Dir *); void Path_GetDir(char *, char *); char *Path_GetExt(char *); void *memset(void *, int, unsigned); int strcmp(const char *, const char *);
-void Model_Load(Mo *, char *, int, int); void Model_ShowMesh(Mo *, const char *, int); void Motion_LoadFileMode4(int *, char *); void Model_AddMotion(Mo *, int *); void UvAnimData_LoadFileMode4(int *, char *); void Model_SetUvAnim(Mo *, int *); void MaterialAnim_LoadFileMode4(int *, char *); void Model_SetMaterialAnim(Mo *, int *); void ColorAnim_LoadMode4(int *, char *); void Model_SetColorAnim(Mo *, int *);
-int File_Load(char *, int, int, int, int, int); void BgField_ApplyCurrentParam(int); void FieldMap_Update(S *); void FieldMap_SaveBloom(S *); }
-inline Script *NewScript() { Script *r = 0; void *p = Mem_New(0xE0); if (p) { Script_Init((Script *)p); r = (Script *)p; } return r; }
+struct Mo {
+    int f0;
+
+    int *P() { return &f0; }
+
+    char _4[0x84];
+    int f88;
+    char _8[0x154];
+    int f1E0;
+};
+
+struct Md {
+    int f0;
+    char _4[0xC];
+    Mo f10;
+    char _1[0x4C];
+    int f240;
+    char _2[0x20];
+    int f264;
+    char _3[4];
+    int f26C, f270, f274;
+    char _5[0x448];
+
+    int F10() { return f10.f0; }
+};
+
+struct Dir {
+    int n;
+    char e[288][0x30];
+    char pad[0x208];
+};
+
+struct S {
+    Md *f0;
+    Script *f4;
+    unsigned char hideEffects;
+    char pad9[0x4B];
+    int modelColors[8];
+    int extraFile;
+    int mapId;
+};
+
+extern "C" {
+extern const char s_field_new_03d[1];
+extern const char s_field_new_03d_1000_dat[1];
+extern const char s_field_new_03d_0000_dat[1];
+extern const char s_fmt_s_s[1];
+extern const char s_Im[1];
+extern const char s_floor00Shape[1];
+extern const char s_Imm[1];
+extern const char s_Imta[1];
+extern const char s_Impt[1];
+extern const char s_Imma[1];
+extern const char s_bin[1];
+extern const char s_ev_hasu_waterShape[1];
+extern const char s_ev_hasu_under10Shape[1];
+extern const char s_ev_water_AShape[1];
+extern const char s_ev_water_BShape[1];
+extern const char s_ev_hasu_bg01Shape[1];
+extern const char s_ev_hasuShape[1];
+extern const char s_ev_hasu_lightShape[1];
+int sprintf(char *, const char *, ...);
+void *Mem_New(int);
+int Area_UsesDungeonPaks(int);
+void FieldDirectory_Ctor(Dir *);
+void FieldDirectory_Dtor(Dir *, int);
+int BgField_GetId(void);
+Md *BgField_GetModels(void);
+void Model_InitFrom(Mo *, Mo *, int, int);
+void Model_CopyAnims(Mo *, Mo *);
+void Model_SetScale(Mo *, float);
+void Model_PlayMotion(Mo *, float, int, int, int, int);
+int FieldDirectory_Find(int, Dir *);
+void Path_GetDir(char *, char *);
+char *Path_GetExt(char *);
+void *memset(void *, int, unsigned);
+int strcmp(const char *, const char *);
+void Model_Load(Mo *, char *, int, int);
+void Model_ShowMesh(Mo *, const char *, int);
+void Motion_LoadFileMode4(int *, char *);
+void Model_AddMotion(Mo *, int *);
+void UvAnimData_LoadFileMode4(int *, char *);
+void Model_SetUvAnim(Mo *, int *);
+void MaterialAnim_LoadFileMode4(int *, char *);
+void Model_SetMaterialAnim(Mo *, int *);
+void ColorAnim_LoadMode4(int *, char *);
+void Model_SetColorAnim(Mo *, int *);
+int File_Load(char *, int, int, int, int, int);
+void BgField_ApplyCurrentParam(int);
+void FieldMap_Update(S *);
+void FieldMap_SaveBloom(S *);
+}
+
+inline Script *NewScript()
+{
+    Script *r = 0;
+    void *p = Mem_New(0xE0);
+    if (p) {
+        Script_Init((Script *)p);
+        r = (Script *)p;
+    }
+    return r;
+}
+
 extern "C" void FieldMap_Load(S *map, int id)
 {
     int idValue = id;

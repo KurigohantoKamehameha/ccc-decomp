@@ -2,6 +2,7 @@
 
 extern "C" int g_Sound;
 extern "C" int Sound_IsStreamPlaying(int, int);
+
 extern "C" int Battle_IsStartVoicePlaying(Battle *battle)
 {
     if (!(battle->startVoice == -1)) {

@@ -2,12 +2,14 @@ extern unsigned int D_08AEFEE4[624];
 extern int D_08AF08A4;
 extern unsigned int D_08A2A3A4[2];
 void Random_Seed(unsigned int);
+
 unsigned int Random_Next(void)
 {
     unsigned int y;
     if (D_08AF08A4 >= 624) {
         int k;
-        if (D_08AF08A4 == 625) Random_Seed(0);
+        if (D_08AF08A4 == 625)
+            Random_Seed(0);
         for (k = 0; k < 227; k++) {
             y = (D_08AEFEE4[k] & 0x80000000) | (D_08AEFEE4[k + 1] & 0x7FFFFFFF);
             D_08AEFEE4[k] = D_08AEFEE4[k + 397] ^ (y >> 1) ^ D_08A2A3A4[y & 1];

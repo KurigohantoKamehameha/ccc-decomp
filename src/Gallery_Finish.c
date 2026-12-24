@@ -1,8 +1,13 @@
 #include "game/gallery_screen.h"
 
-struct P { int a[7]; unsigned char c; unsigned char on; };
+struct P {
+    int a[7];
+    unsigned char c;
+    unsigned char on;
+};
 
 void Gallery_SetParam(void *, struct P *);
+
 void Gallery_Finish(struct GalleryScreen *screen)
 {
     struct P p;

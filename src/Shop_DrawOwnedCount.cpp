@@ -1,10 +1,22 @@
 #include "game/layout.h"
 #include "game/shop.h"
 #include "game/vec_copy.h"
-union Color { int word; unsigned char rgba[4]; };
+
+union Color {
+    int word;
+    unsigned char rgba[4];
+};
+
 extern "C" {
-struct St { int mode; int a[3]; int row, top; };
-struct Item { int id, kind; };
+struct St {
+    int mode;
+    int a[3];
+    int row, top;
+};
+
+struct Item {
+    int id, kind;
+};
 
 extern const char Shop_UpdateItemList_method[1], Shop_UpdateEquipList_method[1];
 extern const char *g_ShopSharNo0106Part;
@@ -22,7 +34,13 @@ void *Layout_FindPart(Layout *, const char *);
 void Layout_GetPartPos(Layout *, void *, Pos2W *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
 void Number_DrawEx(const int *, const Pos2W *, const Pos2W *, int, int, int, int, int, int, unsigned char, int);
-inline Pos2W Size() { Pos2W r(g_SmallDigitWidth, D_089B85DC); return r; }
+
+inline Pos2W Size()
+{
+    Pos2W r(g_SmallDigitWidth, D_089B85DC);
+    return r;
+}
+
 void Shop_DrawOwnedCount(Shop *shop)
 {
     Pos2W size;

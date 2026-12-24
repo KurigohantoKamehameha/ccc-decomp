@@ -3,6 +3,7 @@
 extern "C" int BattleProp_FreeMotions(int);
 extern "C" int BattleProp_FreeModel(int);
 extern "C" int BattleProp_Dtor(int, int);
+
 extern "C" void BattleUnit_DeleteProp(BattleUnit *unit)
 {
     if (unit->prop == 0) {

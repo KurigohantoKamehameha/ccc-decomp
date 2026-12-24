@@ -1,7 +1,23 @@
 #include "game/model.h"
-typedef struct StateCmd { int op; int state; unsigned char on; } StateCmd;
-typedef struct FogCmd { int op; int color; float fogNear; float fogFar; } FogCmd;
-typedef struct CallCmd { int op; int list; } CallCmd;
+
+typedef struct StateCmd {
+    int op;
+    int state;
+    unsigned char on;
+} StateCmd;
+
+typedef struct FogCmd {
+    int op;
+    int color;
+    float fogNear;
+    float fogFar;
+} FogCmd;
+
+typedef struct CallCmd {
+    int op;
+    int list;
+} CallCmd;
+
 extern int *g_RenderQueue;
 int ModelClip_Draw(Model *);
 void Model_UpdateDrawLists(Model *);
@@ -11,6 +27,7 @@ void sceVfpuMemcpy(void *, const void *, int);
 void sceGuSetMatrix(int, const void *);
 void sceGuCallMode(int);
 void sceGuCallList(int);
+
 static inline void PutFog(float n, float f, int color)
 {
     FogCmd *k = (FogCmd *)*g_RenderQueue;
@@ -21,6 +38,7 @@ static inline void PutFog(float n, float f, int color)
     *g_RenderQueue += 0x10;
     *(int *)*g_RenderQueue = 0;
 }
+
 static inline void PutState(int state, unsigned char on)
 {
     StateCmd *k = (StateCmd *)*g_RenderQueue;
@@ -30,6 +48,7 @@ static inline void PutState(int state, unsigned char on)
     *g_RenderQueue += 0xC;
     *(int *)*g_RenderQueue = 0;
 }
+
 static inline void PutCall(int list)
 {
     CallCmd *k = (CallCmd *)*g_RenderQueue;
@@ -38,6 +57,7 @@ static inline void PutCall(int list)
     *g_RenderQueue += 8;
     *(int *)*g_RenderQueue = 0;
 }
+
 void Model_DrawSorted(Model *o)
 {
     int *c;

@@ -13,7 +13,8 @@ extern "C" void Battle_RollExtraSkills(Battle *battle, int threshold)
     int i = 0;
     do {
         int roll = random.Next() % 100;
-        if (i && roll <= threshold) battle->extraSkillFlags |= 1 << i;
+        if (i && roll <= threshold)
+            battle->extraSkillFlags |= 1 << i;
         ++i;
     } while (i < 6);
 }

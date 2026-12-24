@@ -1,1 +1,3 @@
-extern "C" void FlowState_CloseDefault(void){ }
+extern "C" void FlowState_CloseDefault(void)
+{
+}

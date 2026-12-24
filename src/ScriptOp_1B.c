@@ -8,6 +8,7 @@ void AreaShape_DeleteById(int a);
 int AreaShape_RemoveGroup(int a, int b);
 void AreaShape_DeleteByFieldObj(int a);
 void AreaShape_SetActive(int a, int b);
+
 int *ScriptOp_1B(Script *s)
 {
     int *a;

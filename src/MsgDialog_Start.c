@@ -1,9 +1,12 @@
 #include "game/msg_dialog.h"
 
-typedef struct Params { int w[0x29C / 4]; } Params;
+typedef struct Params {
+    int w[0x29C / 4];
+} Params;
 
 void MsgDialog_SetupParams(MsgDialog *d, void *params, Params p);
 int sceUtilityMsgDialogInitStart(void *params);
+
 int MsgDialog_Start(MsgDialog *d, Params p)
 {
     d->pressedButton = 0;

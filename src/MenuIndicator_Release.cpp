@@ -3,6 +3,7 @@
 #include "game/layout.h"
 
 extern "C" void Layout_SetAllPartOffsets(Layout *, struct Vec4 *);
+
 extern "C" void MenuIndicator_Release(Layout *layout)
 {
     struct Vec4 v;

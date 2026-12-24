@@ -1,10 +1,14 @@
 #include "game/event.h"
 
 extern "C" {
-typedef struct E { int f0; int id; } E;
+typedef struct E {
+    int f0;
+    int id;
+} E;
 
 extern int EventRes_GetCount(void *, int);
 extern E *EventRes_GetEffectFile(void *, int);
+
 int Event_HasEffectFile(Event *o, int id)
 {
     int r = 0;
@@ -19,5 +23,4 @@ int Event_HasEffectFile(Event *o, int id)
     }
     return r;
 }
-
 }

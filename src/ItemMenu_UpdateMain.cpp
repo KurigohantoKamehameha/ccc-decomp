@@ -3,7 +3,11 @@
 #include "game/vec_copy.h"
 #include "game/state_prop.h"
 
-struct Bar { char p[0x80]; bool f80; char q[0x1B]; };
+struct Bar {
+    char p[0x80];
+    bool f80;
+    char q[0x1B];
+};
 
 extern "C" {
 int ItemMenu_CountItems(ItemMenu *);
@@ -28,8 +32,17 @@ void ScrollBar_ToEnd(void *);
 void ScrollBar_ScrollUp(void *, bool);
 void Layout_SetPartOffsetNamed(void *, const char *, Pos2 *);
 }
-inline int Count(ItemMenu *s) { return s->tab == 0 ? ItemMenu_CountItems(s) : ItemMenu_CountEquips(s); }
-inline int Min(int a, int b) { return a < b ? a : b; }
+
+inline int Count(ItemMenu *s)
+{
+    return s->tab == 0 ? ItemMenu_CountItems(s) : ItemMenu_CountEquips(s);
+}
+
+inline int Min(int a, int b)
+{
+    return a < b ? a : b;
+}
+
 extern "C" void ItemMenu_UpdateMain(ItemMenu *menu)
 {
     int n = Count(menu);
@@ -44,7 +57,8 @@ extern "C" void ItemMenu_UpdateMain(ItemMenu *menu)
         if (!menu->scrollBar.hasSaved) {
             ScrollBar_SaveState(((Bar *)&menu->scrollBar));
             int c = Count(menu);
-            ScrollBar_SetupEx(((Bar *)&menu->scrollBar), 126.0f, (float)c * 21.0f, 0xFFBA8914, 0xFF211803, (float)c, 1, 14);
+            ScrollBar_SetupEx(
+                ((Bar *)&menu->scrollBar), 126.0f, (float)c * 21.0f, 0xFFBA8914, 0xFF211803, (float)c, 1, 14);
         } else
             ScrollBar_SwapState(((Bar *)&menu->scrollBar));
     } else if (MenuInput_IsSquarePressed(0)) {

@@ -3,6 +3,7 @@
 extern "C" char s_pack_field_map_03d_pak[1];
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" void Pak_ReleaseByName(char *);
+
 extern "C" void FieldMap_ReleasePak(struct FieldMap *map)
 {
     char buf[256];

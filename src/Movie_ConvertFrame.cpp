@@ -10,6 +10,7 @@ struct Fade {
     bool on;
     int count;
 };
+
 extern const float D_08A1D348[];
 extern Fade g_MoviePlayback;
 extern char D_08ADFDC0[];
@@ -31,7 +32,9 @@ void sceGuSync(int, int);
 void sceGuDisable(int);
 void sceGuDrawArray(int, int, int, const void *, const void *);
 }
-template <class T> static inline T Clamp(const T &v, const T &lo, const T &hi) {
+
+template <class T> static inline T Clamp(const T &v, const T &lo, const T &hi)
+{
     T x = v, l = lo, h = hi, r = l;
     if (x >= l) {
         r = x;
@@ -39,7 +42,9 @@ template <class T> static inline T Clamp(const T &v, const T &lo, const T &hi) {
     }
     return r;
 }
-static inline int ClampFloatToInt(const float &v, const int &lo, const int &hi) {
+
+static inline int ClampFloatToInt(const float &v, const int &lo, const int &hi)
+{
     int h = hi, l = lo, x = (int)v, r = l;
     if (x >= l) {
         r = x;
@@ -47,7 +52,9 @@ static inline int ClampFloatToInt(const float &v, const int &lo, const int &hi) 
     }
     return r;
 }
-extern "C" int Movie_ConvertFrame(MovieVideo *self, void *src) {
+
+extern "C" int Movie_ConvertFrame(MovieVideo *self, void *src)
+{
     float scale = D_08A1D348[self->scale];
     const float half = 0.5f;
     int ret;

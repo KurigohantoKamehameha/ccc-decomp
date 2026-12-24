@@ -1,1 +1,3 @@
-extern "C" void ParticleList_RemoveCurrentStub(void){ }
+extern "C" void ParticleList_RemoveCurrentStub(void)
+{
+}

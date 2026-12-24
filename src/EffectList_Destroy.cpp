@@ -2,11 +2,18 @@
 #include "game/effect.h"
 extern "C" void Effect_Release(Effect *);
 extern "C" void EffectHeap_Free(void *);
+
 struct Holder {
     int off;
     int i;
-    Holder(int o, int k) { i = k; off = o; }
+
+    Holder(int o, int k)
+    {
+        i = k;
+        off = o;
+    }
 };
+
 extern "C" void EffectList_Destroy(EffectList *s)
 {
     int i, off;

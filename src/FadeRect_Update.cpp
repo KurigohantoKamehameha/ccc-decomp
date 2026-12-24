@@ -1,4 +1,7 @@
-typedef union { unsigned int word; unsigned char rgba[4]; } Color;
+typedef union {
+    unsigned int word;
+    unsigned char rgba[4];
+} Color;
 
 struct Rect {
     float left, top, right, bottom;
@@ -19,7 +22,8 @@ extern "C" void FadeRect_Update(Rect *rect)
         Color *src = &rect->base;
         if (d >= 0) {
             float fd = (float)d;
-            if (++rect->frame > d) rect->frame = d;
+            if (++rect->frame > d)
+                rect->frame = d;
             t = (float)rect->frame / fd;
         }
         *dst = *src;

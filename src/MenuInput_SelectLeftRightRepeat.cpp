@@ -4,7 +4,10 @@ extern "C" {
 unsigned char Pad_IsMenuRepeat(Pad *, int);
 }
 
-static inline unsigned char Released(Pad *pad, int i) { return pad->btn[i].pressed == 0; }
+static inline unsigned char Released(Pad *pad, int i)
+{
+    return pad->btn[i].pressed == 0;
+}
 
 extern "C" int MenuInput_SelectLeftRightRepeat(int *cur, int max, int min, unsigned char sound)
 {
@@ -16,14 +19,18 @@ extern "C" int MenuInput_SelectLeftRightRepeat(int *cur, int max, int min, unsig
     unsigned char upRepeat = Pad_IsMenuRepeat(pad, 5);
     if (down | downRepeat) {
         int old = *cur;
-        if (++*cur >= max + 1) *cur = down ? min : max;
+        if (++*cur >= max + 1)
+            *cur = down ? min : max;
         r = 4;
-        if (old != *cur && sound == 1) Se_Play(2);
+        if (old != *cur && sound == 1)
+            Se_Play(2);
     } else if (up | upRepeat) {
         int old = *cur;
-        if (--*cur < 0) *cur = up ? max : min;
+        if (--*cur < 0)
+            *cur = up ? max : min;
         r = 3;
-        if (old != *cur && sound == 1) Se_Play(2);
+        if (old != *cur && sound == 1)
+            Se_Play(2);
     }
     return r;
 }

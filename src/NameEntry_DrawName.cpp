@@ -2,14 +2,24 @@
 #include "game/layout.h"
 #include "game/name_entry.h"
 #include "game/vec_copy.h"
-typedef union { unsigned int word; unsigned char rgba[4]; } Color;
 
-struct Label { int count; char value[12]; char name[12]; char text[12]; };
+typedef union {
+    unsigned int word;
+    unsigned char rgba[4];
+} Color;
+
+struct Label {
+    int count;
+    char value[12];
+    char name[12];
+    char text[12];
+};
 
 extern "C" const char *g_NameEntryFont02Part;
 extern "C" float g_LayoutTextOffsetY;
 extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);
 extern "C" void Layout_DrawText(Layout *, const Pos2 *, const Pos2 *, const char *, Color, int, unsigned int);
+
 extern "C" void NameEntry_DrawName(NameEntry *menu)
 {
     Label *label = ((Label *)&menu->params);

@@ -1,4 +1,5 @@
 #include "game/battle.h"
+
 struct BattleView : Battle {
     void Clear(unsigned int m) { stateFlags &= ~m; }
 };
@@ -14,7 +15,14 @@ void Battle_StartFoeSkill10(BattleView *);
 int Battle_IsHouguFieldOver(BattleView *);
 void Battle_StartHouguFieldEnd(BattleView *);
 int Battle_NextAction(BattleView *);
-inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
+
+inline BattleUnit *At(BattleUnit **u, int i)
+{
+    if (i < 0 || i >= 4)
+        return 0;
+    return u[i];
+}
+
 int Battle_UpdateExtraAttack(BattleView *view)
 {
     int r = 0;

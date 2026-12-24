@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/protos.h"
+
 typedef struct {
     int kind;
     int id;

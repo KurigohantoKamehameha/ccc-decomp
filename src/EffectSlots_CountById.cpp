@@ -1,7 +1,11 @@
 #include "game/effect_slot.h"
 
-struct Count { int v; };
+struct Count {
+    int v;
+};
+
 extern "C" EffectSlot g_EffectSlots[0x24];
+
 extern "C" int EffectSlots_CountById(int id)
 {
     int n = 0;

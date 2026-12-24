@@ -1,12 +1,31 @@
 struct Save {
-    long long stamp; int playerId; char pad0C[0x18]; int servantId; char pad28[4]; int clearCount; char pad30[0x10]; char config[0x1C]; char pad5C[0xC];
-    int chapter; char pad6C[4]; int money; char pad74[0x14]; char names[3][12]; int playerProfile; char padB0[0x14]; char items[0xC00]; char pad[0x20]; char enemyKills[0x1B8];
+    long long stamp;
+    int playerId;
+    char pad0C[0x18];
+    int servantId;
+    char pad28[4];
+    int clearCount;
+    char pad30[0x10];
+    char config[0x1C];
+    char pad5C[0xC];
+    int chapter;
+    char pad6C[4];
+    int money;
+    char pad74[0x14];
+    char names[3][12];
+    int playerProfile;
+    char padB0[0x14];
+    char items[0xC00];
+    char pad[0x20];
+    char enemyKills[0x1B8];
 };
+
 extern "C" {
 void *memset(void *, int, unsigned);
 void *memcpy(void *, const void *, unsigned);
 char *strcpy(char *, const char *);
-extern Save g_Save; extern int D_08AF5E1C;
+extern Save g_Save;
+extern int D_08AF5E1C;
 extern int g_Flags[256], g_Vars[256];
 extern const int g_NewGamePlusFlags[258];
 int Flag_Get(int);
@@ -14,6 +33,7 @@ int Var_Get(int);
 void Inventory_CarryOver(void *, const void *);
 void Inventory_SetCount(int, int, int);
 void Save_SetPlayer(int);
+
 void Save_StartNewGamePlus(void)
 {
     char block[0x1B8];

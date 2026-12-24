@@ -3,11 +3,6 @@
 #include "game/field_file.h"
 extern "C" {
 
-
-
-
-
-
 struct LevelFile {
     int count;
     char pad04[0xC];
@@ -17,6 +12,7 @@ struct LevelFile {
 struct Item8 {
     int id;
     void *pack;
+
     Item8() : id(-1), pack(0) {}
 };
 
@@ -43,18 +39,22 @@ extern List8 g_LevelSoundBanks;
 extern List8 g_LevelEffects;
 }
 
-inline void *operator new(unsigned int n) {
+inline void *operator new(unsigned int n)
+{
     return Mem_New(n);
 }
 
-inline void *operator new[](unsigned int n) {
+inline void *operator new[](unsigned int n)
+{
     return Mem_NewArray(n);
 }
 
-extern "C" void Field_LoadLevelData(void) {
+extern "C" void Field_LoadLevelData(void)
+{
     char buf[0x100];
     BgField *bg = BgField_Get();
-    if (!bg) return;
+    if (!bg)
+        return;
     int lvl = Field_Get()->areaId;
     int isSub = 0;
     int id;
@@ -64,7 +64,8 @@ extern "C" void Field_LoadLevelData(void) {
     } else {
         id = bg->fieldLevel;
     }
-    if (id == -1) return;
+    if (id == -1)
+        return;
     memset(buf, 0, 0xFF);
     if (isSub) {
         sprintf(buf, D_08A1FBF8, id);
@@ -72,11 +73,13 @@ extern "C" void Field_LoadLevelData(void) {
         sprintf(buf, D_08A1FC20, id);
     }
     g_LevelFile = (LevelFile *)File_Load(buf, 0, 0, -1, 0, 0);
-    if (!g_LevelFile) return;
+    if (!g_LevelFile)
+        return;
     FieldFileEntry *entries = g_LevelFile->entries;
     FieldFileEntry *e = entries;
     for (int i = 0; i < g_LevelFile->count; i++, e++) {
-        if (!e) continue;
+        if (!e)
+            continue;
         switch (e->type) {
         case 2:
             g_LevelSoundBanks.count++;
@@ -97,7 +100,8 @@ extern "C" void Field_LoadLevelData(void) {
     }
     int idx = 0;
     for (int i = 0; i < g_LevelFile->count; i++, e++) {
-        if (!e) continue;
+        if (!e)
+            continue;
         switch (e->type) {
         case 0:
             g_LevelEffects.arr[idx] = new Item8;

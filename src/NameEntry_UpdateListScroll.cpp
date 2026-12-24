@@ -1,14 +1,60 @@
 #include "game/layout.h"
 
 extern "C" {
-struct Pad { int f[0x20]; };
-struct Pos { int row, col; };
-struct S { char p[0x60]; Layout lay; char padC0[0x130]; char bar[0x9C]; char kanjiTable[0x10]; int kanjiScroll, kanjiKey, f2A4; char seq[0x48]; char cursorOffset[0x20]; Pos cur, prev; char q[0x18]; int lastColumn, tableMode; unsigned char edited; unsigned char tableOpen; unsigned char scrollLocked; };
-extern Pad g_Pad; extern const char NameEntry_UpdateMessage_method[1], s_tab_add[1], s_select_base_add[1];
-int NameEntry_IsState(void *, const char *); int Pad_IsMenuRepeat(Pad *, int); void Se_Play(int); int NameEntry_FindKanjiRow(S *, int, int *); void ScrollBar_ScrollDown(void *, int); void ScrollBar_ScrollUp(void *, int); void ScrollBar_ToTop(void *); void ScrollBar_ToEnd(void *); int CharTable_GetRowLength(void *, int); int NameEntry_GetScrollRows(S *); void Layout_ShowPartNamed(Layout *, const char *, int); void Layout_SetPartOffsetNamed(Layout *, const char *, void *);
+struct Pad {
+    int f[0x20];
+};
+
+struct Pos {
+    int row, col;
+};
+
+struct S {
+    char p[0x60];
+    Layout lay;
+    char padC0[0x130];
+    char bar[0x9C];
+    char kanjiTable[0x10];
+    int kanjiScroll, kanjiKey, f2A4;
+    char seq[0x48];
+    char cursorOffset[0x20];
+    Pos cur, prev;
+    char q[0x18];
+    int lastColumn, tableMode;
+    unsigned char edited;
+    unsigned char tableOpen;
+    unsigned char scrollLocked;
+};
+
+extern Pad g_Pad;
+extern const char NameEntry_UpdateMessage_method[1], s_tab_add[1], s_select_base_add[1];
+int NameEntry_IsState(void *, const char *);
+int Pad_IsMenuRepeat(Pad *, int);
+void Se_Play(int);
+int NameEntry_FindKanjiRow(S *, int, int *);
+void ScrollBar_ScrollDown(void *, int);
+void ScrollBar_ScrollUp(void *, int);
+void ScrollBar_ToTop(void *);
+void ScrollBar_ToEnd(void *);
+int CharTable_GetRowLength(void *, int);
+int NameEntry_GetScrollRows(S *);
+void Layout_ShowPartNamed(Layout *, const char *, int);
+void Layout_SetPartOffsetNamed(Layout *, const char *, void *);
 }
-inline int Abs(int x) { int r = x; if ((float)r < 0.0f) r = -x; return r; }
-inline bool Same(const Pos &a, const Pos &b) { return a.row == b.row && a.col == b.col; }
+
+inline int Abs(int x)
+{
+    int r = x;
+    if ((float)r < 0.0f)
+        r = -x;
+    return r;
+}
+
+inline bool Same(const Pos &a, const Pos &b)
+{
+    return a.row == b.row && a.col == b.col;
+}
+
 extern "C" void NameEntry_UpdateListScroll(S *entry)
 {
     if (NameEntry_IsState(entry->seq, NameEntry_UpdateMessage_method))

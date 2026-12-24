@@ -2,6 +2,7 @@
 #include "game/time_icon.h"
 extern "C" struct TimeIcon *g_TimeIcon;
 extern "C" void TimeIcon_Ctor(struct TimeIcon *);
+
 extern "C" bool TimeIcon_Create(void)
 {
     if (!g_TimeIcon) {

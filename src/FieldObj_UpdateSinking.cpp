@@ -2,13 +2,19 @@
 #include "game/vec.h"
 #include "game/effect.h"
 
-extern "C" { int Field_HasFlag(int); void Vfpu_Mat4Identity(Mat44A *); void Model_GetBoneWorldMatrix(void *, int, Mat44A *); Effect *EffectSystem_Create(int, int); }
+extern "C" {
+int Field_HasFlag(int);
+void Vfpu_Mat4Identity(Mat44A *);
+void Model_GetBoneWorldMatrix(void *, int, Mat44A *);
+Effect *EffectSystem_Create(int, int);
+}
+
 extern "C" void FieldObj_UpdateSinking(FieldObj *o)
 {
     Mat44A m;
     void *mdl = o->model;
-    int ids[3] = { 5, 6, 7 };
-    int one[1] = { 9 };
+    int ids[3] = {5, 6, 7};
+    int one[1] = {9};
     Vec3 a, b;
     int id, n;
     int *p;
@@ -36,15 +42,15 @@ extern "C" void FieldObj_UpdateSinking(FieldObj *o)
                 o->state = 1;
                 if (o->kind == 0x18) {
                     for (int i = 0; i < n; i++) {
-                Effect *e = EffectSystem_Create(id, 1);
-                if (e) {
-                    Model_GetBoneWorldMatrix(mdl, p[i], &m);
-                    a.x = m.m[3][0];
-                    a.y = o->position.y;
-                    a.z = m.m[3][2];
-                    e->position = a;
-                }
-            }
+                        Effect *e = EffectSystem_Create(id, 1);
+                        if (e) {
+                            Model_GetBoneWorldMatrix(mdl, p[i], &m);
+                            a.x = m.m[3][0];
+                            a.y = o->position.y;
+                            a.z = m.m[3][2];
+                            e->position = a;
+                        }
+                    }
                 }
             }
             break;
@@ -52,15 +58,15 @@ extern "C" void FieldObj_UpdateSinking(FieldObj *o)
             if (m.m[3][1] - o->position.y < 0.0f) {
                 o->state = 0;
                 for (int i = 0; i < n; i++) {
-                Effect *e = EffectSystem_Create(id, 1);
-                if (e) {
-                    Model_GetBoneWorldMatrix(mdl, p[i], &m);
-                    b.x = m.m[3][0];
-                    b.y = o->position.y;
-                    b.z = m.m[3][2];
-                    e->position = b;
+                    Effect *e = EffectSystem_Create(id, 1);
+                    if (e) {
+                        Model_GetBoneWorldMatrix(mdl, p[i], &m);
+                        b.x = m.m[3][0];
+                        b.y = o->position.y;
+                        b.z = m.m[3][2];
+                        e->position = b;
+                    }
                 }
-            }
             }
             break;
         }

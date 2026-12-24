@@ -3,7 +3,8 @@
 
 extern "C" MethodPtr D_089BB118;
 
-extern "C" StateOf<StatusMenuParams> *StatusMenuState_Ctor(StateOf<StatusMenuParams> *s) {
+extern "C" StateOf<StatusMenuParams> *StatusMenuState_Ctor(StateOf<StatusMenuParams> *s)
+{
     s->state.current = D_089BB118;
     s->state.previous = D_089BB118;
     s->state.phase = 0;

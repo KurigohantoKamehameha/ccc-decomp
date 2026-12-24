@@ -1,7 +1,18 @@
 #include "game/vec.h"
 #include "game/layout.h"
 #include "game/save_menu.h"
-struct Color { unsigned char r, g, b, a; Color() {} Color(int x) { *(int *)this = x; } int V() const { return *(const int *)this; } bool Gray() const { return r == 0x96 && g == 0x96 && b == 0x96; } };
+
+struct Color {
+    unsigned char r, g, b, a;
+
+    Color() {}
+
+    Color(int x) { *(int *)this = x; }
+
+    int V() const { return *(const int *)this; }
+
+    bool Gray() const { return r == 0x96 && g == 0x96 && b == 0x96; }
+};
 
 extern "C" {
 extern const char *const g_SaveMenuSelectedParts[5], *const g_SaveMenuParts[5];
@@ -23,7 +34,9 @@ int Layout_FindPart(Layout *, const char *);
 Color Layout_GetPartRgbOverride(Layout *, int);
 int SaveMenu_HasTwoEntries(SaveMenu *);
 const char *Chunk_Find(void *, int);
-void Layout_DrawTextNamed(Layout *, const char *, const Vec2A *, const char *, const Vec2A *, int, unsigned int, unsigned int, unsigned char);
+void Layout_DrawTextNamed(
+    Layout *, const char *, const Vec2A *, const char *, const Vec2A *, int, unsigned int, unsigned int, unsigned char);
+
 void SaveMenu_Draw(SaveMenu *menu)
 {
     if (menu->mode == 4)

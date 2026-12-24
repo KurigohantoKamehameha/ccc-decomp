@@ -23,15 +23,20 @@ struct Node {
     char pad3[0x8];
     unsigned int color;
     char pad4[0x10];
+
     Node() {}
+
     static void *operator new(unsigned int n) { return Mem_New(n); }
+
     static void *operator new(unsigned int n, int a) { return Heap3_NewTagged(n, a); }
 };
 
-extern "C" Node *Model_GetMaterialTween(Model *s, const char *name) {
+extern "C" Node *Model_GetMaterialTween(Model *s, const char *name)
+{
     Node *res = 0;
     int i;
-    if (!((ModelMaterialCmds *)s->materials)) return 0;
+    if (!((ModelMaterialCmds *)s->materials))
+        return 0;
     for (i = 0; i < ((ModelData *)s->data)->materialCount; i++) {
         char buf[0x21];
         ModelMaterial *e = &((ModelData *)s->data)->materials[i];
@@ -42,7 +47,8 @@ extern "C" Node *Model_GetMaterialTween(Model *s, const char *name) {
             break;
         }
     }
-    if (i == ((ModelData *)s->data)->materialCount) return 0;
+    if (i == ((ModelData *)s->data)->materialCount)
+        return 0;
     if (!res) {
         if (s->useTaggedHeap) {
             ((ModelMaterialCmds *)s->materials)[i].tween = (MaterialTween *)(new (1) Node);

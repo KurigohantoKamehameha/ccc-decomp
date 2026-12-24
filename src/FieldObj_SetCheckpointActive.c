@@ -3,7 +3,9 @@
 extern char *g_FieldObjLists[1];
 extern char D_089BDA78[1];
 int strcmp(const char *, const char *);
-void FieldObj_SetCheckpointActive(int id, int on) {
+
+void FieldObj_SetCheckpointActive(int id, int on)
+{
     FieldObjNode *n = 0;
     FieldObj *o = 0;
     int i;
@@ -12,8 +14,10 @@ void FieldObj_SetCheckpointActive(int id, int on) {
         for (n = n->next; n != (FieldObjNode *)(g_FieldObjLists[i] + 0x230); n = n->next) {
             o = n->obj;
             if (strcmp(o->name, D_089BDA78) == 0) {
-                if (on) o->flags |= 0x20;
-                else o->flags &= ~0x20;
+                if (on)
+                    o->flags |= 0x20;
+                else
+                    o->flags &= ~0x20;
             }
         }
     }

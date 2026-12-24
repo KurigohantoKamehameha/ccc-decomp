@@ -1,6 +1,23 @@
 #include "game/field_obj.h"
 
-struct FU { unsigned f; char pad[0x1DC]; int v; };
-struct FT { struct FU *u; };
+struct FU {
+    unsigned f;
+    char pad[0x1DC];
+    int v;
+};
 
-extern "C" void FieldObj_SetModelColor(struct FieldObj *s, int v){ struct FT *t = ((struct FT *)s->vars); if (t) { struct FU *u = t->u; if (u) { u->v = v; u->f |= 0x80; } } }
+struct FT {
+    struct FU *u;
+};
+
+extern "C" void FieldObj_SetModelColor(struct FieldObj *s, int v)
+{
+    struct FT *t = ((struct FT *)s->vars);
+    if (t) {
+        struct FU *u = t->u;
+        if (u) {
+            u->v = v;
+            u->f |= 0x80;
+        }
+    }
+}

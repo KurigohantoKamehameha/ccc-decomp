@@ -1,6 +1,7 @@
 #include "game/mission.h"
 
-extern "C" Mission* g_Mission;
+extern "C" Mission *g_Mission;
+
 extern "C" void Mission_Close(void)
 {
     if (g_Mission) {

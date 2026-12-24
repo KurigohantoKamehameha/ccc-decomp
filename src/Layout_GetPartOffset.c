@@ -1,6 +1,7 @@
 #include "game/mob_part.h"
 #include "game/mob_layout.h"
 #include "game/mob.h"
+
 struct Sub3D1 {
     int flags;
     char pad04[0x10];
@@ -22,7 +23,9 @@ struct Sub3D1 {
     char pad118[0x18];
     unsigned int rotZFlags;
 };
-int Layout_GetPartOffset(struct MobLayout *a0, int a1, struct Sub3D1 *a2, float *a3, float *t0, float *t1) {
+
+int Layout_GetPartOffset(struct MobLayout *a0, int a1, struct Sub3D1 *a2, float *a3, float *t0, float *t1)
+{
     float *t2 = a2->images;
     struct MobKey *f50 = ((struct MobKey *)a0->keys);
     int flag = 0;

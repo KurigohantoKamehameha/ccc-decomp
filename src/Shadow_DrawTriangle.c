@@ -2,6 +2,7 @@
 #include "game/gfx_vertex.h"
 void *sceGuGetMemory(int);
 void sceGuDrawArray(int, int, int, const void *, const void *);
+
 void Shadow_DrawTriangle(Vec4 *p, int a, unsigned int color)
 {
     TexColorVertex *v = sceGuGetMemory(sizeof(TexColorVertex) * 3);

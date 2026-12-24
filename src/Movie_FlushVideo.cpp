@@ -1,4 +1,7 @@
-struct PadState { unsigned char paused; int count; };
+struct PadState {
+    unsigned char paused;
+    int count;
+};
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -19,11 +22,14 @@ int MovieSync_WaitVblank(void *);
 int Movie_DecodeAudio(void *, void *, void *, int);
 int Movie_DecodeVideo(void *, void *, void *);
 int sceKernelCheckCallback(void);
-int Movie_FlushVideo(void *mpeg, void *ring, void *au, void *file, void *video, void *flag, unsigned char skip) {
+
+int Movie_FlushVideo(void *mpeg, void *ring, void *au, void *file, void *video, void *flag, unsigned char skip)
+{
     int ret = 0;
     while (MovieRing_IsFull(file) != 1) {
         ret = Movie_CheckEndFlag(flag);
-        if (ret) goto fail;
+        if (ret)
+            goto fail;
         sceKernelDelayThreadCB(1000);
     }
     for (;;) {
@@ -45,20 +51,26 @@ int Movie_FlushVideo(void *mpeg, void *ring, void *au, void *file, void *video, 
             MovieSync_SetFlag(flag, 0x20);
             for (;;) {
                 ret = Movie_StopVideo(mpeg, video);
-                if (ret < 0) goto fail;
-                if (ret == 0) goto end;
+                if (ret < 0)
+                    goto fail;
+                if (ret == 0)
+                    goto end;
                 MovieSync_WaitVblank(flag);
             }
         }
         ret = Movie_CheckEndFlag(flag);
-        if (ret) goto fail;
+        if (ret)
+            goto fail;
         if (g_MovieHasAudio == 1) {
             ret = Movie_DecodeAudio(mpeg, au, video, g_MovieAudioFirst);
-            if (ret >= 0) g_MovieAudioFirst = 0;
-            else if (ret != (int)0x80618001) goto fail;
+            if (ret >= 0)
+                g_MovieAudioFirst = 0;
+            else if (ret != (int)0x80618001)
+                goto fail;
         }
         ret = Movie_DecodeVideo(mpeg, au, video);
-        if (ret != (int)0x80618001 && ret < 0) goto fail;
+        if (ret != (int)0x80618001 && ret < 0)
+            goto fail;
         MovieSync_WaitVblank(flag);
         sceKernelCheckCallback();
     }

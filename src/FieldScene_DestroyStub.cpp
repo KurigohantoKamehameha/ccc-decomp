@@ -1,1 +1,3 @@
-extern "C" void FieldScene_DestroyStub(void){ }
+extern "C" void FieldScene_DestroyStub(void)
+{
+}

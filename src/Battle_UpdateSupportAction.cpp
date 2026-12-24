@@ -17,7 +17,14 @@ int Battle_HasSupportAction(Battle *);
 void Battle_StartSupportAction(Battle *);
 int Battle_HasExtraSkillAt(Battle *, int);
 void Battle_StartExtraSkill(Battle *);
-inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
+
+inline BattleUnit *At(BattleUnit **u, int i)
+{
+    if (i < 0 || i >= 4)
+        return 0;
+    return u[i];
+}
+
 int Battle_UpdateSupportAction(Battle *battle)
 {
     int r = 0;

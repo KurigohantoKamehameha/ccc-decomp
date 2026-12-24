@@ -1,13 +1,22 @@
 #include "game/gfx_vertex.h"
 #include "game/vec.h"
 #include "game/particle.h"
-typedef struct Img { char pad[0x40]; unsigned char c[4]; } Img;
 
-typedef struct Mesh { char pad[0xEC]; TexColorVertex *v; } Mesh;
+typedef struct Img {
+    char pad[0x40];
+    unsigned char c[4];
+} Img;
+
+typedef struct Mesh {
+    char pad[0xEC];
+    TexColorVertex *v;
+} Mesh;
+
 extern Vec4 D_08A2A3C0[4];
 void *memcpy(void *, const void *, unsigned int);
 extern Img *ParticlePool_GetMatrix(int);
 void Vfpu_Mat4TransformVec4(Vec4 *, void *, Vec4 *);
+
 void Particle_BuildQuad(Particle *s, Mesh *m, unsigned int idx)
 {
     Vec4 q[4];

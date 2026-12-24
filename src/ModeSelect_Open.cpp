@@ -1,6 +1,7 @@
 extern "C" int g_ModeSelect;
 extern "C" int Mem_New(int);
 extern "C" int ModeSelect_Ctor(int);
+
 extern "C" void ModeSelect_Open(void)
 {
     if (g_ModeSelect != 0) {

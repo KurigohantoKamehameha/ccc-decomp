@@ -4,20 +4,46 @@
 #include "game/script.h"
 #include "game/game_camera.h"
 #include "game/actor_funcs.h"
+
 struct GameCameraView : GameCamera {
     void Set560(bool b) { camAnimPaused = b; }
 };
-struct Flags { unsigned int v; void Set(unsigned int m) { v |= m; } };
-struct Target { char p[0x84]; int length; };
 
-struct __attribute__((aligned(16))) Mtx { char p[0x30]; float x, y, z; };
+struct Flags {
+    unsigned int v;
+
+    void Set(unsigned int m) { v |= m; }
+};
+
+struct Target {
+    char p[0x84];
+    int length;
+};
+
+struct __attribute__((aligned(16))) Mtx {
+    char p[0x30];
+    float x, y, z;
+};
 
 extern "C" GameCameraView *g_Camera;
 extern "C" unsigned int strlen(const char *s);
 extern "C" void Vfpu_Vec3Sub(Vec3Copy *, const Vec3Copy *, const Vec3Copy *);
 extern "C" void Vfpu_Vec3Normalize(Vec3Copy *, const Vec3Copy *);
-inline void Sub(Vec3Copy &o, const Vec3Copy &a, const Vec3Copy &b) { Vec3Copy r; Vfpu_Vec3Sub(&r, &a, &b); o = r; }
-inline void Normalize(Vec3Copy &o, const Vec3Copy &v) { Vec3Copy r; Vfpu_Vec3Normalize(&r, &v); o = r; }
+
+inline void Sub(Vec3Copy &o, const Vec3Copy &a, const Vec3Copy &b)
+{
+    Vec3Copy r;
+    Vfpu_Vec3Sub(&r, &a, &b);
+    o = r;
+}
+
+inline void Normalize(Vec3Copy &o, const Vec3Copy &v)
+{
+    Vec3Copy r;
+    Vfpu_Vec3Normalize(&r, &v);
+    o = r;
+}
+
 extern "C" void GameCamera_SetFov(GameCameraView *c, float f);
 extern "C" void GameCamera_Dolly(GameCameraView *c, Vec3Copy *v, float f);
 extern "C" unsigned char GameCamera_IsMoveDone(GameCameraView *c);
@@ -33,7 +59,8 @@ extern "C" void GameCamera_SetRoll(GameCameraView *c, float f);
 extern "C" void GameCamera_StartRollStep(GameCameraView *c, int a, float f);
 extern "C" void GameCamera_StartFovStep(GameCameraView *c, int a, float f);
 extern "C" void GameCamera_HaltShake(GameCameraView *c);
-extern "C" void GameCamera_StartShakeEx(GameCameraView *c, int a, int b, float f, float g, float h, float i, float j, float k);
+extern "C" void GameCamera_StartShakeEx(
+    GameCameraView *c, int a, int b, float f, float g, float h, float i, float j, float k);
 extern "C" void Model_GetWorldMatrixById(void *a, int b, Mtx *m);
 extern "C" float sinf(float f);
 extern "C" float cosf(float f);
@@ -47,7 +74,15 @@ extern "C" void GameCamera_BuildView(GameCameraView *c);
 extern "C" void GameCamera_BuildProjection(GameCameraView *c);
 extern "C" void GameCamera_ApplyView(GameCameraView *c);
 extern "C" void GameCamera_ApplyProjection(GameCameraView *c);
-inline bool Check() { Target *tg = (*(Target * *)&g_Camera->camAnim); if (tg) return (float)tg->length <= g_Camera->camAnimTime; return true; }
+
+inline bool Check()
+{
+    Target *tg = (*(Target **)&g_Camera->camAnim);
+    if (tg)
+        return (float)tg->length <= g_Camera->camAnimTime;
+    return true;
+}
+
 extern "C" int *ScriptOp_Params(Script *s)
 {
     Vec3WA t;
@@ -135,16 +170,20 @@ extern "C" int *ScriptOp_Params(Script *s)
         break;
     case 10: {
         int v;
-        if (s->pc[1] == 0) v = 0;
-        else if (s->pc[1] == 1) v = 1;
-        else v = 2;
+        if (s->pc[1] == 0)
+            v = 0;
+        else if (s->pc[1] == 1)
+            v = 1;
+        else
+            v = 2;
         g_Camera->moveEase = v;
         g_Camera->flags |= 0x20;
         s->pc += 2;
         break;
     }
     case 11:
-        if (!GameCamera_IsMoveDone(g_Camera)) return 0;
+        if (!GameCamera_IsMoveDone(g_Camera))
+            return 0;
         s->pc += 1;
         break;
     case 12:
@@ -210,13 +249,12 @@ extern "C" int *ScriptOp_Params(Script *s)
         s->pc += 4;
         break;
     }
-    case 21:
-        {
-            float x = ((float *)s->pc)[1];
-            float y = ((float *)s->pc)[2];
-            g_Camera->yawMin = x;
-            g_Camera->yawMax = y;
-        }
+    case 21: {
+        float x = ((float *)s->pc)[1];
+        float y = ((float *)s->pc)[2];
+        g_Camera->yawMin = x;
+        g_Camera->yawMax = y;
+    }
         g_Camera->flags |= 0x20;
         s->pc += 3;
         break;
@@ -225,7 +263,8 @@ extern "C" int *ScriptOp_Params(Script *s)
         s->pc += 5;
         break;
     case 23:
-        if (GameCamera_IsShaking(g_Camera)) return 0;
+        if (GameCamera_IsShaking(g_Camera))
+            return 0;
         s->pc += 1;
         break;
     case 24:
@@ -248,7 +287,8 @@ extern "C" int *ScriptOp_Params(Script *s)
         break;
     }
     case 26:
-        GameCamera_StartOrbit(g_Camera, s->pc[1], ((float *)s->pc)[2], s->pc[3], ((float *)s->pc)[4], s->pc[5], ((float *)s->pc)[6]);
+        GameCamera_StartOrbit(
+            g_Camera, s->pc[1], ((float *)s->pc)[2], s->pc[3], ((float *)s->pc)[4], s->pc[5], ((float *)s->pc)[6]);
         s->pc += 7;
         break;
     case 27: {
@@ -260,18 +300,25 @@ extern "C" int *ScriptOp_Params(Script *s)
         float c = ((float *)s->pc)[6];
         float r1, r2;
         float r3 = 0.0f;
-        if (n1 > 0) r1 = a / (float)n1;
-        else r1 = 0.0f;
-        if (n2 > 0) r2 = b / (float)n2;
-        else r2 = 0.0f;
-        if (n3 > 0) r3 = c / (float)n3;
-        else r3 = 0.0f;
+        if (n1 > 0)
+            r1 = a / (float)n1;
+        else
+            r1 = 0.0f;
+        if (n2 > 0)
+            r2 = b / (float)n2;
+        else
+            r2 = 0.0f;
+        if (n3 > 0)
+            r3 = c / (float)n3;
+        else
+            r3 = 0.0f;
         GameCamera_StartOrbit(g_Camera, n1, r1, n2, r2, n3, r3);
         s->pc += 7;
         break;
     }
     case 28:
-        if (GameCamera_IsOrbiting(g_Camera)) return 0;
+        if (GameCamera_IsOrbiting(g_Camera))
+            return 0;
         s->pc += 1;
         break;
     case 29:
@@ -279,18 +326,16 @@ extern "C" int *ScriptOp_Params(Script *s)
         g_Camera->flags |= 0x20;
         s->pc += 2;
         break;
-    case 30:
-        {
-            float a = ((float *)s->pc)[1];
-            GameCamera_StartRollStep(g_Camera, s->pc[2], a);
-        }
+    case 30: {
+        float a = ((float *)s->pc)[1];
+        GameCamera_StartRollStep(g_Camera, s->pc[2], a);
+    }
         s->pc += 3;
         break;
-    case 31:
-        {
-            float a = ((float *)s->pc)[1];
-            GameCamera_StartFovStep(g_Camera, s->pc[2], a);
-        }
+    case 31: {
+        float a = ((float *)s->pc)[1];
+        GameCamera_StartFovStep(g_Camera, s->pc[2], a);
+    }
         s->pc += 3;
         break;
     case 32: {
@@ -312,7 +357,8 @@ extern "C" int *ScriptOp_Params(Script *s)
         s->pc += 1;
         break;
     case 34: {
-        if (!Check()) return 0;
+        if (!Check())
+            return 0;
         s->pc += 1;
         break;
     }
@@ -323,7 +369,8 @@ extern "C" int *ScriptOp_Params(Script *s)
         break;
     }
     case 36:
-        GameCamera_StartShakeEx(g_Camera, 4, s->pc[1], ((float *)s->pc)[2], ((float *)s->pc)[3], ((float *)s->pc)[4], ((float *)s->pc)[5], ((float *)s->pc)[6], ((float *)s->pc)[7]);
+        GameCamera_StartShakeEx(g_Camera, 4, s->pc[1], ((float *)s->pc)[2], ((float *)s->pc)[3], ((float *)s->pc)[4],
+            ((float *)s->pc)[5], ((float *)s->pc)[6], ((float *)s->pc)[7]);
         s->pc += 8;
         break;
     case 37: {
@@ -428,29 +475,32 @@ extern "C" int *ScriptOp_Params(Script *s)
         break;
     }
     case 43:
-        if (g_Camera) GameCamera_HaltShake(g_Camera);
+        if (g_Camera)
+            GameCamera_HaltShake(g_Camera);
         s->pc += 1;
         break;
-    case 44:
-        {
-            float a = ((float *)s->pc)[1];
-            if (g_Camera) GameCamera_SetNear(g_Camera, a);
-        }
+    case 44: {
+        float a = ((float *)s->pc)[1];
+        if (g_Camera)
+            GameCamera_SetNear(g_Camera, a);
+    }
         s->pc += 2;
         break;
-    case 45:
-        {
-            float a = ((float *)s->pc)[1];
-            if (g_Camera) GameCamera_SetFar(g_Camera, a);
-        }
+    case 45: {
+        float a = ((float *)s->pc)[1];
+        if (g_Camera)
+            GameCamera_SetFar(g_Camera, a);
+    }
         s->pc += 2;
         break;
     case 46:
-        if (g_Camera) GameCamera_SetNear(g_Camera, 0.4f);
+        if (g_Camera)
+            GameCamera_SetNear(g_Camera, 0.4f);
         s->pc += 1;
         break;
     case 47:
-        if (g_Camera) GameCamera_SetFar(g_Camera, 10000.0f);
+        if (g_Camera)
+            GameCamera_SetFar(g_Camera, 10000.0f);
         s->pc += 1;
         break;
     case 48: {

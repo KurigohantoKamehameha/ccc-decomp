@@ -7,20 +7,24 @@ extern "C" {
 static inline int ClampMode(const int &value, const int &low, const int &high)
 {
     int result;
-    if (value < low) result = low;
-    else if (value > high) result = high;
-    else result = value;
+    if (value < low)
+        result = low;
+    else if (value > high)
+        result = high;
+    else
+        result = value;
     return result;
 }
 
 extern "C" int GameCamera_SetViewMode(GameCamera *view, int mode, unsigned char force)
 {
-
-    if (view->viewMode == mode && !force) return 0;
+    if (view->viewMode == mode && !force)
+        return 0;
     int result = 1;
     view->viewMode = ClampMode(mode, 1, 2);
     Battle *battle = Battle_Get();
-    if (!battle) return 0;
+    if (!battle)
+        return 0;
     BattleCameraData *settings = battle->camera;
     switch (view->viewMode) {
     case 1:

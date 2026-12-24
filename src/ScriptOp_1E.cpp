@@ -3,11 +3,26 @@
 #include "game/script.h"
 #include "game/effect.h"
 #include "game/actor_funcs.h"
+
 struct EffectView : Effect {
     void Set13(bool on) { flags = (flags & ~0x2000) | (on << 13); }
 };
-struct __attribute__((aligned(16))) Mat { union { float m[16]; struct { Vec4A r0, r1, r2, r3; }; }; };
-struct __attribute__((aligned(16))) Mtx { char p[0x30]; float x, y, z, w; };
+
+struct __attribute__((aligned(16))) Mat {
+    union {
+        float m[16];
+
+        struct {
+            Vec4A r0, r1, r2, r3;
+        };
+    };
+};
+
+struct __attribute__((aligned(16))) Mtx {
+    char p[0x30];
+    float x, y, z, w;
+};
+
 struct Pl {
     char p0[0x1E0];
     Mat matrix;
@@ -20,7 +35,14 @@ struct Pl {
     char p938[0xA20 - 0x938];
     Vec3WA pos;
 };
-struct Obj { char p[0x170]; float x, y, z; char p17C[0x190 - 0x17C]; float rx, ry, rz; };
+
+struct Obj {
+    char p[0x170];
+    float x, y, z;
+    char p17C[0x190 - 0x17C];
+    float rx, ry, rz;
+};
+
 struct Cam {
     char p0[0xC];
     Pl *player;
@@ -44,11 +66,55 @@ extern "C" void Vfpu_Vec3Normalize(Vec3Copy *, const Vec3WA *);
 extern "C" void Vfpu_Vec3Scale(Vec3Copy *, const Vec3WA *, float);
 extern "C" void Vfpu_Mat4Identity(Mat *);
 extern "C" void Vfpu_Mat4Mul(Mat *, Mat *, Mat *);
-inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3Copy r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Normalize(Vec3WA &o, const Vec3WA &v) { Vec3Copy r; Vfpu_Vec3Normalize(&r, &v); o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Scale3(Vec3WA &o, const Vec3WA &v, float f) { Vec3Copy r; Vfpu_Vec3Scale(&r, &v, f); o.x = r.x; o.y = r.y; o.z = r.z; }
-inline Vec3WA Scaled(const Vec3WA &v, float f) { Vec3Copy r; Vfpu_Vec3Scale(&r, &v, f); Vec3WA o; o.x = r.x; o.y = r.y; o.z = r.z; return o; }
-inline void Add3(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3Copy r; const Vec3WA *pb = &b; Vfpu_Vec3Add(&r, &a, pb); o.x = r.x; o.y = r.y; o.z = r.z; }
+
+inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
+{
+    Vec3Copy r;
+    Vfpu_Vec3Sub(&r, &a, &b);
+    o.x = r.x;
+    o.y = r.y;
+    o.z = r.z;
+}
+
+inline void Normalize(Vec3WA &o, const Vec3WA &v)
+{
+    Vec3Copy r;
+    Vfpu_Vec3Normalize(&r, &v);
+    o.x = r.x;
+    o.y = r.y;
+    o.z = r.z;
+}
+
+inline void Scale3(Vec3WA &o, const Vec3WA &v, float f)
+{
+    Vec3Copy r;
+    Vfpu_Vec3Scale(&r, &v, f);
+    o.x = r.x;
+    o.y = r.y;
+    o.z = r.z;
+}
+
+inline Vec3WA Scaled(const Vec3WA &v, float f)
+{
+    Vec3Copy r;
+    Vfpu_Vec3Scale(&r, &v, f);
+    Vec3WA o;
+    o.x = r.x;
+    o.y = r.y;
+    o.z = r.z;
+    return o;
+}
+
+inline void Add3(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
+{
+    Vec3Copy r;
+    const Vec3WA *pb = &b;
+    Vfpu_Vec3Add(&r, &a, pb);
+    o.x = r.x;
+    o.y = r.y;
+    o.z = r.z;
+}
+
 extern "C" void EffectSystem_ResetEffects(void);
 extern "C" void EffectSystem_SetPaused(unsigned char a);
 extern "C" void FieldEffect_Add(void);
@@ -81,7 +147,17 @@ extern "C" void Effect_ClearTracksOf(EffectView *m);
 extern "C" void FieldEffect_DeleteFirstByActor(int *name, int a);
 #define C g_ScriptContext
 #define F(k) (((float *)s->pc)[k])
-inline void Scale(Mat *m, const Vec4A *v) { Mat sm; Vfpu_Mat4Identity(&sm); sm.m[0] = v->x; sm.m[5] = v->y; sm.m[10] = v->z; Vfpu_Mat4Mul(m, m, &sm); }
+
+inline void Scale(Mat *m, const Vec4A *v)
+{
+    Mat sm;
+    Vfpu_Mat4Identity(&sm);
+    sm.m[0] = v->x;
+    sm.m[5] = v->y;
+    sm.m[10] = v->z;
+    Vfpu_Mat4Mul(m, m, &sm);
+}
+
 extern "C" int *ScriptOp_1E(Script *s)
 {
     int *a;
@@ -159,8 +235,10 @@ extern "C" int *ScriptOp_1E(Script *s)
         s->res2 = 0;
         ac = 0;
         if (*b) {
-            if (C.player) ac = C.player->partner;
-        } else ac = C.player;
+            if (C.player)
+                ac = C.player->partner;
+        } else
+            ac = C.player;
         if (ac) {
             EffectView *t = EffectSystem_CreateWithCallback(*a, 1, FieldEffect_Add);
             if (t) {
@@ -211,7 +289,8 @@ extern "C" int *ScriptOp_1E(Script *s)
         break;
     case 12:
         s->pc = Script_ReadOpOperand(s, pc, &a);
-        if ((void *)*a) Effect_Delete((void *)*a);
+        if ((void *)*a)
+            Effect_Delete((void *)*a);
         break;
     case 13: {
         EffectView *t;
@@ -350,7 +429,8 @@ extern "C" int *ScriptOp_1E(Script *s)
                 bot.y = C.pos.y - 100.0f;
                 bot.z = C.pos.z;
                 int hit = CollisionData_RayCast(BgField_GetCollision(), &top, &bot, 1, 1, &out, 0, 0, 0);
-                if (hit) C.pos.y = out.y;
+                if (hit)
+                    C.pos.y = out.y;
             } else {
                 Vec3WA z;
                 z.x = 0.0f;
@@ -581,16 +661,20 @@ extern "C" int *ScriptOp_1E(Script *s)
         } else {
             m = FieldEffect_FindById(id);
         }
-        if (m) Effect_RequestEnd(m);
+        if (m)
+            Effect_RequestEnd(m);
         s->pc += 3;
         break;
     }
     case 105: {
         EffectView *m;
         int id = pc[2];
-        if (C.flags & 0x10) m = FieldEffect_FindByKey2(id);
-        else m = FieldEffect_FindById(id);
-        if (m) return 0;
+        if (C.flags & 0x10)
+            m = FieldEffect_FindByKey2(id);
+        else
+            m = FieldEffect_FindById(id);
+        if (m)
+            return 0;
         C.flags &= ~0x10;
         s->pc += 3;
         break;
@@ -609,7 +693,8 @@ extern "C" int *ScriptOp_1E(Script *s)
         } else {
             m = FieldEffect_FindById(id);
         }
-        if (m) m->Set13(true);
+        if (m)
+            m->Set13(true);
         s->pc += 3;
         break;
     }
@@ -622,7 +707,8 @@ extern "C" int *ScriptOp_1E(Script *s)
         } else {
             m = FieldEffect_FindById(id);
         }
-        if (m) m->flags &= ~0x2000;
+        if (m)
+            m->flags &= ~0x2000;
         s->pc += 3;
         break;
     }
@@ -646,7 +732,8 @@ extern "C" int *ScriptOp_1E(Script *s)
         } else {
             m = FieldEffect_FindById(id);
         }
-        if (m) Effect_ClearTracksOf(m);
+        if (m)
+            Effect_ClearTracksOf(m);
         s->pc += 2;
         break;
     }

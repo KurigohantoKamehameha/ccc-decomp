@@ -5,6 +5,7 @@ extern "C" {
 #endif
 void LookAt_SetMode(void *, int);
 void LookAt_SetRange(void *, float);
+
 void LookAt_Reset(ActorMotion *motion)
 {
     float temp_f13;

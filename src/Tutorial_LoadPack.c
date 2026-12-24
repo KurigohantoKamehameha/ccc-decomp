@@ -4,6 +4,7 @@ extern const char *g_TutorialNames[1];
 extern const char s_pack_tutorial_s[1];
 extern int sprintf(char *, const char *, ...);
 extern void LoadScreen_SetMode(int);
+
 void Tutorial_LoadPack(Tutorial *tutorial, int id)
 {
     char path[256];

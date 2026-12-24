@@ -2,10 +2,11 @@
 
 extern "C" {
 
-
 Binder *Binder_Get(void);
 void Binder_WaitSwitch(void);
-void Binder_RequestSwitch(unsigned char flag) {
+
+void Binder_RequestSwitch(unsigned char flag)
+{
     Binder *g = Binder_Get();
     if (flag) {
         if (g->bindState != 2) {
@@ -22,5 +23,4 @@ void Binder_RequestSwitch(unsigned char flag) {
     }
     Binder_WaitSwitch();
 }
-
 }

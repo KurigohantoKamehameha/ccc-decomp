@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 extern "C" int InfoMatrixRules_Dtor(int, int);
+
 extern "C" void InfoMatrixGroups_Dtor(int p0, int p1)
 {
     if (p0 == 0) {

@@ -29,7 +29,8 @@ void Battle_Cleanup(Battle *battle)
         BattleMenu_Dtor(battle->hud, 3);
         battle->hud = 0;
     }
-    if (battle->savedTrack != -1) Sound_StopVoice(g_Sound, 0, 0);
+    if (battle->savedTrack != -1)
+        Sound_StopVoice(g_Sound, 0, 0);
     for (int i = 0; i < 4; ++i) {
         if (battle->units[i]) {
             BattleUnit_Dtor(battle->units[i], 3);

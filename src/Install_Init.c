@@ -1,8 +1,14 @@
 #include "game/funcs.h"
 #include "game/install.h"
-typedef struct Ent { signed char b[13]; unsigned char d; signed char e[2]; } Ent;
+
+typedef struct Ent {
+    signed char b[13];
+    unsigned char d;
+    signed char e[2];
+} Ent;
 
 extern void *memset(void *, int, unsigned int);
+
 Install *Install_Init(Install *t, Ent *src, int n)
 {
     int i;

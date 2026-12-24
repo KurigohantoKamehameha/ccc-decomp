@@ -1,9 +1,9 @@
 extern "C" {
 
 extern char g_EffectContext;
+
 void *EffectContext_GetRotY(void)
 {
-  return (&g_EffectContext) - -0xC0;
+    return (&g_EffectContext) - -0xC0;
 }
-
 }

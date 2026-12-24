@@ -1,6 +1,5 @@
 #include "game/texture.h"
 
-
 typedef struct {
     int format;
     int size;
@@ -16,7 +15,9 @@ void *Edram_New(int, const char *, int);
 void *memset(void *, int, unsigned int);
 void *memcpy(void *, const void *, unsigned int);
 void TexBank_DeleteResource(Texture *);
-Texture *TexBank_CreateResource(Texture *a0) {
+
+Texture *TexBank_CreateResource(Texture *a0)
+{
     int err = 0;
     Texture *dst;
     int i;
@@ -43,7 +44,13 @@ Texture *TexBank_CreateResource(Texture *a0) {
         for (i = 0; i < a0->imageCount; i++) {
             memcpy(&((TexImage *)dst->image)[i], &((TexImage *)a0->image)[i], 0x20);
             ((TexImage *)dst->image)[i].data = Edram_New(((TexImage *)a0->image)[i].size, D_089BE460, 0x31A);
-            if (((TexImage *)dst->image)[i].data) { memcpy(((TexImage *)dst->image)[i].data, ((TexImage *)a0->image)[i].data, ((TexImage *)a0->image)[i].size); } else { err = 1; break; }
+            if (((TexImage *)dst->image)[i].data) {
+                memcpy(
+                    ((TexImage *)dst->image)[i].data, ((TexImage *)a0->image)[i].data, ((TexImage *)a0->image)[i].size);
+            } else {
+                err = 1;
+                break;
+            }
         }
         if (!err) {
             if (a0->paletteCount) {
@@ -53,7 +60,13 @@ Texture *TexBank_CreateResource(Texture *a0) {
                     for (i = 0; i < a0->paletteCount; i++) {
                         memcpy(&((SubB *)dst->palette)[i], &((SubB *)a0->palette)[i], 0x10);
                         ((SubB *)dst->palette)[i].colors = Edram_New(((SubB *)dst->palette)[i].size, D_089BE460, 0x32D);
-                        if (((SubB *)dst->palette)[i].colors) { memcpy(((SubB *)dst->palette)[i].colors, ((SubB *)a0->palette)[i].colors, ((SubB *)dst->palette)[i].size); } else { err = 1; break; }
+                        if (((SubB *)dst->palette)[i].colors) {
+                            memcpy(((SubB *)dst->palette)[i].colors, ((SubB *)a0->palette)[i].colors,
+                                ((SubB *)dst->palette)[i].size);
+                        } else {
+                            err = 1;
+                            break;
+                        }
                     }
                 } else {
                     err = 1;

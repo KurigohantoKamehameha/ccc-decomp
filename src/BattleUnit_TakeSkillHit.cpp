@@ -1,4 +1,5 @@
 #include "game/unit_events.h"
+
 extern "C" int BattleUnit_TakeSkillHit(BattleUnit *unit)
 {
     if (unit->messages.size()) {

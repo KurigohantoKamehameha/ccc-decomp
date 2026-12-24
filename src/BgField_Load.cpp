@@ -1,8 +1,38 @@
 extern "C" {
-struct Mo { int flags; char _4[0x1DC]; int color; };
-struct Md { int flags; char _4[0xC]; Mo model; char _1[0x4C]; int uvAnim; char _2[0x20]; int colorAnim; char _3[4]; int motion, motionId, materialAnim; char _5[0x43C]; int color; char _6[8]; };
-struct Set { void **models; int grid; void *design; int flags; };
-struct Dir { int n; char e[288][0x30]; char pad[0x208]; };
+struct Mo {
+    int flags;
+    char _4[0x1DC];
+    int color;
+};
+
+struct Md {
+    int flags;
+    char _4[0xC];
+    Mo model;
+    char _1[0x4C];
+    int uvAnim;
+    char _2[0x20];
+    int colorAnim;
+    char _3[4];
+    int motion, motionId, materialAnim;
+    char _5[0x43C];
+    int color;
+    char _6[8];
+};
+
+struct Set {
+    void **models;
+    int grid;
+    void *design;
+    int flags;
+};
+
+struct Dir {
+    int n;
+    char e[288][0x30];
+    char pad[0x208];
+};
+
 void *Mem_New(unsigned);
 void Mem_Free(void *);
 void *memmove(void *, const void *, unsigned);
@@ -44,30 +74,68 @@ int Var_Get(int);
 int TexBank_Load(char *, int, int);
 extern void *g_Sound;
 extern char *g_SoundBankFiles[0xF1];
-extern const char D_08A200C8[1], D_08A200E0[1], D_08A200E8[1], D_08A200EC[1], D_08A200F0[1], D_08A200FC[1], D_08A20100[1], D_08A20104[1], D_08A20108[1], D_08A20110[1], D_08A20114[1], D_08A2011C[1], D_08A20124[1], D_08A2012C[1], D_08A20130[1], D_08A2013C[1], D_08A20154[1], D_08A20160[1], D_08A20164[1], D_08A1FE54[1], D_08A1FE24[1], D_08A1FE34[1], D_08A20168[1], D_08A20170[1];
+extern const char D_08A200C8[1], D_08A200E0[1], D_08A200E8[1], D_08A200EC[1], D_08A200F0[1], D_08A200FC[1],
+    D_08A20100[1], D_08A20104[1], D_08A20108[1], D_08A20110[1], D_08A20114[1], D_08A2011C[1], D_08A20124[1],
+    D_08A2012C[1], D_08A20130[1], D_08A2013C[1], D_08A20154[1], D_08A20160[1], D_08A20164[1], D_08A1FE54[1],
+    D_08A1FE24[1], D_08A1FE34[1], D_08A20168[1], D_08A20170[1];
 }
+
 struct TrueType {};
-template<class T> inline const T &Max(const T &a, const T &b) { return a < b ? b : a; }
-template<class T> inline void Construct(T *p, const T &x) { if (p) *p = x; }
-template<class T> inline T *Copy(const T *first, const T *last, T *out)
+
+template <class T> inline const T &Max(const T &a, const T &b)
 {
-    if (last == first) return out;
+    return a < b ? b : a;
+}
+
+template <class T> inline void Construct(T *p, const T &x)
+{
+    if (p)
+        *p = x;
+}
+
+template <class T> inline T *Copy(const T *first, const T *last, T *out)
+{
+    if (last == first)
+        return out;
     unsigned n = (char *)last - (char *)first;
     return (T *)((char *)memmove(out, first, n) + n);
 }
-template<class T> inline T *FillN(T *p, unsigned n, const T &x)
+
+template <class T> inline T *FillN(T *p, unsigned n, const T &x)
 {
-    for (; n > 0; --n, ++p) *p = x;
+    for (; n > 0; --n, ++p)
+        *p = x;
     return p;
 }
-template<class T> struct Vector {
+
+template <class T> struct Vector {
     T *start, *finish, *eos;
+
     unsigned size() const { return finish - start; }
-    static void Put(T *p) { if (p) Mem_Free(p); }
+
+    static void Put(T *p)
+    {
+        if (p)
+            Mem_Free(p);
+    }
+
     static T *Get(unsigned n) { return n ? (T *)Mem_New(n * sizeof(T)) : 0; }
+
     void Destroy(T *a, T *b, const TrueType &) {}
-    void Set(T *a, T *b, T *c) { start = a; finish = b; eos = c; }
-    void Clear() { Destroy(start, finish, TrueType()); Put(start); }
+
+    void Set(T *a, T *b, T *c)
+    {
+        start = a;
+        finish = b;
+        eos = c;
+    }
+
+    void Clear()
+    {
+        Destroy(start, finish, TrueType());
+        Put(start);
+    }
+
     void Overflow(T *pos, const T &x, const TrueType &, const unsigned &fill)
     {
         const unsigned old = size();
@@ -78,18 +146,43 @@ template<class T> struct Vector {
         Clear();
         Set(s, f, s + len);
     }
+
     void push_back(const T &x)
     {
-        if (finish != eos) { Construct(finish, x); ++finish; }
-        else Overflow(finish, x, TrueType(), 1u);
+        if (finish != eos) {
+            Construct(finish, x);
+            ++finish;
+        } else
+            Overflow(finish, x, TrueType(), 1u);
     }
 };
-struct Obj { int id, flags; Md *models; Set *map; void *partCollisions, *collision, *shadowCollision, *shadowSeen; char collisionList[0x60]; void *design, *navigation; char p88[0x18]; void *lightBox; char pA4[0x50]; int waveColor, waveFlash; float waveFade, waveSteps; char p104[0x34]; Vector<Md *> mainModels, frontModels; char p150[0x18]; Vector<int> soundBanks; char p174[0x28]; int baseAmbient; };
+
+struct Obj {
+    int id, flags;
+    Md *models;
+    Set *map;
+    void *partCollisions, *collision, *shadowCollision, *shadowSeen;
+    char collisionList[0x60];
+    void *design, *navigation;
+    char p88[0x18];
+    void *lightBox;
+    char pA4[0x50];
+    int waveColor, waveFlash;
+    float waveFade, waveSteps;
+    char p104[0x34];
+    Vector<Md *> mainModels, frontModels;
+    char p150[0x18];
+    Vector<int> soundBanks;
+    char p174[0x28];
+    int baseAmbient;
+};
+
 extern "C" {
 void BgField_ResetState(Obj *);
 void BgField_AddAreaShapes(Obj *);
 void BgField_ApplyParam(Obj *, int);
 void BgField_LoadParts(Obj *, char *, int);
+
 void BgField_Load(Obj *o, int id)
 {
     Dir dir;
@@ -124,16 +217,20 @@ void BgField_Load(Obj *o, int id)
                 } else if (!strcmp(ext, D_08A200FC)) {
                     o->map = DungeonMap_Load(file);
                     o->map->design = o->design;
-                    if (Field_HasFlag(0x100)) o->map->flags &= ~2;
-                    else o->map->flags |= 2;
+                    if (Field_HasFlag(0x100))
+                        o->map->flags &= ~2;
+                    else
+                        o->map->flags |= 2;
                     o->flags |= 1;
                 } else if (!strcmp(ext, D_08A20100)) {
                     o->navigation = NavGrid_Load(file);
                 } else if (!strcmp(ext, D_08A20104) && strstr(name, D_08A20108)) {
                     if (nm <= mx) {
                         Md *d = &o->models[nm];
-                        if (nm == 0) Model_Load(&d->model, file, 0x12, 0);
-                        else Model_Load(&d->model, file, 2, 0);
+                        if (nm == 0)
+                            Model_Load(&d->model, file, 0x12, 0);
+                        else
+                            Model_Load(&d->model, file, 2, 0);
                         Model_SetScale(&d->model, 0.1f);
                         d->flags |= 1;
                         d->color = d->model.color;
@@ -194,17 +291,28 @@ void BgField_Load(Obj *o, int id)
                             int idx = BustTex_FindVariantByPath(name);
                             int var = -1;
                             switch (tex) {
-                            case 0x50: var = Var_Get(0xE); break;
-                            case 0x51: var = Var_Get(0xF); break;
-                            case 0x52: var = Var_Get(0x10); break;
-                            case 0x58: var = Var_Get(0x11); break;
+                            case 0x50:
+                                var = Var_Get(0xE);
+                                break;
+                            case 0x51:
+                                var = Var_Get(0xF);
+                                break;
+                            case 0x52:
+                                var = Var_Get(0x10);
+                                break;
+                            case 0x58:
+                                var = Var_Get(0x11);
+                                break;
                             }
-                            if (idx != var) load = 0;
+                            if (idx != var)
+                                load = 0;
                         }
-                        if (tex >= 0 && load) TexBank_Load(name, tex, 0);
+                        if (tex >= 0 && load)
+                            TexBank_Load(name, tex, 0);
                     } else if (strstr(name, D_08A1FE34)) {
                         int tex = DungeonIcon_FindIdByPath(name);
-                        if (tex >= 0) TexBank_Load(name, tex, 0);
+                        if (tex >= 0)
+                            TexBank_Load(name, tex, 0);
                     }
                 }
             } else if (strstr(name, D_08A20168) && strstr(name, D_08A20170)) {
@@ -219,16 +327,21 @@ void BgField_Load(Obj *o, int id)
         }
     }
     BgField_ApplyParam(o, id);
-    if ((o->flags & 1) && o->map) BgField_LoadParts(o, base, id);
+    if ((o->flags & 1) && o->map)
+        BgField_LoadParts(o, base, id);
     for (i = 0; i < 5; i++) {
         switch (id) {
         case 0x3B:
-            if (i == 3 || i == 4) o->frontModels.push_back(&o->models[i]);
-            else o->mainModels.push_back(&o->models[i]);
+            if (i == 3 || i == 4)
+                o->frontModels.push_back(&o->models[i]);
+            else
+                o->mainModels.push_back(&o->models[i]);
             break;
         case 0x3C:
-            if (i == 1) o->frontModels.push_back(&o->models[i]);
-            else o->mainModels.push_back(&o->models[i]);
+            if (i == 1)
+                o->frontModels.push_back(&o->models[i]);
+            else
+                o->mainModels.push_back(&o->models[i]);
             break;
         default:
             o->mainModels.push_back(&o->models[i]);

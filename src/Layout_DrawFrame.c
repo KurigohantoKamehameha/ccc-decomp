@@ -9,11 +9,16 @@ struct Obj3CE {
 };
 
 void Layout_DrawPart(struct Obj3CE *, struct MobPart *, int, int, float, float);
-int Layout_DrawFrame(struct Obj3CE *a0, struct MobPart *a1, int a2, int a3, float f0, float f1) {
+
+int Layout_DrawFrame(struct Obj3CE *a0, struct MobPart *a1, int a2, int a3, float f0, float f1)
+{
     int i, count;
     void (**cbs)(struct Obj3CE *, struct MobPart *, int, int);
     int *p;
-    if (!a1->images) { return 1; } p = a1->images;
+    if (!a1->images) {
+        return 1;
+    }
+    p = a1->images;
     {
         int off = p[1] * 3 + 2;
         p += off;
@@ -27,7 +32,8 @@ int Layout_DrawFrame(struct Obj3CE *a0, struct MobPart *a1, int a2, int a3, floa
         int *q;
         for (q = p + 1; *q != -1; q++) {
             struct MobPart *e = &a0->parts[*q];
-            if (e->drawOrder != i) continue;
+            if (e->drawOrder != i)
+                continue;
             if (!(e->flags & 4)) {
                 if (a3) {
                     Layout_DrawPart(a0, e, a2, *q, f0, f1);

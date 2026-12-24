@@ -5,6 +5,7 @@ void Movie_ConvertFrame(MovieVideo *, int);
 void sceGuSync(int, int);
 int MovieSync_WaitVblank(int);
 void Gfx_SwapBuffers(void);
+
 int MovieVideo_ShowFrame(MovieVideo *m)
 {
     if (MovieVideo_GetMode(m) == 1 || MovieVideo_GetMode(m) == 0xFF) {

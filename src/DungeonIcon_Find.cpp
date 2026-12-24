@@ -1,5 +1,16 @@
-struct E { int id, a; char b[4]; int c, key; bool Is(int i, int k) const { return id == i && key == k; } };
-extern "C" { extern const E g_DungeonIcons[36], g_DungeonIconsEx[4]; void DungeonIconEntry_Ctor(E *); }
+struct E {
+    int id, a;
+    char b[4];
+    int c, key;
+
+    bool Is(int i, int k) const { return id == i && key == k; }
+};
+
+extern "C" {
+extern const E g_DungeonIcons[36], g_DungeonIconsEx[4];
+void DungeonIconEntry_Ctor(E *);
+}
+
 extern "C" E DungeonIcon_Find(int id, int key, bool alt)
 {
     E r;

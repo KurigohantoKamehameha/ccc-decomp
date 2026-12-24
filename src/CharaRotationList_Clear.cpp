@@ -1,5 +1,11 @@
-struct S1 { char pad0[0x4]; int entries; int count; };
+struct S1 {
+    char pad0[0x4];
+    int entries;
+    int count;
+};
+
 extern "C" int Mem_FreeHeap3(int);
+
 extern "C" void CharaRotationList_Clear(S1 *p0)
 {
     if (!(p0->entries == 0)) {

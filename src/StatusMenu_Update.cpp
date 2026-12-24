@@ -4,7 +4,8 @@
 extern "C" {
 
 extern const char StatusMenu_UpdateOpen_method[1], StatusMenu_UpdateMain_method[1], StatusMenu_UpdateClose_method[1];
-extern const char *g_StatusMenuStaChaL00Part, *g_StatusMenuStaChaS00Part, *g_StatusMenuStaChaL02Part, *g_StatusMenuStaChaS02Part, *g_StatusMenuSharCsr00Part, *g_StatusMenuShar32x3201Part;
+extern const char *g_StatusMenuStaChaL00Part, *g_StatusMenuStaChaS00Part, *g_StatusMenuStaChaL02Part,
+    *g_StatusMenuStaChaS02Part, *g_StatusMenuSharCsr00Part, *g_StatusMenuShar32x3201Part;
 void StatusMenu_CallState(void *, StatusMenu *);
 int StatusMenu_IsState(void *, const char *);
 int CharaAssets_IsLoaded(void);
@@ -21,11 +22,20 @@ void StatusMenu_UpdatePlayerPanel(StatusMenu *);
 void StatusMenu_UpdateServantPanel(StatusMenu *);
 void StatusMenu_PositionSurfaces(StatusMenu *);
 void StatusMenu_Close(void);
-inline Vec2WA Add(Vec2WA &a, Vec2WA &b) { Vec2WA r; Vfpu_Vec2Add(&r, &a, &b); return r; }
+
+inline Vec2WA Add(Vec2WA &a, Vec2WA &b)
+{
+    Vec2WA r;
+    Vfpu_Vec2Add(&r, &a, &b);
+    return r;
+}
+
 void StatusMenu_Update(StatusMenu *menu)
 {
     StatusMenu_CallState(((char *)&menu->state), menu);
-    if (StatusMenu_IsState(((char *)&menu->state), StatusMenu_UpdateOpen_method) || StatusMenu_IsState(((char *)&menu->state), StatusMenu_UpdateMain_method) || StatusMenu_IsState(((char *)&menu->state), StatusMenu_UpdateClose_method)) {
+    if (StatusMenu_IsState(((char *)&menu->state), StatusMenu_UpdateOpen_method) ||
+        StatusMenu_IsState(((char *)&menu->state), StatusMenu_UpdateMain_method) ||
+        StatusMenu_IsState(((char *)&menu->state), StatusMenu_UpdateClose_method)) {
         bool hide;
         if (CharaAssets_IsLoaded()) {
             int a = CharaAssets_GetPlayerImage();

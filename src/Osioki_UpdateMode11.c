@@ -1,9 +1,14 @@
 #include "game/layout.h"
 #include "game/osioki.h"
-typedef struct {int a,b;unsigned char c,d;} Request;
 
-extern int Layout_IsMotionStop(Layout *),MenuInput_IsCirclePressed(int);
-extern void Osioki_SetParam(void *,Request *),Osioki_SetPhase(void *,int);
+typedef struct {
+    int a, b;
+    unsigned char c, d;
+} Request;
+
+extern int Layout_IsMotionStop(Layout *), MenuInput_IsCirclePressed(int);
+extern void Osioki_SetParam(void *, Request *), Osioki_SetPhase(void *, int);
+
 void Osioki_UpdateMode11(Osioki *osioki)
 {
     switch (osioki->state.phase) {

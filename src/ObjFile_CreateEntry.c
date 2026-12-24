@@ -6,12 +6,15 @@ extern ObjFileList g_ObjFileList;
 extern void ObjFileEntry_Ctor(void *);
 extern char *strcpy(char *, const char *);
 extern void ListLink_InsertAfter(ObjFileList *, ObjFileEntry *);
+
 ObjFileEntry *ObjFile_CreateEntry(const char *name, int mode, unsigned int flags, int heap, int owner)
 {
     ObjFileEntry *e = 0;
     void *m;
-    if (flags & 4) m = Heap_NewTaggedOrFail(Heap_Get(3), sizeof(ObjFileEntry), 2, 0x10, D_089BE6B8, 0x223);
-    else m = Heap_NewOrFail(Heap_Get(3), sizeof(ObjFileEntry), 2, 0x10, D_089BE6B8, 0x223);
+    if (flags & 4)
+        m = Heap_NewTaggedOrFail(Heap_Get(3), sizeof(ObjFileEntry), 2, 0x10, D_089BE6B8, 0x223);
+    else
+        m = Heap_NewOrFail(Heap_Get(3), sizeof(ObjFileEntry), 2, 0x10, D_089BE6B8, 0x223);
     {
         void *n = m;
         if (n) {

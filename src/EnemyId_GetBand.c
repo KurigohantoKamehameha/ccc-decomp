@@ -18,8 +18,10 @@ int EnemyId_GetBand(int id)
     if (id >= 128 && id < 192) {
         return 5;
     }
-    if (id >= 192) { if (id < 255) {
-        return 6;
-    } }
+    if (id >= 192) {
+        if (id < 255) {
+            return 6;
+        }
+    }
     return 7;
 }

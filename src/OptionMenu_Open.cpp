@@ -1,8 +1,13 @@
 #include "game/funcs.h"
-struct P2 { int a, b; };
+
+struct P2 {
+    int a, b;
+};
 struct T;
-extern "C" T *g_OptionMenu; extern "C" P2 g_OptionMenuText;
+extern "C" T *g_OptionMenu;
+extern "C" P2 g_OptionMenuText;
 extern "C" void OptionMenu_Ctor(T *, int);
+
 extern "C" bool OptionMenu_Open(int a)
 {
     if (!g_OptionMenu) {

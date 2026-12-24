@@ -5,7 +5,12 @@ extern "C" int D_08A2A170;
 extern "C" void *g_MovieAudioOutput[2];
 extern "C" void *memcpy(void *, const void *, unsigned int);
 extern "C" int func_08999F68(int, int, int, void *);
-template<class T> static inline T Clamp(const T &v, const T &lo, const T &hi) { return v < lo ? lo : (hi < v ? hi : v); }
+
+template <class T> static inline T Clamp(const T &v, const T &lo, const T &hi)
+{
+    return v < lo ? lo : (hi < v ? hi : v);
+}
+
 extern "C" int MovieAudio_Output(MovieAudio *r, void *src)
 {
     int vol;

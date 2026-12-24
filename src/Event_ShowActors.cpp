@@ -1,8 +1,17 @@
 #include "game/actor_funcs.h"
 
-struct H { int v; H() : v(-1) {} };
+struct H {
+    int v;
 
-struct O { char p[0x88]; H ids[20]; int n; };
+    H() : v(-1) {}
+};
+
+struct O {
+    char p[0x88];
+    H ids[20];
+    int n;
+};
+
 extern "C" void Event_ShowActors(O *o)
 {
     int i;

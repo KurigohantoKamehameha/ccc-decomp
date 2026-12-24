@@ -4,13 +4,27 @@
 #include "game/mob.h"
 #include "game/mob_part.h"
 #include "game/mob_layout.h"
-struct Frame { int id; float x, y; };
 
+struct Frame {
+    int id;
+    float x, y;
+};
 
+struct Cam {
+    float scale;
+    float f4[3];
+    float x, y;
+};
 
-struct Cam { float scale; float f4[3]; float x, y; };
-struct ImgC { char p[0x14]; unsigned int flags; };
-struct ImgB { char p[8]; ImgC *c; };
+struct ImgC {
+    char p[0x14];
+    unsigned int flags;
+};
+
+struct ImgB {
+    char p[8];
+    ImgC *c;
+};
 
 extern "C" {
 extern Cam *g_LayoutCamera;
@@ -25,27 +39,48 @@ TexRef *TexBank_GetImage(int);
 int Gfx_DrawPoly(float, float, TexColorVertex *, int, int, int, int, int);
 int Gfx_DrawTriangle(float, float, TexColorVertex *, int, int, int, int, int);
 }
-inline Vec2WA ToCam(float x, float y) { Vec2WA r; r.x = x - g_LayoutCamera->x; r.y = y - g_LayoutCamera->y; return r; }
-#define TOVIEW(E, M) \
-    if (E->flags & 0x20) { \
-        Vec2WA d; \
-        d = ToCam(M.m[3][0], M.m[3][1]); \
-        M.m[3][0] = d.x; \
-        M.m[3][1] = d.y; \
-        if (g_LayoutCamera->scale != 1.0f) Vfpu_Mat4Mul(&M, &g_LayoutCameraMatrix, &M); \
-        E->baseX = M.m[3][0]; \
-        E->baseY = M.m[3][1]; \
-        E->baseZ = M.m[3][2]; \
+
+inline Vec2WA ToCam(float x, float y)
+{
+    Vec2WA r;
+    r.x = x - g_LayoutCamera->x;
+    r.y = y - g_LayoutCamera->y;
+    return r;
+}
+
+#define TOVIEW(E, M)                                                                                                   \
+    if (E->flags & 0x20) {                                                                                             \
+        Vec2WA d;                                                                                                      \
+        d = ToCam(M.m[3][0], M.m[3][1]);                                                                               \
+        M.m[3][0] = d.x;                                                                                               \
+        M.m[3][1] = d.y;                                                                                               \
+        if (g_LayoutCamera->scale != 1.0f)                                                                             \
+            Vfpu_Mat4Mul(&M, &g_LayoutCameraMatrix, &M);                                                               \
+        E->baseX = M.m[3][0];                                                                                          \
+        E->baseY = M.m[3][1];                                                                                          \
+        E->baseZ = M.m[3][2];                                                                                          \
     }
-#define SPOS(k, i) v[k].x = out[i].x; v[k].y = out[i].y;
-#define SUV(k, i) v[k].u = uv[i].x; v[k].v = uv[i].y;
-#define PT(i, X, Y, U, V) pos[i].x = X; pos[i].y = Y; pos[i].z = 0.0f; uv[i].x = U; uv[i].y = V;
+#define SPOS(k, i)                                                                                                     \
+    v[k].x = out[i].x;                                                                                                 \
+    v[k].y = out[i].y;
+#define SUV(k, i)                                                                                                      \
+    v[k].u = uv[i].x;                                                                                                  \
+    v[k].v = uv[i].y;
+#define PT(i, X, Y, U, V)                                                                                              \
+    pos[i].x = X;                                                                                                      \
+    pos[i].y = Y;                                                                                                      \
+    pos[i].z = 0.0f;                                                                                                   \
+    uv[i].x = U;                                                                                                       \
+    uv[i].y = V;
+
 int Layout_DrawPartA(MobLayout *o, MobPart *e, int color, int no, float x, float y)
 {
     Mat44A m, w, pm, r, q;
-    if (e->parent == -1) return 1;
+    if (e->parent == -1)
+        return 1;
     int *anim = e->images;
-    int k = e->imageIndex * 3; k += 2;
+    int k = e->imageIndex * 3;
+    k += 2;
     Frame *fr = (Frame *)&anim[k];
     int id = anim[k];
     memcpy(&m, ((Mat44A *)&e->mtx), sizeof(Mat44A));
@@ -75,7 +110,8 @@ int Layout_DrawPartA(MobLayout *o, MobPart *e, int color, int no, float x, float
             Vfpu_Mat4Translate(&r, &r, &t);
             Vfpu_Mat4Mul(&pm, &pm, &r);
             memcpy(&q, ((Mat44A *)&par->mtx), sizeof(Mat44A));
-            if (g_LayoutCamera->scale != 1.0f) Vfpu_Mat4Mul(&q, &g_LayoutCameraMatrix, &q);
+            if (g_LayoutCamera->scale != 1.0f)
+                Vfpu_Mat4Mul(&q, &g_LayoutCameraMatrix, &q);
             q.m[3][0] = 0.0f;
             q.m[3][1] = 0.0f;
             p.x = fr->x;
@@ -92,7 +128,11 @@ int Layout_DrawPartA(MobLayout *o, MobPart *e, int color, int no, float x, float
             t.w = 1.0f;
             Vfpu_Mat4Translate(&w, &w, &t);
             Vfpu_Mat4Mul(&m, &m, &w);
-            float th = (float)img->height; float tw = (float)img->width; float cx = (float)img->halfWidth; float cy = (float)img->halfHeight; float off = th * fr->y / th;
+            float th = (float)img->height;
+            float tw = (float)img->width;
+            float cx = (float)img->halfWidth;
+            float cy = (float)img->halfHeight;
+            float off = th * fr->y / th;
             PT(0, cx, -cy, tw, 0.0f)
             PT(1, 0.0f, -cy, tw * 0.5f, 0.0f)
             PT(2, -cx, -cy, 0.0f, 0.0f)
@@ -104,9 +144,12 @@ int Layout_DrawPartA(MobLayout *o, MobPart *e, int color, int no, float x, float
             PT(8, cx, cy, tw, th)
             PT(9, 0.0f, cy, tw * 0.5f, th)
             PT(10, -cx, cy, 0.0f, th)
-            for (i = 0; i < 11; i++) pos[i].w = 1.0f;
-            if (pos[5].y < pos[0].y) pos[5].y = pos[0].y;
-            if (pos[7].y > pos[10].y) pos[7].y = pos[10].y;
+            for (i = 0; i < 11; i++)
+                pos[i].w = 1.0f;
+            if (pos[5].y < pos[0].y)
+                pos[5].y = pos[0].y;
+            if (pos[7].y > pos[10].y)
+                pos[7].y = pos[10].y;
             if (e) {
                 for (i = 0; i < 6; i++) {
                     Vfpu_Mat4TransformVec4(&t, &m, &pos[i]);
@@ -129,18 +172,24 @@ int Layout_DrawPartA(MobLayout *o, MobPart *e, int color, int no, float x, float
                 v[i].z = 0.0f;
                 v[i].color = color;
             }
-            SPOS(0, 4) SPOS(1, 5) SPOS(2, 7) SUV(0, 4) SUV(1, 5) SUV(2, 7)
-            Gfx_DrawTriangle(x, y, v, e->blend, e->flip, id, o->layer, e->priority);
-            SPOS(0, 3) SPOS(1, 4) SPOS(2, 6) SUV(0, 3) SUV(1, 4) SUV(2, 6)
-            Gfx_DrawTriangle(x, y, v, e->blend, e->flip, id, o->layer, e->priority);
-            SPOS(0, 6) SPOS(1, 4) SPOS(2, 8) SPOS(3, 9) SUV(0, 6) SUV(1, 4) SUV(2, 8) SUV(3, 9)
-            Gfx_DrawPoly(x, y, v, e->blend, e->flip, id, o->layer, e->priority);
-            SPOS(0, 4) SPOS(1, 7) SPOS(2, 9) SPOS(3, 10) SUV(0, 4) SUV(1, 7) SUV(2, 9) SUV(3, 10)
-            Gfx_DrawPoly(x, y, v, e->blend, e->flip, id, o->layer, e->priority);
-            SPOS(0, 0) SPOS(1, 1) SPOS(2, 3) SPOS(3, 4) SUV(0, 0) SUV(1, 1) SUV(2, 3) SUV(3, 4)
-            Gfx_DrawPoly(x, y, v, e->blend, e->flip, id, o->layer, e->priority);
-            SPOS(0, 1) SPOS(1, 2) SPOS(2, 4) SPOS(3, 5) SUV(0, 1) SUV(1, 2) SUV(2, 4) SUV(3, 5)
-            Gfx_DrawPoly(x, y, v, e->blend, e->flip, id, o->layer, e->priority);
+            SPOS(0, 4)
+            SPOS(1, 5) SPOS(2, 7) SUV(0, 4) SUV(1, 5) SUV(2, 7)
+                Gfx_DrawTriangle(x, y, v, e->blend, e->flip, id, o->layer, e->priority);
+            SPOS(0, 3)
+            SPOS(1, 4) SPOS(2, 6) SUV(0, 3) SUV(1, 4) SUV(2, 6)
+                Gfx_DrawTriangle(x, y, v, e->blend, e->flip, id, o->layer, e->priority);
+            SPOS(0, 6)
+            SPOS(1, 4) SPOS(2, 8) SPOS(3, 9) SUV(0, 6) SUV(1, 4) SUV(2, 8) SUV(3, 9)
+                Gfx_DrawPoly(x, y, v, e->blend, e->flip, id, o->layer, e->priority);
+            SPOS(0, 4)
+            SPOS(1, 7) SPOS(2, 9) SPOS(3, 10) SUV(0, 4) SUV(1, 7) SUV(2, 9) SUV(3, 10)
+                Gfx_DrawPoly(x, y, v, e->blend, e->flip, id, o->layer, e->priority);
+            SPOS(0, 0)
+            SPOS(1, 1) SPOS(2, 3) SPOS(3, 4) SUV(0, 0) SUV(1, 1) SUV(2, 3) SUV(3, 4)
+                Gfx_DrawPoly(x, y, v, e->blend, e->flip, id, o->layer, e->priority);
+            SPOS(0, 1)
+            SPOS(1, 2) SPOS(2, 4) SPOS(3, 5) SUV(0, 1) SUV(1, 2) SUV(2, 4) SUV(3, 5)
+                Gfx_DrawPoly(x, y, v, e->blend, e->flip, id, o->layer, e->priority);
         }
     }
     return 1;

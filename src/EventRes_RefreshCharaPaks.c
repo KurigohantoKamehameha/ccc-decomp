@@ -3,7 +3,6 @@
 #include "game/save.h"
 #include "game/event_res.h"
 
-
 extern char D_089BD724[];
 extern char D_089BD738[];
 extern char D_089BD74C[];
@@ -14,6 +13,7 @@ int EventRes_GetServantPakGroup(EventRes *, int);
 void EventRes_ReleaseById(EventRes *, int, int);
 int EventRes_GetServantPakId(EventRes *, int, int);
 int EventRes_HasPakId(EventRes *, int);
+
 int EventRes_RefreshCharaPaks(EventRes *m, int arg)
 {
     char buf[128];
@@ -21,18 +21,26 @@ int EventRes_RefreshCharaPaks(EventRes *m, int arg)
     int i;
     for (i = 0; i < 15; i++) {
         int k, v;
-        if (!strlen(m->files2[i].name)) continue;
+        if (!strlen(m->files2[i].name))
+            continue;
         k = EventRes_GetServantPakGroup(m, m->files2[i].id);
-        if (k == -1) continue;
+        if (k == -1)
+            continue;
         EventRes_ReleaseById(m, m->files2[i].id, 0);
         EventRes_ReleasePakById(m, m->files2[i].id);
         v = EventRes_GetServantPakId(m, arg, k);
-        if (k < 6 || k >= 9) continue;
-        if (g_Save.chosenServantId == 0x11) sprintf(buf, D_089BD724, k, arg);
-        else if (g_Save.chosenServantId == 0x12) sprintf(buf, D_089BD738, k, arg);
-        else if (g_Save.chosenServantId == 0x13) sprintf(buf, D_089BD74C, k, arg);
-        else sprintf(buf, D_089BD760, k, arg);
-        if (EventRes_HasPakId(m, v)) continue;
+        if (k < 6 || k >= 9)
+            continue;
+        if (g_Save.chosenServantId == 0x11)
+            sprintf(buf, D_089BD724, k, arg);
+        else if (g_Save.chosenServantId == 0x12)
+            sprintf(buf, D_089BD738, k, arg);
+        else if (g_Save.chosenServantId == 0x13)
+            sprintf(buf, D_089BD74C, k, arg);
+        else
+            sprintf(buf, D_089BD760, k, arg);
+        if (EventRes_HasPakId(m, v))
+            continue;
         found = 1;
         EventRes_RequestPak(m, buf, v, 0, 0);
     }

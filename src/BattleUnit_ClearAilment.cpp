@@ -1,6 +1,7 @@
 extern "C" {
 #include "game/battle.h"
 #include "game/battle_unit.h"
+
 void BattleUnit_ClearAilment(BattleUnit *unit)
 {
     unit->ailmentValue = 0;

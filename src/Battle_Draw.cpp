@@ -13,7 +13,14 @@ void BattleEvent_UpdateDisplay(BattleUnit *, int);
 void ScreenBreak_FadeOut(void);
 void Sound_PlaySeIndex(void *, int, int, int, int, int);
 void BattleFade_Draw(void *);
-inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
+
+inline BattleUnit *At(BattleUnit **u, int i)
+{
+    if (i < 0 || i >= 4)
+        return 0;
+    return u[i];
+}
+
 void Battle_Draw(Battle *battle)
 {
     int z = 0;

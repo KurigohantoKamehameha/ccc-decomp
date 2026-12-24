@@ -3,7 +3,8 @@
 
 extern "C" MethodPtr D_089B6298;
 
-extern "C" StateOf<GalleryScreenParams> *GalleryState_Ctor(StateOf<GalleryScreenParams> *s) {
+extern "C" StateOf<GalleryScreenParams> *GalleryState_Ctor(StateOf<GalleryScreenParams> *s)
+{
     s->state.current = D_089B6298;
     s->state.previous = D_089B6298;
     s->state.phase = 0;

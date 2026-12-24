@@ -1,5 +1,11 @@
 extern "C" {
-struct Cmds { int cmd[6]; int f18[6]; unsigned char used[6]; unsigned char strong[6]; };
+struct Cmds {
+    int cmd[6];
+    int f18[6];
+    unsigned char used[6];
+    unsigned char strong[6];
+};
+
 int BattleCmd_IsReadWinOrLose(int);
 int BattleCmd_IsReadWin(int);
 int BattleCmd_IsReadEven(int);
@@ -8,9 +14,28 @@ int BattleCmd_IsRandomAfterPrev(int);
 int BattleCmd_IsSkill(int);
 int BattleCmd_PickRandom(int, int);
 int BattleCmd_GetMatchup(int, int);
-inline int Pick(int id, int other) { if (BattleCmd_IsSkill(id)) return 1; return other; }
-inline Cmds *At(int i, Cmds *c) { return (Cmds *)(i + (int)c); }
-inline int Pick3(int id, Cmds *c, int i) { if (BattleCmd_IsSkill(id)) return 1; if (At(i, c)->strong[0]) return 2; return 4; }
+
+inline int Pick(int id, int other)
+{
+    if (BattleCmd_IsSkill(id))
+        return 1;
+    return other;
+}
+
+inline Cmds *At(int i, Cmds *c)
+{
+    return (Cmds *)(i + (int)c);
+}
+
+inline int Pick3(int id, Cmds *c, int i)
+{
+    if (BattleCmd_IsSkill(id))
+        return 1;
+    if (At(i, c)->strong[0])
+        return 2;
+    return 4;
+}
+
 void Battle_ResolveFoeCmd(void *, int *foe, Cmds *cmds, int i)
 {
     if (At(i, cmds)->used[0]) {

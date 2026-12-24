@@ -1,8 +1,28 @@
 #include "game/collision.h"
 #include "game/funcs.h"
-struct Hp { int f0, f4, f8; unsigned char bC, bD; char p[2]; int f10; int f14; void *vt; Hp(); ~Hp(); };
-struct A { int f0; int n; char *p; };
-struct B { int n; char *p; };
+
+struct Hp {
+    int f0, f4, f8;
+    unsigned char bC, bD;
+    char p[2];
+    int f10;
+    int f14;
+    void *vt;
+    Hp();
+    ~Hp();
+};
+
+struct A {
+    int f0;
+    int n;
+    char *p;
+};
+
+struct B {
+    int n;
+    char *p;
+};
+
 extern "C" CollisionMesh *CollisionData_Load(void *name, int mode)
 {
     Hp hp;

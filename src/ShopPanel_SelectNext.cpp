@@ -1,10 +1,27 @@
 #include "game/layout.h"
 
 extern "C" {
-struct S { char p[0x240]; char lay[0xA84]; struct Sub { int a, cur; } sub; };
+struct S {
+    char p[0x240];
+    char lay[0xA84];
+
+    struct Sub {
+        int a, cur;
+    } sub;
+};
+
 extern const char *g_ShopBgParts[3], *g_ShopMenuFontParts[3], *g_ShopPanelParts[3];
-void Layout_ResetParts(Layout *); int Layout_FindPart(Layout *, const char *); void Layout_BindSwapX(Layout *, int, int);
-inline void Swap(Layout *l, const char *a, const char *b) { int x = Layout_FindPart(l, a); int y = Layout_FindPart(l, b); Layout_BindSwapX(l, x, y); }
+void Layout_ResetParts(Layout *);
+int Layout_FindPart(Layout *, const char *);
+void Layout_BindSwapX(Layout *, int, int);
+
+inline void Swap(Layout *l, const char *a, const char *b)
+{
+    int x = Layout_FindPart(l, a);
+    int y = Layout_FindPart(l, b);
+    Layout_BindSwapX(l, x, y);
+}
+
 void ShopPanel_SelectNext(S *s)
 {
     S::Sub *q = &s->sub;

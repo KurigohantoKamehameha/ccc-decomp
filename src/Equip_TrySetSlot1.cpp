@@ -2,6 +2,7 @@
 
 extern "C" int Equip_IsNotEquipped();
 extern "C" int Equip_SetSlot1(int, int);
+
 extern "C" int Equip_TrySetSlot1(EquipParam *equip)
 {
     int r0 = Equip_IsNotEquipped();

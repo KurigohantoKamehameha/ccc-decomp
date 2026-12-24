@@ -1,5 +1,6 @@
 #include "game/layout.h"
 #include "game/svt_select.h"
+
 typedef struct {
     int a, b;
 } Pair;
@@ -10,6 +11,7 @@ extern void Layout_Setup(Layout *, int, int, int, void *, int), Layout_SetPartNa
     Layout_PlayMotion(void *, int, int, void *), SvtSelect_SetPhase(void *, int),
     SvtSelect_SetState(void *, char *, void *);
 extern int Layout_IsMotionStop(Layout *);
+
 void SvtSelect_UpdateOpen(SvtSelect *s)
 {
     switch (s->state.phase) {

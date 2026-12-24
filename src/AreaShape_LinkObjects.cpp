@@ -5,11 +5,12 @@
 
 extern "C" {
 
-
 struct ActorList {
     DListNode head;
     char pad0C[0x1C04];
+
     DListNode *Begin() { return head.next; }
+
     DListNode *End() { return &head; }
 };
 
@@ -20,7 +21,9 @@ struct ActorMgr {
 
 struct FieldNodeList {
     DListNode head;
+
     DListNode *Begin() { return head.next; }
+
     DListNode *End() { return &head; }
 };
 
@@ -33,14 +36,16 @@ extern ActorMgr g_ActorMgr;
 extern FieldList *g_FieldObjLists[4];
 AreaShape *AreaShape_FindById(int);
 
-void AreaShape_LinkObjects(void) {
+void AreaShape_LinkObjects(void)
+{
     DListNode *it;
     for (int i = 0; i < 4; i++) {
         for (it = g_ActorMgr.lists[i].Begin(); it != g_ActorMgr.lists[i].End(); it = it->next) {
             Actor *a = (Actor *)it->data;
             if (a->linkId != -1) {
                 AreaShape *t = AreaShape_FindById(a->linkId);
-                if (t) t->owner = a;
+                if (t)
+                    t->owner = a;
             }
         }
     }
@@ -49,7 +54,8 @@ void AreaShape_LinkObjects(void) {
             FieldObj *o = (FieldObj *)it->data;
             if (o->markerId != -1) {
                 AreaShape *t = AreaShape_FindById(o->markerId);
-                if (t) t->fieldObj = o;
+                if (t)
+                    t->fieldObj = o;
             }
         }
     }

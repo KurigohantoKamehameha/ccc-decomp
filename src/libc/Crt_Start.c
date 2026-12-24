@@ -11,6 +11,7 @@ int sceKernelGetThreadId(void);
 int sceKernelCreateThread(const char *, int (*)(int, void *), int, int, int, void *);
 int sceKernelStartThread(int, int, void *);
 int Crt_UserMain(int, void *);
+
 int Crt_Start(int n, void *arg)
 {
     const char *name;
@@ -22,14 +23,23 @@ int Crt_Start(int n, void *arg)
         __stack_chk_guard = t ^ (t << 11);
         __stack_chk_guard = __stack_chk_guard ^ sceKernelGetThreadId() ^ (unsigned int)&__stack_chk_guard;
     }
-    if (&sce_user_main_thread_name) name = (const char *)&sce_user_main_thread_name; else name = D_08A21200;
+    if (&sce_user_main_thread_name)
+        name = (const char *)&sce_user_main_thread_name;
+    else
+        name = D_08A21200;
     pri = 0x20;
-    if (&sce_user_main_thread_priority) pri = sce_user_main_thread_priority;
+    if (&sce_user_main_thread_priority)
+        pri = sce_user_main_thread_priority;
     size = 0x40000;
-    if (&D_08A29A2C) size = D_08A29A2C << 10;
-    if (&D_08A29720) attr = D_08A29720 | 0x80000000; else attr = 0x80000000;
+    if (&D_08A29A2C)
+        size = D_08A29A2C << 10;
+    if (&D_08A29720)
+        attr = D_08A29720 | 0x80000000;
+    else
+        attr = 0x80000000;
     id = sceKernelCreateThread(name, Crt_UserMain, pri, size, attr, 0);
-    if (id < 0) return 1;
+    if (id < 0)
+        return 1;
     sceKernelStartThread(id, n, arg);
     return 0;
 }

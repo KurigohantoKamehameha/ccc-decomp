@@ -1,9 +1,13 @@
 #include "game/item_menu.h"
 
-struct P { int a[6]; unsigned char on; };
+struct P {
+    int a[6];
+    unsigned char on;
+};
 
 extern struct ItemMenu *g_ItemMenu;
 void ItemMenu_SetParam(void *, struct P *);
+
 void ItemMenu_Start(void)
 {
     struct ItemMenu *o = g_ItemMenu;

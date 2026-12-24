@@ -1,1 +1,4 @@
-extern "C" int Particle_InitModelStub(void){  return -1; }
+extern "C" int Particle_InitModelStub(void)
+{
+    return -1;
+}

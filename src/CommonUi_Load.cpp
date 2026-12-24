@@ -2,12 +2,27 @@
 
 struct Layout;
 extern "C" {
-void TexBank_Load(const char *, int, int); void LayoutRes_Load(const char *, int, int); Layout *LayoutRes_Get(int, int);
-void Mob_MoveRootParts(Layout *, Vec3A *); void Mob_SetPartPriority(Layout *, int, int); void Mob_SetFrame(Layout *, int);
-int LayoutScript_GetPartPriorityNamed(Layout *, const char *); void LayoutScript_SetPartPriorityNamed(Layout *, const char *, int); void LayoutScript_ShowPartNamed(Layout *, const char *, int); void Mob_SetPartFlags(Layout *, int);
-void ResTable_Add(const char *, int); void ItemParam_Load(void); void MoveSelect_LoadAssets(void); void Select_LoadAssets(void);
-void FieldObj_LoadScript(const char *, int); void *MotionPak_Load(const char *, int); void *File_Load(const char *, int, int, int, int, int); void Sound_LoadBank(void *, int);
-extern void *g_CommonMotionPaks[2]; extern int g_CommonUiSounds[1]; extern void *g_Sound;
+void TexBank_Load(const char *, int, int);
+void LayoutRes_Load(const char *, int, int);
+Layout *LayoutRes_Get(int, int);
+void Mob_MoveRootParts(Layout *, Vec3A *);
+void Mob_SetPartPriority(Layout *, int, int);
+void Mob_SetFrame(Layout *, int);
+int LayoutScript_GetPartPriorityNamed(Layout *, const char *);
+void LayoutScript_SetPartPriorityNamed(Layout *, const char *, int);
+void LayoutScript_ShowPartNamed(Layout *, const char *, int);
+void Mob_SetPartFlags(Layout *, int);
+void ResTable_Add(const char *, int);
+void ItemParam_Load(void);
+void MoveSelect_LoadAssets(void);
+void Select_LoadAssets(void);
+void FieldObj_LoadScript(const char *, int);
+void *MotionPak_Load(const char *, int);
+void *File_Load(const char *, int, int, int, int, int);
+void Sound_LoadBank(void *, int);
+extern void *g_CommonMotionPaks[2];
+extern int g_CommonUiSounds[1];
+extern void *g_Sound;
 extern const char s_noiz[1];
 extern const char s_interface_cmn_i_con_txb[1];
 extern const char s_interface_cmn_arrow_txb[1];
@@ -30,6 +45,7 @@ extern const char s_chr_cmn_proc_dat[1];
 extern const char s_chr_cmn_base00_psp_Im[1];
 extern const char s_chr_cmn_base01_psp_Im[1];
 }
+
 extern "C" void CommonUi_Load(void)
 {
     Vec3A zero;

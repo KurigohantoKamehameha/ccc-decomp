@@ -1,5 +1,10 @@
-struct S1 { char pad0[0x390]; int fields; };
+struct S1 {
+    char pad0[0x390];
+    int fields;
+};
+
 extern "C" int FieldMap_RequestPak(int, int, int);
+
 extern "C" void BattleEffectLoader_RequestField(S1 *p0, int map)
 {
     if (p0->fields == 0) {

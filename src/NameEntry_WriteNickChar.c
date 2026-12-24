@@ -2,6 +2,7 @@
 
 extern void Se_Play(int);
 extern void NameEntry_SetParam(void *, NameEntryParams *);
+
 void NameEntry_WriteNickChar(NameEntry *screen, const char *ch)
 {
     NameEntryParams r;

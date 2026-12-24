@@ -14,22 +14,29 @@ void *memcpy(void *, const void *, unsigned int);
 int sprintf(char *, const char *, ...);
 void CharaData_GetMotionPak(void *, int, int *, const char *, int, int);
 void MotionSet_SetPak(void *, int, int);
+
 int EventRes_AddMotion(EventRes *m, const char *name, int arg)
 {
     int idx, i, j, k, kind, found;
     Actor *a;
-    if (m->motionCount >= 15) return 0;
+    if (m->motionCount >= 15)
+        return 0;
     idx = 0;
     for (k = 0; k < 15; k++) {
-        if (m->motions[k].actorId < 0) break;
+        if (m->motions[k].actorId < 0)
+            break;
         idx++;
     }
     a = Actor_FindByMotionPath(name);
     kind = -1;
-    if (strstr(name, D_089BD708)) kind = 5;
-    else if (strstr(name, D_089BD710)) kind = 6;
-    else if (strstr(name, D_089BD718)) kind = 7;
-    if (kind < 0) return 1;
+    if (strstr(name, D_089BD708))
+        kind = 5;
+    else if (strstr(name, D_089BD710))
+        kind = 6;
+    else if (strstr(name, D_089BD718))
+        kind = 7;
+    if (kind < 0)
+        return 1;
     if (a) {
         int t;
         m->motions[idx].slot = kind;

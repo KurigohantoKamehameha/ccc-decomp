@@ -1,8 +1,17 @@
 #include "game/script.h"
 #include "game/save.h"
 
-typedef struct { char p[0x20]; int id; char t[0x40 - 0x24]; } Ch;
-typedef struct { int f0; Ch ch[8]; } Snd;
+typedef struct {
+    char p[0x20];
+    int id;
+    char t[0x40 - 0x24];
+} Ch;
+
+typedef struct {
+    int f0;
+    Ch ch[8];
+} Snd;
+
 extern Snd *g_Sound;
 int Sound_PlayVoice(Snd *, int, int, unsigned char, int, int);
 int Sound_PlaySe(Snd *, int, int, int, unsigned char, int, int, int);
@@ -23,7 +32,12 @@ void Sound_QueueSe(Snd *, int, int, unsigned char, int, int, int);
 void Sound_FadeSeVolume(Snd *, int, int, int);
 int Save_SelectByPlayer(int);
 int Pak_PendingCount(void);
-inline void PlayVoice(Snd *g, int id, int ch, unsigned char z, int x, int y) { Sound_PlayVoice(g, id, ch, z, x, y); }
+
+inline void PlayVoice(Snd *g, int id, int ch, unsigned char z, int x, int y)
+{
+    Sound_PlayVoice(g, id, ch, z, x, y);
+}
+
 int *ScriptOp_Sound(Script *s)
 {
     int *a;
@@ -36,8 +50,14 @@ int *ScriptOp_Sound(Script *s)
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         s->pc = Script_ReadOperand(s, s->pc, &c);
         s->pc = Script_ReadOperand(s, s->pc, &d);
-        int ch = *a; Ch *arr = g_Sound->ch;
-        if (arr[ch].id != *b) { PlayVoice(g_Sound, *b, ch, 0, *c, *d); } else { int v = *d; Sound_ApplyStreamVolume(g_Sound, *b, v); }
+        int ch = *a;
+        Ch *arr = g_Sound->ch;
+        if (arr[ch].id != *b) {
+            PlayVoice(g_Sound, *b, ch, 0, *c, *d);
+        } else {
+            int v = *d;
+            Sound_ApplyStreamVolume(g_Sound, *b, v);
+        }
         break;
     }
     case 1: {
@@ -52,7 +72,8 @@ int *ScriptOp_Sound(Script *s)
         int x;
         int *pc = Script_ReadOpOperand(s, s->pc, &a);
         x = *a;
-        if (Sound_IsStreamPlaying(g_Sound, x) == 1) return 0;
+        if (Sound_IsStreamPlaying(g_Sound, x) == 1)
+            return 0;
         s->pc = pc;
         break;
     }
@@ -72,7 +93,10 @@ int *ScriptOp_Sound(Script *s)
         x = *a;
         y = *b;
         z = *c;
-        { unsigned char q = 0; Sound_PlayVoice(g_Sound, x, 1, q, y, z); }
+        {
+            unsigned char q = 0;
+            Sound_PlayVoice(g_Sound, x, 1, q, y, z);
+        }
         break;
     }
     case 7: {
@@ -82,7 +106,10 @@ int *ScriptOp_Sound(Script *s)
         x = *a;
         y = *b;
         z = *c;
-        { unsigned char q = 0; Sound_PlayVoice(g_Sound, x, 0, q, y, z); }
+        {
+            unsigned char q = 0;
+            Sound_PlayVoice(g_Sound, x, 0, q, y, z);
+        }
         break;
     }
     case 20: {
@@ -108,7 +135,10 @@ int *ScriptOp_Sound(Script *s)
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         x = *a;
         y = *b;
-        { unsigned char q = 0; r = Sound_PlaySe(g_Sound, x, 0, y, q, 0, 0x7F, 0x40); }
+        {
+            unsigned char q = 0;
+            r = Sound_PlaySe(g_Sound, x, 0, y, q, 0, 0x7F, 0x40);
+        }
         s->res = r;
         s->res2 = r;
         break;
@@ -126,7 +156,10 @@ int *ScriptOp_Sound(Script *s)
         x = *a;
         y = *b;
         w = *s->pc;
-        { unsigned char q = 0; r = Sound_PlaySe(g_Sound, x, 0, y, q, w, 0x7F, 0x40); }
+        {
+            unsigned char q = 0;
+            r = Sound_PlaySe(g_Sound, x, 0, y, q, w, 0x7F, 0x40);
+        }
         s->res = r;
         s->res2 = r;
         s->pc += 1;
@@ -144,7 +177,8 @@ int *ScriptOp_Sound(Script *s)
         int x;
         int *pc = Script_ReadOpOperand(s, s->pc, &a);
         x = *a;
-        if (SeVoice_IsPlaying(x) == 1) return 0;
+        if (SeVoice_IsPlaying(x) == 1)
+            return 0;
         s->pc = pc;
         break;
     }
@@ -152,13 +186,17 @@ int *ScriptOp_Sound(Script *s)
         int x;
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         x = *a;
-        { unsigned char q = 0; r = Sound_PlaySeIndex(g_Sound, x, q, 0, 0x7F, 0x40); }
+        {
+            unsigned char q = 0;
+            r = Sound_PlaySeIndex(g_Sound, x, q, 0, 0x7F, 0x40);
+        }
         s->res = r;
         s->res2 = r;
         break;
     }
     case 30:
-        if (g_Sound) Sound_SilenceStreams(g_Sound);
+        if (g_Sound)
+            Sound_SilenceStreams(g_Sound);
         s->pc += 1;
         break;
     case 31:
@@ -188,7 +226,10 @@ int *ScriptOp_Sound(Script *s)
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         x = *a;
         y = *b;
-        { unsigned char q = 0; r = Sound_PlaySeIndex(g_Sound, x, q, y, 0x7F, 0x40); }
+        {
+            unsigned char q = 0;
+            r = Sound_PlaySeIndex(g_Sound, x, q, y, 0x7F, 0x40);
+        }
         s->res = r;
         s->res2 = r;
         break;
@@ -199,16 +240,21 @@ int *ScriptOp_Sound(Script *s)
             int v = *(int *)(s->base + off);
             if (v != -1) {
                 int id;
-                if (Pak_PendingCount()) return 0;
+                if (Pak_PendingCount())
+                    return 0;
                 id = Save_SelectByPlayer(v);
-                { unsigned char q = 0; Sound_PlayVoice(g_Sound, id, 1, q, 0, 0x7F); }
+                {
+                    unsigned char q = 0;
+                    Sound_PlayVoice(g_Sound, id, 1, q, 0, 0x7F);
+                }
             }
         }
         s->pc += 2;
         break;
     case 36: {
         int one = 1;
-        if (Sound_GetAt3State(one) == 1) return 0;
+        if (Sound_GetAt3State(one) == 1)
+            return 0;
         s->pc += 1;
         break;
     }
@@ -221,7 +267,10 @@ int *ScriptOp_Sound(Script *s)
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         x = *a;
         y = *b;
-        { unsigned char q = 0; Sound_QueueSe(g_Sound, x, y, q, 0, 0x7F, 0x40); }
+        {
+            unsigned char q = 0;
+            Sound_QueueSe(g_Sound, x, y, q, 0, 0x7F, 0x40);
+        }
         break;
     }
     case 39: {
@@ -245,7 +294,10 @@ int *ScriptOp_Sound(Script *s)
         x = *f;
         z = *h;
         y = *g;
-        { unsigned char q = 0; r = Sound_PlaySeIndex(g_Sound, x, q, z, y, 0x40); }
+        {
+            unsigned char q = 0;
+            r = Sound_PlaySeIndex(g_Sound, x, q, z, y, 0x40);
+        }
         s->res = r;
         s->res2 = r;
         break;

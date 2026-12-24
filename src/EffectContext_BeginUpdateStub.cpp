@@ -1,1 +1,3 @@
-extern "C" void EffectContext_BeginUpdateStub(void){ }
+extern "C" void EffectContext_BeginUpdateStub(void)
+{
+}

@@ -1,1 +1,4 @@
-extern "C" int Task_ReturnFalse(void){ return 0; }
+extern "C" int Task_ReturnFalse(void)
+{
+    return 0;
+}

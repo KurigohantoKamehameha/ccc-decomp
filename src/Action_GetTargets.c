@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/item_param.h"
+
 typedef struct {
     int type;
     int category;
@@ -11,7 +12,8 @@ void Action_GetTargets(Source source, int *first, int *second)
 {
     switch (source.type) {
     case 0: {
-        if (source.category == -1 || source.item == -1) break;
+        if (source.category == -1 || source.item == -1)
+            break;
         ItemParam *values = Item_Find(source.category, source.item);
         if (values) {
             *first = values->targetKind;

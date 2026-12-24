@@ -1,12 +1,39 @@
 extern "C" {
 #include "game/pad.h"
 #include "game/title_screen.h"
-struct S { char p[0x48]; int state, step, installState, flags, idleTimer, bgm; Mob *mob, *menuMob; char q[0x24]; Effect *startEffect; int cursor, stateFrame, fadeFrame, fadeFrames; };
-extern void *g_Sound; extern int g_TitleResult;
-int Mob_Play(Mob *, int, int, int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); void Sound_PlayVoice(void *, int, int, int, int, int); Effect *EffectSystem_Create(int, int);
-void Save_InitNew(void); void Title_StartFade(S *, int, int, int); void Sound_StopVoiceById(void *, int, int); void Sound_ReleaseSe(void *, int, int); int Pad_IsMenuRepeat(void *, int); void Title_PlayCursorMotion(S *, int, int);
-inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
-inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
+
+struct S {
+    char p[0x48];
+    int state, step, installState, flags, idleTimer, bgm;
+    Mob *mob, *menuMob;
+    char q[0x24];
+    Effect *startEffect;
+    int cursor, stateFrame, fadeFrame, fadeFrames;
+};
+
+extern void *g_Sound;
+extern int g_TitleResult;
+int Mob_Play(Mob *, int, int, int);
+void Sound_PlaySeIndex(void *, int, bool, int, int, int);
+void Sound_PlayVoice(void *, int, int, int, int, int);
+Effect *EffectSystem_Create(int, int);
+void Save_InitNew(void);
+void Title_StartFade(S *, int, int, int);
+void Sound_StopVoiceById(void *, int, int);
+void Sound_ReleaseSe(void *, int, int);
+int Pad_IsMenuRepeat(void *, int);
+void Title_PlayCursorMotion(S *, int, int);
+
+inline bool Hit(int i)
+{
+    return g_Pad.btn[i].pressed == 0;
+}
+
+inline void Play(int id, bool ch)
+{
+    Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
+}
+
 void Title_UpdateMenu(S *title)
 {
     switch (title->step) {
@@ -18,11 +45,14 @@ void Title_UpdateMenu(S *title)
         title->step = 1;
         Sound_PlayVoice(g_Sound, 0, 0, z, 0, 0x7F);
         Effect *e = title->startEffect = EffectSystem_Create(0x2032348, 1);
-        if (e) e->flags |= 0x8000;
+        if (e)
+            e->flags |= 0x8000;
         break;
     }
     case 1:
-        title->stateFrame++; if (title->stateFrame == 30) title->step = 10;
+        title->stateFrame++;
+        if (title->stateFrame == 30)
+            title->step = 10;
         break;
     case 10:
         if (Hit(9) || Hit(1)) {
@@ -32,7 +62,8 @@ void Title_UpdateMenu(S *title)
         }
         break;
     case 11:
-        if (title->mob->flags & 2) title->step = 20;
+        if (title->mob->flags & 2)
+            title->step = 20;
         break;
     case 20: {
         int moved = 0;
@@ -62,10 +93,12 @@ void Title_UpdateMenu(S *title)
             }
             g_TitleResult = title->cursor;
         } else if (Pad_IsMenuRepeat(&g_Pad, 2)) {
-            if (--title->cursor < 0) title->cursor = 2;
+            if (--title->cursor < 0)
+                title->cursor = 2;
             moved = 1;
         } else if (Pad_IsMenuRepeat(&g_Pad, 4)) {
-            if (++title->cursor >= 3) title->cursor = 0;
+            if (++title->cursor >= 3)
+                title->cursor = 0;
             moved = 1;
         }
         if (moved) {
@@ -75,7 +108,8 @@ void Title_UpdateMenu(S *title)
         break;
     }
     case 50:
-        if (++title->fadeFrame == title->fadeFrames) title->flags |= 1;
+        if (++title->fadeFrame == title->fadeFrames)
+            title->flags |= 1;
         break;
     }
 }

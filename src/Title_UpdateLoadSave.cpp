@@ -1,9 +1,11 @@
 #include "game/funcs.h"
 #include "game/title_screen.h"
+
 struct SaveSlot {
     char pad0[0x48];
     char data[1];
 };
+
 struct SaveMenu {
     char pad0[0x48];
     SaveSlot *slot;
@@ -28,7 +30,8 @@ extern "C" void Title_UpdateLoadSave(Title *shop)
         shop->installState = 10;
         break;
     case 10:
-        if (SystemDialog_IsBusy(g_SystemDialog)) break;
+        if (SystemDialog_IsBusy(g_SystemDialog))
+            break;
         if (!SaveDialog_GetResult(g_SystemDialog->slot->data, 0)) {
             Save_LoadFromDialog();
             shop->installState = 60;
@@ -42,7 +45,8 @@ extern "C" void Title_UpdateLoadSave(Title *shop)
         }
         break;
     case 50:
-        if (shop->mob->flags & 2) shop->state = 0;
+        if (shop->mob->flags & 2)
+            shop->state = 0;
         break;
     case 60:
         if (++shop->fadeFrame == shop->fadeFrames) {

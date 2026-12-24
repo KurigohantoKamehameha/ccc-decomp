@@ -1,2 +1,7 @@
-extern "C" void* Heap_Get(int); extern "C" void Heap_FreeOrFail(void*, void*);
-extern "C" void CharaAnimPaks_Delete(void* p){ Heap_FreeOrFail(Heap_Get(3), p); }
+extern "C" void *Heap_Get(int);
+extern "C" void Heap_FreeOrFail(void *, void *);
+
+extern "C" void CharaAnimPaks_Delete(void *p)
+{
+    Heap_FreeOrFail(Heap_Get(3), p);
+}

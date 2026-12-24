@@ -7,12 +7,34 @@
 #include "game/actor_funcs.h"
 #define PO(v, a, b, c, l, p, x, y) v, x, y, a, b, c, l, p
 extern "C" {
-struct Cell { int n; int idx[6]; };
-struct Tile { char p0[0x18]; struct Part *part; };
-struct Part { char p0[0x14]; float angle; char p18[8]; int file; };
-struct File { int f0; char name[0x48C]; int tex; };
+struct Cell {
+    int n;
+    int idx[6];
+};
 
-struct Marks { int n; MinimapMark *e; struct Arr *ofs; };
+struct Tile {
+    char p0[0x18];
+    struct Part *part;
+};
+
+struct Part {
+    char p0[0x14];
+    float angle;
+    char p18[8];
+    int file;
+};
+
+struct File {
+    int f0;
+    char name[0x48C];
+    int tex;
+};
+
+struct Marks {
+    int n;
+    MinimapMark *e;
+    struct Arr *ofs;
+};
 
 extern Actor g_ActorMgr[4];
 int Area_GetSaveIndex(int);
@@ -40,24 +62,63 @@ int Flag_GetDoor(int);
 int FieldObj_IsReliefId(int);
 int FieldObj_IsShinjiWallOrRoadblock(int);
 extern const char D_089BC348[1];
-extern const int D_089BC354[2], D_089BC35C[2], D_089BC364[2], D_089BC36C[2], D_089BC374[2], D_089BC37C[2], D_089BC384[2], D_089BC38C[2], D_089BC394[2], D_089BC39C[2], D_089BC3A4[2], D_089BC3AC[2];
+extern const int D_089BC354[2], D_089BC35C[2], D_089BC364[2], D_089BC36C[2], D_089BC374[2], D_089BC37C[2],
+    D_089BC384[2], D_089BC38C[2], D_089BC394[2], D_089BC39C[2], D_089BC3A4[2], D_089BC3AC[2];
 }
-static inline void Sub(Vec3WA &r, const Vec3 &a, const Vec3WA &b) { Vec3WA t; Vfpu_Vec3Sub(&t, &a, &b); r.x = t.x; r.y = t.y; r.z = t.z; }
-static inline float Len(const Vec3WA &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
-static inline void SetPos(TexColorVertex *q, float x, float y, float z) { q->x = x; q->y = y; q->z = z; }
-static inline void SetUv(TexColorVertex *q, float u, float v) { q->u = u; q->v = v; }
-static inline void SetColor(TexColorVertex *q, int color) { for (int i = 0; i < 4; i++) q[i].color = color; }
-#define QUAD(q) \
-    SetPos(&q[0], 0.0f, 0.0f, 0.0f); SetPos(&q[1], ftile, 0.0f, 0.0f); SetPos(&q[2], 0.0f, ftile, 0.0f); SetPos(&q[3], ftile, ftile, 0.0f); \
-    SetUv(&q[0], 0.0f, 0.0f); SetUv(&q[1], ftile, 0.0f); SetUv(&q[2], 0.0f, ftile); SetUv(&q[3], ftile, ftile)
+
+static inline void Sub(Vec3WA &r, const Vec3 &a, const Vec3WA &b)
+{
+    Vec3WA t;
+    Vfpu_Vec3Sub(&t, &a, &b);
+    r.x = t.x;
+    r.y = t.y;
+    r.z = t.z;
+}
+
+static inline float Len(const Vec3WA &v)
+{
+    return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
+}
+
+static inline void SetPos(TexColorVertex *q, float x, float y, float z)
+{
+    q->x = x;
+    q->y = y;
+    q->z = z;
+}
+
+static inline void SetUv(TexColorVertex *q, float u, float v)
+{
+    q->u = u;
+    q->v = v;
+}
+
+static inline void SetColor(TexColorVertex *q, int color)
+{
+    for (int i = 0; i < 4; i++)
+        q[i].color = color;
+}
+
+#define QUAD(q)                                                                                                        \
+    SetPos(&q[0], 0.0f, 0.0f, 0.0f);                                                                                   \
+    SetPos(&q[1], ftile, 0.0f, 0.0f);                                                                                  \
+    SetPos(&q[2], 0.0f, ftile, 0.0f);                                                                                  \
+    SetPos(&q[3], ftile, ftile, 0.0f);                                                                                 \
+    SetUv(&q[0], 0.0f, 0.0f);                                                                                          \
+    SetUv(&q[1], ftile, 0.0f);                                                                                         \
+    SetUv(&q[2], 0.0f, ftile);                                                                                         \
+    SetUv(&q[3], ftile, ftile)
 #define PUSH(a, b, c, d, l, p, x, y, sx, sy, r) GfxCmd_PushSprite(x, y, sx, sy, r, a, b, c, d, l, p)
 #define POLY(v, a, b, c, l, p, x, y) Gfx_DrawPoly(PO(v, a, b, c, l, p, x, y))
 #define SX(v) ((v) - px + X - fx)
 #define SY(v) ((v) - pz + Y - fz)
 #define MARK(tbl, x, y, ang) PUSH(col, 0, 0, tbl[mode], 0, pri, x, y, 1.0f, 1.0f, ang)
-extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int radius, int alpha, int pri, int mode, float X, float Y, float scale)
+
+extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int radius, int alpha, int pri, int mode,
+    float X, float Y, float scale)
 {
-    if (!map) return;
+    if (!map)
+        return;
     DungeonMapGrid *grid = ((DungeonMapGrid *)map->grid);
     Cell *cells = ((Cell *)map->cells);
     float ox = grid->originX, oz = grid->originZ;
@@ -65,20 +126,26 @@ extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int
     int cx = (int)((c->x - ox) / scale);
     int cz = (int)((c->z - oz) / scale);
     int area = Area_GetSaveIndex(field);
-    if (area == -1) return;
+    if (area == -1)
+        return;
     DesignData_GetPartCount((void *)map->resources);
     int colA = alpha << 24 | 0xFFFFFF;
     int colB = (alpha >> 1) << 24 | 0xFFFFFF;
     int x0 = cx - radius;
-    if (x0 < 0) x0 = 0;
+    if (x0 < 0)
+        x0 = 0;
     int x1 = cx + radius;
-    if (x1 >= w) x1 = w;
+    if (x1 >= w)
+        x1 = w;
     int y0 = cz - radius;
-    if (y0 < 0) y0 = 0;
+    if (y0 < 0)
+        y0 = 0;
     int y1 = cz + radius;
-    if (y1 >= h) y1 = h;
+    if (y1 >= h)
+        y1 = h;
     int tile = 3;
-    if (mode == 0) tile = 8;
+    if (mode == 0)
+        tile = 8;
     Tile *tiles = ((Tile *)map->tiles);
     File **files = ((File **)map->files);
     int flags = FieldStatus_GetFlags();
@@ -88,7 +155,8 @@ extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int
     QUAD(qa);
     int k = 0;
     int show = flags & 0x10;
-    for (; k < 4; k++) qa[k].color = colA;
+    for (; k < 4; k++)
+        qa[k].color = colA;
     memset(qb, 0, sizeof(qb));
     QUAD(qb);
     SetColor(qb, colB);
@@ -122,11 +190,15 @@ extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int
                 for (int k = 0; k < n; k++) {
                     if (tiles[cl->idx[k]].part) {
                         int seen;
-                        if (field == 0x6F) seen = SaveBit_Get(area, x, y - 1);
-                        else seen = SaveBit_Get(area, x, y);
+                        if (field == 0x6F)
+                            seen = SaveBit_Get(area, x, y - 1);
+                        else
+                            seen = SaveBit_Get(area, x, y);
                         if (seen || show) {
-                            if (seen) POLY(qa, 0, 0, -1, 0, pri, dx, dy);
-                            else POLY(qb, 0, 0, -1, 0, pri, dx, dy);
+                            if (seen)
+                                POLY(qa, 0, 0, -1, 0, pri, dx, dy);
+                            else
+                                POLY(qb, 0, 0, -1, 0, pri, dx, dy);
                         }
                     }
                 }
@@ -144,8 +216,10 @@ extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int
                     Part *part = tiles[cl->idx[k]].part;
                     if (part) {
                         int seen;
-                        if (field == 0x6F) seen = SaveBit_Get(area, x, y - 1);
-                        else seen = SaveBit_Get(area, x, y);
+                        if (field == 0x6F)
+                            seen = SaveBit_Get(area, x, y - 1);
+                        else
+                            seen = SaveBit_Get(area, x, y);
                         if ((seen || show) && files[part->file]) {
                             if (strstr(files[part->file]->name, D_089BC348)) {
                                 int id = 0x1160001;
@@ -166,20 +240,28 @@ extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int
                                     Gfx_RotatePoint(&q[2].x, &q[2].y, ang);
                                     Gfx_RotatePoint(&q[3].x, &q[3].y, ang);
                                     SetUv(&q[0], 7.0f, 0.0f);
-                                    q[1].u = (float)im->width; q[1].v = 0.0f;
-                                    q[2].u = 7.0f; q[2].v = (float)im->height;
-                                    q[3].u = (float)im->width; q[3].v = (float)im->height;
-                                    if (seen) SetColor(q, colA);
-                                    else SetColor(q, colB);
+                                    q[1].u = (float)im->width;
+                                    q[1].v = 0.0f;
+                                    q[2].u = 7.0f;
+                                    q[2].v = (float)im->height;
+                                    q[3].u = (float)im->width;
+                                    q[3].v = (float)im->height;
+                                    if (seen)
+                                        SetColor(q, colA);
+                                    else
+                                        SetColor(q, colB);
                                     POLY(q, 0, 0, id, 0, pri, dx, dy);
                                 }
                             } else {
                                 File *f = files[part->file];
                                 float ang = -part->angle;
                                 int tex = -1;
-                                if (f->tex != -1) tex = f->tex | 0x1160000;
-                                if (seen) PUSH(colA, 0, 0, tex, 0, pri, dx, dy, 1.0f, 1.0f, ang);
-                                else PUSH(colB, 0, 0, tex, 0, pri, dx, dy, 1.0f, 1.0f, ang);
+                                if (f->tex != -1)
+                                    tex = f->tex | 0x1160000;
+                                if (seen)
+                                    PUSH(colA, 0, 0, tex, 0, pri, dx, dy, 1.0f, 1.0f, ang);
+                                else
+                                    PUSH(colB, 0, 0, tex, 0, pri, dx, dy, 1.0f, 1.0f, ang);
                             }
                         }
                     }
@@ -193,9 +275,12 @@ extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int
         ActorLink *head = &g_ActorMgr[i].node;
         for (ActorLink *n = head->next; n != head; n = n->next) {
             Actor *a = n->actor;
-            if (a->kind == 3) continue;
-            if (a->stateFlags & 0x4000) continue;
-            if (a->stateFlags & 0x10000) continue;
+            if (a->kind == 3)
+                continue;
+            if (a->stateFlags & 0x4000)
+                continue;
+            if (a->stateFlags & 0x10000)
+                continue;
             int col = colA;
             Vec3WA u, p, d;
             Vec3WA *pu = &u;
@@ -205,12 +290,14 @@ extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int
             d = u;
             float dist = Len(d);
             int kind = a->kind;
-            if (dist > 23.0f && !show && none != a->id) continue;
+            if (dist > 23.0f && !show && none != a->id)
+                continue;
             float dx = (p.x - ox) * cell;
             float dy = (p.z - oz) * cell;
-            if (dist > 23.0f && none != a->id) col = colB;
+            if (dist > 23.0f && none != a->id)
+                col = colB;
             if (kind == 2 && mode == 1) {
-                int tex[2] = { 0x1160006, 0x1160006 };
+                int tex[2] = {0x1160006, 0x1160006};
                 PUSH(col, 0, 0, tex[mode], 0, pri, SX(dx), SY(dy), 1.0f, 1.0f, 0.0f);
             } else if (mode == 0 && CharaId_IsEnemy(a->id)) {
                 kind = a->kind;
@@ -230,7 +317,8 @@ extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int
     }
     if (marks) {
         for (i = 0; i < marks->n; i++) {
-            if (!FieldObj_IsEnabledId(marks->e[i].objId)) continue;
+            if (!FieldObj_IsEnabledId(marks->e[i].objId))
+                continue;
             MinimapMark *e = &marks->e[i];
             float dx = (e->x - ox) * cell;
             float dy = (e->z - oz) * cell;
@@ -243,7 +331,8 @@ extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int
                     if (obj && !(obj->flags & 0x10000)) {
                         dx = SX(dx);
                         dy = SY(dy);
-                        if (!state) col = colB;
+                        if (!state)
+                            col = colB;
                         MARK(D_089BC354, dx, dy, 0.0f);
                     }
                 }
@@ -256,7 +345,8 @@ extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int
                     if (obj && !(obj->flags & 0x10000)) {
                         float sx = SX(dx);
                         float sy = SY(dy);
-                        if (!state) col = colB;
+                        if (!state)
+                            col = colB;
                         MARK(D_089BC35C, sx, sy, 0.0f);
                     }
                 }
@@ -267,12 +357,14 @@ extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int
                 break;
             case 4: {
                 int gx = (int)((e->x - ox) / scale), gz = (int)((e->z - oz) / scale);
-                if (show || SaveBit_Get(area, gx, gz)) MARK(D_089BC364, SX(dx), SY(dy), 0.0f);
+                if (show || SaveBit_Get(area, gx, gz))
+                    MARK(D_089BC364, SX(dx), SY(dy), 0.0f);
                 break;
             }
             case 5: {
                 int gx = (int)((e->x - ox) / scale), gz = (int)((e->z - oz) / scale);
-                if (!Flag_GetDoor(e->id) && (show || SaveBit_Get(area, gx, gz))) MARK(D_089BC36C, SX(dx), SY(dy), marks->e[i].angle);
+                if (!Flag_GetDoor(e->id) && (show || SaveBit_Get(area, gx, gz)))
+                    MARK(D_089BC36C, SX(dx), SY(dy), marks->e[i].angle);
                 break;
             }
             case 6:
@@ -280,11 +372,13 @@ extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int
                 break;
             case 7: {
                 int gx = (int)((e->x - ox) / scale), gz = (int)((e->z - oz) / scale);
-                if (show || SaveBit_Get(area, gx, gz)) MARK(D_089BC37C, SX(dx), SY(dy), 0.0f);
+                if (show || SaveBit_Get(area, gx, gz))
+                    MARK(D_089BC37C, SX(dx), SY(dy), 0.0f);
                 break;
             }
             case 8:
-                if (e->on) MARK(D_089BC384, SX(dx), SY(dy), 0.0f);
+                if (e->on)
+                    MARK(D_089BC384, SX(dx), SY(dy), 0.0f);
                 break;
             case 9: {
                 int gx = (int)((e->x - ox) / scale), gz = (int)((e->z - oz) / scale);
@@ -294,14 +388,18 @@ extern "C" void Minimap_Draw(Minimap *map, Marks *marks, Vec3 *c, int field, int
                     if (FieldObj_IsReliefId(marks->e[i].objId)) {
                         int ang = (int)(marks->e[i].angle * 57.29578f);
                         for (int k = -2; k < 3; k++) {
-                            if (ang == 0 || ang == 180) MARK(D_089BC38C, dx + (float)(k * tile), dy, marks->e[i].angle);
-                            if (ang == 90 || ang == 270) MARK(D_089BC38C, dx, dy + (float)(k * tile), marks->e[i].angle);
+                            if (ang == 0 || ang == 180)
+                                MARK(D_089BC38C, dx + (float)(k * tile), dy, marks->e[i].angle);
+                            if (ang == 90 || ang == 270)
+                                MARK(D_089BC38C, dx, dy + (float)(k * tile), marks->e[i].angle);
                         }
                     } else if (FieldObj_IsShinjiWallOrRoadblock(marks->e[i].objId)) {
                         int ang = (int)(marks->e[i].angle * 57.29578f);
                         for (int k = -1; k < 2; k++) {
-                            if (ang == 0 || ang == 180) MARK(D_089BC394, dx + (float)(k * tile), dy, marks->e[i].angle);
-                            if (ang == 90 || ang == 270) MARK(D_089BC394, dx, dy + (float)(k * tile), marks->e[i].angle);
+                            if (ang == 0 || ang == 180)
+                                MARK(D_089BC394, dx + (float)(k * tile), dy, marks->e[i].angle);
+                            if (ang == 90 || ang == 270)
+                                MARK(D_089BC394, dx, dy + (float)(k * tile), marks->e[i].angle);
                         }
                     } else {
                         MARK(D_089BC39C, dx, dy, marks->e[i].angle);

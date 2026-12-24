@@ -17,6 +17,7 @@ from concurrent.futures import ProcessPoolExecutor
 import adopt_types
 import adopt_vectors
 import matches
+import readability
 
 
 def work(job):
@@ -50,7 +51,7 @@ def main():
         lo, hi = (int(x, 16) for x in a.range)
         want |= {p for p, r in rows.items() if lo <= r[0] < hi}
     jobs = [(p, matches.flagset(*rows[p][1:]), a.check) for p in sorted(want)
-            if p in rows and '/libs/' not in p and '/cri/' not in p]
+            if p in rows and readability.is_game(p, rows[p][0])]
     adopt_vectors.start()
     count = {}
     with ProcessPoolExecutor(8, mp_context=mp.get_context('fork'), initializer=adopt_vectors.start) as ex:

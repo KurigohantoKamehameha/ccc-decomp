@@ -5,23 +5,25 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 
 extern "C" void *memcpy(void *, const void *, unsigned int);
-#define ROTATE(T) { \
-    T saved; \
-    T *c = (T *)p->colors + row * 16; \
-    if (back == 0) { \
-        memcpy(&saved, &c[from], sizeof(T)); \
-        memcpy(&c[from], &c[to], (count - 1) * sizeof(T)); \
-        memcpy(&c[from + count - 1], &saved, sizeof(T)); \
-    } else { \
-        memcpy(&saved, &c[from], sizeof(T)); \
-        int last = from - 1; \
-        for (int i = 0; i < count - 1; i++, last--) { \
-            const T *src = &c[last]; \
-            memcpy(&c[from - i], src, sizeof(T)); \
-        } \
-        memcpy(&c[start], &saved, sizeof(T)); \
-    } \
-}
+#define ROTATE(T)                                                                                                      \
+    {                                                                                                                  \
+        T saved;                                                                                                       \
+        T *c = (T *)p->colors + row * 16;                                                                              \
+        if (back == 0) {                                                                                               \
+            memcpy(&saved, &c[from], sizeof(T));                                                                       \
+            memcpy(&c[from], &c[to], (count - 1) * sizeof(T));                                                         \
+            memcpy(&c[from + count - 1], &saved, sizeof(T));                                                           \
+        } else {                                                                                                       \
+            memcpy(&saved, &c[from], sizeof(T));                                                                       \
+            int last = from - 1;                                                                                       \
+            for (int i = 0; i < count - 1; i++, last--) {                                                              \
+                const T *src = &c[last];                                                                               \
+                memcpy(&c[from - i], src, sizeof(T));                                                                  \
+            }                                                                                                          \
+            memcpy(&c[start], &saved, sizeof(T));                                                                      \
+        }                                                                                                              \
+    }
+
 extern "C" void Palette_Rotate(Palette *p, u8 row, u8 start, u8 count, u8 back)
 {
     int from = start, to;

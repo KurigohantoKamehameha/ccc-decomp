@@ -1,6 +1,7 @@
 extern "C" int g_Sound;
 extern "C" int CharaId_GetSoundBank();
 extern "C" int Sound_FreeBank(int, int, int);
+
 extern "C" int CharaId_FreeSoundBank(void)
 {
     int ret = 0;

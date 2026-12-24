@@ -1,6 +1,8 @@
 #include "game/battle_param.h"
 
-void Field_GetBattleParam(BattleParam *); void Field_SetBattleParam(BattleParam *);
+void Field_GetBattleParam(BattleParam *);
+void Field_SetBattleParam(BattleParam *);
+
 void BattleStart_SetFlags(int a)
 {
     BattleParam t, u;

@@ -1,15 +1,23 @@
 #include "game/funcs.h"
-inline void *operator new(unsigned size) { return Mem_New(size); }
+
+inline void *operator new(unsigned size)
+{
+    return Mem_New(size);
+}
 
 struct Item;
 extern "C" void FieldMap_Ctor(Item *);
 
 struct Item {
     char data[0x80];
+
     Item() { FieldMap_Ctor(this); }
 };
 
-struct Triple { int x, y, z; };
+struct Triple {
+    int x, y, z;
+};
+
 struct Config {
     int id, kind;
     int a[4], b[4], c[4], d[4], e[4], f[4];
@@ -34,24 +42,34 @@ extern "C" Owner *BattleEffect_Ctor(Owner *owner, Config *config)
 {
     owner->config.id = config->id;
     owner->config.kind = config->kind;
-    for (int i = 0; i < 4; ++i) owner->config.a[i] = config->a[i];
-    for (int i = 0; i < 4; ++i) owner->config.b[i] = config->b[i];
-    for (int i = 0; i < 4; ++i) owner->config.c[i] = config->c[i];
-    for (int i = 0; i < 4; ++i) owner->config.d[i] = config->d[i];
-    for (int i = 0; i < 4; ++i) owner->config.e[i] = config->e[i];
-    for (int i = 0; i < 4; ++i) owner->config.f[i] = config->f[i];
+    for (int i = 0; i < 4; ++i)
+        owner->config.a[i] = config->a[i];
+    for (int i = 0; i < 4; ++i)
+        owner->config.b[i] = config->b[i];
+    for (int i = 0; i < 4; ++i)
+        owner->config.c[i] = config->c[i];
+    for (int i = 0; i < 4; ++i)
+        owner->config.d[i] = config->d[i];
+    for (int i = 0; i < 4; ++i)
+        owner->config.e[i] = config->e[i];
+    for (int i = 0; i < 4; ++i)
+        owner->config.f[i] = config->f[i];
     owner->config.mode = config->mode;
     owner->config.flags = config->flags;
     owner->config.position = config->position;
-    for (int i = 0; i < 4; ++i) owner->config.slots[i] = config->slots[i];
+    for (int i = 0; i < 4; ++i)
+        owner->config.slots[i] = config->slots[i];
     BattleEffectPaths_Ctor(owner->state);
     owner->current = -1;
     owner->count = 0;
     owner->step = 0;
     owner->active = 0;
     owner->ready = 0;
-    for (int i = 0; i < 3; ++i) owner->items[i] = 0;
-    for (unsigned i = 0; i < 2; ++i) owner->indices[i] = -1;
-    for (int i = 0; i < 3; ++i) owner->items[i] = new Item;
+    for (int i = 0; i < 3; ++i)
+        owner->items[i] = 0;
+    for (unsigned i = 0; i < 2; ++i)
+        owner->indices[i] = -1;
+    for (int i = 0; i < 3; ++i)
+        owner->items[i] = new Item;
     return owner;
 }

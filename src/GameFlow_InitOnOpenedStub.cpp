@@ -1,1 +1,3 @@
-extern "C" void GameFlow_InitOnOpenedStub(void){ }
+extern "C" void GameFlow_InitOnOpenedStub(void)
+{
+}

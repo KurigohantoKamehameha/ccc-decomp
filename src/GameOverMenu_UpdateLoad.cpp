@@ -1,12 +1,15 @@
 #include "game/funcs.h"
 #include "game/game_over.h"
+
 struct MobView {
     unsigned int flags;
 };
+
 struct SaveSlot {
     char pad0[0x48];
     char data[1];
 };
+
 struct SaveMenu {
     char pad0[0x48];
     SaveSlot *slot;
@@ -35,7 +38,8 @@ extern "C" void GameOverMenu_UpdateLoad(GameOver *screen)
         }
         break;
     case 10:
-        if (SystemDialog_IsBusy(g_SystemDialog)) break;
+        if (SystemDialog_IsBusy(g_SystemDialog))
+            break;
         ((MobView *)screen->mob)->flags &= ~1u;
         ((MobView *)screen->loadMob)->flags &= ~1u;
         Mob_Play((int)(((MobView *)screen->mob)), -1, 4, 1);
@@ -43,7 +47,8 @@ extern "C" void GameOverMenu_UpdateLoad(GameOver *screen)
         screen->loadStep = 11;
         break;
     case 11:
-        if (!(((MobView *)screen->mob)->flags & 2)) break;
+        if (!(((MobView *)screen->mob)->flags & 2))
+            break;
         ((MobView *)screen->loadMob)->flags |= 1;
         Mob_Play((int)(((MobView *)screen->loadMob)), -1, 3, 0);
         if (!SaveDialog_GetResult(g_SystemDialog->slot->data, 0)) {

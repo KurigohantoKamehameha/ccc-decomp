@@ -1,6 +1,9 @@
 #include "game/actor_motion.h"
 
-int Model_FindBoneIndex(int, int); void Model_GetBoneWorldMatrix(int, int, float *); float Mat4_GetYaw(float *);
+int Model_FindBoneIndex(int, int);
+void Model_GetBoneWorldMatrix(int, int, float *);
+float Mat4_GetYaw(float *);
+
 void LookAt_ReadBodyYaw(struct ActorMotion *motion)
 {
     float m[16];

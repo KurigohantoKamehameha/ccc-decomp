@@ -1,6 +1,8 @@
 #include "game/chara_pack_entry.h"
 
-int CharaPack_IsRequestComplete(struct CharaPackInfo *); void CharaPackEntry_CreateActor(struct CharaPackInfo *);
+int CharaPack_IsRequestComplete(struct CharaPackInfo *);
+void CharaPackEntry_CreateActor(struct CharaPackInfo *);
+
 void CharaPackEntry_Update(struct CharaPackInfo *info)
 {
     switch (info->state) {
@@ -10,7 +12,8 @@ void CharaPackEntry_Update(struct CharaPackInfo *info)
         break;
     case 2:
         if (CharaPack_IsRequestComplete(info)) {
-            if (!info->fAF) CharaPackEntry_CreateActor(info);
+            if (!info->fAF)
+                CharaPackEntry_CreateActor(info);
             info->state = 3;
         }
         break;

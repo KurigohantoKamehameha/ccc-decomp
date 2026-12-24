@@ -10,8 +10,17 @@ int sprintf(char *, const char *, ...);
 void LoadScreen_SetMode(int);
 int Pak_Request(const char *, int, int, int, int);
 int Sound_PlayVoice(void *, int, int, unsigned char, int, int);
-inline void PlayVoice(int id, int ch, unsigned char z, int x, int y) { Sound_PlayVoice(g_Sound, id, ch, z, x, y); }
-inline int Slot(BattleUnit *s) { return Chara_GetSlot(*(int *)((char *)s + 0x18)); }
+
+inline void PlayVoice(int id, int ch, unsigned char z, int x, int y)
+{
+    Sound_PlayVoice(g_Sound, id, ch, z, x, y);
+}
+
+inline int Slot(BattleUnit *s)
+{
+    return Chara_GetSlot(*(int *)((char *)s + 0x18));
+}
+
 void BattleUnit_RequestHougu(BattleUnit *unit)
 {
     char path[0x100];

@@ -1,12 +1,25 @@
 #include "game/layout.h"
 #include "game/sg.h"
-struct Res { int general, generalSize, records, recordsSize, extra, extraSize; int ids[5]; int slots[5]; };
+
+struct Res {
+    int general, generalSize, records, recordsSize, extra, extraSize;
+    int ids[5];
+    int slots[5];
+};
 
 extern "C" {
 extern Res g_SgFiles;
 extern const char Sg_ReleasePack_method[1];
-void ScrollBar_Release(void *); void IntRing_Clear(void *); void Layout_Release(Layout *); void File_Free(int); void FileRef_Free(void *);
-void TexBank_Free(int); void ResTable_Remove(int); void LayoutRes_Unload(int); void Sg_SetState(void *, const char *, int);
+void ScrollBar_Release(void *);
+void IntRing_Clear(void *);
+void Layout_Release(Layout *);
+void File_Free(int);
+void FileRef_Free(void *);
+void TexBank_Free(int);
+void ResTable_Remove(int);
+void LayoutRes_Unload(int);
+void Sg_SetState(void *, const char *, int);
+
 void Sg_Unload(Sg *sg)
 {
     ScrollBar_Release(((char *)&sg->scrollBar));

@@ -2,29 +2,137 @@
 #include "game/vec_copy.h"
 
 extern "C" {
-union Color { int word; unsigned char rgba[4]; };
-struct Info { int a, b, c, d, e; unsigned char f, g, h, i; Info(const Info &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), f(o.f), g(o.g), h(o.h), i(o.i) {} };
-struct Lay { char p[0x60]; };
-struct Ind { char p[0x24]; int count; char q[0x18]; Pos2W pos; };
-struct Text { char head[0x30]; char body[0x7D0]; };
-struct Ent { int id; char p[0xC]; };
-struct S { char p[0x50]; Lay l0, l1, l2, l3, l4; char seq[0x10]; int state; Info info; char q0[4]; Ind ind; char q1[0x30]; char fade[0x30]; char scrollBar[0xA90]; Text texts[4]; char q2[0x800]; Ent list[0xF]; char q3[0xC]; int entryCount; char q4[0x40]; int mode; char q5[0xC]; unsigned char profileReady; };
-extern const char Sg_UpdateOpen_method[1], Sg_UpdateMain_method[1], Sg_UpdateClose_method[1], s_select[1], D_089B9BF4[1], s_font_00_7[1], s_font_01_2[1];
-extern const char *g_SgSelect00Part, *g_SgCursol00Part, *g_SgFont00Part, *g_LayoutHidden, *g_SgFrameParts[9], *g_SgProfileParts[10], *g_SgProfileFontParts[11], *g_SgProfileUnderParts[11], *g_SgProfileTitleParts[11];
-extern float g_DefaultTextSize; extern int D_08A2E070, D_08A2E074; extern Pos2W D_08A2E080, D_08A2E090;
-int Sg_IsState(void *, const char *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, Pos2W *); void Layout_SetPartPos(void *, int, Pos2W *); Color Layout_GetPartColorNamed(void *, const char *); void Layout_SetPartColor(void *, int, int); void MenuIndicator_Draw(Ind *); void FadeRect_Draw(void *); void Layout_ShowPartNamed(void *, const char *, int); const char *Sg_GetEntryLayout(S *, int); int Text_Measure(const char *, int, int); void Layout_DrawText(void *, Pos2W *, Pos2W *, const char *, int, int, int); void Layout_ClearFlags(void *, const char *); void Layout_SetFlags(void *, const char *); void Layout_SetPartColorNamed(void *, const char *, int); Pos2W Vfpu_Vec2Add(const Pos2W *, const Pos2W *); Pos2W Vfpu_Vec2Sub(const Pos2W *, const Pos2W *); const char *Sg_FindEntryText(S *, int); void Layout_DrawTextNamed(void *, const char *, Pos2W *, const char *, Pos2W *, int, int, int, int); void Gfx_PushScissorRect(float, float, float, float, int, int); void Text_DrawFormattedVec(Pos2W *, Pos2W *, Pos2W *, const char *, int, int, int, int, int); void ScrollBar_SetBarColor(void *, int); void ScrollBar_Draw(void *); void Gfx_PushScreenScissor(int, int); void Layout_Draw(void *); void Sg_PositionProfileIcons(S *);
+union Color {
+    int word;
+    unsigned char rgba[4];
+};
+
+struct Info {
+    int a, b, c, d, e;
+    unsigned char f, g, h, i;
+
+    Info(const Info &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), f(o.f), g(o.g), h(o.h), i(o.i) {}
+};
+
+struct Lay {
+    char p[0x60];
+};
+
+struct Ind {
+    char p[0x24];
+    int count;
+    char q[0x18];
+    Pos2W pos;
+};
+
+struct Text {
+    char head[0x30];
+    char body[0x7D0];
+};
+
+struct Ent {
+    int id;
+    char p[0xC];
+};
+
+struct S {
+    char p[0x50];
+    Lay l0, l1, l2, l3, l4;
+    char seq[0x10];
+    int state;
+    Info info;
+    char q0[4];
+    Ind ind;
+    char q1[0x30];
+    char fade[0x30];
+    char scrollBar[0xA90];
+    Text texts[4];
+    char q2[0x800];
+    Ent list[0xF];
+    char q3[0xC];
+    int entryCount;
+    char q4[0x40];
+    int mode;
+    char q5[0xC];
+    unsigned char profileReady;
+};
+
+extern const char Sg_UpdateOpen_method[1], Sg_UpdateMain_method[1], Sg_UpdateClose_method[1], s_select[1],
+    D_089B9BF4[1], s_font_00_7[1], s_font_01_2[1];
+extern const char *g_SgSelect00Part, *g_SgCursol00Part, *g_SgFont00Part, *g_LayoutHidden, *g_SgFrameParts[9],
+    *g_SgProfileParts[10], *g_SgProfileFontParts[11], *g_SgProfileUnderParts[11], *g_SgProfileTitleParts[11];
+extern float g_DefaultTextSize;
+extern int D_08A2E070, D_08A2E074;
+extern Pos2W D_08A2E080, D_08A2E090;
+int Sg_IsState(void *, const char *);
+int Layout_FindPart(void *, const char *);
+void Layout_GetPartPos(void *, int, Pos2W *);
+void Layout_SetPartPos(void *, int, Pos2W *);
+Color Layout_GetPartColorNamed(void *, const char *);
+void Layout_SetPartColor(void *, int, int);
+void MenuIndicator_Draw(Ind *);
+void FadeRect_Draw(void *);
+void Layout_ShowPartNamed(void *, const char *, int);
+const char *Sg_GetEntryLayout(S *, int);
+int Text_Measure(const char *, int, int);
+void Layout_DrawText(void *, Pos2W *, Pos2W *, const char *, int, int, int);
+void Layout_ClearFlags(void *, const char *);
+void Layout_SetFlags(void *, const char *);
+void Layout_SetPartColorNamed(void *, const char *, int);
+Pos2W Vfpu_Vec2Add(const Pos2W *, const Pos2W *);
+Pos2W Vfpu_Vec2Sub(const Pos2W *, const Pos2W *);
+const char *Sg_FindEntryText(S *, int);
+void Layout_DrawTextNamed(void *, const char *, Pos2W *, const char *, Pos2W *, int, int, int, int);
+void Gfx_PushScissorRect(float, float, float, float, int, int);
+void Text_DrawFormattedVec(Pos2W *, Pos2W *, Pos2W *, const char *, int, int, int, int, int);
+void ScrollBar_SetBarColor(void *, int);
+void ScrollBar_Draw(void *);
+void Gfx_PushScreenScissor(int, int);
+void Layout_Draw(void *);
+void Sg_PositionProfileIcons(S *);
 }
-inline Pos2W Add(const Pos2W &a, const Pos2W &b) { Pos2W r = Vfpu_Vec2Add(&a, &b); return r; }
-inline Pos2W Sub(const Pos2W &a, const Pos2W &b) { Pos2W r = Vfpu_Vec2Sub(&a, &b); return r; }
-inline Info GetInfo(S *s) { return s->info; }
-inline void SetCol(Ind *d, Color c) { for (int i = 0; i < d->count; i++) Layout_SetPartColor(d, i, c.word); }
-inline void SetPos(Ind *d, const Pos2W &v) { d->pos = v; }
-inline void Center(Pos2W &p, const char *t) { int w = Text_Measure(t, (int)g_DefaultTextSize, -1); p.x -= w; p.x += g_DefaultTextSize; }
+
+inline Pos2W Add(const Pos2W &a, const Pos2W &b)
+{
+    Pos2W r = Vfpu_Vec2Add(&a, &b);
+    return r;
+}
+
+inline Pos2W Sub(const Pos2W &a, const Pos2W &b)
+{
+    Pos2W r = Vfpu_Vec2Sub(&a, &b);
+    return r;
+}
+
+inline Info GetInfo(S *s)
+{
+    return s->info;
+}
+
+inline void SetCol(Ind *d, Color c)
+{
+    for (int i = 0; i < d->count; i++)
+        Layout_SetPartColor(d, i, c.word);
+}
+
+inline void SetPos(Ind *d, const Pos2W &v)
+{
+    d->pos = v;
+}
+
+inline void Center(Pos2W &p, const char *t)
+{
+    int w = Text_Measure(t, (int)g_DefaultTextSize, -1);
+    p.x -= w;
+    p.x += g_DefaultTextSize;
+}
+
 extern "C" void Sg_DrawProfile(S *screen)
 {
     if (!GetInfo(screen).f)
         return;
-    if (!Sg_IsState(screen->seq, Sg_UpdateOpen_method) && !Sg_IsState(screen->seq, Sg_UpdateMain_method) && !Sg_IsState(screen->seq, Sg_UpdateClose_method))
+    if (!Sg_IsState(screen->seq, Sg_UpdateOpen_method) && !Sg_IsState(screen->seq, Sg_UpdateMain_method) &&
+        !Sg_IsState(screen->seq, Sg_UpdateClose_method))
         return;
     Info cur = screen->info;
     int n = screen->entryCount;
@@ -159,51 +267,48 @@ extern "C" void Sg_DrawProfile(S *screen)
             ScrollBar_Draw(screen->scrollBar);
             Gfx_PushScreenScissor(1, 14);
             break;
-        case 1:
-            {
-                Layout_DrawTextNamed(&screen->l2, n1, &size, screen->texts[1].head, &z, 16, 3, -1, 0);
-                Gfx_PushScissorRect(15.0f, 47.0f, 190.0f, 429.0f, 1, 14);
-                const char *body = screen->texts[1].body;
-                Pos2W p(0.0f, 0.0f);
-                Layout_GetPartPos(&screen->l2, Layout_FindPart(&screen->l2, n2), &p);
-                p.y -= in->d * D_08A2E090.y;
-                Color k = Layout_GetPartColorNamed(&screen->l2, n2);
-                Text_DrawFormattedVec(&p, &D_08A2E080, &D_08A2E090, body, 28, k.word, 1, 14, 0);
-                ScrollBar_SetBarColor(screen->scrollBar, k.word);
-                ScrollBar_Draw(screen->scrollBar);
-                Gfx_PushScreenScissor(1, 14);
-                break;
-            }
-        case 2:
-            {
-                Layout_DrawTextNamed(&screen->l2, n1, &size, screen->texts[2].head, &z, 16, 3, -1, 0);
-                Gfx_PushScissorRect(15.0f, 47.0f, 190.0f, 429.0f, 1, 14);
-                const char *body = screen->texts[2].body;
-                Pos2W p(0.0f, 0.0f);
-                Layout_GetPartPos(&screen->l2, Layout_FindPart(&screen->l2, n2), &p);
-                p.y -= in->d * D_08A2E090.y;
-                Color k = Layout_GetPartColorNamed(&screen->l2, n2);
-                Text_DrawFormattedVec(&p, &D_08A2E080, &D_08A2E090, body, 28, k.word, 1, 14, 0);
-                ScrollBar_SetBarColor(screen->scrollBar, k.word);
-                ScrollBar_Draw(screen->scrollBar);
-                Gfx_PushScreenScissor(1, 14);
-                break;
-            }
-        case 3:
-            {
-                Layout_DrawTextNamed(&screen->l2, n1, &size, screen->texts[3].head, &z, 16, 3, -1, 0);
-                Gfx_PushScissorRect(15.0f, 47.0f, 190.0f, 429.0f, 1, 14);
-                const char *body = screen->texts[3].body;
-                Pos2W p(0.0f, 0.0f);
-                Layout_GetPartPos(&screen->l2, Layout_FindPart(&screen->l2, n2), &p);
-                p.y -= in->d * D_08A2E090.y;
-                Color k = Layout_GetPartColorNamed(&screen->l2, n2);
-                Text_DrawFormattedVec(&p, &D_08A2E080, &D_08A2E090, body, 28, k.word, 1, 14, 0);
-                ScrollBar_SetBarColor(screen->scrollBar, k.word);
-                ScrollBar_Draw(screen->scrollBar);
-                Gfx_PushScreenScissor(1, 14);
-                break;
-            }
+        case 1: {
+            Layout_DrawTextNamed(&screen->l2, n1, &size, screen->texts[1].head, &z, 16, 3, -1, 0);
+            Gfx_PushScissorRect(15.0f, 47.0f, 190.0f, 429.0f, 1, 14);
+            const char *body = screen->texts[1].body;
+            Pos2W p(0.0f, 0.0f);
+            Layout_GetPartPos(&screen->l2, Layout_FindPart(&screen->l2, n2), &p);
+            p.y -= in->d * D_08A2E090.y;
+            Color k = Layout_GetPartColorNamed(&screen->l2, n2);
+            Text_DrawFormattedVec(&p, &D_08A2E080, &D_08A2E090, body, 28, k.word, 1, 14, 0);
+            ScrollBar_SetBarColor(screen->scrollBar, k.word);
+            ScrollBar_Draw(screen->scrollBar);
+            Gfx_PushScreenScissor(1, 14);
+            break;
+        }
+        case 2: {
+            Layout_DrawTextNamed(&screen->l2, n1, &size, screen->texts[2].head, &z, 16, 3, -1, 0);
+            Gfx_PushScissorRect(15.0f, 47.0f, 190.0f, 429.0f, 1, 14);
+            const char *body = screen->texts[2].body;
+            Pos2W p(0.0f, 0.0f);
+            Layout_GetPartPos(&screen->l2, Layout_FindPart(&screen->l2, n2), &p);
+            p.y -= in->d * D_08A2E090.y;
+            Color k = Layout_GetPartColorNamed(&screen->l2, n2);
+            Text_DrawFormattedVec(&p, &D_08A2E080, &D_08A2E090, body, 28, k.word, 1, 14, 0);
+            ScrollBar_SetBarColor(screen->scrollBar, k.word);
+            ScrollBar_Draw(screen->scrollBar);
+            Gfx_PushScreenScissor(1, 14);
+            break;
+        }
+        case 3: {
+            Layout_DrawTextNamed(&screen->l2, n1, &size, screen->texts[3].head, &z, 16, 3, -1, 0);
+            Gfx_PushScissorRect(15.0f, 47.0f, 190.0f, 429.0f, 1, 14);
+            const char *body = screen->texts[3].body;
+            Pos2W p(0.0f, 0.0f);
+            Layout_GetPartPos(&screen->l2, Layout_FindPart(&screen->l2, n2), &p);
+            p.y -= in->d * D_08A2E090.y;
+            Color k = Layout_GetPartColorNamed(&screen->l2, n2);
+            Text_DrawFormattedVec(&p, &D_08A2E080, &D_08A2E090, body, 28, k.word, 1, 14, 0);
+            ScrollBar_SetBarColor(screen->scrollBar, k.word);
+            ScrollBar_Draw(screen->scrollBar);
+            Gfx_PushScreenScissor(1, 14);
+            break;
+        }
         }
     }
     Layout_Draw(&screen->l2);

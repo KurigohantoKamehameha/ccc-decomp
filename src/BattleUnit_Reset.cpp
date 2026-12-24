@@ -5,8 +5,38 @@ extern "C" {
 
 extern int g_UnitVoicesPlayed;
 void *memset(void *, int, int);
-void List_ClearNoFail_0899EFF8(void *); void List_ClearNoFail_0899FA78(void *); void List_ClearNoFail_0899FE38(void *); void List_ClearNoFail_0899FEF8(void *);
-void List_ClearNoFail_0899F058(int *); void List_ClearNoFail_0899F0B8(int *); void List_ClearNoFail_0899F118(int *); void List_ClearNoFail_0899F178(int *); void List_ClearNoFail_0899F1D8(int *); void List_ClearNoFail_0899F238(int *); void List_ClearNoFail_0899F298(int *); void List_ClearNoFail_0899F2F8(int *); void List_ClearNoFail_0899F358(int *); void List_ClearNoFail_0899F3B8(int *); void List_ClearNoFail_0899F418(int *); void List_ClearNoFail_0899F478(int *); void List_ClearNoFail_0899F4D8(int *); void List_ClearNoFail_0899F538(int *); void List_ClearNoFail_0899F598(int *); void List_ClearNoFail_0899F5F8(int *); void List_ClearNoFail_0899F658(int *); void List_ClearNoFail_0899F6B8(int *); void List_ClearNoFail_0899F718(int *); void List_ClearNoFail_0899F778(int *); void List_ClearNoFail_0899F7D8(int *); void List_ClearNoFail_0899F838(int *); void List_ClearNoFail_0899F898(int *); void List_ClearNoFail_0899F8F8(int *); void List_ClearNoFail_0899F958(int *); void List_ClearNoFail_0899F9B8(int *); void List_ClearNoFail_0899FA18(int *);
+void List_ClearNoFail_0899EFF8(void *);
+void List_ClearNoFail_0899FA78(void *);
+void List_ClearNoFail_0899FE38(void *);
+void List_ClearNoFail_0899FEF8(void *);
+void List_ClearNoFail_0899F058(int *);
+void List_ClearNoFail_0899F0B8(int *);
+void List_ClearNoFail_0899F118(int *);
+void List_ClearNoFail_0899F178(int *);
+void List_ClearNoFail_0899F1D8(int *);
+void List_ClearNoFail_0899F238(int *);
+void List_ClearNoFail_0899F298(int *);
+void List_ClearNoFail_0899F2F8(int *);
+void List_ClearNoFail_0899F358(int *);
+void List_ClearNoFail_0899F3B8(int *);
+void List_ClearNoFail_0899F418(int *);
+void List_ClearNoFail_0899F478(int *);
+void List_ClearNoFail_0899F4D8(int *);
+void List_ClearNoFail_0899F538(int *);
+void List_ClearNoFail_0899F598(int *);
+void List_ClearNoFail_0899F5F8(int *);
+void List_ClearNoFail_0899F658(int *);
+void List_ClearNoFail_0899F6B8(int *);
+void List_ClearNoFail_0899F718(int *);
+void List_ClearNoFail_0899F778(int *);
+void List_ClearNoFail_0899F7D8(int *);
+void List_ClearNoFail_0899F838(int *);
+void List_ClearNoFail_0899F898(int *);
+void List_ClearNoFail_0899F8F8(int *);
+void List_ClearNoFail_0899F958(int *);
+void List_ClearNoFail_0899F9B8(int *);
+void List_ClearNoFail_0899FA18(int *);
+
 void BattleUnit_Reset(BattleUnit *unit, int side)
 {
     Vec3WA z;

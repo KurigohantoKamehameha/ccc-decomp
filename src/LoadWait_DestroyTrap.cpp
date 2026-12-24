@@ -1,1 +1,5 @@
-extern "C" void LoadWait_DestroyTrap(void){ for(;;); }
+extern "C" void LoadWait_DestroyTrap(void)
+{
+    for (;;)
+        ;
+}

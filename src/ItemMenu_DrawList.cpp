@@ -2,22 +2,69 @@
 #include "game/layout.h"
 #include "game/vec_copy.h"
 
-extern "C" { extern unsigned int g_SurfaceHidden; void Surface_SetResource(void *, int); }
-union Color { struct { unsigned char r, g, b, a; }; int v; };
-struct Surface { Pos2 pos; char p[0x10]; Color col; int layer, priority, image, f30, flags, enabled; char q[0x14];
+extern "C" {
+extern unsigned int g_SurfaceHidden;
+void Surface_SetResource(void *, int);
+}
+
+union Color {
+    struct {
+        unsigned char r, g, b, a;
+    };
+
+    int v;
+};
+
+struct Surface {
+    Pos2 pos;
+    char p[0x10];
+    Color col;
+    int layer, priority, image, f30, flags, enabled;
+    char q[0x14];
+
     void SetRes(int r) { Surface_SetResource(this, r); }
-    void SetAlpha(const Color &c) { int v = col.v; col.v = (((c.v >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF); }
+
+    void SetAlpha(const Color &c)
+    {
+        int v = col.v;
+        col.v = (((c.v >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
+    }
+
     void SetCol(int c) { col.v = c; }
+
     void Show() { flags &= ~g_SurfaceHidden; }
-    void Hide() { flags |= g_SurfaceHidden; } };
-struct Row { Surface a, b, c, d; };
-struct Data { int a, b, c, d, e, f; bool g; };
-struct Item { int category, id; char name[1]; };
-struct S { char p[0x50]; char l50[0x60]; Row rows[6]; char x[0x270]; Data d; int tab, helpTab; };
+
+    void Hide() { flags |= g_SurfaceHidden; }
+};
+
+struct Row {
+    Surface a, b, c, d;
+};
+
+struct Data {
+    int a, b, c, d, e, f;
+    bool g;
+};
+
+struct Item {
+    int category, id;
+    char name[1];
+};
+
+struct S {
+    char p[0x50];
+    char l50[0x60];
+    Row rows[6];
+    char x[0x270];
+    Data d;
+    int tab, helpTab;
+};
+
 extern "C" {
 int ItemMenu_CountItems(S *);
 int ItemMenu_CountEquips(S *);
-extern const char *g_ItemMenuFont00Part, *g_ItemMenuListSharCsr00Part, *g_ItemMenuSharX00Part, *g_ItemMenuSharNo01Part, *g_ItemMenuItemIcon00Part;
+extern const char *g_ItemMenuFont00Part, *g_ItemMenuListSharCsr00Part, *g_ItemMenuSharX00Part, *g_ItemMenuSharNo01Part,
+    *g_ItemMenuItemIcon00Part;
 int Layout_FindPart(void *, const char *);
 void Layout_GetPartPos(void *, int, Pos2 *);
 Color Layout_GetPartColorNamed(void *, const char *);
@@ -31,8 +78,18 @@ int Item_GetIconImage(int, int);
 void Number_DrawEx(const char *, const Pos2 *, const Pos2 *, int, int, int, unsigned int, int, int, int, int);
 int Equip_IsEquipped(Item *);
 }
-inline int Count(S *s) { return s->tab == 0 ? ItemMenu_CountItems(s) : ItemMenu_CountEquips(s); }
-inline Pos2 Scale() { Pos2 r(g_SmallDigitWidth, D_089B85DC); return r; }
+
+inline int Count(S *s)
+{
+    return s->tab == 0 ? ItemMenu_CountItems(s) : ItemMenu_CountEquips(s);
+}
+
+inline Pos2 Scale()
+{
+    Pos2 r(g_SmallDigitWidth, D_089B85DC);
+    return r;
+}
+
 extern "C" void ItemMenu_DrawList(S *s)
 {
     Data *d = &s->d;

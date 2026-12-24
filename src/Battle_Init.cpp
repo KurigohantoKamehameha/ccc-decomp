@@ -13,6 +13,7 @@ void GameCamera_HaltShake(void *);
 void Battle_OpenEffects(Battle *);
 void Battle_ResetCmds(Battle *);
 void Battle_SetChain(Battle *, int);
+
 void Battle_Init(Battle *battle, BattleParam *arg)
 {
     Field_SetEnabled(0, 1);

@@ -1,7 +1,12 @@
 #include "game/funcs.h"
-typedef struct ShopSt { int a, b, c, d, e; } ShopSt;
+
+typedef struct ShopSt {
+    int a, b, c, d, e;
+} ShopSt;
+
 extern ShopSt g_ShopFiles;
 extern char s_pack_shop[1];
+
 int Shop_RequestPack(void)
 {
     g_ShopFiles.a = 0;

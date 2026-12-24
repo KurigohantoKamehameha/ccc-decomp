@@ -10,7 +10,9 @@ void Mob_SetPriority(void *, int);
 void Task_AddChild(void *, void *);
 void Task_SetPriority(void *, int);
 extern void *g_RootTask;
-void DungeonDamage_LoadAssets(struct DungeonDamage *s) {
+
+void DungeonDamage_LoadAssets(struct DungeonDamage *s)
+{
     int i;
     for (i = 0; i < 5; i++) {
         s->slots[i].flags = 0;

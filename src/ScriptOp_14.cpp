@@ -4,7 +4,11 @@
 #include "game/script.h"
 #include "game/script_state.h"
 #include "game/actor_funcs.h"
-typedef struct Obj1128 { char p[0x7C]; Script *subs; } Obj1128;
+
+typedef struct Obj1128 {
+    char p[0x7C];
+    Script *subs;
+} Obj1128;
 
 extern void *g_Camera;
 extern char D_08A1ED28[1], D_08A1ED3C[1];
@@ -90,9 +94,30 @@ extern "C" void BattleUnit_QueuePropShow(BattleUnit *u, int a, unsigned char b, 
 extern "C" void BattleUnit_ShowProp(BattleUnit *u, unsigned char a, int b, int c);
 extern "C" void BattleUnit_DeleteEffectById(BattleUnit *u, int a);
 extern "C" void BattleUnit_QueueEffectDelete(BattleUnit *u, int a, int b, int c, int d);
-struct Rng { unsigned int s; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
+
+struct Rng {
+    unsigned int s;
+
+    Rng() : s(rand()) {}
+
+    unsigned short next()
+    {
+        s = s * 0x343FD + 0x269EC3;
+        return (s >> 16) & 0x7FFF;
+    }
+};
+
 #define F(k) (((float *)s->pc)[k])
-inline BattleUnit *UnitAt(Battle *b, int i) { if (i < 0 || i > 3) return 0; BattleUnit **t = ((BattleUnit **)b->units); t += i; return *t; }
+
+inline BattleUnit *UnitAt(Battle *b, int i)
+{
+    if (i < 0 || i > 3)
+        return 0;
+    BattleUnit **t = ((BattleUnit **)b->units);
+    t += i;
+    return *t;
+}
+
 extern "C" int *ScriptOp_14(Script *s)
 {
     int *a;
@@ -105,7 +130,8 @@ extern "C" int *ScriptOp_14(Script *s)
     int idx = s->owner->vars ? *s->owner->vars : 0;
     BattleUnit *u = 0;
     Battle *bt = Battle_Get();
-    if (bt) u = UnitAt(bt, idx);
+    if (bt)
+        u = UnitAt(bt, idx);
     switch ((s->pc[0] >> 8) & 0xFF) {
     case 0: {
         Vec3WA v;
@@ -121,7 +147,8 @@ extern "C" int *ScriptOp_14(Script *s)
         BattleUnit_SetState(u, *a, 0);
         break;
     case 2:
-        if (!BattleUnit_IsStateDone(u)) return 0;
+        if (!BattleUnit_IsStateDone(u))
+            return 0;
         s->pc += 1;
         break;
     case 3:
@@ -145,7 +172,8 @@ extern "C" int *ScriptOp_14(Script *s)
         break;
     }
     case 6:
-        if (BattleUnit_IsTurning(u)) return 0;
+        if (BattleUnit_IsTurning(u))
+            return 0;
         s->pc += 1;
         break;
     case 10: {
@@ -239,17 +267,21 @@ extern "C" int *ScriptOp_14(Script *s)
         s->pc = Script_ReadOperand(s, s->pc, &c);
         s->pc = Script_ReadOperand(s, s->pc, &d);
         s->pc = Script_ReadOperand(s, s->pc, &e);
-        if (*e == 0) BattleUnit_StartEffect(u, *a, *b, *c, *d, 0);
-        else if (*e == 1 && u->foe) BattleUnit_StartEffect(u->foe, *a, *b, *c, *d, 0);
-        else if (*e == 2 && u->master) BattleUnit_StartEffect(u->master, *a, *b, *c, *d, 0);
+        if (*e == 0)
+            BattleUnit_StartEffect(u, *a, *b, *c, *d, 0);
+        else if (*e == 1 && u->foe)
+            BattleUnit_StartEffect(u->foe, *a, *b, *c, *d, 0);
+        else if (*e == 2 && u->master)
+            BattleUnit_StartEffect(u->master, *a, *b, *c, *d, 0);
         break;
     case 170:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         if (*b == 0) {
             BattleUnit_DeleteEffectById(u, *a);
-        }
-        else if (1 == *b && u->foe) BattleUnit_DeleteEffectById(u->foe, *a);
-        else if (*b == 2 && u->master) BattleUnit_DeleteEffectById(u->master, *a);
+        } else if (1 == *b && u->foe)
+            BattleUnit_DeleteEffectById(u->foe, *a);
+        else if (*b == 2 && u->master)
+            BattleUnit_DeleteEffectById(u->master, *a);
         break;
     case 171:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
@@ -328,7 +360,8 @@ extern "C" int *ScriptOp_14(Script *s)
         BattleUnit_QueueBlink(u, ol88719, *b, *c);
         break;
     case 58:
-        if (bt) s->res2 = Battle_GetChain(bt);
+        if (bt)
+            s->res2 = Battle_GetChain(bt);
         s->pc += 1;
         break;
     case 59:
@@ -341,7 +374,8 @@ extern "C" int *ScriptOp_14(Script *s)
             }
             v = v - 1;
             neg = v < 0;
-            if (neg) v = 0;
+            if (neg)
+                v = 0;
             s->res2 = v % 3;
         } else {
             s->res2 = 0;
@@ -413,7 +447,8 @@ extern "C" int *ScriptOp_14(Script *s)
         s->pc += 1;
         break;
     case 69:
-        if (!BattleUnit_UpdateHouguLoad(u)) return 0;
+        if (!BattleUnit_UpdateHouguLoad(u))
+            return 0;
         s->pc += 1;
         break;
     case 70:
@@ -484,7 +519,8 @@ extern "C" int *ScriptOp_14(Script *s)
         break;
     }
     case 82:
-        if (((Obj1128 *)u->script)->subs->pc != 0) return 0;
+        if (((Obj1128 *)u->script)->subs->pc != 0)
+            return 0;
         s->pc += 1;
         break;
     case 83:
@@ -536,10 +572,14 @@ extern "C" int *ScriptOp_14(Script *s)
         int k = s->pc[1];
         int *str = s->pc + 3;
         int act = 0;
-        if (k == 0) act = ((int)u->actor);
-        else if (k == 1 && u->foe) act = ((int)u->foe->actor);
-        else if (k == 2 && u->master) act = ((int)u->master->actor);
-        if (act != 0) Actor_ShowShape((Actor *)act, (const char *)str, x);
+        if (k == 0)
+            act = ((int)u->actor);
+        else if (k == 1 && u->foe)
+            act = ((int)u->foe->actor);
+        else if (k == 2 && u->master)
+            act = ((int)u->master->actor);
+        if (act != 0)
+            Actor_ShowShape((Actor *)act, (const char *)str, x);
         s->pc += 2;
         {
             int *q = s->pc;
@@ -554,10 +594,14 @@ extern "C" int *ScriptOp_14(Script *s)
         int x = s->pc[2];
         int y = s->pc[3];
         BattleUnit *t = 0;
-        if (k == 0) t = u;
-        else if (k == 1 && u->foe) t = u->foe;
-        else if (k == 2 && u->master) t = u->master;
-        if (t != 0) BattleUnit_PlayMotion(t, x, y);
+        if (k == 0)
+            t = u;
+        else if (k == 1 && u->foe)
+            t = u->foe;
+        else if (k == 2 && u->master)
+            t = u->master;
+        if (t != 0)
+            BattleUnit_PlayMotion(t, x, y);
         s->pc += 4;
         break;
     }
@@ -565,27 +609,33 @@ extern "C" int *ScriptOp_14(Script *s)
         int k = s->pc[1];
         s->pc++;
         BattleUnit *t = 0;
-        if (!k) t = u;
-        else if (k == 1 && u->foe) t = u->foe;
-        else if (k == 2 && u->master) t = u->master;
+        if (!k)
+            t = u;
+        else if (k == 1 && u->foe)
+            t = u->foe;
+        else if (k == 2 && u->master)
+            t = u->master;
         int ok = 0;
-        if (t && BattleUnit_IsMotionDone(u)) ok = 1;
-        if (!ok) return 0;
+        if (t && BattleUnit_IsMotionDone(u))
+            ok = 1;
+        if (!ok)
+            return 0;
         s->pc++;
         break;
     }
-    case 97:
-        {
-            int x = s->pc[1];
-            int y = s->pc[2];
-            void *g = g_Camera;
-            float value = F(3);
-            if (g) GameCamera_SetShotBlend(g, x, y, value);
-        }
+    case 97: {
+        int x = s->pc[1];
+        int y = s->pc[2];
+        void *g = g_Camera;
+        float value = F(3);
+        if (g)
+            GameCamera_SetShotBlend(g, x, y, value);
+    }
         s->pc = s->pc + 4;
         break;
     case 98:
-        if (g_Camera) GameCamera_ClearShotBlends(g_Camera);
+        if (g_Camera)
+            GameCamera_ClearShotBlends(g_Camera);
         s->pc += 1;
         break;
     case 99: {
@@ -631,36 +681,37 @@ extern "C" int *ScriptOp_14(Script *s)
         BattleUnit_DeleteProp(u);
         s->pc += 1;
         break;
-    case 154:
-        {
-            int x = s->pc[1];
-            int y = s->pc[2];
-            void *g = ((void *)u->prop);
-            if (g != 0) BattleProp_PlayMotion(g, x, 0 == y);
-        }
+    case 154: {
+        int x = s->pc[1];
+        int y = s->pc[2];
+        void *g = ((void *)u->prop);
+        if (g != 0)
+            BattleProp_PlayMotion(g, x, 0 == y);
+    }
         s->pc = s->pc + 3;
         break;
-    case 155:
-        {
-            void *g = ((void *)u->prop);
-            int f = s->pc[1];
-            if (g) BattleProp_SetMotionFlag(g, f != 0);
-        }
+    case 155: {
+        void *g = ((void *)u->prop);
+        int f = s->pc[1];
+        if (g)
+            BattleProp_SetMotionFlag(g, f != 0);
+    }
         s->pc = s->pc + 2;
         break;
     case 156: {
         int v = 0;
-        if (((void *)u->prop) != 0) v = BattleProp_IsMotionDone((void *)u->prop);
+        if (((void *)u->prop) != 0)
+            v = BattleProp_IsMotionDone((void *)u->prop);
         s->res2 = s->res = v != 0;
         s->pc += 1;
         break;
     }
-    case 160:
-        {
-            int f = s->pc[1];
-            void *g = ((void *)u->prop);
-            if (g) BattleProp_SetVisible(g, f != 0);
-        }
+    case 160: {
+        int f = s->pc[1];
+        void *g = ((void *)u->prop);
+        if (g)
+            BattleProp_SetVisible(g, f != 0);
+    }
         s->pc += 2;
         break;
     case 161:

@@ -4,14 +4,26 @@
 #include "game/game_flags.h"
 struct Eq;
 
-struct GS { int pauseMode, flags; char p[0x14]; int scene; };
+struct GS {
+    int pauseMode, flags;
+    char p[0x14];
+    int scene;
+};
+
 extern "C" {
 extern GS g_GameState;
 extern float g_ResumePosX, D_08B29654, g_ResumePosZ;
 extern int g_HasResumePoint;
 
-void *Chara_GetSlot(int); void *memcpy(void *, const void *, unsigned);
-int Area_UsesDungeonPaks(int); float sinf(float); float cosf(float); void Chara_FillMp(Actor *, int, int); void Chara_InitParams(Actor *, int, Eq *, int); void Chara_RecalcMaxMp(Actor *, int);
+void *Chara_GetSlot(int);
+void *memcpy(void *, const void *, unsigned);
+int Area_UsesDungeonPaks(int);
+float sinf(float);
+float cosf(float);
+void Chara_FillMp(Actor *, int, int);
+void Chara_InitParams(Actor *, int, Eq *, int);
+void Chara_RecalcMaxMp(Actor *, int);
+
 void CharaPackEntry_SetupServant(CharaPackInfo *info)
 {
     if ((g_GameState.flags & GAME_DUNGEON) || Area_UsesDungeonPaks(g_GameState.scene)) {

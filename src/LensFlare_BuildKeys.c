@@ -2,13 +2,29 @@
 #include "game/protos.h"
 #include "game/vec.h"
 
-typedef struct Key { unsigned short t; char pad[0xE]; float f; } Key;
-typedef struct Trail { char pad[8]; void *keys; char padC[0xC8 - 0xC]; float limit; } Trail;
-typedef struct Cam { char pad[0x38C]; float shift; } Cam;
+typedef struct Key {
+    unsigned short t;
+    char pad[0xE];
+    float f;
+} Key;
+
+typedef struct Trail {
+    char pad[8];
+    void *keys;
+    char padC[0xC8 - 0xC];
+    float limit;
+} Trail;
+
+typedef struct Cam {
+    char pad[0x38C];
+    float shift;
+} Cam;
+
 extern Cam g_EffectWorkBuffer;
 extern float D_08A1F750;
 void LensFlare_GetEndPoint(Vec3 *, Vec3 *);
 Key *KeyAnim_GetKey(void *, int, int);
+
 int LensFlare_BuildKeys(Vec3 *out, int n, Trail *tr, Vec3 *from, Vec3 *to)
 {
     Vec3 d;

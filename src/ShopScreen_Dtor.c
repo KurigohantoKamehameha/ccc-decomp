@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 #include "game/layout.h"
 #include "game/shop.h"
+
 typedef struct {
     char pad00[8];
     int file;
@@ -25,7 +26,8 @@ extern void Layout_Dtor(Layout *, int);
 
 void ShopScreen_Dtor(Shop *screen, int flags)
 {
-    if (!screen) return;
+    if (!screen)
+        return;
     screen->vtable = Shop_vtable;
     MenuIndicator_Release(&screen->indicator);
     ScrollBar_Release(((char *)&screen->scrollBar));
@@ -62,5 +64,6 @@ void ShopScreen_Dtor(Shop *screen, int flags)
     FadeRect_Dtor(((char *)&screen->fade), 2);
     Layout_Dtor(&screen->indicator, 2);
     Task_Dtor(screen, 0);
-    if (flags & 1) Mem_Free(screen);
+    if (flags & 1)
+        Mem_Free(screen);
 }

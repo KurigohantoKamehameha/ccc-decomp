@@ -2,6 +2,7 @@
 #include "game/model_data.h"
 void TexBank_DeleteResource(void *);
 void Model_FreeMemory(Model *, void **);
+
 void Model_DeleteTextures(Model *s)
 {
     int i;

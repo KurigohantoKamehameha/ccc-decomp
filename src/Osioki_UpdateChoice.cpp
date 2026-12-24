@@ -1,7 +1,8 @@
 #include "game/osioki.h"
 
-extern "C" int Osioki_UpdateOneChoice(Osioki*, int);
-extern "C" int Osioki_UpdateTwoChoices(Osioki*, int);
+extern "C" int Osioki_UpdateOneChoice(Osioki *, int);
+extern "C" int Osioki_UpdateTwoChoices(Osioki *, int);
+
 extern "C" int Osioki_UpdateChoice(Osioki *osioki)
 {
     if (!(osioki->modeStep != 0)) {

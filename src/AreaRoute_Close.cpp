@@ -1,5 +1,10 @@
-struct S1 { char pad0[0x50]; int f50; };
-extern "C" S1* g_AreaRoute;
+struct S1 {
+    char pad0[0x50];
+    int f50;
+};
+
+extern "C" S1 *g_AreaRoute;
+
 extern "C" void AreaRoute_Close(void)
 {
     if (g_AreaRoute == 0) {

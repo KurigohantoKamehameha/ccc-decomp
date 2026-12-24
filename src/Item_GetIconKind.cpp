@@ -1,9 +1,19 @@
 #include "game/item_param.h"
 
-inline int Rank(ItemParam *it) { if (it->scope == 3 && it->rank == 0) return 3; int r = 1; if (it->scope == 3 && it->rank == 1) r = 4; return r; }
+inline int Rank(ItemParam *it)
+{
+    if (it->scope == 3 && it->rank == 0)
+        return 3;
+    int r = 1;
+    if (it->scope == 3 && it->rank == 1)
+        r = 4;
+    return r;
+}
+
 extern "C" {
 ItemParam *Item_Find(int, int);
 void *Equip_Find(int, int);
+
 int Item_GetIconKind(int kind, int id)
 {
     ItemParam *it = Item_Find(kind, id);

@@ -6,6 +6,7 @@ extern char D_089BCB58[1], D_089BCB64[1];
 int Mob_FindPart(void *, const char *);
 int Mob_Play(Mob *slot, int a, int b, int c);
 void Mob_SetPartOffset(void *, int, Vec4 *);
+
 void Select_PositionCursor(Select *screen, int play)
 {
     Vec4 position;

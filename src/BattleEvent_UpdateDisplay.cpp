@@ -43,11 +43,13 @@ void BattleEvent_UpdateDisplay(EventState *state, unsigned char submit)
     }
     if ((state->unitKind == 18 || state->unitKind == 33) && state->kind == 31) {
         Battle *battle = Battle_Get();
-        if (!battle || ((unsigned char *)battle)[0x48]) Layout_Draw(state->effect);
+        if (!battle || ((unsigned char *)battle)[0x48])
+            Layout_Draw(state->effect);
     }
     if (state->secondary) {
         int enabled = 1;
-        if (state->unitKind == 40 && (!state->active || !state->secondaryActive)) enabled = 0;
+        if (state->unitKind == 40 && (!state->active || !state->secondaryActive))
+            enabled = 0;
         if (enabled) {
             BattleUnit_ShowEffects(state, 0x100, 1);
             BattleProp_Draw(state->secondary);

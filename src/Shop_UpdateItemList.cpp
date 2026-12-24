@@ -5,12 +5,62 @@
 #include "game/shop.h"
 extern "C" {
 
-struct Item { int a, b; char name[0x54]; int buyPrice, sellPrice; };
+struct Item {
+    int a, b;
+    char name[0x54];
+    int buyPrice, sellPrice;
+};
 
-extern int g_SurfaceHidden; extern const char *g_ShopShar32x3212Part, *g_ShopSharCsr02Part; extern const char Shop_UpdateCategoryMenu_method[1];
-void Shop_SetupItemList(Shop *, int); void Shop_SetPhase(void *, int); void Shop_ApplyTransaction(void *); int Layout_IsMotionStop(void *); int MenuInput_IsCirclePressed(int); Item *Shop_GetItemAt(Shop *, int); int Shop_IsItemEntryKind2(Shop *, Item *); void Se_Play(int); int Shop_CanBuyItem(Item *, int, int *); void Item_FindOwned(int, int, Item **, int *); int Shop_IsStockFull(int, int); int Shop_IsSoldOut(int, int); void Shop_PlayCharacterVoice(Shop *); int MenuInput_IsCrossPressed(unsigned char); int MenuInput_IsSquarePressed(unsigned char); void Shop_SetModeImage(Shop *); int Shop_CountOwnedItems(Shop *); void MenuInput_ScrollList(int *, int *, int, int); unsigned int ListCursor_Update(void *, int, int, unsigned char *); void ScrollBar_ToTop(void *); void ScrollBar_ScrollDown(void *, bool); void ScrollBar_ToEnd(void *); void ScrollBar_ScrollUp(void *, bool); void Shop_SetParam(void *, ShopParams *); void Layout_SetPartOffsetNamed(void *, const char *, Pos2 *); int Item_GetOwned(int, Item **, int *); int Shop_CanSellItem(Item *); int Item_CountOwned(void); void Layout_PlayMotion(void *, int, unsigned char, int); void Shop_SetState(void *, const char *, int); void PopupDialog_SetNoPause(void *, int); void PopupDialog_SetSelection(void *, int); void PopupDialog_SetMode(void *, int); const char *Chunk_Find(void *, int); void PopupDialog_SetText(void *, const char *, int); void Shop_PlayRandomVoice3(Shop *); void Shop_PlayRandomVoice5(Shop *); void Shop_SetSoldOut(int, int); void ShopSlot_Set(void *, int, int, int, int); void Shop_UpdateCount(Shop *, int, int, int, int);
+extern int g_SurfaceHidden;
+extern const char *g_ShopShar32x3212Part, *g_ShopSharCsr02Part;
+extern const char Shop_UpdateCategoryMenu_method[1];
+void Shop_SetupItemList(Shop *, int);
+void Shop_SetPhase(void *, int);
+void Shop_ApplyTransaction(void *);
+int Layout_IsMotionStop(void *);
+int MenuInput_IsCirclePressed(int);
+Item *Shop_GetItemAt(Shop *, int);
+int Shop_IsItemEntryKind2(Shop *, Item *);
+void Se_Play(int);
+int Shop_CanBuyItem(Item *, int, int *);
+void Item_FindOwned(int, int, Item **, int *);
+int Shop_IsStockFull(int, int);
+int Shop_IsSoldOut(int, int);
+void Shop_PlayCharacterVoice(Shop *);
+int MenuInput_IsCrossPressed(unsigned char);
+int MenuInput_IsSquarePressed(unsigned char);
+void Shop_SetModeImage(Shop *);
+int Shop_CountOwnedItems(Shop *);
+void MenuInput_ScrollList(int *, int *, int, int);
+unsigned int ListCursor_Update(void *, int, int, unsigned char *);
+void ScrollBar_ToTop(void *);
+void ScrollBar_ScrollDown(void *, bool);
+void ScrollBar_ToEnd(void *);
+void ScrollBar_ScrollUp(void *, bool);
+void Shop_SetParam(void *, ShopParams *);
+void Layout_SetPartOffsetNamed(void *, const char *, Pos2 *);
+int Item_GetOwned(int, Item **, int *);
+int Shop_CanSellItem(Item *);
+int Item_CountOwned(void);
+void Layout_PlayMotion(void *, int, unsigned char, int);
+void Shop_SetState(void *, const char *, int);
+void PopupDialog_SetNoPause(void *, int);
+void PopupDialog_SetSelection(void *, int);
+void PopupDialog_SetMode(void *, int);
+const char *Chunk_Find(void *, int);
+void PopupDialog_SetText(void *, const char *, int);
+void Shop_PlayRandomVoice3(Shop *);
+void Shop_PlayRandomVoice5(Shop *);
+void Shop_SetSoldOut(int, int);
+void ShopSlot_Set(void *, int, int, int, int);
+void Shop_UpdateCount(Shop *, int, int, int, int);
 }
-inline void Off(Surface *p) { p->flags |= g_SurfaceHidden; }
+
+inline void Off(Surface *p)
+{
+    p->flags |= g_SurfaceHidden;
+}
+
 extern "C" void Shop_UpdateItemList(Shop *shop)
 {
     for (int i = 0; i < 7; i++) {
@@ -34,8 +84,10 @@ extern "C" void Shop_UpdateItemList(Shop *shop)
         shop->itemListReady = 1;
         if (Layout_IsMotionStop(&shop->listLayout)) {
             ShopParams *q = &shop->params;
-            if (q->selling == 0) Shop_SetPhase(&shop->state, 3);
-            else Shop_SetPhase(&shop->state, 4);
+            if (q->selling == 0)
+                Shop_SetPhase(&shop->state, 3);
+            else
+                Shop_SetPhase(&shop->state, 4);
         }
         break;
     case 3: {
@@ -59,7 +111,8 @@ extern "C" void Shop_UpdateItemList(Shop *shop)
                         Shop_SetPhase(&shop->state, 6);
                     }
                 } else {
-                    if (!Shop_IsStockFull(it->a, it->b) && !Shop_IsSoldOut(it->a, it->b)) Shop_PlayCharacterVoice(shop);
+                    if (!Shop_IsStockFull(it->a, it->b) && !Shop_IsSoldOut(it->a, it->b))
+                        Shop_PlayCharacterVoice(shop);
                     Se_Play(7);
                 }
             }
@@ -73,7 +126,8 @@ extern "C" void Shop_UpdateItemList(Shop *shop)
         } else {
             int n = Shop_CountOwnedItems(shop);
             int m = n;
-            if (m >= 8) m = 7;
+            if (m >= 8)
+                m = 7;
             if (n < 7) {
                 MenuInput_ScrollList(&r.scroll, &r.row, n, m);
             } else {
@@ -83,11 +137,15 @@ extern "C" void Shop_UpdateItemList(Shop *shop)
                     r.scroll = shop->cursor.index - shop->cursor.row;
                     r.row = shop->cursor.row;
                     if (k == 2) {
-                        if (hit) ScrollBar_ToTop(&shop->scrollBar);
-                        else ScrollBar_ScrollDown(&shop->scrollBar, 1);
+                        if (hit)
+                            ScrollBar_ToTop(&shop->scrollBar);
+                        else
+                            ScrollBar_ScrollDown(&shop->scrollBar, 1);
                     } else if (k == 1) {
-                        if (hit) ScrollBar_ToEnd(&shop->scrollBar);
-                        else ScrollBar_ScrollUp(&shop->scrollBar, 1);
+                        if (hit)
+                            ScrollBar_ToEnd(&shop->scrollBar);
+                        else
+                            ScrollBar_ScrollUp(&shop->scrollBar, 1);
                     }
                 }
             }
@@ -125,7 +183,8 @@ extern "C" void Shop_UpdateItemList(Shop *shop)
         } else {
             int n = Item_CountOwned();
             int m = n;
-            if (m >= 8) m = 7;
+            if (m >= 8)
+                m = 7;
             if (n < 7) {
                 MenuInput_ScrollList(&r.scroll, &r.row, n, m);
             } else {
@@ -135,11 +194,15 @@ extern "C" void Shop_UpdateItemList(Shop *shop)
                     r.scroll = shop->cursor.index - shop->cursor.row;
                     r.row = shop->cursor.row;
                     if (k == 2) {
-                        if (hit) ScrollBar_ToTop(&shop->scrollBar);
-                        else ScrollBar_ScrollDown(&shop->scrollBar, 1);
+                        if (hit)
+                            ScrollBar_ToTop(&shop->scrollBar);
+                        else
+                            ScrollBar_ScrollDown(&shop->scrollBar, 1);
                     } else if (k == 1) {
-                        if (hit) ScrollBar_ToEnd(&shop->scrollBar);
-                        else ScrollBar_ScrollUp(&shop->scrollBar, 1);
+                        if (hit)
+                            ScrollBar_ToEnd(&shop->scrollBar);
+                        else
+                            ScrollBar_ScrollUp(&shop->scrollBar, 1);
                     }
                 }
             }
@@ -164,8 +227,10 @@ extern "C" void Shop_UpdateItemList(Shop *shop)
         shop->itemListReady = 1;
         if (Layout_IsMotionStop(&shop->listLayout)) {
             ShopParams *q = &shop->params;
-            if (q->itemCategory < 0 && q->itemId < 0) Shop_SetState(&shop->state, Shop_UpdateCategoryMenu_method, 0);
-            else Shop_SetPhase(&shop->state, 10);
+            if (q->itemCategory < 0 && q->itemId < 0)
+                Shop_SetState(&shop->state, Shop_UpdateCategoryMenu_method, 0);
+            else
+                Shop_SetPhase(&shop->state, 10);
         }
         break;
     case 8:
@@ -179,7 +244,8 @@ extern "C" void Shop_UpdateItemList(Shop *shop)
         break;
     case 9:
         shop->itemListReady = 1;
-        if (!shop->dialog.state) Shop_SetPhase(&shop->state, 3);
+        if (!shop->dialog.state)
+            Shop_SetPhase(&shop->state, 3);
         break;
     case 10:
         Layout_PlayMotion(&shop->listLayout, 1, 1, 0);
@@ -191,8 +257,10 @@ extern "C" void Shop_UpdateItemList(Shop *shop)
     case 11:
         if (Layout_IsMotionStop(&shop->listLayout)) {
             ShopParams *q = &shop->params;
-            if (q->selling == 0) Shop_SetPhase(&shop->state, 12);
-            else Shop_SetPhase(&shop->state, 13);
+            if (q->selling == 0)
+                Shop_SetPhase(&shop->state, 12);
+            else
+                Shop_SetPhase(&shop->state, 13);
         }
         shop->confirmOpen = 1;
         break;
@@ -218,13 +286,14 @@ extern "C" void Shop_UpdateItemList(Shop *shop)
             cancel = true;
         } else {
             if (e) {
-            int old = q->quantity;
-            Shop_UpdateCount(shop, n, e->buyPrice, e->a, e->b);
-            ShopParams r = shop->params;
-            int cnt = r.quantity;
-            if (g_Save.money - e->buyPrice * cnt < 0) r.quantity = old;
-            Shop_SetParam(&shop->state, &r);
-            shop->confirmOpen = 1;
+                int old = q->quantity;
+                Shop_UpdateCount(shop, n, e->buyPrice, e->a, e->b);
+                ShopParams r = shop->params;
+                int cnt = r.quantity;
+                if (g_Save.money - e->buyPrice * cnt < 0)
+                    r.quantity = old;
+                Shop_SetParam(&shop->state, &r);
+                shop->confirmOpen = 1;
             }
         }
         if (done) {

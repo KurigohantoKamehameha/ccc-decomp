@@ -5,7 +5,9 @@ int ObjectiveTimer_IsPlayerMoving(void);
 void Field_ShowObjective(void);
 int DungeonNext_Get(void);
 void DungeonNext_Hide(int);
-void ObjectiveTimer_Update(void) {
+
+void ObjectiveTimer_Update(void)
+{
     switch (g_ObjectiveTimerState) {
     case 0:
         g_ObjectiveTimerState = 1;

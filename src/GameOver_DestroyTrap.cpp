@@ -1,1 +1,5 @@
-extern "C" void GameOver_DestroyTrap(void){ for(;;); }
+extern "C" void GameOver_DestroyTrap(void)
+{
+    for (;;)
+        ;
+}

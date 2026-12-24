@@ -1,11 +1,11 @@
 #include "game/motion_set.h"
 #include "game/motion.h"
+
 struct Group {
     int f0;
     struct Motion *items;
     int count;
 };
-
 
 void Model_EnableBoneOffsets(void *);
 void Model_SetRootMode(void *, int);
@@ -14,11 +14,14 @@ void Model_ClearMotions(void *);
 void Model_AddMotion(void *, struct Motion *);
 void Model_PlayMotion(void *, int, int, int, unsigned char, float);
 void UvAnimPak_Play(void *, void *, int, float);
-int MotionSet_PlayFrom(struct MotionSet *s, struct MotionSet *tbl, int idx, int id, int unused4, int flag5, float f12) {
+
+int MotionSet_PlayFrom(struct MotionSet *s, struct MotionSet *tbl, int idx, int id, int unused4, int flag5, float f12)
+{
     struct Motion *found = 0;
     int ret;
     int i, end;
-    if (!s || !tbl) return 0;
+    if (!s || !tbl)
+        return 0;
     ret = 1;
     if (idx == -1) {
         i = 0;
@@ -52,7 +55,8 @@ int MotionSet_PlayFrom(struct MotionSet *s, struct MotionSet *tbl, int idx, int 
         Model_ClearMotions(s->model);
         Model_AddMotion(s->model, found);
         Model_PlayMotion(s->model, 0, 0, s->flags & 1, (s->flags & 4) != 0, f12);
-        if (s->uvAnims) goto do_fc;
+        if (s->uvAnims)
+            goto do_fc;
         goto do_clear;
     }
     return ret;

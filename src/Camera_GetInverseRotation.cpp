@@ -3,6 +3,7 @@
 #include "game/camera.h"
 extern "C" void Mat4_Inverse(Mat4 *, Mat4 *);
 extern "C" void *memcpy(void *, const void *, unsigned int);
+
 extern "C" Mat4 *Camera_GetInverseRotation(Camera *c)
 {
     Camera_GetView(c);

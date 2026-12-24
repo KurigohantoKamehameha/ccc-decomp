@@ -1,6 +1,13 @@
-typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
-typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
-typedef long long s64; typedef unsigned long long u64;
+typedef int s32;
+typedef unsigned int u32;
+typedef short s16;
+typedef unsigned short u16;
+typedef signed char s8;
+typedef unsigned char u8;
+typedef float f32;
+typedef double f64;
+typedef long long s64;
+typedef unsigned long long u64;
 
 typedef s32 M2C_UNK;
 
@@ -10,7 +17,8 @@ extern "C" {
 M2C_UNK memcpy(s32, s32, s32);
 s32 strlen(s32);
 
-void Install_SetTitleId(s32 arg0, s32 arg1) {
+void Install_SetTitleId(s32 arg0, s32 arg1)
+{
     if (arg1 != 0) {
         memcpy(arg0 + 0x34, arg1, strlen(arg1));
     }

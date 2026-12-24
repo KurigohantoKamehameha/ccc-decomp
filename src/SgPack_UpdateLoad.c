@@ -4,6 +4,7 @@ extern int Pak_Request(SgPack *, int, int, int, int);
 extern int Pak_PendingCount(void);
 extern int TexBank_Load(char *, int, int);
 extern void SgPack_Release(void);
+
 void SgPack_UpdateLoad(SgPack *pack)
 {
     switch (pack->state) {

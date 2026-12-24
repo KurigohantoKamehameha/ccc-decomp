@@ -1,9 +1,25 @@
 #include "game/layout.h"
 #include "game/main_menu.h"
-struct P { int a, b; };
 
-extern struct P MainMenu_UpdateMain_method2; void Surface_Ctor(void *); void Gauge_Ctor(void *);
-void LayoutSet_Ctor(struct MainMenu *); void Layout_Init(Layout *); void __vec_new(void *, int, int, void *); void FileBuf_Ctor(void *); void MainMenuItemPage_Ctor(void *); void MainMenuSavePage_Ctor(void *); void MainMenuStatusPage_Ctor(void *); void MainMenuEquipPage_Ctor(void *); void MainMenuSgPage_Ctor(void *); void MainMenuState_Ctor(void *); void MainMenu_SetStateRef(void *, struct P *, void *);
+struct P {
+    int a, b;
+};
+
+extern struct P MainMenu_UpdateMain_method2;
+void Surface_Ctor(void *);
+void Gauge_Ctor(void *);
+void LayoutSet_Ctor(struct MainMenu *);
+void Layout_Init(Layout *);
+void __vec_new(void *, int, int, void *);
+void FileBuf_Ctor(void *);
+void MainMenuItemPage_Ctor(void *);
+void MainMenuSavePage_Ctor(void *);
+void MainMenuStatusPage_Ctor(void *);
+void MainMenuEquipPage_Ctor(void *);
+void MainMenuSgPage_Ctor(void *);
+void MainMenuState_Ctor(void *);
+void MainMenu_SetStateRef(void *, struct P *, void *);
+
 struct MainMenu *MainMenu_Ctor(struct MainMenu *menu)
 {
     struct P t, u;

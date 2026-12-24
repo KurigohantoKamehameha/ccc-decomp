@@ -1,5 +1,6 @@
 #include "game/save.h"
 #include "game/mob.h"
+
 typedef struct {
     char pad00[0x48];
     Mob *statusMob;
@@ -28,7 +29,9 @@ extern void Mob_SetPartImage(void *, int, int, int);
 extern void Task_AddChild(void *, Obj *);
 extern void Task_SetPriority(Obj *, int);
 extern void Task_SetEnabled(Obj *, int);
-void DungeonHud_SetupLayout(Obj *s) {
+
+void DungeonHud_SetupLayout(Obj *s)
+{
     int p;
     int texId;
     FileBuf_Load(s->file, D_089BBD98);

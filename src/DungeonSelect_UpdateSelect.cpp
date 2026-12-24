@@ -1,11 +1,37 @@
 #include "game/screen_state.h"
 #include "game/layout.h"
 
-struct Msg { int a; int b; unsigned char c; Msg(const Msg &o) : a(o.a), b(o.b), c(o.c) {} };
-struct SM { char p[16]; int v; Msg m; };
+struct Msg {
+    int a;
+    int b;
+    unsigned char c;
 
-struct Ent { char p[96]; int chapter, area, clearedArea, altArea, altClearedArea, entry, clearedEntry; char q[16]; int altFlag; };
-struct C { char p[80]; Layout a, b; SM sm; char q[0x2F0 - 0x130]; float scrollX, scrollY; char r[20]; int requestArea, requestEntry, chapter; };
+    Msg(const Msg &o) : a(o.a), b(o.b), c(o.c) {}
+};
+
+struct SM {
+    char p[16];
+    int v;
+    Msg m;
+};
+
+struct Ent {
+    char p[96];
+    int chapter, area, clearedArea, altArea, altClearedArea, entry, clearedEntry;
+    char q[16];
+    int altFlag;
+};
+
+struct C {
+    char p[80];
+    Layout a, b;
+    SM sm;
+    char q[0x2F0 - 0x130];
+    float scrollX, scrollY;
+    char r[20];
+    int requestArea, requestEntry, chapter;
+};
+
 extern "C" {
 extern const MethodPtr DungeonSelect_UpdateOpen_method;
 extern const char D_089BCAA0[1];
@@ -28,6 +54,7 @@ Ent *DungeonSelect_GetFloor(C *, int);
 int DungeonSelect_IsFloorCleared(C *, int);
 int Flag_Get(int);
 }
+
 extern "C" void DungeonSelect_UpdateSelect(C *c)
 {
     Msg g = c->sm.m;
@@ -41,16 +68,19 @@ extern "C" void DungeonSelect_UpdateSelect(C *c)
             DungeonSelect_SetPhase(&c->sm, 1);
         } else {
             int m = DungeonSelect_CountOpenFloors(c) - 1;
-            if (m < 0) m = 0;
+            if (m < 0)
+                m = 0;
             if (MenuInput_SelectUpDown(&g.a, m, 0, 1)) {
                 Ent *e = DungeonSelect_GetFloor(c, g.a);
                 if (e) {
                     DungeonSelect_RefreshFloors(c, g.a);
                     if (c->chapter != e->chapter) {
                         int back = 0;
-                        if (e->chapter < c->chapter) back = 1;
+                        if (e->chapter < c->chapter)
+                            back = 1;
                         c->chapter = e->chapter;
-                        if (back == 1) c->scrollY = c->chapter * -40.0f;
+                        if (back == 1)
+                            c->scrollY = c->chapter * -40.0f;
                         Layout_PlayMotion(&c->a, 1, 1, back);
                         Layout_ResetStep(&c->a);
                         DungeonSelect_SetPhase(&c->sm, 4);
@@ -63,13 +93,16 @@ extern "C" void DungeonSelect_UpdateSelect(C *c)
         if (Layout_IsMotionStopAt(&c->a, 1)) {
             Layout_PlayMotion(&c->a, 1, 1, 0);
             Layout_SetStep(&c->a, 0);
-            if (c->chapter > 0) c->scrollY = c->chapter * -40.0f;
-            else if (c->chapter == 0) c->scrollY = 0.0f;
+            if (c->chapter > 0)
+                c->scrollY = c->chapter * -40.0f;
+            else if (c->chapter == 0)
+                c->scrollY = 0.0f;
             DungeonSelect_SetPhase(&c->sm, 0);
         }
         break;
     case 1:
-        if (Layout_IsMotionStop(&c->b)) DungeonSelect_SetPhase(&c->sm, 2);
+        if (Layout_IsMotionStop(&c->b))
+            DungeonSelect_SetPhase(&c->sm, 2);
         break;
     case 2:
         if (MenuInput_IsCrossPressed(1)) {
@@ -79,7 +112,8 @@ extern "C" void DungeonSelect_UpdateSelect(C *c)
             Ent *e = DungeonSelect_GetFloor(c, g.a);
             if (e) {
                 int v = g.b == 0 ? e->area : e->clearedArea;
-                if (Flag_Get(e->altFlag)) v = g.b == 0 ? e->altArea : e->altClearedArea;
+                if (Flag_Get(e->altFlag))
+                    v = g.b == 0 ? e->altArea : e->altClearedArea;
                 c->requestArea = v;
                 c->requestEntry = g.b == 0 ? e->entry : e->clearedEntry;
                 DungeonSelect_SetState(&c->sm, DungeonSelect_UpdateOpen_method, 0);

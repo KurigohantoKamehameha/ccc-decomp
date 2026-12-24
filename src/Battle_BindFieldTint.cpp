@@ -1,8 +1,14 @@
 extern "C" {
 #include "game/battle.h"
-struct Src { char p[0x74]; int link; };
+
+struct Src {
+    char p[0x74];
+    int link;
+};
+
 int BattleEffect_GetFieldSlot(void);
 Src *BattleEffect_GetField(int);
+
 void Battle_BindFieldTint(Battle *battle)
 {
     int m = BattleEffect_GetFieldSlot();

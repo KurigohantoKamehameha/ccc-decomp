@@ -2,6 +2,7 @@ extern "C" {
 
 #include "game/actor_contributions.h"
 #include "game/battle_unit.h"
+
 static inline int SumForSlot(BattleUnit *actor, int slotId, int kind)
 {
     Contributions group;
@@ -42,5 +43,4 @@ float BattleUnit_GetAttackMod(BattleUnit *actor, int slot)
     unsigned int value = (bonus + flat);
     return (int)(value + extra - reduction + bonus32) + penalty * -0.125f;
 }
-
 }

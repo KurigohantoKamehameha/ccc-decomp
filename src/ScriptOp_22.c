@@ -2,6 +2,7 @@
 #include "game/funcs.h"
 #include "game/script.h"
 void RenderTask_AnimateScale(Script *s, int a, int b, int c, int d, int e, int mode);
+
 int *ScriptOp_22(Script *s)
 {
     int *pc = s->pc;

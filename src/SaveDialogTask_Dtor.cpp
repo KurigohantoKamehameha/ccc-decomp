@@ -2,5 +2,15 @@
 #include "game/funcs.h"
 #include "game/save_dialog_task.h"
 extern "C" char SaveDialogTask_vtable[1];
-extern "C" void SaveDialog_Dtor(SaveDialog*, int);
-extern "C" void SaveDialogTask_Dtor(SaveDialogTask* w, int flag){ if (w) { w->vtable = SaveDialogTask_vtable; SaveDialog_Dtor(((SaveDialog *)&w->dialog), 2); Task_Dtor(w, 0); if (flag & 1) Mem_Free(w); } }
+extern "C" void SaveDialog_Dtor(SaveDialog *, int);
+
+extern "C" void SaveDialogTask_Dtor(SaveDialogTask *w, int flag)
+{
+    if (w) {
+        w->vtable = SaveDialogTask_vtable;
+        SaveDialog_Dtor(((SaveDialog *)&w->dialog), 2);
+        Task_Dtor(w, 0);
+        if (flag & 1)
+            Mem_Free(w);
+    }
+}

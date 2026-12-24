@@ -4,7 +4,10 @@
 extern "C" {
 #endif
 
-typedef struct Tex { int pad0[3]; Palette *clut; } Tex;
+typedef struct Tex {
+    int pad0[3];
+    Palette *clut;
+} Tex;
 
 extern int g_CurrentBlend;
 extern int g_RecolorMode;
@@ -16,14 +19,18 @@ void sceGuClutMode(int, int, int, int);
 int TexRef_GetClutBlocks(TexRef *);
 void sceGuClutLoad(int, const void *);
 void sceGuBlendFunc(int, int, int, int, int);
-void Gfx_BindTexture(TexRef *o, int mode) {
-    int *cur = &g_CurrentBlend; int newBlend = mode & 0xFF00;
+
+void Gfx_BindTexture(TexRef *o, int mode)
+{
+    int *cur = &g_CurrentBlend;
+    int newBlend = mode & 0xFF00;
     if (o) {
         if (o->flags & 4) {
             if (g_RecolorMode != -1) {
                 void *p = func_089966EC(0x10, TexRef_GetClutSize(o));
                 if (p) {
-                    if (o->flags & 4) Gfx_RecolorClut(((Tex *)o->texture), 0xFF, p, ((Tex *)o->texture)->clut->colors);
+                    if (o->flags & 4)
+                        Gfx_RecolorClut(((Tex *)o->texture), 0xFF, p, ((Tex *)o->texture)->clut->colors);
                     sceGuClutMode(((Tex *)o->texture)->clut->format, 0, 0xFF, 0);
                     sceGuClutLoad(TexRef_GetClutBlocks(o), p);
                 }
@@ -41,10 +48,18 @@ void Gfx_BindTexture(TexRef *o, int mode) {
     if (newBlend != g_CurrentBlend) {
         g_CurrentBlend = newBlend;
         switch (newBlend) {
-        case 0x100: sceGuBlendFunc(0, 2, 10, 0, -1); break;
-        case 0x200: sceGuBlendFunc(2, 2, 10, 0, -1); break;
-        case 0x300: sceGuBlendFunc(1, 2, 0, 0, 0); break;
-        default: sceGuBlendFunc(0, 2, 3, 0, 0); break;
+        case 0x100:
+            sceGuBlendFunc(0, 2, 10, 0, -1);
+            break;
+        case 0x200:
+            sceGuBlendFunc(2, 2, 10, 0, -1);
+            break;
+        case 0x300:
+            sceGuBlendFunc(1, 2, 0, 0, 0);
+            break;
+        default:
+            sceGuBlendFunc(0, 2, 3, 0, 0);
+            break;
         }
     }
 }

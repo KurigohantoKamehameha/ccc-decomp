@@ -11,7 +11,6 @@ extern int Osioki_SetState();
 void Osioki_Unload(Osioki *screen)
 
 {
-
     Layout_Release((void *)((char *)&screen->startLayout));
     Layout_Release((void *)((char *)&screen->cursorLayout));
     Layout_Release((void *)((char *)&screen->selectLayout));

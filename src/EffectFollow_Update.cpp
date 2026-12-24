@@ -1,17 +1,63 @@
 #include "game/vec.h"
 
-struct Mat { float m[12]; Vec2WA t; };
-struct Src { virtual void f0(); virtual Vec2WA Get(); };
-struct Node { char p[0x30]; float x, y, z; };
-struct Unit { char p[0x40]; Mat matrix; char q[0x124]; void *model; char r[0x94]; signed char state, flags; short node; };
-struct Group { char p[0xE0]; char list[4]; };
-struct Ent { char p[8]; short emitterIds[1]; char q[0x41]; unsigned char emitterCount; };
-struct Eff { char p[0x92]; short trackIds[32]; };
+struct Mat {
+    float m[12];
+    Vec2WA t;
+};
+
+struct Src {
+    virtual void f0();
+    virtual Vec2WA Get();
+};
+
+struct Node {
+    char p[0x30];
+    float x, y, z;
+};
+
+struct Unit {
+    char p[0x40];
+    Mat matrix;
+    char q[0x124];
+    void *model;
+    char r[0x94];
+    signed char state, flags;
+    short node;
+};
+
+struct Group {
+    char p[0xE0];
+    char list[4];
+};
+
+struct Ent {
+    char p[8];
+    short emitterIds[1];
+    char q[0x41];
+    unsigned char emitterCount;
+};
+
+struct Eff {
+    char p[0x92];
+    short trackIds[32];
+};
+
 extern "C" {
 extern Src *g_EffectFollowTarget;
-void Vfpu_Mat4Identity(Mat *); void EffectContext_UpdateFrustum(void); void EffectContext_BeginUpdate(Eff *); Ent *EffectTrackPool_Get(int); Group *EmitterPool_Get(int);
-Unit *ParticleList_First(void *); Unit *ParticleList_Next(void *); void Vfpu_Mat4Copy(Mat *, Mat *); Node *ParticlePool_GetMatrix(int);
-void EffectModel_SetScale(void *, float, float, float); void EffectModel_SetRotation(void *, Node *); void EffectModel_UpdateMatrix(void *); void Emitter_BuildQuads(Group *);
+void Vfpu_Mat4Identity(Mat *);
+void EffectContext_UpdateFrustum(void);
+void EffectContext_BeginUpdate(Eff *);
+Ent *EffectTrackPool_Get(int);
+Group *EmitterPool_Get(int);
+Unit *ParticleList_First(void *);
+Unit *ParticleList_Next(void *);
+void Vfpu_Mat4Copy(Mat *, Mat *);
+Node *ParticlePool_GetMatrix(int);
+void EffectModel_SetScale(void *, float, float, float);
+void EffectModel_SetRotation(void *, Node *);
+void EffectModel_UpdateMatrix(void *);
+void Emitter_BuildQuads(Group *);
+
 int EffectFollow_Update(Eff *eff)
 {
     Mat m;

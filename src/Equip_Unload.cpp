@@ -3,8 +3,9 @@
 extern "C" char g_EquipText[];
 extern "C" char EquipMenu_ReleasePack_method[];
 extern "C" int MenuIndicator_Release(int);
-extern "C" int FileRef_Free(void*);
+extern "C" int FileRef_Free(void *);
 extern "C" int ResTable_Remove(int);
+
 extern "C" int Equip_Unload(EquipMenu *menu)
 {
     MenuIndicator_Release(((int)&menu->indicator));

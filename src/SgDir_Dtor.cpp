@@ -8,6 +8,7 @@ extern "C" void __vec_delete(void *, int, int, void *, int, int);
 extern "C" void SgDirState_Dtor(void *, int);
 extern "C" void Surface_Dtor(void);
 extern "C" void Mem_Free(void *);
+
 extern "C" void SgDir_Dtor(struct SgDir *dir, int f)
 {
     if (dir) {
@@ -17,6 +18,7 @@ extern "C" void SgDir_Dtor(struct SgDir *dir, int f)
         __vec_delete(((char *)&dir->icons), 4, 0x50, Surface_Dtor, 0, 0);
         Layout_Delete(((char *)&dir->layout), 2);
         Task_Dtor(dir, 0);
-        if (f & 1) Mem_Free(dir);
+        if (f & 1)
+            Mem_Free(dir);
     }
 }

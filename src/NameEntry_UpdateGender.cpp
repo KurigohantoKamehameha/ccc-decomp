@@ -2,10 +2,28 @@
 
 extern "C" {
 #include "game/name_request.h"
-struct S { char p[0x60]; Layout lay; char padC0[0x1E8]; char seq[0x10]; int state; NameRequest req; };
+
+struct S {
+    char p[0x60];
+    Layout lay;
+    char padC0[0x1E8];
+    char seq[0x10];
+    int state;
+    NameRequest req;
+};
+
 extern const char NameEntry_UpdateName_method[1];
-void NameEntry_SetPhase(void *, int); void NameEntry_SetState(void *, const char *, int); void Layout_PlayMotion(Layout *, int, int, int); int Layout_IsMotionStop(Layout *); void Layout_ReverseMotion(Layout *);
-int MenuInput_IsCirclePressed(int); int MenuInput_IsLPressed(int); int MenuInput_IsLeftPressed(int); int MenuInput_IsRPressed(int); int MenuInput_IsRightPressed(int);
+void NameEntry_SetPhase(void *, int);
+void NameEntry_SetState(void *, const char *, int);
+void Layout_PlayMotion(Layout *, int, int, int);
+int Layout_IsMotionStop(Layout *);
+void Layout_ReverseMotion(Layout *);
+int MenuInput_IsCirclePressed(int);
+int MenuInput_IsLPressed(int);
+int MenuInput_IsLeftPressed(int);
+int MenuInput_IsRPressed(int);
+int MenuInput_IsRightPressed(int);
+
 void NameEntry_UpdateGender(S *s)
 {
     switch (s->state) {
@@ -40,41 +58,40 @@ void NameEntry_UpdateGender(S *s)
             }
         }
         break;
-    case 2:
-        {
-            NameRequest r;
-            int i;
-            r.index = s->req.index;
-            for (i = 0; i < 12; ++i)
-                r.last[i] = s->req.last[i];
-            for (i = 0; i < 12; ++i)
-                r.first[i] = s->req.first[i];
-            for (i = 0; i < 12; ++i)
-                r.nick[i] = s->req.nick[i];
-            r.x = s->req.x;
-            r.y = s->req.y;
-            NameRequest *pr = &r;
-            int moved = 0;
-            if (MenuInput_IsLPressed(0) || MenuInput_IsLeftPressed(0)) {
-                if (r.index == 1) {
-                    Layout_ReverseMotion(&s->lay);
-                    r.index = 0;
-                    moved = 1;
-                    Se_Play(2);
-                }
-            } else if (MenuInput_IsRPressed(0) || MenuInput_IsRightPressed(0)) {
-                if (r.index == 0) {
-                    Layout_ReverseMotion(&s->lay);
-                    moved = 1;
-                    r.index = moved;
-                    Se_Play(2);
-                }
+    case 2: {
+        NameRequest r;
+        int i;
+        r.index = s->req.index;
+        for (i = 0; i < 12; ++i)
+            r.last[i] = s->req.last[i];
+        for (i = 0; i < 12; ++i)
+            r.first[i] = s->req.first[i];
+        for (i = 0; i < 12; ++i)
+            r.nick[i] = s->req.nick[i];
+        r.x = s->req.x;
+        r.y = s->req.y;
+        NameRequest *pr = &r;
+        int moved = 0;
+        if (MenuInput_IsLPressed(0) || MenuInput_IsLeftPressed(0)) {
+            if (r.index == 1) {
+                Layout_ReverseMotion(&s->lay);
+                r.index = 0;
+                moved = 1;
+                Se_Play(2);
             }
-            if (!moved && Layout_IsMotionStop(&s->lay) == 1)
-                NameEntry_SetPhase(s->seq, 1);
-            NameEntry_SetParam(s->seq, &r);
-            break;
+        } else if (MenuInput_IsRPressed(0) || MenuInput_IsRightPressed(0)) {
+            if (r.index == 0) {
+                Layout_ReverseMotion(&s->lay);
+                moved = 1;
+                r.index = moved;
+                Se_Play(2);
+            }
         }
+        if (!moved && Layout_IsMotionStop(&s->lay) == 1)
+            NameEntry_SetPhase(s->seq, 1);
+        NameEntry_SetParam(s->seq, &r);
+        break;
+    }
     case 3:
         if (Layout_IsMotionStop(&s->lay) == 1)
             NameEntry_SetState(s->seq, NameEntry_UpdateName_method, 0);

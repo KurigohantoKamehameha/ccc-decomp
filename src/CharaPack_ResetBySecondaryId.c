@@ -2,6 +2,7 @@
 
 extern void CharaPackEntry_Ctor(CharaPackEntry *);
 extern void CharaPackEntry_Dtor(CharaPackEntry *, int);
+
 void CharaPack_ResetBySecondaryId(int id)
 {
     CharaPackEntry tmp;

@@ -10,6 +10,7 @@ extern char D_08A1FE1C[1];
 int strlen(const char *s);
 int sprintf(char *buf, const char *fmt, ...);
 void *memset(void *p, int c, unsigned int n);
+
 void BgField_ReleaseSubMapPak(FieldMapPack *o)
 {
     FieldDirectory d;

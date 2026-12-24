@@ -2,6 +2,7 @@ struct T;
 extern "C" struct T *g_Sg;
 extern "C" void *Mem_New(unsigned);
 extern "C" void Sg_Ctor(struct T *, int, int);
+
 extern "C" bool Sg_Open(int a, int b)
 {
     if (!g_Sg) {

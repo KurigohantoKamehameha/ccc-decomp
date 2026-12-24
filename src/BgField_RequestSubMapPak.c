@@ -8,6 +8,7 @@ void FieldDirectory_Dtor(FieldDirectory *d, int a);
 void Field_MakeSubMapPakName(FieldMapPack *o, int path, char *out, int a, int b);
 void *memset(void *p, int c, unsigned int n);
 void *memcpy(void *d, const void *s, unsigned int n);
+
 void BgField_RequestSubMapPak(FieldMapPack *o, int path, int a, int b)
 {
     FieldDirectory d;

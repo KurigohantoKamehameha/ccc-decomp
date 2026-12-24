@@ -1,9 +1,33 @@
 #include "game/battle.h"
 
-struct In { char pad0[0x1B90]; int charaId; };
-struct Un { char pad0[0x18]; int kind; };
-struct Ut { In* actor; char pad4[0x4]; Un* master; char padC[0xC]; int kind; };
-struct Ls { Ut *u[4]; Ut *At(int i) const { if (i < 0 || i >= 4) return 0; return u[i]; } };
+struct In {
+    char pad0[0x1B90];
+    int charaId;
+};
+
+struct Un {
+    char pad0[0x18];
+    int kind;
+};
+
+struct Ut {
+    In *actor;
+    char pad4[0x4];
+    Un *master;
+    char padC[0xC];
+    int kind;
+};
+
+struct Ls {
+    Ut *u[4];
+
+    Ut *At(int i) const
+    {
+        if (i < 0 || i >= 4)
+            return 0;
+        return u[i];
+    }
+};
 
 extern "C" int Battle_GetStoryVoice(Battle *battle)
 {

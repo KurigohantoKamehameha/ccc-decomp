@@ -1,13 +1,20 @@
 #include "game/event_res.h"
 
-
 extern char D_089BD700[1];
-unsigned int strlen(const char *); void *memset(void *, int, unsigned int); int sprintf(char *, const char *, ...);
-void Pak_ReleaseByName(char *); void Pak_Release(char *); void EventRes_ClearName(EventRes *, char *); void EventRes_CopyName(EventRes *, char *, char *);
-void EventRes_ReleasePaks(EventRes *o) {
+unsigned int strlen(const char *);
+void *memset(void *, int, unsigned int);
+int sprintf(char *, const char *, ...);
+void Pak_ReleaseByName(char *);
+void Pak_Release(char *);
+void EventRes_ClearName(EventRes *, char *);
+void EventRes_CopyName(EventRes *, char *, char *);
+
+void EventRes_ReleasePaks(EventRes *o)
+{
     char p1[256], p2[256];
     int i, j, k, m;
-    for (i = 0; i < 15; i++) EventRes_ClearName(o, o->files3[i].name);
+    for (i = 0; i < 15; i++)
+        EventRes_ClearName(o, o->files3[i].name);
     j = 0;
     for (k = 0; k < 15; k++) {
         if (strlen(o->files2[k].name) && j < 15) {
@@ -18,7 +25,8 @@ void EventRes_ReleasePaks(EventRes *o) {
             EventRes_CopyName(o, o->files3[j].name, o->files[k].name);
             j++;
         }
-        if (j >= 15) break;
+        if (j >= 15)
+            break;
     }
     for (m = 0; m < 15; m++) {
         if (strlen(o->files2[m].name)) {

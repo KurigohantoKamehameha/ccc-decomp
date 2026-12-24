@@ -12,7 +12,7 @@ void GameCamera_StepRoll(GameCamera *camera)
 
     temp_a0 = camera->rollFrames;
     if (temp_a0 > 0) {
-        camera->rollFrames = (int) (temp_a0 - 1);
+        camera->rollFrames = (int)(temp_a0 - 1);
         GameCamera_SetRoll(GameCamera_GetRoll(camera) + camera->rollStep, camera);
     }
 }

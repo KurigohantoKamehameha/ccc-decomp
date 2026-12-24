@@ -1,12 +1,33 @@
 #include "game/mob.h"
 
-struct WideKey { int time; char p4[0x30]; };
-struct Key { int time; char p4[0x24]; };
-struct Channel { int count; Key *keys; };
-struct Track { short flags; char p2[0xA]; Channel *channels; };
+struct WideKey {
+    int time;
+    char p4[0x30];
+};
 
-template <class T> static inline T *KeyAt(void *keys, unsigned int i) { return (T *)keys + i; }
-extern "C" void Mob_FindKeys(Mob *s, Track *track, int idx, void **prev, void **next, int time, int *prevOffset, int *nextOffset)
+struct Key {
+    int time;
+    char p4[0x24];
+};
+
+struct Channel {
+    int count;
+    Key *keys;
+};
+
+struct Track {
+    short flags;
+    char p2[0xA];
+    Channel *channels;
+};
+
+template <class T> static inline T *KeyAt(void *keys, unsigned int i)
+{
+    return (T *)keys + i;
+}
+
+extern "C" void Mob_FindKeys(
+    Mob *s, Track *track, int idx, void **prev, void **next, int time, int *prevOffset, int *nextOffset)
 {
     int i;
     void *a = 0, *b = 0;

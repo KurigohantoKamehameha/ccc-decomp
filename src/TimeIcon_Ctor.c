@@ -42,7 +42,8 @@ Menu *TimeIcon_Ctor(Menu *menu)
     Layout *layout = &menu->layout;
     Layout_Init(layout);
     __vec_new(menu->icons, 3, sizeof(Icon), Surface_Ctor);
-    if (!LayoutRes_Load(s_interface_cmn_i_con_tim_dat, 33, 1)) return menu;
+    if (!LayoutRes_Load(s_interface_cmn_i_con_tim_dat, 33, 1))
+        return menu;
     Layout_Setup(layout, 33, 0, 16, 1, 1);
     Layout_ShowPartNamed(layout, g_TimeIconPart, 0);
     Layout_SetFlags(layout, g_LayoutHidden);

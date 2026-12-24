@@ -5,6 +5,7 @@
 
 extern ScreenBreak g_ScreenBreak;
 int Random_Next(void);
+
 void ScreenBreak_UpdateQuads(void)
 {
     int i;
@@ -28,12 +29,15 @@ void ScreenBreak_UpdateQuads(void)
             g_ScreenBreak.work->blue[i] -= 0x20;
         }
         if (g_ScreenBreak.holdFrames < g_ScreenBreak.frame) {
-            v = g_ScreenBreak.work->alpha[i] - g_ScreenBreak.work->alpha[i] / (g_ScreenBreak.duration - g_ScreenBreak.frame);
+            v = g_ScreenBreak.work->alpha[i] -
+                g_ScreenBreak.work->alpha[i] / (g_ScreenBreak.duration - g_ScreenBreak.frame);
             if (v < 0)
                 v = 0;
             g_ScreenBreak.work->alpha[i] = v;
-            Vfpu_Vec3Add(&g_ScreenBreak.work->rotation[i], &g_ScreenBreak.work->rotation[i], &g_ScreenBreak.work->spin[i]);
-            Vfpu_Vec3Add(&g_ScreenBreak.work->position[i], &g_ScreenBreak.work->position[i], &g_ScreenBreak.work->velocity[i]);
+            Vfpu_Vec3Add(
+                &g_ScreenBreak.work->rotation[i], &g_ScreenBreak.work->rotation[i], &g_ScreenBreak.work->spin[i]);
+            Vfpu_Vec3Add(
+                &g_ScreenBreak.work->position[i], &g_ScreenBreak.work->position[i], &g_ScreenBreak.work->velocity[i]);
         }
     }
 }

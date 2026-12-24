@@ -1,7 +1,16 @@
 #include "game/layout.h"
 #include "game/save_menu.h"
 #include "game/part_id.h"
-struct Color { unsigned char r, g, b, a; Color() {} Color(int x) { *(int *)this = x; } int V() const { return *(const int *)this; } };
+
+struct Color {
+    unsigned char r, g, b, a;
+
+    Color() {}
+
+    Color(int x) { *(int *)this = x; }
+
+    int V() const { return *(const int *)this; }
+};
 
 extern "C" {
 extern const char *D_08A2933C, *g_MenuCursorPart;
@@ -28,6 +37,7 @@ void Layout_SetPriority(Layout *, int);
 void SaveMenu_SetPhase(void *, int);
 int Layout_IsMotionStop(Layout *);
 void SaveMenu_SetState(void *, const char *, int);
+
 void SaveMenu_UpdateOpen(SaveMenu *menu)
 {
     switch (menu->state.phase) {

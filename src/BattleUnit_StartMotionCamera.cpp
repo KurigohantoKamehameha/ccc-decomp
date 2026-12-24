@@ -5,6 +5,7 @@ extern "C" GameCamera *g_Camera;
 extern "C" int CamBank_Find(void *);
 extern "C" void BattleUnit_GetForward(BattleUnit *, Vec3W *), GameCamera_SetMode(GameCamera *, int, void *);
 extern "C" float Vec3_YawDiff(Vec3W *, Vec3W *);
+
 extern "C" void BattleUnit_StartMotionCamera(BattleUnit *unit)
 {
     int target = CamBank_Find(((void *)unit->camBank));

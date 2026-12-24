@@ -1,6 +1,7 @@
 #include "game/unit_events.h"
 
 extern "C" void BattleUnit_SetZoom(BattleUnit *, int, int, int, float);
+
 extern "C" int BattleUnit_RunZoomEvents(BattleUnit *unit)
 {
     if (unit->events1234.size()) {
@@ -11,7 +12,8 @@ extern "C" int BattleUnit_RunZoomEvents(BattleUnit *unit)
                 UnitEvent1234 e = *it;
                 BattleUnit_SetZoom(unit, e.a, e.c, e.cond, e.f);
                 it = unit->events1234.erase(it);
-            } else ++it;
+            } else
+                ++it;
         }
     }
     return 0;

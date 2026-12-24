@@ -1,6 +1,7 @@
 extern "C" bool InfoMatrix_GetNameImage(int a, int i, int *part, int *w)
 {
-    if (i < 0) return 0;
+    if (i < 0)
+        return 0;
     switch (i) {
     case 0:
     case 1:

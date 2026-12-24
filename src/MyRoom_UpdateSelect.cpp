@@ -1,11 +1,31 @@
 #include "game/save.h"
 #include "game/layout.h"
 #include "game/actor_funcs.h"
-struct PMF { short d; short i; void *f; };
 
-struct Info { int a, b, c, d, e, f; unsigned char g; Info(const Info &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), f(o.f), g(o.g) {} };
-struct SM { char p[16]; int v; Info m; };
-struct Item { char p[0x1C]; int cmd; };
+struct PMF {
+    short d;
+    short i;
+    void *f;
+};
+
+struct Info {
+    int a, b, c, d, e, f;
+    unsigned char g;
+
+    Info(const Info &o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), f(o.f), g(o.g) {}
+};
+
+struct SM {
+    char p[16];
+    int v;
+    Info m;
+};
+
+struct Item {
+    char p[0x1C];
+    int cmd;
+};
+
 struct C {
     char p[0x50];
     Layout a, b;
@@ -27,6 +47,7 @@ struct C {
     int params[11];
     unsigned char changed, glassPickerActive, legPickerActive;
 };
+
 extern "C" {
 extern const PMF MyRoom_StartOpen_method;
 extern const char D_089BCF48[1];
@@ -68,48 +89,49 @@ void Player_LoadModel(int);
 }
 #define PLAY(m, r) Layout_PlayMotion(&c->a, m, 1, r)
 #define STATE(n) MyRoom_SetPhase(&c->sm, n)
-#define MOVE() \
-    int n = MyRoom_GetItemCount(c); \
-    Info t = c->sm.m; \
-    MenuInput_SelectUpDownWrap(&t.a, n, 0); \
+#define MOVE()                                                                                                         \
+    int n = MyRoom_GetItemCount(c);                                                                                    \
+    Info t = c->sm.m;                                                                                                  \
+    MenuInput_SelectUpDownWrap(&t.a, n, 0);                                                                            \
     MyRoom_SetParam(&c->sm, &t)
-#define ENTER() \
-    c->mode = c->page; \
-    Info t = c->sm.m; \
-    t.a = t.b; \
-    MyRoom_SetParam(&c->sm, &t); \
+#define ENTER()                                                                                                        \
+    c->mode = c->page;                                                                                                 \
+    Info t = c->sm.m;                                                                                                  \
+    t.a = t.b;                                                                                                         \
+    MyRoom_SetParam(&c->sm, &t);                                                                                       \
     c->result = c->pendingResult
-#define DRESS() \
-    Actor_ApplyGlassColor(g_Save.glassColor, act); \
+#define DRESS()                                                                                                        \
+    Actor_ApplyGlassColor(g_Save.glassColor, act);                                                                     \
     Actor_ApplyLegColor(g_Save.legColor, act)
-#define SET2(k) \
-    g_Save.costumePart0 = k; \
-    g_Save.costumePart1 = k; \
-    if (act) { \
-        Actor_SetCostumeTextures(act, g_Save.costumePart0, g_Save.costumePart1); \
-        DRESS(); \
-    } \
+#define SET2(k)                                                                                                        \
+    g_Save.costumePart0 = k;                                                                                           \
+    g_Save.costumePart1 = k;                                                                                           \
+    if (act) {                                                                                                         \
+        Actor_SetCostumeTextures(act, g_Save.costumePart0, g_Save.costumePart1);                                       \
+        DRESS();                                                                                                       \
+    }                                                                                                                  \
     Se_Play(0x2EC)
-#define SET3(k) \
-    g_Save.costumePart0 = k; \
-    g_Save.costumePart1 = k; \
-    g_Save.costumePart2 = k; \
-    if (act) { \
-        Actor_SetCostumeTextures3(act, g_Save.costumePart0, g_Save.costumePart1, g_Save.costumePart2); \
-        DRESS(); \
-    } \
+#define SET3(k)                                                                                                        \
+    g_Save.costumePart0 = k;                                                                                           \
+    g_Save.costumePart1 = k;                                                                                           \
+    g_Save.costumePart2 = k;                                                                                           \
+    if (act) {                                                                                                         \
+        Actor_SetCostumeTextures3(act, g_Save.costumePart0, g_Save.costumePart1, g_Save.costumePart2);                 \
+        DRESS();                                                                                                       \
+    }                                                                                                                  \
     Se_Play(0x2EC)
-#define COLOR(k) \
-    if (MyRoom_HasOtherCostume(c)) { \
-        c->page = k; \
-        PLAY(0x12, 0); \
-        STATE(0x18); \
-        c->pendingResult = 0x1F; \
-        c->params[9] = t.a; \
-        Se_Play(3); \
-    } else { \
-        Se_Play(7); \
+#define COLOR(k)                                                                                                       \
+    if (MyRoom_HasOtherCostume(c)) {                                                                                   \
+        c->page = k;                                                                                                   \
+        PLAY(0x12, 0);                                                                                                 \
+        STATE(0x18);                                                                                                   \
+        c->pendingResult = 0x1F;                                                                                       \
+        c->params[9] = t.a;                                                                                            \
+        Se_Play(3);                                                                                                    \
+    } else {                                                                                                           \
+        Se_Play(7);                                                                                                    \
     }
+
 extern "C" void MyRoom_UpdateSelect(C *c)
 {
     c->result = -1;
@@ -117,10 +139,18 @@ extern "C" void MyRoom_UpdateSelect(C *c)
     case 0:
         if (MenuInput_IsCrossPressed(1)) {
             switch (c->mode) {
-            case 0: MyRoom_StartClose(c); break;
-            case 1: MyRoom_BackToTop(c); break;
-            case 2: MyRoom_OpenPage1(c); break;
-            case 3: MyRoom_OpenPage1Alt(c); break;
+            case 0:
+                MyRoom_StartClose(c);
+                break;
+            case 1:
+                MyRoom_BackToTop(c);
+                break;
+            case 2:
+                MyRoom_OpenPage1(c);
+                break;
+            case 3:
+                MyRoom_OpenPage1Alt(c);
+                break;
             }
         } else if (MenuInput_IsCirclePressed(-1)) {
             MyRoom_GetItemCount(c);
@@ -225,18 +255,22 @@ extern "C" void MyRoom_UpdateSelect(C *c)
         }
         break;
     case 1:
-        if ((c->a.motion == 1 || c->a.motion == 2 || c->a.motion == 3 || c->a.motion == 4) && Layout_GetFrame(&c->a) == 5) {
+        if ((c->a.motion == 1 || c->a.motion == 2 || c->a.motion == 3 || c->a.motion == 4) &&
+            Layout_GetFrame(&c->a) == 5) {
             Info t = c->sm.m;
             t.a = t.b;
             MyRoom_SetParam(&c->sm, &t);
             c->mode = c->page;
-            if (c->mode == 0) Layout_SetPartNamed(&c->a, D_089BCF48, 0x2990001);
+            if (c->mode == 0)
+                Layout_SetPartNamed(&c->a, D_089BCF48, 0x2990001);
             c->result = c->pendingResult;
         }
-        if (Layout_IsMotionStop(&c->a)) STATE(0);
+        if (Layout_IsMotionStop(&c->a))
+            STATE(0);
         break;
     case 2:
-        if (Layout_IsMotionStop(&c->a)) MyRoom_SetState(&c->sm, MyRoom_StartOpen_method, 0);
+        if (Layout_IsMotionStop(&c->a))
+            MyRoom_SetState(&c->sm, MyRoom_StartOpen_method, 0);
         break;
     case 3:
         if (Layout_IsMotionStop(&c->a)) {
@@ -282,10 +316,22 @@ extern "C" void MyRoom_UpdateSelect(C *c)
     case 10: {
         const Info &t = c->sm.m;
         switch (c->playerCostumes[t.a].cmd) {
-        case 8: if (NpcPack_Request(0)) STATE(0xB); break;
-        case 9: if (NpcPack_Request(1)) STATE(0xB); break;
-        case 10: if (NpcPack_Request(2)) STATE(0xB); break;
-        case 11: if (NpcPack_Request(3)) STATE(0xB); break;
+        case 8:
+            if (NpcPack_Request(0))
+                STATE(0xB);
+            break;
+        case 9:
+            if (NpcPack_Request(1))
+                STATE(0xB);
+            break;
+        case 10:
+            if (NpcPack_Request(2))
+                STATE(0xB);
+            break;
+        case 11:
+            if (NpcPack_Request(3))
+                STATE(0xB);
+            break;
         }
         break;
     }
@@ -293,10 +339,18 @@ extern "C" void MyRoom_UpdateSelect(C *c)
         if (Pak_IsIdle()) {
             const Info &t = c->sm.m;
             switch (c->playerCostumes[t.a].cmd) {
-            case 8: Player_LoadModel(0); break;
-            case 9: Player_LoadModel(1); break;
-            case 10: Player_LoadModel(2); break;
-            case 11: Player_LoadModel(3); break;
+            case 8:
+                Player_LoadModel(0);
+                break;
+            case 9:
+                Player_LoadModel(1);
+                break;
+            case 10:
+                Player_LoadModel(2);
+                break;
+            case 11:
+                Player_LoadModel(3);
+                break;
             }
             int id = g_Save.playerId;
             if (id != -1) {
@@ -310,7 +364,9 @@ extern "C" void MyRoom_UpdateSelect(C *c)
         }
         break;
     case 12:
-        if (Layout_GetFrame(&c->a) == 5) { ENTER(); }
+        if (Layout_GetFrame(&c->a) == 5) {
+            ENTER();
+        }
         if (Layout_IsMotionStop(&c->a)) {
             MyRoom_SetViewerActive(c, 1);
             STATE(0xD);
@@ -351,12 +407,18 @@ extern "C" void MyRoom_UpdateSelect(C *c)
         }
         break;
     case 14:
-        if (Layout_GetFrame(&c->a) == 5) { ENTER(); }
-        if (Layout_IsMotionStop(&c->a)) STATE(0);
+        if (Layout_GetFrame(&c->a) == 5) {
+            ENTER();
+        }
+        if (Layout_IsMotionStop(&c->a))
+            STATE(0);
         break;
     case 15:
-        if (Layout_GetFrame(&c->a) == 5) { ENTER(); }
-        if (Layout_IsMotionStop(&c->a)) STATE(0x10);
+        if (Layout_GetFrame(&c->a) == 5) {
+            ENTER();
+        }
+        if (Layout_IsMotionStop(&c->a))
+            STATE(0x10);
         break;
     case 16:
         if (MenuInput_IsCrossPressed(1)) {
@@ -369,7 +431,8 @@ extern "C" void MyRoom_UpdateSelect(C *c)
                 c->page = 5;
                 g_Save.accessoryFlags |= 1;
                 Actor *act = Actor_FindById(g_Save.playerId);
-                if (act) Actor_SetAccessoryFlags(act, g_Save.accessoryFlags, g_Save.accessoryFlags2);
+                if (act)
+                    Actor_SetAccessoryFlags(act, g_Save.accessoryFlags, g_Save.accessoryFlags2);
                 c->pendingResult = 0x17;
                 c->params[5] = t.a;
                 Se_Play(0x18);
@@ -379,7 +442,8 @@ extern "C" void MyRoom_UpdateSelect(C *c)
                 c->page = 5;
                 g_Save.accessoryFlags &= ~1;
                 Actor *act = Actor_FindById(g_Save.playerId);
-                if (act) Actor_SetAccessoryFlags(act, g_Save.accessoryFlags, g_Save.accessoryFlags2);
+                if (act)
+                    Actor_SetAccessoryFlags(act, g_Save.accessoryFlags, g_Save.accessoryFlags2);
                 c->pendingResult = 0x18;
                 c->params[5] = t.a;
                 Se_Play(0x18);
@@ -404,8 +468,11 @@ extern "C" void MyRoom_UpdateSelect(C *c)
         }
         break;
     case 17:
-        if (Layout_GetFrame(&c->a) == 5) { ENTER(); }
-        if (Layout_IsMotionStop(&c->a)) STATE(0xD);
+        if (Layout_GetFrame(&c->a) == 5) {
+            ENTER();
+        }
+        if (Layout_IsMotionStop(&c->a))
+            STATE(0xD);
         break;
     case 18:
         if (Layout_GetFrame(&c->a) == 5) {
@@ -415,7 +482,8 @@ extern "C" void MyRoom_UpdateSelect(C *c)
             c->result = c->pendingResult;
             c->glassPickerActive = 1;
         }
-        if (Layout_IsMotionStop(&c->a)) STATE(0x13);
+        if (Layout_IsMotionStop(&c->a))
+            STATE(0x13);
         break;
     case 19:
         if (MenuInput_IsCrossPressed(1)) {
@@ -429,7 +497,8 @@ extern "C" void MyRoom_UpdateSelect(C *c)
                 g_Save.glassColor = no;
                 ok = 1;
             }
-            if (ok) Se_Play(3);
+            if (ok)
+                Se_Play(3);
         } else {
             int row = 1, col = 5;
             Info t = c->sm.m;
@@ -439,18 +508,29 @@ extern "C" void MyRoom_UpdateSelect(C *c)
         }
         break;
     case 20:
-        if (Layout_GetFrame(&c->a) == 5) { ENTER(); c->glassPickerActive = 0; }
-        if (Layout_IsMotionStop(&c->a)) STATE(0x10);
+        if (Layout_GetFrame(&c->a) == 5) {
+            ENTER();
+            c->glassPickerActive = 0;
+        }
+        if (Layout_IsMotionStop(&c->a))
+            STATE(0x10);
         break;
     case 21:
-        if (Layout_GetFrame(&c->a) == 5) { ENTER(); }
-        if (Layout_IsMotionStop(&c->a)) STATE(0x16);
+        if (Layout_GetFrame(&c->a) == 5) {
+            ENTER();
+        }
+        if (Layout_IsMotionStop(&c->a))
+            STATE(0x16);
         break;
     case 22:
         if (MenuInput_IsCrossPressed(1)) {
             switch (g_Save.playerId) {
-            case 0: MyRoom_ReturnToPage4(c); break;
-            case 1: MyRoom_ReturnToPage4Alt(c); break;
+            case 0:
+                MyRoom_ReturnToPage4(c);
+                break;
+            case 1:
+                MyRoom_ReturnToPage4Alt(c);
+                break;
             }
         } else if (MenuInput_IsCirclePressed(-1)) {
             Info t = c->sm.m;
@@ -473,22 +553,44 @@ extern "C" void MyRoom_UpdateSelect(C *c)
             switch (g_Save.playerId) {
             case 0:
                 switch (c->maleItems[t.a].cmd) {
-                case 0x1A: SET2(0); break;
-                case 0x1B: SET2(1); break;
-                case 0x1C: SET2(2); break;
-                case 0x1D: SET2(3); break;
-                case 0x1E: SET2(4); break;
-                case 0x1F: COLOR(8) break;
+                case 0x1A:
+                    SET2(0);
+                    break;
+                case 0x1B:
+                    SET2(1);
+                    break;
+                case 0x1C:
+                    SET2(2);
+                    break;
+                case 0x1D:
+                    SET2(3);
+                    break;
+                case 0x1E:
+                    SET2(4);
+                    break;
+                case 0x1F:
+                    COLOR(8) break;
                 }
                 break;
             case 1:
                 switch (c->femaleItems[t.a].cmd) {
-                case 0x20: SET3(0); break;
-                case 0x21: SET3(1); break;
-                case 0x22: SET3(2); break;
-                case 0x23: SET3(3); break;
-                case 0x24: SET3(4); break;
-                case 0x25: COLOR(0xA) break;
+                case 0x20:
+                    SET3(0);
+                    break;
+                case 0x21:
+                    SET3(1);
+                    break;
+                case 0x22:
+                    SET3(2);
+                    break;
+                case 0x23:
+                    SET3(3);
+                    break;
+                case 0x24:
+                    SET3(4);
+                    break;
+                case 0x25:
+                    COLOR(0xA) break;
                 }
                 break;
             }
@@ -497,8 +599,11 @@ extern "C" void MyRoom_UpdateSelect(C *c)
         }
         break;
     case 23:
-        if (Layout_GetFrame(&c->a) == 5) { ENTER(); }
-        if (Layout_IsMotionStop(&c->a)) STATE(0xD);
+        if (Layout_GetFrame(&c->a) == 5) {
+            ENTER();
+        }
+        if (Layout_IsMotionStop(&c->a))
+            STATE(0xD);
         break;
     case 24:
         if (Layout_GetFrame(&c->a) == 5) {
@@ -508,7 +613,8 @@ extern "C" void MyRoom_UpdateSelect(C *c)
             c->result = c->pendingResult;
             c->legPickerActive = 1;
         }
-        if (Layout_IsMotionStop(&c->a)) STATE(0x19);
+        if (Layout_IsMotionStop(&c->a))
+            STATE(0x19);
         break;
     case 25:
         if (MenuInput_IsCrossPressed(1)) {
@@ -522,7 +628,8 @@ extern "C" void MyRoom_UpdateSelect(C *c)
                 g_Save.legColor = no;
                 ok = 1;
             }
-            if (ok) Se_Play(3);
+            if (ok)
+                Se_Play(3);
         } else {
             int row = 1, col = 5;
             Info t = c->sm.m;
@@ -532,8 +639,12 @@ extern "C" void MyRoom_UpdateSelect(C *c)
         }
         break;
     case 26:
-        if (Layout_GetFrame(&c->a) == 5) { ENTER(); c->legPickerActive = 0; }
-        if (Layout_IsMotionStop(&c->a)) STATE(0x16);
+        if (Layout_GetFrame(&c->a) == 5) {
+            ENTER();
+            c->legPickerActive = 0;
+        }
+        if (Layout_IsMotionStop(&c->a))
+            STATE(0x16);
         break;
     }
 }

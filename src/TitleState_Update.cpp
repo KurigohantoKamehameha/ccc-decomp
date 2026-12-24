@@ -1,1 +1,3 @@
-extern "C" void TitleState_Update(void){ }
+extern "C" void TitleState_Update(void)
+{
+}

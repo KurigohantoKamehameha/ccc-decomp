@@ -1,5 +1,6 @@
 extern "C" int SkillData_Get16(int, int);
 extern "C" int UseScope_Matches(int, int);
+
 extern "C" int Skill_IsInScope(int p0, int p1)
 {
     if (p0 < 0) {

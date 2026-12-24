@@ -6,6 +6,7 @@ typedef union {
 } Color;
 
 typedef struct Mob Mob;
+
 typedef struct {
     char pad00[4];
     Mob *mob;

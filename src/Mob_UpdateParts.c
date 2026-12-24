@@ -5,6 +5,7 @@
 #include "game/render_task.h"
 void *memcpy(void *, const void *, unsigned int);
 void RenderTask_BuildMatrix(MobLayout *, int, RenderTask *, int);
+
 void Mob_UpdateParts(MobLayout *l, int u, Mat4 *m, Mat4 *out)
 {
     int i;
@@ -13,7 +14,8 @@ void Mob_UpdateParts(MobLayout *l, int u, Mat4 *m, Mat4 *out)
         if (it->flags & 1) {
             RenderTask_BuildMatrix(l, i, it, 0);
             if (i == 0) {
-                if (out) memcpy(out, &it->matrix, 0x40);
+                if (out)
+                    memcpy(out, &it->matrix, 0x40);
                 if (m) {
                     Mat4 a, b;
                     memcpy(&b, m, 0x40);

@@ -4,6 +4,7 @@
 Save;
 GameState;
 extern "C" int Master_ClearEquip(int, int, int);
+
 extern "C" void Equip_ClearSlot0(void)
 {
     g_Save.equip0Category = -1;

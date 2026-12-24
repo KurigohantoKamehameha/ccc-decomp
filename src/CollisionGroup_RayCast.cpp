@@ -3,6 +3,7 @@
 #include "game/vec.h"
 
 extern "C" int CollisionData_RayCast(void *, Vec3WA *, Vec3WA *, int, void *, Vec4A *, Vec3WA *, int, Mat4 *);
+
 extern "C" int CollisionGroup_RayCast(CollisionGroup *g, Vec3WA *a, Vec3WA *b, int m, Vec4A *out, Vec3WA *on, int id)
 {
     Vec3WA n;
@@ -15,13 +16,24 @@ extern "C" int CollisionGroup_RayCast(CollisionGroup *g, Vec3WA *a, Vec3WA *b, i
         if (s->flags & 2) {
             if (s->flags & 1) {
                 int r = CollisionData_RayCast(s->data, a, b, m, s->useGrid, &hit, &n, id, &s->matrix);
-                if (r && best.w <= hit.w) { ret = r; if (on) *on = n; best = hit; }
+                if (r && best.w <= hit.w) {
+                    ret = r;
+                    if (on)
+                        *on = n;
+                    best = hit;
+                }
             } else {
                 int r = CollisionData_RayCast(s->data, a, b, m, s->useGrid, &hit, &n, id, 0);
-                if (r && best.w <= hit.w) { ret = r; if (on) *on = n; best = hit; }
+                if (r && best.w <= hit.w) {
+                    ret = r;
+                    if (on)
+                        *on = n;
+                    best = hit;
+                }
             }
         }
     }
-    if (ret && out) *out = best;
+    if (ret && out)
+        *out = best;
     return ret;
 }

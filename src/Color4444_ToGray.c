@@ -1,7 +1,8 @@
 unsigned short Color4444_ToGray(unsigned short c)
 {
     unsigned short r;
-    if (c == 0xF0F0 || c == 0xF0) r = 0;
+    if (c == 0xF0F0 || c == 0xF0)
+        r = 0;
     else {
         unsigned char y = (int)((c & 0xF) * 0.299f + ((c >> 4) & 0xF) * 0.587f + ((c >> 8) & 0xF) * 0.114f);
         unsigned char cr = y, cg = y, cb = y;

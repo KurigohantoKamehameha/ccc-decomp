@@ -1,7 +1,14 @@
 #include "game/vec_copy.h"
 #include "game/mob.h"
 #include "game/game_over.h"
-struct Color { unsigned char b[4]; Color() {} Color(int v) { *(int *)this = v; } };
+
+struct Color {
+    unsigned char b[4];
+
+    Color() {}
+
+    Color(int v) { *(int *)this = v; }
+};
 
 extern "C" {
 extern char s_cgr_01[1], s_cgr_02[1], s_csr_00[1];
@@ -11,7 +18,12 @@ void Mob_SetPartColor(void *, int, int);
 void Mob_Draw(void *, int, float, float);
 void Mob_GetPartPos(void *, int, Vec3Copy *);
 void PopupDialog_Draw(void *);
-inline void GetPos(Mob *l, Vec3Copy *p, int part) { Mob_GetPartPos(l->layout, part, p); }
+
+inline void GetPos(Mob *l, Vec3Copy *p, int part)
+{
+    Mob_GetPartPos(l->layout, part, p);
+}
+
 void GameOverMenu_Draw(GameOver *s)
 {
     Color c;

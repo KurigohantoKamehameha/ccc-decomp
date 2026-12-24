@@ -3,7 +3,9 @@
 #include "game/vec.h"
 
 extern "C" int CollisionData_SphereCast(void *, Vec3WA *, int, void *, Vec4A *, Vec3WA *, int, Mat4 *, float);
-extern "C" int CollisionGroup_SphereCast(CollisionGroup *g, Vec3WA *a, int m, int, Vec4A *out, Vec3WA *on, int id, float rad)
+
+extern "C" int CollisionGroup_SphereCast(
+    CollisionGroup *g, Vec3WA *a, int m, int, Vec4A *out, Vec3WA *on, int id, float rad)
 {
     Vec3WA n;
     Vec4A hit;
@@ -15,13 +17,24 @@ extern "C" int CollisionGroup_SphereCast(CollisionGroup *g, Vec3WA *a, int m, in
         if (s->flags & 2) {
             if (s->flags & 1) {
                 int r = CollisionData_SphereCast(s->data, a, m, s->useGrid, &hit, &n, id, &s->matrix, rad);
-                if (r && best.w <= hit.w) { ret = r; if (on) *on = n; best = hit; }
+                if (r && best.w <= hit.w) {
+                    ret = r;
+                    if (on)
+                        *on = n;
+                    best = hit;
+                }
             } else {
                 int r = CollisionData_SphereCast(s->data, a, m, s->useGrid, &hit, &n, id, 0, rad);
-                if (r && best.w <= hit.w) { ret = r; if (on) *on = n; best = hit; }
+                if (r && best.w <= hit.w) {
+                    ret = r;
+                    if (on)
+                        *on = n;
+                    best = hit;
+                }
             }
         }
     }
-    if (ret && out) *out = best;
+    if (ret && out)
+        *out = best;
     return ret;
 }

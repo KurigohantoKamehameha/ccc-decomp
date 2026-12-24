@@ -8,7 +8,8 @@ int sceGuEnable(int);
 int sceGuTexFilter(int, int);
 int sceGuTexFunc(int, int);
 
-int GfxCmd_RunPoly(struct GfxPolyCmd *arg0) {
+int GfxCmd_RunPoly(struct GfxPolyCmd *arg0)
+{
     int temp_a0;
     int temp_a0_2;
     int temp_v0;

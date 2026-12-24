@@ -6,7 +6,8 @@ void BattleUnit_PlayVoice(BattleUnit *, int, int);
 
 void BattleUnit_StartSkill(BattleUnit *unit, int id, SkillParams params)
 {
-    if (id < 0 || id >= 530) return;
+    if (id < 0 || id >= 530)
+        return;
     BattleUnit_RunSkillScript(unit, id);
     unit->skill = id;
     unit->params = params;
@@ -17,10 +18,12 @@ void BattleUnit_StartSkill(BattleUnit *unit, int id, SkillParams params)
         int *actions = battle->actions;
         int action = actions[battle->actionIdx];
         if (action == 11 || action == 12) {
-            if ((action == 11 && unit->side == 0) || (action == 12 && unit->side == 1)) return;
+            if ((action == 11 && unit->side == 0) || (action == 12 && unit->side == 1))
+                return;
         }
     }
     int effect = SkillData_Get28(id);
-    if (effect != -1) BattleUnit_PlayVoice(unit, effect, 0);
+    if (effect != -1)
+        BattleUnit_PlayVoice(unit, effect, 0);
 }
 }

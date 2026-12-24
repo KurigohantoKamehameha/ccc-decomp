@@ -1,6 +1,7 @@
 #include "game/layout_funcs.h"
 
 extern "C" void __vec_delete(void *, int, int, void *, int, int);
+
 int Layout_Release(Layout *layout)
 {
     if (!layout->shared)

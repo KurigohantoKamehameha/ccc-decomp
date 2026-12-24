@@ -9,7 +9,8 @@ extern "C" void Layout_SetLayer(Layout *, int);
 
 extern "C" int DungeonMenu_Show(void)
 {
-    if (!g_DungeonMenu) return 0;
+    if (!g_DungeonMenu)
+        return 0;
     Task_SetEnabled(g_DungeonMenu, 1);
     int r = 1;
     g_DungeonMenu->step = 0;

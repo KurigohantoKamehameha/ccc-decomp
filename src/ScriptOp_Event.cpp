@@ -6,15 +6,35 @@
 #include "game/actor_funcs.h"
 #include "game/effect.h"
 #include "game/game_camera.h"
+
 struct GameCameraView : GameCamera {
     void Set561(bool v) { camAnimLoop = v; }
 };
-typedef struct { char p[0x20]; Vec3A pos; } Obj;
-typedef struct { char p[0x14]; int eventPak; } Anim;
 
-typedef struct Item { char p[0x20]; unsigned int assetFlags; } Item;
-typedef struct { DListNode head; char rest[0x1C10 - 0xC]; } List;
-typedef struct { char p[0x91C]; List lists[4]; } ActorMgr;
+typedef struct {
+    char p[0x20];
+    Vec3A pos;
+} Obj;
+
+typedef struct {
+    char p[0x14];
+    int eventPak;
+} Anim;
+
+typedef struct Item {
+    char p[0x20];
+    unsigned int assetFlags;
+} Item;
+
+typedef struct {
+    DListNode head;
+    char rest[0x1C10 - 0xC];
+} List;
+
+typedef struct {
+    char p[0x91C];
+    List lists[4];
+} ActorMgr;
 
 extern "C" ActorMgr g_ActorMgr;
 extern "C" GameCameraView *g_Camera;
@@ -62,7 +82,13 @@ extern "C" void Event_SetKeepActorsVisible(int *e, unsigned char a);
 extern "C" void Event_ShowActors(int *e);
 extern "C" void Event_HideActors(int *e);
 extern "C" void Event_SetReplaceNextPak(int *e);
-#define SKIP_STR1() do { int n_; s->pc = (int *)((char *)s->pc + (((((n_ = strlen(s->str + 4) + 1) + 3) & ~3) / 4) * sizeof(int) + sizeof(int))); } while (0)
+#define SKIP_STR1()                                                                                                    \
+    do {                                                                                                               \
+        int n_;                                                                                                        \
+        s->pc =                                                                                                        \
+            (int *)((char *)s->pc + (((((n_ = strlen(s->str + 4) + 1) + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));   \
+    } while (0)
+
 extern "C" int *ScriptOp_Event(Script *s)
 {
     int *e;
@@ -77,7 +103,8 @@ extern "C" int *ScriptOp_Event(Script *s)
         s->pc += 2;
         break;
     case 1:
-        if (Event_Get()) return 0;
+        if (Event_Get())
+            return 0;
         s->pc += 1;
         break;
     case 2:
@@ -88,12 +115,14 @@ extern "C" int *ScriptOp_Event(Script *s)
         }
         {
             int n;
-            s->pc = (int *)((char *)s->pc + (((((n = strlen(s->str + 4) + 1) + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
+            s->pc =
+                (int *)((char *)s->pc + (((((n = strlen(s->str + 4) + 1) + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
         }
         break;
     case 3:
         e = Event_Get();
-        if (!e) break;
+        if (!e)
+            break;
         switch (*e) {
         case 1:
         case 2:
@@ -105,25 +134,29 @@ extern "C" int *ScriptOp_Event(Script *s)
         break;
     case 4:
         e = Event_Get();
-        if (e) Event_PlayModels(e);
+        if (e)
+            Event_PlayModels(e);
         s->pc += 1;
         break;
     case 5:
         e = Event_Get();
         if (e) {
-            if (!Event_AreModelsDone(e)) return 0;
+            if (!Event_AreModelsDone(e))
+                return 0;
         }
         s->pc += 1;
         break;
     case 6:
         e = Event_Get();
-        if (e) Event_ReleaseModels(e);
+        if (e)
+            Event_ReleaseModels(e);
         s->pc += 1;
         break;
     case 7: {
         v = s->pc[2];
         e = Event_Get();
-        if (e) Event_PlayCamera(e, v);
+        if (e)
+            Event_PlayCamera(e, v);
         s->pc += 3;
         break;
     }
@@ -131,8 +164,10 @@ extern "C" int *ScriptOp_Event(Script *s)
         Actor *a = Actor_FindByName((const char *)(s->pc + 1));
         if (a) {
             memset(buf, 0, 0xFF);
-            if (a->variant >= 0) sprintf(buf, D_08A1F270, Chara_GetSlot(a->id), a->variant);
-            else sprintf(buf, D_08A1F284, Chara_GetSlot(a->id));
+            if (a->variant >= 0)
+                sprintf(buf, D_08A1F270, Chara_GetSlot(a->id), a->variant);
+            else
+                sprintf(buf, D_08A1F284, Chara_GetSlot(a->id));
             CharaData_Find(a->id);
             {
                 int h = MotionPak_Load(buf, 0);
@@ -157,26 +192,30 @@ extern "C" int *ScriptOp_Event(Script *s)
     case 10: {
         v = s->pc[2];
         e = Event_Get();
-        if (e) Event_ShowPicture(e, v);
+        if (e)
+            Event_ShowPicture(e, v);
         s->pc += 3;
         break;
     }
     case 11: {
         v = s->pc[2];
         e = Event_Get();
-        if (e) Event_HidePicture(e, v);
+        if (e)
+            Event_HidePicture(e, v);
         s->pc += 3;
         break;
     }
     case 12: {
         Actor *a = Actor_FindByName((const char *)(s->pc + 1));
-        if (a) Portrait_LoadEvent(a->id, 0, a->variant);
+        if (a)
+            Portrait_LoadEvent(a->id, 0, a->variant);
         SKIP_STR1();
         break;
     }
     case 13: {
         Actor *a = Actor_FindByName((const char *)(s->pc + 1));
-        if (a) Portrait_FreeEvent(a->id);
+        if (a)
+            Portrait_FreeEvent(a->id);
         SKIP_STR1();
         break;
     }
@@ -187,21 +226,24 @@ extern "C" int *ScriptOp_Event(Script *s)
     case 15: {
         v = s->pc[1];
         e = Event_Get();
-        if (e) Event_FormatPakName(e, v);
+        if (e)
+            Event_FormatPakName(e, v);
         s->pc += 2;
         break;
     }
     case 16: {
         v = s->pc[1];
         e = Event_Get();
-        if (e) Event_RequestCharaPak(e, v, 0, -1, 0);
+        if (e)
+            Event_RequestCharaPak(e, v, 0, -1, 0);
         s->pc += 2;
         break;
     }
     case 17: {
         v = s->pc[1];
         e = Event_Get();
-        if (e) Event_RequestSakuraPak(e, v);
+        if (e)
+            Event_RequestSakuraPak(e, v);
         s->pc += 2;
         break;
     }
@@ -234,47 +276,45 @@ extern "C" int *ScriptOp_Event(Script *s)
         SKIP_STR1();
         break;
     }
-    case 19:
-        {
-            int *p = s->pc;
-            int x = p[1];
-            int y = p[2];
-            int z = p[3];
-            g_GameState.screenParams[7] = x;
-            g_GameState.screenParams[8] = y;
-            g_GameState.screenParams[9] = z;
-        }
+    case 19: {
+        int *p = s->pc;
+        int x = p[1];
+        int y = p[2];
+        int z = p[3];
+        g_GameState.screenParams[7] = x;
+        g_GameState.screenParams[8] = y;
+        g_GameState.screenParams[9] = z;
+    }
         s->pc += 4;
         break;
-    case 20:
-        {
-            int *p = s->pc;
-            int x = p[1];
-            float y = ((float *)p)[2];
-            int z = p[3];
-            g_GameState.screenParams[4] = x;
-            g_GameState.screenParams[5] = (int)y;
-            g_GameState.screenParams[6] = z;
-        }
+    case 20: {
+        int *p = s->pc;
+        int x = p[1];
+        float y = ((float *)p)[2];
+        int z = p[3];
+        g_GameState.screenParams[4] = x;
+        g_GameState.screenParams[5] = (int)y;
+        g_GameState.screenParams[6] = z;
+    }
         s->pc += 4;
         break;
-    case 21:
-        {
-            int *p = s->pc;
-            int x = p[1];
-            int y = p[2];
-            int z = p[3];
-            int w = p[4];
-            g_GameState.screenParams[0] = x;
-            g_GameState.screenParams[1] = y;
-            g_GameState.screenParams[2] = z;
-            g_GameState.screenParams[3] = w;
-        }
+    case 21: {
+        int *p = s->pc;
+        int x = p[1];
+        int y = p[2];
+        int z = p[3];
+        int w = p[4];
+        g_GameState.screenParams[0] = x;
+        g_GameState.screenParams[1] = y;
+        g_GameState.screenParams[2] = z;
+        g_GameState.screenParams[3] = w;
+    }
         s->pc += 5;
         break;
     case 22:
         e = Event_Get();
-        if (e) Event_DisableActors(e);
+        if (e)
+            Event_DisableActors(e);
         s->pc += 1;
         break;
     case 23: {
@@ -284,7 +324,8 @@ extern "C" int *ScriptOp_Event(Script *s)
         int v = s->pc[1];
         id = Chara_FindIdByName(name);
         e = Event_Get();
-        if (e) Event_AddActor(e, id, v);
+        if (e)
+            Event_AddActor(e, id, v);
         s->pc += 2;
         break;
     }
@@ -300,11 +341,13 @@ extern "C" int *ScriptOp_Event(Script *s)
         ids[1] = 0x11F4001;
         ids[2] = 0x11F4002;
         for (i = 0; i < 3; i++) {
-            for (j = 0; ; j++) {
+            for (j = 0;; j++) {
                 Effect *m;
-                if (j >= FieldEffect_CountById(ids[i])) break;
+                if (j >= FieldEffect_CountById(ids[i]))
+                    break;
                 m = FieldEffect_GetById(ids[i], j);
-                if (m) m->flags = (m->flags & ~0x400) | (on << 10);
+                if (m)
+                    m->flags = (m->flags & ~0x400) | (on << 10);
             }
         }
         s->pc += 1;
@@ -318,11 +361,13 @@ extern "C" int *ScriptOp_Event(Script *s)
         ids[1] = 0x11F4001;
         ids[2] = 0x11F4002;
         for (i = 0; i < 3; i++) {
-            for (j = 0; ; j++) {
+            for (j = 0;; j++) {
                 Effect *m;
-                if (j >= FieldEffect_CountById(ids[i])) break;
+                if (j >= FieldEffect_CountById(ids[i]))
+                    break;
                 m = FieldEffect_GetById(ids[i], j);
-                if (m) m->flags = (m->flags & ~0x400) | (on << 10);
+                if (m)
+                    m->flags = (m->flags & ~0x400) | (on << 10);
             }
         }
         s->pc += 1;
@@ -331,13 +376,15 @@ extern "C" int *ScriptOp_Event(Script *s)
     case 27: {
         v = s->pc[1];
         e = Event_Get();
-        if (e) Event_RequestServantExPak(e, v);
+        if (e)
+            Event_RequestServantExPak(e, v);
         s->pc += 2;
         break;
     }
     case 28:
         e = Event_Get();
-        if (!e) break;
+        if (!e)
+            break;
         switch (*e) {
         case 1:
         case 2:
@@ -350,21 +397,24 @@ extern "C" int *ScriptOp_Event(Script *s)
     case 29: {
         v = s->pc[1];
         e = Event_Get();
-        if (e) Event_ReloadServant(e, v);
+        if (e)
+            Event_ReloadServant(e, v);
         s->pc += 2;
         break;
     }
     case 30: {
         v = s->pc[1];
         e = Event_Get();
-        if (e) Event_ReloadServantEx(e, v);
+        if (e)
+            Event_ReloadServantEx(e, v);
         s->pc += 2;
         break;
     }
     case 31:
         e = Event_Get();
         if (e) {
-            if (!Event_LoadMapTextures(e)) return 0;
+            if (!Event_LoadMapTextures(e))
+                return 0;
             s->pc += 1;
         } else {
             s->pc += 1;
@@ -373,32 +423,37 @@ extern "C" int *ScriptOp_Event(Script *s)
     case 32: {
         v = s->pc[2];
         e = Event_Get();
-        if (e) Event_SetPictureNegatePriority(e, v);
+        if (e)
+            Event_SetPictureNegatePriority(e, v);
         s->pc += 3;
         break;
     }
     case 33: {
         v = s->pc[1];
         e = Event_Get();
-        if (e) Event_RequestPlayerPak(e, v);
+        if (e)
+            Event_RequestPlayerPak(e, v);
         s->pc += 2;
         break;
     }
     case 34: {
         v = s->pc[1];
         e = Event_Get();
-        if (e) Event_RequestServantPak(e, v);
+        if (e)
+            Event_RequestServantPak(e, v);
         s->pc += 2;
         break;
     }
     case 35:
         e = Event_Get();
-        if (e) Event_SetKeepActorsVisible(e, 1);
+        if (e)
+            Event_SetKeepActorsVisible(e, 1);
         s->pc += 1;
         break;
     case 36: {
         v = s->pc[1];
-        if (Event_Get()) g_Camera->Set561(v != 0);
+        if (Event_Get())
+            g_Camera->Set561(v != 0);
         s->pc += 2;
         break;
     }
@@ -406,15 +461,18 @@ extern "C" int *ScriptOp_Event(Script *s)
         v = s->pc[1];
         e = Event_Get();
         if (e) {
-            if (v == 0) Event_ShowActors(e);
-            else Event_HideActors(e);
+            if (v == 0)
+                Event_ShowActors(e);
+            else
+                Event_HideActors(e);
         }
         s->pc += 2;
         break;
     }
     case 38:
         e = Event_Get();
-        if (e) Event_SetReplaceNextPak(e);
+        if (e)
+            Event_SetReplaceNextPak(e);
         s->pc += 1;
         break;
     case 39: {
@@ -423,7 +481,8 @@ extern "C" int *ScriptOp_Event(Script *s)
             DListNode *h = &g_ActorMgr.lists[i].head;
             DListNode *n;
             for (n = h->next; n != h; n = n->next) {
-                if (n->data) ((Item *)n->data)->assetFlags |= 8;
+                if (n->data)
+                    ((Item *)n->data)->assetFlags |= 8;
             }
         }
         s->pc += 1;

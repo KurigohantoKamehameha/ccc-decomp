@@ -24,10 +24,18 @@ int CharaAssets_Release(CharacterAssets *assets)
     int costume = g_Save.servantCostume;
     partner = 2;
     switch (kind) {
-    case 17: partner = 2; break;
-    case 18: partner = 3; break;
-    case 19: partner = 4; break;
-    case 20: partner = 5; break;
+    case 17:
+        partner = 2;
+        break;
+    case 18:
+        partner = 3;
+        break;
+    case 19:
+        partner = 4;
+        break;
+    case 20:
+        partner = 5;
+        break;
     case 38:
         partner = 6;
         costume = 0;

@@ -1,8 +1,9 @@
 #include "game/actor.h"
 
-extern "C" int Chara_InitParams(Actor*, int, int, int);
-extern "C" int Chara_RecalcMaxMp(Actor*, int);
-extern "C" int Chara_FillMp(Actor*, int, int);
+extern "C" int Chara_InitParams(Actor *, int, int, int);
+extern "C" int Chara_RecalcMaxMp(Actor *, int);
+extern "C" int Chara_FillMp(Actor *, int, int);
+
 extern "C" void Chara_SetParamLevel(Actor *actor, int charaId)
 {
     if (actor->kind == 0) {

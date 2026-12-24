@@ -1,1 +1,3 @@
-extern "C" void Task_DrawDefault(void){ }
+extern "C" void Task_DrawDefault(void)
+{
+}

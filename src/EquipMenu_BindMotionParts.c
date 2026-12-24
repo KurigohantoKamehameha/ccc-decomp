@@ -3,6 +3,7 @@
 extern int g_EquipMotionParts[6], Layout_FindPart(void *, int);
 extern void Layout_ResetParts(Layout *), Layout_BindSwapX(void *, int, int), Layout_BindSwapMatrix(void *, int, int),
     Layout_BindSwapAlpha(void *, int, int);
+
 void EquipMenu_BindMotionParts(char *s)
 {
     Layout *l = s + 0x50;

@@ -5,7 +5,27 @@
 void Task_SetPriority(void *, int);
 extern void *g_RootTask;
 extern char InstallNotice_vtable[1];
-typedef struct O { char pad[0x44]; void *vt; char p48[8]; Vec2W surface; char p60[0x10]; union { int color; struct { int id; } k; }; int layer, priority; char p7C[0xC]; int enabled; } O;
+
+typedef struct O {
+    char pad[0x44];
+    void *vt;
+    char p48[8];
+    Vec2W surface;
+    char p60[0x10];
+
+    union {
+        int color;
+
+        struct {
+            int id;
+        } k;
+    };
+
+    int layer, priority;
+    char p7C[0xC];
+    int enabled;
+} O;
+
 O *InstallNotice_Ctor(O *o)
 {
     Vec2W t;

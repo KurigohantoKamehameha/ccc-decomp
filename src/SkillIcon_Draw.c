@@ -6,6 +6,7 @@ extern int Ui_AreAllDone(void);
 extern int GameUi_GetNamePlateLayer(void);
 extern int GameUi_GetDialogFrameLayer(void);
 extern void Layout_SetLayer(Layout *, int);
+
 void SkillIcon_Draw(SkillIcon *icon)
 {
     int update = 0;

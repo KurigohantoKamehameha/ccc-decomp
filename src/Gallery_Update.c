@@ -5,6 +5,7 @@ extern void Layout_Update(Layout *);
 extern void Layout_SetPartOffsetNamed(Layout *, int, float *);
 extern void Gallery_Close(void);
 extern int g_GallerySelectPart;
+
 void Gallery_Update(GalleryScreen *screen)
 {
     float position[4];
@@ -16,7 +17,8 @@ void Gallery_Update(GalleryScreen *screen)
     data = &screen->params;
     float x = (float)data->column;
     float y = (float)data->row;
-    float px = x * 126.0f; float py = y * 74.0f;
+    float px = x * 126.0f;
+    float py = y * 74.0f;
     position[0] = px;
     position[1] = py;
 

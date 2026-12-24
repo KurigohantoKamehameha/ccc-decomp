@@ -14,7 +14,9 @@ void Layout_DrawText(void *, Vec2Zero *, Vec2Zero *, void *, unsigned int, int, 
 void MyRoom_HighlightPart(struct MyRoom *, int, bool);
 void MyRoom_DrawPage1(struct MyRoom *);
 }
-void MyRoom_DrawPage1(struct MyRoom *s) {
+
+void MyRoom_DrawPage1(struct MyRoom *s)
+{
     int i;
     int *p124 = &s->param[0];
     for (i = 0; i < 3; i++) {

@@ -1,6 +1,7 @@
 #include "game/unit_events.h"
 
 extern "C" void BattleUnit_SetFar(BattleUnit *, int, float);
+
 extern "C" int BattleUnit_RunFarEvents(BattleUnit *unit)
 {
     if (unit->events1200.size()) {
@@ -11,7 +12,8 @@ extern "C" int BattleUnit_RunFarEvents(BattleUnit *unit)
                 UnitEvent1200 e = *it;
                 BattleUnit_SetFar(unit, e.cond, e.f);
                 it = unit->events1200.erase(it);
-            } else ++it;
+            } else
+                ++it;
         }
     }
     return 0;

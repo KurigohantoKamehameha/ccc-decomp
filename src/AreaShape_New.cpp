@@ -3,7 +3,8 @@
 extern "C" AreaShape *Mem_New(int);
 extern "C" int DList_Init(void *);
 
-extern "C" AreaShape *AreaShape_New(void *shape) {
+extern "C" AreaShape *AreaShape_New(void *shape)
+{
     AreaShape *r = Mem_New(sizeof(AreaShape));
     DList_Init(&r->node);
     r->node.data = r;

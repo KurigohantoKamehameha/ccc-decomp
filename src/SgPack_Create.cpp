@@ -2,6 +2,7 @@
 #include "game/sg_pack.h"
 extern "C" struct SgPack *g_SgPack;
 extern "C" void SgPack_Ctor(struct SgPack *);
+
 extern "C" bool SgPack_Create(void)
 {
     if (!g_SgPack) {

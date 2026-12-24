@@ -4,7 +4,13 @@ extern unsigned char g_SeVoiceThreadRunning;
 extern void sceKernelWaitThreadEnd(int, void *);
 extern void sceKernelDeleteThread(int);
 }
-extern "C" int SeVoice_EndThread(void) {
-    int *p = g_SeVoices; unsigned char *f = &g_SeVoiceThreadRunning; *f = 0; sceKernelWaitThreadEnd(*p, 0); sceKernelDeleteThread(*g_SeVoices);
+
+extern "C" int SeVoice_EndThread(void)
+{
+    int *p = g_SeVoices;
+    unsigned char *f = &g_SeVoiceThreadRunning;
+    *f = 0;
+    sceKernelWaitThreadEnd(*p, 0);
+    sceKernelDeleteThread(*g_SeVoices);
     return 0;
 }

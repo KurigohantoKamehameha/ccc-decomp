@@ -18,7 +18,8 @@ void BattleHud_SetNumber(Layout *display, int value, int base)
     for (int i = 0; i < 5; ++i) {
         int show = 0;
         if (i == 0) {
-            if (digits[i] > 0) show = 1;
+            if (digits[i] > 0)
+                show = 1;
         } else if (i == 4) {
             show = 1;
         } else if (digits[i] > 0 || visible[i - 1]) {

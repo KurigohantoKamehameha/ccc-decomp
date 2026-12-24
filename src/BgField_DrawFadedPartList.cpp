@@ -3,22 +3,25 @@
 #include "game/bg_field.h"
 #include "game/model.h"
 #include "game/game_flags.h"
+
 struct ModelView : Model {
-    void setPos(const float *p) {
+    void setPos(const float *p)
+    {
         if (p) {
             position.x = p[0];
             position.y = p[1];
             position.z = p[2];
         }
     }
+
     void setRotY(float r) { rotation.y = r; }
 };
+
 extern "C" {
 
-
-
-struct Holder { ModelView *mdl; };
-
+struct Holder {
+    ModelView *mdl;
+};
 
 int sceGuGetAllStatus(void);
 void sceGuBlendFunc(int, int, int, int, int);
@@ -33,13 +36,20 @@ BgPartEntry *BgField_PartsEnd(BgField *);
 void sceGuAmbient(unsigned int);
 void Model_DrawLists(ModelView *);
 void sceGuSetAllStatus(int);
-static inline unsigned int MakeColor(unsigned char a) {
+
+static inline unsigned int MakeColor(unsigned char a)
+{
     return ((unsigned int)a << 24) | 0x9B9B9B;
 }
-void BgField_DrawFadedPartList(BgField *o) {
-    if (!(g_GameState.flags & GAME_DUNGEON)) return;
-    if (o->flags & 2) return;
-    if (!o->map) return;
+
+void BgField_DrawFadedPartList(BgField *o)
+{
+    if (!(g_GameState.flags & GAME_DUNGEON))
+        return;
+    if (o->flags & 2)
+        return;
+    if (!o->map)
+        return;
     int st = sceGuGetAllStatus();
     sceGuBlendFunc(0, 2, 10, 0, -1);
     sceGuSetStatus(5, 0);
@@ -58,10 +68,16 @@ void BgField_DrawFadedPartList(BgField *o) {
         if (it) {
             Holder *h = ((Holder *)it->model);
             if (h) {
-                if ((it->flags & 0x2000) || (it->flags & 0x10000)) { it++; continue; }
+                if ((it->flags & 0x2000) || (it->flags & 0x10000)) {
+                    it++;
+                    continue;
+                }
                 h->mdl->setPos(&it->position.x);
                 h->mdl->setRotY(it->rotationY);
-                if (it->alpha == 1.0f) { it++; continue; }
+                if (it->alpha == 1.0f) {
+                    it++;
+                    continue;
+                }
                 sceGuAmbient(MakeColor((unsigned char)(it->alpha * 255.0f)));
                 Model_DrawLists(h->mdl);
             }
@@ -71,5 +87,4 @@ void BgField_DrawFadedPartList(BgField *o) {
     sceGuSetAllStatus(st);
     sceGuDepthMask(0);
 }
-
 }

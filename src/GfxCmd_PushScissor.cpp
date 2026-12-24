@@ -2,8 +2,16 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/gfx_cmd.h"
-static inline void ClampI(int *v, int lo, int hi) { *v = *v < lo ? lo : (*v > hi ? hi : *v); }
-struct GfxBounds { int x0, y0, x1, y1; };
+
+static inline void ClampI(int *v, int lo, int hi)
+{
+    *v = *v < lo ? lo : (*v > hi ? hi : *v);
+}
+
+struct GfxBounds {
+    int x0, y0, x1, y1;
+};
+
 extern "C" int GfxCmd_PushScissor(GfxBounds *r, int layer, int pri, float dx, float dy)
 {
     GfxRectCmd *cmd = (GfxRectCmd *)GfxCmd_New(0x18);

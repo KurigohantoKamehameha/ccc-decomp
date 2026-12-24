@@ -1,1 +1,4 @@
-extern "C" int ScriptOp_RenderTaskStub2(void){ return 1; }
+extern "C" int ScriptOp_RenderTaskStub2(void)
+{
+    return 1;
+}

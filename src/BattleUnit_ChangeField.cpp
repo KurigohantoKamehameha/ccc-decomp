@@ -1,13 +1,40 @@
 #include "game/battle.h"
 #include "game/battle_unit.h"
-extern "C" { void Flag_Split(unsigned, int *, int *); }
+extern "C" {
+void Flag_Split(unsigned, int *, int *);
+}
 struct Chara;
 
 struct BattleUnitView : BattleUnit {
     int K() const { return kind; }
-    bool Has(int i, int j) { int word, bit; Flag_Split(j, &word, &bit); EffectGroup *g = effects; return (g[i].flags[word] & (1 << bit)) != 0; }
-    bool Any() const { for (int i = 0; i < 7; i++) for (int j = 0; j < 3; j++) if (effects[i].flags[j]) return true; return false; }
-    void Clear(int i, int j) { int word, bit; Flag_Split(j, &word, &bit); effects[i].flags[word] &= ~(1 << bit); effectTurns[i][j] = 0; effectAmounts[i][j] = 0; effectTypes[i][j] = 0; effectIds[i][j] = 0; }
+
+    bool Has(int i, int j)
+    {
+        int word, bit;
+        Flag_Split(j, &word, &bit);
+        EffectGroup *g = effects;
+        return (g[i].flags[word] & (1 << bit)) != 0;
+    }
+
+    bool Any() const
+    {
+        for (int i = 0; i < 7; i++)
+            for (int j = 0; j < 3; j++)
+                if (effects[i].flags[j])
+                    return true;
+        return false;
+    }
+
+    void Clear(int i, int j)
+    {
+        int word, bit;
+        Flag_Split(j, &word, &bit);
+        effects[i].flags[word] &= ~(1 << bit);
+        effectTurns[i][j] = 0;
+        effectAmounts[i][j] = 0;
+        effectTypes[i][j] = 0;
+        effectIds[i][j] = 0;
+    }
 };
 
 extern "C" {
@@ -20,6 +47,7 @@ void FieldMap_RestoreBloom(void *);
 void Battle_BindFieldTint(Battle *);
 void BattleEffect_SetBaseFieldSlot(int);
 }
+
 extern "C" int BattleUnit_ChangeField(BattleUnitView *unit, int a, int b)
 {
     if (BattleUnit_CheckCond(unit, b)) {

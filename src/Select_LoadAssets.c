@@ -7,6 +7,7 @@ extern int StringList_Load(char *path);
 extern void Mob_SetPartFlags(void *layout, int flags);
 extern void Mob_SetPriority(void *layout, int id);
 extern void Mob_MoveRootParts(void *layout, const float *position);
+
 void Select_LoadAssets(void)
 {
     float position[4];

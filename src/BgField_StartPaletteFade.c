@@ -2,6 +2,7 @@
 #include "game/bg_field_model.h"
 #include "game/model_data.h"
 void PaletteList_CopyFromTextures(BgFieldPalette *, int, int, int);
+
 void BgField_StartPaletteFade(BgField *o, int a, int b, int c)
 {
     int i;
@@ -10,7 +11,8 @@ void BgField_StartPaletteFade(BgField *o, int a, int b, int c)
         if (e && (e->flags & 1)) {
             ModelData *m = e->model.data;
             int x = e->model.textures;
-            if (m == 0 || x == 0) continue;
+            if (m == 0 || x == 0)
+                continue;
             PaletteList_CopyFromTextures(&o->palettes[i], x, m->textureCount, 0);
         }
     }

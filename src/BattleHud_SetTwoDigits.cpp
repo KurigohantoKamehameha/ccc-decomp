@@ -1,11 +1,16 @@
 #include "game/layout.h"
 #include "game/battle_hud.h"
-typedef union { unsigned int word; unsigned char rgba[4]; } Color;
+
+typedef union {
+    unsigned int word;
+    unsigned char rgba[4];
+} Color;
 
 extern "C" char D_1340038[];
 extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);
 extern "C" void Layout_SetPartColorNamed(Layout *, const char *, Color);
 extern "C" void Layout_SetPartNamed(Layout *, const char *, const char *);
+
 extern "C" void BattleHud_SetTwoDigits(BattleHud *counter, int value, const char *tens, const char *ones)
 {
     Layout *layout = &counter->resultLayout;

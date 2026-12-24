@@ -5,6 +5,7 @@ extern char Shop_UpdateItemList_method[1], Shop_UpdateEquipList_method[1];
 int Shop_IsState(void *, void *);
 void Shop_DrawItemConfirm(Shop *);
 void Shop_DrawEquipConfirm(Shop *);
+
 void Shop_DrawConfirm(Shop *shop)
 {
     shop->confirmIcon.flags |= g_SurfaceHidden;

@@ -1,1 +1,3 @@
-extern "C" void SystemDialog_Update(void){ }
+extern "C" void SystemDialog_Update(void)
+{
+}

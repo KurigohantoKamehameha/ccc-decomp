@@ -1,9 +1,13 @@
 #include "game/field_file.h"
 #include "game/funcs.h"
 #include "game/protos.h"
+
 struct Arr1 {
     int count;
-    struct E1 { int bankId; } **data;
+
+    struct E1 {
+        int bankId;
+    } **data;
 };
 extern struct Arr1 g_ResidentSoundBanks;
 extern FieldPackList g_ResidentEffects;
@@ -11,7 +15,9 @@ extern void *g_Sound;
 extern void *g_ResidentFile;
 extern unsigned char g_ResidentRequested;
 void EffectSystem_RemovePack(void *);
-void Field_ReleaseResidentData(void) {
+
+void Field_ReleaseResidentData(void)
+{
     if (g_ResidentSoundBanks.count > 0 && g_ResidentSoundBanks.data) {
         int i;
         for (i = 0; i < g_ResidentSoundBanks.count; i++) {

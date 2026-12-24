@@ -4,7 +4,9 @@
 #include "game/dungeon_damage.h"
 extern struct GameCamera *g_Camera;
 void Camera_Project(void *, struct Vec4 *, void *);
-int DungeonDamage_Add(struct DungeonDamage *o, void *p1, int p2, int p3, int p4, int p5) {
+
+int DungeonDamage_Add(struct DungeonDamage *o, void *p1, int p2, int p3, int p4, int p5)
+{
     int i;
     for (i = 0; i < 5; i++) {
         if (!(o->slots[i].flags & 1)) {

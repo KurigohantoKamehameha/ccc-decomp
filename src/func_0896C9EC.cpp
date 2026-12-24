@@ -1,5 +1,14 @@
-struct Cfg { char p[6160]; int a, b; float c; int d, e, f, g, h, i, j; };
-extern "C" { extern Cfg D_08B6CE50; }
+struct Cfg {
+    char p[6160];
+    int a, b;
+    float c;
+    int d, e, f, g, h, i, j;
+};
+
+extern "C" {
+extern Cfg D_08B6CE50;
+}
+
 extern "C" void func_0896C9EC(void)
 {
     D_08B6CE50.d = 10;

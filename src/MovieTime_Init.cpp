@@ -1,11 +1,22 @@
 #include "game/movie_time.h"
 #include "game/funcs.h"
-template<class T> struct R { T *p; R(T *q) : p(q) {} };
-struct I { int v; I(int x) : v(x) {} };
+
+template <class T> struct R {
+    T *p;
+
+    R(T *q) : p(q) {}
+};
+
+struct I {
+    int v;
+
+    I(int x) : v(x) {}
+};
 
 extern "C" float sceDisplayGetFramePerSec(void);
 extern "C" char D_08A1D2C8[];
 extern "C" int g_MovieFrameTicks;
+
 extern "C" int MovieTime_Init(MovieTime *s, int a, int b, int n)
 {
     I hn(n);
@@ -18,7 +29,8 @@ extern "C" int MovieTime_Init(MovieTime *s, int a, int b, int n)
     s = hs.p;
     s->buffer = (int *)buf;
     n = hn.v;
-    if (buf == 0) return -1;
+    if (buf == 0)
+        return -1;
     s->capacity = n;
     g_MovieFrameTicks = (int)(90000.0f / sceDisplayGetFramePerSec() * 2.0f);
     return 0;

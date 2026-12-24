@@ -2,12 +2,14 @@
 #include "game/protos.h"
 #include "game/mob.h"
 #include "game/select.h"
+
 typedef struct {
     char pad00[0x54];
     int circlePressed;
     int pad58;
     int crossPressed;
 } Pad;
+
 extern void *g_Sound;
 extern Pad g_Pad;
 extern int Select_GetSelectedAreaId(Select *);
@@ -24,10 +26,14 @@ extern void RenderTask_UpdateAll(void *);
 extern void Mob_UpdateParts(void *, int, int, int);
 extern void MenuIndicator_Update(void *);
 extern void Select_UpdateLayout(Select *);
-static inline void play_se(int id, unsigned char bank) {
+
+static inline void play_se(int id, unsigned char bank)
+{
     Sound_PlaySeIndex(g_Sound, id, bank, 0, 0x7F, 0x40);
 }
-void Select_Update(Select *s) {
+
+void Select_Update(Select *s)
+{
     switch (s->step) {
     case 0:
         ((Mob *)s->mob)->flags &= ~1;

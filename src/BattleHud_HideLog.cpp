@@ -3,6 +3,7 @@
 extern "C" int g_LayoutHidden;
 extern "C" int BattleHud_HideLogParts();
 extern "C" int Layout_SetFlags(void *, int);
+
 extern "C" int BattleHud_HideLog(BattleHud *hud)
 {
     hud->logFadeState = 0;

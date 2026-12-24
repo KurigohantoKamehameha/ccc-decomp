@@ -1,1 +1,4 @@
-extern "C" int ScriptContext_GetVarPtrStub(void){ return 0; }
+extern "C" int ScriptContext_GetVarPtrStub(void)
+{
+    return 0;
+}

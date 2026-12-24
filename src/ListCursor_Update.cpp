@@ -5,8 +5,16 @@ extern "C" {
 unsigned char Pad_IsFastRepeat(Pad *, int);
 }
 
-inline bool Held(Pad *p, int i) { return p->btn[i].pressed == 0 || p->btn[i].pressed == 1; }
-inline int Min3(const int &a, const int &b) { return a < b ? a : b; }
+inline bool Held(Pad *p, int i)
+{
+    return p->btn[i].pressed == 0 || p->btn[i].pressed == 1;
+}
+
+inline int Min3(const int &a, const int &b)
+{
+    return a < b ? a : b;
+}
+
 extern "C" int ListCursor_Update(ListCursor *cursor, int count, int rows, unsigned char *wrapped)
 {
     rows = Min3(count, rows);

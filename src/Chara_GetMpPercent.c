@@ -1,4 +1,5 @@
 #include "game/actor.h"
+
 typedef struct {
     char pad[0x12];
     short smallMax, small;
@@ -8,6 +9,7 @@ typedef struct {
 } Param;
 
 extern int Chara_GetKind(Actor *);
+
 float Chara_GetMpPercent(Actor *actor)
 {
     float result = 0;

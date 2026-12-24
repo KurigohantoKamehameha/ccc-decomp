@@ -10,9 +10,19 @@ int sceKernelDeleteEventFlag(int);
 struct Holder {
     int off;
     int i;
-    Holder(int o, int k) { i = k; off = o; }
+
+    Holder(int o, int k)
+    {
+        i = k;
+        off = o;
+    }
 };
-inline void *&At(void **t, int off) { return *(void **)((char *)t + off); }
+
+inline void *&At(void **t, int off)
+{
+    return *(void **)((char *)t + off);
+}
+
 extern "C" int MovieVideo_Release(MovieVideo *s)
 {
     int i, off;

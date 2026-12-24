@@ -23,13 +23,27 @@ int MainMenu_CountRoundTriggers(void *context)
 {
     unsigned int total = 0;
     switch (Day_GetNearestRound()) {
-    case 1: AddPair(context, g_Round1Triggers, &total); break;
-    case 2: AddPair(context, g_Round2Triggers, &total); break;
-    case 3: AddPair(context, g_Round3Triggers, &total); break;
-    case 4: AddPair(context, g_Round4Triggers, &total); break;
-    case 5: AddPair(context, g_Round5Triggers, &total); break;
-    case 6: AddPair(context, g_Round6Triggers, &total); break;
-    case 7: AddPair(context, g_Round7Triggers, &total); break;
+    case 1:
+        AddPair(context, g_Round1Triggers, &total);
+        break;
+    case 2:
+        AddPair(context, g_Round2Triggers, &total);
+        break;
+    case 3:
+        AddPair(context, g_Round3Triggers, &total);
+        break;
+    case 4:
+        AddPair(context, g_Round4Triggers, &total);
+        break;
+    case 5:
+        AddPair(context, g_Round5Triggers, &total);
+        break;
+    case 6:
+        AddPair(context, g_Round6Triggers, &total);
+        break;
+    case 7:
+        AddPair(context, g_Round7Triggers, &total);
+        break;
     }
     return (int)total;
 }

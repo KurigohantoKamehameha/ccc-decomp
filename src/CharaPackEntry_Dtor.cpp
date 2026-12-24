@@ -1,6 +1,7 @@
 #include "game/chara_pack_entry.h"
 
-extern "C" int Mem_Free(CharaPackInfo*, int);
+extern "C" int Mem_Free(CharaPackInfo *, int);
+
 extern "C" void CharaPackEntry_Dtor(CharaPackInfo *info, int p1)
 {
     if (info == 0) {

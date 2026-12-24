@@ -1,1 +1,4 @@
-extern "C" int SaveDialogTask_ReturnFalse(void){ return 0; }
+extern "C" int SaveDialogTask_ReturnFalse(void)
+{
+    return 0;
+}

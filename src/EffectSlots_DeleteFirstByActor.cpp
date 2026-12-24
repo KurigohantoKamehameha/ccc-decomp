@@ -4,4 +4,16 @@
 
 extern "C" EffectSlot g_EffectSlots[36];
 extern "C" void Effect_Delete(Effect *);
-extern "C" void EffectSlots_DeleteFirstByActor(char *name){ void *a = Actor_FindByName(name); EffectSlot *s = g_EffectSlots; for (int i = 0; i < 36; i++, s++) { if (s->effect && s->effect->target == a) { Effect_Delete(s->effect); *s = EffectSlot(); break; } } }
+
+extern "C" void EffectSlots_DeleteFirstByActor(char *name)
+{
+    void *a = Actor_FindByName(name);
+    EffectSlot *s = g_EffectSlots;
+    for (int i = 0; i < 36; i++, s++) {
+        if (s->effect && s->effect->target == a) {
+            Effect_Delete(s->effect);
+            *s = EffectSlot();
+            break;
+        }
+    }
+}

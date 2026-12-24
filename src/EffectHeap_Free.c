@@ -1,6 +1,7 @@
 #include "game/effect_heap.h"
 
 extern EffectHeapBlock *g_EffectHeap;
+
 void EffectHeap_Free(void *ap)
 {
     EffectHeapBlock *bp;

@@ -1,6 +1,14 @@
-struct Q { int a; int b; };
-extern "C" int SgEntry_GetCharaCode(int); extern "C" char g_MainMenuSgTxbPath[1]; extern "C" char s_interface_mainmenu_main_sg_s_02d_txb[1];
-extern "C" void memset(void *, int, int); extern "C" int sprintf(char *, const char *, ...);
+struct Q {
+    int a;
+    int b;
+};
+
+extern "C" int SgEntry_GetCharaCode(int);
+extern "C" char g_MainMenuSgTxbPath[1];
+extern "C" char s_interface_mainmenu_main_sg_s_02d_txb[1];
+extern "C" void memset(void *, int, int);
+extern "C" int sprintf(char *, const char *, ...);
+
 extern "C" char *MainMenu_MakeSgTxbPath(Q *q)
 {
     int v = SgEntry_GetCharaCode(q->a);

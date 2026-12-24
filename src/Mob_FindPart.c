@@ -1,8 +1,11 @@
 #include "game/mob_layout.h"
 
-typedef struct Part { char name[0x20]; } Part;
+typedef struct Part {
+    char name[0x20];
+} Part;
 
 int strcmp(const char *a, const char *b);
+
 int Mob_FindPart(MobLayout *m, const char *name)
 {
     Part *p = m->partNames;

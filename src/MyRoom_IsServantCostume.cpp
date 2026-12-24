@@ -1,14 +1,26 @@
 #include "game/save.h"
+
 extern "C" int MyRoom_IsServantCostume(void *o, int x)
 {
     unsigned int v = -1;
     switch (g_Save.servantCostume) {
-    case 0: v = 0xE; break;
-    case 1: v = 0xF; break;
-    case 2: v = 0x10; break;
-    case 3: v = 0x11; break;
-    case 4: v = 0x12; break;
+    case 0:
+        v = 0xE;
+        break;
+    case 1:
+        v = 0xF;
+        break;
+    case 2:
+        v = 0x10;
+        break;
+    case 3:
+        v = 0x11;
+        break;
+    case 4:
+        v = 0x12;
+        break;
     }
-    if (x != v) return 0;
+    if (x != v)
+        return 0;
     return 1;
 }

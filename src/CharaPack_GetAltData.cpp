@@ -1,5 +1,15 @@
-struct Entry { int used; char p4[0x74]; int id; int kind; char p80[46]; unsigned char flag; char q[17]; };
+struct Entry {
+    int used;
+    char p4[0x74];
+    int id;
+    int kind;
+    char p80[46];
+    unsigned char flag;
+    char q[17];
+};
+
 extern "C" Entry *g_CharaPackEntries;
+
 extern "C" int CharaPack_GetAltData(int id)
 {
     int result = 0;

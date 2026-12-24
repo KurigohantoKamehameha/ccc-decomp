@@ -1,5 +1,9 @@
-struct Rc { int x, y, w, h; };
+struct Rc {
+    int x, y, w, h;
+};
+
 void GfxCmd_PushScissor(struct Rc *, int, int, float, float);
+
 void Gfx_PushScissorRect(int layer, int pri, float dx, float dy, float h, float w)
 {
     struct Rc r;

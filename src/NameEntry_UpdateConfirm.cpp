@@ -5,8 +5,19 @@ extern "C" {
 #include "game/name_request.h"
 #include "game/name_entry.h"
 extern const char s_select_base_add[1], NameEntry_UpdateFinish_method[1], NameEntry_UpdateNick_method[1];
-void Layout_PlayMotion(void *, int, int, int); int Layout_IsMotionStop(void *); void Layout_ShowPartNamed(void *, const char *, int); void NameEntry_SetPhase(void *, int); void NameEntry_SetState(void *, const char *, int);
-void *StringList_Find(void *, int); void PopupDialog_SetMode(void *, int); void PopupDialog_SetNoPause(void *, int); void PopupDialog_SetLayer(void *, int); void PopupDialog_SetHideDim(void *, unsigned char); int PopupDialog_IsOpen(void *); void PopupDialog_SetText(void *, void *, int);
+void Layout_PlayMotion(void *, int, int, int);
+int Layout_IsMotionStop(void *);
+void Layout_ShowPartNamed(void *, const char *, int);
+void NameEntry_SetPhase(void *, int);
+void NameEntry_SetState(void *, const char *, int);
+void *StringList_Find(void *, int);
+void PopupDialog_SetMode(void *, int);
+void PopupDialog_SetNoPause(void *, int);
+void PopupDialog_SetLayer(void *, int);
+void PopupDialog_SetHideDim(void *, unsigned char);
+int PopupDialog_IsOpen(void *);
+void PopupDialog_SetText(void *, void *, int);
+
 void NameEntry_UpdateConfirm(NameEntry *s)
 {
     switch ((*(unsigned int *)&s->state.phase)) {
@@ -52,19 +63,18 @@ void NameEntry_UpdateConfirm(NameEntry *s)
         if (Layout_IsMotionStop(((char *)&s->layout)) == 1)
             NameEntry_SetPhase(((char *)&s->state), 5);
         break;
-    case 5:
-        {
-            NameRequest r = (*(NameRequest *)&s->params);
-            if (r.x) {
-                Layout_ShowPartNamed(((char *)&s->layout), s_select_base_add, 0);
-                NameEntry_SetState(((char *)&s->state), NameEntry_UpdateFinish_method, 0);
-            } else {
-                Layout_ShowPartNamed(((char *)&s->layout), s_select_base_add, 1);
-                NameEntry_SetState(((char *)&s->state), NameEntry_UpdateNick_method, 0);
-            }
-            NameEntry_SetParam(((char *)&s->state), &r);
-            break;
+    case 5: {
+        NameRequest r = (*(NameRequest *)&s->params);
+        if (r.x) {
+            Layout_ShowPartNamed(((char *)&s->layout), s_select_base_add, 0);
+            NameEntry_SetState(((char *)&s->state), NameEntry_UpdateFinish_method, 0);
+        } else {
+            Layout_ShowPartNamed(((char *)&s->layout), s_select_base_add, 1);
+            NameEntry_SetState(((char *)&s->state), NameEntry_UpdateNick_method, 0);
         }
+        NameEntry_SetParam(((char *)&s->state), &r);
+        break;
+    }
     }
 }
 }

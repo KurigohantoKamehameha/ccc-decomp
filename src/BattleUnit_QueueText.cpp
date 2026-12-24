@@ -1,6 +1,7 @@
 #include "game/unit_events.h"
 
 extern "C" char *strcpy(char *, const char *);
+
 extern "C" void BattleUnit_QueueText(BattleUnit *owner, int index, const char *text, int value, int extra)
 {
     if (index < 0) {

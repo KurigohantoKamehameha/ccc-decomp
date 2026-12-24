@@ -1,3 +1,17 @@
-struct E8 { int a; unsigned char b; char p[3]; };
-struct O { char pad[0x20]; E8 e[2]; };
-extern "C" void Task_SetEnabled(O* o, unsigned char v){ int i; for (i = 0; i < 2; i++) o->e[i].b = v; }
+struct E8 {
+    int a;
+    unsigned char b;
+    char p[3];
+};
+
+struct O {
+    char pad[0x20];
+    E8 e[2];
+};
+
+extern "C" void Task_SetEnabled(O *o, unsigned char v)
+{
+    int i;
+    for (i = 0; i < 2; i++)
+        o->e[i].b = v;
+}

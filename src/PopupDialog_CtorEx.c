@@ -6,6 +6,7 @@ extern void Layout_Ctor(Layout *);
 extern void FileRef_Set(PopupDialog *, int, int);
 extern int g_DialogText, g_DialogTextSize;
 extern void PopupDialog_SetNoPause(PopupDialog *, int), PopupDialog_SetMode(PopupDialog *, int);
+
 PopupDialog *PopupDialog_CtorEx(PopupDialog *self, int mode, int arg)
 {
     int i;

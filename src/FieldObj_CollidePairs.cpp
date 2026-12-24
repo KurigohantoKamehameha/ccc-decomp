@@ -3,13 +3,15 @@
 #include "game/effect.h"
 extern "C" {
 
-
 struct Node {
     FieldObj *val;
     Node *next;
+
     Node *begin() { return next; }
+
     Node *end() { return this; }
 };
+
 typedef struct {
     char pad00[0x230];
     Node list;
@@ -24,7 +26,9 @@ extern void Vfpu_Vec3Sub(Vec3A *, const Vec3A *, const Vec3A *);
 extern void Vfpu_Vec3Scale(Vec3A *, const Vec3A *, float);
 extern void Vfpu_Vec3Add(Vec3A *, const Vec3A *, const Vec3A *);
 extern void Sound_PlaySeIndex(void *, int, bool, int, int, int);
-static inline Vec3A &Sub(Vec3A &o, const Vec3A &a, const Vec3A &b) {
+
+static inline Vec3A &Sub(Vec3A &o, const Vec3A &a, const Vec3A &b)
+{
     Vec3A r;
     Vfpu_Vec3Sub(&r, &a, &b);
     o.x = r.x;
@@ -32,7 +36,9 @@ static inline Vec3A &Sub(Vec3A &o, const Vec3A &a, const Vec3A &b) {
     o.z = r.z;
     return o;
 }
-static inline Vec3A &Scale(Vec3A &o, const Vec3A &a, float s) {
+
+static inline Vec3A &Scale(Vec3A &o, const Vec3A &a, float s)
+{
     Vec3A r;
     Vfpu_Vec3Scale(&r, &a, s);
     o.x = r.x;
@@ -40,7 +46,9 @@ static inline Vec3A &Scale(Vec3A &o, const Vec3A &a, float s) {
     o.z = r.z;
     return o;
 }
-static inline Vec3A &Add(Vec3A &o, const Vec3A &a, const Vec3A &b) {
+
+static inline Vec3A &Add(Vec3A &o, const Vec3A &a, const Vec3A &b)
+{
     Vec3A r;
     Vfpu_Vec3Add(&r, &a, &b);
     o.x = r.x;
@@ -48,7 +56,9 @@ static inline Vec3A &Add(Vec3A &o, const Vec3A &a, const Vec3A &b) {
     o.z = r.z;
     return o;
 }
-void FieldObj_CollidePairs(void) {
+
+void FieldObj_CollidePairs(void)
+{
     if (Field_HasFlag(0x10000000) != 0) {
         return;
     }
@@ -62,7 +72,8 @@ void FieldObj_CollidePairs(void) {
                 if (i == j) {
                     continue;
                 }
-                for (Node *it2 = g_FieldObjLists[j]->list.begin(); it2 != g_FieldObjLists[j]->list.end(); it2 = it2->next) {
+                for (Node *it2 = g_FieldObjLists[j]->list.begin(); it2 != g_FieldObjLists[j]->list.end();
+                    it2 = it2->next) {
                     FieldObj *s1 = it2->val;
                     if ((s1->flags & 0x410200) || !(s1->flags & 0x100)) {
                         continue;
@@ -95,5 +106,4 @@ void FieldObj_CollidePairs(void) {
         }
     }
 }
-
 }

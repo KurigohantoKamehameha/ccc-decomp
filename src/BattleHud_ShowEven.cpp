@@ -3,6 +3,7 @@
 #include "game/layout.h"
 #include "game/battle_hud.h"
 extern "C" int Layout_Update(void *);
+
 extern "C" int BattleHud_ShowEven(BattleHud *hud)
 {
     hud->evenVisible = 1;

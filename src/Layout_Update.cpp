@@ -1,8 +1,18 @@
 #include "game/layout_funcs.h"
 
-extern "C" unsigned int D_08A2935C, g_PartOffset, g_PartResetMatrix, g_PartOverrideColor, g_PartOverrideRgb, g_PartPulse, g_LayoutFadingOut, g_LayoutFadeActive, g_LayoutFadedOut;
-inline MobKey *Keys(Script *script) { return (MobKey *)script->regs[0]; }
-inline void SetB(LayoutPart *a, unsigned int v) { a->color.rgba[3] = v & 0xFF; }
+extern "C" unsigned int D_08A2935C, g_PartOffset, g_PartResetMatrix, g_PartOverrideColor, g_PartOverrideRgb,
+    g_PartPulse, g_LayoutFadingOut, g_LayoutFadeActive, g_LayoutFadedOut;
+
+inline MobKey *Keys(Script *script)
+{
+    return (MobKey *)script->regs[0];
+}
+
+inline void SetB(LayoutPart *a, unsigned int v)
+{
+    a->color.rgba[3] = v & 0xFF;
+}
+
 void Layout_Update(Layout *layout)
 {
     int i = 0;

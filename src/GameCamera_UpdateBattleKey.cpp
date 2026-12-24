@@ -4,22 +4,47 @@
 #include "game/vec_ops.h"
 
 struct GameCameraView : GameCamera {
-    void PutAt(Vec3WA *r) const { r->x = target.x; r->y = target.y; r->z = target.z; }
+    void PutAt(Vec3WA *r) const
+    {
+        r->x = target.x;
+        r->y = target.y;
+        r->z = target.z;
+    }
 };
 
-inline BattleUnit *Pick(BattleUnit **l, int i) { if (i < 0 || i >= 4) return 0; return l[i]; }
-struct UnitList { BattleUnit *list[4]; BattleUnit *Get(int i) { return Pick(list, i); } };
+inline BattleUnit *Pick(BattleUnit **l, int i)
+{
+    if (i < 0 || i >= 4)
+        return 0;
+    return l[i];
+}
+
+struct UnitList {
+    BattleUnit *list[4];
+
+    BattleUnit *Get(int i) { return Pick(list, i); }
+};
 
 extern "C" {
 void BattleUnit_GetForward(BattleUnit *, Vec3WA *);
 void GameCamera_GetUnitPoint(GameCameraView *, int, int, Vec3WA *, float, float, float);
 void GameCamera_PlaceAround(GameCameraView *, Vec3WA *, Vec3WA *, Vec3WA *, float, float, float, float);
 void Vec3_RotateAxis(Vec3WA *, const Vec3WA *, const Vec3WA *, float);
-
 }
 
-inline void Nrm(Vec3WA &o, const Vec3WA &a) { const Vec3WA *q = &a; Vec3WA r; Vfpu_Vec3Normalize(&r, q); Copy(o, r); }
-inline float MaxR(const float &v, const float &lo) { return v < lo ? lo : v; }
+inline void Nrm(Vec3WA &o, const Vec3WA &a)
+{
+    const Vec3WA *q = &a;
+    Vec3WA r;
+    Vfpu_Vec3Normalize(&r, q);
+    Copy(o, r);
+}
+
+inline float MaxR(const float &v, const float &lo)
+{
+    return v < lo ? lo : v;
+}
+
 inline void Calc(GameCameraView *o, Vec3WA *eye, Vec3WA *at, const BattleCameraKey &c)
 {
     GameCamera_GetUnitPoint(o, c.unit, c.part, at, 0.0f, 0.0f, 0.0f);
@@ -49,7 +74,8 @@ extern "C" void GameCamera_UpdateBattleKey(GameCameraView *view)
     p = ((Battle *)b)->camera->battleKey;
     int who = p.unit;
     BattleUnit *a = ((UnitList *)((Battle *)b)->units)->Get(who);
-    if (!a) return;
+    if (!a)
+        return;
     BattleUnit_GetForward(a, &t);
     (*(Vec3WA *)&view->shotForward) = t;
     Calc(view, &eye, &at, p);

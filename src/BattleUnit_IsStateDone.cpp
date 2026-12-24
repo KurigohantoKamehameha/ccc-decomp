@@ -2,8 +2,26 @@
 
 extern "C" {
 
-struct Anim { char p[0x84]; int length; };
-struct Camera { char p[0x558]; float time; Anim *anim; bool Late() { return (float)anim->length <= time; } int Done() { if (anim) return Late(); return 1; } };
+struct Anim {
+    char p[0x84];
+    int length;
+};
+
+struct Camera {
+    char p[0x558];
+    float time;
+    Anim *anim;
+
+    bool Late() { return (float)anim->length <= time; }
+
+    int Done()
+    {
+        if (anim)
+            return Late();
+        return 1;
+    }
+};
+
 extern Camera *g_Camera;
 int CharaId_HasAdvanceCam(int);
 int CharaId_HasReturnCam(int);
@@ -12,8 +30,17 @@ int BattleUnit_IsMoveDone(BattleUnit *);
 void BattleUnit_SetState(BattleUnit *, int, int);
 int Battle_TestFlags(int);
 void BattleUnit_PlayMotion(BattleUnit *, int, int);
-inline int Busy1(char *a) { return Model_IsMotionDone(a + 0x3F0); }
-inline int Busy(BattleUnit *u) { return Busy1(((char *)u->actor)); }
+
+inline int Busy1(char *a)
+{
+    return Model_IsMotionDone(a + 0x3F0);
+}
+
+inline int Busy(BattleUnit *u)
+{
+    return Busy1(((char *)u->actor));
+}
+
 int BattleUnit_IsStateDone(BattleUnit *unit)
 {
     int r = 1;

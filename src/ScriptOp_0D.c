@@ -5,6 +5,7 @@ extern SystemDialog *g_SystemDialog;
 void SaveDialogTask_Request(SaveDialogTask *s, int on);
 int SystemDialog_IsBusy(SystemDialog *m);
 int SaveDialog_GetResult(void *p, int a);
+
 int *ScriptOp_0D(Script *s)
 {
     switch ((s->pc[0] >> 8) & 0xFF) {

@@ -3,21 +3,63 @@
 #include "game/layout.h"
 #include "game/battle_hud.h"
 #include "game/vec_copy.h"
-union LocalColor { struct { unsigned char r, g, b, a; }; int v; };
+
+union LocalColor {
+    struct {
+        unsigned char r, g, b, a;
+    };
+
+    int v;
+};
+
 extern "C" void Flag_Split(unsigned int, int *, int *);
+
 struct BattleUnitView : BattleUnit {
     bool Has(int m) const { return (ailmentFlags & m) != 0; }
-    bool Any() const { for (int i = 0; i < 7; i++) for (int j = 0; j < 3; j++) if (effects[i].flags[j]) return true; return false; }
+
+    bool Any() const
+    {
+        for (int i = 0; i < 7; i++)
+            for (int j = 0; j < 3; j++)
+                if (effects[i].flags[j])
+                    return true;
+        return false;
+    }
+
     int F140() const { return ailmentFlags; }
+
     int F158() const { return statusMask; }
 };
 
-inline bool AnyN(BattleUnitView *u) { for (int i = 0; i < 7; i++) for (int j = 0; j < 3; j++) if (u->effects[i].flags[j]) return true; return false; }
-inline bool Get(const EffectGroup *f, int q, int r) { return (f->flags[q] & (1 << r)) != 0; }
-inline bool K1(const BattleUnitView *u, int n, int k) { int q, r; Flag_Split(k, &q, &r); return Get(&u->effects[n], q, r); }
+inline bool AnyN(BattleUnitView *u)
+{
+    for (int i = 0; i < 7; i++)
+        for (int j = 0; j < 3; j++)
+            if (u->effects[i].flags[j])
+                return true;
+    return false;
+}
+
+inline bool Get(const EffectGroup *f, int q, int r)
+{
+    return (f->flags[q] & (1 << r)) != 0;
+}
+
+inline bool K1(const BattleUnitView *u, int n, int k)
+{
+    int q, r;
+    Flag_Split(k, &q, &r);
+    return Get(&u->effects[n], q, r);
+}
 
 struct BattleView : Battle {
-    BattleUnit *Get(int i) { if (i < 0 || i >= 4) return 0; BattleUnit **t = units; return t[i]; }
+    BattleUnit *Get(int i)
+    {
+        if (i < 0 || i >= 4)
+            return 0;
+        BattleUnit **t = units;
+        return t[i];
+    }
 };
 
 extern "C" {
@@ -28,6 +70,7 @@ LocalColor Layout_GetPartColorNamed(void *, const char *);
 int BattleHud_DrawSprite(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
 extern const int g_StatusIconEffects[20];
 }
+
 extern "C" void BattleHud_DrawStatusIcons(BattleHud *hud, int who)
 {
     BattleView *b = (BattleView *)Battle_Get();
@@ -73,12 +116,14 @@ extern "C" void BattleHud_DrawStatusIcons(BattleHud *hud, int who)
         else if (u->Has(0x20))
             tex = 0x1F400CF;
         if (tex != -1) {
-            BattleHud_DrawSprite((float)x, (float)y, 1.0f, 1.0f, 0.0f, (c.a << 24) | 0xFFFFFF, 0, 0, tex, 0, pri, true, true);
+            BattleHud_DrawSprite(
+                (float)x, (float)y, 1.0f, 1.0f, 0.0f, (c.a << 24) | 0xFFFFFF, 0, 0, tex, 0, pri, true, true);
             cx += step;
         }
     }
     if (u->statusMask) {
-        BattleHud_DrawSprite((float)cx, (float)y, 1.0f, 1.0f, 0.0f, (c.a << 24) | 0xFFFFFF, 0, 0, 0x1F40011, 0, pri, true, true);
+        BattleHud_DrawSprite(
+            (float)cx, (float)y, 1.0f, 1.0f, 0.0f, (c.a << 24) | 0xFFFFFF, 0, 0, 0x1F40011, 0, pri, true, true);
         cx += step;
     }
     if (AnyN(u)) {
@@ -88,7 +133,8 @@ extern "C" void BattleHud_DrawStatusIcons(BattleHud *hud, int who)
                 if (K1(u, i, g_StatusIconEffects[j])) {
                     int id = g_StatusIconEffects[j];
                     int need = 1;
-                    if (id == 0 || id == 1 || id == 4 || id == 12 || id == 13 || id == 14 || id == 15 || id == 16 || id == 17 || id == 34) {
+                    if (id == 0 || id == 1 || id == 4 || id == 12 || id == 13 || id == 14 || id == 15 || id == 16 ||
+                        id == 17 || id == 34) {
                         if (i == 1) {
                             tex = 0x1F40001;
                             need = 0;
@@ -125,7 +171,8 @@ extern "C" void BattleHud_DrawStatusIcons(BattleHud *hud, int who)
                             tex = 0x1F400D1;
                     }
                     if (tex != -1) {
-                        BattleHud_DrawSprite((float)cx, (float)y, 1.0f, 1.0f, 0.0f, (c.a << 24) | 0xFFFFFF, 0, 0, tex, 0, pri, true, true);
+                        BattleHud_DrawSprite((float)cx, (float)y, 1.0f, 1.0f, 0.0f, (c.a << 24) | 0xFFFFFF, 0, 0, tex,
+                            0, pri, true, true);
                         cx += step;
                     }
                     if (tex == 0x1F40001 || tex == 0x1F40002 || tex == 0x1F40003)

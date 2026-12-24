@@ -4,10 +4,26 @@ extern "C" {
 #include "game/pad.h"
 #include "game/dungeon_hud.h"
 #include "game/game_flags.h"
-struct Model { int f0; int handle; };
-struct MapData { char pad0[0x14A0]; unsigned int flags; };
-struct Map { char pad0[0x88]; MapData *data; };
-struct Holder { int f0; Map *map; };
+
+struct Model {
+    int f0;
+    int handle;
+};
+
+struct MapData {
+    char pad0[0x14A0];
+    unsigned int flags;
+};
+
+struct Map {
+    char pad0[0x88];
+    MapData *data;
+};
+
+struct Holder {
+    int f0;
+    Map *map;
+};
 
 extern DungeonHud *g_DungeonHud;
 
@@ -17,7 +33,12 @@ void DungeonLog_Update(DungeonHud *h);
 void DungeonHud_UpdateMessage(DungeonHud *h);
 void DungeonHud_UpdateGauges(DungeonHud *h);
 void Mob_UpdateParts(int handle, int a, int b, int c);
-static inline bool Pad_NoPress() { return g_Pad.btn[0].pressed == 0; }
+
+static inline bool Pad_NoPress()
+{
+    return g_Pad.btn[0].pressed == 0;
+}
+
 void DungeonHud_Update(DungeonHud *h)
 {
     if ((g_GameState.flags & GAME_FIELD_ACTIVE) == 0)
@@ -40,5 +61,4 @@ void DungeonHud_Update(DungeonHud *h)
     }
     Mob_UpdateParts(((Model *)h->logMob)->handle, 0, 0, 0);
 }
-
 }

@@ -1,1 +1,3 @@
-extern "C" void AreaRoute_UpdateStub(void){ }
+extern "C" void AreaRoute_UpdateStub(void)
+{
+}

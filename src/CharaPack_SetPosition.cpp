@@ -12,7 +12,8 @@ void CharaPack_SetPosition(int id, const CharaPackVector *value)
         if (entry->fields.data && entry->fields.id == id) {
             entry->fields.position = *value;
             entry->fields.positionDirty = 1;
-            if (entry->fields.obj) Actor_SetPosVec((Actor *)entry->fields.obj, value);
+            if (entry->fields.obj)
+                Actor_SetPosVec((Actor *)entry->fields.obj, value);
             return;
         }
         ++i;

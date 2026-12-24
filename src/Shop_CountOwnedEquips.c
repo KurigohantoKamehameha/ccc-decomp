@@ -1,10 +1,21 @@
-struct R { int a, b, c, d; int e[3]; };
-struct G { char p[0xC]; struct R *list; int n; };
+struct R {
+    int a, b, c, d;
+    int e[3];
+};
+
+struct G {
+    char p[0xC];
+    struct R *list;
+    int n;
+};
 extern struct G g_ShopFiles;
-int Shop_IsEntryAvailable(int, int); void *Equip_Find(int, int);
+int Shop_IsEntryAvailable(int, int);
+void *Equip_Find(int, int);
+
 int Shop_CountOwnedEquips(int shop)
 {
-    struct R *list = g_ShopFiles.list; int n = g_ShopFiles.n;
+    struct R *list = g_ShopFiles.list;
+    int n = g_ShopFiles.n;
     int i;
     int c = 0;
     for (i = 0; i < n; i++) {

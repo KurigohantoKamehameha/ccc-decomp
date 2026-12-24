@@ -2,7 +2,8 @@
 
 extern "C" void BattleUnit_QueueHold(BattleUnit *unit, int frame, int b, int c, int cond)
 {
-    if (frame < 0) return;
+    if (frame < 0)
+        return;
     UnitEvent1220 it;
     it.frame = frame;
     it.a = b;

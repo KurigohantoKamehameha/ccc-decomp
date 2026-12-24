@@ -10,6 +10,7 @@ extern Script g_FieldObjScripts[1];
 int strlen(const char *s);
 void Collision_Delete(int a);
 void Collision_SetEnabled(int a, unsigned char b);
+
 int *ScriptOp_0E(Script *s)
 {
     int *pc = s->pc;

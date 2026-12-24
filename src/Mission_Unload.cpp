@@ -2,7 +2,8 @@
 #include "game/mission.h"
 extern "C" char Mission_Finish_method[];
 extern "C" int ResTable_Remove(int);
-extern "C" int Mission_SetState(void *, void*, int);
+extern "C" int Mission_SetState(void *, void *, int);
+
 extern "C" int Mission_Unload(Mission *mission)
 {
     Layout_Release((void *)(((char *)&mission->layout)));

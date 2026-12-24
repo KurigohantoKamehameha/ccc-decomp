@@ -8,6 +8,7 @@ extern "C" void Surface_Dtor(void *, int);
 extern "C" void Task_Dtor(void *, int);
 extern "C" void GalleryState_Dtor(void *, int);
 extern "C" void Mem_Free(void *);
+
 extern "C" void Gallery_Dtor(struct GalleryScreen *screen, int f)
 {
     if (screen) {
@@ -18,6 +19,7 @@ extern "C" void Gallery_Dtor(struct GalleryScreen *screen, int f)
         Surface_Dtor(((char *)&screen->image), 2);
         Layout_Delete(((char *)&screen->layout), 2);
         Task_Dtor(screen, 0);
-        if (f & 1) Mem_Free(screen);
+        if (f & 1)
+            Mem_Free(screen);
     }
 }

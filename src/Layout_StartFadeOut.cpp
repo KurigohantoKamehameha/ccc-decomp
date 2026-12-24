@@ -25,5 +25,4 @@ void Layout_StartFadeOut(Layout *layout, float x, float y)
     Layout_SetFlags(layout, g_LayoutFadeActive);
     Layout_SetFlags(layout, g_LayoutFadingOut);
 }
-
 }

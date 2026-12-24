@@ -1,7 +1,17 @@
 #include "game/field_map.h"
 
-struct X { unsigned flags; char pad[0x1E0 - 4]; int f1E0; };
-struct E { unsigned flags; char p4[0xC]; X x; char pad[0x6C0 - 0x10 - sizeof(X)]; };
+struct X {
+    unsigned flags;
+    char pad[0x1E0 - 4];
+    int f1E0;
+};
+
+struct E {
+    unsigned flags;
+    char p4[0xC];
+    X x;
+    char pad[0x6C0 - 0x10 - sizeof(X)];
+};
 
 extern "C" void FieldMap_SetColor(FieldMap *map, int v)
 {

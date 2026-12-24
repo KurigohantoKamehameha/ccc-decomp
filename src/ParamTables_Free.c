@@ -14,16 +14,16 @@ extern int g_CharaFlagCount;
 
 void ParamTables_Free(void)
 {
-  g_CharaFlagCount = 0;
-  File_Free(g_CharaFlagTbl);
-  File_Free(g_ServantParamTbl);
-  File_Free(g_MasterParamTbl);
-  File_Free(g_EnemyParamTbl);
-  File_Free(g_AtkDataTbl);
-  File_Free(g_EnemyAtkTbl);
-  File_Free(g_MySvtSkillTbl);
-  File_Free(g_ServantAtkTbl);
-  File_Free(g_SkillDataTbl);
-  File_Free(g_ChaDataText);
-  return;
+    g_CharaFlagCount = 0;
+    File_Free(g_CharaFlagTbl);
+    File_Free(g_ServantParamTbl);
+    File_Free(g_MasterParamTbl);
+    File_Free(g_EnemyParamTbl);
+    File_Free(g_AtkDataTbl);
+    File_Free(g_EnemyAtkTbl);
+    File_Free(g_MySvtSkillTbl);
+    File_Free(g_ServantAtkTbl);
+    File_Free(g_SkillDataTbl);
+    File_Free(g_ChaDataText);
+    return;
 }

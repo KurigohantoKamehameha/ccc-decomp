@@ -6,14 +6,52 @@
 #include "game/area_shape.h"
 #include "game/game_flags.h"
 #include "game/actor_actions.h"
-struct Field { char p[0x80]; Script sub[2]; };
-struct Sub { char p[0x1C0]; unsigned char b0, b1, b2, b3; void Set0(bool v) { b0 = v; } void Set1(bool v) { b1 = v; } void Set2(bool v) { b2 = v; } void Set3(bool v) { b3 = v; } };
-struct Ent { unsigned int flags; char p4[0xC]; Sub sub; char rest[0x4EC]; };
 
-struct ObjList { FieldModel **items; char p4[4]; void *design; };
-struct Copy4 { float a, b, c; int d; };
+struct Field {
+    char p[0x80];
+    Script sub[2];
+};
 
-struct Pos { char p[0x10]; float x, y, z; char p1C[4]; float directionX, directionY, directionZ; char p2C[4]; int shadowColor; };
+struct Sub {
+    char p[0x1C0];
+    unsigned char b0, b1, b2, b3;
+
+    void Set0(bool v) { b0 = v; }
+
+    void Set1(bool v) { b1 = v; }
+
+    void Set2(bool v) { b2 = v; }
+
+    void Set3(bool v) { b3 = v; }
+};
+
+struct Ent {
+    unsigned int flags;
+    char p4[0xC];
+    Sub sub;
+    char rest[0x4EC];
+};
+
+struct ObjList {
+    FieldModel **items;
+    char p4[4];
+    void *design;
+};
+
+struct Copy4 {
+    float a, b, c;
+    int d;
+};
+
+struct Pos {
+    char p[0x10];
+    float x, y, z;
+    char p1C[4];
+    float directionX, directionY, directionZ;
+    char p2C[4];
+    int shadowColor;
+};
+
 extern "C" unsigned int strlen(const char *s);
 extern "C" int strcmp(const char *a, const char *b);
 extern "C" void Field_SetArea(int a);
@@ -84,7 +122,13 @@ extern "C" void Dialog_OpenMode1(char *a, int b);
 extern "C" void Dialog_OpenMode2(char *a, char *b, int c);
 extern "C" void Dialog_OpenMode4(char *p);
 extern "C" void Dialog_OpenMode6(char *a, char *b);
-#define SKIPAT(o) do { int *p_ = s->pc; int n_ = strlen((const char *)(p_ + (o))) + 1; s->pc = (int *)((char *)p_ + ((((n_ + 3) & ~3) / 4) * sizeof(int) + (o) * sizeof(int))); } while (0)
+#define SKIPAT(o)                                                                                                      \
+    do {                                                                                                               \
+        int *p_ = s->pc;                                                                                               \
+        int n_ = strlen((const char *)(p_ + (o))) + 1;                                                                 \
+        s->pc = (int *)((char *)p_ + ((((n_ + 3) & ~3) / 4) * sizeof(int) + (o) * sizeof(int)));                       \
+    } while (0)
+
 extern "C" int *ScriptOp_FieldScene(Script *s)
 {
     int *a;
@@ -94,7 +138,8 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
     switch ((s->pc[0] >> 8) & 0xFF) {
     case 0:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        if (!(g_GameState.flags & 0x280000)) Field_SetArea(*a);
+        if (!(g_GameState.flags & 0x280000))
+            Field_SetArea(*a);
         break;
     case 1:
         Field_Destroy();
@@ -104,37 +149,34 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
         Field_RequestArea(*a, *b);
         break;
-    case 3:
-        {
-            int off = s->pc[1];
-            FieldTrigger_SetLeaveScript(s->base + off);
-        }
+    case 3: {
+        int off = s->pc[1];
+        FieldTrigger_SetLeaveScript(s->base + off);
+    }
         s->pc += 2;
         break;
-    case 4:
-        {
-            int off = s->pc[1];
-            FieldTrigger_SetZoneLeaveScript(s->base + off);
-        }
+    case 4: {
+        int off = s->pc[1];
+        FieldTrigger_SetZoneLeaveScript(s->base + off);
+    }
         s->pc += 2;
         break;
-    case 5:
-        {
-            int *p;
-            int n;
-            s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-            s->pc = Script_ReadOperand(s, s->pc, &c);
-            p = s->pc;
-            n = strlen(s->str) + 1;
-            s->pc = p + ((n + 3) & ~3) / 4;
-        }
-        break;
+    case 5: {
+        int *p;
+        int n;
+        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        s->pc = Script_ReadOperand(s, s->pc, &c);
+        p = s->pc;
+        n = strlen(s->str) + 1;
+        s->pc = p + ((n + 3) & ~3) / 4;
+    } break;
     case 6:
         s->res2 = Field_IsActive() ? (s->res = FieldTrigger_GetCurrentId()) : (s->res = -1);
         s->pc += 1;
         break;
     case 7:
-        if (Field_IsActive()) AreaShape_LinkObjects();
+        if (Field_IsActive())
+            AreaShape_LinkObjects();
         s->pc += 1;
         break;
     case 8: {
@@ -154,26 +196,25 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         Field_CopyScript(s);
         s->pc += 1;
         break;
-    case 11:
-        {
-            int off = s->pc[1];
-            Field_SetPointTable(s->base + off);
-        }
+    case 11: {
+        int off = s->pc[1];
+        Field_SetPointTable(s->base + off);
+    }
         s->pc += 2;
         break;
     case 12:
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        if (Field_IsActive()) FieldTrigger_SetScriptValue(*a);
+        if (Field_IsActive())
+            FieldTrigger_SetScriptValue(*a);
         break;
     case 13:
         s->res2 = Field_IsActive() ? (s->res = FieldTrigger_GetScriptValue()) : (s->res = 0);
         s->pc += 1;
         break;
-    case 14:
-        {
-            int off = s->pc[1];
-            Field_SetPointNames(s->base + off);
-        }
+    case 14: {
+        int off = s->pc[1];
+        Field_SetPointNames(s->base + off);
+    }
         s->pc += 2;
         break;
     case 15:
@@ -183,7 +224,8 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         break;
     case 16:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        if (Field_IsActive()) BgField_SetCurrentModelFlags(*a, *b);
+        if (Field_IsActive())
+            BgField_SetCurrentModelFlags(*a, *b);
         break;
     case 17:
         s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
@@ -203,11 +245,10 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         }
         break;
     }
-    case 20:
-        {
-            int off = s->pc[1];
-            BgField_SetLightBox(s->base + off);
-        }
+    case 20: {
+        int off = s->pc[1];
+        BgField_SetLightBox(s->base + off);
+    }
         s->pc += 2;
         break;
     case 21:
@@ -296,13 +337,15 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
     }
     case 32: {
         int *p = (int *)BgField_GetLight();
-        if (p) p[12] = s->pc[1];
+        if (p)
+            p[12] = s->pc[1];
         s->pc += 2;
         break;
     }
     case 33: {
         int *p = (int *)BgField_GetLight();
-        if (p) p[1] = s->pc[1];
+        if (p)
+            p[1] = s->pc[1];
         s->pc += 2;
         break;
     }
@@ -323,7 +366,8 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         e = BgField_GetModels();
         if (e) {
             for (i = 0; i < 2; i++) {
-                if (e[i].flags & 1) e[i].sub.Set0(*a != 0);
+                if (e[i].flags & 1)
+                    e[i].sub.Set0(*a != 0);
             }
         }
         break;
@@ -334,7 +378,8 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         e = BgField_GetModels();
         for (i = 0; i < 2; i++) {
-            if (e[i].flags & 1) e[i].sub.Set1(*a != 0);
+            if (e[i].flags & 1)
+                e[i].sub.Set1(*a != 0);
         }
         break;
     }
@@ -344,7 +389,8 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         e = BgField_GetModels();
         for (i = 0; i < 2; i++) {
-            if (e[i].flags & 1) e[i].sub.Set2(*a != 0);
+            if (e[i].flags & 1)
+                e[i].sub.Set2(*a != 0);
         }
         break;
     }
@@ -354,7 +400,8 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         e = BgField_GetModels();
         for (i = 0; i < 2; i++) {
-            if (e[i].flags & 1) e[i].sub.Set3(*a != 0);
+            if (e[i].flags & 1)
+                e[i].sub.Set3(*a != 0);
         }
         break;
     }
@@ -368,7 +415,8 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
             AreaShape *sh;
             *d = *src;
             sh = AreaShape_FindByShape(d);
-            if (sh) sh->owner = 0;
+            if (sh)
+                sh->owner = 0;
         }
         break;
     }
@@ -434,7 +482,8 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         }
         {
             int n_;
-            s->pc = (int *)((char *)s->pc + (((((n_ = strlen(s->str + 0x1C) + 1) + 3) & ~3) / 4) * sizeof(int) + 7 * sizeof(int)));
+            s->pc = (int *)((char *)s->pc +
+                            (((((n_ = strlen(s->str + 0x1C) + 1) + 3) & ~3) / 4) * sizeof(int) + 7 * sizeof(int)));
         }
         break;
     }
@@ -442,16 +491,16 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         int i;
         for (i = 0; i < FieldAsset_GetPropCount(); i++) {
             char *e = (char *)FieldAsset_GetProp(i);
-            if (e && strcmp(e + 4, (const char *)(s->pc + 2)) == 0) FieldAsset_SetPropLoop(i, s->pc[1]);
+            if (e && strcmp(e + 4, (const char *)(s->pc + 2)) == 0)
+                FieldAsset_SetPropLoop(i, s->pc[1]);
         }
         SKIPAT(2);
         break;
     }
-    case 48:
-        {
-            int off = s->pc[1];
-            ScreenFilter_Set(s->base + off);
-        }
+    case 48: {
+        int off = s->pc[1];
+        ScreenFilter_Set(s->base + off);
+    }
         s->pc += 2;
         break;
     case 49: {
@@ -500,17 +549,16 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
     case 57:
         s->pc += 2;
         break;
-    case 58:
-        {
-            int *p;
-            int n;
-            s->pc = Script_ReadOpOperand(s, s->pc, &a);
-            if (ObjFile_FindDataByName(s->pc, 0, 0) || (g_GameState.flags & GAME_DUNGEON)) TexBank_Load(s->pc, *a, 0);
-            p = s->pc;
-            n = strlen(s->str) + 1;
-            s->pc = p + ((n + 3) & ~3) / 4;
-        }
-        break;
+    case 58: {
+        int *p;
+        int n;
+        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        if (ObjFile_FindDataByName(s->pc, 0, 0) || (g_GameState.flags & GAME_DUNGEON))
+            TexBank_Load(s->pc, *a, 0);
+        p = s->pc;
+        n = strlen(s->str) + 1;
+        s->pc = p + ((n + 3) & ~3) / 4;
+    } break;
     case 59: {
         int *p = s->pc;
         int n = strlen(s->str + 4) + 1;
@@ -545,11 +593,10 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         s->res = r;
         s->res2 = r;
         break;
-    case 80:
-        {
-            int off = s->pc[1];
-            Dialog_Open(s->base + off, 1, 2);
-        }
+    case 80: {
+        int off = s->pc[1];
+        Dialog_Open(s->base + off, 1, 2);
+    }
         s->pc += 2;
         break;
     case 81:
@@ -564,18 +611,16 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         s->res2 = r;
         s->pc += 1;
         break;
-    case 83:
-        {
-            int off = s->pc[1];
-            Dialog_OpenMode3(s->base + off);
-        }
+    case 83: {
+        int off = s->pc[1];
+        Dialog_OpenMode3(s->base + off);
+    }
         s->pc += 2;
         break;
-    case 84:
-        {
-            int off = s->pc[1];
-            Field_SetScriptTable(s->base + off);
-        }
+    case 84: {
+        int off = s->pc[1];
+        Field_SetScriptTable(s->base + off);
+    }
         s->pc += 2;
         break;
     case 85:
@@ -646,53 +691,46 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
     case 93:
         Field_Exit();
         break;
-    case 94:
-        {
-            int off = s->pc[1];
-            Dialog_OpenMode5(s->base + off, 0);
-        }
+    case 94: {
+        int off = s->pc[1];
+        Dialog_OpenMode5(s->base + off, 0);
+    }
         s->pc += 2;
         break;
-    case 95:
-        {
-            int o1 = s->pc[1];
-            Dialog_OpenMode5(s->base + o1, s->base + s->pc[2]);
-        }
+    case 95: {
+        int o1 = s->pc[1];
+        Dialog_OpenMode5(s->base + o1, s->base + s->pc[2]);
+    }
         s->pc += 3;
         break;
-    case 96:
-        {
-            int off = s->pc[1];
-            Dialog_OpenMode1(s->base + off, 1);
-        }
+    case 96: {
+        int off = s->pc[1];
+        Dialog_OpenMode1(s->base + off, 1);
+    }
         s->pc += 2;
         break;
-    case 97:
-        {
-            int o1 = s->pc[1];
-            Dialog_OpenMode2(s->base + o1, s->base + s->pc[2], 1);
-        }
+    case 97: {
+        int o1 = s->pc[1];
+        Dialog_OpenMode2(s->base + o1, s->base + s->pc[2], 1);
+    }
         s->pc += 3;
         break;
-    case 98:
-        {
-            int off = s->pc[1];
-            Dialog_OpenMode4(s->base + off);
-        }
+    case 98: {
+        int off = s->pc[1];
+        Dialog_OpenMode4(s->base + off);
+    }
         s->pc += 2;
         break;
-    case 99:
-        {
-            int off = s->pc[1];
-            Dialog_OpenMode6(s->base + off, 0);
-        }
+    case 99: {
+        int off = s->pc[1];
+        Dialog_OpenMode6(s->base + off, 0);
+    }
         s->pc += 2;
         break;
-    case 100:
-        {
-            int o1 = s->pc[1];
-            Dialog_OpenMode6(s->base + o1, s->base + s->pc[2]);
-        }
+    case 100: {
+        int o1 = s->pc[1];
+        Dialog_OpenMode6(s->base + o1, s->base + s->pc[2]);
+    }
         s->pc += 3;
         break;
     }

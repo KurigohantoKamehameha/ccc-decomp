@@ -1,25 +1,76 @@
 #include "game/vec.h"
 #include "game/actor_motion.h"
-struct __attribute__((aligned(16))) IMat { int m[16]; };
-struct Mat { Vec4A x, y, z, w; };
-struct Turn { float f0, f4; int f8; float fC; int limit, frame; float f18, f1C, f20; char p24[8]; };
+
+struct __attribute__((aligned(16))) IMat {
+    int m[16];
+};
+
+struct Mat {
+    Vec4A x, y, z, w;
+};
+
+struct Turn {
+    float f0, f4;
+    int f8;
+    float fC;
+    int limit, frame;
+    float f18, f1C, f20;
+    char p24[8];
+};
 
 extern "C" {
-IMat Actor_GetBodyMatrix(int); void Model_GetWorldMatrixById(int, int, IMat *); float Mat4_GetPitch(IMat *); float Mat4_GetYaw(IMat *);
-void LookAt_UpdateTarget(ActorMotion *, const Vec3WA *, const Vec3WA *); void LookAt_SetRange(ActorMotion *, float); void Vfpu_Mat4Identity(Mat *);
-void sceVfpuMatrix4RotY(Mat *, Mat *, float); void Vfpu_Mat4TransformVec4(Vec4A *, Mat *, Vec4A *);
+IMat Actor_GetBodyMatrix(int);
+void Model_GetWorldMatrixById(int, int, IMat *);
+float Mat4_GetPitch(IMat *);
+float Mat4_GetYaw(IMat *);
+void LookAt_UpdateTarget(ActorMotion *, const Vec3WA *, const Vec3WA *);
+void LookAt_SetRange(ActorMotion *, float);
+void Vfpu_Mat4Identity(Mat *);
+void sceVfpuMatrix4RotY(Mat *, Mat *, float);
+void Vfpu_Mat4TransformVec4(Vec4A *, Mat *, Vec4A *);
 void LookAt_GetAngle(int, const Vec3WA *, const Vec3WA *, const Vec3WA *, float *);
-float Angle_AbsDiff(float, float); float Angle_Wrap360(float); int LookTurn_IsInRange(Turn *); bool Angle_IsFar(float, float, float);
-float Angle_Diff(float, float); double fabs(double); extern const double D_089A8560; void LookTurn_StepPitch(Turn *, int, bool, bool); void LookTurn_EasePitch(Turn *, int, bool);
-Vec3 Angle_RotateY(const Vec3 *, float); void LookTurn_EaseYaw(Turn *, int, bool); void LookTurn_StepYaw(Turn *, int, bool, bool);
+float Angle_AbsDiff(float, float);
+float Angle_Wrap360(float);
+int LookTurn_IsInRange(Turn *);
+bool Angle_IsFar(float, float, float);
+float Angle_Diff(float, float);
+double fabs(double);
+extern const double D_089A8560;
+void LookTurn_StepPitch(Turn *, int, bool, bool);
+void LookTurn_EasePitch(Turn *, int, bool);
+Vec3 Angle_RotateY(const Vec3 *, float);
+void LookTurn_EaseYaw(Turn *, int, bool);
+void LookTurn_StepYaw(Turn *, int, bool, bool);
 }
-inline float Sq(const Vec3WA &v) { return v.x * v.x + v.y * v.y + v.z * v.z; }
-inline void Fwd(Vec3WA &v) { v.x = 0.0f; v.y = 0.0f; v.z = 1.0f; }
-inline void RotFwd(Vec3WA &dir, const Vec3WA *rot) {
-    Vec4A v; Mat m; v.x = 0.0f; v.y = 0.0f; v.z = 1.0f; v.w = 1.0f; Vec4A *q = &v;
-    Vfpu_Mat4Identity(&m); sceVfpuMatrix4RotY(&m, &m, rot->y); Vfpu_Mat4TransformVec4(q, &m, q);
-    dir.x = v.x; dir.z = v.z;
+
+inline float Sq(const Vec3WA &v)
+{
+    return v.x * v.x + v.y * v.y + v.z * v.z;
 }
+
+inline void Fwd(Vec3WA &v)
+{
+    v.x = 0.0f;
+    v.y = 0.0f;
+    v.z = 1.0f;
+}
+
+inline void RotFwd(Vec3WA &dir, const Vec3WA *rot)
+{
+    Vec4A v;
+    Mat m;
+    v.x = 0.0f;
+    v.y = 0.0f;
+    v.z = 1.0f;
+    v.w = 1.0f;
+    Vec4A *q = &v;
+    Vfpu_Mat4Identity(&m);
+    sceVfpuMatrix4RotY(&m, &m, rot->y);
+    Vfpu_Mat4TransformVec4(q, &m, q);
+    dir.x = v.x;
+    dir.z = v.z;
+}
+
 extern "C" void LookAt_Update(ActorMotion *motion, const Vec3WA *pos, const Vec3WA *rot, float spd)
 {
     if (motion->charaId < 0)

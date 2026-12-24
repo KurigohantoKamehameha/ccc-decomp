@@ -13,6 +13,7 @@ void BattleProp_Dtor(int, int);
 void Chara_ReleaseMotion(Actor *);
 void Chara_ReleaseResources(Actor *, int);
 }
+
 extern "C" void BattleUnit_Release(BattleUnit *unit)
 {
     BattleUnit_ReleaseHougu(unit);

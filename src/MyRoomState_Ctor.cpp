@@ -3,7 +3,8 @@
 
 extern "C" MethodPtr D_089BD0B8;
 
-extern "C" StateOf<MyRoomParam> *MyRoomState_Ctor(StateOf<MyRoomParam> *s) {
+extern "C" StateOf<MyRoomParam> *MyRoomState_Ctor(StateOf<MyRoomParam> *s)
+{
     s->state.current = D_089BD0B8;
     s->state.previous = D_089BD0B8;
     s->state.phase = 0;

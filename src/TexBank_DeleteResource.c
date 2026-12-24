@@ -1,13 +1,23 @@
 #include "game/texture.h"
 
-typedef struct A { char pad[0x10]; void *p; char pad1[0xC]; } A;
-typedef struct B { char pad[0xC]; void *p; } B;
+typedef struct A {
+    char pad[0x10];
+    void *p;
+    char pad1[0xC];
+} A;
+
+typedef struct B {
+    char pad[0xC];
+    void *p;
+} B;
 
 void Edram_Delete(void *);
+
 void TexBank_DeleteResource(Texture *o)
 {
     int i;
-    if (o == 0) return;
+    if (o == 0)
+        return;
     if (((A *)o->image)) {
         for (i = 0; i < o->imageCount; i++) {
             if (((A *)o->image)[i].p) {

@@ -13,10 +13,14 @@ extern void Hud_SetRemainingDigits(Beginning *, int);
 extern void Mob_Update(Mob *);
 extern void Mob_UpdateParts(void *, int, int, int);
 }
-static inline void PlaySeB(int id, bool b) {
+
+static inline void PlaySeB(int id, bool b)
+{
     Sound_PlaySeIndex(g_Sound, id, b ? 1 : 0, 0, 0x7F, 0x40);
 }
-extern "C" void Beginning_Update(Beginning *a0) {
+
+extern "C" void Beginning_Update(Beginning *a0)
+{
     switch (a0->state) {
     case 0:
         if (Pak_PendingCount() != 0) {
@@ -29,13 +33,27 @@ extern "C" void Beginning_Update(Beginning *a0) {
         case 10: {
             int s1 = 0;
             switch (Day_GetRound()) {
-            case 1: s1 = 0; break;
-            case 2: s1 = 1; break;
-            case 3: s1 = 2; break;
-            case 4: s1 = 3; break;
-            case 5: s1 = 4; break;
-            case 6: s1 = 5; break;
-            case 7: s1 = 6; break;
+            case 1:
+                s1 = 0;
+                break;
+            case 2:
+                s1 = 1;
+                break;
+            case 3:
+                s1 = 2;
+                break;
+            case 4:
+                s1 = 3;
+                break;
+            case 5:
+                s1 = 4;
+                break;
+            case 6:
+                s1 = 5;
+                break;
+            case 7:
+                s1 = 6;
+                break;
             }
             Mob_Play(((Mob *)a0->mob), -1, s1, 0);
             PlaySeB(0x1CF, false);

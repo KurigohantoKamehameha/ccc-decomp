@@ -2,6 +2,7 @@
 
 extern "C" int HudText_Clear(void *);
 extern "C" int HudText_Set(void *, int, int);
+
 extern "C" int BattleHud_ShowText(BattleHud *hud, int p1, int frames)
 {
     HudText_Clear(((char *)&hud->message));

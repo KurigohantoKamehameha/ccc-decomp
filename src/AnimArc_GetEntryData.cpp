@@ -1,7 +1,16 @@
-struct E { int len; int w[31]; };
-struct Hdr { int f0; int count; };
+struct E {
+    int len;
+    int w[31];
+};
+
+struct Hdr {
+    int f0;
+    int count;
+};
+
 extern "C" E *AnimArcEntry_Ctor(E *);
 extern "C" int AnimArc_ReadEntry(char *, Hdr *, E *, int);
+
 extern "C" char *AnimArc_GetEntryData(char *base, Hdr *h, int idx)
 {
     int len;
@@ -12,7 +21,8 @@ extern "C" char *AnimArc_GetEntryData(char *base, Hdr *h, int idx)
         for (; i < idx; i++) {
             E e;
             AnimArcEntry_Ctor(&e);
-            if (!AnimArc_ReadEntry(base, h, &e, i)) return 0;
+            if (!AnimArc_ReadEntry(base, h, &e, i))
+                return 0;
             sum += e.len;
         }
         int off = h->count * 128 + 0x20;

@@ -11,7 +11,12 @@ extern void *g_Sound;
 void Sound_PlaySeIndex(void *, int, bool, int, int, int);
 void Battle_PlayTurnVoice(Battle *);
 }
-inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
+
+inline void Play(int id, bool ch)
+{
+    Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
+}
+
 extern "C" void BattleHud_UpdateCmdPanel(BattleHud *hud)
 {
     Battle *b = Battle_Get();

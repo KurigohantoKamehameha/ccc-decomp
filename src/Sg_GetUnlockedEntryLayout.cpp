@@ -9,6 +9,7 @@ typedef struct {
 
 extern Item *Sg_GetEntryLayout(Sg *, int);
 extern int SgEntry_IsUnlockedByFlag71(int);
+
 Item *Sg_GetUnlockedEntryLayout(Sg *state, int id)
 {
     Item *item = Sg_GetEntryLayout(state, id);
@@ -32,5 +33,4 @@ Item *Sg_GetUnlockedEntryLayout(Sg *state, int id)
     }
     return 0;
 }
-
 }

@@ -6,12 +6,16 @@
 extern "C" {
 #endif
 
-typedef struct FadeRange { float distance; float radius; } FadeRange;
+typedef struct FadeRange {
+    float distance;
+    float radius;
+} FadeRange;
 
 extern GameCamera *g_Camera;
 float Vfpu_Sqrtf(float);
 int Camera_TestSphere(void *, Vec3 *, float);
 void FieldEffect_IsVisible(void);
+
 int FieldEffect_UpdateFadeRange(Effect *o, void *arg)
 {
     FadeRange *range = (FadeRange *)arg;
@@ -36,8 +40,10 @@ int FieldEffect_UpdateFadeRange(Effect *o, void *arg)
     pos.y -= o->position.y;
     pos.z -= o->position.z;
     alpha = (range->distance - Vfpu_Sqrtf(pos.x * pos.x + pos.y * pos.y + pos.z * pos.z)) / 5.0f;
-    if (alpha > 1.0f) alpha = 1.0f;
-    else if (alpha <= 0.0f) alpha = 0.0f;
+    if (alpha > 1.0f)
+        alpha = 1.0f;
+    else if (alpha <= 0.0f)
+        alpha = 0.0f;
     col.x = 1.0f;
     col.y = 1.0f;
     col.z = 1.0f;

@@ -1,10 +1,29 @@
 #include "game/layout.h"
 #include "game/main_menu.h"
-struct G { char p[0x48]; int f48; };
 
-extern char MainMenu_UpdateMain_method[1]; extern struct G *g_SystemDialog;
-void MainMenu_SetParam(void *, MainMenuParams *); void MainMenu_SetPhase(void *, int); void MainMenu_PlayLeave(struct MainMenu *); int MainMenu_IsLeaveDone(struct MainMenu *); void MainMenu_PlayReturn(struct MainMenu *); int MainMenu_IsReturnDone(struct MainMenu *); void MainMenu_SetState(void *, char *, int); void Layout_Update(Layout *); void MainMenu_UpdateLayout(void *);
-void MainMenuSgPage_Enter(void *); void MainMenuSgPage_Leave(void *); int Sg_Open(int, int); int Sg_IsReady(void); void Sg_Start(void); int Sg_IsDone(void);
+struct G {
+    char p[0x48];
+    int f48;
+};
+
+extern char MainMenu_UpdateMain_method[1];
+extern struct G *g_SystemDialog;
+void MainMenu_SetParam(void *, MainMenuParams *);
+void MainMenu_SetPhase(void *, int);
+void MainMenu_PlayLeave(struct MainMenu *);
+int MainMenu_IsLeaveDone(struct MainMenu *);
+void MainMenu_PlayReturn(struct MainMenu *);
+int MainMenu_IsReturnDone(struct MainMenu *);
+void MainMenu_SetState(void *, char *, int);
+void Layout_Update(Layout *);
+void MainMenu_UpdateLayout(void *);
+void MainMenuSgPage_Enter(void *);
+void MainMenuSgPage_Leave(void *);
+int Sg_Open(int, int);
+int Sg_IsReady(void);
+void Sg_Start(void);
+int Sg_IsDone(void);
+
 void MainMenu_UpdateSg(struct MainMenu *menu)
 {
     MainMenuParams p;
@@ -20,7 +39,8 @@ void MainMenu_UpdateSg(struct MainMenu *menu)
         if (Sg_Open(0, 9) == 1) {
             MainMenu_PlayLeave(menu);
             MainMenu_SetPhase(((char *)&menu->state), 2);
-        } else MainMenu_SetPhase(((char *)&menu->state), 6);
+        } else
+            MainMenu_SetPhase(((char *)&menu->state), 6);
         break;
     case 2:
         if (Sg_IsReady() && MainMenu_IsLeaveDone(menu)) {
@@ -29,14 +49,16 @@ void MainMenu_UpdateSg(struct MainMenu *menu)
         }
         break;
     case 3:
-        if (Sg_IsDone() == 1) MainMenu_SetPhase(((char *)&menu->state), 4);
+        if (Sg_IsDone() == 1)
+            MainMenu_SetPhase(((char *)&menu->state), 4);
         break;
     case 4:
         MainMenu_PlayReturn(menu);
         MainMenu_SetPhase(((char *)&menu->state), 5);
         break;
     case 5:
-        if (MainMenu_IsReturnDone(menu)) MainMenu_SetPhase(((char *)&menu->state), 6);
+        if (MainMenu_IsReturnDone(menu))
+            MainMenu_SetPhase(((char *)&menu->state), 6);
         break;
     case 6:
         MainMenu_SetState(((char *)&menu->state), MainMenu_UpdateMain_method, 0);

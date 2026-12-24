@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/item_menu.h"
+
 typedef struct {
     void *data;
     unsigned int size;
@@ -24,8 +25,7 @@ void ItemMenu_LoadAssets(ItemMenu *menu)
         g_ItemMenuText.data = 0;
         g_ItemMenuText.size = 0;
         if (!LayoutRes_Load(s_interface_item_item_all_00_dat, 0x406, (void *)1) ||
-            !ResTable_Add(s_interface_item_0000_mob, 0x406) ||
-            !TexBank_Load(s_interface_item_item_00_txb, 0x135, 0)) {
+            !ResTable_Add(s_interface_item_0000_mob, 0x406) || !TexBank_Load(s_interface_item_item_00_txb, 0x135, 0)) {
             ItemMenu_SetState(((char *)&menu->state), ItemMenu_Unload_method, 0);
         } else {
             ItemMenu_SetPhase(((char *)&menu->state), 1);

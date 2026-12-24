@@ -2,15 +2,17 @@
 #include "game/save.h"
 #include "game/event_res.h"
 
-
 int CharaParam_FindIndex(int);
-void CharaPack_Spawn(int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, unsigned char, int, int, unsigned char);
+void CharaPack_Spawn(
+    int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, unsigned char, int, int, unsigned char);
+
 void EventRes_AddActor(EventRes *m, int kind, int a2, int a3)
 {
     int val;
     int id;
     int i;
-    if (m->actorCount >= 10) return;
+    if (m->actorCount >= 10)
+        return;
     switch (kind) {
     case 0x98:
         val = Var_Get(0xD);

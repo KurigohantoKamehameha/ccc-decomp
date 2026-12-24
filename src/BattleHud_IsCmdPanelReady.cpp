@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/battle_hud.h"
+
 extern "C" unsigned char BattleHud_IsCmdPanelReady(BattleHud *hud)
 {
     int status = hud->cmdPanelKind;
@@ -9,6 +10,7 @@ extern "C" unsigned char BattleHud_IsCmdPanelReady(BattleHud *hud)
             BattleHud *hud;
             int ready;
         } volatile saved;
+
         saved.hud = hud;
         int initial = 0;
         saved.ready = initial;

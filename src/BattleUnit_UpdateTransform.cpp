@@ -1,7 +1,9 @@
 #include "game/vec.h"
 #include "game/actor_funcs.h"
 #include "game/battle_unit.h"
-extern "C" void BattleUnit_UpdateMove(BattleUnit *), BattleUnit_UpdateTurn(BattleUnit *), LookAt_SetPendingFlag1(ActorMotion *);
+extern "C" void BattleUnit_UpdateMove(BattleUnit *), BattleUnit_UpdateTurn(BattleUnit *),
+    LookAt_SetPendingFlag1(ActorMotion *);
+
 extern "C" void BattleUnit_UpdateTransform(BattleUnit *unit)
 {
     Vec3W *a = ((Vec3W *)&unit->position), *b = ((Vec3W *)&unit->rotation);

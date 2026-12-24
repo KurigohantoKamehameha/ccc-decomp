@@ -1,7 +1,13 @@
 #include "game/layout.h"
 #include "game/name_entry.h"
 extern "C" {
-struct Pad2 { char p[0x14]; int pressed1; bool Off() { return pressed1 == 0; } };
+struct Pad2 {
+    char p[0x14];
+    int pressed1;
+
+    bool Off() { return pressed1 == 0; }
+};
+
 extern Pad2 g_Pad;
 
 int MenuInput_IsCrossPressed(bool);
@@ -11,6 +17,7 @@ int NameEntry_HasFamilyName(NameEntry *);
 int NameEntry_HasGivenName(NameEntry *);
 int NameEntry_HasNick(NameEntry *);
 void Layout_PlayMotion(Layout *, int, int, int);
+
 int NameEntry_UpdateButtons(NameEntry *entry, int locked, int se)
 {
     if (MenuInput_IsCrossPressed(1)) {

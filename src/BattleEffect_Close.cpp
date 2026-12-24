@@ -1,5 +1,6 @@
 extern "C" int g_BattleEffectLoader;
 extern "C" int BattleEffect_Dtor(int, int);
+
 extern "C" void BattleEffect_Close(void)
 {
     if (g_BattleEffectLoader == 0) {

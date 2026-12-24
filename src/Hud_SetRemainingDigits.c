@@ -1,6 +1,15 @@
 typedef struct Mob Mob;
-typedef struct Lay { int f0; Mob *mob; } Lay;
-typedef struct Hud { char pad[0x48]; Lay *lay; } Hud;
+
+typedef struct Lay {
+    int f0;
+    Mob *mob;
+} Lay;
+
+typedef struct Hud {
+    char pad[0x48];
+    Lay *lay;
+} Hud;
+
 extern char D_089BC47C[];
 extern char D_089BC484[];
 extern char D_089BC490[];
@@ -8,9 +17,11 @@ extern char D_089BC49C[];
 extern int sprintf(char *, const char *, ...);
 extern int Mob_FindPart(Mob *, const char *);
 extern void Mob_SetPartImage(Mob *, int, int, int);
+
 void Hud_SetRemainingDigits(Hud *h, int n)
 {
-    int digits[10] = { 0x10B0031, 0x10B0032, 0x10B0033, 0x10B0034, 0x10B0035, 0x10B0036, 0x10B0037, 0x10B0038, 0x10B0039, 0x10B003A };
+    int digits[10] = {
+        0x10B0031, 0x10B0032, 0x10B0033, 0x10B0034, 0x10B0035, 0x10B0036, 0x10B0037, 0x10B0038, 0x10B0039, 0x10B003A};
     char buf[0x20];
     int p;
     sprintf(buf, D_089BC47C, n);

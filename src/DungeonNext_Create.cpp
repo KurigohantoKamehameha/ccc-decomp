@@ -2,6 +2,7 @@
 #include "game/dungeon_next.h"
 extern "C" struct DungeonNext *g_DungeonNext;
 extern "C" void DungeonNext_Ctor(struct DungeonNext *);
+
 extern "C" bool DungeonNext_Create(void)
 {
     if (!g_DungeonNext) {

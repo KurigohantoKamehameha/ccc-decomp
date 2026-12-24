@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/save.h"
+
 int SgEntry_IsUnlocked(int k)
 {
     switch (k) {

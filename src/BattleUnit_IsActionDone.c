@@ -14,17 +14,20 @@ int BattleUnit_IsActionDone(BattleUnit *unit)
             int allowed = 0;
             if (BattleMotion_IsLoop(unit->motionId)) {
                 allowed = 1;
-                if (unit->fadeKind == 1) allowed = unit->fadeFlags == 0;
+                if (unit->fadeKind == 1)
+                    allowed = unit->fadeFlags == 0;
             }
             result = allowed;
             break;
         }
         case 8:
         case 34:
-            if (!BattleMotion_IsLoop(unit->motionId)) result = 0;
+            if (!BattleMotion_IsLoop(unit->motionId))
+                result = 0;
             break;
         default:
-            if (!BattleUnit_IsStateDone(unit)) result = 0;
+            if (!BattleUnit_IsStateDone(unit))
+                result = 0;
             break;
         }
     }

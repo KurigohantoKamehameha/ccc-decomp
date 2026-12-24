@@ -1,5 +1,6 @@
 #include "game/save.h"
 extern "C" int BattleUnit_CheckCond(int, int);
+
 extern "C" int BattleUnit_SetShift(int unit, int ev, int p2, int p3, int p4)
 {
     int result = BattleUnit_CheckCond(unit, p4);

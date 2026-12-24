@@ -1,13 +1,19 @@
 #include "game/funcs.h"
 #include "game/save_menu.h"
-typedef struct { char pad[0x48]; char *task; } Resource;
+
+typedef struct {
+    char pad[0x48];
+    char *task;
+} Resource;
+
 extern Resource *g_SystemDialog;
 extern const char SaveMenu_Finish_method[1];
-extern void SaveMenu_SetPhase(void *,int);
-extern void SaveDialogTask_Request(void *,int);
+extern void SaveMenu_SetPhase(void *, int);
+extern void SaveDialogTask_Request(void *, int);
 extern int SystemDialog_IsBusy(Resource *);
-extern int SaveDialog_GetResult(void *,void *);
-extern void SaveMenu_SetState(void *,const char *,void *);
+extern int SaveDialog_GetResult(void *, void *);
+extern void SaveMenu_SetState(void *, const char *, void *);
+
 void SaveMenu_UpdateAutoSave(SaveMenu *menu)
 {
     switch (menu->state.phase) {

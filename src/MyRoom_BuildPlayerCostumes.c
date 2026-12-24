@@ -1,16 +1,22 @@
 #include "game/save.h"
 #include "game/my_room.h"
 
-struct Str3 { int a, b, c; };
+struct Str3 {
+    int a, b, c;
+};
+
 extern int D_08A295A0[6];
 extern struct Str3 D_089BCF78[6];
 int Item_IsOwned(int, int);
 int MyRoom_CountOwnedCostumes(int);
-void MyRoom_BuildPlayerCostumes(struct MyRoom *o) {
+
+void MyRoom_BuildPlayerCostumes(struct MyRoom *o)
+{
     int kind, id1, id2;
     float y;
     int n;
-    if (o->playerCostumeCount > 0) return;
+    if (o->playerCostumeCount > 0)
+        return;
     kind = -1;
     id1 = -1;
     id2 = -1;

@@ -7,21 +7,39 @@ int Battle_IsAutoBattle(void);
 void Battle_RollHiddenCmds(Battle *, int);
 int Master_GetEquipSkillAt(int, int, int);
 void Battle_ResolveRandomCmds(Battle *, int);
-inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
-inline int Pick(BattleUnit *t) {
-    int a[4] = { -1, -1, -1, -1 };
-    for (int i = 0; i < 4; i++) a[i] = -1;
+
+inline BattleUnit *At(BattleUnit **u, int i)
+{
+    if (i < 0 || i >= 4)
+        return 0;
+    return u[i];
+}
+
+inline int Pick(BattleUnit *t)
+{
+    int a[4] = {-1, -1, -1, -1};
+    for (int i = 0; i < 4; i++)
+        a[i] = -1;
     int n = 0;
-    for (int k = 0; k < 4; k++) { int m = Master_GetEquipSkillAt(((int)t->actor), k, 2); if (m != -1) a[n++] = m; }
+    for (int k = 0; k < 4; k++) {
+        int m = Master_GetEquipSkillAt(((int)t->actor), k, 2);
+        if (m != -1)
+            a[n++] = m;
+    }
     int r = -1;
-    if (n > 0) { Rng g; r = a[g.Next() % n]; }
+    if (n > 0) {
+        Rng g;
+        r = a[g.Next() % n];
+    }
     return r;
 }
+
 void Battle_PickCmds(Battle *battle, int idx)
 {
     int cmd = 0, v1 = -1, rate = 0, v3 = -1;
     BattleUnit **us;
-    battle->side[idx].pattern = BattleUnit_PickPattern(At(us = battle->units, idx), &battle->side[idx], &cmd, &v1, &rate, &v3);
+    battle->side[idx].pattern =
+        BattleUnit_PickPattern(At(us = battle->units, idx), &battle->side[idx], &cmd, &v1, &rate, &v3);
     battle->side[idx].cmdCount = 6;
     BattleUnit *u = At(us, idx);
     if (u)
@@ -42,7 +60,7 @@ void Battle_PickCmds(Battle *battle, int idx)
         }
         if (hit) {
             if (cmd == 5) {
-                int a[4] = { -1, -1, -1, -1 };
+                int a[4] = {-1, -1, -1, -1};
                 for (int i = 0; i < 4; i++)
                     a[i] = -1;
                 int n = 0;

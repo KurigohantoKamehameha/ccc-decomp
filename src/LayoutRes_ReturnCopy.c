@@ -1,6 +1,21 @@
-typedef struct El { char p[0x50]; int reg0; int reg1; char q[0xE0 - 0x58]; } El;
-typedef struct Res { int id; int count; int *used; El *scripts; int partNames; int vars; } Res;
+typedef struct El {
+    char p[0x50];
+    int reg0;
+    int reg1;
+    char q[0xE0 - 0x58];
+} El;
+
+typedef struct Res {
+    int id;
+    int count;
+    int *used;
+    El *scripts;
+    int partNames;
+    int vars;
+} Res;
+
 extern Res g_LayoutRes[0x100];
+
 void LayoutRes_ReturnCopy(int id, void *p)
 {
     int i;

@@ -2,7 +2,8 @@
 #include "game/advice.h"
 extern "C" char Advice_ReleasePack_method[];
 extern "C" int ResTable_Remove(int);
-extern "C" int Advice_SetState(void *, void*, int);
+extern "C" int Advice_SetState(void *, void *, int);
+
 extern "C" int Bbc_Unload(Advice *advice)
 {
     Layout_Release((void *)(((char *)&advice->layout)));

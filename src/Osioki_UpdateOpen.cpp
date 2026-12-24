@@ -13,6 +13,7 @@ void Layout_PlayMotion(void *, int, int, int);
 void Osioki_SetPhase(void *, int);
 int Layout_IsMotionStop(void *);
 void Osioki_SetState(void *, const char *, int);
+
 void Osioki_UpdateOpen(Osioki *osioki)
 {
     OsiokiParams info = osioki->params;
@@ -26,10 +27,10 @@ void Osioki_UpdateOpen(Osioki *osioki)
         Layout_Setup(((char *)&osioki->sgLayout), 0x42C, 0x42C, 0x265, 0, 1);
         Layout_Setup(((char *)&osioki->hpLayout), 0x437, 0x433, 0x294, 0, 1);
         Layout_ShowPartNamed(((char *)&osioki->hpLayout), s_os_hp_00, 0);
-        PartId a[1] = { { s_sg_bg, 0x134000C } };
+        PartId a[1] = {{s_sg_bg, 0x134000C}};
         for (unsigned int i = 0; i < 1; i++)
             Layout_SetPartNamed(((char *)&osioki->charaLayout), a[i].name, a[i].id);
-        PartId b[1] = { { s_bg_00, 0x134000C } };
+        PartId b[1] = {{s_bg_00, 0x134000C}};
         for (unsigned int i = 0; i < 1; i++)
             Layout_SetPartNamed(((char *)&osioki->filterLayout), b[i].name, b[i].id);
         Layout_SetFlags(((char *)&osioki->startLayout), g_LayoutHidden);

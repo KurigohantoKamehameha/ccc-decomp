@@ -2,6 +2,7 @@ extern "C" int BattleUnit_TickAilment(int, int);
 extern "C" int BattleUnit_TickSeals(int, int);
 extern "C" int BattleUnit_TickStun(int, int);
 extern "C" int BattleUnit_TickBuffs(int, int);
+
 extern "C" int BattleUnit_TickEffects(int unit, int p1)
 {
     BattleUnit_TickAilment(unit, (p1 & 0xFF));

@@ -1,9 +1,10 @@
 #include "game/battle.h"
 
 extern "C" int Battle_IsAutoBattle(int);
+
 extern "C" int Battle_ShowsTurnLimit(void)
 {
-    Battle* r0 = Battle_Get();
+    Battle *r0 = Battle_Get();
     if (r0 == 0) {
         return 0;
     }

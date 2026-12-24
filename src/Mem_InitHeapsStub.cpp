@@ -1,1 +1,3 @@
-extern "C" void Mem_InitHeapsStub(void){ }
+extern "C" void Mem_InitHeapsStub(void)
+{
+}

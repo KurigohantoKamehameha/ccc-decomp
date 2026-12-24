@@ -4,28 +4,72 @@
 #include "game/model_data.h"
 extern "C" {
 
-typedef struct Over { char pad[0x70]; float u, v; char pad78[0x14]; union { unsigned int color; unsigned char ch[4]; } c; } Over;
+typedef struct Over {
+    char pad[0x70];
+    float u, v;
+    char pad78[0x14];
 
-typedef struct Obj { int flags; ModelData *model; char pad8[0x138]; TexRef *texs; unsigned char alpha; char p145[3]; int uvAnim; float uvTime; char p150[0x50]; int colAnim; float colTime; char p1A8[8]; int texAnim; float texTime; char p1B8[0x28]; unsigned char r, g, b; char p1E3[0x2D]; ModelMaterialCmds *slots; } Obj;
-typedef union GeFloat { float f; unsigned int u; } GeFloat;
+    union {
+        unsigned int color;
+        unsigned char ch[4];
+    } c;
+} Over;
+
+typedef struct Obj {
+    int flags;
+    ModelData *model;
+    char pad8[0x138];
+    TexRef *texs;
+    unsigned char alpha;
+    char p145[3];
+    int uvAnim;
+    float uvTime;
+    char p150[0x50];
+    int colAnim;
+    float colTime;
+    char p1A8[8];
+    int texAnim;
+    float texTime;
+    char p1B8[0x28];
+    unsigned char r, g, b;
+    char p1E3[0x2D];
+    ModelMaterialCmds *slots;
+} Obj;
+
+typedef union GeFloat {
+    float f;
+    unsigned int u;
+} GeFloat;
+
 unsigned int *TexRef_WriteImageCmds(TexRef *, unsigned int *, int);
 unsigned int *TexRef_WriteClutCmds(TexRef *, unsigned int *);
 void TexRef_SetTexture(TexRef *, int);
 void ColorAnim_WriteColor(int, int, unsigned int *, float);
 int UvAnimData_GetMatrix(int, int, Mat44A *, float);
 int MaterialAnim_GetValue(int, ModelTexture *, int *, float);
-static inline unsigned int Fix(float f) { GeFloat x; x.f = f; return x.u >> 8; }
+
+static inline unsigned int Fix(float f)
+{
+    GeFloat x;
+    x.f = f;
+    return x.u >> 8;
+}
+
 #define GE(op, v) ((v) & 0xFFFFFF | (op) << 24)
 #define GEI(op, v) ((v) | (op) << 24)
 #define RGBA(r, g, b, a) ((((a) << 24 | (b) << 16) | (g) << 8) | (r))
-static inline void SetBlend(Obj *o, int idx, int a) {
+
+static inline void SetBlend(Obj *o, int idx, int a)
+{
     if (a != 0xFF) {
         o->slots[idx].flags |= 1;
     } else {
         o->slots[idx].flags &= ~1;
     }
 }
-int Model_PatchMaterialCmd(Obj *o, unsigned int *p, int idx, unsigned char *fade) {
+
+int Model_PatchMaterialCmd(Obj *o, unsigned int *p, int idx, unsigned char *fade)
+{
     int ret = 0;
     ModelData *model = o->model;
     if (model && idx < model->materialCount && idx >= 0 && o->slots) {

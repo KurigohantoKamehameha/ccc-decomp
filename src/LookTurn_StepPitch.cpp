@@ -6,6 +6,7 @@ float Angle_Wrap360(float);
 float Angle_AbsDiff(float, float);
 void LookTurn_Return(MotionAxis *);
 double fabs(double);
+
 void LookTurn_StepPitch(MotionAxis *axis, int dir, bool wrap, bool keep)
 {
     axis->pitchDir = dir;

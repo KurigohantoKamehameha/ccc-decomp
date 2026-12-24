@@ -1,10 +1,14 @@
 #include "game/load_screen.h"
 
-typedef struct { int f0; void *ptr; } Entry;
+typedef struct {
+    int f0;
+    void *ptr;
+} Entry;
 
 extern int Pak_PendingCount(void);
 extern void Mob_Update(Entry *);
 extern void Mob_UpdateParts(void *, void *, void *, void *);
+
 void LoadScreen_Update(LoadScreen *screen)
 {
     if (!(screen->flags & 2)) {

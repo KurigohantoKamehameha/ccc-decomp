@@ -4,6 +4,7 @@
 #include "game/effect_view.h"
 extern "C" EffectView g_EffectContext;
 extern "C" float Vfpu_Vec3Dot(Vec3 *, Vec3 *);
+
 extern "C" bool EffectContext_IsOutsideView(float x, float y, float z, float r)
 {
     Vec3 p;

@@ -5,7 +5,8 @@ extern int g_DialogText, g_DialogTextSize;
 
 void PopupDialog_SetMode(PopupDialog *menu, int mode)
 {
-    if (menu->mode == mode) return;
+    if (menu->mode == mode)
+        return;
     menu->mode = mode;
     switch (menu->mode) {
     case 0:

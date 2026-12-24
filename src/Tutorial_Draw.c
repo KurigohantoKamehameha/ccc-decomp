@@ -1,7 +1,7 @@
 #include "game/tutorial.h"
 
-extern void Gfx_DrawSprite(float x, float y, float scaleX, float scaleY, float rotation,
-                         unsigned int color, void *, void *, int id, void *, int);
+extern void Gfx_DrawSprite(float x, float y, float scaleX, float scaleY, float rotation, unsigned int color, void *,
+    void *, int id, void *, int);
 extern void BattleHud_FillRect(int color, int, void *, int, float x, float y, float width, float height);
 
 void Tutorial_Draw(Tutorial *state)
@@ -22,8 +22,7 @@ void Tutorial_Draw(Tutorial *state)
             if (overlay == drawMode) {
                 opacity = 255;
             }
-            Gfx_DrawSprite(240.0f, 136.0f, 1.0f, 1.0f, 0.0f,
-                          (opacity << 24) | 0xFFFFFFu, 0, 0, id, 0, 15);
+            Gfx_DrawSprite(240.0f, 136.0f, 1.0f, 1.0f, 0.0f, (opacity << 24) | 0xFFFFFFu, 0, 0, id, 0, 15);
             mode = state->fadeMode;
         }
         if (mode == overlay) {

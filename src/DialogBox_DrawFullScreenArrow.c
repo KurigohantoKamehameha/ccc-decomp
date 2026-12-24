@@ -1,6 +1,17 @@
 #include "game/funcs.h"
 #include "game/text_scroll.h"
-typedef struct Item { char pad0[0x1C]; char *text; char pad20[4]; TextScroll *scroll; char pad28[0x38 - 0x28]; float x; char pad3C[0x58 - 0x3C]; float y; } Item;
+
+typedef struct Item {
+    char pad0[0x1C];
+    char *text;
+    char pad20[4];
+    TextScroll *scroll;
+    char pad28[0x38 - 0x28];
+    float x;
+    char pad3C[0x58 - 0x3C];
+    float y;
+} Item;
+
 int DialogBox_DrawFullScreenArrow(void *v, Item *it, float *x, float *y)
 {
     TextScroll *sc = it->scroll;

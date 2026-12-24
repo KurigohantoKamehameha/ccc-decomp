@@ -1,5 +1,12 @@
-typedef struct Blk { char *data; unsigned int size; } Blk;
-typedef struct Hdr { int id; int size; } Hdr;
+typedef struct Blk {
+    char *data;
+    unsigned int size;
+} Blk;
+
+typedef struct Hdr {
+    int id;
+    int size;
+} Hdr;
 
 void *Chunk_Find(Blk *b, int id)
 {

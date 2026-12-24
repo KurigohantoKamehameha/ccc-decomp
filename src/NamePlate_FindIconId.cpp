@@ -2,6 +2,7 @@
 extern "C" {
 extern NamedId D_08A1F504[0x26];
 extern int strcmp(const char *, const char *);
+
 int NamePlate_FindIconId(const char *name)
 {
     int r = -1;
@@ -14,5 +15,4 @@ int NamePlate_FindIconId(const char *name)
     }
     return r;
 }
-
 }

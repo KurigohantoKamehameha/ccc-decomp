@@ -5,7 +5,11 @@
 struct Chara;
 
 struct BattleView : Battle {
-    BattleSide *Ptr(int i) { BattleSide *s = side; return s + i; }
+    BattleSide *Ptr(int i)
+    {
+        BattleSide *s = side;
+        return s + i;
+    }
 };
 
 extern "C" {
@@ -29,14 +33,20 @@ void FadeRect_FadeOut(void *);
 void FadeRect_Update(void *);
 void PopupDialog_Update(void *);
 }
-inline void Se(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
+
+inline void Se(int id, bool ch)
+{
+    Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
+}
+
 extern "C" void BattleHud_Update(BattleHud *hud)
 {
     g_HudMpDrain = 0.0f;
     if (hud->cmdPanelKind != -1) {
         if (Battle_ShowsTurnLimit()) {
             BattleView *b = (BattleView *)Battle_Get();
-            if (hud->cmdPanelKind == 3 && hud->cmdLayout.motion == 3 && Layout_IsMotionStop(&hud->cmdLayout) && hud->cmdPanelFlags == 0 && hud->cmdPanelOpen)
+            if (hud->cmdPanelKind == 3 && hud->cmdLayout.motion == 3 && Layout_IsMotionStop(&hud->cmdLayout) &&
+                hud->cmdPanelFlags == 0 && hud->cmdPanelOpen)
                 hud->cmdPanelOpen = false;
             if (!(hud->supportFlags & 2)) {
                 if (hud->resultTimer >= 13) {

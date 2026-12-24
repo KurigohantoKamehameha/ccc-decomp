@@ -1,1 +1,5 @@
-extern "C" void Sound_DtorTrap(void){ for(;;); }
+extern "C" void Sound_DtorTrap(void)
+{
+    for (;;)
+        ;
+}

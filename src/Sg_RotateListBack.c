@@ -4,27 +4,27 @@
 #include "game/sg.h"
 
 extern int D_089B9518;
-unsigned int IntRing_Get(int *param_1,unsigned int *param_2,unsigned int param_3);
+unsigned int IntRing_Get(int *param_1, unsigned int *param_2, unsigned int param_3);
 void IntRing_RotateBack(int *param_1);
 
 void Sg_RotateListBack(Sg *sg)
 {
-  unsigned char **ppuVar1;
-  int iVar2;
-  unsigned char *puVar3;
-  unsigned int local_20;
+    unsigned char **ppuVar1;
+    int iVar2;
+    unsigned char *puVar3;
+    unsigned int local_20;
 
-  IntRing_RotateBack((char *)sg->rings);
-  IntRing_RotateBack((char *)&sg->rings[1]);
-  iVar2 = 0;
-  ppuVar1 = &D_089B9518;
-  do {
-    puVar3 = *ppuVar1;
-    local_20 = 0xffffffff;
-    IntRing_Get( (char *)&sg->rings[1],&local_20,iVar2);
-    Layout_SetPartNamed((Layout *)((char *)&sg->layout),puVar3,local_20);
-    iVar2 = iVar2 + 1;
-    ppuVar1 = ppuVar1 + 2;
-  } while (iVar2 < 9);
-  return;
+    IntRing_RotateBack((char *)sg->rings);
+    IntRing_RotateBack((char *)&sg->rings[1]);
+    iVar2 = 0;
+    ppuVar1 = &D_089B9518;
+    do {
+        puVar3 = *ppuVar1;
+        local_20 = 0xffffffff;
+        IntRing_Get((char *)&sg->rings[1], &local_20, iVar2);
+        Layout_SetPartNamed((Layout *)((char *)&sg->layout), puVar3, local_20);
+        iVar2 = iVar2 + 1;
+        ppuVar1 = ppuVar1 + 2;
+    } while (iVar2 < 9);
+    return;
 }

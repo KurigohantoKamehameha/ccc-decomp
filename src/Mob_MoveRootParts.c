@@ -1,10 +1,12 @@
 #include "game/vec.h"
 #include "game/mob_layout.h"
 #include "game/mob_part.h"
+
 void Mob_MoveRootParts(MobLayout *s, Vec3 *d)
 {
     int i;
-    if (s == 0 || ((MobPart *)s->parts) == 0) return;
+    if (s == 0 || ((MobPart *)s->parts) == 0)
+        return;
     for (i = 0; i < s->count; i++) {
         MobPart *p = &((MobPart *)s->parts)[i];
         if ((p->flags & 1) && p->parent == -1) {

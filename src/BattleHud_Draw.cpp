@@ -3,9 +3,20 @@
 #include "game/battle_hud.h"
 #include "game/vec_copy.h"
 
-union LocalColor { struct { unsigned char r, g, b, a; }; int v; };
-extern "C" int BattleHud_DrawSprite(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
-struct Rect { float x, y, w, h; };
+union LocalColor {
+    struct {
+        unsigned char r, g, b, a;
+    };
+
+    int v;
+};
+
+extern "C" int BattleHud_DrawSprite(
+    float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
+
+struct Rect {
+    float x, y, w, h;
+};
 
 extern "C" {
 extern const char s_act_no_00[1], s_turn_no_00[1], s_turn_no_01[1], s_turn_name[1];
@@ -33,6 +44,7 @@ int Text_Measure(const char *, int, int);
 void Layout_DrawText(void *, Pos2 *, Pos2 *, const char *, int, int, int);
 void PopupDialog_Draw(void *);
 }
+
 extern "C" void BattleHud_Draw(BattleHud *hud)
 {
     Battle *b = Battle_Get();

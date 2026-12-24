@@ -1,8 +1,18 @@
-typedef struct { int kind, id; char p[0x14]; } E;
-typedef struct { char p[0xC]; E *list; int count; } L;
+typedef struct {
+    int kind, id;
+    char p[0x14];
+} E;
+
+typedef struct {
+    char p[0xC];
+    E *list;
+    int count;
+} L;
+
 extern L g_ShopFiles;
 extern int Shop_IsEntryAvailable(int, int);
 extern void *Item_Find(int, int);
+
 void *Shop_GetItemAt(int cat, int n)
 {
     int count = g_ShopFiles.count;

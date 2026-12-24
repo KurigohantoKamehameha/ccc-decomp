@@ -3,7 +3,8 @@
 
 extern "C" MethodPtr D_089B8A44;
 
-extern "C" StateOf<ProgressParams> *ProgressState_Ctor(StateOf<ProgressParams> *s) {
+extern "C" StateOf<ProgressParams> *ProgressState_Ctor(StateOf<ProgressParams> *s)
+{
     s->state.current = D_089B8A44;
     s->state.previous = D_089B8A44;
     s->state.phase = 0;

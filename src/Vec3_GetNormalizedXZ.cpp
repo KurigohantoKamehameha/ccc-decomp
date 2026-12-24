@@ -2,7 +2,16 @@
 #include "game/protos.h"
 extern "C" {
 
-struct V { float x, y, z, w; V() {} V(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {} V(const V &o) : x(o.x), y(o.y), z(o.z), w(o.w) {} };
+struct V {
+    float x, y, z, w;
+
+    V() {}
+
+    V(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+
+    V(const V &o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
+};
+
 void Vec3_GetNormalizedXZ(V *out, V *in)
 {
     float s = Vfpu_Sqrtf(in->x * in->x + in->z * in->z);
@@ -10,5 +19,4 @@ void Vec3_GetNormalizedXZ(V *out, V *in)
         s = 1.0f / s;
     *out = V(in->x * s, 0.0f, in->z * s, 0.0f);
 }
-
 }

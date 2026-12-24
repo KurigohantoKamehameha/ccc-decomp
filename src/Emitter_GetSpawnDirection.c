@@ -22,6 +22,7 @@ float Math_DegToRad(float);
 extern const Vec3 D_08A1F678;
 extern const Vec3 D_08A1F684;
 extern float D_08A1F750;
+
 void Emitter_GetSpawnDirection(Emitter *o, Vec3 *out, Mat4A *m, Vec3 *v, Vec3 *a, Vec3 *b, float ang, float rnd)
 {
     Mat4A t;
@@ -30,39 +31,39 @@ void Emitter_GetSpawnDirection(Emitter *o, Vec3 *out, Mat4A *m, Vec3 *v, Vec3 *a
     int mode = DirectionKeys_GetMode(o->directionKeys);
     Vfpu_Mat4Identity(&t);
     switch (kind) {
-        case 0:
-        case 11:
-        case 12:
+    case 0:
+    case 11:
+    case 12:
         *out = *v;
         break;
-        case 6:
+    case 6:
         if (m && (o->flags2 & 6) == 4) {
             Mat4_TransformDir(out, v, m);
         } else {
             *out = *v;
         }
         break;
-        case 21:
-        case 22: {
-            void *sk = c->skeleton;
-            if (sk && (o->flags2 & 6) != 4) {
-                Mat4A u;
-                Model_GetRotation(sk, &u);
-                Mat4_TransformDir(out, v, &u);
-            } else {
-                *out = *v;
-            }
-            break;
-        }
-        case 17:
-        case 18: {
+    case 21:
+    case 22: {
+        void *sk = c->skeleton;
+        if (sk && (o->flags2 & 6) != 4) {
             Mat4A u;
-            EffectCamera_GetView(&u);
-            Vfpu_Mat4InverseRigid(&u, &u);
+            Model_GetRotation(sk, &u);
             Mat4_TransformDir(out, v, &u);
-            break;
+        } else {
+            *out = *v;
         }
-        default:
+        break;
+    }
+    case 17:
+    case 18: {
+        Mat4A u;
+        EffectCamera_GetView(&u);
+        Vfpu_Mat4InverseRigid(&u, &u);
+        Mat4_TransformDir(out, v, &u);
+        break;
+    }
+    default:
         if ((unsigned int)kind >= 0x1A && (unsigned int)kind < 0x402) {
             void *sk = c->skeleton;
             if (sk && (o->flags2 & 6) != 4) {
@@ -79,7 +80,8 @@ void Emitter_GetSpawnDirection(Emitter *o, Vec3 *out, Mat4A *m, Vec3 *v, Vec3 *a
         }
         break;
     }
-    if (mode == 0) { } else if (mode == 1) {
+    if (mode == 0) {
+    } else if (mode == 1) {
         out->x = b->x - a->x;
         out->y = b->y - a->y;
         out->z = b->z - a->z;
@@ -97,9 +99,9 @@ void Emitter_GetSpawnDirection(Emitter *o, Vec3 *out, Mat4A *m, Vec3 *v, Vec3 *a
         ang = s * (ang + Random_Float01() * rnd);
         if (ang != 0.0f) {
             if (Vfpu_Fabsf(Vfpu_Vec3Dot(&D_08A1F678, out)) < 0.9999f)
-            Vfpu_Vec3Cross(&ax, &D_08A1F678, out);
+                Vfpu_Vec3Cross(&ax, &D_08A1F678, out);
             else
-            Vfpu_Vec3Cross(&ax, &D_08A1F684, out);
+                Vfpu_Vec3Cross(&ax, &D_08A1F684, out);
             if (out->x != 0.0f || out->y != 0.0f || out->z != 0.0f) {
                 Mat4_FromAxisAngle(&t, &t, out, Random_FloatSigned() * D_08A1F750);
                 Mat4_TransformDir(&ax, &ax, &t);

@@ -1,5 +1,6 @@
 extern "C" int g_Osioki;
 extern "C" int Osioki_IsHpMotionDone(int);
+
 extern "C" int Osioki_IsMotionDone(void)
 {
     if (!(g_Osioki != 0)) {

@@ -40,12 +40,38 @@ extern void *g_SystemDialog;
 extern void *g_Camera;
 extern char g_GameRunning;
 }
-struct S1 { char pad[0x19C90]; S1() { Sound_Ctor(this); } };
-struct S2 { char pad[0x48]; S2() { Task_Ctor(this, 0); } };
-struct S3 { char pad[0x50]; S3() { SystemDialog_Ctor(this); } };
-struct S4 { char pad[0x590]; S4() { GameCamera_Ctor(this); } };
-static inline void *operator new(unsigned int sz) { return Mem_New(sz); }
-extern "C" void Game_InitSystem(void) {
+
+struct S1 {
+    char pad[0x19C90];
+
+    S1() { Sound_Ctor(this); }
+};
+
+struct S2 {
+    char pad[0x48];
+
+    S2() { Task_Ctor(this, 0); }
+};
+
+struct S3 {
+    char pad[0x50];
+
+    S3() { SystemDialog_Ctor(this); }
+};
+
+struct S4 {
+    char pad[0x590];
+
+    S4() { GameCamera_Ctor(this); }
+};
+
+static inline void *operator new(unsigned int sz)
+{
+    return Mem_New(sz);
+}
+
+extern "C" void Game_InitSystem(void)
+{
     unsigned int tm[4];
     sceKernelChangeCurrentThreadAttr(0, 0x4000);
     sceKernelRegisterExitCallback(sceKernelCreateCallback(D_08A21158, Game_Exit, 0));

@@ -1,17 +1,63 @@
 #include "game/battle.h"
 
-extern "C" { void BattleUnit_ClearAilment(void *); void BattleUnit_DeleteEffects(void *, int); void Flag_Split(unsigned int, int *, int *); }
+extern "C" {
+void BattleUnit_ClearAilment(void *);
+void BattleUnit_DeleteEffects(void *, int);
+void Flag_Split(unsigned int, int *, int *);
+}
+
 struct BattleUnitView : BattleUnit {
-    int St(int i) const { const int *p = statusTypes; return p[i]; }
+    int St(int i) const
+    {
+        const int *p = statusTypes;
+        return p[i];
+    }
+
     unsigned int Any() const { return statusMask; }
+
     bool Has4(int i) const { return (statusMask & (1 << i)) != 0; }
-    void Clear4(int i) { statusMask &= ~(1 << i); statusValues[i] = 0; statusTypes[i] = 0; }
-    void Clear(int j, int k) { int q, r; Flag_Split(k, &q, &r); effects[j].flags[q] &= ~(1 << r); effectTurns[j][k] = 0; effectAmounts[j][k] = 0; effectTypes[j][k] = 0; effectIds[j][k] = 0; }
+
+    void Clear4(int i)
+    {
+        statusMask &= ~(1 << i);
+        statusValues[i] = 0;
+        statusTypes[i] = 0;
+    }
+
+    void Clear(int j, int k)
+    {
+        int q, r;
+        Flag_Split(k, &q, &r);
+        effects[j].flags[q] &= ~(1 << r);
+        effectTurns[j][k] = 0;
+        effectAmounts[j][k] = 0;
+        effectTypes[j][k] = 0;
+        effectIds[j][k] = 0;
+    }
 };
-inline bool Get(const EffectGroup *f, int q, int r) { return (f->flags[q] & (1 << r)) != 0; }
-inline int GetI(const int *p, int k) { return p[k]; }
-inline bool K1(const BattleUnitView *u, int n, int k) { int q, r; Flag_Split(k, &q, &r); return Get(&u->effects[n], q, r); }
-inline int T1(const BattleUnitView *u, int n, int k) { return GetI(u->effectTypes[n], k); }
+
+inline bool Get(const EffectGroup *f, int q, int r)
+{
+    return (f->flags[q] & (1 << r)) != 0;
+}
+
+inline int GetI(const int *p, int k)
+{
+    return p[k];
+}
+
+inline bool K1(const BattleUnitView *u, int n, int k)
+{
+    int q, r;
+    Flag_Split(k, &q, &r);
+    return Get(&u->effects[n], q, r);
+}
+
+inline int T1(const BattleUnitView *u, int n, int k)
+{
+    return GetI(u->effectTypes[n], k);
+}
+
 extern "C" bool BattleUnit_CureAilments(BattleUnitView *unit, int kind)
 {
     bool r = false;

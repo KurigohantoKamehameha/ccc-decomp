@@ -2,7 +2,8 @@
 #include "game/script.h"
 #include "game/battle_unit.h"
 extern "C" int ScriptContext_SetActor(int);
-extern "C" int BattleUnit_ApplyFieldTint(BattleUnit*);
+extern "C" int BattleUnit_ApplyFieldTint(BattleUnit *);
+
 extern "C" int BattleUnit_UpdateScript(BattleUnit *unit)
 {
     ScriptContext_SetActor(((int)unit->actor));

@@ -1,1 +1,3 @@
-extern "C" void DemoState_Update(void){ }
+extern "C" void DemoState_Update(void)
+{
+}

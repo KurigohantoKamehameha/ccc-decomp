@@ -1,5 +1,12 @@
 #include "game/my_room.h"
 
 extern "C" char D_089BCDB8[];
-extern "C" int MyRoom_SetState(void*, void*, int);
-extern "C" void MyRoom_StartOpen(MyRoom* p0){ if (!(p0->step != 0)) { MyRoom_SetState(((char*)p0 + 272), (&D_089BCDB8), 0); } return; }
+extern "C" int MyRoom_SetState(void *, void *, int);
+
+extern "C" void MyRoom_StartOpen(MyRoom *p0)
+{
+    if (!(p0->step != 0)) {
+        MyRoom_SetState(((char *)p0 + 272), (&D_089BCDB8), 0);
+    }
+    return;
+}

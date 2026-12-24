@@ -12,12 +12,24 @@ int sceKernelCreateEventFlag(const char *, int, int, int);
 int sceKernelDeleteEventFlag(int);
 int MovieSync_Init(MovieSync *o);
 }
-inline void *operator new(unsigned int n, int h) { return Heap_NewOrFail(Heap_Get(h), n, 2, 0x10, D_08A1D300, 0x9D); }
-inline void *operator new(unsigned int n, void *h, int l) { return Heap_NewOrFail(h, n, 2, 0x10, D_08A1D300, l); }
-int MovieSync_Init(MovieSync *o) {
+
+inline void *operator new(unsigned int n, int h)
+{
+    return Heap_NewOrFail(Heap_Get(h), n, 2, 0x10, D_08A1D300, 0x9D);
+}
+
+inline void *operator new(unsigned int n, void *h, int l)
+{
+    return Heap_NewOrFail(h, n, 2, 0x10, D_08A1D300, l);
+}
+
+int MovieSync_Init(MovieSync *o)
+{
     int r;
     o->buffer = 0;
-    o->buffer = new (3) MovieFlags; if (!((MovieFlags *)o->buffer)) r = -1;
+    o->buffer = new (3) MovieFlags;
+    if (!((MovieFlags *)o->buffer))
+        r = -1;
     else {
         r = Mutex_Init(((MovieFlags *)o->buffer));
         if (r >= 0) {

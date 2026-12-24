@@ -4,7 +4,8 @@
 int InfoMatrixEx_HasAvailableGroup(MenuGroups *groups, int id, int index)
 {
     int i;
-    if (id < 0 || id >= 27 || index < 0) return 0;
+    if (id < 0 || id >= 27 || index < 0)
+        return 0;
     for (i = 0; i < 16; ++i) {
         if (groups->data.ids[0][i] == id && Flag_Get(groups->enabled[0]) && !Flag_Get(groups->blocked[0])) {
             return 1;

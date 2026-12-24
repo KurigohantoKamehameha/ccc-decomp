@@ -2,7 +2,12 @@
 
 extern char D_089BD00C[1], D_089BD02C[1], D_089BD050[1], D_089BD070[1], D_089BD08C[1], D_089BCDB8[1], D_089BCD98[1];
 extern void *g_Sound;
-typedef struct Pos { int a; int b; } Pos;
+
+typedef struct Pos {
+    int a;
+    int b;
+} Pos;
+
 extern Pos g_MyRoomPos;
 
 int MyRoom_LoadAssets(MyRoom *r);
@@ -15,6 +20,7 @@ void MyRoom_SetState(void *msg, char *text, int a);
 void MyRoom_SetPhase(void *msg, int a);
 int FileRef_Load(char *path, int *a, int *b);
 void FileRef_Set(void *p, int a, int b);
+
 void MyRoom_LoadAssets2(MyRoom *r)
 {
     switch (r->step) {

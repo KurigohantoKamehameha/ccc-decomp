@@ -15,7 +15,6 @@ static inline void ClearXYZ(Vec4 *v)
 
 extern "C" ActorMotion *LookAt_Ctor(ActorMotion *motion)
 {
-
     motion->vtable = LookAt_vtable;
     motion->model = 0;
     motion->actor = 0;

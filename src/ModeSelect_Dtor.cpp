@@ -7,6 +7,7 @@ extern "C" void PopupDialog_Dtor(void *, int);
 extern "C" void Layout_Dtor(void *, int);
 extern "C" void ModeSelect_Unload(void *);
 extern "C" int g_ModeSelect;
+
 extern "C" void ModeSelect_Dtor(struct ModeSelect *select, int f)
 {
     if (select) {
@@ -17,6 +18,7 @@ extern "C" void ModeSelect_Dtor(struct ModeSelect *select, int f)
         FileBuf_Dtor(((char *)&select->text), 2);
         Layout_Dtor(((char *)&select->indicator), 2);
         Task_Dtor(select, 0);
-        if (f & 1) Mem_Free(select);
+        if (f & 1)
+            Mem_Free(select);
     }
 }

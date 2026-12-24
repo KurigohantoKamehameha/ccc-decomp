@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/item_param.h"
+
 extern "C" int Equip_GetSkillName(EquipParam *equip)
 {
     if (equip == 0) {

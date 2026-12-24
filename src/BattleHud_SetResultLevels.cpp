@@ -1,6 +1,7 @@
 extern "C" {
 
 struct Counter;
+
 struct Pairs {
     const char *secondTens, *secondOnes;
     const char *firstTens, *firstOnes;
@@ -16,8 +17,10 @@ extern void BattleHud_SetTwoDigits(Counter *, int, const char *, const char *);
 
 static inline void Clamp(int &value, const int &low, const int &high)
 {
-    if (value < low) value = low;
-    else if (high < value) value = high;
+    if (value < low)
+        value = low;
+    else if (high < value)
+        value = high;
 }
 
 void BattleHud_SetResultLevels(Counter *counter, int first, int second)
@@ -32,5 +35,4 @@ void BattleHud_SetResultLevels(Counter *counter, int first, int second)
     BattleHud_SetTwoDigits(counter, first, labels.firstTens, labels.firstOnes);
     BattleHud_SetTwoDigits(counter, second, labels.secondTens, labels.secondOnes);
 }
-
 }

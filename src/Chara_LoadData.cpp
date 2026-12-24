@@ -8,17 +8,28 @@ extern char g_CharaDataList[1], s_chr_s_0000_ex_dat_2[1], s_chr_s_0000_dat_2[1];
 extern int sprintf(char *, const char *, ...);
 }
 
-inline void *operator new(unsigned n) { return Mem_New(n); }
-inline void *operator new(unsigned, void *p) { return p; }
+inline void *operator new(unsigned n)
+{
+    return Mem_New(n);
+}
+
+inline void *operator new(unsigned, void *p)
+{
+    return p;
+}
 
 extern "C" CharacterData *Chara_LoadData(int id, unsigned flags, int arg10, int arg0C, unsigned char mode)
 {
     char path[64];
-    if (id == -1) return 0;
+    if (id == -1)
+        return 0;
     CharacterData *entry = CharaData_Find(id);
-    if (entry) return entry;
-    if (mode) entry = new (Heap3_NewTagged(sizeof(CharacterData), 1)) CharacterData;
-    else entry = new CharacterData;
+    if (entry)
+        return entry;
+    if (mode)
+        entry = new (Heap3_NewTagged(sizeof(CharacterData), 1)) CharacterData;
+    else
+        entry = new CharacterData;
 
     DList_Init(&entry->owner);
     entry->owner = entry;
@@ -27,7 +38,8 @@ extern "C" CharacterData *Chara_LoadData(int id, unsigned flags, int arg10, int 
     entry->costume = arg10;
     entry->variant = arg0C;
     entry->group = -1;
-    for (int i = 0; i < 8; ++i) entry->motionPaks[i] = 0;
+    for (int i = 0; i < 8; ++i)
+        entry->motionPaks[i] = 0;
     entry->uvAnimPak = 0;
     entry->texBank = 0;
     entry->f18 = 0;

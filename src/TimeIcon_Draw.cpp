@@ -1,13 +1,35 @@
 #include "game/layout.h"
 #include "game/vec_copy.h"
 
-struct Surf0 { Pos2W pos; char p[0x10]; int color; char q[0x20]; virtual void v0(); virtual void v1(); };
-struct Surf : Surf0 { };
-struct S { char p[0x50]; char lay[0x60]; Surf surf[3]; };
+struct Surf0 {
+    Pos2W pos;
+    char p[0x10];
+    int color;
+    char q[0x20];
+    virtual void v0();
+    virtual void v1();
+};
+
+struct Surf : Surf0 {};
+
+struct S {
+    char p[0x50];
+    char lay[0x60];
+    Surf surf[3];
+};
 struct Info;
-struct R { int a, b, c, d; };
+
+struct R {
+    int a, b, c, d;
+};
+
 extern "C" R SgList_GetCurrent(void);
-union Color { int word; unsigned char rgba[4]; };
+
+union Color {
+    int word;
+    unsigned char rgba[4];
+};
+
 extern "C" {
 void SgEntry_Dtor(Info *, int);
 void Layout_SetPartNamed(Layout *, const char *, int);
@@ -19,7 +41,16 @@ void Surface_SetResource(void *, int);
 extern const char s_0[1], s_day_no[1];
 extern const char *g_TimeIconPart;
 }
-struct Info { int a, n, c; unsigned char ok, busy, x, y; Info() {} ~Info() { SgEntry_Dtor(this, 2); } };
+
+struct Info {
+    int a, n, c;
+    unsigned char ok, busy, x, y;
+
+    Info() {}
+
+    ~Info() { SgEntry_Dtor(this, 2); }
+};
+
 extern "C" void TimeIcon_Draw(S *s)
 {
     Info st;

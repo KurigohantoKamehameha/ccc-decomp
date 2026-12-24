@@ -15,9 +15,15 @@ void Layout_ShowPartNamed(Layout *, const char *, int);
 int Flag_Get(int);
 void Layout_Draw(Layout *);
 Vec2WA Vfpu_Vec2Scale(const Vec2WA *, float);
-void Layout_DrawTextNamed(Layout *, const char *, const Vec2WA *, const char *, const Vec2WA *, int, unsigned int, unsigned int, unsigned char);
+void Layout_DrawTextNamed(Layout *, const char *, const Vec2WA *, const char *, const Vec2WA *, int, unsigned int,
+    unsigned int, unsigned char);
 }
-inline Vec2WA Mul2(const Vec2WA &a, float k) { return Vfpu_Vec2Scale(&a, k); }
+
+inline Vec2WA Mul2(const Vec2WA &a, float k)
+{
+    return Vfpu_Vec2Scale(&a, k);
+}
+
 extern "C" void NextObjective_Draw(char *s)
 {
     Layout *lay = (Layout *)(s + 0x50);

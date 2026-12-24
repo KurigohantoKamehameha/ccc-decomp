@@ -2,6 +2,7 @@ extern int g_EffectSystem;
 void EffectLists_Destroy(int);
 void Slot_StopById(int);
 void EffectSystem_InitStub(void);
+
 void EffectSystem_Close(void)
 {
     if (g_EffectSystem & 4) {

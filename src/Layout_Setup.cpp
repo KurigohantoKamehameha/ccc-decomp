@@ -1,7 +1,18 @@
 #include "game/layout_funcs.h"
 
-extern "C" { void *__vec_new(void *, int, int, void *); LayoutPart *LayoutPart_Ctor(LayoutPart *); LayoutBind *LayoutBind_Ctor(LayoutBind *); }
-struct Zero { float x, y, z; int w; Zero(float a, float b, float c) : x(a), y(b), z(c) {} };
+extern "C" {
+void *__vec_new(void *, int, int, void *);
+LayoutPart *LayoutPart_Ctor(LayoutPart *);
+LayoutBind *LayoutBind_Ctor(LayoutBind *);
+}
+
+struct Zero {
+    float x, y, z;
+    int w;
+
+    Zero(float a, float b, float c) : x(a), y(b), z(c) {}
+};
+
 void Layout_Setup(Layout *layout, int id, int packId, int bank, unsigned char reset, unsigned char shared)
 {
     Layout_Release(layout);

@@ -9,12 +9,18 @@ extern FieldObjList *g_FieldObjLists[];
 extern const char D_089BDA84[1];
 int strcmp(const char *, const char *);
 void FieldObj_StartDarken(FieldObj *, int);
-void FieldObj_DarkenAll(void) {
-    FieldObjNode *n = 0; FieldObj *o = 0; int i;
+
+void FieldObj_DarkenAll(void)
+{
+    FieldObjNode *n = 0;
+    FieldObj *o = 0;
+    int i;
     for (i = 0; i < 4; i++) {
-        n = &g_FieldObjLists[i]->head; for (n = n->next; n != &g_FieldObjLists[i]->head; n = n->next) {
+        n = &g_FieldObjLists[i]->head;
+        for (n = n->next; n != &g_FieldObjLists[i]->head; n = n->next) {
             o = n->obj;
-            if (o && strcmp(o->name, D_089BDA84) != 0) FieldObj_StartDarken(o, 0);
+            if (o && strcmp(o->name, D_089BDA84) != 0)
+                FieldObj_StartDarken(o, 0);
         }
     }
 }

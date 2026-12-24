@@ -2,7 +2,8 @@ extern "C" unsigned char g_BattleHelpVisible;
 extern "C" int g_BattleHelpMode;
 extern "C" char g_BattleHelpText[];
 extern "C" char s_fmt_s_2[];
-extern "C" int sprintf(void*, void*, int);
+extern "C" int sprintf(void *, void *, int);
+
 extern "C" void BattleHud_SetHelpText(int p0, int p1)
 {
     if (p1 != 0) {

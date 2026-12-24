@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 extern int *Item_GetOwnedInCategory(int, int, int *);
 extern int Item_IsRoomCostume(int, int, int), Item_IsRoomExtra(int, int, int);
+
 int MyRoom_CountOwnedCostumes(int mode)
 {
     int count = 0;

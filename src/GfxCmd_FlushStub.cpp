@@ -1,1 +1,3 @@
-extern "C" void GfxCmd_FlushStub(void){}
+extern "C" void GfxCmd_FlushStub(void)
+{
+}

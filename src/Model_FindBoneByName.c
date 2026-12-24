@@ -1,9 +1,8 @@
 #include "game/model.h"
 #include "game/model_data.h"
 
-
-
 int strcmp(const char *a, const char *b);
+
 int Model_FindBoneByName(Model *o, const char *name)
 {
     ModelBone *items = ((ModelData *)o->data)->bones;

@@ -1,8 +1,15 @@
 #include "game/sg.h"
 
-struct P { int a[5]; unsigned char b; unsigned char on; unsigned char c; unsigned char d; };
+struct P {
+    int a[5];
+    unsigned char b;
+    unsigned char on;
+    unsigned char c;
+    unsigned char d;
+};
 
 void Sg_SetParam(void *, struct P *);
+
 void Sg_Finish(struct Sg *sg)
 {
     struct P p;

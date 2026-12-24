@@ -1,6 +1,8 @@
 extern void StatusList_Add(int, int, int, int);
 extern int FieldStatus_GetDuration(int, int, int);
-void FieldStatus_Add(int a0, int a1, int a2, int a3) {
+
+void FieldStatus_Add(int a0, int a1, int a2, int a3)
+{
     switch (a1) {
     case 3:
         StatusList_Add(a0, a1, 0x12C, 0x1000);

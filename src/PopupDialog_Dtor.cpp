@@ -3,6 +3,7 @@
 extern "C" void Layout_Dtor(Layout *, int);
 extern "C" void FileBuf_Dtor(void *, int);
 extern "C" void Mem_Free(void *);
+
 extern "C" void PopupDialog_Dtor(PopupDialog *dialog, int flags)
 {
     if (!dialog)

@@ -2,9 +2,33 @@
 #include "game/vec.h"
 #include "game/bg_field.h"
 #include "game/game_flags.h"
-typedef struct Res { int *data; } Res;
-typedef struct Mdl { unsigned int flags; int loaded; char pad[0x10 - 8]; Vec3 pos; char pad1C[8]; float scale; } Mdl;
-typedef struct Ent { Res *res; char pad4[8]; float alpha; float size; char pad14[0xC]; Vec3 pos; char pad2C[4]; Mdl mdl; char pad58[0x174 - 0x58]; unsigned char alpha8; char pad175[0x260 - 0x175]; } Ent;
+
+typedef struct Res {
+    int *data;
+} Res;
+
+typedef struct Mdl {
+    unsigned int flags;
+    int loaded;
+    char pad[0x10 - 8];
+    Vec3 pos;
+    char pad1C[8];
+    float scale;
+} Mdl;
+
+typedef struct Ent {
+    Res *res;
+    char pad4[8];
+    float alpha;
+    float size;
+    char pad14[0xC];
+    Vec3 pos;
+    char pad2C[4];
+    Mdl mdl;
+    char pad58[0x174 - 0x58];
+    unsigned char alpha8;
+    char pad175[0x260 - 0x175];
+} Ent;
 
 extern Ent *BgField_AnimPartsBegin(BgField *);
 extern Ent *BgField_AnimPartsEnd(BgField *);
@@ -13,6 +37,7 @@ extern void Model_CopyAnims(Mdl *, int *);
 extern void Model_SetScale(Mdl *, float);
 extern void Model_BuildYawMatrix(Mdl *, float);
 extern void Model_DrawLists(Mdl *);
+
 void BgField_DrawAnimatedPartList(BgField *m)
 {
     Ent *e;

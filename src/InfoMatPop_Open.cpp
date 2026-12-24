@@ -2,6 +2,7 @@
 struct T;
 extern "C" T *g_InfoMatPop;
 extern "C" void InfoMatPop_Ctor(T *, int, int, int);
+
 extern "C" void InfoMatPop_Open(int kind, int selection)
 {
     if (!g_InfoMatPop && selection > 0) {

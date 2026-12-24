@@ -2,7 +2,8 @@
 #include "game/progress.h"
 extern "C" char Progress_ReleasePack_method[];
 extern "C" int ResTable_Remove(int);
-extern "C" int Progress_SetState(void *, void*, int);
+extern "C" int Progress_SetState(void *, void *, int);
+
 extern "C" int Progress_Unload(Progress *progress)
 {
     Layout_Release((void *)(((char *)&progress->layout)));

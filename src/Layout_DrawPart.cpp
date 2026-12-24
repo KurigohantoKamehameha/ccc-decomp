@@ -4,13 +4,27 @@
 #include "game/mob.h"
 #include "game/mob_part.h"
 #include "game/mob_layout.h"
-struct Frame { int id; float x, y; };
 
+struct Frame {
+    int id;
+    float x, y;
+};
 
+struct Cam {
+    float scale;
+    float f4[3];
+    float x, y;
+};
 
-struct Cam { float scale; float f4[3]; float x, y; };
-struct ImgC { char p[0x14]; int flags; };
-struct ImgB { char p[8]; ImgC *c; };
+struct ImgC {
+    char p[0x14];
+    int flags;
+};
+
+struct ImgB {
+    char p[8];
+    ImgC *c;
+};
 
 extern "C" {
 extern Cam *g_LayoutCamera;
@@ -33,36 +47,62 @@ void Gfx_SetRecolorMode2(void);
 void Gfx_ClearRecolorMode(void);
 void Gfx_SetRecolorMode1(void);
 }
-inline Vec2WA ToCam(float x, float y) {
+
+inline Vec2WA ToCam(float x, float y)
+{
     Vec2WA r;
     r.x = x - g_LayoutCamera->x;
     r.y = y - g_LayoutCamera->y;
     return r;
 }
-#define TOVIEW(E, M) \
-    if (E->flags & 0x20) { \
-        Vec2WA d; \
-        d = ToCam(M.m[3][0], M.m[3][1]); \
-        M.m[3][0] = d.x; \
-        M.m[3][1] = d.y; \
-        if (g_LayoutCamera->scale != 1.0f) Vfpu_Mat4Mul(&M, &g_LayoutCameraMatrix, &M); \
-        E->baseX = M.m[3][0]; \
-        E->baseY = M.m[3][1]; \
-        E->baseZ = M.m[3][2]; \
+
+#define TOVIEW(E, M)                                                                                                   \
+    if (E->flags & 0x20) {                                                                                             \
+        Vec2WA d;                                                                                                      \
+        d = ToCam(M.m[3][0], M.m[3][1]);                                                                               \
+        M.m[3][0] = d.x;                                                                                               \
+        M.m[3][1] = d.y;                                                                                               \
+        if (g_LayoutCamera->scale != 1.0f)                                                                             \
+            Vfpu_Mat4Mul(&M, &g_LayoutCameraMatrix, &M);                                                               \
+        E->baseX = M.m[3][0];                                                                                          \
+        E->baseY = M.m[3][1];                                                                                          \
+        E->baseZ = M.m[3][2];                                                                                          \
     }
-inline void DrawQuad(TexColorVertex *v, TexRef *img, int id, MobLayout *o, MobPart *e, int a, float x, float y) { if (((ImgB *)img->texture)->c->flags & 1) Gfx_DrawTiledImage(x, y, v, a, e->flip, id, o->layer, e->priority); else Gfx_DrawPoly(x, y, v, a, e->flip, id, o->layer, e->priority); }
-#define DRAW_COLORED(COLOR, TEX_A) \
-    for (i = 0; i < 4; i++) v[i].color = COLOR; \
+
+inline void DrawQuad(TexColorVertex *v, TexRef *img, int id, MobLayout *o, MobPart *e, int a, float x, float y)
+{
+    if (((ImgB *)img->texture)->c->flags & 1)
+        Gfx_DrawTiledImage(x, y, v, a, e->flip, id, o->layer, e->priority);
+    else
+        Gfx_DrawPoly(x, y, v, a, e->flip, id, o->layer, e->priority);
+}
+
+#define DRAW_COLORED(COLOR, TEX_A)                                                                                     \
+    for (i = 0; i < 4; i++)                                                                                            \
+        v[i].color = COLOR;                                                                                            \
     DrawQuad(v, img, id, o, e, TEX_A, x, y);
-#define CORNER(i, X, Y) c[i].x = X; c[i].y = Y; c[i].z = 0.0f; c[i].w = 1.0f;
-#define VPOS(i, X, Y) v[i].x = X; v[i].y = Y; v[i].z = 0.0f;
-#define VUV(i, U, V) v[i].u = U; v[i].v = V;
+#define CORNER(i, X, Y)                                                                                                \
+    c[i].x = X;                                                                                                        \
+    c[i].y = Y;                                                                                                        \
+    c[i].z = 0.0f;                                                                                                     \
+    c[i].w = 1.0f;
+#define VPOS(i, X, Y)                                                                                                  \
+    v[i].x = X;                                                                                                        \
+    v[i].y = Y;                                                                                                        \
+    v[i].z = 0.0f;
+#define VUV(i, U, V)                                                                                                   \
+    v[i].u = U;                                                                                                        \
+    v[i].v = V;
+
 int Layout_DrawPart(MobLayout *o, MobPart *e, int color, int no, float x, float y)
 {
     int alpha = color >> 24 & 0xFF;
-    if (!alpha) return 1;
-    if (e->flags & 8) return Layout_DrawPartA(o, e, color, no, x, y);
-    if (e->flags & 0x10) return Layout_DrawPartB(o, e, color, no, x, y);
+    if (!alpha)
+        return 1;
+    if (e->flags & 8)
+        return Layout_DrawPartA(o, e, color, no, x, y);
+    if (e->flags & 0x10)
+        return Layout_DrawPartB(o, e, color, no, x, y);
     int i;
     Mat44A m;
     MobKey *ext = ((MobKey *)o->keys);
@@ -79,10 +119,14 @@ int Layout_DrawPart(MobLayout *o, MobPart *e, int color, int no, float x, float 
             float dx = 0.0f;
             float dy = dx;
             if (ext) {
-                if (ext[no].flags & 0x400) dx = -((float)img->halfWidth * ext[no].scaleX * (1.0f / (ext[no].scaleX + 1.0f)));
-                else if (ext[no].flags & 0x800) dx = (float)img->halfWidth * ext[no].scaleX * (1.0f / (ext[no].scaleX + 1.0f));
-                if (ext[no].flags & 0x1000) dy = -((float)img->halfHeight * ext[no].scaleY * (1.0f / (ext[no].scaleY + 1.0f)));
-                else if (ext[no].flags & 0x2000) dy = (float)img->halfHeight * ext[no].scaleY * (1.0f / (ext[no].scaleY + 1.0f));
+                if (ext[no].flags & 0x400)
+                    dx = -((float)img->halfWidth * ext[no].scaleX * (1.0f / (ext[no].scaleX + 1.0f)));
+                else if (ext[no].flags & 0x800)
+                    dx = (float)img->halfWidth * ext[no].scaleX * (1.0f / (ext[no].scaleX + 1.0f));
+                if (ext[no].flags & 0x1000)
+                    dy = -((float)img->halfHeight * ext[no].scaleY * (1.0f / (ext[no].scaleY + 1.0f)));
+                else if (ext[no].flags & 0x2000)
+                    dy = (float)img->halfHeight * ext[no].scaleY * (1.0f / (ext[no].scaleY + 1.0f));
             }
             Vec4A p;
             Vec4A c[4];
@@ -130,7 +174,8 @@ int Layout_DrawPart(MobLayout *o, MobPart *e, int color, int no, float x, float 
             }
             DRAW_COLORED(color, e->blend)
             if (ext) {
-                if ((ext[no].flags & 0xC000) || (e->flags & 0x1000)) GfxCmd_PushCallback(Gfx_ClearRecolorMode, o->layer, e->priority);
+                if ((ext[no].flags & 0xC000) || (e->flags & 0x1000))
+                    GfxCmd_PushCallback(Gfx_ClearRecolorMode, o->layer, e->priority);
                 if (ext[no].color2 >> 24 & 0xFF) {
                     GfxCmd_PushCallback(Gfx_SetRecolorMode1, o->layer, e->priority);
                     GfxCmd_PushRecolor(ext[no].color2, o->layer, e->priority);

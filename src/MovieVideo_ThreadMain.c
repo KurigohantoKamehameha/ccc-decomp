@@ -19,6 +19,7 @@ extern void MovieSync_WaitVblank(int);
 extern void Gfx_SwapBuffers(void);
 extern void MovieSync_SetFlag(int, int);
 extern int sceKernelExitThread(int);
+
 int MovieVideo_ThreadMain(unsigned int argc, MovieTime **argv)
 {
     MovieTime *a = *argv;

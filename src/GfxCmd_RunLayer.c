@@ -1,10 +1,23 @@
-typedef struct Node { int type; struct Node *next; } Node;
-typedef struct Slot { int pad; Node *head; } Slot;
-typedef struct Bank { Slot *slots; int pad; } Bank;
+typedef struct Node {
+    int type;
+    struct Node *next;
+} Node;
+
+typedef struct Slot {
+    int pad;
+    Node *head;
+} Slot;
+
+typedef struct Bank {
+    Slot *slots;
+    int pad;
+} Bank;
+
 extern Bank *g_GfxLists;
 extern Bank *g_GfxBackLists;
 extern int g_GfxPriorityCount;
 extern void (*g_GfxCmdHandlers[])(Node *);
+
 void GfxCmd_RunLayer(int idx, int alt)
 {
     Bank *b;

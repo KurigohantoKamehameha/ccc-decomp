@@ -1,9 +1,17 @@
 #include "game/battle_prop.h"
 
-typedef struct E { char d[0x240]; } E;
-typedef struct P { E *arr; char pad[0x490]; int n; } P;
+typedef struct E {
+    char d[0x240];
+} E;
+
+typedef struct P {
+    E *arr;
+    char pad[0x490];
+    int n;
+} P;
 
 void Model_Draw(E *);
+
 void BattleProp_Draw(BattleProp *prop)
 {
     int i;

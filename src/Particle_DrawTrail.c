@@ -1,8 +1,19 @@
 #include "game/vec.h"
 #include "game/particle.h"
 #include "game/emitter.h"
-typedef struct Cam { char pad[0x90]; short flags; char pad92[0x120 - 0x92]; float sx, sy; } Cam;
-typedef struct Img { char pad[0x40]; int color; } Img;
+
+typedef struct Cam {
+    char pad[0x90];
+    short flags;
+    char pad92[0x120 - 0x92];
+    float sx, sy;
+} Cam;
+
+typedef struct Img {
+    char pad[0x40];
+    int color;
+} Img;
+
 extern unsigned char g_EffectTexCount;
 extern void EffectPack_BindTexture(void *, int, int, int);
 extern int KeyAnim_IsFlag4(void *);
@@ -10,6 +21,7 @@ extern void EffectRender_SetDepthTest(Particle *, int);
 extern Img *ParticlePool_GetMatrix(int);
 extern Cam *EffectContext_GetEffect(void);
 extern void Trail_Draw(int, unsigned char, Img *, int, void *, float, float);
+
 void Particle_DrawTrail(Particle *s, Emitter *c, void *dst)
 {
     unsigned int n = 0;

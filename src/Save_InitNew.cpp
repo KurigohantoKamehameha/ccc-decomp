@@ -28,5 +28,4 @@ void Save_InitNew(void)
     g_GameState.nextArea = -1;
     g_GameState.fC = -1;
 }
-
 }

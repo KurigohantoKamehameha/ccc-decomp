@@ -1,6 +1,13 @@
-typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
-typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
-typedef long long s64; typedef unsigned long long u64;
+typedef int s32;
+typedef unsigned int u32;
+typedef short s16;
+typedef unsigned short u16;
+typedef signed char s8;
+typedef unsigned char u8;
+typedef float f32;
+typedef double f64;
+typedef long long s64;
+typedef unsigned long long u64;
 
 typedef s32 M2C_UNK;
 
@@ -13,7 +20,8 @@ s32 sceSsNoteOff(M2C_UNK, s32, s32);
 s32 func_0899B6F8(s32);
 extern s32 g_SeVoices;
 
-void SeVoice_ReleaseBankNotes(s32 arg0) {
+void SeVoice_ReleaseBankNotes(s32 arg0)
+{
     s32 var_a0;
     s32 var_s2;
     s32 var_s3;

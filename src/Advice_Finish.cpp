@@ -1,6 +1,7 @@
 #include "game/advice.h"
 
-extern "C" int Advice_SetParam(void*, void*);
+extern "C" int Advice_SetParam(void *, void *);
+
 extern "C" int Advice_Finish(Advice *advice)
 {
     unsigned char l0;

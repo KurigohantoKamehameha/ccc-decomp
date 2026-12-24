@@ -1,6 +1,7 @@
 extern "C" int g_SaveMenu;
 extern "C" char SaveMenu_UpdateOpen_method[];
-extern "C" int SaveMenu_IsState(int, void*);
+extern "C" int SaveMenu_IsState(int, void *);
+
 extern "C" int SaveMenu_IsReady(void)
 {
     if (g_SaveMenu == 0) {

@@ -3,7 +3,8 @@
 
 extern "C" MethodPtr D_089B7F94;
 
-extern "C" StateOf<SkillIconParams> *SkillIconState_Ctor(StateOf<SkillIconParams> *s) {
+extern "C" StateOf<SkillIconParams> *SkillIconState_Ctor(StateOf<SkillIconParams> *s)
+{
     s->state.current = D_089B7F94;
     s->state.previous = D_089B7F94;
     s->state.phase = 0;

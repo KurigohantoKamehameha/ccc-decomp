@@ -3,9 +3,16 @@
 #include "game/poem.h"
 extern "C" {
 
-typedef struct Step { int motion; int voice; } Step;
-typedef struct Seq { Step *steps; int f04; int delay; } Seq;
+typedef struct Step {
+    int motion;
+    int voice;
+} Step;
 
+typedef struct Seq {
+    Step *steps;
+    int f04;
+    int delay;
+} Seq;
 
 extern int g_LayoutHidden;
 extern Seq D_089BD460[1];
@@ -25,11 +32,15 @@ int Sound_IsStreamPlaying(void *, int);
 void EffectFollow_ClearTarget(void);
 void Poem_Detach(void);
 void FadeRect_Update(void *);
-static inline void PlayVoice(int id) {
+
+static inline void PlayVoice(int id)
+{
     int z = 0;
     Sound_PlayVoice(g_Sound, id, 1, z, 0, 0x7F);
 }
-void Poem_Update(Poem *o) {
+
+void Poem_Update(Poem *o)
+{
     switch (o->phase) {
     case 0:
         o->startEffect = EffectSystem_Create(0x203203C, 1);
@@ -78,7 +89,8 @@ void Poem_Update(Poem *o) {
         } else if (o->step < o->count) {
             o->voice = voice;
             o->delay = delay;
-            if (o->delay <= 0) PlayVoice(voice);
+            if (o->delay <= 0)
+                PlayVoice(voice);
             Layout_PlayMotion(&o->poem, motion, 1, 0);
             o->step++;
             o->phase = 6;

@@ -1,5 +1,16 @@
 struct A;
-struct D { int preview, power; bool crit; int damage, mp, reduction; float attackMod, defenseMod, critMod; unsigned char canCrit; char p25[3]; float multiplier; int damageCut, critBonus; };
+
+struct D {
+    int preview, power;
+    bool crit;
+    int damage, mp, reduction;
+    float attackMod, defenseMod, critMod;
+    unsigned char canCrit;
+    char p25[3];
+    float multiplier;
+    int damageCut, critBonus;
+};
+
 extern "C" {
 int rand(void);
 int Chara_GetStrength(A *);
@@ -9,13 +20,54 @@ int Chara_GetLuck(A *);
 int Chara_GetAgility(A *);
 int Random_Range(int, int, int);
 }
-struct Rng { unsigned int s, f4; Rng() : s(rand()) {} unsigned short next() { s = s * 0x343FD + 0x269EC3; return (s >> 16) & 0x7FFF; } };
-inline int Clamp(int v, const int &lo, const int &hi) { return v < lo ? lo : hi < v ? hi : v; }
-inline int AtLeast(int a, const int &b) { return a < b ? b : a; }
-inline int Roll() { Rng g; return g.next() % 100 + 1; }
-inline float Def(A *b) { float def = Chara_GetEndurance(b); return 512.0f - def; }
-inline void Floor(float &a, const float &b) { float r = a; if (!(b <= a)) r = b; a = r; }
-inline int Range(const int &a, int b, int c) { return Random_Range(a, b, c); }
+
+struct Rng {
+    unsigned int s, f4;
+
+    Rng() : s(rand()) {}
+
+    unsigned short next()
+    {
+        s = s * 0x343FD + 0x269EC3;
+        return (s >> 16) & 0x7FFF;
+    }
+};
+
+inline int Clamp(int v, const int &lo, const int &hi)
+{
+    return v < lo ? lo : hi < v ? hi : v;
+}
+
+inline int AtLeast(int a, const int &b)
+{
+    return a < b ? b : a;
+}
+
+inline int Roll()
+{
+    Rng g;
+    return g.next() % 100 + 1;
+}
+
+inline float Def(A *b)
+{
+    float def = Chara_GetEndurance(b);
+    return 512.0f - def;
+}
+
+inline void Floor(float &a, const float &b)
+{
+    float r = a;
+    if (!(b <= a))
+        r = b;
+    a = r;
+}
+
+inline int Range(const int &a, int b, int c)
+{
+    return Random_Range(a, b, c);
+}
+
 extern "C" int Damage_CalcPhysical(A *actor, A *b, D *d)
 {
     float zero = 0.0f;
@@ -31,7 +83,8 @@ extern "C" int Damage_CalcPhysical(A *actor, A *b, D *d)
         rate = d->power / 100.0f;
     else
         rate = d->multiplier;
-    float guard = (d->attackMod + 16.0f) * 0.0625f * (16.0f - d->defenseMod) * 0.0625f * (0x100 - d->damageCut) * 0.00390625f;
+    float guard =
+        (d->attackMod + 16.0f) * 0.0625f * (16.0f - d->defenseMod) * 0.0625f * (0x100 - d->damageCut) * 0.00390625f;
     Floor(guard, 0.0f);
     float crit = 1.0f;
     if (d->canCrit && !d->reduction) {

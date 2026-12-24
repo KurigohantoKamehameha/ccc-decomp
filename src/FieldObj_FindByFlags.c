@@ -1,8 +1,6 @@
 #include "game/field_obj_list.h"
 #include "game/field_obj.h"
 
-
-
 extern FieldObjList *g_FieldObjLists[4];
 
 FieldObj *FieldObj_FindByFlags(unsigned int mask, int id)
@@ -14,7 +12,8 @@ FieldObj *FieldObj_FindByFlags(unsigned int mask, int id)
         while (n != head) {
             FieldObj *obj = n->obj;
             n = n->next;
-            if ((obj->flags & mask) != 0 && obj->id == id) return obj;
+            if ((obj->flags & mask) != 0 && obj->id == id)
+                return obj;
         }
     }
     return 0;

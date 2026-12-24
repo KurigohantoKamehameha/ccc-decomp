@@ -1,9 +1,10 @@
 #include "game/funcs.h"
 #include "game/mode_select.h"
-extern "C" int FileBuf_Release(void*);
-extern "C" int MenuIndicator_Release(void*);
+extern "C" int FileBuf_Release(void *);
+extern "C" int MenuIndicator_Release(void *);
 extern "C" int ResTable_Remove(int);
 extern "C" int Mob_Delete(int);
+
 extern "C" void ModeSelect_Unload(ModeSelect *select)
 {
     FileBuf_Release(((char *)&select->text));

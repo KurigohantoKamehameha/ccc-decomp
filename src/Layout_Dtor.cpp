@@ -1,6 +1,7 @@
 #include "game/layout_funcs.h"
 
 extern "C" void Mem_Free(void *);
+
 extern "C" void Layout_Dtor(Layout *layout, int flags)
 {
     if (!layout)

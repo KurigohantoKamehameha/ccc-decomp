@@ -1,5 +1,15 @@
-struct Entry { int used; char p4[0x74]; int id; int kind; char p80[28]; int value; char q[32]; };
+struct Entry {
+    int used;
+    char p4[0x74];
+    int id;
+    int kind;
+    char p80[28];
+    int value;
+    char q[32];
+};
+
 extern "C" Entry *g_CharaPackEntries;
+
 extern "C" void CharaPack_SetBattleEnemyId(int id, int value)
 {
     Entry *entry = 0;

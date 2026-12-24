@@ -5,7 +5,9 @@ extern "C" {
 #endif
 void *memalign(int, int);
 void *memset(void *, int, int);
-int BlockHeap_Create(BlockHeap *h, int size, int q) {
+
+int BlockHeap_Create(BlockHeap *h, int size, int q)
+{
     BlockHeapBlock *b = (BlockHeapBlock *)memalign(0x40, size);
     memset(b, 0xCD, size);
     if (b) {

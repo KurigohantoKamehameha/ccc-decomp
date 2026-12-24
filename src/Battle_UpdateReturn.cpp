@@ -1,7 +1,12 @@
 #include "game/battle.h"
 extern "C" void BattleUnit_StartAction(BattleUnit *, int);
 extern "C" int g_BattleReturnFrames;
-struct TimerView { char pad[0x338]; int timer; };
+
+struct TimerView {
+    char pad[0x338];
+    int timer;
+};
+
 extern "C" int Battle_UpdateReturn(Battle *battle)
 {
     int i = 0;

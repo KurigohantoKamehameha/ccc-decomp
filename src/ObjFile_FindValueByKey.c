@@ -1,8 +1,8 @@
 #include "game/obj_file.h"
 
-
 extern ObjFileList g_ObjFileList;
 int PackFile_GetData(void *, int);
+
 int ObjFile_FindValueByKey(int key)
 {
     ObjFileEntry *n;
@@ -10,7 +10,8 @@ int ObjFile_FindValueByKey(int key)
         if (n->flags & 1) {
             int i;
             for (i = 0; i < n->pack.count; i++) {
-                if (key == PackFile_GetData(&n->pack, i)) return n->packRefs[i];
+                if (key == PackFile_GetData(&n->pack, i))
+                    return n->packRefs[i];
             }
         } else if (key == (int)n->source.data) {
             return n->refs;

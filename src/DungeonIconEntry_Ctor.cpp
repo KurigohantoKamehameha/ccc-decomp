@@ -1,4 +1,11 @@
-struct S1 { int id; int f4; int f8; int fC; int f10; };
+struct S1 {
+    int id;
+    int f4;
+    int f8;
+    int fC;
+    int f10;
+};
+
 extern "C" void DungeonIconEntry_Ctor(S1 *p0)
 {
     p0->id = -1;

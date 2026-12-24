@@ -1,17 +1,23 @@
 #include "game/funcs.h"
 #include "game/my_room.h"
 
-struct Str3 { int a, b, c; };
+struct Str3 {
+    int a, b, c;
+};
+
 extern int D_08A295A0[5];
 extern struct Str3 D_089BCF78[5];
 int MyRoom_HasFlag4A(struct MyRoom *);
 int MyRoom_HasFlag4B(struct MyRoom *);
 int MyRoom_HasFlag7D(struct MyRoom *);
-void MyRoom_BuildTopItems(struct MyRoom *o) {
+
+void MyRoom_BuildTopItems(struct MyRoom *o)
+{
     float y;
     int n;
     unsigned char flag;
-    if (o->topCount > 0) return;
+    if (o->topCount > 0)
+        return;
     y = 0.0f;
     n = 0;
     o->topItems[n].textId = 0;
@@ -66,7 +72,9 @@ void MyRoom_BuildTopItems(struct MyRoom *o) {
     if (Flag_Get(0x2A) || Flag_Get(0x3A9)) {
         flag = 1;
     }
-    int f2 = flag & 0xFF; o->topItems[n].textId = f2 ? 5 : 4; o->topItems[n].helpTextId = f2 ? 0x3ED : 0x3EC;
+    int f2 = flag & 0xFF;
+    o->topItems[n].textId = f2 ? 5 : 4;
+    o->topItems[n].helpTextId = f2 ? 0x3ED : 0x3EC;
     o->topItems[n].name = D_08A295A0[4];
     o->topItems[n].part = D_089BCF78[4].a;
     o->topItems[n].part2 = D_089BCF78[4].b;

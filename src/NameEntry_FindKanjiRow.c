@@ -1,6 +1,10 @@
 #include "game/name_entry.h"
 
-void *memset(void *, int, unsigned int); unsigned int CharTable_GetRowCount(void *); unsigned int CharTable_GetRowLength(void *, unsigned int); int CharTable_Get(void *, char **, unsigned int, unsigned int);
+void *memset(void *, int, unsigned int);
+unsigned int CharTable_GetRowCount(void *);
+unsigned int CharTable_GetRowLength(void *, unsigned int);
+int CharTable_Get(void *, char **, unsigned int, unsigned int);
+
 unsigned int NameEntry_FindKanjiRow(struct NameEntry *entry, const char *key, unsigned int *out)
 {
     unsigned int n;
@@ -18,7 +22,8 @@ unsigned int NameEntry_FindKanjiRow(struct NameEntry *entry, const char *key, un
         while (1) {
             n = CharTable_GetRowCount(t);
             j = 0;
-            if (n <= i) break;
+            if (n <= i)
+                break;
             for (; n = CharTable_GetRowLength(t, i), j < n; j++) {
                 memset(got, 0, 4);
                 s = 0;

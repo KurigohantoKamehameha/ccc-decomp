@@ -3,9 +3,20 @@ extern "C" char Task_vtable[1];
 struct Item;
 typedef TNode<Item *> Node;
 typedef List<Item *>::iterator Iter;
-struct HeapTag { HeapTag() {} };
-struct Flag { unsigned char enabled, used; };
-struct Slot { unsigned char active, enabled; int priority; };
+
+struct HeapTag {
+    HeapTag() {}
+};
+
+struct Flag {
+    unsigned char enabled, used;
+};
+
+struct Slot {
+    unsigned char active, enabled;
+    int priority;
+};
+
 struct Reg {
     int magic;
     List<Item *> items;
@@ -17,6 +28,7 @@ struct Reg {
     int owner, f3C, f40;
     void *vt;
 };
+
 static inline Node *NewNode(const HeapTag &tag = HeapTag())
 {
     Node *n = (Node *)Mem_New(sizeof(Node));
@@ -24,11 +36,13 @@ static inline Node *NewNode(const HeapTag &tag = HeapTag())
     n->prev = n;
     return n;
 }
+
 static inline void Clear(List<Item *> *l, const HeapTag &tag = HeapTag())
 {
     l->head = 0;
     l->head = NewNode();
 }
+
 extern "C" Reg *Task_Ctor(Reg *r, int owner)
 {
     r->vt = Task_vtable;

@@ -6,6 +6,7 @@ typedef struct {
     char pad00[0x54];
     int circlePressed;
 } Pad;
+
 extern "C" {
 extern void *g_Sound;
 extern Pad g_Pad;
@@ -15,19 +16,29 @@ extern void Choice_PositionCursor(Choice *);
 extern void Task_SetEnabled(Choice *, int);
 extern void MenuIndicator_Release(void *);
 }
-static inline bool Pad_Check(Pad *p) {
+
+static inline bool Pad_Check(Pad *p)
+{
     return p->circlePressed == 0;
 }
-static inline void PlaySe(int id, int b) {
+
+static inline void PlaySe(int id, int b)
+{
     Sound_PlaySeIndex(g_Sound, id, b, 0, 0x7F, 0x40);
 }
-static inline void PlaySeB(int id, bool b) {
+
+static inline void PlaySeB(int id, bool b)
+{
     Sound_PlaySeIndex(g_Sound, id, b ? 1 : 0, 0, 0x7F, 0x40);
 }
-static inline void PlaySe2(int b, int id) {
+
+static inline void PlaySe2(int b, int id)
+{
     Sound_PlaySeIndex(g_Sound, id, b, 0, 0x7F, 0x40);
 }
-extern "C" void Choice_UpdateInput(Choice *a0) {
+
+extern "C" void Choice_UpdateInput(Choice *a0)
+{
     switch (a0->step) {
     case 0:
         Mob_Play((int)((Mob *)a0->mob), -1, 3, 0);

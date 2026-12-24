@@ -13,6 +13,7 @@ void EventRes_ReleaseActors(void *);
 void FieldEffect_DeleteEventEffects(void);
 void Event_RestoreActors(Event *);
 void Event_Close(void);
+
 void Event_Update(Event *s)
 {
     switch (s->state) {
@@ -34,20 +35,25 @@ void Event_Update(Event *s)
         break;
     case 4: {
         Script *t;
-        if (g_GameState.pauseMode) break;
-        if (Field_HasFlag(0x80)) break;
-        if (g_GameState.flags & 0x20000000) break;
+        if (g_GameState.pauseMode)
+            break;
+        if (Field_HasFlag(0x80))
+            break;
+        if (g_GameState.flags & 0x20000000)
+            break;
         s->script.pc = Script_RunAt(((char *)&s->script), s->script.pc);
         t = Field_GetScript();
         if (t) {
             int i;
             for (i = 0; i < t->subCount; i++) {
-                if (s->skip && (i == 12 || i == 20)) continue;
+                if (s->skip && (i == 12 || i == 20))
+                    continue;
                 Script_UpdateSub(t, i);
             }
             RenderTask_UpdateAll(t);
         }
-        if (!s->script.pc) s->state = 6;
+        if (!s->script.pc)
+            s->state = 6;
         break;
     }
     case 5:

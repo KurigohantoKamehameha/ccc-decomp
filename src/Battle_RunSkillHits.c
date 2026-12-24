@@ -1,6 +1,7 @@
 #include "game/battle.h"
 int BattleUnit_TakeSkillHit(BattleUnit *);
 void Battle_ApplySkillHit(Battle *, BattleUnit *);
+
 void Battle_RunSkillHits(Battle *battle)
 {
     int i = 0;

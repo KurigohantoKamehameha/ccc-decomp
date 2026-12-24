@@ -8,17 +8,22 @@ void func_08970EB4(void *, int);
 void func_08970BF0(void *);
 void func_089717E4(void *, int *);
 void func_08973B44(void *, int *);
-void Binder_UpdateSwitch(void) {
+
+void Binder_UpdateSwitch(void)
+{
     struct Binder *s = Binder_Get();
-    if (!s->switching) return;
+    if (!s->switching)
+        return;
     switch (s->switchState) {
     case 0:
         break;
     case 1:
         if (Binder_Unbind() == 0) {
             int r;
-            if (s->switching != 2) r = Install_OpenDiscDns();
-            else r = Install_OpenSavedDns();
+            if (s->switching != 2)
+                r = Install_OpenDiscDns();
+            else
+                r = Install_OpenSavedDns();
             if (r == 0) {
                 s->errorShown = 0;
                 s->switchState = 3;
@@ -26,8 +31,10 @@ void Binder_UpdateSwitch(void) {
         }
         break;
     case 2:
-        if (s->switching != 2) func_08970EB4(s->bindId, 2);
-        else func_08970BF0(s->bindId);
+        if (s->switching != 2)
+            func_08970EB4(s->bindId, 2);
+        else
+            func_08970BF0(s->bindId);
         s->errorShown = 0;
         s->switchState = 3;
         break;

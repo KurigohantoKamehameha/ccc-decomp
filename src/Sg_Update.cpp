@@ -16,6 +16,7 @@ void ScrollBar_ScrollUp(void *, int);
 void ScrollBar_ScrollDown(void *, int);
 void SgAsset_Update(void *);
 void Sg_Close(void);
+
 void Sg_Update(Sg *sg)
 {
     Sg_CallState(((char *)&sg->state), sg);

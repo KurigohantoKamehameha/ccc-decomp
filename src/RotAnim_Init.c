@@ -12,11 +12,13 @@ int RotationKeys_HasRandomScale(int);
 float RotationKeys_GetRandomX(int);
 float RotationKeys_GetRandomY(int);
 float RotationKeys_GetRandomZ(int);
+
 void RotAnim_Init(RotKeyAnim *o, int e)
 {
     VecKey *k;
     KeyAnim_Clear(o);
-    if (!e) return;
+    if (!e)
+        return;
     k = KeyAnim_GetKey(e, 0x14, 0);
     switch (RotationKeys_GetMode(e)) {
     case 0:

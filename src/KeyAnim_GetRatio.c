@@ -1,8 +1,9 @@
 #include "game/key_anim.h"
 
-
 struct AnimKey *KeyAnim_GetKey(void *, unsigned char, int);
-float KeyAnim_GetRatio(struct KeyAnim *a, void *p1, unsigned char p2) {
+
+float KeyAnim_GetRatio(struct KeyAnim *a, void *p1, unsigned char p2)
+{
     struct AnimKey *k0 = KeyAnim_GetKey(p1, p2, a->key);
     struct AnimKey *k1 = KeyAnim_GetKey(p1, p2, a->key + 1);
     float r = 0.0f;
@@ -38,8 +39,10 @@ float KeyAnim_GetRatio(struct KeyAnim *a, void *p1, unsigned char p2) {
                 r = dt * inv;
                 break;
             }
-            if (r < 0.0f) r = 0.0f;
-            if (!(r <= 1.0f)) r = 1.0f;
+            if (r < 0.0f)
+                r = 0.0f;
+            if (!(r <= 1.0f))
+                r = 1.0f;
         }
     }
     return r;

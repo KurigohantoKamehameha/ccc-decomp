@@ -1,5 +1,6 @@
 #include "game/vec.h"
 #include "game/value_anims.h"
+
 struct Obj {
     int time;
     signed char flags;
@@ -9,6 +10,7 @@ struct Obj {
     float angle;
     float strengthScale;
 };
+
 extern float D_08A1F750;
 void KeyAnim_Clear(struct Obj *);
 struct ForceKey *KeyAnim_GetKey(void *, int, int);
@@ -18,14 +20,17 @@ int ForceKeys_GetKind(void *);
 float Random_Float01(void);
 float ForceKeys_GetRandom(void *);
 float Random_FloatHalf(void);
-void ForceAnim_Init(struct Obj *s, void *a1) {
+
+void ForceAnim_Init(struct Obj *s, void *a1)
+{
     KeyAnim_Clear(s);
     if (a1) {
         struct ForceKey *d = KeyAnim_GetKey(a1, 0x18, 0);
         float r;
         {
             unsigned char b = ForceKeys_IsAccelerating(a1);
-            b &= 1; s->flags = (s->flags & ~4) | (b << 2);
+            b &= 1;
+            s->flags = (s->flags & ~4) | (b << 2);
         }
         s->force = d->force;
         s->strength = (s->flags & 4) ? 0.0f : d->strength;

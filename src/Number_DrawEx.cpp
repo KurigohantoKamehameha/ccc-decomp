@@ -1,12 +1,24 @@
 #include "game/vec.h"
 
 extern "C" {
-extern void *g_Number; extern int g_PowersOfTen[7];
-int Number_CountDigits(int); void Gfx_DrawSprite(int, int, int, int, int, int, float, float, float, float, float);
+extern void *g_Number;
+extern int g_PowersOfTen[7];
+int Number_CountDigits(int);
+void Gfx_DrawSprite(int, int, int, int, int, int, float, float, float, float, float);
 }
-inline void Shift(Vec2A &p, float h) { p.y += h * 0.5f; }
-inline int Clamp(const int &v, const int &lo, const int &hi) { return v < lo ? lo : hi < v ? hi : v; }
-extern "C" void Number_DrawEx(int *dig0, Vec2A *size, Vec2A *pos, int val, int width, int align, int col, int layer, int prio, bool pad, int col2)
+
+inline void Shift(Vec2A &p, float h)
+{
+    p.y += h * 0.5f;
+}
+
+inline int Clamp(const int &v, const int &lo, const int &hi)
+{
+    return v < lo ? lo : hi < v ? hi : v;
+}
+
+extern "C" void Number_DrawEx(
+    int *dig0, Vec2A *size, Vec2A *pos, int val, int width, int align, int col, int layer, int prio, bool pad, int col2)
 {
     int *dig = dig0;
     int x = val;

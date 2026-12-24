@@ -2,7 +2,12 @@
 #include "game/layout.h"
 #include "game/shop.h"
 #include "game/vec_copy.h"
-union Color { int word; unsigned char rgba[4]; };
+
+union Color {
+    int word;
+    unsigned char rgba[4];
+};
+
 extern "C" {
 extern const char *g_ShopSharNo0107Part;
 extern const float g_DigitWidth;
@@ -12,7 +17,13 @@ void *Layout_FindPart(Layout *, const char *);
 void Layout_GetPartPos(Layout *, void *, Pos2 *);
 Color Layout_GetPartColorNamed(Layout *, const char *);
 void Number_DrawEx(const int *, const Pos2 *, const Pos2 *, int, int, int, int, int, int, unsigned char, int);
-inline Pos2 Size() { Pos2 r(g_SmallDigitWidth, D_089B85DC); return r; }
+
+inline Pos2 Size()
+{
+    Pos2 r(g_SmallDigitWidth, D_089B85DC);
+    return r;
+}
+
 void Shop_DrawMoney(Shop *menu)
 {
     Pos2 size;

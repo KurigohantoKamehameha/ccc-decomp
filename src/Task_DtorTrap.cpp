@@ -1,1 +1,5 @@
-extern "C" void Task_DtorTrap(void){ for(;;); }
+extern "C" void Task_DtorTrap(void)
+{
+    for (;;)
+        ;
+}

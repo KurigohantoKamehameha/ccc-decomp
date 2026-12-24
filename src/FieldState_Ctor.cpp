@@ -1,6 +1,13 @@
-typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
-typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
-typedef long long s64; typedef unsigned long long u64;
+typedef int s32;
+typedef unsigned int u32;
+typedef short s16;
+typedef unsigned short u16;
+typedef signed char s8;
+typedef unsigned char u8;
+typedef float f32;
+typedef double f64;
+typedef long long s64;
+typedef unsigned long long u64;
 
 typedef s32 M2C_UNK;
 
@@ -11,9 +18,10 @@ extern "C" {
 #endif
 extern M2C_UNK FieldState_vtable;
 
-void *FieldState_Ctor(void *arg0, s32 arg1) {
+void *FieldState_Ctor(void *arg0, s32 arg1)
+{
     M2C_FIELD(arg0, M2C_UNK **, 0) = &FieldState_vtable;
-    M2C_FIELD(arg0, s8 *, 4) = (s8) (arg1 & 0xFF);
+    M2C_FIELD(arg0, s8 *, 4) = (s8)(arg1 & 0xFF);
     return arg0;
 }
 

@@ -8,6 +8,7 @@ extern "C" void Task_Dtor(void *, int);
 extern "C" void __vec_delete(void *, int, int, void *, int, int);
 extern "C" void Surface_Dtor(void);
 extern "C" void Mem_Free(void *);
+
 extern "C" void TimeIcon_Dtor(struct TimeIcon *icon, int f)
 {
     if (icon) {
@@ -17,6 +18,7 @@ extern "C" void TimeIcon_Dtor(struct TimeIcon *icon, int f)
         __vec_delete(((char *)&icon->digits), 3, 0x50, Surface_Dtor, 0, 0);
         Layout_Delete(((char *)&icon->layout), 2);
         Task_Dtor(icon, 0);
-        if (f & 1) Mem_Free(icon);
+        if (f & 1)
+            Mem_Free(icon);
     }
 }

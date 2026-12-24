@@ -10,7 +10,6 @@ int Chara_GetSpecialSkill(Actor *actor, unsigned char skipCheck, unsigned char v
     if (actor->skillTable) {
         switch (Chara_GetKind(actor)) {
         case 1: {
-
             const short *table = actor->skillTable;
             int set = actor->charaId;
 

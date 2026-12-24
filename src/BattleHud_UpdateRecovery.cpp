@@ -2,14 +2,25 @@
 #include "game/layout.h"
 #include "game/battle_hud.h"
 
-template<class T> inline T Cl(const T &v, const T &lo, const T &hi) { return v < lo ? lo : hi < v ? hi : v; }
+template <class T> inline T Cl(const T &v, const T &lo, const T &hi)
+{
+    return v < lo ? lo : hi < v ? hi : v;
+}
+
 extern "C" {
 Vec2WA BattleHud_GetMarkerPos(BattleHud *, HudMarker *);
-inline void SetPos(Layout *l, const Vec2WA &v) { Vec2WA *d = (Vec2WA *)&l->pos; *d = v; }
+
+inline void SetPos(Layout *l, const Vec2WA &v)
+{
+    Vec2WA *d = (Vec2WA *)&l->pos;
+    *d = v;
+}
+
 int Layout_IsMotionStop(void *);
 void Layout_PlayMotion(void *, int, int, int);
 void BattleHud_SetNumber(void *, int, int);
 void Layout_Update(void *);
+
 void BattleHud_UpdateRecovery(BattleHud *hud)
 {
     Vec2WA pos;

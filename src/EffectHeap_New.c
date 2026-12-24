@@ -1,6 +1,7 @@
 #include "game/effect_heap.h"
 
 extern EffectHeapBlock *g_EffectHeap;
+
 void *EffectHeap_New(unsigned int n)
 {
     unsigned int size = (n + 31) & ~15;

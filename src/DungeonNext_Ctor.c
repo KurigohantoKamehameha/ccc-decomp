@@ -12,36 +12,35 @@ int Task_SetPriority();
 
 int DungeonNext_Ctor(int param_1)
 {
-  int iVar1;
-  unsigned char **ppuVar2;
-  unsigned int uVar3;
-  int iVar4;
+    int iVar1;
+    unsigned char **ppuVar2;
+    unsigned int uVar3;
+    int iVar4;
 
-  Task_Ctor(param_1,0);
-  iVar4 = param_1 + 0x50;
-  *(unsigned char **)(param_1 + 0x44) = &DungeonNext_vtable;
-  Layout_Init(iVar4);
-  *(unsigned int *)(param_1 + 0xb0) = 0;
-  *(unsigned int *)(param_1 + 0xb4) = 0;
-  FileBuf_Ctor(param_1 + 0xb8);
-  *(unsigned char *)(param_1 + 0xc4) = 0;
-  iVar1 = LayoutRes_Load(s_interface_dungeon_i_dun_next_dat,0x4e,1);
-  if ((iVar1 == 0) ||
-     (iVar1 = FileRef_Load(s_interface_dungeon_msg_bin,param_1 + 0xb0,param_1 + 0xb4),
-     iVar1 == 0)) {
+    Task_Ctor(param_1, 0);
+    iVar4 = param_1 + 0x50;
+    *(unsigned char **)(param_1 + 0x44) = &DungeonNext_vtable;
+    Layout_Init(iVar4);
+    *(unsigned int *)(param_1 + 0xb0) = 0;
+    *(unsigned int *)(param_1 + 0xb4) = 0;
+    FileBuf_Ctor(param_1 + 0xb8);
+    *(unsigned char *)(param_1 + 0xc4) = 0;
+    iVar1 = LayoutRes_Load(s_interface_dungeon_i_dun_next_dat, 0x4e, 1);
+    if ((iVar1 == 0) ||
+        (iVar1 = FileRef_Load(s_interface_dungeon_msg_bin, param_1 + 0xb0, param_1 + 0xb4), iVar1 == 0)) {
+        return param_1;
+    }
+    FileRef_Set(param_1 + 0xb8, *(unsigned int *)(param_1 + 0xb0), *(unsigned int *)(param_1 + 0xb4));
+    Layout_Setup(iVar4, 0x4e, 0, 0x10, 1, 1);
+    uVar3 = 0;
+    ppuVar2 = &D_089B8530;
+    do {
+        Layout_SetPartNamed(iVar4, *ppuVar2, ppuVar2[1]);
+        uVar3 = uVar3 + 1;
+        ppuVar2 = ppuVar2 + 2;
+    } while (uVar3 < 2);
+    Layout_SetFlags(iVar4, g_LayoutHidden);
+    Task_AddChild(g_RootTask, param_1);
+    Task_SetPriority(param_1, 7);
     return param_1;
-  }
-  FileRef_Set(param_1 + 0xb8,*(unsigned int *)(param_1 + 0xb0),*(unsigned int *)(param_1 + 0xb4));
-  Layout_Setup(iVar4,0x4e,0,0x10,1,1);
-  uVar3 = 0;
-  ppuVar2 = &D_089B8530;
-  do {
-    Layout_SetPartNamed(iVar4,*ppuVar2,ppuVar2[1]);
-    uVar3 = uVar3 + 1;
-    ppuVar2 = ppuVar2 + 2;
-  } while (uVar3 < 2);
-  Layout_SetFlags(iVar4,g_LayoutHidden);
-  Task_AddChild(g_RootTask,param_1);
-  Task_SetPriority(param_1,7);
-  return param_1;
 }

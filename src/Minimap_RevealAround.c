@@ -2,15 +2,32 @@
 #include "game/funcs.h"
 #include "game/vec.h"
 #include "game/minimap.h"
-typedef struct Off { int dx; int dy; } Off;
 
-typedef struct RoomObj { char pad0[0x24]; unsigned int flags; } RoomObj;
-typedef struct Room { char pad0[0x18]; RoomObj *obj; } Room;
-typedef struct Cell { int used; int room; char pad8[0x14]; } Cell;
+typedef struct Off {
+    int dx;
+    int dy;
+} Off;
+
+typedef struct RoomObj {
+    char pad0[0x24];
+    unsigned int flags;
+} RoomObj;
+
+typedef struct Room {
+    char pad0[0x18];
+    RoomObj *obj;
+} Room;
+
+typedef struct Cell {
+    int used;
+    int room;
+    char pad8[0x14];
+} Cell;
 
 extern Off D_08A29454[9];
 void *memcpy(void *d, const void *s, unsigned int n);
 int Area_GetSaveIndex(int area);
+
 void Minimap_RevealAround(Minimap *m, Vec3 *pos, int area)
 {
     Off offs[9];

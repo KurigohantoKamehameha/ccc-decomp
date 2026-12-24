@@ -3,7 +3,8 @@
 
 extern "C" MethodPtr D_089B6A24;
 
-extern "C" StateOf<InfoMatrixParams> *InfoMatrixState_Ctor(StateOf<InfoMatrixParams> *s) {
+extern "C" StateOf<InfoMatrixParams> *InfoMatrixState_Ctor(StateOf<InfoMatrixParams> *s)
+{
     s->state.current = D_089B6A24;
     s->state.previous = D_089B6A24;
     s->state.phase = 0;

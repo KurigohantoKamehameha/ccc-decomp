@@ -1,12 +1,35 @@
 #include "game/battle.h"
-struct Side2 { int cmd[6]; char p[0xA4]; int action; char q[0x10]; int chainCount; char r[0x38];
- int Cmd(int i) { int *c = cmd; return c[i]; } };
-struct Bat { char p[0x104]; Side2 side[2]; };
+
+struct Side2 {
+    int cmd[6];
+    char p[0xA4];
+    int action;
+    char q[0x10];
+    int chainCount;
+    char r[0x38];
+
+    int Cmd(int i)
+    {
+        int *c = cmd;
+        return c[i];
+    }
+};
+
+struct Bat {
+    char p[0x104];
+    Side2 side[2];
+};
+
 extern "C" {
 void Battle_SetChain(Battle *, int);
 void Battle_IncChain(Battle *);
 int Battle_GetUnitActionForCmd(Battle *, int, int, int);
-struct Unit2 { char p[0x1140]; unsigned int flags; };
+
+struct Unit2 {
+    char p[0x1140];
+    unsigned int flags;
+};
+
 void Battle_SelectUnitAction(Battle *battle, int i, unsigned char c, unsigned char d)
 {
     int o = 0;
@@ -26,7 +49,8 @@ void Battle_SelectUnitAction(Battle *battle, int i, unsigned char c, unsigned ch
     if (u)
         ((Unit2 *)u)->flags |= 0x10;
     if (c) {
-        ((Bat *)battle)->side[o].action = Battle_GetUnitActionForCmd(battle, o, ((Bat *)battle)->side[o].cmd[battle->actionIdx], 0);
+        ((Bat *)battle)->side[o].action =
+            Battle_GetUnitActionForCmd(battle, o, ((Bat *)battle)->side[o].cmd[battle->actionIdx], 0);
     } else {
         int r = Battle_GetUnitActionForCmd(battle, o, ((Bat *)battle)->side[o].cmd[battle->actionIdx], 0);
         if (((Bat *)battle)->side[i].action == 8) {

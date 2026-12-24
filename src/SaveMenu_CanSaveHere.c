@@ -1,5 +1,6 @@
 #include "game/funcs.h"
 #include "game/save_menu.h"
+
 typedef struct {
     char pad[0x50];
     int area;

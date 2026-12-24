@@ -3,26 +3,63 @@
 #include "game/save.h"
 #include "game/game_flags.h"
 
-struct ActorClass { char pad[0x1C04]; virtual void v0(); virtual void Draw(); };
-struct Cmd { int op; void *fn; void *arg; };
-struct Ge { Cmd *cur; };
+struct ActorClass {
+    char pad[0x1C04];
+    virtual void v0();
+    virtual void Draw();
+};
+
+struct Cmd {
+    int op;
+    void *fn;
+    void *arg;
+};
+
+struct Ge {
+    Cmd *cur;
+};
+
 extern "C" {
 extern Actor g_ActorMgr[4];
 extern Ge *g_RenderQueue;
-int CharaRes_AllReady(void); int BgField_GetShadowCollision(void); void RenderQueue_Select(int);
-int FieldStatus_GetFlags(void); int Event_IsActive(void);
-int Chara_GetHp(Actor *); int Chara_GetMaxHp(Actor *); int Chara_GetMp(Actor *); int Chara_GetMaxMp(Actor *); int Chara_GetLevel(Actor *);
+int CharaRes_AllReady(void);
+int BgField_GetShadowCollision(void);
+void RenderQueue_Select(int);
+int FieldStatus_GetFlags(void);
+int Event_IsActive(void);
+int Chara_GetHp(Actor *);
+int Chara_GetMaxHp(Actor *);
+int Chara_GetMp(Actor *);
+int Chara_GetMaxMp(Actor *);
+int Chara_GetLevel(Actor *);
 void DungeonHud_DrawNumberAt(Vec4 *, float, int, int, int, int, int, int);
-void BgField_RunAnimatedPass(void); void FieldObj_DrawFirst(void); void FieldObj_DrawNormal(void); void BgField_RunOpaquePass(void); void FieldObj_DrawLast(void); void BgField_RunFadedPass(void);
+void BgField_RunAnimatedPass(void);
+void FieldObj_DrawFirst(void);
+void FieldObj_DrawNormal(void);
+void BgField_RunOpaquePass(void);
+void FieldObj_DrawLast(void);
+void BgField_RunFadedPass(void);
 }
-template <class T> inline void Callback(void (*fn)(T *), void *arg) { RenderQueue_Select(1); Cmd *c = g_RenderQueue->cur; c->op = 0x1B; c->fn = (void *)fn; c->arg = arg; g_RenderQueue->cur++; g_RenderQueue->cur->op = 0; }
+
+template <class T> inline void Callback(void (*fn)(T *), void *arg)
+{
+    RenderQueue_Select(1);
+    Cmd *c = g_RenderQueue->cur;
+    c->op = 0x1B;
+    c->fn = (void *)fn;
+    c->arg = arg;
+    g_RenderQueue->cur++;
+    g_RenderQueue->cur->op = 0;
+}
+
 extern "C" void Proc_Render3D(void)
 {
     int i;
     ActorLink *n;
     if (!CharaRes_AllReady())
         return;
-    if ((!((*(int *)&g_GameState.flags) & GAME_DUNGEON) || ((*(int *)&g_GameState.flags) & 0x80)) && BgField_GetShadowCollision()) {
+    if ((!((*(int *)&g_GameState.flags) & GAME_DUNGEON) || ((*(int *)&g_GameState.flags) & 0x80)) &&
+        BgField_GetShadowCollision()) {
         Callback(ActorMgr_BeginShadows, 0);
         for (i = 0; i < 4; i++) {
             ActorLink *head = &g_ActorMgr[i].node;
@@ -73,7 +110,8 @@ extern "C" void Proc_Render3D(void)
                 continue;
             if (Event_IsActive())
                 continue;
-            DungeonHud_DrawNumberAt((Vec4 *)&a->position, a->settings->radius, Chara_GetHp(a), Chara_GetMaxHp(a), Chara_GetMp(a), Chara_GetMaxMp(a), Chara_GetLevel(a), (int)(255.0f - a->fadeStep / 5.0f * 255.0f));
+            DungeonHud_DrawNumberAt((Vec4 *)&a->position, a->settings->radius, Chara_GetHp(a), Chara_GetMaxHp(a),
+                Chara_GetMp(a), Chara_GetMaxMp(a), Chara_GetLevel(a), (int)(255.0f - a->fadeStep / 5.0f * 255.0f));
         }
     }
     BgField_RunAnimatedPass();

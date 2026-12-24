@@ -1,6 +1,7 @@
 #include "game/progress.h"
 
-extern "C" Progress* g_Progress;
+extern "C" Progress *g_Progress;
+
 extern "C" void Progress_Close(void)
 {
     if (g_Progress) {

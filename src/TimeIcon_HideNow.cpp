@@ -18,7 +18,7 @@ void TimeIcon_HideNow(int arg0)
     var_a1 = arg0 + 0xB0;
     do {
         var_a2 += 1;
-        (*(int *)((char *)var_a1 + 0x34)) = (int) ((*(int *)((char *)var_a1 + 0x34)) | g_SurfaceHidden);
+        (*(int *)((char *)var_a1 + 0x34)) = (int)((*(int *)((char *)var_a1 + 0x34)) | g_SurfaceHidden);
         var_a1 += 0x50;
     } while (var_a2 < 3U);
 }

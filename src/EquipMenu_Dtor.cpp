@@ -12,6 +12,7 @@ extern "C" void __vec_delete(void *, int, int, void *, int, int);
 extern "C" void EquipMenuState_Dtor(void *, int);
 extern "C" void Surface_Dtor(void);
 extern "C" void Mem_Free(void *);
+
 extern "C" void EquipMenu_Dtor(struct EquipMenu *menu, int f)
 {
     if (menu) {
@@ -31,6 +32,7 @@ extern "C" void EquipMenu_Dtor(struct EquipMenu *menu, int f)
         __vec_delete(((char *)&menu->countMarks), 5, 0x50, Surface_Dtor, 0, 0);
         Layout_Delete(((char *)&menu->layout), 2);
         Task_Dtor(menu, 0);
-        if (f & 1) Mem_Free(menu);
+        if (f & 1)
+            Mem_Free(menu);
     }
 }

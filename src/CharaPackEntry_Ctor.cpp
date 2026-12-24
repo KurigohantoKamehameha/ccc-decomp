@@ -1,6 +1,7 @@
 #include "game/chara_pack_entry.h"
 
 extern "C" void *memset(void *, int, unsigned int);
+
 extern "C" CharaPackInfo *CharaPackEntry_Ctor(CharaPackInfo *info)
 {
     int invalid = -1;

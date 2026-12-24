@@ -4,8 +4,17 @@
 #include "game/battle_hud.h"
 extern "C" {
 
-inline int Cc(BattleHud *d, int i) { HudSlot *p = d->logSlots; return p[i].d; }
-inline int C0(BattleHud *d, int i) { HudSlot *p = d->logSlots; return p[i].a; }
+inline int Cc(BattleHud *d, int i)
+{
+    HudSlot *p = d->logSlots;
+    return p[i].d;
+}
+
+inline int C0(BattleHud *d, int i)
+{
+    HudSlot *p = d->logSlots;
+    return p[i].a;
+}
 
 extern unsigned char g_FoeSkill10Used;
 extern int g_LayoutHidden;
@@ -24,8 +33,19 @@ int Battle_HasSupportAction(Battle *);
 void Battle_StartSupportAction(Battle *);
 int Battle_HasExtraSkillAt(Battle *, int);
 void Battle_StartExtraSkill(Battle *);
-inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
-inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
+
+inline BattleUnit *At(BattleUnit **u, int i)
+{
+    if (i < 0 || i >= 4)
+        return 0;
+    return u[i];
+}
+
+inline void Play(int id, bool ch)
+{
+    Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40);
+}
+
 int Battle_NextAction(Battle *battle)
 {
     int res = 0;

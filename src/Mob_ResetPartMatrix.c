@@ -1,10 +1,18 @@
 #include "game/mob_layout.h"
-typedef struct M { int m[16]; } M;
-typedef struct E { char p[0x1A0]; M m; } E;
+
+typedef struct M {
+    int m[16];
+} M;
+
+typedef struct E {
+    char p[0x1A0];
+    M m;
+} E;
 
 int Mob_ResetPartMatrix(MobLayout *a, int i)
 {
-    if (!a || !((E *)a->parts) || i < 0) return 0;
+    if (!a || !((E *)a->parts) || i < 0)
+        return 0;
     ((E *)a->parts)[i].m = (*(M *)&a->matrix);
     return 1;
 }

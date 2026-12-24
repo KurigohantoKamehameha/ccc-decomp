@@ -1,6 +1,13 @@
-typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
-typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
-typedef long long s64; typedef unsigned long long u64;
+typedef int s32;
+typedef unsigned int u32;
+typedef short s16;
+typedef unsigned short u16;
+typedef signed char s8;
+typedef unsigned char u8;
+typedef float f32;
+typedef double f64;
+typedef long long s64;
+typedef unsigned long long u64;
 
 typedef s32 M2C_UNK;
 
@@ -11,7 +18,8 @@ extern "C" {
 #endif
 M2C_UNK Backlog_Push(void *, M2C_UNK, M2C_UNK);
 
-void Backlog_AddLine(void *arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3) {
+void Backlog_AddLine(void *arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3)
+{
     if (M2C_FIELD(arg0, s32 *, 0xEC) == 0) {
         if (arg3 == 1) {
             Backlog_Push(arg0, 0, 0);

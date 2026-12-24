@@ -8,7 +8,8 @@ extern const char D_08A2126C[];
 int sceKernelAllocPartitionMemory(int, const char *, int, int, int);
 void *sceKernelGetBlockHeadAddr(int);
 
-void *Crt_Sbrk(int incr) {
+void *Crt_Sbrk(int incr)
+{
     if (D_08AF0CEC == 0) {
         int size = 0x10000;
         if (&D_08A29A28 != 0) {

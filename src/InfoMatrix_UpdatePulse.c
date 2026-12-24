@@ -1,4 +1,9 @@
-struct O { char p[0x214]; float pulse; float pulseStep; };
+struct O {
+    char p[0x214];
+    float pulse;
+    float pulseStep;
+};
+
 void InfoMatrix_UpdatePulse(struct O *o)
 {
     float v;

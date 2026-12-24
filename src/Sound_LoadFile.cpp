@@ -1,2 +1,6 @@
 #include "game/funcs.h"
-extern "C" void* Sound_LoadFile(void* x, void* src){ return File_Load(src, 0, 0, -1, 0, 0); }
+
+extern "C" void *Sound_LoadFile(void *x, void *src)
+{
+    return File_Load(src, 0, 0, -1, 0, 0);
+}

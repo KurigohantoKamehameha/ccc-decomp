@@ -9,6 +9,7 @@ extern void func_0897A1B0(int (*)(int), char *);
 extern void func_089701E4(int, char *, int, char *, unsigned int *);
 extern int func_08973ADC(int, char *, int, char *, void *, unsigned int, unsigned int *);
 extern void func_0896F974(Binder *, unsigned int);
+
 void Binder_Init(void)
 {
     unsigned int size;

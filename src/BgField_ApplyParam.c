@@ -2,29 +2,37 @@
 #include "game/vec.h"
 #include "game/bg_field.h"
 #include "game/screen_filter.h"
+
 typedef struct Info {
-    int id; int bloomBrightness; int bloomSmoothing; int bloomAlpha;
-    unsigned char bloomOn; char pad0[3];
+    int id;
+    int bloomBrightness;
+    int bloomSmoothing;
+    int bloomAlpha;
+    unsigned char bloomOn;
+    char pad0[3];
     char filterColors[0x30];
     int filterBlend;
-    unsigned char filterOn; char pad1[3];
+    unsigned char filterOn;
+    char pad1[3];
     int shadowColor;
-    Vec3 lightDirection; Vec3 lightPosition;
-    unsigned char lightOn; char pad2[3];
+    Vec3 lightDirection;
+    Vec3 lightPosition;
+    unsigned char lightOn;
+    char pad2[3];
     Vec3 poisonRate;
     int poisonOn;
 } Info;
 
-
-
 int Field_FindParam(int, Info *);
 ScreenFilter *ScreenFilter_Get(void);
 void *memcpy(void *, const void *, unsigned int);
+
 void BgField_ApplyParam(BgField *o, int id)
 {
     Info info;
     ScreenFilter *x;
-    if (!Field_FindParam(id, &info)) return;
+    if (!Field_FindParam(id, &info))
+        return;
     if (info.bloomOn) {
         g_GameState.screenParams[0] = info.bloomOn;
         g_GameState.screenParams[1] = info.bloomBrightness;

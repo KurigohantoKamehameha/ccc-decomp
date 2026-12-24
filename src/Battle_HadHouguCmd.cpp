@@ -10,7 +10,8 @@ static inline bool HasFlag(Battle *battle, int mask)
 int Battle_HadHouguCmd(int index)
 {
     Battle *battle = Battle_Get();
-    if (!battle) return 0;
+    if (!battle)
+        return 0;
     int found = 0;
     BattleUnit *unit = Battle_UnitAt(battle->units, index);
     if (unit->kind == 33) {

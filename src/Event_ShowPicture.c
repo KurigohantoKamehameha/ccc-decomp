@@ -1,11 +1,18 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/event.h"
-typedef struct Slot { int id; char pad4[0xC]; char surface[0x44 - 0x10]; unsigned int flags; } Slot;
+
+typedef struct Slot {
+    int id;
+    char pad4[0xC];
+    char surface[0x44 - 0x10];
+    unsigned int flags;
+} Slot;
 
 extern unsigned int g_SurfaceHidden;
 int EventRes_GetCount(void *res, int a);
 Slot *EventRes_GetPicture(void *res, int i);
+
 void Event_ShowPicture(Event *e, int id)
 {
     if (EventRes_GetCount(e->res, 2) > 0) {
@@ -14,7 +21,10 @@ void Event_ShowPicture(Event *e, int id)
             Slot *sl0 = EventRes_GetPicture(e->res, i);
             if (sl0->id == id && sl0->id >= 0) {
                 Surface_SetResource(EventRes_GetPicture(e->res, i)->surface, id << 16);
-                { Slot *sl = EventRes_GetPicture(e->res, i); sl->flags &= ~g_SurfaceHidden; }
+                {
+                    Slot *sl = EventRes_GetPicture(e->res, i);
+                    sl->flags &= ~g_SurfaceHidden;
+                }
                 break;
             }
         }

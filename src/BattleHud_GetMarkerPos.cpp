@@ -20,7 +20,8 @@ void BattleHud_GetMarkerPos(Vec2A *out, void *context, Marker marker)
     Battle *battle = Battle_Get();
     if (battle) {
         BattleUnit *unit = Battle_UnitAt(battle->units, marker.index);
-        if (unit) BattleHud_ProjectBone(context, unit, marker.kind, marker.x, marker.y, position);
+        if (unit)
+            BattleHud_ProjectBone(context, unit, marker.kind, marker.x, marker.y, position);
     }
     int x = (int)pos.x;
     int y = (int)pos.y;

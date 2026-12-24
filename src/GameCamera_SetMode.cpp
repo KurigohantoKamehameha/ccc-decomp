@@ -9,6 +9,7 @@ void GameCamera_SetBattleMode(GameCamera *, int);
 Battle *Battle_Get(void);
 int Battle_TakeNextShot(Battle *);
 }
+
 extern "C" void GameCamera_SetMode(GameCamera *camera, int mode, bool force)
 {
     camera->smoothFrame = 0;
@@ -21,8 +22,7 @@ extern "C" void GameCamera_SetMode(GameCamera *camera, int mode, bool force)
     camera->flags &= ~0x200;
     if (!camera->shakeForever)
         GameCamera_HaltShake(camera);
-    else
-    {
+    else {
         Vec3WA t;
         Vec3WA *pt = &t;
         t.x = camera->eye.x;
@@ -36,20 +36,18 @@ extern "C" void GameCamera_SetMode(GameCamera *camera, int mode, bool force)
     }
     camera->camAnim = 0;
     camera->flags |= 0x20;
-    switch (camera->mode)
-    {
+    switch (camera->mode) {
     case 0:
         break;
     case 13:
         camera->pathId = 0;
-    case 1:
-        {
-            Actor *a = Actor_FindByKind(camera->actorKind);
-            if (a)
-                camera->angles.y = Actor_GetYaw(a) + 3.1415927f;
-            camera->flags = 2;
-            break;
-        }
+    case 1: {
+        Actor *a = Actor_FindByKind(camera->actorKind);
+        if (a)
+            camera->angles.y = Actor_GetYaw(a) + 3.1415927f;
+        camera->flags = 2;
+        break;
+    }
     case 15:
         camera->flags = 2;
         break;
@@ -58,8 +56,7 @@ extern "C" void GameCamera_SetMode(GameCamera *camera, int mode, bool force)
         camera->pathId = 0;
         break;
     case 2:
-        if (camera->prevMode != 7)
-        {
+        if (camera->prevMode != 7) {
             GameCamera_SetBattleMode(camera, 0);
         }
         camera->shotPriority = -1;
@@ -69,28 +66,23 @@ extern "C" void GameCamera_SetMode(GameCamera *camera, int mode, bool force)
     case 11:
     case 14:
         camera->shotFrame = 0;
-        if (camera->mode == 11)
-        {
+        if (camera->mode == 11) {
             int r = -1;
             Battle *b = Battle_Get();
             if (b)
                 r = Battle_TakeNextShot(b);
             if (r != -1)
                 camera->lastRandomShot = r;
-            else
-            {
+            else {
                 Rng g;
                 int v;
-                do
-                {
+                do {
                     v = g.Next() % 3;
-                    if (v != camera->lastRandomShot)
-                    {
+                    if (v != camera->lastRandomShot) {
                         camera->lastRandomShot = v;
                         break;
                     }
-                }
-                while (1);
+                } while (1);
             }
         }
         break;

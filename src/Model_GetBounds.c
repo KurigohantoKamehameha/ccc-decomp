@@ -1,6 +1,7 @@
 #include "game/vec.h"
 #include "game/model.h"
 #include "game/model_data.h"
+
 void Model_GetBounds(Model *o, Vec4 *hi, Vec4 *lo)
 {
     Vec4 b, a;
@@ -10,6 +11,14 @@ void Model_GetBounds(Model *o, Vec4 *hi, Vec4 *lo)
     b.x = ((ModelData *)o->data)->boundsMax.x * o->scale;
     b.y = ((ModelData *)o->data)->boundsMax.y * o->scale;
     b.z = ((ModelData *)o->data)->boundsMax.z * o->scale;
-    if (hi) { hi->x = b.x; hi->y = b.y; hi->z = b.z; }
-    if (lo) { lo->x = a.x; lo->y = a.y; lo->z = a.z; }
+    if (hi) {
+        hi->x = b.x;
+        hi->y = b.y;
+        hi->z = b.z;
+    }
+    if (lo) {
+        lo->x = a.x;
+        lo->y = a.y;
+        lo->z = a.z;
+    }
 }

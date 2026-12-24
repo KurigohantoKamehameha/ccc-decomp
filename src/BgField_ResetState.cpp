@@ -2,8 +2,30 @@
 
 extern "C" {
 
-struct Obj { char pad[0x20]; char sub[0x68]; int fogEnabled; int fogColor; float fogNear; float fogFar; char pad2[0xC]; int lightOn; char pad3[8]; Pos3W lightDirection; Pos3W lightPosition; int shadowColor; char pad4[0xC]; int waveOn; float waveAmplitude; float waveSpeed; int pad5; int dungeonAnimStep; int waveColor; };
+struct Obj {
+    char pad[0x20];
+    char sub[0x68];
+    int fogEnabled;
+    int fogColor;
+    float fogNear;
+    float fogFar;
+    char pad2[0xC];
+    int lightOn;
+    char pad3[8];
+    Pos3W lightDirection;
+    Pos3W lightPosition;
+    int shadowColor;
+    char pad4[0xC];
+    int waveOn;
+    float waveAmplitude;
+    float waveSpeed;
+    int pad5;
+    int dungeonAnimStep;
+    int waveColor;
+};
+
 void CollisionGroup_Init(void *);
+
 void BgField_ResetState(Obj *o)
 {
     o->lightOn = 1;
@@ -21,5 +43,4 @@ void BgField_ResetState(Obj *o)
     o->waveColor = 0;
     CollisionGroup_Init(o->sub);
 }
-
 }

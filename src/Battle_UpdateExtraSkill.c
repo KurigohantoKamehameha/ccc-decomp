@@ -1,6 +1,11 @@
 #include "game/battle.h"
 
-int BattleUnit_IsActionDone(BattleUnit *); int Battle_CheckDown(Battle *, void *); void BattleHud_SetHelpText(int, void *, void *); int Battle_HasRevive(Battle *); void Battle_StartRevive(Battle *);
+int BattleUnit_IsActionDone(BattleUnit *);
+int Battle_CheckDown(Battle *, void *);
+void BattleHud_SetHelpText(int, void *, void *);
+int Battle_HasRevive(Battle *);
+void Battle_StartRevive(Battle *);
+
 int Battle_UpdateExtraSkill(Battle *battle)
 {
     BattleUnit **units = battle->units;

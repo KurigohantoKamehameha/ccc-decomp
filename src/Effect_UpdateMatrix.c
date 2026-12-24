@@ -7,6 +7,7 @@ extern void Mat4_ScaleRow1(Mat4 *, Mat4 *, float);
 extern void Mat4_ScaleRow2(Mat4 *, Mat4 *, float);
 extern void Mat4_RotateYXZ(Mat4 *, Mat4 *, float, float, float);
 extern void Vfpu_Mat4Translate(Mat4 *, Mat4 *, Vec4 *);
+
 void Effect_UpdateMatrix(Effect *n)
 {
     Mat4 rot, scale, m, unused;

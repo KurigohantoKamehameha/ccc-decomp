@@ -7,7 +7,8 @@ void FieldObj_LoadScript(const char *path, int i)
 {
     Script *s = &g_FieldObjScripts[i];
     if (!path) {
-        if (!s->file) return;
+        if (!s->file)
+            return;
         Script_PrepareSub(s, ((int *)s->base)[1]);
         Script_Update(s, 0);
         Script_Release(s);

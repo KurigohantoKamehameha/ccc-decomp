@@ -20,6 +20,7 @@ int Skill_GetIcon(int);
 void DungeonMenu_DrawTextAtPart(DungeonMenu *, Mob *, float, float, int, int, const char *, int, int);
 void Number_Draw(Vec2A *, int, int, int, int, int, int);
 void Gfx_DrawSprite(float, float, float, float, float, int, int, int, int, int, int);
+
 void DungeonMenu_DrawSkillList(DungeonMenu *s)
 {
     LayoutColor c;
@@ -30,16 +31,19 @@ void DungeonMenu_DrawSkillList(DungeonMenu *s)
     if (s->skillCount != 0) {
         int n = s->skillCount < 7 ? s->skillCount : 7;
         part = Mob_FindPart(((Mob *)s->mob)->layout, D_089BBAD4);
-        if (part == -1) return;
+        if (part == -1)
+            return;
         text = Mob_FindPart(((Mob *)s->mob)->layout, D_089BBB04);
-        if (text == -1) return;
+        if (text == -1)
+            return;
         c = Mob_GetPartColor(((Mob *)s->mob)->layout, text);
         Mob_GetPartPos(((Mob *)s->mob)->layout, text, &t);
         q.x = t.x;
         q.y = t.y;
         int layer = Mob_GetPartPriority(((Mob *)s->mob)->layout, text);
         text = Mob_FindPart(((Mob *)s->mob)->layout, D_089BBB0C);
-        if (text == -1) return;
+        if (text == -1)
+            return;
         Mob_GetPartPos(((Mob *)s->mob)->layout, part, &t);
         p.x = t.x + 8.0f;
         p.y = t.y - 2.0f;
@@ -62,7 +66,8 @@ void DungeonMenu_DrawSkillList(DungeonMenu *s)
             } else {
                 col = (c.rgba[3] << 24) | 0xF0F0F0;
                 col2 = c.word;
-                if (i == s->skillCursor) col = (c.rgba[3] << 24) | 0x48300D;
+                if (i == s->skillCursor)
+                    col = (c.rgba[3] << 24) | 0x48300D;
             }
             DungeonMenu_DrawTextAtPart(s, ((Mob *)s->mob), 0.0f, dy, 15, text, ChaData_Text0(id), col, 16);
             Number_Draw(&p, cost, 1, 1, col, 1, 15);
@@ -84,7 +89,8 @@ void DungeonMenu_DrawSkillList(DungeonMenu *s)
         }
     } else {
         int e = Mob_FindPart(((Mob *)s->mob)->layout, D_089BBB0C);
-        if (e != -1) DungeonMenu_DrawTextAtPart(s, ((Mob *)s->mob), 0.0f, 0.0f, 15, e, D_089A7898, 0xFFF0F0F0, 16);
+        if (e != -1)
+            DungeonMenu_DrawTextAtPart(s, ((Mob *)s->mob), 0.0f, 0.0f, 15, e, D_089A7898, 0xFFF0F0F0, 16);
     }
 }
 }

@@ -3,19 +3,48 @@ extern "C" {
 #include "game/mob.h"
 #include "game/dungeon_menu.h"
 
-extern DungeonMenu *g_DungeonMenu; extern void *g_Sound;
-int Mob_Play(Mob *, int, int, int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); int Player_GetSkillCount(void); int Item_CountOwnedInCategory(int);
-void ScrollBar_Setup(void *, int, int, float, float, float); void ScrollBar_SetLayer(void *, int); void ScrollBar_SetPriority(void *, int); void ScrollBar_SetAdditive(void *); void Shop_UpdateTabAndHelpIcons(DungeonMenu *); void DungeonMenu_ScrollList(DungeonMenu *, int);
-void DungeonMenu_UpdateItemList(DungeonMenu *); void DungeonMenu_UpdateSkillList(DungeonMenu *); void DungeonMenu_Close(DungeonMenu *);
-inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
-inline void Play_(int id, bool c) { Sound_PlaySeIndex(g_Sound, id, c, 0, 0x7F, 0x40); }
-inline void Play(int id) { Play_(id, false); }
-inline int Min(int a, int b) { if (a < b) return a; return b; }
+extern DungeonMenu *g_DungeonMenu;
+extern void *g_Sound;
+int Mob_Play(Mob *, int, int, int);
+void Sound_PlaySeIndex(void *, int, bool, int, int, int);
+int Player_GetSkillCount(void);
+int Item_CountOwnedInCategory(int);
+void ScrollBar_Setup(void *, int, int, float, float, float);
+void ScrollBar_SetLayer(void *, int);
+void ScrollBar_SetPriority(void *, int);
+void ScrollBar_SetAdditive(void *);
+void Shop_UpdateTabAndHelpIcons(DungeonMenu *);
+void DungeonMenu_ScrollList(DungeonMenu *, int);
+void DungeonMenu_UpdateItemList(DungeonMenu *);
+void DungeonMenu_UpdateSkillList(DungeonMenu *);
+void DungeonMenu_Close(DungeonMenu *);
+
+inline bool Hit(int i)
+{
+    return g_Pad.btn[i].pressed == 0;
+}
+
+inline void Play_(int id, bool c)
+{
+    Sound_PlaySeIndex(g_Sound, id, c, 0, 0x7F, 0x40);
+}
+
+inline void Play(int id)
+{
+    Play_(id, false);
+}
+
+inline int Min(int a, int b)
+{
+    if (a < b)
+        return a;
+    return b;
+}
+
 void DungeonMenu_UpdateOpen(DungeonMenu *s)
 {
     int n;
-    switch (s->step)
-    {
+    switch (s->step) {
     case 0:
         Play(0x21);
         Mob_Play(((Mob *)g_DungeonMenu->mob), -1, 7, 0);
@@ -45,34 +74,23 @@ void DungeonMenu_UpdateOpen(DungeonMenu *s)
         break;
     case 10:
         n = 0;
-        if (s->listStep == 10)
-        {
-            if (Hit(10))
-            {
+        if (s->listStep == 10) {
+            if (Hit(10)) {
                 Play(5);
                 Mob_Play(((Mob *)s->mob), -1, 8, 0);
                 s->step = 20;
-            }
-            else
-                if (Hit(5) || Hit(6))
-                {
-                    if (--s->tabCursor <= -1)
-                        s->tabCursor = 1;
-                    n = 1;
+            } else if (Hit(5) || Hit(6)) {
+                if (--s->tabCursor <= -1)
+                    s->tabCursor = 1;
+                n = 1;
+            } else if (Hit(3) || Hit(7)) {
+                if (++s->tabCursor > 1) {
+                    s->tabCursor = 0;
                 }
-                else
-                    if (Hit(3) || Hit(7))
-                    {
-                        if (++s->tabCursor > 1)
-                        {
-                            s->tabCursor = 0;
-                        }
-                        n = 1;
-                    }
-            if (n)
-            {
-                switch (s->tabCursor)
-                {
+                n = 1;
+            }
+            if (n) {
+                switch (s->tabCursor) {
                 case 0:
                     s->helpMode = s->tab = 1;
                     DungeonMenu_ScrollList(s, s->itemCursor);
@@ -87,8 +105,7 @@ void DungeonMenu_UpdateOpen(DungeonMenu *s)
                 Play(15);
             }
         }
-        switch (s->tab)
-        {
+        switch (s->tab) {
         case 1:
             DungeonMenu_UpdateItemList(s);
             break;

@@ -1,5 +1,6 @@
 extern "C" char s_pak[];
-extern "C" int BattleEffectPath_Set(int, int, void*, int);
+extern "C" int BattleEffectPath_Set(int, int, void *, int);
+
 extern "C" void BattleEffectPaths_SetUnit(int p0, int p1, int p2)
 {
     if (p2 < 0) {

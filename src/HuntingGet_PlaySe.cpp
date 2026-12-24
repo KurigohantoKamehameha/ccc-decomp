@@ -4,8 +4,11 @@
 #include "game/mob.h"
 struct Snd;
 extern "C" Snd *g_Sound;
-static inline void Se(int id, char v = 0) { Sound_PlaySeIndex(g_Sound, id, v, 0, 0x7F, 0x40); }
 
+static inline void Se(int id, char v = 0)
+{
+    Sound_PlaySeIndex(g_Sound, id, v, 0, 0x7F, 0x40);
+}
 
 extern "C" void HuntingGet_PlaySe(HuntingGet *o)
 {

@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/status_menu.h"
+
 typedef struct {
     void *data;
     unsigned int size;
@@ -26,8 +27,7 @@ void StatusMenu_LoadAssets(StatusMenu *menu)
         g_StatusMenuText.size = 0;
         CharaAssets_Request();
         if (!LayoutRes_Load(s_interface_status_0000_dat, 0x407, (void *)1) ||
-            !ResTable_Add(s_interface_status_0000_mob, 0x407) ||
-            !TexBank_Load(s_interface_status_0000_txb, 0x136, 0)) {
+            !ResTable_Add(s_interface_status_0000_mob, 0x407) || !TexBank_Load(s_interface_status_0000_txb, 0x136, 0)) {
             StatusMenu_SetState(((char *)&menu->state), StatusMenu_Unload_method, 0);
         } else {
             StatusMenu_SetPhase(((char *)&menu->state), 1);

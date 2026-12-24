@@ -6,9 +6,11 @@ extern void Field_RunScript(int);
 extern void Task_SetEnabled(void *, unsigned char);
 extern void *Select_GetCurrentArea(void *);
 extern void Select_PositionCursor(void *, int);
+
 int Select_Show(void)
 {
-    if (!D_08A29524) return 0;
+    if (!D_08A29524)
+        return 0;
     FieldUi_Disable(0);
     Field_RunScript(2);
     Task_SetEnabled(D_08A29524, 1);

@@ -34,5 +34,4 @@ void NameEntry_WriteFamilyNameChar(NameEntry *entry, const char *character)
     ++entry->familyCursor;
     NameEntry_SetParam(((char *)&entry->state), &values);
 }
-
 }

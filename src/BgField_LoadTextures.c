@@ -8,6 +8,7 @@ char *Path_GetExt(char *name);
 char *strstr(const char *s, const char *t);
 int BustTex_FindIdByPath(char *name);
 int DungeonIcon_FindIdByPath(char *name);
+
 void BgField_LoadTextures(int a, int path)
 {
     FieldDirectory d;

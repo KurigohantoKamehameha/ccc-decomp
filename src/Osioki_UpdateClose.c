@@ -5,6 +5,7 @@ extern void Effect_RequestEnd(int);
 extern int EffectSystem_IsAlive(int);
 extern void Osioki_SetPhase(void *, int);
 extern void Osioki_SetState(void *, const char *, void *);
+
 void Osioki_UpdateClose(Osioki *osioki)
 {
     switch (osioki->state.phase) {

@@ -16,6 +16,7 @@ int InfoMatrix_IsCharaKnown(InfoMatrix *, int);
 void InfoMatrix_UpdateLevel(InfoMatrix *);
 void InfoMatrix_GetCharaTexture(InfoMatrix *, int, int *);
 void InfoMatrixEx_SetCharacterImage(InfoMatrix *, int);
+
 void InfoMatrix_UpdateCharaPanel(InfoMatrix *matrix)
 {
     int *cur = &matrix->params.chara;

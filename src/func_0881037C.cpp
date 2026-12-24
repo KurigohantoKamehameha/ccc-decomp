@@ -1,4 +1,11 @@
-struct S1 { float binder; float work; float workSize; int bindId; int f10; };
+struct S1 {
+    float binder;
+    float work;
+    float workSize;
+    int bindId;
+    int f10;
+};
+
 extern "C" S1 *func_0881037C(S1 *p0)
 {
     p0->binder = 0.0f;

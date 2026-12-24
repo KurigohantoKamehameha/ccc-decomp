@@ -21,7 +21,8 @@ void BattleUnit_CreateEffect(EventState *state, int id, int slot, int target, in
         state->events.erase(it);
     }
     BattleObject *object = 0;
-    if (id != -1) object = EffectSystem_Create(id, 1);
+    if (id != -1)
+        object = EffectSystem_Create(id, 1);
     if (object) {
         object->bone = slot;
         object->target = state->id;
@@ -29,7 +30,8 @@ void BattleUnit_CreateEffect(EventState *state, int id, int slot, int target, in
         event.object = object;
         event.bone = slot;
         event.owner = state;
-        if (state->kind == 31 || state->kind == 32) event.flags |= 1;
+        if (state->kind == 31 || state->kind == 32)
+            event.flags |= 1;
         if (mode == 1) {
             event.flags |= 2;
         } else if (mode == 2) {

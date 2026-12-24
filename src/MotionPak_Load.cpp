@@ -19,10 +19,37 @@ const char *PackFile_GetName(void *, int);
 int atoi(const char *);
 }
 
-struct Res { void *file; Motion *e; int n; int refCount; static void *operator new(unsigned n) { return Mem_New(n); } static void *operator new(unsigned n, int k) { return Heap3_NewTagged(n, k); } };
-inline void *New(unsigned size) { unsigned n = size; return Heap_NewTaggedOrFail(Heap_Get(3), n, 0x24, 0x10, D_089BE4A0, 0x9E); }
-inline Motion *NewPool(int c) { Motion *r = 0; int n; int p = (int)New((n = c) * sizeof(Motion) + g_ArrayHeaderSize); if (p) { int zd = g_ArrayHeaderSize; r = (Motion *)func_0898854C((char *)(p + zd), n, sizeof(Motion), Motion_Ctor, 0); } return r; }
-extern "C" Res *MotionPak_Load(void *name, unsigned char pooled) {
+struct Res {
+    void *file;
+    Motion *e;
+    int n;
+    int refCount;
+
+    static void *operator new(unsigned n) { return Mem_New(n); }
+
+    static void *operator new(unsigned n, int k) { return Heap3_NewTagged(n, k); }
+};
+
+inline void *New(unsigned size)
+{
+    unsigned n = size;
+    return Heap_NewTaggedOrFail(Heap_Get(3), n, 0x24, 0x10, D_089BE4A0, 0x9E);
+}
+
+inline Motion *NewPool(int c)
+{
+    Motion *r = 0;
+    int n;
+    int p = (int)New((n = c) * sizeof(Motion) + g_ArrayHeaderSize);
+    if (p) {
+        int zd = g_ArrayHeaderSize;
+        r = (Motion *)func_0898854C((char *)(p + zd), n, sizeof(Motion), Motion_Ctor, 0);
+    }
+    return r;
+}
+
+extern "C" Res *MotionPak_Load(void *name, unsigned char pooled)
+{
     Res *r;
     if (pooled) {
         r = new (1) Res;
@@ -32,8 +59,10 @@ extern "C" Res *MotionPak_Load(void *name, unsigned char pooled) {
         r->file = PackFile_Load(name, 0, 0, -1, 0, 0, 0);
     }
     r->n = PackFile_GetCount(r->file);
-    if (pooled) r->e = NewPool(r->n);
-    else r->e = (Motion *)func_089884F8(r->n, sizeof(Motion), Motion_Ctor, 0, MotionPak_ArrayNew, 0, 0);
+    if (pooled)
+        r->e = NewPool(r->n);
+    else
+        r->e = (Motion *)func_089884F8(r->n, sizeof(Motion), Motion_Ctor, 0, MotionPak_ArrayNew, 0, 0);
     for (int i = 0; i < r->n; i++) {
         void *p = PackFile_GetData(r->file, i);
         if (p) {

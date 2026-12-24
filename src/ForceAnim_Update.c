@@ -1,6 +1,5 @@
 #include "game/value_anims.h"
 
-
 extern float g_ParticleStep;
 extern float D_08A1F750;
 ForceKey *KeyAnim_Advance(ForceKeyAnim *, void *, int, float);
@@ -12,10 +11,12 @@ float Random_FloatHalf(void);
 ForceKey *KeyAnim_GetKey(void *, int, int);
 double fabs(double);
 double func_089948A0(double, double);
+
 static inline float Lerp(float a, float b, float t)
 {
     return (b - a) * t + a;
 }
+
 void ForceAnim_Update(ForceKeyAnim *a, void *t)
 {
     ForceKey *k = KeyAnim_Advance(a, t, 0x18, g_ParticleStep);

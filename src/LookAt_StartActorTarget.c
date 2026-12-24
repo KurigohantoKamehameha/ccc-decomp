@@ -2,8 +2,7 @@
 #include "game/actor_motion.h"
 extern void LookAt_RefreshTarget(ActorMotion *, Vec3W *, Vec3W *);
 
-void LookAt_StartActorTarget(ActorMotion *state, int mode, const Vec3W *position,
-                   const Vec3W *vector)
+void LookAt_StartActorTarget(ActorMotion *state, int mode, const Vec3W *position, const Vec3W *vector)
 {
     state->mode = mode;
     (*(Vec3W *)&state->position) = *position;

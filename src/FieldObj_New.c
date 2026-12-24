@@ -3,6 +3,7 @@
 #include "game/script.h"
 #include "game/vec.h"
 #include "game/script_state.h"
+
 struct Obj8E0 {
     int f00;
     int speed;
@@ -55,12 +56,16 @@ struct Obj8E0 {
     struct Obj8E0 *listNext;
     char pad234[0xC];
 };
+
 extern void *g_FieldObjPool;
 extern struct Script g_FieldObjScripts[1];
 struct Obj8E0 *FixedPool_Take(void *);
 void *memset(void *, int, unsigned int);
 int GameState_NextSerial(void);
-struct Obj8E0 *FieldObj_New(struct Obj8E0 *a0, int a1, int a2, struct Vec3W *a3, struct Vec3W *t0, struct Vec3W *t1, int t2, int t3) {
+
+struct Obj8E0 *FieldObj_New(
+    struct Obj8E0 *a0, int a1, int a2, struct Vec3W *a3, struct Vec3W *t0, struct Vec3W *t1, int t2, int t3)
+{
     struct Obj8E0 *o = FixedPool_Take(g_FieldObjPool);
     struct Script *subs;
     int i;
@@ -114,7 +119,12 @@ struct Obj8E0 *FieldObj_New(struct Obj8E0 *a0, int a1, int a2, struct Vec3W *a3,
             o->subScripts[i].f10 = 0;
             o->subScripts[i].speed = 0x100;
         }
-        { void *p4c = subs + 2; o->varCount = 8; o->vars = p4c; } Script_PrepareSub((Script *)o, (int)((void **)(o->scriptBase + 0xC))[a2]);
+        {
+            void *p4c = subs + 2;
+            o->varCount = 8;
+            o->vars = p4c;
+        }
+        Script_PrepareSub((Script *)o, (int)((void **)(o->scriptBase + 0xC))[a2]);
         if (!(t2 & 2)) {
             o->listNext = o;
             DList_InsertBefore(&a0->listNext, &o->listNext);

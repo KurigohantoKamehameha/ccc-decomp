@@ -1,12 +1,18 @@
 #include "game/trail.h"
 
-typedef struct E { char p[0x1C]; unsigned char on; char p2[3]; } E;
+typedef struct E {
+    char p[0x1C];
+    unsigned char on;
+    char p2[3];
+} E;
 
 int Trail_CountActive(Trail *);
+
 void Trail_DropOldest(Trail *s)
 {
     unsigned int i;
-    if (!(s->flags & 4)) s->flags |= 4;
+    if (!(s->flags & 4))
+        s->flags |= 4;
     if (Trail_CountActive(s) < 2) {
         s->flags |= 2;
         return;

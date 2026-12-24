@@ -1,9 +1,16 @@
 #include "game/vec.h"
 
-typedef struct Obj { char pad0[0x30]; float x; float y; float z; } Obj;
+typedef struct Obj {
+    char pad0[0x30];
+    float x;
+    float y;
+    float z;
+} Obj;
+
 void EffectCamera_GetView(Mat4 *m);
 void Vfpu_Vec3Set(Vec4 *v, float x, float y, float z);
 void Mat4_TransformPoint(Vec4 *out, Vec4 *in, Mat4 *m);
+
 int Particle_GetDepth(int a, int b, Obj *o, float *depth)
 {
     Vec4 v;

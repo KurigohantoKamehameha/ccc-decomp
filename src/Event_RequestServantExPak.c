@@ -1,8 +1,13 @@
 #include "game/save.h"
 #include "game/event.h"
 extern char D_089BD7B0[1], D_089BD7C4[1], D_089BD7D8[1], D_089BD7EC[1];
-void *memset(void *, int, unsigned int); int sprintf(char *, const char *, ...); void EventRes_RequestPak(void *, char *, int, int, int);
-int EventRes_HasPakId(void *res, int id); int EventRes_GetServantPakGroup(void *res, int id); void Event_RequestCharaPak(struct Event *o, int id, unsigned char a, int n, unsigned char b);
+void *memset(void *, int, unsigned int);
+int sprintf(char *, const char *, ...);
+void EventRes_RequestPak(void *, char *, int, int, int);
+int EventRes_HasPakId(void *res, int id);
+int EventRes_GetServantPakGroup(void *res, int id);
+void Event_RequestCharaPak(struct Event *o, int id, unsigned char a, int n, unsigned char b);
+
 void Event_RequestServantExPak(struct Event *o, int lvl)
 {
     char buf[128];

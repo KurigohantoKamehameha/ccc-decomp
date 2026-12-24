@@ -4,6 +4,7 @@
 extern char D_089BD79C[1];
 int sprintf(char *buf, const char *fmt, ...);
 int EventRes_HasPakId(void *res, int id);
+
 void Event_RequestSakuraPak(Event *e, int kind)
 {
     int id = -1;

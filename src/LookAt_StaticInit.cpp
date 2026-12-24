@@ -2,6 +2,7 @@ extern "C" float D_089A8530;
 extern "C" float D_089A8534;
 extern "C" float D_08A282D0;
 extern "C" float D_08A282D4;
+
 extern "C" void LookAt_StaticInit(void)
 {
     D_08A282D0 = D_089A8530 * 0.125f;

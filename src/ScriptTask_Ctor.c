@@ -1,13 +1,24 @@
 #include "game/funcs.h"
 #include "game/script.h"
 #include "game/script_task.h"
-typedef struct Scr { char pad[0x44]; int owner; char pad2[0xD4 - 0x48]; void *parent; char pad3[0xE0 - 0xD8]; } Scr;
-typedef struct Task { char d[0x1E0]; } Task;
+
+typedef struct Scr {
+    char pad[0x44];
+    int owner;
+    char pad2[0xD4 - 0x48];
+    void *parent;
+    char pad3[0xE0 - 0xD8];
+} Scr;
+
+typedef struct Task {
+    char d[0x1E0];
+} Task;
 
 extern char ScriptTask_vtable[];
 extern void ListLink_Init(void *);
 extern void *__vec_new(void *, int, int, void *);
 extern void *memset(void *, int, unsigned int);
+
 ScriptTask *ScriptTask_Ctor(ScriptTask *m, int count, int nscr, int ntask)
 {
     int i;
