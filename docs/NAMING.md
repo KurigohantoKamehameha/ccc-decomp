@@ -42,7 +42,7 @@ match and still be wrong, so check what each file's struct is first.
 | Packet | Range (end not included) | Contents | Unnamed functions | Files with their own structs | Unnamed fields | Status |
 |---|---|---|---|---|---|---|
 | B1 | 088BD700-088D5C00 | Dungeon UI | 234 | 239 | 682 | done: 0 / 110 / 6 left |
-| B2 | 088D5C00-088E0000 | Events and field gimmicks | 169 | 126 | 271 | done: 5 / 64 / 142 left |
+| B2 | 088D5C00-088E0000 | Events and field gimmicks | 169 | 126 | 271 | second pass in progress: 5 / 64 / 142 left |
 | B3 | 088E0000-08900000 | Engine: heaps, fonts, text, textures, camera, models | 420 | 327 | 747 | done: 0 / 154 / 17 left |
 | B4 | 08900000-0891A000 | Engine: files, pad, sound, movies, saves | 391 | 307 | 484 | done: 4 / 148 / 227 left |
 | B5 | 0891A000-0893AE00 | Script opcodes and script VM | 36 | 74 | 351 | done: 1 / 40 / 262 left |
