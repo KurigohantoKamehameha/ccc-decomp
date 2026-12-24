@@ -7,7 +7,7 @@ void Particle_DrawTrail(Particle *, Emitter *, int);
 void Particle_Draw(Particle *o, Emitter *x, int a)
 {
     if (o->flags & 8) {
-        switch (x->timeKind) {
+        switch (x->kind) {
         case 0: Particle_DrawQuad(o, x, a); break;
         case 1: Particle_DrawPoint(o, x, a); break;
         case 2: Particle_DrawModel(o, x, a); break;

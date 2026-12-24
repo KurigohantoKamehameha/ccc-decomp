@@ -5,7 +5,7 @@ struct S1;
 struct S1
 {
   char pad0[0x4];
-  int f4;
+  int capacity;
 };
 extern S1 g_ParticlePool;
 extern int D_08AF08F8;
@@ -20,7 +20,7 @@ extern int ParticlePool_GetMatrix(int p0)
   {
     return 0;
   }
-  if ((((p0 << 16) >> 16) < g_ParticlePool.f4) == 0)
+  if ((((p0 << 16) >> 16) < g_ParticlePool.capacity) == 0)
   {
     return 0;
   }

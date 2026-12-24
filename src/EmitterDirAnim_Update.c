@@ -1,5 +1,6 @@
-#include "game/key_anim.h"
+#include "game/vec.h"
 
+struct O { int a, b; struct Vec3 direction; struct Vec3 spread; };
 extern float g_EffectStep;
-void *KeyAnim_Advance(struct DirKeyAnim *, int, int, float); float KeyAnim_GetRatio(struct DirKeyAnim *, int, int); void EmitterDirAnim_Interpolate(struct DirKeyAnim *, void *, void *, int, int, void *, float);
-void EmitterDirAnim_Update(struct DirKeyAnim *o, int k){ void *e = KeyAnim_Advance(o, k, 0x20, g_EffectStep); float f; if (!e) return; f = KeyAnim_GetRatio(o, k, 0x20); if (f == 0.0f) return; EmitterDirAnim_Interpolate(o, ((char *)&o->f8), ((char *)&o->rotation), k, 0x20, e, f); }
+char *KeyAnim_Advance(struct O *, int, int, float); float KeyAnim_GetRatio(struct O *, int, int); void EmitterDirAnim_Interpolate(struct O *, void *, int, int, void *, float); void func_089986F8(struct Vec3 *, void *, void *, float);
+void EmitterDirAnim_Update(struct O *o, int k){ char *e = KeyAnim_Advance(o, k, 0x1C, g_EffectStep); float f; if (!e) return; f = KeyAnim_GetRatio(o, k, 0x1C); if (f == 0.0f) return; EmitterDirAnim_Interpolate(o, &o->direction, k, 0x1C, e, f); func_089986F8(&o->spread, e + 0x14, e + 0x30, f); }

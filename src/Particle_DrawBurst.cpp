@@ -43,7 +43,7 @@ void Particle_DrawBurst(Particle *e, Emitter *o) {
     unsigned int cc;
     float P134, P138, P13C;
     size = e->scale; lim = size.z;
-    a = e->textureTime; b = e->fE4; d = e->fE8; P134 = e->rotation.x; P138 = e->rotation.y; P13C = e->rotation.z;
+    a = e->textureTime; b = e->distortU; d = e->distortV; P134 = e->rotation.x; P138 = e->rotation.y; P13C = e->rotation.z;
     if (P134 > 0.0f) a = P134 * 57.29578f;
     if (P138 > 0.0f) b = P138 * 57.29578f;
     if (P13C > 0.0f) d = P13C * 57.29578f;

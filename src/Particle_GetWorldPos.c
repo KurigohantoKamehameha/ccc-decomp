@@ -11,7 +11,7 @@ P *EffectContext_GetEffect(void);
 void Mat4_TransformPoint(Vec3 *, Vec3 *, void *);
 void Particle_GetWorldPos(Particle *o, Vec3 *out)
 {
-    int on = KeyAnim_IsFlag4(o->f190);
+    int on = KeyAnim_IsFlag4(o->offsetAnim);
     short f;
     if (on) {
         Mat4 m;

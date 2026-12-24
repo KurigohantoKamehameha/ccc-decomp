@@ -1979,9 +1979,9 @@ src/Effect_UpdateFlags.cpp	08953F24	SNC 1.2.7503.0	-O2 CPP
 src/Effect_UpdateMatrix.c	089541DC	SNC 1.2.7503.0	-O2
 src/Elem_ClearNoFail.cpp	08941624	SNC 1.2.7503.0	-O2 CPP
 src/Elem_NewOrFail.cpp	08943750	SNC 1.2.7503.0	-O2
-src/EmitterDirAnim_Init.c	08944A50	SNC 1.2.7503.0	-O2
-src/EmitterDirAnim_Interpolate.cpp	08944B14	SNC 1.2.7503.0	-O2 CPP
-src/EmitterDirAnim_Update.c	08944C28	SNC 1.2.7503.0	-O2
+src/EmitterDirAnim_Init.c	08944CB8	SNC 1.2.7503.0	-O2
+src/EmitterDirAnim_Interpolate.cpp	08944D48	SNC 1.2.7503.0	-O2 CPP
+src/EmitterDirAnim_Update.c	08944E04	SNC 1.2.7503.0	-O2
 src/EmitterPool_Free.cpp	089439C0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/EmitterPool_FreeEmitter.cpp	0894385C	SNC 1.2.7503.0	-O2 -Xc=cp
 src/EmitterPool_FreeIndex.c	08943878	SNC 1.2.7503.0	-O2
@@ -1995,9 +1995,9 @@ src/EmitterPosAnim_Interpolate.cpp	08944908	SNC 1.2.7503.0	-O2 CPP
 src/EmitterPosAnim_Update.c	089449C4	SNC 1.2.7503.0	-O2
 src/EmitterRateAnim_Init.cpp	08944EB0	SNC 1.2.7503.0	-O2 -Xc=cp
 src/EmitterRateAnim_Update.c	08944F14	SNC 1.2.7503.0	-O2
-src/EmitterShapeAnim_Init.c	08944CB8	SNC 1.2.7503.0	-O2
-src/EmitterShapeAnim_Interpolate.cpp	08944D48	SNC 1.2.7503.0	-O2 CPP
-src/EmitterShapeAnim_Update.c	08944E04	SNC 1.2.7503.0	-O2
+src/EmitterShapeAnim_Init.c	08944A50	SNC 1.2.7503.0	-O2
+src/EmitterShapeAnim_Interpolate.cpp	08944B14	SNC 1.2.7503.0	-O2 CPP
+src/EmitterShapeAnim_Update.c	08944C28	SNC 1.2.7503.0	-O2
 src/Emitter_ApplyDepthFade.c	08941748	SNC 1.2.7503.0	-O2
 src/Emitter_BuildQuads.c	08941524	SNC 1.2.7503.0	-O2
 src/Emitter_BuildRotation.cpp	08941040	SNC 1.2.7503.0	-O2 CPP

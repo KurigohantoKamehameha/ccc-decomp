@@ -35,11 +35,11 @@ static inline void Rot3(Particle *o, float x, float y, float z) {
 static inline void Sw(Particle *o, Mat44A *pc, Mat44A *pd, int mode) {
         switch (mode) {
         case 0: case 1:
-            if (KeyAnim_IsFlag4(o->f190)) Mat4_RotateYXZ(((Mat44A *)&o->matrix), ((Mat44A *)&o->matrix), o->rotation.x, o->rotation.y, o->rotation.z);
+            if (KeyAnim_IsFlag4(o->offsetAnim)) Mat4_RotateYXZ(((Mat44A *)&o->matrix), ((Mat44A *)&o->matrix), o->rotation.x, o->rotation.y, o->rotation.z);
             else sceVfpuMatrix4RotZ(((Mat44A *)&o->matrix), ((Mat44A *)&o->matrix), o->rotation.z);
             break;
         case 2: case 3:
-            if (KeyAnim_IsFlag4(o->f190)) Mat4_RotateYXZ(((Mat44A *)&o->matrix), ((Mat44A *)&o->matrix), o->rotation.x, o->rotation.y, o->rotation.z);
+            if (KeyAnim_IsFlag4(o->offsetAnim)) Mat4_RotateYXZ(((Mat44A *)&o->matrix), ((Mat44A *)&o->matrix), o->rotation.x, o->rotation.y, o->rotation.z);
             else {
                 sceVfpuMatrix4RotX(pc, pc, o->rotation.x);
                 sceVfpuMatrix4RotZ(pd, pd, o->rotation.z);

@@ -46,7 +46,7 @@ match and still be wrong, so check what each file's struct is first.
 | B3 | 088E0000-08900000 | Engine: heaps, fonts, text, textures, camera, models | 420 | 327 | 747 | done: 12 / 153 / 423 left |
 | B4 | 08900000-0891A000 | Engine: files, pad, sound, movies, saves | 391 | 307 | 484 | done: 4 / 148 / 227 left |
 | B5 | 0891A000-0893AE00 | Script opcodes and script VM | 36 | 74 | 351 | done: 1 / 40 / 262 left |
-| B6 | 0893AE00-08959000 | Dialog box, 3D asset loaders, backlog | 581 | 327 | 768 | done: 66 / 214 / 555 left |
+| B6 | 0893AE00-08959000 | Dialog box, 3D asset loaders, backlog | 581 | 327 | 768 | second pass in progress: 66 / 214 / 555 left |
 | B7 | 08959000-0896DDD4 | Field and dungeon runtime, game flow | 479 | 208 | 558 | done: 57 / 113 / 413 left |
 | B8 | 0899EFF8-089A67AC | List and Task template instances | 336 | 234 | 131 | done: 20 / 79 / 128 left |
 | | | **Total** | **2646** | **1842** | **3992** | |

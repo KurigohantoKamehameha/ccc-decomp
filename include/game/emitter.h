@@ -8,10 +8,10 @@
 #include "game/particle_list.h"
 
 typedef struct Emitter {
-    int f0;
+    int depthFade;
     int positionKeys;
-    int directionKeys;
     int shapeKeys;
+    int directionKeys;
     int rateKeys;
     void *textureKeys;
     void *uvKeys;
@@ -24,11 +24,11 @@ typedef struct Emitter {
     void *offsetKeys;
     Vec3 lastPosition;
     PosKeyAnim position;
-    DirKeyAnim direction;
     ShapeKeyAnim shape;
+    DirKeyAnim direction;
     RateKeyAnim rate;
-    float fA4;
-    int timeKind;
+    float gravity;
+    int kind;
     int rotationOrder;
     float fadeInStart;
     float fadeInRate;
@@ -41,18 +41,18 @@ typedef struct Emitter {
     float lastSpawnTime;
     signed char flags;
     signed char flags2;
-    short fD6;
-    short parentId;
+    short particleLife;
+    short id;
     short parentEmitter;
-    unsigned char fDC;
-    signed char fDD;
+    unsigned char index;
+    signed char priority;
     char padDE[0x2];
     ParticleList particles;
     void *quads;
     unsigned short quadCount;
     char padF2[0x2];
-    int fF4;
-    int fF8;
+    int textureWrap;
+    int textureWrap2;
 } Emitter;
 
 #endif

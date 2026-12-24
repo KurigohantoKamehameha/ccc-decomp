@@ -7,9 +7,9 @@ typedef struct EffectModel {
     unsigned char visible;
     char pad1[0x3];
     void *model;
-    void *uvAnim;
     void *motion;
-    unsigned char f10;
+    void *uvAnim;
+    unsigned char isClone;
     char pad11[0x3];
 } EffectModel;
 

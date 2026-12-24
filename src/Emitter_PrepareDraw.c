@@ -35,9 +35,9 @@ struct Obj {
 };
 struct Res {
     char pad00[0x90];
-    short f90;
+    short flags;
     char pad92[0x9E];
-    char f130[1];
+    char color[1];
 };
 struct Sub *EffectRender_GetContext(void);
 int func_089560B4(int);
@@ -48,7 +48,7 @@ struct Particle *ParticleList_First(char *);
 struct Particle *ParticleList_Next(char *);
 void Particle_PrepareDraw(struct Particle *);
 void Particle_CheckVisible(struct Particle *, struct Obj *, int);
-static __inline int HasFlag(struct Res *r) { return ((unsigned int)r->f90 & 0x10) >> 4; }
+static __inline int HasFlag(struct Res *r) { return ((unsigned int)r->flags & 0x10) >> 4; }
 void Emitter_PrepareDraw(struct Obj *a0, void *a1) {
     struct Sub *s;
     struct Particle *p;
@@ -74,7 +74,7 @@ void Emitter_PrepareDraw(struct Obj *a0, void *a1) {
         s->f1C = 0;
     }
     s->f24 = ((a0->fD4 & 8) || a0->fA8 == 5) ? 1 : 0;
-    s->f28 = HasFlag(EffectContext_GetEffect()) ? EffectContext_GetEffect()->f130 : 0;
+    s->f28 = HasFlag(EffectContext_GetEffect()) ? EffectContext_GetEffect()->color : 0;
     a0->fF0 = 0;
     p = ParticleList_First(a0->fE0);
     while (p) {

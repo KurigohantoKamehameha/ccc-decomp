@@ -1,7 +1,7 @@
 typedef struct Chunk { int size; unsigned char type; char pad05[3]; char name[24]; char data[1]; } Chunk;
-typedef struct Head { char pad00[0xC]; unsigned char pairCount, objectCount, pad0E, itemCount; } Head;
+typedef struct Head { char pad00[0xC]; unsigned char effectCount, modelCount, pad0E, textureCount; } Head;
 typedef struct Pair { char *name; void *data; } Pair;
-typedef struct Pack { Head *head; const char *name; Pair *pairs; void **items; void **objects; int f14; unsigned b0 : 1, b1 : 1, b2 : 1, rest : 29; short refs; unsigned char pairCount, itemCount, objectCount; } Pack;
+typedef struct Pack { Head *head; const char *name; Pair *effects; void **textures; void **models; int f14; unsigned b0 : 1, b1 : 1, b2 : 1, rest : 29; short refCount; unsigned char effectCount, textureCount, modelCount; } Pack;
 extern "C" {
 extern char D_08A1FA28[], D_08A1FA2C[], D_08A1FA34[], D_08A1FA3C[];
 int EffectPack_IsValid(Pack *, Chunk *);
@@ -40,7 +40,7 @@ static inline Chunk *AddAll(Pack *p, void *obj, Chunk *node, int flag) {
         AddData(obj, node, flag);
         node = NextChunk(node);
     }
-    p->objectCount++;
+    p->modelCount++;
     return node;
 }
 
@@ -51,37 +51,37 @@ int EffectPack_Load(Pack *p, Head *t, unsigned int b1, unsigned int b2, int flag
     if (p && t) {
         if (EffectPack_IsValid(p, node)) {
             p->name = D_08A1FA28;
-            if (((Head *)node)->itemCount > 0) {
-                p->items = (void **)EffectHeap_New(((Head *)node)->itemCount * 4);
-                sceVfpuMemset(p->items, 0, ((Head *)node)->itemCount * 4);
+            if (((Head *)node)->textureCount > 0) {
+                p->textures = (void **)EffectHeap_New(((Head *)node)->textureCount * 4);
+                sceVfpuMemset(p->textures, 0, ((Head *)node)->textureCount * 4);
             }
-            if (((Head *)node)->pairCount > 0) {
-                p->pairs = (Pair *)EffectHeap_New(((Head *)node)->pairCount * 8);
-                sceVfpuMemset(p->pairs, 0, ((Head *)node)->pairCount * 4);
+            if (((Head *)node)->effectCount > 0) {
+                p->effects = (Pair *)EffectHeap_New(((Head *)node)->effectCount * 8);
+                sceVfpuMemset(p->effects, 0, ((Head *)node)->effectCount * 4);
             }
-            if (((Head *)node)->objectCount > 0) {
-                p->objects = (void **)EffectHeap_New(((Head *)node)->objectCount * 4);
-                sceVfpuMemset(p->objects, 0, ((Head *)node)->objectCount * 4);
+            if (((Head *)node)->modelCount > 0) {
+                p->models = (void **)EffectHeap_New(((Head *)node)->modelCount * 4);
+                sceVfpuMemset(p->models, 0, ((Head *)node)->modelCount * 4);
             }
             node = (Chunk *)((char *)t + 0x10);
             while (type = node->type) {
                 switch (type) {
                 case 1:
-                    p->pairs[p->pairCount].name = node->name;
-                    p->pairs[p->pairCount].data = node->data;
+                    p->effects[p->effectCount].name = node->name;
+                    p->effects[p->effectCount].data = node->data;
                     node = NextChunk(node);
-                    p->pairCount++;
+                    p->effectCount++;
                     break;
                 case 4:
-                    p->items[p->itemCount] = EffectTexture_New(p->items[p->itemCount], index, node->data);
+                    p->textures[p->textureCount] = EffectTexture_New(p->textures[p->textureCount], index, node->data);
                     index++;
-                    p->itemCount++;
+                    p->textureCount++;
                     node = NextChunk(node);
                     break;
                 case 2: {
                     void *obj = 0;
                     obj = EffectModel_New(obj, node->data, node->size - 0x20, flag);
-                    p->objects[p->objectCount] = obj;
+                    p->models[p->modelCount] = obj;
                     node = NextChunk(node);
                     node = AddAll(p, obj, node, flag);
                     break;
@@ -94,7 +94,7 @@ int EffectPack_Load(Pack *p, Head *t, unsigned int b1, unsigned int b2, int flag
                     break;
                 }
             }
-            if (!p->pairCount && !p->itemCount && !p->objectCount) {
+            if (!p->effectCount && !p->textureCount && !p->modelCount) {
                 EffectPack_Release(p);
                 return 0;
             }

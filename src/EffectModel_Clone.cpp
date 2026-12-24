@@ -13,8 +13,8 @@ extern const char D_08A1F760[1];
 }
 struct ModelBase { unsigned flags; void *data; char pad08[0x228]; ModelBase() { Model_Ctor(this); } };
 struct Model : ModelBase { Vec4 v230; Mat4V m240; Vec3 v280; int size; Model() : v230(), m240(), v280() { flags |= 0x800; } };
-struct Anim { void *f0; int f4; int p[2]; Anim() { Motion_Ctor(this); } };
-struct Mot { char p0[0x1C]; void *f1C; int f20; char p24[0xC]; Mot() { UvAnimData_Ctor(this); } };
+struct Anim { void *data; int index; int p[2]; Anim() { Motion_Ctor(this); } };
+struct Mot { char p0[0x1C]; void *data; int index; char p24[0xC]; Mot() { UvAnimData_Ctor(this); } };
 
 extern "C" {
 void Model_InitFrom(Model *, Model *, unsigned, unsigned char);
@@ -30,21 +30,21 @@ extern "C" EffectModel *EffectModel_Clone(EffectModel *src) {
     Model_InitFrom(m, base, 0, 0);
     int size = base->size; sceKernelDcacheWritebackRange(m->data, size);
     h->model = (void *)m;
-    h->f10 = 1;
-    if (((Anim *)src->uvAnim)) {
+    h->isClone = 1;
+    if (((Anim *)src->motion)) {
         Anim *a = New<Anim>(0x24);
-        a->f0 = ((Anim *)src->uvAnim)->f0;
-        int id = ((Anim *)src->uvAnim)->f4;
-        a->f4 = id;
-        h->uvAnim = (void *)a;
-        EffectModel_StartMotion(h, id);
-    } else h->uvAnim = (void *)0;
-    if (((Mot *)src->motion)) {
-        Mot *a = New<Mot>(0x25);
-        a->f1C = ((Mot *)src->motion)->f1C;
-        a->f20 = ((Mot *)src->motion)->f20;
+        a->data = ((Anim *)src->motion)->data;
+        int id = ((Anim *)src->motion)->index;
+        a->index = id;
         h->motion = (void *)a;
-        Model_SetUvAnim(((Model *)h->model), ((Mot *)src->motion));
+        EffectModel_StartMotion(h, id);
     } else h->motion = (void *)0;
+    if (((Mot *)src->uvAnim)) {
+        Mot *a = New<Mot>(0x25);
+        a->data = ((Mot *)src->uvAnim)->data;
+        a->index = ((Mot *)src->uvAnim)->index;
+        h->uvAnim = (void *)a;
+        Model_SetUvAnim(((Model *)h->model), ((Mot *)src->uvAnim));
+    } else h->uvAnim = (void *)0;
     return h;
 }

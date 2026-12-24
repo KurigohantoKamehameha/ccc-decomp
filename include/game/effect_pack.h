@@ -5,15 +5,15 @@
 
 typedef struct EffectPack {
     int id;
-    int f4;
+    int name;
+    void *effects;
     void *textures;
-    void *files;
     void *models;
     int f14;
     int flags;
     unsigned short refCount;
+    unsigned char effectCount;
     unsigned char textureCount;
-    unsigned char fileCount;
     unsigned char modelCount;
     char pad21[0x3];
 } EffectPack;

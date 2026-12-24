@@ -22,10 +22,10 @@ extern "C" EffectModel *EffectModel_New(EffectModel *h, void *data, int size, un
     if (!h) {
         h = (EffectModel *)EffectHeap_New(0x14);
         h->model = 0;
-        h->uvAnim = 0;
         h->motion = 0;
+        h->uvAnim = 0;
         h->visible = 0;
-        h->f10 = 0;
+        h->isClone = 0;
     }
     Model *m;
     if (tagged) m = NewTaggedModel();

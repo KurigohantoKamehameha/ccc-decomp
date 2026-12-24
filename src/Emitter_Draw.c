@@ -15,7 +15,7 @@ void Emitter_Draw(Emitter *o, int x)
     Emitter_SetBlend(o);
     if (o->flags & 0x10) EffectRender_Begin2D(); else EffectRender_Begin3D();
     if (func_089560B4(o->positionKeys) == 0x12) sceGuDisable(1, 0);
-    if (o->timeKind) {
+    if (o->kind) {
         void *e;
         for (e = ParticleList_First(((char *)&o->particles)); e; e = ParticleList_Next(((char *)&o->particles))) Particle_Draw(e, o, x);
     } else Emitter_DrawBatch(o, x);

@@ -17,10 +17,10 @@ void Emitter_GetSpawnBase(Emitter *o, Vec3 *out, Vec3 *d, Particle *q, Vec3 *src
         case 6:
         if (q && !(o->flags2 & 6)) {
             Vec3 t;
-            if (Mode(EmitterPool_GetParent(o->parentId))) {
-                Particle_GetAttachPos(q, &t, o, g->tracks, o->rate.speed <= 0.0f);
+            if (Mode(EmitterPool_GetParent(o->id))) {
+                Particle_GetAttachPos(q, &t, o, g->tracks, o->rate.interval <= 0.0f);
             } else {
-                Vec3 *w = !(o->rate.speed <= 0.0f) ? &q->position : &q->previousPosition; t = *w;
+                Vec3 *w = !(o->rate.interval <= 0.0f) ? &q->position : &q->previousPosition; t = *w;
             }
             Vfpu_Vec3Add(out, &t, src);
         } else {

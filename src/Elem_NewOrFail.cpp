@@ -7,13 +7,13 @@ extern "C" {
 typedef struct Mgr { Emitter *elems; int max; int count; int cursor; } Mgr;
 extern Mgr g_EmitterPool;
 void Emitter_Clear(Emitter *);
-static inline void SetId(Emitter *e, short id) { e->parentId = id; }
+static inline void SetId(Emitter *e, short id) { e->id = id; }
 Emitter *Elem_NewOrFail(void) {
     if (g_EmitterPool.count < g_EmitterPool.max) {
         int start = g_EmitterPool.cursor; int i = start;
         for (;;) {
             Emitter *e = &g_EmitterPool.elems[i];
-            if (e->parentId < 0) {
+            if (e->id < 0) {
                 Emitter_Clear(&g_EmitterPool.elems[i]);
                 int next = (i + 1) % g_EmitterPool.max;
                 Emitter *r = &g_EmitterPool.elems[i];

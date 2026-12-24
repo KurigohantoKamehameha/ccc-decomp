@@ -7,14 +7,14 @@ typedef struct {
 } Strip;
 typedef struct {
     char pad00[0x40];
-    unsigned char f40;
+    unsigned char count;
     unsigned char pad41[3];
-    Strip f44[10];
-    int f364[11];
-    float f390;
-    float f394;
+    Strip strips[10];
+    int colors[11];
+    float screenX;
+    float screenY;
     int f398;
-    signed char f39C;
+    signed char flags;
 } Global;
 
 extern Global g_EffectWorkBuffer;
@@ -31,12 +31,12 @@ extern void func_08996FA8(int);
 extern void sceGuDrawArray(int, int, int, void *, void *);
 void Emitter_DrawFlares(Emitter *s0, void *s1) {
     unsigned int edram = (unsigned int)sceGeEdramGetAddr();
-    int v = (edram + (int)g_EffectWorkBuffer.f394 + (int)g_EffectWorkBuffer.f390 + 0x883C0) & 0xFFFF;
-    unsigned short *p = (unsigned short *)KeyAnim_GetKey(s0->shapeKeys, 0x1C, 0);
+    int v = (edram + (int)g_EffectWorkBuffer.screenY + (int)g_EffectWorkBuffer.screenX + 0x883C0) & 0xFFFF;
+    unsigned short *p = (unsigned short *)KeyAnim_GetKey(s0->directionKeys, 0x1C, 0);
     if (*p != 0 && v >= *p) {
-        g_EffectWorkBuffer.f39C &= ~1;
+        g_EffectWorkBuffer.flags &= ~1;
     }
-    if (g_EffectWorkBuffer.f39C & 1) {
+    if (g_EffectWorkBuffer.flags & 1) {
         Mat44A proj;
         Mat44A view;
         Vec3WA at;
@@ -65,11 +65,11 @@ void Emitter_DrawFlares(Emitter *s0, void *s1) {
         sceGuEnable(9);
         sceGuDepthMask(1);
         func_0899699C(1);
-        for (i = 0; i < g_EffectWorkBuffer.f40; i++) {
+        for (i = 0; i < g_EffectWorkBuffer.count; i++) {
             short *q = (short *)KeyAnim_GetKey(s0->textureKeys, 0xC, i);
-            EffectPack_BindTexture(s1, q[4], 0, s0->fF4);
-            func_08996FA8(g_EffectWorkBuffer.f364[i]);
-            sceGuDrawArray(4, vtype, 4, 0, &g_EffectWorkBuffer.f44[i]);
+            EffectPack_BindTexture(s1, q[4], 0, s0->textureWrap);
+            func_08996FA8(g_EffectWorkBuffer.colors[i]);
+            sceGuDrawArray(4, vtype, 4, 0, &g_EffectWorkBuffer.strips[i]);
         }
         func_0899699C(9);
         sceGuDepthMask(0);

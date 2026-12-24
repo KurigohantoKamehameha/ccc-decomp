@@ -5,7 +5,7 @@ struct Bones;
 struct Model;
 
 struct Key { char p0[0xC]; EffectTexture **imgs; char p10[0x1F - 0x10]; unsigned char count; char p20[0xD4 - 0x20]; signed char flags; };
-struct Cfg { Key *key; Key *tex; int mode; int kind; int space; unsigned char follow; int noScale; int ofsScale; int useScale; };
+struct Cfg { Key *emitter; Key *pack; int mode; int kind; int space; unsigned char follow; int noScale; int ofsScale; int useScale; };
 struct Sys { char p0[0x10]; Mat44A view; Mat44A world; short flags; char p92[0xF8 - 0x92]; Bones *bones; char pFC[0x120 - 0xFC]; Vec3 scale; };
 struct Node { Mat44A mat; unsigned char c[4]; };
 
@@ -89,7 +89,7 @@ extern "C" float Particle_BuildMatrix(Particle *o, Mat44A *out)
         Mat44A *post = 0;
         Mat44A *par = 0;
         int space = g_EffectRenderContext.space;
-        int hasOfs = KeyAnim_IsFlag4(o->f190);
+        int hasOfs = KeyAnim_IsFlag4(o->offsetAnim);
         int ofsScale = (hasOfs != 0) & (g_EffectRenderContext.ofsScale != 0);
         int linked = 0;
         int rel = 0;
@@ -164,7 +164,7 @@ extern "C" float Particle_BuildMatrix(Particle *o, Mat44A *out)
         switch (g_EffectRenderContext.mode) {
         case 0: {
             int id = o->texture;
-            if (id >= 0) TexSize(g_EffectRenderContext.tex, id, &w, &h);
+            if (id >= 0) TexSize(g_EffectRenderContext.pack, id, &w, &h);
             else { w = 1; h = 1; }
             if (!g_EffectRenderContext.useScale) { scl.x = scale->x; scl.y = scale->y; scl.z = scale->z; }
             else { scl.x = scale->x; scl.y = scale->y; scl.z = scale->z; space = 4; }
@@ -291,7 +291,7 @@ extern "C" float Particle_BuildMatrix(Particle *o, Mat44A *out)
             }
             PLACE();
         }
-        if (g_EffectRenderContext.key->flags & 0x10) out->m[3][2] = 0.0f;
+        if (g_EffectRenderContext.emitter->flags & 0x10) out->m[3][2] = 0.0f;
         if (scl.x > scl.y) r = scl.x; else r = scl.y; r *= 1.5f;
     }
     if ((o->flags & 0x20) && out) CopyMat(out, ((Mat44A *)&o->matrix));
@@ -307,7 +307,7 @@ extern "C" float Particle_BuildMatrix(Particle *o, Mat44A *out)
         EffectModel_SetColor(md, cc);
         EffectModel_SetScale(((Model *)o->model), p->mat.m[3][0], p->mat.m[3][1], p->mat.m[3][2]);
         EffectModel_SetRotation(((Model *)o->model), p);
-        EffectModel_SetSpeed(((Model *)o->model), o->f1A8, EffectTime_GetStep());
+        EffectModel_SetSpeed(((Model *)o->model), o->motionId, EffectTime_GetStep());
         EffectModel_SetPosition(((Model *)o->model), &o->scale);
         EffectModel_UpdateMatrix(((Model *)o->model));
     }

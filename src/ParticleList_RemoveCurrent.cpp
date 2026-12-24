@@ -1,28 +1,28 @@
 extern "C" {
-struct Q { char pad[0x240]; short f240; short Get() { return f240; } void Set(short v) { f240 = v; } };
-struct S { short cur; short prev; short f4; short f6; short next; unsigned short wait; };
+struct Q { char pad[0x240]; short next; short Get() { return next; } void Set(short v) { next = v; } };
+struct S { short current; short previous; short nextIndex; short first; short next; unsigned short count; };
 void func_0894D818(int);
 Q *ParticlePool_Get(int);
 void ParticlePool_Free(int);
 void ParticleList_RemoveCurrent(S *s)
 {
     if (s == 0) return;
-    func_0894D818(s->prev);
-    if (s->prev == s->next) s->next = s->cur;
-    if (s->cur >= 0) {
-        Q *a = ParticlePool_Get(s->cur);
-        Q *b = ParticlePool_Get(s->prev);
+    func_0894D818(s->previous);
+    if (s->previous == s->next) s->next = s->current;
+    if (s->current >= 0) {
+        Q *a = ParticlePool_Get(s->current);
+        Q *b = ParticlePool_Get(s->previous);
         a->Set(b->Get());
-        s->f4 = b->f240;
-        ParticlePool_Free(s->prev);
-        s->prev = s->cur;
+        s->nextIndex = b->next;
+        ParticlePool_Free(s->previous);
+        s->previous = s->current;
     } else {
-        Q *b = ParticlePool_Get(s->prev);
-        s->f6 = s->f4 = b->f240;
-        ParticlePool_Free(s->prev);
-        s->prev = -1;
+        Q *b = ParticlePool_Get(s->previous);
+        s->first = s->nextIndex = b->next;
+        ParticlePool_Free(s->previous);
+        s->previous = -1;
     }
-    if (s->wait > 0) s->wait--;
+    if (s->count > 0) s->count--;
 }
 
 }

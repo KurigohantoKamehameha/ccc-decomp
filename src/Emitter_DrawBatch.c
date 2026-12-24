@@ -29,8 +29,8 @@ void Emitter_DrawBatch(Emitter *b, void *dst)
     sceGuSetMatrix(2, &m);
     size = n * 0x60;
     if (s->texture >= 0)
-        EffectPack_BindTexture(dst, s->texture, 0, b->fF4);
-    EffectRender_SetDepthTest(s, KeyAnim_IsFlag4(&s->fC0));
+        EffectPack_BindTexture(dst, s->texture, 0, b->textureWrap);
+    EffectRender_SetDepthTest(s, KeyAnim_IsFlag4(&s->textureAnim));
     if (s->texture >= 0) {
         v = sceGuGetMemory(size);
         sceVfpuMemcpy(v, b->quads, size);

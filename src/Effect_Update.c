@@ -2,22 +2,22 @@
 
 struct Sub { char pad[0xEC]; char fEC; };
 struct Obj {
-    int f00;
+    int data;
     char pad04[8];
-    float f0C;
+    float time;
     char pad10[0x80];
-    short f90;
-    short f92[32];
-    unsigned char fD2;
+    short flags;
+    short trackIds[32];
+    unsigned char trackCount;
     char padD3[5];
-    struct Sub *fD8;
+    struct Sub *camera;
     int (*cb)(struct Obj *, void *);
-    int fE0;
-    void *fE4;
+    int drawCallback;
+    void *updateArg;
     char padE8[0xE];
     unsigned short fF6;
     char padF8[0xC];
-    float f104;
+    float timeScale;
 };
 
 void Effect_UpdateFlags(struct Obj *);
@@ -30,40 +30,40 @@ void Effect_FreeTracks(struct Obj *);
 void Effect_Delete(struct Obj *);
 void Effect_Update(struct Obj *o, float dt) {
     if (o->cb && !(o->fF6 & 1)) {
-        if (!o->cb(o, o->fE4)) return;
+        if (!o->cb(o, o->updateArg)) return;
     }
-    if (o->fD2 && !(o->f90 & 0x2000)) {
+    if (o->trackCount && !(o->flags & 0x2000)) {
         int active = 0;
         int i;
-        dt = o->f104 * dt;
+        dt = o->timeScale * dt;
         Effect_UpdateFlags(o);
         Effect_UpdateMatrix(o);
-        if (o->fD8) {
-            o->fD8->fEC = 0;
+        if (o->camera) {
+            o->camera->fEC = 0;
         }
         EffectContext_UpdateFrustum();
         EffectContext_BeginUpdate(o);
         for (i = 0; i < 0x20; i++) {
-            struct EffectTrack *c = EffectTrackPool_Get(o->f92[i]);
+            struct EffectTrack *c = EffectTrackPool_Get(o->trackIds[i]);
             if (c) {
-                if (o->f90 & 0x200) {
+                if (o->flags & 0x200) {
                     c->flags |= 4;
                 }
-                if (EffectTrack_Update(c, (unsigned int)o->f0C, o->f00, dt)) {
+                if (EffectTrack_Update(c, (unsigned int)o->time, o->data, dt)) {
                     active++;
                 }
             }
         }
         if (!active) {
-            if (o->f90 & 0x100) {
+            if (o->flags & 0x100) {
                 Effect_Delete(o);
                 return;
             }
             Effect_FreeTracks(o);
         }
-        o->f0C += dt;
+        o->time += dt;
     }
     if (o->cb && (o->fF6 & 1)) {
-        o->cb(o, o->fE4);
+        o->cb(o, o->updateArg);
     }
 }

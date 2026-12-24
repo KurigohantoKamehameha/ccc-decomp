@@ -9,14 +9,14 @@ void Slot_StopById(EffectPack *);
 void EffectPack_Release(EffectPack *o)
 {
     int i;
-    for (i = 0; i < o->textureCount; i++) EffectHeap_Free(&((P *)o->textures)[i]);
-    o->textures = (void *)0;
-    for (i = o->fileCount - 1; i >= 0; i--) {
-        EffectTexture_Delete(((void **)o->files)[i]);
-        ((void **)o->files)[i] = 0;
+    for (i = 0; i < o->effectCount; i++) EffectHeap_Free(&((P *)o->effects)[i]);
+    o->effects = (void *)0;
+    for (i = o->textureCount - 1; i >= 0; i--) {
+        EffectTexture_Delete(((void **)o->textures)[i]);
+        ((void **)o->textures)[i] = 0;
     }
-    EffectHeap_Free((void **)o->files);
-    o->files = (void *)0;
+    EffectHeap_Free((void **)o->textures);
+    o->textures = (void *)0;
     for (i = o->modelCount - 1; i >= 0; i--) {
         EffectModel_Delete(((void **)o->models)[i]);
         ((void **)o->models)[i] = 0;

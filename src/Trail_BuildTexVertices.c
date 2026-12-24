@@ -3,10 +3,10 @@
 #include "game/protos.h"
 #include "game/trail.h"
 struct ArrItem {
-    float p0[3];
-    float p1[3];
-    float f18;
-    unsigned char f1C;
+    float position[3];
+    float offset[3];
+    float age;
+    unsigned char active;
     char pad[3];
 };
 
@@ -24,21 +24,21 @@ int Trail_BuildTexVertices(struct Trail *s, struct Vtx *out, struct Rgba *col) {
     unsigned int i;
     int total = 0;
     for (i = 0; i < s->count; i++) {
-        if (((struct ArrItem *)s->segments)[i].f1C) {
-            inv18 = 1.0f / ((struct ArrItem *)s->segments)[i].f18;
+        if (((struct ArrItem *)s->segments)[i].active) {
+            inv18 = 1.0f / ((struct ArrItem *)s->segments)[i].age;
             break;
         }
     }
     for (i = 0; i < s->count; i++) {
-        if (((struct ArrItem *)s->segments)[i].f1C) {
+        if (((struct ArrItem *)s->segments)[i].active) {
             unsigned char a;
             float u;
-            sceVfpuMemcpy(out[total].p, ((struct ArrItem *)s->segments)[i].p0, 0xC);
-            Vfpu_Vec3Sub(out[total + 1].p, ((struct ArrItem *)s->segments)[i].p0, ((struct ArrItem *)s->segments)[i].p1);
-            a = (unsigned char)(int)((float)col->a * (1.0f - ((struct ArrItem *)s->segments)[i].f18 * inv18));
+            sceVfpuMemcpy(out[total].p, ((struct ArrItem *)s->segments)[i].position, 0xC);
+            Vfpu_Vec3Sub(out[total + 1].p, ((struct ArrItem *)s->segments)[i].position, ((struct ArrItem *)s->segments)[i].offset);
+            a = (unsigned char)(int)((float)col->a * (1.0f - ((struct ArrItem *)s->segments)[i].age * inv18));
             out[total].a = a;
             out[total + 1].a = a;
-            u = ((struct ArrItem *)s->segments)[i].f18 * inv8;
+            u = ((struct ArrItem *)s->segments)[i].age * inv8;
             out[total].v = 0.0f;
             out[total + 1].v = 1.0f;
             out[total].u = u;

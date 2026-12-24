@@ -7,7 +7,7 @@ void Particle_DrawBlur(O *, Emitter *, int);
 void Particle_DrawKind9(O *, Emitter *, int);
 void Particle_DrawScreen(O *o, Emitter *x, int a)
 {
-    switch (x->timeKind) {
+    switch (x->kind) {
     case 4: Particle_DrawBurst(o, x, a); break;
     case 6: Particle_DrawKind6(o, x, a); break;
     case 8: Particle_DrawBlur(o, x, a); break;

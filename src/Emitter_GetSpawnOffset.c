@@ -19,7 +19,7 @@ void Emitter_GetSpawnOffset(Emitter *n, Mat4A *out, Joint *j, float *val, Mat4A 
 {
     Effect *c = EffectContext_GetEffect();
     int id;
-    switch (func_089560C8(n->directionKeys)) {
+    switch (func_089560C8(n->shapeKeys)) {
     case 0:
         Random_VecOnSphere(out, Random_Float01() * *val);
         break;
@@ -36,7 +36,7 @@ void Emitter_GetSpawnOffset(Emitter *n, Mat4A *out, Joint *j, float *val, Mat4A 
         Random_VecInSphere(out, val);
         break;
     }
-    if (func_089560D4(n->directionKeys)) {
+    if (func_089560D4(n->shapeKeys)) {
         id = func_089560B4(n->positionKeys);
         switch (id) {
         case 6:

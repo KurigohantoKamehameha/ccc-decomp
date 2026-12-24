@@ -5,32 +5,32 @@ extern "C" {
 
 typedef struct {
     char pad00[0x20];
-    void *f20;
-    int f24;
-    int f28;
+    void *scaleKeys;
+    int speedKeys;
+    int colorKeys;
     char pad2C[0x20];
-    float f4C;
-    float f50;
+    float spawnPosition;
+    float spawnPositionY;
     char pad54[0x38];
-    Vec2 f8C;
+    Vec2 spreadAngle;
     char pad94[0xC];
-    unsigned short fA0;
+    unsigned short spawnCount;
 } Obj1;
 typedef struct {
-    int f00;
-    int f04;
-    int f08;
-    int f0C;
-    int f10;
-    int f14;
-    int f18;
-    float f1C;
-    float f20;
-    float f24;
-    float f28;
-    float f2C;
-    float f30;
-    float f34;
+    int count;
+    int alphaStart;
+    int alphaEnd;
+    int red;
+    int green;
+    int blue;
+    int alpha;
+    float startScaleX;
+    float startScaleY;
+    float texScale;
+    float scaleX;
+    float scaleY;
+    float offsetX;
+    float offsetY;
 } Params;
 extern int func_08956180(int);
 extern void sceGuBlendFunc(int, int, int, unsigned int, unsigned int);
@@ -41,7 +41,7 @@ void Particle_DrawBlur(Particle *a, Obj1 *b) {
     if (!b || !a) {
         return;
     }
-    int mode = func_08956180(b->f28);
+    int mode = func_08956180(b->colorKeys);
     if (mode == 0) {
         sceGuBlendFunc(0, 2, 3, 0, 0);
     } else if (mode == 1) {
@@ -51,7 +51,7 @@ void Particle_DrawBlur(Particle *a, Obj1 *b) {
     } else if (mode == 3) {
         sceGuBlendFunc(0, 2, 1, 0, 0);
     }
-    Vec2 v2 = b->f8C;
+    Vec2 v2 = b->spreadAngle;
     Vec2 *pv2 = &v2;
     int x0 = (int)v2.x;
     int x1 = (int)(v2.y + v2.x);
@@ -59,35 +59,35 @@ void Particle_DrawBlur(Particle *a, Obj1 *b) {
     int c1 = a->green;
     int c2 = a->blue;
     int c3 = a->alpha;
-    int id = b->fA0; Vec3 v3 = a->scale;
+    int id = b->spawnCount; Vec3 v3 = a->scale;
     Vec3 *pv3 = &v3;
     float px = v3.x;
     float py = v3.y;
     float pz = v3.z;
     float sx = 1.0f;
     float sy = 1.0f;
-    void *tex = b->f20;
+    void *tex = b->scaleKeys;
     if (tex) {
         sx = func_08956118(tex);
         sy = func_08956120(tex);
     }
-    float u0 = b->f4C;
-    float u1 = b->f50;
+    float u0 = b->spawnPosition;
+    float u1 = b->spawnPositionY;
     Params p;
-    p.f00 = id;
-    p.f04 = x0;
-    p.f08 = x1;
-    p.f0C = c0;
-    p.f10 = c1;
-    p.f14 = c2;
-    p.f18 = c3;
-    p.f1C = px;
-    p.f20 = py;
-    p.f24 = pz;
-    p.f28 = sx;
-    p.f2C = sy;
-    p.f30 = u0;
-    p.f34 = u1;
+    p.count = id;
+    p.alphaStart = x0;
+    p.alphaEnd = x1;
+    p.red = c0;
+    p.green = c1;
+    p.blue = c2;
+    p.alpha = c3;
+    p.startScaleX = px;
+    p.startScaleY = py;
+    p.texScale = pz;
+    p.scaleX = sx;
+    p.scaleY = sy;
+    p.offsetX = u0;
+    p.offsetY = u1;
     EffectScreen_DrawZoomBlur(&p);
 }
 

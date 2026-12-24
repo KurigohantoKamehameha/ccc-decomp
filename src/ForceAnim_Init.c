@@ -1,13 +1,13 @@
 #include "game/vec.h"
 #include "game/value_anims.h"
 struct Obj {
-    int f0;
-    signed char f4;
+    int time;
+    signed char flags;
     char pad[3];
-    struct Vec3 v;
-    float f14;
-    float f18;
-    float f1C;
+    struct Vec3 force;
+    float strength;
+    float angle;
+    float strengthScale;
 };
 extern float D_08A1F750;
 void KeyAnim_Clear(struct Obj *);
@@ -25,28 +25,28 @@ void ForceAnim_Init(struct Obj *s, void *a1) {
         float r;
         {
             unsigned char b = func_089561C0(a1);
-            b &= 1; s->f4 = (s->f4 & ~4) | (b << 2);
+            b &= 1; s->flags = (s->flags & ~4) | (b << 2);
         }
-        s->v = d->force;
-        s->f14 = (s->f4 & 4) ? 0.0f : d->strength;
+        s->force = d->force;
+        s->strength = (s->flags & 4) ? 0.0f : d->strength;
         KeyAnim_CheckKeys(s, a1, 0x18);
         if (func_089561B4(a1) == 2) {
-            s->f18 = Random_Float01() * D_08A1F750 * 2.0f;
+            s->angle = Random_Float01() * D_08A1F750 * 2.0f;
         }
-        s->f1C = 1.0f;
+        s->strengthScale = 1.0f;
         r = func_089561A8(a1);
         if (r != 0.0f) {
             float k = 1.0f - Random_FloatHalf() * r;
-            s->f4 |= 8;
-            s->f1C = k;
-            s->f14 *= k;
+            s->flags |= 8;
+            s->strengthScale = k;
+            s->strength *= k;
         }
     } else {
-        s->v.x = 0.0f;
-        s->v.y = 0.0f;
-        s->v.z = 0.0f;
-        s->f14 = 0.0f;
-        s->f18 = 0.0f;
-        s->f1C = 1.0f;
+        s->force.x = 0.0f;
+        s->force.y = 0.0f;
+        s->force.z = 0.0f;
+        s->strength = 0.0f;
+        s->angle = 0.0f;
+        s->strengthScale = 1.0f;
     }
 }

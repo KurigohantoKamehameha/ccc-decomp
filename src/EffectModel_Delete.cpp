@@ -16,8 +16,8 @@ void Heap_FreeOrFail(void *, void *);
 void EffectHeap_Free(void *);
 void EffectModel_Delete(struct EffectModel *h) {
     if (h) {
-        if (((struct UvAnimData *)h->motion)) {
-            struct UvAnimData *c = ((struct UvAnimData *)h->motion);
+        if (((struct UvAnimData *)h->uvAnim)) {
+            struct UvAnimData *c = ((struct UvAnimData *)h->uvAnim);
             c->vtable = D_08A2D050;
             if (c->data) {
                 c->data = 0;
@@ -26,8 +26,8 @@ void EffectModel_Delete(struct EffectModel *h) {
             UvAnimData_Dtor(c, 0);
             Heap_FreeOrFail(Heap_Get(3), c);
         }
-        if (((struct Motion *)h->uvAnim)) {
-            struct Motion *b = ((struct Motion *)h->uvAnim);
+        if (((struct Motion *)h->motion)) {
+            struct Motion *b = ((struct Motion *)h->motion);
             if (b->data) b->data = 0;
             Motion_Dtor(b, 0);
             Heap_FreeOrFail(Heap_Get(3), b);

@@ -15,11 +15,11 @@ void sceGuDepthMask(int);
 void Emitter_SetBlend(struct Emitter *a) {
     int one = 1;
     int c;
-    if (D_08AEFE70 != a->timeKind) {
-        if (!a->timeKind) {
+    if (D_08AEFE70 != a->kind) {
+        if (!a->kind) {
             EffectRender_ResetColor();
         }
-        D_08AEFE70 = a->timeKind;
+        D_08AEFE70 = a->kind;
     }
     c = func_08956180(a->colorKeys);
     if (c != D_08AEFE74) {

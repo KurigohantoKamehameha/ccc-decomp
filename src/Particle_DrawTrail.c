@@ -16,11 +16,11 @@ void Particle_DrawTrail(Particle *s, Emitter *c, void *dst)
     Vec3 v;
     Img *img;
     if (s->texture >= 0) {
-        EffectPack_BindTexture(dst, s->texture, 0, c->fF4);
+        EffectPack_BindTexture(dst, s->texture, 0, c->textureWrap);
         n = 1;
     }
     if (s->previousTexture >= 0) {
-        EffectPack_BindTexture(dst, s->previousTexture, 0, c->fF8);
+        EffectPack_BindTexture(dst, s->previousTexture, 0, c->textureWrap2);
         n = (n + 1) & 0xFF;
     }
     EffectRender_SetDepthTest(s, KeyAnim_IsFlag4((char *)s + 0xC0));

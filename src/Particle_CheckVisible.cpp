@@ -3,7 +3,7 @@
 typedef struct Obj {
     char pad00[0x23D];
     signed char b0 : 3, drawn : 1, b4 : 4;
-    short f23E;
+    short node;
 } Obj;
 #ifdef __cplusplus
 extern "C" {
@@ -16,10 +16,10 @@ unsigned char Particle_CheckVisibleTrail(Obj *, Emitter *, int *, int);
 unsigned char Particle_GetDepth(Obj *, Emitter *, int *, int);
 unsigned char Particle_CheckVisible(Obj *o, Emitter *s, int z)
 {
-    int *a = ParticlePool_GetMatrixOrNull(o->f23E);
+    int *a = ParticlePool_GetMatrixOrNull(o->node);
     unsigned char r = 0;
     if (!(s->flags & 1)) {
-        switch (s->timeKind) {
+        switch (s->kind) {
         case 0:
         case 4:
         case 6:

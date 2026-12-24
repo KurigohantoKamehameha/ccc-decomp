@@ -15,7 +15,7 @@ void Particle_DrawQuad(Particle *p0, Emitter *p1, void *p2)
   int k;
   if (p0->texture >= 0)
   {
-    EffectPack_BindTexture(p2, p0->texture, 0, p1->fF4);
+    EffectPack_BindTexture(p2, p0->texture, 0, p1->textureWrap);
     n = 1;
   }
   if (p0->previousTexture >= 0)

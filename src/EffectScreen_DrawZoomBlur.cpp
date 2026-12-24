@@ -5,7 +5,7 @@ extern "C" {
 #endif
 typedef struct __attribute__((aligned(16))) V { float x, y, z; unsigned int w; } V;
 typedef struct Vtx { float u, v; int color; float x, y, z; } Vtx;
-typedef struct Zoom { int count; int a0, a1; int r, g, b; int alpha; float sx, sy; float tex; float mx, my, ox, oy; } Zoom;
+typedef struct Zoom { int count; int alphaStart, alphaEnd; int red, green, blue; int alpha; float startScaleX, startScaleY; float texScale; float scaleX, scaleY, offsetX, offsetY; } Zoom;
 int func_08996A84(void);
 void Vfpu_Mat4Identity(Mat44A *);
 void sceVfpuOrthoMatrix(Mat44A *, float, float, float, float, float, float);
@@ -49,7 +49,7 @@ void EffectScreen_DrawZoomBlur(Zoom *s) {
     sceGuSetMatrix(2, &world);
     sceGuEnable(4);
     func_0899699C(1);
-    sceGuTexScale(s->tex, s->tex);
+    sceGuTexScale(s->texScale, s->texScale);
     sceGuTexOffset(0.0f, 0.0f);
     sceGuTexFunc(0, 0);
     sceGuTexFilter(1, 1);
@@ -58,17 +58,17 @@ void EffectScreen_DrawZoomBlur(Zoom *s) {
     sceGuEnable(9);
     sceGuDepthMask(1);
     EffectScreen_SetWorkTexture(0x100, 0x80);
-    if (s->sx > 1.0f) {
-        s->sx = 1.0f;
-    } else if (s->sx < 0.0f) {
-        s->sx = 0.0f;
+    if (s->startScaleX > 1.0f) {
+        s->startScaleX = 1.0f;
+    } else if (s->startScaleX < 0.0f) {
+        s->startScaleX = 0.0f;
     }
-    if (s->sy > 1.0f) {
-        s->sy = 1.0f;
-    } else if (s->sy < 0.0f) {
-        s->sy = 0.0f;
+    if (s->startScaleY > 1.0f) {
+        s->startScaleY = 1.0f;
+    } else if (s->startScaleY < 0.0f) {
+        s->startScaleY = 0.0f;
     }
-    int a0 = s->a0, a1 = s->a1, r = s->r, g = s->g, b = s->b;
+    int a0 = s->alphaStart, a1 = s->alphaEnd, r = s->red, g = s->green, b = s->blue;
     int a = s->alpha;
     a0 = (int)(a0 * ((float)a / 255.0f));
     a1 = (int)(a1 * ((float)a / 255.0f));
@@ -78,11 +78,11 @@ void EffectScreen_DrawZoomBlur(Zoom *s) {
     n = s->count - 1;
     if (n > 0) {
         step = (a1 - a0) / n;
-        dx = (1.0f - s->sx) / n;
-        dy = (1.0f - s->sy) / n;
+        dx = (1.0f - s->startScaleX) / n;
+        dy = (1.0f - s->startScaleY) / n;
     }
-    sx = s->sx;
-    sy = s->sy;
+    sx = s->startScaleX;
+    sy = s->startScaleY;
     for (i = 0; i < s->count; i++) {
         int alpha = a + i * step;
         float zx = sx + i * dx, zy = sy + i * dy;
@@ -90,18 +90,18 @@ void EffectScreen_DrawZoomBlur(Zoom *s) {
         w *= zx;
         h *= zy;
         float x0 = w * -0.5f, y0 = h * -0.5f, x1 = w * 0.5f, y1 = h * 0.5f;
-        x0 = x0 * s->mx;
-        y0 = y0 * s->my;
-        x1 = x1 * s->mx;
-        y1 = y1 * s->my;
+        x0 = x0 * s->scaleX;
+        y0 = y0 * s->scaleY;
+        x1 = x1 * s->scaleX;
+        y1 = y1 * s->scaleY;
         x0 += 240.0f;
         y0 += 136.0f;
         x1 += 240.0f;
         y1 += 136.0f;
-        x0 += s->ox;
-        y0 += s->oy;
-        x1 += s->ox;
-        y1 += s->oy;
+        x0 += s->offsetX;
+        y0 += s->offsetY;
+        x1 += s->offsetX;
+        y1 += s->offsetY;
         float c = x1 - x0;
         Vtx *v;
         cnt = func_08988D40(c * 0.015625f);

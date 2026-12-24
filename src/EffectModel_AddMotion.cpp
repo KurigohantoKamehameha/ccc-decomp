@@ -10,7 +10,7 @@ void Motion_Relocate(Anim *);
 int EffectModel_AddMotion(struct EffectModel *, void *, int, int *);
 }
 inline void *operator new(unsigned int, void *p) { return p; }
-struct Anim { void *f00; int f04; int f08, f0C; Anim() { Motion_Ctor(this); } };
+struct Anim { void *data; int index; int f08, f0C; Anim() { Motion_Ctor(this); } };
 
 template<class T> struct R { T *p; R() {} R(T *q) { p = q; } };
 int EffectModel_AddMotion(EffectModel *h, void *data, int unused, int *out) {
@@ -19,11 +19,11 @@ int EffectModel_AddMotion(EffectModel *h, void *data, int unused, int *out) {
     Anim *a = (Anim *)Heap_NewOrFail(Heap_Get(3), 0x10, 0x24, 0x10, D_08A1F760, 0x9D);
     { Anim *c = r.p; if (a) { Motion_Ctor(a); c = a; } a = c; }
     if (a && data) {
-        a->f00 = data;
+        a->data = data;
         Motion_Relocate(a);
-        a->f04 = 0;
-        if (out) *out = a->f04;
-        h->uvAnim = a;
+        a->index = 0;
+        if (out) *out = a->index;
+        h->motion = a;
         return 1;
     }
     return 0;

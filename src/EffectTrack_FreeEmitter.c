@@ -1,6 +1,6 @@
 #include "game/effect_track.h"
 
-typedef struct E { char p[0xDA]; short grp; char q[0xEA - 0xDC]; unsigned short busy; } E;
+typedef struct E { char p[0xDA]; short parentEmitter; char q[0xEA - 0xDC]; unsigned short particleCount; } E;
 
 extern E *EmitterPool_Get(int);
 extern void EmitterPool_Free(int);
@@ -11,8 +11,8 @@ void EffectTrack_FreeEmitter(EffectTrack *o, int idx)
     int i;
     for (i = 0; i < 32; i++) {
         E *e = EmitterPool_Get(o->emitterIds[i]);
-        if (e && e->grp == o->emitterIds[idx]) {
-            if (!e->busy) {
+        if (e && e->parentEmitter == o->emitterIds[idx]) {
+            if (!e->particleCount) {
                 EmitterPool_Free(o->emitterIds[i]);
                 o->emitterIds[i] = -1;
                 o->liveCount--;

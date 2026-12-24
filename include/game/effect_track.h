@@ -6,7 +6,7 @@
 typedef struct EffectTrack {
     int data;
     short flags;
-    short f6;
+    short startFrame;
     short emitterIds[32];
     short id;
     unsigned char liveCount;

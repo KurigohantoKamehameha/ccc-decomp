@@ -10,7 +10,7 @@ typedef struct EffectTexture {
     int f8;
     int width;
     int height;
-    int f14;
+    int halfWidth;
 } EffectTexture;
 
 #endif

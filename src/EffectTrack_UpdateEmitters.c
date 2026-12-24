@@ -1,6 +1,6 @@
 #include "game/effect_track.h"
 
-typedef struct X { char pad[0xC8]; float fC8; float fCC; char pad2[4]; char b0 : 1, b1 : 1, b2 : 1; char pad3[5]; short fDA; } X;
+typedef struct X { char pad[0xC8]; float endTime; float time; char pad2[4]; char b0 : 1, b1 : 1, b2 : 1; char pad3[5]; short parentEmitter; } X;
 
 X *EmitterPool_Get(int);
 void Emitter_Update(X *, float);
@@ -11,9 +11,9 @@ void EffectTrack_UpdateEmitters(EffectTrack *o, float t)
     for (i = 0; i < 32; i++) {
         X *x = EmitterPool_Get(o->emitterIds[i]);
         if (x == 0) continue;
-        if ((o->flags & 4) && x->fDA < 0) {
+        if ((o->flags & 4) && x->parentEmitter < 0) {
             x->b1 = 0;
-            x->fC8 = x->fCC;
+            x->endTime = x->time;
             x->b0 = 0;
         }
         Emitter_Update(x, t);

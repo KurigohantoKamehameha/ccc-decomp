@@ -26,8 +26,8 @@ void Emitter_GetSpawnDirection(Emitter *o, Vec3 *out, Mat4A *m, Vec3 *v, Vec3 *a
 {
     Mat4A t;
     Effect *c = EffectContext_GetEffect();
-    int kind = func_089560EC(o->shapeKeys);
-    int mode = func_089560E0(o->shapeKeys);
+    int kind = func_089560EC(o->directionKeys);
+    int mode = func_089560E0(o->directionKeys);
     Vfpu_Mat4Identity(&t);
     switch (kind) {
         case 0:
