@@ -43,7 +43,7 @@ match and still be wrong, so check what each file's struct is first.
 |---|---|---|---|---|---|---|
 | B1 | 088BD700-088D5C00 | Dungeon UI | 234 | 239 | 682 | done: 9 / 111 / 413 left |
 | B2 | 088D5C00-088E0000 | Events and field gimmicks | 169 | 126 | 271 | done: 5 / 64 / 142 left |
-| B3 | 088E0000-08900000 | Engine: heaps, fonts, text, textures, camera, models | 420 | 327 | 747 | done: 0 / 153 / 17 left |
+| B3 | 088E0000-08900000 | Engine: heaps, fonts, text, textures, camera, models | 420 | 327 | 747 | done: 0 / 154 / 17 left |
 | B4 | 08900000-0891A000 | Engine: files, pad, sound, movies, saves | 391 | 307 | 484 | done: 4 / 148 / 227 left |
 | B5 | 0891A000-0893AE00 | Script opcodes and script VM | 36 | 74 | 351 | done: 1 / 40 / 262 left |
 | B6 | 0893AE00-08959000 | Dialog box, 3D asset loaders, backlog | 581 | 327 | 768 | done: 2 / 213 / 34 left |
@@ -52,7 +52,7 @@ match and still be wrong, so check what each file's struct is first.
 | | | **Total** | **2646** | **1842** | **3992** | |
 
 The counts in range B are from the start of the work; Status gives what is left in the same three columns (in total 42 functions,
-921 files and 1238 field uses). What is left is there for a reason, and none of it blocks work on other packets:
+922 files and 1238 field uses). What is left is there for a reason, and none of it blocks work on other packets:
 
 - Functions still called `func_...` have no string, caller or data that proves what they do.
 - Private structs stay where inline methods, constructors, bit-fields or templates decide the match, where the shared type gives
