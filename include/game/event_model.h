@@ -10,9 +10,9 @@ typedef struct EventModel {
     void *vtable;
     void *obj;
     int state;
-    int f50;
-    int f54;
-    int f58;
+    int texBank;
+    int layoutRes;
+    int resTable;
 } EventModel;
 
 #endif

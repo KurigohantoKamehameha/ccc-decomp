@@ -20,9 +20,9 @@ extern "C" void Event_PlayCamera(Event *o, int idx)
         GameCamera *c = g_Camera;
         int flag = 0;
         GameCamera_SetMode(c, 12, 0);
-        c->f55C = target;
-        c->f558 = zero;
-        c->f560 = 0;
+        c->camAnim = target;
+        c->camAnimTime = zero;
+        c->camAnimPaused = 0;
         c->f561 = flag;
         c->moveTarget = pos;
         c->moveYaw = zero;

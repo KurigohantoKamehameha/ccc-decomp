@@ -5,7 +5,7 @@ void FieldScene_StartFadeIn(FieldScene *o)
 {
     int t = o->fadeTime;
     if (t > 0) {
-        if (!o->f1FC) {
+        if (!o->whiteFade) {
             ScreenFx_StartFieldFade(0xFF000000, 0, t);
             return;
             return;

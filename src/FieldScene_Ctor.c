@@ -38,7 +38,7 @@ FieldScene *FieldScene_Ctor(FieldScene *o, unsigned char k)
     o->f1F1 = 0;
     o->fadeState = 0;
     o->fadeTime = 0;
-    o->f1FC = 0;
+    o->whiteFade = 0;
     o->f200 = 0;
     return o;
 }

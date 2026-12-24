@@ -19,32 +19,32 @@ typedef struct GfxPolyCmd {
 typedef struct GfxCircleCmd {
     int type;
     struct GfxCircleCmd *next;
-    float f8;
-    float fC;
-    float f10;
-    float f14;
-    float f18;
-    int f1C;
-    int f20;
-    int f24;
-    unsigned int f28;
-    unsigned int f2C;
+    float centerX;
+    float centerY;
+    float scaleX;
+    float scaleY;
+    float radius;
+    int segments;
+    int texture;
+    int blend;
+    unsigned int centerColor;
+    unsigned int edgeColor;
 } GfxCircleCmd;
 
 typedef struct GfxRingCmd {
     int type;
     struct GfxRingCmd *next;
-    float f8;
-    float fC;
-    float f10;
-    float f14;
-    float f18;
-    float f1C;
-    int f20;
-    int f24;
-    int f28;
-    int f2C;
-    int f30;
+    float centerX;
+    float centerY;
+    float scaleX;
+    float scaleY;
+    float radius;
+    float radius2;
+    int segments;
+    int texture;
+    int blend;
+    int color;
+    int color2;
 } GfxRingCmd;
 
 typedef struct GfxRectCmd {

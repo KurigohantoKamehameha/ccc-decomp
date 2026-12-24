@@ -59,9 +59,9 @@ void CharaViewer_Draw(CharaViewer *s) {
     sceGuSetMatrix(1, &view);
     Vfpu_Mat4Identity(&world);
     Vfpu_Mat4Identity(&scale);
-    scale.m[0][0] = s->f50;
-    scale.m[1][1] = s->f54;
-    scale.m[2][2] = s->f58;
+    scale.m[0][0] = s->scaleX;
+    scale.m[1][1] = s->scaleY;
+    scale.m[2][2] = s->scaleZ;
     Vfpu_Mat4Mul(&world, &world, &scale);
     sceVfpuMatrix4RotY(&world, &world, s->angle);
     func_08998CAC(&world, &world, ((Vec3WA *)&s->x));

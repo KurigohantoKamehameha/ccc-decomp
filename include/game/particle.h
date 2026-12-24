@@ -28,9 +28,9 @@ typedef struct Particle {
     char pad11C[0x18];
     Vec3 rotation;
     char pad140[0x10];
-    float f150;
-    float f154;
-    float f158;
+    float lightRed;
+    float lightGreen;
+    float lightBlue;
     char pad15C[0x4];
     unsigned char red;
     unsigned char green;
@@ -39,7 +39,7 @@ typedef struct Particle {
     char pad164[0x14];
     Vec3 force;
     float f184;
-    float f188;
+    float forceAngle;
     char pad18C[0x4];
     char f190[8];
     Vec3 offset;

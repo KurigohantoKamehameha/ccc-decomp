@@ -8,9 +8,9 @@ CharaViewer *CharaViewer_Ctor(CharaViewer *o)
 {
     List_Init(o, 0);
     o->vtable = CharaViewer_vtable;
-    o->f50 = 1.5f;
-    o->f54 = 1.5f;
-    o->f58 = 1.5f;
+    o->scaleX = 1.5f;
+    o->scaleY = 1.5f;
+    o->scaleZ = 1.5f;
     o->f5C = 1.0f;
     o->x = 350.0f;
     o->y = 10.0f;

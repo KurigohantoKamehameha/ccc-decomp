@@ -19,7 +19,7 @@ int FieldObj_Update(struct FieldObj *s) {
         return 1;
     }
     g_ScriptContext.object = s;
-    g_ScriptContext.actor = (struct Actor *)(s->f1B8);
+    g_ScriptContext.actor = (struct Actor *)(s->actor);
     res = Script_Update((Script *)s, 0);
     if (s->attachActorId >= 0) {
         void *p = Actor_FindById();

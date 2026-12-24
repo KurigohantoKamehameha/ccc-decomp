@@ -10,10 +10,10 @@ void EventRes_LoadPendingMotions(EventRes *o)
 {
     int i;
     for (i = 0; i < 15; i++) {
-        if (strlen(o->memories[i].name)) {
-            if (EventRes_AddMotion(o, o->memories[i].name, o->memories[i].id)) {
-                memset(o->memories[i].name, 0, 0x80);
-                o->memories[i].id = -1;
+        if (strlen(o->pakNames[i].name)) {
+            if (EventRes_AddMotion(o, o->pakNames[i].name, o->pakNames[i].id)) {
+                memset(o->pakNames[i].name, 0, 0x80);
+                o->pakNames[i].id = -1;
             }
         }
     }

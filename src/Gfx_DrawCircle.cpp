@@ -8,15 +8,15 @@ extern "C" int Gfx_DrawCircle(int a, int b, int c, int d, int layer, int pri, fl
         return 0;
     GfxCmd_Push(cmd, layer, pri);
     cmd->type = 5;
-    cmd->f8 = x0;
-    cmd->fC = y0;
-    cmd->f10 = x1;
-    cmd->f14 = y1;
-    cmd->f18 = x2;
-    cmd->f1C = a;
-    cmd->f20 = d;
-    cmd->f24 = c;
-    cmd->f2C = b;
-    cmd->f28 = b;
+    cmd->centerX = x0;
+    cmd->centerY = y0;
+    cmd->scaleX = x1;
+    cmd->scaleY = y1;
+    cmd->radius = x2;
+    cmd->segments = a;
+    cmd->texture = d;
+    cmd->blend = c;
+    cmd->edgeColor = b;
+    cmd->centerColor = b;
     return 1;
 }

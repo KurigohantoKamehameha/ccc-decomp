@@ -7,7 +7,7 @@
 
 typedef struct Poem {
     char pad0[0x34];
-    unsigned char f34;
+    unsigned char done;
     char pad35[0xF];
     void *vtable;
     char pad48[0x8];
@@ -17,7 +17,7 @@ typedef struct Poem {
     char padC4[0x9];
     unsigned char fCD;
     char padCE[0x2];
-    void * fD0;
+    void * file;
     char padD4[0x3C];
     char voicePlayer[0x30];
     int phase;

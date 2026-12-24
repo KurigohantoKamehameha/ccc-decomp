@@ -54,7 +54,7 @@ Entry *Mob_StartAnim(Mob *o, int pack, int id, int frame) {
             memcpy(((Mat44A *)&o->matrix), &b, sizeof(Mat44A));
         }
         o->anim = (void *)e;
-        o->animIndex = id; o->time = frame << 8; o->packIndex = pack; o->f2C = -1; o->extraFrames = 0;
+        o->animIndex = id; o->time = frame << 8; o->packIndex = pack; o->extraFromKey = -1; o->extraFrames = 0;
         if (((Entry *)o->anim)) for (i = 0; i < m->taskCount; i++) {
             Part *p = &((Part *)m->tasks)[i];
             if (p->flags & 1) {

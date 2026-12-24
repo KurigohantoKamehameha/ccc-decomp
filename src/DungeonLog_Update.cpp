@@ -29,20 +29,20 @@ extern "C" void DungeonLog_Update(DungeonHud *s)
         Mob_Update(((Mob *)s->mob));
         Mob_UpdateParts(((Mob *)s->mob)->layout, 0, 0, 0);
         if (((Mob *)s->mob)->flags & 2) {
-            s->f1394 = 0;
+            s->logLineTime = 0;
             s->lineVisible++;
         }
         break;
     case 2: {
         bool waiting = false;
         int playing = Sound_GetAt3State(1);
-        if (s->lineTime == -3 || s->lineTime == -2 || s->lineTime == -1 || s->f1394 >= s->lineTime) {
+        if (s->lineTime == -3 || s->lineTime == -2 || s->lineTime == -1 || s->logLineTime >= s->lineTime) {
             if (s->lineTimer == -1) {
                 if (s->lineTime == -1 && Sound_IsChannelStarted(g_Sound, 1)) break;
                 if (s->lineTime == -2 && (playing || Sound_IsChannelStarted(g_Sound, 1))) break;
                 if (s->lineTime == -3 && (playing || Sound_IsChannelStarted(g_Sound, 1))) break;
                 if (s->lineTime == -2) {
-                    s->f1394 = 0;
+                    s->logLineTime = 0;
                     s->lineTime = 15;
                     break;
                 }
@@ -52,7 +52,7 @@ extern "C" void DungeonLog_Update(DungeonHud *s)
                 waiting = true;
             }
             if (DungeonLog_Pop(s)) {
-                s->f1394 = 0;
+                s->logLineTime = 0;
                 if (s->lineVoice != -1 && g_Save.f44) PlayVoice(s->lineVoice, 0);
                 if (!g_Save.f44 && s->lineTime < 0) s->lineTimer = 90;
                 break;
@@ -75,7 +75,7 @@ extern "C" void DungeonLog_Update(DungeonHud *s)
             } else {
                 done = 1;
             }
-            if (done) s->f1394++;
+            if (done) s->logLineTime++;
         }
         break;
     }

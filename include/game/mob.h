@@ -32,7 +32,7 @@ typedef struct Mob {
     int time;
     int step;
     float scale;
-    int f2C;
+    int extraFromKey;
     int extraFrames;
     char pad34[0xC];
     Mat4 matrix;

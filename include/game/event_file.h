@@ -10,28 +10,28 @@ typedef struct EventFile {
     int id;
 } EventFile;
 
-typedef struct EventMemory {
+typedef struct EventPakName {
     char name[128];
     int id;
-} EventMemory;
+} EventPakName;
 
 typedef struct EventHandle {
     int handle;
     int id;
 } EventHandle;
 
-typedef struct EventTexture {
+typedef struct EventPicture {
     int bank;
     char name[0x5C];
     int id;
     char pad64[0xC];
-} EventTexture;
+} EventPicture;
 
-typedef struct EventMotionPak {
+typedef struct EventEffectFile {
     int pak;
     void *data;
     int id;
-} EventMotionPak;
+} EventEffectFile;
 
 typedef struct EventModelEntry {
     int f0;
@@ -39,11 +39,11 @@ typedef struct EventModelEntry {
     int id;
 } EventModelEntry;
 
-typedef struct EventPicture {
-    int f0;
-    int f4;
+typedef struct EventMotion {
+    int slot;
+    int actorId;
     char name[0x40];
     int id;
-} EventPicture;
+} EventMotion;
 
 #endif

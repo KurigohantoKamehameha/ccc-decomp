@@ -47,7 +47,7 @@ typedef struct FieldScene {
     char pad1F2[0x2];
     int fadeState;
     int fadeTime;
-    int f1FC;
+    int whiteFade;
     unsigned char f200;
     char pad201[0x3];
 } FieldScene;

@@ -32,9 +32,9 @@ typedef struct GameCamera {
     char pad3C0[0x14];
     int f3D4;
     char pad3D8[0x180];
-    float f558;
-    int f55C;
-    unsigned char f560;
+    float camAnimTime;
+    int camAnim;
+    unsigned char camAnimPaused;
     unsigned char f561;
     char pad562[0xE];
     Vec3W moveTarget;

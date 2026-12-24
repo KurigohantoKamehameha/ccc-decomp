@@ -13,9 +13,9 @@ void Particle_AddLight(Particle *o) {
     Vec3 v, c;
     float s = o->scale.x;
     if (o->scale.x != 0.0f) {
-        int r = o->red * o->f150;
-        int g = o->green * o->f154;
-        int b = o->blue * o->f158;
+        int r = o->red * o->lightRed;
+        int g = o->green * o->lightGreen;
+        int b = o->blue * o->lightBlue;
         { int r1 = MIN(MAX(r, 0), 255); int g1 = MIN(MAX(g, 0), 255); int b1 = MIN(MAX(b, 0), 255);
         c.x = r1 * (1.0f / 255.0f); c.y = g1 * (1.0f / 255.0f); c.z = b1 * (1.0f / 255.0f); }
         { float q = o->scale.x * o->scale.x; Particle_GetWorldPos(o, &v); Effect_AddLight(EffectContext_GetEffect(), &v, &c, q); }

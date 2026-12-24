@@ -15,42 +15,42 @@ inline void Del(Task *&p) { if (p) { delete p; p = 0; } }
 inline void Del2(Task *p) { if (p) delete p; }
 extern "C" void EventRes_ReleaseAll(EventRes *r, unsigned char ev)
 {
-    if (r->f2CEC > 0) {
-        g_Camera->f55C = 0;
-        for (int i = 0; i < 10; i++) {
-            if (r->f2B40[i].handle) {
-                CamBank_Delete(r->f2B40[i].handle);
-                r->f2B40[i].handle = 0;
-            }
-        }
-        r->f2CEC = 0;
-    }
     if (r->camBankCount > 0) {
-        for (int i = 0; i < 20; i++) {
-            if (r->camBanks[i].handle >= 0) {
-                Sound_FreeBank(g_Sound, r->camBanks[i].handle);
-                r->camBanks[i].handle = -1;
+        g_Camera->camAnim = 0;
+        for (int i = 0; i < 10; i++) {
+            if (r->camBanks[i].handle) {
+                CamBank_Delete(r->camBanks[i].handle);
+                r->camBanks[i].handle = 0;
             }
         }
         r->camBankCount = 0;
     }
-    if (r->motionPakCount > 0) {
-        for (int i = 0; i < 15; i++) {
-            if (r->motionPaks[i].data) {
-                EffectSystem_RemovePack(r->motionPaks[i].data);
-                File_Free(r->motionPaks[i].data);
-                r->motionPaks[i].data = 0;
+    if (r->soundBankCount > 0) {
+        for (int i = 0; i < 20; i++) {
+            if (r->soundBanks[i].handle >= 0) {
+                Sound_FreeBank(g_Sound, r->soundBanks[i].handle);
+                r->soundBanks[i].handle = -1;
             }
         }
-        r->motionPakCount = 0;
+        r->soundBankCount = 0;
     }
-    if (r->pictureCount > 0) {
+    if (r->effectFileCount > 0) {
         for (int i = 0; i < 15; i++) {
-            int n = r->pictures[i].f4;
+            if (r->effectFiles[i].data) {
+                EffectSystem_RemovePack(r->effectFiles[i].data);
+                File_Free(r->effectFiles[i].data);
+                r->effectFiles[i].data = 0;
+            }
+        }
+        r->effectFileCount = 0;
+    }
+    if (r->motionCount > 0) {
+        for (int i = 0; i < 15; i++) {
+            int n = r->motions[i].actorId;
             if (n >= 0) {
                 A *a = Actor_FindById(n);
                 if (a && CharaData_Find(a->f14)) {
-                    int k = r->pictures[i].f0;
+                    int k = r->motions[i].slot;
                     if (ev) {
                         for (int j = 0; j < a->f8DC->f8[k]->count; j++) {
                             if (Mid(a) == ((Id *)a->f8DC->f8[k]->motions)[j].f4) {
@@ -63,12 +63,12 @@ extern "C" void EventRes_ReleaseAll(EventRes *r, unsigned char ev)
                     a->f8DC->f8[k] = 0;
                 }
             }
-            r->pictures[i].f4 = -1;
-            memset(r->pictures[i].name, 0, 0x40);
-            r->pictures[i].f0 = -1;
-            r->pictures[i].id = -1;
+            r->motions[i].actorId = -1;
+            memset(r->motions[i].name, 0, 0x40);
+            r->motions[i].slot = -1;
+            r->motions[i].id = -1;
         }
-        r->pictureCount = 0;
+        r->motionCount = 0;
     }
     if (r->textureCount > 0) {
         for (int i = 0; i < 15; i++) {
@@ -79,14 +79,14 @@ extern "C" void EventRes_ReleaseAll(EventRes *r, unsigned char ev)
         }
         r->textureCount = 0;
     }
-    if (r->textureBankCount > 0) {
+    if (r->pictureCount > 0) {
         for (int i = 0; i < 10; i++) {
-            if (r->textureBanks[i].bank >= 0) {
-                TexBank_Free(r->textureBanks[i].bank);
-                r->textureBanks[i].bank = -1;
+            if (r->pictures[i].bank >= 0) {
+                TexBank_Free(r->pictures[i].bank);
+                r->pictures[i].bank = -1;
             }
         }
-        r->textureBankCount = 0;
+        r->pictureCount = 0;
     }
     if (r->modelCount > 0) {
         for (int i = 0; i < 10; i++) {
@@ -112,15 +112,15 @@ extern "C" void EventRes_ReleaseAll(EventRes *r, unsigned char ev)
         r->actorCount = 0;
     }
     for (int i = 0; i < 15; i++) {
-        if (r->handles[i].handle) {
-            File_Free((void *)r->handles[i].handle);
-            r->handles[i].handle = 0;
-            r->handles[i].id = -1;
+        if (r->paks[i].handle) {
+            File_Free((void *)r->paks[i].handle);
+            r->paks[i].handle = 0;
+            r->paks[i].id = -1;
         }
     }
-    r->handleCount = 0;
+    r->pakCount = 0;
     for (int i = 0; i < 15; i++) {
-        memset(r->memories[i].name, 0, 0x80);
-        r->memories[i].id = -1;
+        memset(r->pakNames[i].name, 0, 0x80);
+        r->pakNames[i].id = -1;
     }
 }

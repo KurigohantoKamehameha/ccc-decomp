@@ -9,10 +9,10 @@ void EventRes_AttachMotions(EventRes *o, A *a)
 {
     int i;
     for (i = 0; i < 15; i++) {
-        if (o->pictures[i].f4 == a->f14) {
+        if (o->motions[i].actorId == a->f14) {
             int v;
-            CharaData_GetMotionPak(CharaData_Find(), o->pictures[i].f0, &v, o->pictures[i].name, 0, 0);
-            MotionSet_SetPak(a->f8DC, o->pictures[i].f0, v);
+            CharaData_GetMotionPak(CharaData_Find(), o->motions[i].slot, &v, o->motions[i].name, 0, 0);
+            MotionSet_SetPak(a->f8DC, o->motions[i].slot, v);
         }
     }
 }

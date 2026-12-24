@@ -5,7 +5,7 @@
 #include "game/save.h"
 #include "game/field_scene.h"
 #include "game/bg_field.h"
-#include "game/field_obj.h"
+#include "game/effect.h"
 
 extern ScriptContext g_ScriptContext;
 extern void *g_Sound;
@@ -28,7 +28,7 @@ char *FieldAsset_GetModel(int a);
 void PaletteAnim_Update(char *p);
 void PaletteAnim_Apply(char *p);
 void PaletteAnim_Restore(char *p);
-FieldObj *FieldEffect_Attach(void *a, int b, int c, int d, float f);
+Effect *FieldEffect_Attach(void *a, int b, int c, int d, float f);
 void BgField_SetCurrentModelScroll(int a, float f);
 void Field_ShowObjectiveBriefly(void);
 void Field_HideObjective(void);
@@ -167,12 +167,12 @@ int *ScriptOp_Field(Script *s)
         int y = s->pc[4];
         int z = s->pc[6];
         void *act;
-        FieldObj *o;
+        Effect *o;
         s->pc += 7;
         act = Actor_FindByName(s->pc);
         o = 0;
         if (act) o = FieldEffect_Attach(act, x, y, z, -1.0f);
-        if (o && (g_ScriptContext.effectFlags & 0x20)) o->fC = (float)g_ScriptContext.effectTime;
+        if (o && (g_ScriptContext.effectFlags & 0x20)) o->time = (float)g_ScriptContext.effectTime;
         g_ScriptContext.effectTime = 0;
         g_ScriptContext.effectFlags &= ~0x20;
         SKIP();
@@ -404,7 +404,7 @@ int *ScriptOp_Field(Script *s)
         if (f) {
             f->fadeState = *p4;
             f->fadeTime = *p5;
-            f->f1FC = *p3;
+            f->whiteFade = *p3;
         }
         break;
     }

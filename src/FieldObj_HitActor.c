@@ -10,7 +10,7 @@ void FieldObj_HitActor(FieldObj *b, Actor *a)
 {
     int st = 0, fl = 0;
     if (((int)a->flags) & 0x10000) return;
-    if (Actor_HasHitId(a, b->fF8)) return;
+    if (Actor_HasHitId(a, b->serial)) return;
     if (a->kind && !CharaId_IsEnemy(a->id)) return;
     if (strstr(a->name, D_089BDBCC)) return;
     if ((b->flags & 0x400000) && a->group) return;
@@ -18,14 +18,14 @@ void FieldObj_HitActor(FieldObj *b, Actor *a)
         if (!Actor_IsTargetable(a, 1)) return;
         if (a->id == 0x72) return;
     }
-    if (b->f10C != -1) {
-        int d = Actor_ApplyHpMpEffect(a, b->f10C, b->f110, b->f11C);
+    if (b->effectKind != -1) {
+        int d = Actor_ApplyHpMpEffect(a, b->effectKind, b->effectAmount, b->effectParam);
         DungeonDamage_Show(((char *)&a->position), d, -1, 0, 0);
-        if ((((int)a->flags) & 0x4000) && a->partner) { d = Actor_ApplyHpMpEffect(a->partner, b->f10C, b->f110, b->f11C); DungeonDamage_Show(((char *)&a->partner->position), d, -1, 0, 0); }
+        if ((((int)a->flags) & 0x4000) && a->partner) { d = Actor_ApplyHpMpEffect(a->partner, b->effectKind, b->effectAmount, b->effectParam); DungeonDamage_Show(((char *)&a->partner->position), d, -1, 0, 0); }
     }
-    switch (b->f10C) {
+    switch (b->effectKind) {
         case -1:
-        if (((Actor *)b->f1B8)) {
+        if (((Actor *)b->actor)) {
             if (!func_0882AD94(a)) {
                 if (!a->kind) {
                     Chara_AddMpRatio(a, -0.13f);
@@ -40,7 +40,7 @@ void FieldObj_HitActor(FieldObj *b, Actor *a)
                 st = 9;
                 fl = 0x20;
             } else {
-                Actor_SwapWithPartner(((char *)&b->position), ((char *)&((Actor *)b->f1B8)->position), a);
+                Actor_SwapWithPartner(((char *)&b->position), ((char *)&((Actor *)b->actor)->position), a);
                 FieldTrap_ShowHit(a);
                 fl = 0x8000;
             }
@@ -50,7 +50,7 @@ void FieldObj_HitActor(FieldObj *b, Actor *a)
         case 0x1D:
         st = 1;
         fl = 0x20;
-        switch (b->fFC) {
+        switch (b->hitKind) {
             case 0: st = 0x11; break;
             case 1: st = 0x21; break;
         }
@@ -82,7 +82,7 @@ void FieldObj_HitActor(FieldObj *b, Actor *a)
                         Actor_SetAction(a, 0x11, 0);
                     }
                     goto end;
-                } else if (((Actor *)b->f1B8) && !((Actor *)b->f1B8)->group && (FieldStatus_GetFlags() & 0x80)) {
+                } else if (((Actor *)b->actor) && !((Actor *)b->actor)->group && (FieldStatus_GetFlags() & 0x80)) {
                     a->fE4 = 0xE1;
                     st |= 0x40;
                     FieldTrap_SpawnStan(a);
@@ -105,5 +105,5 @@ void FieldObj_HitActor(FieldObj *b, Actor *a)
     if (b->flags & 0x4000000) a->f4C |= 0x80;
     else if (b->flags & 0x400000) a->f4C |= 0x40;
     b->flags |= 0x200;
-    Actor_AddHitId(a, b->fF8);
+    Actor_AddHitId(a, b->serial);
 }

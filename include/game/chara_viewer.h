@@ -7,9 +7,9 @@ typedef struct CharaViewer {
     char pad0[0x44];
     void *vtable;
     char pad48[0x8];
-    float f50;
-    float f54;
-    float f58;
+    float scaleX;
+    float scaleY;
+    float scaleZ;
     float f5C;
     float x;
     float y;

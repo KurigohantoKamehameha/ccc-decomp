@@ -5,7 +5,7 @@
 
 typedef struct MsgDialog {
     unsigned char active;
-    unsigned char f1;
+    unsigned char finished;
     char pad2[0x2];
     char params[576];
     int f244;

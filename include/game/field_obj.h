@@ -27,13 +27,13 @@ typedef struct FieldObj {
     unsigned int flags;
     unsigned int drawFlags;
     int markerId;
-    int fF8;
-    int fFC;
+    int serial;
+    int hitKind;
     char pad100[0xC];
-    int f10C;
-    int f110;
+    int effectKind;
+    int effectAmount;
     char pad114[0x8];
-    int f11C;
+    int effectParam;
     char name[32];
     char name2[32];
     int attachActorId;
@@ -48,7 +48,7 @@ typedef struct FieldObj {
     float alpha;
     float alphaFrom;
     float alphaTo;
-    int f1B8;
+    int actor;
     char pad1BC[0x4];
     Vec3WA moveTarget;
     int fadeFrame;

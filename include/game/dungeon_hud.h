@@ -19,7 +19,7 @@ typedef struct DungeonHud {
     int logTimes[32];
     int logVoices[32];
     int logWrite;
-    int f1394;
+    int logLineTime;
     int logCount;
     int lineTime;
     int lineTimer;

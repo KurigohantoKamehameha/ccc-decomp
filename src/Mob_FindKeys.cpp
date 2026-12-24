@@ -19,7 +19,7 @@ extern "C" void Mob_FindKeys(Mob *s, Track *track, int idx, void **prev, void **
         for (i = 0; i < n; i++) {
             WideKey *timed = KeyAt<WideKey>(keys, i);
             WideKey *k = &keys[i];
-            if (i >= s->f2C) {
+            if (i >= s->extraFromKey) {
                 if ((timed->time + s->extraFrames) << 8 >= time) {
                     b = k;
                     b0 = s->extraFrames;
@@ -38,7 +38,7 @@ extern "C" void Mob_FindKeys(Mob *s, Track *track, int idx, void **prev, void **
         for (i = 0; i < n; i++) {
             int t = c->keys[i].time;
             Key *k = &c->keys[i];
-            if (i >= s->f2C) {
+            if (i >= s->extraFromKey) {
                 if ((t + s->extraFrames) << 8 >= time) {
                     b = k;
                     b0 = s->extraFrames;

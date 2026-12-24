@@ -8,16 +8,16 @@ extern "C" int Gfx_DrawRing(int a, int b, int c, int d, int layer, int pri, floa
         return 0;
     GfxCmd_Push(cmd, layer, pri);
     cmd->type = 6;
-    cmd->f8 = x0;
-    cmd->fC = y0;
-    cmd->f10 = x1;
-    cmd->f14 = y1;
-    cmd->f18 = x2;
-    cmd->f1C = y2;
-    cmd->f20 = a;
-    cmd->f24 = d;
-    cmd->f28 = c;
-    cmd->f30 = b;
-    cmd->f2C = b;
+    cmd->centerX = x0;
+    cmd->centerY = y0;
+    cmd->scaleX = x1;
+    cmd->scaleY = y1;
+    cmd->radius = x2;
+    cmd->radius2 = y2;
+    cmd->segments = a;
+    cmd->texture = d;
+    cmd->blend = c;
+    cmd->color2 = b;
+    cmd->color = b;
     return 0;
 }

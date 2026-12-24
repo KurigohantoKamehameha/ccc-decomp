@@ -16,9 +16,9 @@ extern "C" void Event_PlayCameraAt(Event *o, int idx, Vec3W *pos, float yaw)
         GameCamera *c = g_Camera;
         int flag = 0;
         GameCamera_SetMode(c, 12, 0);
-        c->f55C = target;
-        c->f558 = 0.0f;
-        c->f560 = 0;
+        c->camAnim = target;
+        c->camAnimTime = 0.0f;
+        c->camAnimPaused = 0;
         c->f561 = flag;
         c->moveTarget = *pos;
         c->moveYaw = yaw;

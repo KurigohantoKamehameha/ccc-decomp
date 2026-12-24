@@ -20,10 +20,10 @@ int EventRes_AddMotion(EventRes *m, const char *name, int arg)
 {
     int idx, i, j, k, kind, found;
     Actor *a;
-    if (m->pictureCount >= 15) return 0;
+    if (m->motionCount >= 15) return 0;
     idx = 0;
     for (k = 0; k < 15; k++) {
-        if (m->pictures[k].f4 < 0) break;
+        if (m->motions[k].actorId < 0) break;
         idx++;
     }
     a = Actor_FindByMotionPath(name);
@@ -34,27 +34,27 @@ int EventRes_AddMotion(EventRes *m, const char *name, int arg)
     if (kind < 0) return 1;
     if (a) {
         int t;
-        m->pictures[idx].f0 = kind;
-        m->pictures[idx].f4 = a->id;
-        m->pictures[idx].id = arg;
+        m->motions[idx].slot = kind;
+        m->motions[idx].actorId = a->id;
+        m->motions[idx].id = arg;
         CharaData_GetMotionPak(CharaData_Find(a->id), kind, &t, name, 0, 1);
         MotionSet_SetPak(a->f8DC, kind, t);
-        sprintf(m->pictures[idx].name, D_089BD720, name);
-        m->pictureCount++;
+        sprintf(m->motions[idx].name, D_089BD720, name);
+        m->motionCount++;
         return 1;
     }
     found = 0;
     for (j = 0; j < 15; j++) {
-        if (strcmp(m->memories[j].name, name) == 0) {
+        if (strcmp(m->pakNames[j].name, name) == 0) {
             found = 1;
             break;
         }
     }
     if (!found) {
         for (i = 0; i < 15; i++) {
-            if (!strlen(m->memories[i].name)) {
-                memcpy(m->memories[i].name, name, 0x80);
-                m->memories[i].id = arg;
+            if (!strlen(m->pakNames[i].name)) {
+                memcpy(m->pakNames[i].name, name, 0x80);
+                m->pakNames[i].id = arg;
                 break;
             }
         }
