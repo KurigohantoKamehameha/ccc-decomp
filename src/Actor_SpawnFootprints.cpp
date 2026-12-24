@@ -1,6 +1,7 @@
 #include "game/actor_funcs.h"
 #include "game/mat4_axes.h"
 #include "game/save.h"
+#include "game/game_flags.h"
 
 extern "C" {
 void *BgField_Get(void);
@@ -21,8 +22,16 @@ void Vfpu_Mat4Translate(Mat4Axes *, Mat4Axes *, Vec4A *);
 void Vfpu_Mat4Mul(Mat4Axes *, Mat4Axes *, Mat4Axes *);
 }
 
-inline float Fabs(float v) { return __builtin_allegrex_abs_s(v); }
-inline bool LeavesFootprints(GameState *s) { return s->area != 0x9C && s->area != 0x9D; }
+inline float Fabs(float v)
+{
+    return __builtin_allegrex_abs_s(v);
+}
+
+inline bool LeavesFootprints(GameState *s)
+{
+    return s->area != 0x9C && s->area != 0x9D;
+}
+
 void Actor_SpawnFootprints(Actor *actor, int air, unsigned char step)
 {
     bool allowed = true, blocked = false, visible = true;
@@ -38,7 +47,7 @@ void Actor_SpawnFootprints(Actor *actor, int air, unsigned char step)
     void *bg = BgField_Get();
     if (bg && BgField_IsHidden(bg))
         return;
-    if ((g_GameState.flags & 0x40) && Chara_GetKind(actor) == 2)
+    if ((g_GameState.flags & GAME_DUNGEON) && Chara_GetKind(actor) == 2)
         return;
     if (!Event_IsActive() && actor->kind >= 4)
         visible = false;
@@ -79,7 +88,7 @@ void Actor_SpawnFootprints(Actor *actor, int air, unsigned char step)
         }
         if (limit <= offset)
             continue;
-        if (visible && !actor->footprintDelay && (g_GameState.flags & 0x40) && allowed) {
+        if (visible && !actor->footprintDelay && (g_GameState.flags & GAME_DUNGEON) && allowed) {
             if (air || (actor->onGround && !blocked)) {
                 Vfpu_Mat4Identity(&matrix);
                 if (actor->onGround) {

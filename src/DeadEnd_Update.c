@@ -1,5 +1,6 @@
 #include "game/save.h"
 #include "game/dead_end.h"
+#include "game/game_flags.h"
 extern void DeadEnd_CallState(void *, DeadEnd *);
 extern void DeadEnd_Close(void);
 extern int GameFlow_Get(void);
@@ -12,7 +13,7 @@ void DeadEnd_Update(DeadEnd *end)
     if (s->finished == 1) {
         DeadEnd_Close();
         if (end->kind == 0 || end->kind == 1 || end->kind == 2) {
-            g_GameState.flags |= 0x40000000;
+            g_GameState.flags |= GAME_DEAD_END;
             GameFlow_RequestNext(GameFlow_Get());
         }
     }

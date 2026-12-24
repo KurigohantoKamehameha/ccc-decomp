@@ -1,6 +1,7 @@
 #include "game/actor_funcs.h"
 
 extern Actor g_ActorMgr[4];
+
 void ActorMgr_SetNoCollideEnemies(int on)
 {
     int i;
@@ -8,10 +9,12 @@ void ActorMgr_SetNoCollideEnemies(int on)
         ActorLink *h = &g_ActorMgr[i].node;
         ActorLink *n;
         for (n = h->next; n != h; n = n->next) {
-            Actor *a = n->actor;
-            if (a->id >= 0x39 && a->id < 0x98 && !a->name[0]) {
-                if (on) a->stateFlags |= ACTOR_STATE_DISABLED;
-                else a->stateFlags &= ~ACTOR_STATE_DISABLED;
+            Actor *actor = n->actor;
+            if (actor->id >= 0x39 && actor->id < 0x98 && !actor->name[0]) {
+                if (on)
+                    actor->stateFlags |= ACTOR_STATE_DISABLED;
+                else
+                    actor->stateFlags &= ~ACTOR_STATE_DISABLED;
             }
         }
     }

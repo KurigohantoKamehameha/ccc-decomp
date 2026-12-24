@@ -1,6 +1,7 @@
 #include "game/vec.h"
 #include "game/game_camera.h"
 #include "game/actor_funcs.h"
+#include "game/game_flags.h"
 typedef struct {
     float fieldDistance;
     float fieldEyeHeight;
@@ -27,7 +28,7 @@ void FieldScene_ResetCamera(int *obj) {
     rot.x = 0.0f;
     rot.y = 0.0f;
     rot.z = 0.0f;
-    if (g_GameState.flags & 0x40) {
+    if (g_GameState.flags & GAME_DUNGEON) {
         g_Camera->smoothDistance = g_Camera->distance = g_CameraParams->dungeonDistance;
         g_Camera->eyeHeight = g_CameraParams->dungeonEyeHeight;
         g_Camera->targetHeight = g_CameraParams->dungeonTargetHeight;

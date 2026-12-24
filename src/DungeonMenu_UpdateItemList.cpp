@@ -2,6 +2,7 @@ extern "C" {
 #include "game/pad.h"
 #include "game/actor_funcs.h"
 #include "game/dungeon_menu.h"
+#include "game/actor_actions.h"
 struct Item { int a, b; };
 
 extern void *g_Sound;
@@ -105,7 +106,7 @@ void DungeonMenu_UpdateItemList(DungeonMenu *s)
                     a->usedItemCategory = item->a;
                     a->usedItemId = item->b;
                     int v = (int)(0.5f * MotionSet_GetLength(a->motionSet, -1, 0x5DC));
-                    Actor_SetAction(a, 10, 1);
+                    Actor_SetAction(a, ACTION_USE_ITEM, 1);
                     if (v == 0)
                         v = 45;
                     ActorMgr_RequestHidden(a, v, 1);

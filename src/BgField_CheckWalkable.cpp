@@ -2,6 +2,7 @@
 #include "game/vec.h"
 #include "game/bg_field.h"
 #include "game/field_model.h"
+#include "game/game_flags.h"
 typedef struct Prop { FieldModel *res; int f4; int flags; int fC; Vec3 rot; int f1C; Vec3 pos; int f2C; } Prop;
 typedef struct Door { FieldModel *res; int f4; int flags; int fC; float angle; int f14[3]; Vec3 pos; char p2C[0x234]; } Door;
 
@@ -18,7 +19,7 @@ char *strstr(const char *, const char *);
 int BgField_CheckWalkable(BgField *self, Vec3 *pos, float radius)
 {
     float minX, minZ, maxX, maxZ;
-    if (!(((int)g_GameState.flags) & 0x40)) return -1;
+    if (!(((int)g_GameState.flags) & GAME_DUNGEON)) return -1;
     if (!self->map) return -1;
     {
         Prop *p = BgField_PartsBegin(self);

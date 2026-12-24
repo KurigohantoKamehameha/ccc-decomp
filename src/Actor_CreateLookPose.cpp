@@ -2,10 +2,19 @@
 #include "game/funcs.h"
 #include "game/look_pose.h"
 
-struct NewLookPose : LookPose { NewLookPose(); };
+struct NewLookPose : LookPose {
+    NewLookPose();
+};
 
-inline void *operator new(unsigned size) { return Mem_New(size); }
-inline void *operator new(unsigned, void *place) { return place; }
+inline void *operator new(unsigned size)
+{
+    return Mem_New(size);
+}
+
+inline void *operator new(unsigned, void *place)
+{
+    return place;
+}
 
 extern "C" {
 int CharaId_IsMaster(int);

@@ -1,6 +1,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/save.h"
+#include "game/game_flags.h"
 extern "C" char D_08A1FA58[1];
 extern "C" void GameOverState_Ctor(void *);
 extern "C" void DemoState_Ctor(void *);
@@ -26,7 +27,7 @@ extern "C" void *FieldState_NewNextState(void)
     R<B> rb;
     R<A> ra1;
     R<A> ra0;
-    if (g_GameState.flags & 0x40000000) return Make(ra0);
+    if (g_GameState.flags & GAME_DEAD_END) return Make(ra0);
     switch (g_GameState.nextState) {
     case 1: return Make(ra1);
     case 2: return Make(rb);

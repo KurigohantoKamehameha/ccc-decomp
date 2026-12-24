@@ -4,6 +4,7 @@
 
 extern Actor g_ActorMgr[4];
 extern void DList_InsertAfter(ActorLink *, ActorLink *);
+
 void ActorMgr_Link(Actor *self)
 {
     unsigned int flags = self->flags;

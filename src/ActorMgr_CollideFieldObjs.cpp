@@ -7,6 +7,7 @@ extern Actor g_ActorMgr[4];
 extern FieldObjList *g_FieldObjLists[4];
 int Field_HasFlag(int);
 int Sphere_GetOverlap(const Pos3W *, const Pos3W *, float, float, float *);
+
 void ActorMgr_CollideFieldObjs(void)
 {
     if (Field_HasFlag(0x10000000))
@@ -22,29 +23,29 @@ void ActorMgr_CollideFieldObjs(void)
             for (int j = 0; j < 4; j++) {
                 ActorLink *head = &g_ActorMgr[j].node;
                 for (ActorLink *k = head->next; k != head; k = k->next) {
-                    Actor *a = k->actor;
-                    if (a->stateFlags & ACTOR_STATE_DISABLED)
+                    Actor *actor = k->actor;
+                    if (actor->stateFlags & ACTOR_STATE_DISABLED)
                         continue;
-                    if (!(a->flags & ACTOR_ALWAYS_ACTIVE) && a->fadeStep == 5)
+                    if (!(actor->flags & ACTOR_ALWAYS_ACTIVE) && actor->fadeStep == 5)
                         continue;
-                    if (a->flags & ACTOR_IMMOVABLE)
+                    if (actor->flags & ACTOR_IMMOVABLE)
                         continue;
                     Pos3W pos, q, dir;
                     float push;
                     Pos3W n;
                     Pos3W *pn = &n;
-                    Actor_GetPos(a, &pos);
+                    Actor_GetPos(actor, &pos);
                     q = *(Pos3W *)&o->position;
                     q.y = 0.0f;
                     pos.y = 0.0f;
-                    if (Sphere_GetOverlap(&pos, &q, a->settings->radius, o->radius, &push)) {
+                    if (Sphere_GetOverlap(&pos, &q, actor->settings->radius, o->radius, &push)) {
                         Sub(n, pos, q);
                         dir = n;
                         Normalize(n, dir);
                         dir = n;
                         pos += dir * push;
-                        pos.y = a->pos.y;
-                        Actor_SetPosVec(a, &pos);
+                        pos.y = actor->pos.y;
+                        Actor_SetPosVec(actor, &pos);
                     }
                 }
             }

@@ -3,8 +3,10 @@
 
 struct Row {
     float x, y, z, w;
+
     Row(float x_, float y_, float z_, float w_) : x(x_), y(y_), z(z_), w(w_) {}
 };
+
 struct __attribute__((aligned(16))) Matrix {
     union {
         int words[16];

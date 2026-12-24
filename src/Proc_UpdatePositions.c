@@ -1,5 +1,6 @@
 #include "game/save.h"
 #include "game/actor_funcs.h"
+#include "game/game_flags.h"
 extern Actor g_ActorMgr[4];
 extern void *g_Camera;
 extern int CharaRes_AllReady(void);
@@ -20,7 +21,7 @@ void Proc_UpdatePositions(void)
                     continue;
                 if (a->hidden)
                     continue;
-                if (!(g_GameState.flags & 0x40)) {
+                if (!(g_GameState.flags & GAME_DUNGEON)) {
                     if (!(a->flags & ACTOR_ALWAYS_ACTIVE) && (a->flags & ACTOR_CULLED) && !Event_IsActive())
                         continue;
                 } else {

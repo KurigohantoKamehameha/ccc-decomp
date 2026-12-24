@@ -7,6 +7,7 @@
 #include "game/game_camera.h"
 #include "game/field_model.h"
 #include "game/actor_funcs.h"
+#include "game/game_flags.h"
 extern struct GameCamera *g_Camera;
 void BgField_CollectParts(struct BgField *, struct Vec3WA *, float);
 int DesignData_GetModelCount(void *);
@@ -42,7 +43,7 @@ void BgField_Update(struct BgField *s) {
     }
     FieldObj_UpdateIfRunning();
     if (((int)s->flags) & 1) {
-        if (g_GameState.flags & 0x40) {
+        if (g_GameState.flags & GAME_DUNGEON) {
             BgField_UpdateDungeonModels(s);
         } else {
             BgField_UpdateModels(s);

@@ -20,7 +20,10 @@ inline int GetStartMarkerId(Actor *actor)
     return id;
 }
 
-inline float ResolveFrom(Actor *actor, int mode, float angle) { return Actor_ResolveTurnAngle(actor, mode, angle); }
+inline float ResolveFrom(Actor *actor, int mode, float angle)
+{
+    return Actor_ResolveTurnAngle(actor, mode, angle);
+}
 
 float Actor_ResolveTurnAngle(Actor *actor, int mode, float angle)
 {

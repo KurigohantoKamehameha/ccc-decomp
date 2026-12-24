@@ -7,7 +7,8 @@ static inline unsigned char Active(int button)
 {
     int active = 0;
     int state = g_Pad.btn[button].pressed;
-    if (state == 0 || state == 1) active = true;
+    if (state == 0 || state == 1)
+        active = true;
     return active;
 }
 
@@ -30,7 +31,8 @@ void Actor_UpdateButtons(Actor *actor)
         released = actor->buttons[1] & changed;
     } else {
         for (int i = 0; i < 9; ++i) {
-            if (Active(buttons[i])) actor->buttons[0] |= 1u << i;
+            if (Active(buttons[i]))
+                actor->buttons[0] |= 1u << i;
         }
         actor->stickX = g_Pad.stickX;
         actor->stickY = g_Pad.stickY;

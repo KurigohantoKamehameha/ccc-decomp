@@ -6,6 +6,7 @@ typedef struct Model Model;
 extern const char *g_AnkleShapeName[1];
 extern const char *g_AnkleShapeNames[2];
 extern void Model_ShowMesh(Model *, const char *, unsigned char);
+
 int Actor_SelectAnkle(Actor *object, int selection)
 {
     int kind = object->id;
@@ -33,5 +34,4 @@ int Actor_SelectAnkle(Actor *object, int selection)
     Model_ShowMesh((Model *)&object->model.flags, names[selection], 1);
     return shown;
 }
-
 }

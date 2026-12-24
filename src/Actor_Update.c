@@ -2,6 +2,7 @@
 #include "game/actor_funcs.h"
 void PaletteAnim_Update(PaletteAnim *);
 void Model_Update(Model *);
+
 void Actor_Update(Actor *actor)
 {
     int i;

@@ -7,7 +7,10 @@ void Model_ReplaceTexture(Model *, const char *, void *);
 Texture *Model_FindTextureLike(Model *, const char *);
 void CostumePalettes_Copy(CostumePalettes *, Palette *, Palette *, Palette *);
 
-inline Palette *GetPalette(Texture *texture) { return texture ? texture->palette : 0; }
+inline Palette *GetPalette(Texture *texture)
+{
+    return texture ? texture->palette : 0;
+}
 
 void Actor_ApplyCostumeTextures(Actor *actor)
 {

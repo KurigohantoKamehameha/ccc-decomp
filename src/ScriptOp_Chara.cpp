@@ -4,6 +4,8 @@
 #include "game/area_shape.h"
 #include "game/vec_copy.h"
 #include "game/actor_funcs.h"
+#include "game/game_flags.h"
+#include "game/actor_actions.h"
 extern "C" float sceVfpuScalarAtan2(float, float);
 struct V3 { float x, y, z; V3() {} V3(float a, float b, float c) : x(a), y(b), z(c) {} V3(const V3 &o) : x(o.x), y(o.y), z(o.z) {} } __attribute__((aligned(16)));
 inline float Yaw(Vec3WA v) { return sceVfpuScalarAtan2(v.x, v.z); }
@@ -325,7 +327,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
                     p.z = g_Save.pos[2];
                     Actor_SetPosVec(cur, &p);
                     Actor_SetRotY(cur, g_Save.rot);
-                    g_GameState.flags = g_GameState.flags & ~0x800;
+                    g_GameState.flags = g_GameState.flags & ~GAME_RESUME_POSITION;
                 } else if (spawn != 0) {
                     if (*b != -1) {
                         int ol97982 = *b;
@@ -346,7 +348,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
                 }
                 Actor_SyncLookAt(cur);
                 cur->footprintDelay = 4;
-                if ((g_GameState.flags & 0x40) && 0 == *a) {
+                if ((g_GameState.flags & GAME_DUNGEON) && 0 == *a) {
                     V3 pos;
                     V3 *pk_pos = &pos;
                     Actor_GetPos(cur, &pos);
@@ -363,7 +365,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         if (0 == act2) {
             break;
         }
-        if (g_GameState.flags & 0x40) {
+        if (g_GameState.flags & GAME_DUNGEON) {
             if (cur) {
                 float r;
                 r = Actor_GetYaw(cur);
@@ -380,7 +382,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
                 act2->flags |= 0x10000;
                 act2->footprintDelay = 4;
             }
-            if (g_GameState.flags & 0x40) {
+            if (g_GameState.flags & GAME_DUNGEON) {
                 Chara_FillMp(act2, 1, 0);
             }
             else Chara_FillMp(act2, 0, 0);
@@ -582,7 +584,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
         Actor *act = Actor_FindByName((const char *)s->pc);
         if (act) {
             act->motionMode = *a;
-            act->primaryAction = 0;
+            act->primaryAction = ACTION_IDLE;
             act->flags |= 2;
         }
         SKIP_STR(s->pc);
@@ -736,7 +738,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
                 Actor *act = n->actor;
                 if (act->flags & 0x80008) {
                     act->flags &= ~0x80008;
-                    act->primaryAction = 0;
+                    act->primaryAction = ACTION_IDLE;
                     act->flags |= 2;
                     act->motionSet->flags &= ~1;
                     Actor_SetMotionBlend(act, 0.16f);
@@ -778,8 +780,8 @@ extern "C" int *ScriptOp_Chara(Script *s)
                 Actor *act;
                 act = n->actor;
                 if ((act->flags & 0x11) == 0x11) {
-                    if (Actor_TurnToRad(act, act->returnYaw, *t)) Actor_SetAction(act, 0x12, 0);
-                    else Actor_SetAction(act, 0, 0);
+                    if (Actor_TurnToRad(act, act->returnYaw, *t)) Actor_SetAction(act, ACTION_TURN_SCRIPTED, 0);
+                    else Actor_SetAction(act, ACTION_IDLE, 0);
                     Actor_SetMotionBlend(act, 0.16f);
                     act->flags &= ~0x10;
                 }
@@ -2037,7 +2039,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
             ActorMgr_Link(act);
             act->flags &= ~0x40000080;
             Actor_StartOverlay(act, 10, 3, 0, -1);
-            Actor_SetAction(act, 0, 0);
+            Actor_SetAction(act, ACTION_IDLE, 0);
             Chara_SetHp(act, Chara_GetMaxHp(act));
             Chara_SetMp(act, Chara_GetMaxMp(act));
             act->fadeStep = 5;
@@ -2427,7 +2429,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
     case 177: {
         Actor *x;
         x = (Actor *)Actor_FindById(g_Save.playerId);
-        if (x && x->action == 0x18) {
+        if (x && x->action == ACTION_PLAYER_BUTTON) {
             return 0;
         }
         s->pc = s->pc + 1;
@@ -2436,7 +2438,7 @@ extern "C" int *ScriptOp_Chara(Script *s)
     case 178: {
         int r = 0;
         Actor *x = (Actor *)Actor_FindById(g_Save.playerId);
-        if (x && x->action == 0x18) r = 1;
+        if (x && x->action == ACTION_PLAYER_BUTTON) r = 1;
         s->res = (int)r;
         s->res2 = (int)r;
         s->pc += 1;

@@ -1,5 +1,6 @@
 extern "C" {
 #include "game/save.h"
+#include "game/game_flags.h"
 extern void *g_Sound;
 void Save_StartNewGamePlus(void);
 void Sound_SetBgmLevel(void *, unsigned char);
@@ -23,7 +24,7 @@ void Save_ApplyLoaded(void)
     SetA(g_Sound, (unsigned char)g_Save.config.bgmVolume);
     SetB(g_Sound, g_Save.config.voiceVolume);
     if (g_Save.startFlags & 1)
-        g_GameState.flags |= 0x800;
+        g_GameState.flags |= GAME_RESUME_POSITION;
     g_Save.startFlags &= ~3;
     Binder_UseSavedData(g_Save.config.useSavedData != 0);
 }

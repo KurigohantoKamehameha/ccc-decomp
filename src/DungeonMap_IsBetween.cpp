@@ -1,6 +1,7 @@
 #include "game/save.h"
 #include "game/vec.h"
 #include "game/collision.h"
+#include "game/game_flags.h"
 extern "C" {
 typedef struct Cell { int n; int v[6]; } Cell;
 
@@ -12,7 +13,7 @@ extern GameState g_GameState;
 #define LAST(r) { Cell *c = &cells[z * w + x]; int n = c->n; for (int i = 0; i < n; i++) r = c->v[i]; }
 int DungeonMap_IsBetween(Own *o, Vec3 *p, Vec3 *a, Vec3 *b)
 {
-    if (!(((int)g_GameState.flags) & 0x40)) return 0;
+    if (!(((int)g_GameState.flags) & GAME_DUNGEON)) return 0;
     Grid *grid = o->grid;
     if (!grid) return 0;
     CollisionMesh *map = grid->map;

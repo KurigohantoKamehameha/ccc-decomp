@@ -6,6 +6,7 @@
 #include "game/save.h"
 #include "game/script.h"
 #include "game/vec_ops.h"
+#include "game/game_flags.h"
 
 struct TriggerZone : DesignMarker {
     short Id() const { return id & 0xFFFF; }
@@ -44,7 +45,10 @@ inline int IsInside(AreaShape *area, TriggerZone *zone, const Vec3WA *point)
     return Shape_ContainsPoint(center, zone, point);
 }
 
-inline int IsPressed(const PadButton &button) { return (unsigned char)(button.pressed == 0); }
+inline int IsPressed(const PadButton &button)
+{
+    return (unsigned char)(button.pressed == 0);
+}
 
 inline void ClearPadToggle()
 {
@@ -53,7 +57,13 @@ inline void ClearPadToggle()
         FieldScene_ClearPadToggle(field);
 }
 
-inline void Distance(Vec3WA &out, const Vec3WA &a, const Vec3WA &b) { Vec3WA t, r; Vfpu_Vec3Sub(&r, &a, &b); Copy(t, r); out = t; }
+inline void Distance(Vec3WA &out, const Vec3WA &a, const Vec3WA &b)
+{
+    Vec3WA t, r;
+    Vfpu_Vec3Sub(&r, &a, &b);
+    Copy(t, r);
+    out = t;
+}
 
 void Actor_UpdateTriggerZone(Actor *actor, int force)
 {
@@ -63,19 +73,16 @@ void Actor_UpdateTriggerZone(Actor *actor, int force)
     float nearest = 999999.9f;
     if (actor->stateFlags & ACTOR_STATE_BUSY)
         return;
-    if (!(actor->flags & ACTOR_USES_AI))
-    {
-    }
-    else
-        if (!(actor->flags & ACTOR_IS_MASTER))
-            return;
+    if (!(actor->flags & ACTOR_USES_AI)) {
+    } else if (!(actor->flags & ACTOR_IS_MASTER))
+        return;
     if (!hasDesign)
         return;
     if (!script)
         return;
     if (Event_IsActive() == 1 && !force)
         return;
-    if (g_GameState.flags & 2)
+    if (g_GameState.flags & GAME_BATTLE_PENDING)
         return;
     if (!Field_IsActive())
         return;
@@ -84,27 +91,22 @@ void Actor_UpdateTriggerZone(Actor *actor, int force)
     position.x = actor->pos.x;
     position.y = actor->pos.y;
     position.z = actor->pos.z;
-    if (actor->pendingTrigger != -1 && !force)
-    {
+    if (actor->pendingTrigger != -1 && !force) {
         int *scripts = FieldTrigger_GetScripts();
         Script_PrepareSubAt(script, 1, scripts[actor->pendingTrigger]);
         Script_UpdateSub(script, 1);
         actor->pendingTrigger = -1;
-        if (Event_IsActive())
-        {
+        if (Event_IsActive()) {
             FieldTrigger_SetCurrent(0, -1);
             FieldTrigger_SetLastId(-1);
             return;
         }
     }
-    if (actor->kind == 0 && !force)
-    {
+    if (actor->kind == 0 && !force) {
         TriggerZone *current = FieldTrigger_GetCurrentAndScript(&unused);
-        if (current)
-        {
+        if (current) {
             AreaShape *area = AreaShape_FindByShape(current);
-            if (!area || !IsInside(area, current, &position))
-            {
+            if (!area || !IsInside(area, current, &position)) {
                 int leaveScript = FieldTrigger_GetLeaveScript();
                 if (leaveScript)
                     Script_RunAt(script, (int *)leaveScript);
@@ -112,8 +114,7 @@ void Actor_UpdateTriggerZone(Actor *actor, int force)
             }
         }
     }
-    for (AreaShapeNode *node = g_AreaShapeList.next; node != &g_AreaShapeList; node = node->next)
-    {
+    for (AreaShapeNode *node = g_AreaShapeList.next; node != &g_AreaShapeList; node = node->next) {
         AreaShape *area = node->shape;
         if (area->flags & 1)
             continue;
@@ -130,24 +131,20 @@ void Actor_UpdateTriggerZone(Actor *actor, int force)
             continue;
         if (area->fieldObj && (area->fieldObj->flags & 0x10000))
             continue;
-        if (!(0x80 & zone->flags))
-        {
+        if (!(0x80 & zone->flags)) {
             if (!Sphere_Overlaps(&position, center, 0.0f, 15.0f))
                 continue;
         }
         if (!Shape_ContainsPoint(center, zone, &position))
             continue;
-        if (zone->flags & 0x80)
-        {
+        if (zone->flags & 0x80) {
             TriggerZone *current = FieldTrigger_GetZone();
             if (zone == current)
                 continue;
             int *entry = (int *)script->base + id;
-            if (current && !force)
-            {
+            if (current && !force) {
                 Script *sub = &script->subs[2];
-                if (sub->base + entry[2] == sub->base + *((int *)script->base + current->Id() + 2))
-                {
+                if (sub->base + entry[2] == sub->base + *((int *)script->base + current->Id() + 2)) {
                     FieldTrigger_SetZone(zone);
                     continue;
                 }
@@ -159,22 +156,16 @@ void Actor_UpdateTriggerZone(Actor *actor, int force)
         }
         if (force)
             continue;
-        if (zone->flags & 2)
-        {
-            if (!IsPressed(g_Pad.btn[9]))
-            {
+        if (zone->flags & 2) {
+            if (!IsPressed(g_Pad.btn[9])) {
                 if (!(zone->flags & 4))
                     continue;
-            }
-            else
+            } else
                 FieldTrigger_SetLastId(-1);
-        }
-        else
-            if (!(zone->flags & 4))
-                continue;
+        } else if (!(zone->flags & 4))
+            continue;
         float priority = 0.0f;
-        if (best)
-        {
+        if (best) {
             int bestKind = best->flags & 6;
             int kind = zone->flags & 6;
             if (bestKind == 6 && kind == 4)
@@ -185,30 +176,25 @@ void Actor_UpdateTriggerZone(Actor *actor, int force)
         Vec3WA delta;
         Distance(delta, position, *center);
         float distance = Length(delta);
-        do
-        {
+        do {
             if (nearest > distance)
                 break;
             if (priority != 0.0f)
                 break;
             goto next;
-        }
-        while (0);
+        } while (0);
         nearest = distance;
         best = zone;
     next:
     }
-    if (best)
-    {
+    if (best) {
         short id = best->Id();
-        if (FieldTrigger_GetLastId() != id)
-        {
+        if (FieldTrigger_GetLastId() != id) {
             ClearPadToggle();
             FieldTrigger_SetCurrent(best, id);
             Script_PrepareSubAt(script, 1, *((int *)script->base + id + 2));
             Script_UpdateSub(script, 1);
-            if (Event_IsActive())
-            {
+            if (Event_IsActive()) {
                 FieldTrigger_SetLastId(-1);
                 FieldTrigger_SetScriptValue(0);
             }
@@ -223,8 +209,7 @@ void Actor_UpdateTriggerZone(Actor *actor, int force)
     if (area && IsInside(area, current, &position))
         return;
     int leaveScript = FieldTrigger_GetZoneLeaveScript();
-    if (leaveScript)
-    {
+    if (leaveScript) {
         ClearPadToggle();
         Script_RunAt(script, (int *)leaveScript);
     }

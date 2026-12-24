@@ -19,9 +19,20 @@ inline int IsBlending(const Actor *actor)
     return 0;
 }
 
-inline Mat4Words GetHeadBone(const Actor *actor) { return *(const Mat4Words *)&actor->motion.headBone; }
-inline Mat4Words GetBone2(const Actor *actor) { return *(const Mat4Words *)&actor->motion.bone2; }
-inline Mat4Words GetBone3(const Actor *actor) { return *(const Mat4Words *)&actor->motion.bone3; }
+inline Mat4Words GetHeadBone(const Actor *actor)
+{
+    return *(const Mat4Words *)&actor->motion.headBone;
+}
+
+inline Mat4Words GetBone2(const Actor *actor)
+{
+    return *(const Mat4Words *)&actor->motion.bone2;
+}
+
+inline Mat4Words GetBone3(const Actor *actor)
+{
+    return *(const Mat4Words *)&actor->motion.bone3;
+}
 
 void Actor_UpdateLookPose(Actor *actor, unsigned char force)
 {

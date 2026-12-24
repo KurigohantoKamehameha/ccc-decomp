@@ -2,37 +2,40 @@
 #include "game/actor_funcs.h"
 
 extern Actor g_ActorMgr[4];
-void DList_InsertBefore(ActorLink *, ActorLink *); void Mem_Free(void *);
+void DList_InsertBefore(ActorLink *, ActorLink *);
+void Mem_Free(void *);
+
 void Actor_MakePartner(const char *name)
 {
-    Actor *p = Actor_FindByKind(0);
-    Actor *a = Actor_FindByName(name);
-    if (p && a) {
-        Actor *q;
+    Actor *player = Actor_FindByKind(0);
+    Actor *actor = Actor_FindByName(name);
+    if (player && actor) {
+        Actor *previous;
         unsigned int f;
-        if (p->partner) p->partner->leader = 0;
-        ActorMgr_Remove(a);
-        DList_InsertBefore(&g_ActorMgr[0].node, &a->node);
-        DList_InsertBefore(&g_ActorMgr[0].link, &a->link);
-        a->owner = g_ActorMgr;
-        a->flags &= ~ACTOR_UNLINKED;
-        q = p->partner;
-        if (q) {
-            q->kind = a->kind;
-            q->leader = 0;
+        if (player->partner)
+            player->partner->leader = 0;
+        ActorMgr_Remove(actor);
+        DList_InsertBefore(&g_ActorMgr[0].node, &actor->node);
+        DList_InsertBefore(&g_ActorMgr[0].link, &actor->link);
+        actor->owner = g_ActorMgr;
+        actor->flags &= ~ACTOR_UNLINKED;
+        previous = player->partner;
+        if (previous) {
+            previous->kind = actor->kind;
+            previous->leader = 0;
         }
-        p->partner = a;
-        a->leader = p;
-        a->kind = 1;
-        f = a->flags | (ACTOR_ALWAYS_ACTIVE | ACTOR_IS_PARTNER);
-        a->flags = f;
+        player->partner = actor;
+        actor->leader = player;
+        actor->kind = 1;
+        f = actor->flags | (ACTOR_ALWAYS_ACTIVE | ACTOR_IS_PARTNER);
+        actor->flags = f;
         if (f & 0x40000) {
-            if (a->data) {
-                Mem_Free(a->data);
-                a->data = 0;
+            if (actor->data) {
+                Mem_Free(actor->data);
+                actor->data = 0;
             }
-            a->flags &= ~ACTOR_OWNS_DATA;
+            actor->flags &= ~ACTOR_OWNS_DATA;
         }
-        a->data = (char *)&g_Save + 0xEB0;
+        actor->data = (char *)&g_Save + 0xEB0;
     }
 }

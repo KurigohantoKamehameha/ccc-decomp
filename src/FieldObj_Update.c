@@ -6,6 +6,7 @@
 #include "game/vec.h"
 #include "game/field_obj.h"
 #include "game/actor_funcs.h"
+#include "game/game_flags.h"
 struct Sub168 {
     char pad[0x40];
     struct Mat44A mat;
@@ -14,7 +15,7 @@ struct Sub168 {
 extern struct ScriptContext g_ScriptContext;
 int FieldObj_Update(struct FieldObj *s) {
     int res;
-    if ((s->flags & 0x10) && !(g_GameState.flags & 0x10)) {
+    if ((s->flags & 0x10) && !(g_GameState.flags & GAME_FIELD_ACTIVE)) {
         return 1;
     }
     g_ScriptContext.object = s;

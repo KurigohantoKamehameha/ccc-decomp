@@ -4,6 +4,7 @@
 #include "game/vec.h"
 #include "game/bg_field.h"
 #include "game/actor.h"
+#include "game/game_flags.h"
 struct Ref { char p[0x24]; int flags; };
 struct Ent { char p[24]; Ref *ref; };
 
@@ -11,7 +12,7 @@ extern "C" { extern GameState g_GameState; extern void *g_Sound; char *Field_Get
 inline void Se(int id, bool f = false) { Sound_PlaySeIndex(g_Sound, id, f, 0, 0x7F, 0x40); }
 extern "C" void BgField_CheckTrapsAt(BgField *o, Actor *a, float size)
 {
-    if (!(o->flags & 4) || !(((int)g_GameState.flags) & 0x40) || !(o->flags & 1) || !((DungeonMap *)o->map)) return;
+    if (!(o->flags & 4) || !(((int)g_GameState.flags) & GAME_DUNGEON) || !(o->flags & 1) || !((DungeonMap *)o->map)) return;
     if (!(Field_Get() + 0x160)) return;
     DungeonMapGrid *g = ((DungeonMapGrid *)((DungeonMap *)o->map)->grid);
     float ox = g->originX, oz = g->originZ;

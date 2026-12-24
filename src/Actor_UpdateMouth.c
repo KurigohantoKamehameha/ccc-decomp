@@ -21,7 +21,7 @@ void Actor_UpdateMouth(Actor *actor)
         Actor_UpdateHiShape(actor, open);
     }
     mouth = actor->mouthTextures.current;
-    if (mouth >= 0 && mouth < actor->mouthTextures.count) 
+    if (mouth >= 0 && mouth < actor->mouthTextures.count)
         Model_ReplaceTexture(model, D_089A8264, (TexRef *)actor->mouthTextures.textures + mouth);
     else
         Model_RestoreTexture(model, D_089A8264);

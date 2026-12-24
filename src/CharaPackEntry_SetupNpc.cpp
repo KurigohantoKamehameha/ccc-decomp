@@ -2,6 +2,7 @@ extern "C" {
 #include "game/save.h"
 #include "game/actor_funcs.h"
 #include "game/chara_pack_entry.h"
+#include "game/game_flags.h"
 typedef struct { char p[0xC]; Actor *actor; } Link;
 
 extern int CharaId_IsNpc(int);
@@ -15,7 +16,7 @@ void CharaPackEntry_SetupNpc(CharaPackInfo *info)
     if ((Actor *)info->obj) {
         Link *l;
         ((Actor *)info->obj)->flags |= 0x800140;
-        if (g_GameState.flags & 0x40) {
+        if (g_GameState.flags & GAME_DUNGEON) {
             ((Actor *)info->obj)->flags &= ~0x100;
             if (CharaId_IsNpc(((Actor *)info->obj)->id))
                 ((Actor *)info->obj)->flags |= 0x10000000;

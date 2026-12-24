@@ -4,9 +4,19 @@
 
 extern "C" {
 int FieldObj_CountByFlags(int, int);
-void Flag_Set(int, int); int Flag_Get(int); void DungeonHud_PushLog(int, int, int, int, int); void DungeonHud_ClearLog(void); int Field_Get(void); void FieldScene_RunSubScript(int);
+void Flag_Set(int, int);
+int Flag_Get(int);
+void DungeonHud_PushLog(int, int, int, int, int);
+void DungeonHud_ClearLog(void);
+int Field_Get(void);
+void FieldScene_RunSubScript(int);
 }
-inline Actor *Foe(Actor *s) { return Actor_FindByKind((s->group ^ 1) * 2); }
+
+inline Actor *Foe(Actor *s)
+{
+    return Actor_FindByKind((s->group ^ 1) * 2);
+}
+
 void Actor_RunAiScript(Actor *actor, int *prog, int hold)
 {
     int done = 0;
@@ -14,12 +24,15 @@ void Actor_RunAiScript(Actor *actor, int *prog, int hold)
         int *p = (int *)((int)actor->script.base + *prog);
         int run = 1;
         while (run) {
-            Actor *a = actor;
+            Actor *subject = actor;
             switch ((unsigned)*p) {
             case 0: {
                 int n = p[1];
-                if (n >= 200) { a = Foe(actor); n -= 200; }
-                run = Actor_CheckAiCondition(a, n, p[2]);
+                if (n >= 200) {
+                    subject = Foe(actor);
+                    n -= 200;
+                }
+                run = Actor_CheckAiCondition(subject, n, p[2]);
                 p += 3;
                 break;
             }
@@ -27,32 +40,65 @@ void Actor_RunAiScript(Actor *actor, int *prog, int hold)
                 switch (p[1]) {
                 case 0:
                     switch (p[2]) {
-                    case 0: case 16:
-                        if (ActorMgr_CountEnemies()) { actor->aiGoal = p[2]; done = 1; } else run = 0;
+                    case 0:
+                    case 16:
+                        if (ActorMgr_CountEnemies()) {
+                            actor->aiGoal = p[2];
+                            done = 1;
+                        } else
+                            run = 0;
                         break;
                     case 1:
-                        if (FieldObj_CountByFlags(0x1000, 0x10020)) { actor->aiGoal = p[2]; done = 1; } else run = 0;
+                        if (FieldObj_CountByFlags(0x1000, 0x10020)) {
+                            actor->aiGoal = p[2];
+                            done = 1;
+                        } else
+                            run = 0;
                         break;
-                    case 2: case 3: case 4: case 5: case 6: case 7:
-                        if (Actor_IsTargetable(Foe(actor), 0)) { actor->aiGoal = p[2]; done = 1; } else run = 0;
+                    case 2:
+                    case 3:
+                    case 4:
+                    case 5:
+                    case 6:
+                    case 7:
+                        if (Actor_IsTargetable(Foe(actor), 0)) {
+                            actor->aiGoal = p[2];
+                            done = 1;
+                        } else
+                            run = 0;
                         break;
-                    case 8: case 9: case 10: case 11: case 12: case 13: case 14: case 15:
-                        actor->aiGoal = p[2]; done = 1;
+                    case 8:
+                    case 9:
+                    case 10:
+                    case 11:
+                    case 12:
+                    case 13:
+                    case 14:
+                    case 15:
+                        actor->aiGoal = p[2];
+                        done = 1;
                         break;
                     case -1: {
-                        Actor *a = Foe(actor);
+                        Actor *subject = Foe(actor);
                         int k = 0;
-                        if (!Actor_CheckAiCondition(a, 0x23, 0)) {
+                        if (!Actor_CheckAiCondition(subject, 0x23, 0)) {
                             k = 1;
-                            if (!Actor_CheckAiCondition(a, 0x28, 0)) k = Actor_IsTargetable(a, 0) ? 2 : -1;
+                            if (!Actor_CheckAiCondition(subject, 0x28, 0))
+                                k = Actor_IsTargetable(subject, 0) ? 2 : -1;
                         }
-                        actor->aiGoal = k; done = 1;
+                        actor->aiGoal = k;
+                        done = 1;
                         break;
                     }
                     }
                     break;
                 case 1:
-                    if (p[3] == 0 && actor->pendingTrigger == -1) { actor->pendingTrigger = p[2]; done = 1; p[3] = 1; } else run = 0;
+                    if (p[3] == 0 && actor->pendingTrigger == -1) {
+                        actor->pendingTrigger = p[2];
+                        done = 1;
+                        p[3] = 1;
+                    } else
+                        run = 0;
                     break;
                 }
                 p += 4;
@@ -67,8 +113,15 @@ void Actor_RunAiScript(Actor *actor, int *prog, int hold)
             case 8: {
                 int n = p[1];
                 if (!Flag_Get(0x41)) {
-                    int *m = p + 2; Rng r; int k = r.Next() % n;
-                    if (m[k * 4] != -1) { int txt = (m + 3)[k * 4]; int *q = (int *)((int)actor->script.base + txt); DungeonHud_PushLog((m + 0)[k * 4], (int)actor->script.base + (m + 1)[k * 4], *q, (m + 2)[k * 4], 0); }
+                    int *m = p + 2;
+                    Rng r;
+                    int k = r.Next() % n;
+                    if (m[k * 4] != -1) {
+                        int txt = (m + 3)[k * 4];
+                        int *q = (int *)((int)actor->script.base + txt);
+                        DungeonHud_PushLog(
+                            (m + 0)[k * 4], (int)actor->script.base + (m + 1)[k * 4], *q, (m + 2)[k * 4], 0);
+                    }
                 }
                 p += n * 4 + 2;
                 break;
@@ -76,8 +129,15 @@ void Actor_RunAiScript(Actor *actor, int *prog, int hold)
             case 9: {
                 int n = p[1];
                 if (!Flag_Get(0x41) && !p[2]) {
-                    int *m = p + 3; Rng r; int k = r.Next() % n;
-                    if (m[k * 4] != -1) { int txt = (m + 3)[k * 4]; int *q = (int *)((int)actor->script.base + txt); DungeonHud_PushLog((m + 0)[k * 4], (int)actor->script.base + (m + 1)[k * 4], *q, (m + 2)[k * 4], 0); }
+                    int *m = p + 3;
+                    Rng r;
+                    int k = r.Next() % n;
+                    if (m[k * 4] != -1) {
+                        int txt = (m + 3)[k * 4];
+                        int *q = (int *)((int)actor->script.base + txt);
+                        DungeonHud_PushLog(
+                            (m + 0)[k * 4], (int)actor->script.base + (m + 1)[k * 4], *q, (m + 2)[k * 4], 0);
+                    }
                     p[2] = 1;
                 }
                 p += n * 4 + 3;
@@ -92,7 +152,8 @@ void Actor_RunAiScript(Actor *actor, int *prog, int hold)
                 p += 2;
                 break;
             case 12: {
-                int lo = p[1]; Rng r;
+                int lo = p[1];
+                Rng r;
                 actor->aiRandomTimer = lo + r.Next() % (p[2] - p[1]);
                 p += 3;
                 break;
@@ -100,10 +161,22 @@ void Actor_RunAiScript(Actor *actor, int *prog, int hold)
             case 13: {
                 int n = p[1];
                 if (!Flag_Get(0x41)) {
-                    int *m = p + 2; Rng r; int k = r.Next() % n;
+                    int *m = p + 2;
+                    Rng r;
+                    int k = r.Next() % n;
                     if (m[k * 8] != -1) {
-                        { int txt = (m + 3)[k * 8]; int *q = (int *)((int)actor->script.base + txt); DungeonHud_PushLog((m + 0)[k * 8], (int)actor->script.base + (m + 1)[k * 8], *q, (m + 2)[k * 8], 0); }
-                        if ((m + 4)[k * 8] != -1) { int txt = (m + 7)[k * 8]; int *q = (int *)((int)actor->script.base + txt); DungeonHud_PushLog((m + 4)[k * 8], (int)actor->script.base + (m + 5)[k * 8], *q, (m + 6)[k * 8], 0); }
+                        {
+                            int txt = (m + 3)[k * 8];
+                            int *q = (int *)((int)actor->script.base + txt);
+                            DungeonHud_PushLog(
+                                (m + 0)[k * 8], (int)actor->script.base + (m + 1)[k * 8], *q, (m + 2)[k * 8], 0);
+                        }
+                        if ((m + 4)[k * 8] != -1) {
+                            int txt = (m + 7)[k * 8];
+                            int *q = (int *)((int)actor->script.base + txt);
+                            DungeonHud_PushLog(
+                                (m + 4)[k * 8], (int)actor->script.base + (m + 5)[k * 8], *q, (m + 6)[k * 8], 0);
+                        }
                     }
                 }
                 p += n * 8 + 2;
@@ -113,8 +186,26 @@ void Actor_RunAiScript(Actor *actor, int *prog, int hold)
                 int *m = p + 2;
                 if (!Flag_Get(0x41) && !p[1]) {
                     int k = 0;
-                    switch (g_Save.servantId) { case 17: k = 0; break; case 18: k = 1; break; case 19: k = 2; break; default: k = 0; break; }
-                    if (m[k * 4] != -1) { int txt = (m + 3)[k * 4]; int *q = (int *)((int)actor->script.base + txt); DungeonHud_PushLog((m + 0)[k * 4], (int)actor->script.base + (m + 1)[k * 4], *q, (m + 2)[k * 4], 0); }
+                    switch (g_Save.servantId) {
+                    case 17:
+                        k = 0;
+                        break;
+                    case 18:
+                        k = 1;
+                        break;
+                    case 19:
+                        k = 2;
+                        break;
+                    default:
+                        k = 0;
+                        break;
+                    }
+                    if (m[k * 4] != -1) {
+                        int txt = (m + 3)[k * 4];
+                        int *q = (int *)((int)actor->script.base + txt);
+                        DungeonHud_PushLog(
+                            (m + 0)[k * 4], (int)actor->script.base + (m + 1)[k * 4], *q, (m + 2)[k * 4], 0);
+                    }
                     p[1] = 1;
                 }
                 p += 14;
@@ -124,27 +215,64 @@ void Actor_RunAiScript(Actor *actor, int *prog, int hold)
                 int *m = p + 1;
                 if (!Flag_Get(0x41)) {
                     int k = 0;
-                    switch (g_Save.servantId) { case 17: k = 0; break; case 18: k = 1; break; case 19: k = 2; break; case 20: k = 3; break; default: k = 0; break; }
-                    if (m[k * 4] != -1) { int txt = (m + 3)[k * 4]; int *q = (int *)((int)actor->script.base + txt); DungeonHud_PushLog((m + 0)[k * 4], (int)actor->script.base + (m + 1)[k * 4], *q, (m + 2)[k * 4], 0); }
+                    switch (g_Save.servantId) {
+                    case 17:
+                        k = 0;
+                        break;
+                    case 18:
+                        k = 1;
+                        break;
+                    case 19:
+                        k = 2;
+                        break;
+                    case 20:
+                        k = 3;
+                        break;
+                    default:
+                        k = 0;
+                        break;
+                    }
+                    if (m[k * 4] != -1) {
+                        int txt = (m + 3)[k * 4];
+                        int *q = (int *)((int)actor->script.base + txt);
+                        DungeonHud_PushLog(
+                            (m + 0)[k * 4], (int)actor->script.base + (m + 1)[k * 4], *q, (m + 2)[k * 4], 0);
+                    }
                 }
                 p += 13;
                 break;
             }
             case 16: {
                 int n = p[1];
-                if (n >= 200) { a = Foe(actor); n -= 200; }
+                if (n >= 200) {
+                    subject = Foe(actor);
+                    n -= 200;
+                }
                 run = 1;
-                if (Actor_CheckAiCondition(a, n, p[2])) { int o = p[3]; p = (int *)((int)actor->script.base + o); }
-                else p += 4;
+                if (Actor_CheckAiCondition(subject, n, p[2])) {
+                    int o = p[3];
+                    p = (int *)((int)actor->script.base + o);
+                } else
+                    p += 4;
                 break;
             }
             case 17: {
                 int n = p[1], v = p[2], cnt = p[3], once = p[4];
-                if (n >= 200) { a = Foe(actor); n -= 200; }
-                run = Actor_CheckAiCondition(a, n, v);
+                if (n >= 200) {
+                    subject = Foe(actor);
+                    n -= 200;
+                }
+                run = Actor_CheckAiCondition(subject, n, v);
                 if (run && !Flag_Get(0x41) && !once) {
-                    int *m = p + 5; Rng r; int k = r.Next() % cnt;
-                    if (m[k * 4] != -1) { int txt = (m + 3)[k * 4]; int *q = (int *)((int)actor->script.base + txt); DungeonHud_PushLog((m + 0)[k * 4], (int)actor->script.base + (m + 1)[k * 4], *q, (m + 2)[k * 4], 0); }
+                    int *m = p + 5;
+                    Rng r;
+                    int k = r.Next() % cnt;
+                    if (m[k * 4] != -1) {
+                        int txt = (m + 3)[k * 4];
+                        int *q = (int *)((int)actor->script.base + txt);
+                        DungeonHud_PushLog(
+                            (m + 0)[k * 4], (int)actor->script.base + (m + 1)[k * 4], *q, (m + 2)[k * 4], 0);
+                    }
                     p[4] = 1;
                 }
                 p += cnt * 4 + 5;
@@ -152,7 +280,8 @@ void Actor_RunAiScript(Actor *actor, int *prog, int hold)
             }
             case 18: {
                 int f = Field_Get();
-                if (f) FieldScene_RunSubScript(f);
+                if (f)
+                    FieldScene_RunSubScript(f);
                 p++;
                 break;
             }
@@ -160,7 +289,13 @@ void Actor_RunAiScript(Actor *actor, int *prog, int hold)
                 int n = p[1];
                 if (!Flag_Get(0x41) && !p[2]) {
                     int *m = p + 3;
-                    for (int i = 0; i < n; i++) if (m[i * 4] != -1) { int txt = (m + 3)[i * 4]; int *q = (int *)((int)actor->script.base + txt); DungeonHud_PushLog((m + 0)[i * 4], (int)actor->script.base + (m + 1)[i * 4], *q, (m + 2)[i * 4], 0); }
+                    for (int i = 0; i < n; i++)
+                        if (m[i * 4] != -1) {
+                            int txt = (m + 3)[i * 4];
+                            int *q = (int *)((int)actor->script.base + txt);
+                            DungeonHud_PushLog(
+                                (m + 0)[i * 4], (int)actor->script.base + (m + 1)[i * 4], *q, (m + 2)[i * 4], 0);
+                        }
                     p[2] = 1;
                 }
                 p += n * 4 + 3;
@@ -168,7 +303,11 @@ void Actor_RunAiScript(Actor *actor, int *prog, int hold)
             }
             case 20:
                 if (p[1] == 0 && p[2] == 3 && p[3] == 0) {
-                    if (Actor_IsTargetable(Foe(actor), 0)) { actor->aiGoal = 3; p[3] = 1; } else run = 0;
+                    if (Actor_IsTargetable(Foe(actor), 0)) {
+                        actor->aiGoal = 3;
+                        p[3] = 1;
+                    } else
+                        run = 0;
                 }
                 p += 4;
                 break;
@@ -178,7 +317,9 @@ void Actor_RunAiScript(Actor *actor, int *prog, int hold)
                 break;
             }
         }
-        if (done) break;
+        if (done)
+            break;
     }
-    if (!hold) actor->aiEvents &= ~8;
+    if (!hold)
+        actor->aiEvents &= ~8;
 }

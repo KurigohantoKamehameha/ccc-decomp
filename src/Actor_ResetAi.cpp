@@ -3,6 +3,7 @@
 
 struct __attribute__((aligned(16))) ZeroVec3 {
     float x, y, z;
+
     ZeroVec3() : x(0.0f), y(0.0f), z(0.0f) {}
 };
 

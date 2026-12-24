@@ -2,6 +2,7 @@
 
 extern Actor g_ActorMgr[4];
 int DList_Count(ActorLink *);
+
 int ActorMgr_Count(int idx)
 {
     int i, end, sum;

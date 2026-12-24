@@ -2,13 +2,13 @@
 #include "game/script.h"
 #include "game/save.h"
 #include "game/rng.h"
+#include "game/game_flags.h"
 
 extern "C" {
 int rand(void);
 int Party_IsDown(void);
 void ScriptContext_SetActor(Actor *);
 int Event_IsActive(void);
-
 }
 
 inline int PickInRange(int max, int min)
@@ -21,7 +21,7 @@ inline int PickInRange(int max, int min)
 
 void Actor_UpdateAi(Actor *actor)
 {
-    if (!((*(int *)&g_GameState.flags) & 0x40))
+    if (!((*(int *)&g_GameState.flags) & GAME_DUNGEON))
         return;
     if (!(actor->flags & ACTOR_ALWAYS_ACTIVE) && (actor->fadeStep == 5 || (actor->flags & ACTOR_CULLED)))
         return;

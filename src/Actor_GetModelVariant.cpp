@@ -1,5 +1,6 @@
 #include "game/actor_funcs.h"
-int Actor_GetModelVariant(Actor *s)
+
+int Actor_GetModelVariant(Actor *actor)
 {
-    return s->modelVariant;
+    return actor->modelVariant;
 }

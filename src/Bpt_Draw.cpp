@@ -1,6 +1,7 @@
 #include "game/actor_funcs.h"
 #include "game/bpt.h"
 #include "game/save.h"
+#include "game/game_flags.h"
 struct Image { int flags, width, height, halfWidth, halfHeight; };
 
 extern "C" {
@@ -14,9 +15,9 @@ extern "C" void Bpt_Draw(Bpt *bpt)
 {
     int tex = -1; Image *im = 0;
     if (!((const char *)bpt->text) || Event_IsActive()) return;
-    if (!((*(int *)&g_GameState.flags) & 0x10) || g_GameState.pauseMode != 0) return;
+    if (!((*(int *)&g_GameState.flags) & GAME_FIELD_ACTIVE) || g_GameState.pauseMode != 0) return;
     Actor *a = Actor_FindById(g_Save.playerId);
-    if (a && a->action == 0x18) return;
+    if (a && a->action == 24) return;
 
     int w = TexBank_GetImage(0x1210000)->width - 5;
     w += TexBank_GetImage(0x1210001)->width * bpt->tileCount;

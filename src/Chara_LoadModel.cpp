@@ -4,6 +4,7 @@
 #include "game/actor_funcs.h"
 #include "game/script.h"
 #include "game/save.h"
+#include "game/game_flags.h"
 struct Mat { Vec4A x, y, z, w; };
 
 struct Eq { int texture, row, start, backwards, count; float speed; };
@@ -87,7 +88,7 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int char
     a->assetFlags = 0;
     a->linkId = slot;
     a->assetFlags |= flags;
-    if ((*(int *)&g_GameState.flags) & 0x40)
+    if ((*(int *)&g_GameState.flags) & GAME_DUNGEON)
         Actor_SetDrawDistance(a, 23.0f);
     else
         Actor_SetDrawDistance(a, 16.0f);
@@ -214,7 +215,7 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int char
     }
     if (variant == 2 || variant == 3)
         a->textures = (void *)Chara_LoadTextures(id, num, variant, &a->model, async);
-    if (!((*(int *)&g_GameState.flags) & 0x40) || ((*(int *)&g_GameState.flags) & 0x80))
+    if (!((*(int *)&g_GameState.flags) & GAME_DUNGEON) || ((*(int *)&g_GameState.flags) & 0x80))
         a->effect = (void *)Shadow_Create(&a->model);
     a->model.position.x = 0.0f;
     a->model.position.y = 0.0f;

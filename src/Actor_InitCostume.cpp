@@ -8,14 +8,19 @@ void CostumePalettes_Ctor(CostumePalettes *);
 void Chara_SetDeathTextures(void *, int);
 }
 
-inline void *operator new(unsigned size) { return Mem_New(size); }
+inline void *operator new(unsigned size)
+{
+    return Mem_New(size);
+}
 
 struct CostumePalettes {
     char palettes[3][0x40];
+
     CostumePalettes() { CostumePalettes_Ctor(this); }
 };
 
-void Actor_InitCostume(Actor *actor, int mode, int ankle, int second, int pants, int glassColor, int legColor, int accessory, int accessoryArg)
+void Actor_InitCostume(Actor *actor, int mode, int ankle, int second, int pants, int glassColor, int legColor,
+    int accessory, int accessoryArg)
 {
     switch (mode) {
     case 0:

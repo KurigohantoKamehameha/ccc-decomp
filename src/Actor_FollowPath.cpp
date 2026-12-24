@@ -8,7 +8,14 @@ int NavGrid_GetDistance(void *, const Pos3W *, const Pos3W *);
 int NavGrid_GetDirection(void *, const Pos3W *, const Pos3W *);
 void NavGrid_DirToVec(Pos3W *, int);
 void NavGrid_GetCellCenter(void *, const Pos3W *, Pos3W *);
-inline void Set(Pos3W &v, const Vec3 &p) { v.x = p.x; v.y = p.y; v.z = p.z; }
+
+inline void Set(Pos3W &v, const Vec3 &p)
+{
+    v.x = p.x;
+    v.y = p.y;
+    v.z = p.z;
+}
+
 void Actor_FollowPath(Actor *actor)
 {
     Pos3W pos, goal, d;

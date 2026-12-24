@@ -32,7 +32,11 @@ inline int GetStartMarkerId(const int &group)
 Pos3W *Actor_ResolvePosition(Actor *actor, int kind, Pos3W *out, float x, float y, float z)
 {
     Pos3W t, p;
-    struct { Pos3W right, up, forward, pos; } matrix;
+
+    struct {
+        Pos3W right, up, forward, pos;
+    } matrix;
+
     Pos3W found;
     switch (kind) {
     case 0:
@@ -98,7 +102,8 @@ Pos3W *Actor_ResolvePosition(Actor *actor, int kind, Pos3W *out, float x, float 
                 ok = 1;
             }
         }
-        if (!ok) *out = *(Pos3W *)&actor->position;
+        if (!ok)
+            *out = *(Pos3W *)&actor->position;
         break;
     }
     }

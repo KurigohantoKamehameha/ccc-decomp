@@ -40,14 +40,12 @@ int Actor_ApplyHpMpEffect(Actor *actor, int kind, int amount, int parameter)
         }
         break;
     case 2:
-    case 3:
-        {
-            int current = Chara_GetMp(actor);
-            int maximum = Chara_GetMaxMp(actor);
-            change = Actor_GetHpMpChange(actor, kind, parameter, amount, current, maximum);
-            Chara_AddMp(actor, change);
-        }
-        break;
+    case 3: {
+        int current = Chara_GetMp(actor);
+        int maximum = Chara_GetMaxMp(actor);
+        change = Actor_GetHpMpChange(actor, kind, parameter, amount, current, maximum);
+        Chara_AddMp(actor, change);
+    } break;
     case 4:
     case 5:
         if (CharaId_Kind(actor->charaId) != 0) {

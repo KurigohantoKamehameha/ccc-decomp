@@ -4,6 +4,7 @@
 #include "game/script.h"
 #include "game/field_obj.h"
 #include "game/actor_funcs.h"
+#include "game/actor_actions.h"
 
 extern "C" ScriptContext g_ScriptContext;
 extern "C" void Vfpu_Vec3Sub(Vec3Copy *, const Vec3WA *, const Vec3WA *);
@@ -99,7 +100,7 @@ extern "C" int *ScriptOp_Proc(Script *s)
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         if (PL) {
             PL->action = *a;
-            PL->currentAction = -1;
+            PL->currentAction = ACTION_NONE;
             PL->flags |= 0x100000;
         }
         return 0;

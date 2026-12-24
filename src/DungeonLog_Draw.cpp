@@ -3,6 +3,7 @@
 #include "game/mob_layout.h"
 #include "game/dungeon_hud.h"
 #include "game/mob_part.h"
+#include "game/game_flags.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -14,7 +15,7 @@ extern GameState g_GameState;
 
 void Mob_Draw(MobLayout *, float, float, int);
 void DungeonLog_Draw(DungeonHud *o) {
-    if ((((int)g_GameState.flags) & 0x10) && o->lineVisible) {
+    if ((((int)g_GameState.flags) & GAME_FIELD_ACTIVE) && o->lineVisible) {
         int i, n;
         MobPart *p;
         Mob_Draw(((MobLayout *)((Mob *)o->logMob)->layout), 0.0f, 0.0f, 0);

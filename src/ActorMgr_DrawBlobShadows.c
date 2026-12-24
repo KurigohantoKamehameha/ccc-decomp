@@ -37,16 +37,24 @@ void ActorMgr_DrawBlobShadows(void)
         for (node = head->next; node != head; node = node->next) {
             Actor *actor = node->actor;
             int draw = 0;
-            if (actor->stateFlags & ACTOR_STATE_DISABLED) continue;
-            if (actor->flags & (ACTOR_CULLED | ACTOR_NO_SHADOW)) continue;
-            if (actor->fadeStep == 5) continue;
-            if (actor->settings->blobShadow == 1) draw = 1;
-            else if (Field_HasFlag(0x200)) draw = 1;
+            if (actor->stateFlags & ACTOR_STATE_DISABLED)
+                continue;
+            if (actor->flags & (ACTOR_CULLED | ACTOR_NO_SHADOW))
+                continue;
+            if (actor->fadeStep == 5)
+                continue;
+            if (actor->settings->blobShadow == 1)
+                draw = 1;
+            else if (Field_HasFlag(0x200))
+                draw = 1;
             else if (actor->onGround) {
-                if (g_GameState.area == 156 || g_GameState.area == 157) draw = 0;
-                else draw = (actor->groundAttr & 0x80000000u) != 0;
+                if (g_GameState.area == 156 || g_GameState.area == 157)
+                    draw = 0;
+                else
+                    draw = (actor->groundAttr & 0x80000000u) != 0;
             }
-            if (draw) Actor_DrawBlobShadow((int)actor, 0, actor->position.y);
+            if (draw)
+                Actor_DrawBlobShadow((int)actor, 0, actor->position.y);
         }
     }
     sceGuSetAllStatus(saved);

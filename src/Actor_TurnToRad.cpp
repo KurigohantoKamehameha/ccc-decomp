@@ -19,6 +19,7 @@ int Actor_TurnToRad(Actor *actor, float direction, float speed)
     actor->moveFlags = motion | 2;
     unsigned flags = actor->flags;
     actor->flags = flags | 0x10;
-    if (fabs(angle) >= 0.2617994f) return 1;
+    if (fabs(angle) >= 0.2617994f)
+        return 1;
     return 0;
 }

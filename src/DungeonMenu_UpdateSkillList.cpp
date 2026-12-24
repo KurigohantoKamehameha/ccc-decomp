@@ -3,6 +3,7 @@ extern "C" {
 #include "game/mob.h"
 #include "game/dungeon_menu.h"
 #include "game/actor_funcs.h"
+#include "game/actor_actions.h"
 
 extern void *g_Sound;
 void Sound_PlaySeIndex(void *, int, bool, int, int, int); int DungeonMenu_CanUseSkill(DungeonMenu *, int);void *Master_GetEquipSkill(Actor *, int, int); int Skill_GetMpCost(void *, Actor *, int); int Chara_GetMp(Actor *);
@@ -106,7 +107,7 @@ void DungeonMenu_UpdateSkillList(DungeonMenu *s)
                 int n = (int)(MotionSet_GetLength(eff, -1, SkillData_Get18(sk)) * 0.5f);
                 if (n == 0)
                     n = 45;
-                Actor_SetAction(a, 11, 1);
+                Actor_SetAction(a, ACTION_USE_SKILL, 1);
                 ActorMgr_RequestHidden(a, n, 1);
             }
             DungeonMenu_Close(s);

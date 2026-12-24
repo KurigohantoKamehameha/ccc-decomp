@@ -3,6 +3,7 @@
 
 extern const ColorPair g_GlassColors[1];
 extern int CostumeColor_GetRgb(int, float *, float *, float *);
+
 int Actor_ApplyGlassColor(int id, Actor *actor)
 {
     float r, g, b;

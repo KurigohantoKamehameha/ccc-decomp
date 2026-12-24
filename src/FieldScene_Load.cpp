@@ -1,6 +1,7 @@
 #include "game/script.h"
 #include "game/render_task.h"
 #include "game/script_state.h"
+#include "game/game_flags.h"
 extern "C" {
 
 
@@ -105,7 +106,7 @@ void FieldScene_Load(Scene *s, int id) {
     ScreenFilter_Clear();
     PrimFilter_ClearFlags(4);
     g_GameState.flags &= 0x30800;
-    g_GameState.flags |= 0x10;
+    g_GameState.flags |= GAME_FIELD_ACTIVE;
     Path_GetDir(buf0, buf1);
     Save_RecalcParams(g_Save.servantLevel);
     Save_FillMasterMp();
@@ -128,14 +129,14 @@ void FieldScene_Load(Scene *s, int id) {
     BgField_Open(id);
     s->pc = (int)Script_RunAt((Script *)&s->script, (int *)s->pc);
     Field_LoadMapTextures(id);
-    if (g_GameState.flags & 0x40) {
+    if (g_GameState.flags & GAME_DUNGEON) {
         if (!Area_GetStartFloor(g_GameState.area)) {
             s->flags |= 0x100;
         }
         Field_ResetSceneFlags();
         FieldStatus_Init();
     }
-    if (g_GameState.flags & 0x40) {
+    if (g_GameState.flags & GAME_DUNGEON) {
         Hunting_LoadAssets();
         DungeonMenu_Open();
         DungeonDamage_Open();

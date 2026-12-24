@@ -3,6 +3,7 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/actor_funcs.h"
+#include "game/game_flags.h"
 
 extern unsigned char Event_IsActive(void);
 
@@ -17,7 +18,7 @@ void Proc_UpdateAnimations(void)
             Actor *actor = node->actor;
             if (actor->stateFlags & ACTOR_STATE_DISABLED) continue;
             if (actor->hidden) continue;
-            if (!(g_GameState.flags & 0x40)) {
+            if (!(g_GameState.flags & GAME_DUNGEON)) {
                 if (!(actor->flags & ACTOR_ALWAYS_ACTIVE) && (actor->flags & ACTOR_CULLED) && !Event_IsActive()) continue;
             } else {
                 if (!(actor->flags & ACTOR_ALWAYS_ACTIVE) && (actor->flags & ACTOR_CULLED)) continue;

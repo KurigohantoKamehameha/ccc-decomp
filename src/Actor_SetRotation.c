@@ -5,6 +5,7 @@ extern void sceVfpuMatrix4RotY(Mat44 *, Mat44 *, float);
 extern void sceVfpuMatrix4RotZ(Mat44 *, Mat44 *, float);
 extern void Vfpu_Mat4Translate(Mat44 *, Mat44 *, Vec4 *);
 extern void *memcpy(void *, const void *, unsigned int);
+
 void Actor_SetRotation(Actor *actor, const AnyVec3 *rotation)
 {
     const Vec4 *angle = (const Vec4 *)rotation;

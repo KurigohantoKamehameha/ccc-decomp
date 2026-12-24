@@ -2,6 +2,7 @@
 
 struct EffectRef {
     ActorEffect *effect;
+
     EffectRef() : effect(0) {}
 };
 

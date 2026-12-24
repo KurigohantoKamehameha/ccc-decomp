@@ -1,6 +1,7 @@
 #include "game/save.h"
 #include "game/script.h"
 #include "game/actor_funcs.h"
+#include "game/game_flags.h"
 extern "C" {
 struct Pad {
     char p0[0x14];
@@ -121,7 +122,7 @@ void FieldScene_Update(Field *s) {
         if (!Event_IsActive()) {
             if (ScreenFx_IsFadeDone() && ScreenFx_IsFieldFadeDone() && g_GameState.pauseMode == 0 && !Event_Get()) {
                 Field_UpdateObjectiveTimer();
-                if (!(g_GameState.flags & 2) && g_Pad.A()) {
+                if (!(g_GameState.flags & GAME_BATTLE_PENDING) && g_Pad.A()) {
                     if (!(s->flags & 1)) return;
                     if (!(g_GameState.flags & 0x4000)) {
                         Actor *a = Actor_FindByKind(0);
@@ -136,9 +137,9 @@ void FieldScene_Update(Field *s) {
                             }
                         }
                     }
-                } else if (!(g_GameState.flags & 2) && g_Pad.B()) {
+                } else if (!(g_GameState.flags & GAME_BATTLE_PENDING) && g_Pad.B()) {
                     if (!(s->flags & 1)) return;
-                    if (g_GameState.flags & 0x40) {
+                    if (g_GameState.flags & GAME_DUNGEON) {
                         if (!Flag_Get(0x44)) {
                             Field_HideObjective();
                             if (!(g_GameState.flags & 0x8000)) {
@@ -150,7 +151,7 @@ void FieldScene_Update(Field *s) {
                         Field_HideObjective();
                         if (Select_Show()) GameState_Set(1);
                     }
-                } else if (!(g_GameState.flags & 2) && g_Pad.C()) {
+                } else if (!(g_GameState.flags & GAME_BATTLE_PENDING) && g_Pad.C()) {
                     if (!(s->flags & 1)) return;
                     Field_ShowObjective();
                 }

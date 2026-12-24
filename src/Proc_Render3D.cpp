@@ -1,6 +1,7 @@
 #include "game/vec.h"
 #include "game/actor_funcs.h"
 #include "game/save.h"
+#include "game/game_flags.h"
 
 struct ActorClass { char pad[0x1C04]; virtual void v0(); virtual void Draw(); };
 struct Cmd { int op; void *fn; void *arg; };
@@ -21,7 +22,7 @@ extern "C" void Proc_Render3D(void)
     ActorLink *n;
     if (!CharaRes_AllReady())
         return;
-    if ((!((*(int *)&g_GameState.flags) & 0x40) || ((*(int *)&g_GameState.flags) & 0x80)) && BgField_GetShadowCollision()) {
+    if ((!((*(int *)&g_GameState.flags) & GAME_DUNGEON) || ((*(int *)&g_GameState.flags) & 0x80)) && BgField_GetShadowCollision()) {
         Callback(ActorMgr_BeginShadows, 0);
         for (i = 0; i < 4; i++) {
             ActorLink *head = &g_ActorMgr[i].node;

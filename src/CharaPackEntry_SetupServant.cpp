@@ -1,6 +1,7 @@
 #include "game/vec.h"
 #include "game/actor_funcs.h"
 #include "game/chara_pack_entry.h"
+#include "game/game_flags.h"
 struct Eq;
 
 struct GS { int pauseMode, flags; char p[0x14]; int scene; };
@@ -13,7 +14,7 @@ void *Chara_GetSlot(int); void *memcpy(void *, const void *, unsigned);
 int Area_UsesDungeonPaks(int); float sinf(float); float cosf(float); void Chara_FillMp(Actor *, int, int); void Chara_InitParams(Actor *, int, Eq *, int); void Chara_RecalcMaxMp(Actor *, int);
 void CharaPackEntry_SetupServant(CharaPackInfo *info)
 {
-    if ((g_GameState.flags & 0x40) || Area_UsesDungeonPaks(g_GameState.scene)) {
+    if ((g_GameState.flags & GAME_DUNGEON) || Area_UsesDungeonPaks(g_GameState.scene)) {
         if ((Actor *)info->obj) {
             Actor *o = 0;
             if (info->role == 1)
@@ -23,12 +24,12 @@ void CharaPackEntry_SetupServant(CharaPackInfo *info)
             if (o) {
                 Vec3WA p;
                 float yaw = Actor_GetYaw(o);
-                if (info->role == 1 && (g_GameState.flags & 0x800) && g_HasResumePoint) {
+                if (info->role == 1 && (g_GameState.flags & GAME_RESUME_POSITION) && g_HasResumePoint) {
                     p.x = g_ResumePosX;
                     p.y = D_08B29654;
                     p.z = g_ResumePosZ;
                     g_HasResumePoint = 0;
-                    g_GameState.flags &= ~0x800;
+                    g_GameState.flags &= ~GAME_RESUME_POSITION;
                 } else {
                     Actor_GetPos(o, &p);
                     p.x -= sinf(yaw) * 1.5f;
@@ -45,7 +46,7 @@ void CharaPackEntry_SetupServant(CharaPackInfo *info)
         memcpy(info->name, Chara_GetSlot(info->secondaryId), 0x20);
         if (info->positionDirty)
             Actor_SetPosVec((Actor *)info->obj, (Vec3W *)&info->position);
-        if (g_GameState.flags & 0x40)
+        if (g_GameState.flags & GAME_DUNGEON)
             Chara_FillMp((Actor *)info->obj, 1, 0);
         else
             Chara_FillMp((Actor *)info->obj, 0, 0);
@@ -83,7 +84,7 @@ void CharaPackEntry_SetupServant(CharaPackInfo *info)
             Actor_SetPosVec((Actor *)info->obj, (Vec3W *)&info->position);
         if (info->rotationDirty)
             Actor_SetRotationVec((Actor *)info->obj, (Vec3W *)&info->rotation);
-        g_GameState.flags &= ~0x800;
+        g_GameState.flags &= ~GAME_RESUME_POSITION;
     }
 }
 }

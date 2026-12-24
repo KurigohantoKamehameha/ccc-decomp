@@ -1,6 +1,7 @@
 extern "C" {
 #include "game/save.h"
 #include "game/actor_motion.h"
+#include "game/game_flags.h"
 typedef struct { int f0, id; } R;
 typedef struct { char p[0x80]; R *motion; } Model;
 
@@ -29,7 +30,7 @@ void LookAt_UpdateBones(ActorMotion *motion, Model *model)
             memcpy(&motion->bone3, c, 0x40);
         }
     }
-    if (!(g_GameState.flags & 8)) {
+    if (!(g_GameState.flags & GAME_FIELD_SUSPENDED)) {
         if (!LookAt_IsActive(motion))
             LookAt_SyncBody(motion);
         else

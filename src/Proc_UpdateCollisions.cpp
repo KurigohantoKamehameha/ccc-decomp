@@ -2,6 +2,7 @@
 #include "game/save.h"
 #include "game/game_camera.h"
 #include "game/vec_ops.h"
+#include "game/game_flags.h"
 
 extern "C" GameCamera *g_Camera;
 struct Eff { int flags; };
@@ -29,7 +30,7 @@ extern "C" void Proc_UpdateCollisions(void)
         for (n = h->next; n != h; n = n->next) {
             a = n->actor;
             if (a->stateFlags & ACTOR_STATE_DISABLED) continue;
-            if (!((*(int *)&g_GameState.flags) & 0x40)) { if (!(a->flags & ACTOR_ALWAYS_ACTIVE) && (a->flags & ACTOR_CULLED) && !Event_IsActive()) continue; }
+            if (!((*(int *)&g_GameState.flags) & GAME_DUNGEON)) { if (!(a->flags & ACTOR_ALWAYS_ACTIVE) && (a->flags & ACTOR_CULLED) && !Event_IsActive()) continue; }
             else if (!(a->flags & ACTOR_ALWAYS_ACTIVE) && (a->flags & ACTOR_CULLED)) continue;
             if (!(a->flags & ACTOR_ALWAYS_ACTIVE) && a->fadeStep == 5) continue;
             Actor_UpdateGround(a); FieldObj_CollideActor(a);
@@ -41,7 +42,7 @@ extern "C" void Proc_UpdateCollisions(void)
     Actor *p = Actor_FindByKind(g_Camera->actorKind);
     if (p) Actor_GetPos(p, &center);
     else { Vec3WA t; Vec3WA *pt = &t; t.x = g_Camera->target.x; t.y = g_Camera->target.y; t.z = g_Camera->target.z; center = t; }
-    if (!((*(int *)&g_GameState.flags) & 0x40) || ((*(int *)&g_GameState.flags) & 0x80)) Shadow_BeginPass();
+    if (!((*(int *)&g_GameState.flags) & GAME_DUNGEON) || ((*(int *)&g_GameState.flags) & 0x80)) Shadow_BeginPass();
     for (i = 0; i < 4; i++) {
         h = &g_ActorMgr[i].node;
         for (n = h->next; n != h; n = n->next) {
@@ -79,7 +80,7 @@ extern "C" void Proc_UpdateCollisions(void)
                 float al = (1.0f - a->fadeStep / 5.0f) * Actor_GetFadeRate(a);
                 SetAlpha(a, al);
             }
-            if (!((*(int *)&g_GameState.flags) & 0x40)) { if (!(a->flags & ACTOR_ALWAYS_ACTIVE) && (a->flags & ACTOR_CULLED) && !Event_IsActive()) continue; }
+            if (!((*(int *)&g_GameState.flags) & GAME_DUNGEON)) { if (!(a->flags & ACTOR_ALWAYS_ACTIVE) && (a->flags & ACTOR_CULLED) && !Event_IsActive()) continue; }
             else if (!(a->flags & ACTOR_ALWAYS_ACTIVE) && (a->flags & ACTOR_CULLED)) continue;
             bool gone = false;
             if (!(a->flags & ACTOR_DISTANCE_FADING) && a->fadeStep == 5) gone = true;
@@ -92,7 +93,7 @@ extern "C" void Proc_UpdateCollisions(void)
             if (a->flags & ACTOR_CULLED) continue;
             Actor_UpdateBlink(a);
             for (int k = 0; k < 4; k++) PaletteAnim_Update(&a->paletteAnims[k]);
-            if (((*(int *)&g_GameState.flags) & 0x40) && !((*(int *)&g_GameState.flags) & 0x80)) continue;
+            if (((*(int *)&g_GameState.flags) & GAME_DUNGEON) && !((*(int *)&g_GameState.flags) & 0x80)) continue;
             if (a->flags & ACTOR_NO_SHADOW) continue;
             if (a->fadeStep == 5) continue;
             if (!BgField_GetShadowCollision()) continue;
@@ -110,7 +111,7 @@ extern "C" void Proc_UpdateCollisions(void)
         }
     }
     GameCamera_ApplyViewport(g_Camera, 0);
-    if (!((*(int *)&g_GameState.flags) & 0x40) || ((*(int *)&g_GameState.flags) & 0x80)) Shadow_EndPass();
+    if (!((*(int *)&g_GameState.flags) & GAME_DUNGEON) || ((*(int *)&g_GameState.flags) & 0x80)) Shadow_EndPass();
     for (i = 0; i < 4; i++) {
         h = &g_ActorMgr[i].node;
         for (n = h->next; n != h; n = n->next) {
@@ -121,7 +122,7 @@ extern "C" void Proc_UpdateCollisions(void)
             if (a->footprintDelay) a->footprintDelay--;
         }
     }
-    if ((*(int *)&g_GameState.flags) & 0x40) {
+    if ((*(int *)&g_GameState.flags) & GAME_DUNGEON) {
         Actor *q = Actor_FindByKind(0);
         if (q) Minimap_RevealAround(BgField_GetMap(), &q->position, g_GameState.area);
     }

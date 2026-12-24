@@ -2,6 +2,7 @@
 
 extern "C" void Model_GetWorldMatrixById(void *, int, void *);
 extern "C" void *memcpy(void *, const void *, unsigned);
+
 int Actor_GetBoneMatrix(Actor *actor, int id, AnyMat4 *dst)
 {
     char buf[0x40];

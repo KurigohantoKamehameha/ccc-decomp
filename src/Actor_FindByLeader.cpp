@@ -9,7 +9,8 @@ Actor *Actor_FindByLeader(Actor *leader)
         ActorLink *h = &g_ActorMgr[i].link;
         for (ActorLink *n = h->next; n != h; n = n->next) {
             Actor *actor = n->actor;
-            if (actor->leader == leader) return actor;
+            if (actor->leader == leader)
+                return actor;
         }
     }
     return 0;

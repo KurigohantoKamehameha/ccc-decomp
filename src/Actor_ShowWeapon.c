@@ -12,7 +12,8 @@ void Model_ShowMesh(Model *, char *, int);
 
 void Actor_ShowWeapon(Actor *actor, unsigned int index, int show)
 {
-    char *names[7] = {s_weapon_00Shape, s_weapon_01Shape, s_weapon_02Shape, s_weapon_03Shape, s_weapon_04Shape, s_weapon_05Shape, s_weapon_06Shape};
+    char *names[7] = {s_weapon_00Shape, s_weapon_01Shape, s_weapon_02Shape, s_weapon_03Shape, s_weapon_04Shape,
+        s_weapon_05Shape, s_weapon_06Shape};
     if (index < 7)
         Model_ShowMesh(&actor->model, names[index], (show != 0) & 0xFF);
 }

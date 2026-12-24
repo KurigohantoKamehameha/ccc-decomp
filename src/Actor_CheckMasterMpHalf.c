@@ -2,6 +2,7 @@
 #include "game/protos.h"
 #include "game/actor_funcs.h"
 extern int Chara_GetMp(void *);
+
 int Actor_CheckMasterMpHalf(Actor *actor)
 {
     void *a;

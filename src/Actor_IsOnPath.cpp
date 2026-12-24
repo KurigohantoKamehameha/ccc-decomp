@@ -6,12 +6,14 @@ extern "C" {
 
 extern "C" const Vec3 *Field_GetPoint(int, int *);
 extern "C" int DungeonMap_IsBetween(int, Vec3A *, const Vec3A *, const Vec3A *);
+
 static inline void SetPoint(Vec3A &v, const Vec3 *points, int i)
 {
     v.x = points[i].x;
     v.y = points[i].y;
     v.z = points[i].z;
 }
+
 int Actor_IsOnPath(Actor *actor)
 {
     int path = actor->pathId;

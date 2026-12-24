@@ -77,7 +77,7 @@ void FieldObj_HitActor(FieldObj *b, Actor *a)
                 if (Chara_GetLevel(p) - Chara_GetLevel(a) >= 5) {
                     if (!(*((int *)a->settings) & 0x8000)) {
                         a->flags |= 0x80;
-                        Actor_SetAction(a, 0x11, 0);
+                        Actor_SetAction(a, 17, 0);
                     }
                     goto end;
                 } else if (((Actor *)b->actor) && !((Actor *)b->actor)->group && (FieldStatus_GetFlags() & 0x80)) {

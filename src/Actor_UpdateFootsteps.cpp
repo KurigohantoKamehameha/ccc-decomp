@@ -1,5 +1,6 @@
 #include "game/actor_funcs.h"
 #include "game/mat4_axes.h"
+#include "game/actor_actions.h"
 
 extern "C" {
 int BgField_Get(void);
@@ -9,7 +10,10 @@ float Motion_GetLength(void *);
 void Model_GetWorldMatrixById(Model *, int, Mat4Axes *);
 }
 
-inline float GetMotionLength(void *motion) { return Motion_GetLength(motion); }
+inline float GetMotionLength(void *motion)
+{
+    return Motion_GetLength(motion);
+}
 
 inline float GetTimeLeft(const Actor *actor)
 {
@@ -36,7 +40,8 @@ void Actor_UpdateFootsteps(Actor *actor, int air)
         return;
     Actor_GetPos(actor, &position);
     if (Flag_Get(0x60)) {
-        if (actor->motionSet && (actor->action == 1 || actor->action == 2) && (actor->motionSet->flags & 2))
+        if (actor->motionSet && (actor->action == ACTION_WALK || actor->action == ACTION_RUN) &&
+            (actor->motionSet->flags & 2))
             step = true;
     } else {
         if (actor->id == 0x9B) {

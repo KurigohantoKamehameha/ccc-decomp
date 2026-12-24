@@ -2,6 +2,7 @@
 #include "game/actor_funcs.h"
 #include "game/save.h"
 #include "game/vec_copy.h"
+#include "game/game_flags.h"
 
 struct Cam { char p00[0x48]; int flags; char p4C[0x24]; Pos3W viewEye, viewTarget; char p90[0x290]; int mode; char p324[0xC]; Pos3W target, eye; char p350[0x34]; float smoothYaw; char p388[8]; float distance, smoothDistance, eyeHeight, targetHeight, goalYaw, followRate; char p3A8[0x14]; int actorKind; char p3C0[0x10]; int pathId, approachFrames; const float &TargetHeight() const { return targetHeight; } float EyeHeight() const { return eyeHeight; } };
 struct Pd { char pad0[0x3C]; int pressed6; char pad40[0x4]; int pressed7; };
@@ -153,7 +154,7 @@ extern "C" void GameCamera_UpdateFollow(Cam *cam)
         pos = n;
         Add(n, at, MulP(Nrm(pos), cam->smoothDistance));
         eye = n;
-        if (BgField_GetCollision() && ((*(int *)&g_GameState.flags) & 0x40)) {
+        if (BgField_GetCollision() && ((*(int *)&g_GameState.flags) & GAME_DUNGEON)) {
             Pos3W o2, o1;
             if (CollisionGroup_RayCast(BgField_GetCollisionList(), &at, &eye, 4, &o1, &o2, 0) || FieldObj_RayCast(&at, &eye, &o1, &o2)) {
                 Copy(eye, o1);

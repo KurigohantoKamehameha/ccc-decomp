@@ -2,6 +2,7 @@
 #include "game/save.h"
 #include "game/field_obj.h"
 #include "game/actor.h"
+#include "game/game_flags.h"
 struct ANode { struct Actor *a; struct ANode *next; };
 struct L { struct ANode head; char p[0x1C10 - 8]; };
 struct M { char p[0x910]; struct L l[4]; };
@@ -13,7 +14,7 @@ int FieldObj_IsActorInside(FieldObj *, struct Actor *);
 void FieldObj_HitActor(FieldObj *, struct Actor *);
 void FieldObj_CollideActors(void) {
     int i, j;
-    if (g_GameState.flags & 2) return;
+    if (g_GameState.flags & GAME_BATTLE_PENDING) return;
     for (i = 0; i < 4; i++) {
         struct ANode *h = &g_ActorMgr.l[i].head;
         struct ANode *an;

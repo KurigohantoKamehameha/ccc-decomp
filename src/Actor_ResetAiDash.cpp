@@ -2,6 +2,7 @@
 
 extern "C" int rand(void);
 extern "C" void FieldEffect_Delete(void *);
+
 inline int PickDashDelay(const ActorAiParams *params)
 {
     int span = params->dashDelayMax - params->dashDelayMin;

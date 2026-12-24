@@ -2,6 +2,7 @@
 #include "game/vec.h"
 #include "game/bg_field.h"
 #include "game/model.h"
+#include "game/game_flags.h"
 struct ModelView : Model {
     void setPos(const float *p) {
         if (p) {
@@ -36,7 +37,7 @@ static inline unsigned int MakeColor(unsigned char a) {
     return ((unsigned int)a << 24) | 0x9B9B9B;
 }
 void BgField_DrawFadedPartList(BgField *o) {
-    if (!(g_GameState.flags & 0x40)) return;
+    if (!(g_GameState.flags & GAME_DUNGEON)) return;
     if (o->flags & 2) return;
     if (!o->map) return;
     int st = sceGuGetAllStatus();

@@ -13,7 +13,8 @@ void ActorMgr_ClearEventMotions(void)
                 if (!(actor->assetFlags & ACTOR_ASSET_KEEP_EVENT_MOTION)) {
                     actor->model.motion = 0;
                     actor->model.nextMotion = 0;
-                } else actor->assetFlags &= ~ACTOR_ASSET_KEEP_EVENT_MOTION;
+                } else
+                    actor->assetFlags &= ~ACTOR_ASSET_KEEP_EVENT_MOTION;
             }
         }
     }

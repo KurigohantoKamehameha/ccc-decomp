@@ -2,6 +2,7 @@
 #include "game/field_scene.h"
 #include "game/actor_funcs.h"
 #include "game/save.h"
+#include "game/game_flags.h"
 extern "C" {
 extern void *g_Sound;
 extern void Sound_StopStream(void *);
@@ -25,13 +26,13 @@ extern "C" void FieldScene_StartBattle(FieldScene *a0, Actor *a1, Actor *a2, int
     a0->battle.flags &= ~0x4200;
     a0->battle.turnLimit = 0;
     a0->battle.flags = a3 | a0->battle.flags;
-    g_GameState.flags &= ~0x2002;
+    g_GameState.flags &= ~(GAME_BATTLE_PENDING | GAME_BATTLE_FADE);
     a0->battle.flags &= ~0x30000;
     if (!a4) {
-        g_GameState.flags |= 2;
+        g_GameState.flags |= GAME_BATTLE_PENDING;
         a0->battle.flags |= 0x10000;
     } else {
-        g_GameState.flags |= 0x2000;
+        g_GameState.flags |= GAME_BATTLE_FADE;
         a0->battle.flags |= 0x20000;
     }
     FieldScene_ClearPadToggle(a0);

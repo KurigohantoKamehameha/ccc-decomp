@@ -2,6 +2,7 @@
 #include "game/save.h"
 #include "game/hunting_hud.h"
 #include "game/actor_funcs.h"
+#include "game/game_flags.h"
 
 extern "C" {
 extern GameState g_GameState;
@@ -38,7 +39,7 @@ extern "C" void HuntingHud_DrawCounts(HuntingHud *o)
     if (!(o->flags & 2)) return;
     if (o->flags & 4) return;
     if (Event_IsActive()) return;
-    if (!(((int)g_GameState.flags) & 0x10)) return;
+    if (!(((int)g_GameState.flags) & GAME_FIELD_ACTIVE)) return;
     TexRef *im = TexBank_GetImage(0x1000000);
     if (im) Gfx_DrawSprite(SP(0xC8FFFFFF, 0, 0, 0x1000000, 0, 0, im->halfWidth + 183, im->halfHeight + 5, 1.0f, 1.0f, 0.0f));
     im = TexBank_GetImage(0x1000001);

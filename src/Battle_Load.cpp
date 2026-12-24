@@ -2,6 +2,7 @@
 #include "game/battle.h"
 #include "game/vec.h"
 #include "game/actor.h"
+#include "game/game_flags.h"
 struct BattleView : Battle {
     bool Has(int m) const { return (flags & m) != 0; }
 };
@@ -25,7 +26,7 @@ inline int Cl6(int v) { int r = 0; bool n = v < 0; if (!n) { r = 6; if (!(r < v)
 inline void Heal(Actor *a) { Chara_SetHp(a, Chara_GetMaxHp(a)); Chara_SetMp(a, Chara_GetMaxMp(a)); }
 extern "C" int Battle_Load(BattleView *view)
 {
-    int res = 0; g_GameState.flags |= 0x40; bool q = view->Has(0x10), p = (view->flags & 8) != 0; BattleEffect_SetFieldSlot(0); BattleEffect_SetBaseFieldSlot(0); H *h = BattleEffect_GetField(0); if (h) FieldMap_Load(h, view->battleArea, q, p);
+    int res = 0; g_GameState.flags |= GAME_DUNGEON; bool q = view->Has(0x10), p = (view->flags & 8) != 0; BattleEffect_SetFieldSlot(0); BattleEffect_SetBaseFieldSlot(0); H *h = BattleEffect_GetField(0); if (h) FieldMap_Load(h, view->battleArea, q, p);
     unsigned char ok[4]; int snd[2]; Vec3WA pos[4]; snd[0] = -1; snd[1] = -1; int n = 0;
     for (int i = 0; i < 4; i++) {
         if (view->slotIds[i] != -1) {

@@ -12,7 +12,18 @@ void LookAt_SyncToPose(ActorMotion *);
 void LookAt_SetTurning(ActorMotion *);
 void LookAt_ClearTurning(ActorMotion *);
 void LookAt_Update(ActorMotion *, Vec3WA *, Vec3W *, float);
-inline void AddTo(Vec3WA &p, const Vec3W &b) { Vec3WA t; Vec3WA r; Vfpu_Vec3Add(&r, &p, &b); t.x = r.x; t.y = r.y; t.z = r.z; p = t; }
+
+inline void AddTo(Vec3WA &p, const Vec3W &b)
+{
+    Vec3WA t;
+    Vec3WA r;
+    Vfpu_Vec3Add(&r, &p, &b);
+    t.x = r.x;
+    t.y = r.y;
+    t.z = r.z;
+    p = t;
+}
+
 void Actor_UpdateMovement(Actor *actor)
 {
     Vec3WA head;

@@ -6,6 +6,7 @@ namespace {
 }
 
 extern "C" int FieldStatus_GetFlags(void);
+
 int Actor_RollPartnerGuard(Actor *actor)
 {
     if (actor->kind) {

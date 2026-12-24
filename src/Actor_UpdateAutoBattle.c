@@ -1,4 +1,5 @@
 #include "game/actor_funcs.h"
+#include "game/actor_actions.h"
 
 void Actor_UpdateAutoBattle(Actor *actor)
 {
@@ -22,7 +23,7 @@ void Actor_UpdateAutoBattle(Actor *actor)
 
     actor->targetActor->flags &= clear;
     actor->targetActor->flags |= ACTOR_DEFEATED;
-    Actor_SetAction(actor->targetActor, 0x11, 0);
+    Actor_SetAction(actor->targetActor, ACTION_DEFEATED, 0);
     actor->targetActor = 0;
     --actor->autoBattleTimer;
 }

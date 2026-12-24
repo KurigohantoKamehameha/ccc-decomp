@@ -3,6 +3,7 @@
 #include "game/vec.h"
 #include "game/dungeon_map.h"
 #include "game/field_model.h"
+#include "game/game_flags.h"
 struct Cell { int n; int idx[6]; };
 
 extern "C" { extern GameState g_GameState; }
@@ -24,7 +25,7 @@ extern "C" void BgField_CollectParts(BgField *o, Vec3WA *pos, float size)
     Vec3WA d;
     Vec3WA t;
     Vec3WA *pt = &t;
-    if ((((int)g_GameState.flags) & 0x40) && !(((int)o->flags) & 2) && ((DungeonMap *)o->map)) {
+    if ((((int)g_GameState.flags) & GAME_DUNGEON) && !(((int)o->flags) & 2) && ((DungeonMap *)o->map)) {
         DungeonMapGrid *g = ((DungeonMapGrid *)((DungeonMap *)o->map)->grid);
         if (!g) return;
         float ox = g->originX, oz = g->originZ;

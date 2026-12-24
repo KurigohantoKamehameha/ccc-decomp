@@ -3,6 +3,7 @@
 #include "game/save.h"
 #include "game/layout.h"
 #include "game/svt_select.h"
+#include "game/game_flags.h"
 extern int SvtSelect_LoadAssets_method;
 extern void *g_RootTask;
 extern int SvtSelect_vtable;
@@ -22,6 +23,6 @@ SvtSelect *SvtSelect_Ctor(SvtSelect *select)
     Task_AddChild(g_RootTask, select);
     Task_SetPriority(select, 7);
     SvtSelect_SetState(((char *)&select->state), &SvtSelect_LoadAssets_method, 0);
-    g_GameState.flags |= 0x100000;
+    g_GameState.flags |= GAME_SCREEN_OPEN;
     return select;
 }

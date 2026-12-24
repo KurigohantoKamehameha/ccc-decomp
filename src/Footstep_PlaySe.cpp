@@ -1,5 +1,6 @@
 #include "game/vec.h"
 #include "game/save.h"
+#include "game/game_flags.h"
 
 extern "C" {
 extern void *g_Sound;
@@ -9,7 +10,7 @@ extern "C" void Footstep_PlaySe(void *self, int k, int mask, const Vec3WA *pos)
 {
     int id = -1;
     if ((*(int *)&g_GameState.flags) & 0x80000000) return;
-    if ((*(int *)&g_GameState.flags) & 0x40) {
+    if ((*(int *)&g_GameState.flags) & GAME_DUNGEON) {
         if (Footstep_GetEffectId() == 0x222600D) { switch (k) { case 0: id = 0x8B; break; case 1: id = 0x8B; break; } }
         else if (g_GameState.area == 0x6C) id = 0x213;
         else if (!BgField_CheckCurrentWalkable(pos)) { switch (k) { case 0: id = 0x1C; break; case 1: id = 0x1D; break; } }

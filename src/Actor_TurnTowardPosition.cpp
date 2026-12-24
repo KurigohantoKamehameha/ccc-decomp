@@ -5,6 +5,7 @@ extern "C" void Vfpu_Vec3Sub(Vec4A *, const Vec3A *, const Vec3A *);
 extern "C" float sceVfpuScalarAtan2(float, float);
 extern "C" float Angle_AbsDiffRad(float, float);
 extern "C" double fabs(double);
+
 inline void Sub(Vec3A &o, const Vec3A &a, const Vec3A &b)
 {
     Vec4A r;
@@ -36,6 +37,7 @@ int Actor_TurnTowardPosition(Actor *actor, const AnyVec3 *target, float speed)
     actor->moveFlags = motion | 2;
     unsigned flags = actor->flags;
     actor->flags = flags | 0x10;
-    if (fabs(angle) >= 0.2617994f) return 1;
+    if (fabs(angle) >= 0.2617994f)
+        return 1;
     return 0;
 }

@@ -2,6 +2,7 @@
 
 extern Actor g_ActorMgr[4];
 void Chara_ReleaseResources(void *, int);
+
 void ActorMgr_ReleaseActors(void)
 {
     int i;

@@ -1,5 +1,6 @@
 #include "game/vec.h"
 #include "game/actor_funcs.h"
+
 void Actor_SetRotationVec(Actor *actor, const AnyVec3 *rotation)
 {
     const Vec3 *v = (const Vec3 *)rotation;

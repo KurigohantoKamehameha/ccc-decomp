@@ -1,12 +1,13 @@
 #include "game/save.h"
 #include "game/game_camera.h"
+#include "game/game_flags.h"
 extern unsigned char Event_IsActive(void);
 extern float Camera_GetYaw(void *);
 extern float Angle_AbsDiffRad(float, float);
 
 void GameCamera_SmoothYaw(GameCamera *motion)
 {
-    if (Event_IsActive() || !(g_GameState.flags & 0x10)) return;
+    if (Event_IsActive() || !(g_GameState.flags & GAME_FIELD_ACTIVE)) return;
     switch (motion->mode) {
     case 3:
     case 5:

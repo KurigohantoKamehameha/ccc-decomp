@@ -1,18 +1,19 @@
 #include "game/actor_funcs.h"
 #include "game/funcs.h"
 #include "game/script.h"
+#include "game/actor_actions.h"
 
 int Actor_ApplyAction(Actor *actor)
 {
     if (actor->flags & ACTOR_HAS_PRIMARY_ACTION) {
         actor->action = actor->primaryAction;
-        actor->currentAction = -1;
+        actor->currentAction = ACTION_NONE;
         actor->flags &= ~(ACTOR_HAS_PRIMARY_ACTION | ACTOR_HAS_SECONDARY_ACTION);
         actor->stateFlags |= ACTOR_STATE_BUSY;
         actor->stateFlags &= ~ACTOR_STATE_FREE;
     } else if (actor->flags & ACTOR_HAS_SECONDARY_ACTION) {
         actor->action = actor->secondaryAction;
-        actor->currentAction = -1;
+        actor->currentAction = ACTION_NONE;
         actor->flags &= ~ACTOR_HAS_SECONDARY_ACTION;
         actor->stateFlags |= ACTOR_STATE_BUSY;
         actor->stateFlags &= ~ACTOR_STATE_FREE;
@@ -22,7 +23,8 @@ int Actor_ApplyAction(Actor *actor)
         actor->fD0 = -1;
         actor->currentAction = actor->action;
         actor->maxTurn = 35.0f;
-        if (!(actor->stateFlags & ACTOR_STATE_CUSTOM_BLEND)) actor->model.blendStep = 0.25f;
+        if (!(actor->stateFlags & ACTOR_STATE_CUSTOM_BLEND))
+            actor->model.blendStep = 0.25f;
         actor->stateFlags &= ~0x20021010u;
         actor->actionFlags = 0;
         actor->motionSet->flags |= 4;

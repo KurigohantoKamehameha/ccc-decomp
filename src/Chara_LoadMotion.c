@@ -1,6 +1,7 @@
 #include "game/character_data.h"
 #include "game/save.h"
 #include "game/actor_funcs.h"
+#include "game/game_flags.h"
 extern char s_chr_s_0003_d_mob[1], s_chr_s_0003_mob[1];
 extern void *memset(void *, int, unsigned);
 extern int sprintf(char *, const char *, ...);
@@ -25,7 +26,7 @@ void Chara_LoadMotion(Actor *actor)
             MotionSet_SetPak(actor->motionSet, 1, motion);
         }
     }
-    if (g_GameState.flags & 0x40) {
+    if (g_GameState.flags & GAME_DUNGEON) {
         CharacterData *entry = CharaData_Find(actor->id);
         if (entry && (entry->flags & 0x200) && CharaId_LoadSoundBank(entry->id))
             entry->flags |= 0x40;

@@ -2,6 +2,7 @@
 #include "game/save.h"
 #include "game/chara_pack_entry.h"
 #include "game/vec_ops.h"
+#include "game/game_flags.h"
 
 extern "C" {
 struct Pt { float x, y, z; int w; int f10; float yaw; };
@@ -20,7 +21,7 @@ void CharaPackEntry_SetupMaster(CharaPackInfo *info)
     ((Actor *)info->obj)->flags |= 0x5000;
     if (info->role == 2)
         ((Actor *)info->obj)->flags |= 0x800000;
-    if (info->role == 0 && ((*(int *)&g_GameState.flags) & 0x800)) {
+    if (info->role == 0 && ((*(int *)&g_GameState.flags) & GAME_RESUME_POSITION)) {
         Pos3W p;
         float x = g_Save.resumeX, y = g_Save.resumeY;
         Pos3W *pPtr = &p;
@@ -67,7 +68,7 @@ void CharaPackEntry_SetupMaster(CharaPackInfo *info)
     }
     Actor_SyncLookAt((Actor *)info->obj);
     ((Actor *)info->obj)->footprintDelay = 4;
-    if ((*(int *)&g_GameState.flags) & 0x40) {
+    if ((*(int *)&g_GameState.flags) & GAME_DUNGEON) {
         Pos3W p;
         Actor_GetPos((Actor *)info->obj, &p);
         BgField_UpdateCurrentVisibility(&p);

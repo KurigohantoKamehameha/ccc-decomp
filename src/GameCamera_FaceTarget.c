@@ -1,6 +1,7 @@
 #include "game/actor_funcs.h"
 #include "game/save.h"
 #include "game/game_camera.h"
+#include "game/game_flags.h"
 typedef struct {
     char pad00[0x10];
     float fieldFov;
@@ -21,7 +22,7 @@ void GameCamera_FaceTarget(GameCamera *controller)
     if (target) {
         controller->angles.y = Actor_GetYaw(target) + 3.14159265f;
     }
-    if (g_GameState.flags & 0x40) {
+    if (g_GameState.flags & GAME_DUNGEON) {
         GameCamera_SetFov(g_Camera, g_CameraParams->dungeonFov * degreesToRadians);
     } else {
         GameCamera_SetFov(g_Camera, g_CameraParams->fieldFov * degreesToRadians);

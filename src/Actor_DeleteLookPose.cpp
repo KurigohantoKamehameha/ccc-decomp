@@ -1,6 +1,7 @@
 #include "game/actor_funcs.h"
 
 extern "C" int LookPose_Dtor(void *, int);
+
 void Actor_DeleteLookPose(Actor *actor)
 {
     if (actor->lookPose == 0) {

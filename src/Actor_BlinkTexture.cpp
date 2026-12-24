@@ -9,7 +9,10 @@ int Blink_ShouldRepeat(Actor *);
 void Model_ReplaceTexture(Model *, const char *, TexRef *);
 void Model_RestoreTexture(Model *, const char *);
 
-inline TexRef *GetBlinkTexture(Actor *actor, int index) { return &((TexRef *)((ActorTextures *)actor->textureSet)->textures)[index]; }
+inline TexRef *GetBlinkTexture(Actor *actor, int index)
+{
+    return &((TexRef *)((ActorTextures *)actor->textureSet)->textures)[index];
+}
 
 void Actor_BlinkTexture(Actor *actor)
 {
@@ -71,7 +74,8 @@ void Actor_BlinkTexture(Actor *actor)
             Actor_UpdateHiShape(actor, 0);
         } else {
             if (actor->eyeTextures.current >= 0 && actor->eyeTextures.current < actor->eyeTextures.count)
-                Model_ReplaceTexture(&actor->model, s_eye, &((TexRef *)actor->eyeTextures.textures)[actor->eyeTextures.current]);
+                Model_ReplaceTexture(
+                    &actor->model, s_eye, &((TexRef *)actor->eyeTextures.textures)[actor->eyeTextures.current]);
             else
                 Model_RestoreTexture(&actor->model, s_eye);
             Actor_UpdateHiShape(actor, 1);

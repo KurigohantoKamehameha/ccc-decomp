@@ -2,6 +2,8 @@
 #include "game/game_camera.h"
 #include "game/save.h"
 #include "game/actor_funcs.h"
+#include "game/game_flags.h"
+#include "game/actor_actions.h"
 extern "C" {
 typedef unsigned int u32;
 
@@ -54,10 +56,10 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
         return;
     }
     if (mode == 0) {
-        (*(u32 *)&g_GameState.flags) &= ~0x10;
-        (*(u32 *)&g_GameState.flags) |= 8;
+        (*(u32 *)&g_GameState.flags) &= ~GAME_FIELD_ACTIVE;
+        (*(u32 *)&g_GameState.flags) |= GAME_FIELD_SUSPENDED;
         Event_SetActive(1);
-        if ((*(u32 *)&g_GameState.flags) & 0x2000) ScreenFx_StartFade(0, 0xFF000000, 1, 0);
+        if ((*(u32 *)&g_GameState.flags) & GAME_BATTLE_FADE) ScreenFx_StartFade(0, 0xFF000000, 1, 0);
         return;
     }
     {
@@ -65,7 +67,7 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
         if (me) {
             int anim = 0;
             if (self->battle.outcome == 1) {
-                if ((*(u32 *)&g_GameState.flags) & 0x2000) {
+                if ((*(u32 *)&g_GameState.flags) & GAME_BATTLE_FADE) {
                     if (g_Save.servantHp <= 0) g_Save.servantHp = 1;
                 } else {
                     me->blinkTime = 150;
@@ -75,7 +77,7 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
             } else if (self->battle.outcome == 2) {
                 Actor *o;
                 me->blinkTime = 150;
-                if (!((*(u32 *)&g_GameState.flags) & 0x2000)) me->aiEvents |= 0x40000000;
+                if (!((*(u32 *)&g_GameState.flags) & GAME_BATTLE_FADE)) me->aiEvents |= 0x40000000;
                 o = Actor_FindByKind(self->enemyKind);
                 if (o) {
                     o->blinkTime = 150;
@@ -145,7 +147,7 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
             if (o) {
                 if (!self->battle.outcome) {
                     anim = 0x11;
-                    if (!((*(u32 *)&g_GameState.flags) & 0x2000)) hp = 150;
+                    if (!((*(u32 *)&g_GameState.flags) & GAME_BATTLE_FADE)) hp = 150;
                 } else {
                     o->aiEvents |= 0x10;
                 }
@@ -169,7 +171,7 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
                         Actor_SetAction(o, 0x17, 0);
                     } else {
                         o->flags |= 0x80;
-                        Actor_SetAction(o, 0x11, 0);
+                        Actor_SetAction(o, ACTION_DEFEATED, 0);
                     }
                     id = self->enemyRank;
                     if (id != EnemyId_GetRank(o->charaId, o->id)) {
@@ -180,11 +182,11 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
             }
         }
     }
-    (*(u32 *)&g_GameState.flags) &= ~8;
-    (*(u32 *)&g_GameState.flags) &= ~2;
-    if ((*(u32 *)&g_GameState.flags) & 0x2000) {
+    (*(u32 *)&g_GameState.flags) &= ~GAME_FIELD_SUSPENDED;
+    (*(u32 *)&g_GameState.flags) &= ~GAME_BATTLE_PENDING;
+    if ((*(u32 *)&g_GameState.flags) & GAME_BATTLE_FADE) {
         int ev;
-        (*(u32 *)&g_GameState.flags) |= 0x10;
+        (*(u32 *)&g_GameState.flags) |= GAME_FIELD_ACTIVE;
         ev = Event_Get();
         if (ev) {
             Event_StartLoad(ev);

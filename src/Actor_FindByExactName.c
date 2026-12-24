@@ -2,6 +2,7 @@
 
 extern Actor g_ActorMgr[4];
 extern int strcmp(const char *, const char *);
+
 Actor *Actor_FindByExactName(const char *name)
 {
     int i;

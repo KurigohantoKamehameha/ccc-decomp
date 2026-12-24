@@ -3,6 +3,7 @@ extern "C" {
 #include "game/save.h"
 #include "game/pad.h"
 #include "game/dungeon_hud.h"
+#include "game/game_flags.h"
 struct Model { int f0; int handle; };
 struct MapData { char pad0[0x14A0]; unsigned int flags; };
 struct Map { char pad0[0x88]; MapData *data; };
@@ -19,7 +20,7 @@ void Mob_UpdateParts(int handle, int a, int b, int c);
 static inline bool Pad_NoPress() { return g_Pad.btn[0].pressed == 0; }
 void DungeonHud_Update(DungeonHud *h)
 {
-    if ((g_GameState.flags & 0x10) == 0)
+    if ((g_GameState.flags & GAME_FIELD_ACTIVE) == 0)
         return;
     if ((h->flags & 1) == 0 || (h->flags & 0x20) != 0)
         return;

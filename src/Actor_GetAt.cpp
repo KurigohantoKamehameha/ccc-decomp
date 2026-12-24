@@ -1,15 +1,17 @@
 #include "game/actor_funcs.h"
 
 extern "C" Actor g_ActorMgr[4];
-Actor *Actor_GetAt(unsigned int idx)
+
+Actor *Actor_GetAt(unsigned int index)
 {
-    int k = 0;
+    int count = 0;
     for (int i = 0; i < 4; i++) {
-        ActorLink *h = &g_ActorMgr[i].link;
-        for (ActorLink *n = h->next; n != h; n = n->next) {
-            Actor *d = n->actor;
-            if (k == idx) return d;
-            k++;
+        ActorLink *head = &g_ActorMgr[i].link;
+        for (ActorLink *node = head->next; node != head; node = node->next) {
+            Actor *actor = node->actor;
+            if (count == index)
+                return actor;
+            count++;
         }
     }
     return 0;

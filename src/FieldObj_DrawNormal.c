@@ -2,6 +2,7 @@
 #include "game/script.h"
 #include "game/field_obj.h"
 #include "game/save.h"
+#include "game/game_flags.h"
 extern Script g_FieldObjScripts[0x20];
 extern char *g_FieldObjLists[4];
 int Field_HasFlag(int);
@@ -12,7 +13,7 @@ void FieldObj_DrawNormal(void) {
     if (Field_HasFlag(0x1100)) {
         return;
     }
-    if ((g_GameState.flags & 0x10) == 0) {
+    if ((g_GameState.flags & GAME_FIELD_ACTIVE) == 0) {
         return;
     }
     for (i = 0; i < 0x20; i++) {

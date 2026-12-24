@@ -4,6 +4,7 @@
 extern "C" {
 int Blink_GetRandomWait(Actor *);
 int Blink_ShouldRepeat(Actor *);
+
 void Actor_BlinkShape(Actor *actor)
 {
     int shape = 0;

@@ -33,8 +33,10 @@ void Actor_UpdateLightTint(Actor *actor)
     bool inBox = false;
     float rate;
     int target;
-    if (!Field_IsActive()) return;
-    if (actor->tintMode) return;
+    if (!Field_IsActive())
+        return;
+    if (actor->tintMode)
+        return;
     Vec3A pos;
     float dist;
     int color = actor->model.color, boxColor = color;
@@ -77,10 +79,15 @@ void Actor_UpdateLightTint(Actor *actor)
         FieldObj *obj = FieldObj_FindNearest((Vec3A *)&actor->position, 0x40001000, 0x10000, &dist);
         if (obj) {
             int flags = obj->flags;
-            if ((flags & 0x1000) && (flags & 0x20)) usable = 0;
-            else if ((flags & 0x40000000) && !(flags & 0x20)) usable = 0;
+            if ((flags & 0x1000) && (flags & 0x20))
+                usable = 0;
+            else if ((flags & 0x40000000) && !(flags & 0x20))
+                usable = 0;
             if (dist < 1.25f && usable) {
-                if (flags & 0x1000) target = 0xFFDCDCDC; else target = 0xFF9BDCDC;
+                if (flags & 0x1000)
+                    target = 0xFFDCDCDC;
+                else
+                    target = 0xFF9BDCDC;
                 Mix(mixed, color, target, 0.15f);
                 SetColor(actor, mixed.v);
                 goto out;
@@ -98,5 +105,5 @@ void Actor_UpdateLightTint(Actor *actor)
             SetColor(actor, mixed.v);
         }
     }
-    out:;
+out:;
 }

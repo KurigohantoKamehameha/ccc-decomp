@@ -2,6 +2,7 @@
 #include "game/vec.h"
 #include "game/effect.h"
 #include "game/actor.h"
+#include "game/game_flags.h"
 int Event_IsActive(void);
 void *memcpy(void *, const void *, unsigned int);
 void Effect_SetMatrix(struct Effect *, struct Mat44A *);
@@ -10,7 +11,7 @@ static inline int check_flags(struct Effect *a0, struct Actor *p1) {
     int flag = 1;
     if (a0->key != 0x022C5000 && (p1->flags & 0x20)) flag = 0;
     if (p1->stateFlags & 0x4000) flag = 0;
-    if (!(g_GameState.flags & 0x40)) {
+    if (!(g_GameState.flags & GAME_DUNGEON)) {
         if (!(p1->flags & 0x1000) && (p1->flags & 4) && !Event_IsActive()) flag = 0;
     } else {
         if (!(p1->flags & 0x1000) && (p1->flags & 4)) flag = 0;

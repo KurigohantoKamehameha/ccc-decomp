@@ -24,7 +24,13 @@ int CollisionGroup_RayCast(void *, Pos3W *, Pos3W *, int, Vec4A *, Pos3W *, int)
 int CollisionGroup_SphereCast(void *, Pos3W *, int, int, Vec4A *, Pos3W *, int *, float);
 }
 
-inline void Set(Pos3W &v, float x, float y, float z) { v.x = x; v.y = y; v.z = z; }
+inline void Set(Pos3W &v, float x, float y, float z)
+{
+    v.x = x;
+    v.y = y;
+    v.z = z;
+}
+
 void Actor_UpdateGround(Actor *actor)
 {
     void *mesh = BgField_GetCollision();
@@ -45,7 +51,8 @@ void Actor_UpdateGround(Actor *actor)
     from.y = actor->pos.y + 100.0f;
     from.z = actor->pos.z;
     Set(to, actor->pos.x, actor->pos.y - 100.0f, actor->pos.z);
-    actor->onGround = CollisionData_RayCast(mesh, &from, &to, 1, 1, &hit, (Pos3W *)&actor->groundNormal, &actor->groundAttr, 0);
+    actor->onGround =
+        CollisionData_RayCast(mesh, &from, &to, 1, 1, &hit, (Pos3W *)&actor->groundNormal, &actor->groundAttr, 0);
     if (actor->onGround) {
         if (!Event_Get() && (g_GameState.area != 0x20 || g_GameState.area != 0x21))
             actor->pos.y = hit.y;
@@ -66,7 +73,8 @@ void Actor_UpdateGround(Actor *actor)
             from.y = actor->pos.y + 100.0f;
             from.z = actor->pos.z;
             Set(to, actor->pos.x, actor->pos.y - 100.0f, actor->pos.z);
-            actor->onGround = CollisionData_RayCast(mesh, &from, &to, 1, 1, &hit, (Pos3W *)&actor->groundNormal, &actor->groundAttr, 0);
+            actor->onGround = CollisionData_RayCast(
+                mesh, &from, &to, 1, 1, &hit, (Pos3W *)&actor->groundNormal, &actor->groundAttr, 0);
             if (actor->onGround)
                 actor->pos.y = hit.y;
         }

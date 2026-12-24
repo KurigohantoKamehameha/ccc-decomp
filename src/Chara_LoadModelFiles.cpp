@@ -1,4 +1,5 @@
 #include "game/save.h"
+#include "game/game_flags.h"
 struct Model { int id, group, flags, variant, costume; char p14[8]; void *effectPack; char resource[0x230]; void *tex[8]; void *uvAnimPak, *texBank; };
 struct Link { Model *obj; Link *next; };
 extern "C" {
@@ -66,7 +67,7 @@ extern "C" void Chara_LoadModelFiles(Model *model, int flags, int unused, int mo
                 else model->texBank = Mem_New(0x10);
                 TexPack_Load(path, model->texBank, async);
             }
-            if (((*(int *)&g_GameState.flags) & 0x40) && (model->flags & 0x20)) {
+            if (((*(int *)&g_GameState.flags) & GAME_DUNGEON) && (model->flags & 0x20)) {
                 if (model->flags & 0x1000) sprintf(path, s_effect_field_ef_s_ex_efp, base);
                 else sprintf(path, s_effect_field_ef_s_efp, base);
                 model->effectPack = File_Load(path, 0, 0, -1, 0, 0);

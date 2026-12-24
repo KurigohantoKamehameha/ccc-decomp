@@ -21,7 +21,10 @@ struct ColorFade : ActorFade {
         }
     }
 };
-struct PartFade : ColorFade { int part; };
+
+struct PartFade : ColorFade {
+    int part;
+};
 
 extern "C" {
 void Model_SetMaterialAlpha(Model *, int, int);

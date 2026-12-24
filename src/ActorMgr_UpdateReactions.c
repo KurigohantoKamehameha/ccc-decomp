@@ -2,6 +2,7 @@
 #include "game/script.h"
 extern Actor g_ActorMgr[4];
 void ScriptContext_SetActor(Actor *);
+
 void ActorMgr_UpdateReactions(void)
 {
     int i;
@@ -10,15 +11,16 @@ void ActorMgr_UpdateReactions(void)
         ActorLink *n = h->next;
         if (n != h) {
             do {
-                Actor *a = n->actor;
-                int k = Actor_GetReactionAction(a);
-                if (k == -1) k = Actor_GetForcedAction(a);
+                Actor *actor = n->actor;
+                int k = Actor_GetReactionAction(actor);
+                if (k == -1)
+                    k = Actor_GetForcedAction(actor);
                 if (k != -1) {
-                    a->action = k;
-                    ScriptContext_SetActor(a);
-                    Actor_ApplyAction(a);
-                    Script_Update((Script *)&a->script, 1);
-                    Actor_UpdateSteering(a);
+                    actor->action = k;
+                    ScriptContext_SetActor(actor);
+                    Actor_ApplyAction(actor);
+                    Script_Update((Script *)&actor->script, 1);
+                    Actor_UpdateSteering(actor);
                 }
                 n = n->next;
             } while (n != h);

@@ -4,6 +4,8 @@
 #include "game/save.h"
 #include "game/actor_funcs.h"
 #include "game/area_shape.h"
+#include "game/game_flags.h"
+#include "game/actor_actions.h"
 struct Field { char p[0x80]; Script sub[2]; };
 struct Sub { char p[0x1C0]; unsigned char b0, b1, b2, b3; void Set0(bool v) { b0 = v; } void Set1(bool v) { b1 = v; } void Set2(bool v) { b2 = v; } void Set3(bool v) { b3 = v; } };
 struct Ent { unsigned int flags; char p4[0xC]; Sub sub; char rest[0x4EC]; };
@@ -456,7 +458,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         Actor *ac = Actor_FindByKind(0);
         s->res = 0;
         s->res2 = 0;
-        if (ac && g_GameState.pauseMode == 0 && (ac->action == 1 || ac->action == 2)) {
+        if (ac && g_GameState.pauseMode == 0 && (ac->action == ACTION_WALK || ac->action == ACTION_RUN)) {
             s->res = 1;
             s->res2 = 1;
         }
@@ -503,7 +505,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
             int *p;
             int n;
             s->pc = Script_ReadOpOperand(s, s->pc, &a);
-            if (ObjFile_FindDataByName(s->pc, 0, 0) || (g_GameState.flags & 0x40)) TexBank_Load(s->pc, *a, 0);
+            if (ObjFile_FindDataByName(s->pc, 0, 0) || (g_GameState.flags & GAME_DUNGEON)) TexBank_Load(s->pc, *a, 0);
             p = s->pc;
             n = strlen(s->str) + 1;
             s->pc = p + ((n + 3) & ~3) / 4;
@@ -552,7 +554,7 @@ extern "C" int *ScriptOp_FieldScene(Script *s)
         break;
     case 81:
         if (!Dialog_StopScript()) {
-            g_GameState.flags &= ~0x100000;
+            g_GameState.flags &= ~GAME_SCREEN_OPEN;
             s->pc += 1;
         }
         return 0;

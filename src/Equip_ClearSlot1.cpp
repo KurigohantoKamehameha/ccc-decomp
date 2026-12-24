@@ -1,5 +1,6 @@
 #include "game/save.h"
 #include "game/actor_funcs.h"
+#include "game/game_flags.h"
 Save;
 GameState;
 extern "C" int Master_ClearEquip(int, int, int);
@@ -11,5 +12,5 @@ extern "C" void Equip_ClearSlot1(void)
     if (result == 0) {
         return;
     }
-    Master_ClearEquip(result, 1, ((((*(int *)&g_GameState.flags) & 0x40) != 0) & 0xFF));
+    Master_ClearEquip(result, 1, ((((*(int *)&g_GameState.flags) & GAME_DUNGEON) != 0) & 0xFF));
 }

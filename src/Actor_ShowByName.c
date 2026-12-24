@@ -12,9 +12,11 @@ extern unsigned int *AreaShape_FindByActor(Actor *);
 void Actor_ShowByName(const char *name, int enabled)
 {
     Actor *actor = Actor_FindByName(name);
-    if (!actor) return;
+    if (!actor)
+        return;
     if (!enabled) {
-        if (actor->flags & ACTOR_UNLINKED) return;
+        if (actor->flags & ACTOR_UNLINKED)
+            return;
         int count = FieldEffect_CountByActor(name);
         int i;
         for (i = 0; i < count; ++i) {
@@ -24,11 +26,14 @@ void Actor_ShowByName(const char *name, int enabled)
         }
         ActorMgr_Unlink(actor);
         unsigned int *flags = AreaShape_FindByActor(actor);
-        if (flags) *flags |= 1;
+        if (flags)
+            *flags |= 1;
     } else {
-        if (!(actor->flags & ACTOR_UNLINKED)) return;
+        if (!(actor->flags & ACTOR_UNLINKED))
+            return;
         ActorMgr_Link(actor);
         unsigned int *flags = AreaShape_FindByActor(actor);
-        if (flags) *flags &= ~1u;
+        if (flags)
+            *flags &= ~1u;
     }
 }

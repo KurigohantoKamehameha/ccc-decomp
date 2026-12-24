@@ -1,8 +1,16 @@
 #include "game/vec.h"
 #include "game/actor_funcs.h"
+#include "game/actor_actions.h"
 extern "C" {
 void *memset(void *, int, unsigned int);
-inline void Set(Vec3WA &v, float x, float y, float z) { v.x = x; v.y = y; v.z = z; }
+
+inline void Set(Vec3WA &v, float x, float y, float z)
+{
+    v.x = x;
+    v.y = y;
+    v.z = z;
+}
+
 void Actor_Reset(Actor *actor)
 {
     Set(actor->position, 0, 0, 0);
@@ -17,9 +25,9 @@ void Actor_Reset(Actor *actor)
     actor->aiPos.x = 0;
     actor->aiPos.y = 0;
     actor->aiPos.z = 0;
-    actor->action = 0;
-    actor->currentAction = -1;
-    actor->primaryAction = -1;
+    actor->action = ACTION_IDLE;
+    actor->currentAction = ACTION_NONE;
+    actor->primaryAction = ACTION_NONE;
     actor->assetFlags = 0;
     actor->options = 1;
     actor->stateFlags = 0;

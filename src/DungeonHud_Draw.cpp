@@ -2,6 +2,7 @@
 #include "game/save.h"
 #include "game/dungeon_hud.h"
 #include "game/mob.h"
+#include "game/game_flags.h"
 extern "C" {
 extern char D_089BBD48[];
 int LayoutMob_FindPart(Mob *, const char *);
@@ -20,7 +21,7 @@ void DungeonHud_DrawSgIcons(DungeonHud *);
 
 void DungeonHud_Draw(DungeonHud *m)
 {
-    if (!(g_GameState.flags & 0x10))
+    if (!(g_GameState.flags & GAME_FIELD_ACTIVE))
         return;
     if (!(m->flags & 1))
         return;

@@ -7,9 +7,29 @@ ActorEffect *EffectSystem_Create(int, int);
 void Effect_SetMatrix(ActorEffect *, void *);
 float Effect_GetMaxLife(ActorEffect *);
 void Effect_Delete(ActorEffect *);
-inline bool Live(ActorEffect *t) { return t->data && t->list && t->tracks; }
-inline bool Live7(ActorEffect *u) { if (!u) return false; return u->data && u->list && u->tracks; }
-inline float Time5(ActorEffect *t) { float f = 0.0f; ActorEffect *u = t; bool r = u->data && u->list && u->tracks; if (r) f = Effect_GetMaxLife(t); return f; }
+
+inline bool Live(ActorEffect *t)
+{
+    return t->data && t->list && t->tracks;
+}
+
+inline bool Live7(ActorEffect *u)
+{
+    if (!u)
+        return false;
+    return u->data && u->list && u->tracks;
+}
+
+inline float Time5(ActorEffect *t)
+{
+    float f = 0.0f;
+    ActorEffect *u = t;
+    bool r = u->data && u->list && u->tracks;
+    if (r)
+        f = Effect_GetMaxLife(t);
+    return f;
+}
+
 void Actor_SpawnStepEffect(Actor *actor, Mat4Axes *mat)
 {
     int id = Footstep_GetEffectId();

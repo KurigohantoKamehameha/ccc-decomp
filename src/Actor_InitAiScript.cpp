@@ -28,7 +28,8 @@ void Actor_InitAiScript(Actor *actor)
     bool found = false;
     int marker = actor->scriptMarker, none = -1;
     Script *script = &actor->script2;
-    if (marker != none && BgField_GetDesign() && DesignData_FindScriptMarker(BgField_GetDesign(), actor->scriptMarker)) {
+    if (marker != none && BgField_GetDesign() &&
+        DesignData_FindScriptMarker(BgField_GetDesign(), actor->scriptMarker)) {
         *script = *Field_GetScript();
         int *base = 0;
         base = (int *)actor->script2.base;

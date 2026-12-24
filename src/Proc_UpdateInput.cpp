@@ -2,6 +2,7 @@
 #include "game/save.h"
 #include "game/game_camera.h"
 #include "game/vec_ops.h"
+#include "game/game_flags.h"
 
 extern "C" GameCamera *g_Camera;
 struct V4 { float x, y, z, r; } __attribute__((aligned(16)));
@@ -99,7 +100,7 @@ extern "C" void Proc_UpdateInput(void)
                     {
                         int *zview = &(*(int *)&g_Camera->camera.dirty);
                         int vis = 1;
-                        if ((*(int *)&g_GameState.flags) & 0x40)
+                        if ((*(int *)&g_GameState.flags) & GAME_DUNGEON)
                         {
                             Vec3A d;
                             Sub(d, eye, (*(Vec3A *)&a->position));

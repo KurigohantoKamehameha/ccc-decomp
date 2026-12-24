@@ -1,7 +1,14 @@
 #include "game/actor_funcs.h"
 #include "game/vec_ops.h"
 
-extern "C" { const Vec3 *Field_GetPoint(int, int *); float sceVfpuScalarAtan2(float, float); float Angle_AbsDiffRad(float, float); double fabs(double); extern const double g_PathTurnEpsilon; }
+extern "C" {
+const Vec3 *Field_GetPoint(int, int *);
+float sceVfpuScalarAtan2(float, float);
+float Angle_AbsDiffRad(float, float);
+double fabs(double);
+extern const double g_PathTurnEpsilon;
+}
+
 void Actor_UpdatePathFollow(Actor *actor)
 {
     Pos3W p0, p1, dir, d;

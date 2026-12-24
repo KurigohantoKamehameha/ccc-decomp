@@ -4,7 +4,9 @@
 struct __attribute__((aligned(16))) Point {
     float x, y, z;
     int w;
+
     Point() {}
+
     Point(const Point &p) : x(p.x), y(p.y), z(p.z) {}
 };
 
@@ -13,9 +15,25 @@ void Vfpu_Vec3Sub(Point *, const Point *, const Point *);
 float sceVfpuScalarAtan2(float, float);
 }
 
-inline void Copy(Point &o, const Point &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Sub(Point &o, const Point &a, const Point &b) { Point r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
-inline float LengthSquared(const Point &v) { return v.x * v.x + v.y * v.y + v.z * v.z; }
+inline void Copy(Point &o, const Point &r)
+{
+    o.x = r.x;
+    o.y = r.y;
+    o.z = r.z;
+}
+
+inline void Sub(Point &o, const Point &a, const Point &b)
+{
+    Point r;
+    Vfpu_Vec3Sub(&r, &a, &b);
+    Copy(o, r);
+}
+
+inline float LengthSquared(const Point &v)
+{
+    return v.x * v.x + v.y * v.y + v.z * v.z;
+}
+
 void Actor_SwapWithPartner(const AnyVec3 *source, const AnyVec3 *target, Actor *actor)
 {
     if ((actor->flags & ACTOR_IS_MASTER) && actor->partner) {

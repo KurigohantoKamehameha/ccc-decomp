@@ -1,6 +1,7 @@
 #include "game/actor_funcs.h"
 
 extern Actor g_ActorMgr[4];
+
 void ActorMgr_ClearInvisible(void)
 {
     int i;

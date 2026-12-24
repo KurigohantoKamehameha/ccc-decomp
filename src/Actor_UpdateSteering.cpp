@@ -55,7 +55,8 @@ void Actor_UpdateSteering(Actor *actor)
             if (camera->prevMode != 1 && camera->prevMode != 6)
                 g_StickSteerFlags |= 2;
             else {
-                if ((actor->stickX != 0.0f || actor->stickY != 0.0f || (actor->buttons[0] & 2) || (actor->buttons[0] & 1) || (actor->buttons[0] & 4) || (actor->buttons[0] & 8))) {
+                if ((actor->stickX != 0.0f || actor->stickY != 0.0f || (actor->buttons[0] & 2) ||
+                        (actor->buttons[0] & 1) || (actor->buttons[0] & 4) || (actor->buttons[0] & 8))) {
                     int swap = 0;
                     if (camera->mode == 1 && camera->prevMode == 6)
                         swap = 1;
@@ -72,7 +73,8 @@ void Actor_UpdateSteering(Actor *actor)
         } else if (g_StickSteerFlags & 1) {
             if (camera->flags & 0x200)
                 g_StickSteerFlags |= 2;
-            else if ((actor->stickX != 0.0f || actor->stickY != 0.0f || (actor->buttons[0] & 2) || (actor->buttons[0] & 1) || (actor->buttons[0] & 4) || (actor->buttons[0] & 8)))
+            else if ((actor->stickX != 0.0f || actor->stickY != 0.0f || (actor->buttons[0] & 2) ||
+                         (actor->buttons[0] & 1) || (actor->buttons[0] & 4) || (actor->buttons[0] & 8)))
                 useCamera = 0;
             else {
                 g_StickSteerFlags |= 2;

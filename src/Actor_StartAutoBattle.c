@@ -2,6 +2,7 @@
 
 extern int Day_GetRound(void);
 extern void Field_PlayEncounterEffect(Actor *, Actor *);
+
 int Actor_StartAutoBattle(Actor *actor)
 {
     Actor *target = Actor_FindNearestByLevel(actor, 0, -1, 0);
