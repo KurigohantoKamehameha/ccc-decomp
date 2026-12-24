@@ -15,7 +15,7 @@ void Actor_MakePartner(int name)
         DList_InsertBefore(&g_ActorMgr[0].node, &a->node);
         DList_InsertBefore(&g_ActorMgr[0].link, &a->link);
         a->owner = g_ActorMgr;
-        a->flags &= ~0x20;
+        a->flags &= ~ACTOR_UNLINKED;
         q = p->partner;
         if (q) {
             q->kind = a->kind;
@@ -24,14 +24,14 @@ void Actor_MakePartner(int name)
         p->partner = a;
         a->leader = p;
         a->kind = 1;
-        f = a->flags | 0x11000;
+        f = a->flags | (ACTOR_ALWAYS_ACTIVE | ACTOR_IS_PARTNER);
         a->flags = f;
         if (f & 0x40000) {
             if (a->data) {
                 Mem_Free(a->data);
                 a->data = 0;
             }
-            a->flags &= ~0x40000;
+            a->flags &= ~ACTOR_OWNS_DATA;
         }
         a->data = (char *)&g_Save + 0xEB0;
     }

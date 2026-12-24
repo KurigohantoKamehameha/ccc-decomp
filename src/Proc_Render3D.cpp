@@ -28,11 +28,11 @@ extern "C" void Proc_Render3D(void)
             ActorLink *head = &g_ActorMgr[i].node;
             for (n = head->next; n != head; n = n->next) {
                 Actor *a = n->actor;
-                if (!((int *)a->effect))
+                if (!(int *)a->effect)
                     continue;
-                if (a->stateFlags & 0x54000)
+                if (a->stateFlags & (ACTOR_STATE_DISABLED | ACTOR_STATE_INVISIBLE | ACTOR_STATE_SHAPE_DISABLED))
                     continue;
-                if (a->flags & 0x8004)
+                if (a->flags & (ACTOR_CULLED | ACTOR_NO_SHADOW))
                     continue;
                 if (a->fadeStep == 5)
                     continue;
@@ -49,9 +49,9 @@ extern "C" void Proc_Render3D(void)
         ActorLink *head = &g_ActorMgr[i].node;
         for (n = head->next; n != head; n = n->next) {
             Actor *a = n->actor;
-            if (a->stateFlags & 0x54000)
+            if (a->stateFlags & (ACTOR_STATE_DISABLED | ACTOR_STATE_INVISIBLE | ACTOR_STATE_SHAPE_DISABLED))
                 continue;
-            if (a->flags & 4)
+            if (a->flags & ACTOR_CULLED)
                 continue;
             if (!Event_IsActive() && a->blinkTime && !(a->options & 0x580)) {
                 if (a->blinkTime % 8 < 3)
@@ -63,7 +63,7 @@ extern "C" void Proc_Render3D(void)
             Actor_UpdateLightTint(a);
             ((ActorClass *)a)->Draw();
             Actor_EndOverlay(a);
-            if (a->flags & 0x80)
+            if (a->flags & ACTOR_DEFEATED)
                 continue;
             if (!(m8 & 8))
                 continue;
@@ -73,7 +73,7 @@ extern "C" void Proc_Render3D(void)
                 continue;
             if (Event_IsActive())
                 continue;
-            DungeonHud_DrawNumberAt(((Vec4 *)&a->position), a->settings->radius, Chara_GetHp(a), Chara_GetMaxHp(a), Chara_GetMp(a), Chara_GetMaxMp(a), Chara_GetLevel(a), (int)(255.0f - a->fadeStep / 5.0f * 255.0f));
+            DungeonHud_DrawNumberAt((Vec4 *)&a->position, a->settings->radius, Chara_GetHp(a), Chara_GetMaxHp(a), Chara_GetMp(a), Chara_GetMaxMp(a), Chara_GetLevel(a), (int)(255.0f - a->fadeStep / 5.0f * 255.0f));
         }
     }
     BgField_RunAnimatedPass();

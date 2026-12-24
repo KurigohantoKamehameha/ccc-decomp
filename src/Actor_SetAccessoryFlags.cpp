@@ -1,5 +1,4 @@
 #include "game/actor.h"
-Actor;
 
 extern "C" int Actor_ShowGlasses(Actor*, int);
 extern "C" int Actor_SetAccessoryFlags(Actor *actor, int accessoryFlags, int p2)

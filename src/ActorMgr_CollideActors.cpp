@@ -28,17 +28,17 @@ extern "C" void ActorMgr_CollideActors(void)
     for (i = 0; i < 4; i++) {
         h = &g_ActorMgr[i].node;
         for (n = h->next; n != h; n = n->next)
-            n->actor->stateFlags &= ~0x1000000;
+            n->actor->stateFlags &= ~ACTOR_STATE_PUSHED;
     }
     for (i = 0; i < 4; i++) {
         h = &g_ActorMgr[i].node;
         for (n = h->next; n != h; n = n->next) {
             Actor *a = n->actor;
-            if (!(a->stateFlags & 0x40000000) && !(a->flags & 0x1000) && a->fadeStep == 5)
+            if (!(a->stateFlags & ACTOR_STATE_NEAR_CAMERA) && !(a->flags & ACTOR_ALWAYS_ACTIVE) && a->fadeStep == 5)
                 continue;
             if (a->actionFlags & 4)
                 continue;
-            if (a->stateFlags & 0x14000)
+            if (a->stateFlags & (ACTOR_STATE_DISABLED | ACTOR_STATE_INVISIBLE))
                 continue;
             if (a->hidden)
                 continue;
@@ -50,9 +50,9 @@ extern "C" void ActorMgr_CollideActors(void)
                     Actor *b = m->actor;
                     if (a == b)
                         continue;
-                    if (b->stateFlags & 0x14000)
+                    if (b->stateFlags & (ACTOR_STATE_DISABLED | ACTOR_STATE_INVISIBLE))
                         continue;
-                    if (!(b->stateFlags & 0x40000000) && !(b->flags & 0x1000) && b->fadeStep == 5)
+                    if (!(b->stateFlags & ACTOR_STATE_NEAR_CAMERA) && !(b->flags & ACTOR_ALWAYS_ACTIVE) && b->fadeStep == 5)
                         continue;
                     if (b->actionFlags & 4)
                         continue;
@@ -115,7 +115,7 @@ extern "C" void ActorMgr_CollideActors(void)
                         dir = t;
                         Nrm(t, dir);
                         dir = t;
-                        if (b->flags & 0x80000040) {
+                        if (b->flags & (ACTOR_IMMOVABLE | ACTOR_IN_AUTO_BATTLE)) {
                             Actor_GetPos(a, &pa);
                             Vec3WA u;
                             Vec3WA *q = &u;
@@ -139,8 +139,8 @@ extern "C" void ActorMgr_CollideActors(void)
                             pb.y = b->pos.y;
                             Actor_SetPosVec(b, &pb);
                         }
-                        a->stateFlags |= 0x1000000;
-                        b->stateFlags |= 0x1000000;
+                        a->stateFlags |= ACTOR_STATE_PUSHED;
+                        b->stateFlags |= ACTOR_STATE_PUSHED;
                     } else {
                         Vec3WA t;
                         Vec3WA *pt = &t;

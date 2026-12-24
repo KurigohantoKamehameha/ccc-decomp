@@ -1,18 +1,12 @@
-#include "game/funcs.h"
 #include "game/actor.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
-extern int s_hiShape;
+extern char s_hiShape[];
+void Model_ShowMesh(Model *, const char *, int);
 
-void Actor_UpdateHiShape(Actor *actor, int arg1)
+void Actor_UpdateHiShape(Actor *actor, int shown)
 {
-    if (actor->hiShapeShown == 0) {
-        Model_ShowMesh((int)(((void *)((char *)&actor->model))), (void *)((int) &s_hiShape), (arg1 == 1) & 0xFF);
-    }
+    if (!actor->hiShapeShown)
+        Model_ShowMesh(&actor->model, s_hiShape, (shown == 1) & 0xFF);
 }
-
-#ifdef __cplusplus
 }
-#endif

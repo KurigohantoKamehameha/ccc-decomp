@@ -1,4 +1,3 @@
-#include "game/funcs.h"
 #include "game/actor.h"
 
 extern char s_weapon_00Shape[1];
@@ -8,19 +7,12 @@ extern char s_weapon_03Shape[1];
 extern char s_weapon_04Shape[1];
 extern char s_weapon_05Shape[1];
 extern char s_weapon_06Shape[1];
-void Actor_ShowWeapon(Actor *actor, unsigned int param_2, int param_3)
+
+void Model_ShowMesh(Model *, char *, int);
+
+void Actor_ShowWeapon(Actor *actor, unsigned int index, int show)
 {
-  char *local_20[7];
-  local_20[0] = s_weapon_00Shape;
-  local_20[1] = s_weapon_01Shape;
-  local_20[2] = s_weapon_02Shape;
-  local_20[3] = s_weapon_03Shape;
-  local_20[4] = s_weapon_04Shape;
-  local_20[5] = s_weapon_05Shape;
-  local_20[6] = s_weapon_06Shape;
-  if (param_2 < 7)
-  {
-    Model_ShowMesh( (char *)&actor->model, local_20[param_2], (unsigned char) (param_3 != 0));
-  }
-  return;
+    char *names[7] = {s_weapon_00Shape, s_weapon_01Shape, s_weapon_02Shape, s_weapon_03Shape, s_weapon_04Shape, s_weapon_05Shape, s_weapon_06Shape};
+    if (index < 7)
+        Model_ShowMesh(&actor->model, names[index], (show != 0) & 0xFF);
 }

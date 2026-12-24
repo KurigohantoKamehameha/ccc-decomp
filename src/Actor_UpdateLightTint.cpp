@@ -1,17 +1,6 @@
 #include "game/actor.h"
 #include "game/field_obj.h"
-
-struct LightBox {
-    int type, color;
-    char pad8[8];
-    Vec3A lo, hi, position;
-    float yaw;
-};
-struct LightBoxList {
-    int count;
-    char pad4[0xC];
-    LightBox boxes[1];
-};
+#include "game/light_box.h"
 
 extern "C" {
 int Field_IsActive(void);
@@ -86,7 +75,7 @@ extern "C" void Actor_UpdateLightTint(Actor *actor)
     } else {
         ActorColor mixed;
         int usable = 1;
-        FieldObj *obj = FieldObj_FindNearest(((Vec3A *)&actor->position), 0x40001000, 0x10000, &dist);
+        FieldObj *obj = FieldObj_FindNearest((Vec3A *)&actor->position, 0x40001000, 0x10000, &dist);
         if (obj) {
             int flags = obj->flags;
             if ((flags & 0x1000) && (flags & 0x20)) usable = 0;

@@ -1,9 +1,15 @@
 #include "game/actor.h"
 #include "game/rng.h"
 
-struct Range { char pad[0x34]; int low, high; int Pick() { int span = high - low; if (!span) span = low; return low + Rng().Next() % span; } };
+inline int PickPauseDelay(const ActorAiParams *params)
+{
+    int span = params->pauseDelayMax - params->pauseDelayMin;
+    if (!span)
+        span = params->pauseDelayMin;
+    return params->pauseDelayMin + Rng().Next() % span;
+}
 
 extern "C" void Actor_ResetAiPause(Actor *actor)
 {
-    actor->pauseTimer = ((Range *)actor->aiParams)->Pick();
+    actor->pauseTimer = PickPauseDelay(actor->aiParams);
 }

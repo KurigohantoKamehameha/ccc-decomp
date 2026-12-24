@@ -15,9 +15,9 @@ void ActorMgr_SetNoCollideOthers(Actor *selected, int mode, int enabled)
             Actor *actor = node->actor;
             if (enabled) {
                 if (actor != selected && actor != other)
-                    actor->stateFlags |= 0x4000;
+                    actor->stateFlags |= ACTOR_STATE_DISABLED;
             } else {
-                actor->stateFlags &= ~0x4000u;
+                actor->stateFlags &= ~ACTOR_STATE_DISABLED;
             }
         }
     }

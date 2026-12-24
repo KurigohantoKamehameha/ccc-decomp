@@ -23,7 +23,7 @@ void Actor_UpdateAutoBattle(Actor *actor)
         actor->partner->flags &= clear;
 
     actor->targetActor->flags &= clear;
-    actor->targetActor->flags |= 0x80u;
+    actor->targetActor->flags |= ACTOR_DEFEATED;
     Actor_SetAction(actor->targetActor, 0x11, 0);
     actor->targetActor = 0;
     --actor->autoBattleTimer;

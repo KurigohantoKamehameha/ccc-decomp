@@ -1,38 +1,38 @@
-#include "game/funcs.h"
 #include "game/actor.h"
-extern int Actor_vtable;
-int __vec_delete();
-int Actor_FreePartFades();
-int CharaAnimPaks_Dtor();
-int LookAt_Dtor();
-int ActorCallback_Dtor();
-int CharaRotationList_Dtor();
-int PaletteAnim_Dtor();
-int Model_Dtor();
-int Script_Dtor();
-int Effect_Delete();
 
-void Actor_Dtor(struct Actor *actor,unsigned int param_2)
+extern int Actor_vtable;
+
+void Effect_Delete(int);
+void Actor_FreePartFades(Actor *);
+void PaletteAnim_Dtor(PaletteAnim *);
+void __vec_delete(void *, int, int, void (*)(PaletteAnim *), int, int);
+void CharaAnimPaks_Dtor(CharaAnimPaks *, int);
+void ActorCallback_Dtor(ActorCallback *, int);
+void LookAt_Dtor(ActorMotion *, int);
+void CharaRotationList_Dtor(void *, int);
+void Model_Dtor(Model *, int);
+void Script_Dtor(Script *, int);
+void Mem_Free(void *);
+
+void Actor_Dtor(Actor *actor, unsigned int mode)
 {
-  if (actor != (void *)0x0) {
-    actor->vtable = &Actor_vtable;
-    if (actor->fx != (void *)0x0) {
-      Effect_Delete(actor->fx);
-      actor->fx = 0;
+    if (actor) {
+        actor->vtable = &Actor_vtable;
+        if (actor->fx) {
+            Effect_Delete(actor->fx);
+            actor->fx = 0;
+        }
+        Actor_FreePartFades(actor);
+        __vec_delete(actor->paletteAnims, 4, sizeof(PaletteAnim), PaletteAnim_Dtor, 0, 0);
+        CharaAnimPaks_Dtor(&actor->animPaks, 2);
+        ActorCallback_Dtor(&actor->materialAnimCallback, 2);
+        LookAt_Dtor(&actor->motion, 2);
+        CharaRotationList_Dtor(&actor->rotations, 2);
+        Model_Dtor(&actor->model, 2);
+        if (&actor->script2)
+            Script_Dtor(&actor->script2, 2);
+        Script_Dtor(&actor->script, 2);
+        if (mode & 1)
+            Mem_Free(actor);
     }
-    Actor_FreePartFades(actor);
-    __vec_delete((int)actor + 0xae0,4,0x420,(int)PaletteAnim_Dtor,0, 0);
-    CharaAnimPaks_Dtor((int)actor + 0x8d0,2);
-    ActorCallback_Dtor((void *)((int)actor + 0x8c0),2);
-    LookAt_Dtor((void *)((int)actor + 0x630),2);
-    CharaRotationList_Dtor((void *)((int)actor + 0x620),2);
-    Model_Dtor((void *)((int)actor + 0x3f0),2);
-    if ((int)actor + 0x260 != 0) {
-      Script_Dtor((int)actor + 0x260,2);
-    }
-    Script_Dtor((int)actor + 0x100,2);
-    if ((param_2 & 1) != 0) {
-      Mem_Free(actor);
-    }
-  }
 }

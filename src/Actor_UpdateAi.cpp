@@ -2,7 +2,6 @@
 #include "game/script.h"
 #include "game/save.h"
 #include "game/rng.h"
-struct Par { char p[0x24]; int attackRate, pauseRate, pauseMin, pauseMax; };
 
 extern "C" {
 int rand(void);
@@ -17,12 +16,20 @@ void Actor_ResetAiPause(Actor *);
 void Actor_HaltMove(Actor *);
 void Actor_RestartAiCycle(Actor *);
 }
-inline int Range(int hi, int lo) { int n = hi - lo; if (n == 0) return lo; return lo + rand() % n; }
+
+inline int PickInRange(int max, int min)
+{
+    int span = max - min;
+    if (span == 0)
+        return min;
+    return min + rand() % span;
+}
+
 extern "C" void Actor_UpdateAi(Actor *actor)
 {
     if (!((*(int *)&g_GameState.flags) & 0x40))
         return;
-    if (!(actor->flags & 0x1000) && (actor->fadeStep == 5 || (actor->flags & 4)))
+    if (!(actor->flags & ACTOR_ALWAYS_ACTIVE) && (actor->fadeStep == 5 || (actor->flags & ACTOR_CULLED)))
         return;
     if (actor->flags & 0x90000000)
         return;
@@ -40,9 +47,9 @@ extern "C" void Actor_UpdateAi(Actor *actor)
     Script_Update(&actor->script2, 0);
     if (!(actor->options & 0x180)) {
         if (actor->dashTimer && --actor->dashTimer == 0) {
-            int r = rand() % 100 + 1;
-            if (r <= ((Par *)actor->aiParams)->attackRate)
-                actor->aiFlags |= 8;
+            int roll = rand() % 100 + 1;
+            if (roll <= actor->aiParams->dashChance)
+                actor->aiFlags |= ACTOR_AI_DASH;
             else
                 Actor_ResetAiDash(actor);
         }
@@ -53,21 +60,21 @@ extern "C" void Actor_UpdateAi(Actor *actor)
                 Actor_ResetAiPause(actor);
             }
         } else if (actor->pauseTimer && --actor->pauseTimer == 0) {
-            int r = rand() % 100 + 1;
-            Par *p = ((Par *)actor->aiParams);
-            if (r <= p->pauseRate) {
-                actor->pauseTime = Range(p->pauseMax, p->pauseMin) << 8;
+            int roll = rand() % 100 + 1;
+            ActorAiParams *params = actor->aiParams;
+            if (roll <= params->pauseChance) {
+                actor->pauseTime = PickInRange(params->pauseTimeMax, params->pauseTimeMin) << 8;
                 Actor_HaltMove(actor);
             } else
                 Actor_ResetAiPause(actor);
         }
-        if (actor->flags & 0x1000) {
+        if (actor->flags & ACTOR_ALWAYS_ACTIVE) {
             if (actor->aiCycleActive) {
                 if (--actor->aiCycleActive == 0)
                     Actor_RestartAiCycle(actor);
             } else if (actor->aiCycleWait && --actor->aiCycleWait == 0) {
-                Rng g;
-                actor->aiCycleActive = g.Next() % 90 + 60;
+                Rng rng;
+                actor->aiCycleActive = rng.Next() % 90 + 60;
             }
         }
     }

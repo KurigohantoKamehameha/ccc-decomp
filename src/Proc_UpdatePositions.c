@@ -16,15 +16,15 @@ void Proc_UpdatePositions(void)
             ActorLink *head = &g_ActorMgr[i].node;
             for (n = head->next; n != head; n = n->next) {
                 Actor *a = n->actor;
-                if (a->stateFlags & 0x4000)
+                if (a->stateFlags & ACTOR_STATE_DISABLED)
                     continue;
                 if (a->hidden)
                     continue;
                 if (!(g_GameState.flags & 0x40)) {
-                    if (!(a->flags & 0x1000) && (a->flags & 4) && !Event_IsActive())
+                    if (!(a->flags & ACTOR_ALWAYS_ACTIVE) && (a->flags & ACTOR_CULLED) && !Event_IsActive())
                         continue;
                 } else {
-                    if (!(a->flags & 0x1000) && (a->flags & 4))
+                    if (!(a->flags & ACTOR_ALWAYS_ACTIVE) && (a->flags & ACTOR_CULLED))
                         continue;
                 }
                 Actor_UpdatePathFollow(a);
@@ -33,7 +33,7 @@ void Proc_UpdatePositions(void)
                 Actor_UpdateFace(a);
                 Actor_UpdateTint(a);
                 Actor_UpdateOverlay(a);
-                if (!(a->flags & 8))
+                if (!(a->flags & ACTOR_PLAYING_FIXED_MOTION))
                     Actor_UpdateSteering(a);
             }
         }

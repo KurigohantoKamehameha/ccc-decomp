@@ -9,10 +9,10 @@ void ActorMgr_ClearEventMotions(void)
         for (n = head->next; n != head; n = n->next) {
             Actor *actor = n->actor;
             if (actor) {
-                if (!(actor->assetFlags & 8)) {
+                if (!(actor->assetFlags & ACTOR_ASSET_KEEP_EVENT_MOTION)) {
                     actor->model.motion = 0;
                     actor->model.nextMotion = 0;
-                } else actor->assetFlags &= ~8;
+                } else actor->assetFlags &= ~ACTOR_ASSET_KEEP_EVENT_MOTION;
             }
         }
     }

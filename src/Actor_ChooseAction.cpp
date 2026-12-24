@@ -9,7 +9,7 @@ int Actor_ChooseAction(Actor *actor)
 {
     int action;
 
-    if (!(actor->flags & 0x100000))
+    if (!(actor->flags & ACTOR_RERUN_SCRIPT))
         Actor_UpdateBusyState(actor);
     action = Actor_GetRuleAction(actor);
     if (action != -1)

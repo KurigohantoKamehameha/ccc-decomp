@@ -15,19 +15,19 @@ void Proc_UpdateAnimations(void)
         ActorLink *node;
         for (node = head->next; node != head; node = node->next) {
             Actor *actor = node->actor;
-            if (actor->stateFlags & 0x4000) continue;
+            if (actor->stateFlags & ACTOR_STATE_DISABLED) continue;
             if (actor->hidden) continue;
             if (!(g_GameState.flags & 0x40)) {
-                if (!(actor->flags & 0x1000) && (actor->flags & 4) && !Event_IsActive()) continue;
+                if (!(actor->flags & ACTOR_ALWAYS_ACTIVE) && (actor->flags & ACTOR_CULLED) && !Event_IsActive()) continue;
             } else {
-                if (!(actor->flags & 0x1000) && (actor->flags & 4)) continue;
+                if (!(actor->flags & ACTOR_ALWAYS_ACTIVE) && (actor->flags & ACTOR_CULLED)) continue;
             }
-            if (actor->flags & 8) continue;
+            if (actor->flags & ACTOR_PLAYING_FIXED_MOTION) continue;
             Actor_UpdateScript(actor);
             Actor_UpdateBusyState(actor);
-            if (actor->flags & 0x100000) {
+            if (actor->flags & ACTOR_RERUN_SCRIPT) {
                 Actor_UpdateScript(actor);
-                actor->flags &= ~0x100000u;
+                actor->flags &= ~ACTOR_RERUN_SCRIPT;
             }
         }
     }

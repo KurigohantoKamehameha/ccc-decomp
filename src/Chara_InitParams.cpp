@@ -19,7 +19,7 @@ if (data && !own) s->data = data;
 else {
 if (!own || !data) {
 if (s->async) s->data = Heap3_NewTagged(0x16, 1); else s->data = Mem_New(0x16);
-s->flags |= 0x40000; data = s->data;
+s->flags |= ACTOR_OWNS_DATA; data = s->data;
 } else s->data = data;
 MasterParam_Copy(data, (void *)s->charaId);
 }
@@ -29,7 +29,7 @@ if (data && !own) s->data = data;
 else {
 if (!own || !data) {
 if (s->async) s->data = new(1) Param; else s->data = new Param;
-s->flags |= 0x40000;
+s->flags |= ACTOR_OWNS_DATA;
 } else s->data = data;
 ServantParam_Copy(s->data, (void *)s->charaId, g_Save.servantLevel);
 }
@@ -40,7 +40,7 @@ else {
 if (!own || !data) {
 if (s->data) { Mem_Free(s->data); s->data = 0; }
 if (s->async) s->data = Heap3_NewTagged(0x58, 1); else s->data = Mem_New(0x58);
-s->flags |= 0x40000;
+s->flags |= ACTOR_OWNS_DATA;
 } else s->data = data;
 EnemyParam_Copy(s->data, (void *)s->charaId, id);
 }

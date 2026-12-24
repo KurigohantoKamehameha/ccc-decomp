@@ -3,5 +3,5 @@
 extern "C" void LookAt_DisablePitch(void*);
 extern "C" void Actor_DisableLookPitch(Actor *actor)
 {
-    LookAt_DisablePitch(((char *)&actor->motion));
+    LookAt_DisablePitch(&actor->motion);
 }

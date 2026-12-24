@@ -39,18 +39,18 @@ extern "C" void Proc_UpdateInput(void)
         {
             Actor *a = n->actor;
             n = n->next;
-            if (0x4000 & a->stateFlags)
+            if (ACTOR_STATE_DISABLED & a->stateFlags)
                 continue;
             char go = 0;
-            if ((a->flags & 0x200000) && (a->respawnTime == 60 || Event_IsActive()))
+            if ((a->flags & ACTOR_DESPAWN_WHEN_CULLED) && (a->respawnTime == 60 || Event_IsActive()))
                 go = 1;
-            if (a->flags & 0x2000000)
+            if (a->flags & ACTOR_DESPAWN)
                 go = 1;
             if (go)
             {
                 Actor_DeleteEffect(a);
                 a->respawnTime = a->respawnEvent;
-                a->flags |= 0x40000000;
+                a->flags |= ACTOR_WAITING_RESPAWN;
                 a->flags = a->flags & (~0x2000000);
                 ActorMgr_Unlink(a);
             }
@@ -75,14 +75,14 @@ extern "C" void Proc_UpdateInput(void)
         for (n = h->next; n != h; n = n->next)
         {
             Actor *a = n->actor;
-            if (a->stateFlags & 0x4000)
+            if (a->stateFlags & ACTOR_STATE_DISABLED)
                 continue;
             if (!a->group)
                 a->nearestTarget = Actor_FindNearestTarget(a, 8.1f, 0);
             else
                 a->nearestTarget = Actor_FindNearestTarget(a, 99999.9f, 0);
             int was = a->flags;
-            a->flags &= ~4;
+            a->flags &= ~ACTOR_CULLED;
             if (!g_GameState.pauseMode)
                 a->flags &= ~0x400;
             if (a->nextHidden)
@@ -90,13 +90,13 @@ extern "C" void Proc_UpdateInput(void)
                 a->hidden = a->nextHidden;
                 a->nextHidden = 0;
             }
-            a->stateFlags &= ~8;
-            if (!(a->flags & 0x80) && !a->safeTime)
+            a->stateFlags &= ~ACTOR_STATE_JUST_VISIBLE;
+            if (!(a->flags & ACTOR_DEFEATED) && !a->safeTime)
             {
                 if (a->fadeStep == 5 && (!(0x800000 & Field_GetFlags()) || !Event_IsActive()))
-                    a->flags |= 4;
+                    a->flags |= ACTOR_CULLED;
                 else
-                    if (!(a->stateFlags & 0x8000000))
+                    if (!(a->stateFlags & ACTOR_STATE_NO_CULLING))
                     {
                         int *zview = &(*(int *)&g_Camera->camera.dirty);
                         int vis = 1;
@@ -119,13 +119,13 @@ extern "C" void Proc_UpdateInput(void)
                             s.y += a->position.y;
                             s.z += a->position.z;
                             if (!Camera_TestSphere(zview, &s, s.r))
-                                a->flags |= 4;
+                                a->flags |= ACTOR_CULLED;
                         }
                     }
             }
-            if ((was & 4) && !(a->flags & 4))
-                a->stateFlags |= 8;
-            if (a->flags & 0x200000) { if ((a->flags & 4) || a->fadeStep == 5) a->respawnTime++; else a->respawnTime = 0; }
+            if ((was & 4) && !(a->flags & ACTOR_CULLED))
+                a->stateFlags |= ACTOR_STATE_JUST_VISIBLE;
+            if (a->flags & ACTOR_DESPAWN_WHEN_CULLED) { if ((a->flags & ACTOR_CULLED) || a->fadeStep == 5) a->respawnTime++; else a->respawnTime = 0; }
             if (!g_GameState.pauseMode)
                 Actor_UpdateButtons(a);
             (*(Vec3A *)&a->prevPosition) = (*(Vec3A *)&a->position);

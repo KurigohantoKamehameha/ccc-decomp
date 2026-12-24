@@ -2,11 +2,18 @@
 
 extern "C" int rand(void);
 extern "C" void FieldEffect_Delete(void *);
-struct Range { char pad[0x1C]; int low, high; int Pick() { int span = high - low; if (!span) span = low; return low + rand() % span; } };
+inline int PickDashDelay(const ActorAiParams *params)
+{
+    int span = params->dashDelayMax - params->dashDelayMin;
+    if (!span)
+        span = params->dashDelayMin;
+    return params->dashDelayMin + rand() % span;
+}
+
 extern "C" void Actor_ResetAiDash(Actor *actor)
 {
-    actor->dashTimer = ((Range *)actor->aiParams)->Pick();
-    actor->aiFlags &= ~8u;
+    actor->dashTimer = PickDashDelay(actor->aiParams);
+    actor->aiFlags &= ~ACTOR_AI_DASH;
     if ((void *)actor->fx) {
         FieldEffect_Delete((void *)actor->fx);
         actor->fx = 0;

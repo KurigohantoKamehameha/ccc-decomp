@@ -5,7 +5,10 @@ struct EffectRef {
     EffectRef() : effect(0) {}
 };
 
-static inline bool IsAlive(ActorEffect *effect) { return effect->data && effect->list && effect->tracks; }
+static inline bool IsAlive(ActorEffect *effect)
+{
+    return effect->data && effect->list && effect->tracks;
+}
 
 extern "C" void Actor_PruneStepEffects(Actor *actor)
 {

@@ -24,9 +24,9 @@ void Actor_EnterTriggerZone(Actor *actor)
 {
     Script *script = Field_GetScript();
     int hasDesign = BgField_GetDesign();
-    if (actor->stateFlags & 2)
+    if (actor->stateFlags & ACTOR_STATE_BUSY)
         return;
-    if ((actor->flags & 0x800000) && !(actor->flags & 0x4000))
+    if ((actor->flags & ACTOR_USES_AI) && !(actor->flags & ACTOR_IS_MASTER))
         return;
     if (!hasDesign)
         return;
@@ -50,9 +50,9 @@ void Actor_EnterTriggerZone(Actor *actor)
         short id = zone->Id();
         if (id == -1)
             continue;
-        if ((actor->flags & 0x800000) && !(zone->flags & 0x8000))
+        if ((actor->flags & ACTOR_USES_AI) && !(zone->flags & 0x8000))
             continue;
-        if (!(actor->flags & 0x800000) && (zone->flags & 0x8000))
+        if (!(actor->flags & ACTOR_USES_AI) && (zone->flags & 0x8000))
             continue;
         if (area->fieldObj && (area->fieldObj->flags & 0x10000))
             continue;

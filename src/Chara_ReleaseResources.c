@@ -72,7 +72,7 @@ void Chara_ReleaseResources(Actor *actor, unsigned char full)
         File_Free(actor->file);
         actor->file = 0;
     }
-    if ((actor->flags & 0x40000) && actor->data) {
+    if ((actor->flags & ACTOR_OWNS_DATA) && actor->data) {
         Mem_Free(actor->data);
         actor->data = 0;
     }

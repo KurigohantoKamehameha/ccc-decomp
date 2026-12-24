@@ -3,5 +3,5 @@
 extern "C" void Actor_SetMotionBlend(Actor *actor, float blend)
 {
     actor->model.blendStep = blend;
-    actor->stateFlags = (actor->stateFlags | 0x20000000);
+    actor->stateFlags = (actor->stateFlags | ACTOR_STATE_CUSTOM_BLEND);
 }

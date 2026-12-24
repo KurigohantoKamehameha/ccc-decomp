@@ -15,9 +15,9 @@ void Actor_SetNoCollideByName(const char *name, int enabled)
             actor = node->actor;
             if (actor && strlen(actor->name) && !strcmp(actor->name, name)) {
                 if (enabled)
-                    actor->stateFlags |= 0x4000;
+                    actor->stateFlags |= ACTOR_STATE_DISABLED;
                 else
-                    actor->stateFlags &= ~0x4000;
+                    actor->stateFlags &= ~ACTOR_STATE_DISABLED;
             }
             node = node->next;
         }

@@ -3,11 +3,18 @@
 
 #include "game/vec.h"
 #include "game/script_state.h"
+#include "game/actor_flags.h"
+#include "game/actor_ai_params.h"
 #include "game/actor_motion.h"
+#include "game/actor_rule.h"
 #include "game/actor_callback.h"
 #include "game/chara_anim_paks.h"
+#include "game/look_pose.h"
 #include "game/model.h"
+#include "game/motion_set.h"
 #include "game/palette_anim.h"
+
+struct CostumePalettes;
 
 typedef struct ActorLink {
     struct Actor *actor;
@@ -150,9 +157,9 @@ typedef struct Actor {
     ActorMotion motion;
     char pad8BC[0x4];
     ActorCallback materialAnimCallback;
-    void *lookPose;
+    LookPose *lookPose;
     CharaAnimPaks animPaks;
-    void *motionSet;
+    MotionSet *motionSet;
     void *textureSet;
     void *attachment;
     void *textures;
@@ -173,10 +180,10 @@ typedef struct Actor {
     struct Actor *partner;
     int *actions;
     int aiStates;
-    void *rules;
-    void *altRules;
+    ActorRule *rules;
+    ActorRule *altRules;
     ActorSettings *settings;
-    void *aiParams;
+    ActorAiParams *aiParams;
     int floorScript;
     int aiScript;
     int footprintDelay;
@@ -192,7 +199,7 @@ typedef struct Actor {
     int file;
     ActorTextures eyeTextures;
     ActorTextures mouthTextures;
-    void *costumePack;
+    struct CostumePalettes *costumePack;
     ActorTextures costumeTextures;
     int glassColorId;
     int legColorId;

@@ -79,7 +79,8 @@ battle parameters are named as in `Battle`, and the effect functions `DeleteByKe
 `ownsEffects`. `Poem` mixed up fields of `PoemTask` and is now laid out on its own; the minimap's icon list is `MinimapMarks`, not `Minimap`.
 `Event.busy` is `state` and `.skipSubs` is `keepActorsVisible` (the setter too), and `Event_SetPictureBlend` is
 `Event_SetPictureNegatePriority`. In the AI parameters the pause minimum is at 0x2C and the maximum at 0x30 (they were swapped in
-`Actor_UpdateAi`).
+`Actor_UpdateAi`). They are now `ActorAiParams` (`game/actor_ai_params.h`); `Actor` also has typed `rules` (`ActorRule`), `motionSet`,
+`lookPose` and `costumePack`, and its flag bits are named in `game/actor_flags.h`.
 `List_Init`, `List_Release` and `List_PushBack` were the constructor, destructor and add-child of `Task`, and `g_TaskList` the
 root task: they are now `Task_Ctor`, `Task_Dtor`, `Task_AddChild` and `g_RootTask`. `SaveDialog_GetMode` and
 `Install_GetPhase` return the result of the PSP dialog (`..._GetResult`), `SaveDialog_SetupMode4/7` set up loading and deleting,

@@ -28,7 +28,7 @@ static inline void PlaySpawnSound(Vec3A &origin, const Vec3A *position)
 void Actor_UpdateRespawn(Actor *actor)
 {
     if (Flag_Get(73)) return;
-    if (!(actor->flags & 0x40000000)) return;
+    if (!(actor->flags & ACTOR_WAITING_RESPAWN)) return;
     if (actor->respawnEvent == -1 || Event_IsActive(actor->respawnEvent)) return;
     if (--actor->respawnTime > 0) return;
     Actor *player = Actor_FindByKind(0);
@@ -50,14 +50,14 @@ void Actor_UpdateRespawn(Actor *actor)
     Actor_SetPosVec(actor, &actor->spawnPos);
     Actor_SetAiState(actor, 0);
     ActorMgr_Link(actor);
-    actor->flags &= ~0x40000080u;
+    actor->flags &= ~(ACTOR_DEFEATED | ACTOR_WAITING_RESPAWN);
     Actor_StartOverlay(actor, 10, 3, 0, -1);
     Actor_SetAction(actor, 0, 0);
     Chara_SetHp(actor, Chara_GetMaxHp(actor));
     Chara_SetMp(actor, Chara_GetMaxMp(actor));
     actor->fadeStep = 5;
     actor->safeTime = 0;
-    actor->flags |= 0x2000;
-    *((unsigned *)actor->motionSet) &= ~4u;
+    actor->flags |= ACTOR_DISTANCE_FADING;
+    actor->motionSet->flags &= ~4;
 }
 }

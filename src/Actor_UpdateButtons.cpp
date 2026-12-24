@@ -16,7 +16,7 @@ static inline unsigned char Active(int button)
 void Actor_UpdateButtons(Actor *actor)
 {
     int buttons[9] = {3, 5, 2, 4, 9, 10, 11, 6, 7};
-    if ((actor->flags & 0x80) || (actor->stateFlags & 0x800)) {
+    if ((actor->flags & ACTOR_DEFEATED) || (actor->stateFlags & ACTOR_STATE_NO_INPUT)) {
         memset(actor->buttons, 0, 0x1C);
         return;
     }
@@ -25,7 +25,7 @@ void Actor_UpdateButtons(Actor *actor)
     actor->stickX = 0.0f;
     actor->stickY = 0.0f;
     unsigned pressed, released;
-    if (actor->flags & 0x800000) {
+    if (actor->flags & ACTOR_USES_AI) {
         Actor_UpdateAi(actor);
         unsigned changed = actor->buttons[0] ^ actor->buttons[1];
         pressed = actor->buttons[0] & changed;

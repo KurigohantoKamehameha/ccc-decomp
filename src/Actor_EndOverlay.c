@@ -8,7 +8,7 @@ void Actor_EndOverlay(struct Actor *actor)
     if (actor->overlayState > 0) {
         sceGuFog(n, f, c);
         func_0899699C(7);
-        Model_SetFog(((char *)&actor->model), n, f, c);
-        Model_ClearFlags(((char *)&actor->model), 0x10000);
+        Model_SetFog(&actor->model, n, f, c);
+        Model_ClearFlags(&actor->model, 0x10000);
     }
 }

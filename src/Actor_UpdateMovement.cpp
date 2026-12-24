@@ -23,13 +23,13 @@ void Actor_UpdateMovement(Actor *actor)
 {
     Vec3WA head;
     ActorMotion *lookAt = &actor->motion;
-    if (actor->moveFlags & 1) {
+    if (actor->moveFlags & ACTOR_MOVE_POSITION) {
         Vec3WA p;
         Actor_GetPos(actor, &p);
         AddTo(p, (*(Vec3W *)&actor->velocity));
         Actor_SetPosVec(actor, &p);
     }
-    if (actor->moveFlags & 2) {
+    if (actor->moveFlags & ACTOR_MOVE_TURN) {
         Vec3WA r;
         r.x = 0;
         r.y = Actor_GetYaw(actor) + actor->turnSpeed;
@@ -39,8 +39,8 @@ void Actor_UpdateMovement(Actor *actor)
     if (actor->moving) {
         actor->moveTime += -1.0f;
         if (actor->moveTime <= 0) {
-            if (actor->moveFlags & 2) {
-                actor->moveFlags &= ~2;
+            if (actor->moveFlags & ACTOR_MOVE_TURN) {
+                actor->moveFlags &= ~ACTOR_MOVE_TURN;
                 actor->turnSpeed = 0;
                 Vec3WA r;
                 r.x = 0;
@@ -48,9 +48,9 @@ void Actor_UpdateMovement(Actor *actor)
                 r.z = 0;
                 Actor_SetRotationVec(actor, &r);
             }
-            if (actor->moveFlags & 1) {
-                actor->moveFlags &= ~1;
-                Actor_SetPosVec(actor, ((Vec3W *)&actor->goal));
+            if (actor->moveFlags & ACTOR_MOVE_POSITION) {
+                actor->moveFlags &= ~ACTOR_MOVE_POSITION;
+                Actor_SetPosVec(actor, (Vec3W *)&actor->goal);
             }
             actor->moving = 0;
         }
@@ -65,12 +65,12 @@ void Actor_UpdateMovement(Actor *actor)
         LookAt_Hold(lookAt);
         LookAt_SyncToPose(lookAt);
     }
-    if (actor->moveFlags & 2)
+    if (actor->moveFlags & ACTOR_MOVE_TURN)
         LookAt_SetTurning(lookAt);
     else
         LookAt_ClearTurning(lookAt);
     Actor_GetHeadPos(actor, &head);
-    LookAt_Update(lookAt, &head, ((Vec3W *)&actor->rot), height);
+    LookAt_Update(lookAt, &head, (Vec3W *)&actor->rot, height);
     Effect *effect = (Effect *)actor->fx;
     if (effect)
         effect->color.w = actor->model.alpha / 255.0f;

@@ -30,7 +30,7 @@ void ActorMgr_ApplyHiddenRequest(void)
             for (n = head->next; n != head; n = n->next) {
                 Actor *actor = n->actor;
                 if (request->othersOnly == 0 || (actor != request->actor && actor != companion)) {
-                    if (!(actor->flags & 0x80))
+                    if (!(actor->flags & ACTOR_DEFEATED))
                         actor->nextHidden = request->hidden;
                 }
             }

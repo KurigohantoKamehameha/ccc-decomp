@@ -1,7 +1,6 @@
 #include "game/actor.h"
+#include "game/mat4_axes.h"
 #include "game/save.h"
-
-struct Matrix { Vec4A right, up, forward, pos; };
 
 extern "C" {
 void *BgField_Get(void);
@@ -11,18 +10,18 @@ int Event_IsActive(void);
 void Actor_GetPos(Actor *, Vec3A *);
 int Field_HasFlag(int);
 int BgField_CheckCurrentWalkable(Vec3A *);
-void Model_GetWorldMatrixById(Model *, int, Matrix *);
+void Model_GetWorldMatrixById(Model *, int, Mat4Axes *);
 int Flag_Get(int);
-void Vfpu_Mat4Identity(Matrix *);
+void Vfpu_Mat4Identity(Mat4Axes *);
 int Footstep_GetEffectId(void);
 float sceVfpuScalarAtan2(float, float);
 float Vec3_GetPitch(Vec3A *);
-void sceVfpuMatrix4RotX(Matrix *, Matrix *, float);
-void sceVfpuMatrix4RotY(Matrix *, Matrix *, float);
-void func_08998CAC(Matrix *, Matrix *, Vec4A *);
+void sceVfpuMatrix4RotX(Mat4Axes *, Mat4Axes *, float);
+void sceVfpuMatrix4RotY(Mat4Axes *, Mat4Axes *, float);
+void func_08998CAC(Mat4Axes *, Mat4Axes *, Vec4A *);
 float Actor_GetYaw(Actor *);
-void Vfpu_Mat4Mul(Matrix *, Matrix *, Matrix *);
-void Actor_SpawnStepEffect(Actor *, Matrix *);
+void Vfpu_Mat4Mul(Mat4Axes *, Mat4Axes *, Mat4Axes *);
+void Actor_SpawnStepEffect(Actor *, Mat4Axes *);
 }
 
 inline float Fabs(float v) { return __builtin_allegrex_abs_s(v); }
@@ -31,13 +30,13 @@ extern "C" void Actor_SpawnFootprints(Actor *actor, int air, bool step)
 {
     bool allowed = true, blocked = false, visible = true;
     Vec3A pos;
-    Matrix bone;
+    Mat4Axes bone;
     Vec4A base;
-    Matrix matrix, turn;
+    Mat4Axes matrix, turn;
     Vec3A normal;
     if (!step)
         return;
-    if (actor->stateFlags & 0x10000)
+    if (actor->stateFlags & ACTOR_STATE_INVISIBLE)
         return;
     void *bg = BgField_Get();
     if (bg && BgField_IsHidden(bg))
@@ -117,10 +116,9 @@ extern "C" void Actor_SpawnFootprints(Actor *actor, int air, bool step)
                     matrix.pos.y = actor->position.y;
                     matrix.pos.z = actor->position.z;
                 }
-                if (!(actor->assetFlags & 4))
+                if (!(actor->assetFlags & ACTOR_ASSET_NO_FOOTPRINTS))
                     Actor_SpawnStepEffect(actor, &matrix);
             }
         }
     }
 }
-

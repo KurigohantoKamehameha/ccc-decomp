@@ -38,7 +38,7 @@ float Actor_ResolveTurnAngle(Actor *actor, int mode, float angle)
         angle += Actor_GetYaw(actor->partner);
         break;
     case 4:
-        if (actor->flags & 0x4000) {
+        if (actor->flags & ACTOR_IS_MASTER) {
             DesignMarker *marker = DesignData_FindStartMarker(BgField_GetDesign(), GetStartMarkerId(actor));
             if (marker)
                 angle += marker->rotation.y;

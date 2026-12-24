@@ -120,7 +120,7 @@ extern "C" int Actor_CheckAiCondition(Actor *actor, int op, int id)
     case 0x55: {
         float d;
         Actor *t = Actor_FindNearestByLevel(actor, &d, 0, 0);
-        if (!t || (t->stateFlags & 0x4000) || (t->flags & 0x20)) break;
+        if (!t || (t->stateFlags & ACTOR_STATE_DISABLED) || (t->flags & ACTOR_UNLINKED)) break;
         if (d < 12.0f) {
             if (actor->aiEvents & 0x40000) break;
             actor->aiEvents |= 0x40000;
@@ -160,7 +160,7 @@ extern "C" int Actor_CheckAiCondition(Actor *actor, int op, int id)
     case 0x6B: if (Var_Get(0) >= id) return 1; break;
     case 0x6C: if (Var_Get(0) <= id) return 1; break;
     case 0x6D: { Actor *t = Actor_FindByName(s_mll);
-        if (!t) break; if ((t->stateFlags & 0x4000) || (t->flags & 0x20)) break;
+        if (!t) break; if ((t->stateFlags & ACTOR_STATE_DISABLED) || (t->flags & ACTOR_UNLINKED)) break;
         int c = NavGrid_GetDistance(BgField_GetNavigation(), &t->position, &actor->position);
         if (c == -1 || c < 4) {
             Vec3WA d; Vec3WA u;

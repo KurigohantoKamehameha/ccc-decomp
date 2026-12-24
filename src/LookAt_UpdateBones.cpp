@@ -24,9 +24,9 @@ void LookAt_UpdateBones(ActorMotion *motion, Model *model)
         b = Model_GetBoneMatrix(model, Model_FindBone(model, 2));
         c = Model_GetBoneMatrix(model, Model_FindBone(model, 3));
         if (a && b && c) {
-            memcpy(((char *)&motion->headBone), a, 0x40);
-            memcpy(((char *)&motion->bone2), b, 0x40);
-            memcpy(((char *)&motion->bone3), c, 0x40);
+            memcpy(&motion->headBone, a, 0x40);
+            memcpy(&motion->bone2, b, 0x40);
+            memcpy(&motion->bone3, c, 0x40);
         }
     }
     if (!(g_GameState.flags & 8)) {

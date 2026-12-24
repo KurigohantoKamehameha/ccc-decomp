@@ -64,7 +64,7 @@ extern "C" void LookAt_Update(ActorMotion *motion, const Vec3WA *pos, const Vec3
     if (motion->state == 3)
         yaw = motion->offset.x + motion->target.x;
     else
-        LookAt_GetAngle(0, ((Vec3WA *)&motion->position), pos, rot, &yaw);
+        LookAt_GetAngle(0, (Vec3WA *)&motion->position, pos, rot, &yaw);
     bool en = false, en2;
     if (motion->state != 3) {
         if (Angle_AbsDiff(motion->offset.x, yaw) < 60.0f)
@@ -78,7 +78,7 @@ extern "C" void LookAt_Update(ActorMotion *motion, const Vec3WA *pos, const Vec3
     if (motion->state == 3)
         pitch = motion->offset.y + motion->target.y;
     else {
-        LookAt_GetAngle(1, ((Vec3WA *)&motion->position), pos, rot, &pitch);
+        LookAt_GetAngle(1, (Vec3WA *)&motion->position, pos, rot, &pitch);
         pitch = Angle_Wrap360(pitch);
     }
     if (motion->state != 3) {
@@ -93,7 +93,7 @@ extern "C" void LookAt_Update(ActorMotion *motion, const Vec3WA *pos, const Vec3
             en = false;
             en2 = false;
         }
-        if (!LookTurn_IsInRange(((Turn *)&motion->y)) && !motion->ignoreRange) {
+        if (!LookTurn_IsInRange((Turn *)&motion->y) && !motion->ignoreRange) {
             en = false;
             en2 = false;
         }
@@ -108,11 +108,11 @@ extern "C" void LookAt_Update(ActorMotion *motion, const Vec3WA *pos, const Vec3
     if (motion->state != 3) {
         if (fabs(dd) > D_089A8560 || !en) {
             bool neg = dd < 0.0f;
-            LookTurn_StepPitch(((Turn *)&motion->x), !neg, en, keep);
+            LookTurn_StepPitch((Turn *)&motion->x, !neg, en, keep);
         }
     } else {
         bool c = motion->x.start > motion->x.target;
-        LookTurn_EasePitch(((Turn *)&motion->x), !c, en);
+        LookTurn_EasePitch((Turn *)&motion->x, !c, en);
     }
     motion->y.goal = pitch;
     {
@@ -134,8 +134,8 @@ extern "C" void LookAt_Update(ActorMotion *motion, const Vec3WA *pos, const Vec3
         if (!((a.z * b.x - a.x * b.z) < 0.0f))
             s = 1;
         if (motion->state == 3)
-            LookTurn_EaseYaw(((Turn *)&motion->y), s, en2);
+            LookTurn_EaseYaw((Turn *)&motion->y, s, en2);
         else
-            LookTurn_StepYaw(((Turn *)&motion->y), s, en2, free);
+            LookTurn_StepYaw((Turn *)&motion->y, s, en2, free);
     }
 }

@@ -61,13 +61,13 @@ extern "C" void Actor_UpdateTriggerZone(Actor *actor, int force)
     int hasDesign = BgField_GetDesign();
     TriggerZone *best = 0;
     float nearest = 999999.9f;
-    if (actor->stateFlags & 2)
+    if (actor->stateFlags & ACTOR_STATE_BUSY)
         return;
-    if (!(actor->flags & 0x800000))
+    if (!(actor->flags & ACTOR_USES_AI))
     {
     }
     else
-        if (!(actor->flags & 0x4000))
+        if (!(actor->flags & ACTOR_IS_MASTER))
             return;
     if (!hasDesign)
         return;
@@ -124,9 +124,9 @@ extern "C" void Actor_UpdateTriggerZone(Actor *actor, int force)
         short id = zone->Id();
         if (id == -1)
             continue;
-        if ((actor->flags & 0x800000) && !(zone->flags & 0x8000))
+        if ((actor->flags & ACTOR_USES_AI) && !(zone->flags & 0x8000))
             continue;
-        if (!(actor->flags & 0x800000) && (zone->flags & 0x8000))
+        if (!(actor->flags & ACTOR_USES_AI) && (zone->flags & 0x8000))
             continue;
         if (area->fieldObj && (area->fieldObj->flags & 0x10000))
             continue;
@@ -197,7 +197,6 @@ extern "C" void Actor_UpdateTriggerZone(Actor *actor, int force)
         nearest = distance;
         best = zone;
     next:
-        ;
     }
     if (best)
     {

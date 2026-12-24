@@ -1,16 +1,15 @@
 #include "game/actor.h"
 #include "game/game_camera.h"
+#include "game/mat4_axes.h"
 #include "game/vec_ops.h"
 
 extern "C" GameCamera *g_Camera;
-struct Matrix { Vec4A rows[4]; };
-
 extern "C" {
-void Vfpu_Mat4Identity(Matrix *);
-void sceVfpuMatrix4RotX(Matrix *, Matrix *, float);
-void sceVfpuMatrix4RotY(Matrix *, Matrix *, float);
-void func_08998CAC(Matrix *, Matrix *, Vec4A *);
-void func_08998BD4(Vec4A *, Matrix *, Vec4A *);
+void Vfpu_Mat4Identity(Mat4Axes *);
+void sceVfpuMatrix4RotX(Mat4Axes *, Mat4Axes *, float);
+void sceVfpuMatrix4RotY(Mat4Axes *, Mat4Axes *, float);
+void func_08998CAC(Mat4Axes *, Mat4Axes *, Vec4A *);
+void func_08998BD4(Vec4A *, Mat4Axes *, Vec4A *);
 void *memcpy(void *, const void *, unsigned);
 double fabs(double);
 float sceVfpuScalarAtan2(float, float);
@@ -48,7 +47,7 @@ extern "C" void Actor_UpdateSteering(Actor *actor)
     int flags = actor->stateFlags;
     GameCamera *camera = g_Camera;
     Camera *view = &camera->camera;
-    if (actor->stateFlags & 0x2000)
+    if (actor->stateFlags & ACTOR_STATE_NO_STEERING)
         return;
     float dt = actor->script.speed * 0.00390625f;
     if (!actor->kind) {
@@ -98,7 +97,7 @@ extern "C" void Actor_UpdateSteering(Actor *actor)
             angle = WrapAngle(angle);
             Vec4A position;
             Pos3W rotation;
-            Matrix matrix;
+            Mat4Axes matrix;
             float x = actor->pos.x + actor->speed * actor->speedScale * func_08988F74(angle) * dt;
             float z = actor->pos.z + actor->speed * actor->speedScale * func_08988E4C(angle) * dt;
             position.x = x;

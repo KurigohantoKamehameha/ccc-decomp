@@ -15,7 +15,7 @@ extern void Actor_SetRotationVec(Actor *, void *);
 extern void Actor_ResetAi(Actor *);
 void CharaPackEntry_SetupNpc(CharaPackInfo *info)
 {
-    if (((Actor *)info->obj)) {
+    if ((Actor *)info->obj) {
         Link *l;
         ((Actor *)info->obj)->flags |= 0x800140;
         if (g_GameState.flags & 0x40) {
@@ -33,16 +33,16 @@ void CharaPackEntry_SetupNpc(CharaPackInfo *info)
         void *slot = Chara_GetSlot(info->secondaryId);
         memcpy(info->name, slot, 0x20);
         if (info->positionDirty)
-            Actor_SetPosVec(((Actor *)info->obj), ((char *)&info->position));
+            Actor_SetPosVec((Actor *)info->obj, &info->position);
         if (info->rotationDirty)
-            Actor_SetRotationVec(((Actor *)info->obj), ((char *)&info->rotation));
+            Actor_SetRotationVec((Actor *)info->obj, &info->rotation);
         if (strlen(info->alias))
             strcpy(((Actor *)info->obj)->name, info->alias);
         if (info->battleEnemyId != -1)
             ((Actor *)info->obj)->battleEnemyId = info->battleEnemyId;
         if (info->scriptMarker != -1)
             ((Actor *)info->obj)->scriptMarker = info->scriptMarker;
-        Actor_ResetAi(((Actor *)info->obj));
+        Actor_ResetAi((Actor *)info->obj);
     }
 }
 }

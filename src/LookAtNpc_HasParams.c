@@ -1,19 +1,12 @@
-unsigned int LookAtNpc_FindInTable1(int param_1,unsigned int *param_2,unsigned int *param_3);
-unsigned int LookAtNpc_FindInTable2(int param_1,unsigned int *param_2,unsigned int *param_3);
+int LookAtNpc_FindInTable1(int, int *, int *);
+int LookAtNpc_FindInTable2(int, int *, int *);
 
-unsigned int LookAtNpc_HasParams(unsigned int param_1)
+unsigned int LookAtNpc_HasParams(int id)
 {
-  int iVar1;
-  unsigned int uVar2;
-  unsigned int local_20;
-  unsigned int local_1c;
-
-  local_20 = 0;
-  local_1c = 0;
-  iVar1 = LookAtNpc_FindInTable1(param_1,&local_20,&local_1c);
-  if (iVar1 == 1) {
-    return 1;
-  }
-  uVar2 = LookAtNpc_FindInTable2(param_1,&local_20,&local_1c);
-  return uVar2;
+    int first = 0;
+    int second = 0;
+    if (LookAtNpc_FindInTable1(id, &first, &second) == 1) {
+        return 1;
+    }
+    return LookAtNpc_FindInTable2(id, &first, &second);
 }

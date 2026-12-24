@@ -1,12 +1,13 @@
-#include "game/funcs.h"
 #include "game/actor.h"
-Actor;
 
-extern "C" char s_hiShape[];
-extern "C" void Actor_SetHiShape(Actor *actor, int p1)
+extern "C" {
+extern char s_hiShape[];
+void Model_ShowMesh(Model *, const char *, int);
+
+void Actor_SetHiShape(Actor *actor, int shown)
 {
-    actor->hiShapeShown = ((unsigned int)(p1 ^ 1) < 1);
-    if (!(actor->hiShapeShown == 0)) {
-        Model_ShowMesh((int)(((char *)&actor->model)), (&s_hiShape), 0);
-    }
+    actor->hiShapeShown = shown == 1;
+    if (actor->hiShapeShown)
+        Model_ShowMesh(&actor->model, s_hiShape, 0);
+}
 }

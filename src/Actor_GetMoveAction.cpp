@@ -41,18 +41,18 @@ inline int GetWalkOrRun(Actor *actor)
 extern "C" int Actor_GetMoveAction(Actor *actor)
 {
     int action = -1;
-    if (!(actor->stateFlags & 1))
+    if (!(actor->stateFlags & ACTOR_STATE_FREE))
         return -1;
     if (actor->stateFlags & 6)
         return -1;
-    if (actor->flags & 0x80)
+    if (actor->flags & ACTOR_DEFEATED)
         return 0x11;
     if (Event_IsActive())
         return 0;
     if (actor->kind == 0) {
         if (IsPressed(g_Pad.btn[10])) {
             if (!Flag_Get(0x60) && !Flag_Get(0x62) && !Flag_Get(0x7E) && !Flag_Get(0x45)) {
-                actor->stateFlags |= 2;
+                actor->stateFlags |= ACTOR_STATE_BUSY;
                 action = 0x18;
                 if (actor->action != 0x18)
                     PlaySe(0x33, false);
@@ -62,30 +62,30 @@ extern "C" int Actor_GetMoveAction(Actor *actor)
             if (GetTimeLeft(actor) <= 22.0f)
                 done = true;
             if ((actor->buttons[0] & 0xF) || actor->stickX != 0.0f || actor->stickY != 0.0f) {
-                if (fabs(Actor_GetStickTurn(actor, 0) * 57.29578f) > D_089AF428 && !(actor->stateFlags & 0x2000) && g_Camera->modeFrames >= 4) {
-                    actor->stateFlags |= 2;
-                    actor->stateFlags &= ~1;
+                if (fabs(Actor_GetStickTurn(actor, 0) * 57.29578f) > D_089AF428 && !(actor->stateFlags & ACTOR_STATE_NO_STEERING) && g_Camera->modeFrames >= 4) {
+                    actor->stateFlags |= ACTOR_STATE_BUSY;
+                    actor->stateFlags &= ~ACTOR_STATE_FREE;
                 }
                 if (done)
                     action = GetWalkOrRun(actor);
             }
         } else if ((actor->buttons[0] & 0xF) || actor->stickX != 0.0f || actor->stickY != 0.0f) {
-            if (fabs(Actor_GetStickTurn(actor, 0) * 57.29578f) > D_089AF428 && !(actor->stateFlags & 0x2000)) {
+            if (fabs(Actor_GetStickTurn(actor, 0) * 57.29578f) > D_089AF428 && !(actor->stateFlags & ACTOR_STATE_NO_STEERING)) {
                 if (g_Camera->modeFrames >= 4) {
                     action = 3;
-                    actor->stateFlags |= 2;
-                    actor->stateFlags &= ~1;
+                    actor->stateFlags |= ACTOR_STATE_BUSY;
+                    actor->stateFlags &= ~ACTOR_STATE_FREE;
                 }
             } else
                 action = GetWalkOrRun(actor);
         } else
             action = 0;
     } else if ((actor->buttons[0] & 0xF) || actor->stickX != 0.0f || actor->stickY != 0.0f) {
-        if (fabs(Actor_GetStickTurn(actor, 0) * 57.29578f) > D_089AF428 && !(actor->stateFlags & 0x2000)) {
+        if (fabs(Actor_GetStickTurn(actor, 0) * 57.29578f) > D_089AF428 && !(actor->stateFlags & ACTOR_STATE_NO_STEERING)) {
             if (g_Camera->modeFrames >= 4) {
                 action = 3;
-                actor->stateFlags |= 2;
-                actor->stateFlags &= ~1;
+                actor->stateFlags |= ACTOR_STATE_BUSY;
+                actor->stateFlags &= ~ACTOR_STATE_FREE;
             }
         } else
             action = GetWalkOrRun(actor);

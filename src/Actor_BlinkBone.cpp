@@ -3,7 +3,7 @@
 
 struct Row {
     float x, y, z, w;
-    Row(float px, float py, float pz, float pw) : x(px), y(py), z(pz), w(pw) {}
+    Row(float x_, float y_, float z_, float w_) : x(x_), y(y_), z(z_), w(w_) {}
 };
 struct __attribute__((aligned(16))) Matrix {
     union {

@@ -23,7 +23,7 @@ extern "C" Actor *Actor_FindNearestTarget(Actor *self, float range)
                 continue;
             if (a->stateFlags & 0x400)
                 continue;
-            if (a->flags & 0x10000)
+            if (a->flags & ACTOR_IS_PARTNER)
                 continue;
             if (!Actor_IsTargetable(a, 0))
                 continue;

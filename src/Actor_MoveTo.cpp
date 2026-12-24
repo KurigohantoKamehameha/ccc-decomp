@@ -25,6 +25,6 @@ extern "C" void Actor_MoveTo(Actor *actor, Vec3WA *target, float speed)
     actor->moveTime = Length(delta) / speed;
     actor->goal = *target;
     actor->moving = 1;
-    actor->moveFlags |= 1;
+    actor->moveFlags |= ACTOR_MOVE_POSITION;
     actor->flags |= 0x10;
 }

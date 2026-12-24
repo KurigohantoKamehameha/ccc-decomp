@@ -68,7 +68,7 @@ extern "C" void LookAt_UpdateTarget(ActorMotion *motion, const Pos3W *pos, const
         {
             Pos3W u;
             Pos3W *dst = ((Pos3W *)&motion->position);
-            LookAt_FilterTarget(&u, dst, ((Pos3W *)&motion->targetPoint));
+            LookAt_FilterTarget(&u, dst, (Pos3W *)&motion->targetPoint);
             *dst = u;
             motion->hasTarget = 1;
             break;

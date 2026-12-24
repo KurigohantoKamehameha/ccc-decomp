@@ -1,25 +1,22 @@
 #include "game/actor_motion.h"
 
-int LookAt_ReadBodyYaw();
+float LookAt_ReadBodyYaw(ActorMotion *);
 
 int LookAt_IsBodyAllowed(ActorMotion *motion)
 {
-  int iVar1;
-
-  if ((motion->model == 0) || ((motion->flags & 0x20) != 0)) {
-    return 0;
-  }
-  iVar1 = 1;
-  switch(motion->motionId) {
-  case 0xd:
-  case 0xe:
-  case 0x28:
-  case 0x29:
-  case 0x2a:
-    iVar1 = 0;
-  }
-  if (iVar1 == 0) {
-    LookAt_ReadBodyYaw(motion);
-  }
-  return iVar1;
+    int allowed;
+    if (!motion->model || (motion->flags & 0x20))
+        return 0;
+    allowed = 1;
+    switch (motion->motionId) {
+    case 13:
+    case 14:
+    case 40:
+    case 41:
+    case 42:
+        allowed = 0;
+    }
+    if (!allowed)
+        LookAt_ReadBodyYaw(motion);
+    return allowed;
 }

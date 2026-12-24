@@ -10,14 +10,14 @@ void Footstep_PlaySe(int, int, int, Vec3 *);
 void Actor_PlayFootstep(Actor *actor, unsigned char enabled)
 {
     if (!enabled) return;
-    if (actor->stateFlags & 0x10000000) return;
+    if (actor->stateFlags & ACTOR_STATE_SILENT_STEPS) return;
     if (actor->id == 20 && !actor->variant) {
         int sound = 49;
-        if (actor->stateFlags & 0x800000) sound = 50;
-        Sound_PlaySeAtPos(g_Sound, sound, ((Vec3 *)&actor->position), 5.0f, 24.0f, 1.0f, 0.5f);
+        if (actor->stateFlags & ACTOR_STATE_SECOND_FOOT_RAISED) sound = 50;
+        Sound_PlaySeAtPos(g_Sound, sound, (Vec3 *)&actor->position, 5.0f, 24.0f, 1.0f, 0.5f);
     } else {
         if ((g_GameState.flags & 0x40) && Chara_GetKind(actor) == 2) return;
-        Footstep_PlaySe(actor->flags, 0, actor->groundAttr, ((Vec3 *)&actor->position));
+        Footstep_PlaySe(actor->flags, 0, actor->groundAttr, (Vec3 *)&actor->position);
     }
 }
 }

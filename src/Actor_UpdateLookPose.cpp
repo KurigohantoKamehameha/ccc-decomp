@@ -2,7 +2,9 @@
 #include "game/look_pose.h"
 #include "game/motion_set.h"
 
-struct Mat4Words { int w[16]; };
+struct Mat4Words {
+    int words[16];
+};
 
 extern "C" {
 void LookAt_UseBoneMatrix(ActorMotion *);

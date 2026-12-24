@@ -1,8 +1,12 @@
-int rand();
+int rand(void);
+
+static inline unsigned short NextRandom(void)
+{
+    unsigned int seed = rand() * 0x343FD + 0x269EC3;
+    return (seed >> 16) & 0x7FFF;
+}
+
 int Blink_GetRandomWait(void)
 {
-  int iVar1;
-  unsigned short new_var;
-  iVar1 = rand();
-  return ((new_var = (((iVar1 * 0x343fd) + 0x269ec3U) >> 0x10) & 0x7fff) % 0x1e) + 0x5a;
+    return NextRandom() % 30 + 90;
 }

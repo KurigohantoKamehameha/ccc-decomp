@@ -28,6 +28,6 @@ void Actor_SetRotation(Actor *actor, const Vec4 *angle)
     sceVfpuMatrix4RotY(&matrix, &matrix, actor->rot.y);
     sceVfpuMatrix4RotZ(&matrix, &matrix, actor->rot.z);
     func_08998CAC(&matrix, &matrix, &pos);
-    memcpy(((Mat44 *)&actor->right), &matrix, sizeof(matrix));
+    memcpy((Mat44 *)&actor->right, &matrix, sizeof(matrix));
     Actor_UpdateWorldMatrix(actor);
 }

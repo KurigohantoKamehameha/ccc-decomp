@@ -1,15 +1,14 @@
 #include "game/actor.h"
+#include "game/mat4_axes.h"
 #include "game/save.h"
 #include "game/vec_ops.h"
 
-struct Matrix { Vec4A rows[4]; };
-
 extern "C" {
-void Vfpu_Mat4Identity(Matrix *);
-void sceVfpuMatrix4RotX(Matrix *, Matrix *, float);
-void sceVfpuMatrix4RotY(Matrix *, Matrix *, float);
-void func_08998CAC(Matrix *, Matrix *, Vec4A *);
-void func_08998BD4(Vec4A *, Matrix *, Vec4A *);
+void Vfpu_Mat4Identity(Mat4Axes *);
+void sceVfpuMatrix4RotX(Mat4Axes *, Mat4Axes *, float);
+void sceVfpuMatrix4RotY(Mat4Axes *, Mat4Axes *, float);
+void func_08998CAC(Mat4Axes *, Mat4Axes *, Vec4A *);
+void func_08998BD4(Vec4A *, Mat4Axes *, Vec4A *);
 void *memcpy(void *, const void *, unsigned);
 double fabs(double);
 float sceVfpuScalarAtan2(float, float);
@@ -32,7 +31,7 @@ extern "C" void Actor_UpdateGround(Actor *actor)
     void *group = BgField_GetCollisionList();
     if (Field_HasFlag(0x10000000))
         return;
-    if (actor->flags & 0x100)
+    if (actor->flags & ACTOR_NO_FIELD_COLLISION)
         return;
     if (!mesh)
         return;
@@ -51,9 +50,9 @@ extern "C" void Actor_UpdateGround(Actor *actor)
         if (!Event_Get() && (g_GameState.area != 0x20 || g_GameState.area != 0x21))
             actor->pos.y = hit.y;
     }
-    actor->stateFlags &= ~0x100;
+    actor->stateFlags &= ~ACTOR_STATE_TOUCHING_WALL;
     int moved = 0;
-    if ((actor->options & 0x40) || (actor->stateFlags & 0x1000000)) {
+    if ((actor->options & 0x40) || (actor->stateFlags & ACTOR_STATE_PUSHED)) {
         from.x = actor->pos.x;
         from.y = actor->prevPosition.y;
         from.z = actor->pos.z;
@@ -83,7 +82,7 @@ extern "C" void Actor_UpdateGround(Actor *actor)
             from.x += normal.x;
             from.z += normal.z;
             moved = 1;
-            actor->stateFlags |= 0x100;
+            actor->stateFlags |= ACTOR_STATE_TOUCHING_WALL;
         }
         if (count < 2)
             break;
@@ -94,7 +93,7 @@ extern "C" void Actor_UpdateGround(Actor *actor)
         position.y = actor->pos.y;
         position.z = from.z;
         position.w = 1.0f;
-        Matrix matrix;
+        Mat4Axes matrix;
         Vfpu_Mat4Identity(&matrix);
         sceVfpuMatrix4RotY(&matrix, &matrix, yaw);
         func_08998CAC(&matrix, &matrix, &position);

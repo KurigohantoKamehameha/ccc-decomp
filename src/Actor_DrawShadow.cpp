@@ -19,6 +19,6 @@ void Actor_DrawShadow(Actor *actor)
     if (c)
         alpha = (unsigned int)(c[12] >> 24 & 0xFF) / 255.0f;
     GameCamera_ApplyViewport(g_Camera, 0);
-    Shadow_DrawOnGround(self->effect, BgField_GetShadowCollision(), BgField_GetShadowSeen(), g_Camera + 0x50, ((char *)&self->right), self->model.alpha / 255.0f * alpha * (v * v));
+    Shadow_DrawOnGround(self->effect, BgField_GetShadowCollision(), BgField_GetShadowSeen(), g_Camera + 0x50, &self->right, self->model.alpha / 255.0f * alpha * (v * v));
 }
 }

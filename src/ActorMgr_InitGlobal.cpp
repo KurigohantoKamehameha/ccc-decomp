@@ -1,26 +1,22 @@
-extern "C" {
+#include "game/actor_flag_groups.h"
 
-void *Actor_Ctor(void *);
-void *Model_Ctor(void *);
-int __vec_new(int, int, int, int);
-int __record_needed_destruction(int *);
-extern int g_SavedPlayerPos;
-extern int D_08A28310;
-extern int D_08A28324;
-extern int g_CommonModelADtorNode;
-extern int g_CommonModelBDtorNode;
-extern int g_ActorMgr;
-extern int g_CommonModelA;
-extern int g_CommonModelB;
+extern "C" {
+void *Actor_Ctor(Actor *);
+void Model_Ctor(Model *);
+void __vec_new(void *, int, int, void *(*)(Actor *));
+void __record_needed_destruction(int *);
+extern Vec3 g_SavedPlayerPos, D_08A28310;
+extern int D_08A28324, g_CommonModelADtorNode, g_CommonModelBDtorNode;
+extern Model g_CommonModelA, g_CommonModelB;
+
 void ActorMgr_InitGlobal(void)
 {
-  __vec_new((int) (&g_ActorMgr), 4, 0x1C10, (int) Actor_Ctor);
-  __record_needed_destruction(&D_08A28324);
-  Model_Ctor(&g_CommonModelA);
-  __record_needed_destruction(&g_CommonModelADtorNode);
-  Model_Ctor(&g_CommonModelB);
-  __record_needed_destruction(&g_CommonModelBDtorNode);
-  *((float *) (((signed char *) (&D_08A28310)) + 8)) = (*((float *) (((signed char *) (&D_08A28310)) + 4)) = (*((float *) (((signed char *) (&D_08A28310)) + 0)) = (*((float *) (((signed char *) (&g_SavedPlayerPos)) + 8)) = (*((float *) (((signed char *) (&g_SavedPlayerPos)) + 4)) = (*((float *) (((signed char *) (&g_SavedPlayerPos)) + 0)) = 0.0f)))));
+    __vec_new(g_ActorMgr, 4, sizeof(Actor), Actor_Ctor);
+    __record_needed_destruction(&D_08A28324);
+    Model_Ctor(&g_CommonModelA);
+    __record_needed_destruction(&g_CommonModelADtorNode);
+    Model_Ctor(&g_CommonModelB);
+    __record_needed_destruction(&g_CommonModelBDtorNode);
+    D_08A28310.z = D_08A28310.y = D_08A28310.x = g_SavedPlayerPos.z = g_SavedPlayerPos.y = g_SavedPlayerPos.x = 0.0f;
 }
-
 }

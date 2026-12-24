@@ -1,14 +1,13 @@
 #include "game/actor.h"
 #include "game/game_camera.h"
+#include "game/mat4_axes.h"
 #include "game/vec_ops.h"
 
 extern "C" GameCamera *g_Camera;
-struct Matrix { Vec4A rows[4]; };
-
 extern "C" {
-void Vfpu_Mat4Identity(Matrix *);
-void sceVfpuMatrix4RotY(Matrix *, Matrix *, float);
-void func_08998BD4(Vec4A *, Matrix *, Vec4A *);
+void Vfpu_Mat4Identity(Mat4Axes *);
+void sceVfpuMatrix4RotY(Mat4Axes *, Mat4Axes *, float);
+void func_08998BD4(Vec4A *, Mat4Axes *, Vec4A *);
 float sceVfpuScalarAtan2(float, float);
 float func_08998954(const Pos3W *, const Pos3W *);
 void func_08998984(Pos3W *, const Pos3W *, const Pos3W *);
@@ -18,7 +17,7 @@ extern int g_StickSteerFlags;
 extern float g_StickSteerYaw;
 }
 
-inline void Transform(Pos3W &v, Matrix &matrix)
+inline void Transform(Pos3W &v, Mat4Axes &matrix)
 {
     Vec4A r, q;
     q.x = v.x;
@@ -40,7 +39,7 @@ inline void Transform(Pos3W &v, Matrix &matrix)
 extern "C" float Actor_GetStickTurn(Actor *actor, int *out)
 {
     Pos3W unit;
-    Matrix matrix;
+    Mat4Axes matrix;
     Pos3W forward, input, normal;
     Camera *view = &g_Camera->camera;
     int moved = 0;

@@ -36,50 +36,50 @@ void CharaPackEntry_SetupMaster(CharaPackInfo *info)
         float z = g_Save.resumeZ;
         pPtr->y = y;
         p.z = z;
-        Actor_SetPosVec(((Actor *)info->obj), pPtr);
-        Actor_SetRotY(((Actor *)info->obj), g_Save.resumeYaw);
+        Actor_SetPosVec((Actor *)info->obj, pPtr);
+        Actor_SetRotY((Actor *)info->obj, g_Save.resumeYaw);
     } else if (m) {
         int id = g_GameState.entryPoint;
         if (info->spawn != -1)
             id = info->spawn;
         Pt *q = DesignData_FindStartMarker(m, id);
         if (q) {
-            Actor_SetPosVec(((Actor *)info->obj), q);
-            Actor_SetRotY(((Actor *)info->obj), q->yaw);
+            Actor_SetPosVec((Actor *)info->obj, q);
+            Actor_SetRotY((Actor *)info->obj, q->yaw);
         } else {
             Pos3W z(0, 0, 0);
-            Actor_SetPosVec(((Actor *)info->obj), &z);
-            Actor_SetRotY(((Actor *)info->obj), 0);
+            Actor_SetPosVec((Actor *)info->obj, &z);
+            Actor_SetRotY((Actor *)info->obj, 0);
         }
     }
     void *src = Slot(info);
     memcpy(info->name, src, 0x20);
     if (info->positionDirty)
-        Actor_SetPosVec(((Actor *)info->obj), ((Vec3W *)&info->position));
+        Actor_SetPosVec((Actor *)info->obj, (Vec3W *)&info->position);
     if (info->rotationDirty)
-        Actor_SetRotationVec(((Actor *)info->obj), ((Vec3W *)&info->rotation));
+        Actor_SetRotationVec((Actor *)info->obj, (Vec3W *)&info->rotation);
     if (info->role == 0) {
         Actor *o = Actor_FindByKind(1);
         if (o) {
             o->leader = ((Actor *)info->obj);
             ((Actor *)info->obj)->partner = o;
-            o->flags |= 0x10000;
+            o->flags |= ACTOR_IS_PARTNER;
         }
     } else if (info->role == 2) {
         Actor *o = Actor_FindByKind(3);
         if (o) {
             o->leader = ((Actor *)info->obj);
             ((Actor *)info->obj)->partner = o;
-            o->flags |= 0x10000;
+            o->flags |= ACTOR_IS_PARTNER;
         }
     }
-    Actor_SyncLookAt(((Actor *)info->obj));
+    Actor_SyncLookAt((Actor *)info->obj);
     ((Actor *)info->obj)->footprintDelay = 4;
     if ((*(int *)&g_GameState.flags) & 0x40) {
         Pos3W p;
-        Actor_GetPos(((Actor *)info->obj), &p);
+        Actor_GetPos((Actor *)info->obj, &p);
         BgField_UpdateCurrentVisibility(&p);
     }
-    Actor_ResetAi(((Actor *)info->obj));
+    Actor_ResetAi((Actor *)info->obj);
 }
 }

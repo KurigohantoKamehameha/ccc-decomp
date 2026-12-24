@@ -2,20 +2,25 @@
 
 extern "C" {
 extern int g_FaceShapeNames[4], g_FacePartsShapeNames[4];
-int Model_FindMesh(void *, int);
-void Model_ShowMesh(void *, int, int);
+int Model_FindMesh(Model *, int);
+void Model_ShowMesh(Model *, int, int);
 }
-template<int *names> inline void Pick(void *model, int k)
+
+template <int *names> inline void ShowOnly(Model *model, int shape)
 {
-    if (Model_FindMesh(model, names[k])) {
-        for (int i = 0; i < 4; i++) if (i != k) Model_ShowMesh(model, names[i], 0);
-        Model_ShowMesh(model, names[k], 1);
+    if (Model_FindMesh(model, names[shape])) {
+        for (int i = 0; i < 4; i++) {
+            if (i != shape)
+                Model_ShowMesh(model, names[i], 0);
+        }
+        Model_ShowMesh(model, names[shape], 1);
     }
 }
-extern "C" void Actor_SelectFace(Actor *actor, int k)
+
+extern "C" void Actor_SelectFace(Actor *actor, int shape)
 {
-    if (k >= 0 && k < 4) {
-        Pick<g_FaceShapeNames>(((char *)&actor->model), k);
-        Pick<g_FacePartsShapeNames>(((char *)&actor->model), k);
+    if (shape >= 0 && shape < 4) {
+        ShowOnly<g_FaceShapeNames>(&actor->model, shape);
+        ShowOnly<g_FacePartsShapeNames>(&actor->model, shape);
     }
 }

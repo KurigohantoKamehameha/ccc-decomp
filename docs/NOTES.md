@@ -1336,6 +1336,10 @@ patch there first (`git checkout gcc-3.3.3 -- gcc`, then `git apply` the new one
 - `game/vec_ops.h` has the common vector helpers (Copy, Add, Sub, Scale, Normalize, Length and the operators). `T *p = &sum;` in `+=`
   and the `const T *p = &b;` locals are needed; without them about ten files stop matching.
 - A trigger zone, a start marker and an area shape's `shape` are all the same `DesignMarker`.
+- `Actor_SelectFace` is a second case of the first point: with the parameter called `face` and the loop counter `i` two branches swap their
+  operands; `shape` matches.
+- `game/actor_flags.h` names the Actor flag bits whose meaning is clear from the code that sets and tests them. Bits still written as
+  numbers (in `options` above all) are not understood well enough yet; add a name there once a use proves it.
 
 ## func_089831A4: one wrong pseudo spreads through reload (2026-12-24)
 - The draft was 15 words off in four places that looked unrelated: the return value in the wrong register, a load through `$t3`

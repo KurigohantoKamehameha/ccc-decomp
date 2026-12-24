@@ -1,15 +1,12 @@
 #include "game/actor.h"
 
-void LookAt_Init(float param_1, void * param_2, int param_3, unsigned int param_4, unsigned int param_5);
-int LookAt_SetPendingFlag1();
+void LookAt_Init(float, ActorMotion *, Model *, Actor *, int);
+void LookAt_SetPendingFlag1(ActorMotion *);
 
-void Actor_InitLookAtNpc(Actor *actor,unsigned int param_2)
+void Actor_InitLookAtNpc(Actor *actor, int mode)
 {
-  void *p0;
-
-  p0 = (void *)((char *)&actor->motion);
-  actor->model.shapeMotion = p0;
-  LookAt_Init(10.0,p0, (char *)&actor->model,actor,param_2);
-  LookAt_SetPendingFlag1(p0);
-  return;
+    ActorMotion *motion = &actor->motion;
+    actor->model.shapeMotion = motion;
+    LookAt_Init(10.0f, motion, &actor->model, actor, mode);
+    LookAt_SetPendingFlag1(motion);
 }

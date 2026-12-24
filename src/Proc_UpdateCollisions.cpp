@@ -28,10 +28,10 @@ extern "C" void Proc_UpdateCollisions(void)
         h = &g_ActorMgr[i].node;
         for (n = h->next; n != h; n = n->next) {
             a = n->actor;
-            if (a->stateFlags & 0x4000) continue;
-            if (!((*(int *)&g_GameState.flags) & 0x40)) { if (!(a->flags & 0x1000) && (a->flags & 4) && !Event_IsActive()) continue; }
-            else if (!(a->flags & 0x1000) && (a->flags & 4)) continue;
-            if (!(a->flags & 0x1000) && a->fadeStep == 5) continue;
+            if (a->stateFlags & ACTOR_STATE_DISABLED) continue;
+            if (!((*(int *)&g_GameState.flags) & 0x40)) { if (!(a->flags & ACTOR_ALWAYS_ACTIVE) && (a->flags & ACTOR_CULLED) && !Event_IsActive()) continue; }
+            else if (!(a->flags & ACTOR_ALWAYS_ACTIVE) && (a->flags & ACTOR_CULLED)) continue;
+            if (!(a->flags & ACTOR_ALWAYS_ACTIVE) && a->fadeStep == 5) continue;
             Actor_UpdateGround(a); FieldObj_CollideActor(a);
         }
     }
@@ -50,62 +50,62 @@ extern "C" void Proc_UpdateCollisions(void)
                 if (a->blinkTime && !(a->options & 0x580)) a->blinkTime--;
                 if (a->firstLock && !(a->options & 0x40)) a->firstLock--;
                 if (a->secondLock && !(a->options & 0x2000)) a->secondLock--;
-                if ((a->stateFlags & 0x10000) && a->reappearDelay) { a->reappearDelay--; if (!a->reappearDelay) Actor_Reappear(a); }
+                if ((a->stateFlags & ACTOR_STATE_INVISIBLE) && a->reappearDelay) { a->reappearDelay--; if (!a->reappearDelay) Actor_Reappear(a); }
                 if ((a->options & 0x8000) && a->safeTime) a->safeTime--;
                 if (a->frameCounter < 18000) a->frameCounter++;
             }
-            if (a->stateFlags & 0x4000) continue;
+            if (a->stateFlags & ACTOR_STATE_DISABLED) continue;
             bool hide = false;
             Actor_GetPos(a, &pos);
             pos.y += 1.0f;
             { Vec3WA s; Vec3WA *ps = &s; Sub(s, pos, look); pos = s; }
             bool fade = false;
-            if (!Event_Get()) { ActorSettings *sh = a->settings; float r = sh->radius; float d = r / 0.35; if (!(d <= r * 2.0f)) d = r * 2.0f; if (Sq(pos) < d * d) { a->stateFlags |= 0x40000000; hide = true; } else a->stateFlags &= ~0x40000000; }
+            if (!Event_Get()) { ActorSettings *sh = a->settings; float r = sh->radius; float d = r / 0.35; if (!(d <= r * 2.0f)) d = r * 2.0f; if (Sq(pos) < d * d) { a->stateFlags |= ACTOR_STATE_NEAR_CAMERA; hide = true; } else a->stateFlags &= ~ACTOR_STATE_NEAR_CAMERA; }
             if (a->kind != 0 && !((*(int *)&g_GameState.flags) & 0x1000000)) {
                 Vec3WA s; Vec3WA *ps = &s; Sub(s, a->position, center); pos = s;
                 if (Sq(pos) > a->drawDistance * a->drawDistance) hide = true;
             }
-            if (a->flags & 0x4000000) hide = false;
+            if (a->flags & ACTOR_NO_DISTANCE_FADE) hide = false;
             if (hide) {
-                if (a->flags & 0x2000) { if (a->fadeStep < 5) a->fadeStep++; }
-                else { a->flags |= 0x2000; a->fadeStep = 1; }
+                if (a->flags & ACTOR_DISTANCE_FADING) { if (a->fadeStep < 5) a->fadeStep++; }
+                else { a->flags |= ACTOR_DISTANCE_FADING; a->fadeStep = 1; }
                 fade = true;
-            } else if (a->flags & 0x2000) {
+            } else if (a->flags & ACTOR_DISTANCE_FADING) {
                 fade = true;
                 a->fadeStep--;
-                if (a->fadeStep == 0 || Event_IsActive()) { a->fadeStep = 0; a->flags &= ~0x2000; }
+                if (a->fadeStep == 0 || Event_IsActive()) { a->fadeStep = 0; a->flags &= ~ACTOR_DISTANCE_FADING; }
             }
-            if (fade && !(a->flags & 0x80)) {
+            if (fade && !(a->flags & ACTOR_DEFEATED)) {
                 float al = (1.0f - a->fadeStep / 5.0f) * Actor_GetFadeRate(a);
                 SetAlpha(a, al);
             }
-            if (!((*(int *)&g_GameState.flags) & 0x40)) { if (!(a->flags & 0x1000) && (a->flags & 4) && !Event_IsActive()) continue; }
-            else if (!(a->flags & 0x1000) && (a->flags & 4)) continue;
+            if (!((*(int *)&g_GameState.flags) & 0x40)) { if (!(a->flags & ACTOR_ALWAYS_ACTIVE) && (a->flags & ACTOR_CULLED) && !Event_IsActive()) continue; }
+            else if (!(a->flags & ACTOR_ALWAYS_ACTIVE) && (a->flags & ACTOR_CULLED)) continue;
             bool gone = false;
-            if (!(a->flags & 0x2000) && a->fadeStep == 5) gone = true;
-            if (!a->hidden) MotionSet_Update(a->motionSet, (a->flags & 4) | gone);
+            if (!(a->flags & ACTOR_DISTANCE_FADING) && a->fadeStep == 5) gone = true;
+            if (!a->hidden) MotionSet_Update(a->motionSet, (a->flags & ACTOR_CULLED) | gone);
             Actor_UpdateWorldMatrix(a);
             { int z = 0; a->model.f9 = z; }
-            if ((a->stateFlags & 8) && !a->motion.ignoreRange) Actor_UpdateLookPose(a, 1);
-            else if (!a->hidden && !((a->flags & 4) | gone)) Actor_UpdateLookPose(a, 0);
+            if ((a->stateFlags & ACTOR_STATE_JUST_VISIBLE) && !a->motion.ignoreRange) Actor_UpdateLookPose(a, 1);
+            else if (!a->hidden && !((a->flags & ACTOR_CULLED) | gone)) Actor_UpdateLookPose(a, 0);
             if (!gone && !Field_HasFlag(0x4000000)) Actor_UpdateFootsteps(a, 0);
-            if (a->flags & 4) continue;
+            if (a->flags & ACTOR_CULLED) continue;
             Actor_UpdateBlink(a);
             for (int k = 0; k < 4; k++) PaletteAnim_Update(&a->paletteAnims[k]);
             if (((*(int *)&g_GameState.flags) & 0x40) && !((*(int *)&g_GameState.flags) & 0x80)) continue;
-            if (a->flags & 0x8000) continue;
+            if (a->flags & ACTOR_NO_SHADOW) continue;
             if (a->fadeStep == 5) continue;
             if (!BgField_GetShadowCollision()) continue;
-            if (!((Eff *)a->effect)) continue;
+            if (!(Eff *)a->effect) continue;
             bool draw = false;
             if (a->kind == 0) draw = true;
             else if ((g_FrameIndex + a->kind) % 10 == 0 || !(((Eff *)a->effect)->flags & 1)) draw = true;
-            else if ((a->moveFlags & 3) || (a->flags & 8) || a->action) draw = true;
-            if (!draw && !(a->flags & 0x1000000)) continue;
+            else if ((a->moveFlags & (ACTOR_MOVE_POSITION | ACTOR_MOVE_TURN)) || (a->flags & ACTOR_PLAYING_FIXED_MOTION) || a->action) draw = true;
+            if (!draw && !(a->flags & ACTOR_REDRAW_SHADOW)) continue;
             float al = a->model.alpha / 255.0f;
-            a->flags &= ~0x1000000;
+            a->flags &= ~ACTOR_REDRAW_SHADOW;
             a->model.alpha = 255; a->model.flags |= 0x40;
-            { unsigned col = 0x20FFFFFF; Shadow_RenderModel(((Eff *)a->effect), ((Vec3WA *)&a->right), col); }
+            { unsigned col = 0x20FFFFFF; Shadow_RenderModel((Eff *)a->effect, (Vec3WA *)&a->right, col); }
             SetAlpha(a, al);
         }
     }
@@ -115,7 +115,7 @@ extern "C" void Proc_UpdateCollisions(void)
         h = &g_ActorMgr[i].node;
         for (n = h->next; n != h; n = n->next) {
             Actor *a = n->actor;
-            if (a->stateFlags & 0x4000) continue;
+            if (a->stateFlags & ACTOR_STATE_DISABLED) continue;
             if (a->hidden) a->hidden--;
             if (!g_GameState.pauseMode) Actor_UpdateTriggerZone(a, 0);
             if (a->footprintDelay) a->footprintDelay--;

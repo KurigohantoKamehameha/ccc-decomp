@@ -1,24 +1,22 @@
-#include "game/funcs.h"
-#include "game/protos.h"
-typedef unsigned int undefined4;
-typedef unsigned int size_t;
-int Path_GetDir();
-int memset();
-int strlen();
-void Actor_FindByMotionPath(void *param_1)
+#include "game/actor.h"
+
+typedef struct MotionPath {
+    char root[4];
+    char name[252];
+} MotionPath;
+
+void *memset(void *, int, unsigned int);
+int strlen(const char *);
+void Path_StripExt(const char *, char *);
+void Path_GetDir(char *, char *);
+void Actor_FindByName(const char *);
+
+void Actor_FindByMotionPath(const char *path)
 {
-  size_t sVar1;
-  char cStack_111;
-  undefined4 uStack_110;
-  char acStack_10c[252];
-  memset(&uStack_110, 0, 0xff);
-  if (sVar1)
-  {
-  }
-  Path_StripExt(param_1, &uStack_110);
-  Path_GetDir(&uStack_110, &uStack_110);
-  ;
-  acStack_10c[strlen(acStack_10c) - 5] = '\0';
-  Actor_FindByName((int) acStack_10c);
-  return;
+    MotionPath parts;
+    memset(&parts, 0, 255);
+    Path_StripExt(path, (char *)&parts);
+    Path_GetDir((char *)&parts, (char *)&parts);
+    parts.name[strlen(parts.name) - 5] = '\0';
+    Actor_FindByName(parts.name);
 }

@@ -2,8 +2,8 @@
 
 extern "C" int Actor_GetForcedAction(Actor *actor)
 {
-    if (!(actor->stateFlags & 0x8000))
+    if (!(actor->stateFlags & ACTOR_STATE_HAS_FORCED_ACTION))
         return -1;
-    actor->stateFlags &= ~0x8000;
+    actor->stateFlags &= ~ACTOR_STATE_HAS_FORCED_ACTION;
     return 0xF;
 }
