@@ -46,7 +46,7 @@ void *InfoMatrix_Init(struct InfoMatrix *matrix, int openedFromGame, int arg2)
     InfoMatrixState_Ctor(temp_s2);
     Layout_Ctor(&matrix->indicator1240);
     Layout_Ctor(&matrix->indicator12A0);
-    matrix->f1300 = 0;
+    matrix->openStep = 0;
     matrix->tab = 0;
     matrix->viewMode = 0;
     matrix->charaPanelState = 0;
@@ -58,7 +58,7 @@ void *InfoMatrix_Init(struct InfoMatrix *matrix, int openedFromGame, int arg2)
     ScrollBar_Ctor(((char *)&matrix->scrollBar));
     matrix->level = 0;
     matrix->f6254 = arg2;
-    matrix->f6258 = 0;
+    matrix->tabMoving = 0;
     var_a1 = 0;
     var_a0 = matrix;
     do {

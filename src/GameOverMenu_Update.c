@@ -13,7 +13,7 @@ void GameOverMenu_Update(GameOver *over)
         void *layout=((char *)&over->dialog);
         PopupDialog_Update(layout);
         if(!PopupDialog_IsOpen(layout)) {
-            if(!over->dialog.choice) over->result=20;
+            if(!over->dialog.choice) over->step=20;
             over->state=0;
         }
         break;
@@ -21,7 +21,7 @@ void GameOverMenu_Update(GameOver *over)
     }
     Mob_Update((*(Entry * *)&over->mob));
     Mob_UpdateParts((*(Entry * *)&over->mob)->data,0,0,0);
-    if(over->result==10) {
+    if(over->step==10) {
         Mob_Update((*(Entry * *)&over->loadMob));
         Mob_UpdateParts((*(Entry * *)&over->loadMob)->data,0,0,0);
     }

@@ -16,8 +16,8 @@ void *GameOver_Ctor(GameOver *over)
     FileBuf_Ctor(((void *)((char *)&over->text)));
     over->mob = 0;
     over->flags = 0;
-    over->result = 0;
-    over->f58 = 0;
+    over->step = 0;
+    over->choice = 0;
     over->loadStep = 0;
     return over;
 }

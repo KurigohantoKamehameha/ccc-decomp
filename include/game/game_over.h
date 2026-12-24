@@ -11,8 +11,8 @@ typedef struct GameOver {
     void * mob;
     void * loadMob;
     int flags;
-    int result;
-    int f58;
+    int step;
+    int choice;
     int state;
     int loadStep;
     char pad64[0xC];

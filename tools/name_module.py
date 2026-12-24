@@ -12,12 +12,17 @@ import matches
 ROOT = matches.ROOT
 
 
+def declared(field, text):
+    text = re.sub(r'(?:->|\.)\s*%s\b' % field, '', re.sub(r'"[^"\n]*"', '""', text))
+    return len(re.findall(r'(?<![\w.>&(!=+\-])\s*[*]*\b%s\b(?=\s*(?:\[[^\]]*\]\s*)*[;,])' % field, text))
+
+
 def rename(text, names):
     done = {}
     for a, b in names.items():
         if not re.search(r'(?:->|\.)\s*%s\b' % a, text) or not re.search(r'(?<![\w.>])%s\b' % a, text):
             continue
-        if re.search(r'\b%s\b' % b, text):
+        if re.search(r'\b%s\b' % b, text) or int(a[1:], 16) < 0x48 and declared(a, text) != 1:
             continue
         text = re.sub(r'\b%s\b' % a, b, text)
         done[a] = b

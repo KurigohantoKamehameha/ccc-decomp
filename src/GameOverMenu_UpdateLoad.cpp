@@ -48,7 +48,7 @@ extern "C" void GameOverMenu_UpdateLoad(GameOver *screen)
         Mob_Play((int)(((MobView *)screen->loadMob)), -1, 3, 0);
         if (!SaveDialog_GetMode(g_SystemDialog->slot->data, 0)) {
             Save_LoadFromDialog();
-            screen->result = 20;
+            screen->step = 20;
         }
         screen->state = 0;
         break;

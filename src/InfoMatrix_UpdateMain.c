@@ -7,7 +7,7 @@ void InfoMatrix_UpdateMain(InfoMatrix *matrix)
 {
   int iVar1;
 
-  iVar1 = matrix->f1300;
+  iVar1 = matrix->openStep;
   if (iVar1 < 2) {
     if (iVar1 > 0) {
       InfoMatrix_UpdateList(matrix);

@@ -44,7 +44,7 @@ typedef struct InfoMatrix {
     char pad1234[0xC];
     Layout indicator1240;
     Layout indicator12A0;
-    int f1300;
+    int openStep;
     int tab;
     int viewMode;
     int charaPanelState;
@@ -60,7 +60,7 @@ typedef struct InfoMatrix {
     ScrollBar scrollBar;
     int level;
     int f6254;
-    signed char f6258;
+    signed char tabMoving;
     char pad6259[0x7];
 } InfoMatrix;
 
