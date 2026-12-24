@@ -48,7 +48,7 @@ match and still be wrong, so check what each file's struct is first.
 | B5 | 0891A000-0893AE00 | Script opcodes and script VM | 36 | 74 | 351 | done: 0 / 40 / 6 left |
 | B6 | 0893AE00-08959000 | Dialog box, 3D asset loaders, backlog | 581 | 327 | 768 | done: 2 / 213 / 34 left |
 | B7 | 08959000-0896DDD4 | Field and dungeon runtime, game flow | 479 | 208 | 558 | done: 1 / 113 / 15 left |
-| B8 | 0899EFF8-089A67AC | List and Task template instances | 336 | 234 | 131 | done: 20 / 79 / 128 left |
+| B8 | 0899EFF8-089A67AC | List and Task template instances | 336 | 234 | 131 | second pass in progress: 20 / 79 / 128 left |
 | | | **Total** | **2646** | **1842** | **3992** | |
 
 The counts in range B are from the start of the work; Status gives what is left in the same three columns (in total 23 functions,
