@@ -44,7 +44,7 @@ match and still be wrong, so check what each file's struct is first.
 | B1 | 088BD700-088D5C00 | Dungeon UI | 234 | 239 | 682 | done: 0 / 110 / 6 left |
 | B2 | 088D5C00-088E0000 | Events and field gimmicks | 169 | 126 | 271 | done: 0 / 64 / 2 left |
 | B3 | 088E0000-08900000 | Engine: heaps, fonts, text, textures, camera, models | 420 | 327 | 747 | done: 0 / 154 / 17 left |
-| B4 | 08900000-0891A000 | Engine: files, pad, sound, movies, saves | 391 | 307 | 484 | done: 4 / 148 / 227 left |
+| B4 | 08900000-0891A000 | Engine: files, pad, sound, movies, saves | 391 | 307 | 484 | second pass in progress: 4 / 148 / 227 left |
 | B5 | 0891A000-0893AE00 | Script opcodes and script VM | 36 | 74 | 351 | done: 0 / 40 / 6 left |
 | B6 | 0893AE00-08959000 | Dialog box, 3D asset loaders, backlog | 581 | 327 | 768 | done: 2 / 213 / 34 left |
 | B7 | 08959000-0896DDD4 | Field and dungeon runtime, game flow | 479 | 208 | 558 | done: 1 / 113 / 15 left |
