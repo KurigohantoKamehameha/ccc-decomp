@@ -28,7 +28,7 @@ void Slot_StopById(int id)
     int all = id == 0;
     int i;
     for (i = 0; i < g_EffectPackPool.capacity; i++) {
-        s = &g_EffectPackPool.items[i];
+        s = (Slot *)&g_EffectPackPool.items[i];
         if (s->id && s->b2 == t) {
             if (all ? !s->b1 : id == s->id) {
                 Release(s);

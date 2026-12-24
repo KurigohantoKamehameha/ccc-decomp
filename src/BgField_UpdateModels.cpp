@@ -27,11 +27,11 @@ void BgField_UpdateModels(void *arg0)
     var_s2 = 0;
     var_s1 = 0;
     do {
-        temp_a1 = M2C_FIELD(arg0, s32 *, 8) + var_s1;
+        temp_a1 = (s32 *)(M2C_FIELD(arg0, s32 *, 8) + var_s1);
         temp_a0 = *temp_a1;
         if ((temp_a0 & 1) && !(temp_a0 & 0x20)) {
             PaletteAnim_Update(((s32 *)((s8 *)temp_a1 + 0x280)));
-            Model_Update(M2C_FIELD(arg0, s32 *, 8) + var_s1 + 0x10);
+            Model_Update((void *)(M2C_FIELD(arg0, s32 *, 8) + var_s1 + 0x10));
         }
         var_s2 += 1;
         var_s1 += 0x6C0;

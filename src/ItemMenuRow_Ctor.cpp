@@ -17,9 +17,9 @@ extern "C" {
 s32 ItemMenuRow_Ctor(s32 arg0)
 {
     Surface_Ctor((void *)arg0);
-    Surface_Ctor(arg0 + 0x50);
-    Surface_Ctor(arg0 + 0xA0);
-    Surface_Ctor(arg0 + 0xF0);
+    Surface_Ctor((void *)(arg0 + 0x50));
+    Surface_Ctor((void *)(arg0 + 0xA0));
+    Surface_Ctor((void *)(arg0 + 0xF0));
     return arg0;
 }
 

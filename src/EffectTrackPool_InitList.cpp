@@ -1,0 +1,21 @@
+#include "game/effect_track.h"
+
+extern "C" {
+extern struct EffectTrackPool g_EffectTrackPool;
+void EffectTrack_Clear(struct EffectTrack *);
+
+char *EffectTrackPool_InitList(char *base, int n)
+{
+    int i;
+    char *end;
+    base = (char *)(((int)base + 0x1F) & ~0x1F);
+    end = base + n * 0x4C;
+    g_EffectTrackPool.items = (struct EffectTrack *)base;
+    g_EffectTrackPool.capacity = n;
+    g_EffectTrackPool.count = 0;
+    g_EffectTrackPool.last = 0;
+    for (i = 0; i < n; i++)
+        EffectTrack_Clear(&g_EffectTrackPool.items[i]);
+    return end;
+}
+}

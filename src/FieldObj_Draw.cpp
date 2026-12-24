@@ -31,7 +31,7 @@ void FieldObj_Draw(void *arg0)
     M2C_FIELD(&g_ScriptContext, s32 *, 0xC) = (s32)M2C_FIELD(arg0, s32 *, 0x1B8);
     temp_a0 = M2C_FIELD(arg0, s32 *, 0x10);
     if (temp_a0 != 0) {
-        Script_RunAt(arg0, temp_a0);
+        Script_RunAt((Script *)arg0, (int *)temp_a0);
     }
     var_s2 = 0;
     var_s1 = 0;
@@ -39,7 +39,7 @@ void FieldObj_Draw(void *arg0)
         do {
             temp_a0_2 = M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x7C) + var_s1), s32 *, 0x10);
             if (temp_a0_2 != 0) {
-                Script_RunAt(arg0, temp_a0_2);
+                Script_RunAt((Script *)arg0, (int *)temp_a0_2);
             }
             var_s2 += 1;
             var_s1 += 0xE0;

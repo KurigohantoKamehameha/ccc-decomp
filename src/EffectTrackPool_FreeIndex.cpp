@@ -14,7 +14,7 @@ void EffectTrackPool_FreeIndex(int i)
 {
     if (i >= 0 && i < g_EffectTrackPool.capacity) {
         g_EffectTrackPool.last = i;
-        func_08955060_Fail(&g_EffectTrackPool.items[i]);
+        func_08955060_Fail((Item *)&g_EffectTrackPool.items[i]);
         if (g_EffectTrackPool.count > 0)
             g_EffectTrackPool.count--;
     }

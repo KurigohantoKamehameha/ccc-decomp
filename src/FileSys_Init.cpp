@@ -1,0 +1,55 @@
+#include "game/funcs.h"
+
+extern "C" {
+typedef struct FsConfig {
+    int threadModel, numBinders, numLoaders, numGroupLoaders, numStdioHandles, numInstallers, maxBinds, maxFiles,
+        maxPath;
+} FsConfig;
+
+extern char D_089BE6B0[1], D_089BE6B8[1];
+extern void *D_08B6C450;
+extern int g_FileLoader, D_08B6C458;
+int sceUmdCheckMedium(void);
+int sceUmdWaitDriveStatCB(int, int);
+int sceUmdActivate(int, const char *);
+int scePowerRegisterCallback(int, int);
+void File_DecodeText(void);
+void func_089848B0(void *);
+void *memset(void *, int, unsigned int);
+int func_0896DDD4(FsConfig *, int *);
+int func_0896DF80(FsConfig *, void *, int);
+int func_08979D34(void);
+void Binder_Init(void);
+void Binder_UseSavedData(int);
+void Binder_WaitSwitch(void);
+int func_0897AA14(int *);
+
+void FileSys_Init(void)
+{
+    FsConfig cfg;
+    int size;
+    if (sceUmdCheckMedium() == 0)
+        sceUmdWaitDriveStatCB(2, 0);
+    sceUmdActivate(1, D_089BE6B0);
+    sceUmdWaitDriveStatCB(0x20, 0);
+    func_089848B0(File_DecodeText);
+    memset(&cfg, 0, sizeof(cfg));
+    cfg.threadModel = 0;
+    cfg.numBinders = 2;
+    cfg.numLoaders = 4;
+    cfg.numGroupLoaders = 2;
+    cfg.numStdioHandles = 4;
+    cfg.maxBinds = 2;
+    cfg.maxFiles = 4;
+    cfg.maxPath = 0x80;
+    func_0896DDD4(&cfg, &size);
+    D_08B6C450 = Heap_NewOrFail(Heap_Get(3), size, 3, 0x10, D_089BE6B8, 0x6C);
+    func_0896DF80(&cfg, D_08B6C450, size);
+    D_08B6C458 = scePowerRegisterCallback(-1, func_08979D34());
+    Binder_Init();
+    Binder_UseSavedData(1);
+    Binder_WaitSwitch();
+    Binder_UseSavedData(0);
+    func_0897AA14(&g_FileLoader);
+}
+}

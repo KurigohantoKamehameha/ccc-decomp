@@ -28,7 +28,7 @@ void Field_ShowObjectiveBriefly(void)
         g_ObjectiveTimerCount = 0;
         g_ObjectiveTimerLimit = 0;
         g_ObjectiveTimerState = 6;
-        DungeonNext_Show(DungeonNext_Get());
+        DungeonNext_Show((void *)DungeonNext_Get());
     }
 }
 

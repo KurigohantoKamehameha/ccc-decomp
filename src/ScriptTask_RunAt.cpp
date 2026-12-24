@@ -32,7 +32,7 @@ void ScriptTask_RunAt(void *arg0)
     RenderTask_DrawAll(temp_s1);
     temp_a0 = M2C_FIELD(arg0, s32 *, 0x60);
     if (temp_a0 != 0) {
-        Script_RunAt(temp_s1, temp_a0);
+        Script_RunAt((Script *)temp_s1, (int *)temp_a0);
     }
     var_s3 = 0;
     var_s2 = 0;
@@ -40,7 +40,7 @@ void ScriptTask_RunAt(void *arg0)
         do {
             temp_a0_2 = M2C_FIELD((M2C_FIELD(arg0, s32 *, 0xCC) + var_s2), s32 *, 0x10);
             if (temp_a0_2 != 0) {
-                Script_RunAt(temp_s1, temp_a0_2);
+                Script_RunAt((Script *)temp_s1, (int *)temp_a0_2);
             }
             var_s3 += 1;
             var_s2 += 0xE0;

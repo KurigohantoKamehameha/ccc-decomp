@@ -23,7 +23,7 @@ void Field_HideObjective(void)
     g_ObjectiveTimerCount = 0;
     g_ObjectiveTimerLimit = 0;
     g_ObjectiveTimerState = 0;
-    DungeonNext_Hide(DungeonNext_Get());
+    DungeonNext_Hide((void *)DungeonNext_Get());
 }
 
 #ifdef __cplusplus

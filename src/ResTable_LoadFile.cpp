@@ -29,7 +29,7 @@ int ResTable_LoadFile(const char *path, ResTableEntry *o, int a2)
     int i;
     Entry8E5 *x;
     int *flags;
-    o->data = File_Load(path, 0, 0, -1, 0, 0);
+    o->data = (void *)File_Load(path, 0, 0, -1, 0, 0);
     if (!o->data)
         return 0;
     o->count = PackFile_GetCount(o);
@@ -41,9 +41,9 @@ int ResTable_LoadFile(const char *path, ResTableEntry *o, int a2)
             int j, id;
             const char *s;
             x[i].item = PackFile_GetData(o, i);
-            x[i].item->tracks = MobAnim_GetTracks(x[i].item);
+            x[i].item->tracks = (MobAnimTrack *)MobAnim_GetTracks(x[i].item);
             for (j = 0; j < x[i].item->trackCount; j++) {
-                x[i].item->tracks[j].keys = MobAnim_GetTrackKeys(x[i].item, j);
+                x[i].item->tracks[j].keys = (void *)MobAnim_GetTrackKeys(x[i].item, j);
             }
             id = i;
             s = PackFile_GetName(o, i);

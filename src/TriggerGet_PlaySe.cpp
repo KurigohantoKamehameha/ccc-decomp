@@ -1,0 +1,53 @@
+#include "game/funcs.h"
+#include "game/protos.h"
+
+extern "C" {
+typedef unsigned int undefined4;
+extern int g_Sound;
+int Day_GetRound();
+
+void TriggerGet_PlaySe(int param_1)
+{
+    undefined4 uVar1;
+    int iVar2;
+    iVar2 = -1;
+    if ((*((int *)((*((int *)(param_1 + 0x48))) + 0x20))) == 0xe00) {
+        uVar1 = Day_GetRound();
+        switch (uVar1) {
+        case 1:
+            iVar2 = 0x7d;
+            break;
+
+        case 2:
+            iVar2 = 0x7f;
+            break;
+
+            if (0) {
+            }
+        case 3:
+            iVar2 = 0x81;
+            break;
+
+        case 4:
+            iVar2 = 0x83;
+            break;
+
+        case 5:
+            iVar2 = 0x85;
+            break;
+
+        case 6:
+            iVar2 = 0x87;
+            break;
+
+        case 7:
+            iVar2 = 0x89;
+        }
+
+        if (iVar2 != (-1)) {
+            Sound_PlaySeIndex((void *)g_Sound, iVar2, uVar1 = '\0', 0, 0x7f, 0x40);
+        }
+    }
+    return;
+}
+}

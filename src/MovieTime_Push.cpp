@@ -1,0 +1,18 @@
+extern "C" {
+typedef unsigned int undefined4;
+extern int g_MovieFrameTicks;
+
+undefined4 MovieTime_Push(int param_1, int param_2)
+{
+    unsigned int new_var;
+    new_var = 0;
+    if (param_2 == (-1)) {
+        param_2 = (*((int *)(param_1 + 0x1c))) + g_MovieFrameTicks;
+    }
+    *((int *)(param_1 + 0x1c)) = param_2;
+    *((int *)((*((int *)(param_1 + 8))) + (2 * ((*((int *)(param_1 + 0xc))) * 2)))) = param_2;
+    *((int *)(param_1 + 0x14)) = (*((int *)(param_1 + 0x14))) + 1;
+    *((int *)(param_1 + 0xc)) = ((*((int *)(param_1 + 0xc))) + 1) % (*((int *)(param_1 + 0x18)));
+    return new_var;
+}
+}

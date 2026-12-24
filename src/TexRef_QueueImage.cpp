@@ -50,7 +50,7 @@ void TexRef_QueueImage(TexRef *o)
     if ((o->flags & 4) && !(((Texture *)o->texture)->image->flags & 1)) {
         Cmd16(((Texture *)o->texture)->image->format, 0, 0, ((Texture *)o->texture)->image->swizzled);
         Cmd17(0, ((Texture *)o->texture)->image->width, ((Texture *)o->texture)->image->height,
-            ((Texture *)o->texture)->image->bufferWidth, ((Texture *)o->texture)->image->data);
+            ((Texture *)o->texture)->image->bufferWidth, (int)(((Texture *)o->texture)->image->data));
         if ((unsigned)((Texture *)o->texture)->image->format == 4 ||
             (unsigned)((Texture *)o->texture)->image->format == 5 ||
             (unsigned)((Texture *)o->texture)->image->format == 6 ||

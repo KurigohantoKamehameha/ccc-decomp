@@ -24,7 +24,7 @@ void BgField_SetModelsColor(void *arg0, s32 arg1)
     if (M2C_FIELD(arg0, s32 *, 8) != 0) {
         var_a3 = 0;
         do {
-            temp_a2 = M2C_FIELD(arg0, s32 *, 8) + var_a3;
+            temp_a2 = (void *)(M2C_FIELD(arg0, s32 *, 8) + var_a3);
             if (M2C_FIELD(temp_a2, s32 *, 0) & 1) {
                 M2C_FIELD(temp_a2, s32 *, 0x1F0) = arg1;
                 M2C_FIELD(temp_a2, s32 *, 0x10) = (s32)(M2C_FIELD(temp_a2, s32 *, 0x10) | 0x80);

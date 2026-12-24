@@ -28,7 +28,7 @@ void FieldDialog_OpenItem(void *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3)
     s32 temp_s1;
     s32 temp_s3;
 
-    temp_s3 = ((void *)((s8 *)arg0 + 0x50));
+    temp_s3 = (s32)(void *)((s8 *)arg0 + 0x50);
     PopupDialog_SetNoPause(temp_s3, arg2);
     PopupDialog_SetMode(temp_s3, arg3);
     PopupDialog_SetText(temp_s3, arg1, 0);

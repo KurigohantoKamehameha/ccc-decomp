@@ -30,7 +30,7 @@ void SeVoice_ReleaseBankNotes(s32 arg0)
     var_s3 = 0;
     var_s2 = 0;
     do {
-        temp_a0 = g_SeVoices + var_s2;
+        temp_a0 = (void *)(g_SeVoices + var_s2);
         if ((M2C_FIELD(temp_a0, u8 *, 0x28) != 0) && (M2C_FIELD(temp_a0, s32 *, 8) == arg0)) {
             var_a0 = sceSsNoteOff(0, M2C_FIELD(temp_a0, s32 *, 0x10), M2C_FIELD(temp_a0, s32 *, 0x14));
             if (var_a0 == 0) {

@@ -23,7 +23,7 @@ void Emitter_SetBlend(struct Emitter *a)
         }
         D_08AEFE70 = a->kind;
     }
-    c = ColorKeys_GetBlend(a->colorKeys);
+    c = ColorKeys_GetBlend((int)a->colorKeys);
     if (c != D_08AEFE74) {
         if (c == 0) {
             sceGuBlendFunc(0, 2, 3, 0, 0);

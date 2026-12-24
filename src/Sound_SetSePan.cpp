@@ -1,0 +1,19 @@
+extern "C" {
+void SeVoice_SetPan(int, int, int, int);
+
+void Sound_SetSePan(int a, int ch, int vol)
+{
+    int v = vol;
+    if (ch) {
+        int neg = v < 0;
+        int r = 0;
+        if (!neg) {
+            if (0x7F < v) {
+                v = 0x7F;
+            }
+            r = v;
+        }
+        SeVoice_SetPan(ch, r, r, neg);
+    }
+}
+}

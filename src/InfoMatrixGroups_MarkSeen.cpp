@@ -19,7 +19,7 @@ void InfoMatrixGroups_MarkSeen(unsigned char *arg0)
             Flag_Set((*(int *)((char *)var_s1 + 0x18)), 1);
         }
         var_s2 += 1;
-        var_s1 = (signed char *)((signed char *)var_s1 + 4);
+        var_s1 = (unsigned char *)(signed char *)((signed char *)var_s1 + 4);
     } while (var_s2 < 5);
     if ((*(unsigned char *)((char *)arg0 + 0x221)) != 0) {
         Flag_Set((*(int *)((char *)arg0 + 0x48)), 1);
