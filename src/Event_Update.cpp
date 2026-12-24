@@ -5,13 +5,13 @@
 #include "game/field_funcs.h"
 #include "game/script_funcs.h"
 #include "game/field_effect_funcs.h"
+#include "game/event_res_funcs.h"
 
 extern "C" {
 int Event_IsPakReady(Event *);
 void Event_LoadFiles(void *);
 void Event_StartMotions(Event *);
 void Event_PrepareScript(Event *);
-void EventRes_ReleaseActors(void *);
 void Event_RestoreActors(Event *);
 void Event_Close(void);
 

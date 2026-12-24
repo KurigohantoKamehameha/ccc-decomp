@@ -1,4 +1,4 @@
-
+#include "game/layout_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
