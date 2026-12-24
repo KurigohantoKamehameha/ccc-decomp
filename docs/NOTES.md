@@ -1182,6 +1182,7 @@ assembly inside C.
 - They were assembled with SNC's `pspas.exe --undef-as-extern` in place of Sony's psp-as. That setup reproduces 218 of
   the 232 older gcc33 files, all of `src/vfpu/` included. The misses that were looked at come from delay-slot filling and
   the nops after `mult`.
+  `tools/lmrun.py` does this by itself when psp-as does not know an instruction (`vsync2` in `sceVfpuMemcpy` and `sceVfpuMemset`).
 - `register void *r __asm__("$2") = a0;` gives the early `addu v0, a0, zero` of the RotX/Y/Z functions and Hermite.
 - `sceVfpuQuaternionFromMatrix` needs `-frename-registers -fno-math-errno` with `__builtin_sqrtf`; `sceVfpuMatrix4Rot`
   needs `-frename-registers` and three inlined single-axis helpers.

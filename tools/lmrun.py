@@ -70,6 +70,10 @@ def compile_gcc(src, flags, tag):
     fix_lwlr(s)
     q = subprocess.run([os.path.join(GCC_DIR, '1.3.1/bin/psp-as'), s, '-o', o],
                        capture_output=True, text=True, timeout=60)
+    if not os.path.exists(o) and 'unrecognized opcode' in q.stdout + q.stderr:
+        # psp-as 1.3.1 lacks some VFPU instructions (vsync2); SNC's assembler has them
+        q = subprocess.run([WIBO, os.path.join(os.path.dirname(SNC), 'pspas.exe'), '--undef-as-extern', s, '-o', o],
+                           capture_output=True, text=True, timeout=60, cwd=WORK, env=dict(os.environ, TMPDIR=WORK, TMP=WORK, TEMP=WORK))
     if not os.path.exists(o):
         return None, (q.stdout + q.stderr)[-600:]
     return o, p.stdout + p.stderr
