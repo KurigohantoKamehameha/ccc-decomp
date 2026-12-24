@@ -1,6 +1,6 @@
 #include "game/vec.h"
 #include "game/effect.h"
-typedef struct Rec { unsigned short startTime, endTime, dataOffset; char p6; signed char f7, priority, f9; unsigned short depthFadeOffset; signed char fC, fD; } Rec;
+#include "game/emitter_entry.h"
 typedef struct Em { unsigned short particleLife, timeScaleRandom; float gravity; unsigned short kind, positionOffset, shapeOffset, directionOffset, rateOffset, textureOffset, scaleOffset, speedOffset, colorOffset, rotationOffset, forceOffset, offsetOffset; } Em;
 typedef struct O { Vec4 *depthFade; char *positionKeys, *shapeKeys, *directionKeys, *rateKeys, *textureKeys, *uvKeys, *uvKeys2, *scaleKeys, *speedKeys, *colorKeys, *rotationKeys, *forceKeys, *offsetKeys; char p38[0xC]; char positionAnim[0x14]; char shapeAnim[0x20]; char directionAnim[0x1C]; char rateAnim[0x10]; float gravity; int kind; int rotationOrder; float fadeInStart, fadeInRate, fadeOutEnd, fadeOutRate, fC0, startTime, endTime, time, lastSpawnTime; unsigned char firstUpdate : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; unsigned char c0 : 1, c1 : 2, c3 : 2, c5 : 3; short particleLife; short id; short parentEmitter; unsigned char index; signed char priority; char timeScaleRandom; char pdf[0xF4 - 0xDF]; int textureWrap, textureWrap2; } O;
 
@@ -10,7 +10,7 @@ typedef struct O { Vec4 *depthFade; char *positionKeys, *shapeKeys, *directionKe
 static __inline char *Off(char *b, int o) { char *r = 0; if (o) r = b + o; return r; }
 #define S(k, f) p = e->f ? base + e->f : 0; o->k = p;
 static __inline unsigned char Chk3(O *o) { return PositionKeys_GetAttachKind(o->positionKeys) >= 0xB && PositionKeys_GetAttachKind(o->positionKeys) < 0x10; }
-int Emitter_Setup(O *o, char *base, Rec *r, short id, unsigned char c, int fl)
+int Emitter_Setup(O *o, char *base, EmitterEntry *r, short id, unsigned char c, int fl)
 {
     Em *e;
     char *p;
@@ -74,7 +74,7 @@ int Emitter_Setup(O *o, char *base, Rec *r, short id, unsigned char c, int fl)
             o->b6 = (unsigned char)(o->fadeInRate <= 0.0f ? 0 : 1);
             o->b7 = (unsigned char)(o->fadeOutRate <= 0.0f ? 0 : 1);
             o->c0 = fl;
-            o->c1 = (unsigned char)r->f7;
+            o->c1 = (unsigned char)r->hidesParent;
             o->c3 = (unsigned char)r->fD;
             if (o->b4) o->gravity = -o->gravity;
             return ret;

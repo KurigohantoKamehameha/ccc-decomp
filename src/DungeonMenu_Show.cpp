@@ -1,16 +1,8 @@
+#include "game/dungeon_menu.h"
 #include "game/layout.h"
 
-struct Shop {
-    char pad0[0x50];
-    Layout widget; char padB0[0x4];
-    int step;
-    int listStep;
-    int tab;
-    int helpMode;
-    int tabCursor;
-};
-extern "C" Shop *g_DungeonMenu;
-extern "C" int Task_SetEnabled(Shop *, int);
+extern "C" DungeonMenu *g_DungeonMenu;
+extern "C" int Task_SetEnabled(DungeonMenu *, int);
 extern "C" void MenuIndicator_Init(void *);
 extern "C" void Layout_SetPriority(Layout *, int);
 extern "C" void Layout_SetLayer(Layout *, int);
@@ -23,8 +15,8 @@ extern "C" int DungeonMenu_Show(void)
     g_DungeonMenu->step = 0;
     g_DungeonMenu->helpMode = g_DungeonMenu->tab = r;
     g_DungeonMenu->tabCursor = 0;
-    MenuIndicator_Init(&g_DungeonMenu->widget);
-    Layout_SetPriority(&g_DungeonMenu->widget, 0xB);
-    Layout_SetLayer(&g_DungeonMenu->widget, 1);
+    MenuIndicator_Init((Layout *)&g_DungeonMenu->indicator);
+    Layout_SetPriority((Layout *)g_DungeonMenu->indicator, 0xB);
+    Layout_SetLayer((Layout *)g_DungeonMenu->indicator, 1);
     return r;
 }

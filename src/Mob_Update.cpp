@@ -1,23 +1,22 @@
+#include "game/mob_part.h"
+#include "game/mob_anim.h"
 #include "game/script_state.h"
 #include "game/mob.h"
 #include "game/vec.h"
 
 extern "C" {
-typedef struct Head { short flags; int n, length; } Head;
-typedef struct Entry { int id; Head *head; } Entry;
-typedef struct Part { int flags; char p4[0x24]; int imageIndex, drawOrder; char p30[0x154]; int color; char p188[0x18]; Mat44A mat; } Part;
 
 
 
-int Mob_SampleTrack(Mob *, MobKey *, Head *, int, int, int);
+int Mob_SampleTrack(Mob *, MobKey *, MobAnim *, int, int, int);
 void Vfpu_Mat4Mul(Mat44A *, const Mat44A *, const Mat44A *);
 void *memcpy(void *, const void *, unsigned int);
-static inline void Apply(Mob *o, Part *p, Head *h, int i, int t, MobKey *k)
+static inline void Apply(Mob *o, MobPart *p, MobAnim *h, int i, int t, MobKey *k)
 {
     if (Mob_SampleTrack(o, &k[i], h, i, t, 0)) {
         p->imageIndex = ((MobKey *)o->keys)[i].imageIndex;
         p->drawOrder = ((MobKey *)o->keys)[i].drawOrder;
-        p->color = ((MobKey *)o->keys)[i].color.word;
+        p->color.word = ((MobKey *)o->keys)[i].color.word;
     }
 }
 void Mob_Update(Mob *o)
@@ -25,16 +24,16 @@ void Mob_Update(Mob *o)
     Script *m = o->layout;
     Mat44A a;
     int i;
-    if (!((Entry *)o->anim)) return;
+    if (!((MobAnimEntry *)o->anim)) return;
     if (((int)o->flags) & 0x20) {
         o->time -= o->step;
         o->flags &= ~0x40;
         if (o->time <= 0) {
             if (((int)o->flags) & 1) {
-                o->time = (((Entry *)o->anim)->head->length + o->extraFrames) << 8;
+                o->time = (((MobAnimEntry *)o->anim)->anim->length + o->extraFrames) << 8;
                 if (((int)o->flags) & 4) {
                     memcpy(&a, ((Mat44A *)&o->matrix), sizeof(Mat44A));
-                    Vfpu_Mat4Mul(&a, &a, &((Part *)m->tasks)->mat);
+                    Vfpu_Mat4Mul(&a, &a, (Mat44A *)((MobPart *)m->tasks)->mtx);
                     memcpy(((Mat44A *)&o->matrix), &a, sizeof(Mat44A));
                 }
                 o->flags |= 0x40;
@@ -47,13 +46,13 @@ void Mob_Update(Mob *o)
         int end;
         o->time += o->step;
         o->flags &= ~0x40;
-        end = (((Entry *)o->anim)->head->length + o->extraFrames) << 8;
+        end = (((MobAnimEntry *)o->anim)->anim->length + o->extraFrames) << 8;
         if (o->time >= end) {
             if (((int)o->flags) & 1) {
                 o->time = 0;
                 if (((int)o->flags) & 4) {
                     memcpy(&a, ((Mat44A *)&o->matrix), sizeof(Mat44A));
-                    Vfpu_Mat4Mul(&a, &a, &((Part *)m->tasks)->mat);
+                    Vfpu_Mat4Mul(&a, &a, (Mat44A *)((MobPart *)m->tasks)->mtx);
                     memcpy(((Mat44A *)&o->matrix), &a, sizeof(Mat44A));
                 }
                 o->flags |= 0x40;
@@ -64,10 +63,10 @@ void Mob_Update(Mob *o)
         }
     }
     for (i = 0; i < m->taskCount; i++) {
-        Part *p = &((Part *)m->tasks)[i];
+        MobPart *p = &((MobPart *)m->tasks)[i];
         if (p->flags & 1) {
-            if (((Entry *)o->anim)->head->flags & 2) Apply(o, p, ((Entry *)o->anim)->head, i, o->time, ((MobKey *)o->keys));
-            else Apply(o, p, ((Entry *)o->anim)->head, i, o->time, ((MobKey *)o->keys));
+            if (((MobAnimEntry *)o->anim)->anim->flags & 2) Apply(o, p, ((MobAnimEntry *)o->anim)->anim, i, o->time, ((MobKey *)o->keys));
+            else Apply(o, p, ((MobAnimEntry *)o->anim)->anim, i, o->time, ((MobKey *)o->keys));
         }
     }
 }

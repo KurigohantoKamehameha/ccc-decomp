@@ -1,5 +1,5 @@
 #include "game/res_table.h"
-
+#include "game/mob_anim.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -7,15 +7,10 @@ typedef struct {
     int keyCount;
     int keys;
 } Sub8E5;
-typedef struct {
-    int flags;
-    int trackCount;
-    int length;
-    Sub8E5 *tracks;
-} Item8E5;
+
 typedef struct {
     int id;
-    Item8E5 *item;
+    MobAnim *item;
 } Entry8E5;
 
 int File_Load(const char *, int, int, int, int, int);
@@ -23,9 +18,9 @@ int PackFile_GetCount(ResTableEntry *);
 void *Mem_NewArray(int);
 void *memset(void *, int, int);
 int *PackFile_GetSizes(ResTableEntry *);
-Item8E5 *PackFile_GetData(ResTableEntry *, int);
-Sub8E5 *MobAnim_GetTracks(Item8E5 *);
-int MobAnim_GetTrackKeys(Item8E5 *, int);
+MobAnim *PackFile_GetData(ResTableEntry *, int);
+Sub8E5 *MobAnim_GetTracks(MobAnim *);
+int MobAnim_GetTrackKeys(MobAnim *, int);
 const char *PackFile_GetName(ResTableEntry *, int);
 int atoi(const char *);
 int ResTable_LoadFile(const char *path, ResTableEntry *o, int a2) {

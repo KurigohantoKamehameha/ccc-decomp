@@ -1,3 +1,4 @@
+#include "game/motion_set.h"
 #include "game/motion_pak.h"
 #include "game/event_file.h"
 #include "game/event_res.h"
@@ -7,8 +8,7 @@
 extern "C" void File_Free(void *);
 
 
-struct T8 { int flags, count; MotionPak **paks; };
-struct A { char p0[0x14]; int id; char p18[0x3D8]; char s3F0[0x80]; Motion *motion; char p474[0xC1]; unsigned char b535; char p536[0x3A6]; T8 *motionSet; };
+struct A { char p0[0x14]; int id; char p18[0x3D8]; char s3F0[0x80]; Motion *motion; char p474[0xC1]; unsigned char b535; char p536[0x3A6]; MotionSet *motionSet; };
 
 extern "C" { extern GameCamera *g_Camera; extern int g_Sound; void CamBank_Delete(int); void Sound_FreeBank(int, int); void EffectSystem_RemovePack(void *); void File_Free(void *); A *Actor_FindById(int); void *CharaData_Find(int); void EventRes_AddMotionStart(EventRes *, int, int, int, bool); void Model_RemoveMotion(void *, Motion *); void MotionPak_Release(MotionPak *); void *memset(void *, int, unsigned); void TexBank_Free(int); void Chara_ReleaseResources(A *, int); void CharaData_Free(void *); void CharaPack_ReleaseByCharaId(int); }
 inline int Mid(A *a) { if (a->motion) return a->motion->id; return -1; }
@@ -53,14 +53,14 @@ extern "C" void EventRes_ReleaseAll(EventRes *r, unsigned char ev)
                 if (a && CharaData_Find(a->id)) {
                     int k = r->motions[i].slot;
                     if (ev) {
-                        for (int j = 0; j < a->motionSet->paks[k]->count; j++) {
-                            if (Mid(a) == ((Motion *)a->motionSet->paks[k]->motions)[j].id) {
+                        for (int j = 0; j < ((MotionPak *)a->motionSet->paks[k])->count; j++) {
+                            if (Mid(a) == ((Motion *)((MotionPak *)a->motionSet->paks[k])->motions)[j].id) {
                                 EventRes_AddMotionStart(r, a->id, k, Mid(a), a->b535 != 0);
                                 Model_RemoveMotion(a->s3F0, a->motion);
                             }
                         }
                     }
-                    MotionPak_Release(a->motionSet->paks[k]);
+                    MotionPak_Release((MotionPak *)a->motionSet->paks[k]);
                     a->motionSet->paks[k] = 0;
                 }
             }

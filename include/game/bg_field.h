@@ -76,4 +76,15 @@ typedef struct BgField {
     char pad1C0[0x4];
 } BgField;
 
+typedef struct BgPartEntry {
+    struct FieldModel *model;
+    int f4;
+    unsigned int flags;
+    float alpha;
+    float rotationY;
+    char pad14[0xC];
+    Vec3 position;
+    int f2C;
+} BgPartEntry;
+
 #endif

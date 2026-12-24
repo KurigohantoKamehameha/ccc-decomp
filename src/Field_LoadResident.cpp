@@ -1,17 +1,15 @@
 #include "game/named_id.h"
 #include "game/bg_field.h"
+#include "game/field_file.h"
 extern "C" {
-struct Rec {
-    int type;
-    char name[0x3C];
-};
+
 
 struct Pak {
     int count;
     int f04;
     int f08;
     int f0C;
-    Rec recs[1];
+    FieldFileEntry recs[1];
 };
 
 struct Res {
@@ -101,8 +99,8 @@ extern "C" void Field_LoadResident(void) {
     }
     g_ResidentFile = (Pak *)File_Load(path, 0, 0, -1, 0, 0);
     if (!g_ResidentFile) return;
-    Rec *recs = g_ResidentFile->recs;
-    Rec *r = recs;
+    FieldFileEntry *recs = g_ResidentFile->recs;
+    FieldFileEntry *r = recs;
     for (int i = 0; i < g_ResidentFile->count; i++, r++) {
         if (!r) continue;
         switch (r->type) {

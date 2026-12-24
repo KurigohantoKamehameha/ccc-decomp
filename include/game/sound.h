@@ -2,13 +2,7 @@
 #define GAME_SOUND_H
 
 #include "game/vec.h"
-
-typedef struct SoundChannel {
-    int f0;
-    char pad4[0x18];
-    int volume;
-    char pad20[0x20];
-} SoundChannel;
+#include "game/atrac.h"
 
 typedef struct SoundFade {
     int mode;
@@ -19,15 +13,7 @@ typedef struct SoundFade {
 
 typedef struct Sound {
     void *bankList;
-    char pad4[0x8];
-    int fC;
-    char pad10[0xC];
-    int bgmLevel;
-    char pad20[0x18];
-    char pad38[0x8];
-    char pad40[0x1C];
-    int voiceLevel;
-    char pad60[0x24];
+    Atrac channels[2];
     SoundFade fades[2];
     int banks[241];
     int voiceIds[13046];
@@ -47,5 +33,29 @@ typedef struct Sound {
     int queuedPan;
     void *vtable;
 } Sound;
+
+typedef struct SeVoice {
+    int bank;
+    int program;
+    int tone;
+    int serial;
+    int handle;
+    int fade;
+    float current;
+    float step;
+    unsigned char used;
+    char pad21[0x3];
+    int f24;
+    unsigned char volume;
+    unsigned char targetVolume;
+    unsigned char startVolume;
+    char pad2B;
+} SeVoice;
+
+typedef struct SeVoices {
+    int thread;
+    int serial;
+    SeVoice voices[32];
+} SeVoices;
 
 #endif

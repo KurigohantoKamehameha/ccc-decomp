@@ -10,4 +10,9 @@ typedef struct ListHead {
     ListNode *head;
 } ListHead;
 
+typedef struct ListLink {
+    struct ListLink *prev;
+    struct ListLink *next;
+} ListLink;
+
 #endif

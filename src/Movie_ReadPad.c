@@ -1,3 +1,5 @@
+#include "game/movie_playback.h"
+
 typedef struct SceCtrlData {
     unsigned int TimeStamp;
     unsigned int Buttons;
@@ -5,14 +7,10 @@ typedef struct SceCtrlData {
     unsigned char Ly;
     unsigned char Rsrv[6];
 } SceCtrlData;
-typedef struct MovieState {
-    unsigned char skipping;
-    char pad1[3];
-    int fadeFrame;
-} MovieState;
+
 extern unsigned int D_08A2A168;
 extern unsigned int D_08A2A16C;
-extern MovieState g_MoviePlayback;
+extern MoviePlayback g_MoviePlayback;
 int sceCtrlReadBufferPositive(SceCtrlData *, int);
 int Movie_ReadPad(void) {
     SceCtrlData pad;

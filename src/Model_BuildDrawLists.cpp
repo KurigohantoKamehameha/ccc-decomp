@@ -4,9 +4,9 @@
 #include "game/model_data.h"
 typedef unsigned int u32;
 
-struct BoneSet { int num; int *bones; };
+
 struct MatList { u32 *cmds; int f4; };
-struct Pack { BoneSet *sets; int numSets; int size; u32 ****prims; MatList *mats; };
+struct Pack { ModelBoneSet *sets; int numSets; int size; u32 ****prims; MatList *mats; };
 
 extern "C" {
 int Model_GetTexCmdCount(Model *, int);
@@ -87,7 +87,7 @@ int Model_BuildDrawLists(Model *o) {
             bone->commands = p;
             switch (bone->type) {
             case 0:
-                for (j = 0; j < pack->sets[i].num; j++) {
+                for (j = 0; j < pack->sets[i].count; j++) {
                     *p++ = 0xFF000000;
                     *p++ = 0x2A000000 | j * 12;
                     PUTM(p, 0x2B)
@@ -152,11 +152,11 @@ int Model_BuildDrawLists(Model *o) {
                 prim = &sub->batches[k];
                 if (prim->type != 0 && prim->type != 3 && prim->format) {
                     for (int s = 0; s < pack->numSets; s++) {
-                        BoneSet *set = &pack->sets[s];
-                        if (set->num == prim->format) {
+                        ModelBoneSet *set = &pack->sets[s];
+                        if (set->count == prim->format) {
                             int b;
-                            for (b = 0; b < set->num; b++) if (set->bones[b] != ((int *)prim->parameter)[b]) break;
-                            if (b == set->num) {
+                            for (b = 0; b < set->count; b++) if (set->bones[b] != ((int *)prim->parameter)[b]) break;
+                            if (b == set->count) {
                                 CALL(p, ((ModelBoneCmds *)o->bones)[s].commands)
                                 break;
                             }

@@ -1,7 +1,8 @@
-struct Chan { int bank; int prog; int tone; int serial; int handle; int fade; float cur; float step; unsigned char used; char pad21[3]; int f24; unsigned char vol; unsigned char max; unsigned char min; char pad2B; };
-struct Mgr { int thread; int serial; struct Chan ch[32]; };
+#include "game/sound.h"
+
+struct Mgr { int thread; int serial; struct SeVoice ch[32]; };
 struct Tone { unsigned char volL; unsigned char panL; unsigned char volR; unsigned char panR; int f4; };
-inline void Chan_Start(struct Chan *c, struct Mgr *m, unsigned char on) {
+inline void Chan_Start(struct SeVoice *c, struct Mgr *m, unsigned char on) {
     m->serial++;
     c->used = on;
     c->serial = m->serial;
@@ -13,11 +14,11 @@ void Sound_StopNote(int, int);
 int sceSsNoteOnByTone(int, int, int, int, struct Tone *);
 int SeVoice_FindFirstBit(int);
 int SeVoice_Play(int bank, int prog, int tone, int fade, int vol, int pan, unsigned char single) {
-    struct Chan *c = 0;
+    struct SeVoice *c = 0;
     bool found = false;
     if (single) {
         for (int i = 0; i < 32; i++) {
-            if (g_SeVoices->ch[i].used && g_SeVoices->ch[i].bank == bank && g_SeVoices->ch[i].prog == prog && g_SeVoices->ch[i].tone == tone) {
+            if (g_SeVoices->ch[i].used && g_SeVoices->ch[i].bank == bank && g_SeVoices->ch[i].program == prog && g_SeVoices->ch[i].tone == tone) {
                 Sound_StopNote(g_SeVoices->ch[i].serial, 0);
                 found = true;
                 c = &g_SeVoices->ch[i];
@@ -41,14 +42,14 @@ int SeVoice_Play(int bank, int prog, int tone, int fade, int vol, int pan, unsig
     t.volR = fade > 0 ? 0 : (unsigned char)vol;
     t.panR = pan;
     t.f4 = 0;
-    c->min = fade > 0 ? 0 : (unsigned char)vol;
-    c->max = vol;
-    c->vol = fade > 0 ? 0 : (unsigned char)vol;
+    c->startVolume = fade > 0 ? 0 : (unsigned char)vol;
+    c->targetVolume = vol;
+    c->volume = fade > 0 ? 0 : (unsigned char)vol;
     c->fade = fade | (fade > 0 ? 0x20000 : 0x80000);
     c->step = fade > 0 ? 1.0f / (float)fade : 0.0f;
-    c->cur = 0.0f;
+    c->current = 0.0f;
     c->bank = bank;
-    c->prog = prog;
+    c->program = prog;
     c->tone = tone;
     int h = sceSsNoteOnByTone(c->bank, c->tone, 0x40, m->serial + 1, &t);
     if (h < 0) return 0;

@@ -1,7 +1,5 @@
 #include "game/cam_bank.h"
-
-typedef struct It { int key; int val; } It;
-
+#include "game/cam_track.h"
 int PackFile_GetData(void *, int);
 void CamAnim_Relocate(int);
 const char *PackFile_GetName(void *, int);
@@ -11,10 +9,10 @@ void CamBank_Relocate(CamBank *s)
     int i;
     if (s == 0) return;
     for (i = 0; i < s->count; i++) {
-        ((It *)s->items)[i].key = PackFile_GetData(s->file, i);
-        if (((It *)s->items)[i].key) {
-            CamAnim_Relocate(((It *)s->items)[i].key);
-            ((It *)s->items)[i].val = atoi(PackFile_GetName(s->file, i));
+        ((CamBankEntry *)s->items)[i].anim = PackFile_GetData(s->file, i);
+        if (((CamBankEntry *)s->items)[i].anim) {
+            CamAnim_Relocate(((CamBankEntry *)s->items)[i].anim);
+            ((CamBankEntry *)s->items)[i].id = atoi(PackFile_GetName(s->file, i));
         }
     }
 }

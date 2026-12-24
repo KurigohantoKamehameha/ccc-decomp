@@ -5,6 +5,9 @@
 typedef struct AnimTiming {
     float frameCount;
     float frameTime;
+    int trackCount;
+    void *tracks;
+    unsigned int flags;
 } AnimTiming;
 
 #endif

@@ -23,7 +23,7 @@ typedef struct Effect {
     int bone;
     void *target;
     short fF4;
-    short callbackFlags;
+    unsigned short callbackFlags;
     int skeleton;
     int fFC;
     int f100;

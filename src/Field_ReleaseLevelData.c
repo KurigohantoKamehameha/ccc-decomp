@@ -1,15 +1,12 @@
+#include "game/field_file.h"
 #include "game/funcs.h"
 #include "game/protos.h"
 struct Arr1 {
     int count;
     struct E1 { int bankId; } **data;
 };
-struct Arr2 {
-    int count;
-    struct E2 { int id; void *pack; } **data;
-};
 extern struct Arr1 g_LevelSoundBanks;
-extern struct Arr2 g_LevelEffects;
+extern FieldPackList g_LevelEffects;
 extern void *g_Sound;
 extern void *g_LevelFile;
 extern unsigned char g_LevelRequested;

@@ -1,16 +1,6 @@
+#include "game/effect.h"
 #include "game/effect_slot.h"
 
-struct Task {
-    char pad0[0xDC];
-    void *updateCallback;
-    int drawCallback;
-    void *updateArg;
-    int drawArg;
-    int bone;
-    int target;
-    unsigned short fF4;
-    unsigned short callbackFlags;
-};
 
 extern unsigned short g_EffectCallbackAfterFlag;
 void EffectBone_MoveParticles(void);
@@ -20,10 +10,10 @@ void FieldEffect_UpdateMode4(void);
 void FieldEffect_UpdateMode5(void);
 void FieldEffect_UpdateMode6(void);
 void FieldEffect_UpdateMode7(void);
-struct Task *EffectSystem_CreateWithCallback(int, int, void (*)(void));
-struct EffectSlot *EffectSlots_Find(struct Task *);
-struct Task *EffectSlots_Attach(int p0, int p1, int p2, int p3, float f0) {
-    struct Task *t;
+Effect *EffectSystem_CreateWithCallback(int, int, void (*)(void));
+struct EffectSlot *EffectSlots_Find(Effect *);
+Effect *EffectSlots_Attach(int p0, int p1, int p2, int p3, float f0) {
+    Effect *t;
     struct EffectSlot *sub;
     if (p1 == -1) {
         return 0;
@@ -36,7 +26,7 @@ struct Task *EffectSlots_Attach(int p0, int p1, int p2, int p3, float f0) {
             sub->time = f0;
         }
         t->bone = p2;
-        t->target = p0;
+        t->target = (void *)p0;
         switch (p3) {
         case 2:
             t->callbackFlags |= g_EffectCallbackAfterFlag;

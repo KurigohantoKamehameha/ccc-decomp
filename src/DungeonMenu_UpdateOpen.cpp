@@ -2,17 +2,16 @@ extern "C" {
 #include "game/pad.h"
 #include "game/mob.h"
 #include "game/dungeon_menu.h"
-struct S { char p[0x48]; Mob *mob; char q[0x68]; int step, listStep, tab, helpMode, tabCursor, itemCount, visibleItems, itemRow, itemCursor; char r[0x10]; int skillCount, visibleSkills, skillRow, skillCursor; char t[8]; char scrollBar[4]; };
 
 extern DungeonMenu *g_DungeonMenu; extern void *g_Sound;
 int Mob_Play(Mob *, int, int, int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); int Player_GetSkillCount(void); int Item_CountOwnedInCategory(int);
-void ScrollBar_Setup(void *, int, int, float, float, float); void ScrollBar_SetLayer(void *, int); void ScrollBar_SetPriority(void *, int); void ScrollBar_SetAdditive(void *); void Shop_UpdateTabAndHelpIcons(S *); void DungeonMenu_ScrollList(S *, int);
-void DungeonMenu_UpdateItemList(S *); void DungeonMenu_UpdateSkillList(S *); void DungeonMenu_Close(S *);
+void ScrollBar_Setup(void *, int, int, float, float, float); void ScrollBar_SetLayer(void *, int); void ScrollBar_SetPriority(void *, int); void ScrollBar_SetAdditive(void *); void Shop_UpdateTabAndHelpIcons(DungeonMenu *); void DungeonMenu_ScrollList(DungeonMenu *, int);
+void DungeonMenu_UpdateItemList(DungeonMenu *); void DungeonMenu_UpdateSkillList(DungeonMenu *); void DungeonMenu_Close(DungeonMenu *);
 inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
 inline void Play_(int id, bool c) { Sound_PlaySeIndex(g_Sound, id, c, 0, 0x7F, 0x40); }
 inline void Play(int id) { Play_(id, false); }
 inline int Min(int a, int b) { if (a < b) return a; return b; }
-void DungeonMenu_UpdateOpen(S *s)
+void DungeonMenu_UpdateOpen(DungeonMenu *s)
 {
     int n;
     switch (s->step)

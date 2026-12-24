@@ -17,16 +17,7 @@ extern "C" {
 
 
 struct Holder { ModelView *mdl; };
-struct Entry {
-    Holder *holder;
-    int f4;
-    unsigned int flags;
-    float alpha;
-    float rotY;
-    char pad[0x20 - 0x14];
-    Vec3 pos;
-    int f2C;
-};
+
 
 int func_08996A84(void);
 void sceGuBlendFunc(int, int, int, int, int);
@@ -36,8 +27,8 @@ void sceGuTexFilter(int, int);
 void sceGuTexOffset(float, float);
 void sceGuTexWrap(int, int);
 void ModelClip_UpdatePlanes(void);
-Entry *BgField_PartsBegin(BgField *);
-Entry *BgField_PartsEnd(BgField *);
+BgPartEntry *BgField_PartsBegin(BgField *);
+BgPartEntry *BgField_PartsEnd(BgField *);
 void sceGuAmbient(unsigned int);
 void Model_DrawLists(ModelView *);
 void sceGuSetAllStatus(int);
@@ -60,15 +51,15 @@ void BgField_DrawOpaquePartList(BgField *o) {
     sceGuTexWrap(0, 0);
     sceGuDisable(0x15, 1);
     ModelClip_UpdatePlanes();
-    Entry *it = BgField_PartsBegin(o);
-    Entry *end = BgField_PartsEnd(o);
+    BgPartEntry *it = BgField_PartsBegin(o);
+    BgPartEntry *end = BgField_PartsEnd(o);
     while (it != end) {
         if (it) {
-            Holder *h = it->holder;
+            Holder *h = ((Holder *)it->model);
             if (h) {
                 if ((it->flags & 0x2000) || (it->flags & 0x10000)) { it++; continue; }
-                h->mdl->setPos(&it->pos.x);
-                h->mdl->setRotY(it->rotY);
+                h->mdl->setPos(&it->position.x);
+                h->mdl->setRotY(it->rotationY);
                 if (it->alpha < 1.0f) { it++; continue; }
                 sceGuAmbient(MakeColor((unsigned char)(it->alpha * 255.0f)));
                 Model_DrawLists(h->mdl);

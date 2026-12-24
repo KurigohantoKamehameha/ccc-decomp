@@ -1,7 +1,6 @@
 #include "game/vec.h"
 #include "game/atrac.h"
 #include "game/sound.h"
-struct SoundView { int f0; struct Atrac ch[2]; struct SoundFade fade[2]; char padA4[0x468 - 0xA4]; int ids[0x32F6]; int times[0x32F6]; char pad19C18[8]; struct Mat44A view; unsigned char bgmVolume; unsigned char seVolume; };
 extern "C" {
 extern struct Mat44A g_IdentityMatrix;
 extern unsigned char g_SoundChannelStarted[1];
@@ -17,51 +16,51 @@ void At3_UpdateDelay(int);
 void At3_SetVolume(int, int);
 void Sound_StopAt3(int);
 int Sound_PlayAt3(struct Atrac *);
-void Sound_UpdateQueuedSe(struct SoundView *);
+void Sound_UpdateQueuedSe(Sound *);
 void SeVoice_UpdateFinished(void);
 }
-inline unsigned char BaseVolume(struct SoundView *s, int ch) { return ch == 0 ? s->bgmVolume : s->seVolume; }
-inline void SetVolume(struct SoundView *s, int ch, int vol) { At3_SetVolume(ch, (int)((float)vol * ((float)BaseVolume(s, ch) / 10.0f))); }
+inline unsigned char BaseVolume(Sound *s, int ch) { return ch == 0 ? s->bgmVolume : s->seVolume; }
+inline void SetVolume(Sound *s, int ch, int vol) { At3_SetVolume(ch, (int)((float)vol * ((float)BaseVolume(s, ch) / 10.0f))); }
 inline int Lerp(const int &a, const int &b, const float &t) { return (int)((float)a + (float)(b - a) * t); }
-extern "C" void Sound_Update(struct SoundView *s) {
+extern "C" void Sound_Update(Sound *s) {
     struct Mat44A view = g_IdentityMatrix;
     if (g_Camera) view = *Camera_GetListenerMatrix(g_Camera + 0x50);
-    s->view = view;
+    s->listenerMatrix = view;
     int n = 0;
     for (int i = 0; i < 0x32F6; i++) {
-        int ch = s->ids[i];
+        int ch = s->voiceIds[i];
         if (ch != -1) {
             if (!At3_IsPlaying(ch)) {
-                s->times[i] = Sound_GetStopTimeAt3(s->ids[i]);
-                s->ids[i] = -1;
+                s->voiceTimes[i] = Sound_GetStopTimeAt3(s->voiceIds[i]);
+                s->voiceIds[i] = -1;
             } else {
-                if (s->fade[ch].mode == 0) {
+                if (s->fades[ch].mode == 0) {
                     if (At3_IsFinished(ch)) {
-                        int vol = Lerp(0, s->ch[ch].volume, s->fade[ch].value);
+                        int vol = Lerp(0, s->channels[ch].volume, s->fades[ch].value);
                         SetVolume(s, ch, vol);
-                        s->fade[ch].value += s->fade[ch].step;
-                        if (vol >= s->ch[ch].volume) s->fade[ch].mode = 2;
+                        s->fades[ch].value += s->fades[ch].step;
+                        if (vol >= s->channels[ch].volume) s->fades[ch].mode = 2;
                     }
-                } else if (s->fade[ch].mode == 1) {
-                    int vol = Lerp(s->ch[ch].volume, 0, s->fade[ch].value);
+                } else if (s->fades[ch].mode == 1) {
+                    int vol = Lerp(s->channels[ch].volume, 0, s->fades[ch].value);
                     SetVolume(s, ch, vol);
-                    s->fade[ch].value += s->fade[ch].step;
+                    s->fades[ch].value += s->fades[ch].step;
                     if (vol <= 0) {
-                        s->fade[ch].mode = 2;
+                        s->fades[ch].mode = 2;
                         Sound_StopAt3(ch);
-                        s->ch[ch].voiceId = -1;
+                        s->channels[ch].voiceId = -1;
                     }
-                } else if (s->fade[ch].mode == 3) {
-                    int vol = Lerp(s->ch[ch].volume, s->fade[ch].target, s->fade[ch].value);
+                } else if (s->fades[ch].mode == 3) {
+                    int vol = Lerp(s->channels[ch].volume, s->fades[ch].target, s->fades[ch].value);
                     SetVolume(s, ch, vol);
-                    s->fade[ch].value += s->fade[ch].step;
-                    if (s->fade[ch].value > 1.0f) {
-                        s->fade[ch].mode = 2;
-                        vol = s->ch[ch].volume = s->fade[ch].target;
+                    s->fades[ch].value += s->fades[ch].step;
+                    if (s->fades[ch].value > 1.0f) {
+                        s->fades[ch].mode = 2;
+                        vol = s->channels[ch].volume = s->fades[ch].target;
                         SetVolume(s, ch, vol);
                     }
                 } else {
-                    SetVolume(s, ch, s->ch[ch].volume);
+                    SetVolume(s, ch, s->channels[ch].volume);
                 }
             }
             At3_UpdateDelay(ch);
@@ -71,12 +70,12 @@ extern "C" void Sound_Update(struct SoundView *s) {
     }
     for (int i = 0; i < 2; i++) {
         if (g_SoundChannelStarted[i] && !At3_IsPlaying(i)) {
-            s->ch[i] = g_NextStreams[i];
-            s->fade[i] = g_NextFades[i];
+            s->channels[i] = g_NextStreams[i];
+            s->fades[i] = g_NextFades[i];
             g_SoundChannelStarted[i] = 0;
-            if (Sound_PlayAt3(&s->ch[i]) >= 0) {
-                if (s->fade[i].mode == 0) At3_SetVolume(i, 0);
-                s->ids[g_NextVoiceIds[i]] = i;
+            if (Sound_PlayAt3(&s->channels[i]) >= 0) {
+                if (s->fades[i].mode == 0) At3_SetVolume(i, 0);
+                s->voiceIds[g_NextVoiceIds[i]] = i;
             }
         }
     }

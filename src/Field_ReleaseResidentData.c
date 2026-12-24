@@ -1,15 +1,12 @@
+#include "game/field_file.h"
 #include "game/funcs.h"
 #include "game/protos.h"
 struct Arr1 {
     int count;
     struct E1 { int bankId; } **data;
 };
-struct Arr2 {
-    int count;
-    struct E2 { int id; void *pack; } **data;
-};
 extern struct Arr1 g_ResidentSoundBanks;
-extern struct Arr2 g_ResidentEffects;
+extern FieldPackList g_ResidentEffects;
 extern void *g_Sound;
 extern void *g_ResidentFile;
 extern unsigned char g_ResidentRequested;

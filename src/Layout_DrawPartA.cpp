@@ -3,10 +3,11 @@
 #include "game/vec.h"
 #include "game/mob.h"
 #include "game/mob_part.h"
+#include "game/mob_layout.h"
 struct Frame { int id; float x, y; };
 
 
-struct Obj { char p0[0x50]; MobKey *ext; char p54[0x34]; MobPart *list; char p8C[0x44]; int layer; };
+
 struct Cam { float scale; float f4[3]; float x, y; };
 struct ImgC { char p[0x14]; unsigned int flags; };
 struct ImgB { char p[8]; ImgC *c; };
@@ -14,7 +15,7 @@ struct ImgB { char p[8]; ImgC *c; };
 extern "C" {
 extern Cam *g_LayoutCamera;
 extern Mat44A g_LayoutCameraMatrix;
-int Layout_DrawPartA(Obj *, MobPart *, int, int, float, float);
+int Layout_DrawPartA(MobLayout *, MobPart *, int, int, float, float);
 void *memcpy(void *, const void *, unsigned int);
 void Vfpu_Mat4Mul(Mat44A *, const Mat44A *, const Mat44A *);
 void Vfpu_Mat4Identity(Mat44A *);
@@ -39,7 +40,7 @@ inline Vec2WA ToCam(float x, float y) { Vec2WA r; r.x = x - g_LayoutCamera->x; r
 #define SPOS(k, i) v[k].x = out[i].x; v[k].y = out[i].y;
 #define SUV(k, i) v[k].u = uv[i].x; v[k].v = uv[i].y;
 #define PT(i, X, Y, U, V) pos[i].x = X; pos[i].y = Y; pos[i].z = 0.0f; uv[i].x = U; uv[i].y = V;
-int Layout_DrawPartA(Obj *o, MobPart *e, int color, int no, float x, float y)
+int Layout_DrawPartA(MobLayout *o, MobPart *e, int color, int no, float x, float y)
 {
     Mat44A m, w, pm, r, q;
     if (e->parent == -1) return 1;
@@ -49,7 +50,7 @@ int Layout_DrawPartA(Obj *o, MobPart *e, int color, int no, float x, float y)
     int id = anim[k];
     memcpy(&m, ((Mat44A *)&e->mtx), sizeof(Mat44A));
     TOVIEW(e, m)
-    MobPart *par = &o->list[e->parent];
+    MobPart *par = &((MobPart *)o->parts)[e->parent];
     if (par) {
         memcpy(&pm, ((Mat44A *)&par->mtx), sizeof(Mat44A));
         TOVIEW(par, pm)

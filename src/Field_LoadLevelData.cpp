@@ -1,19 +1,17 @@
 #include "game/bg_field.h"
 #include "game/field_scene.h"
+#include "game/field_file.h"
 extern "C" {
 
 
 
 
-struct Entry {
-    int type;
-    char name[0x3C];
-};
+
 
 struct LevelFile {
     int count;
     char pad04[0xC];
-    Entry entries[1];
+    FieldFileEntry entries[1];
 };
 
 struct Item8 {
@@ -75,8 +73,8 @@ extern "C" void Field_LoadLevelData(void) {
     }
     g_LevelFile = (LevelFile *)File_Load(buf, 0, 0, -1, 0, 0);
     if (!g_LevelFile) return;
-    Entry *entries = g_LevelFile->entries;
-    Entry *e = entries;
+    FieldFileEntry *entries = g_LevelFile->entries;
+    FieldFileEntry *e = entries;
     for (int i = 0; i < g_LevelFile->count; i++, e++) {
         if (!e) continue;
         switch (e->type) {

@@ -1,15 +1,9 @@
+#include "game/layout_res.h"
 #include "game/script.h"
 #include "game/render_task.h"
-struct Mgr8E4 {
-    int id;
-    int count;
-    void *used;
-    Script *scripts;
-    int partNames;
-};
 extern "C" struct {
     char pad0[0x8C];
-    Mgr8E4 *extData;
+    LayoutResEntry *extData;
 } g_ScriptContext;
 
 extern "C" void *__vec_new(void *, int, int, void *);
@@ -18,7 +12,7 @@ extern "C" void *memset(void *, int, int);
 extern "C" void *memcpy(void *, const void *, int);
 
 
-extern "C" int LayoutRes_LoadScripts(void *file, Mgr8E4 *mgr, int a2, int n) {
+extern "C" int LayoutRes_LoadScripts(void *file, LayoutResEntry *mgr, int a2, int n) {
     Script *s;
     void *buf;
     int i;
@@ -48,8 +42,8 @@ extern "C" int LayoutRes_LoadScripts(void *file, Mgr8E4 *mgr, int a2, int n) {
         }
     }
     mgr->id = a2;
-    mgr->used = buf;
-    mgr->scripts = s;
+    mgr->used = (int)buf;
+    mgr->scripts = (int)s;
     mgr->count = n;
     return 1;
 }

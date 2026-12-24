@@ -1,11 +1,11 @@
 #include "game/vec.h"
-
+#include "game/zoom_blur.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 typedef struct Vtx { float u, v; int color; float x, y, z; } Vtx;
-typedef struct Zoom { int count; int alphaStart, alphaEnd; int red, green, blue; int alpha; float startScaleX, startScaleY; float texScale; float scaleX, scaleY, offsetX, offsetY; } Zoom;
+
 int func_08996A84(void);
 void Vfpu_Mat4Identity(Mat44A *);
 void sceVfpuOrthoMatrix(Mat44A *, float, float, float, float, float, float);
@@ -30,7 +30,7 @@ static inline void Set(Vec3WA *v, float x, float y, float z) { v->x = x; v->y = 
 static inline void Pos(Vtx *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
 static inline void Uv(Vtx *v, float a, float b) { v->u = a; v->v = b; }
 #define COL ((alpha << 24 | b << 16) | (g << 8 | r))
-void EffectScreen_DrawZoomBlur(Zoom *s) {
+void EffectScreen_DrawZoomBlur(ZoomBlur *s) {
     Mat44A proj, view, world;
     Vec3WA at, eye, up;
     int st = func_08996A84();
@@ -49,7 +49,7 @@ void EffectScreen_DrawZoomBlur(Zoom *s) {
     sceGuSetMatrix(2, &world);
     sceGuEnable(4);
     func_0899699C(1);
-    sceGuTexScale(s->texScale, s->texScale);
+    sceGuTexScale(s->textureScale, s->textureScale);
     sceGuTexOffset(0.0f, 0.0f);
     sceGuTexFunc(0, 0);
     sceGuTexFilter(1, 1);

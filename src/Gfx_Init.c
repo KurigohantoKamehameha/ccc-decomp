@@ -1,15 +1,6 @@
 #include "game/funcs.h"
 #include "game/protos.h"
-typedef struct {
-    unsigned char index;
-    unsigned char type;
-    unsigned char components;
-    unsigned char pad03;
-    int color;
-    float x;
-    float y;
-    float z;
-} Light;
+#include "game/gfx_light.h"
 extern char g_GuDisplayList[1];
 extern float D_08A29734;
 extern float g_FarPlane;
@@ -28,7 +19,7 @@ extern void sceGuScissor(int, int, int, int);
 extern void sceGuEnable(int);
 extern void sceGuDepthFunc(int);
 extern void Gfx_ResetState(void);
-extern void Gfx_SetLight(Light *);
+extern void Gfx_SetLight(GfxLight *);
 extern void Gfx_EnableLight(int, int);
 extern void sceGuFog(float, float, unsigned int);
 extern void sceGuAmbient(unsigned int);
@@ -47,7 +38,7 @@ extern void func_089967BC(int);
 extern void Edram_Init(void);
 extern void scePowerSetClockFrequency630(int, int, int);
 void Gfx_Init(void) {
-    Light l;
+    GfxLight l;
     RenderQueue_Init();
     Gfx_InitMatrixStack();
     sceGuInit();

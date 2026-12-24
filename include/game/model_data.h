@@ -86,4 +86,9 @@ typedef struct ModelData {
     void **textureResources;
 } ModelData;
 
+typedef struct ModelBoneSet {
+    int count;
+    int *bones;
+} ModelBoneSet;
+
 #endif

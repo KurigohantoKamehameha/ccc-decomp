@@ -9,7 +9,7 @@ typedef struct ParticleList {
     short nextIndex;
     short first;
     short next;
-    short count;
+    unsigned short count;
 } ParticleList;
 
 #endif

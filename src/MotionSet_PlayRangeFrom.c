@@ -5,11 +5,7 @@ struct Group {
     struct Motion *items;
     int count;
 };
-struct Table {
-    int f0;
-    int count;
-    struct Group **groups;
-};
+
 
 void Model_EnableBoneOffsets(void *);
 void Model_SetRootMode(void *, int);
@@ -18,7 +14,7 @@ void Model_ClearMotions(void *);
 void Model_AddMotion(void *, struct Motion *);
 void Model_PlayMotionRange(void *, int, int, unsigned char, unsigned char, float, float, float, float);
 void UvAnimPak_Play(void *, void *, int, float);
-int MotionSet_PlayRangeFrom(struct MotionSet *s, struct Table *tbl, int idx, int id, int unused4, int flag5, int flag6, float f12, float f13, float f14, float f15) {
+int MotionSet_PlayRangeFrom(struct MotionSet *s, struct MotionSet *tbl, int idx, int id, int unused4, int flag5, int flag6, float f12, float f13, float f14, float f15) {
     struct Motion *found = 0;
     int ret;
     int i, end;
@@ -32,7 +28,7 @@ int MotionSet_PlayRangeFrom(struct MotionSet *s, struct Table *tbl, int idx, int
         end = idx + 1;
     }
     for (; i < end; i++) {
-        struct Group *g = tbl->groups[i];
+        struct Group *g = tbl->paks[i];
         if (g) {
             int j;
             for (j = 0; j < g->count; j++) {

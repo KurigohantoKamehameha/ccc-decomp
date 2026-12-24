@@ -103,4 +103,13 @@ typedef struct ColorKey {
     unsigned short a;
 } ColorKey;
 
+typedef struct TextureKey {
+    unsigned short frame;
+    char jump;
+    signed char flags;
+    int tag;
+    short texture;
+    short previousTexture;
+} TextureKey;
+
 #endif

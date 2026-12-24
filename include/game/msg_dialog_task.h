@@ -2,12 +2,12 @@
 #define GAME_MSG_DIALOG_TASK_H
 
 #include "game/vec.h"
+#include "game/msg_dialog.h"
 
 typedef struct MsgDialogTask {
     char pad0[0x44];
     void *vtable;
-    unsigned char state;
-    char pad49[0x2CB];
+    MsgDialog dialog;
     unsigned char busy;
     char pad315[0x3];
 } MsgDialogTask;

@@ -8,8 +8,8 @@
 typedef struct Texture {
     int imageCount;
     int paletteCount;
-    void *image;
-    void *palette;
+    struct TexImage *image;
+    struct Palette *palette;
 } Texture;
 
 typedef struct TexImage {

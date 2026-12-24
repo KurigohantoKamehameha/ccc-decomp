@@ -3,10 +3,11 @@
 #include "game/vec.h"
 #include "game/mob.h"
 #include "game/mob_part.h"
+#include "game/mob_layout.h"
 struct Frame { int id; float x, y; };
 
 
-struct Obj { char p0[0x50]; MobKey *ext; char p54[0x34]; MobPart *list; char p8C[0x44]; int layer; };
+
 struct Cam { float scale; float f4[3]; float x, y; };
 struct ImgC { char p[0x14]; int flags; };
 struct ImgB { char p[8]; ImgC *c; };
@@ -14,9 +15,9 @@ struct ImgB { char p[8]; ImgC *c; };
 extern "C" {
 extern Cam *g_LayoutCamera;
 extern Mat44A g_LayoutCameraMatrix;
-int Layout_DrawPartB(Obj *, MobPart *, int, int, float, float);
-int Layout_DrawPartA(Obj *, MobPart *, int, int, float, float);
-int Layout_DrawPart(Obj *, MobPart *, int, int, float, float);
+int Layout_DrawPartB(MobLayout *, MobPart *, int, int, float, float);
+int Layout_DrawPartA(MobLayout *, MobPart *, int, int, float, float);
+int Layout_DrawPart(MobLayout *, MobPart *, int, int, float, float);
 void *memcpy(void *, const void *, unsigned int);
 void Vfpu_Mat4Mul(Mat44A *, const Mat44A *, const Mat44A *);
 void Vfpu_Mat4Identity(Mat44A *);
@@ -49,14 +50,14 @@ inline Vec2WA ToCam(float x, float y) {
         E->baseY = M.m[3][1]; \
         E->baseZ = M.m[3][2]; \
     }
-inline void DrawQuad(TexColorVertex *v, TexRef *img, int id, Obj *o, MobPart *e, int a, float x, float y) { if (((ImgB *)img->texture)->c->flags & 1) Gfx_DrawTiledImage(x, y, v, a, e->flip, id, o->layer, e->priority); else Gfx_DrawPoly(x, y, v, a, e->flip, id, o->layer, e->priority); }
+inline void DrawQuad(TexColorVertex *v, TexRef *img, int id, MobLayout *o, MobPart *e, int a, float x, float y) { if (((ImgB *)img->texture)->c->flags & 1) Gfx_DrawTiledImage(x, y, v, a, e->flip, id, o->layer, e->priority); else Gfx_DrawPoly(x, y, v, a, e->flip, id, o->layer, e->priority); }
 #define DRAW_COLORED(COLOR, TEX_A) \
     for (i = 0; i < 4; i++) v[i].color = COLOR; \
     DrawQuad(v, img, id, o, e, TEX_A, x, y);
 #define CORNER(i, X, Y) c[i].x = X; c[i].y = Y; c[i].z = 0.0f; c[i].w = 1.0f;
 #define VPOS(i, X, Y) v[i].x = X; v[i].y = Y; v[i].z = 0.0f;
 #define VUV(i, U, V) v[i].u = U; v[i].v = V;
-int Layout_DrawPart(Obj *o, MobPart *e, int color, int no, float x, float y)
+int Layout_DrawPart(MobLayout *o, MobPart *e, int color, int no, float x, float y)
 {
     int alpha = color >> 24 & 0xFF;
     if (!alpha) return 1;
@@ -64,7 +65,7 @@ int Layout_DrawPart(Obj *o, MobPart *e, int color, int no, float x, float y)
     if (e->flags & 0x10) return Layout_DrawPartB(o, e, color, no, x, y);
     int i;
     Mat44A m;
-    MobKey *ext = o->ext;
+    MobKey *ext = ((MobKey *)o->keys);
     int id = e->imageIndex * 3 + 2;
     Mat44A t;
     Frame *fr = (Frame *)(e->images + id);

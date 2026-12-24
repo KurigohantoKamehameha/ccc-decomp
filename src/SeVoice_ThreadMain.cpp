@@ -1,24 +1,12 @@
+#include "game/sound.h"
+
 extern "C" {
-struct Ch {
-    unsigned int bank;
-    int prog;
-    int tone;
-    int serial;
-    int handle;
-    unsigned int fade;
-    float cur;
-    float step;
-    unsigned char used;
-    unsigned char pad21[8];
-    unsigned char max;
-    unsigned char min;
-    unsigned char pad2B;
-};
+
 
 struct SndSys {
     unsigned int h00;
     int h04;
-    Ch ch[32];
+    SeVoice ch[32];
 };
 
 extern unsigned char g_SeVoiceThreadRunning;
@@ -57,20 +45,20 @@ extern "C" int SeVoice_ThreadMain(void) {
             changed = 0;
             vol = 0;
             if (flags & 2) {
-                vol = LerpU8(g_SeVoices->ch[i].min, g_SeVoices->ch[i].max, g_SeVoices->ch[i].cur);
+                vol = LerpU8(g_SeVoices->ch[i].startVolume, g_SeVoices->ch[i].targetVolume, g_SeVoices->ch[i].current);
                 changed = 1;
             } else if (flags & 4) {
-                vol = LerpU8(g_SeVoices->ch[i].min, g_SeVoices->ch[i].max, g_SeVoices->ch[i].cur);
+                vol = LerpU8(g_SeVoices->ch[i].startVolume, g_SeVoices->ch[i].targetVolume, g_SeVoices->ch[i].current);
                 changed = 1;
             }
             if (flags & 3) {
-                vol = LerpU8(g_SeVoices->ch[i].min, g_SeVoices->ch[i].max, g_SeVoices->ch[i].cur);
+                vol = LerpU8(g_SeVoices->ch[i].startVolume, g_SeVoices->ch[i].targetVolume, g_SeVoices->ch[i].current);
                 changed = 1;
             }
             if (!changed) continue;
-            g_SeVoices->ch[i].cur += g_SeVoices->ch[i].step;
+            g_SeVoices->ch[i].current += g_SeVoices->ch[i].step;
             timer--;
-            g_SeVoices->ch[i].cur = ClampF(g_SeVoices->ch[i].cur, 0.0f, 1.0f);
+            g_SeVoices->ch[i].current = ClampF(g_SeVoices->ch[i].current, 0.0f, 1.0f);
             SeVoice_SetVolume(g_SeVoices->ch[i].serial, vol);
             if (timer < 0) {
                 if (flags & 4) {

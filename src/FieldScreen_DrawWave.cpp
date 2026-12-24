@@ -1,11 +1,12 @@
 #include "game/gfx_vertex.h"
+#include "game/field_wave.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
-typedef struct Wave { int on; float amp, speed; int phase; int _mz; int color; int flash; float fade; float steps; } Wave;
+
 extern int g_FrameIndex;
 extern int g_Camera;
-Wave *BgField_GetWave(void);
+FieldWave *BgField_GetWave(void);
 void sceGuDrawBufferList(int, int, int);
 void func_0899699C(int);
 void sceGuTexFilter(int, int);
@@ -36,7 +37,7 @@ static inline int Index(void) { int i = 0; if (g_FrameIndex & 1) i = 1; return i
 static inline int Off(int i) { int o = 0; if (i) o = 0x44000; return o; }
 static inline int Back(void) { return Off(Index()); }
 void FieldScreen_DrawWave(void) {
-    Wave *w = BgField_GetWave();
+    FieldWave *w = BgField_GetWave();
     int st, phase, scroll;
     float cur, prev, a_step, y, base;
     if (!w->on) return;
@@ -85,7 +86,7 @@ void FieldScreen_DrawWave(void) {
     phase = w->phase;
     scroll = 0;
     TexColorVertex *mem = (TexColorVertex *)sceGuGetMemory(0x1B00);
-    a_step = w->amp / w->steps;
+    a_step = w->amplitude / w->steps;
     y = 0.0f; prev = cur = a_step; base = phase;
     for (int row = 0; row < 9; row++) {
         TexColorVertex *v = mem + row * 32;
@@ -111,7 +112,7 @@ void FieldScreen_DrawWave(void) {
         }
         prev = cur;
         cur = a_step + cur;
-        if (w->amp < cur) cur = w->amp;
+        if (w->amplitude < cur) cur = w->amplitude;
         cur *= w->fade;
         sceGuDrawArray(4, 0x80019F, 32, 0, v);
         y += 32.0f;

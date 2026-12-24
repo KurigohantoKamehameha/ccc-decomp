@@ -1,16 +1,17 @@
 extern "C" {
 #include "game/pad.h"
 #include "game/actor.h"
+#include "game/dungeon_menu.h"
 struct Item { int a, b; };
 
-struct S { char p[0x48]; int *mob; char q[0x64]; int scrollFlags, step, listStep; char r[0xC]; int itemCount, visibleItems, itemRow, itemCursor; char t[0x28]; char scrollBar[4]; };
+
 extern void *g_Sound;
-void Sound_PlaySeIndex(void *, int, bool, int, int, int); bool Pad_IsFastRepeat(Pad *, int); int DungeonMenu_CanUseItem(S *); void ScrollBar_ToEnd(void *); void ScrollBar_ScrollUp(void *, int); void ScrollBar_ToTop(void *); void ScrollBar_ScrollDown(void *, int); void DungeonMenu_ScrollList(S *, int);
-Item *Item_GetOwnedInCategory(int, int, int *); Actor *Actor_FindByKind(int); float MotionSet_GetLength(void *, int, int); int Actor_SetAction(Actor *, int, int); void ActorMgr_RequestHidden(Actor *, int, int); int Field_GetFlags(void); void Inventory_Add(int, int, int); void Var_CountItemUse(int); void DungeonMenu_Close(S *);
+void Sound_PlaySeIndex(void *, int, bool, int, int, int); bool Pad_IsFastRepeat(Pad *, int); int DungeonMenu_CanUseItem(DungeonMenu *); void ScrollBar_ToEnd(void *); void ScrollBar_ScrollUp(void *, int); void ScrollBar_ToTop(void *); void ScrollBar_ScrollDown(void *, int); void DungeonMenu_ScrollList(DungeonMenu *, int);
+Item *Item_GetOwnedInCategory(int, int, int *); Actor *Actor_FindByKind(int); float MotionSet_GetLength(void *, int, int); int Actor_SetAction(Actor *, int, int); void ActorMgr_RequestHidden(Actor *, int, int); int Field_GetFlags(void); void Inventory_Add(int, int, int); void Var_CountItemUse(int); void DungeonMenu_Close(DungeonMenu *);
 inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
 inline bool Held(int i) { return g_Pad.btn[i].pressed == 0 || g_Pad.btn[i].pressed == 1; }
 inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
-inline void Blink(S *s, int dir)
+inline void Blink(DungeonMenu *s, int dir)
 {
 if (dir < 0) {
 if (s->itemRow == s->itemCount - 1) ScrollBar_ToEnd(s->scrollBar);
@@ -20,7 +21,7 @@ if (s->itemRow == 0) ScrollBar_ToTop(s->scrollBar);
 else ScrollBar_ScrollDown(s->scrollBar, 1);
 }
 }
-void DungeonMenu_UpdateItemList(S *s)
+void DungeonMenu_UpdateItemList(DungeonMenu *s)
 {
     switch (s->listStep) {
     case 10:
@@ -96,7 +97,7 @@ void DungeonMenu_UpdateItemList(S *s)
         s->listStep = 31;
         break;
     case 31:
-        if (*s->mob & 2) {
+        if (*((int *)s->mob) & 2) {
             Item *item = Item_GetOwnedInCategory(s->itemRow, 1, 0);
             int ok = 1;
             if (item) {

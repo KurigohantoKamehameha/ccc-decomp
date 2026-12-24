@@ -8,4 +8,9 @@ typedef struct Motion {
     int id;
 } Motion;
 
+typedef struct MotionKeys {
+    int keys;
+    int count;
+} MotionKeys;
+
 #endif

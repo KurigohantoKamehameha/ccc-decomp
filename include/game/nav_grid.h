@@ -10,8 +10,8 @@ typedef struct NavGrid {
     int height;
     float originX;
     float originZ;
-    void *cells;
-    void *routes;
+    int *cells;
+    short **routes;
 } NavGrid;
 
 #endif

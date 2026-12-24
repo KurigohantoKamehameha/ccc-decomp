@@ -30,4 +30,13 @@ typedef struct CollisionMesh {
     float originZ;
 } CollisionMesh;
 
+typedef struct CollisionTriangle {
+    union {
+        int vertices[3];
+        unsigned int flags;
+    };
+    int attributes;
+    int group;
+} CollisionTriangle;
+
 #endif

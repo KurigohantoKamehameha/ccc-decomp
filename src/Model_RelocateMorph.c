@@ -3,9 +3,9 @@
 
 #define REL(x) ((x) = (int)((x) ? (int)(x) + (int)&(x) : 0))
 
-typedef struct BoneSet { int num, bones; } BoneSet;
+
 typedef struct MatList { int cmds, f4; } MatList;
-typedef struct D { BoneSet *sets; int numSets, size; unsigned int ***prims; MatList *mats; } D;
+typedef struct D { ModelBoneSet *sets; int numSets, size; unsigned int ***prims; MatList *mats; } D;
 
 extern int D_FFFFFF;
 int Model_GetVertexFormat(Model *, int, int);

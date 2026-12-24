@@ -1,8 +1,6 @@
 #include "game/movie_audio.h"
-
-struct MovieState { unsigned char skipping; char pad1[3]; int fadeFrame; };
-
-extern "C" MovieState g_MoviePlayback;
+#include "game/movie_playback.h"
+extern "C" MoviePlayback g_MoviePlayback;
 extern "C" int D_08A2A170;
 extern "C" void *g_MovieAudioOutput[2];
 extern "C" void *memcpy(void *, const void *, unsigned int);

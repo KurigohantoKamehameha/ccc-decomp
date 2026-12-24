@@ -1,16 +1,16 @@
+#include "game/emitter.h"
 #include "game/effect.h"
 
-typedef struct O { char p[0xA8]; int kind; char q[0xC4 - 0xAC]; float startTime; float endTime; float time; char r[0xD4 - 0xD0]; signed char flags; signed char flags2; char s[0xDA - 0xD6]; short parentEmitter; char u[0xEA - 0xDC]; unsigned short particleCount; } O;
 
 Effect *EffectContext_GetEffect(void);
 void EffectTime_SetStep(float);
 void EffectTime_SetKind(int);
 void EffectTime_SetTag(int);
-void Emitter_UpdateSpawn(O *);
-void Emitter_UpdateParticles(O *);
-void Emitter_PrepareDraw(O *, int);
-void Emitter_BuildQuads(O *);
-void Emitter_Update(O *o, float dt)
+void Emitter_UpdateSpawn(Emitter *);
+void Emitter_UpdateParticles(Emitter *);
+void Emitter_PrepareDraw(Emitter *, int);
+void Emitter_BuildQuads(Emitter *);
+void Emitter_Update(Emitter *o, float dt)
 {
     Effect *x;
     if (o) {
@@ -24,7 +24,7 @@ void Emitter_Update(O *o, float dt)
                 Emitter_UpdateParticles(o);
                 Emitter_PrepareDraw(o, x->tracks);
                 Emitter_BuildQuads(o);
-            } else if (o->particleCount == 0) {
+            } else if (o->particles.count == 0) {
                 o->flags |= 4;
             } else {
                 Emitter_UpdateParticles(o);

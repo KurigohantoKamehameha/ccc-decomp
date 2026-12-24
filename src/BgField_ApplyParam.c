@@ -1,6 +1,7 @@
 #include "game/save.h"
 #include "game/vec.h"
 #include "game/bg_field.h"
+#include "game/screen_filter.h"
 typedef struct Info {
     int id; int bloomBrightness; int bloomSmoothing; int bloomAlpha;
     unsigned char bloomOn; char pad0[3];
@@ -14,15 +15,15 @@ typedef struct Info {
     int poisonOn;
 } Info;
 
-typedef struct X { int on; int blend; char colors[0x30]; } X;
+
 
 int Field_FindParam(int, Info *);
-X *ScreenFilter_Get(void);
+ScreenFilter *ScreenFilter_Get(void);
 void *memcpy(void *, const void *, unsigned int);
 void BgField_ApplyParam(BgField *o, int id)
 {
     Info info;
-    X *x;
+    ScreenFilter *x;
     if (!Field_FindParam(id, &info)) return;
     if (info.bloomOn) {
         g_GameState.screenParams[0] = info.bloomOn;

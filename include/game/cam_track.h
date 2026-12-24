@@ -13,4 +13,9 @@ typedef struct CamTrack {
     CamKey *keys;
 } CamTrack;
 
+typedef struct CamBankEntry {
+    void *anim;
+    int id;
+} CamBankEntry;
+
 #endif

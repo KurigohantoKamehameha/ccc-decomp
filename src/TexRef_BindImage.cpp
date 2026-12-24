@@ -4,7 +4,7 @@
 extern "C" {
 #endif
 
-struct TexHolder { int imageCount, paletteCount; struct TexImage *info; };
+
 
 extern int g_FrameIndex;
 void func_08997110(int, int, int, int);
@@ -13,9 +13,9 @@ int sceGeEdramGetAddr(void);
 void *PrimFilter_GetBuffer(void);
 void TexRef_BindImage(struct TexRef *o) {
     if (o->flags & 4) {
-        if (!(((struct TexHolder *)o->texture)->info->flags & 1)) {
-            func_08997110(((struct TexHolder *)o->texture)->info->format, 0, 0, ((struct TexHolder *)o->texture)->info->swizzled);
-            func_0899728C(0, ((struct TexHolder *)o->texture)->info->width, ((struct TexHolder *)o->texture)->info->height, ((struct TexHolder *)o->texture)->info->bufferWidth, ((struct TexHolder *)o->texture)->info->data);
+        if (!(((struct Texture *)o->texture)->image->flags & 1)) {
+            func_08997110(((struct Texture *)o->texture)->image->format, 0, 0, ((struct Texture *)o->texture)->image->swizzled);
+            func_0899728C(0, ((struct Texture *)o->texture)->image->width, ((struct Texture *)o->texture)->image->height, ((struct Texture *)o->texture)->image->bufferWidth, ((struct Texture *)o->texture)->image->data);
         }
     } else if (o->flags & 2) {
         int vram = sceGeEdramGetAddr();

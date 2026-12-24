@@ -1,6 +1,6 @@
 #include "game/save.h"
-typedef struct A { int on; int blend; char colors[0x30]; } A;
-typedef struct B { int on; float amplitude; float speed; int phase; int step; int color; int flash; float fade; float steps; } B;
+#include "game/screen_filter.h"
+#include "game/field_wave.h"
 typedef struct C { int on; int color; float near; float far; int f10; } C;
 
 typedef struct Bk {
@@ -9,15 +9,15 @@ typedef struct Bk {
     int bloomOn; int bloomBrightness; int bloomSmoothing; int bloomAlpha;
 } Bk;
 extern Bk g_SavedFieldState;
-extern A g_SavedScreenFilter;
-A *ScreenFilter_Get(void);
-B *BgField_GetWave(void);
+extern ScreenFilter g_SavedScreenFilter;
+ScreenFilter *ScreenFilter_Get(void);
+FieldWave *BgField_GetWave(void);
 C *BgField_GetFog(void);
 void *memcpy(void *, const void *, unsigned int);
 void FieldScreen_SaveOrRestore(unsigned char restore)
 {
-    A *a = ScreenFilter_Get();
-    B *b = BgField_GetWave();
+    ScreenFilter *a = ScreenFilter_Get();
+    FieldWave *b = BgField_GetWave();
     C *c = BgField_GetFog();
     if (!restore) {
         g_SavedFieldState.waveOn = b->on;

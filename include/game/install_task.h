@@ -2,13 +2,15 @@
 #define GAME_INSTALL_TASK_H
 
 #include "game/vec.h"
+#include "game/install.h"
 
 typedef struct InstallTask {
     char pad0[0x34];
     unsigned char done;
     char pad35[0xF];
     void *vtable;
-    char pad48[0x2D0];
+    Install install;
+    char pad5EC[0x4];
 } InstallTask;
 
 #endif
