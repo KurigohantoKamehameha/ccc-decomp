@@ -5982,10 +5982,12 @@ src/cri/func_0897C704.cpp	0897C704	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/cri/func_0897C70C.cpp	0897C70C	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/cri/func_0897C714.cpp	0897C714	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/cri/func_0897C71C.c	0897C71C	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -fno-if-conversion -fno-strict-aliasing
+src/cri/func_0897C868.c	0897C868	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/cri/func_0897C8A8.cpp	0897C8A8	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O1 -G0
 src/cri/func_0897C8E0.c	0897C8E0	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/cri/func_0897C9E4.c	0897C9E4	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/cri/func_0897CA44.c	0897CA44	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -fno-strict-aliasing
+src/cri/func_0897CBD0.c	0897CBD0	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -fpsp-store-order -fforce-addr
 src/cri/func_0897CEE0.c	0897CEE0	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/cri/func_0897CFF8.c	0897CFF8	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -funroll-loops
 src/cri/func_0897D18C.c	0897D18C	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
