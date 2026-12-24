@@ -38,7 +38,7 @@ extern const char s_chr_s_0010_d_txb[1];
 extern const char s_chr_s_0010_txb[1];
 extern const char s_chr_s_0011_d_txb[1];
 extern const char s_chr_s_0011_txb[1];
-Actor *Chara_LoadData(int, int, int, int, int); void *Heap3_NewTagged(int, int); void Actor_Ctor(Actor *); void *Mem_New(int); void DList_InsertAfter(ActorLink *, ActorLink *);
+Actor *Chara_LoadData(int, int, int, int, int); void *Heap3_NewTagged(int, int); void Actor_Ctor(Actor *); void *Mem_New(int); void DList_InsertBefore(ActorLink *, ActorLink *);
 void Actor_SetDrawDistance(Actor *, float); void *memset(void *, int, unsigned); void *memcpy(void *, const void *, unsigned); int sprintf(char *, const char *, ...); void CharaData_GetScript(Actor *, void *, char *);
 int Heap3_NewArrayTagged(char *, int); Script *func_0898854C(void *, int, int, Script *(*)(Script *), int); Script *__vec_new(void *, int, int, Script *(*)(Script *)); int Area_GetFloor(int);
 void Actor_ResetAiScript(Actor *, int); void Chara_InitParams(Actor *, int, int, int); void Chara_InitMp(Actor *); int CharaData_GetModelFlags(ActorSettings *, int); void Chara_LoadModelFiles(Actor *, int, int, int, unsigned char);
@@ -77,8 +77,8 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int char
         a->async = async;
     if (player)
     {
-        DList_InsertAfter(&g_ActorMgr[side].node, &a->node);
-        DList_InsertAfter(&g_ActorMgr[side].link, &a->link);
+        DList_InsertBefore(&g_ActorMgr[side].node, &a->node);
+        DList_InsertBefore(&g_ActorMgr[side].link, &a->link);
         a->owner = &g_ActorMgr[side];
     }
     a->id = id;

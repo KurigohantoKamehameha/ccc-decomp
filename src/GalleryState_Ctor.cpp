@@ -1,4 +1,20 @@
-struct PMF { int a; int b; };
-struct O { struct PMF current; struct PMF previous; int phase; int column; int row; int image; int motion; int option; int index; int voice; unsigned char active; unsigned char variant; };
-extern "C" struct PMF D_089B6298;
-extern "C" struct O *GalleryState_Ctor(struct O *s){ s->current = D_089B6298; s->previous = D_089B6298; s->phase = 0; s->column = 0; s->row = 0; s->image = 0; s->motion = 0; s->option = 0; s->index = 0; s->voice = -1; s->active = 1; s->variant = 0; return s; }
+#include "game/gallery_screen.h"
+#include "game/state_of.h"
+
+extern "C" MethodPtr D_089B6298;
+
+extern "C" StateOf<GalleryScreenParams> *GalleryState_Ctor(StateOf<GalleryScreenParams> *s) {
+    s->state.current = D_089B6298;
+    s->state.previous = D_089B6298;
+    s->state.phase = 0;
+    s->params.column = 0;
+    s->params.row = 0;
+    s->params.image = 0;
+    s->params.motion = 0;
+    s->params.option = 0;
+    s->params.index = 0;
+    s->params.voice = -1;
+    s->params.active = 1;
+    s->params.variant = 0;
+    return s;
+}

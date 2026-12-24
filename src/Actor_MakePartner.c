@@ -2,7 +2,7 @@
 #include "game/actor.h"
 
 extern Actor g_ActorMgr[4];
-Actor *Actor_FindByKind(int); Actor *Actor_FindByName(int); void ActorMgr_Remove(Actor *); void DList_InsertAfter(ActorLink *, ActorLink *); void Mem_Free(void *);
+Actor *Actor_FindByKind(int); Actor *Actor_FindByName(int); void ActorMgr_Remove(Actor *); void DList_InsertBefore(ActorLink *, ActorLink *); void Mem_Free(void *);
 void Actor_MakePartner(int name)
 {
     Actor *p = Actor_FindByKind(0);
@@ -12,8 +12,8 @@ void Actor_MakePartner(int name)
         unsigned int f;
         if (p->partner) p->partner->leader = 0;
         ActorMgr_Remove(a);
-        DList_InsertAfter(&g_ActorMgr[0].node, &a->node);
-        DList_InsertAfter(&g_ActorMgr[0].link, &a->link);
+        DList_InsertBefore(&g_ActorMgr[0].node, &a->node);
+        DList_InsertBefore(&g_ActorMgr[0].link, &a->link);
         a->owner = g_ActorMgr;
         a->flags &= ~0x20;
         q = p->partner;

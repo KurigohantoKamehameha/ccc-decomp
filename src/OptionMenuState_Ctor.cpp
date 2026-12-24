@@ -1,4 +1,13 @@
-struct PMF { int a; int b; };
-struct O { struct PMF current; struct PMF previous; int phase; unsigned char started, finished; };
-extern "C" struct PMF D_089B8860;
-extern "C" struct O *OptionMenuState_Ctor(struct O *s){ s->current = D_089B8860; s->previous = D_089B8860; s->phase = 0; s->started = 0; s->finished = 0; return s; }
+#include "game/option_menu.h"
+#include "game/state_of.h"
+
+extern "C" MethodPtr D_089B8860;
+
+extern "C" StateOf<OptionMenuParams> *OptionMenuState_Ctor(StateOf<OptionMenuParams> *s) {
+    s->state.current = D_089B8860;
+    s->state.previous = D_089B8860;
+    s->state.phase = 0;
+    s->params.started = 0;
+    s->params.finished = 0;
+    return s;
+}

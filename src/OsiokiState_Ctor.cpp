@@ -1,4 +1,14 @@
-struct PMF { int a; int b; };
-struct O { struct PMF current; struct PMF previous; int phase; int cursor; int cursorState; unsigned char ready; };
-extern "C" struct PMF D_089B8B88;
-extern "C" struct O *OsiokiState_Ctor(struct O *s){ s->current = D_089B8B88; s->previous = D_089B8B88; s->phase = 0; s->cursor = 0; s->cursorState = 0; s->ready = 1; return s; }
+#include "game/osioki.h"
+#include "game/state_of.h"
+
+extern "C" MethodPtr D_089B8B88;
+
+extern "C" StateOf<OsiokiParams> *OsiokiState_Ctor(StateOf<OsiokiParams> *s) {
+    s->state.current = D_089B8B88;
+    s->state.previous = D_089B8B88;
+    s->state.phase = 0;
+    s->params.cursor = 0;
+    s->params.cursorState = 0;
+    s->params.ready = 1;
+    return s;
+}

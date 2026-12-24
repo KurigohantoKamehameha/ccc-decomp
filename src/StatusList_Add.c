@@ -17,7 +17,7 @@ Ent *StatusList_Add(int a, int id, int c, int d)
         if (e) {
         DList_Init(&e->node);
         e->node.data = e;
-        DList_InsertAfter(&g_StatusList, &e->node);
+        DList_InsertBefore(&g_StatusList, &e->node);
         }
     }
     if (e) { e->id = id; e->flags = d; e->count = c; e->timer = 0; e->charaMsg = a; }

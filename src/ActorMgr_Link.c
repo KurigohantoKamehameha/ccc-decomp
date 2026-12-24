@@ -3,7 +3,7 @@
 #include "game/actor.h"
 
 extern Actor g_ActorMgr[4];
-extern void DList_InsertBefore(ActorLink *, ActorLink *);
+extern void DList_InsertAfter(ActorLink *, ActorLink *);
 void ActorMgr_Link(Actor *self)
 {
     unsigned int flags = self->flags;
@@ -22,14 +22,14 @@ void ActorMgr_Link(Actor *self)
                 if (order < node->actor->kind) {
                     ActorLink *prev = node->prev;
                     if (prev != head)
-                        DList_InsertAfter(&prev->actor->node, insert);
+                        DList_InsertBefore(&prev->actor->node, insert);
                     else
-                        DList_InsertBefore(head, insert);
+                        DList_InsertAfter(head, insert);
                     return;
                 }
                 node = node->next;
             } while (node != head);
         }
-        DList_InsertAfter(head, insert);
+        DList_InsertBefore(head, insert);
     }
 }

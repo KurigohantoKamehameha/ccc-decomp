@@ -1,4 +1,12 @@
-struct PMF { int a; int b; };
-struct O { struct PMF current; struct PMF previous; int phase; int f0; };
-extern "C" struct PMF D_089B7F94;
-extern "C" struct O *SkillIconState_Ctor(struct O *s){ s->current = D_089B7F94; s->previous = D_089B7F94; s->phase = 0; s->f0 = 0; return s; }
+#include "game/skill_icon.h"
+#include "game/state_of.h"
+
+extern "C" MethodPtr D_089B7F94;
+
+extern "C" StateOf<SkillIconParams> *SkillIconState_Ctor(StateOf<SkillIconParams> *s) {
+    s->state.current = D_089B7F94;
+    s->state.previous = D_089B7F94;
+    s->state.phase = 0;
+    s->params.f0 = 0;
+    return s;
+}

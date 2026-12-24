@@ -1,4 +1,13 @@
-struct PMF { int a; int b; };
-struct O { struct PMF current; struct PMF previous; int phase; int page; float f4; };
-extern "C" struct PMF D_089B7A74;
-extern "C" struct O *MainMenuState_Ctor(struct O *s){ s->current = D_089B7A74; s->previous = D_089B7A74; s->phase = 0; s->page = -1; s->f4 = 0.0f; return s; }
+#include "game/main_menu.h"
+#include "game/state_of.h"
+
+extern "C" MethodPtr D_089B7A74;
+
+extern "C" StateOf<MainMenuParams> *MainMenuState_Ctor(StateOf<MainMenuParams> *s) {
+    s->state.current = D_089B7A74;
+    s->state.previous = D_089B7A74;
+    s->state.phase = 0;
+    s->params.page = -1;
+    s->params.f4 = 0.0f;
+    return s;
+}

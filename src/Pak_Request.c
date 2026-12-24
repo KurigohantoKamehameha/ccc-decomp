@@ -25,7 +25,7 @@ int File_PickHeap(int, const char *);
 void *ObjFile_CreatePackEntry(const char *, void *, unsigned int, int, int, void *(*)(int, int), void (*)(void *));
 Req *FixedPool_Take(void *);
 void DList_Init(Link *);
-void DList_InsertAfter(Link *, Link *);
+void DList_InsertBefore(Link *, Link *);
 int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(int, int), void (*release)(void *))
 {
     char path[256];
@@ -76,7 +76,7 @@ int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(
             r->flags |= 0x80;
         }
         r->heap = File_PickHeap(heap, r->name);
-        DList_InsertAfter(&g_FileTaskList, &r->link);
+        DList_InsertBefore(&g_FileTaskList, &r->link);
         return 1;
     }
     return 0;

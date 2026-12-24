@@ -1,4 +1,12 @@
-struct PMF { int a; int b; };
-struct O { struct PMF current; struct PMF previous; int phase; unsigned char e; };
-extern "C" struct PMF D_089B8A44;
-extern "C" struct O *ProgressState_Ctor(struct O *s){ s->current = D_089B8A44; s->previous = D_089B8A44; s->phase = 0; s->e = 0; return s; }
+#include "game/progress.h"
+#include "game/state_of.h"
+
+extern "C" MethodPtr D_089B8A44;
+
+extern "C" StateOf<ProgressParams> *ProgressState_Ctor(StateOf<ProgressParams> *s) {
+    s->state.current = D_089B8A44;
+    s->state.previous = D_089B8A44;
+    s->state.phase = 0;
+    s->params.finished = 0;
+    return s;
+}

@@ -117,7 +117,7 @@ struct Obj8E0 *FieldObj_New(struct Obj8E0 *a0, int a1, int a2, struct Vec3W *a3,
         { void *p4c = subs + 2; o->varCount = 8; o->vars = p4c; } Script_PrepareSub((Script *)o, (int)((void **)(o->scriptBase + 0xC))[a2]);
         if (!(t2 & 2)) {
             o->listNext = o;
-            DList_InsertAfter(&a0->listNext, &o->listNext);
+            DList_InsertBefore(&a0->listNext, &o->listNext);
         }
     }
     return o;

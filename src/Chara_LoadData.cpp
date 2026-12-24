@@ -3,7 +3,7 @@ extern "C" {
 #include "game/funcs.h"
 extern void *Heap3_NewTagged(unsigned, int);
 extern void DList_Init(void *);
-extern void DList_InsertAfter(void *, void *);
+extern void DList_InsertBefore(void *, void *);
 extern char g_CharaDataList[1], s_chr_s_0000_ex_dat_2[1], s_chr_s_0000_dat_2[1];
 extern int sprintf(char *, const char *, ...);
 }
@@ -33,7 +33,7 @@ extern "C" CharacterData *Chara_LoadData(int id, unsigned flags, int arg10, int 
     entry->f18 = 0;
     entry->effectPack = 0;
     entry->group = CharaId_GetBase(id);
-    DList_InsertAfter(g_CharaDataList, &entry->owner);
+    DList_InsertBefore(g_CharaDataList, &entry->owner);
     if (entry->flags & 0x1000)
         sprintf(path, s_chr_s_0000_ex_dat_2, g_CharaNames[CharaId_GetBase(id)]);
     else

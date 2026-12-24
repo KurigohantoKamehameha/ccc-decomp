@@ -19,7 +19,7 @@ void ActorMgr_RequestHidden(int arg0, int arg1, int arg2)
   *((int *) (((signed char *) temp_v0) + 8)) = arg2;
   DList_Init(temp_s1);
   *((void **) (((signed char *) temp_v0) + 0xC)) = temp_v0;
-  DList_InsertAfter(&g_HiddenRequests, temp_s1);
+  DList_InsertBefore(&g_HiddenRequests, temp_s1);
 }
 
 }

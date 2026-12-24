@@ -1,4 +1,13 @@
-struct P { int a, b; };
-extern "C" const P D_089B4D8C;
-struct T { P current; P previous; int phase; unsigned char busy; unsigned char finished; };
-extern "C" T *DeadEndState_Ctor(T *t){ t->current = D_089B4D8C; t->previous = D_089B4D8C; t->phase = 0; t->busy = 1; t->finished = 0; return t; }
+#include "game/dead_end.h"
+#include "game/state_of.h"
+
+extern "C" MethodPtr D_089B4D8C;
+
+extern "C" StateOf<DeadEndParams> *DeadEndState_Ctor(StateOf<DeadEndParams> *s) {
+    s->state.current = D_089B4D8C;
+    s->state.previous = D_089B4D8C;
+    s->state.phase = 0;
+    s->params.busy = 1;
+    s->params.finished = 0;
+    return s;
+}

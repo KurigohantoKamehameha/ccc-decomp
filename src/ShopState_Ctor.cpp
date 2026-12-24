@@ -1,5 +1,28 @@
-struct PMF { int a; int b; };
+#include "game/shop.h"
+#include "game/state_of.h"
+
+extern "C" MethodPtr D_089BA590;
 extern "C" void *memset(void *, int, unsigned int);
-struct O { struct PMF current; struct PMF previous; int phase; int selling, menuRow, f8, fC, scroll, row, quantity, itemCategory, itemId, f24; char list[0x30]; unsigned char f58, f59, f5A, f5B, f5C; };
-extern "C" struct PMF D_089BA590;
-extern "C" struct O *ShopState_Ctor(struct O *s){ s->current = D_089BA590; s->previous = D_089BA590; s->phase = 0; s->selling = 0; s->menuRow = 0; s->f8 = 0; s->fC = 0; s->scroll = 0; s->row = 0; s->quantity = 1; s->itemCategory = 0; s->itemId = 0; s->f24 = 0; s->f58 = 1; s->f59 = 0; s->f5A = 0; s->f5B = 0; s->f5C = 0; memset(s->list, 0, sizeof(s->list)); return s; }
+
+extern "C" StateOf<ShopParams> *ShopState_Ctor(StateOf<ShopParams> *s) {
+    s->state.current = D_089BA590;
+    s->state.previous = D_089BA590;
+    s->state.phase = 0;
+    s->params.selling = 0;
+    s->params.menuRow = 0;
+    s->params.f8 = 0;
+    s->params.fC = 0;
+    s->params.scroll = 0;
+    s->params.row = 0;
+    s->params.quantity = 1;
+    s->params.itemCategory = 0;
+    s->params.itemId = 0;
+    s->params.f24 = 0;
+    s->params.f58 = 1;
+    s->params.f59 = 0;
+    s->params.f5A = 0;
+    s->params.f5B = 0;
+    s->params.f5C = 0;
+    memset(s->params.list, 0, sizeof(s->params.list));
+    return s;
+}

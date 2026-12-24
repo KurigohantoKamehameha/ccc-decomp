@@ -5,8 +5,8 @@
 
 typedef struct DListNode {
     void *data;
-    struct DListNode *prev;
     struct DListNode *next;
+    struct DListNode *prev;
 } DListNode;
 
 #endif

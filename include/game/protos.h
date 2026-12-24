@@ -18,7 +18,7 @@ int Chara_GetMaxMp(void *);
 void Chara_GetKind(void *);
 int Chara_GetMaxHp(void *);
 void DList_Init(void *);
-void DList_InsertAfter(void *, void *);
+void DList_InsertBefore(void *, void *);
 void DList_Remove(void *);
 void EventRes_ReleasePakById(void *, int);
 void EventRes_RequestPak(void *, void *, int, unsigned char, unsigned char);

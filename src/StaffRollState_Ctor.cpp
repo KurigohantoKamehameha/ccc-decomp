@@ -1,4 +1,13 @@
-struct P { int a, b; };
-extern "C" const P D_089BABB0;
-struct T { P current; P previous; int phase; unsigned char f0; unsigned char finished; };
-extern "C" T *StaffRollState_Ctor(T *t){ t->current = D_089BABB0; t->previous = D_089BABB0; t->phase = 0; t->f0 = 1; t->finished = 0; return t; }
+#include "game/staff_roll.h"
+#include "game/state_of.h"
+
+extern "C" MethodPtr D_089BABB0;
+
+extern "C" StateOf<StaffRollParams> *StaffRollState_Ctor(StateOf<StaffRollParams> *s) {
+    s->state.current = D_089BABB0;
+    s->state.previous = D_089BABB0;
+    s->state.phase = 0;
+    s->params.f0 = 1;
+    s->params.finished = 0;
+    return s;
+}

@@ -1,4 +1,16 @@
-struct PMF { int a; int b; };
-struct O { struct PMF current; struct PMF previous; int phase; int chara; int scroll; int slot; unsigned char finished; unsigned char fD; };
-extern "C" struct PMF D_089B6A24;
-extern "C" struct O *InfoMatrixState_Ctor(struct O *s){ s->current = D_089B6A24; s->previous = D_089B6A24; s->phase = 0; s->chara = 0; s->scroll = 0; s->slot = 0; s->finished = 0; s->fD = 0; return s; }
+#include "game/info_matrix.h"
+#include "game/state_of.h"
+
+extern "C" MethodPtr D_089B6A24;
+
+extern "C" StateOf<InfoMatrixParams> *InfoMatrixState_Ctor(StateOf<InfoMatrixParams> *s) {
+    s->state.current = D_089B6A24;
+    s->state.previous = D_089B6A24;
+    s->state.phase = 0;
+    s->params.chara = 0;
+    s->params.scroll = 0;
+    s->params.slot = 0;
+    s->params.finished = 0;
+    s->params.fD = 0;
+    return s;
+}

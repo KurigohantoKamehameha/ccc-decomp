@@ -1,4 +1,18 @@
-struct PMF { int a; int b; };
-struct O { struct PMF current; struct PMF previous; int phase; int itemScroll; int itemRow; int equipScroll; int equipRow; int f10; int f14; unsigned char started; };
-extern "C" struct PMF D_089B74FC;
-extern "C" struct O *ItemMenuState_Ctor(struct O *s){ s->current = D_089B74FC; s->previous = D_089B74FC; s->phase = 0; s->itemScroll = 0; s->itemRow = 0; s->equipScroll = 0; s->equipRow = 0; s->f10 = -1; s->f14 = -1; s->started = 0; return s; }
+#include "game/item_menu.h"
+#include "game/state_of.h"
+
+extern "C" MethodPtr D_089B74FC;
+
+extern "C" StateOf<ItemMenuParams> *ItemMenuState_Ctor(StateOf<ItemMenuParams> *s) {
+    s->state.current = D_089B74FC;
+    s->state.previous = D_089B74FC;
+    s->state.phase = 0;
+    s->params.itemScroll = 0;
+    s->params.itemRow = 0;
+    s->params.equipScroll = 0;
+    s->params.equipRow = 0;
+    s->params.f10 = -1;
+    s->params.f14 = -1;
+    s->params.started = 0;
+    return s;
+}
