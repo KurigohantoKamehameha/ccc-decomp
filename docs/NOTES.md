@@ -1402,3 +1402,12 @@ patch there first (`git checkout gcc-3.3.3 -- gcc`, then `git apply` the new one
   `EhStack_PushArrayAlloc` now. The word is certain, the rest is descriptive. `array_delete_general` then needed only the order
   release, array, count, width, dtor, release_fn, sized for the guard fields.
 - `_free_r` keeps newlib's variable names: with others, several `addu` operands change places.
+
+## add_separators (2026-12-25)
+
+- Matches with SNC `-O3`; with `-O2` the same source is 10 off.
+- A `switch` with the `'.'` case first gives the compare chain with branch-likely jumps ('e', 'E', then '.').
+- The state and the dot stay struct members that the loop uses directly. Locals that are copied back, or a pointer to the struct, change
+  where the constants are loaded.
+- One pointer is used for both loops. With `e--` in the second loop every instruction is right, but the temporaries are numbered
+  differently. If only temporaries differ, check whether two loops share a variable.
