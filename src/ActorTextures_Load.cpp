@@ -1,11 +1,15 @@
-extern "C" int ActorTextures_Release(int);
-extern "C" int TexPack_Load(int, int, int);
-extern "C" int ActorTextures_Load(int set, int name)
+#include "game/actor.h"
+
+extern "C" {
+void ActorTextures_Release(ActorTextures *);
+int TexPack_Load(const char *, ActorTextures *, int);
+
+int ActorTextures_Load(ActorTextures *textures, const char *path)
 {
-    if (name == 0) {
+    if (!path)
         return 0;
-    }
-    ActorTextures_Release(set);
-    TexPack_Load(name, set, 0);
+    ActorTextures_Release(textures);
+    TexPack_Load(path, textures, 0);
     return 1;
+}
 }

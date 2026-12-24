@@ -1,19 +1,5 @@
-#include "game/vec.h"
 #include "game/actor.h"
-#include "game/vec_copy.h"
-extern "C" {
-void Vfpu_Vec3Sub(Pos3W *, const Pos3W *, const Pos3W *);
-void Vfpu_Vec3Add(Pos3W *, const Pos3W *, const Pos3W *);
-void Vfpu_Vec3Scale(Pos3W *, const Pos3W *, float);
-float Vfpu_Sqrtf(float);
-}
-inline void Copy(Pos3W &o, const Pos3W &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-inline Pos3W operator-(const Pos3W &a, const Pos3W &b) { Pos3W o; Pos3W r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); return o; }
-inline Pos3W operator+(const Pos3W &a, const Pos3W &b) { Pos3W o; Pos3W r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); return o; }
-inline Pos3W operator*(const Pos3W &a, float k) { Pos3W o; Pos3W r; Vfpu_Vec3Scale(&r, &a, k); Copy(o, r); return o; }
-inline float Len(const Pos3W &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
-inline void operator+=(Pos3W &a, const Pos3W &b) { a = a + b; }
-inline void operator*=(Pos3W &a, float k) { a = a * k; }
+#include "game/vec_ops.h"
 
 extern "C" {
 const Vec3 *Field_GetPoint(int, int *);
@@ -43,7 +29,7 @@ void Actor_FollowPath(Actor *actor)
             int cells = NavGrid_GetDistance(BgField_GetNavigation(), &pos, &goal);
             if (cells >= 4)
                 mask = NavGrid_GetDirection(BgField_GetNavigation(), &pos, &goal);
-            if (Len(d) <= reach || (cells >= 4 && !mask)) {
+            if (Length(d) <= reach || (cells >= 4 && !mask)) {
                 if (actor->pathTo != -1)
                     actor->pathFrom = actor->pathTo;
                 else

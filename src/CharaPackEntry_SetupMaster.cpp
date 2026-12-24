@@ -1,8 +1,8 @@
-#include "game/vec.h"
 #include "game/actor.h"
 #include "game/save.h"
 #include "game/chara_pack_entry.h"
-#include "game/vec_copy.h"
+#include "game/vec_ops.h"
+
 extern "C" {
 
 struct Pt { float x, y, z; int w; int f10; float yaw; };
@@ -21,7 +21,6 @@ void Actor_ResetAi(Actor *);
 inline void *Slot(CharaPackInfo *s) { return Chara_GetSlot(s->secondaryId); }
 inline void Set(Pos3W *p, float x, float y, float z) { p->x = x; p->y = y; p->z = z; }
 inline void Set2(Pos3W &p, const float &x, const float &y, const float &z) { p.x = x; p.y = y; p.z = z; }
-inline void Copy(Pos3W *p, const float *f) { p->x = f[0]; p->y = f[1]; p->z = f[2]; }
 inline void CopySlot(CharaPackInfo *s, void *d) { void *q = Chara_GetSlot(s->secondaryId); memcpy(d, q, 0x20); }
 void CharaPackEntry_SetupMaster(CharaPackInfo *info)
 {

@@ -1,8 +1,7 @@
 #include "game/battle.h"
 #include "game/battle_camera.h"
-#include "game/vec_copy.h"
+#include "game/vec_ops.h"
 
-inline void Copy(Pos3W &o, const Pos3W &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 struct BattleView : Battle {
     BattleUnit **Us() { return units; }
     BattleCameraData *Tab() const { return camera; }
@@ -29,6 +28,7 @@ void GameCamera_PlaceAround(CamM *, Pos3W *, Pos3W *, Pos3W *, float, float, flo
 void GameCamera_SetMode(CamM *, int, int);
 void GameCamera_ClearMove(CamM *);
 }
+
 inline float MaxR(const float &a, const float &b) { return a < b ? b : a; }
 inline BattleUnit *At(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
 inline void ClampLo(Pos3W *p) { p->y = MaxR(p->y, 0.0f); }

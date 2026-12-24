@@ -1,89 +1,106 @@
-#include "game/vec.h"
 #include "game/actor.h"
-struct Mat { Vec4A r[4]; };
+
+struct Matrix { Vec4A rows[4]; };
 
 extern "C" {
-void Actor_PruneStepEffects(Actor *, int); int BgField_Get(void); int BgField_IsHidden(int); void Actor_GetPos(Actor *, Vec4A *); int Flag_Get(int); float Motion_GetLength(void *);
-void Model_GetWorldMatrixById(void *, int, Mat *); void Actor_SpawnFootprints(Actor *, int, int); void Actor_PlayFootstep(Actor *, int);
+void Actor_PruneStepEffects(Actor *, int);
+int BgField_Get(void);
+int BgField_IsHidden(int);
+void Actor_GetPos(Actor *, Vec4A *);
+int Flag_Get(int);
+float Motion_GetLength(void *);
+void Model_GetWorldMatrixById(Model *, int, Matrix *);
+void Actor_SpawnFootprints(Actor *, int, int);
+void Actor_PlayFootstep(Actor *, int);
 }
-inline float Length(void *m) { return Motion_GetLength(m); }
-inline float Left(const Actor *a) { if (!a->model.motion) return 0.0f; if (!(a->model.frame < Length(a->model.motion))) return 0.0f; return Length(a->model.motion) - a->model.frame; }
-extern "C" void Actor_UpdateFootsteps(Actor *actor, int arg)
+
+inline float GetMotionLength(void *motion) { return Motion_GetLength(motion); }
+
+inline float GetTimeLeft(const Actor *actor)
 {
-    int argValue = arg;
-    Vec4A spos;
-    Mat m;
+    if (!actor->model.motion)
+        return 0.0f;
+    if (!(actor->model.frame < GetMotionLength(actor->model.motion)))
+        return 0.0f;
+    return GetMotionLength(actor->model.motion) - actor->model.frame;
+}
+
+extern "C" void Actor_UpdateFootsteps(Actor *actor, int air)
+{
+    int inAir = air;
+    Vec4A position;
+    Matrix matrix;
     int step = 0;
-    Actor_PruneStepEffects(actor, argValue);
+    Actor_PruneStepEffects(actor, inAir);
     if (0x10000 & actor->stateFlags)
         return;
-    float lim, h;
+    float limit, height;
     float value;
-    int field = BgField_Get();
-    if (field && BgField_IsHidden(field))
+    int bgField = BgField_Get();
+    if (bgField && BgField_IsHidden(bgField))
         return;
-    Actor_GetPos(actor, &spos);
+    Actor_GetPos(actor, &position);
     if (Flag_Get(0x60)) {
-        if (((int *)actor->motionSet) && (actor->action == 1 || actor->action == 2) && (*((int *)actor->motionSet) & 2))
+        if (actor->motionSet && (actor->action == 1 || actor->action == 2) && (*(int *)actor->motionSet & 2))
             step = 1;
     } else {
         if (actor->id == 0x9B) {
-            if (((int *)actor->motionSet) && actor->scriptMotion == 3 && Left(actor) == 0.0f)
+            if (actor->motionSet && actor->scriptMotion == 3 && GetTimeLeft(actor) == 0.0f)
                 step = 1;
         } else if (actor->id == 0x23) {
-            if (((int *)actor->motionSet) && actor->scriptMotion == 0x13A && Left(actor) == 0.0f)
+            if (actor->motionSet && actor->scriptMotion == 0x13A && GetTimeLeft(actor) == 0.0f)
                 step = 1;
         }
         if (!step) {
-            Model_GetWorldMatrixById(((char *)&actor->model), 0x10, &m);
-            int x400000 = actor->stateFlags & 0x400000;
-            h = __builtin_allegrex_abs_s(spos.y - (3 + m.r)->y + actor->footRestHeight);
-            if (!(x400000)) {
-                lim = 0.05f;
-                float next = h;
+            Model_GetWorldMatrixById(&actor->model, 0x10, &matrix);
+            int leftRaised = actor->stateFlags & 0x400000;
+            height = __builtin_allegrex_abs_s(position.y - (3 + matrix.rows)->y + actor->footRestHeight);
+            if (!leftRaised) {
+                limit = 0.05f;
+                float next = height;
                 if (Flag_Get(0x62))
-                    lim = 0.025f;
+                    limit = 0.025f;
                 else if (Flag_Get(0x7E))
-                    lim = (actor->id == 0) ? 0.003f : 0.0125f;
-                if (next > lim)
+                    limit = (actor->id == 0) ? 0.003f : 0.0125f;
+                if (next > limit)
                     actor->stateFlags |= 0x400000;
             } else {
-                float temp = h;
-                lim = 0.025f;
+                float temp = height;
+                limit = 0.025f;
                 if (Flag_Get(0x62))
-                    lim = 0.0125f;
+                    limit = 0.0125f;
                 else if (Flag_Get(0x7E))
-                    lim = (actor->id == 0) ? 0.003f : 0.005f;
-                if (lim > temp) {
+                    limit = (actor->id == 0) ? 0.003f : 0.005f;
+                if (limit > temp) {
                     actor->stateFlags &= ~0x400000;
                     step = 1;
                 }
             }
-            Model_GetWorldMatrixById(((char *)&actor->model), 0x13, &m);
-            h = __builtin_allegrex_abs_s(spos.y - m.r[3].y + actor->footRestHeight);
+            Model_GetWorldMatrixById(&actor->model, 0x13, &matrix);
+            height = __builtin_allegrex_abs_s(position.y - matrix.rows[3].y + actor->footRestHeight);
             if (!(0x800000 & actor->stateFlags)) {
-                lim = 0.05f;
+                limit = 0.05f;
                 if (Flag_Get(0x62))
-                    lim = 0.025f;
+                    limit = 0.025f;
                 else if (Flag_Get(0x7E))
-                    lim = ((!(actor->id)) ? 0.006f : 0.0125f);
-                value = h;
-                if (value > lim)
+                    limit = (!actor->id ? 0.006f : 0.0125f);
+                value = height;
+                if (value > limit)
                     actor->stateFlags |= 0x800000;
             } else {
-                lim = 0.025f;
+                limit = 0.025f;
                 if (Flag_Get(0x62))
-                    lim = 0.0125f;
+                    limit = 0.0125f;
                 else if (Flag_Get(0x7E))
-                    lim = (actor->id == 0) ? 0.003f : 0.005f;
-                float local = h;
-                if (lim > local) {
+                    limit = (actor->id == 0) ? 0.003f : 0.005f;
+                float local = height;
+                if (limit > local) {
                     actor->stateFlags &= ~0x800000;
                     step = 1;
                 }
             }
         }
-        Actor_SpawnFootprints(actor, argValue, step);
+        Actor_SpawnFootprints(actor, inAir, step);
     }
     Actor_PlayFootstep(actor, step);
 }

@@ -1,18 +1,7 @@
-#include "game/vec.h"
 #include "game/actor.h"
 #include "game/save.h"
-#include "game/vec_copy.h"
-extern "C" {
-void Vfpu_Vec3Sub(Pos3W *, const Pos3W *, const Pos3W *);
-void Vfpu_Vec3Add(Pos3W *, const Pos3W *, const Pos3W *);
-void Vfpu_Vec3Scale(Pos3W *, const Pos3W *, float);
-}
-inline void Copy(Pos3W &o, const Pos3W &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Add(Pos3W &o, const Pos3W &a, const Pos3W &b) { Pos3W r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); }
-inline Pos3W operator-(const Pos3W &a, const Pos3W &b) { Pos3W o; Pos3W r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); return o; }
-inline Pos3W operator+(const Pos3W &a, const Pos3W &b) { Pos3W o; Pos3W r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); return o; }
-inline Pos3W operator*(const Pos3W &a, float k) { Pos3W o; Pos3W r; const Pos3W *q = &a; Vfpu_Vec3Scale(&r, q, k); Copy(o, r); return o; }
-inline void operator+=(Pos3W &a, const Pos3W &b) { Pos3W n; Pos3W *p = &n; Add(n, a, b); a = n; }
+#include "game/vec_ops.h"
+
 struct Mat { Pos3W a, b, c, pos; };
 
 extern "C" {

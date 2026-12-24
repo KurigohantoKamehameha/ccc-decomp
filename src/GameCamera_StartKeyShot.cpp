@@ -1,11 +1,12 @@
 #include "game/battle.h"
 #include "game/battle_camera.h"
 #include "game/game_camera.h"
+#include "game/vec_ops.h"
+
 struct GameCameraView : GameCamera {
     void PutAt(Vec3WA *r) const { r->x = target.x; r->y = target.y; r->z = target.z; }
 };
 
-inline void Copy(Vec3WA &o, const Vec3WA &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 inline BattleUnit *Pick(BattleUnit **l, int i) { if (i < 0 || i >= 4) return 0; return l[i]; }
 struct UnitList { BattleUnit *list[4]; BattleUnit *Get(const int &i) { return Pick(list, i); } };
 
@@ -16,6 +17,7 @@ void GameCamera_PlaceAround(GameCameraView *, Vec3WA *, Vec3WA *, Vec3WA *, floa
 void GameCamera_SetRoll(GameCameraView *, float);
 void GameCamera_SetMode(GameCameraView *, int, int);
 }
+
 inline float MaxR(const float &v, const float &lo) { return v < lo ? lo : v; }
 inline void Calc(GameCameraView *o, Vec3WA *eye, Vec3WA *at, const BattleCameraKey &c)
 {
@@ -26,6 +28,7 @@ inline void Calc(GameCameraView *o, Vec3WA *eye, Vec3WA *at, const BattleCameraK
     if (c.offsetX != 0.0f || c.offsetY != 0.0f || c.offsetZ != 0.0f)
         GameCamera_GetUnitPoint(o, c.unit, c.part, at, c.offsetX, c.offsetY, c.offsetZ);
 }
+
 extern "C" void GameCamera_StartKeyShot(GameCameraView *view, int kind)
 {
     int b = (int)Battle_Get();

@@ -1,11 +1,15 @@
-struct S1 { char pad0[0x10]; int current; int part1; int part2; int mode; };
-extern "C" int TexBankEntry_Reset(S1*);
-extern "C" void *ActorTextures_Ctor(S1 *p0)
+#include "game/actor.h"
+
+extern "C" {
+void TexBankEntry_Reset(ActorTextures *);
+
+ActorTextures *ActorTextures_Ctor(ActorTextures *textures)
 {
-    p0->current = -1;
-    p0->part1 = -1;
-    p0->part2 = -1;
-    p0->mode = 0;
-    TexBankEntry_Reset(p0);
-    return p0;
+    textures->current = -1;
+    textures->part1 = -1;
+    textures->part2 = -1;
+    textures->mode = 0;
+    TexBankEntry_Reset(textures);
+    return textures;
+}
 }

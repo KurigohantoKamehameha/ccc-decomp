@@ -1,7 +1,8 @@
-#include "game/vec.h"
 #include "game/actor.h"
 #include "game/save.h"
 #include "game/game_camera.h"
+#include "game/vec_ops.h"
+
 extern "C" GameCamera *g_Camera;
 struct Eff { int flags; };
 extern "C" {
@@ -12,10 +13,9 @@ Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Vec3WA *); void Shadow_
 int Event_Get(void); float Actor_GetFadeRate(Actor *); void MotionSet_Update(void *, int); void Actor_UpdateWorldMatrix(Actor *); void Actor_UpdateLookPose(Actor *, int);
 int Field_HasFlag(int); void Actor_UpdateFootsteps(Actor *, int); void Actor_UpdateBlink(Actor *); void PaletteAnim_Update(PaletteAnim *); int BgField_GetShadowCollision(void);
 void Shadow_RenderModel(Eff *, Vec3WA *, unsigned int); void GameCamera_ApplyViewport(GameCamera *, int); void Actor_UpdateTriggerZone(Actor *, int); int BgField_GetMap(void); void Minimap_RevealAround(int, Vec3WA *, int);
-void Vfpu_Vec3Sub(Vec3WA *, const Vec3WA *, const Vec3WA *);
+
 }
-inline void Copy(Vec3WA &o, const Vec3WA &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3WA r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
+
 inline float Sq(const Vec3WA &v) { return v.x * v.x + v.y * v.y + v.z * v.z; }
 inline void SetAlpha(Actor *a, float f) { a->model.flags |= 0x40; a->model.alpha = (int)(f * 255.0f); }
 extern "C" void Proc_UpdateCollisions(void)

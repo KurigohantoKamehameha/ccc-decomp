@@ -1,18 +1,9 @@
 #include "game/actor.h"
-#include "game/vec.h"
 #include "game/battle_unit.h"
 #include "game/battle.h"
 #include "game/game_camera.h"
 #include "game/battle_camera.h"
-extern "C" {
-void Vfpu_Vec3Add(Vec3A *, const Vec3A *, const Vec3A *);
-void Vfpu_Vec3Scale(Vec3A *, const Vec3A *, float);
-void Vfpu_Vec3Normalize(Vec3A *, const Vec3A *);
-}
-inline void Copy(Vec3A &o, const Vec3A &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Add(Vec3A &o, const Vec3A &a, const Vec3A &b) { Vec3A r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); }
-inline void Mul(Vec3A &o, const Vec3A &a, float k) { Vec3A r; Vfpu_Vec3Scale(&r, &a, k); Copy(o, r); }
-inline void Nrm(Vec3A &o, const Vec3A &a) { const Vec3A *q = &a; Vec3A r; Vfpu_Vec3Normalize(&r, q); Copy(o, r); }
+#include "game/vec_ops.h"
 
 struct BattleUnitView : BattleUnit {
     void Put(Vec3A *r) const { r->x = position.x; r->y = position.y; r->z = position.z; }
@@ -24,11 +15,11 @@ struct UnitList { BattleUnit *list[4]; BattleUnit *Get(int i) { return Pick((Bat
 extern "C" {
 void BattleUnit_GetForward(BattleUnitView *, Vec3A *);
 }
+
 struct IMat { int m[16]; };
 struct Rows { float m[12]; float px, py, pz, pw; } __attribute__((aligned(16)));
 union Mat { IMat i; Rows r; };
 extern "C" { extern IMat g_IdentityMatrix; int Chara_GetKind(Actor *); void Model_GetWorldMatrixById(Model *, int, Mat *); void Battle_GetAxis(Battle *, Vec3A *, Vec3A *); void Vec3_RotateY(Vec3A *, const Vec3A *, float); }
-inline void operator+=(Vec3A &a, const Vec3A &b) { Vec3A n; Vec3A *p = &n; Add(n, a, b); a = n; }
 inline void SetV(Vec3A &o, Vec3A &t, float x, float y, float z) { t.x = x; t.y = y; t.z = z; o = t; }
 extern "C" void GameCamera_GetUnitPoint(GameCamera *camera, int who, int kind, Vec3A *out, float x, float y, float z)
 {
@@ -43,7 +34,7 @@ extern "C" void GameCamera_GetUnitPoint(GameCamera *camera, int who, int kind, V
     Vec3A t, s;
     Vec3A bside;
     BattleUnit_GetForward(a, &dir);
-    Nrm(n, dir);
+    Normalize(n, dir);
     m.i = g_IdentityMatrix;
     Vec3A *pn = &n;
     out->x = out->y = out->z = 0.0f;
@@ -112,10 +103,10 @@ extern "C" void GameCamera_GetUnitPoint(GameCamera *camera, int who, int kind, V
         return;
     Vec3A *pb = &bside;
     Vec3_RotateY(pb, pn, -1.5707964f);
-    Mul(s, *pb, x);
+    Scale(s, *pb, x);
     Vec3A *ps = &s;
     *out += *ps;
     out->y += y;
-    Mul(s, *pn, z);
+    Scale(s, *pn, z);
     *out += *ps;
 }

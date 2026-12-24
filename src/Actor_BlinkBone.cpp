@@ -1,19 +1,32 @@
 #include "game/actor.h"
 #include "game/rng.h"
 
-struct V4 { float x, y, z, w; V4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}  };
-struct __attribute__((aligned(16))) Mat { union { int m[16]; float f[16]; }; };
+struct Row {
+    float x, y, z, w;
+    Row(float px, float py, float pz, float pw) : x(px), y(py), z(pz), w(pw) {}
+};
+struct __attribute__((aligned(16))) Matrix {
+    union {
+        int words[16];
+        float m[16];
+    };
+};
 
 extern "C" {
 extern float g_BlinkLeftAngle, g_BlinkRightAngle;
 int Blink_GetRandomWait(Actor *);
 int Blink_ShouldRepeat(Actor *);
-int Model_FindBone(int *, int);
-Mat *Model_GetBoneMatrix(int *, int);
-void Model_SetBoneMatrix(int *, int, Mat *);
-void sceVfpuMatrix4RotX(Mat *, Mat *, float);
+int Model_FindBone(Model *, int);
+Matrix *Model_GetBoneMatrix(Model *, int);
+void Model_SetBoneMatrix(Model *, int, Matrix *);
+void sceVfpuMatrix4RotX(Matrix *, Matrix *, float);
 }
-inline int Pick() { Rng g; return g.Next() % 5 + 5; }
+
+inline int GetRepeatWait()
+{
+    Rng rng;
+    return rng.Next() % 5 + 5;
+}
 
 extern "C" void Actor_BlinkBone(Actor *actor)
 {
@@ -30,9 +43,9 @@ extern "C" void Actor_BlinkBone(Actor *actor)
                     break;
                 case 3:
                     closed = 0;
-                    int n = Pick();
+                    int wait = GetRepeatWait();
                     actor->hiStep = 1;
-                    actor->hiWait = n;
+                    actor->hiWait = wait;
                     break;
                 case 1:
                     closed = 0;
@@ -65,34 +78,34 @@ extern "C" void Actor_BlinkBone(Actor *actor)
                 closed = 1;
                 break;
             }
-            int bone = Model_FindBone((int *)&actor->model.flags, 0x320);
+            int bone = Model_FindBone(&actor->model, 0x320);
             if (bone < 0)
                 return;
-            Mat *src = Model_GetBoneMatrix((int *)&actor->model.flags, bone);
-            if (!src)
+            Matrix *matrix = Model_GetBoneMatrix(&actor->model, bone);
+            if (!matrix)
                 return;
             if (closed == 1) {
                 if (actor->model.flags & 0x20000) {
-                    Mat m = *src;
-                    V4 pos(m.f[12], m.f[13], m.f[14], m.f[15]);
-                    m.f[12] = m.f[13] = m.f[14] = m.f[15] = 0.0f;
-                    sceVfpuMatrix4RotX(&m, &m, g_BlinkLeftAngle);
-                    m.f[12] = pos.x;
-                    m.f[13] = pos.y;
-                    m.f[14] = pos.z;
-                    m.f[15] = pos.w;
-                    Model_SetBoneMatrix((int *)&actor->model.flags, bone, &m);
+                    Matrix turned = *matrix;
+                    Row pos(turned.m[12], turned.m[13], turned.m[14], turned.m[15]);
+                    turned.m[12] = turned.m[13] = turned.m[14] = turned.m[15] = 0.0f;
+                    sceVfpuMatrix4RotX(&turned, &turned, g_BlinkLeftAngle);
+                    turned.m[12] = pos.x;
+                    turned.m[13] = pos.y;
+                    turned.m[14] = pos.z;
+                    turned.m[15] = pos.w;
+                    Model_SetBoneMatrix(&actor->model, bone, &turned);
                     actor->blinkApplied = 1;
                 } else if (!actor->blinkApplied) {
-                    Mat m = *src;
-                    V4 pos(m.f[12], m.f[13], m.f[14], m.f[15]);
-                    m.f[12] = m.f[13] = m.f[14] = m.f[15] = 0.0f;
-                    sceVfpuMatrix4RotX(&m, &m, g_BlinkRightAngle);
-                    m.f[12] = pos.x;
-                    m.f[13] = pos.y;
-                    m.f[14] = pos.z;
-                    m.f[15] = pos.w;
-                    Model_SetBoneMatrix((int *)&actor->model.flags, bone, &m);
+                    Matrix turned = *matrix;
+                    Row pos(turned.m[12], turned.m[13], turned.m[14], turned.m[15]);
+                    turned.m[12] = turned.m[13] = turned.m[14] = turned.m[15] = 0.0f;
+                    sceVfpuMatrix4RotX(&turned, &turned, g_BlinkRightAngle);
+                    turned.m[12] = pos.x;
+                    turned.m[13] = pos.y;
+                    turned.m[14] = pos.z;
+                    turned.m[15] = pos.w;
+                    Model_SetBoneMatrix(&actor->model, bone, &turned);
                     actor->blinkApplied = 1;
                 }
             } else

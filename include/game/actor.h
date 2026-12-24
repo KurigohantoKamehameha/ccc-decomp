@@ -125,7 +125,7 @@ typedef struct Actor {
     char pad364[0xC];
     Vec3WA pathGoal;
     Vec3A aiPos;
-    char pad390[0x10];
+    Vec3A f390;
     int pathId;
     int pathFrom;
     int pathTo;

@@ -1,14 +1,6 @@
 #include "game/save.h"
-#include "game/vec_copy.h"
-extern "C" {
-void Vfpu_Vec3Sub(Pos3W *, const Pos3W *, const Pos3W *);
-void Vfpu_Vec3Add(Pos3W *, const Pos3W *, const Pos3W *);
-void Vfpu_Vec3Scale(Pos3W *, const Pos3W *, float);
-}
-inline void Copy(Pos3W &o, const Pos3W &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-inline Pos3W operator-(const Pos3W &a, const Pos3W &b) { Pos3W o; Pos3W r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); return o; }
-inline Pos3W operator+(const Pos3W &a, const Pos3W &b) { Pos3W o; Pos3W r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); return o; }
-inline Pos3W operator*(const Pos3W &a, float k) { Pos3W o; Pos3W r; Vfpu_Vec3Scale(&r, &a, k); Copy(o, r); return o; }
+#include "game/vec_ops.h"
+
 struct Cam { char p00[0x48]; int flags; char p4C[4]; char camera[0x14]; float fov; char p68[8]; Pos3W viewEye, viewTarget; char p90[0x10]; float roll; char pA4[0x27C]; int kind; char p324[0xC]; Pos3W target, eye; char p350[0x88]; int modeFrames; char p3DC[0x104]; Pos3W shakeEye, shakeTarget; char p500[0x58]; float camAnimTime; void *camAnim; unsigned char camAnimPaused, camAnimLoop; char p562[0xE]; char moveTarget[0x10]; float moveYaw, moveScale;
     Pos3W At() const { return target; } Pos3W Eye() const { return eye; } void PutAt(Pos3W *r) const { r->x = target.x; r->y = target.y; r->z = target.z; } void PutEye(Pos3W *r) const { r->x = eye.x; r->y = eye.y; r->z = eye.z; }
     void SetEye(Pos3W &t, const Pos3W *v) { if (v) t = *v; eye = t; } void SetAt(Pos3W &t, const Pos3W *v) { if (v) t = *v; target = t; } };

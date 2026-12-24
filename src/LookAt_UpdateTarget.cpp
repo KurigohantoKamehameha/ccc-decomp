@@ -1,16 +1,7 @@
 #include "game/actor_motion.h"
 #include "game/save.h"
-#include "game/vec_copy.h"
+#include "game/vec_ops.h"
 
-extern "C" {
-void Vfpu_Vec3Sub(Pos3W *, const Pos3W *, const Pos3W *);
-void Vfpu_Vec3Add(Pos3W *, const Pos3W *, const Pos3W *);
-void Vfpu_Vec3Scale(Pos3W *, const Pos3W *, float);
-}
-inline void Copy(Pos3W &o, const Pos3W &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-inline Pos3W operator-(const Pos3W &a, const Pos3W &b) { Pos3W o; Pos3W r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); return o; }
-inline Pos3W operator+(const Pos3W &a, const Pos3W &b) { Pos3W o; Pos3W r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); return o; }
-inline Pos3W operator*(const Pos3W &a, float k) { Pos3W o; Pos3W r; Vfpu_Vec3Scale(&r, &a, k); Copy(o, r); return o; }
 struct A;
 
 struct Ev { char p[0x28]; int f28; short Id() const { return f28 & 0xFFFF; } };
@@ -25,6 +16,7 @@ void Actor_GetHeadPos(A *, Pos3W *);
 void LookAt_FilterTarget(Pos3W *, const Pos3W *, const Pos3W *);
 void LookAt_UpdateTargetStub(ActorMotion *);
 }
+
 inline void Near2(float &v, const float &t) { if (!(__builtin_allegrex_abs_s(v - t) < 0.1f)) v = t; }
 inline void NearA(float &v, const float &t) { if (!(Angle_AbsDiff(v, t) < 2.0f)) v = t; }
 extern "C" void LookAt_UpdateTarget(ActorMotion *motion, const Pos3W *pos, const Pos3W *rot)

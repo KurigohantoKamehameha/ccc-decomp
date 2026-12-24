@@ -1,19 +1,5 @@
-#include "game/vec.h"
 #include "game/actor.h"
-#include "game/vec_copy.h"
-extern "C" {
-void Vfpu_Vec3Sub(Pos3W *, const Pos3W *, const Pos3W *);
-void Vfpu_Vec3Add(Pos3W *, const Pos3W *, const Pos3W *);
-void Vfpu_Vec3Scale(Pos3W *, const Pos3W *, float);
-void Vfpu_Vec3Normalize(Pos3W *, const Pos3W *);
-float Vfpu_Sqrtf(float);
-}
-inline void Copy(Pos3W &o, const Pos3W &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Sub(Pos3W &o, const Pos3W &a, const Pos3W &b) { Pos3W r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
-inline void Add(Pos3W &o, const Pos3W &a, const Pos3W &b) { const Pos3W *q = &b; Pos3W r; Vfpu_Vec3Add(&r, &a, q); Copy(o, r); }
-inline void Mul(Pos3W &o, const Pos3W &a, float k) { Pos3W r; Vfpu_Vec3Scale(&r, &a, k); Copy(o, r); }
-inline void Nrm(Pos3W &o, const Pos3W &a) { Pos3W r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
-inline float Len(const Pos3W &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
+#include "game/vec_ops.h"
 
 extern "C" { const Vec3 *Field_GetPoint(int, int *); void Actor_SetPos(Actor *, float, float, float); void Actor_SetRotY(Actor *, float); float Actor_GetYaw(Actor *); float sceVfpuScalarAtan2(float, float); float Angle_AbsDiffRad(float, float); double fabs(double); extern const double g_PathTurnEpsilon; }
 extern "C" void Actor_UpdatePathFollow(Actor *actor)
@@ -36,12 +22,12 @@ extern "C" void Actor_UpdatePathFollow(Actor *actor)
     p1.z = q[1].z;
     Sub(t, p1, p0);
     dir = t;
-    float seg = Len(dir);
-    Nrm(t, dir);
+    float seg = Length(dir);
+    Normalize(t, dir);
     dir = t;
     Sub(t, *(Pos3W *)&actor->position, p0);
     d = t;
-    float dist = Len(d);
+    float dist = Length(d);
     float step;
     if (dist + actor->followSpeed > seg) {
         actor->followIndex++;
@@ -70,11 +56,11 @@ extern "C" void Actor_UpdatePathFollow(Actor *actor)
         step = dist + actor->followSpeed - seg;
         Sub(t2, p1, p0);
         dir = t2;
-        Nrm(t2, dir);
+        Normalize(t2, dir);
         dir = t2;
     } else
         step = actor->followSpeed;
-    Mul(n, dir, step);
+    Scale(n, dir, step);
     Add(t, *(Pos3W *)&actor->position, n);
     p0 = t;
     Actor_SetPos(actor, p0.x, p0.y, p0.z);

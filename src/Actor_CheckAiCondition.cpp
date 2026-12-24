@@ -1,17 +1,17 @@
-#include "game/vec.h"
 #include "game/actor.h"
 #include "game/save.h"
+#include "game/vec_ops.h"
 
 extern "C" {
 extern const char s_hunt_e[1], s_mll[1];
 float Chara_GetHpPercent(Actor *); float Chara_GetMpPercent(Actor *); Actor *Actor_GetPartnerOrLeader(Actor *); int ActorMgr_CountEnemies(void); int FieldObj_CountByFlags(int, int);
 int Flag_Get(int); void Flag_Set(int, int); Actor *Actor_FindByKind(int); Actor *Actor_FindByName(const char *); void *BgField_GetNavigation(void); int NavGrid_GetDistance(void *, const Vec3WA *, const Vec3WA *);
-void Vfpu_Vec3Sub(void *, const void *, const void *); float Vfpu_Sqrtf(float); Actor *Actor_FindNearestByLevel(Actor *, float *, int, const char *); void *FieldObj_FindNearest(Vec3WA *, int, int, float *);
+Actor *Actor_FindNearestByLevel(Actor *, float *, int, const char *); void *FieldObj_FindNearest(Vec3WA *, int, int, float *);
 int Actor_IsTargetable(Actor *, int); int Day_GetRound(void); int DungeonHud_IsTalking(void); int Area_GetFloor(int); int Field_GetFlags(void); int Actor_CheckMasterMpHalf(Actor *); int Var_Get(int);
 int Area_IsStoryPast(void); int Field_EscapedLastBattle(void); Actor *Field_Get(void); void Field_SetFlag(int);
 }
+
 inline Actor *Foe(Actor *s) { return Actor_FindByKind((s->group ^ 1) * 2); }
-inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec4A r; Vfpu_Vec3Sub(&r, &a, &b); o.x = r.x; o.y = r.y; o.z = r.z; }
 extern "C" int Actor_CheckAiCondition(Actor *actor, int op, int id)
 {
     switch (op) {

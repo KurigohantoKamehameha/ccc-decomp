@@ -1,18 +1,46 @@
 #include "game/actor.h"
 #include "game/game_camera.h"
+#include "game/pad.h"
 #include "game/vec_copy.h"
+
 extern "C" GameCamera *g_Camera;
 
-struct Pad { char p[0x5C]; int pressed10; bool Off() const { return pressed10 == 0; } };
-extern "C" { extern Pad g_Pad; extern void *g_Sound; int Event_IsActive(void); int Flag_Get(int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); float Motion_GetLength(void *); double fabs(double); extern const double D_089AF428; }
+extern "C" {
+extern void *g_Sound;
+int Event_IsActive(void);
+int Flag_Get(int);
+void Sound_PlaySeIndex(void *, int, bool, int, int, int);
+float Motion_GetLength(void *);
+double fabs(double);
+extern const double D_089AF428;
+}
 
 extern "C" float Actor_GetStickTurn(Actor *, int *);
-inline float Left(const Actor *a) { if (!a->model.motion) return 0.0f; if (!(a->model.frame < Motion_GetLength(a->model.motion))) return 0.0f; return Motion_GetLength(a->model.motion) - a->model.frame; }
+inline float GetTimeLeft(const Actor *actor)
+{
+    if (!actor->model.motion)
+        return 0.0f;
+    if (!(actor->model.frame < Motion_GetLength(actor->model.motion)))
+        return 0.0f;
+    return Motion_GetLength(actor->model.motion) - actor->model.frame;
+}
+
+inline bool IsPressed(const PadButton &button) { return button.pressed == 0; }
 inline void PlaySe(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
-inline int Step(Actor *a) { Pos2 d; d.x = a->stickX; d.y = a->stickY; int r = 1; if ((a->buttons[0] & 0xF) || !(d.x * d.x + d.y * d.y < 0.9f * 0.9f)) r = 2; return r; }
+inline int GetWalkOrRun(Actor *actor)
+{
+    Pos2 stick;
+    stick.x = actor->stickX;
+    stick.y = actor->stickY;
+    int action = 1;
+    if ((actor->buttons[0] & 0xF) || !(stick.x * stick.x + stick.y * stick.y < 0.9f * 0.9f))
+        action = 2;
+    return action;
+}
+
 extern "C" int Actor_GetMoveAction(Actor *actor)
 {
-    int r = -1;
+    int action = -1;
     if (!(actor->stateFlags & 1))
         return -1;
     if (actor->stateFlags & 6)
@@ -22,16 +50,16 @@ extern "C" int Actor_GetMoveAction(Actor *actor)
     if (Event_IsActive())
         return 0;
     if (actor->kind == 0) {
-        if (g_Pad.Off()) {
+        if (IsPressed(g_Pad.btn[10])) {
             if (!Flag_Get(0x60) && !Flag_Get(0x62) && !Flag_Get(0x7E) && !Flag_Get(0x45)) {
                 actor->stateFlags |= 2;
-                r = 0x18;
+                action = 0x18;
                 if (actor->action != 0x18)
                     PlaySe(0x33, false);
             }
         } else if (actor->action == 0x18) {
             bool done = false;
-            if (Left(actor) <= 22.0f)
+            if (GetTimeLeft(actor) <= 22.0f)
                 done = true;
             if ((actor->buttons[0] & 0xF) || actor->stickX != 0.0f || actor->stickY != 0.0f) {
                 if (fabs(Actor_GetStickTurn(actor, 0) * 57.29578f) > D_089AF428 && !(actor->stateFlags & 0x2000) && g_Camera->modeFrames >= 4) {
@@ -39,29 +67,29 @@ extern "C" int Actor_GetMoveAction(Actor *actor)
                     actor->stateFlags &= ~1;
                 }
                 if (done)
-                    r = Step(actor);
+                    action = GetWalkOrRun(actor);
             }
         } else if ((actor->buttons[0] & 0xF) || actor->stickX != 0.0f || actor->stickY != 0.0f) {
             if (fabs(Actor_GetStickTurn(actor, 0) * 57.29578f) > D_089AF428 && !(actor->stateFlags & 0x2000)) {
                 if (g_Camera->modeFrames >= 4) {
-                    r = 3;
+                    action = 3;
                     actor->stateFlags |= 2;
                     actor->stateFlags &= ~1;
                 }
             } else
-                r = Step(actor);
+                action = GetWalkOrRun(actor);
         } else
-            r = 0;
+            action = 0;
     } else if ((actor->buttons[0] & 0xF) || actor->stickX != 0.0f || actor->stickY != 0.0f) {
         if (fabs(Actor_GetStickTurn(actor, 0) * 57.29578f) > D_089AF428 && !(actor->stateFlags & 0x2000)) {
             if (g_Camera->modeFrames >= 4) {
-                r = 3;
+                action = 3;
                 actor->stateFlags |= 2;
                 actor->stateFlags &= ~1;
             }
         } else
-            r = Step(actor);
+            action = GetWalkOrRun(actor);
     } else
-        r = 0;
-    return r;
+        action = 0;
+    return action;
 }

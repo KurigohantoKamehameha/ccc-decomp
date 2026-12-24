@@ -1,14 +1,11 @@
 #include "game/battle.h"
 #include "game/battle_camera.h"
-#include "game/vec_copy.h"
+#include "game/vec_ops.h"
 
 extern "C" {
-void Vfpu_Vec3Sub(Pos3W *, const Pos3W *, const Pos3W *); void Vfpu_Vec3Add(Pos3W *, const Pos3W *, const Pos3W *); void Vfpu_Vec3Scale(Pos3W *, const Pos3W *, float); void Vfpu_Vec3Normalize(Pos3W *, const Pos3W *); float Vfpu_Sqrtf(float); void Vec3_RotateAxis(Pos3W *, const Pos3W *, const Pos3W *, float);
+void Vec3_RotateAxis(Pos3W *, const Pos3W *, const Pos3W *, float);
 }
-inline void Copy(Pos3W &o, const Pos3W &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-inline Pos3W operator-(const Pos3W &a, const Pos3W &b) { Pos3W o; Pos3W r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); return o; }
-inline Pos3W operator+(const Pos3W &a, const Pos3W &b) { Pos3W o; Pos3W r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); return o; }
-inline Pos3W operator*(const Pos3W &a, float k) { Pos3W o; Pos3W r; const Pos3W *q = &a; Vfpu_Vec3Scale(&r, q, k); Copy(o, r); return o; }
+
 inline void Add3(Pos3W &o, const Pos3W &a, const Pos3W &b) { Pos3W r; Vfpu_Vec3Add(&r, &a, &b); Copy(o, r); }
 inline Pos3W Nrm(const Pos3W &a) { Pos3W o; Pos3W r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); return o; }
 inline float Len2(const Pos3W &d) { float x = d.x, y = d.y, z = d.z; return Vfpu_Sqrtf(x * x + y * y + z * z); }
@@ -26,7 +23,6 @@ inline float LenZ(const Pos3W &d) { float z = d.z; return Vfpu_Sqrtf(d.x * d.x +
 inline float LenP(const Pos3W &d) { const Pos3W *p = &d; return Vfpu_Sqrtf(p->x * p->x + p->y * p->y + p->z * p->z); }
 inline float LenQ(const Pos3W &d) { float x = d.x * d.x, y = d.y * d.y, z = d.z * d.z; return Vfpu_Sqrtf(x + y + z); }
 inline Pos3W Dir(const Pos3W &a, const Pos3W &b) { Pos3W d = a - b; return Nrm(d); }
-inline float Len(const Pos3W &d) { return Vfpu_Sqrtf(d.x * d.x + d.y * d.y + d.z * d.z); }
 
 struct Cam { char p00[0x70]; Pos3W viewEye, viewTarget; char p90[0x2A0]; Pos3W target, eye; char p350[0xA4]; int shotId; char p3F8[0x18]; int shotFrame; char p414[0xC]; Pos3W shotEye, shotTarget; char p440[8]; int blendShots[8]; float blendRates[8]; void PutAt(Pos3W *r) const { r->x = target.x; r->y = target.y; r->z = target.z; } };
 extern "C" { int GameCamera_PlaceForShot(Cam *, Pos3W *, Pos3W *, BattleCameraShot *); }
@@ -39,6 +35,7 @@ inline void EaseA(float &r, const int &mode, int d, int tot, const float &a, con
     case 2: if (d > 0) { r = a + (a + b - a) * (float)((d - 1) * d / 2) / (float)((tot - 1) * tot / 2); break; } r = a; break;
     }
 }
+
 inline void EaseB(float &r, const int &mode, int d, int tot, float a, const float &b)
 {
     if (d >= tot) r = b;
@@ -48,6 +45,7 @@ inline void EaseB(float &r, const int &mode, int d, int tot, float a, const floa
     case 2: r = a + (b - a) * (float)((d - 1) * d / 2) / (float)((tot - 1) * tot / 2); break;
     }
 }
+
 inline void Mix(Cam *s, Pos3W &p, Pos3W &q, Pos3W &n, float k, int m) { if (m) { p = s->viewEye + (p - s->viewEye) * k; q = s->viewTarget + (q - s->viewTarget) * k; } else { Add3(n, s->viewEye, (p - s->viewEye) * k); p = n; Add3(n, s->viewTarget, (q - s->viewTarget) * k); q = n; } }
 inline void AddS(Pos3W &o, const Pos3W &a, const Pos3W &b) { Pos3W r; const Pos3W *p = &a; Vfpu_Vec3Add(&r, p, &b); Copy(o, r); }
 inline void AddT(Pos3W &o, const Pos3W &a, const Pos3W &b) { Pos3W r; const Pos3W *p = &a, *q = &b; Vfpu_Vec3Add(&r, p, q); Copy(o, r); }
@@ -56,7 +54,7 @@ inline float LenA(const Pos3W &d) { float x = d.x, y = d.y; x *= x; y *= y; floa
 inline float Sq(float v) { return v * v; }
 inline float LenB(const Pos3W &d) { return Vfpu_Sqrtf(Sq(d.x) + Sq(d.y) + Sq(d.z)); }
 inline float LenC(Pos3W d) { return Vfpu_Sqrtf(d.x * d.x + d.y * d.y + d.z * d.z); }
-inline float LenD(const Pos3W &a, const Pos3W &b) { return Len(a - b); }
+inline float LenD(const Pos3W &a, const Pos3W &b) { return Length(a - b); }
 inline void Sub3(Pos3W &o, const Pos3W &a, const Pos3W &b) { Pos3W r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
 inline void Mul3(Pos3W &o, const Pos3W &a, float k) { Pos3W r; Vfpu_Vec3Scale(&r, &a, k); Copy(o, r); }
 inline float Rad(float w) { return w * 0.017453292f; }

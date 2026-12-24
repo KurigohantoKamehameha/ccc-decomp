@@ -1,12 +1,11 @@
 #include "game/battle_unit.h"
+#include "game/vec_ops.h"
 
 extern "C" {
-void Vfpu_Vec3Sub(Vec3WA *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Add(Vec3WA *, const Vec3WA *, const Vec3WA *); void Vfpu_Vec3Scale(Vec3WA *, const Vec3WA *, float); void Vfpu_Vec3Normalize(Vec3WA *, const Vec3WA *);
+
 void Vec3_RotateY(Vec3WA *, float, const Vec3WA *);
 }
-inline void Copy(Vec3WA &o, const Vec3WA &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Add(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { const Vec3WA *q = &b; Vec3WA r; Vfpu_Vec3Add(&r, &a, q); Copy(o, r); }
-inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3WA r; Vfpu_Vec3Sub(&r, &a, &b); Copy(o, r); }
+
 inline void Mul(Vec3WA &o, const Vec3WA &a, float k) { const Vec3WA *q = &a; Vec3WA r; Vfpu_Vec3Scale(&r, q, k); Copy(o, r); }
 
 inline void HalfD(Vec3WA &o, const Vec3WA &a, int m) { const Vec3WA *q = &a; Vec3WA r; float k = (float)(m / 2); Vfpu_Vec3Scale(&r, q, 1.0f / k); Copy(o, r); }

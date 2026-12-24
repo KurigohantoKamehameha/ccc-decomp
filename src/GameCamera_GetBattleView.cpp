@@ -1,16 +1,17 @@
-#include "game/vec.h"
 #include "game/battle.h"
 #include "game/battle_camera.h"
 #include "game/game_camera.h"
+#include "game/vec_ops.h"
+
 extern "C" {
 void Battle_GetAxis(Battle *, Vec3WA *, Vec3WA *);
-float Vfpu_Sqrtf(float);
+
 int Battle_GetDistanceBand(Battle *, float);
 void GameCamera_PlaceAround(GameCamera *, Vec3WA *, Vec3WA *, Vec3WA *, float, float, float, float);
 void GameCamera_SetFov(GameCamera *, float);
 void GameCamera_SetRoll(GameCamera *, float);
 }
-inline float Len(const Vec3WA &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
+
 extern "C" void GameCamera_GetBattleView(GameCamera *camera, Vec3WA *at, Vec3WA *eye, int mode)
 {
     at->x = at->y = at->z = 0;
@@ -20,7 +21,7 @@ extern "C" void GameCamera_GetBattleView(GameCamera *camera, Vec3WA *at, Vec3WA 
     if (b)
     {
         Battle_GetAxis(b, &dir, eye);
-        float len = Len(dir);
+        float len = Length(dir);
 float dist = 0, angle = 0, lo = 0, hi = 0, da = 0, db = 0, dc = 0, y = 0, tilt = 0; float roll;
         BattleCameraData *st = b->camera; BattleCameraData *a = st; BattleCameraView *b1 = &st->evenView, *b2 = &st->finishView;
         roll = 0; switch (mode)

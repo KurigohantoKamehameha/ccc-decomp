@@ -2,14 +2,9 @@
 #include "game/battle.h"
 #include "game/battle_unit.h"
 #include "game/layout.h"
-#include "game/vec_copy.h"
-extern "C" {
-void Vfpu_Vec3Sub(Pos3W *, const Pos3W *, const Pos3W *); void Vfpu_Vec3Add(Pos3W *, const Pos3W *, const Pos3W *); void Vfpu_Vec3Scale(Pos3W *, const Pos3W *, float); void Vfpu_Vec3Normalize(Pos3W *, const Pos3W *);
-}
-inline void Copy(Pos3W &o, const Pos3W &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Add(Pos3W &o, const Pos3W &a, const Pos3W &b) { const Pos3W *q = &b; Pos3W r; Vfpu_Vec3Add(&r, &a, q); Copy(o, r); }
+#include "game/vec_ops.h"
+
 inline void Mul(Pos3W &o, const Pos3W &a, float k) { const Pos3W *q = &a; Pos3W r; Vfpu_Vec3Scale(&r, q, k); Copy(o, r); }
-inline void Nrm(Pos3W &o, const Pos3W &a) { Pos3W r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
 struct Fl { int w[3]; };
 
 struct BattleUnitView : BattleUnit {
@@ -114,9 +109,9 @@ extern "C" void BattleUnit_SetState(BattleUnitView *unit, int st, int arg)
     case 1: case 2:
         unit->moveTime = 0; unit->moveLength = unit->frames; (*(Pos3W *)&unit->moveStart) = (*(Pos3W *)&unit->position);
         if (unit->state == 1) {
-            if (!CharaId_HasAdvanceCam(unit->kind)) { Pos3W p, h, n, d; Pos3W *w = &d, *pp = &p; BattleUnit_GetForward(unit, w); Nrm(n, d); Mul(h, n, unit->speed); Add(p, (*(Pos3W *)&unit->position), h); (*(Pos3W *)&unit->moveTarget) = p; }
+            if (!CharaId_HasAdvanceCam(unit->kind)) { Pos3W p, h, n, d; Pos3W *w = &d, *pp = &p; BattleUnit_GetForward(unit, w); Normalize(n, d); Mul(h, n, unit->speed); Add(p, (*(Pos3W *)&unit->position), h); (*(Pos3W *)&unit->moveTarget) = p; }
             else BattleUnit_StartMotionCamera(unit, 0x3EB);
-        } else if (!CharaId_HasReturnCam(unit->kind)) { Pos3W p, h, m, n, d; Pos3W *w = &d, *pp = &p; BattleUnit_GetForward(unit, w); Nrm(n, d); m.x = -n.x; m.y = -n.y; m.z = -n.z; Mul(h, m, unit->speed); Add(p, (*(Pos3W *)&unit->position), h); (*(Pos3W *)&unit->moveTarget) = p; }
+        } else if (!CharaId_HasReturnCam(unit->kind)) { Pos3W p, h, m, n, d; Pos3W *w = &d, *pp = &p; BattleUnit_GetForward(unit, w); Normalize(n, d); m.x = -n.x; m.y = -n.y; m.z = -n.z; Mul(h, m, unit->speed); Add(p, (*(Pos3W *)&unit->position), h); (*(Pos3W *)&unit->moveTarget) = p; }
     case 3: break;
     case 6: BattleUnit_DeleteEffects(unit, 4); break;
     case 8: if (unit->kind == 0x29) BattleUnit_CreateEffect(unit, 0x336601E, 0, -1, 1, 4); break;

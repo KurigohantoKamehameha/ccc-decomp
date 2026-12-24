@@ -1,41 +1,44 @@
 #include "game/funcs.h"
 #include "game/actor.h"
-inline void *operator new(unsigned n) { return Mem_New(n); }
 
-struct Pack;
-extern "C" void CostumePalettes_Ctor(Pack *);
-struct Pack {
-    char data[0xC0];
-    Pack() { CostumePalettes_Ctor(this); }
+struct CostumePalettes;
+
+extern "C" {
+void CostumePalettes_Ctor(CostumePalettes *);
+void Actor_SetCostumeTextures(Actor *, int, int);
+void Actor_SetCostumeTextures3(Actor *, int, int, int);
+void Actor_SetColorIds(Actor *, int, int);
+void Actor_SetAccessoryFlags(Actor *, int, int);
+void Actor_ApplyGlassColor(int, Actor *);
+void Actor_ApplyLegColor(int, Actor *);
+void Chara_SetDeathTextures(void *, int);
+}
+
+inline void *operator new(unsigned size) { return Mem_New(size); }
+
+struct CostumePalettes {
+    char palettes[3][0x40];
+    CostumePalettes() { CostumePalettes_Ctor(this); }
 };
 
-extern "C" void Actor_SetCostumeTextures(Actor *, int, int);
-extern "C" void Actor_SetCostumeTextures3(Actor *, int, int, int);
-extern "C" void Actor_SetColorIds(Actor *, int, int);
-extern "C" void Actor_SetAccessoryFlags(Actor *, int, int);
-extern "C" void Actor_ApplyGlassColor(int, Actor *);
-extern "C" void Actor_ApplyLegColor(int, Actor *);
-extern "C" void Chara_SetDeathTextures(void *, int);
-
-extern "C" void Actor_InitCostume(Actor *actor, int mode, int a, int b, int extra,
-                              int first, int second, int accessoryFlags, int y)
+extern "C" void Actor_InitCostume(Actor *actor, int mode, int ankle, int second, int pants, int glassColor, int legColor, int accessory, int accessoryArg)
 {
     switch (mode) {
     case 0:
-        actor->costumePack = new Pack;
-        Actor_SetCostumeTextures(actor, a, b);
-        Actor_SetColorIds(actor, first, second);
-        Actor_SetAccessoryFlags(actor, accessoryFlags, y);
-        Actor_ApplyGlassColor(first, actor);
-        Actor_ApplyLegColor(second, actor);
+        actor->costumePack = new CostumePalettes;
+        Actor_SetCostumeTextures(actor, ankle, second);
+        Actor_SetColorIds(actor, glassColor, legColor);
+        Actor_SetAccessoryFlags(actor, accessory, accessoryArg);
+        Actor_ApplyGlassColor(glassColor, actor);
+        Actor_ApplyLegColor(legColor, actor);
         break;
     case 1:
-        actor->costumePack = new Pack;
-        Actor_SetCostumeTextures3(actor, a, b, extra);
-        Actor_SetColorIds(actor, first, second);
-        Actor_SetAccessoryFlags(actor, accessoryFlags, y);
-        Actor_ApplyGlassColor(first, actor);
-        Actor_ApplyLegColor(second, actor);
+        actor->costumePack = new CostumePalettes;
+        Actor_SetCostumeTextures3(actor, ankle, second, pants);
+        Actor_SetColorIds(actor, glassColor, legColor);
+        Actor_SetAccessoryFlags(actor, accessory, accessoryArg);
+        Actor_ApplyGlassColor(glassColor, actor);
+        Actor_ApplyLegColor(legColor, actor);
         break;
     }
     if (actor->modelVariant >= 2 && actor->modelVariant < 4)

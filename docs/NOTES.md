@@ -1326,3 +1326,13 @@ patch there first (`git checkout gcc-3.3.3 -- gcc`, then `git apply` the new one
   the same for several orders: `func_08995ED0` has case 0, then 2/4, then 1/3. Its error codes go through
   one result variable that is set before each test (`result = code; if (...) goto out;`), and the extra
   constant shifts every later register by one.
+
+## Readability pass (2026-12-24)
+- Local variable names can change SNC's output. In `Actor_SpawnFootprints`, `if (limit > height)` compiles to `c.lt.s`/`bc1fl` and
+  the same line with the variable called `offset` gives the original `c.le.s`/`bc1tl`. When a pure rename breaks a match, try other
+  names before undoing it.
+- An extra argument in a call can come from a stale constant in the argument register: `Actor_UpdateScript` seems to pass -1 to
+  `Actor_ApplyAction`, which only takes the actor. Check the callee's real signature first.
+- `game/vec_ops.h` has the common vector helpers (Copy, Add, Sub, Scale, Normalize, Length and the operators). `T *p = &sum;` in `+=`
+  and the `const T *p = &b;` locals are needed; without them about ten files stop matching.
+- A trigger zone, a start marker and an area shape's `shape` are all the same `DesignMarker`.

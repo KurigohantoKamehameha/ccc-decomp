@@ -1,26 +1,40 @@
 #include "game/actor.h"
 #include "game/funcs.h"
-inline void *operator new(unsigned n) { return Mem_New(n); }
-inline void *operator new(unsigned, void *p) { return p; }
-struct X { char d[400]; X(); };
-extern "C" int CharaId_IsMaster(int); extern "C" int CharaId_IsNpc(int); extern "C" int CharaId_IsServantModel(int); extern "C" int Model_FindBone(void *, int); extern "C" void *Model_GetBoneMatrix(void *, int); extern "C" void *Heap3_NewTagged(int, int); extern "C" void LookPose_Set(X *, void *, void *, void *);
-extern "C" void Actor_CreateLookPose(Actor *actor)
+#include "game/look_pose.h"
+
+struct NewLookPose : LookPose { NewLookPose(); };
+
+inline void *operator new(unsigned size) { return Mem_New(size); }
+inline void *operator new(unsigned, void *place) { return place; }
+
+extern "C" {
+int CharaId_IsMaster(int);
+int CharaId_IsNpc(int);
+int CharaId_IsServantModel(int);
+int Model_FindBone(Model *, int);
+void *Model_GetBoneMatrix(Model *, int);
+void *Heap3_NewTagged(int, int);
+void LookPose_Set(LookPose *, void *, void *, void *);
+
+void Actor_CreateLookPose(Actor *actor)
 {
     if (CharaId_IsMaster(actor->id) || CharaId_IsNpc(actor->id) || CharaId_IsServantModel(actor->id)) {
-        void *base = &actor->model;
-        void *a = Model_GetBoneMatrix(base, Model_FindBone(base, 4));
-        void *b = Model_GetBoneMatrix(base, Model_FindBone(base, 2));
-        void *c = Model_GetBoneMatrix(base, Model_FindBone(base, 3));
-        if (a && b && c) {
-            X *x;
+        Model *model = &actor->model;
+        void *first = Model_GetBoneMatrix(model, Model_FindBone(model, 4));
+        void *second = Model_GetBoneMatrix(model, Model_FindBone(model, 2));
+        void *third = Model_GetBoneMatrix(model, Model_FindBone(model, 3));
+        if (first && second && third) {
+            NewLookPose *pose;
             if (actor->async) {
-                x = new (Heap3_NewTagged(400, 1)) X;
-                actor->lookPose = x;
+                pose = new (Heap3_NewTagged(400, 1)) NewLookPose;
+                actor->lookPose = pose;
             } else {
-                x = new X;
-                actor->lookPose = x;
+                pose = new NewLookPose;
+                actor->lookPose = pose;
             }
-            if (x) LookPose_Set(x, a, b, c);
+            if (pose)
+                LookPose_Set(pose, first, second, third);
         }
     }
+}
 }

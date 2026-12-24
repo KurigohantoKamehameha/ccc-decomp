@@ -1,57 +1,78 @@
-#include "game/vec.h"
 #include "game/actor.h"
 #include "game/game_camera.h"
-#include "game/vec_copy.h"
+#include "game/vec_ops.h"
+
 extern "C" GameCamera *g_Camera;
-extern "C" {
-void Vfpu_Vec3Normalize(Pos3W *, const Pos3W *);
-}
-inline void Copy(Pos3W &o, const Pos3W &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
-inline void Nrm(Pos3W &o, const Pos3W &a) { Pos3W r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
-struct Mat { Vec4A r[4]; };
+struct Matrix { Vec4A rows[4]; };
 
 extern "C" {
-void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998BD4(Vec4A *, Mat *, Vec4A *); float sceVfpuScalarAtan2(float, float);
-float func_08998954(const Pos3W *, const Pos3W *); void func_08998984(Pos3W *, const Pos3W *, const Pos3W *); float func_0898946C(float); float Camera_GetYaw(void *);
-extern int g_StickSteerFlags; extern float g_StickSteerYaw;
+void Vfpu_Mat4Identity(Matrix *);
+void sceVfpuMatrix4RotY(Matrix *, Matrix *, float);
+void func_08998BD4(Vec4A *, Matrix *, Vec4A *);
+float sceVfpuScalarAtan2(float, float);
+float func_08998954(const Pos3W *, const Pos3W *);
+void func_08998984(Pos3W *, const Pos3W *, const Pos3W *);
+float func_0898946C(float);
+float Camera_GetYaw(Camera *);
+extern int g_StickSteerFlags;
+extern float g_StickSteerYaw;
 }
-inline void Apply(Pos3W &v, Mat &m) { Vec4A r, q; q.x = v.x; q.y = v.y; q.z = v.z; q.w = 1.0f; func_08998BD4(&r, &m, &q); if (r.w != 0.0f) { v.x = r.x / r.w; v.y = r.y / r.w; v.z = r.z / r.w; } else { v.x = r.x; v.y = r.y; v.z = r.z; } }
+
+inline void Transform(Pos3W &v, Matrix &matrix)
+{
+    Vec4A r, q;
+    q.x = v.x;
+    q.y = v.y;
+    q.z = v.z;
+    q.w = 1.0f;
+    func_08998BD4(&r, &matrix, &q);
+    if (r.w != 0.0f) {
+        v.x = r.x / r.w;
+        v.y = r.y / r.w;
+        v.z = r.z / r.w;
+    } else {
+        v.x = r.x;
+        v.y = r.y;
+        v.z = r.z;
+    }
+}
+
 extern "C" float Actor_GetStickTurn(Actor *actor, int *out)
 {
-    Pos3W t;
-    Mat m;
-    Pos3W fwd, in, n;
-    char *view = ((char *)&g_Camera->camera);
+    Pos3W unit;
+    Matrix matrix;
+    Pos3W forward, input, normal;
+    Camera *view = &g_Camera->camera;
     int moved = 0;
-    fwd.x = 0.0f;
-    fwd.y = 0.0f;
-    fwd.z = 1.0f;
+    forward.x = 0.0f;
+    forward.y = 0.0f;
+    forward.z = 1.0f;
     float base = sceVfpuScalarAtan2(actor->forward.x, actor->forward.z);
-    Vfpu_Mat4Identity(&m);
-    sceVfpuMatrix4RotY(&m, &m, base);
-    Apply(fwd, m);
-    Nrm(t, fwd);
-    fwd = t;
-    in.x = 0.0f;
-    in.y = 0.0f;
-    in.z = 0.0f;
+    Vfpu_Mat4Identity(&matrix);
+    sceVfpuMatrix4RotY(&matrix, &matrix, base);
+    Transform(forward, matrix);
+    Normalize(unit, forward);
+    forward = unit;
+    input.x = 0.0f;
+    input.y = 0.0f;
+    input.z = 0.0f;
     if (actor->stickX != 0.0f || actor->stickY != 0.0f) {
-        in.x = actor->stickX;
-        in.z = -actor->stickY;
+        input.x = actor->stickX;
+        input.z = -actor->stickY;
         moved = 1;
     } else {
         if (actor->buttons[0] & 2) {
-            in.x = -1.0f;
+            input.x = -1.0f;
             moved = 1;
         } else if (actor->buttons[0] & 1) {
-            in.x = 1.0f;
+            input.x = 1.0f;
             moved = 1;
         }
         if (actor->buttons[0] & 4) {
-            in.z = -1.0f;
+            input.z = -1.0f;
             moved = 1;
         } else if (actor->buttons[0] & 8) {
-            in.z = 1.0f;
+            input.z = 1.0f;
             moved = 1;
         }
     }
@@ -63,9 +84,9 @@ extern "C" float Actor_GetStickTurn(Actor *actor, int *out)
     } else if (out)
         *out = moved;
     if (moved) {
-        Nrm(n, in);
-        Pos3W *pn = &n;
-        in = n;
+        Normalize(normal, input);
+        Pos3W *cross = &normal;
+        input = normal;
         float yaw;
         if (actor->kind != 0 || !(g_StickSteerFlags & 1))
             yaw = Camera_GetYaw(view);
@@ -75,20 +96,20 @@ extern "C" float Actor_GetStickTurn(Actor *actor, int *out)
             if (g_Camera->mode != 1 && g_Camera->smoothFrame < 0x1E)
                 yaw = g_Camera->smoothYawGoal;
         }
-        Vfpu_Mat4Identity(&m);
-        sceVfpuMatrix4RotY(&m, &m, -yaw);
-        Apply(in, m);
-        Nrm(n, in);
-        in = n;
-        yaw = func_08998954(&fwd, &in);
+        Vfpu_Mat4Identity(&matrix);
+        sceVfpuMatrix4RotY(&matrix, &matrix, -yaw);
+        Transform(input, matrix);
+        Normalize(normal, input);
+        input = normal;
+        yaw = func_08998954(&forward, &input);
         if (yaw >= 0.99995f)
             yaw = 1.0f;
         else if (yaw <= -0.99995f)
             yaw = -1.0f;
         yaw = func_0898946C(yaw);
-        func_08998984(pn, &fwd, &in);
-        fwd = n;
-        if (fwd.y < 0.0f)
+        func_08998984(cross, &forward, &input);
+        forward = normal;
+        if (forward.y < 0.0f)
             yaw = -yaw;
         return yaw;
     }

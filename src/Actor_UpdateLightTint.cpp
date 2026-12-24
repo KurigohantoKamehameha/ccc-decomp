@@ -1,93 +1,113 @@
-#include "game/vec.h"
 #include "game/actor.h"
-struct Mat { Vec3A x, y, z, w; };
-union Cu { struct { unsigned char r, g, b, a; } c; int v; };
-struct Area { int type, color; char p8[8]; Vec3A lo, hi, pos; float rot; };
-struct Areas { int n; char p4[0xC]; Area l[1]; };
-struct Obj { char p0[0xEC]; int flags; };
+#include "game/field_obj.h"
 
-extern "C" { int Field_IsActive(void); Areas *BgField_GetLightBox(void); void Actor_GetPos(Actor *, Vec3A *); void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotY(Mat *, Mat *, float); void func_08998CAC(Mat *, Mat *, Vec3A *); int Box_ContainsPoint(Vec3A *, Vec3A *, Vec3A *, Mat *); int Event_IsActive(void); Obj *FieldObj_FindNearest(Vec3A *, int, int, float *); int BgField_GetBaseAmbient(void); }
-inline void SetColor(Actor *a, int color) { a->model.flags |= 0x80; a->model.color = color; }
+struct LightBox {
+    int type, color;
+    char pad8[8];
+    Vec3A lo, hi, position;
+    float yaw;
+};
+struct LightBoxList {
+    int count;
+    char pad4[0xC];
+    LightBox boxes[1];
+};
+
+extern "C" {
+int Field_IsActive(void);
+LightBoxList *BgField_GetLightBox(void);
+void Actor_GetPos(Actor *, Vec3A *);
+void Vfpu_Mat4Identity(Mat44A *);
+void sceVfpuMatrix4RotY(Mat44A *, Mat44A *, float);
+void func_08998CAC(Mat44A *, Mat44A *, Vec3A *);
+int Box_ContainsPoint(Vec3A *, Vec3A *, Vec3A *, Mat44A *);
+int Event_IsActive(void);
+FieldObj *FieldObj_FindNearest(Vec3A *, int, int, float *);
+int BgField_GetBaseAmbient(void);
+}
+
+inline void SetColor(Actor *actor, int color)
+{
+    actor->model.flags |= 0x80;
+    actor->model.color = color;
+}
+
+inline void Mix(ActorColor &out, int from, int to, float rate)
+{
+    out.c.r = (int)((unsigned)(from >> 0 & 0xFF) + (int)((to >> 0 & 0xFF) - (unsigned)(from >> 0 & 0xFF)) * rate);
+    out.c.g = (int)((unsigned)(from >> 8 & 0xFF) + (int)((to >> 8 & 0xFF) - (unsigned)(from >> 8 & 0xFF)) * rate);
+    out.c.b = (int)((unsigned)(from >> 16 & 0xFF) + (int)((to >> 16 & 0xFF) - (unsigned)(from >> 16 & 0xFF)) * rate);
+    out.c.a = 255;
+}
+
 extern "C" void Actor_UpdateLightTint(Actor *actor)
 {
-    bool hit = false;
-    float k;
-    int to;
+    bool inBox = false;
+    float rate;
+    int target;
     if (!Field_IsActive()) return;
     if (actor->tintMode) return;
     Vec3A pos;
     float dist;
-    int cur = actor->model.color, aw = cur;
+    int color = actor->model.color, boxColor = color;
     if (BgField_GetLightBox()) {
-        Areas *g = BgField_GetLightBox();
-        int n = g->n;
-        if (n > 0) {
+        LightBoxList *list = BgField_GetLightBox();
+        int count = list->count;
+        if (count > 0) {
             Actor_GetPos(actor, &pos);
-            Area *e = g->l;
-            for (int i = 0; i < n; i++, e++) {
-                if (e->type > 0 && e->type < 2) {
-                    Mat m;
-                    Vfpu_Mat4Identity(&m);
-                    sceVfpuMatrix4RotY(&m, &m, e->rot);
-                    func_08998CAC(&m, &m, &e->pos);
-                    if (Box_ContainsPoint(&pos, &e->lo, &e->hi, &m)) {
-                        aw = e->color;
-                        hit = true;
+            LightBox *box = list->boxes;
+            for (int i = 0; i < count; i++, box++) {
+                if (box->type > 0 && box->type < 2) {
+                    Mat44A matrix;
+                    Vfpu_Mat4Identity(&matrix);
+                    sceVfpuMatrix4RotY(&matrix, &matrix, box->yaw);
+                    func_08998CAC(&matrix, &matrix, &box->position);
+                    if (Box_ContainsPoint(&pos, &box->lo, &box->hi, &matrix)) {
+                        boxColor = box->color;
+                        inBox = true;
                     }
                 }
             }
         }
     }
     if ((actor->options & 0x8000) && !Event_IsActive()) {
-        Cu c;
-        int t = actor->safeTime % 40;
-        if (t < 20) {
-            k = t / 20.0f;
-            to = 0xFF969696;
+        ActorColor mixed;
+        int phase = actor->safeTime % 40;
+        if (phase < 20) {
+            rate = phase / 20.0f;
+            target = 0xFF969696;
         } else {
-            k = 1.0f - (t - 20) / 20.0f;
-            to = 0xFF00C8C8;
+            rate = 1.0f - (phase - 20) / 20.0f;
+            target = 0xFF00C8C8;
         }
-        k *= 0.15f;
-        c.c.r = (int)((unsigned)(cur >> 0 & 0xFF) + (int)((to >> 0 & 0xFF) - (unsigned)(cur >> 0 & 0xFF)) * k);
-        c.c.g = (int)((unsigned)(cur >> 8 & 0xFF) + (int)((to >> 8 & 0xFF) - (unsigned)(cur >> 8 & 0xFF)) * k);
-        c.c.b = (int)((unsigned)(cur >> 16 & 0xFF) + (int)((to >> 16 & 0xFF) - (unsigned)(cur >> 16 & 0xFF)) * k);
-        c.c.a = 255;
-        SetColor(actor, c.v);
+        rate *= 0.15f;
+        Mix(mixed, color, target, rate);
+        SetColor(actor, mixed.v);
     } else {
-        Cu c;
-        int ok = 1;
-        Obj *o = FieldObj_FindNearest(((Vec3A *)&actor->position), 0x40001000, 0x10000, &dist);
-        if (o) {
-            int fl = o->flags;
-            if ((fl & 0x1000) && (fl & 0x20)) ok = 0;
-            else if ((fl & 0x40000000) && !(fl & 0x20)) ok = 0;
-            if (dist < 1.25f && ok) {
-                if (fl & 0x1000) to = 0xFFDCDCDC; else to = 0xFF9BDCDC;
-                c.c.r = (int)((unsigned)(cur >> 0 & 0xFF) + (int)((to >> 0 & 0xFF) - (unsigned)(cur >> 0 & 0xFF)) * 0.15f);
-                c.c.g = (int)((unsigned)(cur >> 8 & 0xFF) + (int)((to >> 8 & 0xFF) - (unsigned)(cur >> 8 & 0xFF)) * 0.15f);
-                c.c.b = (int)((unsigned)(cur >> 16 & 0xFF) + (int)((to >> 16 & 0xFF) - (unsigned)(cur >> 16 & 0xFF)) * 0.15f);
-                c.c.a = 255;
-                SetColor(actor, c.v);
+        ActorColor mixed;
+        int usable = 1;
+        FieldObj *obj = FieldObj_FindNearest(((Vec3A *)&actor->position), 0x40001000, 0x10000, &dist);
+        if (obj) {
+            int flags = obj->flags;
+            if ((flags & 0x1000) && (flags & 0x20)) usable = 0;
+            else if ((flags & 0x40000000) && !(flags & 0x20)) usable = 0;
+            if (dist < 1.25f && usable) {
+                if (flags & 0x1000) target = 0xFFDCDCDC; else target = 0xFF9BDCDC;
+                Mix(mixed, color, target, 0.15f);
+                SetColor(actor, mixed.v);
                 goto out;
             }
         }
-        if (hit) {
-            if (aw != cur) {
-                to = aw;
-                c.c.r = (int)((unsigned)(cur >> 0 & 0xFF) + (int)((to >> 0 & 0xFF) - (unsigned)(cur >> 0 & 0xFF)) * 0.15f);
-                c.c.g = (int)((unsigned)(cur >> 8 & 0xFF) + (int)((to >> 8 & 0xFF) - (unsigned)(cur >> 8 & 0xFF)) * 0.15f);
-                c.c.b = (int)((unsigned)(cur >> 16 & 0xFF) + (int)((to >> 16 & 0xFF) - (unsigned)(cur >> 16 & 0xFF)) * 0.15f);
-                c.c.a = 255;
-                SetColor(actor, c.v);
+        if (inBox) {
+            if (boxColor != color) {
+                target = boxColor;
+                Mix(mixed, color, target, 0.15f);
+                SetColor(actor, mixed.v);
             }
-        } else if (cur != BgField_GetBaseAmbient()) {
-            int w = BgField_GetBaseAmbient();
-            c.c.r = (int)((unsigned)(cur >> 0 & 0xFF) + (int)((w >> 0 & 0xFF) - (unsigned)(cur >> 0 & 0xFF)) * 0.15f);
-            c.c.g = (int)((unsigned)(cur >> 8 & 0xFF) + (int)((w >> 8 & 0xFF) - (unsigned)(cur >> 8 & 0xFF)) * 0.15f);
-            c.c.b = (int)((unsigned)(cur >> 16 & 0xFF) + (int)((w >> 16 & 0xFF) - (unsigned)(cur >> 16 & 0xFF)) * 0.15f);
-            c.c.a = 255;
-            SetColor(actor, c.v);
+        } else if (color != BgField_GetBaseAmbient()) {
+            int ambient = BgField_GetBaseAmbient();
+            Mix(mixed, color, ambient, 0.15f);
+            SetColor(actor, mixed.v);
         }
     }
     out:;

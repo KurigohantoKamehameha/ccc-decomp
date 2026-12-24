@@ -14,7 +14,10 @@ typedef struct DesignPart {
 } DesignPart;
 
 typedef struct DesignMarker {
-    int pad0[10];
+    Vec3WA position;
+    Vec3WA rotation;
+    int f20;
+    float height;
     int id;
     int flags;
     int pad30[8];
