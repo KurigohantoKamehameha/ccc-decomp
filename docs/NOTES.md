@@ -1282,3 +1282,16 @@ patch there first (`git checkout gcc-3.3.3 -- gcc`, then `git apply` the new one
   returns. strround is SN's own.
 - `-fsched-spec-load` (PSP GCC build) moves loads above a branch. sceGuCopyImage goes from 29 to 15 misplaced instructions with it,
   so try it on gu functions that load a global before an early return.
+
+## Session 49: labels and delay slots in GCC code
+
+- A repeated `addu v1, v0, zero` right after a branch that already set it, or a delay slot filled from the fall-through instead of
+  the branch target, means there is a label at that point in the source. GCC only removes the copy when no label is in between.
+  `goto` to a shared `return r;`, and separate `if (p == 0) goto skip;` tests, gave the last two words of func_08980DCC.
+- `if (a || c)` on two plain registers is merged into one test (`slti; sltu; or`). Separate branches need separate `if`s.
+- The type of a local's scope matters for registers: `char c` declared in each block, with the loop index shared, gave the right
+  saved registers in the same function.
+- Sony's GCC has switches of its own; `cc1 --help` lists them. `-mmadd` turns on `mult; madd`, which the ADPCM decoder at
+  0x0899A948 uses.
+- Extra register copies after `seh` or `sll` in the sound library come from small `static inline` helpers that take or return
+  `short`.
