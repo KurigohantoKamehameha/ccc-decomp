@@ -20,15 +20,31 @@ code is on each side. "Unnamed fields" counts names such as `f1C`, once per file
 
 | Packet | Range (end not included) | Contents | Unnamed functions | Files with their own structs | Unnamed fields | Status |
 |---|---|---|---|---|---|---|
-| B1 | 088BD700-088D5C00 | Dungeon UI | 234 | 239 | 682 | in progress |
-| B2 | 088D5C00-088E0000 | Events and field gimmicks | 169 | 126 | 271 | in progress |
-| B3 | 088E0000-08900000 | Engine: heaps, fonts, text, textures, camera, models | 420 | 327 | 747 | in progress |
-| B4 | 08900000-0891A000 | Engine: files, pad, sound, movies, saves | 391 | 307 | 484 | in progress |
-| B5 | 0891A000-0893AE00 | Script opcodes and script VM | 36 | 74 | 351 | in progress |
-| B6 | 0893AE00-08959000 | Dialog box, 3D asset loaders, backlog | 581 | 327 | 768 | in progress |
-| B7 | 08959000-0896DDD4 | Field and dungeon runtime, game flow | 479 | 208 | 558 | in progress |
-| B8 | 0899EFF8-089A67AC | List and Task template instances | 336 | 234 | 131 | in progress |
+| B1 | 088BD700-088D5C00 | Dungeon UI | 234 | 239 | 682 | done: 9 / 111 / 413 left |
+| B2 | 088D5C00-088E0000 | Events and field gimmicks | 169 | 126 | 271 | done: 6 / 64 / 142 left |
+| B3 | 088E0000-08900000 | Engine: heaps, fonts, text, textures, camera, models | 420 | 327 | 747 | done: 12 / 153 / 423 left |
+| B4 | 08900000-0891A000 | Engine: files, pad, sound, movies, saves | 391 | 307 | 484 | done: 4 / 148 / 227 left |
+| B5 | 0891A000-0893AE00 | Script opcodes and script VM | 36 | 74 | 351 | done: 1 / 40 / 262 left |
+| B6 | 0893AE00-08959000 | Dialog box, 3D asset loaders, backlog | 581 | 327 | 768 | done: 66 / 214 / 555 left |
+| B7 | 08959000-0896DDD4 | Field and dungeon runtime, game flow | 479 | 208 | 558 | done: 57 / 113 / 413 left |
+| B8 | 0899EFF8-089A67AC | List and Task template instances | 336 | 234 | 131 | done: 20 / 79 / 128 left |
 | | | **Total** | **2646** | **1842** | **3992** | |
+
+The counts in range B are from the start of the work; Status gives what is left in the same three columns (in total 175 functions,
+922 files and 2563 field uses). What is left is there for a reason, and none of it blocks work on other packets:
+
+- Functions still called `func_...` have no string, caller or data that proves what they do.
+- Private structs stay where inline methods, constructors, bit-fields or templates decide the match, where the shared type gives
+  different code, or where nothing shows which shared type the object is.
+- Fields still called `f1C` are only cleared, copied or passed on in the matched code. About three quarters of them are in private structs.
+
+Shared types from range B that range A can use too: `game_camera.h` (`g_Camera` points to a `GameCamera`, which contains a `Camera`),
+`script_context.h` (`g_ScriptContext`), `field_scene.h`, `field_obj.h`, `effect.h`, `event.h`, `event_res.h`, `model.h` with
+`model_data.h` (the file) and `model_parts.h` (draw lists and tweens), `render_task.h`, `mob_layout.h`, `gfx_cmds.h`, `gfx_vertex.h`,
+`color.h`, `key_anim.h`, `value_anims.h` and `screen_state.h`.
+
+Names corrected on the way, in case old notes still use them: a model's *textures* were called materials and its *materials* shapes; an
+effect's rotation and scale were swapped; and five lists in `EventRes` were named after the wrong kind of file.
 
 Range B skips the libraries (0896DDD4-0899EFF8). B8 is mostly copies of a few templates. The line between B3 and B4 is
 approximate: finish the file you are in.
