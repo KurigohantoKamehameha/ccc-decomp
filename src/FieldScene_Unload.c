@@ -64,20 +64,20 @@ void FieldScene_Unload(FieldScene *m)
     GameCamera_Reset(g_Camera);
     m->flags = 0;
     m->redEnemyWins = 0;
-    m->battleId = -1;
-    m->battleFlags = 0;
+    m->battle.battleId = -1;
+    m->battle.flags = 0;
     for (i = 0; i < 4; i++) {
-        m->slotIds[i] = -1;
-        m->paramIds[i] = -1;
-        m->unitParams[i] = 0;
-        m->f198[i] = -1;
-        m->modelVariants[i] = 1;
-        m->costumes[i] = -1;
-        m->paramOffsets[i] = 0;
+        m->battle.slotIds[i] = -1;
+        m->battle.paramIds[i] = -1;
+        m->battle.unitParams[i] = 0;
+        m->battle.f38[i] = -1;
+        m->battle.modelVariants[i] = 1;
+        m->battle.costumes[i] = -1;
+        m->battle.paramOffsets[i] = 0;
     }
-    m->battleArea = 0x82;
-    m->turnLimit = 0;
-    m->outcome = 0;
-    m->actionCount = 0;
-    m->perfectFlags = 0;
+    m->battle.battleArea = 0x82;
+    m->battle.turnLimit = 0;
+    m->battle.outcome = 0;
+    m->battle.actionCount = 0;
+    m->battle.perfectFlags = 0;
 }

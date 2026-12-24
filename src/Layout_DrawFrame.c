@@ -32,7 +32,7 @@ int Layout_DrawFrame(struct Obj3CE *a0, struct MobPart *a1, int a2, int a3, floa
                 if (a3) {
                     Layout_DrawPart(a0, e, a2, *q, f0, f1);
                 } else {
-                    Layout_DrawPart(a0, e, e->color, *q, f0, f1);
+                    Layout_DrawPart(a0, e, e->color.word, *q, f0, f1);
                 }
                 if (cbs) {
                     if (cbs[*q]) {

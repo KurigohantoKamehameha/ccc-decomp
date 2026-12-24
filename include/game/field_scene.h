@@ -4,6 +4,7 @@
 #include "game/vec.h"
 
 #include "game/script_state.h"
+#include "game/battle_param.h"
 
 typedef struct FieldScene {
     char pad0[0x4];
@@ -27,20 +28,7 @@ typedef struct FieldScene {
     void * screenTask;
     char pad7C[0x4];
     Script script;
-    int battleId;
-    int battleFlags;
-    int slotIds[4];
-    int paramIds[4];
-    int paramOffsets[4];
-    int f198[4];
-    int modelVariants[4];
-    int costumes[4];
-    int battleArea;
-    int turnLimit;
-    int outcome;
-    int actionCount;
-    int perfectFlags;
-    int unitParams[4];
+    BattleParam battle;
     int f1EC;
     unsigned char skipNext;
     unsigned char padToggle;

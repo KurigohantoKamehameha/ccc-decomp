@@ -22,7 +22,7 @@ void sceVfpuMatrix4RotY(Mat44A *, const Mat44A *, float);
 void sceVfpuMatrix4RotZ(Mat44A *, const Mat44A *, float);
 void func_08998CAC(Mat44A *, const Mat44A *, const Vec4A *);
 void *memcpy(void *, const void *, unsigned int);
-static inline void Apply4(Mob *o, MobPart *p, Key *k, Head *h, int i, int t) { if (Mob_SampleTrack(o, &k[i], h, i, t, 0)) { p->imageIndex = ((Key *)o->keys)[i].imageIndex; p->drawOrder = ((Key *)o->keys)[i].drawOrder; p->color = ((Key *)o->keys)[i].color; } }
+static inline void Apply4(Mob *o, MobPart *p, Key *k, Head *h, int i, int t) { if (Mob_SampleTrack(o, &k[i], h, i, t, 0)) { p->imageIndex = ((Key *)o->keys)[i].imageIndex; p->drawOrder = ((Key *)o->keys)[i].drawOrder; p->color.word = ((Key *)o->keys)[i].color; } }
 Entry *Mob_StartAnim(Mob *o, int pack, int id, int frame) {
     Script *m = o->layout;
     Entry *e = 0;

@@ -1,12 +1,9 @@
 #include "game/actor.h"
+#include "game/area_shape.h"
+#include "game/field_obj.h"
 
 extern "C" {
 
-
-struct FieldObj {
-    char pad00[0xF4];
-    int linkId;
-};
 
 struct Node {
     void *data;
@@ -36,16 +33,9 @@ struct FieldList {
     FieldNodeList list;
 };
 
-struct Target {
-    int flags;
-    void *shape;
-    FieldObj *fieldObj;
-    Actor *owner;
-};
-
 extern ActorMgr g_ActorMgr;
 extern FieldList *g_FieldObjLists[4];
-Target *AreaShape_FindById(int);
+AreaShape *AreaShape_FindById(int);
 
 void AreaShape_LinkObjects(void) {
     Node *it;
@@ -53,7 +43,7 @@ void AreaShape_LinkObjects(void) {
         for (it = g_ActorMgr.lists[i].Begin(); it != g_ActorMgr.lists[i].End(); it = it->next) {
             Actor *a = (Actor *)it->data;
             if (a->linkId != -1) {
-                Target *t = AreaShape_FindById(a->linkId);
+                AreaShape *t = AreaShape_FindById(a->linkId);
                 if (t) t->owner = a;
             }
         }
@@ -61,8 +51,8 @@ void AreaShape_LinkObjects(void) {
     for (int j = 0; j < 4; j++) {
         for (it = g_FieldObjLists[j]->list.Begin(); it != g_FieldObjLists[j]->list.End(); it = it->next) {
             FieldObj *o = (FieldObj *)it->data;
-            if (o->linkId != -1) {
-                Target *t = AreaShape_FindById(o->linkId);
+            if (o->markerId != -1) {
+                AreaShape *t = AreaShape_FindById(o->markerId);
                 if (t) t->fieldObj = o;
             }
         }

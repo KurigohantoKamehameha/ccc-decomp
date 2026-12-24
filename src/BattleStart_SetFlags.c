@@ -1,8 +1,9 @@
-struct T { int w0; unsigned int flags; int w[25]; int turnLimit; int x[7]; };
-void Field_GetBattleParam(struct T *); void Field_SetBattleParam(struct T *);
+#include "game/battle_param.h"
+
+void Field_GetBattleParam(BattleParam *); void Field_SetBattleParam(BattleParam *);
 void BattleStart_SetFlags(int a)
 {
-    struct T t, u;
+    BattleParam t, u;
     Field_GetBattleParam(&u);
     t = u;
     switch (a) {

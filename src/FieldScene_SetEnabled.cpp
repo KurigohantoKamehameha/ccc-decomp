@@ -70,7 +70,7 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
         Actor *me = Actor_FindByKind(0);
         if (me) {
             int anim = 0;
-            if (self->outcome == 1) {
+            if (self->battle.outcome == 1) {
                 if ((*(u32 *)&g_GameState.flags) & 0x2000) {
                     if (g_Save.servantHp <= 0) g_Save.servantHp = 1;
                 } else {
@@ -78,7 +78,7 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
                     anim = 0x11;
                     FieldStatus_Remove(3);
                 }
-            } else if (self->outcome == 2) {
+            } else if (self->battle.outcome == 2) {
                 Actor *o;
                 me->blinkTime = 150;
                 if (!((*(u32 *)&g_GameState.flags) & 0x2000)) me->aiEvents |= 0x40000000;
@@ -114,15 +114,15 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
                             hit = 1;
                         }
                         if (!hit) {
-                            if (self->battleFlags & 0x8000) {
-                                self->battleFlags &= ~0x8000;
+                            if (self->battle.flags & 0x8000) {
+                                self->battle.flags &= ~0x8000;
                                 me->aiEvents |= 0x4000000;
                             } else {
                                 if (!Actor_CompareLevel(t, o)) me->aiEvents |= 4;
                                 else me->aiEvents |= 1;
                             }
-                            if (self->battleFlags & 0x200000) {
-                                self->battleFlags &= ~0x200000;
+                            if (self->battle.flags & 0x200000) {
+                                self->battle.flags &= ~0x200000;
                                 me->aiEvents |= 0x8000000;
                             }
                         }
@@ -149,7 +149,7 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
             int hp = 0;
             Actor *o = Actor_FindByKind(2);
             if (o) {
-                if (!self->outcome) {
+                if (!self->battle.outcome) {
                     anim = 0x11;
                     if (!((*(u32 *)&g_GameState.flags) & 0x2000)) hp = 150;
                 } else {
@@ -167,8 +167,8 @@ void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip)
         } else {
             Actor *o = Actor_FindByKind(kind);
             if (o) {
-                if (self->outcome) o->safeTime = 0;
-                if (!(o->flags & 0x20000000) && !self->outcome) {
+                if (self->battle.outcome) o->safeTime = 0;
+                if (!(o->flags & 0x20000000) && !self->battle.outcome) {
                     int id;
                     if (o->assetFlags & 1) {
                         o->stateFlags |= 0x200;

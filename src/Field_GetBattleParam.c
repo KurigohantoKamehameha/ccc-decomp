@@ -1,20 +1,14 @@
 #include "game/funcs.h"
-typedef struct S {
-    int battleId, flags;
-    int slotIds[4], paramIds[4], paramOffsets[4], f38[4], modelVariants[4], costumes[4];
-    int battleArea, turnLimit;
-    int outcome[3];
-    int unitParams[4];
-} S;
-S Field_GetBattleParam(void)
+#include "game/battle_param.h"
+BattleParam Field_GetBattleParam(void)
 {
-    S s;
+    BattleParam s;
     int p = Field_Get();
     int k;
     if (p == 0) {
-        s.outcome[0] = 0;
-        s.outcome[1] = 0;
-        s.outcome[2] = 0;
+        s.outcome = 0;
+        s.actionCount = 0;
+        s.perfectFlags = 0;
         s.battleId = -1;
         s.flags = 0;
         for (k = 0; k < 4; k++) {
@@ -30,5 +24,5 @@ S Field_GetBattleParam(void)
         s.turnLimit = 0;
         return s;
     }
-    return *(S *)(p + 0x160);
+    return *(BattleParam *)(p + 0x160);
 }

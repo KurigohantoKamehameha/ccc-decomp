@@ -1,5 +1,11 @@
-struct X { char pad[0x160]; };
-struct B { int a; unsigned int flags; };
-struct D : X, B {};
-extern "C" D *Field_Get();
-extern "C" void FieldTrap_SetZoneOn(void){ D *d = Field_Get(); if (d) { B *b = d; if (b) b->flags |= 0x100000; } }
+#include "game/field_scene.h"
+
+extern "C" FieldScene *Field_Get(void);
+
+extern "C" void FieldTrap_SetZoneOn(void) {
+    FieldScene *scene = Field_Get();
+    if (scene) {
+        BattleParam *param = &scene->battle;
+        if (param) param->flags |= 0x100000;
+    }
+}

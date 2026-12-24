@@ -1,6 +1,8 @@
 #ifndef GAME_MOB_PART_H
 #define GAME_MOB_PART_H
 
+#include "game/mob.h"
+
 typedef struct MobPart {
     unsigned int flags;
     int frame;
@@ -29,10 +31,12 @@ typedef struct MobPart {
     float baseZ;
     char pad7C[0x18];
     float scaleX;
-    char pad98[0x18];
+    float baseScaleX;
+    char pad9C[0x14];
     float scaleY;
-    char padB4[0xD0];
-    int color;
+    float baseScaleY;
+    char padB8[0xCC];
+    LayoutColor color;
     char pad188[0x18];
     float mtx[16];
 } MobPart;

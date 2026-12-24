@@ -1,8 +1,7 @@
 #include "game/battle.h"
+#include "game/battle_param.h"
 
 extern "C" {
-struct Arg { int w[35]; };
-struct Cfg { int f50, f54, f58[4], f68[4], f78[4], f88[4], f98[4], fA8[4], fB8, fBC, fC0, fC4, fC8, fCC[4]; };
 extern void *g_RootTask;
 extern void *g_Camera;
 void Field_SetEnabled(int, int);
@@ -14,7 +13,7 @@ void GameCamera_HaltShake(void *);
 void Battle_OpenEffects(Battle *);
 void Battle_ResetCmds(Battle *);
 void Battle_SetChain(Battle *, int);
-void Battle_Init(Battle *battle, Arg *arg)
+void Battle_Init(Battle *battle, BattleParam *arg)
 {
     Field_SetEnabled(0, 1);
     Task_AddChild(g_RootTask, battle);
@@ -41,7 +40,7 @@ void Battle_Init(Battle *battle, Arg *arg)
     }
     battle->battleArea = 0x82;
     battle->turnLimit = 0;
-    *(Arg *)&battle->battleId = *arg;
+    *(BattleParam *)&battle->battleId = *arg;
     battle->outcome = 0;
     battle->actionCount = 0;
     battle->perfectFlags = 0;

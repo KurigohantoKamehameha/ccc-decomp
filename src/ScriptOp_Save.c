@@ -1,12 +1,10 @@
 #include "game/game_camera.h"
 #include "game/script.h"
 #include "game/script_task.h"
+#include "game/save.h"
 void ScriptTask_Init(ScriptTask *t);
-typedef struct GameState GameState;
-struct GameState { int pauseMode; unsigned int flags; };
 typedef struct GameCamera GameCamera;
 
-GameState g_GameState;
 GameCamera *g_Camera;
 char D_08A1DDA8[1];
 void *Mem_New(int);

@@ -67,7 +67,7 @@ extern "C" int Treasure_Open(int unused, int a1) {
         if (r == 2) res = Treasure_GetMessageKind(e->itemKind, e->itemId, 1);
         else res = Treasure_GetMessageKind(e->itemKind, e->itemId, 0);
     }
-    FieldObj *fo = ((FieldObj *)obj->fieldObj);
+    FieldObj *fo = obj->fieldObj;
     if (FieldObj_IsRareTreasure(fo)) {
         Flag_SetRareTreasure(e->flagId);
         Var_AddClamp(0x4F, 1, 0, 9999999);
@@ -75,7 +75,7 @@ extern "C" int Treasure_Open(int unused, int a1) {
         Flag_SetTreasure(e->flagId);
     }
     Treasure_SetTextVars(e->itemKind, e->itemId, e->amount);
-    ((FieldObj *)obj->fieldObj)->flags |= 0x40020;
+    obj->fieldObj->flags |= 0x40020;
     AreaShape_Delete(obj);
     Actor *act = Actor_FindByKind(0);
     eq = Equip_Find(e->itemKind, e->itemId);

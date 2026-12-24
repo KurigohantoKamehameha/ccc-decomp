@@ -17,22 +17,22 @@ FieldScene *FieldScene_Ctor(FieldScene *o, unsigned char k)
     o->redEnemyWins = 0;
     o->screenTask = 0;
     Script_Init(((char *)&o->script));
-    o->outcome = 0;
-    o->actionCount = 0;
-    o->perfectFlags = 0;
-    o->battleId = -1;
-    o->battleFlags = 0;
+    o->battle.outcome = 0;
+    o->battle.actionCount = 0;
+    o->battle.perfectFlags = 0;
+    o->battle.battleId = -1;
+    o->battle.flags = 0;
     for (i = 0; i < 4; i++) {
-        o->slotIds[i] = -1;
-        o->paramIds[i] = -1;
-        o->unitParams[i] = 0;
-        o->f198[i] = -1;
-        o->modelVariants[i] = 1;
-        o->costumes[i] = -1;
-        o->paramOffsets[i] = 0;
+        o->battle.slotIds[i] = -1;
+        o->battle.paramIds[i] = -1;
+        o->battle.unitParams[i] = 0;
+        o->battle.f38[i] = -1;
+        o->battle.modelVariants[i] = 1;
+        o->battle.costumes[i] = -1;
+        o->battle.paramOffsets[i] = 0;
     }
-    o->battleArea = 0x82;
-    o->turnLimit = 0;
+    o->battle.battleArea = 0x82;
+    o->battle.turnLimit = 0;
     o->f1EC = 0;
     o->skipNext = k;
     o->padToggle = 0;

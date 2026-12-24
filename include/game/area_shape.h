@@ -2,12 +2,16 @@
 #define GAME_AREA_SHAPE_H
 
 #include "game/vec.h"
+#include "game/dlist.h"
+
+struct FieldObj;
 
 typedef struct AreaShape {
     int flags;
     void *shape;
-    int fieldObj;
+    struct FieldObj *fieldObj;
     void *owner;
+    DListNode node;
 } AreaShape;
 
 typedef struct AreaShapeNode {
