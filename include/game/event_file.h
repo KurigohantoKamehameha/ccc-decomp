@@ -47,4 +47,24 @@ typedef struct EventMotion {
     int id;
 } EventMotion;
 
+typedef struct EventMotionStart {
+    int actorId;
+    int slot;
+    int motionId;
+    unsigned char loop;
+} EventMotionStart;
+
+typedef struct EventLoadCmd {
+    int type;
+    char data[0x3C];
+    int charaId;
+    int variant;
+} EventLoadCmd;
+
+typedef struct EventLoadList {
+    int count;
+    char pad4[0xC];
+    EventLoadCmd cmds[1];
+} EventLoadList;
+
 #endif

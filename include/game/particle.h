@@ -59,4 +59,11 @@ typedef struct Particle {
     char pad244[0xC];
 } Particle;
 
+typedef struct ParticlePool {
+    Particle *items;
+    int capacity;
+    int count;
+    int last;
+} ParticlePool;
+
 #endif

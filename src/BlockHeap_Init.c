@@ -1,54 +1,30 @@
-struct B;
-struct A {
-    int size;
-    int isExternal;
-    int freeSize;
-    int head;
-    char pad10[0xC];
-    int headSize;
-    unsigned char headMagic;
-    unsigned char headFlags;
-    char pad22[0x36];
-    struct B *headNext;
-    struct B *headPrev;
-    int *current;
-};
-struct B {
-    unsigned int guard0;
-    unsigned int guard1;
-    unsigned int guard2;
-    unsigned int guard3;
-    int size;
-    unsigned char magic;
-    unsigned char flags;
-    char pad16[0x32];
-    struct A *owner;
-    int *next;
-    int *prev;
-};
+#include "game/block_heap.h"
+
+
+
 void *memset(void *, int, int);
-int BlockHeap_Init(struct A *a, struct B *b, int size, int p3) {
-    struct A *pa = a; struct B *pb = b;
+int BlockHeap_Init(struct BlockHeap *a, struct BlockHeapBlock *b, int size, int p3) {
+    struct BlockHeap *pa = a; struct BlockHeapBlock *pb = b;
     memset(pb, 0xCD, size);
     if (!pb) return 0;
     a->size = size;
     a->freeSize = size;
     a->isExternal = p3;
-    a->headSize = 0x54;
-    a->headMagic = 0xB3;
-    a->headFlags = 1;
-    a->headPrev = pb;
-    a->headNext = pb;
-    a->current = &a->head;
+    a->head.size = 0x54;
+    a->head.magic = 0xB3;
+    a->head.flags = 1;
+    a->head.prev = pb;
+    a->head.next = pb;
+    a->current = &a->head.guard[0];
     pb->size = size;
     pb->magic = 0xB3;
     pb->flags = 0;
-    pb->prev = &a->head;
-    pb->next = &a->head;
+    pb->prev = &a->head.guard[0];
+    pb->next = &a->head.guard[0];
     pb->owner = a;
-    pb->guard0 = 0xCDCDCDCD;
-    pb->guard1 = 0xCDCDCDCD;
-    pb->guard2 = 0xCDCDCDCD;
-    pb->guard3 = 0xCDCDCDCD;
+    pb->guard[0] = 0xCDCDCDCD;
+    pb->guard[1] = 0xCDCDCDCD;
+    pb->guard[2] = 0xCDCDCDCD;
+    pb->guard[3] = 0xCDCDCDCD;
     return 1;
 }

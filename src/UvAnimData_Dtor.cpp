@@ -1,7 +1,6 @@
 #include "game/uv_anim_data.h"
 #include "game/funcs.h"
-struct K { float frameCount; float frameTime; };
-
+#include "game/anim_timing.h"
 extern "C" char FileBuffer_vtable[];
 extern "C" void UvAnimData_Release(UvAnimData*);
 extern "C" void FileBuffer_Dtor(UvAnimData*, int);

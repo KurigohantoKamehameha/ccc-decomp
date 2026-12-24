@@ -1,10 +1,10 @@
 #include "game/save.h"
 #include "game/vec.h"
-
+#include "game/collision.h"
 extern "C" {
 typedef struct Cell { int n; int v[6]; } Cell;
-typedef struct Map { int pad0[9]; short w, h; float ox, oz; } Map;
-typedef struct Grid { int f0; Map *map; int pad8[3]; int count; int pad18[2]; Cell *cells; } Grid;
+
+typedef struct Grid { int f0; CollisionMesh *map; int pad8[3]; int count; int pad18[2]; Cell *cells; } Grid;
 typedef struct Own { int pad[3]; Grid *grid; } Own;
 
 extern GameState g_GameState;
@@ -15,10 +15,10 @@ int DungeonMap_IsBetween(Own *o, Vec3 *p, Vec3 *a, Vec3 *b)
     if (!(((int)g_GameState.flags) & 0x40)) return 0;
     Grid *grid = o->grid;
     if (!grid) return 0;
-    Map *map = grid->map;
+    CollisionMesh *map = grid->map;
     if (!map) return 0;
-    float ox = map->ox, oz = map->oz;
-    int w = map->w, h = map->h;
+    float ox = map->originX, oz = map->originZ;
+    int w = map->width, h = map->depth;
     int x, z;
     CELL(p)
     Cell *cells = grid->cells;

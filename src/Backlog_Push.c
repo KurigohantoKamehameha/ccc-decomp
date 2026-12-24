@@ -1,17 +1,15 @@
 #include "game/backlog.h"
-
-typedef struct Q { int head; int cap; int count; int pad[2]; int data[1]; } Q;
-
+#include "game/backlog_buffer.h"
 void Backlog_Push(Backlog *o, int a, int b)
 {
-    Q *q = o->log;
-    int *d = q->data;
-    int *e = d + q->cap;
+    BacklogBuffer *q = o->log;
+    int *d = q->lines;
+    int *e = d + q->capacity;
     d[q->head] = a;
     e[q->head] = b;
     q->head++;
     q->count++;
-    if (q->count > q->cap) q->count = q->cap;
-    q->head &= q->cap - 1;
+    if (q->count > q->capacity) q->count = q->capacity;
+    q->head &= q->capacity - 1;
     o->state = 1;
 }

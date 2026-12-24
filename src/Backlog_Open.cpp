@@ -1,12 +1,9 @@
 #include "game/vec.h"
 #include "game/backlog.h"
+#include "game/backlog_buffer.h"
 extern "C" {
 
-struct Log {
-    int total, cap, count;
-    int f0C, f10;
-    const char *lines[1];
-};
+
 
 struct Res {
     char pad00[0x780];
@@ -47,8 +44,8 @@ static inline void PlaySe(int id, bool ch) {
 }
 
 extern "C" void Backlog_Open(Backlog *s) {
-    if (!((Log *)s->log)) return;
-    int n = ((Log *)s->log)->count;
+    if (!((BacklogBuffer *)s->log)) return;
+    int n = ((BacklogBuffer *)s->log)->count;
     switch (s->state) {
     case 1:
         if (n - 1 <= 0) return;
@@ -65,27 +62,27 @@ extern "C" void Backlog_Open(Backlog *s) {
     EffectSystem_SetPaused(1);
     s->step = 10;
     s->scrollMax = 0.0f;
-    Log *log = ((Log *)s->log);
+    BacklogBuffer *log = ((BacklogBuffer *)s->log);
     const char **lines = log->lines;
     int idx, cnt;
     switch (s->state) {
     case 1: {
         int v = log->count;
-        idx = log->total - 2;
+        idx = log->head - 2;
         cnt = v - 1;
         break;
     }
     case 2:
-        idx = log->total - 3;
+        idx = log->head - 3;
         cnt = log->count - 2;
         break;
     default:
         cnt = log->count;
-        idx = log->total - 1;
+        idx = log->head - 1;
         break;
     }
     for (int i = 0; i < cnt; i++, idx--) {
-        const char **p = &lines[idx & (((Log *)s->log)->cap - 1)];
+        const char **p = &lines[idx & (((BacklogBuffer *)s->log)->capacity - 1)];
         if (*p) {
             int lc = 0;
             int len;

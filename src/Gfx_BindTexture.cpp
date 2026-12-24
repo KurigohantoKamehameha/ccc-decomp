@@ -1,10 +1,10 @@
 #include "game/tex_ref.h"
-
+#include "game/palette.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
-typedef struct Clut { unsigned short mode; short pad2; int f4, f8; void *data; } Clut;
-typedef struct Tex { int pad0[3]; Clut *clut; } Tex;
+
+typedef struct Tex { int pad0[3]; Palette *clut; } Tex;
 
 extern int g_CurrentBlend;
 extern int g_RecolorMode;
@@ -23,13 +23,13 @@ void Gfx_BindTexture(TexRef *o, int mode) {
             if (g_RecolorMode != -1) {
                 void *p = func_089966EC(0x10, TexRef_GetClutSize(o));
                 if (p) {
-                    if (o->flags & 4) Gfx_RecolorClut(((Tex *)o->texture), 0xFF, p, ((Tex *)o->texture)->clut->data);
-                    sceGuClutMode(((Tex *)o->texture)->clut->mode, 0, 0xFF, 0);
+                    if (o->flags & 4) Gfx_RecolorClut(((Tex *)o->texture), 0xFF, p, ((Tex *)o->texture)->clut->colors);
+                    sceGuClutMode(((Tex *)o->texture)->clut->format, 0, 0xFF, 0);
                     sceGuClutLoad(TexRef_GetClutBlocks(o), p);
                 }
             } else {
-                sceGuClutMode(((Tex *)o->texture)->clut->mode, 0, 0xFF, mode & 0xFF);
-                sceGuClutLoad(TexRef_GetClutBlocks(o), ((Tex *)o->texture)->clut->data);
+                sceGuClutMode(((Tex *)o->texture)->clut->format, 0, 0xFF, mode & 0xFF);
+                sceGuClutLoad(TexRef_GetClutBlocks(o), ((Tex *)o->texture)->clut->colors);
             }
         } else if (!(o->flags & 2)) {
             if (o->flags & 1) {

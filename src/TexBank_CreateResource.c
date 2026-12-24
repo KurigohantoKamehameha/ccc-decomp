@@ -1,15 +1,6 @@
 #include "game/texture.h"
 
-typedef struct {
-    int format;
-    int dimensions;
-    int bufferWidth;
-    int size;
-    void *data;
-    int f14;
-    int f18;
-    int f1C;
-} SubA;
+
 typedef struct {
     int format;
     int size;
@@ -40,19 +31,19 @@ Texture *TexBank_CreateResource(Texture *a0) {
         return 0;
     }
     memset(dst, 0, 0x10);
-    dst->image = (SubA *)Edram_New(a0->imageCount * 0x20, D_089BE460, 0x309);
-    if (!((SubA *)dst->image)) {
+    dst->image = (TexImage *)Edram_New(a0->imageCount * 0x20, D_089BE460, 0x309);
+    if (!((TexImage *)dst->image)) {
         TexBank_DeleteResource(dst);
         return 0;
     }
-    memset(((SubA *)dst->image), 0, a0->imageCount * 0x20);
+    memset(((TexImage *)dst->image), 0, a0->imageCount * 0x20);
     dst->imageCount = a0->imageCount;
     dst->paletteCount = a0->paletteCount;
-    if (((SubA *)dst->image)) {
+    if (((TexImage *)dst->image)) {
         for (i = 0; i < a0->imageCount; i++) {
-            memcpy(&((SubA *)dst->image)[i], &((SubA *)a0->image)[i], 0x20);
-            ((SubA *)dst->image)[i].data = Edram_New(((SubA *)a0->image)[i].size, D_089BE460, 0x31A);
-            if (((SubA *)dst->image)[i].data) { memcpy(((SubA *)dst->image)[i].data, ((SubA *)a0->image)[i].data, ((SubA *)a0->image)[i].size); } else { err = 1; break; }
+            memcpy(&((TexImage *)dst->image)[i], &((TexImage *)a0->image)[i], 0x20);
+            ((TexImage *)dst->image)[i].data = Edram_New(((TexImage *)a0->image)[i].size, D_089BE460, 0x31A);
+            if (((TexImage *)dst->image)[i].data) { memcpy(((TexImage *)dst->image)[i].data, ((TexImage *)a0->image)[i].data, ((TexImage *)a0->image)[i].size); } else { err = 1; break; }
         }
         if (!err) {
             if (a0->paletteCount) {

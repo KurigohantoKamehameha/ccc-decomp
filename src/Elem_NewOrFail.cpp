@@ -4,25 +4,25 @@
 extern "C" {
 #endif
 
-typedef struct Mgr { Emitter *elems; int max; int count; int cursor; } Mgr;
-extern Mgr g_EmitterPool;
+
+extern EmitterPool g_EmitterPool;
 void Emitter_Clear(Emitter *);
 static inline void SetId(Emitter *e, short id) { e->id = id; }
 Emitter *Elem_NewOrFail(void) {
-    if (g_EmitterPool.count < g_EmitterPool.max) {
-        int start = g_EmitterPool.cursor; int i = start;
+    if (g_EmitterPool.count < g_EmitterPool.capacity) {
+        int start = g_EmitterPool.last; int i = start;
         for (;;) {
-            Emitter *e = &g_EmitterPool.elems[i];
+            Emitter *e = &g_EmitterPool.items[i];
             if (e->id < 0) {
-                Emitter_Clear(&g_EmitterPool.elems[i]);
-                int next = (i + 1) % g_EmitterPool.max;
-                Emitter *r = &g_EmitterPool.elems[i];
+                Emitter_Clear(&g_EmitterPool.items[i]);
+                int next = (i + 1) % g_EmitterPool.capacity;
+                Emitter *r = &g_EmitterPool.items[i];
                 SetId(r, i);
                 g_EmitterPool.count++;
-                g_EmitterPool.cursor = next;
+                g_EmitterPool.last = next;
                 return r;
             }
-            i = (i + 1) % g_EmitterPool.max;
+            i = (i + 1) % g_EmitterPool.capacity;
             if (i == start) break;
         }
     }

@@ -1,3 +1,4 @@
+#include "game/dlist.h"
 #include "game/vec.h"
 #include "game/actor.h"
 #include "game/field_obj.h"
@@ -9,8 +10,7 @@ extern "C" { void Vfpu_Mat4Identity(Mat *); void sceVfpuMatrix4RotY(Mat *, Mat *
 
 
 
-struct Node { FieldObj *data; Node *next; };
-struct List { Node head; Node *Begin() { return head.next; } Node *End() { return &head; } };
+struct List { DListNode head; DListNode *Begin() { return head.next; } DListNode *End() { return &head; } };
 
 extern "C" {
 extern FieldObjList *g_FieldObjLists[4];
@@ -28,8 +28,8 @@ extern "C" void FieldObj_CollideActor(Actor *a)
     if ((*(int *)&a->flags) & 0x100)
         return;
     for (int k = 0; k < 4; k++) {
-        for (Node *nd = (*(List *)&g_FieldObjLists[k]->head).Begin(); nd != (*(List *)&g_FieldObjLists[k]->head).End(); nd = nd->next) {
-            FieldObj *o = nd->data;
+        for (DListNode *nd = (*(List *)&g_FieldObjLists[k]->head).Begin(); nd != (*(List *)&g_FieldObjLists[k]->head).End(); nd = nd->next) {
+            FieldObj *o = (FieldObj *)nd->data;
             if (!o)
                 continue;
             if ((*(int *)&o->flags) & 0x10008)

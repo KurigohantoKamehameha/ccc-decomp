@@ -1,13 +1,8 @@
 #include "game/my_room.h"
 #include "game/save.h"
-struct EntryC {
-    int part;
-    int part2;
-    int part3;
-};
-
+#include "game/my_room_param.h"
 extern const char *D_08A295A0[6];
-extern struct EntryC D_089BCF78[6];
+extern struct MyRoomPartNames D_089BCF78[6];
 int Item_IsOwned(int, int);
 void MyRoom_BuildItemsMale(struct MyRoom *s) {
     int idx;

@@ -1,3 +1,4 @@
+#include "game/dlist.h"
 #include "game/actor.h"
 #include "game/script_context.h"
 #include "game/vec.h"
@@ -44,11 +45,10 @@ struct Act {
     Vec3WA pos;
 };
 struct Obj { char p[0x170]; Vec3WA pos; };
-struct Node { void *data; Node *next; };
 
 extern "C" ScriptContext g_ScriptContext;
 extern "C" char *g_Camera;
-struct AMgr { char pad[0x2520]; Node list; };
+struct AMgr { char pad[0x2520]; DListNode list; };
 extern "C" AMgr g_ActorMgr;
 extern "C" unsigned int strlen(const char *);
 extern "C" int strcmp(const char *, const char *);
@@ -114,11 +114,11 @@ inline float Len(const Vec3WA &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.
 #define SETFAR(dst) do { Vec3WA f_; Vec3WA *pf_ = &f_; f_.x = FAR; f_.y = FAR; f_.z = FAR; dst = f_; } while (0)
 #define SKIPSTR() do { int *q_ = s->pc; int n_ = strlen((const char *)q_) + 1; s->pc = q_ + ((n_ + 3) & ~3) / 4; } while (0)
 inline void ScaleE(Vec3WA &o, const Vec3WA &v, float *&f) { const Vec3WA *pv = &v; Vec3A r; Vfpu_Vec3Scale(&r, pv, *f); o.x = r.x; o.y = r.y; o.z = r.z; }
-inline Node *First(AMgr *m) { return m->list.next; }
-inline Node *End(AMgr *m) { return &m->list; }
+inline DListNode *First(AMgr *m) { return m->list.next; }
+inline DListNode *End(AMgr *m) { return &m->list; }
 inline void Fin(Script *s, void *best, Vec3WA *dst) { if (best) { Actor_GetPos(best, dst); s->res2 = s->res = 1; } else { SETFAR(*dst); } }
 inline void FinR(Script *s, void *best, Vec3WA &dst) { if (best) { Actor_GetPos(best, &dst); s->res2 = s->res = 1; } else { SETFAR(dst); } }
-inline Node *Head(AMgr *m) { return &m->list; }
+inline DListNode *Head(AMgr *m) { return &m->list; }
 extern "C" int *ScriptOp_19(Script *s)
 {
     int zr;
@@ -388,8 +388,8 @@ extern "C" int *ScriptOp_19(Script *s)
             pl->tgt = pl->save;
             break;
         case 9: {
-            Vec3WA q; Vec3WA t; void *best; Node *n; float bd; Vec3WA *dst;
-            bd = 99999.9f; best = 0; Actor_GetPos(pl, &p); Node *l = &g_ActorMgr.list; Act *self = pl; n = g_ActorMgr.list.next; dst = &self->tgt; for (; n != l; n = n->next) {
+            Vec3WA q; Vec3WA t; void *best; DListNode *n; float bd; Vec3WA *dst;
+            bd = 99999.9f; best = 0; Actor_GetPos(pl, &p); DListNode *l = &g_ActorMgr.list; Act *self = pl; n = g_ActorMgr.list.next; dst = &self->tgt; for (; n != l; n = n->next) {
                 void *o = n->data;
                 float d;
                 if (*(int *)((char *)o + 0xC) == 2) continue;
@@ -874,7 +874,7 @@ extern "C" int *ScriptOp_19(Script *s)
         Vec3WA p;
         Vec3WA q;
         Vec3WA t;
-        Node *n;
+        DListNode *n;
         void *best = 0;
         float bd = 99999.9f;
         Actor_GetPos(pl, &p);

@@ -1,18 +1,6 @@
 #include "game/mob_part.h"
 #include "game/mob_layout.h"
-struct Entry50 {
-    int time;
-    float x;
-    float y;
-    float scaleX;
-    float scaleY;
-    float rotX;
-    float rotY;
-    float rotZ;
-    char pad20[0x10];
-    int flags;
-};
-
+#include "game/mob.h"
 struct Sub3D1 {
     int flags;
     char pad04[0x10];
@@ -36,14 +24,14 @@ struct Sub3D1 {
 };
 int Layout_GetPartOffset(struct MobLayout *a0, int a1, struct Sub3D1 *a2, float *a3, float *t0, float *t1) {
     float *t2 = a2->images;
-    struct Entry50 *f50 = ((struct Entry50 *)a0->keys);
+    struct MobKey *f50 = ((struct MobKey *)a0->keys);
     int flag = 0;
     if (a2->parent != -1) {
         a3[1] += (float)((struct MobPart *)a0->parts)[a2->parent].childOffsetY;
         flag = ((struct MobPart *)a0->parts)[a2->parent].flags & 0x100;
     }
     if (f50) {
-        struct Entry50 *p = &f50[a1];
+        struct MobKey *p = &f50[a1];
         if (((p->flags & 0x10000) | flag) || (a2->flags & 0x200)) {
             if (p->rotX != 0.0f) {
                 t1[0] += p->rotX;

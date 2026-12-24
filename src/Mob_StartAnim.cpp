@@ -10,11 +10,11 @@ typedef struct Entry { int id; Head *head; } Entry;
 typedef struct Pack { void *p0; int id; int n; Entry *items; } Pack;
 
 
-typedef struct Key { int time; float x, y, sx, sy, rx, ry, rz; int drawOrder, imageIndex, color, color2, flags; } Key;
+
 
 Pack *ResTable_Get(int);
 Entry *ResTable_GetItem(int, int);
-int Mob_SampleTrack(Mob *, Key *, Head *, int, int, int);
+int Mob_SampleTrack(Mob *, MobKey *, Head *, int, int, int);
 void Vfpu_Mat4Identity(Mat44A *);
 void Vfpu_Mat4Mul(Mat44A *, const Mat44A *, const Mat44A *);
 void sceVfpuMatrix4RotX(Mat44A *, const Mat44A *, float);
@@ -22,7 +22,7 @@ void sceVfpuMatrix4RotY(Mat44A *, const Mat44A *, float);
 void sceVfpuMatrix4RotZ(Mat44A *, const Mat44A *, float);
 void func_08998CAC(Mat44A *, const Mat44A *, const Vec4A *);
 void *memcpy(void *, const void *, unsigned int);
-static inline void Apply4(Mob *o, MobPart *p, Key *k, Head *h, int i, int t) { if (Mob_SampleTrack(o, &k[i], h, i, t, 0)) { p->imageIndex = ((Key *)o->keys)[i].imageIndex; p->drawOrder = ((Key *)o->keys)[i].drawOrder; p->color.word = ((Key *)o->keys)[i].color; } }
+static inline void Apply4(Mob *o, MobPart *p, MobKey *k, Head *h, int i, int t) { if (Mob_SampleTrack(o, &k[i], h, i, t, 0)) { p->imageIndex = ((MobKey *)o->keys)[i].imageIndex; p->drawOrder = ((MobKey *)o->keys)[i].drawOrder; p->color.word = ((MobKey *)o->keys)[i].color.word; } }
 Entry *Mob_StartAnim(Mob *o, int pack, int id, int frame) {
     Script *m = o->layout;
     Entry *e = 0;
@@ -39,12 +39,12 @@ Entry *Mob_StartAnim(Mob *o, int pack, int id, int frame) {
             Vfpu_Mat4Identity(&a);
             if (((Entry *)o->anim)) {
                 Vec4A v; Mat44A s;
-                sceVfpuMatrix4RotY(&a, &a, ((Key *)o->keys)->ry * 0.017453292f);
-                sceVfpuMatrix4RotX(&a, &a, ((Key *)o->keys)->rx * 0.017453292f);
-                sceVfpuMatrix4RotZ(&a, &a, ((Key *)o->keys)->rz * 0.017453292f);
-                v.x = ((Key *)o->keys)->x; v.y = ((Key *)o->keys)->y; v.z = 0.0f; v.w = 1.0f;
+                sceVfpuMatrix4RotY(&a, &a, ((MobKey *)o->keys)->rotY * 0.017453292f);
+                sceVfpuMatrix4RotX(&a, &a, ((MobKey *)o->keys)->rotX * 0.017453292f);
+                sceVfpuMatrix4RotZ(&a, &a, ((MobKey *)o->keys)->rotZ * 0.017453292f);
+                v.x = ((MobKey *)o->keys)->x; v.y = ((MobKey *)o->keys)->y; v.z = 0.0f; v.w = 1.0f;
                 func_08998CAC(&a, &a, &v);
-                v.x = ((Key *)o->keys)->sx / 100.0f + 1.0f; v.y = ((Key *)o->keys)->sy / 100.0f + 1.0f; v.z = 1.0f; v.w = 1.0f;
+                v.x = ((MobKey *)o->keys)->scaleX / 100.0f + 1.0f; v.y = ((MobKey *)o->keys)->scaleY / 100.0f + 1.0f; v.z = 1.0f; v.w = 1.0f;
                 Vfpu_Mat4Identity(&s);
                 s.m[0][0] = v.x; s.m[1][1] = v.y; s.m[2][2] = v.z;
                 Vfpu_Mat4Mul(&a, &a, &s);
@@ -58,8 +58,8 @@ Entry *Mob_StartAnim(Mob *o, int pack, int id, int frame) {
         if (((Entry *)o->anim)) for (i = 0; i < m->taskCount; i++) {
             MobPart *p = &((MobPart *)m->tasks)[i];
             if (p->flags & 1) {
-                if (((Entry *)o->anim)->head->flags & 2) Apply4(o, p, ((Key *)o->keys), ((Entry *)o->anim)->head, i, o->time); else Apply4(o, p, ((Key *)o->keys), ((Entry *)o->anim)->head, i, o->time);
-                ((Key *)o->keys)[i].flags |= 0x10000;
+                if (((Entry *)o->anim)->head->flags & 2) Apply4(o, p, ((MobKey *)o->keys), ((Entry *)o->anim)->head, i, o->time); else Apply4(o, p, ((MobKey *)o->keys), ((Entry *)o->anim)->head, i, o->time);
+                ((MobKey *)o->keys)[i].flags |= 0x10000;
             }
         }
     }

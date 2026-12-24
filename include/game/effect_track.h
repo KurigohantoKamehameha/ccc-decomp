@@ -13,4 +13,11 @@ typedef struct EffectTrack {
     unsigned char emitterCount;
 } EffectTrack;
 
+typedef struct EffectTrackPool {
+    EffectTrack *items;
+    int capacity;
+    int count;
+    int last;
+} EffectTrackPool;
+
 #endif

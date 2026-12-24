@@ -1,25 +1,9 @@
-#include "game/gfx_vertex.h"
+#include "game/screen_break.h"
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/vec.h"
 
-struct Hex {
-    struct TexColorVertex v[8];
-};
-struct Data {
-    struct Hex hexes[0x69];
-    char pad1[0xBB08 - 0x69 * 0xC0];
-    unsigned char alphas[0x69];
-};
-struct Global970 {
-    struct Data *data;
-    signed char flags;
-    char pad[3];
-    void *tex;
-    char pad2[5];
-    unsigned char noiseAlpha;
-};
-extern struct Global970 g_ScreenBreak;
+extern ScreenBreak g_ScreenBreak;
 int func_08996A84(void);
 void sceGuSetAllStatus(int);
 void sceGuSetMatrix(int, struct Mat44A *);
@@ -48,7 +32,7 @@ void ScreenBreak_DrawShards(void) {
     struct Mat44A m0, m1, m2;
     struct Vec3WA at, eye, up;
     struct Mat44A m3, m4;
-    if (!(g_ScreenBreak.flags & 1) || !(g_ScreenBreak.flags & 2) || !g_ScreenBreak.data) return;
+    if (!(g_ScreenBreak.flags & 1) || !(g_ScreenBreak.flags & 2) || !g_ScreenBreak.work) return;
     st = func_08996A84();
     sceGuSetAllStatus(0);
     at.x = 0.0f; at.y = 0.0f; at.z = 0.0f; at.w = 0;
@@ -71,11 +55,11 @@ void ScreenBreak_DrawShards(void) {
     sceGuTexFunc(0, 0);
     sceGuTexFilter(1, 1);
     func_08997110(1, 0, 0, 0);
-    func_0899728C(0, 0x100, 0x80, 0x100, g_ScreenBreak.tex);
+    func_0899728C(0, 0x100, 0x80, 0x100, g_ScreenBreak.texture);
     sceGuScissor(0, 0, 0x1E0, 0x110);
     sceGuEnable(9);
-    sceKernelDcacheWritebackRange(g_ScreenBreak.data->hexes, 0x4EC0);
-    sceGuDrawArrayN(5, 0x19F, 8, 0x69, 0, g_ScreenBreak.data->hexes);
+    sceKernelDcacheWritebackRange(g_ScreenBreak.work->shards, 0x4EC0);
+    sceGuDrawArrayN(5, 0x19F, 8, 0x69, 0, g_ScreenBreak.work->shards);
     func_0899699C(9);
     sceGuDisable(0x15, 1);
     sceGuBlendFunc(0, 6, 0xA, 0, -1);
@@ -85,39 +69,39 @@ void ScreenBreak_DrawShards(void) {
         int i;
         int idx = 0;
         for (i = 0; i < 0x69; i++) {
-            v[idx].x = g_ScreenBreak.data->hexes[i].v[1].x;
-            v[idx].y = g_ScreenBreak.data->hexes[i].v[1].y;
+            v[idx].x = g_ScreenBreak.work->shards[i].v[1].x;
+            v[idx].y = g_ScreenBreak.work->shards[i].v[1].y;
             v[idx].z = 0.0f;
-            v[idx].color = ((unsigned int)g_ScreenBreak.data->alphas[i] << 24) | rgb;
+            v[idx].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
             idx++;
-            v[idx].x = g_ScreenBreak.data->hexes[i].v[2].x;
-            v[idx].y = g_ScreenBreak.data->hexes[i].v[2].y;
+            v[idx].x = g_ScreenBreak.work->shards[i].v[2].x;
+            v[idx].y = g_ScreenBreak.work->shards[i].v[2].y;
             v[idx].z = 0.0f;
-            v[idx].color = ((unsigned int)g_ScreenBreak.data->alphas[i] << 24) | rgb;
+            v[idx].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
             idx++;
-            v[idx].x = g_ScreenBreak.data->hexes[i].v[3].x;
-            v[idx].y = g_ScreenBreak.data->hexes[i].v[3].y;
-            v[idx].color = ((unsigned int)g_ScreenBreak.data->alphas[i] << 24) | rgb; v[idx].z = 0.0f;
+            v[idx].x = g_ScreenBreak.work->shards[i].v[3].x;
+            v[idx].y = g_ScreenBreak.work->shards[i].v[3].y;
+            v[idx].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb; v[idx].z = 0.0f;
             idx++;
-            v[idx].x = g_ScreenBreak.data->hexes[i].v[4].x;
-            v[idx].y = g_ScreenBreak.data->hexes[i].v[4].y;
+            v[idx].x = g_ScreenBreak.work->shards[i].v[4].x;
+            v[idx].y = g_ScreenBreak.work->shards[i].v[4].y;
             v[idx].z = 0.0f;
-            v[idx].color = ((unsigned int)g_ScreenBreak.data->alphas[i] << 24) | rgb;
+            v[idx].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
             idx++;
-            v[idx].x = g_ScreenBreak.data->hexes[i].v[5].x;
-            v[idx].y = g_ScreenBreak.data->hexes[i].v[5].y;
+            v[idx].x = g_ScreenBreak.work->shards[i].v[5].x;
+            v[idx].y = g_ScreenBreak.work->shards[i].v[5].y;
             v[idx].z = 0.0f;
-            v[idx].color = ((unsigned int)g_ScreenBreak.data->alphas[i] << 24) | rgb;
+            v[idx].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
             idx++;
-            v[idx].x = g_ScreenBreak.data->hexes[i].v[6].x;
-            v[idx].y = g_ScreenBreak.data->hexes[i].v[6].y;
+            v[idx].x = g_ScreenBreak.work->shards[i].v[6].x;
+            v[idx].y = g_ScreenBreak.work->shards[i].v[6].y;
             v[idx].z = 0.0f;
-            v[idx].color = ((unsigned int)g_ScreenBreak.data->alphas[i] << 24) | rgb;
+            v[idx].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
             idx++;
-            v[idx].x = g_ScreenBreak.data->hexes[i].v[7].x;
-            v[idx].y = g_ScreenBreak.data->hexes[i].v[7].y;
+            v[idx].x = g_ScreenBreak.work->shards[i].v[7].x;
+            v[idx].y = g_ScreenBreak.work->shards[i].v[7].y;
             v[idx].z = 0.0f;
-            v[idx].color = ((unsigned int)g_ScreenBreak.data->alphas[i] << 24) | rgb;
+            v[idx].color = ((unsigned int)g_ScreenBreak.work->alpha[i] << 24) | rgb;
             idx++;
             count++;
         }

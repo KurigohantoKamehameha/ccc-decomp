@@ -1,18 +1,17 @@
+#include "game/collision.h"
+#include "game/collision_group.h"
 #include "game/vec.h"
 
-struct Shape { void *data; int flags; int f8; void *useGrid; int matrix; };
-struct Node { Shape *data; Node *next; };
-struct Grp { char p[0x50]; Node head; };
-extern "C" int CollisionData_SphereCast(void *, Vec3WA *, int, void *, Vec4A *, Vec3WA *, int, int *, float);
-extern "C" int CollisionGroup_SphereCast(Grp *g, Vec3WA *a, int m, int, Vec4A *out, Vec3WA *on, int id, float rad)
+extern "C" int CollisionData_SphereCast(void *, Vec3WA *, int, void *, Vec4A *, Vec3WA *, int, Mat4 *, float);
+extern "C" int CollisionGroup_SphereCast(CollisionGroup *g, Vec3WA *a, int m, int, Vec4A *out, Vec3WA *on, int id, float rad)
 {
     Vec3WA n;
     Vec4A hit;
     Vec4A best;
     int ret = 0;
     best.w = -999999.9f;
-    for (Node *it = g->head.next; it != &g->head; it = it->next) {
-        Shape *s = it->data;
+    for (DListNode *it = g->list.next; it != &g->list; it = it->next) {
+        Collision *s = (Collision *)it->data;
         if (s->flags & 2) {
             if (s->flags & 1) {
                 int r = CollisionData_SphereCast(s->data, a, m, s->useGrid, &hit, &n, id, &s->matrix, rad);

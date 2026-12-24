@@ -1,35 +1,12 @@
 #include "game/gfx_vertex.h"
 #include "game/funcs.h"
-struct TextObj {
-    int type;
-    int next;
-    float x;
-    float y;
-    float scaleX;
-    float scaleY;
-    int blend;
-    unsigned int image;
-    int glyphCount;
-    int wrap;
-    int align;
-    unsigned int color;
-    int fadeSpan;
-    int charDelay;
-    int time;
-    int charWidth;
-    int charHeight;
-    int charTimes;
-    void *text;
-    struct TexColorVertex *vertices;
-    int font;
-    int rubyFont;
-};
-struct TextObj *GfxCmd_New(int);
-void GfxCmd_Push(struct TextObj *, int, int);
+#include "game/gfx_cmds.h"
+struct GfxTextCmd *GfxCmd_New(int);
+void GfxCmd_Push(struct GfxTextCmd *, int, int);
 struct TexColorVertex *sceGuGetMemory(int);
 int Text_Draw(float x, float y, int w, int h, const char *str, int align, unsigned int color, float sx, float sy, int blend, unsigned int f1C, int a7, int s5, int s4, int s3) {
     if (str) {
-        struct TextObj *o = GfxCmd_New(0x58);
+        struct GfxTextCmd *o = GfxCmd_New(0x58);
         if (o) {
             int len;
             int i;
@@ -56,7 +33,7 @@ int Text_Draw(float x, float y, int w, int h, const char *str, int align, unsign
             o->text = Text_Expand(str, 0, len + 1);
             o->vertices = sceGuGetMemory(o->glyphCount * 0x60);
             for (i = 0; i < o->glyphCount * 4; i++) {
-                o->vertices[i].color = color;
+                ((struct TexColorVertex *)o->vertices)[i].color = color;
             }
             return 1;
         }

@@ -7,17 +7,17 @@ typedef struct Head { short flags; int n, length; } Head;
 typedef struct Entry { int id; Head *head; } Entry;
 typedef struct Part { int flags; char p4[0x24]; int imageIndex, drawOrder; char p30[0x154]; int color; char p188[0x18]; Mat44A mat; } Part;
 
-typedef struct Key { int time; float x, y, sx, sy, rx, ry, rz; int drawOrder, imageIndex, color, color2, flags; } Key;
 
-int Mob_SampleTrack(Mob *, Key *, Head *, int, int, int);
+
+int Mob_SampleTrack(Mob *, MobKey *, Head *, int, int, int);
 void Vfpu_Mat4Mul(Mat44A *, const Mat44A *, const Mat44A *);
 void *memcpy(void *, const void *, unsigned int);
-static inline void Apply(Mob *o, Part *p, Head *h, int i, int t, Key *k)
+static inline void Apply(Mob *o, Part *p, Head *h, int i, int t, MobKey *k)
 {
     if (Mob_SampleTrack(o, &k[i], h, i, t, 0)) {
-        p->imageIndex = ((Key *)o->keys)[i].imageIndex;
-        p->drawOrder = ((Key *)o->keys)[i].drawOrder;
-        p->color = ((Key *)o->keys)[i].color;
+        p->imageIndex = ((MobKey *)o->keys)[i].imageIndex;
+        p->drawOrder = ((MobKey *)o->keys)[i].drawOrder;
+        p->color = ((MobKey *)o->keys)[i].color.word;
     }
 }
 void Mob_Update(Mob *o)
@@ -66,8 +66,8 @@ void Mob_Update(Mob *o)
     for (i = 0; i < m->taskCount; i++) {
         Part *p = &((Part *)m->tasks)[i];
         if (p->flags & 1) {
-            if (((Entry *)o->anim)->head->flags & 2) Apply(o, p, ((Entry *)o->anim)->head, i, o->time, ((Key *)o->keys));
-            else Apply(o, p, ((Entry *)o->anim)->head, i, o->time, ((Key *)o->keys));
+            if (((Entry *)o->anim)->head->flags & 2) Apply(o, p, ((Entry *)o->anim)->head, i, o->time, ((MobKey *)o->keys));
+            else Apply(o, p, ((Entry *)o->anim)->head, i, o->time, ((MobKey *)o->keys));
         }
     }
 }

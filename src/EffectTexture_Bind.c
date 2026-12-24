@@ -1,8 +1,7 @@
 #include "game/effect_texture.h"
-
-struct Img { unsigned short fmt, swz, w, h, stride; char p[6]; void *data; };
+#include "game/texture.h"
 struct Clut { unsigned short mode, count; char p[8]; void *data; };
-struct Tex { char p[8]; struct Img *img; struct Clut *clut; };
+
 
 void sceGuClutMode(int, int, int, int); void sceGuClutLoad(int, void *); void func_08997110(int, int, int, int); void func_0899728C(int, int, int, int, void *);
-void EffectTexture_Bind(struct EffectTexture *o){ struct Tex *t = o->data; if (t && t->img) { if (t->img->fmt >= 4) { int n; sceGuClutMode(t->clut->mode, 0, 0xFF, 0); n = t->clut->count / 16; if (t->clut->mode == 3) n *= 2; if (n > 0x20) n = 0x20; sceGuClutLoad(n, t->clut->data); } func_08997110(t->img->fmt, 0, 0, t->img->swz); func_0899728C(0, t->img->w, t->img->h, t->img->stride, t->img->data); } }
+void EffectTexture_Bind(struct EffectTexture *o){ struct Texture *t = o->data; if (t && ((struct TexImage *)t->image)) { if (((struct TexImage *)t->image)->format >= 4) { int n; sceGuClutMode(((struct Clut *)t->palette)->mode, 0, 0xFF, 0); n = ((struct Clut *)t->palette)->count / 16; if (((struct Clut *)t->palette)->mode == 3) n *= 2; if (n > 0x20) n = 0x20; sceGuClutLoad(n, ((struct Clut *)t->palette)->data); } func_08997110(((struct TexImage *)t->image)->format, 0, 0, ((struct TexImage *)t->image)->swizzled); func_0899728C(0, ((struct TexImage *)t->image)->width, ((struct TexImage *)t->image)->height, ((struct TexImage *)t->image)->bufferWidth, ((struct TexImage *)t->image)->data); } }

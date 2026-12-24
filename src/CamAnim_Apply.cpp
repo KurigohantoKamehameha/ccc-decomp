@@ -1,13 +1,12 @@
 #include "game/vec_copy.h"
 #include "game/vec.h"
-
-struct Track { int end; int n; void *keys; };
-struct Anim { Track pos[3]; Track look[3]; Track rot[3]; Track fov; Track roll; int len; int flags; };
+#include "game/cam_track.h"
+struct Anim { CamTrack pos[3]; CamTrack look[3]; CamTrack rot[3]; CamTrack fov; CamTrack roll; int len; int flags; };
 struct Cam { int flags; int p4[4]; float fov; int p18[2]; Vec3WA pos; Vec3WA look; int p40[4]; float roll; };
 extern "C" {
-void CamAnim_SamplePosition(Vec3WA *, Track *, float);
-void CamAnim_SampleAngles(Vec3WA *, Track *, float);
-float CamAnim_SampleFocalLength(Track *, float);
+void CamAnim_SamplePosition(Vec3WA *, CamTrack *, float);
+void CamAnim_SampleAngles(Vec3WA *, CamTrack *, float);
+float CamAnim_SampleFocalLength(CamTrack *, float);
 void Vec3_RotateAxis(Vec3WA *, Vec3WA *, Vec3WA *, float);
 void Vfpu_Vec3Add(Vec3Copy *, const Vec3WA *, const Vec3WA *);
 void Vfpu_Vec3Sub(Vec3Copy *, const Vec3WA *, const Vec3WA *);

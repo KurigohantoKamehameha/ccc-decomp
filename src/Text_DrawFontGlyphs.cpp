@@ -1,5 +1,5 @@
 #include "game/gfx_vertex.h"
-typedef struct Text { char p0[0x1C]; int image; int visible; int f24; int flags; int color; int fade; int f34; int time; int f3C; int f40; int *start; } Text;
+#include "game/gfx_cmds.h"
 typedef struct Font { int w, h; } Font;
 extern "C" {
 extern int g_TextCharIndex;
@@ -11,7 +11,7 @@ void sceKernelDcacheWritebackRange(void *, int);
 void sceGuDrawArray(int, int, int, void *, void *);
 }
 extern "C"
-int Text_DrawFontGlyphs(Text *o, Font *font, int perRow, int unused, int perPage, const char *str, const char *end, int n, int first, int width, float x, float y)
+int Text_DrawFontGlyphs(GfxTextCmd *o, Font *font, int perRow, int unused, int perPage, const char *str, const char *end, int n, int first, int width, float x, float y)
 {
     int offset = 0;
     int count = 0;
@@ -28,22 +28,22 @@ int Text_DrawFontGlyphs(Text *o, Font *font, int perRow, int unused, int perPage
     rate = (float)n / (float)count;
     step = (width / count + width - 8) / count;
     if (step < 8) step = 8;
-    if ((o->flags & 0x80) && n < 4) offset = width / 2 - ((count - 1) * step + 8) / 2;
+    if ((o->align & 0x80) && n < 4) offset = width / 2 - ((count - 1) * step + 8) / 2;
     pos = (float)first;
     y += 2.0f;
     x += (float)(base + offset);
     for (p = str; p <= end; ) {
         int i = (int)pos;
         int time, color, c, high, a, alpha, g; short code;
-        if (i >= o->visible) break;
+        if (i >= o->glyphCount) break;
         time = o->time;
         c = (unsigned char)*p;
         alpha = o->color >> 24 & 0xFF;
         high = c << 8;
         if (time != -1) {
-            int t = o->start[i];
-            a = (o->time - t) * 255 / o->fade;
-            if (o->time >= t + o->fade) a = 255;
+            int t = o->charTimes[i];
+            a = (o->time - t) * 255 / o->fadeSpan;
+            if (o->time >= t + o->fadeSpan) a = 255;
         } else a = 255;
         if (alpha < a) a = alpha;
         if ((c > 0x80 && c < 0xA0) || (c >= 0xE0 && c < 0xFD)) { code = (high | (unsigned char)p[1]); p += 2; }

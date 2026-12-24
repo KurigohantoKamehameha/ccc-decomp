@@ -1,30 +1,7 @@
 #include "game/gfx_vertex.h"
-struct TextObj {
-    int type;
-    int next;
-    float x;
-    float y;
-    float scaleX;
-    float scaleY;
-    int blend;
-    int image;
-    int glyphCount;
-    int wrap;
-    int align;
-    int color;
-    int fadeSpan;
-    int charDelay;
-    int time;
-    int charWidth;
-    int charHeight;
-    int *charTimes;
-    char *text;
-    struct TexColorVertex *vertices;
-    int font;
-    int rubyFont;
-};
+#include "game/gfx_cmds.h"
 int *GfxCmd_New(int);
-int GfxCmd_Push(struct TextObj *, int, int);
+int GfxCmd_Push(struct GfxTextCmd *, int, int);
 struct TexColorVertex *sceGuGetMemory(int);
 int Text_Parse(const char *, int, int, int, int, int *, int *, int, int *, int *, int);
 char *Text_Expand(const char *, char *, int);
@@ -32,7 +9,7 @@ int atoi(const char *);
 int Text_DrawFormatted(float x, float y, int w, int h, int speed, int adv, int time, int f24, const char *str, int align, int color, float sx, float sy, int blend, unsigned int f1C, int a7, int s5, int s4, int s3) {
     int skip = 0;
     if (str) {
-        struct TextObj *o = (struct TextObj *)GfxCmd_New(0x58);
+        struct GfxTextCmd *o = (struct GfxTextCmd *)GfxCmd_New(0x58);
         if (o) {
             int len;
             char buf[4];

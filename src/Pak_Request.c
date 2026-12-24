@@ -1,21 +1,11 @@
-typedef struct Link { void *owner; void *next; void *prev; } Link;
-typedef struct Req {
-    char name[0x40];
-    unsigned int flags;
-    int state;
-    long long fileSize;
-    int buffer;
-    int heap;
-    void *(*create)(int, int);
-    void (*release)(void *);
-    Link link;
-} Req;
+#include "game/file_task.h"
+
 typedef struct Node { char p[0x10]; void *data; int size; } Node;
 extern char D_089BE710[];
 extern char D_089BE718[];
 extern long long D_089BE708;
 extern void *g_FileTaskPool;
-extern Link g_FileTaskList;
+extern DListNode g_FileTaskList;
 int sprintf(char *, const char *, ...);
 char *strcpy(char *, const char *);
 int FileTask_FindByBaseName(const char *);
@@ -23,15 +13,15 @@ Node *ObjFile_FindEntry(const char *);
 void *Lz_Decode(void *, int, int *, void *(*)(int, int), void (*)(void *));
 int File_PickHeap(int, const char *);
 void *ObjFile_CreatePackEntry(const char *, void *, unsigned int, int, int, void *(*)(int, int), void (*)(void *));
-Req *FixedPool_Take(void *);
-void DList_Init(Link *);
-void DList_InsertBefore(Link *, Link *);
+FileTask *FixedPool_Take(void *);
+void DList_Init(DListNode *);
+void DList_InsertBefore(DListNode *, DListNode *);
 int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(int, int), void (*release)(void *))
 {
     char path[256];
     int size;
     Node *n;
-    Req *r;
+    FileTask *r;
     if (FileTask_FindByBaseName(name)) return 1;
     sprintf(path, D_089BE710, name);
     if (ObjFile_FindEntry(path)) return 2;
@@ -53,15 +43,15 @@ int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(
         DList_Init(&r->link);
         r->flags = 0;
         r->state = 0;
-        r->fileSize = D_089BE708;
-        r->buffer = 0;
+        r->size = D_089BE708;
+        r->data = 0;
         r->heap = -1;
         r->create = 0;
         r->release = 0;
-        r->link.owner = r;
+        r->link.data = r;
         r->flags = flags;
         r->state = 0;
-        r->buffer = 0;
+        r->data = 0;
         if (create && release) {
             r->create = create;
             r->release = release;

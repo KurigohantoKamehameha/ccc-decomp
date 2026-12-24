@@ -12,4 +12,18 @@ typedef struct Texture {
     void *palette;
 } Texture;
 
+typedef struct TexImage {
+    unsigned short format;
+    unsigned short swizzled;
+    unsigned short width;
+    unsigned short height;
+    unsigned short bufferWidth;
+    unsigned short fA;
+    int size;
+    void *data;
+    int flags;
+    void *palette;
+    int f1C;
+} TexImage;
+
 #endif

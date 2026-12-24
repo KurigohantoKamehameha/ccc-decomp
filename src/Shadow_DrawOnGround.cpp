@@ -1,9 +1,10 @@
 #include "game/vec.h"
 #include "game/shadow.h"
+#include "game/collision.h"
 typedef struct Cell { int n; int *idx; } Cell;
 typedef struct Tri { int a, b, c, d, e; } Tri;
 typedef struct Off { int x, z; } Off;
-typedef struct Grid { char p0[0x14]; Cell *cells; Tri *tris; Vec3WA *pts; char p20[4]; short w, h; float ox, oz; } Grid;
+
 
 typedef struct Act { char p0[0x30]; float x, y, z; } Act;
 typedef struct Sys { char p0[0x30]; int color; } Sys;
@@ -19,12 +20,12 @@ Sys *BgField_GetLight(void);
 void Shadow_DrawTriangle(Vec3WA *, int, unsigned int);
 }
 extern "C"
-void Shadow_DrawOnGround(Shadow *o, Grid *g, int *seen, int unused, Act *a, float alpha)
+void Shadow_DrawOnGround(Shadow *o, CollisionMesh *g, int *seen, int unused, Act *a, float alpha)
 {
     Vec3WA v[3];
     Mat4A m;
     Mat4A bias;
-    Vec3WA *pts = g->pts;
+    Vec3WA *pts = ((Vec3WA *)g->vertices);
     int gx, gz;
     int i, k;
     if (o->texture) {
@@ -34,8 +35,8 @@ void Shadow_DrawOnGround(Shadow *o, Grid *g, int *seen, int unused, Act *a, floa
         bias.m[5] = -0.5f;
         bias.m[8] = 0.5f;
         bias.m[9] = 0.5f;
-        proj = Camera_GetProjection(((char *)&o->camera));
-        Mat4A *view = Camera_GetView(((char *)&o->camera)); Vfpu_Mat4Mul(&m, proj, view);
+        proj = Camera_GetProjection(&o->camera);
+        Mat4A *view = Camera_GetView(&o->camera); Vfpu_Mat4Mul(&m, proj, view);
         Vfpu_Mat4Mul(&m, &bias, &m);
         sceGuSetMatrix(3, &m);
         Vfpu_Mat4Identity(&m);
@@ -43,18 +44,18 @@ void Shadow_DrawOnGround(Shadow *o, Grid *g, int *seen, int unused, Act *a, floa
         func_0899728C(0, 0x40, 0x20, 0x40, o->texture);
         int px = (int)a->x;
         int pz = (int)a->z;
-        gx = (int)((float)px - g->ox);
-        gz = (int)((float)pz - g->oz);
+        gx = (int)((float)px - g->originX);
+        gz = (int)((float)pz - g->originZ);
         for (i = 0; i < 21; i++) {
             int x = gx + D_08A29888[i].x;
             int z;
             Cell *c;
             if (x < 0) continue;
-            if (x > g->w - 1) continue;
+            if (x > g->width - 1) continue;
             z = gz + D_08A29888[i].z;
             if (z < 0) continue;
-            if (z > g->h - 1) continue;
-            c = &g->cells[z * g->w + gx + D_08A29888[i].x];
+            if (z > g->depth - 1) continue;
+            c = &((Cell *)g->cells)[z * g->width + gx + D_08A29888[i].x];
             for (k = 0; k < c->n; k++) seen[c->idx[k]] = 0;
         }
         {
@@ -63,14 +64,14 @@ void Shadow_DrawOnGround(Shadow *o, Grid *g, int *seen, int unused, Act *a, floa
                 int z;
                 Cell *c;
                 if (x < 0) continue;
-                if (x > g->w - 1) continue;
+                if (x > g->width - 1) continue;
                 z = gz + D_08A29888[i].z;
                 if (z < 0) continue;
-                if (z > g->h - 1) continue;
-                c = &g->cells[z * g->w + gx + D_08A29888[i].x];
+                if (z > g->depth - 1) continue;
+                c = &((Cell *)g->cells)[z * g->width + gx + D_08A29888[i].x];
                 for (k = 0; k < c->n; k++) {
                     int id = c->idx[k];
-                    Tri *t = &g->tris[id];
+                    Tri *t = &((Tri *)g->triangles)[id];
                     if (seen[id] == 0) {
                         int col;
                         seen[id] = 1;

@@ -1,21 +1,21 @@
 #include "game/block_heap.h"
 
 extern "C" {
-struct B { unsigned int guard[4]; int size; unsigned char magic, flags; char name[0x32]; BlockHeap *owner; B *next, *prev; int pad; };
+
 
 int strlen(const char *); int sprintf(char *, const char *, ...); extern char D_089BE6A0[1];
 static inline char *Al(char *a, int al) { return (char *)((int)(a + al + 0x58 + al - 1) & -al); }
-static inline void Init(B *q, int size, int flags) { q->size = size; q->magic = 0xB3; q->flags = flags; q->guard[0] = 0xCDCDCDCD; q->guard[1] = 0xCDCDCDCD; q->guard[2] = 0xCDCDCDCD; q->guard[3] = 0xCDCDCDCD; }
+static inline void Init(BlockHeapBlock *q, int size, int flags) { q->size = size; q->magic = 0xB3; q->flags = flags; q->guard[0] = 0xCDCDCDCD; q->guard[1] = 0xCDCDCDCD; q->guard[2] = 0xCDCDCDCD; q->guard[3] = 0xCDCDCDCD; }
 void *BlockHeap_NewBack(BlockHeap *h, int size0, int unit, const char *file, int line)
 {
     int sz = (int)Al((char *)size0, unit);
-    B *end = ((B *)&h->head);
-    B *b = end->prev;
+    BlockHeapBlock *end = ((BlockHeapBlock *)&h->head);
+    BlockHeapBlock *b = end->prev;
     while (b != end) {
         if (!(b->flags & 1) && b->size >= sz) {
             unsigned int rem = b->size - sz;
             if (rem >= 0x69) {
-                B *q = (B *)((char *)b + b->size - sz);
+                BlockHeapBlock *q = (BlockHeapBlock *)((char *)b + b->size - sz);
                 Init(q, sz, 3);
                 b->next->prev = q;
                 q->next = b->next;

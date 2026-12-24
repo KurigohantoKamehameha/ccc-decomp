@@ -1,10 +1,5 @@
 #include "game/color_anim.h"
-
-typedef struct {
-    int frameCount;
-    float frameTime;
-} Info;
-
+#include "game/anim_timing.h"
 typedef struct {
     int frame;
     float r;
@@ -27,7 +22,7 @@ void ColorAnim_WriteColor(ColorAnim *a0, int a1, unsigned int *dst, float time) 
     float step;
     Track *tr;
     float t;
-    float z = 0.0f; step = ((Info *)a0->data)->frameTime; rgba[0] = z; rgba[1] = z; rgba[2] = z; rgba[3] = z;
+    float z = 0.0f; step = ((AnimTiming *)a0->data)->frameTime; rgba[0] = z; rgba[1] = z; rgba[2] = z; rgba[3] = z;
     k0 = 0;
     k1 = 0;
     tr = ColorAnim_FindKeys(a0, a1, &k0, &k1);

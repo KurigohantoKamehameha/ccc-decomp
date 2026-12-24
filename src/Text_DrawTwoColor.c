@@ -1,33 +1,10 @@
 #include "game/gfx_vertex.h"
 #include "game/funcs.h"
 #include "game/protos.h"
-struct TextObj {
-    int type;
-    int next;
-    float x;
-    float y;
-    float scaleX;
-    float scaleY;
-    int blend;
-    unsigned int image;
-    int glyphCount;
-    int wrap;
-    int align;
-    unsigned int color;
-    int fadeSpan;
-    int charDelay;
-    int time;
-    int charWidth;
-    int charHeight;
-    int charTimes;
-    void *text;
-    struct TexColorVertex *vertices;
-    int font;
-    int rubyFont;
-};
+#include "game/gfx_cmds.h"
 struct TexColorVertex *sceGuGetMemory(int);
 int Text_DrawTwoColor(float x, float y, int w, int h, const char *str, int align, unsigned int col1, unsigned int col2, float sx, float sy, int blend, unsigned int f1C, int s7, int s6, int s5, int s4) {
-    struct TextObj *o = GfxCmd_New(0x58);
+    struct GfxTextCmd *o = GfxCmd_New(0x58);
     if (o) {
         int len;
         int i;

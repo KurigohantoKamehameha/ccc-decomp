@@ -1,6 +1,5 @@
 #include "game/save.h"
-struct Task { char name[0x40]; int flags; unsigned state; long long size; void *data; int heap; int create; int release; int node[2]; };
-struct ListNode { struct Task *task; struct ListNode *next; };
+#include "game/file_task.h"
 
 extern "C" {
 void Binder_UpdateSwitch(void);
@@ -15,16 +14,15 @@ void *Heap_NewTaggedOrFail(void *, int, int, int, const char *, int);
 int Binder_LoadFile(int, char *, long long, long long, void *, long long);
 int func_0897C300(int, int *);
 int Binder_IsDiscReady(void);
-void ObjFile_CreateEntry(struct Task *, void *, int, int, int);
-void ObjFile_CreateBufferEntry(struct Task *, void *, int, int, int);
-void ObjFile_CreatePackEntry(struct Task *, void *, int, int, int, int, int);
+void ObjFile_CreateEntry(FileTask *, void *, int, int, int);
+void ObjFile_CreateBufferEntry(FileTask *, void *, int, int, int);
+void ObjFile_CreatePackEntry(FileTask *, void *, int, int, int, void *(*)(int, int), void (*)(void *));
 void DList_Remove(void *);
 void FixedPool_Return(int, void *);
 void func_0897C1E8(int);
-void FileTask_Remove(struct Task *);
+void FileTask_Remove(FileTask *);
 void func_0896E640(void);
-extern struct ListNode g_FileTaskList;
-extern struct Save g_Save;
+extern DListNode g_FileTaskList;
 extern int g_FileTaskPool, g_FileTaskLoader;
 extern const long long D_089BE708;
 extern const char D_089BE720[1];
@@ -36,9 +34,9 @@ void FileTask_Update(void) {
         g_Save.config.useSavedData = 0;
         return;
     }
-    struct ListNode *n = g_FileTaskList.next;
+    DListNode *n = g_FileTaskList.next;
     if (n != &g_FileTaskList) {
-        struct Task *t = n->task;
+        FileTask *t = (FileTask *)n->data;
         char path[0x100];
         int st, st2;
         strcpy(path, t->name);
@@ -65,7 +63,7 @@ void FileTask_Update(void) {
             if (t->flags & 0x40) ObjFile_CreateEntry(t, t->data, t->flags, (int)t->size, t->heap);
             else if (t->flags & 0x10) ObjFile_CreateBufferEntry(t, t->data, t->flags, (int)t->size, t->heap);
             else ObjFile_CreatePackEntry(t, t->data, t->flags, (int)t->size, t->heap, t->create, t->release);
-            DList_Remove(&t->node);
+            DList_Remove(&t->link);
             FixedPool_Return(g_FileTaskPool, t);
             break;
         }

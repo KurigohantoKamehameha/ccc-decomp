@@ -1,20 +1,10 @@
 #include "game/tex_ref.h"
-
+#include "game/texture.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
-struct TexInfo {
-    unsigned short format;
-    unsigned short swizzled;
-    unsigned short width;
-    unsigned short height;
-    unsigned short bufferWidth;
-    short fA;
-    int size;
-    void *data;
-    unsigned int flags;
-};
-struct TexHolder { int imageCount, paletteCount; struct TexInfo *info; };
+
+struct TexHolder { int imageCount, paletteCount; struct TexImage *info; };
 
 extern int g_FrameIndex;
 void func_08997110(int, int, int, int);

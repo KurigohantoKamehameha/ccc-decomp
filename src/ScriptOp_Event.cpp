@@ -1,3 +1,4 @@
+#include "game/dlist.h"
 #include "game/vec.h"
 #include "game/script.h"
 #include "game/motion_set.h"
@@ -12,9 +13,8 @@ typedef struct { char p[0x20]; Vec3A pos; } Obj;
 typedef struct { char p[0x14]; int eventPak; } Anim;
 
 
-typedef struct Node { struct Item *data; struct Node *next; } Node;
 typedef struct Item { char p[0x20]; unsigned int assetFlags; } Item;
-typedef struct { Node head; char rest[0x1C10 - 8]; } List;
+typedef struct { DListNode head; char rest[0x1C10 - 0xC]; } List;
 typedef struct { char p[0x91C]; List lists[4]; } ActorMgr;
 
 
@@ -425,10 +425,10 @@ extern "C" int *ScriptOp_Event(Script *s)
     case 39: {
         int i;
         for (i = 0; i < 4; i++) {
-            Node *h = &g_ActorMgr.lists[i].head;
-            Node *n;
+            DListNode *h = &g_ActorMgr.lists[i].head;
+            DListNode *n;
             for (n = h->next; n != h; n = n->next) {
-                if (n->data) n->data->assetFlags |= 8;
+                if (n->data) ((Item *)n->data)->assetFlags |= 8;
             }
         }
         s->pc += 1;

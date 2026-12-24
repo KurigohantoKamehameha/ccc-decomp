@@ -14,4 +14,10 @@ typedef struct MyRoomParam {
     char pad19[0x3];
 } MyRoomParam;
 
+typedef struct MyRoomPartNames {
+    int part;
+    int part2;
+    int part3;
+} MyRoomPartNames;
+
 #endif

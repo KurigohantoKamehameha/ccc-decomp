@@ -1,5 +1,5 @@
 #include "game/tex_ref.h"
-
+#include "game/gfx_cmds.h"
 typedef struct {
     unsigned short u;
     unsigned short v;
@@ -8,26 +8,14 @@ typedef struct {
     float z;
 } Vtx;
 
-typedef struct {
-    int type;
-    int next;
-    float centerX;
-    float centerY;
-    float scaleX;
-    float scaleY;
-    float rotation;
-    int flip;
-    int texture;
-    int blend;
-    int color;
-} Sprite;
+
 extern void *sceGuGetMemory(int);
 extern TexRef *Gfx_UseTexture(int);
 extern void Gfx_BindTexture(TexRef *, int, int);
 extern void Gfx_RotatePoint(float *, float *, float);
 extern void func_08996FA8(int);
 extern void sceGuDrawArray(int, int, int, void *, void *);
-int GfxCmd_RunSprite(Sprite *s) {
+int GfxCmd_RunSprite(GfxSpriteCmd *s) {
     Vtx *v = (Vtx *)sceGuGetMemory(0x40);
     TexRef *tex = Gfx_UseTexture(s->texture);
     float w, h;

@@ -1,22 +1,24 @@
 #include "game/render_task.h"
 #include "game/vec.h"
 #include "game/mob_layout.h"
+#include "game/mob.h"
+#include "game/mob_part.h"
 extern "C" { void *memcpy(void *, const void *, unsigned); void *memset(void *, int, unsigned); void Vfpu_Mat4Identity(Mat4A *); void Vfpu_Mat4Mul(Mat4A *, Mat4A *, Mat4A *); void func_08998CAC(Mat4A *, Mat4A *, Vec4A *); void sceVfpuMatrix4RotX(Mat4A *, Mat4A *, float); void sceVfpuMatrix4RotY(Mat4A *, Mat4A *, float); void sceVfpuMatrix4RotZ(Mat4A *, Mat4A *, float); }
 
-struct Kf { int time; float x, y, scaleX, scaleY, rotX, rotY, rotZ; int f20, f24, color, f2C, flags; };
+
 
 struct Cam { float scale; char p4[0xC]; Vec2A pos; };
-struct Own { unsigned flags; int frame; char p8[20]; MobLayout *data; int f20; char *param; char p28[16]; float baseX; char p3c[28]; float baseY; char p5c[28]; float baseZ; char p7c[292]; Mat4A mat; };
+
 extern "C" { extern Cam *g_LayoutCamera; extern Mat4A g_LayoutCameraMatrix; void Mob_Update(void *); void RenderTask_BuildMatrix(MobLayout *, int, RenderTask *, Mat4A *); }
 inline Vec2A Sub2(const Vec2A &a, const Cam *b) { Vec2A r; r.x = a.x - b->pos.x; r.y = a.y - b->pos.y; return r; }
-extern "C" int MobTask_Update(MobLayout *l, Own *o)
+extern "C" int MobTask_Update(MobLayout *l, MobPart *o)
 {
-    MobLayout *s = o->data;
+    MobLayout *s = ((MobLayout *)o->images);
     if (o->frame == -1) return 1;
     Mat4A a, b;
-    Kf *kf = ((Kf *)s->keys);
-    char *mob = o->param;
-    Mat4A *mat = &o->mat;
+    MobKey *kf = ((MobKey *)s->keys);
+    char *mob = (*(char * *)&o->childOffsetY);
+    Mat4A *mat = ((Mat4A *)&o->mtx);
     if (mob) {
         memcpy(&b, mat, 0x40);
         if (o->flags & 0x20) {

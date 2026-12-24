@@ -37,7 +37,12 @@ typedef struct MobPart {
     float baseScaleY;
     char padB8[0xCC];
     LayoutColor color;
-    char pad188[0x18];
+    LayoutColor colorFrom;
+    LayoutColor colorTo;
+    int colorFlags;
+    int colorTime;
+    int colorDuration;
+    char pad19C[0x4];
     float mtx[16];
 } MobPart;
 

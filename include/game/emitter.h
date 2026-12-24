@@ -55,4 +55,11 @@ typedef struct Emitter {
     int textureWrap2;
 } Emitter;
 
+typedef struct EmitterPool {
+    Emitter *items;
+    int capacity;
+    int count;
+    int last;
+} EmitterPool;
+
 #endif

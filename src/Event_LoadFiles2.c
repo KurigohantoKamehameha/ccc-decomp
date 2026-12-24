@@ -1,9 +1,8 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/event_res.h"
+#include "game/event_file.h"
 
-typedef struct Cmd { int type; char data[0x3C]; int charaId; int variant; } Cmd;
-typedef struct File { int count; char p4[0xC]; Cmd cmds[1]; } File;
 extern void *g_Sound;
 extern char D_089BD888[];
 unsigned int strlen(const char *);
@@ -11,7 +10,7 @@ void *memset(void *, int, unsigned int);
 void *memcpy(void *, const void *, unsigned int);
 int sprintf(char *, const char *, ...);
 void Path_GetFileName(char *, char *);
-void EventRes_AddPak(EventRes *, File *, int);
+void EventRes_AddPak(EventRes *, EventLoadList *, int);
 void EventRes_AddModel(EventRes *, char *, int);
 void EventRes_AddPicture(EventRes *, char *, int);
 void EventRes_AddTexture(EventRes *, char *, int);
@@ -28,8 +27,8 @@ void Event_LoadFiles2(EventRes *m)
     int i;
     for (i = 0; i < 15; i++) {
         int key, j;
-        Cmd *c;
-        File *f;
+        EventLoadCmd *c;
+        EventLoadList *f;
         if (!strlen(m->files2[i].name)) continue;
         if (m->files2[i].id < 25 || m->files2[i].id >= 85) continue;
         if (!m->files2[i].deferred) continue;

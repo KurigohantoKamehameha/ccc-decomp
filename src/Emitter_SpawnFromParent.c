@@ -1,28 +1,29 @@
 #include "game/vec.h"
 #include "game/particle.h"
 #include "game/emitter.h"
+#include "game/particle_spawn.h"
 typedef struct M4 M4;
 
 
-typedef struct Arg { Emitter *emitter; Vec3 origin; Vec3 position; Vec3 velocity; float time; short parent; unsigned char index; } Arg;
+
 void sceVfpuMemset(void *, int, int); Emitter *EmitterPool_GetParent(short); float EffectTime_GetStep(void); M4 *Emitter_BuildRotation(Emitter *, void *); Particle *ParticleList_First(void *); Particle *ParticleList_Next(void *);
 void Emitter_GetSpawnBase(Emitter *, Vec3 *, Vec3 *, void *, void *);
 void Emitter_GetSpawnOffset(Emitter *, Vec3 *, Particle *, Vec3 *, M4 *); void Vfpu_Vec3Add(Vec3 *, Vec3 *, Vec3 *);
-void Emitter_GetSpawnDirection(Emitter *, Vec3 *, void *, Vec3 *, Vec3 *, Vec3 *, float, float); void ParticleList_Spawn(void *, Arg *);
+void Emitter_GetSpawnDirection(Emitter *, Vec3 *, void *, Vec3 *, Vec3 *, Vec3 *, float, float); void ParticleList_Spawn(void *, ParticleSpawn *);
 static __inline float Get(Particle *q, unsigned char i) { return q->spawnTimes[i]; }
 static __inline void Set(Particle *q, unsigned char i, float v) { q->spawnTimes[i] = v; }
 void Emitter_SpawnFromParent(Emitter *o)
 {
     Emitter *sa;
     M4 *en;
-    Arg arg;
+    ParticleSpawn arg;
     void *r2;
     float s;
     int zn;
     unsigned ta;
     float d2;
     float step, gap;
-    sceVfpuMemset(&arg, 0, sizeof(Arg));
+    sceVfpuMemset(&arg, 0, sizeof(ParticleSpawn));
     float ja;
     Particle *q;
     zn = 0;

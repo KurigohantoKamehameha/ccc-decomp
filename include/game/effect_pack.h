@@ -18,4 +18,10 @@ typedef struct EffectPack {
     char pad21[0x3];
 } EffectPack;
 
+typedef struct EffectPackPool {
+    EffectPack *items;
+    int capacity;
+    int count;
+} EffectPackPool;
+
 #endif

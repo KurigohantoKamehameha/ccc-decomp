@@ -1,16 +1,17 @@
 #include "game/vec.h"
 #include "game/emitter.h"
+#include "game/particle_spawn.h"
 typedef struct M4 M4;
 
-typedef struct Arg { Emitter *emitter; Vec3 origin; Vec3 position; Vec3 velocity; float time; short parent; unsigned char index; } Arg;
+
 void EmitterPosAnim_Update(void *, int); void EmitterShapeAnim_Update(void *, int); void EmitterDirAnim_Update(void *, int); void EmitterRateAnim_Update(void *, int);
 void sceVfpuMemset(void *, int, int); float EffectTime_GetStep(void); M4 *Emitter_BuildRotation(Emitter *, void *);
 void Emitter_GetSpawnBase(Emitter *, Vec3 *, Vec3 *, void *, void *);
 void func_08998858(Vec3 *, Vec3 *, Vec3 *, float); void Emitter_GetSpawnOffset(Emitter *, Vec3 *, void *, Vec3 *, M4 *); void Vfpu_Vec3Add(Vec3 *, Vec3 *, Vec3 *);
-void Emitter_GetSpawnDirection(Emitter *, Vec3 *, void *, Vec3 *, Vec3 *, Vec3 *, float, float); void ParticleList_Spawn(void *, Arg *);
+void Emitter_GetSpawnDirection(Emitter *, Vec3 *, void *, Vec3 *, Vec3 *, Vec3 *, float, float); void ParticleList_Spawn(void *, ParticleSpawn *);
 void Emitter_SpawnParticles(Emitter *o)
 {
-    Arg p;
+    ParticleSpawn p;
     Vec3 pos;
     Vec3 a;
     Vec3 b;
@@ -36,7 +37,7 @@ void Emitter_SpawnParticles(Emitter *o)
     {
         float step, gap, f0, f1;
         M4 *m;
-        sceVfpuMemset(&p, 0, sizeof(Arg));
+        sceVfpuMemset(&p, 0, sizeof(ParticleSpawn));
         step = EffectTime_GetStep();
         m = Emitter_BuildRotation(o, &o->shape.rotation);
         p.emitter = o;

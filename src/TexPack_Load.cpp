@@ -1,15 +1,15 @@
 #include "game/palette.h"
 #include "game/tex_ref.h"
-
+#include "game/texture.h"
 extern "C" {
 struct Img;
 struct Pal;
 
 struct Set { int id; int count; TexRef *items; void *data; };
-struct RecA { short format, swizzled; unsigned short w, h; int f8; int size; char *data; int flags; Pal *pal; int f1C; };
+
 
 struct Pal { int a[4]; char *data; };
-struct Img { int imageCount, paletteCount; RecA *image; Palette *palette; RecA recs[1]; };
+struct Img { int imageCount, paletteCount; TexImage *image; Palette *palette; TexImage recs[1]; };
 extern int g_ArrayHeaderSize;
 void *Heap3_NewArrayTagged(unsigned, int);
 void *func_0898854C(char *, int, int, TexRef *(*)(TexRef *), int);
@@ -41,7 +41,7 @@ extern "C" Set *TexPack_Load(const char *name, Set *set, unsigned char tmp) {
     for (i = 0; i < n; i++) {
         Img *m = PackFile_GetData(buf, i);
         if (m) {
-            RecA *a = m->recs;
+            TexImage *a = m->recs;
             char *p = (char *)(a + m->imageCount);
             for (j = 0; j < m->imageCount; j++) {
                 a[j].data = p;
@@ -57,7 +57,7 @@ extern "C" Set *TexPack_Load(const char *name, Set *set, unsigned char tmp) {
                 Pal *q = (Pal *)p;
                 p += sizeof(Pal);
                 q->data = p;
-                a->pal = q;
+                a->palette = q;
             }
             int k = 0;
             short *c = 0;
@@ -97,8 +97,8 @@ extern "C" Set *TexPack_Load(const char *name, Set *set, unsigned char tmp) {
             Palette_ClearKeyColor(b, 0, 0xFF, 0);
             m->image = a;
             m->palette = b;
-            set->items[i].width = m->image->w;
-            set->items[i].height = m->image->h;
+            set->items[i].width = m->image->width;
+            set->items[i].height = m->image->height;
             set->items[i].halfWidth = set->items[i].width >> 1;
             set->items[i].halfHeight = set->items[i].height >> 1;
             set->items[i].flags = 4;

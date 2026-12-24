@@ -2,6 +2,7 @@
 #define GAME_COLLISION_H
 
 #include "game/vec.h"
+#include "game/dlist.h"
 
 typedef struct Collision {
     void *data;
@@ -9,7 +10,24 @@ typedef struct Collision {
     char pad8[0x4];
     void *useGrid;
     Mat4 matrix;
-    char pad50[0x10];
+    DListNode node;
+    char pad5C[0x4];
 } Collision;
+
+typedef struct CollisionMesh {
+    int groupCount;
+    int cellCount;
+    int triCount;
+    int vertexCount;
+    void *groups;
+    void *cells;
+    void *triangles;
+    Vec3WA *vertices;
+    Vec3WA *normals;
+    short width;
+    short depth;
+    float originX;
+    float originZ;
+} CollisionMesh;
 
 #endif

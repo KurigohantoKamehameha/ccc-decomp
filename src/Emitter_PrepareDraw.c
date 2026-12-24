@@ -1,20 +1,5 @@
 #include "game/particle.h"
-
-struct Sub {
-    void *emitter;
-    void *pack;
-    int mode;
-    int kind;
-    int space;
-    unsigned char follow;
-    char pad15[3];
-    int noScale;
-    int ofsScale;
-    int useScale;
-    int forceVisible;
-    char *color;
-};
-
+#include "game/effect_render.h"
 struct Obj {
     int depthFade;
     int positionKeys;
@@ -39,7 +24,7 @@ struct Res {
     char pad92[0x9E];
     char color[1];
 };
-struct Sub *EffectRender_GetContext(void);
+struct EffectRenderContext *EffectRender_GetContext(void);
 int PositionKeys_GetAttachKind(int);
 int RotationKeys_GetMode(int);
 int OffsetKeys_IsScaled(int);
@@ -50,7 +35,7 @@ void Particle_PrepareDraw(struct Particle *);
 void Particle_CheckVisible(struct Particle *, struct Obj *, int);
 static __inline int HasFlag(struct Res *r) { return ((unsigned int)r->flags & 0x10) >> 4; }
 void Emitter_PrepareDraw(struct Obj *a0, void *a1) {
-    struct Sub *s;
+    struct EffectRenderContext *s;
     struct Particle *p;
     if (a0->particleCount == 0) {
         return;

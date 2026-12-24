@@ -12,14 +12,13 @@ typedef struct BlockHeapBlock {
     struct BlockHeap *owner;
     struct BlockHeapBlock *next;
     struct BlockHeapBlock *prev;
-    char pad54[0x4];
 } BlockHeapBlock;
 
 typedef struct BlockHeap {
     int size;
     int isExternal;
     int freeSize;
-    char head[0x54];
+    BlockHeapBlock head;
     struct BlockHeapBlock *current;
 } BlockHeap;
 

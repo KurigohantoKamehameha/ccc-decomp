@@ -1,35 +1,13 @@
 #include "game/tex_ref.h"
 #include "game/gfx_vertex.h"
 #include "game/tex_bank.h"
+#include "game/gfx_cmds.h"
 extern "C" {
 struct Font {
     int w, h;
 };
 
-struct TextObj {
-    int type;
-    int next;
-    float x;
-    float y;
-    float scaleX;
-    float scaleY;
-    int blend;
-    int image;
-    int glyphCount;
-    int wrap;
-    int align;
-    int color;
-    int fadeSpan;
-    int charDelay;
-    int time;
-    int charWidth;
-    int charHeight;
-    int *charTimes;
-    char *text;
-    struct TexColorVertex *vertices;
-    struct Font *font;
-    struct Font *rubyFont;
-};
+
 extern int g_TextCharIndex;
 extern int D_08A29794;
 extern int D_08A29798;
@@ -41,7 +19,7 @@ struct TexBankEntry *TexBank_Get(int);
 void Gfx_BindTexture(struct TexRef *, int, int);
 int Text_Parse(const char *, int, int, int, int, int *, int *, int, int *, int *, int);
 void sceGuTexFilter(int, int);
-int Text_DrawFontGlyphs(struct TextObj *, struct Font *, int, int, int, const char *, const char *, int, float, float, int, int);
+int Text_DrawFontGlyphs(struct GfxTextCmd *, struct Font *, int, int, int, const char *, const char *, int, float, float, int, int);
 int atoi(const char *);
 int GlyphMap_FindIndex(struct Font *, short);
 void *Gfx_UseTexture(unsigned int);
@@ -54,7 +32,7 @@ void sceGuDrawArray(int, int, int, const void *, const void *);
         x -= (float)width; \
     }
 #define SIZE(k) cw = (int)((float)bw * k); ch = (int)((float)bh * k)
-int Text_DrawGlyphs(struct TextObj *o) {
+int Text_DrawGlyphs(struct GfxTextCmd *o) {
     const char *ruby = 0;
     float rx = 0.0f, ry = 0.0f;
     struct TexRef *img;

@@ -1,18 +1,15 @@
 #include "game/tex_ref.h"
-#include "game/palette.h"
-typedef struct Img { unsigned short fmt; } Img;
-
-typedef struct Tex { char pad[8]; Img *img; Palette *clut; } Tex;
+#include "game/texture.h"
 
 unsigned int TexRef_GetClutBlocks(TexRef *);
 unsigned int *TexRef_WriteClutCmds(TexRef *o, unsigned int *c)
 {
-    unsigned short f = ((Tex *)o->texture)->img->fmt;
+    unsigned short f = ((TexImage *)((Texture *)o->texture)->image)->format;
     if (f == 4 || f == 5 || f == 6 || f == 7) {
         unsigned int k, v;
-        *c++ = ((Tex *)o->texture)->clut->format | 0xC500FF00;
+        *c++ = ((Palette *)((Texture *)o->texture)->palette)->format | 0xC500FF00;
         k = TexRef_GetClutBlocks(o);
-        v = ((Tex *)o->texture)->clut->colors;
+        v = ((Palette *)((Texture *)o->texture)->palette)->colors;
         *c++ = 0xB1000000 | ((v >> 24) & 0xF) << 16;
         *c++ = 0xB0000000 | (v & 0xFFFFFF);
         *c++ = 0xC4000000 | k;

@@ -1,21 +1,8 @@
-typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
-typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
-typedef long long s64; typedef unsigned long long u64;
+#include "game/screen_break.h"
 
-typedef s32 M2C_UNK;
+extern "C" ScreenBreak g_ScreenBreak;
 
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-extern M2C_UNK g_ScreenBreak;
-
-void ScreenFx_Stop(void) {
-    M2C_FIELD(&g_ScreenBreak, s8 *, 4) = 0;
-    M2C_FIELD(&g_ScreenBreak, s8 *, 4) = (s8) (M2C_FIELD(&g_ScreenBreak, s8 *, 4) | 0x10);
+extern "C" void ScreenFx_Stop(void) {
+    g_ScreenBreak.flags = 0;
+    g_ScreenBreak.flags |= 0x10;
 }
-
-#ifdef __cplusplus
-}
-#endif

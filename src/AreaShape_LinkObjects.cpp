@@ -1,3 +1,4 @@
+#include "game/dlist.h"
 #include "game/actor.h"
 #include "game/area_shape.h"
 #include "game/field_obj.h"
@@ -5,16 +6,11 @@
 extern "C" {
 
 
-struct Node {
-    void *data;
-    Node *next;
-};
-
 struct ActorList {
-    Node head;
-    char pad08[0x1C08];
-    Node *Begin() { return head.next; }
-    Node *End() { return &head; }
+    DListNode head;
+    char pad0C[0x1C04];
+    DListNode *Begin() { return head.next; }
+    DListNode *End() { return &head; }
 };
 
 struct ActorMgr {
@@ -23,9 +19,9 @@ struct ActorMgr {
 };
 
 struct FieldNodeList {
-    Node head;
-    Node *Begin() { return head.next; }
-    Node *End() { return &head; }
+    DListNode head;
+    DListNode *Begin() { return head.next; }
+    DListNode *End() { return &head; }
 };
 
 struct FieldList {
@@ -38,7 +34,7 @@ extern FieldList *g_FieldObjLists[4];
 AreaShape *AreaShape_FindById(int);
 
 void AreaShape_LinkObjects(void) {
-    Node *it;
+    DListNode *it;
     for (int i = 0; i < 4; i++) {
         for (it = g_ActorMgr.lists[i].Begin(); it != g_ActorMgr.lists[i].End(); it = it->next) {
             Actor *a = (Actor *)it->data;

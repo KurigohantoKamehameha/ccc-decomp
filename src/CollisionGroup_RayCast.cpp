@@ -1,18 +1,17 @@
+#include "game/collision.h"
+#include "game/collision_group.h"
 #include "game/vec.h"
 
-struct Shape { void *data; int flags; int f8; void *useGrid; int matrix; };
-struct Node { Shape *data; Node *next; };
-struct Grp { char p[0x50]; Node head; };
-extern "C" int CollisionData_RayCast(void *, Vec3WA *, Vec3WA *, int, void *, Vec4A *, Vec3WA *, int, int *);
-extern "C" int CollisionGroup_RayCast(Grp *g, Vec3WA *a, Vec3WA *b, int m, Vec4A *out, Vec3WA *on, int id)
+extern "C" int CollisionData_RayCast(void *, Vec3WA *, Vec3WA *, int, void *, Vec4A *, Vec3WA *, int, Mat4 *);
+extern "C" int CollisionGroup_RayCast(CollisionGroup *g, Vec3WA *a, Vec3WA *b, int m, Vec4A *out, Vec3WA *on, int id)
 {
     Vec3WA n;
     Vec4A hit;
     Vec4A best;
     int ret = 0;
     best.w = -999999.9f;
-    for (Node *it = g->head.next; it != &g->head; it = it->next) {
-        Shape *s = it->data;
+    for (DListNode *it = g->list.next; it != &g->list; it = it->next) {
+        Collision *s = (Collision *)it->data;
         if (s->flags & 2) {
             if (s->flags & 1) {
                 int r = CollisionData_RayCast(s->data, a, b, m, s->useGrid, &hit, &n, id, &s->matrix);
