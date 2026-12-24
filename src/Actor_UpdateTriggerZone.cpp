@@ -6,7 +6,7 @@ struct Node { Obj *obj; Node *next; };
 struct Tab { char p[0x44]; int *f44; };
 struct Tab2 { char p[0x1C0]; Tab t; };
 struct Scr { char p[0x44]; int *f44; char q[0x34]; Tab2 *f7C; };
-struct Me { char p[0xC]; int kind; char p10[0xC]; int f1C; char q[0x20]; int f40; char r[0x1CC]; Vec3A f210; char p220[0x1C8]; int f3E8; };
+
 struct State { int f0, f4; };
 struct Pad { char p[0x54]; int f54; int Idle() const { return (unsigned char)(f54 == 0); } };
 extern "C" {
@@ -16,7 +16,7 @@ Scr *Field_GetScript(void);
 int BgField_GetDesign(void);
 int Event_IsActive(void);
 int Field_IsActive(void);
-void ScriptContext_SetActor(Me *);
+void ScriptContext_SetActor(Actor *);
 int Sphere_Overlaps(const Vec3A *, const Vec3A *, float, float);
 int Shape_ContainsPoint(const Vec3A *, Shape *, const Vec3A *);
 Shape *FieldTrigger_GetZone(void);
@@ -33,19 +33,19 @@ inline void Copy(Vec3A &o, const Vec3A &r) { o.x = r.x; o.y = r.y; o.z = r.z; }
 inline Vec3A operator-(const Vec3A &a, const Vec3A &b) { Vec3A r; Vfpu_Vec3Sub(&r, &a, &b); Vec3A o; Copy(o, r); return o; }
 inline void Sub(Vec3A &d, const Vec3A &a, const Vec3A &b) { Vec3A t, r; Vfpu_Vec3Sub(&r, &a, &b); Copy(t, r); d = t; }
 inline float Len(const Vec3A &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
-extern "C" void Actor_UpdateTriggerZone(Me *s, int force)
+extern "C" void Actor_UpdateTriggerZone(Actor *s, int force)
 {
     Scr *scr = Field_GetScript();
     int ok = BgField_GetDesign();
     Shape *best = 0;
     float zqbd = 999999.9f;
-    if (s->f40 & 2)
+    if (s->stateFlags & 2)
         return;
-    if (!(s->f1C & 0x800000))
+    if (!(s->flags & 0x800000))
     {
     }
     else
-        if (!(s->f1C & 0x4000))
+        if (!(s->flags & 0x4000))
             return;
     if (!ok)
         return;
@@ -59,9 +59,9 @@ extern "C" void Actor_UpdateTriggerZone(Me *s, int force)
         return;
     ScriptContext_SetActor(s);
     Vec3A tmp, p;
-    p.x = s->f210.x;
-    p.y = s->f210.y;
-    p.z = s->f210.z;
+    p.x = s->pos.x;
+    p.y = s->pos.y;
+    p.z = s->pos.z;
     if (s->f3E8 != -1 && !force)
     {
         int *r = func_0895BCA0();
@@ -102,9 +102,9 @@ extern "C" void Actor_UpdateTriggerZone(Me *s, int force)
         short id = sh->Id();
         if (id == -1)
             continue;
-        if ((s->f1C & 0x800000) && !(sh->f2C & 0x8000))
+        if ((s->flags & 0x800000) && !(sh->f2C & 0x8000))
             continue;
-        if (!(s->f1C & 0x800000) && (sh->f2C & 0x8000))
+        if (!(s->flags & 0x800000) && (sh->f2C & 0x8000))
             continue;
         if (o->f8 && (o->f8->fade.from.v & 0x10000))
             continue;

@@ -1,3 +1,5 @@
+#include "game/actor_motion.h"
+
 typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
 typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
 typedef long long s64; typedef unsigned long long u64;
@@ -9,18 +11,18 @@ extern "C" {
 #endif
 void LookAt_SetMode(void *, int);
 void LookAt_SetRange(void *, float);
-void LookAt_Reset(void *arg0) {
+void LookAt_Reset(ActorMotion *arg0) {
     f32 temp_f13;
     f32 temp_f14;
 
-    temp_f13 = M2C_FIELD(arg0, f32 *, 0x1D0);
-    temp_f14 = M2C_FIELD(arg0, f32 *, 0x1D4);
-    M2C_FIELD(arg0, f32 *, 0xC) = temp_f13;
-    M2C_FIELD(arg0, f32 *, 0x18) = temp_f13;
-    M2C_FIELD(arg0, f32 *, 0x10) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x3C) = temp_f14;
-    M2C_FIELD(arg0, f32 *, 0x48) = temp_f14;
-    M2C_FIELD(arg0, f32 *, 0x40) = 0.0f;
+    temp_f13 = arg0->offset.x;
+    temp_f14 = arg0->offset.y;
+    arg0->x.f0 = temp_f13;
+    arg0->x.value = temp_f13;
+    arg0->x.current = 0.0f;
+    arg0->y.f0 = temp_f14;
+    arg0->y.value = temp_f14;
+    arg0->y.current = 0.0f;
     LookAt_SetRange(arg0, 3.0f);
     LookAt_SetMode(arg0, -1);
 }

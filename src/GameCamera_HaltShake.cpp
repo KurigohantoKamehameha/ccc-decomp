@@ -1,20 +1,14 @@
-typedef struct Vec { float x,y,z; int fC; } Vec;
-typedef struct State {
-    char pad00[0x48]; unsigned int flags;
-    char pad4C[0x2E4]; Vec a, b;
-    char pad350[0x190]; Vec c, d;
-    int first, second; char pad508[8]; int type;
-    char pad514[0x10]; unsigned char enabled;
-} State;
-extern "C" void GameCamera_HaltShake(State *s)
+#include "game/game_camera.h"
+
+extern "C" void GameCamera_HaltShake(GameCamera *s)
 {
-    if (s->first != -1 && s->type != 4) {
-        s->b = s->c;
-        s->a = s->d;
+    if (s->f500 != -1 && s->f510 != 4) {
+        s->eye = s->f4E0;
+        s->target = s->f4F0;
     }
     unsigned int flags = s->flags;
-    s->first = -1;
-    s->second = -1;
-    ((volatile State *)s)->enabled = 0;
+    s->f500 = -1;
+    s->f504 = -1;
+    ((volatile GameCamera *)s)->f524 = 0;
     s->flags = flags | 0x20;
 }

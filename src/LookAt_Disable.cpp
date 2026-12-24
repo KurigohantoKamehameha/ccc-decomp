@@ -1,2 +1,3 @@
-struct S { char pad[0x23E]; unsigned char v; };
-extern "C" void LookAt_Disable(S* s){ s->v = 1; }
+#include "game/actor_motion.h"
+
+extern "C" void LookAt_Disable(ActorMotion* s){ s->f23E = 1; }

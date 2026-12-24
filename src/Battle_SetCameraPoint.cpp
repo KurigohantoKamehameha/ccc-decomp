@@ -1,2 +1,3 @@
-struct S { char pad[0x388]; int a, b; float x, y, z; };
-extern "C" void Battle_SetCameraPoint(struct S *s, int a, int b, float x, float y, float z){ s->a = a; s->b = b; s->x = x; s->y = y; s->z = z; }
+#include "game/battle.h"
+
+extern "C" void Battle_SetCameraPoint(struct Battle *s, int a, int b, float x, float y, float z){ s->f388 = a; s->f38C = b; s->f390 = x; s->f394 = y; s->f398 = z; }

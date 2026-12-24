@@ -1,9 +1,9 @@
 #include "game/actor.h"
 
-typedef struct { int f0, f4; char p[0xC]; int f14, f18; } Arg;
+
 extern void Action_GetTargets(int *, int *, int *);
-extern void Action_Apply(Actor *, Actor *, Arg *, int *);
-void Actor_ApplyFieldEffect(Arg *arg)
+extern void Action_Apply(Actor *, Actor *, Actor *, int *);
+void Actor_ApplyFieldEffect(Actor *arg)
 {
     Actor *a = Actor_FindByKind(0);
     Actor *b = Actor_FindByKind(1);
@@ -27,8 +27,8 @@ void Actor_ApplyFieldEffect(Arg *arg)
         if (target[i]) {
             int out = -1;
             Action_Apply(a, target[i], arg, &out);
-            target[i]->f1B7C = arg->f14;
-            target[i]->f1B80 = arg->f18;
+            target[i]->f1B7C = arg->id;
+            target[i]->f1B80 = arg->group;
         }
     }
 }

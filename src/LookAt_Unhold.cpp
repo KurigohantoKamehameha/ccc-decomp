@@ -1,2 +1,3 @@
-struct S { char pad[0x240]; unsigned char v; };
-extern "C" void LookAt_Unhold(S* s){ s->v = 0; }
+#include "game/actor_motion.h"
+
+extern "C" void LookAt_Unhold(ActorMotion* s){ s->f240 = 0; }

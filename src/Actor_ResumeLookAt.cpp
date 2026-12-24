@@ -1,3 +1,4 @@
-struct S { char pad[0x630]; char v[4]; };
+#include "game/actor.h"
+
 extern "C" void LookAt_Resume(void*);
-extern "C" void Actor_ResumeLookAt(S* s){ LookAt_Resume(s->v); }
+extern "C" void Actor_ResumeLookAt(Actor* s){ LookAt_Resume(((char *)&s->motion)); }

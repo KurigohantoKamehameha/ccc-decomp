@@ -1,3 +1,5 @@
-extern "C" int HudText_Clear(int);
-extern "C" int HudText_Set(int, int, int);
-extern "C" int BattleHud_ShowText(int p0, int p1, int p2){ HudText_Clear((p0 + 1840)); int r1 = HudText_Set((p0 + 1840), p1, p2); return r1; }
+#include "game/battle_hud.h"
+
+extern "C" int HudText_Clear(void *);
+extern "C" int HudText_Set(void *, int, int);
+extern "C" int BattleHud_ShowText(BattleHud *p0, int p1, int p2){ HudText_Clear(((char *)&p0->f730)); int r1 = HudText_Set(((char *)&p0->f730), p1, p2); return r1; }

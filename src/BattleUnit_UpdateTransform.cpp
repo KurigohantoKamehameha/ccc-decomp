@@ -1,18 +1,12 @@
 #include "game/vec.h"
 #include "game/actor.h"
-struct State {
-    Actor *actor;
-    char pad[0x2C];
-    Vec3W position, rotation;
-    char gap[0x11F9];
-    unsigned char flag;
-};
-extern "C" void BattleUnit_UpdateMove(State *), BattleUnit_UpdateTurn(State *), Actor_SetPosVec(Actor *, Vec3W *),
+#include "game/battle_unit.h"
+extern "C" void BattleUnit_UpdateMove(BattleUnit *), BattleUnit_UpdateTurn(BattleUnit *), Actor_SetPosVec(Actor *, Vec3W *),
     Actor_SetRotationVec(Actor *, Vec3W *), func_08810A0C(void *);
-extern "C" void BattleUnit_UpdateTransform(State *s)
+extern "C" void BattleUnit_UpdateTransform(BattleUnit *s)
 {
-    Vec3W *a = &s->position, *b = &s->rotation;
-    if (!s->flag) {
+    Vec3W *a = ((Vec3W *)&s->position), *b = ((Vec3W *)&s->rotation);
+    if (!s->ready) {
         (*(Vec3W *)&s->actor->prevPosition) = *a;
         (*(Vec3W *)&s->actor->prevRot) = *b;
     }
@@ -20,8 +14,8 @@ extern "C" void BattleUnit_UpdateTransform(State *s)
     BattleUnit_UpdateTurn(s);
     Actor_SetPosVec(s->actor, a);
     Actor_SetRotationVec(s->actor, b);
-    if (s->flag) {
-        s->flag = 0;
+    if (s->ready) {
+        s->ready = 0;
         if (s->actor)
             func_08810A0C(((char *)&s->actor->motion));
     }

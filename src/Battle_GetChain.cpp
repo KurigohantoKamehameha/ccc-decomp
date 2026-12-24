@@ -1,2 +1,3 @@
-struct S { char pad[0xEC]; int v; };
-extern "C" int Battle_GetChain(S* s){ return s->v; }
+#include "game/battle.h"
+
+extern "C" int Battle_GetChain(Battle* s){ return s->fEC; }

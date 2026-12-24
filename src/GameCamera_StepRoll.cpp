@@ -1,3 +1,5 @@
+#include "game/game_camera.h"
+
 typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
 typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
 typedef long long s64; typedef unsigned long long u64;
@@ -12,13 +14,13 @@ extern "C" {
 M2C_UNK GameCamera_SetRoll(f32, void *);
 f32 GameCamera_GetRoll(void *);
 
-void GameCamera_StepRoll(void *arg0) {
+void GameCamera_StepRoll(GameCamera *arg0) {
     s32 temp_a0;
 
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0x548);
+    temp_a0 = arg0->f548;
     if (temp_a0 > 0) {
-        M2C_FIELD(arg0, s32 *, 0x548) = (s32) (temp_a0 - 1);
-        GameCamera_SetRoll(GameCamera_GetRoll(arg0) + M2C_FIELD(arg0, f32 *, 0x544), arg0);
+        arg0->f548 = (s32) (temp_a0 - 1);
+        GameCamera_SetRoll(GameCamera_GetRoll(arg0) + arg0->f544, arg0);
     }
 }
 

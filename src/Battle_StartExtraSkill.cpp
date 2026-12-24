@@ -2,9 +2,15 @@
 #include "game/battle.h"
 #include "game/layout.h"
 #include "game/battle_hud.h"
+struct BattleView : Battle {
+    bool Has(int f) { return (f32C & f) != 0; }
+};
+
+
+
 extern "C" {
 struct BattleHudView;
-void Battle_StartSkill(Battle *, bool, int);
+void Battle_StartSkill(BattleView *, bool, int);
 const char *ChaData_Text0(int);
 const char *ChaData_Text1(int);
 int strcmp(const char *, const char *);
@@ -12,16 +18,14 @@ void BattleHud_SetHelpText(BattleHudView *, const char *, int);
 
 void BattleUnit_StartAction(BattleUnit *, int);
 void BattleUnit_DeleteEffects(BattleUnit *, int);
-void Battle_SetChain(Battle *, int);
+void Battle_SetChain(BattleView *, int);
 void HudHelp_Set(void *, int, int, int);
 void Layout_ShowPartNamed(void *, const char *, bool);
 void Layout_SetPartNamed(void *, const char *, int);
 extern const char s_skl_name_pc[1], s_skl_name_enm[1];
 }
 struct BattleHudView : BattleHud { void Go(int k, int side, int res) { HudHelp_Set(&f720, k, side, res); }     void Turn(int n) { f88C = n; f890 = 0; f894 = 0; }     int D(int i) { return f898[i].d; }     int A(int i) { return f898[i].a; }     HudSlot *At(int i) { HudSlot *s = f898; s += i; return s; }     bool Busy(int i) { return f898[i].d != -1 && f898[i].a != -1; }     void Set(int i) { f898[i].b = -1; f898[i].c = 0; f898[i].d = 2; }     void Show(int side, int res) { if (side != -1 && res != -1) { HudHelp_Set(&f720, 4, side, res);         if (side == 0) { Layout_ShowPartNamed(&l480, s_skl_name_pc, 1); } } } };
-struct BattleView : Battle {
-    bool Has(int f) { return (f32C & f) != 0; }
-};
+
 
 inline void Learn(BattleView *b, int id, bool on)
 {

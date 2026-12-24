@@ -1,3 +1,4 @@
-struct S { char pad[0x50]; char v[4]; };
+#include "game/game_camera.h"
+
 extern "C" void Camera_SetNear(void*);
-extern "C" void GameCamera_SetNear(S* s){ Camera_SetNear(s->v); }
+extern "C" void GameCamera_SetNear(GameCamera* s){ Camera_SetNear(((char *)&s->camera)); }

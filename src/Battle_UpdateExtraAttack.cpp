@@ -1,11 +1,15 @@
 #include "game/battle.h"
+struct BattleView : Battle {
+    void Clear(unsigned int m) { f32C &= ~m; }
+};
+
+
+
 
 extern "C" {
 struct Flags { unsigned int v; void Clear(unsigned int m) { v &= ~m; } };
 
-struct BattleView : Battle {
-    void Clear(unsigned int m) { f32C &= ~m; }
-};
+
 
 int BattleUnit_IsActionDone(BattleUnit *);
 void BattleHud_SetHelpText(struct BattleHud *, int, int);

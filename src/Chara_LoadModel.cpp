@@ -9,7 +9,7 @@ struct Group { char p[0x910]; Node head; Node tail; char q[0x12E8]; };
 struct GS { int f0, f4; char p8[0x14]; int f1C; };
 struct SaveD { char p[0x10]; int f10, f14, f18; short f1C, f1E, f20, f22; };
 struct Mat { Vec4A x, y, z, w; };
-struct Data { char p[0x10]; int f10; char p14[0x260]; int f274; };
+
 struct Shp { int f0; };
 struct Eq { int f0, f4, f8, fC, f10; float f14; };
 struct ScriptS;
@@ -41,12 +41,12 @@ extern const char s_chr_s_0010_d_txb[1];
 extern const char s_chr_s_0010_txb[1];
 extern const char s_chr_s_0011_d_txb[1];
 extern const char s_chr_s_0011_txb[1];
-Data *Chara_LoadData(int, int, int, int, int); void *Heap3_NewTagged(int, int); void Actor_Ctor(Actor *); void *Mem_New(int); void DList_InsertAfter(Node *, Node *);
-void Actor_SetDrawDistance(Actor *, float); void *memset(void *, int, unsigned); void *memcpy(void *, const void *, unsigned); int sprintf(char *, const char *, ...); void CharaData_GetScript(Data *, void *, char *);
+Actor *Chara_LoadData(int, int, int, int, int); void *Heap3_NewTagged(int, int); void Actor_Ctor(Actor *); void *Mem_New(int); void DList_InsertAfter(Node *, Node *);
+void Actor_SetDrawDistance(Actor *, float); void *memset(void *, int, unsigned); void *memcpy(void *, const void *, unsigned); int sprintf(char *, const char *, ...); void CharaData_GetScript(Actor *, void *, char *);
 int Heap3_NewArrayTagged(char *, int); Script *func_0898854C(void *, int, int, Script *(*)(Script *), int); Script *__vec_new(void *, int, int, Script *(*)(Script *)); int Area_GetFloor(int);
-void Actor_ResetAiScript(Actor *, int); void Chara_InitParams(Actor *, int, int, int); void Chara_InitMp(Actor *); int CharaData_GetModelFlags(ActorSettings *, int); void Chara_LoadModelFiles(Data *, int, int, int, unsigned char);
-void CharaData_GetModel(Data *, ActorModel *, char *, int); void Model_SetScale(ActorModel *, float); void Actor_SetScale(Actor *, float); void Model_SetFlags(ActorModel *, int); Shp *MotionSet_New(ActorModel *, int, int);
-void CharaData_GetMotionPak(Data *, int, int *, char *, int, int); void MotionSet_SetPak(Shp *, int, int); int CommonUi_GetMotionPak(int); int func_0896B21C(void); void FieldObj_LoadScript(char *, int); void CharaData_GetUvAnimPak(Data *, int *, char *, int);
+void Actor_ResetAiScript(Actor *, int); void Chara_InitParams(Actor *, int, int, int); void Chara_InitMp(Actor *); int CharaData_GetModelFlags(ActorSettings *, int); void Chara_LoadModelFiles(Actor *, int, int, int, unsigned char);
+void CharaData_GetModel(Actor *, ActorModel *, char *, int); void Model_SetScale(ActorModel *, float); void Actor_SetScale(Actor *, float); void Model_SetFlags(ActorModel *, int); Shp *MotionSet_New(ActorModel *, int, int);
+void CharaData_GetMotionPak(Actor *, int, int *, char *, int, int); void MotionSet_SetPak(Shp *, int, int); int CommonUi_GetMotionPak(int); int func_0896B21C(void); void FieldObj_LoadScript(char *, int); void CharaData_GetUvAnimPak(Actor *, int *, char *, int);
 void MotionSet_SetUvAnims(Shp *, int); int Chara_LoadTextures(int, int, int, ActorModel *, int); int Shadow_Create(ActorModel *); void Vfpu_Mat4Identity(Mat *); void Model_Update(ActorModel *); void Actor_ClearButtons(Actor *); void Actor_CreateLookPose(Actor *, Actor *);
 int func_08821E40(int); void Actor_InitLookAt(Actor *); int LookAtNpc_HasParams(int); void Actor_InitLookAtNpc(Actor *, int); void Actor_SetHands(Actor *, int, int, int); void Model_ShowMesh(ActorModel *, const char *, int); void Actor_ShowWeapon(Actor *, int, int);
 void Actor_ShowGlasses(Actor *, int); void Actor_SelectFace(Actor *, int); void Actor_SetBlinkMode(Actor *, int); void Model_GetWorldMatrixById(ActorModel *, int, Mat *); void Actor_ShowCheek(Actor *, int); void Actor_SelectAnkle(Actor *, int); int func_0896B0EC(void); void Model_SetBaseModel(ActorModel *, void *);
@@ -70,7 +70,7 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
         flags = 2;
         mode = 0x1000;
     }
-    Data *data = Chara_LoadData(id, mode, num, variant, async);
+    Actor *data = Chara_LoadData(id, mode, num, variant, async);
     Actor *a;
     if (async)
         a = new (1) ActorC;
@@ -286,7 +286,7 @@ extern "C" Actor *Chara_LoadModel(int side, int kind, int id, int slot, int arg4
         }
     }
     Actor_SelectFace(a, 0);
-    a->f8E0 = (void *)data->f274;
+    a->f8E0 = (void *)data->script2.frameCode;
     Actor_SetBlinkMode(a, 0);
     Model_GetWorldMatrixById(&a->resource, 0x10, &m);
     a->fA90 = m.w.y;

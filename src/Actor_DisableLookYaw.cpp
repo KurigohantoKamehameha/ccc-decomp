@@ -1,3 +1,4 @@
-struct S { char pad[0x630]; char v[4]; };
+#include "game/actor.h"
+
 extern "C" void LookAt_DisableYaw(void*);
-extern "C" void Actor_DisableLookYaw(S* s){ LookAt_DisableYaw(s->v); }
+extern "C" void Actor_DisableLookYaw(Actor* s){ LookAt_DisableYaw(((char *)&s->motion)); }

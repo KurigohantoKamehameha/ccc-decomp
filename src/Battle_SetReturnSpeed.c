@@ -1,6 +1,8 @@
+#include "game/battle.h"
+
 struct U { char p[0x18]; int kind; char q[0x114]; float speed; int time; };
-struct B { char p[0xF4]; struct U *units[4]; };
-int Battle_SetReturnSpeed(struct B *b)
+
+int Battle_SetReturnSpeed(struct Battle *b)
 {
     struct U **u = b->units;
     struct U *a = u[0];

@@ -1,3 +1,5 @@
+#include "game/battle.h"
+
 typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
 typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
 typedef long long s64; typedef unsigned long long u64;
@@ -11,9 +13,9 @@ f32 GameCamera_GetNear(s32);
 f32 GameCamera_GetFar(s32);
 extern s32 g_Camera;
 
-void Battle_SaveClip(void *arg0) {
-    M2C_FIELD(arg0, f32 *, 0x44C) = GameCamera_GetNear(g_Camera);
-    M2C_FIELD(arg0, f32 *, 0x450) = GameCamera_GetFar(g_Camera);
+void Battle_SaveClip(Battle *arg0) {
+    arg0->f44C = GameCamera_GetNear(g_Camera);
+    arg0->f450 = GameCamera_GetFar(g_Camera);
 }
 
 #ifdef __cplusplus

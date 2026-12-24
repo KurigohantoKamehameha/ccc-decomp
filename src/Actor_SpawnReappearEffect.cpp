@@ -1,4 +1,5 @@
 #include "game/vec.h"
+#include "game/actor.h"
 
 extern "C" {
 struct Obj { char p[0xDC]; void (*fn)(void); int fE0; void *owner; };
@@ -7,12 +8,12 @@ void Model_GetWorldMatrixById(void *, int, Mat44 *);
 void Vfpu_Mat4Identity(Mat44 *);
 void Effect_SetMatrix(Obj *, Mat44 *);
 void FieldEffect_FollowActor(void);
-void Actor_SpawnReappearEffect(char *s)
+void Actor_SpawnReappearEffect(Actor *s)
 {
     Obj *o = EffectSystem_Create(0x22C5000, 1);
     if (o) {
         Mat44 a, b;
-        Model_GetWorldMatrixById(s + 0x3F0, 0, &b);
+        Model_GetWorldMatrixById( (char *)&s->resource, 0, &b);
         Vfpu_Mat4Identity(&a);
         a.m[3][0] -= b.m[3][0];
         a.m[3][1] -= b.m[3][1];

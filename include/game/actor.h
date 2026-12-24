@@ -143,7 +143,8 @@ typedef struct Actor {
     Script script2;
     int f340;
     int aiFlags;
-    char pad348[0x8];
+    int f348;
+    int f34C;
     Vec3A spawnPos;
     char pad360[0x10];
     Vec3WA pathGoal;

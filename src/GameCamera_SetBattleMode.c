@@ -1,10 +1,11 @@
-typedef struct { char pad[0x3DC]; int mode; int prev; } Obj;
-void GameCamera_SetBattleMode(Obj *o, int mode)
+#include "game/game_camera.h"
+
+void GameCamera_SetBattleMode(GameCamera *o, int mode)
 {
-    if (o->mode != mode) {
-        o->prev = o->mode;
-        o->mode = mode;
-        switch (o->mode) {
+    if (o->f3DC != mode) {
+        o->f3E0 = o->f3DC;
+        o->f3DC = mode;
+        switch (o->f3DC) {
         case 0: break;
         case 1: break;
         case 2: break;

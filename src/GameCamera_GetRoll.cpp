@@ -1,2 +1,3 @@
-struct S { char pad[0x540]; float v; };
-extern "C" float GameCamera_GetRoll(S* s){ return s->v; }
+#include "game/game_camera.h"
+
+extern "C" float GameCamera_GetRoll(GameCamera* s){ return s->f540; }

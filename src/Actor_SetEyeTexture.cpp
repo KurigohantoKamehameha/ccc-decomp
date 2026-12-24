@@ -1,2 +1,3 @@
-struct S { char pad[0x9B4]; int v; };
-extern "C" void Actor_SetEyeTexture(S* s, int x){ s->v = x; }
+#include "game/actor.h"
+
+extern "C" void Actor_SetEyeTexture(Actor* s, int x){ s->f9A4.current = x; }

@@ -1,3 +1,5 @@
+#include "game/actor.h"
+
 typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
 typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
 typedef long long s64; typedef unsigned long long u64;
@@ -8,14 +10,14 @@ typedef long long s64; typedef unsigned long long u64;
 extern "C" {
 #endif
 void Actor_ApplyCostumeTextures(void *);
-void Actor_SetCostumeTextures(void *arg0, s32 arg1, s32 arg2) {
+void Actor_SetCostumeTextures(Actor *arg0, s32 arg1, s32 arg2) {
     if ((arg1 >= 0) && (arg1 < 5)) {
-        M2C_FIELD(arg0, s32 *, 0x9F8) = arg1;
+        arg0->f9E8.current = arg1;
     }
     if ((arg2 >= 0) && (arg2 < 5)) {
-        M2C_FIELD(arg0, s32 *, 0x9FC) = arg2;
+        arg0->f9E8.f14 = arg2;
     }
-    M2C_FIELD(arg0, s32 *, 0xA00) = -1;
+    arg0->f9E8.f18 = -1;
     Actor_ApplyCostumeTextures(arg0);
 }
 

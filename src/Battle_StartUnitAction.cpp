@@ -2,14 +2,18 @@
 #include "game/battle_unit.h"
 #include "game/layout.h"
 #include "game/battle_hud.h"
+struct BattleView : Battle {
+    int W() const { return f454; }
+};
+
+
+
 extern "C" void HudHelp_Set(int *, int, int, int);
 extern "C" {
 
 
 
-struct BattleView : Battle {
-    int W() const { return f454; }
-};
+
 
 extern char s_skl_name_pc[1], s_skl_name_enm[1];
 int BattleAction_IsSkill(int); int BattleAction_GetSkillSlot(int); void Battle_SetChain(BattleView *, int);

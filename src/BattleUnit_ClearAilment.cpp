@@ -1,7 +1,7 @@
 extern "C" {
 #include "game/battle.h"
-struct S { char p[0x14]; int side; char q[0x128]; int f140, f144, f148, f14C, f150; };
-void BattleUnit_ClearAilment(S *s)
+#include "game/battle_unit.h"
+void BattleUnit_ClearAilment(BattleUnit *s)
 {
     s->f14C = 0;
     s->f148 = 0;

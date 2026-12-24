@@ -1,5 +1,5 @@
 #include "game/vec.h"
-
+#include "game/game_camera.h"
 extern "C" {
 void Vfpu_Vec3Sub(Vec3A *, const Vec3WA *, const Vec3WA *);
 void Vfpu_Vec3Add(Vec3A *, const Vec3WA *, const Vec3WA *);
@@ -14,13 +14,13 @@ inline void Mul(Vec3WA &o, const Vec3WA &a, float k) { const Vec3WA *q = &a; Vec
 inline void Nrm(Vec3WA &o, const Vec3WA &a) { Vec3A r; Vfpu_Vec3Normalize(&r, &a); Copy(o, r); }
 inline float Len(const Vec3WA &v) { return Vfpu_Sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
 struct Actor;
-struct Cam { char p00[0x320]; int mode; char p324[0xC]; Vec3WA f330, f340; char p350[0x10]; Vec3WA f360, f370; char p380[0x3C]; int kind; Vec3WA f3C0; int path; };
+
 extern "C" {
 Actor *Actor_FindByKind(int); void Actor_GetPos(Actor *, Vec3WA *); const Vec3 *Field_GetPoint(int, int *);
-int Segment_ClosestPoint(Vec3WA *, Vec3WA *, Vec3WA *, Vec3WA *); void GameCamera_ClampYaw(Cam *, Vec3WA *);
+int Segment_ClosestPoint(Vec3WA *, Vec3WA *, Vec3WA *, Vec3WA *); void GameCamera_ClampYaw(GameCamera *, Vec3WA *);
 }
 inline void operator+=(Vec3WA &a, const Vec3WA &b) { Vec3WA n; Vec3WA *p = &n; Add(n, a, b); a = n; }
-extern "C" void GameCamera_UpdateOnPath(Cam *o)
+extern "C" void GameCamera_UpdateOnPath(GameCamera *o)
 {
     Vec3WA p, d, seg[2], c, eye, at, pos;
     int count;
@@ -28,11 +28,11 @@ extern "C" void GameCamera_UpdateOnPath(Cam *o)
     pos.y = 0.0f;
     pos.z = 0.0f;
     Vec3WA *pp = &pos;
-    Actor *a = Actor_FindByKind(o->kind);
+    Actor *a = Actor_FindByKind(o->actorKind);
     if (!a)
         return;
     Actor_GetPos(a, &p);
-    const Vec3 *q = Field_GetPoint(o->path, &count);
+    const Vec3 *q = Field_GetPoint(o->f3D0, &count);
     if (!q)
         return;
     float best = 999999.9f;
@@ -58,8 +58,8 @@ extern "C" void GameCamera_UpdateOnPath(Cam *o)
             n = 1;
         }
     }
-    if (o->mode == 9) {
-        Add(n2, pos, o->f3C0);
+    if (o->f320 == 9) {
+        Add(n2, pos, (*(Vec3WA *)&o->f3C0));
         eye = n2;
         Add(n2, p, o->f360);
         at = n2;
@@ -72,11 +72,11 @@ extern "C" void GameCamera_UpdateOnPath(Cam *o)
         Nrm(dir, d);
         Mul(n3, dir, -len);
         d = n3;
-        pos += o->f3C0;
+        pos += (*(Vec3WA *)&o->f3C0);
         Add(n3, pos, d);
         eye = n3;
         at = pos;
     }
-    o->f340 = eye;
-    o->f330 = at;
+    o->eye = eye;
+    o->target = at;
 }

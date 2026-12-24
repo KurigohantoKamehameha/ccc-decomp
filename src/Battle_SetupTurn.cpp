@@ -1,12 +1,16 @@
 #include "game/battle.h"
 #include "game/layout.h"
+struct BattleView : Battle {
+    void Show(int k);
+};
+
+
+
 
 extern "C" {
 
 struct Hud;
-struct BattleView : Battle {
-    void Show(int k);
-};
+
 extern void *g_Camera;
 void Battle_ResetTurn(BattleView *);
 void Battle_PickCmds(BattleView *, int);

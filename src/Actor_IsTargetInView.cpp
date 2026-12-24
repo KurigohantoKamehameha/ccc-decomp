@@ -1,13 +1,10 @@
 #include "game/funcs.h"
 #include "game/protos.h"
 #include "game/vec.h"
-
+#include "game/actor.h"
 extern "C" {
 
-typedef struct {
-    char pad00[0x380];
-    Vec3WA f380;
-} Actor;
+
 extern void sceVfpuMatrix4RotY(Mat44A *, Mat44A *, float);
 extern void func_08998BD4(Vec4A *, Mat44A *, Vec4A *);
 extern float Vec3_PitchDiff(Vec3WA *, Vec3WA *);
@@ -50,7 +47,7 @@ int Actor_IsTargetInView(Actor *a, float fov) {
     Vec3WA v50;
     Vec3WA v60;
     Actor_GetPos(a, &v50);
-    v60 = a->f380;
+    v60 = (*(Vec3WA *)&a->f380);
     v60.y += 2.0f;
     vsub(&v60, &v60, &v50, &t0);
     vnorm(&v60, &v60, &t0);

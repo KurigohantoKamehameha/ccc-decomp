@@ -1,15 +1,6 @@
 #include "game/actor.h"
 #include "game/save.h"
-
-typedef struct {
-    char pad00[0x48];
-    unsigned int flags;
-    char pad4C[0x338];
-    float facingAngle;
-    char pad388[0x34];
-    int targetKind;
-} CameraController;
-
+#include "game/game_camera.h"
 typedef struct {
     char pad00[0x10];
     float normalFov;
@@ -24,12 +15,12 @@ extern CameraSystem *g_Camera;
 extern float Actor_GetYaw(Actor *);
 extern void GameCamera_SetFov(CameraSystem *, float);
 
-void GameCamera_FaceTarget(CameraController *controller)
+void GameCamera_FaceTarget(GameCamera *controller)
 {
-    Actor *target = Actor_FindByKind(controller->targetKind);
+    Actor *target = Actor_FindByKind(controller->actorKind);
     float degreesToRadians = 0.017453292f;
     if (target) {
-        controller->facingAngle = Actor_GetYaw(target) + 3.14159265f;
+        controller->angles.y = Actor_GetYaw(target) + 3.14159265f;
     }
     if (g_GameState.flags & 0x40) {
         GameCamera_SetFov(g_Camera, g_CameraParams->specialFov * degreesToRadians);

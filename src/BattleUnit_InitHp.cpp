@@ -1,6 +1,6 @@
-struct S1;
-struct S1 { int f0; };
+#include "game/battle_unit.h"
+
 extern "C" int Chara_GetScaledMaxHp(int, int);
 extern "C" int Chara_SetMaxHp(int, int);
 extern "C" int Chara_FillHp(int, int, int);
-extern "C" int BattleUnit_InitHp(S1* p0){ int r0 = Chara_GetScaledMaxHp(p0->f0, 0); Chara_SetMaxHp(p0->f0, r0); int r2 = Chara_FillHp(p0->f0, 0, 0); return r2; }
+extern "C" int BattleUnit_InitHp(BattleUnit* p0){ int r0 = Chara_GetScaledMaxHp((*(int *)&p0->actor), 0); Chara_SetMaxHp((*(int *)&p0->actor), r0); int r2 = Chara_FillHp((*(int *)&p0->actor), 0, 0); return r2; }

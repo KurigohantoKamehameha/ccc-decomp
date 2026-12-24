@@ -1,4 +1,5 @@
 #include "game/funcs.h"
+#include "game/actor.h"
 typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
 typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
 typedef long long s64; typedef unsigned long long u64;
@@ -12,9 +13,9 @@ extern "C" {
 #endif
 extern M2C_UNK s_hiShape;
 
-void Actor_UpdateHiShape(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, u8 *, 0xA18) == 0) {
-        Model_ShowMesh((int)(((void *)((s8 *)arg0 + 0x3F0))), (void *)((s32) &s_hiShape), (arg1 == 1) & 0xFF);
+void Actor_UpdateHiShape(Actor *arg0, s32 arg1) {
+    if (arg0->fA18 == 0) {
+        Model_ShowMesh((int)(((void *)((char *)&arg0->resource))), (void *)((s32) &s_hiShape), (arg1 == 1) & 0xFF);
     }
 }
 

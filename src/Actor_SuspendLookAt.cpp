@@ -1,3 +1,4 @@
-struct S { char pad[0x630]; char v[4]; };
+#include "game/actor.h"
+
 extern "C" void LookAt_Suspend(void*);
-extern "C" void Actor_SuspendLookAt(S* s){ LookAt_Suspend(s->v); }
+extern "C" void Actor_SuspendLookAt(Actor* s){ LookAt_Suspend(((char *)&s->motion)); }

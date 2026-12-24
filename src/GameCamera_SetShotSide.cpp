@@ -1,5 +1,6 @@
 extern "C" {
 #include "game/battle.h"
+#include "game/game_camera.h"
 }
 
 struct __attribute__((aligned(16))) Position {
@@ -15,14 +16,11 @@ struct Fighter {
     Position position;
 };
 
-struct View {
-    char pad00[0x400];
-    Position direction;
-};
+
 
 extern "C" void Vfpu_Vec3Sub(Position *, const Position *, const Position *);
 
-extern "C" void GameCamera_SetShotSide(View *view, int side)
+extern "C" void GameCamera_SetShotSide(GameCamera *view, int side)
 {
     Battle *battle = Battle_Get();
     if (!battle) return;
@@ -37,14 +35,14 @@ extern "C" void GameCamera_SetShotSide(View *view, int side)
         forward.x = delta.x;
         forward.y = delta.y;
         forward.z = delta.z;
-        view->direction = forward;
+        (*(Position *)&view->f400) = forward;
         break;
     case 1:
         Vfpu_Vec3Sub(&reverse, &second, &first);
         backward.x = reverse.x;
         backward.y = reverse.y;
         backward.z = reverse.z;
-        view->direction = backward;
+        (*(Position *)&view->f400) = backward;
         break;
     }
 }

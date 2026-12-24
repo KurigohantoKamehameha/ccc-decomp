@@ -1,3 +1,5 @@
+#include "game/actor_motion.h"
+
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -8,12 +10,12 @@ int LookAt_SyncBody();
 int LookAt_ApplyBody();
 int LookAt_ApplyHead();
 
-void LookAt_ApplyBones(void *param_1,int param_2)
+void LookAt_ApplyBones(ActorMotion *param_1,int param_2)
 
 {
   LookAt_ReadHeadPose((int)param_1,param_2);
-  if ((((*(uint *)((int)param_1 + 0x238) & 2) == 0) && ((*(uint *)((int)param_1 + 0x238) & 8) == 0))
-     && (*(byte *)((int)param_1 + 0x23d) == '\x01')) {
+  if ((((param_1->f238 & 2) == 0) && ((param_1->f238 & 8) == 0))
+     && (param_1->f23D == '\x01')) {
     LookAt_ApplyBody(param_1);
   }
   else {

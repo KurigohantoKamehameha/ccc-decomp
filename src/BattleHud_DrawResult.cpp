@@ -13,12 +13,12 @@ struct LocalSave { char p[0x70]; int f70; char q[0x14]; char f88[12], f94[0xC38]
 struct Stat { int a, b; Stat() {} Stat(int x, int y) { a = x; b = y; } };
 struct Named;
 extern "C" { Named *Item_Find(int, int); Named *Equip_Find(int, int); }
-struct BattleHudView : BattleHud { Named *It() const { return Item_Find(f84C, f850); }     Named *Eq() const { return Equip_Find(f84C, f850); }     int A() const { return f84C; }     int B() const { return f850; }     bool Has2() const { return A() != -1 && B() != -1; }     int F840() const { return f840; }     int F878() const { return f878; }     bool Has() const { return f84C != -1 && f850 != -1; } };
+
 inline int Bgr(LocalColor c) { int v = (c.g << 8) | c.r; v |= c.a << 24; v |= c.b << 16; return v; }
 struct Named { char p[8]; char name[1]; };
 extern "C" {
 void FadeRect_Draw(void *);
-void BattleHud_SetResultLevels(BattleHudView *, int, int);
+void BattleHud_SetResultLevels(BattleHud *, int, int);
 extern int g_ResultParts[36];
 extern const char *g_ResultPartNames[36];
 void Layout_ReadPartPos3(Layout *, int, P3 *);
@@ -52,15 +52,15 @@ int Level_GetNextExp(int);
 void BattleHud_DrawImageRect(unsigned int, int, int, int, int, float, float, float, float, float, float);
 int Chara_GetMaxMp(void *);
 int Chara_GetMaxHp(void *);
-void BattleHud_DrawResultRow(BattleHudView *, Stat *, int);
+void BattleHud_DrawResultRow(BattleHud *, Stat *, int);
 void Layout_Draw(Layout *);
 }
-inline float Ratio(BattleHudView *s) { float r = 1.0f; if (g_Save.fCE0 > 0 && s->f85C != 3 && s->f840 < 99) { int need = Level_GetNextExp(s->f840); int left = need - g_Save.fCE0; r = left <= 0 ? 0.0f : (float)left / (float)need; } return r; }
-inline float R0(const BattleHudView *s) { if (g_Save.fCE0 <= 0 || s->f85C == 3 || s->f840 >= 99) return 1.0f; int need = Level_GetNextExp(s->f840); int left = need - g_Save.fCE0; if (left <= 0) return 0.0f; return (float)left / (float)need; }
-inline float R1(const BattleHudView *s) { if (g_Save.fCE0 <= 0 || s->f85C == 3 || s->f840 >= 99) return 1.0f; int need = Level_GetNextExp(s->f840); int left = need - g_Save.fCE0; return left <= 0 ? 0.0f : (float)left / (float)need; }
-inline float R2(const BattleHudView *s) { float r = 1.0f; if (g_Save.fCE0 <= 0 || s->f85C == 3 || s->f840 >= 99) return r; int need = Level_GetNextExp(s->f840); int left = need - g_Save.fCE0; r = left <= 0 ? 0.0f : (float)left / (float)need; return r; }
-inline float R3(const BattleHudView *s) { float r = 1.0f; if (!(g_Save.fCE0 <= 0 || s->f85C == 3 || s->f840 >= 99)) { int need = Level_GetNextExp(s->f840); int left = need - g_Save.fCE0; if (left <= 0) r = 0.0f; else r = (float)left / (float)need; } return r; }
-extern "C" void BattleHud_DrawResult(BattleHudView *s)
+inline float Ratio(BattleHud *s) { float r = 1.0f; if (g_Save.fCE0 > 0 && s->f85C != 3 && s->f840 < 99) { int need = Level_GetNextExp(s->f840); int left = need - g_Save.fCE0; r = left <= 0 ? 0.0f : (float)left / (float)need; } return r; }
+inline float R0(const BattleHud *s) { if (g_Save.fCE0 <= 0 || s->f85C == 3 || s->f840 >= 99) return 1.0f; int need = Level_GetNextExp(s->f840); int left = need - g_Save.fCE0; if (left <= 0) return 0.0f; return (float)left / (float)need; }
+inline float R1(const BattleHud *s) { if (g_Save.fCE0 <= 0 || s->f85C == 3 || s->f840 >= 99) return 1.0f; int need = Level_GetNextExp(s->f840); int left = need - g_Save.fCE0; return left <= 0 ? 0.0f : (float)left / (float)need; }
+inline float R2(const BattleHud *s) { float r = 1.0f; if (g_Save.fCE0 <= 0 || s->f85C == 3 || s->f840 >= 99) return r; int need = Level_GetNextExp(s->f840); int left = need - g_Save.fCE0; r = left <= 0 ? 0.0f : (float)left / (float)need; return r; }
+inline float R3(const BattleHud *s) { float r = 1.0f; if (!(g_Save.fCE0 <= 0 || s->f85C == 3 || s->f840 >= 99)) { int need = Level_GetNextExp(s->f840); int left = need - g_Save.fCE0; if (left <= 0) r = 0.0f; else r = (float)left / (float)need; } return r; }
+extern "C" void BattleHud_DrawResult(BattleHud *s)
 {
     if (s->f85C <= 0) return;
     FadeRect_Draw(s->f580);

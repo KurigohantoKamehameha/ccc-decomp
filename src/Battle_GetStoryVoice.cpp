@@ -1,22 +1,24 @@
+#include "game/battle.h"
+
 struct In { char pad0[0x1B90]; int f1B90; };
 struct Un { char pad0[0x18]; int f18; };
 struct Ut { In* f0; char pad4[0x4]; Un* f8; char padC[0xC]; int f18; };
 struct Ls { Ut *u[4]; Ut *At(int i) const { if (i < 0 || i >= 4) return 0; return u[i]; } };
-struct S { char _0[0xF4]; Ls l; int Kd(int i) const { return l.At(i)->f18; } int Wd(int i) const { return l.At(i)->f0->f1B90; } Un *Ud(int i) const { return l.At(i)->f8; } };
-extern "C" int Battle_GetStoryVoice(S *s)
+
+extern "C" int Battle_GetStoryVoice(Battle *s)
 {
     int k[2], w[2];
     int r = -1;
     int f = 1;
     for (int i = 0; i < 2; i++) {
-        Ut *a = s->l.At(i);
+        Ut *a = (*(Ls *)&s->units).At(i);
         k[i] = a->f18;
-        a = s->l.At(i);
+        a = (*(Ls *)&s->units).At(i);
         w[i] = a->f0->f1B90;
         if (i == 0) {
-            a = s->l.At(i);
+            a = (*(Ls *)&s->units).At(i);
             if (a->f8) {
-                a = s->l.At(i);
+                a = (*(Ls *)&s->units).At(i);
                 if (a->f8->f18 == 1)
                     f = 0;
             }

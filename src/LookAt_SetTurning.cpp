@@ -1,2 +1,3 @@
-struct S { char pad[0x238]; unsigned int v; };
-extern "C" void LookAt_SetTurning(S* s){ s->v |= 0x8; }
+#include "game/actor_motion.h"
+
+extern "C" void LookAt_SetTurning(ActorMotion* s){ s->f238 |= 0x8; }

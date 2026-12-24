@@ -1,18 +1,12 @@
-typedef struct {
-    int field0;
-    void *event;
-    char pad[0x270];
-    int category;
-    int mode;
-} State;
+#include "game/actor_motion.h"
 
-int LookAt_IsMotionAllowed(State *state)
+int LookAt_IsMotionAllowed(ActorMotion *state)
 {
-    if (!state->event) {
+    if (!state->f4) {
         return 0;
     }
 
-    int mode = state->mode;
+    int mode = state->f27C;
     int valid = 1;
     switch (mode) {
     case 0x36:
@@ -50,7 +44,7 @@ int LookAt_IsMotionAllowed(State *state)
         break;
     }
 
-    if (state->category == 0x99 && mode >= 0xAB && mode < 0xAE) {
+    if (state->f278 == 0x99 && mode >= 0xAB && mode < 0xAE) {
         valid = 0;
     }
     return valid;

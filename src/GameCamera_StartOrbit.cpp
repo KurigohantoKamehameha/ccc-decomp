@@ -1,2 +1,3 @@
-struct S { char pad[0x48]; int f; char p[0x528 - 0x4C]; int a, b; float x, y; int c; float z; };
-extern "C" void GameCamera_StartOrbit(struct S *s, int a, int b, float x, float y, int c, float z){ s->a = a; s->b = b; s->x = x; s->y = y; s->c = c; s->z = z; s->f |= 0x20; }
+#include "game/game_camera.h"
+
+extern "C" void GameCamera_StartOrbit(struct GameCamera *s, int a, int b, float x, float y, int c, float z){ s->f528 = a; s->f52C = b; s->f530 = x; s->f534 = y; s->f538 = c; s->f53C = z; s->flags |= 0x20; }

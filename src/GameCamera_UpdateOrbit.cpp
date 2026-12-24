@@ -1,9 +1,8 @@
 #include "game/vec.h"
-
-struct Cam { char p[0x330]; Vec3WA near, far; char q[0x1D8]; int f528, f52C; float f530, f534; int f538; float f53C; };
+#include "game/game_camera.h"
 extern "C" {
-void GameCamera_OrbitX(Cam *, float);
-void GameCamera_OrbitY(Cam *, float);
+void GameCamera_OrbitX(GameCamera *, float);
+void GameCamera_OrbitY(GameCamera *, float);
 void Vfpu_Vec3Sub(Vec3WA *, const Vec3WA *, const Vec3WA *);
 void Vfpu_Vec3Add(Vec3WA *, const Vec3WA *, const Vec3WA *);
 void Vfpu_Vec3Normalize(Vec3WA *, const Vec3WA *);
@@ -15,7 +14,7 @@ inline void Sub(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { Vec3WA r; Vfpu_Ve
 inline void Add(Vec3WA &o, const Vec3WA &a, const Vec3WA &b) { const Vec3WA *q = &b; Vec3WA r; Vfpu_Vec3Add(&r, &a, q); Copy(o, r); }
 inline void Norm(Vec3WA &o, const Vec3WA &a) { const Vec3WA *q = &a; Vec3WA r; Vfpu_Vec3Normalize(&r, q); Copy(o, r); }
 inline void Scale(Vec3WA &o, const Vec3WA &a, float k) { const Vec3WA *q = &a; Vec3WA r; Vfpu_Vec3Scale(&r, q, k); Copy(o, r); }
-extern "C" void GameCamera_UpdateOrbit(Cam *s)
+extern "C" void GameCamera_UpdateOrbit(GameCamera *s)
 {
     if (s->f528 == -1 || s->f528 > 0) {
         GameCamera_OrbitX(s, s->f530 * 0.017453292f);
@@ -34,12 +33,12 @@ extern "C" void GameCamera_UpdateOrbit(Cam *s)
     if (s->f538 > 0) {
         Vec3WA at, off, dir, diff, pos;
         s->f538--;
-        Copy(at, s->far);
-        Sub(diff, s->far, s->near);
+        Copy(at, s->eye);
+        Sub(diff, s->eye, s->target);
         Norm(dir, diff);
         Scale(off, dir, s->f53C);
         Vec3WA *pp = &pos;
         Add(pos, at, off);
-        s->far = pos;
+        s->eye = pos;
     }
 }

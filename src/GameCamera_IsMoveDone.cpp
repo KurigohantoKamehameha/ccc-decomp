@@ -1,2 +1,3 @@
-struct S { char pad[0x4DC]; unsigned char v; };
-extern "C" unsigned char GameCamera_IsMoveDone(S* s){ return s->v; }
+#include "game/game_camera.h"
+
+extern "C" unsigned char GameCamera_IsMoveDone(GameCamera* s){ return s->f4DC; }

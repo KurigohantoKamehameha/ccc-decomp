@@ -2,6 +2,7 @@
 #include "game/vec.h"
 #include "game/battle_unit.h"
 #include "game/battle.h"
+#include "game/game_camera.h"
 extern "C" {
 void Vfpu_Vec3Sub(Vec3A *, const Vec3A *, const Vec3A *);
 void Vfpu_Vec3Add(Vec3A *, const Vec3A *, const Vec3A *);
@@ -24,8 +25,7 @@ struct Table { char p00[0x7AC]; Pair a, b; };
 inline BattleUnitView *Pick(BattleUnitView **l, int i) { if (i < 0 || i >= 4) return 0; return l[i]; }
 struct UnitList { BattleUnit *list[4]; BattleUnit *Get(int i) { return Pick((BattleUnitView **)list, i); } };
 
-struct Cam { char p00[0x48]; int f48; char p4C[0x2E4]; Vec3A f330, f340; char p350[0xB0]; Vec3A f400; int f410; char p414[0x7C]; Vec3A f490, f4A0, f4B0, f4C0; int f4D0, f4D4, f4D8; 
-void PutAt(Vec3A *r) const { r->x = f330.x; r->y = f330.y; r->z = f330.z; } };
+
 extern "C" {
 void BattleUnit_GetForward(BattleUnitView *, Vec3A *);
 }
@@ -35,7 +35,7 @@ union Mat { IMat i; Rows r; };
 extern "C" { extern IMat g_IdentityMatrix; int Chara_GetKind(Actor *); void Model_GetWorldMatrixById(ActorModel *, int, Mat *); void Battle_GetAxis(Battle *, Vec3A *, Vec3A *); void Vec3_RotateY(Vec3A *, const Vec3A *, float); }
 inline void operator+=(Vec3A &a, const Vec3A &b) { Vec3A n; Vec3A *p = &n; Add(n, a, b); a = n; }
 inline void SetV(Vec3A &o, Vec3A &t, float x, float y, float z) { t.x = x; t.y = y; t.z = z; o = t; }
-extern "C" void GameCamera_GetUnitPoint(Cam *o, int who, int kind, Vec3A *out, float x, float y, float z)
+extern "C" void GameCamera_GetUnitPoint(GameCamera *o, int who, int kind, Vec3A *out, float x, float y, float z)
 {
     Battle *mb = Battle_Get();
     if (!mb)

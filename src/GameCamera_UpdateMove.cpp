@@ -1,34 +1,22 @@
-struct __attribute__((aligned(16))) Position {
-    float x, y, z;
-    Position() {}
-    Position(const Position &p) : x(p.x), y(p.y), z(p.z) {}
-};
+#include "game/game_camera.h"
 
-struct View {
-    char pad00[0x330];
-    Position center, point;
-    char pad350[0x184];
-    int frame, mode;
-    unsigned char finished;
-};
+extern "C" int GameCamera_EvalMove(GameCamera *, int, int, Vec3WA *, Vec3WA *);
 
-extern "C" int GameCamera_EvalMove(View *, int, int, Position *, Position *);
-
-extern "C" void GameCamera_UpdateMove(View *view)
+extern "C" void GameCamera_UpdateMove(GameCamera *view)
 {
-    Position temp, point, center;
+    Vec3WA temp, point, center;
     float xValue;
-    temp.x = xValue = view->point.x;
-    temp.y = view->point.y;
-    temp.z = view->point.z;
-    View *viewValue = view;
+    temp.x = xValue = view->eye.x;
+    temp.y = view->eye.y;
+    temp.z = view->eye.z;
+    GameCamera *viewValue = view;
     point = temp;
-    temp.x = viewValue->center.x;
-    View *view2 = view;
-    temp.y = view2->center.y;
-    temp.z = view2->center.z;
+    temp.x = viewValue->target.x;
+    GameCamera *view2 = view;
+    temp.y = view2->target.y;
+    temp.z = view2->target.z;
     center = temp;
-    view->finished = GameCamera_EvalMove(view, view->mode, view->frame, &point, &center);
-    view2->point = point;
-    view2->center = center;
+    view->f4DC = GameCamera_EvalMove(view, view->f4D8, view->f4D4, &point, &center);
+    view2->eye = point;
+    view2->target = center;
 }

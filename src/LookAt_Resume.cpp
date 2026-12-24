@@ -1,3 +1,5 @@
+#include "game/actor_motion.h"
+
 extern "C" {
 
 typedef int s32;
@@ -12,27 +14,27 @@ void LookAt_ClearHold(void *);
 void LookAt_EnableBody(void *);
 int LookAt_SyncToPose(void *);
 M2C_UNK LookAt_ReadHeadPose(f32, void *, s32);
-void LookAt_Resume(void *arg0)
+void LookAt_Resume(ActorMotion *arg0)
 {
   s32 new_var;
   f32 temp_f12;
-  if ((*((u8 *) (((s8 *) arg0) + 0x242))) != 0)
+  if (arg0->f242 != 0)
   {
-    *((s8 *) (((s8 *) arg0) + 0x241)) = 0;
-    *((u8 *) (((s8 *) arg0) + 0x23E)) = (u8) (*((u8 *) (((s8 *) arg0) + 0x23F)));
+    arg0->active = 0;
+    arg0->f23E = (u8) arg0->f23F;
     LookAt_SetRange(arg0, 3.0f);
     LookAt_SyncToPose(arg0);
     LookAt_ClearHold(arg0);
     LookAt_EnablePitch(arg0);
     LookAt_EnableYaw(arg0);
     LookAt_EnableBody(arg0);
-    new_var = (s32) (*((s32 *) (((s8 *) arg0) + 0x224)));
-    temp_f12 = *((f32 *) (((s8 *) arg0) + 0x234));
-    *((s32 *) (((s8 *) arg0) + 0x220)) = new_var;
-    *((f32 *) (((s8 *) arg0) + 0x230)) = temp_f12;
-    *((s8 *) (((s8 *) arg0) + 0x23C)) = 0;
-    *((u8 *) (((s8 *) arg0) + 0x242)) = 0U;
-    LookAt_ReadHeadPose(temp_f12, arg0, *((s32 *) (((s8 *) arg0) + 4)));
+    new_var = (s32) arg0->f224;
+    temp_f12 = arg0->f234;
+    arg0->state = new_var;
+    arg0->f230 = temp_f12;
+    arg0->f23C = 0;
+    arg0->f242 = 0U;
+    LookAt_ReadHeadPose(temp_f12, arg0, arg0->f4);
   }
 }
 

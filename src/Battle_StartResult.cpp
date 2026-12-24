@@ -6,9 +6,7 @@ struct BattleUnitView : BattleUnit {
     int Id() const { return kind; }
     bool Is(int k) const { return kind == k; }
 };
-struct BattleView : Battle {
-    int G3() const { return f3AC; }
-};
+
 template<class T> inline const T &ClT(const T &v, const T &lo, const T &hi) { return v < lo ? lo : hi < v ? hi : v; }
 struct Sv { char _0[0xCE4]; int fCE4[64]; void Inc(int i) { fCE4[i]++; fCE4[i] = ClT<int>(fCE4[i], 0, 255); } };
 struct Rs { int a, b, c, d, e, f, g; };
@@ -24,8 +22,8 @@ inline bool Sv5(const BattleUnitView &u) { return u.Id() == 0x11 || u.Id() == 0x
 inline bool Sv4(BattleUnitView *u) { return u->Id() == 0x11 || u->Id() == 0x13 || u->Id() == 0x12 || u->Id() == 0x14; }
 inline int Clamp(const int &v, const int &lo, const int &hi) { return v < lo ? lo : hi < v ? hi : v; }
 inline int Kx(BattleUnitView *u) { if (u->Id() == 0x11) return 0; if (u->Id() == 0x12) return 1; if (u->Id() == 0x13) return 2; return 3; }
-inline int Kp(BattleView *s, BattleUnitView *u) { return Chara_GetHpPercent(((int)u->actor)) <= 30.0f ? 2 : 1; }
-extern "C" void Battle_StartResult(BattleView *s)
+inline int Kp(Battle *s, BattleUnitView *u) { return Chara_GetHpPercent(((int)u->actor)) <= 30.0f ? 2 : 1; }
+extern "C" void Battle_StartResult(Battle *s)
 {
     Rs z; int a, b; s->fDC = 8;
     BattleHud_SetHelpText(s->hud, 0, 0); ScreenFx_SetFilterOn(0);

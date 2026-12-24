@@ -1,3 +1,4 @@
-struct S { char pad[0x630]; char v[4]; };
+#include "game/actor.h"
+
 extern "C" void LookAt_SetAngles(void*);
-extern "C" void Actor_SetLookAtAngles(S* s){ LookAt_SetAngles(s->v); }
+extern "C" void Actor_SetLookAtAngles(Actor* s){ LookAt_SetAngles(((char *)&s->motion)); }

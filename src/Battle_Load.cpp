@@ -2,11 +2,15 @@
 #include "game/battle.h"
 #include "game/vec.h"
 #include "game/actor.h"
-
-struct H { char pad0[0x74]; int f74; };
 struct BattleView : Battle {
     bool Has(int m) const { return (flags & m) != 0; }
 };
+
+
+
+
+struct H { char pad0[0x74]; int f74; };
+
 struct Gs { char pad0[0x4]; int f4; };
 extern "C" { extern Gs g_GameState; void BattleEffect_SetFieldSlot(int); void BattleEffect_SetBaseFieldSlot(int); H *BattleEffect_GetField(int); void FieldMap_Load(H *, int, bool, bool); void *Mem_New(int); void BattleUnit_Ctor(void *, int); void BattleUnit_Load(BattleUnit *, int, int, int, int, int, int);
 void BattleEffect_SetHouguFieldIds(int *, int); void func_0884EBA8(BattleView *); void Battle_GetUnitPositions(BattleView *, int, Vec3WA *); void BattleUnit_Update(BattleUnit *); void BattleUnit_SetFoe(BattleUnit *, int); void BattleUnit_SetMaster(BattleUnit *, int); void BattleUnit_SetServant(BattleUnit *, int); void Chara_FillMp(Actor *, int, int); int Chara_GetExtraSkill(Actor *, int, int);

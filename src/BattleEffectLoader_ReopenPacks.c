@@ -1,3 +1,5 @@
+#include "game/battle_effect_paths.h"
+
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined8;
 typedef unsigned char byte; typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
@@ -8,7 +10,7 @@ int BattleMem_New();
 int BattleMem_Free();
 int Pak_Open();
 
-void BattleEffectLoader_ReopenPacks(int param_1)
+void BattleEffectLoader_ReopenPacks(BattleEffectLoader *param_1)
 
 {
   int iVar1;
@@ -16,7 +18,7 @@ void BattleEffectLoader_ReopenPacks(int param_1)
 
   iVar2 = 0;
   do {
-    iVar1 = BattleEffectPaths_GetUnit(param_1 + 0x8c,iVar2);
+    iVar1 = BattleEffectPaths_GetUnit( (char *)&param_1->paths,iVar2);
     if (iVar1 != 0) {
       Pak_Open(iVar1,0x40000,0xffffffff,BattleMem_New,BattleMem_Free);
     }

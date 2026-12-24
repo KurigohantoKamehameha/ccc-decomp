@@ -1,3 +1,5 @@
+#include "game/actor.h"
+
 typedef struct {
     char pad[0x145];
     unsigned char clearMask;
@@ -17,7 +19,7 @@ extern void MaterialAnim_SetFlag(void *motion, unsigned int mask);
 extern void Model_SetMaterialAnim(Anim *anim, void *motion);
 extern void Model_ClearMaterialAnim(Anim *anim);
 
-void Chara_SetMaterialAnimById(char *owner, Anim *anim, Request *request)
+void Chara_SetMaterialAnimById(Actor *owner, Anim *anim, Request *request)
 {
     void *motion;
     unsigned int mask;
@@ -26,7 +28,7 @@ void Chara_SetMaterialAnimById(char *owner, Anim *anim, Request *request)
     if (!owner || !anim || !request) {
         return;
     }
-    motion = CharaAnimPaks_Find(owner + 0x8D0, request->id);
+    motion = CharaAnimPaks_Find( (char *)owner->f8D0, request->id);
     if (motion) {
         clearMask = anim->clearMask != 0;
         mask = D_089BE5A8;
