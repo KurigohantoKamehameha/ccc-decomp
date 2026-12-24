@@ -13,7 +13,7 @@ void *IfModel_Ctor(IfModel *model, int index, int arg2, int arg3)
 {
     List_Init(model, 0);
     model->vtable = &IfModel_vtable;
-    model->f48 = 0;
+    model->mob = 0;
     model->f54 = arg2;
     model->f58 = arg3;
     List_PushBack(g_TaskList, (int)(model));

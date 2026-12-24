@@ -4,9 +4,9 @@
 #include "game/vec.h"
 
 typedef struct FileBuffer {
-    int f0;
+    int data;
     int f4;
-    int f8;
+    int flags;
     unsigned char fC;
     unsigned char fD;
     char padE[0x2];

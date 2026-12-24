@@ -8,10 +8,10 @@ extern "C" int IfModel_IsMotionDone(void)
     if (g_IfModel == 0) {
         return 0;
     }
-    if (g_IfModel->f50 != 0xA) {
+    if (g_IfModel->state != 0xA) {
         return 0;
     }
-    if ((((S2 *)g_IfModel->f48)->f0 & 2) == 0) {
+    if ((((S2 *)g_IfModel->mob)->f0 & 2) == 0) {
         return 0;
     }
     return 1;

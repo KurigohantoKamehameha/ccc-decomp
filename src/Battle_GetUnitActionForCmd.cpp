@@ -5,6 +5,6 @@ extern "C" int Battle_GetUnitActionForCmd(Battle *battle, int i, int command, in
 {
     BattleUnit *u = Battle_UnitAt(battle->units, i);
     int r = BattleUnit_GetActionForCmd(u, command, variant);
-    *(int *)((char *)u + 0x1124) = BattleUnit_GetAtkForAction(u, r);
+    u->actionAtk = BattleUnit_GetAtkForAction(u, r);
     return r;
 }

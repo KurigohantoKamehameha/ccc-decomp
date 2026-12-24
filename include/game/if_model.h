@@ -7,9 +7,9 @@ typedef struct IfModel {
     unsigned char done;
     char pad35[0xF];
     void *vtable;
-    int f48;
+    int mob;
     int f4C;
-    int f50;
+    int state;
     int f54;
     int f58;
 } IfModel;

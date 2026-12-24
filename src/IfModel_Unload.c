@@ -8,7 +8,7 @@ void IfModel_Unload(struct IfModel *model)
     LayoutRes_Unload(0x44);
     TexBank_Free(0x10C);
     ResTable_Remove(0x1C);
-    if (model->f48) Mob_Delete(model->f48);
+    if (model->mob) Mob_Delete(model->mob);
     sprintf(buf, s_pack_s_pak, g_IfModelNames[model->f4C]);
     Pak_Release(buf);
 }

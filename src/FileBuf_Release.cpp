@@ -1,22 +1,14 @@
-#include "game/funcs.h"
-#include "game/protos.h"
+#include "game/file_buffer.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-void FileBuf_Release(void *buf)
+extern "C" void FileRef_Free(FileBuffer *);
+
+extern "C" void FileBuf_Release(FileBuffer *buf)
 {
-    int temp_a1;
-
-    if ((*(int *)((char *)buf + 0)) != 0) {
-        temp_a1 = (*(int *)((char *)buf + 8));
-        if (temp_a1 & 1) {
-            (*(int *)((char *)buf + 8)) = (int) (temp_a1 & ~1);
+    if (buf->data != 0) {
+        int flags = buf->flags;
+        if (flags & 1) {
+            buf->flags = flags & ~1;
             FileRef_Free(buf);
         }
     }
 }
-
-#ifdef __cplusplus
-}
-#endif

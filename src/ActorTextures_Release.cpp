@@ -1,17 +1,13 @@
-#ifdef __cplusplus
-extern "C" {
-#endif
-void TexBank_Destroy(void *);
-void ActorTextures_Release(void *arg0)
-{
-    if ((*(int *)((char *)arg0 + 8)) != 0) {
-        TexBank_Destroy(arg0);
-    }
-    (*(int *)((char *)arg0 + 0x18)) = -1;
-    (*(int *)((char *)arg0 + 0x14)) = -1;
-    (*(int *)((char *)arg0 + 0x10)) = -1;
-}
+#include "game/actor.h"
 
-#ifdef __cplusplus
+extern "C" void TexBank_Destroy(ActorTextures *);
+
+extern "C" void ActorTextures_Release(ActorTextures *textures)
+{
+    if (textures->textures != 0) {
+        TexBank_Destroy(textures);
+    }
+    textures->f18 = -1;
+    textures->f14 = -1;
+    textures->current = -1;
 }
-#endif

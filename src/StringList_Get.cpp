@@ -1,14 +1,9 @@
-#ifdef __cplusplus
-extern "C" {
-#endif
-int StringList_Get(void *arg0, int arg1)
+#include "game/string_list.h"
+
+extern "C" char *StringList_Get(StringList *list, int index)
 {
-    if (arg1 < (*(int *)((char *)arg0 + 0))) {
-        return (*(int *)((char *)arg0 + 4)) + (arg1 * 0x44) + 4;
+    if (index < list->count) {
+        return list->entries[index].text;
     }
     return 0;
 }
-
-#ifdef __cplusplus
-}
-#endif

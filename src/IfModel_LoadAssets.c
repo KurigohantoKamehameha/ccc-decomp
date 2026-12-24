@@ -45,9 +45,9 @@ void IfModel_LoadAssets(IfModel *model)
     Mob *m = Mob_CreateOrFail(1, LayoutRes_Get(0x44, 1), -1, 0, 0);
     model = t;
     IfModel *sValue = model;
-    model->f48 = m;
+    model->mob = m;
     *m->f1C = 0x1C;
     if (sValue->f54 != 0)
-        ((Mob *)model->f48)->flags |= 1;
-    Mob_Play(((Mob *)model->f48), -1, 0, 0);
+        ((Mob *)model->mob)->flags |= 1;
+    Mob_Play(((Mob *)model->mob), -1, 0, 0);
 }
