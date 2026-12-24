@@ -1,5 +1,7 @@
 # Naming and shared types: who does what
 
+The naming is done in both ranges. The work now is making the code readable, with a new split: see [READABILITY.md](READABILITY.md).
+
 The game code is split at 0x088BD700, where the 2D layout framework ends and the dungeon UI begins. Half of the
 code is on each side. "Unnamed fields" counts names such as `f1C`, once per file that uses them.
 

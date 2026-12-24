@@ -47,6 +47,10 @@ None of these are distributed here.
 | `adopt_decls.py game/X_funcs.h --base game/X.h` | Replaces the prototypes declared inside sources by a shared function header, adjusts definitions and casts, and writes only exact matches |
 | `name_constants.py game/X.h PATTERN` | Replace numbers by the names in a header of `#define`s, only at the places the pattern points at |
 | `format.py FILES` or `--range LO HI` | Format with clang-format (`pip install clang-format`), writing only exact matches; `--check` only reports |
+| `readability.py` | Count what still makes the sources hard to read, per packet of [READABILITY.md](READABILITY.md), module or file |
+| `draft_funcs.py X --base game/x.h` | Draft the shared function header of a module, with the versions its callers declare |
+| `rewrite.py DRAFTS` | Replace whole sources by new versions (with `<<<a\|\|\|b>>>` variants), only where they still match |
+| `insdiff.py NAME FILE C\|CPP` | Like `sdiff.py`, but aligned: shows only the instructions that really differ |
 | `verify_headers.py game/X.h` | Recompile every source that includes a header |
 | `guard.py` | Reject fake matches, comments in sources and "alloc" names |
 | `progress.py --readme` | Refresh the README pictures and [PROGRESS.md](PROGRESS.md) |

@@ -3,7 +3,8 @@
 Byte-matching decompilation of Fate/Extra CCC (PSP, Japanese, NPJH50505), aiming at a PC port. Every
 function is rewritten in C/C++ that compiles to exactly the original instructions. This file is the
 short version; read docs/MATCHING.md (workflow, tools, the full list of compiler patterns) and
-docs/NOTES.md (findings per session) before the first function.
+docs/NOTES.md (findings per session) before the first function. The game code is fully matched; the current work is making it
+readable, described in docs/READABILITY.md.
 
 ## Rules
 - No comments in C/C++ code, ever. tools/guard.py enforces this, and also rejects inline asm outside
