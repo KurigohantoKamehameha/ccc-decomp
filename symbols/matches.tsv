@@ -6077,6 +6077,7 @@ src/cri/func_08980BE0.c	08980BE0	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi
 src/cri/func_08980C10.c	08980C10	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/cri/func_08980C78.c	08980C78	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -funroll-loops
 src/cri/func_08980EEC.cpp	08980EEC	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
+src/cri/func_08980EF8.c	08980EF8	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -funroll-loops
 src/cri/func_08981110.cpp	08981110	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/cri/func_0898114C.cpp	0898114C	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/cri/func_0898118C.c	0898118C	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -fno-strict-aliasing
@@ -6085,6 +6086,7 @@ src/cri/func_08981508.c	08981508	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi
 src/cri/func_08981630.cpp	08981630	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O1 -G0
 src/cri/func_08981658.c	08981658	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -funroll-loops -fno-strict-aliasing
 src/cri/func_08981948.c	08981948	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
+src/cri/func_089819A0.c	089819A0	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float
 src/cri/func_08981AB4.c	08981AB4	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/cri/func_08981AD8.c	08981AD8	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/cri/func_08981B14.c	08981B14	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -funroll-loops
@@ -6631,6 +6633,7 @@ src/libgcc/func_089952BC.c	089952BC	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/libgcc/func_08995300.c	08995300	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/libgcc/func_08995864.c	08995864	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0
 src/libs/_sceSsSdphd_getToneParam.c	0899C20C	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
+src/libs/_sceSsSmf_atick.c	0899C538	GCC 3.3.3 PSP build (tools/gcc33)	-O2 -G0 -mabi=eabi -mlong32 -mgp32 -mno-abicalls -mips2 -mgas -msplit-addresses -mtune=r4000 -msingle-float -frename-registers -mno-check-zero-division
 src/libs/_sceSsVoice_allocVoice.c	0899D570	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
 src/libs/_sceSsVoice_getNoteOnCommon.c	0899E230	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
 src/libs/_sceSsVoice_getVoiceByChannel.c	0899DD50	Sony psp-gcc 1.7.1 (GCC 3.3.3)	-O2 -G0 -frename-registers
