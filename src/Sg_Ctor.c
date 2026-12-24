@@ -30,8 +30,8 @@ int Sg_Ctor(Sg *param_1, undefined4 param_2, undefined4 param_3)
   Layout_Init((Layout *)((char *)&param_1->layout));
   Layout_Init((Layout *)((char *)&param_1->layoutB0));
   Layout_Init((Layout *)((char *)&param_1->layout110));
-  Layout_Init((Layout *)((char *)&param_1->layout170));
-  Layout_Init((Layout *)((char *)&param_1->layout1D0));
+  Layout_Init((Layout *)((char *)&param_1->profileLayout));
+  Layout_Init((Layout *)((char *)&param_1->profileBarLayout));
   SgState_Ctor((char *)&param_1->state);
   Layout_Ctor((Layout *)((char *)&param_1->indicator));
   SgAsset_Init((char *)&param_1->asset);
@@ -46,7 +46,7 @@ int Sg_Ctor(Sg *param_1, undefined4 param_2, undefined4 param_3)
   g_TaskList = g_TaskList;
   IntRing_Ctor((char *)&param_1->rings[2]);
   IntRing_Ctor((char *)&param_1->rings[3]);
-  param_1->f36E0 = 0;
+  param_1->mode = 0;
   param_1->f36E4 = param_2;
   param_1->f36E8 = param_3;
   param_1->f36EC = 0xffffffff;

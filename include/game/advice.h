@@ -5,10 +5,10 @@
 #include "game/state_prop.h"
 
 typedef struct AdviceParams {
-    unsigned char f0;
+    unsigned char finished;
 #ifdef __cplusplus
     AdviceParams() {}
-    AdviceParams(const AdviceParams &o) { f0 = o.f0; }
+    AdviceParams(const AdviceParams &o) { finished = o.finished; }
 #endif
 } AdviceParams;
 
@@ -17,7 +17,7 @@ typedef struct Advice {
     unsigned char done;
     char pad35[0xF];
     void *vtable;
-    void * f48;
+    void * mob;
     char pad4C[0x4];
     Layout layout;
     StateProp state;

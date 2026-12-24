@@ -14,20 +14,20 @@ void Layout_PlayMotion(Layout *, int, int, int);
 int NameEntry_UpdateButtons(NameEntry *s, int locked, int se)
 {
     if (MenuInput_IsCrossPressed(1)) {
-        if (s->f310 != 0 || s->f314 != 3) {
-            s->f310 = 0;
-            s->f314 = 3;
+        if (s->column != 0 || s->tab != 3) {
+            s->column = 0;
+            s->tab = 3;
         } else
             return -1;
     }
     if (g_Pad.Off() == 1) {
-        s->f310 = 0;
-        s->f314 = 4;
+        s->column = 0;
+        s->tab = 4;
         Se_Play(se);
     }
-    s->f334 = 0;
-    if (MenuInput_IsCirclePressed(-1) && s->f310 == 0) {
-        if (s->f314 == 4) {
+    s->error = 0;
+    if (MenuInput_IsCirclePressed(-1) && s->column == 0) {
+        if (s->tab == 4) {
             if (!locked) {
                 int err = -1;
                 int a = NameEntry_HasFamilyName(s);
@@ -41,30 +41,30 @@ int NameEntry_UpdateButtons(NameEntry *s, int locked, int se)
                         err = -4;
                 }
                 if (err != -1) {
-                    s->f334 = err;
+                    s->error = err;
                     Se_Play(7);
                 } else
                     Se_Play(se);
             } else {
                 if (!NameEntry_HasNick(s)) {
-                    s->f334 = -6;
+                    s->error = -6;
                     Se_Play(7);
                 } else
                     Se_Play(se);
             }
             return 1;
-        } else if (s->f314 == 3) {
+        } else if (s->tab == 3) {
             Se_Play(5);
             return -1;
         }
     }
     if (!locked) {
-        if (s->f310)
+        if (s->column)
             Layout_PlayMotion(&s->layout, 7, 0, 0);
         else
             Layout_PlayMotion(&s->layout, 8, 0, 0);
     } else {
-        if (s->f310)
+        if (s->column)
             Layout_PlayMotion(&s->layout, 9, 0, 0);
         else
             Layout_PlayMotion(&s->layout, 10, 0, 0);

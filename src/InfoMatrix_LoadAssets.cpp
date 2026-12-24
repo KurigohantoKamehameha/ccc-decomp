@@ -78,7 +78,7 @@ void InfoMatrix_LoadAssets(InfoMatrix *menu)
             g_InfoMatrixFiles.models[i] = File_Load((void *)(g_InfoMatrixDataPaths[i]), 0, 0, -1, 0, 0);
             g_InfoMatrixFiles.images[i] = File_Load((void *)(g_InfoMatrixTextPaths[i]), 0, 0, -1, 0, 0);
         }
-        for (int i = 0; i < 8; ++i) ((void * *)&menu->f190C)[i] = g_InfoMatrixFiles.images[i];
+        for (int i = 0; i < 8; ++i) ((void * *)&menu->texts)[i] = g_InfoMatrixFiles.images[i];
         for (unsigned int i = 0; i < 8; ++i) TexBank_Load((void *)(g_InfoMatrixTexPaths[i]), i + 0x13E, 0);
         InfoMatrix_SetState(sequence, &InfoMatrix_UpdateOpen_method, 0);
         break;

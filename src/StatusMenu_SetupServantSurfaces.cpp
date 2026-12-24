@@ -1,20 +1,7 @@
 extern "C" {
 #include "game/surface_setup.h"
 #include "game/vec.h"
-
-struct Control {
-    char data[0x40];
-};
-struct Panel {
-    Surface labels[5];
-    Surface icons[5];
-    Surface marks[5];
-    Surface bars[5];
-    Surface arrows[2];
-    Surface frame;
-    Control first;
-    Control second;
-};
+#include "game/status_menu.h"
 extern void Gauge_Setup(void *, Vec2A *, Vec2A *, int, int, int, float);
 static inline void ShowSurface(Surface *surface, int layer)
 {
@@ -25,32 +12,32 @@ static inline void ShowSurface(Surface *surface, int layer)
     int green = (color >> 8) & 255;
     surface->color = (red << 16) | (green << 8) | (color & 255);
 }
-void StatusMenu_SetupServantSurfaces(Panel *panel)
+void StatusMenu_SetupServantSurfaces(StatusServantPanel *panel)
 {
     for (int i = 0; i < 5; ++i) {
-        Surface_SetResource(&panel->labels[i], 0x1360039);
-        ShowSurface(&panel->labels[i], 13);
-        Surface_SetResource(&panel->icons[i], 0x136000D + i);
-        ShowSurface(&panel->icons[i], 13);
-        Surface_SetResource(&panel->marks[i], 0x134004C);
-        ShowSurface(&panel->marks[i], 14);
+        Surface_SetResource(&panel->frames[i], 0x1360039);
+        ShowSurface(&panel->frames[i], 13);
+        Surface_SetResource(&panel->statIcons[i], 0x136000D + i);
+        ShowSurface(&panel->statIcons[i], 13);
+        Surface_SetResource(&panel->ranks[i], 0x134004C);
+        ShowSurface(&panel->ranks[i], 14);
         Surface_SetResource(&panel->bars[i], 0x136003B);
         ShowSurface(&panel->bars[i], 13);
     }
     for (int i = 0; i < 2; ++i) {
-        Surface_SetResource(&panel->arrows[i], 0x1340020);
-        ShowSurface(&panel->arrows[i], 13);
+        Surface_SetResource(&panel->slashes[i], 0x1340020);
+        ShowSurface(&panel->slashes[i], 13);
     }
-    Surface_SetResource(&panel->frame, 0x1340007);
-    ShowSurface(&panel->frame, 13);
-    Control *first = &panel->first;
+    Surface_SetResource(&panel->skillIcon, 0x1340007);
+    ShowSurface(&panel->skillIcon, 13);
+    Gauge *first = &panel->hpGauge;
     Vec2A start, end;
     start.x = 86.0f;
     start.y = 5.0f;
     end.x = 0.0f;
     end.y = 0.0f;
     Gauge_Setup(first, &start, &end, 0x1360027, 1, 8, 1.0f);
-    Control *second = &panel->second;
+    Gauge *second = &panel->mpGauge;
     end.x = 86.0f;
     end.y = 5.0f;
     start.x = 0.0f;

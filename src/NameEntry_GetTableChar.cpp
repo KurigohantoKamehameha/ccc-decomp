@@ -8,11 +8,11 @@ char *StringList_Find(int, int); void *memset(void *, int, unsigned int); unsign
 inline bool Lt(int r) { return r < 19; }
 extern "C" char *NameEntry_GetTableChar(NameEntry *s, int mode)
 {
-    int id = (*(int *)&s->f2A4);
+    int id = (*(int *)&s->strings);
     if (!id)
         return 0;
-    int n = s->f310;
-    int page9 = s->f314;
+    int n = s->column;
+    int page9 = s->tab;
     n -= 1;
     if (n < 0)
         return 0;

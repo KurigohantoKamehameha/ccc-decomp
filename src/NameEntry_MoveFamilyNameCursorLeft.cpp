@@ -12,12 +12,12 @@ extern "C" {
 void NameEntry_MoveFamilyNameCursorLeft(NameEntry *arg0) {
     s32 temp_a0;
 
-    if (arg0->f328 >= 0) {
+    if (arg0->familyCursor >= 0) {
         Se_Play(0xA);
-        temp_a0 = arg0->f328 - 1;
-        arg0->f328 = temp_a0;
+        temp_a0 = arg0->familyCursor - 1;
+        arg0->familyCursor = temp_a0;
         if (temp_a0 < 0) {
-            arg0->f328 = 0;
+            arg0->familyCursor = 0;
         }
     }
 }

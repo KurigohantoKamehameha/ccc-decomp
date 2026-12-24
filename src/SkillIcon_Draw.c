@@ -9,7 +9,7 @@ extern void Layout_SetLayer(Layout *, int);
 void SkillIcon_Draw(SkillIcon *s)
 {
     int update = 0;
-    if (s->fC8 & 7)
+    if (s->flags & 7)
         update = 1;
     if (!Ui_AreAllDone())
         update = 0;
@@ -26,5 +26,5 @@ void SkillIcon_Draw(SkillIcon *s)
         }
         Layout_Draw(layout);
     }
-    s->fC8 &= 8;
+    s->flags &= 8;
 }

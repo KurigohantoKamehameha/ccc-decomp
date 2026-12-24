@@ -21,9 +21,9 @@ int Mission_Ctor(Mission *param_1,undefined4 param_2)
   param_1->vtable = &Mission_vtable;
   Layout_Init((Layout *)((char *)&param_1->layout));
   MissionState_Ctor((char *)&param_1->state);
-  param_1->fC8 = param_2;
+  param_1->kind = param_2;
   param_1->fCC = 0;
-  param_1->fD0 = 0;
+  param_1->finished = 0;
   List_PushBack(g_TaskList,param_1);
   Task_SetPriority(param_1,7);
   Mission_SetState( (char *)&param_1->state,&Mission_LoadAssets_method,0);

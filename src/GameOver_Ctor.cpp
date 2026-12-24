@@ -20,11 +20,11 @@ void *GameOver_Ctor(GameOver *arg0) {
     arg0->vtable = &GameOver_vtable;
     PopupDialog_CtorEx(((void *)((char *)&arg0->dialog)), 3, 1);
     FileBuf_Ctor(((void *)((char *)&arg0->text)));
-    arg0->f48 = 0;
-    arg0->f50 = 0;
-    arg0->f54 = 0;
+    arg0->mob = 0;
+    arg0->flags = 0;
+    arg0->result = 0;
     arg0->f58 = 0;
-    arg0->f60 = 0;
+    arg0->loadStep = 0;
     return arg0;
 }
 

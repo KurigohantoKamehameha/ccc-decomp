@@ -38,7 +38,7 @@ void SkillIcon_Update(SkillIcon *arg0)
       SkillIcon_FieldHide(arg0);
     }
   }
-  temp_a0 = arg0->fC8;
+  temp_a0 = arg0->flags;
   if ((temp_a0 & 0x20) || (temp_a0 & 8))
   {
     SkillIcon_PlayIn(arg0);

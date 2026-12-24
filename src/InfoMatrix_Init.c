@@ -29,8 +29,8 @@ void *InfoMatrix_Init(struct InfoMatrix *arg0, int arg1, int arg2) {
     List_Init(arg0, 0);
     arg0->vtable = &InfoMatrix_vtable;
     Layout_Init(&arg0->layout);
-    Layout_Init(&arg0->layoutB0);
-    Layout_Init(&arg0->layout110);
+    Layout_Init(&arg0->tabLayout);
+    Layout_Init(&arg0->mainLayout);
     Layout_Init(&arg0->layout170);
     __vec_new(((char *)&arg0->charaIcons), 8, 0x50, Surface_Ctor);
     __vec_new(((char *)&arg0->numbers), 8, 0x50, Surface_Ctor);
@@ -39,23 +39,23 @@ void *InfoMatrix_Init(struct InfoMatrix *arg0, int arg1, int arg2) {
     __vec_new(((char *)&arg0->surfacesAE0), 0xD, 0x50, Surface_Ctor);
     __vec_new(((char *)&arg0->surfacesEF0), 3, 0x50, Surface_Ctor);
     __vec_new(((char *)&arg0->surfacesFE0), 3, 0x50, Surface_Ctor);
-    Surface_Ctor(((char *)&arg0->surface10D0));
+    Surface_Ctor(((char *)&arg0->matrixIcon));
     __vec_new(((char *)&arg0->surfaces1120), 3, 0x50, Surface_Ctor);
     temp_s2 = ((char *)&arg0->state);
     InfoMatrixState_Ctor(temp_s2);
     Layout_Ctor(&arg0->indicator1240);
     Layout_Ctor(&arg0->indicator12A0);
     arg0->f1300 = 0;
-    arg0->f1304 = 0;
+    arg0->tab = 0;
     arg0->f1308 = 0;
-    arg0->f130C = 0;
-    arg0->f1310 = arg1;
+    arg0->charaPanelState = 0;
+    arg0->openedFromGame = arg1;
     FileBuf_Ctor(((char *)&arg0->text));
-    InfoMatrixRules_Ctor(arg0->f1320);
+    InfoMatrixRules_Ctor(arg0->rules);
     InfoMatrixGroups_Ctor(((char *)&arg0->current));
     __vec_new(((char *)&arg0->groups), 8, 0x810, InfoMatrixGroups_Ctor);
     ScrollBar_Ctor(((char *)&arg0->scrollBar));
-    arg0->f6250 = 0;
+    arg0->level = 0;
     arg0->f6254 = arg2;
     arg0->f6258 = 0;
     var_a1 = 0;
@@ -70,7 +70,7 @@ void *InfoMatrix_Init(struct InfoMatrix *arg0, int arg1, int arg2) {
     Task_SetPriority(arg0, 7);
     InfoMatrix_SetState(temp_s2, &InfoMatrix_LoadPack_method, 0);
     LoadScreen_SetMode(0);
-    if (arg0->f1310 == 1) {
+    if (arg0->openedFromGame == 1) {
         GameState_Set(1);
     }
     return arg0;

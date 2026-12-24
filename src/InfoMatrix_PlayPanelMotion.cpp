@@ -18,25 +18,25 @@ extern "C" void InfoMatrix_PlayPanelMotion(InfoMatrix *s, int step)
 {
     switch (step) {
     case 0: {
-        Play(&s->layout110, 0);
-        Layout_SetFlags(&s->layoutB0, g_LayoutHidden);
+        Play(&s->mainLayout, 0);
+        Layout_SetFlags(&s->tabLayout, g_LayoutHidden);
         Layout_SetFlags(&s->layout, g_LayoutHidden);
-        Layout_SetPartNamed(&s->layout110, s_main_bg, 0x134000B);
+        Layout_SetPartNamed(&s->mainLayout, s_main_bg, 0x134000B);
         Sub *b = ((Sub *)&s->params); int img = -1;
         InfoMatrix_GetCharaTexture(s, b->f0, &img);
         InfoMatrixEx_SetCharacterImage(s, img);
-        s->f130C = 3;
+        s->charaPanelState = 3;
         InfoMatrix_UpdateCharaPanel(s);
         break;
     }
     case 1: {
-        Play(&s->layout110, 3);
-        Play(&s->layoutB0, 1);
-        Layout_SetPartNamed(&s->layout110, s_main_bg, 0x134000B);
+        Play(&s->mainLayout, 3);
+        Play(&s->tabLayout, 1);
+        Layout_SetPartNamed(&s->mainLayout, s_main_bg, 0x134000B);
         int img = -1;
         InfoMatrix_GetCharaTexture(s, 0, &img);
         InfoMatrixEx_SetCharacterImage(s, img);
-        s->f130C = 3;
+        s->charaPanelState = 3;
         InfoMatrix_UpdateCharaPanel(s);
         break;
     }
@@ -47,20 +47,20 @@ extern "C" void InfoMatrix_PlayPanelMotion(InfoMatrix *s, int step)
         InfoMatrix_GetCharaTexture(s, id, &img);
         if (!InfoMatrix_IsCharaKnown(s, id)) img = -1;
         InfoMatrixEx_SetCharacterImage(s, img);
-        if (s->f1310 == 0) { Play(&s->layout110, 2); Play(&s->layout, 2); Play(&s->layoutB0, 8); }
-        else { Play(&s->layout110, 1); Play(&s->layout, 3); Play(&s->layoutB0, 9); }
+        if (s->openedFromGame == 0) { Play(&s->mainLayout, 2); Play(&s->layout, 2); Play(&s->tabLayout, 8); }
+        else { Play(&s->mainLayout, 1); Play(&s->layout, 3); Play(&s->tabLayout, 9); }
         break;
     }
-    case 3: Play(&s->layoutB0, 2); break;
-    case 4: Play(&s->layoutB0, 4); break;
-    case 5: Play(&s->layoutB0, 7); break;
-    case 6: Play(&s->layoutB0, 12); break;
-    case 7: Play(&s->layoutB0, 11); break;
-    case 8: Play(&s->layoutB0, 10); break;
-    case 9: Play(&s->layoutB0, 4); break;
-    case 10: Play(&s->layoutB0, 4); break;
-    case 11: Play(&s->layoutB0, 3); break;
-    case 12: Play(&s->layoutB0, 3); break;
-    case 13: Play(&s->layoutB0, 7); break;
+    case 3: Play(&s->tabLayout, 2); break;
+    case 4: Play(&s->tabLayout, 4); break;
+    case 5: Play(&s->tabLayout, 7); break;
+    case 6: Play(&s->tabLayout, 12); break;
+    case 7: Play(&s->tabLayout, 11); break;
+    case 8: Play(&s->tabLayout, 10); break;
+    case 9: Play(&s->tabLayout, 4); break;
+    case 10: Play(&s->tabLayout, 4); break;
+    case 11: Play(&s->tabLayout, 3); break;
+    case 12: Play(&s->tabLayout, 3); break;
+    case 13: Play(&s->tabLayout, 7); break;
     }
 }

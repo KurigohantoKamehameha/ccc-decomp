@@ -5,10 +5,10 @@
 #include "game/state_prop.h"
 
 typedef struct ProgressParams {
-    unsigned char f0;
+    unsigned char finished;
 #ifdef __cplusplus
     ProgressParams() {}
-    ProgressParams(const ProgressParams &o) { f0 = o.f0; }
+    ProgressParams(const ProgressParams &o) { finished = o.finished; }
 #endif
 } ProgressParams;
 
@@ -22,7 +22,7 @@ typedef struct Progress {
     StateProp state;
     ProgressParams params;
     char padC5[0x3];
-    int fC8;
+    int kind;
     char padCC[0x4];
 } Progress;
 

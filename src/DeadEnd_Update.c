@@ -9,9 +9,9 @@ void DeadEnd_Update(DeadEnd *o)
     DeadEndParams *s;
     DeadEnd_CallState(((char *)&o->state), o);
     s = &o->params;
-    if (s->f1 == 1) {
+    if (s->finished == 1) {
         DeadEnd_Close();
-        if (o->fC0 == 0 || o->fC0 == 1 || o->fC0 == 2) {
+        if (o->kind == 0 || o->kind == 1 || o->kind == 2) {
             g_GameState.flags |= 0x40000000;
             GameFlow_RequestNext(GameFlow_Get());
         }

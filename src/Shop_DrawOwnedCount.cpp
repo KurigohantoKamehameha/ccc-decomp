@@ -58,7 +58,7 @@ void Shop_DrawOwnedCount(Shop *s)
             Equip_GetOwned(idx, &it, &number);
         }
     }
-    Layout *lay = &s->layout2A0;
+    Layout *lay = &s->listLayout;
     Pos pos(0.0f, 0.0f);
     Layout_GetPartPos(lay, Layout_FindPart(lay, g_ShopSharNo0106Part), &pos);
     pos.x += g_DigitWidth;

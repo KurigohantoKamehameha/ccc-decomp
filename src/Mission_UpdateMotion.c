@@ -25,7 +25,7 @@ void Mission_UpdateMotion(Mission *menu)
         Layout *layout = &menu->layout;
         Layout_Setup(layout, 0x43E, 0x43E, 0x272, 1, 1);
         Layout_SetPartNamed(layout, s_bg01, 0x134000C);
-        if (menu->fC8 == 1) {
+        if (menu->kind == 1) {
             Layout_SetPartNamed(layout, s_font01, 0x2720006);
         }
         Layout_PlayMotion(layout, 0, 1, 0);

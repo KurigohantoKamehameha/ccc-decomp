@@ -9,17 +9,17 @@
 #include "game/list_cursor.h"
 
 typedef struct EquipMenuParams {
-    int f0;
-    int f4;
-    int f8;
-    int fC;
-    int f10;
+    int scroll;
+    int row;
+    int startScroll;
+    int startRow;
+    int slot;
     int f14;
-    unsigned char f18;
-    unsigned char f19;
+    unsigned char started;
+    unsigned char initialized;
 #ifdef __cplusplus
     EquipMenuParams() {}
-    EquipMenuParams(const EquipMenuParams &o) { f0 = o.f0; f4 = o.f4; f8 = o.f8; fC = o.fC; f10 = o.f10; f14 = o.f14; f18 = o.f18; f19 = o.f19; }
+    EquipMenuParams(const EquipMenuParams &o) { scroll = o.scroll; row = o.row; startScroll = o.startScroll; startRow = o.startRow; slot = o.slot; f14 = o.f14; started = o.started; initialized = o.initialized; }
 #endif
 } EquipMenuParams;
 
@@ -30,13 +30,13 @@ typedef struct EquipMenu {
     void *vtable;
     char pad48[0x8];
     Layout layout;
-    Surface surfacesB0[5];
-    Surface surfaces240[2];
-    Surface surfaces2E0[2];
-    Surface surfaces380[2];
-    Surface surfaces420[6];
-    Surface surfaces600[6];
-    Surface surfaces7E0[2];
+    Surface countMarks[5];
+    Surface slotIcons[2];
+    Surface slotEquippedMarks[2];
+    Surface effectIcons[2];
+    Surface listIcons[6];
+    Surface listEquippedMarks[6];
+    Surface skillIcons[2];
     Layout indicator;
     ListCursor cursor;
     StateProp state;
@@ -45,9 +45,9 @@ typedef struct EquipMenu {
     char pad928[0x8];
     ScrollBar scrollBar;
     PopupDialog dialog;
-    int fAF0;
+    int helpTab;
     char padAF4[0xC];
-    unsigned char fB00;
+    unsigned char finished;
     char padB01[0xF];
 } EquipMenu;
 

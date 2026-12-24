@@ -13,9 +13,9 @@ typedef struct Mission {
     Layout layout;
     StateProp state;
     char padC4[0x4];
-    int fC8;
+    int kind;
     int fCC;
-    unsigned char fD0;
+    unsigned char finished;
     char padD1[0xF];
 } Mission;
 

@@ -18,6 +18,6 @@ void Advice_LoadAssets(Advice *s)
     Mob_SetFrame(LayoutRes_Get(0x46,1),0x10A);
     Mob_SetPriority(LayoutRes_Get(0x46,1),11);
     Task *task=Mob_CreateOrFail(1,LayoutRes_Get(0x46,1),-1,0,0);
-    s->f48=task;
+    s->mob=task;
     *task->mode=mode;
 }

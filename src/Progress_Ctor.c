@@ -21,7 +21,7 @@ int Progress_Ctor(Progress *param_1,undefined4 param_2)
   param_1->vtable = &Progress_vtable;
   Layout_Init((Layout *)((char *)&param_1->layout));
   ProgressState_Ctor((char *)&param_1->state);
-  param_1->fC8 = param_2;
+  param_1->kind = param_2;
   List_PushBack(g_TaskList,param_1);
   Task_SetPriority(param_1,7);
   Progress_SetState( (char *)&param_1->state,&Progress_LoadPack_method,0);

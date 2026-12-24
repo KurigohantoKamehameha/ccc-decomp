@@ -10,8 +10,8 @@
 
 typedef struct ItemMenuRow {
     Surface icon;
-    Surface surface50;
-    Surface surfaceA0;
+    Surface icon2;
+    Surface equippedMark;
     Surface surfaceF0;
 } ItemMenuRow;
 
@@ -21,16 +21,16 @@ typedef struct ItemMenuIcon {
 } ItemMenuIcon;
 
 typedef struct ItemMenuParams {
-    int f0;
-    int f4;
-    int f8;
-    int fC;
+    int itemScroll;
+    int itemRow;
+    int equipScroll;
+    int equipRow;
     int f10;
     int f14;
-    unsigned char f18;
+    unsigned char started;
 #ifdef __cplusplus
     ItemMenuParams() {}
-    ItemMenuParams(const ItemMenuParams &o) { f0 = o.f0; f4 = o.f4; f8 = o.f8; fC = o.fC; f10 = o.f10; f14 = o.f14; f18 = o.f18; }
+    ItemMenuParams(const ItemMenuParams &o) { itemScroll = o.itemScroll; itemRow = o.itemRow; equipScroll = o.equipScroll; equipRow = o.equipRow; f10 = o.f10; f14 = o.f14; started = o.started; }
 #endif
 } ItemMenuParams;
 
@@ -44,16 +44,16 @@ typedef struct ItemMenu {
     ItemMenuRow rows[6];
     ItemMenuIcon icons[2];
     Layout indicator;
-    ListCursor cursor;
-    ListCursor cursor2;
+    ListCursor itemCursor;
+    ListCursor equipCursor;
     char pad9E8[0x8];
     ScrollBar scrollBar;
     FileRef text;
     StateProp state;
     ItemMenuParams params;
-    int fABC;
-    int fAC0;
-    unsigned char fAC4;
+    int tab;
+    int helpTab;
+    unsigned char finished;
     char padAC5[0xB];
 } ItemMenu;
 

@@ -1,3 +1,3 @@
 #include "game/status_menu.h"
 
-extern "C" void StatusMenu_Finish(StatusMenu* s){ s->fFB8 = 1; }
+extern "C" void StatusMenu_Finish(StatusMenu* s){ s->finished = 1; }

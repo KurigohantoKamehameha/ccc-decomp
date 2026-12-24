@@ -6,7 +6,7 @@ extern void Layout_SetPartOffsetNamed(Layout *, char *, Vec4 *);
 void SaveMenu_MoveCursorPart(SaveMenu *o)
 {
     Vec4 v;
-    int *n = &o->params.f0;
+    int *n = &o->params.cursor;
     float y = *n * 21.0f;
     v.x = 0.0f;
     v.y = y;

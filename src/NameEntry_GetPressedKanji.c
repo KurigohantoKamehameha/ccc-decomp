@@ -4,20 +4,20 @@ extern int CharTable_Get(void *table, char **character, unsigned int listIndex, 
 
 char *NameEntry_GetPressedKanji(NameEntry *menu)
 {
-    if (menu->f33C != 3) {
+    if (menu->tableMode != 3) {
         return 0;
     }
-    int listIndex = menu->f298;
+    int listIndex = menu->kanjiRow;
     if (listIndex < 0) {
         return 0;
     }
 
-    int column = menu->f310;
+    int column = menu->column;
     if (column == 0) {
         return 0;
     }
 
-    int index = (int)(20u * ((unsigned int)menu->f314 + menu->f29C) + column);
+    int index = (int)(20u * ((unsigned int)menu->tab + menu->kanjiScroll) + column);
     if (index < 0) {
         return 0;
     }
@@ -26,6 +26,6 @@ char *NameEntry_GetPressedKanji(NameEntry *menu)
     }
 
     char *character = 0;
-    CharTable_Get(menu->f28C, &character, listIndex, index);
+    CharTable_Get(menu->kanjiTable, &character, listIndex, index);
     return character;
 }

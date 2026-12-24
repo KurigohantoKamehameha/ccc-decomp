@@ -7,13 +7,13 @@ extern "C" char *InfoMatrix_GetText(InfoMatrix *s, int i, int n, int m)
 {
     switch (n) {
     case 1:
-        char **p = ((char * *)&s->f190C);
+        char **p = ((char * *)&s->texts);
         if (!p)
             return 0;
         if (m == 0) {
             int id = (*(Cur *)&s->params).Id();
-            bool a = InfoMatrix_CheckRule(((char *)&s->f1320), 6, id);
-            bool b = InfoMatrix_CheckRule(((char *)&s->f1320), 7, id);
+            bool a = InfoMatrix_CheckRule(((char *)&s->rules), 6, id);
+            bool b = InfoMatrix_CheckRule(((char *)&s->rules), 7, id);
             if (a)
                 return p[i] + 0x6004;
             else if (b)
@@ -26,29 +26,29 @@ extern "C" char *InfoMatrix_GetText(InfoMatrix *s, int i, int n, int m)
         return 0;
     case 2:
         {
-            char **p = ((char * *)&s->f190C);
+            char **p = ((char * *)&s->texts);
             if (!p)
                 return 0;
             int id = (*(Cur *)&s->params).Id();
             if (m == 0) {
-                bool a = InfoMatrix_CheckRule(((char *)&s->f1320), 21, id);
-                bool b = InfoMatrix_CheckRule(((char *)&s->f1320), 22, id);
+                bool a = InfoMatrix_CheckRule(((char *)&s->rules), 21, id);
+                bool b = InfoMatrix_CheckRule(((char *)&s->rules), 22, id);
                 if (a)
                     return p[i] + 0x9004;
                 else if (b)
                     return p[i] + 0xA804;
             }
             if (m == 1) {
-                bool a = InfoMatrix_CheckRule(((char *)&s->f1320), 23, id);
-                bool b = InfoMatrix_CheckRule(((char *)&s->f1320), 24, id);
+                bool a = InfoMatrix_CheckRule(((char *)&s->rules), 23, id);
+                bool b = InfoMatrix_CheckRule(((char *)&s->rules), 24, id);
                 if (a)
                     return p[i] + 0xC004;
                 else if (b)
                     return p[i] + 0xD804;
             }
             if (m == 2) {
-                bool a = InfoMatrix_CheckRule(((char *)&s->f1320), 25, id);
-                bool b = InfoMatrix_CheckRule(((char *)&s->f1320), 26, id);
+                bool a = InfoMatrix_CheckRule(((char *)&s->rules), 25, id);
+                bool b = InfoMatrix_CheckRule(((char *)&s->rules), 26, id);
                 if (a)
                     return p[i] + 0xF004;
                 else if (b)
@@ -58,21 +58,21 @@ extern "C" char *InfoMatrix_GetText(InfoMatrix *s, int i, int n, int m)
         }
     case 3:
         {
-            char **p = ((char * *)&s->f190C);
+            char **p = ((char * *)&s->texts);
             if (!p)
                 return 0;
             int id = (*(Cur *)&s->params).Id();
             if (m == 0) {
-                bool a = InfoMatrix_CheckRule(((char *)&s->f1320), 12, id);
-                bool b = InfoMatrix_CheckRule(((char *)&s->f1320), 13, id);
+                bool a = InfoMatrix_CheckRule(((char *)&s->rules), 12, id);
+                bool b = InfoMatrix_CheckRule(((char *)&s->rules), 13, id);
                 if (a)
                     return p[i] + 0x12004;
                 else if (b)
                     return p[i] + 0x13804;
             }
             if (m == 1) {
-                bool a = InfoMatrix_CheckRule(((char *)&s->f1320), 14, id);
-                bool b = InfoMatrix_CheckRule(((char *)&s->f1320), 15, id);
+                bool a = InfoMatrix_CheckRule(((char *)&s->rules), 14, id);
+                bool b = InfoMatrix_CheckRule(((char *)&s->rules), 15, id);
                 if (a)
                     return p[i] + 0x15004;
                 else if (b)

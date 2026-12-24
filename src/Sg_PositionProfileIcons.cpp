@@ -35,12 +35,12 @@ extern "C" void Sg_PositionProfileIcons(Sg *panel)
     }
     if (part) {
         Point pos(0.0f, 0.0f);
-        Layout_GetPartPos(&panel->layout170, Layout_FindPart(&panel->layout170, (int)(part)), &pos);
-        Color color = Layout_GetPartColorNamed(&panel->layout170, part);
-        int count = panel->layout1D0.partCount;
+        Layout_GetPartPos(&panel->profileLayout, Layout_FindPart(&panel->profileLayout, (int)(part)), &pos);
+        Color color = Layout_GetPartColorNamed(&panel->profileLayout, part);
+        int count = panel->profileBarLayout.partCount;
         for (int i = 0; i < count; i++) {
-            Layout_SetPartAlpha(&panel->layout1D0, i, color);
+            Layout_SetPartAlpha(&panel->profileBarLayout, i, color);
         }
-        *(Point *)&panel->layout1D0.pos = pos;
+        *(Point *)&panel->profileBarLayout.pos = pos;
     }
 }

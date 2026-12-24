@@ -34,17 +34,17 @@ void ModeSelect_Draw(ModeSelect *s)
         }
         if (tbl) {
             for (i = 0; i < n; i++) {
-                int part = Mob_FindPart(((Lay *)s->f48)->mob, tbl[i]);
+                int part = Mob_FindPart(((Lay *)s->mob)->mob, tbl[i]);
                 if (part != -1) {
-                    xc = Color(Mob_GetPartColor(((Lay *)s->f48)->mob, part));
+                    xc = Color(Mob_GetPartColor(((Lay *)s->mob)->mob, part));
                     xc.b[0] = 0xD;
                     xc.b[1] = 0x30;
                     xc.b[2] = 0x48;
-                    Mob_SetPartColor(((Lay *)s->f48)->mob, part, *(int *)&xc);
+                    Mob_SetPartColor(((Lay *)s->mob)->mob, part, *(int *)&xc);
                 }
             }
         }
-        Mob_Draw(((Lay *)s->f48)->mob, 0, 0, 0);
+        Mob_Draw(((Lay *)s->mob)->mob, 0, 0, 0);
         MenuIndicator_Draw(((char *)&s->indicator));
         PopupDialog_Draw(((char *)&s->dialog));
         ModeSelect_DrawText(s);

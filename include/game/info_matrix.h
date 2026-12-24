@@ -9,14 +9,14 @@
 #include "game/file_ref.h"
 
 typedef struct InfoMatrixParams {
-    int f0;
+    int chara;
     int f4;
     int f8;
-    unsigned char fC;
+    unsigned char finished;
     unsigned char fD;
 #ifdef __cplusplus
     InfoMatrixParams() {}
-    InfoMatrixParams(const InfoMatrixParams &o) { f0 = o.f0; f4 = o.f4; f8 = o.f8; fC = o.fC; fD = o.fD; }
+    InfoMatrixParams(const InfoMatrixParams &o) { chara = o.chara; f4 = o.f4; f8 = o.f8; finished = o.finished; fD = o.fD; }
 #endif
 } InfoMatrixParams;
 
@@ -27,8 +27,8 @@ typedef struct InfoMatrix {
     void *vtable;
     char pad48[0x8];
     Layout layout;
-    Layout layoutB0;
-    Layout layout110;
+    Layout tabLayout;
+    Layout mainLayout;
     Layout layout170;
     Surface charaIcons[8];
     Surface numbers[8];
@@ -37,7 +37,7 @@ typedef struct InfoMatrix {
     Surface surfacesAE0[13];
     Surface surfacesEF0[3];
     Surface surfacesFE0[3];
-    Surface surface10D0;
+    Surface matrixIcon;
     Surface surfaces1120[3];
     StateProp state;
     InfoMatrixParams params;
@@ -45,20 +45,20 @@ typedef struct InfoMatrix {
     Layout indicator1240;
     Layout indicator12A0;
     int f1300;
-    int f1304;
+    int tab;
     int f1308;
-    int f130C;
-    int f1310;
+    int charaPanelState;
+    int openedFromGame;
     FileRef text;
-    char f1320[1508];
+    char rules[1508];
     signed char f1904[5];
     char pad1909[0x3];
-    void * f190C[8];
+    void * texts[8];
     MenuGroups current;
     MenuGroups groups[8];
     char pad61BC[0x4];
     ScrollBar scrollBar;
-    int f6250;
+    int level;
     int f6254;
     signed char f6258;
     char pad6259[0x7];

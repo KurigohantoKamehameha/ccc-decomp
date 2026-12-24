@@ -28,10 +28,10 @@ extern const char s_shar_no_01_00[1], s_shar_no_00_00[1], s_shar_no_00_02[1], s_
 inline void Init(Surface *f, int id) { Surface_SetResource(f, id); f->priority = 14; f->enabled = 1; }
 extern "C" void MainMenu_SetupLayouts(MainMenu *s)
 {
-    Layout_Setup(&s->layout120, 0x41C, 0x41C, 0x12C, 1, 1);
-    Layout_SetVar(&s->layout120, 0, MainMenu_DrawCallback);
-    Layout_SetPart(&s->layout120, 0, 0x134000B);
-    Layout_SetFlags(&s->layout120, D_08A2933C);
+    Layout_Setup(&s->mainLayout, 0x41C, 0x41C, 0x12C, 1, 1);
+    Layout_SetVar(&s->mainLayout, 0, MainMenu_DrawCallback);
+    Layout_SetPart(&s->mainLayout, 0, 0x134000B);
+    Layout_SetFlags(&s->mainLayout, D_08A2933C);
     Vec2A a, b;
     a.x = 86.0f;
     a.y = 5.0f;
@@ -40,26 +40,26 @@ extern "C" void MainMenu_SetupLayouts(MainMenu *s)
     Vec2A *pb = &b;
     for (int i = 0; i < 3; i++)
         Gauge_Setup(&s->gauges[i], &a, pb, g_MainMenuGaugeImages[i], 1, 14, 1.0f);
-    Layout_Setup(&s->layout180, 0x41D, 0x41D, 0x12C, 1, 1);
-    Init(&s->surface2D0, -1);
-    Init(&s->surface320, -1);
-    Init(&s->surface370, -1);
-    s->surface370.flags |= D_089BB8A8;
+    Layout_Setup(&s->textLayout, 0x41D, 0x41D, 0x12C, 1, 1);
+    Init(&s->partnerImage, -1);
+    Init(&s->playerImage, -1);
+    Init(&s->sgImage, -1);
+    s->sgImage.flags |= D_089BB8A8;
     for (int i = 0; i < 3; i++)
-        Init(&s->surfaces1E0[i], 0x1340020);
+        Init(&s->slashes[i], 0x1340020);
     PartRef parts[11];
     memcpy(parts, D_089B793C, sizeof(parts));
     for (unsigned int i = 0; i < 11; i++)
-        Layout_SetPartNamed(&s->layout120, parts[i].name, parts[i].id);
+        Layout_SetPartNamed(&s->mainLayout, parts[i].name, parts[i].id);
     const char *hide[4] = { s_shar_no_01_00, s_shar_no_00_00, s_shar_no_00_02, s_shar_no_00_01 };
     for (unsigned int i = 0; i < 4; i++)
-        Layout_ShowPartNamed(&s->layout120, hide[i], false);
-    Layout_SetFlags(&s->layout120, D_08A29364);
+        Layout_ShowPartNamed(&s->mainLayout, hide[i], false);
+    Layout_SetFlags(&s->mainLayout, D_08A29364);
     MainMenu_InitWidgets(s);
     FileBuf_Load(((char *)&s->text), s_interface_mainmenu_help_bin);
     const char *names[10] = { s_main_hp, s_main_mp_00, s_main_mp_01, s_main_hp_gate, s_main_master_lv, s_main_no_00_00, s_main_no_00_01, s_main_money, s_shar_no_01_00, s_shar_ppt };
     for (unsigned int i = 0; i < 10; i++) {
         const char *n = names[i];
-        Layout_SetPartPriority(&s->layout120, Layout_FindPart(&s->layout120, n), Layout_GetPartPriorityNamed(&s->layout120, n) + 1);
+        Layout_SetPartPriority(&s->mainLayout, Layout_FindPart(&s->mainLayout, n), Layout_GetPartPriorityNamed(&s->mainLayout, n) + 1);
     }
 }

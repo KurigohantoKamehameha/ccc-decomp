@@ -20,11 +20,11 @@ void StatusMenu_UpdateMain(StatusMenu *s)
     case 0:
         if (MenuInput_IsCrossPressed(0)) {
             bool ok = 0;
-            if (s->fFA4 == 0)
+            if (s->page == 0)
                 ok = 1;
-            else if (s->fFA4 == 1) {
-                if (s->fFAC == 1) {
-                    s->fFAC = 0;
+            else if (s->page == 1) {
+                if (s->skillsOpen == 1) {
+                    s->skillsOpen = 0;
                     Layout_PlayMotion(&s->layout, 2, 0, 0);
                     StatusMenu_SetPhase(((char *)&s->state), 1);
                 } else
@@ -36,26 +36,26 @@ void StatusMenu_UpdateMain(StatusMenu *s)
             } else
                 Se_Play(5);
         } else if (MenuInput_IsLPressed(0) || MenuInput_IsRPressed(0)) {
-            if (s->fFAC == 0) {
-                if (s->fFA4 == 0) {
+            if (s->skillsOpen == 0) {
+                if (s->page == 0) {
                     Layout_PlayMotion(&s->layout, 0, 0, 0);
-                    s->fFA4 = 1;
-                } else if (s->fFA4 == 1) {
+                    s->page = 1;
+                } else if (s->page == 1) {
                     Layout_PlayMotion(&s->layout, 3, 0, 0);
-                    s->fFA4 = 0;
+                    s->page = 0;
                 }
                 StatusMenu_SetPhase(((char *)&s->state), 1);
                 Se_Play(0x2D);
             }
         } else if (MenuInput_IsSquarePressed(0)) {
-            if (s->fFA4 == 1) {
+            if (s->page == 1) {
                 bool ok = 0;
-                if (s->fFAC == 0) {
-                    s->fFAC = 1;
+                if (s->skillsOpen == 0) {
+                    s->skillsOpen = 1;
                     Layout_PlayMotion(&s->layout, 1, 0, 0);
                     ok = 1;
-                } else if (s->fFAC == 1) {
-                    s->fFAC = 0;
+                } else if (s->skillsOpen == 1) {
+                    s->skillsOpen = 0;
                     Layout_PlayMotion(&s->layout, 2, 0, 0);
                     ok = 1;
                 }
@@ -64,22 +64,22 @@ void StatusMenu_UpdateMain(StatusMenu *s)
                     Se_Play(0xF);
                 }
             }
-        } else if (s->fFA4 == 1 && s->fFAC == 1) {
+        } else if (s->page == 1 && s->skillsOpen == 1) {
             if (MenuInput_IsLeftRightShoulderPressed(0)) {
-                if (((int *)&s->fFB4)[0] < 5) {
+                if (((int *)&s->row)[0] < 5) {
                     Se_Play(2);
-                    s->fFB0 = s->fFB0 == 0;
+                    s->column = s->column == 0;
                 }
             } else
-                MenuInput_SelectUpDown(((int *)&s->fFB4), 5, 0, 1);
+                MenuInput_SelectUpDown(((int *)&s->row), 5, 0, 1);
         }
         break;
     case 1:
-        if (Layout_GetFrame(&s->layout) == 10 && s->fFA4 != s->fFA8) {
-            if (s->fFA8 == 0)
-                s->fFA8 = 1;
-            else if (s->fFA8 == 1)
-                s->fFA8 = 0;
+        if (Layout_GetFrame(&s->layout) == 10 && s->page != s->shownPage) {
+            if (s->shownPage == 0)
+                s->shownPage = 1;
+            else if (s->shownPage == 1)
+                s->shownPage = 0;
         }
         if (Layout_IsMotionStop(&s->layout))
             StatusMenu_SetPhase(((char *)&s->state), 0);

@@ -22,7 +22,7 @@ extern void Mob_SetPartColor(Mob *, int, Color);
 void Title_DrawPressStart(Title *title)
 {
     Color color;
-    int frame = title->fA8;
+    int frame = title->blinkFrame;
     float alpha;
     if (frame <= 20) {
         alpha = 1.0f - 0.4f * frame / 20.0f;
@@ -30,19 +30,19 @@ void Title_DrawPressStart(Title *title)
         alpha = 0.4f * (frame - 20) / 20.0f + 0.6f;
     }
     {
-        int part = Mob_FindPart(((Scene *)title->f60)->mob, s_list_add);
+        int part = Mob_FindPart(((Scene *)title->mob)->mob, s_list_add);
         if (part) {
-            color = Mob_GetPartColor(((Scene *)title->f60)->mob, part);
+            color = Mob_GetPartColor(((Scene *)title->mob)->mob, part);
             color.channel[3] = (unsigned char)(int)(color.channel[3] * alpha);
-            Mob_SetPartColor(((Scene *)title->f60)->mob, part, color);
+            Mob_SetPartColor(((Scene *)title->mob)->mob, part, color);
         }
     }
     {
-        int part = Mob_FindPart(((Scene *)title->f60)->mob, s_press);
+        int part = Mob_FindPart(((Scene *)title->mob)->mob, s_press);
         if (part) {
-            color = Mob_GetPartColor(((Scene *)title->f60)->mob, part);
+            color = Mob_GetPartColor(((Scene *)title->mob)->mob, part);
             color.channel[3] = (unsigned char)(int)(color.channel[3] * alpha);
-            Mob_SetPartColor(((Scene *)title->f60)->mob, part, color);
+            Mob_SetPartColor(((Scene *)title->mob)->mob, part, color);
         }
     }
 }

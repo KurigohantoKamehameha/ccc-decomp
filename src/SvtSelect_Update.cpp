@@ -17,5 +17,5 @@ extern "C" void SvtSelect_Update(SvtSelect *s)
     Layout_Update(&s->layout);
     PopupDialog_Update(((SvtSelect *)&s->dialog));
     SvtSelectParams *c = &s->params;
-    if (c->f4 == 1) SvtSelect_Close();
+    if (c->finished == 1) SvtSelect_Close();
 }

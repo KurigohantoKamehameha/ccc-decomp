@@ -28,7 +28,7 @@ SgDir *SgDir_Ctor(SgDir *menu, int selection)
     FileBuf_Ctor(((char *)&menu->text));
 
     menu->kind = selection;
-    menu->f21C = 0;
+    menu->finished = 0;
     if (menu->kind < 0) {
         menu->kind = 0;
     } else if (menu->kind >= 3) {

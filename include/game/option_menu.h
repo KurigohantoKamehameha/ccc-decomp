@@ -7,11 +7,11 @@
 #include "game/file_ref.h"
 
 typedef struct OptionMenuParams {
-    unsigned char f0;
-    unsigned char f1;
+    unsigned char started;
+    unsigned char finished;
 #ifdef __cplusplus
     OptionMenuParams() {}
-    OptionMenuParams(const OptionMenuParams &o) { f0 = o.f0; f1 = o.f1; }
+    OptionMenuParams(const OptionMenuParams &o) { started = o.started; finished = o.finished; }
 #endif
 } OptionMenuParams;
 
@@ -31,7 +31,7 @@ typedef struct OptionMenu {
     StateProp state;
     OptionMenuParams params;
     char pad872[0x2];
-    char f874[28];
+    char config[28];
     int f890;
     int f894;
     char pad898[0x20];

@@ -30,7 +30,7 @@ void NameEntry_Draw(NameEntry *s)
     Color un;
     un.word = 0;
     Color base = Layout_GetPartColorNamed(&s->layout, s_tab_add);
-    if (s->f310 == 0) {
+    if (s->column == 0) {
         Color a;
         a.word = -1;
         a.rgba[3] = base.rgba[3];
@@ -48,11 +48,11 @@ void NameEntry_Draw(NameEntry *s)
         Layout_SetPartColorNamed(&s->layout, s_select_add01, a);
     }
     const char *p1 = 0;
-    if (s->f310 == 0)
-        p1 = NameEntry_GetTabPart(s, s->f314);
+    if (s->column == 0)
+        p1 = NameEntry_GetTabPart(s, s->tab);
     if (p1)
         Tint(s, p1);
-    const char *part = NameEntry_GetTabPart(s, s->f31C);
+    const char *part = NameEntry_GetTabPart(s, s->currentTab);
     if (part)
         Tint(s, part);
     Layout_Draw(&s->layout);

@@ -36,13 +36,13 @@ extern "C" void Shop_UpdateTabAndHelpIcons(Shop *shop)
         isNew = shop->dialog.text.flags;
         break;
     }
-    int part = Mob_FindPart(((Mob *)shop->f48)->layout, D_089BBAF8);
-    if (part != -1) Mob_SetPartImage(((Mob *)shop->f48)->layout, part, 0, icon);
-    part = Mob_FindPart(((Mob *)shop->f48)->layout, D_089BBAFC);
-    if (part != -1) Mob_SetPartImage(((Mob *)shop->f48)->layout, part, 0, frame);
-    part = Mob_FindPart(((Mob *)shop->f48)->layout, D_089BBAB0);
+    int part = Mob_FindPart(((Mob *)shop->mob)->layout, D_089BBAF8);
+    if (part != -1) Mob_SetPartImage(((Mob *)shop->mob)->layout, part, 0, icon);
+    part = Mob_FindPart(((Mob *)shop->mob)->layout, D_089BBAFC);
+    if (part != -1) Mob_SetPartImage(((Mob *)shop->mob)->layout, part, 0, frame);
+    part = Mob_FindPart(((Mob *)shop->mob)->layout, D_089BBAB0);
     if (part != -1) {
-        if (isNew) Mob_SetPartImage(((Mob *)shop->f48)->layout, part, 0, 0x1340011);
-        else Mob_SetPartImage(((Mob *)shop->f48)->layout, part, 0, -1);
+        if (isNew) Mob_SetPartImage(((Mob *)shop->mob)->layout, part, 0, 0x1340011);
+        else Mob_SetPartImage(((Mob *)shop->mob)->layout, part, 0, -1);
     }
 }

@@ -7,8 +7,8 @@ void Shop_DrawItemConfirm(Shop *);
 void Shop_DrawEquipConfirm(Shop *);
 void Shop_DrawConfirm(Shop *o)
 {
-    o->surfaceC60.flags |= g_SurfaceHidden;
-    if (o->fDD8) {
+    o->confirmIcon.flags |= g_SurfaceHidden;
+    if (o->confirmOpen) {
         if (Shop_IsState(((char *)&o->state), Shop_UpdateItemList_method))
             Shop_DrawItemConfirm(o);
         else if (Shop_IsState(((char *)&o->state), Shop_UpdateEquipList_method))

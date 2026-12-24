@@ -10,7 +10,7 @@ void InfoMatrix_SelectChara(InfoMatrix *o, void *a)
 {
     D *d = InfoMatrix_GetRules(func_0887D654(o, a));
     if (d)
-        (*(D *)&o->f1320) = *d;
-    InfoMatrix_InitGroups(((char *)&o->current), a, ((D *)&o->f1320));
+        (*(D *)&o->rules) = *d;
+    InfoMatrix_InitGroups(((char *)&o->current), a, ((D *)&o->rules));
     InfoMatrixEx_UpdateSurface(o, a);
 }

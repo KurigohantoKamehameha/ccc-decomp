@@ -9,7 +9,7 @@ typedef struct ModeSelect {
     unsigned char done;
     char pad35[0xF];
     void *vtable;
-    void * f48;
+    void * mob;
     char pad4C[0x4];
     Layout indicator;
     FileRef text;

@@ -28,7 +28,7 @@ void SaveMenu_Draw(SaveMenu *s)
 {
     if (s->mode == 4)
         FadeRect_Draw(((char *)&s->fade));
-    int *sel = &s->params.f0;
+    int *sel = &s->params.cursor;
     unsigned int i = 0;
     while (i <= 4) {
         if (i == *sel) {

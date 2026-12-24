@@ -6,9 +6,9 @@ void OptionMenu_Start(void)
 {
     OptionMenuParams p;
     if (g_OptionMenu) {
-        p.f0 = g_OptionMenu->params.f0;
-        p.f1 = g_OptionMenu->params.f1;
-        p.f0 = 1;
+        p.started = g_OptionMenu->params.started;
+        p.finished = g_OptionMenu->params.finished;
+        p.started = 1;
         OptionMenu_SetParam(((char *)&g_OptionMenu->state), &p);
     }
 }

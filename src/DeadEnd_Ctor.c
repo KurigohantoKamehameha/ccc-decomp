@@ -20,16 +20,16 @@ undefined4 *DeadEnd_Ctor(DeadEnd *param_1, undefined4 param_2, undefined4 param_
   new_var3 = new_var3 + 0x14;
   Surface_Ctor(new_var3);
   DeadEndState_Ctor((char *)&param_1->state);
-  param_1->fB8 = 0;
-  param_1->fBC = new_var2;
-  param_1->fC0 = param_3;
+  param_1->alpha = 0;
+  param_1->fadeFrames = new_var2;
+  param_1->kind = param_3;
   new_var = g_TaskList;
   List_PushBack(new_var, (int) param_1);
   Task_SetPriority((int) param_1, 7);
   DeadEnd_SetState( (char *)&param_1->state, (undefined4 *) (&DeadEnd_LoadPack_method), '\0');
-  if (((int) param_1->fBC) <= (1 - 1))
+  if (((int) param_1->fadeFrames) <= (1 - 1))
   {
-    param_1->fBC = 1;
+    param_1->fadeFrames = 1;
   }
   return param_1;
 }

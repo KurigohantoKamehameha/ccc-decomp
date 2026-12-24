@@ -12,61 +12,61 @@ extern "C" bool InfoMatrixEx_IsMotionStop(InfoMatrix *s, int step)
     switch (step)
     {
     case 0:
-        if (Layout_IsMotionStop(&s->layout110))
+        if (Layout_IsMotionStop(&s->mainLayout))
         {
-            Layout_ClearFlags(&s->layoutB0, g_LayoutHidden);
-            Layout_PlayMotion(&s->layoutB0, 6, 0, 0);
+            Layout_ClearFlags(&s->tabLayout, g_LayoutHidden);
+            Layout_PlayMotion(&s->tabLayout, 6, 0, 0);
         }
-        if (Layout_IsMotionStopAt(&s->layoutB0, 6))
+        if (Layout_IsMotionStopAt(&s->tabLayout, 6))
             return true;
         break;
     case 1:
-        if (Layout_IsMotionStopAt(&s->layout110, 3) && Layout_IsMotionStopAt(&s->layoutB0, 1))
+        if (Layout_IsMotionStopAt(&s->mainLayout, 3) && Layout_IsMotionStopAt(&s->tabLayout, 1))
             return true;
         break;
     case 2:
-        if (s->f1310 == 0)
+        if (s->openedFromGame == 0)
         {
-            if (Layout_IsMotionStopAt(&s->layout110, 2) && Layout_IsMotionStopAt(&s->layout, 2) && Layout_IsMotionStopAt(&s->layoutB0, 8))
+            if (Layout_IsMotionStopAt(&s->mainLayout, 2) && Layout_IsMotionStopAt(&s->layout, 2) && Layout_IsMotionStopAt(&s->tabLayout, 8))
                 return true;
         }
         else
         {
-            if (Layout_IsMotionStopAt(&s->layout110, 1) && Layout_IsMotionStopAt(&s->layout, 3) && Layout_IsMotionStopAt(&s->layoutB0, 9))
+            if (Layout_IsMotionStopAt(&s->mainLayout, 1) && Layout_IsMotionStopAt(&s->layout, 3) && Layout_IsMotionStopAt(&s->tabLayout, 9))
                 return true;
         }
         break;
     case 3:
-        return Layout_IsMotionStopAt(&s->layoutB0, 2);
+        return Layout_IsMotionStopAt(&s->tabLayout, 2);
     case 4:
-        return Layout_IsMotionStopAt(&s->layoutB0, 4);
+        return Layout_IsMotionStopAt(&s->tabLayout, 4);
     case 5:
-        return Layout_IsMotionStopAt(&s->layoutB0, 7);
+        return Layout_IsMotionStopAt(&s->tabLayout, 7);
     case 6:
-        if (Layout_IsMotionStopAt(&s->layoutB0, 12))
-            Layout_PlayMotion(&s->layoutB0, 5, 1, 0);
+        if (Layout_IsMotionStopAt(&s->tabLayout, 12))
+            Layout_PlayMotion(&s->tabLayout, 5, 1, 0);
         else
-            return Layout_IsMotionStopAt(&s->layoutB0, 5);
+            return Layout_IsMotionStopAt(&s->tabLayout, 5);
     case 7:
-        if (Layout_IsMotionStopAt(&s->layoutB0, 11))
-            Layout_PlayMotion(&s->layoutB0, 5, 1, 0);
+        if (Layout_IsMotionStopAt(&s->tabLayout, 11))
+            Layout_PlayMotion(&s->tabLayout, 5, 1, 0);
         else
-            return Layout_IsMotionStopAt(&s->layoutB0, 5);
+            return Layout_IsMotionStopAt(&s->tabLayout, 5);
     case 8:
-        if (!(Layout_IsMotionStopAt(&s->layoutB0, 10)))
-            return Layout_IsMotionStopAt(&s->layoutB0, 5);
-        Layout_PlayMotion(&s->layoutB0, 5, 1, 0);
+        if (!(Layout_IsMotionStopAt(&s->tabLayout, 10)))
+            return Layout_IsMotionStopAt(&s->tabLayout, 5);
+        Layout_PlayMotion(&s->tabLayout, 5, 1, 0);
         break;
     case 9:
-        return Layout_IsMotionStop(&s->layoutB0);
+        return Layout_IsMotionStop(&s->tabLayout);
     case 10:
-        return Layout_IsMotionStop(&s->layoutB0);
+        return Layout_IsMotionStop(&s->tabLayout);
     case 11:
-        return Layout_IsMotionStop(&s->layoutB0);
+        return Layout_IsMotionStop(&s->tabLayout);
     case 12:
-        return Layout_IsMotionStop(&s->layoutB0);
+        return Layout_IsMotionStop(&s->tabLayout);
     case 13:
-        return Layout_IsMotionStop(&s->layoutB0);
+        return Layout_IsMotionStop(&s->tabLayout);
     }
     return false;
 }

@@ -9,12 +9,12 @@ union Color { int word; unsigned char rgba[4]; };
 extern const char s_tab_font00[1], s_font_00_4[1], s_select_add00[1], s_select_add01[1]; extern int g_NameEntryColorReady0, g_NameEntryColorReady1, g_NameEntryColorReady2; extern Vec2 g_NameEntryColorPos0, g_NameEntryColorPos1, g_NameEntryColorPos2; extern const char *g_NameEntryHelp00Part;
 int Layout_FindPart(Layout *, const char *); Color Layout_GetPartColor(Layout *, int); void Layout_GetPartPos(Layout *, int, V *); int NameEntry_FindKanjiRow(NameEntry *, void *, P2 *); int CharTable_GetRowLength(void *, int); int CharTable_Get(void *, char **, int, int); void *memset(void *, int, unsigned int); void Layout_SetPartOffsetNamed(Layout *, const char *, V *); void Layout_ShowPartNamed(Layout *, const char *, int);
 void Layout_DrawText(Layout *, V *, Vec2 *, char *, int, int, int);
-inline int At(NameEntry *s) { int x = s->f310; int y = s->f314; return y * 20 + x + s->f29C * 20; }
-inline int Sel(NameEntry *s) { int n = -1; if (s->f310 > 0) n = At(s); return n; }
+inline int At(NameEntry *s) { int x = s->column; int y = s->tab; return y * 20 + x + s->kanjiScroll * 20; }
+inline int Sel(NameEntry *s) { int n = -1; if (s->column > 0) n = At(s); return n; }
 void NameEntry_UpdateTextColors(NameEntry *s)
 {
     unsigned char al = Layout_GetPartColor(&s->layout, Layout_FindPart(&s->layout, s_tab_font00)).rgba[3];
-    if ((*(int *)&s->f2A4)) {
+    if ((*(int *)&s->strings)) {
         if (!g_NameEntryColorReady0) {
             g_NameEntryColorReady0 = 1;
             g_NameEntryColorPos0.x = 98.0f;
@@ -33,15 +33,15 @@ void NameEntry_UpdateTextColors(NameEntry *s)
         V base;
         Layout_GetPartPos(&s->layout, Layout_FindPart(&s->layout, s_font_00_4), &base);
         base.y += g_NameEntryColorPos2.y * 0.5f - 1.0f;
-        if (s->f33C == 3) {
+        if (s->tableMode == 3) {
             P2 at;
-            if (NameEntry_FindKanjiRow(s, (*(void * *)&s->f2A0), &at) == 1) {
-                int n = CharTable_GetRowLength(((char *)&s->f28C), at.x);
+            if (NameEntry_FindKanjiRow(s, (*(void * *)&s->kanjiKey), &at) == 1) {
+                int n = CharTable_GetRowLength(((char *)&s->kanjiTable), at.x);
                 int total = 0, col = 0, row = 0;
-                for (int i = s->f29C * 20 + 1; i < n; i++) {
+                for (int i = s->kanjiScroll * 20 + 1; i < n; i++) {
                     char buf[4];
                     char *ch = 0;
-                    if (CharTable_Get(((char *)&s->f28C), &ch, at.x, i) == 1) {
+                    if (CharTable_Get(((char *)&s->kanjiTable), &ch, at.x, i) == 1) {
                         memset(buf, 0, 4);
                         buf[0] = ch[0];
                         buf[1] = ch[1];
@@ -75,17 +75,17 @@ void NameEntry_UpdateTextColors(NameEntry *s)
     }
     {
         V cur;
-        if (s->f310 == 0) {
-            cur.x = s->f310;
-            cur.y = s->f314 * 21;
+        if (s->column == 0) {
+            cur.x = s->column;
+            cur.y = s->tab * 21;
             Layout_SetPartOffsetNamed(&s->layout, s_select_add00, &cur);
         } else {
-            cur.x = s->f310 * 19 + (s->f310 - 1) / 5 * 3 - 19;
-            cur.y = s->f314 * 21;
+            cur.x = s->column * 19 + (s->column - 1) / 5 * 3 - 19;
+            cur.y = s->tab * 21;
             Layout_SetPartOffsetNamed(&s->layout, s_select_add01, &cur);
         }
     }
-    if (s->f33C == 0)
+    if (s->tableMode == 0)
         Layout_ShowPartNamed(&s->layout, g_NameEntryHelp00Part, 1);
     else
         Layout_ShowPartNamed(&s->layout, g_NameEntryHelp00Part, 0);

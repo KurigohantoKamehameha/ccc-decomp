@@ -17,10 +17,10 @@ typedef struct InfoMatPop {
     StateProp state;
     char pad204[0x4];
     FileRef text;
-    int f214;
-    int f218;
-    int f21C;
-    int f220;
+    int level;
+    int delay;
+    int iconCount;
+    int kind;
     int f224;
     char pad228[0x8];
 } InfoMatPop;

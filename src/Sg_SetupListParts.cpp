@@ -13,10 +13,10 @@ void IntRing_Set(IntRing *, int *, int);
 unsigned int IntRing_GetSize(IntRing *);
 void Sg_BuildRings(Sg *);
 int Sg_IsAllUnlocked(Sg *);
-inline int Item(Sg *s, int j) { return ((int *)&s->f3678)[j]; }
-inline int ItemC(const Sg *s, int j) { return ((int *)&s->f3678)[j]; }
-inline int &ItemR(Sg *s, int j) { return ((int *)&s->f3678)[j]; }
-inline int ItemU(Sg *s, unsigned int j) { return ((int *)&s->f3678)[j]; }
+inline int Item(Sg *s, int j) { return ((int *)&s->entryImages)[j]; }
+inline int ItemC(const Sg *s, int j) { return ((int *)&s->entryImages)[j]; }
+inline int &ItemR(Sg *s, int j) { return ((int *)&s->entryImages)[j]; }
+inline int ItemU(Sg *s, unsigned int j) { return ((int *)&s->entryImages)[j]; }
 void Sg_SetupListParts(Sg *s)
 {
     const int last = 8;
@@ -27,8 +27,8 @@ void Sg_SetupListParts(Sg *s)
         for (unsigned int i = 0; i < 10; i++) {
             if (i == 0) continue;
             if (i == 9) continue;
-            if (j < s->f369C) {
-                int q = j; int v = ((int *)&s->f3678)[q];
+            if (j < s->entryCount) {
+                int q = j; int v = ((int *)&s->entryImages)[q];
                 if (v != 0x2580018) {
                     Layout_SetPartNamed(&s->layout, D_089B9518[last - k].name, v);
                     k++;
@@ -48,9 +48,9 @@ void Sg_SetupListParts(Sg *s)
         int v = 9;
         IntRing_Set(&s->rings[3], &v, i);
     }
-    int n = s->f369C;
+    int n = s->entryCount;
     for (int i = 0; i < n; i++) {
-        int v = s->f3630[i];
+        int v = s->entryIds[i];
         IntRing_Set(&s->rings[3], &v, last - i);
     }
     Sg_BuildRings(s);

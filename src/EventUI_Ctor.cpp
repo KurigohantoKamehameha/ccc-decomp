@@ -23,10 +23,10 @@ void *EventUI_Ctor(EventUI *arg0) {
     arg0->vtable = &EventUI_vtable;
     Layout_Init(((void *)((char *)&arg0->layout)));
     EventUIState_Ctor(((void *)((char *)&arg0->state)));
-    arg0->fC8 = 0;
-    arg0->fCC = 0;
-    arg0->fD0 = 0;
-    arg0->fD4 = 0;
+    arg0->image = 0;
+    arg0->motion = 0;
+    arg0->partImage = 0;
+    arg0->keepMotion = 0;
     List_PushBack(g_TaskList, (int)(arg0));
     Task_SetPriority(arg0, 7);
     return arg0;

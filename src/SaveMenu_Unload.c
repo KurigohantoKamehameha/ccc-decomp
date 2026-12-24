@@ -19,7 +19,7 @@ void SaveMenu_Unload(SaveMenu *s)
         if (s->f2B9 == 1)
             GameState_Set(0);
     }
-    request.a = s->params.f0;
+    request.a = s->params.cursor;
     request.b = s->params.f4;
     request.c = 0;
     request.d = 0;

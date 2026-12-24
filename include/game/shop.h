@@ -11,14 +11,14 @@
 
 typedef struct ShopParams {
     int selling;
-    int f4;
+    int menuRow;
     int f8;
     int fC;
-    int f10;
-    int f14;
+    int scroll;
+    int row;
     int quantity;
-    int item;
-    int kind;
+    int itemCategory;
+    int itemId;
     int f24;
     signed char list[48];
     unsigned char f58;
@@ -28,7 +28,7 @@ typedef struct ShopParams {
     unsigned char f5C;
 #ifdef __cplusplus
     ShopParams() {}
-    ShopParams(const ShopParams &o) { selling = o.selling; f4 = o.f4; f8 = o.f8; fC = o.fC; f10 = o.f10; f14 = o.f14; quantity = o.quantity; item = o.item; kind = o.kind; f24 = o.f24; for (int i = 0; i < 48; i++) list[i] = o.list[i]; f58 = o.f58; f59 = o.f59; f5A = o.f5A; f5B = o.f5B; f5C = o.f5C; }
+    ShopParams(const ShopParams &o) { selling = o.selling; menuRow = o.menuRow; f8 = o.f8; fC = o.fC; scroll = o.scroll; row = o.row; quantity = o.quantity; itemCategory = o.itemCategory; itemId = o.itemId; f24 = o.f24; for (int i = 0; i < 48; i++) list[i] = o.list[i]; f58 = o.f58; f59 = o.f59; f5A = o.f5A; f5B = o.f5B; f5C = o.f5C; }
 #endif
 } ShopParams;
 
@@ -37,7 +37,7 @@ typedef struct Shop {
     unsigned char done;
     char pad35[0xF];
     void *vtable;
-    void * f48;
+    void * mob;
     char pad4C[0x4];
     Layout indicator;
     FadeRect fade;
@@ -46,15 +46,15 @@ typedef struct Shop {
     ListCursor cursor2;
     char pad228[0x18];
     Layout layout;
-    Layout layout2A0;
-    Surface surfaces300[3];
-    Surface surfaces3F0[2];
-    Surface surfaces490[7];
-    Surface surfaces6C0[7];
-    Surface surfaces8F0[7];
-    Surface surfacesB20[2];
-    Surface surfacesBC0[2];
-    Surface surfaceC60;
+    Layout listLayout;
+    Surface equipIcons[3];
+    Surface equippedMarks[2];
+    Surface countMarks[7];
+    Surface listIcons[7];
+    Surface rowBacks[7];
+    Surface effectIcons[2];
+    Surface skillIcons[2];
+    Surface confirmIcon;
     StateProp state;
     ShopParams params;
     FileRef text;
@@ -62,9 +62,9 @@ typedef struct Shop {
     char padDC0[0x4];
     int fDC4;
     char padDC8[0x4];
-    int fDCC;
+    int helpTab;
     char padDD0[0x8];
-    unsigned char fDD8;
+    unsigned char confirmOpen;
     char padDD9[0x7];
 } Shop;
 

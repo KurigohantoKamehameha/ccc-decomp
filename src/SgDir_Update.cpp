@@ -16,5 +16,5 @@ extern "C" void SgDir_Update(SgDir *s)
     SgDir *m = ((SgDir *)&s->state);
     SgDir_CallState(m, s);
     if (SgDir_IsState(m, SgDir_UpdateOpen_method) || SgDir_IsState(m, SgDir_UpdateMain_method) || SgDir_IsState(m, SgDir_UpdateClose_method)) Layout_Update(&s->layout);
-    if (s->f21C == 1) SgDir_Close();
+    if (s->finished == 1) SgDir_Close();
 }

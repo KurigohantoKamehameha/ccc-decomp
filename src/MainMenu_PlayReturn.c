@@ -23,8 +23,8 @@ void MainMenu_PlayReturn(MainMenu *s)
         motion = 6;
         break;
     }
-    Layout_PlayMotion(&s->layout120, motion, 1, 0);
-    Layout_ResetParts(&s->layout120);
-    Layout_ClearFade(&s->layout180);
-    Layout_PlayMotion(&s->layout180, 1, 1, 0);
+    Layout_PlayMotion(&s->mainLayout, motion, 1, 0);
+    Layout_ResetParts(&s->mainLayout);
+    Layout_ClearFade(&s->textLayout);
+    Layout_PlayMotion(&s->textLayout, 1, 1, 0);
 }

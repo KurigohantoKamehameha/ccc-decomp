@@ -15,7 +15,7 @@ extern void *memset(void *, int, unsigned int);
 
 void Title_DrawFade(Title *fade)
 {
-    if (fade->f9C) {
+    if (fade->fadeFrames) {
         Vertex vertices[4];
         memset(vertices, 0, sizeof(vertices));
         vertices[0].x = 0.0f;
@@ -26,10 +26,10 @@ void Title_DrawFade(Title *fade)
         vertices[2].y = 272.0f;
         vertices[3].x = 480.0f;
         vertices[3].y = 272.0f;
-        int start = fade->fA0;
+        int start = fade->fadeFrom;
         float baseline = (float)start;
-        float ratio = (float)(fade->fA4 - start) / (float)fade->f9C;
-        float elapsed = (float)fade->f98;
+        float ratio = (float)(fade->fadeTo - start) / (float)fade->fadeFrames;
+        float elapsed = (float)fade->fadeFrame;
         float delta = ratio;
         delta *= elapsed;
         float alpha = baseline + delta;

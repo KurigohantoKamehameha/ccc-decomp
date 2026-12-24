@@ -16,7 +16,7 @@ inline Pos Size() { Pos r(g_SmallDigitWidth, D_089B85DC); return r; }
 void Shop_DrawMoney(Shop *menu)
 {
     Pos size;
-    Layout *lay = (Layout *)((char *)&menu->layout2A0);
+    Layout *lay = (Layout *)((char *)&menu->listLayout);
     Pos pos(0.0f, 0.0f);
     Layout_GetPartPos(lay, Layout_FindPart(lay, g_ShopSharNo0107Part), &pos);
     pos.x -= 7.0f * g_DigitWidth + g_DigitWidth;

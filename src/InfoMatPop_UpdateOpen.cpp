@@ -61,7 +61,7 @@ case 2:
 Layout_Setup(&s->layout, 0x412, 0x412, 0x139, false, true);
 for (unsigned int i = 0; i < 5; i++)
 Layout_SetPartNamed(&s->layout, D_089B7264[i].name, D_089B7264[i].id);
-if (s->f220 == 0)
+if (s->kind == 0)
 Layout_SetPart(&s->layout, 9, 0x1390010);
 else
 Layout_SetPart(&s->layout, 9, 0x139000E);
@@ -71,7 +71,7 @@ Layout_ShowPartImageNamed(&s->layout, s_shar_mtx_icon_00, false);
 Layout_ShowPartImageNamed(&s->layout, s_shar_mtx_icon_01, false);
 Layout_PlayMotion(&s->layout, 0, 1, 0);
 int k = 0; int n;
-n = s->f220 == 1 ? s->f214 : InfoMatrix_GetFirstLevel();
+n = s->kind == 1 ? s->level : InfoMatrix_GetFirstLevel();
 switch (n)
 {
 case 1:
@@ -93,7 +93,7 @@ break;
 }
 for (int i = 0; i < 4; i++)
 Init(&s->icons[i], 14);
-n = Cap(n); { k = n; for (int i = 0; i < k; i++) { if (n == 4) Surface_SetResource(&s->icons[i], 0x1340015); else Surface_SetResource(&s->icons[i], 0x1340014); } s->f21C = k; }
+n = Cap(n); { k = n; for (int i = 0; i < k; i++) { if (n == 4) Surface_SetResource(&s->icons[i], 0x1340015); else Surface_SetResource(&s->icons[i], 0x1340014); } s->iconCount = k; }
 FileRef_Set(((char *)&s->text), g_InfoMatPopText.a, g_InfoMatPopText.b);
 GameState_Set(1);
 g_GameState.On(0x20000000);
@@ -109,15 +109,15 @@ Layout_TryPlayMotion(&s->layout, 1, 1, 0);
 InfoMatPop_SetPhase(((State *)&s->state), 4);
 }
 case 4:
-if (s->f218 > 0)
+if (s->delay > 0)
 {
-s->f218--;
-if (s->f218 <= 0)
+s->delay--;
+if (s->delay <= 0)
 Layout_ShowPartImage(&s->layout, 13, true);
 }
 if (MenuInput_IsCirclePressed(-1))
 {
-if (s->f218 <= 0)
+if (s->delay <= 0)
 {
 Layout_PlayMotion(&s->layout, 2, 1, 0);
 InfoMatPop_SetPhase(((State *)&s->state), 5);

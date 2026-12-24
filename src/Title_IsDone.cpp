@@ -1,4 +1,4 @@
 #include "game/title_screen.h"
 
 extern "C" Title* g_Title;
-extern "C" int Title_IsDone(void){ if (g_Title == 0) { return 0; } return (g_Title->f54 & 0x1); }
+extern "C" int Title_IsDone(void){ if (g_Title == 0) { return 0; } return (g_Title->flags & 0x1); }

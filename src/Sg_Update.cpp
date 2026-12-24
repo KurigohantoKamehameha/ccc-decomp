@@ -25,10 +25,10 @@ void Sg_Update(Sg *s)
     Layout_Update(((char *)&s->layout));
     Layout_Update(((char *)&s->layoutB0));
     Layout_Update(((char *)&s->layout110));
-    Layout_Update(((char *)&s->layout1D0));
+    Layout_Update(((char *)&s->profileBarLayout));
     MenuIndicator_Update(((char *)&s->indicator));
-    if (s->f36E0 == 1) {
-        Layout_Update(((char *)&s->layout170));
+    if (s->mode == 1) {
+        Layout_Update(((char *)&s->profileLayout));
         SgParams st = s->params;
         if (st.f10 >= 0) {
             int h = TextField_CalcHeight((char *)s + st.f10 * 0x800 + 0xDD0, 0x1C) - 7;

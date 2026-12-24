@@ -10,11 +10,11 @@ void SgAsset_Release(SgAsset *asset)
 {
     int ready = SgAsset_IsLoaded(asset);
     int none = -1;
-    if (ready && asset->f0) {
+    if (ready && asset->pakName) {
         char path[256];
         memset(path, 0, sizeof(path));
-        unsigned int length = strlen(asset->f0);
-        memcpy(path, asset->f0, length);
+        unsigned int length = strlen(asset->pakName);
+        memcpy(path, asset->pakName, length);
         const char *suffix = g_SgAssetPakExt;
         char *end = path + length;
         unsigned int suffixLength = strlen(suffix);
@@ -22,13 +22,13 @@ void SgAsset_Release(SgAsset *asset)
         Pak_Release(path);
     }
 
-    if (asset->f14 != none) {
-        TexBank_Free(asset->f14);
+    if (asset->bank != none) {
+        TexBank_Free(asset->bank);
     }
-    asset->f14 = none;
+    asset->bank = none;
     asset->f8 = none;
-    asset->f10 = 0;
-    asset->f4 = 0;
-    asset->f0 = 0;
-    asset->f18 = 0;
+    asset->step = 0;
+    asset->txbName = 0;
+    asset->pakName = 0;
+    asset->loaded = 0;
 }

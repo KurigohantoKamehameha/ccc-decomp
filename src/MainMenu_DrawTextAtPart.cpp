@@ -15,7 +15,7 @@ extern "C" void Layout_DrawText(Layout *, const Point *, const Size *, const cha
 extern "C" void MainMenu_DrawTextAtPart(MainMenu *hud, int id, int fallback, const char *part)
 {
     bool lit = true;
-    Layout *layout = &hud->layout180;
+    Layout *layout = &hud->textLayout;
     int key = id;
     if (key < 0) {
         key = fallback;

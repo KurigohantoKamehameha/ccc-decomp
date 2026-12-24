@@ -49,7 +49,7 @@ void Progress_UpdateMain(Progress *menu)
     }
     case 3: {
         Layout *layout = &menu->layout;
-        if (menu->fC8 == 3) {
+        if (menu->kind == 3) {
             int frame = Layout_GetFrame(layout);
             if (frame == 1 || frame == 0x1A) {
                 Se_Play(0x16);

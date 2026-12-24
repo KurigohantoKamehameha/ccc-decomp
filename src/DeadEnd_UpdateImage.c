@@ -11,27 +11,27 @@ void DeadEnd_UpdateImage(DeadEnd *s)
     switch (s->state.phase) {
     case 0:
         DeadEnd_SetPhase(&s->state, 1);
-        s->fB8 = 0;
+        s->alpha = 0;
         break;
     case 1:
-        s->fB8 += 0xFF / s->fBC;
-        s->fB8++;
-        if (s->fB8 >= 0xFF) {
-            s->fB8 = 0xFF;
+        s->alpha += 0xFF / s->fadeFrames;
+        s->alpha++;
+        if (s->alpha >= 0xFF) {
+            s->alpha = 0xFF;
             DeadEnd_SetPhase(&s->state, 2);
         }
         break;
     case 2:
         if (MenuInput_IsCirclePressed(-1))
             DeadEnd_StartClose(s);
-        busy = &s->params.f0;
+        busy = &s->params.busy;
         if (!*busy)
             DeadEnd_SetPhase(&s->state, 3);
         break;
     case 3:
-        s->fB8 -= 0xFF / s->fBC;
-        if (s->fB8 <= 0) {
-            s->fB8 = 0;
+        s->alpha -= 0xFF / s->fadeFrames;
+        if (s->alpha <= 0) {
+            s->alpha = 0;
             DeadEnd_SetPhase(&s->state, 4);
         }
         break;
@@ -39,6 +39,6 @@ void DeadEnd_UpdateImage(DeadEnd *s)
         DeadEnd_SetState(&s->state, &DeadEnd_Unload_method, 0);
         break;
     }
-    signed char a = s->fB8 & 0xFF;
+    signed char a = s->alpha & 0xFF;
     s->image.color = (a & 0xFF) << 24 | (s->image.color >> 16 & 0xFF) << 16 | (s->image.color >> 8 & 0xFF) << 8 | (s->image.color & 0xFF);
 }

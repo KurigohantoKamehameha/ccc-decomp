@@ -16,5 +16,5 @@ extern "C" void Mission_Update(Mission *s)
     Mission *m = ((Mission *)&s->state);
     Mission_CallState(m, s);
     if (Mission_IsState(m, Mission_UpdateMotion_method)) Layout_Update(&s->layout);
-    if (s->fD0 == 1) Mission_Close();
+    if (s->finished == 1) Mission_Close();
 }

@@ -12,7 +12,7 @@ extern "C" {
 void DeadEnd_UpdateImage(void *);
 void DeadEnd_UpdateEventUi(void *);
 void DeadEnd_UpdateMain(DeadEnd *arg0) {
-    if (arg0->fC0 == 2) {
+    if (arg0->kind == 2) {
         DeadEnd_UpdateEventUi(arg0);
         return;
     }

@@ -8,13 +8,13 @@
 #include "game/int_ring.h"
 
 typedef struct SgAsset {
-    int f0;
-    int f4;
+    int pakName;
+    int txbName;
     int f8;
     int fC;
-    int f10;
-    int f14;
-    unsigned char f18;
+    int step;
+    int bank;
+    unsigned char loaded;
     char pad19[0x7];
 } SgAsset;
 
@@ -38,13 +38,13 @@ typedef struct SgParams {
     int f8;
     int fC;
     int f10;
-    unsigned char f14;
+    unsigned char started;
     unsigned char f15;
     unsigned char f16;
     unsigned char f17;
 #ifdef __cplusplus
     SgParams() {}
-    SgParams(const SgParams &o) { f0 = o.f0; f4 = o.f4; f8 = o.f8; fC = o.fC; f10 = o.f10; f14 = o.f14; f15 = o.f15; f16 = o.f16; f17 = o.f17; }
+    SgParams(const SgParams &o) { f0 = o.f0; f4 = o.f4; f8 = o.f8; fC = o.fC; f10 = o.f10; started = o.started; f15 = o.f15; f16 = o.f16; f17 = o.f17; }
 #endif
 } SgParams;
 
@@ -57,8 +57,8 @@ typedef struct Sg {
     Layout layout;
     Layout layoutB0;
     Layout layout110;
-    Layout layout170;
-    Layout layout1D0;
+    Layout profileLayout;
+    Layout profileBarLayout;
     StateProp state;
     SgParams params;
     char pad25C[0x4];
@@ -71,11 +71,11 @@ typedef struct Sg {
     SgText texts[5];
     char f35A0[4];
     char pad35A4[0x8C];
-    int f3630[18];
-    int f3678[9];
-    int f369C;
+    int entryIds[18];
+    int entryImages[9];
+    int entryCount;
     IntRing rings[4];
-    int f36E0;
+    int mode;
     int f36E4;
     int f36E8;
     int f36EC;

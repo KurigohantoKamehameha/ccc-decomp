@@ -12,11 +12,11 @@ extern "C" {
 int MainMenuPacks_Request(void);
 int SgPack_Request(void);
 void MainMenu_RequestEquip(MainMenu *arg0) {
-    if (arg0->f49C == 0) {
+    if (arg0->equipRequested == 0) {
         MainMenuPacks_Request();
         SgPack_Request();
         Equip_RequestPack();
-        arg0->f49C = 1U;
+        arg0->equipRequested = 1U;
     }
 }
 

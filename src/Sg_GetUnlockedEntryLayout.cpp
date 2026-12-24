@@ -17,8 +17,8 @@ Item *Sg_GetUnlockedEntryLayout(Sg *state, int id)
     }
     if (Flag_Get(0x71)) {
         int group = 9;
-        if (id >= 0 && id < state->f369C) {
-            unsigned int listAddress = (unsigned int)&state->f3630;
+        if (id >= 0 && id < state->entryCount) {
+            unsigned int listAddress = (unsigned int)&state->entryIds;
             unsigned int offset = (unsigned int)id << 2;
             group = *(int *)(listAddress + offset);
         }

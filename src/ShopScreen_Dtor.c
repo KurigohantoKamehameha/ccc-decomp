@@ -29,7 +29,7 @@ void ShopScreen_Dtor(Shop *screen, int flags)
     screen->vtable = Shop_vtable;
     MenuIndicator_Release(&screen->indicator);
     ScrollBar_Release(((char *)&screen->scrollBar));
-    Layout_Release(&screen->layout2A0);
+    Layout_Release(&screen->listLayout);
     Layout_Release(&screen->layout);
     ScreenResources *resources = &g_ShopFiles;
     if (resources->file) {
@@ -46,15 +46,15 @@ void ShopScreen_Dtor(Shop *screen, int flags)
     ScrollBar_Dtor(((char *)&screen->scrollBar), 2);
     FileBuf_Dtor(((char *)&screen->text), 2);
     ShopState_Dtor(((char *)&screen->state), 2);
-    Surface_Dtor(&screen->surfaceC60, 2);
-    __vec_delete(screen->surfacesBC0, 2, sizeof(Surface), Surface_Dtor, 0, 0);
-    __vec_delete(screen->surfacesB20, 2, sizeof(Surface), Surface_Dtor, 0, 0);
-    __vec_delete(screen->surfaces8F0, 7, sizeof(Surface), Surface_Dtor, 0, 0);
-    __vec_delete(screen->surfaces6C0, 7, sizeof(Surface), Surface_Dtor, 0, 0);
-    __vec_delete(screen->surfaces490, 7, sizeof(Surface), Surface_Dtor, 0, 0);
-    __vec_delete(screen->surfaces3F0, 2, sizeof(Surface), Surface_Dtor, 0, 0);
-    __vec_delete(screen->surfaces300, 3, sizeof(Surface), Surface_Dtor, 0, 0);
-    Layout_Delete(&screen->layout2A0, 2);
+    Surface_Dtor(&screen->confirmIcon, 2);
+    __vec_delete(screen->skillIcons, 2, sizeof(Surface), Surface_Dtor, 0, 0);
+    __vec_delete(screen->effectIcons, 2, sizeof(Surface), Surface_Dtor, 0, 0);
+    __vec_delete(screen->rowBacks, 7, sizeof(Surface), Surface_Dtor, 0, 0);
+    __vec_delete(screen->listIcons, 7, sizeof(Surface), Surface_Dtor, 0, 0);
+    __vec_delete(screen->countMarks, 7, sizeof(Surface), Surface_Dtor, 0, 0);
+    __vec_delete(screen->equippedMarks, 2, sizeof(Surface), Surface_Dtor, 0, 0);
+    __vec_delete(screen->equipIcons, 3, sizeof(Surface), Surface_Dtor, 0, 0);
+    Layout_Delete(&screen->listLayout, 2);
     Layout_Delete(&screen->layout, 2);
     ListCursor_Dtor(((char *)&screen->cursor2), 2);
     ListCursor_Dtor(((char *)&screen->cursor), 2);

@@ -21,7 +21,7 @@ typedef struct SkillIcon {
     Layout layout;
     StateProp state;
     SkillIconParams params;
-    int fC8;
+    int flags;
     char padCC[0x4];
 } SkillIcon;
 

@@ -34,10 +34,10 @@ void StatusMenu_Update(StatusMenu *s)
             int c = CharaAssets_GetPartnerImage();
             Layout_SetPartNamed(&s->layout, g_StatusMenuStaChaL02Part, c);
             Layout_SetPartNamed(&s->layout, g_StatusMenuStaChaS02Part, c);
-            hide = s->fFB4 == 5;
+            hide = s->row == 5;
         } else {
             CharaAssets_Update();
-            hide = s->fFB4 == 5;
+            hide = s->row == 5;
         }
         if (!hide) {
             Vec2WA pos;
@@ -45,7 +45,7 @@ void StatusMenu_Update(StatusMenu *s)
             pos.y = 0;
             Layout_GetPartPos(&s->layout, Layout_FindPart(&s->layout, g_StatusMenuSharCsr00Part), &pos);
             Vec2WA off;
-            float x = s->fFB0, y = s->fFB4;
+            float x = s->column, y = s->row;
             off.x = x * 217.0f;
             off.y = y * 21.0f;
             pos = Add(pos, off);
@@ -56,7 +56,7 @@ void StatusMenu_Update(StatusMenu *s)
         StatusMenu_UpdateServantPanel(s);
         StatusMenu_PositionSurfaces(s);
     }
-    if (s->fFB8 == 1)
+    if (s->finished == 1)
         StatusMenu_Close();
 }
 }

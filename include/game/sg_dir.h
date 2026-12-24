@@ -19,7 +19,7 @@ typedef struct SgDir {
     FileRef text;
     int kind;
     char pad218[0x4];
-    unsigned char f21C;
+    unsigned char finished;
     char pad21D[0x3];
 } SgDir;
 

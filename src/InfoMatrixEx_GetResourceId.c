@@ -4,8 +4,8 @@ extern int InfoMatrix_CheckRule(void *, int, int);
 
 int InfoMatrixEx_GetResourceId(InfoMatrix *menu, int index)
 {
-    int first = InfoMatrix_CheckRule(menu->f1320, 4, index);
-    int second = InfoMatrix_CheckRule(menu->f1320, 5, index);
+    int first = InfoMatrix_CheckRule(menu->rules, 4, index);
+    int second = InfoMatrix_CheckRule(menu->rules, 5, index);
     int image = 0x13D0019;
     if (first || second) {
         switch (index) {

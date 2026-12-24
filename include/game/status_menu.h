@@ -7,50 +7,64 @@
 #include "game/gauge.h"
 #include "game/file_ref.h"
 
+typedef struct StatusPlayerPanel {
+    Surface bars[2];
+    Surface slash;
+    Surface equipIcons[2];
+    Surface equippedMarks[2];
+    Gauge hpGauge;
+    Gauge mpGauge;
+} StatusPlayerPanel;
+
+typedef struct StatusServantPanel {
+    Surface frames[5];
+    Surface statIcons[5];
+    Surface ranks[5];
+    Surface bars[5];
+    Surface slashes[2];
+    Surface skillIcon;
+    Gauge hpGauge;
+    Gauge mpGauge;
+} StatusServantPanel;
+
+typedef struct StatusExtraPanel {
+    Surface rows[10];
+    Surface icon;
+    Surface surface370;
+    Surface surface3C0;
+} StatusExtraPanel;
+
 typedef struct StatusMenuParams {
-    unsigned char f0;
+    unsigned char started;
 #ifdef __cplusplus
     StatusMenuParams() {}
-    StatusMenuParams(const StatusMenuParams &o) { f0 = o.f0; }
+    StatusMenuParams(const StatusMenuParams &o) { started = o.started; }
 #endif
 } StatusMenuParams;
 
 typedef struct StatusMenu {
-    char pad0[0x34];
+    char pad0[0x14];
+    char f14[0x1];
+    char pad15[0x1F];
     unsigned char done;
     char pad35[0xF];
     void *vtable;
     char pad48[0x8];
     Layout layout;
-    Surface surfacesB0[2];
-    Surface surface150;
-    Surface surfaces1A0[2];
-    Surface surfaces240[2];
-    Gauge gauge2E0;
-    Gauge gauge320;
-    Surface surfaces360[5];
-    Surface surfaces4F0[5];
-    Surface surfaces680[5];
-    Surface surfaces810[5];
-    Surface surfaces9A0[2];
-    Surface surfaceA40;
-    Gauge gaugeA90;
-    Gauge gaugeAD0;
-    Surface surfacesB10[10];
-    Surface surfaceE30;
-    Surface surfaceE80;
-    Surface surfaceED0;
+    StatusPlayerPanel player;
+    StatusServantPanel servant;
+    StatusExtraPanel extra;
     Layout indicator;
     FileRef text;
     StateProp state;
     StatusMenuParams params;
     char padFA1[0x3];
-    int fFA4;
-    int fFA8;
-    int fFAC;
-    int fFB0;
-    int fFB4;
-    unsigned char fFB8;
+    int page;
+    int shownPage;
+    int skillsOpen;
+    int column;
+    int row;
+    unsigned char finished;
     char padFB9[0x7];
 } StatusMenu;
 

@@ -9,7 +9,7 @@ typedef unsigned char bool; typedef int code(); typedef unsigned short word; typ
 undefined4 Progress_GetNextMotion(Progress *param_1)
 
 {
-  switch(param_1->fC8) {
+  switch(param_1->kind) {
   case 0:
     return 9;
   case 1:

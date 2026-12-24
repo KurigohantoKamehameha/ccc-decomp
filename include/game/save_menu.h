@@ -8,13 +8,13 @@
 #include "game/file_ref.h"
 
 typedef struct SaveMenuParams {
-    int f0;
+    int cursor;
     int f4;
-    unsigned char f8;
+    unsigned char initialized;
     unsigned char f9;
 #ifdef __cplusplus
     SaveMenuParams() {}
-    SaveMenuParams(const SaveMenuParams &o) { f0 = o.f0; f4 = o.f4; f8 = o.f8; f9 = o.f9; }
+    SaveMenuParams(const SaveMenuParams &o) { cursor = o.cursor; f4 = o.f4; initialized = o.initialized; f9 = o.f9; }
 #endif
 } SaveMenuParams;
 
@@ -36,7 +36,7 @@ typedef struct SaveMenu {
     int f2A4;
     int f2A8;
     char pad2AC[0xC];
-    unsigned char f2B8;
+    unsigned char finished;
     unsigned char f2B9;
     char pad2BA[0x6];
 } SaveMenu;

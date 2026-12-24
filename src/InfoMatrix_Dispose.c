@@ -22,13 +22,13 @@ void InfoMatrix_Dispose(InfoMatrix *param_1,uint param_2)
     ScrollBar_Dtor( (char *)&param_1->scrollBar,2);
     __vec_delete( (char *)param_1->groups,8,0x810,InfoMatrixGroups_Dtor,0,0);
     InfoMatrixGroups_Dtor( (char *)&param_1->current,2);
-    InfoMatrixRules_Dtor( (char *)param_1->f1320,2);
+    InfoMatrixRules_Dtor( (char *)param_1->rules,2);
     FileBuf_Dtor( (char *)&param_1->text,2);
     Layout_Dtor((Layout *)((char *)&param_1->indicator12A0),2);
     Layout_Dtor((Layout *)((char *)&param_1->indicator1240),2);
     InfoMatrixState_Dtor( (char *)&param_1->state,2);
     __vec_delete( (char *)param_1->surfaces1120,3,0x50,Surface_Dtor,0,0);
-    Surface_Dtor( (char *)&param_1->surface10D0,2);
+    Surface_Dtor( (char *)&param_1->matrixIcon,2);
     __vec_delete( (char *)param_1->surfacesFE0,3,0x50,Surface_Dtor,0,0);
     __vec_delete( (char *)param_1->surfacesEF0,3,0x50,Surface_Dtor,0,0);
     __vec_delete( (char *)param_1->surfacesAE0,0xd,0x50,Surface_Dtor,0,0);
@@ -37,8 +37,8 @@ void InfoMatrix_Dispose(InfoMatrix *param_1,uint param_2)
     __vec_delete( (char *)param_1->numbers,8,0x50,Surface_Dtor,0,0);
     __vec_delete( (char *)param_1->charaIcons,8,0x50,Surface_Dtor,0,0);
     Layout_Delete((Layout *)((char *)&param_1->layout170),2);
-    Layout_Delete((Layout *)((char *)&param_1->layout110),2);
-    Layout_Delete((Layout *)((char *)&param_1->layoutB0),2);
+    Layout_Delete((Layout *)((char *)&param_1->mainLayout),2);
+    Layout_Delete((Layout *)((char *)&param_1->tabLayout),2);
     Layout_Delete((Layout *)((char *)&param_1->layout),2);
     List_Release(param_1,0);
     if ((param_2 & 1) != 0) {

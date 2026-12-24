@@ -50,8 +50,8 @@ extern "C" void Title_Close(void)
     LayoutRes_Unload(0x42);
     TexBank_Free(0x10E);
     ResTable_Remove(0x1B);
-    Mob_Delete((*(int *)&g_Title->f60));
-    Mob_Delete(g_Title->f64);
+    Mob_Delete((*(int *)&g_Title->mob));
+    Mob_Delete(g_Title->menuMob);
     g_Title->done = 1;
     g_Title = 0;
     func_0896C324(0);

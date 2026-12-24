@@ -55,9 +55,9 @@ extern "C" bool Sg_LoadChara(Sg *s, int id)
         SgParams m(s->params);
         m.f4 = 0;
         Sg_SetParam(((char *)&s->state), &m);
-        Layout_Setup(((char *)&s->layout170), 0x42C, 0x42C, 0x265, 0, 1);
-        Layout_PlayMotion(((char *)&s->layout170), 0, 1, 0);
-        Layout *l = (Layout *)((char *)&s->layout1D0);
+        Layout_Setup(((char *)&s->profileLayout), 0x42C, 0x42C, 0x265, 0, 1);
+        Layout_PlayMotion(((char *)&s->profileLayout), 0, 1, 0);
+        Layout *l = (Layout *)((char *)&s->profileBarLayout);
         Layout_Setup(l, 0x42D, 0x42D, 0x265, 0, 1);
         pos.x = -30.0f;
         pos.y = -11.0f;
@@ -72,7 +72,7 @@ extern "C" bool Sg_LoadChara(Sg *s, int id)
         memcpy(((char *)&s->texts[3]), d->text[3], d->size[3]);
         if (d->text[4] && d->size[4])
             memcpy(((char *)&s->texts[4]), d->text[4], d->size[4]);
-        s->f36E0 = 1;
+        s->mode = 1;
         Layout_ClearFlags(l, g_LayoutHidden);
         return 1;
     }

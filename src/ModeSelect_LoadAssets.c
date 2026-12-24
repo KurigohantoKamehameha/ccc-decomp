@@ -46,27 +46,27 @@ void ModeSelect_LoadAssets(ModeSelect *menu)
     Mob_SetPriority(LayoutRes_Get(0x4B, 1), 0xB);
     Mob_SetPartFlags(LayoutRes_Get(0x4B, 1), 0x200);
     void *layout = LayoutRes_Get(0x4B, 1);
-    menu->f48 = Mob_CreateOrFail(1, layout, -1, 0, 0);
-    *((Display *)menu->f48)->motion = motion;
+    menu->mob = Mob_CreateOrFail(1, layout, -1, 0, 0);
+    *((Display *)menu->mob)->motion = motion;
 
     Layout *scene = &menu->indicator;
     MenuIndicator_Init(scene);
     Layout_SetPriority(scene, 0xB);
     Layout_SetLayer(scene, 0);
 
-    int part = Mob_FindPart(((Display *)menu->f48)->mob, s_shar_32x32);
+    int part = Mob_FindPart(((Display *)menu->mob)->mob, s_shar_32x32);
     if (part != -1) {
-        Mob_SetPartFrame(((Display *)menu->f48)->mob, part, 0x134);
-        Mob_SetPartImage(((Display *)menu->f48)->mob, part, 0, 0x134000C);
+        Mob_SetPartFrame(((Display *)menu->mob)->mob, part, 0x134);
+        Mob_SetPartImage(((Display *)menu->mob)->mob, part, 0, 0x134000C);
     }
-    part = Mob_FindPart(((Display *)menu->f48)->mob, s_mode_ttl02);
+    part = Mob_FindPart(((Display *)menu->mob)->mob, s_mode_ttl02);
     if (part != -1) {
-        Mob_SetPartFrame(((Display *)menu->f48)->mob, part, 0x134);
-        Mob_SetPartImage(((Display *)menu->f48)->mob, part, 0, 0x134000C);
+        Mob_SetPartFrame(((Display *)menu->mob)->mob, part, 0x134);
+        Mob_SetPartImage(((Display *)menu->mob)->mob, part, 0, 0x134000C);
     }
-    part = Mob_FindPart(((Display *)menu->f48)->mob, s_shar_icon);
+    part = Mob_FindPart(((Display *)menu->mob)->mob, s_shar_icon);
     if (part != -1) {
-        Mob_SetPartFrame(((Display *)menu->f48)->mob, part, 0x134);
-        Mob_SetPartImage(((Display *)menu->f48)->mob, part, 0, 0x1340011);
+        Mob_SetPartFrame(((Display *)menu->mob)->mob, part, 0x134);
+        Mob_SetPartImage(((Display *)menu->mob)->mob, part, 0, 0x1340011);
     }
 }

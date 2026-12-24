@@ -6,11 +6,11 @@
 #include "game/popup_dialog.h"
 
 typedef struct SvtSelectParams {
-    int f0;
-    unsigned char f4;
+    int cursor;
+    unsigned char finished;
 #ifdef __cplusplus
     SvtSelectParams() {}
-    SvtSelectParams(const SvtSelectParams &o) { f0 = o.f0; f4 = o.f4; }
+    SvtSelectParams(const SvtSelectParams &o) { cursor = o.cursor; finished = o.finished; }
 #endif
 } SvtSelectParams;
 

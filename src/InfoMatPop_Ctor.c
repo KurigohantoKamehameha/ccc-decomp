@@ -30,10 +30,10 @@ InfoMatPop *InfoMatPop_Ctor(InfoMatPop *menu, int kind, int selection, int arg)
     InfoMatPopState_Ctor(sequence);
     FileBuf_Ctor(((char *)&menu->text));
 
-    menu->f214 = selection;
-    menu->f218 = 90;
-    menu->f21C = 0;
-    menu->f220 = arg;
+    menu->level = selection;
+    menu->delay = 90;
+    menu->iconCount = 0;
+    menu->kind = arg;
     menu->f224 = kind;
 
     int flags[6] = {-1};

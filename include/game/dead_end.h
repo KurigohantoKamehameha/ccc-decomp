@@ -5,11 +5,11 @@
 #include "game/state_prop.h"
 
 typedef struct DeadEndParams {
-    unsigned char f0;
-    unsigned char f1;
+    unsigned char busy;
+    unsigned char finished;
 #ifdef __cplusplus
     DeadEndParams() {}
-    DeadEndParams(const DeadEndParams &o) { f0 = o.f0; f1 = o.f1; }
+    DeadEndParams(const DeadEndParams &o) { busy = o.busy; finished = o.finished; }
 #endif
 } DeadEndParams;
 
@@ -23,9 +23,9 @@ typedef struct DeadEnd {
     StateProp state;
     DeadEndParams params;
     char padB6[0x2];
-    int fB8;
-    int fBC;
-    int fC0;
+    int alpha;
+    int fadeFrames;
+    int kind;
     char padC4[0xC];
 } DeadEnd;
 

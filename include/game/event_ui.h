@@ -5,11 +5,11 @@
 #include "game/state_prop.h"
 
 typedef struct EventUIParams {
-    unsigned char f0;
+    unsigned char finished;
     unsigned char f1;
 #ifdef __cplusplus
     EventUIParams() {}
-    EventUIParams(const EventUIParams &o) { f0 = o.f0; f1 = o.f1; }
+    EventUIParams(const EventUIParams &o) { finished = o.finished; f1 = o.f1; }
 #endif
 } EventUIParams;
 
@@ -23,10 +23,10 @@ typedef struct EventUI {
     StateProp state;
     EventUIParams params;
     char padC6[0x2];
-    int fC8;
-    int fCC;
-    int fD0;
-    unsigned char fD4;
+    int image;
+    int motion;
+    int partImage;
+    unsigned char keepMotion;
     char padD5[0xB];
 } EventUI;
 

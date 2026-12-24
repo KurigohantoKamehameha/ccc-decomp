@@ -14,21 +14,21 @@ inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
 void Title_CheckInstall(Title *s)
 {
 Title * self = s;
-switch (self->f50)
+switch (self->installState)
 {
 case 0:
-Mob_Play(((Mob *)self->f60), -1, 12, 0);
-self->f50 = 1;
+Mob_Play(((Mob *)self->mob), -1, 12, 0);
+self->installState = 1;
 break;
 case 1:
-if (((Mob *)self->f60)->flags & 2)
-self->f50 = 10;
+if (((Mob *)self->mob)->flags & 2)
+self->installState = 10;
 break;
 case 10:
 if (Hit(10))
 {
-Mob_Play(((Mob *)self->f60), -1, 13, 0);
-self->f50 = 50;
+Mob_Play(((Mob *)self->mob), -1, 13, 0);
+self->installState = 50;
 Se_Play(5);
 }
 else
@@ -41,7 +41,7 @@ void *p;
 p = InstallTask_Get();
 if (p)
 InstallTask_Start(p);
-self->f50 = 11;
+self->installState = 11;
 Sound_StopVoiceById(g_Sound, 0, 30);
 Se_Play(3);
 InstallEntry_Dtor(&b, 2);
@@ -51,7 +51,7 @@ if (Hit(11))
 {
 SaveDialogTask_Request(g_SystemDialog->f48, 2);
 Se_Play(3);
-self->f50 = 80;
+self->installState = 80;
 }
 break;
 case 11:
@@ -59,7 +59,7 @@ case 11:
 void *p = InstallTask_Get();
 if (!p)
 {
-self->f50 = 10;
+self->installState = 10;
 }
 else
 if (InstallTask_IsInstalled(p))
@@ -67,43 +67,43 @@ if (InstallTask_IsInstalled(p))
 int r = InstallTask_GetPhase(p);
 if (r == 2)
 {
-self->f50 = 30;
+self->installState = 30;
 }
 else
 {
-self->f50 = 40;
+self->installState = 40;
 if (r == 1)
 Se_Play(5);
 }
-if (30 == self->f50 || self->f50 == 40)
+if (30 == self->installState || self->installState == 40)
 InstallTask_Destroy();
 }
 break;
 }
 case 30:
 if (Install_SetMessage(4, 0))
-self->f50 = 31;
+self->installState = 31;
 break;
 case 31:
-if (!Dialog_GetError()) self->f50 = 40;
+if (!Dialog_GetError()) self->installState = 40;
 break;
 case 40:
 {
-Mob_Play(((Mob *)self->f60), -1, 13, 0);
+Mob_Play(((Mob *)self->mob), -1, 13, 0);
 int z = 0;
 Sound_PlayVoice(g_Sound, 0, 0, z, 0, 0x7F);
-self->f50 = 50;
+self->installState = 50;
 break;
 }
 case 80:
 if (!SystemDialog_IsBusy(g_SystemDialog))
-self->f50 = 10;
+self->installState = 10;
 break;
 case 50:
-if (((Mob *)self->f60)->flags & 2)
+if (((Mob *)self->mob)->flags & 2)
 {
-self->f48 = 0;
-self->f50 = 20;
+self->state = 0;
+self->installState = 20;
 }
 break;
 }

@@ -10,4 +10,4 @@ extern "C" S2 g_InfoMatrixTabImages;
 extern "C" int g_InfoMatrixMtxTab00Part;
 extern "C" S3 g_InfoMatrixCategoryImages;
 extern "C" int g_InfoMatrixMtxCgr00Part;
-extern "C" void InfoMatrix_SetTabImages(InfoMatrix* p0){ if (!(p0->f1304 < 0)) { if (!((p0->f1304 < 4) == 0)) { Layout_SetPartNamed(((char*)p0 + 176), g_InfoMatrixMtxTab00Part, g_InfoMatrixTabImages.f0[p0->f1304]); Layout_SetPartNamed(((char*)p0 + 176), g_InfoMatrixMtxCgr00Part, g_InfoMatrixCategoryImages.f0[p0->f1304]); } } return; }
+extern "C" void InfoMatrix_SetTabImages(InfoMatrix* p0){ if (!(p0->tab < 0)) { if (!((p0->tab < 4) == 0)) { Layout_SetPartNamed(((char*)p0 + 176), g_InfoMatrixMtxTab00Part, g_InfoMatrixTabImages.f0[p0->tab]); Layout_SetPartNamed(((char*)p0 + 176), g_InfoMatrixMtxCgr00Part, g_InfoMatrixCategoryImages.f0[p0->tab]); } } return; }

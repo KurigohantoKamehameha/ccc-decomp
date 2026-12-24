@@ -17,11 +17,11 @@ void Title_CreateMobs(Title *param_1)
 
   uVar1 = LayoutRes_Get(0x43,1);
   iVar2 = Mob_CreateOrFail(1,uVar1,0xffffffff,0,0);
-  param_1->f60 = iVar2;
+  param_1->mob = iVar2;
   **(undefined4 **)(iVar2 + 0x1c) = 0x1b;
   uVar1 = LayoutRes_Get(0x42,1);
   iVar2 = Mob_CreateOrFail(1,uVar1,0xffffffff,0,0);
-  param_1->f64 = iVar2;
+  param_1->menuMob = iVar2;
   **(undefined4 **)(iVar2 + 0x1c) = 0x1b;
   List_PushBack(g_TaskList,param_1);
   Task_SetPriority(param_1,2);

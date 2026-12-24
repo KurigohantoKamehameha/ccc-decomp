@@ -6,27 +6,27 @@ extern int TexBank_Load(char *, int, int);
 extern void SgAsset_Release(SgAsset *);
 void SgAsset_Update(SgAsset *s)
 {
-    switch (s->f10) {
+    switch (s->step) {
     case 4:
         break;
     case 1:
-        if (!Pak_Request(s->f0, 0, -1, 0, 0)) {
-            s->f10 = 0;
+        if (!Pak_Request(s->pakName, 0, -1, 0, 0)) {
+            s->step = 0;
             SgAsset_Release(s);
         } else
-            s->f10++;
+            s->step++;
         break;
     case 2:
         if (!Pak_PendingCount())
-            s->f10++;
+            s->step++;
         break;
     case 3:
-        if (!TexBank_Load(s->f4, s->f14, 0)) {
-            s->f10 = 0;
+        if (!TexBank_Load(s->txbName, s->bank, 0)) {
+            s->step = 0;
             SgAsset_Release(s);
         } else {
-            s->f18 = 1;
-            s->f10++;
+            s->loaded = 1;
+            s->step++;
         }
         break;
     }
