@@ -1,15 +1,15 @@
 #include "game/layout.h"
-
+#include "game/item_param.h"
 extern "C" {
 struct __attribute__((aligned(16))) V { float x, y; int z, w; V() {} V(float a, float b) { x = a; y = b; } };
 struct __attribute__((aligned(16))) V3 { float x, y, z; V3() { x = 0.0f; y = 0.0f; z = 0.0f; } };
 union Color { int word; unsigned char rgba[4]; };
 struct Surf { V pos; char p[0x10]; int color; char q[0x10]; int f34; char r[0x18]; };
-struct Item { int a, b; char name[0x48]; int f50, f54, f58, f5C, f60; };
+
 struct Req { int v0, v1, v2, v3, v4, v5, v6, v7, v8, v9; signed char name[0x30]; unsigned char a, b, c, d, e; };
 struct S { char p[0x2A0]; char lay[0x1F0]; Surf a490[7], a6C0[7], a8F0[7]; char q[0x190]; char seq[0x14]; Req req; char r[0xB2]; unsigned char fDD6, fDD7; };
 extern const char Shop_UpdateItemList_method[1], D_089A7898[1]; extern const char *g_ShopItemListSharPpt03Part, *g_ShopItemListItemIcon03Part, *g_ShopItemListSharNo0108Part, *g_ShopItemListSharCsr03Part2, *g_ShopItemListFont06Part, *g_ShopItemListSharNo0108Part2, *g_ShopItemListSharCsr03Part3, *g_ShopItemListFont06Part2; extern V g_LayoutTextScale; extern float g_DigitWidth; extern const float g_SmallDigitWidth, D_089B85DC; extern int g_ShopDigitImages[1], g_SurfaceHidden; extern unsigned int g_ShopDisabledColor;
-bool Shop_IsState(void *, const char *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void Layout_GetPartOffset3Named(void *, const char *, V3 *); int Shop_CountOwnedItems(S *); int Item_CountOwned(void); void Layout_DrawText(void *, V *, V *, const char *, int, int, int); Item *Shop_GetItemAt(S *, int); int Item_GetOwned(int, Item **, int *); int Shop_CanBuyItem(Item *, int, int); int Shop_CanSellItem(Item *); int Shop_IsItemEntryKind2(S *, Item *); int Item_GetIconImage(int, int); void Surface_SetResource(Surf *, int); V func_089986A8(const V *, const V *); void Number_DrawEx(int *, V *, V *, int, int, int, int, int, int, bool, int);
+bool Shop_IsState(void *, const char *); int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void Layout_GetPartOffset3Named(void *, const char *, V3 *); int Shop_CountOwnedItems(S *); int Item_CountOwned(void); void Layout_DrawText(void *, V *, V *, const char *, int, int, int); ItemParam *Shop_GetItemAt(S *, int); int Item_GetOwned(int, ItemParam **, int *); int Shop_CanBuyItem(ItemParam *, int, int); int Shop_CanSellItem(ItemParam *); int Shop_IsItemEntryKind2(S *, ItemParam *); int Item_GetIconImage(int, int); void Surface_SetResource(Surf *, int); V func_089986A8(const V *, const V *); void Number_DrawEx(int *, V *, V *, int, int, int, int, int, int, bool, int);
 }
 inline void Col(Surf *p, int c) { p->color = c; }
 inline void Pos(Surf *p, const V &v) { p->pos = v; }
@@ -59,7 +59,7 @@ extern "C" void Shop_DrawItemList(S *s)
             Req *r = q;
             for (int i = 0; i < n; i++)
             {
-                Item *it = Shop_GetItemAt(s, r->v4 + i);
+                ItemParam *it = Shop_GetItemAt(s, r->v4 + i);
                 if (it)
                 {
                     V x_to;
@@ -94,7 +94,7 @@ extern "C" void Shop_DrawItemList(S *s)
                     }
                     Pos(&s->a490[i], cur);
                     cur.y += 19.0f;
-                    Surface_SetResource(&s->a6C0[i], Item_GetIconImage(it->a, it->b));
+                    Surface_SetResource(&s->a6C0[i], Item_GetIconImage(it->category, it->id));
                     Pos(&s->a6C0[i], ic);
                     ic.y += 19.0f;
                     Pos(&s->a8F0[i], fr);
@@ -107,7 +107,7 @@ extern "C" void Shop_DrawItemList(S *s)
                     np.y = num.y;
                     np.y += i * 19.0f;
                     size = DigitSize();
-                    Number_DrawEx(g_ShopDigitImages, &size, &np, it->f5C, 6, 1, c2.word, 1, 15, 0, 0);
+                    Number_DrawEx(g_ShopDigitImages, &size, &np, it->price, 6, 1, c2.word, 1, 15, 0, 0);
                     Off(&s->a490[i]);
                     Off(&s->a6C0[i]);
                     Off(&s->a8F0[i]);
@@ -145,7 +145,7 @@ extern "C" void Shop_DrawItemList(S *s)
             {
                 for (int i = 0; i < n; i++)
                 {
-                    Item *it = 0;
+                    ItemParam *it = 0;
                     int qty = 0;
                     if (Item_GetOwned(q->v4 + i, &it, &qty))
                     {
@@ -181,7 +181,7 @@ extern "C" void Shop_DrawItemList(S *s)
                         }
                         Pos(&s->a490[i], cur);
                         cur.y += 19.0f;
-                        Surface_SetResource(&s->a6C0[i], Item_GetIconImage(it->a, it->b));
+                        Surface_SetResource(&s->a6C0[i], Item_GetIconImage(it->category, it->id));
                         Pos(&s->a6C0[i], ic);
                         ic.y += 19.0f;
                         Pos(&s->a8F0[i], fr);
@@ -194,7 +194,7 @@ extern "C" void Shop_DrawItemList(S *s)
                         np.y = num.y;
                         np.y += i * 19.0f;
                         size = DigitSize();
-                        Number_DrawEx(g_ShopDigitImages, &size, &np, it->f60, 6, 1, c2.word, 1, 15, 0, 0);
+                        Number_DrawEx(g_ShopDigitImages, &size, &np, it->sellPrice, 6, 1, c2.word, 1, 15, 0, 0);
                         Off(&s->a490[i]);
                         Off(&s->a6C0[i]);
                         Off(&s->a8F0[i]);

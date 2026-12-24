@@ -17,9 +17,7 @@ typedef struct MainMenuParams {
 } MainMenuParams;
 
 typedef struct MainMenu {
-    int f0;
-    int f4;
-    char pad8[0x118];
+    char pad0[0x120];
     Layout layout120;
     Layout layout180;
     Surface surfaces1E0[3];

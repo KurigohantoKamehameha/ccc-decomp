@@ -1,6 +1,7 @@
 #include "game/battle.h"
 #include "game/vec.h"
 #include "game/layout.h"
+#include "game/item_param.h"
 struct Color4 { unsigned char a, b, c, d; };
 struct BarData { int a, b, c, d; float e, f, g, h, i, j; int k, l, m, n, o; union { int p; Color4 q; }; };
 extern "C" void ScrollBarState_Dtor(void *, int);
@@ -8,7 +9,7 @@ extern "C" void ScrollBarState_Assign(BarData *, const BarData *);
 
 struct S { char p0[0x60]; Layout l60; char pC0[0x734]; int f7F4, f7F8[3], f804[3], f810; char p814[0x10C]; Layout l920; BarData bar; char p9C0[0x50]; BarData bars[3]; };
 
-struct Item { int f0, f4; };
+
 extern "C" void BattleHud_OpenCmdPanel(BattleHud *, int, int, int, int);
 struct BattleView : Battle {
     void Act(int t, int a, int b, int c) { int k = actionIdx; side[0].supportKind = t; side[0].f100 = a; side[0].f104 = b; side[0].supportSkill = c; side[0].supportAction = k; }
@@ -26,7 +27,7 @@ extern const char s_btl_spt_00[1], s_btl_spt_01[1];
  int Layout_IsMotionStop(Layout *); void Layout_PlayMotion(Layout *, int, int, int); void Pad_Clear(Pad *); void Sound_PlaySeIndex(void *, int, bool, bool, int, int);
 void Layout_SetPartOffset(Layout *, int, Vec2A *); int BattleHud_CountSupport(int); void ScrollBar_SetupEx(BarData *, float, float, int, int, float, int, int); void ScrollBarState_Copy(BarData *, const BarData *);
 int Chara_GetSkill(int, int, int, int); int Skill_GetMpCost(int, int, bool); short SkillData_Get04(int); int Battle_CanUseHougu(int); int Battle_GetCmdMpCost(BattleView *, int, int); int BattleCmd_IsHougu(int); int BattleUnit_Mp(int); int func_0885605C(int); void BattleHud_OpenCmdPanel(BattleHud *, int, int, int, int);
-int Master_GetEquipSkill(int, int, int); int Skill_TryPayMp(int, int, bool); int Skill_IsBlocked(int); int Flag_Get(int); Item *Item_GetOwnedInCategory(int, int, int *); void BattleHud_UpdateListCursor(int, int *, int *); int Battle_CountUnitSkills(int);
+int Master_GetEquipSkill(int, int, int); int Skill_TryPayMp(int, int, bool); int Skill_IsBlocked(int); int Flag_Get(int); ItemParam *Item_GetOwnedInCategory(int, int, int *); void BattleHud_UpdateListCursor(int, int *, int *); int Battle_CountUnitSkills(int);
 void ScrollBar_ToEnd(BarData *); void ScrollBar_ScrollDown(BarData *, int); void ScrollBar_ToTop(BarData *); void ScrollBar_ScrollUp(BarData *, int); void BattleHud_OpenSupport(S *, bool); int Layout_SetPartNamed(Layout *, const char *, int); void Layout_Update(Layout *); void MenuIndicator_Update(Layout *); void ScrollBar_Update(BarData *);
 }
 inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
@@ -173,12 +174,12 @@ extern "C" void BattleHud_UpdateSupport(S *s)
                                         }
                                         else
                                         {
-                                            Item *it = Item_GetOwnedInCategory(s->f7F8[s->f7F4], 0, 0);
+                                            ItemParam *it = Item_GetOwnedInCategory(s->f7F8[s->f7F4], 0, 0);
                                             if (it)
                                             {
                                                 BattleView *b = ((BattleView *)Battle_Get());
                                                 if (b)
-                                                    b->Act(0, it->f0, it->f4, -1);
+                                                    b->Act(0, it->category, it->id, -1);
                                                 done = true;
                                                 ok = true;
                                             }

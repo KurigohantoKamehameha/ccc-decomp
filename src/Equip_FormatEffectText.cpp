@@ -1,5 +1,7 @@
+#include "game/item_param.h"
+
 extern "C" {
-struct Item { char p[0x34]; int cha; char q[0xC]; int number; };
+
 extern char g_EquipEffectText[0x100];
 extern char g_EquipEffectDigits[8];
 extern char g_EquipEffectWideDigits[8];
@@ -11,10 +13,10 @@ int Number_CountDigits(int);
 void func_0898CFF8(char *, const short *, unsigned int);
 const char *ChaData_Text3(int);
 const char *ChaData_Text4(int);
-void Equip_FormatEffectText(Item *it, char **number, const char **a, const char **b)
+void Equip_FormatEffectText(EquipParam *it, char **number, const char **a, const char **b)
 {
     if (it) {
-        int n = it->number;
+        int n = it->maxMp;
         memset(g_EquipEffectText, 0, 0x100);
         memset(g_EquipEffectDigits, 0, 8);
         memset(g_EquipEffectWideDigits, 0, 8);
@@ -40,8 +42,8 @@ void Equip_FormatEffectText(Item *it, char **number, const char **a, const char 
         }
         sprintf(g_EquipEffectText, D_089BB90C, g_EquipEffectWideDigits);
         *number = g_EquipEffectText;
-        *a = ChaData_Text3(it->cha);
-        *b = ChaData_Text4(it->cha);
+        *a = ChaData_Text3(it->skill2);
+        *b = ChaData_Text4(it->skill2);
     }
 }
 }

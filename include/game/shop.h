@@ -33,9 +33,7 @@ typedef struct ShopParams {
 } ShopParams;
 
 typedef struct Shop {
-    int f0;
-    int f4;
-    char pad8[0x2C];
+    char pad0[0x34];
     unsigned char done;
     char pad35[0xF];
     void *vtable;

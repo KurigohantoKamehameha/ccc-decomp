@@ -1,14 +1,15 @@
-struct Item { int kind, id; char p[0x4C]; int f54, f58; bool Is(int k) { return f54 == 3 && f58 == k; } };
-inline int Rank(Item *it) { if (it->f54 == 3 && it->f58 == 0) return 3; int r = 1; if (it->f54 == 3 && it->f58 == 1) r = 4; return r; }
+#include "game/item_param.h"
+
+inline int Rank(ItemParam *it) { if (it->scope == 3 && it->rank == 0) return 3; int r = 1; if (it->scope == 3 && it->rank == 1) r = 4; return r; }
 extern "C" {
-Item *Item_Find(int, int);
+ItemParam *Item_Find(int, int);
 void *Equip_Find(int, int);
 int Item_GetIconKind(int kind, int id)
 {
-    Item *it = Item_Find(kind, id);
+    ItemParam *it = Item_Find(kind, id);
     void *eq = Equip_Find(kind, id);
     if (it) {
-        switch (it->kind << 16 | it->id) {
+        switch (it->category << 16 | it->id) {
         case 0x150000:
         case 0x150001:
         case 0x150002:

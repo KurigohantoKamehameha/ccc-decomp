@@ -1,11 +1,6 @@
 #include "game/recovery.h"
 #include "game/funcs.h"
-
-typedef struct {
-    char pad00[0x30];
-    int mode, value, reserved, first, second;
-} ItemEffect;
-
+#include "game/item_param.h"
 typedef struct {
     unsigned char preview;
     char pad01[3];
@@ -42,14 +37,14 @@ int Action_Apply(Actor *source, Actor *target, Action *action, int *mode)
     int value = -1;
     switch (action->data.kind) {
     case 0: {
-        ItemEffect *item;
+        ItemParam *item;
         if (action->data.category == -1 || action->data.item == -1) break;
         item = Item_Find(action->data.category, action->data.item);
-        if (!item || item->mode == -1) break;
-        *mode = item->mode;
+        if (!item || item->effectOp == -1) break;
+        *mode = item->effectOp;
         value = item->value;
-        action->data.effects[0] = item->first;
-        action->data.effects[1] = item->second;
+        action->data.effects[0] = item->effect1;
+        action->data.effects[1] = item->effect2;
         action->data.effects[2] = 0;
         action->data.effects[3] = 0;
         action->data.effects[4] = 0;

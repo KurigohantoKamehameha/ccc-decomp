@@ -1,3 +1,3 @@
-#include "game/shop.h"
+#include "game/item_param.h"
 
-extern "C" int Shop_CanSellItem(Shop* p0){ if (p0 == 0) { return 0; } return (0 < p0->indicator.packId); }
+extern "C" int Shop_CanSellItem(ItemParam* p0){ if (p0 == 0) { return 0; } return (0 < p0->sellPrice); }

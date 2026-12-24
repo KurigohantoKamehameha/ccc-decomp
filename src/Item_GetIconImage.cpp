@@ -1,6 +1,8 @@
+#include "game/item_param.h"
+
 extern "C" {
-typedef struct EquipEnt { int kind; int id; char p[0xB8 - 8]; } EquipEnt;
-typedef struct EquipTbl { int n; EquipEnt *e; } EquipTbl;
+
+
 typedef struct Inv { unsigned int flags; int count; } Inv;
 typedef struct Save { char p[0xC4]; Inv inv[1]; } Save;
 extern int Item_GetIconKind(void);

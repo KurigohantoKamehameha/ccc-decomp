@@ -25,6 +25,7 @@ from adopt_header import Layout, PRIM, strip_methods
 ROOT = matches.ROOT
 PLAN = at.plan
 PATHS = {}
+FORCED = []
 NUM = r'(?:0x[0-9A-Fa-f]+|\d+)'
 SCALAR = {'undefined4': 'int', 'undefined2': 'unsigned short', 'undefined1': 'unsigned char', 'undefined': 'unsigned char',
           'uint': 'unsigned int', 'ushort': 'unsigned short', 'byte': 'unsigned char', 'uchar': 'unsigned char',
@@ -34,6 +35,8 @@ SCALAR = {'undefined4': 'int', 'undefined2': 'unsigned short', 'undefined1': 'un
 
 def private_types(text, prefixes, globs):
     bodies = Layout(text).bodies
+    if FORCED:
+        return [p for p in FORCED if p in bodies]
     pre = '|'.join(map(re.escape, prefixes))
     found = {}
     for m in re.finditer(r'\b(?:%s)\w*\s*\(\s*(?:const\s+)?(?:struct\s+)?(\w+)\s*\*' % pre, text):
@@ -268,13 +271,30 @@ def with_view(text, ptype, tname, header, ctx):
 
 
 def text_types_end(text, meth):
-    """End of the last struct in the source that the methods mention."""
+    """End of the last struct, union or typedef in the source that the methods mention."""
     end = 0
-    for n, b in Layout(text).bodies.items():
-        if re.search(r'\b%s\b' % re.escape(n), meth):
-            nl = text.find('\n', b[2])
-            end = max(end, b[2] if nl < 0 else nl + 1)
+    for m in re.finditer(r'^(?:typedef\s+)?(?:struct|union)\b[^;{}()]*\{', text, re.M):
+        depth, i = 1, m.end()
+        while i < len(text) and depth:
+            depth += (text[i] == '{') - (text[i] == '}')
+            i += 1
+        stop = text.find(';', i)
+        if stop < 0:
+            continue
+        names = re.findall(r'\w+', m.group(0)) + re.findall(r'\w+', text[i:stop])
+        if any(n not in ('typedef', 'struct', 'union', 'aligned', '__attribute__') and not n.isdigit() and re.search(r'\b%s\b' % re.escape(n), meth) for n in names):
+            nl = text.find('\n', stop)
+            end = max(end, stop + 1 if nl < 0 else nl + 1)
     return end
+
+
+def decollide(text, header):
+    """Rename private types that would clash with a type the shared header brings in."""
+    theirs = set(Layout(at.reach([header])).bodies)
+    for n in Layout(text).bodies:
+        if n in theirs and not re.search(r'\b%sView\b' % re.escape(n), text):
+            text = re.sub(r'(?<!")\b%s\b(?![^\n"]*\.h")' % re.escape(n), n + 'View', text)
+    return text
 
 
 def write(path, text):
@@ -400,6 +420,8 @@ def convert(path, flags, tname, header, prefixes, globs, olds=()):
     done, why = 0, []
     for _ in range(4):
         text = absorb(open(path).read(), olds)
+        if header not in text:
+            text = decollide(text, header)
         ctx = at.header_ctx()
         hit = False
         for ptype in private_types(text, prefixes, globs):
@@ -458,8 +480,10 @@ def main():
     ap.add_argument('--prefix', action='append', default=[])
     ap.add_argument('--global', dest='globs', action='append', default=[])
     ap.add_argument('--absorb', action='append', default=[])
+    ap.add_argument('--private', action='append', default=[], help='private struct to replace, instead of guessing it')
     ap.add_argument('files', nargs='*')
     a = ap.parse_args()
+    FORCED.extend(a.private)
     adopt_vectors.start()
     rows = matches.load()
     files = a.files or [p for p in sorted(rows) if p.count('/') == 1 and os.path.basename(p).startswith(tuple(a.prefix))]

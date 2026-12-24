@@ -24,11 +24,7 @@ typedef struct EquipMenuParams {
 } EquipMenuParams;
 
 typedef struct EquipMenu {
-    int f0;
-    int f4;
-    char pad8[0x20];
-    int f28;
-    char pad2C[0x8];
+    char pad0[0x34];
     unsigned char done;
     char pad35[0xF];
     void *vtable;

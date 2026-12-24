@@ -4,9 +4,7 @@
 #include "game/file_ref.h"
 
 typedef struct Title {
-    char pad0[0x14];
-    char f14[4];
-    char pad18[0x1C];
+    char pad0[0x34];
     unsigned char done;
     char pad35[0xF];
     void *vtable;

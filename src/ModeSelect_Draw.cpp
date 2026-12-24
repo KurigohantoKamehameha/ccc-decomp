@@ -1,5 +1,7 @@
+#include "game/mode_select.h"
+
 struct Lay { int f0; void *mob; };
-struct S { char p[0x48]; Lay *lay; int f4C; char ind[0x70]; char dlg[0x130]; int state, mode; };
+
 struct Color { unsigned char b[4]; Color() {} Color(int v) { *(int *)this = v; } };
 extern "C" {
 extern int g_ModeEasyParts[2], g_ModeNormalParts[2], g_ModeManiacParts[2];
@@ -9,14 +11,14 @@ void Mob_SetPartColor(void *, int, int);
 void Mob_Draw(void *, int, float, float);
 void MenuIndicator_Draw(void *);
 void PopupDialog_Draw(void *);
-void ModeSelect_DrawText(S *);
-void ModeSelect_Draw(S *s)
+void ModeSelect_DrawText(ModeSelect *);
+void ModeSelect_Draw(ModeSelect *s)
 {
-    if (s->state != 30) {
+    if (s->f1F0 != 30) {
         Color xc;
         int *tbl = 0;
         int n = 0, i;
-        switch (s->mode) {
+        switch (s->f1F4) {
         case 0:
             tbl = g_ModeEasyParts;
             n = 2;
@@ -32,19 +34,19 @@ void ModeSelect_Draw(S *s)
         }
         if (tbl) {
             for (i = 0; i < n; i++) {
-                int part = Mob_FindPart(s->lay->mob, tbl[i]);
+                int part = Mob_FindPart(((Lay *)s->f48)->mob, tbl[i]);
                 if (part != -1) {
-                    xc = Color(Mob_GetPartColor(s->lay->mob, part));
+                    xc = Color(Mob_GetPartColor(((Lay *)s->f48)->mob, part));
                     xc.b[0] = 0xD;
                     xc.b[1] = 0x30;
                     xc.b[2] = 0x48;
-                    Mob_SetPartColor(s->lay->mob, part, *(int *)&xc);
+                    Mob_SetPartColor(((Lay *)s->f48)->mob, part, *(int *)&xc);
                 }
             }
         }
-        Mob_Draw(s->lay->mob, 0, 0, 0);
-        MenuIndicator_Draw(s->ind);
-        PopupDialog_Draw(s->dlg);
+        Mob_Draw(((Lay *)s->f48)->mob, 0, 0, 0);
+        MenuIndicator_Draw(((char *)&s->indicator));
+        PopupDialog_Draw(((char *)&s->dialog));
         ModeSelect_DrawText(s);
     }
 }

@@ -55,6 +55,24 @@ def read_headers():
     return ''.join(open(os.path.join(d, f)).read() for f in sorted(os.listdir(d)) if f.endswith('.h'))
 
 
+def reach(headers):
+    """Text of the headers with everything they include."""
+    seen, out = set(), []
+
+    def visit(h):
+        path = os.path.join(ROOT, 'include', h)
+        if h in seen or not os.path.exists(path):
+            return
+        seen.add(h)
+        body = open(path).read()
+        for x in re.findall(r'#include "([^"]+)"', body):
+            visit(x)
+        out.append(body)
+    for h in headers:
+        visit(h)
+    return ''.join(out)
+
+
 def same_size(a, b, name):
     try:
         return a.layout(name)[1] == b.layout(name)[1]
@@ -200,8 +218,9 @@ def rewrite(text, ptype, tname, header, ctx):
     if byval and psize != tsize:
         raise KeyError('used by value with size 0x%X != 0x%X' % (psize, tsize))
     new = rest
+    known = Layout(reach([header] + re.findall(r'^#include "([^"]+)"', text, re.M))).bodies
     for n in bodies:
-        if n != ptype and n in lay_h.bodies and same_size(lay_file, lay_h, n):
+        if n != ptype and n in known and '(' not in bodies[n][0] and same_size(lay_file, lay_h, n):
             dup = Layout(new).bodies.get(n)
             if dup:
                 new = new[:dup[1]] + new[dup[2]:].lstrip('\n')
@@ -211,7 +230,7 @@ def rewrite(text, ptype, tname, header, ctx):
         tail = '' if cast.startswith('!') else r'(?!\s*[.\[])'
         cast = cast.lstrip('!')
         new = re.sub(r'(&?)\b((?:\w+(?:\([^()]*\))?(?:\[[^\]]*\])?(?:->|\.))+)%s\b%s' % (re.escape(f), tail), lambda m: m.group(0) if re.match(r'\w+', m.group(2)).group(0) in others and m.group(2).count('->') + m.group(2).count('.') == 1
-                     else '(%s)' % (cast % m.group(2)) if not m.group(1)
+                     else m.group(1) + '(%s)' % (cast % m.group(2)) if not m.group(1) or not cast.startswith('*') or re.match(r'\s*[.\[]', m.string[m.end():])
                      else '(%s)' % (cast % m.group(2)).lstrip('*'), new)
     mine = set(re.findall(r'\b%s\s*[*&]\s*(\w+)' % re.escape(ptype), text))
 

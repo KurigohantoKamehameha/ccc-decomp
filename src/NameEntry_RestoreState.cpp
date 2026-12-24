@@ -1,5 +1,3 @@
-#include "game/name_entry.h"
-
 struct PMF { int a; int b; };
-
-extern "C" void NameEntry_RestoreState(struct NameEntry *s){ struct PMF t = (*(struct PMF *)&s->f0); (*(struct PMF *)&s->f0) = (*(struct PMF *)&s->f8); (*(struct PMF *)&s->f8) = t; s->f10 = 0; }
+struct O { struct PMF p; struct PMF q; int c; };
+extern "C" void NameEntry_RestoreState(struct O *s){ struct PMF t = s->p; s->p = s->q; s->q = t; s->c = 0; }

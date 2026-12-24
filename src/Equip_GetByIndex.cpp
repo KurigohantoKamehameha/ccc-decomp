@@ -1,9 +1,11 @@
+#include "game/item_param.h"
+
 struct S { char pad[0xC8]; int fC8; };
 
-typedef struct Entry { char data[0xB8]; } Entry;
-typedef struct Table { int count; Entry *items; } Table;
-extern "C" Table *g_EquipTable;
-extern "C" Entry *Equip_GetByIndex(unsigned int id)
+
+
+extern "C" EquipTable *g_EquipTable;
+extern "C" EquipParam *Equip_GetByIndex(unsigned int id)
 {
     unsigned int n = 0;
     int i;

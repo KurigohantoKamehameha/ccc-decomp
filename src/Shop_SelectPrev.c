@@ -1,13 +1,30 @@
-#include "game/selection_parts.h"
+#include "game/shop.h"
 
-void Shop_SelectPrev(SelectScreen *s)
+extern int g_ShopBgParts[3], g_ShopMenuFontParts[3];
+extern int Layout_FindPart(void *, int);
+extern void Layout_ResetParts(void *);
+extern void Layout_BindSwapX(void *, int, int);
+
+typedef struct { int current; } Selection;
+
+
+static inline void BindPart(Shop *s, const int *ids, int slot, int index)
 {
-    Selection *selection = &s->selection;
+    int id = ids[index];
+    int a = Layout_FindPart(((char *)&s->layout), ids[slot]);
+    int b = Layout_FindPart(((char *)&s->layout), id);
+    Layout_BindSwapX(((char *)&s->layout), a, b);
+}
+
+
+void Shop_SelectPrev(Shop *s)
+{
+    Selection *selection = ((Selection *)&s->params);
     int current = selection->current;
     int candidate = current - 1;
     int next = 2;
     if (candidate >= 0) next = candidate;
-    Layout_ResetParts(s->layout);
+    Layout_ResetParts(((char *)&s->layout));
     if (current == 2) {
         BindPart(s, g_ShopBgParts, 1, current);
         BindPart(s, g_ShopBgParts, 0, next);

@@ -1,29 +1,25 @@
 #include "game/funcs.h"
-typedef struct {
-    int group;
-    int id;
-} Entry;
-
+#include "game/item_param.h"
 extern int Equip_CountOwnedAll(void);
-extern int Equip_GetOwned(int, const Entry **, int *);
+extern int Equip_GetOwned(int, const EquipParam **, int *);
 
-int Equip_FindOwned(int group, int id, const Entry **entry, int *quantity)
+int Equip_FindOwned(int group, int id, const EquipParam **entry, int *quantity)
 {
-    const Entry *selected = Equip_Find(group, id);
+    const EquipParam *selected = Equip_Find(group, id);
     if (selected == 0) {
         *entry = selected;
         *quantity = 0;
         return 1;
     }
 
-    const Entry *owned = 0;
+    const EquipParam *owned = 0;
     int count = 0;
     int length = Equip_CountOwnedAll();
     int index = 0;
     if (index < length) {
         do {
             if (Equip_GetOwned(index, &owned, &count)
-                && selected->group == owned->group && selected->id == owned->id) {
+                && selected->category == owned->category && selected->id == owned->id) {
                 *entry = owned;
                 *quantity = count;
                 return 1;

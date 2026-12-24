@@ -20,10 +20,7 @@ typedef struct NameEntryParams {
 } NameEntryParams;
 
 typedef struct NameEntry {
-    char f0[0x8];
-    char f8[0x8];
-    int f10;
-    char pad14[0x20];
+    char pad0[0x34];
     unsigned char done;
     char pad35[0xF];
     void *vtable;

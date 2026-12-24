@@ -1,5 +1,5 @@
 #include "game/layout.h"
-
+#include "game/item_param.h"
 struct Point { float x; float y; Point() {} Point(float px, float py) : x(px), y(py) {} } __attribute__((aligned(16)));
 struct V2 { float x, y; V2(float a, float b) : x(a), y(b) {} };
 inline unsigned int Rgba(int r, int g, int b, int a) { return (a << 24) | (b << 16) | (g << 8) | r; }
@@ -11,13 +11,13 @@ struct Phase { char p[0x10]; int phase; Args args; };
 struct Scroll { char p[0x90]; };
 struct List { int a, b, c; };
 struct Chunk { char p[0x14]; };
-struct Item { char p[0xBC]; };
+
 struct Name { const char *n; int id; };
 struct S { char p[0x50]; Layout l50; Surface sB0[5], s240[2], s2E0[2], s380[2], s420[6], s600[6], s7E0[2]; char f880[0x60]; List f8E0; Phase t; Chunk f91C; Scroll f930; char f9C0[0x130]; int fAF0, fAF4, fAF8, fAFC; };
 struct Handler { int a, b, c; };
 extern "C" {
 extern const char *D_08A29364, *g_EquipMenuEqpColonPart, *g_EquipFontParts[13]; extern const Name D_089B51E4[13]; extern int g_EquipMenuPartsReady; extern const unsigned int g_SurfaceHidden; extern const Handler Equip_Unload_method;
-void Layout_Setup(Layout *, int, int, int, int, int); void Layout_SetFlags(Layout *, const char *); void Layout_SetPartOffset(Layout *, int, const Point *); int Layout_SetPartNamed(Layout *, const char *, int); void Layout_ShowPartImageNamed(Layout *, const char *, unsigned char); void MenuIndicator_Init(void *); void Surface_SetResource(Surface *, int); void ScrollBar_SetAdditive(Scroll *); void EquipMenu_UpdateTab(S *); void Layout_PlayMotion(Layout *, int, int, int); void EquipMenu_SetParam(Phase *, const Args *); void Task_SetPhase(Phase *, int); int Layout_IsMotionStop(Layout *); int MenuInput_IsCirclePressed(int); void ListCursor_Reset(List *); int MenuInput_IsTrianglePressed(int); int Equip_GetSlot0(void); void Equip_ClearSlot0(void); int Equip_GetSlot1(void); void Equip_ClearSlot1(void); void Se_Play(int); int MenuInput_IsSquarePressed(int); int MenuInput_IsCrossPressed(int); int MenuInput_SelectUpDown(int *, int, int, int); void EquipMenu_BindMotionParts(S *); void Task_SetState(Phase *, const Handler *, int); void Layout_GetFrame(Layout *); int Layout_IsMotionStopAt(Layout *, int); void Layout_ResetParts(Layout *); void Layout_SkipToEnd(Layout *); void EquipMenu_HideIcons(S *); int Equip_CountOwnedValid(void); void ScrollBar_SetupEx(Scroll *, float, float, unsigned int, unsigned int, float, int, int); int PopupDialog_IsOpen(void *); int Equip_ListOwned(Item *, int, int); int Equip_IsEquipped(Item *); int Equip_IsSlot0Locked(void); void *Chunk_Find(Chunk *, int); void PopupDialog_SetText(void *, void *, int); int Equip_TrySetSlot0(Item *); int Equip_IsSlot1Locked(void); int Equip_TrySetSlot1(Item *); int Equip_IsSame(Item *, int); void MenuInput_ScrollList(int *, int *, int, int); int ListCursor_Update(List *, int, int, bool *); void ScrollBar_ToTop(Scroll *); void ScrollBar_ScrollDown(Scroll *, int); void ScrollBar_ToEnd(Scroll *); void ScrollBar_ScrollUp(Scroll *, int);
+void Layout_Setup(Layout *, int, int, int, int, int); void Layout_SetFlags(Layout *, const char *); void Layout_SetPartOffset(Layout *, int, const Point *); int Layout_SetPartNamed(Layout *, const char *, int); void Layout_ShowPartImageNamed(Layout *, const char *, unsigned char); void MenuIndicator_Init(void *); void Surface_SetResource(Surface *, int); void ScrollBar_SetAdditive(Scroll *); void EquipMenu_UpdateTab(S *); void Layout_PlayMotion(Layout *, int, int, int); void EquipMenu_SetParam(Phase *, const Args *); void Task_SetPhase(Phase *, int); int Layout_IsMotionStop(Layout *); int MenuInput_IsCirclePressed(int); void ListCursor_Reset(List *); int MenuInput_IsTrianglePressed(int); int Equip_GetSlot0(void); void Equip_ClearSlot0(void); int Equip_GetSlot1(void); void Equip_ClearSlot1(void); void Se_Play(int); int MenuInput_IsSquarePressed(int); int MenuInput_IsCrossPressed(int); int MenuInput_SelectUpDown(int *, int, int, int); void EquipMenu_BindMotionParts(S *); void Task_SetState(Phase *, const Handler *, int); void Layout_GetFrame(Layout *); int Layout_IsMotionStopAt(Layout *, int); void Layout_ResetParts(Layout *); void Layout_SkipToEnd(Layout *); void EquipMenu_HideIcons(S *); int Equip_CountOwnedValid(void); void ScrollBar_SetupEx(Scroll *, float, float, unsigned int, unsigned int, float, int, int); int PopupDialog_IsOpen(void *); int Equip_ListOwned(EquipEntry *, int, int); int Equip_IsEquipped(EquipEntry *); int Equip_IsSlot0Locked(void); void *Chunk_Find(Chunk *, int); void PopupDialog_SetText(void *, void *, int); int Equip_TrySetSlot0(EquipEntry *); int Equip_IsSlot1Locked(void); int Equip_TrySetSlot1(EquipEntry *); int Equip_IsSame(EquipEntry *, int); void MenuInput_ScrollList(int *, int *, int, int); int ListCursor_Update(List *, int, int, bool *); void ScrollBar_ToTop(Scroll *); void ScrollBar_ScrollDown(Scroll *, int); void ScrollBar_ToEnd(Scroll *); void ScrollBar_ScrollUp(Scroll *, int);
 }
 extern "C" void EquipMenu_UpdateMain(S *s) {
     switch (s->t.phase) {
@@ -182,11 +182,11 @@ extern "C" void EquipMenu_UpdateMain(S *s) {
         if (!PopupDialog_IsOpen(s->f9C0)) {
             if (MenuInput_IsCirclePressed(-1) == 1) {
                 const Args *a = &s->t.args;
-                Item items[5];
+                EquipEntry items[5];
                 int n = Equip_ListOwned(items, 5, a->page);
                 int se = 7;
                 if (n > 0 && a->cur < n) {
-                    Item *it = &items[a->cur];
+                    EquipEntry *it = &items[a->cur];
                     if (!Equip_IsEquipped(it)) {
                         if (a->tab == 0) {
                             if (Equip_IsSlot0Locked()) {
@@ -211,10 +211,10 @@ extern "C" void EquipMenu_UpdateMain(S *s) {
             } else if (MenuInput_IsTrianglePressed(0)) {
                 int se = 7;
                 const Args *a = &s->t.args;
-                Item items[5];
+                EquipEntry items[5];
                 int n = Equip_ListOwned(items, 5, a->page);
                 if (n > 0 && a->cur < n) {
-                    Item *it = &items[a->cur];
+                    EquipEntry *it = &items[a->cur];
                     int e0 = Equip_GetSlot0();
                     int e1 = Equip_GetSlot1();
                     if (Equip_IsSame(it, e0)) {

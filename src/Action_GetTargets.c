@@ -1,5 +1,5 @@
 #include "game/funcs.h"
-
+#include "game/item_param.h"
 typedef struct {
     int type;
     int category;
@@ -7,21 +7,17 @@ typedef struct {
     int skill;
 } Source;
 
-typedef struct {
-    char pad00[0x20];
-    int first;
-    int second;
-} ItemValues;
+
 
 void Action_GetTargets(Source source, int *first, int *second)
 {
     switch (source.type) {
     case 0: {
         if (source.category == -1 || source.item == -1) break;
-        ItemValues *values = Item_Find(source.category, source.item);
+        ItemParam *values = Item_Find(source.category, source.item);
         if (values) {
-            *first = values->first;
-            *second = values->second;
+            *first = values->targetKind;
+            *second = values->target;
         }
         break;
     }

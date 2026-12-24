@@ -1,13 +1,42 @@
-#include "game/gallery.h"
+
+#include "game/panel_surface.h"
+
+typedef struct GallerySelection {
+    int first, second, image, motion, option, index, voice;
+    unsigned char active, variant;
+} GallerySelection;
+
+typedef struct GallerySequence {
+    char pad00[0x10];
+    int phase;
+    GallerySelection selection;
+} GallerySequence;
+
+
+
+typedef struct GalleryChoice {
+    int flag;
+    int resource;
+    char pad08[12];
+} GalleryChoice;
+
+typedef struct GalleryPart {
+    int name;
+    int f4;
+    GalleryChoice *choices;
+    int count;
+    int f10;
+} GalleryPart;
+
 #include "game/funcs.h"
 #include "game/layout.h"
-
+#include "game/gallery_screen.h"
 extern int g_GalleryPage01Part;
-extern int Gallery_GetPageTable(Gallery *, int, GalleryPart **, int *);
+extern int Gallery_GetPageTable(GalleryScreen *, int, GalleryPart **, int *);
 extern int Layout_SetPartNamed(Layout *, int, int);
 extern int Layout_SetPartImageNamed(Layout *, int, int);
 
-void Gallery_SetPage(Gallery *gallery, int page)
+void Gallery_SetPage(GalleryScreen *gallery, int page)
 {
     GalleryPart *parts = 0;
     int count = 0;

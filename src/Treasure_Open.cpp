@@ -1,5 +1,5 @@
 #include "game/field_obj.h"
-
+#include "game/item_param.h"
 struct TreasureEntry {
     short f00;
     short f02;
@@ -29,15 +29,9 @@ struct Actor {
     int f3E4;
 };
 
-struct Equip {
-    char pad0[0x50];
-    int f50;
-};
 
-struct Item {
-    char pad0[0x5C];
-    int f5C;
-};
+
+
 
 extern "C" {
 extern TreasureEntry *g_TreasureTable;
@@ -53,8 +47,8 @@ void Var_AddClamp(int, int, int, int);
 void Treasure_SetTextVars(int, int, int);
 void AreaShape_Delete(Obj *);
 Actor *Actor_FindByKind(int);
-Equip *Equip_Find(int, int);
-Item *Item_Find(int, int);
+EquipParam *Equip_Find(int, int);
+ItemParam *Item_Find(int, int);
 void Sound_PlaySeIndex(void *, int, bool, int, int, int);
 }
 
@@ -63,7 +57,7 @@ inline void PlaySe(int id, bool flag = false) {
 }
 
 extern "C" int Treasure_Open(int unused, int a1) {
-    Equip *eq = 0;
+    EquipParam *eq = 0;
     TreasureEntry *tbl = g_TreasureTable;
     Obj *obj = AreaShape_FindById(a1);
     if (!tbl) return 0;
@@ -93,12 +87,12 @@ extern "C" int Treasure_Open(int unused, int a1) {
     Actor *act = Actor_FindByKind(0);
     eq = Equip_Find(e->f08, e->f0C);
     if (!e->f00) {
-        Item *it = Item_Find(e->f08, e->f0C);
+        ItemParam *it = Item_Find(e->f08, e->f0C);
         int val = 0;
         if (((e->f08 << 16) | e->f0C) == 0xC0005) res = 10;
         if (res != 2) {
-            if (it) val = it->f5C;
-            else if (eq) val = eq->f50;
+            if (it) val = it->price;
+            else if (eq) val = eq->price;
         } else {
             val = e->f10;
         }

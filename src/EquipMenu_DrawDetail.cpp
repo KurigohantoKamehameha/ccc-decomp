@@ -1,29 +1,29 @@
 #include "game/layout.h"
-
+#include "game/item_param.h"
 struct __attribute__((aligned(16))) P2 { float x, y; void Down(float d) { y -= d; } P2() {} P2(float a, float b) { x = a; y = b; } };
 union Color { struct { unsigned char r, g, b, a; }; int v; };
 struct Surface { P2 pos; char p[0x10]; int col; int f24, f28, f2C, f30, f34, f38; char q[0x14];
     void SetAlpha(Color c) { int v = col; col = (c.a << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF); } };
-struct Slot { char p[0xBC]; };
-struct Item { char p[0x58]; char f58[0x30]; char f88[0x30]; };
+
+
 struct Texts { const char *a, *b, *c; Texts() { a = 0; b = 0; c = 0; } };
 struct Cur { int id; int Id() const { const Cur *t = this; return t->id; } Cur Cp() const { return *this; } };
 struct S { char p[0x50]; char l50[0x330]; Surface s380[2]; char q[0x3C0]; Surface s7E0[2]; char r[0x80]; Cur f900[1]; char t[0x1EC]; int fAF0; int CurId() { Cur *t = f900; int k = 0; return t[k].id; } Cur &Cu() { return f900[0]; } Surface *P(int i) { Surface *q = s380; return q + i; } };
 extern "C" {
-int Equip_ListOwned(Slot *, int, int);
-const char *Equip_GetSkillName(Item *);
-const char *Command_FormatBoostMp(Item *);
-void Equip_GetSkillIcons(Item *, int, int *, int *);
-void Equip_GetEffectIcons(Item *, int, int *, int *);
+int Equip_ListOwned(EquipEntry *, int, int);
+const char *Equip_GetSkillName(EquipParam *);
+const char *Command_FormatBoostMp(EquipParam *);
+void Equip_GetSkillIcons(EquipParam *, int, int *, int *);
+void Equip_GetEffectIcons(EquipParam *, int, int *, int *);
 void Surface_SetResource(void *, int);
 extern int g_SurfaceHidden;
 extern P2 g_LayoutTextScale;
 extern const char *g_EquipMenuFont04Part, *g_EquipMenuFont05Part, *g_EquipMenuMpNoPart;
-void Equip_FormatEffectText(Item *, const char **, const char **, const char **);
-void Equip_GetSkillTexts(Item *, const char **, const char **, const char **);
+void Equip_FormatEffectText(EquipParam *, const char **, const char **, const char **);
+void Equip_GetSkillTexts(EquipParam *, const char **, const char **, const char **);
 void Layout_DrawTextNamed(void *, const char *, P2 *, const char *, P2 *, int, int, int, bool);
 void Layout_ShowPart(void *, int, bool);
-int Equip_GetSkillData08(Item *);
+int Equip_GetSkillData08(EquipParam *);
 int Layout_FindPart(void *, const char *);
 void Layout_GetPartPos(void *, int, P2 *);
 Color Layout_GetPartColorNamed(void *, const char *);
@@ -34,12 +34,12 @@ int sprintf(char *, const char *, ...);
 extern P2 g_EquipDetailTextSize;
 void Layout_DrawText(void *, P2 *, P2 *, const char *, int, int, int);
 }
-extern "C" void EquipMenu_DrawDetail(S *s, Item *it)
+extern "C" void EquipMenu_DrawDetail(S *s, EquipParam *it)
 {
     int ok = 1;
     if (!it)
         ok = 0;
-    Slot slots[5];
+    EquipEntry slots[5];
     int n = Equip_ListOwned(slots, 5, s->f900[0].Id());
     const char *text = Equip_GetSkillName(it);
     const char *mp = Command_FormatBoostMp(it);
@@ -74,7 +74,7 @@ extern "C" void EquipMenu_DrawDetail(S *s, Item *it)
             Surface_SetResource(&s->s380[1], e);
         } else {
             P2 pos(-8.0f, 0.0f);
-            const char *t1 = it->f58, *t2 = it->f88;
+            const char *t1 = it->help, *t2 = it->help2;
             Layout_DrawTextNamed(s->l50, g_EquipMenuFont04Part, &g_LayoutTextScale, t1, &pos, 16, 3, -1, false);
             pos.y += 21.0f;
             Layout_DrawTextNamed(s->l50, g_EquipMenuFont04Part, &g_LayoutTextScale, t2, &pos, 16, 3, -1, false);

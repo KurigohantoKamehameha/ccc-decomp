@@ -1,5 +1,5 @@
 #include "game/funcs.h"
-struct Item {char pad[0x3C];int skill;};
+#include "game/item_param.h"
 struct Packet {
     unsigned char a;
     int b,c,d,e,f14,f18,f1C;
@@ -18,12 +18,12 @@ extern "C" int FieldStatus_IsKnownType(int);
 extern "C" void FieldStatus_Add(int,int,int,int),Actor_ApplyFieldEffect(Packet *);
 extern "C" int Player_UseItem(int category,int index)
 {
-    Item *item= (Item *)(Item_Find(category,index));
+    ItemParam *item= (ItemParam *)(Item_Find(category,index));
     if(item) {
         Actor_FindByKind(0);
         Packet p;
-        if(FieldStatus_IsKnownType(item->skill))
-            FieldStatus_Add(-1,item->skill,0,0);
+        if(FieldStatus_IsKnownType(item->effect1))
+            FieldStatus_Add(-1,item->effect1,0,0);
         p.b=0; p.c=category; p.d=index;
         Actor_ApplyFieldEffect(&p);
         return 1;

@@ -1,5 +1,5 @@
 #include "game/layout.h"
-
+#include "game/item_param.h"
 struct __attribute__((aligned(16))) P2 { float x, y; P2() {} P2(float a, float b) { x = a; y = b; } };
 union Color { struct { unsigned char r, g, b, a; }; int v; };
 inline int Pack(int r, int g, int b, int a) { return (a << 24) | (r << 16) | (g << 8) | b; }
@@ -19,7 +19,7 @@ struct Surface { P2 pos; char p[0x10]; Color col; int f24, f28, f2C, f30, f34, f
     void D7(const Color &c) { D5(c.v >> 24); }
     void D8(const Color &c) { int v = col.v; Color t = c; col.v = (((t.v >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF); }
     void SetAlphaI(int a) { int v = col.v; col.v = ((a & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF); } };
-struct Slot { char p[0xBC]; };
+
 struct Cur { int f0, f4, f8, fC, f10; };
 struct S { char p[0x50]; char l50[0x60]; Surface surf[25]; char l880[0x6C]; char f8EC[0x14]; Cur cur; char q[0x1C]; char f930[0x90]; char f9C0[0x140]; bool fB00; };
 extern "C" {
@@ -30,7 +30,7 @@ void Layout_SetPartOffsetNamed(void *, const char *, P2 *);
 void Layout_Update(void *);
 void MenuIndicator_Update(void *);
 void PopupDialog_Update(void *);
-int Equip_ListOwned(Slot *, int, int);
+int Equip_ListOwned(EquipEntry *, int, int);
 int Layout_FindPart(void *, const char *);
 void Layout_GetPartPos(void *, int, P2 *);
 Color Layout_GetPartColorNamed(void *, const char *);
@@ -43,7 +43,7 @@ extern "C" void EquipMenu_Update(S *s)
 {
     EquipMenu_CallState(s->f8EC, s);
     Cur *cur = &s->cur;
-    Slot slots[5];
+    EquipEntry slots[5];
     if (!EquipMenu_IsSecondListSelected(s)) {
         P2 p(0.0f, cur->f10 * 23.0f);
         Layout_SetPartOffsetNamed(s->l50, g_EquipMenuShar32x3210Part, &p);

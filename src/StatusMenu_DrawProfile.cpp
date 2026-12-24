@@ -1,10 +1,10 @@
 #include "game/layout.h"
-
+#include "game/item_param.h"
 extern "C" {
 struct __attribute__((aligned(16))) V { float x, y; int z, w; V() {} V(float a, float b) { x = a; y = b; } };
 union Color { int word; unsigned char rgba[4]; };
 struct Surf { V pos; char p[0x10]; int color; char q[0x10]; int f34; char r[0x18]; };
-struct Item { int a, b; char name[0x48]; };
+
 struct Name { char a[0xC], b[0xC], c[0xC]; };
 struct Para { char p[8]; short f8; char q[8]; short f12, f14; int f18, f1C; };
 struct Save { char p[0x88]; Name f88; char q[0xC18]; Para fCC4; };
@@ -12,7 +12,7 @@ struct S { char p[0x50]; char lay[0x150]; Surf s1A0, s1F0, s240, s290; char q[0x
 extern Save g_Save; extern int D_08A2E260, D_08A2E268; extern float D_08A2E264, g_DefaultTextSize, g_LayoutTextOffsetY; extern V D_08A2E270, g_LayoutTextScale; extern const float g_SmallDigitWidth, D_089B85DC; extern int g_SurfaceHidden, g_StatusProfileDigitImages[1], g_StatusDigitImages[1], g_StatusProfileDigitImages2[1];
 extern const char *g_StatusMenuProfileStBg01Part, *g_StatusMenuProfileShar32x3200Part, *g_StatusMenuFont00Part, *g_StatusMenuFont04Part, *g_StatusMenuIcon00Part, *g_StatusMenuFont01Part, *g_StatusMenuIcon01Part, *g_StatusMenuFont02Part, *D_08A291A8, *g_StatusMenuSharNo0101Part, *g_StatusMenuSharNo0102Part, *g_StatusMenuSharNo0005Part, *g_StatusMenuProfileSharNo0004Part, *g_StatusMenuProfileStBg01Part2, *g_EquipSlotEmptyText;
 int Layout_FindPart(void *, const char *); void Layout_GetPartPos(void *, int, V *); Color Layout_GetPartColorNamed(void *, const char *); void Layout_DrawText(void *, V *, V *, const char *, int, int, int); void Layout_DrawTextNamed(void *, const char *, V *, const char *, V *, int, int, int, int); int Text_MeasureExpanded(const char *, int);
-Item *Equip_GetSlot0(void); Item *Equip_GetSlot1(void); int Number_CountDigits(int); void Number_Draw(V *, int, int, int, int, int, int); void Number_DrawEx(int *, V *, V *, int, int, int, int, int, int, bool, int);
+EquipParam *Equip_GetSlot0(void); EquipParam *Equip_GetSlot1(void); int Number_CountDigits(int); void Number_Draw(V *, int, int, int, int, int, int); void Number_DrawEx(int *, V *, V *, int, int, int, int, int, int, bool, int);
 int ServantSkill_Count(int, int); int ServantSkill_GetNth(int, int); int ChaData_Text0(int); const char *ChaData_Text2(int); const char *ChaData_Text3(int); int SkillData_Get04(int); int SkillData_Get08(int); int Skill_GetIcon(int); int Flag_Get(int); void Surface_SetResource(Surf *, int); V func_089986A8(const V *, const V *);
 }
 inline V DigitSize() { V r(g_SmallDigitWidth, D_089B85DC); return r; }
@@ -56,7 +56,7 @@ extern "C" void StatusMenu_DrawProfile(S *s)
         s->s240.pos = p;
         SetFade(s->s240, c.word);
     }
-    Item *it = Equip_GetSlot0();
+    EquipParam *it = Equip_GetSlot0();
     if (it) {
         Layout_DrawTextNamed(s->lay, g_StatusMenuFont01Part, &g_LayoutTextScale, it->name, &V(-8.0f, 0.0f), 16, 3, -1, 0);
         s->s240.f34 &= ~g_SurfaceHidden;
@@ -74,7 +74,7 @@ extern "C" void StatusMenu_DrawProfile(S *s)
         SetFade(s->s290, c.word);
     }
     {
-        Item *it = Equip_GetSlot1();
+        EquipParam *it = Equip_GetSlot1();
         if (it) {
             Layout_DrawTextNamed(s->lay, g_StatusMenuFont02Part, &g_LayoutTextScale, it->name, &V(-8.0f, 0.0f), 16, 3, -1, 0);
             s->s290.f34 &= ~g_SurfaceHidden;
