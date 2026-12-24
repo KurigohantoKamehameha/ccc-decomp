@@ -3,4 +3,13 @@
 extern "C" char Tutorial_vtable[1];
 extern "C" void *g_Tutorial;
 extern "C" void Tutorial_Unload(struct Tutorial *);
-extern "C" void Tutorial_Dtor(struct Tutorial *t, int f){ if (t) { t->vtable = Tutorial_vtable; Tutorial_Unload(t); g_Tutorial = 0; List_Release(t, 0); if (f & 1) Mem_Free(t); } }
+extern "C" void Tutorial_Dtor(struct Tutorial *tutorial, int f)
+{
+    if (tutorial) {
+        tutorial->vtable = Tutorial_vtable;
+        Tutorial_Unload(tutorial);
+        g_Tutorial = 0;
+        List_Release(tutorial, 0);
+        if (f & 1) Mem_Free(tutorial);
+    }
+}

@@ -1,3 +1,6 @@
 #include "game/battle_hud.h"
 
-extern "C" void BattleHud_ShowTurnCount(BattleHud* s){ s->turnCountVisible = 1; }
+extern "C" void BattleHud_ShowTurnCount(BattleHud *hud)
+{
+    hud->turnCountVisible = 1;
+}

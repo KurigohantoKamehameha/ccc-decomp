@@ -8,4 +8,15 @@ extern "C" void List_Release(void *, int);
 extern "C" void __vec_delete(void *, int, int, void *, int, int);
 extern "C" void Surface_Dtor(void);
 extern "C" void Mem_Free(void *);
-extern "C" void TimeIcon_Dtor(struct TimeIcon *t, int f){ if (t) { t->vtable = (void *)TimeIcon_vtable; Layout_Release(((char *)t + 0x50)); LayoutRes_Unload(0x21); __vec_delete(((char *)t + 0xB0), 3, 0x50, Surface_Dtor, 0, 0); Layout_Delete(((char *)t + 0x50), 2); List_Release(t, 0); if (f & 1) Mem_Free(t); } }
+extern "C" void TimeIcon_Dtor(struct TimeIcon *icon, int f)
+{
+    if (icon) {
+        icon->vtable = (void *)TimeIcon_vtable;
+        Layout_Release(((char *)&icon->layout));
+        LayoutRes_Unload(0x21);
+        __vec_delete(((char *)&icon->digits), 3, 0x50, Surface_Dtor, 0, 0);
+        Layout_Delete(((char *)&icon->layout), 2);
+        List_Release(icon, 0);
+        if (f & 1) Mem_Free(icon);
+    }
+}

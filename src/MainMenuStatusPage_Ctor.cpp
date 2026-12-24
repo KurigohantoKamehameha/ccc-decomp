@@ -1,1 +1,4 @@
-extern "C" void* MainMenuStatusPage_Ctor(void* p){ return p; }
+extern "C" void *MainMenuStatusPage_Ctor(void *p)
+{
+    return p;
+}

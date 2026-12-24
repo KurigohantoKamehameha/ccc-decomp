@@ -2,4 +2,8 @@
 
 extern "C" char Bbc_LoadAssets_method[];
 extern "C" int Advice_SetState(void *, void*, int);
-extern "C" int Advice_LoadPack(Advice *p0){ int r0 = Advice_SetState(((char *)&p0->state), (&Bbc_LoadAssets_method), 0); return r0; }
+extern "C" int Advice_LoadPack(Advice *advice)
+{
+    int result = Advice_SetState(((char *)&advice->state), (&Bbc_LoadAssets_method), 0);
+    return result;
+}

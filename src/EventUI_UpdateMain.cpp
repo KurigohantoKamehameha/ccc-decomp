@@ -1,1 +1,4 @@
-extern "C" void EventUI_UpdateMain(void){ }
+extern "C" void EventUI_UpdateMain(void)
+{
+
+}

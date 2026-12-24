@@ -1,4 +1,7 @@
 #include "game/osioki.h"
 
 extern "C" void SgEntry_GetCharaCode(void*);
-extern "C" void Osioki_GetCharaCode(Osioki* s){ SgEntry_GetCharaCode((*(void * *)&s->charaId)); }
+extern "C" void Osioki_GetCharaCode(Osioki *osioki)
+{
+    SgEntry_GetCharaCode((*(void * *)&osioki->charaId));
+}

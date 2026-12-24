@@ -1,1 +1,4 @@
-extern "C" int func_08861A78(void){ return 1; }
+extern "C" int func_08861A78(void)
+{
+    return 1;
+}

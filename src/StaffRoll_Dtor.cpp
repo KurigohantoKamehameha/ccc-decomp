@@ -5,4 +5,14 @@ extern "C" void Layout_Delete(void *, int);
 extern "C" void List_Release(void *, int);
 extern "C" void StaffRollState_Dtor(void *, int);
 extern "C" void Mem_Free(void *);
-extern "C" void StaffRoll_Dtor(struct StaffRoll *t, int f){ if (t) { t->vtable = (void *)StaffRoll_vtable; StaffRollState_Dtor(((char *)t + 0x110), 2); Layout_Delete(((char *)t + 0xB0), 2); Layout_Delete(((char *)t + 0x50), 2); List_Release(t, 0); if (f & 1) Mem_Free(t); } }
+extern "C" void StaffRoll_Dtor(struct StaffRoll *roll, int f)
+{
+    if (roll) {
+        roll->vtable = (void *)StaffRoll_vtable;
+        StaffRollState_Dtor(((char *)&roll->state), 2);
+        Layout_Delete(((char *)&roll->layoutB0), 2);
+        Layout_Delete(((char *)&roll->layout), 2);
+        List_Release(roll, 0);
+        if (f & 1) Mem_Free(roll);
+    }
+}

@@ -1,3 +1,6 @@
 #include "game/character_assets.h"
 
-extern "C" int CharaAssets_GetPartnerId(CharacterAssets* s){ return s->partnerId; }
+extern "C" int CharaAssets_GetPartnerId(CharacterAssets *assets)
+{
+    return assets->partnerId;
+}

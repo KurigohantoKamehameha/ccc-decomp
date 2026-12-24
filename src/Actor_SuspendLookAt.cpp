@@ -1,4 +1,7 @@
 #include "game/actor.h"
 
 extern "C" void LookAt_Suspend(void*);
-extern "C" void Actor_SuspendLookAt(Actor* s){ LookAt_Suspend(((char *)&s->motion)); }
+extern "C" void Actor_SuspendLookAt(Actor *actor)
+{
+    LookAt_Suspend(((char *)&actor->motion));
+}

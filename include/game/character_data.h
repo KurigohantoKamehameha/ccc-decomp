@@ -21,8 +21,8 @@ struct CharacterData {
     void *file;
     int f18, f1C;
     char resource[0x230];
-    void *parts[8];
-    int f270, f274;
+    void *motionPaks[8];
+    int uvAnimPak, f274;
     CharacterData *owner;
     char pad27C[0x14];
 

@@ -12,4 +12,27 @@ extern "C" void List_Release(void *, int);
 extern "C" void SgState_Dtor(void *, int);
 extern "C" void IntRing_Dtor(void *, int);
 extern "C" void Mem_Free(void *);
-extern "C" void Sg_Dtor(struct Sg *t, int f){ if (t) { t->vtable = (void *)Sg_vtable; Event_ClearCurrentBusy(Sg_vtable); IntRing_Dtor(((char *)t + 0x36D0), 2); IntRing_Dtor(((char *)t + 0x36C0), 2); IntRing_Dtor(((char *)t + 0x36B0), 2); IntRing_Dtor(((char *)t + 0x36A0), 2); SgList_Dtor(((char *)t + 0x35A0), 2); ScrollBar_Dtor(((char *)t + 0x310), 2); FadeRect_Dtor(((char *)t + 0x2E0), 2); SgScreen_Dtor(((char *)t + 0x2C0), 2); Layout_Dtor(((char *)t + 0x260), 2); SgState_Dtor(((char *)t + 0x230), 2); Layout_Delete(((char *)t + 0x1D0), 2); Layout_Delete(((char *)t + 0x170), 2); Layout_Delete(((char *)t + 0x110), 2); Layout_Delete(((char *)t + 0xB0), 2); Layout_Delete(((char *)t + 0x50), 2); List_Release(t, 0); if (f & 1) Mem_Free(t); } }
+extern "C" void Sg_Dtor(struct Sg *sg, int f)
+{
+    if (sg) {
+        sg->vtable = (void *)Sg_vtable;
+        Event_ClearCurrentBusy(Sg_vtable);
+        IntRing_Dtor(((char *)&sg->rings[3]), 2);
+        IntRing_Dtor(((char *)&sg->rings[2]), 2);
+        IntRing_Dtor(((char *)&sg->rings[1]), 2);
+        IntRing_Dtor(((char *)&sg->rings), 2);
+        SgList_Dtor(((char *)&sg->f35A0), 2);
+        ScrollBar_Dtor(((char *)&sg->scrollBar), 2);
+        FadeRect_Dtor(((char *)&sg->fade), 2);
+        SgScreen_Dtor(((char *)&sg->asset), 2);
+        Layout_Dtor(((char *)&sg->indicator), 2);
+        SgState_Dtor(((char *)&sg->state), 2);
+        Layout_Delete(((char *)&sg->profileBarLayout), 2);
+        Layout_Delete(((char *)&sg->profileLayout), 2);
+        Layout_Delete(((char *)&sg->layout110), 2);
+        Layout_Delete(((char *)&sg->layoutB0), 2);
+        Layout_Delete(((char *)&sg->layout), 2);
+        List_Release(sg, 0);
+        if (f & 1) Mem_Free(sg);
+    }
+}

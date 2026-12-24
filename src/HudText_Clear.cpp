@@ -1,3 +1,9 @@
-struct S1;
-struct S1 { int f0; int f4; int f8; int fC; };
-extern "C" void HudText_Clear(S1* p0){ p0->f0 = 0; p0->f4 = 0; p0->f8 = -1; p0->fC = 0; }
+#include "game/hud_help.h"
+
+extern "C" void HudText_Clear(HudText *text)
+{
+    text->text = 0;
+    text->f4 = 0;
+    text->step = -1;
+    text->frames = 0;
+}

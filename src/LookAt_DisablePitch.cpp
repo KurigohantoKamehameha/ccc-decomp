@@ -1,3 +1,6 @@
 #include "game/actor_motion.h"
 
-extern "C" void LookAt_DisablePitch(ActorMotion* s){ s->flags |= 0x1; }
+extern "C" void LookAt_DisablePitch(ActorMotion *motion)
+{
+    motion->flags |= 1;
+}

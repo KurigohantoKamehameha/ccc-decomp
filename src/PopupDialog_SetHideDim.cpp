@@ -1,3 +1,6 @@
 #include "game/popup_dialog.h"
 
-extern "C" void PopupDialog_SetHideDim(PopupDialog* s, unsigned char x){ s->hideDim = x; }
+extern "C" void PopupDialog_SetHideDim(PopupDialog *dialog, unsigned char x)
+{
+    dialog->hideDim = x;
+}

@@ -2,4 +2,24 @@
 #include "game/option_menu.h"
 extern char OptionMenu_vtable[1], OptionMenu_LoadPack_method[1], Surface_Ctor[]; extern void *g_TaskList;
 void List_Init(struct OptionMenu *, int); void Layout_Init(Layout *); void __vec_new(void *, int, int, void *); void Layout_Ctor(Layout *); void FileBuf_Ctor(void *); void OptionMenuState_Ctor(void *); void OptionConfig_Ctor(void *); void List_PushBack(void *, struct OptionMenu *); void Task_SetPriority(struct OptionMenu *, int); void OptionMenu_SetState(void *, char *, void *);
-struct OptionMenu *OptionMenu_Ctor(struct OptionMenu *o, int k){ List_Init(o, 0); o->vtable = OptionMenu_vtable; Layout_Init(&o->layout); Layout_Init(&o->layoutB0); __vec_new(((char *)&o->surfaces110), 10, 0x50, Surface_Ctor); __vec_new(((char *)&o->surfaces430), 10, 0x50, Surface_Ctor); __vec_new(((char *)&o->surfaces750), 2, 0x50, Surface_Ctor); Layout_Ctor(&o->indicator); FileBuf_Ctor(((char *)&o->text)); OptionMenuState_Ctor(((char *)&o->state)); OptionConfig_Ctor(o->config); o->f890 = 0; o->f894 = 0; o->f8B8 = k; List_PushBack(g_TaskList, o); Task_SetPriority(o, 7); OptionMenu_SetState(((char *)&o->state), OptionMenu_LoadPack_method, 0); return o; }
+struct OptionMenu *OptionMenu_Ctor(struct OptionMenu *menu, int k)
+{
+    List_Init(menu, 0);
+    menu->vtable = OptionMenu_vtable;
+    Layout_Init(&menu->layout);
+    Layout_Init(&menu->layoutB0);
+    __vec_new(((char *)&menu->surfaces110), 10, 0x50, Surface_Ctor);
+    __vec_new(((char *)&menu->surfaces430), 10, 0x50, Surface_Ctor);
+    __vec_new(((char *)&menu->surfaces750), 2, 0x50, Surface_Ctor);
+    Layout_Ctor(&menu->indicator);
+    FileBuf_Ctor(((char *)&menu->text));
+    OptionMenuState_Ctor(((char *)&menu->state));
+    OptionConfig_Ctor(menu->config);
+    menu->f890 = 0;
+    menu->f894 = 0;
+    menu->f8B8 = k;
+    List_PushBack(g_TaskList, menu);
+    Task_SetPriority(menu, 7);
+    OptionMenu_SetState(((char *)&menu->state), OptionMenu_LoadPack_method, 0);
+    return menu;
+}

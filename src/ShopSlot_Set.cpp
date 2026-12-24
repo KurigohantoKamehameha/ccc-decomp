@@ -1,3 +1,9 @@
-struct S1;
-struct S1 { int f0; int f4; int f8; int fC; };
-extern "C" void ShopSlot_Set(S1* p0, int p1, int p2, int p3, int p4){ p0->f0 = p1; p0->f4 = p2; p0->f8 = p3; p0->fC = p4; }
+#include "game/shop_slot.h"
+
+extern "C" void ShopSlot_Set(ShopSlot *slot, int money, int category, int id, int count)
+{
+    slot->money = money;
+    slot->category = category;
+    slot->id = id;
+    slot->count = count;
+}

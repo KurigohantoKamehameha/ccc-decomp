@@ -8,4 +8,15 @@ extern "C" void __vec_delete(void *, int, int, void *, int, int);
 extern "C" void SgDirState_Dtor(void *, int);
 extern "C" void Surface_Dtor(void);
 extern "C" void Mem_Free(void *);
-extern "C" void SgDir_Dtor(struct SgDir *t, int f){ if (t) { t->vtable = (void *)SgDir_vtable; FileBuf_Dtor(((char *)t + 0x208), 2); SgDirState_Dtor(((char *)t + 0x1F0), 2); __vec_delete(((char *)t + 0xB0), 4, 0x50, Surface_Dtor, 0, 0); Layout_Delete(((char *)t + 0x50), 2); List_Release(t, 0); if (f & 1) Mem_Free(t); } }
+extern "C" void SgDir_Dtor(struct SgDir *dir, int f)
+{
+    if (dir) {
+        dir->vtable = (void *)SgDir_vtable;
+        FileBuf_Dtor(((char *)&dir->text), 2);
+        SgDirState_Dtor(((char *)&dir->state), 2);
+        __vec_delete(((char *)&dir->icons), 4, 0x50, Surface_Dtor, 0, 0);
+        Layout_Delete(((char *)&dir->layout), 2);
+        List_Release(dir, 0);
+        if (f & 1) Mem_Free(dir);
+    }
+}

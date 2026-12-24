@@ -1,1 +1,4 @@
-extern "C" void Battle_DrawPhase8(void){ }
+extern "C" void Battle_DrawPhase8(void)
+{
+
+}

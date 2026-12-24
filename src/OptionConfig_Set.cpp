@@ -1,3 +1,12 @@
-struct S1;
-struct S1 { int f0; unsigned char f4; char pad5[0x3]; int f8; int fC; unsigned char f10; char pad11[0x3]; int f14; unsigned char f18; };
-extern "C" void OptionConfig_Set(S1* p0, int p1, int p2, int p3, int p4, int p5, int p6, int p7){ p0->f0 = p1; p0->f4 = (p2 != 0); p0->f8 = p3; p0->fC = p4; p0->f10 = (p5 != 0); p0->f14 = p6; p0->f18 = (p7 != 0); }
+#include "game/option_config.h"
+
+extern "C" void OptionConfig_Set(OptionConfig *config, int messageSpeed, int voiceEnabled, int bgmVolume, int voiceVolume, int p5, int difficulty, int p7)
+{
+    config->messageSpeed = messageSpeed;
+    config->voiceEnabled = (voiceEnabled != 0);
+    config->bgmVolume = bgmVolume;
+    config->voiceVolume = voiceVolume;
+    config->f10 = (p5 != 0);
+    config->difficulty = difficulty;
+    config->f18 = (p7 != 0);
+}

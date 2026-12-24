@@ -1,2 +1,10 @@
-struct O { int a[4]; unsigned char b[4]; int f14; int f18; unsigned char f1C; };
-extern "C" void GalleryTexList_Clear(O *o){ for (unsigned int i = 0; i < 4; i++) o->a[i] = -1; for (unsigned int i = 0; i < 4; i++) o->b[i] = 0; o->f1C = 0; o->f14 = 0; o->f18 = 0; }
+#include "game/gallery_tex_list.h"
+
+extern "C" void GalleryTexList_Clear(GalleryTexList *list)
+{
+    for (unsigned int i = 0; i < 4; i++) list->textures[i] = -1;
+    for (unsigned int i = 0; i < 4; i++) list->flags[i] = 0;
+    list->f1C = 0;
+    list->count = 0;
+    list->current = 0;
+}

@@ -1,3 +1,7 @@
 #include "game/fade_rect.h"
 
-extern "C" void FadeRect_FadeIn(FadeRect* p0){ p0->frame = 0; p0->flags = 0x1; }
+extern "C" void FadeRect_FadeIn(FadeRect *rect)
+{
+    rect->frame = 0;
+    rect->flags = 1;
+}

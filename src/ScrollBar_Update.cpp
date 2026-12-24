@@ -1,1 +1,4 @@
-extern "C" void ScrollBar_Update(void){ }
+extern "C" void ScrollBar_Update(void)
+{
+
+}

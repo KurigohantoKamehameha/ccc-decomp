@@ -8,4 +8,19 @@ extern "C" void Mob_Delete(int);
 extern "C" void GameUi_SetNamePlateLayer(int);
 extern "C" void GameUi_SetDialogTextLayer(int);
 extern "C" void GameUi_SetDialogFrameLayer(int);
-extern "C" void GameOver_Unload(void){ if (g_GameOverScreen) { LayoutRes_Unload(0x3D); LayoutRes_Unload(0x3E); TexBank_Free(0x114); ResTable_Remove(0x1A); Mob_Delete(g_GameOverScreen->f48); Mob_Delete(g_GameOverScreen->f4C); delete g_GameOverScreen; g_GameOverScreen = 0; GameUi_SetNamePlateLayer(-1); GameUi_SetDialogTextLayer(-1); GameUi_SetDialogFrameLayer(-1); } }
+extern "C" void GameOver_Unload(void)
+{
+    if (g_GameOverScreen) {
+        LayoutRes_Unload(0x3D);
+        LayoutRes_Unload(0x3E);
+        TexBank_Free(0x114);
+        ResTable_Remove(0x1A);
+        Mob_Delete(g_GameOverScreen->f48);
+        Mob_Delete(g_GameOverScreen->f4C);
+        delete g_GameOverScreen;
+        g_GameOverScreen = 0;
+        GameUi_SetNamePlateLayer(-1);
+        GameUi_SetDialogTextLayer(-1);
+        GameUi_SetDialogFrameLayer(-1);
+    }
+}

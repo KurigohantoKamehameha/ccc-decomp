@@ -32,7 +32,7 @@ extern "C" AssetSelection SgList_GetCurrent(void)
         }
     }
     for (int i = 0; i < available.count; ++i) {
-        if (!available.entries[i].used) {
+        if (!available.entries[i].cleared) {
             return available.entries[i];
         }
     }

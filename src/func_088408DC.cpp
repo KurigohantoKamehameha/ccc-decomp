@@ -1,1 +1,4 @@
-extern "C" void func_088408DC(void){ for(;;); }
+extern "C" void func_088408DC(void)
+{
+    for(;;);
+}

@@ -1,1 +1,4 @@
-extern "C" void MainMenuSavePage_Leave(void){ }
+extern "C" void MainMenuSavePage_Leave(void)
+{
+
+}

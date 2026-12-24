@@ -1,1 +1,4 @@
-extern "C" int EffectFollow_Init(void){ return 1; }
+extern "C" int EffectFollow_Init(void)
+{
+    return 1;
+}

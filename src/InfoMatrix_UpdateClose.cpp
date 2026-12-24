@@ -2,4 +2,8 @@
 
 extern "C" char InfoMatrix_Unload_method[];
 extern "C" int InfoMatrix_SetState(void *, void*, int);
-extern "C" int InfoMatrix_UpdateClose(InfoMatrix *p0){ int r0 = InfoMatrix_SetState(((char *)&p0->state), (&InfoMatrix_Unload_method), 0); return r0; }
+extern "C" int InfoMatrix_UpdateClose(InfoMatrix *matrix)
+{
+    int result = InfoMatrix_SetState(((char *)&matrix->state), (&InfoMatrix_Unload_method), 0);
+    return result;
+}

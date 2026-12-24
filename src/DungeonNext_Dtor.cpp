@@ -9,4 +9,17 @@ extern "C" void Layout_Release(void *);
 extern "C" void LayoutRes_Unload(int);
 extern "C" void List_Release(void *, int);
 extern "C" void Mem_Free(void *);
-extern "C" void DungeonNext_Dtor(struct DungeonNext *t, int f){ if (t) { t->vtable = (void *)DungeonNext_vtable; FileBuf_Release(((char *)t + 0xB8)); Layout_Release(((char *)t + 0x50)); FileRef_Free(((char *)t + 0xB0)); LayoutRes_Unload(0x4E); FileBuf_Dtor(((char *)t + 0xB8), 2); Layout_Delete(((char *)t + 0x50), 2); List_Release(t, 0); if (f & 1) Mem_Free(t); } }
+extern "C" void DungeonNext_Dtor(struct DungeonNext *next, int f)
+{
+    if (next) {
+        next->vtable = (void *)DungeonNext_vtable;
+        FileBuf_Release(((char *)&next->text));
+        Layout_Release(((char *)&next->layout));
+        FileRef_Free(((char *)&next->textData));
+        LayoutRes_Unload(0x4E);
+        FileBuf_Dtor(((char *)&next->text), 2);
+        Layout_Delete(((char *)&next->layout), 2);
+        List_Release(next, 0);
+        if (f & 1) Mem_Free(next);
+    }
+}

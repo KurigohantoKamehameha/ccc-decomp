@@ -3,4 +3,16 @@ struct Node { struct A *a; struct Node *next; };
 struct L { struct Node head; char p[0x1C10 - 8]; };
 struct M { char p[0x91C]; struct L l[4]; };
 extern struct M g_ActorMgr;
-struct A *Actor_FindByIdVariant(int x, int y, int z){ int i; for (i = 0; i < 4; i++) { struct Node *h = &g_ActorMgr.l[i].head; struct Node *n; for (n = h->next; n != h; n = n->next) { struct A *a = n->a; if (a->f14 == x && a->fA9C == y && a->fAA0 == z) return a; } } return 0; }
+struct A *Actor_FindByIdVariant(int x, int y, int z)
+{
+    int i;
+    for (i = 0; i < 4; i++) {
+        struct Node *h = &g_ActorMgr.l[i].head;
+        struct Node *n;
+        for (n = h->next; n != h; n = n->next) {
+            struct A *a = n->a;
+            if (a->f14 == x && a->fA9C == y && a->fAA0 == z) return a;
+        }
+    }
+    return 0;
+}

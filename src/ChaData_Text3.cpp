@@ -1,2 +1,10 @@
 extern "C" char *g_ChaDataText;
-extern "C" char *ChaData_Text3(int i){ if (i < 0 || i >= 0x212) return 0; char **t = &g_ChaDataText; int n = i * 5 + 3; char *p = *t; for (; n != 0; n--) while (*p++); return p; }
+extern "C" char *ChaData_Text3(int i)
+{
+    if (i < 0 || i >= 0x212) return 0;
+    char **t = &g_ChaDataText;
+    int n = i * 5 + 3;
+    char *p = *t;
+    for (; n != 0; n--) while (*p++);
+    return p;
+}

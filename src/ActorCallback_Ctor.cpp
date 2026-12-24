@@ -1,3 +1,5 @@
+#include "game/actor_callback.h"
+
 typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
 typedef signed char s8; typedef unsigned char u8; typedef float f32; typedef double f64;
 typedef long long s64; typedef unsigned long long u64;
@@ -11,10 +13,10 @@ extern "C" {
 #endif
 extern M2C_UNK ActorCallback_vtable;
 
-void *ActorCallback_Ctor(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &ActorCallback_vtable;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+void *ActorCallback_Ctor(ActorCallback *arg0) {
+    arg0->vtable = &ActorCallback_vtable;
+    arg0->owner = 0;
+    arg0->handler = 0;
     return arg0;
 }
 

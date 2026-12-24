@@ -31,7 +31,7 @@ void DungeonHud_Draw(DungeonHud *m)
         int idx = LayoutMob_FindPart(((Layout *)m->layout), D_089BBD48);
         AssetSelection sel;
         sel = SgList_GetCurrent();
-        LayoutMob_ShowPart(((Layout *)m->layout), idx, sel.valid);
+        LayoutMob_ShowPart(((Layout *)m->layout), idx, sel.unlocked);
         Mob_Draw(((Layout *)m->layout)->f4, 0, 0.0f, 0.0f);
         DungeonHud_DrawCounters(m);
         SgEntry_Dtor(&sel, 2);

@@ -9,4 +9,19 @@ extern "C" void *Mem_New(int);
 inline void *operator new(unsigned n) { return Mem_New(n); }
 extern "C" char s_battle_Script_camSp_dat[1], s_battle_Script_battleSeq_dat[1];
 extern "C" void *File_Load(char *, int, int, int, int, void *);
-extern "C" void Battle_Enter(B *b){ b->f360 = File_Load(s_battle_Script_camSp_dat, 0, 0, -1, 0, 0); b->script = new NewScript; Script_LoadFile(b->script, s_battle_Script_battleSeq_dat); Script_PrepareSub(b->script, ((int *)b->script->base)[0]); Script_Update(b->script, 1); b->f3E0 = new Hud; for (int i = 0; i < 2; i++) { b->sub[i].a = 0; b->sub[i].c = -1; b->sub[i].b = -1; } new X18; b->f404 = -1; }
+extern "C" void Battle_Enter(B *b)
+{
+    b->f360 = File_Load(s_battle_Script_camSp_dat, 0, 0, -1, 0, 0);
+    b->script = new NewScript;
+    Script_LoadFile(b->script, s_battle_Script_battleSeq_dat);
+    Script_PrepareSub(b->script, ((int *)b->script->base)[0]);
+    Script_Update(b->script, 1);
+    b->f3E0 = new Hud;
+    for (int i = 0; i < 2; i++) {
+        b->sub[i].a = 0;
+        b->sub[i].c = -1;
+        b->sub[i].b = -1;
+    }
+    new X18;
+    b->f404 = -1;
+}

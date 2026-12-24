@@ -6,4 +6,13 @@ extern "C" char s_bin_2[];
 extern "C" int Sg_GetCharaCode();
 extern "C" int memset(void*, int, int);
 extern "C" int sprintf(void*, void*, void*, void*, int, void*);
-extern "C" void* SgChara_MakeText2Path(void){ int r0 = Sg_GetCharaCode(); if (r0 == 0) { return 0; } memset((&g_SgCharaText2Path), 0, 0x80); sprintf((&g_SgCharaText2Path), (&s_s_s_s_text2_s), (&s_interface_sg_2), (&s_sg), r0, (&s_bin_2)); return (&g_SgCharaText2Path); }
+extern "C" void *SgChara_MakeText2Path(void)
+{
+    int result = Sg_GetCharaCode();
+    if (result == 0) {
+        return 0;
+    }
+    memset((&g_SgCharaText2Path), 0, 0x80);
+    sprintf((&g_SgCharaText2Path), (&s_s_s_s_text2_s), (&s_interface_sg_2), (&s_sg), result, (&s_bin_2));
+    return (&g_SgCharaText2Path);
+}

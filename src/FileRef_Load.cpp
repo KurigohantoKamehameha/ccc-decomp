@@ -1,4 +1,11 @@
-struct S1;
 struct S1 { int f0; };
 extern "C" int File_Load(int, int, int, int, int, int);
-extern "C" int FileRef_Load(int p0, S1* p1, int p2){ if (p0 == 0) { return 0; } int r0 = File_Load(p0, 0, p2, -1, 0, 0); p1->f0 = r0; return (r0 != 0); }
+extern "C" int FileRef_Load(int name, S1 *p1, int outSize)
+{
+    if (name == 0) {
+        return 0;
+    }
+    int result = File_Load(name, 0, outSize, -1, 0, 0);
+    p1->f0 = result;
+    return (result != 0);
+}

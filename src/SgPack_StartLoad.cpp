@@ -23,7 +23,7 @@ int SgPack_StartLoad(SgPack *paths)
     SgPack_Release();
     AssetSelection selection;
     selection = SgList_GetCurrent();
-    if (!selection.valid) {
+    if (!selection.unlocked) {
         SgEntry_Dtor(&selection, 2);
         return 0;
     }

@@ -1,1 +1,4 @@
-extern "C" void LookAt_Release(void){ }
+extern "C" void LookAt_Release(void)
+{
+
+}

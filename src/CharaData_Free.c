@@ -1,3 +1,28 @@
-struct O { void *f0; char p[4]; unsigned int f8; char q[8]; void *f14; void *f18; int f1C; char f20[0x230]; void *f250[8]; void *f270; void *f274; char f278[4]; };
+#include "game/character_data.h"
+
 void File_Free(void *); void Model_Unload(void *); void MotionPak_Release(void *); void UvAnimPak_Release(void *); void TexBank_Destroy(void *); void Mem_Free(void *); void EffectSystem_RemovePack(int); void Portrait_Free(void *); void DList_Remove(void *); void Model_Dtor(void *, int);
-void CharaData_Free(struct O *o){ int i; File_Free(o->f14); Model_Unload(o->f20); if (o->f18) File_Free(o->f18); for (i = 0; i < 8; i++) if (o->f250[i]) MotionPak_Release(o->f250[i]); if (o->f270) UvAnimPak_Release(o->f270); if (!(o->f8 & 4)) { if (o->f274) { TexBank_Destroy(o->f274); Mem_Free(o->f274); } if (o->f1C) { EffectSystem_RemovePack(o->f1C); File_Free((void *)o->f1C); } } if (o->f8 & 0x80) Portrait_Free(o->f0); DList_Remove(o->f278); if (o) { Model_Dtor(o->f20, 2); Mem_Free(o); } }
+void CharaData_Free(struct CharacterData *data)
+{
+    int i;
+    File_Free(data->file);
+    Model_Unload(((char *)&data->resource));
+    if ((*(void * *)&data->f18)) File_Free((*(void * *)&data->f18));
+    for (i = 0; i < 8; i++) if (((void * *)&data->motionPaks)[i]) MotionPak_Release(((void * *)&data->motionPaks)[i]);
+    if ((*(void * *)&data->uvAnimPak)) UvAnimPak_Release((*(void * *)&data->uvAnimPak));
+    if (!(data->flags & 4)) {
+        if ((*(void * *)&data->f274)) {
+            TexBank_Destroy((*(void * *)&data->f274));
+            Mem_Free((*(void * *)&data->f274));
+        }
+        if (data->f1C) {
+            EffectSystem_RemovePack(data->f1C);
+            File_Free((void *)data->f1C);
+        }
+    }
+    if (data->flags & 0x80) Portrait_Free((*(void * *)&data->id));
+    DList_Remove(((char *)&data->owner));
+    if (data) {
+        Model_Dtor(((char *)&data->resource), 2);
+        Mem_Free(data);
+    }
+}

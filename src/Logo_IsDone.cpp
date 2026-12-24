@@ -1,4 +1,10 @@
 #include "game/logo.h"
 
 extern "C" Logo* g_Logo;
-extern "C" int Logo_IsDone(void){ if (g_Logo == 0) { return 0; } return (g_Logo->fA4 & 0x1); }
+extern "C" int Logo_IsDone(void)
+{
+    if (g_Logo == 0) {
+        return 0;
+    }
+    return (g_Logo->fA4 & 1);
+}

@@ -1,7 +1,18 @@
 #include "game/if_model.h"
 
-struct S2;
 
 struct S2 { int f0; };
 extern "C" IfModel* g_IfModel;
-extern "C" int IfModel_IsMotionDone(void){ if (g_IfModel == 0) { return 0; } if (g_IfModel->f50 != 0xA) { return 0; } if ((((S2 *)g_IfModel->f48)->f0 & 0x2) == 0) { return 0; } return 0x1; }
+extern "C" int IfModel_IsMotionDone(void)
+{
+    if (g_IfModel == 0) {
+        return 0;
+    }
+    if (g_IfModel->f50 != 0xA) {
+        return 0;
+    }
+    if ((((S2 *)g_IfModel->f48)->f0 & 2) == 0) {
+        return 0;
+    }
+    return 1;
+}

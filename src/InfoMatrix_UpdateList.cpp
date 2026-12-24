@@ -67,10 +67,10 @@ void InfoMatrix_UpdateList(Screen *screen)
         } else {
             AssetSelection next;
             next.group = screen->state.selection.group;
-            next.index = screen->state.selection.index;
+            next.level = screen->state.selection.level;
             next.value = screen->state.selection.value;
-            next.valid = screen->state.selection.valid;
-            next.used = screen->state.selection.used;
+            next.unlocked = screen->state.selection.unlocked;
+            next.cleared = screen->state.selection.cleared;
             int choice = next.group;
             int groupCount = 7;
             if (MenuInput_SelectUpDown(&choice, groupCount, 0, 1) && choice != next.group) {

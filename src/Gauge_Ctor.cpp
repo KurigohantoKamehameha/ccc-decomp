@@ -1,3 +1,15 @@
 #include "game/gauge.h"
 
-extern "C" Gauge* Gauge_Ctor(Gauge* p0){ p0->x = 0.0f; p0->y = 0.0f; p0->width = 1.0f; p0->height = 1.0f; p0->rate = 1.0f; p0->image = -1; p0->layer = 0; p0->priority = 0; p0->color = -1; return p0; }
+extern "C" Gauge *Gauge_Ctor(Gauge *gauge)
+{
+    gauge->x = 0.0f;
+    gauge->y = 0.0f;
+    gauge->width = 1.0f;
+    gauge->height = 1.0f;
+    gauge->rate = 1.0f;
+    gauge->image = -1;
+    gauge->layer = 0;
+    gauge->priority = 0;
+    gauge->color = -1;
+    return gauge;
+}

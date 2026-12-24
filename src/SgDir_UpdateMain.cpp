@@ -1,1 +1,4 @@
-extern "C" void SgDir_UpdateMain(void){ }
+extern "C" void SgDir_UpdateMain(void)
+{
+
+}

@@ -3,4 +3,13 @@
 extern "C" int g_TaskList;
 extern "C" int Task_SetPriority(Bpt*, int);
 extern "C" int Task_SetEnabled(Bpt*, int);
-extern "C" int Bpt_Init(Bpt* p0){ p0->f48 = 0; p0->f5C = 0; p0->f58 = 0x2; List_PushBack(g_TaskList, (int)(p0)); Task_SetPriority(p0, 0x7); int r2 = Task_SetEnabled(p0, 0); return r2; }
+extern "C" int Bpt_Init(Bpt *bpt)
+{
+    bpt->f48 = 0;
+    bpt->f5C = 0;
+    bpt->f58 = 2;
+    List_PushBack(g_TaskList, (int)(bpt));
+    Task_SetPriority(bpt, 7);
+    int result = Task_SetEnabled(bpt, 0);
+    return result;
+}

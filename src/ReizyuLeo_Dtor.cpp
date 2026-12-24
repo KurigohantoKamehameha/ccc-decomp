@@ -8,4 +8,16 @@ extern "C" void ResTable_Remove(int);
 extern "C" void TexBank_Free(int);
 extern "C" void List_Release(void *, int);
 extern "C" void Mem_Free(void *);
-extern "C" void ReizyuLeo_Dtor(struct ReizyuLeo *t, int f){ if (t) { t->vtable = (void *)ReizyuLeo_vtable; Layout_Release(((char *)t + 0x50)); TexBank_Free(0x146); ResTable_Remove(0x446); LayoutRes_Unload(0x447); Layout_Delete(((char *)t + 0x50), 2); List_Release(t, 0); if (f & 1) Mem_Free(t); } }
+extern "C" void ReizyuLeo_Dtor(struct ReizyuLeo *leo, int f)
+{
+    if (leo) {
+        leo->vtable = (void *)ReizyuLeo_vtable;
+        Layout_Release(((char *)&leo->layout));
+        TexBank_Free(0x146);
+        ResTable_Remove(0x446);
+        LayoutRes_Unload(0x447);
+        Layout_Delete(((char *)&leo->layout), 2);
+        List_Release(leo, 0);
+        if (f & 1) Mem_Free(leo);
+    }
+}

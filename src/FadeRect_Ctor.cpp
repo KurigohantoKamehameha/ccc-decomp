@@ -3,6 +3,20 @@
 extern "C" {
 
 
-FadeRect *FadeRect_Ctor(FadeRect *t, int a, int b, int c, int d){ t->left = 0.0f; t->top = 0.0f; t->right = 480.0f; t->bottom = 272.0f; t->frame = 0; t->duration = b; t->flags = 0; t->layer = c; t->priority = d; t->color = 0; t->baseColor = a; return t; }
+FadeRect *FadeRect_Ctor(FadeRect *rect, int a, int b, int c, int d)
+{
+    rect->left = 0.0f;
+    rect->top = 0.0f;
+    rect->right = 480.0f;
+    rect->bottom = 272.0f;
+    rect->frame = 0;
+    rect->duration = b;
+    rect->flags = 0;
+    rect->layer = c;
+    rect->priority = d;
+    rect->color = 0;
+    rect->baseColor = a;
+    return rect;
+}
 
 }

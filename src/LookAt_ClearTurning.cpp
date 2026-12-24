@@ -1,3 +1,6 @@
 #include "game/actor_motion.h"
 
-extern "C" void LookAt_ClearTurning(ActorMotion* s){ s->flags &= ~0x8; }
+extern "C" void LookAt_ClearTurning(ActorMotion *motion)
+{
+    motion->flags &= ~8;
+}

@@ -1,3 +1,10 @@
-struct S1;
-struct S1 { int f0; int f4; int f8; int fC; };
-extern "C" S1* HudHelp_Ctor(S1* p0){ p0->f0 = -1; p0->f4 = -1; p0->f8 = -1; p0->fC = -1; return p0; }
+#include "game/hud_help.h"
+
+extern "C" HudHelp *HudHelp_Ctor(HudHelp *help)
+{
+    help->frame = -1;
+    help->side = -1;
+    help->text = -1;
+    help->kind = -1;
+    return help;
+}

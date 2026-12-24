@@ -1,3 +1,9 @@
-struct S1;
-struct S1 { int f0; int f4; int f8; };
-extern "C" S1* CharaAnimPaks_Ctor(S1* p0){ p0->f0 = 0; p0->f4 = 0; p0->f8 = 0; return p0; }
+#include "game/chara_anim_paks.h"
+
+extern "C" CharaAnimPaks *CharaAnimPaks_Ctor(CharaAnimPaks *paks)
+{
+    paks->file = 0;
+    paks->anims = 0;
+    paks->count = 0;
+    return paks;
+}

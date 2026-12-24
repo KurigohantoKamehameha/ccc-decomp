@@ -5,4 +5,10 @@ struct It : Base { int a, b; };
 
 struct O { It items[10]; Surface a, b, c; };
 extern "C" void Surface_Draw(Surface *);
-extern "C" void StatusMenu_DrawExtraPanel(O *o){ Surface_Draw(&o->a); Surface_Draw(&o->b); Surface_Draw(&o->c); for (int i = 0; i < 10; i++) o->items[i].Update(); }
+extern "C" void StatusMenu_DrawExtraPanel(O *o)
+{
+    Surface_Draw(&o->a);
+    Surface_Draw(&o->b);
+    Surface_Draw(&o->c);
+    for (int i = 0; i < 10; i++) o->items[i].Update();
+}

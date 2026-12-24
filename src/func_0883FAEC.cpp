@@ -1,1 +1,4 @@
-extern "C" void func_0883FAEC(void){ }
+extern "C" void func_0883FAEC(void)
+{
+
+}

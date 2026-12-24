@@ -11,4 +11,17 @@ extern void PopupDialog_Ctor(void *);
 extern void Task_SetPriority(void *, int);
 extern void SvtSelect_SetState(void *, void *, int);
 
-SvtSelect *SvtSelect_Ctor(SvtSelect *s){ List_Init(s, 0); s->vtable = &SvtSelect_vtable; Layout_Init(&s->layout); SvtSelectState_Ctor(((char *)&s->state)); FileBuf_Ctor(((char *)&s->text)); PopupDialog_Ctor(((char *)&s->dialog)); List_PushBack(g_TaskList, s); Task_SetPriority(s, 7); SvtSelect_SetState(((char *)&s->state), &SvtSelect_LoadAssets_method, 0); g_GameState.flags |= 0x100000; return s; }
+SvtSelect *SvtSelect_Ctor(SvtSelect *select)
+{
+    List_Init(select, 0);
+    select->vtable = &SvtSelect_vtable;
+    Layout_Init(&select->layout);
+    SvtSelectState_Ctor(((char *)&select->state));
+    FileBuf_Ctor(((char *)&select->text));
+    PopupDialog_Ctor(((char *)&select->dialog));
+    List_PushBack(g_TaskList, select);
+    Task_SetPriority(select, 7);
+    SvtSelect_SetState(((char *)&select->state), &SvtSelect_LoadAssets_method, 0);
+    g_GameState.flags |= 0x100000;
+    return select;
+}

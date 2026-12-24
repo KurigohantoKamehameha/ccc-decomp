@@ -1,1 +1,4 @@
-extern "C" void Flag_SetAreaFloor(void){ }
+extern "C" void Flag_SetAreaFloor(void)
+{
+
+}

@@ -1,3 +1,6 @@
 #include "game/status_menu.h"
 
-extern "C" void StatusMenu_Finish(StatusMenu* s){ s->finished = 1; }
+extern "C" void StatusMenu_Finish(StatusMenu *menu)
+{
+    menu->finished = 1;
+}

@@ -1,3 +1,6 @@
 #include "game/battle.h"
 
-extern "C" void Battle_IncChain(Battle* p0){ p0->chain = (p0->chain + 1); }
+extern "C" void Battle_IncChain(Battle *battle)
+{
+    battle->chain = (battle->chain + 1);
+}

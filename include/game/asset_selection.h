@@ -3,10 +3,10 @@
 
 typedef struct AssetSelection {
     int group;
-    int index;
+    int level;
     int value;
-    unsigned char valid;
-    unsigned char used;
+    unsigned char unlocked;
+    unsigned char cleared;
 } AssetSelection;
 
 #endif

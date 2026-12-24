@@ -1,2 +1,6 @@
 extern "C" int Equip_GetOwnedAt(int, int);
-extern "C" int ItemMenu_GetEquipAt(int p0, int p1, int p2){ int r0 = Equip_GetOwnedAt(p1, p2); return r0; }
+extern "C" int ItemMenu_GetEquipAt(int p0, int p1, int count)
+{
+    int result = Equip_GetOwnedAt(p1, count);
+    return result;
+}

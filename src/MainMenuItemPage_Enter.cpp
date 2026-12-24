@@ -1,1 +1,4 @@
-extern "C" void MainMenuItemPage_Enter(void){ }
+extern "C" void MainMenuItemPage_Enter(void)
+{
+
+}

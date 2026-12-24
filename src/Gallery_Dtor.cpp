@@ -8,4 +8,16 @@ extern "C" void Surface_Dtor(void *, int);
 extern "C" void List_Release(void *, int);
 extern "C" void GalleryState_Dtor(void *, int);
 extern "C" void Mem_Free(void *);
-extern "C" void Gallery_Dtor(struct GalleryScreen *t, int f){ if (t) { t->vtable = (void *)Gallery_vtable; FileBuf_Dtor(((char *)t + 0x1C4), 2); Layout_Dtor(((char *)t + 0x140), 2); GalleryState_Dtor(((char *)t + 0x100), 2); Surface_Dtor(((char *)t + 0xB0), 2); Layout_Delete(((char *)t + 0x50), 2); List_Release(t, 0); if (f & 1) Mem_Free(t); } }
+extern "C" void Gallery_Dtor(struct GalleryScreen *screen, int f)
+{
+    if (screen) {
+        screen->vtable = (void *)Gallery_vtable;
+        FileBuf_Dtor(((char *)&screen->text), 2);
+        Layout_Dtor(((char *)&screen->indicator), 2);
+        GalleryState_Dtor(((char *)&screen->state), 2);
+        Surface_Dtor(((char *)&screen->image), 2);
+        Layout_Delete(((char *)&screen->layout), 2);
+        List_Release(screen, 0);
+        if (f & 1) Mem_Free(screen);
+    }
+}

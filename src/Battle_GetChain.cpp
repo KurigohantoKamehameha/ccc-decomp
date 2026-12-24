@@ -1,3 +1,6 @@
 #include "game/battle.h"
 
-extern "C" int Battle_GetChain(Battle* s){ return s->chain; }
+extern "C" int Battle_GetChain(Battle *battle)
+{
+    return battle->chain;
+}

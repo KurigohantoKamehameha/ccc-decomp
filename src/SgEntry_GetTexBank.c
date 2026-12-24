@@ -1,14 +1,12 @@
-typedef struct {
-    unsigned int type;
-    int index;
-} Entry;
-int SgEntry_GetTexBank(Entry *entry)
+#include "game/asset_selection.h"
+
+int SgEntry_GetTexBank(AssetSelection *entry)
 {
-    int index = entry->index;
+    int index = entry->level;
     unsigned int resourceId = -1;
 
     if (index >= 0 && index < 4) {
-        switch (entry->type) {
+        switch (entry->group) {
         case 0:
             resourceId = 0x28A;
             break;

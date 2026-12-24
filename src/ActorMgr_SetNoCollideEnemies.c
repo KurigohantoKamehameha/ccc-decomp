@@ -3,4 +3,18 @@ struct Node { struct A *a; struct Node *next; };
 struct L { struct Node head; char p[0x1C10 - 8]; };
 struct M { char p[0x910]; struct L l[4]; };
 extern struct M g_ActorMgr;
-void ActorMgr_SetNoCollideEnemies(int on){ int i; for (i = 0; i < 4; i++) { struct Node *h = &g_ActorMgr.l[i].head; struct Node *n; for (n = h->next; n != h; n = n->next) { struct A *a = n->a; if (a->f14 >= 0x39 && a->f14 < 0x98 && !a->f990) { if (on) a->f40 |= 0x4000; else a->f40 &= ~0x4000; } } } }
+void ActorMgr_SetNoCollideEnemies(int on)
+{
+    int i;
+    for (i = 0; i < 4; i++) {
+        struct Node *h = &g_ActorMgr.l[i].head;
+        struct Node *n;
+        for (n = h->next; n != h; n = n->next) {
+            struct A *a = n->a;
+            if (a->f14 >= 0x39 && a->f14 < 0x98 && !a->f990) {
+                if (on) a->f40 |= 0x4000;
+                else a->f40 &= ~0x4000;
+            }
+        }
+    }
+}
