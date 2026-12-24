@@ -7,17 +7,17 @@ code is on each side. "Unnamed fields" counts names such as `f1C`, once per file
 
 | Packet | Range (end not included) | Contents | Unnamed functions | Files with their own structs | Unnamed fields | Status |
 |---|---|---|---|---|---|---|
-| A1 | 08804000-08820C00 | Characters and models | 421 | 268 | 759 | done: 4 / 170 / 49 left |
-| A2 | 08820C00-08838D00 | Character and parameter tables, battle rules | 301 | 160 | 558 | done: 1 / 112 / 20 left |
-| A3 | 08838D00-08858000 | Battle | 380 | 204 | 1075 | done: 0 / 134 / 37 left |
-| A4 | 08858000-08871600 | Battle HUD and battle units | 176 | 132 | 380 | done: 0 / 52 / 6 left |
-| A5 | 08871600-0888D75C | Menu screens: advice to main menu | 281 | 180 | 454 | done: 0 / 117 / 51 left |
-| A6 | 0888D75C-088B6300 | Menu screens: mission to status menu | 373 | 272 | 657 | done: 0 / 203 / 37 left |
-| A7 | 088B6300-088BD700 | 2D layout framework | 218 | 122 | 182 | done: 0 / 37 / 9 left |
+| A1 | 08804000-08820C00 | Characters and models | 421 | 268 | 759 | done: 4 / 165 / 49 left |
+| A2 | 08820C00-08838D00 | Character and parameter tables, battle rules | 301 | 160 | 558 | done: 1 / 99 / 20 left |
+| A3 | 08838D00-08858000 | Battle | 380 | 204 | 1075 | done: 0 / 131 / 37 left |
+| A4 | 08858000-08871600 | Battle HUD and battle units | 176 | 132 | 380 | done: 0 / 51 / 6 left |
+| A5 | 08871600-0888D75C | Menu screens: advice to main menu | 281 | 180 | 454 | done: 0 / 107 / 52 left |
+| A6 | 0888D75C-088B6300 | Menu screens: mission to status menu | 373 | 272 | 657 | done: 0 / 174 / 42 left |
+| A7 | 088B6300-088BD700 | 2D layout framework | 218 | 122 | 182 | done: 0 / 35 / 9 left |
 | | | **Total** | **2150** | **1338** | **4065** | |
 
 The counts in range A are from the start of the work; Status gives what is left in the same three columns (in total 5 functions,
-825 files and 209 field uses). The 5 functions:
+762 files and 215 field uses). The 5 functions:
 
 - `func_08806800` stores a script operand in `g_Save.f7C`, which nothing else reads.
 - `func_08806D18` answers one script opcode (field flags 0x400 and 0x40000, or the party is down).

@@ -10,7 +10,7 @@ typedef struct Effect {
     float time;
     Mat4 world;
     Mat4 local;
-    unsigned short flags;
+    short flags;
     short trackIds[32];
     unsigned char trackCount;
     char padD3[0x1];

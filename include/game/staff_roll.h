@@ -8,6 +8,10 @@
 typedef struct StaffRollParams {
     unsigned char f0;
     ByteFlag f1;
+#if defined(__cplusplus) && (defined(__GNUC__) || !defined(__SNC__))
+    bool operator==(const StaffRollParams &o) const { return f1 == o.f1 && f0 == o.f0; }
+    bool operator!=(const StaffRollParams &o) const { return !(*this == o); }
+#endif
 } StaffRollParams;
 
 typedef struct StaffRoll {

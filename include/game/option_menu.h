@@ -12,6 +12,10 @@
 typedef struct OptionMenuParams {
     unsigned char started;
     ByteFlag finished;
+#if defined(__cplusplus) && (defined(__GNUC__) || !defined(__SNC__))
+    bool operator==(const OptionMenuParams &o) const { return started == o.started && finished == o.finished; }
+    bool operator!=(const OptionMenuParams &o) const { return !(*this == o); }
+#endif
 } OptionMenuParams;
 
 typedef struct OptionMenu {

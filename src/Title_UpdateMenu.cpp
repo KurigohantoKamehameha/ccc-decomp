@@ -1,10 +1,9 @@
 extern "C" {
 #include "game/pad.h"
-struct Eff { char p[0x90]; short flags; };
-struct Mob { int flags; void *mob; };
-struct S { char p[0x48]; int state, step, installState, flags, idleTimer, bgm; Mob *mob, *menuMob; char q[0x24]; Eff *startEffect; int cursor, stateFrame, fadeFrame, fadeFrames; };
+#include "game/title_screen.h"
+struct S { char p[0x48]; int state, step, installState, flags, idleTimer, bgm; Mob *mob, *menuMob; char q[0x24]; Effect *startEffect; int cursor, stateFrame, fadeFrame, fadeFrames; };
 extern void *g_Sound; extern int g_TitleResult;
-int Mob_Play(Mob *, int, int, int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); void Sound_PlayVoice(void *, int, int, int, int, int); Eff *EffectSystem_Create(int, int);
+int Mob_Play(Mob *, int, int, int); void Sound_PlaySeIndex(void *, int, bool, int, int, int); void Sound_PlayVoice(void *, int, int, int, int, int); Effect *EffectSystem_Create(int, int);
 void Save_InitNew(void); void Title_StartFade(S *, int, int, int); void Sound_StopVoiceById(void *, int, int); void Sound_ReleaseSe(void *, int, int); int Pad_IsMenuRepeat(void *, int); void Title_PlayCursorMotion(S *, int, int);
 inline bool Hit(int i) { return g_Pad.btn[i].pressed == 0; }
 inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
@@ -18,7 +17,7 @@ void Title_UpdateMenu(S *title)
         int z = 0;
         title->step = 1;
         Sound_PlayVoice(g_Sound, 0, 0, z, 0, 0x7F);
-        Eff *e = title->startEffect = EffectSystem_Create(0x2032348, 1);
+        Effect *e = title->startEffect = EffectSystem_Create(0x2032348, 1);
         if (e) e->flags |= 0x8000;
         break;
     }

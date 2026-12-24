@@ -1,16 +1,13 @@
-struct P2 {
-    unsigned char a, b;
-    bool operator==(const P2 &o) const { return a == o.a && b == o.b; }
-    bool operator!=(const P2 &o) const { return !(*this == o); }
-};
-struct O { char p[0x14]; P2 cur; };
-extern "C" void EventUI_SetParam(O *o, const P2 *v)
+#include "game/event_ui.h"
+#include "game/state_of.h"
+
+extern "C" void EventUI_SetParam(StateOf<EventUIParams> *state, const EventUIParams *v)
 {
-    if (*v != o->cur) {
-        P2 *c = &o->cur;
-        signed char x = v->a;
-        signed char y = v->b;
-        c->a = x;
-        c->b = y;
+    if (*v != state->params) {
+        EventUIParams *params = &state->params;
+        signed char finished = v->finished;
+        signed char f1 = v->f1;
+        params->finished = finished;
+        params->f1 = f1;
     }
 }

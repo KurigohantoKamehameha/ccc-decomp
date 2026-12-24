@@ -8,6 +8,10 @@
 typedef struct EventUIParams {
     unsigned char finished;
     ByteFlag f1;
+#if defined(__cplusplus) && (defined(__GNUC__) || !defined(__SNC__))
+    bool operator==(const EventUIParams &o) const { return finished == o.finished && f1 == o.f1; }
+    bool operator!=(const EventUIParams &o) const { return !(*this == o); }
+#endif
 } EventUIParams;
 
 typedef struct EventUI {

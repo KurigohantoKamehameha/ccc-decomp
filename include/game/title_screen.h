@@ -3,6 +3,7 @@
 
 #include "game/file_ref.h"
 #include "game/mob.h"
+#include "game/effect.h"
 
 typedef struct Title {
     char pad0[0x34];
@@ -18,8 +19,8 @@ typedef struct Title {
     Mob *mob;
     Mob *menuMob;
     FileRef text;
-    int effects[6];
-    int startEffect;
+    Effect *effects[6];
+    Effect *startEffect;
     int cursor;
     int stateFrame;
     int fadeFrame;

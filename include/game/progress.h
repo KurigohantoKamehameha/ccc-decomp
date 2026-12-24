@@ -7,6 +7,10 @@
 
 typedef struct ProgressParams {
     ByteFlag finished;
+#if defined(__cplusplus) && (defined(__GNUC__) || !defined(__SNC__))
+    bool operator==(const ProgressParams &o) const { return finished == o.finished; }
+    bool operator!=(const ProgressParams &o) const { return !(*this == o); }
+#endif
 } ProgressParams;
 
 typedef struct Progress {

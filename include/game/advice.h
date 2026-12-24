@@ -7,6 +7,10 @@
 
 typedef struct AdviceParams {
     ByteFlag finished;
+#if defined(__cplusplus) && (defined(__GNUC__) || !defined(__SNC__))
+    bool operator==(const AdviceParams &o) const { return finished == o.finished; }
+    bool operator!=(const AdviceParams &o) const { return !(*this == o); }
+#endif
 } AdviceParams;
 
 typedef struct Advice {

@@ -1,7 +1,8 @@
-struct Mob { int flags; void *mob; };
+#include "game/mob.h"
+#include "game/game_over.h"
 struct Btn { int held, count; };
 struct Pad { int f[21]; int pressed9; bool Hit() const { return pressed9 == 0; } };
-struct S { char p[0x48]; Mob *mob, *loadMob; int flags, step, choice, state, loadStep; char p64[0xC]; char dialog[0x130]; char text[4]; };
+
 extern "C" {
 extern Pad g_Pad;
 extern void *g_Sound;
@@ -24,7 +25,7 @@ void Sound_StopVoice(void *, int, int);
 inline void Voice(int id, bool lp) { Sound_PlayVoice(g_Sound, id, 0, lp, 0, 0x7F); }
 inline void Play(int id, bool ch) { Sound_PlaySeIndex(g_Sound, id, ch, 0, 0x7F, 0x40); }
 inline void Start(Mob *m, int k) { m->flags |= 1; Mob_Play(m, -1, k, 0); }
-extern "C" void GameOverMenu_UpdateMain(S *s)
+extern "C" void GameOverMenu_UpdateMain(GameOver *s)
 {
     switch (s->step) {
     case 0:
@@ -34,8 +35,8 @@ extern "C" void GameOverMenu_UpdateMain(S *s)
         break;
     case 1:
         if (s->mob->flags & 2) {
-            int p = Mob_FindPart(s->mob->mob, s_csr_01);
-            if (p != -1) Mob_SetPartImage(s->mob->mob, p, 0, -1);
+            int p = Mob_FindPart(s->mob->layout, s_csr_01);
+            if (p != -1) Mob_SetPartImage(s->mob->layout, p, 0, -1);
             s->mob->flags |= 1; Mob_Play(s->mob, -1, 0, 0);
             s->loadMob->flags |= 1; Mob_Play(s->loadMob, -1, 3, 0);
             s->step = 10;
@@ -52,10 +53,10 @@ extern "C" void GameOverMenu_UpdateMain(S *s)
                 g_GameOverResult = s->choice;
                 break;
             case 1:
-                PopupDialog_SetText(s->dialog, Chunk_Find(s->text, 0), 0);
-                PopupDialog_SetMode(s->dialog, 4);
+                PopupDialog_SetText(&s->dialog, Chunk_Find(&s->text, 0), 0);
+                PopupDialog_SetMode(&s->dialog, 4);
                 s->state = 2;
-                PopupDialog_Update(s->dialog);
+                PopupDialog_Update(&s->dialog);
                 Play(3, false);
                 g_GameOverResult = s->choice;
                 break;

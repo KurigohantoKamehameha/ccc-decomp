@@ -8,6 +8,10 @@
 typedef struct DeadEndParams {
     unsigned char busy;
     ByteFlag finished;
+#if defined(__cplusplus) && (defined(__GNUC__) || !defined(__SNC__))
+    bool operator==(const DeadEndParams &o) const { return finished == o.finished && busy == o.busy; }
+    bool operator!=(const DeadEndParams &o) const { return !(*this == o); }
+#endif
 } DeadEndParams;
 
 typedef struct DeadEnd {

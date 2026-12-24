@@ -16,7 +16,7 @@ extern "C" void EffectSystem_Close(void);
 extern "C" void EffectSystem_RemovePack(void);
 extern "C" void FileRef_Free(int *);
 extern "C" void ResTable_Remove(int);
-extern "C" void Mob_Delete(int);
+extern "C" void Mob_Delete(Mob *);
 extern "C" void func_0896C324(int);
 
 extern "C" void Title_Close(void)
@@ -46,7 +46,7 @@ extern "C" void Title_Close(void)
     LayoutRes_Unload(0x42);
     TexBank_Free(0x10E);
     ResTable_Remove(0x1B);
-    Mob_Delete((*(int *)&g_Title->mob));
+    Mob_Delete(g_Title->mob);
     Mob_Delete(g_Title->menuMob);
     g_Title->done = 1;
     g_Title = 0;

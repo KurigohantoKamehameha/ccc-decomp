@@ -104,7 +104,8 @@ It writes one C file per function, using the prototypes of the functions already
 | `rename_private.py LIST` | Rename fields of private structs, from lines of `SOURCE STRUCT f1C=name` (SOURCE may be a pattern) |
 | `name_evidence.py`, `modules.py` | Collect evidence for names |
 | `adopt_types.py`, `adopt_vectors.py`, `adopt_battle.py`, `adopt_layout.py` | Move private structs onto the shared headers |
-| `adopt_class.py game/X.h TYPE --prefix Module_` | Move a whole module onto one shared struct (members, casts, methods in `...View` structs) |
+| `adopt_class.py game/X.h TYPE --prefix Module_` | Move a whole module onto one shared struct (members, casts, methods in `...View` structs); `--list FILE` (lines `HEADER TYPE PREFIX GLOBAL`) runs many modules at once, leaves the headers alone and prints why a source was refused. Read the result: the prefix does not prove what the object is |
+| `share_types.py` | Replace private copies of small helper types (vectors, `Rng`, `PartId`, method pointers) by the shared ones; `--wide` tries every shared struct and needs a review by hand |
 | `adopt_globals.py game/X.h g_Name=TYPE -- files` | Move sources that declare a shared global with a private struct onto the header |
 | `tidy.py files` | Lay out generated one-line functions and name their parameters from the code around them |
 | `raw_fields.py files` | Turn raw offsets through an untyped first parameter into fields of the module's struct |

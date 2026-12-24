@@ -1,7 +1,6 @@
 extern "C" {
 #include "game/pad.h"
 #include "game/title_screen.h"
-struct Mob { int flags; void *mob; };
 
 struct Dlg { char p[0x48]; void *saveDialog; };
 struct Buf { int a[4]; };
@@ -17,17 +16,17 @@ Title * self = title;
 switch (self->installState)
 {
 case 0:
-Mob_Play(((Mob *)self->mob), -1, 12, 0);
+Mob_Play(self->mob, -1, 12, 0);
 self->installState = 1;
 break;
 case 1:
-if (((Mob *)self->mob)->flags & 2)
+if (self->mob->flags & 2)
 self->installState = 10;
 break;
 case 10:
 if (Hit(10))
 {
-Mob_Play(((Mob *)self->mob), -1, 13, 0);
+Mob_Play(self->mob, -1, 13, 0);
 self->installState = 50;
 Se_Play(5);
 }
@@ -89,7 +88,7 @@ if (!Dialog_GetError()) self->installState = 40;
 break;
 case 40:
 {
-Mob_Play(((Mob *)self->mob), -1, 13, 0);
+Mob_Play(self->mob, -1, 13, 0);
 int z = 0;
 Sound_PlayVoice(g_Sound, 0, 0, z, 0, 0x7F);
 self->installState = 50;
@@ -100,7 +99,7 @@ if (!SystemDialog_IsBusy(g_SystemDialog))
 self->installState = 10;
 break;
 case 50:
-if (((Mob *)self->mob)->flags & 2)
+if (self->mob->flags & 2)
 {
 self->state = 0;
 self->installState = 20;

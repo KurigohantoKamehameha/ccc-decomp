@@ -1,18 +1,17 @@
 #include "game/rng.h"
+#include "game/title_screen.h"
 struct Ent { int id, start, end; unsigned char stop; int f10; };
-struct Eff { char p[0x90]; short flags; };
-struct Obj { int flags; void *mob; };
-struct S { char p[0x48]; int state, step; char q[8]; int idleTimer, bgm; Obj *mob, *menuMob; char r[0xC]; Eff *effects[6]; char t[0x1C]; int blinkFrame, effectFrame; };
+struct S { char p[0x48]; int state, step; char q[8]; int idleTimer, bgm; Mob *mob, *menuMob; char r[0xC]; Effect *effects[6]; char t[0x1C]; int blinkFrame, effectFrame; };
 extern "C" {
 extern const Ent g_TitleEffects[6];
 int rand(void);
 void Title_UpdateMenu(S *);
 void Title_UpdateLoadSave(S *);
 void Title_CheckInstall(S *);
-Eff *EffectSystem_Create(int, bool);
-void Effect_RequestEnd(Eff *);
-void Effect_Delete(Eff *);
-void Mob_Update(Obj *);
+Effect *EffectSystem_Create(int, bool);
+void Effect_RequestEnd(Effect *);
+void Effect_Delete(Effect *);
+void Mob_Update(Mob *);
 void Mob_UpdateParts(void *, int, int, int);
 void Title_DrawPressStart(S *);
 }
@@ -58,10 +57,10 @@ extern "C" void Title_Update(S *title)
         title->idleTimer = g.Next() % 150 + 250;
     }
     Mob_Update(title->mob);
-    Mob_UpdateParts(title->mob->mob, 0, 0, 0);
+    Mob_UpdateParts(title->mob->layout, 0, 0, 0);
     if (!(title->state == 1 || title->state == 2)) {
         Mob_Update(title->menuMob);
-        Mob_UpdateParts(title->menuMob->mob, 0, 0, 0);
+        Mob_UpdateParts(title->menuMob->layout, 0, 0, 0);
         Title_DrawPressStart(title);
     }
     if (++title->blinkFrame == 0x28)
