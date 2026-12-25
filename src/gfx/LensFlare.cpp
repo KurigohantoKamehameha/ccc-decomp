@@ -33,32 +33,65 @@ void LensFlare_GetEndPoint(Vec3 *out, const Vec3 *point)
         out->y = 272.0f;
 }
 
-typedef struct Key {
-    unsigned short t;
-    char pad[0xE];
-    float f;
-} Key;
+typedef struct LensFlareTimeKey {
+    unsigned short time;
+    char pad02[0xE];
+    float factor;
+} LensFlareTimeKey;
 
-typedef struct Trail {
-    char pad[8];
-    void *keys;
-    char padC[0xC8 - 0xC];
+typedef struct LensFlareColorKey {
+    char pad0[0xA];
+    unsigned short g;
+    unsigned short b;
+    unsigned short a;
+} LensFlareColorKey;
+
+typedef struct LensFlareShapeKey {
+    float f00;
+    float f04;
+    float w;
+    float h;
+} LensFlareShapeKey;
+
+struct LensFlare {
+    int f00;
+    int f04;
+    void *shapeKeys;
+    char pad0C[0x1C];
+    void *colorKeys;
+    char pad2C[0x20];
+    Vec3 pos;
+    char pad58[0x70];
     float limit;
-} Trail;
+};
 
-typedef struct Cam {
-    char pad[0x38C];
-    float shift;
-} Cam;
+struct LensFlareQuad {
+    struct TexVertex v[4];
+};
 
-int LensFlare_BuildKeys(Vec3 *out, int count, Trail *trail, Vec3 *from, Vec3 *to)
+typedef struct LensFlareWork {
+    int f0;
+    Vec3 pos;
+    char pad10[0x30];
+    unsigned char count;
+    char pad41[3];
+    LensFlareQuad quads[10];
+    unsigned int colors[10];
+    float rotation;
+    float sx;
+    float sy;
+    char pad398[4];
+    char flags;
+} LensFlareWork;
+
+int LensFlare_BuildKeys(Vec3 *out, int count, LensFlare *flare, Vec3 *from, Vec3 *to)
 {
     Vec3 delta;
     Vec3 offset;
     float x;
     float shift;
     int i;
-    Key *key;
+    LensFlareTimeKey *key;
     LensFlare_GetEndPoint(to, from);
     Vfpu_Vec3Sub(&delta, to, from);
     x = from->x;
@@ -69,43 +102,25 @@ int LensFlare_BuildKeys(Vec3 *out, int count, Trail *trail, Vec3 *from, Vec3 *to
     } else {
         shift = 0.0f;
     }
-    ((Cam *)g_EffectWorkBuffer)->shift = shift;
+    ((LensFlareWork *)g_EffectWorkBuffer)->rotation = shift;
     for (i = 0; i < count; i++) {
-        key = (Key *)KeyAnim_GetKey((int)trail->keys, 0x20, i);
-        Vfpu_Vec3Scale(&offset, &delta, key->f);
+        key = (LensFlareTimeKey *)KeyAnim_GetKey((int)flare->shapeKeys, 0x20, i);
+        Vfpu_Vec3Scale(&offset, &delta, key->factor);
         Vfpu_Vec3Add(&out[i], from, &offset);
-        if ((float)key->t >= trail->limit)
+        if ((float)key->time >= flare->limit)
             return i + 1;
     }
     return 0;
 }
 
-typedef struct D {
-    int f0;
-    Vec3 pos;
-    char p10[0x30];
-    unsigned char n;
-    char p41[3];
-    char list[0x320];
-    char tbl[0x2C];
-    float sx, sy;
-    char p398[4];
-    char flags;
-} D;
-
-typedef struct O {
-    char p[0x4C];
-    Vec3 pos;
-} O;
-
 void LensFlare_Build(void *flare)
 {
-    D *work = (D *)&g_EffectWorkBuffer;
+    LensFlareWork *work = (LensFlareWork *)&g_EffectWorkBuffer;
     Vec3 screenPos = {0.0f, 0.0f, 0.0f};
     Vec3 endPos;
     char keys[0x78];
     float x, y;
-    sceVfpuMemcpy((unsigned int *)&work->pos, (const unsigned int *)(&((O *)flare)->pos), sizeof(Vec3));
+    sceVfpuMemcpy((unsigned int *)&work->pos, (const unsigned int *)&((LensFlare *)flare)->pos, sizeof(Vec3));
     EffectCamera_ProjectPoint(&screenPos, &work->pos);
     x = screenPos.x;
     y = screenPos.y;
@@ -115,56 +130,24 @@ void LensFlare_Build(void *flare)
     if (x < 0.0f || !(x <= 480.0f) || y < 0.0f || !(y <= 272.0f))
         return;
     sceVfpuMemset((unsigned char *)keys, 0, sizeof(keys));
-    work->n = LensFlare_BuildKeys((Vec3 *)keys, 10, (Trail *)((O *)flare), &screenPos, &endPos);
-    LensFlare_BuildQuads(
-        (LensFlareQuad *)work->list, (unsigned int *)work->tbl, work->n, (Vec3 *)keys, (Obj4EF *)((O *)flare));
+    work->count = LensFlare_BuildKeys((Vec3 *)keys, 10, (LensFlare *)flare, &screenPos, &endPos);
+    LensFlare_BuildQuads(work->quads, work->colors, work->count, (Vec3 *)keys, (LensFlare *)flare);
     work->flags |= 1;
 }
 
-struct Sub10 {
-    char pad0[0xA];
-    unsigned short g;
-    unsigned short b;
-    unsigned short a;
-};
-
-struct Sub20 {
-    float f00;
-    float f04;
-    float w;
-    float h;
-};
-
-struct Obj4EF {
-    int f00;
-    int f04;
-    void *shapeKeys;
-    char pad0C[0x1C];
-    void *colorKeys;
-};
-
-struct LensFlareQuad {
-    struct TexVertex v[4];
-};
-
-struct Global4EF {
-    char pad0[0x38C];
-    float rotation;
-};
-
-void LensFlare_BuildQuads(LensFlareQuad *quads, unsigned int *colors, int count, Vec3 *positions, Obj4EF *flare)
+void LensFlare_BuildQuads(LensFlareQuad *quads, unsigned int *colors, int count, Vec3 *positions, LensFlare *flare)
 {
     int i;
     float half = 0.5f;
     i = 0;
     if (i < count) {
-        struct Global4EF *work = (Global4EF *)&g_EffectWorkBuffer;
+        LensFlareWork *work = (LensFlareWork *)&g_EffectWorkBuffer;
         unsigned int *color = colors;
-        struct LensFlareQuad *quad = quads;
-        struct Vec3 *pos = positions;
+        LensFlareQuad *quad = quads;
+        Vec3 *pos = positions;
         do {
-            struct Sub10 *colorKey = (struct Sub10 *)KeyAnim_GetKey((int)flare->colorKeys, 0x10, i);
-            struct Sub20 *shapeKey = (struct Sub20 *)KeyAnim_GetKey((int)flare->shapeKeys, 0x20, i);
+            LensFlareColorKey *colorKey = (LensFlareColorKey *)KeyAnim_GetKey((int)flare->colorKeys, 0x10, i);
+            LensFlareShapeKey *shapeKey = (LensFlareShapeKey *)KeyAnim_GetKey((int)flare->shapeKeys, 0x20, i);
             float halfWidth = half * shapeKey->w;
             float halfHeight = half * shapeKey->h;
             struct Mat4 matrix;

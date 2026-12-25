@@ -7,7 +7,7 @@ typedef struct GfxPolyCmd GfxPolyCmd;
 typedef struct GfxRectCmd GfxRectCmd;
 typedef struct GfxRingCmd GfxRingCmd;
 typedef struct GfxSpriteCmd GfxSpriteCmd;
-typedef struct Layer Layer;
+typedef struct GfxTiledImageCmd GfxTiledImageCmd;
 typedef struct Rect Rect;
 
 #ifdef __cplusplus
@@ -35,7 +35,7 @@ int GfxCmd_RunRectOutline(void *oArg);
 int GfxCmd_RunRing(GfxRingCmd *gfxRingCmd);
 int GfxCmd_RunScissor(GfxRectCmd *gfxRectCmd);
 int GfxCmd_RunSprite(GfxSpriteCmd *gfxSpriteCmd);
-int GfxCmd_RunTiledImage(Layer *s);
+int GfxCmd_RunTiledImage(GfxTiledImageCmd *s);
 int GfxCmd_RunTriangle(GfxPolyCmd *gfxPolyCmd);
 int GfxCmd_RunType12Stub(void);
 int GfxCmd_RunType9Stub(void);

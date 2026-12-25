@@ -27,9 +27,9 @@ void TexRef_Dtor(void *texRef, int flag)
 void TexRef_QueueClut(TexRef *texRef)
 {
     if (texRef->flags & 4) {
-        unsigned short format = ((struct TexImage *)((struct Texture *)texRef->texture)->image)->format;
+        unsigned short format = texRef->texture->image->format;
         if (format == 4 || format == 5 || format == 6 || format == 7) {
-            unsigned short clutFormat = ((struct Palette *)((struct Texture *)texRef->texture)->palette)->format;
+            unsigned short clutFormat = texRef->texture->palette->format;
             int *cmd = (int *)*g_RenderQueue;
             int blocks, colors;
             cmd[0] = 0xD;
@@ -41,7 +41,7 @@ void TexRef_QueueClut(TexRef *texRef)
             *(int *)*g_RenderQueue = 0;
             blocks = TexRef_GetClutBlocks(texRef);
             cmd = (int *)*g_RenderQueue;
-            colors = (int)(((struct Palette *)((struct Texture *)texRef->texture)->palette)->colors);
+            colors = (int)texRef->texture->palette->colors;
             cmd[0] = 0xC;
             cmd[1] = blocks;
             cmd[2] = colors;
@@ -92,14 +92,12 @@ static inline void Cmd6(int a, int b)
 
 void TexRef_QueueImage(TexRef *texRef, int arg1)
 {
-    if ((texRef->flags & 4) && !(((Texture *)texRef->texture)->image->flags & 1)) {
-        Cmd16(((Texture *)texRef->texture)->image->format, 0, 0, ((Texture *)texRef->texture)->image->swizzled);
-        Cmd17(0, ((Texture *)texRef->texture)->image->width, ((Texture *)texRef->texture)->image->height,
-            ((Texture *)texRef->texture)->image->bufferWidth, (int)(((Texture *)texRef->texture)->image->data));
-        if ((unsigned)((Texture *)texRef->texture)->image->format == 4 ||
-            (unsigned)((Texture *)texRef->texture)->image->format == 5 ||
-            (unsigned)((Texture *)texRef->texture)->image->format == 6 ||
-            (unsigned)((Texture *)texRef->texture)->image->format == 7)
+    if ((texRef->flags & 4) && !(texRef->texture->image->flags & 1)) {
+        Cmd16(texRef->texture->image->format, 0, 0, texRef->texture->image->swizzled);
+        Cmd17(0, texRef->texture->image->width, texRef->texture->image->height, texRef->texture->image->bufferWidth,
+            (int)texRef->texture->image->data);
+        if ((unsigned)texRef->texture->image->format == 4 || (unsigned)texRef->texture->image->format == 5 ||
+            (unsigned)texRef->texture->image->format == 6 || (unsigned)texRef->texture->image->format == 7)
             Cmd6(0, 1);
         else
             Cmd6(0, 1);
@@ -108,19 +106,16 @@ void TexRef_QueueImage(TexRef *texRef, int arg1)
 
 Texture *TexRef_GetTexture(TexRef *texRef)
 {
-    return ((Texture *)texRef->texture);
+    return texRef->texture;
 }
 
 void TexRef_BindImage(TexRef *texRef, int arg1)
 {
     if (texRef->flags & 4) {
-        if (!(((struct Texture *)texRef->texture)->image->flags & 1)) {
-            sceGuTexMode(((struct Texture *)texRef->texture)->image->format, 0, 0,
-                ((struct Texture *)texRef->texture)->image->swizzled);
-            sceGuTexImage(0, ((struct Texture *)texRef->texture)->image->width,
-                ((struct Texture *)texRef->texture)->image->height,
-                ((struct Texture *)texRef->texture)->image->bufferWidth,
-                ((struct Texture *)texRef->texture)->image->data);
+        if (!(texRef->texture->image->flags & 1)) {
+            sceGuTexMode(texRef->texture->image->format, 0, 0, texRef->texture->image->swizzled);
+            sceGuTexImage(0, texRef->texture->image->width, texRef->texture->image->height,
+                texRef->texture->image->bufferWidth, texRef->texture->image->data);
         }
     } else if (texRef->flags & 2) {
         int vram = sceGeEdramGetAddr();
@@ -136,15 +131,14 @@ void TexRef_BindImage(TexRef *texRef, int arg1)
 
 unsigned int *TexRef_WriteImageCmds(TexRef *texRef, unsigned int *cursor)
 {
-    *cursor++ = ((TexImage *)((Texture *)texRef->texture)->image)->swizzled | 0xC2000000;
-    *cursor++ = 0xC3000000 | (((((TexImage *)((Texture *)texRef->texture)->image)->format >> 8) & 1) << 8) |
-                ((TexImage *)((Texture *)texRef->texture)->image)->format;
-    int hb = __builtin_allegrex_clz(((TexImage *)((Texture *)texRef->texture)->image)->height);
-    unsigned int dataAddr = (unsigned int)((TexImage *)((Texture *)texRef->texture)->image)->data;
-    int wb = __builtin_allegrex_clz(((TexImage *)((Texture *)texRef->texture)->image)->width);
+    *cursor++ = texRef->texture->image->swizzled | 0xC2000000;
+    *cursor++ = 0xC3000000 | (((texRef->texture->image->format >> 8) & 1) << 8) | texRef->texture->image->format;
+    int hb = __builtin_allegrex_clz(texRef->texture->image->height);
+    unsigned int dataAddr = (unsigned int)texRef->texture->image->data;
+    int wb = __builtin_allegrex_clz(texRef->texture->image->width);
     int logWidth = 31 - wb;
     int logHeight = 31 - hb;
-    int pitch = ((TexImage *)((Texture *)texRef->texture)->image)->bufferWidth;
+    int pitch = texRef->texture->image->bufferWidth;
     *cursor++ = (((dataAddr >> 24) & 0xF) << 16) | 0xA8000000 | pitch;
     *cursor++ = (dataAddr & 0xFFFFFF) | 0xA0000000;
     *cursor++ = (logHeight << 8) | 0xB8000000 | logWidth;
@@ -155,12 +149,12 @@ unsigned int *TexRef_WriteImageCmds(TexRef *texRef, unsigned int *cursor)
 
 unsigned int *TexRef_WriteClutCmds(TexRef *texRef, unsigned int *cursor)
 {
-    unsigned short format = ((TexImage *)((Texture *)texRef->texture)->image)->format;
+    unsigned short format = texRef->texture->image->format;
     if (format == 4 || format == 5 || format == 6 || format == 7) {
         unsigned int blocks, colors;
-        *cursor++ = ((Palette *)((Texture *)texRef->texture)->palette)->format | 0xC500FF00;
+        *cursor++ = texRef->texture->palette->format | 0xC500FF00;
         blocks = TexRef_GetClutBlocks(texRef);
-        colors = (unsigned int)(((Palette *)((Texture *)texRef->texture)->palette)->colors);
+        colors = (unsigned int)texRef->texture->palette->colors;
         *cursor++ = 0xB1000000 | ((colors >> 24) & 0xF) << 16;
         *cursor++ = 0xB0000000 | (colors & 0xFFFFFF);
         *cursor++ = 0xC4000000 | blocks;
@@ -168,30 +162,13 @@ unsigned int *TexRef_WriteClutCmds(TexRef *texRef, unsigned int *cursor)
     return cursor;
 }
 
-struct TexHdr {
-    unsigned short type;
-    unsigned short x;
-    unsigned short w;
-    unsigned short h;
-};
-
-struct Tex {
-    int a, b;
-    TexHdr *hdr;
-};
-
 int TexRef_GetClutCmdCount(TexRef *texRef)
 {
-    int format = ((Tex *)texRef->texture)->hdr->type;
+    int format = texRef->texture->image->format;
     if (format == 4 || format == 5 || format == 6 || format == 7)
         return 4;
     return 0;
 }
-
-struct R {
-    int pad[3];
-    Palette *palette;
-};
 
 int TexRef_GetClutBlocks(TexRef *texRef)
 {
@@ -199,7 +176,7 @@ int TexRef_GetClutBlocks(TexRef *texRef)
     int blocks;
     if (!(texRef->flags & 4))
         return 0;
-    palette = ((R *)texRef->texture)->palette;
+    palette = texRef->texture->palette;
     blocks = palette->count / 16;
     if (palette->format == 3)
         blocks *= 2;
@@ -212,24 +189,22 @@ int TexRef_GetClutSize(TexRef *texRef)
 {
     unsigned short count;
     unsigned short format;
-    void *palette;
+    Palette *palette;
 
-    if ((*(int *)((char *)texRef + 0)) & 4) {
-        palette = (*(void **)((char *)((*(void **)((char *)texRef + 0x14))) + 0xC));
-        format = (*(unsigned short *)((char *)palette + 0));
-        count = (*(unsigned short *)((char *)palette + 2));
+    if (texRef->flags & 4) {
+        palette = texRef->texture->palette;
+        format = palette->format;
+        count = palette->count;
         if ((int)format < 2) {
             if ((int)format >= 0) {
                 return count * 2;
             }
-
             return 0;
         }
         if ((int)format >= 3) {
             if ((int)format < 4) {
                 return count * 4;
             }
-
             return 0;
         }
         return count * 2;
@@ -239,10 +214,10 @@ int TexRef_GetClutSize(TexRef *texRef)
 
 void TexRef_SetTexture(TexRef *texRef, void *textureArg)
 {
-    Tex *texture = (Tex *)textureArg;
+    Texture *texture = (Texture *)textureArg;
     texRef->texture = texture;
-    texRef->width = texture->hdr->w;
-    texRef->height = texture->hdr->h;
+    texRef->width = texture->image->width;
+    texRef->height = texture->image->height;
     texRef->halfWidth = texRef->width >> 1;
     texRef->halfHeight = texRef->height >> 1;
     texRef->flags = 4;

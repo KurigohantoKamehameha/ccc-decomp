@@ -11,9 +11,14 @@ typedef struct GfxCmd {
     int f10;
 } GfxCmd;
 
+typedef struct GfxCmdLink {
+    int type;
+    GfxCmd *next;
+} GfxCmdLink;
+
 typedef struct GfxCmdList {
-    GfxCmd *heads;
-    GfxCmd **tails;
+    GfxCmdLink *heads;
+    GfxCmdLink **tails;
 } GfxCmdList;
 
 #endif

@@ -17,13 +17,14 @@
 #include "game/tex_bank_funcs.h"
 #include "game/tex_ref.h"
 #include "game/text_task_funcs.h"
+#include "game/texture.h"
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
 
+// The match depends on float-first parameter order for these draw calls.
 extern "C" {
 void Gfx_DrawTiledImage(TexColorVertex *, int, int, int, int, int, float, float);
 void Gfx_DrawPoly(TexColorVertex *, int, int, int, int, int, float, float);
-extern void RenderTask_ApplyCamera(Mat4A *m, RenderTask *b);
 void Text_Draw(
     float, float, float, float, int, int, const char *, int, unsigned int, int, unsigned int, int, int, int, int);
 void Text_DrawTwoColor(float, float, float, float, int, int, const char *, int, unsigned int, unsigned int, int,
@@ -38,46 +39,47 @@ void Gfx_DrawSprite(float, float, float, float, float, int, int, int, int, int, 
 void RenderTask_Clear(void *renderTask)
 {
     int i;
-    void *var_a1;
-    void *var_a2;
-    void *var_a3;
+    RenderTask *posTask;
+    RenderTask *scaleTask;
+    RenderTask *rotTask;
 
-    (*(int *)((char *)renderTask + 0)) = 0;
-    (*(int *)((char *)renderTask + 4)) = -1;
-    (*(int *)((char *)renderTask + 8)) = 0;
-    (*(int *)((char *)renderTask + 0x184)) = -1;
-    (*(int *)((char *)renderTask + 0x190)) = 0;
-    (*(int *)((char *)renderTask + 0x14)) = -1;
-    (*(int *)((char *)renderTask + 0x18)) = 0;
-    (*(int *)((char *)renderTask + 0x20)) = -1;
-    (*(int *)((char *)renderTask + 0x10)) = 0;
-    (*(int *)((char *)renderTask + 0x24)) = 0;
-    (*(int *)((char *)renderTask + 0x28)) = 0;
-    (*(int *)((char *)renderTask + 0x2C)) = 0;
-    (*(int *)((char *)renderTask + 0x30)) = 0;
-    (*(int *)((char *)renderTask + 0x1C)) = 0;
-    (*(int *)((char *)renderTask + 0xC)) = 0;
+    int none = -1;
+    ((RenderTask *)renderTask)->flags = 0;
+    ((RenderTask *)renderTask)->frame = none;
+    ((RenderTask *)renderTask)->blend = 0;
+    ((RenderTask *)renderTask)->color.current.word = none;
+    ((RenderTask *)renderTask)->color.flags = 0;
+    ((RenderTask *)renderTask)->parent = none;
+    ((RenderTask *)renderTask)->f18 = 0;
+    ((RenderTask *)renderTask)->type = none;
+    ((RenderTask *)renderTask)->priority = 0;
+    ((RenderTask *)renderTask)->param = 0;
+    ((RenderTask *)renderTask)->param2 = 0;
+    ((RenderTask *)renderTask)->param3 = 0;
+    ((RenderTask *)renderTask)->link = 0;
+    ((RenderTask *)renderTask)->data = 0;
+    ((RenderTask *)renderTask)->flip = 0;
     i = 0;
-    var_a3 = renderTask;
-    var_a2 = renderTask;
-    var_a1 = renderTask;
+    posTask = (RenderTask *)renderTask;
+    scaleTask = (RenderTask *)renderTask;
+    rotTask = (RenderTask *)renderTask;
     do {
-        (*(int *)((char *)var_a3 + 0x48)) = 0;
-        (*(float *)((char *)var_a3 + 0x34)) = 0.0f;
-        (*(float *)((char *)var_a3 + 0x38)) = 0.0f;
-        (*(int *)((char *)var_a2 + 0xA4)) = 0;
-        (*(float *)((char *)var_a2 + 0x94)) = 100.0f;
-        (*(float *)((char *)var_a2 + 0x98)) = 100.0f;
-        (*(int *)((char *)var_a2 + 0xF8)) = 0;
-        (*(float *)((char *)var_a2 + 0xE8)) = 0.0f;
-        (*(float *)((char *)var_a2 + 0xEC)) = 0.0f;
-        (*(int *)((char *)var_a1 + 0x150)) = 0;
+        posTask->position[0].flags = 0;
+        posTask->position[0].current = 0.0f;
+        posTask->position[0].base = 0.0f;
+        scaleTask->scale[0].flags = 0;
+        scaleTask->scale[0].current = 100.0f;
+        scaleTask->scale[0].base = 100.0f;
+        scaleTask->rotation[0].flags = 0;
+        scaleTask->rotation[0].current = 0.0f;
+        scaleTask->rotation[0].base = 0.0f;
+        rotTask->wave[0].flags = 0;
         i += 1;
-        var_a3 = (void *)((signed char *)var_a3 + 0x20);
-        var_a2 = (void *)((signed char *)var_a2 + 0x1C);
-        var_a1 = (void *)((signed char *)var_a1 + 0x18);
+        posTask = (RenderTask *)((char *)posTask + 0x20);
+        scaleTask = (RenderTask *)((char *)scaleTask + 0x1C);
+        rotTask = (RenderTask *)((char *)rotTask + 0x18);
     } while (i < 3);
-    Vfpu_Mat4Identity(((void *)((signed char *)renderTask + 0x1A0)));
+    Vfpu_Mat4Identity(&((RenderTask *)renderTask)->matrix);
 }
 
 void RenderTask_AnimatePos(Script *script, int partIndex, int axis, int to, int duration, int bit)
@@ -127,23 +129,22 @@ void RenderTask_StartWave(
     ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].flags |= 1;
 }
 
-void RenderTask_DrawAll(int mobLayout)
+void RenderTask_DrawAll(int layoutPtr)
 {
-    unsigned int *puVar1;
-    int iVar2;
     int i;
+    int offset;
 
     i = 0;
-    if (i < *(int *)(mobLayout + 0x84)) {
-        iVar2 = 0;
+    if (i < ((MobLayout *)layoutPtr)->count) {
+        offset = 0;
         do {
-            puVar1 = (unsigned int *)(*(int *)(mobLayout + 0x88) + iVar2);
-            if ((*puVar1 & 1) != 0) {
-                RenderTask_Draw((MobLayout *)mobLayout, (Elem *)puVar1);
+            RenderTask *task = (RenderTask *)((char *)((MobLayout *)layoutPtr)->parts + offset);
+            if (task->flags & 1) {
+                RenderTask_Draw((MobLayout *)layoutPtr, task);
             }
-            i = i + 1;
-            iVar2 = iVar2 + 0x1e0;
-        } while (i < *(int *)(mobLayout + 0x84));
+            i += 1;
+            offset += sizeof(RenderTask);
+        } while (i < ((MobLayout *)layoutPtr)->count);
     }
 }
 
@@ -236,85 +237,42 @@ void RenderTask_BuildMatrix(MobLayout *mobLayout, int i, RenderTask *renderTask,
     renderTask->scale[2].base = scale[2];
 }
 
-typedef struct __attribute__((aligned(16))) Mat {
-    float m[12];
-    Vec2W t;
-} Mat;
-
-typedef struct FMat {
-    float m[12];
-    float x, y, z, w;
-} FMat;
-
-typedef struct Sub {
-    char p0[0x14];
-    int flags;
-} Sub;
-
-typedef struct Tex {
-    char p0[8];
-    Sub *sub;
-} Tex;
-
 typedef struct Cam {
     float zoom;
     char p4[0xC];
     float x, y;
 } Cam;
 
-typedef struct Elem {
-    int flags;
-    int icon;
-    int blend, flip, priority;
-    char p14[0xC];
-    int cb;
-    char p24[0x14];
-    float x;
-    char p3C[0x1C];
-    float y;
-    char p5C[0x1C];
-    float z;
-    char p7C[0x108];
-
-    union {
-        int color;
-        unsigned char c[4];
-    } u;
-
-    char p188[0x18];
-    float mat[16];
-} Elem;
-
 extern "C" {
-extern int (*D_08A2A178[1])(MobLayout *, Elem *);
+extern int (*D_08A2A178[1])(MobLayout *, RenderTask *);
 }
 
-void RenderTask_Draw(MobLayout *mobLayout, Elem *element)
+void RenderTask_Draw(MobLayout *mobLayout, RenderTask *element)
 {
     int r = 0;
-    if (element->cb != -1)
-        r = D_08A2A178[element->cb & 0xFFFF](mobLayout, element);
+    if (element->type != -1)
+        r = D_08A2A178[element->type & 0xFFFF](mobLayout, element);
     if (!r) {
         Vec4A v;
-        Mat matrix;
+        Mat4A matrix;
         TexColorVertex verts[4];
-        memcpy(&matrix, element->mat, 0x40);
+        memcpy(&matrix, &element->matrix, 0x40);
         if (element->flags & 0x20) {
             Vec2W a, b, d, q;
-            d.x = matrix.t.x - ((Cam *)g_LayoutCamera)->x;
-            d.y = matrix.t.y - ((Cam *)g_LayoutCamera)->y;
+            d.x = matrix.m[12] - ((Cam *)g_LayoutCamera)->x;
+            d.y = matrix.m[13] - ((Cam *)g_LayoutCamera)->y;
             b = d;
             a = b;
-            matrix.t.x = a.x;
-            matrix.t.y = a.y;
+            matrix.m[12] = a.x;
+            matrix.m[13] = a.y;
             if (((Cam *)g_LayoutCamera)->zoom != 1.0f)
-                Vfpu_Mat4Mul(&matrix, ((Mat *)&g_LayoutCameraMatrix), &matrix);
-            element->x = matrix.t.x;
-            element->y = matrix.t.y;
-            element->z = ((FMat *)&matrix)->z;
+                Vfpu_Mat4Mul(&matrix, (Mat4A *)&g_LayoutCameraMatrix, &matrix);
+            element->position[0].base = matrix.m[12];
+            element->position[1].base = matrix.m[13];
+            element->position[2].base = matrix.m[14];
         }
-        if (element->u.c[3] && !(element->flags & 4)) {
-            TexRef *texRef = TexBank_GetImage(element->icon);
+        if (element->color.current.a && !(element->flags & 4)) {
+            TexRef *texRef = TexBank_GetImage(element->frame);
             if (texRef) {
                 int i;
                 v.x = -(float)texRef->halfWidth;
@@ -350,7 +308,7 @@ void RenderTask_Draw(MobLayout *mobLayout, Elem *element)
                 verts[3].y = v.y;
                 verts[3].z = v.z;
                 for (i = 0; i < 4; i++)
-                    verts[i].color = element->u.color;
+                    verts[i].color = element->color.current.word;
                 verts[0].u = 0.0f;
                 verts[0].v = 0.0f;
                 verts[1].u = texRef->width;
@@ -359,23 +317,18 @@ void RenderTask_Draw(MobLayout *mobLayout, Elem *element)
                 verts[2].v = texRef->height;
                 verts[3].u = texRef->width;
                 verts[3].v = texRef->height;
-                if (((Tex *)texRef->texture) && (((Tex *)texRef->texture)->sub->flags & 1))
-                    Gfx_DrawTiledImage(verts, element->blend, element->flip, element->icon, mobLayout->layer,
+                if (texRef->texture && (texRef->texture->image->flags & 1))
+                    Gfx_DrawTiledImage(verts, element->blend, element->flip, element->frame, mobLayout->layer,
                         element->priority, 0.0f, 0.0f);
                 else
-                    Gfx_DrawPoly(verts, element->blend, element->flip, element->icon, mobLayout->layer,
+                    Gfx_DrawPoly(verts, element->blend, element->flip, element->frame, mobLayout->layer,
                         element->priority, 0.0f, 0.0f);
             }
         }
     }
 }
 
-struct ColorTrack {
-    LayoutColor cur, from, to;
-    int flags, time, dur;
-};
-
-#define LERPC(k, A, B) c->cur.k = c->A.k + (c->B.k - c->A.k) / (float)total * c->time;
+#define LERPC(k, A, B) c->current.k = c->A.k + (c->B.k - c->A.k) / (float)total * c->time;
 #define LERP4(A, B) LERPC(r, A, B) LERPC(g, A, B) LERPC(b, A, B) LERPC(a, A, B)
 #define LINEAR(t, bit)                                                                                                 \
     {                                                                                                                  \
@@ -443,7 +396,7 @@ void RenderTask_UpdateAll(MobLayout *o)
         if (!(e->flags & 1))
             continue;
         int j, k, bits;
-        ColorTrack *c = ((ColorTrack *)&e->color);
+        TaskColor *c = &e->color;
         bits = c->flags;
         for (j = 0; j < 4; j++) {
             if (bits & 1)
@@ -451,26 +404,26 @@ void RenderTask_UpdateAll(MobLayout *o)
                 case 0:
                 case 3: {
                     c->time += o->speed;
-                    int total = c->dur << 8;
+                    int total = c->duration << 8;
                     if (c->time < total) {
                         LERP4(from, to)
                     } else if (j == 3) {
                         RenderTask_Clear(e);
                         continue;
                     } else {
-                        c->cur.word = c->to.word;
+                        c->current.word = c->to.word;
                         c->flags &= ~1;
                     }
                     break;
                 }
                 case 1: {
                     c->time += o->speed;
-                    int total = c->dur << 8;
+                    int total = c->duration << 8;
                     if (c->time < total) {
                         LERP4(from, to)
                     } else {
                         c->time = 0;
-                        c->cur.word = c->to.word;
+                        c->current.word = c->to.word;
                         c->flags &= ~2;
                         c->flags |= 4;
                     }
@@ -478,12 +431,12 @@ void RenderTask_UpdateAll(MobLayout *o)
                 }
                 case 2: {
                     c->time += o->speed;
-                    int total = c->dur << 8;
+                    int total = c->duration << 8;
                     if (c->time < total) {
                         LERP4(to, from)
                     } else {
                         c->time = 0;
-                        c->cur.word = c->from.word;
+                        c->current.word = c->from.word;
                         c->flags &= ~4;
                         c->flags |= 2;
                     }
@@ -603,329 +556,146 @@ void RenderTask_UpdateAll(MobLayout *o)
     }
 }
 
-typedef struct B {
-    char p0[8];
-    int blend;
-    char pC[4];
-    int priority;
-    char p14[8];
-    const char *data;
-    char p20[0x78];
-    float baseScaleX;
-    char p9C[0x18];
-    float baseScaleY;
-    char pB8[0xCC];
-
-    union {
-        int i;
-
-        struct {
-            char p[3];
-            unsigned char on;
-        } b;
-    } color;
-
-    char p188[0x18];
-    Mat4 matrix;
-} B;
-
-int RenderTask_DrawText(MobLayout *mobLayout, void *task)
+int RenderTask_DrawText(MobLayout *mobLayout, RenderTask *task)
 {
     int r = 1;
-    if (((B *)task)->color.b.on) {
+    if (task->color.current.a) {
         Mat4 matrix;
-        memcpy(&matrix, &((B *)task)->matrix, sizeof(Mat4));
-        RenderTask_ApplyCamera((Mat4A *)&matrix, (RenderTask *)((B *)task));
-        Text_Draw(matrix.m[12], matrix.m[13], ((B *)task)->baseScaleX, ((B *)task)->baseScaleY, -1, -1,
-            ((B *)task)->data, 0, ((B *)task)->color.i, ((B *)task)->blend, 0x200000, mobLayout->layer,
-            ((B *)task)->priority, 0, 0);
-    }
-    return r;
-}
-
-typedef union C {
-    unsigned int u;
-
-    struct {
-        char p[3];
-        unsigned char a;
-    } b;
-} C;
-
-typedef struct DrawText2ColorB {
-    char p0[8];
-    int blend;
-    char pC[4];
-    int priority;
-    char p14[8];
-    const char *data;
-    char p20[4];
-    C c24;
-    C c28;
-    char p2C[0x6C];
-    float baseScaleX;
-    char p9C[0x18];
-    float baseScaleY;
-    char pB8[0xCC];
-    C color;
-    char p188[0x18];
-    Mat4A matrix;
-} DrawText2ColorB;
-
-int RenderTask_DrawText2Color(MobLayout *mobLayout, void *task)
-{
-    int r = 1;
-    if (((DrawText2ColorB *)task)->color.b.a) {
-        C c1, c2;
-        Mat4A matrix;
-        memcpy(&matrix, &((DrawText2ColorB *)task)->matrix, sizeof(Mat4A));
-        RenderTask_ApplyCamera(&matrix, (RenderTask *)((DrawText2ColorB *)task));
-        c1.u = ((DrawText2ColorB *)task)->c24.u;
-        c2.u = ((DrawText2ColorB *)task)->c28.u;
-        c1.b.a = ((DrawText2ColorB *)task)->color.b.a;
-        c2.b.a = ((DrawText2ColorB *)task)->color.b.a;
-        Text_DrawTwoColor(matrix.m[12], matrix.m[13], ((DrawText2ColorB *)task)->baseScaleX,
-            ((DrawText2ColorB *)task)->baseScaleY, -1, -1, ((DrawText2ColorB *)task)->data, 0, c1.u, c2.u,
-            ((DrawText2ColorB *)task)->blend, 0x200000, mobLayout->layer, ((DrawText2ColorB *)task)->priority, 0, 0);
-    }
-    return r;
-}
-
-typedef struct DrawCircleC {
-    float radius;
-    int segments;
-} DrawCircleC;
-
-typedef struct DrawCircleB {
-    char p0[4];
-    int frame;
-    int blend;
-    char pC[4];
-    int priority;
-    char p14[8];
-    DrawCircleC *data;
-    char p20[0x78];
-    float baseScaleX;
-    char p9C[0x18];
-    float baseScaleY;
-    char pB8[0xCC];
-
-    union {
-        int i;
-
-        struct {
-            char p[3];
-            unsigned char on;
-        } b;
-    } color;
-
-    char p188[0x18];
-    Mat4 matrix;
-} DrawCircleB;
-
-int RenderTask_DrawCircle(MobLayout *mobLayout, void *task)
-{
-    DrawCircleC *data = ((DrawCircleB *)task)->data;
-    int r = 1;
-    if (((DrawCircleB *)task)->color.b.on) {
-        Mat4 matrix;
-        memcpy(&matrix, &((DrawCircleB *)task)->matrix, sizeof(Mat4));
-        RenderTask_ApplyCamera((Mat4A *)&matrix, (RenderTask *)((DrawCircleB *)task));
-        Gfx_DrawCircle(matrix.m[12], matrix.m[13], ((DrawCircleB *)task)->baseScaleX, ((DrawCircleB *)task)->baseScaleY,
-            data->radius, data->segments, ((DrawCircleB *)task)->color.i, ((DrawCircleB *)task)->blend,
-            ((DrawCircleB *)task)->frame, mobLayout->layer, ((DrawCircleB *)task)->priority);
-    }
-    return r;
-}
-
-typedef union K {
-    int i;
-
-    struct {
-        unsigned char r, g, b, a;
-    } c;
-} K;
-
-typedef struct DrawCircleGradientC {
-    float radius;
-    int segments;
-    K centerColor;
-    K edgeColor;
-} DrawCircleGradientC;
-
-typedef struct DrawCircleGradientB {
-    char p0[4];
-    int frame;
-    int blend;
-    char pC[4];
-    int priority;
-    char p14[8];
-    DrawCircleGradientC *data;
-    char p20[0x78];
-    float baseScaleX;
-    char p9C[0x18];
-    float baseScaleY;
-    char pB8[0xCC];
-
-    union {
-        int i;
-
-        struct {
-            char p[3];
-            unsigned char on;
-        } b;
-    } color;
-
-    char p188[0x18];
-    Mat4 matrix;
-} DrawCircleGradientB;
-
-extern "C" {
-int RenderTask_DrawCircleGradient(MobLayout *mobLayout, DrawCircleGradientB *task)
-{
-    DrawCircleGradientC *data = task->data;
-    int r = 1;
-    if (task->color.b.on) {
-        Mat4 matrix;
-        K k0, k1;
         memcpy(&matrix, &task->matrix, sizeof(Mat4));
-        RenderTask_ApplyCamera((Mat4A *)&matrix, (RenderTask *)task);
-        k0.i = data->centerColor.i;
-        k1.i = data->edgeColor.i;
-        k0.c.a = data->centerColor.c.a * (float)task->color.b.on / 255.0f;
-        k1.c.a = data->edgeColor.c.a * (float)task->color.b.on / 255.0f;
-        Gfx_DrawCircleGradient(matrix.m[12], matrix.m[13], task->baseScaleX, task->baseScaleY, data->radius,
-            data->segments, k0.i, k1.i, task->blend, task->frame, mobLayout->layer, task->priority);
-    }
-    return r;
-}
-}
-
-typedef struct DrawRingC {
-    float radius;
-    float radius2;
-    int segments;
-} DrawRingC;
-
-typedef struct DrawRingB {
-    char p0[4];
-    int frame;
-    int blend;
-    char pC[4];
-    int priority;
-    char p14[8];
-    DrawRingC *data;
-    char p20[0x78];
-    float baseScaleX;
-    char p9C[0x18];
-    float baseScaleY;
-    char pB8[0xCC];
-
-    union {
-        int i;
-
-        struct {
-            char p[3];
-            unsigned char on;
-        } b;
-    } color;
-
-    char p188[0x18];
-    Mat4 matrix;
-} DrawRingB;
-
-int RenderTask_DrawRing(MobLayout *mobLayout, void *task)
-{
-    DrawRingC *data = ((DrawRingB *)task)->data;
-    int r = 1;
-    if (((DrawRingB *)task)->color.b.on) {
-        Mat4 matrix;
-        memcpy(&matrix, &((DrawRingB *)task)->matrix, sizeof(Mat4));
-        RenderTask_ApplyCamera((Mat4A *)&matrix, (RenderTask *)((DrawRingB *)task));
-        Gfx_DrawRing(matrix.m[12], matrix.m[13], ((DrawRingB *)task)->baseScaleX, ((DrawRingB *)task)->baseScaleY,
-            data->radius, data->radius2, data->segments, ((DrawRingB *)task)->color.i, ((DrawRingB *)task)->blend,
-            ((DrawRingB *)task)->frame, mobLayout->layer, ((DrawRingB *)task)->priority);
+        RenderTask_ApplyCamera((Mat4A *)&matrix, task);
+        Text_Draw(matrix.m[12], matrix.m[13], task->scale[0].base, task->scale[1].base, -1, -1,
+            (const char *)task->data, 0, task->color.current.word, task->blend, 0x200000, mobLayout->layer,
+            task->priority, 0, 0);
     }
     return r;
 }
 
-typedef struct DrawRingGradientC {
-    float radius;
-    float radius2;
-    int segments;
-    K color1;
-    K color2;
-} DrawRingGradientC;
-
-typedef struct DrawRingGradientB {
-    char p0[4];
-    int frame;
-    int blend;
-    char pC[4];
-    int priority;
-    char p14[8];
-    DrawRingGradientC *data;
-    char p20[0x78];
-    float baseScaleX;
-    char p9C[0x18];
-    float baseScaleY;
-    char pB8[0xCC];
-
-    union {
-        int i;
-
-        struct {
-            char p[3];
-            unsigned char on;
-        } b;
-    } color;
-
-    char p188[0x18];
-    Mat4A matrix;
-} DrawRingGradientB;
-
-extern "C" {
-int RenderTask_DrawRingGradient(MobLayout *mobLayout, DrawRingGradientB *task)
+int RenderTask_DrawText2Color(MobLayout *mobLayout, RenderTask *task)
 {
-    DrawRingGradientC *data = task->data;
     int r = 1;
-    if (task->color.b.on) {
-        K k0, k1;
+    if (task->color.current.a) {
+        LayoutColor c1, c2;
         Mat4A matrix;
         memcpy(&matrix, &task->matrix, sizeof(Mat4A));
-        RenderTask_ApplyCamera(&matrix, (RenderTask *)task);
-        k0.i = data->color1.i;
-        k1.i = data->color2.i;
-        k0.c.a = data->color1.c.a * (float)task->color.b.on / 255.0f;
-        k1.c.a = data->color2.c.a * (float)task->color.b.on / 255.0f;
-        Gfx_DrawRingGradient(matrix.m[12], matrix.m[13], task->baseScaleX, task->baseScaleY, data->radius,
-            data->radius2, data->segments, k0.i, k1.i, task->blend, task->frame, mobLayout->layer, task->priority);
+        RenderTask_ApplyCamera(&matrix, task);
+        c1.word = (unsigned int)task->param;
+        c2.word = (unsigned int)task->param2;
+        c1.a = task->color.current.a;
+        c2.a = task->color.current.a;
+        Text_DrawTwoColor(matrix.m[12], matrix.m[13], task->scale[0].base, task->scale[1].base, -1, -1,
+            (const char *)task->data, 0, c1.word, c2.word, task->blend, 0x200000, mobLayout->layer, task->priority, 0,
+            0);
+    }
+    return r;
+}
+
+typedef struct CircleTaskData {
+    float radius;
+    int segments;
+} CircleTaskData;
+
+int RenderTask_DrawCircle(MobLayout *mobLayout, RenderTask *task)
+{
+    CircleTaskData *data = (CircleTaskData *)task->data;
+    int r = 1;
+    if (task->color.current.a) {
+        Mat4 matrix;
+        memcpy(&matrix, &task->matrix, sizeof(Mat4));
+        RenderTask_ApplyCamera((Mat4A *)&matrix, task);
+        Gfx_DrawCircle(matrix.m[12], matrix.m[13], task->scale[0].base, task->scale[1].base, data->radius,
+            data->segments, task->color.current.word, task->blend, task->frame, mobLayout->layer, task->priority);
+    }
+    return r;
+}
+
+typedef struct CircleGradientTaskData {
+    float radius;
+    int segments;
+    LayoutColor centerColor;
+    LayoutColor edgeColor;
+} CircleGradientTaskData;
+
+extern "C" {
+int RenderTask_DrawCircleGradient(MobLayout *mobLayout, RenderTask *task)
+{
+    CircleGradientTaskData *data = (CircleGradientTaskData *)task->data;
+    int r = 1;
+    if (task->color.current.a) {
+        Mat4 matrix;
+        LayoutColor k0, k1;
+        memcpy(&matrix, &task->matrix, sizeof(Mat4));
+        RenderTask_ApplyCamera((Mat4A *)&matrix, task);
+        k0.word = data->centerColor.word;
+        k1.word = data->edgeColor.word;
+        k0.a = data->centerColor.a * (float)task->color.current.a / 255.0f;
+        k1.a = data->edgeColor.a * (float)task->color.current.a / 255.0f;
+        Gfx_DrawCircleGradient(matrix.m[12], matrix.m[13], task->scale[0].base, task->scale[1].base, data->radius,
+            data->segments, k0.word, k1.word, task->blend, task->frame, mobLayout->layer, task->priority);
     }
     return r;
 }
 }
 
-typedef struct Item {
-    char pad0[0x10];
-    int priority;
-    char pad14[0x1C - 0x14];
-    Rect *rect;
-    char pad20[0x38 - 0x20];
-    float baseX;
-    char pad3C[0x58 - 0x3C];
-    float baseY;
-} Item;
+typedef struct RingTaskData {
+    float radius;
+    float radius2;
+    int segments;
+} RingTaskData;
 
-int RenderTask_SetScissor(MobLayout *mobLayout, Item *item)
+int RenderTask_DrawRing(MobLayout *mobLayout, RenderTask *task)
+{
+    RingTaskData *data = (RingTaskData *)task->data;
+    int r = 1;
+    if (task->color.current.a) {
+        Mat4 matrix;
+        memcpy(&matrix, &task->matrix, sizeof(Mat4));
+        RenderTask_ApplyCamera((Mat4A *)&matrix, task);
+        Gfx_DrawRing(matrix.m[12], matrix.m[13], task->scale[0].base, task->scale[1].base, data->radius, data->radius2,
+            data->segments, task->color.current.word, task->blend, task->frame, mobLayout->layer, task->priority);
+    }
+    return r;
+}
+
+typedef struct RingGradientTaskData {
+    float radius;
+    float radius2;
+    int segments;
+    LayoutColor color1;
+    LayoutColor color2;
+} RingGradientTaskData;
+
+extern "C" {
+int RenderTask_DrawRingGradient(MobLayout *mobLayout, RenderTask *task)
+{
+    RingGradientTaskData *data = (RingGradientTaskData *)task->data;
+    int r = 1;
+    if (task->color.current.a) {
+        LayoutColor k0, k1;
+        Mat4A matrix;
+        memcpy(&matrix, &task->matrix, sizeof(Mat4A));
+        RenderTask_ApplyCamera(&matrix, task);
+        k0.word = data->color1.word;
+        k1.word = data->color2.word;
+        k0.a = data->color1.a * (float)task->color.current.a / 255.0f;
+        k1.a = data->color2.a * (float)task->color.current.a / 255.0f;
+        Gfx_DrawRingGradient(matrix.m[12], matrix.m[13], task->scale[0].base, task->scale[1].base, data->radius,
+            data->radius2, data->segments, k0.word, k1.word, task->blend, task->frame, mobLayout->layer,
+            task->priority);
+    }
+    return r;
+}
+}
+
+int RenderTask_SetScissor(MobLayout *mobLayout, RenderTask *item)
 {
     Rect rect;
-    Rect *src = item->rect;
+    Rect *src = (Rect *)item->data;
     rect.x = src->x;
     rect.y = src->y;
     rect.w = src->w;
     rect.h = src->h;
-    float x = item->baseX;
-    float y = item->baseY;
+    float x = item->position[0].base;
+    float y = item->position[1].base;
     GfxCmd_PushScissor(&rect, mobLayout->layer, item->priority, x, y);
     return 1;
 }
@@ -1043,32 +813,12 @@ void RenderTask_DrawLayout(void *mobLayout, void *mobPart)
     Layout_DrawFrame((MobLayout *)mobLayout, (MobPart *)mobPart, 0, 0, 0.0f, 0.0f);
 }
 
-struct Entry88 {
-    char pad0[0xC];
-    int flip;
-    int priority;
-    char pad14[0x170];
-
-    union {
-        int color;
-
-        struct {
-            unsigned char r, g, b, a;
-        } c;
-    } u;
-
-    char pad188[0x48];
-    float matrixX;
-    float matrixY;
-    char pad1D8[8];
-};
-
 int RenderTask_DrawPortrait(void *a0, RenderTask *renderTask)
 {
     if (renderTask->frame != -1) {
         MobLayout *res = (MobLayout *)LayoutRes_Get(0x20, 1);
-        Entry88 *part = &((Entry88 *)res->parts)[((int)renderTask->param)];
-        if (part->u.c.a) {
+        RenderTask *part = &((RenderTask *)res->parts)[(int)renderTask->param];
+        if (part->color.current.a) {
             int hi = renderTask->frame >> 16;
             int lo = renderTask->frame & 0xFFFF;
             int bg = hi;
@@ -1116,24 +866,24 @@ int RenderTask_DrawPortrait(void *a0, RenderTask *renderTask)
             TexRef *texRef = TexBank_GetImage(bg << 16);
             if (texRef) {
                 if (g_NamePlateLayer < 0)
-                    Gfx_DrawSprite(part->matrixX + (float)texRef->halfWidth, part->matrixY + (float)texRef->halfHeight,
-                        1.0f, 1.0f, 0.0f, part->u.color, renderTask->blend, part->flip, bg << 16, 0,
-                        part->priority + 5);
+                    Gfx_DrawSprite(part->matrix.m[12] + (float)texRef->halfWidth,
+                        part->matrix.m[13] + (float)texRef->halfHeight, 1.0f, 1.0f, 0.0f, part->color.current.word,
+                        renderTask->blend, part->flip, bg << 16, 0, part->priority + 5);
                 else
-                    Gfx_DrawSprite(part->matrixX + (float)texRef->halfWidth, part->matrixY + (float)texRef->halfHeight,
-                        1.0f, 1.0f, 0.0f, part->u.color, renderTask->blend, part->flip, bg << 16, g_NamePlateLayer,
-                        part->priority + 5);
+                    Gfx_DrawSprite(part->matrix.m[12] + (float)texRef->halfWidth,
+                        part->matrix.m[13] + (float)texRef->halfHeight, 1.0f, 1.0f, 0.0f, part->color.current.word,
+                        renderTask->blend, part->flip, bg << 16, g_NamePlateLayer, part->priority + 5);
             }
             texRef = TexBank_GetImage((hi << 16) | lo);
             if (texRef) {
                 if (g_NamePlateLayer < 0)
-                    Gfx_DrawSprite(part->matrixX + (float)texRef->halfWidth, part->matrixY + (float)texRef->halfHeight,
-                        1.0f, 1.0f, 0.0f, part->u.color, renderTask->blend, part->flip, (hi << 16) | lo, 0,
-                        part->priority + 5);
+                    Gfx_DrawSprite(part->matrix.m[12] + (float)texRef->halfWidth,
+                        part->matrix.m[13] + (float)texRef->halfHeight, 1.0f, 1.0f, 0.0f, part->color.current.word,
+                        renderTask->blend, part->flip, (hi << 16) | lo, 0, part->priority + 5);
                 else
-                    Gfx_DrawSprite(part->matrixX + (float)texRef->halfWidth, part->matrixY + (float)texRef->halfHeight,
-                        1.0f, 1.0f, 0.0f, part->u.color, renderTask->blend, part->flip, (hi << 16) | lo,
-                        g_NamePlateLayer, part->priority + 5);
+                    Gfx_DrawSprite(part->matrix.m[12] + (float)texRef->halfWidth,
+                        part->matrix.m[13] + (float)texRef->halfHeight, 1.0f, 1.0f, 0.0f, part->color.current.word,
+                        renderTask->blend, part->flip, (hi << 16) | lo, g_NamePlateLayer, part->priority + 5);
             }
         }
     }

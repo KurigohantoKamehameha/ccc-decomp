@@ -1,6 +1,7 @@
 #ifndef GAME_RENDER_TASK_H
 #define GAME_RENDER_TASK_H
 
+#include "game/mob.h"
 #include "game/vec.h"
 
 typedef struct TaskPosTrack {
@@ -34,9 +35,9 @@ typedef struct TaskWave {
 } TaskWave;
 
 typedef struct TaskColor {
-    int current;
-    int from;
-    int to;
+    LayoutColor current;
+    LayoutColor from;
+    LayoutColor to;
     int flags;
     int time;
     int duration;

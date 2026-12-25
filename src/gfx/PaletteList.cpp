@@ -9,6 +9,8 @@
 #include "game/palette_funcs.h"
 #include "game/palette_list_funcs.h"
 #include "game/palette_slot_funcs.h"
+#include "game/tex_ref.h"
+#include "game/texture.h"
 
 extern "C" {
 void __vec_delete(void *, int, int, void (*)(void *), int, int);
@@ -61,8 +63,6 @@ void PaletteList_Dtor(void *paletteList, int flag)
         Mem_Free(paletteList);
 }
 
-struct Hd;
-
 struct Base {
     static void *operator new(unsigned n) { return Mem_New(n); }
 
@@ -93,16 +93,6 @@ struct P3 : Base {
     P3() { Palette256x32_Ctor(this); }
 };
 
-struct T {
-    char p[12];
-    Hd *h;
-};
-
-struct E {
-    char p[20];
-    T *t;
-};
-
 inline PaletteListEntry *NewPool(int count)
 {
     PaletteListEntry *entry = 0;
@@ -117,7 +107,7 @@ inline PaletteListEntry *NewPool(int count)
 
 int PaletteList_CopyFromTextures(PaletteList *paletteList, void *entries, int count, unsigned char pooled)
 {
-    if (!((E *)entries) || count <= 0)
+    if (!entries || count <= 0)
         return 0;
     PaletteListEntry *entry;
     if (pooled)
@@ -129,8 +119,8 @@ int PaletteList_CopyFromTextures(PaletteList *paletteList, void *entries, int co
     paletteList->entries = (PaletteListEntry *)entry;
     paletteList->count = count;
     for (int i = 0; i < count; i++) {
-        Hd *header = ((E *)entries)[i].t->h;
-        int kind = Palette_GetKind((Palette *)header);
+        Palette *header = ((TexRef *)entries)[i].texture->palette;
+        int kind = Palette_GetKind(header);
         switch (kind) {
         case 0: {
             P0 *palette;

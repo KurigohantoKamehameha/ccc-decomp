@@ -128,7 +128,7 @@ void *TexPack_Load(const char *name, ActorTextures *actorTextures, unsigned char
             set->items[i].halfWidth = set->items[i].width >> 1;
             set->items[i].halfHeight = set->items[i].height >> 1;
             set->items[i].flags = 4;
-            set->items[i].texture = image;
+            set->items[i].texture = (Texture *)image;
         }
     }
     set->count = count;

@@ -13,24 +13,14 @@
 #include "game/tex_bank_funcs.h"
 #include "game/tex_bank_globals.h"
 #include "game/tex_ref.h"
+#include "game/texture.h"
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
-
-typedef struct Sub18 {
-    int flags;
-    char pad04[0x14];
-} Sub18;
-
-typedef struct Obj08 {
-    int id;
-    int count;
-    Sub18 *textures;
-} Obj08;
 
 int GfxCmd_Init(int bufferSize, int layerCount, int priorityCount)
 {
     int i;
-    Obj08 *bankEntry;
+    TexBankEntry *bankEntry;
     if (g_GfxCmdBuffer != 0) {
         return 0;
     }
@@ -42,15 +32,15 @@ int GfxCmd_Init(int bufferSize, int layerCount, int priorityCount)
     g_GfxCmdBufferUsed = 0;
     g_GfxLists = (GfxCmdList *)Mem_NewArray(layerCount * 8);
     for (i = 0; i < layerCount; i++) {
-        g_GfxLists[i].heads = (GfxCmd *)Mem_NewArray(priorityCount * 8);
-        g_GfxLists[i].tails = (GfxCmd **)Mem_NewArray(priorityCount * 4);
+        g_GfxLists[i].heads = (GfxCmdLink *)Mem_NewArray(priorityCount * 8);
+        g_GfxLists[i].tails = (GfxCmdLink **)Mem_NewArray(priorityCount * 4);
         memset(g_GfxLists[i].heads, 0, priorityCount * 8);
         memset(g_GfxLists[i].tails, 0, priorityCount * 4);
     }
     g_GfxBackLists = (GfxCmdList *)Mem_NewArray(layerCount * 8);
     for (i = 0; i < layerCount; i++) {
-        g_GfxBackLists[i].heads = (GfxCmd *)Mem_NewArray(priorityCount * 8);
-        g_GfxBackLists[i].tails = (GfxCmd **)Mem_NewArray(priorityCount * 4);
+        g_GfxBackLists[i].heads = (GfxCmdLink *)Mem_NewArray(priorityCount * 8);
+        g_GfxBackLists[i].tails = (GfxCmdLink **)Mem_NewArray(priorityCount * 4);
         memset(g_GfxBackLists[i].heads, 0, priorityCount * 8);
         memset(g_GfxBackLists[i].tails, 0, priorityCount * 4);
     }
@@ -62,11 +52,11 @@ int GfxCmd_Init(int bufferSize, int layerCount, int priorityCount)
         g_TexBankEntries[i].textures = (void *)0;
     }
     PrimFilter_InitBuffer();
-    bankEntry = (Obj08 *)TexBank_New(1, 4);
-    bankEntry->textures[0].flags = 2;
-    bankEntry->textures[1].flags = 2;
-    bankEntry->textures[2].flags = 2;
-    bankEntry->textures[3].flags = 0x20;
+    bankEntry = (TexBankEntry *)TexBank_New(1, 4);
+    ((TexRef *)bankEntry->textures)[0].flags = 2;
+    ((TexRef *)bankEntry->textures)[1].flags = 2;
+    ((TexRef *)bankEntry->textures)[2].flags = 2;
+    ((TexRef *)bankEntry->textures)[3].flags = 0x20;
     return 1;
 }
 
@@ -87,42 +77,27 @@ int GfxCmd_Push(GfxCmd *gfxCmd, int layer, int priority)
         int i = abs(priority);
         g_GfxBackLists[layer].tails[i]->next = gfxCmd;
         gfxCmd->next = 0;
-        g_GfxBackLists[layer].tails[i] = gfxCmd;
+        g_GfxBackLists[layer].tails[i] = (GfxCmdLink *)gfxCmd;
     } else {
         g_GfxLists[layer].tails[priority]->next = gfxCmd;
         gfxCmd->next = 0;
-        g_GfxLists[layer].tails[priority] = gfxCmd;
+        g_GfxLists[layer].tails[priority] = (GfxCmdLink *)gfxCmd;
     }
     return 1;
 }
 
-typedef struct Node {
-    int type;
-    struct Node *next;
-} Node;
-
-typedef struct Slot {
-    int pad;
-    Node *head;
-} Slot;
-
-typedef struct Bank {
-    Slot *slots;
-    int pad;
-} Bank;
-
 extern "C" {
-extern void (*g_GfxCmdHandlers[])(Node *);
+extern void (*g_GfxCmdHandlers[])(GfxCmd *);
 }
 
 void GfxCmd_RunLayer(int layer, int back)
 {
-    Bank *bank;
-    Node *node;
+    GfxCmdList *bank;
+    GfxCmd *node;
     int i;
-    bank = (Bank *)(back ? g_GfxBackLists : g_GfxLists);
+    bank = back ? g_GfxBackLists : g_GfxLists;
     for (i = 0; i < g_GfxPriorityCount; i++) {
-        for (node = bank[layer].slots[i].head; node; node = node->next) {
+        for (node = bank[layer].heads[i].next; node; node = node->next) {
             g_GfxCmdHandlers[node->type](node);
         }
     }
@@ -591,27 +566,14 @@ struct RunTiledImageVtx {
     float x, y, z;
 };
 
-struct Map {
+typedef struct TileMap {
     int w, h;
     short count, size;
     int fC;
     short *tiles;
-};
+} TileMap;
 
-struct Tex {
-    unsigned short fmt, order;
-    int f4, f8, fC;
-    char *data;
-    int f14;
-    Map *map;
-};
-
-struct Res {
-    int f0, f4;
-    Tex *tex;
-};
-
-struct Layer {
+typedef struct GfxTiledImageCmd {
     char pad0[8];
     float ox, oy;
     int flags;
@@ -623,7 +585,7 @@ struct Layer {
     Vec3 b;
     char pad4C[0xC];
     Vec3 c;
-};
+} GfxTiledImageCmd;
 
 struct R2 {
     Vec2WA a, b;
@@ -641,7 +603,7 @@ inline void Normalize(Vec2WA &o, const Vec2WA &v)
     Normalize(t, v);                                                                                                   \
     v = t;
 
-int GfxCmd_RunTiledImage(Layer *layer)
+int GfxCmd_RunTiledImage(GfxTiledImageCmd *layer)
 {
     Vec2 d;
     Vec2WA v;
@@ -663,12 +625,12 @@ int GfxCmd_RunTiledImage(Layer *layer)
     TexRef *texRef = (TexRef *)Gfx_UseTexture(layer->id);
     if (!texRef)
         return 0;
-    Map *map = ((Res *)texRef->texture)->tex->map;
-    char *data = ((Res *)texRef->texture)->tex->data;
+    TileMap *map = (TileMap *)texRef->texture->image->palette;
+    char *data = (char *)texRef->texture->image->data;
     RunTiledImageVtx *verts = (RunTiledImageVtx *)sceGuGetMemory(map->count * 64);
     int bytes;
     int tileSize = map->size;
-    switch (((Res *)texRef->texture)->tex->fmt) {
+    switch (texRef->texture->image->format) {
     case 4:
         bytes = (tileSize >> 1) * tileSize;
         break;
@@ -704,7 +666,7 @@ int GfxCmd_RunTiledImage(Layer *layer)
     ux = ax / map->w;
     n = 0;
     sceGuTexFlush();
-    sceGuTexMode(((Res *)texRef->texture)->tex->fmt, 0, 0, ((Res *)texRef->texture)->tex->order);
+    sceGuTexMode(texRef->texture->image->format, 0, 0, texRef->texture->image->swizzled);
     sceGuColor(layer->color);
     int flags = layer->flags;
     if ((flags & 3) == 3) {

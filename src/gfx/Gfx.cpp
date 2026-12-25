@@ -11,11 +11,13 @@
 #include "game/libc_funcs.h"
 #include "game/palette.h"
 #include "game/psp_funcs.h"
+#include "game/rect.h"
 #include "game/render_queue_funcs.h"
 #include "game/render_queue_globals.h"
 #include "game/tex_bank_funcs.h"
 #include "game/tex_ref.h"
 #include "game/tex_ref_funcs.h"
+#include "game/texture.h"
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
 
@@ -36,18 +38,14 @@ extern int D_08A29810[1];
 void *func_089966EC(int, int);
 }
 
-struct Rc {
-    int x, y, w, h;
-};
-
 void Gfx_PushScissorRect(int layer, int priority, float dx, float dy, float height, float width)
 {
-    struct Rc r;
+    Rect r;
     r.x = 0;
     r.y = 0;
     r.w = (int)width;
     r.h = (int)height;
-    GfxCmd_PushScissor((Rect *)&r, layer, priority, dx, dy);
+    GfxCmd_PushScissor(&r, layer, priority, dx, dy);
 }
 
 void Gfx_PushScreenScissor(void *layer, void *priority)
@@ -455,22 +453,12 @@ int Gfx_DrawTriangle(
     return 0;
 }
 
-struct TexInfo {
-    char pad0[0x14];
-    unsigned int flags;
-};
-
-struct TexSet {
-    char pad0[8];
-    TexInfo *info;
-};
-
 int Gfx_DrawSprite(int color, int blend, int flip, int tex, int layer, int priority, float x, float y, float scaleX,
     float scaleY, float rotation)
 {
     TexRef *texture = TexBank_GetImage(tex);
     GfxQuadCmd *cmd;
-    if (texture == 0 || (((TexSet *)texture->texture)->info->flags & 1) == 0)
+    if (texture == 0 || (texture->texture->image->flags & 1) == 0)
         return 0;
     cmd = (GfxQuadCmd *)GfxCmd_New(0x80);
     if (cmd) {
@@ -507,21 +495,11 @@ int Gfx_DrawSprite(int color, int blend, int flip, int tex, int layer, int prior
     return 0;
 }
 
-struct C {
-    char p[0x14];
-    unsigned int flags;
-};
-
-struct B {
-    char p[8];
-    struct C *image;
-};
-
 int Gfx_DrawTiledImage(float x, float y, TexColorVertex *src, int blend, int flip, int id, int layer, int priority)
 {
     struct TexRef *texture = TexBank_GetImage(id);
     struct GfxQuadCmd *cmd;
-    if (!texture || !(((struct B *)texture->texture)->image->flags & 1))
+    if (!texture || !(texture->texture->image->flags & 1))
         return 0;
     cmd = (GfxQuadCmd *)GfxCmd_New(0x80);
     if (!cmd)
@@ -565,11 +543,6 @@ void Gfx_FlipQuad(TexColorVertex *texColorVertex, int mode)
     }
 }
 
-typedef struct Tex {
-    int pad0[3];
-    Palette *clut;
-} Tex;
-
 #define LUM(r, g, b) ((r) * 0.299f + (g) * 0.587f + (b) * 0.114f)
 #define MIX(from, to) ((from) + ((to) - (from)) * g_RecolorColor.r / 255)
 #define MIXF(from, to) ((from) + ((to) - (from)) * g_RecolorColor.r / 255.0f)
@@ -580,13 +553,13 @@ typedef struct Tex {
 void Gfx_RecolorClut(void *tex, int mode, void *dst, void *src)
 {
     int r, g, b;
-    switch (((Tex *)tex)->clut->format) {
+    switch (((Texture *)tex)->palette->format) {
     case 3: {
         Rgba *color = (Rgba *)src;
         Rgba *d = (Rgba *)dst;
         switch (g_RecolorMode) {
         case 1:
-            for (int i = 0; i < ((Tex *)tex)->clut->count; i++) {
+            for (int i = 0; i < ((Texture *)tex)->palette->count; i++) {
                 if (color[i].r == 0 && color[i].g == 0xFF && color[i].b == 0) {
                     ((int *)d)[i] = 0;
                 } else {
@@ -598,7 +571,7 @@ void Gfx_RecolorClut(void *tex, int mode, void *dst, void *src)
             }
             break;
         case 2:
-            for (int i = 0; i < ((Tex *)tex)->clut->count; i++) {
+            for (int i = 0; i < ((Texture *)tex)->palette->count; i++) {
                 r = color[i].r;
                 g = color[i].g;
                 b = color[i].b;
@@ -618,7 +591,7 @@ void Gfx_RecolorClut(void *tex, int mode, void *dst, void *src)
             break;
         case 3: {
             Rgba c;
-            for (int i = 0; i < ((Tex *)tex)->clut->count; i++) {
+            for (int i = 0; i < ((Texture *)tex)->palette->count; i++) {
                 r = color[i].r;
                 g = color[i].g;
                 b = color[i].b;
@@ -642,14 +615,14 @@ void Gfx_RecolorClut(void *tex, int mode, void *dst, void *src)
         short *d = (short *)dst;
         switch (g_RecolorMode) {
         case 1:
-            for (int i = 0; i < ((Tex *)tex)->clut->count; i++) {
+            for (int i = 0; i < ((Texture *)tex)->palette->count; i++) {
                 d[i] = (s[i] == 0x83E0 || s[i] == 0x3E0)
                            ? 0
                            : P5551(g_RecolorColor.b, g_RecolorColor.g, g_RecolorColor.r, s[i] >> 15 & 1);
             }
             break;
         case 2:
-            for (int i = 0; i < ((Tex *)tex)->clut->count; i++) {
+            for (int i = 0; i < ((Texture *)tex)->palette->count; i++) {
                 if (s[i] == 0x83E0 || s[i] == 0x3E0) {
                     d[i] = 0;
                 } else {
@@ -668,7 +641,7 @@ void Gfx_RecolorClut(void *tex, int mode, void *dst, void *src)
             }
             break;
         case 3:
-            for (int i = 0; i < ((Tex *)tex)->clut->count; i++) {
+            for (int i = 0; i < ((Texture *)tex)->palette->count; i++) {
                 if (s[i] == 0x83E0 || s[i] == 0x3E0) {
                     d[i] = 0;
                 } else {
@@ -688,12 +661,12 @@ void Gfx_RecolorClut(void *tex, int mode, void *dst, void *src)
         short *d = (short *)dst;
         switch (g_RecolorMode) {
         case 1:
-            for (int i = 0; i < ((Tex *)tex)->clut->count; i++) {
+            for (int i = 0; i < ((Texture *)tex)->palette->count; i++) {
                 d[i] = (s[i] == 0x7E0) ? 0 : P565(g_RecolorColor.b, g_RecolorColor.g, g_RecolorColor.r);
             }
             break;
         case 2:
-            for (int i = 0; i < ((Tex *)tex)->clut->count; i++) {
+            for (int i = 0; i < ((Texture *)tex)->palette->count; i++) {
                 if (s[i] == 0x7E0) {
                     d[i] = 0;
                 } else {
@@ -712,7 +685,7 @@ void Gfx_RecolorClut(void *tex, int mode, void *dst, void *src)
             }
             break;
         case 3:
-            for (int i = 0; i < ((Tex *)tex)->clut->count; i++) {
+            for (int i = 0; i < ((Texture *)tex)->palette->count; i++) {
                 if (s[i] == 0x7E0) {
                     d[i] = 0;
                 } else {
@@ -732,14 +705,14 @@ void Gfx_RecolorClut(void *tex, int mode, void *dst, void *src)
         unsigned short *d = (unsigned short *)dst;
         switch (g_RecolorMode) {
         case 1:
-            for (int i = 0; i < ((Tex *)tex)->clut->count; i++) {
+            for (int i = 0; i < ((Texture *)tex)->palette->count; i++) {
                 d[i] = (s[i] == 0xF0F0 || s[i] == 0xF0)
                            ? 0
                            : P4444(g_RecolorColor.r, g_RecolorColor.g, g_RecolorColor.b, (s[i] >> 12 & 0xF) << 4);
             }
             break;
         case 2:
-            for (int i = 0; i < ((Tex *)tex)->clut->count; i++) {
+            for (int i = 0; i < ((Texture *)tex)->palette->count; i++) {
                 if (s[i] == 0xF0F0 || s[i] == 0xF0) {
                     d[i] = 0;
                 } else {
@@ -758,7 +731,7 @@ void Gfx_RecolorClut(void *tex, int mode, void *dst, void *src)
             }
             break;
         case 3:
-            for (int i = 0; i < ((Tex *)tex)->clut->count; i++) {
+            for (int i = 0; i < ((Texture *)tex)->palette->count; i++) {
                 if (s[i] == 0xF0F0 || s[i] == 0xF0) {
                     d[i] = 0;
                 } else {
@@ -806,13 +779,13 @@ void Gfx_BindTexture(TexRef *texRef, int mode, int arg2)
                 void *buffer = func_089966EC(0x10, TexRef_GetClutSize(texRef));
                 if (buffer) {
                     if (texRef->flags & 4)
-                        Gfx_RecolorClut(((Tex *)texRef->texture), 0xFF, buffer, ((Tex *)texRef->texture)->clut->colors);
-                    sceGuClutMode(((Tex *)texRef->texture)->clut->format, 0, 0xFF, 0);
+                        Gfx_RecolorClut(texRef->texture, 0xFF, buffer, texRef->texture->palette->colors);
+                    sceGuClutMode(texRef->texture->palette->format, 0, 0xFF, 0);
                     sceGuClutLoad(TexRef_GetClutBlocks(texRef), buffer);
                 }
             } else {
-                sceGuClutMode(((Tex *)texRef->texture)->clut->format, 0, 0xFF, mode & 0xFF);
-                sceGuClutLoad(TexRef_GetClutBlocks(texRef), ((Tex *)texRef->texture)->clut->colors);
+                sceGuClutMode(texRef->texture->palette->format, 0, 0xFF, mode & 0xFF);
+                sceGuClutLoad(TexRef_GetClutBlocks(texRef), texRef->texture->palette->colors);
             }
         } else if (!(texRef->flags & 2)) {
             if (texRef->flags & 1) {

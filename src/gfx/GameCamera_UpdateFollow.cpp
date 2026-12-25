@@ -1,3 +1,4 @@
+#include "game/camera_params.h"
 #include "game/vec.h"
 #include "game/actor_funcs.h"
 #include "game/angle_funcs.h"
@@ -43,16 +44,8 @@ struct GameCamera {
     float EyeHeight() const { return eyeHeight; }
 };
 
-struct Pd {
-    char pad0[0x3C];
-    int pressed6;
-    char pad40[0x4];
-    int pressed7;
-};
-
-struct Tm {
-    char pad0[0xC];
-    float fC;
+struct Fv {
+    float v[4];
 };
 
 extern "C" {
@@ -80,10 +73,6 @@ inline void Set(Pos3W &o, const Pos3W &b, float y)
     o = b;
     o.y = y;
 }
-
-struct Fv {
-    float v[4];
-};
 
 inline unsigned char Off(int v)
 {
@@ -141,20 +130,20 @@ extern "C" void GameCamera_UpdateFollow(GameCamera *cam)
             int dir = 1;
             if (g_Save.config.cameraReversed)
                 dir = -1;
-            if (Off(((Pd *)&g_Pad)->pressed7) && Off(((Pd *)&g_Pad)->pressed6)) {
+            if (Off(g_Pad.btn[7].pressed) && Off(g_Pad.btn[6].pressed)) {
                 cam->goalYaw = yaw + 3.1415927f;
                 cam->flags |= 4;
                 cam->flags |= 0x200;
             } else {
-                if (Off(((Pd *)&g_Pad)->pressed7)) {
-                    cam->smoothYaw -= ((Tm *)g_CameraParams)->fC * 0.017453292f * (float)dir;
+                if (Off(g_Pad.btn[7].pressed)) {
+                    cam->smoothYaw -= g_CameraParams->fieldTurnSpeed * 0.017453292f * (float)dir;
                     if (cam->smoothYaw <= -6.2831855f)
                         cam->smoothYaw += 6.2831855f;
                     cam->flags &= ~4;
                     cam->flags |= 0x200;
                 }
-                if (Off(((Pd *)&g_Pad)->pressed6)) {
-                    cam->smoothYaw += ((Tm *)g_CameraParams)->fC * 0.017453292f * (float)dir;
+                if (Off(g_Pad.btn[6].pressed)) {
+                    cam->smoothYaw += g_CameraParams->fieldTurnSpeed * 0.017453292f * (float)dir;
                     if (cam->smoothYaw >= 6.2831855f)
                         cam->smoothYaw -= 6.2831855f;
                     cam->flags &= ~4;

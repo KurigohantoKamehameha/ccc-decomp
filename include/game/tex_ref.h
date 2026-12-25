@@ -3,13 +3,15 @@
 
 #include "game/vec.h"
 
+typedef struct Texture Texture;
+
 typedef struct TexRef {
     int flags;
     int width;
     int height;
     int halfWidth;
     int halfHeight;
-    void *texture;
+    Texture *texture;
 } TexRef;
 
 #endif
