@@ -93,12 +93,6 @@ int Atrac_Open(Atrac *atrac, int arg1)
     return 0;
 }
 
-struct S {
-    char pad[0x34];
-    void *binder;
-    int memFile;
-};
-
 template <class T> struct R {
     T *p;
 
@@ -107,11 +101,10 @@ template <class T> struct R {
 
 void Atrac_CloseFile(Atrac *atrac)
 {
-    S *s = (S *)atrac;
-    if (!s->memFile) {
-        R<S> r(s);
-        File_WaitClose((int)r.p->binder);
-        func_0897AC98(r.p->binder);
+    if (!atrac->memFile) {
+        R<Atrac> r(atrac);
+        File_WaitClose(r.p->binder);
+        func_0897AC98((void *)r.p->binder);
     }
 }
 

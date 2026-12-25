@@ -31,33 +31,20 @@ int At3_Init(void)
 
 int At3_Shutdown(void)
 {
-    int *outputPtr;
-    int *streamPtr;
-    int *threadPtr;
-    int thread;
-    int index;
-
-    index = 0;
-    threadPtr = (int *)&g_At3Threads;
-    streamPtr = (int *)&g_At3StreamBuffers;
-    outputPtr = (int *)&g_At3OutputBuffers;
+    int index = 0;
     do {
-        thread = *threadPtr;
-        if (thread > 0) {
-            sceKernelWaitThreadEnd(thread, 0);
+        if (g_At3Threads[index] > 0) {
+            sceKernelWaitThreadEnd(g_At3Threads[index], 0);
         }
-        if (*streamPtr != 0) {
-            Heap_FreeOrFail(Heap_Get(0), (void *)(*streamPtr));
-            *streamPtr = 0;
+        if (g_At3StreamBuffers[index] != 0) {
+            Heap_FreeOrFail(Heap_Get(0), g_At3StreamBuffers[index]);
+            g_At3StreamBuffers[index] = 0;
         }
-        if (*outputPtr != 0) {
-            Heap_FreeOrFail(Heap_Get(0), (void *)(*outputPtr));
-            *outputPtr = 0;
+        if (g_At3OutputBuffers[index] != 0) {
+            Heap_FreeOrFail(Heap_Get(0), g_At3OutputBuffers[index]);
+            g_At3OutputBuffers[index] = 0;
         }
         index += 1;
-        threadPtr = (int *)((signed char *)threadPtr + 4);
-        streamPtr = (int *)((signed char *)streamPtr + 4);
-        outputPtr = (int *)((signed char *)outputPtr + 4);
     } while (index < 2);
     return 0;
 }

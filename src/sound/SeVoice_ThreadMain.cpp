@@ -4,13 +4,7 @@
 #include "game/se_voice_globals.h"
 
 extern "C" {
-struct SndSys {
-    unsigned int h00;
-    int h04;
-    SeVoice ch[32];
-};
-
-static SndSys *g_SeVoices;
+static SeVoices *g_SeVoices;
 
 void func_0899B564(void *);
 void func_08999F68(int, int, int, void *);
@@ -38,36 +32,36 @@ int SeVoice_ThreadMain(void)
         for (i = 0; i < 32; i++) {
             unsigned int state, flags;
             int timer, volume, changed;
-            if (!g_SeVoices->ch[i].used)
+            if (!g_SeVoices->voices[i].used)
                 continue;
-            state = g_SeVoices->ch[i].fade;
+            state = g_SeVoices->voices[i].fade;
             flags = state >> 16;
             timer = state & 0xFFFF;
             changed = 0;
             volume = 0;
             if (flags & 2) {
-                volume =
-                    LerpU8(g_SeVoices->ch[i].startVolume, g_SeVoices->ch[i].targetVolume, g_SeVoices->ch[i].current);
+                volume = LerpU8(g_SeVoices->voices[i].startVolume, g_SeVoices->voices[i].targetVolume,
+                    g_SeVoices->voices[i].current);
                 changed = 1;
             } else if (flags & 4) {
-                volume =
-                    LerpU8(g_SeVoices->ch[i].startVolume, g_SeVoices->ch[i].targetVolume, g_SeVoices->ch[i].current);
+                volume = LerpU8(g_SeVoices->voices[i].startVolume, g_SeVoices->voices[i].targetVolume,
+                    g_SeVoices->voices[i].current);
                 changed = 1;
             }
             if (flags & 3) {
-                volume =
-                    LerpU8(g_SeVoices->ch[i].startVolume, g_SeVoices->ch[i].targetVolume, g_SeVoices->ch[i].current);
+                volume = LerpU8(g_SeVoices->voices[i].startVolume, g_SeVoices->voices[i].targetVolume,
+                    g_SeVoices->voices[i].current);
                 changed = 1;
             }
             if (!changed)
                 continue;
-            g_SeVoices->ch[i].current += g_SeVoices->ch[i].step;
+            g_SeVoices->voices[i].current += g_SeVoices->voices[i].step;
             timer--;
-            g_SeVoices->ch[i].current = ClampF(g_SeVoices->ch[i].current, 0.0f, 1.0f);
-            SeVoice_SetVolume(g_SeVoices->ch[i].serial, volume);
+            g_SeVoices->voices[i].current = ClampF(g_SeVoices->voices[i].current, 0.0f, 1.0f);
+            SeVoice_SetVolume(g_SeVoices->voices[i].serial, volume);
             if (timer < 0) {
                 if (flags & 4) {
-                    Sound_StopNote(g_SeVoices->ch[i].serial, 0);
+                    Sound_StopNote(g_SeVoices->voices[i].serial, 0);
                 }
                 flags = 8;
             }
@@ -76,7 +70,7 @@ int SeVoice_ThreadMain(void)
                 if (neg)
                     timer = 0;
             }
-            g_SeVoices->ch[i].fade = (flags << 16) | timer;
+            g_SeVoices->voices[i].fade = (flags << 16) | timer;
         }
     }
     sceKernelExitThread(0);
