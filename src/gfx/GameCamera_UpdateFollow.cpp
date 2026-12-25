@@ -1,5 +1,7 @@
 #include "game/vec.h"
 #include "game/actor_funcs.h"
+#include "game/angle_funcs.h"
+#include "game/bg_field_funcs.h"
 #include "game/save.h"
 #include "game/vec_copy.h"
 #include "game/game_flags.h"
@@ -54,9 +56,6 @@ struct Tm {
 };
 
 extern "C" {
-float Angle_AbsDiffRad(float, float);
-void *BgField_GetCollision(void);
-void *BgField_GetCollisionList(void);
 extern const double D_089B0360, D_089B0368;
 }
 

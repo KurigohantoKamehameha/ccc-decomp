@@ -748,7 +748,7 @@ int BgField_GetShadowSeen(void)
     return ((int)p->shadowSeen);
 }
 
-void *BgField_GetCollisionList(int a)
+void *BgField_GetCollisionList(void)
 {
     BgField *p = (BgField *)BgField_Get();
     if (!p)

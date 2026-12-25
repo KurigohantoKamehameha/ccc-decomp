@@ -1,4 +1,6 @@
 #include "game/vec_copy.h"
+#include "game/effect_funcs.h"
+#include "game/effect_system_funcs.h"
 #include "game/vec.h"
 #include "game/script.h"
 #include "game/effect.h"
@@ -71,17 +73,11 @@ struct Cam {
 
 extern "C" Cam g_ScriptContext;
 
-extern "C" void EffectSystem_ResetEffects(void);
-extern "C" void EffectSystem_SetPaused(unsigned char a);
 extern "C" void FieldEffect_Add(void);
-extern "C" EffectView *EffectSystem_CreateWithCallback(int id, int a, void (*cb)(void));
-extern "C" void Effect_ApplySpawnParams(EffectView *t);
-extern "C" int Effect_CreateWithRange(int a, int b, int *pc);
 extern "C" void FieldEffect_FollowActorAlways(void);
 extern "C" void FieldEffect_FollowActor(void);
 extern "C" void FieldEffect_FollowObj(void);
 extern "C" void FieldEffect_UpdateTimeScale(void);
-extern "C" void Effect_Delete(void *a);
 extern "C" void FieldEffect_DeleteById(int a);
 extern "C" void FieldEffect_DeleteByKey2(int a);
 extern "C" void FieldEffect_SetScaleById(int a, float f);
@@ -90,11 +86,9 @@ extern "C" void FieldEffect_SpawnWithAlpha(int a);
 extern "C" EffectView *FieldEffect_Attach(Pl *p, int a, int b, int c, float f);
 extern "C" EffectView *FieldEffect_FindById(int a);
 extern "C" EffectView *FieldEffect_FindByKey2(int a);
-extern "C" void Effect_RequestEnd(EffectView *m);
-extern "C" void Effect_ClearTracksOf(EffectView *m);
 extern "C" void FieldEffect_DeleteFirstByActor(int *name, int a);
 #define C g_ScriptContext
-#define F(k) (((float *)s->pc)[k])
+#define F(k) (((float *)script->pc)[k])
 
 inline void Scale(Mat *m, const Vec4A *v)
 {
@@ -106,58 +100,59 @@ inline void Scale(Mat *m, const Vec4A *v)
     Vfpu_Mat4Mul(m, m, &sm);
 }
 
-int *ScriptOp_1E(Script *s)
+int *ScriptOp_1E(Script *script)
 {
     int *a;
     int *b;
     int *c;
     float *fb;
-    int *pc = s->pc;
+    int *pc = script->pc;
     switch ((pc[0] >> 8) & 0xFF) {
     case 2:
         EffectSystem_ResetEffects();
-        s->pc += 1;
+        script->pc += 1;
         break;
     case 3:
-        s->pc = Script_ReadOpOperand(s, pc, &a);
-        EffectSystem_SetPaused(*a != 0);
+        script->pc = Script_ReadOpOperand(script, pc, &a);
+        EffectSystem_SetPaused((unsigned char)(*a != 0));
         break;
     case 4: {
         EffectView *t;
-        s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
-        s->pc = Script_ReadOperand(s, s->pc, &c);
-        t = EffectSystem_CreateWithCallback(*a << 24 | *b << 12 | *c, 1, FieldEffect_Add);
+        script->pc = Script_ReadOpOperands2(script, pc, &a, &b);
+        script->pc = Script_ReadOperand(script, script->pc, &c);
+        t = (EffectView *)EffectSystem_CreateWithCallback(
+            *a << 24 | *b << 12 | *c, 1, (unsigned char *)FieldEffect_Add);
         if (t) {
             Effect_ApplySpawnParams(t);
         }
-        s->res = (int)t;
-        s->res2 = (int)t;
+        script->res = (int)t;
+        script->res2 = (int)t;
         break;
     }
     case 5: {
-        int *p = Script_ReadOpOperand(s, pc, &a);
+        int *p = Script_ReadOpOperand(script, pc, &a);
         int r;
-        s->pc = p;
-        r = Effect_CreateWithRange(*a, 0, p);
-        s->res = r;
-        s->res2 = r;
-        s->pc += 2;
+        script->pc = p;
+        r = (int)Effect_CreateWithRange(*a, 0, (Vec2 *)p);
+        script->res = r;
+        script->res2 = r;
+        script->pc += 2;
         break;
     }
     case 6:
         ScreenBreak_Start(0);
-        s->pc += 1;
+        script->pc += 1;
         break;
     case 7: {
         void *ac;
         int *p;
         int n;
-        s->pc = Script_ReadOpOperand(s, pc, &a);
-        s->res = 0;
-        s->res2 = 0;
-        ac = Actor_FindByName((const char *)s->pc);
+        script->pc = Script_ReadOpOperand(script, pc, &a);
+        script->res = 0;
+        script->res2 = 0;
+        ac = Actor_FindByName((const char *)script->pc);
         if (ac) {
-            EffectView *t = EffectSystem_CreateWithCallback(*a, 1, FieldEffect_Add);
+            EffectView *t = (EffectView *)EffectSystem_CreateWithCallback(*a, 1, (unsigned char *)FieldEffect_Add);
             if (t) {
                 Effect_ApplySpawnParams(t);
                 if (*a == 0x11F4000) {
@@ -168,19 +163,19 @@ int *ScriptOp_1E(Script *s)
                     t->updateArg = ac;
                 }
             }
-            s->res = (int)t;
-            s->res2 = (int)t;
+            script->res = (int)t;
+            script->res2 = (int)t;
         }
-        pc = s->pc;
+        pc = script->pc;
         n = strlen((const char *)pc) + 1;
-        s->pc = pc + ((n + 3) & ~3) / 4;
+        script->pc = pc + ((n + 3) & ~3) / 4;
         break;
     }
     case 8: {
         void *ac;
-        s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
-        s->res = 0;
-        s->res2 = 0;
+        script->pc = Script_ReadOpOperands2(script, pc, &a, &b);
+        script->res = 0;
+        script->res2 = 0;
         ac = 0;
         if (*b) {
             if (C.player)
@@ -188,7 +183,7 @@ int *ScriptOp_1E(Script *s)
         } else
             ac = C.player;
         if (ac) {
-            EffectView *t = EffectSystem_CreateWithCallback(*a, 1, FieldEffect_Add);
+            EffectView *t = (EffectView *)EffectSystem_CreateWithCallback(*a, 1, (unsigned char *)FieldEffect_Add);
             if (t) {
                 Effect_ApplySpawnParams(t);
                 if (*a == 0x11F4000) {
@@ -199,31 +194,31 @@ int *ScriptOp_1E(Script *s)
                     t->updateArg = ac;
                 }
             }
-            s->res = (int)t;
-            s->res2 = (int)t;
+            script->res = (int)t;
+            script->res2 = (int)t;
         }
         break;
     }
     case 9: {
-        int *p = Script_ReadOpOperand(s, pc, &a);
+        int *p = Script_ReadOpOperand(script, pc, &a);
         int r;
-        s->pc = p;
-        r = Effect_CreateWithRange(*a, 1, p);
-        s->res = r;
-        s->res2 = r;
-        s->pc += 2;
+        script->pc = p;
+        r = (int)Effect_CreateWithRange(*a, 1, (Vec2 *)p);
+        script->res = r;
+        script->res2 = r;
+        script->pc += 2;
         break;
     }
     case 10:
         ScreenBreak_FadeOut();
-        s->pc += 1;
+        script->pc += 1;
         break;
     case 11:
-        s->pc = Script_ReadOpOperand(s, pc, &a);
-        s->res = 0;
-        s->res2 = 0;
+        script->pc = Script_ReadOpOperand(script, pc, &a);
+        script->res = 0;
+        script->res2 = 0;
         if (C.obj) {
-            EffectView *t = EffectSystem_CreateWithCallback(*a, 1, FieldEffect_Add);
+            EffectView *t = (EffectView *)EffectSystem_CreateWithCallback(*a, 1, (unsigned char *)FieldEffect_Add);
             if (t) {
                 Obj *o;
                 Effect_ApplySpawnParams(t);
@@ -231,44 +226,44 @@ int *ScriptOp_1E(Script *s)
                 t->updateCallback = (void *)FieldEffect_FollowObj;
                 t->updateArg = o;
             }
-            s->res = (int)t;
-            s->res2 = (int)t;
+            script->res = (int)t;
+            script->res2 = (int)t;
         }
         break;
     case 12:
-        s->pc = Script_ReadOpOperand(s, pc, &a);
+        script->pc = Script_ReadOpOperand(script, pc, &a);
         if ((void *)*a)
-            Effect_Delete((void *)*a);
+            Effect_Delete((Effect *)((void *)*a));
         break;
     case 13: {
         EffectView *t;
-        s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
-        t = EffectSystem_CreateWithCallback(*a, 1, FieldEffect_Add);
+        script->pc = Script_ReadOpOperands2(script, pc, &a, &b);
+        t = (EffectView *)EffectSystem_CreateWithCallback(*a, 1, (unsigned char *)FieldEffect_Add);
         if (t) {
             Effect_ApplySpawnParams(t);
             int *x = b;
             t->updateCallback = (void *)FieldEffect_UpdateTimeScale;
             t->updateArg = x;
         }
-        s->res = (int)t;
-        s->res2 = (int)t;
+        script->res = (int)t;
+        script->res2 = (int)t;
         break;
     }
     case 14:
-        s->pc = Script_ReadOpOperand(s, pc, &a);
-        s->res = 0;
-        s->res2 = 0;
+        script->pc = Script_ReadOpOperand(script, pc, &a);
+        script->res = 0;
+        script->res2 = 0;
         if (C.player) {
-            EffectView *t = EffectSystem_CreateWithCallback(*a, 1, FieldEffect_Add);
+            EffectView *t = (EffectView *)EffectSystem_CreateWithCallback(*a, 1, (unsigned char *)FieldEffect_Add);
             if (t) {
                 Effect_ApplySpawnParams(t);
             }
-            s->res = (int)t;
-            s->res2 = (int)t;
+            script->res = (int)t;
+            script->res2 = (int)t;
         }
         break;
     case 15:
-        s->pc = Script_ReadOpOperand(s, pc, &a);
+        script->pc = Script_ReadOpOperand(script, pc, &a);
         if (C.flags & 0x10) {
             FieldEffect_DeleteByKey2(*a);
             C.flags &= ~0x10;
@@ -277,7 +272,7 @@ int *ScriptOp_1E(Script *s)
         }
         break;
     case 16:
-        s->pc = Script_ReadOpOperands2(s, pc, &a, (int **)&fb);
+        script->pc = Script_ReadOpOperands2(script, pc, &a, (int **)&fb);
         if (C.flags & 0x10) {
             FieldEffect_SetScaleByKey2(*a, *fb);
             C.flags &= ~0x10;
@@ -286,28 +281,28 @@ int *ScriptOp_1E(Script *s)
         }
         break;
     case 17:
-        s->pc = Script_ReadOpOperand(s, pc, &a);
+        script->pc = Script_ReadOpOperand(script, pc, &a);
         FieldEffect_SpawnWithAlpha(*a);
         break;
     case 18: {
-        int x = s->pc[1];
-        int y = s->pc[2];
-        int z = s->pc[3];
-        s->res = 0;
-        s->res2 = 0;
+        int x = script->pc[1];
+        int y = script->pc[2];
+        int z = script->pc[3];
+        script->res = 0;
+        script->res2 = 0;
         if (C.player) {
             EffectView *t = FieldEffect_Attach(C.player, x, y, z, -1.0f);
             if (t) {
                 Effect_ApplySpawnParams(t);
             }
-            s->res = (int)t;
-            s->res2 = (int)t;
+            script->res = (int)t;
+            script->res2 = (int)t;
         }
-        s->pc += 4;
+        script->pc += 4;
         break;
     }
     case 100:
-        s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
+        script->pc = Script_ReadOpOperands2(script, pc, &a, &b);
         C.flags &= ~3;
         switch (*a) {
         case 0:
@@ -527,10 +522,10 @@ int *ScriptOp_1E(Script *s)
             }
             break;
         }
-        s->pc += 3;
+        script->pc += 3;
         break;
     case 101:
-        s->pc = Script_ReadOpOperands2(s, pc, &a, &b);
+        script->pc = Script_ReadOpOperands2(script, pc, &a, &b);
         switch (*a) {
         case 0:
             C.rot.x = F(0) * 0.017453292f;
@@ -563,13 +558,13 @@ int *ScriptOp_1E(Script *s)
             }
             break;
         }
-        s->pc += 3;
+        script->pc += 3;
         break;
     case 102: {
-        void *ac = Actor_FindByName((const char *)(s->pc + 1));
-        int *p = s->pc;
+        void *ac = Actor_FindByName((const char *)(script->pc + 1));
+        int *p = script->pc;
         int n = strlen((const char *)(p + 1)) + 1;
-        s->pc = (int *)((char *)p + ((((n + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
+        script->pc = (int *)((char *)p + ((((n + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
         if (ac) {
             C.flags &= ~3;
             C.pos.x = ((Pl *)ac)->pos.x + F(0);
@@ -577,18 +572,18 @@ int *ScriptOp_1E(Script *s)
             C.pos.z = ((Pl *)ac)->pos.z + F(2);
             C.flags |= 1;
         }
-        s->pc += 3;
+        script->pc += 3;
         break;
     }
     case 103: {
         Obj *o;
         int *p;
         int n;
-        s->pc = Script_ReadOpOperand(s, pc, &a);
-        o = (Obj *)FieldObj_FindByName((const char *)s->pc, *a);
-        pc = s->pc;
+        script->pc = Script_ReadOpOperand(script, pc, &a);
+        o = (Obj *)FieldObj_FindByName((const char *)script->pc, *a);
+        pc = script->pc;
         n = strlen((const char *)pc) + 1;
-        s->pc = pc + ((n + 3) & ~3) / 4;
+        script->pc = pc + ((n + 3) & ~3) / 4;
         if (o) {
             C.flags &= ~3;
             C.pos.x = o->x + F(0);
@@ -612,7 +607,7 @@ int *ScriptOp_1E(Script *s)
         }
         if (m)
             Effect_RequestEnd(m);
-        s->pc += 3;
+        script->pc += 3;
         break;
     }
     case 105: {
@@ -625,13 +620,13 @@ int *ScriptOp_1E(Script *s)
         if (m)
             return 0;
         C.flags &= ~0x10;
-        s->pc += 3;
+        script->pc += 3;
         break;
     }
     case 106:
-        C.effectOptions |= s->pc[1];
+        C.effectOptions |= script->pc[1];
         C.flags |= 4;
-        s->pc += 2;
+        script->pc += 2;
         break;
     case 107: {
         EffectView *m;
@@ -644,7 +639,7 @@ int *ScriptOp_1E(Script *s)
         }
         if (m)
             m->Set13(true);
-        s->pc += 3;
+        script->pc += 3;
         break;
     }
     case 108: {
@@ -658,7 +653,7 @@ int *ScriptOp_1E(Script *s)
         }
         if (m)
             m->flags &= ~0x2000;
-        s->pc += 3;
+        script->pc += 3;
         break;
     }
     case 109: {
@@ -669,7 +664,7 @@ int *ScriptOp_1E(Script *s)
         } else {
             FieldEffect_DeleteById(id);
         }
-        s->pc += 2;
+        script->pc += 2;
         break;
     }
     case 110: {
@@ -683,36 +678,36 @@ int *ScriptOp_1E(Script *s)
         }
         if (m)
             Effect_ClearTracksOf(m);
-        s->pc += 2;
+        script->pc += 2;
         break;
     }
     case 111: {
         int *name = pc + 1;
-        int n = strlen(s->str + 4) + 1;
-        s->pc = (int *)((char *)pc + ((((n + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
-        FieldEffect_DeleteFirstByActor(name, s->pc[0]);
-        s->pc += 1;
+        int n = strlen(script->str + 4) + 1;
+        script->pc = (int *)((char *)pc + ((((n + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
+        FieldEffect_DeleteFirstByActor(name, script->pc[0]);
+        script->pc += 1;
         break;
     }
     case 112:
         C.flags |= 8;
-        C.effectKey = s->pc[1];
-        s->pc += 2;
+        C.effectKey = script->pc[1];
+        script->pc += 2;
         break;
     case 113:
         C.flags |= 0x10;
-        s->pc += 1;
+        script->pc += 1;
         break;
     case 114:
         C.flags |= 0x20;
         C.effectTime = (int)F(1);
-        s->pc += 2;
+        script->pc += 2;
         break;
     case 115:
         C.effectOptions |= 1;
         C.flags |= 4;
-        s->pc += 1;
+        script->pc += 1;
         break;
     }
-    return s->pc;
+    return script->pc;
 }

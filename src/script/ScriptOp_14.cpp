@@ -1,5 +1,6 @@
 #include "game/battle.h"
 #include "game/battle_unit.h"
+#include "game/chara_funcs.h"
 #include "game/vec.h"
 #include "game/script.h"
 #include "game/script_state.h"
@@ -81,7 +82,6 @@ extern "C" void BattleUnit_StartEffectAt(BattleUnit *u, int a, int b, int c, flo
 extern "C" void BattleUnit_PlayMotion(BattleUnit *u, int a, int b);
 extern "C" int BattleUnit_IsMotionDone(BattleUnit *u);
 extern "C" void BattleUnit_QueueText(BattleUnit *u, int a, int *name, int b, int c);
-extern "C" char *Chara_GetSlot(int a);
 extern "C" void BattleUnit_LoadPropPair(BattleUnit *u, char *a, char *b);
 extern "C" void BattleUnit_DeleteProp(BattleUnit *u);
 extern "C" void BattleUnit_QueuePropShow(BattleUnit *u, int a, unsigned char b, int c, int d);
@@ -90,18 +90,18 @@ extern "C" void BattleUnit_DeleteEffectById(BattleUnit *u, int a);
 extern "C" void BattleUnit_QueueEffectDelete(BattleUnit *u, int a, int b, int c, int d);
 
 struct Rng {
-    unsigned int s;
+    unsigned int script;
 
-    Rng() : s(rand()) {}
+    Rng() : script(rand()) {}
 
     unsigned short next()
     {
-        s = s * 0x343FD + 0x269EC3;
-        return (s >> 16) & 0x7FFF;
+        script = script * 0x343FD + 0x269EC3;
+        return (script >> 16) & 0x7FFF;
     }
 };
 
-#define F(k) (((float *)s->pc)[k])
+#define F(k) (((float *)script->pc)[k])
 
 inline BattleUnit *UnitAt(Battle *b, int i)
 {
@@ -112,7 +112,7 @@ inline BattleUnit *UnitAt(Battle *b, int i)
     return *t;
 }
 
-int *ScriptOp_14(Script *s)
+int *ScriptOp_14(Script *script)
 {
     int *a;
     int *b;
@@ -121,146 +121,146 @@ int *ScriptOp_14(Script *s)
     int *e;
     int *f;
     int *g;
-    int idx = s->owner->vars ? *s->owner->vars : 0;
+    int idx = script->owner->vars ? *script->owner->vars : 0;
     BattleUnit *u = 0;
     Battle *bt = Battle_Get();
     if (bt)
         u = UnitAt(bt, idx);
-    switch ((s->pc[0] >> 8) & 0xFF) {
+    switch ((script->pc[0] >> 8) & 0xFF) {
     case 0: {
         Vec3WA v;
-        v.x = ((float *)s->pc)[1];
-        v.y = ((float *)s->pc)[2];
-        v.z = ((float *)s->pc)[3];
+        v.x = ((float *)script->pc)[1];
+        v.y = ((float *)script->pc)[2];
+        v.z = ((float *)script->pc)[3];
         u->position = v;
-        s->pc += 4;
+        script->pc += 4;
         break;
     }
     case 1:
-        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        script->pc = Script_ReadOpOperand(script, script->pc, &a);
         BattleUnit_SetState(u, *a, 0);
         break;
     case 2:
         if (!BattleUnit_IsStateDone(u))
             return 0;
-        s->pc += 1;
+        script->pc += 1;
         break;
     case 3:
-        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
         BattleUnit_SetTurnTarget(u, *a, *b != 0);
         break;
     case 4: {
-        int *p = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        s->pc = p;
+        int *p = Script_ReadOpOperands2(script, script->pc, &a, &b);
+        script->pc = p;
         BattleUnit_StartTurn(u, *a, *b != 0, *p);
-        s->pc += 1;
+        script->pc += 1;
         break;
     }
     case 5: {
         Vec3WA v;
-        v.x = ((float *)s->pc)[1];
-        v.y = ((float *)s->pc)[2];
-        v.z = ((float *)s->pc)[3];
+        v.x = ((float *)script->pc)[1];
+        v.y = ((float *)script->pc)[2];
+        v.z = ((float *)script->pc)[3];
         u->turnPoint = v;
-        s->pc += 4;
+        script->pc += 4;
         break;
     }
     case 6:
         if (BattleUnit_IsTurning(u))
             return 0;
-        s->pc += 1;
+        script->pc += 1;
         break;
     case 10: {
-        int x1 = Script_Arg(s, s->pc[1]);
-        int x2 = Script_Arg(s, s->pc[2]);
-        int x3 = Script_Arg(s, s->pc[3]);
-        int x4 = Script_Arg(s, s->pc[4]);
-        int x5 = Script_Arg(s, s->pc[5]);
-        int x6 = Script_Arg(s, s->pc[6]);
-        int x7 = Script_Arg(s, s->pc[7]);
-        BattleUnit_QueueHit(u, x1, x2, x3, x4, x5, x6, x7, Script_Arg(s, s->pc[8]));
-        s->pc += 9;
+        int x1 = Script_Arg(script, script->pc[1]);
+        int x2 = Script_Arg(script, script->pc[2]);
+        int x3 = Script_Arg(script, script->pc[3]);
+        int x4 = Script_Arg(script, script->pc[4]);
+        int x5 = Script_Arg(script, script->pc[5]);
+        int x6 = Script_Arg(script, script->pc[6]);
+        int x7 = Script_Arg(script, script->pc[7]);
+        BattleUnit_QueueHit(u, x1, x2, x3, x4, x5, x6, x7, Script_Arg(script, script->pc[8]));
+        script->pc += 9;
         break;
     }
     case 11:
-        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        script->pc = Script_ReadOpOperand(script, script->pc, &a);
         int ol2282 = *a;
         u->actionFlags |= ol2282;
         break;
     case 12:
-        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        script->pc = Script_ReadOpOperand(script, script->pc, &a);
         BattleUnit_StartFade(u, 1, *a);
         break;
     case 13:
-        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        script->pc = Script_ReadOpOperand(script, script->pc, &a);
         BattleUnit_StartFade(u, 0, *a);
         break;
     case 14:
-        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        script->pc = Script_ReadOpOperand(script, script->pc, &a);
         BattleUnit_StartFadeOnDeath(u, 0, *a);
         break;
     case 30:
-        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        s->pc = Script_ReadOperand(s, s->pc, &c);
-        s->pc = Script_ReadOperand(s, s->pc, &d);
+        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
+        script->pc = Script_ReadOperand(script, script->pc, &c);
+        script->pc = Script_ReadOperand(script, script->pc, &d);
         BattleUnit_QueueShot(u, *a, *b, *c, *d, 0);
         break;
     case 31:
-        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
         BattleUnit_StartShot(u, *a, *b, 0, 0);
         break;
     case 32:
-        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        s->pc = Script_ReadOperand(s, s->pc, &c);
-        s->pc = Script_ReadOperand(s, s->pc, &d);
+        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
+        script->pc = Script_ReadOperand(script, script->pc, &c);
+        script->pc = Script_ReadOperand(script, script->pc, &d);
         BattleUnit_QueueShow(u, *a, 0 != *b, *c, *d);
         break;
     case 33:
-        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
         int ol65806 = *a;
         BattleUnit_Show(u, 0 != ol65806, *b, 0);
         break;
     case 34:
-        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        s->pc = Script_ReadOperand(s, s->pc, &c);
+        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
+        script->pc = Script_ReadOperand(script, script->pc, &c);
         BattleUnit_QueueFreeze(u, *a, *b, *c);
         break;
     case 35:
-        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        script->pc = Script_ReadOpOperand(script, script->pc, &a);
         BattleUnit_StartFreeze(u, *a, 0);
         break;
     case 36:
-        BattleUnit_QueueShake(u, s->pc[1], s->pc[2], s->pc[3], F(4), F(5), s->pc[6]);
-        s->pc += 7;
+        BattleUnit_QueueShake(u, script->pc[1], script->pc[2], script->pc[3], F(4), F(5), script->pc[6]);
+        script->pc += 7;
         break;
     case 37:
-        BattleUnit_StartShake(u, s->pc[1], s->pc[2], F(3), F(4), s->pc[5]);
-        s->pc += 6;
+        BattleUnit_StartShake(u, script->pc[1], script->pc[2], F(3), F(4), script->pc[5]);
+        script->pc += 6;
         break;
     case 38:
-        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        s->pc = Script_ReadOperand(s, s->pc, &c);
-        s->pc = Script_ReadOperand(s, s->pc, &d);
+        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
+        script->pc = Script_ReadOperand(script, script->pc, &c);
+        script->pc = Script_ReadOperand(script, script->pc, &d);
         BattleUnit_QueueSlow(u, *a, *b, *c, *d);
         break;
     case 39:
-        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
         BattleUnit_StartSlow(u, *a, *b, 0);
         break;
     case 40:
-        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        s->pc = Script_ReadOperand(s, s->pc, &c);
-        s->pc = Script_ReadOperand(s, s->pc, &d);
-        s->pc = Script_ReadOperand(s, s->pc, &e);
-        s->pc = Script_ReadOperand(s, s->pc, &f);
-        s->pc = Script_ReadOperand(s, s->pc, &g);
+        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
+        script->pc = Script_ReadOperand(script, script->pc, &c);
+        script->pc = Script_ReadOperand(script, script->pc, &d);
+        script->pc = Script_ReadOperand(script, script->pc, &e);
+        script->pc = Script_ReadOperand(script, script->pc, &f);
+        script->pc = Script_ReadOperand(script, script->pc, &g);
         BattleUnit_QueueEffect(u, *a, *b, *c, *d, *e, *f, *g);
         break;
     case 41:
-        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        s->pc = Script_ReadOperand(s, s->pc, &c);
-        s->pc = Script_ReadOperand(s, s->pc, &d);
-        s->pc = Script_ReadOperand(s, s->pc, &e);
+        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
+        script->pc = Script_ReadOperand(script, script->pc, &c);
+        script->pc = Script_ReadOperand(script, script->pc, &d);
+        script->pc = Script_ReadOperand(script, script->pc, &e);
         if (*e == 0)
             BattleUnit_StartEffect(u, *a, *b, *c, *d, 0);
         else if (*e == 1 && u->foe)
@@ -269,7 +269,7 @@ int *ScriptOp_14(Script *s)
             BattleUnit_StartEffect(u->master, *a, *b, *c, *d, 0);
         break;
     case 170:
-        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
         if (*b == 0) {
             BattleUnit_DeleteEffectById(u, *a);
         } else if (1 == *b && u->foe)
@@ -278,85 +278,85 @@ int *ScriptOp_14(Script *s)
             BattleUnit_DeleteEffectById(u->master, *a);
         break;
     case 171:
-        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        s->pc = Script_ReadOperand(s, s->pc, &c);
-        s->pc = Script_ReadOperand(s, s->pc, &d);
+        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
+        script->pc = Script_ReadOperand(script, script->pc, &c);
+        script->pc = Script_ReadOperand(script, script->pc, &d);
         BattleUnit_QueueEffectDelete(u, *a, *b, *c, *d);
         break;
     case 42: {
-        int x1 = Script_Arg(s, s->pc[1]);
-        int x2 = Script_Arg(s, s->pc[2]);
-        int x3 = Script_Arg(s, s->pc[3]);
-        int x4 = Script_Arg(s, s->pc[4]);
-        int x5 = Script_Arg(s, s->pc[5]);
-        int x6 = Script_Arg(s, s->pc[6]);
-        int x7 = Script_Arg(s, s->pc[7]);
+        int x1 = Script_Arg(script, script->pc[1]);
+        int x2 = Script_Arg(script, script->pc[2]);
+        int x3 = Script_Arg(script, script->pc[3]);
+        int x4 = Script_Arg(script, script->pc[4]);
+        int x5 = Script_Arg(script, script->pc[5]);
+        int x6 = Script_Arg(script, script->pc[6]);
+        int x7 = Script_Arg(script, script->pc[7]);
         BattleUnit_QueueSkillHit(u, x1, x2, x3, x4, x5, x6, x7 != 0);
-        s->pc += 8;
+        script->pc += 8;
         break;
     }
     case 43:
-        s->pc += 1;
+        script->pc += 1;
         break;
     case 44:
-        BattleUnit_QueueRoll(u, s->pc[1], F(2), s->pc[3], s->pc[4]);
-        s->pc += 5;
+        BattleUnit_QueueRoll(u, script->pc[1], F(2), script->pc[3], script->pc[4]);
+        script->pc += 5;
         break;
     case 45:
-        BattleUnit_StartRoll(u, F(1), s->pc[2], 0);
-        s->pc += 3;
+        BattleUnit_StartRoll(u, F(1), script->pc[2], 0);
+        script->pc += 3;
         break;
     case 46:
-        BattleUnit_QueueFov(u, s->pc[1], F(2), s->pc[3], s->pc[4]);
-        s->pc += 5;
+        BattleUnit_QueueFov(u, script->pc[1], F(2), script->pc[3], script->pc[4]);
+        script->pc += 5;
         break;
     case 47:
-        BattleUnit_StartFov(u, F(1), s->pc[2], 0);
-        s->pc += 3;
+        BattleUnit_StartFov(u, F(1), script->pc[2], 0);
+        script->pc += 3;
         break;
     case 50:
-        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
         Actor_SetHands(u->actor, *a, *b, 0);
         break;
     case 51:
-        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
         Actor_ShowWeapon(u->actor, *a, *b);
         break;
     case 52:
-        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        script->pc = Script_ReadOpOperand(script, script->pc, &a);
         Actor_SelectFace(u->actor, *a);
         break;
     case 53:
-        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        script->pc = Script_ReadOpOperand(script, script->pc, &a);
         Actor_SetBlinkMode(u->actor, *a);
         break;
     case 54:
-        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        s->pc = Script_ReadOperand(s, s->pc, &c);
-        s->pc = Script_ReadOperand(s, s->pc, &d);
+        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
+        script->pc = Script_ReadOperand(script, script->pc, &c);
+        script->pc = Script_ReadOperand(script, script->pc, &d);
         BattleUnit_QueueHands(u, *a, *b, *c, *d);
         break;
     case 55:
-        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        s->pc = Script_ReadOperand(s, s->pc, &c);
-        s->pc = Script_ReadOperand(s, s->pc, &d);
+        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
+        script->pc = Script_ReadOperand(script, script->pc, &c);
+        script->pc = Script_ReadOperand(script, script->pc, &d);
         BattleUnit_QueueWeapon(u, *a, *b, *c, *d);
         break;
     case 56:
-        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        s->pc = Script_ReadOperand(s, s->pc, &c);
+        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
+        script->pc = Script_ReadOperand(script, script->pc, &c);
         BattleUnit_QueueFace(u, *a, *b, *c);
         break;
     case 57:
-        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        s->pc = Script_ReadOperand(s, s->pc, &c);
+        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
+        script->pc = Script_ReadOperand(script, script->pc, &c);
         int ol88719 = *a;
         BattleUnit_QueueBlink(u, ol88719, *b, *c);
         break;
     case 58:
         if (bt)
-            s->res2 = Battle_GetChain(bt);
-        s->pc += 1;
+            script->res2 = Battle_GetChain(bt);
+        script->pc += 1;
         break;
     case 59:
         if (bt != 0) {
@@ -370,201 +370,202 @@ int *ScriptOp_14(Script *s)
             neg = v < 0;
             if (neg)
                 v = 0;
-            s->res2 = v % 3;
+            script->res2 = v % 3;
         } else {
-            s->res2 = 0;
+            script->res2 = 0;
         }
-        s->pc += 1;
+        script->pc += 1;
         break;
     case 60:
-        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        s->pc = Script_ReadOperand(s, s->pc, &c);
-        s->pc = Script_ReadOperand(s, s->pc, &d);
+        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
+        script->pc = Script_ReadOperand(script, script->pc, &c);
+        script->pc = Script_ReadOperand(script, script->pc, &d);
         BattleUnit_QueueShot(u, *a, *b, *c, *d, 1);
         break;
     case 61:
-        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
         BattleUnit_StartShot(u, *a, *b, 0, 1);
         break;
     case 62: {
-        int x1 = Script_Arg(s, s->pc[1]);
-        int x2 = Script_Arg(s, s->pc[2]);
-        int x3 = Script_Arg(s, s->pc[3]);
-        int x4 = Script_Arg(s, s->pc[4]);
-        int x5 = Script_Arg(s, s->pc[5]);
+        int x1 = Script_Arg(script, script->pc[1]);
+        int x2 = Script_Arg(script, script->pc[2]);
+        int x3 = Script_Arg(script, script->pc[3]);
+        int x4 = Script_Arg(script, script->pc[4]);
+        int x5 = Script_Arg(script, script->pc[5]);
         BattleUnit_QueueDamageNumber(u, x1, x2, x3, x4, x5);
-        s->pc += 6;
+        script->pc += 6;
         break;
     }
     case 63: {
-        int x1 = Script_Arg(s, s->pc[1]);
-        int x2 = Script_Arg(s, s->pc[2]);
-        int x3 = Script_Arg(s, s->pc[3]);
+        int x1 = Script_Arg(script, script->pc[1]);
+        int x2 = Script_Arg(script, script->pc[2]);
+        int x3 = Script_Arg(script, script->pc[3]);
         BattleUnit_ShowDamageNumber(u, x1, x2, x3, 0);
-        s->pc += 4;
+        script->pc += 4;
         break;
     }
     case 64: {
-        int x1 = Script_Arg(s, s->pc[1]);
-        int x2 = Script_Arg(s, s->pc[2]);
-        int x3 = Script_Arg(s, s->pc[3]);
+        int x1 = Script_Arg(script, script->pc[1]);
+        int x2 = Script_Arg(script, script->pc[2]);
+        int x3 = Script_Arg(script, script->pc[3]);
         BattleUnit_QueueField(u, x1, x2, x3);
-        s->pc += 4;
+        script->pc += 4;
         break;
     }
     case 65:
-        BattleUnit_ChangeField(u, Script_Arg(s, s->pc[1]), 0);
-        s->pc += 2;
+        BattleUnit_ChangeField(u, Script_Arg(script, script->pc[1]), 0);
+        script->pc += 2;
         break;
     case 66: {
-        int x1 = Script_Arg(s, s->pc[1]);
-        int x2 = Script_Arg(s, s->pc[2]);
-        int x3 = Script_Arg(s, s->pc[3]);
-        int x4 = Script_Arg(s, s->pc[4]);
-        int x5 = Script_Arg(s, s->pc[5]);
-        int x6 = Script_Arg(s, s->pc[6]);
+        int x1 = Script_Arg(script, script->pc[1]);
+        int x2 = Script_Arg(script, script->pc[2]);
+        int x3 = Script_Arg(script, script->pc[3]);
+        int x4 = Script_Arg(script, script->pc[4]);
+        int x5 = Script_Arg(script, script->pc[5]);
+        int x6 = Script_Arg(script, script->pc[6]);
         BattleUnit_QueueScreenFade(u, x1, x2, x3, x4, x5, x6);
-        s->pc += 7;
+        script->pc += 7;
         break;
     }
     case 67: {
-        int x1 = Script_Arg(s, s->pc[1]);
-        int x2 = Script_Arg(s, s->pc[2]);
-        int x3 = Script_Arg(s, s->pc[3]);
-        int x4 = Script_Arg(s, s->pc[4]);
+        int x1 = Script_Arg(script, script->pc[1]);
+        int x2 = Script_Arg(script, script->pc[2]);
+        int x3 = Script_Arg(script, script->pc[3]);
+        int x4 = Script_Arg(script, script->pc[4]);
         BattleUnit_StartScreenFade(u, x1, x2, x3, x4, 0);
-        s->pc += 5;
+        script->pc += 5;
         break;
     }
     case 68:
         BattleUnit_RequestHougu(u);
-        s->pc += 1;
+        script->pc += 1;
         break;
     case 69:
         if (!BattleUnit_UpdateHouguLoad(u))
             return 0;
-        s->pc += 1;
+        script->pc += 1;
         break;
     case 70:
         BattleUnit_ReleaseHougu(u);
-        s->pc += 1;
+        script->pc += 1;
         break;
     case 71:
-        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        s->pc = Script_ReadOperand(s, s->pc, &c);
-        s->pc = Script_ReadOperand(s, s->pc, &d);
+        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
+        script->pc = Script_ReadOperand(script, script->pc, &c);
+        script->pc = Script_ReadOperand(script, script->pc, &d);
         BattleUnit_QueueHold(u, *a, *b, *c, *d);
         break;
     case 72:
-        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
         BattleUnit_Hold(u, *a, *b, 0);
         break;
     case 73:
-        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        s->pc = Script_ReadOperand(s, s->pc, &c);
-        s->pc = Script_ReadOperand(s, s->pc, &d);
+        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
+        script->pc = Script_ReadOperand(script, script->pc, &c);
+        script->pc = Script_ReadOperand(script, script->pc, &d);
         BattleUnit_QueueFieldFade(u, *a, *c, *b, *d);
         break;
     case 74:
-        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
         BattleUnit_StartFieldFade(u, *b, *a, 0);
         break;
     case 75:
-        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        s->pc = Script_ReadOperand(s, s->pc, &c);
-        s->pc = Script_ReadOperand(s, s->pc, &d);
+        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
+        script->pc = Script_ReadOperand(script, script->pc, &c);
+        script->pc = Script_ReadOperand(script, script->pc, &d);
         BattleUnit_QueueFade(u, *a, *c, *b, *d);
         break;
     case 76:
-        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
         BattleUnit_FadeIf(u, *a, *b, 0);
         break;
     case 77:
-        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        s->pc = Script_ReadOperand(s, s->pc, &c);
+        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
+        script->pc = Script_ReadOperand(script, script->pc, &c);
         BattleUnit_QueueActionVoice(u, *a, *b, *c);
         break;
     case 78:
-        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        script->pc = Script_ReadOpOperand(script, script->pc, &a);
         BattleUnit_ActionVoiceIf(u, *a, 0);
         break;
     case 79:
-        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        script->pc = Script_ReadOpOperand(script, script->pc, &a);
         BattleUnit_PlayVoice(u, *a, 0);
         break;
     case 80: {
-        int x1 = Script_Arg(s, s->pc[1]);
-        int x2 = Script_Arg(s, s->pc[2]);
-        int x3 = Script_Arg(s, s->pc[3]);
+        int x1 = Script_Arg(script, script->pc[1]);
+        int x2 = Script_Arg(script, script->pc[2]);
+        int x3 = Script_Arg(script, script->pc[3]);
         float f0;
         f0 = F(4);
         float f1 = F(5);
         float f2 = F(6);
-        int x4 = Script_Arg(s, s->pc[7]);
+        int x4 = Script_Arg(script, script->pc[7]);
         BattleUnit_QueueMove(u, x1, x2, x3, x4, f0, f1, f2);
-        s->pc += 8;
+        script->pc += 8;
         break;
     }
     case 81: {
-        int x1 = Script_Arg(s, s->pc[1]);
-        int x2 = Script_Arg(s, s->pc[2]);
+        int x1 = Script_Arg(script, script->pc[1]);
+        int x2 = Script_Arg(script, script->pc[2]);
         BattleUnit_MoveTo(u, x1, x2, 0, F(3), F(4), F(5));
-        s->pc += 6;
+        script->pc += 6;
         break;
     }
     case 82:
         if (((Obj1128 *)u->script)->subs->pc != 0)
             return 0;
-        s->pc += 1;
+        script->pc += 1;
         break;
     case 83:
-        s->res2 = BattleUnit_IsGroup65Or74Or7E(u);
-        s->pc += 1;
+        script->res2 = BattleUnit_IsGroup65Or74Or7E(u);
+        script->pc += 1;
         break;
     case 84:
-        BattleUnit_QueueNear(u, s->pc[1], F(2), s->pc[3]);
-        s->pc += 4;
+        BattleUnit_QueueNear(u, script->pc[1], F(2), script->pc[3]);
+        script->pc += 4;
         break;
     case 85:
-        BattleUnit_QueueFar(u, s->pc[1], F(2), s->pc[3]);
-        s->pc += 4;
+        BattleUnit_QueueFar(u, script->pc[1], F(2), script->pc[3]);
+        script->pc += 4;
         break;
     case 86:
-        BattleUnit_SetZoom(u, s->pc[1], F(2), s->pc[3], 0);
-        s->pc += 4;
+        BattleUnit_SetZoom(u, script->pc[1], F(2), script->pc[3], 0);
+        script->pc += 4;
         break;
     case 87:
-        BattleUnit_QueueZoom(u, s->pc[1], s->pc[2], F(3), s->pc[4], s->pc[5]);
-        s->pc += 6;
+        BattleUnit_QueueZoom(u, script->pc[1], script->pc[2], F(3), script->pc[4], script->pc[5]);
+        script->pc += 6;
         break;
     case 88:
-        BattleUnit_SetShift(u, s->pc[1], s->pc[2], s->pc[3], 0);
-        s->pc += 4;
+        BattleUnit_SetShift(u, script->pc[1], script->pc[2], script->pc[3], 0);
+        script->pc += 4;
         break;
     case 89:
-        BattleUnit_QueueShift(u, s->pc[1], s->pc[2], s->pc[3], s->pc[4], s->pc[5]);
-        s->pc += 6;
+        BattleUnit_QueueShift(u, script->pc[1], script->pc[2], script->pc[3], script->pc[4], script->pc[5]);
+        script->pc += 6;
         break;
     case 90:
-        BattleUnit_SetBloom(u, s->pc[1], s->pc[2], s->pc[3], s->pc[4], 0);
-        s->pc += 5;
+        BattleUnit_SetBloom(u, script->pc[1], script->pc[2], script->pc[3], script->pc[4], 0);
+        script->pc += 5;
         break;
     case 91:
-        BattleUnit_QueueBloom(u, s->pc[1], s->pc[2], s->pc[3], s->pc[4], s->pc[5], s->pc[6]);
-        s->pc += 7;
+        BattleUnit_QueueBloom(
+            u, script->pc[1], script->pc[2], script->pc[3], script->pc[4], script->pc[5], script->pc[6]);
+        script->pc += 7;
         break;
     case 92:
-        BattleUnit_QueueEffectAt(u, s->pc[1], s->pc[2], s->pc[3], s->pc[4], F(5), F(6), F(7));
-        s->pc += 8;
+        BattleUnit_QueueEffectAt(u, script->pc[1], script->pc[2], script->pc[3], script->pc[4], F(5), F(6), F(7));
+        script->pc += 8;
         break;
     case 93:
-        BattleUnit_StartEffectAt(u, s->pc[1], s->pc[2], 0, F(3), F(4), F(5));
-        s->pc += 6;
+        BattleUnit_StartEffectAt(u, script->pc[1], script->pc[2], 0, F(3), F(4), F(5));
+        script->pc += 6;
         break;
     case 94: {
-        int x = s->pc[2];
-        int k = s->pc[1];
-        int *str = s->pc + 3;
+        int x = script->pc[2];
+        int k = script->pc[1];
+        int *str = script->pc + 3;
         int act = 0;
         if (k == 0)
             act = ((int)u->actor);
@@ -574,19 +575,19 @@ int *ScriptOp_14(Script *s)
             act = ((int)u->master->actor);
         if (act != 0)
             Actor_ShowShape((Actor *)act, (const char *)str, x);
-        s->pc += 2;
+        script->pc += 2;
         {
-            int *q = s->pc;
-            int n = strlen(s->str + 4) + 1;
-            s->pc = q + ((n + 3) & ~3) / 4;
+            int *q = script->pc;
+            int n = strlen(script->str + 4) + 1;
+            script->pc = q + ((n + 3) & ~3) / 4;
         }
-        s->pc += 1;
+        script->pc += 1;
         break;
     }
     case 95: {
-        int k = s->pc[1];
-        int x = s->pc[2];
-        int y = s->pc[3];
+        int k = script->pc[1];
+        int x = script->pc[2];
+        int y = script->pc[3];
         BattleUnit *t = 0;
         if (k == 0)
             t = u;
@@ -596,12 +597,12 @@ int *ScriptOp_14(Script *s)
             t = u->master;
         if (t != 0)
             BattleUnit_PlayMotion(t, x, y);
-        s->pc += 4;
+        script->pc += 4;
         break;
     }
     case 96: {
-        int k = s->pc[1];
-        s->pc++;
+        int k = script->pc[1];
+        script->pc++;
         BattleUnit *t = 0;
         if (!k)
             t = u;
@@ -614,43 +615,43 @@ int *ScriptOp_14(Script *s)
             ok = 1;
         if (!ok)
             return 0;
-        s->pc++;
+        script->pc++;
         break;
     }
     case 97: {
-        int x = s->pc[1];
-        int y = s->pc[2];
+        int x = script->pc[1];
+        int y = script->pc[2];
         void *g = g_Camera;
         float value = F(3);
         if (g)
             GameCamera_SetShotBlend((GameCamera *)g, x, value, y);
     }
-        s->pc = s->pc + 4;
+        script->pc = script->pc + 4;
         break;
     case 98:
         if (g_Camera)
             GameCamera_ClearShotBlends(g_Camera);
-        s->pc += 1;
+        script->pc += 1;
         break;
     case 99: {
         int *p;
         int n;
-        BattleUnit_QueueText(u, s->pc[1], s->pc + 2, s->pc[3], s->pc[4]);
-        p = s->pc;
+        BattleUnit_QueueText(u, script->pc[1], script->pc + 2, script->pc[3], script->pc[4]);
+        p = script->pc;
         n = strlen((const char *)(p + 2)) + 1;
-        s->pc = (int *)((char *)p + ((((n + 3) & ~3) / 4) * sizeof(int) + 4 * sizeof(int)));
+        script->pc = (int *)((char *)p + ((((n + 3) & ~3) / 4) * sizeof(int) + 4 * sizeof(int)));
         break;
     }
     case 150:
-        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        script->pc = Script_ReadOpOperand(script, script->pc, &a);
         {
             int pad[2];
             Rng r;
-            s->res2 = r.next() % *a;
+            script->res2 = r.next() % *a;
         }
         break;
     case 151:
-        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
         BattleUnit_SetState(u, *a, *b);
         break;
     case 152:
@@ -658,7 +659,7 @@ int *ScriptOp_14(Script *s)
             char *anm;
             anm = 0;
             anm = 0;
-            anm = Chara_GetSlot(((Actor *)((int)u->actor))->id);
+            anm = (char *)Chara_GetSlot(((Actor *)((int)u->actor))->id);
             if (anm) {
                 char b1[64];
                 char b2[64];
@@ -669,55 +670,55 @@ int *ScriptOp_14(Script *s)
                 BattleUnit_LoadPropPair(u, b1, b2);
             }
         }
-        s->pc = 2 + s->pc;
+        script->pc = 2 + script->pc;
         break;
     case 153:
         BattleUnit_DeleteProp(u);
-        s->pc += 1;
+        script->pc += 1;
         break;
     case 154: {
-        int x = s->pc[1];
-        int y = s->pc[2];
+        int x = script->pc[1];
+        int y = script->pc[2];
         void *g = ((void *)u->prop);
         if (g != 0)
             BattleProp_PlayMotion((BattleProp *)g, x, 0 == y);
     }
-        s->pc = s->pc + 3;
+        script->pc = script->pc + 3;
         break;
     case 155: {
         void *g = ((void *)u->prop);
-        int f = s->pc[1];
+        int f = script->pc[1];
         if (g)
             BattleProp_SetMotionFlag((BattleProp *)g, f != 0);
     }
-        s->pc = s->pc + 2;
+        script->pc = script->pc + 2;
         break;
     case 156: {
         int v = 0;
         if (((void *)u->prop) != 0)
             v = BattleProp_IsMotionDone((BattleProp *)u->prop);
-        s->res2 = s->res = v != 0;
-        s->pc += 1;
+        script->res2 = script->res = v != 0;
+        script->pc += 1;
         break;
     }
     case 160: {
-        int f = s->pc[1];
+        int f = script->pc[1];
         void *g = ((void *)u->prop);
         if (g)
             BattleProp_SetVisible((BattleProp *)g, f != 0);
     }
-        s->pc += 2;
+        script->pc += 2;
         break;
     case 161:
-        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
-        s->pc = Script_ReadOperand(s, s->pc, &c);
-        s->pc = Script_ReadOperand(s, s->pc, &d);
+        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
+        script->pc = Script_ReadOperand(script, script->pc, &c);
+        script->pc = Script_ReadOperand(script, script->pc, &d);
         BattleUnit_QueuePropShow(u, *a, *b != 0, *c, *d);
         break;
     case 162:
-        s->pc = Script_ReadOpOperands2(s, s->pc, &a, &b);
+        script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
         BattleUnit_ShowProp(u, *a != 0, *b, 0);
         break;
     }
-    return s->pc;
+    return script->pc;
 }

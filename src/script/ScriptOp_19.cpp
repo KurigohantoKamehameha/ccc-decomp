@@ -1,11 +1,14 @@
 #include "game/dlist.h"
 #include "game/actor.h"
+#include "game/bg_field_funcs.h"
+#include "game/camera_funcs.h"
 #include "game/script_context.h"
 #include "game/vec.h"
 #include "game/script.h"
 #include "game/collision_data_funcs.h"
 #include "game/vfpu_funcs.h"
 #include "game/script_funcs.h"
+#include "game/script_strings.h"
 #include "game/script_op_funcs.h"
 #include "game/field_obj_funcs.h"
 #include "game/design_data_funcs.h"
@@ -78,13 +81,8 @@ struct AMgr {
     DListNode list;
 };
 
-extern "C" float Camera_GetYaw(void *);
-extern "C" void *BgField_GetCollisionList(void);
 extern "C" int CollisionGroup_SphereCast(void *, Vec3WA *, float, int, int, Vec3WA *, Vec3WA *, int);
 extern "C" int CollisionGroup_RayCast(void *, Vec3WA *, Vec3WA *, int, Vec3WA *, Vec3WA *, int);
-extern "C" void *BgField_GetCollision(void);
-extern "C" void *BgField_GetDesign(void);
-extern "C" void *BgField_GetNavigation(void);
 extern "C" int NavGrid_GetDistance(void *, Vec3WA *, Vec3WA *);
 extern "C" int NavGrid_GetDirection(void *, Vec3WA *, Vec3WA *);
 extern "C" void NavGrid_GetCellCenter(void *, Vec3WA *, Vec3WA *);
@@ -256,12 +254,6 @@ inline float Length(const Vec3WA &v)
         f_.z = FAR;                                                                                                    \
         dst = f_;                                                                                                      \
     } while (0)
-#define SKIPSTR()                                                                                                      \
-    do {                                                                                                               \
-        int *q_ = s->pc;                                                                                               \
-        int n_ = strlen((const char *)q_) + 1;                                                                         \
-        s->pc = q_ + ((n_ + 3) & ~3) / 4;                                                                              \
-    } while (0)
 
 inline void ScaleE(Vec3WA &o, const Vec3WA &v, float *&f)
 {
@@ -283,21 +275,21 @@ inline DListNode *End(AMgr *m)
     return &m->list;
 }
 
-inline void Fin(Script *s, void *best, Vec3WA *dst)
+inline void Fin(Script *script, void *best, Vec3WA *dst)
 {
     if (best) {
         Actor_GetPos((Actor *)best, dst);
-        s->res2 = s->res = 1;
+        script->res2 = script->res = 1;
     } else {
         SETFAR(*dst);
     }
 }
 
-inline void FinR(Script *s, void *best, Vec3WA &dst)
+inline void FinR(Script *script, void *best, Vec3WA &dst)
 {
     if (best) {
         Actor_GetPos((Actor *)best, &dst);
-        s->res2 = s->res = 1;
+        script->res2 = script->res = 1;
     } else {
         SETFAR(dst);
     }
@@ -308,90 +300,90 @@ inline DListNode *Head(AMgr *m)
     return &m->list;
 }
 
-int *ScriptOp_19(Script *s)
+int *ScriptOp_19(Script *script)
 {
     int zr;
     int *a;
     float *fa;
-    switch ((s->pc[0] >> 8) & 0xFF) {
+    switch ((script->pc[0] >> 8) & 0xFF) {
     case 0: {
         float *distance;
         float zr;
-        s->pc = Script_ReadOpOperand(s, s->pc, (int **)&distance);
+        script->pc = Script_ReadOpOperand(script, script->pc, (int **)&distance);
         zr = Actor_GetPathDistance((Actor *)A, *distance);
-        s->res2 = s->res = (int)(100.0f * zr);
+        script->res2 = script->res = (int)(100.0f * zr);
         break;
     }
     case 1:
-        s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        s->res2 = s->res = 0;
+        script->pc = Script_ReadOpOperand(script, script->pc, &a);
+        script->res2 = script->res = 0;
         if (A->leader != 0) {
             unsigned int v = A->leader->aiFlags & *a;
-            s->res = v;
-            s->res2 = v;
+            script->res = v;
+            script->res2 = v;
         }
         break;
     case 2:
-        s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        s->res = 0;
-        s->res2 = 0;
+        script->pc = Script_ReadOpOperand(script, script->pc, &a);
+        script->res = 0;
+        script->res2 = 0;
         if (A->partner != 0) {
             unsigned int v = A->partner->aiFlags & *a;
-            s->res = v;
-            s->res2 = v;
+            script->res = v;
+            script->res2 = v;
         }
         break;
     case 3: {
         Act *o;
-        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        script->pc = Script_ReadOpOperand(script, script->pc, &a);
         o = (Act *)Actor_FindByKind((A->side ^ 1) * 2);
-        s->res = 0;
-        s->res2 = 0;
+        script->res = 0;
+        script->res2 = 0;
         if (0 != o) {
             unsigned int v;
             v = o->flags & *a;
-            s->res = v;
-            s->res2 = v;
+            script->res = v;
+            script->res2 = v;
         }
         break;
     }
     case 4: {
-        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        script->pc = Script_ReadOpOperand(script, script->pc, &a);
         Act *o;
         o = (Act *)Actor_FindByKind((A->side ^ 1) * 2);
-        s->res = 0;
-        s->res2 = 0;
+        script->res = 0;
+        script->res2 = 0;
         if (o && o->partner) {
             unsigned int v = o->partner->flags & *a;
-            s->res = v;
-            s->res2 = v;
+            script->res = v;
+            script->res2 = v;
         }
         break;
     }
     case 5:
         Actor_GetPos((Actor *)A, &A->home);
-        s->pc += 1;
+        script->pc += 1;
         break;
     case 6:
-        s->pc = Script_ReadOpOperand(s, s->pc, (int **)&fa);
+        script->pc = Script_ReadOpOperand(script, script->pc, (int **)&fa);
         A->arriveDistance = *fa;
         break;
     case 7:
-        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        script->pc = Script_ReadOpOperand(script, script->pc, &a);
         Actor_SetAiState((Actor *)A, *a);
         break;
     case 8:
-        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        script->pc = Script_ReadOpOperand(script, script->pc, &a);
         Actor_SetAiSubState((Actor *)A, *a);
         break;
     case 9: {
         Act *o = (Act *)Actor_FindByKind((A->side ^ 1) * 2);
         float zr;
         float *distance;
-        s->pc = Script_ReadOpOperand(s, s->pc, (int **)&distance);
+        script->pc = Script_ReadOpOperand(script, script->pc, (int **)&distance);
         zr = Actor_GetPathDistance((Actor *)o, *distance);
-        s->res = (int)(zr * 100.0f);
-        s->res2 = (int)(zr * 100.0f);
+        script->res = (int)(zr * 100.0f);
+        script->res2 = (int)(zr * 100.0f);
         break;
     }
     case 10: {
@@ -404,7 +396,7 @@ int *ScriptOp_19(Script *s)
         Vec3WA *pk_ad = &ad;
         void *cv = ((char *)g_Camera) + 0x50;
         float *f;
-        s->pc = Script_ReadOpOperand(s, s->pc, (int **)&f);
+        script->pc = Script_ReadOpOperand(script, script->pc, (int **)&f);
         Actor_GetPos((Actor *)A, &p);
         t = A->mv;
         Sub(ad, t, p);
@@ -413,7 +405,7 @@ int *ScriptOp_19(Script *s)
         NormTo(n, e);
         ScaleE(ad, n, f);
         e = ad;
-        float ang = Camera_GetYaw(cv);
+        float ang = Camera_GetYaw((Camera *)cv);
         Vfpu_Mat4Identity(&m);
         sceVfpuMatrix4RotY(&m, &m, ang);
         ProjP(m, e, e);
@@ -427,21 +419,21 @@ int *ScriptOp_19(Script *s)
         Act *pl;
         pl = A;
         Vec3WA p;
-        s->res2 = s->res = 0;
-        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        script->res2 = script->res = 0;
+        script->pc = Script_ReadOpOperand(script, script->pc, &a);
         switch (*a) {
         case 0:
             if (pl->leader != 0) {
                 Actor_GetPos((Actor *)pl->leader, &p);
                 pl->tgt = p;
-                s->res2 = s->res = 1;
+                script->res2 = script->res = 1;
             }
             break;
         case 1:
             if (pl->partner != 0) {
                 Actor_GetPos((Actor *)pl->partner, &p);
                 pl->tgt = p;
-                s->res2 = s->res = 1;
+                script->res2 = script->res = 1;
             }
             break;
         case 2: {
@@ -450,7 +442,7 @@ int *ScriptOp_19(Script *s)
             if (o) {
                 Actor_GetPos((Actor *)o, &p);
                 pl->tgt = p;
-                s->res2 = s->res = 1;
+                script->res2 = script->res = 1;
             } else {
                 SETFAR(pl->tgt);
             }
@@ -462,7 +454,7 @@ int *ScriptOp_19(Script *s)
             if (o && o->partner) {
                 Actor_GetPos((Actor *)o->partner, &p);
                 pl->tgt = p;
-                s->res2 = s->res = 1;
+                script->res2 = script->res = 1;
             }
             break;
         }
@@ -565,7 +557,7 @@ int *ScriptOp_19(Script *s)
             if (pl->nearestTarget) {
                 Actor_GetPos((Actor *)pl->nearestTarget, &p);
                 pl->tgt = p;
-                s->res2 = s->res = 1;
+                script->res2 = script->res = 1;
             } else {
                 SETFAR(pl->tgt);
             }
@@ -598,7 +590,7 @@ int *ScriptOp_19(Script *s)
                 if (*(int *)((char *)o + 0xC) == 3 || !Actor_IsTargetable((Actor *)o, 0))
                     continue;
                 Actor_GetPos((Actor *)o, &q);
-                int k = NavGrid_GetDistance(BgField_GetNavigation(), &p, &q);
+                int k = NavGrid_GetDistance((void *)BgField_GetNavigation(), &p, &q);
                 if (-1 == k || k < 4) {
                     Vec3WA u;
                     Vec3WA *pu = &u;
@@ -614,7 +606,7 @@ int *ScriptOp_19(Script *s)
             }
             if (best) {
                 Actor_GetPos((Actor *)best, dst);
-                s->res2 = s->res = 1;
+                script->res2 = script->res = 1;
             } else {
                 SETFAR(*dst);
             }
@@ -625,7 +617,7 @@ int *ScriptOp_19(Script *s)
             o = (Obj *)FieldObj_FindNearest(&A->pos, 0x1000, 0x10020, 0);
             if (0 != o) {
                 pl->tgt = o->pos;
-                s->res2 = s->res = 1;
+                script->res2 = script->res = 1;
             } else {
                 SETFAR(pl->tgt);
             }
@@ -636,7 +628,7 @@ int *ScriptOp_19(Script *s)
             o = (Obj *)FieldObj_FindNearest(&A->pos, 0x8000000, 0, 0);
             if (o != 0) {
                 pl->tgt = o->pos;
-                s->res2 = s->res = 1;
+                script->res2 = script->res = 1;
             } else {
                 SETFAR(pl->tgt);
             }
@@ -647,7 +639,7 @@ int *ScriptOp_19(Script *s)
             q = (Vec3WA *)DesignData_FindStartMarker((DesignData *)BgField_GetDesign(), A->patrolPoint);
             if (q != 0) {
                 A->tgt = *q;
-                s->res2 = s->res = 1;
+                script->res2 = script->res = 1;
             } else {
                 SETFAR(A->tgt);
             }
@@ -656,7 +648,7 @@ int *ScriptOp_19(Script *s)
         case 13: {
             void *w;
             w = 0;
-            w = BgField_GetDesign();
+            w = (void *)BgField_GetDesign();
             float nearest;
             nearest = 99999.9f;
             Vec3WA *op;
@@ -679,7 +671,7 @@ int *ScriptOp_19(Script *s)
                 q = (Vec3WA *)DesignData_FindStartMarker((DesignData *)w, idx + 100);
                 if (q) {
                     int cells;
-                    cells = NavGrid_GetDistance(BgField_GetNavigation(), q, op);
+                    cells = NavGrid_GetDistance((void *)BgField_GetNavigation(), q, op);
                     float dist;
                     if (cells == -1 || cells < 4) {
                         Vec3WA u;
@@ -693,7 +685,7 @@ int *ScriptOp_19(Script *s)
                     }
                     if (dist < nearest) {
                         A->tgt = *q;
-                        s->res2 = s->res = 1;
+                        script->res2 = script->res = 1;
                         nearest = dist;
                     }
                 }
@@ -702,7 +694,7 @@ int *ScriptOp_19(Script *s)
         }
         case 14: {
             void *w;
-            w = BgField_GetDesign();
+            w = (void *)BgField_GetDesign();
             nearest = -99999.9f;
             Act *o;
             o = (Act *)Actor_FindByKind((pl->side ^ 1) * 2);
@@ -723,7 +715,7 @@ int *ScriptOp_19(Script *s)
                 if (q != 0) {
                     int cells;
                     Vec3WA u;
-                    cells = NavGrid_GetDistance(BgField_GetNavigation(), q, op);
+                    cells = NavGrid_GetDistance((void *)BgField_GetNavigation(), q, op);
                     if (-1 == cells || cells < 4) {
                         Vec3WA *pk_u;
                         Vec3WA *pu;
@@ -736,7 +728,7 @@ int *ScriptOp_19(Script *s)
                     }
                     if (nearest < dist) {
                         A->tgt = *q;
-                        s->res2 = s->res = 1;
+                        script->res2 = script->res = 1;
                         nearest = dist;
                     }
                 }
@@ -749,7 +741,7 @@ int *ScriptOp_19(Script *s)
             o = (Obj *)FieldObj_FindNearest(&A->pos, 0x10000000, 0, 0);
             if (o != 0) {
                 pl->tgt = o->pos;
-                s->res2 = s->res = 1;
+                script->res2 = script->res = 1;
             } else {
                 SETFAR(pl->tgt);
             }
@@ -825,7 +817,7 @@ int *ScriptOp_19(Script *s)
         Vec3WA t;
         Actor_GetPos((Actor *)A, &p);
         t = A->tgt;
-        aak = NavGrid_GetDirection(BgField_GetNavigation(), &p, &t);
+        aak = NavGrid_GetDirection((void *)BgField_GetNavigation(), &p, &t);
         if (0 != aak) {
             Vec3WA c;
             int zar;
@@ -838,7 +830,7 @@ int *ScriptOp_19(Script *s)
             zar = 0;
             okFlag = 0;
             zar = 0;
-            zar = NavGrid_GetDistance(BgField_GetNavigation(), &p, &t);
+            zar = NavGrid_GetDistance((void *)BgField_GetNavigation(), &p, &t);
             if (zar < 2) {
                 okFlag = 1;
             } else if (zar < 4) {
@@ -858,7 +850,7 @@ int *ScriptOp_19(Script *s)
                 A->mv = t;
             } else {
                 Vec3WA dir;
-                NavGrid_GetCellCenter(BgField_GetNavigation(), &p, &c);
+                NavGrid_GetCellCenter((void *)BgField_GetNavigation(), &p, &c);
                 NavGrid_DirToVec(&dir, aak);
                 t = dir;
                 ScaleP(t, t, 4.0f);
@@ -868,22 +860,22 @@ int *ScriptOp_19(Script *s)
         } else {
             A->mv = A->tgt;
         }
-        s->pc += 1;
+        script->pc += 1;
         break;
     }
     case 13: {
         int zr;
-        s->pc = Script_ReadOpOperand(s, s->pc, (int **)&fa);
+        script->pc = Script_ReadOpOperand(script, script->pc, (int **)&fa);
         zr = Actor_IsWithinFacingArc((Actor *)A, *fa);
-        s->res = zr;
-        s->res2 = zr;
+        script->res = zr;
+        script->res2 = zr;
         break;
     }
     case 14: {
         int zr;
-        s->pc = Script_ReadOpOperand(s, s->pc, (int **)&fa);
+        script->pc = Script_ReadOpOperand(script, script->pc, (int **)&fa);
         zr = Actor_IsTargetInView((Actor *)A, *fa);
-        s->res2 = s->res = zr;
+        script->res2 = script->res = zr;
         break;
     }
     case 15: {
@@ -893,29 +885,29 @@ int *ScriptOp_19(Script *s)
         Actor_GetPos((Actor *)A, &p);
         Sub(t, A->home, p);
         ad = t;
-        s->res2 = (Length(ad) > A->range) ? (s->res = 0) : (s->res = 1);
-        s->pc += 1;
+        script->res2 = (Length(ad) > A->range) ? (script->res = 0) : (script->res = 1);
+        script->pc += 1;
         break;
     }
     case 16:
-        Actor_SetPath((Actor *)A, (const char *)(1 + s->pc));
+        Actor_SetPath((Actor *)A, (const char *)(1 + script->pc));
         {
             int *str_;
             int azan;
-            str_ = s->pc;
+            str_ = script->pc;
             azan = strlen((const char *)(1 + str_)) + 1;
-            s->pc = (int *)((char *)str_ + ((((azan + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
+            script->pc = (int *)((char *)str_ + ((((azan + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
         }
         break;
     case 17:
         Actor_FollowPath((Actor *)A);
-        s->pc += 1;
+        script->pc += 1;
         break;
     case 18: {
         Act *o;
-        s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        o = (Act *)Actor_FindByName((const char *)s->pc);
-        SKIPSTR();
+        script->pc = Script_ReadOpOperand(script, script->pc, &a);
+        o = (Act *)Actor_FindByName((const char *)script->pc);
+        SkipString(script);
         if (o) {
             Actor_SetAiSubState((Actor *)o, *a);
         }
@@ -925,11 +917,11 @@ int *ScriptOp_19(Script *s)
         Vec3WA p;
         Vec3WA t;
         int zr;
-        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        script->pc = Script_ReadOpOperand(script, script->pc, &a);
         Actor_GetPos((Actor *)A, &p);
         t = A->tgt;
-        zr = NavGrid_GetDistance(BgField_GetNavigation(), &p, &t) - *a;
-        s->res2 = s->res = zr;
+        zr = NavGrid_GetDistance((void *)BgField_GetNavigation(), &p, &t) - *a;
+        script->res2 = script->res = zr;
         break;
     }
     case 20: {
@@ -939,72 +931,73 @@ int *ScriptOp_19(Script *s)
         Actor_GetPos((Actor *)A, &p);
         Sub(t, A->home, p);
         ad = t;
-        s->res2 = (Length(ad) > A->arriveDistance) ? (s->res = 0) : (s->res = 1);
-        s->pc += 1;
+        script->res2 = (Length(ad) > A->arriveDistance) ? (script->res = 0) : (script->res = 1);
+        script->pc += 1;
         break;
     }
     case 21: {
         int zr = Actor_IsWithinFacingArc((Actor *)A, A->ai->facingArc);
-        s->res = zr;
-        s->res2 = zr;
-        s->pc += 1;
+        script->res = zr;
+        script->res2 = zr;
+        script->pc += 1;
         break;
     }
     case 22: {
         float zr = Actor_GetPathDistance((Actor *)A, A->ai->pathRange);
-        s->pc += 1;
-        s->res = (int)(100.0f * zr);
-        s->res2 = (int)(zr * 100.0f);
+        script->pc += 1;
+        script->res = (int)(100.0f * zr);
+        script->res2 = (int)(zr * 100.0f);
         break;
     }
     case 23: {
         int zr = Actor_IsWithinFacingArc((Actor *)A, A->ai->facingArc2);
-        s->res = zr;
-        s->res2 = zr;
-        s->pc += 1;
+        script->res = zr;
+        script->res2 = zr;
+        script->pc += 1;
         break;
     }
     case 24: {
         float zr = Actor_GetPathDistance((Actor *)A, A->ai->pathRange2);
-        s->pc = s->pc + 1;
-        s->res = (int)(zr * 100.0f);
-        s->res2 = (int)(100.0f * zr);
+        script->pc = script->pc + 1;
+        script->res = (int)(zr * 100.0f);
+        script->res2 = (int)(100.0f * zr);
         break;
     }
     case 25:
-        if (0 != s->wait) {
-            s->timer = s->timer + s->owner->speed;
-            if (s->timer < s->wait) {
+        if (0 != script->wait) {
+            script->timer = script->timer + script->owner->speed;
+            if (script->timer < script->wait) {
                 return 0;
             }
-            s->timer = 0;
-            s->wait = 0;
+            script->timer = 0;
+            script->wait = 0;
             Actor_StartTint((Actor *)A, 2, -0xDFDF01, -0x69696A, 0x3C);
-            s->pc += 1;
+            script->pc += 1;
         } else {
-            s->timer = 0;
-            s->wait = A->ai->alertTime << 8;
+            script->timer = 0;
+            script->wait = A->ai->alertTime << 8;
             Actor_StartTint((Actor *)A, 2, -0x69696A, -0xDFDF01, A->ai->alertTime + 1);
-            if (s->wait) {
+            if (script->wait) {
                 return 0;
             }
-            s->pc = s->pc + 1;
+            script->pc = script->pc + 1;
         }
         break;
     case 26: {
         float zr;
         zr = Actor_GetPathDistance((Actor *)A, A->ai->pathRange3);
-        s->pc += 1;
-        s->res2 = s->res = (int)(zr * 100.0f);
+        script->pc += 1;
+        script->res2 = script->res = (int)(zr * 100.0f);
         break;
     }
     case 27:
-        s->res2 = (Actor_GetPathDistance((Actor *)A, A->speed + 0.1f) < A->speed + 0.1f) ? (s->res = 1) : (s->res = 0);
-        s->pc = s->pc + 1;
+        script->res2 = (Actor_GetPathDistance((Actor *)A, A->speed + 0.1f) < A->speed + 0.1f) ? (script->res = 1)
+                                                                                              : (script->res = 0);
+        script->pc = script->pc + 1;
         break;
     case 28:
         Actor_ResetAiDash((Actor *)A);
-        s->pc += 1;
+        script->pc += 1;
         break;
     case 29: {
         int zr = rand() % 100 + 1;
@@ -1015,25 +1008,25 @@ int *ScriptOp_19(Script *s)
             int ad = hi - lo;
             A->pauseTime = (lo + rand() % ad) * 0x100;
         }
-        s->pc += 1;
+        script->pc += 1;
         break;
     }
     case 30: {
         Vec3WA t;
         Sub(t, A->home, A->tgt);
-        s->res2 = (Length(t) < A->arriveDistance) ? (s->res = 1) : (s->res = 0);
-        s->pc += 1;
+        script->res2 = (Length(t) < A->arriveDistance) ? (script->res = 1) : (script->res = 0);
+        script->pc += 1;
         break;
     }
     case 31:
-        s->res2 = (A->pauseTime != 0) ? (s->res = 1) : (s->res = 0);
-        s->pc = s->pc + 1;
+        script->res2 = (A->pauseTime != 0) ? (script->res = 1) : (script->res = 0);
+        script->pc = script->pc + 1;
         break;
     case 32: {
         Act *o;
-        s->pc = Script_ReadOpOperand(s, s->pc, &a);
-        o = (Act *)Actor_FindByName((const char *)s->pc);
-        SKIPSTR();
+        script->pc = Script_ReadOpOperand(script, script->pc, &a);
+        o = (Act *)Actor_FindByName((const char *)script->pc);
+        SkipString(script);
         if (o) {
             Actor_SetAiState((Actor *)o, *a);
         }
@@ -1041,36 +1034,36 @@ int *ScriptOp_19(Script *s)
     }
     case 33: {
         int *k;
-        s->pc = Script_ReadOpOperand(s, s->pc, &k);
+        script->pc = Script_ReadOpOperand(script, script->pc, &k);
         Actor_TurnTowardPosition((Actor *)A, &A->tgt, *(float *)k);
         break;
     }
     case 34:
         Actor_HaltMove((Actor *)A);
-        s->pc += 1;
+        script->pc += 1;
         break;
     case 35: {
         int zr = Actor_IsMoveDone((Actor *)A);
-        s->res2 = s->res = zr;
-        s->pc += 1;
+        script->res2 = script->res = zr;
+        script->pc += 1;
         break;
     }
     case 36:
-        s->res2 = (A->firstLock != 0) ? (s->res = 0) : (s->res = 1);
-        s->pc += 1;
+        script->res2 = (A->firstLock != 0) ? (script->res = 0) : (script->res = 1);
+        script->pc += 1;
         break;
     case 37: {
         zr = A->aiCycleActive;
-        s->pc += 1;
-        s->res2 = s->res = zr;
+        script->pc += 1;
+        script->res2 = script->res = zr;
         break;
     }
     case 38:
-        s->res2 = (A->secondLock != 0) ? (s->res = 0) : (s->res = 1);
-        s->pc = s->pc + 1;
+        script->res2 = (A->secondLock != 0) ? (script->res = 0) : (script->res = 1);
+        script->pc = script->pc + 1;
         break;
     case 39:
-        s->pc = Script_ReadOpOperand(s, s->pc, &a);
+        script->pc = Script_ReadOpOperand(script, script->pc, &a);
         A->patrolPoint = A->patrolPoint + 1;
         if (*a <= A->patrolPoint) {
             A->patrolPoint = 100;
@@ -1079,8 +1072,9 @@ int *ScriptOp_19(Script *s)
     case 40: {
         float v;
         v = A->ai->pathRange4;
-        s->res2 = (v != 0.0f && Actor_GetPathDistance((Actor *)A, v) < A->ai->pathRange4) ? (s->res = 1) : (s->res = 0);
-        s->pc += 1;
+        script->res2 = (v != 0.0f && Actor_GetPathDistance((Actor *)A, v) < A->ai->pathRange4) ? (script->res = 1)
+                                                                                               : (script->res = 0);
+        script->pc += 1;
         break;
     }
     case 41: {
@@ -1092,14 +1086,14 @@ int *ScriptOp_19(Script *s)
         void *best = 0;
         float bd = 99999.9f;
         Actor_GetPos((Actor *)pl, &p);
-        s->res2 = s->res = 0;
+        script->res2 = script->res = 0;
         for (n = ((AMgr *)g_ActorMgr)->list.next; n != &((AMgr *)g_ActorMgr)->list; n = n->next) {
             void *o = n->data;
             float d;
-            if (strcmp((char *)o + 0x990, (char *)s->pc + 4) != 0 || !Actor_IsTargetable((Actor *)o, 0))
+            if (strcmp((char *)o + 0x990, (char *)script->pc + 4) != 0 || !Actor_IsTargetable((Actor *)o, 0))
                 continue;
             Actor_GetPos((Actor *)o, &q);
-            int k = NavGrid_GetDistance(BgField_GetNavigation(), &p, &q);
+            int k = NavGrid_GetDistance((void *)BgField_GetNavigation(), &p, &q);
             if (k == -1 || k < 4) {
                 Vec3WA u;
                 Vec3WA *pu = &u;
@@ -1115,30 +1109,31 @@ int *ScriptOp_19(Script *s)
         }
         if (best) {
             Actor_GetPos((Actor *)best, &pl->tgt);
-            s->res2 = s->res = 1;
+            script->res2 = script->res = 1;
         } else {
             SETFAR(pl->tgt);
         }
         int n_;
-        s->pc = (int *)((char *)s->pc +
-                        (((((n_ = strlen((char *)s->pc + 4) + 1) + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
+        script->pc =
+            (int *)((char *)script->pc +
+                    (((((n_ = strlen((char *)script->pc + 4) + 1) + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
         break;
     }
     case 42: {
         Act *o = A;
-        s->res = 0;
-        s->res2 = 0;
+        script->res = 0;
+        script->res2 = 0;
         if (o != 0) {
             int zr;
             zr = Actor_IsOnPath((Actor *)o);
             if (zr) {
-                s->res = 1;
-                s->res2 = 1;
+                script->res = 1;
+                script->res2 = 1;
             }
         }
-        s->pc += 1;
+        script->pc += 1;
         break;
     }
     }
-    return s->pc;
+    return script->pc;
 }

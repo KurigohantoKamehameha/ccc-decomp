@@ -54,7 +54,7 @@ void BgField_Dtor(void *o, int flags);
 int BgField_Get(void);
 int BgField_GetBaseAmbient(void);
 int BgField_GetCollision(void);
-void *BgField_GetCollisionList(int a);
+void *BgField_GetCollisionList(void);
 int BgField_GetCurrentModel(int arg0);
 int BgField_GetDesign(void);
 void *BgField_GetFog(void);
