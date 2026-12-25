@@ -135,17 +135,6 @@ void Trail_Draw(
     Trail_DrawStrip((Trail *)trail, type, count, (unsigned char *)color);
 }
 
-struct TrailColorVertex {
-    unsigned color;
-    Vec3 pos;
-};
-
-struct TrailTexVertex {
-    float u, v;
-    unsigned color;
-    Vec3 pos;
-};
-
 inline unsigned Col(unsigned char *color)
 {
     unsigned result = color[1] << 8 | color[0];
@@ -166,7 +155,7 @@ void Trail_DrawStrip(Trail *trail, unsigned char type, unsigned char count, unsi
 {
     Mat4A identity;
     int i;
-    TrailTexVertex *verts;
+    TexColorVertex *verts;
     if (Trail_CountActive(trail) < 2 || count <= 0 || color[3] == 0)
         return;
     TrailVertex *vertex = (TrailVertex *)EffectHeap_New(trail->count * 48);
@@ -177,36 +166,36 @@ void Trail_DrawStrip(Trail *trail, unsigned char type, unsigned char count, unsi
         switch (type) {
         case 0: {
             int vertexCount = Trail_BuildVertices(trail, (TrailView *)vertex, (Rgba *)color, count);
-            TrailColorVertex *verts = (TrailColorVertex *)sceGuGetMemory(vertexCount * sizeof(TrailColorVertex));
+            ColorVertex *verts = (ColorVertex *)sceGuGetMemory(vertexCount * sizeof(ColorVertex));
             int last = vertexCount - 2;
             for (i = 0; i < vertexCount; i++) {
                 verts[i].color = Col(color);
-                verts[i].pos = vertex[i].pos;
+                *(Vec3 *)&verts[i].x = vertex[i].pos;
             }
             sceGuDrawArray(4, (void *)0x19C, last, 0, verts);
             break;
         }
         case 1: {
             int vertexCount = Trail_BuildTexVertices(trail, (TrailView *)vertex, (Rgba *)color, count);
-            verts = (TrailTexVertex *)sceGuGetMemory(vertexCount * sizeof(TrailTexVertex));
+            verts = (TexColorVertex *)sceGuGetMemory(vertexCount * sizeof(TexColorVertex));
             int last = vertexCount - 2;
             for (i = 0; i < vertexCount; i++) {
                 verts[i].u = vertex[i].u;
                 verts[i].v = vertex[i].v;
                 verts[i].color = Col2(color);
-                verts[i].pos = vertex[i].pos;
+                *(Vec3 *)&verts[i].x = vertex[i].pos;
             }
             sceGuDrawArray(4, (void *)0x19F, last, 0, verts);
             break;
         }
         case 2: {
             int vertexCount = Trail_BuildTexVertices(trail, (TrailView *)vertex, (Rgba *)color, count);
-            verts = (TrailTexVertex *)sceGuGetMemory(vertexCount * sizeof(TrailTexVertex));
+            verts = (TexColorVertex *)sceGuGetMemory(vertexCount * sizeof(TexColorVertex));
             for (i = 0; i < vertexCount; i++) {
                 verts->u = vertex->u;
                 verts->v = vertex->v;
                 verts->color = Col(color);
-                verts->pos = vertex->pos;
+                *(Vec3 *)&verts->x = vertex->pos;
             }
             sceGuDrawArray(4, (void *)0x19F, vertexCount, 0, verts);
             break;

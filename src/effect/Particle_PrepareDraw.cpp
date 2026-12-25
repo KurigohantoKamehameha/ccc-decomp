@@ -1,4 +1,5 @@
 #include "game/mob.h"
+#include "game/particle.h"
 #include "game/color.h"
 #include "game/effect_model_funcs.h"
 #include "game/particle_funcs.h"
@@ -7,12 +8,6 @@
 
 struct Mat;
 struct V4;
-
-struct Sub {
-    char pad00[0x40];
-    Rgba color;
-    float radius;
-};
 
 struct Obj {
     char pad00[0x140];
@@ -28,13 +23,13 @@ int ColorAnim_GetColor(Mat *, V4 *);
 
 void Particle_PrepareDraw(Particle *particle)
 {
-    Sub *matrix = 0;
-    matrix = (Sub *)ParticlePool_GetMatrix(((Obj *)particle)->node);
+    ParticleNode *matrix = 0;
+    matrix = (ParticleNode *)ParticlePool_GetMatrix(((Obj *)particle)->node);
     LayoutColor color;
     signed char x, y, z;
     color.word = ColorAnim_GetColor((Mat *)((Obj *)particle)->colorAnim, (V4 *)g_EffectRenderContext.color);
     signed char *dst = 0;
-    dst = (signed char *)&matrix->color;
+    dst = (signed char *)matrix->color;
     x = color.rgba[0];
     y = color.rgba[1];
     z = color.rgba[2];
@@ -43,7 +38,7 @@ void Particle_PrepareDraw(Particle *particle)
     dst[2] = z;
     x = color.rgba[3];
     dst[3] = x;
-    ((Obj *)particle)->visible = matrix->color.a != 0;
+    ((Obj *)particle)->visible = matrix->color[3] != 0;
     if (g_EffectRenderContext.forceVisible || ((Obj *)particle)->visible)
         matrix->radius = Particle_BuildMatrix((Particle *)((Obj *)particle), (Mat44A *)matrix, 0);
     if (g_EffectRenderContext.mode == 2 && ((Obj *)particle)->model) {

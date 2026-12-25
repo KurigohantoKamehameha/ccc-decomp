@@ -11,6 +11,8 @@ typedef struct EffectTexture {
     int width;
     int height;
     int halfWidth;
+    int halfHeight;
+    char pad1C[0x14];
 } EffectTexture;
 
 #endif

@@ -16,16 +16,9 @@ struct Mip {
     void *data;
 };
 
-struct Out {
-    struct Texture *data;
-    signed char id;
-    int f8, width, height, halfWidth, halfHeight;
-    char p[0x14];
-};
-
 void *EffectTexture_New(int a, signed char id, Texture *textureArg)
 {
-    struct Out *out = (Out *)EffectHeap_New(0x30);
+    EffectTexture *out = (EffectTexture *)EffectHeap_New(0x30);
     struct Texture *texture;
     char *cursor;
     struct TexImage *image;

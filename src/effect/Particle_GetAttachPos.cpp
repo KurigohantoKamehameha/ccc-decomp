@@ -1,3 +1,5 @@
+#include "game/effect.h"
+#include "game/emitter.h"
 #include "game/vec.h"
 #include "game/model.h"
 #include "game/particle.h"
@@ -12,24 +14,12 @@
 extern "C" {
 #endif
 
-typedef struct Node {
-    char pad0[0x30];
-    float x, y, z;
-} Node;
-
-typedef struct Emitter {
-    int f0;
-    int name;
-    char pad8[0xCD];
-    unsigned char b0 : 1, mode : 2, b3 : 5;
-} Emitter;
-
 void Particle_GetAttachPos(Particle *particle, Vec3 *out, Emitter *emitter, int unused, Model *model)
 {
-    unsigned char mode = emitter->mode;
-    Model *effect;
+    unsigned char mode = (unsigned int)(emitter->flags2 & 6) >> 1;
+    Effect *effect;
     Vec3 pos;
-    void *skeleton;
+    int skeleton;
     int attachKind;
     if (!mode) {
         out->x = 0.0f;
@@ -37,23 +27,23 @@ void Particle_GetAttachPos(Particle *particle, Vec3 *out, Emitter *emitter, int 
         out->z = 0.0f;
         return;
     }
-    effect = (Model *)EffectContext_GetEffect();
+    effect = (Effect *)EffectContext_GetEffect();
     pos = model ? particle->previousPosition : particle->position;
-    attachKind = PositionKeys_GetAttachKind((char *)emitter->name);
+    attachKind = PositionKeys_GetAttachKind((char *)emitter->positionKeys);
     switch (attachKind) {
     case 6: {
         Particle *parent = (Particle *)ParticlePool_Get(particle->parent);
         if (parent) {
-            Node *node = (Node *)ParticlePool_GetMatrixOrNull(parent->node);
+            ParticleNode *node = (ParticleNode *)ParticlePool_GetMatrixOrNull(parent->node);
             Vec3 tmp;
-            float x = node->x, y = node->y, z = node->z;
+            float x = node->matrix.m[12], y = node->matrix.m[13], z = node->matrix.m[14];
             Vfpu_Vec3Set(&tmp, x, y, z);
             Vfpu_Vec3Add(&pos, &pos, &tmp);
         }
         break;
     }
     case 21:
-        skeleton = effect->motions[27];
+        skeleton = effect->skeleton;
         if (skeleton) {
             if (mode == 1) {
                 Vec3 tmp;
@@ -68,15 +58,15 @@ void Particle_GetAttachPos(Particle *particle, Vec3 *out, Emitter *emitter, int 
         break;
     default:
         if ((unsigned)attachKind >= 0x1A && (unsigned)attachKind < 0x402) {
-            skeleton = effect->motions[27];
+            skeleton = effect->skeleton;
             if (skeleton) {
                 if (mode == 1) {
                     Vec3A tmp;
-                    Bone_LoadPositionOrZero(&tmp, (int)skeleton, attachKind - 0x1A);
+                    Bone_LoadPositionOrZero(&tmp, skeleton, attachKind - 0x1A);
                     Vfpu_Vec3Add(&pos, (Vec3 *)&tmp, &pos);
                 } else if (mode == 2) {
                     Mat4A tmp;
-                    Bone_LoadRotation(&tmp, (int)skeleton, attachKind - 0x1A);
+                    Bone_LoadRotation(&tmp, skeleton, attachKind - 0x1A);
                     Mat4_TransformPoint((float *)&pos, (const float *)&pos, (const float *)&tmp);
                 }
             }

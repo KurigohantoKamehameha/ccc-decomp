@@ -1,5 +1,6 @@
 #include "game/mem_funcs.h"
 #include "game/render_queue_funcs.h"
+#include "game/render_queue_globals.h"
 #include "game/save.h"
 #include "game/task.h"
 #include "game/task_funcs.h"
@@ -9,10 +10,6 @@
 #include "game/trail_task_funcs.h"
 #include "game/trail_task_globals.h"
 #include "game/vec.h"
-
-extern "C" {
-extern int **g_RenderQueue;
-}
 
 struct TrailTask {
     char pad0[0x44];
@@ -50,17 +47,17 @@ void TrailTask_Draw(int task)
     int *colorCmd;
 
     RenderQueue_Select(1);
-    colorCmd = *g_RenderQueue;
+    colorCmd = (int *)*g_RenderQueue;
     colorCmd[0] = 0x1C;
     colorCmd[1] = 0xFF9B9B9B;
-    *g_RenderQueue += 2;
-    **g_RenderQueue = 0;
-    cmd = *g_RenderQueue;
+    *g_RenderQueue += 8;
+    *(int *)*g_RenderQueue = 0;
+    cmd = (int *)*g_RenderQueue;
     cmd[0] = 0x1B;
     cmd[1] = (int)&TrailStrip_DrawNow;
     cmd[2] = (int)&((TrailTask *)task)->strip;
-    *g_RenderQueue += 3;
-    **g_RenderQueue = 0;
+    *g_RenderQueue += 12;
+    *(int *)*g_RenderQueue = 0;
 }
 
 void TrailTask_Dtor(void *task, int flags)

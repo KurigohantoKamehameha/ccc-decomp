@@ -39,8 +39,13 @@ typedef struct Emitter {
     float endTime;
     float time;
     float lastSpawnTime;
-    signed char flags;
-    signed char flags2;
+    union {
+        struct {
+            signed char flags;
+            signed char flags2;
+        };
+        short flags16;
+    };
     short particleLife;
     short id;
     short parentEmitter;

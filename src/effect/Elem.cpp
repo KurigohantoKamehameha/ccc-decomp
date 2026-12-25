@@ -5,41 +5,9 @@
 #include "game/emitter_pool_globals.h"
 #include "game/particle_list_funcs.h"
 
-struct S1;
-
-struct S1 {
-    char pad0[0x4];
-    int positionKeys;
-    int shapeKeys;
-    int directionKeys;
-    int rateKeys;
-    int textureKeys;
-    int uvKeys;
-    int uvKeys2;
-    int scaleKeys;
-    int speedKeys;
-    int colorKeys;
-    int rotationKeys;
-    int forceKeys;
-    int offsetKeys;
-    char pad38[0x8C];
-    float startTime;
-    float endTime;
-    float time;
-    float lastSpawnTime;
-    short flags;
-    short particleLife;
-    short id;
-    short parentEmitter;
-    char padDC[0x1];
-    unsigned char priority;
-    char padDE[0xE];
-    int quads;
-};
-
 void Elem_ClearNoFail(Item *item)
 {
-    S1 *emitter = (S1 *)item;
+    Emitter *emitter = (Emitter *)item;
     emitter->positionKeys = 0;
     emitter->shapeKeys = 0;
     emitter->directionKeys = 0;
@@ -53,7 +21,7 @@ void Elem_ClearNoFail(Item *item)
     emitter->rotationKeys = 0;
     emitter->forceKeys = 0;
     emitter->offsetKeys = 0;
-    emitter->flags = 0;
+    emitter->flags16 = 0;
     emitter->particleLife = 0;
     emitter->startTime = 0.0f;
     emitter->endTime = 0.0f;
@@ -62,11 +30,11 @@ void Elem_ClearNoFail(Item *item)
     emitter->id = -1;
     emitter->parentEmitter = -1;
     emitter->priority = 0;
-    if (!(emitter->quads == 0)) {
-        EffectHeap_Free((void *)emitter->quads);
+    if (emitter->quads != 0) {
+        EffectHeap_Free(emitter->quads);
         emitter->quads = 0;
     }
-    ParticleList_Free((int)((char *)emitter + 224));
+    ParticleList_Free((int)&emitter->particles);
 }
 
 static inline void SetId(Emitter *emitter, short id)

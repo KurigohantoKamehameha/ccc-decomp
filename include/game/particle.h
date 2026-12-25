@@ -6,7 +6,8 @@
 typedef struct ParticleNode {
     Mat4 matrix;
     unsigned char color[4];
-    char pad44[0xC];
+    float radius;
+    char pad48[0x8];
 } ParticleNode;
 
 typedef struct Particle {
