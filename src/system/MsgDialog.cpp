@@ -62,37 +62,11 @@ void MsgDialog_Update(MsgDialog *msgDialog)
     sceUtilityMsgDialogUpdate(0x2, msgDialog->active);
 }
 
-struct MsgDialog;
-
-typedef struct Info {
-    int hasMessage, error;
-    char message[0x200];
-    int isNormal;
-    unsigned char hasSound;
-    int buttonType;
-    unsigned char canCancel;
-    int defaultButton;
-    char left[0x40];
-    char right[0x40];
-} Info;
-
-typedef struct Param {
-    int size;
-    char p4[0x30];
-    int mode;
-    int err;
-    char msg[0x200];
-    int flags;
-    char p240[4];
-    char left[0x40];
-    char right[0x40];
-} Param;
-
-void MsgDialog_SetupParams(MsgDialog *unused, Param *param, Info info)
+void MsgDialog_SetupParams(MsgDialog *unused, MsgDialogParam *param, MsgDialogInfo info)
 {
-    int size = sizeof(Param);
-    memset(param, 0, sizeof(Param));
-    SaveData_SetSystemParams((int)g_SystemDialog, param);
+    int size = sizeof(MsgDialogParam);
+    memset(param, 0, sizeof(MsgDialogParam));
+    SaveData_SetSystemParams((int)g_SystemDialog, (Param *)param);
     param->size = size;
     if (info.hasMessage == 0) {
         param->mode = 0;
@@ -106,7 +80,7 @@ void MsgDialog_SetupParams(MsgDialog *unused, Param *param, Info info)
             strcpy(param->right, info.right);
     }
     int isNormal = info.isNormal;
-    Param *paramPtr = param;
+    MsgDialogParam *paramPtr = param;
     int flags = paramPtr->flags;
     unsigned char hasSound = info.hasSound;
     int buttonType = info.buttonType;

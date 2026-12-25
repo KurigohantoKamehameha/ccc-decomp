@@ -1,10 +1,9 @@
 #ifndef GAME_MSG_DIALOG_FUNCS_H
 #define GAME_MSG_DIALOG_FUNCS_H
 
-typedef struct Info Info;
 typedef struct MsgDialog MsgDialog;
-typedef struct Param Param;
-typedef struct Params Params;
+typedef struct MsgDialogInfo MsgDialogInfo;
+typedef struct MsgDialogParam MsgDialogParam;
 
 #ifdef __cplusplus
 extern "C" {
@@ -12,8 +11,8 @@ extern "C" {
 void *MsgDialog_Ctor(void *arg0);
 void MsgDialog_Dtor(MsgDialog *msgDialog, int f);
 void MsgDialog_Finish(MsgDialog *msgDialog);
-void MsgDialog_SetupParams(MsgDialog *unused, Param *p, Info info);
-int MsgDialog_Start(MsgDialog *msgDialog, Params p);
+void MsgDialog_SetupParams(MsgDialog *unused, MsgDialogParam *p, MsgDialogInfo info);
+int MsgDialog_Start(MsgDialog *msgDialog, MsgDialogInfo p);
 void MsgDialog_Update(MsgDialog *msgDialog);
 #ifdef __cplusplus
 }

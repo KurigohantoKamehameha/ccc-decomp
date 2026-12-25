@@ -1,19 +1,15 @@
 #include "game/msg_dialog.h"
+#include "game/msg_dialog_funcs.h"
 
 extern "C" {
-typedef struct Params {
-    int w[0x29C / 4];
-} Params;
-
-void MsgDialog_SetupParams(MsgDialog *d, void *params, Params p);
 int sceUtilityMsgDialogInitStart(void *params);
 
-int MsgDialog_Start(MsgDialog *msgDialog, Params params)
+int MsgDialog_Start(MsgDialog *msgDialog, MsgDialogInfo params)
 {
     msgDialog->pressedButton = 0;
     if (msgDialog->active)
         return 0;
-    MsgDialog_SetupParams(msgDialog, msgDialog->params, params);
+    MsgDialog_SetupParams(msgDialog, (MsgDialogParam *)msgDialog->params, params);
     if (sceUtilityMsgDialogInitStart(msgDialog->params) != 0)
         return 0;
     {

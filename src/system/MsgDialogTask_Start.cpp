@@ -1,15 +1,10 @@
+#include "game/msg_dialog_funcs.h"
 #include "game/msg_dialog_task.h"
-#include "game/pad_funcs.h"
 #include "game/pad.h"
+#include "game/pad_funcs.h"
 
 extern "C" {
-typedef struct MsgParam {
-    int f0[0xA7];
-} MsgParam;
-
-int MsgDialog_Start(void *, MsgParam);
-
-void MsgDialogTask_Start(MsgDialogTask *task, MsgParam params)
+void MsgDialogTask_Start(MsgDialogTask *task, MsgDialogInfo params)
 {
     if (MsgDialog_Start(&task->dialog, params) != 0) {
         int z1 = 0;

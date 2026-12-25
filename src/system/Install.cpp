@@ -3,11 +3,13 @@
 #include "game/binder_funcs.h"
 #include "game/chunk_funcs.h"
 #include "game/file_buf_funcs.h"
+#include "game/file_ref.h"
 #include "game/install_funcs.h"
 #include "game/install_globals.h"
 #include "game/install_notice_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/msg_dialog.h"
 #include "game/system_dialog.h"
 #include "game/system_dialog_funcs.h"
 #include "game/system_dialog_globals.h"
@@ -22,24 +24,8 @@ int sceUtilityGamedataInstallUpdate(int);
 extern int sceUtilityGamedataInstallInitStart();
 }
 
-typedef struct P {
-    int a;
-    int b;
-    char buf[0x200];
-    int c;
-    unsigned char d;
-    int e;
-    unsigned char f;
-    int g;
-    char pad[0x80];
-} P;
-
-typedef struct C {
-    int p[3];
-} C;
-
 extern "C" {
-void MsgDialogTask_Request(void *, P *);
+void MsgDialogTask_Request(void *, MsgDialogInfo *);
 }
 
 int Install_SetMessage(int name, unsigned char off)
@@ -51,22 +37,22 @@ int Install_SetMessage(int name, unsigned char off)
         binder->usesNotice = off;
         result = 1;
         if (!off) {
-            P p;
-            C c;
+            MsgDialogInfo p;
+            FileRef c;
             void *msgDialog;
-            FileBuf_Ctor((FileRef *)&c);
+            FileBuf_Ctor(&c);
             msgDialog = systemDialog->msgDialog;
-            p.a = 1;
-            p.b = 0;
-            p.d = 1;
-            p.c = 0;
-            p.f = 0;
-            p.e = 2;
-            p.g = 0;
+            p.hasMessage = 1;
+            p.error = 0;
+            p.hasSound = 1;
+            p.isNormal = 0;
+            p.canCancel = 0;
+            p.buttonType = 2;
+            p.defaultButton = 0;
             if (msgDialog && name) {
-                FileBuf_Load((FileRef *)&c, (int)"interface/cmn/install.bin");
+                FileBuf_Load(&c, (int)"interface/cmn/install.bin");
                 int *text = (int *)Chunk_Find((int *)&c, name);
-                sprintf(p.buf, "%s", text);
+                sprintf(p.message, "%s", text);
                 MsgDialogTask_Request(msgDialog, &p);
                 FileBuf_Release((FileBuffer *)&c);
             }

@@ -6,7 +6,9 @@
 struct FixedPool {
     int count;
     unsigned int elem_size;
-    char list[12];
+    int listHead;
+    DListNode *first;
+    int listTail;
 };
 
 FixedPool *FixedPool_New(int elem_size, int count)
@@ -15,7 +17,7 @@ FixedPool *FixedPool_New(int elem_size, int count)
     struct FixedPool *fixedPool;
     int i;
     fixedPool = (struct FixedPool *)Mem_NewArray((elem_size + 0xC) * count + 0x14);
-    DList_Init((DListNode *)fixedPool->list);
+    DList_Init((DListNode *)&fixedPool->listHead);
     fixedPool->count = count;
     cursor = (char *)fixedPool;
     fixedPool->elem_size = elem_size;
@@ -23,7 +25,7 @@ FixedPool *FixedPool_New(int elem_size, int count)
     for (i = 0; i < count; i++) {
         char *data = cursor + 0xC;
         *(void **)cursor = data;
-        DList_InsertBefore((DListNode *)fixedPool->list, (DListNode *)cursor);
+        DList_InsertBefore((DListNode *)&fixedPool->listHead, (DListNode *)cursor);
         cursor = (char *)(elem_size + (int)cursor + 0xC);
     }
     return fixedPool;
@@ -34,17 +36,10 @@ void FixedPool_Delete(void *pool)
     Mem_FreeHeap3(pool);
 }
 
-struct P {
-    int n;
-    int sz;
-    int s8;
-    DListNode *first;
-};
-
 void *FixedPool_Take(void *poolArg)
 {
-    P *pool = (P *)poolArg;
-    if (pool != 0 && pool->first != (DListNode *)&pool->s8) {
+    FixedPool *pool = (FixedPool *)poolArg;
+    if (pool != 0 && pool->first != (DListNode *)&pool->listHead) {
         DListNode *node = pool->first;
         void *data = node->data;
         DList_Remove(node);

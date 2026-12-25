@@ -179,39 +179,26 @@ ObjFileEntry *ObjFile_ResetPackRefs(ObjFileEntry *objFileEntry, int u, void *dat
     return objFileEntry;
 }
 
-struct N {
-    int a;
-    N *next;
-    int p[4];
-    char name[1];
-};
-
 void *ObjFile_FindEntry(const char *name)
 {
-    N *entry;
-    for (entry = ((N *)g_ObjFileList.first); entry; entry = entry->next) {
+    ObjFileEntry *entry;
+    for (entry = g_ObjFileList.first; entry; entry = entry->next) {
         if (strcmp(entry->name, name) == 0)
             return entry;
     }
     return 0;
 }
 
-struct F {
-    int a;
-    struct F *next;
-    int flags;
-};
-
 int ObjFile_ReleaseByFlags(int mask, int skip)
 {
     int count = 0;
-    struct F *entry, *next;
-    for (entry = ((F *)g_ObjFileList.first); entry; entry = next) {
+    ObjFileEntry *entry, *next;
+    for (entry = g_ObjFileList.first; entry; entry = next) {
         next = entry->next;
         if ((entry->flags & mask) && !(entry->flags & skip)) {
-            ObjFile_FreeBuffers((ObjFileEntry *)entry);
+            ObjFile_FreeBuffers(entry);
             ListLink_Remove((ListLink *)entry);
-            ListLink_Dtor((ObjFileEntry *)entry, 0);
+            ListLink_Dtor(entry, 0);
             Heap_FreeOrFail(Heap_Get(3), entry);
             count++;
         }

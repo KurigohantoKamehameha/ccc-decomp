@@ -1,0 +1,28 @@
+#ifndef GAME_SAVE_DATA_PARAMS_H
+#define GAME_SAVE_DATA_PARAMS_H
+
+typedef struct SaveDataParams {
+    int size;
+    char pad4[0x2C];
+    int mode;
+    int pad34;
+    int overwriteMode;
+    char gameName[0x10];
+    char saveName[0x14];
+    const void *saveNameList;
+    char fileName[0x10];
+    void *dataBuf;
+    unsigned int dataBufSize;
+    unsigned int dataSize;
+    char title[0x80];
+    char pad100[0x480];
+    unsigned char parentalLevel;
+    char pad581[0x47];
+    int focus;
+    char pad5CC[0x10];
+    unsigned char key[0x10];
+    int secureVersion;
+    char pad5F0[0x10];
+} SaveDataParams;
+
+#endif

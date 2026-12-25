@@ -17,19 +17,13 @@ extern "C" {
 extern char s_interface_cmn_i_load_txb[1], s_interface_cmn_i_load_dat[1], s_interface_cmn_i_load_mob[1];
 }
 
-typedef struct LoadingMob {
-    unsigned int flags;
-    char pad04[0x18];
-    unsigned int *animation;
-} LoadingMob;
-
 void LoadScreen_LoadAssets(void)
 {
     int layoutId;
     void *resource;
     void *memory;
     unsigned int layoutIdForMob;
-    LoadingMob *mob;
+    Mob *mob;
     float position[4];
 
     position[0] = 240.0;
@@ -53,12 +47,12 @@ void LoadScreen_LoadAssets(void)
     g_LoadScreen = (LoadScreen *)resource;
     LoadScreen_AddTask((int)resource);
     layoutIdForMob = (unsigned int)LayoutRes_Get(0x26, 1);
-    mob = (LoadingMob *)Mob_CreateOrFail(1, (Script *)layoutIdForMob, -1, 0, 0);
+    mob = Mob_CreateOrFail(1, (Script *)layoutIdForMob, -1, 0, 0);
     g_LoadScreen->mob = mob;
-    *((LoadingMob *)g_LoadScreen->mob)->animation = 0x11;
-    ((LoadingMob *)g_LoadScreen->mob)->flags |= 1;
-    Mob_Play((Mob *)(int)((LoadingMob *)g_LoadScreen->mob), -1, 0, 0);
-    LayoutMob_SetLayer((Mob *)((LoadingMob *)g_LoadScreen->mob), 4);
+    *((Mob *)g_LoadScreen->mob)->packs = 0x11;
+    ((Mob *)g_LoadScreen->mob)->flags |= 1;
+    Mob_Play((Mob *)g_LoadScreen->mob, -1, 0, 0);
+    LayoutMob_SetLayer((Mob *)g_LoadScreen->mob, 4);
 }
 
 void LoadScreen_SetMode(int mode)

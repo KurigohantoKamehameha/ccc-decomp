@@ -77,7 +77,7 @@ void Shop_UpdateItemList(Shop *shop)
                 } else if (Shop_CanBuyItem((ItemParam *)it, r.quantity, 0) == 1) {
                     Item *e = 0;
                     int n = 0;
-                    Item_FindOwned(it->a, it->b, (const ItemView **)&e, &n);
+                    Item_FindOwned(it->a, it->b, (const ItemParam **)&e, &n);
                     if (n < 99) {
                         r.itemCategory = it->a;
                         r.itemId = it->b;
@@ -243,7 +243,7 @@ void Shop_UpdateItemList(Shop *shop)
         ShopParams *q = &shop->params;
         Item *e = 0;
         int n = 0;
-        Item_FindOwned(q->itemCategory, q->itemId, (const ItemView **)&e, &n);
+        Item_FindOwned(q->itemCategory, q->itemId, (const ItemParam **)&e, &n);
         bool done = false;
         bool cancel = false;
         if (MenuInput_IsCirclePressed(-1)) {
@@ -286,7 +286,7 @@ void Shop_UpdateItemList(Shop *shop)
         ShopParams *q = &shop->params;
         Item *e = 0;
         int n = 0;
-        Item_FindOwned(q->itemCategory, q->itemId, (const ItemView **)&e, &n);
+        Item_FindOwned(q->itemCategory, q->itemId, (const ItemParam **)&e, &n);
         bool done = false;
         bool cancel = false;
         if (MenuInput_IsCirclePressed(3)) {

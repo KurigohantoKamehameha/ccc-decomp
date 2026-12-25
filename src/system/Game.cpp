@@ -95,32 +95,23 @@ int func_08806D18(void)
 }
 }
 
-typedef struct Init {
-    void *persistent, *save, *state;
-    char pad0C[0x10];
-    int f1C;
-    char gap20[0x70];
-    int f90;
-    unsigned char f94;
-} Init;
-
 extern const char s_cmn_init_dat[1];
 
 void Game_LoadInitData(void)
 {
-    Init *init;
+    ScriptContext *init;
     Save *save;
     Save_Reset();
     GameState_Reset();
-    init = (Init *)&g_ScriptContext;
+    init = &g_ScriptContext;
     save = &g_Save;
-    init->f94 = 0;
+    init->eventActive = 0;
     int *persistent = &save->config.messageSpeed;
     init->save = save;
     g_ScriptContext.persistent = persistent;
-    init->state = ((char *)&g_GameState);
-    init->f1C = 0;
-    init->f90 = -1;
+    init->state = &g_GameState;
+    init->effectFlags = 0;
+    init->spawnVariant = -1;
     Script_SetMemRefHandler(ScriptContext_GetVarPtr);
     g_CameraParams = (CameraParams *)File_Load(s_cmn_init_dat, 0, 0, -1, 0, 0);
     Field_LoadLists();

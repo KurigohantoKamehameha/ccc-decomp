@@ -3,6 +3,7 @@
 #include "game/heap_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/save_data_funcs.h"
+#include "game/save_data_params.h"
 #include "game/save_dialog_funcs.h"
 
 extern "C" {
@@ -120,24 +121,17 @@ int SaveDialog_GetResult(SaveDialog *saveDialog, bool raw)
     return result;
 }
 
-struct S1;
-
-struct S1 {
-    char pad0[0x30];
-    int mode;
-};
-
 void SaveDialog_SetupLoad(SaveDialog *saveDialog, void *paramsArg)
 {
     int unused = (int)saveDialog;
-    S1 *params = (S1 *)paramsArg;
+    SaveDataParams *params = (SaveDataParams *)paramsArg;
     params->mode = 0x4;
 }
 
 void SaveDialog_SetupDelete(SaveDialog *saveDialog, void *paramsArg)
 {
     int unused = (int)saveDialog;
-    S1 *params = (S1 *)paramsArg;
+    SaveDataParams *params = (SaveDataParams *)paramsArg;
     params->mode = 0x7;
 }
 

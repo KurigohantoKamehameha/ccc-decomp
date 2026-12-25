@@ -51,58 +51,39 @@ int Logo_IsDone(void)
     return (g_Logo->flags & 1);
 }
 
-typedef struct UpdateSurface {
-    Vec2A position;
-    char pad10[16];
-    unsigned int color;
-    int mode, flags;
-    char pad2C[12];
-    int active;
-    char pad3C[20];
-} UpdateSurface;
-
-typedef struct UpdateLogo {
-    char pad[0x44];
-    void *table;
-    char gap[8];
-    UpdateSurface surface;
-    int fA0, fA4, fA8, fAC, fB0, fB4, fB8, index;
-} UpdateLogo;
-
-Logo *Logo_Update(Logo *logoArg)
+Logo *Logo_Update(Logo *logo)
 {
-    UpdateLogo *logo = (UpdateLogo *)logoArg;
     Task_Ctor((Task *)logo, 0);
-    logo->table = Logo_vtable;
-    UpdateSurface *surface = &logo->surface;
-    Surface_Ctor((Surface *)surface);
-    logo->fA0 = 0;
-    logo->fB4 = 0;
-    logo->fB8 = 0;
-    logo->fA8 = 0;
-    logo->fAC = 0;
-    logo->fB0 = 0;
-    logo->fA4 = 0;
+    logo->vtable = Logo_vtable;
+    Surface *surface = &logo->surface;
+    Surface_Ctor(surface);
+    logo->step = 0;
+    logo->fadeFrom = 0;
+    logo->fadeTo = 0;
+    logo->timer = 0;
+    logo->fadeTime = 0;
+    logo->fadeLength = 0;
+    logo->flags = 0;
     logo->index = 0;
     Vec2A origin;
     origin.x = origin.y = 0.0f;
-    surface->position = origin;
-    Surface_SetResource((Surface *)surface, g_LogoImages[logo->index]);
+    *(Vec2A *)&surface->pos = origin;
+    Surface_SetResource(surface, g_LogoImages[logo->index]);
     logo->surface.color = 0xFFFFFFFFu;
     logo->surface.color &= 0xFFFFFF;
-    logo->surface.mode = 1;
-    logo->surface.flags = 0;
-    logo->surface.active = 1;
+    logo->surface.layer = 1;
+    logo->surface.priority = 0;
+    logo->surface.enabled = 1;
     Task_AddChild((Task *)g_RootTask, (Task *)logo);
     Task_SetPriority((Task *)logo, 7);
-    return (Logo *)logo;
+    return logo;
 }
 
 void Logo_Dtor(Logo *logo, int flag)
 {
     if (logo) {
         logo->vtable = Logo_vtable;
-        Surface_Dtor((Surface *)logo->surface, 2);
+        Surface_Dtor(&logo->surface, 2);
         Task_Dtor((Task *)logo, 0);
         if (flag & 1)
             Mem_Free(logo);
@@ -114,35 +95,27 @@ struct Timing {
     int hold;
 };
 
-struct Slideshow {
-    char pad00[0x50];
-    Surface image;
-    int step;
-    unsigned int flags;
-    int timer;
-    int frame, duration;
-    int start, end;
-    int index;
-
-    bool FadeDone() const { return frame == duration; }
-};
+static inline bool FadeDone(const Logo *show)
+{
+    return show->fadeTime == show->fadeLength;
+}
 
 extern "C" {
 extern const Timing g_LogoFrames[5];
 }
 
-void Logo_UpdateTask(Slideshow *show)
+void Logo_UpdateTask(Logo *show)
 {
     switch (show->step) {
     case 0:
         show->step = 10;
         break;
     case 10:
-        Logo_StartFade((Logo *)show, 0, 255, 15);
+        Logo_StartFade(show, 0, 255, 15);
         ++show->step;
         break;
     case 11:
-        if (show->FadeDone()) {
+        if (FadeDone(show)) {
             show->timer = 0;
             ++show->step;
         }
@@ -156,15 +129,15 @@ void Logo_UpdateTask(Slideshow *show)
         break;
     }
     case 13:
-        Logo_StartFade((Logo *)show, 255, 0, 15);
+        Logo_StartFade(show, 255, 0, 15);
         ++show->step;
         break;
     case 14:
-        if (show->FadeDone()) {
+        if (FadeDone(show)) {
             if (++show->index == 5) {
                 show->step = 20;
             } else {
-                Surface_SetResource(&show->image, g_LogoImages[show->index]);
+                Surface_SetResource(&show->surface, g_LogoImages[show->index]);
                 show->step = 10;
             }
         }
@@ -173,13 +146,13 @@ void Logo_UpdateTask(Slideshow *show)
         show->flags |= 1;
         break;
     }
-    if (show->frame < show->duration) {
-        float progress = (float)++show->frame / show->duration;
-        float alpha = (int)(show->start + (show->end - show->start) * progress);
-        int color = show->image.color;
+    if (show->fadeTime < show->fadeLength) {
+        float progress = (float)++show->fadeTime / show->fadeLength;
+        float alpha = (int)(show->fadeFrom + (show->fadeTo - show->fadeFrom) * progress);
+        int color = show->surface.color;
         int opacity = (int)((unsigned int)(int)alpha << 24) >> 24;
-        show->image.color = (((unsigned int)opacity & 255) << 24) | (((color >> 16) & 255) << 16) |
-                            (((color >> 8) & 255) << 8) | (color & 255);
+        show->surface.color = (((unsigned int)opacity & 255) << 24) | (((color >> 16) & 255) << 16) |
+                              (((color >> 8) & 255) << 8) | (color & 255);
     }
     if (show->step == 12) {
         int wait = g_LogoFrames[show->index].wait;
@@ -191,7 +164,7 @@ void Logo_UpdateTask(Slideshow *show)
 void Logo_Draw(Logo *logo)
 {
     if (!((logo->flags & 1) != 0)) {
-        Surface_Draw((Surface *)&logo->surface);
+        Surface_Draw(&logo->surface);
     }
 }
 
@@ -201,9 +174,9 @@ void Logo_StartFade(Logo *logo, int fadeFrom, int fadeTo, int fadeLength)
     logo->fadeTo = fadeTo;
     logo->fadeTime = 0;
     logo->fadeLength = fadeLength;
-    logo->color = (((((((fadeFrom << 24) >> 24) & 0xFF) << 24) | (((logo->color >> 16) & 0xFF) << 16)) |
-                       (((logo->color >> 8) & 0xFF) << 8)) |
-                   (logo->color & 0xFF));
+    logo->surface.color = (((((((fadeFrom << 24) >> 24) & 0xFF) << 24) | (((logo->surface.color >> 16) & 0xFF) << 16)) |
+                               (((logo->surface.color >> 8) & 0xFF) << 8)) |
+                           (logo->surface.color & 0xFF));
 }
 
 int Logo_IsSkipPressed(void)

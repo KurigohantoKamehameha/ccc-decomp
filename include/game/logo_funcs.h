@@ -2,7 +2,6 @@
 #define GAME_LOGO_FUNCS_H
 
 typedef struct Logo Logo;
-typedef struct Slideshow Slideshow;
 
 #ifdef __cplusplus
 extern "C" {
@@ -15,7 +14,7 @@ int Logo_IsSkipPressed(void);
 void Logo_LoadAssets(void);
 void Logo_StartFade(Logo *logo, int p1, int p2, int p3);
 Logo *Logo_Update(Logo *logo);
-void Logo_UpdateTask(Slideshow *show);
+void Logo_UpdateTask(Logo *show);
 #ifdef __cplusplus
 }
 #endif

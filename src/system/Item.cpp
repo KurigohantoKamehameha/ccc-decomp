@@ -288,21 +288,21 @@ int Item_IsRoomExtra(int category, int id, int playerId)
 
 int Item_IsRoomCostume(int category, int id, int playerId)
 {
-    int *var_a1;
-    int *var_a1_2;
+    int *entry;
+    int *entry2;
     int packedId;
-    unsigned int var_a2;
-    unsigned int var_a2_2;
+    unsigned int i;
+    unsigned int i2;
 
     packedId = (category << 0x10) | id;
     if (playerId == 0) {
-        var_a2 = 0;
-        var_a1 = &g_RoomCostumes0;
+        i = 0;
+        entry = &g_RoomCostumes0;
     loop_2:
-        var_a2 += 1;
-        if (*var_a1 != packedId) {
-            var_a1 += 1;
-            if (var_a2 >= 5U) {
+        i += 1;
+        if (*entry != packedId) {
+            entry += 1;
+            if (i >= 5U) {
                 return 0;
             }
             goto loop_2;
@@ -310,13 +310,13 @@ int Item_IsRoomCostume(int category, int id, int playerId)
         return 1;
     }
     if (playerId == 1) {
-        var_a2_2 = 0;
-        var_a1_2 = &g_RoomCostumes1;
+        i2 = 0;
+        entry2 = &g_RoomCostumes1;
     loop_8:
-        var_a2_2 += 1;
-        if (*var_a1_2 != packedId) {
-            var_a1_2 += 1;
-            if (var_a2_2 >= 5U) {
+        i2 += 1;
+        if (*entry2 != packedId) {
+            entry2 += 1;
+            if (i2 >= 5U) {
                 return 0;
             }
             goto loop_8;
@@ -370,27 +370,22 @@ int Item_GetOwned(int index, const ItemParam **itemParam, int *outCount)
     return 1;
 }
 
-typedef struct ItemView {
-    int group;
-    int id;
-} ItemView;
-
-int Item_FindOwned(int group, int id, const ItemView **entry, int *quantity)
+int Item_FindOwned(int group, int id, const ItemParam **entry, int *quantity)
 {
-    const ItemView *selected = (const ItemView *)Item_Find(group, id);
+    const ItemParam *selected = Item_Find(group, id);
     if (selected == 0) {
         *entry = selected;
         *quantity = 0;
         return 1;
     }
 
-    const ItemView *owned = 0;
+    const ItemParam *owned = 0;
     int count = 0;
     int length = Item_CountOwned();
     int index = 0;
     if (index < length) {
         do {
-            if (Item_GetOwned(index, (const ItemParam **)&owned, &count) && selected->group == owned->group &&
+            if (Item_GetOwned(index, &owned, &count) && selected->category == owned->category &&
                 selected->id == owned->id) {
                 *entry = owned;
                 *quantity = count;

@@ -15,10 +15,10 @@ void ItemParam_Load(void)
     names[1] = s_cmn_item_param_04_bin;
     g_ItemTable = (ItemTable *)(EquipTable *)File_Load(names[0], 0, 0, -1, 0, 0);
     if (g_ItemTable)
-        g_ItemTable->items = (ItemParam *)(EquipParam *)((char *)g_ItemTable + 8);
+        g_ItemTable->items = (ItemParam *)(g_ItemTable + 1);
     g_EquipTable = (EquipTable *)File_Load(names[1], 0, 0, -1, 0, 0);
     if (g_EquipTable)
-        g_EquipTable->items = (EquipParam *)((char *)g_EquipTable + 8);
+        g_EquipTable->items = (EquipParam *)(g_EquipTable + 1);
 }
 
 int ItemParam_IndexOf(int kind, int id)

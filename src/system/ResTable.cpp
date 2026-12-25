@@ -13,31 +13,26 @@ extern "C" {
 extern void __vec_new(void *, int, int, void (*)(void));
 }
 
-typedef struct Entry8E5 {
-    int id;
-    MobAnim *item;
-} Entry8E5;
-
 int ResTable_LoadFile(const char *path, ResTableEntry *resTableEntry, int a2)
 {
     int i;
-    Entry8E5 *items;
+    MobAnimEntry *items;
     int *flags;
     resTableEntry->data = (void *)File_Load(path, 0, 0, -1, 0, 0);
     if (!resTableEntry->data)
         return 0;
     resTableEntry->count = PackFile_GetCount((ObjFilePack *)resTableEntry);
-    items = (Entry8E5 *)Mem_NewArray(resTableEntry->count * 8);
+    items = (MobAnimEntry *)Mem_NewArray(resTableEntry->count * 8);
     memset(items, 0, resTableEntry->count * 8);
     flags = (int *)PackFile_GetSizes(resTableEntry);
     for (i = 0; i < resTableEntry->count; i++) {
         if (flags[i]) {
             int j, id;
             const char *name;
-            items[i].item = (MobAnim *)PackFile_GetData((ObjFilePack *)resTableEntry, i);
-            items[i].item->tracks = (MobAnimTrack *)MobAnim_GetTracks(items[i].item);
-            for (j = 0; j < items[i].item->trackCount; j++) {
-                items[i].item->tracks[j].keys = (void *)MobAnim_GetTrackKeys(items[i].item, j);
+            items[i].anim = (MobAnim *)PackFile_GetData((ObjFilePack *)resTableEntry, i);
+            items[i].anim->tracks = (MobAnimTrack *)MobAnim_GetTracks(items[i].anim);
+            for (j = 0; j < items[i].anim->trackCount; j++) {
+                items[i].anim->tracks[j].keys = (void *)MobAnim_GetTrackKeys(items[i].anim, j);
             }
             id = i;
             name = PackFile_GetName((ObjFilePack *)resTableEntry, i);
@@ -45,7 +40,7 @@ int ResTable_LoadFile(const char *path, ResTableEntry *resTableEntry, int a2)
                 id = atoi(name);
             items[i].id = id;
         } else {
-            items[i].item = 0;
+            items[i].anim = 0;
         }
     }
     resTableEntry->id = a2;

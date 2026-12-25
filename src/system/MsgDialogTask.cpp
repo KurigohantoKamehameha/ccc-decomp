@@ -48,11 +48,7 @@ void MsgDialogTask_Draw(void)
 {
 }
 
-typedef struct MsgParam {
-    int f0[0xA7];
-} MsgParam;
-
-void MsgDialogTask_Request(MsgDialogTask *task, MsgParam params)
+void MsgDialogTask_Request(MsgDialogTask *task, MsgDialogInfo params)
 {
     if (task->busy == 0 && task->dialog.active == 0 && SystemDialog_IsBusy((SystemDialog *)g_SystemDialog) == 0) {
         MsgDialogTask_Start(task, params);

@@ -693,7 +693,7 @@ void Shop_DrawItemConfirm(ShopMenu *menu)
     ShopRequest request = menu->request;
     ShopItem *entry = 0;
     int count = 0;
-    Item_FindOwned(request.item, request.kind, (const ItemView **)&entry, &count);
+    Item_FindOwned(request.item, request.kind, (const ItemParam **)&entry, &count);
     if (entry) {
         int total = 0;
         int balance = 0;
@@ -795,7 +795,7 @@ void Shop_DrawOwnedCount(Shop *shop)
                 id = it->id;
                 kind = it->kind;
             }
-            Item_FindOwned(id, kind, (const ItemView **)&it, &number);
+            Item_FindOwned(id, kind, (const ItemParam **)&it, &number);
         } else if (b) {
             Item *it = (Item *)Shop_GetEquipAt(shop, idx);
             int id = -1, kind = -1;

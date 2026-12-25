@@ -1,11 +1,7 @@
 #include "game/chunk_funcs.h"
+#include "game/file_ref.h"
 
 extern "C" {
-typedef struct Blk {
-    char *data;
-    unsigned int size;
-} Blk;
-
 typedef struct Hdr {
     int id;
     int size;
@@ -13,10 +9,10 @@ typedef struct Hdr {
 
 const void *Chunk_Find(void *blockArg, int id)
 {
-    Blk *block = (Blk *)blockArg;
-    Blk *blk;
+    FileRef *block = (FileRef *)blockArg;
+    FileRef *blk;
     unsigned int offset = 0;
-    char *cursor = block->data;
+    char *cursor = (char *)block->data;
     blk = block;
     if (cursor) {
         do {

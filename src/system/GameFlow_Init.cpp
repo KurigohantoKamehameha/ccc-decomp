@@ -1,16 +1,8 @@
-extern "C" char GameFlow_New[];
-extern "C" char GameFlow_InitOnCloseStub[];
-extern "C" char GameFlow_InitOnOpenedStub[];
-extern "C" int GameFlow_SetState(void *);
-extern "C" int GameFlow_Get();
-extern "C" int GameFlow_SetOnClose(int, void *);
-extern "C" int GameFlow_SetOnOpened(int, void *);
+#include "game/game_flow_funcs.h"
 
 extern "C" void GameFlow_Init(void)
 {
-    GameFlow_SetState(&GameFlow_New);
-    int r1 = GameFlow_Get();
-    GameFlow_SetOnClose(r1, &GameFlow_InitOnCloseStub);
-    int r3 = GameFlow_Get();
-    GameFlow_SetOnOpened(r3, &GameFlow_InitOnOpenedStub);
+    GameFlow_SetState((int (*)(void))GameFlow_New);
+    GameFlow_SetOnClose((GameFlow *)GameFlow_Get(), (int)GameFlow_InitOnCloseStub);
+    GameFlow_SetOnOpened((GameFlow *)GameFlow_Get(), (int)GameFlow_InitOnOpenedStub);
 }
