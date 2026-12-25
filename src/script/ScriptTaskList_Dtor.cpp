@@ -2,20 +2,11 @@
 #include "game/mem_funcs.h"
 #include "game/script_task_list_funcs.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-void ScriptTaskList_Dtor(int arg0, int arg1)
+void ScriptTaskList_Dtor(ScriptTaskLink *list, int flags)
 {
-    if (arg0 != 0) {
-        ListLink_Dtor((ObjFileEntry *)arg0, 0);
-        if (arg1 & 1) {
-            Mem_Free((void *)(arg0));
-        }
+    if (list) {
+        ListLink_Dtor((ObjFileEntry *)list, 0);
+        if (flags & 1)
+            Mem_Free(list);
     }
 }
-
-#ifdef __cplusplus
-}
-#endif

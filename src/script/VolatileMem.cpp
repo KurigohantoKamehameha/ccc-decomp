@@ -2,24 +2,21 @@
 #include "game/volatile_mem_globals.h"
 
 extern "C" {
-int sceKernelVolatileMemLock(...);
-extern int sceKernelVolatileMemUnlock(int);
+int sceKernelVolatileMemLock(int, unsigned int *, unsigned int *);
+int sceKernelVolatileMemUnlock(int);
 }
 
-unsigned int VolatileMem_Lock(unsigned int *param_1, unsigned int *param_2)
+unsigned int VolatileMem_Lock(unsigned int *base, unsigned int *size)
 {
-    int iVar1;
-
-    iVar1 = sceKernelVolatileMemLock(0, &g_VolatileMemBase, &g_VolatileMemSize);
-    if (iVar1 < 0) {
+    if (sceKernelVolatileMemLock(0, &g_VolatileMemBase, &g_VolatileMemSize) < 0) {
         g_VolatileMemBase = 0;
-        *param_1 = 0;
+        *base = 0;
         g_VolatileMemSize = 0;
-        *param_2 = 0;
+        *size = 0;
         return 0;
     }
-    *param_1 = g_VolatileMemBase;
-    *param_2 = g_VolatileMemSize;
+    *base = g_VolatileMemBase;
+    *size = g_VolatileMemSize;
     return 1;
 }
 

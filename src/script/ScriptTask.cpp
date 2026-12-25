@@ -2,6 +2,7 @@
 #include "game/libc_funcs.h"
 #include "game/list_link_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/render_task.h"
 #include "game/render_task_funcs.h"
 #include "game/script.h"
 #include "game/script_funcs.h"
@@ -12,178 +13,153 @@
 #include "game/task_globals.h"
 
 extern "C" {
-extern int D_08A2A250;
+extern int g_NextScriptTaskId;
+extern char g_ScriptTaskListDtorRecord[];
 extern void *__vec_new(void *, int, int, void *);
-extern char D_08A2A358[];
 extern int __record_needed_destruction(void *);
+}
+
+ScriptTask *ScriptTask_FindById(int id)
+{
+    ScriptTask *task;
+    ScriptTaskLink *node = (ScriptTaskLink *)g_ScriptTaskList.link.next;
+
+    if (id == -1) {
+        if (node)
+            return node->task;
+        return 0;
+    }
+    while (node) {
+        task = node->task;
+        node = (ScriptTaskLink *)node->link.next;
+        if (task->id == id)
+            return task;
+    }
+    return 0;
 }
 
 int ScriptTask_NewId(void)
 {
     int id;
-    while (ScriptTask_FindById(D_08A2A250)) {
-        D_08A2A250++;
-        if (D_08A2A250 == 0x100)
-            D_08A2A250 = 0;
+    while (ScriptTask_FindById(g_NextScriptTaskId)) {
+        g_NextScriptTaskId++;
+        if (g_NextScriptTaskId == SCRIPT_TASK_MAX_ID)
+            g_NextScriptTaskId = 0;
     }
-    id = D_08A2A250;
-    D_08A2A250++;
-    if (D_08A2A250 == 0x100)
-        D_08A2A250 = 0;
+    id = g_NextScriptTaskId;
+    g_NextScriptTaskId++;
+    if (g_NextScriptTaskId == SCRIPT_TASK_MAX_ID)
+        g_NextScriptTaskId = 0;
     return id;
 }
 
-void *ScriptTask_Init(ScriptTask *scriptTask)
+ScriptTask *ScriptTask_Init(ScriptTask *scriptTask)
 {
     Task_Ctor((Task *)scriptTask, 0);
-    (*(int **)((char *)scriptTask + 0x44)) = (int *)&ScriptTask_vtable;
-    Script_Init((Script *)(((void *)((signed char *)scriptTask + 0x50))));
-    ListLink_Init(((void *)((signed char *)scriptTask + 0x130)));
-    (*(int *)((char *)scriptTask + 0x48)) = 0x100;
+    scriptTask->vtable = ScriptTask_vtable;
+    Script_Init(&scriptTask->script);
+    ListLink_Init(&scriptTask->node);
+    scriptTask->id = SCRIPT_TASK_MAX_ID;
     return scriptTask;
 }
 
-typedef struct Scr {
-    char pad[0x44];
-    int owner;
-    char pad2[0xD4 - 0x48];
-    void *parent;
-    char pad3[0xE0 - 0xD8];
-} Scr;
-
-typedef struct Task {
-    char d[0x1E0];
-} Task;
-
-ScriptTask *ScriptTask_Ctor(ScriptTask *scriptTask, int count, int nscr, int ntask)
+ScriptTask *ScriptTask_Ctor(ScriptTask *scriptTask, int varCount, int subCount, int taskCount)
 {
     int i;
     int j;
     Task_Ctor((Task *)scriptTask, 0);
     scriptTask->vtable = ScriptTask_vtable;
-    Script_Init((Script *)scriptTask->script);
-    ListLink_Init(scriptTask->link);
-    scriptTask->id = 0x100;
-    scriptTask->scriptCount = nscr;
-    scriptTask->scripts = __vec_new(0, nscr, sizeof(Scr), Script_Init);
-    for (i = 0; i < scriptTask->scriptCount; i++) {
-        ((Scr *)scriptTask->scripts)[i].parent = scriptTask->script;
-        ((Scr *)scriptTask->scripts)[i].owner = scriptTask->owner;
+    Script_Init(&scriptTask->script);
+    ListLink_Init(&scriptTask->node);
+    scriptTask->id = SCRIPT_TASK_MAX_ID;
+    scriptTask->script.subCount = subCount;
+    scriptTask->script.subs = (Script *)__vec_new(0, subCount, sizeof(Script), (void *)Script_Init);
+    for (i = 0; i < scriptTask->script.subCount; i++) {
+        scriptTask->script.subs[i].owner = &scriptTask->script;
+        scriptTask->script.subs[i].base = scriptTask->script.base;
     }
-    scriptTask->varCount = count;
-    scriptTask->vars = Mem_NewArray(scriptTask->varCount * 4);
-    memset(scriptTask->vars, 0, scriptTask->varCount * 4);
-    scriptTask->taskCount = ntask;
-    scriptTask->tasks = __vec_new(0, ntask, sizeof(Task), 0);
-    for (j = 0; j < scriptTask->taskCount; j++)
-        RenderTask_Clear(&((Task *)scriptTask->tasks)[j]);
+    scriptTask->script.varCount = varCount;
+    scriptTask->script.vars = (int *)Mem_NewArray(scriptTask->script.varCount * 4);
+    memset(scriptTask->script.vars, 0, scriptTask->script.varCount * 4);
+    scriptTask->script.taskCount = taskCount;
+    scriptTask->script.tasks = (RenderTask *)__vec_new(0, taskCount, sizeof(RenderTask), 0);
+    for (j = 0; j < scriptTask->script.taskCount; j++)
+        RenderTask_Clear(&scriptTask->script.tasks[j]);
     return scriptTask;
 }
 
-void ScriptTask_Dtor(int param_1, unsigned int param_2)
+void ScriptTask_Dtor(ScriptTask *scriptTask, unsigned int flags)
 {
-    int iVar1;
+    ScriptTaskLink *node;
 
-    if (param_1 != 0) {
-        iVar1 = param_1 + 0x130;
-        *(unsigned char **)(param_1 + 0x44) = (unsigned char *)&ScriptTask_vtable;
-        if (*(int *)(param_1 + 0x48) != 0x100) {
-            ListLink_Remove((ListLink *)iVar1);
-        }
-        if (iVar1 != 0) {
-            ListLink_Dtor((ObjFileEntry *)iVar1, 0);
-        }
-        Script_Dtor(param_1 + 0x50, 2);
-        Task_Dtor((Task *)param_1, 0);
-        if ((param_2 & 1) != 0) {
-            Mem_Free((void *)param_1);
-        }
+    if (scriptTask) {
+        node = &scriptTask->node;
+        scriptTask->vtable = ScriptTask_vtable;
+        if (scriptTask->id != SCRIPT_TASK_MAX_ID)
+            ListLink_Remove(&node->link);
+        if (node)
+            ListLink_Dtor((ObjFileEntry *)node, 0);
+        Script_Dtor((int)&scriptTask->script, 2);
+        Task_Dtor((Task *)scriptTask, 0);
+        if (flags & 1)
+            Mem_Free(scriptTask);
     }
 }
 
 int ScriptTask_LoadFile(ScriptTask *scriptTask, const char *path)
 {
-    int r0 = Script_LoadFile((Script *)((char *)scriptTask + 80), path);
-    if (!(r0 != 0)) {
+    if (!Script_LoadFile(&scriptTask->script, path))
         return -1;
-    }
-    ListLink_InsertAfter((ListLink *)(&g_ScriptTaskList), (ListLink *)((char *)scriptTask + 304));
-    scriptTask->linkTask = scriptTask;
-    int r2 = ScriptTask_NewId();
-    scriptTask->id = r2;
+    ListLink_InsertAfter(&g_ScriptTaskList.link, &scriptTask->node.link);
+    scriptTask->node.task = scriptTask;
+    scriptTask->id = ScriptTask_NewId();
     Task_AddChild(g_RootTask, (Task *)scriptTask);
     return scriptTask->id;
 }
 
 void ScriptTask_Release(ScriptTask *scriptTask)
 {
-    Script_Release((Script *)((char *)scriptTask + 80));
-    scriptTask->done = 0x1;
+    Script_Release(&scriptTask->script);
+    scriptTask->done = 1;
 }
 
-struct S1;
-
-struct S1 {
-    char pad0[0x34];
-    unsigned char done;
-    char pad35[0x1B];
-    int scriptFlags;
-};
-
-int ScriptTask_HandleEvent(void *p0Arg, int p1)
+int ScriptTask_HandleEvent(ScriptTask *scriptTask, int event)
 {
-    S1 *p0 = (S1 *)p0Arg;
-    if (p1 != 0) {
+    if (event != 0)
         return 0;
-    }
-    if ((p0->scriptFlags & 0x80) == 0) {
+    if (!(scriptTask->script.flags & SCRIPT_STOP_ON_EVENT))
         return 0;
-    }
-    p0->done = 0x1;
+    scriptTask->done = 1;
     return 0;
 }
 
-void ScriptTask_Update(void *p0)
+void ScriptTask_Update(ScriptTask *scriptTask)
 {
-    if (!((((S1 *)p0)->scriptFlags & 0x8) != 0)) {
-        Script_Update((Script *)((int)(((char *)((S1 *)p0) + 80))), 0x1);
-        if (!((((S1 *)p0)->scriptFlags & 0x1) == 0)) {
-            ListLink_Remove((ListLink *)((char *)((S1 *)p0) + 304));
-            ((S1 *)p0)->done = 0x1;
+    if (!(scriptTask->script.flags & SCRIPT_PAUSED)) {
+        Script_Update(&scriptTask->script, 1);
+        if (scriptTask->script.flags & SCRIPT_FINISHED) {
+            ListLink_Remove(&scriptTask->node.link);
+            scriptTask->done = 1;
         }
     }
 }
 
-void ScriptTask_RunAt(void *arg0)
+void ScriptTask_RunAt(ScriptTask *scriptTask)
 {
-    int temp_a0;
-    int temp_a0_2;
-    int var_s2;
-    int var_s3;
-    void *temp_s1;
+    Script *script = &scriptTask->script;
+    int i;
 
-    temp_s1 = ((void *)((signed char *)arg0 + 0x50));
-    RenderTask_DrawAll((int)temp_s1);
-    temp_a0 = (*(int *)((char *)arg0 + 0x60));
-    if (temp_a0 != 0) {
-        Script_RunAt((Script *)temp_s1, (int *)temp_a0);
-    }
-    var_s3 = 0;
-    var_s2 = 0;
-    if (var_s3 < (*(int *)((char *)arg0 + 0xC8))) {
-        do {
-            temp_a0_2 = (*(int *)((char *)(((*(int *)((char *)arg0 + 0xCC)) + var_s2)) + 0x10));
-            if (temp_a0_2 != 0) {
-                Script_RunAt((Script *)temp_s1, (int *)temp_a0_2);
-            }
-            var_s3 += 1;
-            var_s2 += 0xE0;
-        } while (var_s3 < (*(int *)((char *)arg0 + 0xC8)));
+    RenderTask_DrawAll((int)script);
+    if (scriptTask->script.drawCode)
+        Script_RunAt(script, scriptTask->script.drawCode);
+    for (i = 0; i < scriptTask->script.subCount; i++) {
+        if (scriptTask->script.subs[i].drawCode)
+            Script_RunAt(script, scriptTask->script.subs[i].drawCode);
     }
 }
 
 void ScriptTask_InitGlobal(void)
 {
-    ListLink_Init((&g_ScriptTaskList));
-    __record_needed_destruction((&D_08A2A358));
+    ListLink_Init(&g_ScriptTaskList);
+    __record_needed_destruction(g_ScriptTaskListDtorRecord);
 }

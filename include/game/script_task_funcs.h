@@ -6,17 +6,17 @@ typedef struct ScriptTask ScriptTask;
 #ifdef __cplusplus
 extern "C" {
 #endif
-ScriptTask *ScriptTask_Ctor(ScriptTask *scriptTask, int count, int nscr, int ntask);
-void ScriptTask_Dtor(int param_1, unsigned int param_2);
-void *ScriptTask_FindById(int arg0);
-int ScriptTask_HandleEvent(void *p0Arg, int p1);
-void *ScriptTask_Init(ScriptTask *scriptTask);
+ScriptTask *ScriptTask_Ctor(ScriptTask *scriptTask, int varCount, int subCount, int taskCount);
+void ScriptTask_Dtor(ScriptTask *scriptTask, unsigned int flags);
+ScriptTask *ScriptTask_FindById(int id);
+int ScriptTask_HandleEvent(ScriptTask *scriptTask, int event);
+ScriptTask *ScriptTask_Init(ScriptTask *scriptTask);
 void ScriptTask_InitGlobal(void);
 int ScriptTask_LoadFile(ScriptTask *scriptTask, const char *path);
 int ScriptTask_NewId(void);
 void ScriptTask_Release(ScriptTask *scriptTask);
-void ScriptTask_RunAt(void *arg0);
-void ScriptTask_Update(void *p0);
+void ScriptTask_RunAt(ScriptTask *scriptTask);
+void ScriptTask_Update(ScriptTask *scriptTask);
 #ifdef __cplusplus
 }
 #endif

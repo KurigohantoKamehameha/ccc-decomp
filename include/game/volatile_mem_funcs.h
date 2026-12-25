@@ -5,7 +5,7 @@
 extern "C" {
 #endif
 int VolatileMem_IsLocked(void);
-unsigned int VolatileMem_Lock(unsigned int *param_1, unsigned int *param_2);
+unsigned int VolatileMem_Lock(unsigned int *base, unsigned int *size);
 void VolatileMem_Unlock(void);
 #ifdef __cplusplus
 }

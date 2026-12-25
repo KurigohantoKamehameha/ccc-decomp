@@ -340,7 +340,7 @@ int *ScriptOp_Control(ScriptView *s)
         s->pc = Script_ReadOpOperand(s, s->pc, &a);
         s->owner->subs[*a].pc = 0;
         s->owner->subs[*a].frameCode = 0;
-        s->owner->subs[*a].f10 = 0;
+        s->owner->subs[*a].drawCode = 0;
         break;
     case 14:
         pc = Script_ReadOpOperand(s, s->pc, &a);
@@ -350,7 +350,7 @@ int *ScriptOp_Control(ScriptView *s)
         break;
     case 15: {
         int off = s->pc[1];
-        s->f10 = (int *)(s->base + off);
+        s->drawCode = (int *)(s->base + off);
     }
         s->pc = s->pc + 2;
         break;
@@ -426,7 +426,7 @@ int *ScriptOp_Control(ScriptView *s)
         break;
     }
     case 26:
-        s->f10 = 0;
+        s->drawCode = 0;
         s->pc = s->pc + 1;
         break;
     case 27:

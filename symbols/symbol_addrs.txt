@@ -8147,3 +8147,5 @@ __kernel_sinf = 0x0898BA80; // type:func
 __kernel_cosf = 0x0898B114; // type:func
 _malloc_trim_r = 0x08991C8C; // type:func
 EhStack_PushArrayAlloc = 0x0898824C; // type:func
+g_NextScriptTaskId = 0x08A2A250;
+g_ScriptTaskListDtorRecord = 0x08A2A358;

@@ -1,7 +1,25 @@
 #ifndef GAME_SCRIPT_STATE_H
 #define GAME_SCRIPT_STATE_H
 
+typedef struct RenderTask RenderTask;
 typedef struct Script Script;
+
+enum ScriptFlag {
+    SCRIPT_FINISHED = 1,
+    SCRIPT_KEEP_FILE = 2,
+    SCRIPT_HAS_MATRIX = 4,
+    SCRIPT_PAUSED = 8,
+    SCRIPT_KEEP_TASKS = 0x20,
+    SCRIPT_KEEP_VARS = 0x40,
+    SCRIPT_STOP_ON_EVENT = 0x80
+};
+
+enum ScriptOperandKind {
+    SCRIPT_OPERAND_INT,
+    SCRIPT_OPERAND_FLOAT,
+    SCRIPT_OPERAND_MEMORY,
+    SCRIPT_OPERAND_VARIABLE
+};
 
 struct Script {
     unsigned int flags;
@@ -11,7 +29,7 @@ struct Script {
         char *str;
     };
     int *exitCode;
-    int *f10;
+    int *drawCode;
     int *frameCode;
     int depth;
     int *stack[10];
@@ -27,7 +45,7 @@ struct Script {
     Script *subs;
     void *file;
     int taskCount;
-    void *tasks;
+    RenderTask *tasks;
     char pad8C[0x4];
     float mtx[16];
     int layer;

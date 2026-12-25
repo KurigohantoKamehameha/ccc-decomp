@@ -4,8 +4,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_VolatileMemBase;
-extern int g_VolatileMemSize;
+extern unsigned int g_VolatileMemBase;
+extern unsigned int g_VolatileMemSize;
 #ifdef __cplusplus
 }
 #endif

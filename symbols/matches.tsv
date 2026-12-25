@@ -6033,8 +6033,8 @@ src/script/Script.cpp	0893AD7C	SNC 1.2.7503.0	-O2 CPP
 src/script/Script.cpp	0893AD98	SNC 1.2.7503.0	-O2 CPP
 src/script/Script.cpp	0893ADC8	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptContext.cpp	08807764	SNC 1.2.7503.0	-O2 CPP
+src/script/ScriptContext.cpp	08807D94	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptContext.cpp	08961CD4	SNC 1.2.7503.0	-O2 CPP
-src/script/ScriptContext_GetVarPtr.cpp	08807D94	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp.cpp	088DF5EC	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp.cpp	088F071C	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp.cpp	088F0724	SNC 1.2.7503.0	-O2 CPP
@@ -6086,6 +6086,7 @@ src/script/ScriptOp_FieldObj.cpp	0892FEA8	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp_Game.c	08932648	SNC 1.2.7503.0	-O2
 src/script/ScriptOp_RenderTask.cpp	0891C998	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptOp_Save.c	0892CB94	SNC 1.2.7503.0	-O2
+src/script/ScriptTask.cpp	0893A60C	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptTask.cpp	0893A660	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptTask.cpp	0893AE10	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptTask.cpp	0893AE60	SNC 1.2.7503.0	-O2 CPP
@@ -6097,7 +6098,6 @@ src/script/ScriptTask.cpp	0893B118	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptTask.cpp	0893B170	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptTask.cpp	0893B20C	SNC 1.2.7503.0	-O2 CPP
 src/script/ScriptTaskList_Dtor.cpp	089A5A3C	SNC 1.2.7503.0	-O2 CPP
-src/script/ScriptTask_FindById.cpp	0893A60C	SNC 1.2.7503.0	-O2 CPP
 src/script/VolatileMem.cpp	088E162C	SNC 1.2.7503.0	-O2 CPP
 src/script/VolatileMem.cpp	088E16C8	SNC 1.2.7503.0	-O2 CPP
 src/script/VolatileMem.cpp	088E16F4	SNC 1.2.7503.0	-O2 CPP

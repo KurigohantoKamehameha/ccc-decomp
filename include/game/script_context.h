@@ -4,15 +4,17 @@
 #include "game/vec.h"
 
 struct Actor;
+struct GameState;
+struct Save;
 struct FieldObj;
 
 typedef struct ScriptContext {
     void *persistent;
-    void *save;
-    void *state;
+    struct Save *save;
+    struct GameState *state;
     struct Actor *actor;
-    void *f10;
-    void *f14;
+    struct Actor *target;
+    struct Actor *leader;
     struct FieldObj *object;
     unsigned int effectFlags;
     Vec3W effectPosition;

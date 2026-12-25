@@ -124,7 +124,7 @@ void Game_LoadInitData(void)
     init->state = ((char *)&g_GameState);
     init->f1C = 0;
     init->f90 = -1;
-    Script_SetMemRefHandler((int)ScriptContext_GetVarPtr);
+    Script_SetMemRefHandler(ScriptContext_GetVarPtr);
     g_CameraParams = (CameraParams *)File_Load(s_cmn_init_dat, 0, 0, -1, 0, 0);
     Field_LoadLists();
     Field_LoadParamList();

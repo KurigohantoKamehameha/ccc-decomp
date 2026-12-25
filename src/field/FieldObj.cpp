@@ -1716,7 +1716,7 @@ Obj8E0 *FieldObj_New(Obj8E0 *a0, int a1, int a2, Vec3W *a3, Vec3W *t0, Vec3W *t1
             o->subScripts[i].owner = (Script *)o;
             o->subScripts[i].base = o->scriptBase;
             o->subScripts[i].frameCode = 0;
-            o->subScripts[i].f10 = 0;
+            o->subScripts[i].drawCode = 0;
             o->subScripts[i].speed = 0x100;
         }
         {

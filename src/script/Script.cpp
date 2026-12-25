@@ -3,6 +3,7 @@
 #include "game/file_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/render_task.h"
 #include "game/render_task_funcs.h"
 #include "game/script_funcs.h"
 #include "game/script_globals.h"
@@ -10,330 +11,312 @@
 #include "game/vfpu_funcs.h"
 
 extern "C" {
-extern int (*g_ScriptOpGroups[])(Script *);
 void __vec_delete(void *, int, int, void *, int, int);
 }
 
-int Script_GetCodeAddr(Script *script, int p1)
+// Values from here up are script variables, everything below is a plain number.
+enum {
+    FIRST_VARIABLE = 0x7FFFFF00
+};
+
+// The registers, both timers and both results are cleared together.
+enum {
+    STATE_SIZE = 10 * sizeof(int)
+};
+
+int Script_GetCodeAddr(Script *script, int offset)
 {
-    return (((int)script->base) + p1);
+    return (int)script->base + offset;
 }
 
-void Script_SetMemRefHandler(int x)
+void Script_SetMemRefHandler(ScriptMemRefHandler handler)
 {
-    g_ScriptMemRefHandler = x;
+    g_ScriptMemRefHandler = handler;
 }
 
-typedef void *(*MemRefHook)(void *, int, int);
-
-void *Script_MemRef(Script *s, int type, int off)
+void *Script_MemRef(Script *script, int type, int offset)
 {
     char *base = 0;
     switch (type) {
     case 0:
-        base = (char *)s + 0x50;
+        base = (char *)script->regs;
         break;
     case 1:
-        base = ((char *)s->owner) + 0x50;
+        base = (char *)script->owner->regs;
         break;
     default:
-        if ((*(MemRefHook *)&g_ScriptMemRefHandler) != 0) {
-            return (*(MemRefHook *)&g_ScriptMemRefHandler)(s, type, off);
-        }
+        if (g_ScriptMemRefHandler)
+            return g_ScriptMemRefHandler(script, type, offset);
         break;
     }
-    return base + off;
+    return base + offset;
 }
 
-int *Script_ReadOpOperand(Script *s, int *pc, int **out)
+int *Script_ReadOpOperand(Script *script, int *pc, int **out)
 {
     switch (pc[1]) {
-    case 0:
-    case 1:
+    case SCRIPT_OPERAND_INT:
+    case SCRIPT_OPERAND_FLOAT:
         *out = &pc[2];
         break;
-    case 2:
-        *out = (int *)Script_MemRef(s, pc[2] >> 24, pc[2] & 0xFFFFFF);
+    case SCRIPT_OPERAND_MEMORY:
+        *out = (int *)Script_MemRef(script, pc[2] >> 24, pc[2] & 0xFFFFFF);
         break;
-    case 3:
-        *out = &s->owner->vars[pc[2]];
+    case SCRIPT_OPERAND_VARIABLE:
+        *out = &script->owner->vars[pc[2]];
         break;
     }
     return pc + 3;
 }
 
-int *Script_ReadOpOperands2(Script *s, int *pc, int **a, int **b)
+int *Script_ReadOpOperands2(Script *script, int *pc, int **first, int **second)
 {
     switch (pc[1]) {
-    case 0:
-    case 1:
-        *a = &pc[2];
+    case SCRIPT_OPERAND_INT:
+    case SCRIPT_OPERAND_FLOAT:
+        *first = &pc[2];
         break;
-    case 2:
-        *a = (int *)Script_MemRef(s, pc[2] >> 24, pc[2] & 0xFFFFFF);
+    case SCRIPT_OPERAND_MEMORY:
+        *first = (int *)Script_MemRef(script, pc[2] >> 24, pc[2] & 0xFFFFFF);
         break;
-    case 3:
-        *a = &s->owner->vars[pc[2]];
+    case SCRIPT_OPERAND_VARIABLE:
+        *first = &script->owner->vars[pc[2]];
         break;
     }
     switch (pc[3]) {
-    case 0:
-    case 1:
-        *b = &pc[4];
+    case SCRIPT_OPERAND_INT:
+    case SCRIPT_OPERAND_FLOAT:
+        *second = &pc[4];
         break;
-    case 2:
-        *b = (int *)Script_MemRef(s, pc[4] >> 24, pc[4] & 0xFFFFFF);
+    case SCRIPT_OPERAND_MEMORY:
+        *second = (int *)Script_MemRef(script, pc[4] >> 24, pc[4] & 0xFFFFFF);
         break;
-    case 3:
-        *b = &s->owner->vars[pc[4]];
+    case SCRIPT_OPERAND_VARIABLE:
+        *second = &script->owner->vars[pc[4]];
         break;
     }
     return pc + 5;
 }
 
-int *Script_ReadOperand(Script *s, int *pc, int **out)
+int *Script_ReadOperand(Script *script, int *pc, int **out)
 {
     switch (pc[0]) {
-    case 0:
-    case 1:
+    case SCRIPT_OPERAND_INT:
+    case SCRIPT_OPERAND_FLOAT:
         *out = &pc[1];
         break;
-    case 2:
-        *out = (int *)Script_MemRef(s, pc[1] >> 24, pc[1] & 0xFFFFFF);
+    case SCRIPT_OPERAND_MEMORY:
+        *out = (int *)Script_MemRef(script, pc[1] >> 24, pc[1] & 0xFFFFFF);
         break;
-    case 3:
-        *out = &s->owner->vars[pc[1]];
+    case SCRIPT_OPERAND_VARIABLE:
+        *out = &script->owner->vars[pc[1]];
         break;
     }
     return pc + 2;
 }
 
-Script *Script_Init(Script *s)
+Script *Script_Init(Script *script)
 {
     float identity[16];
     float *mtx;
-    s->flags = 0;
-    s->speed = 0x100;
-    s->pc = 0;
-    s->depth = 0;
-    s->subCount = 0;
-    s->varCount = 0;
-    s->base = 0;
-    s->vars = 0;
-    s->subs = 0;
-    s->tasks = 0;
-    mtx = s->mtx;
-    s->taskCount = 0;
-    s->exitCode = 0;
-    s->f10 = 0;
-    s->frameCode = 0;
-    s->owner = 0;
-    s->file = 0;
+    script->flags = 0;
+    script->speed = 0x100;
+    script->pc = 0;
+    script->depth = 0;
+    script->subCount = 0;
+    script->varCount = 0;
+    script->base = 0;
+    script->vars = 0;
+    script->subs = 0;
+    script->tasks = 0;
+    mtx = script->mtx;
+    script->taskCount = 0;
+    script->exitCode = 0;
+    script->drawCode = 0;
+    script->frameCode = 0;
+    script->owner = 0;
+    script->file = 0;
     Vfpu_Mat4Identity(identity);
-    memcpy(mtx, identity, 0x40);
-    s->layer = 0;
-    memset(s->regs, 0, 0x28);
-    return s;
+    memcpy(mtx, identity, sizeof(identity));
+    script->layer = 0;
+    memset(script->regs, 0, STATE_SIZE);
+    return script;
 }
 
-void Script_Dtor(int p0, int p1)
+void Script_Dtor(int p0, int flags)
 {
-    if (p0 == 0) {
-        return;
+    if (p0) {
+        Script_Release((Script *)p0);
+        if (flags & 1)
+            Mem_Free((void *)p0);
     }
-    Script_Release((Script *)p0);
-    if ((p1 & 0x1) == 0) {
-        return;
-    }
-    Mem_Free((void *)(p0));
 }
 
-typedef struct TT TT;
-
-struct TT {
-    int a;
-    int b;
-};
-
-int Script_AttachFile(Script *script, int *tArg)
+int Script_AttachFile(Script *script, int *header)
 {
-    TT *t = (TT *)tArg;
-    int *new_var2;
-    volatile unsigned long new_var5;
-    struct Script *new_var3;
-    struct Script *new_var;
-    struct Script *new_var4;
-    int new_var6;
     script->owner = script;
-    new_var = script;
-    new_var->base = (char *)t;
-    new_var2 = &t->a;
-    new_var5 = 0;
-    new_var3 = new_var;
-    new_var6 = *new_var2;
-    new_var3->pc = (int *)(new_var3->base - (-new_var6));
-    new_var4 = new_var3;
-    new_var4->exitCode = (int *)(new_var->base + t->b);
-    new_var->frameCode = (int *)((new_var5, new_var5));
-    new_var3->f10 = (int *)new_var5;
+    script->base = (char *)header;
+    {
+        // The original reads the base again for each address.
+        int start = header[0];
+        char *base = ((volatile Script *)script)->base;
+        char *endBase = ((volatile Script *)script)->base;
+        script->pc = (int *)(base + start);
+        int exit = header[1];
+        script->frameCode = 0;
+        script->exitCode = (int *)(endBase + exit);
+    }
+    script->drawCode = 0;
     return 1;
 }
 
-int Script_LoadFile(Script *s, const char *path)
+int Script_LoadFile(Script *script, const char *path)
 {
     int *header;
-    s->file = File_Load(path, 0, 0, -1, 0, 0);
-    header = (int *)s->file;
+    script->file = File_Load(path, 0, 0, -1, 0, 0);
+    header = (int *)script->file;
     if (!header)
         return 0;
-    s->owner = s;
-    s->base = (char *)header;
+    script->owner = script;
+    script->base = (char *)header;
     {
+        // The original reads the base again for each address.
         int start = header[0];
-        char *b0 = ((volatile Script *)s)->base;
-        char *b1 = ((volatile Script *)s)->base;
-        int exit;
-        s->pc = (int *)(b0 + start);
-        exit = header[1];
-        s->frameCode = 0;
-        s->exitCode = (int *)(b1 + exit);
+        char *base = ((volatile Script *)script)->base;
+        char *endBase = ((volatile Script *)script)->base;
+        script->pc = (int *)(base + start);
+        int exit = header[1];
+        script->frameCode = 0;
+        script->exitCode = (int *)(endBase + exit);
     }
-    s->f10 = 0;
-    memset(s->regs, 0, 0x28);
-    s->depth = 0;
+    script->drawCode = 0;
+    memset(script->regs, 0, STATE_SIZE);
+    script->depth = 0;
     return 1;
 }
 
-void Script_PrepareSub(Script *s, int offset)
+void Script_PrepareSub(Script *script, int offset)
 {
-    s->pc = (int *)(s->base + offset);
-    memset(s->regs, 0, 0x28);
-    s->depth = 0;
+    script->pc = (int *)(script->base + offset);
+    memset(script->regs, 0, STATE_SIZE);
+    script->depth = 0;
 }
 
-void Script_PrepareSubAt(Script *script, int i, int d)
+void Script_PrepareSubAt(Script *script, int index, int offset)
 {
-    Script *p = &script->subs[i];
-    p->pc = (int *)(((int)script->subs[i].base) + d);
-    memset(((char *)&script->subs[i].regs), 0, 0x28);
-    script->subs[i].depth = 0;
+    Script *sub = &script->subs[index];
+    sub->pc = (int *)(script->subs[index].base + offset);
+    memset(script->subs[index].regs, 0, STATE_SIZE);
+    script->subs[index].depth = 0;
 }
 
-void Script_Run(Script *s)
+void Script_Run(Script *script)
 {
-    s->pc = s->exitCode;
-    while (s->pc) {
-        if (!g_ScriptOpGroups[*s->pc & 0xFF](s))
+    script->pc = script->exitCode;
+    while (script->pc) {
+        if (!g_ScriptOpGroups[*script->pc & 0xFF](script))
             return;
     }
 }
 
-void Script_Release(Script *o)
+void Script_Release(Script *script)
 {
-    if (o->owner == o) {
-        Script_Run(o);
-        if (((void *)o->vars)) {
-            if (!(o->flags & 0x40))
-                Mem_FreeHeap3(((void *)o->vars));
-            o->varCount = 0;
-            o->vars = 0;
-            o->flags &= ~0x40;
+    if (script->owner == script) {
+        Script_Run(script);
+        if (script->vars) {
+            if (!(script->flags & SCRIPT_KEEP_VARS))
+                Mem_FreeHeap3(script->vars);
+            script->varCount = 0;
+            script->vars = 0;
+            script->flags &= ~SCRIPT_KEEP_VARS;
         }
-        if (((void *)o->tasks)) {
-            if (!(o->flags & 0x20))
-                __vec_delete(((void *)o->tasks), -1, 0x1E0, 0, 1, 0);
-            o->taskCount = 0;
-            o->tasks = 0;
-            o->flags &= ~0x20;
+        if (script->tasks) {
+            if (!(script->flags & SCRIPT_KEEP_TASKS))
+                __vec_delete(script->tasks, -1, sizeof(RenderTask), 0, 1, 0);
+            script->taskCount = 0;
+            script->tasks = 0;
+            script->flags &= ~SCRIPT_KEEP_TASKS;
         }
-        if (((void *)o->subs)) {
-            __vec_delete(((void *)o->subs), -1, 0xE0, Script_Dtor, 1, 0);
-            o->subs = 0;
-            o->subCount = 0;
+        if (script->subs) {
+            __vec_delete(script->subs, -1, sizeof(Script), (void *)Script_Dtor, 1, 0);
+            script->subs = 0;
+            script->subCount = 0;
         }
-        if (o->file) {
-            if (!(o->flags & 2))
-                File_Free(o->file);
-            o->file = 0;
-            o->flags &= ~2;
+        if (script->file) {
+            if (!(script->flags & SCRIPT_KEEP_FILE))
+                File_Free(script->file);
+            script->file = 0;
+            script->flags &= ~SCRIPT_KEEP_FILE;
         }
-        o->owner = 0;
+        script->owner = 0;
     }
 }
 
-typedef int (*OpFn)(Script *);
-
-extern "C" {
-extern OpFn g_ScriptOpGroups[256];
-}
-
-int Script_Update(Script *s, int flag)
+int Script_Update(Script *script, int updateTasks)
 {
     int i;
-    if (s->frameCode)
-        Script_RunAt(s, s->frameCode);
-    while (s->pc) {
-        if (!g_ScriptOpGroups[*s->pc & 0xFF](s))
+    if (script->frameCode)
+        Script_RunAt(script, script->frameCode);
+    while (script->pc) {
+        if (!g_ScriptOpGroups[*script->pc & 0xFF](script))
             break;
     }
-    if (s->flags & 1)
+    if (script->flags & SCRIPT_FINISHED)
         return 0;
-    for (i = 0; i < s->subCount; i++) {
-        if (s->subs[i].frameCode)
-            Script_RunAt(&s->subs[i], s->subs[i].frameCode);
-        while (s->subs[i].pc) {
-            if (!g_ScriptOpGroups[*s->subs[i].pc & 0xFF](&s->subs[i]))
+    for (i = 0; i < script->subCount; i++) {
+        if (script->subs[i].frameCode)
+            Script_RunAt(&script->subs[i], script->subs[i].frameCode);
+        while (script->subs[i].pc) {
+            if (!g_ScriptOpGroups[*script->subs[i].pc & 0xFF](&script->subs[i]))
                 break;
         }
     }
-    if (flag)
-        RenderTask_UpdateAll((MobLayout *)s);
+    if (updateTasks)
+        RenderTask_UpdateAll((MobLayout *)script);
     return 1;
 }
 
-int *Script_RunAt(Script *s, int *pc)
+int *Script_RunAt(Script *script, int *pc)
 {
-    int *saved = s->pc;
-    s->pc = pc;
-    if (s->pc) {
-        do {
-            if (!g_ScriptOpGroups[*s->pc & 0xFF](s))
-                break;
-        } while (s->pc);
+    int *saved = script->pc;
+    script->pc = pc;
+    while (script->pc) {
+        if (!g_ScriptOpGroups[*script->pc & 0xFF](script))
+            break;
     }
-    int *end = s->pc;
-    s->pc = saved;
+    int *end = script->pc;
+    script->pc = saved;
     return end;
 }
 
-void Script_UpdateSub(Script *s, int index)
+void Script_UpdateSub(Script *script, int index)
 {
-    Script *sub = &s->subs[index];
-    if (sub->frameCode != 0)
+    Script *sub = &script->subs[index];
+    if (sub->frameCode)
         Script_RunAt(sub, sub->frameCode);
-    sub = &s->subs[index];
-    while (sub->pc != 0) {
-        if (g_ScriptOpGroups[*sub->pc & 0xFF](sub) == 0)
+    sub = &script->subs[index];
+    while (sub->pc) {
+        if (!g_ScriptOpGroups[*sub->pc & 0xFF](sub))
             break;
-        sub = &s->subs[index];
+        sub = &script->subs[index];
     }
 }
 
-void Script_StopSub(Script *s, int index)
+void Script_StopSub(Script *script, int index)
 {
-    s->subs[index].pc = 0;
+    script->subs[index].pc = 0;
 }
 
-int Script_Arg(Script *s, int i)
+int Script_Arg(Script *script, int value)
 {
-    if (i >= 0x7FFFFF00)
-        i = s->owner->vars[i - 0x7FFFFF00];
-    return i;
+    if (value >= FIRST_VARIABLE)
+        value = script->owner->vars[value - FIRST_VARIABLE];
+    return value;
 }
 
-int Script_VarIndex(Script *script, int i)
+int Script_VarIndex(Script *script, int value)
 {
-    if (i >= 0x7FFFFF00)
-        i -= 0x7FFFFF00;
-    return i;
+    if (value >= FIRST_VARIABLE)
+        value -= FIRST_VARIABLE;
+    return value;
 }
