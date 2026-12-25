@@ -1,3 +1,7 @@
+#include "game/bg_field.h"
+#include "game/bg_field_model.h"
+#include "game/dungeon_map.h"
+#include "game/field_directory.h"
 #include "game/material_anim_funcs.h"
 #include "game/field_directory_funcs.h"
 #include "game/field_funcs.h"
@@ -25,47 +29,6 @@
 #include "game/sound_globals.h"
 #include "game/sound_bank_globals.h"
 #include "game/story_vars.h"
-
-extern "C" {
-struct Mo {
-    int flags;
-    char _4[0x1DC];
-    int color;
-};
-
-struct Md {
-    int flags;
-    char _4[0xC];
-    Mo model;
-    char _1[0x4C];
-    int uvAnim;
-    char _2[0x20];
-    int colorAnim;
-    char _3[4];
-    int motion, motionId, materialAnim;
-    char _5[0x43C];
-    int color;
-    char _6[8];
-};
-
-struct Set {
-    void **models;
-    int grid;
-    void *design;
-    int flags;
-};
-
-struct Dir {
-    int n;
-    char e[288][0x30];
-    char pad[0x208];
-};
-
-extern const char D_08A200C8[1], D_08A200E0[1], D_08A200E8[1], D_08A200EC[1], D_08A200F0[1], D_08A200FC[1],
-    D_08A20100[1], D_08A20104[1], D_08A20108[1], D_08A20110[1], D_08A20114[1], D_08A2011C[1], D_08A20124[1],
-    D_08A2012C[1], D_08A20130[1], D_08A2013C[1], D_08A20154[1], D_08A20160[1], D_08A20164[1], D_08A20168[1],
-    D_08A20170[1];
-}
 
 struct TrueType {};
 
@@ -146,8 +109,8 @@ template <class T> struct Vector {
 
 struct BgFieldView {
     int id, flags;
-    Md *models;
-    Set *map;
+    BgFieldModel *models;
+    DungeonMap *map;
     void *partCollisions, *collision, *shadowCollision, *shadowSeen;
     char collisionList[0x60];
     void *design, *navigation;
@@ -157,7 +120,7 @@ struct BgFieldView {
     int waveColor, waveFlash;
     float waveFade, waveSteps;
     char p104[0x34];
-    Vector<Md *> mainModels, frontModels;
+    Vector<BgFieldModel *> mainModels, frontModels;
     char p150[0x18];
     Vector<int> soundBanks;
     char p174[0x28];
@@ -167,28 +130,28 @@ struct BgFieldView {
 extern "C" {
 void BgField_Load(BgFieldView *bgField, int id)
 {
-    Dir dir;
-    FieldDirectory_Ctor((FieldDirectory *)&dir);
+    FieldDirectory dir;
+    FieldDirectory_Ctor(&dir);
     char path[0x100], base[0x100], file[0x100];
     int i;
-    sprintf(path, D_08A200C8, id);
+    sprintf(path, "field_new/%03d/0000.dat", id);
     Path_GetDir(path, base);
     bgField->id = id;
     BgField_ResetState(bgField);
-    if (FieldDirectory_Find(id, (FieldDirectory *)&dir)) {
+    if (FieldDirectory_Find(id, &dir)) {
         int modelCount = 0, uvCount = 0, motionCount = 0, materialCount = 0, colorCount = 0;
         int maxCount = 5;
-        for (i = 0; i < dir.n; i++) {
-            char *name = dir.e[i];
+        for (i = 0; i < dir.fileCount; i++) {
+            char *name = dir.entries[i];
             char *ext = Path_GetExt(name);
             if (ext) {
                 memset(file, 0, 0xFF);
-                sprintf(file, D_08A200E0, base, name);
-                if (!strcmp(ext, D_08A200E8)) {
+                sprintf(file, "%s/%s", base, name);
+                if (!strcmp(ext, "des")) {
                     bgField->design = DesignData_Load(file);
                     BgField_AddAreaShapes((BgField *)bgField);
-                } else if (!strcmp(ext, D_08A200EC)) {
-                    if (strstr(name, D_08A200F0)) {
+                } else if (!strcmp(ext, "fld")) {
+                    if (strstr(name, "bg_shadow")) {
                         bgField->shadowCollision = CollisionData_Load(file, 0);
                         bgField->shadowSeen = CollisionData_NewSeenFlags((DesignData *)bgField->shadowCollision);
                     } else {
@@ -196,77 +159,77 @@ void BgField_Load(BgFieldView *bgField, int id)
                         CollisionGroup_Init((CollisionGroup *)bgField->collisionList);
                         CollisionGroup_Add((int)bgField->collision, bgField->collisionList, 1, 0);
                     }
-                } else if (!strcmp(ext, D_08A200FC)) {
-                    bgField->map = (Set *)DungeonMap_Load(file);
+                } else if (!strcmp(ext, "fdw")) {
+                    bgField->map = (DungeonMap *)DungeonMap_Load(file);
                     bgField->map->design = bgField->design;
                     if (Field_HasFlag(0x100))
                         bgField->map->flags &= ~2;
                     else
                         bgField->map->flags |= 2;
                     bgField->flags |= 1;
-                } else if (!strcmp(ext, D_08A20100)) {
+                } else if (!strcmp(ext, "nav")) {
                     bgField->navigation = NavGrid_Load(file);
-                } else if (!strcmp(ext, D_08A20104) && strstr(name, D_08A20108)) {
+                } else if (!strcmp(ext, "Im") && strstr(name, "bg")) {
                     if (modelCount <= maxCount) {
-                        Md *models = &bgField->models[modelCount];
+                        BgFieldModel *models = &bgField->models[modelCount];
                         if (modelCount == 0)
                             Model_Load((unsigned int *)(&models->model), (unsigned int)file, 0x12, 0);
                         else
                             Model_Load((unsigned int *)(&models->model), (unsigned int)file, 2, 0);
-                        Model_SetScale((Model *)&models->model, 0.1f);
+                        Model_SetScale(&models->model, 0.1f);
                         models->flags |= 1;
                         models->color = models->model.color;
                         modelCount++;
                     }
-                } else if (!strcmp(ext, D_08A20110) && strstr(name, D_08A20108)) {
+                } else if (!strcmp(ext, "Imm") && strstr(name, "bg")) {
                     if (motionCount <= maxCount) {
-                        Md *model = &bgField->models[modelCount - 1];
+                        BgFieldModel *model = &bgField->models[modelCount - 1];
                         Motion_LoadFile((Motion *)&model->motion, file);
                         model->motionId = 0;
-                        Model_AddMotion((Model *)&model->model, (Motion *)&model->motion);
-                        Model_PlayMotion((Model *)&model->model, 0, 0, 1, 0, 0.0f);
+                        Model_AddMotion(&model->model, (Motion *)&model->motion);
+                        Model_PlayMotion(&model->model, 0, 0, 1, 0, 0.0f);
                         motionCount++;
                     }
-                } else if (!strcmp(ext, D_08A20114) && strstr(name, D_08A20108)) {
+                } else if (!strcmp(ext, "Imta") && strstr(name, "bg")) {
                     if (uvCount <= maxCount) {
-                        Md *model = &bgField->models[modelCount - 1];
-                        UvAnimData_LoadFile((UvAnimData *)&model->uvAnim, file);
-                        Model_SetUvAnim((Model *)&model->model, &model->uvAnim);
+                        BgFieldModel *model = &bgField->models[modelCount - 1];
+                        UvAnimData_LoadFile((UvAnimData *)model->uvAnim, file);
+                        Model_SetUvAnim(&model->model, (int *)model->uvAnim);
                         uvCount++;
                     }
-                } else if (!strcmp(ext, D_08A2011C) && strstr(name, D_08A20108)) {
+                } else if (!strcmp(ext, "Impt") && strstr(name, "bg")) {
                     if (materialCount <= maxCount) {
-                        Md *model = &bgField->models[modelCount - 1];
-                        MaterialAnim_LoadFile((MaterialAnim *)&model->materialAnim, file);
-                        Model_SetMaterialAnim((Model *)&model->model, (MaterialAnim *)&model->materialAnim);
+                        BgFieldModel *model = &bgField->models[modelCount - 1];
+                        MaterialAnim_LoadFile((MaterialAnim *)model->materialAnim, file);
+                        Model_SetMaterialAnim(&model->model, (MaterialAnim *)model->materialAnim);
                         materialCount++;
                     }
-                } else if (!strcmp(ext, D_08A20124) && strstr(name, D_08A20108)) {
+                } else if (!strcmp(ext, "Imma") && strstr(name, "bg")) {
                     if (colorCount <= maxCount) {
-                        Md *model = &bgField->models[modelCount - 1];
+                        BgFieldModel *model = &bgField->models[modelCount - 1];
                         ColorAnim_Load((ColorAnim *)&model->colorAnim, file);
-                        Model_SetColorAnim((Model *)&model->model, (int)(&model->colorAnim));
+                        Model_SetColorAnim(&model->model, (int)(&model->colorAnim));
                         colorCount++;
                     }
-                } else if (!strcmp(ext, D_08A2012C)) {
-                    if (strstr(name, D_08A20130)) {
+                } else if (!strcmp(ext, "bin")) {
+                    if (strstr(name, "treasure")) {
                         char list[0x100];
                         memset(list, 0, 0xFF);
-                        sprintf(list, D_08A2013C, id);
+                        sprintf(list, "cmn/treasure_%03d.bin", id);
                         Treasure_Load((int)list);
-                    } else if (strstr(name, D_08A20154)) {
+                    } else if (strstr(name, "lightbox")) {
                         bgField->lightBox = 0;
                         bgField->lightBox = File_Load(file, 0, 0, -1, 0, 0);
                     }
-                } else if (!strcmp(ext, D_08A20160) || !strcmp(ext, D_08A20164)) {
+                } else if (!strcmp(ext, "phd") || !strcmp(ext, "pbd")) {
                     for (i = 0; i < 0xF1; i++) {
                         if (!strcmp(g_SoundBankFiles[i], name)) {
                             Sound_LoadBank((Sound *)g_Sound, i);
                             bgField->soundBanks.push_back(i);
                         }
                     }
-                } else if (!strcmp(ext, D_08A1FE54)) {
-                    if (strstr(name, D_08A1FE24)) {
+                } else if (!strcmp(ext, "txb")) {
+                    if (strstr(name, "interface/cmn")) {
                         int load = 1;
                         int tex = BustTex_FindIdByPath(name);
                         if (tex == 0x50 || tex == 0x51 || tex == 0x52 || tex == 0x58) {
@@ -291,13 +254,13 @@ void BgField_Load(BgFieldView *bgField, int id)
                         }
                         if (tex >= 0 && load)
                             TexBank_Load(name, tex, 0);
-                    } else if (strstr(name, D_08A1FE34)) {
+                    } else if (strstr(name, "interface/dungeon")) {
                         int tex = DungeonIcon_FindIdByPath(name);
                         if (tex >= 0)
                             TexBank_Load(name, tex, 0);
                     }
                 }
-            } else if (strstr(name, D_08A20168) && strstr(name, D_08A20170)) {
+            } else if (strstr(name, "sound") && strstr(name, "se")) {
                 for (int j = 0; j < 0xF1; j++) {
                     if (!strcmp(g_SoundBankFiles[j], name) && j >= 0) {
                         Sound_LoadBank((Sound *)g_Sound, j);
@@ -333,6 +296,6 @@ void BgField_Load(BgFieldView *bgField, int id)
     bgField->waveColor = bgField->baseAmbient = 0xFF9B9B9B;
     bgField->waveSteps = bgField->waveFade = 1.0f;
     bgField->waveFlash = 0;
-    FieldDirectory_Dtor((FieldDirectory *)&dir, 2);
+    FieldDirectory_Dtor(&dir, 2);
 }
 }

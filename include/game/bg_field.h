@@ -1,7 +1,13 @@
 #ifndef GAME_BG_FIELD_H
 #define GAME_BG_FIELD_H
 
+#include "game/model.h"
 #include "game/vec.h"
+
+struct BgFieldModel;
+struct DungeonMap;
+struct FieldModel;
+struct PartCollision;
 
 typedef struct BgFieldPalette {
     void *entries;
@@ -21,9 +27,9 @@ typedef struct BgLight {
 typedef struct BgField {
     int id;
     unsigned int flags;
-    void *models;
-    void *map;
-    int partCollisions;
+    struct BgFieldModel *models;
+    struct DungeonMap *map;
+    struct PartCollision *partCollisions;
     void *collision;
     void *shadowCollision;
     int *shadowSeen;
@@ -65,7 +71,8 @@ typedef struct BgField {
     int colorTo;
     int colorTime;
     int colorDuration;
-    char pad198[0x4];
+    unsigned char colorFadeActive;
+    char pad199[0x3];
     int baseAmbient;
     int modelCount;
     int dungeonLevel;
@@ -74,13 +81,13 @@ typedef struct BgField {
     char pad1B0[0x4];
     int trapEnterSub;
     int trapLeaveSub;
-    void * scriptCode;
-    char pad1C0[0x4];
+    void *scriptCode;
+    char pakPath[0x40];
 } BgField;
 
 typedef struct BgPartEntry {
     struct FieldModel *model;
-    int f4;
+    int index;
     unsigned int flags;
     float alpha;
     float rotationY;
@@ -88,5 +95,17 @@ typedef struct BgPartEntry {
     Vec3 position;
     int f2C;
 } BgPartEntry;
+
+typedef struct BgAnimPartEntry {
+    struct FieldModel *model;
+    int index;
+    unsigned int flags;
+    float alpha;
+    float rotationY;
+    char pad14[0xC];
+    Vec3 position;
+    int f2C;
+    Model modelData;
+} BgAnimPartEntry;
 
 #endif

@@ -1,4 +1,5 @@
 #include "game/hunting_funcs.h"
+#include "game/hunting_get.h"
 #include "game/hunting_get_globals.h"
 #include "game/hunting_hud_funcs.h"
 #include "game/hunting_hud_globals.h"
@@ -11,6 +12,7 @@
 #include "game/res_table_funcs.h"
 #include "game/save.h"
 #include "game/tex_bank_funcs.h"
+#include "game/vec.h"
 
 inline void *operator new(unsigned int size)
 {
@@ -21,12 +23,6 @@ struct Hunt {
     char d[0x4C];
 
     Hunt() { HuntingHud_Ctor(this); }
-};
-
-struct V {
-    float x, y, z, w;
-
-    V(float a, float b, float c) : x(a), y(b), z(c) {}
 };
 
 static inline int Kind(void)
@@ -43,7 +39,11 @@ static inline int Kind(void)
 
 void Hunting_LoadAssets(void)
 {
-    V v(240.0f, 136.0f, 0.0f);
+    Vec3WA v;
+    Vec3WA *pv = &v;
+    v.x = 240.0f;
+    v.y = 136.0f;
+    v.z = 0.0f;
     if (Kind())
         TexBank_Load("interface/hunting/hunting_01.txb", 0x100, 0);
     g_HuntingHud = (HuntingHud *)(new Hunt);
@@ -64,13 +64,6 @@ void Hunting_RequestPack(int index)
         return;
     }
 }
-
-struct HuntingGet {
-    char p[0x48];
-    struct Mob *mob;
-    unsigned int flags;
-    int state;
-};
 
 void Hunting_LoadAssets2(HuntingGet *huntingGet)
 {
@@ -98,27 +91,27 @@ void Hunting_LoadAssets2(HuntingGet *huntingGet)
     Mob_SetFrame(LayoutRes_Get(0x4C, 1), 0x101);
     Mob_SetPriority(LayoutRes_Get(0x4C, 1), 0xB);
     huntingGet->mob = Mob_CreateOrFail(1, LayoutRes_Get(0x4C, 1), -1, 0, 0);
-    *huntingGet->mob->packs = 0x23;
+    *((Mob *)huntingGet->mob)->packs = 0x23;
     switch (huntingGet->state) {
     case 0:
     case 1:
-        part = Mob_FindPart(huntingGet->mob->layout, "shar_32x32_00");
+        part = Mob_FindPart(((Mob *)huntingGet->mob)->layout, "shar_32x32_00");
         if (part != -1) {
-            Mob_SetPartFrame(huntingGet->mob->layout, part, 0x134);
-            Mob_SetPartImage(huntingGet->mob->layout, part, 0, 0x134000C);
+            Mob_SetPartFrame(((Mob *)huntingGet->mob)->layout, part, 0x134);
+            Mob_SetPartImage(((Mob *)huntingGet->mob)->layout, part, 0, 0x134000C);
         }
-        part = Mob_FindPart(huntingGet->mob->layout, "shar_32x32_01");
+        part = Mob_FindPart(((Mob *)huntingGet->mob)->layout, "shar_32x32_01");
         if (part != -1) {
-            Mob_SetPartFrame(huntingGet->mob->layout, part, 0x134);
-            Mob_SetPartImage(huntingGet->mob->layout, part, 0, 0x134000C);
+            Mob_SetPartFrame(((Mob *)huntingGet->mob)->layout, part, 0x134);
+            Mob_SetPartImage(((Mob *)huntingGet->mob)->layout, part, 0, 0x134000C);
         }
         break;
     case 2:
     case 3: {
-        int j = Mob_FindPart(huntingGet->mob->layout, "shar_32x32");
+        int j = Mob_FindPart(((Mob *)huntingGet->mob)->layout, "shar_32x32");
         if (j != -1) {
-            Mob_SetPartFrame(huntingGet->mob->layout, j, 0x134);
-            Mob_SetPartImage(huntingGet->mob->layout, j, 0, 0x134000C);
+            Mob_SetPartFrame(((Mob *)huntingGet->mob)->layout, j, 0x134);
+            Mob_SetPartImage(((Mob *)huntingGet->mob)->layout, j, 0, 0x134000C);
         }
         break;
     }

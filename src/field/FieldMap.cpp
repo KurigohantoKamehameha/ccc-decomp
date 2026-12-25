@@ -91,7 +91,7 @@ void FieldMap_Release(FieldMap *map)
         for (i = 0; i < 5; i++) {
             BgFieldModel *model = &map->models[i];
             UvAnimData_Release((UvAnimData *)model->uvAnim);
-            MaterialAnim_Release((MaterialAnim *)((char *)model + 0x274));
+            MaterialAnim_Release((MaterialAnim *)model->materialAnim);
             Motion_Release((Motion *)&model->motion);
             ColorAnim_Unload((ColorAnim *)&model->colorAnim);
             Model_Unload(&model->model);

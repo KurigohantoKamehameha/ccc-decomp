@@ -77,29 +77,20 @@ void FieldScreen_StartFade(int fromColor, int toColor, int duration, int layer)
 
 int FieldScreen_IsFadeDone(void)
 {
-    int script;
-    void *task;
-    void *tasks;
-
-    script = Field_GetScript();
-    if (script != 0) {
-        tasks = (*(void **)((char *)((*(void **)((char *)script + 0xD4))) + 0x88));
-        if ((*(int *)((char *)tasks + 0x8C50)) & 1) {
-            task = ((void *)((signed char *)tasks + 0x8AC0));
-            return (*(int *)((char *)task + 0x194)) == ((*(int *)((char *)task + 0x198)) << 8);
+    Script *script = (Script *)Field_GetScript();
+    if (script) {
+        RenderTask *tasks = script->owner->tasks;
+        if (tasks[0x4A].color.flags & 1) {
+            RenderTask *task = &tasks[0x4A];
+            return task->color.time == (task->color.duration << 8);
         }
     }
     return 1;
 }
 
-struct Q {
-    char p[0x88];
-    struct RenderTask *tasks;
-};
-
-struct T {
-    char p[0x50];
-    struct MobLayout s;
+struct FieldScreenTask {
+    char pad0[0x50];
+    Script script;
 };
 
 void FieldScreen_StartFieldFade(int fromColor, int toColor, int duration)
@@ -109,10 +100,10 @@ void FieldScreen_StartFieldFade(int fromColor, int toColor, int duration)
     struct RenderTask *task;
     if (!scene)
         return;
-    if (!((struct T *)scene->screenTask))
+    if (!scene->screenTask)
         return;
-    layout = &((struct T *)scene->screenTask)->s;
-    task = ((struct Q *)layout->parentScript)->tasks;
+    layout = (MobLayout *)&((FieldScreenTask *)scene->screenTask)->script;
+    task = ((Script *)layout->parentScript)->tasks;
     RenderTask_Clear(task);
     task->type = 2;
     task->param = (void *)0x1E0;
@@ -134,43 +125,21 @@ void FieldScreen_StartFieldFade(int fromColor, int toColor, int duration)
     RenderTask_BuildMatrix(layout, 0, task, 0);
 }
 
-typedef struct X {
-    char pad[0x190];
-    int fadeFlags;
-    int fadeTime;
-    int fadeDuration;
-} X;
-
-typedef struct Y {
-    char pad[0x88];
-    X *tasks;
-} Y;
-
-typedef struct Sub {
-    char pad[0xD4];
-    Y *owner;
-} Sub;
-
-typedef struct P {
-    char pad[0x50];
-    Sub sub;
-} P;
-
 int FieldScreen_IsFieldFadeDone(void)
 {
     FieldScene *scene = (FieldScene *)Field_Get();
-    P *screenTask;
-    Sub *sub;
-    if (scene == 0)
+    FieldScreenTask *screenTask;
+    Script *script;
+    if (!scene)
         return 1;
-    screenTask = (P *)scene->screenTask;
-    if (screenTask == 0)
+    screenTask = (FieldScreenTask *)scene->screenTask;
+    if (!screenTask)
         return 1;
-    sub = &screenTask->sub;
-    if (sub) {
-        X *task = sub->owner->tasks;
-        if (task->fadeFlags & 1)
-            return task->fadeTime == task->fadeDuration << 8;
+    script = &screenTask->script;
+    if (script) {
+        RenderTask *task = script->owner->tasks;
+        if (task->color.flags & 1)
+            return task->color.time == (task->color.duration << 8);
     }
     return 1;
 }

@@ -3,7 +3,7 @@
 
 typedef struct FieldDirectory {
     int fileCount;
-    char entries[0x1800];
+    char entries[128][0x30];
     char names[64][0x80];
     int nameCount;
     unsigned char hasServantVariant;

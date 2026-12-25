@@ -3,6 +3,16 @@
 
 #include "game/vec.h"
 
+typedef struct DungeonPartEntry {
+    int state;
+    char on;
+    char instant;
+    char pad6[0x2];
+    float alpha;
+    char padC[0xC];
+    struct DesignPart *part;
+} DungeonPartEntry;
+
 typedef struct DungeonMapGrid {
     void *f0;
     char pad4[0x20];

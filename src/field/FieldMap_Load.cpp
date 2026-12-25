@@ -1,3 +1,7 @@
+#include "game/bg_field_model.h"
+#include "game/field_directory.h"
+#include "game/field_map.h"
+#include "game/model.h"
 #include "game/script.h"
 #include "game/bg_field_funcs.h"
 #include "game/model_funcs.h"
@@ -14,47 +18,10 @@
 #include "game/motion_funcs.h"
 #include "game/field_directory_funcs.h"
 
-struct Mo {
-    int f0;
-
-    int *P() { return &f0; }
-
-    char _4[0x84];
-    int f88;
-    char _8[0x154];
-    int f1E0;
-};
-
-struct Md {
-    int f0;
-    char _4[0xC];
-    Mo f10;
-    char _1[0x4C];
-    int f240;
-    char _2[0x20];
-    int f264;
-    char _3[4];
-    int f26C, f270, f274;
-    char _5[0x448];
-
-    int F10() { return f10.f0; }
-};
-
-struct Dir {
-    int n;
-    char e[288][0x30];
-    char pad[0x208];
-};
-
-struct S {
-    Md *f0;
-    Script *f4;
-    unsigned char hideEffects;
-    char pad9[0x4B];
-    int modelColors[8];
-    int extraFile;
-    int mapId;
-};
+inline unsigned int *ModelFlagsPtr(Model *model)
+{
+    return &model->flags;
+}
 
 extern "C" {
 extern const char s_field_new_03d[1];
@@ -90,41 +57,41 @@ inline Script *NewScript()
 
 void FieldMap_Load(void *mapArg, int id, int arg2, int arg3)
 {
-    S *map = (S *)mapArg;
+    FieldMap *map = (FieldMap *)mapArg;
     int idValue = id;
     char path[0x100], scriptPath[0x100];
     map->mapId = id;
     sprintf(path, s_field_new_03d, (map->hideEffects = 0, idValue));
-    map->f4 = NewScript();
+    map->script = NewScript();
     if (Area_UsesDungeonPaks(idValue))
         sprintf(scriptPath, s_field_new_03d_1000_dat, idValue);
     else
         sprintf(scriptPath, s_field_new_03d_0000_dat, idValue);
-    Script_LoadFile(map->f4, scriptPath);
-    map->f4->pc = Script_RunAt(map->f4, map->f4->pc);
-    Dir dir;
-    FieldDirectory_Ctor((FieldDirectory *)&dir);
+    Script_LoadFile(map->script, scriptPath);
+    map->script->pc = Script_RunAt(map->script, map->script->pc);
+    FieldDirectory dir;
+    FieldDirectory_Ctor(&dir);
     if (BgField_GetId() == idValue) {
-        Md *models = (Md *)BgField_GetModels();
+        BgFieldModel *models = (BgFieldModel *)BgField_GetModels();
         for (int i = 0; i < 5; i++) {
-            Md *model = &map->f0[i];
-            if (model && models && (models[i].f0 & 1)) {
-                model->f0 = models[i].f0;
-                Model_InitFrom((Model *)&model->f10, (Model *)&models[i].f10, models[i].f10.P()[0], 0);
-                Model_CopyAnims((Model *)&model->f10, (Model *)&models[i].f10);
-                Model_SetScale((Model *)&model->f10, 0.1f);
-                if (model->f10.f88)
-                    Model_PlayMotion((Model *)&model->f10, 0, 0, 1, 0, 0.0f);
+            BgFieldModel *model = &map->models[i];
+            if (model && models && (models[i].flags & 1)) {
+                model->flags = models[i].flags;
+                Model_InitFrom(&model->model, &models[i].model, ModelFlagsPtr(&models[i].model)[0], 0);
+                Model_CopyAnims(&model->model, &models[i].model);
+                Model_SetScale(&model->model, 0.1f);
+                if (model->model.motionCount)
+                    Model_PlayMotion(&model->model, 0, 0, 1, 0, 0.0f);
             }
         }
-    } else if (FieldDirectory_Find(idValue, (FieldDirectory *)&dir)) {
+    } else if (FieldDirectory_Find(idValue, &dir)) {
         char tempPath[0x100];
         sprintf(tempPath, s_field_new_03d_0000_dat, idValue);
         Path_GetDir(tempPath, scriptPath);
         int uvCount = 0, motionCount = 0, materialCount = 0, colorCount = 0, modelCount = 0;
         int maxCount = 5;
-        for (int i = 0; i < dir.n; i++) {
-            char *name = dir.e[i];
+        for (int i = 0; i < dir.fileCount; i++) {
+            char *name = dir.entries[i];
             char *ext = Path_GetExt(name);
             if (ext) {
                 char filePath[0x100];
@@ -132,71 +99,71 @@ void FieldMap_Load(void *mapArg, int id, int arg2, int arg3)
                 sprintf(filePath, s_fmt_s_s, scriptPath, name);
                 if (!strcmp(ext, s_Im)) {
                     if (modelCount <= maxCount) {
-                        Md *model = &map->f0[modelCount];
+                        BgFieldModel *model = &map->models[modelCount];
                         if (modelCount == 0)
-                            Model_Load((unsigned int *)(&model->f10), (unsigned int)filePath, 0x12, 0);
+                            Model_Load((unsigned int *)(&model->model), (unsigned int)filePath, 0x12, 0);
                         else
-                            Model_Load((unsigned int *)(&model->f10), (unsigned int)filePath, 2, 0);
+                            Model_Load((unsigned int *)(&model->model), (unsigned int)filePath, 2, 0);
                         if (idValue == 0xAC && i == 0)
-                            Model_ShowMesh((Model *)&model->f10, s_floor00Shape, 0);
-                        Model_SetScale((Model *)&model->f10, 0.1f);
-                        model->f0 |= 1;
-                        map->modelColors[i] = model->f10.f1E0;
+                            Model_ShowMesh(&model->model, s_floor00Shape, 0);
+                        Model_SetScale(&model->model, 0.1f);
+                        model->flags |= 1;
+                        map->modelColors[i] = model->model.color;
                         modelCount++;
                     }
                 } else if (!strcmp(ext, s_Imm)) {
                     if (motionCount <= maxCount) {
-                        Md *model = &map->f0[modelCount - 1];
-                        Motion_LoadFileMode4((Motion *)&model->f26C, filePath);
-                        model->f270 = 0;
-                        Model_AddMotion((Model *)&model->f10, (Motion *)&model->f26C);
-                        Model_PlayMotion((Model *)&model->f10, 0, 0, 1, 0, 0.0f);
+                        BgFieldModel *model = &map->models[modelCount - 1];
+                        Motion_LoadFileMode4((Motion *)&model->motion, filePath);
+                        model->motionId = 0;
+                        Model_AddMotion(&model->model, (Motion *)&model->motion);
+                        Model_PlayMotion(&model->model, 0, 0, 1, 0, 0.0f);
                         motionCount++;
                     }
                 } else if (!strcmp(ext, s_Imta)) {
                     if (uvCount <= maxCount) {
-                        Md *model = &map->f0[modelCount - 1];
-                        UvAnimData_LoadFileMode4((UvAnimData *)&model->f240, filePath);
-                        Model_SetUvAnim((Model *)&model->f10, &model->f240);
+                        BgFieldModel *model = &map->models[modelCount - 1];
+                        UvAnimData_LoadFileMode4((UvAnimData *)model->uvAnim, filePath);
+                        Model_SetUvAnim(&model->model, (int *)model->uvAnim);
                         uvCount++;
                     }
                 } else if (!strcmp(ext, s_Impt)) {
                     if (materialCount <= maxCount) {
-                        Md *model = &map->f0[modelCount - 1];
-                        MaterialAnim_LoadFileMode4((MaterialAnim *)&model->f274, filePath);
-                        Model_SetMaterialAnim((Model *)&model->f10, (MaterialAnim *)&model->f274);
+                        BgFieldModel *model = &map->models[modelCount - 1];
+                        MaterialAnim_LoadFileMode4((MaterialAnim *)model->materialAnim, filePath);
+                        Model_SetMaterialAnim(&model->model, (MaterialAnim *)model->materialAnim);
                         materialCount++;
                     }
                 } else if (!strcmp(ext, s_Imma)) {
                     if (colorCount <= maxCount) {
-                        Md *model = &map->f0[modelCount - 1];
-                        ColorAnim_LoadMode4((ColorAnim *)&model->f264, filePath);
-                        Model_SetColorAnim((Model *)&model->f10, (int)(&model->f264));
+                        BgFieldModel *model = &map->models[modelCount - 1];
+                        ColorAnim_LoadMode4((ColorAnim *)&model->colorAnim, filePath);
+                        Model_SetColorAnim(&model->model, (int)(&model->colorAnim));
                         colorCount++;
                     }
                 } else if (!strcmp(ext, s_bin)) {
                     map->extraFile = 0;
-                    map->extraFile = (int)File_Load(filePath, 0, 0, -1, 0, 0);
+                    map->extraFile = File_Load(filePath, 0, 0, -1, 0, 0);
                 }
             }
         }
     }
     BgField_ApplyCurrentParam(idValue);
     if (idValue == 0x9D) {
-        Md *model = &map->f0[1];
+        BgFieldModel *model = &map->models[1];
         if (model) {
-            Model_ShowMesh((Model *)&model->f10, s_ev_hasu_waterShape, 0);
-            Model_ShowMesh((Model *)&model->f10, s_ev_hasu_under10Shape, 0);
-            Model_ShowMesh((Model *)&model->f10, s_ev_water_AShape, 0);
-            Model_ShowMesh((Model *)&model->f10, s_ev_water_BShape, 0);
-            Model_ShowMesh((Model *)&model->f10, s_ev_hasu_bg01Shape, 0);
-            Model_ShowMesh((Model *)&model->f10, s_ev_hasuShape, 0);
-            Model_ShowMesh((Model *)&model->f10, s_ev_hasu_lightShape, 0);
+            Model_ShowMesh(&model->model, s_ev_hasu_waterShape, 0);
+            Model_ShowMesh(&model->model, s_ev_hasu_under10Shape, 0);
+            Model_ShowMesh(&model->model, s_ev_water_AShape, 0);
+            Model_ShowMesh(&model->model, s_ev_water_BShape, 0);
+            Model_ShowMesh(&model->model, s_ev_hasu_bg01Shape, 0);
+            Model_ShowMesh(&model->model, s_ev_hasuShape, 0);
+            Model_ShowMesh(&model->model, s_ev_hasu_lightShape, 0);
         }
     }
     if (idValue == 0x9E || idValue == 0x9F || idValue == 0xA0 || idValue == 0xA1)
-        map->f0[1].f0 &= ~1;
+        map->models[1].flags &= ~1;
     FieldMap_Update((FieldMapView *)map);
-    FieldMap_SaveBloom((FieldMap *)map);
-    FieldDirectory_Dtor((FieldDirectory *)&dir, 2);
+    FieldMap_SaveBloom(map);
+    FieldDirectory_Dtor(&dir, 2);
 }

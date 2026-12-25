@@ -1,3 +1,4 @@
+#include "game/actor.h"
 #include "game/actor_funcs.h"
 #include "game/area_funcs.h"
 #include "game/area_shape_funcs.h"
@@ -19,6 +20,7 @@
 #include "game/field_effect_funcs.h"
 #include "game/field_funcs.h"
 #include "game/field_model.h"
+#include "game/field_obj.h"
 #include "game/game_camera.h"
 #include "game/game_camera_funcs.h"
 #include "game/game_flags.h"
@@ -31,6 +33,7 @@
 #include "game/motion_funcs.h"
 #include "game/palette_anim_funcs.h"
 #include "game/palette_list_funcs.h"
+#include "game/part_collision.h"
 #include "game/psp_funcs.h"
 #include "game/render_queue_funcs.h"
 #include "game/render_queue_globals.h"
@@ -89,24 +92,15 @@ void BgField_DrawAnimatedParts(int arg0)
         BgField_DrawCurrentAnimated((int)&pos);
 }
 
-struct E {
-    int state;
-    char on;
-    unsigned char instant;
-    char b[2];
-    float alpha;
-    char c[0x1C - 0xC];
-};
-
 void BgField_ClearPartFades(BgField *bgField)
 {
-    struct DungeonMap *map;
+    DungeonMap *map;
     if (!(g_GameState.flags & GAME_DUNGEON))
         return;
-    if (!(map = (DungeonMap *)bgField->map))
+    if (!(map = bgField->map))
         return;
     {
-        struct E *entries = (E *)map->entries;
+        DungeonPartEntry *entries = (DungeonPartEntry *)map->entries;
         int i, count = DesignData_GetPartCount((DesignData *)map->design);
         for (i = 0; i < count; i++) {
             entries[i].state = 0;
@@ -116,44 +110,33 @@ void BgField_ClearPartFades(BgField *bgField)
     }
 }
 
-struct Slot {
-    int state;
-    char a;
-    char b;
-    char pad0[0x12];
-    int id;
-};
-
 void BgField_InitParts(BgField *bgField)
 {
-    if (((DungeonMap *)bgField->map)) {
-        int count = DesignData_GetPartCount((DesignData *)(((DungeonMap *)bgField->map)->design));
-        Slot *slot = ((Slot *)((DungeonMap *)bgField->map)->entries);
+    if (bgField->map) {
+        int count = DesignData_GetPartCount((DesignData *)bgField->map->design);
+        DungeonPartEntry *slot = (DungeonPartEntry *)bgField->map->entries;
         for (int i = 0; i < count; i++) {
-            slot[i].id = (int)DesignData_GetPart((DesignData *)(((DungeonMap *)bgField->map)->design), i);
+            slot[i].part = DesignData_GetPart((DesignData *)bgField->map->design, i);
             slot[i].state = 0;
-            slot[i].a = 0;
-            slot[i].b = 0;
+            slot[i].on = 0;
+            slot[i].instant = 0;
         }
     }
 }
 
-struct ModelView : Model {
-    void setPos(const float *p)
-    {
-        if (p) {
-            position.x = p[0];
-            position.y = p[1];
-            position.z = p[2];
-        }
+static inline void SetModelPos(Model *model, const float *pos)
+{
+    if (pos) {
+        model->position.x = pos[0];
+        model->position.y = pos[1];
+        model->position.z = pos[2];
     }
+}
 
-    void setRotY(float r) { rotation.y = r; }
-};
-
-struct Holder {
-    ModelView *mdl;
-};
+static inline void SetModelRotY(Model *model, float rotY)
+{
+    model->rotation.y = rotY;
+}
 
 static inline unsigned int MakeColor(unsigned char a)
 {
@@ -184,20 +167,20 @@ void BgField_DrawOpaquePartList(BgField *bgField, void *arg1)
     BgPartEntry *end = (BgPartEntry *)BgField_PartsEnd(bgField);
     while (it != end) {
         if (it) {
-            Holder *holder = ((Holder *)it->model);
+            FieldModel *holder = it->model;
             if (holder) {
                 if ((it->flags & 0x2000) || (it->flags & 0x10000)) {
                     it++;
                     continue;
                 }
-                holder->mdl->setPos(&it->position.x);
-                holder->mdl->setRotY(it->rotationY);
+                SetModelPos(&holder->models->model, &it->position.x);
+                SetModelRotY(&holder->models->model, it->rotationY);
                 if (it->alpha < 1.0f) {
                     it++;
                     continue;
                 }
                 sceGuAmbient((int *)MakeColor((unsigned char)(it->alpha * 255.0f)));
-                Model_DrawLists(holder->mdl);
+                Model_DrawLists(&holder->models->model);
             }
         }
         it++;
@@ -231,20 +214,20 @@ void BgField_DrawFadedPartList(BgField *bgField, int arg1, float arg2)
     BgPartEntry *end = (BgPartEntry *)BgField_PartsEnd(bgField);
     while (it != end) {
         if (it) {
-            Holder *holder = ((Holder *)it->model);
+            FieldModel *holder = it->model;
             if (holder) {
                 if ((it->flags & 0x2000) || (it->flags & 0x10000)) {
                     it++;
                     continue;
                 }
-                holder->mdl->setPos(&it->position.x);
-                holder->mdl->setRotY(it->rotationY);
+                SetModelPos(&holder->models->model, &it->position.x);
+                SetModelRotY(&holder->models->model, it->rotationY);
                 if (it->alpha == 1.0f) {
                     it++;
                     continue;
                 }
                 sceGuAmbient((int *)MakeColor((unsigned char)(it->alpha * 255.0f)));
-                Model_DrawLists(holder->mdl);
+                Model_DrawLists(&holder->models->model);
             }
         }
         it++;
@@ -253,66 +236,39 @@ void BgField_DrawFadedPartList(BgField *bgField, int arg1, float arg2)
     sceGuDepthMask(0);
 }
 
-typedef struct Res {
-    int *data;
-} Res;
-
-typedef struct Mdl {
-    unsigned int flags;
-    int loaded;
-    char pad[0x10 - 8];
-    Vec3 pos;
-    char pad1C[8];
-    float scale;
-} Mdl;
-
-typedef struct Ent {
-    Res *res;
-    char pad4[8];
-    float alpha;
-    float size;
-    char pad14[0xC];
-    Vec3 pos;
-    char pad2C[4];
-    Mdl mdl;
-    char pad58[0x174 - 0x58];
-    unsigned char alpha8;
-    char pad175[0x260 - 0x175];
-} Ent;
-
 void BgField_DrawAnimatedPartList(BgField *bgField, int arg1, float arg2)
 {
-    Ent *entry;
-    Ent *end;
+    BgAnimPartEntry *entry;
+    BgAnimPartEntry *end;
     if (!(g_GameState.flags & GAME_DUNGEON))
         return;
     if (bgField->flags & 2)
         return;
     if (!bgField->map)
         return;
-    entry = (Ent *)BgField_AnimPartsBegin(bgField);
-    end = (Ent *)BgField_AnimPartsEnd(bgField);
+    entry = (BgAnimPartEntry *)BgField_AnimPartsBegin(bgField);
+    end = (BgAnimPartEntry *)BgField_AnimPartsEnd(bgField);
     for (; entry != end; entry++) {
         if (entry) {
-            Res *res = entry->res;
+            FieldModel *res = entry->model;
             if (res) {
-                Mdl *model = &entry->mdl;
-                Vec3 *pos = &entry->pos;
-                if (!entry->mdl.loaded) {
-                    Model_InitFrom((Model *)model, (Model *)res->data, *res->data, 0);
-                    Model_CopyAnims((Model *)model, (Model *)res->data);
+                Model *model = &entry->modelData;
+                Vec3 *pos = &entry->position;
+                if (!entry->modelData.data) {
+                    Model_InitFrom(model, &res->models->model, res->models->model.flags, 0);
+                    Model_CopyAnims(model, &res->models->model);
                 }
                 if (pos) {
-                    entry->mdl.pos.x = pos->x;
-                    entry->mdl.pos.y = pos->y;
-                    entry->mdl.pos.z = pos->z;
+                    entry->modelData.position.x = pos->x;
+                    entry->modelData.position.y = pos->y;
+                    entry->modelData.position.z = pos->z;
                 }
-                entry->mdl.scale = entry->size;
-                Model_SetScale((Model *)model, 0.1f);
-                entry->alpha8 = (int)(entry->alpha * 255.0f);
-                entry->mdl.flags |= 0x40;
-                Model_BuildYawMatrix(model, entry->size);
-                Model_DrawLists((Model *)model);
+                entry->modelData.rotation.y = entry->rotationY;
+                Model_SetScale(model, 0.1f);
+                entry->modelData.alpha = (int)(entry->alpha * 255.0f);
+                entry->modelData.flags |= 0x40;
+                Model_BuildYawMatrix(model, entry->rotationY);
+                Model_DrawLists(model);
             }
         }
     }
@@ -547,28 +503,16 @@ void BgField_ChangeModelTexAnim(BgField *bgField, int index, unsigned int texAni
 
 void BgField_UpdatePartCollisions(int bgField)
 {
-    int count;
-    int *entry;
-    int offset;
-    int index;
-    count = *((int *)(bgField + 0x1a0));
-    index = 0;
-    offset = 0;
-    if (index < count) {
-        do {
-            entry = (int *)((*((int *)(bgField + 0x10))) + offset);
-            if ((entry[1] != 0) && ((*entry) != 0)) {
-                if (!(((*((unsigned int *)((*entry) + 0xec))) & 0x10000) == 0)) {
-                    Collision_SetEnabled((Collision *)entry[2], 0);
-                    count = *((int *)(bgField + 0x1a0));
-                } else {
-                    Collision_SetEnabled((Collision *)entry[2], 1);
-                    count = *((int *)(bgField + 0x1a0));
-                }
-            }
-            index += 1;
-            offset = offset + 0xc;
-        } while (index < count);
+    int count = ((BgField *)bgField)->modelCount;
+    for (int index = 0; index < count; index++) {
+        PartCollision *entry = &((BgField *)bgField)->partCollisions[index];
+        if (entry->data && entry->owner) {
+            if (entry->owner->flags & 0x10000)
+                Collision_SetEnabled((Collision *)entry->collision, 0);
+            else
+                Collision_SetEnabled((Collision *)entry->collision, 1);
+            count = ((BgField *)bgField)->modelCount;
+        }
     }
 }
 
@@ -655,64 +599,40 @@ void BgField_DrawFrontModels(BgField *bgField)
     }
 }
 
-typedef struct Sub {
-    unsigned int flags;
-    char p4[0x144 - 4];
-    unsigned char alpha;
-} Sub;
-
-typedef struct UpdateDungeonModelsE {
-    unsigned int flags;
-    char p4[0xC];
-    Sub sub;
-    char p[0x6A0 - 0x10 - sizeof(Sub)];
-    int active;
-    int max;
-    int cnt;
-    float a;
-    float b;
-    char p6B4[0x6C0 - 0x6B4];
-} UpdateDungeonModelsE;
-
 void BgField_UpdateDungeonModels(BgField *bgField)
 {
     int i;
     if (g_GameState.pauseMode)
         return;
     FieldAsset_UpdatePropColors();
-    if (((DungeonMap *)bgField->map)) {
-        int count = DesignData_GetModelCount((DesignData *)(int)(((DungeonMap *)bgField->map)->design));
-        FieldModel **models = (FieldModel **)(((DungeonMap *)bgField->map)->models);
+    if (bgField->map) {
+        int count = DesignData_GetModelCount((DesignData *)bgField->map->design);
+        FieldModel **models = (FieldModel **)bgField->map->models;
         int j;
         for (j = 0; j < count; j++) {
             FieldModel *model = models[j];
-            if (model && ((unsigned int *)model->models) && (*((unsigned int *)model->models) & 0x1000))
+            if (model && model->models && (model->models->model.flags & 0x1000))
                 PaletteAnim_Update(&model->paletteAnim);
         }
     }
     for (i = 0; i < 5; i++) {
-        if (!(((UpdateDungeonModelsE *)((unsigned int *)bgField->models))[i].flags & 1) ||
-            (((UpdateDungeonModelsE *)((unsigned int *)bgField->models))[i].flags & 0x20))
+        if (!(bgField->models[i].flags & 1) || (bgField->models[i].flags & 0x20))
             continue;
-        if (((UpdateDungeonModelsE *)((unsigned int *)bgField->models))[i].active) {
+        if (bgField->models[i].fadeActive) {
             float alpha;
-            ((UpdateDungeonModelsE *)((unsigned int *)bgField->models))[i].cnt++;
-            if (((UpdateDungeonModelsE *)((unsigned int *)bgField->models))[i].cnt <
-                ((UpdateDungeonModelsE *)((unsigned int *)bgField->models))[i].max)
-                alpha = ((UpdateDungeonModelsE *)((unsigned int *)bgField->models))[i].a +
-                        (((UpdateDungeonModelsE *)((unsigned int *)bgField->models))[i].b -
-                            ((UpdateDungeonModelsE *)((unsigned int *)bgField->models))[i].a) /
-                            ((UpdateDungeonModelsE *)((unsigned int *)bgField->models))[i].max *
-                            ((UpdateDungeonModelsE *)((unsigned int *)bgField->models))[i].cnt;
+            bgField->models[i].fadeTime++;
+            if (bgField->models[i].fadeTime < bgField->models[i].fadeDuration)
+                alpha = bgField->models[i].fadeFrom + (bgField->models[i].fadeTo - bgField->models[i].fadeFrom) /
+                                                          bgField->models[i].fadeDuration * bgField->models[i].fadeTime;
             else
-                alpha = ((UpdateDungeonModelsE *)((unsigned int *)bgField->models))[i].b;
+                alpha = bgField->models[i].fadeTo;
             {
-                Sub *sub = &((UpdateDungeonModelsE *)((unsigned int *)bgField->models))[i].sub;
-                sub->flags |= 0x40;
-                sub->alpha = alpha * 255.0f;
+                Model *model = &bgField->models[i].model;
+                model->flags |= 0x40;
+                model->alpha = alpha * 255.0f;
             }
         }
-        Model_Update((Model *)(&((UpdateDungeonModelsE *)((unsigned int *)bgField->models))[i].sub));
+        Model_Update(&bgField->models[i].model);
     }
     if (!g_GameState.pauseMode)
         bgField->dungeonAnimTime += bgField->dungeonAnimStep;
@@ -805,21 +725,6 @@ void BgField_ReserveParts(int bgField)
     BgAnimPartList_Reserve((BgAnimPartList *)&((BgField *)bgField)->animPartList, 0x20);
 }
 
-struct E1 {
-    int a, b, c;
-    float d, e;
-    int p14[3];
-    Vec3WA pos;
-};
-
-struct P2 {
-    int x, y;
-};
-
-struct E2 {
-    P2 v[76];
-};
-
 struct TagA {};
 
 struct TagB {};
@@ -836,15 +741,15 @@ template <class T> inline T *Cpy2(T *f, T *l, T *o, const TagA &, const TagB &)
     return o;
 }
 
-inline void Des(E1 *)
+inline void Des(BgPartEntry *)
 {
 }
 
-inline void Des(E2 *p)
+inline void Des(BgAnimPartEntry *p)
 {
     if (p) {
-        Model_Unload((Model *)&p->v[6]);
-        Model_Dtor((Model *)&p->v[6], 2);
+        Model_Unload(&p->modelData);
+        Model_Dtor(&p->modelData, 2);
     }
 }
 
@@ -879,8 +784,8 @@ template <class T> struct Vec {
 
 struct BgFieldView {
     char p[0x150];
-    Vec<E1> v1;
-    Vec<E2> v2;
+    Vec<BgPartEntry> v1;
+    Vec<BgAnimPartEntry> v2;
 };
 
 void BgField_ClearParts(BgFieldView *bgField)
@@ -888,10 +793,10 @@ void BgField_ClearParts(BgFieldView *bgField)
     if (bgField->v1.size())
         bgField->v1.clear();
     if (bgField->v2.size()) {
-        E2 *it = (E2 *)BgField_AnimPartsBegin((BgField *)bgField);
-        E2 *end = (E2 *)BgField_AnimPartsEnd((BgField *)bgField);
+        BgAnimPartEntry *it = (BgAnimPartEntry *)BgField_AnimPartsBegin((BgField *)bgField);
+        BgAnimPartEntry *end = (BgAnimPartEntry *)BgField_AnimPartsEnd((BgField *)bgField);
         for (; it != end; ++it)
-            Model_Unload((Model *)&it->v[6]);
+            Model_Unload(&it->modelData);
         bgField->v2.clear();
     }
 }
@@ -903,7 +808,7 @@ int BgField_HasPart(BgField *bgField, void *part)
         for (BgPartEntry *it = (BgPartEntry *)BgField_PartsBegin(bgField),
                          *x = (end = (BgPartEntry *)BgField_PartsEnd(bgField), (BgPartEntry *)0);
             it != end; it++) {
-            if (it && it->f4 == ((BgPartEntry *)part)->f4)
+            if (it && it->index == ((BgPartEntry *)part)->index)
                 return 1;
         }
     }
@@ -912,16 +817,12 @@ int BgField_HasPart(BgField *bgField, void *part)
 
 unsigned int BgField_HasAnimPart(int bgField, int part)
 {
-    int iVar1;
-    int iVar2;
-
     if ((((BgField *)bgField)->animPartListEnd - ((BgField *)bgField)->animPartList) / 0x260 != 0) {
-        iVar1 = BgField_AnimPartsBegin((BgField *)bgField);
-        iVar2 = BgField_AnimPartsEnd((BgField *)bgField);
-        for (; iVar1 != iVar2; iVar1 += 0x260) {
-            if (iVar1 && *(int *)(iVar1 + 4) == *(int *)(part + 4)) {
+        BgAnimPartEntry *it = (BgAnimPartEntry *)BgField_AnimPartsBegin((BgField *)bgField);
+        BgAnimPartEntry *end = (BgAnimPartEntry *)BgField_AnimPartsEnd((BgField *)bgField);
+        for (; it != end; it++) {
+            if (it && it->index == ((BgAnimPartEntry *)part)->index)
                 return 1;
-            }
         }
     }
     return 0;
@@ -935,37 +836,14 @@ int BgField_GetModels(void)
     return ((int)bgField->models);
 }
 
-typedef struct Part {
-    int f0;
-    ModelData *mdl;
-} Part;
-
-typedef struct Act {
-    int flags;
-    char p4[0xC];
-    Part part;
-    char p18[0x268];
-    char prof[4];
-} Act;
-
-typedef struct DrawDungeonEnt {
-    int *info;
-    char p4[0x6C];
-    char prof[4];
-} DrawDungeonEnt;
-
-typedef struct CmdBuf {
-    int *cur;
-} CmdBuf;
-
 static inline void Call(void (*callback)(void), int arg)
 {
-    int *cmd = ((CmdBuf *)g_RenderQueue)->cur;
+    int *cmd = (int *)*g_RenderQueue;
     cmd[0] = 0x1B;
     cmd[1] = (int)callback;
     cmd[2] = arg;
-    ((CmdBuf *)g_RenderQueue)->cur += 3;
-    *((CmdBuf *)g_RenderQueue)->cur = 0;
+    *g_RenderQueue += 0xC;
+    *(int *)*g_RenderQueue = 0;
 }
 
 static inline void SetPos(TexColorVertex *vertex, float x, float y, float z)
@@ -999,9 +877,9 @@ static inline void Bar(float y0, float y1, int topColor, int bottomColor)
     sceGuDrawArray(4, (void *)0x80019F, 4, 0, vertex);
 }
 
-static inline int On(DrawDungeonEnt *entry)
+static inline int On(FieldModel *entry)
 {
-    return entry && entry->info && (*entry->info & 0x1000);
+    return entry && entry->models && (entry->models->model.flags & 0x1000);
 }
 
 void BgField_DrawDungeon(BgField *bgField)
@@ -1009,13 +887,13 @@ void BgField_DrawDungeon(BgField *bgField)
     GameCamera_ApplyViewport((GameCamera *)g_Camera, 0);
     BgField_ApplyFog(bgField);
     if (BgField_IsDrawStep()) {
-        Act **it = ((Act **)bgField->mainModels), **end = ((Act **)bgField->mainModelsEnd);
+        BgFieldModel **it = (BgFieldModel **)bgField->mainModels, **end = (BgFieldModel **)bgField->mainModelsEnd;
         int flags = 0;
         ModelData *data = 0;
-        Act *actor = 0;
-        Part *part = 0;
+        BgFieldModel *actor = 0;
+        Model *part = 0;
         while (it != end) {
-            Act **next;
+            BgFieldModel **next;
             actor = *it;
             next = it + 1;
             flags = actor->flags;
@@ -1023,32 +901,32 @@ void BgField_DrawDungeon(BgField *bgField)
                 it = next;
                 continue;
             }
-            PaletteAnim_Apply((PaletteAnim *)actor->prof);
+            PaletteAnim_Apply(&actor->paletteAnim);
             actor = *it;
-            part = &actor->part;
-            data = part->mdl;
+            part = &actor->model;
+            data = (ModelData *)part->data;
             if (data) {
                 if (data->flags & 1)
-                    Model_DrawSorted((Model *)part);
+                    Model_DrawSorted(part);
                 else
-                    Model_DrawLists((Model *)part);
+                    Model_DrawLists(part);
                 actor = *it;
             }
-            PaletteAnim_Restore((PaletteAnim *)actor->prof);
+            PaletteAnim_Restore(&actor->paletteAnim);
             it = next;
         }
-        if (((DungeonMap *)bgField->map)) {
+        if (bgField->map) {
             int count, i;
-            DrawDungeonEnt **models;
-            FieldAsset_ApplyPropColors((DungeonMap *)bgField->map);
-            count = DesignData_GetModelCount((DesignData *)(((DungeonMap *)bgField->map)->design));
-            models = ((DrawDungeonEnt **)((DungeonMap *)bgField->map)->models);
+            FieldModel **models;
+            FieldAsset_ApplyPropColors(bgField->map);
+            count = DesignData_GetModelCount((DesignData *)bgField->map->design);
+            models = (FieldModel **)bgField->map->models;
             for (i = 0; i < count; i++)
                 if (On(models[i]))
-                    PaletteAnim_Apply((PaletteAnim *)models[i]->prof);
+                    PaletteAnim_Apply(&models[i]->paletteAnim);
             for (i = 0; i < count; i++)
                 if (On(models[i]))
-                    PaletteAnim_Restore((PaletteAnim *)models[i]->prof);
+                    PaletteAnim_Restore(&models[i]->paletteAnim);
             FieldAsset_RestorePropColors();
         }
         if (Field_HasFlag(0x200)) {

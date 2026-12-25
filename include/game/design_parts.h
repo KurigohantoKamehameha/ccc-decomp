@@ -10,7 +10,14 @@ typedef struct DesignModel {
 } DesignModel;
 
 typedef struct DesignPart {
-    int w[12];
+    Vec3WA pos;
+    int f10;
+    float yaw;
+    int f18;
+    int f1C;
+    int modelIndex;
+    int flags;
+    int pad28[2];
 } DesignPart;
 
 typedef struct DesignMarker {

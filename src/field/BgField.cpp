@@ -1,4 +1,5 @@
 #include "game/bg_field.h"
+#include "game/actor.h"
 #include "game/actor_funcs.h"
 #include "game/bg_field_funcs.h"
 #include "game/bg_field_globals.h"
@@ -292,29 +293,6 @@ void BgField_DrawAnimatedPass(BgField *bgField)
     BgField_DrawAnimatedParts(0);
 }
 
-struct V {
-    float x, y, z;
-    int w;
-
-    V() {}
-
-    V(float a, float b, float c) : x(a), y(b), z(c) {}
-
-    V(const Vec3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
-
-struct A {
-    char p[0xA40];
-    V pos;
-};
-
-struct G {
-    char p[0x330];
-    Vec3 pos;
-    char q[0x3BC - 0x33C];
-    int kind;
-};
-
 void BgField_DrawOpaquePass(BgField *bgField)
 {
     if (!CharaRes_AllReady())
@@ -323,12 +301,21 @@ void BgField_DrawOpaquePass(BgField *bgField)
         return;
     if (Field_HasFlag(0x8000))
         return;
-    V pos(0.0f, 0.0f, 0.0f);
-    A *actor = (A *)Actor_FindByKind(((G *)g_Camera)->kind);
+    Vec3WA pos;
+    pos.x = 0.0f;
+    pos.y = 0.0f;
+    pos.z = 0.0f;
+    Actor *actor = (Actor *)Actor_FindByKind(g_Camera->actorKind);
     if (actor)
-        pos = actor->pos;
-    else
-        pos = V(((G *)g_Camera)->pos);
+        pos = actor->prevPosition;
+    else {
+        Vec3WA tmp;
+        Vec3WA *pt = &tmp;
+        tmp.x = g_Camera->target.x;
+        tmp.y = g_Camera->target.y;
+        tmp.z = g_Camera->target.z;
+        pos = tmp;
+    }
     if (BgField_IsDrawStep())
         BgField_DrawOpaquePartList(bgField, &pos);
 }
@@ -667,9 +654,9 @@ void BgField_Dtor(void *bgField, int flags)
     if ((DtorObj *)bgField) {
         BgField_Unload((DtorObj *)bgField);
         Field_ReleaseMapPak((DtorObj *)bgField);
-        if (((DtorObj *)bgField)->cells) {
-            __vec_delete(((DtorObj *)bgField)->cells, -1, 0x6C0, (void *)FieldModelSlot_Dtor, 1, 0);
-            ((DtorObj *)bgField)->cells = 0;
+        if (((BgField *)bgField)->models) {
+            __vec_delete(((BgField *)bgField)->models, -1, 0x6C0, (void *)FieldModelSlot_Dtor, 1, 0);
+            ((BgField *)bgField)->models = 0;
         }
         g_BgField = 0;
         FREE_VECTOR(((DtorObj *)bgField)->soundBanks);
@@ -677,7 +664,7 @@ void BgField_Dtor(void *bgField, int flags)
         FREE_VECTOR(((DtorObj *)bgField)->blocks);
         FREE_VECTOR(((DtorObj *)bgField)->frontModels);
         FREE_VECTOR(((DtorObj *)bgField)->mainModels);
-        __vec_delete(((DtorObj *)bgField)->slots, 5, 8, (void *)PaletteList_Dtor, 0, 0);
+        __vec_delete(((BgField *)bgField)->palettes, 5, 8, (void *)PaletteList_Dtor, 0, 0);
         if (flags & 1)
             Mem_Free((DtorObj *)bgField);
     }
@@ -786,35 +773,16 @@ int BgField_IsDrawStep(void)
     return 0;
 }
 
-struct Ent {
-    int flags;
-    char p4[0xC];
-    char model[0x230];
-    char uvAnim[0x24];
-    char colorAnim[8];
-    char motion[8];
-    char materialAnim[0xC];
-    char paletteAnim[0x420];
-    int fadeActive;
-    char p6A4[0x1C];
-};
-
-struct Dir {
-    int n;
-    char e[1][0x30];
-    char pad[0x37D8];
-};
-
 struct F {
     bool b;
 
     F() : b(false) {}
 };
 
-struct D2 : Dir {
-    D2() { FieldDirectory_Ctor((FieldDirectory *)this); }
+struct D2 : FieldDirectory {
+    D2() { FieldDirectory_Ctor(this); }
 
-    ~D2() { FieldDirectory_Dtor((FieldDirectory *)this, 2); }
+    ~D2() { FieldDirectory_Dtor(this, 2); }
 };
 
 struct Vec {
@@ -852,7 +820,7 @@ struct Vec {
 
 struct UnloadObj {
     int id, flags;
-    Ent *models;
+    BgFieldModel *models;
     DungeonMap *map;
     PartCollision *partCollisions;
     void *collision, *shadowCollision, *shadowSeen;
@@ -940,25 +908,25 @@ void BgField_Unload(void *bgField)
         ((UnloadObj *)bgField)->frontModels.end = Vec::E(b, ((UnloadObj *)bgField)->frontModels.end);
     }
     for (int i = 0; i < 5; i++) {
-        Ent *entry = &((UnloadObj *)bgField)->models[i];
+        BgFieldModel *entry = &((UnloadObj *)bgField)->models[i];
         if (entry) {
-            ColorAnim_Unload((ColorAnim *)entry->colorAnim);
-            Motion_Release((Motion *)entry->motion);
+            ColorAnim_Unload((ColorAnim *)&entry->colorAnim);
+            Motion_Release((Motion *)&entry->motion);
             MaterialAnim_Release((MaterialAnim *)entry->materialAnim);
             UvAnimData_Release((UvAnimData *)entry->uvAnim);
-            PaletteAnim_Clear((PaletteAnim *)entry->paletteAnim);
-            Model_Unload((Model *)entry->model);
-            Model_Reset(entry->model);
-            Model_ClearMotions((Model *)entry->model);
+            PaletteAnim_Clear(&entry->paletteAnim);
+            Model_Unload(&entry->model);
+            Model_Reset(&entry->model);
+            Model_ClearMotions(&entry->model);
             entry->fadeActive = 0;
             entry->flags = 0;
         }
     }
     {
         D2 dir;
-        if (FieldDirectory_Find(((UnloadObj *)bgField)->id, (FieldDirectory *)&dir)) {
-            for (int i = 0; i < dir.n; i++) {
-                char *name = dir.e[i];
+        if (FieldDirectory_Find(((UnloadObj *)bgField)->id, &dir)) {
+            for (int i = 0; i < dir.fileCount; i++) {
+                char *name = dir.entries[i];
                 char *ext = Path_GetExt(name);
                 if (ext) {
                     if (!strcmp(ext, D_08A1FE54) && strstr(name, D_08A1FE24)) {

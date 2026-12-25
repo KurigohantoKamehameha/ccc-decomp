@@ -15,7 +15,7 @@ typedef struct BgFieldModel {
     int f268;
     void *motion;
     int motionId;
-    char pad274[0xC];
+    char materialAnim[0xC];
     PaletteAnim paletteAnim;
     int fadeActive;
     int fadeDuration;
