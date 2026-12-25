@@ -58,7 +58,7 @@ void Battle_GetAxis(Battle *battle, Pos3W *dir, Pos3W *mid);
 void Battle_GetBasePositions(Battle *battle, int mode, UnitPosition *left, UnitPosition *right);
 int Battle_GetChain(Battle *battle);
 int Battle_GetCmdMpCost(Battle *battle, int side, int slot);
-int Battle_GetDistanceBand(float value);
+int Battle_GetDistanceBand(Battle *battle, float distance);
 BattleHud *Battle_GetHud(void);
 int Battle_GetInfoRank(Battle *battle, int i, int maximum, int skipBonus);
 int Battle_GetPairVoice(Battle *battle, int arg1);

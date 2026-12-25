@@ -73,7 +73,7 @@ void GameCamera_StartShot(GameCamera *camera, int id);
 void GameCamera_StepFov(GameCamera *camera);
 void GameCamera_StepRoll(GameCamera *camera);
 int GameCamera_TestModel(char *s, void *actor);
-void GameCamera_UpdateBattle(GameCameraView *cam);
+void GameCamera_UpdateBattle(GameCamera *cam);
 void GameCamera_UpdateBattleKey(GameCameraView *view);
 void GameCamera_UpdateFixed(GameCamera *camera);
 void GameCamera_UpdateFollow(GameCamera *cam);
@@ -86,6 +86,7 @@ void GameCamera_UpdateShake(GameCamera *camera);
 void GameCamera_UpdateShot(GameCamera *cam);
 #ifdef __cplusplus
 void GameCamera_SetMode(GameCamera *camera, int mode, bool force);
+bool GameCamera_PlaceForShot(GameCamera *camera, Pos3W *eye, Vec3W *target, struct BattleCameraShot shot);
 }
 #endif
 
