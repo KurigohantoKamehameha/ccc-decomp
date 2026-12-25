@@ -1,0 +1,340 @@
+#include "game/save.h"
+#include "game/actor_funcs.h"
+#include "game/battle.h"
+#include "game/battle_funcs.h"
+#include "game/battle_unit.h"
+#include "game/binder_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/chara_ids.h"
+#include "game/chara_pack_entry_globals.h"
+#include "game/chara_param_funcs.h"
+#include "game/config_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/game_flags.h"
+#include "game/inventory_funcs.h"
+#include "game/level_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/master_param_funcs.h"
+#include "game/save_funcs.h"
+#include "game/save_globals.h"
+#include "game/servant_param_funcs.h"
+#include "game/servant_skill_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/sound_globals.h"
+#include "game/story_flags.h"
+#include "game/story_vars.h"
+#include "game/system_dialog_globals.h"
+#include "game/var_funcs.h"
+
+extern "C" {
+extern int g_SnapshotMasterParams;
+extern int g_SnapshotAbilities;
+extern int g_SnapshotSkills;
+}
+
+void Save_SetPlayer(int profile)
+{
+    if (profile == -1) {
+        g_Save.playerId = 13;
+    } else {
+        g_Save.playerId = profile != 0;
+    }
+    Var_Set(VAR_PLAYER_ID, g_Save.playerId);
+    if (g_Save.playerId == 0) {
+        Inventory_SetCount(0x1D, 0, 1);
+        Inventory_SetCount(0x1E, 0, 0);
+    } else if (g_Save.playerId == 1) {
+        Inventory_SetCount(0x1D, 0, 0);
+        Inventory_SetCount(0x1E, 0, 1);
+    }
+    int language = 0;
+    if (profile != -1) {
+        language = profile;
+    }
+    g_Save.playerProfile = language;
+    int paramIndex = CharaParam_FindIndex(g_Save.playerId);
+    MasterParam_Copy(&g_Save.masterId, paramIndex);
+    if (g_Save.equip0Category != -1) {
+        Inventory_SetCount(g_Save.equip0Category, g_Save.equip0Id, 1);
+    }
+    if (g_Save.equip1Category != -1) {
+        Inventory_SetCount(g_Save.equip1Category, g_Save.equip1Id, 1);
+    }
+    g_Save.nextExp = Level_GetNextExp(1);
+}
+
+void Save_SetServant(int id)
+{
+    Save *s = &g_Save;
+    s->servantId = id;
+    s->chosenServantId = id;
+    void *p = (void *)CharaParam_FindIndex(id);
+    ServantParam_Copy((ServantParam *)s->servantParam, (unsigned int)p, s->servantLevel);
+    Save_RecalcParams(s->servantLevel);
+    Save_FillServantHpMp();
+}
+
+void Save_SnapshotParams(void)
+{
+    *((int *)(((signed char *)(((char *)&g_Save))) + 0xE9C)) = 0;
+    memcpy(&g_SnapshotMasterParams, (((char *)&g_Save)) + 0xCC4, 0x16);
+    memcpy(&g_SnapshotServantParam, (((char *)&g_Save)) + 0xEB0, 0x6C);
+    memcpy(&g_SnapshotAbilities, (((char *)&g_Save)) + 0xB0, 0x14);
+    if (1) {
+        ServantSkill_List(&g_SnapshotSkills, 0);
+    }
+}
+
+int Save_SelectByPlayer(int id)
+{
+    if (id == -1)
+        return -1;
+    if (g_Save.playerProfile == 1 && ((id >> 16) & 0xFFFF))
+        return (id >> 16) & 0xFFFF;
+    return id & 0xFFFF;
+}
+
+void Save_SetObjective(int objective)
+{
+    g_Save.objective = objective;
+}
+
+void Save_Reset(void)
+{
+    int new_var;
+    memset(&g_Save, 0, 0x67410);
+    Config_SetDefaults();
+    *((int *)(((signed char *)(&g_Save)) + 0x7C)) = 1;
+    *((int *)(((signed char *)(&g_Save)) + 0x6C)) = -1;
+    *((int *)(((signed char *)(&g_Save)) + 8)) = -1;
+    *((int *)(((signed char *)(&g_Save)) + 0x24)) = -1;
+    *((int *)(((signed char *)(&g_Save)) + 0x10)) = 1;
+    *((int *)(((signed char *)(&g_Save)) + 0x14)) = 1;
+    *((int *)(((signed char *)(&g_Save)) + 0x18)) = 1;
+    *((short *)(((signed char *)(&g_Save)) + 0x1C)) = 0;
+    *((short *)(((signed char *)(&g_Save)) + 0x1E)) = 0;
+    *((short *)(((signed char *)(&g_Save)) + 0x20)) = 0;
+    *((short *)(((signed char *)(&g_Save)) + 0x22)) = 0;
+    new_var = 1;
+    *((int *)(((signed char *)(&g_Save)) + 0xCDC)) = 0;
+    *((int *)(((signed char *)(&g_Save)) + 0xCE0)) = Level_GetNextExp(1);
+    *((int *)(((signed char *)(&g_Save)) + 8)) = new_var;
+    *((int *)(((signed char *)(&g_Save)) + 0xC)) = new_var;
+    *((int *)(((signed char *)(&g_Save)) + 0x24)) = 0x11;
+    *((int *)(((signed char *)(&g_Save)) + 0x28)) = new_var;
+    *((int *)(((signed char *)(&g_Save)) + 0x38)) = 0x11;
+    *((int *)(((signed char *)(&g_Save)) + 0x3C)) = new_var;
+    Var_Set(VAR_PLAYER_OUTFIT, new_var);
+    Var_Set(VAR_SERVANT_COSTUME, *((int *)(((signed char *)(&g_Save)) + 0x28)));
+    Var_Set(VAR_SERVANT_ID, new_var = *((int *)(((signed char *)(&g_Save)) + 0x24)));
+}
+
+void Save_SetDifficulty(int difficulty)
+{
+    if (difficulty < 0) {
+        return;
+    }
+    if ((difficulty < 3) == 0) {
+        return;
+    }
+    g_Save.config.difficulty = difficulty;
+}
+
+int Save_GetDifficulty(void)
+{
+    return g_Save.config.difficulty;
+}
+
+inline void SetA(void *s, int v)
+{
+    Sound_SetBgmLevel((Sound *)s, v);
+}
+
+inline void SetB(void *s, unsigned char v)
+{
+    Sound_SetVoiceLevel((Sound *)s, v);
+}
+
+void Save_ApplyLoaded(void)
+{
+    g_GameState.flags = 0;
+    if (g_Save.startFlags & 4) {
+        g_Save.startFlags &= ~4;
+        Save_StartNewGamePlus();
+        g_GameState.nextArea = 0x47;
+    } else if (2 & g_Save.startFlags) {
+        g_GameState.nextArea = g_Save.resumeArea;
+        g_GameState.entryPoint = g_Save.resumeEntryPoint;
+    } else
+        g_GameState.nextArea = g_Save.checkpointArea;
+    g_GameState.fC = -1;
+    SetA(g_Sound, (unsigned char)g_Save.config.bgmVolume);
+    SetB(g_Sound, g_Save.config.voiceVolume);
+    if (g_Save.startFlags & 1)
+        g_GameState.flags |= GAME_RESUME_POSITION;
+    g_Save.startFlags &= ~3;
+    Binder_UseSavedData(g_Save.config.useSavedData != 0);
+}
+
+struct S1;
+struct S2;
+
+struct S1 {
+    char pad0[0x48];
+    S2 *saveDialog;
+};
+
+struct S2 {
+    char pad0[0x48];
+    int f48;
+};
+
+void Save_LoadFromDialog(void)
+{
+    memcpy((&g_Save), (const void *)(((S1 *)g_SystemDialog)->saveDialog->f48 + 8), 0x67410);
+    Save_ApplyLoaded();
+    return;
+}
+
+inline int Fix(int v)
+{
+    int r = -1;
+    if (v >= 0)
+        r = v;
+    return r;
+}
+
+inline int Clamp(const int &v, const int &lo, const int &hi)
+{
+    return v < lo ? lo : hi < v ? hi : v;
+}
+
+void Save_SetResumePoint(int mode, int a, int b)
+{
+    g_Save.startFlags &= ~7;
+    g_Save.resumeArea = Fix(a);
+    g_Save.resumeEntryPoint = Fix(b);
+    switch (mode) {
+    case 0:
+        g_Save.resumeX = 0;
+        g_Save.resumeY = 0;
+        g_Save.resumeZ = 0;
+        g_Save.resumeYaw = 0;
+        g_ResumePosX = 0;
+        D_08B29654 = 0;
+        g_ResumePosZ = 0;
+        g_HasResumePoint = 0;
+        g_Save.startFlags |= 2;
+        break;
+    case 1:
+        Actor *p = Actor_FindByKind(0);
+        Actor *q = Actor_FindByKind(1);
+        if (p) {
+            g_Save.resumeX = p->position.x;
+            g_Save.resumeY = p->position.y;
+            g_Save.resumeZ = p->position.z;
+            g_Save.resumeYaw = Actor_GetYaw(p);
+            g_Save.startFlags |= 1;
+        }
+        if (q) {
+            g_ResumePosX = q->position.x;
+            D_08B29654 = q->position.y;
+            g_ResumePosZ = q->position.z;
+            g_HasResumePoint = 1;
+        }
+        break;
+    case 2:
+        g_Save.clearCount++;
+        g_Save.clearCount = Clamp(g_Save.clearCount, 0, 9999);
+        g_Save.startFlags |= 4;
+        Flag_Set(FLAG_GAME_CLEARED, 1);
+        Flag_Set(0x7F, 1);
+        switch (*((short *)&g_Save.servantParam)) {
+        case CHARA_SABER:
+            Flag_Set(FLAG_CLEARED_WITH_SABER, 1);
+            Var_Set(VAR_SABER_CLEAR_LEVEL, g_Save.servantLevel);
+            break;
+        case CHARA_ARCHER:
+            Flag_Set(FLAG_CLEARED_WITH_ARCHER, 1);
+            Var_Set(VAR_ARCHER_CLEAR_LEVEL, g_Save.servantLevel);
+            break;
+        case CHARA_CASTER:
+            Flag_Set(FLAG_CLEARED_WITH_CASTER, 1);
+            Var_Set(VAR_CASTER_CLEAR_LEVEL, g_Save.servantLevel);
+            break;
+        case CHARA_GILGAMESH:
+            Flag_Set(FLAG_CLEARED_WITH_GILGAMESH, 1);
+            Var_Set(VAR_GILGAMESH_CLEAR_LEVEL, g_Save.servantLevel);
+            break;
+        }
+        if (Flag_Get(0x65))
+            Flag_Set(0x77, 1);
+        else if (Flag_Get(0x64))
+            Flag_Set(0x76, 1);
+        if (g_Save.playerProfile == CHARA_MAN)
+            Flag_Set(FLAG_CLEARED_AS_MAN, 1);
+        else
+            Flag_Set(FLAG_CLEARED_AS_WOMAN, 1);
+        break;
+    }
+}
+
+void Save_FillMasterMp(void)
+{
+    g_Save.masterMp = g_Save.masterMaxMp;
+}
+
+void Save_FillServantHpMp(void)
+{
+    g_Save.servantHp = g_Save.servantMaxHp;
+    g_Save.servantMp = g_Save.servantMaxMp;
+}
+
+void Save_RecalcParams(int a)
+{
+    CharaParam_SetLevel(a, (int)(((char *)&g_Save) + 0xEB0), (CharaParamView *)(((char *)&g_Save) + 0xCC4));
+}
+
+struct Ls {
+    BattleUnit *u[4];
+};
+
+inline int Min(int a, int b)
+{
+    if (a < b)
+        return a;
+    return b;
+}
+
+int Save_StepLevelUp(int *exp, int *level)
+{
+    if (*level >= 99)
+        return 0;
+    int step = 10;
+    if (g_Save.nextExp < 10 || *exp < 10) {
+        int m = Min(g_Save.nextExp, *exp);
+        step += m;
+        step -= 10;
+    }
+    g_Save.nextExp -= step;
+    *exp -= step;
+    int up = g_Save.nextExp <= 0;
+    if (up) {
+        ++*level;
+        g_Save.paramPoints += 3;
+        g_Save.newParamPoints += 3;
+        g_Save.nextExp = Level_GetNextExp(*level);
+        Battle *b = Battle_Get();
+        if (b) {
+            Ls &l = (*(Ls *)b->units);
+            BattleUnit *u = l.u[2];
+            if (u) {
+                Chara_SetLevel(u->actor, *level);
+                Save_RecalcParams(*level);
+            }
+        }
+        Save_FillMasterMp();
+        Save_FillServantHpMp();
+    }
+    return up;
+}

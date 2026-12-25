@@ -1,0 +1,98 @@
+#include "game/effect_pack.h"
+#include "game/effect_pack_funcs.h"
+#include "game/effect_pack_pool_funcs.h"
+#include "game/effect_pack_pool_globals.h"
+#include "game/effect_system_funcs.h"
+
+char *EffectPackPool_Init(char *base, int n)
+{
+    int i;
+    char *end;
+    base = (char *)(((int)base + 0x1F) & ~0x1F);
+    end = base + n * 0x24;
+    g_EffectPackPool.items = (struct EffectPack *)base;
+    g_EffectPackPool.capacity = n;
+    g_EffectPackPool.count = 0;
+    for (i = 0; i < n; i++)
+        EffectPack_Clear(&g_EffectPackPool.items[i]);
+    return end;
+}
+
+struct EffectPackView : EffectPack {
+    int Valid() const
+    {
+        int r = id != 0;
+        return r;
+    }
+
+    unsigned Is(int k) const { return k == id; }
+};
+
+struct List {
+    EffectPackView *e;
+    int n;
+};
+
+int EffectPackPool_Contains(int id)
+{
+    int i;
+    for (i = 0; i < ((List *)&g_EffectPackPool)->n; i++) {
+        if (((List *)&g_EffectPackPool)->e[i].Valid() && ((List *)&g_EffectPackPool)->e[i].Is(id))
+            return 1;
+    }
+    return 0;
+}
+
+int EffectPackPool_FindEffect(EffectPack **out, int *res, int k)
+{
+    if (!out || !res)
+        return 0;
+    for (int i = 0; i < g_EffectPackPool.capacity; i++) {
+        EffectPack *e = &g_EffectPackPool.items[i];
+        bool used = e->id != 0;
+        if (used) {
+            *res = EffectPack_FindEffect(e, (const char *)k);
+            if (*res) {
+                *out = &g_EffectPackPool.items[i];
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+static inline int Start(EffectPack *s, int t, int a, int b, int c)
+{
+    int r = EffectPack_Load(s, (void *)a, b, t, c);
+    return r;
+}
+
+int EffectPackPool_Load(int a, int b, int c)
+{
+    int t = 0;
+    int i;
+    if (g_EffectPackPool.count < g_EffectPackPool.capacity) {
+        t = EffectSystem_IsBattle();
+        for (i = 0; i < g_EffectPackPool.capacity; i++) {
+            EffectPack *s = &g_EffectPackPool.items[i];
+            if (s->id)
+                continue;
+            if (Start(s, t, a, b, c)) {
+                g_EffectPackPool.count++;
+                return 1;
+            }
+            return 0;
+        }
+    }
+    return 0;
+}
+
+void EffectPackPool_PrepareModels(void)
+{
+    int i;
+    for (i = 0; i < g_EffectPackPool.capacity; i++) {
+        struct EffectPack *e = &g_EffectPackPool.items[i];
+        if (e->id)
+            EffectPack_PrepareModels(e);
+    }
+}

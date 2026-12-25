@@ -1,0 +1,215 @@
+#include "game/battle_prop.h"
+#include "game/battle_prop_funcs.h"
+#include "game/field_model_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/model.h"
+#include "game/model_funcs.h"
+#include "game/uv_anim_data_funcs.h"
+
+extern "C" {
+MotionPak *MotionPak_Load(int, char);
+}
+
+BattleProp *BattleProp_Ctor(BattleProp *prop)
+{
+    prop->model = 0;
+    prop->motions = 0;
+    prop->motionIndex = -1;
+    prop->updated = 0;
+    prop->visible = 1;
+    return prop;
+}
+
+void BattleProp_Dtor(void *p, int flag)
+{
+    if (p && (flag & 1))
+        Mem_Free(p);
+}
+
+void BattleProp_FreeModel(BattleProp *prop)
+{
+    if ((*(int *)&prop->model) == 0) {
+        return;
+    }
+    FieldModel_Delete((FieldModel *)(*(int *)&prop->model));
+    (*(int *)&prop->model) = 0;
+}
+
+int BattleProp_LoadMotions(BattleProp *prop, int file)
+{
+    int i;
+    if (file) {
+        prop->motions = MotionPak_Load(file, 0);
+        if (prop->model && prop->motions) {
+            for (i = 0; i < prop->motions->count; i++)
+                Model_AddMotion((Model *)prop->model->models, (Motion *)((char *)prop->motions->motions + i * 8));
+            return 1;
+        }
+    }
+    return 0;
+}
+
+int MotionPak_Release();
+
+void BattleProp_FreeMotions(BattleProp *prop)
+{
+    int i;
+    if (prop->model && prop->motions) {
+        for (i = 0; i < prop->motions->count; i++)
+            Model_RemoveMotion((Model *)prop->model->models, (Motion *)((char *)prop->motions->motions + i * 8));
+        MotionPak_Release();
+    }
+}
+
+int BattleProp_LoadUvAnim(BattleProp *prop, int file)
+{
+    if (file == 0)
+        return 0;
+    if (prop->model == 0)
+        return 0;
+    UvAnimData_LoadFileMode4((UvAnimData *)prop->model->uvAnim, (char *)file);
+    Model_SetUvAnim((Model *)prop->model->models, (int *)prop->model->uvAnim);
+    return 1;
+}
+
+int BattleProp_IsMotionDone(BattleProp *prop)
+{
+    if (prop->model == 0)
+        return 0;
+    if (prop->model->models == 0)
+        return 0;
+    int done = Model_IsMotionDone((Model *)prop->model->models);
+    return done;
+}
+
+static inline void SetPaused(Model *model, unsigned char paused)
+{
+    if (model)
+        model->motionPaused = paused;
+}
+
+void BattleProp_SetMotionFlag(BattleProp *prop, unsigned char paused)
+{
+    if (prop->model)
+        SetPaused((Model *)prop->model->models, paused);
+}
+
+struct Y {
+    char pad[0x80];
+    int c;
+    int d;
+    char pad2[0x1C0 - 0x88];
+    unsigned char b;
+};
+
+void BattleProp_ResetMotion(BattleProp **battleProp)
+{
+    struct BattleProp *z = *battleProp;
+    if (z) {
+        struct Y *y = ((struct Y *)z->model);
+        if (y) {
+            y->c = 0;
+            y->d = 0;
+        }
+    }
+}
+
+void BattleProp_SetVisible(BattleProp *prop, unsigned char visible)
+{
+    prop->visible = visible;
+}
+
+struct Mat {
+    int m[16];
+};
+
+struct Item {
+    char p[0x40];
+    Mat m;
+    char q[0x1C0];
+
+    void Set(Mat v) { m = v; }
+
+    void SetR(const Mat &v) { m = v; }
+
+    void SetC(Mat v)
+    {
+        Mat t = v;
+        m = t;
+    }
+};
+
+struct List {
+    Item *items;
+    char p[0x490];
+    int count;
+
+    Item *At(int i) { return &items[i]; }
+};
+
+extern "C" {
+extern void BattleProp_SetMatrix(BattleProp *prop, Mat src)
+{
+    if (((List *)prop->model))
+        for (int i = 0; i < ((List *)prop->model)->count; i++) {
+            Item *it = ((List *)prop->model)->At(i);
+            if (it)
+                it->m = src;
+        }
+}
+}
+
+typedef struct Info {
+    char *items;
+    char pad[0x490];
+    int count;
+} Info;
+
+void BattleProp_Update(BattleProp *prop)
+{
+    Info *info = (Info *)prop->model;
+    if (info) {
+        int i = 0, offset = 0;
+        for (; i < info->count; ++i, offset += 0x240) {
+            void *item = info->items + offset;
+            if (item) {
+                Model_Update((Model *)item);
+                info = (Info *)prop->model;
+            }
+        }
+        if (prop->motions && prop->motionIndex >= 0 && Model_IsMotionDone((Model *)info->items)) {
+            int next = prop->motionIndex + 1;
+            int count = prop->motions->count;
+            prop->motionIndex = next;
+            if (next >= count) {
+                prop->motionIndex = -1;
+                BattleProp_ResetMotion((BattleProp **)prop);
+            } else
+                BattleProp_PlayNextMotion(prop, prop->motionIndex, 0);
+        }
+        prop->updated = 1;
+    }
+}
+
+typedef struct E {
+    char d[0x240];
+} E;
+
+typedef struct P {
+    E *arr;
+    char pad[0x490];
+    int n;
+} P;
+
+void BattleProp_Draw(BattleProp *prop)
+{
+    int i;
+    if (((P *)prop->model) && prop->visible) {
+        for (i = 0; i < ((P *)prop->model)->n; i++) {
+            E *e = &((P *)prop->model)->arr[i];
+            if (e)
+                Model_Draw((Model *)e);
+        }
+        prop->updated = 0;
+    }
+}

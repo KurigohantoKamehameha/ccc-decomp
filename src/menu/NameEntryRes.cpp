@@ -1,0 +1,51 @@
+#include "game/mem_funcs.h"
+#include "game/name_entry_res_funcs.h"
+
+void *NameEntryRes_Ctor(void *p)
+{
+    NameEntryRes_Clear(p);
+    return p;
+}
+
+struct H {
+    int flags;
+    void *self;
+
+    H(void *s, int f)
+    {
+        self = s;
+        flags = f;
+    }
+};
+
+void NameEntryRes_Dtor(void *self, int flags)
+{
+    int g = flags;
+    void *q = self;
+    if (q) {
+        H h(q, g);
+        NameEntryRes_Release(q);
+        q = h.self;
+        g = h.flags;
+        if (g & 1)
+            Mem_Free(q);
+    }
+}
+
+struct S1 {
+    int f0;
+    int f4;
+    int f8;
+};
+
+void NameEntryRes_Clear(void *p0Arg)
+{
+    S1 *p0 = (S1 *)p0Arg;
+    p0->f0 = 0;
+    p0->f4 = 0;
+    p0->f8 = 0;
+}
+
+void NameEntryRes_Release(void *arg0)
+{
+}

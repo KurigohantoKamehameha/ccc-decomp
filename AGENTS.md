@@ -35,6 +35,13 @@ loops only match with `-O3`, and every `-O2` match tested also matches with `-O3
 (`//== NAME O3` in bt.py, see docs/MATCHING.md). CRI middleware uses GCC 3.3.3. decomp.me has the same SNC
 (`pspsnc_1.2.7503.0`) for sharing scratches.
 
+## Layout of the game code
+- `src/<folder>/<Module>.cpp` holds the functions of a module in address order; `symbols/folders.tsv` says which function belongs where.
+  A function that only matches alone has its own file in the same folder. Edit a function where it is and run `python3 tools/verify_changed.py`.
+- Everything in a file shares its declarations. Private types and helpers are often named after their function (`FindNearestView`), because
+  another function had one with the same name.
+- `symbols/matches.tsv` has one line per function, so a file can have many lines.
+
 ## Working together
 - Claim an address range (or a list of functions) with the owner before starting, so two people never
   draft the same function. Use your own `BT_ID` and your own accumulation folder.

@@ -1,0 +1,89 @@
+#include "game/npc_pack_funcs.h"
+#include "game/pak_funcs.h"
+#include "game/player_funcs.h"
+#include "game/save.h"
+
+extern "C" {
+extern char s_pack_chara_pack_man0_pak[1], s_pack_chara_pack_wma0_pak[1], s_pack_chara_pack_man1_pak[1],
+    s_pack_chara_pack_wma1_pak[1], s_pack_chara_pack_man2_pak[1], s_pack_chara_pack_wma2_pak[1],
+    s_pack_chara_pack_man3_pak[1], s_pack_chara_pack_wma3_pak[1], s_pack_chara_pack_man0[1], s_pack_chara_pack_wma0[1],
+    s_pack_chara_pack_man1[1], s_pack_chara_pack_wma1[1], s_pack_chara_pack_man2[1], s_pack_chara_pack_wma2[1],
+    s_pack_chara_pack_man3[1], s_pack_chara_pack_wma3[1];
+}
+
+void NpcPack_Release(void)
+{
+    Save *s = &g_Save;
+    char *p = 0;
+    switch (s->playerOutfit) {
+    case 0:
+        if (!s->playerId)
+            p = s_pack_chara_pack_man0_pak;
+        else if (s->playerId == 1)
+            p = s_pack_chara_pack_wma0_pak;
+        break;
+    case 1:
+        if (!s->playerId)
+            p = s_pack_chara_pack_man1_pak;
+        else if (s->playerId == 1)
+            p = s_pack_chara_pack_wma1_pak;
+        break;
+    case 2:
+        if (!s->playerId)
+            p = s_pack_chara_pack_man2_pak;
+        else if (s->playerId == 1)
+            p = s_pack_chara_pack_wma2_pak;
+        break;
+    case 3:
+        if (!s->playerId)
+            p = s_pack_chara_pack_man3_pak;
+        else if (s->playerId == 1)
+            p = s_pack_chara_pack_wma3_pak;
+        break;
+    }
+    if (p) {
+        Pak_ReleaseByName((int)p);
+        Pak_Release((int)p);
+    }
+}
+
+int NpcPack_Request(int phase)
+{
+    Save *save = &g_Save;
+    if (save->playerOutfit == phase)
+        return 0;
+    Player_ReleaseModel();
+    NpcPack_Release();
+    char *path = 0;
+    switch (phase) {
+    case 0:
+        if (!save->playerId)
+            path = s_pack_chara_pack_man0;
+        else if (save->playerId == 1)
+            path = s_pack_chara_pack_wma0;
+        break;
+    case 1:
+        if (!save->playerId)
+            path = s_pack_chara_pack_man1;
+        else if (save->playerId == 1)
+            path = s_pack_chara_pack_wma1;
+        break;
+    case 2:
+        if (!save->playerId)
+            path = s_pack_chara_pack_man2;
+        else if (save->playerId == 1)
+            path = s_pack_chara_pack_wma2;
+        break;
+    case 3:
+        if (!save->playerId)
+            path = s_pack_chara_pack_man3;
+        else if (save->playerId == 1)
+            path = s_pack_chara_pack_wma3;
+        break;
+    }
+    if (path) {
+        Pak_Request(path, 0, -1, 0, 0);
+        return 1;
+    }
+    return 0;
+}

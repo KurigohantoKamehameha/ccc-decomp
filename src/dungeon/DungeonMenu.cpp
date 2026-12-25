@@ -1,0 +1,880 @@
+#include "game/dungeon_menu.h"
+#include "game/actor_actions.h"
+#include "game/actor_funcs.h"
+#include "game/cha_data_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/dungeon_menu_funcs.h"
+#include "game/dungeon_menu_globals.h"
+#include "game/field_funcs.h"
+#include "game/flag_funcs.h"
+#include "game/game_state_funcs.h"
+#include "game/inventory_funcs.h"
+#include "game/item_funcs.h"
+#include "game/item_param.h"
+#include "game/layout.h"
+#include "game/layout_funcs.h"
+#include "game/layout_mob_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/master_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/menu_indicator_funcs.h"
+#include "game/mob.h"
+#include "game/mob_funcs.h"
+#include "game/motion_set_funcs.h"
+#include "game/number_funcs.h"
+#include "game/pad.h"
+#include "game/pad_funcs.h"
+#include "game/player_funcs.h"
+#include "game/scroll_bar_funcs.h"
+#include "game/shop_funcs.h"
+#include "game/skill_data_funcs.h"
+#include "game/skill_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/sound_globals.h"
+#include "game/story_flags.h"
+#include "game/task.h"
+#include "game/task_funcs.h"
+#include "game/task_globals.h"
+#include "game/tex_bank_funcs.h"
+#include "game/tex_ref.h"
+#include "game/text_funcs.h"
+#include "game/types.h"
+#include "game/var_funcs.h"
+#include "game/vec.h"
+
+extern "C" {
+extern const char D_089BBA68[1];
+extern const char D_089BBA8C[1];
+extern const char D_089BBA94[1];
+extern const char D_089BBA9C[1];
+extern const char D_089BBAA8[1];
+extern char D_089BBAE8[1];
+extern char D_089BBAEC[1];
+void Gfx_DrawSprite(float, float, float, float, float, int, int, int, int, int, int);
+}
+
+int DungeonMenu_IsBlockedByFlag3E(int arg0, int arg1)
+{
+    if ((((arg0 << 0x10) | arg1) == 0x10003) && (Flag_Get(0x3E) != 0)) {
+        return 1;
+    }
+    return 0;
+}
+
+int DungeonMenu_IsBlockedByFlag42(int arg0, int arg1)
+{
+    int r0 = Item_IsInFlag42List(arg0, arg1);
+    if (r0 == 0) {
+        return 0;
+    }
+    int r1 = Flag_Get(FLAG_ITEMS_LOCKED);
+    if (r1 == 0) {
+        return 0;
+    }
+    return 1;
+}
+
+void DungeonMenu_Open(void)
+{
+    float pos[4];
+    DungeonMenu *result;
+    DungeonMenu *s;
+    pos[0] = 240.0f;
+    pos[1] = 136.0f;
+    pos[2] = 0;
+    LayoutRes_Load(D_089BBA68, 0x31, (void *)1);
+    Mob_MoveRootParts((Script *)(void *)LayoutRes_Get(0x31, 1), (const Vec3A *)pos);
+    Mob_SetFrame((Script *)(void *)LayoutRes_Get(0x31, 1), 25);
+    Mob_SetPriority((Script *)(void *)LayoutRes_Get(0x31, 1), 5);
+    result = 0;
+    s = (DungeonMenu *)Mem_New(sizeof(DungeonMenu));
+    if (s) {
+        DungeonMenu_Ctor(s);
+        result = s;
+    }
+    g_DungeonMenu = result;
+    DungeonMenu_SetupMob(result);
+}
+
+struct C : Task {
+    int mob;
+};
+
+void DungeonMenu_Unload(void)
+{
+    if (((C *)g_DungeonMenu)) {
+        LayoutRes_Unload(0x31);
+        Mob_Delete((Mob *)((C *)g_DungeonMenu)->mob);
+        delete ((C *)g_DungeonMenu);
+        g_DungeonMenu = 0;
+    }
+}
+
+int DungeonMenu_Show(void)
+{
+    if (!g_DungeonMenu)
+        return 0;
+    Task_SetEnabled((Task *)g_DungeonMenu, 1);
+    int r = 1;
+    g_DungeonMenu->step = 0;
+    g_DungeonMenu->helpMode = g_DungeonMenu->tab = r;
+    g_DungeonMenu->tabCursor = 0;
+    MenuIndicator_Init((Layout *)&g_DungeonMenu->indicator);
+    Layout_SetPriority((Layout *)g_DungeonMenu->indicator, 0xB);
+    Layout_SetLayer((Layout *)g_DungeonMenu->indicator, 1);
+    return r;
+}
+
+void DungeonMenu_SetArea(int p0, int p1)
+{
+    if (g_DungeonMenu == 0) {
+        return;
+    }
+    g_DungeonMenu->area = p0;
+    g_DungeonMenu->f194 = p1;
+    return;
+}
+
+int DungeonMenu_Ctor(DungeonMenu *dungeonMenu)
+{
+    int param_1 = (int)dungeonMenu;
+    Task_Ctor((Task *)param_1, 0);
+    *(unsigned char **)(param_1 + 0x44) = (unsigned char *)&DungeonMenu_vtable;
+    Layout_Ctor((Layout *)(param_1 + 0x50));
+    ScrollBar_Ctor((ScrollBar *)(param_1 + 0x100));
+    *(unsigned int *)(param_1 + 0xb8) = 0;
+    *(unsigned int *)(param_1 + 400) = 0xffffffff;
+    *(unsigned int *)(param_1 + 0xb0) = 0;
+    return param_1;
+}
+
+void DungeonMenu_Dtor(DungeonMenu *dungeonMenu, int f)
+{
+    if (dungeonMenu) {
+        dungeonMenu->vtable = DungeonMenu_vtable;
+        ScrollBar_Dtor(dungeonMenu->scrollBar, 2);
+        Layout_Dtor((Layout *)dungeonMenu->indicator, 2);
+        Task_Dtor((Task *)dungeonMenu, 0);
+        if (f & 1)
+            Mem_Free(dungeonMenu);
+    }
+}
+
+struct DungeonMenuMob {
+    int flags;
+    int layout;
+    char p[0x14];
+    int *packs;
+};
+
+void DungeonMenu_SetupMob(DungeonMenu *dungeonMenu)
+{
+    dungeonMenu->mob = Mob_CreateOrFail(1, LayoutRes_Get(0x31, 1), -1, 0, 0);
+    *((DungeonMenuMob *)dungeonMenu->mob)->packs = 0x14;
+    LayoutMob_SetLayer((Mob *)((DungeonMenuMob *)dungeonMenu->mob), 1);
+    const char *names[9] = {
+        D_089BBA8C, D_089BBA94, D_089BBA9C, D_089BBAA8, D_089BBAB0, D_089BBABC, D_089BBAC8, D_089BBAD4, D_089BBAE0};
+    int tex[9] = {0x1340044, 0x134000C, 0x134000C, 0x1090001, 0x1340011, 0x1090000, 0x134000C, 0x1340016, 0x1090020};
+    for (int i = 0; i < 9; i++) {
+        int part = Mob_FindPart((Script *)(((DungeonMenuMob *)dungeonMenu->mob)->layout), names[i]);
+        if (part != -1) {
+            Mob_SetPartFrame((Script *)(((DungeonMenuMob *)dungeonMenu->mob)->layout), part, tex[i] >> 16);
+            Mob_SetPartImage((Script *)(((DungeonMenuMob *)dungeonMenu->mob)->layout), part, 0, tex[i]);
+        }
+    }
+    LayoutMob_ShowPartNamed((Mob *)((DungeonMenuMob *)dungeonMenu->mob), (int)D_089BBAE0, 0);
+    LayoutMob_ShowPartNamed((Mob *)((DungeonMenuMob *)dungeonMenu->mob), (int)D_089BBA8C, 0);
+    LayoutMob_ShowPartNamed((Mob *)((DungeonMenuMob *)dungeonMenu->mob), (int)D_089BBAD4, 0);
+    Task_AddChild((Task *)g_RootTask, (Task *)dungeonMenu);
+    Task_SetPriority((Task *)dungeonMenu, 7);
+    Task_SetEnabled((Task *)dungeonMenu, 0);
+}
+
+void DungeonMenu_Close(DungeonMenu *dungeonMenu)
+{
+    int p0 = (int)dungeonMenu;
+    MenuIndicator_Release((Layout *)(p0 + 80));
+    ScrollBar_Release((void *)(p0 + 256));
+    Task_SetEnabled((Task *)p0, 0);
+    GameState_Set(0);
+}
+
+struct Model;
+
+struct LayoutData {
+    int pad;
+    Model *model;
+};
+
+struct DungeonMenuLayout {
+    LayoutData *data;
+};
+
+struct Card {
+    char pad[0x48];
+    DungeonMenuLayout frame;
+    char pad1[4];
+    DungeonMenuLayout layout;
+    char pad2[0x74 - 0x54];
+    int iconCount;
+    char pad3[0x90 - 0x78];
+    Vec2A pos;
+    char gap[0x1C];
+    int mode;
+    char gap2[0x14];
+    int first;
+    char gap3[0x1C];
+    int second;
+    char gap4[8];
+    char label[4];
+
+    void tint(LayoutColor c)
+    {
+        for (int i = 0; i < iconCount; i++) {
+            Layout_SetPartAlpha((Layout *)&layout, i, c);
+        }
+    }
+};
+
+void DungeonMenu_Update(Card *card)
+{
+    DungeonMenu_UpdateOpen((DungeonMenu *)card);
+    MenuIndicator_Update((Layout *)&card->layout);
+    int part;
+    if ((part = Mob_FindPart((Script *)card->frame.data->model, D_089BBAE8)) != -1) {
+        int row = 0;
+        switch (card->mode) {
+        case 1:
+            row = card->first;
+            break;
+        case 2:
+            row = card->second;
+            break;
+        }
+        LayoutColor color = Mob_GetPartColor((Script *)card->frame.data->model, part);
+        card->tint(color);
+        Vec2A pos, at;
+        Mob_GetPartPos((Script *)card->frame.data->model, part, &pos);
+        at.x = pos.x;
+        at.y = pos.y + 21 * row;
+        card->pos = at;
+    }
+    Mob_Update((Mob *)card->frame.data);
+    Mob_UpdateParts((MobLayout *)card->frame.data->model, 0, 0, 0);
+    ScrollBar_Update((BarData *)card->label);
+    part = Mob_FindPart((Script *)card->frame.data->model, D_089BBABC);
+    if (part != -1) {
+        Vec2A pos, at;
+        LayoutColor labelColor = Mob_GetPartColor((Script *)card->frame.data->model, part);
+        Mob_GetPartPos((Script *)card->frame.data->model, part, &pos);
+        ScrollBar_SetAlpha((ScrollBar *)card->label, labelColor.rgba[3]);
+        at.x = pos.x + 353.0f;
+        at.y = pos.y + 1.0f;
+        ScrollBar_SetPos(card->label, &at);
+    }
+}
+
+void DungeonMenu_Draw(DungeonMenu *dungeonMenu)
+{
+    int m;
+    Mob_Draw(((Mob *)dungeonMenu->mob)->layout, 0.0f, 0.0f, 0);
+    m = dungeonMenu->tab;
+    if (m < 2) {
+        if (m > 0)
+            DungeonMenu_DrawItemList(dungeonMenu);
+    } else if (m < 3) {
+        DungeonMenu_DrawSkillList(dungeonMenu);
+    }
+    MenuIndicator_Draw((Layout *)dungeonMenu->indicator);
+    DungeonMenu_DrawHelp(dungeonMenu);
+}
+
+void DungeonMenu_DrawHelp(DungeonMenu *shop)
+{
+    int part = Mob_FindPart(((Mob *)shop->mob)->layout, D_089BBAEC);
+    if (part == -1)
+        return;
+    switch (shop->helpMode) {
+    case 1: {
+        ItemParam *item = (ItemParam *)Item_GetOwnedInCategory(shop->itemRow, 1, 0);
+        if (!item)
+            return;
+        DungeonMenu_DrawTextAtPart(shop, ((Mob *)shop->mob), -1, part, 0.0f, 0.0f, item->help, -1, 0);
+        break;
+    }
+    case 2: {
+        int id = Master_GetEquipSkill(Actor_FindByKind(0), shop->skillRow, 1);
+        DungeonMenu_DrawTextAtPart(shop, ((Mob *)shop->mob), -1, part, 0.0f, 0.0f, ChaData_Text4(id), -1, 0);
+        break;
+    }
+    }
+}
+
+typedef struct LayoutSlot {
+    int f0;
+    void *mob;
+} LayoutSlot;
+
+void DungeonMenu_ScrollList(DungeonMenu *screen, int index)
+{
+    int part = Mob_FindPart((Script *)(((LayoutSlot *)screen->mob)->mob), D_089BBAC8);
+    if (part != -1) {
+        Vec4 position;
+        position.x = 0.0f;
+        position.y = (float)(21 * index);
+        position.z = 0.0f;
+        Mob_SetPartOffset((Script *)(((LayoutSlot *)screen->mob)->mob), part, &position);
+    }
+}
+
+struct Entry {
+    char pad0[0x10];
+    int layer;
+    char pad14[0x24];
+    float x;
+    char pad3C[0x1C];
+    float y;
+    char pad5C[0x12B];
+    unsigned char alpha;
+    char pad188[0x58];
+};
+
+struct Table {
+    char pad0[0x88];
+    Entry *entries;
+};
+
+struct Owner {
+    int f0;
+    Table *table;
+};
+
+void DungeonMenu_DrawTextAtPart(
+    DungeonMenu *dungeonMenu, Mob *mob, int a, int index, float x, float y, const char *text, int rgb, int align)
+{
+    void *self = (void *)dungeonMenu;
+    Owner *owner = (Owner *)mob;
+    Entry *e = &owner->table->entries[index];
+    Text_Draw(x + e->x, y + (e->y + 8.0f), a, -1, text, align,
+        e->alpha << 24 | ((rgb >> 16) & 0xFF) << 16 | ((rgb >> 8) & 0xFF) << 8 | (rgb & 0xFF), 1.0f, 1.0f, 0, 0x200000,
+        1, e->layer, 0, 0);
+}
+
+int DungeonMenu_CanUseItem(DungeonMenu *dungeonMenu)
+{
+    ItemParam *r0 = (ItemParam *)Item_GetOwnedInCategory(dungeonMenu->itemRow, 0x1, 0);
+    if (r0 == 0) {
+        return 0;
+    }
+    int r1 = DungeonMenu_IsItemBlocked(dungeonMenu, r0->category, r0->id);
+    if (r1 != 0) {
+        return 0;
+    }
+    int r2 = DungeonMenu_CanApplyEffect(dungeonMenu, r0->effectOp, r0->target);
+    return r2;
+}
+
+int DungeonMenu_CanUseSkill(DungeonMenu *dungeonMenu, int id)
+{
+    void *actor = Actor_FindByKind(0);
+    int selected = dungeonMenu->skillRow;
+    void *skill;
+    int first, second;
+    if (id >= 0)
+        selected = id;
+    int one = 1;
+    skill = (void *)Master_GetEquipSkill((Actor *)actor, selected, 1);
+    if (DungeonMenu_IsSkillBlocked(dungeonMenu, (int)skill) == one)
+        return 0;
+    first = SkillData_Get0E((int)skill);
+    second = SkillData_Get0C((int)skill);
+    return DungeonMenu_CanApplyEffect(dungeonMenu, first, second);
+}
+
+int DungeonMenu_IsSkillBlocked(DungeonMenu *dungeonMenu, int a)
+{
+    return Skill_IsBlocked(a);
+}
+
+int DungeonMenu_IsItemBlocked(DungeonMenu *dungeonMenu, int a, int b)
+{
+    if (DungeonMenu_IsBlockedByFlag3E(a, b))
+        return 1;
+    if (DungeonMenu_IsBlockedByFlag42(a, b))
+        return 1;
+    return 0;
+}
+
+inline bool Hit(int i)
+{
+    return g_Pad.btn[i].pressed == 0;
+}
+
+inline void Play_(int id, bool c)
+{
+    Sound_PlaySeIndex((Sound *)g_Sound, id, c, 0, 0x7F, 0x40);
+}
+
+inline void Play(int id)
+{
+    Play_(id, false);
+}
+
+inline int Min(int a, int b)
+{
+    if (a < b)
+        return a;
+    return b;
+}
+
+void DungeonMenu_UpdateOpen(DungeonMenu *dungeonMenu)
+{
+    int n;
+    switch (dungeonMenu->step) {
+    case 0:
+        Play(0x21);
+        Mob_Play(((Mob *)g_DungeonMenu->mob), -1, 7, 0);
+        dungeonMenu->step = 1;
+        dungeonMenu->skillRow = dungeonMenu->tabCursor = 0;
+        dungeonMenu->skillCursor = 0;
+        dungeonMenu->skillCount = Player_GetSkillCount();
+        dungeonMenu->visibleSkills = 6;
+        dungeonMenu->visibleSkills = Min(dungeonMenu->skillCount, 6);
+        dungeonMenu->itemCursor = dungeonMenu->itemRow = 0;
+        dungeonMenu->itemCount = Item_CountOwnedInCategory(1);
+        dungeonMenu->visibleItems = 6;
+        n = dungeonMenu->itemCount;
+        dungeonMenu->visibleItems = Min(n, 6);
+        float w = 126.0f, h = n * 21;
+        ScrollBar_Setup(dungeonMenu->scrollBar, 0xFF92C928, 0xFF293E00, w, h, n);
+        ScrollBar_SetLayer((ScrollBar *)dungeonMenu->scrollBar, 1);
+        ScrollBar_SetPriority((ScrollBar *)dungeonMenu->scrollBar, 5);
+        ScrollBar_SetAdditive((ScrollBar *)dungeonMenu->scrollBar);
+        Shop_UpdateTabAndHelpIcons((Shop *)dungeonMenu);
+        DungeonMenu_ScrollList(dungeonMenu, 0);
+        dungeonMenu->listStep = 10;
+        break;
+    case 1:
+        if (((Mob *)dungeonMenu->mob)->flags & 2)
+            dungeonMenu->step = 10;
+        break;
+    case 10:
+        n = 0;
+        if (dungeonMenu->listStep == 10) {
+            if (Hit(10)) {
+                Play(5);
+                Mob_Play(((Mob *)dungeonMenu->mob), -1, 8, 0);
+                dungeonMenu->step = 20;
+            } else if (Hit(5) || Hit(6)) {
+                if (--dungeonMenu->tabCursor <= -1)
+                    dungeonMenu->tabCursor = 1;
+                n = 1;
+            } else if (Hit(3) || Hit(7)) {
+                if (++dungeonMenu->tabCursor > 1) {
+                    dungeonMenu->tabCursor = 0;
+                }
+                n = 1;
+            }
+            if (n) {
+                switch (dungeonMenu->tabCursor) {
+                case 0:
+                    dungeonMenu->helpMode = dungeonMenu->tab = 1;
+                    DungeonMenu_ScrollList(dungeonMenu, dungeonMenu->itemCursor);
+                    break;
+                case 1:
+                    dungeonMenu->tab = 2;
+                    dungeonMenu->helpMode = 2;
+                    DungeonMenu_ScrollList(dungeonMenu, dungeonMenu->skillCursor);
+                    break;
+                }
+                Shop_UpdateTabAndHelpIcons((Shop *)dungeonMenu);
+                Play(15);
+            }
+        }
+        switch (dungeonMenu->tab) {
+        case 1:
+            DungeonMenu_UpdateItemList(dungeonMenu);
+            break;
+        case 2:
+            DungeonMenu_UpdateSkillList(dungeonMenu);
+            break;
+        }
+        break;
+    case 20:
+        if (((Mob *)dungeonMenu->mob)->flags & 2)
+            DungeonMenu_Close(dungeonMenu);
+        break;
+    }
+}
+
+struct Item {
+    int a, b;
+};
+
+inline bool Held(int i)
+{
+    return g_Pad.btn[i].pressed == 0 || g_Pad.btn[i].pressed == 1;
+}
+
+inline void Play(int id, bool ch)
+{
+    Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, 0x7F, 0x40);
+}
+
+inline void Blink(DungeonMenu *s, int dir)
+{
+    if (dir < 0) {
+        if (s->itemRow == s->itemCount - 1)
+            ScrollBar_ToEnd((ScrollBar *)s->scrollBar);
+        else
+            ScrollBar_ScrollUp((ScrollBar *)s->scrollBar, 1);
+    } else {
+        if (s->itemRow == 0)
+            ScrollBar_ToTop((ScrollBar *)s->scrollBar);
+        else
+            ScrollBar_ScrollDown((ScrollBar *)s->scrollBar, 1);
+    }
+}
+
+void DungeonMenu_UpdateItemList(DungeonMenu *dungeonMenu)
+{
+    switch (dungeonMenu->listStep) {
+    case 10:
+        if (dungeonMenu->itemCount) {
+            int dir = 0;
+            int old = dungeonMenu->itemRow;
+            if (!Held(2) && !Held(4))
+                dungeonMenu->scrollFlags &= ~1;
+            if (Hit(9)) {
+                if (!DungeonMenu_CanUseItem(dungeonMenu)) {
+                    Play(7, true);
+                } else {
+                    Play(3, false);
+                    dungeonMenu->listStep = 30;
+                }
+            } else if (Pad_IsFastRepeat((PadRepeat *)&g_Pad, 2)) {
+                int fl = dungeonMenu->scrollFlags;
+                dungeonMenu->itemRow--;
+                int nf = 1 | fl;
+                if (dungeonMenu->itemRow <= -1) {
+                    if (fl & 1) {
+                        dungeonMenu->itemRow = 0;
+                        dungeonMenu->itemCursor = 0;
+                    } else {
+                        dungeonMenu->itemRow = dungeonMenu->itemCount - 1;
+                        dungeonMenu->itemCursor = dungeonMenu->visibleItems - 1;
+                    }
+                } else {
+                    dungeonMenu->itemCursor--;
+                    if (dungeonMenu->itemRow <= 0) {
+                        dungeonMenu->itemRow = 0;
+                        dungeonMenu->itemCursor = 0;
+                    } else {
+                        dungeonMenu->itemCursor = dungeonMenu->itemCursor < 1 ? 1 : dungeonMenu->itemCursor;
+                    }
+                }
+                dungeonMenu->scrollFlags = nf;
+                dir = -1;
+            } else if (Pad_IsFastRepeat((PadRepeat *)&g_Pad, 4)) {
+                dungeonMenu->itemRow++;
+                bool ov = dungeonMenu->itemRow >= dungeonMenu->itemCount;
+                int nf = dungeonMenu->scrollFlags | 1;
+                if (dungeonMenu->itemRow >= dungeonMenu->itemCount) {
+                    if (dungeonMenu->scrollFlags & 1) {
+                        dungeonMenu->itemRow = dungeonMenu->itemCount - 1;
+                        dungeonMenu->itemCursor = dungeonMenu->visibleItems - 1;
+                    } else {
+                        dungeonMenu->itemRow = 0;
+                        dungeonMenu->itemCursor = 0;
+                    }
+                } else {
+                    dungeonMenu->itemCursor++;
+                    if (dungeonMenu->itemRow >= dungeonMenu->itemCount - 1) {
+                        dungeonMenu->itemRow = dungeonMenu->itemCount - 1;
+                        dungeonMenu->itemCursor = dungeonMenu->visibleItems - 1;
+                    } else if (dungeonMenu->itemCursor >= dungeonMenu->visibleItems - 1) {
+                        dungeonMenu->itemCursor = dungeonMenu->visibleItems - 2;
+                    }
+                }
+                dungeonMenu->scrollFlags = nf;
+                dir = 1;
+            }
+            if (dir && old != dungeonMenu->itemRow) {
+                Blink(dungeonMenu, dir);
+                Play(2, true);
+                DungeonMenu_ScrollList(dungeonMenu, dungeonMenu->itemCursor);
+            }
+        } else if (Hit(9)) {
+            Play(7, true);
+        }
+        break;
+    case 30:
+        dungeonMenu->listStep = 31;
+        break;
+    case 31:
+        if (*((int *)dungeonMenu->mob) & 2) {
+            Item *item = (Item *)Item_GetOwnedInCategory(dungeonMenu->itemRow, 1, 0);
+            int ok = 1;
+            if (item) {
+                Actor *a = Actor_FindByKind(0);
+                if (a) {
+                    a->usedItemCategory = item->a;
+                    a->usedItemId = item->b;
+                    int v = (int)(0.5f * MotionSet_GetLength(a->motionSet, -1, 0x5DC));
+                    Actor_SetAction(a, ACTION_USE_ITEM, 1);
+                    if (v == 0)
+                        v = 45;
+                    ActorMgr_RequestHidden(a, v, 1);
+                }
+                if (((item->a << 16) | item->b) == 0x10003 && (Field_GetFlags() & 0x100000))
+                    ok = 0;
+                if (ok == 1) {
+                    Inventory_Add(item->a, item->b, -1);
+                    Var_CountItemUse(1);
+                }
+            }
+            DungeonMenu_Close(dungeonMenu);
+        }
+        break;
+    }
+}
+
+inline int Max0(int v)
+{
+    int r = 0;
+    if (v >= 0)
+        r = v;
+    return r;
+}
+
+inline void Set(Actor *a, void *sk)
+{
+    a->usedSkill = (int)sk;
+    if (a->partner)
+        a->partner->usedSkill = (int)sk;
+}
+
+inline void SetC(Actor *a, int c, void *sk)
+{
+    a->skillCost = c;
+    a->usedSkill = (int)sk;
+    if (a->partner)
+        a->partner->usedSkill = (int)sk;
+}
+
+void DungeonMenu_UpdateSkillList(DungeonMenu *dungeonMenu)
+{
+    switch (dungeonMenu->listStep) {
+    case 10: {
+        int count = dungeonMenu->skillCount;
+        int ok = Hit(9);
+        if (count) {
+            int moved = 0;
+            int prev = dungeonMenu->skillRow;
+            if (ok) {
+                if (DungeonMenu_CanUseSkill(dungeonMenu, -1)) {
+                    Actor *a = Actor_FindByKind(0);
+                    int cost = Skill_GetMpCost(Master_GetEquipSkill(a, dungeonMenu->skillRow, 1), a, 0);
+                    int have = Chara_GetMp(a);
+                    if (have < cost) {
+                        Play(7, true);
+                        break;
+                    }
+                    Play(3, false);
+                    dungeonMenu->listStep = 30;
+                } else {
+                    Play(7, true);
+                }
+            } else if (Hit(2)) {
+                if (--dungeonMenu->skillRow < 0) {
+                    dungeonMenu->skillRow = count - 1;
+                    dungeonMenu->skillCursor = dungeonMenu->visibleSkills - 1;
+                } else {
+                    dungeonMenu->skillCursor = Max0(--dungeonMenu->skillCursor);
+                }
+                moved = 1;
+            } else if (Hit(4)) {
+                if (++dungeonMenu->skillRow >= count) {
+                    dungeonMenu->skillRow = 0;
+                    dungeonMenu->skillCursor = 0;
+                } else {
+                    if (++dungeonMenu->skillCursor >= dungeonMenu->visibleSkills)
+                        dungeonMenu->skillCursor = dungeonMenu->visibleSkills - 1;
+                }
+                moved = 1;
+            }
+            if (moved && prev != dungeonMenu->skillRow) {
+                Play(2, true);
+                DungeonMenu_ScrollList(dungeonMenu, dungeonMenu->skillCursor);
+            }
+        } else if (ok) {
+            Play(7, true);
+        }
+        break;
+    }
+    case 30:
+        dungeonMenu->listStep = 31;
+        break;
+    case 31:
+        if (((Mob *)dungeonMenu->mob)->flags & 2) {
+            Actor *a = Actor_FindByKind(0);
+            void *sk = (void *)Master_GetEquipSkill(a, dungeonMenu->skillRow, 1);
+            int cost = Skill_GetMpCost((int)sk, a, 0);
+            if (!(Chara_GetMp(a) < cost) && a) {
+                Chara_AddMp(a, -cost);
+                a->usedSkill = (int)sk;
+                a->skillCost = cost;
+                if (a->partner)
+                    a->partner->usedSkill = (int)sk;
+                void *eff = a->motionSet;
+                int n = (int)(MotionSet_GetLength((MotionSet *)eff, -1, SkillData_Get18((int)sk)) * 0.5f);
+                if (n == 0)
+                    n = 45;
+                Actor_SetAction(a, ACTION_USE_SKILL, 1);
+                ActorMgr_RequestHidden(a, n, 1);
+            }
+            DungeonMenu_Close(dungeonMenu);
+        }
+        break;
+    }
+}
+
+struct DrawItemListItem {
+    int a, b;
+    char name[4];
+};
+
+void DungeonMenu_DrawItemList(DungeonMenu *dungeonMenu)
+{
+    LayoutColor c, c2;
+    int n;
+    Vec2A t, p, q;
+    int part;
+    int first = dungeonMenu->itemRow - dungeonMenu->itemCursor;
+    if (dungeonMenu->itemCount != 0) {
+        part = Mob_FindPart((((Mob *)dungeonMenu->mob)->layout), D_089BBAD4);
+        if (part == -1)
+            return;
+        c = Mob_GetPartColor(((Mob *)dungeonMenu->mob)->layout, part);
+        Mob_GetPartPos(((Mob *)dungeonMenu->mob)->layout, part, &t);
+        p.x = t.x + 8.0f;
+        p.y = t.y - 2.0f;
+        part = Mob_FindPart(((Mob *)dungeonMenu->mob)->layout, D_089BBB04);
+        if (part == -1)
+            return;
+        c2 = Mob_GetPartColor(((Mob *)dungeonMenu->mob)->layout, part);
+        Mob_GetPartPos(((Mob *)dungeonMenu->mob)->layout, part, &t);
+        q.x = t.x;
+        q.y = t.y;
+        int layer = Mob_GetPartPriority(((Mob *)dungeonMenu->mob)->layout, part);
+        TexRef *img1 = TexBank_GetImage(0x1340006);
+        TexRef *img2 = TexBank_GetImage(0x1340044);
+        part = Mob_FindPart(((Mob *)dungeonMenu->mob)->layout, D_089BBB0C);
+        if (part != -1) {
+            int normal = (c.rgba[3] << 24) | 0xF0F0F0;
+            int sel = (c.rgba[3] << 24) | 0x48300D;
+            int dis = (c.rgba[3] << 24) | 0x808080;
+            for (int i = 0; i < 6; i++) {
+                DrawItemListItem *e = (DrawItemListItem *)Item_GetOwnedInCategory(first + i, 1, &n);
+                if (e) {
+                    int col = normal;
+                    float dy = (float)(21 * i);
+                    if (i == dungeonMenu->itemCursor)
+                        col = sel;
+                    if (DungeonMenu_IsItemBlocked(dungeonMenu, e->a, e->b))
+                        col = dis;
+                    DungeonMenu_DrawTextAtPart(
+                        dungeonMenu, ((Mob *)dungeonMenu->mob), 15, part, 0.0f, dy, e->name, col, 0);
+                    Number_Draw(&p, n, 1, 1, col, 1, 15);
+                    if (img1) {
+                        float sx = 1.0f, sy = 1.0f, r = 0.0f;
+                        float px = q.x + (float)img1->halfWidth;
+                        float py = q.y + (float)img1->halfHeight + dy;
+                        Gfx_DrawSprite(px, py, sx, sy, r, c2.word, 0, 0, 0x1340006, 1, layer);
+                    }
+                    if (img2)
+                        Gfx_DrawSprite(q.x - 240.0f + 136.0f + 240.0f + 123.0f + (float)img2->halfWidth,
+                            q.y - 136.0f + 38.0f + 136.0f + -35.0f + 2.0f + (float)img2->halfHeight + dy, 1.0f, 1.0f,
+                            0.0f, col, 0, 0, 0x1340044, 1, layer);
+                    p.y += 21.0f;
+                }
+            }
+        }
+    } else {
+        part = Mob_FindPart((((Mob *)dungeonMenu->mob)->layout), D_089BBB0C);
+        if (part != -1)
+            DungeonMenu_DrawTextAtPart(
+                dungeonMenu, ((Mob *)dungeonMenu->mob), 15, part, 0.0f, 0.0f, D_089A7898, 0xFFF0F0F0, 16);
+    }
+    if (dungeonMenu->itemCount)
+        ScrollBar_Draw((ScrollBar *)dungeonMenu->scrollBar);
+}
+
+int DungeonMenu_CanApplyEffect(DungeonMenu *context, int mode, int target)
+{
+    int missing = 0;
+    Actor *actors[2] = {0, 0};
+    Actor *first = Actor_FindByKind(0);
+    int res = 1;
+    Actor *second = Actor_FindByKind(1);
+    int i, stop = 0;
+    switch (mode) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 7:
+    case 8:
+        switch (target) {
+        case 0:
+            actors[0] = first;
+            break;
+        case 2:
+            actors[0] = first;
+            actors[1] = second;
+            break;
+        case 1:
+            actors[0] = second;
+            break;
+        }
+        break;
+    case 6:
+        return res;
+    default:
+        return res;
+    }
+
+    for (i = 0; i < 2; i++) {
+        if (!actors[i])
+            continue;
+        switch (mode) {
+        case 0:
+        case 1:
+        case 7:
+            if (Chara_GetHp(actors[i]) < Chara_GetMaxHp(actors[i]))
+                missing++;
+            break;
+        case 2:
+        case 3:
+            if (Chara_GetMp(actors[i]) < Chara_GetMaxMp(actors[i]))
+                missing++;
+            break;
+        case 4:
+        case 5:
+        case 8:
+            if (Chara_GetHp(actors[i]) < Chara_GetMaxHp(actors[i]))
+                missing++;
+            if (Chara_GetMp(actors[i]) < Chara_GetMaxMp(actors[i]))
+                missing++;
+            break;
+        }
+    }
+    if (missing) {
+        return res;
+    }
+    return 0;
+end:
+    return res;
+}

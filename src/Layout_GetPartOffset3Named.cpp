@@ -1,6 +1,0 @@
-#include "game/layout_funcs.h"
-
-int Layout_GetPartOffset3Named(Layout *layout, const char *name, Vec3W *offset)
-{
-    return Layout_GetPartOffset3(layout, Layout_FindPart(layout, name), offset);
-}

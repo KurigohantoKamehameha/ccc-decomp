@@ -25,13 +25,13 @@ None of these are distributed here.
 | CRI middleware | Sony psp-gcc 1.3.1 / 1.7.1 (GCC 3.3.3), or the open GCC 3.3.3 build in `tools/gcc33` | `-O2 -G0` |
 | libc, libm, libgu and other SDK code | SNC or GCC, per library (see [NOTES.md](NOTES.md)) | |
 
-`symbols/matches.tsv` records the address, compiler and flags of every matched source.
+`symbols/matches.tsv` records the address, compiler and flags of every matched function; a file with several functions has one line for each.
 
 ## Folders
 
 | Path | Contents |
 |---|---|
-| `src/` | Matched sources. Game code is at the top level, libraries in `cri`, `libc`, `libgcc`, `gu` and `libs`, functions using the vector unit in `vfpu` |
+| `src/` | Matched sources. Game code has one folder per system (`actor`, `battle`, `menu`, ...) and one file per module, its functions in address order; a function that only matches alone has its own file next to it. Libraries are in `cri`, `libc`, `libgcc`, `gu` and `libs`, functions using the vector unit in `vfpu` |
 | `include/game/` | Shared headers. Unknown fields keep their offset as name (`f324`) until they are identified |
 | `symbols/` | Names, merged function tails, module evidence and `matches.tsv` |
 | `ccc.yaml` | [splat](https://github.com/ethteck/splat) configuration of the game module |
@@ -43,13 +43,15 @@ None of these are distributed here.
 |---|---|
 | `split.sh`, `relocate.py`, `fix_asm.py` | Split the EBOOT into assembly |
 | `build.py` | Assemble, link and compare with the original |
-| `verify_src.py`, `verify_changed.py` | Recompile sources and compare them, all or only the changed ones |
+| `verify_changed.py` | Recompile the changed sources and everything that includes a changed header, and compare code, jump tables and constants; `--since REF` for more commits, `--all` for all game code |
+| `verify_src.py` | Recompile the sources with one set of flags |
 | `adopt_decls.py game/X_funcs.h --base game/X.h` | Replaces the prototypes declared inside sources by a shared function header, adjusts definitions and casts, and writes only exact matches |
 | `name_constants.py game/X.h PATTERN` | Replace numbers by the names in a header of `#define`s, only at the places the pattern points at |
 | `format.py FILES` or `--range LO HI` | Format with clang-format (`pip install clang-format`), writing only exact matches; `--check` only reports |
-| `readability.py` | Count what still makes the sources hard to read, per packet of [READABILITY.md](READABILITY.md), module or file |
+| `readability.py` | Count what still makes the sources hard to read, per folder or with `--by file` per file |
 | `draft_funcs.py X --base game/x.h` | Draft the shared function header of a module, with the versions its callers declare |
-| `rewrite.py DRAFTS` | Replace whole sources by new versions (with `<<<a\|\|\|b>>>` variants), only where they still match |
+| `rewrite.py DRAFTS` | Replace functions by new versions (`//== FunctionName`, with `<<<a\|\|\|b>>>` variants), only where they still match |
+| `join_module.py --again MODULE` | Add functions that have their own file to the file of their module, where they match there; folders and file names are in `symbols/folders.tsv` |
 | `insdiff.py NAME FILE C\|CPP` | Like `sdiff.py`, but aligned: shows only the instructions that really differ |
 | `verify_headers.py game/X.h` | Recompile every source that includes a header |
 | `guard.py` | Reject fake matches, long or block comments and "alloc" names |

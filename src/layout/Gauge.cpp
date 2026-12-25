@@ -1,0 +1,98 @@
+#include "game/gauge.h"
+#include "game/gauge_funcs.h"
+#include "game/gfx_vertex.h"
+#include "game/libc_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/vec.h"
+
+extern "C" {
+extern const TexColorVertex g_GaugeQuad[4];
+extern void Gfx_DrawPoly(TexColorVertex *, float, float, float, int, int, int, int, int);
+}
+
+Gauge *Gauge_Ctor(Gauge *gauge)
+{
+    gauge->x = 0.0f;
+    gauge->y = 0.0f;
+    gauge->width = 1.0f;
+    gauge->height = 1.0f;
+    gauge->rate = 1.0f;
+    gauge->image = -1;
+    gauge->layer = 0;
+    gauge->priority = 0;
+    gauge->color = -1;
+    return gauge;
+}
+
+void Gauge_Dtor(int p0, int p1)
+{
+    if (p0 == 0) {
+        return;
+    }
+    Gauge_Release((void *)p0);
+    if ((p1 & 1) == 0) {
+        return;
+    }
+    Mem_Free((void *)(p0));
+}
+
+void Gauge_Setup(Gauge *gauge, const Vec2W *v, Vec2A *src, int a, int layer, int priority, float f)
+{
+    Gauge_SetImage(gauge, a);
+    Gauge_SetRate(gauge, f);
+    Gauge_SetPos(gauge, (const Pos2W *)src);
+    (*(Vec2W *)&gauge->width) = *v;
+    gauge->layer = layer;
+    gauge->priority = priority;
+}
+
+void Gauge_Release(void *arg0)
+{
+}
+
+void Gauge_SetImage(Gauge *gauge, int image)
+{
+    gauge->image = image;
+}
+
+struct T {
+    float x, y;
+    int a, b;
+};
+
+void Gauge_SetPos(Gauge *gauge, const Pos2W *pos2W)
+{
+    T *d = (T *)gauge;
+    const T *s = (const T *)pos2W;
+    *d = *s;
+}
+
+void Gauge_SetColor(Gauge *gauge, int color)
+{
+    gauge->color = color;
+}
+
+template <class T> inline T Clamp(const T &v, const T &lo, const T &hi)
+{
+    return v >= lo ? (hi < v ? hi : v) : lo;
+}
+
+void Gauge_SetRate(Gauge *gauge, float v)
+{
+    gauge->rate = Clamp<float>(v, 0.0f, 1.0f);
+}
+
+void Gauge_Draw(Gauge *gauge)
+{
+    TexColorVertex q[4];
+    memcpy(q, g_GaugeQuad, sizeof(q));
+    q[0].color = gauge->color;
+    q[0].y = gauge->height;
+    q[1].color = gauge->color;
+    q[1].x = (gauge->width * gauge->rate);
+    q[1].y = gauge->height;
+    q[2].color = gauge->color;
+    q[3].color = gauge->color;
+    q[3].x = (gauge->width * gauge->rate);
+    Gfx_DrawPoly(q, gauge->x, gauge->y, gauge->y, 0, 0, gauge->image, gauge->layer, gauge->priority);
+}

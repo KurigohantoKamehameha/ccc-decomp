@@ -1,0 +1,44 @@
+#include "game/file_buf_funcs.h"
+#include "game/file_buffer.h"
+#include "game/file_ref.h"
+#include "game/file_ref_funcs.h"
+#include "game/mem_funcs.h"
+
+FileRef *FileBuf_Ctor(FileRef *ref)
+{
+    ref->data = 0;
+    ref->size = 0;
+    ref->flags = 0;
+    return ref;
+}
+
+void FileBuf_Dtor(int p0, int p1)
+{
+    if (p0 == 0) {
+        return;
+    }
+    FileBuf_Release((FileBuffer *)p0);
+    if ((p1 & 1) == 0) {
+        return;
+    }
+    Mem_Free((void *)(p0));
+}
+
+void FileBuf_Load(FileRef *ref, int name)
+{
+    if (!(ref->data != 0)) {
+        FileRef_Load(name, ref, (int)((char *)&ref->size));
+        ref->flags = (ref->flags | 1);
+    }
+}
+
+void FileBuf_Release(FileBuffer *buf)
+{
+    if (buf->data != 0) {
+        int flags = buf->flags;
+        if (flags & 1) {
+            buf->flags = flags & ~1;
+            FileRef_Free((FileRef *)buf);
+        }
+    }
+}

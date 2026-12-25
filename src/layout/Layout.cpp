@@ -1,0 +1,1740 @@
+#include "game/layout.h"
+#include "game/gfx_cmd_funcs.h"
+#include "game/gfx_vertex.h"
+#include "game/layout_bind_funcs.h"
+#include "game/layout_funcs.h"
+#include "game/layout_globals.h"
+#include "game/layout_mob_funcs.h"
+#include "game/layout_part_funcs.h"
+#include "game/layout_res_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/mob.h"
+#include "game/mob_funcs.h"
+#include "game/mob_layout.h"
+#include "game/mob_part.h"
+#include "game/tex_bank_funcs.h"
+#include "game/tex_ref.h"
+#include "game/vec.h"
+#include "game/vec_copy.h"
+#include "game/vfpu_funcs.h"
+
+extern "C" {
+void *__vec_new(void *, int, int, void *);
+extern void __vec_delete(void *, int, int, void *, int, int);
+extern void Text_DrawFormatted(float, float, int, int, int, int, int, int, const char *, int, unsigned int, int, float,
+    float, unsigned int, int, unsigned int, int, int);
+extern unsigned int D_08A2935C;
+extern unsigned int g_PartResetMatrix;
+extern int Layout_DrawPart(MobLayout *o, MobPart *e, int color, int no, float x, float y);
+int Layout_DrawPartA(MobLayout *, MobPart *, int, int, float, float);
+int Gfx_DrawPoly(float, float, TexColorVertex *, int, int, int, int, int);
+int Gfx_DrawTriangle(float, float, TexColorVertex *, int, int, int, int, int);
+int Layout_DrawPartB(MobLayout *, MobPart *, int, int, float, float);
+extern int Layout_DrawPartB(MobLayout *mobLayout, MobPart *mobPart, int color, int no, float x, float y);
+extern int Layout_DrawPartA(MobLayout *mobLayout, MobPart *mobPart, int color, int no, float x, float y);
+int Layout_DrawPart(MobLayout *, MobPart *, int, int, float, float);
+int Gfx_DrawTiledImage(float, float, TexColorVertex *, int, int, int, int, int);
+void Gfx_SetRecolorMode3(void);
+void Gfx_SetRecolorMode2(void);
+void Gfx_ClearRecolorMode(void);
+void Gfx_SetRecolorMode1(void);
+}
+
+struct Color;
+extern "C" {
+void Layout_ReadPartPosColor(Layout *layout, int part, void *pos, Color *color)
+{
+    unsigned int uVar1;
+
+    Layout_ReadPartPos3(layout, part, (Vec4 *)pos);
+    uVar1 = Layout_GetPartColor(layout, part).word;
+    *((unsigned int *)color) = uVar1;
+    return;
+}
+}
+
+extern Layout *Layout_Ctor(Layout *layout)
+{
+    Layout_Init(layout);
+    return layout;
+}
+
+extern void Layout_Dtor(Layout *layout, int flags)
+{
+    if (!layout)
+        return;
+    Layout_Delete(layout, 2);
+    if (flags & 1)
+        Mem_Free(layout);
+}
+
+Layout *Layout_Init(Layout *layout)
+{
+    layout->mob = 0;
+    layout->flags = 0;
+    layout->motion = -1;
+    layout->resourceId = -1;
+    layout->packId = -1;
+    layout->imageBank = -1;
+    layout->motionFrames = 0;
+    layout->parts = 0;
+    layout->binds = 0;
+    layout->partCount = 0;
+    layout->step = 0;
+    layout->f2C = -1;
+    layout->fade = 0.0f;
+    layout->fadeStep = 0.0f;
+    layout->pos.x = 0.0f;
+    layout->pos.y = 0.0f;
+    layout->shared = 1;
+    return layout;
+}
+
+extern void Layout_Delete(Layout *layout, int flags)
+{
+    if (!layout)
+        return;
+    Layout_Release(layout);
+    if (flags & 1)
+        Mem_Free(layout);
+}
+
+void Layout_Setup(Layout *layout, int id, int packId, int bank, unsigned char reset, unsigned char shared)
+{
+    Layout_Release(layout);
+    Script *script = LayoutRes_GetScript(id, bank, reset, shared);
+    if (!script)
+        return;
+    if (shared == 1) {
+        if (!Layout_CreateMob(layout, id, packId))
+            return;
+    } else {
+        if (!Layout_CreateMobFromScript(layout, script, packId))
+            return;
+    }
+    layout->resourceId = id;
+    layout->resourceId = id;
+    layout->packId = packId;
+    layout->imageBank = bank;
+    layout->shared = shared;
+    if (layout->mob)
+        layout->step = layout->mob->step;
+    layout->partCount = Mob_GetPartCount(layout->mob->layout);
+    if (layout->partCount <= 0)
+        return;
+    layout->parts = (LayoutPart *)__vec_new(0, layout->partCount, sizeof(LayoutPart), (void *)LayoutPart_Ctor);
+    if (layout->parts) {
+        for (int i = 0; i < layout->partCount; i++) {
+            layout->parts[i].alphaStep = 0x20;
+            Pos3W z(0.0f, 0.0f, 0.0f);
+            *(Pos3W *)&layout->parts[i] = z;
+            layout->parts[i].image = Mob_GetPartImage(layout->mob->layout, i, Layout_GetLayer(layout));
+            layout->parts[i].flags = 0;
+            layout->parts[i].maxAlpha = 0xFF;
+            layout->parts[i].minAlpha = 0;
+        }
+    }
+    layout->binds = (LayoutBind *)__vec_new(0, layout->partCount, sizeof(LayoutBind), (void *)LayoutBind_Ctor);
+    if (layout->binds) {
+        for (int i = 0; layout->partCount > i; ++i) {
+            LayoutBind *b = layout->binds + i;
+            b->first = -1;
+            b->kind = b->second = -1;
+        }
+    }
+}
+
+int Layout_Release(Layout *layout)
+{
+    if (!layout->shared)
+        Layout_ReturnScript(layout, layout->resourceId);
+    layout->imageBank = -1;
+    layout->packId = -1;
+    layout->resourceId = -1;
+    if (layout->binds) {
+        __vec_delete(layout->binds, -1, sizeof(LayoutBind), 0, 1, 0);
+        layout->binds = 0;
+    }
+    if (layout->parts) {
+        __vec_delete(layout->parts, -1, sizeof(LayoutPart), 0, 1, 0);
+        layout->parts = 0;
+    }
+    return Layout_DeleteMob(layout);
+}
+
+extern int Layout_SetImageBank(Layout *layout, int bank)
+{
+    return Layout_SetScriptFrame(layout, bank);
+}
+
+template <class T> struct R {
+    T *p;
+
+    R(T *q) : p(q) {}
+};
+
+extern void Layout_SetVar(Layout *layout, int var, int value)
+{
+    if (var >= 0) {
+        LayoutRes *res = LayoutRes_Find(layout->resourceId);
+        if (res) {
+            R<LayoutRes> saved(res);
+            int ok = LayoutRes_CreateVars(res);
+            res = saved.p;
+            if (ok)
+                Mob_SetVar(res, var, value);
+        }
+    }
+}
+
+void Layout_Draw(Layout *layout)
+{
+    if (Layout_HasFlags(layout, g_LayoutHidden) != 1)
+        LayoutMob_Draw(layout->mob, layout->pos.x, layout->pos.y);
+}
+
+void Layout_PlayMotion(Layout *layout, int motion, unsigned char restart, unsigned char loop)
+{
+    Mob *mob = layout->mob;
+    if (mob) {
+        mob->flags &= ~1u;
+        if (restart || layout->motion != motion) {
+            layout->motion = motion;
+            if (motion >= 0) {
+                int count = Layout_GetMobFlags(layout);
+                Mob *current = layout->mob;
+                layout->motionFrames = count;
+                Mob_Play(current, -1, ((volatile Layout *)layout)->motion, loop != 0);
+            }
+        }
+    }
+}
+
+void Layout_TryPlayMotion(Layout *layout, int motion, unsigned char restart, unsigned char loop)
+{
+    if (layout->mob) {
+        Layout_PlayMotion(layout, motion, restart, loop);
+        layout->mob->flags |= 1;
+    }
+}
+
+extern int Layout_IsPlaying(Layout *layout)
+{
+    if (!layout->mob)
+        return 0;
+    if (layout->mob->flags & 2)
+        return 0;
+    return 1;
+}
+
+extern int Layout_IsPlayingMotion(Layout *layout, int motion)
+{
+    if (motion == layout->motion)
+        return Layout_IsPlaying(layout);
+    return 0;
+}
+
+extern int Layout_IsMotionStop(Layout *layout)
+{
+    if (!layout->mob)
+        return 0;
+    if (!(layout->mob->flags & 2))
+        return 0;
+    return 1;
+}
+
+extern int Layout_IsMotionStopAt(Layout *layout, int motion)
+{
+    if (motion == layout->motion)
+        return Layout_IsMotionStop(layout);
+    return 0;
+}
+
+extern int Layout_GetFrame(Layout *layout)
+{
+    if (!layout->mob)
+        return 0;
+    return layout->mob->time / 256;
+}
+
+extern int Layout_GetMobFlags(Layout *layout)
+{
+    return Mob_GetFlags(layout->mob);
+}
+
+extern void Layout_SkipToEnd(Layout *layout)
+{
+    if (!layout->mob)
+        return;
+    Mob_SetTime(layout->mob, -1);
+}
+
+extern void Layout_ReverseMotion(Layout *layout)
+{
+    layout->mob->flags ^= 0x20;
+    layout->mob->flags &= ~2;
+}
+
+extern void Layout_SetStep(Layout *layout, int step)
+{
+    if (layout->mob)
+        layout->mob->step = step;
+}
+
+extern void Layout_ResetStep(Layout *layout)
+{
+    if (!layout->mob)
+        return;
+    layout->mob->step = layout->step;
+}
+
+void Layout_ShowPartImageNamed(Layout *layout, const char *name, unsigned char show)
+{
+    Layout_ShowPartImage(layout, Layout_FindPart(layout, name), show);
+}
+
+void Layout_ShowPartNamed(Layout *layout, const char *name, unsigned char show)
+{
+    Layout_ShowPart(layout, Layout_FindPart(layout, name), show);
+}
+
+extern int Layout_SetPart(Layout *layout, int part, int image)
+{
+    if (part < 0)
+        return 0;
+    return Layout_SetMobPart(layout, part, image);
+}
+
+int Layout_SetPartNamed(Layout *layout, const char *name, int image)
+{
+    return Layout_SetPart(layout, Layout_FindPart(layout, name), image);
+}
+
+extern int Layout_SetPartSlot(Layout *layout, int part, int image, int index)
+{
+    if (part < 0)
+        return 0;
+    return Layout_SetMobPartSlot(layout, part, image, index);
+}
+
+int Layout_SetPartSlotNamed(Layout *layout, const char *name, int image, int index)
+{
+    return Layout_SetPartSlot(layout, Layout_FindPart(layout, name), image, index);
+}
+
+extern int Layout_ClearPartImage(Layout *layout, int part)
+{
+    if (part < 0)
+        return 0;
+    Layout_SetMobPartImage(layout, part, -1);
+    return 1;
+}
+
+int Layout_ClearPartImageNamed(Layout *layout, const char *name)
+{
+    return Layout_ClearPartImage(layout, Layout_FindPart(layout, name));
+}
+
+extern int Layout_SetPartImage(Layout *layout, int part, int image)
+{
+    if (part < 0)
+        return 0;
+    Layout_SetMobPartImage(layout, part, image);
+    return 1;
+}
+
+int Layout_SetPartImageNamed(Layout *layout, const char *name, int image)
+{
+    return Layout_SetPartImage(layout, Layout_FindPart(layout, name), image);
+}
+
+extern int Layout_GetPartImage(Layout *layout, int part, int *image)
+{
+    if (part < 0)
+        return 0;
+    return LayoutMob_GetPartImage(layout->mob, part, image);
+}
+
+int Layout_GetPartImageNamed(Layout *layout, const char *name, int *image)
+{
+    return Layout_GetPartImage(layout, Layout_FindPart(layout, name), image);
+}
+
+extern int Layout_SetPartOffset(Layout *layout, int part, const Vec2 *offset)
+{
+    Vec3W v;
+    v.x = offset->x;
+    v.y = offset->y;
+    v.z = 0.0f;
+    return Layout_SetPartOffset3(layout, part, &v);
+}
+
+int Layout_SetPartOffsetNamed(Layout *layout, const char *name, const Vec2 *offset)
+{
+    int part = Layout_FindPart(layout, name);
+    if (part < 0)
+        return 0;
+    return Layout_SetPartOffset(layout, part, offset);
+}
+
+extern int Layout_SetPartOffset3(Layout *layout, int part, const Vec3W *offset)
+{
+    LayoutPart *p = Layout_GetPartInfo(layout, part);
+    if (!p)
+        return 0;
+    *(Vec3W *)p = *offset;
+    Mob_SetPartOffset(layout->mob->layout, part, offset);
+    Layout_SetPartFlags(layout, part, g_PartOffset);
+    return 1;
+}
+
+int Layout_GetPartOffset3Named(Layout *layout, const char *name, Vec3W *offset)
+{
+    return Layout_GetPartOffset3(layout, Layout_FindPart(layout, name), offset);
+}
+
+int Layout_GetPartOffset3(Layout *layout, int part, Vec3W *offset)
+{
+    LayoutPart *p = Layout_GetPartInfo(layout, part);
+    if (p) {
+        *offset = *(Vec3W *)p;
+        return 1;
+    }
+    return 0;
+}
+
+void Layout_ResetPartOffsetNamed(Layout *layout, const char *name)
+{
+    Layout_ResetPartOffset(layout, Layout_FindPart(layout, name));
+}
+
+void Layout_ResetPartOffset(Layout *layout, int part)
+{
+    Vec3W v;
+    v.x = 0.0f;
+    v.y = 0.0f;
+    v.z = 0.0f;
+    Layout_SetPartOffset3(layout, part, &v);
+    Layout_ClearPartFlags(layout, part, g_PartOffset);
+}
+
+extern void Layout_SetAllPartOffsets(Layout *layout, const Vec2 *offset)
+{
+    int i;
+    if (!layout->parts)
+        return;
+    for (i = 0; i < layout->partCount; i++)
+        Layout_SetPartOffset(layout, i, offset);
+}
+
+void Layout_SetPartFlagsNamed(Layout *layout, const char *name, unsigned int flags)
+{
+    Layout_SetPartFlags(layout, Layout_FindPart(layout, name), flags);
+}
+
+extern int Layout_HasPartFlags(Layout *layout, int part, unsigned int flags)
+{
+    LayoutPart *p = Layout_GetPartInfoConst(layout, part);
+    if (!p)
+        return 0;
+    return (p->flags & flags) != 0;
+}
+
+extern void Layout_ReadPartPos3(Layout *layout, int part, Vec4 *pos)
+{
+    if (!layout->mob)
+        return;
+    if (part < 0)
+        return;
+    Mob_GetPartPos(layout->mob->layout, part, pos);
+}
+
+extern void Layout_GetPartPos3(Layout *layout, int part, Vec4 *pos)
+{
+    if (!layout->mob)
+        return;
+    if (part < 0)
+        return;
+    Mob_GetPartPos(layout->mob->layout, part, pos);
+}
+
+void Layout_GetPartPos(Layout *layout, int part, Vec2 *pos)
+{
+    Vec4 v;
+    if (!layout->mob || part < 0)
+        return;
+    Layout_ReadPartPos3(layout, part, &v);
+    pos->x = v.x;
+    pos->y = v.y;
+}
+
+extern void Layout_SetPartPos(Layout *layout, int part, const Vec2 *pos)
+{
+    Vec4 v;
+    v.x = pos->x;
+    v.y = pos->y;
+    v.z = 0.0f;
+    Layout_SetPartPos3(layout, part, &v);
+}
+
+extern void Layout_SetPartPos3(Layout *layout, int part, const Vec4 *pos)
+{
+    if (!layout->mob)
+        return;
+    Mob_SetPartPos(layout->mob->layout, part, pos);
+}
+
+void Layout_BindSwapX(Layout *layout, int first, int second)
+{
+    if (layout->mob && first >= 0 && second >= 0) {
+        LayoutBind *b = Layout_FindFreeBind(layout);
+        if (b) {
+            b->first = first;
+            b->second = second;
+            b->kind = 0;
+        }
+    }
+}
+
+extern void Layout_BindSwapMatrix(Layout *layout, int first, int second)
+{
+    if (layout->mob && first >= 0 && second >= 0) {
+        LayoutBind *b = Layout_FindFreeBind(layout);
+        if (b) {
+            b->first = first;
+            b->second = second;
+            b->kind = 2;
+        }
+    }
+}
+
+extern void Layout_BindSwapAlpha(Layout *layout, int first, int second)
+{
+    if (layout->mob && first >= 0 && second >= 0) {
+        LayoutBind *b = Layout_FindFreeBind(layout);
+        if (b) {
+            b->first = first;
+            b->second = second;
+            b->kind = 3;
+        }
+    }
+}
+
+void Layout_ResetParts(Layout *layout)
+{
+    if (!layout->binds)
+        return;
+    memset(layout->binds, -1, layout->partCount * sizeof(LayoutBind));
+}
+
+LayoutColor Layout_GetPartColor(Layout *layout, int part)
+{
+    Mob *mob = layout->mob;
+    if (mob && part >= 0 && layout->motion >= 0)
+        return Mob_GetPartColor(mob->layout, part);
+    {
+        LayoutColor none;
+        none.word = 0;
+        return none;
+    }
+}
+
+LayoutColor Layout_GetPartColorNamed(Layout *layout, const char *name)
+{
+    return Layout_GetPartColor(layout, Layout_FindPart(layout, name));
+}
+
+extern void Layout_SetPartColor(Layout *layout, int part, LayoutColor color)
+{
+    Mob *mob = layout->mob;
+    if (mob)
+        Mob_SetPartColor(mob->layout, part, color);
+}
+
+void Layout_SetPartColorNamed(Layout *layout, const char *name, LayoutColor color)
+{
+    Layout_SetPartColor(layout, Layout_FindPart(layout, name), color);
+}
+
+void Layout_SetPartRgb(Layout *layout, int part, LayoutColor rgb)
+{
+    if (part >= 0) {
+        LayoutColor color = Layout_GetPartColor(layout, part);
+        color.rgba[0] = rgb.rgba[0];
+        color.rgba[1] = rgb.rgba[1];
+        color.rgba[2] = rgb.rgba[2];
+        Layout_SetPartColor(layout, part, color);
+    }
+}
+
+void Layout_SetPartRgbNamed(Layout *layout, const char *name, LayoutColor rgb)
+{
+    Layout_SetPartRgb(layout, Layout_FindPart(layout, name), rgb);
+}
+
+void Layout_SetPartAlpha(Layout *layout, int part, LayoutColor alpha)
+{
+    if (layout->mob) {
+        LayoutColor color = Layout_GetPartColor(layout, part);
+        color.rgba[3] = alpha.rgba[3];
+        Layout_SetPartColor(layout, part, color);
+    }
+}
+
+void Layout_SetPartAlphaNamed(Layout *layout, const char *name, LayoutColor alpha)
+{
+    Layout_SetPartAlpha(layout, Layout_FindPart(layout, name), alpha);
+}
+
+void Layout_MulPartAlpha(Layout *layout, int part, LayoutColor alpha)
+{
+    if (layout->mob) {
+        LayoutColor color = Layout_GetPartColor(layout, part);
+        float target = alpha.rgba[3];
+        float current = color.rgba[3];
+        current /= 255.0f;
+        target /= 255.0f;
+        color.rgba[3] = (unsigned char)(int)(current * target * 255.0f);
+        Layout_SetPartColor(layout, part, color);
+    }
+}
+
+void Layout_OverridePartRgb(Layout *layout, int part, LayoutColor target)
+{
+    LayoutPart *p = Layout_GetPartInfo(layout, part);
+    if (p) {
+        unsigned int next = target.word;
+        LayoutColor old = Layout_GetPartColor(layout, part);
+        *(unsigned int *)&p->startColor = old.word;
+        *(unsigned int *)&p->targetColor = next;
+        Layout_SetPartFlags(layout, part, g_PartOverrideRgb);
+    }
+}
+
+LayoutColor Layout_GetPartRgbOverride(Layout *layout, int part)
+{
+    LayoutColor color = {0};
+    if (!Layout_HasPartFlags(layout, part, g_PartOverrideRgb))
+        return color;
+    LayoutPart *p = Layout_GetPartInfoConst(layout, part);
+    if (!p)
+        return color;
+    color = p->targetColor;
+    return color;
+}
+
+void Layout_OverridePartColor(Layout *layout, int part, LayoutColor target)
+{
+    LayoutPart *p = Layout_GetPartInfo(layout, part);
+    if (p) {
+        unsigned int next = target.word;
+        LayoutColor old = Layout_GetPartColor(layout, part);
+        *(unsigned int *)&p->startColor = old.word;
+        *(unsigned int *)&p->targetColor = next;
+        Layout_SetPartFlags(layout, part, g_PartOverrideColor);
+    }
+}
+
+void Layout_OverridePartColorNamed(Layout *layout, const char *name, LayoutColor target)
+{
+    Layout_OverridePartColor(layout, Layout_FindPart(layout, name), target);
+}
+
+extern void Layout_ClearPartColorOverride(Layout *layout, int part)
+{
+    if (!Layout_GetPartInfo(layout, part))
+        return;
+    Layout_ClearPartFlags(layout, part, g_PartOverrideColor);
+}
+
+void Layout_ClearPartColorOverrideNamed(Layout *layout, const char *name)
+{
+    Layout_ClearPartColorOverride(layout, Layout_FindPart(layout, name));
+}
+
+extern void Layout_SetPartPulseStep(Layout *layout, int part, int step)
+{
+    LayoutPart *p = Layout_GetPartInfo(layout, part);
+    if (p) {
+        unsigned int n = abs(step);
+        n &= 0xFF;
+        if (p->alphaStep < 0)
+            n = -n;
+        p->alphaStep = n;
+    }
+}
+
+void Layout_SetPartPulseStepNamed(Layout *layout, const char *name, int step)
+{
+    Layout_SetPartPulseStep(layout, Layout_FindPart(layout, name), step);
+}
+
+static inline float Clamp(const float &value, const float &minimum, const float &maximum)
+{
+    float result = minimum;
+    if (minimum <= value) {
+        result = maximum < value ? maximum : value;
+    }
+    return result;
+}
+
+void Layout_StartFadeOut(Layout *layout, float x, float y)
+{
+    float minimum = 0.0f;
+    float maximum = 1.0f;
+    float clampedX = Clamp(x, minimum, maximum);
+    layout->fade = clampedX;
+    float clampedY = Clamp(y, minimum, maximum);
+    layout->fadeStep = clampedY;
+    Layout_SetFlags(layout, g_LayoutFadeActive);
+    Layout_SetFlags(layout, g_LayoutFadingOut);
+}
+
+extern void Layout_ClearFade(Layout *layout)
+{
+    layout->fade = 0.0f;
+    layout->fadeStep = 0.0f;
+    Layout_ClearFlags(layout, g_LayoutFadingOut);
+    Layout_ClearFlags(layout, g_LayoutFadeActive);
+}
+
+extern int Layout_IsFadedOut(Layout *layout)
+{
+    return Layout_HasFlags(layout, g_LayoutFadedOut);
+}
+
+extern void Layout_SetPartPriority(Layout *layout, int part, int priority)
+{
+    if (part < 0)
+        return;
+    if (!layout->mob)
+        return;
+    Mob_SetPartPriority(layout->mob->layout, part, priority);
+}
+
+void Layout_SetPartPriorityNamed(Layout *layout, const char *name, int priority)
+{
+    Layout_SetPartPriority(layout, Layout_FindPart(layout, name), priority);
+}
+
+extern int Layout_GetPartPriority(Layout *layout, int part)
+{
+    if (part < 0 || !layout->mob)
+        return -1;
+    return Mob_GetPartPriority(layout->mob->layout, part);
+}
+
+int Layout_GetPartPriorityNamed(Layout *layout, const char *name)
+{
+    return Layout_GetPartPriority(layout, Layout_FindPart(layout, name));
+}
+
+extern void Layout_SetLayer(Layout *layout, int layer)
+{
+    Script *s = Layout_GetScript(layout);
+    if (s)
+        s->layer = layer;
+}
+
+extern int Layout_GetLayer(Layout *layout)
+{
+    int layer = 0;
+    Script *s = Layout_GetScriptConst(layout);
+    if (s)
+        layer = s->layer;
+    return layer;
+}
+
+void Layout_DrawText(Layout *layout, const Vec2 *pos, const Vec2 *size, const char *text, unsigned int color, int limit,
+    unsigned int base)
+{
+    int style = Layout_GetPartPriority(layout, 0);
+    if (style < 0) {
+        return;
+    }
+
+    float left = (float)(int)pos->x;
+    float top = (float)(int)pos->y;
+    int x = (int)size->x;
+    int y = (int)size->y;
+    const float scale = 1.0f;
+    int font = Layout_GetLayer(layout);
+    Text_DrawFormatted(
+        left, top, x, y, 0, 0, 0, 0x18, text, limit, color, 0, scale, scale, 0x200000, font, base + style, 0, 0);
+}
+
+void Layout_DrawFormattedText(Layout *layout, const Vec2 *pos, const Vec2 *size, const char *text, int fontSize,
+    unsigned int color, int limit, unsigned int base)
+{
+    int style = Layout_GetPartPriority(layout, 0);
+    if (style < 0) {
+        return;
+    }
+
+    float left = pos->x;
+    float top = pos->y;
+    int x = (int)size->x;
+    int y = (int)size->y;
+    const float scale = 1.0f;
+    int font = Layout_GetLayer(layout);
+    Text_DrawFormatted(
+        left, top, x, y, 0, 0, 0, fontSize, text, limit, color, 0, scale, scale, 0x200000, font, base + style, 0, 0);
+}
+
+void Layout_DrawWrappedText(Layout *layout, const Vec2 *pos, const Vec2 *size, const char *text, int wrapWidth,
+    int lineHeight, int visibleCount, int fontSize, unsigned int color, int limit, unsigned int base)
+{
+    int style = Layout_GetPartPriority(layout, 0);
+    if (style < 0) {
+        return;
+    }
+
+    float left = pos->x;
+    float top = pos->y;
+    int x = (int)size->x;
+    int y = (int)size->y;
+    const float scale = 1.0f;
+    int font = Layout_GetLayer(layout);
+    Text_DrawFormatted(left, top, x, y, wrapWidth, lineHeight, visibleCount, fontSize, text, limit, color, 0, scale,
+        scale, 0x200000, font, base + style, 0, 0);
+}
+
+extern void Layout_SetFlags(Layout *layout, unsigned int flags)
+{
+    layout->flags |= flags;
+    if (flags & D_08A2933C)
+        Mob_SetPartFlags(layout->mob->layout, 0x200);
+}
+
+extern void Layout_ClearFlags(Layout *layout, unsigned int flags)
+{
+    layout->flags &= ~flags;
+    if (flags & D_08A2933C)
+        Mob_ClearPartFlags(layout->mob->layout, 0x200);
+}
+
+extern int Layout_HasFlags(Layout *layout, unsigned int flags)
+{
+    return (layout->flags & flags) != 0;
+}
+
+extern void Layout_SetPriority(Layout *layout, int priority)
+{
+    if (!layout->mob)
+        return;
+    Mob_SetPriority(layout->mob->layout, priority);
+}
+
+extern void Layout_NegatePriorities(Layout *layout)
+{
+    if (!layout->mob)
+        return;
+    Mob_NegatePriorities(layout->mob->layout);
+}
+
+extern void Layout_RestorePriorities(Layout *layout)
+{
+    if (!layout->mob)
+        return;
+    Mob_RestorePriorities(layout->mob->layout);
+}
+
+extern LayoutPart *Layout_GetPartInfoConst(Layout *layout, int part)
+{
+    LayoutPart *parts = layout->parts;
+    if (parts && part >= 0 && part < layout->partCount)
+        return parts + part;
+    return 0;
+}
+
+extern int Layout_FindPartIndex(Layout *layout, const char *name)
+{
+    if (!layout->mob)
+        return -1;
+    return Mob_FindPart(layout->mob->layout, name);
+}
+
+int Layout_FindPart(Layout *layout, const char *name)
+{
+    if (!layout->mob)
+        return -1;
+    return Mob_FindPart(layout->mob->layout, name);
+}
+
+extern Script *Layout_GetScript(Layout *layout)
+{
+    if (!layout->mob)
+        return 0;
+    return layout->mob->layout;
+}
+
+extern Script *Layout_GetScriptConst(Layout *layout)
+{
+    if (!layout->mob)
+        return 0;
+    return layout->mob->layout;
+}
+
+extern MobPart *Layout_GetPart(Layout *layout, int part)
+{
+    if (!layout->mob)
+        return 0;
+    if (!layout->mob->layout)
+        return 0;
+    if (!layout->mob->layout->tasks)
+        return 0;
+    if (part < 0)
+        return 0;
+    if (!(part < layout->partCount))
+        return 0;
+    return (MobPart *)layout->mob->layout->tasks + part;
+}
+
+extern Mob *Layout_GetMob(Layout *layout)
+{
+    return layout->mob;
+}
+
+extern LayoutPart *Layout_GetPartInfo(Layout *layout, int part)
+{
+    LayoutPart *parts = layout->parts;
+    if (parts && part >= 0 && part < layout->partCount)
+        return parts + part;
+    return 0;
+}
+
+extern LayoutBind *Layout_FindFreeBind(Layout *layout)
+{
+    int i;
+    if (!layout->binds)
+        return 0;
+    for (i = 0; i < layout->partCount; i++) {
+        LayoutBind *b = &layout->binds[i];
+        if (b->second < 0 && b->first < 0 && b->kind == -1)
+            return b;
+    }
+    return 0;
+}
+
+void Layout_ApplySwapX(Layout *layout, LayoutBind *bind)
+{
+    short a = bind->first;
+    short b = bind->second;
+    if ((a | b) < 0)
+        return;
+    Vec2W u, v;
+    u.x = 0.0f;
+    u.y = 0.0f;
+    Layout_GetPartPos(layout, a, (Vec2 *)&u);
+    v.x = 0.0f;
+    v.y = 0.0f;
+    Layout_GetPartPos(layout, b, (Vec2 *)&v);
+    float t = u.x;
+    u.x = v.x;
+    v.x = t;
+    Layout_SetPartPos(layout, a, (Vec2 *)&u);
+    Layout_SetPartPos(layout, b, (Vec2 *)&v);
+}
+
+void Layout_ApplySwapY(Layout *layout, LayoutBind *bind)
+{
+    short a = bind->first;
+    short b = bind->second;
+    if ((a | b) < 0)
+        return;
+    Vec2W u, v;
+    u.x = 0.0f;
+    u.y = 0.0f;
+    Layout_GetPartPos(layout, a, (Vec2 *)&u);
+    v.x = 0.0f;
+    v.y = 0.0f;
+    Layout_GetPartPos(layout, b, (Vec2 *)&v);
+    float t = u.y;
+    u.y = v.y;
+    v.y = t;
+    Layout_SetPartPos(layout, a, (Vec2 *)&u);
+    Layout_SetPartPos(layout, b, (Vec2 *)&v);
+}
+
+inline void Swap(float *a, float *b)
+{
+    float t = *a;
+    *a = *b;
+    *b = t;
+}
+
+void Layout_ApplySwapMatrix(Layout *layout, LayoutBind *bind)
+{
+    int i = bind->first;
+    int j = bind->second;
+    if (i >= 0 && j >= 0) {
+        float *a = 0;
+        float *b = 0;
+        Mob_GetPartMatrix(layout->mob->layout, i, &a);
+        Mob_GetPartMatrix(layout->mob->layout, j, &b);
+        Swap(&a[0], &b[0]);
+        Swap(&a[1], &b[1]);
+        Swap(&a[2], &b[2]);
+        Swap(&a[3], &b[3]);
+        Swap(&a[4], &b[4]);
+        Swap(&a[5], &b[5]);
+        Swap(&a[6], &b[6]);
+        Swap(&a[7], &b[7]);
+        Swap(&a[8], &b[8]);
+        Swap(&a[9], &b[9]);
+        Swap(&a[10], &b[10]);
+        Swap(&a[11], &b[11]);
+        Mob_SetPartMatrix(layout->mob->layout, i, a);
+        Mob_SetPartMatrix(layout->mob->layout, j, b);
+    }
+}
+
+void Layout_ApplySwapAlpha(Layout *layout, LayoutBind *bind)
+{
+    int first = bind->first;
+    int second = bind->second;
+    if ((first | second) < 0)
+        return;
+    {
+        LayoutColor a = Mob_GetPartColor(layout->mob->layout, first);
+        LayoutColor b = Mob_GetPartColor(layout->mob->layout, second);
+        unsigned char alpha = a.rgba[3];
+        a.rgba[3] = b.rgba[3];
+        b.rgba[3] = alpha;
+        Mob_SetPartColor(layout->mob->layout, first, a);
+        Mob_SetPartColor(layout->mob->layout, second, b);
+    }
+}
+
+inline MobKey *Keys(Script *script)
+{
+    return (MobKey *)script->regs[0];
+}
+
+inline void SetB(LayoutPart *a, unsigned int v)
+{
+    a->color.rgba[3] = v & 0xFF;
+}
+
+void Layout_Update(Layout *layout)
+{
+    int i = 0;
+    if (!layout->mob)
+        return;
+    Mob_Update(layout->mob);
+    void *data = layout->mob->layout;
+    data = (void *)((Script *)data)->regs[0];
+    if (data) {
+        MobKey *key = (MobKey *)data;
+        for (i = 0; i < layout->partCount; i++, key++) {
+            if (key->flags & 0x10000)
+                Layout_SetPartFlags(layout, i, D_08A2935C);
+            else {
+                Layout_ClearPartFlags(layout, i, D_08A2935C);
+                if (Layout_HasPartFlags(layout, i, g_PartOffset) == 1)
+                    key->flags |= 0x10000;
+            }
+        }
+    }
+    Mob_UpdateOwnerParts(layout->mob);
+    for (int i = 0; i < layout->partCount; i++) {
+        LayoutPart *a = Layout_GetPartInfo(layout, i);
+        if (a) {
+            if (Layout_HasPartFlags(layout, i, g_PartResetMatrix) == 1)
+                Mob_ResetPartMatrix(layout->mob->layout, i);
+            if (Layout_HasPartFlags(layout, i, g_PartOverrideColor) == 1) {
+                LayoutColor c = Layout_GetPartColor(layout, i);
+                c = a->targetColor;
+                Layout_SetPartColor(layout, i, c);
+            } else if (Layout_HasPartFlags(layout, i, g_PartOverrideRgb) == 1) {
+                LayoutColor c = Layout_GetPartColor(layout, i);
+                c.rgba[0] = a->targetColor.rgba[0];
+                c.rgba[1] = a->targetColor.rgba[1];
+                c.rgba[2] = a->targetColor.rgba[2];
+                Layout_SetPartColor(layout, i, c);
+            }
+            if (Layout_HasPartFlags(layout, i, g_PartPulse) == 1) {
+                LayoutColor c = Layout_GetPartColor(layout, i);
+                if (c.rgba[3] >= 0xFF) {
+                    unsigned int v = a->color.rgba[3];
+                    int sp = a->alphaStep;
+                    v += sp;
+                    if (sp > 0) {
+                        if ((unsigned)v >= a->maxAlpha) {
+                            a->alphaStep = -sp;
+                            v = a->maxAlpha;
+                        }
+                    } else if (sp < 0) {
+                        if ((int)v <= a->minAlpha) {
+                            a->alphaStep = -sp;
+                            v = a->minAlpha;
+                        }
+                    }
+                    SetB(a, v);
+                    Layout_SetPartColor(layout, i, a->color);
+                }
+            }
+        }
+    }
+    for (int i = 0; i < layout->partCount; i++) {
+        LayoutBind *s = &layout->binds[i];
+        if (s->kind == 0)
+            Layout_ApplySwapX(layout, s);
+        else if (s->kind == 1)
+            Layout_ApplySwapY(layout, s);
+        else if (s->kind == 2)
+            Layout_ApplySwapMatrix(layout, s);
+        else if (s->kind == 3)
+            Layout_ApplySwapAlpha(layout, s);
+    }
+    if (Layout_HasFlags(layout, g_LayoutFadingOut)) {
+        layout->fade -= layout->fadeStep;
+        if (layout->fade < 0.0f) {
+            layout->fade = 0.0f;
+            Layout_SetFlags(layout, g_LayoutFadedOut);
+        } else {
+            Layout_ClearFlags(layout, g_LayoutFadedOut);
+        }
+        for (int i = 0; i < layout->partCount; i++) {
+            LayoutColor c = Layout_GetPartColor(layout, i);
+            c.rgba[3] = (int)(layout->fade * (c.rgba[3] / 255.0f) * 255.0f);
+            Layout_SetPartAlpha(layout, i, c);
+        }
+    } else if (Layout_HasFlags(layout, g_LayoutFadeActive)) {
+        for (int i = 0; i < layout->partCount; i++) {
+            LayoutColor c = Layout_GetPartColor(layout, i);
+            c.rgba[3] = (int)((float)layout->f2C * (c.rgba[3] / 255.0f) * 255.0f);
+            Layout_SetPartAlpha(layout, i, c);
+        }
+    }
+}
+
+unsigned char Layout_CreateMob(Layout *layout, int id, int packId)
+{
+    Script *script = LayoutRes_Get(id, 1);
+    if (!script)
+        return 0;
+    Layout_CreateMobFromScript(layout, script, packId);
+    return 1;
+}
+
+extern int Layout_DeleteMob(Layout *layout)
+{
+    if (!layout->mob)
+        return 0;
+    Mob_Delete(layout->mob);
+    layout->mob = 0;
+    return 1;
+}
+
+extern void Layout_ReturnScript(Layout *layout, int id)
+{
+    if (!layout->mob)
+        return;
+    if (!layout->mob->layout)
+        return;
+    LayoutRes_ReturnCopy(id, layout->mob->layout);
+}
+
+extern int Layout_SetScriptFrame(Layout *layout, int bank)
+{
+    if (!layout->mob)
+        return 0;
+    if (!layout->mob->layout)
+        return 0;
+    Mob_SetFrame(layout->mob->layout, bank);
+    return 1;
+}
+
+int Layout_SetMobPart(Layout *layout, int part, int image)
+{
+    if (layout->mob) {
+        Script *s = layout->mob->layout;
+        if (s) {
+            Mob_SetPartFrame(s, part, image >> 16);
+            Mob_SetPartImage(s, part, 0, image);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+int Layout_SetMobPartSlot(Layout *layout, int part, int image, int index)
+{
+    if (layout->mob) {
+        Script *s = layout->mob->layout;
+        if (s) {
+            Mob_SetPartFrame(s, part, image >> 16);
+            Mob_SetPartImage(s, part, index, image);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+extern void Layout_SetMobPartImage(Layout *layout, int part, int image)
+{
+    if (!layout->mob)
+        return;
+    if (!layout->mob->layout)
+        return;
+    Mob_SetPartImage(layout->mob->layout, part, 0, image);
+}
+
+struct MobLayout;
+
+struct Obj3CE {
+    char pad0[0x60];
+    void (**partCallbacks)(struct Obj3CE *, struct MobPart *, int, int);
+    char pad64[0x20];
+    int partCount;
+    struct MobPart *parts;
+};
+
+int Layout_DrawFrame(MobLayout *mobLayout, MobPart *mobPart, int a2, int a3, float f0, float f1)
+{
+    Obj3CE *a0 = (Obj3CE *)mobLayout;
+    int i, count;
+    void (**cbs)(struct Obj3CE *, struct MobPart *, int, int);
+    int *p;
+    if (!mobPart->images) {
+        return 1;
+    }
+    p = mobPart->images;
+    {
+        int off = p[1] * 3 + 2;
+        p += off;
+    }
+    cbs = a0->partCallbacks;
+    if (*p == 0) {
+        return 1;
+    }
+    count = 0;
+    for (i = 0; i < a0->partCount; i++) {
+        int *q;
+        for (q = p + 1; *q != -1; q++) {
+            struct MobPart *e = &a0->parts[*q];
+            if (e->drawOrder != i)
+                continue;
+            if (!(e->flags & 4)) {
+                if (a3) {
+                    Layout_DrawPart((MobLayout *)a0, e, a2, *q, f0, f1);
+                } else {
+                    Layout_DrawPart((MobLayout *)a0, e, e->color.word, *q, f0, f1);
+                }
+                if (cbs) {
+                    if (cbs[*q]) {
+                        cbs[*q](a0, e, a2, a3);
+                    }
+                }
+            }
+            count++;
+            if (a0->partCount == count) {
+                i = 0x100;
+                break;
+            }
+        }
+    }
+    return 2;
+}
+
+struct RenderTask;
+
+struct Sub3D1 {
+    int flags;
+    char pad04[0x10];
+    int parent;
+    int f18;
+    float *images;
+    char pad20[0x24];
+    float offsetX;
+    char pad48[0x1C];
+    float offsetY;
+    char pad68[0x3C];
+    unsigned int scaleXFlags;
+    char padA8[0x18];
+    unsigned int scaleYFlags;
+    char padC4[0x34];
+    unsigned int rotXFlags;
+    char padFC[0x18];
+    unsigned int rotYFlags;
+    char pad118[0x18];
+    unsigned int rotZFlags;
+};
+
+int Layout_GetPartOffset(MobLayout *mobLayout, int a1, RenderTask *renderTask, float *a3, float *t0, float *t1)
+{
+    float *t2 = ((Sub3D1 *)renderTask)->images;
+    struct MobKey *f50 = ((struct MobKey *)mobLayout->keys);
+    int flag = 0;
+    if (((Sub3D1 *)renderTask)->parent != -1) {
+        a3[1] += (float)((struct MobPart *)mobLayout->parts)[((Sub3D1 *)renderTask)->parent].childOffsetY;
+        flag = ((struct MobPart *)mobLayout->parts)[((Sub3D1 *)renderTask)->parent].flags & 0x100;
+    }
+    if (f50) {
+        struct MobKey *p = &f50[a1];
+        if (((p->flags & 0x10000) | flag) || (((Sub3D1 *)renderTask)->flags & 0x200)) {
+            if (p->rotX != 0.0f) {
+                t1[0] += p->rotX;
+                ((Sub3D1 *)renderTask)->rotXFlags |= 0x80000000;
+            }
+            if (p->rotY != 0.0f) {
+                t1[1] += p->rotY;
+                ((Sub3D1 *)renderTask)->rotYFlags |= 0x80000000;
+            }
+            if (p->rotZ != 0.0f) {
+                t1[2] += p->rotZ;
+                ((Sub3D1 *)renderTask)->rotZFlags |= 0x80000000;
+            }
+            a3[0] += p->x;
+            a3[1] += p->y;
+            if (((Sub3D1 *)renderTask)->flags & 0x2000) {
+                a3[0] += ((Sub3D1 *)renderTask)->offsetX;
+                a3[1] += ((Sub3D1 *)renderTask)->offsetY;
+            }
+            t0[0] += p->scaleX;
+            t0[1] += p->scaleY;
+            ((Sub3D1 *)renderTask)->scaleXFlags |= 0x80000000;
+            ((Sub3D1 *)renderTask)->scaleYFlags |= 0x80000000;
+            p->flags &= ~0x10000;
+            flag = 1;
+        }
+    } else {
+        flag = 1;
+    }
+    if (*t2 != 0.0f) {
+        t1[2] += *t2;
+        ((Sub3D1 *)renderTask)->rotZFlags |= 0x80000000;
+    }
+    return flag;
+}
+
+struct Frame {
+    int id;
+    float x, y;
+};
+
+struct Cam {
+    float scale;
+    float f4[3];
+    float x, y;
+};
+
+inline Vec2WA ToCam(float x, float y)
+{
+    Vec2WA r;
+    r.x = x - ((Cam *)g_LayoutCamera)->x;
+    r.y = y - ((Cam *)g_LayoutCamera)->y;
+    return r;
+}
+
+#define TOVIEW(E, M)                                                                                                   \
+    if (E->flags & 0x20) {                                                                                             \
+        Vec2WA d;                                                                                                      \
+        d = ToCam(M.m[3][0], M.m[3][1]);                                                                               \
+        M.m[3][0] = d.x;                                                                                               \
+        M.m[3][1] = d.y;                                                                                               \
+        if (((Cam *)g_LayoutCamera)->scale != 1.0f)                                                                    \
+            Vfpu_Mat4Mul(&M, &g_LayoutCameraMatrix, &M);                                                               \
+        E->baseX = M.m[3][0];                                                                                          \
+        E->baseY = M.m[3][1];                                                                                          \
+        E->baseZ = M.m[3][2];                                                                                          \
+    }
+#define SPOS(k, i)                                                                                                     \
+    v[k].x = out[i].x;                                                                                                 \
+    v[k].y = out[i].y;
+#define SUV(k, i)                                                                                                      \
+    v[k].u = uv[i].x;                                                                                                  \
+    v[k].v = uv[i].y;
+#define PT(i, X, Y, U, V)                                                                                              \
+    pos[i].x = X;                                                                                                      \
+    pos[i].y = Y;                                                                                                      \
+    pos[i].z = 0.0f;                                                                                                   \
+    uv[i].x = U;                                                                                                       \
+    uv[i].y = V;
+
+int Layout_DrawPartA(MobLayout *mobLayout, MobPart *mobPart, int color, int no, float x, float y)
+{
+    Mat44A m, w, pm, r, q;
+    if (mobPart->parent == -1)
+        return 1;
+    int *anim = mobPart->images;
+    int k = mobPart->imageIndex * 3;
+    k += 2;
+    Frame *fr = (Frame *)&anim[k];
+    int id = anim[k];
+    memcpy(&m, ((Mat44A *)&mobPart->mtx), sizeof(Mat44A));
+    TOVIEW(mobPart, m)
+    MobPart *par = &((MobPart *)mobLayout->parts)[mobPart->parent];
+    if (par) {
+        memcpy(&pm, ((Mat44A *)&par->mtx), sizeof(Mat44A));
+        TOVIEW(par, pm)
+    } else {
+        memcpy(&pm, ((Mat44A *)&mobPart->mtx), sizeof(Mat44A));
+    }
+    if (id != -1) {
+        id = mobPart->frame >> 16 << 16 | (id & 0xFFFF);
+        TexRef *img = TexBank_GetImage(id);
+        if (img) {
+            Vec4A uv[11];
+            Vec4A pos[11];
+            Vec4A out[11];
+            Vec4A p, t;
+            TexColorVertex v[4];
+            int i;
+            Vfpu_Mat4Identity(&r);
+            t.x = 0.0f;
+            t.y = fr->y + (float)par->childOffsetY;
+            t.z = 0.0f;
+            t.w = 1.0f;
+            Vfpu_Mat4Translate(&r, &r, &t);
+            Vfpu_Mat4Mul(&pm, &pm, &r);
+            memcpy(&q, ((Mat44A *)&par->mtx), sizeof(Mat44A));
+            if (((Cam *)g_LayoutCamera)->scale != 1.0f)
+                Vfpu_Mat4Mul(&q, &g_LayoutCameraMatrix, &q);
+            q.m[3][0] = 0.0f;
+            q.m[3][1] = 0.0f;
+            p.x = fr->x;
+            p.y = 0.0f;
+            p.z = 0.0f;
+            p.w = 1.0f;
+            Vfpu_Mat4TransformVec4(&t, &q, &p);
+            p.x = t.x;
+            p.y = t.y;
+            Vfpu_Mat4Identity(&w);
+            t.x = 0.0f;
+            t.y = fr->y;
+            t.z = 0.0f;
+            t.w = 1.0f;
+            Vfpu_Mat4Translate(&w, &w, &t);
+            Vfpu_Mat4Mul(&m, &m, &w);
+            float th = (float)img->height;
+            float tw = (float)img->width;
+            float cx = (float)img->halfWidth;
+            float cy = (float)img->halfHeight;
+            float off = th * fr->y / th;
+            PT(0, cx, -cy, tw, 0.0f)
+            PT(1, 0.0f, -cy, tw * 0.5f, 0.0f)
+            PT(2, -cx, -cy, 0.0f, 0.0f)
+            PT(3, cx, -fr->y, tw, th * 0.5f - off)
+            PT(4, 0.0f, -fr->y, tw * 0.5f, th * 0.5f - off)
+            PT(5, -cx, -fr->y - 15.0f, 0.0f, th * 0.5f + th * 0.5f * pos[5].y / cy)
+            PT(6, cx, -fr->y, tw, uv[3].y)
+            PT(7, -cx, 15.0f - fr->y, 0.0f, th * 0.5f + th * 0.5f * pos[7].y / cy)
+            PT(8, cx, cy, tw, th)
+            PT(9, 0.0f, cy, tw * 0.5f, th)
+            PT(10, -cx, cy, 0.0f, th)
+            for (i = 0; i < 11; i++)
+                pos[i].w = 1.0f;
+            if (pos[5].y < pos[0].y)
+                pos[5].y = pos[0].y;
+            if (pos[7].y > pos[10].y)
+                pos[7].y = pos[10].y;
+            if (mobPart) {
+                for (i = 0; i < 6; i++) {
+                    Vfpu_Mat4TransformVec4(&t, &m, &pos[i]);
+                    out[i].x = t.x + p.x;
+                    out[i].y = t.y + p.y;
+                }
+                for (i = 6; i < 11; i++) {
+                    Vfpu_Mat4TransformVec4(&t, &pm, &pos[i]);
+                    out[i].x = t.x + p.x;
+                    out[i].y = t.y + p.y;
+                }
+            } else {
+                for (i = 0; i < 11; i++) {
+                    Vfpu_Mat4TransformVec4(&t, &m, &pos[i]);
+                    out[i].x = pos[i].x;
+                    out[i].y = pos[i].y;
+                }
+            }
+            for (i = 0; i < 4; i++) {
+                v[i].z = 0.0f;
+                v[i].color = color;
+            }
+            SPOS(0, 4)
+            SPOS(1, 5)
+            SPOS(2, 7) SUV(0, 4) SUV(1, 5) SUV(2, 7)
+                Gfx_DrawTriangle(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
+            SPOS(0, 3)
+            SPOS(1, 4)
+            SPOS(2, 6) SUV(0, 3) SUV(1, 4) SUV(2, 6)
+                Gfx_DrawTriangle(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
+            SPOS(0, 6)
+            SPOS(1, 4)
+            SPOS(2, 8) SPOS(3, 9) SUV(0, 6) SUV(1, 4) SUV(2, 8) SUV(3, 9)
+                Gfx_DrawPoly(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
+            SPOS(0, 4)
+            SPOS(1, 7)
+            SPOS(2, 9) SPOS(3, 10) SUV(0, 4) SUV(1, 7) SUV(2, 9) SUV(3, 10)
+                Gfx_DrawPoly(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
+            SPOS(0, 0)
+            SPOS(1, 1)
+            SPOS(2, 3) SPOS(3, 4) SUV(0, 0) SUV(1, 1) SUV(2, 3) SUV(3, 4)
+                Gfx_DrawPoly(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
+            SPOS(0, 1)
+            SPOS(1, 2)
+            SPOS(2, 4) SPOS(3, 5) SUV(0, 1) SUV(1, 2) SUV(2, 4) SUV(3, 5)
+                Gfx_DrawPoly(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
+        }
+    }
+    return 1;
+}
+
+int Layout_DrawPartB(MobLayout *mobLayout, MobPart *mobPart, int color, int no, float x, float y)
+{
+    Mat44A m, w, pm, r, q;
+    if (mobPart->parent == -1)
+        return 1;
+    int *anim = mobPart->images;
+    int k = mobPart->imageIndex * 3;
+    k += 2;
+    Frame *fr = (Frame *)&anim[k];
+    int id = anim[k];
+    memcpy(&m, ((Mat44A *)&mobPart->mtx), sizeof(Mat44A));
+    TOVIEW(mobPart, m)
+    MobPart *par = &((MobPart *)mobLayout->parts)[mobPart->parent];
+    if (par) {
+        memcpy(&pm, ((Mat44A *)&par->mtx), sizeof(Mat44A));
+        TOVIEW(par, pm)
+    } else {
+        memcpy(&pm, ((Mat44A *)&mobPart->mtx), sizeof(Mat44A));
+    }
+    if (id != -1) {
+        id = mobPart->frame >> 16 << 16 | (id & 0xFFFF);
+        TexRef *img = TexBank_GetImage(id);
+        if (img) {
+            Vec4A uv[11];
+            Vec4A pos[11];
+            Vec4A out[11];
+            Vec4A p, t;
+            TexColorVertex v[4];
+            int i;
+            Vfpu_Mat4Identity(&r);
+            t.x = 0.0f;
+            t.y = fr->y + (float)par->childOffsetY;
+            t.z = 0.0f;
+            t.w = 1.0f;
+            Vfpu_Mat4Translate(&r, &r, &t);
+            Vfpu_Mat4Mul(&pm, &pm, &r);
+            memcpy(&q, ((Mat44A *)&par->mtx), sizeof(Mat44A));
+            if (((Cam *)g_LayoutCamera)->scale != 1.0f)
+                Vfpu_Mat4Mul(&q, &g_LayoutCameraMatrix, &q);
+            q.m[3][0] = 0.0f;
+            q.m[3][1] = 0.0f;
+            p.x = fr->x;
+            p.y = 0.0f;
+            p.z = 0.0f;
+            p.w = 1.0f;
+            Vfpu_Mat4TransformVec4(&t, &q, &p);
+            p.x = t.x;
+            p.y = t.y;
+            Vfpu_Mat4Identity(&w);
+            t.x = 0.0f;
+            t.y = fr->y;
+            t.z = 0.0f;
+            t.w = 1.0f;
+            Vfpu_Mat4Translate(&w, &w, &t);
+            Vfpu_Mat4Mul(&m, &m, &w);
+            float th = (float)img->height;
+            float tw = (float)img->width;
+            float cx = (float)img->halfWidth;
+            float cy = (float)img->halfHeight;
+            float off = th * fr->y / th;
+            PT(0, -cx, -cy, 0.0f, 0.0f)
+            PT(1, 0.0f, -cy, tw * 0.5f, 0.0f)
+            PT(2, cx, -cy, tw, 0.0f)
+            PT(3, -cx, -fr->y, 0.0f, th * 0.5f - off)
+            PT(4, 0.0f, -fr->y, tw * 0.5f, th * 0.5f - off)
+            PT(5, cx, -fr->y - 15.0f, tw, th * 0.5f + th * 0.5f * pos[5].y / cy)
+            PT(6, -cx, -fr->y, 0.0f, uv[3].y)
+            PT(7, cx, 15.0f - fr->y, tw, th * 0.5f + th * 0.5f * pos[7].y / cy)
+            PT(8, -cx, cy, 0.0f, th)
+            PT(9, 0.0f, cy, tw * 0.5f, th)
+            PT(10, cx, cy, tw, th)
+            if (pos[5].y < pos[0].y)
+                pos[5].y = pos[0].y;
+            if (pos[7].y > pos[10].y)
+                pos[7].y = pos[10].y;
+            for (i = 0; i < 11; i++)
+                pos[i].w = 1.0f;
+            if (mobPart) {
+                for (i = 0; i < 6; i++) {
+                    Vfpu_Mat4TransformVec4(&t, &m, &pos[i]);
+                    out[i].x = t.x + p.x;
+                    out[i].y = t.y + p.y;
+                }
+                for (i = 6; i < 11; i++) {
+                    Vfpu_Mat4TransformVec4(&t, &pm, &pos[i]);
+                    out[i].x = t.x + p.x;
+                    out[i].y = t.y + p.y;
+                }
+            } else {
+                for (i = 0; i < 11; i++) {
+                    Vfpu_Mat4TransformVec4(&t, &m, &pos[i]);
+                    out[i].x = pos[i].x;
+                    out[i].y = pos[i].y;
+                }
+            }
+            for (i = 0; i < 4; i++) {
+                v[i].z = 0.0f;
+                v[i].color = color;
+            }
+            SPOS(0, 4)
+            SPOS(1, 5)
+            SPOS(2, 7) SUV(0, 4) SUV(1, 5) SUV(2, 7)
+                Gfx_DrawTriangle(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
+            SPOS(0, 3)
+            SPOS(1, 4)
+            SPOS(2, 6) SUV(0, 3) SUV(1, 4) SUV(2, 6)
+                Gfx_DrawTriangle(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
+            SPOS(0, 0)
+            SPOS(1, 1)
+            SPOS(2, 3) SPOS(3, 4) SUV(0, 0) SUV(1, 1) SUV(2, 3) SUV(3, 4)
+                Gfx_DrawPoly(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
+            SPOS(0, 1)
+            SPOS(1, 2)
+            SPOS(2, 4) SPOS(3, 5) SUV(0, 1) SUV(1, 2) SUV(2, 4) SUV(3, 5)
+                Gfx_DrawPoly(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
+            SPOS(0, 6)
+            SPOS(1, 4)
+            SPOS(2, 8) SPOS(3, 9) SUV(0, 6) SUV(1, 4) SUV(2, 8) SUV(3, 9)
+                Gfx_DrawPoly(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
+            SPOS(0, 4)
+            SPOS(1, 7)
+            SPOS(2, 9) SPOS(3, 10) SUV(0, 4) SUV(1, 7) SUV(2, 9) SUV(3, 10)
+                Gfx_DrawPoly(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
+        }
+    }
+    return 1;
+}
+
+struct ImgC {
+    char p[0x14];
+    int flags;
+};
+
+struct ImgB {
+    char p[8];
+    ImgC *c;
+};
+
+inline void DrawQuad(TexColorVertex *v, TexRef *img, int id, MobLayout *o, MobPart *e, int a, float x, float y)
+{
+    if (((ImgB *)img->texture)->c->flags & 1)
+        Gfx_DrawTiledImage(x, y, v, a, e->flip, id, o->layer, e->priority);
+    else
+        Gfx_DrawPoly(x, y, v, a, e->flip, id, o->layer, e->priority);
+}
+
+#define DRAW_COLORED(COLOR, TEX_A)                                                                                     \
+    for (i = 0; i < 4; i++)                                                                                            \
+        v[i].color = COLOR;                                                                                            \
+    DrawQuad(v, img, id, o, e, TEX_A, x, y);
+#define CORNER(i, X, Y)                                                                                                \
+    c[i].x = X;                                                                                                        \
+    c[i].y = Y;                                                                                                        \
+    c[i].z = 0.0f;                                                                                                     \
+    c[i].w = 1.0f;
+#define VPOS(i, X, Y)                                                                                                  \
+    v[i].x = X;                                                                                                        \
+    v[i].y = Y;                                                                                                        \
+    v[i].z = 0.0f;
+#define VUV(i, U, V)                                                                                                   \
+    v[i].u = U;                                                                                                        \
+    v[i].v = V;
+
+int Layout_DrawPart(MobLayout *o, MobPart *e, int color, int no, float x, float y)
+{
+    int alpha = color >> 24 & 0xFF;
+    if (!alpha)
+        return 1;
+    if (e->flags & 8)
+        return Layout_DrawPartA(o, e, color, no, x, y);
+    if (e->flags & 0x10)
+        return Layout_DrawPartB(o, e, color, no, x, y);
+    int i;
+    Mat44A m;
+    MobKey *ext = ((MobKey *)o->keys);
+    int id = e->imageIndex * 3 + 2;
+    Mat44A t;
+    Frame *fr = (Frame *)(e->images + id);
+    id = (e->flags & 0x400) ? e->frame : e->images[id];
+    memcpy(&m, ((Mat44A *)&e->mtx), sizeof(Mat44A));
+    TOVIEW(e, m)
+    if (id != -1) {
+        id = e->frame >> 16 << 16 | (id & 0xFFFF);
+        TexRef *img = TexBank_GetImage(id);
+        if (img) {
+            float dx = 0.0f;
+            float dy = dx;
+            if (ext) {
+                if (ext[no].flags & 0x400)
+                    dx = -((float)img->halfWidth * ext[no].scaleX * (1.0f / (ext[no].scaleX + 1.0f)));
+                else if (ext[no].flags & 0x800)
+                    dx = (float)img->halfWidth * ext[no].scaleX * (1.0f / (ext[no].scaleX + 1.0f));
+                if (ext[no].flags & 0x1000)
+                    dy = -((float)img->halfHeight * ext[no].scaleY * (1.0f / (ext[no].scaleY + 1.0f)));
+                else if (ext[no].flags & 0x2000)
+                    dy = (float)img->halfHeight * ext[no].scaleY * (1.0f / (ext[no].scaleY + 1.0f));
+            }
+            Vec4A p;
+            Vec4A c[4];
+            TexColorVertex v[4];
+            p.x = fr->x + dx;
+            p.y = fr->y + dy;
+            p.z = 0.0f;
+            p.w = 1.0f;
+            Vfpu_Mat4Identity(&t);
+            Vfpu_Mat4Translate(&t, &t, &p);
+            Vfpu_Mat4Mul(&m, &m, &t);
+            VUV(0, 0.0f, 0.0f)
+            VUV(1, (float)img->width, 0.0f)
+            VUV(2, 0.0f, (float)img->height)
+            VUV(3, (float)img->width, (float)img->height)
+            if (e) {
+                CORNER(0, -(float)img->halfWidth, -(float)img->halfHeight)
+                CORNER(1, (float)img->halfWidth, -(float)img->halfHeight)
+                CORNER(2, -(float)img->halfWidth, (float)img->halfHeight)
+                CORNER(3, (float)img->halfWidth, (float)img->halfHeight)
+                for (i = 0; i < 4; i++) {
+                    Vfpu_Mat4TransformVec4(&p, &m, &c[i]);
+                    VPOS(i, p.x, p.y)
+                }
+            } else {
+                VPOS(0, -(float)img->halfWidth, -(float)img->halfHeight)
+                VPOS(1, (float)img->halfWidth, -(float)img->halfHeight)
+                VPOS(2, -(float)img->halfWidth, (float)img->halfHeight)
+                VPOS(3, (float)img->halfWidth, (float)img->halfHeight)
+            }
+            if (ext) {
+                if (e->flags & 0x1000) {
+                    GfxCmd_PushCallback((int)Gfx_SetRecolorMode3, o->layer, e->priority);
+                    GfxCmd_PushRecolor(0xFF000000, o->layer, e->priority);
+                    color = alpha << 24 | 0xFFFFFF;
+                } else if (ext[no].flags & 0x4000) {
+                    GfxCmd_PushCallback((int)Gfx_SetRecolorMode2, o->layer, e->priority);
+                    GfxCmd_PushRecolor(color, o->layer, e->priority);
+                    color = alpha << 24 | 0xFFFFFF;
+                } else if (ext[no].flags & 0x8000) {
+                    GfxCmd_PushCallback((int)Gfx_SetRecolorMode3, o->layer, e->priority);
+                    GfxCmd_PushRecolor(color, o->layer, e->priority);
+                    color = alpha << 24 | 0xFFFFFF;
+                }
+            }
+            DRAW_COLORED(color, e->blend)
+            if (ext) {
+                if ((ext[no].flags & 0xC000) || (e->flags & 0x1000))
+                    GfxCmd_PushCallback((int)Gfx_ClearRecolorMode, o->layer, e->priority);
+                if (ext[no].color2 >> 24 & 0xFF) {
+                    GfxCmd_PushCallback((int)Gfx_SetRecolorMode1, o->layer, e->priority);
+                    GfxCmd_PushRecolor(ext[no].color2, o->layer, e->priority);
+                    DRAW_COLORED(ext[no].color2, 0)
+                    GfxCmd_PushCallback((int)Gfx_ClearRecolorMode, o->layer, e->priority);
+                }
+            }
+        }
+    }
+    return 1;
+}

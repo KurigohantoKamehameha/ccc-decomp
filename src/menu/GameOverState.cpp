@@ -1,0 +1,135 @@
+#include "game/field_state_funcs.h"
+#include "game/flow_state_globals.h"
+#include "game/game_over_funcs.h"
+#include "game/game_over_state_funcs.h"
+#include "game/heap_funcs.h"
+#include "game/title_state_funcs.h"
+
+extern "C" {
+extern int GameOverState_vtable;
+extern char D_08A1FA90[1];
+}
+
+int **GameOverState_Ctor(int **arg0)
+{
+    *arg0 = &GameOverState_vtable;
+    return arg0;
+}
+
+template <class T> struct R {
+    T *p;
+
+    R(T *q) : p(q) {}
+};
+
+struct P2 {
+    int x;
+    static void operator delete(void *p);
+};
+
+inline void P2::operator delete(void *p)
+{
+    Heap_FreeOrFail(Heap_Get(3), p);
+}
+
+struct T {
+    void *vt;
+
+    static void operator delete(void *p) { Heap_FreeOrFail(Heap_Get(3), p); }
+};
+
+void GameOverState_Dtor(void *tArg, int f)
+{
+    T *t = (T *)tArg;
+    if (t) {
+        t->vt = FlowState_vtable;
+        if (f & 1) {
+            R<T> r(t);
+            Heap_FreeOrFail(Heap_Get(3), r.p);
+        }
+    }
+}
+
+int GameOverState_Open(void)
+{
+    int r0 = GameOver_Create();
+    if (r0 == 0) {
+        return 0;
+    }
+    GameOver_Open();
+    return 0x1;
+}
+
+int GameOverState_UpdateOpen(int a, int b, int c, int d)
+{
+    if (GameOver_UpdateOpen(a, b, c, d))
+        return 1;
+    return 0;
+}
+
+void GameOverState_Update(void)
+{
+}
+
+void GameOverState_Close(int a, int b, int c, int d)
+{
+    GameOver_Close(a, b, c, d);
+}
+
+int GameOverState_UpdateClose(void)
+{
+    int r0 = GameOver_UpdateClose();
+    if (r0 == 0) {
+        return 0;
+    }
+    GameOver_Destroy();
+    return 0x1;
+}
+
+inline void *operator new(unsigned int, void *p)
+{
+    return p;
+}
+
+struct A {
+    A() { TitleState_Ctor((int **)this); }
+
+    int x[1];
+};
+
+struct B {
+    B(int f) { FieldState_Ctor(this, f); }
+
+    int x[2];
+};
+
+template <class T> struct NewNextStateR {
+    T *p;
+
+    NewNextStateR() {}
+
+    NewNextStateR(T *q) : p(q) {}
+};
+
+void *GameOverState_NewNextState(void)
+{
+    NewNextStateR<A> ra;
+    NewNextStateR<B> rb;
+    if (GameOver_GetResult() == 0) {
+        B *z = 0;
+        rb.p = z;
+        void *m = Heap_NewTaggedOrFail(Heap_Get(3), 8, 2, 16, D_08A1FA90, 0x9E);
+        B *res = rb.p;
+        if (m)
+            res = new (m) B(0);
+        return res;
+    } else {
+        A *z = 0;
+        ra.p = z;
+        void *m = Heap_NewTaggedOrFail(Heap_Get(3), 4, 2, 16, D_08A1FA90, 0x9E);
+        A *res = ra.p;
+        if (m)
+            res = new (m) A;
+        return res;
+    }
+}

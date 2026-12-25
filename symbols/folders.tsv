@@ -13,7 +13,7 @@ Battle_(?:\w*(?:Cmd|Chain|Infos?Rank)\w*) battle BattleCommands
 Battle_(?:\w*(?:Hougu|Extra|Revive|FoeSkill|Support|Action|Skill|Hits|Return|Approach|Judge)\w*) battle BattleActions
 Battle_(?:\w*(?:Voice|Draw|Camera|Effects|FieldTint|Clip|Axis|Units|Unit(?:Up|Down|Events|Positions)|Place|BasePositions|Bgm)\w*) battle BattleScene
 Battle\w* battle
-(?:Command|CommonUi|Damage|Digits|HitEffects|HouguField|Skill|SkillData|SkillEntry|SkillMotion|ServantSkill|AtkData|EnemyAtk|ServantAtk|UnitPattern|Power|Crt) battle
+(?:Command|CommonUi|Damage|Digits|HitEffects|HouguField|Skill|SkillData|SkillEntry|SkillMotion|ServantSkill|AtkData|EnemyAtk|ServantAtk|UnitPattern|Power) battle
 Chara(?!Viewer)\w* chara
 (?:ChaData|CostumeColor|CostumePalettes|EnemyId|EnemyParam|MasterParam|ServantParam|Param|ParamTables|PropTable|Level|LevelData|Bone|BoneRef|NpcPack|ResidentData) chara
 (?:Camera|GameCamera|CamAnim|CamBank|Frustum|Shadow|LensFlare|Surface|Edram|Gfx|GfxCmd|PrimFilter|PrimTask|RenderQueue|RenderTask|ScreenFilter|ScreenFx|ScreenBreak|TexBank|TexBankEntry|TexData|TexPack|TexRef|TextureAnim|Palette\w*|Color\w*) gfx
@@ -29,7 +29,8 @@ BgField_(?:\w*(?:Model|Part|Palette|Dungeon|Fade|Darken|Brighten|GroundEffect|Sh
 (?:Event(?!UI)\w*|Story|Flag|MinimapFlags|Var|MoveSelect|Portrait) event
 (?:Script\w*|Proc|VolatileMem) script
 (?:Layout\w*|Text|TextBuf|TextField|TextTask|Font|GlyphMap|ListCursor|MenuInput|MenuIndicator|Menu|ScrollBar\w*|Ui|Hud|HudHelp|HudText|Number|Gauge|NamePlate|SkillIcon\w*|TimeIcon|FadeRect|StringList|Str) layout
-(?:Advice|Bbc|DeadEnd|Equip|Gallery|InfoMatPop|InfoMatrix|ItemMenu|Mission|NameEntry|OptionMenu|Progress|Reizyu|Osioki|Poem|SaveMenu|Sg|SgDir|Shop|StaffRoll|StatusMenu|SvtSelect|Title|EventUI|MyRoom|DungeonSelect|MainMenu|DayEnd|EquipMenu)(?:State|Global|TaskState) menu =
+(?:DungeonSelect|DungeonNext|DungeonMenu|DayEnd|DayResult)(?:State|Global|TaskState) dungeon =
+(?:Advice|Bbc|DeadEnd|Equip|Gallery|InfoMatPop|InfoMatrix|ItemMenu|Mission|NameEntry|OptionMenu|Progress|Reizyu|Osioki|Poem|SaveMenu|Sg|SgDir|Shop|StaffRoll|StatusMenu|SvtSelect|Title|EventUI|MyRoom|MainMenu|EquipMenu)(?:State|Global|TaskState) menu =
 (?:Dungeon\w+|Minimap|AreaTitle|HuntingGet|HuntingHud|TriggerGet|TriggerUse|NextObjective|ObjectiveTimer|DayResult|Day|DayEnd\w*|Beginning|Select) dungeon
 (?:Sound\w*|Se|SeVoice|At3|Atrac|Movie\w*) sound
 (?:Save(?!Menu)\w*|SystemDialog|MsgDialog\w*|Install\w*|Pak|PakListGlobal|PackFile|File\w*|ObjFile\w*|Chunk|Lz|MemFile|ResTable|Binder|AssetTable|Dns|LoadScreen|LoadWait\w*) system
@@ -42,4 +43,5 @@ func_0881F7B8 actor Player
 func_08821E40 chara CharaId
 func_089560A4 effect EffectLists
 func_08956138 model AnimKeys
+Crt system
 [A-Z]\w* menu

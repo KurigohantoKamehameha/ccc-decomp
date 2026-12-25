@@ -1,0 +1,27 @@
+#include "game/heap3_funcs.h"
+#include "game/heap3_globals.h"
+#include "game/heap_funcs.h"
+
+void *Heap3_NewTagged(int size, int tagged)
+{
+    if (tagged)
+        return Heap_NewTaggedOrFail(Heap_Get(3), size, 2, 0x10, D_089BE000, 0x9E);
+    return Heap_NewOrFail(Heap_Get(3), size, 2, 0x10, D_089BE000, 0x9D);
+}
+
+static inline void *New(int size, const char *file, int tagged)
+{
+    if (tagged)
+        return Heap_NewTaggedOrFail(Heap_Get(3), size, 2, 0x10, file, 0x9E);
+    return Heap_NewOrFail(Heap_Get(3), size, 2, 0x10, file, 0x9D);
+}
+
+void *Heap3_NewArrayTagged(int size, int tagged)
+{
+    return New(size, D_089BE000, tagged);
+}
+
+void Heap3_Delete(void *p)
+{
+    Heap_FreeOrFail(Heap_Get(3), p);
+}

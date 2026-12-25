@@ -1,0 +1,95 @@
+#include "game/install_task.h"
+#include "game/install_funcs.h"
+#include "game/install_task_funcs.h"
+#include "game/install_task_globals.h"
+#include "game/mem_funcs.h"
+#include "game/task_funcs.h"
+#include "game/task_globals.h"
+
+extern "C" {
+unsigned int *Install_Init(unsigned int *param_1, unsigned char *param_2, int param_3);
+}
+
+inline void *operator new(unsigned int size)
+{
+    return Mem_New(size);
+}
+
+struct X {
+    char d[0x5F0];
+    X(int, int, int, int, int, int, int, unsigned short);
+};
+
+int InstallTask_Create(int a, int b, int c, int d, int e, int f, int g, unsigned short h)
+{
+    if (!g_InstallTask)
+        g_InstallTask = (InstallTask *)(new X(a, b, c, d, e, f, g, h));
+    return g_InstallTask != 0;
+}
+
+void InstallTask_Destroy(void)
+{
+    if (g_InstallTask)
+        g_InstallTask->done = 1;
+    g_InstallTask = 0;
+}
+
+void *InstallTask_Get(void)
+{
+    return g_InstallTask;
+}
+
+void InstallTask_UpdateDialog(InstallTask *installTask)
+{
+    Install_Update(&installTask->install);
+}
+
+void InstallTask_Update(InstallTask *installTask)
+{
+    Install_GetStatus(&installTask->install);
+}
+
+void InstallTask_Start(InstallTask *installTask)
+{
+    Install_Start(&installTask->install);
+}
+
+int InstallTask_IsInstalled(InstallTask *installTask)
+{
+    return Install_IsInstalled(&installTask->install);
+}
+
+int InstallTask_GetResult(InstallTask *installTask)
+{
+    return Install_GetResult(&installTask->install);
+}
+
+int InstallTask_Ctor(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4,
+    unsigned int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned short uStackX_0)
+{
+    int iVar1;
+    Task_Ctor((Task *)param_1, 0);
+    *((unsigned char **)(param_1 + 0x44)) = (unsigned char *)&InstallTask_vtable;
+    iVar1 = param_1 + 0x48;
+    Install_Init((unsigned int *)iVar1, (unsigned char *)param_2, param_3);
+    Task_AddChild((Task *)g_RootTask, (Task *)param_1);
+    Task_SetPriority((Task *)param_1, 7);
+    Install_SetTitleId(iVar1, (int)((char *)param_4));
+    Install_SetDirName(iVar1, (int)((char *)param_5));
+    Install_SetTitle(iVar1, (int)((char *)param_6));
+    Install_SetSaveTitle(iVar1, (int)((char *)param_7));
+    Install_SetDetail(iVar1, (int)((char *)param_8));
+    Install_SetParentalLevel((Install *)iVar1, uStackX_0);
+    return param_1;
+}
+
+void InstallTask_Dtor(InstallTask *installTask, int flag)
+{
+    if (installTask) {
+        installTask->vtable = InstallTask_vtable;
+        Install_Dtor(&installTask->install, 2);
+        Task_Dtor((Task *)installTask, 0);
+        if (flag & 1)
+            Mem_Free(installTask);
+    }
+}

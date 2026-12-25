@@ -26,7 +26,7 @@ COLS = {
     'short': r'\b[A-Z]\w+ \*[a-z]\b(?= *[=;,)])',
     'long': r'(?m)^.{121,}$',
 }
-SKIP = ('/libs/', '/cri/', '/vfpu/')
+SKIP = ('/libs/', '/cri/', '/vfpu/', '/libc/', '/libgcc/', '/gu/')
 LIBS = (0x0896DDD4, 0x0899EFF8)
 
 

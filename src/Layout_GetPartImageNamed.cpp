@@ -1,6 +1,0 @@
-#include "game/layout_funcs.h"
-
-int Layout_GetPartImageNamed(Layout *layout, const char *name, int *image)
-{
-    return Layout_GetPartImage(layout, Layout_FindPart(layout, name), image);
-}

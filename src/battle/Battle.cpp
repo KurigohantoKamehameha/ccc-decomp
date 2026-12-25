@@ -1,0 +1,1406 @@
+#include "game/battle.h"
+#include "game/actor.h"
+#include "game/actor_funcs.h"
+#include "game/battle_camera.h"
+#include "game/battle_cmd_funcs.h"
+#include "game/battle_effect_funcs.h"
+#include "game/battle_effect_paths_funcs.h"
+#include "game/battle_fade_funcs.h"
+#include "game/battle_fade_globals.h"
+#include "game/battle_funcs.h"
+#include "game/battle_globals.h"
+#include "game/battle_hud_funcs.h"
+#include "game/battle_mem_funcs.h"
+#include "game/battle_menu_funcs.h"
+#include "game/battle_movement.h"
+#include "game/battle_param.h"
+#include "game/battle_side_funcs.h"
+#include "game/battle_unit.h"
+#include "game/battle_unit_funcs.h"
+#include "game/camera_globals.h"
+#include "game/chara_data_funcs.h"
+#include "game/chara_funcs.h"
+#include "game/chara_ids.h"
+#include "game/chara_param_funcs.h"
+#include "game/effect_system_funcs.h"
+#include "game/enemy_id_funcs.h"
+#include "game/enemy_param_funcs.h"
+#include "game/field_funcs.h"
+#include "game/field_map_funcs.h"
+#include "game/file_funcs.h"
+#include "game/game_camera_funcs.h"
+#include "game/game_funcs.h"
+#include "game/layout.h"
+#include "game/layout_funcs.h"
+#include "game/list_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/pak_funcs.h"
+#include "game/script.h"
+#include "game/script_funcs.h"
+#include "game/servant_param_funcs.h"
+#include "game/sound_funcs.h"
+#include "game/sound_globals.h"
+#include "game/task_funcs.h"
+#include "game/task_globals.h"
+
+extern "C" {
+void func_08821E40(int);
+extern int g_FoeFlagMask;
+void __vec_new(void *, int, int, void *(*)(void *));
+extern char s_pack_0000_btl_vs[], s_battle_Script_camSp_dat[1], s_battle_Script_battleSeq_dat[1];
+}
+
+struct BattleView : Battle {
+    void Show(int k);
+};
+
+struct Hud;
+
+inline BattleUnit *At(BattleUnit **u, int i)
+{
+    if (i < 0 || i >= 4)
+        return 0;
+    return u[i];
+}
+
+inline void BattleView::Show(int k)
+{
+    Hud *h = (Hud *)hud;
+    BattleHud_OpenCmdPanel((BattleHud *)h, k, 1, 0, 1);
+}
+
+void Battle_SetupTurn(BattleView *view)
+{
+    Battle_ResetTurn(view);
+    Battle_PickCmds(view, 1);
+    int r = Battle_IsAutoBattle();
+    if (r) {
+        if (Battle_IsKind2FPair()) {
+            for (int i = 0; 6 > i; i++)
+                view->side[0].cmd[i] = BattleCmd_GetMatchup(view->side[1].cmd[i], 1);
+        } else
+            Battle_PickCmds(view, 0);
+        Battle_PlaceForTurn(view);
+        if (!view->turn) {
+            BattleHud_OpenCmdPanel((BattleHud *)((Hud *)view->hud), 3, 1, 0, 1);
+            while (!Layout_IsMotionStop((Layout *)((Hud *)view->hud)))
+                BattleHud_Update((BattleHud *)((Hud *)view->hud));
+        }
+        for (int i = 0; i < 4; i++) {
+            bool has = At(view->units, i) != 0;
+            if (has) {
+                BattleUnit *ew = At(view->units, i);
+                Actor_SetBlinkMode(ew->actor, 2);
+            }
+        }
+    } else {
+        Battle_PlaceUnits(view, 2);
+        GameCamera_SetMode((GameCamera *)g_Camera, 0xB, 0);
+        BattleUnit_Show(*view->units, 1, 4, 0);
+        if (!view->turn) {
+            BattleHud_OpenCmdPanel((BattleHud *)((Hud *)view->hud), 0, 1, 0, 1);
+            if (1 == Chara_GetKind(At(view->units, 1)->actor))
+                func_08821E40(At(view->units, 1)->kind);
+        } else
+            BattleHud_OpenCmdPanel((BattleHud *)((Hud *)view->hud), 1, 1, 0, 1);
+        for (int i = 0; i < 4; i++) {
+            bool has = 0 != At(view->units, i);
+            if (has) {
+                BattleUnit *ew = At(view->units, i);
+                Actor_SetBlinkMode(ew->actor, 0);
+            }
+        }
+    }
+}
+
+typedef struct C C;
+
+typedef struct B B;
+
+typedef struct S S;
+
+struct C {
+    char pad[0x8];
+    int a[1];
+};
+
+struct B {
+    char pad[0x44];
+    struct C *c;
+};
+
+struct S {
+    char pad[0xE0];
+    struct B *b;
+};
+
+extern void Battle_RunSubScript(void *sArg, int i)
+{
+    S *s = (S *)sArg;
+    int *new_var;
+    Script_PrepareSub((Script *)s->b, (new_var = s->b->c->a)[i]);
+}
+
+struct U {
+    char p[0x1364];
+    unsigned char dead;
+};
+
+inline U *Get(U **v, int i)
+{
+    if (i < 0 || i >= 4)
+        return 0;
+    return v[i];
+}
+
+int Battle_HasDeadUnit(Battle *battle)
+{
+    int r = 0;
+    for (int i = 0; i < 4; i++) {
+        int has = Get(((U **)&battle->units), i) != 0;
+        if (has) {
+            U *GetValue = Get(((U **)&battle->units), i);
+            if (GetValue->dead)
+                r = 1;
+        }
+    }
+    return r;
+}
+
+int Battle_ShowTickResults(Battle *battle)
+{
+    if (g_TickResultFrames == 0) {
+        int index = 0;
+        int inRange = 1;
+        BattleUnit **slots = battle->units;
+        do {
+            if (index < 0 || !inRange ? 0 : *slots) {
+                BattleUnit_ShowTickResult(index < 0 || !inRange ? 0 : *slots);
+            }
+            ++index;
+            ++slots;
+            inRange = index < 4;
+        } while (inRange);
+    }
+
+    if (g_TickResultFrames >= 30) {
+        return 1;
+    }
+    ++g_TickResultFrames;
+    return 0;
+}
+
+void Battle_RequestVsPack(int p0)
+{
+    BattleEffectPaths_SetVs((BattleEffectPaths *)(p0 + 140), (const char *)(&s_pack_0000_btl_vs));
+    int r1 = (int)BattleEffectPaths_GetVsPath((BattleEffectPaths *)(p0 + 140));
+    Pak_Request((const char *)r1, 0, -1, 0, 0);
+}
+
+void Battle_NewStub(void)
+{
+}
+
+void Battle_ClearGlobalStub(void)
+{
+}
+
+void Battle_LockMemory(void)
+{
+    BattleMem_Lock();
+}
+
+void Battle_ReleaseMemory(void)
+{
+    g_BattleSuspended = 0;
+    g_BattleSuspendRequested = 0;
+    g_BattleResumeRequested = 0;
+    BattleMem_Unlock();
+}
+
+void Battle_HandleSuspend(void)
+{
+    unsigned char a = g_BattleSuspendRequested, b = g_BattleResumeRequested;
+    g_BattleSuspendRequested = 0;
+    g_BattleResumeRequested = 0;
+    void *battle = Battle_Get();
+    if (battle) {
+        if (b)
+            Battle_OnResume((Battle *)battle);
+        else if (a || g_BattleSuspended)
+            Battle_OnSuspend((Battle *)battle);
+    }
+}
+
+void Battle_RequestSuspend(void)
+{
+    g_BattleSuspendRequested = 1;
+    g_BattleSuspended = 1;
+}
+
+void Battle_RequestResume(void)
+{
+    g_BattleResumeRequested = 1;
+    g_BattleSuspended = 0;
+}
+
+int Battle_IsAutoBattle(void)
+{
+    Battle *result = Battle_Get();
+    if (result == 0) {
+        return 0;
+    }
+    if ((result->flags & 0x40) == 0) {
+        return 0;
+    }
+    return 1;
+}
+
+int Battle_IsKind2FPair(void)
+{
+    Battle *b = Battle_Get();
+    if (Battle_IsAutoBattle() && b) {
+        BattleUnit *u[2];
+        int i;
+        for (i = 0; i < 2; i++)
+            u[i] = Battle_UnitAt(b->units, i);
+        if (u[0] && u[1] && u[0]->kind == 0x2F && u[1]->kind == 0x2F)
+            return 1;
+    }
+    return 0;
+}
+
+int Battle_ShowsTurnLimit(void)
+{
+    Battle *r0 = Battle_Get();
+    if (r0 == 0) {
+        return 0;
+    }
+    if (r0->turnLimit <= 0) {
+        return 0;
+    }
+    int r1 = Battle_IsAutoBattle();
+    if (r1 != 0) {
+        return 0;
+    }
+    return 1;
+}
+
+typedef struct ServantParams {
+    char pad00[0x44];
+    short flags;
+    char pad46[0x26];
+} ServantParams;
+
+typedef struct EnemyParams {
+    char pad00[0x46];
+    short flags;
+    char pad48[0x10];
+} EnemyParams;
+
+bool Battle_IsFoeFlagged(void)
+{
+    Battle *battle = Battle_Get();
+    if (!battle)
+        return 0;
+    BattleUnit **units = battle->units;
+    BattleUnit *unit = units[1];
+    if (!unit)
+        return 0;
+    int type = BattleUnit_GetCharaKind(unit);
+    if (type == 1) {
+        ServantParams servant;
+        ServantParam_Ctor((ServantParam *)&servant);
+        if (ServantParam_Copy((ServantParam *)&servant, BattleUnit_GetCharaId(unit), -1)) {
+            if (servant.flags & g_FoeFlagMask)
+                return 1;
+        }
+    } else if (type == 2) {
+        EnemyParams enemy;
+        if (EnemyParam_Copy((EnemyParam *)&enemy, BattleUnit_GetCharaId(unit), 1)) {
+            if (enemy.flags & g_FoeFlagMask)
+                return 1;
+        }
+    }
+    return 0;
+}
+
+int Battle_TestFlags(int p0)
+{
+    Battle *result = Battle_Get();
+    if (result == 0) {
+        return 0;
+    }
+    return ((result->stateFlags & p0) != 0);
+}
+
+BattleHud *Battle_GetHud(void)
+{
+    Battle *battle = Battle_Get();
+    if (!battle)
+        return 0;
+    return battle->hud;
+}
+
+BattleUnit *Battle_GetPlayerUnit(int arg0)
+{
+    Battle *battle = Battle_Get();
+    if (battle) {
+        BattleUnit **units = battle->units;
+        return units[0];
+    }
+    return 0;
+}
+
+struct T;
+
+bool Battle_New(BattleParam *battleParam)
+{
+    if (!g_Battle) {
+        Battle_NewStub();
+        T *r = 0;
+        T *p = (T *)Mem_New(0x45C);
+        if (p) {
+            Battle_Ctor((Battle *)p, (int)battleParam);
+            r = p;
+        }
+        g_Battle = (Battle *)r;
+    }
+    return g_Battle != 0;
+}
+
+void Battle_ClearGlobal(void)
+{
+    g_Battle = 0;
+    Battle_ClearGlobalStub();
+}
+
+struct Battle;
+
+extern Battle *Battle_Get(void)
+{
+    return (Battle *)g_Battle;
+}
+
+void Battle_UpdateTask(Battle *battle)
+{
+    unsigned char ready = (battle->suspended || battle->resumeRequested) ? 0 : 1;
+    if (ready)
+        Battle_Update(battle);
+    else
+        Battle_UpdateResume(battle);
+}
+
+void Battle_OnSuspend(Battle *battle)
+{
+    if (battle->suspended == 0) {
+        for (int i = 0; i < 4; i++) {
+            BattleUnit *unit = Battle_UnitAt(battle->units, i);
+            if (unit)
+                BattleUnit_SuspendStub(unit);
+        }
+        BattleMem_Unlock();
+        Game_SetSuspended(true);
+        battle->suspended = 1;
+    }
+}
+
+void Battle_OnResume(Battle *battle)
+{
+    if (battle->resumeRequested != 0) {
+        return;
+    }
+    battle->resumeRequested = 1;
+}
+
+struct NewScript : Script {
+    NewScript();
+};
+
+struct Hud {
+    char d[0xAF0];
+    Hud();
+};
+
+struct X18 {
+    char d[0x18];
+    X18();
+};
+
+struct Sub {
+    int a, b, c;
+};
+
+struct EnterB {
+    char p[0xE0];
+    Script *script;
+    char q[0x360 - 0xE4];
+    void *camera;
+    char r[0x3E0 - 0x364];
+    Hud *hud;
+    Sub sub[2];
+    char s[0x404 - 0x3FC];
+    int startVoice;
+};
+
+inline void *operator new(unsigned int size)
+{
+    return Mem_New(size);
+}
+
+void Battle_Enter(Battle *b)
+{
+    ((EnterB *)b)->camera = File_Load(s_battle_Script_camSp_dat, 0, 0, -1, 0, 0);
+    ((EnterB *)b)->script = new NewScript;
+    Script_LoadFile(((EnterB *)b)->script, s_battle_Script_battleSeq_dat);
+    Script_PrepareSub(((EnterB *)b)->script, ((int *)((EnterB *)b)->script->base)[0]);
+    Script_Update(((EnterB *)b)->script, 1);
+    ((EnterB *)b)->hud = new Hud;
+    for (int i = 0; i < 2; i++) {
+        ((EnterB *)b)->sub[i].a = 0;
+        ((EnterB *)b)->sub[i].c = -1;
+        ((EnterB *)b)->sub[i].b = -1;
+    }
+    new X18;
+    ((EnterB *)b)->startVoice = -1;
+}
+
+void Battle_StartEffectLoad(void)
+{
+    BattleEffect_StartLoad();
+}
+
+int Battle_IsEffectLoadDone(void)
+{
+    return BattleEffect_IsUnitPacksLoaded();
+}
+
+int Battle_BeginVsPhase(Battle *battle)
+{
+    int ret = 1;
+    battle->phase = 1;
+    return ret;
+}
+
+int Battle_BeginPhase2(Battle *battle, int arg1)
+{
+    unsigned long new_var;
+    int new_var2;
+    new_var = 0;
+    new_var2 = arg1 & 0xFF;
+    battle->phase = 2;
+    g_BattlePhase2Arg = new_var2;
+    return new_var;
+}
+
+int Battle_BeginPhase3(Battle *battle)
+{
+    int ret = 0;
+    battle->phase = 3;
+    return ret;
+}
+
+int Battle_UpdateDownPhase(Battle *battle)
+{
+    int result = 0;
+    int mode = 6;
+    unsigned int flags = battle->resultFlags;
+    battle->phase = mode;
+
+    if (flags & 1) {
+        int total = 0;
+        unsigned int ready = 0;
+        int i = 0;
+        BattleUnit **slot = battle->units;
+
+        do {
+            BattleUnit *unit = i < 0 || i >= 4 ? 0 : *slot;
+            if (BattleUnit_IsDead(unit)) {
+                ++total;
+                unit = i < 0 || i >= 4 ? 0 : *slot;
+                if (unit->state == mode && BattleUnit_IsActionDone(i < 0 || i >= 4 ? 0 : *slot)) {
+                    ++ready;
+                }
+            }
+            ++i;
+            ++slot;
+        } while (i < 2);
+
+        if (total == ready) {
+            result = 1;
+        }
+    } else {
+        result = 1;
+    }
+    return result;
+}
+
+int Battle_BeginPhase7(Battle *battle)
+{
+    battle->phase = 7;
+    return 1;
+}
+
+unsigned int Battle_UpdateResultPhase(int param_1)
+{
+    int iVar1;
+    unsigned int uVar2;
+    uVar2 = 0;
+    *((unsigned int *)(param_1 + 0xdc)) = 8 & 0xFFFFu;
+    if (!((*((int *)(param_1 + 0xc0))) == 0)) {
+        uVar2 = 1;
+    } else {
+        iVar1 = BattleHud_UpdateResultEnd((BattleHud *)(*((unsigned int *)(param_1 + 0x3e0))));
+        if (iVar1 != 0) {
+            uVar2 = 1;
+        }
+    }
+    return uVar2;
+}
+
+static inline int IsFoeKind(int kind)
+{
+    if (kind == 0 || kind == 1) {
+        return 1;
+    }
+    return 0;
+}
+
+static inline int IsPlayerKind(int kind)
+{
+    if (kind == CHARA_SABER || kind == CHARA_ARCHER || kind == CHARA_CASTER || kind == CHARA_GILGAMESH ||
+        kind == CHARA_ELIZABETH_PARTNER) {
+        return 1;
+    }
+    return 0;
+}
+
+int Battle_IsMainPair(Battle *battle)
+{
+    if (battle->outcome != 0) {
+        return 0;
+    }
+    if (battle->resultFlags & 2) {
+        return 0;
+    }
+
+    BattleUnit **units = battle->units;
+    BattleUnit *foe = units[2];
+    BattleUnit *player = units[0];
+    if (!foe || !player) {
+        return 0;
+    }
+
+    int foeKind = foe->kind;
+    int playerKind = player->kind;
+    if (IsFoeKind(foeKind) && IsPlayerKind(playerKind)) {
+        return 1;
+    }
+    return 0;
+}
+
+struct K2 {
+    char pad[0x18];
+    int t;
+};
+
+struct KS {
+    int x;
+    struct K2 *k;
+};
+
+unsigned char Battle_IsKind27LastTurn(Battle *battle)
+{
+    struct KS *a = ((struct KS *)&battle->units);
+    return a->k->t == CHARA_BB && battle->turn == 10;
+}
+
+typedef struct Side {
+    void *u[2];
+} Side;
+
+void Battle_ResetToStart(Battle *battle)
+{
+    Side *s = ((Side *)battle->units);
+    BattleUnit_SetState((BattleUnitView *)s->u[0], 0, 0);
+    BattleUnit_SetState((BattleUnitView *)s->u[1], 0, 0);
+    BattleUnit_Show((BattleUnit *)s->u[0], 0, 3, 0);
+    BattleUnit_Show((BattleUnit *)s->u[0], 1, 2, 0);
+    BattleUnit_Show((BattleUnit *)s->u[0], 0, 0, 0);
+    Battle_GetBasePositions(
+        battle, 2, (UnitPosition *)&g_BattleBasePositions[0], (UnitPosition *)&g_BattleBasePositions[1]);
+    Battle_PlaceUnits(battle, 2);
+}
+
+struct RequestDeleteView {
+    char pad[0x34];
+    unsigned char v;
+};
+
+void Battle_RequestDelete(void *sArg)
+{
+    RequestDeleteView *s = (RequestDeleteView *)sArg;
+    s->v = 1;
+}
+
+void Battle_Finish(int p0)
+{
+    Battle_DecideResult((Battle *)p0);
+    Battle_RunSubScript((void *)p0, 6);
+}
+
+int Battle_TakeNextShot(Battle *battle)
+{
+    int temp_v0;
+
+    temp_v0 = battle->forcedShot;
+    battle->forcedShot = -1;
+    return temp_v0;
+}
+
+struct T {
+    char p0[0x44];
+    void *vt;
+};
+
+void Battle_Exit(void *battle, int f)
+{
+    if ((T *)battle) {
+        ((T *)battle)->vt = (void *)Battle_vtable;
+        Battle_Cleanup((Battle *)((T *)battle));
+        BattleEffect_Close();
+        Battle_ReleaseMemory();
+        Battle_ClearGlobal();
+        Task_Dtor((Task *)((T *)battle), 0);
+        if (f & 1)
+            Mem_Free((T *)battle);
+    }
+}
+
+void Battle_Init(Battle *battle, BattleParam *arg)
+{
+    Field_SetEnabled(0, 1);
+    Task_AddChild((Task *)g_RootTask, battle);
+    Task_SetPriority((Task *)battle, 2);
+    GameCamera_SetFov((GameCamera *)g_Camera, 0.785398185f);
+    GameCamera_SetRoll((GameCamera *)g_Camera, 0.0f);
+    GameCamera_HaltShake((GameCamera *)g_Camera);
+    Battle_OpenEffects((int)battle);
+    g_Battle = battle;
+    for (int i = 0; i < 4; i++) {
+        battle->units[i] = 0;
+        battle->undying[i] = 0;
+    }
+    battle->battleId = -1;
+    battle->flags = 0;
+    for (int i = 0; i < 4; i++) {
+        battle->slotIds[i] = -1;
+        battle->paramIds[i] = -1;
+        battle->unitParams[i] = 0;
+        battle->f88[i] = -1;
+        battle->modelVariants[i] = 1;
+        battle->costumes[i] = -1;
+        battle->paramOffsets[i] = 0;
+    }
+    battle->battleArea = 0x82;
+    battle->turnLimit = 0;
+    *(BattleParam *)&battle->battleId = *arg;
+    battle->outcome = 0;
+    battle->actionCount = 0;
+    battle->perfectFlags = 0;
+    Battle_ResetCmds(battle);
+    Battle_SetChain(battle, 0);
+    for (int i = 0; i < 2; i++) {
+        battle->revived[i] = 0;
+        battle->reviveHpPercent[i] = 0;
+        for (int j = 0; j < 6; j++) {
+            battle->side[i].lastCmds[j] = 0;
+            battle->side[i].prevSkillUsed[j] = 0;
+        }
+    }
+    battle->perfectFlags |= 1;
+}
+
+void Battle_Cleanup(Battle *battle)
+{
+    if (g_BattleFadeEffect) {
+        BattleFade_Dtor((int)g_BattleFadeEffect, 3);
+        g_BattleFadeEffect = 0;
+    }
+    if (battle->hud) {
+        BattleMenu_Dtor(battle->hud, 3);
+        battle->hud = 0;
+    }
+    if (battle->savedTrack != -1)
+        Sound_StopVoice((Sound *)g_Sound, 0, 0);
+    for (int i = 0; i < 4; ++i) {
+        if (battle->units[i]) {
+            BattleUnit_Dtor(battle->units[i], 3);
+            battle->units[i] = 0;
+        }
+    }
+    if (battle->script) {
+        Script_Dtor(battle->script, 3);
+        battle->script = 0;
+    }
+    File_Free(battle->camera);
+    Battle_CleanupStub(battle);
+    Battle_CloseEffects(battle);
+    Field_SetBattleParam((BattleParam *)&battle->battleId);
+    Field_RecordPerfectBattle(&battle->outcome);
+    Field_SetEnabled(1, 0);
+    GameCamera_SetRoll((GameCamera *)g_Camera, 0.0f);
+    GameCamera_StartRollStep((GameCamera *)g_Camera, 0, 0.0f);
+    if (!(battle->flags & 4)) {
+        if (battle->savedTrack != -1) {
+            int play = 1;
+            Sound_PlayVoice((SoundView *)g_Sound, (int)(char *)(battle->savedTrack), 0, play, (int)(void *)(30), 127);
+        }
+    } else {
+        Sound_StopVoice((Sound *)g_Sound, 0, 0);
+        CharaData_FreeAll();
+    }
+}
+
+void Battle_LoadStub(BattleView *arg0)
+{
+}
+
+void Battle_CleanupStub(Battle *arg0)
+{
+}
+
+struct S1 {
+    char pad0[0x88C];
+    int logLevel;
+    int logFrame;
+    int logId;
+};
+
+void Battle_ResetTurn(BattleView *arg0)
+{
+    Battle_ResetCmds((Battle *)arg0);
+    S1 *result = (S1 *)Battle_GetHud();
+    if (result == 0) {
+        return;
+    }
+    result->logLevel = 1;
+    result->logFrame = 0;
+    result->logId = 0;
+    BattleHud_ShowTurnCount((BattleHud *)result);
+    result->logLevel = -1;
+    result->logFrame = 0;
+    result->logId = -1;
+}
+
+struct Units {
+    BattleUnit *u[4];
+
+    BattleUnit *At(int i) const
+    {
+        if (i < 0 || i >= 4)
+            return 0;
+        return u[i];
+    }
+};
+
+inline void Se(int id, bool ch)
+{
+    Sound_PlaySeIndex((Sound *)g_Sound, id, ch, 0, 0x7F, 0x40);
+}
+
+bool Battle_CheckDown(Battle *battle, bool quick)
+{
+    BattleUnit *w;
+    int who;
+    int n = 0;
+    bool up = 0;
+    Units *lp = ((Units *)battle->units);
+    int i = 0;
+    Units &l = *lp;
+    while (1 >= i) {
+        if (Battle_CheckUnitDown(battle, i, quick)) {
+            n++;
+            if (!quick && i == 1 && 1 == n) {
+                w = l.At(i);
+                int v = EnemyId_GetKillCount(w->kind);
+                if (v != -1) {
+                    BattleUnit *u = l.At(i);
+                    if (u) {
+                        up = EnemyId_GetRank(BattleUnit_GetCharaId(u), u->kind) <
+                             (EnemyId_GetRankForKills(BattleUnit_GetCharaId(u), v + 1));
+                    }
+                }
+            }
+        }
+        i++;
+    }
+    if (!quick) {
+        who = -1;
+        if (battle->revived[0] && battle->revived[1]) {
+        } else if (battle->revived[0] && n == 1) {
+            who = 0;
+            l.u[0]->downed = 1;
+        } else if (battle->revived[1] && n == 1) {
+            who = 1;
+            l.u[1]->downed = 1;
+        } else if (2 <= n) {
+            BattleUnit_StartAction(l.u[1], 0);
+            l.u[1]->downed = 1;
+        }
+        if (who != -1 && (who == 0 || who == 1)) {
+            BattleUnit *u = l.At(who);
+            int hp = Chara_GetMaxHp(u->actor);
+            hp = (int)((hp * battle->reviveHpPercent[who]) / 100.0f);
+            Chara_SetHp(u->actor, hp);
+        }
+    }
+    bool q_any = n > 0;
+    if (!quick && q_any) {
+        battle->resultFlags |= 1;
+        if (up) {
+            BattleHud_SetHelpText(battle->hud, 0, 0);
+            BattleHud_HideLog(battle->hud);
+            Se(0x4C, 1);
+        }
+    }
+    return q_any;
+}
+
+void Battle_DecideResult(Battle *battle)
+{
+    unsigned int flags = battle->resultFlags;
+    if (flags & 1) {
+        void **units = (void **)battle->units;
+        if (units[0] && BattleUnit_IsDead((BattleUnit *)units[0])) {
+            unsigned int status = battle->perfectFlags;
+            battle->outcome = 1;
+            battle->perfectFlags = status & ~1u;
+        } else {
+            battle->outcome = 0;
+        }
+    } else if (flags & 4) {
+        unsigned int status = battle->perfectFlags;
+        battle->outcome = 2;
+        battle->perfectFlags = status & ~1u;
+    } else if (flags & 2) {
+        unsigned int status = battle->perfectFlags;
+        battle->outcome = 2;
+        battle->perfectFlags = status & ~1u;
+    } else {
+        battle->outcome = 0;
+    }
+}
+
+void Battle_UpdateResume(Battle *battle)
+{
+    switch (battle->resumeRequested) {
+    case 1:
+        if (BattleMem_Lock())
+            battle->resumeRequested++;
+        break;
+    case 2:
+        BattleEffect_ReopenPacks();
+        battle->resumeRequested++;
+        break;
+    case 3:
+        if (!battle->resuming) {
+            for (int i = 0; i < 4; i++) {
+                BattleUnit *u = Battle_UnitAt(battle->units, i);
+                if (u)
+                    BattleUnit_RelocateModels(u);
+            }
+            EffectSystem_PrepareModels();
+            Game_SetSuspended(0);
+            battle->resuming = 1;
+        }
+        break;
+    }
+}
+
+void Battle_EndResume(Battle *battle)
+{
+    if (battle->resuming == 0) {
+        return;
+    }
+    battle->suspended = 0;
+    battle->resumeRequested = 0;
+    battle->resuming = 0;
+}
+
+struct Row {
+    int a[4];
+    int b[4];
+};
+
+extern "C" {
+extern Row g_BattleCameraPresets[1];
+}
+
+Battle *Battle_Ctor(Battle *battle, int arg)
+{
+    Task_Ctor(battle, 0);
+    *(void **)((char *)battle + 0x44) = Battle_vtable;
+    battle->active = 1;
+    battle->houguFieldTurns = 0;
+    battle->outcome = 0;
+    battle->actionCount = 0;
+    battle->perfectFlags = 0;
+    battle->battleId = -1;
+    battle->flags = 0;
+    for (int i = 0; i < 4; i++) {
+        battle->slotIds[i] = -1;
+        battle->paramIds[i] = -1;
+        battle->unitParams[i] = 0;
+        battle->f88[i] = -1;
+        battle->modelVariants[i] = 1;
+        battle->costumes[i] = -1;
+        battle->paramOffsets[i] = 0;
+    }
+    battle->battleArea = 0x82;
+    battle->turnLimit = 0;
+    battle->phase = 0;
+    battle->script = 0;
+    battle->loadState = 0;
+    battle->turn = 0;
+    battle->resultFlags = 0;
+    __vec_new(battle->side, 2, 0x10C, (void *(*)(void *))BattleSide_Ctor);
+    battle->savedTrack = -1;
+    battle->track = -1;
+    battle->voiceFlags = 0;
+    battle->stateFlags = 0;
+    battle->f340 = 0;
+    battle->f344 = 0;
+    battle->timeFlags = 0;
+    battle->freezeFrames = 0;
+    battle->slowFrames = 0;
+    battle->slowRate = 0;
+    battle->f358 = 0;
+    battle->betweenActions = 1;
+    battle->supportSide = 0;
+    battle->camera = 0;
+    battle->nextShotDelay = -1;
+    battle->nextShotId = -1;
+    battle->nextShotUnit = 0;
+    battle->shotUnit = 0;
+    battle->forcedShot = -1;
+    battle->extraAttacker = 0;
+    battle->f37C = 0;
+    battle->judgeResult = -1;
+    battle->winFlags = 0;
+    battle->dropCount = 0;
+    battle->rewardMoney = 0;
+    battle->f3B0 = 0;
+    battle->rewardExp = 0;
+    battle->dropItem = -1;
+    battle->dropCategory = -1;
+    battle->f3C4 = 0;
+    battle->endFadeStarted = 0;
+    battle->endFlags = 0;
+    battle->endDelay = 0;
+    battle->hud = 0;
+    battle->trackPending = 0;
+    battle->trackFade = 0;
+    battle->cmdSelectStep = 0;
+    battle->suspended = 0;
+    battle->resumeRequested = 0;
+    battle->resuming = 0;
+    battle->effect = 0;
+    battle->cmdRolling = 0;
+    battle->cmdRollFrame = 0;
+    battle->cmdRollFrames = 0;
+    battle->extraSkillFlags = 0;
+    battle->savedNear = 0.0f;
+    battle->savedFar = 0.0f;
+    Battle_Init(battle, (BattleParam *)arg);
+    battle->loadState = 1;
+    bool set;
+    if (battle->battleId == -1) {
+        set = 0;
+        for (int j = 0; j < 4; j++) {
+            if (j == 0) {
+                if (battle->slotIds[j] == 0x14) {
+                    switch (battle->costumes[j]) {
+                    case 2:
+                        battle->paramOffsets[j] = 1;
+                        break;
+                    case 4:
+                        battle->paramOffsets[j] = 2;
+                        break;
+                    case 3:
+                        battle->paramOffsets[j] = 3;
+                        break;
+                    }
+                } else {
+                    switch (battle->costumes[j]) {
+                    case 1:
+                        battle->paramOffsets[j] = 1;
+                        break;
+                    case 2:
+                        battle->paramOffsets[j] = 2;
+                        break;
+                    case 3:
+                        battle->paramOffsets[j] = 4;
+                        break;
+                    case 4:
+                        battle->paramOffsets[j] = 3;
+                        break;
+                    }
+                }
+            }
+            int v = -1;
+            if (battle->paramIds[j] != -1)
+                v = CharaParam_GetId(battle->paramIds[j] + battle->paramOffsets[j]);
+            battle->slotIds[j] = v;
+        }
+    } else
+        set = 1;
+    if (set) {
+        for (int k = 0; k < 4; k++) {
+            int id = g_BattleCameraPresets[battle->battleId].a[k];
+            battle->paramIds[k] = id;
+            if (id != -1) {
+                battle->slotIds[k] = CharaParam_GetId(id);
+                battle->f88[k] = g_BattleCameraPresets[battle->battleId].b[k];
+            }
+        }
+    }
+    return battle;
+}
+
+inline bool Has(BattleUnit **u, int i)
+{
+    bool r = At(u, i) != 0;
+    return r;
+}
+
+inline int Nine(Battle *b)
+{
+    int r = 9;
+    if ((b->flags & 8) && b->turnLimit != 1)
+        r = 4;
+    return r;
+}
+
+inline int Rest(Battle *b, int q, Actor *d)
+{
+    int r = 7;
+    if (q != 0x28) {
+        r = 8;
+        if (q != 0x27) {
+            if (d->charaId == 0x43 || d->charaId == 0x45)
+                r = 9;
+            else {
+                r = 0;
+                if (!(b->flags & 8) || b->turnLimit == 1)
+                    r = 1;
+            }
+        }
+    }
+    return r;
+}
+
+inline int Rm(Battle *b, int q, Actor *d)
+{
+    int r;
+    if (q == 0x21)
+        r = 0;
+    else if (q == 0x2D || q == 0x15)
+        r = 10;
+    else if (q == 0x18 || q == 0x20 || q == 0x22 || q == 0x23 || q == 0x25 || q == 0x2A || q == 0x2B || q == 0x2C ||
+             q == 0x2E || q == 0x1F)
+        r = Nine(b);
+    else
+        r = Rest(b, q, d);
+    return r;
+}
+
+inline int Main(Battle *b, int q, Actor *d)
+{
+    int r;
+    if (q == 0x2F)
+        r = 4;
+    else if (q == 0x19)
+        r = 2;
+    else if (q == 0x18 && d->charaId == 0x67)
+        r = 4;
+    else
+        r = Rm(b, q, d);
+    return r;
+}
+
+inline int Def(int q)
+{
+    int r = 2;
+    if (q == 0x5C || q == 0x5D || q == 0x5E || q == 0x5F || q == 0x60)
+        r = 3;
+    return r;
+}
+
+inline int Both(Battle *b, int *k, Actor *d)
+{
+    int c = k[2];
+    if ((c == 2 && k[3] == 3) || (k[3] == 2 && c == 3))
+        return 6;
+    if (k[0] == CHARA_GAWAIN && k[1] == CHARA_BB_MOONCANCER && c == 0xB)
+        return 6;
+    if (k[0] == 0x2F || k[1] == 0x2F)
+        return 1;
+    return Main(b, k[1], d);
+}
+
+int Battle_GetVsType(Battle *battle)
+{
+    int kinds[4];
+    BattleUnit **us = battle->units;
+    BattleUnit *u;
+    int k;
+    for (int i = 0; i < 4; i++) {
+        k = -1;
+        if (Has(us, i)) {
+            u = At(us, i);
+            k = u->kind;
+        }
+        kinds[i] = k;
+    }
+    BattleUnit *a = us[0];
+    BattleUnit *c = us[1];
+    int ka = -1;
+    if (a)
+        ka = Chara_GetKind(a->actor);
+    Actor *d = 0;
+    int kc = -1;
+    if (c) {
+        d = c->actor;
+        kc = Chara_GetKind(d);
+    }
+    int r;
+    if (!a)
+        r = 2;
+    else if (ka == 1 && kc == 1)
+        r = Both(battle, kinds, d);
+    else
+        r = Def(kinds[1]);
+    return r;
+}
+
+inline void Kill(BattleUnit *u)
+{
+    List_ClearNoFail_0899F058((ListHead *)&u->cameraEvents);
+    List_ClearNoFail_0899F0B8((ListHead *)&u->events11DC);
+    List_ClearNoFail_0899F178((ListHead *)&u->events11E8);
+    List_ClearNoFail_0899F298((ListHead *)&u->events11F4);
+    List_ClearNoFail_0899F2F8((ListHead *)&u->events11F8);
+    List_ClearNoFail_0899F358((ListHead *)&u->events11FC);
+    List_ClearNoFail_0899F3B8((ListHead *)&u->events1200);
+    List_ClearNoFail_0899F5F8((ListHead *)&u->events1218);
+    List_ClearNoFail_0899F658((ListHead *)&u->events121C);
+    List_ClearNoFail_0899F6B8((ListHead *)&u->events1220);
+    List_ClearNoFail_0899F7D8((ListHead *)&u->events122C);
+    List_ClearNoFail_0899F598((ListHead *)&u->events1214);
+    List_ClearNoFail_0899F238((ListHead *)&u->effectEvents);
+    List_ClearNoFail_0899F898((ListHead *)&u->events1234);
+    List_ClearNoFail_0899F8F8((ListHead *)&u->events1238);
+    List_ClearNoFail_0899F958((ListHead *)&u->events123C);
+    List_ClearNoFail_0899F9B8((ListHead *)&u->textEvents);
+    List_ClearNoFail_0899FA18((ListHead *)&u->events1244);
+}
+
+struct Step {
+    BattleUnit *const *p;
+    int i;
+
+    Step(BattleUnit *const *a, int b) : i(b) { p = a; }
+};
+
+inline void KillAll(Battle *s)
+{
+    int i;
+    BattleUnit *w;
+    unsigned h;
+    int in;
+    BattleUnit *const *p;
+    i = 0;
+    in = 1;
+    w = s->unitArray.u[0];
+    h = w != 0;
+    p = s->unitArray.u;
+    do {
+        if (i < 0 || !in)
+            w = 0;
+        else
+            w = *p;
+        h = w != 0;
+        if (h) {
+            BattleUnit *cur = ((i < 0 || !in) ? 0 : *p);
+            Step st(p, i);
+            BattleUnit *u = cur;
+            Kill(u);
+            p = st.p;
+            i = st.i;
+        }
+        i++;
+        in = i < 4;
+        p++;
+    } while (in);
+}
+
+void Battle_Update(Battle *battle)
+{
+    switch (battle->loadState) {
+    case 0:
+        break;
+    case 1:
+        Battle_LockMemory();
+        BattleEffect_Open((int)&battle->battleId);
+        battle->loadState = 2;
+        break;
+    case 2:
+        BattleEffect_StartLoad();
+        battle->loadState = 3;
+        break;
+    case 3:
+        BattleEffect_UpdateUnitPacks();
+        if (BattleEffect_IsUnitPacksLoaded()) {
+            battle->loadState = 4;
+            BattleEffect_RequestCommon();
+        }
+        break;
+    case 4:
+        Battle_Enter(battle);
+        battle->loadState = 5;
+        break;
+    case 5: {
+        if (!BattleEffect_IsCommonLoaded())
+            BattleEffect_UpdateCurrentLoad();
+        if (battle->trackPending && !Sound_IsStreamPlaying((Sound *)g_Sound, 0)) {
+            int id = battle->track;
+            unsigned char play = 1;
+            Sound_PlayVoice((SoundView *)g_Sound, id, 0, play, 0xF, 0x7F);
+            battle->trackPending = 0;
+        }
+        BattleHud_Update(battle->hud);
+        if (battle->nextShotId != -1) {
+            if (--battle->nextShotDelay < 0) {
+                GameCamera_SetMode((GameCamera *)g_Camera, 7, 0);
+                battle->shotUnit = battle->unitArray.At(battle->nextShotUnit);
+                GameCamera_StartShot((GameCamera *)g_Camera, battle->nextShotId);
+                battle->nextShotId = -1;
+                battle->nextShotUnit = 0;
+            }
+        }
+        bool stop = false;
+        if (battle->timeFlags & 1) {
+            if (--battle->freezeFrames < 0) {
+                battle->timeFlags &= ~1;
+                battle->f358 = 0;
+            }
+            stop = 1;
+        } else if (battle->timeFlags & 2) {
+            int n = --battle->slowFrames;
+            if (n < 0)
+                battle->timeFlags &= ~2;
+            else if (n % battle->slowRate)
+                stop = 1;
+        }
+        if (battle->stateFlags & 0x10)
+            Battle_EndHouguField(battle);
+        BattleFade_Update((BattleFadeView *)g_BattleFadeEffect);
+        int v = BattleEffect_GetFieldSlot();
+        if (stop) {
+            if (!((unsigned char *)battle)[0x34] && v != 3 && !Game_IsCatchUpStep()) {
+                v = BattleEffect_GetField(v);
+                if (v)
+                    FieldMap_Draw((FieldMap *)v);
+            }
+            return;
+        }
+        Script_Update((Script *)battle->script, 1);
+        if (v != 3) {
+            int t = BattleEffect_GetField(v);
+            if (t)
+                FieldMap_Update((FieldMapView *)t);
+        }
+        for (int i = 0; i < 4; i++)
+            if (battle->unitArray.Has(i))
+                BattleUnit_UpdateScript(battle->unitArray.At(i));
+        if (battle->phase == 5)
+            Battle_UpdateHits(battle);
+        Battle_RunSkillHits(battle);
+        if (battle->phase == 5)
+            Battle_JudgeNextCmds(battle);
+        Battle_RunUnitEvents(battle);
+        bool two = false;
+        if (battle->endFlags & 1) {
+            if (battle->endDelay <= 0) {
+                BattleHud_ShowEven(battle->hud);
+                battle->endFlags = 0;
+                BattleCameraView b = g_Battle->camera->evenView;
+                GameCamera_StartKeyMove1((int)g_Camera, 0);
+                if (b.freezeFrames > 0) {
+                    battle->freezeFrames = b.freezeFrames;
+                    battle->timeFlags |= 1;
+                }
+                KillAll(battle);
+            } else
+                battle->endDelay--;
+        } else if (battle->endFlags & 2) {
+            if (battle->endDelay <= 0) {
+                BattleHud_ShowEven(battle->hud);
+                battle->endFlags = 0;
+                BattleCameraView b = g_Battle->camera->finishView;
+                GameCamera_StartKeyMove0((int)g_Camera, 0);
+                if (b.freezeFrames > 0) {
+                    battle->freezeFrames = b.freezeFrames;
+                    battle->timeFlags |= 1;
+                }
+                {
+                    int i;
+                    BattleUnit *w;
+                    unsigned h;
+                    int in;
+                    BattleUnit *const *p;
+                    i = 0;
+                    in = 1;
+                    w = battle->unitArray.u[0];
+                    h = w != 0;
+                    p = battle->unitArray.u;
+                    do {
+                        if (i < 0 || !in)
+                            w = 0;
+                        else
+                            w = *p;
+                        h = w != 0;
+                        if (h) {
+                            BattleUnit *cur = ((i < 0 || !in) ? 0 : *p);
+                            Step st(p, i);
+                            BattleUnit *u = cur;
+                            Kill(u);
+                            p = st.p;
+                            i = st.i;
+                        }
+                        i++;
+                        in = i < 4;
+                        p++;
+                    } while (in);
+                }
+                two = 1;
+            } else
+                battle->endDelay--;
+        }
+        GameCamera_UpdateIfDirty(g_Camera);
+        if (two)
+            for (int i = 0; i < 2; i++)
+                BattleUnit_ShowDamageNumber(battle->unitArray.At(i), 0xC, 0, 0, 0);
+        if (!((unsigned char *)battle)[0x34] && v != 3 && !Game_IsCatchUpStep()) {
+            v = BattleEffect_GetField(v);
+            if (v)
+                FieldMap_Draw((FieldMap *)v);
+        }
+        for (int i = 0; i < 4; i++)
+            if (battle->unitArray.Has(i))
+                BattleUnit_Update(battle->unitArray.At(i));
+        break;
+    }
+    }
+}

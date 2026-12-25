@@ -1,0 +1,1299 @@
+#include "game/cha_data_funcs.h"
+#include "game/chara_id_funcs.h"
+#include "game/chara_ids.h"
+#include "game/flag_funcs.h"
+#include "game/gfx_cmd_funcs.h"
+#include "game/gfx_cmds.h"
+#include "game/gfx_funcs.h"
+#include "game/gfx_vertex.h"
+#include "game/glyph_map_funcs.h"
+#include "game/item_funcs.h"
+#include "game/item_param_funcs.h"
+#include "game/libc_funcs.h"
+#include "game/psp_funcs.h"
+#include "game/save.h"
+#include "game/text_buf_funcs.h"
+#include "game/text_funcs.h"
+#include "game/text_globals.h"
+#include "game/vec.h"
+
+extern "C" {
+void sceKernelDcacheWritebackRange(void *, int);
+extern char s_RUBS[1];
+}
+
+int Text_MeasureExpanded(unsigned char *src, int maxLine)
+{
+    unsigned char *pbVar1;
+    int iVar2;
+    int local_20;
+
+    if (src == (unsigned char *)0x0) {
+        return 0;
+    }
+    local_20 = Text_Parse(
+        (char *)src, -1, 0xffffffff, -1, -1, (int *)0x0, (int)((int *)0x0), 0, (int)((int *)0x0), &local_20, 10);
+    pbVar1 = (unsigned char *)TextBuf_Reserve(local_20 + 1);
+    pbVar1 = (unsigned char *)Text_Expand((char *)src, (char *)pbVar1, local_20 + 1);
+    iVar2 = Text_Parse((char *)pbVar1, -1, 0xffffffff, -1, maxLine, (int *)0x0, (int)((int *)0x0), 0, (int)((int *)0x0),
+        (int *)0x0, 10);
+    return iVar2;
+}
+
+int Text_Measure(const char *str, int a, int maxLine)
+{
+    int result = 0;
+    int len;
+    if (!str)
+        return 0;
+    len = Text_Parse(str, -1, -1, -1, -1, 0, 0, 0, 0, &len, 10);
+    str = Text_Expand(str, TextBuf_Reserve(len + 1), len + 1);
+    Text_Parse(str, a, -1, -1, maxLine, &result, 0, 0, 0, 0, 10);
+    return result;
+}
+
+void Text_DrawVec(const Vec2 *origin, const Vec2 *scale, const Vec2 *clip, const char *text, unsigned int color,
+    int font, int style, int align)
+{
+    Vec2 at = *clip;
+    Vec2 pos = *origin;
+    Vec2 size = *scale;
+    Vec2 scaled = size;
+    Text_Draw(
+        pos.x, pos.y, (int)at.x, (int)at.y, text, align, color, scaled.x, scaled.y, 0, 0x200000, font, style, 0, 0);
+}
+
+void Text_DrawFormattedVec(const Vec2 *origin, const Vec2 *scale, const Vec2 *clip, const char *format, int align,
+    int color, int font, int style, int limit)
+{
+    float left = origin->x;
+    float top = origin->y;
+    float width = scale->x;
+    float height = scale->y;
+    int x = (int)clip->x;
+    int y = (int)clip->y;
+    Text_DrawFormatted(
+        left, top, x, y, 0, 0, 0, align, format, limit, color, width, height, 0, 0x200000, font, style, 0, 0);
+}
+
+#define false 0
+
+unsigned char Text_HasRuby(char *param_1)
+{
+    char *pcVar1;
+
+    if (param_1 == (char *)0x0) {
+        return false;
+    }
+    pcVar1 = (char *)strstr(param_1, s_RUBS);
+    return pcVar1 != (char *)0x0;
+}
+
+void Text_CopyBytes(char *d, const char *s, int n)
+{
+    int i;
+    for (i = 0; i < n; i++) {
+        *d = *s;
+        d++;
+        s++;
+    }
+}
+
+void Text_SetNumberVar(int i, int v)
+{
+    g_TextNumberVars[i] = v;
+}
+
+int Text_GetNumberVar(int i)
+{
+    return g_TextNumberVars[i];
+}
+
+int Text_Draw(float x, float y, int w, int h, const char *str, int align, unsigned int color, float sx, float sy,
+    int blend, unsigned int f1C, int a7, int s5, int s4, int s3)
+{
+    if (str) {
+        struct GfxTextCmd *o = (GfxTextCmd *)GfxCmd_New(0x58);
+        if (o) {
+            int len;
+            int i;
+            GfxCmd_Push((GfxCmd *)o, a7, s5);
+            o->type = 4;
+            o->scaleX = sx;
+            o->scaleY = sy;
+            o->x = (float)(int)x;
+            o->y = (float)(int)y;
+            o->align = align;
+            o->blend = blend;
+            o->image = f1C;
+            o->wrap = -1;
+            o->fadeSpan = 0;
+            o->charDelay = 0;
+            o->time = -1;
+            o->color = color;
+            o->charTimes = 0;
+            o->font = (Font *)s4;
+            o->rubyFont = (Font *)s3;
+            if (w == -1)
+                o->charWidth = 0x10;
+            else
+                o->charWidth = w;
+            if (h == -1)
+                o->charHeight = 0x18;
+            else
+                o->charHeight = h;
+            o->glyphCount = Text_Parse((char *)str, o->charWidth, o->charHeight, -1, -1, 0, 0, 0, 0, &len, 10);
+            o->text = Text_Expand((char *)str, 0, len + 1);
+            o->vertices = sceGuGetMemory(o->glyphCount * 0x60);
+            for (i = 0; i < o->glyphCount * 4; i++) {
+                ((struct TexColorVertex *)o->vertices)[i].color = color;
+            }
+            return 1;
+        }
+    }
+    return 0;
+}
+
+int Text_DrawTwoColor(float x, float y, int w, int h, const char *str, int align, unsigned int col1, unsigned int col2,
+    float sx, float sy, int blend, unsigned int f1C, int s7, int s6, int s5, int s4)
+{
+    struct GfxTextCmd *o = (GfxTextCmd *)GfxCmd_New(0x58);
+    if (o) {
+        int len;
+        int i;
+        GfxCmd_Push((GfxCmd *)o, s7, s6);
+        o->type = 4;
+        {
+            o->x = (float)(int)x;
+            o->y = (float)(int)y;
+            o->scaleX = sx;
+            o->scaleY = sy;
+            o->blend = blend;
+            o->image = f1C;
+        }
+        o->align = align;
+        o->wrap = -1;
+        o->fadeSpan = 0;
+        o->charDelay = 0;
+        o->time = -1;
+        o->color = col1;
+        o->charTimes = 0;
+        o->font = (Font *)s5;
+        o->rubyFont = (Font *)s4;
+        if (w == -1)
+            o->charWidth = 0x10;
+        else
+            o->charWidth = w;
+        if (h == -1)
+            o->charHeight = 0x18;
+        else
+            o->charHeight = h;
+        o->glyphCount = Text_Parse((char *)str, 0x10, 0x18, -1, -1, 0, 0, 0, 0, &len, 10);
+        o->text = Text_Expand((char *)str, 0, len + 1);
+        o->vertices = sceGuGetMemory(o->glyphCount * 0x60);
+        for (i = 0; i < o->glyphCount * 4; i += 4) {
+            o->vertices[i].color = col1;
+            o->vertices[i + 1].color = col1;
+            o->vertices[i + 2].color = col2;
+            o->vertices[i + 3].color = col2;
+        }
+        return 1;
+    }
+    return 0;
+}
+
+#define VARS ((int *)0x08B2924C)
+#define SJIS(c)                                                                                                        \
+    (((unsigned char)(c) >= 0x81 && (unsigned char)(c) < 0xA0) ||                                                      \
+        ((unsigned char)(c) >= 0xE0 && (unsigned char)(c) < 0xFD))
+
+typedef struct SkillTag {
+    char mark[3];
+    char id[3];
+} SkillTag;
+
+typedef struct ValueTag {
+    char mark[5];
+    char id[2];
+} ValueTag;
+
+typedef struct ItemVarTag {
+    char mark[5];
+    char kind[2];
+    char id[2];
+} ItemVarTag;
+
+typedef struct ItemTag {
+    char mark[5];
+    char kind[3];
+    char id;
+} ItemTag;
+
+typedef struct ServantTag {
+    char mark[4];
+} ServantTag;
+
+typedef struct NickTag {
+    char mark[5];
+} NickTag;
+
+typedef struct FamilyTag {
+    char mark[7];
+} FamilyTag;
+
+typedef struct GivenTag {
+    char mark[6];
+} GivenTag;
+
+typedef struct VarTag {
+    char mark[4];
+    char id[3];
+} VarTag;
+
+typedef struct FlagTag {
+    char mark[4];
+    char id[4];
+} FlagTag;
+
+#define SKIP(T) p = (const char *)((const T *)p + 1)
+#define COPY(n)                                                                                                        \
+    Text_CopyBytes(dst, p, n);                                                                                         \
+    p += n;                                                                                                            \
+    dst += n
+#define PUT(s)                                                                                                         \
+    {                                                                                                                  \
+        int len = strlen(s);                                                                                           \
+        int i;                                                                                                         \
+        for (i = 0; i < len; i++) {                                                                                    \
+            *dst = (s)[i];                                                                                             \
+            dst++;                                                                                                     \
+        }                                                                                                              \
+    }
+
+char *Text_Expand(const char *src, char *out, int size)
+{
+    char *start = out;
+    char *dst;
+    int skip = 0;
+    const char *p = src;
+    if (!out)
+        start = (char *)GfxCmd_New(size);
+    dst = start;
+    while (*p) {
+        char c = *p;
+        if (SJIS(c)) {
+            if (skip) {
+                COPY(2);
+                continue;
+            }
+            COPY(2);
+            continue;
+        }
+        switch (c) {
+        case '#':
+            if (p[1] == 'C') {
+                if (p[2] == 'D' && p[3] == 'E' && p[4] == 'F') {
+                    COPY(5);
+                    continue;
+                }
+                COPY(11);
+                continue;
+            }
+            if (p[1] == 'R') {
+                if (p[2] == 'E' && p[3] == 'N' && p[4] == 'D') {
+                    COPY(5);
+                    continue;
+                }
+                if (p[2] == 'U' && p[3] == 'B') {
+                    if (p[4] == 'E') {
+                        skip = 0;
+                        COPY(5);
+                        continue;
+                    }
+                    if (p[4] == 'S') {
+                        skip = 1;
+                        COPY(5);
+                        continue;
+                    }
+                }
+                COPY(11);
+                continue;
+            }
+            if (p[1] == 'S' && p[2] == 'V' && p[3] == 'T' && p[4] == '[') {
+                const char *end = strstr(p, D_089BE170);
+                if (end) {
+                    const char *q;
+                    switch (g_Save.chosenServantId) {
+                    case CHARA_SABER:
+                        q = p + 5;
+                        break;
+                    case CHARA_ARCHER:
+                        q = strstr(p, D_089BE174) + 2;
+                        break;
+                    case CHARA_CASTER:
+                        q = strstr(p, D_089BE174) + 2;
+                        q = strstr(q, D_089BE174) + 2;
+                        break;
+                    default:
+                        q = strstr(p, D_089BE174) + 2;
+                        q = strstr(q, D_089BE174) + 2;
+                        q = strstr(q, D_089BE174) + 2;
+                        break;
+                    }
+                    for (;;) {
+                        if (SJIS(*q)) {
+                            *dst = *q;
+                            q++;
+                            dst++;
+                        } else if (*q == ']')
+                            break;
+                        *dst = *q;
+                        q++;
+                        dst++;
+                    }
+                    {
+                        int n = end + 2 - p;
+                        p += n;
+                    }
+                } else {
+                    p += 2;
+                }
+            } else if (p[1] == 'S' && p[2] == 'V' && p[3] == 'T') {
+                const char *name = (const char *)CharaId_GetClassName(g_Save.chosenServantId);
+                if (name) {
+                    PUT(name);
+                    SKIP(ServantTag);
+                    continue;
+                }
+            } else if (p[1] == 'S' && p[2] == 'K') {
+                char num[4];
+                const char *name;
+                num[0] = p[3];
+                num[1] = p[4];
+                num[2] = p[5];
+                num[3] = 0;
+                name = ChaData_Text0(atoi(num));
+                if (name) {
+                    PUT(name);
+                    SKIP(SkillTag);
+                    continue;
+                }
+            } else if (p[1] == 'S') {
+                COPY(3);
+            } else if (p[1] == 'T' && p[2] == 'V' && p[3] == 'A' && p[4] == 'L') {
+                char num[32];
+                num[0] = p[5];
+                num[1] = p[6];
+                num[2] = 0;
+                sprintf(num, D_089BE178, g_TextNumberVars[atoi(num)]);
+                PUT(num);
+                SKIP(ValueTag);
+                continue;
+            } else if (p[1] == 'T' && p[2] == 'I' && p[3] == 'T' && p[4] == 'M') {
+                char num[4];
+                int kind;
+                const char *name;
+                num[0] = p[5];
+                num[1] = p[6];
+                num[2] = 0;
+                kind = g_TextNumberVars[atoi(num)];
+                num[0] = p[7];
+                num[1] = p[8];
+                num[2] = 0;
+                name = ItemParam_FindData(kind, g_TextNumberVars[atoi(num)]);
+                if (name)
+                    PUT(name);
+                SKIP(ItemVarTag);
+                continue;
+            } else if (p[1] == 'T' && p[2] == 'R' && p[3] == 'G') {
+                char num[4];
+                char ch = p[4];
+                num[1] = 0;
+                num[0] = ch;
+                ch = '#';
+                *dst = ch;
+                dst++;
+                *dst = 'S';
+                dst++;
+                *dst = 'P';
+                dst++;
+                *dst = '2';
+                p += 5;
+                dst++;
+                if (Item_HasRoundItem(atoi(num))) {
+                    *dst = '3';
+                    dst++;
+                } else {
+                    *dst = '4';
+                    dst++;
+                }
+                continue;
+            } else if (p[1] == 'T') {
+                COPY(3);
+            } else if (p[1] == 'I' && p[2] == 'T' && p[3] == 'E' && p[4] == 'M') {
+                char num[4];
+                int kind;
+                const char *name;
+                num[0] = p[5];
+                num[1] = p[6];
+                num[2] = p[7];
+                num[3] = 0;
+                kind = atoi(num);
+                num[0] = p[8];
+                num[1] = 0;
+                name = ItemParam_FindData(kind, atoi(num));
+                if (name)
+                    PUT(name);
+                SKIP(ItemTag);
+                continue;
+            } else if (p[1] == 'F' && p[2] == 'A' && p[3] == 'M' && p[4] == 'I' && p[5] == 'L' && p[6] == 'Y') {
+                PUT(g_Save.familyName);
+                SKIP(FamilyTag);
+                continue;
+            } else if (p[1] == 'G') {
+                if (p[2] == 'I' && p[3] == 'V' && p[4] == 'E' && p[5] == 'N') {
+                    PUT(g_Save.givenName);
+                    SKIP(GivenTag);
+                    continue;
+                }
+            } else if (p[1] == 'N') {
+                if (p[2] == 'I' && p[3] == 'C' && p[4] == 'K') {
+                    PUT(g_Save.nickName);
+                    SKIP(NickTag);
+                    continue;
+                }
+            } else if (p[1] == 'V' && p[2] == 'A' && p[3] == 'L') {
+                char num[32];
+                num[0] = p[4];
+                num[1] = p[5];
+                num[2] = p[6];
+                num[3] = 0;
+                sprintf(num, D_089BE178, VARS[atoi(num)]);
+                PUT(num);
+                SKIP(VarTag);
+                continue;
+            } else if (p[1] == 'F' && p[2] == 'L' && p[3] == 'G') {
+                char num[32];
+                num[0] = p[4];
+                num[1] = p[5];
+                num[2] = p[6];
+                num[3] = p[7];
+                num[4] = 0;
+                sprintf(num, D_089BE178, Flag_Get(atoi(num)));
+                PUT(num);
+                SKIP(FlagTag);
+                continue;
+            } else if (p[1] == '[') {
+                const char *end = strstr(p, D_089BE170);
+                if (end) {
+                    const char *q;
+                    if (g_Save.playerProfile == 0)
+                        q = p + 2;
+                    else
+                        q = strstr(p, D_089BE174) + 2;
+                    for (;;) {
+                        if (SJIS(*q)) {
+                            *dst = *q;
+                            q++;
+                            dst++;
+                        } else if (*q == ']')
+                            break;
+                        *dst = *q;
+                        q++;
+                        dst++;
+                    }
+                    {
+                        int n = end + 2 - p;
+                        p += n;
+                    }
+                } else {
+                    p += 2;
+                }
+            } else if (p[1] == 'S' && p[2] == 'P') {
+                COPY(5);
+                continue;
+            }
+            break;
+        case '\n':
+        case '\r':
+            break;
+        case ' ':
+            if (skip) {
+                COPY(1);
+                continue;
+            }
+            break;
+        default:
+            if (skip) {
+                COPY(1);
+                continue;
+            }
+            break;
+        }
+        COPY(1);
+    }
+    *dst = 0;
+    return start;
+}
+
+#define ParseSKIP(k)                                                                                                   \
+    p += k;                                                                                                            \
+    n += k
+#define GROW(k)                                                                                                        \
+    if (width)                                                                                                         \
+    *width += k
+#define WAIT(k)                                                                                                        \
+    if (time)                                                                                                          \
+    *time += k
+
+int Text_Parse(const char *src, int w, int h, int wrap, int maxLine, int *width, int *lines, int adv, int *time,
+    int *length, int space)
+{
+    const char *p = src;
+    int count = 0;
+    int skip = 0;
+    int line = 0;
+    int n = 0;
+    int col = 0;
+    int cw = w;
+    int ca;
+    if (width)
+        *width = 0;
+    if (time)
+        *time = 0;
+    ca = adv;
+    while (*p) {
+        if (col == wrap) {
+            if (line == maxLine) {
+                if (lines)
+                    *lines = line;
+                if (length)
+                    *length = n;
+                return count;
+            }
+            if (maxLine != -1)
+                count = 0;
+            col = 0;
+            if (width)
+                *width = 0;
+            line++;
+        }
+        if (SJIS(*p)) {
+            if (skip) {
+                n += 2;
+                p += 2;
+                continue;
+            }
+            GROW(cw);
+            count++;
+            col++;
+            n += 2;
+            WAIT(ca);
+            p += 2;
+            continue;
+        }
+        switch (*p) {
+        case '#':
+            if (p[1] == 'C') {
+                if (p[2] == 'D' && p[3] == 'E' && p[4] == 'F') {
+                    ParseSKIP(5);
+                    continue;
+                }
+                ParseSKIP(11);
+                continue;
+            }
+            if (p[1] == 'R') {
+                if (p[2] == 'E' && p[3] == 'N' && p[4] == 'D') {
+                    ParseSKIP(5);
+                    continue;
+                }
+                if (p[2] == 'U' && p[3] == 'B') {
+                    if (p[4] == 'E') {
+                        skip = 0;
+                        ParseSKIP(5);
+                        continue;
+                    }
+                    if (p[4] == 'S') {
+                        skip = 1;
+                        ParseSKIP(5);
+                        continue;
+                    }
+                }
+                if (p[2] == 'O' && p[3] == 'F' && p[4] == 'S') {
+                    n += 9;
+                    p += 9;
+                    continue;
+                }
+                ParseSKIP(11);
+                continue;
+            }
+            if (p[1] == 'S' && p[2] == 'V' && p[3] == 'T' && p[4] == '[') {
+                const char *end = strstr(p, D_089BE170);
+                if (end) {
+                    const char *q;
+                    switch (g_Save.chosenServantId) {
+                    case CHARA_SABER:
+                        q = p + 5;
+                        break;
+                    case CHARA_ARCHER:
+                        q = strstr(p, D_089BE174) + 2;
+                        break;
+                    case CHARA_CASTER:
+                        q = strstr(p, D_089BE174) + 2;
+                        q = strstr(q, D_089BE174) + 2;
+                        break;
+                    default:
+                        q = strstr(p, D_089BE174) + 2;
+                        q = strstr(q, D_089BE174) + 2;
+                        q = strstr(q, D_089BE174) + 2;
+                        break;
+                    }
+                    for (;;) {
+                        if (SJIS(*q)) {
+                            n++;
+                            q++;
+                        } else if (*q == ']')
+                            break;
+                        count++;
+                        n++;
+                        q++;
+                        GROW(cw);
+                        WAIT(ca);
+                    }
+                    {
+                        int skipped = end + 2 - p;
+                        p += skipped;
+                    }
+                } else {
+                    p += 2;
+                }
+            } else if (p[1] == 'S' && p[2] == 'V' && p[3] == 'T') {
+                const char *name = (const char *)CharaId_GetClassName(g_Save.chosenServantId);
+                if (name) {
+                    int amount = strlen(name);
+                    count += amount;
+                    n += amount;
+                    p += 4;
+                    GROW(amount * cw);
+                    WAIT(amount * ca);
+                    continue;
+                }
+            } else if (p[1] == 'S' && p[2] == 'P') {
+                count++;
+                p += 5;
+                n += 5;
+                GROW(cw);
+                WAIT(ca);
+                continue;
+            } else if (p[1] == 'S' && p[2] == 'K') {
+                char num[4];
+                const char *name;
+                num[0] = p[3];
+                num[1] = p[4];
+                num[2] = p[5];
+                num[3] = 0;
+                name = ChaData_Text0(atoi(num));
+                if (name) {
+                    int amount = strlen(name);
+                    count += amount;
+                    n += amount;
+                    p += 6;
+                    GROW(amount * cw);
+                    WAIT(amount * ca);
+                    continue;
+                }
+            } else if (p[1] == 'S') {
+                switch (p[2]) {
+                case '1':
+                    cw = (int)(w * 0.25f);
+                    ParseSKIP(3);
+                    continue;
+                case '2':
+                    cw = (int)(w * 0.5f);
+                    ParseSKIP(3);
+                    continue;
+                case '3':
+                    cw = (int)(w * 0.75f);
+                    ParseSKIP(3);
+                    continue;
+                case '4':
+                    cw = w;
+                    ParseSKIP(3);
+                    continue;
+                case '5':
+                    cw = (int)(w * 1.25f);
+                    ParseSKIP(3);
+                    continue;
+                case '6':
+                    cw = (int)(w * 1.5f);
+                    ParseSKIP(3);
+                    continue;
+                case '7':
+                    cw = (int)(w * 2.0f);
+                    ParseSKIP(3);
+                    continue;
+                }
+            } else if (p[1] == 'T' && p[2] == 'V' && p[3] == 'A' && p[4] == 'L') {
+                char num[32];
+                int amount;
+                num[0] = p[5];
+                num[1] = p[6];
+                num[2] = 0;
+                sprintf(num, D_089BE178, g_TextNumberVars[atoi(num)]);
+                amount = strlen(num);
+                n += amount;
+                count += amount;
+                p += 7;
+                GROW(amount * cw);
+                WAIT(amount * ca);
+                continue;
+            } else if (p[1] == 'T' && p[2] == 'I' && p[3] == 'T' && p[4] == 'M') {
+                char num[4];
+                int kind;
+                const char *name;
+                num[0] = p[5];
+                num[1] = p[6];
+                num[2] = 0;
+                kind = g_TextNumberVars[atoi(num)];
+                num[0] = p[7];
+                num[1] = p[8];
+                num[2] = 0;
+                name = ItemParam_FindData(kind, g_TextNumberVars[atoi(num)]);
+                if (name) {
+                    int amount = strlen(name);
+                    GROW(amount * cw);
+                    count += amount;
+                    n += amount;
+                    col += amount;
+                    WAIT(amount * ca);
+                    GROW(amount * cw);
+                }
+                p += 9;
+                continue;
+            } else if (p[1] == 'T' && p[2] == 'R' && p[3] == 'G') {
+                p += 5;
+                n += 5;
+                count++;
+                GROW(cw);
+                WAIT(ca);
+                continue;
+            } else if (p[1] == 'T') {
+                switch (p[2]) {
+                case '1':
+                    ca = (int)(adv * 5.0f);
+                    ParseSKIP(3);
+                    continue;
+                case '2':
+                    ca = (int)(adv * 1.5f);
+                    ParseSKIP(3);
+                    continue;
+                case '3':
+                    ca = (int)(adv * 1.25f);
+                    ParseSKIP(3);
+                    continue;
+                case '4':
+                    ca = adv;
+                    ParseSKIP(3);
+                    continue;
+                case '5':
+                    ca = (int)(adv * 0.75f);
+                    ParseSKIP(3);
+                    continue;
+                case '6':
+                    ca = (int)(adv * 0.5f);
+                    ParseSKIP(3);
+                    continue;
+                case '7':
+                    ca = (int)(adv * 0.25f);
+                    ParseSKIP(3);
+                    continue;
+                }
+            } else if (p[1] == 'I' && p[2] == 'T' && p[3] == 'E' && p[4] == 'M') {
+                char num[4];
+                int kind;
+                const char *name;
+                num[0] = p[5];
+                num[1] = p[6];
+                num[2] = p[7];
+                num[3] = 0;
+                kind = atoi(num);
+                num[0] = p[8];
+                num[1] = 0;
+                name = ItemParam_FindData(kind, atoi(num));
+                if (name) {
+                    int amount = strlen(name);
+                    GROW(amount * cw);
+                    count += amount;
+                    n += amount;
+                    col += amount;
+                    WAIT(amount * ca);
+                }
+                p += 9;
+                continue;
+            } else if (p[1] == 'F' && p[2] == 'A' && p[3] == 'M' && p[4] == 'I' && p[5] == 'L' && p[6] == 'Y') {
+                int amount = strlen(g_Save.familyName);
+                count += amount >> 1;
+                n += amount;
+                p += 7;
+                GROW(cw * (amount >> 1));
+                WAIT(ca * (amount >> 1));
+                continue;
+            } else if (p[1] == 'G') {
+                if (p[2] == 'I' && p[3] == 'V' && p[4] == 'E' && p[5] == 'N') {
+                    int amount = strlen(g_Save.givenName);
+                    count += amount >> 1;
+                    n += amount;
+                    p += 6;
+                    GROW(cw * (amount >> 1));
+                    WAIT(ca * (amount >> 1));
+                    continue;
+                }
+            } else if (p[1] == 'N') {
+                if (p[2] == 'I' && p[3] == 'C' && p[4] == 'K') {
+                    int amount = strlen(g_Save.nickName);
+                    count += amount >> 1;
+                    n += amount;
+                    p += 5;
+                    GROW(cw * (amount >> 1));
+                    WAIT(ca * (amount >> 1));
+                    continue;
+                }
+            } else if (p[1] == 'V' && p[2] == 'A' && p[3] == 'L') {
+                char num[32];
+                int amount;
+                num[0] = p[4];
+                num[1] = p[5];
+                num[2] = p[6];
+                num[3] = 0;
+                sprintf(num, D_089BE178, VARS[atoi(num)]);
+                amount = strlen(num);
+                n += amount;
+                count += amount;
+                p += 7;
+                GROW(amount * cw);
+                WAIT(amount * ca);
+                continue;
+            } else if (p[1] == 'F' && p[2] == 'L' && p[3] == 'G') {
+                char num[32];
+                num[0] = p[4];
+                num[1] = p[5];
+                num[2] = p[6];
+                num[3] = p[7];
+                num[4] = 0;
+                sprintf(num, D_089BE178, Flag_Get(atoi(num)));
+                n += strlen(num);
+                p += 8;
+                GROW(cw);
+                WAIT(ca);
+                continue;
+            } else if (p[1] == '[') {
+                const char *end = strstr(p, D_089BE170);
+                if (end) {
+                    const char *q;
+                    if (g_Save.playerProfile == 0)
+                        q = p + 2;
+                    else
+                        q = strstr(p, D_089BE174) + 2;
+                    for (;;) {
+                        if (SJIS(*q)) {
+                            n++;
+                            q++;
+                        } else if (*q == ']')
+                            break;
+                        count++;
+                        n++;
+                        q++;
+                        GROW(cw);
+                        WAIT(ca);
+                    }
+                    {
+                        int skipped = end + 2 - p;
+                        p += skipped;
+                    }
+                    continue;
+                }
+                p += 2;
+                continue;
+            }
+            n++;
+            if (skip) {
+                p++;
+                continue;
+            }
+            GROW(10);
+            count++;
+            col++;
+            WAIT(ca);
+            break;
+        case '\n':
+        case '\r':
+            n++;
+            if (line == maxLine) {
+                if (lines)
+                    *lines = line;
+                if (length)
+                    *length = n;
+                return count;
+            }
+            if (maxLine != -1)
+                count = 0;
+            col = 0;
+            if (width)
+                *width = 0;
+            line++;
+            if (p[1] == 0xD) {
+                n++;
+                p++;
+            }
+            break;
+        case ' ':
+            n++;
+            if (skip) {
+                p++;
+                continue;
+            }
+            GROW(space);
+            count++;
+            col++;
+            WAIT(ca);
+            break;
+        default:
+            n++;
+            if (skip) {
+                p++;
+                continue;
+            }
+            GROW(space);
+            count++;
+            col++;
+            WAIT(ca);
+            break;
+        }
+        p++;
+    }
+    line++;
+    if (lines)
+        *lines = line;
+    if (length)
+        *length = n;
+    return count;
+}
+
+int Text_DrawFormatted(float x, float y, int w, int h, int speed, int adv, int time, int f24, const char *str,
+    int align, int color, float sx, float sy, int blend, unsigned int f1C, int a7, int s5, int s4, int s3)
+{
+    int skip = 0;
+    if (str) {
+        struct GfxTextCmd *o = (struct GfxTextCmd *)GfxCmd_New(0x58);
+        if (o) {
+            int len;
+            char buf[4];
+            const char *p;
+            GfxCmd_Push((GfxCmd *)o, a7, s5);
+            o->type = 4;
+            o->x = (float)(int)x;
+            o->y = (float)(int)y;
+            o->scaleX = sx;
+            o->scaleY = sy;
+            o->align = align;
+            o->blend = blend;
+            o->image = f1C;
+            o->wrap = f24;
+            o->fadeSpan = speed;
+            o->charDelay = adv;
+            o->time = time;
+            o->color = color;
+            o->font = (Font *)s4;
+            o->rubyFont = (Font *)s3;
+            if (w == -1)
+                o->charWidth = 0x10;
+            else
+                o->charWidth = w;
+            if (h == -1)
+                o->charHeight = 0x18;
+            else
+                o->charHeight = h;
+            o->glyphCount = Text_Parse(str, o->charWidth, o->charHeight, f24, -1, 0, 0, 0, 0, &len, 10);
+            o->text = Text_Expand(str, 0, len + 1);
+            o->vertices = sceGuGetMemory(o->glyphCount * 0x60);
+            o->charTimes = (int *)GfxCmd_New(o->glyphCount * 4);
+            p = o->text;
+            {
+                int col = color;
+                int n = o->glyphCount;
+                int i = 0;
+                float ratio = (float)(unsigned int)((color >> 24) & 0xFF) / 255.0f;
+                int cur = (color >> 24) & 0xFF;
+                int count = 0;
+                int span = speed;
+                int wait = adv;
+                int at = 0;
+                for (i = 0; i < o->glyphCount * 4;) {
+                    char c;
+                    if (time != -1) {
+                        cur = (time - at) * 255 / span;
+                        o->charTimes[count] = at;
+                        if (time >= at + span)
+                            cur = 255;
+                        else if (cur < 0)
+                            break;
+                    }
+                    c = *p;
+                    if (((unsigned char)c >= 0x81 && (unsigned char)c < 0xA0) ||
+                        ((unsigned char)c >= 0xE0 && (unsigned char)c < 0xFD)) {
+                        if (skip) {
+                            p += 2;
+                            continue;
+                        }
+                        p += 2;
+                    } else {
+                        switch (c) {
+                        case '#':
+                            if (p[1] == 'C') {
+                                if (p[2] == 'D' && p[3] == 'E' && p[4] == 'F') {
+                                    col = color;
+                                    p += 5;
+                                    continue;
+                                }
+                                if (!(o->align & 0x20)) {
+                                    int r, g, b;
+                                    buf[0] = p[2];
+                                    buf[1] = p[3];
+                                    buf[2] = p[4];
+                                    buf[3] = 0;
+                                    r = atoi(buf) & 0xFF;
+                                    buf[0] = p[5];
+                                    buf[1] = p[6];
+                                    buf[2] = p[7];
+                                    buf[3] = 0;
+                                    g = atoi(buf) & 0xFF;
+                                    buf[0] = p[8];
+                                    buf[1] = p[9];
+                                    buf[2] = p[10];
+                                    buf[3] = 0;
+                                    b = atoi(buf) & 0xFF;
+                                    if (color != (int)(((color >> 24) & 0xFF) << 24))
+                                        col = 0xFF000000 | b << 16 | g << 8 | r;
+                                }
+                                p += 11;
+                                continue;
+                            }
+                            if (p[1] == 'R') {
+                                if (p[2] == 'E' && p[3] == 'N' && p[4] == 'D') {
+                                    p += 5;
+                                    continue;
+                                }
+                                if (p[2] == 'U' && p[3] == 'B') {
+                                    if (p[4] == 'E') {
+                                        skip = 0;
+                                        p += 5;
+                                        continue;
+                                    }
+                                    if (p[4] == 'S') {
+                                        p += 5;
+                                        skip = 1;
+                                        continue;
+                                    }
+                                }
+                                if (p[2] == 'O' && p[3] == 'F' && p[4] == 'S') {
+                                    p += 9;
+                                    continue;
+                                }
+                                p += 11;
+                                continue;
+                            }
+                            if (p[1] == 'S' && p[2] == 'P') {
+                                p += 5;
+                                if (skip)
+                                    continue;
+                                break;
+                            }
+                            if (p[1] == 'S') {
+                                switch (p[2]) {
+                                case '1':
+                                case '2':
+                                case '3':
+                                case '4':
+                                case '5':
+                                case '6':
+                                case '7':
+                                    p += 3;
+                                    continue;
+                                }
+                            } else if (p[1] == 'T') {
+                                switch (p[2]) {
+                                case '1':
+                                    wait = (int)(adv * 5.0f);
+                                    p += 3;
+                                    continue;
+                                case '2':
+                                    wait = (int)(adv * 1.5f);
+                                    p += 3;
+                                    continue;
+                                case '3':
+                                    wait = (int)(adv * 1.25f);
+                                    p += 3;
+                                    continue;
+                                case '4':
+                                    wait = adv;
+                                    p += 3;
+                                    continue;
+                                case '5':
+                                    wait = (int)(adv * 0.75f);
+                                    p += 3;
+                                    continue;
+                                case '6':
+                                    wait = (int)(adv * 0.5f);
+                                    p += 3;
+                                    continue;
+                                case '7':
+                                    wait = (int)(adv * 0.25f);
+                                    p += 3;
+                                    continue;
+                                }
+                            }
+                            p++;
+                            if (skip)
+                                continue;
+                            break;
+                        case '\n':
+                        case '\r':
+                        case ' ':
+                            if (p[1] == 0xD)
+                                p++;
+                            p++;
+                            continue;
+                        default:
+                            p++;
+                            if (skip)
+                                continue;
+                            break;
+                        }
+                    }
+                    {
+                        unsigned int k = ((int)(cur * ratio) & 0xFF) << 24 | (col >> 16 & 0xFF) << 16 |
+                                         (col >> 8 & 0xFF) << 8 | (col & 0xFF);
+                        o->vertices[i].color = k;
+                        o->vertices[i + 1].color = k;
+                        o->vertices[i + 2].color = k;
+                        o->vertices[i + 3].color = k;
+                    }
+                    at += wait;
+                    i += 4;
+                    count++;
+                }
+                o->glyphCount = count;
+            }
+            return 1;
+        }
+    }
+    return 0;
+}
+
+typedef struct Font {
+    int w, h;
+} Font;
+
+int Text_DrawFontGlyphs(GfxTextCmd *gfxTextCmd, Font *font, int perRow, int unused, int perPage, const char *str,
+    const char *end, int n, int first, int width, float x, float y)
+{
+    int offset = 0;
+    int count = 0;
+    int base = g_TextCharIndex;
+    const char *p;
+    int step;
+    float rate, pos;
+    for (p = str; p <= end;) {
+        int c = (unsigned char)*p;
+        if ((c > 0x80 && c < 0xA0) || (c >= 0xE0 && c < 0xFD))
+            p += 2;
+        else
+            p += 1;
+        count++;
+    }
+    rate = (float)n / (float)count;
+    step = (width / count + width - 8) / count;
+    if (step < 8)
+        step = 8;
+    if ((gfxTextCmd->align & 0x80) && n < 4)
+        offset = width / 2 - ((count - 1) * step + 8) / 2;
+    pos = (float)first;
+    y += 2.0f;
+    x += (float)(base + offset);
+    for (p = str; p <= end;) {
+        int i = (int)pos;
+        int time, color, c, high, a, alpha, g;
+        short code;
+        if (i >= gfxTextCmd->glyphCount)
+            break;
+        time = gfxTextCmd->time;
+        c = (unsigned char)*p;
+        alpha = gfxTextCmd->color >> 24 & 0xFF;
+        high = c << 8;
+        if (time != -1) {
+            int t = gfxTextCmd->charTimes[i];
+            a = (gfxTextCmd->time - t) * 255 / gfxTextCmd->fadeSpan;
+            if (gfxTextCmd->time >= t + gfxTextCmd->fadeSpan)
+                a = 255;
+        } else
+            a = 255;
+        if (alpha < a)
+            a = alpha;
+        if ((c > 0x80 && c < 0xA0) || (c >= 0xE0 && c < 0xFD)) {
+            code = (high | (unsigned char)p[1]);
+            p += 2;
+        } else {
+            code = high;
+            p += 1;
+        }
+        g = GlyphMap_FindIndex(font, code);
+        if (g != -1) {
+            unsigned int color;
+            int index, col, row, u, w;
+            TexColorVertex *v = sceGuGetMemory(4 * sizeof(TexColorVertex));
+            if (!v)
+                break;
+            Gfx_UseTexture(((gfxTextCmd->image >> 16) + 1) << 16 | g / perPage);
+            index = g % perPage;
+            col = index % perRow;
+            row = index / perRow;
+            u = col * font->w;
+            w = row * font->h;
+            v[0].x = 0.0f;
+            v[0].y = 0.0f;
+            v[0].z = 0.0f;
+            v[0].x += x;
+            v[0].y += y;
+            v[1].x = 8.0f;
+            v[1].y = 0.0f;
+            v[1].z = 0.0f;
+            v[1].x += x;
+            v[1].y += y;
+            v[2].x = 0.0f;
+            v[2].y = 8.0f;
+            v[2].z = 0.0f;
+            v[2].x += x;
+            v[2].y += y;
+            v[3].x = 8.0f;
+            v[3].y = 8.0f;
+            v[3].z = 0.0f;
+            v[3].x += x;
+            v[3].y += y;
+            color = a << 24 | (D_08A29798 >> 16 & 0xFF) << 16 | (D_08A29798 >> 8 & 0xFF) << 8 | (D_08A29798 & 0xFF);
+            v[0].color = v[1].color = v[2].color = v[3].color = color;
+            v[0].u = (float)u;
+            v[0].v = (float)w;
+            v[1].u = (float)(u + font->w - 1);
+            v[1].v = (float)w;
+            v[2].u = (float)u;
+            v[2].v = (float)(w + font->h - 1);
+            v[3].u = (float)(u + font->w - 1);
+            v[3].v = (float)(w + font->h - 1);
+            sceKernelDcacheWritebackRange(v, 4 * sizeof(TexColorVertex));
+            sceGuDrawArray(4, (void *)0x80019F, 4, 0, v);
+        }
+        x += (float)step;
+        pos += rate;
+    }
+    return 1;
+}

@@ -1,0 +1,82 @@
+#include "game/layout_funcs.h"
+#include "game/layout_script_funcs.h"
+#include "game/mob_funcs.h"
+
+int LayoutScript_GetPartCount(Script *script)
+{
+    return Mob_GetPartCount(script);
+}
+
+int LayoutScript_FindPart(Script *script, const char *name)
+{
+    return Mob_FindPart(script, name);
+}
+
+MobPart *LayoutScript_GetPart(Script *script, int part)
+{
+    int count = LayoutScript_GetPartCount(script);
+    if (count <= 0)
+        return 0;
+    if (!(part < count))
+        return 0;
+    if (!script)
+        return 0;
+    return (MobPart *)script->tasks + part;
+}
+
+struct U {
+    unsigned f;
+};
+
+bool LayoutScript_ShowPart(void *script, void *part, bool on)
+{
+    struct U *u = (U *)LayoutScript_GetPart((Script *)script, (int)part);
+    if (!u)
+        return false;
+    if (on == true)
+        u->f &= ~4;
+    else
+        u->f |= 4;
+    return true;
+}
+
+struct S1 {
+    char pad0[0xD0];
+    int layer;
+};
+
+void LayoutScript_SetLayer(void *p0Arg, int p1, int arg2)
+{
+    S1 *p0 = (S1 *)p0Arg;
+    if (p0 != 0) {
+        p0->layer = p1;
+        return;
+    }
+}
+
+int LayoutScript_GetPartPriorityNamed(Layout *script, int name)
+{
+    return LayoutScript_GetPartPriority((int)script, LayoutScript_FindPart((Script *)script, (const char *)name));
+}
+
+int LayoutScript_GetPartPriority(int p0, int p1)
+{
+    if (!(p1 >= 0)) {
+        return -1;
+    }
+    int result = Mob_GetPartPriority((Script *)p0, p1);
+    return result;
+}
+
+void LayoutScript_SetPartPriorityNamed(Layout *script, int name, int c)
+{
+    LayoutScript_SetPartPriority((int)script, LayoutScript_FindPart((Script *)script, (const char *)name), c);
+}
+
+void LayoutScript_SetPartPriority(int p0, int p1, int p2)
+{
+    if (p1 < 0) {
+        return;
+    }
+    Mob_SetPartPriority((Script *)p0, p1, p2);
+}

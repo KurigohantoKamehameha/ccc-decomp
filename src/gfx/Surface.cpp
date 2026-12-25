@@ -1,0 +1,177 @@
+#include "game/gfx_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/panel_surface.h"
+#include "game/surface_funcs.h"
+#include "game/surface_globals.h"
+#include "game/tex_bank_funcs.h"
+
+Surface *Surface_Ctor(Surface *surface)
+{
+    surface->vtable = &Surface_vtable;
+    surface->pos.x = 0.0f;
+    surface->pos.y = 0.0f;
+    surface->scaleX = 1.0f;
+    surface->scaleY = 1.0f;
+    surface->color = -1;
+    surface->layer = 0;
+    surface->priority = 0;
+    surface->f30 = 0.0f;
+    surface->flags = 0;
+    surface->enabled = 0;
+    surface->width = 0;
+    surface->height = 0;
+    Surface_SetResource(surface, -1);
+    return surface;
+}
+
+void Surface_Dtor(Surface *surface, int f)
+{
+    if (surface) {
+        surface->vtable = Surface_vtable;
+        if (f & 1)
+            Mem_Free(surface);
+    }
+}
+
+typedef struct Tile {
+    char pad[0x14];
+    unsigned int flags;
+} Tile;
+
+typedef struct Image {
+    char pad[8];
+    Tile *tile;
+} Image;
+
+typedef struct Resource {
+    char pad[4];
+    int width;
+    int height;
+    char padC[8];
+    Image *image;
+} Resource;
+
+void Surface_SetResource(Surface *surface, int id)
+{
+    surface->image = id;
+    surface->width = 0;
+    surface->height = 0;
+    unsigned int clear = ~g_SurfaceFlagsAlways;
+    surface->flags &= clear;
+    if (id == -1)
+        return;
+    Resource *resource = (Resource *)TexBank_GetImage(id);
+    if (!resource)
+        return;
+    surface->width = resource->width;
+    surface->height = resource->height;
+    if (surface->width <= 0)
+        return;
+    if (surface->height <= 0)
+        return;
+    Image *image = resource->image;
+    if (!image)
+        return;
+    Tile *tile = image->tile;
+    if (!tile)
+        return;
+    if (tile->flags & 1u) {
+        surface->flags |= 1u;
+    } else {
+        surface->flags |= 2u;
+        return;
+    }
+}
+
+void Surface_FlipPriority(Surface *surface, int arg1, int arg2)
+{
+    surface->priority = (-surface->priority);
+}
+
+void Surface_NegatePriority(Surface *surface)
+{
+    if (!((surface->priority < 14) != 0)) {
+        Surface_FlipPriority(surface, (surface->priority + 1), (surface->priority < 14));
+        return;
+    }
+    surface->priority = (-(surface->priority + 1));
+}
+
+void Surface_RestorePriority(Surface *surface)
+{
+    if (!((surface->priority < 14) != 0)) {
+        Surface_FlipPriority(surface, (-surface->priority), (surface->priority < 14));
+        return;
+    }
+    surface->priority = ((-surface->priority) - 1);
+}
+
+struct Vertex {
+    float u, v;
+    int color;
+    float x, y;
+    char pad14[4];
+};
+
+static inline bool HasFlag(int flags, int mask)
+{
+    return (flags & mask) != 0;
+}
+
+extern void Surface_Draw(Surface *surface)
+{
+    if (HasFlag(surface->flags, 16))
+        return;
+
+    struct {
+        char pad00[8];
+        Vertex vertices[4];
+    } quad;
+
+    int mode = 0;
+    if (HasFlag(surface->flags, 32))
+        mode = 256;
+    int flip = 0;
+    if (HasFlag(surface->flags, 4))
+        flip |= 1;
+    if (HasFlag(surface->flags, 8))
+        flip |= 2;
+    float x = surface->pos.x;
+    float y = surface->pos.y;
+    int width = 0, height = 0;
+    if (surface->enabled == 1) {
+        width = surface->width;
+        height = surface->height;
+    }
+    quad.vertices[0].x = x;
+    quad.vertices[0].y = y;
+    quad.vertices[1].x = x + width;
+    quad.vertices[1].y = y;
+    quad.vertices[2].x = x;
+    quad.vertices[2].y = y + height;
+    quad.vertices[3].x = x + width;
+    quad.vertices[3].y = y + height;
+    quad.vertices[0].color = surface->color;
+    quad.vertices[1].color = surface->color;
+    quad.vertices[2].color = surface->color;
+    quad.vertices[3].color = surface->color;
+    quad.vertices[0].u = 0;
+    quad.vertices[0].v = 0;
+    quad.vertices[1].u = width;
+    quad.vertices[1].v = 0;
+    quad.vertices[2].u = 0;
+    quad.vertices[2].v = height;
+    quad.vertices[3].u = width;
+    quad.vertices[3].v = height;
+    if (HasFlag(surface->flags, 2))
+        Gfx_DrawPoly(
+            (TexColorVertex *)quad.vertices, mode, flip, surface->image, surface->layer, surface->priority, 0, 0);
+    else if (surface->flags & 1)
+        Gfx_DrawTiledImage(
+            0, 0, (TexColorVertex *)quad.vertices, mode, flip, surface->image, surface->layer, surface->priority);
+}
+
+void Surface_AddAlwaysFlag1(void)
+{
+    g_SurfaceFlagsAlways = (g_SurfaceFlagsAlways | 1);
+}

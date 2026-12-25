@@ -540,10 +540,13 @@ def place(name, table):
     return '', name.split('_')[0]
 
 
+LIB_FOLDERS = 'libc', 'libgcc', 'gu', 'libs', 'cri', 'vfpu'
+
+
 def gather(table, again=False):
     groups = collections.defaultdict(list)
     for p, r in matches.load().items():
-        if readability.is_game(p, r[0]) and (again or len(matches.every(r[0])) == 1):
+        if readability.is_game(p, r[0]) and p.split('/')[1] not in LIB_FOLDERS and (again or len(matches.every(r[0])) == 1):
             groups[place(matches.name_at().get(int(r[0]), os.path.splitext(os.path.basename(p))[0]), table)].append((r[0], p, r[1], r[2]))
     return groups
 

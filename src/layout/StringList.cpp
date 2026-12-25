@@ -1,0 +1,40 @@
+#include "game/string_list.h"
+#include "game/file_funcs.h"
+#include "game/string_list_funcs.h"
+
+void StringList_Load(char *name)
+{
+    int *r = (int *)File_Load(name, 0, 0, -1, 0, 0);
+    r[1] = (int)(r + 2);
+}
+
+void StringList_Free(int ptr)
+{
+    File_Free((void *)ptr);
+}
+
+char *StringList_Get(StringList *list, int index)
+{
+    if (index < list->count) {
+        return list->entries[index].text;
+    }
+    return 0;
+}
+
+struct E {
+    int key;
+    char data[0x40];
+};
+
+struct L {
+    int n;
+    struct E *e;
+};
+
+const char *StringList_Find(void *l, int k)
+{
+    for (int i = 0; i < ((L *)l)->n; i++)
+        if (((L *)l)->e[i].key == k)
+            return ((L *)l)->e[i].data;
+    return 0;
+}

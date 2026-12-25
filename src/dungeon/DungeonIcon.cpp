@@ -1,0 +1,177 @@
+#include "game/bust_tex_globals.h"
+#include "game/chara_ids.h"
+#include "game/dungeon_icon_entry_funcs.h"
+#include "game/dungeon_icon_funcs.h"
+#include "game/dungeon_icon_globals.h"
+#include "game/libc_funcs.h"
+#include "game/path_funcs.h"
+#include "game/save.h"
+
+extern "C" {
+extern DungeonIcon DungeonIcon_Find(int id, int key, bool alt, unsigned char arg3)
+{
+    DungeonIcon r;
+    DungeonIconEntry_Ctor(&r);
+    if (alt) {
+        for (unsigned int i = 0; i < 4; i++) {
+            const DungeonIcon *e = &g_DungeonIconsEx[i];
+            if (e->kind == id && (*(int *)&e->flags) == key) {
+                r = g_DungeonIconsEx[i];
+                break;
+            }
+        }
+    } else {
+        for (unsigned int i = 0; i < 36; i++) {
+            const DungeonIcon *e = &g_DungeonIcons[i];
+            if (e->kind == id && (*(int *)&e->flags) == key) {
+                r = g_DungeonIcons[i];
+                break;
+            }
+        }
+    }
+    return r;
+}
+}
+
+struct E {
+    int f0, id;
+    int value;
+    int fC, f10;
+};
+
+int DungeonIcon_FindByChara(int id, bool alt)
+{
+    if (alt) {
+        for (unsigned int i = 0; i < 4; i++) {
+            E *e = (E *)&g_DungeonIconsEx[i];
+            if (e->id == id)
+                return e->value;
+        }
+    } else {
+        for (unsigned int i = 0; i < 36; i++) {
+            E *e = (E *)&g_DungeonIcons[i];
+            if (e->id == id)
+                return e->value;
+        }
+    }
+    return 0;
+}
+
+typedef struct Asset {
+    int kind;
+    int id;
+    const char *filename;
+    const char *name;
+    unsigned int flags;
+} Asset;
+
+int DungeonIcon_FindIdByPath(const char *path)
+{
+    int result = -1;
+    char name[255];
+
+    memset(name, 0, 255);
+    Path_StripExt(path, name);
+    Path_GetFileName(name, name);
+
+    unsigned int firstIndex = 0;
+    do {
+        const Asset *current = (const Asset *)&g_DungeonIcons[firstIndex];
+        if (strcmp(name, current->name) == 0) {
+            result = current->id;
+            break;
+        }
+        ++firstIndex;
+    } while (firstIndex < 36);
+
+    unsigned int secondIndex = 0;
+    do {
+        const Asset *current = (const Asset *)&g_DungeonIconsEx[secondIndex];
+        if (strcmp(name, current->name) == 0) {
+            result = current->id;
+            break;
+        }
+        ++secondIndex;
+    } while (secondIndex < 4);
+    return result;
+}
+
+inline void Put(char *o, int id)
+{
+    sprintf(o, D_08A1FC90, DungeonIcon_FindByChara(id, 0));
+}
+
+void DungeonIcon_BuildFieldPath(char *out, int n, int kind)
+{
+    memset(out, 0, n);
+    switch (kind) {
+    case 1:
+        Put(out, 0x2d7);
+        break;
+    case 2:
+    case 3:
+    case 4:
+        Put(out, 0x2d5);
+        break;
+    case 5:
+    case 6:
+        Put(out, 0x2d4);
+        break;
+    case 7:
+    case 8:
+        Put(out, 0x2cb);
+        break;
+    case 9:
+    case 10:
+        Put(out, 0x2d9);
+        break;
+    case 11:
+        Put(out, 0x2df);
+        break;
+    case 12:
+        Put(out, 0x2c9);
+        break;
+    case 13:
+        Put(out, 0x2c2);
+        break;
+    case 17:
+        Put(out, 0x2bc);
+        break;
+    case 18:
+        Put(out, 0x2ca);
+        break;
+    case 20:
+        Put(out, 0x2d3);
+        break;
+    case 21:
+        Put(out, 0x2cd);
+        break;
+    case 23:
+        Put(out, 0x2c3);
+        break;
+    case 25:
+        Put(out, 0x2d6);
+        break;
+    case 26:
+        Put(out, 0x2cc);
+        break;
+    case 27:
+        Put(out, 0x2d8);
+        break;
+    case 0: {
+        int k = g_Save.chosenServantId;
+        if (k == CHARA_SABER) {
+            Put(out, g_Save.chosenServantCostume + 0x2CE);
+        } else if (k == CHARA_ARCHER) {
+            Put(out, g_Save.chosenServantCostume + 0x2BD);
+        } else if (k == CHARA_CASTER) {
+            Put(out, g_Save.chosenServantCostume + 0x2DA);
+        } else if (k == CHARA_GILGAMESH) {
+            Put(out, g_Save.chosenServantCostume + 0x2C4);
+        } else {
+            Put(out, g_Save.chosenServantCostume + 0x2CE);
+        }
+        break;
+    }
+    }
+}

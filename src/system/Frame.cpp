@@ -1,0 +1,101 @@
+#include "game/battle.h"
+#include "game/battle_funcs.h"
+#include "game/bg_field_funcs.h"
+#include "game/effect_system_funcs.h"
+#include "game/frame_funcs.h"
+#include "game/frame_globals.h"
+#include "game/gfx_cmd_funcs.h"
+#include "game/gfx_funcs.h"
+#include "game/install_notice_funcs.h"
+#include "game/install_task_funcs.h"
+#include "game/pad.h"
+#include "game/pad_funcs.h"
+#include "game/psp_funcs.h"
+#include "game/render_queue_funcs.h"
+#include "game/save.h"
+#include "game/screen_break_funcs.h"
+#include "game/screen_buffers.h"
+#include "game/screen_fx_funcs.h"
+#include "game/system_dialog_funcs.h"
+#include "game/system_dialog_globals.h"
+
+extern "C" {
+extern void ScreenFilter_Draw(int);
+}
+
+void Frame_SetEffectsBeforeUi(unsigned char x)
+{
+    g_EffectsBeforeUi = x;
+}
+
+void Frame_Begin(void)
+{
+    RenderQueue_Select(0);
+    Gfx_StartList();
+    Gfx_ResetState();
+    sceGuClear(0x17);
+    GfxCmd_ResetLists();
+}
+
+void Frame_End(void)
+{
+    Gfx_FlushDisplayLists();
+    EffectSystem_DrawFront();
+    if (g_EffectsBeforeUi) {
+        EffectSystem_DrawBack();
+        EffectSystem_DrawOverlay();
+    }
+    BgField_DrawCurrentFrontModels();
+    if (g_GameState.screenParams[0] | g_GameState.screenParams[4] | g_GameState.screenParams[7]) {
+        ScreenBuffers fx;
+        ScreenFx_Ctor(&fx);
+        ScreenFx_Begin(&fx);
+        if (g_GameState.screenParams[0])
+            ScreenFx_DrawBloom(
+                &fx, g_GameState.screenParams[1], g_GameState.screenParams[2], g_GameState.screenParams[3]);
+        if (g_GameState.screenParams[4])
+            ScreenFx_DrawZoom(&fx, g_GameState.screenParams[6], (float)g_GameState.screenParams[5]);
+        if (g_GameState.screenParams[7])
+            ScreenFx_DrawShifted(&fx, g_GameState.screenParams[8], g_GameState.screenParams[9]);
+        ScreenFx_End(&fx);
+    }
+    ScreenFilter_Draw(0);
+    GfxCmd_FlushFront();
+    if (!g_EffectsBeforeUi)
+        EffectSystem_DrawBack();
+    ScreenBreak_Draw();
+    Gfx_FinishList();
+    Battle_HandleSuspend();
+    Gfx_WaitVblank(g_FrameInterval);
+    SystemDialog_UpdateDialogs((SystemDialog *)g_SystemDialog);
+    {
+        void *p = InstallTask_Get();
+        if (p)
+            InstallTask_UpdateDialog((InstallTask *)p);
+    }
+    Gfx_SwapBuffers();
+}
+
+void Frame_Run(void)
+{
+    Task *t = (Task *)InstallNotice_Get();
+    if (InstallNotice_IsOpen((InstallNotice *)t)) {
+        Pad_Update(&g_Pad);
+        t->Update();
+        Frame_Begin();
+        t->Draw();
+        GfxCmd_FlushFront();
+        Gfx_FlushDisplayLists();
+        Gfx_FinishList();
+        Battle_HandleSuspend();
+        Gfx_SwapBuffers();
+    } else {
+        Battle *b = Battle_Get();
+        if (b) {
+            b->Update();
+            b->Draw();
+        }
+        Battle_HandleSuspend();
+    }
+    Gfx_WaitVblank(g_FrameInterval);
+}

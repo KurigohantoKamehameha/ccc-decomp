@@ -1,0 +1,557 @@
+#include "game/actor_flag_groups.h"
+#include "game/actor_funcs.h"
+#include "game/actor_globals.h"
+#include "game/chara_funcs.h"
+#include "game/chara_globals.h"
+#include "game/d_list_funcs.h"
+#include "game/field_funcs.h"
+#include "game/field_obj_globals.h"
+#include "game/field_obj_list.h"
+#include "game/hidden_request.h"
+#include "game/libc_funcs.h"
+#include "game/mem_funcs.h"
+#include "game/model_funcs.h"
+#include "game/player_globals.h"
+#include "game/psp_funcs.h"
+#include "game/save.h"
+#include "game/script.h"
+#include "game/script_context_funcs.h"
+#include "game/script_funcs.h"
+#include "game/shadow_funcs.h"
+#include "game/types.h"
+#include "game/vec_ops.h"
+#include "game/vfpu_funcs.h"
+
+using namespace vec_ops;
+
+extern "C" {
+int Sphere_GetOverlap(const Pos3W *, const Pos3W *, float, float, float *);
+void __vec_new(void *, int, int, Actor *(*)(Actor *));
+void __record_needed_destruction(int *);
+extern Vec3 D_08A28310;
+extern int D_08A28324;
+extern int g_CommonModelADtorNode;
+extern int g_CommonModelBDtorNode;
+}
+
+void ActorMgr_Link(Actor *self)
+{
+    unsigned int flags = self->flags;
+    if (flags & 0x20) {
+        int group = self->group;
+        ActorLink *head;
+        ActorLink *node;
+        ActorLink *insert;
+        self->flags = flags & ~0x20u;
+        head = &g_ActorMgr[group].node;
+        node = head->next;
+        insert = &self->node;
+        if (node != head) {
+            int order = self->kind;
+            do {
+                if (order < node->actor->kind) {
+                    ActorLink *prev = node->prev;
+                    if (prev != head)
+                        DList_InsertBefore((DListNode *)&prev->actor->node, (DListNode *)insert);
+                    else
+                        DList_InsertAfter((DListNode *)head, (DListNode *)insert);
+                    return;
+                }
+                node = node->next;
+            } while (node != head);
+        }
+        DList_InsertBefore((DListNode *)head, (DListNode *)insert);
+    }
+}
+
+void ActorMgr_Remove(Actor *actor)
+{
+    ActorMgr_Unlink(actor);
+    DList_Remove((DListNode *)&actor->link);
+}
+
+void ActorMgr_Unlink(Actor *actor)
+{
+    if (!(actor->flags & ACTOR_UNLINKED)) {
+        DList_Remove((DListNode *)&actor->node);
+        actor->flags |= ACTOR_UNLINKED;
+    }
+}
+
+void ActorMgr_CollideFieldObjs(void)
+{
+    if (Field_HasFlag(0x10000000))
+        return;
+    for (int i = 0; i < 4; i++) {
+        FieldObjNode *h = &g_FieldObjLists[i]->head;
+        for (FieldObjNode *n = h->next; n != &g_FieldObjLists[i]->head; n = n->next) {
+            FieldObj *o = n->obj;
+            if (o->flags & 0x10000)
+                continue;
+            if (!(o->flags & 4))
+                continue;
+            for (int j = 0; j < 4; j++) {
+                ActorLink *head = &g_ActorMgr[j].node;
+                for (ActorLink *k = head->next; k != head; k = k->next) {
+                    Actor *actor = k->actor;
+                    if (actor->stateFlags & ACTOR_STATE_DISABLED)
+                        continue;
+                    if (!(actor->flags & ACTOR_ALWAYS_ACTIVE) && actor->fadeStep == 5)
+                        continue;
+                    if (actor->flags & ACTOR_IMMOVABLE)
+                        continue;
+                    Pos3W pos, q, dir;
+                    float push;
+                    Pos3W n;
+                    Pos3W *pn = &n;
+                    Actor_GetPos(actor, &pos);
+                    q = *(Pos3W *)&o->position;
+                    q.y = 0.0f;
+                    pos.y = 0.0f;
+                    if (Sphere_GetOverlap(&pos, &q, actor->settings->radius, o->radius, &push)) {
+                        Sub(n, pos, q);
+                        dir = n;
+                        Normalize(n, dir);
+                        dir = n;
+                        pos += dir * push;
+                        pos.y = actor->pos.y;
+                        Actor_SetPosVec(actor, &pos);
+                    }
+                }
+            }
+        }
+    }
+}
+
+void ActorMgr_ReleaseActors(void)
+{
+    int i;
+    for (i = 0; i < 4; i++) {
+        ActorLink *h = &g_ActorMgr[i].link;
+        ActorLink *n = h->next;
+        while (n != h) {
+            ActorLink *nx = n->next;
+            Chara_ReleaseResources(n->actor, 1);
+            n = nx;
+        }
+    }
+}
+
+void ActorMgr_UpdateReactions(void)
+{
+    int i;
+    for (i = 0; i < 4; i++) {
+        ActorLink *h = &g_ActorMgr[i].node;
+        ActorLink *n = h->next;
+        if (n != h) {
+            do {
+                Actor *actor = n->actor;
+                int k = Actor_GetReactionAction(actor);
+                if (k == -1)
+                    k = Actor_GetForcedAction(actor);
+                if (k != -1) {
+                    actor->action = k;
+                    ScriptContext_SetActor(actor);
+                    Actor_ApplyAction(actor);
+                    Script_Update((Script *)&actor->script, 1);
+                    Actor_UpdateSteering(actor);
+                }
+                n = n->next;
+            } while (n != h);
+        }
+    }
+}
+
+void ActorMgr_BeginShadows(void *arg)
+{
+    Shadow_BeginDraw(arg);
+}
+
+void ActorMgr_EndShadows(void *arg)
+{
+    Shadow_EndDraw(arg);
+}
+
+void ActorMgr_DrawBlobShadows(void)
+{
+    Mat4 matrix;
+    int saved = (int)sceGuGetAllStatus();
+    sceGuDisable(9);
+    sceGuDisable(5);
+    sceGuBlendFunc(0, 2, 3, 0, 0);
+    sceGuTexFunc(0, 1);
+    sceGuSetStatus(7, 0);
+    sceGuEnable(1);
+    sceGuAmbient((int *)0xFF9B9B9B);
+    sceGuDepthMask(1);
+    Vfpu_Mat4Identity(&matrix);
+    sceGuSetMatrix(2, &matrix);
+    int i;
+    for (i = 0; i < 4; ++i) {
+        ActorLink *head = &g_ActorMgr[i].node;
+        ActorLink *node;
+        for (node = head->next; node != head; node = node->next) {
+            Actor *actor = node->actor;
+            int draw = 0;
+            if (actor->stateFlags & ACTOR_STATE_DISABLED)
+                continue;
+            if (actor->flags & (ACTOR_CULLED | ACTOR_NO_SHADOW))
+                continue;
+            if (actor->fadeStep == 5)
+                continue;
+            if (actor->settings->blobShadow == 1)
+                draw = 1;
+            else if (Field_HasFlag(0x200))
+                draw = 1;
+            else if (actor->onGround) {
+                if (g_GameState.area == 156 || g_GameState.area == 157)
+                    draw = 0;
+                else
+                    draw = (actor->groundAttr & 0x80000000u) != 0;
+            }
+            if (draw)
+                Actor_DrawBlobShadow(actor, 0, actor->position.y);
+        }
+    }
+    sceGuSetAllStatus((void *)saved);
+}
+
+void ActorMgr_ClearEventMotions(void)
+{
+    int i;
+    for (i = 0; i < 4; i++) {
+        ActorLink *head = &g_ActorMgr[i].link;
+        ActorLink *n;
+        for (n = head->next; n != head; n = n->next) {
+            Actor *actor = n->actor;
+            if (actor) {
+                if (!(actor->assetFlags & ACTOR_ASSET_KEEP_EVENT_MOTION)) {
+                    actor->model.motion = 0;
+                    actor->model.nextMotion = 0;
+                } else
+                    actor->assetFlags &= ~ACTOR_ASSET_KEEP_EVENT_MOTION;
+            }
+        }
+    }
+}
+
+void ActorMgr_RequestHidden(Actor *actor, int hidden, int othersOnly)
+{
+    HiddenRequest *request = (HiddenRequest *)Mem_New(sizeof(HiddenRequest));
+    request->actor = actor;
+    request->hidden = hidden;
+    request->othersOnly = othersOnly;
+    HiddenRequestLink *node = &request->node;
+    DList_Init((DListNode *)node);
+    request->node.request = request;
+    DList_InsertBefore((DListNode *)&g_HiddenRequests, (DListNode *)node);
+}
+
+void ActorMgr_ApplyHiddenRequest(void)
+{
+    Actor *companion = 0;
+    ActorLink *n = (ActorLink *)g_HiddenRequests.next;
+    if (n != (ActorLink *)&g_HiddenRequests) {
+        HiddenRequest *request = (HiddenRequest *)n->actor;
+        if (request->othersOnly == 1) {
+            Actor *actor = request->actor;
+            if (actor) {
+                Actor *other = actor->partner;
+                if (other)
+                    companion = other;
+                else {
+                    other = actor->leader;
+                    if (other)
+                        companion = other;
+                }
+            }
+        }
+        for (int i = 0; i < 4; i++) {
+            ActorLink *head = &g_ActorMgr[i].node;
+            for (n = head->next; n != head; n = n->next) {
+                Actor *actor = n->actor;
+                if (request->othersOnly == 0 || (actor != request->actor && actor != companion)) {
+                    if (!(actor->flags & ACTOR_DEFEATED))
+                        actor->nextHidden = request->hidden;
+                }
+            }
+        }
+        DList_Remove((DListNode *)&request->node);
+        Mem_Free(request);
+    }
+}
+
+void ActorMgr_ClearHiddenRequests(void)
+{
+    HiddenRequestLink *link = g_HiddenRequests.next;
+    while (link != &g_HiddenRequests) {
+        HiddenRequest *request = link->request;
+        HiddenRequestLink *next = request->node.next;
+        DList_Remove((DListNode *)&request->node);
+        Mem_Free(request);
+        link = next;
+    }
+}
+
+void ActorMgr_DeleteStepEffects(void)
+{
+    for (int i = 0; i < 4; i++) {
+        ActorLink *h = &g_ActorMgr[i].node;
+        for (ActorLink *n = h->next; n != h; n = n->next)
+            if (n->actor)
+                Actor_DeleteStepEffects(n->actor);
+    }
+}
+
+void ActorMgr_InitGlobal(void)
+{
+    __vec_new(g_ActorMgr, 4, sizeof(Actor), Actor_Ctor);
+    __record_needed_destruction(&D_08A28324);
+    Model_Ctor(&g_CommonModelA);
+    __record_needed_destruction(&g_CommonModelADtorNode);
+    Model_Ctor(&g_CommonModelB);
+    __record_needed_destruction(&g_CommonModelBDtorNode);
+    D_08A28310.z = D_08A28310.y = D_08A28310.x = g_SavedPlayerPos.z = g_SavedPlayerPos.y = g_SavedPlayerPos.x = 0.0f;
+}
+
+void ActorMgr_DisableLookAt(int on)
+{
+    int i;
+    for (i = 0; i < 4; i++) {
+        ActorLink *h = &g_ActorMgr[i].node;
+        ActorLink *n;
+        for (n = h->next; n != h; n = n->next) {
+            if (on)
+                Actor_DisableLookAt(n->actor);
+            else
+                Actor_EnableLookAt(n->actor);
+        }
+    }
+}
+
+void ActorMgr_ResetLookAt(void)
+{
+    for (int i = 0; i < 4; i++) {
+        ActorLink *h = &g_ActorMgr[i].node;
+        for (ActorLink *n = h->next; n != h; n = n->next)
+            if (n->actor)
+                Actor_ResetLookAt(n->actor);
+    }
+}
+
+void ActorMgr_SyncLookAt(void)
+{
+    for (int i = 0; i < 4; i++) {
+        ActorLink *h = &g_ActorMgr[i].node;
+        for (ActorLink *n = h->next; n != h; n = n->next)
+            if (n->actor)
+                Actor_SyncLookAt(n->actor);
+    }
+}
+
+void ActorMgr_SetFlags(int group, int field, unsigned int mask)
+{
+    int i, end;
+    if (group == -1) {
+        i = 0;
+        end = 4;
+    } else {
+        i = group;
+        end = group + 1;
+    }
+    for (; i < end; ++i) {
+        ActorLink *head = &g_ActorMgr[i].node;
+        ActorLink *node;
+        for (node = head->next; node != head; node = node->next) {
+            Actor *actor = node->actor;
+            switch (field) {
+            case 0:
+                actor->options |= mask;
+                break;
+            case 1:
+                actor->stateFlags |= mask;
+                break;
+            case 2:
+                actor->reactions |= mask;
+                break;
+            case 3:
+                actor->actionFlags |= mask;
+                break;
+            case 4:
+                actor->flags |= mask;
+                break;
+            }
+        }
+    }
+}
+
+void ActorMgr_ClearFlags(int group, int field, unsigned int mask)
+{
+    int i, end;
+    if (group == -1) {
+        i = 0;
+        end = 4;
+    } else {
+        i = group;
+        end = group + 1;
+    }
+    for (; i < end; ++i) {
+        ActorLink *head = &g_ActorMgr[i].node;
+        ActorLink *node;
+        for (node = head->next; node != head; node = node->next) {
+            Actor *actor = node->actor;
+            switch (field) {
+            case 0:
+                actor->options &= ~mask;
+                break;
+            case 1:
+                actor->stateFlags &= ~mask;
+                break;
+            case 2:
+                actor->reactions &= ~mask;
+                break;
+            case 3:
+                actor->actionFlags &= ~mask;
+                break;
+            case 4:
+                actor->flags &= ~mask;
+                break;
+            }
+        }
+    }
+}
+
+int ActorMgr_Count(int idx)
+{
+    int i, end, sum;
+    if (idx == -1) {
+        i = 0;
+        end = 4;
+    } else {
+        i = idx;
+        end = idx + 1;
+    }
+    sum = 0;
+    for (; i < end; i++)
+        sum += DList_Count((DListNode *)&g_ActorMgr[i].node);
+    return sum;
+}
+
+int ActorMgr_CountEnemies(void)
+{
+    ActorLink *n;
+    int c = 0;
+    for (n = g_ActorMgr[1].node.next; n != &g_ActorMgr[1].node; n = n->next) {
+        Actor *actor = n->actor;
+        if (actor->kind == 2)
+            continue;
+        if (actor->kind == 3)
+            continue;
+        if (Actor_IsTargetable(actor, 0))
+            c++;
+    }
+    return c;
+}
+
+void ActorMgr_SetNoCollideOthers(Actor *selected, int mode, int enabled)
+{
+    Actor *other = 0;
+    int i;
+    if (mode == 1 && selected) {
+        if (selected->partner)
+            other = selected->partner;
+        else if (selected->leader)
+            other = selected->leader;
+    }
+    for (i = 0; i < 4; ++i) {
+        ActorLink *head = &g_ActorMgr[i].node;
+        ActorLink *node;
+        for (node = head->next; node != head; node = node->next) {
+            Actor *actor = node->actor;
+            if (enabled) {
+                if (actor != selected && actor != other)
+                    actor->stateFlags |= ACTOR_STATE_DISABLED;
+            } else {
+                actor->stateFlags &= ~ACTOR_STATE_DISABLED;
+            }
+        }
+    }
+}
+
+void ActorMgr_SetNoCollideEnemies(int on)
+{
+    int i;
+    for (i = 0; i < 4; i++) {
+        ActorLink *h = &g_ActorMgr[i].node;
+        ActorLink *n;
+        for (n = h->next; n != h; n = n->next) {
+            Actor *actor = n->actor;
+            if (actor->id >= 0x39 && actor->id < 0x98 && !actor->name[0]) {
+                if (on)
+                    actor->stateFlags |= ACTOR_STATE_DISABLED;
+                else
+                    actor->stateFlags &= ~ACTOR_STATE_DISABLED;
+            }
+        }
+    }
+}
+
+int ActorMgr_CountByName(const char *name)
+{
+    int n = 0;
+    int i;
+    for (i = 0; i < 4; i++) {
+        ActorLink *h = &g_ActorMgr[i].node;
+        ActorLink *p;
+        for (p = h->next; p != h; p = p->next) {
+            if (strcmp(p->actor->name, name) == 0)
+                n++;
+        }
+    }
+    return n;
+}
+
+void ActorMgr_ClearInvisible(void)
+{
+    int i;
+    for (i = 0; i < 4; i++) {
+        ActorLink *h = &g_ActorMgr[i].node;
+        ActorLink *n;
+        for (n = h->next; n != h; n = n->next)
+            Actor_ClearInvisible(n->actor);
+    }
+}
+
+void ActorMgr_MakeGray(void)
+{
+    for (int i = 0; i < 4; i++) {
+        ActorLink *h = &g_ActorMgr[i].node;
+        for (ActorLink *n = h->next; n != h; n = n->next)
+            if (n->actor)
+                Actor_MakeGray(n->actor);
+    }
+}
+
+void ActorMgr_MakeSepia(void)
+{
+    for (int i = 0; i < 4; i++) {
+        ActorLink *h = &g_ActorMgr[i].node;
+        for (ActorLink *n = h->next; n != h; n = n->next)
+            if (n->actor)
+                Actor_MakeSepia(n->actor);
+    }
+}
+
+void ActorMgr_ExpireTimers(void)
+{
+    int i;
+    for (i = 0; i < 4; i++) {
+        ActorLink *h = &g_ActorMgr[i].node;
+        ActorLink *n;
+        for (n = h->next; n != h; n = n->next) {
+            Actor *actor = n->actor;
+            if ((actor->flags & ACTOR_IN_AUTO_BATTLE) && actor->timer)
+                actor->timer = 1;
+        }
+    }
+}

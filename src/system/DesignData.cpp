@@ -1,0 +1,137 @@
+#include "game/design_data.h"
+#include "game/design_data_funcs.h"
+#include "game/design_parts.h"
+#include "game/file_funcs.h"
+
+struct E32 {
+    int w[8];
+};
+
+struct E96 {
+    int w[24];
+};
+
+struct Mdl {
+    int f0;
+    int n4;
+    int n8;
+    int nC;
+    E32 *e10;
+    DesignPart *e14;
+    E96 *e18;
+    int f1C;
+};
+
+void *DesignData_Load(char *src)
+{
+    Mdl *m = (Mdl *)File_Load(src, 0, 0, -1, 0, 0);
+    if (!m)
+        return 0;
+    m->e10 = (E32 *)(m + 1);
+    m->e14 = (DesignPart *)(m->e10 + m->n4);
+    m->e18 = (E96 *)(m->e14 + m->n8);
+    return m;
+}
+
+void DesignData_Free(void *h)
+{
+    if (h)
+        File_Free(h);
+}
+
+int DesignData_GetModelCount(DesignData *designData)
+{
+    if (designData)
+        return designData->modelCount;
+    return 0;
+}
+
+int DesignData_GetPartCount(DesignData *designData)
+{
+    if (designData)
+        return designData->partCount;
+    return 0;
+}
+
+int DesignData_GetMarkerCount(DesignData *designData)
+{
+    if (designData)
+        return designData->markerCount;
+    return 0;
+}
+
+DesignModel *DesignData_GetModel(DesignData *designData, int i)
+{
+    if (i < designData->modelCount)
+        return &designData->models[i];
+    return 0;
+}
+
+int DesignData_GetModelInstances(DesignData *designData, int i)
+{
+    if (i < designData->modelCount)
+        return designData->models[i].instances;
+    return 0;
+}
+
+int DesignData_GetModelFlags(DesignData *designData, int i)
+{
+    if (i < designData->modelCount)
+        return designData->models[i].flags;
+    return 0;
+}
+
+DesignPart *DesignData_GetPart(DesignData *designData, int i)
+{
+    if (i < designData->partCount)
+        return &designData->parts[i];
+    return 0;
+}
+
+DesignMarker *DesignData_GetMarker(DesignData *designData, int i)
+{
+    if (i < designData->markerCount)
+        return &designData->markers[i];
+    return 0;
+}
+
+DesignMarker *DesignData_FindStartMarker(DesignData *designData, int id)
+{
+    int i;
+    for (i = 0; i < designData->markerCount; i++) {
+        if ((designData->markers[i].flags & 0x40) && designData->markers[i].id == id)
+            return &designData->markers[i];
+    }
+    return 0;
+}
+
+DesignMarker *DesignData_FindMarker(DesignData *designData, int id)
+{
+    int i;
+    for (i = 0; i < designData->markerCount; i++) {
+        if (!(designData->markers[i].flags & 0x40) && (short)(designData->markers[i].id & 0xFFFF) == id)
+            return &designData->markers[i];
+    }
+    return 0;
+}
+
+DesignMarker *DesignData_FindScriptMarker(DesignData *designData, int id)
+{
+    int i;
+    for (i = 0; i < designData->markerCount; i++) {
+        if (designData->markers[i].script != -1 && !(designData->markers[i].flags & 0x40) &&
+            id == (short)(designData->markers[i].script & 0xFFFF))
+            return &designData->markers[i];
+    }
+    return 0;
+}
+
+DesignMarker *DesignData_FindMarkerByData(DesignData *designData, int id)
+{
+    int i;
+    for (i = 0; i < designData->markerCount; i++) {
+        if (!(designData->markers[i].flags & 0x40) && (designData->markers[i].id >> 16) == id)
+            return &designData->markers[i];
+    }
+    return 0;
+}
