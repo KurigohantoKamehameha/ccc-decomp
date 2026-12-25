@@ -58,11 +58,12 @@ def func_words(name):
     return ws, vram, names
 
 def func_words1(name):
-    m = re.search(r'^[gj]label %s\n(.*?)^endlabel %s' % (re.escape(name), re.escape(name)), TXT, re.M | re.S)
-    if not m:
+    starts = [i for i in (TXT.find('\n%slabel %s\n' % (k, name)) for k in 'gj') if i >= 0]
+    end = TXT.find('\nendlabel ' + name, min(starts)) if starts else -1
+    if end < 0:
         sys.exit('no function ' + name)
     ws, vram, names = [], None, set()
-    for off, va, w, ins in re.findall(r'/\* ([0-9A-F]+) ([0-9A-F]{8}) ([0-9A-F]{8}) \*/\s*(.*)', m.group(1)):
+    for off, va, w, ins in re.findall(r'/\* ([0-9A-F]+) ([0-9A-F]{8}) ([0-9A-F]{8}) \*/\s*(.*)', TXT[min(starts):end]):
         if vram is None:
             vram = int(va, 16)
         b = bytes.fromhex(w)

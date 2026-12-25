@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 import base64
+import functools
+import io
 import json
 import os
 import re
@@ -107,61 +109,76 @@ def compile_src(src, flags, tag):
         return None, p.stdout + p.stderr
     return o, p.stdout + p.stderr
 
+class Symbol(dict):
+    """A symbol table entry read once; its fields and .name as pyelftools gives them."""
+
+
+@functools.lru_cache(maxsize=2)
+def read_object(data):
+    """Symbols, sections (type, flags, data) and relocations (offset, type, symbol) per section of an object file."""
+    e = ELFFile(io.BytesIO(data))
+    symtab = e.get_section_by_name('.symtab')
+    syms = []
+    for s in symtab.iter_symbols():
+        syms.append(Symbol(s.entry))
+        syms[-1].name = s.name
+    secs = []
+    rels = {}
+    for s in e.iter_sections():
+        secs.append((s.header['sh_type'], s.header['sh_flags'], b'' if s.header['sh_type'] == 'SHT_NOBITS' else s.data()))
+        if s.header['sh_type'] in ('SHT_REL', 'SHT_RELA'):
+            rels.setdefault(s.header['sh_info'], []).extend(
+                (r['r_offset'], r['r_info_type'], r['r_info_sym']) for r in s.iter_relocations())
+    return syms, secs, rels
+
+
 def words_of(obj, fname, addrs, vram):
     with open(obj, 'rb') as fh:
-        e = ELFFile(fh)
-        symtab = e.get_section_by_name('.symtab')
-        fs = [s for s in symtab.iter_symbols() if s.name == fname and s['st_shndx'] != 'SHN_UNDEF']
-        if not fs:
-            return None, 'no symbol ' + fname
-        fs = fs[0]
-        sec = e.get_section(fs['st_shndx'])
-        data = sec.data()[fs['st_value']:fs['st_value'] + fs['st_size']]
-        ws = list(struct.unpack('<%dI' % (len(data) // 4), data))
-        masks = [0xffffffff] * len(ws)
-        relocs = []
-        for rs in e.iter_sections():
-            if rs.header['sh_type'] in ('SHT_REL', 'SHT_RELA') and rs.header['sh_info'] == fs['st_shndx']:
-                st = e.get_section(rs.header['sh_link'])
-                for r in rs.iter_relocations():
-                    sym = st.get_symbol(r['r_info_sym'])
-                    name = sym.name if sym['st_info']['type'] != 'STT_SECTION' else None
-                    relocs.append((r['r_offset'], r['r_info_type'], name))
-        relocs.sort()
-        base = fs['st_value']
-        for k, (off, typ, name) in enumerate(relocs):
-            i = (off - base) // 4
-            if not (0 <= i < len(ws)):
-                continue
-            S = addrs.get(name) if name else None
-            w = ws[i]
-            if typ == 4:
-                if S is None:
-                    masks[i] = 0xfc000000
-                else:
-                    t = S + ((w & 0x3ffffff) << 2)
-                    ws[i] = (w & 0xfc000000) | ((t >> 2) & 0x3ffffff)
-            elif typ == 5:
-                lo = next((ws2 for (o2, t2, n2) in relocs[k + 1:] if t2 == 6 and n2 == name
-                           for ws2 in [ws[(o2 - base) // 4] if 0 <= (o2 - base) // 4 < len(ws) else 0]), 0)
-                if S is None:
-                    masks[i] = 0xffff0000
-                else:
-                    v = S + ((w & 0xffff) << 16) + s16(lo)
-                    ws[i] = (w & 0xffff0000) | (((v + 0x8000) >> 16) & 0xffff)
-            elif typ == 6:
-                if S is None:
-                    masks[i] = 0xffff0000
-                else:
-                    ws[i] = (w & 0xffff0000) | ((S + s16(w)) & 0xffff)
-            elif typ == 2:
-                if S is None:
-                    masks[i] = 0
-                else:
-                    ws[i] = (S + w) & 0xffffffff
+        syms, secs, rels = read_object(fh.read())
+    fs = [s for s in syms if s.name == fname and s['st_shndx'] != 'SHN_UNDEF']
+    if not fs:
+        return None, 'no symbol ' + fname
+    fs = fs[0]
+    data = secs[fs['st_shndx']][2][fs['st_value']:fs['st_value'] + fs['st_size']]
+    ws = list(struct.unpack('<%dI' % (len(data) // 4), data))
+    masks = [0xffffffff] * len(ws)
+    relocs = [(off, typ, syms[si].name if syms[si]['st_info']['type'] != 'STT_SECTION' else None)
+              for off, typ, si in rels.get(fs['st_shndx'], [])]
+    relocs.sort()
+    base = fs['st_value']
+    for k, (off, typ, name) in enumerate(relocs):
+        i = (off - base) // 4
+        if not (0 <= i < len(ws)):
+            continue
+        S = addrs.get(name) if name else None
+        w = ws[i]
+        if typ == 4:
+            if S is None:
+                masks[i] = 0xfc000000
             else:
+                t = S + ((w & 0x3ffffff) << 2)
+                ws[i] = (w & 0xfc000000) | ((t >> 2) & 0x3ffffff)
+        elif typ == 5:
+            lo = next((ws2 for (o2, t2, n2) in relocs[k + 1:] if t2 == 6 and n2 == name
+                       for ws2 in [ws[(o2 - base) // 4] if 0 <= (o2 - base) // 4 < len(ws) else 0]), 0)
+            if S is None:
+                masks[i] = 0xffff0000
+            else:
+                v = S + ((w & 0xffff) << 16) + s16(lo)
+                ws[i] = (w & 0xffff0000) | (((v + 0x8000) >> 16) & 0xffff)
+        elif typ == 6:
+            if S is None:
+                masks[i] = 0xffff0000
+            else:
+                ws[i] = (w & 0xffff0000) | ((S + s16(w)) & 0xffff)
+        elif typ == 2:
+            if S is None:
                 masks[i] = 0
-        return (ws, masks), None
+            else:
+                ws[i] = (S + w) & 0xffffffff
+        else:
+            masks[i] = 0
+    return (ws, masks), None
 
 IMAGE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'build', 'fate_main.bin')
 IMAGE_BASE = 0x08804000
@@ -175,54 +192,48 @@ def data_diffs(obj, fname, want, vram, addrs):
         image = fh.read()
     out = []
     with open(obj, 'rb') as fh:
-        e = ELFFile(fh)
-        symtab = e.get_section_by_name('.symtab')
-        fs = [s for s in symtab.iter_symbols() if s.name == fname][0]
-        base, text = fs['st_value'], fs['st_shndx']
-        code = e.get_section(text).data()[base:base + fs['st_size']]
-        own = struct.unpack('<%dI' % (len(code) // 4), code[:len(code) // 4 * 4])
-        rels = {}
-        for rs in e.iter_sections():
-            if rs.header['sh_type'] in ('SHT_REL', 'SHT_RELA'):
-                rels.setdefault(rs.header['sh_info'], []).extend(rs.iter_relocations())
-        his = []
-        for r in sorted(rels.get(text, []), key=lambda r: r['r_offset']):
-            i, typ, si = (r['r_offset'] - base) // 4, r['r_info_type'], r['r_info_sym']
-            if typ not in (5, 6) or not 0 <= i < min(len(own), len(want)):
-                continue
-            if typ == 5:
-                his.append(((own[i] >> 16) & 31, si, want[i] & 0xffff, own[i] & 0xffff))
-                continue
-            sym = symtab.get_symbol(si)
-            if addrs.get(sym.name) is not None or isinstance(sym['st_shndx'], str):
-                continue
-            sec = e.get_section(sym['st_shndx'])
-            same = [h for h in his if h[1] == si]
-            near = [h for h in same if h[0] == (own[i] >> 21) & 31] or same
-            if not near or sec.header['sh_type'] == 'SHT_NOBITS' or sec.header['sh_flags'] & 4:
-                continue
-            target = (near[-1][2] << 16) + s16(want[i]) - IMAGE_BASE
-            off = sym['st_value'] + (near[-1][3] << 16) + s16(own[i])
-            data = sec.data()
-            ptrs = {q['r_offset']: symtab.get_symbol(q['r_info_sym']) for q in rels.get(sym['st_shndx'], [])}
-            k = 0
-            while off + 4 * k in ptrs and ptrs[off + 4 * k]['st_shndx'] == text:
-                o = off + 4 * k
-                got = struct.unpack_from('<I', data, o)[0] + ptrs[o]['st_value'] - base
-                if k and not 0 <= got < fs['st_size']:
-                    break
-                exp = struct.unpack_from('<I', image, target + 4 * k)[0] - vram if 0 <= target <= len(image) - 4 * k - 4 else None
-                if got != exp:
-                    out.append('table %08X entry %d: want %s | got +%x' % (target + IMAGE_BASE, k, '-' if exp is None else '+%x' % exp, got))
-                k += 1
-            if k:
-                continue
-            size = LOAD_SIZE.get(own[i] >> 26, sym['st_size'])
-            got = data[off:off + size]
-            if not size or not 0 <= target <= len(image) - size or got.rstrip(b'\0') == fname.encode():
-                continue
-            if got != image[target:target + size]:
-                out.append('data %08X: want %s | got %s' % (target + IMAGE_BASE, image[target:target + size][:16].hex(), got[:16].hex()))
+        syms, secs, rels = read_object(fh.read())
+    fs = [s for s in syms if s.name == fname][0]
+    base, text = fs['st_value'], fs['st_shndx']
+    code = secs[text][2][base:base + fs['st_size']]
+    own = struct.unpack('<%dI' % (len(code) // 4), code[:len(code) // 4 * 4])
+    his = []
+    for off, typ, si in sorted(rels.get(text, []), key=lambda r: r[0]):
+        i = (off - base) // 4
+        if typ not in (5, 6) or not 0 <= i < min(len(own), len(want)):
+            continue
+        if typ == 5:
+            his.append(((own[i] >> 16) & 31, si, want[i] & 0xffff, own[i] & 0xffff))
+            continue
+        sym = syms[si]
+        if addrs.get(sym.name) is not None or isinstance(sym['st_shndx'], str):
+            continue
+        kind, flags, data = secs[sym['st_shndx']]
+        same = [h for h in his if h[1] == si]
+        near = [h for h in same if h[0] == (own[i] >> 21) & 31] or same
+        if not near or kind == 'SHT_NOBITS' or flags & 4:
+            continue
+        target = (near[-1][2] << 16) + s16(want[i]) - IMAGE_BASE
+        off = sym['st_value'] + (near[-1][3] << 16) + s16(own[i])
+        ptrs = {q: syms[qs] for q, _, qs in rels.get(sym['st_shndx'], [])}
+        k = 0
+        while off + 4 * k in ptrs and ptrs[off + 4 * k]['st_shndx'] == text:
+            o = off + 4 * k
+            got = struct.unpack_from('<I', data, o)[0] + ptrs[o]['st_value'] - base
+            if k and not 0 <= got < fs['st_size']:
+                break
+            exp = struct.unpack_from('<I', image, target + 4 * k)[0] - vram if 0 <= target <= len(image) - 4 * k - 4 else None
+            if got != exp:
+                out.append('table %08X entry %d: want %s | got +%x' % (target + IMAGE_BASE, k, '-' if exp is None else '+%x' % exp, got))
+            k += 1
+        if k:
+            continue
+        size = LOAD_SIZE.get(own[i] >> 26, sym['st_size'])
+        got = data[off:off + size]
+        if not size or not 0 <= target <= len(image) - size or got.rstrip(b'\0') == fname.encode():
+            continue
+        if got != image[target:target + size]:
+            out.append('data %08X: want %s | got %s' % (target + IMAGE_BASE, image[target:target + size][:16].hex(), got[:16].hex()))
     return list(dict.fromkeys(out))
 
 def dis(w, vram):
