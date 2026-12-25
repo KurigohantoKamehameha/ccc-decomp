@@ -24,8 +24,6 @@
 using namespace vec_ops;
 
 extern "C" {
-extern char D_089BE4D8[];
-extern char D_089BE4E4[];
 char *sceGeEdramGetAddr(void);
 }
 
@@ -75,11 +73,12 @@ void *Shadow_Create(Model *owner)
         return 0;
     shadow->flags = 0;
     shadow->model = owner;
-    shadow->mesh = Model_FindMesh((int)owner, D_089BE4D8);
+    shadow->mesh = Model_FindMesh((int)owner, "shadowShape");
     shadow->copyList = Shadow_BuildCopyList((int)owner);
     if (Size_Align16OrFail(0x4000) < Edram_GetFreeSize())
         fitsInEdram = 1;
-    if (fitsInEdram == 1 && (shadow->texture = Edram_New(0x4000, D_089BE4E4, 0xB2)) != 0)
+    if (fitsInEdram == 1 &&
+        (shadow->texture = Edram_New(0x4000, "p:/Game2/Fate/Fate/IePSPlib/Graphic/3D/ie3d_shadow.cpp", 0xB2)) != 0)
         shadow->flags |= 2;
     else
         shadow->texture = Mem_NewArray(0x4000);

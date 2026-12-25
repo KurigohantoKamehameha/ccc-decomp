@@ -13,10 +13,7 @@
 #include "game/system_dialog_globals.h"
 
 extern "C" {
-extern char D_089BE620[];
-extern char D_089BE61C[];
 extern int func_08970620(int, int, const char *, int, int, int *);
-extern char D_089BE63C[1];
 extern int func_08970A00(int, int, const char *, int, const char *, int, int, int *);
 int sceUtilityGamedataInstallGetStatus(void);
 int sceKernelPowerTick(int);
@@ -67,9 +64,9 @@ int Install_SetMessage(int name, unsigned char off)
             p.e = 2;
             p.g = 0;
             if (msgDialog && name) {
-                FileBuf_Load((FileRef *)&c, (int)D_089BE620);
+                FileBuf_Load((FileRef *)&c, (int)"interface/cmn/install.bin");
                 int *text = (int *)Chunk_Find((int *)&c, name);
-                sprintf(p.buf, D_089BE61C, text);
+                sprintf(p.buf, "%s", text);
                 MsgDialogTask_Request(msgDialog, &p);
                 FileBuf_Release((FileBuffer *)&c);
             }
@@ -96,7 +93,7 @@ int Install_OpenDiscDns(void)
 int Install_OpenSavedDns(void)
 {
     Binder *binder = Binder_Get();
-    const char *path = D_089BE63C;
+    const char *path = "ms0:/psp/SAVEDATA/NPJH50505USERID/GAME.DNS";
     const char *name = D_089BE5C0;
     int z0 = 0;
     int z1 = 0;

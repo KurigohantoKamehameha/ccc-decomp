@@ -9,7 +9,6 @@
 extern "C" {
 extern char D_08A2B520[1];
 extern void __record_needed_destruction(void *);
-extern char D_08A21124[1];
 }
 
 int GameFlow_SetState(int (*fn)(void))
@@ -203,7 +202,7 @@ void *GameFlow_New(void)
 {
     A *z = 0;
     R r(z);
-    void *mem = Heap_NewTaggedOrFail(Heap_Get(3), 4, 2, 16, D_08A21124, 0x9E);
+    void *mem = Heap_NewTaggedOrFail(Heap_Get(3), 4, 2, 16, HEAP_FILE, 0x9E);
     A *state = r.p;
     if (mem)
         state = new (mem) A;

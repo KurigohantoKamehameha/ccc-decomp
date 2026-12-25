@@ -3,7 +3,6 @@
 
 extern "C" {
 extern unsigned char D_08B6B3C8[0x1000];
-extern const char D_089BE668[1];
 
 static inline void ReadByte(const unsigned char *src, int *out)
 {
@@ -30,7 +29,8 @@ unsigned char *Lz_Decode(unsigned char *src, int size, int *outSize, void *(*cre
     if (create)
         out = (unsigned char *)create(total, 0x10);
     else
-        out = (unsigned char *)Heap_NewOrFail(Heap_Get(3), total, 3, 0x10, D_089BE668, 0x3D);
+        out = (unsigned char *)Heap_NewOrFail(
+            Heap_Get(3), total, 3, 0x10, "p:/Game2/Fate/Fate/IePSPlib/System/ielib_cmpd.cpp", 0x3D);
     dst = out;
     for (i = 0; i < 0xFEE; i++)
         D_08B6B3C8[i] = 0;

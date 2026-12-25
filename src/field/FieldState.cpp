@@ -127,8 +127,7 @@ template <class T> inline T *Make(NewNextStateR<T> &r)
 {
     T *z = 0;
     r.p = z;
-    void *m =
-        Heap_NewTaggedOrFail(Heap_Get(3), sizeof(T), 2, 16, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", 0x9E);
+    void *m = Heap_NewTaggedOrFail(Heap_Get(3), sizeof(T), 2, 16, HEAP_FILE, 0x9E);
     T *res = r.p;
     if (m)
         res = new (m) T;

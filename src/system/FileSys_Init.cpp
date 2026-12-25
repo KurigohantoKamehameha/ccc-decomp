@@ -12,7 +12,6 @@ typedef struct FsConfig {
         maxPath;
 } FsConfig;
 
-extern char D_089BE6B0[1];
 extern void *D_08B6C450;
 extern int D_08B6C458;
 int sceUmdCheckMedium(void);
@@ -31,7 +30,7 @@ void FileSys_Init(void)
     int size;
     if (sceUmdCheckMedium() == 0)
         sceUmdWaitDriveStatCB(2, 0);
-    sceUmdActivate(1, D_089BE6B0);
+    sceUmdActivate(1, "disc0:");
     sceUmdWaitDriveStatCB(0x20, 0);
     func_089848B0(File_DecodeText);
     memset(&config, 0, sizeof(config));

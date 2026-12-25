@@ -7,7 +7,6 @@
 
 extern "C" {
 extern int DemoState_vtable;
-extern char D_08A1FAC8[1];
 }
 
 int **DemoState_Ctor(int **state)
@@ -108,7 +107,7 @@ void *DemoState_New(void)
     g_GameState.nextState = 0;
     A *z = 0;
     NewR r(z);
-    void *mem = Heap_NewTaggedOrFail(Heap_Get(3), 8, 2, 0x10, D_08A1FAC8, 0x9E);
+    void *mem = Heap_NewTaggedOrFail(Heap_Get(3), 8, 2, 0x10, HEAP_FILE, 0x9E);
     A *state = r.p;
     if (mem)
         state = new (mem) A;

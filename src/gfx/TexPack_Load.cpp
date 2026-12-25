@@ -83,12 +83,12 @@ void *TexPack_Load(const char *name, ActorTextures *actorTextures, unsigned char
             }
             int k = 0;
             short *c = 0;
-            int e = 0;
+            int count = 0;
             switch (palette->format) {
             case 3: {
                 unsigned char *d = (unsigned char *)((char *)palette->colors);
-                e = palette->count;
-                for (j = 0; j < e; j++, d += 4, e = palette->count) {
+                count = palette->count;
+                for (j = 0; j < count; j++, d += 4, count = palette->count) {
                     if (d[0] == 0 && d[1] == 0xFF && d[2] == 0)
                         *(int *)d = 0;
                 }
@@ -96,8 +96,8 @@ void *TexPack_Load(const char *name, ActorTextures *actorTextures, unsigned char
             }
             case 1:
                 c = (short *)((char *)palette->colors);
-                e = palette->count;
-                for (k = 0; k < e; c++, k++, e = palette->count) {
+                count = palette->count;
+                for (k = 0; k < count; c++, k++, count = palette->count) {
                     if ((unsigned short)*c == 0x83E0)
                         *c = 0;
                 }
@@ -111,9 +111,9 @@ void *TexPack_Load(const char *name, ActorTextures *actorTextures, unsigned char
                 break;
             case 2: {
                 int q;
-                e = palette->count;
+                count = palette->count;
                 short *s = (short *)((char *)palette->colors);
-                for (q = 0; q < e; q++, s++, e = palette->count) {
+                for (q = 0; q < count; q++, s++, count = palette->count) {
                     if ((unsigned short)*s == 0xF0F0)
                         *s = 0;
                 }

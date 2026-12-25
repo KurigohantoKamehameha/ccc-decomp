@@ -12,7 +12,6 @@ extern "C" {
 extern char TexRef_Ctor[];
 extern int __vec_new(int, int, int, void *);
 int TexPack_Load(...);
-extern char D_089BE460[1];
 }
 
 void TexBank_SetSlot(int id, int slot)
@@ -184,12 +183,13 @@ Texture *TexBank_CreateResource(Texture *src)
     if (Edram_GetFreeSize() < TexBank_GetResourceSize(src)) {
         return 0;
     }
-    dst = (Texture *)Edram_New(0x10, D_089BE460, 0x303);
+    dst = (Texture *)Edram_New(0x10, "p:/Game2/Fate/Fate/IePSPlib/Graphic/2D/ie2d_texbnk_psp.cpp", 0x303);
     if (!dst) {
         return 0;
     }
     memset(dst, 0, 0x10);
-    dst->image = (TexImage *)Edram_New(src->imageCount * 0x20, D_089BE460, 0x309);
+    dst->image = (TexImage *)Edram_New(
+        src->imageCount * 0x20, "p:/Game2/Fate/Fate/IePSPlib/Graphic/2D/ie2d_texbnk_psp.cpp", 0x309);
     if (!dst->image) {
         TexBank_DeleteResource(dst);
         return 0;
@@ -200,7 +200,8 @@ Texture *TexBank_CreateResource(Texture *src)
     if (dst->image) {
         for (i = 0; i < src->imageCount; i++) {
             memcpy(&dst->image[i], &src->image[i], 0x20);
-            dst->image[i].data = Edram_New(src->image[i].size, D_089BE460, 0x31A);
+            dst->image[i].data =
+                Edram_New(src->image[i].size, "p:/Game2/Fate/Fate/IePSPlib/Graphic/2D/ie2d_texbnk_psp.cpp", 0x31A);
             if (dst->image[i].data) {
                 memcpy(dst->image[i].data, src->image[i].data, src->image[i].size);
             } else {
@@ -210,12 +211,14 @@ Texture *TexBank_CreateResource(Texture *src)
         }
         if (!err) {
             if (src->paletteCount) {
-                dst->palette = (Palette *)Edram_New(src->paletteCount * 0x10, D_089BE460, 0x326);
+                dst->palette = (Palette *)Edram_New(
+                    src->paletteCount * 0x10, "p:/Game2/Fate/Fate/IePSPlib/Graphic/2D/ie2d_texbnk_psp.cpp", 0x326);
                 if (dst->palette) {
                     memset(dst->palette, 0, src->paletteCount * 0x10);
                     for (i = 0; i < src->paletteCount; i++) {
                         memcpy(&dst->palette[i], &src->palette[i], 0x10);
-                        dst->palette[i].colors = Edram_New(dst->palette[i].size, D_089BE460, 0x32D);
+                        dst->palette[i].colors = Edram_New(
+                            dst->palette[i].size, "p:/Game2/Fate/Fate/IePSPlib/Graphic/2D/ie2d_texbnk_psp.cpp", 0x32D);
                         if (dst->palette[i].colors) {
                             memcpy(dst->palette[i].colors, src->palette[i].colors, dst->palette[i].size);
                         } else {

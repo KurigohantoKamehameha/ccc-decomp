@@ -10,7 +10,6 @@
 #include "game/vec.h"
 
 extern "C" {
-extern const char D_089BE420[];
 char *sceGeEdramGetAddr(void);
 }
 
@@ -21,7 +20,7 @@ void *PrimFilter_GetBuffer(void)
 
 void PrimFilter_InitBuffer(void)
 {
-    g_PrimFilterBuffer = Edram_New(0x10000, D_089BE420, 0x29);
+    g_PrimFilterBuffer = Edram_New(0x10000, "p:/Game2/Fate/Fate/IePSPlib/Graphic/2D/ie2d_prim_filter_psp.cpp", 0x29);
 }
 
 void PrimFilter_SetFlags(unsigned int flags)

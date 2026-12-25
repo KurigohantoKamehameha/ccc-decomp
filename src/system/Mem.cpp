@@ -3,10 +3,6 @@
 #include "game/heap_globals.h"
 #include "game/mem_funcs.h"
 
-extern "C" {
-extern const char D_089BE034[];
-}
-
 void Mem_InitHeaps(void)
 {
     Mem_InitHeapsStub();
@@ -36,7 +32,7 @@ void Mem_FreeHeap3(void *ptr)
 
 void *Mem_NewFromHeap(int heap, unsigned int size, int align)
 {
-    Heap_NewOrFail(Heap_Get(heap), size, 1, align, D_089BE034, 0x123);
+    Heap_NewOrFail(Heap_Get(heap), size, 1, align, "p:/Game2/Fate/Fate/IePSPlib/IePSPAllocMng.cpp", 0x123);
 }
 
 void Mem_InitHeapsStub(void)

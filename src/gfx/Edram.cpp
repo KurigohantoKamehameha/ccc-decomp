@@ -5,7 +5,6 @@
 extern "C" {
 extern char D_EC000[];
 unsigned int sceGeEdramGetAddr(void);
-extern const char D_089BE0B0[];
 }
 
 void Edram_Init(void)
@@ -16,7 +15,7 @@ void Edram_Init(void)
 
 void Edram_InitHeap(void)
 {
-    Heap_InitBlock((int)g_EdramHeapBase, (int)g_EdramHeap, (int)D_089BE0B0, 0xE0000, 0);
+    Heap_InitBlock((int)g_EdramHeapBase, (int)g_EdramHeap, (int)"EDRAM", 0xE0000, 0);
 }
 
 void *Edram_New(unsigned int size, const char *file, int line)

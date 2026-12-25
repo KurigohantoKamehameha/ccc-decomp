@@ -73,9 +73,6 @@ int sceKernelCreateCallback(const char *, void (*)(void), void *);
 void sceKernelRegisterExitCallback(int);
 void sceImposeSetLanguageMode(int, int);
 void sceRtcGetCurrentClockLocalTime(void *);
-extern char D_08A21158[1];
-extern char D_08A21160[1];
-extern const char D_08A2117C[];
 void func_08988230(void);
 int sceKernelCheckCallback(void);
 }
@@ -275,7 +272,7 @@ void Game_InitSystem(void)
 {
     unsigned int time[4];
     sceKernelChangeCurrentThreadAttr(0, 0x4000);
-    sceKernelRegisterExitCallback(sceKernelCreateCallback(D_08A21158, (void (*)())Game_Exit, 0));
+    sceKernelRegisterExitCallback(sceKernelCreateCallback("exit", (void (*)())Game_Exit, 0));
     sceImposeSetLanguageMode(0, 0);
     Mem_InitHeaps();
     Mem_InitHeapsStub();
@@ -299,7 +296,7 @@ void Game_InitSystem(void)
     PrimTask_Create();
     EffectSystem_Init(0, 0);
     EffectSystem_SetFlag10(1);
-    EffectSystem_SetWorkBuffer((int)Edram_New(0x10000, D_08A21160, 0x16E));
+    EffectSystem_SetWorkBuffer((int)Edram_New(0x10000, "p:/Game2/Fate/Fate/main.cpp", 0x16E));
     sceRtcGetCurrentClockLocalTime(time);
     srand(time[3]);
     ScreenFilter_Clear();
@@ -342,7 +339,7 @@ void Game_Main(void)
 {
     func_08988230();
     Game_InitSystem();
-    Pak_Request(D_08A2117C, 2, -1, 0, 0);
+    Pak_Request("pack/PRELOAD", 2, -1, 0, 0);
     while (Pak_PendingCount()) {
         FileTask_Update();
         sceKernelDelayThread(10000);

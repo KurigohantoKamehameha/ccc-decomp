@@ -24,7 +24,6 @@ extern char D_08A1D168[1];
 extern int D_08B6C738;
 extern const char D_08A1D190[1];
 extern const char D_08A1D198[1];
-extern const char D_08A1D1A4[1];
 extern const char D_08A1D1A8[1];
 extern const char D_08A1D1B0[1];
 extern const char D_08A1D1BC[1];
@@ -215,7 +214,7 @@ void SaveData_FormatTitle(int unused, char *out, void *save)
     }
     fa = D_08A1D190;
     fb = D_08A1D198;
-    fc = D_08A1D1A4;
+    fc = "%s";
     fd = D_08A1D1A8;
     names[0] = D_08A1D1B0;
     names[1] = D_08A1D1BC;

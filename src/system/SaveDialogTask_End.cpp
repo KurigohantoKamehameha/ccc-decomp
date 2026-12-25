@@ -5,14 +5,14 @@
 
 extern "C" {
 
-void SaveDialogTask_End(void *p0Arg)
+void SaveDialogTask_End(void *taskArg)
 {
-    SaveDialogTask *p0 = (SaveDialogTask *)p0Arg;
+    SaveDialogTask *task = (SaveDialogTask *)taskArg;
     int new_var;
     int new_var3;
     new_var3 = 0x1;
     new_var = 0x0 ^ 0;
-    p0->locked = 0;
+    task->locked = 0;
     Pad_SetEnabled((PadRepeat *)&g_Pad, new_var3, new_var);
 }
 }

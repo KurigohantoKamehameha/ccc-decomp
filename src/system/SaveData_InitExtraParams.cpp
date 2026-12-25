@@ -38,7 +38,6 @@ typedef struct S_SaveData_InitExtraParams_p1 {
 } S_SaveData_InitExtraParams_p1;
 
 extern int D_08A1C848;
-extern char D_08A1D09C[1];
 extern int D_08A29A54;
 int memcpy(...);
 int memset(...);
@@ -52,7 +51,7 @@ void SaveData_InitExtraParams(SaveDialog *saveDialog, void *paramsArg, int mode)
     SaveData_SetSystemParams((int)g_SystemDialog, (Param *)params);
     params->size = 0x600;
     params->overwriteMode = 1;
-    strcpy(&params->gameName, D_08A1D09C);
+    strcpy(&params->gameName, "NPJH50247");
     strcpy(&params->saveName, D_08A1D03C);
     params->saveNameList = (int)D_08A1C858;
     strcpy(&params->fileName, D_08A1D090);

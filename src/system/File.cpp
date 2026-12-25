@@ -15,12 +15,10 @@ void func_0897C300(void *, int *);
 void func_0896E640(void);
 void sceKernelDelayThread(int);
 void sceKernelCheckCallback(void);
-extern const char D_089BE700[1];
 void sceKernelDcacheWritebackRange(void *, int);
 extern int func_08984870();
 void func_0897C370(int, long long *);
 extern void func_0897C1E8(int);
-extern char D_089BE770[];
 }
 
 void File_SetHeapPicker(void *picker)
@@ -76,7 +74,7 @@ void *File_Load(const char *name, int flags, int *outSize, int heap, void *(*cre
         int h = File_PickHeap(heap, (int)name);
         data = File_LoadDirect(name, flags, &size, h, (void *(*)(unsigned int, int))create, release);
         sceKernelDcacheWritebackRange(data, size);
-        if (strstr(name, D_089BE700)) {
+        if (strstr(name, ".pak")) {
             Entry *entry = (Entry *)ObjFile_CreatePackEntry(name, data, flags, size, h, create, release);
             if (entry)
                 entry->freeFn = release;
@@ -187,7 +185,8 @@ int File_PickHeap(int heap, int path)
 
 void File_NewBuffer(FileBuffer *fileBuffer, unsigned int size)
 {
-    Heap_NewOrFail(Heap_Get(fileBuffer->heapId), size, 3, fileBuffer->alignment, D_089BE770, 0x120);
+    Heap_NewOrFail(Heap_Get(fileBuffer->heapId), size, 3, fileBuffer->alignment,
+        "p:/Game2/Fate/Fate/IePSPlib/System/IePSPFile.cpp", 0x120);
 }
 
 void File_FreeBuffer(FileBuffer *fileBuffer, void *ptr)

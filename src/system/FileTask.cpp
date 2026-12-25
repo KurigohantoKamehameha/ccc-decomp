@@ -19,7 +19,6 @@ int func_0897C300(int, int *);
 void func_0897C1E8(int);
 void func_0896E640(void);
 extern const long long D_089BE708;
-extern const char D_089BE720[1];
 }
 
 void FileTask_InitQueue(void)
@@ -112,11 +111,14 @@ void FileTask_Update(void)
         case 0:
             Binder_GetFileSize((int)path, (int)&task->size);
             if (task->flags & 0x10)
-                task->data = Heap_NewTaggedOrFail(Heap_Get(task->heap), (int)task->size, 3, 0x10, D_089BE720, 0xF7);
+                task->data = Heap_NewTaggedOrFail(Heap_Get(task->heap), (int)task->size, 3, 0x10,
+                    "p:/Game2/Fate/Fate/IePSPlib/System/ielib_objftask.cpp", 0xF7);
             else if (task->flags & 4)
-                task->data = Heap_NewTaggedOrFail(Heap_Get(task->heap), (int)task->size, 3, 0x10, D_089BE720, 0xFE);
+                task->data = Heap_NewTaggedOrFail(Heap_Get(task->heap), (int)task->size, 3, 0x10,
+                    "p:/Game2/Fate/Fate/IePSPlib/System/ielib_objftask.cpp", 0xFE);
             else
-                task->data = Heap_NewOrFail(Heap_Get(task->heap), (int)task->size, 3, 0x10, D_089BE720, 0x104);
+                task->data = Heap_NewOrFail(Heap_Get(task->heap), (int)task->size, 3, 0x10,
+                    "p:/Game2/Fate/Fate/IePSPlib/System/ielib_objftask.cpp", 0x104);
             if (!task->data)
                 break;
             task->state = 0xA;
