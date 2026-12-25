@@ -11,7 +11,7 @@
 
 extern "C" {
 extern char *sceGeEdramGetAddr(void);
-extern int D_08A2A400[4][256];
+extern int g_NoiseGlyphColors[4][256];
 }
 
 char *EffectScreen_GetDrawBuffer(void)
@@ -45,7 +45,7 @@ void EffectScreen_DrawNoise(unsigned char alpha)
             Vtx *vertex = (Vtx *)sceGuGetMemory(0xC0);
             int count = 0;
             for (k = 0; k < 256; k++) {
-                int color = D_08A2A400[glyph][k];
+                int color = g_NoiseGlyphColors[glyph][k];
                 if (color) {
                     vertex[count].color = alpha << 24 | color;
                     vertex[count].x = x + k % 16;

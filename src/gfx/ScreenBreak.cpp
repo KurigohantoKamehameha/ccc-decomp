@@ -234,7 +234,7 @@ typedef struct Corner {
 } Corner;
 
 extern "C" {
-extern Corner D_08A2B400;
+extern Corner g_BreakQuadCorners;
 }
 
 static inline float ScreenU(float x)
@@ -301,7 +301,7 @@ void ScreenBreak_InitQuads(void)
     Vec3 pos, center;
     Vec4A t;
     int row, col, n;
-    memcpy(&c, &D_08A2B400, sizeof(c));
+    memcpy(&c, &g_BreakQuadCorners, sizeof(c));
     pos.x = 0.0f;
     pos.y = 0.0f;
     pos.z = 0.0f;
@@ -419,7 +419,7 @@ typedef struct InitShardsCorner {
 } InitShardsCorner;
 
 extern "C" {
-extern InitShardsCorner D_08A2B460;
+extern InitShardsCorner g_BreakShardCorners;
 }
 
 static inline unsigned char Mod(unsigned int a, unsigned char m)
@@ -460,7 +460,9 @@ static inline unsigned char Mod(unsigned int a, unsigned char m)
         SET_UV(3)                                                                                                      \
         SET_UV(4)                                                                                                      \
         SET_UV(5)                                                                                                      \
-        SET_UV(6) SET_UV(7) g_ScreenBreak.work->shards[n].v[0].color = g_ScreenBreak.work->shards[n].v[1].color =      \
+        SET_UV(6)                                                                                                      \
+        SET_UV(7)                                                                                                      \
+        g_ScreenBreak.work->shards[n].v[0].color = g_ScreenBreak.work->shards[n].v[1].color =                          \
             g_ScreenBreak.work->shards[n].v[2].color = g_ScreenBreak.work->shards[n].v[3].color =                      \
                 g_ScreenBreak.work->shards[n].v[4].color = g_ScreenBreak.work->shards[n].v[5].color =                  \
                     g_ScreenBreak.work->shards[n].v[6].color = g_ScreenBreak.work->shards[n].v[7].color = -1;          \
@@ -505,7 +507,7 @@ void ScreenBreak_InitShards(void)
     Vec4A t;
     float scaleU, scaleV;
     int row, i, n, j;
-    memcpy(&c, &D_08A2B460, sizeof(c));
+    memcpy(&c, &g_BreakShardCorners, sizeof(c));
     pos.x = 0.0f;
     pos.z = 0.0f;
     center.x = 240.0f;

@@ -185,14 +185,14 @@ void Emitter_SetBlend(Emitter *emitter)
 {
     int one = 1;
     int blend;
-    if (D_08AEFE70 != emitter->kind) {
+    if (g_EffectLastKind != emitter->kind) {
         if (!emitter->kind) {
             EffectRender_ResetColor();
         }
-        D_08AEFE70 = emitter->kind;
+        g_EffectLastKind = emitter->kind;
     }
     blend = ColorKeys_GetBlend(emitter->colorKeys);
-    if (blend != D_08AEFE74) {
+    if (blend != g_EffectLastBlend) {
         if (blend == 0) {
             sceGuBlendFunc(0, 2, 3, 0, 0);
         } else if (blend == one) {
@@ -202,7 +202,7 @@ void Emitter_SetBlend(Emitter *emitter)
         } else if (blend == 3) {
             sceGuBlendFunc(1, 2, 0, 0, 0);
         }
-        D_08AEFE74 = blend;
+        g_EffectLastBlend = blend;
     }
     EffectRender_ResetDepth();
     EffectRender_ResetTexCount();

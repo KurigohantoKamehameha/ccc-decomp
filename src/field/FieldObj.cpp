@@ -45,14 +45,14 @@
 using namespace vec_ops;
 
 extern "C" {
-extern const char *D_08A2964C;
-extern const char *D_08A29650;
-extern const char *D_08A29654;
-extern const char *D_08A29658;
-extern const char *D_08A2965C;
-extern const char *D_08A29660;
-extern const char *D_08A29664;
-extern int D_08A29648;
+extern const char *g_TrapNamePrefix;
+extern const char *g_DoorNamePrefix1;
+extern const char *g_DoorNamePrefix2;
+extern const char *g_EnemyFlagNamePrefix;
+extern const char *g_WallNamePrefix1;
+extern const char *g_WallNamePrefix2;
+extern const char *g_WallNamePrefix3;
+extern int g_FieldObjDarkenColor;
 extern int __vec_delete(void *, int, int, void *, int, int);
 extern char D_08A29668[];
 extern void __vec_new(void *, int, int, Script *(*)(Script *));
@@ -1028,7 +1028,7 @@ int FieldObj_IsRareTreasure(FieldObj *fieldObj)
 int FieldObj_IsTrap(FieldObj *fieldObj)
 {
     if (fieldObj) {
-        const char *k = D_08A2964C;
+        const char *k = g_TrapNamePrefix;
         if (strncmp(fieldObj->name, k, strlen(k)) == 0)
             return 1;
     }
@@ -1056,8 +1056,8 @@ int FieldObj_IsCheckpoint(FieldObj *fieldObj)
 int FieldObj_IsDoor(FieldObj *fieldObj)
 {
     const char *first, *second, *name;
-    if (fieldObj && ((first = D_08A29650, name = fieldObj->name, strncmp(name, first, strlen(first)) == 0) ||
-                        (second = D_08A29654, strncmp(name, second, strlen(second)) == 0)))
+    if (fieldObj && ((first = g_DoorNamePrefix1, name = fieldObj->name, strncmp(name, first, strlen(first)) == 0) ||
+                        (second = g_DoorNamePrefix2, strncmp(name, second, strlen(second)) == 0)))
         return 1;
     return 0;
 }
@@ -1081,7 +1081,7 @@ int FieldObj_IsSwitch(FieldObj *fieldObj)
 int FieldObj_IsEnemyFlagObj(FieldObj *fieldObj)
 {
     if (fieldObj) {
-        const char *k = D_08A29658;
+        const char *k = g_EnemyFlagNamePrefix;
         if (strncmp(fieldObj->name2, k, strlen(k)) == 0)
             return 1;
     }
@@ -1091,9 +1091,9 @@ int FieldObj_IsEnemyFlagObj(FieldObj *fieldObj)
 int FieldObj_IsWall(FieldObj *fieldObj)
 {
     const char *first, *second, *third, *name;
-    if (fieldObj && ((first = D_08A2965C, name = fieldObj->name, strncmp(name, first, strlen(first)) == 0) ||
-                        (second = D_08A29660, strncmp(name, second, strlen(second)) == 0) ||
-                        (third = D_08A29664, strncmp(name, third, strlen(third)) == 0) ||
+    if (fieldObj && ((first = g_WallNamePrefix1, name = fieldObj->name, strncmp(name, first, strlen(first)) == 0) ||
+                        (second = g_WallNamePrefix2, strncmp(name, second, strlen(second)) == 0) ||
+                        (third = g_WallNamePrefix3, strncmp(name, third, strlen(third)) == 0) ||
                         strcmp(name, "wall_shinji") == 0 || strcmp(name, "roadclosed") == 0))
         return 1;
     return 0;
@@ -1241,13 +1241,13 @@ void FieldObj_StartDarken(FieldObj *fieldObj, int duration)
     if (fieldObj->vars && *fieldObj->vars) {
         Model *model = *fieldObj->vars;
         if (!duration) {
-            FieldObj_SetModelColor(fieldObj, D_08A29648);
+            FieldObj_SetModelColor(fieldObj, g_FieldObjDarkenColor);
             return;
         }
         fieldObj->colorTime = 0;
         fieldObj->colorDuration = duration;
         fieldObj->colorFrom = model->color;
-        fieldObj->colorTo = D_08A29648;
+        fieldObj->colorTo = g_FieldObjDarkenColor;
     }
 }
 

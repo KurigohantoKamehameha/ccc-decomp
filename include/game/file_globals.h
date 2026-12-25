@@ -6,7 +6,7 @@ extern "C" {
 #endif
 extern int g_FileLoader;
 extern const char D_089BE6EC[];
-extern void *D_08A29A08;
+extern void *g_FileHeapPicker;
 #ifdef __cplusplus
 }
 #endif

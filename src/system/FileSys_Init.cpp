@@ -12,8 +12,8 @@ typedef struct FsConfig {
         maxPath;
 } FsConfig;
 
-extern void *D_08B6C450;
-extern int D_08B6C458;
+extern void *g_FileSysWork;
+extern int g_PowerCallbackId;
 int sceUmdCheckMedium(void);
 int sceUmdWaitDriveStatCB(int, int);
 int sceUmdActivate(int, const char *);
@@ -43,9 +43,10 @@ void FileSys_Init(void)
     config.maxFiles = 4;
     config.maxPath = 0x80;
     func_0896DDD4(&config, &size);
-    D_08B6C450 = Heap_NewOrFail(Heap_Get(3), size, 3, 0x10, "p:/Game2/Fate/Fate/IePSPlib/System/ielib_objf.cpp", 0x6C);
-    func_0896DF80(&config, D_08B6C450, size);
-    D_08B6C458 = scePowerRegisterCallback(-1, func_08979D34());
+    g_FileSysWork =
+        Heap_NewOrFail(Heap_Get(3), size, 3, 0x10, "p:/Game2/Fate/Fate/IePSPlib/System/ielib_objf.cpp", 0x6C);
+    func_0896DF80(&config, g_FileSysWork, size);
+    g_PowerCallbackId = scePowerRegisterCallback(-1, func_08979D34());
     Binder_Init();
     Binder_UseSavedData(1);
     Binder_WaitSwitch();

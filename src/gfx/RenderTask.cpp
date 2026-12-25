@@ -236,14 +236,14 @@ void RenderTask_BuildMatrix(MobLayout *mobLayout, int i, RenderTask *renderTask,
 }
 
 extern "C" {
-extern int (*D_08A2A178[1])(MobLayout *, RenderTask *);
+extern int (*g_RenderTaskDrawers[1])(MobLayout *, RenderTask *);
 }
 
 void RenderTask_Draw(MobLayout *mobLayout, RenderTask *element)
 {
     int r = 0;
     if (element->type != -1)
-        r = D_08A2A178[element->type & 0xFFFF](mobLayout, element);
+        r = g_RenderTaskDrawers[element->type & 0xFFFF](mobLayout, element);
     if (!r) {
         Vec4A v;
         Mat4A matrix;

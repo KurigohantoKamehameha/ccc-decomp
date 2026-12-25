@@ -108,7 +108,7 @@ void EffectPack_BindTexture(EffectPack *effectPack, int id, int unused, int wrap
     TextureBindCache *cache;
     if (effectPack == 0)
         return;
-    cache = (TextureBindCache *)&D_08AF0C9C;
+    cache = (TextureBindCache *)&g_TextureBindCache;
     if (cache->pack == effectPack && cache->id == id && cache->wrap == wrap)
         return;
     for (i = 0; i < effectPack->textureCount; i++) {

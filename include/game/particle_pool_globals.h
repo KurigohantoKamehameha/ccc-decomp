@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 extern ParticlePool g_ParticlePool;
-extern int D_08AF08F8;
+extern int g_ParticleNodes;
 #ifdef __cplusplus
 }
 #endif

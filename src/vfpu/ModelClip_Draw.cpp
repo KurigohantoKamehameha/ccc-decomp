@@ -116,7 +116,7 @@ struct ClipPlane {
 };
 
 extern "C" char *g_Camera;
-extern "C" ClipPlane D_08ADFAD0[1];
+extern "C" ClipPlane g_ClipPlanes[1];
 extern "C" void ModelClip_TransformPlane(ClipPlane *, const ClipPlane *, const Mat4 *);
 extern "C" float sqrtf(float);
 extern "C" float ModelClip_GetPlaneDistance(const Vec3 *, const ClipPlane *);
@@ -147,7 +147,7 @@ extern "C" int ModelClip_Draw(ModelTransform *model)
     Mat4_InverseTransform((Mat44 *)&inverse, (const Mat44 *)&world);
 
     int planeIndex = 0;
-    ClipPlane *source = D_08ADFAD0;
+    ClipPlane *source = g_ClipPlanes;
     for (; planeIndex < 5; ++planeIndex, ++source) {
         if (source->normal.x == 0 && source->normal.y == 0 && source->normal.z == 0)
             continue;

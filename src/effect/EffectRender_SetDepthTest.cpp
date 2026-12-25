@@ -4,17 +4,17 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern unsigned int D_08AF08B8;
+extern unsigned int g_EffectLastDepthTest;
 
 void EffectRender_SetDepthTest(Particle *particle, unsigned int depthTest)
 {
-    if (depthTest != D_08AF08B8) {
+    if (depthTest != g_EffectLastDepthTest) {
         if (depthTest != 0) {
             sceGuDepthFunc(1);
         } else {
             sceGuDepthFunc(7);
         }
-        D_08AF08B8 = depthTest;
+        g_EffectLastDepthTest = depthTest;
     }
 }
 

@@ -4,18 +4,18 @@
 #include "game/libc_funcs.h"
 
 extern "C" {
-extern char *D_08AF08A8;
-extern int D_08A2A3B4;
+extern char *g_EffectHeapBuffer;
+extern int g_EffectHeapSize;
 }
 
 void EffectHeap_Init(char *buffer, int size)
 {
     EffectHeapBlock *arena;
-    D_08AF08A8 = buffer;
-    D_08A2A3B4 = size;
-    memset(D_08AF08A8, 0, D_08A2A3B4);
-    arena = (EffectHeapBlock *)D_08AF08A8;
-    size = D_08A2A3B4;
+    g_EffectHeapBuffer = buffer;
+    g_EffectHeapSize = size;
+    memset(g_EffectHeapBuffer, 0, g_EffectHeapSize);
+    arena = (EffectHeapBlock *)g_EffectHeapBuffer;
+    size = g_EffectHeapSize;
     g_EffectHeap = arena;
     arena->size = size;
     arena->next = arena;

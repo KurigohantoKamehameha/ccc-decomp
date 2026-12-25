@@ -11,8 +11,8 @@
 
 extern "C" {
 extern float sqrtf(float);
-extern TexColorVertex D_08ADF1D0[32];
-extern TexColorVertex D_08ADF4D0[2][32];
+extern TexColorVertex g_ClipVertices[32];
+extern TexColorVertex g_ClipBuffers[2][32];
 }
 
 typedef struct Plane {
@@ -22,7 +22,7 @@ typedef struct Plane {
 } Plane;
 
 extern "C" {
-extern Plane D_08ADFAD0[5];
+extern Plane g_ClipPlanes[5];
 }
 
 int ModelClip_UpdatePlanes(void)
@@ -33,11 +33,11 @@ int ModelClip_UpdatePlanes(void)
         int idx[5] = {0, 2, 3, 4, 5};
         int i;
         for (i = 0; i < 5; i++) {
-            D_08ADFAD0[i].v.x = camera->frustumPlanes[idx[i]].x;
-            D_08ADFAD0[i].v.y = camera->frustumPlanes[idx[i]].y;
-            D_08ADFAD0[i].v.z = camera->frustumPlanes[idx[i]].z;
-            D_08ADFAD0[i].v.w = camera->frustumPlanes[idx[i]].w;
-            D_08ADFAD0[i].scale = 0.0f;
+            g_ClipPlanes[i].v.x = camera->frustumPlanes[idx[i]].x;
+            g_ClipPlanes[i].v.y = camera->frustumPlanes[idx[i]].y;
+            g_ClipPlanes[i].v.z = camera->frustumPlanes[idx[i]].z;
+            g_ClipPlanes[i].v.w = camera->frustumPlanes[idx[i]].w;
+            g_ClipPlanes[i].scale = 0.0f;
         }
     }
     return 0;
@@ -130,9 +130,9 @@ int ModelClip_ClipTriangle(int fmt, Plane *plane, int n, TexColorVertex *src)
         TexColorVertex *prev = 0;
         TexColorVertex *dst;
         if (n == 0)
-            dst = D_08ADF1D0;
+            dst = g_ClipVertices;
         else
-            dst = D_08ADF4D0[buf];
+            dst = g_ClipBuffers[buf];
         int mask = 0;
         unsigned int k;
         TexColorVertex *vertex = src;
@@ -158,7 +158,7 @@ int ModelClip_ClipTriangle(int fmt, Plane *plane, int n, TexColorVertex *src)
                 }
                 unsigned int size = num * sizeof(TexColorVertex);
                 TexColorVertex *mem = (TexColorVertex *)sceGuGetMemory(size);
-                memcpy(mem, D_08ADF1D0, size);
+                memcpy(mem, g_ClipVertices, size);
                 sceGuDrawArray(5, (void *)vtype, num, 0, mem);
                 return 0;
             }
@@ -200,7 +200,7 @@ int ModelClip_ClipTriangle(int fmt, Plane *plane, int n, TexColorVertex *src)
         }
         if (count == 0)
             return 0;
-        src = D_08ADF4D0[buf];
+        src = g_ClipBuffers[buf];
         num = count;
         count = 0;
         buf = (buf + 1) & 1;
@@ -209,7 +209,7 @@ int ModelClip_ClipTriangle(int fmt, Plane *plane, int n, TexColorVertex *src)
     if (clipped) {
         unsigned int size = num * sizeof(TexColorVertex);
         TexColorVertex *mem = (TexColorVertex *)sceGuGetMemory(size);
-        memcpy(mem, D_08ADF1D0, size);
+        memcpy(mem, g_ClipVertices, size);
         sceGuDrawArray(5, (void *)vtype, num, 0, mem);
         return 0;
     }

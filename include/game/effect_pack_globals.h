@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern char D_08AF0C9C[];
+extern char g_TextureBindCache[];
 #ifdef __cplusplus
 }
 #endif

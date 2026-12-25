@@ -10,9 +10,9 @@
 #include "game/name_plate_globals.h"
 
 extern "C" {
-extern int D_08AEFE10;
-extern Surface D_08AEFE20;
-extern int D_08A2A388;
+extern int g_NameIconReady;
+extern Surface g_NameIconSurface;
+extern int g_NameIconId;
 extern int D_08A2A37C[1];
 void Surface_CtorWithImage(Surface *, SurfacePos *, int, int, int, int);
 void __record_needed_destruction(void *);
@@ -39,24 +39,25 @@ int RenderTask_DrawNameIcon(MobLayout *layout, RenderTask *renderTask)
                 SkillIcon_RequestFromNamePlate((SkillIcon *)skillIcon);
             int id = NamePlate_FindIconId(name);
             if (id != -1)
-                D_08A2A388 = id;
+                g_NameIconId = id;
             SurfacePos pos;
             float x = part->mtx[12], y = part->mtx[13];
             pos.x = x;
             pos.y = y;
-            if (!D_08AEFE10) {
-                D_08AEFE10 = r;
-                Surface_CtorWithImage(&D_08AEFE20, &pos, D_08A2A388, part->color.word, part->priority + 1, true);
+            if (!g_NameIconReady) {
+                g_NameIconReady = r;
+                Surface_CtorWithImage(
+                    &g_NameIconSurface, &pos, g_NameIconId, part->color.word, part->priority + 1, true);
                 __record_needed_destruction(D_08A2A37C);
             }
-            D_08AEFE20.pos = pos;
-            Surface_SetResource(&D_08AEFE20, D_08A2A388);
-            D_08AEFE20.color = part->color.word;
+            g_NameIconSurface.pos = pos;
+            Surface_SetResource(&g_NameIconSurface, g_NameIconId);
+            g_NameIconSurface.color = part->color.word;
             if (g_NamePlateLayer < 0)
-                SetPrio(&D_08AEFE20, 0);
+                SetPrio(&g_NameIconSurface, 0);
             else
-                SetPrio(&D_08AEFE20, g_NamePlateLayer);
-            Surface_Draw(&D_08AEFE20);
+                SetPrio(&g_NameIconSurface, g_NamePlateLayer);
+            Surface_Draw(&g_NameIconSurface);
         }
     }
     return r;

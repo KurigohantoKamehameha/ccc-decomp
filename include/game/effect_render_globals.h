@@ -7,10 +7,10 @@
 extern "C" {
 #endif
 extern EffectRenderContext g_EffectRenderContext;
-extern int D_08AEFE70;
-extern unsigned int D_08AEFE74;
+extern int g_EffectLastKind;
+extern unsigned int g_EffectLastBlend;
 extern int D_08AF08B0;
-extern char D_08AF08B8[];
+extern char g_EffectLastDepthTest[];
 #ifdef __cplusplus
 }
 #endif

@@ -12,8 +12,8 @@
 #include "game/file_funcs.h"
 
 extern "C" {
-extern int D_08B6CA70[1];
-extern int D_08A2B550;
+extern int g_LoadedEffectPacks[1];
+extern int g_LoadedEffectPackCount;
 extern char EffectSlot_Ctor[];
 extern int __vec_new(void *, int, int, void *);
 }
@@ -41,14 +41,14 @@ void EffectSlots_Clear(void)
             *slot = EffectSlot();
         }
     }
-    for (j = 0; j < D_08A2B550; j++) {
-        if (D_08B6CA70[j]) {
-            EffectSystem_RemovePack(D_08B6CA70[j]);
-            File_Free((void *)D_08B6CA70[j]);
-            D_08B6CA70[j] = 0;
+    for (j = 0; j < g_LoadedEffectPackCount; j++) {
+        if (g_LoadedEffectPacks[j]) {
+            EffectSystem_RemovePack(g_LoadedEffectPacks[j]);
+            File_Free((void *)g_LoadedEffectPacks[j]);
+            g_LoadedEffectPacks[j] = 0;
         }
     }
-    D_08A2B550 = 0;
+    g_LoadedEffectPackCount = 0;
 }
 
 void EffectSlots_SpawnAt(int key, Vec3 *position)

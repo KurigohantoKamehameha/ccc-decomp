@@ -109,15 +109,15 @@ CollisionTriangle *CollisionData_RayCast(CollisionMesh *collisionMesh, Vec3WA *a
         int cellX = (int)(a->x - collisionMesh->originX) / 3;
         int cellZ = (int)(a->z - collisionMesh->originZ) / 3;
         for (int k = 0; k < 9; k++) {
-            int x = cellX + ((Offset *)&D_08A29840)[k].x;
+            int x = cellX + ((Offset *)&g_NeighborCellOffsets)[k].x;
             if (x < 0 || x > collisionMesh->width - 1)
                 continue;
-            int z = cellZ + ((Offset *)&D_08A29840)[k].z;
+            int z = cellZ + ((Offset *)&g_NeighborCellOffsets)[k].z;
             if (z < 0 || z > collisionMesh->depth - 1)
                 continue;
             {
                 CollisionCell *cell =
-                    &collisionMesh->cells[z * collisionMesh->width + cellX + ((Offset *)&D_08A29840)[k].x];
+                    &collisionMesh->cells[z * collisionMesh->width + cellX + ((Offset *)&g_NeighborCellOffsets)[k].x];
                 for (int j = 0; j < cell->count; j++) {
                     CollisionTriangle *triangle = &((CollisionTriangle *)collisionMesh->triangles)[cell->tris[j]];
                     Vec3WA cr, e, f;
@@ -205,11 +205,11 @@ CollisionTriangle *CollisionData_SphereCast(CollisionMesh *collisionMesh, Vec3WA
         int cellX = (int)(a->x - collisionMesh->originX) / 3;
         int cellZ = (int)(a->z - collisionMesh->originZ) / 3;
         for (int k = 0; k < 9; k++) {
-            int x = cellX + ((Offset *)&D_08A29840)[k].x;
-            int z = cellZ + ((Offset *)&D_08A29840)[k].z;
+            int x = cellX + ((Offset *)&g_NeighborCellOffsets)[k].x;
+            int z = cellZ + ((Offset *)&g_NeighborCellOffsets)[k].z;
             if (x >= 0 && x <= collisionMesh->width - 1 && z >= 0 && z <= collisionMesh->depth - 1) {
                 CollisionCell *cell =
-                    &collisionMesh->cells[z * collisionMesh->width + cellX + ((Offset *)&D_08A29840)[k].x];
+                    &collisionMesh->cells[z * collisionMesh->width + cellX + ((Offset *)&g_NeighborCellOffsets)[k].x];
                 for (j = 0; j < cell->count; j++) {
                     CollisionTriangle *triangle = &((CollisionTriangle *)collisionMesh->triangles)[cell->tris[j]];
                     Vec3WA n, cr, e, f;

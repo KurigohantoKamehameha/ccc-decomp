@@ -41,7 +41,7 @@
 #include "game/zoom_blur.h"
 
 extern "C" {
-extern Vec4 D_08A2A3C0[4];
+extern Vec4 g_ParticleQuadCorners[4];
 double func_08994908(double, double);
 extern Vec4A D_08A1F7BC;
 extern Vec4A D_08A1F7B0;
@@ -310,7 +310,7 @@ void Particle_BuildQuad(Particle *particle, Emitter *emitter, unsigned int verte
     Vec4 corners[4];
     ParticleNode *node;
     unsigned int i = 0;
-    memcpy(corners, D_08A2A3C0, sizeof(corners));
+    memcpy(corners, g_ParticleQuadCorners, sizeof(corners));
     node = (ParticleNode *)ParticlePool_GetMatrix(particle->node);
     for (; i < 4; i++) {
         Vfpu_Mat4TransformVec4(&corners[i], &node->matrix, &corners[i]);

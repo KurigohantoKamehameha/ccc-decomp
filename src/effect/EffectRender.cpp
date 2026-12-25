@@ -11,8 +11,8 @@
 
 void EffectRender_ResetState(void)
 {
-    D_08AEFE70 = -1;
-    (*(int *)&D_08AEFE74) = -1;
+    g_EffectLastKind = -1;
+    (*(int *)&g_EffectLastBlend) = -1;
 }
 
 void EffectRender_BeginStub(void)
@@ -32,7 +32,7 @@ void EffectRender_ResetColor(void)
 
 int EffectRender_ResetDepth(void)
 {
-    int result = (int)sceVfpuMemset((unsigned char *)(&D_08AF08B8), -1, 0x4);
+    int result = (int)sceVfpuMemset((unsigned char *)(&g_EffectLastDepthTest), -1, 0x4);
     D_08AF08B0 = 0;
     return result;
 }

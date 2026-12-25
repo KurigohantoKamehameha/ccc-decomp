@@ -191,7 +191,7 @@ struct Vec4View : Vec4 {
     float &operator[](int i) { return (&x)[i]; }
 };
 
-extern Rgba D_08AEFEE0;
+extern Rgba g_ColorAnimResult;
 
 Rgba ColorAnim_GetColor(void *animPtr, Vec4View *scale)
 {
@@ -212,9 +212,9 @@ Rgba ColorAnim_GetColor(void *animPtr, Vec4View *scale)
     color[1] = color[1] >= 0.0f ? (color[1] <= 255.0f ? color[1] : 255.0f) : 0.0f;
     color[2] = color[2] >= 0.0f ? (color[2] <= 255.0f ? color[2] : 255.0f) : 0.0f;
     color[3] = color[3] >= 0.0f ? (color[3] <= 255.0f ? color[3] : 255.0f) : 0.0f;
-    D_08AEFEE0.r = (int)color[0];
-    D_08AEFEE0.g = (int)color[1];
-    D_08AEFEE0.b = (int)color[2];
-    D_08AEFEE0.a = (int)color[3];
-    return D_08AEFEE0;
+    g_ColorAnimResult.r = (int)color[0];
+    g_ColorAnimResult.g = (int)color[1];
+    g_ColorAnimResult.b = (int)color[2];
+    g_ColorAnimResult.a = (int)color[3];
+    return g_ColorAnimResult;
 }

@@ -17,7 +17,7 @@ extern FieldPackList g_ResidentEffects;
 extern void *g_ResidentFile;
 extern unsigned char g_ResidentRequested;
 extern SoundBankList g_ResidentSoundBanks;
-extern char D_08B6CA30[0x40];
+extern char g_LevelPakName[0x40];
 #ifdef __cplusplus
 }
 #endif

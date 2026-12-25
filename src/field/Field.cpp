@@ -74,9 +74,9 @@ int Field_RequestLevelPak(int areaId)
             if (level == -1)
                 return 0;
             bgField->dungeonLevel = level;
-            memset(D_08B6CA30, 0, 0x40);
-            sprintf(D_08B6CA30, "pack/dungeon_level_%02d", level);
-            Pak_Request(D_08B6CA30, 0, -1, 0, 0);
+            memset(g_LevelPakName, 0, 0x40);
+            sprintf(g_LevelPakName, "pack/dungeon_level_%02d", level);
+            Pak_Request(g_LevelPakName, 0, -1, 0, 0);
         }
     } else {
         bgField = (BgField *)BgField_Get();
@@ -88,9 +88,9 @@ int Field_RequestLevelPak(int areaId)
             bgField->fieldLevel = level;
             if (level == -1)
                 return 0;
-            memset(D_08B6CA30, 0, 0x40);
-            sprintf(D_08B6CA30, "pack/school_area_%02d", level);
-            Pak_Request(D_08B6CA30, 0, -1, 0, 0);
+            memset(g_LevelPakName, 0, 0x40);
+            sprintf(g_LevelPakName, "pack/school_area_%02d", level);
+            Pak_Request(g_LevelPakName, 0, -1, 0, 0);
         }
     }
     {
@@ -111,7 +111,7 @@ void Field_ReleaseLevelPak(void)
 {
     char path[0x100];
     memset(path, 0, 0xFF);
-    sprintf(path, "%s.pak", D_08B6CA30);
+    sprintf(path, "%s.pak", g_LevelPakName);
     Pak_ReleaseByName((int)path);
     Pak_Release((int)(path));
 }

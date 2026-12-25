@@ -59,13 +59,13 @@ By folder, so nobody has to look up addresses. The two halves add up to 6,361 an
 
 | Folder | Main modules | Files | Functions | Alone | types | protos | raw | unnamed | short | long | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `effect` | `Effect`, `Emitter`, `Particle`, `Trail` | 73 | 354 | 39 | 168 | 58 | 261 | 136 | 244 | 9 | open |
-| `field` | `BgField`, `Field`, `FieldObj`, `Collision`, `Treasure` | 87 | 601 | 47 | 223 | 107 | 477 | 400 | 300 | 4 | open |
-| `gfx` | `GameCamera`, `Camera`, `Gfx`, `TexBank`, `Palette`, `Shadow` | 64 | 397 | 29 | 156 | 54 | 154 | 118 | 242 | 12 | open |
-| `model` | `Model`, `Motion`, `Mob`, `MaterialAnim` | 79 | 298 | 55 | 141 | 28 | 51 | 59 | 276 | 4 | open |
+| `effect` | `Effect`, `Emitter`, `Particle`, `Trail` | 73 | 354 | 39 | 168 | 58 | 261 | 136 | 244 | 9 | two passes done; what is left mostly breaks the match or has no proven name |
+| `field` | `BgField`, `Field`, `FieldObj`, `Collision`, `Treasure` | 87 | 601 | 47 | 223 | 107 | 477 | 400 | 300 | 4 | two passes done; what is left mostly breaks the match or has no proven name |
+| `gfx` | `GameCamera`, `Camera`, `Gfx`, `TexBank`, `Palette`, `Shadow` | 64 | 397 | 29 | 156 | 54 | 154 | 118 | 242 | 12 | two passes done; what is left mostly breaks the match or has no proven name |
+| `model` | `Model`, `Motion`, `Mob`, `MaterialAnim` | 79 | 298 | 55 | 141 | 28 | 51 | 59 | 276 | 4 | two passes done; what is left mostly breaks the match or has no proven name |
 | `script` | `Script`, `ScriptOp`, `ScriptTask` | 21 | 94 | 15 | 69 | 519 | 99 | 59 | 356 | 3 | first pass done; a few fields and globals still have no proven name |
-| `sound` | `Sound`, `SeVoice`, `Movie`, `Atrac` | 24 | 171 | 11 | 48 | 3 | 161 | 162 | 52 | 0 | open |
-| `system` | `Save`, `Pak`, `File`, `Heap`, `Task`, `Game`, `Item` | 103 | 486 | 50 | 134 | 45 | 336 | 352 | 197 | 1 | open |
+| `sound` | `Sound`, `SeVoice`, `Movie`, `Atrac` | 24 | 171 | 11 | 48 | 3 | 161 | 162 | 52 | 0 | two passes done; what is left mostly breaks the match or has no proven name |
+| `system` | `Save`, `Pak`, `File`, `Heap`, `Task`, `Game`, `Item` | 103 | 486 | 50 | 134 | 45 | 336 | 352 | 197 | 1 | two passes done; what is left mostly breaks the match or has no proven name |
 
 - **Alone**: functions that still have their own file.
 - **types**: structs a source defines for itself. **protos**: game functions a source declares itself. **raw**: raw offsets and
@@ -144,6 +144,10 @@ Run these side by side; together they take one to two minutes.
 
 | File | Why |
 |---|---|
+| `GameCamera_...` files, `Shadow_DrawOnGround`, `ScreenBreak_Build...` | Own vector types and prototypes; the shared ones change registers or the order of loads |
+| `RenderTask`, `RenderTask_DrawNameText`, `RenderTask_DrawScreenFrame` | Declare some draw functions with the floats first; the match depends on the parameter order |
+| `Effect_Setup`, `EffectList`, `Trail_BuildVertices`, `Particle_CheckVisibleScreen`, `EffectBone_MoveParticles` | Own views of the shared structs; bit fields and copies compile differently |
+| `BgPartList_...`, `BgAnimPartList_...` | The private type is part of the C++ name of the function |
 | `ScriptOp_ActorAi` | Has its own `Act` and `NavGrid_...` prototypes; with the shared ones the saved registers change or a result is sign-extended |
 | `ScriptOp_Game`, `ScriptOp_Save` | Stay C; as C++ they do not match. `ScriptOp_Game` declares the `MyRoom_...` functions itself, whose header has `bool` |
 | `BattleUnit_ResetWeapons` | Declares four actor functions itself; with the shared prototypes a saved register disappears |

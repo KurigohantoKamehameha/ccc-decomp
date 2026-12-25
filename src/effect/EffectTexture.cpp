@@ -8,7 +8,7 @@
 
 void EffectTexture_ClearCurrent(void)
 {
-    (int)sceVfpuMemset((unsigned char *)(&D_08AF0C9C), 0, 0xC);
+    (int)sceVfpuMemset((unsigned char *)(&g_TextureBindCache), 0, 0xC);
 }
 
 struct Mip {

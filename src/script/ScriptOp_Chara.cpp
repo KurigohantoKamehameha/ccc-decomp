@@ -54,8 +54,8 @@ void CharaPack_SetAliasById(int, int *);
 
 void CharaPack_ReleaseByCharaId(int);
 
-extern int D_08A2A248;
-extern int D_08A2A24C;
+extern int g_ScriptPlayerId;
+extern int g_ScriptServantId;
 void CharaPack_SetPosition(int, Pos3W *);
 void CharaPack_SetRotation(int, Pos3W *);
 void CharaPack_SetBattleEnemyId(int, int);
@@ -63,7 +63,7 @@ void CharaPack_SetScriptMarker(int, int);
 void CharaPack_ReleaseByKind(int);
 unsigned char CharaPack_GetAltData(int);
 void CharaPack_ResetBySecondaryId(int);
-extern int D_08B2964C;
+extern int g_SavedCostumePart2;
 void CharaPack_RequestNew(int, int);
 
 void CharaPack_SaveTransformById(int);
@@ -1422,10 +1422,10 @@ int *ScriptOp_Chara(Script *script)
             mode2 = 3;
             mode1 = 2;
             if (id1 != -1) {
-                D_08A2A248 = id1;
+                g_ScriptPlayerId = id1;
             }
             if (id2 != -1) {
-                D_08A2A24C = id2;
+                g_ScriptServantId = id2;
             }
             f = 1;
         }
@@ -1978,7 +1978,7 @@ int *ScriptOp_Chara(Script *script)
             if (actor->id != 1) {
                 break;
             }
-            D_08B2964C = actor->costumeTextures.part2;
+            g_SavedCostumePart2 = actor->costumeTextures.part2;
             int part0;
             part0 = Actor_GetCostumePart0(actor);
             Player_SetCostume(part0, Actor_GetFemaleCostumePart1(actor), 5);
@@ -1996,7 +1996,7 @@ int *ScriptOp_Chara(Script *script)
             }
             int part0;
             part0 = Actor_GetCostumePart0(actor);
-            Player_SetCostume(part0, Actor_GetFemaleCostumePart1(actor), D_08B2964C);
+            Player_SetCostume(part0, Actor_GetFemaleCostumePart1(actor), g_SavedCostumePart2);
         }
         break;
     }
@@ -2293,13 +2293,13 @@ int *ScriptOp_Chara(Script *script)
         break;
     }
     case 164:
-        if (D_08A2A248 != -1)
-            CharaPack_ReloadByName(Chara_GetSlot(D_08A2A248));
+        if (g_ScriptPlayerId != -1)
+            CharaPack_ReloadByName(Chara_GetSlot(g_ScriptPlayerId));
         script->pc += 1;
         break;
     case 165:
-        if (D_08A2A24C != -1)
-            CharaPack_ReloadByName(Chara_GetSlot(D_08A2A24C));
+        if (g_ScriptServantId != -1)
+            CharaPack_ReloadByName(Chara_GetSlot(g_ScriptServantId));
         script->pc += 1;
         break;
     case 166: {

@@ -107,7 +107,7 @@ int ParticlePool_GetMatrix(int index)
     if ((((index << 16) >> 16) < g_ParticlePool.capacity) == 0) {
         return 0;
     }
-    return D_08AF08F8 + inline_fn((index << 16) >> 16, 6, (index << 16) >> 16, 4);
+    return g_ParticleNodes + inline_fn((index << 16) >> 16, 6, (index << 16) >> 16, 4);
 }
 
 int ParticlePool_GetMatrixOrNull(int index)

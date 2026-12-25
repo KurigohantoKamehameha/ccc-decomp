@@ -3,7 +3,7 @@
 #include "game/particle_globals.h"
 
 extern "C" {
-extern int D_08AEFED8;
+extern int g_EffectTimeKind;
 }
 
 void EffectTime_SetStep(float step)
@@ -28,7 +28,7 @@ float EffectTime_GetParticleStep(void)
 
 void EffectTime_SetKind(int kind)
 {
-    D_08AEFED8 = kind;
+    g_EffectTimeKind = kind;
 }
 
 void EffectTime_SetTag(int tag)

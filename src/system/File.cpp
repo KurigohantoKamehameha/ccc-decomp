@@ -23,7 +23,7 @@ extern void func_0897C1E8(int);
 
 void File_SetHeapPicker(void *picker)
 {
-    D_08A29A08 = picker;
+    g_FileHeapPicker = picker;
 }
 
 typedef long long s64;
@@ -174,8 +174,8 @@ int File_PickHeap(int heap, int path)
 {
     if (heap == -1) {
         heap = 3;
-        if ((*(Fn *)&D_08A29A08))
-            heap = (*(Fn *)&D_08A29A08)(path);
+        if ((*(Fn *)&g_FileHeapPicker))
+            heap = (*(Fn *)&g_FileHeapPicker)(path);
     }
     return heap;
 }

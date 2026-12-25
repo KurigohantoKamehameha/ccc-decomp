@@ -5,7 +5,7 @@
 #include "game/libc_funcs.h"
 #include "game/screen_break_globals.h"
 
-extern Vec3 D_08A2B430[4];
+extern Vec3 g_BreakQuadPoints[4];
 extern "C" {
 Mat44A *Vfpu_Mat4Identity(Mat44A *);
 Mat44A *Vfpu_Mat4Mul(Mat44A *, const Mat44A *, const Mat44A *);
@@ -19,7 +19,7 @@ void ScreenBreak_BuildQuadMatrices(int arg0)
     Vec3 points[4];
     Mat44A matrix;
     int i = 0;
-    memcpy(points, D_08A2B430, sizeof(points));
+    memcpy(points, g_BreakQuadPoints, sizeof(points));
     for (; i < 0x7E; i++) {
         Vfpu_Mat4Identity(&g_ScreenBreak.work->matrices[i]);
         g_ScreenBreak.work->quads[i].v[0].color = g_ScreenBreak.work->quads[i].v[1].color =

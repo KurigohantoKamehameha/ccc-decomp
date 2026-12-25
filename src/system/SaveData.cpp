@@ -11,7 +11,7 @@
 #include "game/vfpu_funcs.h"
 
 extern "C" {
-extern char D_08A29B18[1];
+extern char g_SaveIconPaths[1];
 extern char D_08A1D0A8[1];
 extern char D_08A1D0E8[1];
 extern char D_08A1D110[1];
@@ -22,7 +22,7 @@ extern char D_08A1D140[1];
 extern char D_08A1D14C[1];
 extern char D_08A1D158[1];
 extern char D_08A1D168[1];
-extern int D_08B6C738;
+extern int g_SaveTitleNamesReady;
 extern const char D_08A1D190[1];
 extern const char D_08A1D198[1];
 extern const char D_08A1D1A8[1];
@@ -72,7 +72,7 @@ void SaveData_SetSystemParams(int dialog, Param *param)
 
 void SaveData_LoadIconFile(unsigned int param_1, int index, unsigned int outSize)
 {
-    File_Load(D_08A29B18 + index * 0xff, 0, (int *)outSize, 0xffffffff, 0, 0);
+    File_Load(g_SaveIconPaths + index * 0xff, 0, (int *)outSize, 0xffffffff, 0, 0);
 }
 
 void SaveData_FormatSfo(int *dataPtr, int outParams)
@@ -88,12 +88,12 @@ void SaveData_FormatSfo(int *dataPtr, int outParams)
 typedef unsigned long long u64;
 
 extern "C" {
-extern const u64 D_08A1D178;
-extern const u64 D_08A1D180;
-extern const u64 D_08A1D188;
-extern const u64 D_08A1D218;
-extern const u64 D_08A1D220;
-extern const u64 D_08A1D228;
+extern const u64 g_PlayTimeUnitsPerSecond;
+extern const u64 g_SecondsPerHour;
+extern const u64 g_SecondsPerMinute;
+extern const u64 g_PlayTimeMin;
+extern const u64 g_PlayHoursMax;
+extern const u64 g_PlayMinutesMax;
 }
 
 static inline u64 Clamp(u64 v, u64 lo, u64 hi)
@@ -118,14 +118,15 @@ void SaveData_FormatDetail(void *self, char *out, Save *save)
     char *dst;
     int hours, mins, chapter;
     char ch;
-    u64 h = save->playTime / D_08A1D178 / D_08A1D180;
-    int low = h < D_08A1D218;
+    u64 h = save->playTime / g_PlayTimeUnitsPerSecond / g_SecondsPerHour;
+    int low = h < g_PlayTimeMin;
     title = save->familyName;
     if (low)
-        hours = D_08A1D218;
+        hours = g_PlayTimeMin;
     else
-        hours = D_08A1D220 < h ? D_08A1D220 : h;
-    mins = Clamp(save->playTime / D_08A1D178 % D_08A1D180 / D_08A1D188, D_08A1D218, D_08A1D228);
+        hours = g_PlayHoursMax < h ? g_PlayHoursMax : h;
+    mins = Clamp(save->playTime / g_PlayTimeUnitsPerSecond % g_SecondsPerHour / g_SecondsPerMinute, g_PlayTimeMin,
+        g_PlayMinutesMax);
     chapter = Var_Get(VAR_CHAPTER);
     if (!title[0] || SaveData_IsClearData()) {
         sprintf(text, brief, hours, mins);
@@ -181,7 +182,7 @@ typedef struct Pair {
 } Pair;
 
 extern "C" {
-extern Pair D_08B6C488[86];
+extern Pair g_SaveTitleNames[86];
 extern const Pair D_08A1C588[86];
 }
 
@@ -196,10 +197,10 @@ void SaveData_FormatTitle(int unused, char *out, void *save)
     const char *name;
     char *src, *dst;
     int ch;
-    if (!D_08B6C738) {
-        D_08B6C738 = 1;
+    if (!g_SaveTitleNamesReady) {
+        g_SaveTitleNamesReady = 1;
         for (i = 0; i < 86; i++)
-            D_08B6C488[i] = D_08A1C588[i];
+            g_SaveTitleNames[i] = D_08A1C588[i];
     }
     fa = D_08A1D190;
     fb = D_08A1D198;
@@ -219,7 +220,7 @@ void SaveData_FormatTitle(int unused, char *out, void *save)
     name = D_08A1D1FC;
     found = 0;
     unsigned int k = 0;
-    Pair *pair = D_08B6C488;
+    Pair *pair = g_SaveTitleNames;
     do {
         k++;
         if (pair->id == id) {

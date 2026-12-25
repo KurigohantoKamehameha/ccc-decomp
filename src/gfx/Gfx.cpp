@@ -28,11 +28,11 @@ extern int sceKernelDelayThreadCB(unsigned int);
 extern int sceDisplayWaitVblankStartCB(void);
 extern void func_0899E8F4(int, void (*)(void), int);
 extern void scePowerSetClockFrequency630(int, int, int);
-extern int D_08A2973C;
-extern int D_08A29740;
-extern int D_08A29744;
+extern int g_ClearColor;
+extern int g_ClearDepth;
+extern int g_ClearStencil;
 extern float g_ScreenWidth;
-extern float D_08A2972C;
+extern float g_PerspectiveHeight;
 extern float g_ScreenAspect;
 extern int D_08A29810[1];
 void *func_089966EC(int, int);
@@ -185,11 +185,11 @@ void Gfx_FinishList(void)
 void Gfx_SetClearValues(int color, int depth, int stencil)
 {
     sceGuClearColor(color);
-    D_08A2973C = color;
+    g_ClearColor = color;
     sceGuClearDepth(depth);
-    D_08A29740 = depth;
+    g_ClearDepth = depth;
     sceGuClearStencil(stencil);
-    D_08A29744 = stencil;
+    g_ClearStencil = stencil;
 }
 
 void Gfx_SetWorldMatrix(const void *matrix)
@@ -242,7 +242,7 @@ void Gfx_SetPerspective(float fov, float width, float height, float zNear, float
 {
     float c, s, cot, asp, invDepth, sum;
     g_ScreenWidth = width;
-    D_08A2972C = height;
+    g_PerspectiveHeight = height;
     g_ScreenAspect = width / height;
     D_08A29734 = zNear;
     g_FarPlane = zFar;

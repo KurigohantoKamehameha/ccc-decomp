@@ -42,10 +42,10 @@ int sceKernelCheckCallback(void);
 long long func_0897EACC(void *, long long, int);
 int sceMpegQueryStreamOffset(void *, void *, void *);
 int sceMpegQueryStreamSize(void *, void *);
-extern unsigned int D_08A2A168;
-extern unsigned int D_08A2A16C;
-extern int D_08ADFCC0;
-extern int D_08ADFD00;
+extern unsigned int g_MoviePrevButtons;
+extern unsigned int g_MovieButtons;
+extern int g_MovieAvcAu;
+extern int g_MovieAtracAu;
 extern int D_08ADFD40;
 extern const long long D_08A1D230;
 extern const char D_08A1D298[1];
@@ -67,7 +67,7 @@ int sceMpegAtracDecode(...);
 int sceMpegGetAtracAu(...);
 int sceMpegAvcDecodeStopYCbCr(...);
 extern const float D_08A1D348[];
-extern char D_08ADFDC0[];
+extern char g_MovieGeList[];
 extern const short D_08A1D354[];
 int sceKernelCreateSema(const char *, int, int, int, void *);
 int sceKernelCreateEventFlag(const char *, int, int, void *);
@@ -262,8 +262,8 @@ int Movie_FlushVideo(void *mpeg, void *ring, void *au, void *file, void *video, 
         sceKernelDelayThreadCB(1000);
     }
     for (;;) {
-        if (D_08A2A160 != 1) {
-            D_08A2A160 = Movie_CheckBuffered((int *)video, (int)file, (int)flag);
+        if (g_MovieBuffered != 1) {
+            g_MovieBuffered = Movie_CheckBuffered((int *)video, (int)file, (int)flag);
         } else if (skip) {
             sceMpegAvcDecodeFlush(mpeg);
             Movie_RaiseAllFlags(flag);
@@ -349,11 +349,11 @@ int sceCtrlReadBufferPositive(SceCtrlData *, int);
 int Movie_ReadPad(void)
 {
     SceCtrlData pad;
-    D_08A2A168 = D_08A2A16C;
+    g_MoviePrevButtons = g_MovieButtons;
     sceCtrlReadBufferPositive(&pad, 1);
-    D_08A2A16C = pad.Buttons;
+    g_MovieButtons = pad.Buttons;
     if (g_MoviePlayback.skipping == 0) {
-        if ((D_08A2A16C & ~D_08A2A168) & 8) {
+        if ((g_MovieButtons & ~g_MoviePrevButtons) & 8) {
             g_MoviePlayback.skipping = 1;
             g_MoviePlayback.fadeFrame = 0;
         }
@@ -366,7 +366,7 @@ struct Mode {
 };
 
 extern "C" {
-extern Mode D_08ADFD44;
+extern Mode g_MovieAvcMode;
 }
 
 int Movie_Init(const char *name)
@@ -399,9 +399,9 @@ int Movie_Init(const char *name)
     if (sceMpegCreate(&g_MovieMpeg, g_MovieMpegWork, memSize, &g_MovieMpegRing, 0x200, 0, 0))
         goto fail;
     g_MovieInitFlags |= 4;
-    D_08ADFD44.f0 = -1;
-    D_08ADFD44.pixelMode = 3;
-    sceMpegAvcDecodeMode(&g_MovieMpeg, &D_08ADFD44);
+    g_MovieAvcMode.f0 = -1;
+    g_MovieAvcMode.pixelMode = 3;
+    sceMpegAvcDecodeMode(&g_MovieMpeg, &g_MovieAvcMode);
     memset(path, 0, sizeof(path));
     memset(upper, 0, sizeof(upper));
     sprintf(upper, "%s", name);
@@ -422,7 +422,7 @@ int Movie_Init(const char *name)
     g_MovieAvcEsBuffer = sceMpegMallocAvcEsBuf(&g_MovieMpeg);
     if (!g_MovieAvcEsBuffer)
         goto fail;
-    if (sceMpegInitAu(&g_MovieMpeg, g_MovieAvcEsBuffer, &D_08ADFCC0))
+    if (sceMpegInitAu(&g_MovieMpeg, g_MovieAvcEsBuffer, &g_MovieAvcAu))
         goto fail;
     if (g_MovieHasAudio == 1) {
         if (sceMpegQueryAtracEsSize(&g_MovieMpeg, &esSize, &outSize))
@@ -430,14 +430,14 @@ int Movie_Init(const char *name)
         g_MovieAtracEsBuffer = Heap_NewOrFail(Heap_Get(3), esSize, 2, 0x40, HEAP_FILE, 0x9D);
         if (!g_MovieAtracEsBuffer)
             goto fail;
-        if (sceMpegInitAu(&g_MovieMpeg, g_MovieAtracEsBuffer, &D_08ADFD00))
+        if (sceMpegInitAu(&g_MovieMpeg, g_MovieAtracEsBuffer, &g_MovieAtracAu))
             goto fail;
     }
     accessUnits = g_MovieAccessUnits = Heap_NewOrFail(Heap_Get(3), 0x10, 2, 0x10, HEAP_FILE, 0x9D);
     if (!accessUnits)
         goto fail;
-    MovieVideo_SetSize(
-        (MovieVideo *)accessUnits, (int)g_MovieStreams[0], (int)&D_08ADFCC0, (int)g_MovieStreams[1], (int)&D_08ADFD00);
+    MovieVideo_SetSize((MovieVideo *)accessUnits, (int)g_MovieStreams[0], (int)&g_MovieAvcAu, (int)g_MovieStreams[1],
+        (int)&g_MovieAtracAu);
     sync = g_MovieSync = (MovieSync *)Heap_NewOrFail(Heap_Get(3), 8, 2, 0x10, HEAP_FILE, 0x9D);
     if (!sync)
         goto fail;
@@ -445,7 +445,8 @@ int Movie_Init(const char *name)
     movieVideo = g_MovieVideo = (MovieVideo *)Heap_NewOrFail(Heap_Get(3), 0x40, 2, 0x10, HEAP_FILE, 0x9D);
     if (!movieVideo)
         goto fail;
-    if (Movie_InitFrameBuffer((MovieVideo *)movieVideo, &g_MovieMpeg, 4, D_08ADFD44.pixelMode, (int)g_MovieSync) < 0)
+    if (Movie_InitFrameBuffer((MovieVideo *)movieVideo, &g_MovieMpeg, 4, g_MovieAvcMode.pixelMode, (int)g_MovieSync) <
+        0)
         goto fail;
     if (g_MovieHasAudio == 1) {
         audio = g_MovieAudio = (MovieAudio *)Heap_NewOrFail(Heap_Get(3), 0x28, 2, 0x10, HEAP_FILE, 0x9D);
@@ -481,7 +482,7 @@ int Movie_Init(const char *name)
     sceKernelStartThread(g_MovieVideoThread, 4, &g_MovieTime);
     sceKernelStartThread(g_MovieReadThread, 4, &g_MovieRing);
     g_MovieAudioFirst = 1;
-    D_08A2A160 = -1;
+    g_MovieBuffered = -1;
     ret =
         Movie_FlushVideo(&g_MovieMpeg, &g_MovieMpegRing, g_MovieAccessUnits, g_MovieRing, g_MovieTime, g_MovieSync, 0);
     if (ret == 0) {
@@ -655,7 +656,7 @@ int Movie_ConvertFrame(MovieVideo *movieVideo, void *src)
     if (ret != 0) {
         ret = -1;
     } else {
-        sceGuStart(0, D_08ADFDC0, 0x10000);
+        sceGuStart(0, g_MovieGeList, 0x10000);
         sceGuClear(7);
         sceGuEnable(9);
         sceGuSetStatus(0x15, 0);
@@ -687,7 +688,7 @@ int Movie_ConvertFrame(MovieVideo *movieVideo, void *src)
         sceGuFinish();
         sceGuSync(0, 0);
         if ((*(bool *)&g_MoviePlayback.skipping)) {
-            sceGuStart(0, D_08ADFDC0, 0x10000);
+            sceGuStart(0, g_MovieGeList, 0x10000);
             sceGuBlendFunc(0, 2, 3, 0, 0);
             sceGuEnable(4);
             sceGuDisable(9);

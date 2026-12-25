@@ -2,7 +2,7 @@
 #include "game/lz_funcs.h"
 
 extern "C" {
-extern unsigned char D_08B6B3C8[0x1000];
+extern unsigned char g_LzWindow[0x1000];
 
 static inline void ReadByte(const unsigned char *src, int *out)
 {
@@ -33,7 +33,7 @@ unsigned char *Lz_Decode(unsigned char *src, int size, int *outSize, void *(*cre
             Heap_Get(3), total, 3, 0x10, "p:/Game2/Fate/Fate/IePSPlib/System/ielib_cmpd.cpp", 0x3D);
     dst = out;
     for (i = 0; i < 0xFEE; i++)
-        D_08B6B3C8[i] = 0;
+        g_LzWindow[i] = 0;
     ringPos = 0xFEE;
     flags = 0;
     for (;;) {
@@ -52,7 +52,7 @@ unsigned char *Lz_Decode(unsigned char *src, int size, int *outSize, void *(*cre
             src++;
             size--;
             *dst++ = byte;
-            D_08B6B3C8[ringPos++] = byte;
+            g_LzWindow[ringPos++] = byte;
             ringPos &= 0xFFF;
         } else {
             if (size == 0)
@@ -68,9 +68,9 @@ unsigned char *Lz_Decode(unsigned char *src, int size, int *outSize, void *(*cre
             i |= (j & 0xF0) << 4;
             j = (j & 0xF) + 2;
             for (k = 0; k <= j; k++) {
-                byte = D_08B6B3C8[(i + k) & 0xFFF];
+                byte = g_LzWindow[(i + k) & 0xFFF];
                 *dst++ = byte;
-                D_08B6B3C8[ringPos++] = byte;
+                g_LzWindow[ringPos++] = byte;
                 ringPos &= 0xFFF;
             }
         }

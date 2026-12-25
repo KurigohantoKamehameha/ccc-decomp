@@ -9,7 +9,7 @@ struct EffectNamePrefix {
 };
 
 extern "C" {
-extern char D_08B6C988[];
+extern char g_EffectNameBuffer[];
 extern EffectNamePrefix D_08A1F9C4[1];
 }
 
@@ -29,8 +29,8 @@ char *EffectName_FromId(int id)
     if (type == 1 || type == 2 || type == 3 || type == 4) {
         EffectNamePrefix *entry = (EffectNamePrefix *)EffectName_FindPrefix(id);
         if (entry && entry->used) {
-            sprintf(D_08B6C988, "%s%03d%03d", entry->name, hi, lo);
-            return D_08B6C988;
+            sprintf(g_EffectNameBuffer, "%s%03d%03d", entry->name, hi, lo);
+            return g_EffectNameBuffer;
         }
     }
     return 0;

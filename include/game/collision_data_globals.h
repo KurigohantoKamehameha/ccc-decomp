@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern char D_08A29840;
+extern char g_NeighborCellOffsets;
 #ifdef __cplusplus
 }
 #endif

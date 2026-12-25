@@ -4,13 +4,13 @@
 #include "game/task_internal.h"
 #include "game/task_list_funcs.h"
 
-extern "C" int D_08A29A4C;
+extern "C" int g_TaskDtorDepth;
 
 void Task_Dtor(Task *task, int flags)
 {
     if (task) {
         task->vt = &Task_vtable;
-        D_08A29A4C++;
+        g_TaskDtorDepth++;
         Task_DeleteChildren(task);
         if (task->parent) {
             List<Task *>::iterator iter;
@@ -23,7 +23,7 @@ void Task_Dtor(Task *task, int flags)
                 ++iter;
             }
         }
-        D_08A29A4C--;
+        g_TaskDtorDepth--;
         task->magic = 0;
         if (&task->children) {
             TaskList_Clear((ListHead *)&task->children);

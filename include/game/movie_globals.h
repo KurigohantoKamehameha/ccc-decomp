@@ -22,7 +22,7 @@ extern MoviePlayback g_MoviePlayback;
 extern int g_MovieReadThread;
 extern int g_MovieShownFrames;
 extern void *g_MovieStreams[2];
-extern int D_08A2A160;
+extern int g_MovieBuffered;
 #ifdef __cplusplus
 }
 #endif

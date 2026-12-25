@@ -15,7 +15,7 @@ int sceKernelWaitSema(int, int, int);
 int sceKernelDelayThread(unsigned int);
 int func_0899A090(int);
 int sceKernelExitThread(int);
-extern int D_08A2A170;
+extern int g_MovieAudioOutputIndex;
 extern int func_08999F68(int, int, int, void *);
 int func_08999EF8(int, int);
 int sceKernelCreateSema(const char *, int, int, int, void *);
@@ -158,7 +158,7 @@ template <class T> static inline T Clamp(const T &v, const T &lo, const T &hi)
 int MovieAudio_Output(MovieAudio *movieAudio, void *src, void *arg2)
 {
     int volume;
-    memcpy(g_MovieAudioOutput[D_08A2A170], src, movieAudio->bufferSize);
+    memcpy(g_MovieAudioOutput[g_MovieAudioOutputIndex], src, movieAudio->bufferSize);
     movieAudio->readIndex = (movieAudio->readIndex + 1) % movieAudio->bufferCount;
     volume = 0x2500;
     if (g_MoviePlayback.skipping) {
@@ -166,8 +166,8 @@ int MovieAudio_Output(MovieAudio *movieAudio, void *src, void *arg2)
         float clamped = Clamp(ratio, 0.0f, 1.0f);
         volume = (int)(clamped * -9472.0f + 9472.0f);
     }
-    func_08999F68(0, volume, volume, g_MovieAudioOutput[D_08A2A170]);
-    D_08A2A170 ^= 1;
+    func_08999F68(0, volume, volume, g_MovieAudioOutput[g_MovieAudioOutputIndex]);
+    g_MovieAudioOutputIndex ^= 1;
     return 0;
 }
 

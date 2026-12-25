@@ -23,7 +23,7 @@ typedef struct Act {
 } Act;
 
 extern "C" {
-extern Off D_08A29888[21];
+extern Off g_ShadowCellOffsets[21];
 }
 
 void Shadow_DrawOnGround(Shadow *shadow, CollisionMesh *collisionMesh, int *seen, int unused, void *actor, float alpha)
@@ -54,37 +54,37 @@ void Shadow_DrawOnGround(Shadow *shadow, CollisionMesh *collisionMesh, int *seen
         gridX = (int)((float)px - collisionMesh->originX);
         gridZ = (int)((float)pz - collisionMesh->originZ);
         for (i = 0; i < 21; i++) {
-            int x = gridX + D_08A29888[i].x;
+            int x = gridX + g_ShadowCellOffsets[i].x;
             int z;
             Cell *cell;
             if (x < 0)
                 continue;
             if (x > collisionMesh->width - 1)
                 continue;
-            z = gridZ + D_08A29888[i].z;
+            z = gridZ + g_ShadowCellOffsets[i].z;
             if (z < 0)
                 continue;
             if (z > collisionMesh->depth - 1)
                 continue;
-            cell = &((Cell *)collisionMesh->cells)[z * collisionMesh->width + gridX + D_08A29888[i].x];
+            cell = &((Cell *)collisionMesh->cells)[z * collisionMesh->width + gridX + g_ShadowCellOffsets[i].x];
             for (k = 0; k < cell->n; k++)
                 seen[cell->idx[k]] = 0;
         }
         {
             for (i = 0; i < 21; i++) {
-                int x = gridX + D_08A29888[i].x;
+                int x = gridX + g_ShadowCellOffsets[i].x;
                 int z;
                 Cell *cell;
                 if (x < 0)
                     continue;
                 if (x > collisionMesh->width - 1)
                     continue;
-                z = gridZ + D_08A29888[i].z;
+                z = gridZ + g_ShadowCellOffsets[i].z;
                 if (z < 0)
                     continue;
                 if (z > collisionMesh->depth - 1)
                     continue;
-                cell = &((Cell *)collisionMesh->cells)[z * collisionMesh->width + gridX + D_08A29888[i].x];
+                cell = &((Cell *)collisionMesh->cells)[z * collisionMesh->width + gridX + g_ShadowCellOffsets[i].x];
                 for (k = 0; k < cell->n; k++) {
                     int triIndex = cell->idx[k];
                     CollisionTriangle *triangle = &((CollisionTriangle *)collisionMesh->triangles)[triIndex];
