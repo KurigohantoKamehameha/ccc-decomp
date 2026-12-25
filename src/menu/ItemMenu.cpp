@@ -478,7 +478,7 @@ void ItemMenu_StaticInit(void)
 }
 
 extern "C" {
-extern StateOf<ItemMenuParams> *ItemMenuState_Ctor(StateOf<ItemMenuParams> *s)
+StateOf<ItemMenuParams> *ItemMenuState_Ctor(StateOf<ItemMenuParams> *s)
 {
     s->state.current = D_089B74FC;
     s->state.previous = D_089B74FC;
@@ -522,7 +522,7 @@ void ItemMenu_SetStateRef(ScreenState *state, const ScreenStateFunc *method, boo
     }
 }
 
-extern void ItemMenu_SetState(ScreenState *state, ScreenStateFunc method, bool force)
+void ItemMenu_SetState(ScreenState *state, ScreenStateFunc method, bool force)
 {
     ScreenStateFunc copy, unused;
     unused = method;

@@ -56,7 +56,6 @@ void Poem_Detach(void)
         g_PoemCurrent->done = 0x1;
     }
     g_PoemCurrent = 0;
-    return;
 }
 
 int Poem_IsOpen(void)

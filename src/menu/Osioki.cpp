@@ -37,7 +37,6 @@ extern int g_OsiokiStages[1];
 void __vec_new(void *, int, int, void *);
 extern StateOf<OsiokiParams> *OsiokiState_Ctor(StateOf<OsiokiParams> *s);
 extern char g_OsiokiPakPath[64];
-extern const char *Osioki_GetCharaCode(Osioki *, int);
 extern char g_OsiokiDatPath[];
 extern char g_OsiokiTxbPath[];
 extern struct Vec2 g_OsiokiTextSize;
@@ -147,7 +146,7 @@ void Osioki_StartMotion14(void)
         Osioki_PlayMotion14((Osioki *)g_Osioki);
 }
 
-extern int Osioki_IsMotionDone(void)
+int Osioki_IsMotionDone(void)
 {
     if (!(g_Osioki != 0)) {
         return 1;
@@ -164,7 +163,7 @@ void Osioki_Damage(int p0)
     Osioki_ApplyDamage((Osioki *)g_Osioki, p0, p0);
 }
 
-extern int Osioki_IsDamageDone(void)
+int Osioki_IsDamageDone(void)
 {
     if (!(g_Osioki != 0)) {
         return 1;
@@ -400,7 +399,7 @@ void Osioki_Unload(Osioki *screen)
     Osioki_SetState((ScreenState *)(void *)((char *)&screen->state), Osioki_ReleasePack_method, '\0');
 }
 
-extern void Osioki_Finish(int a, int b, int c, int d)
+void Osioki_Finish(int a, int b, int c, int d)
 {
     Osioki_Close(a, b, c, d);
 }
@@ -713,7 +712,7 @@ struct B {
     unsigned char b;
 };
 
-extern int Osioki_GetModeDone(void *sArg)
+int Osioki_GetModeDone(void *sArg)
 {
     B *s = (B *)sArg;
     struct B *new_var2;
@@ -857,7 +856,7 @@ char *Osioki_MakePakPath(Osioki *osioki, int unused, unsigned char alternate)
     return buf;
 }
 
-extern void *Osioki_MakeDatPath(Osioki *osioki, int arg1)
+void *Osioki_MakeDatPath(Osioki *osioki, int arg1)
 {
     int result = (int)Osioki_GetCharaCode(osioki, osioki->charaId);
     if (result == 0) {
@@ -868,7 +867,7 @@ extern void *Osioki_MakeDatPath(Osioki *osioki, int arg1)
     return (&g_OsiokiDatPath);
 }
 
-extern void *Osioki_MakeTxbPath(Osioki *osioki, int arg1)
+void *Osioki_MakeTxbPath(Osioki *osioki, int arg1)
 {
     int result = (int)Osioki_GetCharaCode(osioki, osioki->charaId);
     if (result == 0) {
@@ -1160,7 +1159,7 @@ void Osioki_StaticInit(void)
 }
 
 extern "C" {
-extern StateOf<OsiokiParams> *OsiokiState_Ctor(StateOf<OsiokiParams> *s)
+StateOf<OsiokiParams> *OsiokiState_Ctor(StateOf<OsiokiParams> *s)
 {
     s->state.current = D_089B8B88;
     s->state.previous = D_089B8B88;
@@ -1200,7 +1199,7 @@ void Osioki_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool 
     }
 }
 
-extern void Osioki_SetState(ScreenState *state, ScreenStateFunc method, bool force)
+void Osioki_SetState(ScreenState *state, ScreenStateFunc method, bool force)
 {
     ScreenStateFunc copy, unused;
     unused = method;

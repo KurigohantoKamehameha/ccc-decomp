@@ -29,7 +29,6 @@ void StatusList_Create(void)
     int r0 = (int)FixedPool_New(0x20, 0xB);
     g_StatusPool = r0;
     DList_Init((DListNode *)(&g_StatusList));
-    return;
 }
 
 void StatusList_Destroy(void)
@@ -40,7 +39,6 @@ void StatusList_Destroy(void)
     DList_Init((DListNode *)(&g_StatusList));
     FixedPool_Delete((void *)g_StatusPool);
     g_StatusPool = 0;
-    return;
 }
 
 void StatusList_Remove(int p0)

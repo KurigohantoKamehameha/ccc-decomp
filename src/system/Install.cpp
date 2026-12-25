@@ -153,7 +153,6 @@ void Install_Dtor(Install *p0, int p1)
             Mem_Free(p0);
         }
     }
-    return;
 }
 
 void Install_GetStatus(Install *in)

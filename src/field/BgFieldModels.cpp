@@ -335,7 +335,6 @@ void BgField_DrawFadedPass(BgField *bgField)
         return;
     }
     BgField_DrawFadedParts(0);
-    return;
 }
 
 struct BE {
@@ -371,7 +370,6 @@ void BgField_SetShapeVisible(int param_1, int param_2, unsigned int param_3, uns
     if ((puVar1 != (unsigned int *)0x0) && ((*puVar1 & 1) != 0)) {
         Model_ShowMesh((Model *)(int)(puVar1 + 4), (const char *)param_3, param_4);
     }
-    return;
 }
 
 void BgField_SetModelScroll(float param_1, int param_2, int param_3)
@@ -384,7 +382,6 @@ void BgField_SetModelScroll(float param_1, int param_2, int param_3)
         Model_SetColorAnimSpeed((Model *)(puVar1 + 4), param_1);
         Model_SetMaterialAnimSpeed((Model *)(puVar1 + 4), param_1);
     }
-    return;
 }
 
 int BgField_GetModel(void *arg0, int arg1)
@@ -462,7 +459,6 @@ void BgField_SetModelFlag145(int param_1, int param_2, unsigned char param_3)
     if ((puVar1 != (unsigned int *)0x0) && ((*puVar1 & 1) != 0)) {
         *(unsigned char *)((int)puVar1 + 0x155) = param_3 != '\0';
     }
-    return;
 }
 
 void BgField_SetModelFrame(BgField *bgField, int idx, int val)
@@ -562,7 +558,6 @@ void BgField_ShowModel(BgField *bgField, int param_2)
         *puVar1 = uVar2;
         *puVar1 = (*puVar1) | 1;
     }
-    return;
 }
 
 void BgField_ChangeModelTexAnim(BgField *bgField, int param_2, unsigned int param_3)
@@ -580,7 +575,6 @@ void BgField_ChangeModelTexAnim(BgField *bgField, int param_2, unsigned int para
         UvAnimData_LoadFileMode4((UvAnimData *)puVar1, (char *)auStack_110);
         Model_SetUvAnim((Model *)(puVar2 + 4), (int *)puVar1);
     }
-    return;
 }
 
 void BgField_UpdatePartCollisions(int param_1)
@@ -608,7 +602,6 @@ void BgField_UpdatePartCollisions(int param_1)
             iVar3 = iVar3 + 0xc;
         } while (iVar4 < iVar1);
     }
-    return;
 }
 
 void BgField_SetModelsColor(BgField *bgField, int arg1)
@@ -691,7 +684,6 @@ void BgField_SpawnGroundEffect(BgField *bgField)
         return;
     }
     FieldEffect_Spawn(0x22C300B);
-    return;
 }
 
 void BgField_DeleteGroundEffect(BgField *bgField)
@@ -701,7 +693,6 @@ void BgField_DeleteGroundEffect(BgField *bgField)
         return;
     }
     Effect_RequestEnd((Effect *)r0);
-    return;
 }
 
 void BgField_DrawFrontModels(BgField *bgField)
@@ -969,7 +960,7 @@ struct BgFieldView {
     Vec<E2> v2;
 };
 
-extern void BgField_ClearParts(BgFieldView *bgField)
+void BgField_ClearParts(BgFieldView *bgField)
 {
     if (bgField->v1.size())
         bgField->v1.clear();

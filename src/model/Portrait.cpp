@@ -21,7 +21,7 @@ extern "C" {
 extern struct R g_PortraitTable[1];
 }
 
-extern void *Portrait_Find(int k)
+void *Portrait_Find(int k)
 {
     struct R *p = g_PortraitTable;
     for (unsigned i = 0; i < 4; i++, p++)
@@ -34,7 +34,7 @@ extern "C" {
 extern struct R g_PortraitExTable[1];
 }
 
-extern void *Portrait_FindEx(int k)
+void *Portrait_FindEx(int k)
 {
     struct R *p = g_PortraitExTable;
     for (unsigned i = 0; i < 4; i++, p++)
@@ -47,7 +47,7 @@ extern "C" {
 extern struct R g_PortraitEventTable[1];
 }
 
-extern void *Portrait_FindEvent(int k)
+void *Portrait_FindEvent(int k)
 {
     struct R *p = g_PortraitEventTable;
     for (unsigned i = 0; i < 13; i++, p++)

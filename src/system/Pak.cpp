@@ -14,11 +14,10 @@
 #include "game/pak_globals.h"
 
 extern "C" {
-extern int Pak_PendingCount();
 extern long long D_089BE708;
 }
 
-extern int Pak_IsIdle(void)
+int Pak_IsIdle(void)
 {
     if (!Pak_PendingCount())
         return 1;

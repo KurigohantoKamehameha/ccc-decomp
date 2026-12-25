@@ -11,7 +11,7 @@ void ParticleList_Init(ParticleList *particleList)
     particleList->count = 0;
 }
 
-extern void ParticleList_Free(int a)
+void ParticleList_Free(int a)
 {
     ParticleList_FreeAll((void *)a);
 }

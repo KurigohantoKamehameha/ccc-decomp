@@ -134,7 +134,7 @@ struct S {
     struct B *b;
 };
 
-extern void Battle_RunSubScript(void *sArg, int i)
+void Battle_RunSubScript(void *sArg, int i)
 {
     S *s = (S *)sArg;
     int *new_var;
@@ -377,7 +377,7 @@ void Battle_ClearGlobal(void)
 
 struct Battle;
 
-extern Battle *Battle_Get(void)
+Battle *Battle_Get(void)
 {
     return (Battle *)g_Battle;
 }

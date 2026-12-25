@@ -47,7 +47,6 @@ extern struct Nn {
 
     operator int() const { return v; }
 } g_BattleHelpValue;
-
 }
 
 inline int Digits(int n)

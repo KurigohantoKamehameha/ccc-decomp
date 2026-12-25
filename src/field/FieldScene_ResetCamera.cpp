@@ -7,8 +7,7 @@
 #include "game/camera_params.h"
 
 extern "C" {
-typedef struct Data967
-{
+typedef struct Data967 {
     float fieldDistance;
     float fieldEyeHeight;
     float fieldTargetHeight;

@@ -81,7 +81,7 @@ int ParticlePool_New(int k)
     return -1;
 }
 
-extern void ParticlePool_Free(int p0)
+void ParticlePool_Free(int p0)
 {
     ParticlePool_FreeIndex(((p0 << 16) >> 16));
 }
@@ -101,7 +101,7 @@ inline int inline_fn(int arg0, int arg1, int arg2, int arg3)
     return (arg0 << arg1) + (arg2 << arg3);
 }
 
-extern int ParticlePool_GetMatrix(int p0)
+int ParticlePool_GetMatrix(int p0)
 {
     if (((p0 << 16) >> 16) < 0) {
         return 0;

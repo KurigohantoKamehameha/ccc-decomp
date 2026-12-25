@@ -163,5 +163,4 @@ void SaveDialog_FreeIcons(SaveDialog *saveDialog)
         File_Free((void *)saveDialog->soundBuffer);
         saveDialog->soundBuffer = 0;
     }
-    return;
 }

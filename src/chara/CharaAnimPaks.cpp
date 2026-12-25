@@ -100,7 +100,7 @@ inline Entry::~Entry()
     AnimArcEntry_Dtor(this, 2);
 }
 
-extern MaterialAnim *CharaAnimPaks_Find(CharaAnimPaks *paks, int id)
+MaterialAnim *CharaAnimPaks_Find(CharaAnimPaks *paks, int id)
 {
     if (!(*(int *)&paks->file))
         return 0;

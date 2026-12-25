@@ -111,7 +111,7 @@ void LayoutRes_Unload(int id)
 
 struct LayoutRes;
 
-extern LayoutRes *LayoutRes_Find(int id)
+LayoutRes *LayoutRes_Find(int id)
 {
     LayoutResEntry *e = g_LayoutRes;
     int i;

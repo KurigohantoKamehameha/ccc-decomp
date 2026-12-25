@@ -578,7 +578,7 @@ inline int inline_fn(S1 *arg0)
     return arg0->cmdPanelKind;
 }
 
-extern int BattleHud_IsCmdPanelDone(BattleHudView *p0)
+int BattleHud_IsCmdPanelDone(BattleHudView *p0)
 {
     int new_var;
     volatile char pad;
@@ -1012,7 +1012,6 @@ void BattleHud_OpenDialog(int dialog)
         PopupDialog_Update((SvtSelect *)dialog);
         Sound_PlaySeIndex((Sound *)g_Sound, 0x1e, new_var, 0, 0x7f, 0x40);
     }
-    return;
 }
 
 struct GetDialogResultView {

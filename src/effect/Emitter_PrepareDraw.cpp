@@ -59,10 +59,10 @@ void Emitter_PrepareDraw(Emitter *a0, void *a1)
         s->space = RotationKeys_GetMode((char *)(((Obj *)a0)->rotationKeys));
     }
     s->follow = ((unsigned int)((Obj *)a0)->flags2 & 6) >> 1;
-    s->noScale =
-        (PositionKeys_GetAttachKind((char *)(((Obj *)a0)->positionKeys)) == 0x10 || PositionKeys_GetAttachKind((char *)(((Obj *)a0)->positionKeys)) == 0x11)
-            ? 1
-            : 0;
+    s->noScale = (PositionKeys_GetAttachKind((char *)(((Obj *)a0)->positionKeys)) == 0x10 ||
+                     PositionKeys_GetAttachKind((char *)(((Obj *)a0)->positionKeys)) == 0x11)
+                     ? 1
+                     : 0;
     s->useScale = ((unsigned int)((Obj *)a0)->flags & 0x10) >> 4;
     if (((Obj *)a0)->offsetKeys) {
         s->ofsScale = OffsetKeys_IsScaled((char *)(((Obj *)a0)->offsetKeys));

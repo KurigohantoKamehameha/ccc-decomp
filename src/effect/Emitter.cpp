@@ -67,7 +67,6 @@ void Emitter_UpdateParticles(Emitter *emitter)
             iVar1 = (int)ParticleList_Next((ParticleList *)((unsigned short *)iVar2));
         } while (iVar1 != 0);
     }
-    return;
 }
 
 void Emitter_DrawByKind(Emitter *emitter, int a)
@@ -725,13 +724,13 @@ void Emitter_DrawBatch(Emitter *b, void *dst)
         s->flags &= ~0x10;
 }
 
-extern void Emitter_DrawKind4(int p0, int p1)
+void Emitter_DrawKind4(int p0, int p1)
 {
     EffectScreen_UseDrawBuffer();
     Emitter_DrawScreenParticles(p0, p1);
 }
 
-extern void Emitter_DrawKind6(int p0, int p1)
+void Emitter_DrawKind6(int p0, int p1)
 {
     EffectScreen_UseDrawBuffer();
     Emitter_DrawScreenParticles(p0, p1);
@@ -805,13 +804,13 @@ void Emitter_DrawFlares(Emitter *s0, void *s1)
     }
 }
 
-extern void Emitter_DrawBlur(int p0, int p1)
+void Emitter_DrawBlur(int p0, int p1)
 {
     EffectScreen_CopyToWork(0xFFFFFF);
     Emitter_DrawScreenParticles(p0, p1);
 }
 
-extern void Emitter_DrawKind9(int a, int b)
+void Emitter_DrawKind9(int a, int b)
 {
     Emitter_DrawScreenParticles(a, b);
 }

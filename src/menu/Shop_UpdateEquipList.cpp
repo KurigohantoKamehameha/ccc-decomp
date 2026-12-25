@@ -24,8 +24,7 @@ struct Item {
     int buyPrice, sellPrice;
 };
 
-extern const char
-    *g_ShopShar32x3203Part, *g_ShopSharCsr01Part, *g_ShopEquipListShar32x3200Part,
+extern const char *g_ShopShar32x3203Part, *g_ShopSharCsr01Part, *g_ShopEquipListShar32x3200Part,
     *g_ShopEquipListShar32x3200Part2;
 extern const ScreenStateFunc Shop_UpdateCategoryMenu_method;
 int MenuInput_IsUpDownPressed(void);

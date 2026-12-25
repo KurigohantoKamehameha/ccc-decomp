@@ -40,7 +40,6 @@ void Treasure_Release(void)
     }
     File_Free((void *)g_TreasureTable);
     g_TreasureTable = 0;
-    return;
 }
 
 int Treasure_Load(int p0)

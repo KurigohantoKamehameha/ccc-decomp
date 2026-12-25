@@ -37,7 +37,6 @@ void TriggerGet_Open(void)
         return;
     }
     TriggerGet_Ctor((void *)r0);
-    return;
 }
 
 int TriggerGet_IsOpen(void)
@@ -157,7 +156,6 @@ void TriggerGet_PlaySe(TriggerGet *triggerGet)
             Sound_PlaySeIndex((Sound *)g_Sound, iVar2, uVar1 = '\0', 0, 0x7f, 0x40);
         }
     }
-    return;
 }
 
 void TriggerGet_Draw(TriggerGet *triggerGet)

@@ -15,5 +15,4 @@ void EffectHandle_Free(int p0)
         return;
     }
     EffectHeap_Free((void *)p0);
-    return;
 }

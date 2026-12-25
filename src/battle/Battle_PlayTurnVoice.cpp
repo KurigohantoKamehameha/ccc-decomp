@@ -40,7 +40,8 @@ inline int Is4(int id)
 inline unsigned char Is5(int id)
 {
     int r = 0;
-    if (id == CHARA_SABER || id == CHARA_ARCHER || id == CHARA_CASTER || id == CHARA_GILGAMESH || id == CHARA_ELIZABETH_PARTNER)
+    if (id == CHARA_SABER || id == CHARA_ARCHER || id == CHARA_CASTER || id == CHARA_GILGAMESH ||
+        id == CHARA_ELIZABETH_PARTNER)
         r = 1;
     return r;
 }

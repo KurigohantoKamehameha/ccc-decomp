@@ -309,7 +309,7 @@ void SvtSelect_StaticInit(void)
 }
 
 extern "C" {
-extern StateOf<SvtSelectParams> *SvtSelectState_Ctor(StateOf<SvtSelectParams> *s)
+StateOf<SvtSelectParams> *SvtSelectState_Ctor(StateOf<SvtSelectParams> *s)
 {
     s->state.current = D_089BA37C;
     s->state.previous = D_089BA37C;
@@ -348,7 +348,7 @@ void SvtSelect_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bo
     }
 }
 
-extern void SvtSelect_SetState(ScreenState *state, ScreenStateFunc method, bool force)
+void SvtSelect_SetState(ScreenState *state, ScreenStateFunc method, bool force)
 {
     ScreenStateFunc copy, unused;
     unused = method;

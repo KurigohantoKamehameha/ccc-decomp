@@ -163,7 +163,6 @@ void FieldScene_Draw(int param_1)
         uVar2 = (unsigned int)MainMenu_GetInstance();
         MainMenu_Draw((MainMenuView *)uVar2);
     }
-    return;
 }
 
 void FieldScene_Unload(FieldScene *fieldScene)
@@ -328,7 +327,6 @@ void FieldScene_RunSubScript(FieldScene *fieldScene)
         Script_PrepareSub((Script *)(((char *)fieldScene + 128)), fieldScene->subScript);
         Script_RunAt((Script *)(((char *)fieldScene + 128)), (int *)((unsigned int *)(fieldScene->script.pc)));
     }
-    return;
 }
 
 FieldScene *FieldScene_Ctor(FieldScene *fieldScene, unsigned char k)
@@ -405,7 +403,7 @@ int FieldScene_IsOpen(void *arg0)
     return 1;
 }
 
-extern void FieldScene_Close(int a)
+void FieldScene_Close(int a)
 {
     FieldScene_Destroy();
 }

@@ -76,8 +76,8 @@ extern "C" K *Mob_SampleTrack(Mob *s, K *mobKey, H *mobAnim, int k, int t)
             kk.x *= s->scale;
             kk.y *= s->scale;
         }
-        if (kk.x == mobKey->x && kk.y == mobKey->y && kk.scaleX == mobKey->scaleX && kk.scaleY == mobKey->scaleY && kk.rotX == mobKey->rotX &&
-            kk.rotY == mobKey->rotY && kk.rotZ == mobKey->rotZ) {
+        if (kk.x == mobKey->x && kk.y == mobKey->y && kk.scaleX == mobKey->scaleX && kk.scaleY == mobKey->scaleY &&
+            kk.rotX == mobKey->rotX && kk.rotY == mobKey->rotY && kk.rotZ == mobKey->rotZ) {
             mobKey->flags = kk.flags | (mobKey->flags & 0x10000);
             mobKey->color = kk.color;
             mobKey->color2 = kk.color2;

@@ -52,10 +52,6 @@ typedef struct MsgParam {
     int f0[0xA7];
 } MsgParam;
 
-extern "C" {
-void MsgDialogTask_Start(MsgDialogTask *, MsgParam);
-}
-
 void MsgDialogTask_Request(MsgDialogTask *obj, MsgParam p)
 {
     if (obj->busy == 0 && obj->dialog.active == 0 && SystemDialog_IsBusy((SystemDialog *)g_SystemDialog) == 0) {
@@ -74,7 +70,7 @@ void MsgDialogTask_UpdateDialog(MsgDialogTask *msgDialogTask)
         MsgDialog_Update(&msgDialogTask->dialog);
 }
 
-extern void MsgDialogTask_End(MsgDialogTask *msgDialogTask)
+void MsgDialogTask_End(MsgDialogTask *msgDialogTask)
 {
     MsgDialogTask *new_var3;
     int new_var2;

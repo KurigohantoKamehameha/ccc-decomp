@@ -76,7 +76,6 @@ void Hunting_RequestPack(int p0)
         Pak_Request((const char *)(&D_089BC044), 0, -1, 0, 0);
         return;
     }
-    return;
 }
 
 struct HuntingGet {

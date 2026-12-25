@@ -95,7 +95,8 @@ void EffectModel_UpdateMatrix(Model *);
     out->m[3][0] += pos.x;                                                                                             \
     out->m[3][1] += pos.y;                                                                                             \
     out->m[3][2] += pos.z;                                                                                             \
-    if (((Cfg *)&g_EffectRenderContext)->kind != 11 && MOVING() && !linked && !((Cfg *)&g_EffectRenderContext)->noScale) {                   \
+    if (((Cfg *)&g_EffectRenderContext)->kind != 11 && MOVING() && !linked &&                                          \
+        !((Cfg *)&g_EffectRenderContext)->noScale) {                                                                   \
         if (rel) {                                                                                                     \
             APPLY(&sys->world);                                                                                        \
         } else {                                                                                                       \
@@ -217,7 +218,8 @@ float Particle_BuildMatrix(Particle *o, Mat44A *out, int arg2)
                 }
                 break;
             default:
-                if ((unsigned)((Cfg *)&g_EffectRenderContext)->kind >= 26 && (unsigned)((Cfg *)&g_EffectRenderContext)->kind < 1026) {
+                if ((unsigned)((Cfg *)&g_EffectRenderContext)->kind >= 26 &&
+                    (unsigned)((Cfg *)&g_EffectRenderContext)->kind < 1026) {
                     if (sys->bones) {
                         if (((Cfg *)&g_EffectRenderContext)->follow == 1) {
                             Vec4A t;

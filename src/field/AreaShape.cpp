@@ -121,7 +121,6 @@ void AreaShape_SetActive(unsigned int param_1, int param_2)
         }
         *puVar1 = uVar2;
     }
-    return;
 }
 
 void AreaShape_DeleteWithObj(AreaShape *areaShape)
@@ -132,7 +131,6 @@ void AreaShape_DeleteWithObj(AreaShape *areaShape)
         }
         AreaShape_Delete(areaShape);
     }
-    return;
 }
 
 void AreaShape_DeleteById(int arg0)

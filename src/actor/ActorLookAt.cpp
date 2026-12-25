@@ -9,10 +9,6 @@
 #include "game/motion_set.h"
 #include "game/vec.h"
 
-extern "C" {
-void *Model_GetBoneMatrix(Model *, int);
-}
-
 void Actor_ReleaseLookAtNpc(Actor *actor)
 {
     LookAt_Release(&actor->motion);

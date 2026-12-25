@@ -148,7 +148,7 @@ struct List {
 };
 
 extern "C" {
-extern void BattleProp_SetMatrix(BattleProp *prop, Mat src)
+void BattleProp_SetMatrix(BattleProp *prop, Mat src)
 {
     if (((List *)prop->model))
         for (int i = 0; i < ((List *)prop->model)->count; i++) {

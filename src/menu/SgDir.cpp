@@ -221,7 +221,7 @@ void SgDir_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool f
     }
 }
 
-extern void SgDir_SetState(ScreenState *state, ScreenStateFunc method, bool force)
+void SgDir_SetState(ScreenState *state, ScreenStateFunc method, bool force)
 {
     ScreenStateFunc copy, unused;
     unused = method;

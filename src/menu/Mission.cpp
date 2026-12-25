@@ -108,7 +108,6 @@ fail:
 success:
     Mission_SetState((ScreenState *)request, Mission_UpdateMotion_method, 0);
 done:
-    return;
 }
 
 void Mission_UpdateMotion(Mission *menu)
@@ -198,7 +197,7 @@ void Mission_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool
     }
 }
 
-extern void Mission_SetState(ScreenState *state, ScreenStateFunc method, bool force)
+void Mission_SetState(ScreenState *state, ScreenStateFunc method, bool force)
 {
     ScreenStateFunc copy, unused;
     unused = method;

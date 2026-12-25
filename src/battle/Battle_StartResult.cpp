@@ -17,7 +17,10 @@
 struct BattleUnitView : BattleUnit {
     void Ad(int n) { totalDamage += n; }
 
-    bool Save() const { return Id() == CHARA_SABER || Id() == CHARA_CASTER || Id() == CHARA_ARCHER || Id() == CHARA_GILGAMESH; }
+    bool Save() const
+    {
+        return Id() == CHARA_SABER || Id() == CHARA_CASTER || Id() == CHARA_ARCHER || Id() == CHARA_GILGAMESH;
+    }
 
     int Id() const { return kind; }
 

@@ -4,14 +4,12 @@
 #include "game/script_op_funcs.h"
 
 extern "C" {
-typedef struct Cell
-{
+typedef struct Cell {
     int v;
     char p[20];
 } Cell;
 
-typedef struct Grid
-{
+typedef struct Grid {
     char pad[0x150];
     Cell c[1][20];
 } Grid;

@@ -25,7 +25,7 @@ struct It {
 
 int Task_GetChild(Task *task, int n)
 {
-        It it(task->h->first);
+    It it(task->h->first);
     for (int i = 0; i < n; i++)
         it.inc();
     return it.p->v;

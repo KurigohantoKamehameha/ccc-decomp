@@ -461,7 +461,6 @@ void Equip_GetSkillIcons(EquipParam *equip, int param_2, unsigned int *param_3, 
             *param_4 = 0xffffffff;
         }
     }
-    return;
 }
 
 int Equip_CountOwnedAll(void)

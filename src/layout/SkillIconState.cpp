@@ -8,7 +8,7 @@ extern ScreenStateFunc D_089B7F94;
 }
 
 extern "C" {
-extern StateOf<SkillIconParams> *SkillIconState_Ctor(StateOf<SkillIconParams> *s)
+StateOf<SkillIconParams> *SkillIconState_Ctor(StateOf<SkillIconParams> *s)
 {
     s->state.current = D_089B7F94;
     s->state.previous = D_089B7F94;

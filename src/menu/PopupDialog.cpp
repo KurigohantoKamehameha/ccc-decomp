@@ -18,7 +18,6 @@
 #include "game/vec_copy.h"
 
 extern "C" {
-extern void Layout_Dtor(Layout *, int);
 extern Pos2 *Vfpu_Vec2Add(Pos2 *, const Pos2 *, const Pos2 *);
 extern const char s_shar_32x32_00_2[1], s_shar_32x32_01_2[1], s_shar_32x32_02_2[1], s_shar_32x32_03[1],
     s_shar_32x32_04[1], s_shar_32x32_05[1], s_shar_csr_00[1];

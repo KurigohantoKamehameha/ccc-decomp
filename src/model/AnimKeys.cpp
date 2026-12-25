@@ -94,7 +94,7 @@ float SpeedKeys_GetRandom(char *p)
 }
 
 extern "C" {
-extern int func_08956138(char *p)
+int func_08956138(char *p)
 {
     p -= 20;
     return *(int *)p;
@@ -173,5 +173,4 @@ void MotionKeys_Dtor(MotionKeys *motionKeys, int p1)
             Mem_Free(motionKeys);
         }
     }
-    return;
 }

@@ -4,6 +4,7 @@
 #include "game/list_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/unit_pattern_funcs.h"
+
 struct Al {
     Al() {}
 

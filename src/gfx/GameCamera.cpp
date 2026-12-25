@@ -34,7 +34,6 @@
 extern "C" {
 void CamAnim_Apply(void *, char *, float *, char *, float, unsigned char);
 extern float Angle_AbsDiffRad(float, float);
-extern void GameCamera_UpdateShot(GameCamera *);
 extern const double D_089B0358;
 }
 
@@ -1443,7 +1442,7 @@ inline float Flip(int k, float v)
 }
 
 extern "C" {
-extern bool GameCamera_PlaceForShot(GameCamera *camera, Pos3W *a, Vec3W *target, Cfg c)
+bool GameCamera_PlaceForShot(GameCamera *camera, Pos3W *a, Vec3W *target, Cfg c)
 {
     Battle *b = Battle_Get();
     if (b == 0)

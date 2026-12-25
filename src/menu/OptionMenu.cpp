@@ -319,7 +319,7 @@ void OptionMenu_StaticInit(void)
 }
 
 extern "C" {
-extern StateOf<OptionMenuParams> *OptionMenuState_Ctor(StateOf<OptionMenuParams> *s)
+StateOf<OptionMenuParams> *OptionMenuState_Ctor(StateOf<OptionMenuParams> *s)
 {
     s->state.current = D_089B8860;
     s->state.previous = D_089B8860;
@@ -358,7 +358,7 @@ void OptionMenu_SetStateRef(ScreenState *state, const ScreenStateFunc *method, b
     }
 }
 
-extern void OptionMenu_SetState(ScreenState *state, ScreenStateFunc method, bool force)
+void OptionMenu_SetState(ScreenState *state, ScreenStateFunc method, bool force)
 {
     ScreenStateFunc copy, unused;
     unused = method;

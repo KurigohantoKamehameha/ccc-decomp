@@ -111,7 +111,6 @@ void Trail_Delete(Trail *p0)
     if (!(p0 == 0)) {
         EffectHeap_Free(p0);
     }
-    return;
 }
 
 int Trail_IsDone(Trail *p0)

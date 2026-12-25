@@ -128,7 +128,6 @@ void SeVoice_SetVolume(int param_1, unsigned int param_2)
         func_0899B93C(*(unsigned int *)((*(int *)&g_SeVoices) + iVar1 + 0x18), param_2);
         *(char *)((*(int *)&g_SeVoices) + iVar1 + 0x30) = (char)param_2;
     }
-    return;
 }
 
 void SeVoice_FadeVolume(int p0, int p1, int p2)

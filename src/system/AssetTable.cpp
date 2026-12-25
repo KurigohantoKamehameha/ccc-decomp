@@ -16,7 +16,6 @@ void AssetTable_SetModel(int p0, int p1)
         return;
     }
     ((S1 *)g_AssetModels)->models[p1] = p0;
-    return;
 }
 
 int AssetTable_GetModel(int p0)
@@ -42,7 +41,6 @@ void AssetTable_SetCollision(int p0, int p1)
         return;
     }
     ((SetCollisionView *)g_AssetCollisions)->collisions[p1] = p0;
-    return;
 }
 
 struct GetCollisionView;
@@ -82,7 +80,6 @@ void AssetTable_Clear(void)
             iVar1 = iVar1 + 4;
         } while (iVar2 < g_AssetModelCount);
     }
-    return;
 }
 
 void AssetTable_Destroy(void)

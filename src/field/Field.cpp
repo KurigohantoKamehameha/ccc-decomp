@@ -44,7 +44,6 @@
 extern "C" {
 extern char D_08A1FBC0[1];
 extern char D_08A1FBD8[1];
-extern int Pak_PendingCount();
 extern char D_08A1FBF0[1];
 extern char D_08A1FC50[];
 extern char D_08A1FC6C[];
@@ -232,7 +231,6 @@ void Field_ReleaseLists(void)
         File_Free((void *)g_FieldDirList);
         g_FieldDirList = 0;
     }
-    return;
 }
 
 void Field_RequestMapPak(void *t, int a)
@@ -413,7 +411,6 @@ void Field_RequestSubMapPak(int p0, int p1, int p2)
         return;
     }
     BgField_RequestSubMapPak((FieldMapPack *)r0, p0, p1, p2);
-    return;
 }
 
 void Field_ReleaseSubMapPak(void)
@@ -464,7 +461,6 @@ void Field_ReleaseParamList(void)
     }
     File_Free((void *)g_FieldParamTable);
     g_FieldParamTable = 0;
-    return;
 }
 
 typedef struct FieldView {
@@ -556,7 +552,6 @@ void Field_ReleaseResidentPak(void)
         Pak_ReleaseByName((int)auStack_110);
         Pak_Release((int)auStack_110);
     }
-    return;
 }
 
 void Field_ReleaseResidentIfChanged(void)
@@ -672,7 +667,6 @@ void Field_Unload(void)
     }
     FieldScene_Unload((FieldScene *)r0);
     BgField_ReleaseMapPak();
-    return;
 }
 
 int Field_GetInfo(void)
@@ -695,7 +689,6 @@ void Field_SetFlag(int p0)
         return;
     }
     r0->flags = (r0->flags | p0);
-    return;
 }
 
 int Field_GetFlags(void)
@@ -717,7 +710,6 @@ void Field_ClearFlag(int p0)
         return;
     }
     r0->flags = (r0->flags & (~p0));
-    return;
 }
 
 int Field_HasFlag(int p0)
@@ -739,7 +731,6 @@ void Field_SetPointTable(int p0)
         r0->pointTable = p0;
         return;
     }
-    return;
 }
 
 void Field_SetPointNames(int p0)
@@ -749,7 +740,6 @@ void Field_SetPointNames(int p0)
         r0->pointNames = (void *)(p0);
         return;
     }
-    return;
 }
 
 int Field_GetPoint(int arg0, int arg1)
@@ -824,7 +814,6 @@ void Field_CopyScript(Script *script)
         *((unsigned int *)script) = *((unsigned int *)script) | 0x60;
         ((unsigned int *)script)[0x21] = uVar2;
     }
-    return;
 }
 
 void Field_RequestArea(int p0, int p1)
@@ -861,7 +850,6 @@ void Field_SetScriptTable(int p0)
         r0->scriptTable = p0;
         return;
     }
-    return;
 }
 
 int Field_RunScript(int arg0)
@@ -890,7 +878,6 @@ void Field_StartBattle(int p0, int p1, int p2, int p3, float x0)
         return;
     }
     FieldScene_StartBattle((FieldScene *)r0, (Actor *)p0, (Actor *)p1, p2, p3, x0);
-    return;
 }
 
 BattleParam Field_GetBattleParam(BattleParam *battleParam)
@@ -945,7 +932,6 @@ void Field_RecordPerfectBattle(void *p0Arg)
         return;
     }
     Flag_Set(FLAG_PERFECT_BATTLE, 0x1);
-    return;
 }
 
 int Field_GetEnemyKind(void)
@@ -1003,7 +989,7 @@ struct T {
     unsigned char scriptFlag;
 };
 
-extern void Field_SetScriptFlag(unsigned char a)
+void Field_SetScriptFlag(unsigned char a)
 {
     unsigned short new_var2;
     struct T *t = (T *)(Field_Get());
@@ -1034,7 +1020,6 @@ void Field_UpdateObjectiveTimer(void)
         return;
     }
     ObjectiveTimer_Update();
-    return;
 }
 
 void Field_ShowObjective(void)

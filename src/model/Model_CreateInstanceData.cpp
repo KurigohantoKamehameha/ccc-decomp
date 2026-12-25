@@ -47,7 +47,8 @@ inline struct TexRef *NewPool(int m)
     int p = (int)Heap3_NewArrayTagged((n = m) * sizeof(struct TexRef) + g_ArrayHeaderSize, 1);
     if (p) {
         int zd = g_ArrayHeaderSize;
-        r = (struct TexRef *)func_0898854C((char *)(p + zd), n, sizeof(struct TexRef), (void *(*)(void *))TexRef_Ctor, 0);
+        r = (struct TexRef *)func_0898854C(
+            (char *)(p + zd), n, sizeof(struct TexRef), (void *(*)(void *))TexRef_Ctor, 0);
     }
     return r;
 }
@@ -78,7 +79,8 @@ void Model_CreateInstanceData(Model *model, unsigned char tagged)
     if (tagged)
         model->track = NewPool(model->data->nodes);
     else
-        model->track = (struct TexRef *)__vec_new(0, model->data->nodes, sizeof(struct TexRef), (void *(*)(void *))TexRef_Ctor);
+        model->track =
+            (struct TexRef *)__vec_new(0, model->data->nodes, sizeof(struct TexRef), (void *(*)(void *))TexRef_Ctor);
     if (!(model->data->flags & 4)) {
         for (int i = 0; i < model->data->nodes; i++) {
             void *t = model->data->node[i].track;

@@ -8,7 +8,7 @@
 #include "game/save.h"
 
 extern "C" {
-extern DungeonIcon DungeonIcon_Find(int id, int key, bool alt, unsigned char arg3)
+DungeonIcon DungeonIcon_Find(int id, int key, bool alt, unsigned char arg3)
 {
     DungeonIcon r;
     DungeonIconEntry_Ctor(&r);

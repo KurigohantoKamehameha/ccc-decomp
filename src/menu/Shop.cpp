@@ -580,7 +580,6 @@ void Shop_PlayRandomVoice5(Shop *shop)
         *((unsigned int *)((((((((iVar1 * 0x343fd) + 0x269ec3U) >> 0x10) & 0x7fff) & 0xFFFF) % 5) * 4) +
                            ((int)g_ShopVoices5))),
         1, new_var, 0, 0x7f);
-    return;
 }
 
 void Shop_PlayCharacterVoice(Shop *shop)
@@ -1895,7 +1894,7 @@ void Shop_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool fo
     }
 }
 
-extern void Shop_SetState(ScreenState *state, ScreenStateFunc method, bool force)
+void Shop_SetState(ScreenState *state, ScreenStateFunc method, bool force)
 {
     ScreenStateFunc copy, unused;
     unused = method;

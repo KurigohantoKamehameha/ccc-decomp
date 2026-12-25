@@ -499,7 +499,6 @@ void InfoMatrix_Dispose(InfoMatrix *matrix, unsigned int param_2)
             Mem_Free(matrix);
         }
     }
-    return;
 }
 
 void InfoMatrix_LoadPack(InfoMatrix *matrix)
@@ -529,7 +528,6 @@ void InfoMatrix_UpdateMain(InfoMatrix *matrix)
     } else if (iVar1 < 3) {
         InfoMatrix_UpdateDetail((InfoMatrixView *)matrix);
     }
-    return;
 }
 
 void InfoMatrix_UpdateClose(InfoMatrix *matrix)
@@ -625,7 +623,7 @@ void InfoMatrix_UpdateCharaPanel(InfoMatrix *matrix)
     }
 }
 
-extern void InfoMatrix_GetCharaTexture(InfoMatrix *infoMatrix, int i, int *out)
+void InfoMatrix_GetCharaTexture(InfoMatrix *infoMatrix, int i, int *out)
 {
     int new_var;
     int v = -1;
@@ -1462,7 +1460,7 @@ void InfoMatrix_StaticInit(void)
 }
 
 extern "C" {
-extern StateOf<InfoMatrixParams> *InfoMatrixState_Ctor(StateOf<InfoMatrixParams> *s)
+StateOf<InfoMatrixParams> *InfoMatrixState_Ctor(StateOf<InfoMatrixParams> *s)
 {
     s->state.current = D_089B6A24;
     s->state.previous = D_089B6A24;
@@ -1504,7 +1502,7 @@ void InfoMatrix_SetStateRef(ScreenState *state, const ScreenStateFunc *method, b
     }
 }
 
-extern void InfoMatrix_SetState(ScreenState *state, ScreenStateFunc method, bool force)
+void InfoMatrix_SetState(ScreenState *state, ScreenStateFunc method, bool force)
 {
     ScreenStateFunc copy, unused;
     unused = method;

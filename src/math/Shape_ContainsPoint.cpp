@@ -5,13 +5,11 @@
 #include "game/vfpu_funcs.h"
 
 extern "C" {
-typedef struct Matrix
-{
+typedef struct Matrix {
     Vec4A rows[4];
 } Matrix;
 
-typedef struct Shape
-{
+typedef struct Shape {
     char pad00[0x14];
     float angle;
     char pad18[12];

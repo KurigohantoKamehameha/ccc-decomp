@@ -23,7 +23,6 @@ extern char TexRef_Dtor[];
 extern int __vec_delete(int, int, int, void *, int, int);
 int sceKernelDcacheWritebackRange(...);
 extern int D_08A29930[];
-extern void Model_RelocateMorph(Model *c);
 }
 
 void *Model_Ctor(void *o)
@@ -66,7 +65,6 @@ void Model_Unload(Model *p0)
             p0->data = (void *)(0);
         }
     }
-    return;
 }
 
 void Model_ResetPlayback(void *arg0)
@@ -113,7 +111,6 @@ void Model_Load(unsigned int *param_1, unsigned int param_2, unsigned int param_
     }
     Model_CreateInstanceData((Model *)param_1, param_4);
     sceKernelDcacheWritebackRange(param_1[1], local_20);
-    return;
 }
 
 void Model_ClearMotions(Model *s)
@@ -287,7 +284,7 @@ struct E64 {
     int w[16];
 };
 
-extern void *Model_GetBoneMatrix(Model *o, int i)
+void *Model_GetBoneMatrix(Model *o, int i)
 {
     if (i < 0)
         return 0;
@@ -542,7 +539,6 @@ void Model_RebuildBonesSkipping(int param_1, unsigned int param_2, unsigned int 
         ((iVar1 = Model_FindBoneByName((Model *)param_1, (const char *)iVar1), ((-1) + 1) <= iVar1))) {
         Model_RebuildBoneTreeSkipping((void *)param_1, param_2, (int *)param_3, param_4, 0);
     }
-    return;
 }
 
 #define VISIT(BONE, I)                                                                                                 \
@@ -616,7 +612,7 @@ int Model_FindChildBones(Model *o, ModelBone *modelBone, void *out, int *cnt)
     return *cnt > 0;
 }
 
-extern Vec3 Model_GetBoneOffset(Model *o, int idx)
+Vec3 Model_GetBoneOffset(Model *o, int idx)
 {
     Vec3 r;
     r.x = 0.0f;
@@ -831,7 +827,7 @@ struct B {
     char v[12];
 };
 
-extern void *Model_GetPosition(Model *s, void *dst)
+void *Model_GetPosition(Model *s, void *dst)
 {
     int new_var;
     new_var = 0x40;

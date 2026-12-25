@@ -777,7 +777,7 @@ void Gallery_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool
     }
 }
 
-extern void Gallery_SetState(ScreenState *state, ScreenStateFunc method, bool force)
+void Gallery_SetState(ScreenState *state, ScreenStateFunc method, bool force)
 {
     ScreenStateFunc copy, unused;
     unused = method;

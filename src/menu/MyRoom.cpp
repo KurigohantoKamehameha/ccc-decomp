@@ -179,7 +179,7 @@ void MyRoom_Detach(void)
     }
 }
 
-extern void MyRoom_Close(void)
+void MyRoom_Close(void)
 {
     if (!(g_MyRoom == 0)) {
         MyRoom_Unload(g_MyRoom);
@@ -343,7 +343,6 @@ void MyRoom_StartOpen(MyRoom *myRoom)
     if (!(myRoom->step != 0)) {
         MyRoom_SetState((ScreenState *)((char *)myRoom + 272), D_089BCDB8, 0);
     }
-    return;
 }
 
 struct B {
@@ -1454,7 +1453,7 @@ struct C {
 };
 
 extern "C" {
-extern void MyRoom_UpdateOpen(C *c)
+void MyRoom_UpdateOpen(C *c)
 {
     Info info = c->sm.m;
     switch (c->sm.v) {
@@ -1590,7 +1589,7 @@ struct UpdateSelectC {
         Se_Play(SE_REFUSED);                                                                                           \
     }
 extern "C" {
-extern void MyRoom_UpdateSelect(UpdateSelectC *c)
+void MyRoom_UpdateSelect(UpdateSelectC *c)
 {
     c->result = -1;
     switch (c->sm.v) {
@@ -2885,7 +2884,7 @@ void MyRoom_InitGlobal(void)
 }
 
 extern "C" {
-extern StateOf<MyRoomParam> *MyRoomState_Ctor(StateOf<MyRoomParam> *s)
+StateOf<MyRoomParam> *MyRoomState_Ctor(StateOf<MyRoomParam> *s)
 {
     s->state.current = D_089BD0B8;
     s->state.previous = D_089BD0B8;
@@ -2929,7 +2928,7 @@ void MyRoom_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool 
     }
 }
 
-extern void MyRoom_SetState(ScreenState *state, ScreenStateFunc method, bool force)
+void MyRoom_SetState(ScreenState *state, ScreenStateFunc method, bool force)
 {
     ScreenStateFunc copy, unused;
     unused = method;

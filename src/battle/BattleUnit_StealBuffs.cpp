@@ -38,9 +38,9 @@ bool BattleUnit_StealBuffs(BattleUnitView *unit, void *arg)
         for (int i = 0; i < 7; i++) {
             if (HasAt(unit->effects, i, g_BuffEffects[k])) {
                 r = true;
-                BattleUnit_AddEffect((BattleUnit *)arg, g_StolenBuffEffects[k], Get(unit->effectIds, i, g_BuffEffects[k]), i,
-                    Get(unit->effectTypes, i, g_BuffEffects[k]), Get(unit->effectAmounts, i, g_BuffEffects[k]),
-                    Get(unit->effectTurns, i, g_BuffEffects[k]), 0);
+                BattleUnit_AddEffect((BattleUnit *)arg, g_StolenBuffEffects[k],
+                    Get(unit->effectIds, i, g_BuffEffects[k]), i, Get(unit->effectTypes, i, g_BuffEffects[k]),
+                    Get(unit->effectAmounts, i, g_BuffEffects[k]), Get(unit->effectTurns, i, g_BuffEffects[k]), 0);
                 unit->Clear(i, g_BuffEffects[k]);
             }
         }

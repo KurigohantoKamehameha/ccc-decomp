@@ -54,7 +54,6 @@ void Choice_Close(void)
     Mob_Delete((Mob *)g_Choice->mob);
     g_Choice->done = 0x1;
     g_Choice = 0;
-    return;
 }
 
 void Choice_SetItem(int param_1, char *param_2, unsigned char param_3)
@@ -63,7 +62,6 @@ void Choice_SetItem(int param_1, char *param_2, unsigned char param_3)
         strcpy((char *)((*(int *)&g_Choice) + param_1 * 0x40 + 0xc0), param_2);
         *(unsigned char *)((*(int *)&g_Choice) + param_1 + 0x280) = param_3;
     }
-    return;
 }
 
 void Choice_Prepare(int p0)
@@ -72,7 +70,6 @@ void Choice_Prepare(int p0)
         g_Choice->rowCount = p0;
         return;
     }
-    return;
 }
 
 int Choice_ClearBg(void)
@@ -89,7 +86,6 @@ void Choice_Commit(int p0)
         return;
     }
     Choice_SetupParts((Choice *)g_Choice, p0, p0);
-    return;
 }
 
 int Choice_IsDone(void)
@@ -145,7 +141,6 @@ void Choice_LoadAssets(int param_1)
     Task_AddChild((Task *)g_RootTask, (Task *)param_1);
     Task_SetPriority((Task *)param_1, 4);
     Task_SetEnabled((Task *)param_1, 0);
-    return;
 }
 
 void Choice_DrawAll(Choice *o, int arg1, int arg2, int arg3)
@@ -210,7 +205,7 @@ void Choice_Update(Card *card)
     card->pos = at;
 }
 
-extern void Choice_DrawTask(int a, int b, int c, int d)
+void Choice_DrawTask(int a, int b, int c, int d)
 {
     Choice_DrawAll((Choice *)a, b, c, d);
 }

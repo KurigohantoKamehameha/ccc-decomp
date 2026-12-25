@@ -4,7 +4,6 @@
 #include "game/vfpu_funcs.h"
 
 extern "C" {
-extern float Mat4_Determinant(Mat4 *);
 void memcpy_fast(void *, const void *, unsigned int);
 }
 

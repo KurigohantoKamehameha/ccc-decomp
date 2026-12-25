@@ -37,13 +37,16 @@ void Shop_DrawCategoryMenu(Shop *shop)
         int *sel = ((int *)&shop->params);
         const char *text = (const char *)Chunk_Find(((char *)&shop->text), 3);
         if (text)
-            Item(&shop->layout, g_ShopCategoryMenuFont00Part, (const Size2 *)&g_LayoutTextScale, text, sel[1] == 0, s_shop_cgr_06);
+            Item(&shop->layout, g_ShopCategoryMenuFont00Part, (const Size2 *)&g_LayoutTextScale, text, sel[1] == 0,
+                s_shop_cgr_06);
         text = (const char *)Chunk_Find(((char *)&shop->text), 4);
         if (text)
-            Item(&shop->layout, g_ShopCategoryMenuFont01Part, (const Size2 *)&g_LayoutTextScale, text, sel[1] == 1, s_shop_cgr_08);
+            Item(&shop->layout, g_ShopCategoryMenuFont01Part, (const Size2 *)&g_LayoutTextScale, text, sel[1] == 1,
+                s_shop_cgr_08);
         text = (const char *)Chunk_Find(((char *)&shop->text), 2);
         if (text)
-            Item(&shop->layout, g_ShopCategoryMenuFont02Part, (const Size2 *)&g_LayoutTextScale, text, sel[1] == 2, s_shop_cgr_09_01);
+            Item(&shop->layout, g_ShopCategoryMenuFont02Part, (const Size2 *)&g_LayoutTextScale, text, sel[1] == 2,
+                s_shop_cgr_09_01);
     }
 }
 }

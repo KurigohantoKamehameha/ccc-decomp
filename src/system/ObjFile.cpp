@@ -186,7 +186,7 @@ struct N {
     char name[1];
 };
 
-extern void *ObjFile_FindEntry(const char *s)
+void *ObjFile_FindEntry(const char *s)
 {
     N *n;
     for (n = ((N *)g_ObjFileList.first); n; n = n->next) {

@@ -47,7 +47,7 @@ inline Motion *NewPool(int c)
     return r;
 }
 
-extern MotionPak *MotionPak_Load(const char *name, unsigned char pooled)
+MotionPak *MotionPak_Load(const char *name, unsigned char pooled)
 {
     Res *r;
     if (pooled) {

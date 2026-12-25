@@ -24,7 +24,7 @@ struct R0 {
 extern "C" {
 extern const R0 g_BustTextures[43];
 
-extern R0 BustTex_FindById(int id, int arg1)
+R0 BustTex_FindById(int id, int arg1)
 {
     R0 r;
     BustTexEntry_Ctor(&r);

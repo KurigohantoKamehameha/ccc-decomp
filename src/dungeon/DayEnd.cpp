@@ -43,7 +43,7 @@ struct M {
     int x;
 };
 
-extern void DayEnd_Update(DayEnd *dayEnd)
+void DayEnd_Update(DayEnd *dayEnd)
 {
     M *m = ((M *)&dayEnd->state);
     DayEnd_CallState(m, dayEnd);
@@ -97,7 +97,6 @@ void DayEnd_StartOpen(DayEnd *dayEnd)
     if (!(dayEnd->step != 0)) {
         DayEnd_SetState((ScreenState *)((char *)dayEnd + 176), D_089BBBE0, 0);
     }
-    return;
 }
 
 void DayEnd_Unload(int p0)
@@ -166,7 +165,7 @@ void DayEnd_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool 
     }
 }
 
-extern void DayEnd_SetState(ScreenState *state, ScreenStateFunc method, bool force)
+void DayEnd_SetState(ScreenState *state, ScreenStateFunc method, bool force)
 {
     ScreenStateFunc copy, unused;
     unused = method;

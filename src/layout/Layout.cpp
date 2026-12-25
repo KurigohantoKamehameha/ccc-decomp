@@ -26,14 +26,8 @@ extern void Text_DrawFormatted(float, float, int, int, int, int, int, int, const
     float, unsigned int, int, unsigned int, int, int);
 extern unsigned int D_08A2935C;
 extern unsigned int g_PartResetMatrix;
-extern int Layout_DrawPart(MobLayout *o, MobPart *e, int color, int no, float x, float y);
-int Layout_DrawPartA(MobLayout *, MobPart *, int, int, float, float);
 int Gfx_DrawPoly(float, float, TexColorVertex *, int, int, int, int, int);
 int Gfx_DrawTriangle(float, float, TexColorVertex *, int, int, int, int, int);
-int Layout_DrawPartB(MobLayout *, MobPart *, int, int, float, float);
-extern int Layout_DrawPartB(MobLayout *mobLayout, MobPart *mobPart, int color, int no, float x, float y);
-extern int Layout_DrawPartA(MobLayout *mobLayout, MobPart *mobPart, int color, int no, float x, float y);
-int Layout_DrawPart(MobLayout *, MobPart *, int, int, float, float);
 int Gfx_DrawTiledImage(float, float, TexColorVertex *, int, int, int, int, int);
 void Gfx_SetRecolorMode3(void);
 void Gfx_SetRecolorMode2(void);
@@ -50,17 +44,16 @@ void Layout_ReadPartPosColor(Layout *layout, int part, void *pos, Color *color)
     Layout_ReadPartPos3(layout, part, (Vec4 *)pos);
     uVar1 = Layout_GetPartColor(layout, part).word;
     *((unsigned int *)color) = uVar1;
-    return;
 }
 }
 
-extern Layout *Layout_Ctor(Layout *layout)
+Layout *Layout_Ctor(Layout *layout)
 {
     Layout_Init(layout);
     return layout;
 }
 
-extern void Layout_Dtor(Layout *layout, int flags)
+void Layout_Dtor(Layout *layout, int flags)
 {
     if (!layout)
         return;
@@ -91,7 +84,7 @@ Layout *Layout_Init(Layout *layout)
     return layout;
 }
 
-extern void Layout_Delete(Layout *layout, int flags)
+void Layout_Delete(Layout *layout, int flags)
 {
     if (!layout)
         return;
@@ -163,7 +156,7 @@ int Layout_Release(Layout *layout)
     return Layout_DeleteMob(layout);
 }
 
-extern int Layout_SetImageBank(Layout *layout, int bank)
+int Layout_SetImageBank(Layout *layout, int bank)
 {
     return Layout_SetScriptFrame(layout, bank);
 }
@@ -174,7 +167,7 @@ template <class T> struct R {
     R(T *q) : p(q) {}
 };
 
-extern void Layout_SetVar(Layout *layout, int var, int value)
+void Layout_SetVar(Layout *layout, int var, int value)
 {
     if (var >= 0) {
         LayoutRes *res = LayoutRes_Find(layout->resourceId);
@@ -219,7 +212,7 @@ void Layout_TryPlayMotion(Layout *layout, int motion, unsigned char restart, uns
     }
 }
 
-extern int Layout_IsPlaying(Layout *layout)
+int Layout_IsPlaying(Layout *layout)
 {
     if (!layout->mob)
         return 0;
@@ -228,14 +221,14 @@ extern int Layout_IsPlaying(Layout *layout)
     return 1;
 }
 
-extern int Layout_IsPlayingMotion(Layout *layout, int motion)
+int Layout_IsPlayingMotion(Layout *layout, int motion)
 {
     if (motion == layout->motion)
         return Layout_IsPlaying(layout);
     return 0;
 }
 
-extern int Layout_IsMotionStop(Layout *layout)
+int Layout_IsMotionStop(Layout *layout)
 {
     if (!layout->mob)
         return 0;
@@ -244,45 +237,45 @@ extern int Layout_IsMotionStop(Layout *layout)
     return 1;
 }
 
-extern int Layout_IsMotionStopAt(Layout *layout, int motion)
+int Layout_IsMotionStopAt(Layout *layout, int motion)
 {
     if (motion == layout->motion)
         return Layout_IsMotionStop(layout);
     return 0;
 }
 
-extern int Layout_GetFrame(Layout *layout)
+int Layout_GetFrame(Layout *layout)
 {
     if (!layout->mob)
         return 0;
     return layout->mob->time / 256;
 }
 
-extern int Layout_GetMobFlags(Layout *layout)
+int Layout_GetMobFlags(Layout *layout)
 {
     return Mob_GetFlags(layout->mob);
 }
 
-extern void Layout_SkipToEnd(Layout *layout)
+void Layout_SkipToEnd(Layout *layout)
 {
     if (!layout->mob)
         return;
     Mob_SetTime(layout->mob, -1);
 }
 
-extern void Layout_ReverseMotion(Layout *layout)
+void Layout_ReverseMotion(Layout *layout)
 {
     layout->mob->flags ^= 0x20;
     layout->mob->flags &= ~2;
 }
 
-extern void Layout_SetStep(Layout *layout, int step)
+void Layout_SetStep(Layout *layout, int step)
 {
     if (layout->mob)
         layout->mob->step = step;
 }
 
-extern void Layout_ResetStep(Layout *layout)
+void Layout_ResetStep(Layout *layout)
 {
     if (!layout->mob)
         return;
@@ -299,7 +292,7 @@ void Layout_ShowPartNamed(Layout *layout, const char *name, unsigned char show)
     Layout_ShowPart(layout, Layout_FindPart(layout, name), show);
 }
 
-extern int Layout_SetPart(Layout *layout, int part, int image)
+int Layout_SetPart(Layout *layout, int part, int image)
 {
     if (part < 0)
         return 0;
@@ -311,7 +304,7 @@ int Layout_SetPartNamed(Layout *layout, const char *name, int image)
     return Layout_SetPart(layout, Layout_FindPart(layout, name), image);
 }
 
-extern int Layout_SetPartSlot(Layout *layout, int part, int image, int index)
+int Layout_SetPartSlot(Layout *layout, int part, int image, int index)
 {
     if (part < 0)
         return 0;
@@ -323,7 +316,7 @@ int Layout_SetPartSlotNamed(Layout *layout, const char *name, int image, int ind
     return Layout_SetPartSlot(layout, Layout_FindPart(layout, name), image, index);
 }
 
-extern int Layout_ClearPartImage(Layout *layout, int part)
+int Layout_ClearPartImage(Layout *layout, int part)
 {
     if (part < 0)
         return 0;
@@ -336,7 +329,7 @@ int Layout_ClearPartImageNamed(Layout *layout, const char *name)
     return Layout_ClearPartImage(layout, Layout_FindPart(layout, name));
 }
 
-extern int Layout_SetPartImage(Layout *layout, int part, int image)
+int Layout_SetPartImage(Layout *layout, int part, int image)
 {
     if (part < 0)
         return 0;
@@ -349,7 +342,7 @@ int Layout_SetPartImageNamed(Layout *layout, const char *name, int image)
     return Layout_SetPartImage(layout, Layout_FindPart(layout, name), image);
 }
 
-extern int Layout_GetPartImage(Layout *layout, int part, int *image)
+int Layout_GetPartImage(Layout *layout, int part, int *image)
 {
     if (part < 0)
         return 0;
@@ -361,7 +354,7 @@ int Layout_GetPartImageNamed(Layout *layout, const char *name, int *image)
     return Layout_GetPartImage(layout, Layout_FindPart(layout, name), image);
 }
 
-extern int Layout_SetPartOffset(Layout *layout, int part, const Vec2 *offset)
+int Layout_SetPartOffset(Layout *layout, int part, const Vec2 *offset)
 {
     Vec3W v;
     v.x = offset->x;
@@ -378,7 +371,7 @@ int Layout_SetPartOffsetNamed(Layout *layout, const char *name, const Vec2 *offs
     return Layout_SetPartOffset(layout, part, offset);
 }
 
-extern int Layout_SetPartOffset3(Layout *layout, int part, const Vec3W *offset)
+int Layout_SetPartOffset3(Layout *layout, int part, const Vec3W *offset)
 {
     LayoutPart *p = Layout_GetPartInfo(layout, part);
     if (!p)
@@ -419,7 +412,7 @@ void Layout_ResetPartOffset(Layout *layout, int part)
     Layout_ClearPartFlags(layout, part, g_PartOffset);
 }
 
-extern void Layout_SetAllPartOffsets(Layout *layout, const Vec2 *offset)
+void Layout_SetAllPartOffsets(Layout *layout, const Vec2 *offset)
 {
     int i;
     if (!layout->parts)
@@ -433,7 +426,7 @@ void Layout_SetPartFlagsNamed(Layout *layout, const char *name, unsigned int fla
     Layout_SetPartFlags(layout, Layout_FindPart(layout, name), flags);
 }
 
-extern int Layout_HasPartFlags(Layout *layout, int part, unsigned int flags)
+int Layout_HasPartFlags(Layout *layout, int part, unsigned int flags)
 {
     LayoutPart *p = Layout_GetPartInfoConst(layout, part);
     if (!p)
@@ -441,7 +434,7 @@ extern int Layout_HasPartFlags(Layout *layout, int part, unsigned int flags)
     return (p->flags & flags) != 0;
 }
 
-extern void Layout_ReadPartPos3(Layout *layout, int part, Vec4 *pos)
+void Layout_ReadPartPos3(Layout *layout, int part, Vec4 *pos)
 {
     if (!layout->mob)
         return;
@@ -450,7 +443,7 @@ extern void Layout_ReadPartPos3(Layout *layout, int part, Vec4 *pos)
     Mob_GetPartPos(layout->mob->layout, part, pos);
 }
 
-extern void Layout_GetPartPos3(Layout *layout, int part, Vec4 *pos)
+void Layout_GetPartPos3(Layout *layout, int part, Vec4 *pos)
 {
     if (!layout->mob)
         return;
@@ -469,7 +462,7 @@ void Layout_GetPartPos(Layout *layout, int part, Vec2 *pos)
     pos->y = v.y;
 }
 
-extern void Layout_SetPartPos(Layout *layout, int part, const Vec2 *pos)
+void Layout_SetPartPos(Layout *layout, int part, const Vec2 *pos)
 {
     Vec4 v;
     v.x = pos->x;
@@ -478,7 +471,7 @@ extern void Layout_SetPartPos(Layout *layout, int part, const Vec2 *pos)
     Layout_SetPartPos3(layout, part, &v);
 }
 
-extern void Layout_SetPartPos3(Layout *layout, int part, const Vec4 *pos)
+void Layout_SetPartPos3(Layout *layout, int part, const Vec4 *pos)
 {
     if (!layout->mob)
         return;
@@ -497,7 +490,7 @@ void Layout_BindSwapX(Layout *layout, int first, int second)
     }
 }
 
-extern void Layout_BindSwapMatrix(Layout *layout, int first, int second)
+void Layout_BindSwapMatrix(Layout *layout, int first, int second)
 {
     if (layout->mob && first >= 0 && second >= 0) {
         LayoutBind *b = Layout_FindFreeBind(layout);
@@ -509,7 +502,7 @@ extern void Layout_BindSwapMatrix(Layout *layout, int first, int second)
     }
 }
 
-extern void Layout_BindSwapAlpha(Layout *layout, int first, int second)
+void Layout_BindSwapAlpha(Layout *layout, int first, int second)
 {
     if (layout->mob && first >= 0 && second >= 0) {
         LayoutBind *b = Layout_FindFreeBind(layout);
@@ -545,7 +538,7 @@ LayoutColor Layout_GetPartColorNamed(Layout *layout, const char *name)
     return Layout_GetPartColor(layout, Layout_FindPart(layout, name));
 }
 
-extern void Layout_SetPartColor(Layout *layout, int part, LayoutColor color)
+void Layout_SetPartColor(Layout *layout, int part, LayoutColor color)
 {
     Mob *mob = layout->mob;
     if (mob)
@@ -641,7 +634,7 @@ void Layout_OverridePartColorNamed(Layout *layout, const char *name, LayoutColor
     Layout_OverridePartColor(layout, Layout_FindPart(layout, name), target);
 }
 
-extern void Layout_ClearPartColorOverride(Layout *layout, int part)
+void Layout_ClearPartColorOverride(Layout *layout, int part)
 {
     if (!Layout_GetPartInfo(layout, part))
         return;
@@ -653,7 +646,7 @@ void Layout_ClearPartColorOverrideNamed(Layout *layout, const char *name)
     Layout_ClearPartColorOverride(layout, Layout_FindPart(layout, name));
 }
 
-extern void Layout_SetPartPulseStep(Layout *layout, int part, int step)
+void Layout_SetPartPulseStep(Layout *layout, int part, int step)
 {
     LayoutPart *p = Layout_GetPartInfo(layout, part);
     if (p) {
@@ -691,7 +684,7 @@ void Layout_StartFadeOut(Layout *layout, float x, float y)
     Layout_SetFlags(layout, g_LayoutFadingOut);
 }
 
-extern void Layout_ClearFade(Layout *layout)
+void Layout_ClearFade(Layout *layout)
 {
     layout->fade = 0.0f;
     layout->fadeStep = 0.0f;
@@ -699,12 +692,12 @@ extern void Layout_ClearFade(Layout *layout)
     Layout_ClearFlags(layout, g_LayoutFadeActive);
 }
 
-extern int Layout_IsFadedOut(Layout *layout)
+int Layout_IsFadedOut(Layout *layout)
 {
     return Layout_HasFlags(layout, g_LayoutFadedOut);
 }
 
-extern void Layout_SetPartPriority(Layout *layout, int part, int priority)
+void Layout_SetPartPriority(Layout *layout, int part, int priority)
 {
     if (part < 0)
         return;
@@ -718,7 +711,7 @@ void Layout_SetPartPriorityNamed(Layout *layout, const char *name, int priority)
     Layout_SetPartPriority(layout, Layout_FindPart(layout, name), priority);
 }
 
-extern int Layout_GetPartPriority(Layout *layout, int part)
+int Layout_GetPartPriority(Layout *layout, int part)
 {
     if (part < 0 || !layout->mob)
         return -1;
@@ -730,14 +723,14 @@ int Layout_GetPartPriorityNamed(Layout *layout, const char *name)
     return Layout_GetPartPriority(layout, Layout_FindPart(layout, name));
 }
 
-extern void Layout_SetLayer(Layout *layout, int layer)
+void Layout_SetLayer(Layout *layout, int layer)
 {
     Script *s = Layout_GetScript(layout);
     if (s)
         s->layer = layer;
 }
 
-extern int Layout_GetLayer(Layout *layout)
+int Layout_GetLayer(Layout *layout)
 {
     int layer = 0;
     Script *s = Layout_GetScriptConst(layout);
@@ -800,47 +793,47 @@ void Layout_DrawWrappedText(Layout *layout, const Vec2 *pos, const Vec2 *size, c
         scale, 0x200000, font, base + style, 0, 0);
 }
 
-extern void Layout_SetFlags(Layout *layout, unsigned int flags)
+void Layout_SetFlags(Layout *layout, unsigned int flags)
 {
     layout->flags |= flags;
     if (flags & D_08A2933C)
         Mob_SetPartFlags(layout->mob->layout, 0x200);
 }
 
-extern void Layout_ClearFlags(Layout *layout, unsigned int flags)
+void Layout_ClearFlags(Layout *layout, unsigned int flags)
 {
     layout->flags &= ~flags;
     if (flags & D_08A2933C)
         Mob_ClearPartFlags(layout->mob->layout, 0x200);
 }
 
-extern int Layout_HasFlags(Layout *layout, unsigned int flags)
+int Layout_HasFlags(Layout *layout, unsigned int flags)
 {
     return (layout->flags & flags) != 0;
 }
 
-extern void Layout_SetPriority(Layout *layout, int priority)
+void Layout_SetPriority(Layout *layout, int priority)
 {
     if (!layout->mob)
         return;
     Mob_SetPriority(layout->mob->layout, priority);
 }
 
-extern void Layout_NegatePriorities(Layout *layout)
+void Layout_NegatePriorities(Layout *layout)
 {
     if (!layout->mob)
         return;
     Mob_NegatePriorities(layout->mob->layout);
 }
 
-extern void Layout_RestorePriorities(Layout *layout)
+void Layout_RestorePriorities(Layout *layout)
 {
     if (!layout->mob)
         return;
     Mob_RestorePriorities(layout->mob->layout);
 }
 
-extern LayoutPart *Layout_GetPartInfoConst(Layout *layout, int part)
+LayoutPart *Layout_GetPartInfoConst(Layout *layout, int part)
 {
     LayoutPart *parts = layout->parts;
     if (parts && part >= 0 && part < layout->partCount)
@@ -848,7 +841,7 @@ extern LayoutPart *Layout_GetPartInfoConst(Layout *layout, int part)
     return 0;
 }
 
-extern int Layout_FindPartIndex(Layout *layout, const char *name)
+int Layout_FindPartIndex(Layout *layout, const char *name)
 {
     if (!layout->mob)
         return -1;
@@ -862,21 +855,21 @@ int Layout_FindPart(Layout *layout, const char *name)
     return Mob_FindPart(layout->mob->layout, name);
 }
 
-extern Script *Layout_GetScript(Layout *layout)
+Script *Layout_GetScript(Layout *layout)
 {
     if (!layout->mob)
         return 0;
     return layout->mob->layout;
 }
 
-extern Script *Layout_GetScriptConst(Layout *layout)
+Script *Layout_GetScriptConst(Layout *layout)
 {
     if (!layout->mob)
         return 0;
     return layout->mob->layout;
 }
 
-extern MobPart *Layout_GetPart(Layout *layout, int part)
+MobPart *Layout_GetPart(Layout *layout, int part)
 {
     if (!layout->mob)
         return 0;
@@ -891,12 +884,12 @@ extern MobPart *Layout_GetPart(Layout *layout, int part)
     return (MobPart *)layout->mob->layout->tasks + part;
 }
 
-extern Mob *Layout_GetMob(Layout *layout)
+Mob *Layout_GetMob(Layout *layout)
 {
     return layout->mob;
 }
 
-extern LayoutPart *Layout_GetPartInfo(Layout *layout, int part)
+LayoutPart *Layout_GetPartInfo(Layout *layout, int part)
 {
     LayoutPart *parts = layout->parts;
     if (parts && part >= 0 && part < layout->partCount)
@@ -904,7 +897,7 @@ extern LayoutPart *Layout_GetPartInfo(Layout *layout, int part)
     return 0;
 }
 
-extern LayoutBind *Layout_FindFreeBind(Layout *layout)
+LayoutBind *Layout_FindFreeBind(Layout *layout)
 {
     int i;
     if (!layout->binds)
@@ -1119,7 +1112,7 @@ unsigned char Layout_CreateMob(Layout *layout, int id, int packId)
     return 1;
 }
 
-extern int Layout_DeleteMob(Layout *layout)
+int Layout_DeleteMob(Layout *layout)
 {
     if (!layout->mob)
         return 0;
@@ -1128,7 +1121,7 @@ extern int Layout_DeleteMob(Layout *layout)
     return 1;
 }
 
-extern void Layout_ReturnScript(Layout *layout, int id)
+void Layout_ReturnScript(Layout *layout, int id)
 {
     if (!layout->mob)
         return;
@@ -1137,7 +1130,7 @@ extern void Layout_ReturnScript(Layout *layout, int id)
     LayoutRes_ReturnCopy(id, layout->mob->layout);
 }
 
-extern int Layout_SetScriptFrame(Layout *layout, int bank)
+int Layout_SetScriptFrame(Layout *layout, int bank)
 {
     if (!layout->mob)
         return 0;
@@ -1173,7 +1166,7 @@ int Layout_SetMobPartSlot(Layout *layout, int part, int image, int index)
     return 0;
 }
 
-extern void Layout_SetMobPartImage(Layout *layout, int part, int image)
+void Layout_SetMobPartImage(Layout *layout, int part, int image)
 {
     if (!layout->mob)
         return;
@@ -1455,27 +1448,39 @@ int Layout_DrawPartA(MobLayout *mobLayout, MobPart *mobPart, int color, int no, 
             }
             SPOS(0, 4)
             SPOS(1, 5)
-            SPOS(2, 7) SUV(0, 4) SUV(1, 5) SUV(2, 7)
+            SPOS(2, 7)
+            SUV(0, 4)
+            SUV(1, 5) SUV(2, 7)
                 Gfx_DrawTriangle(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
             SPOS(0, 3)
             SPOS(1, 4)
-            SPOS(2, 6) SUV(0, 3) SUV(1, 4) SUV(2, 6)
+            SPOS(2, 6)
+            SUV(0, 3)
+            SUV(1, 4) SUV(2, 6)
                 Gfx_DrawTriangle(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
             SPOS(0, 6)
             SPOS(1, 4)
-            SPOS(2, 8) SPOS(3, 9) SUV(0, 6) SUV(1, 4) SUV(2, 8) SUV(3, 9)
+            SPOS(2, 8)
+            SPOS(3, 9)
+            SUV(0, 6) SUV(1, 4) SUV(2, 8) SUV(3, 9)
                 Gfx_DrawPoly(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
             SPOS(0, 4)
             SPOS(1, 7)
-            SPOS(2, 9) SPOS(3, 10) SUV(0, 4) SUV(1, 7) SUV(2, 9) SUV(3, 10)
+            SPOS(2, 9)
+            SPOS(3, 10)
+            SUV(0, 4) SUV(1, 7) SUV(2, 9) SUV(3, 10)
                 Gfx_DrawPoly(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
             SPOS(0, 0)
             SPOS(1, 1)
-            SPOS(2, 3) SPOS(3, 4) SUV(0, 0) SUV(1, 1) SUV(2, 3) SUV(3, 4)
+            SPOS(2, 3)
+            SPOS(3, 4)
+            SUV(0, 0) SUV(1, 1) SUV(2, 3) SUV(3, 4)
                 Gfx_DrawPoly(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
             SPOS(0, 1)
             SPOS(1, 2)
-            SPOS(2, 4) SPOS(3, 5) SUV(0, 1) SUV(1, 2) SUV(2, 4) SUV(3, 5)
+            SPOS(2, 4)
+            SPOS(3, 5)
+            SUV(0, 1) SUV(1, 2) SUV(2, 4) SUV(3, 5)
                 Gfx_DrawPoly(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
         }
     }
@@ -1583,27 +1588,39 @@ int Layout_DrawPartB(MobLayout *mobLayout, MobPart *mobPart, int color, int no, 
             }
             SPOS(0, 4)
             SPOS(1, 5)
-            SPOS(2, 7) SUV(0, 4) SUV(1, 5) SUV(2, 7)
+            SPOS(2, 7)
+            SUV(0, 4)
+            SUV(1, 5) SUV(2, 7)
                 Gfx_DrawTriangle(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
             SPOS(0, 3)
             SPOS(1, 4)
-            SPOS(2, 6) SUV(0, 3) SUV(1, 4) SUV(2, 6)
+            SPOS(2, 6)
+            SUV(0, 3)
+            SUV(1, 4) SUV(2, 6)
                 Gfx_DrawTriangle(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
             SPOS(0, 0)
             SPOS(1, 1)
-            SPOS(2, 3) SPOS(3, 4) SUV(0, 0) SUV(1, 1) SUV(2, 3) SUV(3, 4)
+            SPOS(2, 3)
+            SPOS(3, 4)
+            SUV(0, 0) SUV(1, 1) SUV(2, 3) SUV(3, 4)
                 Gfx_DrawPoly(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
             SPOS(0, 1)
             SPOS(1, 2)
-            SPOS(2, 4) SPOS(3, 5) SUV(0, 1) SUV(1, 2) SUV(2, 4) SUV(3, 5)
+            SPOS(2, 4)
+            SPOS(3, 5)
+            SUV(0, 1) SUV(1, 2) SUV(2, 4) SUV(3, 5)
                 Gfx_DrawPoly(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
             SPOS(0, 6)
             SPOS(1, 4)
-            SPOS(2, 8) SPOS(3, 9) SUV(0, 6) SUV(1, 4) SUV(2, 8) SUV(3, 9)
+            SPOS(2, 8)
+            SPOS(3, 9)
+            SUV(0, 6) SUV(1, 4) SUV(2, 8) SUV(3, 9)
                 Gfx_DrawPoly(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
             SPOS(0, 4)
             SPOS(1, 7)
-            SPOS(2, 9) SPOS(3, 10) SUV(0, 4) SUV(1, 7) SUV(2, 9) SUV(3, 10)
+            SPOS(2, 9)
+            SPOS(3, 10)
+            SUV(0, 4) SUV(1, 7) SUV(2, 9) SUV(3, 10)
                 Gfx_DrawPoly(x, y, v, mobPart->blend, mobPart->flip, id, mobLayout->layer, mobPart->priority);
         }
     }

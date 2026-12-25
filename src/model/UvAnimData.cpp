@@ -109,7 +109,6 @@ void UvAnimData_FindKeys(UvAnimData *uvAnimData, int id, void *prev, void *next,
             return;
         }
     }
-    return;
 }
 
 typedef struct GetMatrixKey {

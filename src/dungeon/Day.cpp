@@ -211,7 +211,7 @@ struct S2 {
 };
 
 extern "C" {
-extern void func_08806800(int p0)
+void func_08806800(int p0)
 {
     ((S1 *)&g_Save)->f7C = p0;
     ((S2 *)&g_GameState)->f8 = -1;

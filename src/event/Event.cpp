@@ -104,7 +104,6 @@ void Event_Close(void)
         Event_Dtor((*(int *)&g_Event), 3);
         (*(int *)&g_Event) = 0;
     }
-    return;
 }
 
 void Event_Update(Event *s)
@@ -528,7 +527,6 @@ void Event_SetPictureNegatePriority(int *arg0, int arg1)
         return;
     }
     r0->negatePriority = 0x1;
-    return;
 }
 
 struct Vec3WView : Vec3W {
@@ -664,7 +662,6 @@ void Event_AddActorRestore(int param_1, int param_2, unsigned int param_3, unsig
         *((unsigned int *)(iVar2 + 0x10)) = param_4;
         *((int *)(param_1 + 0x80)) = new_var;
     }
-    return;
 }
 
 void Event_SetKeepActorsVisible(Event *s, unsigned char x)
@@ -817,7 +814,6 @@ void Event_AddHiddenActor(Event *p0, Actor *p1)
     }
     p0->hiddenActors[p0->hiddenActorCount] = p1->kind;
     p0->hiddenActorCount = (p0->hiddenActorCount + 1);
-    return;
 }
 
 inline void *operator new(unsigned int size)
@@ -884,10 +880,9 @@ void Event_Dtor(int p0, int p1)
         return;
     }
     Mem_Free((void *)(p0));
-    return;
 }
 
-extern void Event_Setup(int a)
+void Event_Setup(int a)
 {
     Event_Open(a);
 }

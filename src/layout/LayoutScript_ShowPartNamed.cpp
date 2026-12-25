@@ -1,4 +1,5 @@
 struct Layout;
+
 struct E60 {
     int w[11];
     int f2C;

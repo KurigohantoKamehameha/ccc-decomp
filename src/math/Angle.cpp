@@ -64,7 +64,7 @@ float Angle_GetLength(float x, float y, float z)
     return sqrtf(x * x + y * y + z * z);
 }
 
-extern void Angle_InitGlobalAxis(void)
+void Angle_InitGlobalAxis(void)
 {
     float new_var;
     new_var = -1.0f;

@@ -118,7 +118,7 @@ static inline bool HasFlag(int flags, int mask)
     return (flags & mask) != 0;
 }
 
-extern void Surface_Draw(Surface *surface)
+void Surface_Draw(Surface *surface)
 {
     if (HasFlag(surface->flags, 16))
         return;

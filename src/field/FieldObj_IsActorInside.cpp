@@ -71,7 +71,8 @@ extern "C" int FieldObj_IsActorInside(FieldObj *fieldObj, Actor *actor)
         case 2: {
             Shape *s = fieldObj->shape;
             pos.y += 0.75f;
-            if (Sphere_Overlaps((const Vec3Copy *)&pos, (const Vec3Copy *)&fieldObj->pos, actor->settings->radius, s->pts[0].x))
+            if (Sphere_Overlaps(
+                    (const Vec3Copy *)&pos, (const Vec3Copy *)&fieldObj->pos, actor->settings->radius, s->pts[0].x))
                 return 1;
             break;
         }

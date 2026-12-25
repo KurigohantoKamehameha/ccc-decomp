@@ -11,6 +11,7 @@
 #include "game/vec_ops.h"
 
 using namespace vec_ops;
+
 struct Ent {
     int f0;
     unsigned char on;
@@ -25,7 +26,8 @@ void BgField_UpdatePartFades(BgField *bgField, Vec3WA *pos, float size)
     Vec3WA d;
     Vec3WA t;
     Vec3WA *pt = &t;
-    if ((((int)g_GameState.flags) & GAME_DUNGEON) && pos && ((DungeonMap *)bgField->map) && ((DungeonMap *)bgField->map)->design) {
+    if ((((int)g_GameState.flags) & GAME_DUNGEON) && pos && ((DungeonMap *)bgField->map) &&
+        ((DungeonMap *)bgField->map)->design) {
         DungeonMapGrid *g = ((DungeonMapGrid *)((DungeonMap *)bgField->map)->grid);
         int cx = (int)((pos->x - g->originX) / size);
         float oz = g->originZ;

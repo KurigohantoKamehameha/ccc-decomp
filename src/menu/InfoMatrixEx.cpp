@@ -23,7 +23,6 @@ void InfoMatrixEx_SetCharacterImage(InfoMatrix *matrix, int image)
         Layout_ShowPartNamed(p0, s_mtx_cha_s, '\x01');
         Layout_SetPartNamed(p0, s_mtx_cha_s, image);
     }
-    return;
 }
 
 static inline int ImageIndex(int value, const int &minimum, const unsigned int &maximum)

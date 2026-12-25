@@ -18,10 +18,6 @@
 #include "game/var_funcs.h"
 #include "game/vec.h"
 
-extern "C" {
-int CharaPack_IsRequestComplete(struct CharaPackInfo *);
-}
-
 CharaPackInfo *CharaPackEntry_Ctor(CharaPackInfo *info)
 {
     int invalid = -1;

@@ -78,7 +78,6 @@ void Select_Close(void)
         ((S1 *)D_08A29524)->done = 0x1;
         D_08A29524 = 0;
     }
-    return;
 }
 
 int Select_Show(void)
@@ -134,7 +133,6 @@ void Select_CreateMob(int param_1)
     Task_AddChild((Task *)g_RootTask, (Task *)param_1);
     Task_SetPriority((Task *)param_1, 4);
     Task_SetEnabled((Task *)param_1, 0);
-    return;
 }
 
 int Select_GetCurrentArea(Select *select)

@@ -243,7 +243,7 @@ void EventUI_StaticInit(void)
 }
 
 extern "C" {
-extern StateOf<EventUIParams> *EventUIState_Ctor(StateOf<EventUIParams> *s)
+StateOf<EventUIParams> *EventUIState_Ctor(StateOf<EventUIParams> *s)
 {
     s->state.current = D_089B533C;
     s->state.previous = D_089B533C;
@@ -282,7 +282,7 @@ void EventUI_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool
     }
 }
 
-extern void EventUI_SetState(ScreenState *state, ScreenStateFunc method, bool force)
+void EventUI_SetState(ScreenState *state, ScreenStateFunc method, bool force)
 {
     ScreenStateFunc copy, unused;
     unused = method;

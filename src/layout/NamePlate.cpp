@@ -29,7 +29,6 @@ void NamePlate_SetLayer(int param_1)
             *((int *)(iVar1 + 0xd0)) = param_1;
         }
     }
-    return;
 }
 
 int NamePlate_GetLayer(void)

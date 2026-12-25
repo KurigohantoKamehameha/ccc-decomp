@@ -27,8 +27,6 @@
 #include "game/vfpu_funcs.h"
 
 extern "C" {
-extern int EffectSlots_CountById(int);
-extern int EffectSlots_CountByActor(int);
 extern int EffectBone_FollowActor(int, int);
 extern int EffectBone_Follow(int, int);
 extern int EffectBone_Place(int, int);

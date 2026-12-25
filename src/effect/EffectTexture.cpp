@@ -69,7 +69,6 @@ void EffectTexture_Delete(int p0)
         return;
     }
     EffectHeap_Free((void *)p0);
-    return;
 }
 
 struct Clut {
@@ -122,7 +121,6 @@ void EffectTexture_GetSize(EffectTexture *effectTexture, int *p1, int *p2)
     }
     ((S2 *)p1)->value = effectTexture->width;
     ((S3 *)p2)->value = effectTexture->height;
-    return;
 }
 
 signed char EffectTexture_GetId(EffectTexture *effectTexture)

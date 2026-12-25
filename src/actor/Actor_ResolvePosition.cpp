@@ -97,7 +97,8 @@ Pos3W *Actor_ResolvePosition(Actor *actor, int kind, Pos3W *out, float x, float 
         int ok = 0;
         Actor *other = Actor_FindByKind((actor->group ^ 1) * 2);
         if (other) {
-            if (NavGrid_FindNearbyCell((NavGrid *)BgField_GetNavigation(), (Vec3 *)((Pos3W *)&other->position), 2, (Vec3 *)&found)) {
+            if (NavGrid_FindNearbyCell(
+                    (NavGrid *)BgField_GetNavigation(), (Vec3 *)((Pos3W *)&other->position), 2, (Vec3 *)&found)) {
                 Copy(*out, found);
                 ok = 1;
             }

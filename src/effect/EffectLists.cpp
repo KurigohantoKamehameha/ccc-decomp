@@ -53,7 +53,6 @@ void EffectLists_Delete(int p0)
     }
     EffectList_Delete((EffectList *)(&g_FieldEffectList), (Effect *)p0);
     EffectList_Delete((EffectList *)(&g_BattleEffectList), (Effect *)p0);
-    return;
 }
 
 int EffectLists_GetCount(int arg0, int arg1)
@@ -115,7 +114,7 @@ int EffectLists_Contains(int effect)
 }
 
 extern "C" {
-extern unsigned short func_089560A4(char *p)
+unsigned short func_089560A4(char *p)
 {
     return *(unsigned short *)(p - 4);
 }

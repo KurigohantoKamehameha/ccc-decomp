@@ -85,7 +85,6 @@ void SaveData_SetSystemParams(int p0, Param *param)
 void SaveData_LoadIconFile(unsigned int param_1, int param_2, unsigned int param_3)
 {
     File_Load(D_08A29B18 + param_2 * 0xff, 0, (int *)param_3, 0xffffffff, 0, 0);
-    return;
 }
 
 void SaveData_FormatSfo(int *param_1, int param_2)
@@ -96,7 +95,6 @@ void SaveData_FormatSfo(int *param_1, int param_2)
     iVar1 = *param_1;
     SaveData_FormatTitle((unsigned int)auStack_10, (char *)(param_2 + 0x100), (void *)(iVar1 + 8));
     SaveData_FormatDetail(auStack_10, (char *)(param_2 + 0x180), (Save *)(unsigned int *)(iVar1 + 8));
-    return;
 }
 
 typedef unsigned long long u64;

@@ -37,7 +37,6 @@ void Beginning_Open(void)
         return;
     }
     Beginning_Ctor((void *)r0);
-    return;
 }
 
 int Beginning_IsOpen(void)

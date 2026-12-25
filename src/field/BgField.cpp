@@ -86,7 +86,6 @@ void BgField_DestroyInstance(void)
         g_BgField = 0;
     }
     g_BgField = 0;
-    return;
 }
 
 int BgField_Get(void)
@@ -292,7 +291,6 @@ void BgField_DrawAnimatedPass(BgField *bgField)
         return;
     }
     BgField_DrawAnimatedParts(0);
-    return;
 }
 
 struct V {
@@ -466,7 +464,6 @@ void BgField_SetTrapsEnabled(BgField *bgField, int p1)
         return;
     }
     bgField->flags = (bgField->flags & -5);
-    return;
 }
 
 struct CtorObj {
@@ -687,12 +684,12 @@ void BgField_Dtor(void *o, int flags)
     }
 }
 
-extern void BgField_Create(void)
+void BgField_Create(void)
 {
     BgField_CreateInstance();
 }
 
-extern void BgField_Destroy(void)
+void BgField_Destroy(void)
 {
     BgField_DestroyInstance();
 }

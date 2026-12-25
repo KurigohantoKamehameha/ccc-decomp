@@ -22,7 +22,6 @@ void EmitterRateAnim_Init(RateKeyAnim *rateKeyAnim, int p1)
     rateKeyAnim->count = r1->count;
     rateKeyAnim->interval = r1->interval;
     KeyAnim_CheckKeys((KeyAnim *)rateKeyAnim, p1, 0x10);
-    return;
 }
 
 struct E {

@@ -36,7 +36,6 @@ extern int g_FaceShapeNames[4];
 extern int g_FacePartsShapeNames[4];
 extern const char D_089A8264[1];
 extern int __vec_delete(void *, int, int, void *, int, int);
-extern void Model_SetBoneMatrix(void *model, int bone, const void *matrix);
 extern float g_BlinkLeftAngle;
 extern float g_BlinkRightAngle;
 extern const ColorPair g_GlassColors[1];

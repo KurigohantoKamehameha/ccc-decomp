@@ -8,11 +8,6 @@
 #include "game/field_map_funcs.h"
 #include "game/pak_funcs.h"
 
-extern "C" {
-extern int Pak_Request(const char *, unsigned, int, void *(*)(int, int), void (*)(void *));
-extern int Pak_PendingCount(void);
-}
-
 void BattleEffectLoader_UpdateUnitPacks(BattleEffectLoader *loader)
 {
     switch (loader->state) {
@@ -87,7 +82,6 @@ void BattleEffectLoader_ReopenPacks(BattleEffectLoader *loader)
         }
         iVar2 = iVar2 + 1;
     } while (iVar2 < 4);
-    return;
 }
 
 int BattleEffectLoader_IsVsLoaded(int a)
@@ -243,7 +237,6 @@ void BattleEffectLoader_SetHouguFieldIds(int param_1, unsigned int *param_2, uns
             } while (iVar1 < (int)param_3);
         }
     }
-    return;
 }
 
 typedef struct LoadHouguFieldsView {

@@ -1,10 +1,6 @@
 #include "game/field_status_funcs.h"
 #include "game/status_list_funcs.h"
 
-extern "C" {
-extern int StatusList_GetFlags();
-}
-
 void FieldStatus_Init(void)
 {
     StatusList_Create();

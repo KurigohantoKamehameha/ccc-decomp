@@ -399,7 +399,7 @@ int Area_GetSaveIndex(int p0)
     return -1;
 }
 
-extern int Area_GetStartFloor(int a)
+int Area_GetStartFloor(int a)
 {
     int new_var;
     new_var = a;

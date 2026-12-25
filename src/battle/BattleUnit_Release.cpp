@@ -8,6 +8,7 @@
 #include "game/list_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/script_funcs.h"
+
 void BattleUnit_Release(BattleUnit *unit)
 {
     BattleUnit_ReleaseHougu(unit);

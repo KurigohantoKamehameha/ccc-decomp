@@ -122,13 +122,13 @@ int Battle_StartUnitAction(BattleView *view, int idx, int arg)
             if (who == 0) {
                 Layout_ShowPartNamed((Layout *)(&((BattleHud *)view->hud)->helpLayout.mob), s_skl_name_pc, 1);
                 Layout_ShowPartNamed((Layout *)(&((BattleHud *)view->hud)->helpLayout.mob), s_skl_name_enm, 0);
-                Layout_SetPartNamed(
-                    (Layout *)(&((BattleHud *)view->hud)->helpLayout.mob), s_skl_name_pc, ((BattleHud *)view->hud)->helpPart);
+                Layout_SetPartNamed((Layout *)(&((BattleHud *)view->hud)->helpLayout.mob), s_skl_name_pc,
+                    ((BattleHud *)view->hud)->helpPart);
             } else if (who == 1) {
                 Layout_ShowPartNamed((Layout *)(&((BattleHud *)view->hud)->helpLayout.mob), s_skl_name_enm, 1);
                 Layout_ShowPartNamed((Layout *)(&((BattleHud *)view->hud)->helpLayout.mob), s_skl_name_pc, 0);
-                Layout_SetPartNamed(
-                    (Layout *)(&((BattleHud *)view->hud)->helpLayout.mob), s_skl_name_enm, ((BattleHud *)view->hud)->helpPart);
+                Layout_SetPartNamed((Layout *)(&((BattleHud *)view->hud)->helpLayout.mob), s_skl_name_enm,
+                    ((BattleHud *)view->hud)->helpPart);
             }
         }
     }

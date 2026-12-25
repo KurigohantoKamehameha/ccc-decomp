@@ -99,7 +99,7 @@ struct ParticleView {
     Vec3 pos;
 };
 
-extern int Particle_CheckVisibleScreen(Particle *a, Emitter *b, ParticleView *o)
+int Particle_CheckVisibleScreen(Particle *a, Emitter *b, ParticleView *o)
 {
     if (b->flags2 & 1)
         Particle_CheckVisibleStub(a, (unsigned char *)ParticlePool_GetColor(a->node), o->pos.x, o->pos.y, o->pos.z);
@@ -194,7 +194,6 @@ void Particle_DrawModel(Particle *p0, Emitter *emitter, int arg2)
         return;
     }
     EffectModel_Draw((EffectModel *)p0->model);
-    return;
 }
 
 struct U {

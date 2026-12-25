@@ -92,7 +92,6 @@ void EffectPack_ReleaseIfUnused(EffectPack *effectPack)
         return;
     }
     EffectPack_Release(effectPack);
-    return;
 }
 
 struct FindEffectView {
@@ -167,5 +166,4 @@ void EffectPack_PrepareModels(EffectPack *effectPack)
             } while (new_var < ((int)((unsigned int)bVar1)));
         }
     }
-    return;
 }

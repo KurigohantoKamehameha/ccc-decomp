@@ -19,13 +19,11 @@
 #include "game/stl.h"
 
 extern "C" {
-extern int At3_GetState(int);
 extern char D_089BE864[];
 extern int sceKernelCreateThread(const char *, int (*)(unsigned int, void *), int, int, unsigned int, void *);
 extern int sceKernelStartThread(int, unsigned int, void *);
 int func_0899B6F8(int);
 extern char D_089BE8AC[1];
-int Sound_UnloadBank(Sound *, int);
 extern char D_08A1BF94[1];
 extern char D_08A1BF9C[1];
 }

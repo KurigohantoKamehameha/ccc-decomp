@@ -103,7 +103,6 @@ void IfModel_ReleaseAllPacks(void)
         iVar2 = iVar2 + 1;
         ppuVar1 = ppuVar1 + 1;
     } while (iVar2 < 5);
-    return;
 }
 
 void *IfModel_Ctor(IfModel *model, int index, int arg2, int arg3)

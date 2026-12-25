@@ -6,6 +6,7 @@
 #include "game/libc_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/model_funcs.h"
+
 struct Node {
     int f0;
     char pad0[0xC];

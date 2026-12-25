@@ -72,7 +72,6 @@ void MovieAudio_GetWriteBuffer(void *param_1, unsigned int *param_2)
     }
     goto dummy_label_379181;
 dummy_label_379181:;
-    return;
 }
 
 unsigned int MovieAudio_SetTime(int param_1, int param_2)

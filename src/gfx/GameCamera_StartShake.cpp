@@ -1,8 +1,7 @@
 #include "game/vec_copy.h"
 #include "game/camera_globals.h"
 
-typedef struct GameCamera
-{
+typedef struct GameCamera {
     char pad00[0x48];
     unsigned flags;
     char pad4C[0x330 - 0x4C];

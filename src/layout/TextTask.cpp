@@ -18,7 +18,6 @@ void TextTask_SetAlign(RenderTask *renderTask, int p1)
         ((TextScroll *)renderTask->param)->align = p1;
     } else {
     }
-    return;
 }
 
 void TextTask_SetFadeSpan(RenderTask *renderTask, int p1)
@@ -27,7 +26,6 @@ void TextTask_SetFadeSpan(RenderTask *renderTask, int p1)
         ((TextScroll *)renderTask->param)->fadeSpan = p1;
     } else {
     }
-    return;
 }
 
 void TextTask_SetCharDelay(RenderTask *renderTask, int p1)
@@ -36,7 +34,6 @@ void TextTask_SetCharDelay(RenderTask *renderTask, int p1)
         ((TextScroll *)renderTask->param)->charDelay = p1;
     } else {
     }
-    return;
 }
 
 void TextTask_SetPos(RenderTask *renderTask, int p1)
@@ -45,7 +42,6 @@ void TextTask_SetPos(RenderTask *renderTask, int p1)
         ((TextScroll *)renderTask->param)->position = p1;
     } else {
     }
-    return;
 }
 
 void TextTask_SetWrap(RenderTask *renderTask, int p1)
@@ -54,7 +50,6 @@ void TextTask_SetWrap(RenderTask *renderTask, int p1)
         ((TextScroll *)renderTask->param)->wrap = p1;
     } else {
     }
-    return;
 }
 
 void TextTask_SetSize(RenderTask *renderTask, int a, int b)

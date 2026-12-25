@@ -799,7 +799,7 @@ void LookAt_SetAngles(ActorMotion *actorMotion, int time, int mode, float x, flo
     }
 }
 
-extern void LookAt_SyncToPose(ActorMotion *motion)
+void LookAt_SyncToPose(ActorMotion *motion)
 {
     LookAt_ReadHeadPose(motion, motion->model);
     LookAt_ResetTurns(motion);
@@ -981,7 +981,6 @@ void LookAt_ApplyBones(ActorMotion *motion, Model *model)
         LookAt_SyncBody(motion);
     }
     LookAt_ApplyHead(motion);
-    return;
 }
 
 void LookAt_SkipBonesStubA(ActorMotion *actorMotion, Model *model)

@@ -11,7 +11,7 @@ struct H {
     int b;
 };
 
-extern void ScriptContext_SetActor(Actor *actor)
+void ScriptContext_SetActor(Actor *actor)
 {
     if (!actor) {
         ((H *)&g_ScriptContext)->t = 0;

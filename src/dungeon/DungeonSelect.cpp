@@ -34,7 +34,6 @@
 
 extern "C" {
 extern const ScreenStateFunc D_089BC778;
-void Layout_Dtor(Layout *, int);
 extern char D_089BC8C8[1];
 extern char D_089BC8DC[1];
 extern char D_089BC904[1];
@@ -468,7 +467,7 @@ inline void Bump(Layout *l, const char *n, int d)
 }
 
 extern "C" {
-extern void DungeonSelect_UpdateIntro(C *c)
+void DungeonSelect_UpdateIntro(C *c)
 {
     switch (c->sm.v) {
     case 0: {
@@ -603,7 +602,7 @@ void DungeonSelect_SetStateRef(ScreenState *state, const ScreenStateFunc *method
     }
 }
 
-extern void DungeonSelect_SetState(ScreenState *state, ScreenStateFunc method, bool force)
+void DungeonSelect_SetState(ScreenState *state, ScreenStateFunc method, bool force)
 {
     ScreenStateFunc copy, unused;
     unused = method;

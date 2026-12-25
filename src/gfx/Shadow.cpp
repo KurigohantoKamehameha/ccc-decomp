@@ -174,7 +174,6 @@ void Shadow_BeginDraw(void *arg)
     sceGuTexMapMode(1, 0, 0);
     sceGuTexProjMapMode(0);
     sceGuAmbient((int *)0xff9b9b9b);
-    return;
 }
 
 void Shadow_EndDraw(void *arg)
@@ -234,7 +233,7 @@ struct ShadowView {
     float x, y, z;
 };
 
-extern void Shadow_RenderModel(Shadow *r, ShadowView *m, unsigned int color)
+void Shadow_RenderModel(Shadow *r, ShadowView *m, unsigned int color)
 {
     Vec3WA t;
     Vec3WA *pt = &t;

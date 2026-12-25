@@ -132,7 +132,6 @@ void DungeonMenu_SetArea(int p0, int p1)
     }
     g_DungeonMenu->area = p0;
     g_DungeonMenu->f194 = p1;
-    return;
 }
 
 int DungeonMenu_Ctor(DungeonMenu *dungeonMenu)

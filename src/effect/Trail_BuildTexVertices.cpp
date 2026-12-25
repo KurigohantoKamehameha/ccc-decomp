@@ -35,7 +35,8 @@ int Trail_BuildTexVertices(Trail *s, TrailView *out, Rgba *col, int arg3)
         if (((struct ArrItem *)s->segments)[i].active) {
             unsigned char a;
             float u;
-            sceVfpuMemcpy((unsigned int *)out[total].p, (const unsigned int *)(((struct ArrItem *)s->segments)[i].position), 0xC);
+            sceVfpuMemcpy(
+                (unsigned int *)out[total].p, (const unsigned int *)(((struct ArrItem *)s->segments)[i].position), 0xC);
             Vfpu_Vec3Sub(out[total + 1].p, ((struct ArrItem *)s->segments)[i].position,
                 ((struct ArrItem *)s->segments)[i].offset);
             a = (unsigned char)(int)((float)col->a * (1.0f - ((struct ArrItem *)s->segments)[i].age * inv18));

@@ -376,7 +376,8 @@ int *ScriptOp_1E(Script *s)
                 bot.x = C.pos.x;
                 bot.y = C.pos.y - 100.0f;
                 bot.z = C.pos.z;
-                int hit = (int)CollisionData_RayCast((CollisionMesh *)BgField_GetCollision(), &top, &bot, 1, 1, (Vec4A *)&out, 0, 0, 0);
+                int hit = (int)CollisionData_RayCast(
+                    (CollisionMesh *)BgField_GetCollision(), &top, &bot, 1, 1, (Vec4A *)&out, 0, 0, 0);
                 if (hit)
                     C.pos.y = out.y;
             } else {

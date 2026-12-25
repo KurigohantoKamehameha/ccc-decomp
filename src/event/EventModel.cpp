@@ -115,7 +115,6 @@ void EventModel_Release(EventModel *eventModel)
         return;
     }
     Mob_Delete((Mob *)eventModel->obj);
-    return;
 }
 
 void EventModel_ReleasePak(EventModel *eventModel)
@@ -132,7 +131,6 @@ void EventModel_RequestPak(EventModel *eventModel)
     memset((unsigned int *)auStack_110, 0, 0xff);
     Path_StripExt((const char *)(void *)(param_1 + 0x6c), (char *)auStack_110);
     Pak_Request((char *)auStack_110, 0, 0xffffffff, 0, 0);
-    return;
 }
 
 int EventModel_IsPakReady(EventModel *eventModel)

@@ -76,7 +76,8 @@ int EffectBone_MoveParticles(void *o)
                 if (!t)
                     continue;
                 int cnt = 0;
-                for (Xn *x = (Xn *)ParticleList_First((ParticleList *)&t->particles); x; x = (Xn *)ParticleList_Next((ParticleList *)&t->particles)) {
+                for (Xn *x = (Xn *)ParticleList_First((ParticleList *)&t->particles); x;
+                    x = (Xn *)ParticleList_Next((ParticleList *)&t->particles)) {
                     if (x->state & 2)
                         continue;
                     if (x->flags & 0x10) {

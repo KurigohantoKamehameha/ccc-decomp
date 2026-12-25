@@ -23,7 +23,6 @@ void ScreenBreak_FadeOut(void)
         return;
     }
     g_ScreenBreak.flags = (g_ScreenBreak.flags | 0x8);
-    return;
 }
 
 int ScreenBreak_IsDone(void)
@@ -44,7 +43,6 @@ void ScreenBreak_UpdateMatrices(void)
         ScreenBreak_BuildShardMatrices((g_ScreenBreak.kind < 2));
         return;
     }
-    return;
 }
 
 void ScreenBreak_Update(void)
@@ -88,7 +86,6 @@ void ScreenBreak_Draw(void)
         ScreenBreak_DrawShards((g_ScreenBreak.kind < 2));
         return;
     }
-    return;
 }
 
 void ScreenBreak_UpdateQuads(void)
@@ -459,7 +456,9 @@ static inline unsigned char Mod(unsigned int a, unsigned char m)
         Vfpu_Vec3Add((Vec3 *)&g_ScreenBreak.work->shards[n].v[7].x, &pos, &c.v[0]);                                    \
         SET_UV(0)                                                                                                      \
         SET_UV(1)                                                                                                      \
-        SET_UV(2) SET_UV(3) SET_UV(4) SET_UV(5) SET_UV(6) SET_UV(7) g_ScreenBreak.work->shards[n].v[0].color =         \
+        SET_UV(2)                                                                                                      \
+        SET_UV(3)                                                                                                      \
+        SET_UV(4) SET_UV(5) SET_UV(6) SET_UV(7) g_ScreenBreak.work->shards[n].v[0].color =                             \
             g_ScreenBreak.work->shards[n].v[1].color = g_ScreenBreak.work->shards[n].v[2].color =                      \
                 g_ScreenBreak.work->shards[n].v[3].color = g_ScreenBreak.work->shards[n].v[4].color =                  \
                     g_ScreenBreak.work->shards[n].v[5].color = g_ScreenBreak.work->shards[n].v[6].color =              \

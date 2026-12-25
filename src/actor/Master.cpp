@@ -81,7 +81,7 @@ void Master_SetEquip(Actor *actor, int slot, int a, int b, unsigned char keep)
     }
 }
 
-extern void Master_ClearEquip(int p0, int slot, int p2)
+void Master_ClearEquip(int p0, int slot, int p2)
 {
     Master_SetEquip((Actor *)p0, slot, -1, -1, (p2 & 0xFF));
 }

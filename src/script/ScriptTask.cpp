@@ -99,7 +99,6 @@ void ScriptTask_Dtor(int param_1, unsigned int param_2)
             Mem_Free((void *)param_1);
         }
     }
-    return;
 }
 
 int ScriptTask_LoadFile(ScriptTask *scriptTask, const char *path)
@@ -153,7 +152,6 @@ void ScriptTask_Update(void *p0)
             ((S1 *)p0)->done = 0x1;
         }
     }
-    return;
 }
 
 void ScriptTask_RunAt(void *arg0)

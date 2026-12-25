@@ -56,7 +56,6 @@ void HuntingGet_SetFlag2(void)
         return;
     }
     g_HuntingGet->flags = (g_HuntingGet->flags | 0x2);
-    return;
 }
 
 void *HuntingGet_Ctor(void *arg0, int arg1)

@@ -164,7 +164,6 @@ void CharaPack_RequestByName(int param_1, int param_2, int param_3)
     *((unsigned char *)(param_1 + 0xaf)) = 1;
     CharaPack_Request((CharaPackInfo *)param_1);
     *((unsigned int *)(param_1 + 0x70)) = 2;
-    return;
 }
 
 int CharaPack_CreateEntries(void)
@@ -399,7 +398,7 @@ struct SetAliasByIdE {
     char p4[0xC0 - 0xAD];
 };
 
-extern void CharaPack_SetAliasById(int id, int *a)
+void CharaPack_SetAliasById(int id, int *a)
 {
     for (int i = 0; i < 50; i++) {
         struct SetAliasByIdE *e = (SetAliasByIdE *)&g_CharaPackEntries[i];

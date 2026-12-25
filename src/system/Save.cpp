@@ -193,7 +193,6 @@ void Save_LoadFromDialog(void)
 {
     memcpy((&g_Save), (const void *)(((S1 *)g_SystemDialog)->saveDialog->f48 + 8), 0x67410);
     Save_ApplyLoaded();
-    return;
 }
 
 inline int Fix(int v)

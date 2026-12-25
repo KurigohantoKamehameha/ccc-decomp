@@ -27,7 +27,7 @@ union Pixel {
         }                                                                                                              \
     }
 
-extern void Palette_ClearKeyColor(Palette *t, unsigned char r, unsigned char g, unsigned char b)
+void Palette_ClearKeyColor(Palette *t, unsigned char r, unsigned char g, unsigned char b)
 {
     switch (t->format) {
     case 3: {
@@ -71,7 +71,7 @@ typedef unsigned int u32;
         }                                                                                                              \
     }
 
-extern void Palette_Rotate(Palette *p, unsigned char row, unsigned char start, unsigned char count, unsigned char back)
+void Palette_Rotate(Palette *p, unsigned char row, unsigned char start, unsigned char count, unsigned char back)
 {
     int from = start, to;
     if (count == 0)

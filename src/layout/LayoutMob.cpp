@@ -83,7 +83,7 @@ LayoutColor LayoutMob_GetPartColorNamed(Mob *mob, const char *name)
     return color;
 }
 
-extern void LayoutMob_SetPartColorNamed(Mob *mob, const char *name, LayoutColor color)
+void LayoutMob_SetPartColorNamed(Mob *mob, const char *name, LayoutColor color)
 {
     int part = LayoutMob_FindPart(mob, name);
     if (part >= 0 && mob)

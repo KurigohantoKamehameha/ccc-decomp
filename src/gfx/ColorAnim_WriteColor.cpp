@@ -4,8 +4,7 @@
 #include "game/vfpu_funcs.h"
 
 extern "C" {
-typedef struct Key
-{
+typedef struct Key {
     int frame;
     float r;
     float g;
@@ -13,8 +12,7 @@ typedef struct Key
     float a;
 } Key;
 
-typedef struct Track
-{
+typedef struct Track {
     char pad00[0x28];
     unsigned char hasColor;
     unsigned char hasAlpha;

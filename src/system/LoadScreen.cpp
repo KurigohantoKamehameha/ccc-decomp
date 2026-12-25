@@ -80,7 +80,6 @@ void LoadScreen_SetMode(int param_1)
         }
         *((unsigned int *)((*(int *)&g_LoadScreen) + 0x50)) = 0;
     }
-    return;
 }
 
 void *LoadScreen_Ctor(LoadScreen *screen)

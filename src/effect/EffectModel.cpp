@@ -330,7 +330,6 @@ void EffectModel_SetSpeed(EffectModel *effectModel, float x0, float arg2)
     ((Model *)effectModel->model)->speed = (x0 * 2.0f);
     ((Model *)effectModel->model)->uvSpeed = (x0 * 2.0f);
     ((Model *)effectModel->model)->materialSpeed = (x0 * 2.0f);
-    return;
 }
 
 void EffectModel_SetAlpha(EffectModel *effectModel, float v)
@@ -364,7 +363,6 @@ void EffectModel_Prepare(EffectModel *effectModel)
             UvAnimData_Relocate((UvAnimData *)effectModel->uvAnim);
         }
     }
-    return;
 }
 
 static inline void sa(struct EffectModel *s, unsigned char v)

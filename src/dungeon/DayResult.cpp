@@ -75,7 +75,6 @@ void DayResult_Finish(void)
         *(unsigned int *)((*(int *)&g_DayResult) + 0xa0) =
             *(unsigned int *)((*(int *)&g_DayResult) + 0xa0) & 0xfffffffc;
     }
-    return;
 }
 
 int DayResult_GetState(void)

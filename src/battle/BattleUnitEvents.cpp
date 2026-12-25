@@ -621,7 +621,7 @@ void BattleUnit_QueueNear(BattleUnit *unit, int frame, float f, int cond)
     unit->events11FC.push_back(it);
 }
 
-extern int BattleUnit_RunNearEvents(BattleUnit *unit)
+int BattleUnit_RunNearEvents(BattleUnit *unit)
 {
     if (unit->events11FC.size()) {
         List<UnitEvent11FC>::iterator it;
@@ -658,7 +658,7 @@ void BattleUnit_QueueFar(BattleUnit *unit, int frame, float f, int cond)
     unit->events1200.push_back(it);
 }
 
-extern int BattleUnit_RunFarEvents(BattleUnit *unit)
+int BattleUnit_RunFarEvents(BattleUnit *unit)
 {
     if (unit->events1200.size()) {
         List<UnitEvent1200>::iterator it;

@@ -61,8 +61,8 @@ struct Shop {
     Sel sel;
 };
 
-extern const char *g_ShopFont07Part, *g_ShopItemIcon00Part,
-    *g_ShopSharNo0600Part, *g_ShopSharNo0601Part, *g_ShopEquipSlotsFont00Part, *g_ShopItemIcon01Part;
+extern const char *g_ShopFont07Part, *g_ShopItemIcon00Part, *g_ShopSharNo0600Part, *g_ShopSharNo0601Part,
+    *g_ShopEquipSlotsFont00Part, *g_ShopItemIcon01Part;
 Entry *Equip_GetSlot0(void);
 Entry *Equip_GetSlot1(void);
 int Equip_GetOwnedCount(Entry *);
@@ -102,9 +102,11 @@ extern "C" void Shop_DrawEquipSlots(Shop *shop)
     bool first = cur == 0;
     bool second = cur == 1;
     VZ p;
-    Layout_DrawTextNamed(&shop->lay, g_ShopFont07Part, (Vec2WA *)&g_LayoutTextScale, n1, &p, 0, 3, first ? 0xFF48300D : -1, 1);
+    Layout_DrawTextNamed(
+        &shop->lay, g_ShopFont07Part, (Vec2WA *)&g_LayoutTextScale, n1, &p, 0, 3, first ? 0xFF48300D : -1, 1);
     p.y += 23.0f;
-    Layout_DrawTextNamed(&shop->lay, g_ShopFont07Part, (Vec2WA *)&g_LayoutTextScale, n2, &p, 0, 3, second ? 0xFF48300D : -1, 1);
+    Layout_DrawTextNamed(
+        &shop->lay, g_ShopFont07Part, (Vec2WA *)&g_LayoutTextScale, n2, &p, 0, 3, second ? 0xFF48300D : -1, 1);
     if (first) {
         LayoutColor c = Layout_GetPartColorNamed(&shop->lay, g_ShopSlot01Part);
         c.rgba[0] = 13;
@@ -177,7 +179,8 @@ extern "C" void Shop_DrawEquipSlots(Shop *shop)
         int qty2 = 0;
         if (Equip_FindOwned(sel->itemCategory, sel->itemId, &f, &qty2)) {
             VN u(-8.0f, 0.0f);
-            Layout_DrawTextNamed(&shop->lay, g_ShopEquipSlotsFont00Part, (Vec2WA *)&g_LayoutTextScale, f->name, &u, 0, 3, -1, 0);
+            Layout_DrawTextNamed(
+                &shop->lay, g_ShopEquipSlotsFont00Part, (Vec2WA *)&g_LayoutTextScale, f->name, &u, 0, 3, -1, 0);
             VZ w;
             Layout_GetPartPos(&shop->lay, Layout_FindPart(&shop->lay, (int)g_ShopItemIcon01Part), &w);
             LayoutColor cw = Layout_GetPartColorNamed(&shop->lay, g_ShopItemIcon01Part);

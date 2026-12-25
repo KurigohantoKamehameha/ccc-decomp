@@ -12,7 +12,6 @@ void FieldModelInstance_Dtor(int p0, int p1)
         return;
     }
     Mem_Free((void *)(p0));
-    return;
 }
 
 void *FieldModelInstance_Ctor(void *p, int b, int c, int d)

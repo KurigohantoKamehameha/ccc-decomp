@@ -20,7 +20,7 @@ struct S {
     int fFC;
 };
 
-extern GalleryList *SgList_Ctor(void *s)
+GalleryList *SgList_Ctor(void *s)
 {
     __vec_new((S *)s, 9, 0x10, (void (*)(void *))SgEntry_Ctor);
     ((S *)s)->fFC = 0;

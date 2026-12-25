@@ -154,7 +154,8 @@ struct EquipMenuView {
 };
 
 extern "C" {
-extern const char *g_EquipMenuShar32x3210Part, *g_EquipMenuShar32x3203Part, *g_EquipMenuEquipIcon01Part, *g_EquipMenuEquipIcon02Part, *g_EquipMenuCodeIcon00Part, *g_EquipMenuSharX00Part;
+extern const char *g_EquipMenuShar32x3210Part, *g_EquipMenuShar32x3203Part, *g_EquipMenuEquipIcon01Part,
+    *g_EquipMenuEquipIcon02Part, *g_EquipMenuCodeIcon00Part, *g_EquipMenuSharX00Part;
 void Layout_SetPartOffsetNamed(void *, const char *, Pos2 *);
 void Layout_Update(void *);
 void Layout_GetPartPos(void *, int, Pos2 *);

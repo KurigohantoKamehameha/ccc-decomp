@@ -261,7 +261,6 @@ void Title_CreateMobs(Title *title)
     **(unsigned int **)(iVar2 + 0x1c) = 0x1b;
     Task_AddChild((Task *)g_RootTask, (Task *)title);
     Task_SetPriority((Task *)title, 2);
-    return;
 }
 
 struct SaveSlot {

@@ -130,9 +130,11 @@ void GameCamera_UpdateKeyMove(CamN *cam)
             cam->shotForward = dir;
             GameCamera_GetUnitPoint((GameCamera *)cam, e.unit, e.part, (Vec3A *)pe, 0.0f, 0.0f, 0.0f);
             ClampMin(pe);
-            GameCamera_PlaceAround((Camera *)cam, (Vec3WA *)pa, (const Vec3WA *)pe, (const Vec3WA *)&cam->shotForward, e.dist, e.pitch, e.yaw, e.roll);
+            GameCamera_PlaceAround((Camera *)cam, (Vec3WA *)pa, (const Vec3WA *)pe, (const Vec3WA *)&cam->shotForward,
+                e.dist, e.pitch, e.yaw, e.roll);
             if (e.offsetX != 0.0f || e.offsetY != 0.0f || e.offsetZ != 0.0f)
-                GameCamera_GetUnitPoint((GameCamera *)cam, e.unit, e.part, (Vec3A *)pe, e.offsetX, e.offsetY, e.offsetZ);
+                GameCamera_GetUnitPoint(
+                    (GameCamera *)cam, e.unit, e.part, (Vec3A *)pe, e.offsetX, e.offsetY, e.offsetZ);
         }
         eye = ea;
         at = eb;

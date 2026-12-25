@@ -65,7 +65,7 @@ void EffectTrackPool_FreeIndex(int i)
     }
 }
 
-extern int EffectTrackPool_Init(int a, int b)
+int EffectTrackPool_Init(int a, int b)
 {
     return (int)EffectTrackPool_InitList((char *)a, b);
 }
@@ -90,7 +90,7 @@ int EffectTrackPool_New(int a, int b)
     return -1;
 }
 
-extern void EffectTrackPool_Free(int p0)
+void EffectTrackPool_Free(int p0)
 {
     EffectTrackPool_FreeIndex(((p0 << 16) >> 16));
 }

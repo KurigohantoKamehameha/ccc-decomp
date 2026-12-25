@@ -25,7 +25,7 @@ struct TrailStripView {
     TrailStripView() {}
 };
 
-extern TrailStripView *TrailStrip_Create(float a, TrailStripView *t, Vec3WA *src, int c, int d)
+TrailStripView *TrailStrip_Create(float a, TrailStripView *t, Vec3WA *src, int c, int d)
 {
     int i;
     if (!t)

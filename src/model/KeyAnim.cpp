@@ -86,7 +86,6 @@ void KeyAnim_GetSplineKeys(int param_1, unsigned int param_2, unsigned char para
     if (*(unsigned short *)*param_7 == 0x4000) {
         *param_7 = (unsigned int)((unsigned short *)*param_6);
     }
-    return;
 }
 
 FloatKey *KeyAnim_Advance(KeyAnim *keyAnim, void *p1, unsigned char p2, float dt)

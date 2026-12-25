@@ -146,7 +146,6 @@ void Script_Dtor(int p0, int p1)
         return;
     }
     Mem_Free((void *)(p0));
-    return;
 }
 
 typedef struct TT TT;
@@ -156,7 +155,7 @@ struct TT {
     int b;
 };
 
-extern int Script_AttachFile(Script *script, int *tArg)
+int Script_AttachFile(Script *script, int *tArg)
 {
     TT *t = (TT *)tArg;
     int *new_var2;

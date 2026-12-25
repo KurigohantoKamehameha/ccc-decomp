@@ -60,8 +60,6 @@ using namespace vec_ops;
 
 extern "C" {
 int Pak_PendingCount(void);
-int CharaId_HasAdvanceCam(int);
-int CharaId_HasReturnCam(int);
 extern void BattleUnit_GetEffectMatrix(Mat4 *m, void *a);
 extern int func_08821E40(int);
 extern const char s_chr_s_0004_mob[1], s_chr_s_0004_1d_mob[1], s_effect_battle_eb_sp_s_efp[1],
@@ -229,7 +227,6 @@ void BattleUnit_SetFoe(BattleUnit *unit, int param_2)
         }
         unit->foe = (BattleUnit *)uVar2;
     }
-    return;
 }
 
 void BattleUnit_SetMaster(BattleUnit *unit, int param_2)
@@ -247,7 +244,6 @@ void BattleUnit_SetMaster(BattleUnit *unit, int param_2)
         }
         unit->master = (BattleUnit *)uVar2;
     }
-    return;
 }
 
 void BattleUnit_SetServant(BattleUnit *unit, int param_2)
@@ -265,7 +261,6 @@ void BattleUnit_SetServant(BattleUnit *unit, int param_2)
         }
         unit->servant = (BattleUnit *)uVar2;
     }
-    return;
 }
 
 inline void *operator new(unsigned int size)
@@ -377,7 +372,7 @@ struct F {
     int i;
 };
 
-extern void BattleUnit_StartFadeOnDeath(BattleUnit *battleUnit, unsigned char on, int v)
+void BattleUnit_StartFadeOnDeath(BattleUnit *battleUnit, unsigned char on, int v)
 {
     int new_var;
     int new_var2;

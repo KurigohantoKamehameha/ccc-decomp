@@ -21,7 +21,6 @@
 
 extern "C" {
 extern char D_08A210E0[];
-extern int Pak_PendingCount();
 extern char D_08A210F0[];
 extern char s_interface_gameover_gov_00_txb[1], s_interface_gameover_gov_00_dat[1],
     s_interface_gameover_gov_loop_00_dat[1], s_interface_gameover_gov_mot_mob[1], s_interface_gameover_gov_bin[1],
@@ -170,7 +169,6 @@ void GameOver_SetupLayout(int param_1)
     }
     Task_AddChild((Task *)g_RootTask, (Task *)param_1);
     Task_SetPriority((Task *)param_1, 7);
-    return;
 }
 
 bool GameOver_Create(void)
@@ -229,7 +227,6 @@ void GameOver_Update(void)
     }
     int r1 = (int)GameFlow_Get();
     GameFlow_RequestNext((GameFlow *)r1);
-    return;
 }
 
 void GameOver_Draw(void)

@@ -37,7 +37,6 @@ void TriggerUse_Open(void)
         return;
     }
     TriggerUse_Ctor((void *)r0);
-    return;
 }
 
 int TriggerUse_IsOpen(void)

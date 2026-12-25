@@ -19,7 +19,7 @@ struct S1 {
 };
 
 extern "C" {
-extern S1 *func_0881037C(S1 *p0)
+S1 *func_0881037C(S1 *p0)
 {
     p0->binder = 0.0f;
     p0->work = 0.30000001192092896f;

@@ -39,7 +39,7 @@ void EmitterPool_FreeIndex(int i)
     }
 }
 
-extern int EmitterPool_Init(int a, int b)
+int EmitterPool_Init(int a, int b)
 {
     return (int)EmitterPool_InitList((char *)a, b);
 }
@@ -55,7 +55,7 @@ int EmitterPool_New(int a, EmitterEntry *emitterEntry, short c, unsigned char d,
     return -1;
 }
 
-extern void EmitterPool_Free(int p0)
+void EmitterPool_Free(int p0)
 {
     EmitterPool_FreeIndex(((p0 << 16) >> 16));
 }

@@ -125,7 +125,6 @@ void EffectRender_Begin(void)
     if ((g_EffectSystem & 0x10) != 0) {
         EffectRender_BeginStub();
     }
-    return;
 }
 
 void EffectRender_End(void)
@@ -140,5 +139,4 @@ void EffectRender_End(void)
     sceGuSetMatrix(1, (const void *)uVar1);
     g_EffectSystem = g_EffectSystem & 0xfffffffd;
     sceGuSetAllStatus((void *)g_EffectSavedGuState);
-    return;
 }

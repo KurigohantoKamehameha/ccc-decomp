@@ -169,7 +169,7 @@ void PoemTask_SetStateRef(ScreenState *state, const ScreenStateFunc *method, boo
     }
 }
 
-extern void PoemTask_SetState(ScreenState *state, ScreenStateFunc method, bool force)
+void PoemTask_SetState(ScreenState *state, ScreenStateFunc method, bool force)
 {
     ScreenStateFunc copy, unused;
     unused = method;

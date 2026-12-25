@@ -172,7 +172,7 @@ int Player_GetSkillCount(void)
 }
 
 extern "C" {
-extern int func_0881F7B8(void)
+int func_0881F7B8(void)
 {
     return 1;
 }

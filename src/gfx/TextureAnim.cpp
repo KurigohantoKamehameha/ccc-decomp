@@ -13,7 +13,6 @@ void TextureAnim_Init(TextureKeyAnim *textureKeyAnim, int p1)
         textureKeyAnim->flags = ((textureKeyAnim->flags & -5) | (((r1->flags & 0xFF) & 0x1) << 2));
         KeyAnim_CheckKeys((KeyAnim *)textureKeyAnim, p1, 0xC);
     }
-    return;
 }
 
 void TextureAnim_Update(TextureKeyAnim *textureKeyAnim, int p1)
@@ -30,5 +29,4 @@ void TextureAnim_Update(TextureKeyAnim *textureKeyAnim, int p1)
         }
         textureKeyAnim->flags = ((textureKeyAnim->flags & -5) | (((r0->flags & 0xFF) & 0x1) << 2));
     }
-    return;
 }

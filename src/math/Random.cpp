@@ -85,7 +85,7 @@ void Random_VecOnCircle(Vec3 *out, float *len)
     out->z = Vfpu_Sinf(r) * *len;
 }
 
-extern void Random_Init(void)
+void Random_Init(void)
 {
     Random_Seed(0);
 }

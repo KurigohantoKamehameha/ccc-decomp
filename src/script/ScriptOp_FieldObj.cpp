@@ -287,7 +287,8 @@ int *ScriptOp_FieldObj(Script *s)
         void *e = (void *)FieldAsset_GetProp(*b);
         if (e) {
             FieldObj_FindScriptEntry(-1, (const char *)e + 4, &u0, &u1);
-            FO *f = FieldObj_New((int)(g_FieldObjLists[*a]), u0, u1, &pos, ps, &rot, 0, FieldModel_AcquireInstance((int *)e));
+            FO *f = FieldObj_New(
+                (int)(g_FieldObjLists[*a]), u0, u1, &pos, ps, &rot, 0, FieldModel_AcquireInstance((int *)e));
             if (f)
                 strcpy(f->name, (const char *)e + 4);
             o = f;

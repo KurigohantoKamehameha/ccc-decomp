@@ -13,7 +13,6 @@ extern int AssetTable_SetCollision(int, int);
 extern int AssetTable_GetCollision(int);
 extern int AssetTable_Clear();
 extern int AssetTable_Destroy();
-extern int PropTable_Create(int);
 }
 
 void FieldAsset_Create(int a)
@@ -88,7 +87,6 @@ void FieldAsset_SetPropColor(int p0, int p1, int p2, int p3, int p4, int p5, flo
         return;
     }
     FieldModel_SetPaletteAnim((FieldModel *)r0, p1, p2, p3, p4, p5, x0);
-    return;
 }
 
 int FieldAsset_GetPropCount(void)

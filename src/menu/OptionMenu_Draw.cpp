@@ -43,12 +43,11 @@ extern const char s_font_00_5[1], s_opt_help_00[1];
 extern const ScreenStateFunc OptionMenu_UpdateOpen_method;
 extern const ScreenStateFunc OptionMenu_UpdateMain_method;
 extern const ScreenStateFunc OptionMenu_UpdateClose_method;
-extern const char *g_OptionMenuSharNo0101Part,
-    *g_OptionMenuSharNo0100Part, *g_OptionMenuSharNo0103Part, *g_OptionMenuSharNo0102Part, *g_OptionMenuOptCgr00Part,
-    *g_OptionMenuOptStg00Part, *g_OptionMenuOptCgr01Part, *g_OptionMenuOptStg03Part, *g_OptionMenuOptCgr02Part,
-    *g_OptionMenuOptStg01Part, *g_OptionMenuOptCgr03Part, *g_OptionMenuOptStg02Part, *g_OptionMenuOptCgr04Part,
-    *g_OptionMenuOptStg05Part, *g_OptionMenuOptCgr05Part, *g_OptionMenuOptStg06Part, *g_OptionMenuOptCgr07Part,
-    *g_OptionMenuOptStg07Part, *g_OptionMenuOptCgr06Part;
+extern const char *g_OptionMenuSharNo0101Part, *g_OptionMenuSharNo0100Part, *g_OptionMenuSharNo0103Part,
+    *g_OptionMenuSharNo0102Part, *g_OptionMenuOptCgr00Part, *g_OptionMenuOptStg00Part, *g_OptionMenuOptCgr01Part,
+    *g_OptionMenuOptStg03Part, *g_OptionMenuOptCgr02Part, *g_OptionMenuOptStg01Part, *g_OptionMenuOptCgr03Part,
+    *g_OptionMenuOptStg02Part, *g_OptionMenuOptCgr04Part, *g_OptionMenuOptStg05Part, *g_OptionMenuOptCgr05Part,
+    *g_OptionMenuOptStg06Part, *g_OptionMenuOptCgr07Part, *g_OptionMenuOptStg07Part, *g_OptionMenuOptCgr06Part;
 int Number_CountDigits(int);
 void Layout_GetPartPos(void *, int, Pos2W *);
 Color Layout_GetPartColorNamed(void *, const char *);

@@ -54,7 +54,6 @@ void LoadWait_Update(void)
     }
     int r1 = (int)GameFlow_Get();
     GameFlow_CloseLoadState((GameFlow *)r1);
-    return;
 }
 
 void LoadWait_Draw(void)

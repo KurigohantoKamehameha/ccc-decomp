@@ -37,5 +37,4 @@ void FieldModelSlot_Dtor(int p0, int p1)
             Mem_Free((void *)p0);
         }
     }
-    return;
 }

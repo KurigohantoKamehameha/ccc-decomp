@@ -228,7 +228,6 @@ void FieldMap_FadeBack(unsigned int *map, unsigned int param_2)
         map[0x1b] = map[0x15];
         map[0x1c] = map[0x1a];
     }
-    return;
 }
 
 struct FieldMapView : FieldMap {

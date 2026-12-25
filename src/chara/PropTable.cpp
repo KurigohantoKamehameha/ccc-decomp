@@ -65,7 +65,6 @@ void PropTable_Destroy(void)
         g_PropModels = 0x0;
         g_PropCount = 0;
     }
-    return;
 }
 
 int PropTable_Load(int id, int slot, int a, int b)
@@ -86,5 +85,4 @@ void PropTable_SetModelLoop(int p0, int p1)
         return;
     }
     FieldModel_SetLoop((int *)r0, p1);
-    return;
 }

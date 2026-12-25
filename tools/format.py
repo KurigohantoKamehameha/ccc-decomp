@@ -3,10 +3,11 @@
 
 Needs clang-format (pip install clang-format).
 
-  python3 tools/format.py 'src/Battle_*'            files by glob
+  python3 tools/format.py 'src/battle/*'            files by glob
   python3 tools/format.py --range 0x08804000 0x08850000
-  python3 tools/format.py --check 'src/Actor*'      only report what is not formatted
+  python3 tools/format.py --check 'src/actor/*'     only report what is not formatted
 """
+import os
 import argparse
 import glob
 import multiprocessing as mp

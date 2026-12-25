@@ -41,7 +41,6 @@
 extern "C" {
 extern char g_SgDatPath[];
 extern char g_SgTxbPath[];
-int Sg_IsUnlocked(int, int);
 extern const char D_089B9BF4[1];
 extern const char *g_SgSelect00Part;
 extern const char *g_SgCursol00Part;
@@ -157,7 +156,7 @@ struct T {
     Q q;
 };
 
-extern unsigned char Sg_IsReady(void)
+unsigned char Sg_IsReady(void)
 {
     T *t = (T *)g_Sg;
     if (!t)
@@ -506,7 +505,6 @@ void Sg_RotateListForward(Sg *sg)
         iVar2 = iVar2 + 1;
         ppuVar1 = ppuVar1 + 2;
     } while (iVar2 < 9);
-    return;
 }
 
 void Sg_RotateListBack(Sg *sg)
@@ -528,7 +526,6 @@ void Sg_RotateListBack(Sg *sg)
         iVar2 = iVar2 + 1;
         ppuVar1 = ppuVar1 + 2;
     } while (iVar2 < 9);
-    return;
 }
 
 struct Sg;
@@ -675,7 +672,7 @@ found:
     return entry;
 }
 
-extern int Sg_FindEntryText(int p0, int p1)
+int Sg_FindEntryText(int p0, int p1)
 {
     int r0 = (int)Sg_GetEntryText(p0, p1, 0);
     if (r0 != 0) {
@@ -749,7 +746,7 @@ struct K {
     int k;
 };
 
-extern int Sg_GetSelectedUnlockedIndex(Sg *sg)
+int Sg_GetSelectedUnlockedIndex(Sg *sg)
 {
     K *p = ((K *)&sg->params);
     unsigned k = p->k;
@@ -766,7 +763,7 @@ extern int Sg_GetSelectedUnlockedIndex(Sg *sg)
     return 9;
 }
 
-extern int Sg_GetSelectedEntry(Sg *sg)
+int Sg_GetSelectedEntry(Sg *sg)
 {
     K *p = ((K *)&sg->params);
     unsigned k = p->k;
@@ -1537,7 +1534,7 @@ void Sg_StaticInit(void)
 }
 
 extern "C" {
-extern StateOf<SgParams> *SgState_Ctor(StateOf<SgParams> *s)
+StateOf<SgParams> *SgState_Ctor(StateOf<SgParams> *s)
 {
     s->state.current = D_089B9B44;
     s->state.previous = D_089B9B44;
@@ -1583,7 +1580,7 @@ void Sg_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool forc
     }
 }
 
-extern void Sg_SetState(ScreenState *state, ScreenStateFunc method, bool force)
+void Sg_SetState(ScreenState *state, ScreenStateFunc method, bool force)
 {
     ScreenStateFunc copy, unused;
     unused = method;

@@ -26,7 +26,6 @@ void HuntingHud_Show(void)
         return;
     }
     g_HuntingHud->flags = (g_HuntingHud->flags | 0x2);
-    return;
 }
 
 void HuntingHud_Hide(void)
@@ -35,7 +34,6 @@ void HuntingHud_Hide(void)
         return;
     }
     g_HuntingHud->flags = (g_HuntingHud->flags & -3);
-    return;
 }
 
 void HuntingHud_ClearHidden(void)
@@ -44,7 +42,6 @@ void HuntingHud_ClearHidden(void)
         return;
     }
     g_HuntingHud->flags = (g_HuntingHud->flags & -5);
-    return;
 }
 
 void HuntingHud_SetHidden(void)
@@ -53,7 +50,6 @@ void HuntingHud_SetHidden(void)
         return;
     }
     g_HuntingHud->flags = (g_HuntingHud->flags | 0x4);
-    return;
 }
 
 void *HuntingHud_Ctor(void *arg0)
@@ -84,7 +80,7 @@ void HuntingHud_UpdateStub(void)
 {
 }
 
-extern void HuntingHud_Draw(int a, int b, int c, int d)
+void HuntingHud_Draw(int a, int b, int c, int d)
 {
     HuntingHud_DrawCounts((HuntingHud *)a, b, c, d);
 }

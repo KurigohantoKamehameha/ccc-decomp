@@ -6,8 +6,7 @@
 #include "game/tutorial_globals.h"
 
 extern "C" {
-typedef struct Bank
-{
+typedef struct Bank {
     char pad[12];
     void *data;
 } Bank;

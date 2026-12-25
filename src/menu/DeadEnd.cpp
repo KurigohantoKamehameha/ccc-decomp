@@ -313,7 +313,7 @@ void DeadEndGlobal_Dtor(void *p, int flag)
 }
 
 extern "C" {
-extern StateOf<DeadEndParams> *DeadEndState_Ctor(StateOf<DeadEndParams> *s)
+StateOf<DeadEndParams> *DeadEndState_Ctor(StateOf<DeadEndParams> *s)
 {
     s->state.current = D_089B4D8C;
     s->state.previous = D_089B4D8C;
@@ -352,7 +352,7 @@ void DeadEnd_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool
     }
 }
 
-extern void DeadEnd_SetState(ScreenState *state, ScreenStateFunc method, bool force)
+void DeadEnd_SetState(ScreenState *state, ScreenStateFunc method, bool force)
 {
     ScreenStateFunc copy, unused;
     unused = method;

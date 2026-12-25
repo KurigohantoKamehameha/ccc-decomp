@@ -223,7 +223,7 @@ struct Vec4View : Vec4 {
 
 extern Rgba D_08AEFEE0;
 
-extern Rgba ColorAnim_GetColor(void *m, Vec4View *t)
+Rgba ColorAnim_GetColor(void *m, Vec4View *t)
 {
     Vec4View c;
     if (t) {

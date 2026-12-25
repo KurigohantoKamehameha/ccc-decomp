@@ -33,8 +33,8 @@ void DungeonHud_DrawMinimap(DungeonHud *dungeonHud)
         r.w = (int)(sub->mtx[12] + 65.0f);
         r.h = (int)(sub->mtx[13] + 65.0f);
         GfxCmd_PushScissor(0.0f, 0.0f, &r, 0, 6);
-        Minimap_Draw((void *)BgField_GetMap(), &g_DungeonHud->minimapFlags, sub->mtx[12] + 35.0f, sub->mtx[13] + 35.0f, &pos,
-            g_GameState.area, 4.0f, 5, alpha, 6, 0);
+        Minimap_Draw((void *)BgField_GetMap(), &g_DungeonHud->minimapFlags, sub->mtx[12] + 35.0f, sub->mtx[13] + 35.0f,
+            &pos, g_GameState.area, 4.0f, 5, alpha, 6, 0);
         r.x = 0;
         r.y = 0;
         r.w = 480;

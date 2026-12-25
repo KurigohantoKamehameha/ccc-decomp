@@ -41,7 +41,6 @@ void PrimTask_Dtor(int param_1, unsigned int param_2)
             Mem_Free((void *)param_1);
         }
     }
-    return;
 }
 
 void PrimTask_Update(void)

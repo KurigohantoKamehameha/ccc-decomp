@@ -174,7 +174,7 @@ void Advice_ReleasePack(Advice *advice)
     Advice_SetState(&advice->state, Advice_Finish_method, 0);
 }
 
-extern void Advice_Finish(Advice *advice)
+void Advice_Finish(Advice *advice)
 {
     unsigned char l0;
     l0 = 1;
@@ -220,7 +220,7 @@ void Advice_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool 
     }
 }
 
-extern void Advice_SetState(ScreenState *state, ScreenStateFunc method, bool force)
+void Advice_SetState(ScreenState *state, ScreenStateFunc method, bool force)
 {
     ScreenStateFunc copy, unused;
     unused = method;

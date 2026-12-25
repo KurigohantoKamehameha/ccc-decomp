@@ -1020,7 +1020,7 @@ struct S1 {
     int actor;
 };
 
-extern void BattleUnit_InitMp(BattleUnit *battleUnit)
+void BattleUnit_InitMp(BattleUnit *battleUnit)
 {
     S1 *p0 = (S1 *)battleUnit;
     volatile int new_var;

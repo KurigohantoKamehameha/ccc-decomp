@@ -59,7 +59,6 @@ void LoadWaitState_Dtor(unsigned int *param_1, unsigned int param_2)
             Heap_FreeOrFail((void *)uVar1, param_1);
         }
     }
-    return;
 }
 
 int LoadWaitState_Open(void)

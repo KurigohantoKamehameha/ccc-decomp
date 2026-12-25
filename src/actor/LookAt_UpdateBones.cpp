@@ -6,13 +6,11 @@ extern "C" {
 #include "game/look_at_funcs.h"
 #include "game/model_funcs.h"
 
-typedef struct R
-{
+typedef struct R {
     int f0, id;
 } R;
 
-typedef struct Model
-{
+typedef struct Model {
     char p[0x80];
     R *motion;
 } Model;

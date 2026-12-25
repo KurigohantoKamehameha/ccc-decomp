@@ -66,7 +66,8 @@ void DungeonMenu_DrawSkillList(DungeonMenu *dungeonMenu)
                 if (i == dungeonMenu->skillCursor)
                     col = (c.rgba[3] << 24) | 0x48300D;
             }
-            DungeonMenu_DrawTextAtPart(dungeonMenu, ((Mob *)dungeonMenu->mob), 0.0f, dy, 15, text, ChaData_Text0(id), col, 16);
+            DungeonMenu_DrawTextAtPart(
+                dungeonMenu, ((Mob *)dungeonMenu->mob), 0.0f, dy, 15, text, ChaData_Text0(id), col, 16);
             Number_Draw(&p, cost, 1, 1, col, 1, 15);
             int res = 0x1090020;
             TexRef *img = TexBank_GetImage(res);
@@ -87,7 +88,8 @@ void DungeonMenu_DrawSkillList(DungeonMenu *dungeonMenu)
     } else {
         int e = Mob_FindPart(((Mob *)dungeonMenu->mob)->layout, D_089BBB0C);
         if (e != -1)
-            DungeonMenu_DrawTextAtPart(dungeonMenu, ((Mob *)dungeonMenu->mob), 0.0f, 0.0f, 15, e, D_089A7898, 0xFFF0F0F0, 16);
+            DungeonMenu_DrawTextAtPart(
+                dungeonMenu, ((Mob *)dungeonMenu->mob), 0.0f, 0.0f, 15, e, D_089A7898, 0xFFF0F0F0, 16);
     }
 }
 }

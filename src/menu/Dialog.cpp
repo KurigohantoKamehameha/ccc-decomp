@@ -100,7 +100,6 @@ void Dialog_Open(int p0, int p1, int p2)
         return;
     }
     FieldDialog_Open(r0, p0, p1, p2);
-    return;
 }
 
 void Dialog_OpenItem(int p0, int p1, int p2)
@@ -110,7 +109,6 @@ void Dialog_OpenItem(int p0, int p1, int p2)
         return;
     }
     FieldDialog_OpenItem(r0, p0, p1, p2);
-    return;
 }
 
 void Dialog_OpenMode3(int a)
@@ -134,7 +132,6 @@ void Dialog_OpenMode5(int p0, int p1)
         return;
     }
     FieldDialog_OpenMode5(r0, p0, p1);
-    return;
 }
 
 void Dialog_OpenMode6(int p0, int p1)
@@ -144,7 +141,6 @@ void Dialog_OpenMode6(int p0, int p1)
         return;
     }
     FieldDialog_OpenMode6(r0, p0, p1);
-    return;
 }
 
 void Dialog_OpenMode1(int p0, int p1)
@@ -154,7 +150,6 @@ void Dialog_OpenMode1(int p0, int p1)
         return;
     }
     FieldDialog_Open(r0, p0, p1, 0x1);
-    return;
 }
 
 void Dialog_OpenMode2(int p0, int p1, int p2)
@@ -165,7 +160,6 @@ void Dialog_OpenMode2(int p0, int p1, int p2)
     }
     FieldDialog_Open(r0, p0, p2, 0x2);
     FieldDialog_SetText(r0, p1, 0x1);
-    return;
 }
 
 int Dialog_GetYesNoResult(void)

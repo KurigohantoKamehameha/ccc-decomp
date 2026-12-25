@@ -169,7 +169,6 @@ void SaveMenu_Dtor(int param_1, unsigned int param_2)
             Mem_Free((void *)param_1);
         }
     }
-    return;
 }
 
 void SaveMenu_LoadPack(SaveMenu *menu)
@@ -781,7 +780,7 @@ void SaveMenu_StaticInit(void)
 }
 
 extern "C" {
-extern StateOf<SaveMenuParams> *SaveMenuState_Ctor(StateOf<SaveMenuParams> *s)
+StateOf<SaveMenuParams> *SaveMenuState_Ctor(StateOf<SaveMenuParams> *s)
 {
     s->state.current = D_089B9070;
     s->state.previous = D_089B9070;
@@ -822,7 +821,7 @@ void SaveMenu_SetStateRef(ScreenState *state, const ScreenStateFunc *method, boo
     }
 }
 
-extern void SaveMenu_SetState(ScreenState *state, ScreenStateFunc method, bool force)
+void SaveMenu_SetState(ScreenState *state, ScreenStateFunc method, bool force)
 {
     ScreenStateFunc copy, unused;
     unused = method;

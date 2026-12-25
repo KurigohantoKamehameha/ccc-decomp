@@ -59,7 +59,6 @@ extern void *g_MainMenuSubMotionCount;
 extern void __vec_delete(void *, int, int, void (*)(void *, int), int, int);
 extern const char *const g_MainMenuGaugeImages[3];
 extern const PartId D_089B793C[11];
-void EquipMenu_Start(void);
 extern const int g_Round1Triggers[2];
 extern const int g_Round2Triggers[2];
 extern const int g_Round3Triggers[2];
@@ -812,7 +811,7 @@ inline void SetFade(Surf &s, int k)
     s.color = a << 24 | ((s.color >> 16) & 0xFF) << 16 | ((s.color >> 8) & 0xFF) << 8 | (s.color & 0xFF);
 }
 
-extern void MainMenu_Draw(MainMenuView *menu)
+void MainMenu_Draw(MainMenuView *menu)
 {
     if (menu->equipRequested == 1) {
         Info st;
@@ -1328,7 +1327,7 @@ char *MainMenu_MakeSgTxbPath(AssetSelection *assetSelection)
 }
 
 extern "C" {
-extern StateOf<MainMenuParams> *MainMenuState_Ctor(StateOf<MainMenuParams> *s)
+StateOf<MainMenuParams> *MainMenuState_Ctor(StateOf<MainMenuParams> *s)
 {
     s->state.current = D_089B7A74;
     s->state.previous = D_089B7A74;
@@ -1367,7 +1366,7 @@ void MainMenu_SetStateRef(ScreenState *state, const ScreenStateFunc *method, boo
     }
 }
 
-extern void MainMenu_SetState(ScreenState *state, ScreenStateFunc method, bool force)
+void MainMenu_SetState(ScreenState *state, ScreenStateFunc method, bool force)
 {
     ScreenStateFunc copy, unused;
     unused = method;

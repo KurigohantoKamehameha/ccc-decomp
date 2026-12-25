@@ -107,7 +107,6 @@ void MovieVideo_GetWriteBuffer(void *param_1, unsigned int *param_2)
         if (!param_2) {
         }
     }
-    return;
 }
 
 int MovieVideo_SetWindow(MovieVideo *movieVideo, int p1, int p2)

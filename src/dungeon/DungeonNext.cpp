@@ -68,7 +68,6 @@ void DungeonNext_Update(int param_1)
         }
         Layout_Update((Layout *)iVar2);
     }
-    return;
 }
 
 int DungeonNext_Ctor(DungeonNext *dungeonNext)

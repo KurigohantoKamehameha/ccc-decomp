@@ -596,7 +596,6 @@ void Model_ReleaseDrawLists(Model *p0)
         p0->parts = (void *)(0);
     }
     p0->flags = (p0->flags & -33);
-    return;
 }
 
 void Model_FreeBoneTweens(Model *s)
@@ -775,7 +774,6 @@ void Model_StartColorTween(int p0, int p1, int p2, int p3, int p4, int p5, int p
     r0->to = p5;
     r0->step = p6;
     r0->current = p4;
-    return;
 }
 
 void Model_EnableMaterialTween(Model *o, const char *name)
@@ -826,9 +824,10 @@ union Bits {
 #define PUTM(p, op)                                                                                                    \
     PUTF(p, op, m.m[0][0])                                                                                             \
     PUTF(p, op, m.m[0][1])                                                                                             \
-    PUTF(p, op, m.m[0][2]) PUTF(p, op, m.m[1][0]) PUTF(p, op, m.m[1][1]) PUTF(p, op, m.m[1][2]) PUTF(p, op, m.m[2][0]) \
-        PUTF(p, op, m.m[2][1]) PUTF(p, op, m.m[2][2]) PUTF(p, op, m.m[3][0]) PUTF(p, op, m.m[3][1])                    \
-            PUTF(p, op, m.m[3][2])
+    PUTF(p, op, m.m[0][2])                                                                                             \
+    PUTF(p, op, m.m[1][0])                                                                                             \
+    PUTF(p, op, m.m[1][1]) PUTF(p, op, m.m[1][2]) PUTF(p, op, m.m[2][0]) PUTF(p, op, m.m[2][1]) PUTF(p, op, m.m[2][2]) \
+        PUTF(p, op, m.m[3][0]) PUTF(p, op, m.m[3][1]) PUTF(p, op, m.m[3][2])
 #define PUTADR(p, op, a)                                                                                               \
     {                                                                                                                  \
         *p++ = ((u32)(a) >> 24 & 0xF) << 16 | 0x10000000;                                                              \

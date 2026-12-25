@@ -224,7 +224,6 @@ void Effect_ResetTransform(Effect *effect)
     p0->drawCallback = 0;
     p0->updateArg = 0;
     p0->drawArg = 0;
-    return;
 }
 
 int Effect_ClearTracks(Effect *p0)

@@ -105,7 +105,6 @@ void EventRes_Dtor(int p0, int p1)
         return;
     }
     Mem_Free((void *)(p0));
-    return;
 }
 
 void EventRes_RequestPak(EventRes *eventRes, const char *name, int value, unsigned char type, unsigned char load)
@@ -477,7 +476,6 @@ void EventRes_AddTexture(EventRes *eventRes, unsigned int param_2, unsigned int 
         TexBank_Load((char *)param_2, uVar1, 0);
         *(int *)(((int)eventRes) + 0x2cd8) = *(int *)(((int)eventRes) + 0x2cd8) + 1;
     }
-    return;
 }
 
 struct E {
@@ -562,7 +560,6 @@ void EventRes_AddCamBank(EventRes *eventRes, int param_2, unsigned int param_3)
             iVar3 = iVar3 + 8;
         } while (iVar2 < 10);
     }
-    return;
 }
 
 int EventRes_ClearName(EventRes *eventRes, EventFile *eventFile)
@@ -589,7 +586,7 @@ void EventRes_SetName(void *owner, EventFile *entry, const char *name, unsigned 
     entry->id = value;
 }
 
-extern int EventRes_IsCharaId(EventRes *eventRes, int x)
+int EventRes_IsCharaId(EventRes *eventRes, int x)
 {
     int r = 0;
     int new_var;

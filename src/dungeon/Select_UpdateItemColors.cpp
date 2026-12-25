@@ -32,7 +32,8 @@ void Select_UpdateItemColors(Select *m)
     }
     Mob_Draw(((Mob *)m->mob)->layout, 0, 0.0f, 0.0f);
     for (k = 0; k < 5; k++)
-        Select_DrawTextAtPart(m, ((Mob *)m->mob), 0, 0, (const char *)D_08A2953C[k], (const char *)(int)StringList_Get((StringList *)D_08A29520, k), col[k]);
+        Select_DrawTextAtPart(m, ((Mob *)m->mob), 0, 0, (const char *)D_08A2953C[k],
+            (const char *)(int)StringList_Get((StringList *)D_08A29520, k), col[k]);
     MenuIndicator_Draw((char *)m + 0x50);
 }
 }

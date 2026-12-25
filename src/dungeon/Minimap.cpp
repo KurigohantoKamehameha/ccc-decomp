@@ -129,7 +129,6 @@ void Minimap_RevealAll(int param_1, unsigned int param_2)
             } while (p1 < iVar2);
         }
     }
-    return;
 }
 
 MinimapMark *Minimap_FindEnemyFlag(MinimapMarks *minimapMarks, int key)

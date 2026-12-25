@@ -4,8 +4,7 @@ extern "C" {
 #include "game/gauge_funcs.h"
 #include "game/status_menu_funcs.h"
 
-typedef struct StatusMenu
-{
+typedef struct StatusMenu {
     Surface surfaces[7];
 
     struct Control {

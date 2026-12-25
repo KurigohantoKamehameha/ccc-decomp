@@ -5,6 +5,7 @@
 #include "game/layout_funcs.h"
 #include "game/list_funcs.h"
 #include "game/mem_funcs.h"
+
 inline void Fre(void *p)
 {
     if (p)

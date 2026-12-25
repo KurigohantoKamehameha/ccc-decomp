@@ -22,8 +22,7 @@
 #include "game/sound_globals.h"
 
 extern "C" {
-typedef struct ScreenResources
-{
+typedef struct ScreenResources {
     char pad00[8];
     int file;
 } ScreenResources;

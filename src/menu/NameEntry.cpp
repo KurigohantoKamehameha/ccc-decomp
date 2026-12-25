@@ -750,7 +750,6 @@ void NameEntry_MoveGivenNameCursorLeft(NameEntry *entry)
         entry->givenCursor = 0;
         NameEntry_MoveFamilyNameCursorLeft(entry);
     }
-    return;
 }
 
 void NameEntry_MoveNickCursorLeft(NameEntry *entry)
@@ -1540,7 +1539,7 @@ void NameEntry_StaticInit(void)
 }
 
 extern "C" {
-extern StateOf<NameEntryParams> *NameEntryState_Ctor(StateOf<NameEntryParams> *s)
+StateOf<NameEntryParams> *NameEntryState_Ctor(StateOf<NameEntryParams> *s)
 {
     s->state.current = D_089B84C0;
     s->state.previous = D_089B84C0;
@@ -1583,7 +1582,7 @@ void NameEntry_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bo
     }
 }
 
-extern void NameEntry_SetState(ScreenState *state, ScreenStateFunc method, bool force)
+void NameEntry_SetState(ScreenState *state, ScreenStateFunc method, bool force)
 {
     ScreenStateFunc copy, unused;
     unused = method;

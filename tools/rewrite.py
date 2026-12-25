@@ -32,7 +32,7 @@ def in_file(path, name, text):
     old = open(matches.ROOT + '/' + path).read()
     m = re.search(mh.HEAD % re.escape(name) + r'(?=\{)', old)
     _, end = mh.body_of(old, m.start())
-    return old[:m.start()] + '\n' + text.strip('\n') + old[end:]
+    return old[:m.start()].rstrip('\n') + '\n\n' + text.strip('\n') + ('\n\n' + old[end:].lstrip('\n')).rstrip('\n') + '\n'
 
 
 def work(job):

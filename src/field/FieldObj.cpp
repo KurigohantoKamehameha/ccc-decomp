@@ -62,7 +62,6 @@ extern char D_089BDA6C[1];
 extern char D_089BDA98[1];
 extern char D_089BDAA4[1];
 extern char D_089BDAB0[1];
-int FieldObj_IsActorInside(FieldObj *, struct Actor *);
 extern char D_089BDABC[1];
 extern int D_089BDB14;
 extern int D_089BDB1C;
@@ -84,7 +83,6 @@ extern int __vec_delete(void *, int, int, void *, int, int);
 int CollisionData_RayCast(void *, Vec3A *, Vec3A *, int, int, Vec4A *, Vec3A *, int *, int);
 extern const char D_089BDBCC[1];
 void GameCamera_StartShakeEx(int, float, int, int, float, float, float, float, float);
-void FieldTrap_SpawnStan(Actor *);
 extern char D_08A29668[];
 extern void __vec_new(void *, int, int, Script *(*)(Script *));
 extern void __record_needed_destruction(void *);
@@ -1028,7 +1026,6 @@ void FieldObj_AttachToActor(int p0, int p1, int p2, int p3)
     }
     r0->attachActorId = p2;
     r0->attachBone = p3;
-    return;
 }
 
 void FieldObj_DetachFromActor(int *arg0, int arg1)
@@ -1039,7 +1036,6 @@ void FieldObj_DetachFromActor(int *arg0, int arg1)
     }
     r0->attachActorId = -1;
     r0->attachBone = -1;
-    return;
 }
 
 int FieldObj_IsTreasure(int arg0)
@@ -1419,7 +1415,7 @@ void FieldObj_Draw(FieldObj *fieldObj)
     }
 }
 
-extern void FieldObj_SetTakenFlag(FieldObj *fieldObj)
+void FieldObj_SetTakenFlag(FieldObj *fieldObj)
 {
     int new_var;
     new_var = -1;
@@ -1427,7 +1423,6 @@ extern void FieldObj_SetTakenFlag(FieldObj *fieldObj)
         return;
     }
     Flag_SetObjTaken(fieldObj->id, new_var);
-    return;
 }
 
 void FieldObj_IsBarrier(FieldObj *fieldObj)
@@ -1441,7 +1436,6 @@ void FieldObj_IsBarrier(FieldObj *fieldObj)
             }
         }
     }
-    return;
 }
 
 void FieldObj_DestroyScripts(void)
@@ -1877,5 +1871,4 @@ void FieldObj_UpdateIfRunning(void)
         return;
     }
     FieldObj_UpdateManual();
-    return;
 }

@@ -94,7 +94,7 @@ int Item_Count(void)
     return g_ItemTable->count;
 }
 
-extern int Item_GetScriptIndex(unsigned int p0, int p1)
+int Item_GetScriptIndex(unsigned int p0, int p1)
 {
     int new_var;
     new_var = p0 + p0;

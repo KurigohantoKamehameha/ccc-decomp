@@ -128,7 +128,6 @@ void DungeonHud_Show(void)
         return;
     }
     g_DungeonHud->flags = (g_DungeonHud->flags | 0x1);
-    return;
 }
 
 void DungeonHud_Hide(void)
@@ -137,7 +136,6 @@ void DungeonHud_Hide(void)
         return;
     }
     g_DungeonHud->flags = (g_DungeonHud->flags & -2);
-    return;
 }
 
 struct S2;
@@ -170,7 +168,6 @@ void DungeonHud_HideMap(void)
     }
     ((S2 *)g_DungeonHud->statusMob)->layout->parts->mapPartFlags =
         (((S2 *)g_DungeonHud->statusMob)->layout->parts->mapPartFlags | 0x4);
-    return;
 }
 
 void DungeonHud_ShowMap(void)
@@ -184,7 +181,6 @@ void DungeonHud_ShowMap(void)
     }
     ((S2 *)g_DungeonHud->statusMob)->layout->parts->mapPartFlags =
         (((S2 *)g_DungeonHud->statusMob)->layout->parts->mapPartFlags & -5);
-    return;
 }
 
 void DungeonHud_ShowStatus(void)
@@ -193,7 +189,6 @@ void DungeonHud_ShowStatus(void)
         return;
     }
     g_DungeonHud->flags = (g_DungeonHud->flags & -5);
-    return;
 }
 
 void DungeonHud_HideStatus(void)
@@ -202,7 +197,6 @@ void DungeonHud_HideStatus(void)
         return;
     }
     g_DungeonHud->flags = (g_DungeonHud->flags | 0x4);
-    return;
 }
 
 void DungeonHud_LoadMinimap(void)
@@ -211,7 +205,6 @@ void DungeonHud_LoadMinimap(void)
         return;
     }
     Minimap_Load((MinimapMarks *)((*(int *)&g_DungeonHud) + 336));
-    return;
 }
 
 void DungeonHud_ShowCounters(void)
@@ -220,7 +213,6 @@ void DungeonHud_ShowCounters(void)
         return;
     }
     g_DungeonHud->visible = 0x1;
-    return;
 }
 
 void DungeonHud_HideCounters(void)
@@ -229,7 +221,6 @@ void DungeonHud_HideCounters(void)
         g_DungeonHud->visible = 0;
         return;
     }
-    return;
 }
 
 void DungeonHud_SetEnemyFlag(int a, unsigned char b)
@@ -254,7 +245,6 @@ void DungeonHud_ClearLog(void)
     }
     DungeonLog_Clear((DungeonHud *)g_DungeonHud);
     Sound_StopVoice((Sound *)g_Sound, 0x1, 0);
-    return;
 }
 
 void DungeonHud_PlayMotion2(void)
@@ -263,7 +253,6 @@ void DungeonHud_PlayMotion2(void)
         Mob_Play((Mob *)(*(unsigned int *)((*(int *)&g_DungeonHud) + 0x48)), 0xffffffff, 2, 0);
         Task_SetEnabled((Task *)(*(int *)&g_DungeonHud), 1);
     }
-    return;
 }
 
 void DungeonHud_PlayMotion3(void)
@@ -272,7 +261,6 @@ void DungeonHud_PlayMotion3(void)
         return;
     }
     Mob_Play((Mob *)g_DungeonHud->statusMob, -1, 0x3, 0);
-    return;
 }
 
 void DungeonHud_Enable(void)
@@ -281,7 +269,6 @@ void DungeonHud_Enable(void)
         return;
     }
     Task_SetEnabled((Task *)g_DungeonHud, 0x1);
-    return;
 }
 
 void DungeonHud_Disable(void)
@@ -290,7 +277,6 @@ void DungeonHud_Disable(void)
         return;
     }
     Task_SetEnabled((Task *)g_DungeonHud, 0);
-    return;
 }
 
 void DungeonHud_PushLog(int p0, int p1, int p2, int p3, int p4)
@@ -299,7 +285,6 @@ void DungeonHud_PushLog(int p0, int p1, int p2, int p3, int p4)
         return;
     }
     DungeonLog_Push((DungeonHud *)g_DungeonHud, p0, (const char *)p1, p2, p3, p4, p2, p3);
-    return;
 }
 
 void DungeonHud_PushCharaMsg(int p0)
@@ -308,7 +293,6 @@ void DungeonHud_PushCharaMsg(int p0)
         return;
     }
     DungeonLog_PushCharaMsg((void *)g_DungeonHud, p0, p0);
-    return;
 }
 
 int DungeonHud_IsTalking(void)
@@ -329,7 +313,6 @@ void DungeonHud_DrawNumberAt(float param_1, Vec4 *param_2, unsigned int param_3,
         DungeonHud_DrawWorldNumber((int)g_DungeonHud, (Vec3WA *)((float *)param_2), param_3, param_4, param_5, param_6,
             (int)param_7, param_8, param_1);
     }
-    return;
 }
 
 struct Obj {

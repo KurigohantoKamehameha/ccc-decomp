@@ -67,7 +67,7 @@ float Vec3_PitchDiff(Vec3WA *a, Vec3WA *b)
     return Angle_AbsDiffRad(x, Vec3_GetPitch((Vec3 *)b));
 }
 
-extern float Vec3_YawDiff(const void *a, const void *b)
+float Vec3_YawDiff(const void *a, const void *b)
 {
     float x = Vec3_GetYaw((Vec3 *)a);
     return Angle_AbsDiffRad(x, Vec3_GetYaw((Vec3 *)b));
@@ -180,7 +180,7 @@ void *Vec3_CopyIfSet(void *d, const void *s)
     return ((T *)d);
 }
 
-extern void Vec3_Scale(int a, Vec3 *o, float arg2)
+void Vec3_Scale(int a, Vec3 *o, float arg2)
 {
     struct Vec4 t;
     struct Vec3 *new_var;
@@ -193,7 +193,7 @@ extern void Vec3_Scale(int a, Vec3 *o, float arg2)
     o->z = (*new_var2).z;
 }
 
-extern void Vec3_Add(int a, Vec3 *o, void *arg2)
+void Vec3_Add(int a, Vec3 *o, void *arg2)
 {
     struct Vec4 t;
     struct Vec3 *new_var;
@@ -206,7 +206,7 @@ extern void Vec3_Add(int a, Vec3 *o, void *arg2)
     o->z = (*new_var2).z;
 }
 
-extern void Vec3_Sub(int a, Vec3 *o, void *arg2)
+void Vec3_Sub(int a, Vec3 *o, void *arg2)
 {
     struct Vec4 t;
     struct Vec3 *new_var;
@@ -230,7 +230,7 @@ Vec3W *Vec3_AddTo(Vec3W *a, Vec3W *b)
     return a;
 }
 
-extern void Vec3_Normalize(int a, Vec3 *o)
+void Vec3_Normalize(int a, Vec3 *o)
 {
     struct Vec4 t;
     struct Vec3 *new_var;

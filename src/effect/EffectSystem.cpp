@@ -126,7 +126,6 @@ void EffectSystem_RemovePack(int p0)
         return;
     }
     Slot_StopById(p0);
-    return;
 }
 
 Effect *EffectSystem_Create(int p0, int p1)
@@ -192,7 +191,6 @@ void EffectSystem_ResetEffects(void)
     }
     EffectLists_Destroy(0);
     EffectLists_Create(0);
-    return;
 }
 
 int EffectSystem_IsAlive(int effect)

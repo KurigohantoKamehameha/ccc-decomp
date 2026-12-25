@@ -57,5 +57,4 @@ void ParamTables_Free(void)
     File_Free((void *)g_ServantAtkTbl);
     File_Free((void *)g_SkillDataTbl);
     File_Free((void *)g_ChaDataText);
-    return;
 }

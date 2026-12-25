@@ -9,7 +9,6 @@ extern "C" {
 extern char D_08A1D300[1];
 extern char D_08A1D334[1];
 int sceKernelCreateEventFlag(const char *, int, int, int);
-int sceKernelDeleteEventFlag(int);
 extern int sceKernelDeleteEventFlag(int id);
 extern int sceKernelClearEventFlag(int, int);
 extern int sceKernelWaitEventFlag(int, int, int, int, int);

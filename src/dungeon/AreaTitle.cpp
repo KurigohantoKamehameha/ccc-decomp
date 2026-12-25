@@ -40,7 +40,6 @@ void AreaTitle_Close(void)
         g_AreaTitle->done = 0x1;
     }
     g_AreaTitle = 0;
-    return;
 }
 
 int AreaTitle_Get(void)

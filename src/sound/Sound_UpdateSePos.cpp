@@ -3,6 +3,7 @@
 #include "game/libc_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/vfpu_funcs.h"
+
 template <class T> inline T Min(const T &v, const T &hi)
 {
     T r = v;

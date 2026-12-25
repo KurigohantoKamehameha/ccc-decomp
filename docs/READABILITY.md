@@ -22,62 +22,62 @@ While a step is in progress nobody else edits game sources. Library work can go 
 | 4. Globals | Each global declared once, with its real type, in its module's header | 2,124 declarations of 593 globals, 251 with more than one type | done |
 | 5. Vectors | One set of vector types and helpers in `vec.h` and `vec_ops.h` | 348 private helpers | done |
 | 6. Shared numbers | Story flags, character, item, skill and sound ids, script and AI conditions (`name_constants.py`) | 138 uses of 79 story flags; the rest not counted yet | done |
-| 7. One file per module | Join the functions of a module in address order, in a folder per system | 5,758 files; 248 of 305 tried match when joined as they are | open |
+| 7. One file per module | Join the functions of a module in address order, in a folder per system (`join_module.py`) | 5,758 files; 248 of 305 tried match when joined as they are | done |
 
 - **Step 3** also removes `funcs.h` and `protos.h`, the old collections that 995 files still use and that conflict with the real headers.
 - **Steps 4 and 5** leave state methods (`..._method`), strings (`s_...`) and helpers with a different shape in the sources that use them.
 - **Step 6** names only what the code, a string or the game's data proves. The headers are `chara_ids.h`, `se_ids.h`, `story_flags.h`,
-  `story_vars.h`, `ai_conditions.h` and `game_flags.h`. Script operation numbers are left for the packet that owns `ScriptOp`.
-- **Step 7** gives the biggest change for the reader: one function per file is how matching works, not how anybody writes code. Most of
-  the functions that failed the trial should fit once steps 2 to 5 have removed clashing declarations. The tools come first, because
-  `symbols/matches.tsv` and the checks expect one function per file. Start with one small module (`FieldTrigger`: 19 of 19 matched), then `Actor`,
-  then the rest. A function that only matches alone keeps its own file in the module's folder.
+  `story_vars.h`, `ai_conditions.h` and `game_flags.h`. Script operation numbers are left for whoever does `script`.
+- **Step 7** put 5,175 of the 5,755 functions into 398 module files; 580 still have a file of their own next to their module. Most of these
+  match only with their own idea of a struct or a prototype. Once that is cleaned up, `join_module.py --again MODULE` moves them in.
+  `symbols/folders.tsv` says which function belongs where.
+
+What part 1 changed in numbers: 978 game files instead of 5,758, declarations of other functions down from 9,567 to 1,529, and lines over 120
+characters from 3,158 to 83.
 
 ## Part 2: module by module (both)
 
 ### The split
 
-Cut so that both halves have the same amount of work, and at points where few modules are cut in two. Counts are from
-`python3 tools/readability.py` at the start; run it again to see what is left.
+By folder, so nobody has to look up addresses. The two halves add up to 6,361 and 6,278 of the counts below. Counts are from
+`python3 tools/readability.py` at the start of part 2; run it again to see what is left.
 
-#### First half: 08804000-088D4594 (KurigohantoKamehameha)
+#### First half (KurigohantoKamehameha)
 
-| Packet | Range (end not included) | Main modules | Files | types | protos | raw | unnamed | short | long | Status |
-|---|---|---|---|---|---|---|---|---|---|---|
-| P1 | 08804000-0882BDB4 | `LookAt`, `Chara`, `CharaPack`, `Flag`, `CharaData`, `Save`, `Item` | 719 | 187 | 906 | 303 | 270 | 267 | 118 | open |
-| P2 | 0882BDB4-08841F10 | `Battle`, `GameCamera`, `BattleUnit`, `BattleEffectLoader`, `BattleEffect`, `BattleProp`, `EffectBone` | 289 | 153 | 526 | 115 | 38 | 167 | 216 | open |
-| P3 | 08841F10-088714CC | `BattleUnit`, `Battle`, `BattleHud`, `FieldMap`, `BattleCmd`, `CharaId`, `BattleFade` | 435 | 243 | 945 | 99 | 99 | 317 | 417 | open |
-| P4 | 088714CC-08889AAC | `InfoMatrix`, `Gallery`, `EquipMenu`, `ItemMenu`, `InfoMatPop`, `PopupDialog`, `EventUI` | 320 | 194 | 752 | 136 | 204 | 93 | 227 | open |
-| P5 | 08889AAC-088A366C | `Sg`, `NameEntry`, `Osioki`, `MainMenu`, `SaveMenu`, `OptionMenu`, `ScrollBar` | 450 | 191 | 838 | 181 | 166 | 81 | 174 | open |
-| P6 | 088A366C-088BFE20 | `Shop`, `Layout`, `StatusMenu`, `DungeonMenu`, `MenuInput`, `Equip`, `Title` | 459 | 186 | 638 | 86 | 207 | 151 | 191 | open |
-| P7 | 088BFE20-088D4594 | `MyRoom`, `DungeonHud`, `DungeonSelect`, `DayResult`, `Select`, `Minimap`, `Choice` | 294 | 134 | 670 | 262 | 763 | 183 | 213 | open |
+| Folder | Main modules | Files | Functions | Alone | types | protos | raw | unnamed | short | long | Status |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `actor` | `Actor`, `ActorAi`, `ActorAppearance`, `LookAt`, `Player` | 35 | 345 | 20 | 36 | 49 | 90 | 207 | 192 | 3 | open |
+| `battle` | `Battle`, `BattleUnit`, `BattleHud`, `BattleActions`, `Skill` | 126 | 651 | 96 | 333 | 185 | 202 | 59 | 420 | 18 | open |
+| `chara` | `Chara`, `CharaPack`, `CharaData`, parameter tables | 39 | 221 | 19 | 72 | 15 | 124 | 40 | 43 | 1 | open |
+| `dungeon` | `DungeonHud`, `DungeonSelect`, `Minimap`, `DayResult` | 43 | 269 | 23 | 94 | 65 | 257 | 411 | 70 | 5 | open |
+| `event` | `Event`, `EventRes`, `Flag`, `Story` | 30 | 172 | 23 | 25 | 11 | 115 | 67 | 44 | 0 | open |
+| `layout` | `Layout`, `Text`, `Font`, `ScrollBar`, `MenuInput` | 53 | 334 | 28 | 63 | 25 | 113 | 78 | 58 | 1 | open |
+| `math` | `Mat4`, `Vec3`, `Angle`, `Geom`, `Random` | 18 | 88 | 10 | 11 | 5 | 78 | 48 | 74 | 0 | open |
+| `menu` | `MyRoom`, `Shop`, `Osioki`, `Sg`, `NameEntry`, `InfoMatrix` and the other screens | 183 | 1274 | 115 | 474 | 360 | 435 | 936 | 327 | 22 | open |
 
-#### Second half: 088D4594-089A67AC (lepoissonauchocolat)
+#### Second half (lepoissonauchocolat)
 
-| Packet | Range (end not included) | Main modules | Files | types | protos | raw | unnamed | short | long | Status |
-|---|---|---|---|---|---|---|---|---|---|---|
-| P8 | 088D4594-088EFFC0 | `FieldObj`, `Event`, `EventRes`, `Mob`, `Poem`, `Gfx`, `GfxCmd` | 483 | 170 | 516 | 623 | 408 | 311 | 297 | open |
-| P9 | 088EFFC0-0890B0F4 | `Model`, `Shadow`, `Camera`, `Palette`, `TexRef`, `TexBank`, `MaterialAnim` | 339 | 163 | 389 | 117 | 96 | 291 | 231 | open |
-| P10 | 0890B0F4-089194FC | `Sound`, `Movie`, `SeVoice`, `Task`, `BlockHeap`, `MovieVideo`, `MovieAudio` | 358 | 119 | 430 | 393 | 405 | 143 | 175 | open |
-| P11 | 089194FC-08947948 | `ScriptOp`, `RenderTask`, `Emitter`, `ScriptTask`, `Mat4`, `Random`, `Layout` | 341 | 190 | 1323 | 267 | 182 | 611 | 252 | open |
-| P12 | 08947948-08959190 | `Particle`, `Effect`, `Backlog`, `EffectSystem`, `EffectModel`, `ScreenBreak`, `EffectPack` | 365 | 155 | 601 | 264 | 122 | 211 | 220 | open |
-| P13 | 08959190-0896D524 | `BgField`, `Field`, `FieldScene`, `FieldEffect`, `EffectSlots`, `FieldScreen`, `FieldDialog` | 525 | 168 | 911 | 449 | 288 | 247 | 246 | open |
-| P14 | 0896D524-089A67AC | `List`, `CharTable`, `SaveData`, `NameEntry`, `Shop`, `IntRing`, `Crt` | 381 | 58 | 122 | 382 | 223 | 256 | 181 | open |
+| Folder | Main modules | Files | Functions | Alone | types | protos | raw | unnamed | short | long | Status |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `effect` | `Effect`, `Emitter`, `Particle`, `Trail` | 73 | 354 | 39 | 168 | 58 | 261 | 136 | 244 | 9 | open |
+| `field` | `BgField`, `Field`, `FieldObj`, `Collision`, `Treasure` | 87 | 601 | 47 | 223 | 107 | 477 | 400 | 300 | 4 | open |
+| `gfx` | `GameCamera`, `Camera`, `Gfx`, `TexBank`, `Palette`, `Shadow` | 64 | 397 | 29 | 156 | 54 | 154 | 118 | 242 | 12 | open |
+| `model` | `Model`, `Motion`, `Mob`, `MaterialAnim` | 79 | 298 | 55 | 141 | 28 | 51 | 59 | 276 | 4 | open |
+| `script` | `Script`, `ScriptOp`, `ScriptTask` | 21 | 94 | 15 | 69 | 519 | 99 | 59 | 356 | 3 | open |
+| `sound` | `Sound`, `SeVoice`, `Movie`, `Atrac` | 24 | 171 | 11 | 48 | 3 | 161 | 162 | 52 | 0 | open |
+| `system` | `Save`, `Pak`, `File`, `Heap`, `Task`, `Game`, `Item` | 103 | 486 | 50 | 134 | 45 | 336 | 352 | 197 | 1 | open |
 
+- **Alone**: functions that still have their own file.
 - **types**: structs a source defines for itself. **protos**: game functions a source declares itself. **raw**: raw offsets and
   decompiler names. **unnamed**: `func_...`, `D_...` and fields like `f1C`. **short**: one-letter pointer names. **long**: lines over 120
   characters.
-- A module belongs to whoever owns most of its functions, even where a few lie in the other half. Its headers do too.
+- A header belongs to whoever owns the folder of its module.
 - `Actor` had its first pass and shows the style. Its two big AI functions, the bare AI conditions and some short names are still open.
-
-- The counts are from before part 1. Run `readability.py` again when part 1 is done; if the halves are no longer equal, move a packet.
 
 ### Order
 
-- First half: the rest of `Actor` (`Actor_RunAiScript`, `Actor_CheckAiCondition`), then `Battle`, `BattleUnit` and `BattleHud` (P2, P3), `LookAt` and
-  `Chara` (P1), `Layout` and `MenuInput` (P6), then the menus.
-- Second half: `Script` with the `ScriptOp_*` files (P11), `Model`, `Camera` and `Gfx` (P8, P9), `Task` and `RenderTask` (P10, P11), then `BgField`,
-  `FieldObj`, `Event` and the effects.
+- First half: `actor` (`Actor_RunAiScript`, `Actor_CheckAiCondition` first), `battle`, `chara`, `layout`, then `event`, `dungeon`, `menu` and `math`.
+- Second half: `script`, `model` and `gfx`, `system`, then `field`, `effect` and `sound`.
 
 ### Steps for one module
 
@@ -88,9 +88,10 @@ Cut so that both halves have the same amount of work, and at points where few mo
    code proves a meaning.
 4. **Write normal C++.** Raw offsets and tables read by index become structs, casts through `int` go, odd loops become `while` or `for`, and result
    variables that only carry the return value go. Use `rewrite.py` with variants; `insdiff.py` shows what really changed.
-5. **Split what is too long to read** into `inline` helpers with good names, where it still matches.
-6. **Name the module's own flags, modes and states** in its header.
-7. **Read it once more from top to bottom**, format, check, push, and update the Status column.
+5. **Bring in the functions that stayed alone** with `join_module.py --again MODULE`, once they use the shared types.
+6. **Split what is too long to read** into `inline` helpers with good names, where it still matches.
+7. **Name the module's own flags, modes and states** in its header.
+8. **Read it once more from top to bottom**, format, check, push, and update the Status column.
 
 ### When a module is done
 
@@ -116,8 +117,7 @@ commented-out code, and nothing that repeats the code. `guard.py` checks the for
 
 Run these side by side; together they take one to two minutes.
 
-- `python3 tools/verify_changed.py`
-- After a header change: `python3 tools/verify_headers.py game/X.h ...`. With many includers, split it: `--part 0/4`, `--part 1/4` and so on.
+- `python3 tools/verify_changed.py`; it also recompiles every source that includes a changed header. With `--all` it takes a few minutes.
 - `python3 tools/guard.py` and `python3 tools/build.py` (must print OK; it does not compile the C, so it does not replace the others).
 
 ## Working together
@@ -138,7 +138,7 @@ Run these side by side; together they take one to two minutes.
 - The same field name can mean different things: `action` in `Battle` files is not an actor's action id. Limit `name_constants.py` with
   `--files` and read its diff.
 - A whole-file rename of `a` also hits small vector helpers in the same file. Read the diff.
-- Typing a field of a shared struct can break files that relied on the old type, so run `verify_headers.py` before going on.
+- Typing a field of a shared struct can break files that relied on the old type, so run `verify_changed.py` before going on.
 
 ## Left on purpose
 

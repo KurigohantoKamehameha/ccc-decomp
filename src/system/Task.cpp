@@ -48,7 +48,7 @@ static inline void Clear(List<Item *> *l, const HeapTag &tag = HeapTag())
     l->head = NewNode();
 }
 
-extern Task *Task_Ctor(Task *task, int owner)
+Task *Task_Ctor(Task *task, int owner)
 {
     task->vt = Task_vtable;
     Clear(&task->items);
@@ -100,7 +100,7 @@ void Task_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool fo
     }
 }
 
-extern void Task_SetState(ScreenState *state, ScreenStateFunc method, bool force)
+void Task_SetState(ScreenState *state, ScreenStateFunc method, bool force)
 {
     ScreenStateFunc copy, unused;
     unused = method;

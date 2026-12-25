@@ -70,7 +70,6 @@ void Backlog_SetBuffer(Backlog *p0, int p1)
         return;
     }
     Backlog_ClearLines(p0);
-    return;
 }
 
 void Backlog_AddLine(void *arg0, int arg1, int arg2, int arg3)
@@ -144,7 +143,6 @@ void Backlog_Dtor(int param_1, unsigned int param_2)
             Mem_Free((void *)param_1);
         }
     }
-    return;
 }
 
 struct F {
@@ -181,12 +179,12 @@ void Backlog_Push(Backlog *o, int a, int b)
     o->state = 1;
 }
 
-extern void Backlog_Create(void)
+void Backlog_Create(void)
 {
     Backlog_CreateInstance();
 }
 
-extern void Backlog_Destroy(void)
+void Backlog_Destroy(void)
 {
     Backlog_DestroyInstance();
 }
@@ -205,7 +203,6 @@ void Backlog_Add(int p0, int p1, int p2)
         return;
     }
     Backlog_AddLine((void *)r0, p0, p1, p2);
-    return;
 }
 
 void Backlog_EndBlock(int a)

@@ -1,4 +1,5 @@
 struct Motion;
+
 struct Model {
     int a8[0x20];
     int motion;

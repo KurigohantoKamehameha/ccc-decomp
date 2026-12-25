@@ -260,7 +260,6 @@ void StatusMenu_Dtor(int param_1, unsigned int param_2)
             Mem_Free((void *)param_1);
         }
     }
-    return;
 }
 
 void StatusMenu_LoadPack(StatusMenu *menu)
@@ -1036,7 +1035,7 @@ void StatusMenu_StaticInit(void)
 }
 
 extern "C" {
-extern StateOf<StatusMenuParams> *StatusMenuState_Ctor(StateOf<StatusMenuParams> *s)
+StateOf<StatusMenuParams> *StatusMenuState_Ctor(StateOf<StatusMenuParams> *s)
 {
     s->state.current = D_089BB118;
     s->state.previous = D_089BB118;
@@ -1074,7 +1073,7 @@ void StatusMenu_SetStateRef(ScreenState *state, const ScreenStateFunc *method, b
     }
 }
 
-extern void StatusMenu_SetState(ScreenState *state, ScreenStateFunc method, bool force)
+void StatusMenu_SetState(ScreenState *state, ScreenStateFunc method, bool force)
 {
     ScreenStateFunc copy, unused;
     unused = method;

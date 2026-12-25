@@ -101,7 +101,8 @@ void BattleUnit_Update(BattleUnit *unit)
                     case 0x96:
                     case 0x97:
                         Model_SetMaterialAlphaByName((Model *)(&((Base *)unit->actor)->model), (int)s_e_shi_M, c);
-                        Model_SetMaterialAlphaByName((Model *)(&((Base *)unit->actor)->model), (int)s_e_shi_M_IES_CULL_NONE, c);
+                        Model_SetMaterialAlphaByName(
+                            (Model *)(&((Base *)unit->actor)->model), (int)s_e_shi_M_IES_CULL_NONE, c);
                     }
                     break;
                 }

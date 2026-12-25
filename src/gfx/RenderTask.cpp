@@ -21,7 +21,6 @@
 #include "game/vfpu_funcs.h"
 
 extern "C" {
-extern int Layout_GetPartOffset(MobLayout *, int, RenderTask *, float *, float *, float *);
 void Gfx_DrawTiledImage(TexColorVertex *, int, int, int, int, int, float, float);
 void Gfx_DrawPoly(TexColorVertex *, int, int, int, int, int, float, float);
 extern void RenderTask_ApplyCamera(Mat4A *m, RenderTask *b);
@@ -145,7 +144,6 @@ void RenderTask_DrawAll(int param_1)
             iVar2 = iVar2 + 0x1e0;
         } while (iVar3 < *(int *)(param_1 + 0x84));
     }
-    return;
 }
 
 inline void Scale(Mat4A *o, Mat4A *a, Vec4A *v)

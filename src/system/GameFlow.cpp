@@ -48,7 +48,6 @@ void GameFlow_RequestNext(GameFlow *gameFlow)
         return;
     }
     gameFlow->phase = 0x3;
-    return;
 }
 
 void GameFlow_SetLoadState(ScreenState *screenState, int (*fn)(void))
@@ -66,7 +65,6 @@ void GameFlow_CloseLoadState(GameFlow *gameFlow)
         return;
     }
     gameFlow->loadPhase = 0x3;
-    return;
 }
 
 GameFlow *GameFlow_Ctor(GameFlow *gameFlow)

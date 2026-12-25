@@ -3,8 +3,7 @@
 #include "game/psp_funcs.h"
 
 extern "C" {
-typedef struct ScreenFilter
-{
+typedef struct ScreenFilter {
     int enabled;
     int blend;
     unsigned int colors[12];

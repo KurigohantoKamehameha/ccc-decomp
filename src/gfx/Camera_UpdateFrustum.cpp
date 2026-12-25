@@ -71,11 +71,17 @@ extern "C" void Camera_UpdateFrustum(Camera *camera)
     ((Cam *)camera)->v[7] = t;
     for (int i = 0; i < 8; i++)
         Xf(((Cam *)camera)->v[i], &m, ((Cam *)camera)->v[i]);
-    Plane_FromPoints((Plane *)(&((Cam *)camera)->pl[0]), (const Vec3Copy *)(&((Cam *)camera)->v[1]), (const Vec3Copy *)(&((Cam *)camera)->v[0]), (const Vec3Copy *)(&((Cam *)camera)->v[2]));
-    Plane_FromPoints((Plane *)(&((Cam *)camera)->pl[1]), (const Vec3Copy *)(&((Cam *)camera)->v[7]), (const Vec3Copy *)(&((Cam *)camera)->v[6]), (const Vec3Copy *)(&((Cam *)camera)->v[5]));
-    Plane_FromPoints((Plane *)(&((Cam *)camera)->pl[2]), (const Vec3Copy *)(&((Cam *)camera)->v[6]), (const Vec3Copy *)(&((Cam *)camera)->v[2]), (const Vec3Copy *)(&((Cam *)camera)->v[4]));
-    Plane_FromPoints((Plane *)(&((Cam *)camera)->pl[3]), (const Vec3Copy *)(&((Cam *)camera)->v[3]), (const Vec3Copy *)(&((Cam *)camera)->v[7]), (const Vec3Copy *)(&((Cam *)camera)->v[5]));
-    Plane_FromPoints((Plane *)(&((Cam *)camera)->pl[4]), (const Vec3Copy *)(&((Cam *)camera)->v[3]), (const Vec3Copy *)(&((Cam *)camera)->v[2]), (const Vec3Copy *)(&((Cam *)camera)->v[6]));
-    Plane_FromPoints((Plane *)(&((Cam *)camera)->pl[5]), (const Vec3Copy *)(&((Cam *)camera)->v[0]), (const Vec3Copy *)(&((Cam *)camera)->v[1]), (const Vec3Copy *)(&((Cam *)camera)->v[4]));
+    Plane_FromPoints((Plane *)(&((Cam *)camera)->pl[0]), (const Vec3Copy *)(&((Cam *)camera)->v[1]),
+        (const Vec3Copy *)(&((Cam *)camera)->v[0]), (const Vec3Copy *)(&((Cam *)camera)->v[2]));
+    Plane_FromPoints((Plane *)(&((Cam *)camera)->pl[1]), (const Vec3Copy *)(&((Cam *)camera)->v[7]),
+        (const Vec3Copy *)(&((Cam *)camera)->v[6]), (const Vec3Copy *)(&((Cam *)camera)->v[5]));
+    Plane_FromPoints((Plane *)(&((Cam *)camera)->pl[2]), (const Vec3Copy *)(&((Cam *)camera)->v[6]),
+        (const Vec3Copy *)(&((Cam *)camera)->v[2]), (const Vec3Copy *)(&((Cam *)camera)->v[4]));
+    Plane_FromPoints((Plane *)(&((Cam *)camera)->pl[3]), (const Vec3Copy *)(&((Cam *)camera)->v[3]),
+        (const Vec3Copy *)(&((Cam *)camera)->v[7]), (const Vec3Copy *)(&((Cam *)camera)->v[5]));
+    Plane_FromPoints((Plane *)(&((Cam *)camera)->pl[4]), (const Vec3Copy *)(&((Cam *)camera)->v[3]),
+        (const Vec3Copy *)(&((Cam *)camera)->v[2]), (const Vec3Copy *)(&((Cam *)camera)->v[6]));
+    Plane_FromPoints((Plane *)(&((Cam *)camera)->pl[5]), (const Vec3Copy *)(&((Cam *)camera)->v[0]),
+        (const Vec3Copy *)(&((Cam *)camera)->v[1]), (const Vec3Copy *)(&((Cam *)camera)->v[4]));
     ((Cam *)camera)->dirty &= ~0x40;
 }

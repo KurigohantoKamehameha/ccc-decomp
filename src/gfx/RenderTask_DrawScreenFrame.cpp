@@ -55,7 +55,8 @@ int RenderTask_DrawScreenFrame(MobLayout *mobLayout, MobPart *mobPart)
     v[3].y = 269.0f;
     Gfx_DrawPoly(0.0f, 0.0f, v, mobPart->blend, mobPart->flip, -1, layer, mobPart->priority);
     for (i = 0; i < 4; i++) {
-        v[i].color = (((unsigned int)(int)((float)mobPart->color.rgba[3] * 255.0f / 255.0f) << 24) | brdB) | (brdG | brdR);
+        v[i].color =
+            (((unsigned int)(int)((float)mobPart->color.rgba[3] * 255.0f / 255.0f) << 24) | brdB) | (brdG | brdR);
     }
     v[0].x = 0.0f;
     v[0].y = 0.0f;

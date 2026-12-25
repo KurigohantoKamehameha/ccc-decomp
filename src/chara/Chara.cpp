@@ -61,7 +61,6 @@
 #include "game/vfpu_funcs.h"
 
 extern "C" {
-extern MaterialAnim *CharaAnimPaks_Find(CharaAnimPaks *, int);
 extern char *g_ArrayHeaderSize;
 Script *func_0898854C(void *, int, int, Script *(*)(Script *), int);
 Script *__vec_new(void *, int, int, Script *(*)(Script *));
@@ -891,7 +890,7 @@ int Chara_FindIdByName(const char *name)
 
 struct Actor;
 
-extern const Actor *Chara_GetSlot(int i)
+const Actor *Chara_GetSlot(int i)
 {
     if (i >= 0 && (unsigned)i < 256)
         return (const Actor *)&g_CharaNames[i];
@@ -912,7 +911,7 @@ void Chara_SetParamLevel(Actor *actor, int charaId)
     Chara_FillMp(actor, 1, 0);
 }
 
-extern int Chara_GetKind(Actor *actor)
+int Chara_GetKind(Actor *actor)
 {
     CharaId_Kind((int)(actor->charaId));
 }

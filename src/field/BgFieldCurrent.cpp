@@ -61,7 +61,6 @@ void BgField_LoadCurrentFld(int p0, int p1)
         return;
     }
     Field_LoadFld((BgField *)r0, (Actor *)p0, p1);
-    return;
 }
 
 void BgField_UpdateCurrentVisibility(void *a)
@@ -141,7 +140,6 @@ void BgField_SetCurrentModelFlags(int p0, int p1)
         return;
     }
     BgField_SetModelFlags((BgField *)r0, p0, p1);
-    return;
 }
 
 void *BgField_GetLight(void)
@@ -166,7 +164,6 @@ void BgField_SetLightBox(int p0)
         r0->lightBox = p0;
         return;
     }
-    return;
 }
 
 struct S {
@@ -255,7 +252,6 @@ void BgField_SetCurrentModelScroll(int p0, float x0)
         return;
     }
     BgField_SetModelScroll(x0, r0, p0);
-    return;
 }
 
 void BgField_StartCurrentPaletteAnim(int p0, int p1, int p2, int p3, int p4, int p5, float x0)
@@ -265,7 +261,6 @@ void BgField_StartCurrentPaletteAnim(int p0, int p1, int p2, int p3, int p4, int
         return;
     }
     BgField_StartPaletteAnim((BgField *)r0, p0, p1, p2, p3, p4, p5, x0);
-    return;
 }
 
 void BgField_SetCurrentModelFrame(int p0, int p1)
@@ -275,7 +270,6 @@ void BgField_SetCurrentModelFrame(int p0, int p1)
         return;
     }
     BgField_SetModelFrame((BgField *)r0, p0, p1);
-    return;
 }
 
 void BgField_StartCurrentPaletteFade(int p0, int p1, int p2)
@@ -285,7 +279,6 @@ void BgField_StartCurrentPaletteFade(int p0, int p1, int p2)
         return;
     }
     BgField_StartPaletteFade((BgField *)r0, p0, p1, p2);
-    return;
 }
 
 void BgField_DrawCurrentFrontModels(void)

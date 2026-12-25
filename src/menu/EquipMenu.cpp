@@ -212,7 +212,7 @@ struct V {
     struct V2 e[5];
 };
 
-extern void EquipMenu_HideIcons(void *sArg)
+void EquipMenu_HideIcons(void *sArg)
 {
     V *s = (V *)sArg;
     for (int i = 0; i < 5; i++) {
@@ -717,7 +717,7 @@ void EquipMenu_DrawDetail(EquipMenu *equipMenu, EquipParam *equipParam)
 }
 
 extern "C" {
-extern StateOf<EquipMenuParams> *EquipMenuState_Ctor(StateOf<EquipMenuParams> *s)
+StateOf<EquipMenuParams> *EquipMenuState_Ctor(StateOf<EquipMenuParams> *s)
 {
     s->state.current = D_089B50FC;
     s->state.previous = D_089B50FC;

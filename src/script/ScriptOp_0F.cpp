@@ -98,8 +98,8 @@ int *ScriptOp_0F(Script *s)
         u2.y = ((float *)p)[5];
         u3.x = ((float *)p)[6];
         u3.y = ((float *)p)[7];
-        Model_StartUvTween(o, (int)name, p[0], p[1], (Vec2W *)&u1, (Vec2W *)&u2, (Vec2W *)&u3, ((float *)p)[8] * 0.017453292f,
-            ((float *)p)[9] * 0.017453292f, ((float *)p)[10] * 0.017453292f);
+        Model_StartUvTween(o, (int)name, p[0], p[1], (Vec2W *)&u1, (Vec2W *)&u2, (Vec2W *)&u3,
+            ((float *)p)[8] * 0.017453292f, ((float *)p)[9] * 0.017453292f, ((float *)p)[10] * 0.017453292f);
         s->pc += 11;
         break;
     }

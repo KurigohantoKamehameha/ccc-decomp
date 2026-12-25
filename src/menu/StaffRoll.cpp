@@ -294,7 +294,7 @@ void StaffRoll_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bo
     }
 }
 
-extern void StaffRoll_SetState(ScreenState *state, ScreenStateFunc method, bool force)
+void StaffRoll_SetState(ScreenState *state, ScreenStateFunc method, bool force)
 {
     ScreenStateFunc copy, unused;
     unused = method;

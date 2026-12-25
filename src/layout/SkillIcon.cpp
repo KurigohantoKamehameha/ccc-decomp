@@ -207,7 +207,7 @@ void SkillIcon_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bo
     }
 }
 
-extern void SkillIcon_SetState(ScreenState *state, ScreenStateFunc method, bool force)
+void SkillIcon_SetState(ScreenState *state, ScreenStateFunc method, bool force)
 {
     ScreenStateFunc copy, unused;
     unused = method;

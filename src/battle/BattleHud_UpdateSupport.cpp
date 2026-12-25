@@ -214,7 +214,8 @@ extern "C" void BattleHud_UpdateSupport(BattleHudView *battleHud)
                         if (b) {
                             BattleUnit *u = At(b->units, 2);
                             if (u) {
-                                int id = Master_GetEquipSkill(u->actor, battleHud->supportCursor[battleHud->supportKind], 0);
+                                int id =
+                                    Master_GetEquipSkill(u->actor, battleHud->supportCursor[battleHud->supportKind], 0);
                                 if (id != -1 && Skill_TryPayMp(id, u->actor, false) && !Skill_IsBlocked(id)) {
                                     b->Act(1, -1, -1, id);
                                     done = true;
@@ -228,7 +229,8 @@ extern "C" void BattleHud_UpdateSupport(BattleHudView *battleHud)
                         if (Flag_Get(FLAG_ITEMS_LOCKED)) {
                             err = true;
                         } else {
-                            ItemParam *it = (ItemParam *)Item_GetOwnedInCategory(battleHud->supportCursor[battleHud->supportKind], 0, 0);
+                            ItemParam *it = (ItemParam *)Item_GetOwnedInCategory(
+                                battleHud->supportCursor[battleHud->supportKind], 0, 0);
                             if (it) {
                                 BattleView *b = ((BattleView *)Battle_Get());
                                 if (b)
@@ -251,8 +253,8 @@ extern "C" void BattleHud_UpdateSupport(BattleHudView *battleHud)
                     Play(7, true);
             } else {
                 int old = battleHud->supportCursor[battleHud->supportKind];
-                BattleHud_UpdateListCursor(
-                    (void *)battleHud->supportKind, &battleHud->supportCursor[battleHud->supportKind], &battleHud->supportRow[battleHud->supportKind]);
+                BattleHud_UpdateListCursor((void *)battleHud->supportKind,
+                    &battleHud->supportCursor[battleHud->supportKind], &battleHud->supportRow[battleHud->supportKind]);
                 if (battleHud->supportKind == 0) {
                     int rows = Clamp(Battle_CountUnitSkills(0), 0, 6);
                     unsigned int bj = 0;
@@ -262,7 +264,8 @@ extern "C" void BattleHud_UpdateSupport(BattleHudView *battleHud)
                         u = At(b->units, 0);
                     const int act = u ? (int)u->actor : 0;
                     for (int i = 0; i < rows; bj++) {
-                        int top = battleHud->supportCursor[battleHud->supportKind] - battleHud->supportRow[battleHud->supportKind];
+                        int top = battleHud->supportCursor[battleHud->supportKind] -
+                                  battleHud->supportRow[battleHud->supportKind];
                         int id = -1;
                         if (act)
                             id = Chara_GetSkill(act, top + bj, 1, 0);

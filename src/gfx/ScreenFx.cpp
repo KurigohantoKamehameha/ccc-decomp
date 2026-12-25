@@ -10,8 +10,6 @@
 
 extern "C" {
 char *sceGeEdramGetAddr(void);
-extern int FieldScreen_IsFadeDone();
-extern int FieldScreen_IsFieldFadeDone();
 }
 
 struct Vtx {
@@ -272,7 +270,6 @@ void ScreenFx_DrawBloom(ScreenBuffers *screenBuffers, unsigned int param_2, unsi
         (void *)(*(unsigned int *)(param_1 + 4)), 0x200, *(unsigned int *)(param_1 + 0x10), 0x80, 0, 0);
     sceGuSetStatus(4, 0);
     sceGuSetStatus(9, 0);
-    return;
 }
 
 void ScreenFx_DrawShifted(ScreenBuffers *screenBuffers, int dx, int dy)

@@ -93,7 +93,7 @@ void CharaData_Free(CharacterData *data)
 
 struct CharacterData;
 
-extern CharacterData *CharaData_Find(int k)
+CharacterData *CharaData_Find(int k)
 {
     for (DListNode *n = g_CharaDataList.next; n != &g_CharaDataList; n = n->next) {
         int *d = (int *)n->data;

@@ -78,8 +78,6 @@ void func_08988230(void);
 int Pak_Request(const char *, unsigned, int, void *(*)(int, int), void (*)(void *));
 int Pak_PendingCount(void);
 int sceKernelCheckCallback(void);
-void Game_LoadInitData(void);
-void Game_Frame(void);
 }
 
 extern "C" {
@@ -392,7 +390,7 @@ struct Cfg {
 extern "C" {
 extern Cfg D_08B6CE50;
 
-extern void func_0896C9EC(void)
+void func_0896C9EC(void)
 {
     D_08B6CE50.d = 10;
     D_08B6CE50.e = 252;

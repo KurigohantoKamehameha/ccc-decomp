@@ -58,7 +58,8 @@ void Actor_UpdateGround(Actor *actor)
         to = *(Pos3W *)&actor->prevPosition;
         from.y += 0.5f;
         to.y += 0.5f;
-        if (CollisionGroup_RayCast((CollisionGroup *)group, (Vec3WA *)&from, (Vec3WA *)&to, 2, &hit, (Vec3WA *)&normal, 0)) {
+        if (CollisionGroup_RayCast(
+                (CollisionGroup *)group, (Vec3WA *)&from, (Vec3WA *)&to, 2, &hit, (Vec3WA *)&normal, 0)) {
             actor->pos.x = hit.x + normal.x * actor->settings->width;
             actor->pos.z = hit.z + normal.z * actor->settings->width;
             from.x = actor->pos.x;
@@ -77,7 +78,8 @@ void Actor_UpdateGround(Actor *actor)
     for (int i = 0; i < 2; i++) {
         count = 0;
         hit.w = -99999.9f;
-        if (CollisionGroup_SphereCast((CollisionGroup *)group, (Vec3WA *)&from, 2, 1, &hit, (Vec3WA *)&normal, (Vec3WA *)&count, actor->settings->width)) {
+        if (CollisionGroup_SphereCast((CollisionGroup *)group, (Vec3WA *)&from, 2, 1, &hit, (Vec3WA *)&normal,
+                (Vec3WA *)&count, actor->settings->width)) {
             normal *= hit.w;
             from.x += normal.x;
             from.z += normal.z;

@@ -55,7 +55,8 @@ extern "C" void CharaAnimPaks_Load(CharaAnimPaks *charaAnimPaks, void *ar, unsig
     if (pooled)
         charaAnimPaks->rows = NewRows(d.n);
     else
-        charaAnimPaks->rows = func_089884F8(d.n, 0xC, (void (*)(void *))MaterialAnim_Ctor, 0, (void *(*)(unsigned int))CharaAnimPaks_New, 0, 0);
+        charaAnimPaks->rows = func_089884F8(
+            d.n, 0xC, (void (*)(void *))MaterialAnim_Ctor, 0, (void *(*)(unsigned int))CharaAnimPaks_New, 0, 0);
     if (!charaAnimPaks->rows)
         return;
     charaAnimPaks->n = d.n;

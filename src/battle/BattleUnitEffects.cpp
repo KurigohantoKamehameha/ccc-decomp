@@ -416,7 +416,7 @@ inline void Mh2(Pos3W &o, const Pos3W &a, float k)
 }
 
 extern "C" {
-extern M4 BattleUnit_GetEffectMatrix(GetEffectMatrixBattleUnitView *unit, int kind, Pos3W *out)
+M4 BattleUnit_GetEffectMatrix(GetEffectMatrixBattleUnitView *unit, int kind, Pos3W *out)
 {
     M4 m = g_IdentityMatrix;
     if (out) {
@@ -797,7 +797,7 @@ inline bool Has(Group *g, int i, int id)
     return (g[i].flags[word] & (1 << bit)) != 0;
 }
 
-extern int BattleUnit_GetEffects(BattleUnit *unit, int *turns, int *vals, int mode, int id)
+int BattleUnit_GetEffects(BattleUnit *unit, int *turns, int *vals, int mode, int id)
 {
     int n = 0;
     for (int i = 0; i < 2; i++) {

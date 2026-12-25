@@ -105,7 +105,9 @@ int EffectPack_Load(EffectPack *effectPack, void *t, unsigned int b1, unsigned i
                     ((Pack *)effectPack)->effectCount++;
                     break;
                 case 4:
-                    ((Pack *)effectPack)->textures[((Pack *)effectPack)->textureCount] = EffectTexture_New((int)(((Pack *)effectPack)->textures[((Pack *)effectPack)->textureCount]), index, (Texture *)node->data);
+                    ((Pack *)effectPack)->textures[((Pack *)effectPack)->textureCount] =
+                        EffectTexture_New((int)(((Pack *)effectPack)->textures[((Pack *)effectPack)->textureCount]),
+                            index, (Texture *)node->data);
                     index++;
                     ((Pack *)effectPack)->textureCount++;
                     node = NextChunk(node);
@@ -126,7 +128,8 @@ int EffectPack_Load(EffectPack *effectPack, void *t, unsigned int b1, unsigned i
                     break;
                 }
             }
-            if (!((Pack *)effectPack)->effectCount && !((Pack *)effectPack)->textureCount && !((Pack *)effectPack)->modelCount) {
+            if (!((Pack *)effectPack)->effectCount && !((Pack *)effectPack)->textureCount &&
+                !((Pack *)effectPack)->modelCount) {
                 EffectPack_Release((EffectPack *)((Pack *)effectPack));
                 return 0;
             }

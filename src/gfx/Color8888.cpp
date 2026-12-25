@@ -1,7 +1,7 @@
 #include "game/color.h"
 
 extern "C" {
-extern Rgba Color8888_ToGray(Rgba c)
+Rgba Color8888_ToGray(Rgba c)
 {
     if (c.r == 0 && c.g == 0xFF && c.b == 0) {
         *(unsigned int *)&c = 0;
@@ -11,7 +11,7 @@ extern Rgba Color8888_ToGray(Rgba c)
     return c;
 }
 
-extern Rgba Color8888_ToSepia(Rgba c)
+Rgba Color8888_ToSepia(Rgba c)
 {
     if (c.r == 0 && c.g == 0xFF && c.b == 0) {
         *(unsigned int *)&c = 0;

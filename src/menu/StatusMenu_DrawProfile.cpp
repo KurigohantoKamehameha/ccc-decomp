@@ -143,8 +143,8 @@ extern "C" void StatusMenu_DrawProfile(StatusMenu *statusMenu)
     }
     EquipParam *it = (EquipParam *)Equip_GetSlot0();
     if (it) {
-        Layout_DrawTextNamed(
-            statusMenu->lay, g_StatusMenuFont01Part, (Pos2W *)&g_LayoutTextScale, it->name, &Pos2W(-8.0f, 0.0f), 16, 3, -1, 0);
+        Layout_DrawTextNamed(statusMenu->lay, g_StatusMenuFont01Part, (Pos2W *)&g_LayoutTextScale, it->name,
+            &Pos2W(-8.0f, 0.0f), 16, 3, -1, 0);
         statusMenu->s240.flags &= ~g_SurfaceHidden;
     } else {
         Layout_DrawTextNamed(statusMenu->lay, g_StatusMenuFont01Part, (Pos2W *)&g_LayoutTextScale, g_EquipSlotEmptyText,
@@ -163,12 +163,12 @@ extern "C" void StatusMenu_DrawProfile(StatusMenu *statusMenu)
     {
         EquipParam *it = (EquipParam *)Equip_GetSlot1();
         if (it) {
-            Layout_DrawTextNamed(
-                statusMenu->lay, g_StatusMenuFont02Part, (Pos2W *)&g_LayoutTextScale, it->name, &Pos2W(-8.0f, 0.0f), 16, 3, -1, 0);
+            Layout_DrawTextNamed(statusMenu->lay, g_StatusMenuFont02Part, (Pos2W *)&g_LayoutTextScale, it->name,
+                &Pos2W(-8.0f, 0.0f), 16, 3, -1, 0);
             statusMenu->s290.flags &= ~g_SurfaceHidden;
         } else {
-            Layout_DrawTextNamed(statusMenu->lay, g_StatusMenuFont02Part, (Pos2W *)&g_LayoutTextScale, g_EquipSlotEmptyText,
-                &Pos2W(-8.0f, 0.0f), 16, 3, -1, 0);
+            Layout_DrawTextNamed(statusMenu->lay, g_StatusMenuFont02Part, (Pos2W *)&g_LayoutTextScale,
+                g_EquipSlotEmptyText, &Pos2W(-8.0f, 0.0f), 16, 3, -1, 0);
             statusMenu->s290.flags |= g_SurfaceHidden;
         }
     }
@@ -222,7 +222,8 @@ extern "C" void StatusMenu_DrawProfile(StatusMenu *statusMenu)
         {
             Pos2W z;
             Pos2W p(0.0f, 0.0f);
-            Layout_GetPartPos(statusMenu->lay, Layout_FindPart(statusMenu->lay, (int)g_StatusMenuProfileSharNo0004Part), &p);
+            Layout_GetPartPos(
+                statusMenu->lay, Layout_FindPart(statusMenu->lay, (int)g_StatusMenuProfileSharNo0004Part), &p);
             p.x -= D_08A2E270.x * 2.0f;
             p.x += 8.0f;
             p.y += 2.0f;
@@ -272,7 +273,8 @@ extern "C" void StatusMenu_DrawProfile(StatusMenu *statusMenu)
         sel = best;
     } else {
         int k = ServantSkill_Count(0, 1);
-        if (Flag_Get(FLAG_SABER_SKILLS_OPEN) || Flag_Get(FLAG_ARCHER_SKILLS_OPEN) || Flag_Get(FLAG_CASTER_SKILLS_OPEN) || Flag_Get(FLAG_GILGAMESH_SKILLS_OPEN))
+        if (Flag_Get(FLAG_SABER_SKILLS_OPEN) || Flag_Get(FLAG_ARCHER_SKILLS_OPEN) ||
+            Flag_Get(FLAG_CASTER_SKILLS_OPEN) || Flag_Get(FLAG_GILGAMESH_SKILLS_OPEN))
             k--;
         if (n < k) {
             int id = ServantSkill_GetNth(n, 0);

@@ -60,7 +60,6 @@ void MsgDialog_Update(MsgDialog *msgDialog)
         return;
     }
     sceUtilityMsgDialogUpdate(0x2, msgDialog->active);
-    return;
 }
 
 struct MsgDialog;

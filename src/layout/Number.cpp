@@ -56,7 +56,6 @@ void Number_Draw(void *pos, int value, int width, unsigned int align, int color,
     local_20[1] = 20.0;
     Number_DrawEx((int *)g_NumberDigitImages, (Vec2A *)local_20, (Vec2A *)((float *)pos), value, width, align, color,
         layer, prio, 0, 0);
-    return;
 }
 
 void Number_CountDigits(int a)

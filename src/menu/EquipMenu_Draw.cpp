@@ -94,9 +94,9 @@ struct Handler {
 
 extern "C" {
 extern const ScreenStateFunc EquipMenu_UpdateMain_method;
-extern const char *g_EquipMenuFont00Part, *g_EquipMenuEquioIcon00Part, *g_EquipMenuFont03Part,
-    *g_EquipMenuSharX00Part2, *g_EquipMenuSharNo0100Part, *g_EquipMenuEquipIcon03Part, *g_EquipEmptyText,
-    *g_EquipMenuFont01Part, *g_EquipMenuFont02Part, *g_EquipMenuSharNo0600Part, *g_EquipMenuSharNo0601Part;
+extern const char *g_EquipMenuFont00Part, *g_EquipMenuEquioIcon00Part, *g_EquipMenuFont03Part, *g_EquipMenuSharX00Part2,
+    *g_EquipMenuSharNo0100Part, *g_EquipMenuEquipIcon03Part, *g_EquipEmptyText, *g_EquipMenuFont01Part,
+    *g_EquipMenuFont02Part, *g_EquipMenuSharNo0600Part, *g_EquipMenuSharNo0601Part;
 void Layout_DrawTextNamed(
     Layout *, const char *, const Pos2 *, const char *, const Pos2 *, int, int, unsigned int, bool);
 }
@@ -251,14 +251,14 @@ void EquipMenu_Draw(EquipMenuView *menu)
             const char *n0 = g_EquipEmptyText;
             if (e0)
                 n0 = ((char *)&e0->param.name);
-            Layout_DrawTextNamed(&menu->l50, g_EquipMenuFont01Part, (const Pos2 *)&g_LayoutTextScale, n0, &off, 0, 3, 0xFF4C4C06,
-                on ? Tab(d, 0) : false);
+            Layout_DrawTextNamed(&menu->l50, g_EquipMenuFont01Part, (const Pos2 *)&g_LayoutTextScale, n0, &off, 0, 3,
+                0xFF4C4C06, on ? Tab(d, 0) : false);
             EquipEntry *e1 = (EquipEntry *)Equip_GetSlot1();
             const char *n1 = g_EquipEmptyText;
             if (e1)
                 n1 = ((char *)&e1->param.name);
-            Layout_DrawTextNamed(&menu->l50, g_EquipMenuFont02Part, (const Pos2 *)&g_LayoutTextScale, n1, &off, 0, 3, 0xFF4C4C06,
-                on ? Tab(d, 1) : false);
+            Layout_DrawTextNamed(&menu->l50, g_EquipMenuFont02Part, (const Pos2 *)&g_LayoutTextScale, n1, &off, 0, 3,
+                0xFF4C4C06, on ? Tab(d, 1) : false);
             if (d.tab == 0)
                 EquipMenu_DrawDetail((EquipMenu *)menu, (EquipParam *)e0);
             else if (d.tab == 1)

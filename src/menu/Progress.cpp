@@ -204,7 +204,7 @@ void Progress_ReleasePack(Progress *progress)
     Progress_SetState(&progress->state, Progress_Finish_method, 0);
 }
 
-extern void Progress_Finish(Progress *progress)
+void Progress_Finish(Progress *progress)
 {
     unsigned char l0;
     l0 = 1;
@@ -292,7 +292,7 @@ void Progress_SetStateRef(ScreenState *state, const ScreenStateFunc *method, boo
     }
 }
 
-extern void Progress_SetState(ScreenState *state, ScreenStateFunc method, bool force)
+void Progress_SetState(ScreenState *state, ScreenStateFunc method, bool force)
 {
     ScreenStateFunc copy, unused;
     unused = method;

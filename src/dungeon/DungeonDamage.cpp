@@ -73,7 +73,6 @@ void DungeonDamage_Show(Vec3WA *p0, int p1, int p2, int p3, int p4)
         return;
     }
     DungeonDamage_Add((DungeonDamage *)g_DungeonDamage, p0, p1, p2, p3, p4, p2, p3);
-    return;
 }
 
 void DungeonDamage_Dtor(DungeonDamage *dungeonDamage, int f)

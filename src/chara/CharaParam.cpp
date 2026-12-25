@@ -79,7 +79,7 @@ struct H {
     }
 };
 
-extern void CharaParam_SetLevel(int level, int b, CharaParamView *s)
+void CharaParam_SetLevel(int level, int b, CharaParamView *s)
 {
     ServantParam_SetLevel(level, (ServantParam *)b);
     if (s) {
