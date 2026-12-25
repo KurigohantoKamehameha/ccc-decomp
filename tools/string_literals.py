@@ -6,6 +6,7 @@ is the one the game uses. Only plain ASCII text in the read-only data is touched
 
   python3 tools/string_literals.py SRC...
 """
+import glob
 import multiprocessing as mp
 import re
 import sys
@@ -16,7 +17,14 @@ import lmrun
 import matches
 
 RODATA = (0x089A76A0, 0x08A27430)
-DECL = re.compile(r'(?m)^(?:extern )?(?:"C" )?(?:const )?(?:unsigned )?char \*?D_[0-9A-F]{8}[^;\n]*;\n')
+DECL = re.compile(r'(?m)^(?:extern )?(?:"C" )?(?:const )?(?:unsigned )?char \*?D_[0-9A-F]{8}[^;()=]*;\n')
+
+
+def declared_in_headers():
+    names = set()
+    for h in glob.glob(matches.ROOT + '/include/game/*.h'):
+        names.update(re.findall(r'\bD_[0-9A-F]{8}\b', ''.join(DECL.findall(open(h).read()))))
+    return names
 
 
 def text_at(addr):
@@ -52,12 +60,15 @@ def good(name, t, flags):
         return False
 
 
+SHARED = declared_in_headers()
+
+
 def work(src):
     flags = matches.flagset(*matches.load()[src][1:])
     name = src.split('/')[-1].rsplit('.', 1)[0]
     old = t = open(src).read()
     todo = []
-    for n in sorted(set(re.findall(r'\bD_[0-9A-F]{8}\b', ''.join(DECL.findall(t))))):
+    for n in sorted(set(re.findall(r'\bD_[0-9A-F]{8}\b', ''.join(DECL.findall(t)))) | SHARED & set(re.findall(r'\w+', t))):
         lit = text_at(int(n[2:], 16)) if RODATA[0] <= int(n[2:], 16) < RODATA[1] else None
         if lit:
             todo.append((n, lit))
