@@ -4,52 +4,13 @@
 #include "game/effect_funcs.h"
 #include "game/effect_globals.h"
 #include "game/effect_slot.h"
+#include "game/effect_slot_funcs.h"
 #include "game/effect_slots_funcs.h"
 #include "game/effect_slots_globals.h"
 #include "game/effect_system_funcs.h"
 #include "game/event_funcs.h"
 #include "game/field_effect_funcs.h"
 #include "game/file_funcs.h"
-
-extern "C" {
-extern int g_LoadedEffectPacks[1];
-extern int g_LoadedEffectPackCount;
-extern char EffectSlot_Ctor[];
-extern int __vec_new(void *, int, int, void *);
-}
-
-EffectSlot *EffectSlots_Find(Effect *effect)
-{
-    EffectSlot *slot = g_EffectSlots;
-    for (int i = 0; i < 36; i++, slot++) {
-        if ((int)slot->effect == 0)
-            continue;
-        if ((int)slot->effect == (int)effect)
-            return slot;
-    }
-    return 0;
-}
-
-void EffectSlots_Clear(void)
-{
-    int i;
-    EffectSlot *slot;
-    int j;
-    for (i = 0, slot = g_EffectSlots; i < 36; i++, slot++) {
-        if (slot->effect) {
-            Effect_Delete(slot->effect);
-            *slot = EffectSlot();
-        }
-    }
-    for (j = 0; j < g_LoadedEffectPackCount; j++) {
-        if (g_LoadedEffectPacks[j]) {
-            EffectSystem_RemovePack(g_LoadedEffectPacks[j]);
-            File_Free((void *)g_LoadedEffectPacks[j]);
-            g_LoadedEffectPacks[j] = 0;
-        }
-    }
-    g_LoadedEffectPackCount = 0;
-}
 
 void EffectSlots_SpawnAt(int key, Vec3 *position)
 {
@@ -359,7 +320,12 @@ Effect *EffectSlots_FindByKey2(int key)
     return 0;
 }
 
-void EffectSlots_InitGlobal(void)
+void *EffectSlot_Ctor(void *slotArg)
 {
-    __vec_new(&g_EffectSlots, 0x24, 0x10, &EffectSlot_Ctor);
+    EffectSlot *slot = (EffectSlot *)slotArg;
+    slot->id = -1;
+    slot->effect = 0;
+    slot->time = -1.0f;
+    slot->f0C = -1;
+    return slot;
 }

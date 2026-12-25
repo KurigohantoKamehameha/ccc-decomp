@@ -15,8 +15,10 @@
 #include "game/se_globals.h"
 #include "game/se_voice_funcs.h"
 #include "game/se_voice_globals.h"
+#include "game/sound_bank_funcs.h"
 #include "game/sound_bank_globals.h"
 #include "game/sound_funcs.h"
+#include "game/sound_global_funcs.h"
 #include "game/sound_globals.h"
 #include "game/sound_system_funcs.h"
 #include "game/stl.h"
@@ -647,4 +649,29 @@ void Sound_Update(Sound *sound)
 void Sound_PlaySeAt(int p0, int p1, float arg2, float arg3, float arg4, float arg5)
 {
     Sound_PlaySeAtPos((int)g_Sound, p0, (void *)p1, arg2, arg3, arg4, arg5);
+}
+
+int SoundBank_FindByName(int name)
+{
+    int *filePtr;
+    int index;
+
+    index = 0;
+    filePtr = (int *)&g_SoundBankFiles;
+loop_1:
+    if (strcmp((const char *)*filePtr, (const char *)name) != 0) {
+        index += 1;
+        filePtr += 1;
+        if (index >= 0xF1) {
+            return -1;
+        }
+        goto loop_1;
+    }
+    return index;
+}
+
+void SoundGlobal_Dtor(void *p, int flag)
+{
+    if (p && (flag & 1))
+        Mem_Free(p);
 }

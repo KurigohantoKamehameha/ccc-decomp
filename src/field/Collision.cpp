@@ -3,6 +3,8 @@
 #include "game/collision_funcs.h"
 #include "game/d_list_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/part_collision.h"
+#include "game/part_collision_funcs.h"
 #include "game/vec.h"
 
 void Collision_SetEnabled(Collision *collision, unsigned char on)
@@ -98,4 +100,12 @@ void *Collision_SphereCast(
     if (result && out)
         *out = best;
     return result;
+}
+
+PartCollision *PartCollision_Ctor(PartCollision *partCollision)
+{
+    partCollision->owner = 0;
+    partCollision->data = 0;
+    partCollision->collision = 0;
+    return partCollision;
 }

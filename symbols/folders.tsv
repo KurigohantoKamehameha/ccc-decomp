@@ -1,5 +1,25 @@
 # Folder and file of each game function: REGEX of the name, folder, file (default: the part before the first _).
 # The first line that matches wins. tools/join_module.py reads it.
+EffectRef effect EffectHandle
+EffectSlot effect EffectSlots
+EffectType effect EffectTime
+(?:(?:BgPartList|BgAnimPartList)_\w+|BgField_Add(?:Anim)?Part) field BgPartLists
+PartCollision field Collision
+PaletteSlot gfx PaletteList
+TexData gfx TexPack
+MobTask model Mob
+UvAnim model UvAnimData
+ScriptTaskList script ScriptTask
+Sound(?:Bank|Global) sound Sound
+Mutex sound MovieFlags
+(?:Config|SaveConfig|MessageSpeed|PlayTime) system Save
+Money system Inventory
+UseScope system Item
+(?:FileSys|MemFile|Chunk) system File
+ObjFileEntry system ObjFile
+PakListGlobal system Pak
+Size system BlockHeap
+TaskList system Task
 Actor_(?:\w*(?:Look|HeadPos)\w*) actor ActorLookAt
 Actor_(?:\w*(?:Ai[A-Z]|AiStub|AutoBattle|Rule|Script|Respawn|PathDistance|MasterMp|SkillCost|TriggerZone|PartnerGuard|TickCooldown)\w*|UpdateAi|ResetAi|GetReactionAction|GetForcedAction|ApplyAction|ChooseAction|GetMoveAction|FollowPath|SetPath|IsOnPath|IsTargetInView|IsWithinFacingArc|SwapWithPartner) actor ActorAi
 Actor_(?:\w*(?:Costume|Color|Tint|Overlay|Gray|Sepia|Face|Cheek|Blink|Glasses|Hair|Eye|Mouth|HiShape|Accessory|Shape|PartFades|Hands|Weapon|Fade|Texture|Invisible|Shadow)\w*) actor ActorAppearance

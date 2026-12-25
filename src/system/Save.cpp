@@ -15,6 +15,9 @@
 #include "game/level_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/master_param_funcs.h"
+#include "game/message_speed_funcs.h"
+#include "game/play_time_funcs.h"
+#include "game/save_config_funcs.h"
 #include "game/save_funcs.h"
 #include "game/save_globals.h"
 #include "game/servant_param_funcs.h"
@@ -33,6 +36,8 @@ extern int g_SnapshotSkills;
 extern int g_Flags[256];
 extern int g_Vars[256];
 extern const int g_NewGamePlusFlags[258];
+extern const unsigned long long g_PlayTimeStep;
+extern const unsigned long long g_PlayTimeMax;
 }
 
 void Save_SetPlayer(int profile)
@@ -401,4 +406,62 @@ void Save_StartNewGamePlus(void)
     g_Save.playerId = -1;
     g_Save.servantId = -1;
     g_Save.chapter = 3;
+}
+
+void MessageSpeed_GetRates(int *outFirst, int *outSecond)
+{
+    int first = 4, second = 2;
+    switch (g_Save.config.messageSpeed) {
+    case 0:
+        first = 8;
+        second = 4;
+        break;
+    case 1:
+        first = 4;
+        second = 2;
+        break;
+    case 2:
+        first = 2;
+        second = 1;
+        break;
+    case 3:
+        first = 0;
+        second = 0;
+        break;
+    }
+    if (outFirst)
+        *outFirst = first;
+    if (outSecond)
+        *outSecond = second;
+}
+
+void PlayTime_Tick(void)
+{
+    g_Save.playTime += g_PlayTimeStep;
+    if (g_Save.playTime > g_PlayTimeMax)
+        g_Save.playTime = g_PlayTimeMax;
+}
+
+void SaveConfig_SetDefaults(SaveConfig *saveConfig)
+{
+    volatile unsigned int new_var;
+    unsigned long new_var2;
+    int new_var3;
+    new_var2 = 10;
+    new_var3 = 1;
+    new_var = new_var3;
+    saveConfig->messageSpeed = 2;
+    saveConfig->voiceEnabled = new_var3;
+    saveConfig->bgmVolume = 7;
+    saveConfig->voiceVolume = new_var2;
+    saveConfig->cameraReversed = 0;
+    saveConfig->difficulty = new_var;
+    saveConfig->useSavedData = 0;
+}
+
+void Config_SetDefaults(void)
+{
+    SaveConfig config;
+    SaveConfig_SetDefaults(&config);
+    g_Save.config = config;
 }

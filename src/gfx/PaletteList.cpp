@@ -170,3 +170,10 @@ int PaletteList_CopyFromTextures(PaletteList *paletteList, void *entries, int co
     }
     return 1;
 }
+
+PaletteListEntry *PaletteSlot_Ctor(PaletteListEntry *paletteListEntry)
+{
+    paletteListEntry->palette = 0;
+    paletteListEntry->kind = -1;
+    return paletteListEntry;
+}

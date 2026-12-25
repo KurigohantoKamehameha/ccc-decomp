@@ -13,6 +13,7 @@
 #include "game/obj_file_globals.h"
 #include "game/pak_funcs.h"
 #include "game/pak_globals.h"
+#include "game/pak_list_global_funcs.h"
 
 extern "C" {
 extern long long D_089BE708;
@@ -138,4 +139,14 @@ int Pak_Open(const char *name, unsigned int flags, int heap, int create, int rel
 void Pak_ReleaseByName(int name)
 {
     FileTask_Cancel((FileTask *)FileTask_Find(name));
+}
+
+void PakListGlobal_Dtor(int entry, int flag)
+{
+    if (entry != 0) {
+        ListLink_Dtor((ObjFileEntry *)entry, 0);
+        if (flag & 1) {
+            Heap_FreeOrFail(Heap_Get(3), (void *)entry);
+        }
+    }
 }

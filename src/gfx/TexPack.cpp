@@ -4,11 +4,17 @@
 #include "game/palette.h"
 #include "game/palette_funcs.h"
 #include "game/tex_bank.h"
+#include "game/tex_data_funcs.h"
 #include "game/tex_pack_funcs.h"
 #include "game/tex_ref.h"
 #include "game/tex_ref_funcs.h"
 #include "game/texture.h"
+
 extern "C" {
+void *func_0898854C(char *, int, int, TexRef *(*)(TexRef *), int);
+void *__vec_new(void *, int, int, TexRef *(*)(TexRef *));
+}
+
 struct Pal {
     int a[4];
     char *data;
@@ -20,10 +26,6 @@ struct Img {
     Palette *palette;
     TexImage recs[1];
 };
-
-void *func_0898854C(char *, int, int, TexRef *(*)(TexRef *), int);
-void *__vec_new(void *, int, int, TexRef *(*)(TexRef *));
-}
 
 inline TexRef *NewItems(int count)
 {
@@ -126,4 +128,54 @@ void *TexPack_Load(const char *name, ActorTextures *actorTextures, unsigned char
     set->file = packFile;
     set->id = -1;
     return set;
+}
+
+typedef struct A {
+    char p0[0x10];
+    int rel;
+    char p14[0xC];
+} A;
+
+typedef struct B {
+    char p0[0xC];
+    int rel;
+} B;
+
+typedef struct Hdr {
+    int na, nb;
+    int a, b;
+} Hdr;
+
+typedef struct Obj {
+    char p0[0x20];
+    int hdr;
+} Obj;
+
+#define R(p) (p) = (p) ? (p) + (int)&(p) : 0
+
+void TexData_Relocate(void *texData)
+{
+    B *b = 0;
+    int i;
+    Hdr *header;
+    R(((Obj *)texData)->hdr);
+    header = (Hdr *)((Obj *)texData)->hdr;
+    if (header->na) {
+        R(header->a);
+        {
+            A *a = (A *)header->a;
+            for (i = 0; i < header->na; i++)
+                R(a[i].rel);
+        }
+    }
+    if (header->nb) {
+        {
+            header->b = header->b ? header->b + (int)&header->b : 0;
+            b = (B *)header->b;
+            for (i = 0; i < header->nb; i++) {
+                R(b[i].rel);
+                Palette_ClearKeyColor((Palette *)&b[i], 0, 0xFF, 0);
+            }
+        }
+    }
 }

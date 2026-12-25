@@ -1,9 +1,20 @@
 #include "game/effect_globals.h"
 #include "game/effect_time_funcs.h"
+#include "game/effect_type_funcs.h"
 #include "game/particle_globals.h"
 
 extern "C" {
 extern int g_EffectTimeKind;
+}
+
+int EffectType_TicksInPhase(int type, unsigned char phase)
+{
+    int result = 0;
+    if ((type == 3 || type == 0) && phase)
+        result = 1;
+    else if ((type == 1 || type == 2) && !phase)
+        result = 1;
+    return result;
 }
 
 void EffectTime_SetStep(float step)

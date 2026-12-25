@@ -1,5 +1,6 @@
 #include "game/effect_handle_funcs.h"
 #include "game/effect_heap_funcs.h"
+#include "game/effect_ref_funcs.h"
 #include "game/vfpu_funcs.h"
 
 int EffectHandle_New(void)
@@ -15,4 +16,18 @@ void EffectHandle_Free(int handle)
         return;
     }
     EffectHeap_Free((void *)handle);
+}
+
+struct EffectRef {
+    int f0;
+    int f4;
+    int f8;
+};
+
+void EffectRef_Clear(void *effectArg)
+{
+    EffectRef *ref = (EffectRef *)effectArg;
+    ref->f0 = 0;
+    ref->f4 = 0;
+    ref->f8 = 0;
 }

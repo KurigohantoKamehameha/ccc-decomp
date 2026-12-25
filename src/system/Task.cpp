@@ -1,3 +1,4 @@
+#include "game/list_node.h"
 #include "game/mem_funcs.h"
 #include "game/screen_state.h"
 #include "game/task_funcs.h"
@@ -173,4 +174,18 @@ int Task_GetChild(Task *task, int index)
     for (int i = 0; i < index; i++)
         ++iter;
     return (int)*iter;
+}
+
+void TaskList_Clear(ListHead *listHead)
+{
+    struct ListNode *node = listHead->head->next;
+    while (node != listHead->head) {
+        struct ListNode *dead = node;
+        node = node->next;
+        if (dead)
+            Mem_Free(dead);
+    }
+    struct ListNode *head = listHead->head;
+    head->next = head;
+    head->prev = head;
 }

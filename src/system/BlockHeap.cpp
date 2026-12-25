@@ -2,6 +2,12 @@
 #include "game/block_heap_funcs.h"
 #include "game/block_heap_globals.h"
 #include "game/libc_funcs.h"
+#include "game/size_funcs.h"
+
+int Size_Align16OrFail(int size)
+{
+    return (int)BlockHeap_GetBlockSize((char *)size, 0x10);
+}
 
 int BlockHeap_Create(BlockHeap *blockHeap, int size, int isExternal)
 {

@@ -8,6 +8,7 @@
 #include "game/script_funcs.h"
 #include "game/script_task_funcs.h"
 #include "game/script_task_globals.h"
+#include "game/script_task_list_funcs.h"
 #include "game/script_task_list_globals.h"
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
@@ -162,4 +163,13 @@ void ScriptTask_InitGlobal(void)
 {
     ListLink_Init(&g_ScriptTaskList);
     __record_needed_destruction(g_ScriptTaskListDtorRecord);
+}
+
+void ScriptTaskList_Dtor(ScriptTaskLink *list, int flags)
+{
+    if (list) {
+        ListLink_Dtor((ObjFileEntry *)list, 0);
+        if (flags & 1)
+            Mem_Free(list);
+    }
 }
