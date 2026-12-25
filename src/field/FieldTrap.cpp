@@ -15,13 +15,6 @@
 #include "game/sound_globals.h"
 #include "game/vec.h"
 
-extern "C" {
-extern char D_08A211A4[];
-extern char D_08A211AC[];
-extern char D_08A211B4[];
-extern char D_08A211BC[];
-}
-
 void FieldTrap_ShowBlast(Actor *actor)
 {
     Effect *effect = EffectSystem_Create(0x1001001, 1);
@@ -152,10 +145,10 @@ void FieldTrap_SpawnStan(Actor *actor)
         rotation.y = 0.0f;
         rotation.z = 0.0f;
         if (CharaId_GetBase(actor->id) == 0x61) {
-            if (FieldObj_FindScriptEntry(-1, D_08A211A4, &slot, &kind))
+            if (FieldObj_FindScriptEntry(-1, "STAN_B", &slot, &kind))
                 fieldObj = FieldObj_New(g_FieldObjLists[1], slot, kind, &position, &scale, &rotation, 0, 0);
         } else {
-            if (FieldObj_FindScriptEntry(-1, D_08A211AC, &slot, &kind))
+            if (FieldObj_FindScriptEntry(-1, "STAN_S", &slot, &kind))
                 fieldObj = FieldObj_New(g_FieldObjLists[1], slot, kind, &position, &scale, &rotation, 0, 0);
         }
         if (fieldObj)
@@ -177,7 +170,7 @@ void FieldTrap_SpawnPoison(Actor *actor)
     rotation.x = 0.0f;
     rotation.y = 0.0f;
     rotation.z = 0.0f;
-    if (FieldObj_FindScriptEntry(-1, D_08A211B4, &slot, &kind))
+    if (FieldObj_FindScriptEntry(-1, "POISON", &slot, &kind))
         fieldObj = FieldObj_New(g_FieldObjLists[1], slot, kind, &position, &scale, &rotation, 0, 0);
     if (fieldObj)
         fieldObj->actor = actor;
@@ -198,7 +191,7 @@ void FieldTrap_SpawnStanTrap(Actor *actor)
         rotation.x = 0.0f;
         rotation.y = 0.0f;
         rotation.z = 0.0f;
-        if (FieldObj_FindScriptEntry(-1, D_08A211BC, &slot, &kind))
+        if (FieldObj_FindScriptEntry(-1, "STAN_TRAP", &slot, &kind))
             fieldObj = FieldObj_New(g_FieldObjLists[1], slot, kind, &position, &scale, &rotation, 0, 0);
         if (fieldObj)
             fieldObj->actor = actor;

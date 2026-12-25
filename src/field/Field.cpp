@@ -43,32 +43,7 @@
 #include "game/vfpu_funcs.h"
 
 extern "C" {
-extern char D_08A1FBC0[1];
-extern char D_08A1FBD8[1];
-extern char D_08A1FBF0[1];
-extern char D_08A1FC50[];
-extern char D_08A1FC6C[];
-extern char D_08A1FDF0[1];
-extern char D_08A1FE04[1];
-extern char D_08A1FE58[1];
-extern char D_08A1FE5C[1];
-extern char D_08A1FE60[1];
-extern char D_08A1FE64[1];
 extern const char *D_08A2B584[0x1A];
-extern char D_08A1FFC8[1];
-extern char D_08A1FFD8[1];
-extern char D_08A1FFF8[1];
-extern char D_08A2001C[1];
-extern char D_08A20040[1];
-extern char D_08A20064[1];
-extern char D_08A20088[1];
-extern char D_08A200AC[1];
-extern char D_08A20200[];
-extern char D_08A20220[1];
-extern char D_08A20238[1];
-extern char D_08A20250[1];
-extern char D_08A2026C[1];
-extern char D_08A21198[];
 }
 
 void Field_ResetSceneFlags(void)
@@ -100,7 +75,7 @@ int Field_RequestLevelPak(int areaId)
                 return 0;
             bgField->dungeonLevel = level;
             memset(D_08B6CA30, 0, 0x40);
-            sprintf(D_08B6CA30, D_08A1FBC0, level);
+            sprintf(D_08B6CA30, "pack/dungeon_level_%02d", level);
             Pak_Request(D_08B6CA30, 0, -1, 0, 0);
         }
     } else {
@@ -114,7 +89,7 @@ int Field_RequestLevelPak(int areaId)
             if (level == -1)
                 return 0;
             memset(D_08B6CA30, 0, 0x40);
-            sprintf(D_08B6CA30, D_08A1FBD8, level);
+            sprintf(D_08B6CA30, "pack/school_area_%02d", level);
             Pak_Request(D_08B6CA30, 0, -1, 0, 0);
         }
     }
@@ -136,7 +111,7 @@ void Field_ReleaseLevelPak(void)
 {
     char path[0x100];
     memset(path, 0, 0xFF);
-    sprintf(path, D_08A1FBF0, D_08B6CA30);
+    sprintf(path, "%s.pak", D_08B6CA30);
     Pak_ReleaseByName((int)path);
     Pak_Release((int)(path));
 }
@@ -206,9 +181,9 @@ int Field_LoadTexture(int id, int name)
 
 int Field_LoadLists(void)
 {
-    int dirList = (int)File_Load((const char *)(&D_08A1FC50), 0, 0, -1, 0, 0);
+    int dirList = (int)File_Load((const char *)("field_new/FieldLoadList.bin"), 0, 0, -1, 0, 0);
     g_FieldDirList = dirList;
-    int fileList = (int)File_Load((const char *)(&D_08A1FC6C), 0, 0, -1, 0, 0);
+    int fileList = (int)File_Load((const char *)("field_new/FieldLoadListTable.bin"), 0, 0, -1, 0, 0);
     g_FieldFileList = (FieldFileList *)fileList;
     return 0x1;
 }
@@ -228,7 +203,7 @@ void Field_ReleaseLists(void)
 void Field_RequestMapPak(void *t, int areaId)
 {
     char path[0x100];
-    sprintf(path, D_08A1FDF0, areaId);
+    sprintf(path, "pack/field_map_%03d", areaId);
     Pak_Request(path, 0, -1, 0, 0);
 }
 
@@ -238,7 +213,7 @@ void Field_ReleaseMapPak(void *bgFieldArg)
     char path[0x100];
     struct FieldDirectory info;
     char subPath[0x80];
-    sprintf(path, D_08A1FE04, g_GameState.area);
+    sprintf(path, "pack/field_map_%03d.pak", g_GameState.area);
     Pak_ReleaseByName((int)path);
     Pak_Release((int)path);
     FieldDirectory_Ctor(&info);
@@ -259,8 +234,7 @@ unsigned char Field_IsServantName(void *bgFieldArg)
     if (strlen(name) == 0)
         return 0;
     result = 0;
-    if (strstr(name, D_08A1FE58) != 0 || strstr(name, D_08A1FE5C) != 0 || strstr(name, D_08A1FE60) != 0 ||
-        strstr(name, D_08A1FE64) != 0)
+    if (strstr(name, "ner") != 0 || strstr(name, "gil") != 0 || strstr(name, "tam") != 0 || strstr(name, "emi") != 0)
         result = 1;
     return result;
 }
@@ -315,9 +289,9 @@ void Field_LoadFld(BgField *bgField, Actor *actor, int modelId)
     return;
 found:
     index = -1;
-    sprintf(buf1, D_08A1FFC8, g_GameState.area);
+    sprintf(buf1, "field_new/%03d/", g_GameState.area);
     Path_StripExt(match, buf2);
-    sprintf(buf0, D_08A1FFD8, buf1, buf2);
+    sprintf(buf0, "%s%s.fld", buf1, buf2);
     for (int i = 0; i < bgField->modelCount; i++) {
         if (!((Slot *)bgField->partCollisions)[i].data) {
             ((Slot *)bgField->partCollisions)[i].data = CollisionData_Load(buf0, 0);
@@ -358,17 +332,17 @@ void Field_MakeSubMapPakName(FieldMapPack *fieldMapPack, int areaId, char *out, 
         chosen = g_Save.chosenServantCostume;
     if (dir.hasServantVariant) {
         if (area == 0x11)
-            sprintf(out, D_08A1FFF8, areaId, chosen);
+            sprintf(out, "pack/field_map_sub_%03d_ner_%d.pak", areaId, chosen);
         else if (area == 0x12)
-            sprintf(out, D_08A2001C, areaId, chosen);
+            sprintf(out, "pack/field_map_sub_%03d_emi_%d.pak", areaId, chosen);
         else if (area == 0x13)
-            sprintf(out, D_08A20040, areaId, chosen);
+            sprintf(out, "pack/field_map_sub_%03d_tam_%d.pak", areaId, chosen);
         else
-            sprintf(out, D_08A20064, areaId, chosen);
+            sprintf(out, "pack/field_map_sub_%03d_gil_%d.pak", areaId, chosen);
     } else if (dir.hasVarVariant) {
-        sprintf(out, D_08A20088, areaId, Var_Get(VAR_SAKURA_COSTUME));
+        sprintf(out, "pack/field_map_sub_%03d_sak_%d.pak", areaId, Var_Get(VAR_SAKURA_COSTUME));
     } else {
-        sprintf(out, D_08A200AC, areaId);
+        sprintf(out, "pack/field_map_sub_%03d.pak", areaId);
     }
     FieldDirectory_Dtor(&dir, 2);
 }
@@ -431,7 +405,7 @@ void Field_ReleaseMapResources(void)
 
 int Field_LoadParamList(void)
 {
-    int table = (int)File_Load((const char *)(&D_08A20200), 0, 0, -1, 0, 0);
+    int table = (int)File_Load((const char *)("field_new/FieldParamList.bin"), 0, 0, -1, 0, 0);
     g_FieldParamTable = table;
     return 0x1;
 }
@@ -491,7 +465,7 @@ int Field_RequestResidentPak(int areaId)
             if (bgField->residentKind == kind)
                 return 0;
             bgField->residentKind = kind;
-            sprintf(a, D_08A20220);
+            sprintf(a, "pack/dungeon_resident");
             Pak_Request(a, 0, -1, 0, 0);
         }
     } else {
@@ -501,7 +475,7 @@ int Field_RequestResidentPak(int areaId)
             if (bgField->residentKind == kind)
                 return 0;
             bgField->residentKind = kind;
-            sprintf(b, D_08A20238);
+            sprintf(b, "pack/school_resident");
             Pak_Request(b, 0, -1, 0, 0);
         }
     }
@@ -527,9 +501,9 @@ void Field_ReleaseResidentPak(void)
     bgField = (BgField *)BgField_Get();
     if (bgField != 0) {
         if (bgField->residentKind == 1) {
-            sprintf((char *)path, D_08A20250);
+            sprintf((char *)path, "pack/dungeon_resident.pak");
         } else {
-            sprintf((char *)path, D_08A2026C);
+            sprintf((char *)path, "pack/school_resident.pak");
         }
         Pak_ReleaseByName((int)path);
         Pak_Release((int)path);
@@ -1084,7 +1058,7 @@ void Field_PlayEncounterEffect(Actor *actor, Actor *actor2)
     rot.x = 0.0f;
     rot.y = 0.0f;
     rot.z = 0.0f;
-    if (FieldObj_FindScriptEntry(-1, D_08A21198, &i, &j))
+    if (FieldObj_FindScriptEntry(-1, "encounter", &i, &j))
         FieldObj_New(g_FieldObjLists[2], i, j, (Vec3WA *)&pos, &scale, &rot, 0, 0);
     GameCamera_StartShakeEx(g_Camera, 4, 0x5A, 0.0f, 1.25f, 0.875f, 0.875f, 100.0f, 100.0f);
     Field_PlayEncounterEffectStub((X *)actor2, 0);

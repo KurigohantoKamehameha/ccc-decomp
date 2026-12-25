@@ -11,7 +11,7 @@ void Particle_InitModel(Particle *particle, void *arg1)
     int pack;
     void *model;
     particle->state |= 4;
-    pack = (int)(((Effect *)EffectContext_GetEffect())->tracks);
+    pack = (int)(((Effect *)EffectContext_GetEffect())->pack);
     model = particle->model = (void *)EffectPack_CloneModel(pack, particle->texture);
     if (model) {
         EffectModel_ClearVisible((EffectModel *)model);

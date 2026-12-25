@@ -62,10 +62,6 @@ struct Obj {
     static void *operator new(unsigned n) { return Mem_New(n); }
 };
 
-extern "C" {
-extern const char D_089BDBA0[], D_089BDBAC[], D_089BDBB4[], D_089BDBBC[], D_089BDBC4[];
-}
-
 extern "C" char *FieldModel_New(char *name, int n, short flags, unsigned int fl, float f)
 {
     Obj *o = new Obj;
@@ -78,12 +74,12 @@ extern "C" char *FieldModel_New(char *name, int n, short flags, unsigned int fl,
     Model_Load((unsigned int *)o->models, (unsigned int)name, fl | 2, 0);
     Model_SetScale((Model *)o->models, f);
     o->models->used = 0;
-    Model_ShowMesh((Model *)o->models, D_089BDBA0, 0);
+    Model_ShowMesh((Model *)o->models, "brectShape", 0);
     for (int i = 1; i < n; i++) {
         Model_InitFrom((Model *)&o->models[i], (Model *)o->models, 0, 0);
         Model_SetScale((Model *)&o->models[i], f);
         o->models[i].used = 0;
-        Model_ShowMesh((Model *)&o->models[i], D_089BDBA0, 0);
+        Model_ShowMesh((Model *)&o->models[i], "brectShape", 0);
     }
     o->category = -1;
     o->flags = 0;
@@ -93,19 +89,19 @@ extern "C" char *FieldModel_New(char *name, int n, short flags, unsigned int fl,
         char path[32];
         Path_StripExt(name, base);
         if (flags & 1) {
-            sprintf(path, D_089BDBAC, base);
+            sprintf(path, "%s.Imta", base);
             UvAnimData_LoadFile((UvAnimData *)&o->uvAnim, path);
             for (int i = 0; i < n; i++)
                 Model_SetUvAnim((Model *)&o->models[i], (int *)(&o->uvAnim));
         }
         if (flags & 2) {
-            sprintf(path, D_089BDBB4, base);
+            sprintf(path, "%s.Impt", base);
             MaterialAnim_LoadFile((MaterialAnim *)&o->materialAnim, path);
             for (int i = 0; i < n; i++)
                 Model_SetMaterialAnim((Model *)&o->models[i], (MaterialAnim *)&o->materialAnim);
         }
         if (flags & 4) {
-            sprintf(path, D_089BDBBC, base);
+            sprintf(path, "%s.Imm", base);
             Motion_LoadFile((Motion *)&o->motion, path);
             o->motion.w[1] = 0;
             for (int i = 0; i < n; i++) {
@@ -114,7 +110,7 @@ extern "C" char *FieldModel_New(char *name, int n, short flags, unsigned int fl,
             }
         }
         if (flags & 8) {
-            sprintf(path, D_089BDBC4, base);
+            sprintf(path, "%s.Imma", base);
             ColorAnim_Load((ColorAnim *)&o->colorAnim, path);
             for (int i = 0; i < n; i++)
                 Model_SetColorAnim((Model *)&o->models[i], (int)(&o->colorAnim));

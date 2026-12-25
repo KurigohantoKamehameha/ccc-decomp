@@ -25,7 +25,7 @@ typedef struct EffectTrackEntry {
 typedef struct Effect {
     void *data;
     void *list;
-    void *tracks;
+    struct EffectPack *pack;
     float time;
     Mat4 world;
     Mat4 local;

@@ -57,10 +57,6 @@
 #include "game/ui_funcs.h"
 
 extern "C" {
-extern char D_08A20338[];
-extern char D_08A2037C[1];
-extern char D_08A20388[1];
-extern char D_08A203A0[1];
 extern void *__vec_new(void *, int, int, void *);
 extern char s_shab_pay_01[1], s_E_RED_01[1], s_E_RED_02[1];
 }
@@ -385,7 +381,7 @@ void FieldScene_Open(FieldScene *fieldScene)
     T *screenTask = new T(0x20, 1, 1);
     fieldScene->screenTask = screenTask;
     if (screenTask)
-        ScriptTask_LoadFile((ScriptTask *)screenTask, D_08A20338);
+        ScriptTask_LoadFile((ScriptTask *)screenTask, "field_new/main/0000.dat");
 }
 
 int FieldScene_IsOpen(void *arg0)
@@ -505,7 +501,7 @@ void FieldScene_SetEnabled(FieldScene *fieldScene, unsigned char enabled, int sk
                             fieldScene->redEnemyWins++;
                             player->aiEvents |= 0x20000000;
                             hit = 1;
-                        } else if (strcmp(actor->name, D_08A2037C) == 0) {
+                        } else if (strcmp(actor->name, "E_RED_03") == 0) {
                             fieldScene->redEnemyWins++;
                             player->aiEvents |= 0x20000000;
                             hit = 1;
@@ -661,7 +657,7 @@ void FieldScene_Load(Scene *scene, int id)
     scene->pointTable = 0;
     scene->pointNames = 0;
     EffectSystem_Open();
-    sprintf(scriptPath, D_08A20388, id);
+    sprintf(scriptPath, "field_new/%03d/0000.dat", id);
     Path_GetDir(scriptPath, tempPath);
     Path_GetFileName(tempPath, areaStr);
     g_GameState.area = atoi(areaStr);
@@ -709,7 +705,7 @@ void FieldScene_Load(Scene *scene, int id)
         Hunting_LoadAssets();
         DungeonMenu_Open();
         DungeonDamage_Open();
-        TexBank_Load(D_08A203A0, 0x109, 0);
+        TexBank_Load("interface/dungeon/shar_arena.txb", 0x109, 0);
     }
     FieldTrigger_Init();
     ScreenFx_SaveOrRestore(0);

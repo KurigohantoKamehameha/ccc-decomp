@@ -46,7 +46,7 @@ typedef struct ActorTextures {
 } ActorTextures;
 
 typedef struct ActorEffect {
-    int data, list, tracks;
+    int data, list, pack;
 } ActorEffect;
 
 typedef struct ActorSettings {

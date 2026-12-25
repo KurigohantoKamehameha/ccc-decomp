@@ -65,7 +65,7 @@ void EffectList_Update(EffectList *effectList, float dt)
         return;
     for (i = 0; i < effectList->count; i++) {
         struct Effect *effect = &((struct Effect *)effectList->effects)[i];
-        int ok = effect ? (effect->data && effect->list && effect->tracks) : 0;
+        int ok = effect ? (effect->data && effect->list && effect->pack) : 0;
         if (ok)
             Effect_Update(effect, dt);
     }
@@ -74,7 +74,7 @@ void EffectList_Update(EffectList *effectList, float dt)
 struct EffectFlagView {
     void *data;
     void *list;
-    void *tracks;
+    void *pack;
     char pad[0x90 - 12];
     unsigned short lo : 14;
     unsigned short hide : 1;
@@ -89,7 +89,7 @@ void EffectList_DrawFront(EffectList *effectList)
         return;
     for (i = 0; i < effectList->count; i++) {
         EffectFlagView *effect = &((EffectFlagView *)effectList->effects)[i];
-        int ok = effect ? (effect->data && effect->list && effect->tracks) : 0;
+        int ok = effect ? (effect->data && effect->list && effect->pack) : 0;
         if (ok) {
             int hide = effect->hide;
             if (hide == 0)
@@ -105,7 +105,7 @@ void EffectList_DrawBack(EffectList *effectList)
         return;
     for (i = 0; i < effectList->count; i++) {
         EffectFlagView *effect = &((EffectFlagView *)effectList->effects)[i];
-        int ok = effect ? (effect->data && effect->list && effect->tracks) : 0;
+        int ok = effect ? (effect->data && effect->list && effect->pack) : 0;
         if (ok) {
             int hide = effect->hide;
             if (hide == 1)
@@ -121,7 +121,7 @@ void EffectList_DrawOverlay(EffectList *effectList)
         return;
     for (i = 0; i < effectList->count; i++) {
         EffectFlagView *effect = &((EffectFlagView *)effectList->effects)[i];
-        int ok = effect ? (effect->data && effect->list && effect->tracks) : 0;
+        int ok = effect ? (effect->data && effect->list && effect->pack) : 0;
         if (ok && effect->overlay == 1)
             Effect_Draw((Effect *)effect);
     }

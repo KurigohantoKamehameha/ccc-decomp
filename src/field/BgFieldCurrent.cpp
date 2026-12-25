@@ -16,11 +16,6 @@
 #include "game/sound_globals.h"
 #include "game/vec.h"
 
-extern "C" {
-extern char D_08A20174[1];
-extern char D_08A20180[1];
-}
-
 int BgField_IsCurrentServantName(void)
 {
     int r0 = BgField_Get();
@@ -383,7 +378,7 @@ int BgField_CheckWalkable(BgField *bgField, Vec3 *pos, float radius)
             do {
                 if (pos->x >= prop->position.x - radius && pos->x < prop->position.x + radius &&
                     pos->z >= prop->position.z - radius && pos->z < prop->position.z + radius) {
-                    if (!strstr(prop->model->name, D_08A20174)) {
+                    if (!strstr(prop->model->name, "flor_05_a_")) {
                         int flags = prop->flags;
                         if ((flags & 0x2000) && !(flags & 0x10000) && !(flags & 0x40000) && !(flags & 0x80000) &&
                             !(flags & 0x100000) && !(flags & 0x200000) && !(flags & 0x400000) && !(flags & 0x800000))
@@ -409,7 +404,7 @@ int BgField_CheckWalkable(BgField *bgField, Vec3 *pos, float radius)
                 angle = 0.0f;
             else if (angle < -90.0f && angle > -180.0f)
                 angle = -90.0f;
-            if (strstr(res->name, D_08A20180)) {
+            if (strstr(res->name, "stairs_arch")) {
                 if (angle == 0.0f || angle == -180.0f || angle == 180.0f) {
                     minX = door->pos.x - 2.0f;
                     minZ = door->pos.z - 0.5f;

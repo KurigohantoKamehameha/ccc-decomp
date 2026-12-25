@@ -6,7 +6,7 @@
 #include "game/libc_funcs.h"
 
 extern "C" {
-extern char D_08A1FA28[], D_08A1FA2C[], D_08A1FA34[], D_08A1FA3C[];
+extern char D_08A1FA28[];
 void *EffectModel_New(void *, void *, int, int);
 int EffectModel_AddMotion(void *, void *, int, int *);
 int EffectModel_AddTexAnim(void *, void *, int, int *, int);
@@ -28,9 +28,9 @@ static inline char *Ext(EffectPackChunk *chunk)
 static inline void AddData(void *model, EffectPackChunk *chunk, int tagged)
 {
     char *ext = Ext(chunk);
-    if (strcasecmp(ext, D_08A1FA2C) == 0 || strcasecmp(ext, D_08A1FA34) == 0)
+    if (strcasecmp(ext, ".IMM") == 0 || strcasecmp(ext, ".ANM") == 0)
         EffectModel_AddMotion(model, chunk->data, chunk->size - 0x20, 0);
-    else if (strcasecmp(ext, D_08A1FA3C) == 0)
+    else if (strcasecmp(ext, ".IMTA") == 0)
         EffectModel_AddTexAnim(model, chunk->data, chunk->size - 0x20, 0, tagged);
 }
 

@@ -45,44 +45,15 @@
 using namespace vec_ops;
 
 extern "C" {
-extern char D_089BD998[1];
-extern char D_089BD9A0[1];
-extern char D_089BD9B0[1];
-extern char D_089BD9C0[1];
-extern char D_089BD9D0[1];
-extern char D_089BD9E0[1];
-extern char D_089BD9E8[1];
-extern char D_089BD9F8[1];
-extern char D_089BDA08[1];
-extern char D_089BDA18[1];
-extern char D_089BDA34[1];
-extern char D_089BDA40[1];
-extern char D_089BDA4C[1];
-extern char D_089BDA58[1];
-extern char D_089BDA60[1];
-extern char D_089BDA6C[1];
-extern char D_089BDA98[1];
-extern char D_089BDAA4[1];
-extern char D_089BDAB0[1];
-extern char D_089BDABC[1];
-extern char D_089BDB14[];
-extern char D_089BDB1C[];
-extern char D_089BDB28[];
-extern char D_089BDB38[];
 extern const char *D_08A2964C;
-extern char D_089BDB54[];
 extern const char *D_08A29650;
 extern const char *D_08A29654;
-extern char D_089BDB74[];
 extern const char *D_08A29658;
 extern const char *D_08A2965C;
 extern const char *D_08A29660;
 extern const char *D_08A29664;
-extern char D_089BDB7C[];
 extern int D_08A29648;
-extern char D_089BDB98[];
 extern int __vec_delete(void *, int, int, void *, int, int);
-extern const char D_089BDBCC[1];
 extern char D_08A29668[];
 extern void __vec_new(void *, int, int, Script *(*)(Script *));
 extern void __record_needed_destruction(void *);
@@ -327,9 +298,9 @@ void FieldObj_SetDoor(int id, int on)
         for (node = ((FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230))->next;
             node != (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230); node = node->next) {
             FieldObj *fieldObj = node->obj;
-            if ((strcmp(fieldObj->name, D_089BD998) == 0 || strcmp(fieldObj->name, D_089BD9A0) == 0 ||
-                    strcmp(fieldObj->name, D_089BD9B0) == 0 || strcmp(fieldObj->name, D_089BD9C0) == 0 ||
-                    strcmp(fieldObj->name, D_089BD9D0) == 0) &&
+            if ((strcmp(fieldObj->name, "door_00") == 0 || strcmp(fieldObj->name, "switchdoor_b_00") == 0 ||
+                    strcmp(fieldObj->name, "switchdoor_r_00") == 0 || strcmp(fieldObj->name, "switchdoor_y_00") == 0 ||
+                    strcmp(fieldObj->name, "switchdoor_w_00") == 0) &&
                 id == fieldObj->id) {
                 if (on) {
                     Actor *actor = Actor_FindByKind(1);
@@ -349,9 +320,9 @@ void FieldObj_SetDoor(int id, int on)
         for (node = ((FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230))->next;
             node != (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230); node = node->next) {
             FieldObj *fieldObj = node->obj;
-            if ((strcmp(fieldObj->name, D_089BD9E0) == 0 || strcmp(fieldObj->name, D_089BD9E8) == 0 ||
-                    strcmp(fieldObj->name, D_089BD9F8) == 0 || strcmp(fieldObj->name, D_089BDA08) == 0 ||
-                    strcmp(fieldObj->name, D_089BDA18) == 0) &&
+            if ((strcmp(fieldObj->name, "door_01") == 0 || strcmp(fieldObj->name, "switchdoor_b_01") == 0 ||
+                    strcmp(fieldObj->name, "switchdoor_r_01") == 0 || strcmp(fieldObj->name, "switchdoor_y_01") == 0 ||
+                    strcmp(fieldObj->name, "switchdoor_w_01") == 0) &&
                 id == fieldObj->id) {
                 if (on)
                     fieldObj->flags |= 0x20;
@@ -370,7 +341,7 @@ void FieldObj_ToggleShieldLv1(int id, int on)
         FieldObjNode *node;
         for (node = head->next; node != (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230); node = node->next) {
             FieldObj *fieldObj = node->obj;
-            if (strcmp(fieldObj->name, D_089BDA34) == 0 && id == fieldObj->id) {
+            if (strcmp(fieldObj->name, "shield_lv1") == 0 && id == fieldObj->id) {
                 if (on) {
                     fieldObj->flags |= 0x20;
                     Flag_SetShieldLv1(fieldObj->id, 1);
@@ -391,7 +362,7 @@ void FieldObj_ToggleShieldLv2(int id, int on)
         FieldObjNode *node;
         for (node = head->next; node != (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230); node = node->next) {
             FieldObj *fieldObj = node->obj;
-            if (strcmp(fieldObj->name, D_089BDA40) == 0 && id == fieldObj->id) {
+            if (strcmp(fieldObj->name, "shield_lv2") == 0 && id == fieldObj->id) {
                 if (on) {
                     fieldObj->flags |= 0x20;
                     Flag_SetShieldLv2(fieldObj->id, 1);
@@ -412,7 +383,7 @@ void FieldObj_ToggleShieldLv3(int id, int on)
         FieldObjNode *node;
         for (node = head->next; node != (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230); node = node->next) {
             FieldObj *fieldObj = node->obj;
-            if (strcmp(fieldObj->name, D_089BDA4C) == 0 && id == fieldObj->id) {
+            if (strcmp(fieldObj->name, "shield_lv3") == 0 && id == fieldObj->id) {
                 if (on) {
                     fieldObj->flags |= 0x20;
                     Flag_SetShieldLv3(fieldObj->id, 1);
@@ -433,7 +404,7 @@ void FieldObj_ToggleShield(int id, int on)
         FieldObjNode *node;
         for (node = head->next; node != (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230); node = node->next) {
             FieldObj *fieldObj = node->obj;
-            if (strcmp(fieldObj->name, D_089BDA58) == 0 && id == fieldObj->id) {
+            if (strcmp(fieldObj->name, "shield") == 0 && id == fieldObj->id) {
                 if (on) {
                     fieldObj->flags |= 0x20;
                     Flag_SetShield(fieldObj->id, 1);
@@ -455,7 +426,7 @@ void FieldObj_ToggleRaniDoor(int id, int on)
         node = (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230);
         for (node = node->next; node != (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230); node = node->next) {
             fieldObj = node->obj;
-            if (strcmp(fieldObj->name, D_089BDA60) == 0 && id == fieldObj->id) {
+            if (strcmp(fieldObj->name, "door_rani") == 0 && id == fieldObj->id) {
                 if (on) {
                     fieldObj->flags |= 0x20;
                     Flag_SetFloorObject(id, 1);
@@ -477,7 +448,7 @@ void FieldObj_ToggleJinakoDoor(int id, int on)
         head = (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230);
         for (head = head->next; head != (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230); head = head->next) {
             fieldObj = head->obj;
-            if (strcmp(fieldObj->name, D_089BDA6C) == 0 && id == fieldObj->id) {
+            if (strcmp(fieldObj->name, "door_jinako") == 0 && id == fieldObj->id) {
                 if (on) {
                     fieldObj->flags |= 0x20;
                     Flag_SetJinakoDoor(id, 1);
@@ -566,8 +537,8 @@ void FieldObj_SetSwitch(int id, int on)
         FieldObjNode *node;
         for (node = head->next; node != (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230); node = node->next) {
             FieldObj *fieldObj = node->obj;
-            if ((strcmp(fieldObj->name, ((char *)D_089BDA90)) == 0 || strcmp(fieldObj->name, D_089BDA98) == 0 ||
-                    strcmp(fieldObj->name, D_089BDAA4) == 0 || strcmp(fieldObj->name, D_089BDAB0) == 0) &&
+            if ((strcmp(fieldObj->name, ((char *)D_089BDA90)) == 0 || strcmp(fieldObj->name, "switch_r") == 0 ||
+                    strcmp(fieldObj->name, "switch_y") == 0 || strcmp(fieldObj->name, "switch_b") == 0) &&
                 id == fieldObj->id) {
                 if (on) {
                     fieldObj->flags |= 0x20;
@@ -955,7 +926,7 @@ int FieldObj_IsReliefId(int id)
         FieldObjNode *node;
         for (node = head->next; node != (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230); node = node->next) {
             FieldObj *fieldObj = node->obj;
-            if (id == fieldObj->id && strstr(fieldObj->name, D_089BDABC))
+            if (id == fieldObj->id && strstr(fieldObj->name, "relief"))
                 return 1;
         }
     }
@@ -1042,14 +1013,14 @@ void FieldObj_DetachFromActor(const char *name, int id)
 
 int FieldObj_IsTreasure(FieldObj *fieldObj)
 {
-    if (fieldObj && (strcmp(fieldObj->name, D_089BDB14) == 0 || strcmp(fieldObj->name, D_089BDB1C) == 0))
+    if (fieldObj && (strcmp(fieldObj->name, "tresure") == 0 || strcmp(fieldObj->name, "tresure_ccc") == 0))
         return 1;
     return 0;
 }
 
 int FieldObj_IsRareTreasure(FieldObj *fieldObj)
 {
-    if (fieldObj && (strcmp(fieldObj->name, D_089BDB28) == 0 || strcmp(fieldObj->name, D_089BDB38) == 0))
+    if (fieldObj && (strcmp(fieldObj->name, "tresure_rare") == 0 || strcmp(fieldObj->name, "tresure_rare_ccc") == 0))
         return 1;
     return 0;
 }
@@ -1068,7 +1039,7 @@ int FieldObj_IsStairs(FieldObj *fieldObj)
 {
     if (!fieldObj)
         return 0;
-    if (strcmp(fieldObj->name, D_089BDB54) != 0)
+    if (strcmp(fieldObj->name, "stairs_arch") != 0)
         return 0;
     return 1;
 }
@@ -1095,7 +1066,7 @@ int FieldObj_IsRecovery(FieldObj *fieldObj)
 {
     if (!fieldObj)
         return 0;
-    if (strcmp(fieldObj->name, D_089BDB74) != 0)
+    if (strcmp(fieldObj->name, "recover") != 0)
         return 0;
     return 1;
 }
@@ -1142,7 +1113,7 @@ int FieldObj_IsEnemyFlag(FieldObj *fieldObj)
 {
     if (!FieldObj_IsEnemyFlagObj(fieldObj))
         return -1;
-    return atoi(fieldObj->name2 + strlen(D_089BDB7C));
+    return atoi(fieldObj->name2 + strlen("flag_enemy_"));
 }
 
 void FieldObj_Delete(FieldObj *fieldObj)
@@ -1375,7 +1346,7 @@ void FieldObj_IsBarrier(FieldObj *fieldObj)
     if (!(fieldObj->name[0] == 0)) {
         int match1 = (int)strstr((const char *)(&D_089BDAD0), fieldObj->name);
         if (!(match1 != 0)) {
-            int match2 = (int)strstr((const char *)(&D_089BDB98), fieldObj->name);
+            int match2 = (int)strstr((const char *)("gpwall"), fieldObj->name);
             if (!(match2 != 0)) {
                 fieldObj->drawFlags = (fieldObj->drawFlags | 0x4);
             }
@@ -1634,7 +1605,7 @@ void FieldObj_HitActor(FieldObj *fieldObj, Actor *actor)
         return;
     if (actor->kind && !CharaId_IsEnemy(actor->id))
         return;
-    if (strstr(actor->name, D_089BDBCC))
+    if (strstr(actor->name, "E_RED_"))
         return;
     if ((fieldObj->flags & 0x400000) && actor->group)
         return;

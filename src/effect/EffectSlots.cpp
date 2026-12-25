@@ -141,7 +141,7 @@ int EffectSlots_IsEventEffect(void *effect)
     result = 0;
     if (event != 0) {
         hasFile = 0;
-        if (Event_HasEffectFile((Event *)event, *(int *)((Effect *)effect)->tracks) != 0) {
+        if (Event_HasEffectFile((Event *)event, *(int *)((Effect *)effect)->pack) != 0) {
             hasFile = 1;
         }
         result = hasFile;
@@ -326,7 +326,7 @@ Effect *EffectSlots_GetByActor(const char *name, int nth)
 
 static inline bool Effect_IsReady(Effect *effect)
 {
-    return effect->data && effect->list && effect->tracks;
+    return effect->data && effect->list && effect->pack;
 }
 
 void EffectSlots_RemoveFinished(void)

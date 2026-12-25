@@ -809,7 +809,7 @@ void Actor_DeleteEffect(Actor *actor)
 
 inline bool Ready(ActorEffect *p)
 {
-    return p->data && p->list && p->tracks;
+    return p->data && p->list && p->pack;
 }
 
 void Actor_DeleteStepEffects(Actor *actor)
@@ -831,7 +831,7 @@ struct EffectRef {
 
 static inline bool IsAlive(ActorEffect *effect)
 {
-    return effect->data && effect->list && effect->tracks;
+    return effect->data && effect->list && effect->pack;
 }
 
 void Actor_PruneStepEffects(Actor *actor)
@@ -844,21 +844,21 @@ void Actor_PruneStepEffects(Actor *actor)
 
 inline bool Live(ActorEffect *t)
 {
-    return t->data && t->list && t->tracks;
+    return t->data && t->list && t->pack;
 }
 
 inline bool Live7(ActorEffect *u)
 {
     if (!u)
         return false;
-    return u->data && u->list && u->tracks;
+    return u->data && u->list && u->pack;
 }
 
 inline float Time5(ActorEffect *t)
 {
     float f = 0.0f;
     ActorEffect *u = t;
-    bool r = u->data && u->list && u->tracks;
+    bool r = u->data && u->list && u->pack;
     if (r)
         f = Effect_GetMaxLife(t);
     return f;

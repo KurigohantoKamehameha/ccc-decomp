@@ -6,7 +6,7 @@ static inline int Busy(Effect *effect)
 {
     if (!effect)
         return 0;
-    return effect->data && effect->list && effect->tracks;
+    return effect->data && effect->list && effect->pack;
 }
 
 Effect *EffectList_New(EffectList *effectList, int data, int list, int pack, int flag)

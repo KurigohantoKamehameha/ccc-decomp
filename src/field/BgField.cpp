@@ -54,8 +54,6 @@
 #include "game/vec_copy.h"
 
 extern "C" {
-extern char D_08A1FE48[1];
-extern char D_08A1FE4C[1];
 void *__vec_new(void *, int, int, void (*)(void *));
 void __vec_delete(void *, int, int, void *, int, int);
 void Model_Reset(void *);
@@ -171,8 +169,8 @@ void BgField_ReleaseResources(int *areaId)
             char *name = dir.names[i];
             char *ext = Path_GetExt(name);
             int id;
-            if (strcmp(ext, D_08A1FE48) == 0) {
-                Actor_FindByName(D_08A1FE4C);
+            if (strcmp(ext, "mob") == 0) {
+                Actor_FindByName("servant");
             } else if (strcmp(ext, D_08A1FE54) == 0 && strstr(name, D_08A1FE24) != 0) {
                 id = BustTex_FindIdByPath(name);
                 if (id >= 0)

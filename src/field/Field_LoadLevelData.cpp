@@ -27,8 +27,6 @@ struct List8 {
     Item8 **arr;
 };
 
-extern char D_08A1FBF8[];
-extern char D_08A1FC20[];
 extern LevelFile *g_LevelFile;
 extern List8 g_LevelSoundBanks;
 extern List8 g_LevelEffects;
@@ -63,9 +61,9 @@ extern "C" void Field_LoadLevelData(void)
         return;
     memset(buf, 0, 0xFF);
     if (isSub) {
-        sprintf(buf, D_08A1FBF8, id);
+        sprintf(buf, "field_new/cmn/dungeon_level_%02d.bin", id);
     } else {
-        sprintf(buf, D_08A1FC20, id);
+        sprintf(buf, "field_new/cmn/school_area_%02d.bin", id);
     }
     g_LevelFile = (LevelFile *)File_Load(buf, 0, 0, -1, 0, 0);
     if (!g_LevelFile)

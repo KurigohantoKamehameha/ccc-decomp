@@ -18,7 +18,6 @@
 #include "game/model_funcs.h"
 #include "game/particle_funcs.h"
 #include "game/effect_render_globals.h"
-struct Bones;
 
 extern "C" {
 void EffectModel_SetFlag(Model *, unsigned char);

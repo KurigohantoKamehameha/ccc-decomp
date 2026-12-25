@@ -46,10 +46,6 @@ struct SVec {
 extern Pak *g_ResidentFile;
 extern RVec g_ResidentEffects;
 extern SVec g_ResidentSoundBanks;
-extern const char D_08A20288[];
-extern const char D_08A202AC[];
-extern const char D_08A202D0[];
-extern const char D_08A202E0[];
 }
 
 inline void *operator new(unsigned int size)
@@ -71,9 +67,9 @@ inline void Snd::Load(int bankId)
 inline int FindBank(const char *name)
 {
     NamedId table[2];
-    table[0].name = D_08A202D0;
+    table[0].name = "sound/se/zako";
     table[0].id = 0x3E;
-    table[1].name = D_08A202E0;
+    table[1].name = "sound/se/es_school";
     table[1].id = 5;
     int id = -1;
     for (unsigned int i = 0; i < 2; i++) {
@@ -94,9 +90,9 @@ void Field_LoadResident(void)
     int kind = bgField->residentKind;
     memset(path, 0, 0xFF);
     if (kind == 1) {
-        sprintf(path, D_08A20288);
+        sprintf(path, "field_new/cmn/dungeon_resident.bin");
     } else {
-        sprintf(path, D_08A202AC);
+        sprintf(path, "field_new/cmn/school_resident.bin");
     }
     g_ResidentFile = (Pak *)File_Load(path, 0, 0, -1, 0, 0);
     if (!g_ResidentFile)

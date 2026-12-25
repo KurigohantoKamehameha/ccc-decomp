@@ -13,14 +13,6 @@
 #include "game/task_globals.h"
 #include "game/tex_bank_funcs.h"
 
-extern "C" {
-extern char D_089BB9D8[1];
-extern char D_089BB9E8[1];
-extern char D_089BBA0C[1];
-extern char D_089BBA34[1];
-extern char D_089BBA54[];
-}
-
 void AreaRoute_Open(void)
 {
     if (g_AreaRoute != 0) {
@@ -83,7 +75,7 @@ void AreaRoute_RequestPack(AreaRoute *areaRoute)
     areaRoute->state = 0;
     areaRoute->step = 10;
     LoadScreen_SetMode(0);
-    Pak_Request(D_089BB9D8, 0, -1, 0, 0);
+    Pak_Request("pack/arearoute", 0, -1, 0, 0);
 }
 
 void AreaRoute_LoadAssets(AreaRoute *areaRoute)
@@ -93,10 +85,10 @@ void AreaRoute_LoadAssets(AreaRoute *areaRoute)
     pos[0] = 240.0f;
     pos[1] = 136.0f;
     pos[2] = 0.0f;
-    TexBank_Load(D_089BB9E8, 0xFF, 0);
-    LayoutRes_Load(D_089BBA0C, 0x4D, (void *)1);
+    TexBank_Load("interface/arearoute/area_route.txb", 0xFF, 0);
+    LayoutRes_Load("interface/arearoute/area_route_all.dat", 0x4D, (void *)1);
     mode = 0x24;
-    ResTable_Add(D_089BBA34, 0x24);
+    ResTable_Add("interface/arearoute/0000.mob", 0x24);
     Mob_MoveRootParts((Script *)(void *)LayoutRes_Get(0x4D, 1), (const Vec3A *)pos);
     Mob_SetFrame((Script *)(void *)LayoutRes_Get(0x4D, 1), 0xFF);
     Mob_SetPriority((Script *)(void *)LayoutRes_Get(0x4D, 1), 1);
@@ -113,7 +105,7 @@ void AreaRoute_ReleasePack(AreaRoute *areaRoute)
     if (!(((int)areaRoute->mob) == 0)) {
         Mob_Delete((Mob *)areaRoute->mob);
     }
-    Pak_Release((int)(&D_089BBA54));
+    Pak_Release((int)("pack/arearoute.pak"));
 }
 
 void AreaRoute_UpdateStub(AreaRoute *areaRoute)

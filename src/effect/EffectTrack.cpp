@@ -125,6 +125,6 @@ void EffectTrack_Draw(EffectTrack *effectTrack, Effect *effect)
             continue;
         if (effect->color.w == 0.0f && emitter->kind != 5)
             continue;
-        Emitter_Draw(emitter, (int)effect->tracks);
+        Emitter_Draw(emitter, (int)effect->pack);
     }
 }

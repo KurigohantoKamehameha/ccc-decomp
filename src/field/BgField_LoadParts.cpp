@@ -17,7 +17,6 @@ struct Obj {
 };
 
 extern "C" {
-extern const char D_08A2018C[], D_08A20194[], D_08A201A8[], D_08A201B0[], D_08A201C0[], D_08A201C8[], D_08A201D8[];
 int DesignData_GetModelCount(void *);
 char *DesignData_GetModel(void *, int);
 int DesignData_GetModelInstances(void *, int);
@@ -37,7 +36,7 @@ void BgField_LoadParts(BgField *bgField, const char *dir, int arg2)
         return;
     char path[128];
     char base[128];
-    const char *keys[3] = {D_08A2018C, D_08A20194, D_08A201A8};
+    const char *keys[3] = {"flor_ES", "secret_flor_link_", "flor_"};
     int count = DesignData_GetModelCount(((DungeonMap *)bgField->map)->design);
     if (!count)
         return;
@@ -52,10 +51,10 @@ void BgField_LoadParts(BgField *bgField, const char *dir, int arg2)
             instances = 1;
         if (*name) {
             Path_StripExt(name, base);
-            sprintf(path, D_08A201B0, dir, base);
-            if (strstr(name, D_08A201C0)) {
+            sprintf(path, "%s/%s.psp.Im", dir, base);
+            if (strstr(name, "flor")) {
                 int add = 0;
-                if (strstr(name, D_08A201C8)) {
+                if (strstr(name, "flor_corner_01")) {
                     flags |= 2;
                     add = 2;
                 }
@@ -98,7 +97,7 @@ void BgField_LoadParts(BgField *bgField, const char *dir, int arg2)
                         break;
                     }
                 }
-            } else if (strstr(name, D_08A201D8)) {
+            } else if (strstr(name, "stairs")) {
                 models[i] = (Obj *)FieldModel_New(path, instances, flags, 0x10, 0.1f);
                 Setup((models[i])->model, 0xFF);
                 (models[i])->flags |= 1;

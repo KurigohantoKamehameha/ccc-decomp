@@ -230,7 +230,7 @@ void Effect_Release(Effect *effect)
     EffectHandle_Free(effect->skeleton);
     effect->skeleton = 0;
     if (effect->data != 0) {
-        pack = (EffectPack *)effect->tracks;
+        pack = effect->pack;
         if ((int)effect->trackCount > 0) {
             Effect_FreeTracks(effect);
         }
@@ -246,7 +246,7 @@ void Effect_Release(Effect *effect)
 struct EffectSetupView {
     int data;
     int list;
-    int tracks;
+    int pack;
     float time;
     char pad[0x90 - 0x10];
 
@@ -270,7 +270,7 @@ int Effect_Setup(Effect *effect, int data, int list, int id, int flag)
     view->data = data;
     view->time = 0.0f;
     view->list = list;
-    view->tracks = id;
+    view->pack = id;
     view->tag = 0;
     view->flags.all = 0;
     view->flags.f.f7 = func_089560A4(list);

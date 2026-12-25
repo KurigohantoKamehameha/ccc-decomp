@@ -167,13 +167,13 @@ void Emitter_Update(Emitter *emitter, float dt)
                 emitter->time < emitter->endTime || !(emitter->flags2 & 0x20)) {
                 Emitter_UpdateSpawn(emitter);
                 Emitter_UpdateParticles(emitter);
-                Emitter_PrepareDraw(emitter, effect->tracks);
+                Emitter_PrepareDraw(emitter, effect->pack);
                 Emitter_BuildQuads(emitter);
             } else if (emitter->particles.count == 0) {
                 emitter->flags |= 4;
             } else {
                 Emitter_UpdateParticles(emitter);
-                Emitter_PrepareDraw(emitter, effect->tracks);
+                Emitter_PrepareDraw(emitter, effect->pack);
                 Emitter_BuildQuads(emitter);
             }
         }
@@ -277,7 +277,7 @@ void Emitter_GetSpawnBase(Emitter *emitter, Vec3 *out, Vec3 *outOrigin, Particle
             Vec3 tmp;
             if (Mode((Emitter *)EmitterPool_GetParent(emitter->id))) {
                 Particle_GetAttachPos(
-                    particle, &tmp, emitter, (int)effect->tracks, (Model *)(emitter->rate.interval <= 0.0f));
+                    particle, &tmp, emitter, (int)effect->pack, (Model *)(emitter->rate.interval <= 0.0f));
             } else {
                 Vec3 *chosen = !(emitter->rate.interval <= 0.0f) ? &particle->position : &particle->previousPosition;
                 tmp = *chosen;
