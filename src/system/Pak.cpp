@@ -54,17 +54,17 @@ int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(
     FileTask *task;
     if (FileTask_FindByBaseName(name))
         return 1;
-    sprintf(path, D_089BE710, name);
+    sprintf(path, "%s.pak", name);
     if (ObjFile_FindEntry(path))
         return 2;
-    sprintf(path, D_089BE718, name);
+    sprintf(path, "%s.cmp", name);
     node = (ObjFileEntry *)ObjFile_FindEntry(path);
     if (node) {
         void *data;
         int h;
         size = 0;
         data = Lz_Decode((unsigned char *)node->source.data, node->info.size, &size, create, (int)release);
-        sprintf(path, D_089BE710, name);
+        sprintf(path, "%s.pak", name);
         if (create && release)
             flags |= 0x20000;
         h = File_PickHeap(heap, (int)path);
@@ -94,9 +94,9 @@ int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(
             strcpy(task->name, name);
         else if (flags & 0x10) {
             task->flags |= 4;
-            sprintf(task->name, D_089BE718, name);
+            sprintf(task->name, "%s.cmp", name);
         } else {
-            sprintf(task->name, D_089BE710, name);
+            sprintf(task->name, "%s.pak", name);
             task->flags |= 0x80;
         }
         task->heap = File_PickHeap(heap, (int)task->name);
@@ -113,13 +113,13 @@ int Pak_Open(const char *name, unsigned int flags, int heap, int create, int rel
     ObjFileEntry *entry;
     int data;
     int heapUsed;
-    sprintf(path, D_089BE718, name);
+    sprintf(path, "%s.cmp", name);
     entry = (ObjFileEntry *)ObjFile_FindEntry(path);
     if (entry) {
         size = 0;
         data = (int)Lz_Decode(
             (unsigned char *)entry->source.data, entry->info.size, &size, (void *(*)(int, int))create, release);
-        sprintf(path, D_089BE710, name);
+        sprintf(path, "%s.pak", name);
         if (create && release)
             flags |= 0x20000;
         entry = (ObjFileEntry *)ObjFile_FindEntry(path);

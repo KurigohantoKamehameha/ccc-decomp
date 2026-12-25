@@ -43,7 +43,7 @@ void FileSys_Init(void)
     config.maxFiles = 4;
     config.maxPath = 0x80;
     func_0896DDD4(&config, &size);
-    D_08B6C450 = Heap_NewOrFail(Heap_Get(3), size, 3, 0x10, D_089BE6B8, 0x6C);
+    D_08B6C450 = Heap_NewOrFail(Heap_Get(3), size, 3, 0x10, "p:/Game2/Fate/Fate/IePSPlib/System/ielib_objf.cpp", 0x6C);
     func_0896DF80(&config, D_08B6C450, size);
     D_08B6C458 = scePowerRegisterCallback(-1, func_08979D34());
     Binder_Init();

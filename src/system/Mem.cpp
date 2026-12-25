@@ -12,12 +12,12 @@ void Mem_InitHeaps(void)
 
 void *Mem_New(unsigned int size)
 {
-    return Heap_NewOrFail(Heap_Get(3), size, 2, 0x10, D_089BE000, 0x9D);
+    return Heap_NewOrFail(Heap_Get(3), size, 2, 0x10, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", 0x9D);
 }
 
 void *Mem_NewArray(unsigned int size)
 {
-    return Heap_NewOrFail(Heap_Get(3), size, 2, 0x10, D_089BE000, 0x9D);
+    return Heap_NewOrFail(Heap_Get(3), size, 2, 0x10, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", 0x9D);
 }
 
 void Mem_Free(void *ptr)

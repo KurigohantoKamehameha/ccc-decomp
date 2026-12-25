@@ -62,9 +62,11 @@ ObjFileEntry *ObjFile_CreateEntry(const char *name, int mode, unsigned int flags
     ObjFileEntry *entry = 0;
     void *mem;
     if (flags & 4)
-        mem = Heap_NewTaggedOrFail(Heap_Get(3), sizeof(ObjFileEntry), 2, 0x10, D_089BE6B8, 0x223);
+        mem = Heap_NewTaggedOrFail(
+            Heap_Get(3), sizeof(ObjFileEntry), 2, 0x10, "p:/Game2/Fate/Fate/IePSPlib/System/ielib_objf.cpp", 0x223);
     else
-        mem = Heap_NewOrFail(Heap_Get(3), sizeof(ObjFileEntry), 2, 0x10, D_089BE6B8, 0x223);
+        mem = Heap_NewOrFail(
+            Heap_Get(3), sizeof(ObjFileEntry), 2, 0x10, "p:/Game2/Fate/Fate/IePSPlib/System/ielib_objf.cpp", 0x223);
     {
         void *node = mem;
         if (node) {
@@ -87,9 +89,11 @@ ObjFileEntry *ObjFile_CreateBufferEntry(const char *name, int mode, unsigned int
     ObjFileEntry *entry = 0;
     void *mem;
     if (flags & 4)
-        mem = Heap_NewTaggedOrFail(Heap_Get(3), sizeof(ObjFileEntry), 2, 0x10, D_089BE6B8, 0x23C);
+        mem = Heap_NewTaggedOrFail(
+            Heap_Get(3), sizeof(ObjFileEntry), 2, 0x10, "p:/Game2/Fate/Fate/IePSPlib/System/ielib_objf.cpp", 0x23C);
     else
-        mem = Heap_NewOrFail(Heap_Get(3), sizeof(ObjFileEntry), 2, 0x10, D_089BE6B8, 0x23C);
+        mem = Heap_NewOrFail(
+            Heap_Get(3), sizeof(ObjFileEntry), 2, 0x10, "p:/Game2/Fate/Fate/IePSPlib/System/ielib_objf.cpp", 0x23C);
     {
         void *node = mem;
         if (node) {
@@ -114,9 +118,11 @@ ObjFileEntry *ObjFile_CreatePackEntry(const char *name, void *data, unsigned int
     ObjFileEntry *n;
     int bytes;
     if (flags & 4)
-        n = (ObjFileEntry *)Heap_NewTaggedOrFail(Heap_Get(3), sizeof(ObjFileEntry), 2, 16, D_089BE6B8, 0x25D);
+        n = (ObjFileEntry *)Heap_NewTaggedOrFail(
+            Heap_Get(3), sizeof(ObjFileEntry), 2, 16, "p:/Game2/Fate/Fate/IePSPlib/System/ielib_objf.cpp", 0x25D);
     else
-        n = (ObjFileEntry *)Heap_NewOrFail(Heap_Get(3), sizeof(ObjFileEntry), 2, 16, D_089BE6B8, 0x25D);
+        n = (ObjFileEntry *)Heap_NewOrFail(
+            Heap_Get(3), sizeof(ObjFileEntry), 2, 16, "p:/Game2/Fate/Fate/IePSPlib/System/ielib_objf.cpp", 0x25D);
     {
         ObjFileEntry *entryPtr = n;
         if (entryPtr) {
@@ -139,9 +145,11 @@ ObjFileEntry *ObjFile_CreatePackEntry(const char *name, void *data, unsigned int
     if ((flags & 0x20000) && create && release)
         n->packRefs = (int *)create(bytes, 16);
     else if (flags & 4)
-        n->packRefs = (int *)Heap_NewTaggedOrFail(Heap_Get(heap), bytes, 3, 16, D_089BE6B8, 0x27C);
+        n->packRefs = (int *)Heap_NewTaggedOrFail(
+            Heap_Get(heap), bytes, 3, 16, "p:/Game2/Fate/Fate/IePSPlib/System/ielib_objf.cpp", 0x27C);
     else
-        n->packRefs = (int *)Heap_NewOrFail(Heap_Get(heap), bytes, 3, 16, D_089BE6B8, 0x284);
+        n->packRefs = (int *)Heap_NewOrFail(
+            Heap_Get(heap), bytes, 3, 16, "p:/Game2/Fate/Fate/IePSPlib/System/ielib_objf.cpp", 0x284);
     memset(n->packRefs, 0, bytes);
     strcpy(n->name, name);
     ListLink_InsertAfter((ListLink *)&g_ObjFileList, (ListLink *)n);
@@ -172,9 +180,11 @@ ObjFileEntry *ObjFile_ResetPackRefs(ObjFileEntry *objFileEntry, int u, void *dat
     if ((flags & 0x20000) && create && release)
         objFileEntry->packRefs = (int *)create(bytes, 16);
     else if (flags & 4)
-        objFileEntry->packRefs = (int *)Heap_NewTaggedOrFail(Heap_Get(heap), bytes, 3, 16, D_089BE6B8, 0x2B6);
+        objFileEntry->packRefs = (int *)Heap_NewTaggedOrFail(
+            Heap_Get(heap), bytes, 3, 16, "p:/Game2/Fate/Fate/IePSPlib/System/ielib_objf.cpp", 0x2B6);
     else
-        objFileEntry->packRefs = (int *)Heap_NewOrFail(Heap_Get(heap), bytes, 3, 16, D_089BE6B8, 0x2BE);
+        objFileEntry->packRefs = (int *)Heap_NewOrFail(
+            Heap_Get(heap), bytes, 3, 16, "p:/Game2/Fate/Fate/IePSPlib/System/ielib_objf.cpp", 0x2BE);
     memset(objFileEntry->packRefs, 0, bytes);
     return objFileEntry;
 }

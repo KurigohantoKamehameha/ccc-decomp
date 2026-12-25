@@ -124,12 +124,14 @@ void Model_ClearMotions(Model *model)
 
 void *Model_NewMemoryOrFail(Model *model, unsigned int size)
 {
-    return Heap_NewOrFail(Heap_Get(3), size, 0x23, 0x10, D_089BE520, 0x382);
+    return Heap_NewOrFail(
+        Heap_Get(3), size, 0x23, 0x10, "p:/Game2/Fate/Fate/IePSPlib/Graphic/3D/IePSPModel.cpp", 0x382);
 }
 
 void *Model_NewTaggedMemoryOrFail(Model *model, unsigned int size)
 {
-    return Heap_NewTaggedOrFail(Heap_Get(3), size, 0x23, 0x10, D_089BE520, 0x38F);
+    return Heap_NewTaggedOrFail(
+        Heap_Get(3), size, 0x23, 0x10, "p:/Game2/Fate/Fate/IePSPlib/Graphic/3D/IePSPModel.cpp", 0x38F);
 }
 
 void Model_FreeMemory(Model *unused, void *ptr)

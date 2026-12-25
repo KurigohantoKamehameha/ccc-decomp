@@ -69,7 +69,7 @@ int Install_SetMessage(int name, unsigned char off)
 int Install_OpenDiscDns(void)
 {
     Binder *binder = Binder_Get();
-    const char *name = D_089BE5C0;
+    const char *name = "disc0:/PSP_GAME/INSDIR/GAME.DNS";
     int result = -1;
     if (binder->bindState != 1)
         result = func_08970620(binder->binder, 0, name, binder->work, binder->workSize, &binder->bindId);
@@ -80,7 +80,7 @@ int Install_OpenSavedDns(void)
 {
     Binder *binder = Binder_Get();
     const char *path = "ms0:/psp/SAVEDATA/NPJH50505USERID/GAME.DNS";
-    const char *name = D_089BE5C0;
+    const char *name = "disc0:/PSP_GAME/INSDIR/GAME.DNS";
     int z0 = 0;
     int z1 = 0;
     int result = -1;

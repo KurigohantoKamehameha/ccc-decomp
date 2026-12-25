@@ -55,8 +55,8 @@ void Binder_Init(void)
     Binder *binder = Binder_Get();
     int a = 0;
     int c = 0;
-    char *name1 = D_089BE5C0;
-    char *name2 = D_089BE5C0;
+    char *name1 = "disc0:/PSP_GAME/INSDIR/GAME.DNS";
+    char *name2 = "disc0:/PSP_GAME/INSDIR/GAME.DNS";
     func_0897A1B0(Dns_SetKey, ".DNS");
     func_089701E4(a, name1, c, name2, &size);
     work =

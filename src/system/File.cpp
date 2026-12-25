@@ -34,16 +34,18 @@ void *File_LoadDirect(const char *path, int flags, int *outSize, int heap, void 
     int state;
     char buf[256];
     void *buffer;
-    sprintf(buf, D_089BE6EC, path);
+    sprintf(buf, "%s", path);
     if (Binder_GetFileSize((int)buf, (int)&size)) {
         return 0;
     }
     if ((flags & 0x20000) && get && put)
         buffer = get((unsigned int)size, 0x10);
     else if (flags & 4)
-        buffer = Heap_NewTaggedOrFail(Heap_Get(heap), (unsigned int)size, 3, 0x10, D_089BE6B8, 0xFF);
+        buffer = Heap_NewTaggedOrFail(
+            Heap_Get(heap), (unsigned int)size, 3, 0x10, "p:/Game2/Fate/Fate/IePSPlib/System/ielib_objf.cpp", 0xFF);
     else
-        buffer = Heap_NewOrFail(Heap_Get(heap), (unsigned int)size, 3, 0x10, D_089BE6B8, 0x107);
+        buffer = Heap_NewOrFail(
+            Heap_Get(heap), (unsigned int)size, 3, 0x10, "p:/Game2/Fate/Fate/IePSPlib/System/ielib_objf.cpp", 0x107);
     Binder_LoadFile((void *)g_FileLoader, (int)buf, 0, size, (int)buffer, size);
     for (;;) {
         func_0897C300((void *)g_FileLoader, &state);
@@ -125,7 +127,7 @@ int File_ReadAsync(int fd, const char *name, int buffer, int offset, unsigned in
     char buf[256];
     long long readSize;
     int state;
-    sprintf(buf, D_089BE6EC, name);
+    sprintf(buf, "%s", name);
     if (Binder_LoadFile((void *)fd, (int)buf, offset, size, buffer, size))
         return -1;
     if (!wait)

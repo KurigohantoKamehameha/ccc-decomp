@@ -20,9 +20,9 @@ void SaveData_InitParams(int *saveDialog, void *params)
     ((SaveDataParams *)params)->size = 0x600;
     ((SaveDataParams *)params)->overwriteMode = 1;
     strcpy(((SaveDataParams *)params)->gameName, &D_08A1D084);
-    strcpy(((SaveDataParams *)params)->saveName, (int *)&D_08A1D03C);
-    ((SaveDataParams *)params)->saveNameList = &D_08A1C858;
-    strcpy(((SaveDataParams *)params)->fileName, (int *)&D_08A1D090);
+    strcpy(((SaveDataParams *)params)->saveName, (int *)"SYSTEM");
+    ((SaveDataParams *)params)->saveNameList = "DATA00";
+    strcpy(((SaveDataParams *)params)->fileName, (int *)"SECURE.BIN");
     ((SaveDataParams *)params)->dataBuf = (void *)*saveDialog;
     ((SaveDataParams *)params)->dataBufSize = 0x67418;
     ((SaveDataParams *)params)->dataSize = 0x67418;

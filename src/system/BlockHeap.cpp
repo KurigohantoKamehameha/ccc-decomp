@@ -66,7 +66,7 @@ void *BlockHeap_NewFront(BlockHeap *blockHeap, int size0, int unit, const char *
             int len = strlen(file);
             if (len > 16)
                 len = 16;
-            sprintf(block->name, D_089BE6A0, &file[strlen(file) - len], line, size0);
+            sprintf(block->name, "%s(%d): %dbyte\n", &file[strlen(file) - len], line, size0);
             blockHeap->current = block;
             int offset = (((int)block + unit + 87) & -unit) - (int)block - 88;
             char *ptr = (char *)block + offset + 88;
@@ -115,7 +115,7 @@ void *BlockHeap_NewBack(BlockHeap *blockHeap, int size0, int unit, const char *f
             int len = strlen(file);
             if (len > 16)
                 len = 16;
-            sprintf(block->name, D_089BE6A0, &file[strlen(file) - len], line, size0);
+            sprintf(block->name, "%s(%d): %dbyte\n", &file[strlen(file) - len], line, size0);
             int offset = (((int)block + unit + 87) & -unit) - (int)block - 88;
             char *ptr = (char *)block + offset + 88;
             ptr[-4] = offset;

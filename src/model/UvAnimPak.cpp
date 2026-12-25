@@ -28,7 +28,7 @@ struct UvAnimPakNew : UvAnimPak {
 inline void *New(unsigned size)
 {
     unsigned n = size;
-    return Heap_NewOrFail(Heap_Get(3), n, 0x25, 0x10, D_089BE4A0, 0x9D);
+    return Heap_NewOrFail(Heap_Get(3), n, 0x25, 0x10, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", 0x9D);
 }
 
 inline UvAnimPakEntry *NewPool(int c)

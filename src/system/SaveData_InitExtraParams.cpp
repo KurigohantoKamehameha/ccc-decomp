@@ -19,9 +19,9 @@ void SaveData_InitExtraParams(SaveDialog *saveDialog, void *paramsArg, int mode)
     params->size = 0x600;
     params->overwriteMode = 1;
     strcpy(params->gameName, "NPJH50247");
-    strcpy(params->saveName, D_08A1D03C);
-    params->saveNameList = D_08A1C858;
-    strcpy(params->fileName, D_08A1D090);
+    strcpy(params->saveName, "SYSTEM");
+    params->saveNameList = "DATA00";
+    strcpy(params->fileName, "SECURE.BIN");
     strcpy(params->title, D_08A29A54);
     params->parentalLevel = '\x05';
     memcpy(params->key, &D_08A1C848, 0x10);

@@ -5,8 +5,9 @@
 void *Heap3_NewTagged(int size, int tagged)
 {
     if (tagged)
-        return Heap_NewTaggedOrFail(Heap_Get(3), size, 2, 0x10, D_089BE000, 0x9E);
-    return Heap_NewOrFail(Heap_Get(3), size, 2, 0x10, D_089BE000, 0x9D);
+        return Heap_NewTaggedOrFail(
+            Heap_Get(3), size, 2, 0x10, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", 0x9E);
+    return Heap_NewOrFail(Heap_Get(3), size, 2, 0x10, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", 0x9D);
 }
 
 static inline void *New(int size, const char *file, int tagged)
@@ -18,7 +19,7 @@ static inline void *New(int size, const char *file, int tagged)
 
 void *Heap3_NewArrayTagged(int size, int tagged)
 {
-    return New(size, D_089BE000, tagged);
+    return New(size, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", tagged);
 }
 
 void Heap3_Delete(void *ptr)
