@@ -50,29 +50,24 @@ done:
     return result;
 }
 
-struct Sync {
-    int flag;
-    void *buf;
-};
-
 template <class T> struct R {
     T *p;
 
     R(T *q) : p(q) {}
 };
 
-int MovieSync_Release(Sync *sync)
+int MovieSync_Release(Sync *syncArg)
 {
     int result = 0;
-    void *buf = sync->buf;
+    void *buf = ((MovieSync *)syncArg)->buffer;
     if (buf != 0) {
-        R<Sync> holder(sync);
+        R<MovieSync> holder((MovieSync *)syncArg);
         MovieFlags_Release((MovieFlags *)buf);
-        Heap_FreeOrFail(Heap_Get(3), holder.p->buf);
-        sync = holder.p;
-        sync->buf = 0;
+        Heap_FreeOrFail(Heap_Get(3), holder.p->buffer);
+        syncArg = (Sync *)holder.p;
+        ((MovieSync *)syncArg)->buffer = 0;
     }
-    sceKernelDeleteEventFlag(sync->flag);
+    sceKernelDeleteEventFlag(((MovieSync *)syncArg)->flag);
     return result;
 }
 

@@ -10,11 +10,11 @@ extern int sceKernelUnlockMutex(int, int);
 int MovieFlags_Release(MovieFlags *movieFlags)
 {
     int result = 0;
-    if (((int *)movieFlags)[0] > 0) {
-        sceKernelDeleteMutex(((int *)movieFlags)[0]);
-        ((int *)movieFlags)[0] = 0;
+    if (movieFlags->mutex > 0) {
+        sceKernelDeleteMutex(movieFlags->mutex);
+        movieFlags->mutex = 0;
     }
-    ((int *)movieFlags)[1] = 0;
+    movieFlags->flags = 0;
     return result;
 }
 
@@ -32,7 +32,7 @@ int MovieFlags_Set(void *movieFlags, int flags)
     int result;
     result = 0;
     MovieFlags_Lock((MovieFlags *)movieFlags);
-    *((int *)(((signed char *)movieFlags) + 4)) = (int)((*((int *)(((signed char *)movieFlags) + 4))) | flags);
+    ((MovieFlags *)movieFlags)->flags |= flags;
     MovieFlags_Unlock((MovieFlags *)movieFlags);
     return result;
 }

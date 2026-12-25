@@ -98,25 +98,19 @@ void Sound_StopNote(int id, int fadeFrames)
     }
 }
 
-typedef struct Th Th;
-
-struct Th {
-    int id;
-};
-
 int Sound_StartThread(void)
 {
     int created;
     int id;
-    struct Th *thread;
+    SeVoices *voices;
     g_SeVoiceThreadRunning = 1;
     created = sceKernelCreateThread(D_089BE8AC, (int (*)(unsigned int, void *))SeVoice_ThreadMain, 0x11, 0x1000, 0, 0);
-    thread = (Th *)g_SeVoices;
-    thread->id = created;
-    if (thread->id < 0) {
+    voices = (SeVoices *)g_SeVoices;
+    voices->thread = created;
+    if (voices->thread < 0) {
         return -1;
     }
-    id = thread->id;
+    id = voices->thread;
     if (sceKernelStartThread(id, 0, 0)) {
         return -1;
     }
@@ -129,36 +123,19 @@ typedef struct Node {
     int data;
 } Node;
 
-typedef struct CtorSound {
-    Node *list;
-    char channels[0x80];
-    int fades[8];
-    char banks[0x3C4];
-    char voiceIds[0xCBD8];
-    char voiceTimes[0xCBD8];
-    char pad[0x19C60 - 0x19C18];
-    unsigned char bgmVolume;
-    unsigned char seVolume;
-    char pad2[2];
-    int index;
-    char pad3[0x19C80 - 0x19C68];
-    void *vt;
-} CtorSound;
-
-Sound *Sound_Ctor(Sound *soundArg)
+Sound *Sound_Ctor(Sound *sound)
 {
-    CtorSound *sound = (CtorSound *)soundArg;
     Node *node;
 
-    sound->vt = Sound_vtable;
-    sound->list = 0;
+    sound->vtable = Sound_vtable;
+    sound->bankList = 0;
     node = (Node *)Mem_New(sizeof(Node));
     node->next = node;
     node->prev = node;
-    sound->list = node;
+    sound->bankList = node;
     bzero(sound->channels, sizeof(sound->channels));
     {
-        int *p = sound->fades;
+        int *p = (int *)sound->fades;
         p[0] = 0;
         p[1] = 0;
         p[2] = 0;
@@ -174,9 +151,9 @@ Sound *Sound_Ctor(Sound *soundArg)
     sound->bgmVolume = 10;
     sound->seVolume = 10;
     sound->index = 0;
-    g_Sound = (Sound *)sound;
-    Sound_Init((SoundView *)sound);
-    return (Sound *)sound;
+    g_Sound = sound;
+    Sound_Init(sound);
+    return sound;
 }
 
 void Sound_Dtor(Sound *sound, int flag)
@@ -346,61 +323,37 @@ void Sound_StopStream(Sound *sound)
 void Sound_StopVoiceById(int sound, int id, int fadeFrames)
 {
     if (Sound_IsVoicePlaying((Sound *)sound, id) != 0) {
-        Sound_StopVoice((Sound *)sound, (*(int *)((char *)((sound + (id * 4))) + 0x468)), fadeFrames);
+        Sound_StopVoice((Sound *)sound, ((Sound *)sound)->voiceIds[id], fadeFrames);
     }
 }
-
-typedef struct Ch {
-    int state;
-    float t;
-    float rate;
-    int pad;
-} Ch;
-
-typedef struct Bank {
-    int pad[9];
-    int id;
-    int pad2[6];
-} Bank;
-
-typedef union Snd {
-    Bank bank[8];
-
-    struct {
-        char pad[0x84];
-        Ch ch[8];
-    } c;
-} Snd;
 
 void Sound_StopVoice(Sound *sound, int channel, int fadeFrames)
 {
-    Snd *s = (Snd *)sound;
-    if (Sound_IsStreamPlaying((Sound *)s, channel)) {
+    if (Sound_IsStreamPlaying(sound, channel)) {
         if (fadeFrames == 0) {
             Sound_StopAt3(channel);
-            s->bank[channel].id = -1;
+            sound->channels[channel].voiceId = -1;
         } else {
-            s->c.ch[channel].state = 1;
-            s->c.ch[channel].t = 0.0f;
-            s->c.ch[channel].rate = 1.0f / (float)fadeFrames;
+            sound->fades[channel].mode = 1;
+            sound->fades[channel].value = 0.0f;
+            sound->fades[channel].step = 1.0f / (float)fadeFrames;
         }
     }
 }
 
-void Sound_SetStreamVolume(int sound, int channel, int fadeFrames, int volume)
+void Sound_SetStreamVolume(int soundArg, int channel, int fadeFrames, int volume)
 {
-    void *fade;
-    if ((Sound_IsStreamPlaying((Sound *)sound, channel) != 0) &&
-        ((fade = (void *)(sound + (channel * 0x10)), (*((int *)(((signed char *)fade) + 0x84))) == 2))) {
+    Sound *sound = (Sound *)soundArg;
+    if (Sound_IsStreamPlaying(sound, channel) != 0 && sound->fades[channel].mode == 2) {
         if (1) {
         }
-        if (!(fadeFrames != 0)) {
-            Sound_ApplyStreamVolume((Sound *)sound, channel, volume);
+        if (fadeFrames == 0) {
+            Sound_ApplyStreamVolume(sound, channel, volume);
         } else {
-            *((int *)(((signed char *)fade) + 0x84)) = 3;
-            *((float *)(((signed char *)fade) + 0x88)) = 0.0f;
-            *((float *)(((signed char *)fade) + 0x8C)) = (float)(1.0f / ((float)fadeFrames));
-            *((int *)(((signed char *)fade) + 0x90)) = (int)(((float)volume) * 0.25f);
+            sound->fades[channel].mode = 3;
+            sound->fades[channel].value = 0.0f;
+            sound->fades[channel].step = 1.0f / (float)fadeFrames;
+            sound->fades[channel].target = (int)((float)volume * 0.25f);
         }
     }
 }
@@ -478,20 +431,11 @@ int Sound_ReleaseAllBanks(Sound *sound)
     return result;
 }
 
-struct Elem {
-    char pad[0x40];
-};
-
-struct Owner {
-    int f0;
-    Elem e[2];
-};
-
 struct Holder {
-    Elem *p;
+    Atrac *p;
     int i;
 
-    Holder(Elem *a, int b)
+    Holder(Atrac *a, int b)
     {
         i = b;
         p = a;
@@ -500,12 +444,11 @@ struct Holder {
 
 void Sound_CloseStreams(Sound *sound)
 {
-    Owner *owner = (Owner *)sound;
     int i = 0;
-    Elem *element = owner->e;
+    Atrac *element = sound->channels;
     do {
         Holder h(element, i);
-        Atrac_CloseFile((Atrac *)h.p);
+        Atrac_CloseFile(h.p);
         i = h.i;
         element = h.p;
         i++;
@@ -543,50 +486,25 @@ void Sound_SetVoiceLevel(Sound *sound, unsigned char level)
         At3_SetVolume(1, (int)(sound->channels[1].volume * (sound->seVolume / 10.0f)));
 }
 
-struct Chan {
-    char pad00[0x14];
-    int f10;
-    int atracId;
-    char pad1C[8];
-    int voiceId;
-    char pad28[0x18];
-};
-
-struct SoundView {
-    struct Chan ch[2];
-    int pad80;
-    struct SoundFade fade[2];
-    int notes[0xF1];
-    int ids[0x32F6];
-    int times[0x32F6];
-    char pad[0x19C68 - 0xD040 - 0x32F6 * 4];
-    int queueDelay;
-    int queuedSe;
-    char queuedSingle;
-    int queuedFade;
-    int queuedVolume;
-    int queuedPan;
-};
-
-void Sound_Init(SoundView *sound)
+void Sound_Init(Sound *sound)
 {
     int i;
     SoundSystem_Init();
     List_ClearNoFail_089A51C0((ListHead *)sound);
     for (i = 0; i < 2; i++) {
-        sound->ch[i].f10 = -1;
-        sound->ch[i].atracId = -1;
-        sound->ch[i].voiceId = -1;
+        sound->channels[i].f10 = -1;
+        sound->channels[i].atracId = -1;
+        sound->channels[i].voiceId = -1;
         g_SoundChannelStarted[i] = 0;
-        sound->fade[i].mode = 2;
-        sound->fade[i].value = 0.0f;
-        sound->fade[i].step = 0.0f;
+        sound->fades[i].mode = 2;
+        sound->fades[i].value = 0.0f;
+        sound->fades[i].step = 0.0f;
     }
     for (int j = 0; j < 0xF1; j++)
-        sound->notes[j] = -1;
+        sound->banks[j] = -1;
     for (int k = 0; k < 0x32F6; k++) {
-        sound->ids[k] = -1;
-        sound->times[k] = 0;
+        sound->voiceIds[k] = -1;
+        sound->voiceTimes[k] = 0;
     }
     sound->queueDelay = -1;
     sound->queuedSe = -1;

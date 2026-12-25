@@ -13,6 +13,7 @@ typedef struct MovieAudio {
     int bufferCount;
     int bufferSize;
     int sync;
+    int lastTime;
 } MovieAudio;
 
 #endif

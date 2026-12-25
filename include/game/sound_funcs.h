@@ -19,7 +19,7 @@ void Sound_FadeSeVolume(Sound *s, void *ch, int vol, int arg);
 int Sound_FreeBank(Sound *s, int i);
 int Sound_GetAt3State(int a);
 int Sound_GetStopTimeAt3(int i);
-void Sound_Init(SoundView *s);
+void Sound_Init(Sound *s);
 int Sound_IsChannelStarted(void *o, int i);
 int Sound_IsStreamPlaying(Sound *sound, int x);
 int Sound_IsVoicePlaying(Sound *o, int i);

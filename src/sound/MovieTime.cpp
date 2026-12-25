@@ -48,18 +48,13 @@ int MovieTime_Reset(MovieTime *movieTime)
     return 0;
 }
 
-struct O {
-    int a, b;
-    void *buf;
-};
-
 int MovieTime_Release(void *movieTimeArg)
 {
-    O *movieTime = (O *)movieTimeArg;
-    if (movieTime->buf) {
-        R<O> r(movieTime);
-        Heap_FreeOrFail(Heap_Get(3), r.p->buf);
-        r.p->buf = 0;
+    MovieTime *movieTime = (MovieTime *)movieTimeArg;
+    if (movieTime->buffer) {
+        R<MovieTime> r(movieTime);
+        Heap_FreeOrFail(Heap_Get(3), r.p->buffer);
+        r.p->buffer = 0;
     }
     return 0;
 }
@@ -74,25 +69,22 @@ int MovieTime_ClearRing(MovieTime *movieTime)
 
 unsigned int MovieTime_Push(MovieTime *movieTime, int time)
 {
-    int param_1 = (int)movieTime;
-    unsigned int result;
-    result = 0;
-    if (time == (-1)) {
-        time = (*((int *)(param_1 + 0x1c))) + g_MovieFrameTicks;
+    unsigned int result = 0;
+    if (time == -1) {
+        time = movieTime->time + g_MovieFrameTicks;
     }
-    *((int *)(param_1 + 0x1c)) = time;
-    *((int *)((*((int *)(param_1 + 8))) + (2 * ((*((int *)(param_1 + 0xc))) * 2)))) = time;
-    *((int *)(param_1 + 0x14)) = (*((int *)(param_1 + 0x14))) + 1;
-    *((int *)(param_1 + 0xc)) = ((*((int *)(param_1 + 0xc))) + 1) % (*((int *)(param_1 + 0x18)));
+    movieTime->time = time;
+    movieTime->buffer[movieTime->writeIndex] = time;
+    movieTime->count++;
+    movieTime->writeIndex = (movieTime->writeIndex + 1) % movieTime->capacity;
     return result;
 }
 
 int MovieTime_Pop(MovieTime *movieTime, unsigned int *outTime)
 {
-    int param_1 = (int)movieTime;
-    *outTime = *(unsigned int *)(*(int *)(param_1 + 8) + *(int *)(param_1 + 0x10) * 4);
-    *(int *)(param_1 + 0x14) = *(int *)(param_1 + 0x14) + -1;
-    *(int *)(param_1 + 0x10) = (*(int *)(param_1 + 0x10) + 1) % *(int *)(param_1 + 0x18);
+    *outTime = movieTime->buffer[movieTime->readIndex];
+    movieTime->count--;
+    movieTime->readIndex = (movieTime->readIndex + 1) % movieTime->capacity;
     int result = 0;
     return result;
 }

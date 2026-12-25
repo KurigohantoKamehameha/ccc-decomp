@@ -507,25 +507,38 @@ fail:
     return -1;
 }
 
+typedef struct MovieAu {
+    int f0;
+    int pts;
+} MovieAu;
+
+typedef struct MovieStreamPair {
+    void *videoStream;
+    MovieAu *videoAu;
+    void *audioStream;
+    MovieAu *audioAu;
+} MovieStreamPair;
+
 int Movie_DecodeAudio(unsigned int mpeg, int stream, int time, int isFirst)
 {
     int result;
     unsigned char attr[4];
     unsigned int buffer;
 
-    result = MovieAudio_GetFreeCount((MovieAudio *)(*(unsigned int *)(time + 4)));
+    result = MovieAudio_GetFreeCount((MovieAudio *)((MovieTime *)time)->audio);
     if (result == 0) {
         result = 1;
     } else {
-        result = sceMpegGetAtracAu(mpeg, *(unsigned int *)(stream + 8), *(unsigned int *)(stream + 0xc), attr);
+        result = sceMpegGetAtracAu(mpeg, (unsigned int)((MovieStreamPair *)stream)->audioStream,
+            (unsigned int)((MovieStreamPair *)stream)->audioAu, attr);
         if (result == 0) {
-            MovieAudio_GetWriteBuffer((void *)(*(unsigned int *)(time + 4)), &buffer);
-            result = sceMpegAtracDecode(mpeg, *(unsigned int *)(stream + 0xc), buffer, isFirst);
+            MovieAudio_GetWriteBuffer((void *)((MovieTime *)time)->audio, &buffer);
+            result = sceMpegAtracDecode(mpeg, (unsigned int)((MovieStreamPair *)stream)->audioAu, buffer, isFirst);
             if (result == 0) {
-                MovieAudio_SetTime(*(unsigned int *)(time + 4), *(unsigned int *)(*(int *)(stream + 0xc) + 4));
+                MovieAudio_SetTime(((MovieTime *)time)->audio, ((MovieStreamPair *)stream)->audioAu->pts);
                 result = 0;
                 if (isFirst == 0) {
-                    MovieAudio_Push((unsigned int *)(*(unsigned int *)(time + 4)));
+                    MovieAudio_Push((unsigned int *)((MovieTime *)time)->audio);
                     result = 0;
                 }
             }
@@ -533,16 +546,6 @@ int Movie_DecodeAudio(unsigned int mpeg, int stream, int time, int isFirst)
     }
     return result;
 }
-
-typedef struct Au {
-    int f0;
-    int pts;
-} Au;
-
-typedef struct Stream {
-    void *stream;
-    Au *au;
-} Stream;
 
 typedef struct Detail {
     int f0;
@@ -553,8 +556,8 @@ typedef struct Detail {
 } Detail;
 
 extern "C" {
-int sceMpegGetAvcAu(void *mpeg, void *a, Au *au, int *attr);
-int sceMpegAvcDecodeYCbCr(void *mpeg, Au *au, int *buf, int *init);
+int sceMpegGetAvcAu(void *mpeg, void *a, MovieAu *au, int *attr);
+int sceMpegAvcDecodeYCbCr(void *mpeg, MovieAu *au, int *buf, int *init);
 int sceMpegAvcDecodeDetail(void *mpeg, Detail *d);
 }
 
@@ -568,10 +571,11 @@ int Movie_DecodeVideo(void *mpeg, void *stream, MovieTime *movieTime)
     int result;
     if (MovieVideo_GetFreeCount((MovieVideo *)movieTime->video) == 0) {
         result = 1;
-    } else if ((result = sceMpegGetAvcAu(mpeg, ((Stream *)stream)->stream, ((Stream *)stream)->au, &attr)) == 0) {
+    } else if ((result = sceMpegGetAvcAu(mpeg, ((MovieStreamPair *)stream)->videoStream,
+                    ((MovieStreamPair *)stream)->videoAu, &attr)) == 0) {
         MovieVideo_GetWriteBuffer((void *)movieTime->video, (unsigned int *)&buf);
         g_MovieDecodeTarget = buf;
-        result = sceMpegAvcDecodeYCbCr(mpeg, ((Stream *)stream)->au, &g_MovieDecodeTarget, &init);
+        result = sceMpegAvcDecodeYCbCr(mpeg, ((MovieStreamPair *)stream)->videoAu, &g_MovieDecodeTarget, &init);
         if (result == 0) {
             if (init != 0) {
                 result = sceMpegAvcDecodeDetail(mpeg, &detail);
@@ -579,7 +583,7 @@ int Movie_DecodeVideo(void *mpeg, void *stream, MovieTime *movieTime)
                     goto end;
             }
             MovieVideo_SetWindow((MovieVideo *)movieTime->video, detail.w, detail.h);
-            MovieTime_Push(movieTime, ((Stream *)stream)->au->pts);
+            MovieTime_Push(movieTime, ((MovieStreamPair *)stream)->videoAu->pts);
             result = 0;
             if (init == 1) {
                 MovieTime_Pop(movieTime, (unsigned int *)&time);

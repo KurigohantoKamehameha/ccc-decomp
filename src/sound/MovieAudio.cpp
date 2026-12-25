@@ -6,6 +6,7 @@
 #include "game/movie_globals.h"
 #include "game/movie_playback.h"
 #include "game/movie_sync_funcs.h"
+#include "game/movie_time.h"
 
 extern "C" {
 int sceKernelDeleteSema(int);
@@ -59,61 +60,48 @@ int MovieAudio_Release(MovieAudio *movieAudio)
     return 0;
 }
 
-void MovieAudio_GetWriteBuffer(void *movieAudio, unsigned int *outBuffer)
+void MovieAudio_GetWriteBuffer(void *movieAudioArg, unsigned int *outBuffer)
 {
-    int freeCount;
-    freeCount = MovieAudio_GetFreeCount((MovieAudio *)movieAudio);
+    MovieAudio *movieAudio = (MovieAudio *)movieAudioArg;
+    int freeCount = MovieAudio_GetFreeCount(movieAudio);
     if (!(freeCount < 1)) {
-        *outBuffer =
-            *((unsigned int *)((*((int *)(((int)movieAudio) + 4))) + ((*((int *)(((int)movieAudio) + 0xc))) * 4)));
+        *outBuffer = ((unsigned int *)movieAudio->buffers)[movieAudio->writeIndex];
     } else {
-        goto dummy_label_317092;
-    dummy_label_317092:;
+        goto zero;
+    zero:;
         *outBuffer = 0;
     }
-    goto dummy_label_379181;
-dummy_label_379181:;
+    goto end;
+end:;
 }
 
-unsigned int MovieAudio_SetTime(int movieAudio, int time)
+unsigned int MovieAudio_SetTime(int movieAudioArg, int time)
 {
-    unsigned int result;
-    result = 0;
-    if (time == (-1)) {
-        time = (*((int *)(movieAudio + 0x24))) + g_MovieAudioTicks;
+    unsigned int result = 0;
+    MovieAudio *movieAudio = (MovieAudio *)movieAudioArg;
+    if (time == -1) {
+        time = movieAudio->lastTime + g_MovieAudioTicks;
     }
-    *((int *)(movieAudio + 0x24)) = time;
-    *((int *)((*((int *)(movieAudio + 8))) + ((*((int *)(movieAudio + 0xc))) * 4))) = time;
+    movieAudio->lastTime = time;
+    ((int *)movieAudio->times)[movieAudio->writeIndex] = time;
     return result;
 }
-
-struct S2;
-struct S3;
-
-struct S2 {
-    int times[1];
-};
-
-struct S3 {
-    int value;
-};
 
 int MovieAudio_GetTime(MovieAudio *movieAudio, int *outTime)
 {
-    S3 *timeOut = (S3 *)outTime;
     int result;
-    timeOut->value = ((S2 *)movieAudio->times)->times[movieAudio->readIndex];
-    result = 0x0;
+    *outTime = ((int *)movieAudio->times)[movieAudio->readIndex];
+    result = 0;
     return result;
 }
 
-int MovieAudio_Push(unsigned int *movieAudio)
+int MovieAudio_Push(unsigned int *movieAudioArg)
 {
-    sceKernelWaitSema((*(int *)((char *)movieAudio + 0)), 1, 0);
-    (*(int *)((char *)movieAudio + 0x14)) = (int)((*(int *)((char *)movieAudio + 0x14)) + 1);
-    sceKernelSignalSema((*(int *)((char *)movieAudio + 0)), 1);
-    (*(int *)((char *)movieAudio + 0xC)) =
-        (int)((int)((*(int *)((char *)movieAudio + 0xC)) + 1) % (int)(*(int *)((char *)movieAudio + 0x18)));
+    MovieAudio *movieAudio = (MovieAudio *)movieAudioArg;
+    sceKernelWaitSema(movieAudio->sema, 1, 0);
+    movieAudio->filledCount++;
+    sceKernelSignalSema(movieAudio->sema, 1);
+    movieAudio->writeIndex = (movieAudio->writeIndex + 1) % movieAudio->bufferCount;
     return 0;
 }
 
@@ -137,15 +125,10 @@ int MovieAudio_IsEnd(MovieAudio *movieAudio)
     return 0x1;
 }
 
-typedef struct X {
-    int a;
-    MovieAudio *c;
-} X;
-
 int MovieAudio_ThreadMain(unsigned int argc, void *argpArg)
 {
-    X **argp = (X **)argpArg;
-    MovieAudio *movieAudio = (*argp)->c;
+    MovieTime **argp = (MovieTime **)argpArg;
+    MovieAudio *movieAudio = (MovieAudio *)(*argp)->audio;
     MovieSync_WaitAudioStart((MovieSync *)movieAudio->sync);
     MovieSync_WaitVblank((void *)movieAudio->sync);
     for (;;) {
@@ -190,16 +173,9 @@ int MovieAudio_Output(MovieAudio *movieAudio, void *src, void *arg2)
     return 0;
 }
 
-struct OutputCurrentView;
-
-struct OutputCurrentView {
-    int items[1];
-};
-
 int MovieAudio_OutputCurrent(MovieAudio *movieAudio)
 {
-    MovieAudio_Output(movieAudio, (void *)(((OutputCurrentView *)movieAudio->buffers)->items[movieAudio->readIndex]),
-        ((OutputCurrentView *)movieAudio->buffers));
+    MovieAudio_Output(movieAudio, ((void **)movieAudio->buffers)[movieAudio->readIndex], movieAudio->buffers);
     return 0;
 }
 

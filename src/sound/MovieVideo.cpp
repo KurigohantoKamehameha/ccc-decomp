@@ -96,13 +96,12 @@ int MovieVideo_Release(MovieVideo *movieVideo)
     return 0;
 }
 
-void MovieVideo_GetWriteBuffer(void *movieVideo, unsigned int *outBuffer)
+void MovieVideo_GetWriteBuffer(void *movieVideoArg, unsigned int *outBuffer)
 {
-    int freeCount;
-    freeCount = MovieVideo_GetFreeCount((MovieVideo *)movieVideo);
+    MovieVideo *movieVideo = (MovieVideo *)movieVideoArg;
+    int freeCount = MovieVideo_GetFreeCount(movieVideo);
     if (!(freeCount < 1)) {
-        *outBuffer =
-            *((unsigned int *)((*((int *)(((int)movieVideo) + 8))) + ((*((int *)(((int)movieVideo) + 0x14))) * 4)));
+        *outBuffer = ((unsigned int *)movieVideo->frames)[movieVideo->writeIndex];
     } else {
         *outBuffer = 0;
         if (!outBuffer) {
@@ -119,35 +118,25 @@ int MovieVideo_SetWindow(MovieVideo *movieVideo, int windowX, int windowY)
     return 0;
 }
 
-struct S2;
-struct S3;
-
-struct S2 {
-    int value;
-};
-
-struct S3 {
-    int value;
-};
-
 int MovieVideo_GetWindow(MovieVideo *movieVideo, int *outX, int *outY)
 {
     sceKernelWaitSema(movieVideo->sema, 0x1, 0);
-    ((S2 *)outX)->value = movieVideo->windowX;
-    ((S3 *)outY)->value = movieVideo->windowY;
+    *outX = movieVideo->windowX;
+    *outY = movieVideo->windowY;
     sceKernelSignalSema(movieVideo->sema, 0x1);
     return 0;
 }
 
-int MovieVideo_Push(void *movieVideo)
+int MovieVideo_Push(void *movieVideoArg)
 {
+    MovieVideo *movieVideo = (MovieVideo *)movieVideoArg;
     int nextWrite;
 
-    sceKernelWaitSema((*(int *)((char *)movieVideo + 0)), 1, 0);
-    nextWrite = (int)((*(int *)((char *)movieVideo + 0x14)) + 1) % (int)(*(int *)((char *)movieVideo + 0x20));
-    (*(int *)((char *)movieVideo + 0x1C)) = (int)((*(int *)((char *)movieVideo + 0x1C)) + 1);
-    (*(int *)((char *)movieVideo + 0x14)) = nextWrite;
-    sceKernelSignalSema((*(int *)((char *)movieVideo + 0)), 1);
+    sceKernelWaitSema(movieVideo->sema, 1, 0);
+    nextWrite = (movieVideo->writeIndex + 1) % movieVideo->frameCount;
+    movieVideo->queued++;
+    movieVideo->writeIndex = nextWrite;
+    sceKernelSignalSema(movieVideo->sema, 1);
     return 0;
 }
 
@@ -172,31 +161,18 @@ int MovieVideo_IsEnd(MovieVideo *movieVideo)
     return 0x1;
 }
 
-struct SetTimeView;
-
-struct SetTimeView {
-    int times[1];
-};
-
 int MovieVideo_SetTime(MovieVideo *movieVideo, int time)
 {
-    int result = 0x0;
-    ((SetTimeView *)movieVideo->times)->times[movieVideo->writeIndex] = time;
+    int result = 0;
+    ((int *)movieVideo->times)[movieVideo->writeIndex] = time;
     return result;
 }
 
-struct GetTimeView;
-
-struct GetTimeView {
-    int times[1];
-};
-
 int MovieVideo_GetTime(MovieVideo *movieVideo, int *outTime)
 {
-    S3 *timeOut = (S3 *)outTime;
     int result;
-    timeOut->value = ((GetTimeView *)movieVideo->times)->times[movieVideo->readIndex];
-    result = 0x0;
+    *outTime = ((int *)movieVideo->times)[movieVideo->readIndex];
+    result = 0;
     return result;
 }
 
