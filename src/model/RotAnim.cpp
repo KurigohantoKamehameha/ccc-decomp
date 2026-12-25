@@ -7,35 +7,16 @@
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
 
-struct V {
-    int pad[2];
-    float v[3];
-};
-
-struct K {
-    char pad[3];
-    char flags;
-    int pad4;
-    V a;
-    char padx[0x1C - 8 - sizeof(V)];
-    V b;
-};
-
-struct E {
-    int pad[2];
-    V v;
-};
-
 void RotAnim_Interpolate(RotKeyAnim *rotKeyAnim, Vec3 *out, void *keys, unsigned char stride, void *key, float ratio)
 {
-    int k = ((K *)key)->flags & 0x10;
-    if (k == 0) {
-        Vfpu_Vec3Lerp(out, (Vec3 *)(&((K *)key)->a), (Vec3 *)(&((K *)key)->b), ratio);
-    } else if (k == 0x10) {
-        E *e0, *e1, *e2, *e3;
-        KeyAnim_GetSplineKeys((int)((void *)rotKeyAnim), (unsigned int)keys, stride, (unsigned int *)&e0,
-            (unsigned int *)&e1, (unsigned int *)&e2, (unsigned int *)&e3);
-        sceVfpuVector3Hermite((void *)out, &e0->v, &e1->v, &e2->v, &e3->v, ratio);
+    int curve = ((VecKey *)key)->curve & 0x10;
+    if (curve == 0) {
+        Vfpu_Vec3Lerp(out, &((VecKey *)key)[0].value, &((VecKey *)key)[1].value, ratio);
+    } else if (curve == 0x10) {
+        VecKey *k0, *k1, *k2, *k3;
+        KeyAnim_GetSplineKeys((int)((void *)rotKeyAnim), (unsigned int)keys, stride, (unsigned int *)&k0,
+            (unsigned int *)&k1, (unsigned int *)&k2, (unsigned int *)&k3);
+        sceVfpuVector3Hermite((void *)out, &k0->value, &k1->value, &k2->value, &k3->value, ratio);
     }
 }
 

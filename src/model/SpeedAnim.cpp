@@ -19,32 +19,18 @@ void SpeedAnim_Init(SpeedKeyAnim *speedKeyAnim, int keys)
     }
 }
 
-struct K {
-    char pad[3];
-    char flags;
-    int pad4;
-    float a;
-    char pad0C[8];
-    float b;
-};
-
-struct E {
-    int pad[2];
-    float v;
-};
-
 void SpeedAnim_Interpolate(
     SpeedKeyAnim *speedKeyAnim, float *out, void *keys, unsigned char stride, void *key, float ratio)
 {
-    int k = ((K *)key)->flags & 0x10;
-    if (k == 0) {
-        float a = ((K *)key)->a;
-        *out = (((K *)key)->b - a) * ratio + a;
-    } else if (k == 0x10) {
-        E *e0, *e1, *e2, *e3;
-        KeyAnim_GetSplineKeys((int)((void *)speedKeyAnim), (unsigned int)keys, stride, (unsigned int *)&e0,
-            (unsigned int *)&e1, (unsigned int *)&e2, (unsigned int *)&e3);
-        *out = Math_CatmullRom(e0->v, e1->v, e2->v, e3->v, ratio);
+    int curve = ((FloatKey *)key)->curve & 0x10;
+    if (curve == 0) {
+        float a = ((FloatKey *)key)[0].value;
+        *out = (((FloatKey *)key)[1].value - a) * ratio + a;
+    } else if (curve == 0x10) {
+        FloatKey *k0, *k1, *k2, *k3;
+        KeyAnim_GetSplineKeys((int)((void *)speedKeyAnim), (unsigned int)keys, stride, (unsigned int *)&k0,
+            (unsigned int *)&k1, (unsigned int *)&k2, (unsigned int *)&k3);
+        *out = Math_CatmullRom(k0->value, k1->value, k2->value, k3->value, ratio);
     }
 }
 

@@ -3,12 +3,22 @@
 
 #include "game/vec.h"
 
+typedef struct MotionPart {
+    char pad00[0x28];
+    short id;
+    char pad2A[0x16];
+    int a;
+    int b;
+    int c;
+    int d;
+} MotionPart;
+
 typedef struct MotionData {
-    int f0;
-    int f4;
-    int f8;
-    int fC;
-    int f10;
+    int frames;
+    int partCount;
+    float step;
+    MotionPart *parts;
+    unsigned int flags;
     float length;
 } MotionData;
 

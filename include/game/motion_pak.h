@@ -5,7 +5,7 @@
 
 typedef struct MotionPak {
     void *file;
-    void *motions;
+    struct Motion *motions;
     int count;
     int refCount;
 } MotionPak;

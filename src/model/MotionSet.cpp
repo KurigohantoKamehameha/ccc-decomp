@@ -3,7 +3,9 @@
 #include "game/mem_funcs.h"
 #include "game/model_funcs.h"
 #include "game/motion.h"
+#include "game/motion_data.h"
 #include "game/motion_funcs.h"
+#include "game/motion_pak.h"
 #include "game/motion_set_funcs.h"
 #include "game/uv_anim_pak_funcs.h"
 
@@ -46,15 +48,9 @@ void MotionSet_SetUvAnims(MotionSet *motionSet, int uvAnims)
     motionSet->uvAnims = (void *)uvAnims;
 }
 
-struct Group {
-    int f0;
-    struct Motion *items;
-    int count;
-};
-
 int MotionSet_PlayFrom(MotionSet *motionSet, MotionSet *table, int idx, int id, int unused4, int flag5, float startTime)
 {
-    struct Motion *found = 0;
+    Motion *found = 0;
     int ret;
     int i, end;
     if (!motionSet || !table)
@@ -68,11 +64,11 @@ int MotionSet_PlayFrom(MotionSet *motionSet, MotionSet *table, int idx, int id, 
         end = idx + 1;
     }
     for (; i < end; i++) {
-        struct Group *group = (Group *)table->paks[i];
+        MotionPak *group = (MotionPak *)table->paks[i];
         if (group) {
             int j;
             for (j = 0; j < group->count; j++) {
-                struct Motion *motion = &group->items[j];
+                Motion *motion = &group->motions[j];
                 if (motion->id == id) {
                     found = motion;
                     i = end;
@@ -107,7 +103,7 @@ do_clear:
 int MotionSet_PlayRangeFrom(MotionSet *motionSet, MotionSet *table, int idx, int id, int unused4, int flag5, int flag6,
     float f12, float f13, float f14, float f15)
 {
-    struct Motion *found = 0;
+    Motion *found = 0;
     int ret;
     int i, end;
     if (!motionSet || !table)
@@ -121,11 +117,11 @@ int MotionSet_PlayRangeFrom(MotionSet *motionSet, MotionSet *table, int idx, int
         end = idx + 1;
     }
     for (; i < end; i++) {
-        struct Group *group = (Group *)table->paks[i];
+        MotionPak *group = (MotionPak *)table->paks[i];
         if (group) {
             int j;
             for (j = 0; j < group->count; j++) {
-                struct Motion *motion = &group->items[j];
+                Motion *motion = &group->motions[j];
                 if (motion->id == id) {
                     found = motion;
                     i = end;
@@ -168,12 +164,6 @@ void MotionSet_Update(MotionSet *motionSet, int advanceOnly)
         motionSet->flags |= 2;
 }
 
-typedef struct Grp {
-    int pad;
-    Motion *items;
-    int n;
-} Grp;
-
 float MotionSet_GetLength(MotionSet *motionSet, int idx, int id)
 {
     Motion *found = 0;
@@ -186,11 +176,11 @@ float MotionSet_GetLength(MotionSet *motionSet, int idx, int id)
         end = idx + 1;
     }
     for (; i < end; i++) {
-        Grp *paks = (Grp *)motionSet->paks[i];
+        MotionPak *paks = (MotionPak *)motionSet->paks[i];
         if (paks == 0)
             continue;
-        for (j = 0; j < paks->n; j++) {
-            Motion *motion = &paks->items[j];
+        for (j = 0; j < paks->count; j++) {
+            Motion *motion = &paks->motions[j];
             if (motion->id == id) {
                 found = motion;
                 break;

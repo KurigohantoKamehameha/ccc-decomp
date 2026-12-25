@@ -18,12 +18,7 @@ void *func_089884F8(int, int, void *(*)(void *), int, void *(*)(unsigned), int, 
 void func_08988788(void *, int, int, void *, void *, int);
 }
 
-struct Res {
-    void *file;
-    Motion *e;
-    int n;
-    int refCount;
-
+struct MotionPakNew : MotionPak {
     static void *operator new(unsigned n) { return Mem_New(n); }
 
     static void *operator new(unsigned n, int k) { return Heap3_NewTagged(n, k); }
@@ -49,31 +44,31 @@ inline Motion *NewPool(int c)
 
 MotionPak *MotionPak_Load(const char *name, unsigned char pooled)
 {
-    Res *res;
+    MotionPakNew *res;
     if (pooled) {
-        res = new (1) Res;
+        res = new (1) MotionPakNew;
         res->file = PackFile_Load(name, 0, 0, -1, 0, 0, pooled);
     } else {
-        res = new Res;
+        res = new MotionPakNew;
         res->file = PackFile_Load(name, 0, 0, -1, 0, 0, 0);
     }
-    res->n = PackFile_GetCount((ObjFilePack *)res->file);
+    res->count = PackFile_GetCount((ObjFilePack *)res->file);
     if (pooled)
-        res->e = NewPool(res->n);
+        res->motions = NewPool(res->count);
     else
-        res->e = (Motion *)func_089884F8(res->n, sizeof(Motion), (void *(*)(void *))Motion_Ctor, 0,
+        res->motions = (Motion *)func_089884F8(res->count, sizeof(Motion), (void *(*)(void *))Motion_Ctor, 0,
             (void *(*)(unsigned int))MotionPak_ArrayNew, 0, 0);
-    for (int i = 0; i < res->n; i++) {
+    for (int i = 0; i < res->count; i++) {
         void *p = PackFile_GetData((ObjFilePack *)res->file, i);
         if (p) {
-            res->e[i].data = p;
-            Motion_Relocate(&res->e[i]);
-            Motion *motion = &res->e[i];
+            ((Motion *)res->motions)[i].data = p;
+            Motion_Relocate(&((Motion *)res->motions)[i]);
+            Motion *motion = &((Motion *)res->motions)[i];
             motion->id = atoi(PackFile_GetName((ObjFilePack *)res->file, i));
         }
     }
     res->refCount = 1;
-    return (MotionPak *)res;
+    return res;
 }
 
 void MotionPak_Release(MotionPak *motionPak)
@@ -86,7 +81,7 @@ void MotionPak_Release(MotionPak *motionPak)
             for (i = 0; i < motionPak->count; i++)
                 ((struct Motion *)((char *)motionPak->motions))[i].data = 0;
             func_08988788(((char *)motionPak->motions), -1, 8, Motion_Dtor, Heap3_Delete, 0);
-            motionPak->motions = (void *)0;
+            motionPak->motions = 0;
         }
         if (motionPak->file) {
             File_Free(*(void **)motionPak->file);

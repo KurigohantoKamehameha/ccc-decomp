@@ -58,36 +58,17 @@ void ForceAnim_Init(void *anim, void *keys)
     }
 }
 
-struct V {
-    int pad[2];
-    float v[3];
-};
-
-struct K {
-    char pad[3];
-    char flags;
-    int pad4;
-    V a;
-    char padx[0x20 - 8 - sizeof(V)];
-    V b;
-};
-
-struct E {
-    int pad[2];
-    V v;
-};
-
 void ForceAnim_Interpolate(
     ForceKeyAnim *forceKeyAnim, void *out, void *keys, unsigned char stride, ForceKey *forceKey, float ratio)
 {
-    int k = ((K *)forceKey)->flags & 0x10;
-    if (k == 0) {
-        Vfpu_Vec3Lerp((Vec3 *)out, (Vec3 *)(&((K *)forceKey)->a), (Vec3 *)(&((K *)forceKey)->b), ratio);
-    } else if (k == 0x10) {
-        E *e0, *e1, *e2, *e3;
-        KeyAnim_GetSplineKeys((int)((void *)forceKeyAnim), (unsigned int)keys, stride, (unsigned int *)&e0,
-            (unsigned int *)&e1, (unsigned int *)&e2, (unsigned int *)&e3);
-        sceVfpuVector3Hermite(out, &e0->v, &e1->v, &e2->v, &e3->v, ratio);
+    int curve = forceKey->curve & 0x10;
+    if (curve == 0) {
+        Vfpu_Vec3Lerp((Vec3 *)out, &forceKey[0].force, &forceKey[1].force, ratio);
+    } else if (curve == 0x10) {
+        ForceKey *k0, *k1, *k2, *k3;
+        KeyAnim_GetSplineKeys((int)((void *)forceKeyAnim), (unsigned int)keys, stride, (unsigned int *)&k0,
+            (unsigned int *)&k1, (unsigned int *)&k2, (unsigned int *)&k3);
+        sceVfpuVector3Hermite(out, &k0->force, &k1->force, &k2->force, &k3->force, ratio);
     }
 }
 

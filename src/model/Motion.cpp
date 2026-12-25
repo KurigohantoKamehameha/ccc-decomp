@@ -9,24 +9,18 @@ float Motion_GetLength(Motion *motion)
     return ((MotionData *)motion->data)->length;
 }
 
-struct Part {
-    char pad00[0x28];
-    short id;
-    char pad2A[0x26];
-};
-
 struct FindPartMotionData {
     int frames;
     volatile int partCount;
     float step;
-    Part *parts;
+    MotionPart *parts;
 };
 
 int Motion_FindPart(Motion *motion, int id)
 {
     if (id != -1) {
-        FindPartMotionData *data = ((FindPartMotionData *)motion->data);
-        Part *part = data->parts;
+        FindPartMotionData *data = (FindPartMotionData *)motion->data;
+        MotionPart *part = data->parts;
         int i = 0;
         int count = data->partCount;
         for (; i < count; i++, part++)
