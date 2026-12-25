@@ -50,7 +50,7 @@ struct Mot {
     Mot() { UvAnimData_Ctor(this); }
 };
 
-inline void *operator new(unsigned, void *p)
+inline void *operator new(unsigned int, void *p)
 {
     return p;
 }

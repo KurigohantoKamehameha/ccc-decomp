@@ -4,6 +4,8 @@
 #include "game/libc_funcs.h"
 #include "game/vfpu_funcs.h"
 
+using namespace vec_ops;
+
 extern "C" {
 float Angle_AbsDiffRad(float, float);
 extern const double g_PathTurnEpsilon;

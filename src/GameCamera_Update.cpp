@@ -3,6 +3,8 @@
 #include "game/game_camera_funcs.h"
 #include "game/camera_globals.h"
 
+using namespace vec_ops;
+
 struct Cam {
     char p00[0x48];
     int flags;

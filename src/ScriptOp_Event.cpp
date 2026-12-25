@@ -103,13 +103,13 @@ int *ScriptOp_Event(Script *s)
     case 4:
         e = (int *)Event_Get();
         if (e)
-            Event_PlayModels(e);
+            Event_PlayModels((Event *)e);
         s->pc += 1;
         break;
     case 5:
         e = (int *)Event_Get();
         if (e) {
-            if (!Event_AreModelsDone(e))
+            if (!Event_AreModelsDone((Event *)e))
                 return 0;
         }
         s->pc += 1;
@@ -117,7 +117,7 @@ int *ScriptOp_Event(Script *s)
     case 6:
         e = (int *)Event_Get();
         if (e)
-            Event_ReleaseModels(e);
+            Event_ReleaseModels((Event *)e);
         s->pc += 1;
         break;
     case 7: {

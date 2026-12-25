@@ -7,14 +7,14 @@
 #include "game/mem_funcs.h"
 #include "game/servant_param_funcs.h"
 
-inline void *operator new(unsigned int n, int h)
+inline void *operator new(unsigned int size, int tag)
 {
-    return Heap3_NewTagged(n, h);
+    return Heap3_NewTagged(size, tag);
 }
 
-inline void *operator new(unsigned int n)
+inline void *operator new(unsigned int size)
 {
-    return Mem_New(n);
+    return Mem_New(size);
 }
 
 struct Param {

@@ -4,6 +4,8 @@
 #include "game/vfpu_funcs.h"
 #include "game/vec_ops.h"
 
+using namespace vec_ops;
+
 int Geom_SegmentVsPolygon(Vec3Copy *out, const Vec3WA *a, const Vec3WA *b, const Vec3WA *tri, const Vec3WA *n, int cnt)
 {
     Vec3WA ac, pt, ab, dir, hit, c, e, f;

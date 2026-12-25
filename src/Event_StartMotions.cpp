@@ -1,25 +1,20 @@
 #include "game/event.h"
-#include "game/event_file.h"
-#include "game/actor_funcs.h"
 #include "game/event_funcs.h"
 #include "game/event_res_funcs.h"
+#include "game/actor_funcs.h"
 
-extern "C" {
-void Event_StartMotions(Event *x)
+void Event_StartMotions(Event *event)
 {
-    int i;
-    if (EventRes_GetMotionStartCount(x->res) > 0) {
-        for (i = 0; i < EventRes_GetMotionStartCount(x->res); i++) {
-            EventMotionStart *e = (EventMotionStart *)EventRes_GetMotionStart((int)x->res, i);
-            int h;
-            if (e->actorId < 0)
+    if (EventRes_GetMotionStartCount(event->res) > 0) {
+        for (int i = 0; i < EventRes_GetMotionStartCount(event->res); i++) {
+            EventMotionStart *start = EventRes_GetMotionStart(event->res, i);
+            if (start->actorId < 0)
                 continue;
-            h = (int)Actor_FindById(e->actorId);
-            if (h == 0)
+            Actor *actor = Actor_FindById(start->actorId);
+            if (!actor)
                 continue;
-            Actor_PlayMotion((Actor *)h, e->slot, e->motionId, 0.0f);
+            Actor_PlayMotion(actor, start->slot, start->motionId, 0.0f);
         }
-        EventRes_ClearMotionStarts(x->res);
+        EventRes_ClearMotionStarts(event->res);
     }
-}
 }

@@ -5,6 +5,8 @@
 #include "game/vfpu_funcs.h"
 #include "game/vec_ops.h"
 
+using namespace vec_ops;
+
 int Geom_SphereVsFrustumFace(Vec3Copy *out, const Vec3WA *a, const Vec3WA *tri, Vec3WA *n, float radius, int num)
 {
     Vec3WA dir, hit, pt, st, c, e, f, q;

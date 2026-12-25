@@ -20,9 +20,9 @@ struct Task {
     Task();
 };
 
-inline void *operator new(unsigned n)
+inline void *operator new(unsigned int size)
 {
-    return Mem_New(n);
+    return Mem_New(size);
 }
 
 extern "C" void *__vec_new(void *, int, int, void *);

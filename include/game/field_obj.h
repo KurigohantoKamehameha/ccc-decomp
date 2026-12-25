@@ -54,7 +54,7 @@ typedef struct FieldObj {
     Vec3WA moveTarget;
     int fadeFrame;
     int fadeFrames;
-    char pad1D8[0x4];
+    unsigned int savedDrawFlags;
     int collisionData;
     void *collision;
     int colorFrom;

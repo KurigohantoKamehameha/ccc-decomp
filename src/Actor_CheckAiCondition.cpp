@@ -15,6 +15,8 @@
 #include "game/chara_ids.h"
 #include "game/story_vars.h"
 
+using namespace vec_ops;
+
 extern "C" {
 extern const char s_hunt_e[1], s_mll[1];
 int Var_Get(int);

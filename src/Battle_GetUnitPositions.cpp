@@ -4,6 +4,8 @@
 #include "game/vfpu_funcs.h"
 #include "game/vec_ops.h"
 
+using namespace vec_ops;
+
 extern "C" {
 void Battle_GetUnitPositions(Battle *battle, int mode, UnitPosition *positions)
 {

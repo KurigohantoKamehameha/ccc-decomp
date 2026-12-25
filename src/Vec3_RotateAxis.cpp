@@ -2,7 +2,9 @@
 #include "game/vec.h"
 #include "game/vec3_funcs.h"
 #include "game/vfpu_funcs.h"
-#include "game/vec_ops_copy.h"
+#include "game/vec_ops.h"
+
+using namespace vec_ops_copy;
 
 void Vec3_RotateAxis(Vec3W *out, Vec3W *v, Vec3W *axis, float angle)
 {

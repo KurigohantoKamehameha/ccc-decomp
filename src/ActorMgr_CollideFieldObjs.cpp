@@ -5,6 +5,8 @@
 #include "game/field_obj_globals.h"
 #include "game/actor_flag_groups.h"
 
+using namespace vec_ops;
+
 extern "C" {
 int Sphere_GetOverlap(const Pos3W *, const Pos3W *, float, float, float *);
 

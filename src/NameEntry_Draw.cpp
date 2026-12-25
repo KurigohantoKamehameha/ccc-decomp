@@ -2,28 +2,22 @@
 #include "game/name_entry.h"
 #include "game/scroll_bar_funcs.h"
 #include "game/popup_dialog_funcs.h"
-
-union Color {
-    int word;
-    unsigned char rgba[4];
-};
+#include "game/layout_funcs.h"
+#include "game/mob.h"
 
 extern "C" {
 extern const char NameEntry_UpdateName_method[1], NameEntry_UpdateNick_method[1], NameEntry_UpdateMessage_method[1],
     s_tab_add[1], s_select_add00[1], s_select_add01[1], s_tab_font00[1];
 int NameEntry_IsState(void *, const char *);
 void NameEntry_DrawTable(NameEntry *, int, void *);
-Color Layout_GetPartColorNamed(Layout *, const char *);
-void Layout_SetPartColorNamed(Layout *, const char *, Color);
 const char *NameEntry_GetTabPart(NameEntry *, int);
-void Layout_Draw(Layout *);
 void NameEntry_DrawGender(NameEntry *);
 void NameEntry_DrawName(NameEntry *);
 void NameEntry_DrawNick(NameEntry *);
 
 inline void Tint(NameEntry *s, const char *part)
 {
-    Color c = Layout_GetPartColorNamed(&s->layout, part);
+    LayoutColor c = Layout_GetPartColorNamed(&s->layout, part);
     c.rgba[0] = 0xD;
     c.rgba[1] = 0x30;
     c.rgba[2] = 0x48;
@@ -36,22 +30,22 @@ void NameEntry_Draw(NameEntry *entry)
         NameEntry_IsState(((char *)&entry->state), NameEntry_UpdateNick_method) ||
         NameEntry_IsState(((char *)&entry->state), NameEntry_UpdateMessage_method))
         NameEntry_DrawTable(entry, entry->tableOpen, (&entry->cursorOffset));
-    Color un;
+    LayoutColor un;
     un.word = 0;
-    Color base = Layout_GetPartColorNamed(&entry->layout, s_tab_add);
+    LayoutColor base = Layout_GetPartColorNamed(&entry->layout, s_tab_add);
     if (entry->column == 0) {
-        Color a;
+        LayoutColor a;
         a.word = -1;
         a.rgba[3] = base.rgba[3];
         Layout_SetPartColorNamed(&entry->layout, s_select_add00, a);
-        Color b;
+        LayoutColor b;
         b.word = 0;
         Layout_SetPartColorNamed(&entry->layout, s_select_add01, b);
     } else {
-        Color b;
+        LayoutColor b;
         b.word = 0;
         Layout_SetPartColorNamed(&entry->layout, s_select_add00, b);
-        Color a;
+        LayoutColor a;
         a.word = -1;
         a.rgba[3] = base.rgba[3];
         Layout_SetPartColorNamed(&entry->layout, s_select_add01, a);

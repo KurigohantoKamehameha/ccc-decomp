@@ -4,6 +4,8 @@
 #include "game/libc_funcs.h"
 #include "game/game_camera_funcs.h"
 
+using namespace vec_ops;
+
 struct Mat {
     Vec4A r[4];
 };

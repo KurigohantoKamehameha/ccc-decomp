@@ -209,6 +209,8 @@ def data_diffs(obj, fname, want, vram, addrs):
             while off + 4 * k in ptrs and ptrs[off + 4 * k]['st_shndx'] == text:
                 o = off + 4 * k
                 got = struct.unpack_from('<I', data, o)[0] + ptrs[o]['st_value'] - base
+                if k and not 0 <= got < fs['st_size']:
+                    break
                 exp = struct.unpack_from('<I', image, target + 4 * k)[0] - vram if 0 <= target <= len(image) - 4 * k - 4 else None
                 if got != exp:
                     out.append('table %08X entry %d: want %s | got +%x' % (target + IMAGE_BASE, k, '-' if exp is None else '+%x' % exp, got))

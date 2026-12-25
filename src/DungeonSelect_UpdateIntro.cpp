@@ -10,10 +10,8 @@
 #include "game/se_funcs.h"
 #include "game/game_globals.h"
 #include "game/layout_globals.h"
-
-struct Color {
-    int v;
-};
+#include "game/layout_funcs.h"
+#include "game/mob.h"
 
 struct Msg {
     int a;
@@ -37,19 +35,6 @@ struct Ind;
 extern "C" {
 extern const ScreenStateFunc DungeonSelect_UpdateSelect_method;
 extern const char D_089BCA10[], D_089BCA20[], D_089BCA40[], D_089BCA90[];
-void Layout_Setup(void *, int, int, int, int, bool);
-void Layout_SetFlags(void *, int);
-int Layout_PlayMotion(void *, int, int, int);
-int Layout_TryPlayMotion(void *, int, int, int);
-int Layout_IsMotionStop(void *);
-void Layout_SetPartNamed(void *, const char *, int);
-int Layout_GetPartPriorityNamed(void *, const char *);
-void Layout_SetPartPriorityNamed(void *, const char *, int);
-int Layout_SetPartOffsetNamed(void *, const char *, float *);
-void Layout_OverridePartColor(void *, int, Color);
-void Layout_SetAllPartOffsets(void *, Vec2A *);
-void Layout_SetLayer(void *, int);
-void Layout_SetPriority(void *, int);
 }
 
 struct Ind {
@@ -57,13 +42,13 @@ struct Ind {
     int n;
     char q[0x38];
 
-    void SetC(Color c)
+    void SetC(LayoutColor c)
     {
         for (int i = 0; i < n; i++)
-            Layout_OverridePartColor(this, i, c);
+            Layout_OverridePartColor((Layout *)this, i, c);
     }
 
-    void Fill(Color c) { SetC(c); }
+    void Fill(LayoutColor c) { SetC(c); }
 };
 
 struct C {
@@ -111,7 +96,7 @@ extern "C" void DungeonSelect_UpdateIntro(C *c)
         DungeonSelect_ShowChapterParts((int)c, n);
         c->chapter = n;
         FadeRect_FadeIn((FadeRect *)c->fade);
-        Color k;
+        LayoutColor k;
         int m = DungeonSelect_CountOpenFloors((int)c) - 1;
         if (m >= 0) {
             Msg g = c->sm.m;
@@ -123,17 +108,17 @@ extern "C" void DungeonSelect_UpdateIntro(C *c)
                 DungeonSelect_ShowChapterParts((int)c, r);
                 c->chapter = r;
                 c->scrollY = r * -40.0f;
-                Layout_SetPartOffsetNamed(&c->a, D_089BCAA0, &c->scrollX);
+                Layout_SetPartOffsetNamed(&c->a, D_089BCAA0, (const Vec2 *)&c->scrollX);
             }
         }
         MenuIndicator_Init((Layout *)&c->ind);
-        k.v = 0;
+        k.word = 0;
         c->ind.SetC(k);
         p.x = 0.0f;
         p.y = 0.0f;
-        Layout_SetAllPartOffsets(&c->ind, &p);
-        Layout_SetLayer(&c->ind, 1);
-        Layout_SetPriority(&c->ind, 0xE);
+        Layout_SetAllPartOffsets((Layout *)&c->ind, (const Vec2 *)&p);
+        Layout_SetLayer((Layout *)&c->ind, 1);
+        Layout_SetPriority((Layout *)&c->ind, 0xE);
         DungeonSelect_SetPhase((DungeonSelect *)&c->sm, 1);
         break;
     }

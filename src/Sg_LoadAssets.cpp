@@ -7,23 +7,8 @@
 #include "game/sg_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/layout_funcs.h"
+#include "game/sg_globals.h"
 extern "C" {
-typedef struct AssetBuffer {
-    void *data;
-    unsigned int size;
-} AssetBuffer;
-
-typedef struct StateHandler StateHandler;
-
-typedef struct CachedAssets {
-    AssetBuffer general;
-    AssetBuffer records;
-    AssetBuffer extra;
-    void *models[5];
-    void *images[5];
-} CachedAssets;
-
-extern CachedAssets g_SgFiles;
 extern const ScreenStateFunc Sg_Unload_method;
 extern const ScreenStateFunc Sg_UpdateOpen_method;
 extern const char s_interface_sg_sgselect_dat[1];
@@ -46,13 +31,13 @@ void Sg_LoadAssets(Sg *menu)
         g_SgFiles.general.size = 0;
         g_SgFiles.records.data = 0;
         g_SgFiles.records.size = 0;
-        g_SgFiles.extra.data = 0;
-        g_SgFiles.extra.size = 0;
+        g_SgFiles.lines.data = 0;
+        g_SgFiles.lines.size = 0;
         for (unsigned int index = 0; index < 5; ++index) {
-            g_SgFiles.models[index] = 0;
+            g_SgFiles.text[index] = 0;
         }
         for (unsigned int index = 0; index < 5; ++index) {
-            g_SgFiles.images[index] = 0;
+            g_SgFiles.size[index] = 0;
         }
         if (!LayoutRes_Load(s_interface_sg_sgselect_dat, 0x429, (void *)(1)) ||
             !LayoutRes_Load(s_interface_sg_sg_prof_dat, 0x42A, (void *)(1)) ||

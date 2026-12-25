@@ -53,14 +53,14 @@ extern const char D_08A202E0[];
 void EffectSystem_AddPack(void *, int, int);
 }
 
-inline void *operator new(unsigned int n)
+inline void *operator new(unsigned int size)
 {
-    return Mem_New(n);
+    return Mem_New(size);
 }
 
-inline void *operator new[](unsigned int n)
+inline void *operator new[](unsigned int size)
 {
-    return Mem_NewArray(n);
+    return Mem_NewArray(size);
 }
 
 inline void Snd::Load(int k)

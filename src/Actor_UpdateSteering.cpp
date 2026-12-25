@@ -7,6 +7,8 @@
 #include "game/actor_globals.h"
 #include "game/camera_globals.h"
 
+using namespace vec_ops;
+
 inline float WrapLow(float angle)
 {
     if (angle < -3.1415927f)

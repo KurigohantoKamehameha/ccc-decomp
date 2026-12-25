@@ -8,6 +8,8 @@
 #include "game/vec3_funcs.h"
 #include "game/vfpu_funcs.h"
 
+using namespace vec_ops;
+
 struct GameCameraView : GameCamera {
     void PutAt(Vec3WA *r) const
     {

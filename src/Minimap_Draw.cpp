@@ -18,6 +18,8 @@
 #include "game/libc_funcs.h"
 #include "game/actor_flag_groups.h"
 #include "game/vec_ops.h"
+
+using namespace vec_ops;
 #define PO(v, a, b, c, l, p, x, y) v, x, y, a, b, c, l, p
 extern "C" {
 struct Cell {

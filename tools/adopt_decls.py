@@ -21,6 +21,7 @@ import adopt_vectors
 import lm
 import lmrun
 import matches
+import readability
 
 ROWS = matches.load()
 
@@ -123,6 +124,17 @@ def fix(text, log):
             if want in ('void',) or '(*)' in want and not re.fullmatch(r'&?\w+', line[c:end].strip()):
                 continue
             lines[i] = line[:c] + cast(line[c:end], want) + line[end:]
+        elif code == '0415' and re.search(r'from "LayoutColor" to "(?:unsigned )?int"', msg):
+            c += len(re.match(r'\s*(?:=(?!=)\s*)?', line[c:]).group(0))
+            end = arg_end(line, c)
+            if re.fullmatch(r'[\w.>\[\]-]+(?:\(.*\))?', line[c:end].strip()):
+                lines[i] = line[:end] + '.word' + line[end:]
+        elif code == '0417' and re.search(r'from "(?:unsigned )?int" to "LayoutColor"', msg):
+            c += len(re.match(r'\s*(?:=(?!=)\s*)?', line[c:]).group(0))
+            end = arg_end(line, c)
+            new = re.sub(r'^\*\((?:unsigned )?int \*\)&(\w+)$|^(\w+)\.word$', lambda k: k.group(1) or k.group(2), line[c:end].strip())
+            if new != line[c:end].strip():
+                lines[i] = line[:c] + new + line[end:]
         elif code == '1292':
             start = line.rfind(',', 0, c)
             if line[:c].rstrip().endswith('('):
@@ -168,7 +180,7 @@ def main():
     a = ap.parse_args()
     lo, hi = [int(x, 16) for x in a.range] if a.range else (0, 1 << 32)
     names = re.compile(r'\b(%s)\b' % '|'.join(header_decls(a.header)))
-    files = a.files or [f for f, r in ROWS.items() if f.count('/') == 1 and lo <= r[0] < hi and names.search(open(os.path.join(ROOT, f)).read())]
+    files = a.files or [f for f, r in ROWS.items() if readability.is_game(f, r[0]) and lo <= r[0] < hi and names.search(open(os.path.join(ROOT, f)).read())]
     good = 0
     with Pool(12, initializer=adopt_vectors.start) as pool:
         for path, ok, msg in pool.imap_unordered(job, [(f, a.header, a.base, a.dry) for f in sorted(files)], chunksize=2):

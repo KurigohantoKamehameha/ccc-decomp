@@ -9,7 +9,7 @@ typedef struct Vec4 Vec4;
 #ifdef __cplusplus
 extern "C" {
 #endif
-int Mat4_Determinant(Mat4 *a, int b, int c, int d);
+float Mat4_Determinant(Mat4 *m);
 Mat4 *Mat4_FromAxisAngle(Mat4 *out, const void *unused, Vec4 *q, float a);
 float Mat4_GetPitch(const Mat4 *matrix);
 float Mat4_GetRoll(void *m);

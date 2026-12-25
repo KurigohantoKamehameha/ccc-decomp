@@ -7,6 +7,8 @@
 #include "game/game_camera_funcs.h"
 #include "game/chara_ids.h"
 
+using namespace vec_ops;
+
 struct GameCameraView : GameCamera {
     void PutAt(Vec3WA *r) const
     {

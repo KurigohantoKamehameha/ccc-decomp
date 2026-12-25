@@ -2,15 +2,13 @@
 #include "game/surface_funcs.h"
 #include "game/sg_entry_funcs.h"
 #include "game/layout_mob_funcs.h"
-
-struct Color {
-    int word;
-};
+#include "game/layout_funcs.h"
+#include "game/mob.h"
 
 struct Surf {
     Pos2W pos;
     char p[0x10];
-    Color color;
+    LayoutColor color;
     int f24, f28;
     char q[0x10];
     int f3C, f40;
@@ -37,7 +35,6 @@ struct DungeonHud {
 extern "C" {
 extern const char *D_08A29414;
 R SgList_GetCurrent(void);
-Color LayoutMob_GetPartColorNamed(void *, const char *);
 }
 
 extern "C" void DungeonHud_DrawSgIcons(DungeonHud *dungeonHud)
@@ -55,7 +52,7 @@ extern "C" void DungeonHud_DrawSgIcons(DungeonHud *dungeonHud)
     int n = s.n;
     Pos2W p(0.0f, 0.0f);
     LayoutMob_GetPartPosNamed((Mob *)dungeonHud->statusMob, (int)D_08A29414, (Vec4 *)&p);
-    Color c = LayoutMob_GetPartColorNamed(dungeonHud->statusMob, D_08A29414);
+    LayoutColor c = LayoutMob_GetPartColorNamed((Mob *)dungeonHud->statusMob, D_08A29414);
 
     for (int i = 0; i < sizeof(dungeonHud->items) / sizeof(dungeonHud->items[0]); i++) {
         if (i < n)

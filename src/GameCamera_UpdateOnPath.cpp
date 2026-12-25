@@ -5,7 +5,9 @@
 #include "game/game_camera_funcs.h"
 #include "game/segment_funcs.h"
 #include "game/vfpu_funcs.h"
-#include "game/vec_ops_a.h"
+#include "game/vec_ops.h"
+
+using namespace vec_ops_a;
 inline void Mul(Vec3WA &o, const Vec3WA &a, float k)
 {
     const Vec3WA *q = &a;

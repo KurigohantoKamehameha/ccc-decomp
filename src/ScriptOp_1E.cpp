@@ -14,6 +14,8 @@
 #include "game/libc_funcs.h"
 #include "game/vec_ops.h"
 
+using namespace vec_ops;
+
 struct EffectView : Effect {
     void Set13(bool on) { flags = (flags & ~0x2000) | (on << 13); }
 };

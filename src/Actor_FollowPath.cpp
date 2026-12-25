@@ -3,6 +3,8 @@
 #include "game/bg_field_funcs.h"
 #include "game/field_funcs.h"
 
+using namespace vec_ops;
+
 extern "C" {
 int NavGrid_GetDistance(void *, const Pos3W *, const Pos3W *);
 int NavGrid_GetDirection(void *, const Pos3W *, const Pos3W *);

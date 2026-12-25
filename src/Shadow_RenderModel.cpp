@@ -13,6 +13,8 @@
 #include "game/camera_globals.h"
 #include "game/frame_globals.h"
 #include "game/vec_ops.h"
+
+using namespace vec_ops;
 extern "C" {
 char *sceGeEdramGetAddr(void);
 }

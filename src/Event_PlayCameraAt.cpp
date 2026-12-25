@@ -1,3 +1,4 @@
+#include "game/event_res_funcs.h"
 #include "game/vec.h"
 #include "game/event.h"
 #include "game/game_camera.h"
@@ -5,14 +6,12 @@
 #include "game/event_funcs.h"
 #include "game/cam_bank_funcs.h"
 #include "game/camera_globals.h"
-extern "C" int EventRes_GetCount(void *, int);
-extern "C" void **EventRes_GetCamBank(void *, int);
 
 void Event_PlayCameraAt(Event *o, int idx, Vec3W *pos, float yaw)
 {
     if (EventRes_GetCount(o->res, 6) < idx)
         return;
-    void *u = *EventRes_GetCamBank(o->res, idx);
+    void *u = (void *)EventRes_GetCamBank(o->res, idx)->handle;
     if (!u)
         return;
     int target = (int)CamBank_Find((CamBank *)u, 0);

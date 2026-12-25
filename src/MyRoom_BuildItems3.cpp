@@ -1,14 +1,9 @@
 #include "game/save.h"
 #include "game/my_room.h"
 #include "game/my_room_funcs.h"
+#include "game/my_room_globals.h"
 
 extern "C" {
-struct Str3 {
-    int a, b, c;
-};
-
-extern int D_08A295A0[2];
-extern struct Str3 D_089BCF78[2];
 
 void MyRoom_BuildItems3(MyRoom *myRoom)
 {
@@ -23,10 +18,10 @@ void MyRoom_BuildItems3(MyRoom *myRoom)
         if (MyRoom_CountExtraItems(0)) {
             myRoom->items3[0].textId = 0x46;
             myRoom->items3[0].helpTextId = 0x42E;
-            myRoom->items3[0].name = (const char *)D_08A295A0[0];
-            myRoom->items3[0].part = D_089BCF78[0].a;
-            myRoom->items3[0].part2 = D_089BCF78[0].b;
-            myRoom->items3[0].part3 = D_089BCF78[0].c;
+            myRoom->items3[0].name = D_08A295A0[0];
+            myRoom->items3[0].part = D_089BCF78[0].part;
+            myRoom->items3[0].part2 = D_089BCF78[0].part2;
+            myRoom->items3[0].part3 = D_089BCF78[0].part3;
             myRoom->items3[0].offsetY = y;
             myRoom->items3[0].costumeId = 0x14;
             n = 1;
@@ -36,10 +31,10 @@ void MyRoom_BuildItems3(MyRoom *myRoom)
         if (MyRoom_CountOwnedCostumes(0)) {
             myRoom->items3[n].textId = 0x47;
             myRoom->items3[n].helpTextId = 0x42F;
-            myRoom->items3[n].name = (const char *)D_08A295A0[1];
-            myRoom->items3[n].part = D_089BCF78[1].a;
-            myRoom->items3[n].part2 = D_089BCF78[1].b;
-            myRoom->items3[n].part3 = D_089BCF78[1].c;
+            myRoom->items3[n].name = D_08A295A0[1];
+            myRoom->items3[n].part = D_089BCF78[1].part;
+            myRoom->items3[n].part2 = D_089BCF78[1].part2;
+            myRoom->items3[n].part3 = D_089BCF78[1].part3;
             myRoom->items3[n].offsetY = y;
             myRoom->items3[n].costumeId = 0x15;
             n++;
@@ -49,10 +44,10 @@ void MyRoom_BuildItems3(MyRoom *myRoom)
         if (MyRoom_CountExtraItems(1)) {
             myRoom->items3[0].textId = 0x46;
             myRoom->items3[0].helpTextId = 0x42E;
-            myRoom->items3[0].name = (const char *)D_08A295A0[0];
-            myRoom->items3[0].part = D_089BCF78[0].a;
-            myRoom->items3[0].part2 = D_089BCF78[0].b;
-            myRoom->items3[0].part3 = D_089BCF78[0].c;
+            myRoom->items3[0].name = D_08A295A0[0];
+            myRoom->items3[0].part = D_089BCF78[0].part;
+            myRoom->items3[0].part2 = D_089BCF78[0].part2;
+            myRoom->items3[0].part3 = D_089BCF78[0].part3;
             myRoom->items3[0].offsetY = y;
             myRoom->items3[0].costumeId = 0x14;
             n = 1;
@@ -62,10 +57,10 @@ void MyRoom_BuildItems3(MyRoom *myRoom)
         if (MyRoom_CountOwnedCostumes(1)) {
             myRoom->items3[n].textId = 0x48;
             myRoom->items3[n].helpTextId = 0x430;
-            myRoom->items3[n].name = (const char *)D_08A295A0[1];
-            myRoom->items3[n].part = D_089BCF78[1].a;
-            myRoom->items3[n].part2 = D_089BCF78[1].b;
-            myRoom->items3[n].part3 = D_089BCF78[1].c;
+            myRoom->items3[n].name = D_08A295A0[1];
+            myRoom->items3[n].part = D_089BCF78[1].part;
+            myRoom->items3[n].part2 = D_089BCF78[1].part2;
+            myRoom->items3[n].part3 = D_089BCF78[1].part3;
             myRoom->items3[n].offsetY = y;
             myRoom->items3[n].costumeId = 0x16;
             n++;

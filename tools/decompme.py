@@ -54,10 +54,8 @@ def split_source(text, name):
 
 
 def flags_for(name):
-    for p, (a, comp, opts) in matches.load().items():
-        if os.path.splitext(os.path.basename(p))[0] == name:
-            return opts
-    return None
+    path = matches.functions().get(name)
+    return matches.load()[path][2] if path else None
 
 
 def main():

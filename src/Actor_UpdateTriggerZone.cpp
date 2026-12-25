@@ -20,6 +20,8 @@
 #include "game/vfpu_funcs.h"
 #include "game/area_shape_globals.h"
 
+using namespace vec_ops;
+
 struct TriggerZone : DesignMarker {
     short Id() const { return id & 0xFFFF; }
 };

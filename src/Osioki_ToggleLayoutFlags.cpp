@@ -1,17 +1,14 @@
 #include "game/layout.h"
+#include "game/layout_funcs.h"
+#include "game/layout_globals.h"
 #include "game/osioki.h"
 #include "game/osioki_funcs.h"
-#include "game/layout_globals.h"
 
-extern "C" int Layout_SetFlags(Layout *, int, int);
-extern "C" int Layout_ClearFlags(Layout *, int, int);
-
-int Osioki_ToggleLayoutFlags(Osioki *osioki, int p1)
+void Osioki_ToggleLayoutFlags(Osioki *osioki, bool show)
 {
-    if (!((p1 & 0xFF) == 0)) {
-        int r1 = Layout_ClearFlags((Layout *)((char *)&osioki->filterLayout), g_LayoutHidden, g_LayoutHidden);
-        return r1;
+    if (show) {
+        Layout_ClearFlags(&osioki->filterLayout, g_LayoutHidden);
+        return;
     }
-    int r0 = Layout_SetFlags((Layout *)((char *)&osioki->filterLayout), g_LayoutHidden, g_LayoutHidden);
-    return r0;
+    Layout_SetFlags(&osioki->filterLayout, g_LayoutHidden);
 }

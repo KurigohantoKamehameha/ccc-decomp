@@ -4,6 +4,8 @@
 #include "game/libc_funcs.h"
 #include "game/vfpu_funcs.h"
 #include "game/vec_ops.h"
+
+using namespace vec_ops;
 extern "C" float Angle_AbsDiffRad(float, float);
 
 int Actor_TurnTowardPosition(Actor *actor, const AnyVec3 *target, float speed)

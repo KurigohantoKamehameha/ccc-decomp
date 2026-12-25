@@ -3,16 +3,8 @@
 #include "game/selection_parts.h"
 #include "game/battle_cmd_funcs.h"
 #include "game/battle_hud_globals.h"
-
-union Color {
-    struct {
-        unsigned char r, g, b, a;
-    };
-
-    unsigned int v;
-
-    unsigned int Get() const { return v; }
-};
+#include "game/layout_funcs.h"
+#include "game/mob.h"
 
 struct Act {
     int type, f4, f8, kind;
@@ -110,20 +102,14 @@ extern const char *g_PlayerCmdIconParts[6], *g_PlayerCmdParts[6], *g_PlayerCmdBg
     *g_EnemyCmdParts[6], *g_EnemyCmdBgParts[6];
 extern const char *g_CmdPanelIcon00Part, *g_CmdPanelIcon02Part, *g_CmdPanelIcon01Part;
 extern int g_CmdPanelPriority;
-void Layout_ReadPartPosColor(void *, int, Pos3 *, Color *);
+void Layout_ReadPartPosColor(void *, int, Pos3 *, LayoutColor *);
 Battle *Battle_Get(void);
 Unit *Battle_GetPlayerUnit(int);
-void Layout_ShowPartNamed(void *, const char *, bool);
-void Layout_GetPartPos(void *, int, Pos3 *);
-Color Layout_GetPartColorNamed(void *, const char *);
-void Layout_SetPartNamed(void *, const char *, int);
 int BattleHud_DrawSprite(float, float, float, float, float, unsigned int, int, int, int, int, int, bool, bool);
 bool Battle_HasExtraSkillAt(Battle *, int);
 bool BattleHud_IsCmdPanelReady(void *);
 int Battle_JudgeCmds(Battle *, int *);
-int Layout_GetPartPriorityNamed(void *, const char *);
-Color BattleHud_GetCmdColor(void *, int, int);
-void Layout_SetPartColorNamed(void *, const char *, Color);
+LayoutColor BattleHud_GetCmdColor(void *, int, int);
 }
 
 inline int IH(const Side *p, int k, int i)
@@ -154,7 +140,7 @@ inline Act Vp(const Act *a)
 extern "C" void BattleHud_DrawCmdPanel(BattleHud *hud)
 {
     Pos3 pos;
-    Color col;
+    LayoutColor col;
     pos.x = 0.0f;
     pos.y = 0.0f;
     pos.z = 0.0f;
@@ -166,7 +152,7 @@ extern "C" void BattleHud_DrawCmdPanel(BattleHud *hud)
     if (!unit)
         return;
     bool tg = unit->Is(8);
-    Layout_ShowPartNamed((S *)hud, s_seal_02, tg);
+    Layout_ShowPartNamed((Layout *)((S *)hud), s_seal_02, tg);
     Side *side = b->Sides();
     Pos3 base;
     Pos3 *bp = &base;
@@ -178,20 +164,21 @@ extern "C" void BattleHud_DrawCmdPanel(BattleHud *hud)
             on = side[0].pickedCmd == 1;
             if (unit) {
                 fl = unit->Is(2);
-                Layout_ShowPartNamed((S *)hud, s_seal_01_01, fl);
+                Layout_ShowPartNamed((Layout *)((S *)hud), s_seal_01_01, fl);
                 Pos3 p;
                 p.x = 0.0f;
                 p.y = 0.0f;
-                Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, (int)g_CmdPanelIcon00Part), &p);
-                Color c;
-                c = Layout_GetPartColorNamed((S *)hud, g_CmdPanelIcon00Part);
-                BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.Get(), 0, 0, 0x1F4002E, 0, 12, true, true);
+                Layout_GetPartPos(
+                    (Layout *)((S *)hud), Layout_FindPart((S *)hud, (int)g_CmdPanelIcon00Part), (Vec2 *)&p);
+                LayoutColor c;
+                c = Layout_GetPartColorNamed((Layout *)((S *)hud), g_CmdPanelIcon00Part);
+                BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.word, 0, 0, 0x1F4002E, 0, 12, true, true);
                 if (on) {
-                    Layout_SetPartNamed((S *)hud, s_btl_slt_08, 0x1F4006D);
+                    Layout_SetPartNamed((Layout *)((S *)hud), s_btl_slt_08, 0x1F4006D);
                     Pos3 q;
                     q.x = 0.0f;
                     q.y = 0.0f;
-                    Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, (int)s_btl_slt_01), &q);
+                    Layout_GetPartPos((Layout *)((S *)hud), Layout_FindPart((S *)hud, (int)s_btl_slt_01), (Vec2 *)&q);
                     base.x = q.x - 32.0f;
                     base.y = q.y + 14.0f;
                 }
@@ -200,20 +187,21 @@ extern "C" void BattleHud_DrawCmdPanel(BattleHud *hud)
             on = side[0].pickedCmd == 2;
             if (unit) {
                 fl = unit->Is(1);
-                Layout_ShowPartNamed((S *)hud, s_seal_01_02, fl);
+                Layout_ShowPartNamed((Layout *)((S *)hud), s_seal_01_02, fl);
                 Pos3 p;
                 p.x = 0.0f;
                 p.y = 0.0f;
-                Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, (int)g_CmdPanelIcon02Part), &p);
-                Color c;
-                c = Layout_GetPartColorNamed((S *)hud, g_CmdPanelIcon02Part);
-                BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.Get(), 0, 0, 0x1F40030, 0, 12, true, true);
+                Layout_GetPartPos(
+                    (Layout *)((S *)hud), Layout_FindPart((S *)hud, (int)g_CmdPanelIcon02Part), (Vec2 *)&p);
+                LayoutColor c;
+                c = Layout_GetPartColorNamed((Layout *)((S *)hud), g_CmdPanelIcon02Part);
+                BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.word, 0, 0, 0x1F40030, 0, 12, true, true);
                 if (on) {
-                    Layout_SetPartNamed((S *)hud, s_btl_slt_08, 0x1F4006F);
+                    Layout_SetPartNamed((Layout *)((S *)hud), s_btl_slt_08, 0x1F4006F);
                     Pos3 q;
                     q.x = 0.0f;
                     q.y = 0.0f;
-                    Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, (int)s_btl_slt_01), &q);
+                    Layout_GetPartPos((Layout *)((S *)hud), Layout_FindPart((S *)hud, (int)s_btl_slt_01), (Vec2 *)&q);
                     base.x = q.x - 1.0f;
                     base.y = q.y - 31.0f;
                 }
@@ -222,20 +210,21 @@ extern "C" void BattleHud_DrawCmdPanel(BattleHud *hud)
             on = side[0].pickedCmd == 3;
             if (unit) {
                 fl = unit->Is(4);
-                Layout_ShowPartNamed((S *)hud, s_seal_01_00, fl);
+                Layout_ShowPartNamed((Layout *)((S *)hud), s_seal_01_00, fl);
                 Pos3 p;
                 p.x = 0.0f;
                 p.y = 0.0f;
-                Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, (int)g_CmdPanelIcon01Part), &p);
-                Color c;
-                c = Layout_GetPartColorNamed((S *)hud, g_CmdPanelIcon01Part);
-                BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.Get(), 0, 0, 0x1F4002F, 0, 12, true, true);
+                Layout_GetPartPos(
+                    (Layout *)((S *)hud), Layout_FindPart((S *)hud, (int)g_CmdPanelIcon01Part), (Vec2 *)&p);
+                LayoutColor c;
+                c = Layout_GetPartColorNamed((Layout *)((S *)hud), g_CmdPanelIcon01Part);
+                BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.word, 0, 0, 0x1F4002F, 0, 12, true, true);
                 if (on) {
-                    Layout_SetPartNamed((S *)hud, s_btl_slt_08, 0x1F4006E);
+                    Layout_SetPartNamed((Layout *)((S *)hud), s_btl_slt_08, 0x1F4006E);
                     Pos3 q;
                     q.x = 0.0f;
                     q.y = 0.0f;
-                    Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, (int)s_btl_slt_01), &q);
+                    Layout_GetPartPos((Layout *)((S *)hud), Layout_FindPart((S *)hud, (int)s_btl_slt_01), (Vec2 *)&q);
                     base.x = q.x + 29.0f;
                     base.y = q.y + 14.0f;
                 }
@@ -252,19 +241,19 @@ extern "C" void BattleHud_DrawCmdPanel(BattleHud *hud)
         }
     }
     for (unsigned int i = 0; i < 6; i++)
-        Layout_SetPartNamed((S *)hud, g_PlayerCmdIconParts[i], -1);
+        Layout_SetPartNamed((Layout *)((S *)hud), g_PlayerCmdIconParts[i], -1);
     for (unsigned int i = 0; i < 6; i++)
-        Layout_SetPartNamed((S *)hud, g_PlayerCmdParts[i], -1);
+        Layout_SetPartNamed((Layout *)((S *)hud), g_PlayerCmdParts[i], -1);
     for (unsigned int i = 0; i < 6; i++)
-        Layout_SetPartNamed((S *)hud, g_EnemyCmdIconParts[i], -1);
+        Layout_SetPartNamed((Layout *)((S *)hud), g_EnemyCmdIconParts[i], -1);
     for (unsigned int i = 0; i < 6; i++)
-        Layout_SetPartNamed((S *)hud, g_EnemyCmdParts[i], -1);
+        Layout_SetPartNamed((Layout *)((S *)hud), g_EnemyCmdParts[i], -1);
     int idx = ((S *)hud)->lastActionIdx;
     if (idx < 0)
         idx = 0;
     else if (idx >= sizeof(g_CmdPanelCountImages) / sizeof(g_CmdPanelCountImages[0]))
         idx = 5;
-    Layout_SetPartNamed((S *)hud, s_btl_no_03_00, g_CmdPanelCountImages[idx]);
+    Layout_SetPartNamed((Layout *)((S *)hud), s_btl_no_03_00, g_CmdPanelCountImages[idx]);
     Layout_ReadPartPosColor((S *)hud, ((MsgTable *)g_BattleHudCmdParts)->a[4], &pos, &col);
     if (unit && unit->Is(8))
         BattleHud_DrawSprite(pos.x - 109.0f, pos.y + 55.0f, 1.0f, 1.0f, 0.0f, col.a << 24 | 0xFFFFFF, 0x100, 0,
@@ -305,11 +294,11 @@ extern "C" void BattleHud_DrawCmdPanel(BattleHud *hud)
             Pos3 p;
             p.x = 0.0f;
             p.y = 0.0f;
-            Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, (int)s_btl_csr_00), &p);
+            Layout_GetPartPos((Layout *)((S *)hud), Layout_FindPart((S *)hud, (int)s_btl_csr_00), (Vec2 *)&p);
             p.y += n * 32.0f;
-            Color c;
-            c = Layout_GetPartColorNamed((S *)hud, s_btl_csr_00);
-            BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.Get(), 0x100, 0, 0x1F40022, 0, 0, true, true);
+            LayoutColor c;
+            c = Layout_GetPartColorNamed((Layout *)((S *)hud), s_btl_csr_00);
+            BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.word, 0x100, 0, 0x1F40022, 0, 0, true, true);
         }
         int res = 3;
         if (hand[0]) {
@@ -326,54 +315,54 @@ extern "C" void BattleHud_DrawCmdPanel(BattleHud *hud)
                 Pos3 p;
                 p.x = 0.0f;
                 p.y = 0.0f;
-                Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, (int)s_cdc_icon_pc), &p);
+                Layout_GetPartPos((Layout *)((S *)hud), Layout_FindPart((S *)hud, (int)s_cdc_icon_pc), (Vec2 *)&p);
                 p.y += n * 32.0f;
-                Color c;
-                c = Layout_GetPartColorNamed((S *)hud, s_cdc_icon_pc);
+                LayoutColor c;
+                c = Layout_GetPartColorNamed((Layout *)((S *)hud), s_cdc_icon_pc);
                 Pos3 q;
                 q.x = 0.0f;
                 q.y = 0.0f;
-                Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, (int)s_cdc_bg_pc), &q);
+                Layout_GetPartPos((Layout *)((S *)hud), Layout_FindPart((S *)hud, (int)s_cdc_bg_pc), (Vec2 *)&q);
                 q.y += n * 32.0f;
-                Color d;
-                d = Layout_GetPartColorNamed((S *)hud, s_cdc_bg_pc);
+                LayoutColor d;
+                d = Layout_GetPartColorNamed((Layout *)((S *)hud), s_cdc_bg_pc);
                 if (miss[j]) {
-                    BattleHud_DrawSprite(q.x, q.y, 1.0f, 1.0f, 0.0f, d.Get(), 0x100, 0, 0x1F400B3, 0, 12, true, true);
-                    BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.Get(), 0, 0, 0x1F4001B, 0, 12, true, true);
+                    BattleHud_DrawSprite(q.x, q.y, 1.0f, 1.0f, 0.0f, d.word, 0x100, 0, 0x1F400B3, 0, 12, true, true);
+                    BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.word, 0, 0, 0x1F4001B, 0, 12, true, true);
                 } else if (hit[j]) {
-                    BattleHud_DrawSprite(q.x, q.y, 1.0f, 1.0f, 0.0f, d.Get(), 0x100, 0, 0x1F400B3, 0, 12, true, true);
-                    BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.Get(), 0, 0, 0x1F4001C, 0, 12, true, true);
+                    BattleHud_DrawSprite(q.x, q.y, 1.0f, 1.0f, 0.0f, d.word, 0x100, 0, 0x1F400B3, 0, 12, true, true);
+                    BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.word, 0, 0, 0x1F4001C, 0, 12, true, true);
                 }
             } else if (j == 1) {
                 Pos3 p;
                 p.x = 0.0f;
                 p.y = 0.0f;
-                Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, (int)s_cdc_icon_enm), &p);
+                Layout_GetPartPos((Layout *)((S *)hud), Layout_FindPart((S *)hud, (int)s_cdc_icon_enm), (Vec2 *)&p);
                 p.y += n * 32.0f;
-                Color c;
-                c = Layout_GetPartColorNamed((S *)hud, s_cdc_icon_enm);
+                LayoutColor c;
+                c = Layout_GetPartColorNamed((Layout *)((S *)hud), s_cdc_icon_enm);
                 Pos3 q;
                 q.x = 0.0f;
                 q.y = 0.0f;
-                Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, (int)s_cdc_bg_enm), &q);
+                Layout_GetPartPos((Layout *)((S *)hud), Layout_FindPart((S *)hud, (int)s_cdc_bg_enm), (Vec2 *)&q);
                 q.y += n * 32.0f;
-                Color d;
-                d = Layout_GetPartColorNamed((S *)hud, s_cdc_bg_enm);
+                LayoutColor d;
+                d = Layout_GetPartColorNamed((Layout *)((S *)hud), s_cdc_bg_enm);
                 if (miss[j]) {
-                    BattleHud_DrawSprite(q.x, q.y, 1.0f, 1.0f, 0.0f, d.Get(), 0x100, 0, 0x1F400B3, 0, 12, true, true);
-                    BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.Get(), 0, 0, 0x1F4001B, 0, 12, true, true);
+                    BattleHud_DrawSprite(q.x, q.y, 1.0f, 1.0f, 0.0f, d.word, 0x100, 0, 0x1F400B3, 0, 12, true, true);
+                    BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.word, 0, 0, 0x1F4001B, 0, 12, true, true);
                 } else if (hit[j]) {
-                    BattleHud_DrawSprite(q.x, q.y, 1.0f, 1.0f, 0.0f, d.Get(), 0x100, 0, 0x1F400B3, 0, 12, true, true);
-                    BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.Get(), 0, 0, 0x1F4001C, 0, 12, true, true);
+                    BattleHud_DrawSprite(q.x, q.y, 1.0f, 1.0f, 0.0f, d.word, 0x100, 0, 0x1F400B3, 0, 12, true, true);
+                    BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.word, 0, 0, 0x1F4001C, 0, 12, true, true);
                 } else if (ex) {
-                    BattleHud_DrawSprite(q.x, q.y, 1.0f, 1.0f, 0.0f, d.Get(), 0x100, 0, 0x1F400B3, 0, 12, true, true);
-                    BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.Get(), 0, 0, 0x1F400CC, 0, 12, true, true);
+                    BattleHud_DrawSprite(q.x, q.y, 1.0f, 1.0f, 0.0f, d.word, 0x100, 0, 0x1F400B3, 0, 12, true, true);
+                    BattleHud_DrawSprite(p.x, p.y, 1.0f, 1.0f, 0.0f, c.word, 0, 0, 0x1F400CC, 0, 12, true, true);
                 }
             }
             if (j == 0) {
                 int tex = -1;
-                Color c;
-                c.v = 0;
+                LayoutColor c;
+                c.word = 0;
                 switch (res) {
                 case 0:
                     c.r = 6;
@@ -398,53 +387,53 @@ extern "C" void BattleHud_DrawCmdPanel(BattleHud *hud)
                     Pos3 p;
                     p.x = 0.0f;
                     p.y = 0.0f;
-                    Layout_GetPartPos((S *)hud, Layout_FindPart((S *)hud, (int)s_btl_sign_00), &p);
+                    Layout_GetPartPos((Layout *)((S *)hud), Layout_FindPart((S *)hud, (int)s_btl_sign_00), (Vec2 *)&p);
                     p.y += n * 32.0f;
-                    Color t;
-                    t = Layout_GetPartColorNamed((S *)hud, s_btl_sign_00);
+                    LayoutColor t;
+                    t = Layout_GetPartColorNamed((Layout *)((S *)hud), s_btl_sign_00);
                     c.a = t.a;
                     if (g_CmdPanelPriority == 0)
-                        g_CmdPanelPriority = Layout_GetPartPriorityNamed((S *)hud, s_btl_sign_00);
+                        g_CmdPanelPriority = Layout_GetPartPriorityNamed((Layout *)((S *)hud), s_btl_sign_00);
                     BattleHud_DrawSprite(
-                        p.x, p.y, 1.0f, 1.0f, 0.0f, c.Get(), 0, 0, tex, 0, g_CmdPanelPriority, true, true);
+                        p.x, p.y, 1.0f, 1.0f, 0.0f, c.word, 0, 0, tex, 0, g_CmdPanelPriority, true, true);
                 }
             }
             if (!hid[j] && BattleCmd_IsHougu(hand[j])) {
                 if (j == 1) {
-                    Color c;
-                    c = Layout_GetPartColorNamed((S *)hud, g_EnemyCmdBgParts[n]);
+                    LayoutColor c;
+                    c = Layout_GetPartColorNamed((Layout *)((S *)hud), g_EnemyCmdBgParts[n]);
                     c = BattleHud_GetCmdColor((S *)hud, 7, c.a);
-                    Layout_SetPartColorNamed((S *)hud, g_EnemyCmdBgParts[n], c);
-                    Layout_SetPartNamed((S *)hud, g_EnemyCmdIconParts[n], 0x1F40032);
-                    Layout_SetPartNamed((S *)hud, g_EnemyCmdParts[n], 0x1F40019);
+                    Layout_SetPartColorNamed((Layout *)((S *)hud), g_EnemyCmdBgParts[n], c);
+                    Layout_SetPartNamed((Layout *)((S *)hud), g_EnemyCmdIconParts[n], 0x1F40032);
+                    Layout_SetPartNamed((Layout *)((S *)hud), g_EnemyCmdParts[n], 0x1F40019);
                 } else if (j == 0) {
-                    Color c;
-                    c = Layout_GetPartColorNamed((S *)hud, g_PlayerCmdBgParts[n]);
+                    LayoutColor c;
+                    c = Layout_GetPartColorNamed((Layout *)((S *)hud), g_PlayerCmdBgParts[n]);
                     c = BattleHud_GetCmdColor((S *)hud, 7, c.a);
-                    Layout_SetPartColorNamed((S *)hud, g_PlayerCmdBgParts[n], c);
-                    Layout_SetPartNamed((S *)hud, g_PlayerCmdIconParts[n], 0x1F40032);
-                    Layout_SetPartNamed((S *)hud, g_PlayerCmdParts[n], 0x1F40019);
+                    Layout_SetPartColorNamed((Layout *)((S *)hud), g_PlayerCmdBgParts[n], c);
+                    Layout_SetPartNamed((Layout *)((S *)hud), g_PlayerCmdIconParts[n], 0x1F40032);
+                    Layout_SetPartNamed((Layout *)((S *)hud), g_PlayerCmdParts[n], 0x1F40019);
                 }
             } else if (!hid[j] && BattleCmd_IsSkill(hand[j])) {
                 if (j == 1) {
-                    Color c;
-                    c = Layout_GetPartColorNamed((S *)hud, g_EnemyCmdBgParts[n]);
+                    LayoutColor c;
+                    c = Layout_GetPartColorNamed((Layout *)((S *)hud), g_EnemyCmdBgParts[n]);
                     c = BattleHud_GetCmdColor((S *)hud, 6, c.a);
-                    Layout_SetPartColorNamed((S *)hud, g_EnemyCmdBgParts[n], c);
-                    Layout_SetPartNamed((S *)hud, g_EnemyCmdIconParts[n], 0x1F40032);
-                    Layout_SetPartNamed((S *)hud, g_EnemyCmdParts[n], 0x1F40018);
+                    Layout_SetPartColorNamed((Layout *)((S *)hud), g_EnemyCmdBgParts[n], c);
+                    Layout_SetPartNamed((Layout *)((S *)hud), g_EnemyCmdIconParts[n], 0x1F40032);
+                    Layout_SetPartNamed((Layout *)((S *)hud), g_EnemyCmdParts[n], 0x1F40018);
                 } else if (j == 0) {
-                    Color c;
-                    c = Layout_GetPartColorNamed((S *)hud, g_PlayerCmdBgParts[n]);
+                    LayoutColor c;
+                    c = Layout_GetPartColorNamed((Layout *)((S *)hud), g_PlayerCmdBgParts[n]);
                     c = BattleHud_GetCmdColor((S *)hud, 6, c.a);
-                    Layout_SetPartColorNamed((S *)hud, g_PlayerCmdBgParts[n], c);
-                    Layout_SetPartNamed((S *)hud, g_PlayerCmdIconParts[n], 0x1F40032);
-                    Layout_SetPartNamed((S *)hud, g_PlayerCmdParts[n], 0x1F40018);
+                    Layout_SetPartColorNamed((Layout *)((S *)hud), g_PlayerCmdBgParts[n], c);
+                    Layout_SetPartNamed((Layout *)((S *)hud), g_PlayerCmdIconParts[n], 0x1F40032);
+                    Layout_SetPartNamed((Layout *)((S *)hud), g_PlayerCmdParts[n], 0x1F40018);
                 }
             } else {
                 if (j == 1) {
-                    Color c;
-                    c = Layout_GetPartColorNamed((S *)hud, g_EnemyCmdBgParts[n]);
+                    LayoutColor c;
+                    c = Layout_GetPartColorNamed((Layout *)((S *)hud), g_EnemyCmdBgParts[n]);
                     if (res == 0)
                         c = BattleHud_GetCmdColor((S *)hud, 2, c.a);
                     else if (res == 1)
@@ -453,33 +442,33 @@ extern "C" void BattleHud_DrawCmdPanel(BattleHud *hud)
                         c = BattleHud_GetCmdColor((S *)hud, 3, c.a);
                     else
                         c = BattleHud_GetCmdColor((S *)hud, 4, c.a);
-                    Layout_SetPartColorNamed((S *)hud, g_EnemyCmdBgParts[n], c);
+                    Layout_SetPartColorNamed((Layout *)((S *)hud), g_EnemyCmdBgParts[n], c);
                     if (hid[1]) {
-                        Layout_SetPartNamed((S *)hud, g_EnemyCmdIconParts[n], 0x1F40045);
-                        Layout_SetPartNamed((S *)hud, g_EnemyCmdParts[n], 0x1F400BB);
+                        Layout_SetPartNamed((Layout *)((S *)hud), g_EnemyCmdIconParts[n], 0x1F40045);
+                        Layout_SetPartNamed((Layout *)((S *)hud), g_EnemyCmdParts[n], 0x1F400BB);
                     } else {
                         switch (hand[j]) {
                         case 0:
-                            Layout_SetPartNamed((S *)hud, g_EnemyCmdIconParts[n], 0x1F40035);
-                            Layout_SetPartNamed((S *)hud, g_EnemyCmdParts[n], 0x1F4001A);
+                            Layout_SetPartNamed((Layout *)((S *)hud), g_EnemyCmdIconParts[n], 0x1F40035);
+                            Layout_SetPartNamed((Layout *)((S *)hud), g_EnemyCmdParts[n], 0x1F4001A);
                             break;
                         case 3:
-                            Layout_SetPartNamed((S *)hud, g_EnemyCmdIconParts[n], 0x1F4002F);
-                            Layout_SetPartNamed((S *)hud, g_EnemyCmdParts[n], 0x1F40016);
+                            Layout_SetPartNamed((Layout *)((S *)hud), g_EnemyCmdIconParts[n], 0x1F4002F);
+                            Layout_SetPartNamed((Layout *)((S *)hud), g_EnemyCmdParts[n], 0x1F40016);
                             break;
                         case 1:
-                            Layout_SetPartNamed((S *)hud, g_EnemyCmdIconParts[n], 0x1F4002E);
-                            Layout_SetPartNamed((S *)hud, g_EnemyCmdParts[n], 0x1F40015);
+                            Layout_SetPartNamed((Layout *)((S *)hud), g_EnemyCmdIconParts[n], 0x1F4002E);
+                            Layout_SetPartNamed((Layout *)((S *)hud), g_EnemyCmdParts[n], 0x1F40015);
                             break;
                         case 2:
-                            Layout_SetPartNamed((S *)hud, g_EnemyCmdIconParts[n], 0x1F40030);
-                            Layout_SetPartNamed((S *)hud, g_EnemyCmdParts[n], 0x1F40017);
+                            Layout_SetPartNamed((Layout *)((S *)hud), g_EnemyCmdIconParts[n], 0x1F40030);
+                            Layout_SetPartNamed((Layout *)((S *)hud), g_EnemyCmdParts[n], 0x1F40017);
                             break;
                         }
                     }
                 } else if (j == 0) {
-                    Color c;
-                    c = Layout_GetPartColorNamed((S *)hud, g_PlayerCmdBgParts[n]);
+                    LayoutColor c;
+                    c = Layout_GetPartColorNamed((Layout *)((S *)hud), g_PlayerCmdBgParts[n]);
                     if (res == 0)
                         c = BattleHud_GetCmdColor((S *)hud, 1, c.a);
                     else if (res == 1)
@@ -488,26 +477,26 @@ extern "C" void BattleHud_DrawCmdPanel(BattleHud *hud)
                         c = BattleHud_GetCmdColor((S *)hud, 3, c.a);
                     else
                         c = BattleHud_GetCmdColor((S *)hud, 4, c.a);
-                    Layout_SetPartColorNamed((S *)hud, g_PlayerCmdBgParts[n], c);
+                    Layout_SetPartColorNamed((Layout *)((S *)hud), g_PlayerCmdBgParts[n], c);
                     if (hid[0]) {
-                        Layout_SetPartNamed((S *)hud, g_PlayerCmdIconParts[n], 0x1F40045);
-                        Layout_SetPartNamed((S *)hud, g_PlayerCmdParts[n], 0x1F400BB);
+                        Layout_SetPartNamed((Layout *)((S *)hud), g_PlayerCmdIconParts[n], 0x1F40045);
+                        Layout_SetPartNamed((Layout *)((S *)hud), g_PlayerCmdParts[n], 0x1F400BB);
                     } else {
                         switch (hand[j]) {
                         case 1:
-                            Layout_SetPartNamed((S *)hud, g_PlayerCmdIconParts[n], 0x1F4002E);
-                            Layout_SetPartNamed((S *)hud, g_PlayerCmdParts[n], 0x1F40015);
+                            Layout_SetPartNamed((Layout *)((S *)hud), g_PlayerCmdIconParts[n], 0x1F4002E);
+                            Layout_SetPartNamed((Layout *)((S *)hud), g_PlayerCmdParts[n], 0x1F40015);
                             break;
                         case 3:
-                            Layout_SetPartNamed((S *)hud, g_PlayerCmdIconParts[n], 0x1F4002F);
-                            Layout_SetPartNamed((S *)hud, g_PlayerCmdParts[n], 0x1F40016);
+                            Layout_SetPartNamed((Layout *)((S *)hud), g_PlayerCmdIconParts[n], 0x1F4002F);
+                            Layout_SetPartNamed((Layout *)((S *)hud), g_PlayerCmdParts[n], 0x1F40016);
                             break;
                         case 2:
-                            Layout_SetPartNamed((S *)hud, g_PlayerCmdIconParts[n], 0x1F40030);
-                            Layout_SetPartNamed((S *)hud, g_PlayerCmdParts[n], 0x1F40017);
+                            Layout_SetPartNamed((Layout *)((S *)hud), g_PlayerCmdIconParts[n], 0x1F40030);
+                            Layout_SetPartNamed((Layout *)((S *)hud), g_PlayerCmdParts[n], 0x1F40017);
                             break;
                         default:
-                            Layout_SetPartNamed((S *)hud, g_PlayerCmdParts[n], 0x1F400BB);
+                            Layout_SetPartNamed((Layout *)((S *)hud), g_PlayerCmdParts[n], 0x1F400BB);
                             break;
                         }
                     }
@@ -515,17 +504,17 @@ extern "C" void BattleHud_DrawCmdPanel(BattleHud *hud)
             }
             if (IU(side, j, n) || (u && n < v->Lim())) {
                 if (j == 1) {
-                    Color c;
-                    c = Layout_GetPartColorNamed((S *)hud, g_EnemyCmdBgParts[n]);
+                    LayoutColor c;
+                    c = Layout_GetPartColorNamed((Layout *)((S *)hud), g_EnemyCmdBgParts[n]);
                     c = BattleHud_GetCmdColor((S *)hud, 8, c.a);
-                    Layout_SetPartColorNamed((S *)hud, g_EnemyCmdBgParts[n], c);
-                    Layout_SetPartNamed((S *)hud, g_EnemyCmdIconParts[n], mark);
+                    Layout_SetPartColorNamed((Layout *)((S *)hud), g_EnemyCmdBgParts[n], c);
+                    Layout_SetPartNamed((Layout *)((S *)hud), g_EnemyCmdIconParts[n], mark);
                 } else if (j == 0) {
-                    Color c;
-                    c = Layout_GetPartColorNamed((S *)hud, g_PlayerCmdBgParts[n]);
+                    LayoutColor c;
+                    c = Layout_GetPartColorNamed((Layout *)((S *)hud), g_PlayerCmdBgParts[n]);
                     c = BattleHud_GetCmdColor((S *)hud, 8, c.a);
-                    Layout_SetPartColorNamed((S *)hud, g_PlayerCmdBgParts[n], c);
-                    Layout_SetPartNamed((S *)hud, g_PlayerCmdIconParts[n], mark);
+                    Layout_SetPartColorNamed((Layout *)((S *)hud), g_PlayerCmdBgParts[n], c);
+                    Layout_SetPartNamed((Layout *)((S *)hud), g_PlayerCmdIconParts[n], mark);
                 }
             }
         }

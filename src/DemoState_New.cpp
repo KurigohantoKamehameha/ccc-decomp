@@ -4,7 +4,7 @@
 #include "game/heap_funcs.h"
 extern "C" char D_08A1FAC8[1];
 
-inline void *operator new(unsigned, void *p)
+inline void *operator new(unsigned int, void *p)
 {
     return p;
 }

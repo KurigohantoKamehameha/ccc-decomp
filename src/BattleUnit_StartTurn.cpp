@@ -8,6 +8,8 @@ extern "C" {
 #include "game/vec3_funcs.h"
 #include "game/vfpu_funcs.h"
 
+using namespace vec_ops;
+
 void BattleUnit_StartTurn(BattleUnit *unit, int target, unsigned char track, int frames)
 {
     Vec3A point, facing, normalized, current, desired;

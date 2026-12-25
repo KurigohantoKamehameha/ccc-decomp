@@ -5,6 +5,8 @@
 #include "game/vec3_funcs.h"
 #include "game/vfpu_funcs.h"
 
+using namespace vec_ops;
+
 inline void Add3(Pos3W &o, const Pos3W &a, const Pos3W &b)
 {
     Pos3W r;

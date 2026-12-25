@@ -7,6 +7,8 @@
 #include "game/vfpu_funcs.h"
 #include "game/actor_flag_groups.h"
 #include "game/vec_ops.h"
+
+using namespace vec_ops;
 Actor *Actor_FindNearestByLevel(Actor *self, float *out, int team, const char *name)
 {
     Actor *best = 0;

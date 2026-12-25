@@ -160,10 +160,10 @@ class Scan:
         self.tags = tags()
         self.vecs = {t for t, (k, h) in self.tags.items() if h.startswith('vec') or h == 'mat4_axes.h'}
         self.names, seen, bodies = {}, set(), collections.defaultdict(set)
+        where = matches.functions()
+        self.names = {n: p for n, p in where.items() if re.match(r'[A-Z]\w*_\w', n) and readability.is_game(p, self.rows[p][0])}
         for p, r in self.rows.items():
-            n = os.path.basename(p).rsplit('.', 1)[0]
-            if readability.is_game(p, r[0]) and re.match(r'[A-Z]\w*_\w', n):
-                self.names[n] = p
+            if readability.is_game(p, r[0]):
                 for m in re.finditer(r'(?m)^(?:typedef )?(struct|union)(?: __attribute__\(\(.*?\)\)\))? ([A-Z]\w{3,})[^;(\n]*\n?\{', open(ROOT + '/' + p).read()):
                     if m[2] not in self.tags and re.search('[a-z]', m[2]):
                         seen.add((m[2], m[1]))
@@ -174,7 +174,7 @@ class Scan:
         seen = {(n, k) for n, k in seen if n != 'Entry'}
         self.private = {n for n, _ in seen}
         self.tags.update({n: (k, '') for n, k in sorted(seen)})
-        self.libs = {os.path.basename(p).rsplit('.', 1)[0] for p, r in self.rows.items() if not readability.is_game(p, r[0])}
+        self.libs = {n for n, p in where.items() if not readability.is_game(p, self.rows[p][0])}
         self.libs = {n for n in self.libs if not n.startswith(('func_', 'D_', '__'))}
 
     def shared(self, t):
@@ -229,10 +229,9 @@ def collect(sc):
         for m in decl.finditer(text):
             if m[3] in everything:
                 votes[m[3]].append((squash(m[2]), params(m[4])))
-        n = os.path.basename(p).rsplit('.', 1)[0]
-        m = re.search(HEAD % re.escape(n) + r'\{', text)
-        if m and n in sc.names:
-            defs[n] = (squash(m[2]), params(m[4]) or [])
+        for m in re.finditer(HEAD % r'\w+' + r'\{', text):
+            if sc.names.get(m[3]) == p:
+                defs[m[3]] = (squash(m[2]), params(m[4]) or [])
     fixed = {}
     for h in sorted(glob.glob(INC + '*.h'), key=lambda h: (os.path.basename(h) in HAND, h)):
         if os.path.basename(h) in OLD:

@@ -5,6 +5,8 @@
 #include "game/vfpu_funcs.h"
 #include "game/vec_ops.h"
 
+using namespace vec_ops;
+
 inline Vec4A Neg(const Vec4A &a)
 {
     Vec4A r;

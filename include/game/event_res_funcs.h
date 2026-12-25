@@ -2,8 +2,13 @@
 #define GAME_EVENT_RES_FUNCS_H
 
 typedef struct Actor Actor;
+typedef struct EventEffectFile EventEffectFile;
 typedef struct EventFile EventFile;
+typedef struct EventHandle EventHandle;
 typedef struct EventLoadList EventLoadList;
+typedef struct EventModelEntry EventModelEntry;
+typedef struct EventMotionStart EventMotionStart;
+typedef struct EventPicture EventPicture;
 typedef struct EventRes EventRes;
 
 #ifdef __cplusplus
@@ -14,7 +19,7 @@ void EventRes_AddCamBank(EventRes *eventRes, int param_2, unsigned int param_3);
 void EventRes_AddEffectFile(EventRes *eventRes, char *name, int x);
 void EventRes_AddModel(EventRes *eventRes, int a, int b);
 int EventRes_AddMotion(EventRes *eventRes, const char *name, int arg);
-void EventRes_AddMotionStart(EventRes *eventRes, int a, int b, int c, unsigned char d);
+void EventRes_AddMotionStart(EventRes *res, int actorId, int slot, int motionId, unsigned char loop);
 void EventRes_AddPak(EventRes *eventRes, EventLoadList *eventLoadList, int b);
 void EventRes_AddPicture(EventRes *eventRes, char *path, int x);
 void EventRes_AddSoundBank(EventRes *eventRes, int id, int tag);
@@ -26,13 +31,13 @@ int EventRes_CopyName(EventRes *eventRes, EventFile *eventFile, EventFile *event
 EventRes *EventRes_Ctor(EventRes *eventRes);
 void EventRes_DisableActors(EventRes *eventRes);
 void EventRes_Dtor(int p0, int p1);
-int EventRes_GetCamBank(int p0, int p1);
+EventHandle *EventRes_GetCamBank(EventRes *res, int index);
 int EventRes_GetCount(EventRes *eventRes, unsigned int kind);
-int EventRes_GetEffectFile(int p0, int p1);
-int EventRes_GetModel(int p0, int p1);
-int EventRes_GetMotionStart(int p0, int p1);
+EventEffectFile *EventRes_GetEffectFile(EventRes *res, int index);
+EventModelEntry *EventRes_GetModel(EventRes *res, int index);
+EventMotionStart *EventRes_GetMotionStart(EventRes *res, int index);
 int EventRes_GetMotionStartCount(EventRes *eventRes);
-int EventRes_GetPicture(int p0, int p1);
+EventPicture *EventRes_GetPicture(EventRes *res, int index);
 int EventRes_GetServantPakGroup(EventRes *eventRes, int x);
 int EventRes_GetServantPakId(EventRes *unused, int base, int n);
 int EventRes_GetServantPakIndex(void *t, int x);

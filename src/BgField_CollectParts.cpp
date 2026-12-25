@@ -11,6 +11,8 @@
 #include "game/vfpu_funcs.h"
 #include "game/vec_ops.h"
 
+using namespace vec_ops;
+
 struct Cell {
     int n;
     int idx[6];

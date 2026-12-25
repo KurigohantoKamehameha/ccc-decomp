@@ -1,34 +1,23 @@
+#include "game/field_obj.h"
+#include "game/field_obj_funcs.h"
 #include "game/field_obj_globals.h"
-
-#ifdef __cplusplus
-extern "C" {
-#endif
+#include "game/field_obj_list.h"
+#include "game/field_scene_funcs.h"
+#include "game/field_funcs.h"
+#include "game/game_flags.h"
+#include "game/save.h"
+#include "game/libc_funcs.h"
 
 void FieldObj_PopDrawFlags(void)
 {
-    int *var_a1;
-    int var_a2;
-    void *temp_a3;
-    void *temp_a3_2;
-    void *var_a0;
-
-    var_a2 = 0;
-    var_a1 = &g_FieldObjLists;
-    do {
-        temp_a3 = *var_a1 + 0x230;
-        var_a0 = (*(void **)((char *)temp_a3 + 4));
-        if (var_a0 != temp_a3) {
-            do {
-                temp_a3_2 = (*(void **)((char *)var_a0 + 0));
-                (*(int *)((char *)temp_a3_2 + 0xF0)) = (int)(*(int *)((char *)temp_a3_2 + 0x1D8));
-                var_a0 = (*(void **)((char *)var_a0 + 4));
-            } while (var_a0 != (*var_a1 + 0x230));
+    for (int i = 0; i < 4; i++) {
+        FieldObjNode *head = &g_FieldObjLists[i]->head;
+        FieldObjNode *node = head->next;
+        while (node != &g_FieldObjLists[i]->head) {
+            FieldObj *obj = node->obj;
+            obj->drawFlags = obj->savedDrawFlags;
+            node = node->next;
         }
-        var_a2 += 1;
-        var_a1 += 1;
-    } while (var_a2 < 4);
+    }
 }
 
-#ifdef __cplusplus
-}
-#endif

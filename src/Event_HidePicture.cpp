@@ -1,28 +1,18 @@
 #include "game/event.h"
 #include "game/event_funcs.h"
+#include "game/event_res_funcs.h"
+#include "game/surface_funcs.h"
 #include "game/surface_globals.h"
 
-extern "C" {
-typedef struct Slot {
-    int id;
-    char pad4[0x40];
-    unsigned int flags;
-} Slot;
-
-int EventRes_GetCount(void *res, int a);
-Slot *EventRes_GetPicture(void *res, int i);
-
-void Event_HidePicture(Event *e, int id)
+void Event_HidePicture(Event *event, int id)
 {
-    if (EventRes_GetCount(e->res, 2) > 0) {
-        int i;
-        for (i = 0; i < 10; i++) {
-            if (EventRes_GetPicture(e->res, i)->id == id && EventRes_GetPicture(e->res, i)->id >= 0) {
-                Slot *sl = EventRes_GetPicture(e->res, i);
-                sl->flags |= g_SurfaceHidden;
+    if (EventRes_GetCount(event->res, 2) > 0) {
+        for (int i = 0; i < 10; i++) {
+            if (EventRes_GetPicture(event->res, i)->bank == id && EventRes_GetPicture(event->res, i)->bank >= 0) {
+                EventPicture *picture = EventRes_GetPicture(event->res, i);
+                picture->surface.flags |= g_SurfaceHidden;
                 break;
             }
         }
     }
-}
 }

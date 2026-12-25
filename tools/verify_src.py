@@ -15,6 +15,5 @@ CANDS = {}
 for path, (a, comp, opts) in matches.load().items():
     if matches.flagset(comp, opts) != want or (only and path not in only):
         continue
-    n = a2n.get(a)
-    if n:
+    for n in filter(None, map(a2n.get, matches.every(a))):
         CANDS[n] = [open(os.path.join(ROOT, path)).read()]

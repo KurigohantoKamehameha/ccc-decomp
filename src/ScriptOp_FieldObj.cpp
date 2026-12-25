@@ -30,6 +30,8 @@
 #include "game/vec_copy.h"
 #include "game/vec_ops.h"
 
+using namespace vec_ops;
+
 struct FO {
     char p0[0x4C];
     Model **vars;

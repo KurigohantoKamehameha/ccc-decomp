@@ -1,6 +1,8 @@
 #include "game/vec_ops.h"
 #include "game/game_camera_funcs.h"
 
+using namespace vec_ops;
+
 struct GameCameraView {
     char p00[0x70];
     Pos3W viewEye, viewTarget;

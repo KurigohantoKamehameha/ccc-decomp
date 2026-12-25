@@ -24,6 +24,8 @@
 #include "game/script_context_globals.h"
 #include "game/vec_ops.h"
 
+using namespace vec_ops;
+
 extern "C" void *BgField_GetCollisionList(float f);
 #define PL (((Actor *)g_ScriptContext.actor))
 

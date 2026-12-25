@@ -3,7 +3,7 @@
 
 extern "C" char s_p_Game2_Fate_Fate_IePSPlib_System_IePSPMemory_h[1];
 
-inline void *operator new(unsigned, void *p)
+inline void *operator new(unsigned int, void *p)
 {
     return p;
 }

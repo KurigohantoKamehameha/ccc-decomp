@@ -7,6 +7,8 @@
 #include "game/actor_globals.h"
 #include "game/camera_globals.h"
 
+using namespace vec_ops;
+
 extern "C" {
 float Camera_GetYaw(Camera *);
 }

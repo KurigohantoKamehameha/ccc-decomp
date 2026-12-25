@@ -2416,15 +2416,15 @@ src/FieldModel_ReleaseInstance.cpp	088DE764	SNC 1.2.7503.0	-O2 CPP
 src/FieldModel_SetLoop.c	088DE4D0	SNC 1.2.7503.0	-O2
 src/FieldModel_SetPaletteAnim.cpp	088DE3F0	SNC 1.2.7503.0	-O2 CPP
 src/FieldObj_AttachToActor.cpp	088DE8A4	SNC 1.2.7503.0	-O2 CPP
-src/FieldObj_ClearFlagsByName.cpp	088DDAF8	SNC 1.2.7503.0	-O2
+src/FieldObj_ClearFlagsByName.cpp	088DDAF8	SNC 1.2.7503.0	-O2 CPP
 src/FieldObj_CollideActor.cpp	088DF6C4	SNC 1.2.7503.0	-O2 CPP
 src/FieldObj_CollideActors.cpp	088DCFEC	SNC 1.2.7503.0	-O2 CPP
 src/FieldObj_CollidePairs.cpp	088DD20C	SNC 1.2.7503.0	-O2 CPP
 src/FieldObj_CountByFlags.cpp	088DBC54	SNC 1.2.7503.0	-O2 CPP
 src/FieldObj_DarkenAll.cpp	088DC93C	SNC 1.2.7503.0	-O2 CPP
 src/FieldObj_Delete.cpp	088DEEB0	SNC 1.2.7503.0	-O2 CPP
-src/FieldObj_DeleteAll.cpp	088DB688	SNC 1.2.7503.0	-O2
-src/FieldObj_DeleteByFlags.cpp	088DB9D0	SNC 1.2.7503.0	-O2
+src/FieldObj_DeleteAll.cpp	088DB688	SNC 1.2.7503.0	-O2 CPP
+src/FieldObj_DeleteByFlags.cpp	088DB9D0	SNC 1.2.7503.0	-O2 CPP
 src/FieldObj_DestroyScripts.cpp	088DF68C	SNC 1.2.7503.0	-O2 CPP
 src/FieldObj_DetachFromActor.cpp	088DE8E8	SNC 1.2.7503.0	-O2 CPP
 src/FieldObj_Draw.cpp	088DF550	SNC 1.2.7503.0	-O2 CPP
@@ -2460,14 +2460,14 @@ src/FieldObj_IsWall.cpp	088DECA4	SNC 1.2.7503.0	-O2 CPP
 src/FieldObj_LoadScript.cpp	088DD8A4	SNC 1.2.7503.0	-O2 CPP
 src/FieldObj_MoveByName.cpp	088DCA94	SNC 1.2.7503.0	-O2 CPP
 src/FieldObj_New.cpp	088E0174	SNC 1.2.7503.0	-O2 CPP
-src/FieldObj_PopDrawFlags.cpp	088DE84C	SNC 1.2.7503.0	-O2
-src/FieldObj_PushDrawFlags.cpp	088DE7EC	SNC 1.2.7503.0	-O2
+src/FieldObj_PopDrawFlags.cpp	088DE84C	SNC 1.2.7503.0	-O2 CPP
+src/FieldObj_PushDrawFlags.cpp	088DE7EC	SNC 1.2.7503.0	-O2 CPP
 src/FieldObj_RayCast.cpp	088DDBAC	SNC 1.2.7503.0	-O2 CPP
 src/FieldObj_RestoreColorAll.cpp	088DC9E8	SNC 1.2.7503.0	-O2 CPP
 src/FieldObj_SetCheckpointActive.cpp	088DC7EC	SNC 1.2.7503.0	-O2 CPP
 src/FieldObj_SetDisabled.cpp	088DBCBC	SNC 1.2.7503.0	-O2 CPP
 src/FieldObj_SetDoor.cpp	088DBDD0	SNC 1.2.7503.0	-O2 CPP
-src/FieldObj_SetFlagsByName.cpp	088DDA44	SNC 1.2.7503.0	-O2
+src/FieldObj_SetFlagsByName.cpp	088DDA44	SNC 1.2.7503.0	-O2 CPP
 src/FieldObj_SetHidden.cpp	088DB844	SNC 1.2.7503.0	-O2 CPP
 src/FieldObj_SetHiddenById.cpp	088DC8BC	SNC 1.2.7503.0	-O2 CPP
 src/FieldObj_SetModelColor.cpp	088DF3E8	SNC 1.2.7503.0	-O2 CPP
@@ -2487,10 +2487,10 @@ src/FieldObj_ToggleShieldLv1.cpp	088DC19C	SNC 1.2.7503.0	-O2 CPP
 src/FieldObj_ToggleShieldLv2.cpp	088DC2AC	SNC 1.2.7503.0	-O2 CPP
 src/FieldObj_ToggleShieldLv3.cpp	088DC3BC	SNC 1.2.7503.0	-O2 CPP
 src/FieldObj_Update.cpp	088DEF0C	SNC 1.2.7503.0	-O2 CPP
-src/FieldObj_UpdateAll.cpp	088DCE14	SNC 1.2.7503.0	-O2
+src/FieldObj_UpdateAll.cpp	088DCE14	SNC 1.2.7503.0	-O2 CPP
 src/FieldObj_UpdateFade.cpp	088DF0B8	SNC 1.2.7503.0	-O2 CPP
 src/FieldObj_UpdateIfRunning.cpp	08965FD8	SNC 1.2.7503.0	-O2 CPP
-src/FieldObj_UpdateManual.cpp	088DCF04	SNC 1.2.7503.0	-O2
+src/FieldObj_UpdateManual.cpp	088DCF04	SNC 1.2.7503.0	-O2 CPP
 src/FieldObj_UpdateMove.cpp	088DF14C	SNC 1.2.7503.0	-O2 CPP
 src/FieldObj_UpdateSinking.cpp	088DFED4	SNC 1.2.7503.0	-O3 CPP
 src/FieldScene_ClearFade.cpp	08967D6C	SNC 1.2.7503.0	-O2 CPP

@@ -14,7 +14,9 @@
 #include "game/collision_group_funcs.h"
 #include "game/camera_globals.h"
 #include "game/pad.h"
-#include "game/vec_ops_plain.h"
+#include "game/vec_ops.h"
+
+using namespace vec_ops_plain;
 
 struct GameCamera {
     char p00[0x48];

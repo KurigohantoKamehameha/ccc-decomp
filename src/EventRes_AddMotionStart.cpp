@@ -1,20 +1,15 @@
-#include "game/event_file.h"
+#include "game/event.h"
+#include "game/event_funcs.h"
+#include "game/event_res_funcs.h"
 
-struct EventRes {
-    char pad[0x2BE0];
-    struct EventMotionStart e[17];
-    char p2[0x2CF4 - 0x2BE0 - 17 * 16];
-    int n;
-};
-
-extern "C" void EventRes_AddMotionStart(EventRes *eventRes, int a, int b, int c, unsigned char d)
+void EventRes_AddMotionStart(EventRes *res, int actorId, int slot, int motionId, unsigned char loop)
 {
-    int n = eventRes->n;
+    int n = res->motionStartCount;
     if (n < 15) {
-        eventRes->e[n].actorId = a;
-        eventRes->e[n].slot = b;
-        eventRes->e[n].motionId = c;
-        eventRes->e[n].loop = d;
-        eventRes->n = n + 1;
+        res->motionStarts[n].actorId = actorId;
+        res->motionStarts[n].slot = slot;
+        res->motionStarts[n].motionId = motionId;
+        res->motionStarts[n].loop = loop;
+        res->motionStartCount = n + 1;
     }
 }

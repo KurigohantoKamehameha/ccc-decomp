@@ -5,7 +5,9 @@
 #include "game/trail_strip_funcs.h"
 #include "game/vfpu_funcs.h"
 #include "game/camera_globals.h"
-#include "game/vec_ops_plain.h"
+#include "game/vec_ops.h"
+
+using namespace vec_ops_plain;
 
 struct Vtx {
     float u, v;

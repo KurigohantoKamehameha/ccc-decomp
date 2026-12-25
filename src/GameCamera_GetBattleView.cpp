@@ -4,6 +4,8 @@
 #include "game/vec_ops.h"
 #include "game/game_camera_funcs.h"
 
+using namespace vec_ops;
+
 extern "C" {
 int Battle_GetDistanceBand(Battle *, float);
 }

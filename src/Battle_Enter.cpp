@@ -34,9 +34,9 @@ struct B {
     int startVoice;
 };
 
-inline void *operator new(unsigned n)
+inline void *operator new(unsigned int size)
 {
-    return Mem_New(n);
+    return Mem_New(size);
 }
 
 extern "C" char s_battle_Script_camSp_dat[1], s_battle_Script_battleSeq_dat[1];

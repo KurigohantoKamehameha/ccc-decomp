@@ -1,9 +1,11 @@
+#include "game/event.h"
+#include "game/event_funcs.h"
 #include "game/event_res_funcs.h"
 
-int EventRes_GetMotionStart(int p0, int p1)
+EventMotionStart *EventRes_GetMotionStart(EventRes *res, int index)
 {
-    if ((p1 < 15) == 0) {
+    if (index >= 15) {
         return 0;
     }
-    return ((p0 + (p1 << 4)) + 11232);
+    return &res->motionStarts[index];
 }

@@ -5,7 +5,9 @@
 #include "game/libc_funcs.h"
 #include "game/vec3_funcs.h"
 #include "game/vfpu_funcs.h"
-#include "game/vec_ops_plain.h"
+#include "game/vec_ops.h"
+
+using namespace vec_ops_plain;
 
 struct CamAnim {
     CamTrack pos[3];

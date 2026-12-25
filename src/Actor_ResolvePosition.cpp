@@ -8,6 +8,8 @@
 #include "game/libc_funcs.h"
 #include "game/design_data_funcs.h"
 
+using namespace vec_ops;
+
 extern "C" {
 void Actor_GetPos(Actor *, Pos3W *);
 float Actor_GetYaw(Actor *);

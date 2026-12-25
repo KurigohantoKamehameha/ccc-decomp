@@ -11,6 +11,8 @@
 #include "game/camera_globals.h"
 #include "game/actor_flag_groups.h"
 
+using namespace vec_ops;
+
 struct V4 {
     float x, y, z, r;
 } __attribute__((aligned(16)));

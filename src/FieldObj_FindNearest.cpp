@@ -7,6 +7,8 @@
 #include "game/vfpu_funcs.h"
 #include "game/field_obj_globals.h"
 #include "game/vec_ops.h"
+
+using namespace vec_ops;
 FieldObj *FieldObj_FindNearest(Vec3WA *pos, int mask, int excl, float *dist)
 {
     Vec3WA d;

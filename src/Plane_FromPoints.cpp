@@ -2,7 +2,9 @@
 #include "game/vec.h"
 #include "game/plane_funcs.h"
 #include "game/vfpu_funcs.h"
-#include "game/vec_ops_copy.h"
+#include "game/vec_ops.h"
+
+using namespace vec_ops_copy;
 
 struct Plane {
     float x, y, z, d;

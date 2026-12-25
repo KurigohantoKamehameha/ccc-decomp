@@ -1,0 +1,45 @@
+# Folder and file of each game function: REGEX of the name, folder, file (default: the part before the first _).
+# The first line that matches wins. tools/join_module.py reads it.
+Actor_(?:\w*(?:Look|HeadPos)\w*) actor ActorLookAt
+Actor_(?:\w*(?:Ai[A-Z]|AiStub|AutoBattle|Rule|Script|Respawn|PathDistance|MasterMp|SkillCost|TriggerZone|PartnerGuard|TickCooldown)\w*|UpdateAi|ResetAi|GetReactionAction|GetForcedAction|ApplyAction|ChooseAction|GetMoveAction|FollowPath|SetPath|IsOnPath|IsTargetInView|IsWithinFacingArc|SwapWithPartner) actor ActorAi
+Actor_(?:\w*(?:Costume|Color|Tint|Overlay|Gray|Sepia|Face|Cheek|Blink|Glasses|Hair|Eye|Mouth|HiShape|Accessory|Shape|PartFades|Hands|Weapon|Fade|Texture|Invisible|Shadow)\w*) actor ActorAppearance
+Actor_(?:Find\w+|GetAt|IsTargetable|CompareLevel|ShowByName|GetPartnerOrLeader) actor ActorFind
+Actor(?:|Mgr|Callback|Ref|Textures) actor
+(?:LookAt|LookAtNpc|LookPose|LookTurn|Player|Party|Master|Footstep) actor
+BattleUnit_(?:Queue\w+|Run(?!SkillScript)\w+|\w+If|StartShot|StartShake|Show(?!TickResult|Effects)\w*|StartFreeze|StartSlow|StartRoll|StartFov|SetNear|SetFar|SetHands|SelectFace|SetBlinkMode|ChangeField|StartScreenFade|Hold|StartFieldFade|MoveTo|SetZoom|SetShift|SetBloom) battle BattleUnitEvents
+BattleUnit_(?:\w*(?:Effect|Buffs|Ailment|Seals|Stun|TickResult)\w*) battle BattleUnitEffects
+BattleUnit_(?:\w*(?:Hit|Mod|Atk|DamageCut|Pattern|Targets|CanUseSkill|CheckCond|ApplySkill|ApplyCure|Mp|Hp)\w*) battle BattleUnitHits
+Battle_(?:\w*(?:Cmd|Chain|Infos?Rank)\w*) battle BattleCommands
+Battle_(?:\w*(?:Hougu|Extra|Revive|FoeSkill|Support|Action|Skill|Hits|Return|Approach|Judge)\w*) battle BattleActions
+Battle_(?:\w*(?:Voice|Draw|Camera|Effects|FieldTint|Clip|Axis|Units|Unit(?:Up|Down|Events|Positions)|Place|BasePositions|Bgm)\w*) battle BattleScene
+Battle\w* battle
+(?:Command|CommonUi|Damage|Digits|HitEffects|HouguField|Skill|SkillData|SkillEntry|SkillMotion|ServantSkill|AtkData|EnemyAtk|ServantAtk|UnitPattern|Power|Crt) battle
+Chara(?!Viewer)\w* chara
+(?:ChaData|CostumeColor|CostumePalettes|EnemyId|EnemyParam|MasterParam|ServantParam|Param|ParamTables|PropTable|Level|LevelData|Bone|BoneRef|NpcPack|ResidentData) chara
+(?:Camera|GameCamera|CamAnim|CamBank|Frustum|Shadow|LensFlare|Surface|Edram|Gfx|GfxCmd|PrimFilter|PrimTask|RenderQueue|RenderTask|ScreenFilter|ScreenFx|ScreenBreak|TexBank|TexBankEntry|TexData|TexPack|TexRef|TextureAnim|Palette\w*|Color\w*) gfx
+(?:Force|Motion|Offset|Position|Rotation|Scale|Shape|Speed|Texture|Uv|Color|Direction)Keys model AnimKeys
+Color(?:4444|5551|565|8888) gfx ColorFormats
+Palette\d+x\d+ gfx PaletteSizes
+Model_(?:\w*(?:Draw|Cmd|Emit|Palette|Fog|Material|Texture|Tween|Anim|Clip)\w*) model ModelDraw
+(?:Model|ModelClip|Mob|MobAnim|MobTask|Motion|MotionPak|MotionSet|AnimArc|AnimArcEntry|AnimArcHeader|KeyAnim|MaterialAnim|RotAnim|OffsetAnim|ScaleAnim|SpeedAnim|ForceAnim|UvAnim|UvAnimData|UvAnimPak|IfModel|Portrait|CharaViewer) model
+(?:Effect\w*|Emitter\w*|Particle\w*|Trail\w*|Elem) effect
+BgField_(?:\w*(?:Current|GetId|GetLight|SetLightBox|GetFog|GetWave|GetPoison|GetBase|RunFaded|RunOpaque|RunAnimated|CheckTraps|CheckWalkable)\w*) field BgFieldCurrent
+BgField_(?:\w*(?:Model|Part|Palette|Dungeon|Fade|Darken|Brighten|GroundEffect|Shape)\w*) field BgFieldModels
+(?:Bg\w+|Field\w*|FlowState|Area|AreaRoute|AreaShape|AreaTrigger|NavGrid|Path|Collision\w*|PartCollision|Treasure|Recovery|Checkpoint|Table|Blink|Hunting) field
+(?:Event(?!UI)\w*|Story|Flag|MinimapFlags|Var|MoveSelect|Portrait) event
+(?:Script\w*|Proc|VolatileMem) script
+(?:Layout\w*|Text|TextBuf|TextField|TextTask|Font|GlyphMap|ListCursor|MenuInput|MenuIndicator|Menu|ScrollBar\w*|Ui|Hud|HudHelp|HudText|Number|Gauge|NamePlate|SkillIcon\w*|TimeIcon|FadeRect|StringList|Str) layout
+(?:Advice|Bbc|DeadEnd|Equip|Gallery|InfoMatPop|InfoMatrix|ItemMenu|Mission|NameEntry|OptionMenu|Progress|Reizyu|Osioki|Poem|SaveMenu|Sg|SgDir|Shop|StaffRoll|StatusMenu|SvtSelect|Title|EventUI|MyRoom|DungeonSelect|MainMenu|DayEnd|EquipMenu)(?:State|Global|TaskState) menu =
+(?:Dungeon\w+|Minimap|AreaTitle|HuntingGet|HuntingHud|TriggerGet|TriggerUse|NextObjective|ObjectiveTimer|DayResult|Day|DayEnd\w*|Beginning|Select) dungeon
+(?:Sound\w*|Se|SeVoice|At3|Atrac|Movie\w*) sound
+(?:Save(?!Menu)\w*|SystemDialog|MsgDialog\w*|Install\w*|Pak|PakListGlobal|PackFile|File\w*|ObjFile\w*|Chunk|Lz|MemFile|ResTable|Binder|AssetTable|Dns|LoadScreen|LoadWait\w*) system
+(?:Mem|Heap|Heap3|FixedPool|BlockHeap|Task|TaskList|Mutex|Pad|Debug|IntRing|List|ListLink|DList|Game|GameFlow|GameState|GameFlagGuard|GameUi|Config|PlayTime|MessageSpeed|Logo|Inventory|Item|ItemParam|Money|UseScope|DemoScene|DemoState|Frame|Slot|Size|CharTable|DesignData) system
+(?:Mat4|Math|Vec3|Angle|Plane|Sphere|Segment|Box|Geom|Shape|Random) math
+func_08806800 dungeon Day
+func_08806D18|func_0896C9EC system Game
+func_0881037C actor LookPose
+func_0881F7B8 actor Player
+func_08821E40 chara CharaId
+func_089560A4 effect EffectLists
+func_08956138 model AnimKeys
+[A-Z]\w* menu

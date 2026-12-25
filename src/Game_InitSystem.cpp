@@ -61,9 +61,9 @@ struct S4 {
     S4() { GameCamera_Ctor((GameCamera *)this); }
 };
 
-static inline void *operator new(unsigned int sz)
+inline void *operator new(unsigned int size)
 {
-    return Mem_New(sz);
+    return Mem_New(size);
 }
 
 void Game_InitSystem(void)

@@ -7,7 +7,7 @@
 #include "game/title_state_funcs.h"
 extern "C" char D_08A1FA58[1];
 
-inline void *operator new(unsigned, void *p)
+inline void *operator new(unsigned int, void *p)
 {
     return p;
 }

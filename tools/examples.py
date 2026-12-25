@@ -46,7 +46,7 @@ class Index:
         self.calls = callees()
         done = matches.addresses()
         info = matches.load()
-        self.src = {v[0]: (p, v) for p, v in info.items()}
+        self.src = {x: (p, info[p]) for x, p in matches.by_address().items()}
         self.matched = {n: v for n, v in self.fs.items() if v[0] in done and len(v[1]) >= 4}
         self.todo = {n: v for n, v in self.fs.items() if v[0] not in done}
         self.shi = {}

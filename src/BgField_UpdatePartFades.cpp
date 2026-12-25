@@ -9,6 +9,8 @@
 #include "game/field_funcs.h"
 #include "game/vfpu_funcs.h"
 #include "game/vec_ops.h"
+
+using namespace vec_ops;
 struct Ent {
     int f0;
     unsigned char on;

@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import adopt_types
 import adopt_vectors
 import matches
+import readability
 import rename_private
 from adopt_header import strip_methods
 
@@ -154,7 +155,7 @@ def main():
     ap.add_argument('--to', dest='hi', default='089A67AC')
     a = ap.parse_args()
     rows = matches.load()
-    files = a.files or [p for p, r in sorted(rows.items()) if p.count('/') == 1 and int(a.lo, 16) <= r[0] < int(a.hi, 16)]
+    files = a.files or [p for p, r in sorted(rows.items()) if readability.is_game(p, r[0]) and int(a.lo, 16) <= r[0] < int(a.hi, 16)]
     jobs = [(p, matches.flagset(*rows[p][1:])) for p in files if DEF.search(open(os.path.join(ROOT, p)).read())]
     n = 0
     with ProcessPoolExecutor(min(8, os.cpu_count() or 1), mp_context=mp.get_context('fork'), initializer=adopt_vectors.start) as ex:

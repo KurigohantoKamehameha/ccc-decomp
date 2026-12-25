@@ -1,26 +1,19 @@
 #include "game/info_matrix_funcs.h"
 #include "game/text_globals.h"
+#include "game/info_matrix_globals.h"
 
 extern "C" {
-struct A {
-    int text;
-    int textSize;
-    int rules[8];
-    int images[8];
-};
-extern struct A g_InfoMatrixFiles;
-extern float g_InfoMatrixTextSize[2];
 
 void InfoMatrix_StaticInit(void)
 {
     int i;
-    g_InfoMatrixFiles.text = 0;
-    g_InfoMatrixFiles.textSize = 0;
+    g_InfoMatrixFiles.records.data = 0;
+    g_InfoMatrixFiles.records.size = 0;
     for (i = 0; i < 8; i++) {
-        g_InfoMatrixFiles.rules[i] = 0;
+        g_InfoMatrixFiles.models[i] = 0;
         g_InfoMatrixFiles.images[i] = 0;
     }
-    g_InfoMatrixTextSize[0] = g_DefaultTextSize;
-    g_InfoMatrixTextSize[1] = g_DefaultTextSize;
+    g_InfoMatrixTextSize.x = g_DefaultTextSize;
+    g_InfoMatrixTextSize.y = g_DefaultTextSize;
 }
 }

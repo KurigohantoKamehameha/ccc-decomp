@@ -72,5 +72,15 @@ def members(base):
     return MEMBERS.get(base, [base])
 
 
+def functions():
+    """name -> path of the source it is in."""
+    return {name_at().get(x, 'func_%08X' % x): path for path, (a, _, _) in load().items() for x in every(a)}
+
+
+def by_address():
+    """address -> path of the source that has the function."""
+    return {x: path for path, (a, _, _) in load().items() for x in every(a)}
+
+
 def flagset(comp, opts):
     return (FLAGSET.get(comp, '') + opts).strip()

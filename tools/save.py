@@ -25,8 +25,8 @@ def rename_refs(s):
 
 dest = os.environ.get('SAVE_DIR', 'src')
 rows = matches.load()
-have = {os.path.splitext(os.path.basename(p))[0] for p in rows}
-addrs = {v[0] for v in rows.values()}
+have = set(matches.functions())
+addrs = matches.addresses()
 new = []
 for d in sys.argv[1:]:
     tsv = os.path.join(d, 'matches.tsv')

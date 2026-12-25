@@ -22,7 +22,7 @@ void *Camera_GetListenerMatrix(Camera *cam);
 float Camera_GetNear(Camera *c);
 float *Camera_GetProjection(Camera *c);
 void *Camera_GetView(Camera *c);
-void Camera_GetYaw(Camera *c);
+float Camera_GetYaw(Camera *c);
 Vec3 *Camera_Project(Camera *cam, Vec3 *dst, Vec3 *src);
 void Camera_SetEye(Camera *c, const Vec3W *v);
 void Camera_SetFar(Camera *c, float v);

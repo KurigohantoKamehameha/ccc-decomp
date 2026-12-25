@@ -1,6 +1,7 @@
 #ifndef GAME_EVENT_FILE_H
 #define GAME_EVENT_FILE_H
 
+#include "game/panel_surface.h"
 #include "game/vec.h"
 
 typedef struct EventFile {
@@ -22,7 +23,8 @@ typedef struct EventHandle {
 
 typedef struct EventPicture {
     int bank;
-    char name[0x5C];
+    char pad4[0xC];
+    Surface surface;
     int id;
     unsigned char negatePriority;
     char pad65[0xB];

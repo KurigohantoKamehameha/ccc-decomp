@@ -3,7 +3,7 @@
 #include "game/costume_palettes_funcs.h"
 #include "game/mem_funcs.h"
 
-inline void *operator new(unsigned size)
+inline void *operator new(unsigned int size)
 {
     return Mem_New(size);
 }

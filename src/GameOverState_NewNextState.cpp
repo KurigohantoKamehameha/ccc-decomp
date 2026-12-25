@@ -6,7 +6,7 @@
 
 extern "C" char D_08A1FA90[1];
 
-inline void *operator new(unsigned, void *p)
+inline void *operator new(unsigned int, void *p)
 {
     return p;
 }

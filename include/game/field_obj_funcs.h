@@ -14,7 +14,7 @@ typedef struct Vec3WA Vec3WA;
 extern "C" {
 #endif
 void FieldObj_AttachToActor(int p0, int p1, int p2, int p3);
-void FieldObj_ClearFlagsByName(int arg0, int arg1);
+void FieldObj_ClearFlagsByName(const char *name, int flags);
 void FieldObj_CollideActor(Actor *a);
 void FieldObj_CollideActors(void);
 void FieldObj_CollidePairs(void);
@@ -65,7 +65,7 @@ void FieldObj_RestoreColorAll(void);
 void FieldObj_SetCheckpointActive(int id, int on);
 void FieldObj_SetDisabled(const char *name, int id, int on);
 void FieldObj_SetDoor(int id, int on);
-void FieldObj_SetFlagsByName(int arg0, int arg1);
+void FieldObj_SetFlagsByName(const char *name, int flags);
 void FieldObj_SetHidden(int a, int b, int hide);
 void FieldObj_SetHiddenById(int id, int on);
 void FieldObj_SetModelColor(FieldObj *fieldObj, int v);

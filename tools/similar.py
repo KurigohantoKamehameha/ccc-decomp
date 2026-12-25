@@ -48,7 +48,7 @@ def main():
     args = ap.parse_args()
     fs = functions()
     done = matches.addresses()
-    path_of = {v[0]: p for p, v in matches.load().items()}
+    path_of = matches.by_address()
     matched = {n: v for n, v in fs.items() if v[0] in done and len(v[1]) >= 8}
     todo = {n: v for n, v in fs.items() if v[0] not in done and len(v[1]) >= 8}
     if args.game:

@@ -8,6 +8,8 @@
 #include "game/field_trigger_funcs.h"
 #include "game/look_at_funcs.h"
 
+using namespace vec_ops;
+
 struct A;
 
 struct Ev {

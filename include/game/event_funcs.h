@@ -3,6 +3,7 @@
 
 typedef struct Actor Actor;
 typedef struct Event Event;
+typedef struct EventPicture EventPicture;
 typedef struct EventRes EventRes;
 typedef struct Vec3W Vec3W;
 
@@ -12,7 +13,7 @@ extern "C" {
 void Event_AddActor(Event *p0, int p1, int p2);
 void Event_AddActorRestore(int param_1, int param_2, unsigned int param_3, unsigned int param_4);
 void Event_AddHiddenActor(Event *p0, Actor *p1);
-int Event_AreModelsDone(int *arg0);
+int Event_AreModelsDone(Event *event);
 void Event_AttachMotions(Event *s, Actor *actor);
 void Event_ClearBusy(Event *s);
 void Event_ClearCurrentBusy(void);
@@ -23,7 +24,7 @@ void Event_DisableActors(Event *s);
 void Event_Draw(int p0);
 void Event_DrawPictures(Event *o);
 void Event_Dtor(int p0, int p1);
-int *Event_FindPicture(Event *o, int id);
+EventPicture *Event_FindPicture(Event *event, int id);
 void Event_FormatPakName(Event *e, int kind);
 int Event_Get(void);
 int Event_HasEffectFile(Event *o, int id);
@@ -41,11 +42,11 @@ void Event_LoadPak(Event *e, int *arg);
 void Event_Open(int a);
 void Event_PlayCamera(Event *o, int idx);
 void Event_PlayCameraAt(Event *o, int idx, Vec3W *pos, float yaw);
-void Event_PlayModels(int *arg0);
+void Event_PlayModels(Event *event);
 void Event_PrepareScript(Event *o);
 void Event_RefreshCurrentPaks(int a);
 int Event_RefreshPaks(Event *p0, int arg1);
-void Event_ReleaseModels(int *arg0);
+void Event_ReleaseModels(Event *event);
 void Event_ReleaseRes(Event *p0);
 void Event_ReloadServant(Event *o, int kind);
 void Event_ReloadServantEx(Event *o, int kind);

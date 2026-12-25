@@ -18,6 +18,8 @@
 #include "game/frame_globals.h"
 #include "game/actor_flag_groups.h"
 
+using namespace vec_ops;
+
 struct Eff {
     int flags;
 };

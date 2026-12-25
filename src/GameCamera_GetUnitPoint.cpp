@@ -12,6 +12,8 @@
 #include "game/vec3_funcs.h"
 #include "game/mat4_globals.h"
 
+using namespace vec_ops;
+
 struct BattleUnitView : BattleUnit {
     void Put(Vec3A *r) const
     {

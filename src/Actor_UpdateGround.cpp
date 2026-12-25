@@ -8,6 +8,8 @@
 #include "game/vfpu_funcs.h"
 #include "game/collision_group_funcs.h"
 
+using namespace vec_ops;
+
 extern "C" {
 void *BgField_GetCollision(void);
 void *BgField_GetCollisionList(void);

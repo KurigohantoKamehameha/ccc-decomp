@@ -1,14 +1,11 @@
 #include "game/osioki.h"
+#include "game/osioki_funcs.h"
 
-extern "C" int Osioki_UpdateOneChoice(Osioki *, int);
-extern "C" int Osioki_UpdateTwoChoices(Osioki *, int);
-
-extern "C" int Osioki_UpdateChoice(Osioki *osioki)
+void Osioki_UpdateChoice(Osioki *osioki)
 {
-    if (!(osioki->modeStep != 0)) {
-        int r1 = Osioki_UpdateTwoChoices(osioki, osioki->modeStep);
-        return r1;
+    if (osioki->modeStep == 0) {
+        Osioki_UpdateTwoChoices((SelectionScreen *)osioki);
+        return;
     }
-    int r0 = Osioki_UpdateOneChoice(osioki, osioki->modeStep);
-    return r0;
+    Osioki_UpdateOneChoice((Screen *)osioki);
 }

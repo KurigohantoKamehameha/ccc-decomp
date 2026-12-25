@@ -1,15 +1,15 @@
 #include "game/rng.h"
 #include "game/skill_data_funcs.h"
-extern "C" int Chara_GetSkill(void *, int, bool, int);
+#include "game/chara_funcs.h"
 
-extern "C" int Chara_PickSkillCmd(void *a, int kind)
+int Chara_PickSkillCmd(Actor *actor, int kind)
 {
     int list[10];
     int result = 0;
     int n = 0;
     for (int i = 0; i < 10; i++) {
         list[i] = 0;
-        int id = Chara_GetSkill(a, i, 1, 0);
+        int id = Chara_GetSkill(actor, i, 1, 0);
         if (id != -1) {
             int ok = 0;
             if (kind == 0)

@@ -3,6 +3,8 @@
 #include "game/game_camera_funcs.h"
 #include "game/vfpu_funcs.h"
 
+using namespace vec_ops;
+
 inline void Div(Pos3W &o, const Pos3W &a, float k)
 {
     Pos3W r;

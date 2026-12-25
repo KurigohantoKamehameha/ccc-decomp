@@ -74,14 +74,14 @@ int Area_UsesSecondAnkle(void);
 void func_0881F7B8(Actor *);
 }
 
-inline void *operator new(unsigned n)
+inline void *operator new(unsigned int size)
 {
-    return Mem_New(n);
+    return Mem_New(size);
 }
 
-inline void *operator new(unsigned n, int k)
+inline void *operator new(unsigned int size, int tag)
 {
-    return Heap3_NewTagged(n, k);
+    return Heap3_NewTagged(size, tag);
 }
 
 struct ActorC : Actor {

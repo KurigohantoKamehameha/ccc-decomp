@@ -11,6 +11,8 @@
 #include "game/field_obj_globals.h"
 #include "game/vec_ops.h"
 
+using namespace vec_ops;
+
 struct Mat {
     Vec4A r[4];
 };

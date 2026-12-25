@@ -8,6 +8,8 @@
 #include "game/design_data_funcs.h"
 #include "game/libc_funcs.h"
 
+using namespace vec_ops;
+
 extern "C" {
 struct Pt {
     float x, y, z;

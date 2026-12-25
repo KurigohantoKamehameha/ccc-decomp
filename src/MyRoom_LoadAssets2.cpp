@@ -8,25 +8,17 @@
 #include "game/tex_bank_funcs.h"
 #include "game/layout_funcs.h"
 #include "game/sound_globals.h"
+#include "game/my_room_globals.h"
 
 extern "C" {
 extern char D_089BD00C[1], D_089BD02C[1], D_089BD050[1], D_089BD070[1], D_089BD08C[1];
-extern const ScreenStateFunc D_089BCDB8;
-extern const ScreenStateFunc D_089BCD98;
-
-typedef struct Pos {
-    int a;
-    int b;
-} Pos;
-
-extern Pos g_MyRoomPos;
 
 void MyRoom_LoadAssets2(MyRoom *myRoom)
 {
     switch (myRoom->step) {
     case 0:
-        g_MyRoomPos.a = 0;
-        g_MyRoomPos.b = 0;
+        g_MyRoomPos.data = 0;
+        g_MyRoomPos.size = 0;
         if (MyRoom_LoadAssets(myRoom) == 0) {
             MyRoom_SetState((ScreenState *)myRoom->state, D_089BCDB8, 0);
             return;
@@ -45,11 +37,11 @@ void MyRoom_LoadAssets2(MyRoom *myRoom)
         MyRoom_SetState((ScreenState *)myRoom->state, D_089BCDB8, 0);
         return;
     case 1:
-        if (FileRef_Load((int)D_089BD08C, (FileRef *)&g_MyRoomPos.a, (int)&g_MyRoomPos.b) == 0) {
+        if (FileRef_Load((int)D_089BD08C, (FileRef *)&g_MyRoomPos.data, (int)&g_MyRoomPos.size) == 0) {
             MyRoom_SetState((ScreenState *)myRoom->state, D_089BCDB8, 0);
             break;
         }
-        FileRef_Set((PopupDialog *)myRoom->file, g_MyRoomPos.a, g_MyRoomPos.b);
+        FileRef_Set((PopupDialog *)myRoom->file, (int)g_MyRoomPos.data, g_MyRoomPos.size);
         MyRoom_SetState((ScreenState *)myRoom->state, D_089BCD98, 0);
         return;
     }

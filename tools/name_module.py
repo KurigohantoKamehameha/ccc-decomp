@@ -49,7 +49,7 @@ def main():
             continue
         names = dict(x.split('=') for x in p[1:])
         for f in sorted(rows):
-            if re.match(r'src/%s\.\w+$' % p[0], f):
+            if re.match(r'src/(?:\w+/)?%s\.\w+$' % p[0], f):
                 jobs.append((f, matches.flagset(*rows[f][1:]), names))
     n = 0
     with ProcessPoolExecutor(min(8, os.cpu_count() or 1), mp_context=mp.get_context('fork'), initializer=adopt_vectors.start) as ex:

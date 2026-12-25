@@ -2,9 +2,9 @@
 #include "game/mem_funcs.h"
 #include "game/trail_strip_funcs.h"
 
-inline void *operator new(unsigned n)
+inline void *operator new(unsigned int size)
 {
-    return Mem_New(n);
+    return Mem_New(size);
 }
 
 struct TrailStripView {

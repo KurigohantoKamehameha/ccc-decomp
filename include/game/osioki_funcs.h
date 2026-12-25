@@ -49,7 +49,7 @@ void Osioki_ReleasePack(Osioki *osioki);
 void Osioki_SetMode(int kind, int p1, int p2, int p3);
 void Osioki_SetParam(OsiokiProperty *osiokiProperty, const OsiokiValue *osiokiValue);
 void Osioki_SetPhase(ScreenState *screenState, int x);
-void Osioki_ShowLayouts(unsigned char a);
+
 void Osioki_ShowOneChoice(Osioki *osioki);
 void Osioki_ShowTwoChoices(Osioki *osioki);
 void Osioki_Start(void);
@@ -58,10 +58,9 @@ void Osioki_StartMode(Osioki *osioki, int kind, int modeStep, int b, int c, int 
 void Osioki_StartMotion12(void);
 void Osioki_StartMotion14(void);
 void Osioki_StaticInit(void);
-int Osioki_ToggleLayoutFlags(Osioki *osioki, int p1);
 void Osioki_Unload(Osioki *screen);
 void Osioki_Update(Osioki *osioki);
-int Osioki_UpdateChoice(Osioki *osioki);
+void Osioki_UpdateChoice(Osioki *osioki);
 void Osioki_UpdateClose(Osioki *osioki);
 void Osioki_UpdateMain(Osioki *menu);
 void Osioki_UpdateMode0(OsiokiScreen *screen);
@@ -79,8 +78,10 @@ void Osioki_UpdateTwoChoices(SelectionScreen *screen);
 #ifdef __cplusplus
 bool Osioki_IsState(ScreenState *state, ScreenStateFunc method);
 bool Osioki_Open(int a);
+void Osioki_ShowLayouts(bool show);
 void Osioki_SetState(ScreenState *state, ScreenStateFunc method, bool force);
 void Osioki_SetStateRef(ScreenState *state, const ScreenStateFunc *method, bool force);
+void Osioki_ToggleLayoutFlags(Osioki *osioki, bool show);
 bool Osioki_StateRefEquals(const ScreenState *state, const ScreenStateFunc *method);
 }
 #endif

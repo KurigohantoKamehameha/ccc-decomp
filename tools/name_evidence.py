@@ -60,7 +60,7 @@ def main():
     img = load_image()
     fs = functions()
     done = matches.addresses()
-    src_of = {v[0]: p for p, v in matches.load().items()}
+    src_of = matches.by_address()
     module = {}
     for line in open(os.path.join(ROOT, 'symbols', 'modules.tsv')):
         p = line.rstrip('\n').split('\t')

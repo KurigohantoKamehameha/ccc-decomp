@@ -1,7 +1,7 @@
 #include "game/battle_movement.h"
 #include "game/mem_funcs.h"
 
-inline void *operator new(unsigned, void *p)
+inline void *operator new(unsigned int, void *p)
 {
     return p;
 }

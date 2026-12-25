@@ -3,6 +3,8 @@
 #include "game/vfpu_funcs.h"
 #include "game/actor_flag_groups.h"
 
+using namespace vec_ops;
+
 inline void SubTo(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
 {
     Vec3A r;

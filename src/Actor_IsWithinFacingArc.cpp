@@ -3,7 +3,9 @@
 #include "game/actor_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/vfpu_funcs.h"
-#include "game/vec_ops_copy.h"
+#include "game/vec_ops.h"
+
+using namespace vec_ops_copy;
 extern "C" float Angle_AbsDiffRad(float, float);
 
 int Actor_IsWithinFacingArc(Actor *actor, float arc)

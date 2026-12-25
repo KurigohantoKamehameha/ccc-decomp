@@ -1,9 +1,11 @@
+#include "game/event.h"
+#include "game/event_funcs.h"
 #include "game/event_res_funcs.h"
 
-int EventRes_GetPicture(int p0, int p1)
+EventPicture *EventRes_GetPicture(EventRes *res, int index)
 {
-    if ((p1 < 10) == 0) {
+    if (index >= 10) {
         return 0;
     }
-    return ((p0 + ((p1 << 7) - (p1 << 4))) + 8512);
+    return &res->pictures[index];
 }

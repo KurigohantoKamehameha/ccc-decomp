@@ -20,7 +20,7 @@ float Vfpu_Fabsf(float);
 void Vfpu_Mat2Identity(void *);
 void Vfpu_Mat2TransformVec2(Vec2 *, const void *, const Vec2 *);
 void Vfpu_Mat4Copy(Mat44A *, const Mat44A *);
-int Vfpu_Mat4Determinant(int, int, int, int);
+float Vfpu_Mat4Determinant(const void *m);
 void Vfpu_Mat4Identity(void *);
 void Vfpu_Mat4InverseRigid(Mat4A *, Mat4A *);
 void Vfpu_Mat4LookAt(void *, const void *, const void *, const void *);

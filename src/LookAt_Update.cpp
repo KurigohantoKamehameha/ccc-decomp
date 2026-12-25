@@ -8,6 +8,8 @@
 #include "game/mat4_funcs.h"
 #include "game/vec_ops.h"
 
+using namespace vec_ops;
+
 struct __attribute__((aligned(16))) IMat {
     int m[16];
 };

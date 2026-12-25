@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Count what still makes the game sources hard to read, per packet, module or file.
+"""Count what still makes the game sources hard to read, per folder or file.
 
+  alone     functions in a file of their own although the module has a joined file
   types     structs and unions a source defines for itself
   protos    game functions a source declares itself instead of including a header
   raw       raw offsets, decompiler names (var_, temp_, M2C_) and casts through int pointers
@@ -8,9 +9,8 @@
   short     one-letter names for pointers to game types
   long      lines over 120 characters
 
-  python3 tools/readability.py                     per packet of docs/READABILITY.md
-  python3 tools/readability.py --by module [--range LO HI]
-  python3 tools/readability.py --by file 'BattleUnit_*'
+  python3 tools/readability.py                       per folder
+  python3 tools/readability.py --by file 'battle/*'
 """
 import argparse
 import fnmatch
@@ -34,43 +34,33 @@ def is_game(path, addr):
     return path.startswith('src/') and not any(s in path for s in SKIP) and not LIBS[0] <= addr < LIBS[1]
 
 
-def packets():
-    t = open(matches.ROOT + '/docs/READABILITY.md').read()
-    return [(m[1], int(m[2], 16), int(m[3], 16)) for m in
-            re.finditer(r'(?m)^\| (\w+) \| ([0-9A-F]{8})-([0-9A-F]{8}) \|', t)]
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('names', nargs='*')
-    ap.add_argument('--by', choices=('packet', 'module', 'file'), default='packet')
-    ap.add_argument('--range', nargs=2, metavar=('LO', 'HI'), default=('0', 'FFFFFFFF'))
+    ap.add_argument('--by', choices=('folder', 'file'), default='folder')
     a = ap.parse_args()
-    lo, hi = (int(x, 16) for x in a.range)
-    parts = packets() if a.by == 'packet' else []
     rx = {k: re.compile(v) for k, v in COLS.items()}
-    out, order = {}, {}
+    out = {}
     for path, row in matches.load().items():
         name = path.split('/')[-1]
-        if not is_game(path, row[0]) or not lo <= row[0] < hi:
+        if not is_game(path, row[0]) or a.names and not any(fnmatch.fnmatch(path[4:], g) for g in a.names):
             continue
-        if a.names and not any(fnmatch.fnmatch(name, g) for g in a.names):
-            continue
-        key = name if a.by == 'file' else name.split('_')[0].split('.')[0]
-        if a.by == 'packet':
-            key = next((n for n, b, e in parts if b <= row[0] < e), 'none')
+        key = path[4:] if a.by == 'file' else path.split('/')[1]
         t = open(matches.ROOT + '/' + path).read()
-        v = out.setdefault(key, [0] * (len(COLS) + 1))
-        order[key] = min(order.get(key, row[0]), row[0])
+        v = out.setdefault(key, [0] * (len(COLS) + 3))
+        n = len(matches.every(row[0]))
         v[0] += 1
+        v[1] += n
+        v[2] += n == 1 and '_' in name
         for i, k in enumerate(COLS):
-            v[i + 1] += len(rx[k].findall(t))
-    print('%-26s' % a.by + ''.join('%8s' % c for c in ['files'] + list(COLS)))
-    total = [0] * (len(COLS) + 1)
-    for key in sorted(out, key=lambda k: order[k]):
+            v[i + 3] += len(rx[k].findall(t))
+    wide = max(map(len, out), default=0) + 2
+    print(a.by.ljust(wide) + ''.join('%8s' % c for c in ['files', 'funcs', 'alone'] + list(COLS)))
+    total = [0] * (len(COLS) + 3)
+    for key in sorted(out):
         total = [x + y for x, y in zip(total, out[key])]
-        print('%-26s' % key + ''.join('%8d' % x for x in out[key]))
-    print('%-26s' % 'total' + ''.join('%8d' % x for x in total))
+        print(key.ljust(wide) + ''.join('%8d' % x for x in out[key]))
+    print('total'.ljust(wide) + ''.join('%8d' % x for x in total))
 
 
 if __name__ == '__main__':

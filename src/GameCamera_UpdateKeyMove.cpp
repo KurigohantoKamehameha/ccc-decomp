@@ -6,6 +6,8 @@
 #include "game/battle_unit_funcs.h"
 #include "game/game_camera_funcs.h"
 
+using namespace vec_ops;
+
 struct BattleView : Battle {
     BattleCameraData *Tab() const { return camera; }
 };

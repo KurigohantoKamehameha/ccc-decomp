@@ -11,18 +11,8 @@
 #include "game/layout_globals.h"
 #include "game/text_globals.h"
 #include "game/se_ids.h"
-
-union Color {
-    struct {
-        unsigned char r, g, b, a;
-    };
-
-    int v;
-
-    Color() {}
-
-    Color(int c) { v = c; }
-};
+#include "game/layout_funcs.h"
+#include "game/mob.h"
 
 struct Bar {
     char p[0x98];
@@ -49,15 +39,6 @@ extern const char *g_InfoMatrixDetailSharCsr01Part, *g_InfoMatrixDetailSharCsr02
 extern const char s_mtx_b01[1];
 void InfoMatrix_SetPhase(State *, int);
 void InfoMatrix_SetParam(State *, const Sel *);
-void Layout_ClearFlags(Layout *, int);
-void Layout_SetFlags(Layout *, int);
-void Layout_PlayMotion(Layout *, int, bool, int);
-int Layout_IsMotionStop(Layout *);
-int Layout_SetPartNamed(Layout *, const char *, int);
-void Layout_OverridePartColor(Layout *, int, Color);
-void Layout_SetAllPartOffsets(Layout *, const Pos2 *);
-void Layout_GetPartPos(Layout *, int, Pos2 *);
-Color Layout_GetPartColorNamed(Layout *, const char *);
 int MenuInput_IsCirclePressed(int);
 int MenuInput_IsCrossPressed(bool);
 int InfoMatrix_CheckRule(void *, int, int);
@@ -66,13 +47,13 @@ int MenuInput_SelectUpDown(int *, int, int, bool);
 }
 
 struct Ind : Layout {
-    void SetC(Color c)
+    void SetC(LayoutColor c)
     {
         for (int i = 0; i < partCount; i++)
             Layout_OverridePartColor(this, i, c);
     }
 
-    void Fill(Color c) { SetC(c); }
+    void Fill(LayoutColor c) { SetC(c); }
 };
 
 struct InfoMatrixView {
@@ -227,8 +208,8 @@ extern "C" void InfoMatrix_UpdateDetail(InfoMatrixView *matrix)
                                 D_08A2D930.y = g_DefaultTextSize + 12.0f;
                             }
                             int h1 = TextField_CalcHeight(InfoMatrix_GetText(matrix, k, matrix->tab, t->c), 28);
-                            ScrollBar_SetupEx(
-                                (ScrollBar *)&matrix->scrollBar, 177.0f, h1 * D_08A2D930.y, 0xFFBEB450, 0xFF323232, h1 - 7, 1, 8);
+                            ScrollBar_SetupEx((ScrollBar *)&matrix->scrollBar, 177.0f, h1 * D_08A2D930.y, 0xFFBEB450,
+                                0xFF323232, h1 - 7, 1, 8);
                             Pos2 pos(452.0f, 58.0f);
                             ScrollBar_SetPos(&matrix->scrollBar, &pos);
                             ScrollBar_SetAdditive((ScrollBar *)&matrix->scrollBar);
@@ -282,17 +263,17 @@ extern "C" void InfoMatrix_UpdateDetail(InfoMatrixView *matrix)
                                 D_08A2D950.y = g_DefaultTextSize + 12.0f;
                             }
                             int h1 = TextField_CalcHeight(InfoMatrix_GetText(matrix, h.a, matrix->tab, h.c), 28);
-                            ScrollBar_SetupEx(
-                                (ScrollBar *)&matrix->scrollBar, 177.0f, h1 * D_08A2D950.y, 0xFFBEB450, 0xFF323232, h1 - 7, 1, 8);
+                            ScrollBar_SetupEx((ScrollBar *)&matrix->scrollBar, 177.0f, h1 * D_08A2D950.y, 0xFFBEB450,
+                                0xFF323232, h1 - 7, 1, 8);
                             Pos2 pos(452.0f, 58.0f);
                             ScrollBar_SetPos(&matrix->scrollBar, &pos);
                             ScrollBar_SetAdditive((ScrollBar *)&matrix->scrollBar);
                         }
-                        Color c = Layout_GetPartColorNamed(&matrix->lB0, nm);
+                        LayoutColor c = Layout_GetPartColorNamed(&matrix->lB0, nm);
                         matrix->i12A0.SetC(c);
                         Pos2 p(0.0f, 0.0f);
-                        Layout_GetPartPos(&matrix->lB0, Layout_FindPart(&matrix->lB0, (int)nm), &p);
-                        Layout_SetAllPartOffsets(&matrix->i12A0, &p);
+                        Layout_GetPartPos(&matrix->lB0, Layout_FindPart(&matrix->lB0, (int)nm), (Vec2 *)&p);
+                        Layout_SetAllPartOffsets(&matrix->i12A0, (const Vec2 *)&p);
                         InfoMatrix_SetParam(&matrix->st, &h);
                     }
                 }

@@ -20,7 +20,7 @@ typedef struct EventRes {
     EventMotion motions[15];
     EventHandle camBanks[10];
     EventHandle actors[10];
-    char motionStarts[240];
+    EventMotionStart motionStarts[15];
     int pakCount;
     int soundBankCount;
     int textureCount;

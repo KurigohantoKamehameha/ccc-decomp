@@ -4,6 +4,8 @@
 #include "game/vec_copy.h"
 #include "game/vec_ops.h"
 
+using namespace vec_ops;
+
 void Actor_SwapWithPartner(const AnyVec3 *source, const AnyVec3 *target, Actor *actor)
 {
     if ((actor->flags & ACTOR_IS_MASTER) && actor->partner) {

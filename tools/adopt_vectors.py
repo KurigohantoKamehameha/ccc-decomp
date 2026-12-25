@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lm
 import lmrun
 import matches
+import readability
 
 SHAPES = {('fx', 'fy'): 'Vec2', ('fx', 'fy', 'fz'): 'Vec3', ('fx', 'fy', 'fz', 'fw'): 'Vec4',
           ('fx', 'fy', 'iz', 'iw'): 'Vec2W', ('fx', 'fy', 'fz', 'iw'): 'Vec3W',
@@ -81,14 +82,14 @@ def start():
     lmrun.WORK = tempfile.mkdtemp(prefix='adopt_', dir='/dev/shm' if os.path.isdir('/dev/shm') else None)
 
 
-def exact(name, text, flags):
+def exact(name, text, flags, data=False):
     """Does the source compile to the original? For a source with a whole module, name is the file's."""
     obj, _ = lmrun.compile_src(lm.expand(text), flags, 'p')
-    return bool(obj) and all(same(obj, n, text) for n in matches.members(name))
+    return bool(obj) and all(same(obj, n, text, data) for n in matches.members(name))
 
 
-def same(obj, name, text=''):
-    """Is function name in the compiled obj the same as the original?"""
+def same(obj, name, text='', data=False):
+    """Is function name in the compiled obj the same as the original? data: its jump tables and constants too."""
     global ADDRS
     if ADDRS is None:
         ADDRS = lm.sym_addrs()
@@ -100,7 +101,8 @@ def same(obj, name, text=''):
     if err:
         return False
     ws, ms = got
-    return len(ws) == len(want) and all((a ^ b) & m == 0 for a, b, m in zip(ws, want, ms))
+    ok = len(ws) == len(want) and all((a ^ b) & m == 0 for a, b, m in zip(ws, want, ms))
+    return ok and not (data and lmrun.data_diffs(obj, name, want, vram, addrs))
 
 
 def work(job):
@@ -130,7 +132,7 @@ def main():
     a = ap.parse_args()
     lo, hi = int(a.lo, 16), int(a.hi, 16)
     jobs = [(p, matches.flagset(c, o)) for p, (x, c, o) in sorted(matches.load().items())
-            if p.count('/') == 1 and lo <= x < hi]
+            if readability.is_game(p, x) and lo <= x < hi]
     files = done = total = 0
     with ProcessPoolExecutor(min(8, os.cpu_count() or 1), mp_context=mp.get_context('fork'), initializer=start) as ex:
         for path, kept, found, new in ex.map(work, jobs, chunksize=8):

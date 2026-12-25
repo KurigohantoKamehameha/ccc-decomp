@@ -4,6 +4,8 @@
 #include "game/model_funcs.h"
 #include "game/vfpu_funcs.h"
 
+using namespace vec_ops;
+
 struct Fv {
     float v[3];
 };

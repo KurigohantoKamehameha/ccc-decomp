@@ -1,12 +1,11 @@
+#include "game/event.h"
+#include "game/event_funcs.h"
 #include "game/event_res_funcs.h"
 
-extern "C" {
-extern int EventRes_GetModel(int p0, int p1)
+EventModelEntry *EventRes_GetModel(EventRes *res, int index)
 {
-    int new_var;
-    if ((p1 < 10) == 0) {
+    if (index >= 10) {
         return 0;
     }
-    return (p0 + ((p1 + (new_var = p1 + p1)) << 2)) + 9812;
-}
+    return &res->models[index];
 }

@@ -6,6 +6,8 @@
 #include "game/vfpu_funcs.h"
 #include "game/collision_data_globals.h"
 #include "game/vec_ops.h"
+
+using namespace vec_ops;
 struct M4;
 
 struct Group {

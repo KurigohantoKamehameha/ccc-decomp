@@ -2,7 +2,7 @@
 #include "game/mem_funcs.h"
 #include "game/model_funcs.h"
 
-inline void *operator new(unsigned, void *p)
+inline void *operator new(unsigned int, void *p)
 {
     return p;
 }

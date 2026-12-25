@@ -10,14 +10,14 @@ struct NewLookPose : LookPose {
     NewLookPose();
 };
 
-inline void *operator new(unsigned size)
+inline void *operator new(unsigned int size)
 {
     return Mem_New(size);
 }
 
-inline void *operator new(unsigned, void *place)
+inline void *operator new(unsigned int, void *p)
 {
-    return place;
+    return p;
 }
 
 extern "C" {

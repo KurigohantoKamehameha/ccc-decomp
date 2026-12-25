@@ -31,7 +31,7 @@ struct Model : ModelBase {
     Model() : v230(), m240(), v280() { flags |= 0x800; }
 };
 
-inline void *operator new(unsigned, void *p)
+inline void *operator new(unsigned int, void *p)
 {
     return p;
 }

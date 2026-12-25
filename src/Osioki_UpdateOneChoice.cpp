@@ -5,23 +5,20 @@
 #include "game/osioki_globals.h"
 
 extern "C" {
-typedef struct Selection
-{
+typedef struct Selection {
     int first;
     int second;
     unsigned char enabled;
     unsigned char kind;
 } Selection;
 
-typedef struct Property
-{
+typedef struct Property {
     char pad00[0x10];
     int step;
     Selection current;
 } Property;
 
-typedef struct Screen
-{
+typedef struct Screen {
     char pad00[0xB0];
     Layout front;
     Layout overlay;

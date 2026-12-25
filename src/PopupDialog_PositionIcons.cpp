@@ -4,11 +4,8 @@
 #include "game/popup_dialog_funcs.h"
 #include "game/selection_parts.h"
 #include "game/popup_dialog_globals.h"
-
-typedef union Color {
-    unsigned int word;
-    unsigned char rgba[4];
-} Color;
+#include "game/layout_funcs.h"
+#include "game/mob.h"
 
 extern "C" Pos2 *Vfpu_Vec2Add(Pos2 *, const Pos2 *, const Pos2 *);
 
@@ -26,18 +23,11 @@ inline Pos2 &operator+=(Pos2 &pos, const Pos2 &offset)
 }
 
 extern "C" const char s_shar_32x32_02_2[1];
-extern "C" void Layout_SetPartOffsetNamed(Layout *, const char *, Pos2 *);
-extern "C" Color Layout_GetPartColorNamed(Layout *, const char *);
-extern "C" void Layout_SetPriority(Layout *, int);
-extern "C" void Layout_SetLayer(Layout *, int);
 
-inline Color GetPartColor(Layout *layout, const char *part)
+inline LayoutColor GetPartColor(Layout *layout, const char *part)
 {
     return Layout_GetPartColorNamed(layout, part);
 }
-
-extern "C" int Layout_FindPart(Layout *layout, const char *name);
-extern "C" void Layout_GetPartPos(Layout *layout, int part, Vec2 *pos);
 
 void PopupDialog_PositionIcons(PopupDialog *panel)
 {
@@ -48,7 +38,7 @@ void PopupDialog_PositionIcons(PopupDialog *panel)
         Pos2 shift(0.0f, 0.0f);
         if (panel->choice == 1)
             shift.y = 20.0f;
-        Layout_SetPartOffsetNamed(&panel->layout, s_shar_32x32_02_2, &shift);
+        Layout_SetPartOffsetNamed(&panel->layout, s_shar_32x32_02_2, (const Vec2 *)&shift);
         GetPartColor(&panel->layout, g_PopupDialogSharCsr00Part);
         Layout_SetPriority(&panel->indicator, 14);
         Layout_SetLayer(&panel->indicator, panel->layer);

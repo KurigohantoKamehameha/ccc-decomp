@@ -4,7 +4,7 @@
 
 extern "C" char D_08A21124[1];
 
-inline void *operator new(unsigned, void *p)
+inline void *operator new(unsigned int, void *p)
 {
     return p;
 }

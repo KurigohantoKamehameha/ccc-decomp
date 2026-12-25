@@ -1,14 +1,9 @@
 #include "game/my_room.h"
 #include "game/flag_funcs.h"
 #include "game/my_room_funcs.h"
+#include "game/my_room_globals.h"
 
 extern "C" {
-struct Str3 {
-    int a, b, c;
-};
-
-extern int D_08A295A0[5];
-extern struct Str3 D_089BCF78[5];
 
 void MyRoom_BuildTopItems(MyRoom *myRoom)
 {
@@ -21,20 +16,20 @@ void MyRoom_BuildTopItems(MyRoom *myRoom)
     n = 0;
     myRoom->topItems[n].textId = 0;
     myRoom->topItems[n].helpTextId = 0x3E8;
-    myRoom->topItems[n].name = (const char *)D_08A295A0[0];
-    myRoom->topItems[n].part = D_089BCF78[0].a;
-    myRoom->topItems[n].part2 = D_089BCF78[0].b;
-    myRoom->topItems[n].part3 = D_089BCF78[0].c;
+    myRoom->topItems[n].name = D_08A295A0[0];
+    myRoom->topItems[n].part = D_089BCF78[0].part;
+    myRoom->topItems[n].part2 = D_089BCF78[0].part2;
+    myRoom->topItems[n].part3 = D_089BCF78[0].part3;
     myRoom->topItems[n].offsetY = y;
     myRoom->topItems[n].costumeId = 0;
     n++;
     if (MyRoom_HasFlag4A(myRoom)) {
         myRoom->topItems[n].textId = 1;
         myRoom->topItems[n].helpTextId = 0x3E9;
-        myRoom->topItems[n].name = (const char *)D_08A295A0[1];
-        myRoom->topItems[n].part = D_089BCF78[1].a;
-        myRoom->topItems[n].part2 = D_089BCF78[1].b;
-        myRoom->topItems[n].part3 = D_089BCF78[1].c;
+        myRoom->topItems[n].name = D_08A295A0[1];
+        myRoom->topItems[n].part = D_089BCF78[1].part;
+        myRoom->topItems[n].part2 = D_089BCF78[1].part2;
+        myRoom->topItems[n].part3 = D_089BCF78[1].part3;
         myRoom->topItems[n].offsetY = y;
         myRoom->topItems[n].costumeId = 1;
         n++;
@@ -44,10 +39,10 @@ void MyRoom_BuildTopItems(MyRoom *myRoom)
     if (MyRoom_HasFlag4B(myRoom)) {
         myRoom->topItems[n].textId = 2;
         myRoom->topItems[n].helpTextId = 0x3EA;
-        myRoom->topItems[n].name = (const char *)D_08A295A0[2];
-        myRoom->topItems[n].part = D_089BCF78[2].a;
-        myRoom->topItems[n].part2 = D_089BCF78[2].b;
-        myRoom->topItems[n].part3 = D_089BCF78[2].c;
+        myRoom->topItems[n].name = D_08A295A0[2];
+        myRoom->topItems[n].part = D_089BCF78[2].part;
+        myRoom->topItems[n].part2 = D_089BCF78[2].part2;
+        myRoom->topItems[n].part3 = D_089BCF78[2].part3;
         myRoom->topItems[n].offsetY = y;
         myRoom->topItems[n].costumeId = 2;
         n++;
@@ -57,10 +52,10 @@ void MyRoom_BuildTopItems(MyRoom *myRoom)
     if (MyRoom_HasFlag7D(myRoom)) {
         myRoom->topItems[n].textId = 3;
         myRoom->topItems[n].helpTextId = 0x3EB;
-        myRoom->topItems[n].name = (const char *)D_08A295A0[3];
-        myRoom->topItems[n].part = D_089BCF78[3].a;
-        myRoom->topItems[n].part2 = D_089BCF78[3].b;
-        myRoom->topItems[n].part3 = D_089BCF78[3].c;
+        myRoom->topItems[n].name = D_08A295A0[3];
+        myRoom->topItems[n].part = D_089BCF78[3].part;
+        myRoom->topItems[n].part2 = D_089BCF78[3].part2;
+        myRoom->topItems[n].part3 = D_089BCF78[3].part3;
         myRoom->topItems[n].offsetY = y;
         myRoom->topItems[n].costumeId = 3;
         n++;
@@ -74,10 +69,10 @@ void MyRoom_BuildTopItems(MyRoom *myRoom)
     int f2 = flag & 0xFF;
     myRoom->topItems[n].textId = f2 ? 5 : 4;
     myRoom->topItems[n].helpTextId = f2 ? 0x3ED : 0x3EC;
-    myRoom->topItems[n].name = (const char *)D_08A295A0[4];
-    myRoom->topItems[n].part = D_089BCF78[4].a;
-    myRoom->topItems[n].part2 = D_089BCF78[4].b;
-    myRoom->topItems[n].part3 = D_089BCF78[4].c;
+    myRoom->topItems[n].name = D_08A295A0[4];
+    myRoom->topItems[n].part = D_089BCF78[4].part;
+    myRoom->topItems[n].part2 = D_089BCF78[4].part2;
+    myRoom->topItems[n].part3 = D_089BCF78[4].part3;
     myRoom->topItems[n].offsetY = y;
     myRoom->topItems[n].costumeId = 4;
     n++;

@@ -12,12 +12,12 @@ extern "C" {
 extern char s_chr_s_0000_ex_dat_2[1], s_chr_s_0000_dat_2[1];
 }
 
-inline void *operator new(unsigned n)
+inline void *operator new(unsigned int size)
 {
-    return Mem_New(n);
+    return Mem_New(size);
 }
 
-inline void *operator new(unsigned, void *p)
+inline void *operator new(unsigned int, void *p)
 {
     return p;
 }

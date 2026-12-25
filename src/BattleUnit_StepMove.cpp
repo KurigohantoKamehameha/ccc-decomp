@@ -4,6 +4,8 @@
 #include "game/vec3_funcs.h"
 #include "game/vfpu_funcs.h"
 
+using namespace vec_ops;
+
 inline void Mul(Vec3WA &o, const Vec3WA &a, float k)
 {
     const Vec3WA *q = &a;

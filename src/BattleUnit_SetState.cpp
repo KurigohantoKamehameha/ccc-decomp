@@ -11,6 +11,8 @@
 #include "game/vfpu_funcs.h"
 #include "game/chara_ids.h"
 
+using namespace vec_ops;
+
 inline void Mul(Pos3W &o, const Pos3W &a, float k)
 {
     const Pos3W *q = &a;

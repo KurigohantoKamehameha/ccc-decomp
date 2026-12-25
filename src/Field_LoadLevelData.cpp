@@ -35,14 +35,14 @@ extern List8 g_LevelSoundBanks;
 extern List8 g_LevelEffects;
 }
 
-inline void *operator new(unsigned int n)
+inline void *operator new(unsigned int size)
 {
-    return Mem_New(n);
+    return Mem_New(size);
 }
 
-inline void *operator new[](unsigned int n)
+inline void *operator new[](unsigned int size)
 {
-    return Mem_NewArray(n);
+    return Mem_NewArray(size);
 }
 
 extern "C" void Field_LoadLevelData(void)
