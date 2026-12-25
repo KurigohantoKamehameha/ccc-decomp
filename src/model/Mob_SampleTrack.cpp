@@ -18,23 +18,6 @@ struct H {
     int trackCount;
 };
 
-inline int Min(int a, int b)
-{
-    return a < b ? a : b;
-}
-
-inline void Sc(float *v, float m)
-{
-    v[0] *= m;
-    v[1] *= m;
-}
-
-inline void Sc2(K &v, float m)
-{
-    v.x *= m;
-    v.y *= m;
-}
-
 extern "C" K *Mob_SampleTrack(Mob *s, K *mobKey, H *mobAnim, int k, int t)
 {
     K *a;

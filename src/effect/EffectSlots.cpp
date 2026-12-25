@@ -342,8 +342,6 @@ void EffectSlots_RemoveFinished(void)
     }
 }
 
-#define NULL 0
-
 Effect *EffectSlots_FindById(int id)
 {
     for (int i = 0; i < 36; i++) {

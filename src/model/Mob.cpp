@@ -196,13 +196,13 @@ static inline int Min(int a, int b)
     return b;
 }
 
-void Mob_SetTime(Mob *mob, int v)
+void Mob_SetTime(Mob *mob, int time)
 {
-    if (v == -1) {
+    if (time == -1) {
         if (((A *)mob->anim))
             mob->time = (((A *)mob->anim)->item->length + mob->extraFrames) << 8;
     } else {
-        mob->time = v << 8;
+        mob->time = time << 8;
         mob->time = Min((((A *)mob->anim)->item->length + mob->extraFrames) << 8, mob->time);
     }
 }

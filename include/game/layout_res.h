@@ -8,7 +8,7 @@ typedef struct LayoutResEntry {
     int count;
     int used;
     int scripts;
-    int partNames;
+    char *partNames;
     int vars;
 } LayoutResEntry;
 

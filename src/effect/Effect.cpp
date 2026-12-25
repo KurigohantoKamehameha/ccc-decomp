@@ -33,10 +33,6 @@ unsigned int Effect_NeedsUnitMatrix(int param_1, int param_2)
     return 0;
 }
 
-struct Mtx4 {
-    int m[16];
-};
-
 void Effect_ApplySpawnParams(Effect *a0)
 {
     Vec3WA z;

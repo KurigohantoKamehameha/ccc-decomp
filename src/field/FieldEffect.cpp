@@ -67,24 +67,6 @@ struct O {
     C col;
 };
 
-inline Vec3WA SetPos(void *a)
-{
-    Vec3WA r;
-    Vec3WA *p = Actor_BackupPos((Actor *)a);
-    if (p)
-        r = *p;
-    return r;
-}
-
-inline Vec3WA GPos(GameCamera *camera)
-{
-    Vec3WA r;
-    r.x = camera->target.x;
-    r.y = camera->target.y;
-    r.z = camera->target.z;
-    return r;
-}
-
 int FieldEffect_UpdateDistanceFade(void *o, int kind, float dist)
 {
     C c;

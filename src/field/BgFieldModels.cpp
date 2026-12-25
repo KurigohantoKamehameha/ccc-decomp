@@ -905,11 +905,6 @@ template <class T> inline T *Cpy2(T *f, T *l, T *o, const TagA &, const TagB &)
     return o;
 }
 
-template <class T> inline T *Cpy(T *f, T *l, T *o)
-{
-    return Cpy2(f, l, o, TagA(), TagB());
-}
-
 inline void Des(E1 *)
 {
 }

@@ -23,24 +23,6 @@ inline Pos3W Nrm(const Pos3W &a)
     return o;
 }
 
-inline float Len2(const Pos3W &d)
-{
-    float x = d.x, y = d.y, z = d.z;
-    return Vfpu_Sqrtf(x * x + y * y + z * z);
-}
-
-inline float Len3(const Pos3W &d)
-{
-    float r = d.x * d.x + d.y * d.y;
-    r += d.z * d.z;
-    return Vfpu_Sqrtf(r);
-}
-
-inline float Len4(const Pos3W &d)
-{
-    return Vfpu_Sqrtf(Dot(d, d));
-}
-
 inline Pos3W NrmQ(const Pos3W &a)
 {
     Pos3W o;
@@ -51,32 +33,6 @@ inline Pos3W NrmQ(const Pos3W &a)
     return o;
 }
 
-inline Pos3W NrmR(const Pos3W &a)
-{
-    Pos3W o;
-    Pos3W r;
-    Pos3W *q = &r;
-    Vfpu_Vec3Normalize(q, &a);
-    Copy(o, r);
-    return o;
-}
-
-inline void AddQ(Pos3W &o, const Pos3W &a, const Pos3W &b)
-{
-    Pos3W r;
-    const Pos3W *q = &b;
-    Vfpu_Vec3Add(&r, &a, q);
-    Copy(o, r);
-}
-
-inline void AddR(Pos3W &o, const Pos3W &a, const Pos3W &b)
-{
-    Pos3W r;
-    Pos3W *q = &r;
-    Vfpu_Vec3Add(q, &a, &b);
-    Copy(o, r);
-}
-
 inline Pos3W PlusQ(const Pos3W &a, const Pos3W &b)
 {
     Pos3W o;
@@ -85,50 +41,6 @@ inline Pos3W PlusQ(const Pos3W &a, const Pos3W &b)
     Vfpu_Vec3Add(&r, &a, q);
     Copy(o, r);
     return o;
-}
-
-inline Pos3W PlusR(const Pos3W &a, const Pos3W &b)
-{
-    Pos3W o;
-    Pos3W r;
-    Pos3W *q = &r;
-    Vfpu_Vec3Add(q, &a, &b);
-    Copy(o, r);
-    return o;
-}
-
-inline Pos3W PlusS(const Pos3W &a, const Pos3W &b)
-{
-    Pos3W o;
-    Pos3W r;
-    const Pos3W *p = &a;
-    Vfpu_Vec3Add(&r, p, &b);
-    Copy(o, r);
-    return o;
-}
-
-inline float LenZ(const Pos3W &d)
-{
-    float z = d.z;
-    return Vfpu_Sqrtf(d.x * d.x + d.y * d.y + z * z);
-}
-
-inline float LenP(const Pos3W &d)
-{
-    const Pos3W *p = &d;
-    return Vfpu_Sqrtf(p->x * p->x + p->y * p->y + p->z * p->z);
-}
-
-inline float LenQ(const Pos3W &d)
-{
-    float x = d.x * d.x, y = d.y * d.y, z = d.z * d.z;
-    return Vfpu_Sqrtf(x + y + z);
-}
-
-inline Pos3W Dir(const Pos3W &a, const Pos3W &b)
-{
-    Pos3W d = a - b;
-    return Nrm(d);
 }
 
 struct GameCamera {
@@ -206,54 +118,6 @@ inline void EaseB(float &r, const int &mode, int d, int tot, float a, const floa
         }
 }
 
-inline void Mix(GameCamera *camera, Pos3W &p, Pos3W &q, Pos3W &n, float k, int m)
-{
-    if (m) {
-        p = camera->viewEye + (p - camera->viewEye) * k;
-        q = camera->viewTarget + (q - camera->viewTarget) * k;
-    } else {
-        Add3(n, camera->viewEye, (p - camera->viewEye) * k);
-        p = n;
-        Add3(n, camera->viewTarget, (q - camera->viewTarget) * k);
-        q = n;
-    }
-}
-
-inline void AddS(Pos3W &o, const Pos3W &a, const Pos3W &b)
-{
-    Pos3W r;
-    const Pos3W *p = &a;
-    Vfpu_Vec3Add(&r, p, &b);
-    Copy(o, r);
-}
-
-inline void AddT(Pos3W &o, const Pos3W &a, const Pos3W &b)
-{
-    Pos3W r;
-    const Pos3W *p = &a, *q = &b;
-    Vfpu_Vec3Add(&r, p, q);
-    Copy(o, r);
-}
-
-inline void AddU(Pos3W &o, const Pos3W &a, const Pos3W &b)
-{
-    Pos3W r;
-    const Pos3W *q = &b, *p = &a;
-    Pos3W *z = &r;
-    Vfpu_Vec3Add(z, p, q);
-    Copy(o, r);
-}
-
-inline float LenA(const Pos3W &d)
-{
-    float x = d.x, y = d.y;
-    x *= x;
-    y *= y;
-    float z = d.z;
-    z *= z;
-    return Vfpu_Sqrtf(x + y + z);
-}
-
 inline float Sq(float v)
 {
     return v * v;
@@ -262,16 +126,6 @@ inline float Sq(float v)
 inline float LenB(const Pos3W &d)
 {
     return Vfpu_Sqrtf(Sq(d.x) + Sq(d.y) + Sq(d.z));
-}
-
-inline float LenC(Pos3W d)
-{
-    return Vfpu_Sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);
-}
-
-inline float LenD(const Pos3W &a, const Pos3W &b)
-{
-    return Length(a - b);
 }
 
 inline void Sub3(Pos3W &o, const Pos3W &a, const Pos3W &b)
@@ -286,46 +140,6 @@ inline void Mul3(Pos3W &o, const Pos3W &a, float k)
     Pos3W r;
     Vfpu_Vec3Scale(&r, &a, k);
     Copy(o, r);
-}
-
-inline float Rad(float w)
-{
-    return w * 0.017453292f;
-}
-
-inline void Rot2(Pos3W *r, const Pos3W *a, const Pos3W *u, float w)
-{
-    Vec3_RotateAxis((Vec3W *)r, (Vec3W *)a, (Vec3W *)u, w * 0.017453292f);
-}
-
-inline void Rot3(Pos3W &r, const Pos3W &a, const Pos3W &u, float w)
-{
-    Pos3W *pr = &r;
-    const Pos3W *pa = &a, *pu = &u;
-    w = w * 0.017453292f;
-    Vec3_RotateAxis((Vec3W *)pr, (Vec3W *)pa, (Vec3W *)pu, w);
-}
-
-inline void Rot4(Pos3W &r, const Pos3W &a, const Pos3W &u, const float &w)
-{
-    Vec3_RotateAxis((Vec3W *)&r, (Vec3W *)&a, (Vec3W *)&u, w * 0.017453292f);
-}
-
-inline Pos3W Rot5(const Pos3W &a, const Pos3W &u, float w)
-{
-    Pos3W r;
-    Vec3_RotateAxis((Vec3W *)&r, (Vec3W *)&a, (Vec3W *)&u, w * 0.017453292f);
-    return r;
-}
-
-inline void Rot6(Pos3W *r, const Pos3W &a, const Pos3W &u, float w)
-{
-    Vec3_RotateAxis((Vec3W *)r, (Vec3W *)&a, (Vec3W *)&u, w * 0.017453292f);
-}
-
-inline void Rot(Pos3W &r, const Pos3W &a, const Pos3W &u, float w)
-{
-    Vec3_RotateAxis((Vec3W *)&r, (Vec3W *)&a, (Vec3W *)&u, w * 0.017453292f);
 }
 
 extern "C" void GameCamera_UpdateShot(GameCamera *cam)

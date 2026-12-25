@@ -38,6 +38,7 @@
 #include "game/script_op_funcs.h"
 #include "game/var_funcs.h"
 #include "game/list_link_funcs.h"
+#include "game/actor_flag_groups.h"
 #include "game/chara_param_funcs.h"
 #include "game/script_context_globals.h"
 #include "game/save.h"
@@ -47,28 +48,9 @@
 #include "game/field_obj.h"
 #include "game/story_vars.h"
 
-inline float Yaw(Vec3WA v)
-{
-    return sceVfpuScalarAtan2(v.x, v.z);
-}
-
-struct ANode {
-    Actor *actor;
-};
-
-struct AList {
-    char p[0x1C10];
-};
-
-struct ActorMgr {
-    char p[0x910];
-    AList lists[4];
-};
-
 extern "C" {
 
 void CharaPack_SetAliasById(int, int *);
-extern ActorMgr g_ActorMgr;
 
 void CharaPack_ReleaseByCharaId(int);
 
@@ -730,10 +712,9 @@ int *ScriptOp_Chara(Script *script)
     case 50: {
         int i;
         for (i = 0; i < 4; i++) {
-            ANode *node;
-            AList *list = &g_ActorMgr.lists[i];
-            for (node = (ANode *)ListLink_GetNext(list); node != (ANode *)list;
-                node = (ANode *)ListLink_GetNext(node)) {
+            ActorLink *node;
+            ActorLink *list = &g_ActorMgr[i].node;
+            for (node = (ActorLink *)ListLink_GetNext(list); node != list; node = (ActorLink *)ListLink_GetNext(node)) {
                 Actor *act = node->actor;
                 if (act->flags & 0x80008) {
                     act->flags &= ~0x80008;
@@ -752,11 +733,10 @@ int *ScriptOp_Chara(Script *script)
     case 51: {
         int i;
         for (i = 0; i < 4; i++) {
-            AList *list = &g_ActorMgr.lists[i];
-            ANode *node;
+            ActorLink *list = &g_ActorMgr[i].node;
+            ActorLink *node;
             node = 0;
-            for (node = (ANode *)ListLink_GetNext(list); node != (ANode *)list;
-                node = (ANode *)ListLink_GetNext(node)) {
+            for (node = (ActorLink *)ListLink_GetNext(list); node != list; node = (ActorLink *)ListLink_GetNext(node)) {
                 Actor *act = node->actor;
                 Actor_GetPos(act, &(*(Pos3W *)&act->returnPos));
                 act->returnPitch = 0.0f;
@@ -773,11 +753,10 @@ int *ScriptOp_Chara(Script *script)
         int i;
         i = 0;
         for (i = 0; i < 4; i++) {
-            AList *list = &g_ActorMgr.lists[i];
-            ANode *node;
+            ActorLink *list = &g_ActorMgr[i].node;
+            ActorLink *node;
             node = 0;
-            for (node = (ANode *)ListLink_GetNext(list); node != (ANode *)list;
-                node = (ANode *)ListLink_GetNext(node)) {
+            for (node = (ActorLink *)ListLink_GetNext(list); node != list; node = (ActorLink *)ListLink_GetNext(node)) {
                 Actor *act;
                 act = node->actor;
                 if ((act->flags & 0x11) == 0x11) {
@@ -1078,10 +1057,9 @@ int *ScriptOp_Chara(Script *script)
     case 84: {
         int i;
         for (i = 0; i < 4; i++) {
-            AList *list = &g_ActorMgr.lists[i];
-            ANode *node;
-            for (node = (ANode *)ListLink_GetNext(list); node != (ANode *)list;
-                node = (ANode *)ListLink_GetNext(node)) {
+            ActorLink *list = &g_ActorMgr[i].node;
+            ActorLink *node;
+            for (node = (ActorLink *)ListLink_GetNext(list); node != list; node = (ActorLink *)ListLink_GetNext(node)) {
                 if (node->actor)
                     Actor_SuspendLookAt(node->actor);
             }
@@ -2449,10 +2427,9 @@ int *ScriptOp_Chara(Script *script)
     case 174: {
         int i;
         for (i = 0; i < 4; i++) {
-            AList *list = &g_ActorMgr.lists[i];
-            ANode *node;
-            for (node = (ANode *)ListLink_GetNext(list); node != (ANode *)list;
-                node = (ANode *)ListLink_GetNext(node)) {
+            ActorLink *list = &g_ActorMgr[i].node;
+            ActorLink *node;
+            for (node = (ActorLink *)ListLink_GetNext(list); node != list; node = (ActorLink *)ListLink_GetNext(node)) {
                 Actor *act = node->actor;
                 if (act) {
                     act->flags |= 8;
@@ -2526,12 +2503,11 @@ int *ScriptOp_Chara(Script *script)
         int i;
         i = 0;
         for (i = 0; i < 4; i++) {
-            AList *list;
-            list = &g_ActorMgr.lists[i];
-            ANode *node;
+            ActorLink *list;
+            list = &g_ActorMgr[i].node;
+            ActorLink *node;
             node = 0;
-            for (node = (ANode *)ListLink_GetNext(list); node != (ANode *)list;
-                node = (ANode *)ListLink_GetNext(node)) {
+            for (node = (ActorLink *)ListLink_GetNext(list); node != list; node = (ActorLink *)ListLink_GetNext(node)) {
                 Actor *act = node->actor;
                 if (act && CharaId_IsEnemy(act->id))
                     act->stateFlags |= 0x10000000;
@@ -2544,10 +2520,9 @@ int *ScriptOp_Chara(Script *script)
         int i;
         i = 0;
         for (i = 0; i < 4; i++) {
-            AList *list = &g_ActorMgr.lists[i];
-            ANode *node;
-            for (node = (ANode *)ListLink_GetNext(list); node != (ANode *)list;
-                node = (ANode *)ListLink_GetNext(node)) {
+            ActorLink *list = &g_ActorMgr[i].node;
+            ActorLink *node;
+            for (node = (ActorLink *)ListLink_GetNext(list); node != list; node = (ActorLink *)ListLink_GetNext(node)) {
                 Actor *act = node->actor;
                 if (act && CharaId_IsEnemy(act->id)) {
                     act->stateFlags &= ~0x10000000;

@@ -24,12 +24,6 @@ extern "C" {
 void CamAnim_Apply(CamAnim *a, CamAnimView *c, float *time, Vec3WA *origin, bool loop, float angle);
 }
 
-inline float Fov(float f, float k)
-{
-    f = atanf(35.991871f / (f * 2.0f)) * 2.0f;
-    return atanf(tanf(f * 0.5f) / k) * 2.0f;
-}
-
 void CamAnim_Apply(CamAnim *anim, CamAnimView *c, float *time, Vec3WA *origin, bool loop, float angle)
 {
     Vec3WA p, s, d, n, base, up, dir, rel;

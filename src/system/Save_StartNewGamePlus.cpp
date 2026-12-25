@@ -28,7 +28,6 @@ struct Save {
 
 extern "C" {
 extern Save g_Save;
-extern int D_08AF5E1C;
 extern int g_Flags[256], g_Vars[256];
 extern const int g_NewGamePlusFlags[258];
 

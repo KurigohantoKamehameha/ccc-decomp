@@ -30,7 +30,7 @@ typedef struct ScriptContext {
     unsigned int effectOptions;
     int effectKey;
     int effectTime;
-    void *extData;
+    struct LayoutResEntry *extData;
     int spawnVariant;
     unsigned char eventActive;
     char pad95[0x3];

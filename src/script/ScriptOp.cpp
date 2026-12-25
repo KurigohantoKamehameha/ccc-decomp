@@ -1,3 +1,5 @@
+#include "game/layout_res.h"
+#include "game/actor_flag_groups.h"
 #include "game/actor_actions.h"
 #include "game/actor_funcs.h"
 #include "game/area_shape.h"
@@ -1545,11 +1547,6 @@ int *ScriptOp_Motion(Script *script)
     return script->pc;
 }
 
-typedef struct Names {
-    char p[0x10];
-    char *names;
-} Names;
-
 int *ScriptOp_ExtData(Script *script)
 {
     int *pc;
@@ -1675,9 +1672,9 @@ int *ScriptOp_ExtData(Script *script)
     }
     case 14: {
         int n = Script_Arg(script, script->pc[1]);
-        if (((Names *)g_ScriptContext.extData)->names == 0) {
-            ((Names *)g_ScriptContext.extData)->names = (char *)Mem_NewArray(n << 5);
-            memset(((Names *)g_ScriptContext.extData)->names, 0, n << 5);
+        if (g_ScriptContext.extData->partNames == 0) {
+            g_ScriptContext.extData->partNames = (char *)Mem_NewArray(n << 5);
+            memset(g_ScriptContext.extData->partNames, 0, n << 5);
         }
         script->pc += 2;
         break;
@@ -1685,7 +1682,7 @@ int *ScriptOp_ExtData(Script *script)
     case 15: {
         int n;
         int i = Script_Arg(script, script->pc[1]);
-        strcpy(((Names *)g_ScriptContext.extData)->names + i * 32, (const char *)(script->pc + 2));
+        strcpy(g_ScriptContext.extData->partNames + i * 32, (const char *)(script->pc + 2));
         pc = script->pc;
         n = strlen((const char *)(pc + 2)) + 1;
         pc += STRING_WORDS(n) + 2;
@@ -2318,12 +2315,6 @@ struct GameCameraView : GameCamera {
     void Set560(bool b) { camAnimPaused = b; }
 };
 
-struct Flags {
-    unsigned int v;
-
-    void Set(unsigned int m) { v |= m; }
-};
-
 inline void ParamsSub(Vec3Copy &o, const Vec3Copy &a, const Vec3Copy &b)
 {
     Vec3Copy r;
@@ -2819,17 +2810,17 @@ int *ScriptOp_Params(Script *script)
         script->pc += 2;
         break;
     case 52: {
-        Flags *fl;
+        Camera *camera;
         GameCamera_ApplyToCamera(g_Camera);
         GameCamera_BuildView(g_Camera);
         GameCamera_BuildProjection(g_Camera);
         GameCamera_ApplyView(g_Camera);
         GameCamera_ApplyProjection(g_Camera);
         g_Camera->flags |= 0x20;
-        fl = ((Flags *)&g_Camera->camera);
-        if (fl) {
-            fl->Set(1);
-            fl->Set(2);
+        camera = &g_Camera->camera;
+        if (camera) {
+            camera->dirty |= 1;
+            camera->dirty |= 2;
         }
         script->pc += 1;
         break;
@@ -4244,30 +4235,6 @@ inline void SetCamAnimLoop(bool loop)
     g_Camera->camAnimLoop = loop;
 }
 
-typedef struct Obj {
-    char p[0x20];
-    Vec3A pos;
-} Obj;
-
-typedef struct Anim {
-    char p[0x14];
-    int eventPak;
-} Anim;
-
-typedef struct List {
-    DListNode head;
-    char rest[0x1C10 - 0xC];
-} List;
-
-typedef struct ActorMgr {
-    char p[0x91C];
-    List lists[4];
-} ActorMgr;
-
-extern "C" {
-extern ActorMgr g_ActorMgr;
-}
-
 #define SKIP_STR1()                                                                                                    \
     do {                                                                                                               \
         int n_;                                                                                                        \
@@ -4364,10 +4331,10 @@ int *ScriptOp_Event(Script *script)
     case 9: {
         Actor *actor = Actor_FindByName((const char *)(script->pc + 1));
         if (actor) {
-            int x = ((Anim *)((MotionSet *)actor->motionSet)->paks)->eventPak;
-            if (x) {
-                MotionPak_Release((MotionPak *)x);
-                ((Anim *)((MotionSet *)actor->motionSet)->paks)->eventPak = 0;
+            MotionPak *pak = (MotionPak *)actor->motionSet->paks[5];
+            if (pak) {
+                MotionPak_Release(pak);
+                actor->motionSet->paks[5] = 0;
             }
         }
         SKIP_STR1();
@@ -4443,10 +4410,10 @@ int *ScriptOp_Event(Script *script)
                 Vec3A fwd;
                 Actor_GetPos(actor, &pos);
                 {
-                    Obj *object = ((Obj *)&actor->model.matrix);
-                    float x = object->pos.x;
-                    float y = object->pos.y;
-                    float z = object->pos.z;
+                    MatrixRows *rows = (MatrixRows *)&actor->model.matrix;
+                    float x = rows->forward.x;
+                    float y = rows->forward.y;
+                    float z = rows->forward.z;
                     dir.x = x;
                     dir.y = y;
                     dir.z = z;
@@ -4662,11 +4629,11 @@ int *ScriptOp_Event(Script *script)
     case 39: {
         int i;
         for (i = 0; i < 4; i++) {
-            DListNode *node = &g_ActorMgr.lists[i].head;
-            DListNode *n;
-            for (n = node->next; n != node; n = n->next) {
-                if (n->data)
-                    ((Actor *)n->data)->assetFlags |= 8;
+            ActorLink *head = &g_ActorMgr[i].link;
+            ActorLink *node;
+            for (node = head->next; node != head; node = node->next) {
+                if (node->actor)
+                    node->actor->assetFlags |= 8;
             }
         }
         script->pc += 1;

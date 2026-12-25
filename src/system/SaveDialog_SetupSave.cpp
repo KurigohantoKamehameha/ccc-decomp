@@ -50,7 +50,7 @@ typedef struct Ctx {
     Data data;
     int dataSize;
 } Ctx;
-struct Save;
+
 void SaveData_FormatSfo(Ctx *, Param *);
 void *SaveData_LoadIconFile(Ctx *, int, int *);
 

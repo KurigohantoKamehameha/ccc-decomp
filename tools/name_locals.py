@@ -6,7 +6,8 @@ Names the tool cannot decide are listed: two pointers of one type in one block, 
 
   python3 tools/name_locals.py [--list] [--time 90] [--names LIST] SRC...
 
---names reads lines of `FUNCTION Type old new`, for the names that need a look at the code; * is any function.
+--names only applies a list, for the names that need a look at the code. A line is `FUNCTION old new` (everywhere in the
+function) or `FUNCTION Type old new` (only the variables declared with that type, each in its own block).
 """
 import argparse
 import multiprocessing as mp
@@ -119,13 +120,7 @@ def field(text):
         return name
 
 
-OWN = {}
-
-
-def wanted(kind, init, func='', old=''):
-    own = OWN.get((func, kind, old)) or OWN.get(('*', kind, old))
-    if own:
-        return [own]
+def wanted(kind, init):
     if MATH.match(kind):
         return [n for n in [field(init)] if n]
     base = NAMES.get(kind)
@@ -143,7 +138,6 @@ def plan(t):
     m = mask(t)
     out = []
     for start, body, end in functions(m):
-        func = re.split(r'\(', t[start:body])[0].split()[-1].lstrip('*')
         for d in DECL.finditer(m, start, end):
             found = [(d.start(2), d[2], d.end())]
             if d.start() > body:
@@ -158,7 +152,7 @@ def plan(t):
             for pos, name, after in found:
                 init = re.match(r' = ([^;,]*)[;,]', t[after:after + 200])
                 a, b = scope(m, start, body, end, pos)
-                out.append((start, pos, a, b, name, wanted(d[1], init[1] if init else '', func, name), d[0]))
+                out.append((start, pos, a, b, name, wanted(d[1], init[1] if init else ''), d[0]))
     return out
 
 
@@ -250,6 +244,90 @@ def work(job):
     return src, done, [(p[6], t[p[0]:t.index('\n', p[0])]) for p in plan(t)]
 
 
+def one_name(t, func, kind, old, new):
+    """The text with one listed name applied, or None."""
+    m = mask(t)
+    for start, body, end in functions(m):
+        if t[start:body].split('(')[0].split()[-1].lstrip('*').split('::')[-1] != func:
+            continue
+        if not kind:
+            if uses(m, start, end, new) or not uses(m, start, end, old):
+                return None
+            for i in reversed(uses(m, start, end, old)):
+                t = t[:i] + new + t[i + len(old):]
+            return t
+        hit = False
+        while True:
+            for d in re.compile(r'\b%s (?:\*+|&)?(%s)\b(?= *[=;,)\[])' % (re.escape(kind), old)).finditer(mask(t), start, end):
+                r = rename(t, d.start(1), *scope(mask(t), start, body, end, d.start(1)), old, new)
+                if r:
+                    end += len(r) - len(t)
+                    t, hit = r, True
+                    break
+            else:
+                return t if hit else None
+    return None
+
+
+def list_job(job):
+    src, names, end = job
+    flags = matches.flagset(*matches.load()[src][1:])
+    file = src.split('/')[-1].rsplit('.', 1)[0]
+    old = t = open(src).read()
+    kept, bad = 0, []
+
+    def attempt(group):
+        nonlocal t, kept
+        x, used = t, 0
+        for e in group:
+            r = one_name(x, *e)
+            if r:
+                x, used = r, used + 1
+            elif len(group) == 1:
+                bad.append((e, 'taken or not found'))
+        if not used:
+            return
+        if time.time() > end:
+            bad.extend((e, 'no time') for e in group)
+        elif same(file, x, flags):
+            t, kept = x, kept + used
+        elif len(group) == 1:
+            bad.append((group[0], 'code differs'))
+        else:
+            attempt(group[:len(group) // 2])
+            attempt(group[len(group) // 2:])
+
+    attempt(names)
+    if t != old:
+        open(src, 'w').write(t)
+    return src, kept, bad
+
+
+def listed(path, sources, limit):
+    home, by, n = {}, {}, 0
+    for src in sources:
+        t = mask(open(src).read())
+        for start, body, _ in functions(t):
+            home.setdefault(t[start:body].split('(')[0].split()[-1].lstrip('*').split('::')[-1], src)
+    for line in open(path):
+        w = line.split('#')[0].split()
+        if len(w) not in (3, 4):
+            continue
+        func, kind, old, new = w if len(w) == 4 else (w[0], '', w[1], w[2])
+        if not re.fullmatch(r'[a-z]\w*', new) or new in WORDS or func not in home:
+            print('skipped: ' + line.strip())
+            continue
+        by.setdefault(home[func], []).append((func, kind, old, new))
+    known, end = matches.load(), time.time() + limit
+    with mp.get_context('fork').Pool(10, initializer=adopt_vectors.start) as pool:
+        jobs = [(s, e, end) for s, e in by.items() if s in known]
+        for src, kept, bad in pool.imap_unordered(list_job, jobs, chunksize=1):
+            n += kept
+            for e, why in bad:
+                print('%s: %s: %s' % (src, ' '.join(filter(None, e)), why))
+    print('%d files, %d names' % (len(by), n))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('src', nargs='+')
@@ -258,10 +336,7 @@ def main():
     ap.add_argument('--time', type=float, default=90)
     a = ap.parse_args()
     if a.names:
-        for line in open(a.names):
-            if len(line.split()) == 4:
-                func, kind, old, new = line.split()
-                OWN[func, kind, old] = new
+        return listed(a.names, a.src, a.time)
     known = matches.load()
     todo = [s for s in a.src if s in known and DECL.search(open(s).read())]
     end = time.time() + a.time

@@ -184,17 +184,6 @@ void Shadow_EndDraw(void *arg)
     sceGuSetAllStatus((void *)g_ShadowSavedState);
 }
 
-inline char *Back(void)
-{
-    int second = 0;
-    if (g_FrameIndex & 1)
-        second = 1;
-    char *b = 0;
-    if (second)
-        b = (char *)0x44000;
-    return b;
-}
-
 inline void SetPos(TexColorVertex *vertex, float w, float h)
 {
     vertex[0].x = 0.0f;
@@ -221,12 +210,6 @@ inline void SetUv(TexColorVertex *vertex, float w, float h)
     vertex[2].v = h;
     vertex[3].u = w;
     vertex[3].v = h;
-}
-
-inline void Col(TexColorVertex *vertex, unsigned c)
-{
-    for (int i = 0; i < 4; i++)
-        vertex[i].color = c;
 }
 
 struct ShadowView {

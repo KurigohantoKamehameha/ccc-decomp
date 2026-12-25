@@ -7,19 +7,6 @@
 #include "game/camera_params.h"
 
 extern "C" {
-typedef struct Data967 {
-    float fieldDistance;
-    float fieldEyeHeight;
-    float fieldTargetHeight;
-    float fieldTurnSpeed;
-    float fieldFov;
-    float dungeonDistance;
-    float dungeonEyeHeight;
-    float dungeonTargetHeight;
-    float dungeonTurnSpeed;
-    float dungeonFov;
-} Data967;
-
 extern struct {
     int pauseMode;
     int flags;

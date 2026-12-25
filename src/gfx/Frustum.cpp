@@ -2,14 +2,6 @@
 #include "game/geom_funcs.h"
 #include "game/vec.h"
 
-inline void Set(Vec3WA *d, const Vec3WA &a, const Vec3WA &b, const Vec3WA &c, const Vec3WA &e)
-{
-    d[0] = a;
-    d[1] = b;
-    d[2] = c;
-    d[3] = e;
-}
-
 Vec3WA *Frustum_GetFace(Vec3WA *d, Vec3WA *s, int k)
 {
     switch (k) {

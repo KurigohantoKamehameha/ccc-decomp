@@ -134,11 +134,6 @@ void TexRef_BindImage(TexRef *texRef, int arg1)
     }
 }
 
-inline int Log2(int v)
-{
-    return 31 - __builtin_allegrex_clz(v);
-}
-
 unsigned int *TexRef_WriteImageCmds(TexRef *texRef, unsigned int *p)
 {
     *p++ = ((TexImage *)((Texture *)texRef->texture)->image)->swizzled | 0xC2000000;

@@ -30,7 +30,7 @@ int LayoutRes_LoadScripts(void *file, LayoutResEntry *mgr, int a2, int n)
     }
     Script_Update(&s[0], 0);
     s[0].regs[4] = 0;
-    s[0].regs[5] = mgr->partNames;
+    s[0].regs[5] = (int)mgr->partNames;
     for (i = 1; i < n; i++) {
         Script_Update(&s[i], 0);
         s[i].regs[4] = 0;

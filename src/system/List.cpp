@@ -11,9 +11,9 @@ void List_ClearNoFail_0899EFF8(ListHead *listHead)
         if (d)
             Mem_Free(d);
     }
-    struct ListNode *h = listHead->head;
-    h->next = h;
-    h->prev = h;
+    struct ListNode *head = listHead->head;
+    head->next = head;
+    head->prev = head;
 }
 
 void List_ClearNoFail_0899F058(ListHead *listHead)
@@ -25,9 +25,9 @@ void List_ClearNoFail_0899F058(ListHead *listHead)
         if (d)
             Mem_Free(d);
     }
-    struct ListNode *h = listHead->head;
-    h->next = h;
-    h->prev = h;
+    struct ListNode *head = listHead->head;
+    head->next = head;
+    head->prev = head;
 }
 
 void List_ClearNoFail_0899F0B8(ListHead *listHead)

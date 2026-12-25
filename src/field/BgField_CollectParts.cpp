@@ -36,12 +36,6 @@ struct Ent {
     void Set(char v) { on = v; }
 };
 
-inline Ent *Use(Ent *entry, int i, char v)
-{
-    entry[i].on = v;
-    return &entry[i];
-}
-
 struct __attribute__((aligned(16))) A {
     int v[140];
 

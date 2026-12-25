@@ -73,11 +73,6 @@ struct Act {
     Vec3WA pos;
 };
 
-struct AMgr {
-    char pad[0x2520];
-    DListNode list;
-};
-
 extern "C" int NavGrid_GetDistance(void *, Vec3WA *, Vec3WA *);
 extern "C" int NavGrid_GetDirection(void *, Vec3WA *, Vec3WA *);
 extern "C" void NavGrid_GetCellCenter(void *, Vec3WA *, Vec3WA *);
@@ -121,56 +116,6 @@ inline void Add(Vec3WA &o, const Vec3WA &a, const Vec3WA &b)
     o.z = r.z;
 }
 
-inline Vec4A Transform(Mat4A &m, const Vec3WA &v)
-{
-    Vec4A o;
-    Vec4A q;
-    q.x = v.x;
-    q.y = v.y;
-    q.z = v.z;
-    q.w = 1.0f;
-    Vfpu_Mat4TransformVec4(&o, &m, &q);
-    return o;
-}
-
-inline void Proj2(Mat4A &m, const Vec3WA &v, float &x, float &z)
-{
-    Vec4A o;
-    Vec4A q;
-    q.x = v.x;
-    q.y = v.y;
-    q.z = v.z;
-    q.w = 1.0f;
-    Vfpu_Mat4TransformVec4(&o, &m, &q);
-    if (o.w == 0.0f) {
-        x = o.x;
-        z = o.z;
-    } else {
-        x = o.x / o.w;
-        z = o.z / o.w;
-    }
-}
-
-inline void Proj3(Mat4A &m, const Vec3WA &v, float &x, float &y, float &z)
-{
-    Vec4A o;
-    Vec4A q;
-    q.x = v.x;
-    q.y = v.y;
-    q.z = v.z;
-    q.w = 1.0f;
-    Vfpu_Mat4TransformVec4(&o, &m, &q);
-    if (o.w == 0.0f) {
-        x = o.x;
-        y = o.y;
-        z = o.z;
-    } else {
-        y = o.y / o.w;
-        x = o.x / o.w;
-        z = o.z / o.w;
-    }
-}
-
 inline void ProjP(Mat4A &m, const Vec3WA &v, Vec3WA &r)
 {
     Vec4A o;
@@ -205,22 +150,6 @@ inline void ScaleP(Vec3WA &out, const Vec3WA &v, float f)
 inline bool Eq(const Vec3WA &a, const Vec3WA &b)
 {
     return a.x == b.x && a.y == b.y && a.z == b.z;
-}
-
-inline float MaxF(float a, float b)
-{
-    float r = b;
-    if (!(a < b))
-        r = a;
-    return r;
-}
-
-inline float MinF(float a, float b)
-{
-    float r = b;
-    if (a <= b)
-        r = a;
-    return r;
 }
 
 inline float ClampR(const float &v, const float &lo, const float &hi)
@@ -258,41 +187,6 @@ inline void ScaleE(Vec3WA &o, const Vec3WA &v, float *&f)
     o.x = r.x;
     o.y = r.y;
     o.z = r.z;
-}
-
-inline DListNode *First(AMgr *manager)
-{
-    return manager->list.next;
-}
-
-inline DListNode *End(AMgr *manager)
-{
-    return &manager->list;
-}
-
-inline void Fin(Script *script, void *best, Vec3WA *dst)
-{
-    if (best) {
-        Actor_GetPos((Actor *)best, dst);
-        script->res2 = script->res = 1;
-    } else {
-        SETFAR(*dst);
-    }
-}
-
-inline void FinR(Script *script, void *best, Vec3WA &dst)
-{
-    if (best) {
-        Actor_GetPos((Actor *)best, &dst);
-        script->res2 = script->res = 1;
-    } else {
-        SETFAR(dst);
-    }
-}
-
-inline DListNode *Head(AMgr *manager)
-{
-    return &manager->list;
 }
 
 int *ScriptOp_ActorAi(Script *script)
@@ -567,22 +461,22 @@ int *ScriptOp_ActorAi(Script *script)
             Vec3WA q;
             Vec3WA t;
             void *best;
-            DListNode *node;
+            ActorLink *node;
             float bd;
             Vec3WA *dst;
             bd = 99999.9f;
             best = 0;
             Actor_GetPos((Actor *)pl, &p);
-            DListNode *l = &((AMgr *)g_ActorMgr)->list;
+            ActorLink *head = &g_ActorMgr[1].node;
             Act *self = pl;
-            node = ((AMgr *)g_ActorMgr)->list.next;
+            node = g_ActorMgr[1].node.next;
             dst = &self->tgt;
-            for (; node != l; node = node->next) {
-                void *o = node->data;
+            for (; node != head; node = node->next) {
+                void *o = node->actor;
                 float d;
-                if (*(int *)((char *)o + 0xC) == 2)
+                if (((Actor *)o)->kind == 2)
                     continue;
-                if (*(int *)((char *)o + 0xC) == 3 || !Actor_IsTargetable((Actor *)o, 0))
+                if (((Actor *)o)->kind == 3 || !Actor_IsTargetable((Actor *)o, 0))
                     continue;
                 Actor_GetPos((Actor *)o, &q);
                 int k = NavGrid_GetDistance((void *)BgField_GetNavigation(), &p, &q);
@@ -1077,15 +971,15 @@ int *ScriptOp_ActorAi(Script *script)
         Vec3WA p;
         Vec3WA q;
         Vec3WA t;
-        DListNode *node;
+        ActorLink *node;
         void *best = 0;
         float bd = 99999.9f;
         Actor_GetPos((Actor *)pl, &p);
         script->res2 = script->res = 0;
-        for (node = ((AMgr *)g_ActorMgr)->list.next; node != &((AMgr *)g_ActorMgr)->list; node = node->next) {
-            void *o = node->data;
+        for (node = g_ActorMgr[1].node.next; node != &g_ActorMgr[1].node; node = node->next) {
+            void *o = node->actor;
             float d;
-            if (strcmp((char *)o + 0x990, (char *)script->pc + 4) != 0 || !Actor_IsTargetable((Actor *)o, 0))
+            if (strcmp(((Actor *)o)->name, (char *)script->pc + 4) != 0 || !Actor_IsTargetable((Actor *)o, 0))
                 continue;
             Actor_GetPos((Actor *)o, &q);
             int k = NavGrid_GetDistance((void *)BgField_GetNavigation(), &p, &q);

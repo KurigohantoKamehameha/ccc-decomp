@@ -16,26 +16,6 @@ template <class T, int N> struct Arr {
     T &operator[](int i) { return v[i]; }
 };
 
-inline unsigned char Ga(B2 *p, int i)
-{
-    return p[i].enabled;
-}
-
-inline unsigned char Gb(E *p, int i)
-{
-    return p[i].enabled;
-}
-
-template <class T> inline B2 &Gc(T &p, int i)
-{
-    return p[i];
-}
-
-template <class T> inline E &Gd(T &p, int i)
-{
-    return p[i];
-}
-
 struct Task {
     int a;
     List<Task *> l;

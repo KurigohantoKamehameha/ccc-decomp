@@ -1,3 +1,4 @@
+#include "game/field_model.h"
 #include "game/script_context.h"
 #include "game/bg_field_funcs.h"
 #include "game/script.h"
@@ -103,23 +104,23 @@ int *ScriptOp_Field(Script *script)
     case 12:
         break;
     case 13: {
-        char *o = (char *)FieldAsset_GetModel(script->pc[2]);
-        if (o)
-            PaletteAnim_Update((PaletteAnim *)(o + 0x70));
+        FieldModel *model = (FieldModel *)FieldAsset_GetModel(script->pc[2]);
+        if (model)
+            PaletteAnim_Update(&model->paletteAnim);
         script->pc += 3;
         break;
     }
     case 14: {
-        char *o = (char *)FieldAsset_GetModel(script->pc[2]);
-        if (o)
-            PaletteAnim_Apply((PaletteAnim *)(o + 0x70));
+        FieldModel *model = (FieldModel *)FieldAsset_GetModel(script->pc[2]);
+        if (model)
+            PaletteAnim_Apply(&model->paletteAnim);
         script->pc += 3;
         break;
     }
     case 15: {
-        char *o = (char *)FieldAsset_GetModel(script->pc[2]);
-        if (o)
-            PaletteAnim_Restore((PaletteAnim *)(o + 0x70));
+        FieldModel *model = (FieldModel *)FieldAsset_GetModel(script->pc[2]);
+        if (model)
+            PaletteAnim_Restore(&model->paletteAnim);
         script->pc += 3;
         break;
     }
