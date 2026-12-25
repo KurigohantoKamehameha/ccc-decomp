@@ -1,5 +1,7 @@
 #include "game/field_scene.h"
 #include "game/actor_funcs.h"
+#include "game/chara_param_funcs.h"
+#include "game/field_effect_funcs.h"
 #include "game/save.h"
 #include "game/game_flags.h"
 #include "game/field_scene_funcs.h"
@@ -8,10 +10,6 @@
 #include "game/event_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/sound_globals.h"
-extern "C" {
-extern void FieldEffect_Delete(void);
-extern int CharaParam_FindIndex(void);
-}
 
 void FieldScene_StartBattle(FieldScene *fieldScene, Actor *player, Actor *enemy, int flags, int isEvent, float arg5)
 {
@@ -21,7 +19,7 @@ void FieldScene_StartBattle(FieldScene *fieldScene, Actor *player, Actor *enemy,
     Sound_StopStream((Sound *)g_Sound);
     ActorMgr_DeleteStepEffects();
     if (enemy->fx) {
-        FieldEffect_Delete();
+        FieldEffect_Delete((int)enemy->fx);
         enemy->fx = 0;
     }
     fieldScene->battle.flags &= ~0x4200;
@@ -62,7 +60,7 @@ void FieldScene_StartBattle(FieldScene *fieldScene, Actor *player, Actor *enemy,
         fieldScene->battle.modelVariants[1] = enemy->modelVariant;
         fieldScene->battle.costumes[1] = enemy->variant;
         if (enemy->battleEnemyId != -1) {
-            int r = CharaParam_FindIndex();
+            int r = CharaParam_FindIndex(enemy->battleEnemyId);
             enemy->charaId = r;
             Chara_InitParams(enemy, 1, 0, 0);
             int m = (*(int *)&enemy->data);

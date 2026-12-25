@@ -22,7 +22,7 @@ void FieldTrap_ShowBlast(Actor *actor)
     if (effect) {
         float matrix[16];
         Vec3 pos, scale;
-        Model_GetWorldMatrixById((Model *)(((char *)actor) + 0x3F0), 0, matrix);
+        Model_GetWorldMatrixById(&actor->model, 0, matrix);
         pos.x = matrix[12];
         pos.z = matrix[14];
         pos.y = matrix[13] + 1.5f;

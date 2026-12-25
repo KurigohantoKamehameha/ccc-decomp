@@ -1,3 +1,5 @@
+#include "game/field_scene.h"
+#include "game/pad.h"
 #include "game/save.h"
 #include "game/script.h"
 #include "game/actor_funcs.h"
@@ -23,41 +25,21 @@
 #include "game/script_funcs.h"
 #include "game/select_funcs.h"
 #include "game/story_flags.h"
-extern "C" {
-struct Pad {
-    char p0[0x14];
-    int f14;
-    char p18[0x34];
-    int f4C;
-    char p50[0x14];
-    int f64;
 
-    bool A() const { return f4C == 0; }
-
-    bool B() const { return f64 == 0; }
-
-    bool C() const { return f14 == 0; }
-};
-
-struct Field {
-    char p0[0x48];
-    int flags;
-    int state;
-    int areaId;
-    char p54[0x14];
-    int enemyKind;
-    char p6C[0x14];
-    char script[0xE0];
-    char battleParam[0x94];
-    int fadeOutFrames;
-
-    bool Is80() const { return (flags & 0x80) != 0; }
-};
-
-extern Pad g_Pad;
-
-void FieldScene_Update(Field *field)
+static inline bool PadPressed(int index)
 {
+    return g_Pad.btn[index].pressed == 0;
+}
+
+static inline bool HasFlag80(FieldScene *field)
+{
+    return (field->flags & 0x80) != 0;
+}
+
+extern "C" {
+void FieldScene_Update(Field *fieldArg)
+{
+    FieldScene *field = (FieldScene *)fieldArg;
     switch (field->state) {
     case 0:
         break;
@@ -104,7 +86,7 @@ void FieldScene_Update(Field *field)
         if (!Event_IsActive()) {
             if (ScreenFx_IsFadeDone() && ScreenFx_IsFieldFadeDone() && g_GameState.pauseMode == 0 && !Event_Get()) {
                 Field_UpdateObjectiveTimer();
-                if (!(g_GameState.flags & GAME_BATTLE_PENDING) && g_Pad.A()) {
+                if (!(g_GameState.flags & GAME_BATTLE_PENDING) && PadPressed(8)) {
                     if (!(field->flags & 1))
                         return;
                     if (!(g_GameState.flags & 0x4000)) {
@@ -120,7 +102,7 @@ void FieldScene_Update(Field *field)
                             }
                         }
                     }
-                } else if (!(g_GameState.flags & GAME_BATTLE_PENDING) && g_Pad.B()) {
+                } else if (!(g_GameState.flags & GAME_BATTLE_PENDING) && PadPressed(11)) {
                     if (!(field->flags & 1))
                         return;
                     if (g_GameState.flags & GAME_DUNGEON) {
@@ -137,7 +119,7 @@ void FieldScene_Update(Field *field)
                         if (Select_Show())
                             GameState_Set(1);
                     }
-                } else if (!(g_GameState.flags & GAME_BATTLE_PENDING) && g_Pad.C()) {
+                } else if (!(g_GameState.flags & GAME_BATTLE_PENDING) && PadPressed(1)) {
                     if (!(field->flags & 1))
                         return;
                     Field_ShowObjective();
@@ -146,7 +128,7 @@ void FieldScene_Update(Field *field)
         } else {
             if (g_GameState.pauseMode)
                 return;
-            if (g_Pad.B() & !field->Is80()) {
+            if (PadPressed(11) & !HasFlag80(field)) {
                 unsigned int flags = g_GameState.flags;
                 if (!(flags & 0x100000) && !(flags & 0x40200))
                     Backlog_OpenCurrent();
@@ -164,16 +146,16 @@ void FieldScene_Update(Field *field)
                 FieldObj_DeleteByFlags(deleteFlags);
                 DungeonHud_ClearLog();
                 DungeonNext_Hide((DungeonNext *)DungeonNext_Get());
-                Battle_New((BattleParam *)field->battleParam);
-                FieldScene_SetEnabled((FieldScene *)field, 0, 1);
+                Battle_New(&field->battle);
+                FieldScene_SetEnabled(field, 0, 1);
                 return;
             }
             if (!(field->flags & 0x80) && !(flags & 0x20000000)) {
-                FieldScene_UpdatePadToggle(field);
+                FieldScene_UpdatePadToggle((Field *)field);
                 if (!Event_Get()) {
                     if (g_GameState.pauseMode == 0)
-                        Script_Update((Script *)field->script, 0);
-                    RenderTask_UpdateAll((MobLayout *)field->script);
+                        Script_Update(&field->script, 0);
+                    RenderTask_UpdateAll((MobLayout *)&field->script);
                 }
             }
         }
@@ -183,7 +165,7 @@ void FieldScene_Update(Field *field)
         break;
     case 8:
         if (!Event_Get()) {
-            FieldScene_Unload((FieldScene *)field);
+            FieldScene_Unload(field);
             Field_ReleaseSubMapPak();
             BgField_ReleaseMapPak();
             field->state = 9;

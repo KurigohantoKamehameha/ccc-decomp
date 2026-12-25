@@ -16,7 +16,7 @@ void *FieldModelSlot_Ctor(void *slotArg)
     UvAnimData_Ctor(slot->uvAnim);
     ColorAnim_Ctor((ColorAnim *)&slot->colorAnim);
     Motion_Ctor((Motion *)&slot->motion);
-    MaterialAnim_Ctor((MaterialAnim *)((char *)slot + 0x274));
+    MaterialAnim_Ctor((MaterialAnim *)slot->materialAnim);
     PaletteAnim_Ctor(&slot->paletteAnim);
     slot->fadeActive = 0;
     slot->fadeDuration = 0;
@@ -30,7 +30,7 @@ void FieldModelSlot_Dtor(int slot, int flags)
 {
     if (slot) {
         PaletteAnim_Dtor(&((BgFieldModel *)slot)->paletteAnim, 2);
-        MaterialAnim_Dtor((char *)slot + 0x274, 2);
+        MaterialAnim_Dtor(((BgFieldModel *)slot)->materialAnim, 2);
         Motion_Dtor(&((BgFieldModel *)slot)->motion, 2);
         ColorAnim_Dtor((ColorAnim *)&((BgFieldModel *)slot)->colorAnim, 2);
         UvAnimData_Dtor((UvAnimData *)((BgFieldModel *)slot)->uvAnim, 2);

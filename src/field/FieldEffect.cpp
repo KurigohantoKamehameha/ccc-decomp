@@ -40,7 +40,7 @@ int FieldEffect_PlaceOnBone(Effect *effect, int arg1)
     Vfpu_Mat4Identity(&matrix);
     if (effect) {
         Mat4 normalized;
-        Model_GetWorldMatrixById((Model *)(((char *)effect->target) + 0x3F0), effect->bone, &matrix);
+        Model_GetWorldMatrixById(&((Actor *)effect->target)->model, effect->bone, &matrix);
         Mat4_Set((Mat4A *)normalized.m, matrix.m[0], matrix.m[1], matrix.m[2], matrix.m[3], matrix.m[4], matrix.m[5],
             matrix.m[6], matrix.m[7], matrix.m[8], matrix.m[9], matrix.m[10], matrix.m[11], matrix.m[12], matrix.m[13],
             matrix.m[14], matrix.m[15]);

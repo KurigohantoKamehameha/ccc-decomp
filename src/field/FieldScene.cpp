@@ -65,19 +65,17 @@ void FieldScene_DestroyStub(void)
 {
 }
 
-struct T;
-
 bool FieldScene_Create(unsigned char skipNext)
 {
     if (!g_FieldScene) {
-        struct T *scene = 0;
-        struct T *p = (struct T *)Mem_New(0x210);
+        FieldScene *scene = 0;
+        FieldScene *p = (FieldScene *)Mem_New(0x210);
         if (p) {
-            FieldScene_Ctor((FieldScene *)p, skipNext);
+            FieldScene_Ctor(p, skipNext);
             scene = p;
         }
-        g_FieldScene = (FieldScene *)scene;
-        FieldScene_Init((FieldScene *)g_FieldScene);
+        g_FieldScene = scene;
+        FieldScene_Init(g_FieldScene);
         Field_SetSkipNext(skipNext);
     }
     return g_FieldScene != 0;
@@ -228,20 +226,20 @@ unsigned int *FieldScene_GetPoint(int fieldScene, int index, unsigned int *out)
     return entry + 1;
 }
 
-struct L {
-    int n;
-    int off[1];
-};
+typedef struct FieldPointNames {
+    int count;
+    int offsets[1];
+} FieldPointNames;
 
 int FieldScene_FindPoint(FieldScene *fieldScene, char *name)
 {
-    struct L *names = (L *)fieldScene->pointNames;
+    FieldPointNames *names = (FieldPointNames *)fieldScene->pointNames;
     int i, count;
     if (!names)
         return 0;
-    count = names->n;
+    count = names->count;
     for (i = 0; i < count; i++) {
-        int offset = names->off[i];
+        int offset = names->offsets[i];
         if (strcmp(name, fieldScene->script.base + offset) == 0)
             return i;
     }
@@ -619,32 +617,7 @@ void FieldScene_SetEnabled(FieldScene *fieldScene, unsigned char enabled, int sk
     }
 }
 
-typedef struct Scene {
-    char pad00[0x48];
-    unsigned int flags;
-    int state;
-    int areaId;
-    int pointTable;
-    int pointNames;
-    char pad5C[0x24];
-    int script;
-    int speed;
-    int pc;
-    char pad8C[0x38];
-    void *base;
-    int varCount;
-    void *vars;
-    char padD0[0x28];
-    int subCount;
-    Script *subs;
-    int f100;
-    int taskCount;
-    RenderTask *tasks;
-    char pad10C[0x48];
-    Script *parentScript;
-    char pad158[0x70];
-    int battleArea;
-} Scene;
+struct Scene : FieldScene {};
 
 void FieldScene_Load(Scene *scene, int id)
 {
@@ -676,23 +649,23 @@ void FieldScene_Load(Scene *scene, int id)
     Save_RecalcParams(g_Save.servantLevel);
     Save_FillMasterMp();
     Save_FillServantHpMp();
-    Script_LoadFile((Script *)&scene->script, scriptPath);
-    scene->subCount = 0x20;
-    scene->subs = (Script *)__vec_new(0, scene->subCount, 0xE0, (void *)Script_Init);
-    for (int i = 0; i < scene->subCount; i++) {
-        scene->subs[i].owner = (Script *)&scene->script;
-        scene->subs[i].base = (char *)scene->base;
+    Script_LoadFile(&scene->script, scriptPath);
+    scene->script.subCount = 0x20;
+    scene->script.subs = (Script *)__vec_new(0, scene->script.subCount, 0xE0, (void *)Script_Init);
+    for (int i = 0; i < scene->script.subCount; i++) {
+        scene->script.subs[i].owner = &scene->script;
+        scene->script.subs[i].base = scene->script.base;
     }
-    scene->varCount = 0x40;
-    scene->vars = Mem_NewArray(scene->parentScript->varCount * 4);
-    memset(scene->vars, 0, scene->varCount * 4);
-    scene->taskCount = 0x54;
-    scene->tasks = (RenderTask *)__vec_new(0, scene->taskCount, 0x1E0, 0);
-    for (int i = 0; i < scene->taskCount; i++) {
-        RenderTask_Clear(&scene->tasks[i]);
+    scene->script.varCount = 0x40;
+    scene->script.vars = (int *)Mem_NewArray(scene->script.owner->varCount * 4);
+    memset(scene->script.vars, 0, scene->script.varCount * 4);
+    scene->script.taskCount = 0x54;
+    scene->script.tasks = (RenderTask *)__vec_new(0, scene->script.taskCount, 0x1E0, 0);
+    for (int i = 0; i < scene->script.taskCount; i++) {
+        RenderTask_Clear(&scene->script.tasks[i]);
     }
     BgField_Open(id);
-    scene->pc = (int)Script_RunAt((Script *)&scene->script, (int *)scene->pc);
+    scene->script.pc = Script_RunAt(&scene->script, scene->script.pc);
     Field_LoadMapTextures(id);
     if (g_GameState.flags & GAME_DUNGEON) {
         if (!Area_GetStartFloor(g_GameState.area)) {
@@ -709,7 +682,7 @@ void FieldScene_Load(Scene *scene, int id)
     }
     FieldTrigger_Init();
     ScreenFx_SaveOrRestore(0);
-    scene->battleArea = Area_GetBattleArea(g_GameState.area);
+    scene->battle.battleArea = Area_GetBattleArea(g_GameState.area);
 }
 
 int FieldScene_GetAreaId(FieldScene *fieldScene)

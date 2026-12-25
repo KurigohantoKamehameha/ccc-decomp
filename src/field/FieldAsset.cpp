@@ -1,6 +1,7 @@
 #include "game/collision_list_funcs.h"
 #include "game/asset_table_funcs.h"
 #include "game/field_asset_funcs.h"
+#include "game/field_model.h"
 #include "game/field_model_funcs.h"
 #include "game/palette_anim_funcs.h"
 #include "game/prop_table_funcs.h"
@@ -93,40 +94,30 @@ int FieldAsset_GetProp(int index)
     return 0;
 }
 
-struct FL {
-    unsigned f;
-};
-
-struct T {
-    struct FL *fl;
-    char pad[0x6C];
-    char m[4];
-};
-
 void FieldAsset_UpdatePropColors(void)
 {
     for (int i = 0; i < g_PropCount; i++) {
-        struct T *t = (T *)PropTable_Get(i);
-        if (t && (t->fl->f & 0x1000))
-            PaletteAnim_Update((PaletteAnim *)t->m);
+        FieldModel *fieldModel = (FieldModel *)PropTable_Get(i);
+        if (fieldModel && (fieldModel->models->model.flags & 0x1000))
+            PaletteAnim_Update(&fieldModel->paletteAnim);
     }
 }
 
 void FieldAsset_ApplyPropColors(DungeonMap *dungeonMap)
 {
     for (int i = 0; i < g_PropCount; i++) {
-        struct T *t = (T *)PropTable_Get(i);
-        if (t && (t->fl->f & 0x1000))
-            PaletteAnim_Apply((PaletteAnim *)t->m);
+        FieldModel *fieldModel = (FieldModel *)PropTable_Get(i);
+        if (fieldModel && (fieldModel->models->model.flags & 0x1000))
+            PaletteAnim_Apply(&fieldModel->paletteAnim);
     }
 }
 
 void FieldAsset_RestorePropColors(void)
 {
     for (int i = 0; i < g_PropCount; i++) {
-        struct T *t = (T *)PropTable_Get(i);
-        if (t && (t->fl->f & 0x1000))
-            PaletteAnim_Restore((PaletteAnim *)t->m);
+        FieldModel *fieldModel = (FieldModel *)PropTable_Get(i);
+        if (fieldModel && (fieldModel->models->model.flags & 0x1000))
+            PaletteAnim_Restore(&fieldModel->paletteAnim);
     }
 }
 

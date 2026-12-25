@@ -1182,23 +1182,14 @@ void FieldObj_UpdateFade(FieldObj *fieldObj)
     model->alpha = (int)alpha255;
 }
 
-struct UpdateMoveM {
-    char p[0x10];
-    float x, y, z;
-};
-
-struct R1 {
-    struct UpdateMoveM *m;
-};
-
-static inline void SetPos(struct UpdateMoveM *m, struct Vec3WA *v)
+static inline void SetPos(Model *m, Vec3WA *v)
 {
     if (v) {
-        m->x = v->x;
-        m->y = v->y;
-        m->z = v->z;
+        m->position.x = v->x;
+        m->position.y = v->y;
+        m->position.z = v->z;
     }
-    Model_BuildMatrix((Model *)m);
+    Model_BuildMatrix(m);
 }
 
 template <class T> inline T Clamp(const T &v, const T &lo, const T &hi)
@@ -1218,9 +1209,9 @@ void FieldObj_UpdateMove(FieldObj *fieldObj)
             pos.z = fieldObj->moveFrom.z +
                     (fieldObj->moveTo.z - fieldObj->moveFrom.z) / fieldObj->moveDuration * fieldObj->moveTime;
             fieldObj->position = pos;
-            if (((struct R1 *)fieldObj->vars) && ((struct R1 *)fieldObj->vars)->m) {
+            if (fieldObj->vars && *fieldObj->vars) {
                 struct Vec3WA *position = &fieldObj->position;
-                SetPos(((struct R1 *)fieldObj->vars)->m, position);
+                SetPos(*fieldObj->vars, position);
             };
         }
         fieldObj->moveTime++;
@@ -1247,8 +1238,8 @@ void FieldObj_SetModelColor(FieldObj *fieldObj, int color)
 
 void FieldObj_StartDarken(FieldObj *fieldObj, int duration)
 {
-    if (((struct Model **)fieldObj->vars) && *((struct Model **)fieldObj->vars)) {
-        struct Model *model = *((struct Model **)fieldObj->vars);
+    if (fieldObj->vars && *fieldObj->vars) {
+        Model *model = *fieldObj->vars;
         if (!duration) {
             FieldObj_SetModelColor(fieldObj, D_08A29648);
             return;
@@ -1262,8 +1253,8 @@ void FieldObj_StartDarken(FieldObj *fieldObj, int duration)
 
 void FieldObj_StartRestoreColor(FieldObj *fieldObj, int duration)
 {
-    if (((struct Model **)fieldObj->vars) && *((struct Model **)fieldObj->vars)) {
-        struct Model *model = *((struct Model **)fieldObj->vars);
+    if (fieldObj->vars && *fieldObj->vars) {
+        Model *model = *fieldObj->vars;
         if (!duration) {
             FieldObj_SetModelColor(fieldObj, fieldObj->originalColor);
             return;
@@ -1308,7 +1299,6 @@ void FieldObj_Draw(FieldObj *fieldObj)
 {
     int drawCode;
     int subDrawCode;
-    int offset;
     int index;
 
     g_ScriptContext.object = fieldObj;
@@ -1318,7 +1308,6 @@ void FieldObj_Draw(FieldObj *fieldObj)
         Script_RunAt((Script *)fieldObj, (int *)drawCode);
     }
     index = 0;
-    offset = 0;
     if (index < fieldObj->subScriptCount) {
         do {
             subDrawCode = (int)fieldObj->subScripts[index].drawCode;
@@ -1326,7 +1315,6 @@ void FieldObj_Draw(FieldObj *fieldObj)
                 Script_RunAt((Script *)fieldObj, (int *)subDrawCode);
             }
             index += 1;
-            offset += 0xE0;
         } while (index < fieldObj->subScriptCount);
     }
 }

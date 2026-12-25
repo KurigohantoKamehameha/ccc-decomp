@@ -30,31 +30,23 @@ inline void *operator new(unsigned int size)
     return Mem_New(size);
 }
 
-struct T {
-    int data;
-    unsigned int flags;
-    int f8;
-    int useGrid;
-    float matrix[16];
-    DListNode node;
-    char pad[0x60 - 0x5C];
-
-    T() {}
+struct CollisionInit : Collision {
+    CollisionInit() {}
 };
 
 void *CollisionGroup_Add(int data, char *list, int useGrid, void *matrix)
 {
-    T *collision = new T;
+    Collision *collision = new CollisionInit;
     if (collision) {
         DList_Init(&collision->node);
-        collision->data = data;
-        collision->useGrid = useGrid;
+        collision->data = (void *)data;
+        collision->useGrid = (void *)useGrid;
         collision->flags = 2;
         if (matrix) {
-            memcpy(collision->matrix, matrix, 0x40);
+            memcpy(&collision->matrix, matrix, 0x40);
             collision->flags |= 1;
         } else
-            Vfpu_Mat4Identity(collision->matrix);
+            Vfpu_Mat4Identity(&collision->matrix);
         collision->node.data = collision;
         DList_InsertBefore((DListNode *)(list + 0x50), &collision->node);
     }

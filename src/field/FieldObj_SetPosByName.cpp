@@ -7,15 +7,15 @@
 
 extern "C" void FieldObj_SetPosByName(const char *name, int id, Pos3W pos)
 {
-    FieldObjNode *n = 0;
-    FieldObj *o = 0;
+    FieldObjNode *node = 0;
+    FieldObj *fieldObj = 0;
     int i;
     for (i = 0; i < 4; i++) {
-        n = &g_FieldObjLists[i]->head;
-        for (n = n->next; n != &g_FieldObjLists[i]->head; n = n->next) {
-            o = n->obj;
-            if (o && strcmp(o->name, name) == 0 && o->id == id) {
-                FieldObj_SetPos(o, pos);
+        node = &g_FieldObjLists[i]->head;
+        for (node = node->next; node != &g_FieldObjLists[i]->head; node = node->next) {
+            fieldObj = node->obj;
+            if (fieldObj && strcmp(fieldObj->name, name) == 0 && fieldObj->id == id) {
+                FieldObj_SetPos(fieldObj, pos);
                 break;
             }
         }

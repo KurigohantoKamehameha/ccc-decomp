@@ -10,42 +10,29 @@
 #include "game/sound_funcs.h"
 #include "game/sound_globals.h"
 extern "C" {
-struct Pak {
-    int count;
-    int f04;
-    int f08;
-    int f0C;
-    FieldFileEntry recs[1];
+struct FieldPackInit : FieldPack {
+    FieldPackInit()
+    {
+        id = -1;
+        pack = 0;
+    }
 };
 
-struct Res {
-    int id;
-    void *data;
-
-    Res() : id(-1), data(0) {}
-};
-
-struct Snd {
+struct ResidentSoundBank {
     int id;
 
-    Snd() : id(-1) {}
+    ResidentSoundBank() : id(-1) {}
 
     void Load(int);
 };
 
-struct RVec {
-    int n;
-    Res **items;
-};
+extern FieldFileList *g_ResidentFile;
+extern FieldPackList g_ResidentEffects;
 
-struct SVec {
-    int n;
-    Snd **items;
-};
-
-extern Pak *g_ResidentFile;
-extern RVec g_ResidentEffects;
-extern SVec g_ResidentSoundBanks;
+extern struct {
+    int count;
+    ResidentSoundBank **data;
+} g_ResidentSoundBanks;
 }
 
 inline void *operator new(unsigned int size)
@@ -58,7 +45,7 @@ inline void *operator new[](unsigned int size)
     return Mem_NewArray(size);
 }
 
-inline void Snd::Load(int bankId)
+inline void ResidentSoundBank::Load(int bankId)
 {
     Sound_LoadBank((Sound *)g_Sound, bankId);
     id = bankId;
@@ -94,31 +81,31 @@ void Field_LoadResident(void)
     } else {
         sprintf(path, "field_new/cmn/school_resident.bin");
     }
-    g_ResidentFile = (Pak *)File_Load(path, 0, 0, -1, 0, 0);
+    g_ResidentFile = (FieldFileList *)File_Load(path, 0, 0, -1, 0, 0);
     if (!g_ResidentFile)
         return;
-    FieldFileEntry *recs = g_ResidentFile->recs;
-    FieldFileEntry *entry = recs;
+    FieldFileEntry *entries = g_ResidentFile->entries;
+    FieldFileEntry *entry = entries;
     for (int i = 0; i < g_ResidentFile->count; i++, entry++) {
         if (!entry)
             continue;
         switch (entry->type) {
         case 2:
-            g_ResidentSoundBanks.n++;
+            g_ResidentSoundBanks.count++;
             break;
         case 0:
-            g_ResidentEffects.n++;
+            g_ResidentEffects.count++;
             break;
         }
     }
-    entry = recs;
-    if (g_ResidentSoundBanks.n > 0) {
-        g_ResidentSoundBanks.items = new Snd *[g_ResidentSoundBanks.n];
-        memset(g_ResidentSoundBanks.items, 0, g_ResidentSoundBanks.n * 4);
+    entry = entries;
+    if (g_ResidentSoundBanks.count > 0) {
+        g_ResidentSoundBanks.data = new ResidentSoundBank *[g_ResidentSoundBanks.count];
+        memset(g_ResidentSoundBanks.data, 0, g_ResidentSoundBanks.count * 4);
     }
-    if (g_ResidentEffects.n > 0) {
-        g_ResidentEffects.items = new Res *[g_ResidentEffects.n];
-        memset(g_ResidentEffects.items, 0, g_ResidentEffects.n * 4);
+    if (g_ResidentEffects.count > 0) {
+        g_ResidentEffects.data = new FieldPack *[g_ResidentEffects.count];
+        memset(g_ResidentEffects.data, 0, g_ResidentEffects.count * 4);
     }
     int effectIndex = 0, soundIndex = 0;
     for (int i = 0; i < g_ResidentFile->count; i++, entry++) {
@@ -126,18 +113,18 @@ void Field_LoadResident(void)
             continue;
         switch (entry->type) {
         case 2: {
-            Snd *sound = new Snd;
+            ResidentSoundBank *sound = new ResidentSoundBank;
             if (sound) {
                 sound->Load(FindBank(entry->name));
-                g_ResidentSoundBanks.items[soundIndex] = sound;
+                g_ResidentSoundBanks.data[soundIndex] = sound;
                 soundIndex++;
             }
             break;
         }
         case 0:
-            g_ResidentEffects.items[effectIndex] = new Res;
-            g_ResidentEffects.items[effectIndex]->data = File_Load(entry->name, 0, 0, -1, 0, 0);
-            EffectSystem_AddPack((int)g_ResidentEffects.items[effectIndex]->data, 1, 0);
+            g_ResidentEffects.data[effectIndex] = new FieldPackInit;
+            g_ResidentEffects.data[effectIndex]->pack = File_Load(entry->name, 0, 0, -1, 0, 0);
+            EffectSystem_AddPack((int)g_ResidentEffects.data[effectIndex]->pack, 1, 0);
             effectIndex++;
             break;
         }

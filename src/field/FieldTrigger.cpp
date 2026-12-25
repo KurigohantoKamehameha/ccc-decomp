@@ -31,18 +31,10 @@ int FieldTrigger_GetCurrent(void)
     return g_TriggerCurrent;
 }
 
-struct S1;
-
-struct S1 {
-    int leaveScript;
-};
-
-int FieldTrigger_GetCurrentAndScript(Vec3WA *outArg)
+int FieldTrigger_GetCurrentAndScript(Vec3WA *out)
 {
-    S1 *out = (S1 *)outArg;
-    if (!(out == 0)) {
-        out->leaveScript = g_TriggerLeaveScript;
-    }
+    if (out != 0)
+        *(int *)out = g_TriggerLeaveScript;
     return g_TriggerCurrent;
 }
 

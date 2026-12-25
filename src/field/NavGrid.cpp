@@ -15,26 +15,18 @@ struct Hp {
     ~Hp();
 };
 
-struct H {
-    unsigned int flags;
-    int n;
-    int a[4];
-    char *cells;
-    int *routes;
-};
-
 void *NavGrid_Load(char *name)
 {
     Hp hp;
-    H *grid = (H *)File_Load(name, 0, 0, -1, 0, 0);
+    NavGrid *grid = (NavGrid *)File_Load(name, 0, 0, -1, 0, 0);
     if (!grid)
         return 0;
     if (!(grid->flags & 1)) {
         int i;
-        grid->cells = grid->cells ? grid->cells + (int)&grid->cells : 0;
-        grid->routes = grid->routes ? (int *)((char *)grid->routes + (int)&grid->routes) : 0;
-        for (i = 0; i < grid->n; i++) {
-            grid->routes[i] = grid->routes[i] ? grid->routes[i] + (int)&grid->routes[i] : 0;
+        grid->cells = grid->cells ? (int *)((char *)grid->cells + (int)&grid->cells) : 0;
+        grid->routes = grid->routes ? (short **)((char *)grid->routes + (int)&grid->routes) : 0;
+        for (i = 0; i < grid->cellCount; i++) {
+            grid->routes[i] = grid->routes[i] ? (short *)((char *)grid->routes[i] + (int)&grid->routes[i]) : 0;
         }
         grid->flags |= 1;
     }

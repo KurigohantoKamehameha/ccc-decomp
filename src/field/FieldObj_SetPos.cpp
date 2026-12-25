@@ -12,15 +12,15 @@ static inline void SetPos(Model *model, const Pos3W *v)
     }
 }
 
-extern "C" void FieldObj_SetPos(FieldObj *fieldObj, Pos3W v)
+extern "C" void FieldObj_SetPos(FieldObj *fieldObj, Pos3W pos)
 {
     if (*fieldObj->vars) {
         (*(Pos3W *)&fieldObj->moveFrom) = (*(Pos3W *)&fieldObj->moveTo) = Pos3W(0.0f, 0.0f, 0.0f);
         fieldObj->moveTime = 0;
         fieldObj->moveDuration = 0;
-        Model *m = *fieldObj->vars;
-        (*(Pos3W *)&fieldObj->position) = v;
-        SetPos(m, &v);
-        Model_BuildMatrix(m);
+        Model *model = *fieldObj->vars;
+        (*(Pos3W *)&fieldObj->position) = pos;
+        SetPos(model, &pos);
+        Model_BuildMatrix(model);
     }
 }
