@@ -1,15 +1,8 @@
+#include "game/sound.h"
 #include "game/stl.h"
 #include "game/file_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/se_voice_funcs.h"
-
-struct SoundBankEntry {
-    int f0;
-    int f4;
-    void *header;
-    void *body;
-    int id;
-};
 
 struct SoundList {
     List<SoundBankEntry *> l;

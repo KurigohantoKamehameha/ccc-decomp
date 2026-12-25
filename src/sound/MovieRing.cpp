@@ -1,10 +1,7 @@
 #include "game/movie_ring.h"
+#include "game/movie_funcs.h"
 #include "game/movie_ring_funcs.h"
 #include "game/movie_sync_funcs.h"
-
-extern "C" {
-extern int Movie_RingFree(MovieRing *);
-}
 
 int MovieRing_Setup(MovieRing *movieRing, int ring, int sync)
 {

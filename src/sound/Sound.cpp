@@ -521,17 +521,14 @@ void *Sound_LoadFile(void *x, char *path)
     return File_Load(path, 0, 0, -1, 0, 0);
 }
 
-struct P {
-    int f0, f4;
-    void *header, *body;
-    int id;
-
-    int Id() const { return id; }
-};
-
 struct LoadPbdSnd {
-    List<P *> l;
+    List<SoundBankEntry *> l;
 };
+
+static inline int BankId(const SoundBankEntry *bank)
+{
+    return bank->id;
+}
 
 int Sound_LoadPbd(Sound *sound, const char *basePath)
 {
@@ -541,7 +538,7 @@ int Sound_LoadPbd(Sound *sound, const char *basePath)
     strcat(headerPath, ".phd");
     strcpy(bodyPath, basePath);
     strcat(bodyPath, ".pbd");
-    P *bank = (P *)Mem_New(0x14);
+    SoundBankEntry *bank = (SoundBankEntry *)Mem_New(0x14);
     bank->header = Sound_LoadFile(loadPbdSnd, headerPath);
     bank->body = Sound_LoadFile(loadPbdSnd, bodyPath);
     bank->id = SeVoice_BindBank((int)bank, (int)bank->header, (int)bank->body);
@@ -558,7 +555,7 @@ int Sound_LoadPbd(Sound *sound, const char *basePath)
         return -1;
     }
     loadPbdSnd->l.push_back(bank);
-    return bank->Id();
+    return BankId(bank);
 }
 
 void Sound_UpdateQueuedSe(Sound *sound)

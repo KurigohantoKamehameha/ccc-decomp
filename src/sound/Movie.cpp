@@ -772,9 +772,9 @@ end:
     return ret;
 }
 
-void Movie_RingFree(MovieRing *movieRing)
+int Movie_RingFree(MovieRing *movieRing)
 {
-    sceMpegRingbufferAvailableSize(movieRing->ring);
+    return sceMpegRingbufferAvailableSize(movieRing->ring);
 }
 
 typedef struct Packet {

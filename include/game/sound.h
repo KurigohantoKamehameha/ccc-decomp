@@ -34,6 +34,14 @@ typedef struct Sound {
     void *vtable;
 } Sound;
 
+typedef struct SoundBankEntry {
+    int f0;
+    int f4;
+    void *header;
+    void *body;
+    int id;
+} SoundBankEntry;
+
 typedef struct SeVoice {
     int bank;
     int program;

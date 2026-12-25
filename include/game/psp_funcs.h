@@ -1,9 +1,24 @@
 #ifndef GAME_PSP_FUNCS_H
 #define GAME_PSP_FUNCS_H
 
-typedef struct EffectParam EffectParam;
+typedef struct EffectParam {
+    int mask;
+    int type;
+    int delay;
+    int feedback;
+    int volLeft;
+    int volRight;
+    int dry;
+    int wet;
+} EffectParam;
 typedef struct TexColorVertex TexColorVertex;
-typedef struct Tone Tone;
+typedef struct Tone {
+    unsigned char volL;
+    unsigned char panL;
+    unsigned char volR;
+    unsigned char panR;
+    int f4;
+} Tone;
 
 #ifdef __cplusplus
 extern "C" {

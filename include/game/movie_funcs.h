@@ -24,7 +24,7 @@ int Movie_QueryStream(void *mpeg, int p1, int *size, int *offset);
 int Movie_RaiseAllFlags(void *arg0);
 int Movie_ReadPad(void);
 int Movie_ReadSectors(void *buf, int sectors, void *arg2);
-void Movie_RingFree(MovieRing *movieRing);
+int Movie_RingFree(MovieRing *movieRing);
 int Movie_Shutdown(void);
 void Movie_StartDemo(void *o);
 int Movie_StopVideo(unsigned int param_1, unsigned int *param_2);

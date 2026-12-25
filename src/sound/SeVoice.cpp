@@ -22,17 +22,6 @@ extern void sceKernelWaitThreadEnd(int, void *);
 extern void sceKernelDeleteThread(int);
 }
 
-struct EffectParam {
-    int mask;
-    int type;
-    int delay;
-    int feedback;
-    int volLeft;
-    int volRight;
-    int dry;
-    int wet;
-};
-
 inline void *New(unsigned size, int align)
 {
     unsigned n = size;
@@ -255,14 +244,6 @@ int SeVoice_FindFirstBit(unsigned int mask)
     }
     return 0;
 }
-
-struct Tone {
-    unsigned char volL;
-    unsigned char panL;
-    unsigned char volR;
-    unsigned char panR;
-    int f4;
-};
 
 inline void Chan_Start(struct SeVoice *seVoice, SeVoices *seVoices, unsigned char on)
 {
