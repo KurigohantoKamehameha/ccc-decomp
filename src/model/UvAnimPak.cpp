@@ -19,18 +19,7 @@ void *func_089884F8(int, int, void *(*)(void *), int, void *(*)(unsigned), int, 
 void func_08988788(void *, int, int, void *, void *, int);
 }
 
-struct Elem {
-    char p0[0x1C];
-    void *data;
-    int id;
-};
-
-struct Res {
-    void *file;
-    Elem *anims;
-    int count;
-    int refCount;
-
+struct UvAnimPakNew : UvAnimPak {
     static void *operator new(unsigned n) { return Mem_New(n); }
 
     static void *operator new(unsigned n, int k) { return Heap3_NewTagged(n, k); }
@@ -42,49 +31,43 @@ inline void *New(unsigned size)
     return Heap_NewOrFail(Heap_Get(3), n, 0x25, 0x10, D_089BE4A0, 0x9D);
 }
 
-inline Elem *NewPool(int c)
+inline UvAnimPakEntry *NewPool(int c)
 {
-    Elem *element = 0;
+    UvAnimPakEntry *element = 0;
     int n;
-    int p = (int)New((n = c) * sizeof(Elem) + g_ArrayHeaderSize);
+    int p = (int)New((n = c) * sizeof(UvAnimPakEntry) + g_ArrayHeaderSize);
     if (p) {
         int zd = g_ArrayHeaderSize;
-        element = (Elem *)func_0898854C((char *)(p + zd), n, sizeof(Elem), UvAnimData_Ctor, 0);
+        element = (UvAnimPakEntry *)func_0898854C((char *)(p + zd), n, sizeof(UvAnimPakEntry), UvAnimData_Ctor, 0);
     }
     return element;
 }
 
 void *UvAnimPak_Load(const char *name, unsigned char pooled)
 {
-    Res *pak;
+    UvAnimPakNew *pak;
     if (pooled) {
-        pak = new (1) Res;
+        pak = new (1) UvAnimPakNew;
         pak->file = PackFile_Load(name, 0, 0, -1, 0, 0, pooled);
         pak->count = PackFile_GetCount((ObjFilePack *)pak->file);
         pak->anims = NewPool(pak->count);
     } else {
-        pak = new Res;
+        pak = new UvAnimPakNew;
         pak->file = PackFile_Load(name, 0, 0, -1, 0, 0, 0);
         pak->count = PackFile_GetCount((ObjFilePack *)pak->file);
-        pak->anims = (Elem *)func_089884F8(
-            pak->count, sizeof(Elem), UvAnimData_Ctor, 0, (void *(*)(unsigned int))CharaModelPak_ArrayNew, 0, 0);
+        pak->anims = (UvAnimPakEntry *)func_089884F8(pak->count, sizeof(UvAnimPakEntry), UvAnimData_Ctor, 0,
+            (void *(*)(unsigned int))CharaModelPak_ArrayNew, 0, 0);
     }
     for (int i = 0; i < pak->count; i++) {
-        Elem *d = &pak->anims[i];
+        UvAnimPakEntry *d = &((UvAnimPakEntry *)pak->anims)[i];
         d->data = PackFile_GetData((ObjFilePack *)pak->file, i);
-        UvAnimData_Relocate((UvAnimData *)&pak->anims[i]);
-        Elem *e = &pak->anims[i];
+        UvAnimData_Relocate((UvAnimData *)&((UvAnimPakEntry *)pak->anims)[i]);
+        UvAnimPakEntry *e = &((UvAnimPakEntry *)pak->anims)[i];
         e->id = atoi(PackFile_GetName((ObjFilePack *)pak->file, i));
     }
     pak->refCount = 1;
     return pak;
 }
-
-struct El {
-    char p[0x1C];
-    int data;
-    char q[4];
-};
 
 void UvAnimPak_Release(UvAnimPak *uvAnimPak)
 {
@@ -94,8 +77,8 @@ void UvAnimPak_Release(UvAnimPak *uvAnimPak)
         if (uvAnimPak->anims) {
             int i;
             for (i = 0; i < uvAnimPak->count; i++)
-                ((struct El *)uvAnimPak->anims)[i].data = 0;
-            func_08988788(uvAnimPak->anims, -1, 0x24, UvAnimData_Dtor, CharaModelPak_ArrayDelete, 0);
+                ((UvAnimPakEntry *)uvAnimPak->anims)[i].data = 0;
+            func_08988788(uvAnimPak->anims, -1, sizeof(UvAnimPakEntry), UvAnimData_Dtor, CharaModelPak_ArrayDelete, 0);
         }
         if (uvAnimPak->file) {
             File_Free(*(void **)uvAnimPak->file);
@@ -113,25 +96,14 @@ UvAnimPak *UvAnimPak_AddRef(UvAnimPak *uvAnimPak)
     return uvAnimPak;
 }
 
-struct E {
-    int w[8];
-    int id2;
-};
-
-struct T {
-    int a;
-    E *anims;
-    int count;
-};
-
 int UvAnimPak_Play(void *pak, Model *model, int id, float time)
 {
-    E *found = 0;
-    if ((T *)pak) {
+    UvAnimPakEntry *found = 0;
+    if ((UvAnimPak *)pak) {
         int i;
-        for (i = 0; i < ((T *)pak)->count; i++) {
-            E *entry = &((T *)pak)->anims[i];
-            if (entry->id2 == id) {
+        for (i = 0; i < ((UvAnimPak *)pak)->count; i++) {
+            UvAnimPakEntry *entry = &((UvAnimPak *)pak)->anims[i];
+            if (entry->id == id) {
                 found = entry;
                 break;
             }

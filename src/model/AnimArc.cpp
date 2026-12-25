@@ -2,14 +2,21 @@
 #include "game/anim_arc_funcs.h"
 #include "game/anim_arc_header_funcs.h"
 
-struct R8 {
-    int w[8];
+struct AnimArcHeader {
+    int f0;
+    int count;
+    int w[6];
+};
+
+struct AnimArcEntry {
+    int len;
+    int w[31];
 };
 
 int AnimArc_ReadHeader(const void *src, void *dst)
 {
-    if ((const R8 *)src) {
-        *((R8 *)dst) = *((const R8 *)src);
+    if ((const AnimArcHeader *)src) {
+        *((AnimArcHeader *)dst) = *((const AnimArcHeader *)src);
         return 1;
     }
     return 0;
@@ -17,67 +24,38 @@ int AnimArc_ReadHeader(const void *src, void *dst)
 
 int AnimArc_GetEntry(void *arc, void *out, int index)
 {
-    R8 header;
+    AnimArcHeader header;
     AnimArcHeader_Ctor((int *)&header);
     if (!AnimArc_ReadHeader(arc, &header))
         return 0;
     return AnimArc_ReadEntry((char *)arc, &header, out, index);
 }
 
-struct P {
-    int a, b;
-};
-
-struct B80 {
-    P e[16];
-};
-
-struct Blk {
-    int pad[8];
-    B80 b[1];
-};
-
-struct ReadEntryR8 {
-    int a;
-    int n;
-    int w[6];
-};
-
 int AnimArc_ReadEntry(char *base, void *header, void *out, int index)
 {
-    if (((Blk *)base) && index >= 0 && index < ((ReadEntryR8 *)header)->n) {
-        B80 *blocks = ((Blk *)base)->b;
-        *((B80 *)out) = blocks[index];
+    if (base && index >= 0 && index < ((AnimArcHeader *)header)->count) {
+        AnimArcEntry *blocks = (AnimArcEntry *)(base + sizeof(AnimArcHeader));
+        *((AnimArcEntry *)out) = blocks[index];
         return 1;
     }
     return 0;
 }
 
-struct E {
-    int len;
-    int w[31];
-};
-
-struct Hdr {
-    int f0;
-    int count;
-};
-
 char *AnimArc_GetEntryData(char *base, void *header, int index)
 {
     int len;
     char *ptr;
-    if (base && index >= 0 && index < ((Hdr *)header)->count) {
+    if (base && index >= 0 && index < ((AnimArcHeader *)header)->count) {
         int offset = 0;
         int i = 0;
         for (; i < index; i++) {
-            E entry;
+            AnimArcEntry entry;
             AnimArcEntry_Ctor((int *)&entry);
-            if (!AnimArc_ReadEntry(base, (Hdr *)header, &entry, i))
+            if (!AnimArc_ReadEntry(base, header, &entry, i))
                 return 0;
             offset += entry.len;
         }
-        int off = ((Hdr *)header)->count * 128 + 0x20;
+        int off = ((AnimArcHeader *)header)->count * sizeof(AnimArcEntry) + sizeof(AnimArcHeader);
         len = offset;
         ptr = base + off;
         return len + ptr;

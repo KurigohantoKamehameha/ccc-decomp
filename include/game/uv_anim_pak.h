@@ -3,9 +3,15 @@
 
 #include "game/vec.h"
 
+typedef struct UvAnimPakEntry {
+    char pad0[0x1C];
+    void *data;
+    int id;
+} UvAnimPakEntry;
+
 typedef struct UvAnimPak {
     void *file;
-    void *anims;
+    UvAnimPakEntry *anims;
     int count;
     int refCount;
 } UvAnimPak;

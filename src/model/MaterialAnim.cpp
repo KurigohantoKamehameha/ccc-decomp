@@ -4,6 +4,7 @@
 #include "game/libc_funcs.h"
 #include "game/material_anim_funcs.h"
 #include "game/material_key.h"
+#include "game/model_data.h"
 #include "game/tex_data_funcs.h"
 
 MaterialAnim *MaterialAnim_Ctor(MaterialAnim *materialAnim)
@@ -59,28 +60,15 @@ float MaterialAnim_GetLength(MaterialAnim *materialAnim)
     return ((MaterialAnimData *)materialAnim->data)->length - 1.0f;
 }
 
-struct A {
-    char p[0x20];
-    int n;
-    int q;
-    struct MaterialKey *k;
-    char r[4];
-};
-
-struct B {
-    char p[0x14];
-    struct A *a;
-};
-
 void MaterialAnim_FindKey(MaterialAnim *materialAnim, int i, float t, MaterialKey **out)
 {
-    struct A *a = &((struct B *)materialAnim->data)->a[i];
+    MaterialTrack *track = &((MaterialAnimData *)materialAnim->data)->tracks[i];
     int j;
-    struct MaterialKey *k;
-    if (!a)
+    MaterialKey *k;
+    if (!track)
         return;
-    k = &a->k[a->n - 1];
-    j = a->n - 1;
+    k = &track->keys[track->keyCount - 1];
+    j = track->keyCount - 1;
     while (j >= 0) {
         if (k->time <= t) {
             *out = k;
@@ -112,27 +100,21 @@ unsigned int MaterialAnim_GetValue(float time, ModelTexture *anim, ModelTexture 
 
 int MaterialAnim_FindTrack(int *anim, char *name)
 {
-    int cmp;
-    int *data;
-    int offset;
-    int index;
-
-    data = (int *)*anim;
-    if ((data == (int *)0x0) || (name == (char *)0x0)) {
+    MaterialAnimData *data = (MaterialAnimData *)*anim;
+    if (data == 0 || name == 0) {
         return -1;
     }
-    index = 0;
-    if (index < *data) {
-        offset = 0;
+    int index = 0;
+    if (index < data->trackCount) {
+        int offset = 0;
         do {
-            cmp = strcmp((char *)(data[5] + offset), name);
-            if (cmp == 0) {
+            if (strcmp((char *)data->tracks + offset, name) == 0) {
                 return index;
             }
-            data = (int *)*anim;
-            index = index + 1;
-            offset = offset + 0x30;
-        } while (index < *data);
+            data = (MaterialAnimData *)*anim;
+            index++;
+            offset += sizeof(MaterialTrack);
+        } while (index < data->trackCount);
     }
     return -1;
 }
@@ -152,42 +134,23 @@ int MaterialAnim_HasFlag(MaterialAnim *materialAnim, unsigned int mask)
     return (materialAnim->flags & mask) != 0;
 }
 
-typedef struct RelocateA {
-    char pad[0x28];
-    int ref;
-    int pad1;
-} RelocateA;
-
-typedef struct RelocateB {
-    char pad[0x30];
-} RelocateB;
-
-typedef struct H {
-    int na;
-    int nb;
-    int pad;
-    unsigned int flags;
-    int b;
-    int a;
-} H;
-
-#define FIX(f) ((f) = (f) ? (f) + (int)&(f) : 0)
+#define FIX(T, f) ((f) = (T)((f) ? (int)(f) + (int)&(f) : 0))
 
 void MaterialAnim_Relocate(MaterialAnim *anim)
 {
-    H **header = (H **)anim;
-    if (!((*header)->flags & 1)) {
-        RelocateB *b;
-        RelocateA *a;
+    MaterialAnimData **header = (MaterialAnimData **)&anim->data;
+    if (!((*header)->fC & 1)) {
+        ModelTexture *textures;
+        MaterialTrack *tracks;
         int i;
-        FIX((*header)->b);
-        FIX((*header)->a);
-        b = (RelocateB *)(*header)->b;
-        a = (RelocateA *)(*header)->a;
-        for (i = 0; i < (*header)->na; i++)
-            FIX(a[i].ref);
-        for (i = 0; i < (*header)->nb; i++)
-            TexData_Relocate(&b[i]);
-        (*header)->flags |= 1;
+        FIX(int, (*header)->f10);
+        FIX(MaterialTrack *, (*header)->tracks);
+        textures = (ModelTexture *)(*header)->f10;
+        tracks = (*header)->tracks;
+        for (i = 0; i < (*header)->trackCount; i++)
+            FIX(MaterialKey *, tracks[i].keys);
+        for (i = 0; i < (*header)->f4; i++)
+            TexData_Relocate(&textures[i]);
+        (*header)->fC |= 1;
     }
 }

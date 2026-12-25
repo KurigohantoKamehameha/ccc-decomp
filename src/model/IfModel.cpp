@@ -6,6 +6,7 @@
 #include "game/libc_funcs.h"
 #include "game/load_screen_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/mob.h"
 #include "game/mob_funcs.h"
 #include "game/pak_funcs.h"
 #include "game/path_funcs.h"
@@ -23,27 +24,25 @@ extern char s_pack_s[1], s_pack_s_pak[1];
 extern const char s_interface_ifmodel_s_txb[1], s_interface_ifmodel_s_dat[1], s_interface_ifmodel_s_mob[1];
 }
 
-struct T;
-
 void IfModel_Open(int index, int hidden, int priority)
 {
     if (!g_IfModel) {
-        struct T *p = (struct T *)Mem_New(0x5C);
+        IfModel *p = (IfModel *)Mem_New(0x5C);
         if (p) {
-            IfModel_Ctor((IfModel *)p, index, hidden, priority);
+            IfModel_Ctor(p, index, hidden, priority);
         }
     }
 }
 
-struct B {
+struct IfModelDtor {
     char pad[0x44];
-    virtual ~B();
+    virtual ~IfModelDtor();
 };
 
 void IfModel_Close(void)
 {
-    if (((B *)g_IfModel)) {
-        delete ((B *)g_IfModel);
+    if (g_IfModel) {
+        delete ((IfModelDtor *)g_IfModel);
         g_IfModel = 0;
     }
 }
@@ -62,10 +61,6 @@ int IfModel_IsLoaded(void)
     return 0;
 }
 
-struct S2 {
-    int flags;
-};
-
 int IfModel_IsMotionDone(void)
 {
     if (g_IfModel == 0) {
@@ -74,7 +69,7 @@ int IfModel_IsMotionDone(void)
     if (g_IfModel->state != 0xA) {
         return 0;
     }
-    if ((((S2 *)g_IfModel->mob)->flags & 2) == 0) {
+    if ((((Mob *)g_IfModel->mob)->flags & 2) == 0) {
         return 0;
     }
     return 1;
@@ -140,41 +135,6 @@ void IfModel_BeginLoad(IfModel *menu, int index)
     Pak_Request(path, 0, -1, 0, 0);
 }
 
-typedef struct MobHead {
-    unsigned int flags;
-    char p[0x18];
-    int *f1C;
-} MobHead;
-
-static __inline int G58(IfModel **p)
-{
-    return (*p)->priority;
-}
-
-static __inline void SetK(MobHead *mob, int k)
-{
-    *mob->f1C = k;
-}
-
-static __inline void SetZyx(Vec4 *p, float z, float y, float x)
-{
-    p->x = x;
-    p->y = y;
-    p->z = z;
-}
-
-static __inline void Set(Vec4 *p, float x, float y, float z)
-{
-    p->x = x;
-    p->y = y;
-    p->z = z;
-}
-
-static __inline void SetPos(void *l, Vec4 *pos)
-{
-    Mob_MoveRootParts((Script *)l, (const Vec3A *)pos);
-}
-
 void IfModel_LoadAssets(IfModel *model)
 {
     char path[0x100];
@@ -197,13 +157,13 @@ void IfModel_LoadAssets(IfModel *model)
     Mob_MoveRootParts(LayoutRes_Get(0x44, 1), (const Vec3A *)posPtr);
     Mob_SetFrame(LayoutRes_Get(0x44, 1), 0x10C);
     Mob_SetPriority(LayoutRes_Get(0x44, 1), ifModel->priority);
-    MobHead *mob = (MobHead *)Mob_CreateOrFail(1, LayoutRes_Get(0x44, 1), -1, 0, 0);
+    Mob *mob = Mob_CreateOrFail(1, LayoutRes_Get(0x44, 1), -1, 0, 0);
     model = ifModel;
     IfModel *sValue = model;
     model->mob = (int)mob;
-    *mob->f1C = 0x1C;
+    *mob->packs = 0x1C;
     if (sValue->hidden != 0)
-        ((MobHead *)model->mob)->flags |= 1;
+        ((Mob *)model->mob)->flags |= 1;
     Mob_Play(((Mob *)model->mob), -1, 0, 0);
 }
 
@@ -223,60 +183,45 @@ void IfModel_UpdateStub(void *arg0)
 {
 }
 
-void IfModel_Update(void *model)
+void IfModel_Update(void *modelArg)
 {
-    int state;
-
-    state = (*(int *)((char *)model + 0x50));
+    IfModel *model = (IfModel *)modelArg;
+    int state = model->state;
     switch (state) {
     case 0:
         if (Pak_PendingCount() == 0) {
-            IfModel_LoadAssets((IfModel *)model);
-            (*(int *)((char *)model + 0x50)) = 0xA;
+            IfModel_LoadAssets(model);
+            model->state = 0xA;
         case 10:
-            Mob_Update((Mob *)(*(void **)((char *)model + 0x48)));
-            Mob_UpdateParts((MobLayout *)(*(int *)((char *)((*(void **)((char *)model + 0x48))) + 4)), 0, 0, 0);
+            Mob_Update((Mob *)model->mob);
+            Mob_UpdateParts((MobLayout *)((Mob *)model->mob)->layout, 0, 0, 0);
             IfModel_UpdateStub(model);
         }
         return;
     }
 }
 
-struct DrawB {
-    int x;
-    void *p;
-};
-
 void IfModel_Draw(IfModel *model)
 {
     if (model->state == 10)
-        Mob_Draw((Script *)(((struct DrawB *)model->mob)->p), 0.0f, 0.0f, 0);
+        Mob_Draw((Script *)((Mob *)model->mob)->layout, 0.0f, 0.0f, 0);
 }
 
-typedef struct X X;
-
-typedef struct O O;
-
-struct X {
-    char p[0x1C];
-    int *packs;
-};
-
-struct O {
-    char p[0x48];
-    struct X *mob;
-    char q[4];
+struct IfModel2 {
+    char pad[0x48];
+    Mob *mob;
+    char pad4C[4];
     int bank;
     int layoutId;
     int resId;
-    char r[0x68 - 0x5C];
+    char pad5C[0x68 - 0x5C];
     int priority;
     char name[4];
 };
 
 void IfModel_LoadAssets2(void *model)
 {
-    O *o = (O *)model;
+    IfModel2 *o = (IfModel2 *)model;
     float *pos;
     char name[256];
     char path[256];
@@ -298,7 +243,7 @@ void IfModel_LoadAssets2(void *model)
     Mob_MoveRootParts((Script *)(void *)LayoutRes_Get(o->layoutId, 1), (const Vec3A *)pos);
     Mob_SetFrame((Script *)(void *)LayoutRes_Get(o->layoutId, 1), o->bank);
     Mob_SetPriority((Script *)(void *)LayoutRes_Get(o->layoutId, 1), o->priority);
-    o->mob = (X *)Mob_CreateOrFail(1, (Script *)(void *)LayoutRes_Get(o->layoutId, 1), -1, 0, 0);
+    o->mob = Mob_CreateOrFail(1, (Script *)(void *)LayoutRes_Get(o->layoutId, 1), -1, 0, 0);
     *o->mob->packs = 0x1C;
     if (o->mob) {
         *o->mob->packs = 0x1C;
