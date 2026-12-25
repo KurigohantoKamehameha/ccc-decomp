@@ -12,9 +12,9 @@ extern "C" {
 char *sceGeEdramGetAddr(void);
 }
 
-struct Vtx {
+typedef struct TexShortVertex {
     short u, v, x, y, z;
-};
+} TexShortVertex;
 
 inline int Min(int a, int b)
 {
@@ -30,7 +30,7 @@ void ScreenFx_DrawToBuffer(void *buffer, int bufferWidth, int srcOffset, int siz
     width = size * 480 / 512;
     for (i = 0; i < width; i += step) {
         int h = Min(width - i, step);
-        Vtx *vertex = (Vtx *)sceGuGetMemory(20);
+        TexShortVertex *vertex = (TexShortVertex *)sceGuGetMemory(20);
         int at = h + i;
         vertex[0].u = i;
         vertex[0].v = 0;
@@ -46,10 +46,6 @@ void ScreenFx_DrawToBuffer(void *buffer, int bufferWidth, int srcOffset, int siz
     }
 }
 
-struct Rc {
-    int x0, y0, x1, y1;
-};
-
 inline int Conv(int a, int b)
 {
     return a * b / 512;
@@ -60,33 +56,28 @@ void ScreenFx_DrawRect(int buffer, int bufferWidth, int srcOffset, int size, Rec
     sceGuTexImage(0, size, size, size, sceGeEdramGetAddr() + srcOffset);
     sceGuDrawBufferList((void *)g_GuPixelFormat, (int *)buffer, bufferWidth);
     int step = 128;
-    int srcWidth = Conv(((Rc *)src)->x1 - ((Rc *)src)->x0, size);
-    int dstWidth = Conv(((Rc *)dst)->x1 - ((Rc *)dst)->x0, bufferWidth);
-    int i = Conv(((Rc *)src)->x0, size);
-    int h = Conv(((Rc *)src)->x1, size);
-    for (; i < h; i += step, h = Conv(((Rc *)src)->x1, size)) {
+    int srcWidth = Conv(src->w - src->x, size);
+    int dstWidth = Conv(dst->w - dst->x, bufferWidth);
+    int i = Conv(src->x, size);
+    int h = Conv(src->w, size);
+    for (; i < h; i += step, h = Conv(src->w, size)) {
         h = Min(h - i, step);
-        Vtx *vertex = (Vtx *)sceGuGetMemory(20);
+        TexShortVertex *vertex = (TexShortVertex *)sceGuGetMemory(20);
         vertex[0].u = i;
-        vertex[0].v = Conv(((Rc *)src)->y0, size);
-        vertex[0].x = (i - Conv(((Rc *)src)->x0, size)) * dstWidth / srcWidth + Conv(((Rc *)dst)->x0, bufferWidth);
-        vertex[0].y = Conv(((Rc *)dst)->y0, size);
+        vertex[0].v = Conv(src->y, size);
+        vertex[0].x = (i - Conv(src->x, size)) * dstWidth / srcWidth + Conv(dst->x, bufferWidth);
+        vertex[0].y = Conv(dst->y, size);
         vertex[0].z = 0;
         int e = h + i;
         vertex[1].u = e;
-        vertex[1].v = Conv(((Rc *)src)->y1, size);
-        int x = (e - Conv(((Rc *)src)->x0, size)) * dstWidth / srcWidth;
-        vertex[1].x = x + Conv(((Rc *)dst)->x0, bufferWidth);
-        vertex[1].y = Conv(((Rc *)dst)->y1, bufferWidth);
+        vertex[1].v = Conv(src->h, size);
+        int x = (e - Conv(src->x, size)) * dstWidth / srcWidth;
+        vertex[1].x = x + Conv(dst->x, bufferWidth);
+        vertex[1].y = Conv(dst->h, bufferWidth);
         vertex[1].z = 0;
         sceGuDrawArray(6, (void *)0x800102, 2, 0, vertex);
     }
 }
-
-struct Vert {
-    unsigned short u, v;
-    short x, y, z;
-};
 
 void ScreenFx_BlurInto(void *dst, int stride, int src, int srcWidth, int offsetX, int offsetY)
 {
@@ -119,7 +110,7 @@ void ScreenFx_BlurInto(void *dst, int stride, int src, int srcWidth, int offsetX
         int top = stride * v / srcWidth;
         for (int i = 0; i < 8; i++) {
             int xofs = x[i], yofs = y[i];
-            Vert *vert = (Vert *)sceGuGetMemory(sizeof(Vert) * 2);
+            TexShortVertex *vert = (TexShortVertex *)sceGuGetMemory(sizeof(TexShortVertex) * 2);
             vert[0].u = 0;
             vert[0].v = v;
             vert[0].x = xofs;
@@ -136,11 +127,6 @@ void ScreenFx_BlurInto(void *dst, int stride, int src, int srcWidth, int offsetX
     sceGuScissor(0, 0, 480, 272);
 }
 
-typedef struct SmoothVtx {
-    short u, v;
-    short x, y, z;
-} SmoothVtx;
-
 void ScreenFx_Smooth(int addr, int size, int count)
 {
     int i, j, rows, h;
@@ -152,11 +138,11 @@ void ScreenFx_Smooth(int addr, int size, int count)
     step = b;
     rows = 272 * size / 512;
     for (i = 0; i < rows; i += step) {
-        SmoothVtx *vertex;
+        TexShortVertex *vertex;
         h = rows - i;
         if (step < h)
             h = step;
-        vertex = (SmoothVtx *)sceGuGetMemory(sizeof(SmoothVtx) * 2);
+        vertex = (TexShortVertex *)sceGuGetMemory(sizeof(TexShortVertex) * 2);
         vertex[0].u = 0;
         vertex[0].v = i;
         vertex[0].x = 0;
@@ -245,29 +231,25 @@ void ScreenFx_DrawZoom(ScreenBuffers *screenBuffers, int alpha, float scale)
 
 void ScreenFx_DrawBloom(ScreenBuffers *screenBuffers, unsigned int threshold, unsigned int passes, int intensity)
 {
-    int buffers = (int)screenBuffers;
     sceGuSetStatus(9, 1);
     sceGuColor(threshold << 0x10 | threshold << 8 | threshold);
-    ScreenFx_DrawToBuffer((void *)(*(unsigned int *)(buffers + 8)), 0x100, *(unsigned int *)(buffers + 4), 0x200, 0, 0);
+    ScreenFx_DrawToBuffer((void *)screenBuffers->work0, 0x100, (int)screenBuffers->frame, 0x200, 0, 0);
     sceGuColor(0xffffffff);
-    ScreenFx_DrawToBuffer(
-        (void *)(*(unsigned int *)(buffers + 0xc)), 0x80, *(unsigned int *)(buffers + 8), 0x100, 0, 0);
+    ScreenFx_DrawToBuffer((void *)screenBuffers->work1, 0x80, screenBuffers->work0, 0x100, 0, 0);
     sceGuSetStatus(4, 1);
     sceGuBlendFunc(0, 0, 10, 0, 0);
-    ScreenFx_Smooth(*(unsigned int *)(buffers + 0xc), 0x80, passes);
+    ScreenFx_Smooth(screenBuffers->work1, 0x80, passes);
     sceGuSetStatus(4, 0);
     sceGuColor(intensity << 0x18 | 0xffffff);
-    ScreenFx_DrawToBuffer(
-        (void *)(*(unsigned int *)(buffers + 0x10)), 0x80, *(unsigned int *)(buffers + 0xc), 0x80, 0, 0);
+    ScreenFx_DrawToBuffer((void *)screenBuffers->work2, 0x80, screenBuffers->work1, 0x80, 0, 0);
     sceGuSetStatus(4, 1);
     sceGuSetStatus(2, 1);
     sceGuBlendFunc(0, 2, 10, 0, 0xffffffff);
-    ScreenFx_BlurInto((void *)(*(unsigned int *)(buffers + 0x10)), 0x80, *(unsigned int *)(buffers + 0xc), 0x80, 1, 2);
+    ScreenFx_BlurInto((void *)screenBuffers->work2, 0x80, screenBuffers->work1, 0x80, 1, 2);
     sceGuSetStatus(2, 0);
     sceGuBlendFunc(0, 2, 10, 0, 0xffffffff);
     sceGuColor(0xffffffff);
-    ScreenFx_DrawToBuffer(
-        (void *)(*(unsigned int *)(buffers + 4)), 0x200, *(unsigned int *)(buffers + 0x10), 0x80, 0, 0);
+    ScreenFx_DrawToBuffer(screenBuffers->frame, 0x200, screenBuffers->work2, 0x80, 0, 0);
     sceGuSetStatus(4, 0);
     sceGuSetStatus(9, 0);
 }

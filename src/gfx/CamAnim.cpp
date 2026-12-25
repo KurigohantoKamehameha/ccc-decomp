@@ -103,26 +103,20 @@ void CamAnim_SampleAngles(Vec3 *out, CamTrack *camTrack, float t)
     out->z = values[2];
 }
 
-typedef struct T {
-    int max;
-    int n;
-    CamKey *p;
-} T;
-
 float CamAnim_SampleFocalLength(CamTrack *camTrack, float time)
 {
     CamKey *prev = 0, *next = 0;
     float result = 35.0f;
     int i;
-    if ((T *)camTrack) {
-        if (((T *)camTrack)->max < time)
-            time = ((T *)camTrack)->max;
-        for (i = 0; i < ((T *)camTrack)->n; i++) {
-            if (!(((T *)camTrack)->p[i].time <= time)) {
-                next = &((T *)camTrack)->p[i];
+    if (camTrack) {
+        if (camTrack->end < time)
+            time = camTrack->end;
+        for (i = 0; i < camTrack->count; i++) {
+            if (!(camTrack->keys[i].time <= time)) {
+                next = &camTrack->keys[i];
                 break;
             }
-            prev = &((T *)camTrack)->p[i];
+            prev = &camTrack->keys[i];
         }
         if (!prev)
             prev = next;

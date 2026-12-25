@@ -1,26 +1,35 @@
 #include "game/color_keys_funcs.h"
 
+typedef struct ColorKeyHeader {
+    unsigned short blend;
+    unsigned short pad02;
+    float randomR;
+    float randomG;
+    float randomB;
+    float randomA;
+} ColorKeyHeader;
+
 unsigned short ColorKeys_GetBlend(void *keys)
 {
-    return (*(unsigned short *)((char *)keys + -0x14));
+    return ((ColorKeyHeader *)keys)[-1].blend;
 }
 
 float ColorKeys_GetRandomR(char *keys)
 {
-    return *(float *)(keys - 16);
+    return ((ColorKeyHeader *)keys)[-1].randomR;
 }
 
 float ColorKeys_GetRandomG(void *keys)
 {
-    return (*(float *)((char *)keys + -0xC));
+    return ((ColorKeyHeader *)keys)[-1].randomG;
 }
 
 float ColorKeys_GetRandomB(char *keys)
 {
-    return *(float *)(keys - 8);
+    return ((ColorKeyHeader *)keys)[-1].randomB;
 }
 
 float ColorKeys_GetRandomA(void *keys)
 {
-    return (*(float *)((char *)keys + -4));
+    return ((ColorKeyHeader *)keys)[-1].randomA;
 }

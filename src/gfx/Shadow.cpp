@@ -59,24 +59,8 @@ unsigned int *Shadow_WriteAddress(unsigned int *cursor, int a, int b, int c, uns
     return cursor;
 }
 
-struct CameraHead {
-    int dirty;
-    int left;
-    int top;
-};
-
-struct Fx {
-    unsigned int flags;
-    int model;
-    int mesh;
-    int pad;
-    CameraHead camera;
-    char pad1C[0x2E0 - 0x1C];
-    int copyList;
-    void *texture;
-    char pad2E8[8];
-
-    Fx() { Camera_Ctor((Camera *)&camera); }
+struct ShadowObj : Shadow {
+    ShadowObj() { Camera_Ctor(&camera); }
 };
 
 void *Shadow_Create(Model *owner)
@@ -86,13 +70,13 @@ void *Shadow_Create(Model *owner)
     up.y = 1.0f;
     up.z = 0.0f;
     int fitsInEdram = 0;
-    Fx *shadow = new Fx;
+    ShadowObj *shadow = new ShadowObj;
     if (!shadow)
         return 0;
     shadow->flags = 0;
-    shadow->model = (int)owner;
-    shadow->mesh = (int)Model_FindMesh((int)owner, D_089BE4D8);
-    shadow->copyList = (int)Shadow_BuildCopyList((int)owner);
+    shadow->model = owner;
+    shadow->mesh = Model_FindMesh((int)owner, D_089BE4D8);
+    shadow->copyList = Shadow_BuildCopyList((int)owner);
     if (Size_Align16OrFail(0x4000) < Edram_GetFreeSize())
         fitsInEdram = 1;
     if (fitsInEdram == 1 && (shadow->texture = Edram_New(0x4000, D_089BE4E4, 0xB2)) != 0)
@@ -101,9 +85,9 @@ void *Shadow_Create(Model *owner)
         shadow->texture = Mem_NewArray(0x4000);
     shadow->camera.left = 0;
     shadow->camera.top = 0;
-    Camera_SetWidth((Camera *)&shadow->camera, 0x80);
-    Camera_SetHeight((Camera *)&shadow->camera, 0x40);
-    Camera_SetUp((Camera *)&shadow->camera, (const Vec3W *)&up);
+    Camera_SetWidth(&shadow->camera, 0x80);
+    Camera_SetHeight(&shadow->camera, 0x40);
+    Camera_SetUp(&shadow->camera, (const Vec3W *)&up);
     return shadow;
 }
 

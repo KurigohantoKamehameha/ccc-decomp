@@ -13,10 +13,6 @@ typedef struct Cell {
     int *idx;
 } Cell;
 
-typedef struct Tri {
-    int a, b, c, d, e;
-} Tri;
-
 typedef struct Off {
     int x, z;
 } Off;
@@ -35,7 +31,7 @@ void Shadow_DrawOnGround(Shadow *shadow, CollisionMesh *collisionMesh, int *seen
     Vec3WA v[3];
     Mat4A matrix;
     Mat4A bias;
-    Vec3WA *vertices = ((Vec3WA *)collisionMesh->vertices);
+    Vec3WA *vertices = collisionMesh->vertices;
     int gridX, gridZ;
     int i, k;
     if (shadow->texture) {
@@ -91,13 +87,13 @@ void Shadow_DrawOnGround(Shadow *shadow, CollisionMesh *collisionMesh, int *seen
                 cell = &((Cell *)collisionMesh->cells)[z * collisionMesh->width + gridX + D_08A29888[i].x];
                 for (k = 0; k < cell->n; k++) {
                     int triIndex = cell->idx[k];
-                    Tri *triangle = &((Tri *)collisionMesh->triangles)[triIndex];
+                    CollisionTriangle *triangle = &((CollisionTriangle *)collisionMesh->triangles)[triIndex];
                     if (seen[triIndex] == 0) {
                         int color;
                         seen[triIndex] = 1;
-                        v[0] = vertices[triangle->c];
-                        v[1] = vertices[triangle->b];
-                        v[2] = vertices[triangle->a];
+                        v[0] = vertices[triangle->vertices[2]];
+                        v[1] = vertices[triangle->vertices[1]];
+                        v[2] = vertices[triangle->vertices[0]];
                         v[0].y += 0.01f;
                         v[1].y += 0.01f;
                         v[2].y += 0.01f;

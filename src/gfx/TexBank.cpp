@@ -1,6 +1,7 @@
 #include "game/tex_bank.h"
 #include "game/edram_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/palette.h"
 #include "game/size_funcs.h"
 #include "game/tex_bank_funcs.h"
 #include "game/tex_bank_globals.h"
@@ -123,58 +124,33 @@ void TexBank_DestroyStub(void)
 {
 }
 
-typedef struct A {
-    char pad[0x10];
-    void *p;
-    char pad1[0xC];
-} A;
-
-typedef struct B {
-    char pad[0xC];
-    void *p;
-} B;
-
 void TexBank_DeleteResource(Texture *texture)
 {
     int i;
     if (texture == 0)
         return;
-    if (((A *)texture->image)) {
+    if (texture->image) {
         for (i = 0; i < texture->imageCount; i++) {
-            if (((A *)texture->image)[i].p) {
-                Edram_Delete(((A *)texture->image)[i].p);
-                ((A *)texture->image)[i].p = 0;
+            if (texture->image[i].data) {
+                Edram_Delete(texture->image[i].data);
+                texture->image[i].data = 0;
             }
         }
-        Edram_Delete(((A *)texture->image));
+        Edram_Delete(texture->image);
         texture->image = 0;
     }
-    if (((B *)texture->palette)) {
+    if (texture->palette) {
         for (i = 0; i < texture->paletteCount; i++) {
-            if (((B *)texture->palette)[i].p) {
-                Edram_Delete(((B *)texture->palette)[i].p);
-                ((B *)texture->palette)[i].p = 0;
+            if (texture->palette[i].colors) {
+                Edram_Delete(texture->palette[i].colors);
+                texture->palette[i].colors = 0;
             }
         }
-        Edram_Delete(((B *)texture->palette));
+        Edram_Delete(texture->palette);
         texture->palette = 0;
     }
     Edram_Delete(texture);
 }
-
-struct GetResourceSizeA {
-    int f0;
-    int f4;
-    int f8;
-    int size;
-    int p[4];
-};
-
-struct GetResourceSizeB {
-    int f0;
-    int size;
-    int p[2];
-};
 
 int TexBank_GetResourceSize(Texture *texture)
 {
@@ -183,11 +159,11 @@ int TexBank_GetResourceSize(Texture *texture)
     int totalSize = Size_Align16OrFail(0x10);
     totalSize += Size_Align16OrFail(texture->imageCount * 0x20);
     for (int i = 0; i < texture->imageCount; i++)
-        totalSize += Size_Align16OrFail(((struct GetResourceSizeA *)texture->image)[i].size);
+        totalSize += Size_Align16OrFail(texture->image[i].size);
     if (texture->paletteCount) {
         totalSize += Size_Align16OrFail(texture->paletteCount * 0x10);
         for (int i = 0; i < texture->paletteCount; i++)
-            totalSize += Size_Align16OrFail(((struct GetResourceSizeB *)texture->palette)[i].size);
+            totalSize += Size_Align16OrFail(texture->palette[i].size);
     }
     return totalSize;
 }
@@ -196,13 +172,6 @@ void TexBank_SetUseEdram(unsigned char useEdram)
 {
     g_UseEdramTextures = useEdram;
 }
-
-typedef struct SubB {
-    int format;
-    int size;
-    int f08;
-    void *colors;
-} SubB;
 
 Texture *TexBank_CreateResource(Texture *src)
 {
@@ -221,20 +190,19 @@ Texture *TexBank_CreateResource(Texture *src)
     }
     memset(dst, 0, 0x10);
     dst->image = (TexImage *)Edram_New(src->imageCount * 0x20, D_089BE460, 0x309);
-    if (!((TexImage *)dst->image)) {
+    if (!dst->image) {
         TexBank_DeleteResource(dst);
         return 0;
     }
-    memset(((TexImage *)dst->image), 0, src->imageCount * 0x20);
+    memset(dst->image, 0, src->imageCount * 0x20);
     dst->imageCount = src->imageCount;
     dst->paletteCount = src->paletteCount;
-    if (((TexImage *)dst->image)) {
+    if (dst->image) {
         for (i = 0; i < src->imageCount; i++) {
-            memcpy(&((TexImage *)dst->image)[i], &((TexImage *)src->image)[i], 0x20);
-            ((TexImage *)dst->image)[i].data = Edram_New(((TexImage *)src->image)[i].size, D_089BE460, 0x31A);
-            if (((TexImage *)dst->image)[i].data) {
-                memcpy(((TexImage *)dst->image)[i].data, ((TexImage *)src->image)[i].data,
-                    ((TexImage *)src->image)[i].size);
+            memcpy(&dst->image[i], &src->image[i], 0x20);
+            dst->image[i].data = Edram_New(src->image[i].size, D_089BE460, 0x31A);
+            if (dst->image[i].data) {
+                memcpy(dst->image[i].data, src->image[i].data, src->image[i].size);
             } else {
                 err = 1;
                 break;
@@ -242,15 +210,14 @@ Texture *TexBank_CreateResource(Texture *src)
         }
         if (!err) {
             if (src->paletteCount) {
-                dst->palette = (Palette *)(SubB *)Edram_New(src->paletteCount * 0x10, D_089BE460, 0x326);
-                if (((SubB *)dst->palette)) {
-                    memset(((SubB *)dst->palette), 0, src->paletteCount * 0x10);
+                dst->palette = (Palette *)Edram_New(src->paletteCount * 0x10, D_089BE460, 0x326);
+                if (dst->palette) {
+                    memset(dst->palette, 0, src->paletteCount * 0x10);
                     for (i = 0; i < src->paletteCount; i++) {
-                        memcpy(&((SubB *)dst->palette)[i], &((SubB *)src->palette)[i], 0x10);
-                        ((SubB *)dst->palette)[i].colors = Edram_New(((SubB *)dst->palette)[i].size, D_089BE460, 0x32D);
-                        if (((SubB *)dst->palette)[i].colors) {
-                            memcpy(((SubB *)dst->palette)[i].colors, ((SubB *)src->palette)[i].colors,
-                                ((SubB *)dst->palette)[i].size);
+                        memcpy(&dst->palette[i], &src->palette[i], 0x10);
+                        dst->palette[i].colors = Edram_New(dst->palette[i].size, D_089BE460, 0x32D);
+                        if (dst->palette[i].colors) {
+                            memcpy(dst->palette[i].colors, src->palette[i].colors, dst->palette[i].size);
                         } else {
                             err = 1;
                             break;
