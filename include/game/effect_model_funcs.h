@@ -21,7 +21,7 @@ void EffectModel_SetFlag(EffectModel *effectModel, unsigned char v);
 void EffectModel_SetPosition(EffectModel *effectModel, Vec3 *p1);
 void EffectModel_SetRotation(EffectModel *effectModel, Mat44A *p1);
 void EffectModel_SetScale(EffectModel *effectModel, float x, float y, float z);
-void EffectModel_SetSpeed(EffectModel *effectModel, float x0, float arg2);
+void EffectModel_SetSpeed(EffectModel *effectModel, float speed, int unused);
 void EffectModel_SetVisible(EffectModel *effectModel, unsigned char x);
 void EffectModel_StartMotion(EffectModel *effectModel, int arg1);
 void EffectModel_UpdateMatrix(EffectModel *effectModel);

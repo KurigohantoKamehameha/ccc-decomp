@@ -7,6 +7,7 @@
 #include "game/effect_context_funcs.h"
 #include "game/effect_funcs.h"
 #include "game/effect_globals.h"
+#include "game/effect_model.h"
 #include "game/effect_model_funcs.h"
 #include "game/effect_pack_funcs.h"
 #include "game/effect_render_funcs.h"
@@ -50,6 +51,11 @@ double func_08994908(double, double);
 extern Vec4A D_08A1F7BC;
 extern Vec4A D_08A1F7B0;
 int func_08956138(char *);
+}
+
+void Particle_GetForceWorld(int particle, Vec3 *out, float scale)
+{
+    Vfpu_Vec3Scale(out, &((Particle *)particle)->force, scale);
 }
 
 void Particle_GetForceLocal(Particle *particle, Vec3 *out, float scale)
@@ -1039,4 +1045,13 @@ void Particle_GetAttachPos(Particle *particle, Vec3 *out, Emitter *emitter, int 
         break;
     }
     *out = pos;
+}
+
+void Particle_UpdateModelSpeed(Particle *particle, Emitter *emitter)
+{
+    EffectModel *model = (EffectModel *)particle->model;
+    if (model) {
+        int motionId = particle->motionId;
+        EffectModel_SetSpeed(model, EffectTime_GetParticleStep(), motionId);
+    }
 }

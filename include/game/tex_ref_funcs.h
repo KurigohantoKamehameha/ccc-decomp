@@ -18,7 +18,7 @@ void TexRef_QueueClut(TexRef *texRef);
 void TexRef_QueueImage(TexRef *texRef, int arg1);
 void TexRef_SetTexture(TexRef *texRef, void *tArg);
 unsigned int *TexRef_WriteClutCmds(TexRef *texRef, unsigned int *c);
-unsigned int *TexRef_WriteImageCmds(TexRef *texRef, unsigned int *p);
+unsigned int *TexRef_WriteImageCmds(TexRef *texRef, unsigned int *cursor, int unused);
 #ifdef __cplusplus
 }
 #endif

@@ -1,4 +1,5 @@
 #include "game/screen_break.h"
+#include "game/effect_work.h"
 #include "game/effect_camera_funcs.h"
 #include "game/effect_screen_funcs.h"
 #include "game/frame_globals.h"
@@ -12,7 +13,6 @@
 #include "game/vfpu_funcs.h"
 
 extern "C" {
-extern void *g_EffectWorkBuffer;
 char *sceGeEdramGetAddr(void);
 void sceKernelDcacheWritebackRange(void *, int);
 }
@@ -169,7 +169,7 @@ static inline void Step(int kind)
 void ScreenBreak_Start(int kind)
 {
     Snap *snap = (Snap *)&g_ScreenBreak;
-    if ((snap->flags & 1) || !g_EffectWorkBuffer)
+    if ((snap->flags & 1) || !g_EffectWorkBuffer.buffer)
         return;
     ScreenFx_Stop();
     Random_Seed(0);
@@ -216,7 +216,7 @@ void ScreenBreak_Start(int kind)
         sceGuDrawArrayN(6, 0x800102, 2, 8, 0, vertex);
         sceGuDrawBufferList((void *)1, (int *)(g_FrameIndex & 1 ? 0x44000 : 0), 0x200);
         sceGuScissor(0, 0, 480, 272);
-        snap->data = g_EffectWorkBuffer;
+        snap->data = g_EffectWorkBuffer.buffer;
         sceGuCopyImage(1, 0, 0, 0x100, 0x80, 0x100, (void *)((unsigned int)vram + 0xCC000u), 0, 0, 0x100, snap->data);
         sceGuTexSync();
         sceGuTexFlush();

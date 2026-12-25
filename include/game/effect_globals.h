@@ -10,7 +10,6 @@ extern int g_EffectSavedGuState;
 extern float g_EffectStep;
 extern int g_EffectTag;
 extern unsigned char g_EffectTexCount;
-extern char g_EffectWorkBuffer[];
 #ifdef __cplusplus
 }
 #endif

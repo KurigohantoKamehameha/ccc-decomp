@@ -22,6 +22,7 @@
 #include "game/file_funcs.h"
 #include "game/flag_funcs.h"
 #include "game/game_camera_funcs.h"
+#include "game/game_flow_funcs.h"
 #include "game/game_state_funcs.h"
 #include "game/level_globals.h"
 #include "game/libc_funcs.h"
@@ -1042,4 +1043,21 @@ void Field_ReleaseLevelIfChanged(void)
             }
         }
     }
+}
+
+void Field_Exit(void)
+{
+    Field_Destroy();
+    if (Field_GetSkipNext()) {
+        Field_SetSkipNext(0);
+        return;
+    }
+    GameFlow_RequestNext((GameFlow *)GameFlow_Get());
+}
+
+void Field_SetEnabled(unsigned char enabled, int skip)
+{
+    int scene = Field_Get();
+    if (scene)
+        FieldScene_SetEnabled((FieldScene *)scene, enabled, skip);
 }

@@ -164,7 +164,7 @@ void UvAnimData_Relocate(UvAnimData *uvAnimData)
     }
 }
 
-struct O {
+struct UvAnim {
     int a;
     char b0 : 2;
     char active : 1;
@@ -175,13 +175,13 @@ struct O {
 
 void UvAnim_Update(void *anim, int keys)
 {
-    char *key = (char *)KeyAnim_Advance((KeyAnim *)((O *)anim), (void *)keys, 0x10, g_ParticleStep);
+    char *key = (char *)KeyAnim_Advance((KeyAnim *)((UvAnim *)anim), (void *)keys, 0x10, g_ParticleStep);
     float ratio;
     if (!key)
         return;
-    ratio = KeyAnim_GetRatio((KeyAnim *)((O *)anim), (void *)keys, 0x10);
+    ratio = KeyAnim_GetRatio((KeyAnim *)((UvAnim *)anim), (void *)keys, 0x10);
     if (ratio == 0.0f)
         return;
-    Vfpu_Vec2Lerp((Vec3 *)(&((O *)anim)->u), key + 8, key + 0x18, ratio);
-    ((O *)anim)->active = ((O *)anim)->u != 0.0f || ((O *)anim)->v != 0.0f;
+    Vfpu_Vec2Lerp((Vec3 *)(&((UvAnim *)anim)->u), key + 8, key + 0x18, ratio);
+    ((UvAnim *)anim)->active = ((UvAnim *)anim)->u != 0.0f || ((UvAnim *)anim)->v != 0.0f;
 }

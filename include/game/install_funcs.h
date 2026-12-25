@@ -12,7 +12,7 @@ void Install_GetStatus(Install *in);
 int Install_IsInstalled(Install *p0);
 int Install_OpenDiscDns(void);
 int Install_OpenSavedDns(void);
-int Install_QueryStatus(Install *install, int b, int c, int d);
+int Install_QueryStatus(Install *install, int status);
 void Install_SetDetail(int arg0, int arg1);
 void Install_SetDirName(int arg0, int arg1);
 int Install_SetMessage(int name, unsigned char off);

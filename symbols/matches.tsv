@@ -2309,6 +2309,7 @@ src/effect/EffectScreen.cpp	0894D948	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectScreen.cpp	0894E07C	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectScreen.cpp	0894E1C8	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectScreen.cpp	0894E20C	SNC 1.2.7503.0	-O2 CPP
+src/effect/EffectScreen.cpp	0894E218	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectScreen.cpp	0894E2B0	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectScreen.cpp	0894E2D4	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectScreen.cpp	0894E374	SNC 1.2.7503.0	-O2 CPP
@@ -2317,7 +2318,6 @@ src/effect/EffectScreen.cpp	0894E7FC	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectScreen.cpp	0894F74C	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectScreen.cpp	0894FFBC	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectScreen_DrawZoomBlur.cpp	0894F140	SNC 1.2.7503.0	-O2 CPP
-src/effect/EffectScreen_SetWorkTexture.cpp	0894E218	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectSlots.cpp	0895A310	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectSlots.cpp	0895A36C	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectSlots.cpp	0895A574	SNC 1.2.7503.0	-O2 CPP
@@ -2440,6 +2440,7 @@ src/effect/EmitterShapeAnim.cpp	08944A50	SNC 1.2.7503.0	-O2 CPP
 src/effect/EmitterShapeAnim.cpp	08944B14	SNC 1.2.7503.0	-O2 CPP
 src/effect/EmitterShapeAnim.cpp	08944C28	SNC 1.2.7503.0	-O2 CPP
 src/effect/Emitter_Setup.cpp	08943198	SNC 1.2.7503.0	-O2 CPP
+src/effect/Particle.cpp	08948714	SNC 1.2.7503.0	-O2 CPP
 src/effect/Particle.cpp	08948738	SNC 1.2.7503.0	-O2 CPP
 src/effect/Particle.cpp	089487A8	SNC 1.2.7503.0	-O2 CPP
 src/effect/Particle.cpp	0894883C	SNC 1.2.7503.0	-O2 CPP
@@ -2455,6 +2456,7 @@ src/effect/Particle.cpp	089493BC	SNC 1.2.7503.0	-O2 CPP
 src/effect/Particle.cpp	0894948C	SNC 1.2.7503.0	-O2 CPP
 src/effect/Particle.cpp	08949504	SNC 1.2.7503.0	-O2 CPP
 src/effect/Particle.cpp	0894955C	SNC 1.2.7503.0	-O2 CPP
+src/effect/Particle.cpp	089495B4	SNC 1.2.7503.0	-O2 CPP
 src/effect/Particle.cpp	089495FC	SNC 1.2.7503.0	-O2 CPP
 src/effect/Particle.cpp	08949650	SNC 1.2.7503.0	-O2 CPP
 src/effect/Particle.cpp	089497A4	SNC 1.2.7503.0	-O2 CPP
@@ -2485,12 +2487,12 @@ src/effect/ParticlePool.cpp	0894D44C	SNC 1.2.7503.0	-O2 CPP
 src/effect/ParticlePool.cpp	0894D4FC	SNC 1.2.7503.0	-O2 CPP
 src/effect/ParticlePool.cpp	0894D620	SNC 1.2.7503.0	-O2 CPP
 src/effect/ParticlePool.cpp	0894D680	SNC 1.2.7503.0	-O2 CPP
+src/effect/ParticlePool.cpp	0894D6F0	SNC 1.2.7503.0	-O2 CPP
 src/effect/ParticlePool.cpp	0894D794	SNC 1.2.7503.0	-O2 CPP
 src/effect/ParticlePool.cpp	0894D7F8	SNC 1.2.7503.0	-O2 CPP
 src/effect/ParticlePool.cpp	0894D820	SNC 1.2.7503.0	-O2 CPP
 src/effect/ParticlePool.cpp	0894D8B0	SNC 1.2.7503.0	-O2 CPP
 src/effect/ParticlePool.cpp	0894D8E0	SNC 1.2.7503.0	-O2 CPP
-src/effect/ParticlePool_Init.cpp	0894D6F0	SNC 1.2.7503.0	-O2 CPP
 src/effect/Particle_BuildMatrix.cpp	0894ADC0	SNC 1.2.7503.0	-O2 CPP
 src/effect/Particle_BuildMatrixTrap.cpp	0894BEA4	SNC 1.2.7503.0	-O0 -Xc=cp
 src/effect/Particle_CheckVisible.cpp	08948944	SNC 1.2.7503.0	-O2 CPP
@@ -2498,10 +2500,8 @@ src/effect/Particle_CheckVisibleTrail.cpp	08948D8C	SNC 1.2.7503.0	-O2 CPP
 src/effect/Particle_DrawKind6.cpp	0894CE3C	SNC 1.2.7503.0	-O2 CPP
 src/effect/Particle_DrawShape.cpp	0894926C	SNC 1.2.7503.0	-O2 CPP
 src/effect/Particle_DrawTrail.cpp	08949104	SNC 1.2.7503.0	-O2 CPP
-src/effect/Particle_GetForceWorld.cpp	08948714	SNC 1.2.7503.0	-O2 CPP
 src/effect/Particle_PrepareDraw.cpp	08949918	SNC 1.2.7503.0	-O2 CPP
 src/effect/Particle_Setup.cpp	0894BEAC	SNC 1.2.7503.0	-O2 CPP
-src/effect/Particle_UpdateModelSpeed.cpp	089495B4	SNC 1.2.7503.0	-O2 CPP
 src/effect/Trail.cpp	0893FA78	SNC 1.2.7503.0	-O2 CPP
 src/effect/Trail.cpp	0893FAB4	SNC 1.2.7503.0	-O2 CPP
 src/effect/Trail.cpp	0893FDE0	SNC 1.2.7503.0	-O2 CPP
@@ -2740,7 +2740,6 @@ src/field/AreaShape.cpp	0895BB84	SNC 1.2.7503.0	-O2 CPP
 src/field/AreaTrigger.cpp	0895B9CC	SNC 1.2.7503.0	-O2 CPP
 src/field/AreaTrigger.cpp	0895BA14	SNC 1.2.7503.0	-O2 CPP
 src/field/AreaTrigger.cpp	0895BA4C	SNC 1.2.7503.0	-O2 CPP
-src/field/BgPartLists.cpp	089A6438	SNC 1.2.7503.0	-O2 CPP
 src/field/BgField.cpp	0895DD50	SNC 1.2.7503.0	-O2 CPP
 src/field/BgField.cpp	0895DF14	SNC 1.2.7503.0	-O2 CPP
 src/field/BgField.cpp	0895DF7C	SNC 1.2.7503.0	-O2 CPP
@@ -2805,9 +2804,14 @@ src/field/BgFieldCurrent.cpp	08961C98	SNC 1.2.7503.0	-O2 CPP
 src/field/BgFieldCurrent.cpp	08961CDC	SNC 1.2.7503.0	-O2 CPP
 src/field/BgFieldCurrent.cpp	08961D44	SNC 1.2.7503.0	-O2 CPP
 src/field/BgFieldCurrent.cpp	08961D74	SNC 1.2.7503.0	-O2 CPP
+src/field/BgFieldCurrent.cpp	08961DAC	SNC 1.2.7503.0	-O2 CPP
 src/field/BgFieldCurrent.cpp	08961E00	SNC 1.2.7503.0	-O2 CPP
 src/field/BgFieldCurrent.cpp	08961E38	SNC 1.2.7503.0	-O2 CPP
 src/field/BgFieldCurrent.cpp	08961E80	SNC 1.2.7503.0	-O2 CPP
+src/field/BgFieldCurrent.cpp	08961F18	SNC 1.2.7503.0	-O2 CPP
+src/field/BgFieldCurrent.cpp	08961F50	SNC 1.2.7503.0	-O2 CPP
+src/field/BgFieldCurrent.cpp	08961F94	SNC 1.2.7503.0	-O2 CPP
+src/field/BgFieldCurrent.cpp	08961FCC	SNC 1.2.7503.0	-O2 CPP
 src/field/BgFieldCurrent.cpp	08962010	SNC 1.2.7503.0	-O2 CPP
 src/field/BgFieldCurrent.cpp	08962054	SNC 1.2.7503.0	-O2 CPP
 src/field/BgFieldCurrent.cpp	089620E0	SNC 1.2.7503.0	-O2 CPP
@@ -2861,21 +2865,17 @@ src/field/BgFieldModels.cpp	08961164	SNC 1.2.7503.0	-O2 CPP
 src/field/BgFieldModels.cpp	089617F0	SNC 1.2.7503.0	-O2 CPP
 src/field/BgFieldModels.cpp	08964070	SNC 1.2.7503.0	-O2 CPP
 src/field/BgFieldModels.cpp	089650B4	SNC 1.2.7503.0	-O2 CPP
-src/field/BgPartLists.cpp	0896121C	SNC 1.2.7503.0	-O2 CPP
-src/field/BgPartLists.cpp	089610A8	SNC 1.2.7503.0	-O2 CPP
 src/field/BgField_CollectParts.cpp	08963A2C	SNC 1.2.7503.0	-O3 CPP
 src/field/BgField_LoadParts.cpp	08965288	SNC 1.2.7503.0	-O2 CPP
-src/field/BgField_PlayAllCurrentModels.cpp	08961F18	SNC 1.2.7503.0	-O2 CPP
-src/field/BgField_PlayCurrentModel.cpp	08961F50	SNC 1.2.7503.0	-O2 CPP
-src/field/BgField_SetCurrentModelFlag145.cpp	08961FCC	SNC 1.2.7503.0	-O2 CPP
-src/field/BgField_SetCurrentModelsVisible.cpp	08961F94	SNC 1.2.7503.0	-O2 CPP
-src/field/BgField_SetCurrentShapeVisible.cpp	08961DAC	SNC 1.2.7503.0	-O2 CPP
 src/field/BgField_UpdatePartFades.cpp	08963640	SNC 1.2.7503.0	-O3 CPP
 src/field/BgModelList.cpp	089A6670	SNC 1.2.7503.0	-O2 CPP
 src/field/BgModelList.cpp	089A6794	SNC 1.2.7503.0	-O2 CPP
-src/field/BgPartLists.cpp	089A6290	SNC 1.2.7503.0	-O2 CPP
+src/field/BgPartLists.cpp	089610A8	SNC 1.2.7503.0	-O2 CPP
+src/field/BgPartLists.cpp	0896121C	SNC 1.2.7503.0	-O2 CPP
 src/field/BgPartLists.cpp	089A5B20	SNC 1.2.7503.0	-O2 CPP
 src/field/BgPartLists.cpp	089A5DBC	SNC 1.2.7503.0	-O2 CPP
+src/field/BgPartLists.cpp	089A6290	SNC 1.2.7503.0	-O2 CPP
+src/field/BgPartLists.cpp	089A6438	SNC 1.2.7503.0	-O2 CPP
 src/field/BgSoundBankList.cpp	089A616C	SNC 1.2.7503.0	-O2 CPP
 src/field/BgSoundBankList.cpp	089A67A0	SNC 1.2.7503.0	-O2 CPP
 src/field/Blink.cpp	0880B17C	SNC 1.2.7503.0	-O2 CPP
@@ -2940,6 +2940,7 @@ src/field/Field.cpp	089681B0	SNC 1.2.7503.0	-O2 CPP
 src/field/Field.cpp	089681BC	SNC 1.2.7503.0	-O2 CPP
 src/field/Field.cpp	089681DC	SNC 1.2.7503.0	-O2 CPP
 src/field/Field.cpp	089681F8	SNC 1.2.7503.0	-O2 CPP
+src/field/Field.cpp	08968230	SNC 1.2.7503.0	-O2 CPP
 src/field/Field.cpp	08968280	SNC 1.2.7503.0	-O2 CPP
 src/field/Field.cpp	089682AC	SNC 1.2.7503.0	-O2 CPP
 src/field/Field.cpp	089682E8	SNC 1.2.7503.0	-O2 CPP
@@ -2950,6 +2951,7 @@ src/field/Field.cpp	089683C0	SNC 1.2.7503.0	-O2 CPP
 src/field/Field.cpp	089683F0	SNC 1.2.7503.0	-O2 CPP
 src/field/Field.cpp	08968438	SNC 1.2.7503.0	-O2 CPP
 src/field/Field.cpp	08968470	SNC 1.2.7503.0	-O2 CPP
+src/field/Field.cpp	089684E8	SNC 1.2.7503.0	-O2 CPP
 src/field/Field.cpp	0896852C	SNC 1.2.7503.0	-O2 CPP
 src/field/Field.cpp	08968558	SNC 1.2.7503.0	-O2 CPP
 src/field/Field.cpp	089685D0	SNC 1.2.7503.0	-O2 CPP
@@ -3042,13 +3044,13 @@ src/field/FieldEffect.cpp	0896CA44	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldEffect.cpp	0896CA4C	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldEffect.cpp	0896CC58	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldEffect.cpp	0896CE30	SNC 1.2.7503.0	-O2 CPP
+src/field/FieldEffect.cpp	0896D014	SNC 1.2.7503.0	-O2 CPP
+src/field/FieldEffect.cpp	0896D030	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldEffect.cpp	0896D050	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldEffect.cpp	0896D128	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldEffect.cpp	0896D2BC	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldEffect.cpp	0896D304	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldEffect.cpp	0896D4A0	SNC 1.2.7503.0	-O2 CPP
-src/field/FieldEffect_FadeByRange.cpp	0896D014	SNC 1.2.7503.0	-O2 CPP
-src/field/FieldEffect_FadeByRangeOnce.cpp	0896D030	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldMap.cpp	0884A9DC	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldMap.cpp	0884AA44	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldMap.cpp	0884AAA8	SNC 1.2.7503.0	-O2 CPP
@@ -3250,10 +3252,8 @@ src/field/FieldTrigger.cpp	0895BCAC	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldUi.cpp	0896A768	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldUi.cpp	0896A7FC	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldUi.cpp	0896A864	SNC 1.2.7503.0	-O2 CPP
-src/field/Field_Exit.cpp	08968230	SNC 1.2.7503.0	-O2 CPP
 src/field/Field_LoadLevelData.cpp	089596D8	SNC 1.2.7503.0	-O2 CPP
 src/field/Field_LoadResident.cpp	089665B4	SNC 1.2.7503.0	-O2 CPP
-src/field/Field_SetEnabled.cpp	089684E8	SNC 1.2.7503.0	-O2 CPP
 src/field/FlowState.cpp	089A5A8C	SNC 1.2.7503.0	-O2 CPP
 src/field/FlowState.cpp	089A5AC0	SNC 1.2.7503.0	-O2 CPP
 src/field/FlowState.cpp	089A5AC8	SNC 1.2.7503.0	-O2 CPP
@@ -5876,6 +5876,7 @@ src/model/ModelClip.cpp	08907024	SNC 1.2.7503.0	-O2 CPP
 src/model/ModelDraw.cpp	088FB5A0	SNC 1.2.7503.0	-O2 CPP
 src/model/ModelDraw.cpp	088FB5A8	SNC 1.2.7503.0	-O2 CPP
 src/model/ModelDraw.cpp	088FB5B0	SNC 1.2.7503.0	-O2 CPP
+src/model/ModelDraw.cpp	088FB5B8	SNC 1.2.7503.0	-O2 CPP
 src/model/ModelDraw.cpp	088FBB04	SNC 1.2.7503.0	-O2 CPP
 src/model/ModelDraw.cpp	088FBD38	SNC 1.2.7503.0	-O2 CPP
 src/model/ModelDraw.cpp	088FBE10	SNC 1.2.7503.0	-O2 CPP
@@ -5904,10 +5905,12 @@ src/model/ModelDraw.cpp	088FE860	SNC 1.2.7503.0	-O2 CPP
 src/model/ModelDraw.cpp	088FE8F8	SNC 1.2.7503.0	-O2 CPP
 src/model/ModelDraw.cpp	088FE990	SNC 1.2.7503.0	-O2 CPP
 src/model/ModelDraw.cpp	08901268	SNC 1.2.7503.0	-O2 CPP
+src/model/ModelDraw.cpp	089012C4	SNC 1.2.7503.0	-O2 CPP
 src/model/ModelDraw.cpp	08901354	SNC 1.2.7503.0	-O2 CPP
 src/model/ModelDraw.cpp	08901540	SNC 1.2.7503.0	-O2 CPP
 src/model/ModelDraw.cpp	08901714	SNC 1.2.7503.0	-O2 CPP
 src/model/ModelDraw.cpp	089017EC	SNC 1.2.7503.0	-O2 CPP
+src/model/ModelDraw.cpp	08901858	SNC 1.2.7503.0	-O2 CPP
 src/model/ModelDraw.cpp	089028BC	SNC 1.2.7503.0	-O2 CPP
 src/model/ModelDraw.cpp	0890298C	SNC 1.2.7503.0	-O2 CPP
 src/model/ModelDraw.cpp	08902A34	SNC 1.2.7503.0	-O2 CPP
@@ -5920,10 +5923,7 @@ src/model/ModelDraw.cpp	089032E8	SNC 1.2.7503.0	-O2 CPP
 src/model/ModelDraw.cpp	0890380C	SNC 1.2.7503.0	-O2 CPP
 src/model/ModelDraw.cpp	08904584	SNC 1.2.7503.0	-O2 CPP
 src/model/ModelDraw.cpp	089066AC	SNC 1.2.7503.0	-O2 CPP
-src/model/Model_BuildMaterialCmd.cpp	08901858	SNC 1.2.7503.0	-O2 CPP
-src/model/Model_ClearMaterialAnim.cpp	088FB5B8	SNC 1.2.7503.0	-O2 CPP
 src/model/Model_EmitMaterial.cpp	0890059C	SNC 1.2.7503.0	-O2 CPP
-src/model/Model_EmitTextureImage.cpp	089012C4	SNC 1.2.7503.0	-O2 CPP
 src/model/Model_PatchMaterialCmd.cpp	08901A4C	SNC 1.2.7503.0	-O2 CPP
 src/model/Model_RebuildBoneTreePruned.c	088FE274	SNC 1.2.7503.0	-O3
 src/model/Model_Reset.c	088FEE00	SNC 1.2.7503.0	-O2
@@ -6443,6 +6443,7 @@ src/system/Install.cpp	0891489C	SNC 1.2.7503.0	-O2 CPP
 src/system/Install.cpp	08914A10	SNC 1.2.7503.0	-O2 CPP
 src/system/Install.cpp	08914A6C	SNC 1.2.7503.0	-O2 CPP
 src/system/Install.cpp	08914AE4	SNC 1.2.7503.0	-O2 CPP
+src/system/Install.cpp	08914B7C	SNC 1.2.7503.0	-O2 CPP
 src/system/Install.cpp	08914BC0	SNC 1.2.7503.0	-O2 CPP
 src/system/Install.cpp	08914BDC	SNC 1.2.7503.0	-O2 CPP
 src/system/Install.cpp	08914BE4	SNC 1.2.7503.0	-O2 CPP
@@ -6473,7 +6474,6 @@ src/system/InstallTask.cpp	08913E98	SNC 1.2.7503.0	-O2 CPP
 src/system/InstallTask.cpp	08913EB4	SNC 1.2.7503.0	-O2 CPP
 src/system/InstallTask.cpp	08913ED0	SNC 1.2.7503.0	-O2 CPP
 src/system/InstallTask.cpp	08913FE8	SNC 1.2.7503.0	-O2 CPP
-src/system/Install_IsInstalled.cpp	08914B7C	SNC 1.2.7503.0	-O2 CPP
 src/system/IntRing.cpp	089A3224	SNC 1.2.7503.0	-O2 CPP
 src/system/IntRing.cpp	089A3244	SNC 1.2.7503.0	-O2 CPP
 src/system/IntRing.cpp	089A329C	SNC 1.2.7503.0	-O2 CPP

@@ -521,3 +521,14 @@ void FieldEffect_SetScaleByKey2(int key, float scale)
         effect->scale = vec;
     }
 }
+
+void FieldEffect_FadeByRange(Effect *effect, void *arg)
+{
+    FieldEffect_UpdateFadeRange(effect, arg);
+}
+
+int FieldEffect_FadeByRangeOnce(Effect *effect, void *arg)
+{
+    FieldEffect_UpdateFadeRange(effect, arg);
+    return 1;
+}

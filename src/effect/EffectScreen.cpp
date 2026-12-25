@@ -1,6 +1,7 @@
 #include "game/effect_globals.h"
 #include "game/effect_heap_funcs.h"
 #include "game/effect_screen_funcs.h"
+#include "game/effect_work.h"
 #include "game/frame_globals.h"
 #include "game/gfx_vertex.h"
 #include "game/psp_funcs.h"
@@ -61,7 +62,7 @@ void EffectScreen_DrawNoise(unsigned char alpha)
 
 int EffectScreen_Init(void)
 {
-    sceVfpuMemset((unsigned char *)(&g_EffectWorkBuffer), 0, 0x3A0);
+    sceVfpuMemset((unsigned char *)&g_EffectWorkBuffer, 0, sizeof(EffectWork));
     (*(int *)&g_ScreenBreak) = 0;
     int screenBreak = (int)EffectHeap_New(0xBE80);
     (*(int *)&g_ScreenBreak) = screenBreak;
@@ -70,7 +71,7 @@ int EffectScreen_Init(void)
 
 void EffectScreen_SetWorkBuffer(int buffer)
 {
-    (*(int *)g_EffectWorkBuffer) = buffer;
+    g_EffectWorkBuffer.buffer = (void *)buffer;
 }
 
 void EffectScreen_UseDrawBuffer(void)
@@ -349,7 +350,7 @@ void EffectScreen_CopyToWork(int color)
 {
     void *shownBuffer = EffectScreen_GetShownBuffer();
     int state = (int)sceGuGetAllStatus();
-    void *workBuffer = (*(void **)g_EffectWorkBuffer);
+    void *workBuffer = g_EffectWorkBuffer.buffer;
     if (workBuffer) {
         CopyToWorkVtx *vertex;
         sceGuDrawBufferList((void *)1, (int *)workBuffer, 0x100);
@@ -452,4 +453,15 @@ void EffectScreen_CopyToWork(int color)
     sceGuSetAllStatus((void *)state);
     sceGuDrawBufferList((void *)1, (int *)((g_FrameIndex & 1) ? (void *)0x44000 : (void *)0), 0x200);
     sceGuScissor(0, 0, 0x1E0, 0x110);
+}
+
+void EffectScreen_SetWorkTexture(unsigned int width, unsigned int height)
+{
+    if (g_EffectWorkBuffer.buffer) {
+        sceGuTexFunc(0, 0);
+        sceGuTexFilter(1, 1);
+        sceGuTexMode(1, 0, 0, 0);
+        sceGuTexImage(0, width, height, width, g_EffectWorkBuffer.buffer);
+        sceGuScissor(0, 0, 480, 272);
+    }
 }

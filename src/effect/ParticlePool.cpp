@@ -3,6 +3,7 @@
 #include "game/particle_pool_funcs.h"
 #include "game/particle_pool_globals.h"
 #include "game/slot_funcs.h"
+#include "game/vfpu_funcs.h"
 
 char *ParticlePool_InitList(char *base, int capacity)
 {
@@ -133,4 +134,16 @@ void ParticlePool_FreeParticle(Particle *particle)
     Slot_ClearNoFail_089498A8((Item *)(g_ParticlePool.items + index));
     if (holder.p->count > 0)
         holder.p->count--;
+}
+
+char *ParticlePool_Init(int base, int capacity)
+{
+    int i;
+    int size;
+    g_ParticleNodes = (ParticleNode *)(((int)ParticlePool_InitList((char *)base, capacity) + 0x1F) & ~0x1F);
+    size = capacity * sizeof(ParticleNode);
+    sceVfpuMemset((unsigned char *)g_ParticleNodes, 0, size);
+    for (i = 0; i < capacity; i++)
+        Vfpu_Mat4Identity(&g_ParticleNodes[i].matrix);
+    return (char *)g_ParticleNodes + size;
 }

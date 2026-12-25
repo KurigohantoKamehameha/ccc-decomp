@@ -40,7 +40,7 @@ void Model_DrawMeshes(Model *model);
 void Model_DrawSorted(Model *o);
 void Model_Dtor(Model *model, int flag);
 int Model_EmitMaterial(Model *o, int idx);
-int Model_EmitTextureImage(Model *o, int v, int idx);
+unsigned int *Model_EmitTextureImage(Model *model, unsigned int *cmd, int idx);
 void Model_EnableBoneOffsets(Model *o);
 int Model_EnableClip(Model *f);
 void Model_EnableMaterialTween(Model *o, const char *name);

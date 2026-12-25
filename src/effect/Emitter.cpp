@@ -1,4 +1,5 @@
 #include "game/emitter.h"
+#include "game/effect_work.h"
 #include "game/bone_funcs.h"
 #include "game/bone_ref_funcs.h"
 #include "game/color_keys_funcs.h"
@@ -794,26 +795,6 @@ void Emitter_DrawKind6(int emitter, int pack)
     Emitter_DrawScreenParticles(emitter, pack);
 }
 
-typedef struct Strip {
-    char pad00[0x50];
-} Strip;
-
-typedef struct Global {
-    char pad00[0x40];
-    unsigned char count;
-    unsigned char pad41[3];
-    Strip strips[10];
-    int colors[11];
-    float screenX;
-    float screenY;
-    int f398;
-    signed char flags;
-} Global;
-
-extern "C" {
-extern Global g_EffectWorkBuffer;
-}
-
 void Emitter_DrawFlares(Emitter *emitter, void *pack)
 {
     unsigned int edram = (unsigned int)sceGeEdramGetAddr();
@@ -855,7 +836,7 @@ void Emitter_DrawFlares(Emitter *emitter, void *pack)
             short *q = (short *)KeyAnim_GetKey((int)emitter->textureKeys, 0xC, i);
             EffectPack_BindTexture((EffectPack *)pack, q[4], 0, (int)((void *)emitter->textureWrap));
             sceGuColor(g_EffectWorkBuffer.colors[i]);
-            sceGuDrawArray(4, (void *)vtype, 4, 0, &g_EffectWorkBuffer.strips[i]);
+            sceGuDrawArray(4, (void *)vtype, 4, 0, &g_EffectWorkBuffer.quads[i]);
         }
         sceGuDisable(9);
         sceGuDepthMask(0);

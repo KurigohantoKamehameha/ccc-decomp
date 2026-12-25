@@ -1,5 +1,6 @@
 #include "game/effect_camera_funcs.h"
 #include "game/effect_globals.h"
+#include "game/effect_work.h"
 #include "game/force_anim_globals.h"
 #include "game/gfx_vertex.h"
 #include "game/key_anim_funcs.h"
@@ -65,25 +66,6 @@ struct LensFlare {
     float limit;
 };
 
-struct LensFlareQuad {
-    struct TexVertex v[4];
-};
-
-typedef struct LensFlareWork {
-    int f0;
-    Vec3 pos;
-    char pad10[0x30];
-    unsigned char count;
-    char pad41[3];
-    LensFlareQuad quads[10];
-    unsigned int colors[10];
-    float rotation;
-    float sx;
-    float sy;
-    char pad398[4];
-    char flags;
-} LensFlareWork;
-
 int LensFlare_BuildKeys(Vec3 *out, int count, LensFlare *flare, Vec3 *from, Vec3 *to)
 {
     Vec3 delta;
@@ -102,7 +84,7 @@ int LensFlare_BuildKeys(Vec3 *out, int count, LensFlare *flare, Vec3 *from, Vec3
     } else {
         shift = 0.0f;
     }
-    ((LensFlareWork *)g_EffectWorkBuffer)->rotation = shift;
+    g_EffectWorkBuffer.rotation = shift;
     for (i = 0; i < count; i++) {
         key = (LensFlareTimeKey *)KeyAnim_GetKey((int)flare->shapeKeys, 0x20, i);
         Vfpu_Vec3Scale(&offset, &delta, key->factor);
@@ -115,7 +97,7 @@ int LensFlare_BuildKeys(Vec3 *out, int count, LensFlare *flare, Vec3 *from, Vec3
 
 void LensFlare_Build(void *flare)
 {
-    LensFlareWork *work = (LensFlareWork *)&g_EffectWorkBuffer;
+    EffectWork *work = &g_EffectWorkBuffer;
     Vec3 screenPos = {0.0f, 0.0f, 0.0f};
     Vec3 endPos;
     char keys[0x78];
@@ -124,8 +106,8 @@ void LensFlare_Build(void *flare)
     EffectCamera_ProjectPoint(&screenPos, &work->pos);
     x = screenPos.x;
     y = screenPos.y;
-    work->sx = x;
-    work->sy = y;
+    work->screenX = x;
+    work->screenY = y;
     work->flags &= ~1;
     if (x < 0.0f || !(x <= 480.0f) || y < 0.0f || !(y <= 272.0f))
         return;
@@ -141,7 +123,7 @@ void LensFlare_BuildQuads(LensFlareQuad *quads, unsigned int *colors, int count,
     float half = 0.5f;
     i = 0;
     if (i < count) {
-        LensFlareWork *work = (LensFlareWork *)&g_EffectWorkBuffer;
+        EffectWork *work = &g_EffectWorkBuffer;
         unsigned int *color = colors;
         LensFlareQuad *quad = quads;
         Vec3 *pos = positions;

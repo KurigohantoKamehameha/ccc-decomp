@@ -428,3 +428,38 @@ int BgField_CheckWalkable(BgField *bgField, Vec3 *pos, float radius)
     }
     return 1;
 }
+
+void BgField_SetCurrentShapeVisible(int index, int name, unsigned char visible)
+{
+    int bgField = BgField_Get();
+    if (bgField)
+        BgField_SetShapeVisible(bgField, index, name, visible);
+}
+
+void BgField_PlayAllCurrentModels(bool back)
+{
+    int bgField = BgField_Get();
+    if (bgField)
+        BgField_PlayAllModels((BgField *)bgField, back);
+}
+
+void BgField_PlayCurrentModel(int index, bool on)
+{
+    int bgField = BgField_Get();
+    if (bgField)
+        BgField_PlayModel((BgField *)bgField, index, on);
+}
+
+void BgField_SetCurrentModelsVisible(bool visible)
+{
+    int bgField = BgField_Get();
+    if (bgField)
+        BgField_SetModelsVisible((BgField *)bgField, visible);
+}
+
+void BgField_SetCurrentModelFlag145(int index, unsigned char value)
+{
+    int bgField = BgField_Get();
+    if (bgField)
+        BgField_SetModelFlag145(bgField, index, value);
+}

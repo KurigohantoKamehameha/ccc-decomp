@@ -129,7 +129,7 @@ void TexRef_BindImage(TexRef *texRef, int arg1)
     }
 }
 
-unsigned int *TexRef_WriteImageCmds(TexRef *texRef, unsigned int *cursor)
+unsigned int *TexRef_WriteImageCmds(TexRef *texRef, unsigned int *cursor, int unused)
 {
     *cursor++ = texRef->texture->image->swizzled | 0xC2000000;
     *cursor++ = 0xC3000000 | (((texRef->texture->image->format >> 8) & 1) << 8) | texRef->texture->image->format;

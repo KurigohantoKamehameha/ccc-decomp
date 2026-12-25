@@ -179,7 +179,7 @@ void Install_Update(Install *install)
     }
 }
 
-int Install_QueryStatus(Install *install, int b, int c, int d)
+int Install_QueryStatus(Install *install, int status)
 {
     return sceUtilityGamedataInstallGetStatus();
 }
@@ -237,4 +237,13 @@ void Install_SetDetail(int install, int detail)
 void Install_SetParentalLevel(Install *install, int level)
 {
     install->parentalLevel = (level & 0xFFFF);
+}
+
+int Install_IsInstalled(Install *install)
+{
+    if (install->status < 0)
+        return 0;
+    if (Install_QueryStatus(install, install->status) != 0)
+        return 0;
+    return 1;
 }
