@@ -3,6 +3,7 @@
 #include "game/bg_field_funcs.h"
 #include "game/block_cell.h"
 #include "game/design_data_funcs.h"
+#include "game/design_parts.h"
 #include "game/dungeon_map.h"
 #include "game/field_effect_funcs.h"
 #include "game/field_funcs.h"
@@ -270,16 +271,6 @@ void BgField_DrawCurrentFrontModels(void)
         BgField_DrawFrontModels((BgField *)p);
 }
 
-struct Ref {
-    char p[0x24];
-    int flags;
-};
-
-struct Ent {
-    char p[24];
-    Ref *ref;
-};
-
 inline void Se(int id, bool f = false)
 {
     Sound_PlaySeIndex((Sound *)g_Sound, id, f, 0, 0x7F, 0x40);
@@ -287,28 +278,27 @@ inline void Se(int id, bool f = false)
 
 void BgField_CheckTrapsAt(BgField *bgField, Actor *actor, float cellSize)
 {
-    if (!(bgField->flags & 4) || !(((int)g_GameState.flags) & GAME_DUNGEON) || !(bgField->flags & 1) ||
-        !((DungeonMap *)bgField->map))
+    if (!(bgField->flags & 4) || !(((int)g_GameState.flags) & GAME_DUNGEON) || !(bgField->flags & 1) || !bgField->map)
         return;
     if (!(Field_Get() + 0x160))
         return;
-    DungeonMapGrid *grid = ((DungeonMapGrid *)((DungeonMap *)bgField->map)->grid);
+    DungeonMapGrid *grid = ((DungeonMapGrid *)bgField->map->grid);
     float ox = grid->originX, oz = grid->originZ;
     int cellX = (int)((actor->position.x - ox) / cellSize);
     int height = grid->height;
     int c0 = grid->width;
     int cellZ = (int)((actor->position.z - oz) / cellSize);
-    DesignData_GetPartCount((DesignData *)(((DungeonMap *)bgField->map)->design));
+    DesignData_GetPartCount((DesignData *)bgField->map->design);
     if (cellX < 0 || cellX >= c0 || cellZ < 0 || cellZ >= height)
         return;
-    DungeonMap *map = ((DungeonMap *)bgField->map);
-    Ent *ents = ((Ent *)map->entries);
+    DungeonMap *map = bgField->map;
+    DungeonPartEntry *ents = ((DungeonPartEntry *)map->entries);
     BlockCell *cells = ((BlockCell *)map->cells);
     if (!ents)
         return;
     int k = c0 * cellZ + cellX;
     for (int i = 0; i < 1; i++) {
-        int flags = ents[cells[k].indices[i]].ref->flags;
+        int flags = ents[cells[k].indices[i]].part->flags;
         if (flags & 0x1000000) {
             if (FieldTrap_IsPoisonOn())
                 continue;
@@ -352,17 +342,6 @@ void BgField_CheckTrapsAt(BgField *bgField, Actor *actor, float cellSize)
     }
 }
 
-typedef struct Door {
-    FieldModel *res;
-    int f4;
-    int flags;
-    int fC;
-    float angle;
-    int f14[3];
-    Vec3 pos;
-    char p2C[0x234];
-} Door;
-
 int BgField_CheckWalkable(BgField *bgField, Vec3 *pos, float radius)
 {
     float minX, minZ, maxX, maxZ;
@@ -390,12 +369,12 @@ int BgField_CheckWalkable(BgField *bgField, Vec3 *pos, float radius)
         }
     }
     {
-        Door *door = (Door *)BgField_AnimPartsBegin(bgField);
-        Door *end = (Door *)BgField_AnimPartsEnd(bgField);
+        BgAnimPartEntry *door = (BgAnimPartEntry *)BgField_AnimPartsBegin(bgField);
+        BgAnimPartEntry *end = (BgAnimPartEntry *)BgField_AnimPartsEnd(bgField);
         maxZ = minZ = maxX = minX = 0.0f;
         for (; door != end; door++) {
-            FieldModel *res = door->res;
-            float angle = door->angle * 57.29578f;
+            FieldModel *res = door->model;
+            float angle = door->rotationY * 57.29578f;
             if (angle > 0.0f && angle < 90.0f)
                 angle = 0.0f;
             else if (angle > 90.0f && angle < 180.0f)
@@ -406,37 +385,37 @@ int BgField_CheckWalkable(BgField *bgField, Vec3 *pos, float radius)
                 angle = -90.0f;
             if (strstr(res->name, "stairs_arch")) {
                 if (angle == 0.0f || angle == -180.0f || angle == 180.0f) {
-                    minX = door->pos.x - 2.0f;
-                    minZ = door->pos.z - 0.5f;
-                    maxX = door->pos.x + 2.0f;
-                    maxZ = door->pos.z + 0.5f;
+                    minX = door->position.x - 2.0f;
+                    minZ = door->position.z - 0.5f;
+                    maxX = door->position.x + 2.0f;
+                    maxZ = door->position.z + 0.5f;
                 } else if (angle == -90.0f || angle == 90.0f) {
-                    minX = door->pos.x - 0.5f;
-                    minZ = door->pos.z - 2.0f;
-                    maxX = door->pos.x + 0.5f;
-                    maxZ = door->pos.z + 2.0f;
+                    minX = door->position.x - 0.5f;
+                    minZ = door->position.z - 2.0f;
+                    maxX = door->position.x + 0.5f;
+                    maxZ = door->position.z + 2.0f;
                 }
             } else {
                 if (angle == 0.0f) {
-                    minX = door->pos.x - 2.0f;
-                    minZ = door->pos.z - 4.0f;
-                    maxX = door->pos.x + 2.0f;
-                    maxZ = door->pos.z;
+                    minX = door->position.x - 2.0f;
+                    minZ = door->position.z - 4.0f;
+                    maxX = door->position.x + 2.0f;
+                    maxZ = door->position.z;
                 } else if (angle == -180.0f || angle == 180.0f) {
-                    minX = door->pos.x - 2.0f;
-                    minZ = door->pos.z;
-                    maxX = door->pos.x + 2.0f;
-                    maxZ = door->pos.z + 4.0f;
+                    minX = door->position.x - 2.0f;
+                    minZ = door->position.z;
+                    maxX = door->position.x + 2.0f;
+                    maxZ = door->position.z + 4.0f;
                 } else if (angle == 90.0f) {
-                    minX = door->pos.x - 4.0f;
-                    minZ = door->pos.z - 2.0f;
-                    maxX = door->pos.x;
-                    maxZ = door->pos.z + 2.0f;
+                    minX = door->position.x - 4.0f;
+                    minZ = door->position.z - 2.0f;
+                    maxX = door->position.x;
+                    maxZ = door->position.z + 2.0f;
                 } else if (angle == -90.0f) {
-                    minX = door->pos.x;
-                    minZ = door->pos.z - 2.0f;
-                    maxX = door->pos.x + 4.0f;
-                    maxZ = door->pos.z + 2.0f;
+                    minX = door->position.x;
+                    minZ = door->position.z - 2.0f;
+                    maxX = door->position.x + 4.0f;
+                    maxZ = door->position.z + 2.0f;
                 }
             }
             if (pos->x >= minX && pos->x < maxX && pos->z >= minZ && pos->z < maxZ) {

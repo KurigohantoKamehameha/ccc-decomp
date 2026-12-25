@@ -12,7 +12,7 @@ typedef struct FieldDialog {
     char popup[0x104];
     int choice;
     char pad158[0x10];
-    int f168;
+    int itemIcon;
     int f16C;
     char pad170[0x10];
 } FieldDialog;
