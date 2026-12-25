@@ -1,16 +1,13 @@
+#include "game/effect_model_funcs.h"
+#include "game/effect_pack.h"
 #include "game/effect_pack_funcs.h"
 
 extern "C" {
-int EffectModel_Clone();
-
-unsigned int EffectPack_CloneModel(int effectPack, int index)
+unsigned int EffectPack_CloneModel(int effectPackArg, int index)
 {
-    unsigned int result;
-
-    if ((*(int *)(effectPack + 0x10) == 0) || (*(int *)(*(int *)(effectPack + 0x10) + index * 4) == 0)) {
+    EffectPack *effectPack = (EffectPack *)effectPackArg;
+    if (!effectPack->models || !effectPack->models[index])
         return 0;
-    }
-    result = EffectModel_Clone();
-    return result;
+    return (unsigned int)EffectModel_Clone(effectPack->models[index]);
 }
 }

@@ -1,6 +1,7 @@
 #include "game/trail_strip.h"
 #include "game/camera_globals.h"
 #include "game/game_camera.h"
+#include "game/gfx_vertex.h"
 #include "game/mem_funcs.h"
 #include "game/psp_funcs.h"
 #include "game/trail_strip_funcs.h"
@@ -74,12 +75,6 @@ void TrailStrip_DrawNow(void *trailStrip)
     TrailStrip_Draw((TrailStrip *)trailStrip);
 }
 
-struct Vtx {
-    float u, v;
-    int col;
-    Vec3 p;
-};
-
 void TrailStrip_DrawQuads(const Vec3WA *points, int count, int index, int mask, int color1, int color2, float width)
 {
     if (count == 1)
@@ -101,9 +96,9 @@ void TrailStrip_DrawQuads(const Vec3WA *points, int count, int index, int mask, 
     float step = width / (float)(count - 1);
     float k = width;
     vertexCount += 2;
-    int size = vertexCount * sizeof(Vtx);
-    Vtx *verts = (Vtx *)sceGuGetMemory(size);
-    Vtx *vertex = verts;
+    int size = vertexCount * sizeof(TexColorVertex);
+    TexColorVertex *verts = (TexColorVertex *)sceGuGetMemory(size);
+    TexColorVertex *vertex = verts;
     for (int i = 0; i < count; i++) {
         const Vec3WA *a, *b;
         if (i == count - 1) {
@@ -121,16 +116,16 @@ void TrailStrip_DrawQuads(const Vec3WA *points, int count, int index, int mask, 
         nn = cr;
         Normalize(cr, nn);
         nn = cr;
-        vertex->p = *(const Vec3 *)a;
-        vertex->col = color1;
-        Vtx *v2 = vertex + 1;
-        Vec3 *q = &v2->p;
+        *(Vec3 *)&vertex->x = *(const Vec3 *)a;
+        vertex->color = color1;
+        TexColorVertex *v2 = vertex + 1;
+        Vec3 *q = (Vec3 *)&v2->x;
         float kk = k;
         Vec3WA *p2 = &s;
         Scale(s, nn, kk);
         Add(e, *a, s);
         *q = *(const Vec3 *)&e;
-        v2->col = color2;
+        v2->color = color2;
         vertex = v2;
         vertex++;
         k -= step;
@@ -138,7 +133,7 @@ void TrailStrip_DrawQuads(const Vec3WA *points, int count, int index, int mask, 
     int nv = vertexCount;
     int ty = 4;
     sceGuDrawArray(ty, (void *)0x19F, nv, 0, verts);
-    verts = (Vtx *)sceGuGetMemory(vertexCount * sizeof(Vtx));
+    verts = (TexColorVertex *)sceGuGetMemory(vertexCount * sizeof(TexColorVertex));
     vertex = verts;
     for (i = 0; i < count; i++) {
         const Vec3WA *a, *b;
@@ -156,15 +151,15 @@ void TrailStrip_DrawQuads(const Vec3WA *points, int count, int index, int mask, 
         nn = cr2;
         Normalize(cr2, nn);
         nn = cr2;
-        vertex->p = *(const Vec3 *)a;
-        vertex->col = color1;
-        Vtx *v2 = vertex + 1;
-        Vec3 *q = &v2->p;
+        *(Vec3 *)&vertex->x = *(const Vec3 *)a;
+        vertex->color = color1;
+        TexColorVertex *v2 = vertex + 1;
+        Vec3 *q = (Vec3 *)&v2->x;
         Vec3WA *p2 = &s2;
         Scale(s2, nn, -width);
         Add(e2, *a, s2);
         *q = *(const Vec3 *)&e2;
-        v2->col = color2;
+        v2->color = color2;
         vertex = v2;
         vertex++;
         width -= step;

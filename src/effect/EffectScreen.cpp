@@ -219,12 +219,6 @@ void EffectScreen_DrawDistortion(Vec3 origin, Vec3 scale, int color, int arg3)
     sceGuDrawArray(5, (void *)0x183, n, 0, vertex);
 }
 
-typedef struct DrawKind9Vtx {
-    float u, v;
-    int color;
-    float x, y, z;
-} DrawKind9Vtx;
-
 typedef struct Arg {
     int r, g, b, a;
     Vec3 pos;
@@ -241,7 +235,7 @@ typedef struct Arg {
     (q)->x = c;                                                                                                        \
     (q)->y = d;                                                                                                        \
     (q)->z = 0.0f;                                                                                                     \
-    (q)->color = COLOR(a);                                                                                             \
+    (q)->color = (int)((a) << 24 | b << 16 | g << 8 | r);                                                              \
     n++;                                                                                                               \
     q++
 
@@ -252,7 +246,7 @@ void EffectScreen_DrawKind9(void *arg)
     int status = (int)sceGuGetAllStatus();
     int n, ny, r, g, b, a;
     float w, h, sp, wx, zoom, wy, hx, hy, zx, zy, t, u, tv, x, y;
-    DrawKind9Vtx *vertex, *q;
+    TexColorVertex *vertex, *q;
     Set(&at, 0.0f, 0.0f, 0.0f);
     Set(&eye, 0.0f, 0.0f, 1.0f);
     Set(&up, 0.0f, 1.0f, 0.0f);
@@ -293,7 +287,7 @@ void EffectScreen_DrawKind9(void *arg)
     zy = w * zoom / h;
     int nx = Ceil(t) * 2 + 2;
     ny = Ceil(h / wy);
-    vertex = (DrawKind9Vtx *)sceGuGetMemory((nx + ny * 2) * sizeof(DrawKind9Vtx));
+    vertex = (TexColorVertex *)sceGuGetMemory((nx + ny * 2) * sizeof(TexColorVertex));
     vertex->u = pos.x / w;
     vertex->v = pos.y / h;
     vertex->x = pos.x;

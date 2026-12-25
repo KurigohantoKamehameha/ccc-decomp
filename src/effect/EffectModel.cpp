@@ -245,12 +245,13 @@ void EffectModel_SetScale(EffectModel *effectModel, float x, float y, float z)
 
 void EffectModel_SetPosition(EffectModel *effectModel, Vec3 *position)
 {
-    sceVfpuMemcpy((unsigned int *)(((int)effectModel->model) + 640), (const unsigned int *)position, 0xC);
+    sceVfpuMemcpy((unsigned int *)&((EffectModelData *)effectModel->model)->scale, (const unsigned int *)position, 0xC);
 }
 
 void EffectModel_SetRotation(EffectModel *effectModel, Mat44A *rotation)
 {
-    sceVfpuMemcpy((unsigned int *)(((int)effectModel->model) + 576), (const unsigned int *)rotation, 0x40);
+    sceVfpuMemcpy(
+        (unsigned int *)&((EffectModelData *)effectModel->model)->rotation, (const unsigned int *)rotation, 0x40);
 }
 
 void EffectModel_StartMotion(EffectModel *effectModel, int arg1)
@@ -260,37 +261,27 @@ void EffectModel_StartMotion(EffectModel *effectModel, int arg1)
     Model_PlayMotion((Model *)effectModel->model, 0, 0, 0x1, 0x1, 0.0f);
 }
 
-struct P {
-    unsigned int f0;
-    int data;
-    char p8[8];
-    char translation[0x30];
-    char world[0x200];
-    struct Mat4 rotation;
-    float scaleX, scaleY, scaleZ;
-};
-
 void EffectModel_UpdateMatrix(EffectModel *effectModel)
 {
-    struct P *model;
+    EffectModelData *model;
     struct Mat4 matrix;
     if (!effectModel)
         return;
-    model = (P *)effectModel->model;
-    if (!model->data)
+    model = (EffectModelData *)effectModel->model;
+    if (!model->model.data)
         return;
     Vfpu_Mat4Identity(&matrix);
-    Mat4_ScaleRow0(&matrix, &matrix, model->scaleX);
-    Mat4_ScaleRow1(&matrix, &matrix, model->scaleY);
-    Mat4_ScaleRow2(&matrix, &matrix, model->scaleZ);
+    Mat4_ScaleRow0(&matrix, &matrix, model->scale.x);
+    Mat4_ScaleRow1(&matrix, &matrix, model->scale.y);
+    Mat4_ScaleRow2(&matrix, &matrix, model->scale.z);
     Vfpu_Mat4Mul(&matrix, &model->rotation, &matrix);
     matrix.m[12] = 0;
     matrix.m[13] = 0;
     matrix.m[14] = 0;
     matrix.m[15] = 1.0f;
-    Vfpu_Mat4Translate(model->world, &matrix, model->translation);
-    Model_UpdateTweens((Model *)model);
-    Model_UpdateAnims((Model *)model);
+    Vfpu_Mat4Translate(&model->model.matrix, &matrix, &model->model.position);
+    Model_UpdateTweens(&model->model);
+    Model_UpdateAnims(&model->model);
 }
 
 void EffectModel_Draw(EffectModel *effectModel)

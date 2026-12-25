@@ -22,13 +22,13 @@ struct ModelBase {
     ModelBase() { Model_Ctor(this); }
 };
 
-struct Model : ModelBase {
+struct EffectModelObj : ModelBase {
     Vec4 v230;
     Mat4V m240;
     Vec3 v280;
     int size;
 
-    Model() : v230(), m240(), v280() { flags |= 0x800; }
+    EffectModelObj() : v230(), m240(), v280() { flags |= 0x800; }
 };
 
 inline void *operator new(unsigned int, void *p)
@@ -36,21 +36,21 @@ inline void *operator new(unsigned int, void *p)
     return p;
 }
 
-inline Model *NewModel()
+inline EffectModelObj *NewModel()
 {
-    Model *model = 0;
-    void *mem = Heap_NewOrFail(Heap_Get(3), sizeof(Model), 0x23, 0x10, D_08A1F760, 0x9D);
+    EffectModelObj *model = 0;
+    void *mem = Heap_NewOrFail(Heap_Get(3), sizeof(EffectModelObj), 0x23, 0x10, D_08A1F760, 0x9D);
     if (mem)
-        model = new (mem) Model;
+        model = new (mem) EffectModelObj;
     return model;
 }
 
-inline Model *NewTaggedModel()
+inline EffectModelObj *NewTaggedModel()
 {
-    Model *model = 0;
-    void *mem = Heap_NewTaggedOrFail(Heap_Get(3), sizeof(Model), 0x23, 0x10, D_08A1F760, 0x9E);
+    EffectModelObj *model = 0;
+    void *mem = Heap_NewTaggedOrFail(Heap_Get(3), sizeof(EffectModelObj), 0x23, 0x10, D_08A1F760, 0x9E);
     if (mem)
-        model = new (mem) Model;
+        model = new (mem) EffectModelObj;
     return model;
 }
 
@@ -64,7 +64,7 @@ EffectModel *EffectModel_New(EffectModel *effectModel, void *data, int size, uns
         effectModel->visible = 0;
         effectModel->isClone = 0;
     }
-    Model *model;
+    EffectModelObj *model;
     if (tagged)
         model = NewTaggedModel();
     else
@@ -72,8 +72,8 @@ EffectModel *EffectModel_New(EffectModel *effectModel, void *data, int size, uns
     if (model) {
         model->flags |= 0x800;
         model->data = data;
-        Model_Relocate(model);
-        Model_CreateInstanceData(model, tagged);
+        Model_Relocate((Model *)model);
+        Model_CreateInstanceData((Model *)model, tagged);
         model->size = size;
         sceKernelDcacheWritebackRange(model->data, size);
         effectModel->model = model;

@@ -1,7 +1,16 @@
 #ifndef GAME_EFFECT_MODEL_H
 #define GAME_EFFECT_MODEL_H
 
+#include "game/model.h"
 #include "game/vec.h"
+
+typedef struct EffectModelData {
+    Model model;
+    Vec4 v230;
+    Mat4 rotation;
+    Vec3 scale;
+    int size;
+} EffectModelData;
 
 typedef struct EffectModel {
     unsigned char visible;

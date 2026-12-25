@@ -1,3 +1,4 @@
+#include "game/effect.h"
 #include "game/effect_camera_funcs.h"
 #include "game/effect_context_funcs.h"
 #include "game/effect_context_globals.h"
@@ -14,14 +15,14 @@ void EffectContext_SetEffect(int effect)
 
 void EffectContext_UpdateInverse(void)
 {
-    Vfpu_Mat4InverseRigid((Mat4A *)&g_EffectContext.inverse, (Mat4A *)((char *)g_EffectContext.effect + 0x10));
+    Vfpu_Mat4InverseRigid((Mat4A *)&g_EffectContext.inverse, (Mat4A *)&((Effect *)g_EffectContext.effect)->world);
 }
 
 void EffectContext_UpdateWorldView(void)
 {
     char buf[0x40];
     void *view = EffectCamera_GetView(buf);
-    Vfpu_Mat4Mul(&g_EffectContext.worldView, view, (char *)g_EffectContext.effect + 0x10);
+    Vfpu_Mat4Mul(&g_EffectContext.worldView, view, &((Effect *)g_EffectContext.effect)->world);
 }
 
 void EffectContext_BeginUpdateStub(void)
@@ -144,22 +145,22 @@ void EffectContext_ClearCounters(void)
 
 void *EffectContext_GetInverseView(void)
 {
-    return ((char *)&g_EffectContext);
+    return &g_EffectContext.view;
 }
 
 void *EffectContext_GetWorldView(void)
 {
-    return (((unsigned char *)&g_EffectContext)) + 0x40;
+    return &g_EffectContext.rotation;
 }
 
 void *EffectContext_GetRotX(void)
 {
-    return 0x80 + (((unsigned char *)&g_EffectContext));
+    return &g_EffectContext.rotX;
 }
 
 void *EffectContext_GetRotY(void)
 {
-    return (((char *)&g_EffectContext)) - -0xC0;
+    return &g_EffectContext.rotY;
 }
 
 int EffectContext_GetEffect(void)

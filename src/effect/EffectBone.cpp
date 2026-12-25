@@ -1,5 +1,6 @@
 #include "game/actor_funcs.h"
 #include "game/bone_model.h"
+#include "game/effect.h"
 #include "game/effect_bone_funcs.h"
 #include "game/effect_funcs.h"
 #include "game/vfpu_funcs.h"
@@ -56,48 +57,33 @@ int EffectBone_FollowActor(BoneModel *model)
     return result;
 }
 
-struct Mat {
-    int m[16];
-};
-
 int EffectBone_Follow(void *target)
 {
     int one = 1;
     if (target) {
-        Mat copy;
-        Mat result;
-        EffectBone_GetMatrix((Mat4 *)&result, (BoneModel *)target);
+        Mat4 copy;
+        Mat4 result;
+        EffectBone_GetMatrix(&result, (BoneModel *)target);
         copy = result;
         Effect_SetMatrix((Effect *)target, &copy);
     }
     return one;
 }
 
-struct Matrix {
-    int elements[16];
-};
-
-struct Target {
-    char pad[0x90];
-    short state;
-    char gap[0x62];
-    unsigned short flags;
-};
-
 int EffectBone_Place(Target *target)
 {
     int one = 1;
-    if (target && !(target->flags & 1)) {
-        Matrix copy;
-        Matrix result;
-        EffectBone_GetTranslation((Mat4 *)&result, (BoneModel *)target);
+    if (target && !(((Effect *)target)->fF4 & 1)) {
+        Mat4 copy;
+        Mat4 result;
+        EffectBone_GetTranslation(&result, (BoneModel *)target);
         copy = result;
         Effect_SetMatrix((Effect *)target, &copy);
 
-        short state = target->state;
-        target->state = state | 0x40;
-        unsigned short flags = target->flags;
-        target->flags = flags | 1;
+        short state = ((Effect *)target)->flags;
+        ((Effect *)target)->flags = state | 0x40;
+        unsigned short flags = ((Effect *)target)->fF4;
+        ((Effect *)target)->fF4 = flags | 1;
     }
     return one;
 }

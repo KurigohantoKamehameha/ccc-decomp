@@ -41,7 +41,7 @@ typedef struct Effect {
     int drawArg;
     int bone;
     void *target;
-    short fF4;
+    unsigned short fF4;
     unsigned short callbackFlags;
     int skeleton;
     int fFC;

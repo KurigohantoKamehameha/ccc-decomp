@@ -1,31 +1,23 @@
+#include "game/effect_track.h"
 #include "game/emitter_pool_funcs.h"
 #include "game/emitter_funcs.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-float EffectTrack_GetMaxLife(void *track)
+float EffectTrack_GetMaxLife(void *trackArg)
 {
-    float life;
-    float maxLife;
-    int emitter;
+    EffectTrack *track = (EffectTrack *)trackArg;
+    float maxLife = 0.0f;
     int index;
-    void *cursor;
-
-    maxLife = 0.0f;
-    index = 0;
-    cursor = track;
-    do {
-        emitter = EmitterPool_Get(((*(short *)((char *)cursor + 8))));
+    for (index = 0; index < 0x20; index++) {
+        int emitter = EmitterPool_Get(track->emitterIds[index]);
         if (emitter != 0) {
-            life = Emitter_GetMaxLife(emitter);
-            if (!(life <= maxLife)) {
+            float life = Emitter_GetMaxLife(emitter);
+            if (!(life <= maxLife))
                 maxLife = life;
-            }
         }
-        index += 1;
-        cursor += 2;
-    } while (index < 0x20);
+    }
     return maxLife;
 }
 

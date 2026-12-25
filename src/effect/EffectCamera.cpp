@@ -37,7 +37,7 @@ void *EffectCamera_GetView(void *out)
     if (!out || !g_Camera) {
         return 0;
     }
-    Mat4 *view = (Mat4 *)Camera_GetView((Camera *)((char *)g_Camera + 80));
+    Mat4 *view = (Mat4 *)Camera_GetView(&g_Camera->camera);
     ((Mat4 *)out)->m[0] = view->m[0];
     ((Mat4 *)out)->m[1] = view->m[1];
     ((Mat4 *)out)->m[2] = view->m[2];
