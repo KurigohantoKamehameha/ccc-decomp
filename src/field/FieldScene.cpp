@@ -60,8 +60,11 @@
 #include "game/select_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/sound_globals.h"
+#include "game/stl.h"
 #include "game/story_flags.h"
 #include "game/task_funcs.h"
+#include "game/task_globals.h"
+#include "game/task_internal.h"
 #include "game/tex_bank_funcs.h"
 #include "game/treasure_funcs.h"
 #include "game/ui_funcs.h"
@@ -86,7 +89,7 @@ bool FieldScene_Create(unsigned char skipNext)
             scene = p;
         }
         g_FieldScene = scene;
-        FieldScene_Init(g_FieldScene);
+        FieldScene_Init((Task *)g_FieldScene);
         Field_SetSkipNext(skipNext);
     }
     return g_FieldScene != 0;
@@ -432,6 +435,29 @@ static inline bool PadPressed(int index)
 static inline bool HasFlag80(FieldScene *field)
 {
     return (field->flags & 0x80) != 0;
+}
+
+void FieldScene_Init(Task *task)
+{
+    Choice_Open();
+    Select_Open();
+    Bpt_Create();
+    ((FieldScene *)task)->pointTable = 0;
+    ((FieldScene *)task)->pointNames = 0;
+    BgField_Create();
+    FieldTrigger_Init();
+    FieldAsset_InitCollisions();
+    FieldAsset_DestroyProps();
+    Treasure_Init();
+    Dialog_Create();
+    Backlog_Create();
+    ScreenFx_Reset();
+    Chara_InitCommon();
+    for (int i = 0; i < (int)task->children.size(); i++)
+        Task_SetEnabled((Task *)Task_GetChild(task, i), 0);
+    ((FieldScene *)task)->f1EC = 0;
+    Task_AddChild((Task *)g_RootTask, task);
+    Task_SetPriority(task, 3);
 }
 
 void FieldScene_Update(Field *fieldArg)

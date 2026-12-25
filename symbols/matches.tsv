@@ -2784,6 +2784,7 @@ src/field/BgField.cpp	0896182C	SNC 1.2.7503.0	-O2 CPP
 src/field/BgField.cpp	089620A8	SNC 1.2.7503.0	-O2 CPP
 src/field/BgField.cpp	08962110	SNC 1.2.7503.0	-O2 CPP
 src/field/BgField.cpp	08962558	SNC 1.2.7503.0	-O2 CPP
+src/field/BgField.cpp	08965288	SNC 1.2.7503.0	-O2 CPP
 src/field/BgFieldCurrent.cpp	08961568	SNC 1.2.7503.0	-O2 CPP
 src/field/BgFieldCurrent.cpp	089615A8	SNC 1.2.7503.0	-O2 CPP
 src/field/BgFieldCurrent.cpp	089615D8	SNC 1.2.7503.0	-O2 CPP
@@ -2871,7 +2872,6 @@ src/field/BgFieldModels.cpp	08963640	SNC 1.2.7503.0	-O3 CPP
 src/field/BgFieldModels.cpp	08963A2C	SNC 1.2.7503.0	-O3 CPP
 src/field/BgFieldModels.cpp	08964070	SNC 1.2.7503.0	-O3 CPP
 src/field/BgFieldModels.cpp	089650B4	SNC 1.2.7503.0	-O3 CPP
-src/field/BgField_LoadParts.cpp	08965288	SNC 1.2.7503.0	-O2 CPP
 src/field/BgModelList.cpp	089A6670	SNC 1.2.7503.0	-O2 CPP
 src/field/BgModelList.cpp	089A6794	SNC 1.2.7503.0	-O2 CPP
 src/field/BgPartLists.cpp	089610A8	SNC 1.2.7503.0	-O2 CPP
@@ -2915,6 +2915,7 @@ src/field/Field.cpp	08959360	SNC 1.2.7503.0	-O2 CPP
 src/field/Field.cpp	089593AC	SNC 1.2.7503.0	-O2 CPP
 src/field/Field.cpp	089594B8	SNC 1.2.7503.0	-O2 CPP
 src/field/Field.cpp	089596B4	SNC 1.2.7503.0	-O2 CPP
+src/field/Field.cpp	089596D8	SNC 1.2.7503.0	-O2 CPP
 src/field/Field.cpp	0895BCFC	SNC 1.2.7503.0	-O2 CPP
 src/field/Field.cpp	0895CB74	SNC 1.2.7503.0	-O2 CPP
 src/field/Field.cpp	0895CBDC	SNC 1.2.7503.0	-O2 CPP
@@ -2938,6 +2939,7 @@ src/field/Field.cpp	08966278	SNC 1.2.7503.0	-O2 CPP
 src/field/Field.cpp	089662E4	SNC 1.2.7503.0	-O2 CPP
 src/field/Field.cpp	08966394	SNC 1.2.7503.0	-O2 CPP
 src/field/Field.cpp	08966590	SNC 1.2.7503.0	-O2 CPP
+src/field/Field.cpp	089665B4	SNC 1.2.7503.0	-O2 CPP
 src/field/Field.cpp	08967518	SNC 1.2.7503.0	-O2 CPP
 src/field/Field.cpp	08967710	SNC 1.2.7503.0	-O2 CPP
 src/field/Field.cpp	089681A0	SNC 1.2.7503.0	-O2 CPP
@@ -3188,12 +3190,12 @@ src/field/FieldScene.cpp	08967FA0	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldScene.cpp	08968034	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldScene.cpp	0896803C	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldScene.cpp	08968058	SNC 1.2.7503.0	-O2 CPP
+src/field/FieldScene.cpp	08968060	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldScene.cpp	08968A94	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldScene.cpp	08969034	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldScene.cpp	0896973C	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldScene.cpp	08969A04	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldScene.cpp	0899FCD8	SNC 1.2.7503.0	-O2 CPP
-src/field/FieldScene_Init.cpp	08968060	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldScreen.cpp	0895BDAC	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldScreen.cpp	0895BDF0	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldScreen.cpp	0895BDFC	SNC 1.2.7503.0	-O2 CPP
@@ -3203,8 +3205,8 @@ src/field/FieldScreen.cpp	0895BF3C	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldScreen.cpp	0895BFAC	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldScreen.cpp	0895C0C0	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldScreen.cpp	0895C154	SNC 1.2.7503.0	-O2 CPP
+src/field/FieldScreen.cpp	0895C2C4	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldScreen.cpp	0895C474	SNC 1.2.7503.0	-O2 CPP
-src/field/FieldScreen_SaveOrRestore.cpp	0895C2C4	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldSettings.cpp	0895BD24	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldSettings.cpp	0895BD80	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldSettings.cpp	0895CADC	SNC 1.2.7503.0	-O2 CPP
@@ -3260,8 +3262,6 @@ src/field/FieldTrigger.cpp	0895BCAC	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldUi.cpp	0896A768	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldUi.cpp	0896A7FC	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldUi.cpp	0896A864	SNC 1.2.7503.0	-O2 CPP
-src/field/Field_LoadLevelData.cpp	089596D8	SNC 1.2.7503.0	-O2 CPP
-src/field/Field_LoadResident.cpp	089665B4	SNC 1.2.7503.0	-O2 CPP
 src/field/FlowState.cpp	089A5A8C	SNC 1.2.7503.0	-O2 CPP
 src/field/FlowState.cpp	089A5AC0	SNC 1.2.7503.0	-O2 CPP
 src/field/FlowState.cpp	089A5AC8	SNC 1.2.7503.0	-O2 CPP

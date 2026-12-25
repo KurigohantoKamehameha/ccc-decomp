@@ -5,6 +5,7 @@ typedef struct Actor Actor;
 typedef struct BattleParam BattleParam;
 typedef struct Field Field;
 typedef struct FieldScene FieldScene;
+typedef struct Task Task;
 typedef struct Scene Scene;
 
 #ifdef __cplusplus
@@ -23,7 +24,7 @@ int FieldScene_FindPoint(FieldScene *fieldScene, char *name);
 int FieldScene_GetAreaId(FieldScene *fieldScene);
 unsigned int *FieldScene_GetPoint(int param_1, int param_2, unsigned int *param_3);
 int FieldScene_HasNoFade(FieldScene *fieldScene);
-void FieldScene_Init(FieldScene *fieldScene);
+void FieldScene_Init(Task *task);
 int FieldScene_IsClosed(int arg0);
 int FieldScene_IsOpen(void *arg0);
 void FieldScene_Load(Scene *s, int id);

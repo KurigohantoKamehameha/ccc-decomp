@@ -27,6 +27,7 @@
 #include "game/level_globals.h"
 #include "game/libc_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/named_id.h"
 #include "game/objective_timer_funcs.h"
 #include "game/objective_timer_globals.h"
 #include "game/pak_funcs.h"
@@ -192,8 +193,8 @@ void Field_ReleaseLevelData(void)
         }
         g_LevelEffects.data = 0;
     }
-    if (((void *)g_LevelFile)) {
-        File_Free(((void *)g_LevelFile));
+    if (g_LevelFile) {
+        File_Free(g_LevelFile);
         g_LevelFile = 0;
     }
     g_LevelRequested = 0;
@@ -203,6 +204,90 @@ void Field_ReleaseLevel(void)
 {
     Field_ReleaseLevelData();
     Field_ReleaseLevelPak();
+}
+
+struct FieldPackInit : FieldPack {
+    FieldPackInit()
+    {
+        id = -1;
+        pack = 0;
+    }
+};
+
+inline void *operator new(unsigned int size)
+{
+    return Mem_New(size);
+}
+
+inline void *operator new[](unsigned int size)
+{
+    return Mem_NewArray(size);
+}
+
+void Field_LoadLevelData(void)
+{
+    char buf[0x100];
+    BgField *bg = (BgField *)BgField_Get();
+    if (!bg)
+        return;
+    int lvl = ((FieldScene *)Field_Get())->areaId;
+    int isSub = 0;
+    int id;
+    if (Area_IsDungeon(lvl) || Area_UsesDungeonPaks(lvl)) {
+        id = bg->dungeonLevel;
+        isSub = 1;
+    } else {
+        id = bg->fieldLevel;
+    }
+    if (id == -1)
+        return;
+    memset(buf, 0, 0xFF);
+    if (isSub) {
+        sprintf(buf, "field_new/cmn/dungeon_level_%02d.bin", id);
+    } else {
+        sprintf(buf, "field_new/cmn/school_area_%02d.bin", id);
+    }
+    g_LevelFile = (FieldFileList *)File_Load(buf, 0, 0, -1, 0, 0);
+    if (!g_LevelFile)
+        return;
+    FieldFileEntry *entries = g_LevelFile->entries;
+    FieldFileEntry *entry = entries;
+    for (int i = 0; i < g_LevelFile->count; i++, entry++) {
+        if (!entry)
+            continue;
+        switch (entry->type) {
+        case 2:
+            g_LevelSoundBanks.count++;
+            break;
+        case 0:
+            g_LevelEffects.count++;
+            break;
+        }
+    }
+    entry = entries;
+    if (g_LevelSoundBanks.count > 0) {
+        g_LevelSoundBanks.items = new SoundBankRef *[g_LevelSoundBanks.count];
+        memset(g_LevelSoundBanks.items, 0, g_LevelSoundBanks.count * 4);
+    }
+    if (g_LevelEffects.count > 0) {
+        g_LevelEffects.data = new FieldPack *[g_LevelEffects.count];
+        memset(g_LevelEffects.data, 0, g_LevelEffects.count * 4);
+    }
+    int idx = 0;
+    for (int i = 0; i < g_LevelFile->count; i++, entry++) {
+        if (!entry)
+            continue;
+        switch (entry->type) {
+        case 0:
+            g_LevelEffects.data[idx] = new FieldPackInit;
+            g_LevelEffects.data[idx]->pack = File_Load(entry->name, 0, 0, -1, 0, 0);
+            EffectSystem_AddPack((int)g_LevelEffects.data[idx]->pack, 1, 0);
+            idx++;
+            break;
+        case 1:
+            break;
+        }
+    }
 }
 
 int Field_LoadTexture(int id, int name)
@@ -615,6 +700,98 @@ void Field_ReleaseResident(void)
 {
     Field_ReleaseResidentData();
     Field_ReleaseResidentPak();
+}
+
+struct ResidentSoundBank : SoundBankRef {
+    ResidentSoundBank() { id = -1; }
+
+    void Load(int);
+};
+
+inline void ResidentSoundBank::Load(int bankId)
+{
+    Sound_LoadBank(g_Sound, bankId);
+    id = bankId;
+}
+
+inline int FindBank(const char *name)
+{
+    NamedId table[2];
+    table[0].name = "sound/se/zako";
+    table[0].id = 0x3E;
+    table[1].name = "sound/se/es_school";
+    table[1].id = 5;
+    int id = -1;
+    for (unsigned int i = 0; i < 2; i++) {
+        if (!strcmp(table[i].name, name)) {
+            id = table[i].id;
+            break;
+        }
+    }
+    return id;
+}
+
+void Field_LoadResident(void)
+{
+    BgField *bgField = (BgField *)BgField_Get();
+    if (!bgField)
+        return;
+    char path[0x100];
+    int kind = bgField->residentKind;
+    memset(path, 0, 0xFF);
+    if (kind == 1) {
+        sprintf(path, "field_new/cmn/dungeon_resident.bin");
+    } else {
+        sprintf(path, "field_new/cmn/school_resident.bin");
+    }
+    g_ResidentFile = (FieldFileList *)File_Load(path, 0, 0, -1, 0, 0);
+    if (!g_ResidentFile)
+        return;
+    FieldFileEntry *entries = g_ResidentFile->entries;
+    FieldFileEntry *entry = entries;
+    for (int i = 0; i < g_ResidentFile->count; i++, entry++) {
+        if (!entry)
+            continue;
+        switch (entry->type) {
+        case 2:
+            g_ResidentSoundBanks.count++;
+            break;
+        case 0:
+            g_ResidentEffects.count++;
+            break;
+        }
+    }
+    entry = entries;
+    if (g_ResidentSoundBanks.count > 0) {
+        g_ResidentSoundBanks.items = new SoundBankRef *[g_ResidentSoundBanks.count];
+        memset(g_ResidentSoundBanks.items, 0, g_ResidentSoundBanks.count * 4);
+    }
+    if (g_ResidentEffects.count > 0) {
+        g_ResidentEffects.data = new FieldPack *[g_ResidentEffects.count];
+        memset(g_ResidentEffects.data, 0, g_ResidentEffects.count * 4);
+    }
+    int effectIndex = 0, soundIndex = 0;
+    for (int i = 0; i < g_ResidentFile->count; i++, entry++) {
+        if (!entry)
+            continue;
+        switch (entry->type) {
+        case 2: {
+            ResidentSoundBank *sound = new ResidentSoundBank;
+            if (sound) {
+                sound->Load(FindBank(entry->name));
+                g_ResidentSoundBanks.items[soundIndex] = sound;
+                soundIndex++;
+            }
+            break;
+        }
+        case 0:
+            g_ResidentEffects.data[effectIndex] = new FieldPackInit;
+            g_ResidentEffects.data[effectIndex]->pack = File_Load(entry->name, 0, 0, -1, 0, 0);
+            EffectSystem_AddPack((int)g_ResidentEffects.data[effectIndex]->pack, 1, 0);
+            effectIndex++;
+            break;
+        }
+    }
 }
 
 void Field_PlayEncounterEffectStub(void *arg0, int arg1)

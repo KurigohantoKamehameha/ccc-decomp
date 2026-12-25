@@ -3,7 +3,7 @@
 
 typedef struct Atrac Atrac;
 typedef struct Sound Sound;
-typedef struct SoundBankList SoundBankList;
+typedef struct LoadedBankList LoadedBankList;
 typedef struct Vec3 Vec3;
 
 #ifdef __cplusplus
@@ -49,7 +49,7 @@ void Sound_StopNote(int id, int n);
 void Sound_StopStream(Sound *s);
 void Sound_StopVoice(Sound *sound, int i, int n);
 void Sound_StopVoiceById(int arg0, int arg1, int arg2);
-int Sound_UnloadBank(SoundBankList *banks, int id);
+int Sound_UnloadBank(LoadedBankList *banks, int id);
 void Sound_Update(Sound *s);
 void Sound_UpdateQueuedSe(Sound *o);
 void Sound_UpdateSePos(Sound *mgr, int h, const Vec3 *pos, float near, float far, float volNear, float volFar);

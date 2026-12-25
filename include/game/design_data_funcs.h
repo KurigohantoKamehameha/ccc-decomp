@@ -18,7 +18,7 @@ DesignMarker *DesignData_GetMarker(DesignData *designData, int i);
 int DesignData_GetMarkerCount(DesignData *designData);
 DesignModel *DesignData_GetModel(DesignData *designData, int i);
 int DesignData_GetModelCount(DesignData *designData);
-int DesignData_GetModelFlags(DesignData *designData, int i);
+short DesignData_GetModelFlags(DesignData *designData, int i);
 int DesignData_GetModelInstances(DesignData *designData, int i);
 DesignPart *DesignData_GetPart(DesignData *designData, int i);
 int DesignData_GetPartCount(DesignData *designData);

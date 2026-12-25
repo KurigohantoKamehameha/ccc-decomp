@@ -55,7 +55,7 @@ int DesignData_GetModelInstances(DesignData *designData, int index)
     return 0;
 }
 
-int DesignData_GetModelFlags(DesignData *designData, int index)
+short DesignData_GetModelFlags(DesignData *designData, int index)
 {
     if (index < designData->modelCount)
         return designData->models[index].flags;

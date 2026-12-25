@@ -204,7 +204,7 @@ int Sound_FreeBank(Sound *sound, int id)
     if (sound->banks[id] == -1)
         return 1;
     Sound_StopBank(sound, id);
-    int result = Sound_UnloadBank((SoundBankList *)sound, sound->banks[id]);
+    int result = Sound_UnloadBank((LoadedBankList *)sound, sound->banks[id]);
     if (result)
         sound->banks[id] = -1;
     return result;
@@ -818,11 +818,11 @@ void Sound_ApplyStreamVolume(Sound *sound, int channel, int volume)
     }
 }
 
-struct SoundBankList {
+struct LoadedBankList {
     List<SoundBankEntry *> list;
 };
 
-int Sound_UnloadBank(SoundBankList *banks, int id)
+int Sound_UnloadBank(LoadedBankList *banks, int id)
 {
     if (!banks->list.size())
         return 0;

@@ -36,5 +36,5 @@ void FieldSettings_Dtor(void *settings, int flags)
 
 void FieldSettings_InitStatic(void)
 {
-    FieldSettings_Ctor(g_SavedFieldState);
+    FieldSettings_Ctor(&g_SavedFieldState);
 }
