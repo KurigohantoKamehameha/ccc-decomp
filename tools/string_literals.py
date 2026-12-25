@@ -15,7 +15,7 @@ import lm
 import lmrun
 import matches
 
-RODATA = (0x08A1C000, 0x08A40000)
+RODATA = (0x089A76A0, 0x08A27430)
 DECL = re.compile(r'(?m)^(?:extern )?(?:"C" )?(?:const )?(?:unsigned )?char \*?D_[0-9A-F]{8}[^;\n]*;\n')
 
 

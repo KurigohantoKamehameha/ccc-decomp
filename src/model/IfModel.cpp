@@ -17,9 +17,6 @@
 #include "game/vec.h"
 
 extern "C" {
-extern char D_089BD6A0[1];
-extern char D_089BD6BC[1];
-extern char D_089BD6D8[1];
 extern char s_pack_s[1], s_pack_s_pak[1];
 extern const char s_interface_ifmodel_s_txb[1], s_interface_ifmodel_s_dat[1], s_interface_ifmodel_s_mob[1];
 }
@@ -232,13 +229,13 @@ void IfModel_LoadAssets2(void *model)
     pos = v;
     Path_StripExt(o->name, name);
     Path_GetFileName(name, name);
-    sprintf(path, D_089BD6A0, name);
+    sprintf(path, "interface/ifmodel/%s.txb", name);
     TexBank_Load(path, o->bank, 0);
     memset(path, 0, 0xFF);
-    sprintf(path, D_089BD6BC, name);
+    sprintf(path, "interface/ifmodel/%s.dat", name);
     LayoutRes_Load(path, o->layoutId, (void *)1);
     memset(path, 0, 0xFF);
-    sprintf(path, D_089BD6D8, name);
+    sprintf(path, "interface/ifmodel/%s.mob", name);
     ResTable_Add(path, o->resId);
     Mob_MoveRootParts((Script *)(void *)LayoutRes_Get(o->layoutId, 1), (const Vec3A *)pos);
     Mob_SetFrame((Script *)(void *)LayoutRes_Get(o->layoutId, 1), o->bank);

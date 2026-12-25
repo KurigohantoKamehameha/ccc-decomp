@@ -19,13 +19,9 @@
 #include "game/stl.h"
 
 extern "C" {
-extern char D_089BE864[];
 extern int sceKernelCreateThread(const char *, int (*)(unsigned int, void *), int, int, unsigned int, void *);
 extern int sceKernelStartThread(int, unsigned int, void *);
 int func_0899B6F8(int);
-extern char D_089BE8AC[1];
-extern char D_08A1BF94[1];
-extern char D_08A1BF9C[1];
 }
 
 int Sound_GetAt3State(int channel)
@@ -46,7 +42,7 @@ int Sound_PlayAt3(Atrac *atrac)
     g_At3Positions[atrac->channel] = 0;
     atrac->memFile = (int)ObjFile_FindDataByName((const char *)atrac->name, 0, &atrac->memFileSize);
     g_At3Threads[atrac->channel] =
-        sceKernelCreateThread(D_089BE864, (int (*)(unsigned int, void *))Atrac_Decode, 0x10, 0x10000, 0, 0);
+        sceKernelCreateThread("ATRAC3 play thread", (int (*)(unsigned int, void *))Atrac_Decode, 0x10, 0x10000, 0, 0);
     if (g_At3Threads[atrac->channel] < 0)
         return -1;
     if (sceKernelStartThread(g_At3Threads[atrac->channel], 0x40, atrac)) {
@@ -104,7 +100,8 @@ int Sound_StartThread(void)
     int id;
     SeVoices *voices;
     g_SeVoiceThreadRunning = 1;
-    created = sceKernelCreateThread(D_089BE8AC, (int (*)(unsigned int, void *))SeVoice_ThreadMain, 0x11, 0x1000, 0, 0);
+    created =
+        sceKernelCreateThread("sndp_Thread", (int (*)(unsigned int, void *))SeVoice_ThreadMain, 0x11, 0x1000, 0, 0);
     voices = (SeVoices *)g_SeVoices;
     voices->thread = created;
     if (voices->thread < 0) {
@@ -541,9 +538,9 @@ int Sound_LoadPbd(Sound *sound, const char *basePath)
     LoadPbdSnd *loadPbdSnd = (LoadPbdSnd *)sound;
     char headerPath[256], bodyPath[256];
     strcpy(headerPath, basePath);
-    strcat(headerPath, D_08A1BF94);
+    strcat(headerPath, ".phd");
     strcpy(bodyPath, basePath);
-    strcat(bodyPath, D_08A1BF9C);
+    strcat(bodyPath, ".pbd");
     P *bank = (P *)Mem_New(0x14);
     bank->header = Sound_LoadFile(loadPbdSnd, headerPath);
     bank->body = Sound_LoadFile(loadPbdSnd, bodyPath);

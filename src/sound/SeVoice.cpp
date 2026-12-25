@@ -11,7 +11,6 @@ extern "C" {
 int func_0899A054(int, int);
 int func_08999EF8(int, int);
 int func_0899B548(int);
-extern const char D_089BE878[1];
 int func_0899ADCC(void);
 extern int func_0899AF00(int);
 int func_0899B81C(...);
@@ -37,7 +36,7 @@ struct EffectParam {
 inline void *New(unsigned size, int align)
 {
     unsigned n = size;
-    return Heap_NewOrFail(Heap_Get(0), n, 2, align, D_089BE878, 0x9D);
+    return Heap_NewOrFail(Heap_Get(0), n, 2, align, HEAP_FILE, 0x9D);
 }
 
 int SeVoice_Init(void)

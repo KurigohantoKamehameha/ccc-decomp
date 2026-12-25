@@ -3,14 +3,13 @@
 #include "game/heap_funcs.h"
 
 extern "C" {
-extern const char D_089BE830[1];
 int sceKernelWaitThreadEnd(int, int);
 }
 
 inline void *New(unsigned size, int align)
 {
     unsigned n = size;
-    return Heap_NewOrFail(Heap_Get(0), n, 2, align, D_089BE830, 0x9D);
+    return Heap_NewOrFail(Heap_Get(0), n, 2, align, HEAP_FILE, 0x9D);
 }
 
 int At3_Init(void)
