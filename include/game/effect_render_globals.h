@@ -10,7 +10,7 @@ extern EffectRenderContext g_EffectRenderContext;
 extern int g_EffectLastKind;
 extern unsigned int g_EffectLastBlend;
 extern int D_08AF08B0;
-extern char g_EffectLastDepthTest[];
+extern unsigned int g_EffectLastDepthTest;
 #ifdef __cplusplus
 }
 #endif

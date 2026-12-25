@@ -209,3 +209,11 @@ char *FieldModel_New(char *name, int n, short flags, unsigned int fl, float f)
     }
     return (char *)fieldModel;
 }
+
+void FieldModel_SetLoop(FieldModel *model, int loop)
+{
+    for (int i = 0; i < model->modelCount; i++) {
+        FieldModelInstance *instance = &model->models[i];
+        instance->model.loop = loop != 0;
+    }
+}

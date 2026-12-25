@@ -75,7 +75,7 @@ void FieldObj_SetRadiusByName(const char *name, float v);
 void FieldObj_SetSwitch(int id, int on);
 void FieldObj_SetTakenFlag(FieldObj *fieldObj);
 void FieldObj_StartDarken(FieldObj *fieldObj, int a);
-void FieldObj_StartMove(FieldObj *fieldObj, Vec3W *v, int x);
+void FieldObj_StartMove(FieldObj *fieldObj, Pos3W target, int duration);
 void FieldObj_StartRestoreColor(FieldObj *fieldObj, int a);
 void FieldObj_ToggleChocolate(int id, int on);
 void FieldObj_ToggleJinakoDoor(int n0, int zz22);

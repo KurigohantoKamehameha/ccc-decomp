@@ -32,7 +32,7 @@ void EffectRender_ResetColor(void)
 
 int EffectRender_ResetDepth(void)
 {
-    int result = (int)sceVfpuMemset((unsigned char *)(&g_EffectLastDepthTest), -1, 0x4);
+    int result = (int)sceVfpuMemset((unsigned char *)&g_EffectLastDepthTest, -1, 0x4);
     D_08AF08B0 = 0;
     return result;
 }
@@ -135,4 +135,15 @@ void EffectRender_End(void)
     sceGuSetMatrix(1, (const void *)view);
     g_EffectSystem = g_EffectSystem & 0xfffffffd;
     sceGuSetAllStatus((void *)g_EffectSavedGuState);
+}
+
+void EffectRender_SetDepthTest(Particle *particle, unsigned int depthTest)
+{
+    if (depthTest != g_EffectLastDepthTest) {
+        if (depthTest)
+            sceGuDepthFunc(1);
+        else
+            sceGuDepthFunc(7);
+        g_EffectLastDepthTest = depthTest;
+    }
 }

@@ -65,7 +65,7 @@ void SystemDialog_Draw(void)
 
 void SystemDialog_UpdateDialogs(SystemDialog *systemDialog)
 {
-    SaveDialogTask_UpdateDialog(systemDialog->saveDialog);
+    SaveDialogTask_UpdateDialog((SaveDialogTask *)systemDialog->saveDialog);
     MsgDialogTask_UpdateDialog((MsgDialogTask *)systemDialog->msgDialog);
 }
 
@@ -90,7 +90,7 @@ int SystemDialog_IsBusy(SystemDialog *systemDialog)
     Req req;
     int result = 0;
     int active;
-    if (((SaveDialogTask *)systemDialog->saveDialog)->busy)
+    if (((SaveDialogTask *)systemDialog->saveDialog)->dialog.active)
         result = 1;
     Src *source = ((Src *)systemDialog->msgDialog);
     req.vt = MsgDialog_vtable;

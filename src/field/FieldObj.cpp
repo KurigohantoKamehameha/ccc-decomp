@@ -1222,10 +1222,10 @@ void FieldObj_UpdateMove(FieldObj *fieldObj)
     }
 }
 
-void FieldObj_StartMove(FieldObj *fieldObj, Vec3W *target, int duration)
+void FieldObj_StartMove(FieldObj *fieldObj, Pos3W target, int duration)
 {
     (*(Vec3W *)&fieldObj->moveFrom) = (*(Vec3W *)&fieldObj->position);
-    (*(Vec3W *)&fieldObj->moveTo) = *target;
+    (*(Vec3W *)&fieldObj->moveTo) = *(Vec3W *)&target;
     fieldObj->moveTime = 0;
     fieldObj->moveDuration = duration;
 }
@@ -1891,4 +1891,21 @@ int FieldObj_IsActorInside(FieldObj *fieldObj, Actor *actor)
         }
     }
     return 0;
+}
+
+void FieldObj_MoveByName(const char *name, int id, Pos3W pos, int arg)
+{
+    FieldObjNode *node = 0;
+    FieldObj *fieldObj = 0;
+    int i;
+    for (i = 0; i < 4; i++) {
+        node = &g_FieldObjLists[i]->head;
+        for (node = node->next; node != &g_FieldObjLists[i]->head; node = node->next) {
+            fieldObj = node->obj;
+            if (fieldObj && strcmp(fieldObj->name, name) == 0 && fieldObj->id == id) {
+                FieldObj_StartMove(fieldObj, pos, arg);
+                break;
+            }
+        }
+    }
 }

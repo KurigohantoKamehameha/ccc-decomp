@@ -2,7 +2,26 @@
 #include "game/asset_table_globals.h"
 #include "game/field_model_funcs.h"
 #include "game/file_funcs.h"
+#include "game/libc_funcs.h"
 #include "game/mem_funcs.h"
+
+void AssetTable_Create(int count)
+{
+    unsigned int bytes;
+    if (count > 0) {
+        bytes = count * 4;
+        g_AssetModels = (int *)Mem_NewArray(bytes);
+        if (g_AssetModels) {
+            memset(g_AssetModels, 0, bytes);
+            g_AssetModelCount = count;
+        }
+        g_AssetCollisions = (int *)Mem_NewArray(bytes);
+        if (g_AssetCollisions) {
+            memset(g_AssetCollisions, 0, bytes);
+            g_AssetCollisionCount = count;
+        }
+    }
+}
 
 void AssetTable_SetModel(int model, int index)
 {

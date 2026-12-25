@@ -30,7 +30,7 @@ void FieldScene_Load(Scene *s, int id);
 void FieldScene_Open(FieldScene *fieldScene);
 void FieldScene_OpenCurrent(void);
 void FieldScene_ResetCamera(FieldScene *obj);
-unsigned int FieldScene_RunScript(int param_1, int param_2);
+unsigned int FieldScene_RunScript(FieldScene *scene, int scriptId);
 void FieldScene_RunSubScript(FieldScene *fieldScene);
 void FieldScene_SetBattleParam(FieldScene *scene, BattleParam *param);
 void FieldScene_SetEnabled(FieldScene *self, unsigned char mode, int skip);

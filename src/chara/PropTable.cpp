@@ -84,5 +84,5 @@ void PropTable_SetModelLoop(int p0, int p1)
     if (r0 == 0) {
         return;
     }
-    FieldModel_SetLoop((int *)r0, p1);
+    FieldModel_SetLoop((FieldModel *)r0, p1);
 }

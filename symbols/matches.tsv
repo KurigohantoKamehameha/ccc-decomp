@@ -2191,6 +2191,7 @@ src/effect/Effect.cpp	08954BE4	SNC 1.2.7503.0	-O2 CPP
 src/effect/Effect.cpp	08954C00	SNC 1.2.7503.0	-O2 CPP
 src/effect/Effect.cpp	08954C44	SNC 1.2.7503.0	-O2 CPP
 src/effect/Effect.cpp	08954C50	SNC 1.2.7503.0	-O2 CPP
+src/effect/Effect.cpp	08954C9C	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectBone.cpp	0883BB84	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectBone.cpp	0883BD54	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectBone.cpp	0883C25C	SNC 1.2.7503.0	-O2 CPP
@@ -2297,13 +2298,13 @@ src/effect/EffectRender.cpp	089486A0	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectRender.cpp	089486B0	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectRender.cpp	089486D8	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectRender.cpp	08948708	SNC 1.2.7503.0	-O2 CPP
+src/effect/EffectRender.cpp	089497F8	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectRender.cpp	089561D4	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectRender.cpp	089561F0	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectRender.cpp	08956214	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectRender.cpp	08956238	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectRender.cpp	08956A28	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectRender.cpp	08956B50	SNC 1.2.7503.0	-O2 CPP
-src/effect/EffectRender_SetDepthTest.cpp	089497F8	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectScreen.cpp	0894D910	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectScreen.cpp	0894D948	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectScreen.cpp	0894E07C	SNC 1.2.7503.0	-O2 CPP
@@ -2391,7 +2392,6 @@ src/effect/EffectTrackPool.cpp	08955640	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectTrackPool.cpp	0895569C	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectTrackPool.cpp	089556BC	SNC 1.2.7503.0	-O2 CPP
 src/effect/EffectTrack_CreateEmitters.cpp	08954D24	SNC 1.2.7503.0	-O2 CPP
-src/effect/Effect_GetMaxLife.cpp	08954C9C	SNC 1.2.7503.0	-O2
 src/effect/Elem.cpp	08941624	SNC 1.2.7503.0	-O2 CPP
 src/effect/Elem.cpp	08943750	SNC 1.2.7503.0	-O2 CPP
 src/effect/Emitter.cpp	08941040	SNC 1.2.7503.0	-O2 CPP
@@ -3068,6 +3068,7 @@ src/field/FieldMap.cpp	0884AF64	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldMap.cpp	0884B664	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldModel.cpp	088DE38C	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldModel.cpp	088DE3F0	SNC 1.2.7503.0	-O2 CPP
+src/field/FieldModel.cpp	088DE4D0	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldModel.cpp	088DE510	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldModel.cpp	088DE608	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldModel.cpp	088DE69C	SNC 1.2.7503.0	-O2 CPP
@@ -3077,7 +3078,6 @@ src/field/FieldModelInstance.cpp	089A4E68	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldModelInstance.cpp	089A4F34	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldModelSlot.cpp	0899FF58	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldModelSlot.cpp	0899FFC8	SNC 1.2.7503.0	-O2 CPP
-src/field/FieldModel_SetLoop.c	088DE4D0	SNC 1.2.7503.0	-O2
 src/field/FieldObj.cpp	088DB614	SNC 1.2.7503.0	-O3 CPP
 src/field/FieldObj.cpp	088DB688	SNC 1.2.7503.0	-O3 CPP
 src/field/FieldObj.cpp	088DB704	SNC 1.2.7503.0	-O3 CPP
@@ -3101,6 +3101,7 @@ src/field/FieldObj.cpp	088DC7EC	SNC 1.2.7503.0	-O3 CPP
 src/field/FieldObj.cpp	088DC8BC	SNC 1.2.7503.0	-O3 CPP
 src/field/FieldObj.cpp	088DC93C	SNC 1.2.7503.0	-O3 CPP
 src/field/FieldObj.cpp	088DC9E8	SNC 1.2.7503.0	-O3 CPP
+src/field/FieldObj.cpp	088DCA94	SNC 1.2.7503.0	-O3 CPP
 src/field/FieldObj.cpp	088DCBA0	SNC 1.2.7503.0	-O3 CPP
 src/field/FieldObj.cpp	088DCC9C	SNC 1.2.7503.0	-O3 CPP
 src/field/FieldObj.cpp	088DCE14	SNC 1.2.7503.0	-O3 CPP
@@ -3155,7 +3156,6 @@ src/field/FieldObj.cpp	088E043C	SNC 1.2.7503.0	-O3 CPP
 src/field/FieldObj.cpp	088E0800	SNC 1.2.7503.0	-O3 CPP
 src/field/FieldObj.cpp	088E0DB0	SNC 1.2.7503.0	-O3 CPP
 src/field/FieldObj.cpp	08965FD8	SNC 1.2.7503.0	-O3 CPP
-src/field/FieldObj_MoveByName.cpp	088DCA94	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldScene.cpp	0890DA30	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldScene.cpp	08967520	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldScene.cpp	089675A4	SNC 1.2.7503.0	-O2 CPP
@@ -3167,6 +3167,7 @@ src/field/FieldScene.cpp	0896771C	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldScene.cpp	089677BC	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldScene.cpp	08967934	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldScene.cpp	08967978	SNC 1.2.7503.0	-O2 CPP
+src/field/FieldScene.cpp	08967A58	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldScene.cpp	08967AA8	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldScene.cpp	08967AF0	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldScene.cpp	08967CB0	SNC 1.2.7503.0	-O2 CPP
@@ -3185,7 +3186,6 @@ src/field/FieldScene.cpp	08968A94	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldScene.cpp	08969A04	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldScene.cpp	0899FCD8	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldScene_Init.cpp	08968060	SNC 1.2.7503.0	-O2 CPP
-src/field/FieldScene_RunScript.c	08967A58	SNC 1.2.7503.0	-O2
 src/field/FieldScreen.cpp	0895BDAC	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldScreen.cpp	0895BDF0	SNC 1.2.7503.0	-O2 CPP
 src/field/FieldScreen.cpp	0895BDFC	SNC 1.2.7503.0	-O2 CPP
@@ -6250,13 +6250,13 @@ src/sound/Sound_DtorTrap.cpp	08911D30	SNC 1.2.7503.0	-O0 -Xc=cp
 src/sound/Sound_PlayVoice.cpp	089125B0	SNC 1.2.7503.0	-O2 CPP
 src/sound/Sound_UnloadBank.cpp	089133E8	SNC 1.2.7503.0	-O2 CPP
 src/sound/Sound_UpdateSePos.cpp	08912100	SNC 1.2.7503.0	-O2 CPP
+src/system/AssetTable.cpp	089656F4	SNC 1.2.7503.0	-O2 CPP
 src/system/AssetTable.cpp	0896577C	SNC 1.2.7503.0	-O2 CPP
 src/system/AssetTable.cpp	089657A8	SNC 1.2.7503.0	-O2 CPP
 src/system/AssetTable.cpp	089657D8	SNC 1.2.7503.0	-O2 CPP
 src/system/AssetTable.cpp	08965804	SNC 1.2.7503.0	-O2 CPP
 src/system/AssetTable.cpp	08965834	SNC 1.2.7503.0	-O2 CPP
 src/system/AssetTable.cpp	089658F4	SNC 1.2.7503.0	-O2 CPP
-src/system/AssetTable_Create.c	089656F4	SNC 1.2.7503.0	-O2
 src/system/Binder.cpp	0890B0F4	SNC 1.2.7503.0	-O2 CPP
 src/system/Binder.cpp	0890B188	SNC 1.2.7503.0	-O2 CPP
 src/system/Binder.cpp	0890B194	SNC 1.2.7503.0	-O2 CPP
@@ -6425,6 +6425,7 @@ src/system/GameUi.cpp	088076F4	SNC 1.2.7503.0	-O2 CPP
 src/system/GameUi.cpp	08807710	SNC 1.2.7503.0	-O2 CPP
 src/system/GameUi.cpp	0880772C	SNC 1.2.7503.0	-O2 CPP
 src/system/GameUi.cpp	08807748	SNC 1.2.7503.0	-O2 CPP
+src/system/Heap.cpp	088E171C	SNC 1.2.7503.0	-O2 CPP
 src/system/Heap.cpp	088E1918	SNC 1.2.7503.0	-O2 CPP
 src/system/Heap.cpp	0890E738	SNC 1.2.7503.0	-O2 CPP
 src/system/Heap.cpp	0890E758	SNC 1.2.7503.0	-O2 CPP
@@ -6435,7 +6436,6 @@ src/system/Heap.cpp	0890E7E8	SNC 1.2.7503.0	-O2 CPP
 src/system/Heap3.cpp	088E1A24	SNC 1.2.7503.0	-O2 CPP
 src/system/Heap3.cpp	088E1AAC	SNC 1.2.7503.0	-O2 CPP
 src/system/Heap3.cpp	089A4F00	SNC 1.2.7503.0	-O2 CPP
-src/system/Heap_InitAll.cpp	088E171C	SNC 1.2.7503.0	-O2 CPP
 src/system/Install.cpp	0890B5BC	SNC 1.2.7503.0	-O2 CPP
 src/system/Install.cpp	0890B82C	SNC 1.2.7503.0	-O2 CPP
 src/system/Install.cpp	0890B880	SNC 1.2.7503.0	-O2 CPP
@@ -6662,6 +6662,7 @@ src/system/Save.cpp	08806C08	SNC 1.2.7503.0	-O2 CPP
 src/system/Save.cpp	08806F90	SNC 1.2.7503.0	-O2 CPP
 src/system/Save.cpp	08806FC0	SNC 1.2.7503.0	-O2 CPP
 src/system/Save.cpp	0880701C	SNC 1.2.7503.0	-O2 CPP
+src/system/Save.cpp	088070E8	SNC 1.2.7503.0	-O2 CPP
 src/system/Save.cpp	08807198	SNC 1.2.7503.0	-O2 CPP
 src/system/Save.cpp	088071B8	SNC 1.2.7503.0	-O2 CPP
 src/system/Save.cpp	088071C8	SNC 1.2.7503.0	-O2 CPP
@@ -6679,12 +6680,13 @@ src/system/SaveData.cpp	088077AC	SNC 1.2.7503.0	-O2 CPP
 src/system/SaveData.cpp	088077B8	SNC 1.2.7503.0	-O2 CPP
 src/system/SaveData.cpp	088077C8	SNC 1.2.7503.0	-O2 CPP
 src/system/SaveData.cpp	089147CC	SNC 1.2.7503.0	-O2 CPP
+src/system/SaveData.cpp	08915400	SNC 1.2.7503.0	-O2 CPP
+src/system/SaveData.cpp	089154F0	SNC 1.2.7503.0	-O2 CPP
 src/system/SaveData.cpp	08915714	SNC 1.2.7503.0	-O2 CPP
 src/system/SaveData.cpp	089157E8	SNC 1.2.7503.0	-O2 CPP
 src/system/SaveData.cpp	089A5238	SNC 1.2.7503.0	-O2 CPP
 src/system/SaveData.cpp	089A56C4	SNC 1.2.7503.0	-O2 CPP
-src/system/SaveData_InitExtraParams.cpp	089154F0	SNC 1.2.7503.0	-O2 CPP
-src/system/SaveData_InitParams.cpp	08915400	SNC 1.2.7503.0	-O2 CPP
+src/system/SaveDialog.cpp	089150B8	SNC 1.2.7503.0	-O2 CPP
 src/system/SaveDialog.cpp	08915154	SNC 1.2.7503.0	-O2 CPP
 src/system/SaveDialog.cpp	089151B0	SNC 1.2.7503.0	-O2 CPP
 src/system/SaveDialog.cpp	08915264	SNC 1.2.7503.0	-O2 CPP
@@ -6696,12 +6698,10 @@ src/system/SaveDialog.cpp	08915750	SNC 1.2.7503.0	-O2 CPP
 src/system/SaveDialogTask.cpp	08914320	SNC 1.2.7503.0	-O2 CPP
 src/system/SaveDialogTask.cpp	08914388	SNC 1.2.7503.0	-O2 CPP
 src/system/SaveDialogTask.cpp	08914454	SNC 1.2.7503.0	-O2 CPP
+src/system/SaveDialogTask.cpp	089144D4	SNC 1.2.7503.0	-O2 CPP
 src/system/SaveDialogTask.cpp	0891456C	SNC 1.2.7503.0	-O2 CPP
 src/system/SaveDialogTask.cpp	089A5228	SNC 1.2.7503.0	-O2 CPP
-src/system/SaveDialogTask_UpdateDialog.cpp	089144D4	SNC 1.2.7503.0	-O2 CPP
-src/system/SaveDialog_Ctor.cpp	089150B8	SNC 1.2.7503.0	-O2 CPP
 src/system/SaveDialog_SetupSave.cpp	089155BC	SNC 1.2.7503.0	-O2 CPP
-src/system/Save_InitNew.cpp	088070E8	SNC 1.2.7503.0	-O2 CPP
 src/system/Slot.cpp	089498A8	SNC 1.2.7503.0	-O2 CPP
 src/system/Slot.cpp	08953D5C	SNC 1.2.7503.0	-O2 CPP
 src/system/Slot.cpp	08955060	SNC 1.2.7503.0	-O2 CPP

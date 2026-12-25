@@ -18,7 +18,7 @@ Effect *Effect_CreateWithRange(int kind, int mode, Vec2 *v);
 void Effect_Delete(Effect *p0);
 void Effect_Draw(Effect *o);
 void Effect_FreeTracks(Effect *effect);
-float Effect_GetMaxLife(void *actorEffect);
+float Effect_GetMaxLife(Effect *effect);
 int Effect_Init(Effect *p0);
 unsigned int Effect_NeedsUnitMatrix(int param_1, int param_2);
 void Effect_Release(Effect *effect);

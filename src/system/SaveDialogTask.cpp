@@ -15,7 +15,7 @@ void SaveDialogTask_Dtor(SaveDialogTask *saveDialogTask, int flag)
 {
     if (saveDialogTask) {
         saveDialogTask->vtable = SaveDialogTask_vtable;
-        SaveDialog_Dtor(((SaveDialog *)&saveDialogTask->dialog), 2);
+        SaveDialog_Dtor(&saveDialogTask->dialog, 2);
         Task_Dtor((Task *)saveDialogTask, 0);
         if (flag & 1)
             Mem_Free(saveDialogTask);
@@ -24,14 +24,13 @@ void SaveDialogTask_Dtor(SaveDialogTask *saveDialogTask, int flag)
 
 void SaveDialogTask_Update(void *task)
 {
-    void *dialog;
+    SaveDialog *dialog;
     if (((SaveDialogTask *)task)->locked != 0) {
-        dialog = ((SaveDialogTask *)task)->dialog;
-        SaveDialog_Finish((SaveDialog *)dialog);
-        if (((SaveDialogTask *)task)->busy == 0) {
+        dialog = &((SaveDialogTask *)task)->dialog;
+        SaveDialog_Finish(dialog);
+        if (((SaveDialogTask *)task)->dialog.active == 0) {
             SaveDialogTask_End(task);
-            if ((SaveDialog_GetResult((SaveDialog *)dialog, 1) == 2) &&
-                ((*((int *)(((signed char *)task) + 0x620))) == 1)) {
+            if ((SaveDialog_GetResult(dialog, 1) == 2) && ((SaveDialogTask *)task)->dialog.cancelResult == 1) {
                 SaveDialogTask_Request((SaveDialogTask *)task, ((SaveDialogTask *)task)->mode);
             }
         }
@@ -40,7 +39,8 @@ void SaveDialogTask_Update(void *task)
 
 void SaveDialogTask_Request(SaveDialogTask *saveDialogTask, int mode)
 {
-    if (!saveDialogTask->locked && !saveDialogTask->busy && !SystemDialog_IsBusy((SystemDialog *)g_SystemDialog)) {
+    if (!saveDialogTask->locked && !saveDialogTask->dialog.active &&
+        !SystemDialog_IsBusy((SystemDialog *)g_SystemDialog)) {
         int ok;
         switch (mode) {
         case 0:
@@ -74,4 +74,15 @@ void SaveDialogTask_End(void *taskArg)
 int SaveDialogTask_ReturnFalse(void)
 {
     return 0;
+}
+
+static inline unsigned char IsDone(SaveDialog *dialog)
+{
+    return dialog->active && dialog->done;
+}
+
+void SaveDialogTask_UpdateDialog(SaveDialogTask *saveDialogTask)
+{
+    if (saveDialogTask->locked && IsDone(&saveDialogTask->dialog))
+        SaveDialog_Update(&saveDialogTask->dialog);
 }

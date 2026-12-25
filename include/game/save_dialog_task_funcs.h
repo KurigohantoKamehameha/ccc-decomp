@@ -14,7 +14,7 @@ void SaveDialogTask_Request(SaveDialogTask *saveDialogTask, int mode);
 int SaveDialogTask_ReturnFalse(void);
 void SaveDialogTask_Start(SaveDialogTask *saveDialogTask, int arg1);
 void SaveDialogTask_Update(void *arg0);
-void SaveDialogTask_UpdateDialog(void *wArg);
+void SaveDialogTask_UpdateDialog(SaveDialogTask *saveDialogTask);
 #ifdef __cplusplus
 }
 #endif

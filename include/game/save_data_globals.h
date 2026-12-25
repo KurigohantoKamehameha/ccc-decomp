@@ -6,6 +6,10 @@ extern "C" {
 #endif
 extern unsigned char g_IsClearData;
 extern unsigned char g_NameShift;
+extern unsigned char g_SaveKey[0x10];
+extern unsigned char g_ExtraSaveKey[0x10];
+extern const char *g_SaveTitle;
+extern const char *g_ExtraSaveTitle;
 extern char D_08A1C858[];
 extern char D_08A1D03C[];
 extern char D_08A1D090[];

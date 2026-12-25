@@ -6,7 +6,9 @@
 #include "game/save_data_funcs.h"
 #include "game/save_data_globals.h"
 #include "game/save_data_params.h"
+#include "game/save_dialog.h"
 #include "game/story_vars.h"
+#include "game/system_dialog_globals.h"
 #include "game/var_funcs.h"
 #include "game/vfpu_funcs.h"
 
@@ -277,4 +279,42 @@ void SaveData_FormatTitle(int unused, char *out, void *save)
         }
     }
     sceVfpuMemcpy((unsigned int *)out, (const unsigned int *)conv, 0x80);
+}
+
+void SaveData_InitParams(SaveDialog *saveDialog, SaveDataParams *params)
+{
+    memset(params, 0, sizeof(SaveDataParams));
+    SaveData_SetSystemParams((int)g_SystemDialog, (Param *)params);
+    params->size = sizeof(SaveDataParams);
+    params->overwriteMode = 1;
+    strcpy(params->gameName, "NPJH50505");
+    strcpy(params->saveName, "SYSTEM");
+    params->saveNameList = "DATA00";
+    strcpy(params->fileName, "SECURE.BIN");
+    params->dataBuf = saveDialog->info;
+    params->dataBufSize = 0x67418;
+    params->dataSize = 0x67418;
+    strcpy(params->title, g_SaveTitle);
+    params->parentalLevel = 8;
+    memcpy(params->key, g_SaveKey, 0x10);
+    params->secureVersion = 0;
+    params->focus = 3;
+}
+
+// NPJH50247 is Fate/Extra: the first game's save is read for its clear bonus.
+void SaveData_InitExtraParams(SaveDialog *saveDialog, SaveDataParams *params, int mode)
+{
+    memset(params, 0, sizeof(SaveDataParams));
+    SaveData_SetSystemParams((int)g_SystemDialog, (Param *)params);
+    params->size = sizeof(SaveDataParams);
+    params->overwriteMode = 1;
+    strcpy(params->gameName, "NPJH50247");
+    strcpy(params->saveName, "SYSTEM");
+    params->saveNameList = "DATA00";
+    strcpy(params->fileName, "SECURE.BIN");
+    strcpy(params->title, g_ExtraSaveTitle);
+    params->parentalLevel = 5;
+    memcpy(params->key, g_ExtraSaveKey, 0x10);
+    params->secureVersion = 0;
+    params->focus = 3;
 }

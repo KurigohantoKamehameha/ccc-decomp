@@ -1,6 +1,37 @@
 #include "game/block_heap_funcs.h"
 #include "game/heap_funcs.h"
 #include "game/heap_globals.h"
+#include "game/libc_funcs.h"
+
+void Heap_InitAll(
+    int sysSize, int gameSize, int soundSize, int masterSize, int servantSize, int newWorkSize, int criSize, int arg7)
+{
+    char buf[128];
+    if (0 < soundSize)
+        Heap_Create(g_HeapSound, "SOUND", soundSize, 0);
+    if (0 < newWorkSize)
+        Heap_Create(g_HeapNewWork, "NewWork", newWorkSize, 0);
+    if (0 < sysSize)
+        Heap_Create(g_HeapSystem, "SYSTEM", sysSize, 0);
+    else
+        sprintf(buf, "Error Zero System Heap Size : %d\n", sysSize);
+    if (0 < gameSize)
+        Heap_Create(g_HeapGame, "GDATA", gameSize, 0);
+    else
+        sprintf(buf, "Error Zero Game Heap Size : %d\n", gameSize);
+    if (0 < masterSize)
+        Heap_Create(g_HeapMaster, "MASTER", masterSize, 0);
+    else
+        sprintf(buf, "Error Zero Game Heap Size : %d\n", masterSize);
+    if (0 < servantSize)
+        Heap_Create(g_HeapServant, "SERVANT", servantSize, 0);
+    else
+        sprintf(buf, "Error Zero Game Heap Size : %d\n", servantSize);
+    if (0 < criSize)
+        Heap_Create(g_HeapCri, "CRI", criSize, 0);
+    else
+        sprintf(buf, "Error Zero CRI Heap Size : %d\n", criSize);
+}
 
 void *Heap_Get(int index)
 {
@@ -22,7 +53,7 @@ void *Heap_Get(int index)
     return heap;
 }
 
-void Heap_Create(int heap, int name, int size)
+void Heap_Create(void *heap, const char *name, int size, int unused)
 {
     BlockHeap_Create((BlockHeap *)heap, size, 0);
 }
@@ -32,7 +63,7 @@ void Heap_InitBlock(int block, int heap, int name, int size, int arg4)
     BlockHeap_Init((BlockHeap *)heap, (BlockHeapBlock *)block, size, 1);
 }
 
-void *Heap_NewOrFail(void *heap, unsigned int size, int x, int align, const char *file, int line)
+void *Heap_NewOrFail(void *heap, int size, int x, int align, const char *file, int line)
 {
     return BlockHeap_NewFront((BlockHeap *)heap, size, align, file, line);
 }

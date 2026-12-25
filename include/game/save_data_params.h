@@ -2,7 +2,7 @@
 #define GAME_SAVE_DATA_PARAMS_H
 
 typedef struct SaveDataParams {
-    int size;
+    unsigned int size;
     int language;
     int buttonSwap;
     int graphicsThread;

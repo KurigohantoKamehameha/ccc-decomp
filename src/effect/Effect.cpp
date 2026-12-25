@@ -438,3 +438,20 @@ void Effect_CreateTracks(Effect *effect)
         }
     }
 }
+
+float Effect_GetMaxLife(Effect *effect)
+{
+    float maxLife = 0.0f;
+    int i;
+    if (effect->trackCount > 0) {
+        for (i = 0; i < 0x20; i++) {
+            int track = EffectTrackPool_Get(effect->trackIds[i]);
+            if (track) {
+                float life = EffectTrack_GetMaxLife((void *)track);
+                if (!(life <= maxLife))
+                    maxLife = life;
+            }
+        }
+    }
+    return maxLife;
+}

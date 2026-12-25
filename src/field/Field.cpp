@@ -765,7 +765,7 @@ int Field_RunScript(int scriptId)
     scene = Field_Get();
     result = 0;
     if (scene != 0) {
-        result = FieldScene_RunScript(scene, scriptId);
+        result = FieldScene_RunScript((FieldScene *)scene, scriptId);
     }
     return result;
 }

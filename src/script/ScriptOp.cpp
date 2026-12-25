@@ -1998,7 +1998,7 @@ int *ScriptOp_SaveDialog(Script *script)
     case 3:
         script->res = 0;
         script->res2 = 0;
-        if (SaveDialog_GetResult((SaveDialog *)(((SaveDialogTask *)g_SystemDialog->saveDialog)->dialog), 0) == 0) {
+        if (SaveDialog_GetResult(&((SaveDialogTask *)g_SystemDialog->saveDialog)->dialog, 0) == 0) {
             script->res = 1;
             script->res2 = 1;
         }

@@ -860,7 +860,7 @@ inline float Time5(ActorEffect *t)
     ActorEffect *u = t;
     bool r = u->data && u->list && u->pack;
     if (r)
-        f = Effect_GetMaxLife(t);
+        f = Effect_GetMaxLife((Effect *)t);
     return f;
 }
 

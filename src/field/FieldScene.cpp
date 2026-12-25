@@ -703,3 +703,13 @@ int FieldScene_GetAreaId(FieldScene *fieldScene)
 {
     return fieldScene->areaId;
 }
+
+unsigned int FieldScene_RunScript(FieldScene *scene, int scriptId)
+{
+    if (scene->scriptTable && scene->script.owner) {
+        Script *script = &scene->script;
+        int *offset = &((int *)scene->scriptTable)[scriptId];
+        Script_RunAt(script, (int *)(scene->script.base + *offset));
+    }
+    return 1;
+}

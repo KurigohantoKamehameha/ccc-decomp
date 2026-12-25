@@ -15,7 +15,7 @@ void SaveDialog_SetupDelete(SaveDialog *saveDialog, void *p1Arg);
 void SaveDialog_SetupLoad(SaveDialog *saveDialog, void *p1Arg);
 void SaveDialog_SetupSave(SaveDialog *saveDialog, Param *p);
 int SaveDialog_Start(SaveDialog *saveDialog, int mode);
-void SaveDialog_Update(void);
+void SaveDialog_Update(SaveDialog *saveDialog);
 #ifdef __cplusplus
 int SaveDialog_GetResult(SaveDialog *saveDialog, bool raw);
 }
