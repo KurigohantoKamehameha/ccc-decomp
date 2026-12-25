@@ -59,13 +59,13 @@ By folder, so nobody has to look up addresses. The two halves add up to 6,361 an
 
 | Folder | Main modules | Files | Functions | Alone | types | protos | raw | unnamed | short | long | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `effect` | `Effect`, `Emitter`, `Particle`, `Trail` | 73 | 354 | 39 | 168 | 58 | 261 | 136 | 244 | 9 | two passes done; what is left mostly breaks the match or has no proven name |
-| `field` | `BgField`, `Field`, `FieldObj`, `Collision`, `Treasure` | 87 | 601 | 47 | 223 | 107 | 477 | 400 | 300 | 4 | two passes done; what is left mostly breaks the match or has no proven name |
-| `gfx` | `GameCamera`, `Camera`, `Gfx`, `TexBank`, `Palette`, `Shadow` | 64 | 397 | 29 | 156 | 54 | 154 | 118 | 242 | 12 | two passes done; what is left mostly breaks the match or has no proven name |
-| `model` | `Model`, `Motion`, `Mob`, `MaterialAnim` | 79 | 298 | 55 | 141 | 28 | 51 | 59 | 276 | 4 | two passes done; what is left mostly breaks the match or has no proven name |
-| `script` | `Script`, `ScriptOp`, `ScriptTask` | 21 | 94 | 15 | 69 | 519 | 99 | 59 | 356 | 3 | first pass done; a few fields and globals still have no proven name |
-| `sound` | `Sound`, `SeVoice`, `Movie`, `Atrac` | 24 | 171 | 11 | 48 | 3 | 161 | 162 | 52 | 0 | two passes done; what is left mostly breaks the match or has no proven name |
-| `system` | `Save`, `Pak`, `File`, `Heap`, `Task`, `Game`, `Item` | 103 | 486 | 50 | 134 | 45 | 336 | 352 | 197 | 1 | two passes done; what is left mostly breaks the match or has no proven name |
+| `effect` | `Effect`, `Emitter`, `Particle`, `Trail` | 73 | 354 | 39 | 168 | 58 | 261 | 136 | 244 | 9 | two passes done; what is left mostly breaks the match or has no proven name; 1 function left alone (empty, compiled with other flags) |
+| `field` | `BgField`, `Field`, `FieldObj`, `Collision`, `Treasure` | 87 | 601 | 47 | 223 | 107 | 477 | 400 | 300 | 4 | two passes done; what is left mostly breaks the match or has no proven name; 1 left alone (empty, compiled with other flags) |
+| `gfx` | `GameCamera`, `Camera`, `Gfx`, `TexBank`, `Palette`, `Shadow` | 64 | 397 | 29 | 156 | 54 | 154 | 118 | 242 | 12 | two passes done; what is left mostly breaks the match or has no proven name; none left alone |
+| `model` | `Model`, `Motion`, `Mob`, `MaterialAnim` | 79 | 298 | 55 | 141 | 28 | 51 | 59 | 276 | 4 | two passes done; what is left mostly breaks the match or has no proven name; 7 left alone: 6 of `Motion` and one empty function, all compiled with other flags |
+| `script` | `Script`, `ScriptOp`, `ScriptTask` | 21 | 94 | 15 | 69 | 519 | 99 | 59 | 356 | 3 | first pass done; a few fields and globals still have no proven name; 12 `ScriptOp_*` functions keep their own file because of their length |
+| `sound` | `Sound`, `SeVoice`, `Movie`, `Atrac` | 24 | 171 | 11 | 48 | 3 | 161 | 162 | 52 | 0 | two passes done; what is left mostly breaks the match or has no proven name; 1 left alone (empty, compiled with other flags) |
+| `system` | `Save`, `Pak`, `File`, `Heap`, `Task`, `Game`, `Item` | 103 | 486 | 50 | 134 | 45 | 336 | 352 | 197 | 1 | two passes done; what is left mostly breaks the match or has no proven name; 8 left alone: 6 compiled with other flags, plus `Lz_Decode` and `Dns_SetKey` |
 
 - **Alone**: functions that still have their own file.
 - **types**: structs a source defines for itself. **protos**: game functions a source declares itself. **raw**: raw offsets and
@@ -89,6 +89,8 @@ By folder, so nobody has to look up addresses. The two halves add up to 6,361 an
 4. **Write normal C++.** Raw offsets and tables read by index become structs, casts through `int` go, odd loops become `while` or `for`, and result
    variables that only carry the return value go. Use `rewrite.py` with variants; `insdiff.py` shows what really changed.
 5. **Bring in the functions that stayed alone** with `join_module.py --again MODULE`, once they use the shared types.
+   It writes nothing when a function that is already in the file would no longer match. What usually keeps a function out is a header
+   prototype that differs from the original in argument order, return type or signedness; correct the header and check all callers.
 6. **Split what is too long to read** into `inline` helpers with good names, where it still matches.
 7. **Name the module's own flags, modes and states** in its header.
 8. **Read it once more from top to bottom**, format, check, push, and update the Status column.
