@@ -54,34 +54,14 @@ float ColorAnim_GetLength(ColorAnim *colorAnim)
     return (animTiming->frameCount - 1.0f) * animTiming->frameTime;
 }
 
-typedef struct Key {
-    int t;
-    int pad[4];
-} Key;
-
-typedef struct ColorAnimTrack {
-    char pad[0x20];
-    int id;
-    int n;
-    int pad2;
-    Key *keys;
-} ColorAnimTrack;
-
-typedef struct Anim {
-    int pad;
-    float rate;
-    int n;
-    ColorAnimTrack *tracks;
-} Anim;
-
 void *ColorAnim_FindKeys(ColorAnim *colorAnim, int id, void *prev, void *next, float t)
 {
-    Anim *anim = (Anim *)colorAnim->data;
+    ColorAnimData *anim = (ColorAnimData *)colorAnim->data;
     ColorAnimTrack *track = 0;
     float rate = anim->rate;
-    Key *key;
+    ColorAnimKey *key;
     int i;
-    for (i = 0; i < anim->n; i++) {
+    for (i = 0; i < anim->trackCount; i++) {
         if (anim->tracks[i].id == id) {
             track = &anim->tracks[i];
             break;
@@ -90,14 +70,14 @@ void *ColorAnim_FindKeys(ColorAnim *colorAnim, int id, void *prev, void *next, f
     if (track == 0)
         return 0;
     key = track->keys;
-    for (i = 0; i < track->n; i++, key++) {
-        if (!(rate * key->t < t)) {
+    for (i = 0; i < track->keyCount; i++, key++) {
+        if (!(rate * key->frame < t)) {
             if (i != 0) {
-                *((Key **)prev) = key - 1;
-                *((Key **)next) = key;
+                *((ColorAnimKey **)prev) = key - 1;
+                *((ColorAnimKey **)next) = key;
             } else {
-                *((Key **)next) = key;
-                *((Key **)prev) = key;
+                *((ColorAnimKey **)next) = key;
+                *((ColorAnimKey **)prev) = key;
             }
             return track;
         }
@@ -119,7 +99,7 @@ void ColorAnim_Relocate(ColorAnim *colorAnim)
             int keys = 0;
             if (entry[i].keys)
                 keys = (int)entry[i].keys + (int)&entry[i].keys;
-            entry[i].keys = (Key *)keys;
+            entry[i].keys = (ColorAnimKey *)keys;
         }
         ((AnimTiming *)colorAnim->data)->flags |= 1;
     }

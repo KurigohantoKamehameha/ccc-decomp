@@ -1,28 +1,24 @@
-#include "game/mem_funcs.h"
 #include "game/gfx_cmd_funcs.h"
+#include "game/mem_funcs.h"
 #include "game/prim_task_funcs.h"
 #include "game/prim_task_globals.h"
+#include "game/task.h"
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
 
-struct C {
-    char pad[0x44];
-    void *vt;
-};
-
 extern "C" {
-extern C *g_PrimTask;
+extern Task *g_PrimTask;
 }
 
 void PrimTask_Create(void)
 {
-    C *result = 0;
-    C *task = (C *)Mem_New(0x48);
+    Task *result = 0;
+    Task *task = (Task *)Mem_New(0x48);
     if (task) {
-        Task_Ctor((Task *)task, 0);
-        task->vt = D_08A2D4B0;
-        Task_AddChild((Task *)g_RootTask, (Task *)task);
-        Task_SetPriority((Task *)task, 4);
+        Task_Ctor(task, 0);
+        *(void **)((char *)task + 0x44) = D_08A2D4B0;
+        Task_AddChild((Task *)g_RootTask, task);
+        Task_SetPriority(task, 4);
         result = task;
     }
     g_PrimTask = result;

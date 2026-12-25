@@ -4,29 +4,15 @@
 #include "game/vfpu_funcs.h"
 
 extern "C" {
-typedef struct Key {
-    int frame;
-    float r;
-    float g;
-    float b;
-    float a;
-} Key;
-
-typedef struct Track {
-    char pad00[0x28];
-    unsigned char hasColor;
-    unsigned char hasAlpha;
-} Track;
-
-extern Track *ColorAnim_FindKeys(ColorAnim *, int, Key **, Key **);
+extern ColorAnimTrack *ColorAnim_FindKeys(ColorAnim *, int, ColorAnimKey **, ColorAnimKey **);
 
 void ColorAnim_WriteColor(ColorAnim *colorAnim, int id, unsigned int *dst, float time)
 {
     float rgba[4];
-    Key *k0;
-    Key *k1;
+    ColorAnimKey *k0;
+    ColorAnimKey *k1;
     float step;
-    Track *track;
+    ColorAnimTrack *track;
     float ratio;
     float zero = 0.0f;
     step = ((AnimTiming *)colorAnim->data)->frameTime;

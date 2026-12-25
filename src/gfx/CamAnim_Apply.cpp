@@ -1,26 +1,16 @@
-#include "game/vec_copy.h"
-#include "game/vec.h"
-#include "game/cam_track.h"
 #include "game/cam_anim_funcs.h"
+#include "game/cam_track.h"
+#include "game/camera.h"
 #include "game/libc_funcs.h"
+#include "game/vec.h"
 #include "game/vec3_funcs.h"
-#include "game/vfpu_funcs.h"
+#include "game/vec_copy.h"
 #include "game/vec_ops.h"
+#include "game/vfpu_funcs.h"
 
 using namespace vec_ops_plain;
 
-struct CamAnimView {
-    int flags;
-    int p4[4];
-    float fov;
-    int p18[2];
-    Vec3WA pos;
-    Vec3WA look;
-    int p40[4];
-    float roll;
-};
-
-void CamAnim_Apply(CamAnim *anim, CamAnimView *view, float *time, Vec3WA *origin, bool loop, float angle)
+void CamAnim_Apply(CamAnim *anim, Camera *view, float *time, Vec3WA *origin, bool loop, float angle)
 {
     Vec3WA p, s, d, n, base, up, dir, rel;
     Vec3WA *pup = &up;
@@ -40,8 +30,8 @@ void CamAnim_Apply(CamAnim *anim, CamAnimView *view, float *time, Vec3WA *origin
     CamAnim_SamplePosition((Vec3 *)&d, anim->look, *time);
     Add(s, d, *origin);
     Add(p, s, base);
-    view->pos = p;
-    Sub(d, view->pos, *origin);
+    *(Vec3WA *)&view->eye = p;
+    Sub(d, *(Vec3WA *)&view->eye, *origin);
     rel = d;
     Vec3_RotateAxis((Vec3W *)&d, (Vec3W *)&rel, (Vec3W *)&up, angle);
     dir = d;
@@ -49,7 +39,7 @@ void CamAnim_Apply(CamAnim *anim, CamAnimView *view, float *time, Vec3WA *origin
     Vec3WA *pn = &n;
     Scale(s, *pn, Length(rel));
     Add(d, *origin, s);
-    view->pos = d;
+    *(Vec3WA *)&view->eye = d;
     if (anim->flags & 2) {
         Vec3WA q, u, angles;
         Mat44A matrix;
@@ -76,16 +66,16 @@ void CamAnim_Apply(CamAnim *anim, CamAnimView *view, float *time, Vec3WA *origin
         dir = q;
         Normalize(u, dir);
         Vec3WA *pu = &u;
-        Add(q, view->pos, *pu);
-        view->look = q;
+        Add(q, *(Vec3WA *)&view->eye, *pu);
+        *(Vec3WA *)&view->target = q;
     } else {
         Vec3WA q, u, v, w;
         Vec3WA *pq = &q;
         CamAnim_SamplePosition((Vec3 *)&v, anim->rotation, *time);
         Add(u, v, *origin);
         Add(q, u, base);
-        view->look = q;
-        Sub(v, view->look, *origin);
+        *(Vec3WA *)&view->target = q;
+        Sub(v, *(Vec3WA *)&view->target, *origin);
         rel = v;
         Vec3_RotateAxis((Vec3W *)&v, (Vec3W *)&rel, (Vec3W *)&up, angle);
         dir = v;
@@ -93,7 +83,7 @@ void CamAnim_Apply(CamAnim *anim, CamAnimView *view, float *time, Vec3WA *origin
         Vec3WA *pw = &w;
         Scale(u, *pw, Length(rel));
         Add(v, *origin, u);
-        view->look = v;
+        *(Vec3WA *)&view->target = v;
     }
     {
         float aspect = 1.7647059f;
@@ -108,6 +98,6 @@ void CamAnim_Apply(CamAnim *anim, CamAnimView *view, float *time, Vec3WA *origin
     } else {
         view->roll = -CamAnim_SampleFocalLength(&anim->roll, *time);
     }
-    view->flags |= 2;
-    view->flags |= 1;
+    view->dirty |= 2;
+    view->dirty |= 1;
 }

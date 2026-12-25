@@ -1,23 +1,14 @@
+#include "game/heap3_funcs.h"
+#include "game/mem_globals.h"
+#include "game/pack_file_funcs.h"
 #include "game/palette.h"
 #include "game/palette_funcs.h"
-#include "game/tex_ref.h"
-#include "game/texture.h"
-#include "game/heap3_funcs.h"
-#include "game/pack_file_funcs.h"
+#include "game/tex_bank.h"
 #include "game/tex_pack_funcs.h"
+#include "game/tex_ref.h"
 #include "game/tex_ref_funcs.h"
-#include "game/mem_globals.h"
+#include "game/texture.h"
 extern "C" {
-struct Img;
-struct Pal;
-
-struct Set {
-    int id;
-    int count;
-    TexRef *items;
-    void *data;
-};
-
 struct Pal {
     int a[4];
     char *data;
@@ -46,7 +37,7 @@ inline TexRef *NewItems(int count)
 
 void *TexPack_Load(const char *name, ActorTextures *actorTextures, unsigned char tmp)
 {
-    Set *set = (Set *)actorTextures;
+    TexBankEntry *set = (TexBankEntry *)actorTextures;
     void *packFile;
     int count, i, j;
     if (tmp)
@@ -57,9 +48,9 @@ void *TexPack_Load(const char *name, ActorTextures *actorTextures, unsigned char
         return 0;
     count = PackFile_GetCount((ObjFilePack *)packFile);
     if (tmp)
-        set->items = NewItems(count);
+        set->textures = NewItems(count);
     else
-        set->items = (TexRef *)__vec_new(0, count, sizeof(TexRef), TexRef_Ctor);
+        set->textures = (TexRef *)__vec_new(0, count, sizeof(TexRef), TexRef_Ctor);
     for (i = 0; i < count; i++) {
         Img *image = (Img *)PackFile_GetData((ObjFilePack *)packFile, i);
         if (image) {
@@ -123,16 +114,16 @@ void *TexPack_Load(const char *name, ActorTextures *actorTextures, unsigned char
             Palette_ClearKeyColor(palette, 0, 0xFF, 0);
             image->image = texImage;
             image->palette = palette;
-            set->items[i].width = image->image->width;
-            set->items[i].height = image->image->height;
-            set->items[i].halfWidth = set->items[i].width >> 1;
-            set->items[i].halfHeight = set->items[i].height >> 1;
-            set->items[i].flags = 4;
-            set->items[i].texture = (Texture *)image;
+            ((TexRef *)set->textures)[i].width = image->image->width;
+            ((TexRef *)set->textures)[i].height = image->image->height;
+            ((TexRef *)set->textures)[i].halfWidth = ((TexRef *)set->textures)[i].width >> 1;
+            ((TexRef *)set->textures)[i].halfHeight = ((TexRef *)set->textures)[i].height >> 1;
+            ((TexRef *)set->textures)[i].flags = 4;
+            ((TexRef *)set->textures)[i].texture = (Texture *)image;
         }
     }
     set->count = count;
-    set->data = packFile;
+    set->file = packFile;
     set->id = -1;
     return set;
 }

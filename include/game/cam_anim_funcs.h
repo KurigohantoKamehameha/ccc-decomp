@@ -2,7 +2,7 @@
 #define GAME_CAM_ANIM_FUNCS_H
 
 typedef struct CamAnim CamAnim;
-typedef struct CamAnimView CamAnimView;
+typedef struct Camera Camera;
 typedef struct CamTrack CamTrack;
 typedef struct Vec3 Vec3;
 typedef struct Vec3WA Vec3WA;
@@ -15,7 +15,7 @@ void CamAnim_SampleAngles(Vec3 *out, CamTrack *camTrack, float t);
 float CamAnim_SampleFocalLength(CamTrack *camTrack, float x);
 void CamAnim_SamplePosition(Vec3 *out, CamTrack *camTrack, float t);
 #ifdef __cplusplus
-void CamAnim_Apply(CamAnim *a, CamAnimView *c, float *time, Vec3WA *origin, bool loop, float angle);
+void CamAnim_Apply(CamAnim *a, Camera *c, float *time, Vec3WA *origin, bool loop, float angle);
 }
 #endif
 

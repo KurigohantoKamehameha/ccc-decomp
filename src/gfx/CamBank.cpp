@@ -54,18 +54,13 @@ void CamBank_Delete(CamBank *camBank)
     }
 }
 
-struct P {
-    void *v;
-    int key;
-};
-
 void *CamBank_Find(CamBank *camBank, int key)
 {
     int i;
     if (camBank) {
         for (i = 0; i < camBank->count; i++) {
-            if (((P *)camBank->items)[i].key == key)
-                return ((P *)camBank->items)[i].v;
+            if (((CamBankEntry *)camBank->items)[i].id == key)
+                return ((CamBankEntry *)camBank->items)[i].anim;
         }
     }
     return 0;

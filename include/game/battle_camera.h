@@ -36,12 +36,15 @@ typedef struct BattleCameraView {
 
 typedef struct BattleCameraShot {
     int side;
-    int f4;
+    int part;
     int kind;
-    int fC;
-    int f10;
+    float pitch;
+    float yaw;
     float dist;
-    int f18[4];
+    float roll;
+    float offsetX;
+    float offsetY;
+    float offsetZ;
     int freezeFrames;
     int delay;
     int frames;

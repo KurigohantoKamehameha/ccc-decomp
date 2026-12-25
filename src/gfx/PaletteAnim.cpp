@@ -45,15 +45,10 @@ void PaletteAnim_SetTexture(PaletteAnim *paletteAnim, Texture *texture)
     }
 }
 
-struct Y {
-    int a, b, c;
-    Y *link;
-};
-
 void PaletteAnim_Detach(PaletteAnim *paletteAnim)
 {
-    if (((Y *)paletteAnim->texture) && ((Y *)paletteAnim->texture)->link)
-        ((Y *)paletteAnim->texture)->link->link = ((Y *)paletteAnim->originalPalette);
+    if ((Texture *)paletteAnim->texture && ((Texture *)paletteAnim->texture)->palette)
+        ((Texture *)paletteAnim->texture)->palette->colors = paletteAnim->originalPalette;
     paletteAnim->texture = 0;
     paletteAnim->time = 0.0f;
 }
@@ -79,16 +74,16 @@ void PaletteAnim_Update(PaletteAnim *paletteAnim)
 
 void PaletteAnim_Apply(PaletteAnim *paletteAnim)
 {
-    if (((Y *)paletteAnim->texture) && ((Y *)paletteAnim->texture)->link) {
-        paletteAnim->savedClut = ((Y *)paletteAnim->texture)->link->link;
-        ((Y *)paletteAnim->texture)->link->link = (Y *)paletteAnim;
+    if ((Texture *)paletteAnim->texture && ((Texture *)paletteAnim->texture)->palette) {
+        paletteAnim->savedClut = ((Texture *)paletteAnim->texture)->palette->colors;
+        ((Texture *)paletteAnim->texture)->palette->colors = paletteAnim;
     }
 }
 
 void PaletteAnim_Restore(PaletteAnim *paletteAnim)
 {
-    if (((Y *)paletteAnim->texture) && ((Y *)paletteAnim->texture)->link)
-        ((Y *)paletteAnim->texture)->link->link = ((Y *)paletteAnim->savedClut);
+    if ((Texture *)paletteAnim->texture && ((Texture *)paletteAnim->texture)->palette)
+        ((Texture *)paletteAnim->texture)->palette->colors = paletteAnim->savedClut;
 }
 
 void PaletteAnim_SetParams(PaletteAnim *paletteAnim, unsigned char row, unsigned char start, unsigned char backwards,

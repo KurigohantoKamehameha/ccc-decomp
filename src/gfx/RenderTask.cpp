@@ -1,3 +1,4 @@
+#include "game/layout_camera.h"
 #include "game/render_task.h"
 #include "game/dialog_box_funcs.h"
 #include "game/gfx_cmd_funcs.h"
@@ -64,20 +65,17 @@ void RenderTask_Clear(void *renderTask)
     scaleTask = (RenderTask *)renderTask;
     rotTask = (RenderTask *)renderTask;
     do {
-        posTask->position[0].flags = 0;
-        posTask->position[0].current = 0.0f;
-        posTask->position[0].base = 0.0f;
-        scaleTask->scale[0].flags = 0;
-        scaleTask->scale[0].current = 100.0f;
-        scaleTask->scale[0].base = 100.0f;
-        scaleTask->rotation[0].flags = 0;
-        scaleTask->rotation[0].current = 0.0f;
-        scaleTask->rotation[0].base = 0.0f;
-        rotTask->wave[0].flags = 0;
+        ((RenderTask *)renderTask)->position[i].flags = 0;
+        ((RenderTask *)renderTask)->position[i].current = 0.0f;
+        ((RenderTask *)renderTask)->position[i].base = 0.0f;
+        ((RenderTask *)renderTask)->scale[i].flags = 0;
+        ((RenderTask *)renderTask)->scale[i].current = 100.0f;
+        ((RenderTask *)renderTask)->scale[i].base = 100.0f;
+        ((RenderTask *)renderTask)->rotation[i].flags = 0;
+        ((RenderTask *)renderTask)->rotation[i].current = 0.0f;
+        ((RenderTask *)renderTask)->rotation[i].base = 0.0f;
+        ((RenderTask *)renderTask)->wave[i].flags = 0;
         i += 1;
-        posTask = (RenderTask *)((char *)posTask + 0x20);
-        scaleTask = (RenderTask *)((char *)scaleTask + 0x1C);
-        rotTask = (RenderTask *)((char *)rotTask + 0x18);
     } while (i < 3);
     Vfpu_Mat4Identity(&((RenderTask *)renderTask)->matrix);
 }
@@ -237,12 +235,6 @@ void RenderTask_BuildMatrix(MobLayout *mobLayout, int i, RenderTask *renderTask,
     renderTask->scale[2].base = scale[2];
 }
 
-typedef struct Cam {
-    float zoom;
-    char p4[0xC];
-    float x, y;
-} Cam;
-
 extern "C" {
 extern int (*D_08A2A178[1])(MobLayout *, RenderTask *);
 }
@@ -259,13 +251,13 @@ void RenderTask_Draw(MobLayout *mobLayout, RenderTask *element)
         memcpy(&matrix, &element->matrix, 0x40);
         if (element->flags & 0x20) {
             Vec2W a, b, d, q;
-            d.x = matrix.m[12] - ((Cam *)g_LayoutCamera)->x;
-            d.y = matrix.m[13] - ((Cam *)g_LayoutCamera)->y;
+            d.x = matrix.m[12] - ((LayoutCamera *)g_LayoutCamera)->pos.x;
+            d.y = matrix.m[13] - ((LayoutCamera *)g_LayoutCamera)->pos.y;
             b = d;
             a = b;
             matrix.m[12] = a.x;
             matrix.m[13] = a.y;
-            if (((Cam *)g_LayoutCamera)->zoom != 1.0f)
+            if (((LayoutCamera *)g_LayoutCamera)->scale != 1.0f)
                 Vfpu_Mat4Mul(&matrix, (Mat4A *)&g_LayoutCameraMatrix, &matrix);
             element->position[0].base = matrix.m[12];
             element->position[1].base = matrix.m[13];
