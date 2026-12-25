@@ -16,12 +16,12 @@ extern int sceDisplayWaitVblankStart();
 
 inline void *operator new(unsigned int n, int h)
 {
-    return Heap_NewOrFail(Heap_Get(h), n, 2, 0x10, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", 0x9D);
+    return Heap_NewOrFail(Heap_Get(h), n, 2, 0x10, HEAP_FILE, 0x9D);
 }
 
 inline void *operator new(unsigned int n, void *h, int l)
 {
-    return Heap_NewOrFail(h, n, 2, 0x10, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", l);
+    return Heap_NewOrFail(h, n, 2, 0x10, HEAP_FILE, l);
 }
 
 int MovieSync_Init(MovieSync *movieSync)

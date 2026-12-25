@@ -1,6 +1,9 @@
 #ifndef GAME_HEAP_FUNCS_H
 #define GAME_HEAP_FUNCS_H
 
+// The original passes __FILE__ of its own header, so the path is part of the game data
+#define HEAP_FILE "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
