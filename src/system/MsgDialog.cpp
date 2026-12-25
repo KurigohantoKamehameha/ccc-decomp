@@ -10,6 +10,7 @@ extern "C" {
 int sceUtilityMsgDialogGetStatus(void);
 int sceUtilityMsgDialogShutdownStart(void);
 extern int sceUtilityMsgDialogUpdate(int, int);
+int sceUtilityMsgDialogInitStart(void *params);
 }
 
 void *MsgDialog_Ctor(void *msgDialog)
@@ -110,5 +111,20 @@ void MsgDialog_SetupParams(MsgDialog *unused, MsgDialogParam *param, MsgDialogIn
     } else if (defaultButton == 2) {
         flags |= 0x100;
         paramPtr->flags = flags;
+    }
+}
+
+int MsgDialog_Start(MsgDialog *msgDialog, MsgDialogInfo params)
+{
+    msgDialog->pressedButton = 0;
+    if (msgDialog->active)
+        return 0;
+    MsgDialog_SetupParams(msgDialog, (MsgDialogParam *)msgDialog->params, params);
+    if (sceUtilityMsgDialogInitStart(msgDialog->params) != 0)
+        return 0;
+    {
+        int active = 1;
+        msgDialog->active = active;
+        return active;
     }
 }

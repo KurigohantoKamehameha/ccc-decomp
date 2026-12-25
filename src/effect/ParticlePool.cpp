@@ -94,22 +94,6 @@ int ParticlePool_Get(int index)
     return 0;
 }
 
-inline int inline_fn(int arg0, int arg1, int arg2, int arg3)
-{
-    return (arg0 << arg1) + (arg2 << arg3);
-}
-
-int ParticlePool_GetMatrix(int index)
-{
-    if (((index << 16) >> 16) < 0) {
-        return 0;
-    }
-    if ((((index << 16) >> 16) < g_ParticlePool.capacity) == 0) {
-        return 0;
-    }
-    return g_ParticleNodes + inline_fn((index << 16) >> 16, 6, (index << 16) >> 16, 4);
-}
-
 int ParticlePool_GetMatrixOrNull(int index)
 {
     int result;
@@ -133,4 +117,20 @@ int ParticlePool_GetColor(short index)
         result = matrix + 0x40;
     }
     return result;
+}
+
+template <class T> struct R {
+    T *p;
+
+    R(T *q) : p(q) {}
+};
+
+void ParticlePool_FreeParticle(Particle *particle)
+{
+    int index = particle->node;
+    R<ParticlePool> holder(&g_ParticlePool);
+    g_ParticlePool.last = index;
+    Slot_ClearNoFail_089498A8((Item *)(g_ParticlePool.items + index));
+    if (holder.p->count > 0)
+        holder.p->count--;
 }

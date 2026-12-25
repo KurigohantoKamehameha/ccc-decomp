@@ -391,12 +391,12 @@ void Mob_DrawParts(MobLayout *mobLayout, float x, float y, int c, int d)
     }
 }
 
-extern void Mob_Draw(Script *script, float x, float y, int a)
+void Mob_Draw(Script *script, float x, float y, int a)
 {
     Mob_DrawParts((MobLayout *)script, x, y, -1, 0);
 }
 
-extern void Mob_SetFrame(Script *script, int frame)
+void Mob_SetFrame(Script *script, int frame)
 {
     int i;
     for (i = 0; i < script->taskCount; i++) {
@@ -405,7 +405,7 @@ extern void Mob_SetFrame(Script *script, int frame)
     }
 }
 
-extern void Mob_SetPartFrame(Script *script, int part, int frame)
+void Mob_SetPartFrame(Script *script, int part, int frame)
 {
     if (script && script->tasks && part >= 0 && part < script->taskCount) {
         RenderTask *task = &script->tasks[part];
@@ -413,28 +413,28 @@ extern void Mob_SetPartFrame(Script *script, int part, int frame)
     }
 }
 
-extern void Mob_SetPartFlags(Script *script, int flags)
+void Mob_SetPartFlags(Script *script, int flags)
 {
     int i;
     for (i = 0; i < script->taskCount; i++)
         script->tasks[i].flags |= flags;
 }
 
-extern void Mob_ClearPartFlags(Script *script, int flags)
+void Mob_ClearPartFlags(Script *script, int flags)
 {
     int i;
     for (i = 0; i < script->taskCount; i++)
         script->tasks[i].flags &= ~flags;
 }
 
-extern void Mob_SetPriority(Script *script, int priority)
+void Mob_SetPriority(Script *script, int priority)
 {
     int i;
     for (i = 0; i < script->taskCount; i++)
         script->tasks[i].priority = priority;
 }
 
-extern void Mob_NegatePriorities(Script *script)
+void Mob_NegatePriorities(Script *script)
 {
     int i;
     for (i = 0; i < script->taskCount; i++) {
@@ -444,7 +444,7 @@ extern void Mob_NegatePriorities(Script *script)
     }
 }
 
-extern void Mob_RestorePriorities(Script *script)
+void Mob_RestorePriorities(Script *script)
 {
     int i;
     for (i = 0; i < script->taskCount; i++) {
@@ -454,27 +454,27 @@ extern void Mob_RestorePriorities(Script *script)
     }
 }
 
-extern void Mob_SetPartPriority(Script *script, int part, int priority)
+void Mob_SetPartPriority(Script *script, int part, int priority)
 {
     if (script && script->tasks && part >= 0)
         script->tasks[part].priority = priority;
 }
 
-extern int Mob_GetPartPriority(Script *script, int part)
+int Mob_GetPartPriority(Script *script, int part)
 {
     if (!script || !script->tasks || part < 0)
         return -1;
     return script->tasks[part].priority;
 }
 
-extern int Mob_GetPartCount(Script *script)
+int Mob_GetPartCount(Script *script)
 {
     if (script)
         return script->taskCount;
     return 0;
 }
 
-extern void Mob_GetPartPos(Script *script, int part, void *pos)
+void Mob_GetPartPos(Script *script, int part, void *pos)
 {
     Vec3 *out = (Vec3 *)pos;
     RenderTask *task = &script->tasks[part];
@@ -483,7 +483,7 @@ extern void Mob_GetPartPos(Script *script, int part, void *pos)
     out->z = task->matrix.m[14];
 }
 
-extern void Mob_SetPartPos(Script *script, int part, const void *pos)
+void Mob_SetPartPos(Script *script, int part, const void *pos)
 {
     if (script && script->tasks && part >= 0 && pos) {
         const Vec3 *src = (const Vec3 *)pos;
@@ -494,7 +494,7 @@ extern void Mob_SetPartPos(Script *script, int part, const void *pos)
     }
 }
 
-extern void Mob_SetPartOffset(Script *script, int part, const void *offset)
+void Mob_SetPartOffset(Script *script, int part, const void *offset)
 {
     const Vec2 *src = (const Vec2 *)offset;
     if (script && script->tasks && part >= 0) {
@@ -505,7 +505,7 @@ extern void Mob_SetPartOffset(Script *script, int part, const void *offset)
     }
 }
 
-extern void Mob_MoveRootParts(Script *script, const Vec3A *offset)
+void Mob_MoveRootParts(Script *script, const Vec3A *offset)
 {
     int i;
     if (!script || !script->tasks)
@@ -524,7 +524,7 @@ extern void Mob_MoveRootParts(Script *script, const Vec3A *offset)
     }
 }
 
-extern void Mob_SetPartImage(Script *script, int part, int index, int image)
+void Mob_SetPartImage(Script *script, int part, int index, int image)
 {
     if (script && script->tasks && part >= 0 && part < script->taskCount) {
         RenderTask *task = &script->tasks[part];
@@ -535,7 +535,7 @@ extern void Mob_SetPartImage(Script *script, int part, int index, int image)
     }
 }
 
-extern int Mob_GetPartImage(Script *script, int part, int index)
+int Mob_GetPartImage(Script *script, int part, int index)
 {
     RenderTask *task;
     int n;
@@ -548,7 +548,7 @@ extern int Mob_GetPartImage(Script *script, int part, int index)
     return ((int *)task->data)[n];
 }
 
-extern int Mob_GetPartMatrix(Script *script, int part, float **mtx)
+int Mob_GetPartMatrix(Script *script, int part, float **mtx)
 {
     if (script && script->tasks && part >= 0) {
         *mtx = script->tasks[part].matrix.m;
@@ -557,7 +557,7 @@ extern int Mob_GetPartMatrix(Script *script, int part, float **mtx)
     return 0;
 }
 
-extern int Mob_SetPartMatrix(Script *script, int part, const float *mtx)
+int Mob_SetPartMatrix(Script *script, int part, const float *mtx)
 {
     if (!script || !script->tasks || part < 0 || !mtx)
         return 0;
@@ -565,7 +565,7 @@ extern int Mob_SetPartMatrix(Script *script, int part, const float *mtx)
     return 1;
 }
 
-extern int Mob_ResetPartMatrix(Script *script, int part)
+int Mob_ResetPartMatrix(Script *script, int part)
 {
     if (!script || !script->tasks || part < 0)
         return 0;
@@ -590,7 +590,7 @@ int Mob_FindPart(Script *script, const char *name)
     return -1;
 }
 
-extern LayoutColor Mob_GetPartColor(Script *script, int part)
+LayoutColor Mob_GetPartColor(Script *script, int part)
 {
     LayoutColor none;
     if (!script || !script->tasks || part < 0 || part >= script->taskCount) {
@@ -600,7 +600,7 @@ extern LayoutColor Mob_GetPartColor(Script *script, int part)
     return script->tasks[part].color.current;
 }
 
-extern void Mob_SetPartColor(Script *script, int part, LayoutColor color)
+void Mob_SetPartColor(Script *script, int part, LayoutColor color)
 {
     if (script && script->tasks && part >= 0 && part < script->taskCount) {
         RenderTask *task = &script->tasks[part];
@@ -608,7 +608,7 @@ extern void Mob_SetPartColor(Script *script, int part, LayoutColor color)
     }
 }
 
-extern void Mob_SetPartScale(Script *script, int part, const Vec2A *scale)
+void Mob_SetPartScale(Script *script, int part, const Vec2A *scale)
 {
     if (script && script->tasks && part >= 0 && part < script->taskCount) {
         RenderTask *task = &script->tasks[part];
@@ -617,7 +617,7 @@ extern void Mob_SetPartScale(Script *script, int part, const Vec2A *scale)
     }
 }
 
-extern void Mob_SetVar(LayoutRes *res, int var, int value)
+void Mob_SetVar(LayoutRes *res, int var, int value)
 {
     if (res->vars)
         res->vars[var] = value;
@@ -664,7 +664,7 @@ Mob *Mob_CreateOrFail(int slots, Script *script, int cap, unsigned int flags, vo
     return mob;
 }
 
-extern void Mob_Delete(Mob *mob)
+void Mob_Delete(Mob *mob)
 {
     if (mob) {
         if (mob->packs)
@@ -675,7 +675,7 @@ extern void Mob_Delete(Mob *mob)
     }
 }
 
-extern int Mob_GetFlags(Mob *mob)
+int Mob_GetFlags(Mob *mob)
 {
     if (mob)
         return mob->flags;
@@ -689,7 +689,7 @@ typedef struct MobKeySample {
     };
 } MobKeySample;
 
-extern MobKey *Mob_SampleTrack(Mob *mob, MobKey *key, MobAnim *anim, int track, int time, int unused)
+MobKey *Mob_SampleTrack(Mob *mob, MobKey *key, MobAnim *anim, int track, int time, int unused)
 {
     MobKey *from;
     MobKey *to;

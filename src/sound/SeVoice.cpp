@@ -20,6 +20,11 @@ int func_0899B9CC(int, int);
 int func_0899B6F8(int);
 extern void sceKernelWaitThreadEnd(int, void *);
 extern void sceKernelDeleteThread(int);
+extern SeVoices *g_SeVoices;
+static SeVoices *g_SeVoices;
+void func_0899B564(void *);
+void func_08999F68(int, int, int, void *);
+void sceKernelExitThread(int);
 }
 
 inline void *New(unsigned size, int align)
@@ -302,4 +307,82 @@ int SeVoice_Play(int bank, int program, int tone, int fade, int volume, int pan,
     seVoice->handle = handle;
     Chan_Start(seVoice, seVoices, 1);
     return seVoice->serial;
+}
+
+void SeVoice_UpdateFinished(void)
+{
+    int i;
+    for (i = 0; i < 32; i++) {
+        if (g_SeVoices->voices[i].used) {
+            int status = sceSsVoiceGetStatus(g_SeVoices->voices[i].handle);
+            if (status < 0 || status == 1)
+                g_SeVoices->voices[i].used = 0;
+        }
+    }
+}
+
+static inline unsigned char LerpU8(const unsigned char &a, const unsigned char &b, const float &t)
+{
+    return (unsigned char)(int)((float)a + (float)(b - a) * t);
+}
+
+static inline float ClampF(const float &v, const float &lo, const float &hi)
+{
+    return v < lo ? lo : (v <= hi ? v : hi);
+}
+
+int SeVoice_ThreadMain(void)
+{
+    int bufferIndex = 0;
+    while (g_SeVoiceThreadRunning) {
+        int i;
+        func_0899B564(g_SeVoiceBuffers[bufferIndex]);
+        func_08999F68(2, 0x8000, 0x8000, g_SeVoiceBuffers[bufferIndex]);
+        bufferIndex ^= 1;
+        for (i = 0; i < 32; i++) {
+            unsigned int state, flags;
+            int timer, volume, changed;
+            if (!g_SeVoices->voices[i].used)
+                continue;
+            state = g_SeVoices->voices[i].fade;
+            flags = state >> 16;
+            timer = state & 0xFFFF;
+            changed = 0;
+            volume = 0;
+            if (flags & 2) {
+                volume = LerpU8(g_SeVoices->voices[i].startVolume, g_SeVoices->voices[i].targetVolume,
+                    g_SeVoices->voices[i].current);
+                changed = 1;
+            } else if (flags & 4) {
+                volume = LerpU8(g_SeVoices->voices[i].startVolume, g_SeVoices->voices[i].targetVolume,
+                    g_SeVoices->voices[i].current);
+                changed = 1;
+            }
+            if (flags & 3) {
+                volume = LerpU8(g_SeVoices->voices[i].startVolume, g_SeVoices->voices[i].targetVolume,
+                    g_SeVoices->voices[i].current);
+                changed = 1;
+            }
+            if (!changed)
+                continue;
+            g_SeVoices->voices[i].current += g_SeVoices->voices[i].step;
+            timer--;
+            g_SeVoices->voices[i].current = ClampF(g_SeVoices->voices[i].current, 0.0f, 1.0f);
+            SeVoice_SetVolume(g_SeVoices->voices[i].serial, volume);
+            if (timer < 0) {
+                if (flags & 4) {
+                    Sound_StopNote(g_SeVoices->voices[i].serial, 0);
+                }
+                flags = 8;
+            }
+            {
+                int neg = timer < 0;
+                if (neg)
+                    timer = 0;
+            }
+            g_SeVoices->voices[i].fade = (flags << 16) | timer;
+        }
+    }
+    sceKernelExitThread(0);
+    return 0;
 }

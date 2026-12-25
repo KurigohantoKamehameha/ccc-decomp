@@ -8,6 +8,7 @@
 #include "game/effect_context_funcs.h"
 #include "game/effect_heap_funcs.h"
 #include "game/effect_pack_funcs.h"
+#include "game/effect_render.h"
 #include "game/effect_render_funcs.h"
 #include "game/effect_render_globals.h"
 #include "game/effect_screen_funcs.h"
@@ -23,6 +24,7 @@
 #include "game/mat4_funcs.h"
 #include "game/math_funcs.h"
 #include "game/model_funcs.h"
+#include "game/offset_keys_funcs.h"
 #include "game/particle.h"
 #include "game/particle_funcs.h"
 #include "game/particle_list_funcs.h"
@@ -30,14 +32,74 @@
 #include "game/position_keys_funcs.h"
 #include "game/psp_funcs.h"
 #include "game/random_funcs.h"
+#include "game/rotation_keys_funcs.h"
 #include "game/shape_keys_funcs.h"
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
 
 extern "C" {
+extern Mat4A g_EmitterRotation;
 extern const Vec3 D_08A1F678;
 extern const Vec3 D_08A1F684;
 extern void *sceGeEdramGetAddr(void);
+}
+
+Mat4A *Emitter_BuildRotation(Emitter *emitter, void *rotation)
+{
+    Vec3 *rot = (Vec3 *)rotation;
+    Vfpu_Mat4Identity(&g_EmitterRotation);
+    if (!((-0.00001f < ((float *)rotation)[0] < 0.00001f) && (-0.00001f < ((float *)rotation)[1] < 0.00001f) &&
+            (-0.00001f < ((float *)rotation)[2] < 0.00001f))) {
+        if (((Vec3 *)rotation)->x != 0.0f && ((Vec3 *)rotation)->y == 0.0f && ((Vec3 *)rotation)->z == 0.0f) {
+            sceVfpuMatrix4RotX(&g_EmitterRotation, &g_EmitterRotation, ((Vec3 *)rotation)->x);
+            return &g_EmitterRotation;
+        }
+        if (((Vec3 *)rotation)->x == 0.0f && ((Vec3 *)rotation)->y != 0.0f && ((Vec3 *)rotation)->z == 0.0f) {
+            sceVfpuMatrix4RotY(&g_EmitterRotation, &g_EmitterRotation, ((Vec3 *)rotation)->y);
+            return &g_EmitterRotation;
+        }
+        if (((Vec3 *)rotation)->x == 0.0f && ((Vec3 *)rotation)->y == 0.0f && ((Vec3 *)rotation)->z != 0.0f) {
+            sceVfpuMatrix4RotZ(&g_EmitterRotation, &g_EmitterRotation, ((Vec3 *)rotation)->z);
+            return &g_EmitterRotation;
+        }
+        float z, y, x;
+        x = emitter->shape.rotation.x;
+        y = emitter->shape.rotation.y;
+        z = emitter->shape.rotation.z;
+        switch (emitter->rotationOrder) {
+        case 0: {
+            Mat4A temp;
+            Mat4_RotateLocalXYZ((Mat4 *)&temp, (Mat4 *)&g_EmitterRotation, x, y, z);
+            break;
+        }
+        case 1: {
+            Mat4A temp;
+            Mat4_RotateLocalXZY((Mat4 *)&temp, (Mat4 *)&g_EmitterRotation, x, y, z);
+            break;
+        }
+        case 2: {
+            Mat4A temp;
+            Mat4_RotateLocalYXZ((Mat4 *)&temp, (Mat4 *)&g_EmitterRotation, x, y, z);
+            break;
+        }
+        case 3: {
+            Mat4A temp;
+            Mat4_RotateLocalYZX((Mat4 *)&temp, (Mat4 *)&g_EmitterRotation, x, y, z);
+            break;
+        }
+        case 4: {
+            Mat4A temp;
+            Mat4_RotateLocalZXY((Mat4 *)&temp, (Mat4 *)&g_EmitterRotation, x, y, z);
+            break;
+        }
+        case 5: {
+            Mat4A temp;
+            Mat4_RotateLocalZYX((Mat4 *)&temp, (Mat4 *)&g_EmitterRotation, x, y, z);
+            break;
+        }
+        }
+    }
+    return &g_EmitterRotation;
 }
 
 void Emitter_UpdateSpawn(Emitter *emitter)
@@ -809,4 +871,52 @@ void Emitter_DrawBlur(int emitter, int pack)
 void Emitter_DrawKind9(int emitter, int pack)
 {
     Emitter_DrawScreenParticles(emitter, pack);
+}
+
+static __inline int HasFlag(Effect *effect)
+{
+    return ((unsigned int)effect->flags & 0x10) >> 4;
+}
+
+void Emitter_PrepareDraw(Emitter *emitter, void *pack)
+{
+    EffectRenderContext *effectRenderContext;
+    Particle *particle;
+    if (emitter->particles.count == 0) {
+        return;
+    }
+    effectRenderContext = (EffectRenderContext *)EffectRender_GetContext();
+    effectRenderContext->emitter = emitter;
+    effectRenderContext->pack = (EffectPack *)pack;
+    effectRenderContext->mode = emitter->kind;
+    effectRenderContext->kind = PositionKeys_GetAttachKind((char *)emitter->positionKeys);
+    if (emitter->kind == 1) {
+        effectRenderContext->space = 4;
+    } else {
+        effectRenderContext->space = RotationKeys_GetMode((char *)emitter->rotationKeys);
+    }
+    effectRenderContext->follow = ((unsigned int)emitter->flags2 & 6) >> 1;
+    effectRenderContext->noScale = (PositionKeys_GetAttachKind((char *)emitter->positionKeys) == 0x10 ||
+                                       PositionKeys_GetAttachKind((char *)emitter->positionKeys) == 0x11)
+                                       ? 1
+                                       : 0;
+    effectRenderContext->useScale = ((unsigned int)emitter->flags & 0x10) >> 4;
+    if (emitter->offsetKeys) {
+        effectRenderContext->ofsScale = OffsetKeys_IsScaled((char *)emitter->offsetKeys);
+    } else {
+        effectRenderContext->ofsScale = 0;
+    }
+    effectRenderContext->forceVisible = ((emitter->flags & 8) || emitter->kind == 5) ? 1 : 0;
+    effectRenderContext->color =
+        HasFlag((Effect *)EffectContext_GetEffect()) ? &((Effect *)EffectContext_GetEffect())->color : 0;
+    emitter->quadCount = 0;
+    particle = ParticleList_First(&emitter->particles);
+    while (particle) {
+        Particle_PrepareDraw(particle);
+        Particle_CheckVisible(particle, emitter, 0);
+        if (particle->flags & 8) {
+            emitter->quadCount++;
+        }
+        particle = ParticleList_Next(&emitter->particles);
+    }
 }

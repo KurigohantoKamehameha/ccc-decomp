@@ -22,9 +22,6 @@ int sceKernelPowerTick(int);
 int sceUtilityGamedataInstallShutdownStart(void);
 int sceUtilityGamedataInstallUpdate(int);
 extern int sceUtilityGamedataInstallInitStart();
-}
-
-extern "C" {
 void MsgDialogTask_Request(void *, MsgDialogInfo *);
 }
 

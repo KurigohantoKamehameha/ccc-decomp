@@ -32,6 +32,7 @@ extern "C" {
 extern int EffectBone_FollowActor(int, int);
 extern int EffectBone_Follow(int, int);
 extern int EffectBone_Place(int, int);
+Mat44A EffectBone_GetTranslation(Effect *);
 }
 
 int FieldEffect_PlaceOnBone(Effect *effect, int arg1)
@@ -248,10 +249,6 @@ int FieldEffect_UpdateMode7(int effect, float *range)
     if (range)
         faded = FieldEffect_UpdateDistanceFade((void *)effect, 7, *range);
     return moved != 0 && faded != 0;
-}
-
-extern "C" {
-Mat44A EffectBone_GetTranslation(Effect *);
 }
 
 int FieldEffect_MoveParticles(void *effect, int arg1)
@@ -498,5 +495,29 @@ void FieldEffect_SpawnWithAlpha(int alphaStep)
         color.z = 1.0f;
         color.w = (float)alphaStep * 0.25f;
         effect->color = color;
+    }
+}
+
+void FieldEffect_SetScaleById(int id, float scale)
+{
+    Effect *effect = FieldEffect_FindById(id);
+    if (effect) {
+        Vec3 vec;
+        vec.x = scale;
+        vec.y = scale;
+        vec.z = scale;
+        effect->scale = vec;
+    }
+}
+
+void FieldEffect_SetScaleByKey2(int key, float scale)
+{
+    Effect *effect = FieldEffect_FindByKey2(key);
+    if (effect) {
+        Vec3 vec;
+        vec.x = scale;
+        vec.y = scale;
+        vec.z = scale;
+        effect->scale = vec;
     }
 }

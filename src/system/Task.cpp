@@ -3,8 +3,14 @@
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
 #include "game/task_internal.h"
+#include "game/task_list_funcs.h"
+
+extern "C" {
+extern int g_TaskDtorDepth;
+}
 
 typedef TNode<Task *> Node;
+
 typedef List<Task *>::iterator Iter;
 
 struct HeapTag {
@@ -96,4 +102,75 @@ void Task_UpdateDefault(void)
 
 void Task_DrawDefault(void)
 {
+}
+
+void Task_Dtor(Task *task, int flags)
+{
+    if (task) {
+        task->vt = &Task_vtable;
+        g_TaskDtorDepth++;
+        Task_DeleteChildren(task);
+        if (task->parent) {
+            List<Task *>::iterator iter;
+            iter = task->parent->children.begin();
+            while (iter != task->parent->children.end()) {
+                if (*iter == task) {
+                    task->parent->children.erase(iter);
+                    break;
+                }
+                ++iter;
+            }
+        }
+        g_TaskDtorDepth--;
+        task->magic = 0;
+        if (&task->children) {
+            TaskList_Clear((ListHead *)&task->children);
+            if (task->children.head)
+                Mem_Free(task->children.head);
+        }
+        if (flags & 1)
+            Mem_Free(task);
+    }
+}
+
+void Task_SetEnabled(Task *task, unsigned char enabled)
+{
+    int i;
+    for (i = 0; i < 2; i++)
+        task->slots[i].active = enabled;
+}
+
+unsigned char Task_IsEnabled(Task *task)
+{
+    unsigned char result = 0;
+    int i;
+    for (i = 0; i < 2; i++)
+        result = result || task->slots[i].active;
+    return result;
+}
+
+struct Obj {
+    char p[0x44];
+    virtual void v0(int);
+};
+
+void Task_DeleteChildren(Task *task)
+{
+    int i;
+    while (task->children.size()) {
+        List<Task *>::iterator it = task->children.end();
+        --it;
+        if (*it)
+            ((Obj *)*it)->v0(3);
+    }
+    for (i = 0; i < 8; i++)
+        task->flags[i].used = 0;
+}
+
+int Task_GetChild(Task *task, int index)
+{
+    List<Task *>::iterator iter = task->children.begin();
+    for (int i = 0; i < index; i++)
+        ++iter;
+    return (int)*iter;
 }

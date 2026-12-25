@@ -128,3 +128,19 @@ void EffectTrack_Draw(EffectTrack *effectTrack, Effect *effect)
         Emitter_Draw(emitter, (int)effect->pack);
     }
 }
+
+float EffectTrack_GetMaxLife(void *trackArg)
+{
+    EffectTrack *track = (EffectTrack *)trackArg;
+    float maxLife = 0.0f;
+    int index;
+    for (index = 0; index < 0x20; index++) {
+        int emitter = EmitterPool_Get(track->emitterIds[index]);
+        if (emitter != 0) {
+            float life = Emitter_GetMaxLife((Emitter *)emitter);
+            if (!(life <= maxLife))
+                maxLife = life;
+        }
+    }
+    return maxLife;
+}

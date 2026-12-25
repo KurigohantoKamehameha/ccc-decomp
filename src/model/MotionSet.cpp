@@ -193,3 +193,14 @@ float MotionSet_GetLength(MotionSet *motionSet, int idx, int id)
 none:
     return 0.0f;
 }
+
+void MotionSet_Play(int a, int b, int c, int d, int e, float arg5)
+{
+    MotionSet_PlayFrom((MotionSet *)a, (MotionSet *)a, b, c, d, e, arg5);
+}
+
+void MotionSet_PlayRange(
+    MotionSet *motionSet, int b, int c, int d, int e, int f, float arg6, float arg7, float arg8, float arg9)
+{
+    MotionSet_PlayRangeFrom(motionSet, motionSet, b, c, d, e, f, arg6, arg7, arg8, arg9);
+}

@@ -996,3 +996,48 @@ void BgField_UpdateColorFade(BgField *bgField)
         }
     }
 }
+
+void BgField_StartPaletteAnim(BgField *bgField, int index, int texId, int r, int g, int b, int a, float speed)
+{
+    int texture = Model_FindTexture(((char *)&((BgFieldModel *)bgField->models)[index].model), texId);
+    if (texture == 0)
+        return;
+    PaletteAnim_SetParams((&((BgFieldModel *)bgField->models)[index].paletteAnim), r, g, b, a, speed);
+    PaletteAnim_SetTexture((&((BgFieldModel *)bgField->models)[index].paletteAnim), (Texture *)texture);
+    Model_SetFlags((Model *)((char *)&((BgFieldModel *)bgField->models)[index].model), 0x1000);
+}
+
+#define MIN(a, b) ((a) <= (b) ? (a) : (b))
+
+void BgField_PlayModel(BgField *bgField, int index, bool on)
+{
+    BgFieldModel *model = &((BgFieldModel *)bgField->models)[index];
+    if (model == 0 || !(model->flags & 1))
+        return;
+    if (((int)model->model.motion) != 0) {
+        model->model.frame = MIN(Motion_GetLength((Motion *)((int)model->model.motion)), 0.0f);
+        if (on) {
+            model->model.speedScale = 0.0f;
+        } else {
+            float one = 1.0f;
+            model->model.speedScale = one;
+        }
+        Model_Update(&model->model);
+    }
+    model->model.motionPaused = on & 0xFF;
+}
+
+void BgField_ChangeModelMotion(BgField *bgField, int index, int motionId)
+{
+    char path[256];
+    struct BgFieldModel *model = &((struct BgFieldModel *)bgField->models)[index];
+    if (model && (model->flags & 1)) {
+        memset(path, 0, 0xFF);
+        sprintf(path, "field_new/%03d/%s", bgField->id, motionId);
+        Motion_Release((Motion *)&model->motion);
+        Motion_LoadFileMode4((Motion *)&model->motion, path);
+        model->motionId = 0;
+        Model_AddMotion((Model *)((char *)&model->model), (Motion *)((char *)&model->motion));
+        Model_PlayMotion((Model *)((char *)&model->model), 0, 0, 1, 0, 0.0f);
+    }
+}

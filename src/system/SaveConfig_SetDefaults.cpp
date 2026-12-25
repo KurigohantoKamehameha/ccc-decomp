@@ -2,7 +2,7 @@
 #include "game/save_config_funcs.h"
 
 extern "C" {
-extern void SaveConfig_SetDefaults(SaveConfig *saveConfig)
+void SaveConfig_SetDefaults(SaveConfig *saveConfig)
 {
     volatile unsigned int new_var;
     unsigned long new_var2;

@@ -1727,3 +1727,25 @@ void GameCamera_StartKeyMove(CamN *cam, int alt)
     cam->target = at;
     cam->shotFrame++;
 }
+
+void GameCamera_StepRoll(GameCamera *camera)
+{
+    int frames;
+
+    frames = camera->rollFrames;
+    if (frames > 0) {
+        camera->rollFrames = (int)(frames - 1);
+        GameCamera_SetRoll(camera, GameCamera_GetRoll(camera) + camera->rollStep);
+    }
+}
+
+void GameCamera_StepFov(GameCamera *camera)
+{
+    int frames;
+
+    frames = camera->fovFrames;
+    if (frames > 0) {
+        camera->fovFrames = (int)(frames - 1);
+        GameCamera_SetFov(camera, GameCamera_GetFov(camera) + (camera->fovStep * 0.017453292f));
+    }
+}

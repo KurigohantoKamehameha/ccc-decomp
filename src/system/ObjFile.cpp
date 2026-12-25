@@ -256,3 +256,20 @@ void ObjFile_InitGlobal(void)
     ObjFileEntry_Ctor((ObjFileEntry *)&g_ObjFileList);
     __record_needed_destruction(D_08A29A0C);
 }
+
+int ObjFile_FindValueByKey(int key)
+{
+    ObjFileEntry *entry;
+    for (entry = g_ObjFileList.first; entry != 0; entry = entry->next) {
+        if (entry->flags & 1) {
+            int i;
+            for (i = 0; i < entry->pack.count; i++) {
+                if (key == (int)PackFile_GetData(&entry->pack, i))
+                    return entry->packRefs[i];
+            }
+        } else if (key == (int)entry->source.data) {
+            return entry->refs;
+        }
+    }
+    return -1;
+}

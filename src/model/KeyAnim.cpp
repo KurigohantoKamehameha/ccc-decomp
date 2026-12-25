@@ -164,3 +164,11 @@ int KeyAnim_IsConstant(KeyAnim *keyAnim)
 {
     return ((unsigned int)(keyAnim->flags & 0x10) >> 4);
 }
+
+void KeyAnim_CheckKeys(KeyAnim *keyAnim, int keys, unsigned char stride)
+{
+    if (*(unsigned short *)KeyAnim_GetKey(keys, stride, 1) != 0x4000)
+        keyAnim->flags |= 1;
+    else
+        keyAnim->flags |= 0x10;
+}

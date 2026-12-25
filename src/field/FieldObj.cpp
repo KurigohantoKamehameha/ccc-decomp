@@ -2,6 +2,7 @@
 #include "game/actor.h"
 #include "game/actor_funcs.h"
 #include "game/bg_field_funcs.h"
+#include "game/box_funcs.h"
 #include "game/camera_globals.h"
 #include "game/chara_funcs.h"
 #include "game/chara_id_funcs.h"
@@ -25,6 +26,7 @@
 #include "game/game_camera_funcs.h"
 #include "game/game_flags.h"
 #include "game/game_state_funcs.h"
+#include "game/gfx_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/model.h"
 #include "game/model_funcs.h"
@@ -39,6 +41,7 @@
 #include "game/sound_globals.h"
 #include "game/sphere_funcs.h"
 #include "game/vec.h"
+#include "game/vec_copy.h"
 #include "game/vec_ops.h"
 #include "game/vfpu_funcs.h"
 
@@ -1722,4 +1725,170 @@ void FieldObj_UpdateIfRunning(void)
         return;
     }
     FieldObj_UpdateManual();
+}
+
+void FieldObj_ToggleChocolate(int id, int on)
+{
+    int i;
+    for (i = 0; i < 4; i++) {
+        FieldObjNode *head = (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230);
+        FieldObjNode *node;
+        for (node = head->next; node != (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230); node = node->next) {
+            FieldObj *fieldObj = node->obj;
+            if (strcmp(fieldObj->name, "chocolat_00") == 0 && id == fieldObj->id) {
+                if (on) {
+                    fieldObj->flags |= 0x20;
+                    Flag_SetObject((void *)fieldObj->id, 1);
+                } else {
+                    fieldObj->flags &= ~0x20;
+                    Flag_SetObject((void *)fieldObj->id, 0);
+                }
+            }
+        }
+    }
+}
+
+void FieldObj_SetPosByName(const char *name, int id, Pos3W pos)
+{
+    FieldObjNode *node = 0;
+    FieldObj *fieldObj = 0;
+    int i;
+    for (i = 0; i < 4; i++) {
+        node = &g_FieldObjLists[i]->head;
+        for (node = node->next; node != &g_FieldObjLists[i]->head; node = node->next) {
+            fieldObj = node->obj;
+            if (fieldObj && strcmp(fieldObj->name, name) == 0 && fieldObj->id == id) {
+                FieldObj_SetPos(fieldObj, pos);
+                break;
+            }
+        }
+    }
+}
+
+void FieldObj_DrawLast(void)
+{
+    int index;
+    int drawFlags;
+    FieldObjNode *head;
+    FieldObj *fieldObj;
+    FieldObjNode *node;
+
+    if ((Field_HasFlag(0x1100) == 0) && (g_GameState.flags & GAME_FIELD_ACTIVE)) {
+        for (index = 0; index < 4; index++) {
+            head = &g_FieldObjLists[index]->head;
+            node = head->next;
+            if (node != head) {
+                do {
+                    fieldObj = node->obj;
+                    if (!(fieldObj->flags & 0x10000)) {
+                        drawFlags = fieldObj->drawFlags;
+                        if (!(drawFlags & 1) && (drawFlags & 8)) {
+                            FieldObj_Draw(fieldObj);
+                        }
+                    }
+                    node = node->next;
+                } while (node != &g_FieldObjLists[index]->head);
+            }
+        }
+    }
+}
+
+static inline void SetPos(Model *model, const Pos3W *v)
+{
+    if (v) {
+        model->position.x = v->x;
+        model->position.y = v->y;
+        model->position.z = v->z;
+    }
+}
+
+void FieldObj_SetPos(FieldObj *fieldObj, Pos3W pos)
+{
+    if (*fieldObj->vars) {
+        (*(Pos3W *)&fieldObj->moveFrom) = (*(Pos3W *)&fieldObj->moveTo) = Pos3W(0.0f, 0.0f, 0.0f);
+        fieldObj->moveTime = 0;
+        fieldObj->moveDuration = 0;
+        Model *model = *fieldObj->vars;
+        (*(Pos3W *)&fieldObj->position) = pos;
+        SetPos(model, &pos);
+        Model_BuildMatrix(model);
+    }
+}
+
+struct Shape {
+    int type;
+    Vec3 pts[8];
+};
+
+#define SET_VEC(v, p)                                                                                                  \
+    v.x = p.x;                                                                                                         \
+    v.y = p.y;                                                                                                         \
+    v.z = p.z;
+#define DEG2RAD(d) ((d) * 0.017453292f)
+#define TEST_EDGES(n)                                                                                                  \
+    for (int i = 0; i < n; i += 2) {                                                                                   \
+        SET_VEC(a, s->pts[i])                                                                                          \
+        SET_VEC(b, s->pts[i + 1])                                                                                      \
+        if (Box_ContainsPoint((Vec3 *)&pos, (Vec3 *)&a, (Vec3 *)&b, &m))                                               \
+            return 1;                                                                                                  \
+    }
+
+int FieldObj_IsActorInside(FieldObj *fieldObj, Actor *actor)
+{
+    Vec4A pos;
+    Actor_GetPos(actor, &pos);
+    if (fieldObj->shape) {
+        switch (((Shape *)fieldObj->shape)->type) {
+        case 0: {
+            Shape *s = (Shape *)fieldObj->shape;
+            Vec4A a, b, t;
+            Mat44A m;
+            Vfpu_Mat4Identity(&m);
+            sceVfpuMatrix4RotY(&m, &m, DEG2RAD(fieldObj->rotation.y));
+            SET_VEC(t, fieldObj->position)
+            t.w = 1.0f;
+            Vfpu_Mat4Translate(&m, &m, &t);
+            SET_VEC(a, s->pts[0])
+            SET_VEC(b, s->pts[1])
+            if (Box_ContainsPoint((Vec3 *)&pos, (Vec3 *)&a, (Vec3 *)&b, &m))
+                return 1;
+            break;
+        }
+        case 1: {
+            Shape *s = (Shape *)fieldObj->shape;
+            Mat44A m;
+            Vec4A a, b, t;
+            Vfpu_Mat4Identity(&m);
+            Gfx_SetWorldMatrix(&m);
+            sceVfpuMatrix4RotY(&m, &m, DEG2RAD(fieldObj->rotation.y));
+            SET_VEC(t, fieldObj->position)
+            t.w = 1.0f;
+            Vfpu_Mat4Translate(&m, &m, &t);
+            TEST_EDGES(4)
+            break;
+        }
+        case 2: {
+            Shape *s = (Shape *)fieldObj->shape;
+            pos.y += 0.75f;
+            if (Sphere_Overlaps((const Vec3Copy *)&pos, (const Vec3Copy *)&fieldObj->position, actor->settings->radius,
+                    s->pts[0].x))
+                return 1;
+            break;
+        }
+        case 3: {
+            Shape *s = (Shape *)fieldObj->shape;
+            Mat44A m;
+            Vec4A a, b, t;
+            Vfpu_Mat4Identity(&m);
+            Gfx_SetWorldMatrix(&m);
+            sceVfpuMatrix4RotY(&m, &m, DEG2RAD(fieldObj->rotation.y));
+            SET_VEC(t, fieldObj->position)
+            t.w = 1.0f;
+            Vfpu_Mat4Translate(&m, &m, &t);
+            TEST_EDGES(8)
+            break;
+        }
+        }
+    }
+    return 0;
 }

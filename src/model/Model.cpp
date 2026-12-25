@@ -1,36 +1,28 @@
 #include "game/model.h"
 #include "game/file_funcs.h"
+#include "game/heap3_funcs.h"
 #include "game/heap_funcs.h"
 #include "game/libc_funcs.h"
+#include "game/mem_globals.h"
 #include "game/model_data.h"
 #include "game/model_funcs.h"
 #include "game/model_globals.h"
 #include "game/model_parts.h"
+#include "game/motion.h"
 #include "game/motion_funcs.h"
 #include "game/obj_file_funcs.h"
 #include "game/psp_funcs.h"
 #include "game/render_queue_globals.h"
 #include "game/tex_data_funcs.h"
 #include "game/tex_ref.h"
+#include "game/tex_ref_funcs.h"
 #include "game/vec.h"
 #include "game/vec_copy.h"
 #include "game/vfpu_funcs.h"
 
 extern "C" {
-extern char D_08ADF190[];
-extern void Model_Reset(void *);
-extern char TexRef_Dtor[];
-extern int __vec_delete(int, int, int, void *, int, int);
-int sceKernelDcacheWritebackRange(...);
-extern int D_08A29930[];
-}
-
-void *Model_Ctor(void *model)
-{
-    Vfpu_Mat4Identity(D_08ADF190);
-    Model_Reset(model);
-    Model_ClearMotions((Model *)model);
-    return model;
+void *func_0898854C(char *, int, int, void *(*)(void *), int);
+void *__vec_new(void *, int, int, void *(*)(void *));
 }
 
 void Model_Dtor(Model *model, int flag)
@@ -39,31 +31,6 @@ void Model_Dtor(Model *model, int flag)
         Model_Unload(model);
         if (flag & 1)
             Heap_FreeOrFail(Heap_Get(3), model);
-    }
-}
-
-void Model_Unload(Model *model)
-{
-    Model_ReleaseDrawLists(model);
-    if (!(((int)model->skinMatrices) == 0)) {
-        Model_FreeMemory(model, model->skinMatrices);
-        model->skinMatrices = (Mat4 *)0;
-    }
-    if (!(((int)model->boneMatrices) == 0)) {
-        Model_FreeMemory(model, model->boneMatrices);
-        model->boneMatrices = (Mat4 *)0;
-    }
-    if (!(((int)model->textures) == 0)) {
-        __vec_delete(((int)model->textures), -1, 0x18, &TexRef_Dtor, 0x1, 0);
-        model->textures = (void *)0;
-    }
-    if (!(model->tagged8 != 0)) {
-        if (!(((int)model->data) == 0)) {
-            ObjFile_FindValueByKey(((int)model->data));
-            Model_DeleteTextures(model);
-            File_Free(model->data);
-            model->data = (void *)0;
-        }
     }
 }
 
@@ -89,29 +56,6 @@ void Model_ResetPlayback(void *modelArg)
         Model_SetMeshVisible(model, 0, 1);
         Model_BuildBindPose(model);
     }
-}
-
-void Model_Load(unsigned int *model, unsigned int path, unsigned int flags, unsigned char tagged)
-{
-    unsigned int uVar1;
-    unsigned int loadMode;
-    unsigned int size;
-    unsigned int new_var;
-    loadMode = 0;
-    if (((flags ^ 0) & 0x4000) != 0) {
-        loadMode = 4;
-    }
-    uVar1 = (unsigned int)File_Load((const char *)path, loadMode, (int *)&size, 0xffffffff, 0, 0);
-    ((Model *)model)->data = (void *)uVar1;
-    new_var = ((Model *)model)->flags;
-    ((Model *)model)->flags = new_var | flags;
-    ((Model *)model)->useTaggedHeap = tagged;
-    Model_Relocate((Model *)model);
-    if ((((Model *)model)->flags & 2) != 0) {
-        Model_CreateTextures((Model *)model);
-    }
-    Model_CreateInstanceData((Model *)model, tagged);
-    sceKernelDcacheWritebackRange(((Model *)model)->data, size);
 }
 
 void Model_ClearMotions(Model *model)
@@ -496,11 +440,6 @@ void Model_SetRootMode(Model *model, int mode)
     model->rootMode = mode;
 }
 
-int Model_GetVertexFormat(Model *model, int b, int i)
-{
-    return D_08A29930[i];
-}
-
 void Model_RebuildBonesPruned(void *model, int rootId, int skipIds, int count)
 {
     const char *boneName;
@@ -694,54 +633,6 @@ void Model_Relocate(Model *model)
     ((ModelData *)model->data)->flags |= 2;
 }
 
-void Model_SetPartVisibleByName(Model *model, const char *name, unsigned char on)
-{
-    int i;
-    for (i = 0; i < ((ModelData *)model->data)->meshCount; i++) {
-        ModelMesh *mesh = &((ModelData *)model->data)->meshes[i];
-        if (!name || strcmp(mesh->name, name) == 0) {
-            unsigned int *cmd = ((ModelPartCmds *)model->parts)[i].commands;
-            unsigned int flags = ((ModelPartCmds *)model->parts)[i].flags;
-            if (!on) {
-                if (!(flags & 1)) {
-                    *cmd++ = 0x10000000 | ((((unsigned int)((ModelPartCmds *)model->parts)[i].end) >> 24) & 0xF) << 16;
-                    *cmd = 0x08000000 | (((unsigned int)((ModelPartCmds *)model->parts)[i].end) & 0xFFFFFF);
-                    sceKernelDcacheWritebackRange(((ModelPartCmds *)model->parts)[i].commands, 8);
-                    ((ModelPartCmds *)model->parts)[i].flags |= 1;
-                }
-            } else {
-                if (flags & 1) {
-                    *cmd++ = 0x10000000 | ((((unsigned int)cmd + 8) >> 24) & 0xF) << 16;
-                    *cmd = 0x08000000 | (((unsigned int)((ModelPartCmds *)model->parts)[i].commands + 8) & 0xFFFFFF);
-                    sceKernelDcacheWritebackRange(((ModelPartCmds *)model->parts)[i].commands, 8);
-                    ((ModelPartCmds *)model->parts)[i].flags &= ~1;
-                }
-            }
-        }
-    }
-}
-
-void Model_SetPartVisible(Model *model, int i, unsigned char on)
-{
-    unsigned int *cmd = ((ModelPartCmds *)model->parts)[i].commands;
-    unsigned int flags = ((ModelPartCmds *)model->parts)[i].flags;
-    if (!on) {
-        if (!(flags & 1)) {
-            *cmd++ = 0x10000000 | ((((unsigned int)((ModelPartCmds *)model->parts)[i].end) >> 24) & 0xF) << 16;
-            *cmd = 0x08000000 | (((unsigned int)((ModelPartCmds *)model->parts)[i].end) & 0xFFFFFF);
-            sceKernelDcacheWritebackRange(((ModelPartCmds *)model->parts)[i].commands, 8);
-            ((ModelPartCmds *)model->parts)[i].flags |= 1;
-        }
-    } else {
-        if (flags & 1) {
-            *cmd++ = 0x10000000 | ((((unsigned int)cmd + 8) >> 24) & 0xF) << 16;
-            *cmd = 0x08000000 | (((unsigned int)((ModelPartCmds *)model->parts)[i].commands + 8) & 0xFFFFFF);
-            sceKernelDcacheWritebackRange(((ModelPartCmds *)model->parts)[i].commands, 8);
-            ((ModelPartCmds *)model->parts)[i].flags &= ~1;
-        }
-    }
-}
-
 float *Model_GetRotation(char **p, void *outArg)
 {
     float *out = (float *)outArg;
@@ -767,4 +658,182 @@ void *Model_GetPosition(Model *model, void *out)
     new_var = 0x40;
     sceVfpuMemcpy((unsigned int *)out, (const unsigned int *)((((char *)((B *)model->flags)) + new_var) + 0x30), 12);
     return out;
+}
+
+void Model_RemoveMotion(Model *model, Motion *v)
+{
+    int i;
+    for (i = 0; i < 32; i++) {
+        if (model->motions[i] == v) {
+            model->motions[i] = 0;
+            if (model->motion == v)
+                model->motion = 0;
+            model->motionCount--;
+            return;
+        }
+    }
+}
+
+struct MotionListener {
+    virtual void OnMotion(Model *, Motion *, int, int);
+};
+
+void Model_PlayMotion(Model *model, int kind, int key, unsigned char loop, unsigned char fade, float time)
+{
+    Motion *motion = 0;
+    model->loop = loop;
+    int idx = -1;
+    if (kind == 0) {
+        if (key < 0 || key >= 32)
+            return;
+        motion = (Motion *)model->motions[key];
+        idx = key;
+    } else if (kind == 1) {
+        for (int i = 0; i < model->motionCount; i++) {
+            Motion *motions = (Motion *)model->motions[i];
+            if (motions && motions->id == key) {
+                motion = motions;
+                idx = i;
+                break;
+            }
+        }
+    }
+    if (motion) {
+        if (fade == 1 && model->motion && model->nextMotion != model->motion && model->motion != motion) {
+            model->nextMotion = model->motion;
+            if (model->flags & 1) {
+                model->blendTime = model->frame;
+                if (model->blendTime > Motion_GetLength((Motion *)model->nextMotion))
+                    model->blendTime = Motion_GetLength((Motion *)model->nextMotion);
+                model->nextFrame = 1.0f / model->blendStep;
+                if (model->nextFrame > Motion_GetLength(motion))
+                    model->nextFrame = Motion_GetLength(motion);
+            } else {
+                model->blendTime = model->frame;
+                model->nextFrame = 0.0f;
+            }
+            model->blend = 0.0f;
+            model->frame = 0.0f;
+        } else {
+            model->blend = 1.0f;
+        }
+        model->motion = motion;
+        model->frame = time < 0.0f ? 0.0f : time;
+    }
+    model->rangeStart = -1.0f;
+    model->rangeEnd = -1.0f;
+    if (model->boneListener)
+        ((MotionListener *)model->boneListener)->OnMotion(model, (Motion *)model->motion, kind, idx);
+}
+
+inline struct TexRef *NewPool(int m)
+{
+    struct TexRef *texture = 0;
+    int n;
+    int p = (int)Heap3_NewArrayTagged((n = m) * sizeof(struct TexRef) + g_ArrayHeaderSize, 1);
+    if (p) {
+        int zd = g_ArrayHeaderSize;
+        texture = (struct TexRef *)func_0898854C(
+            (char *)(p + zd), n, sizeof(struct TexRef), (void *(*)(void *))TexRef_Ctor, 0);
+    }
+    return texture;
+}
+
+void Model_CreateInstanceData(Model *model, unsigned char tagged)
+{
+    model->useTaggedHeap = tagged;
+    if (model->skinMatrices) {
+        Model_FreeMemory(model, model->skinMatrices);
+        model->skinMatrices = 0;
+    }
+    if (model->boneMatrices) {
+        Model_FreeMemory(model, model->boneMatrices);
+        model->boneMatrices = 0;
+    }
+    int size = ((ModelData *)model->data)->boneCount * sizeof(struct Mat44);
+    if (tagged) {
+        model->skinMatrices = (Mat4 *)Model_NewTaggedMemoryOrFail(model, size);
+        model->boneMatrices = (Mat4 *)Model_NewTaggedMemoryOrFail(model, size);
+    } else {
+        model->skinMatrices = (Mat4 *)Model_NewMemoryOrFail(model, size);
+        model->boneMatrices = (Mat4 *)Model_NewMemoryOrFail(model, size);
+    }
+    for (int i = 0; i < ((ModelData *)model->data)->boneCount; i++) {
+        Vfpu_Mat4Identity(&model->skinMatrices[i]);
+        Vfpu_Mat4Identity(&model->boneMatrices[i]);
+    }
+    if (tagged)
+        model->textures = NewPool(((ModelData *)model->data)->textureCount);
+    else
+        model->textures = __vec_new(
+            0, ((ModelData *)model->data)->textureCount, sizeof(struct TexRef), (void *(*)(void *))TexRef_Ctor);
+    if (!(((ModelData *)model->data)->flags & 4)) {
+        for (int i = 0; i < ((ModelData *)model->data)->textureCount; i++) {
+            void *t = ((ModelData *)model->data)->textures[i].texture;
+            if (t)
+                TexRef_SetTexture(&((TexRef *)model->textures)[i], t);
+        }
+    } else {
+        for (int i = 0; i < ((ModelData *)model->data)->textureCount; i++) {
+            void *t = ((ModelData *)model->data)->textures[i].texture;
+            if (t) {
+                if (((ModelData *)model->data)->textureResources[i])
+                    TexRef_SetTexture(&((TexRef *)model->textures)[i], ((ModelData *)model->data)->textureResources[i]);
+                else
+                    TexRef_SetTexture(&((TexRef *)model->textures)[i], t);
+            }
+        }
+    }
+    Model_BuildBindPose(model);
+    if (((ModelData *)model->data)->flags & 1)
+        Model_BuildDrawLists(model);
+}
+
+#define REL(T, x) ((x) = (T)((x) ? (int)(x) + (int)&(x) : 0))
+
+void Model_RelocateMorph(Model *model)
+{
+    ModelDrawPack *pack = ((ModelData *)model->data)->drawPack;
+    unsigned int ****prims;
+    int i, j, k, x;
+    REL(ModelBoneSet *, pack->sets);
+    REL(ModelMatCmdList *, pack->mats);
+    REL(unsigned int ****, pack->prims);
+    for (i = 0; (int)pack->numSets > i; i++)
+        REL(int *, pack->sets[i].bones);
+    prims = pack->prims;
+    for (i = 0; i < ((ModelData *)model->data)->meshCount; i++) {
+        ModelMesh *mesh = &((ModelData *)model->data)->meshes[i];
+        REL(unsigned int ***, prims[i]);
+        for (j = 0; (int)j < mesh->count; j++) {
+            MeshGroup *group = &mesh->groups[j];
+            REL(unsigned int **, prims[i][j]);
+            for (k = 0; k < group->count; k++) {
+                DrawRange *range;
+                MeshBatch *batch = &group->batches[k];
+                unsigned int *cmd;
+                REL(unsigned int *, prims[i][j][k]);
+                unsigned int *primCmds = prims[i][j][k];
+                range = batch->ranges;
+                cmd = (unsigned int *)primCmds;
+                int vfmt = Model_GetVertexFormat(model, batch->format, batch->type);
+                for (x = 0; batch->count > x; x++) {
+                    if (range->strip) {
+                        *cmd++ = (vfmt & 0xFFFFFF) | 0x12000000;
+                        *cmd++ = (0xF & (((unsigned int)range->vertices) >> 24)) << 16 | 0x10000000;
+                        *cmd++ = (((unsigned int)range->vertices) & 0xFFFFFF) | 0x1000000;
+                        *cmd++ = range->count | 0x4040000;
+                    } else {
+                        *cmd++ = 0x12000000 | (vfmt & 0xFFFFFF);
+                        *cmd++ = (int)((((unsigned int)range->vertices) >> 24) & 0xF) << (unsigned)16 | 0x10000000;
+                        *cmd++ = (((unsigned int)range->vertices) & 0xFFFFFF) | 0x1000000;
+                        *cmd++ = range->count | 0x4030000;
+                    }
+                    range++;
+                }
+            }
+        }
+    }
+    for (i = 0; i < ((ModelData *)model->data)->materialCount; i++)
+        REL(unsigned int *, pack->mats[i].cmds);
 }

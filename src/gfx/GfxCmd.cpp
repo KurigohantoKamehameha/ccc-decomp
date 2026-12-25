@@ -17,6 +17,10 @@
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
 
+extern "C" {
+extern void (*g_GfxCmdHandlers[])(GfxCmd *);
+}
+
 int GfxCmd_Init(int bufferSize, int layerCount, int priorityCount)
 {
     int i;
@@ -84,10 +88,6 @@ int GfxCmd_Push(GfxCmd *gfxCmd, int layer, int priority)
         g_GfxLists[layer].tails[priority] = (GfxCmdLink *)gfxCmd;
     }
     return 1;
-}
-
-extern "C" {
-extern void (*g_GfxCmdHandlers[])(GfxCmd *);
 }
 
 void GfxCmd_RunLayer(int layer, int back)
@@ -838,4 +838,18 @@ int GfxCmd_RunTiledImage(GfxTiledImageCmd *layer)
         }
     }
     return 1;
+}
+
+void GfxCmd_ResetLists(void)
+{
+    int i, j;
+    for (i = 0; i < g_GfxLayerCount; i++) {
+        for (j = 0; j < g_GfxPriorityCount; j++) {
+            g_GfxBackLists[i].heads[j].next = 0;
+            g_GfxBackLists[i].tails[j] = &g_GfxBackLists[i].heads[j];
+            g_GfxLists[i].heads[j].next = 0;
+            g_GfxLists[i].tails[j] = &g_GfxLists[i].heads[j];
+        }
+    }
+    g_GfxCmdBufferUsed = 0;
 }

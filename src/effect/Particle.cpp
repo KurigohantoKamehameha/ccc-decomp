@@ -1,6 +1,8 @@
 #include "game/particle.h"
+#include "game/bone_funcs.h"
 #include "game/color_anim_funcs.h"
 #include "game/color_keys_funcs.h"
+#include "game/effect.h"
 #include "game/effect_camera_funcs.h"
 #include "game/effect_context_funcs.h"
 #include "game/effect_funcs.h"
@@ -22,6 +24,8 @@
 #include "game/libc_funcs.h"
 #include "game/mat4_funcs.h"
 #include "game/math_funcs.h"
+#include "game/model.h"
+#include "game/model_funcs.h"
 #include "game/offset_anim_funcs.h"
 #include "game/particle_funcs.h"
 #include "game/particle_pool_funcs.h"
@@ -893,4 +897,146 @@ void Particle_UpdateBlurStub(int arg0)
 int Particle_InitModelStub(int arg0, int arg1)
 {
     return -1;
+}
+
+void Particle_GetWorldPos(Particle *particle, Vec3 *out)
+{
+    int hasOffset = KeyAnim_IsFlag4((KeyAnim *)particle->offsetAnim);
+    short flags;
+    if (hasOffset) {
+        Mat4 rotMatrix;
+        Mat4_RotateYXZ(&rotMatrix, &rotMatrix, particle->rotation.x, particle->rotation.y, particle->rotation.z);
+        Mat4_TransformDir((float *)out, (const float *)&particle->offset, (const float *)&rotMatrix);
+        Vfpu_Vec3Add(out, out, &particle->position);
+    } else {
+        *out = particle->position;
+    }
+    flags = ((Effect *)EffectContext_GetEffect())->flags;
+    hasOffset = 0;
+    if ((flags & 1) || (flags & 2) || (flags & 4) || (flags & 0x20))
+        hasOffset = 1;
+    if (hasOffset)
+        Mat4_TransformPoint(
+            (float *)out, (const float *)out, (const float *)&((Effect *)EffectContext_GetEffect())->world);
+}
+
+struct ParticleMtx4 {
+    float m[3][4];
+    float t[4];
+} __attribute__((aligned(16)));
+
+int Particle_CheckVisibleBillboard(Particle *particle, Emitter *emitter, ParticleMtx4 *matrix, float *outDepth)
+{
+    ParticleNode *ctx = (ParticleNode *)ParticlePool_GetMatrix(particle->node);
+    struct ParticleMtx4 tmp;
+    struct ParticleMtx4 viewMatrix;
+
+    struct Vec3 pos;
+    {
+        float x = matrix->t[0];
+        float y = matrix->t[1];
+        float z = matrix->t[2];
+        Vfpu_Vec3Set(&pos, x, y, z);
+    }
+
+    Vfpu_Mat4Identity(&viewMatrix);
+    viewMatrix.t[0] = matrix->t[0];
+    viewMatrix.t[1] = matrix->t[1];
+    viewMatrix.t[2] = matrix->t[2];
+    Vfpu_Mat4Mul(&viewMatrix, EffectCamera_GetView(&tmp), &viewMatrix);
+    if ((emitter->flags & 0x40) || (emitter->flags & 0x80)) {
+        Emitter_ApplyDepthFade(emitter, matrix->t[2], &ctx->color[3]);
+        if (ctx->color[3] == 0) {
+            return 0;
+        }
+    }
+    if (EffectContext_IsOutsideView(viewMatrix.t[0], viewMatrix.t[1], viewMatrix.t[2], ctx->radius)) {
+        return 0;
+    }
+    if (emitter->flags2 & 1) {
+        float x = pos.x;
+        float y = pos.y;
+        float z = pos.z;
+        Particle_CheckVisibleStub(particle, ctx->color, x, y, z);
+    }
+    if (outDepth) {
+        *outDepth = matrix->t[2];
+    }
+    return 1;
+}
+
+void Particle_InitModel(Particle *particle, void *arg1)
+{
+    int pack;
+    void *model;
+    particle->state |= 4;
+    pack = (int)(((Effect *)EffectContext_GetEffect())->pack);
+    model = particle->model = (void *)EffectPack_CloneModel(pack, particle->texture);
+    if (model) {
+        EffectModel_ClearVisible((EffectModel *)model);
+        if (particle->previousTexture >= 0)
+            particle->motionId = Particle_InitModelStub(pack, particle->texture);
+    }
+}
+
+void Particle_GetAttachPos(Particle *particle, Vec3 *out, Emitter *emitter, int unused, Model *model)
+{
+    unsigned char mode = (unsigned int)(emitter->flags2 & 6) >> 1;
+    Effect *effect;
+    Vec3 pos;
+    int skeleton;
+    int attachKind;
+    if (!mode) {
+        out->x = 0.0f;
+        out->y = 0.0f;
+        out->z = 0.0f;
+        return;
+    }
+    effect = (Effect *)EffectContext_GetEffect();
+    pos = model ? particle->previousPosition : particle->position;
+    attachKind = PositionKeys_GetAttachKind((char *)emitter->positionKeys);
+    switch (attachKind) {
+    case 6: {
+        Particle *parent = (Particle *)ParticlePool_Get(particle->parent);
+        if (parent) {
+            ParticleNode *node = (ParticleNode *)ParticlePool_GetMatrixOrNull(parent->node);
+            Vec3 tmp;
+            float x = node->matrix.m[12], y = node->matrix.m[13], z = node->matrix.m[14];
+            Vfpu_Vec3Set(&tmp, x, y, z);
+            Vfpu_Vec3Add(&pos, &pos, &tmp);
+        }
+        break;
+    }
+    case 21:
+        skeleton = effect->skeleton;
+        if (skeleton) {
+            if (mode == 1) {
+                Vec3 tmp;
+                Model_GetPosition((Model *)skeleton, &tmp);
+                Vfpu_Vec3Add(&pos, &tmp, &pos);
+            } else if (mode == 2) {
+                Mat4A tmp;
+                Model_GetRotation((char **)skeleton, &tmp);
+                Mat4_TransformPoint((float *)&pos, (const float *)&pos, (const float *)&tmp);
+            }
+        }
+        break;
+    default:
+        if ((unsigned)attachKind >= 0x1A && (unsigned)attachKind < 0x402) {
+            skeleton = effect->skeleton;
+            if (skeleton) {
+                if (mode == 1) {
+                    Vec3A tmp;
+                    Bone_LoadPositionOrZero(&tmp, skeleton, attachKind - 0x1A);
+                    Vfpu_Vec3Add(&pos, (Vec3 *)&tmp, &pos);
+                } else if (mode == 2) {
+                    Mat4A tmp;
+                    Bone_LoadRotation(&tmp, skeleton, attachKind - 0x1A);
+                    Mat4_TransformPoint((float *)&pos, (const float *)&pos, (const float *)&tmp);
+                }
+            }
+        }
+        break;
+    }
+    *out = pos;
 }

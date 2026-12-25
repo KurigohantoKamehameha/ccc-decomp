@@ -7,8 +7,14 @@
 #include "game/title_state_funcs.h"
 
 extern "C" {
+extern char LoadWaitState_New[];
 extern char D_08A2B520[1];
 extern void __record_needed_destruction(void *);
+}
+
+void GameFlow_StartLoadWait(void)
+{
+    GameFlow_SetLoadState((ScreenState *)GameFlow_Get(), (int (*)(void))LoadWaitState_New);
 }
 
 int GameFlow_SetState(int (*fn)(void))
@@ -215,4 +221,11 @@ void GameFlow_InitOnCloseStub(void)
 
 void GameFlow_InitOnOpenedStub(void)
 {
+}
+
+void GameFlow_Init(void)
+{
+    GameFlow_SetState((int (*)(void))GameFlow_New);
+    GameFlow_SetOnClose((GameFlow *)GameFlow_Get(), (int)GameFlow_InitOnCloseStub);
+    GameFlow_SetOnOpened((GameFlow *)GameFlow_Get(), (int)GameFlow_InitOnOpenedStub);
 }

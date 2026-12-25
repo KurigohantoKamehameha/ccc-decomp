@@ -25,7 +25,7 @@ static inline unsigned char Ready(M *m)
 
 extern void SaveDialog_Update(M *);
 
-extern void SaveDialogTask_UpdateDialog(void *wArg)
+void SaveDialogTask_UpdateDialog(void *wArg)
 {
     W *w = (W *)wArg;
     if (w->b314 && Ready(&w->m48))
