@@ -1,22 +1,8 @@
-#include "game/stl.h"
 #include "game/mem_funcs.h"
 #include "game/task_funcs.h"
-#include "game/task_list_funcs.h"
 #include "game/task_globals.h"
-
-struct Reg {
-    int magic;
-    List<Task *> l;
-};
-
-struct Task {
-    int magic;
-    List<int> l;
-    char p8[8];
-    Reg *parent;
-    char p14[0x44 - 0x14];
-    void *vt;
-};
+#include "game/task_internal.h"
+#include "game/task_list_funcs.h"
 
 extern "C" int D_08A29A4C;
 
@@ -28,10 +14,10 @@ void Task_Dtor(Task *task, int flags)
         Task_DeleteChildren(task);
         if (task->parent) {
             List<Task *>::iterator iter;
-            iter = task->parent->l.begin();
-            while (iter != task->parent->l.end()) {
+            iter = task->parent->children.begin();
+            while (iter != task->parent->children.end()) {
                 if (*iter == task) {
-                    task->parent->l.erase(iter);
+                    task->parent->children.erase(iter);
                     break;
                 }
                 ++iter;
@@ -39,10 +25,10 @@ void Task_Dtor(Task *task, int flags)
         }
         D_08A29A4C--;
         task->magic = 0;
-        if (&task->l) {
-            TaskList_Clear((ListHead *)&task->l);
-            if (task->l.head)
-                Mem_Free(task->l.head);
+        if (&task->children) {
+            TaskList_Clear((ListHead *)&task->children);
+            if (task->children.head)
+                Mem_Free(task->children.head);
         }
         if (flags & 1)
             Mem_Free(task);

@@ -1,37 +1,14 @@
 #include "game/mem_funcs.h"
 #include "game/screen_state.h"
-#include "game/stl.h"
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
+#include "game/task_internal.h"
 
-struct Item;
-typedef TNode<Item *> Node;
-
-typedef List<Item *>::iterator Iter;
+typedef TNode<Task *> Node;
+typedef List<Task *>::iterator Iter;
 
 struct HeapTag {
     HeapTag() {}
-};
-
-struct Flag {
-    unsigned char enabled, used;
-};
-
-struct Slot {
-    unsigned char active, enabled;
-    int priority;
-};
-
-struct Task {
-    int magic;
-    List<Item *> items;
-    Iter first, last;
-    Item *parent;
-    Flag flags[8];
-    Slot slots[2];
-    unsigned char done, updated;
-    int owner, f3C, f40;
-    void *vt;
 };
 
 static inline Node *NewNode(const HeapTag &tag = HeapTag())
@@ -42,7 +19,7 @@ static inline Node *NewNode(const HeapTag &tag = HeapTag())
     return node;
 }
 
-static inline void Clear(List<Item *> *list, const HeapTag &tag = HeapTag())
+static inline void Clear(List<Task *> *list, const HeapTag &tag = HeapTag())
 {
     list->head = 0;
     list->head = NewNode();
@@ -51,12 +28,12 @@ static inline void Clear(List<Item *> *list, const HeapTag &tag = HeapTag())
 Task *Task_Ctor(Task *task, int owner)
 {
     task->vt = Task_vtable;
-    Clear(&task->items);
-    Iter &first = task->first;
-    Iter &last = task->last;
+    Clear(&task->children);
+    Iter &first = task->iter1;
+    Iter &last = task->iter2;
     task->magic = 0x1234567;
-    first = task->items.end();
-    last = task->items.end();
+    first = task->children.end();
+    last = task->children.end();
     task->parent = 0;
     for (int i = 0; i < 8; i++) {
         task->flags[i].enabled = 1;
