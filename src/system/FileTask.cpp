@@ -62,29 +62,20 @@ FileTask *FileTask_FindByBaseName(const char *name)
     return 0;
 }
 
-#define NULL 0
-
 void *FileTask_Find(int name)
 {
-    int state;
-    void *task;
-    void *node;
+    DListNode *node;
+    FileTask *task;
 
-    node = (*(void **)((char *)(&g_FileTaskList) + 4));
-    if (node != &g_FileTaskList) {
-    loop_2:
-        task = (*(void **)((char *)node + 0));
-        state = (*(int *)((char *)task + 0x44));
-        if ((state == 0x32) || (state == 0x33) || (strcmp((const char *)task, (const char *)name) != 0)) {
-            node = (*(void **)((char *)node + 4));
-            if (node == &g_FileTaskList) {
-                return NULL;
-            }
-            goto loop_2;
+    node = g_FileTaskList.next;
+    while (node != &g_FileTaskList) {
+        task = (FileTask *)node->data;
+        if ((task->state != 0x32) && (task->state != 0x33) && (strcmp(task->name, (const char *)name) == 0)) {
+            return task;
         }
-        return task;
+        node = node->next;
     }
-    return NULL;
+    return 0;
 }
 
 int FileTask_Cancel(FileTask *fileTask)

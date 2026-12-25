@@ -106,23 +106,23 @@ int Install_OpenSavedDns(void)
     return result;
 }
 
-typedef struct unsignedchar {
+typedef struct InstallEntry {
     signed char b[13];
     unsigned char d;
     signed char e[2];
-} unsignedchar;
+} InstallEntry;
 
 extern "C" {
-Install *Install_Init(Install *install, unsignedchar *src, int count)
+Install *Install_Init(Install *install, InstallEntry *src, int count)
 {
     int i;
     install->entries = 0;
     install->entryCount = 0;
     install->status = -1;
-    if (count > 0 && (install->entries = Mem_NewArray(count * sizeof(unsignedchar))) != 0) {
+    if (count > 0 && (install->entries = Mem_NewArray(count * sizeof(InstallEntry))) != 0) {
         install->entryCount = count;
         for (i = 0; i < count; i++)
-            ((unsignedchar *)install->entries)[i] = src[i];
+            ((InstallEntry *)install->entries)[i] = src[i];
     }
     {
         int size = 0x598;
@@ -136,7 +136,7 @@ Install *Install_Init(Install *install, unsignedchar *src, int count)
     install->fontThread = 0x13;
     install->soundThread = 0x11;
     install->active = 1;
-    install->currentFile = ((unsignedchar *)install->entries);
+    install->currentFile = ((InstallEntry *)install->entries);
     install->currentIndex = install->entryCount;
     return install;
 }

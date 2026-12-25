@@ -4,18 +4,12 @@
 #include "game/file_funcs.h"
 #include "game/mem_funcs.h"
 
-struct S1;
-
-struct S1 {
-    int models[1];
-};
-
 void AssetTable_SetModel(int model, int index)
 {
     if ((index < g_AssetModelCount) == 0) {
         return;
     }
-    ((S1 *)g_AssetModels)->models[index] = model;
+    g_AssetModels[index] = model;
 }
 
 int AssetTable_GetModel(int index)
@@ -24,30 +18,18 @@ int AssetTable_GetModel(int index)
     if ((index < g_AssetModelCount) == 0) {
         ret = 0x0;
     } else {
-        ret = ((S1 *)g_AssetModels)->models[index];
+        ret = g_AssetModels[index];
     }
     return ret;
 }
-
-struct SetCollisionView;
-
-struct SetCollisionView {
-    int collisions[1];
-};
 
 void AssetTable_SetCollision(int collision, int index)
 {
     if ((index < g_AssetCollisionCount) == 0) {
         return;
     }
-    ((SetCollisionView *)g_AssetCollisions)->collisions[index] = collision;
+    g_AssetCollisions[index] = collision;
 }
-
-struct GetCollisionView;
-
-struct GetCollisionView {
-    int collisions[1];
-};
 
 int AssetTable_GetCollision(int index)
 {
@@ -55,7 +37,7 @@ int AssetTable_GetCollision(int index)
     if ((index < g_AssetCollisionCount) == 0) {
         ret = 0x0;
     } else {
-        ret = ((GetCollisionView *)g_AssetCollisions)->collisions[index];
+        ret = g_AssetCollisions[index];
     }
     return ret;
 }

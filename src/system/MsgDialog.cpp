@@ -14,9 +14,9 @@ extern int sceUtilityMsgDialogUpdate(int, int);
 
 void *MsgDialog_Ctor(void *msgDialog)
 {
-    (*(int **)((char *)msgDialog + 0x2C8)) = (int *)&MsgDialog_vtable;
-    (*(signed char *)((char *)msgDialog + 0)) = 0;
-    (*(signed char *)((char *)msgDialog + 1)) = 0;
+    ((MsgDialog *)msgDialog)->vtable = &MsgDialog_vtable;
+    ((MsgDialog *)msgDialog)->active = 0;
+    ((MsgDialog *)msgDialog)->finished = 0;
     return msgDialog;
 }
 

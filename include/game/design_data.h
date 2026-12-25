@@ -11,6 +11,7 @@ typedef struct DesignData {
     DesignModel *models;
     DesignPart *parts;
     DesignMarker *markers;
+    int f1C;
 } DesignData;
 
 #endif

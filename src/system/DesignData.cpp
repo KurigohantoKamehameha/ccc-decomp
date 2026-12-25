@@ -3,33 +3,14 @@
 #include "game/design_parts.h"
 #include "game/file_funcs.h"
 
-struct E32 {
-    int w[8];
-};
-
-struct E96 {
-    int w[24];
-};
-
-struct Mdl {
-    int f0;
-    int n4;
-    int n8;
-    int nC;
-    E32 *e10;
-    DesignPart *e14;
-    E96 *e18;
-    int f1C;
-};
-
 void *DesignData_Load(char *path)
 {
-    Mdl *model = (Mdl *)File_Load(path, 0, 0, -1, 0, 0);
+    DesignData *model = (DesignData *)File_Load(path, 0, 0, -1, 0, 0);
     if (!model)
         return 0;
-    model->e10 = (E32 *)(model + 1);
-    model->e14 = (DesignPart *)(model->e10 + model->n4);
-    model->e18 = (E96 *)(model->e14 + model->n8);
+    model->models = (DesignModel *)(model + 1);
+    model->parts = (DesignPart *)(model->models + model->modelCount);
+    model->markers = (DesignMarker *)(model->parts + model->partCount);
     return model;
 }
 

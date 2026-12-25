@@ -12,28 +12,6 @@
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
 
-typedef struct S_List_Init_p0 {
-    int f0;
-    int f4;
-    signed char pad8[0x8];
-    int f10;
-    unsigned char f14;
-    unsigned char f15;
-    signed char pad16[0xE];
-    unsigned char f24;
-    unsigned char f25;
-    signed char pad26[0x2];
-    int f28;
-    signed char pad2C[0x8];
-    unsigned char f34;
-    unsigned char f35;
-    signed char pad36[0x2];
-    int f38;
-    int f3C;
-    int f40;
-    int f44;
-} S_List_Init_p0;
-
 int SystemDialog_Ctor(SystemDialog *systemDialog)
 {
     MsgDialogTask *saveMem;
@@ -41,7 +19,7 @@ int SystemDialog_Ctor(SystemDialog *systemDialog)
     MsgDialogTask *saveDialog;
     MsgDialogTask *msgDialog;
 
-    Task_Ctor((Task *)((S_List_Init_p0 *)systemDialog), 0);
+    Task_Ctor((Task *)systemDialog, 0);
     systemDialog->vtable = &SystemDialog_vtable;
     g_SystemDialog = systemDialog;
     Task_AddChild(g_RootTask, (Task *)((MsgDialogTask *)systemDialog));
