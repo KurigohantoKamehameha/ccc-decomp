@@ -19,7 +19,6 @@ struct Task {
 };
 
 extern "C" int D_08A29A4C;
-extern "C" void Task_DeleteChildren(Task *);
 
 void Task_Dtor(Task *task, int flags)
 {

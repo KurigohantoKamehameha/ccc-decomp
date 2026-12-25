@@ -103,10 +103,10 @@ void MotionPak_Relocate(MotionPak *motionPak)
     if (motionPak == 0)
         return;
     for (i = 0; i < motionPak->count; i++) {
-        int k = (int)PackFile_GetData((ObjFilePack *)motionPak->file, i);
-        if (k) {
+        int data = (int)PackFile_GetData((ObjFilePack *)motionPak->file, i);
+        if (data) {
             Motion *motion;
-            ((Motion *)motionPak->motions)[i].data = (void *)k;
+            ((Motion *)motionPak->motions)[i].data = (void *)data;
             Motion_Relocate(&((Motion *)motionPak->motions)[i]);
             motion = &((Motion *)motionPak->motions)[i];
             motion->id = atoi(PackFile_GetName((ObjFilePack *)motionPak->file, i));

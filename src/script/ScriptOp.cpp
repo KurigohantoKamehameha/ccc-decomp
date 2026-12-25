@@ -132,26 +132,26 @@ int ScriptOp_RenderTaskStub5(int arg, int *pc, int arg2)
 
 int *ScriptOp_Vars(Script *script)
 {
-    int v = Script_Arg(script, script->pc[1]);
-    int idx = Script_VarIndex(script, script->pc[2]);
+    int value = Script_Arg(script, script->pc[1]);
+    int index = Script_VarIndex(script, script->pc[2]);
     switch ((script->pc[0] >> 8) & 0xFF) {
     case 0:
-        script->owner->vars[idx] = v;
+        script->owner->vars[index] = value;
         break;
     case 1:
-        script->owner->vars[idx] += v;
+        script->owner->vars[index] += value;
         break;
     case 2:
-        script->owner->vars[idx] -= v;
+        script->owner->vars[index] -= value;
         break;
     case 3:
-        script->owner->vars[idx] *= v;
+        script->owner->vars[index] *= value;
         break;
     case 4:
-        script->owner->vars[idx] /= v;
+        script->owner->vars[index] /= value;
         break;
     case 5:
-        script->owner->vars[idx] %= v;
+        script->owner->vars[index] %= value;
         break;
     }
     script->pc += 3;
@@ -162,29 +162,29 @@ int *ScriptOp_VarMath(Script *script)
 {
     int op = (script->pc[0] >> 8) & 0xFF;
     int *val = 0;
-    int v;
-    int idx;
+    int value;
+    int index;
     script->pc = Script_ReadOpOperand(script, script->pc, &val);
-    v = *val;
-    idx = script->pc[0];
+    value = *val;
+    index = script->pc[0];
     switch (op) {
     case 0:
-        script->owner->vars[idx] = v;
+        script->owner->vars[index] = value;
         break;
     case 1:
-        script->owner->vars[idx] += v;
+        script->owner->vars[index] += value;
         break;
     case 2:
-        script->owner->vars[idx] -= v;
+        script->owner->vars[index] -= value;
         break;
     case 3:
-        script->owner->vars[idx] *= v;
+        script->owner->vars[index] *= value;
         break;
     case 4:
-        script->owner->vars[idx] /= v;
+        script->owner->vars[index] /= value;
         break;
     case 5:
-        script->owner->vars[idx] %= v;
+        script->owner->vars[index] %= value;
         break;
     }
     script->pc += 2;
@@ -250,9 +250,9 @@ int *ScriptOp_Control(ScriptView *script)
         ScriptTaskView *task = new ScriptTaskView;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
         {
-            int r = ScriptTask_LoadFile(task, (const char *)script->pc);
-            script->res = r;
-            script->res2 = r;
+            int result = ScriptTask_LoadFile(task, (const char *)script->pc);
+            script->res = result;
+            script->res2 = result;
         }
         if (script->flags & SCRIPT_HAS_MATRIX) {
             task->script.flags |= SCRIPT_HAS_MATRIX;
@@ -327,20 +327,20 @@ int *ScriptOp_Control(ScriptView *script)
         script->pc = pc;
         break;
     case 15: {
-        int off = script->pc[1];
-        script->drawCode = (int *)(script->base + off);
+        int offset = script->pc[1];
+        script->drawCode = (int *)(script->base + offset);
     }
         script->pc = script->pc + 2;
         break;
     case 16: {
-        int off = script->pc[1];
-        script->frameCode = (int *)(script->base + off);
+        int offset = script->pc[1];
+        script->frameCode = (int *)(script->base + offset);
     }
         script->pc = script->pc + 2;
         break;
     case 17: {
-        int off = script->pc[1];
-        script->exitCode = (int *)(script->base + off);
+        int offset = script->pc[1];
+        script->exitCode = (int *)(script->base + offset);
     }
         script->pc = script->pc + 2;
         break;
@@ -353,12 +353,12 @@ int *ScriptOp_Control(ScriptView *script)
         script->owner->flags |= *a;
         break;
     case 20: {
-        ScriptView *n;
+        ScriptView *newScript;
         script->pc = script->pc + 1;
-        n = new ScriptView;
-        Script_LoadFile(n, script->str);
-        script->res = (int)n;
-        script->res2 = (int)n;
+        newScript = new ScriptView;
+        Script_LoadFile(newScript, script->str);
+        script->res = (int)newScript;
+        script->res2 = (int)newScript;
         SkipString(script);
         break;
     }
@@ -416,11 +416,11 @@ int *ScriptOp_Control(ScriptView *script)
         script->pc = script->pc + 1;
         break;
     case 50: {
-        int n;
+        int len;
         pc = script->pc + 1;
         script->pc = pc;
-        n = strlen(script->str) + 1;
-        script->pc = pc + STRING_WORDS(n);
+        len = strlen(script->str) + 1;
+        script->pc = pc + STRING_WORDS(len);
         break;
     }
     case 51:
@@ -439,14 +439,14 @@ int *ScriptOp_Control(ScriptView *script)
         script->pc = script->pc + 2;
         break;
     case 98: {
-        int n;
+        int len;
         pc = script->pc + 1;
         script->pc = pc;
-        n = strlen(script->str) + 1;
-        pc += STRING_WORDS(n);
+        len = strlen(script->str) + 1;
+        pc += STRING_WORDS(len);
         script->pc = pc;
-        n = strlen(script->str) + 1;
-        script->pc = pc + STRING_WORDS(n);
+        len = strlen(script->str) + 1;
+        script->pc = pc + STRING_WORDS(len);
         break;
     }
     case 99:
@@ -620,17 +620,17 @@ int *ScriptOp_Flow(Script *script)
         }
         return script->pc;
     case 33: {
-        int sum = 0;
+        int weightSum = 0;
         int i;
         int n;
         int t;
         int *p;
-        int tgt;
+        int targetOff;
         script->pc = Script_ReadOpOperand(script, script->pc, &e);
         for (i = 0; i < *e; i++)
-            sum += script->pc[i * 2];
-        Rng r;
-        int v = r.Next() % sum;
+            weightSum += script->pc[i * 2];
+        Rng rng;
+        int v = rng.Next() % weightSum;
         p = script->pc;
         i = 0;
         for (t = v - *p; t >= 0; t -= *p) {
@@ -642,9 +642,9 @@ int *ScriptOp_Flow(Script *script)
             int k = n - 1;
             p = script->pc + k * 2;
         }
-        tgt = p[1];
-        if (tgt != 0)
-            script->pc = (int *)(script->base + tgt);
+        targetOff = p[1];
+        if (targetOff != 0)
+            script->pc = (int *)(script->base + targetOff);
         else
             script->pc += n * 2;
         return script->pc;
@@ -714,136 +714,136 @@ int *ScriptOp_Memory(Script *script)
     switch ((script->pc[0] >> 8) & 0xFF) {
     case 0: {
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        int v = *a - *b;
-        script->res = v;
-        script->res2 = v;
+        int value = *a - *b;
+        script->res = value;
+        script->res2 = value;
         break;
     }
     case 1: {
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        int v = *b;
-        script->res = v;
-        *a = v;
-        script->res2 = v;
+        int value = *b;
+        script->res = value;
+        *a = value;
+        script->res2 = value;
         break;
     }
     case 2: {
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        int v = *a & *b;
-        script->res = v;
-        script->res2 = v;
+        int value = *a & *b;
+        script->res = value;
+        script->res2 = value;
         break;
     }
     case 3: {
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        int v = *a & *b;
-        *a = v;
-        script->res = v;
-        script->res2 = v;
+        int value = *a & *b;
+        *a = value;
+        script->res = value;
+        script->res2 = value;
         break;
     }
     case 4: {
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        int v = *a | *b;
-        *a = v;
-        script->res = v;
-        script->res2 = v;
+        int value = *a | *b;
+        *a = value;
+        script->res = value;
+        script->res2 = value;
         break;
     }
     case 5: {
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        int v = *a ^ *b;
-        *a = v;
-        script->res = v;
-        script->res2 = v;
+        int value = *a ^ *b;
+        *a = value;
+        script->res = value;
+        script->res2 = value;
         break;
     }
     case 6: {
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        int v = ~*b;
-        *a = v;
-        script->res = v;
-        script->res2 = v;
+        int value = ~*b;
+        *a = value;
+        script->res = value;
+        script->res2 = value;
         break;
     }
     case 7: {
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        int v = *a + *b;
-        *a = v;
-        script->res = v;
-        script->res2 = v;
+        int value = *a + *b;
+        *a = value;
+        script->res = value;
+        script->res2 = value;
         break;
     }
     case 8: {
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        int v = *a - *b;
-        *a = v;
-        script->res = v;
-        script->res2 = v;
+        int value = *a - *b;
+        *a = value;
+        script->res = value;
+        script->res2 = value;
         break;
     }
     case 9: {
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        int v = *a * *b;
-        *a = v;
-        script->res = v;
-        script->res2 = v;
+        int value = *a * *b;
+        *a = value;
+        script->res = value;
+        script->res2 = value;
         break;
     }
     case 10: {
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        int v = *a / *b;
-        *a = v;
-        script->res = v;
-        script->res2 = v;
+        int value = *a / *b;
+        *a = value;
+        script->res = value;
+        script->res2 = value;
         break;
     }
     case 11: {
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        int v = *a % *b;
-        *a = v;
-        script->res = v;
-        script->res2 = v;
+        int value = *a % *b;
+        *a = value;
+        script->res = value;
+        script->res2 = value;
         break;
     }
     case 12: {
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        int v = *a & ~*b;
-        *a = v;
-        script->res = v;
-        script->res2 = v;
+        int value = *a & ~*b;
+        *a = value;
+        script->res = value;
+        script->res2 = value;
         break;
     }
     case 13: {
         script->pc = Script_ReadOpOperands2(script, script->pc, (int **)&fa, (int **)&fb);
-        float v = *fa + *fb;
-        int iv = (int)v;
-        *fa = v;
-        script->res = iv;
-        script->res2 = iv;
+        float value = *fa + *fb;
+        int intValue = (int)value;
+        *fa = value;
+        script->res = intValue;
+        script->res2 = intValue;
         break;
     }
     case 20: {
         script->pc = Script_ReadOpOperands2(script, script->pc, (int **)&fc, (int **)&fd);
-        int v = (int)(*fc - *fd);
-        script->res = v;
-        script->res2 = v;
+        int value = (int)(*fc - *fd);
+        script->res = value;
+        script->res2 = value;
         break;
     }
     case 21: {
         script->pc = Script_ReadOpOperands2(script, script->pc, (int **)&fe, (int **)&ff);
-        int v = (int)*ff;
+        int value = (int)*ff;
         *fe = *ff;
-        script->res = v;
-        script->res2 = v;
+        script->res = value;
+        script->res2 = value;
         break;
     }
     case 22: {
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        Rng r;
-        int v = r.Next() % *a;
-        script->res = v;
-        script->res2 = v;
+        Rng rng;
+        int value = rng.Next() % *a;
+        script->res = value;
+        script->res2 = value;
         break;
     }
     case 23:
@@ -858,10 +858,10 @@ int *ScriptOp_Memory(Script *script)
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
         int lo = *a;
         int d = *b - lo;
-        Rng r;
-        int v = d + r.Next() % lo;
-        script->res = v;
-        script->res2 = v;
+        Rng rng;
+        int value = d + rng.Next() % lo;
+        script->res = value;
+        script->res2 = value;
         break;
     }
     }
@@ -1163,11 +1163,11 @@ int *ScriptOp_RenderAnim(Script *script)
     }
     case 1: {
         int i = Script_Arg(script, script->pc[1]);
-        int a = Script_Arg(script, script->pc[2]);
-        int b = Script_Arg(script, script->pc[3]);
+        int colorTo = Script_Arg(script, script->pc[2]);
+        int duration = Script_Arg(script, script->pc[3]);
         ((MobPart *)script->owner->tasks)[i].colorFrom.word = ((MobPart *)script->owner->tasks)[i].color.word;
-        ((MobPart *)script->owner->tasks)[i].colorTo.word = a;
-        ((MobPart *)script->owner->tasks)[i].colorDuration = b;
+        ((MobPart *)script->owner->tasks)[i].colorTo.word = colorTo;
+        ((MobPart *)script->owner->tasks)[i].colorDuration = duration;
         ((MobPart *)script->owner->tasks)[i].colorTime = 0;
         ((MobPart *)script->owner->tasks)[i].colorFlags &= ~0xF;
         ((MobPart *)script->owner->tasks)[i].colorFlags |= 1;
@@ -1178,11 +1178,11 @@ int *ScriptOp_RenderAnim(Script *script)
     }
     case 2: {
         int i = Script_Arg(script, script->pc[1]);
-        int a = Script_Arg(script, script->pc[2]);
-        int b = Script_Arg(script, script->pc[3]);
+        int colorTo = Script_Arg(script, script->pc[2]);
+        int duration = Script_Arg(script, script->pc[3]);
         ((MobPart *)script->owner->tasks)[i].colorFrom.word = ((MobPart *)script->owner->tasks)[i].color.word;
-        ((MobPart *)script->owner->tasks)[i].colorTo.word = a;
-        ((MobPart *)script->owner->tasks)[i].colorDuration = b;
+        ((MobPart *)script->owner->tasks)[i].colorTo.word = colorTo;
+        ((MobPart *)script->owner->tasks)[i].colorDuration = duration;
         ((MobPart *)script->owner->tasks)[i].colorTime = 0;
         ((MobPart *)script->owner->tasks)[i].colorFlags &= ~0xF;
         ((MobPart *)script->owner->tasks)[i].colorFlags |= 2;
@@ -1193,11 +1193,11 @@ int *ScriptOp_RenderAnim(Script *script)
     }
     case 3: {
         int i = Script_Arg(script, script->pc[1]);
-        int a = Script_Arg(script, script->pc[2]);
-        int b = Script_Arg(script, script->pc[3]);
+        int colorTo = Script_Arg(script, script->pc[2]);
+        int duration = Script_Arg(script, script->pc[3]);
         ((MobPart *)script->owner->tasks)[i].colorFrom.word = ((MobPart *)script->owner->tasks)[i].color.word;
-        ((MobPart *)script->owner->tasks)[i].colorTo.word = a;
-        ((MobPart *)script->owner->tasks)[i].colorDuration = b;
+        ((MobPart *)script->owner->tasks)[i].colorTo.word = colorTo;
+        ((MobPart *)script->owner->tasks)[i].colorDuration = duration;
         ((MobPart *)script->owner->tasks)[i].colorTime = 0;
         ((MobPart *)script->owner->tasks)[i].colorFlags &= ~0xF;
         ((MobPart *)script->owner->tasks)[i].colorFlags |= 8;
@@ -1331,7 +1331,7 @@ int *ScriptOp_Motion(Script *script)
     }
     case 50: {
         int i = Script_Arg(script, script->pc[1]);
-        int n;
+        int count;
         TextScroll *scroll;
         script->owner->tasks[i].type = 9;
         {
@@ -1343,20 +1343,20 @@ int *ScriptOp_Motion(Script *script)
             script->owner->tasks[i].param = (TextScroll *)(script->base + off);
         }
         scroll = (TextScroll *)(script->owner->tasks[i].param);
-        n = 0;
+        count = 0;
         scroll->position = 0;
-        Text_Parse((char *)(script->owner->tasks[i].data), scroll->width, scroll->height, scroll->wrap, -1, 0, &n, 0, 0,
-            0, 10);
-        script->res = n;
-        script->res2 = n;
+        Text_Parse((char *)(script->owner->tasks[i].data), scroll->width, scroll->height, scroll->wrap, -1, 0, &count,
+            0, 0, 0, 10);
+        script->res = count;
+        script->res2 = count;
         script->pc += 4;
         break;
     }
     case 51: {
         int i = Script_Arg(script, script->pc[1]);
-        int r = TextTask_GetPos(&script->owner->tasks[i]);
-        script->res = r;
-        script->res2 = r;
+        int result = TextTask_GetPos(&script->owner->tasks[i]);
+        script->res = result;
+        script->res2 = result;
         script->pc += 2;
         break;
     }
@@ -1390,32 +1390,32 @@ int *ScriptOp_Motion(Script *script)
     }
     case 56: {
         int i = Script_Arg(script, script->pc[1]);
-        int n;
+        int count;
         TextScroll *scroll;
         {
             int off = script->pc[2];
             script->owner->tasks[i].param = (TextScroll *)(script->base + off);
         }
         scroll = (TextScroll *)(script->owner->tasks[i].param);
-        n = 0;
+        count = 0;
         scroll->position = 0;
-        Text_Parse((char *)(script->owner->tasks[i].data), scroll->width, scroll->height, scroll->wrap, -1, 0, &n, 0, 0,
-            0, 10);
-        script->res = n;
-        script->res2 = n;
+        Text_Parse((char *)(script->owner->tasks[i].data), scroll->width, scroll->height, scroll->wrap, -1, 0, &count,
+            0, 0, 0, 10);
+        script->res = count;
+        script->res2 = count;
         script->pc += 3;
         break;
     }
     case 57: {
-        int n;
+        int count;
         x = Script_Arg(script, script->pc[2]);
-        n = 0;
+        count = 0;
         {
             int off = script->pc[1];
-            Text_Parse(script->base + off, 14, 14, x, -1, 0, &n, 0, 0, 0, 10);
+            Text_Parse(script->base + off, 14, 14, x, -1, 0, &count, 0, 0, 0, 10);
         }
-        script->res = n;
-        script->res2 = n;
+        script->res = count;
+        script->res2 = count;
         script->pc += 3;
         break;
     }
@@ -1434,9 +1434,9 @@ int *ScriptOp_Motion(Script *script)
         break;
     case 60: {
         int off = script->pc[1];
-        int r = ScriptOp_Motion60Stub(script->base + off);
-        script->res = r;
-        script->res2 = r;
+        int result = ScriptOp_Motion60Stub(script->base + off);
+        script->res = result;
+        script->res2 = result;
         script->pc += 2;
         break;
     }
@@ -1460,9 +1460,9 @@ int *ScriptOp_Motion(Script *script)
     }
     case 63: {
         int i = Script_Arg(script, script->pc[1]);
-        int r = RenderTask_GetMobId(&script->owner->tasks[i]);
-        script->res = r;
-        script->res2 = r;
+        int result = RenderTask_GetMobId(&script->owner->tasks[i]);
+        script->res = result;
+        script->res2 = result;
         script->pc += 2;
         break;
     }
@@ -1515,17 +1515,18 @@ int *ScriptOp_Motion(Script *script)
         int i = Script_Arg(script, script->pc[1]);
         RenderTask *rows;
         RenderTask *task;
-        TextScroll *scroll, *g;
+        TextScroll *scroll, *otherScroll;
         int *p;
         x = Script_Arg(script, script->pc[2]);
         rows = script->owner->tasks;
         task = &rows[i];
         scroll = (TextScroll *)task->param;
-        g = (TextScroll *)rows[x].param;
-        if (scroll && g) {
+        otherScroll = (TextScroll *)rows[x].param;
+        if (scroll && otherScroll) {
             int w1, w2;
             Text_Parse((char *)task->data, scroll->width, scroll->height, scroll->wrap, -1, &w1, 0, 0, 0, 0, 10);
-            Text_Parse((char *)(script->owner->tasks[x].data), g->width, g->height, g->wrap, -1, &w2, 0, 0, 0, 0, 10);
+            Text_Parse((char *)(script->owner->tasks[x].data), otherScroll->width, otherScroll->height,
+                otherScroll->wrap, -1, &w2, 0, 0, 0, 0, 10);
             int b = w2 < w1;
             p = script->pc + 3;
             script->res2 = b ? (script->res = w1) : (script->res = w2);
@@ -1827,51 +1828,51 @@ int *ScriptOp_Pad(Script *script)
     int *a;
     switch ((script->pc[0] >> 8) & 0xFF) {
     case 0: {
-        int st, r;
+        int state, result;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        st = g_Pad.btn[*a].pressed;
-        r = 0;
-        if (st == 0 || st == 1)
-            r = 1;
-        r = (unsigned char)r;
-        script->res = r;
-        script->res2 = r;
+        state = g_Pad.btn[*a].pressed;
+        result = 0;
+        if (state == 0 || state == 1)
+            result = 1;
+        result = (unsigned char)result;
+        script->res = result;
+        script->res2 = result;
         break;
     }
     case 1: {
-        int r;
+        int result;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = (unsigned char)(g_Pad.btn[*a].pressed == 0);
-        script->res = r;
-        script->res2 = r;
+        result = (unsigned char)(g_Pad.btn[*a].pressed == 0);
+        script->res = result;
+        script->res2 = result;
         break;
     }
     case 2: {
-        int st, r;
+        int state, result;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        st = g_Pad.btn[*a].pressed;
-        r = 0;
-        if (st == 2 || st == 3)
-            r = 1;
-        r = (unsigned char)r;
-        script->res = r;
-        script->res2 = r;
+        state = g_Pad.btn[*a].pressed;
+        result = 0;
+        if (state == 2 || state == 3)
+            result = 1;
+        result = (unsigned char)result;
+        script->res = result;
+        script->res2 = result;
         break;
     }
     case 3: {
-        int r;
+        int result;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = (unsigned char)(g_Pad.btn[*a].pressed == 2);
-        script->res = r;
-        script->res2 = r;
+        result = (unsigned char)(g_Pad.btn[*a].pressed == 2);
+        script->res = result;
+        script->res2 = result;
         break;
     }
     case 4: {
-        int r;
+        int result;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Pad_IsFastRepeat((PadRepeat *)&g_Pad, *a);
-        script->res = r;
-        script->res2 = r;
+        result = Pad_IsFastRepeat((PadRepeat *)&g_Pad, *a);
+        script->res = result;
+        script->res2 = result;
         break;
     }
     }
@@ -1932,9 +1933,9 @@ int *ScriptOp_Pak(Script *script)
         break;
     }
     case 1: {
-        int v = Pak_PendingCount();
-        script->res = v;
-        script->res2 = v;
+        int result = Pak_PendingCount();
+        script->res = result;
+        script->res2 = result;
         pc = script->pc + 1;
         script->pc = pc;
         break;
@@ -2045,16 +2046,16 @@ int *ScriptOp_Sound(Script *script)
     int *b;
     int *c;
     int *d;
-    int r;
+    int result;
     switch ((script->pc[0] >> 8) & 0xFF) {
     case 0: {
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
         script->pc = Script_ReadOperand(script, script->pc, &c);
         script->pc = Script_ReadOperand(script, script->pc, &d);
-        int ch = *a;
-        Atrac *arr = g_Sound->channels;
-        if (arr[ch].voiceId != *b) {
-            PlayVoice(g_Sound, *b, ch, 0, *c, *d);
+        int channel = *a;
+        Atrac *channels = g_Sound->channels;
+        if (channels[channel].voiceId != *b) {
+            PlayVoice(g_Sound, *b, channel, 0, *c, *d);
         } else {
             int v = *d;
             Sound_ApplyStreamVolume((Sound *)g_Sound, *b, v);
@@ -2082,9 +2083,9 @@ int *ScriptOp_Sound(Script *script)
         int x;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
         x = *a;
-        r = Sound_IsStreamPlaying((Sound *)g_Sound, x);
-        script->res = r;
-        script->res2 = r;
+        result = Sound_IsStreamPlaying((Sound *)g_Sound, x);
+        script->res = result;
+        script->res2 = result;
         break;
     }
     case 6: {
@@ -2117,18 +2118,18 @@ int *ScriptOp_Sound(Script *script)
         int x;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
         x = *a;
-        r = Sound_LoadBank((Sound *)g_Sound, x);
-        script->res = r;
-        script->res2 = r;
+        result = Sound_LoadBank((Sound *)g_Sound, x);
+        script->res = result;
+        script->res2 = result;
         break;
     }
     case 21: {
         int x;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
         x = *a;
-        r = Sound_FreeBank((Sound *)g_Sound, x);
-        script->res = r;
-        script->res2 = r;
+        result = Sound_FreeBank((Sound *)g_Sound, x);
+        script->res = result;
+        script->res2 = result;
         break;
     }
     case 22: {
@@ -2138,10 +2139,10 @@ int *ScriptOp_Sound(Script *script)
         y = *b;
         {
             unsigned char q = 0;
-            r = Sound_PlaySe((Sound *)g_Sound, x, 0, y, q, 0, 0x7F, 0x40);
+            result = Sound_PlaySe((Sound *)g_Sound, x, 0, y, q, 0, 0x7F, 0x40);
         }
-        script->res = r;
-        script->res2 = r;
+        script->res = result;
+        script->res2 = result;
         break;
     }
     case 23: {
@@ -2159,10 +2160,10 @@ int *ScriptOp_Sound(Script *script)
         w = *script->pc;
         {
             unsigned char q = 0;
-            r = Sound_PlaySe((Sound *)g_Sound, x, 0, y, q, w, 0x7F, 0x40);
+            result = Sound_PlaySe((Sound *)g_Sound, x, 0, y, q, w, 0x7F, 0x40);
         }
-        script->res = r;
-        script->res2 = r;
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     }
@@ -2189,10 +2190,10 @@ int *ScriptOp_Sound(Script *script)
         x = *a;
         {
             unsigned char q = 0;
-            r = Sound_PlaySeIndex((Sound *)g_Sound, x, q, 0, 0x7F, 0x40);
+            result = Sound_PlaySeIndex((Sound *)g_Sound, x, q, 0, 0x7F, 0x40);
         }
-        script->res = r;
-        script->res2 = r;
+        script->res = result;
+        script->res2 = result;
         break;
     }
     case 30:
@@ -2229,10 +2230,10 @@ int *ScriptOp_Sound(Script *script)
         y = *b;
         {
             unsigned char q = 0;
-            r = Sound_PlaySeIndex((Sound *)g_Sound, x, q, y, 0x7F, 0x40);
+            result = Sound_PlaySeIndex((Sound *)g_Sound, x, q, y, 0x7F, 0x40);
         }
-        script->res = r;
-        script->res2 = r;
+        script->res = result;
+        script->res2 = result;
         break;
     }
     case 35:
@@ -2297,10 +2298,10 @@ int *ScriptOp_Sound(Script *script)
         y = *g;
         {
             unsigned char q = 0;
-            r = Sound_PlaySeIndex((Sound *)g_Sound, x, q, z, y, 0x40);
+            result = Sound_PlaySeIndex((Sound *)g_Sound, x, q, z, y, 0x40);
         }
-        script->res = r;
-        script->res2 = r;
+        script->res = result;
+        script->res2 = result;
         break;
     }
     case 41:
@@ -2331,9 +2332,9 @@ inline void ParamsNormalize(Vec3Copy &o, const Vec3Copy &v)
 
 inline bool Check()
 {
-    CamAnim *tg = (CamAnim *)g_Camera->camAnim;
-    if (tg)
-        return (float)tg->length <= g_Camera->camAnimTime;
+    CamAnim *camAnim = (CamAnim *)g_Camera->camAnim;
+    if (camAnim)
+        return (float)camAnim->length <= g_Camera->camAnimTime;
     return true;
 }
 
@@ -2979,7 +2980,7 @@ int *ScriptOp_FieldScene(Script *script)
     int *a;
     int *b;
     int *c;
-    int r;
+    int result;
     switch ((script->pc[0] >> 8) & 0xFF) {
     case 0:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
@@ -3084,9 +3085,9 @@ int *ScriptOp_FieldScene(Script *script)
         p1 = DesignData_FindStartMarker((DesignData *)BgField_GetDesign(), *a);
         p2 = DesignData_FindStartMarker((DesignData *)BgField_GetDesign(), *b);
         if (p1 && p2) {
-            r = NavGrid_GetDistance((NavGrid *)BgField_GetNavigation(), p1, p2);
-            script->res = r;
-            script->res2 = r;
+            result = NavGrid_GetDistance((NavGrid *)BgField_GetNavigation(), p1, p2);
+            script->res = result;
+            script->res2 = result;
         }
         break;
     }
@@ -3098,9 +3099,9 @@ int *ScriptOp_FieldScene(Script *script)
         break;
     case 21:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = BgField_GetCurrentModel(*a);
-        script->res = r;
-        script->res2 = r;
+        result = BgField_GetCurrentModel(*a);
+        script->res = result;
+        script->res2 = result;
         break;
     case 22: {
         int k = script->pc[1];
@@ -3113,12 +3114,12 @@ int *ScriptOp_FieldScene(Script *script)
         return 0;
     }
     case 25: {
-        Actor *ac;
+        Actor *actor;
         Vec3A pos;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        ac = Actor_FindByKind(*a);
-        if (ac) {
-            Actor_GetPos(ac, &pos);
+        actor = Actor_FindByKind(*a);
+        if (actor) {
+            Actor_GetPos(actor, &pos);
             BgField_UpdateCurrentVisibility((&pos));
         }
         break;
@@ -3257,11 +3258,11 @@ int *ScriptOp_FieldScene(Script *script)
         l = (void *)BgField_GetDesign();
         marker = DesignData_FindMarkerByData((DesignData *)l, *a);
         if (marker && (src = DesignData_FindStartMarker((DesignData *)l, *b)) != 0) {
-            AreaShape *sh;
+            AreaShape *areaShape;
             marker->position = src->position;
-            sh = AreaShape_FindByShape(marker);
-            if (sh)
-                sh->owner = 0;
+            areaShape = AreaShape_FindByShape(marker);
+            if (areaShape)
+                areaShape->owner = 0;
         }
         break;
     }
@@ -3282,9 +3283,9 @@ int *ScriptOp_FieldScene(Script *script)
         break;
     case 44:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Treasure_Open((int)script, *a);
-        script->res = r;
-        script->res2 = r;
+        result = Treasure_Open((int)script, *a);
+        script->res = result;
+        script->res2 = result;
         break;
     case 45: {
         int x = script->pc[1];
@@ -3307,12 +3308,13 @@ int *ScriptOp_FieldScene(Script *script)
         int i;
         if (BgField_GetMap()) {
             int n = DesignData_GetModelCount((DesignData *)(((DungeonMap *)BgField_GetMap())->design));
-            FieldModel **lst = (FieldModel **)((DungeonMap *)BgField_GetMap())->models;
+            FieldModel **models = (FieldModel **)((DungeonMap *)BgField_GetMap())->models;
             int j;
             for (j = 0; j < n; j++) {
-                if (lst[j] && ((int)lst[j]->models) && strcmp(lst[j]->name, (const char *)(script->pc + 7)) == 0) {
+                if (models[j] && ((int)models[j]->models) &&
+                    strcmp(models[j]->name, (const char *)(script->pc + 7)) == 0) {
                     int *p = script->pc;
-                    FieldModel_SetPaletteAnim(lst[j], p[1], p[2], p[3], p[4], p[5], ((float *)p)[6]);
+                    FieldModel_SetPaletteAnim(models[j], p[1], p[2], p[3], p[4], p[5], ((float *)p)[6]);
                     break;
                 }
             }
@@ -3326,8 +3328,8 @@ int *ScriptOp_FieldScene(Script *script)
             }
         }
         {
-            int n_;
-            script->pc = AFTER_STRING(script->pc, n_ = strlen(script->str + 0x1C) + 1, 7);
+            int len;
+            script->pc = AFTER_STRING(script->pc, len = strlen(script->str + 0x1C) + 1, 7);
         }
         break;
     }
@@ -3348,10 +3350,10 @@ int *ScriptOp_FieldScene(Script *script)
         script->pc += 2;
         break;
     case 49: {
-        Actor *ac = Actor_FindByKind(0);
+        Actor *actor = Actor_FindByKind(0);
         script->res = 0;
         script->res2 = 0;
-        if (ac && g_GameState.pauseMode == 0 && (ac->action == ACTION_WALK || ac->action == ACTION_RUN)) {
+        if (actor && g_GameState.pauseMode == 0 && (actor->action == ACTION_WALK || actor->action == ACTION_RUN)) {
             script->res = 1;
             script->res2 = 1;
         }
@@ -3411,9 +3413,9 @@ int *ScriptOp_FieldScene(Script *script)
     }
     case 60:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Field_LoadTexture(*a, (int)script->pc);
-        script->res = r;
-        script->res2 = r;
+        result = Field_LoadTexture(*a, (int)script->pc);
+        script->res = result;
+        script->res2 = result;
         SKIPAT(0);
         break;
     case 61:
@@ -3433,9 +3435,9 @@ int *ScriptOp_FieldScene(Script *script)
         break;
     case 65:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Treasure_OpenByGroup(script, *a);
-        script->res = r;
-        script->res2 = r;
+        result = Treasure_OpenByGroup(script, *a);
+        script->res = result;
+        script->res2 = result;
         break;
     case 80: {
         int off = script->pc[1];
@@ -3450,9 +3452,9 @@ int *ScriptOp_FieldScene(Script *script)
         }
         return 0;
     case 82:
-        r = Dialog_GetYesNoResult();
-        script->res = r;
-        script->res2 = r;
+        result = Dialog_GetYesNoResult();
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 83: {
@@ -3515,11 +3517,11 @@ int *ScriptOp_FieldScene(Script *script)
         script->pc += 1;
         break;
     case 91: {
-        Actor *ac = Actor_FindByKind(Field_GetEnemyKind());
+        Actor *actor = Actor_FindByKind(Field_GetEnemyKind());
         script->res = 0;
         script->res2 = 0;
-        if (ac) {
-            if (strcmp(ac->name, (const char *)(script->pc + 1)) == 0) {
+        if (actor) {
+            if (strcmp(actor->name, (const char *)(script->pc + 1)) == 0) {
                 script->res = 1;
                 script->res2 = 1;
             }
@@ -3641,8 +3643,8 @@ int *ScriptOp_Proc(Script *script)
     int *b;
     int *c;
     int *d;
-    float *fb;
-    int r;
+    float *speedPtr;
+    int result;
     switch ((script->pc[0] >> 8) & 0xFF) {
     case 0:
         Chara_InitCommon();
@@ -3718,9 +3720,9 @@ int *ScriptOp_Proc(Script *script)
         script->res = 0;
         script->res2 = 0;
         if (PL && PL->leader) {
-            r = PL->leader->options & *a;
-            script->res = r;
-            script->res2 = r;
+            result = PL->leader->options & *a;
+            script->res = result;
+            script->res2 = result;
         }
         break;
     case 15:
@@ -3728,9 +3730,9 @@ int *ScriptOp_Proc(Script *script)
         script->res = 0;
         script->res2 = 0;
         if (PL && PL->partner) {
-            r = PL->partner->options & *a;
-            script->res = r;
-            script->res2 = r;
+            result = PL->partner->options & *a;
+            script->res = result;
+            script->res2 = result;
         }
         break;
     case 16:
@@ -3783,9 +3785,9 @@ int *ScriptOp_Proc(Script *script)
         script->res = 0;
         script->res2 = 0;
         if (PL) {
-            r = EnemyId_GetRank(PL->charaId, PL->id);
-            script->res = r;
-            script->res2 = r;
+            result = EnemyId_GetRank(PL->charaId, PL->id);
+            script->res = result;
+            script->res2 = result;
         }
         script->pc += 1;
         break;
@@ -3822,9 +3824,9 @@ int *ScriptOp_Proc(Script *script)
         script->res = 0;
         script->res2 = 0;
         if (PL && PL->leader) {
-            r = PL->leader->stateFlags & *a;
-            script->res = r;
-            script->res2 = r;
+            result = PL->leader->stateFlags & *a;
+            script->res = result;
+            script->res2 = result;
         }
         break;
     case 50:
@@ -3855,7 +3857,7 @@ int *ScriptOp_Proc(Script *script)
         break;
     }
     case 54:
-        script->pc = Script_ReadOpOperands2(script, script->pc, &a, (int **)&fb);
+        script->pc = Script_ReadOpOperands2(script, script->pc, &a, (int **)&speedPtr);
         script->res = 0;
         script->res2 = 0;
         if (PL) {
@@ -3863,7 +3865,7 @@ int *ScriptOp_Proc(Script *script)
             case 0: {
                 float f = Actor_GetStickTurn(PL, 0) * 57.29578f;
                 Actor *actor = PL;
-                Actor_TurnToDeg(actor, f + Actor_GetYaw((Actor *)actor) * 57.29578f, *fb);
+                Actor_TurnToDeg(actor, f + Actor_GetYaw((Actor *)actor) * 57.29578f, *speedPtr);
                 script->res = 1;
                 script->res2 = 1;
             } break;
@@ -3879,8 +3881,8 @@ int *ScriptOp_Proc(Script *script)
                     p = t;
                     Normalize(t, p);
                     p = t;
-                    float ang = sceVfpuScalarAtan2(p.x, p.z);
-                    Actor_SetRotY(PL, ang);
+                    float yaw = sceVfpuScalarAtan2(p.x, p.z);
+                    Actor_SetRotY(PL, yaw);
                     script->res = 1;
                     script->res2 = 1;
                 }
@@ -3889,7 +3891,7 @@ int *ScriptOp_Proc(Script *script)
                 if (PL->targetActor) {
                     Vec3WA q;
                     Actor_GetPos(PL->targetActor, &q);
-                    Actor_TurnTowardPosition(PL, &q, *fb);
+                    Actor_TurnTowardPosition(PL, &q, *speedPtr);
                     script->res = 1;
                     script->res2 = 1;
                 }
@@ -3907,8 +3909,8 @@ int *ScriptOp_Proc(Script *script)
                     p = t;
                     Normalize(t, p);
                     p = t;
-                    float ang = sceVfpuScalarAtan2(p.x, p.z);
-                    Actor_SetRotY(PL, ang);
+                    float yaw = sceVfpuScalarAtan2(p.x, p.z);
+                    Actor_SetRotY(PL, yaw);
                     script->res = 1;
                     script->res2 = 1;
                 }
@@ -3925,8 +3927,8 @@ int *ScriptOp_Proc(Script *script)
                     p = t;
                     Normalize(t, p);
                     p = t;
-                    float ang = sceVfpuScalarAtan2(p.x, p.z);
-                    Actor_SetRotY(PL, ang);
+                    float yaw = sceVfpuScalarAtan2(p.x, p.z);
+                    Actor_SetRotY(PL, yaw);
                     script->res = 1;
                     script->res2 = 1;
                 }
@@ -3935,7 +3937,7 @@ int *ScriptOp_Proc(Script *script)
                 if (PL->partner) {
                     Vec3WA q;
                     Actor_GetPos(PL->partner, &q);
-                    Actor_TurnTowardPosition(PL, &q, *fb);
+                    Actor_TurnTowardPosition(PL, &q, *speedPtr);
                     script->res = 1;
                     script->res2 = 1;
                 }
@@ -3957,25 +3959,25 @@ int *ScriptOp_Proc(Script *script)
         break;
     case 57: {
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        float *pf = (float *)script->pc;
+        float *floatArgs = (float *)script->pc;
         if (PL) {
             Vec3WA o;
-            Actor_ResolvePosition(PL, *a, &o, pf[0], pf[1], pf[2]);
+            Actor_ResolvePosition(PL, *a, &o, floatArgs[0], floatArgs[1], floatArgs[2]);
             Actor_SetPosVec(PL, &o);
-            pf = (float *)script->pc;
+            floatArgs = (float *)script->pc;
         }
-        script->pc = (int *)(pf + 3);
+        script->pc = (int *)(floatArgs + 3);
         break;
     }
     case 58: {
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        float *pf = (float *)script->pc;
+        float *floatArgs = (float *)script->pc;
         if (PL) {
-            float ang = Actor_ResolveTurnAngle(PL, *a, *pf * 0.017453292f);
-            Actor_SetRotY(PL, ang);
-            pf = (float *)script->pc;
+            float yaw = Actor_ResolveTurnAngle(PL, *a, *floatArgs * 0.017453292f);
+            Actor_SetRotY(PL, yaw);
+            floatArgs = (float *)script->pc;
         }
-        script->pc = (int *)(pf + 1);
+        script->pc = (int *)(floatArgs + 1);
         break;
     }
     case 59:
@@ -4010,9 +4012,9 @@ int *ScriptOp_Proc(Script *script)
         script->res = 0;
         script->res2 = 0;
         if (PL && PL->leader) {
-            r = PL->leader->buttons[0];
-            script->res = r;
-            script->res2 = r;
+            result = PL->leader->buttons[0];
+            script->res = result;
+            script->res2 = result;
         }
         script->pc += 1;
         break;
@@ -4020,9 +4022,9 @@ int *ScriptOp_Proc(Script *script)
         script->res = 0;
         script->res2 = 0;
         if (PL && PL->leader) {
-            r = PL->leader->buttons[2];
-            script->res = r;
-            script->res2 = r;
+            result = PL->leader->buttons[2];
+            script->res = result;
+            script->res2 = result;
         }
         script->pc += 1;
         break;
@@ -4030,9 +4032,9 @@ int *ScriptOp_Proc(Script *script)
         script->res = 0;
         script->res2 = 0;
         if (PL && PL->leader) {
-            r = PL->leader->buttons[3];
-            script->res = r;
-            script->res2 = r;
+            result = PL->leader->buttons[3];
+            script->res = result;
+            script->res2 = result;
         }
         script->pc += 1;
         break;
@@ -4103,16 +4105,16 @@ int *ScriptOp_Proc(Script *script)
             if (PL->partner) {
                 Vec3WA pa;
                 Vec3WA pb;
-                Vec3WA pf;
+                Vec3WA floatArgs;
                 Vec3WA pe;
                 Actor_GetPos(PL, &pa);
                 GetNodeR(PL->partner, 3, pb, Arg(script, 1), 0.0f, 0.0f);
                 pa.y += 0.5f;
                 pb.y += 0.5f;
-                r = CollisionGroup_RayCast(
-                    (CollisionGroup *)BgField_GetCollisionList(), &pa, &pb, 2, (Vec4A *)&pe, &pf, 0);
-                script->res = r;
-                script->res2 = r;
+                result = CollisionGroup_RayCast(
+                    (CollisionGroup *)BgField_GetCollisionList(), &pa, &pb, 2, (Vec4A *)&pe, &floatArgs, 0);
+                script->res = result;
+                script->res2 = result;
             } else {
                 script->res = 0;
                 script->res2 = 0;
@@ -4121,21 +4123,21 @@ int *ScriptOp_Proc(Script *script)
         script->pc += 2;
         break;
     case 100:
-        r = 0;
+        result = 0;
         if (PL) {
-            r = script->res = Actor_StartAutoBattle(PL);
+            result = script->res = Actor_StartAutoBattle(PL);
         }
-        script->res2 = r;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 101:
         if (PL) {
             FieldObj *fieldObj = FieldObj_FindNearest(&PL->position, 0x1000, 0x10020, 0);
             if (fieldObj) {
-                r = AreaShape_RemoveGroup((*(void **)&fieldObj->id), 1);
-                script->res = r;
-                script->res2 = r;
-                if (r) {
+                result = AreaShape_RemoveGroup((*(void **)&fieldObj->id), 1);
+                script->res = result;
+                script->res2 = result;
+                if (result) {
                     PL->treasureCount++;
                     PL->aiEvents |= 8;
                 }
@@ -4243,12 +4245,12 @@ inline void SetCamAnimLoop(bool loop)
 
 int *ScriptOp_Event(Script *script)
 {
-    int *e;
+    int *event;
     int *pc;
     int v;
     int id;
     int *name;
-    char buf[256];
+    char path[256];
     switch ((script->pc[0] >> 8) & 0xFF) {
     case 0:
         Event_Setup(script->pc[1]);
@@ -4260,9 +4262,9 @@ int *ScriptOp_Event(Script *script)
         script->pc += 1;
         break;
     case 2:
-        e = (int *)Event_Get();
-        if (e) {
-            Event_LoadPak((Event *)e, script->pc + 1);
+        event = (int *)Event_Get();
+        if (event) {
+            Event_LoadPak((Event *)event, script->pc + 1);
             Event_SetActive(1);
         }
         {
@@ -4271,10 +4273,10 @@ int *ScriptOp_Event(Script *script)
         }
         break;
     case 3:
-        e = (int *)Event_Get();
-        if (!e)
+        event = (int *)Event_Get();
+        if (!event)
             break;
-        switch (*e) {
+        switch (*event) {
         case 1:
         case 2:
             return 0;
@@ -4284,44 +4286,44 @@ int *ScriptOp_Event(Script *script)
         }
         break;
     case 4:
-        e = (int *)Event_Get();
-        if (e)
-            Event_PlayModels((Event *)e);
+        event = (int *)Event_Get();
+        if (event)
+            Event_PlayModels((Event *)event);
         script->pc += 1;
         break;
     case 5:
-        e = (int *)Event_Get();
-        if (e) {
-            if (!Event_AreModelsDone((Event *)e))
+        event = (int *)Event_Get();
+        if (event) {
+            if (!Event_AreModelsDone((Event *)event))
                 return 0;
         }
         script->pc += 1;
         break;
     case 6:
-        e = (int *)Event_Get();
-        if (e)
-            Event_ReleaseModels((Event *)e);
+        event = (int *)Event_Get();
+        if (event)
+            Event_ReleaseModels((Event *)event);
         script->pc += 1;
         break;
     case 7: {
         v = script->pc[2];
-        e = (int *)Event_Get();
-        if (e)
-            Event_PlayCamera((Event *)e, v);
+        event = (int *)Event_Get();
+        if (event)
+            Event_PlayCamera((Event *)event, v);
         script->pc += 3;
         break;
     }
     case 8: {
         Actor *actor = Actor_FindByName((const char *)(script->pc + 1));
         if (actor) {
-            memset(buf, 0, 0xFF);
+            memset(path, 0, 0xFF);
             if (actor->variant >= 0)
-                sprintf(buf, D_08A1F270, Chara_GetSlot(actor->id), actor->variant);
+                sprintf(path, D_08A1F270, Chara_GetSlot(actor->id), actor->variant);
             else
-                sprintf(buf, D_08A1F284, Chara_GetSlot(actor->id));
+                sprintf(path, D_08A1F284, Chara_GetSlot(actor->id));
             CharaData_Find(actor->id);
             {
-                int h = (int)MotionPak_Load(buf, 0);
+                int h = (int)MotionPak_Load(path, 0);
                 MotionSet_SetPak(((MotionSet *)actor->motionSet), 5, h);
             }
         }
@@ -4342,17 +4344,17 @@ int *ScriptOp_Event(Script *script)
     }
     case 10: {
         v = script->pc[2];
-        e = (int *)Event_Get();
-        if (e)
-            Event_ShowPicture((Event *)e, v);
+        event = (int *)Event_Get();
+        if (event)
+            Event_ShowPicture((Event *)event, v);
         script->pc += 3;
         break;
     }
     case 11: {
         v = script->pc[2];
-        e = (int *)Event_Get();
-        if (e)
-            Event_HidePicture((Event *)e, v);
+        event = (int *)Event_Get();
+        if (event)
+            Event_HidePicture((Event *)event, v);
         script->pc += 3;
         break;
     }
@@ -4376,25 +4378,25 @@ int *ScriptOp_Event(Script *script)
         break;
     case 15: {
         v = script->pc[1];
-        e = (int *)Event_Get();
-        if (e)
-            Event_FormatPakName((Event *)e, v);
+        event = (int *)Event_Get();
+        if (event)
+            Event_FormatPakName((Event *)event, v);
         script->pc += 2;
         break;
     }
     case 16: {
         v = script->pc[1];
-        e = (int *)Event_Get();
-        if (e)
-            Event_RequestCharaPak((Event *)e, v, 0, -1, 0);
+        event = (int *)Event_Get();
+        if (event)
+            Event_RequestCharaPak((Event *)event, v, 0, -1, 0);
         script->pc += 2;
         break;
     }
     case 17: {
         v = script->pc[1];
-        e = (int *)Event_Get();
-        if (e)
-            Event_RequestSakuraPak((Event *)e, v);
+        event = (int *)Event_Get();
+        if (event)
+            Event_RequestSakuraPak((Event *)event, v);
         script->pc += 2;
         break;
     }
@@ -4402,8 +4404,8 @@ int *ScriptOp_Event(Script *script)
         int v = script->pc[1];
         script->pc += 2;
         Actor *actor = Actor_FindByName((const char *)script->pc);
-        e = (int *)Event_Get();
-        if (e) {
+        event = (int *)Event_Get();
+        if (event) {
             if (actor) {
                 Vec3A pos;
                 Vec3A dir;
@@ -4421,7 +4423,7 @@ int *ScriptOp_Event(Script *script)
                 fwd.x = 0.0f;
                 fwd.y = 0.0f;
                 fwd.z = 1.0f;
-                Event_PlayCameraAt((Event *)e, v, (Vec3W *)&pos, Vec3_YawDiff(&fwd, &dir));
+                Event_PlayCameraAt((Event *)event, v, (Vec3W *)&pos, Vec3_YawDiff(&fwd, &dir));
             }
         }
         SKIP_STR1();
@@ -4463,9 +4465,9 @@ int *ScriptOp_Event(Script *script)
         script->pc += 5;
         break;
     case 22:
-        e = (int *)Event_Get();
-        if (e)
-            Event_DisableActors((Event *)e);
+        event = (int *)Event_Get();
+        if (event)
+            Event_DisableActors((Event *)event);
         script->pc += 1;
         break;
     case 23: {
@@ -4474,9 +4476,9 @@ int *ScriptOp_Event(Script *script)
         script->pc += STRING_WORDS(n = strlen((const char *)name) + 1);
         int v = script->pc[1];
         id = Chara_FindIdByName((const char *)name);
-        e = (int *)Event_Get();
-        if (e)
-            Event_AddActor((Event *)e, id, v);
+        event = (int *)Event_Get();
+        if (event)
+            Event_AddActor((Event *)event, id, v);
         script->pc += 2;
         break;
     }
@@ -4526,17 +4528,17 @@ int *ScriptOp_Event(Script *script)
     }
     case 27: {
         v = script->pc[1];
-        e = (int *)Event_Get();
-        if (e)
-            Event_RequestServantExPak((Event *)e, v);
+        event = (int *)Event_Get();
+        if (event)
+            Event_RequestServantExPak((Event *)event, v);
         script->pc += 2;
         break;
     }
     case 28:
-        e = (int *)Event_Get();
-        if (!e)
+        event = (int *)Event_Get();
+        if (!event)
             break;
-        switch (*e) {
+        switch (*event) {
         case 1:
         case 2:
             return 0;
@@ -4547,24 +4549,24 @@ int *ScriptOp_Event(Script *script)
         break;
     case 29: {
         v = script->pc[1];
-        e = (int *)Event_Get();
-        if (e)
-            Event_ReloadServant((Event *)e, v);
+        event = (int *)Event_Get();
+        if (event)
+            Event_ReloadServant((Event *)event, v);
         script->pc += 2;
         break;
     }
     case 30: {
         v = script->pc[1];
-        e = (int *)Event_Get();
-        if (e)
-            Event_ReloadServantEx((Event *)e, v);
+        event = (int *)Event_Get();
+        if (event)
+            Event_ReloadServantEx((Event *)event, v);
         script->pc += 2;
         break;
     }
     case 31:
-        e = (int *)Event_Get();
-        if (e) {
-            if (!Event_LoadMapTextures(e))
+        event = (int *)Event_Get();
+        if (event) {
+            if (!Event_LoadMapTextures(event))
                 return 0;
             script->pc += 1;
         } else {
@@ -4573,32 +4575,32 @@ int *ScriptOp_Event(Script *script)
         break;
     case 32: {
         v = script->pc[2];
-        e = (int *)Event_Get();
-        if (e)
-            Event_SetPictureNegatePriority(e, v);
+        event = (int *)Event_Get();
+        if (event)
+            Event_SetPictureNegatePriority(event, v);
         script->pc += 3;
         break;
     }
     case 33: {
         v = script->pc[1];
-        e = (int *)Event_Get();
-        if (e)
-            Event_RequestPlayerPak((Event *)e, v);
+        event = (int *)Event_Get();
+        if (event)
+            Event_RequestPlayerPak((Event *)event, v);
         script->pc += 2;
         break;
     }
     case 34: {
         v = script->pc[1];
-        e = (int *)Event_Get();
-        if (e)
-            Event_RequestServantPak((Event *)e, v);
+        event = (int *)Event_Get();
+        if (event)
+            Event_RequestServantPak((Event *)event, v);
         script->pc += 2;
         break;
     }
     case 35:
-        e = (int *)Event_Get();
-        if (e)
-            Event_SetKeepActorsVisible((Event *)e, 1);
+        event = (int *)Event_Get();
+        if (event)
+            Event_SetKeepActorsVisible((Event *)event, 1);
         script->pc += 1;
         break;
     case 36: {
@@ -4610,20 +4612,20 @@ int *ScriptOp_Event(Script *script)
     }
     case 37: {
         v = script->pc[1];
-        e = (int *)Event_Get();
-        if (e) {
+        event = (int *)Event_Get();
+        if (event) {
             if (v == 0)
-                Event_ShowActors(e);
+                Event_ShowActors(event);
             else
-                Event_HideActors((int)e);
+                Event_HideActors((int)event);
         }
         script->pc += 2;
         break;
     }
     case 38:
-        e = (int *)Event_Get();
-        if (e)
-            Event_SetReplaceNextPak((Event *)e);
+        event = (int *)Event_Get();
+        if (event)
+            Event_SetReplaceNextPak((Event *)event);
         script->pc += 1;
         break;
     case 39: {

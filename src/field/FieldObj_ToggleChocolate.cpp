@@ -1,12 +1,12 @@
 #include "game/field_obj_list.h"
 #include "game/field_obj.h"
 #include "game/field_obj_funcs.h"
+#include "game/flag_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/field_obj_globals.h"
 
 extern "C" {
 extern char D_089BDA28[1];
-void Flag_SetObject(int, int);
 
 void FieldObj_ToggleChocolate(int id, int on)
 {
@@ -19,10 +19,10 @@ void FieldObj_ToggleChocolate(int id, int on)
             if (strcmp(fieldObj->name, D_089BDA28) == 0 && id == fieldObj->id) {
                 if (on) {
                     fieldObj->flags |= 0x20;
-                    Flag_SetObject(fieldObj->id, 1);
+                    Flag_SetObject((void *)fieldObj->id, 1);
                 } else {
                     fieldObj->flags &= ~0x20;
-                    Flag_SetObject(fieldObj->id, 0);
+                    Flag_SetObject((void *)fieldObj->id, 0);
                 }
             }
         }

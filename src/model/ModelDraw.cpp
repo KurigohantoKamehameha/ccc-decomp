@@ -27,34 +27,34 @@ extern "C" {
 void sceKernelDcacheWritebackRange(void *, int);
 }
 
-void Model_SetUvAnim(Model *model, int *v)
+void Model_SetUvAnim(Model *model, int *anim)
 {
-    model->uvAnim = v;
+    model->uvAnim = anim;
 }
 
-void Model_SetColorAnim(Model *model, int v)
+void Model_SetColorAnim(Model *model, int anim)
 {
-    model->colorAnim = (void *)(v);
+    model->colorAnim = (void *)(anim);
 }
 
-void Model_SetMaterialAnim(Model *model, MaterialAnim *v)
+void Model_SetMaterialAnim(Model *model, MaterialAnim *anim)
 {
-    model->materialAnim = (void *)(v);
+    model->materialAnim = (void *)(anim);
 }
 
 int Model_FindMaterialIndex(Model *model, const char *name)
 {
-    int r = -1;
+    int result = -1;
     int i;
     if (((ModelData *)model->data) && ((ModelData *)model->data)->materials) {
         for (i = 0; i < ((ModelData *)model->data)->materialCount; i++) {
             if (strcmp(((ModelData *)model->data)->materials[i].name, name) == 0) {
-                r = i;
+                result = i;
                 break;
             }
         }
     }
-    return r;
+    return result;
 }
 
 void Model_UpdateAnims(Model *model)
@@ -113,74 +113,74 @@ void Model_CopyAnims(Model *model, Model *model2)
     model->materialAnim = model2->materialAnim;
 }
 
-int Model_FindTexture(void *o, int arg1)
+int Model_FindTexture(void *model, int name)
 {
-    return Model_GetTexture((Model *)o, Model_FindTextureIndex((Model *)o, (const char *)arg1));
+    return Model_GetTexture((Model *)model, Model_FindTextureIndex((Model *)model, (const char *)name));
 }
 
-int Model_FindTextureLike(Model *model, const char *arg1)
+int Model_FindTextureLike(Model *model, const char *name)
 {
-    return Model_GetTexture(model, Model_FindTextureIndexLike(model, arg1));
+    return Model_GetTexture(model, Model_FindTextureIndexLike(model, name));
 }
 
 int Model_GetTexture(Model *model, int i)
 {
-    int r = 0;
+    int result = 0;
     if (((ModelData *)model->data) && i >= 0 && i < ((ModelData *)model->data)->textureCount)
-        r = (int)TexRef_GetTexture(&((TexRef *)model->textures)[i]);
-    return r;
+        result = (int)TexRef_GetTexture(&((TexRef *)model->textures)[i]);
+    return result;
 }
 
 int Model_GetTextureAt(Model *model, int i)
 {
-    int r = 0;
+    int result = 0;
     if (((ModelData *)model->data) && i >= 0 && i < ((ModelData *)model->data)->textureCount)
-        r = (int)TexRef_GetTexture(&((TexRef *)model->textures)[i]);
-    return r;
+        result = (int)TexRef_GetTexture(&((TexRef *)model->textures)[i]);
+    return result;
 }
 
 int Model_GetTextureCount(Model *model)
 {
-    int r = 0;
+    int result = 0;
     if (((ModelData *)model->data))
-        r = ((ModelData *)model->data)->textureCount;
-    return r;
+        result = ((ModelData *)model->data)->textureCount;
+    return result;
 }
 
-int Model_FindTextureIndexLike(Model *model, const char *s)
+int Model_FindTextureIndexLike(Model *model, const char *name)
 {
     int i, n;
     if (((struct ModelData *)model->data)) {
         n = ((struct ModelData *)model->data)->textureCount;
         for (i = 0; i < n; i++) {
             struct ModelTexture *texture = &((struct ModelData *)model->data)->textures[i];
-            if (texture && strstr(texture->name, s))
+            if (texture && strstr(texture->name, name))
                 return i;
         }
     }
     return -1;
 }
 
-int Model_FindTextureIndex(Model *model, const char *s)
+int Model_FindTextureIndex(Model *model, const char *name)
 {
     int i, n;
     if (((struct ModelData *)model->data)) {
         n = ((struct ModelData *)model->data)->textureCount;
         for (i = 0; i < n; i++) {
             struct ModelTexture *texture = &((struct ModelData *)model->data)->textures[i];
-            if (texture && strcmp(texture->name, s) == 0)
+            if (texture && strcmp(texture->name, name) == 0)
                 return i;
         }
     }
     return -1;
 }
 
-void Model_ReplaceTexture(Model *model, char *s, TexRef *texRef)
+void Model_ReplaceTexture(Model *model, char *name, TexRef *texRef)
 {
     int i, j;
-    if (((ModelData *)model->data) && s && texRef) {
+    if (((ModelData *)model->data) && name && texRef) {
         for (i = 0; i < ((ModelData *)model->data)->textureCount; i++) {
-            if (strstr(((struct ModelTexture *)((ModelData *)model->data)->textures)[i].name, s)) {
+            if (strstr(((struct ModelTexture *)((ModelData *)model->data)->textures)[i].name, name)) {
                 TexRef_SetTexture((TexRef *)(((char *)model->textures) + i * 0x18), texRef->texture);
                 for (j = 0; j < ((ModelData *)model->data)->materialCount; j++) {
                     if (((struct ModelMaterial *)((ModelData *)model->data)->materials)[j].texture == i)
@@ -191,12 +191,12 @@ void Model_ReplaceTexture(Model *model, char *s, TexRef *texRef)
     }
 }
 
-void Model_RestoreTexture(Model *model, char *s)
+void Model_RestoreTexture(Model *model, char *name)
 {
     int i, j;
     if (((ModelData *)model->data)) {
         for (i = 0; i < ((ModelData *)model->data)->textureCount; i++) {
-            if (strstr(((struct ModelTexture *)((ModelData *)model->data)->textures)[i].name, s) &&
+            if (strstr(((struct ModelTexture *)((ModelData *)model->data)->textures)[i].name, name) &&
                 ((struct ModelTexture *)((ModelData *)model->data)->textures)[i].texture) {
                 if ((((ModelData *)model->data)->flags & 4) == 0) {
                     TexRef_SetTexture((TexRef *)(((char *)model->textures) + i * 0x18),
@@ -218,16 +218,16 @@ void Model_RestoreTexture(Model *model, char *s)
     }
 }
 
-void Model_SetMaterialAlpha(Model *model, int i, unsigned char v)
+void Model_SetMaterialAlpha(Model *model, int i, unsigned char alpha)
 {
     if (((ModelData *)model->data) && ((ModelMaterialCmds *)model->materials) && i >= 0 &&
         i < ((ModelData *)model->data)->materialCount)
-        ((ModelMaterialCmds *)model->materials)[i].alpha = v;
+        ((ModelMaterialCmds *)model->materials)[i].alpha = alpha;
 }
 
-void Model_SetMaterialAlphaByName(Model *model, int id, unsigned char v)
+void Model_SetMaterialAlphaByName(Model *model, int name, unsigned char alpha)
 {
-    Model_SetMaterialAlpha(model, Model_FindMaterialIndex(model, (const char *)id), v);
+    Model_SetMaterialAlpha(model, Model_FindMaterialIndex(model, (const char *)name), alpha);
 }
 
 struct Holder {
@@ -331,19 +331,19 @@ void Model_DeleteTextures(Model *model)
     }
 }
 
-void Model_SetUvAnimSpeed(Model *model, float f)
+void Model_SetUvAnimSpeed(Model *model, float speed)
 {
-    model->uvSpeedScale = f;
+    model->uvSpeedScale = speed;
 }
 
-void Model_SetColorAnimSpeed(Model *model, float f)
+void Model_SetColorAnimSpeed(Model *model, float speed)
 {
-    model->colorSpeedScale = f;
+    model->colorSpeedScale = speed;
 }
 
-void Model_SetMaterialAnimSpeed(Model *model, float f)
+void Model_SetMaterialAnimSpeed(Model *model, float speed)
 {
-    model->materialSpeedScale = f;
+    model->materialSpeedScale = speed;
 }
 
 struct E24 {
@@ -395,11 +395,11 @@ void Model_MakePaletteSepia(Model *model, int i)
     }
 }
 
-void Model_SetFog(Model *model, float a, float b, int c)
+void Model_SetFog(Model *model, float fogNear, float fogFar, int fogColor)
 {
-    model->fogNear = a;
-    model->fogFar = b;
-    model->fogColor = c;
+    model->fogNear = fogNear;
+    model->fogFar = fogFar;
+    model->fogColor = fogColor;
 }
 
 int Model_GetTexCmdCount(Model *model, int i)
@@ -461,7 +461,7 @@ static inline void PutCall(int list)
 
 void Model_DrawSorted(Model *model)
 {
-    int *c;
+    int *cmd;
     if (!(model->flags & 0x8000) || !ModelClip_Draw(model)) {
         if (!(model->flags & 0x100))
             Model_UpdateDrawLists(model);
@@ -473,14 +473,14 @@ void Model_DrawSorted(Model *model)
                 PutState(7, 1);
                 PutFog(model->fogNear, model->fogFar, model->fogColor);
             }
-            c = (int *)*g_RenderQueue;
-            c[0] = 0x12;
-            sceVfpuMemcpy((unsigned int *)(c + 4), (const unsigned int *)model->matrix.m, 0x40);
+            cmd = (int *)*g_RenderQueue;
+            cmd[0] = 0x12;
+            sceVfpuMemcpy((unsigned int *)(cmd + 4), (const unsigned int *)model->matrix.m, 0x40);
             *g_RenderQueue += 0x50;
             *(int *)*g_RenderQueue = 0;
             PutCall(((int)model->partBuffer));
-            c = (int *)*g_RenderQueue;
-            c[0] = 0x13;
+            cmd = (int *)*g_RenderQueue;
+            cmd[0] = 0x13;
             *g_RenderQueue += 4;
             *(int *)*g_RenderQueue = 0;
         } else {
@@ -495,39 +495,39 @@ struct CmdBuf {
     unsigned int *cur;
 };
 
-void Model_QueueDraw(Model *a0)
+void Model_QueueDraw(Model *model)
 {
     int i;
     unsigned int *p;
     RenderQueue_Select(1);
     p = ((CmdBuf *)g_RenderQueue)->cur;
     *p = 0x12;
-    sceVfpuMemcpy(p + 4, (const unsigned int *)a0->matrix.m, 0x40);
+    sceVfpuMemcpy(p + 4, (const unsigned int *)model->matrix.m, 0x40);
     ((CmdBuf *)g_RenderQueue)->cur += 0x14;
     *((CmdBuf *)g_RenderQueue)->cur = 0;
-    sceGuSetMatrix(2, a0->matrix.m);
+    sceGuSetMatrix(2, model->matrix.m);
     sceGuCallMode(0);
-    for (i = 0; i < ((ModelData *)a0->data)->meshCount; i++) {
-        struct ModelMesh *sub = &((ModelData *)a0->data)->meshes[i];
+    for (i = 0; i < ((ModelData *)model->data)->meshCount; i++) {
+        struct ModelMesh *sub = &((ModelData *)model->data)->meshes[i];
         int j;
         int flag = 0;
-        void *dl;
+        void *cmdList;
         for (j = 0; j < sub->count; j++) {
             struct MeshGroup *group = &sub->groups[j];
-            if (group->material != -1 && (((ModelMaterialCmds *)a0->materials)[group->material].flags & 3)) {
+            if (group->material != -1 && (((ModelMaterialCmds *)model->materials)[group->material].flags & 3)) {
                 flag = 1;
                 break;
             }
         }
-        dl = ((void *)((ModelPartCmds *)a0->parts)[i].commands);
+        cmdList = ((void *)((ModelPartCmds *)model->parts)[i].commands);
         if (flag) {
             unsigned int *q = ((CmdBuf *)g_RenderQueue)->cur;
             q[0] = 0x1E;
-            q[1] = (unsigned int)dl;
+            q[1] = (unsigned int)cmdList;
             ((CmdBuf *)g_RenderQueue)->cur += 2;
             *((CmdBuf *)g_RenderQueue)->cur = 0;
         } else {
-            sceGuCallList(dl);
+            sceGuCallList(cmdList);
         }
     }
     *((CmdBuf *)g_RenderQueue)->cur = 0x13;
@@ -567,35 +567,35 @@ int Model_GetMaterialCmdCount(Model *model, int i)
     return n;
 }
 
-void Model_ReleaseDrawLists(Model *p0)
+void Model_ReleaseDrawLists(Model *model)
 {
-    if (!(((int)p0->materialBuffer) == 0)) {
-        Mem_FreeHeap3(p0->materialBuffer);
-        p0->materialBuffer = (void *)(0);
+    if (!(((int)model->materialBuffer) == 0)) {
+        Mem_FreeHeap3(model->materialBuffer);
+        model->materialBuffer = (void *)(0);
     }
-    if (!(((int)p0->materials) == 0)) {
-        Model_FreeMaterialTweens(p0);
-        Mem_FreeHeap3(p0->materials);
-        p0->materials = (void *)(0);
+    if (!(((int)model->materials) == 0)) {
+        Model_FreeMaterialTweens(model);
+        Mem_FreeHeap3(model->materials);
+        model->materials = (void *)(0);
     }
-    if (!(((int)p0->bones) == 0)) {
-        Mem_FreeHeap3(p0->bones);
-        p0->bones = (void *)(0);
+    if (!(((int)model->bones) == 0)) {
+        Mem_FreeHeap3(model->bones);
+        model->bones = (void *)(0);
     }
-    if (!(((int)p0->boneBuffer) == 0)) {
-        Mem_FreeHeap3(p0->boneBuffer);
-        p0->boneBuffer = (void *)(0);
+    if (!(((int)model->boneBuffer) == 0)) {
+        Mem_FreeHeap3(model->boneBuffer);
+        model->boneBuffer = (void *)(0);
     }
-    if (!(((int)p0->partBuffer) == 0)) {
-        Mem_FreeHeap3(p0->partBuffer);
-        p0->partBuffer = (void *)(0);
+    if (!(((int)model->partBuffer) == 0)) {
+        Mem_FreeHeap3(model->partBuffer);
+        model->partBuffer = (void *)(0);
     }
-    if (!(((int)p0->parts) == 0)) {
-        Model_FreeBoneTweens(p0);
-        Mem_FreeHeap3(p0->parts);
-        p0->parts = (void *)(0);
+    if (!(((int)model->parts) == 0)) {
+        Model_FreeBoneTweens(model);
+        Mem_FreeHeap3(model->parts);
+        model->parts = (void *)(0);
     }
-    p0->flags = (p0->flags & -33);
+    model->flags = (model->flags & -33);
 }
 
 void Model_FreeBoneTweens(Model *model)
@@ -684,13 +684,13 @@ Node *Model_GetBoneTween(Model *model, const char *name)
     return res;
 }
 
-void Model_StartBoneTween(Model *model, int a1, int idx, int a3, int a4, Vec3W *v1, Vec3W *v2, Vec3W *v3)
+void Model_StartBoneTween(Model *model, int name, int idx, int mode, int duration, Vec3W *v1, Vec3W *v2, Vec3W *v3)
 {
     struct BoneTween *slot = 0;
     struct BoneTweens *boneTweens;
     if (idx < 0 || idx >= 3)
         return;
-    boneTweens = (BoneTweens *)Model_GetBoneTween(model, (const char *)a1);
+    boneTweens = (BoneTweens *)Model_GetBoneTween(model, (const char *)name);
     if (!boneTweens)
         return;
     switch (idx) {
@@ -704,9 +704,9 @@ void Model_StartBoneTween(Model *model, int a1, int idx, int a3, int a4, Vec3W *
         slot = &boneTweens->rotation;
         break;
     }
-    slot->mode = a3;
+    slot->mode = mode;
     slot->time = 0;
-    slot->duration = a4;
+    slot->duration = duration;
     slot->from = *v1;
     slot->to = *v2;
     slot->step = *v3;
@@ -730,21 +730,22 @@ typedef struct O {
     float v;
 } O;
 
-void Model_StartUvTween(int p, int q, int a, int c, Vec2W *e, Vec2W *f, Vec2W *g, float s, float t, float u)
+void Model_StartUvTween(int model, int name, int mode, int duration, Vec2W *from, Vec2W *to, Vec2W *step,
+    float angleFrom, float angleTo, float angleStep)
 {
-    O *o = (O *)Model_GetMaterialTween((Model *)p, (const char *)q);
+    O *o = (O *)Model_GetMaterialTween((Model *)model, (const char *)name);
     if (o) {
-        o->a = a;
+        o->a = mode;
         o->b = 0;
-        o->c = c;
-        o->e = *e;
-        o->f = *f;
-        o->g = *g;
+        o->c = duration;
+        o->e = *from;
+        o->f = *to;
+        o->g = *step;
         o->d = o->e;
-        o->s = s;
-        o->t = t;
-        o->u = u;
-        o->v = s;
+        o->s = angleFrom;
+        o->t = angleTo;
+        o->u = angleStep;
+        o->v = angleFrom;
     }
 }
 
@@ -761,19 +762,19 @@ struct S1 {
     int step;
 };
 
-void Model_StartColorTween(int p0, int p1, int p2, int p3, int p4, int p5, int p6)
+void Model_StartColorTween(int model, int name, int mode, int duration, int from, int to, int step)
 {
-    S1 *r0 = (S1 *)Model_GetMaterialTween((Model *)p0, (const char *)p1);
-    if (r0 == 0) {
+    S1 *tween = (S1 *)Model_GetMaterialTween((Model *)model, (const char *)name);
+    if (tween == 0) {
         return;
     }
-    r0->mode = p2;
-    r0->time = 0;
-    r0->duration = p3;
-    r0->from = p4;
-    r0->to = p5;
-    r0->step = p6;
-    r0->current = p4;
+    tween->mode = mode;
+    tween->time = 0;
+    tween->duration = duration;
+    tween->from = from;
+    tween->to = to;
+    tween->step = step;
+    tween->current = from;
 }
 
 void Model_EnableMaterialTween(Model *model, const char *name)
@@ -827,8 +828,9 @@ union Bits {
     PUTF(p, op, m.m[0][2])                                                                                             \
     PUTF(p, op, m.m[1][0])                                                                                             \
     PUTF(p, op, m.m[1][1])                                                                                             \
-    PUTF(p, op, m.m[1][2]) PUTF(p, op, m.m[2][0]) PUTF(p, op, m.m[2][1]) PUTF(p, op, m.m[2][2]) PUTF(p, op, m.m[3][0]) \
-        PUTF(p, op, m.m[3][1]) PUTF(p, op, m.m[3][2])
+    PUTF(p, op, m.m[1][2])                                                                                             \
+    PUTF(p, op, m.m[2][0]) PUTF(p, op, m.m[2][1]) PUTF(p, op, m.m[2][2]) PUTF(p, op, m.m[3][0]) PUTF(p, op, m.m[3][1]) \
+        PUTF(p, op, m.m[3][2])
 #define PUTADR(p, op, a)                                                                                               \
     {                                                                                                                  \
         *p++ = ((u32)(a) >> 24 & 0xF) << 16 | 0x10000000;                                                              \
@@ -843,7 +845,7 @@ int Model_BuildDrawLists(Model *model)
     int cmdSize, size, partsSize;
     MeshGroup *sub;
     MeshBatch *prim = 0;
-    u32 *p;
+    u32 *cmd;
     model->flags |= 0x20;
     if (((ModelData *)model->data)->materialCount) {
         cmdSize = 0;
@@ -865,17 +867,17 @@ int Model_BuildDrawLists(Model *model)
             model->materials = (void *)((ModelMaterialCmds *)Heap3_NewArrayTagged(size, 1));
         else
             model->materials = (void *)((ModelMaterialCmds *)Mem_NewArray(size));
-        p = ((u32 *)model->materialBuffer);
+        cmd = ((u32 *)model->materialBuffer);
         for (i = 0; i < ((ModelData *)model->data)->materialCount; i++) {
-            ((ModelMaterialCmds *)model->materials)[i].commands = p;
+            ((ModelMaterialCmds *)model->materials)[i].commands = cmd;
             ((ModelMaterialCmds *)model->materials)[i].tween = (MaterialTween *)(0);
             ((ModelMaterialCmds *)model->materials)[i].flags =
                 (((ModelData *)model->data)->materials[i].flags & 0x100) ? 2 : 0;
             if (((int)model->flags) & 0x100)
-                p = (u32 *)Model_EmitTextureImage(model, (int)p, i);
+                cmd = (u32 *)Model_EmitTextureImage(model, (int)cmd, i);
             else
-                p = Model_BuildMaterialCmd(model, p, i);
-            *p++ = CMD(0xB, 0);
+                cmd = Model_BuildMaterialCmd(model, cmd, i);
+            *cmd++ = CMD(0xB, 0);
             ((ModelMaterialCmds *)model->materials)[i].alpha = 0xFF;
         }
         sceKernelDcacheWritebackRange(((ModelMaterialCmds *)model->materials), model->materialBufferSize);
@@ -901,24 +903,24 @@ int Model_BuildDrawLists(Model *model)
             ((ModelBoneCmds *)model->bones)[i].type = 0;
         for (; i < model->boneCount; i++)
             ((ModelBoneCmds *)model->bones)[i].type = 1;
-        u32 *p = ((u32 *)model->boneBuffer);
+        u32 *cmd = ((u32 *)model->boneBuffer);
         for (i = 0; i < model->boneCount; i++) {
             ModelBoneCmds *bone = &((ModelBoneCmds *)model->bones)[i];
-            bone->commands = p;
+            bone->commands = cmd;
             switch (bone->type) {
             case 0:
                 for (j = 0; j < pack->sets[i].count; j++) {
-                    *p++ = 0xFF000000;
-                    *p++ = 0x2A000000 | j * 12;
-                    PUTM(p, 0x2B)
+                    *cmd++ = 0xFF000000;
+                    *cmd++ = 0x2A000000 | j * 12;
+                    PUTM(cmd, 0x2B)
                 }
                 break;
             case 1:
-                *p++ = 0x3A000000;
-                PUTM(p, 0x3B)
+                *cmd++ = 0x3A000000;
+                PUTM(cmd, 0x3B)
                 break;
             }
-            *p++ = CMD(0xB, 0);
+            *cmd++ = CMD(0xB, 0);
         }
         sceKernelDcacheWritebackRange(((u32 *)model->boneBuffer), model->boneBufferSize);
     }
@@ -963,25 +965,25 @@ int Model_BuildDrawLists(Model *model)
         model->parts = (void *)((ModelPartCmds *)Heap3_NewArrayTagged(partsSize, 1));
     else
         model->parts = (void *)((ModelPartCmds *)Mem_NewArray(partsSize));
-    p = ((u32 *)model->partBuffer);
+    cmd = ((u32 *)model->partBuffer);
     for (i = 0; i < ((ModelData *)model->data)->meshCount; i++) {
         ModelMesh *part = &((ModelData *)model->data)->meshes[i];
-        ((ModelPartCmds *)model->parts)[i].commands = p;
+        ((ModelPartCmds *)model->parts)[i].commands = cmd;
         ((ModelPartCmds *)model->parts)[i].flags = 0;
         ((ModelPartCmds *)model->parts)[i].tweens = (BoneTweens *)(0);
-        PUTADR(p, 8, ((ModelPartCmds *)model->parts)[i].commands + 2)
+        PUTADR(cmd, 8, ((ModelPartCmds *)model->parts)[i].commands + 2)
         if (!(((int)model->flags) & 0x18))
-            CALL(p, ((ModelBoneCmds *)model->bones)[i + pack->numSets].commands)
+            CALL(cmd, ((ModelBoneCmds *)model->bones)[i + pack->numSets].commands)
         for (j = 0; j < part->count; j++) {
             sub = &part->groups[j];
             if (sub->material != -1) {
                 if (((int)model->flags) & 0x100)
-                    CALL(p, ((ModelMaterialCmds *)model->materials)[sub->material].commands)
+                    CALL(cmd, ((ModelMaterialCmds *)model->materials)[sub->material].commands)
                 else if (((int)model->flags) & 0x800)
-                    CALL(p, ((ModelMaterialCmds *)model->materials)[sub->material].commands)
+                    CALL(cmd, ((ModelMaterialCmds *)model->materials)[sub->material].commands)
                 else {
-                    CALL(p, ((ModelMaterialCmds *)model->materials)[sub->material].commands)
-                    CALL(p, pack->mats[sub->material].cmds)
+                    CALL(cmd, ((ModelMaterialCmds *)model->materials)[sub->material].commands)
+                    CALL(cmd, pack->mats[sub->material].cmds)
                 }
             }
             for (k = 0; k < sub->count; k++) {
@@ -995,21 +997,21 @@ int Model_BuildDrawLists(Model *model)
                                 if (set->bones[b] != ((int *)prim->parameter)[b])
                                     break;
                             if (b == set->count) {
-                                CALL(p, ((ModelBoneCmds *)model->bones)[s].commands)
+                                CALL(cmd, ((ModelBoneCmds *)model->bones)[s].commands)
                                 break;
                             }
                         }
                     }
                 }
-                CALL(p, pack->prims[i][j][k])
+                CALL(cmd, pack->prims[i][j][k])
             }
         }
-        ((ModelPartCmds *)model->parts)[i].end = p;
+        ((ModelPartCmds *)model->parts)[i].end = cmd;
         if (!(((int)model->flags) & 0x18))
-            *p++ = CMD(0xB, 0);
+            *cmd++ = CMD(0xB, 0);
     }
     if (((int)model->flags) & 0x18)
-        *p++ = CMD(0xB, 0);
+        *cmd++ = CMD(0xB, 0);
     sceKernelDcacheWritebackRange(((u32 *)model->partBuffer), model->partBufferSize);
     return 1;
 }
@@ -1074,7 +1076,7 @@ inline void Scale(Mat44A *d, const Vec4A &s)
 
 void Model_UpdateBoneTweens(Model *model)
 {
-    BoneTween *tw = 0;
+    BoneTween *tween = 0;
     if (!(((int)model->flags) & 0x200))
         return;
     for (int i = 0; i < ((ModelData *)model->data)->meshCount; i++) {
@@ -1086,37 +1088,37 @@ void Model_UpdateBoneTweens(Model *model)
         for (int j = 0; j < 3; j++) {
             switch (j) {
             case 0:
-                tw = &((Track *)((ModelPartCmds *)model->parts)[i].tweens)->tw[0];
+                tween = &((Track *)((ModelPartCmds *)model->parts)[i].tweens)->tw[0];
                 break;
             case 1:
-                tw = &((Track *)((ModelPartCmds *)model->parts)[i].tweens)->tw[1];
+                tween = &((Track *)((ModelPartCmds *)model->parts)[i].tweens)->tw[1];
                 break;
             case 2:
-                tw = &((Track *)((ModelPartCmds *)model->parts)[i].tweens)->tw[2];
+                tween = &((Track *)((ModelPartCmds *)model->parts)[i].tweens)->tw[2];
                 break;
             }
-            if (tw->mode)
-                switch (tw->mode) {
+            if (tween->mode)
+                switch (tween->mode) {
                 case 1: {
-                    tw->time++;
-                    if (tw->time >= tw->duration)
-                        (*(Vec3WA *)&tw->current) = (*(Vec3WA *)&tw->to);
+                    tween->time++;
+                    if (tween->time >= tween->duration)
+                        (*(Vec3WA *)&tween->current) = (*(Vec3WA *)&tween->to);
                     else {
                         Vec3WA r, a, b, c;
                         Vec3WA *pr = &r;
-                        Sub(c, (*(Vec3WA *)&tw->to), (*(Vec3WA *)&tw->from));
-                        Mul(b, c, 1.0f / (float)tw->duration);
-                        Mul(a, b, (float)tw->time);
-                        Add(r, (*(Vec3WA *)&tw->from), a);
-                        (*(Vec3WA *)&tw->current) = r;
+                        Sub(c, (*(Vec3WA *)&tween->to), (*(Vec3WA *)&tween->from));
+                        Mul(b, c, 1.0f / (float)tween->duration);
+                        Mul(a, b, (float)tween->time);
+                        Add(r, (*(Vec3WA *)&tween->from), a);
+                        (*(Vec3WA *)&tween->current) = r;
                     }
                     active = 1;
                     break;
                 }
                 case 2: {
-                    int t = ++tw->time, d = tw->duration;
+                    int t = ++tween->time, d = tween->duration;
                     if (t >= d)
-                        (*(Vec3WA *)&tw->current) = (*(Vec3WA *)&tw->to);
+                        (*(Vec3WA *)&tween->current) = (*(Vec3WA *)&tween->to);
                     else {
                         Vec3WA r, a, b, c;
                         Vec3WA *pr = &r;
@@ -1126,19 +1128,19 @@ void Model_UpdateBoneTweens(Model *model)
                             t /= 2;
                             d /= 2;
                         }
-                        Sub(c, (*(Vec3WA *)&tw->to), (*(Vec3WA *)&tw->from));
+                        Sub(c, (*(Vec3WA *)&tween->to), (*(Vec3WA *)&tween->from));
                         Mul(b, c, (float)t);
                         Mul(a, b, 1.0f / (float)d);
-                        Add(r, (*(Vec3WA *)&tw->from), a);
-                        (*(Vec3WA *)&tw->current) = r;
+                        Add(r, (*(Vec3WA *)&tween->from), a);
+                        (*(Vec3WA *)&tween->current) = r;
                     }
                     active = 1;
                     break;
                 }
                 case 3: {
-                    int t = ++tw->time, d = tw->duration;
+                    int t = ++tween->time, d = tween->duration;
                     if (t >= d)
-                        (*(Vec3WA *)&tw->current) = (*(Vec3WA *)&tw->to);
+                        (*(Vec3WA *)&tween->current) = (*(Vec3WA *)&tween->to);
                     else {
                         Vec3WA r, a, b, c;
                         Vec3WA *pr = &r;
@@ -1149,67 +1151,67 @@ void Model_UpdateBoneTweens(Model *model)
                             t /= 2;
                             d /= 2;
                         }
-                        Sub(c, (*(Vec3WA *)&tw->from), (*(Vec3WA *)&tw->to));
+                        Sub(c, (*(Vec3WA *)&tween->from), (*(Vec3WA *)&tween->to));
                         Mul(b, c, (float)t);
                         Mul(a, b, 1.0f / (float)d);
-                        Add(r, (*(Vec3WA *)&tw->to), a);
-                        (*(Vec3WA *)&tw->current) = r;
+                        Add(r, (*(Vec3WA *)&tween->to), a);
+                        (*(Vec3WA *)&tween->current) = r;
                     }
                     active = 1;
                     break;
                 }
                 case 4:
-                    AddTo(((Vec3WA *)&tw->current), (*(Vec3WA *)&tw->step));
-                    if (tw->current.x <= tw->from.x)
-                        tw->current.x += tw->to.x - tw->from.x;
-                    if (tw->current.x > tw->to.x)
-                        tw->current.x += tw->from.x - tw->to.x;
-                    if (tw->current.y <= tw->from.y)
-                        tw->current.y += tw->to.y - tw->from.y;
-                    if (tw->current.y > tw->to.y)
-                        tw->current.y += tw->from.y - tw->to.y;
-                    if (tw->current.z <= tw->from.z)
-                        tw->current.z += tw->to.z - tw->from.z;
-                    if (tw->current.z > tw->to.z)
-                        tw->current.z += tw->from.z - tw->to.z;
+                    AddTo(((Vec3WA *)&tween->current), (*(Vec3WA *)&tween->step));
+                    if (tween->current.x <= tween->from.x)
+                        tween->current.x += tween->to.x - tween->from.x;
+                    if (tween->current.x > tween->to.x)
+                        tween->current.x += tween->from.x - tween->to.x;
+                    if (tween->current.y <= tween->from.y)
+                        tween->current.y += tween->to.y - tween->from.y;
+                    if (tween->current.y > tween->to.y)
+                        tween->current.y += tween->from.y - tween->to.y;
+                    if (tween->current.z <= tween->from.z)
+                        tween->current.z += tween->to.z - tween->from.z;
+                    if (tween->current.z > tween->to.z)
+                        tween->current.z += tween->from.z - tween->to.z;
                     active = 1;
                     break;
                 case 5:
-                    AddTo(((Vec3WA *)&tw->current), (*(Vec3WA *)&tw->step));
+                    AddTo(((Vec3WA *)&tween->current), (*(Vec3WA *)&tween->step));
                     active = 1;
                     break;
                 case 6: {
-                    tw->time++;
-                    if (tw->time < tw->duration) {
+                    tween->time++;
+                    if (tween->time < tween->duration) {
                         Vec3WA r, a, b, c;
                         Vec3WA *pr = &r;
-                        Sub(c, (*(Vec3WA *)&tw->to), (*(Vec3WA *)&tw->from));
-                        Mul(b, c, 1.0f / (float)tw->duration);
-                        Mul(a, b, (float)tw->time);
-                        Add(r, (*(Vec3WA *)&tw->from), a);
-                        (*(Vec3WA *)&tw->current) = r;
+                        Sub(c, (*(Vec3WA *)&tween->to), (*(Vec3WA *)&tween->from));
+                        Mul(b, c, 1.0f / (float)tween->duration);
+                        Mul(a, b, (float)tween->time);
+                        Add(r, (*(Vec3WA *)&tween->from), a);
+                        (*(Vec3WA *)&tween->current) = r;
                     } else {
-                        tw->time = 0;
-                        (*(Vec3WA *)&tw->current) = (*(Vec3WA *)&tw->to);
-                        tw->mode = 7;
+                        tween->time = 0;
+                        (*(Vec3WA *)&tween->current) = (*(Vec3WA *)&tween->to);
+                        tween->mode = 7;
                     }
                     active = 1;
                     break;
                 }
                 case 7: {
-                    tw->time++;
-                    if (tw->time < tw->duration) {
+                    tween->time++;
+                    if (tween->time < tween->duration) {
                         Vec3WA r, a, b, c;
                         Vec3WA *pr = &r;
-                        Sub(c, (*(Vec3WA *)&tw->from), (*(Vec3WA *)&tw->to));
-                        Mul(b, c, 1.0f / (float)tw->duration);
-                        Mul(a, b, (float)tw->time);
-                        Add(r, (*(Vec3WA *)&tw->to), a);
-                        (*(Vec3WA *)&tw->current) = r;
+                        Sub(c, (*(Vec3WA *)&tween->from), (*(Vec3WA *)&tween->to));
+                        Mul(b, c, 1.0f / (float)tween->duration);
+                        Mul(a, b, (float)tween->time);
+                        Add(r, (*(Vec3WA *)&tween->to), a);
+                        (*(Vec3WA *)&tween->current) = r;
                     } else {
-                        tw->time = 0;
-                        (*(Vec3WA *)&tw->current) = (*(Vec3WA *)&tw->from);
-                        tw->mode = 6;
+                        tween->time = 0;
+                        (*(Vec3WA *)&tween->current) = (*(Vec3WA *)&tween->from);
+                        tween->mode = 6;
                     }
                     active = 1;
                     break;

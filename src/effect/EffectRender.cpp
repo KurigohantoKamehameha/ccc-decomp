@@ -1,15 +1,13 @@
 #include "game/effect_camera_funcs.h"
+#include "game/effect_context_funcs.h"
 #include "game/effect_globals.h"
 #include "game/effect_render_funcs.h"
 #include "game/effect_render_globals.h"
 #include "game/effect_system_globals.h"
+#include "game/effect_texture_funcs.h"
 #include "game/psp_funcs.h"
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
-
-extern "C" {
-extern int EffectTexture_ClearCurrent();
-}
 
 void EffectRender_ResetState(void)
 {
@@ -95,8 +93,6 @@ void EffectRender_SetProjection(int mode)
         sceGuSetMatrix(1, &v);
     }
 }
-
-int EffectContext_ClearCounters();
 
 void EffectRender_Begin(void)
 

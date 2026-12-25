@@ -13,16 +13,16 @@ struct O {
     float v;
 };
 
-void UvAnim_Update(void *o, int k)
+void UvAnim_Update(void *anim, int keys)
 {
-    char *e = (char *)KeyAnim_Advance((KeyAnim *)((O *)o), (void *)k, 0x10, g_ParticleStep);
-    float f;
-    if (!e)
+    char *key = (char *)KeyAnim_Advance((KeyAnim *)((O *)anim), (void *)keys, 0x10, g_ParticleStep);
+    float ratio;
+    if (!key)
         return;
-    f = KeyAnim_GetRatio((KeyAnim *)((O *)o), (void *)k, 0x10);
-    if (f == 0.0f)
+    ratio = KeyAnim_GetRatio((KeyAnim *)((O *)anim), (void *)keys, 0x10);
+    if (ratio == 0.0f)
         return;
-    Vfpu_Vec2Lerp((Vec3 *)(&((O *)o)->u), e + 8, e + 0x18, f);
-    ((O *)o)->active = ((O *)o)->u != 0.0f || ((O *)o)->v != 0.0f;
+    Vfpu_Vec2Lerp((Vec3 *)(&((O *)anim)->u), key + 8, key + 0x18, ratio);
+    ((O *)anim)->active = ((O *)anim)->u != 0.0f || ((O *)anim)->v != 0.0f;
 }
 }

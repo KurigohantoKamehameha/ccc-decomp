@@ -25,12 +25,12 @@ int sceKernelDcacheWritebackRange(...);
 extern int D_08A29930[];
 }
 
-void *Model_Ctor(void *o)
+void *Model_Ctor(void *model)
 {
     Vfpu_Mat4Identity(D_08ADF190);
-    Model_Reset(o);
-    Model_ClearMotions((Model *)o);
-    return o;
+    Model_Reset(model);
+    Model_ClearMotions((Model *)model);
+    return model;
 }
 
 void Model_Dtor(Model *model, int flag)
@@ -42,75 +42,75 @@ void Model_Dtor(Model *model, int flag)
     }
 }
 
-void Model_Unload(Model *p0)
+void Model_Unload(Model *model)
 {
-    Model_ReleaseDrawLists(p0);
-    if (!(((int)p0->skinMatrices) == 0)) {
-        Model_FreeMemory(p0, p0->skinMatrices);
-        p0->skinMatrices = (Mat4 *)(0);
+    Model_ReleaseDrawLists(model);
+    if (!(((int)model->skinMatrices) == 0)) {
+        Model_FreeMemory(model, model->skinMatrices);
+        model->skinMatrices = (Mat4 *)(0);
     }
-    if (!(((int)p0->boneMatrices) == 0)) {
-        Model_FreeMemory(p0, p0->boneMatrices);
-        p0->boneMatrices = (Mat4 *)(0);
+    if (!(((int)model->boneMatrices) == 0)) {
+        Model_FreeMemory(model, model->boneMatrices);
+        model->boneMatrices = (Mat4 *)(0);
     }
-    if (!(((int)p0->textures) == 0)) {
-        __vec_delete(((int)p0->textures), -1, 0x18, (&TexRef_Dtor), 0x1, 0);
-        p0->textures = (void *)(0);
+    if (!(((int)model->textures) == 0)) {
+        __vec_delete(((int)model->textures), -1, 0x18, (&TexRef_Dtor), 0x1, 0);
+        model->textures = (void *)(0);
     }
-    if (!(p0->tagged8 != 0)) {
-        if (!(((int)p0->data) == 0)) {
-            ObjFile_FindValueByKey(((int)p0->data));
-            Model_DeleteTextures(p0);
-            File_Free(p0->data);
-            p0->data = (void *)(0);
+    if (!(model->tagged8 != 0)) {
+        if (!(((int)model->data) == 0)) {
+            ObjFile_FindValueByKey(((int)model->data));
+            Model_DeleteTextures(model);
+            File_Free(model->data);
+            model->data = (void *)(0);
         }
     }
 }
 
-void Model_ResetPlayback(void *arg0)
+void Model_ResetPlayback(void *model)
 {
     long new_var;
-    if ((*((int *)(((signed char *)arg0) + 4))) != 0) {
-        *((signed char *)(((signed char *)arg0) + 0x1C0)) = 0;
-        *((float *)(((signed char *)arg0) + 0x10C)) = 0.0f;
-        *((float *)(((signed char *)arg0) + 0x14C)) = 0.0f;
-        *((float *)(((signed char *)arg0) + 0x1A4)) = 0.0f;
-        *((float *)(((signed char *)arg0) + 0x1B4)) = 0.0f;
-        *((signed char *)(((signed char *)arg0) + 0x1C1)) = 0;
-        *((signed char *)(((signed char *)arg0) + 0x1C2)) = 0;
-        *((signed char *)(((signed char *)arg0) + 0x1C3)) = 0;
-        *((float *)(((signed char *)arg0) + 0x128)) = 0.0f;
-        *((float *)(((signed char *)arg0) + 0x12C)) = 0.0f;
-        *((int **)(((signed char *)arg0) + 0x1E0)) = (int *)0xFF9B9B9B;
+    if ((*((int *)(((signed char *)model) + 4))) != 0) {
+        *((signed char *)(((signed char *)model) + 0x1C0)) = 0;
+        *((float *)(((signed char *)model) + 0x10C)) = 0.0f;
+        *((float *)(((signed char *)model) + 0x14C)) = 0.0f;
+        *((float *)(((signed char *)model) + 0x1A4)) = 0.0f;
+        *((float *)(((signed char *)model) + 0x1B4)) = 0.0f;
+        *((signed char *)(((signed char *)model) + 0x1C1)) = 0;
+        *((signed char *)(((signed char *)model) + 0x1C2)) = 0;
+        *((signed char *)(((signed char *)model) + 0x1C3)) = 0;
+        *((float *)(((signed char *)model) + 0x128)) = 0.0f;
+        *((float *)(((signed char *)model) + 0x12C)) = 0.0f;
+        *((int **)(((signed char *)model) + 0x1E0)) = (int *)0xFF9B9B9B;
         new_var = 0xFF;
-        *((signed char *)(((signed char *)arg0) + 0x144)) = new_var;
-        *((int *)(((signed char *)arg0) + 0)) = (int)((*((int *)(((signed char *)arg0) + 0))) | 0x40);
-        Model_SetMeshVisible((Model *)arg0, 0, 1);
-        Model_BuildBindPose((Model *)arg0);
+        *((signed char *)(((signed char *)model) + 0x144)) = new_var;
+        *((int *)(((signed char *)model) + 0)) = (int)((*((int *)(((signed char *)model) + 0))) | 0x40);
+        Model_SetMeshVisible((Model *)model, 0, 1);
+        Model_BuildBindPose((Model *)model);
     }
 }
 
-void Model_Load(unsigned int *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4)
+void Model_Load(unsigned int *model, unsigned int path, unsigned int flags, unsigned char tagged)
 {
     unsigned int uVar1;
-    unsigned int uVar2;
-    unsigned int local_20;
+    unsigned int loadMode;
+    unsigned int size;
     unsigned int new_var;
-    uVar2 = 0;
-    if (((param_3 ^ 0) & 0x4000) != 0) {
-        uVar2 = 4;
+    loadMode = 0;
+    if (((flags ^ 0) & 0x4000) != 0) {
+        loadMode = 4;
     }
-    uVar1 = (unsigned int)File_Load((const char *)param_2, uVar2, (int *)&local_20, 0xffffffff, 0, 0);
-    param_1[1] = uVar1;
-    new_var = *param_1;
-    *param_1 = new_var | param_3;
-    *((unsigned char *)(param_1 - -0x8a)) = param_4;
-    Model_Relocate((Model *)param_1);
-    if (((*param_1) & 2) != 0) {
-        Model_CreateTextures((Model *)param_1);
+    uVar1 = (unsigned int)File_Load((const char *)path, loadMode, (int *)&size, 0xffffffff, 0, 0);
+    model[1] = uVar1;
+    new_var = *model;
+    *model = new_var | flags;
+    *((unsigned char *)(model - -0x8a)) = tagged;
+    Model_Relocate((Model *)model);
+    if (((*model) & 2) != 0) {
+        Model_CreateTextures((Model *)model);
     }
-    Model_CreateInstanceData((Model *)param_1, param_4);
-    sceKernelDcacheWritebackRange(param_1[1], local_20);
+    Model_CreateInstanceData((Model *)model, tagged);
+    sceKernelDcacheWritebackRange(model[1], size);
 }
 
 void Model_ClearMotions(Model *model)
@@ -131,10 +131,10 @@ void *Model_NewTaggedMemoryOrFail(Model *model, unsigned int size)
     return Heap_NewTaggedOrFail(Heap_Get(3), size, 0x23, 0x10, D_089BE520, 0x38F);
 }
 
-void Model_FreeMemory(Model *unused, void *p)
+void Model_FreeMemory(Model *unused, void *ptr)
 {
-    if (p)
-        Heap_FreeOrFail(Heap_Get(3), p);
+    if (ptr)
+        Heap_FreeOrFail(Heap_Get(3), ptr);
 }
 
 void Model_AddMotion(Model *model, Motion *motion)
@@ -170,7 +170,7 @@ void Model_AdvanceMotion(Model *model)
 {
     if (!((int)model->data))
         return;
-    float d = model->speed * model->speedScale;
+    float delta = model->speed * model->speedScale;
     if (((int)model->motion)) {
         if (model->blend != 1.0f) {
             model->blend += model->blendStep;
@@ -179,17 +179,17 @@ void Model_AdvanceMotion(Model *model)
                 model->frame = model->nextFrame;
             }
         }
-        model->frame += d;
+        model->frame += delta;
     } else {
-        model->frame += d;
+        model->frame += delta;
     }
     if (!((int)model->motion))
         return;
     {
         float end = Motion_GetLength((Motion *)model->motion);
-        float h, lo, cur, hi, l;
+        float h, lo, frame, hi, l;
         h = model->rangeEnd;
-        cur = model->frame;
+        frame = model->frame;
         hi = end;
         lo = 0.0f;
         l = model->rangeStart;
@@ -198,14 +198,14 @@ void Model_AdvanceMotion(Model *model)
         if (!(l < 0.0f))
             lo = l;
         if (model->loop) {
-            if (cur > hi) {
+            if (frame > hi) {
                 model->frame = lo;
-                cur = lo;
+                frame = lo;
             }
-            if (cur < lo)
+            if (frame < lo)
                 model->frame = hi;
         } else {
-            if (cur > hi)
+            if (frame > hi)
                 model->frame = hi;
         }
     }
@@ -216,16 +216,16 @@ struct O {
     float (*bones)[16];
 };
 
-void Model_SetBoneMatrices(void *o, unsigned char rec, int *idx, int n)
+void Model_SetBoneMatrices(void *model, unsigned char record, int *indices, int count)
 {
     int i;
-    for (i = 0; i < n; i++) {
-        float *m = ((O *)o)->bones[idx[i]];
-        if (rec) {
-            int *c = (int *)*g_RenderQueue;
-            c[0] = 0xB;
-            c[1] = i;
-            sceVfpuMemcpy((unsigned int *)(c + 4), (const unsigned int *)m, 0x40);
+    for (i = 0; i < count; i++) {
+        float *m = ((O *)model)->bones[indices[i]];
+        if (record) {
+            int *cmd = (int *)*g_RenderQueue;
+            cmd[0] = 0xB;
+            cmd[1] = i;
+            sceVfpuMemcpy((unsigned int *)(cmd + 4), (const unsigned int *)m, 0x40);
             *g_RenderQueue += 0x50;
             *(int *)*g_RenderQueue = 0;
         } else
@@ -272,12 +272,12 @@ void Model_GetBoundSphere(Model *model, Vec3 *outPos, float *outW)
     *outW = w;
 }
 
-int Model_GetSkinMatrix(Model *p0, int p1)
+int Model_GetSkinMatrix(Model *model, int index)
 {
-    if (p1 < 0) {
+    if (index < 0) {
         return 0;
     }
-    return (((int)p0->skinMatrices) + (p1 << 6));
+    return (((int)model->skinMatrices) + (index << 6));
 }
 
 struct E64 {
@@ -338,9 +338,9 @@ void Model_GetWorldMatrixById(Model *model, int id, void *x)
         Model_GetBoneWorldMatrix(model, (void *)Model_FindBone(model, id), x);
 }
 
-void Model_SetScale(Model *model, float f)
+void Model_SetScale(Model *model, float scale)
 {
-    model->scale = f;
+    model->scale = scale;
 }
 
 int Model_FindBoneByName(Model *model, const char *name)
@@ -394,34 +394,34 @@ struct S {
     int modelData;
 };
 
-void Model_InitFrom(Model *model, Model *sArg, unsigned int fl, unsigned char b)
+void Model_InitFrom(Model *model, Model *src, unsigned int flags, unsigned char tagged)
 {
-    S *s = (S *)sArg;
+    S *s = (S *)src;
     model->tagged8 = 1;
     model->data = (void *)(s->modelData);
-    model->flags |= fl;
-    Model_CreateInstanceData(model, b);
+    model->flags |= flags;
+    Model_CreateInstanceData(model, tagged);
 }
 
-char *Model_FindMesh(int param_1, char *param_2)
+char *Model_FindMesh(int model, char *name)
 {
     int iVar1;
     char *__s1;
     int iVar2;
     int iVar3;
 
-    iVar1 = *(int *)(param_1 + 4);
+    iVar1 = *(int *)(model + 4);
     if (iVar1 != 0) {
         iVar3 = 0;
         iVar2 = 0;
         if (iVar3 < *(int *)(iVar1 + 0x18)) {
             do {
                 __s1 = (char *)(*(int *)(iVar1 + 0x1c) + iVar2);
-                iVar1 = strcmp(__s1, param_2);
+                iVar1 = strcmp(__s1, name);
                 if (iVar1 == 0) {
                     return __s1;
                 }
-                iVar1 = *(int *)(param_1 + 4);
+                iVar1 = *(int *)(model + 4);
                 iVar3 = iVar3 + 1;
                 iVar2 = iVar2 + 0x38;
             } while (iVar3 < *(int *)(iVar1 + 0x18));
@@ -466,14 +466,14 @@ void Model_SetMeshVisible(Model *model, int i, unsigned char on)
         ((struct ModelMesh *)data->meshes)[i].flags &= ~1;
 }
 
-void Model_SetFlags(Model *model, unsigned int m)
+void Model_SetFlags(Model *model, unsigned int mask)
 {
-    model->flags |= m;
+    model->flags |= mask;
 }
 
-void Model_ClearFlags(Model *model, unsigned int m)
+void Model_ClearFlags(Model *model, unsigned int mask)
 {
-    model->flags &= ~m;
+    model->flags &= ~mask;
 }
 
 void Model_SetBaseModel(Model *model, Model *model2)
@@ -509,9 +509,9 @@ ModelBone *Model_FindBaseBone(Model *model, int id)
     return 0;
 }
 
-void Model_SetRootMode(Model *model, int v)
+void Model_SetRootMode(Model *model, int mode)
 {
-    model->rootMode = v;
+    model->rootMode = mode;
 }
 
 int Model_GetVertexFormat(Model *model, int b, int i)
@@ -519,25 +519,24 @@ int Model_GetVertexFormat(Model *model, int b, int i)
     return D_08A29930[i];
 }
 
-void Model_RebuildBonesPruned(void *arg0, int arg1, int arg2, int arg3)
+void Model_RebuildBonesPruned(void *model, int rootId, int skipIds, int count)
 {
     int temp_v0;
 
-    if ((*(int *)((char *)arg0 + 4)) != 0) {
-        temp_v0 = (int)Model_GetBoneById((Model *)arg0, arg1);
-        if ((temp_v0 != 0) && (Model_FindBoneByName((Model *)arg0, (const char *)temp_v0) >= 0)) {
-            Model_RebuildBoneTreePruned(arg0, arg1, (int *)arg2, arg3);
+    if ((*(int *)((char *)model + 4)) != 0) {
+        temp_v0 = (int)Model_GetBoneById((Model *)model, rootId);
+        if ((temp_v0 != 0) && (Model_FindBoneByName((Model *)model, (const char *)temp_v0) >= 0)) {
+            Model_RebuildBoneTreePruned(model, rootId, (int *)skipIds, count);
         }
     }
 }
 
-void Model_RebuildBonesSkipping(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4)
+void Model_RebuildBonesSkipping(int model, unsigned int rootId, unsigned int skipIds, unsigned int count)
 {
     int iVar1;
-    if ((((*((int *)(param_1 + 4))) != 0) &&
-            ((iVar1 = (int)Model_GetBoneById((Model *)param_1, param_2), iVar1 != 0))) &&
-        ((iVar1 = Model_FindBoneByName((Model *)param_1, (const char *)iVar1), ((-1) + 1) <= iVar1))) {
-        Model_RebuildBoneTreeSkipping((void *)param_1, param_2, (int *)param_3, param_4, 0);
+    if ((((*((int *)(model + 4))) != 0) && ((iVar1 = (int)Model_GetBoneById((Model *)model, rootId), iVar1 != 0))) &&
+        ((iVar1 = Model_FindBoneByName((Model *)model, (const char *)iVar1), ((-1) + 1) <= iVar1))) {
+        Model_RebuildBoneTreeSkipping((void *)model, rootId, (int *)skipIds, count, 0);
     }
 }
 
@@ -565,9 +564,9 @@ void Model_RebuildBoneTreeSkipping(void *m, int root, int *list, int n, unsigned
         bool found = false;
         if (!skip) {
             Model_RebuildBone(m, bone->id);
-            ModelBone *c = Model_GetBone((Model *)m, bone->child);
-            if (c) {
-                VISIT(c, i)
+            ModelBone *child = Model_GetBone((Model *)m, bone->child);
+            if (child) {
+                VISIT(child, i)
             }
         }
         found = false;
@@ -589,12 +588,12 @@ typedef struct Hit {
     int i;
 } Hit;
 
-int Model_FindChildBones(Model *model, ModelBone *modelBone, void *out, int *cnt)
+int Model_FindChildBones(Model *model, ModelBone *modelBone, void *out, int *count)
 {
     List *list;
     ModelBone *ents;
     int n, i;
-    *cnt = 0;
+    *count = 0;
     list = (List *)model->data;
     ents = list->ent;
     n = list->n;
@@ -604,23 +603,23 @@ int Model_FindChildBones(Model *model, ModelBone *modelBone, void *out, int *cnt
         return 0;
     for (i = 0; i < n; i++) {
         if (ents[i].parent >= 0 && ents[ents[i].parent].id == modelBone->id) {
-            ((Hit *)out)[*cnt].e = &ents[i];
-            ((Hit *)out)[*cnt].i = i;
-            (*cnt)++;
+            ((Hit *)out)[*count].e = &ents[i];
+            ((Hit *)out)[*count].i = i;
+            (*count)++;
         }
     }
-    return *cnt > 0;
+    return *count > 0;
 }
 
 Vec3 Model_GetBoneOffset(Model *model, int idx)
 {
-    Vec3 r;
-    r.x = 0.0f;
-    r.y = 0.0f;
-    r.z = 0.0f;
+    Vec3 result;
+    result.x = 0.0f;
+    result.y = 0.0f;
+    result.z = 0.0f;
     if (!((ModelData *)model->data) || idx < 0 || idx >= ((ModelData *)model->data)->boneCount ||
         !((Model *)model->baseModel))
-        return r;
+        return result;
     if (model->useBoneOffsets != 1) {
         idx = 0;
     } else {
@@ -635,12 +634,12 @@ Vec3 Model_GetBoneOffset(Model *model, int idx)
                 t.x = d.x;
                 t.y = d.y;
                 t.z = d.z;
-                r = *(Vec3 *)&t;
-                return r;
+                result = *(Vec3 *)&t;
+                return result;
             }
         }
     }
-    return r;
+    return result;
 }
 
 #define Rel(v, a) ((v) ? (v) + (int)(a) : 0)
@@ -829,10 +828,10 @@ struct B {
     char v[12];
 };
 
-void *Model_GetPosition(Model *model, void *dst)
+void *Model_GetPosition(Model *model, void *out)
 {
     int new_var;
     new_var = 0x40;
-    sceVfpuMemcpy((unsigned int *)dst, (const unsigned int *)((((char *)((B *)model->flags)) + new_var) + 0x30), 12);
-    return dst;
+    sceVfpuMemcpy((unsigned int *)out, (const unsigned int *)((((char *)((B *)model->flags)) + new_var) + 0x30), 12);
+    return out;
 }

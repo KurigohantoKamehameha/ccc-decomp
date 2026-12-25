@@ -1,4 +1,5 @@
 #include "game/render_task.h"
+#include "game/layout_funcs.h"
 #include "game/mob_layout.h"
 #include "game/mob_part.h"
 #include "game/panel_surface.h"
@@ -13,7 +14,6 @@ extern int D_08AEFE10;
 extern Surface D_08AEFE20;
 extern int D_08A2A388;
 extern int D_08A2A37C[1];
-MobLayout *LayoutRes_Get(int, int);
 void Surface_CtorWithImage(Surface *, SurfacePos *, int, int, int, int);
 void __record_needed_destruction(void *);
 }
@@ -30,7 +30,7 @@ int RenderTask_DrawNameIcon(MobLayout *res, RenderTask *renderTask)
     if (!name || ((MobPart *)res->parts)[(int)renderTask->param].frame == -1)
         return r;
     {
-        MobPart *part = &((MobPart *)LayoutRes_Get(0x20, 1)->parts)[renderTask->param2];
+        MobPart *part = &((MobPart *)((MobLayout *)LayoutRes_Get(0x20, 1))->parts)[renderTask->param2];
         if (!part->color.rgba[3])
             return r;
         {

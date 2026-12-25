@@ -6,16 +6,16 @@
 #include "game/speed_keys_funcs.h"
 #include "game/value_anims.h"
 
-void SpeedAnim_Init(SpeedKeyAnim *speedKeyAnim, int k)
+void SpeedAnim_Init(SpeedKeyAnim *speedKeyAnim, int keys)
 {
     KeyAnim_Clear((KeyAnim *)speedKeyAnim);
-    if (k) {
-        struct FloatKey *key = (FloatKey *)KeyAnim_GetKey(k, 0xC, 0);
+    if (keys) {
+        struct FloatKey *key = (FloatKey *)KeyAnim_GetKey(keys, 0xC, 0);
         float f = Random_FloatHalf();
-        float v = 1.0f - f * SpeedKeys_GetRandom((char *)k);
-        speedKeyAnim->speed = v;
-        speedKeyAnim->baseSpeed = key->value * v;
-        KeyAnim_CheckKeys((KeyAnim *)speedKeyAnim, k, 0xC);
+        float scale = 1.0f - f * SpeedKeys_GetRandom((char *)keys);
+        speedKeyAnim->speed = scale;
+        speedKeyAnim->baseSpeed = key->value * scale;
+        KeyAnim_CheckKeys((KeyAnim *)speedKeyAnim, keys, 0xC);
     }
 }
 
@@ -33,29 +33,30 @@ struct E {
     float v;
 };
 
-void SpeedAnim_Interpolate(SpeedKeyAnim *speedKeyAnim, float *o, void *q, unsigned char m, void *c, float f)
+void SpeedAnim_Interpolate(
+    SpeedKeyAnim *speedKeyAnim, float *out, void *keys, unsigned char stride, void *key, float ratio)
 {
-    int k = ((K *)c)->flags & 0x10;
+    int k = ((K *)key)->flags & 0x10;
     if (k == 0) {
-        float a = ((K *)c)->a;
-        *o = (((K *)c)->b - a) * f + a;
+        float a = ((K *)key)->a;
+        *out = (((K *)key)->b - a) * ratio + a;
     } else if (k == 0x10) {
         E *e0, *e1, *e2, *e3;
-        KeyAnim_GetSplineKeys((int)((void *)speedKeyAnim), (unsigned int)q, m, (unsigned int *)&e0, (unsigned int *)&e1,
-            (unsigned int *)&e2, (unsigned int *)&e3);
-        *o = Math_CatmullRom(e0->v, e1->v, e2->v, e3->v, f);
+        KeyAnim_GetSplineKeys((int)((void *)speedKeyAnim), (unsigned int)keys, stride, (unsigned int *)&e0,
+            (unsigned int *)&e1, (unsigned int *)&e2, (unsigned int *)&e3);
+        *out = Math_CatmullRom(e0->v, e1->v, e2->v, e3->v, ratio);
     }
 }
 
-void SpeedAnim_Update(SpeedKeyAnim *speedKeyAnim, int k)
+void SpeedAnim_Update(SpeedKeyAnim *speedKeyAnim, int keys)
 {
-    void *e = KeyAnim_Advance((KeyAnim *)speedKeyAnim, (void *)k, 0xC, g_ParticleStep);
-    float f;
-    if (!e)
+    void *key = KeyAnim_Advance((KeyAnim *)speedKeyAnim, (void *)keys, 0xC, g_ParticleStep);
+    float ratio;
+    if (!key)
         return;
-    f = KeyAnim_GetRatio((KeyAnim *)speedKeyAnim, (void *)k, 0xC);
-    if (f == 0.0f)
+    ratio = KeyAnim_GetRatio((KeyAnim *)speedKeyAnim, (void *)keys, 0xC);
+    if (ratio == 0.0f)
         return;
-    SpeedAnim_Interpolate(speedKeyAnim, &speedKeyAnim->baseSpeed, (void *)k, 0xC, e, f);
+    SpeedAnim_Interpolate(speedKeyAnim, &speedKeyAnim->baseSpeed, (void *)keys, 0xC, key, ratio);
     speedKeyAnim->baseSpeed *= speedKeyAnim->speed;
 }

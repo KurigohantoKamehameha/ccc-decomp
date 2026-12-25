@@ -1,8 +1,8 @@
+#include "game/emitter_pool_funcs.h"
+#include "game/emitter_funcs.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
-float Emitter_GetMaxLife(int);
-int EmitterPool_Get(short);
 
 float EffectTrack_GetMaxLife(void *arg0)
 {
@@ -16,7 +16,7 @@ float EffectTrack_GetMaxLife(void *arg0)
     var_s1 = 0;
     var_s0 = arg0;
     do {
-        temp_v0 = EmitterPool_Get((*(short *)((char *)var_s0 + 8)));
+        temp_v0 = EmitterPool_Get(((*(short *)((char *)var_s0 + 8))));
         if (temp_v0 != 0) {
             temp_f0 = Emitter_GetMaxLife(temp_v0);
             if (!(temp_f0 <= var_f20)) {

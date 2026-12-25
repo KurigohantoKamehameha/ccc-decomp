@@ -1,4 +1,5 @@
 #include "game/palette.h"
+#include "game/palette_funcs.h"
 #include "game/tex_ref.h"
 #include "game/texture.h"
 #include "game/heap3_funcs.h"
@@ -31,7 +32,6 @@ struct Img {
 
 void *func_0898854C(char *, int, int, TexRef *(*)(TexRef *), int);
 void *__vec_new(void *, int, int, TexRef *(*)(TexRef *));
-void Palette_ClearKeyColor(void *, int, int, int);
 }
 
 inline TexRef *NewItems(int n)

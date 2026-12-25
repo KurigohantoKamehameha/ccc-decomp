@@ -14,13 +14,10 @@
 #include "game/sound_funcs.h"
 #include "game/sound_globals.h"
 #include "game/story_vars.h"
+#include "game/text_funcs.h"
 #include "game/treasure_funcs.h"
 #include "game/treasure_globals.h"
 #include "game/var_funcs.h"
-
-extern "C" {
-extern int Text_SetNumberVar(int, int);
-}
 
 void Treasure_SetTextVars(int p0, int p1, int p2)
 {

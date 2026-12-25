@@ -1,19 +1,10 @@
 #include "game/collision_list_funcs.h"
+#include "game/asset_table_funcs.h"
 #include "game/field_asset_funcs.h"
 #include "game/field_model_funcs.h"
 #include "game/palette_anim_funcs.h"
 #include "game/prop_table_funcs.h"
 #include "game/prop_table_globals.h"
-
-extern "C" {
-extern int AssetTable_Create(int);
-extern int AssetTable_SetModel(int, int);
-extern int AssetTable_GetModel(int);
-extern int AssetTable_SetCollision(int, int);
-extern int AssetTable_GetCollision(int);
-extern int AssetTable_Clear();
-extern int AssetTable_Destroy();
-}
 
 void FieldAsset_Create(int a)
 {

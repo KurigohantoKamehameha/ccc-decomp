@@ -15,9 +15,9 @@ struct C {
     AnimTiming *data;
 };
 
-void *UvAnimData_Ctor(void *cArg)
+void *UvAnimData_Ctor(void *anim)
 {
-    C *c = (C *)cArg;
+    C *c = (C *)anim;
     FileBuffer_Ctor((FileBuffer *)c);
     c->data = 0;
     return c;
@@ -81,24 +81,24 @@ typedef struct Anim {
     Track *tracks;
 } Anim;
 
-void UvAnimData_FindKeys(UvAnimData *uvAnimData, int id, void *prev, void *next, float t)
+void UvAnimData_FindKeys(UvAnimData *uvAnimData, int id, void *prev, void *next, float time)
 {
     Anim *anim = (Anim *)uvAnimData->data;
-    Track *tr = 0;
+    Track *track = 0;
     float rate = anim->rate;
     Key *key;
     int i;
     for (i = 0; i < anim->n; i++) {
         if (anim->tracks[i].id == id) {
-            tr = &anim->tracks[i];
+            track = &anim->tracks[i];
             break;
         }
     }
-    if (tr == 0)
+    if (track == 0)
         return;
-    key = tr->keys;
-    for (i = 0; i < tr->n; i++, key++) {
-        if (!(rate * key->t < t)) {
+    key = track->keys;
+    for (i = 0; i < track->n; i++, key++) {
+        if (!(rate * key->t < time)) {
             if (i != 0) {
                 *((Key **)prev) = key - 1;
                 *((Key **)next) = key;
@@ -131,46 +131,46 @@ typedef struct Mat2 {
 } Mat2;
 
 extern "C" {
-int UvAnimData_GetMatrix(UvAnimData *uvAnimData, int id, Mat *m, float t)
+int UvAnimData_GetMatrix(UvAnimData *uvAnimData, int id, Mat *out, float time)
 {
-    GetMatrixTrack *tr = (GetMatrixTrack *)uvAnimData->data;
-    if (!tr)
+    GetMatrixTrack *track = (GetMatrixTrack *)uvAnimData->data;
+    if (!track)
         return 0;
     {
         float z = 0.0f;
-        float step = tr->step;
+        float step = track->step;
         Vec4 p;
         float rot = z;
         GetMatrixKey *key = 0;
-        GetMatrixKey *b = 0;
-        UvAnimData_FindKeys(uvAnimData, id, &key, &b, t);
-        Vfpu_Mat4Identity(m);
-        if (!key || !b)
+        GetMatrixKey *nextKey = 0;
+        UvAnimData_FindKeys(uvAnimData, id, &key, &nextKey, time);
+        Vfpu_Mat4Identity(out);
+        if (!key || !nextKey)
             return 0;
         {
-            Mat2 r;
+            Mat2 rotMat;
             Vec2 d;
             Vec2 s;
-            float u = Vfpu_Fabsf(b->frame * step - t - step);
-            if (u != 0.0f)
-                u /= step;
+            float ratio = Vfpu_Fabsf(nextKey->frame * step - time - step);
+            if (ratio != 0.0f)
+                ratio /= step;
             p.x = 0.0f;
             p.y = 0.0f;
             p.z = 0.0f;
             p.w = 1.0f;
-            if (key->rot != 0.0f || b->rot != 0.0f)
-                Math_Lerp(&rot, key->rot, b->rot, u);
-            if (key->x != 0.0f || b->x != 0.0f)
-                Math_Lerp(&p.x, key->x, b->x, u);
-            if (key->y != 0.0f || b->y != 0.0f)
-                Math_Lerp(&p.y, key->y, b->y, u);
-            Vfpu_Mat2Identity(&r);
-            sceVfpuMatrix2RotZ(&r, &r, rot);
+            if (key->rot != 0.0f || nextKey->rot != 0.0f)
+                Math_Lerp(&rot, key->rot, nextKey->rot, ratio);
+            if (key->x != 0.0f || nextKey->x != 0.0f)
+                Math_Lerp(&p.x, key->x, nextKey->x, ratio);
+            if (key->y != 0.0f || nextKey->y != 0.0f)
+                Math_Lerp(&p.y, key->y, nextKey->y, ratio);
+            Vfpu_Mat2Identity(&rotMat);
+            sceVfpuMatrix2RotZ(&rotMat, &rotMat, rot);
             s.x = p.x;
             s.y = p.y;
-            Vfpu_Mat2TransformVec2(&d, &r, &s);
-            m->x = d.x;
-            m->y = d.y;
+            Vfpu_Mat2TransformVec2(&d, &rotMat, &s);
+            out->x = d.x;
+            out->y = d.y;
             return 1;
         }
     }

@@ -1,4 +1,6 @@
 #include "game/bg_field.h"
+#include "game/effect_system_funcs.h"
+#include "game/field_funcs.h"
 #include "game/field_scene.h"
 #include "game/field_file.h"
 #include "game/mem_funcs.h"
@@ -25,9 +27,6 @@ struct List8 {
     Item8 **arr;
 };
 
-FieldScene *Field_Get(void);
-void EffectSystem_AddPack(void *, int, int);
-
 extern char D_08A1FBF8[];
 extern char D_08A1FC20[];
 extern LevelFile *g_LevelFile;
@@ -51,7 +50,7 @@ extern "C" void Field_LoadLevelData(void)
     BgField *bg = (BgField *)BgField_Get();
     if (!bg)
         return;
-    int lvl = Field_Get()->areaId;
+    int lvl = ((FieldScene *)Field_Get())->areaId;
     int isSub = 0;
     int id;
     if (Area_IsDungeon(lvl) || Area_UsesDungeonPaks(lvl)) {
@@ -102,7 +101,7 @@ extern "C" void Field_LoadLevelData(void)
         case 0:
             g_LevelEffects.arr[idx] = new Item8;
             g_LevelEffects.arr[idx]->pack = File_Load(e->name, 0, 0, -1, 0, 0);
-            EffectSystem_AddPack(g_LevelEffects.arr[idx]->pack, 1, 0);
+            EffectSystem_AddPack((int)g_LevelEffects.arr[idx]->pack, 1, 0);
             idx++;
             break;
         case 1:

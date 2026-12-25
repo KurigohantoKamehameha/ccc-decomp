@@ -1,5 +1,6 @@
 #include "game/named_id.h"
 #include "game/bg_field.h"
+#include "game/effect_system_funcs.h"
 #include "game/field_file.h"
 #include "game/bg_field_funcs.h"
 #include "game/field_funcs.h"
@@ -49,8 +50,6 @@ extern const char D_08A20288[];
 extern const char D_08A202AC[];
 extern const char D_08A202D0[];
 extern const char D_08A202E0[];
-
-void EffectSystem_AddPack(void *, int, int);
 }
 
 inline void *operator new(unsigned int size)
@@ -142,7 +141,7 @@ void Field_LoadResident(void)
         case 0:
             g_ResidentEffects.items[ia] = new Res;
             g_ResidentEffects.items[ia]->data = File_Load(entry->name, 0, 0, -1, 0, 0);
-            EffectSystem_AddPack(g_ResidentEffects.items[ia]->data, 1, 0);
+            EffectSystem_AddPack((int)g_ResidentEffects.items[ia]->data, 1, 0);
             ia++;
             break;
         }

@@ -1,12 +1,9 @@
 #include "game/mem_funcs.h"
+#include "game/gfx_cmd_funcs.h"
 #include "game/prim_task_funcs.h"
 #include "game/prim_task_globals.h"
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
-
-extern "C" {
-extern int GfxCmd_FlushBack(int, int, int, int);
-}
 
 struct C {
     char pad[0x44];

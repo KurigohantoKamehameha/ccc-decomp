@@ -1,6 +1,7 @@
 #include "game/game_camera.h"
 #include "game/actor.h"
 #include "game/actor_funcs.h"
+#include "game/angle_funcs.h"
 #include "game/battle.h"
 #include "game/battle_camera.h"
 #include "game/battle_funcs.h"
@@ -33,7 +34,6 @@
 
 extern "C" {
 void CamAnim_Apply(void *, char *, float *, char *, float, unsigned char);
-extern float Angle_AbsDiffRad(float, float);
 extern const double D_089B0358;
 }
 

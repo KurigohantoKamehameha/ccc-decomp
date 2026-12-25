@@ -1,14 +1,11 @@
 #include "game/cam_bank.h"
+#include "game/cam_anim_funcs.h"
 #include "game/cam_bank_funcs.h"
 #include "game/cam_track.h"
 #include "game/file_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/pack_file_funcs.h"
-
-extern "C" {
-void CamAnim_Relocate(int);
-}
 
 void *CamBank_Load(int p0)
 {
@@ -34,7 +31,7 @@ void CamBank_Relocate(CamBank *camBank)
     for (i = 0; i < camBank->count; i++) {
         ((CamBankEntry *)camBank->items)[i].anim = (void *)PackFile_GetData((ObjFilePack *)camBank->file, i);
         if (((CamBankEntry *)camBank->items)[i].anim) {
-            CamAnim_Relocate((int)(((CamBankEntry *)camBank->items)[i].anim));
+            CamAnim_Relocate((CamAnim *)(int)(((CamBankEntry *)camBank->items)[i].anim));
             ((CamBankEntry *)camBank->items)[i].id = atoi(PackFile_GetName((ObjFilePack *)camBank->file, i));
         }
     }

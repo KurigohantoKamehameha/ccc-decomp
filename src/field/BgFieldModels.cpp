@@ -1,10 +1,12 @@
 #include "game/actor_funcs.h"
 #include "game/area_funcs.h"
 #include "game/area_shape_funcs.h"
+#include "game/bg_anim_part_list_funcs.h"
 #include "game/bg_field.h"
 #include "game/bg_field_funcs.h"
 #include "game/bg_field_globals.h"
 #include "game/bg_field_model.h"
+#include "game/bg_part_list_funcs.h"
 #include "game/camera_globals.h"
 #include "game/chara_res_funcs.h"
 #include "game/collision_funcs.h"
@@ -32,18 +34,12 @@
 #include "game/render_queue_funcs.h"
 #include "game/render_queue_globals.h"
 #include "game/save.h"
+#include "game/screen_fx_funcs.h"
 #include "game/tex_ref.h"
 #include "game/tex_ref_funcs.h"
 #include "game/texture.h"
 #include "game/uv_anim_data_funcs.h"
 #include "game/vec.h"
-
-extern "C" {
-extern int BgPartList_Reserve(int, int);
-extern int BgAnimPartList_Reserve(int, int);
-void ScreenFx_DrawWave(void);
-int *ScreenFx_GetBarModePtr(void);
-}
 
 struct V {
     float x, y, z;
@@ -870,8 +866,8 @@ int BgField_AnimPartsEnd(BgField *bgField)
 
 void BgField_ReserveParts(int p0)
 {
-    BgPartList_Reserve((p0 + 336), 0x80);
-    BgAnimPartList_Reserve((p0 + 348), 0x20);
+    BgPartList_Reserve((BgPartList *)(p0 + 336), 0x80);
+    BgAnimPartList_Reserve((BgAnimPartList *)(p0 + 348), 0x20);
 }
 
 struct E1 {
@@ -1135,7 +1131,7 @@ void BgField_DrawDungeon(BgField *bgField)
             ScreenFx_DrawWave();
     }
     {
-        int mode = *ScreenFx_GetBarModePtr();
+        int mode = *(int *)ScreenFx_GetBarModePtr();
         if (mode) {
             sceGuScissor(0, 0, 480, 272);
             if (mode != 5) {

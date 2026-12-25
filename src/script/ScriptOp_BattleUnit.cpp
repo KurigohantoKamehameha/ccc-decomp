@@ -24,9 +24,9 @@ inline BattleUnit *UnitAt(Battle *battle, int i)
 {
     if (i < 0 || i > 3)
         return 0;
-    BattleUnit **t = ((BattleUnit **)battle->units);
-    t += i;
-    return *t;
+    BattleUnit **units = ((BattleUnit **)battle->units);
+    units += i;
+    return *units;
 }
 
 int *ScriptOp_BattleUnit(Script *script)
@@ -38,11 +38,11 @@ int *ScriptOp_BattleUnit(Script *script)
     int *e;
     int *f;
     int *g;
-    int idx = script->owner->vars ? *script->owner->vars : 0;
+    int unitIndex = script->owner->vars ? *script->owner->vars : 0;
     BattleUnit *unit = 0;
-    Battle *bt = Battle_Get();
-    if (bt)
-        unit = UnitAt(bt, idx);
+    Battle *battle = Battle_Get();
+    if (battle)
+        unit = UnitAt(battle, unitIndex);
     switch ((script->pc[0] >> 8) & 0xFF) {
     case 0: {
         Vec3WA v;
@@ -101,8 +101,8 @@ int *ScriptOp_BattleUnit(Script *script)
     }
     case 11:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        int ol2282 = *a;
-        unit->actionFlags |= ol2282;
+        int actionFlag = *a;
+        unit->actionFlags |= actionFlag;
         break;
     case 12:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
@@ -134,8 +134,8 @@ int *ScriptOp_BattleUnit(Script *script)
         break;
     case 33:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        int ol65806 = *a;
-        BattleUnit_Show(unit, 0 != ol65806, *b, 0);
+        int visible = *a;
+        BattleUnit_Show(unit, 0 != visible, *b, 0);
         break;
     case 34:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
@@ -271,17 +271,17 @@ int *ScriptOp_BattleUnit(Script *script)
         BattleUnit_QueueBlink(unit, ol88719, *b, *c);
         break;
     case 58:
-        if (bt)
-            script->res2 = Battle_GetChain(bt);
+        if (battle)
+            script->res2 = Battle_GetChain(battle);
         script->pc += 1;
         break;
     case 59:
-        if (bt != 0) {
+        if (battle != 0) {
             int v = 0;
             bool neg;
             if (unit->side < 2) {
-                BattleSide *sd = bt->side;
-                v = sd[unit->side].chainCount;
+                BattleSide *side = battle->side;
+                v = side[unit->side].chainCount;
             }
             v = v - 1;
             neg = v < 0;
@@ -495,8 +495,8 @@ int *ScriptOp_BattleUnit(Script *script)
         script->pc += 2;
         {
             int *q = script->pc;
-            int n = strlen(script->str + 4) + 1;
-            script->pc = q + STRING_WORDS(n);
+            int len = strlen(script->str + 4) + 1;
+            script->pc = q + STRING_WORDS(len);
         }
         script->pc += 1;
         break;
@@ -552,11 +552,11 @@ int *ScriptOp_BattleUnit(Script *script)
         break;
     case 99: {
         int *p;
-        int n;
+        int len;
         BattleUnit_QueueText(unit, script->pc[1], (char *)(script->pc + 2), script->pc[3], script->pc[4]);
         p = script->pc;
-        n = strlen((const char *)(p + 2)) + 1;
-        script->pc = AFTER_STRING(p, n, 4);
+        len = strlen((const char *)(p + 2)) + 1;
+        script->pc = AFTER_STRING(p, len, 4);
         break;
     }
     case 150:
@@ -573,18 +573,18 @@ int *ScriptOp_BattleUnit(Script *script)
         break;
     case 152:
         if (((int)unit->actor) != 0) {
-            char *anm;
-            anm = 0;
-            anm = 0;
-            anm = (char *)Chara_GetSlot(((Actor *)((int)unit->actor))->id);
-            if (anm) {
-                char b1[64];
-                char b2[64];
-                memset(b1, 0, 0x40);
-                sprintf(b1, D_08A1ED28, anm);
-                memset(b2, 0, 0x40);
-                sprintf(b2, D_08A1ED3C, anm);
-                BattleUnit_LoadPropPair(unit, (int)b1, (int)b2);
+            char *charaName;
+            charaName = 0;
+            charaName = 0;
+            charaName = (char *)Chara_GetSlot(((Actor *)((int)unit->actor))->id);
+            if (charaName) {
+                char path1[64];
+                char path2[64];
+                memset(path1, 0, 0x40);
+                sprintf(path1, D_08A1ED28, charaName);
+                memset(path2, 0, 0x40);
+                sprintf(path2, D_08A1ED3C, charaName);
+                BattleUnit_LoadPropPair(unit, (int)path1, (int)path2);
             }
         }
         script->pc = 2 + script->pc;

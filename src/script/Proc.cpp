@@ -260,24 +260,24 @@ void Proc_UpdateCollisions(void)
     FieldObj_CollidePairs();
     FieldObj_CollideActors();
     ActorMgr_UpdateReactions();
-    Vec3WA t, pos, center, look;
-    Vec3WA *pt = &t;
+    Vec3WA temp, pos, center, look;
+    Vec3WA *pt = &temp;
     {
-        t.x = g_Camera->eye.x;
-        t.y = g_Camera->eye.y;
-        t.z = g_Camera->eye.z;
-        look = t;
+        temp.x = g_Camera->eye.x;
+        temp.y = g_Camera->eye.y;
+        temp.z = g_Camera->eye.z;
+        look = temp;
     }
     Actor *target = Actor_FindByKind(g_Camera->actorKind);
     if (target)
         Actor_GetPos(target, &center);
     else {
-        Vec3WA t;
-        Vec3WA *pt = &t;
-        t.x = g_Camera->target.x;
-        t.y = g_Camera->target.y;
-        t.z = g_Camera->target.z;
-        center = t;
+        Vec3WA temp;
+        Vec3WA *pt = &temp;
+        temp.x = g_Camera->target.x;
+        temp.y = g_Camera->target.y;
+        temp.z = g_Camera->target.z;
+        center = temp;
     }
     if (!(g_GameState.flags & GAME_DUNGEON) || (g_GameState.flags & 0x80))
         Shadow_BeginPass();
@@ -369,8 +369,8 @@ void Proc_UpdateCollisions(void)
                 MotionSet_Update(actor->motionSet, (actor->flags & ACTOR_CULLED) | fadedOut);
             Actor_UpdateWorldMatrix(actor);
             {
-                int z = 0;
-                actor->model.f9 = z;
+                int zero = 0;
+                actor->model.f9 = zero;
             }
             if ((actor->stateFlags & ACTOR_STATE_JUST_VISIBLE) && !actor->motion.ignoreRange)
                 Actor_UpdateLookPose(actor, 1);

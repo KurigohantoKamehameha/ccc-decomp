@@ -27,7 +27,7 @@ int *ScriptOp_Save(Script *script)
 {
     int *a;
     int *b;
-    int r;
+    int result;
     switch ((script->pc[0] >> 8) & 0xFF) {
     case 0:
         Event_SetActive(1);
@@ -35,9 +35,9 @@ int *ScriptOp_Save(Script *script)
         script->pc += 1;
         break;
     case 1: {
-        unsigned int f = g_GameState.flags;
-        if (!(f & 0x40200) && (f & 0x100)) {
-            if (f & 0x40)
+        unsigned int flags = g_GameState.flags;
+        if (!(flags & 0x40200) && (flags & 0x100)) {
+            if (flags & 0x40)
                 ActorMgr_DisableLookAt(1);
             Event_SetActive(0);
             g_Camera->smoothFrame = 0x1E;
@@ -58,28 +58,28 @@ int *ScriptOp_Save(Script *script)
     case 4: {
         char buf[32];
         ScriptTask *task;
-        ScriptTask *m;
-        GameState *gs;
-        gs = 0;
+        ScriptTask *newTask;
+        GameState *gameState;
+        gameState = 0;
         task = 0;
-        m = (ScriptTask *)Mem_New(0x140);
-        gs = &g_GameState;
-        if (m) {
-            ScriptTask_Init(m);
-            task = m;
+        newTask = (ScriptTask *)Mem_New(0x140);
+        gameState = &g_GameState;
+        if (newTask) {
+            ScriptTask_Init(newTask);
+            task = newTask;
         }
-        gs->flags &= 0x800;
+        gameState->flags &= 0x800;
         sprintf(buf, D_08A1DDA8);
-        r = ScriptTask_LoadFile(task, buf);
-        script->res = r;
-        script->res2 = r;
+        result = ScriptTask_LoadFile(task, buf);
+        script->res = result;
+        script->res2 = result;
     }
         script->pc += 1;
         break;
     case 5:
-        r = Event_IsActive();
-        script->res = r;
-        script->res2 = r;
+        result = Event_IsActive();
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 6:
@@ -87,9 +87,9 @@ int *ScriptOp_Save(Script *script)
         GameState_SetAiValue((*a));
         break;
     case 7:
-        r = GameState_GetAiValue();
-        script->res = r;
-        script->res2 = r;
+        result = GameState_GetAiValue();
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 8:
@@ -103,10 +103,10 @@ int *ScriptOp_Save(Script *script)
     case 10:
         Actor_MakePartner(script->pc + 1);
         {
-            int n;
+            int len;
             int *pc = script->pc;
-            n = strlen((const char *)(pc + 1)) + 1;
-            script->pc = (int *)((char *)pc + ((((n + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
+            len = strlen((const char *)(pc + 1)) + 1;
+            script->pc = (int *)((char *)pc + ((((len + 3) & ~3) / 4) * sizeof(int) + sizeof(int)));
         }
         break;
     case 11:
@@ -146,9 +146,9 @@ int *ScriptOp_Save(Script *script)
         break;
     case 20:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Flag_GetDoor((*a));
-        script->res = r;
-        script->res2 = r;
+        result = Flag_GetDoor((*a));
+        script->res = result;
+        script->res2 = result;
         break;
     case 21:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
@@ -160,14 +160,14 @@ int *ScriptOp_Save(Script *script)
         break;
     case 23:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Flag_GetSwitch((*a));
-        script->res = r;
-        script->res2 = r;
+        result = Flag_GetSwitch((*a));
+        script->res = result;
+        script->res2 = result;
         break;
     case 25:
-        r = Save_GetDifficulty();
-        script->res = r;
-        script->res2 = r;
+        result = Save_GetDifficulty();
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 26:
@@ -192,9 +192,9 @@ int *ScriptOp_Save(Script *script)
         break;
     case 31:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Flag_GetObject((*a));
-        script->res = r;
-        script->res2 = r;
+        result = Flag_GetObject((*a));
+        script->res = result;
+        script->res2 = result;
         break;
     case 32:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
@@ -202,9 +202,9 @@ int *ScriptOp_Save(Script *script)
         break;
     case 33:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Flag_GetShieldLv1((*a));
-        script->res = r;
-        script->res2 = r;
+        result = Flag_GetShieldLv1((*a));
+        script->res = result;
+        script->res2 = result;
         break;
     case 34:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
@@ -212,9 +212,9 @@ int *ScriptOp_Save(Script *script)
         break;
     case 35:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Flag_GetShieldLv2((*a));
-        script->res = r;
-        script->res2 = r;
+        result = Flag_GetShieldLv2((*a));
+        script->res = result;
+        script->res2 = result;
         break;
     case 36:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
@@ -222,9 +222,9 @@ int *ScriptOp_Save(Script *script)
         break;
     case 37:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Flag_GetShieldLv3((*a));
-        script->res = r;
-        script->res2 = r;
+        result = Flag_GetShieldLv3((*a));
+        script->res = result;
+        script->res2 = result;
         break;
     case 38:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
@@ -232,9 +232,9 @@ int *ScriptOp_Save(Script *script)
         break;
     case 39:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Flag_GetFloorObject((*a));
-        script->res = r;
-        script->res2 = r;
+        result = Flag_GetFloorObject((*a));
+        script->res = result;
+        script->res2 = result;
         break;
     case 40:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
@@ -242,9 +242,9 @@ int *ScriptOp_Save(Script *script)
         break;
     case 41:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Flag_GetJinakoDoor((*a));
-        script->res = r;
-        script->res2 = r;
+        result = Flag_GetJinakoDoor((*a));
+        script->res = result;
+        script->res2 = result;
         break;
     case 42:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
@@ -252,9 +252,9 @@ int *ScriptOp_Save(Script *script)
         break;
     case 43:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Flag_GetAreaFloor((*a));
-        script->res = r;
-        script->res2 = r;
+        result = Flag_GetAreaFloor((*a));
+        script->res = result;
+        script->res2 = result;
         break;
     case 44:
         Flag_SetShield(script->pc[1], script->pc[2]);
@@ -262,9 +262,9 @@ int *ScriptOp_Save(Script *script)
         break;
     case 45:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Flag_GetShield((*a));
-        script->res = r;
-        script->res2 = r;
+        result = Flag_GetShield((*a));
+        script->res = result;
+        script->res2 = result;
         break;
     case 46:
         Flag_SetShieldInArea(script->pc[1], script->pc[2], script->pc[3]);
@@ -284,9 +284,9 @@ int *ScriptOp_Save(Script *script)
         break;
     case 101:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Flag_Get((*a));
-        script->res = r;
-        script->res2 = r;
+        result = Flag_Get((*a));
+        script->res = result;
+        script->res2 = result;
         break;
     case 102:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
@@ -294,33 +294,33 @@ int *ScriptOp_Save(Script *script)
         break;
     case 103:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Var_Get((*a));
-        script->res = r;
-        script->res2 = r;
+        result = Var_Get((*a));
+        script->res = result;
+        script->res2 = result;
         break;
     case 104:
-        r = Day_GetNumberInRound(-1);
-        script->res = r;
-        script->res2 = r;
+        result = Day_GetNumberInRound(-1);
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 105:
-        r = Day_GetIndexInRound(-1);
-        script->res = r;
-        script->res2 = r;
+        result = Day_GetIndexInRound(-1);
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 106:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Flag_GetRareTreasure((*a));
-        script->res = r;
-        script->res2 = r;
+        result = Flag_GetRareTreasure((*a));
+        script->res = result;
+        script->res2 = result;
         break;
     case 107:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Flag_GetTreasure((*a));
-        script->res = r;
-        script->res2 = r;
+        result = Flag_GetTreasure((*a));
+        script->res = result;
+        script->res2 = result;
         break;
     case 108: {
         int arg = script->pc[1];

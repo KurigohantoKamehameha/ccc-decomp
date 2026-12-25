@@ -145,29 +145,29 @@ static inline void PutDepth(int a)
 
 int Model_EmitMaterial(Model *model, int idx)
 {
-    Mat44 m;
-    unsigned int col;
-    int tex;
-    unsigned char res = 0;
+    Mat44 uvMat;
+    unsigned int color;
+    int texture;
+    unsigned char hasAlpha = 0;
     ModelMaterial *mat = &((ModelData *)model->data)->materials[idx];
     model->alpha = 0xFF;
     RenderQueue_Select(0);
     if (model->colorAnim) {
-        col = mat->diffuse;
-        if (Alpha(col) < 0xFF) {
+        color = mat->diffuse;
+        if (Alpha(color) < 0xFF) {
             RenderQueue_Select(1);
-            res = 1;
+            hasAlpha = 1;
         } else if (!(((int)mat->flags) & 0x100))
             RenderQueue_Select(0);
-        ColorAnim_WriteColor((ColorAnim *)model->colorAnim, idx, &col, model->colorTime);
-        unsigned char a = col >> 24 & 0xFF;
-        col = 0xFF000000 | (col >> 16 & 0xFF) << 16 | (col >> 8 & 0xFF) << 8 | (col & 0xFF);
-        PutColor(2, col);
-        PutColor(1, col);
+        ColorAnim_WriteColor((ColorAnim *)model->colorAnim, idx, &color, model->colorTime);
+        unsigned char a = color >> 24 & 0xFF;
+        color = 0xFF000000 | (color >> 16 & 0xFF) << 16 | (color >> 8 & 0xFF) << 8 | (color & 0xFF);
+        PutColor(2, color);
+        PutColor(1, color);
         PutAmbient((a & 0xFF) << 24 | 0x9B9B9B);
     } else if (model->alpha == 0xFF) {
         if (Alpha(mat->diffuse) < 0xFF || Alpha(mat->specular) < 0xFF) {
-            res = 1;
+            hasAlpha = 1;
             RenderQueue_Select(1);
         } else if (!(((int)mat->flags) & 0x100))
             RenderQueue_Select(0);
@@ -178,13 +178,13 @@ int Model_EmitMaterial(Model *model, int idx)
         PutColor(2, mat->diffuse);
         PutColor(1, mat->specular);
         PutAmbient((model->alpha & 0xFF) << 24 | 0x9B9B9B);
-        res = 1;
+        hasAlpha = 1;
     }
     if (mat->texture != -1) {
         if (model->materialAnim) {
-            if (MaterialAnim_GetValue(model->materialAnim, &((ModelData *)model->data)->textures[mat->texture], &tex,
-                    model->materialTime))
-                TexRef_SetTexture(&((TexRef *)model->textures)[mat->texture], (void *)tex);
+            if (MaterialAnim_GetValue(model->materialAnim, &((ModelData *)model->data)->textures[mat->texture],
+                    &texture, model->materialTime))
+                TexRef_SetTexture(&((TexRef *)model->textures)[mat->texture], (void *)texture);
         }
         TexRef_QueueImage(&((TexRef *)model->textures)[mat->texture], 0);
         TexRef_QueueClut(&((TexRef *)model->textures)[mat->texture]);
@@ -201,8 +201,8 @@ int Model_EmitMaterial(Model *model, int idx)
     PutTexMode(1);
     PutState(5, 1);
     if (model->uvAnim) {
-        if (UvAnimData_GetMatrix(model->uvAnim, idx, &m, model->uvTime))
-            PutUv(-m.m[3][0], m.m[3][1]);
+        if (UvAnimData_GetMatrix(model->uvAnim, idx, &uvMat, model->uvTime))
+            PutUv(-uvMat.m[3][0], uvMat.m[3][1]);
         else
             PutUv(0.0f, 0.0f);
     } else {
@@ -237,5 +237,5 @@ int Model_EmitMaterial(Model *model, int idx)
             a = 0;
         PutState(7, a);
     }
-    return res;
+    return hasAlpha;
 }

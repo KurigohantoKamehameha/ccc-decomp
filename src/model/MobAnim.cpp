@@ -13,15 +13,15 @@ struct P {
     char *b;
 };
 
-char *MobAnim_GetTrackKeys(MobAnim *mobAnim, int n)
+char *MobAnim_GetTrackKeys(MobAnim *mobAnim, int trackIndex)
 {
-    int s = 0;
+    int keyCount = 0;
     int i;
-    char *b;
-    for (i = 0; i < n; i++)
-        s += ((P *)mobAnim->tracks)[i].a;
-    b = (char *)(mobAnim->trackCount * 8 + (int)mobAnim) + 0x10;
+    char *base;
+    for (i = 0; i < trackIndex; i++)
+        keyCount += ((P *)mobAnim->tracks)[i].a;
+    base = (char *)(mobAnim->trackCount * 8 + (int)mobAnim) + 0x10;
     if (mobAnim->flags & 2)
-        return b + s * 0x34;
-    return b + s * 0x28;
+        return base + keyCount * 0x34;
+    return base + keyCount * 0x28;
 }

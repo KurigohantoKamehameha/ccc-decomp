@@ -36,6 +36,8 @@
 #include "game/mem_funcs.h"
 #include "game/number_funcs.h"
 #include "game/pad.h"
+#include "game/pad_funcs.h"
+#include "game/pak_funcs.h"
 #include "game/param_tables_funcs.h"
 #include "game/party_funcs.h"
 #include "game/play_time_funcs.h"
@@ -75,8 +77,6 @@ extern char D_08A21158[1];
 extern char D_08A21160[1];
 extern const char D_08A2117C[];
 void func_08988230(void);
-int Pak_Request(const char *, unsigned, int, void *(*)(int, int), void (*)(void *));
-int Pak_PendingCount(void);
 int sceKernelCheckCallback(void);
 }
 
@@ -217,7 +217,7 @@ void Game_SetCatchUpStep(int v)
     g_CatchUpStep = v;
 }
 
-void Game_FrameStub(void)
+void Game_FrameStub()
 {
 }
 
@@ -307,19 +307,7 @@ void Game_InitSystem(void)
     GameFlow_Init();
 }
 
-void Frame_Begin(void);
-void GameFlow_UpdateCurrent(void);
-int Gfx_GetLostFrames(void);
-void Pad_Update(Pad *);
-void Game_SetCatchUpStep(int);
-void CharaPack_UpdateAll(void);
 void Task_RunAll(void *, int);
-void EffectSystem_Update(float);
-void GfxCmd_ResetLists(void);
-void Gfx_ClearLostFrames(void);
-void GameCamera_ApplyViewport(void *, int);
-void Game_FrameStub(void);
-void Frame_End(void);
 
 void Game_Frame(void)
 {

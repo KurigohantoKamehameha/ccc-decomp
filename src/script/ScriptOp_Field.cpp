@@ -34,7 +34,7 @@ int *ScriptOp_Field(Script *script)
 {
     int *a;
     int *b;
-    int r;
+    int result;
     switch ((script->pc[0] >> 8) & 0xFF) {
     case 0:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
@@ -45,9 +45,9 @@ int *ScriptOp_Field(Script *script)
         Field_RequestArea(*a, *b);
         break;
     case 2:
-        r = g_GameState.area;
-        script->res = r;
-        script->res2 = r;
+        result = g_GameState.area;
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 3:
@@ -128,13 +128,13 @@ int *ScriptOp_Field(Script *script)
         int x = script->pc[2];
         int y = script->pc[4];
         int z = script->pc[6];
-        void *act;
+        void *actor;
         Effect *effect;
         script->pc += 7;
-        act = Actor_FindByName((const char *)script->pc);
+        actor = Actor_FindByName((const char *)script->pc);
         effect = 0;
-        if (act)
-            effect = FieldEffect_Attach((Actor *)act, x, y, z, -1.0f);
+        if (actor)
+            effect = FieldEffect_Attach((Actor *)actor, x, y, z, -1.0f);
         if (effect && (g_ScriptContext.effectFlags & 0x20))
             effect->time = (float)g_ScriptContext.effectTime;
         g_ScriptContext.effectTime = 0;
@@ -161,16 +161,16 @@ int *ScriptOp_Field(Script *script)
         script->pc += 1;
         break;
     case 22: {
-        int off = script->pc[2];
-        int id = Save_SelectByPlayer(*(int *)(script->base + off));
+        int offset = script->pc[2];
+        int id = Save_SelectByPlayer(*(int *)(script->base + offset));
         if (Sound_IsVoicePlaying((Sound *)g_Sound, id))
             return 0;
     }
         script->pc += 3;
         break;
     case 23: {
-        int off = script->pc[2];
-        int id = Save_SelectByPlayer(*(int *)(script->base + off));
+        int offset = script->pc[2];
+        int id = Save_SelectByPlayer(*(int *)(script->base + offset));
         if (!Sound_IsVoicePlaying((Sound *)g_Sound, id))
             return 0;
     }
@@ -205,20 +205,20 @@ int *ScriptOp_Field(Script *script)
         script->pc += 1;
         break;
     case 31:
-        r = Field_HasFlag(1);
-        script->res = r;
-        script->res2 = r;
+        result = Field_HasFlag(1);
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 32: {
         int v = script->pc[2];
         int w = script->pc[4];
-        BgField *bg = (BgField *)BgField_Get();
-        if (bg) {
+        BgField *bgField = (BgField *)BgField_Get();
+        if (bgField) {
             if (w)
-                BgField_ShowModel(bg, v);
+                BgField_ShowModel(bgField, v);
             else
-                BgField_HideModel(bg, v);
+                BgField_HideModel(bgField, v);
         }
         script->pc += 5;
         break;
@@ -226,22 +226,22 @@ int *ScriptOp_Field(Script *script)
     case 33: {
         int v = script->pc[2];
         int *name;
-        BgField *bg;
+        BgField *bgField;
         script->pc += 3;
         name = script->pc;
-        if (name && (bg = (BgField *)BgField_Get()) != 0)
-            BgField_ChangeModelMotion(bg, v, (int)name);
+        if (name && (bgField = (BgField *)BgField_Get()) != 0)
+            BgField_ChangeModelMotion(bgField, v, (int)name);
         SkipString(script);
         break;
     }
     case 34: {
         int v = script->pc[2];
         int *name;
-        BgField *bg;
+        BgField *bgField;
         script->pc += 3;
         name = script->pc;
-        if (name && (bg = (BgField *)BgField_Get()) != 0)
-            BgField_ChangeModelTexAnim(bg, v, (unsigned int)name);
+        if (name && (bgField = (BgField *)BgField_Get()) != 0)
+            BgField_ChangeModelTexAnim(bgField, v, (unsigned int)name);
         SkipString(script);
         break;
     }
@@ -267,32 +267,32 @@ int *ScriptOp_Field(Script *script)
     case 39: {
         FieldScene *scene = (FieldScene *)Field_Get();
         if (scene) {
-            r = scene->padToggle;
-            script->res = r;
-            script->res2 = r;
+            result = scene->padToggle;
+            script->res = result;
+            script->res2 = result;
         }
         script->pc += 1;
         break;
     }
     case 40: {
         int v = script->pc[1];
-        BgField *bg = (BgField *)BgField_Get();
-        if (bg)
-            BgField_SetTrapEnterSub(bg, v);
+        BgField *bgField = (BgField *)BgField_Get();
+        if (bgField)
+            BgField_SetTrapEnterSub(bgField, v);
         script->pc += 2;
         break;
     }
     case 41: {
         FieldScene *scene = (FieldScene *)Field_Get();
-        BgField *bg = (BgField *)BgField_Get();
-        if (scene && bg) {
-            Script *sc = &scene->script;
-            if (sc) {
-                int id = bg->trapEnterSub;
+        BgField *bgField = (BgField *)BgField_Get();
+        if (scene && bgField) {
+            Script *fieldScript = &scene->script;
+            if (fieldScript) {
+                int id = bgField->trapEnterSub;
                 if (id != -1) {
-                    bg->scriptCode = sc->pc;
-                    Script_PrepareSub(sc, id);
-                    sc->pc = Script_RunAt(sc, sc->pc);
+                    bgField->scriptCode = fieldScript->pc;
+                    Script_PrepareSub(fieldScript, id);
+                    fieldScript->pc = Script_RunAt(fieldScript, fieldScript->pc);
                 }
             }
         }
@@ -308,9 +308,9 @@ int *ScriptOp_Field(Script *script)
     }
     case 43: {
         int v = script->pc[1];
-        BgField *bg = (BgField *)BgField_Get();
-        if (bg)
-            BgField_SetTrapsEnabled(bg, (unsigned char)(v != 0));
+        BgField *bgField = (BgField *)BgField_Get();
+        if (bgField)
+            BgField_SetTrapsEnabled(bgField, (unsigned char)(v != 0));
         script->pc += 2;
         break;
     }
@@ -328,12 +328,12 @@ int *ScriptOp_Field(Script *script)
     }
     case 45: {
         int v = script->pc[1];
-        BgField *bg = (BgField *)BgField_Get();
-        if (bg) {
+        BgField *bgField = (BgField *)BgField_Get();
+        if (bgField) {
             if (v)
-                BgField_StartDarken(bg, 0);
+                BgField_StartDarken(bgField, 0);
             else
-                BgField_StartBrighten(bg, 0);
+                BgField_StartBrighten(bgField, 0);
         }
         script->pc += 2;
         break;
@@ -441,23 +441,23 @@ int *ScriptOp_Field(Script *script)
         break;
     }
     case 61: {
-        BgField *bg = (BgField *)BgField_Get();
-        if (bg)
-            BgField_SetTrapLeaveSub(bg, script->pc[1]);
+        BgField *bgField = (BgField *)BgField_Get();
+        if (bgField)
+            BgField_SetTrapLeaveSub(bgField, script->pc[1]);
         script->pc += 2;
         break;
     }
     case 62: {
         FieldScene *scene = (FieldScene *)Field_Get();
-        BgField *bg = (BgField *)BgField_Get();
-        if (scene && bg) {
-            Script *sc = &scene->script;
-            if (sc) {
-                int id = bg->trapLeaveSub;
+        BgField *bgField = (BgField *)BgField_Get();
+        if (scene && bgField) {
+            Script *fieldScript = &scene->script;
+            if (fieldScript) {
+                int id = bgField->trapLeaveSub;
                 if (id != -1) {
-                    bg->scriptCode = sc->pc;
-                    Script_PrepareSub(sc, id);
-                    Script_RunAt(sc, sc->pc);
+                    bgField->scriptCode = fieldScript->pc;
+                    Script_PrepareSub(fieldScript, id);
+                    Script_RunAt(fieldScript, fieldScript->pc);
                 }
             }
         }
@@ -466,17 +466,17 @@ int *ScriptOp_Field(Script *script)
     }
     case 63: {
         FieldScene *scene = (FieldScene *)Field_Get();
-        Script *sc;
-        if (scene && (sc = &scene->script) != 0) {
-            BgField *bg;
-            if (sc->pc) {
+        Script *fieldScript;
+        if (scene && (fieldScript = &scene->script) != 0) {
+            BgField *bgField;
+            if (fieldScript->pc) {
                 script->res = 0;
                 script->res2 = 0;
                 return 0;
             }
-            bg = (BgField *)BgField_Get();
-            if (bg)
-                sc->pc = (int *)bg->scriptCode;
+            bgField = (BgField *)BgField_Get();
+            if (bgField)
+                fieldScript->pc = (int *)bgField->scriptCode;
             script->res = 1;
             script->res2 = 1;
             script->pc += 1;
@@ -508,11 +508,11 @@ int *ScriptOp_Field(Script *script)
         int y = script->pc[4];
         int z = script->pc[6];
         float fv = ((float *)script->pc)[8];
-        void *act;
+        void *actor;
         script->pc += 9;
-        act = Actor_FindByName((const char *)script->pc);
-        if (act)
-            FieldEffect_Attach((Actor *)act, x, y, z, fv);
+        actor = Actor_FindByName((const char *)script->pc);
+        if (actor)
+            FieldEffect_Attach((Actor *)actor, x, y, z, fv);
         SkipString(script);
         break;
     }

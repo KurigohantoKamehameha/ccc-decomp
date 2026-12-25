@@ -15,13 +15,10 @@
 #include "game/save.h"
 #include "game/screen_break_funcs.h"
 #include "game/screen_buffers.h"
+#include "game/screen_filter_funcs.h"
 #include "game/screen_fx_funcs.h"
 #include "game/system_dialog_funcs.h"
 #include "game/system_dialog_globals.h"
-
-extern "C" {
-extern void ScreenFilter_Draw(int);
-}
 
 void Frame_SetEffectsBeforeUi(unsigned char x)
 {

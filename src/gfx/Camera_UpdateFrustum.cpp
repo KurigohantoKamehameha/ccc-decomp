@@ -1,4 +1,5 @@
 #include "game/vec.h"
+#include "game/camera_funcs.h"
 #include "game/plane_funcs.h"
 #include "game/vfpu_funcs.h"
 struct Camera;
@@ -11,8 +12,6 @@ struct Cam {
 };
 
 extern "C" {
-Mat4A *Camera_GetProjection(Cam *);
-Mat4A *Camera_GetView(Cam *);
 Mat4A Mat4_Inverse(Mat4A *);
 }
 
@@ -49,8 +48,8 @@ extern "C" void Camera_UpdateFrustum(Camera *camera)
     Mat4A m;
     Vec3WA t;
     Vec3WA *pt = &t;
-    Mat4A pr = *Camera_GetProjection((Cam *)camera);
-    Mat4A vw = *Camera_GetView((Cam *)camera);
+    Mat4A pr = *(Mat4A *)Camera_GetProjection((Camera *)((Cam *)camera));
+    Mat4A vw = *(Mat4A *)Camera_GetView((Camera *)((Cam *)camera));
     Vfpu_Mat4Mul(&m, &pr, &vw);
     m = Mat4_Inverse(&m);
     Set(t, -1.0f, -1.0f, 0.0f);

@@ -161,7 +161,7 @@ MotionKeys *MotionKeys_Ctor(MotionKeys *motionKeys)
     return motionKeys;
 }
 
-void MotionKeys_Dtor(MotionKeys *motionKeys, int p1)
+void MotionKeys_Dtor(MotionKeys *motionKeys, int flags)
 {
     if (!(motionKeys == 0)) {
         if (!(motionKeys->keys == 0)) {
@@ -169,7 +169,7 @@ void MotionKeys_Dtor(MotionKeys *motionKeys, int p1)
             motionKeys->keys = 0;
         }
         motionKeys->count = 0;
-        if (!((p1 & 0x1) == 0)) {
+        if (!((flags & 0x1) == 0)) {
             Mem_Free(motionKeys);
         }
     }

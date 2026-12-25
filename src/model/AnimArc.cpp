@@ -6,22 +6,22 @@ struct R8 {
     int w[8];
 };
 
-int AnimArc_ReadHeader(const void *s, void *d)
+int AnimArc_ReadHeader(const void *src, void *dst)
 {
-    if ((const R8 *)s) {
-        *((R8 *)d) = *((const R8 *)s);
+    if ((const R8 *)src) {
+        *((R8 *)dst) = *((const R8 *)src);
         return 1;
     }
     return 0;
 }
 
-int AnimArc_GetEntry(void *a, void *out, int idx)
+int AnimArc_GetEntry(void *arc, void *out, int index)
 {
-    R8 r;
-    AnimArcHeader_Ctor((int *)&r);
-    if (!AnimArc_ReadHeader(a, &r))
+    R8 header;
+    AnimArcHeader_Ctor((int *)&header);
+    if (!AnimArc_ReadHeader(arc, &header))
         return 0;
-    return AnimArc_ReadEntry((char *)a, &r, out, idx);
+    return AnimArc_ReadEntry((char *)arc, &header, out, index);
 }
 
 struct P {
@@ -43,11 +43,11 @@ struct ReadEntryR8 {
     int w[6];
 };
 
-int AnimArc_ReadEntry(char *b, void *r, void *out, int idx)
+int AnimArc_ReadEntry(char *base, void *header, void *out, int index)
 {
-    if (((Blk *)b) && idx >= 0 && idx < ((ReadEntryR8 *)r)->n) {
-        B80 *blocks = ((Blk *)b)->b;
-        *((B80 *)out) = blocks[idx];
+    if (((Blk *)base) && index >= 0 && index < ((ReadEntryR8 *)header)->n) {
+        B80 *blocks = ((Blk *)base)->b;
+        *((B80 *)out) = blocks[index];
         return 1;
     }
     return 0;
@@ -63,22 +63,22 @@ struct Hdr {
     int count;
 };
 
-char *AnimArc_GetEntryData(char *base, void *h, int idx)
+char *AnimArc_GetEntryData(char *base, void *header, int index)
 {
     int len;
     char *ptr;
-    if (base && idx >= 0 && idx < ((Hdr *)h)->count) {
-        int sum = 0;
+    if (base && index >= 0 && index < ((Hdr *)header)->count) {
+        int offset = 0;
         int i = 0;
-        for (; i < idx; i++) {
-            E e;
-            AnimArcEntry_Ctor((int *)&e);
-            if (!AnimArc_ReadEntry(base, (Hdr *)h, &e, i))
+        for (; i < index; i++) {
+            E entry;
+            AnimArcEntry_Ctor((int *)&entry);
+            if (!AnimArc_ReadEntry(base, (Hdr *)header, &entry, i))
                 return 0;
-            sum += e.len;
+            offset += entry.len;
         }
-        int off = ((Hdr *)h)->count * 128 + 0x20;
-        len = sum;
+        int off = ((Hdr *)header)->count * 128 + 0x20;
+        len = offset;
         ptr = base + off;
         return len + ptr;
     }

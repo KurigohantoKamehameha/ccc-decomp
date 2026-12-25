@@ -1,4 +1,5 @@
 #include "game/material_anim_funcs.h"
+#include "game/model_funcs.h"
 #include "game/palette_anim_funcs.h"
 #include "game/field_model_instance_funcs.h"
 #include "game/mem_funcs.h"
@@ -63,15 +64,6 @@ struct Obj {
 
 extern "C" {
 extern const char D_089BDBA0[], D_089BDBAC[], D_089BDBB4[], D_089BDBBC[], D_089BDBC4[];
-void Model_Load(Mdl *, char *, unsigned, unsigned char);
-void Model_SetScale(Mdl *, float);
-void Model_ShowMesh(Mdl *, const char *, int);
-void Model_InitFrom(Mdl *, Mdl *, unsigned, unsigned char);
-void Model_SetUvAnim(Mdl *, void *);
-void Model_SetMaterialAnim(Mdl *, void *);
-void Model_AddMotion(Mdl *, void *);
-void Model_PlayMotion(float, Mdl *, int, int, int, char);
-void Model_SetColorAnim(Mdl *, void *);
 }
 
 extern "C" char *FieldModel_New(char *name, int n, short flags, unsigned int fl, float f)
@@ -83,15 +75,15 @@ extern "C" char *FieldModel_New(char *name, int n, short flags, unsigned int fl,
         fl |= 0x10;
     if (flags & 0x20)
         fl |= 8;
-    Model_Load(o->models, name, fl | 2, 0);
-    Model_SetScale(o->models, f);
+    Model_Load((unsigned int *)o->models, (unsigned int)name, fl | 2, 0);
+    Model_SetScale((Model *)o->models, f);
     o->models->used = 0;
-    Model_ShowMesh(o->models, D_089BDBA0, 0);
+    Model_ShowMesh((Model *)o->models, D_089BDBA0, 0);
     for (int i = 1; i < n; i++) {
-        Model_InitFrom(&o->models[i], o->models, 0, 0);
-        Model_SetScale(&o->models[i], f);
+        Model_InitFrom((Model *)(&o->models[i]), (Model *)o->models, 0, 0);
+        Model_SetScale((Model *)(&o->models[i]), f);
         o->models[i].used = 0;
-        Model_ShowMesh(&o->models[i], D_089BDBA0, 0);
+        Model_ShowMesh((Model *)(&o->models[i]), D_089BDBA0, 0);
     }
     o->category = -1;
     o->flags = 0;
@@ -104,28 +96,28 @@ extern "C" char *FieldModel_New(char *name, int n, short flags, unsigned int fl,
             sprintf(path, D_089BDBAC, base);
             UvAnimData_LoadFile((UvAnimData *)&o->uvAnim, path);
             for (int i = 0; i < n; i++)
-                Model_SetUvAnim(&o->models[i], &o->uvAnim);
+                Model_SetUvAnim((Model *)(&o->models[i]), (int *)(&o->uvAnim));
         }
         if (flags & 2) {
             sprintf(path, D_089BDBB4, base);
             MaterialAnim_LoadFile((MaterialAnim *)&o->materialAnim, path);
             for (int i = 0; i < n; i++)
-                Model_SetMaterialAnim(&o->models[i], &o->materialAnim);
+                Model_SetMaterialAnim((Model *)(&o->models[i]), (MaterialAnim *)(&o->materialAnim));
         }
         if (flags & 4) {
             sprintf(path, D_089BDBBC, base);
             Motion_LoadFile((Motion *)&o->motion, path);
             o->motion.w[1] = 0;
             for (int i = 0; i < n; i++) {
-                Model_AddMotion(&o->models[i], &o->motion);
-                Model_PlayMotion(0.0f, &o->models[i], 0, 0, 1, 0);
+                Model_AddMotion((Model *)(&o->models[i]), (Motion *)(&o->motion));
+                Model_PlayMotion((Model *)(&o->models[i]), 0, 0, 1, 0, 0.0f);
             }
         }
         if (flags & 8) {
             sprintf(path, D_089BDBC4, base);
             ColorAnim_Load((ColorAnim *)&o->colorAnim, path);
             for (int i = 0; i < n; i++)
-                Model_SetColorAnim(&o->models[i], &o->colorAnim);
+                Model_SetColorAnim((Model *)(&o->models[i]), (int)(&o->colorAnim));
         }
     }
     return (char *)o;

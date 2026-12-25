@@ -21,12 +21,12 @@ extern "C" {
 extern struct R g_PortraitTable[1];
 }
 
-void *Portrait_Find(int k)
+void *Portrait_Find(int id)
 {
-    struct R *p = g_PortraitTable;
-    for (unsigned i = 0; i < 4; i++, p++)
-        if (k == p->key)
-            return p;
+    struct R *entry = g_PortraitTable;
+    for (unsigned i = 0; i < 4; i++, entry++)
+        if (id == entry->key)
+            return entry;
     return 0;
 }
 
@@ -34,12 +34,12 @@ extern "C" {
 extern struct R g_PortraitExTable[1];
 }
 
-void *Portrait_FindEx(int k)
+void *Portrait_FindEx(int id)
 {
-    struct R *p = g_PortraitExTable;
-    for (unsigned i = 0; i < 4; i++, p++)
-        if (k == p->key)
-            return p;
+    struct R *entry = g_PortraitExTable;
+    for (unsigned i = 0; i < 4; i++, entry++)
+        if (id == entry->key)
+            return entry;
     return 0;
 }
 
@@ -47,12 +47,12 @@ extern "C" {
 extern struct R g_PortraitEventTable[1];
 }
 
-void *Portrait_FindEvent(int k)
+void *Portrait_FindEvent(int id)
 {
-    struct R *p = g_PortraitEventTable;
-    for (unsigned i = 0; i < 13; i++, p++)
-        if (k == p->key)
-            return p;
+    struct R *entry = g_PortraitEventTable;
+    for (unsigned i = 0; i < 13; i++, entry++)
+        if (id == entry->key)
+            return entry;
     return 0;
 }
 
@@ -62,7 +62,7 @@ typedef struct Entry {
     const char *format;
 } Entry;
 
-int Portrait_Load(int id, void *data, int n, unsigned char alternate, unsigned char option)
+int Portrait_Load(int id, void *data, int variant, unsigned char alternate, unsigned char option)
 {
     char path[128];
     Entry *entry;
@@ -74,11 +74,11 @@ int Portrait_Load(int id, void *data, int n, unsigned char alternate, unsigned c
         void *context;
         memset(path, 0, 128);
         const char *format = entry->format;
-        if (n < 0) {
+        if (variant < 0) {
             sprintf(path, s_fmt_s, format);
             context = entry->context;
         } else {
-            sprintf(path, format, n);
+            sprintf(path, format, variant);
             context = entry->context;
         }
         Portrait_LoadTexture((int)context, (int)path, (int)data, option);
@@ -92,35 +92,35 @@ struct S1 {
     int bank;
 };
 
-void Portrait_Free(void *arg0)
+void Portrait_Free(void *id)
 {
-    S1 *result = (S1 *)Portrait_Find((int)arg0);
+    S1 *result = (S1 *)Portrait_Find((int)id);
     if (result == 0) {
         return;
     }
     TexBank_Free(result->bank);
 }
 
-int Portrait_LoadEvent(int id, void *data, int n)
+int Portrait_LoadEvent(int id, void *data, int variant)
 {
     char path[128];
     Entry *entry = (Entry *)Portrait_FindEvent(id);
     if (!entry)
         goto failure;
     memset(path, 0, sizeof(path));
-    if (n < 0)
+    if (variant < 0)
         sprintf(path, s_fmt_s, entry->format);
     else
-        sprintf(path, entry->format, n);
+        sprintf(path, entry->format, variant);
     Portrait_LoadTexture((int)entry->context, (int)path, (int)data, 0);
     return 1;
 failure:
     return 0;
 }
 
-void Portrait_FreeEvent(int arg0)
+void Portrait_FreeEvent(int id)
 {
-    S1 *result = (S1 *)Portrait_FindEvent(arg0);
+    S1 *result = (S1 *)Portrait_FindEvent(id);
     if (result == 0) {
         return;
     }

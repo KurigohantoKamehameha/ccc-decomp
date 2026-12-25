@@ -73,13 +73,13 @@ int *ScriptOp_Game(Script *script)
     int *d;
     int *e;
     int *f;
-    int r;
+    int result;
     switch ((script->pc[0] >> 8) & 0xFF) {
     case 0: {
         int *p = Script_ReadOpOperand(script, script->pc, &a);
         script->pc = p;
-        int off = *p;
-        Bpt_Open((script->base + off), *a);
+        int offset = *p;
+        Bpt_Open((script->base + offset), *a);
         script->pc += 1;
     } break;
     case 1:
@@ -136,8 +136,8 @@ int *ScriptOp_Game(Script *script)
     case 10: {
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
         int x = *a;
-        int off = *script->pc;
-        Choice_SetItem(x, script->base + off, *b != 0);
+        int offset = *script->pc;
+        Choice_SetItem(x, script->base + offset, *b != 0);
         script->pc += 1;
     } break;
     case 11:
@@ -145,9 +145,9 @@ int *ScriptOp_Game(Script *script)
         Choice_Prepare((*a));
         break;
     case 12:
-        r = Choice_ClearBg();
-        script->res = r;
-        script->res2 = r;
+        result = Choice_ClearBg();
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 13:
@@ -155,9 +155,9 @@ int *ScriptOp_Game(Script *script)
         Choice_Commit((*a));
         break;
     case 14:
-        r = Choice_IsDone();
-        script->res = r;
-        script->res2 = r;
+        result = Choice_IsDone();
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 15:
@@ -189,20 +189,20 @@ int *ScriptOp_Game(Script *script)
         script->pc += 2;
         break;
     case 20: {
-        int off = script->pc[1];
-        Backlog_SetCurrentBuffer((script->base + off));
+        int offset = script->pc[1];
+        Backlog_SetCurrentBuffer((script->base + offset));
     }
         script->pc += 2;
         break;
     case 21: {
         int v = Script_Arg(script, script->pc[3]);
-        unsigned char fl = 0;
+        unsigned char flag = 0;
         int *p;
         if (v == 10)
-            fl = 1;
+            flag = 1;
         p = script->pc;
-        int off = p[1];
-        Backlog_Add((script->base + off), (script->owner->tasks[p[2]].data), fl);
+        int offset = p[1];
+        Backlog_Add((script->base + offset), (script->owner->tasks[p[2]].data), flag);
     }
         script->pc += 4;
         break;
@@ -290,30 +290,30 @@ int *ScriptOp_Game(Script *script)
         script->pc += 1;
         break;
     case 41:
-        r = MyRoom_IsClosed() != 0;
-        script->res = r;
-        script->res2 = r;
+        result = MyRoom_IsClosed() != 0;
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 42: {
         void *o;
-        r = 0;
+        result = 0;
         o = MyRoom_Get();
         if (o)
-            r = MyRoom_GetResult(o);
-        script->res = r;
-        script->res2 = r;
+            result = MyRoom_GetResult(o);
+        script->res = result;
+        script->res2 = result;
     }
         script->pc += 1;
         break;
     case 43: {
         void *o;
-        r = 0;
+        result = 0;
         o = MyRoom_Get();
         if (o)
-            r = MyRoom_IsChanged(o) != 0;
-        script->res = r;
-        script->res2 = r;
+            result = MyRoom_IsChanged(o) != 0;
+        script->res = result;
+        script->res2 = result;
     }
         script->pc += 1;
         break;
@@ -480,8 +480,8 @@ int *ScriptOp_Game(Script *script)
         script->pc = Script_ReadOperand(script, script->pc, &d);
         script->pc = Script_ReadOperand(script, script->pc, &e);
         script->pc = Script_ReadOperand(script, script->pc, &f);
-        int ol21856 = *b;
-        char *n = script->base + ol21856;
+        int textOffset = *b;
+        char *n = script->base + textOffset;
         int *q = (int *)(script->base + *d);
         DungeonHud_PushLog(*a, n, *q, *e, *f);
     } break;
@@ -633,9 +633,9 @@ int *ScriptOp_Game(Script *script)
         script->pc += 1;
         break;
     case 132:
-        r = GameOver_IsDone();
-        script->res = r;
-        script->res2 = r;
+        result = GameOver_IsDone();
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 140:
@@ -669,9 +669,9 @@ int *ScriptOp_Game(Script *script)
         script->pc += 1;
         break;
     case 162:
-        r = Title_IsDone();
-        script->res = r;
-        script->res2 = r;
+        result = Title_IsDone();
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 169:
@@ -865,15 +865,15 @@ int *ScriptOp_Game(Script *script)
         script->pc += 1;
         break;
     case 220:
-        r = Osioki_GetChoice();
-        script->res = r;
-        script->res2 = r;
+        result = Osioki_GetChoice();
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 221:
-        r = Osioki_GetHp();
-        script->res = r;
-        script->res2 = r;
+        result = Osioki_GetHp();
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 222:
@@ -975,9 +975,9 @@ int *ScriptOp_Game(Script *script)
         script->pc += 2;
         break;
     case 250:
-        r = Bpt_IsShown();
-        script->res = r;
-        script->res2 = r;
+        result = Bpt_IsShown();
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     }

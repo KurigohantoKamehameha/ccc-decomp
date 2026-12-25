@@ -1,10 +1,9 @@
 #include "game/obj_file.h"
 #include "game/obj_file_funcs.h"
 #include "game/obj_file_globals.h"
+#include "game/pack_file_funcs.h"
 
 extern "C" {
-int PackFile_GetData(void *, int);
-
 int ObjFile_FindValueByKey(int key)
 {
     ObjFileEntry *entry;
@@ -12,7 +11,7 @@ int ObjFile_FindValueByKey(int key)
         if (entry->flags & 1) {
             int i;
             for (i = 0; i < entry->pack.count; i++) {
-                if (key == PackFile_GetData(&entry->pack, i))
+                if (key == (int)PackFile_GetData((&entry->pack), i))
                     return entry->packRefs[i];
             }
         } else if (key == (int)entry->source.data) {

@@ -20,10 +20,6 @@ struct CamAnimView {
     float roll;
 };
 
-extern "C" {
-void CamAnim_Apply(CamAnim *a, CamAnimView *c, float *time, Vec3WA *origin, bool loop, float angle);
-}
-
 void CamAnim_Apply(CamAnim *anim, CamAnimView *c, float *time, Vec3WA *origin, bool loop, float angle)
 {
     Vec3WA p, s, d, n, base, up, dir, rel;

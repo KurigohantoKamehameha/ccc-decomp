@@ -2,15 +2,15 @@
 #include "game/libc_funcs.h"
 #include "game/mem_funcs.h"
 
-int *AnimArcEntry_Ctor(int *p)
+int *AnimArcEntry_Ctor(int *entry)
 {
-    p[0] = 0;
-    memset(p + 1, 0, 0x7C);
-    return p;
+    entry[0] = 0;
+    memset(entry + 1, 0, 0x7C);
+    return entry;
 }
 
-void AnimArcEntry_Dtor(void *p, int flag)
+void AnimArcEntry_Dtor(void *entry, int flag)
 {
-    if (p && (flag & 1))
-        Mem_Free(p);
+    if (entry && (flag & 1))
+        Mem_Free(entry);
 }

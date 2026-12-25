@@ -58,20 +58,20 @@ inline Vec4A Scaled(const Vec4A &v, float f)
     return r;
 }
 
-inline void SetPos(Model *model, const Vec3WA *p)
+inline void SetPos(Model *model, const Vec3WA *pos)
 {
-    if (p) {
-        model->position.x = p->x;
-        model->position.y = p->y;
-        model->position.z = p->z;
+    if (pos) {
+        model->position.x = pos->x;
+        model->position.y = pos->y;
+        model->position.z = pos->z;
     }
 }
 
-inline void SetRot(Model *model, const float *v)
+inline void SetRot(Model *model, const float *rot)
 {
-    model->rotation.x = v[0];
-    model->rotation.y = v[1];
-    model->rotation.z = v[2];
+    model->rotation.x = rot[0];
+    model->rotation.y = rot[1];
+    model->rotation.z = rot[2];
 }
 
 inline void SetAlpha(Model *model, float a)
@@ -98,15 +98,15 @@ int *ScriptOp_FieldObj(Script *script)
         break;
     case 2: {
         Vec3WA pos;
-        Vec3WA sc;
+        Vec3WA scale;
         Vec3WA rot;
         int au0;
         int au1;
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
         float *p = (float *)script->pc;
-        sc.x = 1.0f;
-        sc.y = 1.0f;
-        sc.z = 1.0f;
+        scale.x = 1.0f;
+        scale.y = 1.0f;
+        scale.z = 1.0f;
         pos.x = p[0];
         pos.y = p[1];
         pos.z = p[2];
@@ -114,7 +114,7 @@ int *ScriptOp_FieldObj(Script *script)
         rot.y = p[4] * 0.017453292f;
         rot.z = p[5] * 0.017453292f;
         FieldObj *fieldObj = 0;
-        Vec3WA *ps = &sc;
+        Vec3WA *ps = &scale;
         if (FieldObj_FindScriptEntry(-1, (const char *)(p + 6), &au0, &au1)) {
             fieldObj = FieldObj_New(g_FieldObjLists[*a], au0, au1, &pos, ps, &rot, 0, 0);
             strcpy(fieldObj->name, (char *)script->pc + 0x18);
@@ -154,20 +154,20 @@ int *ScriptOp_FieldObj(Script *script)
     }
     case 5: {
         Vec3WA pos;
-        Vec3WA sc;
+        Vec3WA scale;
         Vec3WA rot;
         int u0;
         int u1;
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
         float *p = (float *)script->pc;
-        sc.x = 1.0f;
-        sc.y = 1.0f;
-        sc.z = 1.0f;
+        scale.x = 1.0f;
+        scale.y = 1.0f;
+        scale.z = 1.0f;
         FieldObj *fieldObj = 0;
         pos.x = p[0];
         pos.y = p[1];
         pos.z = p[2];
-        Vec3WA *ps = &sc;
+        Vec3WA *ps = &scale;
         rot.x = p[3] * 0.017453292f;
         rot.y = p[4] * 0.017453292f;
         rot.z = p[5] * 0.017453292f;
@@ -247,41 +247,41 @@ int *ScriptOp_FieldObj(Script *script)
         break;
     }
     case 15: {
-        Vec3WA cp;
+        Vec3WA cameraPos;
         Vec3 v0;
         Vec3 av1;
         Vec4A tt;
-        Mat4A m;
+        Mat4A matrix;
         float d;
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
         script->pc = Script_ReadOperand(script, script->pc, &c);
-        void *ac = Actor_FindByKind(g_Camera->actorKind);
+        void *actor = Actor_FindByKind(g_Camera->actorKind);
         Model *model = (Model *)*a;
-        if (ac) {
-            Actor_GetPos((Actor *)ac, &cp);
+        if (actor) {
+            Actor_GetPos((Actor *)actor, &cameraPos);
         } else {
             Vec3WA q;
             Vec3WA *pq = &q;
             q.x = g_Camera->target.x;
             q.y = g_Camera->target.y;
             q.z = g_Camera->target.z;
-            cp = q;
+            cameraPos = q;
         }
         if (model) {
-            Model_GetBoneWorldMatrix(model, 0, &m);
-            tt.x = m.m[12];
-            tt.y = m.m[13];
-            tt.z = m.m[14];
+            Model_GetBoneWorldMatrix(model, 0, &matrix);
+            tt.x = matrix.m[12];
+            tt.y = matrix.m[13];
+            tt.z = matrix.m[14];
             tt.w = 1.0f;
             Model_GetBounds(model, (Vec4 *)&v0, (Vec4 *)&av1);
-            Vfpu_Mat4Identity(&m);
-            Vfpu_Mat4Translate(&m, &m, &tt);
-            d = Box_GetDistance((Vec4 *)&cp, (Vec4 *)&v0, (Vec4 *)&av1, &m);
+            Vfpu_Mat4Identity(&matrix);
+            Vfpu_Mat4Translate(&matrix, &matrix, &tt);
+            d = Box_GetDistance((Vec4 *)&cameraPos, (Vec4 *)&v0, (Vec4 *)&av1, &matrix);
         } else {
-            Vec3WA st;
-            Sub(st, g_ScriptContext.object->position, cp);
-            cp = st;
-            d = Vfpu_Sqrtf(cp.x * cp.x + cp.y * cp.y + cp.z * cp.z);
+            Vec3WA delta;
+            Sub(delta, g_ScriptContext.object->position, cameraPos);
+            cameraPos = delta;
+            d = Vfpu_Sqrtf(cameraPos.x * cameraPos.x + cameraPos.y * cameraPos.y + cameraPos.z * cameraPos.z);
         }
         script->res2 = script->res = 1;
         float f = (g_ScriptContext.object->drawDistance - d) / 5.0f;
@@ -305,7 +305,7 @@ int *ScriptOp_FieldObj(Script *script)
         break;
     }
     case 18: {
-        Mat4A m;
+        Mat4A matrix;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
         Model *model = (Model *)*a;
         Model_UpdateAnims(model);
@@ -317,10 +317,10 @@ int *ScriptOp_FieldObj(Script *script)
             Vfpu_Mat4Mul(dst, dst, cam);
         } else if (g_ScriptContext.object->flags & 0x4000) {
             Mat4A *dst = ((Mat4A *)&model->matrix);
-            Vfpu_Mat4Identity(&m);
-            sceVfpuMatrix4RotY(&m, &m, -GameCamera_GetYaw(g_Camera));
+            Vfpu_Mat4Identity(&matrix);
+            sceVfpuMatrix4RotY(&matrix, &matrix, -GameCamera_GetYaw(g_Camera));
             Model_BuildMatrix(model);
-            Vfpu_Mat4Mul(dst, dst, &m);
+            Vfpu_Mat4Mul(dst, dst, &matrix);
         }
         break;
     }
@@ -361,19 +361,19 @@ int *ScriptOp_FieldObj(Script *script)
         break;
     }
     case 22: {
-        Vec3WA st;
+        Vec3WA delta;
         Vec4A dir;
         float *fa;
-        float *aafb;
+        float *maxTurnDeg;
         float *fc;
         Vec3WA tmp;
         Vec4A q;
         float yaw;
-        Mat4A m;
-        float apitch;
-        float lim;
+        Mat4A matrix;
+        float pitch;
+        float limit;
         float diff;
-        script->pc = Script_ReadOpOperands2(script, script->pc, (int **)&fa, (int **)&aafb);
+        script->pc = Script_ReadOpOperands2(script, script->pc, (int **)&fa, (int **)&maxTurnDeg);
         script->pc = Script_ReadOperand(script, script->pc, (int **)&fc);
         q.x = 0.0f;
         q.y = 0.0f;
@@ -382,30 +382,30 @@ int *ScriptOp_FieldObj(Script *script)
         Vec4A *pq;
         pq = &q;
         tmp = g_ScriptContext.object->moveTarget;
-        Sub(st, tmp, g_ScriptContext.object->position);
-        tmp = st;
+        Sub(delta, tmp, g_ScriptContext.object->position);
+        tmp = delta;
         yaw = sceVfpuScalarAtan2(tmp.x, tmp.z);
-        apitch = Vec3_GetPitch((Vec3 *)&tmp);
+        pitch = Vec3_GetPitch((Vec3 *)&tmp);
         diff = Angle_AbsDiffRad(yaw, g_ScriptContext.object->rotation.y);
-        lim = *aafb * 0.017453292f;
-        if (lim < diff) {
-            yaw = g_ScriptContext.object->rotation.y + lim;
+        limit = *maxTurnDeg * 0.017453292f;
+        if (limit < diff) {
+            yaw = g_ScriptContext.object->rotation.y + limit;
         }
-        if (diff < -0.017453292f * *aafb) {
-            yaw = g_ScriptContext.object->rotation.y - lim;
+        if (diff < -0.017453292f * *maxTurnDeg) {
+            yaw = g_ScriptContext.object->rotation.y - limit;
         }
-        diff = Angle_AbsDiffRad(apitch, g_ScriptContext.object->rotation.x);
-        lim = *fc * 0.017453292f;
-        if (lim < diff) {
-            apitch = g_ScriptContext.object->rotation.x + lim;
+        diff = Angle_AbsDiffRad(pitch, g_ScriptContext.object->rotation.x);
+        limit = *fc * 0.017453292f;
+        if (limit < diff) {
+            pitch = g_ScriptContext.object->rotation.x + limit;
         }
         if (diff < *fc * -0.017453292f)
-            apitch = g_ScriptContext.object->rotation.x - lim;
-        Vfpu_Mat4Identity(&m);
-        sceVfpuMatrix4RotX(&m, &m, apitch);
-        sceVfpuMatrix4RotY(&m, &m, yaw);
-        Vfpu_Mat4TransformVec4(pq, &m, pq);
-        g_ScriptContext.object->rotation.x = apitch;
+            pitch = g_ScriptContext.object->rotation.x - limit;
+        Vfpu_Mat4Identity(&matrix);
+        sceVfpuMatrix4RotX(&matrix, &matrix, pitch);
+        sceVfpuMatrix4RotY(&matrix, &matrix, yaw);
+        Vfpu_Mat4TransformVec4(pq, &matrix, pq);
+        g_ScriptContext.object->rotation.x = pitch;
         g_ScriptContext.object->rotation.y = yaw;
         q = Scaled(dir = Dir(q), *fa);
         g_ScriptContext.object->position.x = g_ScriptContext.object->position.x + q.x;
@@ -415,14 +415,14 @@ int *ScriptOp_FieldObj(Script *script)
     }
     case 23: {
         Vec3WA pos;
-        Vec3WA sc;
+        Vec3WA scale;
         Vec3WA rot;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
         if (g_ScriptContext.actor) {
-            sc.x = 1.0f;
-            sc.y = 1.0f;
-            sc.z = 1.0f;
-            Vec3WA *ps = &sc;
+            scale.x = 1.0f;
+            scale.y = 1.0f;
+            scale.z = 1.0f;
+            Vec3WA *ps = &scale;
             pos.x = g_ScriptContext.effectPosition.x;
             pos.y = g_ScriptContext.effectPosition.y;
             pos.z = g_ScriptContext.effectPosition.z;
@@ -473,13 +473,13 @@ int *ScriptOp_FieldObj(Script *script)
                 g_ScriptContext.object->position.z + cosf(g_ScriptContext.object->rotation.y) * *fa;
             break;
         case 3: {
-            Actor *ac = 0;
+            Actor *actor = 0;
             if (g_ScriptContext.object->flags & 0x400)
-                ac = (Actor *)Actor_FindByKind(0);
+                actor = (Actor *)Actor_FindByKind(0);
             else if (g_ScriptContext.object->flags & 0x800)
-                ac = (Actor *)Actor_FindByKind(2);
-            if (ac) {
-                g_ScriptContext.object->moveTarget = ac->position;
+                actor = (Actor *)Actor_FindByKind(2);
+            if (actor) {
+                g_ScriptContext.object->moveTarget = actor->position;
                 g_ScriptContext.object->moveTarget.x = g_ScriptContext.object->moveTarget.x + *fa;
                 g_ScriptContext.object->moveTarget.y = g_ScriptContext.object->moveTarget.y + *fb;
             } else {
@@ -574,20 +574,20 @@ int *ScriptOp_FieldObj(Script *script)
         script->pc += 1;
         break;
     case 37: {
-        Mat4A m;
+        Mat4A matrix;
         Vec4A t;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        Vfpu_Mat4Identity(&m);
-        sceVfpuMatrix4RotY(&m, &m, g_ScriptContext.object->rotation.y);
+        Vfpu_Mat4Identity(&matrix);
+        sceVfpuMatrix4RotY(&matrix, &matrix, g_ScriptContext.object->rotation.y);
         t.x = g_ScriptContext.object->position.x;
         t.y = g_ScriptContext.object->position.y;
         t.z = g_ScriptContext.object->position.z;
         t.w = 1.0f;
-        Vfpu_Mat4Translate(&m, &m, &t);
+        Vfpu_Mat4Translate(&matrix, &matrix, &t);
         BgField_GetCollisionList();
         g_ScriptContext.object->collisionData = (void *)FieldAsset_GetCollision(*a);
         g_ScriptContext.object->collision =
-            (Collision *)FieldAsset_AddCollision((int)g_ScriptContext.object->collisionData, 0, &m);
+            (Collision *)FieldAsset_AddCollision((int)g_ScriptContext.object->collisionData, 0, &matrix);
         script->res2 = script->res = (int)g_ScriptContext.object->collision;
         break;
     }
@@ -629,14 +629,14 @@ int *ScriptOp_FieldObj(Script *script)
         script->pc += 2;
         break;
     case 42: {
-        void *ac;
+        void *actor;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
         int o = *a;
         if (g_ScriptContext.object->flags & 0x400)
-            ac = Actor_FindByKind(0);
+            actor = Actor_FindByKind(0);
         else
-            ac = Actor_FindByKind(2);
-        g_ScriptContext.object->position = ((Actor *)ac)->position;
+            actor = Actor_FindByKind(2);
+        g_ScriptContext.object->position = ((Actor *)actor)->position;
         SetPos((Model *)o, &g_ScriptContext.object->position);
         break;
     }
@@ -666,9 +666,9 @@ int *ScriptOp_FieldObj(Script *script)
     case 45: {
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
         FieldObj_SetDisabled((char *)script->pc, *a, *b);
-        void *bg = (void *)BgField_Get();
-        if (bg != 0)
-            BgField_UpdatePartCollisions((int)bg);
+        void *bgField = (void *)BgField_Get();
+        if (bgField != 0)
+            BgField_UpdatePartCollisions((int)bgField);
         SkipString(script);
         break;
     }

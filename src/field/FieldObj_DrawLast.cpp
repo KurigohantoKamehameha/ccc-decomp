@@ -1,11 +1,11 @@
 #include "game/save.h"
+#include "game/field_obj_funcs.h"
 #include "game/game_flags.h"
 #include "game/field_obj_globals.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void FieldObj_Draw(void *);
 
 void FieldObj_DrawLast(void)
 {

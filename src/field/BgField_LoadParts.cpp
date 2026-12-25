@@ -1,4 +1,5 @@
 #include "game/bg_field.h"
+#include "game/field_model_funcs.h"
 #include "game/model.h"
 #include "game/dungeon_map.h"
 #include "game/vec.h"
@@ -21,7 +22,6 @@ int DesignData_GetModelCount(void *);
 char *DesignData_GetModel(void *, int);
 int DesignData_GetModelInstances(void *, int);
 short DesignData_GetModelFlags(void *, int);
-Obj *FieldModel_New(char *, int, short, unsigned, float);
 void *__vec_new(int, int, int, void (*)(void));
 }
 
@@ -59,7 +59,7 @@ void BgField_LoadParts(BgField *bgField, const char *dir, int arg2)
                     fl |= 2;
                     add = 2;
                 }
-                objs[i] = FieldModel_New(path, cnt, fl, 0x110, 0.1f);
+                objs[i] = (Obj *)FieldModel_New(path, cnt, fl, 0x110, 0.1f);
                 Setup((objs[i])->model, 0x19);
                 Model_EnableClip((objs[i])->model);
                 (objs[i])->flags |= add;
@@ -99,13 +99,13 @@ void BgField_LoadParts(BgField *bgField, const char *dir, int arg2)
                     }
                 }
             } else if (strstr(nm, D_08A201D8)) {
-                objs[i] = FieldModel_New(path, cnt, fl, 0x10, 0.1f);
+                objs[i] = (Obj *)FieldModel_New(path, cnt, fl, 0x10, 0.1f);
                 Setup((objs[i])->model, 0xFF);
                 (objs[i])->flags |= 1;
                 (objs[i])->category = 2;
                 strcpy((objs[i])->name, nm);
             } else {
-                objs[i] = FieldModel_New(path, cnt, fl, 0, 0.1f);
+                objs[i] = (Obj *)FieldModel_New(path, cnt, fl, 0, 0.1f);
                 strcpy((objs[i])->name, nm);
             }
             Obj *object = objs[i];

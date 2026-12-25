@@ -1,4 +1,6 @@
 #include "game/vec.h"
+#include "game/effect_context_funcs.h"
+#include "game/mat4_funcs.h"
 #include "game/particle.h"
 #include "game/effect_texture.h"
 #include "game/effect_texture_funcs.h"
@@ -52,16 +54,6 @@ struct Node {
 };
 
 extern "C" {
-Sys *EffectContext_GetEffect(void);
-void Mat4_TransformPoint(Vec3 *, const Vec3 *, const Mat44A *);
-void Mat4_TransformDir(Vec3 *, const Vec3 *, const Mat44A *);
-Mat44A *EffectContext_GetInverseView(void);
-Mat44A *EffectContext_GetWorldView(void);
-Mat44A *EffectContext_GetRotX(void);
-Mat44A *EffectContext_GetRotY(void);
-void Mat4_ScaleRow0(Mat44A *, const Mat44A *, float);
-void Mat4_ScaleRow1(Mat44A *, const Mat44A *, float);
-void Mat4_ScaleRow2(Mat44A *, const Mat44A *, float);
 void EffectModel_SetFlag(Model *, unsigned char);
 void EffectModel_SetAlpha(Model *, float);
 void EffectModel_SetColor(Model *, int);
@@ -72,9 +64,9 @@ void EffectModel_SetPosition(Model *, Vec3 *);
 void EffectModel_UpdateMatrix(Model *);
 }
 #define SCALE()                                                                                                        \
-    Mat4_ScaleRow0(&m, &m, scl.x);                                                                                     \
-    Mat4_ScaleRow1(&m, &m, scl.y);                                                                                     \
-    Mat4_ScaleRow2(&m, &m, scl.z)
+    Mat4_ScaleRow0((Mat4 *)(&m), (&m), scl.x);                                                                         \
+    Mat4_ScaleRow1((Mat4 *)(&m), (&m), scl.y);                                                                         \
+    Mat4_ScaleRow2((Mat4 *)(&m), (&m), scl.z)
 #define MOVING() ((sys->flags & 1) || (sys->flags & 2) || (sys->flags & 4) || (sys->flags & 0x20))
 #define APPLY(M)                                                                                                       \
     if (cam)                                                                                                           \
@@ -139,7 +131,7 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
         Vfpu_Vec3Set(&pos, 0.0f, 0.0f, 0.0f);
         Vfpu_Vec3Set(&scl, 1.0f, 1.0f, 1.0f);
         Vfpu_Vec3Set(&ofs, 1.0f, 1.0f, 1.0f);
-        Sys *sys = EffectContext_GetEffect();
+        Sys *sys = (Sys *)EffectContext_GetEffect();
         Vec3 *scale = &particle->scale;
         Vec3 *oofs = &particle->offset;
         Vfpu_Mat4Identity(&m);
@@ -180,7 +172,7 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
                 } else if (((Cfg *)&g_EffectRenderContext)->follow == 2) {
                     Mat44A t;
                     EffectCamera_GetBasis((Mat44 *)&t);
-                    Mat4_TransformPoint(&pos, &pos, &t);
+                    Mat4_TransformPoint((float *)(&pos), (float *)(&pos), (float *)(&t));
                     Vfpu_Mat4Copy(&a, &t);
                     par = &a;
                 }
@@ -194,7 +186,7 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
                     } else if (((Cfg *)&g_EffectRenderContext)->follow == 2) {
                         Mat44A t;
                         Model_GetRotation((char **)sys->bones, &t);
-                        Mat4_TransformPoint(&pos, &pos, &t);
+                        Mat4_TransformPoint((float *)(&pos), (float *)(&pos), (float *)(&t));
                         Vfpu_Mat4Copy(&a, &t);
                         par = &a;
                     }
@@ -213,7 +205,7 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
                         Vfpu_Mat4Copy(&a, &t);
                         par = &a;
                         a.m[3][1] = 0.0f;
-                        Mat4_TransformPoint(&pos, &pos, &a);
+                        Mat4_TransformPoint((float *)(&pos), (float *)(&pos), (float *)(&a));
                     }
                 }
                 break;
@@ -228,7 +220,7 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
                         } else if (((Cfg *)&g_EffectRenderContext)->follow == 2) {
                             Mat44A t;
                             Bone_LoadRotation(&t, (int)sys->bones, ((Cfg *)&g_EffectRenderContext)->kind - 26);
-                            Mat4_TransformPoint(&pos, &pos, &t);
+                            Mat4_TransformPoint((float *)(&pos), (float *)(&pos), (float *)(&t));
                             Vfpu_Mat4Copy(&a, &t);
                             par = &a;
                         }
@@ -276,9 +268,9 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
         case 1:
             if (MOVING() && !linked && !((Cfg *)&g_EffectRenderContext)->noScale) {
                 if (rel)
-                    Mat4_TransformPoint(&pos, &pos, &sys->world);
+                    Mat4_TransformPoint((float *)(&pos), (float *)(&pos), (float *)(&sys->world));
                 else
-                    Mat4_TransformPoint(&pos, &pos, &sys->view);
+                    Mat4_TransformPoint((float *)(&pos), (float *)(&pos), (float *)(&sys->view));
             }
             Vfpu_Mat4Translate(out, out, &pos);
             return r;
@@ -306,23 +298,23 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
         switch (space) {
         case 0:
         case 1:
-            cam = EffectContext_GetInverseView();
+            cam = (Mat44A *)EffectContext_GetInverseView();
             break;
         case 2:
         case 3:
-            cam = EffectContext_GetWorldView();
+            cam = (Mat44A *)EffectContext_GetWorldView();
             break;
         case 4:
             if (rel && !((Cfg *)&g_EffectRenderContext)->noScale)
                 Vfpu_Vec3Mul(&scl, &scl, &sys->scale);
             break;
         case 5:
-            post = EffectContext_GetRotX();
+            post = (Mat44A *)EffectContext_GetRotX();
             if (rel && !((Cfg *)&g_EffectRenderContext)->noScale)
                 Vfpu_Vec3Mul(&scl, &scl, &sys->scale);
             break;
         case 6:
-            post = EffectContext_GetRotY();
+            post = (Mat44A *)EffectContext_GetRotY();
             if (rel && !((Cfg *)&g_EffectRenderContext)->noScale)
                 Vfpu_Vec3Mul(&scl, &scl, &sys->scale);
             break;
@@ -342,9 +334,9 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
                         t.y = scale->y;
                         t.z = scale->z;
                         Vfpu_Vec3Mul(&ofs, oofs, &t);
-                        Mat4_TransformDir(&ofs, &ofs, ((Mat44A *)&particle->matrix));
+                        Mat4_TransformDir((float *)(&ofs), (float *)(&ofs), (float *)((Mat44A *)&particle->matrix));
                     } else {
-                        Mat4_TransformDir(&ofs, oofs, ((Mat44A *)&particle->matrix));
+                        Mat4_TransformDir((float *)(&ofs), (float *)oofs, (float *)((Mat44A *)&particle->matrix));
                     }
                     Vfpu_Vec3Add(&pos, &pos, &ofs);
                     SCALE();
@@ -363,9 +355,9 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
                         t.y = scale->y;
                         t.z = scale->z;
                         Vfpu_Vec3Mul(&ofs, oofs, &t);
-                        Mat4_TransformDir(&ofs, &ofs, ((Mat44A *)&particle->matrix));
+                        Mat4_TransformDir((float *)(&ofs), (float *)(&ofs), (float *)((Mat44A *)&particle->matrix));
                     } else {
-                        Mat4_TransformDir(&ofs, oofs, ((Mat44A *)&particle->matrix));
+                        Mat4_TransformDir((float *)(&ofs), (float *)oofs, (float *)((Mat44A *)&particle->matrix));
                     }
                 }
                 SCALE();
@@ -428,7 +420,7 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
     if ((particle->flags & 0x20) && out)
         CopyMat(out, ((Mat44A *)&particle->matrix));
     if (((Model *)particle->model) && ((Cfg *)&g_EffectRenderContext)->mode == 2) {
-        if ((EffectContext_GetEffect()->flags & 0x2000) || EffectSystem_IsPaused())
+        if ((((Sys *)EffectContext_GetEffect())->flags & 0x2000) || EffectSystem_IsPaused())
             EffectModel_SetFlag(((Model *)particle->model), 1);
         else
             EffectModel_SetFlag(((Model *)particle->model), 0);

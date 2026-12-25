@@ -1,13 +1,8 @@
 #include "game/area_shape.h"
 #include "game/area_shape_funcs.h"
+#include "game/area_trigger_funcs.h"
 #include "game/field_trigger_funcs.h"
 #include "game/field_trigger_globals.h"
-
-extern "C" {
-extern int AreaTrigger_Reset();
-extern int AreaTrigger_ClearCurrent();
-extern int AreaTrigger_SetZone(int);
-}
 
 void FieldTrigger_Init(void)
 {

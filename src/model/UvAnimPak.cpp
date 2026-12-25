@@ -56,28 +56,28 @@ inline Elem *NewPool(int c)
 
 void *UvAnimPak_Load(const char *name, unsigned char pooled)
 {
-    Res *r;
+    Res *pak;
     if (pooled) {
-        r = new (1) Res;
-        r->file = PackFile_Load(name, 0, 0, -1, 0, 0, pooled);
-        r->count = PackFile_GetCount((ObjFilePack *)r->file);
-        r->anims = NewPool(r->count);
+        pak = new (1) Res;
+        pak->file = PackFile_Load(name, 0, 0, -1, 0, 0, pooled);
+        pak->count = PackFile_GetCount((ObjFilePack *)pak->file);
+        pak->anims = NewPool(pak->count);
     } else {
-        r = new Res;
-        r->file = PackFile_Load(name, 0, 0, -1, 0, 0, 0);
-        r->count = PackFile_GetCount((ObjFilePack *)r->file);
-        r->anims = (Elem *)func_089884F8(
-            r->count, sizeof(Elem), UvAnimData_Ctor, 0, (void *(*)(unsigned int))CharaModelPak_ArrayNew, 0, 0);
+        pak = new Res;
+        pak->file = PackFile_Load(name, 0, 0, -1, 0, 0, 0);
+        pak->count = PackFile_GetCount((ObjFilePack *)pak->file);
+        pak->anims = (Elem *)func_089884F8(
+            pak->count, sizeof(Elem), UvAnimData_Ctor, 0, (void *(*)(unsigned int))CharaModelPak_ArrayNew, 0, 0);
     }
-    for (int i = 0; i < r->count; i++) {
-        Elem *d = &r->anims[i];
-        d->data = PackFile_GetData((ObjFilePack *)r->file, i);
-        UvAnimData_Relocate((UvAnimData *)&r->anims[i]);
-        Elem *e = &r->anims[i];
-        e->id = atoi(PackFile_GetName((ObjFilePack *)r->file, i));
+    for (int i = 0; i < pak->count; i++) {
+        Elem *d = &pak->anims[i];
+        d->data = PackFile_GetData((ObjFilePack *)pak->file, i);
+        UvAnimData_Relocate((UvAnimData *)&pak->anims[i]);
+        Elem *e = &pak->anims[i];
+        e->id = atoi(PackFile_GetName((ObjFilePack *)pak->file, i));
     }
-    r->refCount = 1;
-    return r;
+    pak->refCount = 1;
+    return pak;
 }
 
 struct El {
@@ -124,20 +124,20 @@ struct T {
     int count;
 };
 
-int UvAnimPak_Play(void *t, Model *model, int id, float f)
+int UvAnimPak_Play(void *pak, Model *model, int id, float time)
 {
-    E *e = 0;
-    if ((T *)t) {
+    E *found = 0;
+    if ((T *)pak) {
         int i;
-        for (i = 0; i < ((T *)t)->count; i++) {
-            E *q = &((T *)t)->anims[i];
-            if (q->id2 == id) {
-                e = q;
+        for (i = 0; i < ((T *)pak)->count; i++) {
+            E *entry = &((T *)pak)->anims[i];
+            if (entry->id2 == id) {
+                found = entry;
                 break;
             }
         }
     }
-    model->uvTime = f;
-    Model_SetUvAnim(model, (int *)e);
+    model->uvTime = time;
+    Model_SetUvAnim(model, (int *)found);
     return 1;
 }

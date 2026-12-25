@@ -1,6 +1,7 @@
 #include "game/vec.h"
 #include "game/game_camera.h"
 #include "game/actor_funcs.h"
+#include "game/game_camera_funcs.h"
 #include "game/game_flags.h"
 #include "game/field_scene_funcs.h"
 #include "game/camera_globals.h"
@@ -11,9 +12,6 @@ extern struct {
     int pauseMode;
     int flags;
 } g_GameState;
-
-void GameCamera_SetFov(float, GameCamera *);
-void GameCamera_SetRoll(GameCamera *, float);
 
 void FieldScene_ResetCamera(FieldScene *obj)
 {
@@ -26,12 +24,12 @@ void FieldScene_ResetCamera(FieldScene *obj)
         g_Camera->smoothDistance = g_Camera->distance = g_CameraParams->dungeonDistance;
         g_Camera->eyeHeight = g_CameraParams->dungeonEyeHeight;
         g_Camera->targetHeight = g_CameraParams->dungeonTargetHeight;
-        GameCamera_SetFov(g_CameraParams->dungeonFov * 0.017453292f, g_Camera);
+        GameCamera_SetFov(g_Camera, g_CameraParams->dungeonFov * 0.017453292f);
     } else {
         g_Camera->smoothDistance = g_Camera->distance = g_CameraParams->fieldDistance;
         g_Camera->eyeHeight = g_CameraParams->fieldEyeHeight;
         g_Camera->targetHeight = g_CameraParams->fieldTargetHeight;
-        GameCamera_SetFov(g_CameraParams->fieldFov * 0.017453292f, g_Camera);
+        GameCamera_SetFov(g_Camera, g_CameraParams->fieldFov * 0.017453292f);
     }
     g_Camera->actorKind = 0;
     g_Camera->flags |= 0x20;

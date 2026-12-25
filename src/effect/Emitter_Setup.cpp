@@ -1,5 +1,6 @@
 #include "game/vec.h"
 #include "game/effect.h"
+#include "game/effect_context_funcs.h"
 #include "game/emitter_entry.h"
 #include "game/emitter_shape_anim_funcs.h"
 #include "game/emitter_rate_anim_funcs.h"
@@ -42,7 +43,6 @@ typedef struct Emitter {
     int textureWrap, textureWrap2;
 } Emitter;
 
-Effect *EffectContext_GetEffect(void);
 unsigned PositionKeys_GetAttachKind(char *);
 float sqrtf(float);
 
@@ -71,7 +71,7 @@ int Emitter_Setup(Emitter *o, char *base, EmitterEntry *entry, short id, unsigne
     int ret = 1;
     if (entry->dataOffset) {
         e = (Em *)(base + entry->dataOffset);
-        if (e->kind != 3 || EffectContext_GetEffect()->lights) {
+        if (e->kind != 3 || ((Effect *)EffectContext_GetEffect())->lights) {
             o->startTime = entry->startTime;
             o->endTime = entry->endTime;
             o->lastSpawnTime = 0.0f;

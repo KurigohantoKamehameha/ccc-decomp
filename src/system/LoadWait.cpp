@@ -3,14 +3,11 @@
 #include "game/load_wait_funcs.h"
 #include "game/load_wait_globals.h"
 #include "game/mem_funcs.h"
+#include "game/pak_funcs.h"
 #include "game/scenes.h"
 #include "game/task.h"
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
-
-extern "C" {
-extern int Pak_PendingCount();
-}
 
 bool LoadWait_Create(int *arg0)
 {

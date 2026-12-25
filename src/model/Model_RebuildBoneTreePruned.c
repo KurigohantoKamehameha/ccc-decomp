@@ -1,45 +1,42 @@
 #include "game/model_data.h"
+#include "game/model_funcs.h"
 
-struct ModelBone *Model_GetBoneById(void *, int);
-void Model_RebuildBone(void *, int);
-struct ModelBone *Model_GetBone(void *, void *);
-
-void Model_RebuildBoneTreePruned(void *m, int id, int *arr, int count)
+void Model_RebuildBoneTreePruned(void *model, int id, int *skipIds, int count)
 {
-    unsigned short skip, skip2;
-    struct ModelBone *bone, *s;
-    struct ModelBone *n = Model_GetBoneById(m, id);
-    if (!n)
+    unsigned short skipChild, skipSibling;
+    struct ModelBone *child, *sibling;
+    struct ModelBone *rootBone = Model_GetBoneById(model, id);
+    if (!rootBone)
         return;
-    Model_RebuildBone(m, n->id);
-    skip = 0;
-    bone = Model_GetBone(m, n->child);
-    if (!bone)
-        skip = 1;
-    if (arr && count && !skip) {
+    Model_RebuildBone(model, rootBone->id);
+    skipChild = 0;
+    child = Model_GetBone(model, rootBone->child);
+    if (!child)
+        skipChild = 1;
+    if (skipIds && count && !skipChild) {
         int i;
         for (i = 0; i < count; i++) {
-            if (arr[i] == bone->id) {
-                skip = 1;
+            if (skipIds[i] == child->id) {
+                skipChild = 1;
                 break;
             }
         }
     }
-    if (!skip)
-        Model_RebuildBoneTreePruned(m, bone->id, arr, count);
-    skip2 = 0;
-    s = Model_GetBone(m, n->nextSibling);
-    if (!s)
-        skip2 = 1;
-    if (arr && count && !skip2) {
+    if (!skipChild)
+        Model_RebuildBoneTreePruned(model, child->id, skipIds, count);
+    skipSibling = 0;
+    sibling = Model_GetBone(model, rootBone->nextSibling);
+    if (!sibling)
+        skipSibling = 1;
+    if (skipIds && count && !skipSibling) {
         int i;
         for (i = 0; i < count; i++) {
-            if (arr[i] == s->id) {
-                skip2 = 1;
+            if (skipIds[i] == sibling->id) {
+                skipSibling = 1;
                 break;
             }
         }
     }
-    if (!skip2)
-        Model_RebuildBoneTreePruned(m, s->id, arr, count);
+    if (!skipSibling)
+        Model_RebuildBoneTreePruned(model, sibling->id, skipIds, count);
 }

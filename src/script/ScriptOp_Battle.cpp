@@ -21,51 +21,51 @@ int *ScriptOp_Battle(Script *script)
     int *a;
     int *c;
     unsigned char flags[4];
-    int r;
+    int result;
     Battle *battle = Battle_Get();
     if (!battle)
         return script->pc;
     switch ((script->pc[0] >> 8) & 0xFF) {
     case 0:
-        r = Battle_Load((BattleView *)battle);
-        script->res = r;
-        script->res2 = r;
+        result = Battle_Load((BattleView *)battle);
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 1:
-        r = Battle_BeginVsPhase(battle);
-        script->res = r;
-        script->res2 = r;
+        result = Battle_BeginVsPhase(battle);
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 3:
-        r = Battle_UpdateCmdInput(battle);
-        script->res = r;
-        script->res2 = r;
+        result = Battle_UpdateCmdInput(battle);
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 4:
-        r = Battle_UpdateAction(battle);
-        script->res = r;
-        script->res2 = r;
+        result = Battle_UpdateAction(battle);
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 5:
-        r = Battle_UpdateDownPhase(battle);
-        script->res = r;
-        script->res2 = r;
+        result = Battle_UpdateDownPhase(battle);
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 6:
-        r = Battle_BeginPhase7(battle);
-        script->res = r;
-        script->res2 = r;
+        result = Battle_BeginPhase7(battle);
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 7:
-        r = Battle_UpdateResultPhase(battle);
-        script->res = r;
-        script->res2 = r;
+        result = Battle_UpdateResultPhase(battle);
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 10:
@@ -82,14 +82,14 @@ int *ScriptOp_Battle(Script *script)
         break;
     case 15:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        r = Battle_BeginPhase2(battle, (unsigned char)(*a != 0));
-        script->res = r;
-        script->res2 = r;
+        result = Battle_BeginPhase2(battle, (unsigned char)(*a != 0));
+        script->res = result;
+        script->res2 = result;
         break;
     case 16:
-        r = Battle_BeginPhase3(battle);
-        script->res = r;
-        script->res2 = r;
+        result = Battle_BeginPhase3(battle);
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 17:
@@ -123,27 +123,27 @@ int *ScriptOp_Battle(Script *script)
         script->pc += 1;
         break;
     case 24:
-        r = Battle_SetReturnSpeed(battle);
-        script->res = r;
-        script->res2 = r;
+        result = Battle_SetReturnSpeed(battle);
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 25:
-        r = Battle_UpdateReturn(battle);
-        script->res = r;
-        script->res2 = r;
+        result = Battle_UpdateReturn(battle);
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 26:
-        r = Battle_IsMainPair(battle);
-        script->res = r;
-        script->res2 = r;
+        result = Battle_IsMainPair(battle);
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 27:
-        r = Battle_HasDeadUnit(battle);
-        script->res = r;
-        script->res2 = r;
+        result = Battle_HasDeadUnit(battle);
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 28:
@@ -199,15 +199,15 @@ int *ScriptOp_Battle(Script *script)
         script->pc += 1;
         break;
     case 39:
-        r = Battle_IsPlayerHouguDone(battle);
-        script->res = r;
-        script->res2 = r;
+        result = Battle_IsPlayerHouguDone(battle);
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 40:
-        r = Battle_PlayerCanUseHougu(battle);
-        script->res = r;
-        script->res2 = r;
+        result = Battle_PlayerCanUseHougu(battle);
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 41:
@@ -238,9 +238,9 @@ int *ScriptOp_Battle(Script *script)
         script->pc += 1;
         break;
     case 47:
-        r = Battle_IsKind27LastTurn(battle);
-        script->res = r;
-        script->res2 = r;
+        result = Battle_IsKind27LastTurn(battle);
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 48:
@@ -248,9 +248,9 @@ int *ScriptOp_Battle(Script *script)
         script->pc += 1;
         break;
     case 49:
-        r = Battle_UpdateFoeAction(battle);
-        script->res = r;
-        script->res2 = r;
+        result = Battle_UpdateFoeAction(battle);
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 50:
@@ -334,16 +334,16 @@ int *ScriptOp_Battle(Script *script)
     case 112: {
         int i = script->pc[1];
         int arg = script->pc[2];
-        void *u;
+        void *unit;
         if (i < 0 || i > 3)
-            u = 0;
+            unit = 0;
         else {
             void **t = (void **)battle->units;
             t += i;
-            u = *t;
+            unit = *t;
         }
-        if (u)
-            BattleUnit_StartAction((BattleUnit *)u, arg);
+        if (unit)
+            BattleUnit_StartAction((BattleUnit *)unit, arg);
         script->pc += 3;
     } break;
     case 113:
@@ -355,9 +355,9 @@ int *ScriptOp_Battle(Script *script)
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
         break;
     case 115:
-        r = Battle_IsAutoBattle();
-        script->res = r;
-        script->res2 = r;
+        result = Battle_IsAutoBattle();
+        script->res = result;
+        script->res2 = result;
         script->pc += 1;
         break;
     case 116: {

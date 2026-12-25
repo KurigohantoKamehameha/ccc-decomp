@@ -1,4 +1,5 @@
 #include "game/particle.h"
+#include "game/effect_context_funcs.h"
 #include "game/effect_render.h"
 #include "game/emitter_funcs.h"
 #include "game/offset_keys_funcs.h"
@@ -34,7 +35,6 @@ struct Res {
     char pad92[0x9E];
     char color[1];
 };
-struct Res *EffectContext_GetEffect(void);
 
 static __inline int HasFlag(struct Res *res)
 {
@@ -70,7 +70,8 @@ void Emitter_PrepareDraw(Emitter *a0, void *a1)
         effectRenderContext->ofsScale = 0;
     }
     effectRenderContext->forceVisible = ((((Obj *)a0)->flags & 8) || ((Obj *)a0)->kind == 5) ? 1 : 0;
-    effectRenderContext->color = HasFlag(EffectContext_GetEffect()) ? EffectContext_GetEffect()->color : 0;
+    effectRenderContext->color =
+        HasFlag((Res *)EffectContext_GetEffect()) ? ((Res *)EffectContext_GetEffect())->color : 0;
     ((Obj *)a0)->quadCount = 0;
     particle = ParticleList_First((ParticleList *)(((Obj *)a0)->particles));
     while (particle) {

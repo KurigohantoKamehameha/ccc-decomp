@@ -1,21 +1,21 @@
 #include "game/anim_arc_header_funcs.h"
 #include "game/mem_funcs.h"
 
-int *AnimArcHeader_Ctor(int *p)
+int *AnimArcHeader_Ctor(int *header)
 {
-    p[0] = 0;
-    p[1] = 0;
-    p[2] = 4;
-    p[3] = 0;
-    p[4] = 0x20;
-    p[5] = 0;
-    p[6] = 0;
-    p[7] = 0;
-    return p;
+    header[0] = 0;
+    header[1] = 0;
+    header[2] = 4;
+    header[3] = 0;
+    header[4] = 0x20;
+    header[5] = 0;
+    header[6] = 0;
+    header[7] = 0;
+    return header;
 }
 
-void AnimArcHeader_Dtor(void *p, int flag)
+void AnimArcHeader_Dtor(void *header, int flag)
 {
-    if (p && (flag & 1))
-        Mem_Free(p);
+    if (header && (flag & 1))
+        Mem_Free(header);
 }

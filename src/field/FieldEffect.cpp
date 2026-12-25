@@ -1,5 +1,6 @@
 #include "game/actor.h"
 #include "game/actor_funcs.h"
+#include "game/camera_funcs.h"
 #include "game/camera_globals.h"
 #include "game/effect.h"
 #include "game/effect_context_funcs.h"
@@ -30,7 +31,6 @@ extern "C" {
 extern int EffectBone_FollowActor(int, int);
 extern int EffectBone_Follow(int, int);
 extern int EffectBone_Place(int, int);
-int Camera_TestSphere(void *, Vec3 *, float);
 }
 
 int FieldEffect_PlaceOnBone(Effect *effect, int arg1)
@@ -469,7 +469,7 @@ int FieldEffect_UpdateFadeRange(Effect *effect, void *arg)
     col.z = 1.0f;
     col.w = alpha;
     (*(Vec4A *)&effect->color) = col;
-    if (alpha == 0.0f || !Camera_TestSphere(&g_Camera->camera.dirty, &effect->position, range->radius)) {
+    if (alpha == 0.0f || !Camera_TestSphere((Camera *)(&g_Camera->camera.dirty), (&effect->position), range->radius)) {
         effect->drawCallback = (void *)FieldEffect_IsVisible;
         ret = 0;
     } else {

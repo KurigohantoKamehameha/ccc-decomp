@@ -83,23 +83,23 @@ int *ScriptOp_Effect(Script *script)
         script->pc += 1;
         break;
     case 7: {
-        void *ac;
+        void *actor;
         int *p;
-        int n;
+        int len;
         script->pc = Script_ReadOpOperand(script, pc, &a);
         script->res = 0;
         script->res2 = 0;
-        ac = Actor_FindByName((const char *)script->pc);
-        if (ac) {
+        actor = Actor_FindByName((const char *)script->pc);
+        if (actor) {
             EffectView *effect = (EffectView *)EffectSystem_CreateWithCallback(*a, 1, (unsigned char *)FieldEffect_Add);
             if (effect) {
                 Effect_ApplySpawnParams(effect);
                 if (*a == 0x11F4000) {
                     effect->updateCallback = (void *)FieldEffect_FollowActorAlways;
-                    effect->updateArg = ac;
+                    effect->updateArg = actor;
                 } else {
                     effect->updateCallback = (void *)FieldEffect_FollowActor;
-                    effect->updateArg = ac;
+                    effect->updateArg = actor;
                 }
             }
             script->res = (int)effect;
@@ -109,26 +109,26 @@ int *ScriptOp_Effect(Script *script)
         break;
     }
     case 8: {
-        void *ac;
+        void *actor;
         script->pc = Script_ReadOpOperands2(script, pc, &a, &b);
         script->res = 0;
         script->res2 = 0;
-        ac = 0;
+        actor = 0;
         if (*b) {
             if (g_ScriptContext.actor)
-                ac = g_ScriptContext.actor->partner;
+                actor = g_ScriptContext.actor->partner;
         } else
-            ac = g_ScriptContext.actor;
-        if (ac) {
+            actor = g_ScriptContext.actor;
+        if (actor) {
             EffectView *effect = (EffectView *)EffectSystem_CreateWithCallback(*a, 1, (unsigned char *)FieldEffect_Add);
             if (effect) {
                 Effect_ApplySpawnParams(effect);
                 if (*a == 0x11F4000) {
                     effect->updateCallback = (void *)FieldEffect_FollowActorAlways;
-                    effect->updateArg = ac;
+                    effect->updateArg = actor;
                 } else {
                     effect->updateCallback = (void *)FieldEffect_FollowActor;
-                    effect->updateArg = ac;
+                    effect->updateArg = actor;
                 }
             }
             script->res = (int)effect;
@@ -224,11 +224,11 @@ int *ScriptOp_Effect(Script *script)
     case 18: {
         int x = script->pc[1];
         int y = script->pc[2];
-        int z = script->pc[3];
+        int zero = script->pc[3];
         script->res = 0;
         script->res2 = 0;
         if (g_ScriptContext.actor) {
-            EffectView *effect = (EffectView *)FieldEffect_Attach(g_ScriptContext.actor, x, y, z, -1.0f);
+            EffectView *effect = (EffectView *)FieldEffect_Attach(g_ScriptContext.actor, x, y, zero, -1.0f);
             if (effect) {
                 Effect_ApplySpawnParams(effect);
             }
@@ -256,11 +256,11 @@ int *ScriptOp_Effect(Script *script)
                 g_ScriptContext.effectPosition.y = q.y + F(1);
                 g_ScriptContext.effectPosition.z = q.z + F(2);
             } else {
-                Vec3WA z;
-                z.x = 0.0f;
-                z.y = 0.0f;
-                z.z = 0.0f;
-                g_ScriptContext.effectPosition = z;
+                Vec3WA zero;
+                zero.x = 0.0f;
+                zero.y = 0.0f;
+                zero.z = 0.0f;
+                g_ScriptContext.effectPosition = zero;
             }
             g_ScriptContext.effectFlags |= 1;
             break;
@@ -270,11 +270,11 @@ int *ScriptOp_Effect(Script *script)
                 g_ScriptContext.effectPosition.y = g_ScriptContext.object->position.y + F(1);
                 g_ScriptContext.effectPosition.z = g_ScriptContext.object->position.z + F(2);
             } else {
-                Vec3WA z;
-                z.x = 0.0f;
-                z.y = 0.0f;
-                z.z = 0.0f;
-                g_ScriptContext.effectPosition = z;
+                Vec3WA zero;
+                zero.x = 0.0f;
+                zero.y = 0.0f;
+                zero.z = 0.0f;
+                g_ScriptContext.effectPosition = zero;
             }
             g_ScriptContext.effectFlags |= 1;
             break;
@@ -286,11 +286,11 @@ int *ScriptOp_Effect(Script *script)
                 g_ScriptContext.effectPosition.y = m.position.y;
                 g_ScriptContext.effectPosition.z = m.position.z;
             } else {
-                Vec3WA z;
-                z.x = 0.0f;
-                z.y = 0.0f;
-                z.z = 0.0f;
-                g_ScriptContext.effectPosition = z;
+                Vec3WA zero;
+                zero.x = 0.0f;
+                zero.y = 0.0f;
+                zero.z = 0.0f;
+                g_ScriptContext.effectPosition = zero;
             }
             g_ScriptContext.effectFlags |= 1;
             break;
@@ -313,26 +313,26 @@ int *ScriptOp_Effect(Script *script)
                 if (hit)
                     g_ScriptContext.effectPosition.y = out.y;
             } else {
-                Vec3WA z;
-                z.x = 0.0f;
-                z.y = 0.0f;
-                z.z = 0.0f;
-                g_ScriptContext.effectPosition = z;
+                Vec3WA zero;
+                zero.x = 0.0f;
+                zero.y = 0.0f;
+                zero.z = 0.0f;
+                g_ScriptContext.effectPosition = zero;
             }
             g_ScriptContext.effectFlags |= 1;
             break;
         case 5:
             if (g_ScriptContext.actor) {
                 Vec4A t;
-                Vec4A sc;
-                Vec4A *psc = &sc;
+                Vec4A scale;
+                Vec4A *psc = &scale;
                 Model_GetWorldMatrixById(&g_ScriptContext.actor->model, *b, &g_ScriptContext.effectMatrix);
                 t = g_ScriptContext.effectMatrix.position;
-                sc.x = 100.0f;
-                sc.y = 100.0f;
-                sc.z = 100.0f;
-                sc.w = 100.0f;
-                Scale(&g_ScriptContext.effectMatrix, &sc);
+                scale.x = 100.0f;
+                scale.y = 100.0f;
+                scale.z = 100.0f;
+                scale.w = 100.0f;
+                Scale(&g_ScriptContext.effectMatrix, &scale);
                 g_ScriptContext.effectMatrix.position = t;
             } else {
                 Vfpu_Mat4Identity(&g_ScriptContext.effectMatrix);
@@ -361,11 +361,11 @@ int *ScriptOp_Effect(Script *script)
                 g_ScriptContext.effectPosition.y = m.position.y;
                 g_ScriptContext.effectPosition.z = m.position.z;
             } else {
-                Vec3WA z;
-                z.x = 0.0f;
-                z.y = 0.0f;
-                z.z = 0.0f;
-                g_ScriptContext.effectPosition = z;
+                Vec3WA zero;
+                zero.x = 0.0f;
+                zero.y = 0.0f;
+                zero.z = 0.0f;
+                g_ScriptContext.effectPosition = zero;
             }
             g_ScriptContext.effectFlags |= 1;
             break;
@@ -434,7 +434,7 @@ int *ScriptOp_Effect(Script *script)
             if (g_ScriptContext.actor && g_ScriptContext.actor->nearestTarget) {
                 Vec3WA p;
                 Vec3WA t;
-                Vec3WA sc;
+                Vec3WA scale;
                 Vec3WA *pt = &t;
                 Sub(t, g_ScriptContext.actor->nearestTarget->position, g_ScriptContext.actor->position);
                 p = t;
@@ -442,8 +442,8 @@ int *ScriptOp_Effect(Script *script)
                 p = t;
                 {
                     Vec3WA *pos = &g_ScriptContext.actor->position;
-                    Scale(sc, p, F(0));
-                    Add(t, *pos, sc);
+                    Scale(scale, p, F(0));
+                    Add(t, *pos, scale);
                 }
                 g_ScriptContext.effectPosition = t;
                 g_ScriptContext.effectPosition.y += F(1);
@@ -451,12 +451,12 @@ int *ScriptOp_Effect(Script *script)
                 break;
             }
             {
-                float ang = Actor_GetYaw(g_ScriptContext.actor);
+                float yaw = Actor_GetYaw(g_ScriptContext.actor);
                 float px = g_ScriptContext.actor->position.x;
-                g_ScriptContext.effectPosition.x = px + sinf(ang) * F(0);
+                g_ScriptContext.effectPosition.x = px + sinf(yaw) * F(0);
                 g_ScriptContext.effectPosition.y = g_ScriptContext.actor->position.y + F(1);
                 float pz = g_ScriptContext.actor->position.z;
-                float cs = cosf(ang);
+                float cs = cosf(yaw);
                 g_ScriptContext.effectPosition.z = pz + cs * F(0);
                 g_ScriptContext.effectFlags |= 1;
             }
@@ -474,16 +474,16 @@ int *ScriptOp_Effect(Script *script)
             break;
         case 1:
             if (g_ScriptContext.actor) {
-                float ang = Actor_GetYaw(g_ScriptContext.actor);
+                float yaw = Actor_GetYaw(g_ScriptContext.actor);
                 g_ScriptContext.effectRotation.x = F(0) * 0.017453292f;
-                g_ScriptContext.effectRotation.y = F(1) * 0.017453292f + ang;
+                g_ScriptContext.effectRotation.y = F(1) * 0.017453292f + yaw;
                 g_ScriptContext.effectRotation.z = F(2) * 0.017453292f;
             } else {
-                Vec3WA z;
-                z.x = 0.0f;
-                z.y = 0.0f;
-                z.z = 0.0f;
-                g_ScriptContext.effectRotation = z;
+                Vec3WA zero;
+                zero.x = 0.0f;
+                zero.y = 0.0f;
+                zero.z = 0.0f;
+                g_ScriptContext.effectRotation = zero;
             }
             break;
         case 2:
@@ -501,15 +501,15 @@ int *ScriptOp_Effect(Script *script)
         script->pc += 3;
         break;
     case 102: {
-        void *ac = Actor_FindByName((const char *)(script->pc + 1));
+        void *actor = Actor_FindByName((const char *)(script->pc + 1));
         int *p = script->pc;
-        int n = strlen((const char *)(p + 1)) + 1;
-        script->pc = AFTER_STRING(p, n, 1);
-        if (ac) {
+        int len = strlen((const char *)(p + 1)) + 1;
+        script->pc = AFTER_STRING(p, len, 1);
+        if (actor) {
             g_ScriptContext.effectFlags &= ~3;
-            g_ScriptContext.effectPosition.x = ((Actor *)ac)->position.x + F(0);
-            g_ScriptContext.effectPosition.y = ((Actor *)ac)->position.y + F(1);
-            g_ScriptContext.effectPosition.z = ((Actor *)ac)->position.z + F(2);
+            g_ScriptContext.effectPosition.x = ((Actor *)actor)->position.x + F(0);
+            g_ScriptContext.effectPosition.y = ((Actor *)actor)->position.y + F(1);
+            g_ScriptContext.effectPosition.z = ((Actor *)actor)->position.z + F(2);
             g_ScriptContext.effectFlags |= 1;
         }
         script->pc += 3;
@@ -518,7 +518,7 @@ int *ScriptOp_Effect(Script *script)
     case 103: {
         FieldObj *fieldObj;
         int *p;
-        int n;
+        int len;
         script->pc = Script_ReadOpOperand(script, pc, &a);
         fieldObj = FieldObj_FindByName((const char *)script->pc, *a);
         SkipString(script);
@@ -621,8 +621,8 @@ int *ScriptOp_Effect(Script *script)
     }
     case 111: {
         int *name = pc + 1;
-        int n = strlen(script->str + 4) + 1;
-        script->pc = AFTER_STRING(pc, n, 1);
+        int len = strlen(script->str + 4) + 1;
+        script->pc = AFTER_STRING(pc, len, 1);
         FieldEffect_DeleteFirstByActor((const char *)name, script->pc[0]);
         script->pc += 1;
         break;

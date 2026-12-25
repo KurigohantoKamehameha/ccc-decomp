@@ -21,6 +21,7 @@
 #include "game/field_scene_globals.h"
 #include "game/file_funcs.h"
 #include "game/flag_funcs.h"
+#include "game/game_camera_funcs.h"
 #include "game/game_state_funcs.h"
 #include "game/level_globals.h"
 #include "game/libc_funcs.h"
@@ -68,7 +69,6 @@ extern char D_08A20238[1];
 extern char D_08A20250[1];
 extern char D_08A2026C[1];
 extern char D_08A21198[];
-extern void GameCamera_StartShakeEx(void *, int, int, float, float, float, float, float, float);
 }
 
 void Field_ResetSceneFlags(void)

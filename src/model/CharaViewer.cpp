@@ -30,19 +30,19 @@ CharaViewer *CharaViewer_Ctor(CharaViewer *charaViewer)
     return charaViewer;
 }
 
-void CharaViewer_Dtor(CharaViewer *charaViewer, int f)
+void CharaViewer_Dtor(CharaViewer *charaViewer, int flags)
 {
     if (charaViewer) {
         charaViewer->vtable = CharaViewer_vtable;
         Task_Dtor((Task *)charaViewer, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(charaViewer);
     }
 }
 
-void CharaViewer_SetActive(CharaViewer *charaViewer, unsigned char x)
+void CharaViewer_SetActive(CharaViewer *charaViewer, unsigned char active)
 {
-    charaViewer->active = x;
+    charaViewer->active = active;
 }
 
 struct ViewerActor {

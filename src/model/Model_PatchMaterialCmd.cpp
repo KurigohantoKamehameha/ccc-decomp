@@ -1,4 +1,5 @@
 #include "game/model_parts.h"
+#include "game/material_anim_funcs.h"
 #include "game/vec.h"
 #include "game/tex_ref.h"
 #include "game/model_data.h"
@@ -45,7 +46,6 @@ unsigned int *TexRef_WriteImageCmds(TexRef *, unsigned int *, int);
 unsigned int *TexRef_WriteClutCmds(TexRef *, unsigned int *);
 void TexRef_SetTexture(TexRef *, int);
 int UvAnimData_GetMatrix(int, int, Mat44A *, float);
-int MaterialAnim_GetValue(int, ModelTexture *, int *, float);
 
 static inline unsigned int Fix(float f)
 {
@@ -67,41 +67,41 @@ static inline void SetBlend(Model *model, int idx, int a)
     }
 }
 
-int Model_PatchMaterialCmd(Model *o, unsigned int *p, int idx, unsigned char *fade)
+int Model_PatchMaterialCmd(Model *o, unsigned int *cmd, int idx, unsigned char *fade)
 {
     int ret = 0;
     ModelData *model = o->model;
     if (model && idx < model->materialCount && idx >= 0 && o->slots) {
-        Over *ov = 0;
+        Over *tween = 0;
         if (o->slots && ((Over *)o->slots[idx].tween)) {
-            ov = ((Over *)o->slots[idx].tween);
+            tween = ((Over *)o->slots[idx].tween);
         }
         ModelMaterial *material = &((ModelMaterial *)model->materials)[idx];
         if (o->colAnim) {
             float f = o->alpha / 255.0f;
-            unsigned int col = material->diffuse;
-            ColorAnim_WriteColor((ColorAnim *)o->colAnim, idx, &col, o->colTime);
-            if (ov) {
-                f *= ov->c.ch[3] / 255.0f;
+            unsigned int color = material->diffuse;
+            ColorAnim_WriteColor((ColorAnim *)o->colAnim, idx, &color, o->colTime);
+            if (tween) {
+                f *= tween->c.ch[3] / 255.0f;
             }
-            unsigned char a = (float)(col >> 24 & 0xFF) * f;
-            col = ((0xFF000000 | (col >> 16 & 0xFF) << 16) | (col >> 8 & 0xFF) << 8) | (col & 0xFF);
-            *p++ = GE(0x56, col);
-            *p++ = GE(0x55, col);
-            *p++ = GEI(0x58, col >> 24);
-            *p++ = GE(0x5C, RGBA(o->r, o->g, o->b, a));
-            *p++ = GEI(0x5D, a);
+            unsigned char a = (float)(color >> 24 & 0xFF) * f;
+            color = ((0xFF000000 | (color >> 16 & 0xFF) << 16) | (color >> 8 & 0xFF) << 8) | (color & 0xFF);
+            *cmd++ = GE(0x56, color);
+            *cmd++ = GE(0x55, color);
+            *cmd++ = GEI(0x58, color >> 24);
+            *cmd++ = GE(0x5C, RGBA(o->r, o->g, o->b, a));
+            *cmd++ = GEI(0x5D, a);
             SetBlend(o, idx, a);
             ret = 1;
-        } else if (ov) {
+        } else if (tween) {
             float f = o->alpha / 255.0f;
-            unsigned char a = ov->c.ch[3] * f;
-            unsigned int col = ov->c.color;
-            *p++ = GE(0x56, col);
-            *p++ = GE(0x55, col);
-            *p++ = GEI(0x58, col >> 24);
-            *p++ = GE(0x5C, RGBA(o->r, o->g, o->b, a));
-            *p++ = GEI(0x5D, a);
+            unsigned char a = tween->c.ch[3] * f;
+            unsigned int color = tween->c.color;
+            *cmd++ = GE(0x56, color);
+            *cmd++ = GE(0x55, color);
+            *cmd++ = GEI(0x58, color >> 24);
+            *cmd++ = GE(0x5C, RGBA(o->r, o->g, o->b, a));
+            *cmd++ = GEI(0x5D, a);
             SetBlend(o, idx, a);
             ret = 1;
         } else if (o->flags & 0xC0) {
@@ -110,32 +110,32 @@ int Model_PatchMaterialCmd(Model *o, unsigned int *p, int idx, unsigned char *fa
                 f *= *fade / 255.0f;
             }
             unsigned char a = (float)(material->diffuse >> 24 & 0xFF) * f;
-            *p++ = GE(0x56, material->diffuse);
-            *p++ = GE(0x55, material->specular);
-            *p++ = GEI(0x58, material->specular >> 24);
-            *p++ = GE(0x5C, RGBA(o->r, o->g, o->b, a));
-            *p++ = GEI(0x5D, a);
+            *cmd++ = GE(0x56, material->diffuse);
+            *cmd++ = GE(0x55, material->specular);
+            *cmd++ = GEI(0x58, material->specular >> 24);
+            *cmd++ = GE(0x5C, RGBA(o->r, o->g, o->b, a));
+            *cmd++ = GEI(0x5D, a);
             SetBlend(o, idx, a);
             ret = 1;
         } else {
-            p += 5;
+            cmd += 5;
         }
         if (o->uvAnim) {
-            Mat44A mt;
-            if (UvAnimData_GetMatrix(o->uvAnim, idx, &mt, o->uvTime)) {
-                *p++ = GEI(0x4A, Fix(-mt.m[3][0]));
-                *p++ = GEI(0x4B, Fix(mt.m[3][1]));
+            Mat44A uvMat;
+            if (UvAnimData_GetMatrix(o->uvAnim, idx, &uvMat, o->uvTime)) {
+                *cmd++ = GEI(0x4A, Fix(-uvMat.m[3][0]));
+                *cmd++ = GEI(0x4B, Fix(uvMat.m[3][1]));
                 ret = 1;
             } else {
-                p += 2;
+                cmd += 2;
             }
-        } else if (ov) {
-            *p++ = GEI(0x4A, Fix(-ov->u));
-            *p++ = GEI(0x4B, Fix(ov->v));
+        } else if (tween) {
+            *cmd++ = GEI(0x4A, Fix(-tween->u));
+            *cmd++ = GEI(0x4B, Fix(tween->v));
             ret = 1;
         } else {
-            *p++ = GEI(0x4A, Fix(0.0f));
-            *p++ = GEI(0x4B, Fix(0.0f));
+            *cmd++ = GEI(0x4A, Fix(0.0f));
+            *cmd++ = GEI(0x4B, Fix(0.0f));
         }
         int tex = material->texture;
         if (tex != -1) {
@@ -143,17 +143,17 @@ int Model_PatchMaterialCmd(Model *o, unsigned int *p, int idx, unsigned char *fa
                 int id;
                 model = o->model;
                 ModelTexture *nm = &((ModelTexture *)model->textures)[tex];
-                float tm = o->texTime;
+                float texTime = o->texTime;
                 id = 0;
-                if (MaterialAnim_GetValue(o->texAnim, nm, &id, tm)) {
+                if (MaterialAnim_GetValue(texTime, (ModelTexture *)o->texAnim, nm, (unsigned int *)(&id))) {
                     TexRef_SetTexture(&o->texs[material->texture], id);
-                    p = TexRef_WriteImageCmds(&o->texs[material->texture], p, 0);
-                    TexRef_WriteClutCmds(&o->texs[material->texture], p);
+                    cmd = TexRef_WriteImageCmds(&o->texs[material->texture], cmd, 0);
+                    TexRef_WriteClutCmds(&o->texs[material->texture], cmd);
                     ret = 1;
                 }
             } else if (o->flags & 0x1000 || ((int)o->slots[idx].flags) & 4) {
-                p = TexRef_WriteImageCmds(&o->texs[tex], p, 0);
-                TexRef_WriteClutCmds(&o->texs[material->texture], p);
+                cmd = TexRef_WriteImageCmds(&o->texs[tex], cmd, 0);
+                TexRef_WriteClutCmds(&o->texs[material->texture], cmd);
                 ret = 1;
             }
         }

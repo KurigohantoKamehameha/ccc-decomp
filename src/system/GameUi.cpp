@@ -1,12 +1,6 @@
 #include "game/game_ui_funcs.h"
-
-extern "C" {
-extern int NamePlate_SetLayer(int);
-extern int DialogBox_SetTextLayer(int);
-extern int DialogBox_SetFrameLayer(int);
-extern int NamePlate_GetLayer();
-extern int DialogBox_GetFrameLayer();
-}
+#include "game/dialog_box_funcs.h"
+#include "game/name_plate_funcs.h"
 
 void GameUi_SetNamePlateLayer(int a)
 {

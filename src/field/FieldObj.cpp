@@ -5,6 +5,7 @@
 #include "game/camera_globals.h"
 #include "game/chara_funcs.h"
 #include "game/chara_id_funcs.h"
+#include "game/collision_data_funcs.h"
 #include "game/collision_funcs.h"
 #include "game/d_list_funcs.h"
 #include "game/dlist.h"
@@ -21,6 +22,7 @@
 #include "game/field_trap_funcs.h"
 #include "game/fixed_pool_funcs.h"
 #include "game/flag_funcs.h"
+#include "game/game_camera_funcs.h"
 #include "game/game_flags.h"
 #include "game/game_state_funcs.h"
 #include "game/libc_funcs.h"
@@ -80,9 +82,7 @@ extern char D_089BDB7C[];
 extern int D_08A29648;
 extern char D_089BDB98[];
 extern int __vec_delete(void *, int, int, void *, int, int);
-int CollisionData_RayCast(void *, Vec3A *, Vec3A *, int, int, Vec4A *, Vec3A *, int *, int);
 extern const char D_089BDBCC[1];
-void GameCamera_StartShakeEx(int, float, int, int, float, float, float, float, float);
 extern char D_08A29668[];
 extern void __vec_new(void *, int, int, Script *(*)(Script *));
 extern void __record_needed_destruction(void *);
@@ -1466,8 +1466,9 @@ void FieldObj_CollideActor(Actor *actor)
                     from.y = actor->pos.y + 100.0f;
                     from.z = actor->pos.z;
                     Set(to, actor->pos.x, actor->pos.y - 100.0f, actor->pos.z);
-                    actor->onGround = CollisionData_RayCast(
-                        fieldObj->collisionData, &from, &to, 1, 1, &hit, &actor->groundNormal, &actor->groundAttr, 0);
+                    actor->onGround =
+                        (int)CollisionData_RayCast((CollisionMesh *)fieldObj->collisionData, (Vec3WA *)(&from),
+                            (Vec3WA *)(&to), 1, 1, &hit, (Vec3WA *)(&actor->groundNormal), &actor->groundAttr, 0);
                     if (actor->onGround)
                         actor->pos.y = hit.y;
                 }
@@ -1724,7 +1725,7 @@ void FieldObj_HitActor(FieldObj *fieldObj, Actor *actor)
             }
         }
         if (fieldObj->flags & 0x400000) {
-            GameCamera_StartShakeEx((int)g_Camera, 0.0f, 4, 0x1E, 1.25f, 0.75f, 0.75f, 100.0f, 100.0f);
+            GameCamera_StartShakeEx((GameCamera *)((int)g_Camera), 4, 0x1E, 0.0f, 1.25f, 0.75f, 0.75f, 100.0f, 100.0f);
         } else if (actor->kind) {
             Actor *p = Actor_FindByKind(0);
             if (p) {

@@ -1,12 +1,9 @@
 #include "game/field_obj.h"
+#include "game/field_obj_funcs.h"
 #include "game/field_obj_list.h"
 #include "game/libc_funcs.h"
 #include "game/field_obj_globals.h"
 #include "game/vec_copy.h"
-
-extern "C" {
-void FieldObj_SetPos(FieldObj *, Pos3W);
-}
 
 extern "C" void FieldObj_SetPosByName(const char *name, int id, Pos3W pos)
 {

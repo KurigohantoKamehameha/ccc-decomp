@@ -4,6 +4,7 @@
 #include "game/block_cell.h"
 #include "game/design_data_funcs.h"
 #include "game/dungeon_map.h"
+#include "game/field_effect_funcs.h"
 #include "game/field_funcs.h"
 #include "game/field_model.h"
 #include "game/field_status_funcs.h"
@@ -16,7 +17,6 @@
 #include "game/vec.h"
 
 extern "C" {
-void FieldEffect_SpawnAt(int, Vec3WA *);
 extern char D_08A20174[1];
 extern char D_08A20180[1];
 }

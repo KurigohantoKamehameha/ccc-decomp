@@ -1,5 +1,6 @@
 #include "game/vec.h"
 #include "game/actor_funcs.h"
+#include "game/box_funcs.h"
 #include "game/sphere_funcs.h"
 #include "game/gfx_funcs.h"
 #include "game/vfpu_funcs.h"
@@ -18,9 +19,6 @@ struct FieldObj {
     Shape *shape;
 };
 
-extern "C" {
-int Box_ContainsPoint(Vec4A *, Vec4A *, Vec4A *, Mat44A *);
-}
 #define SET_VEC(v, p)                                                                                                  \
     v.x = p.x;                                                                                                         \
     v.y = p.y;                                                                                                         \
@@ -30,7 +28,7 @@ int Box_ContainsPoint(Vec4A *, Vec4A *, Vec4A *, Mat44A *);
     for (int i = 0; i < n; i += 2) {                                                                                   \
         SET_VEC(a, s->pts[i])                                                                                          \
         SET_VEC(b, s->pts[i + 1])                                                                                      \
-        if (Box_ContainsPoint(&pos, &a, &b, &m))                                                                       \
+        if (Box_ContainsPoint((Vec3 *)(&pos), (Vec3 *)(&a), (Vec3 *)(&b), &m))                                         \
             return 1;                                                                                                  \
     }
 
@@ -51,7 +49,7 @@ extern "C" int FieldObj_IsActorInside(FieldObj *fieldObj, Actor *actor)
             Vfpu_Mat4Translate(&m, &m, &t);
             SET_VEC(a, s->pts[0])
             SET_VEC(b, s->pts[1])
-            if (Box_ContainsPoint(&pos, &a, &b, &m))
+            if (Box_ContainsPoint((Vec3 *)(&pos), (Vec3 *)(&a), (Vec3 *)(&b), &m))
                 return 1;
             break;
         }

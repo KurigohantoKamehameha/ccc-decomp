@@ -25,12 +25,12 @@ extern const char s_interface_ifmodel_s_txb[1], s_interface_ifmodel_s_dat[1], s_
 
 struct T;
 
-void IfModel_Open(int a, int b, int c)
+void IfModel_Open(int index, int hidden, int priority)
 {
     if (!g_IfModel) {
         struct T *p = (struct T *)Mem_New(0x5C);
         if (p) {
-            IfModel_Ctor((IfModel *)p, a, b, c);
+            IfModel_Ctor((IfModel *)p, index, hidden, priority);
         }
     }
 }
@@ -80,52 +80,52 @@ int IfModel_IsMotionDone(void)
     return 1;
 }
 
-void IfModel_RequestPack(int i)
+void IfModel_RequestPack(int index)
 {
     char buf[256];
-    sprintf(buf, s_pack_s, g_IfModelNames[i]);
+    sprintf(buf, s_pack_s, g_IfModelNames[index]);
     Pak_Request(buf, 0, -1, 0, 0);
 }
 
 void IfModel_ReleaseAllPacks(void)
 {
-    unsigned char **ppuVar1;
-    int iVar2;
-    char *new_var;
-    unsigned char auStack_110[256];
-    iVar2 = 0;
-    new_var = s_pack_s_pak;
-    ppuVar1 = (unsigned char **)&g_IfModelNames;
+    unsigned char **namePtr;
+    int index;
+    char *fmt;
+    unsigned char buf[256];
+    index = 0;
+    fmt = s_pack_s_pak;
+    namePtr = (unsigned char **)&g_IfModelNames;
     do {
-        sprintf((char *)auStack_110, new_var, *ppuVar1);
-        Pak_ReleaseByName((int)auStack_110);
-        Pak_Release((int)auStack_110);
-        iVar2 = iVar2 + 1;
-        ppuVar1 = ppuVar1 + 1;
-    } while (iVar2 < 5);
+        sprintf((char *)buf, fmt, *namePtr);
+        Pak_ReleaseByName((int)buf);
+        Pak_Release((int)buf);
+        index = index + 1;
+        namePtr = namePtr + 1;
+    } while (index < 5);
 }
 
-void *IfModel_Ctor(IfModel *model, int index, int arg2, int arg3)
+void *IfModel_Ctor(IfModel *model, int index, int hidden, int priority)
 {
     Task_Ctor((Task *)model, 0);
     model->vtable = &IfModel_vtable;
     model->mob = 0;
-    model->hidden = arg2;
-    model->priority = arg3;
+    model->hidden = hidden;
+    model->priority = priority;
     Task_AddChild((Task *)g_RootTask, (Task *)model);
     IfModel_BeginLoad(model, index);
     g_IfModel = model;
     return model;
 }
 
-void IfModel_Dtor(IfModel *model, int f)
+void IfModel_Dtor(IfModel *model, int flags)
 {
     if (model) {
         model->vtable = IfModel_vtable;
         IfModel_Unload(model);
         g_IfModel = 0;
         Task_Dtor((Task *)model, 0);
-        if (f & 1)
+        if (flags & 1)
             Mem_Free(model);
     }
 }
@@ -170,9 +170,9 @@ static __inline void Set(Vec4 *p, float x, float y, float z)
     p->z = z;
 }
 
-static __inline void SetPos(void *l, Vec4 *p)
+static __inline void SetPos(void *l, Vec4 *pos)
 {
-    Mob_MoveRootParts((Script *)l, (const Vec3A *)p);
+    Mob_MoveRootParts((Script *)l, (const Vec3A *)pos);
 }
 
 void IfModel_LoadAssets(IfModel *model)
@@ -193,8 +193,8 @@ void IfModel_LoadAssets(IfModel *model)
     LayoutRes_Load(path, 0x44, (void *)1);
     sprintf(path, s_interface_ifmodel_s_mob, ifModel->modelId[g_IfModelNames]);
     ResTable_Add(path, 0x1C);
-    Vec4 *q = &pos;
-    Mob_MoveRootParts(LayoutRes_Get(0x44, 1), (const Vec3A *)q);
+    Vec4 *posPtr = &pos;
+    Mob_MoveRootParts(LayoutRes_Get(0x44, 1), (const Vec3A *)posPtr);
     Mob_SetFrame(LayoutRes_Get(0x44, 1), 0x10C);
     Mob_SetPriority(LayoutRes_Get(0x44, 1), ifModel->priority);
     MobHead *mob = (MobHead *)Mob_CreateOrFail(1, LayoutRes_Get(0x44, 1), -1, 0, 0);
@@ -225,10 +225,10 @@ void IfModel_UpdateStub(void *arg0)
 
 void IfModel_Update(void *model)
 {
-    int temp_a0;
+    int state;
 
-    temp_a0 = (*(int *)((char *)model + 0x50));
-    switch (temp_a0) {
+    state = (*(int *)((char *)model + 0x50));
+    switch (state) {
     case 0:
         if (Pak_PendingCount() == 0) {
             IfModel_LoadAssets((IfModel *)model);
@@ -274,9 +274,9 @@ struct O {
     char name[4];
 };
 
-void IfModel_LoadAssets2(void *oArg)
+void IfModel_LoadAssets2(void *model)
 {
-    O *o = (O *)oArg;
+    O *o = (O *)model;
     float *pos;
     char name[256];
     char path[256];

@@ -3,6 +3,7 @@
 #include "game/field_funcs.h"
 #include "game/design_data_funcs.h"
 #include "game/bg_field_funcs.h"
+#include "game/model_funcs.h"
 #include "game/uv_anim_data_funcs.h"
 #include "game/file_funcs.h"
 #include "game/dungeon_icon_funcs.h"
@@ -60,13 +61,6 @@ struct Dir {
     char pad[0x208];
 };
 
-void Model_Load(Mo *, char *, int, int);
-void Model_SetScale(Mo *, float);
-void Model_AddMotion(Mo *, int *);
-void Model_PlayMotion(Mo *, float, int, int, int, int);
-void Model_SetUvAnim(Mo *, int *);
-void Model_SetMaterialAnim(Mo *, int *);
-void Model_SetColorAnim(Mo *, int *);
 extern const char D_08A200C8[1], D_08A200E0[1], D_08A200E8[1], D_08A200EC[1], D_08A200F0[1], D_08A200FC[1],
     D_08A20100[1], D_08A20104[1], D_08A20108[1], D_08A20110[1], D_08A20114[1], D_08A2011C[1], D_08A20124[1],
     D_08A2012C[1], D_08A20130[1], D_08A2013C[1], D_08A20154[1], D_08A20160[1], D_08A20164[1], D_08A20168[1],
@@ -216,10 +210,10 @@ void BgField_Load(BgFieldView *bgField, int id)
                     if (nm <= mx) {
                         Md *models = &bgField->models[nm];
                         if (nm == 0)
-                            Model_Load(&models->model, file, 0x12, 0);
+                            Model_Load((unsigned int *)(&models->model), (unsigned int)file, 0x12, 0);
                         else
-                            Model_Load(&models->model, file, 2, 0);
-                        Model_SetScale(&models->model, 0.1f);
+                            Model_Load((unsigned int *)(&models->model), (unsigned int)file, 2, 0);
+                        Model_SetScale((Model *)(&models->model), 0.1f);
                         models->flags |= 1;
                         models->color = models->model.color;
                         nm++;
@@ -229,29 +223,29 @@ void BgField_Load(BgFieldView *bgField, int id)
                         Md *d = &bgField->models[nm - 1];
                         Motion_LoadFile((Motion *)&d->motion, file);
                         d->motionId = 0;
-                        Model_AddMotion(&d->model, &d->motion);
-                        Model_PlayMotion(&d->model, 0.0f, 0, 0, 1, 0);
+                        Model_AddMotion((Model *)(&d->model), (Motion *)(&d->motion));
+                        Model_PlayMotion((Model *)(&d->model), 0, 0, 1, 0, 0.0f);
                         n2++;
                     }
                 } else if (!strcmp(ext, D_08A20114) && strstr(name, D_08A20108)) {
                     if (n1 <= mx) {
                         Md *d = &bgField->models[nm - 1];
                         UvAnimData_LoadFile((UvAnimData *)&d->uvAnim, file);
-                        Model_SetUvAnim(&d->model, &d->uvAnim);
+                        Model_SetUvAnim((Model *)(&d->model), &d->uvAnim);
                         n1++;
                     }
                 } else if (!strcmp(ext, D_08A2011C) && strstr(name, D_08A20108)) {
                     if (n3 <= mx) {
                         Md *d = &bgField->models[nm - 1];
                         MaterialAnim_LoadFile((MaterialAnim *)&d->materialAnim, file);
-                        Model_SetMaterialAnim(&d->model, &d->materialAnim);
+                        Model_SetMaterialAnim((Model *)(&d->model), (MaterialAnim *)(&d->materialAnim));
                         n3++;
                     }
                 } else if (!strcmp(ext, D_08A20124) && strstr(name, D_08A20108)) {
                     if (n4 <= mx) {
                         Md *d = &bgField->models[nm - 1];
                         ColorAnim_Load((ColorAnim *)&d->colorAnim, file);
-                        Model_SetColorAnim(&d->model, &d->colorAnim);
+                        Model_SetColorAnim((Model *)(&d->model), (int)(&d->colorAnim));
                         n4++;
                     }
                 } else if (!strcmp(ext, D_08A2012C)) {

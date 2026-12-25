@@ -129,9 +129,9 @@ int *ScriptOp_Model(Script *script)
         model = (Model *)*a;
         v = *b;
         {
-            float fv = (float)v;
-            if (fv < Motion_GetLength((Motion *)model->motion))
-                model->frame = fv;
+            float frame = (float)v;
+            if (frame < Motion_GetLength((Motion *)model->motion))
+                model->frame = frame;
             else
                 model->frame = Motion_GetLength((Motion *)model->motion);
         }
@@ -139,23 +139,23 @@ int *ScriptOp_Model(Script *script)
     }
     case 15: {
         int *p;
-        int n;
+        int len;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
         p = script->pc;
-        n = strlen((const char *)p) + 1;
-        script->pc = p + STRING_WORDS(n);
+        len = strlen((const char *)p) + 1;
+        script->pc = p + STRING_WORDS(len);
         break;
     }
     case 16: {
         int *p;
         int *q;
-        int n;
+        int len;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
         p = script->pc;
         Model_EnableMaterialTween((Model *)*a, (const char *)p);
         q = script->pc;
-        n = strlen((const char *)p) + 1;
-        script->pc = q + STRING_WORDS(n);
+        len = strlen((const char *)p) + 1;
+        script->pc = q + STRING_WORDS(len);
         break;
     }
     }

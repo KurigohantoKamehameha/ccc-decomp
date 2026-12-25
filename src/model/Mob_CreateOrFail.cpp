@@ -18,7 +18,7 @@ typedef struct Src {
     void *buf;
 } Src;
 
-Mob *Mob_CreateOrFail(int n, Owner *owner, int cap, unsigned int flags, Src *src)
+Mob *Mob_CreateOrFail(int packCount, Owner *owner, int cap, unsigned int flags, Src *src)
 {
     Owner *ow = owner;
     Mob *mob = 0;
@@ -41,9 +41,9 @@ Mob *Mob_CreateOrFail(int n, Owner *owner, int cap, unsigned int flags, Src *src
     } else {
         p->keys = (MobKey *)src->buf;
     }
-    p->packs = (int *)Mem_NewArray(n * 4);
-    p->packCount = n;
-    for (i = 0; i < n; i++)
+    p->packs = (int *)Mem_NewArray(packCount * 4);
+    p->packCount = packCount;
+    for (i = 0; i < packCount; i++)
         p->packs[i] = -1;
     p->step = 0x100;
     p->animIndex = 0;

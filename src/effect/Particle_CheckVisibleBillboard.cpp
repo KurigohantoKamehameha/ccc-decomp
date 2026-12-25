@@ -1,4 +1,5 @@
 #include "game/vec.h"
+#include "game/emitter_funcs.h"
 #include "game/particle.h"
 #include "game/emitter.h"
 #include "game/vfpu_funcs.h"
@@ -20,8 +21,6 @@ struct Ctx {
     float radius;
 };
 
-void Emitter_ApplyDepthFade(struct Emitter *, unsigned char *, float);
-
 int Particle_CheckVisibleBillboard(Particle *a0, Emitter *a1, ParticleMtx4 *a2, float *a3)
 {
     struct Ctx *ctx = (Ctx *)ParticlePool_GetMatrix(a0->node);
@@ -42,7 +41,7 @@ int Particle_CheckVisibleBillboard(Particle *a0, Emitter *a1, ParticleMtx4 *a2, 
     m.t[2] = a2->t[2];
     Vfpu_Mat4Mul(&m, EffectCamera_GetView(&tmp), &m);
     if ((a1->flags & 0x40) || (a1->flags & 0x80)) {
-        Emitter_ApplyDepthFade(a1, &ctx->alpha, a2->t[2]);
+        Emitter_ApplyDepthFade(a1, a2->t[2], &ctx->alpha);
         if (ctx->alpha == 0) {
             return 0;
         }

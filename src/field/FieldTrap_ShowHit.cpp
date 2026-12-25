@@ -2,12 +2,12 @@
 #include "game/actor_funcs.h"
 #include "game/effect.h"
 #include "game/effect_system_funcs.h"
+#include "game/game_camera_funcs.h"
 #include "game/sound_funcs.h"
 #include "game/field_trap_funcs.h"
 #include "game/model_funcs.h"
 #include "game/camera_globals.h"
 #include "game/sound_globals.h"
-extern "C" void GameCamera_StartShakeEx(int, int, int, float, float, float, float, float, float);
 
 static inline void Se(int id, bool ch)
 {
@@ -31,6 +31,6 @@ void FieldTrap_ShowHit(Actor *actor)
         v.z = 0.0f;
         effect->rotation = v;
     }
-    GameCamera_StartShakeEx((int)g_Camera, 4, 0x1E, 0.0f, 0.25f, 0.75f, 0.75f, 140.0f, 140.0f);
+    GameCamera_StartShakeEx((GameCamera *)((int)g_Camera), 4, 0x1E, 0.0f, 0.25f, 0.75f, 0.75f, 140.0f, 140.0f);
     Se(0x5E, false);
 }

@@ -14,12 +14,12 @@ MaterialAnim *MaterialAnim_Ctor(MaterialAnim *materialAnim)
     return materialAnim;
 }
 
-void MaterialAnim_Dtor(void *r, int flag)
+void MaterialAnim_Dtor(void *anim, int flag)
 {
-    if (r) {
-        MaterialAnim_Release((MaterialAnim *)r);
+    if (anim) {
+        MaterialAnim_Release((MaterialAnim *)anim);
         if (flag & 1)
-            Heap_FreeOrFail(Heap_Get(3), r);
+            Heap_FreeOrFail(Heap_Get(3), anim);
     }
 }
 
@@ -91,20 +91,18 @@ void MaterialAnim_FindKey(MaterialAnim *materialAnim, int i, float t, MaterialKe
     }
 }
 
-unsigned int MaterialAnim_GetValue(
-    float param_1, ModelTexture *modelTexture, ModelTexture *modelTexture2, unsigned int *param_4)
+unsigned int MaterialAnim_GetValue(float time, ModelTexture *anim, ModelTexture *name, unsigned int *outValue)
 {
-    int iVar1;
-    int local_20;
+    int trackIndex;
+    int key;
 
-    if ((*((int *)modelTexture) != 0) && (*(int *)(*((int *)modelTexture) + 0x10) != 0)) {
-        local_20 = 0;
-        iVar1 = MaterialAnim_FindTrack((int *)modelTexture, (char *)modelTexture2);
-        if ((iVar1 != -1) && (iVar1 < *(int *)(*((int *)modelTexture) + 4))) {
-            MaterialAnim_FindKey((MaterialAnim *)((int *)modelTexture), iVar1, param_1, (MaterialKey **)&local_20);
-            if (local_20 != 0) {
-                *param_4 =
-                    *(unsigned int *)(*(int *)(*((int *)modelTexture) + 0x10) + *(short *)(local_20 + 4) * 0x30 + 0x20);
+    if ((*((int *)anim) != 0) && (*(int *)(*((int *)anim) + 0x10) != 0)) {
+        key = 0;
+        trackIndex = MaterialAnim_FindTrack((int *)anim, (char *)name);
+        if ((trackIndex != -1) && (trackIndex < *(int *)(*((int *)anim) + 4))) {
+            MaterialAnim_FindKey((MaterialAnim *)((int *)anim), trackIndex, time, (MaterialKey **)&key);
+            if (key != 0) {
+                *outValue = *(unsigned int *)(*(int *)(*((int *)anim) + 0x10) + *(short *)(key + 4) * 0x30 + 0x20);
                 return 1;
             }
         }
@@ -112,46 +110,46 @@ unsigned int MaterialAnim_GetValue(
     return 0;
 }
 
-int MaterialAnim_FindTrack(int *param_1, char *param_2)
+int MaterialAnim_FindTrack(int *anim, char *name)
 {
-    int iVar1;
-    int *piVar2;
-    int iVar3;
-    int iVar4;
+    int cmp;
+    int *data;
+    int offset;
+    int index;
 
-    piVar2 = (int *)*param_1;
-    if ((piVar2 == (int *)0x0) || (param_2 == (char *)0x0)) {
+    data = (int *)*anim;
+    if ((data == (int *)0x0) || (name == (char *)0x0)) {
         return -1;
     }
-    iVar4 = 0;
-    if (iVar4 < *piVar2) {
-        iVar3 = 0;
+    index = 0;
+    if (index < *data) {
+        offset = 0;
         do {
-            iVar1 = strcmp((char *)(piVar2[5] + iVar3), param_2);
-            if (iVar1 == 0) {
-                return iVar4;
+            cmp = strcmp((char *)(data[5] + offset), name);
+            if (cmp == 0) {
+                return index;
             }
-            piVar2 = (int *)*param_1;
-            iVar4 = iVar4 + 1;
-            iVar3 = iVar3 + 0x30;
-        } while (iVar4 < *piVar2);
+            data = (int *)*anim;
+            index = index + 1;
+            offset = offset + 0x30;
+        } while (index < *data);
     }
     return -1;
 }
 
-void MaterialAnim_SetFlag(MaterialAnim *materialAnim, unsigned int m)
+void MaterialAnim_SetFlag(MaterialAnim *materialAnim, unsigned int mask)
 {
-    materialAnim->flags |= m;
+    materialAnim->flags |= mask;
 }
 
-void MaterialAnim_ClearFlag(MaterialAnim *materialAnim, unsigned int m)
+void MaterialAnim_ClearFlag(MaterialAnim *materialAnim, unsigned int mask)
 {
-    materialAnim->flags &= ~m;
+    materialAnim->flags &= ~mask;
 }
 
-int MaterialAnim_HasFlag(MaterialAnim *materialAnim, unsigned int m)
+int MaterialAnim_HasFlag(MaterialAnim *materialAnim, unsigned int mask)
 {
-    return (materialAnim->flags & m) != 0;
+    return (materialAnim->flags & mask) != 0;
 }
 
 typedef struct RelocateA {
@@ -175,21 +173,21 @@ typedef struct H {
 
 #define FIX(f) ((f) = (f) ? (f) + (int)&(f) : 0)
 
-void MaterialAnim_Relocate(MaterialAnim *ppArg)
+void MaterialAnim_Relocate(MaterialAnim *anim)
 {
-    H **pp = (H **)ppArg;
-    if (!((*pp)->flags & 1)) {
+    H **header = (H **)anim;
+    if (!((*header)->flags & 1)) {
         RelocateB *b;
         RelocateA *a;
         int i;
-        FIX((*pp)->b);
-        FIX((*pp)->a);
-        b = (RelocateB *)(*pp)->b;
-        a = (RelocateA *)(*pp)->a;
-        for (i = 0; i < (*pp)->na; i++)
+        FIX((*header)->b);
+        FIX((*header)->a);
+        b = (RelocateB *)(*header)->b;
+        a = (RelocateA *)(*header)->a;
+        for (i = 0; i < (*header)->na; i++)
             FIX(a[i].ref);
-        for (i = 0; i < (*pp)->nb; i++)
+        for (i = 0; i < (*header)->nb; i++)
             TexData_Relocate(&b[i]);
-        (*pp)->flags |= 1;
+        (*header)->flags |= 1;
     }
 }

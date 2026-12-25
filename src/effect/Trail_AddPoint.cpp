@@ -1,5 +1,6 @@
 #include "game/vec.h"
 #include "game/mat4_funcs.h"
+#include "game/vec3_funcs.h"
 #include "game/vfpu_funcs.h"
 #include "game/trail_funcs.h"
 
@@ -19,11 +20,6 @@ struct Trail {
     char pD[3];
     Vec3 axis;
 };
-
-extern "C" {
-float Vec3_DistanceSq(Vec3 *, Vec3 *);
-float Vec3_Distance(Vec3 *, Vec3 *);
-}
 
 void Trail_AddPoint(Trail *trail, float *m, float width, float maxLen)
 {

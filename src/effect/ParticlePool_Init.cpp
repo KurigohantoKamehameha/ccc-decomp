@@ -1,4 +1,5 @@
 #include "game/vfpu_funcs.h"
+#include "game/particle_pool_funcs.h"
 
 extern "C" {
 typedef struct Mtx {
@@ -7,13 +8,12 @@ typedef struct Mtx {
 } Mtx;
 
 extern Mtx *D_08AF08F8;
-int ParticlePool_InitList(int a, int n);
 
 char *ParticlePool_Init(int a, int n)
 {
     int i;
     int size;
-    D_08AF08F8 = (Mtx *)((ParticlePool_InitList(a, n) + 0x1F) & ~0x1F);
+    D_08AF08F8 = (Mtx *)(((int)ParticlePool_InitList((char *)a, n) + 0x1F) & ~0x1F);
     size = n * sizeof(Mtx);
     sceVfpuMemset((unsigned char *)D_08AF08F8, 0, size);
     for (i = 0; i < n; i++)

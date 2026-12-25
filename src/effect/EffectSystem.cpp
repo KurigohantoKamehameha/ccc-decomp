@@ -11,13 +11,10 @@
 #include "game/effect_track_pool_funcs.h"
 #include "game/emitter_pool_funcs.h"
 #include "game/heap_globals.h"
+#include "game/particle_pool_funcs.h"
 #include "game/random_funcs.h"
 #include "game/screen_break_funcs.h"
 #include "game/slot_funcs.h"
-
-extern "C" {
-char *ParticlePool_Init(char *, int);
-}
 
 void EffectSystem_InitStub(void)
 {
@@ -34,7 +31,7 @@ char *EffectSystem_Init(int arg0, int arg1)
     char *p = EffectPackPool_Init(base, 0x20);
     p = (char *)EffectTrackPool_Init((int)p, 0x80);
     p = (char *)EmitterPool_Init((int)p, 0x80);
-    p = ParticlePool_Init(p, 0x100);
+    p = ParticlePool_Init((int)p, 0x100);
     unsigned int used = p - base;
     char *end = p;
     unsigned int size = limit;
@@ -103,8 +100,6 @@ void EffectSystem_CloseBattle(void)
     }
     EffectSystem_InitStub();
 }
-
-int EffectPackPool_Contains(int p0);
 
 int EffectSystem_AddPack(int p0, int p1, int p2)
 {

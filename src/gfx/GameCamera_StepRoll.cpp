@@ -1,10 +1,9 @@
 #include "game/game_camera.h"
+#include "game/game_camera_funcs.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-int GameCamera_SetRoll(float, void *);
-float GameCamera_GetRoll(void *);
 
 void GameCamera_StepRoll(GameCamera *camera)
 {
@@ -13,7 +12,7 @@ void GameCamera_StepRoll(GameCamera *camera)
     temp_a0 = camera->rollFrames;
     if (temp_a0 > 0) {
         camera->rollFrames = (int)(temp_a0 - 1);
-        GameCamera_SetRoll(GameCamera_GetRoll(camera) + camera->rollStep, camera);
+        GameCamera_SetRoll(camera, GameCamera_GetRoll(camera) + camera->rollStep);
     }
 }
 

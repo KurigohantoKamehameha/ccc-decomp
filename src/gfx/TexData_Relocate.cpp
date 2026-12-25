@@ -1,4 +1,5 @@
 #include "game/tex_data_funcs.h"
+#include "game/palette_funcs.h"
 
 extern "C" {
 typedef struct A {
@@ -21,8 +22,6 @@ typedef struct Obj {
     char p0[0x20];
     int hdr;
 } Obj;
-
-void Palette_ClearKeyColor(void *, int, int, int);
 }
 #define R(p) (p) = (p) ? (p) + (int)&(p) : 0
 
@@ -47,7 +46,7 @@ void TexData_Relocate(void *o)
             b = (B *)header->b;
             for (i = 0; i < header->nb; i++) {
                 R(b[i].rel);
-                Palette_ClearKeyColor(&b[i], 0, 0xFF, 0);
+                Palette_ClearKeyColor((Palette *)(&b[i]), 0, 0xFF, 0);
             }
         }
     }

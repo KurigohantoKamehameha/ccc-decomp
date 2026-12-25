@@ -1,7 +1,6 @@
 #include "game/effect_list.h"
 #include "game/effect.h"
-void Effect_Init(Effect *);
-int Effect_Setup(Effect *, int, int, int, int);
+#include "game/effect_funcs.h"
 
 static inline int Busy(Effect *effect)
 {

@@ -3,11 +3,8 @@
 #include "game/mem_funcs.h"
 #include "game/palette.h"
 #include "game/palette_anim_funcs.h"
+#include "game/palette_funcs.h"
 #include "game/texture.h"
-
-extern "C" {
-extern void Palette_Rotate(Palette *, int, int, int, int);
-}
 
 PaletteAnim *PaletteAnim_Ctor(PaletteAnim *paletteAnim)
 {

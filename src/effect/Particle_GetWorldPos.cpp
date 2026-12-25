@@ -1,4 +1,5 @@
 #include "game/vec.h"
+#include "game/effect_context_funcs.h"
 #include "game/particle.h"
 #include "game/mat4_funcs.h"
 #include "game/particle_funcs.h"
@@ -12,8 +13,6 @@ typedef struct P {
     short flags;
 } P;
 
-P *EffectContext_GetEffect(void);
-
 void Particle_GetWorldPos(Particle *particle, Vec3 *out)
 {
     int on = KeyAnim_IsFlag4((KeyAnim *)particle->offsetAnim);
@@ -26,11 +25,11 @@ void Particle_GetWorldPos(Particle *particle, Vec3 *out)
     } else {
         *out = particle->position;
     }
-    f = EffectContext_GetEffect()->flags;
+    f = ((P *)EffectContext_GetEffect())->flags;
     on = 0;
     if ((f & 1) || (f & 2) || (f & 4) || (f & 0x20))
         on = 1;
     if (on)
-        Mat4_TransformPoint((float *)out, (const float *)out, (const float *)(EffectContext_GetEffect()->d));
+        Mat4_TransformPoint((float *)out, (const float *)out, (const float *)(((P *)EffectContext_GetEffect())->d));
 }
 }

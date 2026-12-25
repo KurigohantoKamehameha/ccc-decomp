@@ -2,8 +2,8 @@
 #include "game/bg_field.h"
 #include "game/bg_field_funcs.h"
 #include "game/model_funcs.h"
+#include "game/motion_funcs.h"
 
-extern "C" float Motion_GetLength(int);
 #define MIN(a, b) ((a) <= (b) ? (a) : (b))
 
 void BgField_PlayModel(BgField *bgField, int i, bool on)
@@ -12,7 +12,7 @@ void BgField_PlayModel(BgField *bgField, int i, bool on)
     if (model == 0 || !(model->flags & 1))
         return;
     if (((int)model->model.motion) != 0) {
-        model->model.frame = MIN(Motion_GetLength(((int)model->model.motion)), 0.0f);
+        model->model.frame = MIN(Motion_GetLength((Motion *)((int)model->model.motion)), 0.0f);
         if (on) {
             model->model.speedScale = 0.0f;
         } else {

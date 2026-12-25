@@ -1,8 +1,8 @@
+#include "game/effect_track_pool_funcs.h"
+#include "game/effect_track_funcs.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
-float EffectTrack_GetMaxLife(int);
-int EffectTrackPool_Get(short);
 
 float Effect_GetMaxLife(void *actorEffect)
 {
@@ -17,7 +17,7 @@ float Effect_GetMaxLife(void *actorEffect)
         var_s1 = 0;
         var_s0 = actorEffect;
         do {
-            temp_v0 = EffectTrackPool_Get((*(short *)((char *)var_s0 + 0x92)));
+            temp_v0 = EffectTrackPool_Get(((*(short *)((char *)var_s0 + 0x92))));
             if (temp_v0 != 0) {
                 temp_f0 = EffectTrack_GetMaxLife(temp_v0);
                 if (!(temp_f0 <= var_f20)) {

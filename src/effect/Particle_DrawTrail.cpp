@@ -1,4 +1,5 @@
 #include "game/vec.h"
+#include "game/effect_context_funcs.h"
 #include "game/particle.h"
 #include "game/emitter.h"
 #include "game/effect_render_funcs.h"
@@ -21,7 +22,6 @@ typedef struct Img {
     int color;
 } Img;
 
-extern Cam *EffectContext_GetEffect(void);
 extern void Trail_Draw(int, unsigned char, Img *, int, void *, float, float);
 
 void Particle_DrawTrail(Particle *particle, Emitter *emitter, void *dst)
@@ -42,10 +42,10 @@ void Particle_DrawTrail(Particle *particle, Emitter *emitter, void *dst)
         g_EffectTexCount = n;
     v = particle->scale;
     img = (Img *)ParticlePool_GetMatrix(particle->node);
-    int zoom = (unsigned int)(EffectContext_GetEffect()->flags & 4) >> 2;
+    int zoom = (unsigned int)(((Cam *)EffectContext_GetEffect())->flags & 4) >> 2;
     if (zoom) {
-        v.x *= EffectContext_GetEffect()->sx;
-        v.y *= EffectContext_GetEffect()->sy;
+        v.x *= ((Cam *)EffectContext_GetEffect())->sx;
+        v.y *= ((Cam *)EffectContext_GetEffect())->sy;
     }
     Trail_Draw((int)particle->model, (int)v.z, img, n, &img->color, v.y, v.x);
 }

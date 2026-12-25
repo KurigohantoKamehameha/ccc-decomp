@@ -1,5 +1,6 @@
 #include "game/script.h"
 #include "game/bg_field_funcs.h"
+#include "game/model_funcs.h"
 #include "game/uv_anim_data_funcs.h"
 #include "game/material_anim_funcs.h"
 #include "game/path_funcs.h"
@@ -74,16 +75,6 @@ extern const char s_ev_water_BShape[1];
 extern const char s_ev_hasu_bg01Shape[1];
 extern const char s_ev_hasuShape[1];
 extern const char s_ev_hasu_lightShape[1];
-void Model_InitFrom(Mo *, Mo *, int, int);
-void Model_CopyAnims(Mo *, Mo *);
-void Model_SetScale(Mo *, float);
-void Model_PlayMotion(Mo *, float, int, int, int, int);
-void Model_Load(Mo *, char *, int, int);
-void Model_ShowMesh(Mo *, const char *, int);
-void Model_AddMotion(Mo *, int *);
-void Model_SetUvAnim(Mo *, int *);
-void Model_SetMaterialAnim(Mo *, int *);
-void Model_SetColorAnim(Mo *, int *);
 }
 
 inline Script *NewScript()
@@ -119,11 +110,11 @@ void FieldMap_Load(void *mapArg, int id, int arg2, int arg3)
             Md *d = &map->f0[i];
             if (d && src && (src[i].f0 & 1)) {
                 d->f0 = src[i].f0;
-                Model_InitFrom(&d->f10, &src[i].f10, src[i].f10.P()[0], 0);
-                Model_CopyAnims(&d->f10, &src[i].f10);
-                Model_SetScale(&d->f10, 0.1f);
+                Model_InitFrom((Model *)(&d->f10), (Model *)(&src[i].f10), src[i].f10.P()[0], 0);
+                Model_CopyAnims((Model *)(&d->f10), (Model *)(&src[i].f10));
+                Model_SetScale((Model *)(&d->f10), 0.1f);
                 if (d->f10.f88)
-                    Model_PlayMotion(&d->f10, 0.0f, 0, 0, 1, 0);
+                    Model_PlayMotion((Model *)(&d->f10), 0, 0, 1, 0, 0.0f);
             }
         }
     } else if (FieldDirectory_Find(idValue, (FieldDirectory *)&dir)) {
@@ -143,12 +134,12 @@ void FieldMap_Load(void *mapArg, int id, int arg2, int arg3)
                     if (nm <= mx) {
                         Md *d = &map->f0[nm];
                         if (nm == 0)
-                            Model_Load(&d->f10, b3, 0x12, 0);
+                            Model_Load((unsigned int *)(&d->f10), (unsigned int)b3, 0x12, 0);
                         else
-                            Model_Load(&d->f10, b3, 2, 0);
+                            Model_Load((unsigned int *)(&d->f10), (unsigned int)b3, 2, 0);
                         if (idValue == 0xAC && i == 0)
-                            Model_ShowMesh(&d->f10, s_floor00Shape, 0);
-                        Model_SetScale(&d->f10, 0.1f);
+                            Model_ShowMesh((Model *)(&d->f10), s_floor00Shape, 0);
+                        Model_SetScale((Model *)(&d->f10), 0.1f);
                         d->f0 |= 1;
                         map->modelColors[i] = d->f10.f1E0;
                         nm++;
@@ -158,29 +149,29 @@ void FieldMap_Load(void *mapArg, int id, int arg2, int arg3)
                         Md *d = &map->f0[nm - 1];
                         Motion_LoadFileMode4((Motion *)&d->f26C, b3);
                         d->f270 = 0;
-                        Model_AddMotion(&d->f10, &d->f26C);
-                        Model_PlayMotion(&d->f10, 0.0f, 0, 0, 1, 0);
+                        Model_AddMotion((Model *)(&d->f10), (Motion *)(&d->f26C));
+                        Model_PlayMotion((Model *)(&d->f10), 0, 0, 1, 0, 0.0f);
                         n2++;
                     }
                 } else if (!strcmp(ext, s_Imta)) {
                     if (n1 <= mx) {
                         Md *d = &map->f0[nm - 1];
                         UvAnimData_LoadFileMode4((UvAnimData *)&d->f240, b3);
-                        Model_SetUvAnim(&d->f10, &d->f240);
+                        Model_SetUvAnim((Model *)(&d->f10), &d->f240);
                         n1++;
                     }
                 } else if (!strcmp(ext, s_Impt)) {
                     if (n3 <= mx) {
                         Md *d = &map->f0[nm - 1];
                         MaterialAnim_LoadFileMode4((MaterialAnim *)&d->f274, b3);
-                        Model_SetMaterialAnim(&d->f10, &d->f274);
+                        Model_SetMaterialAnim((Model *)(&d->f10), (MaterialAnim *)(&d->f274));
                         n3++;
                     }
                 } else if (!strcmp(ext, s_Imma)) {
                     if (n4 <= mx) {
                         Md *d = &map->f0[nm - 1];
                         ColorAnim_LoadMode4((ColorAnim *)&d->f264, b3);
-                        Model_SetColorAnim(&d->f10, &d->f264);
+                        Model_SetColorAnim((Model *)(&d->f10), (int)(&d->f264));
                         n4++;
                     }
                 } else if (!strcmp(ext, s_bin)) {
@@ -194,13 +185,13 @@ void FieldMap_Load(void *mapArg, int id, int arg2, int arg3)
     if (idValue == 0x9D) {
         Md *d = &map->f0[1];
         if (d) {
-            Model_ShowMesh(&d->f10, s_ev_hasu_waterShape, 0);
-            Model_ShowMesh(&d->f10, s_ev_hasu_under10Shape, 0);
-            Model_ShowMesh(&d->f10, s_ev_water_AShape, 0);
-            Model_ShowMesh(&d->f10, s_ev_water_BShape, 0);
-            Model_ShowMesh(&d->f10, s_ev_hasu_bg01Shape, 0);
-            Model_ShowMesh(&d->f10, s_ev_hasuShape, 0);
-            Model_ShowMesh(&d->f10, s_ev_hasu_lightShape, 0);
+            Model_ShowMesh((Model *)(&d->f10), s_ev_hasu_waterShape, 0);
+            Model_ShowMesh((Model *)(&d->f10), s_ev_hasu_under10Shape, 0);
+            Model_ShowMesh((Model *)(&d->f10), s_ev_water_AShape, 0);
+            Model_ShowMesh((Model *)(&d->f10), s_ev_water_BShape, 0);
+            Model_ShowMesh((Model *)(&d->f10), s_ev_hasu_bg01Shape, 0);
+            Model_ShowMesh((Model *)(&d->f10), s_ev_hasuShape, 0);
+            Model_ShowMesh((Model *)(&d->f10), s_ev_hasu_lightShape, 0);
         }
     }
     if (idValue == 0x9E || idValue == 0x9F || idValue == 0xA0 || idValue == 0xA1)

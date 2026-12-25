@@ -1,5 +1,6 @@
 #include "game/vec.h"
 #include "game/atrac.h"
+#include "game/camera_funcs.h"
 #include "game/sound.h"
 #include "game/sound_funcs.h"
 #include "game/se_voice_funcs.h"
@@ -8,7 +9,6 @@
 #include "game/sound_globals.h"
 extern "C" {
 extern struct Mat44A g_IdentityMatrix;
-struct Mat44A *Camera_GetListenerMatrix(void *);
 }
 
 inline unsigned char BaseVolume(Sound *sound, int ch)
@@ -30,7 +30,7 @@ void Sound_Update(Sound *sound)
 {
     struct Mat44A view = g_IdentityMatrix;
     if (((char *)g_Camera))
-        view = *Camera_GetListenerMatrix(((char *)g_Camera) + 0x50);
+        view = *(Mat44A *)Camera_GetListenerMatrix((Camera *)(((char *)g_Camera) + 0x50));
     sound->listenerMatrix = view;
     int n = 0;
     for (int i = 0; i < 0x32F6; i++) {
