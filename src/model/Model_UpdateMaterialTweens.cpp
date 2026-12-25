@@ -9,12 +9,6 @@ struct __attribute__((aligned(16))) M2 {
     float m[2][2];
 };
 
-struct Tween {
-    int mode, time, dur, fC;
-    Vec2WA cur, from, to, step;
-    float afrom, ato, astep, acur;
-};
-
 struct ColorTween {
     int mode, time, dur;
     LayoutColor cur, from, to, step;
@@ -90,27 +84,29 @@ void Model_UpdateMaterialTweens(Model *model)
         MaterialTween *anim = ((ModelMaterialCmds *)model->materials)[i].tween;
         if (!anim)
             continue;
-        Tween *tween = ((Tween *)&anim->uv);
+        UvTween *tween = &anim->uv;
         if (tween->mode) {
             int active = 0;
             switch (tween->mode) {
             case 1:
                 tween->time++;
-                if (tween->time >= tween->dur) {
-                    tween->cur = tween->to;
-                    tween->acur = tween->ato;
+                if (tween->time >= tween->duration) {
+                    tween->current = tween->to;
+                    tween->angle = tween->angleTo;
                 } else {
-                    tween->cur = Add(
-                        tween->from, Scale(Div(Sub(tween->to, tween->from), (float)tween->dur), (float)tween->time));
-                    tween->acur = tween->afrom + (tween->ato - tween->afrom) / (float)tween->dur * (float)tween->time;
+                    *(Vec2WA *)&tween->current = Add(*(Vec2WA *)&tween->from,
+                        Scale(Div(Sub(*(Vec2WA *)&tween->to, *(Vec2WA *)&tween->from), (float)tween->duration),
+                            (float)tween->time));
+                    tween->angle = tween->angleFrom +
+                                   (tween->angleTo - tween->angleFrom) / (float)tween->duration * (float)tween->time;
                 }
                 active = 1;
                 break;
             case 2: {
-                int t = ++tween->time, d = tween->dur;
+                int t = ++tween->time, d = tween->duration;
                 if (t >= d) {
-                    tween->cur = tween->to;
-                    tween->acur = tween->ato;
+                    tween->current = tween->to;
+                    tween->angle = tween->angleTo;
                 } else {
                     t *= t;
                     d *= d;
@@ -118,17 +114,18 @@ void Model_UpdateMaterialTweens(Model *model)
                         t /= 2;
                         d /= 2;
                     }
-                    tween->cur = Add(tween->from, Div(Scale(Sub(tween->to, tween->from), (float)t), (float)d));
-                    tween->acur = tween->afrom + (tween->ato - tween->afrom) * (float)t / (float)d;
+                    *(Vec2WA *)&tween->current = Add(*(Vec2WA *)&tween->from,
+                        Div(Scale(Sub(*(Vec2WA *)&tween->to, *(Vec2WA *)&tween->from), (float)t), (float)d));
+                    tween->angle = tween->angleFrom + (tween->angleTo - tween->angleFrom) * (float)t / (float)d;
                 }
                 active = 1;
                 break;
             }
             case 3: {
-                int t = ++tween->time, d = tween->dur;
+                int t = ++tween->time, d = tween->duration;
                 if (t >= d) {
-                    tween->cur = tween->to;
-                    tween->acur = tween->ato;
+                    tween->current = tween->to;
+                    tween->angle = tween->angleTo;
                 } else {
                     t = d - t;
                     t *= t;
@@ -137,23 +134,24 @@ void Model_UpdateMaterialTweens(Model *model)
                         t /= 2;
                         d /= 2;
                     }
-                    tween->cur = Add(tween->to, Div(Scale(Sub(tween->from, tween->to), (float)t), (float)d));
-                    tween->acur = tween->ato + (tween->afrom - tween->ato) * (float)t / (float)d;
+                    *(Vec2WA *)&tween->current = Add(*(Vec2WA *)&tween->to,
+                        Div(Scale(Sub(*(Vec2WA *)&tween->from, *(Vec2WA *)&tween->to), (float)t), (float)d));
+                    tween->angle = tween->angleTo + (tween->angleFrom - tween->angleTo) * (float)t / (float)d;
                 }
                 active = 1;
                 break;
             }
             case 4:
-                tween->cur += tween->step;
-                WRAPF(tween->cur.x, tween->from.x, tween->to.x)
-                WRAPF(tween->cur.y, tween->from.y, tween->to.y)
-                tween->acur += tween->astep;
-                WRAPF(tween->acur, tween->afrom, tween->ato)
+                *(Vec2WA *)&tween->current += *(Vec2WA *)&tween->step;
+                WRAPF(tween->current.x, tween->from.x, tween->to.x)
+                WRAPF(tween->current.y, tween->from.y, tween->to.y)
+                tween->angle += tween->angleStep;
+                WRAPF(tween->angle, tween->angleFrom, tween->angleTo)
                 active = 1;
                 break;
             case 5:
-                tween->cur += tween->step;
-                tween->acur += tween->astep;
+                *(Vec2WA *)&tween->current += *(Vec2WA *)&tween->step;
+                tween->angle += tween->angleStep;
                 active = 1;
                 break;
             }
@@ -161,9 +159,9 @@ void Model_UpdateMaterialTweens(Model *model)
                 M2 m;
                 Vec2 out, v;
                 Vfpu_Mat2Identity(&m);
-                sceVfpuMatrix2RotZ(&m, &m, tween->acur);
-                v.x = tween->cur.x;
-                v.y = tween->cur.y;
+                sceVfpuMatrix2RotZ(&m, &m, tween->angle);
+                v.x = tween->current.x;
+                v.y = tween->current.y;
                 Vfpu_Mat2TransformVec2(&out, &m, &v);
                 anim->offset.x = out.x;
                 anim->offset.y = out.y;

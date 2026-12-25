@@ -1,29 +1,10 @@
+#include "game/model.h"
 #include "game/motion.h"
 #include "game/model_funcs.h"
 #include "game/motion_funcs.h"
 
-struct Listener {
+struct MotionListener {
     virtual void OnMotion(Model *, Motion *, int, int);
-};
-
-struct Model {
-    int flags;
-    char p4[0x7C];
-    Motion *cur;
-    Motion *prev;
-    int count;
-    Motion *motions[32];
-    float time;
-    float f110;
-    float rangeStart, rangeEnd;
-    float f11C;
-    float blend;
-    float speed;
-    float t0, t1;
-    char p130[0x15];
-    unsigned char loop;
-    char p146[0xAA];
-    Listener *listener;
 };
 
 void Model_PlayMotion(Model *model, int kind, int key, unsigned char loop, unsigned char fade, float time)
@@ -34,11 +15,11 @@ void Model_PlayMotion(Model *model, int kind, int key, unsigned char loop, unsig
     if (kind == 0) {
         if (key < 0 || key >= 32)
             return;
-        motion = model->motions[key];
+        motion = (Motion *)model->motions[key];
         idx = key;
     } else if (kind == 1) {
-        for (int i = 0; i < model->count; i++) {
-            Motion *motions = model->motions[i];
+        for (int i = 0; i < model->motionCount; i++) {
+            Motion *motions = (Motion *)model->motions[i];
             if (motions && motions->id == key) {
                 motion = motions;
                 idx = i;
@@ -47,29 +28,29 @@ void Model_PlayMotion(Model *model, int kind, int key, unsigned char loop, unsig
         }
     }
     if (motion) {
-        if (fade == 1 && model->cur && model->prev != model->cur && model->cur != motion) {
-            model->prev = model->cur;
+        if (fade == 1 && model->motion && model->nextMotion != model->motion && model->motion != motion) {
+            model->nextMotion = model->motion;
             if (model->flags & 1) {
-                model->t0 = model->time;
-                if (model->t0 > Motion_GetLength(model->prev))
-                    model->t0 = Motion_GetLength(model->prev);
-                model->t1 = 1.0f / model->speed;
-                if (model->t1 > Motion_GetLength(motion))
-                    model->t1 = Motion_GetLength(motion);
+                model->blendTime = model->frame;
+                if (model->blendTime > Motion_GetLength((Motion *)model->nextMotion))
+                    model->blendTime = Motion_GetLength((Motion *)model->nextMotion);
+                model->nextFrame = 1.0f / model->blendStep;
+                if (model->nextFrame > Motion_GetLength(motion))
+                    model->nextFrame = Motion_GetLength(motion);
             } else {
-                model->t0 = model->time;
-                model->t1 = 0.0f;
+                model->blendTime = model->frame;
+                model->nextFrame = 0.0f;
             }
             model->blend = 0.0f;
-            model->time = 0.0f;
+            model->frame = 0.0f;
         } else {
             model->blend = 1.0f;
         }
-        model->cur = motion;
-        model->time = time < 0.0f ? 0.0f : time;
+        model->motion = motion;
+        model->frame = time < 0.0f ? 0.0f : time;
     }
     model->rangeStart = -1.0f;
     model->rangeEnd = -1.0f;
-    if (model->listener)
-        model->listener->OnMotion(model, model->cur, kind, idx);
+    if (model->boneListener)
+        ((MotionListener *)model->boneListener)->OnMotion(model, (Motion *)model->motion, kind, idx);
 }

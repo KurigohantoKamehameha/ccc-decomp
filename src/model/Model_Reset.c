@@ -1,101 +1,20 @@
-struct O {
-    int flags;
-    int data;
-    unsigned char tagged8;
-    char pad9[0x7];
-    float positionX;
-    float positionY;
-    float positionZ;
-    float positionW;
-    float rotationX;
-    float rotationY;
-    float rotationZ;
-    float rotationW;
-    float scale;
-    char pad34[0xC];
-    unsigned char f40;
-    char pad41[0x3F];
-    int motion;
-    int nextMotion;
-    int motionCount;
-    char pad8C[0x80];
-    float frame;
-    float speed;
-    float rangeStart;
-    float rangeEnd;
-    float speedScale;
-    float blend;
-    float blendStep;
-    float blendTime;
-    float nextFrame;
-    int skinMatrices;
-    int boneMatrices;
-    int baseModel;
-    unsigned char useBoneOffsets;
-    char pad13D[0x3];
-    int textures;
-    unsigned char alpha;
-    unsigned char loop;
-    char pad146[0x2];
-    int uvAnim;
-    float uvTime;
-    float uvSpeed;
-    float uvSpeedScale;
-    char pad158[0x48];
-    int colorAnim;
-    float colorTime;
-    float colorSpeed;
-    float colorSpeedScale;
-    int materialAnim;
-    float materialTime;
-    float materialSpeed;
-    float materialSpeedScale;
-    unsigned char motionPaused;
-    unsigned char uvPaused;
-    unsigned char colorPaused;
-    unsigned char materialPaused;
-    int rootMode;
-    char pad1C8[0x8];
-    float rootScaleX;
-    float rootScaleY;
-    float rootScaleZ;
-    char pad1DC[0x4];
-    int color;
-    int f1E4;
-    int f1E8;
-    int f1EC;
-    int boneListener;
-    int bones;
-    char pad1F8[0x4];
-    int boneBuffer;
-    char pad200[0x4];
-    int parts;
-    int partBuffer;
-    char pad20C[0x4];
-    int materials;
-    int materialBuffer;
-    char pad218[0x4];
-    float fogNear;
-    float fogFar;
-    int fogColor;
-    unsigned char useTaggedHeap;
-    char pad229[0x3];
-};
+#include "game/model.h"
+#include "game/model_funcs.h"
+#include "game/vfpu_funcs.h"
 
-void Model_Reset(struct O *model)
-
+void Model_Reset(Model *model)
 {
     model->data = 0;
     model->motion = 0;
     model->scale = 1.0f;
-    model->positionX = 0.0f;
-    model->positionY = 0.0f;
-    model->positionZ = 0.0f;
-    model->positionW = 1.0f;
-    model->rotationX = 0.0f;
-    model->rotationY = 0.0f;
-    model->rotationZ = 0.0f;
-    model->rotationW = 1.0f;
+    model->position.x = 0.0f;
+    model->position.y = 0.0f;
+    model->position.z = 0.0f;
+    ((float *)model)[7] = 1.0f;
+    model->rotation.x = 0.0f;
+    model->rotation.y = 0.0f;
+    model->rotation.z = 0.0f;
+    ((float *)model)[11] = 1.0f;
     model->skinMatrices = 0;
     model->boneMatrices = 0;
     model->textures = 0;
@@ -135,9 +54,9 @@ void Model_Reset(struct O *model)
     model->rootScaleY = 1.0f;
     model->rootScaleZ = 1.0f;
     model->color = -0x646465;
-    model->f1E4 = 0;
+    model->rotations = 0;
     model->f1E8 = 0;
-    model->f1EC = 0;
+    model->shapeMotion = 0;
     model->boneListener = 0;
     model->baseModel = 0;
     model->useBoneOffsets = 0;
@@ -151,6 +70,6 @@ void Model_Reset(struct O *model)
     model->fogFar = 0.0f;
     model->fogColor = 0;
     model->useTaggedHeap = 0;
-    Vfpu_Mat4Identity(&model->f40);
+    Vfpu_Mat4Identity(&model->matrix);
     return;
 }

@@ -2,41 +2,30 @@
 #include "game/model_data.h"
 #include "game/model_funcs.h"
 
-#define REL(x) ((x) = (int)((x) ? (int)(x) + (int)&(x) : 0))
-
-typedef struct MatList {
-    int cmds, f4;
-} MatList;
-
-typedef struct D {
-    ModelBoneSet *sets;
-    int numSets, size;
-    unsigned int ***prims;
-    MatList *mats;
-} D;
+#define REL(T, x) ((x) = (T)((x) ? (int)(x) + (int)&(x) : 0))
 
 void Model_RelocateMorph(Model *model)
 {
-    D *pack = ((ModelData *)model->data)->drawPack;
-    unsigned int ***prims;
+    ModelDrawPack *pack = ((ModelData *)model->data)->drawPack;
+    unsigned int ****prims;
     int i, j, k, x;
-    REL(pack->sets);
-    REL(pack->mats);
-    REL(pack->prims);
+    REL(ModelBoneSet *, pack->sets);
+    REL(ModelMatCmdList *, pack->mats);
+    REL(unsigned int ****, pack->prims);
     for (i = 0; (int)pack->numSets > i; i++)
-        REL(pack->sets[i].bones);
+        REL(int *, pack->sets[i].bones);
     prims = pack->prims;
     for (i = 0; i < ((ModelData *)model->data)->meshCount; i++) {
         ModelMesh *mesh = &((ModelData *)model->data)->meshes[i];
-        REL(prims[i]);
+        REL(unsigned int ***, prims[i]);
         for (j = 0; (int)j < mesh->count; j++) {
             MeshGroup *group = &mesh->groups[j];
-            REL(prims[i][j]);
+            REL(unsigned int **, prims[i][j]);
             for (k = 0; k < group->count; k++) {
                 DrawRange *range;
                 MeshBatch *batch = &group->batches[k];
                 unsigned int *cmd;
-                REL(prims[i][j][k]);
+                REL(unsigned int *, prims[i][j][k]);
                 unsigned int *primCmds = prims[i][j][k];
                 range = batch->ranges;
                 cmd = (unsigned int *)primCmds;
@@ -59,5 +48,5 @@ void Model_RelocateMorph(Model *model)
         }
     }
     for (i = 0; i < ((ModelData *)model->data)->materialCount; i++)
-        REL(pack->mats[i].cmds);
+        REL(unsigned int *, pack->mats[i].cmds);
 }

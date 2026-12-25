@@ -1,7 +1,9 @@
 #ifndef GAME_MODEL_FUNCS_H
 #define GAME_MODEL_FUNCS_H
 
+typedef struct BoneTweens BoneTweens;
 typedef struct MaterialAnim MaterialAnim;
+typedef struct MaterialTween MaterialTween;
 typedef struct Model Model;
 typedef struct ModelBone ModelBone;
 typedef struct Motion Motion;
@@ -61,12 +63,12 @@ ModelBone *Model_GetBoneById(Model *o, int id);
 int Model_GetBoneId(Model *o, int i);
 void *Model_GetBoneMatrix(Model *o, int i);
 Vec3 Model_GetBoneOffset(Model *o, int idx);
-Node *Model_GetBoneTween(Model *s, const char *name);
+BoneTweens *Model_GetBoneTween(Model *s, const char *name);
 void Model_GetBoneWorldMatrix(Model *model, void *, void *);
 void Model_GetBoundSphere(Model *o, Vec3 *outPos, float *outW);
 void Model_GetBounds(Model *o, Vec4 *hi, Vec4 *lo);
 int Model_GetMaterialCmdCount(Model *o, int i);
-Node *Model_GetMaterialTween(Model *s, const char *name);
+MaterialTween *Model_GetMaterialTween(Model *s, const char *name);
 int Model_GetPaletteFormat(Model *o, int i);
 int Model_GetPaletteKind(Model *o, int i);
 void *Model_GetPosition(Model *s, void *dst);

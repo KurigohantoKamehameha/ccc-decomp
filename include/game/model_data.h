@@ -45,10 +45,10 @@ typedef struct ModelBone {
     char padB8[0x8];
     Vec4 rotation;
     Vec3 scale;
-    char padDC[0x4];
+    int flags;
     short id;
     char padE2[0x2];
-    void * nextSibling;
+    int nextSibling;
     char padE8[0x8];
 } ModelBone;
 
@@ -82,7 +82,7 @@ typedef struct ModelData {
     Vec3 center;
     float radius;
     int flags;
-    void * drawPack;
+    struct ModelDrawPack *drawPack;
     void **textureResources;
 } ModelData;
 
@@ -90,5 +90,18 @@ typedef struct ModelBoneSet {
     int count;
     int *bones;
 } ModelBoneSet;
+
+typedef struct ModelMatCmdList {
+    unsigned int *cmds;
+    int f4;
+} ModelMatCmdList;
+
+typedef struct ModelDrawPack {
+    ModelBoneSet *sets;
+    int numSets;
+    int size;
+    unsigned int ****prims;
+    ModelMatCmdList *mats;
+} ModelDrawPack;
 
 #endif

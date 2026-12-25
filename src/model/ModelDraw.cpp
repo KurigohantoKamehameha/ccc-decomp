@@ -346,27 +346,21 @@ void Model_SetMaterialAnimSpeed(Model *model, float speed)
     model->materialSpeedScale = speed;
 }
 
-struct E24 {
-    int a, b, c;
-    void *palette;
-    int d, e;
-};
-
 int Model_GetPaletteKind(Model *model, int i)
 {
     int r = -1;
-    E24 *e = (E24 *)Model_GetTextureAt(model, i);
-    if (e)
-        r = Palette_GetKind((Palette *)e->palette);
+    Texture *texture = (Texture *)Model_GetTextureAt(model, i);
+    if (texture)
+        r = Palette_GetKind(texture->palette);
     return r;
 }
 
 int Model_GetPaletteFormat(Model *model, int i)
 {
     int r = -1;
-    E24 *e = (E24 *)Model_GetTextureAt(model, i);
-    if (e)
-        r = Palette_GetFormat((Palette *)e->palette);
+    Texture *texture = (Texture *)Model_GetTextureAt(model, i);
+    if (texture)
+        r = Palette_GetFormat(texture->palette);
     return r;
 }
 
@@ -491,20 +485,16 @@ void Model_DrawSorted(Model *model)
     }
 }
 
-struct CmdBuf {
-    unsigned int *cur;
-};
-
 void Model_QueueDraw(Model *model)
 {
     int i;
     unsigned int *p;
     RenderQueue_Select(1);
-    p = ((CmdBuf *)g_RenderQueue)->cur;
+    p = *(unsigned int **)g_RenderQueue;
     *p = 0x12;
     sceVfpuMemcpy(p + 4, (const unsigned int *)model->matrix.m, 0x40);
-    ((CmdBuf *)g_RenderQueue)->cur += 0x14;
-    *((CmdBuf *)g_RenderQueue)->cur = 0;
+    *(unsigned int **)g_RenderQueue += 0x14;
+    **(unsigned int **)g_RenderQueue = 0;
     sceGuSetMatrix(2, model->matrix.m);
     sceGuCallMode(0);
     for (i = 0; i < ((ModelData *)model->data)->meshCount; i++) {
@@ -521,18 +511,18 @@ void Model_QueueDraw(Model *model)
         }
         cmdList = ((void *)((ModelPartCmds *)model->parts)[i].commands);
         if (flag) {
-            unsigned int *q = ((CmdBuf *)g_RenderQueue)->cur;
+            unsigned int *q = *(unsigned int **)g_RenderQueue;
             q[0] = 0x1E;
             q[1] = (unsigned int)cmdList;
-            ((CmdBuf *)g_RenderQueue)->cur += 2;
-            *((CmdBuf *)g_RenderQueue)->cur = 0;
+            *(unsigned int **)g_RenderQueue += 2;
+            **(unsigned int **)g_RenderQueue = 0;
         } else {
             sceGuCallList(cmdList);
         }
     }
-    *((CmdBuf *)g_RenderQueue)->cur = 0x13;
-    ((CmdBuf *)g_RenderQueue)->cur += 1;
-    *((CmdBuf *)g_RenderQueue)->cur = 0;
+    **(unsigned int **)g_RenderQueue = 0x13;
+    *(unsigned int **)g_RenderQueue += 1;
+    **(unsigned int **)g_RenderQueue = 0;
 }
 
 void Model_DrawLists(Model *model)
@@ -628,29 +618,17 @@ void Model_FreeMaterialTweens(Model *model)
     }
 }
 
-struct Node {
-    int f0;
-    char pad0[0xC];
-    int positionMode;
-    char pad1[0x3C];
-    Pos3W position;
-    int scaleMode;
-    char pad2[0x3C];
-    Pos3W scale;
-    int rotationMode;
-    char pad3[0x3C];
-    Pos3W rotation;
-
-    Node() {}
+struct BoneTweensNew : BoneTweens {
+    BoneTweensNew() {}
 
     static void *operator new(unsigned int n) { return Mem_New(n); }
 
     static void *operator new(unsigned int n, int a) { return Heap3_NewTagged(n, a); }
 };
 
-Node *Model_GetBoneTween(Model *model, const char *name)
+BoneTweens *Model_GetBoneTween(Model *model, const char *name)
 {
-    Node *res = 0;
+    BoneTweens *res = 0;
     int i;
     if (!((ModelPartCmds *)model->parts))
         return 0;
@@ -660,7 +638,7 @@ Node *Model_GetBoneTween(Model *model, const char *name)
         memset(buf, 0, 0x21);
         memcpy(buf, mesh->name, 0x20);
         if (strcmp(buf, name) == 0) {
-            res = ((Node *)((ModelPartCmds *)model->parts)[i].tweens);
+            res = ((ModelPartCmds *)model->parts)[i].tweens;
             break;
         }
     }
@@ -668,18 +646,18 @@ Node *Model_GetBoneTween(Model *model, const char *name)
         return 0;
     if (!res) {
         if (model->useTaggedHeap) {
-            ((ModelPartCmds *)model->parts)[i].tweens = (BoneTweens *)(new (1) Node);
+            ((ModelPartCmds *)model->parts)[i].tweens = new (1) BoneTweensNew;
         } else {
-            ((ModelPartCmds *)model->parts)[i].tweens = (BoneTweens *)(new Node);
+            ((ModelPartCmds *)model->parts)[i].tweens = new BoneTweensNew;
         }
-        res = ((Node *)((ModelPartCmds *)model->parts)[i].tweens);
+        res = ((ModelPartCmds *)model->parts)[i].tweens;
         res->f0 = 0;
-        res->position = Pos3W(0.0f, 0.0f, 0.0f);
-        res->positionMode = 0;
-        res->rotation = Pos3W(0.0f, 0.0f, 0.0f);
-        res->rotationMode = 0;
-        res->scale = Pos3W(1.0f, 1.0f, 1.0f);
-        res->scaleMode = 0;
+        *(Pos3W *)&res->position.current = Pos3W(0.0f, 0.0f, 0.0f);
+        res->position.mode = 0;
+        *(Pos3W *)&res->rotation.current = Pos3W(0.0f, 0.0f, 0.0f);
+        res->rotation.mode = 0;
+        *(Pos3W *)&res->scale.current = Pos3W(1.0f, 1.0f, 1.0f);
+        res->scale.mode = 0;
     }
     return res;
 }
@@ -714,67 +692,38 @@ void Model_StartBoneTween(Model *model, int name, int idx, int mode, int duratio
     model->flags |= 0x200;
 }
 
-typedef struct O {
-    char p0[0x10];
-    int a;
-    int b;
-    int c;
-    char p1c[4];
-    Vec2W d;
-    Vec2W e;
-    Vec2W f;
-    Vec2W g;
-    float s;
-    float t;
-    float u;
-    float v;
-} O;
-
 void Model_StartUvTween(int model, int name, int mode, int duration, Vec2W *from, Vec2W *to, Vec2W *step,
     float angleFrom, float angleTo, float angleStep)
 {
-    O *o = (O *)Model_GetMaterialTween((Model *)model, (const char *)name);
-    if (o) {
-        o->a = mode;
-        o->b = 0;
-        o->c = duration;
-        o->e = *from;
-        o->f = *to;
-        o->g = *step;
-        o->d = o->e;
-        o->s = angleFrom;
-        o->t = angleTo;
-        o->u = angleStep;
-        o->v = angleFrom;
+    MaterialTween *matTween = Model_GetMaterialTween((Model *)model, (const char *)name);
+    if (matTween) {
+        matTween->uv.mode = mode;
+        matTween->uv.time = 0;
+        matTween->uv.duration = duration;
+        matTween->uv.from = *from;
+        matTween->uv.to = *to;
+        matTween->uv.step = *step;
+        matTween->uv.current = matTween->uv.from;
+        matTween->uv.angleFrom = angleFrom;
+        matTween->uv.angleTo = angleTo;
+        matTween->uv.angleStep = angleStep;
+        matTween->uv.angle = angleFrom;
     }
 }
 
-struct S1;
-
-struct S1 {
-    char pad0[0x80];
-    int mode;
-    int time;
-    int duration;
-    int current;
-    int from;
-    int to;
-    int step;
-};
-
 void Model_StartColorTween(int model, int name, int mode, int duration, int from, int to, int step)
 {
-    S1 *tween = (S1 *)Model_GetMaterialTween((Model *)model, (const char *)name);
-    if (tween == 0) {
+    MaterialTween *matTween = Model_GetMaterialTween((Model *)model, (const char *)name);
+    if (matTween == 0) {
         return;
     }
-    tween->mode = mode;
-    tween->time = 0;
-    tween->duration = duration;
-    tween->from = from;
-    tween->to = to;
-    tween->step = step;
-    tween->current = from;
+    matTween->color.mode = mode;
+    matTween->color.time = 0;
+    matTween->color.duration = duration;
+    matTween->color.from = from;
+    matTween->color.to = to;
+    matTween->color.step = step;
+    matTween->color.current = from;
 }
 
 void Model_EnableMaterialTween(Model *model, const char *name)
@@ -796,19 +745,6 @@ void Model_EnableMaterialTween(Model *model, const char *name)
 }
 
 typedef unsigned int u32;
-
-struct MatList {
-    u32 *cmds;
-    int f4;
-};
-
-struct Pack {
-    ModelBoneSet *sets;
-    int numSets;
-    int size;
-    u32 ****prims;
-    MatList *mats;
-};
 
 union Bits {
     float f;
@@ -840,7 +776,7 @@ union Bits {
 
 int Model_BuildDrawLists(Model *model)
 {
-    Pack *pack = ((Pack *)((ModelData *)model->data)->drawPack);
+    ModelDrawPack *pack = ((ModelData *)model->data)->drawPack;
     int i, j, k;
     int cmdSize, size, partsSize;
     MeshGroup *sub;
@@ -1016,17 +952,6 @@ int Model_BuildDrawLists(Model *model)
     return 1;
 }
 
-struct Track {
-    int f0, f4, f8, fC;
-    BoneTween tw[3];
-};
-
-struct Bone {
-    char pad0[0x24];
-    int mtx;
-    char pad28[0x10];
-};
-
 inline void Copy(Vec3WA &o, const Vec3Copy &r)
 {
     o.x = r.x;
@@ -1080,21 +1005,21 @@ void Model_UpdateBoneTweens(Model *model)
     if (!(((int)model->flags) & 0x200))
         return;
     for (int i = 0; i < ((ModelData *)model->data)->meshCount; i++) {
-        Bone *bone = &((Bone *)((ModelData *)model->data)->meshes)[i];
-        Track *track = ((Track *)((ModelPartCmds *)model->parts)[i].tweens);
+        ModelMesh *mesh = &((ModelData *)model->data)->meshes[i];
+        BoneTweens *track = ((ModelPartCmds *)model->parts)[i].tweens;
         if (!track)
             continue;
         int active = 0;
         for (int j = 0; j < 3; j++) {
             switch (j) {
             case 0:
-                tween = &((Track *)((ModelPartCmds *)model->parts)[i].tweens)->tw[0];
+                tween = &((ModelPartCmds *)model->parts)[i].tweens->position;
                 break;
             case 1:
-                tween = &((Track *)((ModelPartCmds *)model->parts)[i].tweens)->tw[1];
+                tween = &((ModelPartCmds *)model->parts)[i].tweens->scale;
                 break;
             case 2:
-                tween = &((Track *)((ModelPartCmds *)model->parts)[i].tweens)->tw[2];
+                tween = &((ModelPartCmds *)model->parts)[i].tweens->rotation;
                 break;
             }
             if (tween->mode)
@@ -1220,26 +1145,26 @@ void Model_UpdateBoneTweens(Model *model)
         }
         if (active) {
             Vec4A v;
-            Vfpu_Mat4Identity(&(*(Mat44A **)&model->boneMatrices)[bone->mtx]);
-            v.x = track->tw[1].current.x;
-            v.y = track->tw[1].current.y;
-            v.z = track->tw[1].current.z;
+            Vfpu_Mat4Identity(&(*(Mat44A **)&model->boneMatrices)[mesh->bone]);
+            v.x = track->scale.current.x;
+            v.y = track->scale.current.y;
+            v.z = track->scale.current.z;
             v.w = 1.0f;
-            Scale(&(*(Mat44A **)&model->boneMatrices)[bone->mtx], v);
-            v.x = track->tw[2].current.x * 0.017453292f;
-            v.y = track->tw[2].current.y * 0.017453292f;
-            v.z = track->tw[2].current.z * 0.017453292f;
+            Scale(&(*(Mat44A **)&model->boneMatrices)[mesh->bone], v);
+            v.x = track->rotation.current.x * 0.017453292f;
+            v.y = track->rotation.current.y * 0.017453292f;
+            v.z = track->rotation.current.z * 0.017453292f;
             v.w = 1.0f;
             sceVfpuMatrix4Rot(
-                &(*(Mat44A **)&model->boneMatrices)[bone->mtx], &(*(Mat44A **)&model->boneMatrices)[bone->mtx], &v);
-            v.x = track->tw[0].current.x;
-            v.y = track->tw[0].current.y;
-            v.z = track->tw[0].current.z;
+                &(*(Mat44A **)&model->boneMatrices)[mesh->bone], &(*(Mat44A **)&model->boneMatrices)[mesh->bone], &v);
+            v.x = track->position.current.x;
+            v.y = track->position.current.y;
+            v.z = track->position.current.z;
             v.w = 1.0f;
             Vfpu_Mat4Translate(
-                &(*(Mat44A **)&model->boneMatrices)[bone->mtx], &(*(Mat44A **)&model->boneMatrices)[bone->mtx], &v);
-            Vfpu_Mat4Mul(&(*(Mat44A **)&model->boneMatrices)[bone->mtx], &(*(Mat44A **)&model->boneMatrices)[bone->mtx],
-                &(*(Mat44A **)&model->skinMatrices)[bone->mtx]);
+                &(*(Mat44A **)&model->boneMatrices)[mesh->bone], &(*(Mat44A **)&model->boneMatrices)[mesh->bone], &v);
+            Vfpu_Mat4Mul(&(*(Mat44A **)&model->boneMatrices)[mesh->bone],
+                &(*(Mat44A **)&model->boneMatrices)[mesh->bone], &(*(Mat44A **)&model->skinMatrices)[mesh->bone]);
         }
     }
 }

@@ -1,39 +1,12 @@
 #include "game/vec.h"
 #include "game/tex_ref.h"
+#include "game/model.h"
+#include "game/model_data.h"
 #include "game/heap3_funcs.h"
 #include "game/model_funcs.h"
 #include "game/tex_ref_funcs.h"
 #include "game/vfpu_funcs.h"
 #include "game/mem_globals.h"
-
-struct Node {
-    char p0[0x20];
-    void *track;
-    char p24[0xC];
-};
-
-struct Data {
-    int bones;
-    int f4;
-    int nodes;
-    struct Node *node;
-    char p10[0x38];
-    int flags;
-    int f4C;
-    void **names;
-};
-
-struct Model {
-    int flags;
-    struct Data *data;
-    char p8[0x128];
-    struct Mat44 *local;
-    struct Mat44 *world;
-    char p138[8];
-    struct TexRef *track;
-    char p144[0xE4];
-    unsigned char tagged;
-};
 
 extern "C" {
 void *func_0898854C(char *, int, int, void *(*)(void *), int);
@@ -55,50 +28,50 @@ inline struct TexRef *NewPool(int m)
 
 void Model_CreateInstanceData(Model *model, unsigned char tagged)
 {
-    model->tagged = tagged;
-    if (model->local) {
-        Model_FreeMemory(model, model->local);
-        model->local = 0;
+    model->useTaggedHeap = tagged;
+    if (model->skinMatrices) {
+        Model_FreeMemory(model, model->skinMatrices);
+        model->skinMatrices = 0;
     }
-    if (model->world) {
-        Model_FreeMemory(model, model->world);
-        model->world = 0;
+    if (model->boneMatrices) {
+        Model_FreeMemory(model, model->boneMatrices);
+        model->boneMatrices = 0;
     }
-    int size = model->data->bones * sizeof(struct Mat44);
+    int size = ((ModelData *)model->data)->boneCount * sizeof(struct Mat44);
     if (tagged) {
-        model->local = (struct Mat44 *)Model_NewTaggedMemoryOrFail(model, size);
-        model->world = (struct Mat44 *)Model_NewTaggedMemoryOrFail(model, size);
+        model->skinMatrices = (Mat4 *)Model_NewTaggedMemoryOrFail(model, size);
+        model->boneMatrices = (Mat4 *)Model_NewTaggedMemoryOrFail(model, size);
     } else {
-        model->local = (struct Mat44 *)Model_NewMemoryOrFail(model, size);
-        model->world = (struct Mat44 *)Model_NewMemoryOrFail(model, size);
+        model->skinMatrices = (Mat4 *)Model_NewMemoryOrFail(model, size);
+        model->boneMatrices = (Mat4 *)Model_NewMemoryOrFail(model, size);
     }
-    for (int i = 0; i < model->data->bones; i++) {
-        Vfpu_Mat4Identity(&model->local[i]);
-        Vfpu_Mat4Identity(&model->world[i]);
+    for (int i = 0; i < ((ModelData *)model->data)->boneCount; i++) {
+        Vfpu_Mat4Identity(&model->skinMatrices[i]);
+        Vfpu_Mat4Identity(&model->boneMatrices[i]);
     }
     if (tagged)
-        model->track = NewPool(model->data->nodes);
+        model->textures = NewPool(((ModelData *)model->data)->textureCount);
     else
-        model->track =
-            (struct TexRef *)__vec_new(0, model->data->nodes, sizeof(struct TexRef), (void *(*)(void *))TexRef_Ctor);
-    if (!(model->data->flags & 4)) {
-        for (int i = 0; i < model->data->nodes; i++) {
-            void *t = model->data->node[i].track;
+        model->textures = __vec_new(
+            0, ((ModelData *)model->data)->textureCount, sizeof(struct TexRef), (void *(*)(void *))TexRef_Ctor);
+    if (!(((ModelData *)model->data)->flags & 4)) {
+        for (int i = 0; i < ((ModelData *)model->data)->textureCount; i++) {
+            void *t = ((ModelData *)model->data)->textures[i].texture;
             if (t)
-                TexRef_SetTexture(&model->track[i], t);
+                TexRef_SetTexture(&((TexRef *)model->textures)[i], t);
         }
     } else {
-        for (int i = 0; i < model->data->nodes; i++) {
-            void *t = model->data->node[i].track;
+        for (int i = 0; i < ((ModelData *)model->data)->textureCount; i++) {
+            void *t = ((ModelData *)model->data)->textures[i].texture;
             if (t) {
-                if (model->data->names[i])
-                    TexRef_SetTexture(&model->track[i], model->data->names[i]);
+                if (((ModelData *)model->data)->textureResources[i])
+                    TexRef_SetTexture(&((TexRef *)model->textures)[i], ((ModelData *)model->data)->textureResources[i]);
                 else
-                    TexRef_SetTexture(&model->track[i], t);
+                    TexRef_SetTexture(&((TexRef *)model->textures)[i], t);
             }
         }
     }
     Model_BuildBindPose(model);
-    if (model->data->flags & 1)
+    if (((ModelData *)model->data)->flags & 1)
         Model_BuildDrawLists(model);
 }

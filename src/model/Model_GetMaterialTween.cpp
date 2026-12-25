@@ -7,30 +7,17 @@
 #include "game/mem_funcs.h"
 #include "game/model_funcs.h"
 
-struct Node {
-    int f0;
-    char pad0[0xC];
-    int uvMode;
-    char pad1[0xC];
-    Pos2W uv;
-    char pad2[0x3C];
-    float angle;
-    Pos2W offset;
-    int colorMode;
-    char pad3[0x8];
-    unsigned int color;
-    char pad4[0x10];
-
-    Node() {}
+struct MaterialTweenNew : MaterialTween {
+    MaterialTweenNew() {}
 
     static void *operator new(unsigned int n) { return Mem_New(n); }
 
     static void *operator new(unsigned int n, int a) { return Heap3_NewTagged(n, a); }
 };
 
-Node *Model_GetMaterialTween(Model *model, const char *name)
+MaterialTween *Model_GetMaterialTween(Model *model, const char *name)
 {
-    Node *res = 0;
+    MaterialTween *res = 0;
     int i;
     if (!((ModelMaterialCmds *)model->materials))
         return 0;
@@ -40,7 +27,7 @@ Node *Model_GetMaterialTween(Model *model, const char *name)
         memset(buf, 0, 0x21);
         memcpy(buf, material->name, 0x20);
         if (strcmp(buf, name) == 0) {
-            res = ((Node *)((ModelMaterialCmds *)model->materials)[i].tween);
+            res = ((ModelMaterialCmds *)model->materials)[i].tween;
             break;
         }
     }
@@ -48,18 +35,18 @@ Node *Model_GetMaterialTween(Model *model, const char *name)
         return 0;
     if (!res) {
         if (model->useTaggedHeap) {
-            ((ModelMaterialCmds *)model->materials)[i].tween = (MaterialTween *)(new (1) Node);
+            ((ModelMaterialCmds *)model->materials)[i].tween = new (1) MaterialTweenNew;
         } else {
-            ((ModelMaterialCmds *)model->materials)[i].tween = (MaterialTween *)(new Node);
+            ((ModelMaterialCmds *)model->materials)[i].tween = new MaterialTweenNew;
         }
-        res = ((Node *)((ModelMaterialCmds *)model->materials)[i].tween);
+        res = ((ModelMaterialCmds *)model->materials)[i].tween;
         res->f0 = 0;
-        res->uvMode = 0;
-        res->uv = Pos2W(0.0f, 0.0f);
-        res->offset = Pos2W(0.0f, 0.0f);
-        res->angle = 0.0f;
-        res->colorMode = 0;
-        res->color = 0xFF9B9B9B;
+        res->uv.mode = 0;
+        *(Pos2W *)&res->uv.current = Pos2W(0.0f, 0.0f);
+        *(Pos2W *)&res->offset = Pos2W(0.0f, 0.0f);
+        res->uv.angle = 0.0f;
+        res->color.mode = 0;
+        res->color.current = 0xFF9B9B9B;
     }
     return res;
 }
