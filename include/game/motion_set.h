@@ -3,6 +3,10 @@
 
 #include "game/vec.h"
 
+#define MOTION_SET_LOOP 0x1
+#define MOTION_SET_DONE 0x2
+#define MOTION_SET_FADE 0x4
+
 typedef struct MotionSet {
     int flags;
     int count;

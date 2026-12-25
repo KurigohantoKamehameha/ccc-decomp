@@ -84,16 +84,16 @@ FORCE_INLINE void SkipName(Script *script)
 
 FORCE_INLINE Actor *ReadActor(Script *script)
 {
-    Actor *act = Actor_FindByName((const char *)script->pc);
+    Actor *actor = Actor_FindByName((const char *)script->pc);
     SkipName(script);
-    return act;
+    return actor;
 }
 
 FORCE_INLINE void SkipGivenName(Script *script, const int *name)
 {
-    int *pc = script->pc;
+    int *start = script->pc;
     int size = strlen((const char *)name) + 1;
-    script->pc = pc + STRING_WORDS(size);
+    script->pc = start + STRING_WORDS(size);
 }
 
 FORCE_INLINE void SetResult(Script *script, int value)
@@ -118,49 +118,49 @@ FORCE_INLINE void SkipOpAndName(Script *script)
 }
 
 // The operand pointers are shared by all ops; one set per op would make the stack frame larger.
-FORCE_INLINE void FindActorByKind(Script *script, int *pc, int *&a)
+FORCE_INLINE void FindActorByKind(Script *script, int *pc, int *&operand)
 {
-    script->pc = Script_ReadOpOperand(script, pc, &a);
-    int kind = *a;
-    Actor *act = Actor_FindByKind(kind);
-    SetResult(script, (int)act);
+    script->pc = Script_ReadOpOperand(script, pc, &operand);
+    int kind = *operand;
+    Actor *actor = Actor_FindByKind(kind);
+    SetResult(script, (int)actor);
 }
 
-FORCE_INLINE void SetFoundActorFlags(Script *script, int *pc, int *&a, int *&b)
+FORCE_INLINE void SetFoundActorFlags(Script *script, int *pc, int *&address, int *&flags)
 {
-    script->pc = Script_ReadOpOperands2(script, pc, &a, &b);
-    Actor *act = (Actor *)*a;
-    if (act)
-        act->flags |= *b;
+    script->pc = Script_ReadOpOperands2(script, pc, &address, &flags);
+    Actor *actor = (Actor *)*address;
+    if (actor)
+        actor->flags |= *flags;
 }
 
-FORCE_INLINE void SetFoundActorPosition(Script *script, int *pc, int *&a)
+FORCE_INLINE void SetFoundActorPosition(Script *script, int *pc, int *&address)
 {
-    script->pc = Script_ReadOpOperand(script, pc, &a);
-    Actor *act = (Actor *)*a;
-    if (act) {
-        const Pos3W *v_src = (Pos3W *)script->pc;
-        Pos3W v;
-        v.x = v_src->x;
-        v.y = v_src->y;
-        v.z = v_src->z;
-        Actor_SetPosVec(act, &v);
-        act->footprintDelay = 4;
+    script->pc = Script_ReadOpOperand(script, pc, &address);
+    Actor *actor = (Actor *)*address;
+    if (actor) {
+        const Pos3W *source = (Pos3W *)script->pc;
+        Pos3W position;
+        position.x = source->x;
+        position.y = source->y;
+        position.z = source->z;
+        Actor_SetPosVec(actor, &position);
+        actor->footprintDelay = 4;
     }
     script->pc += 3;
 }
 
-FORCE_INLINE void SetFoundActorYaw(Script *script, int *pc, int *&a)
+FORCE_INLINE void SetFoundActorYaw(Script *script, int *pc, int *&address)
 {
-    script->pc = Script_ReadOpOperand(script, pc, &a);
-    Actor *act = (Actor *)*a;
-    Pos3W r;
-    r.x = 0.0f;
-    r.y = *(float *)script->pc * 0.017453292f;
-    r.z = 0.0f;
-    if (act) {
-        Actor_SetRotationVec(act, &r);
-        Actor_SyncLookAt(act);
+    script->pc = Script_ReadOpOperand(script, pc, &address);
+    Actor *actor = (Actor *)*address;
+    Pos3W rotation;
+    rotation.x = 0.0f;
+    rotation.y = *(float *)script->pc * 0.017453292f;
+    rotation.z = 0.0f;
+    if (actor) {
+        Actor_SetRotationVec(actor, &rotation);
+        Actor_SyncLookAt(actor);
     }
     script->pc += 1;
 }
@@ -211,90 +211,87 @@ FORCE_INLINE void TurnToActor(Script *script, int *pc)
 
 FORCE_INLINE void MoveToPositionNameLast(Script *script, int *pc)
 {
-    Pos3W v;
-    float *t;
-    script->pc = Script_ReadOpOperand(script, pc, (int **)&t);
-    const Pos3W *v_src = (Pos3W *)script->pc;
-    v.x = v_src->x;
-    v.y = v_src->y;
-    v.z = v_src->z;
+    Pos3W target;
+    float *speed;
+    script->pc = Script_ReadOpOperand(script, pc, (int **)&speed);
+    const Pos3W *source = (Pos3W *)script->pc;
+    target.x = source->x;
+    target.y = source->y;
+    target.z = source->z;
     script->pc += 3;
-    Actor *act = ReadActor(script);
-    if (act)
-        Actor_MoveTo(act, &v, *t);
+    Actor *actor = ReadActor(script);
+    if (actor)
+        Actor_MoveTo(actor, &target, *speed);
 }
 
-FORCE_INLINE void MoveToMarker(Script *script, int *pc, int *&a)
+FORCE_INLINE void MoveToMarker(Script *script, int *pc, int *&markerId)
 {
-    float *t;
-    script->pc = Script_ReadOpOperands2(script, pc, &a, (int **)&t);
-    Actor *act = ReadActor(script);
-    if (!act)
+    float *speed;
+    script->pc = Script_ReadOpOperands2(script, pc, &markerId, (int **)&speed);
+    Actor *actor = ReadActor(script);
+    if (!actor)
         return;
-    void *spawn = (void *)BgField_GetDesign();
-    if (!spawn)
+    DesignData *design = (DesignData *)BgField_GetDesign();
+    if (!design)
         return;
-    DesignMarker *marker = DesignData_FindStartMarker((DesignData *)spawn, *a);
+    DesignMarker *marker = DesignData_FindStartMarker(design, *markerId);
     if (!marker)
         return;
-    Actor_MoveTo(act, &marker->position, *t);
+    Actor_MoveTo(actor, &marker->position, *speed);
 }
 
-FORCE_INLINE void PlaceAtMarker(Script *script, int *pc, int *&a)
+FORCE_INLINE void PlaceAtMarker(Script *script, int *pc, int *&operand)
 {
-    Actor *act;
     int mask = 0;
-    script->pc = Script_ReadOpOperand(script, pc, &a);
-    act = Actor_FindByName((const char *)script->pc);
+    script->pc = Script_ReadOpOperand(script, pc, &operand);
+    Actor *actor = Actor_FindByName((const char *)script->pc);
     int *base = script->pc;
     int count = strlen((const char *)base) + 1;
     count += 3;
     mask = ~3;
     script->pc = base + (count & mask) / 4;
-    if (!act)
+    if (!actor)
         return;
-    void *spawn = (void *)BgField_GetDesign();
-    if (!spawn)
+    DesignData *design = (DesignData *)BgField_GetDesign();
+    if (!design)
         return;
-    int startMarkerId;
-    int markerId = *a;
-    startMarkerId = markerId;
-    DesignMarker *marker = DesignData_FindStartMarker((DesignData *)spawn, startMarkerId);
+    int markerId = *operand;
+    DesignMarker *marker = DesignData_FindStartMarker(design, markerId);
     if (!marker)
         return;
-    Actor_SetPosVec(act, &marker->position);
-    Actor_SetRotY(act, marker->rotation.y);
-    Actor_UpdateGround(act);
-    Actor_SyncLookAt(act);
-    act->moveFlags &= mask;
-    act->footprintDelay = 4;
-    act->moving = 0;
+    Actor_SetPosVec(actor, &marker->position);
+    Actor_SetRotY(actor, marker->rotation.y);
+    Actor_UpdateGround(actor);
+    Actor_SyncLookAt(actor);
+    actor->moveFlags &= mask;
+    actor->footprintDelay = 4;
+    actor->moving = 0;
 }
 
-FORCE_INLINE void TurnToMarkerYaw(Script *script, int *pc, int *&a)
+FORCE_INLINE void TurnToMarkerYaw(Script *script, int *pc, int *&markerId)
 {
-    float *t;
-    script->pc = Script_ReadOpOperands2(script, pc, &a, (int **)&t);
-    Actor *act = ReadActor(script);
+    float *turnSpeed;
+    script->pc = Script_ReadOpOperands2(script, pc, &markerId, (int **)&turnSpeed);
+    Actor *actor = ReadActor(script);
     SetResult(script, 0);
-    if (!act)
+    if (!actor)
         return;
-    void *spawn = (void *)BgField_GetDesign();
-    if (!spawn)
+    DesignData *design = (DesignData *)BgField_GetDesign();
+    if (!design)
         return;
-    DesignMarker *marker = DesignData_FindStartMarker((DesignData *)spawn, *a);
+    DesignMarker *marker = DesignData_FindStartMarker(design, *markerId);
     if (!marker)
         return;
-    int r = Actor_TurnToRad(act, marker->rotation.y, *t);
-    SetResult(script, r);
+    int turning = Actor_TurnToRad(actor, marker->rotation.y, *turnSpeed);
+    SetResult(script, turning);
 }
 
-FORCE_INLINE void SetAction(Script *script, int *pc, int *&a)
+FORCE_INLINE void SetAction(Script *script, int *pc, int *&action)
 {
-    script->pc = Script_ReadOpOperand(script, pc, &a);
-    Actor *act = Actor_FindByName((const char *)script->pc);
-    if (act)
-        Actor_SetAction(act, *a, 1);
+    script->pc = Script_ReadOpOperand(script, pc, &action);
+    Actor *actor = Actor_FindByName((const char *)script->pc);
+    if (actor)
+        Actor_SetAction(actor, *action, 1);
     SkipName(script);
 }
 
@@ -310,51 +307,51 @@ FORCE_INLINE void ShowActor(Script *script, int *pc)
     SkipOpAndName(script);
 }
 
-FORCE_INLINE void SetHands(Script *script, int *pc, int *&a, int *&b)
+FORCE_INLINE void SetHands(Script *script, int *pc, int *&side, int *&shape)
 {
-    script->pc = Script_ReadOpOperands2(script, pc, &a, &b);
-    Actor *act = Actor_FindByName((const char *)script->pc);
-    if (act)
-        Actor_SetHands(act, *a, *b, 0);
+    script->pc = Script_ReadOpOperands2(script, pc, &side, &shape);
+    Actor *actor = Actor_FindByName((const char *)script->pc);
+    if (actor)
+        Actor_SetHands(actor, *side, *shape, 0);
     SkipName(script);
 }
 
-FORCE_INLINE void SetHome(Script *script, int *pc, int *&a)
+FORCE_INLINE void SetHome(Script *script, int *pc, int *&kind)
 {
-    script->pc = Script_ReadOpOperand(script, pc, &a);
-    Actor *act = Actor_FindByKind(*a);
-    if (act) {
-        act->spawnPos.x = ((float *)script->pc)[0];
-        act->spawnPos.y = ((float *)script->pc)[1];
-        act->spawnPos.z = ((float *)script->pc)[2];
-        act->homeRange = ((float *)script->pc)[3];
+    script->pc = Script_ReadOpOperand(script, pc, &kind);
+    Actor *actor = Actor_FindByKind(*kind);
+    if (actor) {
+        actor->spawnPos.x = ((float *)script->pc)[0];
+        actor->spawnPos.y = ((float *)script->pc)[1];
+        actor->spawnPos.z = ((float *)script->pc)[2];
+        actor->homeRange = ((float *)script->pc)[3];
     }
     script->pc += 4;
 }
 
-FORCE_INLINE void StartFade(Script *script, int *pc, int *&a, int *&b, int *&c)
+FORCE_INLINE void StartFade(Script *script, int *pc, int *&state, int *&color, int *&length)
 {
-    script->pc = Script_ReadOpOperands2(script, pc, &a, &b);
-    script->pc = Script_ReadOperand(script, script->pc, &c);
-    Actor *act = Actor_FindByName((const char *)script->pc);
-    if (act)
-        Actor_StartFade(act, *a, *b, *c);
+    script->pc = Script_ReadOpOperands2(script, pc, &state, &color);
+    script->pc = Script_ReadOperand(script, script->pc, &length);
+    Actor *actor = Actor_FindByName((const char *)script->pc);
+    if (actor)
+        Actor_StartFade(actor, *state, *color, *length);
     SkipName(script);
 }
 
-FORCE_INLINE void GetDistanceToArea(Script *script, int *pc, int *&a, int *&b)
+FORCE_INLINE void GetDistanceToArea(Script *script, int *pc, int *&group, int *&radius)
 {
-    script->pc = Script_ReadOpOperands2(script, pc, &a, &b);
-    Actor *act = Actor_FindByName((const char *)script->pc);
-    if (BgField_GetNavigation() && act) {
-        AreaShape *area = AreaShape_FindByGroup(*a);
+    script->pc = Script_ReadOpOperands2(script, pc, &group, &radius);
+    Actor *actor = Actor_FindByName((const char *)script->pc);
+    if (BgField_GetNavigation() && actor) {
+        AreaShape *area = AreaShape_FindByGroup(*group);
         if (area) {
-            Pos3W pos;
-            Actor_GetPos(act, &pos);
-            int d =
-                NavGrid_GetDistance((NavGrid *)BgField_GetNavigation(), &pos, (const void *)(*(int *)&area->shape)) -
-                *b;
-            SetResult(script, d);
+            Pos3W position;
+            Actor_GetPos(actor, &position);
+            int distance = NavGrid_GetDistance(
+                               (NavGrid *)BgField_GetNavigation(), &position, (const void *)(*(int *)&area->shape)) -
+                           *radius;
+            SetResult(script, distance);
         } else {
             SetResult(script, 99999);
         }
@@ -362,117 +359,117 @@ FORCE_INLINE void GetDistanceToArea(Script *script, int *pc, int *&a, int *&b)
     SkipName(script);
 }
 
-FORCE_INLINE void SetIdleMotion(Script *script, int *pc, int *&a)
+FORCE_INLINE void SetIdleMotion(Script *script, int *pc, int *&motion)
 {
-    script->pc = Script_ReadOpOperand(script, pc, &a);
-    Actor *act = Actor_FindByName((const char *)script->pc);
-    if (act) {
-        act->motionMode = *a;
-        act->primaryAction = ACTION_IDLE;
-        act->flags |= 2;
+    script->pc = Script_ReadOpOperand(script, pc, &motion);
+    Actor *actor = Actor_FindByName((const char *)script->pc);
+    if (actor) {
+        actor->motionMode = *motion;
+        actor->primaryAction = ACTION_IDLE;
+        actor->flags |= ACTOR_HAS_PRIMARY_ACTION;
     }
     SkipName(script);
 }
 
-FORCE_INLINE void SetStateFlags(Script *script, int *pc, int *&a)
+FORCE_INLINE void SetStateFlags(Script *script, int *pc, int *&flags)
 {
-    script->pc = Script_ReadOpOperand(script, pc, &a);
-    Actor *act = Actor_FindByName((const char *)script->pc);
-    if (act)
-        act->stateFlags |= *a;
+    script->pc = Script_ReadOpOperand(script, pc, &flags);
+    Actor *actor = Actor_FindByName((const char *)script->pc);
+    if (actor)
+        actor->stateFlags |= *flags;
     SkipName(script);
 }
 
-FORCE_INLINE void ClearStateFlags(Script *script, int *pc, int *&a)
+FORCE_INLINE void ClearStateFlags(Script *script, int *pc, int *&flags)
 {
-    script->pc = Script_ReadOpOperand(script, pc, &a);
-    Actor *act = Actor_FindByName((const char *)script->pc);
-    if (act)
-        act->stateFlags &= ~*a;
+    script->pc = Script_ReadOpOperand(script, pc, &flags);
+    Actor *actor = Actor_FindByName((const char *)script->pc);
+    if (actor)
+        actor->stateFlags &= ~*flags;
     SkipName(script);
 }
 
-FORCE_INLINE void SetFlags(Script *script, int *pc, int *&a)
+FORCE_INLINE void SetFlags(Script *script, int *pc, int *&flags)
 {
-    script->pc = Script_ReadOpOperand(script, pc, &a);
-    Actor *act = Actor_FindByName((const char *)script->pc);
-    if (act)
-        act->flags |= *a;
+    script->pc = Script_ReadOpOperand(script, pc, &flags);
+    Actor *actor = Actor_FindByName((const char *)script->pc);
+    if (actor)
+        actor->flags |= *flags;
     SkipName(script);
 }
 
-FORCE_INLINE void ClearFlags(Script *script, int *pc, int *&a)
+FORCE_INLINE void ClearFlags(Script *script, int *pc, int *&flags)
 {
-    script->pc = Script_ReadOpOperand(script, pc, &a);
-    Actor *act = Actor_FindByName((const char *)script->pc);
-    if (act)
-        act->flags &= ~*a;
+    script->pc = Script_ReadOpOperand(script, pc, &flags);
+    Actor *actor = Actor_FindByName((const char *)script->pc);
+    if (actor)
+        actor->flags &= ~*flags;
     SkipName(script);
 }
 
-FORCE_INLINE void ClearOptions(Script *script, int *pc, int *&a)
+FORCE_INLINE void ClearOptions(Script *script, int *pc, int *&options)
 {
-    script->pc = Script_ReadOpOperand(script, pc, &a);
-    Actor *act = Actor_FindByName((const char *)script->pc);
-    if (act)
-        act->options &= ~*a;
+    script->pc = Script_ReadOpOperand(script, pc, &options);
+    Actor *actor = Actor_FindByName((const char *)script->pc);
+    if (actor)
+        actor->options &= ~*options;
     SkipName(script);
 }
 
 FORCE_INLINE void SetLookAtMode(Script *script)
 {
     script->pc += 1;
-    Actor *act = Actor_FindByName((const char *)script->pc);
+    Actor *actor = Actor_FindByName((const char *)script->pc);
     SkipName(script);
-    if (act)
-        Actor_SetLookAtMode(act, *script->pc);
+    if (actor)
+        Actor_SetLookAtMode(actor, *script->pc);
     script->pc += 1;
 }
 
 FORCE_INLINE void SetLookAtRange(Script *script, int *pc)
 {
     script->pc = pc + 1;
-    Actor *act = Actor_FindByName((const char *)script->pc);
+    Actor *actor = Actor_FindByName((const char *)script->pc);
     SkipName(script);
-    if (act)
-        Actor_SetLookAtRange(act, *(float *)script->pc);
+    if (actor)
+        Actor_SetLookAtRange(actor, *(float *)script->pc);
     script->pc += 1;
 }
 
 FORCE_INLINE void LookAtMarker(Script *script)
 {
     int markerId = 0;
-    Actor *act = 0;
+    Actor *actor = 0;
     script->pc += 1;
-    act = ReadActor(script);
+    actor = ReadActor(script);
     markerId = *script->pc;
     script->pc += 1;
-    if (!act)
+    if (!actor)
         return;
-    void *spawn = (void *)BgField_GetDesign();
-    if (!spawn)
+    DesignData *design = (DesignData *)BgField_GetDesign();
+    if (!design)
         return;
-    DesignMarker *marker = DesignData_FindStartMarker((DesignData *)spawn, markerId);
+    DesignMarker *marker = DesignData_FindStartMarker(design, markerId);
     if (!marker)
         return;
-    Actor_LookAtPoint(act, marker->position.x, marker->position.y, marker->position.z);
+    Actor_LookAtPoint(actor, marker->position.x, marker->position.y, marker->position.z);
 }
 
-FORCE_INLINE void SetArriveDistance(Script *script, int *pc, int *&a)
+FORCE_INLINE void SetArriveDistance(Script *script, int *pc, int *&kind)
 {
-    script->pc = Script_ReadOpOperand(script, pc, &a);
-    Actor *act = Actor_FindByKind(*a);
-    if (act)
-        act->arriveDistance = *(float *)script->pc;
+    script->pc = Script_ReadOpOperand(script, pc, &kind);
+    Actor *actor = Actor_FindByKind(*kind);
+    if (actor)
+        actor->arriveDistance = *(float *)script->pc;
     script->pc += 1;
 }
 
-FORCE_INLINE void SelectFace(Script *script, int *pc, int *&a)
+FORCE_INLINE void SelectFace(Script *script, int *pc, int *&face)
 {
-    script->pc = Script_ReadOpOperand(script, pc, &a);
-    Actor *act = ReadActor(script);
-    if (act)
-        Actor_SelectFace(act, *a);
+    script->pc = Script_ReadOpOperand(script, pc, &face);
+    Actor *actor = ReadActor(script);
+    if (actor)
+        Actor_SelectFace(actor, *face);
 }
 
 FORCE_INLINE void AttachArea(Script *script, int *pc, int *&markerId)
@@ -490,12 +487,12 @@ FORCE_INLINE void AttachArea(Script *script, int *pc, int *&markerId)
     Actor_GetPos(actor, (Pos3W *)marker);
 }
 
-FORCE_INLINE void ShowWeapon(Script *script, int *pc, int *&a, int *&b)
+FORCE_INLINE void ShowWeapon(Script *script, int *pc, int *&weapon, int *&show)
 {
-    script->pc = Script_ReadOpOperands2(script, pc, &a, &b);
-    Actor *act = ReadActor(script);
-    if (act)
-        Actor_ShowWeapon(act, *a, *b);
+    script->pc = Script_ReadOpOperands2(script, pc, &weapon, &show);
+    Actor *actor = ReadActor(script);
+    if (actor)
+        Actor_ShowWeapon(actor, *weapon, *show);
 }
 
 FORCE_INLINE void ResumeAllActors(Script *script)
@@ -505,16 +502,16 @@ FORCE_INLINE void ResumeAllActors(Script *script)
         ActorLink *node;
         ActorLink *list = &g_ActorMgr[i].node;
         for (node = (ActorLink *)ListLink_GetNext(list); node != list; node = (ActorLink *)ListLink_GetNext(node)) {
-            Actor *act = node->actor;
-            if (act->flags & 0x80008) {
-                act->flags &= ~0x80008;
-                act->primaryAction = ACTION_IDLE;
-                act->flags |= 2;
-                act->motionSet->flags &= ~1;
-                Actor_SetMotionBlend(act, 0.16f);
+            Actor *actor = node->actor;
+            if (actor->flags & 0x80008) {
+                actor->flags &= ~0x80008;
+                actor->primaryAction = ACTION_IDLE;
+                actor->flags |= ACTOR_HAS_PRIMARY_ACTION;
+                actor->motionSet->flags &= ~MOTION_SET_LOOP;
+                Actor_SetMotionBlend(actor, 0.16f);
             }
-            act->flags &= ~0x4000000;
-            Actor_ResumeLookAt(act);
+            actor->flags &= ~ACTOR_NO_DISTANCE_FADE;
+            Actor_ResumeLookAt(actor);
         }
     }
     script->pc += 1;
@@ -527,11 +524,11 @@ FORCE_INLINE void SaveReturnPlaces(Script *script)
         ActorLink *list = &g_ActorMgr[i].node;
         ActorLink *node;
         for (node = (ActorLink *)ListLink_GetNext(list); node != list; node = (ActorLink *)ListLink_GetNext(node)) {
-            Actor *act = node->actor;
-            Actor_GetPos(act, &(*&act->returnPos));
-            act->returnPitch = 0.0f;
-            act->returnYaw = Actor_GetYaw(act);
-            act->returnRoll = 0.0f;
+            Actor *actor = node->actor;
+            Actor_GetPos(actor, &(*&actor->returnPos));
+            actor->returnPitch = 0.0f;
+            actor->returnYaw = Actor_GetYaw(actor);
+            actor->returnRoll = 0.0f;
         }
     }
     script->pc += 1;
@@ -539,21 +536,21 @@ FORCE_INLINE void SaveReturnPlaces(Script *script)
 
 FORCE_INLINE void TurnAllToReturnYaw(Script *script, int *pc)
 {
-    float *t;
-    script->pc = Script_ReadOpOperand(script, pc, (int **)&t);
+    float *turnSpeed;
+    script->pc = Script_ReadOpOperand(script, pc, (int **)&turnSpeed);
     int i;
     for (i = 0; i < 4; i++) {
         ActorLink *list = &g_ActorMgr[i].node;
         ActorLink *node;
         for (node = (ActorLink *)ListLink_GetNext(list); node != list; node = (ActorLink *)ListLink_GetNext(node)) {
-            Actor *act = node->actor;
-            if ((act->flags & 0x11) == 0x11) {
-                if (Actor_TurnToRad(act, act->returnYaw, *t))
-                    Actor_SetAction(act, ACTION_TURN_SCRIPTED, 0);
+            Actor *actor = node->actor;
+            if ((actor->flags & 0x11) == 0x11) {
+                if (Actor_TurnToRad(actor, actor->returnYaw, *turnSpeed))
+                    Actor_SetAction(actor, ACTION_TURN_SCRIPTED, 0);
                 else
-                    Actor_SetAction(act, ACTION_IDLE, 0);
-                Actor_SetMotionBlend(act, 0.16f);
-                act->flags &= ~0x10;
+                    Actor_SetAction(actor, ACTION_IDLE, 0);
+                Actor_SetMotionBlend(actor, 0.16f);
+                actor->flags &= ~0x10;
             }
         }
     }
@@ -562,27 +559,26 @@ FORCE_INLINE void TurnAllToReturnYaw(Script *script, int *pc)
 FORCE_INLINE void StartLookAtMode(Script *script, int *pc)
 {
     script->pc = pc + 1;
-    Actor *act = Actor_FindByName((const char *)script->pc);
+    Actor *actor = Actor_FindByName((const char *)script->pc);
     SkipName(script);
-    if (act)
-        Actor_StartLookAtMode(act, *script->pc);
+    if (actor)
+        Actor_StartLookAtMode(actor, *script->pc);
     script->pc += 1;
 }
 
 FORCE_INLINE void LookAtActor(Script *script)
 {
-    Actor *who;
     script->pc += 1;
-    who = 0;
-    Actor *tgt = ReadActor(script);
-    who = ReadActor(script);
-    if (!tgt || !who)
+    Actor *target = 0;
+    Actor *actor = ReadActor(script);
+    target = ReadActor(script);
+    if (!actor || !target)
         return;
-    Pos3W p, q;
-    Pos3W *out = &q;
-    Actor_GetHeadPos(who, &p);
-    Vec3_Copy(out, &p);
-    Actor_LookAtActor(tgt, out, who->id);
+    Pos3W head, headCopy;
+    Pos3W *out = &headCopy;
+    Actor_GetHeadPos(target, &head);
+    Vec3_Copy(out, &head);
+    Actor_LookAtActor(actor, out, target->id);
 }
 
 FORCE_INLINE void TurnToActorOutOfView(Script *script, int *pc)
@@ -610,142 +606,141 @@ FORCE_INLINE void TurnToActorOutOfView(Script *script, int *pc)
 
 FORCE_INLINE void StartLookAtActor(Script *script)
 {
-    Actor *who;
     script->pc += 1;
-    who = 0;
-    Actor *tgt = ReadActor(script);
-    who = ReadActor(script);
-    if (!tgt || !who)
+    Actor *target = 0;
+    Actor *actor = ReadActor(script);
+    target = ReadActor(script);
+    if (!actor || !target)
         return;
-    Pos3W p, q;
-    Pos3W *out = &q;
-    Actor_GetHeadPos(who, &p);
-    Vec3_Copy(out, &p);
-    Actor_StartLookAtActor(tgt, out, who->id);
+    Pos3W head, headCopy;
+    Pos3W *out = &headCopy;
+    Actor_GetHeadPos(target, &head);
+    Vec3_Copy(out, &head);
+    Actor_StartLookAtActor(actor, out, target->id);
 }
 
 FORCE_INLINE void EnableLookPitch(Script *script, int *pc)
 {
     script->pc = pc + 1;
-    Actor *act = ReadActor(script);
-    if (act)
-        Actor_EnableLookPitch(act);
+    Actor *actor = ReadActor(script);
+    if (actor)
+        Actor_EnableLookPitch(actor);
 }
 
 FORCE_INLINE void DisableLookPitch(Script *script, int *pc)
 {
     script->pc = pc + 1;
-    Actor *act = ReadActor(script);
-    if (act)
-        Actor_DisableLookPitch(act);
+    Actor *actor = ReadActor(script);
+    if (actor)
+        Actor_DisableLookPitch(actor);
 }
 
 FORCE_INLINE void EnableLookYaw(Script *script, int *pc)
 {
     script->pc = pc + 1;
-    Actor *act = ReadActor(script);
-    if (act)
-        Actor_EnableLookYaw(act);
+    Actor *actor = ReadActor(script);
+    if (actor)
+        Actor_EnableLookYaw(actor);
 }
 
 FORCE_INLINE void DisableLookYaw(Script *script, int *pc)
 {
     script->pc = pc + 1;
-    Actor *act = ReadActor(script);
-    if (act)
-        Actor_DisableLookYaw(act);
+    Actor *actor = ReadActor(script);
+    if (actor)
+        Actor_DisableLookYaw(actor);
 }
 
 FORCE_INLINE void ClearLookAtHold(Script *script)
 {
     script->pc += 1;
-    Actor *act = ReadActor(script);
-    if (act)
-        Actor_ClearLookAtHold(act);
+    Actor *actor = ReadActor(script);
+    if (actor)
+        Actor_ClearLookAtHold(actor);
 }
 
 FORCE_INLINE void SetLookAtHold(Script *script, int *pc)
 {
     script->pc = pc + 1;
-    Actor *act = ReadActor(script);
-    if (act)
-        Actor_SetLookAtHold(act);
+    Actor *actor = ReadActor(script);
+    if (actor)
+        Actor_SetLookAtHold(actor);
 }
 
 FORCE_INLINE void EnableLookBody(Script *script, int *pc)
 {
     script->pc = 1 + pc;
-    Actor *act = ReadActor(script);
-    if (act)
-        Actor_EnableLookBody(act);
+    Actor *actor = ReadActor(script);
+    if (actor)
+        Actor_EnableLookBody(actor);
 }
 
 FORCE_INLINE void DisableLookBody(Script *script, int *pc)
 {
     script->pc = pc + 1;
-    Actor *act = ReadActor(script);
-    if (act)
-        Actor_DisableLookBody(act);
+    Actor *actor = ReadActor(script);
+    if (actor)
+        Actor_DisableLookBody(actor);
 }
 
 FORCE_INLINE void DisableLookAt(Script *script, int *pc)
 {
     script->pc = pc + 1;
-    Actor *act = ReadActor(script);
-    if (act)
-        Actor_DisableLookAt(act);
+    Actor *actor = ReadActor(script);
+    if (actor)
+        Actor_DisableLookAt(actor);
 }
 
 FORCE_INLINE void EnableLookAt(Script *script, int *pc)
 {
     script->pc = pc + 1;
-    Actor *act = ReadActor(script);
-    if (act)
-        Actor_EnableLookAt(act);
+    Actor *actor = ReadActor(script);
+    if (actor)
+        Actor_EnableLookAt(actor);
 }
 
-FORCE_INLINE void SetAiGoal(Script *script, int *pc, int *&a)
+FORCE_INLINE void SetAiGoal(Script *script, int *pc, int *&kind)
 {
-    script->pc = Script_ReadOpOperand(script, pc, &a);
-    Actor *act = Actor_FindByKind(*a);
-    if (act)
-        act->aiGoal = *script->pc;
+    script->pc = Script_ReadOpOperand(script, pc, &kind);
+    Actor *actor = Actor_FindByKind(*kind);
+    if (actor)
+        actor->aiGoal = *script->pc;
     script->pc += 1;
 }
 
-FORCE_INLINE void SetBlinkMode(Script *script, int *pc, int *&a)
+FORCE_INLINE void SetBlinkMode(Script *script, int *pc, int *&mode)
 {
-    script->pc = Script_ReadOpOperand(script, pc, &a);
-    Actor *act = Actor_FindByName((const char *)script->pc);
-    if (act)
-        Actor_SetBlinkMode(act, *a);
+    script->pc = Script_ReadOpOperand(script, pc, &mode);
+    Actor *actor = Actor_FindByName((const char *)script->pc);
+    if (actor)
+        Actor_SetBlinkMode(actor, *mode);
     SkipName(script);
 }
 
-FORCE_INLINE void SetRespawnEvent(Script *script, int *pc, int *&a, int *&b)
+FORCE_INLINE void SetRespawnEvent(Script *script, int *pc, int *&operand, int *&event)
 {
-    script->pc = Script_ReadOpOperands2(script, pc, &a, &b);
-    int kind = *a;
-    Actor *act = Actor_FindByKind(kind);
-    if (act)
-        act->respawnEvent = *b;
+    script->pc = Script_ReadOpOperands2(script, pc, &operand, &event);
+    int kind = *operand;
+    Actor *actor = Actor_FindByKind(kind);
+    if (actor)
+        actor->respawnEvent = *event;
 }
 
-FORCE_INLINE void SetAiEvents(Script *script, int *pc, int *&a)
+FORCE_INLINE void SetAiEvents(Script *script, int *pc, int *&events)
 {
-    script->pc = Script_ReadOpOperand(script, pc, &a);
-    Actor *act = Actor_FindByName((const char *)script->pc);
-    if (act)
-        act->aiEvents |= *a;
+    script->pc = Script_ReadOpOperand(script, pc, &events);
+    Actor *actor = Actor_FindByName((const char *)script->pc);
+    if (actor)
+        actor->aiEvents |= *events;
     SkipName(script);
 }
 
-FORCE_INLINE void ClearAiEvents(Script *script, int *pc, int *&a)
+FORCE_INLINE void ClearAiEvents(Script *script, int *pc, int *&events)
 {
-    script->pc = Script_ReadOpOperand(script, pc, &a);
-    Actor *act = Actor_FindByName((const char *)script->pc);
-    if (act)
-        act->aiEvents &= ~*a;
+    script->pc = Script_ReadOpOperand(script, pc, &events);
+    Actor *actor = Actor_FindByName((const char *)script->pc);
+    if (actor)
+        actor->aiEvents &= ~*events;
     SkipName(script);
 }
 
@@ -769,23 +764,23 @@ FORCE_INLINE void SetContextActor(Script *script, int *pc)
 
 FORCE_INLINE void TurnToCurrentTrigger(Script *script, int *pc)
 {
-    float *t;
-    script->pc = Script_ReadOpOperand(script, pc, (int **)&t);
-    Actor *act = ReadActor(script);
+    float *turnSpeed;
+    script->pc = Script_ReadOpOperand(script, pc, (int **)&turnSpeed);
+    Actor *actor = ReadActor(script);
     AreaShape *area = (AreaShape *)AreaShape_FindById((int)FieldTrigger_GetCurrentId());
     SetResult(script, 0);
-    if (!area || !act)
+    if (!area || !actor)
         return;
-    int r = Actor_TurnTowardPosition(act, &area->shape->position, *t);
-    SetResult(script, r);
+    int turning = Actor_TurnTowardPosition(actor, &area->shape->position, *turnSpeed);
+    SetResult(script, turning);
 }
 
-FORCE_INLINE void SetParamLevel(Script *script, int *pc, int *&a)
+FORCE_INLINE void SetParamLevel(Script *script, int *pc, int *&level)
 {
-    script->pc = Script_ReadOpOperand(script, pc, &a);
-    Actor *act = ReadActor(script);
-    if (act)
-        Chara_SetParamLevel(act, *a);
+    script->pc = Script_ReadOpOperand(script, pc, &level);
+    Actor *actor = ReadActor(script);
+    if (actor)
+        Chara_SetParamLevel(actor, *level);
 }
 
 FORCE_INLINE void SuspendAllLookAt(Script *script)
@@ -804,26 +799,24 @@ FORCE_INLINE void SuspendAllLookAt(Script *script)
 
 FORCE_INLINE void ClearFollow(Script *script, int *pc)
 {
-    Actor *act = Actor_FindByName((const char *)(pc + 1));
+    Actor *actor = Actor_FindByName((const char *)(pc + 1));
     SkipOpAndName(script);
-    if (act)
-        Actor_ClearFollow(act);
+    if (actor)
+        Actor_ClearFollow(actor);
 }
 
 FORCE_INLINE void FollowPath(Script *script, int *pc)
 {
-    Actor *act;
-    int *text = 0;
-    act = Actor_FindByName((const char *)(pc + 1));
-    text = script->pc;
-    int nameLength = strlen((const char *)(text + 1)) + 1;
-    text += STRING_WORDS(nameLength) + 1;
-    int len;
-    script->pc = text;
-    len = strlen(script->str) + 1;
-    script->pc = text + STRING_WORDS(len);
-    if (act)
-        Actor_SetPosByName(act, (const char *)text, *(float *)script->pc, script->pc[1]);
+    int *pathName = 0;
+    Actor *actor = Actor_FindByName((const char *)(pc + 1));
+    pathName = script->pc;
+    int nameSize = strlen((const char *)(pathName + 1)) + 1;
+    pathName += STRING_WORDS(nameSize) + 1;
+    script->pc = pathName;
+    int pathSize = strlen(script->str) + 1;
+    script->pc = pathName + STRING_WORDS(pathSize);
+    if (actor)
+        Actor_SetPosByName(actor, (const char *)pathName, *(float *)script->pc, script->pc[1]);
     script->pc += 2;
 }
 
@@ -856,62 +849,62 @@ FORCE_INLINE void PlaceAtPosition(Script *script, int *pc)
 
 FORCE_INLINE void MoveToPosition(Script *script, int *pc)
 {
-    float *at;
-    script->pc = Script_ReadOpOperand(script, pc, (int **)&at);
-    Actor *act = Actor_FindByName((const char *)script->pc);
+    float *speed;
+    script->pc = Script_ReadOpOperand(script, pc, (int **)&speed);
+    Actor *actor = Actor_FindByName((const char *)script->pc);
     SkipName(script);
-    if (act) {
-        const Pos3W *v_src = (Pos3W *)script->pc;
-        Pos3W v;
-        v.x = v_src->x;
-        v.y = v_src->y;
-        v.z = v_src->z;
-        Actor_MoveTo(act, &v, *at);
+    if (actor) {
+        const Pos3W *source = (Pos3W *)script->pc;
+        Pos3W target;
+        target.x = source->x;
+        target.y = source->y;
+        target.z = source->z;
+        Actor_MoveTo(actor, &target, *speed);
     }
     script->pc += 3;
 }
 
 FORCE_INLINE void TurnToYaw(Script *script, int *pc)
 {
-    float *t1;
-    float *zt2;
-    script->pc = Script_ReadOpOperands2(script, pc, (int **)&t1, (int **)&zt2);
-    Actor *act = ReadActor(script);
+    float *yaw;
+    float *turnSpeed;
+    script->pc = Script_ReadOpOperands2(script, pc, (int **)&yaw, (int **)&turnSpeed);
+    Actor *actor = ReadActor(script);
     SetResult(script, 0);
-    if (!act)
+    if (!actor)
         return;
-    int r = Actor_TurnToRad(act, *t1 * 0.017453292f, *zt2);
-    SetResult(script, r);
+    int turning = Actor_TurnToRad(actor, *yaw * 0.017453292f, *turnSpeed);
+    SetResult(script, turning);
 }
 
 FORCE_INLINE void MoveByOffset(Script *script, int *pc)
 {
-    float *t;
-    script->pc = Script_ReadOpOperand(script, pc, (int **)&t);
-    Actor *act = ReadActor(script);
-    if (act) {
-        const Pos3W *v_src = (Pos3W *)script->pc;
-        Pos3W v;
-        v.x = v_src->x;
-        v.y = v_src->y;
-        v.z = v_src->z;
-        Vec3_AddTo((Vec3W *)&v, (Vec3W *)&act->position);
-        Actor_MoveTo(act, &v, *t);
+    float *speed;
+    script->pc = Script_ReadOpOperand(script, pc, (int **)&speed);
+    Actor *actor = ReadActor(script);
+    if (actor) {
+        const Pos3W *offset = (Pos3W *)script->pc;
+        Pos3W target;
+        target.x = offset->x;
+        target.y = offset->y;
+        target.z = offset->z;
+        Vec3_AddTo((Vec3W *)&target, (Vec3W *)&actor->position);
+        Actor_MoveTo(actor, &target, *speed);
     }
     script->pc += 3;
 }
 
 FORCE_INLINE void TurnByAngle(Script *script, int *pc)
 {
-    float *t1;
-    float *zt2;
-    script->pc = Script_ReadOpOperands2(script, pc, (int **)&t1, (int **)&zt2);
-    Actor *act = ReadActor(script);
+    float *angle;
+    float *turnSpeed;
+    script->pc = Script_ReadOpOperands2(script, pc, (int **)&angle, (int **)&turnSpeed);
+    Actor *actor = ReadActor(script);
     SetResult(script, 0);
-    if (!act)
+    if (!actor)
         return;
-    int r = Actor_TurnToRad(act, Actor_GetYaw(act) + *t1 * 0.017453292f, *zt2);
-    SetResult(script, r);
+    int turning = Actor_TurnToRad(actor, Actor_GetYaw(actor) + *angle * 0.017453292f, *turnSpeed);
+    SetResult(script, turning);
 }
 
 FORCE_INLINE void TurnToMarker(Script *script, int *pc, int *&markerId)
@@ -929,55 +922,55 @@ FORCE_INLINE void TurnToMarker(Script *script, int *pc, int *&markerId)
     SetResult(script, Actor_TurnTowardPosition(actor, &marker->position, *turnSpeed));
 }
 
-FORCE_INLINE void SendAiEvent(Script *script, int *pc, int *&a)
+FORCE_INLINE void SendAiEvent(Script *script, int *pc, int *&eventId)
 {
-    script->pc = Script_ReadOpOperand(script, pc, &a);
-    Actor *act = ReadActor(script);
-    if (act) {
-        act->aiEvents |= 0x800000;
-        act->aiEventId = *a;
+    script->pc = Script_ReadOpOperand(script, pc, &eventId);
+    Actor *actor = ReadActor(script);
+    if (actor) {
+        actor->aiEvents |= 0x800000;
+        actor->aiEventId = *eventId;
     }
 }
 
-FORCE_INLINE void SetPatrolPoint(Script *script, int *pc, int *&a)
+FORCE_INLINE void SetPatrolPoint(Script *script, int *pc, int *&point)
 {
-    script->pc = Script_ReadOpOperand(script, pc, &a);
-    Actor *act = ReadActor(script);
-    if (act)
-        act->patrolPoint = *a;
+    script->pc = Script_ReadOpOperand(script, pc, &point);
+    Actor *actor = ReadActor(script);
+    if (actor)
+        actor->patrolPoint = *point;
 }
 
 FORCE_INLINE void MakePartners(Script *script, int *pc)
 {
-    Actor *a1 = Actor_FindByName((const char *)(pc + 1));
+    Actor *master = Actor_FindByName((const char *)(pc + 1));
     SkipOpAndName(script);
-    Actor *a2 = Actor_FindByName((const char *)script->pc);
+    Actor *partner = Actor_FindByName((const char *)script->pc);
     SkipName(script);
-    if (!a1 || !a2)
+    if (!master || !partner)
         return;
-    a1->partner = a2;
-    a2->leader = a1;
-    a1->flags |= 0x4000;
-    a1->flags |= 0x10000;
+    master->partner = partner;
+    partner->leader = master;
+    master->flags |= ACTOR_IS_MASTER;
+    master->flags |= ACTOR_IS_PARTNER;
 }
 
 FORCE_INLINE void PlaceAtReturn(Script *script, int *pc)
 {
-    Actor *act = Actor_FindByName((const char *)(pc + 1));
+    Actor *actor = Actor_FindByName((const char *)(pc + 1));
     SkipOpAndName(script);
-    if (act) {
-        Actor_SetPosVec(act, &(*&act->returnPos));
-        Actor_SetRotY(act, act->returnYaw);
-        act->footprintDelay = 4;
+    if (actor) {
+        Actor_SetPosVec(actor, &(*&actor->returnPos));
+        Actor_SetRotY(actor, actor->returnYaw);
+        actor->footprintDelay = 4;
     }
 }
 
-FORCE_INLINE void SetHair(Script *script, int *pc, int *&a, int *&b)
+FORCE_INLINE void SetHair(Script *script, int *pc, int *&hair, int *&show)
 {
-    script->pc = Script_ReadOpOperands2(script, pc, &a, &b);
-    Actor *act = ReadActor(script);
-    if (act)
-        Actor_SetHair(act, *a, *b);
+    script->pc = Script_ReadOpOperands2(script, pc, &hair, &show);
+    Actor *actor = ReadActor(script);
+    if (actor)
+        Actor_SetHair(actor, *hair, *show);
 }
 
 FORCE_INLINE void IsPartyDown(Script *script)
@@ -987,14 +980,14 @@ FORCE_INLINE void IsPartyDown(Script *script)
     script->pc += 1;
 }
 
-FORCE_INLINE void StartFadeFrom(Script *script, int *pc, int *&a, int *&b, int *&c, int *&d)
+FORCE_INLINE void StartFadeFrom(Script *script, int *pc, int *&state, int *&from, int *&to, int *&length)
 {
-    script->pc = Script_ReadOpOperands2(script, pc, &a, &b);
-    script->pc = Script_ReadOperand(script, script->pc, &c);
-    script->pc = Script_ReadOperand(script, script->pc, &d);
-    Actor *act = Actor_FindByName((const char *)script->pc);
-    if (act)
-        Actor_StartFadeFrom(act, *a, *b, *c, *d);
+    script->pc = Script_ReadOpOperands2(script, pc, &state, &from);
+    script->pc = Script_ReadOperand(script, script->pc, &to);
+    script->pc = Script_ReadOperand(script, script->pc, &length);
+    Actor *actor = Actor_FindByName((const char *)script->pc);
+    if (actor)
+        Actor_StartFadeFrom(actor, *state, *from, *to, *length);
     SkipName(script);
 }
 
@@ -1015,14 +1008,14 @@ FORCE_INLINE void RespawnServant(Script *script)
     script->pc += 1;
 }
 
-FORCE_INLINE void StartTint(Script *script, int *pc, int *&a, int *&b, int *&c, int *&d)
+FORCE_INLINE void StartTint(Script *script, int *pc, int *&mode, int *&from, int *&to, int *&length)
 {
-    script->pc = Script_ReadOpOperands2(script, pc, &a, &b);
-    script->pc = Script_ReadOperand(script, script->pc, &c);
-    script->pc = Script_ReadOperand(script, script->pc, &d);
-    Actor *act = Actor_FindByName((const char *)script->pc);
-    if (act)
-        Actor_StartTint(act, *a, *b, *c, *d);
+    script->pc = Script_ReadOpOperands2(script, pc, &mode, &from);
+    script->pc = Script_ReadOperand(script, script->pc, &to);
+    script->pc = Script_ReadOperand(script, script->pc, &length);
+    Actor *actor = Actor_FindByName((const char *)script->pc);
+    if (actor)
+        Actor_StartTint(actor, *mode, *from, *to, *length);
     SkipName(script);
 }
 
@@ -1066,9 +1059,8 @@ FORCE_INLINE void SpawnPartyPacks(Script *script, int *pc)
     int servantId, outfit, costume;
     int givenCostume = pc[12];
     script->pc += 13;
-    int async;
     void *playerParam = 0;
-    async = 0;
+    int async = 0;
     void *servantParam = 0;
     int playerMode;
     if (!side) {
@@ -1128,39 +1120,39 @@ FORCE_INLINE void SetScale(Script *script, int *pc)
 FORCE_INLINE void PlayMotionRange(Script *script, int *pc)
 {
     int *name = pc + 1;
-    int n = strlen((const char *)name) + 1;
-    script->pc = pc + STRING_WORDS(n);
-    int *p = script->pc;
-    int k = p[1];
-    float x = ((float *)p)[2];
-    float y = ((float *)p)[3];
-    float z = ((float *)p)[4];
-    int w = p[5];
-    float q = ((float *)p)[6];
-    Actor *act = Actor_FindByName((const char *)name);
-    if (act)
-        MotionSet_PlayRange(act->motionSet, -1, k, 1, w, 0, y, z, x, q);
+    int size = strlen((const char *)name) + 1;
+    script->pc = pc + STRING_WORDS(size);
+    int *args = script->pc;
+    int motion = args[1];
+    float speed = ((float *)args)[2];
+    float start = ((float *)args)[3];
+    float end = ((float *)args)[4];
+    int loop = args[5];
+    float blend = ((float *)args)[6];
+    Actor *actor = Actor_FindByName((const char *)name);
+    if (actor)
+        MotionSet_PlayRange(actor->motionSet, -1, motion, 1, loop, 0, start, end, speed, blend);
     script->pc += 7;
 }
 
 FORCE_INLINE void SetNoCollide(Script *script, int *pc)
 {
-    int v = pc[2];
+    int noCollide = pc[2];
     script->pc = pc + 3;
-    Actor_SetNoCollideByName((const char *)script->pc, v);
+    Actor_SetNoCollideByName((const char *)script->pc, noCollide);
     SkipName(script);
 }
 
 FORCE_INLINE void SetEyeTexture(Script *script, int *pc)
 {
     int *name = pc + 1;
-    int n = strlen(script->str + 4) + 1;
-    script->pc = pc + STRING_WORDS(n);
-    int v = script->pc[1];
-    Actor *act = Actor_FindByName((const char *)name);
-    if (act) {
-        Actor_SetEyeTexture(act, v);
-        Actor_UpdateMouth(act);
+    int size = strlen(script->str + 4) + 1;
+    script->pc = pc + STRING_WORDS(size);
+    int texture = script->pc[1];
+    Actor *actor = Actor_FindByName((const char *)name);
+    if (actor) {
+        Actor_SetEyeTexture(actor, texture);
+        Actor_UpdateMouth(actor);
     }
     script->pc += 2;
 }
@@ -1168,27 +1160,27 @@ FORCE_INLINE void SetEyeTexture(Script *script, int *pc)
 FORCE_INLINE void SetMouthTexture(Script *script, int *pc)
 {
     int *name = pc + 1;
-    int n = strlen(script->str + 4) + 1;
-    script->pc = pc + STRING_WORDS(n);
-    int v = script->pc[1];
-    Actor *act = Actor_FindByName((const char *)name);
-    if (act) {
-        Actor_SetMouthTexture(act, v);
-        Actor_UpdateMouth(act);
+    int size = strlen(script->str + 4) + 1;
+    script->pc = pc + STRING_WORDS(size);
+    int texture = script->pc[1];
+    Actor *actor = Actor_FindByName((const char *)name);
+    if (actor) {
+        Actor_SetMouthTexture(actor, texture);
+        Actor_UpdateMouth(actor);
     }
     script->pc += 2;
 }
 
 FORCE_INLINE void StartOverlay(Script *script, int *pc)
 {
-    int v1 = pc[2];
-    int av2 = pc[4];
-    int av3 = pc[6];
-    int v4 = pc[8];
+    int length = pc[2];
+    int mode = pc[4];
+    int from = pc[6];
+    int to = pc[8];
     script->pc = pc + 9;
-    Actor *act = Actor_FindByName((const char *)script->pc);
-    if (act)
-        Actor_StartOverlay(act, v1, av2, av3, v4);
+    Actor *actor = Actor_FindByName((const char *)script->pc);
+    if (actor)
+        Actor_StartOverlay(actor, length, mode, from, to);
     SkipName(script);
 }
 
@@ -1251,13 +1243,13 @@ FORCE_INLINE void TurnToPosition(Script *script, int *pc)
     }
 }
 
-FORCE_INLINE void LookAtPosition(Script *script, int *pc, Actor *cur)
+FORCE_INLINE void LookAtPosition(Script *script, int *pc, Actor *noActor)
 {
     float x = ((float *)pc)[2];
     float y = ((float *)pc)[4];
     float z = ((float *)pc)[6];
     if (Actor_FindByName((const char *)(pc + 7)))
-        Actor_LookAtPoint(cur, x, y, z);
+        Actor_LookAtPoint(noActor, x, y, z);
     script->pc += 7;
     SkipName(script);
 }
@@ -1331,13 +1323,13 @@ FORCE_INLINE void PlaceNearActor(Script *script, int *pc)
 FORCE_INLINE void SetDeathTextures(Script *script, int *pc)
 {
     int *name = pc + 1;
-    int n = strlen((const char *)name) + 1;
-    script->pc = pc + STRING_WORDS(n);
-    int v = script->pc[1];
+    int size = strlen((const char *)name) + 1;
+    script->pc = pc + STRING_WORDS(size);
+    int textures = script->pc[1];
     script->pc += 2;
-    Actor *act = Actor_FindByName((const char *)name);
-    if (act)
-        Chara_SetDeathTextures(act->textures, v);
+    Actor *actor = Actor_FindByName((const char *)name);
+    if (actor)
+        Chara_SetDeathTextures(actor->textures, textures);
 }
 
 FORCE_INLINE void SpawnNpcPackOnce(Script *script, int *pc)
@@ -1388,93 +1380,88 @@ FORCE_INLINE void ReleaseUnusedActor(Script *script, int *pc)
 FORCE_INLINE void ReplaceActor(Script *script, int *pc)
 {
     int *name = pc + 1;
-    int n = strlen((const char *)name) + 1;
-    int v;
-    int aw;
-    Actor *act;
-    script->pc = pc + STRING_WORDS(n);
-    v = script->pc[1];
-    aw = script->pc[2];
+    int size = strlen((const char *)name) + 1;
+    Actor *actor;
+    script->pc = pc + STRING_WORDS(size);
+    int costume = script->pc[1];
+    int variant = script->pc[2];
     script->pc += 3;
-    act = Actor_FindByName((const char *)name);
-    if (act) {
-        int scriptEntry = act->scriptEntry;
-        int group = act->group;
-        int slot = act->kind;
-        int aid = act->id;
-        int linkId = act->linkId;
-        int k = CharaParam_FindIndex(aid);
-        int z = Chara_GetLevel(act);
-        unsigned char b = act->async;
-        Pos3W pos, rot;
-        void *pp;
-        int mode;
+    actor = Actor_FindByName((const char *)name);
+    if (actor) {
+        int scriptEntry = actor->scriptEntry;
+        int group = actor->group;
+        int kind = actor->kind;
+        int charaId = actor->id;
+        int linkId = actor->linkId;
+        int paramIndex = CharaParam_FindIndex(charaId);
+        int level = Chara_GetLevel(actor);
+        unsigned char async = actor->async;
+        Pos3W position, rotation;
         Effect *effects[36];
-        int count;
+        int effectCount;
         int i;
-        unsigned char e;
+        unsigned char hasAltData;
         int modelVariant;
-        int by;
-        void *y;
+        int oldVariant;
         int inEvent;
-        Actor *newActor;
-        Vec3_CopyIfSet(&pos, Actor_BackupPos(act));
-        Vec3_CopyIfSet(&rot, Actor_GetRotation(act));
-        mode = -1;
-        pp = 0;
-        count = 0;
+        Actor *replacement;
+        Vec3_CopyIfSet(&position, Actor_BackupPos(actor));
+        Vec3_CopyIfSet(&rotation, Actor_GetRotation(actor));
+        int slot = -1;
+        void *param = 0;
+        effectCount = 0;
         memset(effects, 0, sizeof(effects));
         for (i = 0; i < FieldEffect_CountByActor((const char *)name); i++) {
-            effects[count] = FieldEffect_GetByActor((const char *)name, i);
-            count++;
+            effects[effectCount] = FieldEffect_GetByActor((const char *)name, i);
+            effectCount++;
         }
-        e = CharaPack_GetAltData(aid);
-        modelVariant = Actor_GetModelVariant(act);
-        by = Actor_GetVariant(act);
-        Chara_ReleaseResources(act, 1);
-        FreeCharaData(aid);
-        int second = 1;
-        int current = slot;
-        if (!slot) {
-            pp = &g_Save.masterId;
-            Var_Set(VAR_PLAYER_OUTFIT, v);
-            mode = 0;
-        } else if (current == second) {
-            pp = g_Save.servantParam;
-            Var_Set(VAR_SERVANT_COSTUME, v);
-            mode = 1;
-        } else if (slot == 2) {
-            mode = 2;
-        } else if (slot == 3) {
-            mode = 3;
-        } else if (slot > 3)
-            mode = 4;
-        if (aw < 1)
-            aw = 1;
-        else if (aw > 4)
-            aw = 4;
+        hasAltData = CharaPack_GetAltData(charaId);
+        modelVariant = Actor_GetModelVariant(actor);
+        oldVariant = Actor_GetVariant(actor);
+        Chara_ReleaseResources(actor, 1);
+        FreeCharaData(charaId);
+        int servantKind = 1;
+        int actorKind = kind;
+        if (!kind) {
+            param = &g_Save.masterId;
+            Var_Set(VAR_PLAYER_OUTFIT, costume);
+            slot = 0;
+        } else if (actorKind == servantKind) {
+            param = g_Save.servantParam;
+            Var_Set(VAR_SERVANT_COSTUME, costume);
+            slot = 1;
+        } else if (kind == 2) {
+            slot = 2;
+        } else if (kind == 3) {
+            slot = 3;
+        } else if (kind > 3)
+            slot = 4;
+        if (variant < 1)
+            variant = 1;
+        else if (variant > 4)
+            variant = 4;
         else
-            aw = aw;
+            variant = variant;
         void *event = (void *)Event_Get();
         inEvent = 0;
         if (event)
             inEvent = 1;
-        CharaPack_ResetBySecondaryId(aid);
-        CharaPack_Spawn(group, slot, aid, mode, linkId, k, 1, pp, z, 0, v, aw, -1, 0, 0, inEvent, 0, 0, b);
-        newActor = Actor_FindByName((const char *)name);
-        if (newActor) {
+        CharaPack_ResetBySecondaryId(charaId);
+        CharaPack_Spawn(group, kind, charaId, slot, linkId, paramIndex, 1, param, level, 0, costume, variant, -1, 0, 0,
+            inEvent, 0, 0, async);
+        replacement = Actor_FindByName((const char *)name);
+        if (replacement) {
             int j;
-            void *event;
-            for (j = 0; j < count; j++)
-                effects[j]->target = newActor;
-            Actor_SetPosVec(newActor, &pos);
-            Actor_SetRotationVec(newActor, &rot);
-            Actor_SetScriptEntry(newActor, scriptEntry);
-            event = (void *)Event_Get();
+            for (j = 0; j < effectCount; j++)
+                effects[j]->target = replacement;
+            Actor_SetPosVec(replacement, &position);
+            Actor_SetRotationVec(replacement, &rotation);
+            Actor_SetScriptEntry(replacement, scriptEntry);
+            void *event = (void *)Event_Get();
             if (event) {
-                if (!e)
-                    Event_AddActorRestore((int)event, aid, modelVariant, by);
-                Event_AttachMotions((Event *)event, newActor);
+                if (!hasAltData)
+                    Event_AddActorRestore((int)event, charaId, modelVariant, oldVariant);
+                Event_AttachMotions((Event *)event, replacement);
             }
         }
     }
@@ -1601,11 +1588,11 @@ FORCE_INLINE void SetPosition(Script *script, int *pc)
     float x = ((float *)pc)[1];
     float y = ((float *)pc)[2];
     float z = ((float *)pc)[3];
-    Actor *act = Actor_FindByName((const char *)(pc + 4));
-    if (act) {
-        Pos3W v;
-        Vec3_Set((Vec3 *)&v, x, y, z);
-        Actor_SetPosVec(act, &v);
+    Actor *actor = Actor_FindByName((const char *)(pc + 4));
+    if (actor) {
+        Pos3W position;
+        Vec3_Set((Vec3 *)&position, x, y, z);
+        Actor_SetPosVec(actor, &position);
     }
     script->pc += 4;
     SkipName(script);
@@ -1613,23 +1600,23 @@ FORCE_INLINE void SetPosition(Script *script, int *pc)
 
 FORCE_INLINE void RespawnEnemy(Script *script, int *pc)
 {
-    Actor *act = Actor_FindByName((const char *)(pc + 1));
-    if (act && (act->flags & 0x40000000) && act->respawnEvent != -1) {
-        act->respawnTime = 0;
-        Pos3W tmp;
-        Sound_PlaySeAt(0x3F, (int)Vec3_CopyIfSet(&tmp, &act->spawnPos.x), 5.0f, 24.0f, 1.0f, 0.0f);
-        Actor_SetPosVec(act, &act->spawnPos.x);
-        Actor_SetAiState(act, 0);
-        ActorMgr_Link(act);
-        act->flags &= ~0x40000080;
-        Actor_StartOverlay(act, 10, 3, 0, -1);
-        Actor_SetAction(act, ACTION_IDLE, 0);
-        Chara_SetHp(act, Chara_GetMaxHp(act));
-        Chara_SetMp(act, Chara_GetMaxMp(act));
-        act->fadeStep = 5;
-        act->safeTime = 0;
-        act->flags |= 0x2000;
-        act->motionSet->flags &= ~4;
+    Actor *actor = Actor_FindByName((const char *)(pc + 1));
+    if (actor && (actor->flags & ACTOR_WAITING_RESPAWN) && actor->respawnEvent != -1) {
+        actor->respawnTime = 0;
+        Pos3W soundPosition;
+        Sound_PlaySeAt(0x3F, (int)Vec3_CopyIfSet(&soundPosition, &actor->spawnPos.x), 5.0f, 24.0f, 1.0f, 0.0f);
+        Actor_SetPosVec(actor, &actor->spawnPos.x);
+        Actor_SetAiState(actor, 0);
+        ActorMgr_Link(actor);
+        actor->flags &= ~(ACTOR_WAITING_RESPAWN | ACTOR_DEFEATED);
+        Actor_StartOverlay(actor, 10, 3, 0, -1);
+        Actor_SetAction(actor, ACTION_IDLE, 0);
+        Chara_SetHp(actor, Chara_GetMaxHp(actor));
+        Chara_SetMp(actor, Chara_GetMaxMp(actor));
+        actor->fadeStep = 5;
+        actor->safeTime = 0;
+        actor->flags |= ACTOR_DISTANCE_FADING;
+        actor->motionSet->flags &= ~MOTION_SET_FADE;
     }
     script->pc += 1;
     SkipName(script);
@@ -1637,19 +1624,19 @@ FORCE_INLINE void RespawnEnemy(Script *script, int *pc)
 
 FORCE_INLINE void SetScriptEntry(Script *script, int *pc)
 {
-    int v = pc[1];
-    Actor *act = Actor_FindByName((const char *)(pc + 2));
-    if (act)
-        Actor_SetScriptEntry(act, v);
+    int entry = pc[1];
+    Actor *actor = Actor_FindByName((const char *)(pc + 2));
+    if (actor)
+        Actor_SetScriptEntry(actor, entry);
     script->pc += 2;
     SkipName(script);
 }
 
 FORCE_INLINE void SetAssetFlag1(Script *script, int *pc)
 {
-    Actor *act = Actor_FindByName((const char *)(pc + 1));
-    if (act)
-        act->assetFlags |= 1;
+    Actor *actor = Actor_FindByName((const char *)(pc + 1));
+    if (actor)
+        actor->assetFlags |= 1;
     script->pc += 1;
     SkipName(script);
 }
@@ -1657,17 +1644,15 @@ FORCE_INLINE void SetAssetFlag1(Script *script, int *pc)
 FORCE_INLINE void SetDrawDistance(Script *script, int *pc)
 {
     int *name = pc + 1;
-    Actor *act = Actor_FindByName((const char *)name);
-    int *q = script->pc;
-    int n = strlen((const char *)name) + 1;
-    script->pc = q + STRING_WORDS(n);
-    float f = ((float *)script->pc)[1];
+    Actor *actor = Actor_FindByName((const char *)name);
+    SkipGivenName(script, name);
+    float distance = ((float *)script->pc)[1];
     script->pc += 2;
-    if (act)
-        Actor_SetDrawDistance(act, f);
+    if (actor)
+        Actor_SetDrawDistance(actor, distance);
 }
 
-FORCE_INLINE void PlayMotionAndHold(Script *script, int *pc)
+FORCE_INLINE void PlayMotionOnce(Script *script, int *pc)
 {
     int *name = pc + 1;
     Actor *source = Actor_FindByName((const char *)name);
@@ -1680,14 +1665,14 @@ FORCE_INLINE void PlayMotionAndHold(Script *script, int *pc)
     script->pc = args + 4;
     if (!actor)
         return;
-    actor->motionSet->flags &= ~1;
+    actor->motionSet->flags &= ~MOTION_SET_LOOP;
     actor->flags |= ACTOR_PLAYING_FIXED_MOTION;
-    actor->motionSet->flags |= 4;
+    actor->motionSet->flags |= MOTION_SET_FADE;
     Actor_PlayMotionOf(actor, source, motion, mode, frame);
     actor->footprintDelay = 4;
 }
 
-FORCE_INLINE void BlendMotionAndHold(Script *script, int *pc)
+FORCE_INLINE void PlayMotionOnceNoFade(Script *script, int *pc)
 {
     int *name = pc + 1;
     Actor *source = Actor_FindByName((const char *)name);
@@ -1702,11 +1687,11 @@ FORCE_INLINE void BlendMotionAndHold(Script *script, int *pc)
     script->pc = args + 4;
     if (!actor)
         return;
-    actor->motionSet->flags &= ~1;
+    actor->motionSet->flags &= ~MOTION_SET_LOOP;
     actor->flags |= ACTOR_PLAYING_FIXED_MOTION;
-    actor->motionSet->flags &= ~4;
+    actor->motionSet->flags &= ~MOTION_SET_FADE;
     Actor_PlayMotionOf(actor, source, motion, mode, frame);
-    actor->motionSet->flags |= 4;
+    actor->motionSet->flags |= MOTION_SET_FADE;
     actor->footprintDelay = 4;
 }
 
@@ -1732,13 +1717,13 @@ FORCE_INLINE void TurnToFieldObj(Script *script, int *pc)
 FORCE_INLINE void SetHalfSpeed(Script *script, int *pc)
 {
     int kind = pc[1];
-    int v = pc[2];
-    Actor *act = Actor_FindByKind(kind);
-    if (act) {
-        float sc = 1.0f;
-        if (v > 0 && v < 2)
-            sc = 0.5f;
-        act->baseSpeedScale = sc;
+    int mode = pc[2];
+    Actor *actor = Actor_FindByKind(kind);
+    if (actor) {
+        float scale = 1.0f;
+        if (mode > 0 && mode < 2)
+            scale = 0.5f;
+        actor->baseSpeedScale = scale;
     }
     script->pc += 3;
 }
@@ -1746,44 +1731,42 @@ FORCE_INLINE void SetHalfSpeed(Script *script, int *pc)
 FORCE_INLINE void SetRoll(Script *script, int *pc)
 {
     int *name = pc + 1;
-    Actor *act = Actor_FindByName((const char *)name);
-    int *q = script->pc;
-    int n = strlen((const char *)name) + 1;
-    script->pc = q + STRING_WORDS(n);
-    float f = ((float *)script->pc)[1] * 0.017453292f;
+    Actor *actor = Actor_FindByName((const char *)name);
+    SkipGivenName(script, name);
+    float roll = ((float *)script->pc)[1] * 0.017453292f;
     script->pc += 2;
-    if (act) {
-        Pos3W r;
-        Vec3_CopyIfSet(&r, Actor_GetRotation(act));
-        r.z = f;
-        Actor_SetRotation(act, &r);
-        Actor_SyncLookAt(act);
+    if (actor) {
+        Pos3W rotation;
+        Vec3_CopyIfSet(&rotation, Actor_GetRotation(actor));
+        rotation.z = roll;
+        Actor_SetRotation(actor, &rotation);
+        Actor_SyncLookAt(actor);
     }
 }
 
-FORCE_INLINE void SetFlag40(Script *script, int *pc)
+FORCE_INLINE void SetImmovable(Script *script, int *pc)
 {
-    int v = pc[1];
+    int immovable = pc[1];
     int *name = pc + 2;
-    Actor *act = Actor_FindByName((const char *)name);
-    if (act) {
-        if (v) {
-            act->flags |= 0x40;
+    Actor *actor = Actor_FindByName((const char *)name);
+    if (actor) {
+        if (immovable) {
+            actor->flags |= ACTOR_IMMOVABLE;
         } else
-            act->flags &= ~0x40;
+            actor->flags &= ~ACTOR_IMMOVABLE;
     }
     int *p = script->pc + 2;
     script->pc = p;
-    int n = strlen((const char *)name) + 1;
-    script->pc = p + STRING_WORDS(n);
+    int size = strlen((const char *)name) + 1;
+    script->pc = p + STRING_WORDS(size);
 }
 
-FORCE_INLINE void ReleasePackByKind(Script *script, int *pc, Actor *cur)
+FORCE_INLINE void ReleasePackByKind(Script *script, int *pc, Actor *noActor)
 {
     int kind = pc[1];
     if (Actor_FindByKind(kind)) {
-        Chara_ReleaseResources(cur, 1);
-        FreeCharaData(cur->id);
+        Chara_ReleaseResources(noActor, 1);
+        FreeCharaData(noActor->id);
         CharaPack_ReleaseByKind(kind);
     }
     script->pc += 2;
@@ -1791,11 +1774,11 @@ FORCE_INLINE void ReleasePackByKind(Script *script, int *pc, Actor *cur)
 
 FORCE_INLINE void UnloadTitleMaster(Script *script)
 {
-    Actor *act = Actor_FindByName("tmaster");
-    if (act) {
-        int id = act->id;
-        CharaPack_SaveTransformById(act->kind);
-        Chara_ReleaseResources(act, 1);
+    Actor *actor = Actor_FindByName("tmaster");
+    if (actor) {
+        int id = actor->id;
+        CharaPack_SaveTransformById(actor->kind);
+        Chara_ReleaseResources(actor, 1);
         FreeCharaData(id);
         CharaPack_UnloadByCharaId(id);
     }
@@ -1804,11 +1787,11 @@ FORCE_INLINE void UnloadTitleMaster(Script *script)
 
 FORCE_INLINE void UnloadTitleServant(Script *script)
 {
-    Actor *act = Actor_FindByName("tservant");
-    if (act) {
-        int id = act->id;
-        CharaPack_SaveTransformById(act->kind);
-        Chara_ReleaseResources(act, 1);
+    Actor *actor = Actor_FindByName("tservant");
+    if (actor) {
+        int id = actor->id;
+        CharaPack_SaveTransformById(actor->kind);
+        Chara_ReleaseResources(actor, 1);
         FreeCharaData(id);
         CharaPack_UnloadByCharaId(id);
     }
@@ -1818,37 +1801,32 @@ FORCE_INLINE void UnloadTitleServant(Script *script)
 FORCE_INLINE void SetLookAtAngles(Script *script, int *pc)
 {
     int *name = pc + 1;
-    Actor *act = Actor_FindByName((const char *)name);
-    int *p = script->pc;
-    int n = strlen((const char *)name) + 1;
-    p += STRING_WORDS(n);
-    script->pc = p;
-    float x = ((float *)p)[1];
-    float y = ((float *)p)[2];
-    float z = ((float *)p)[3];
-    int i1 = p[4];
-    int i2 = p[5];
-    script->pc = p + 6;
-    if (act)
-        Actor_SetLookAtAngles(act, i1, i2, x, y, z);
+    Actor *actor = Actor_FindByName((const char *)name);
+    SkipGivenName(script, name);
+    int *args = script->pc;
+    float x = ((float *)args)[1];
+    float y = ((float *)args)[2];
+    float z = ((float *)args)[3];
+    int time = args[4];
+    int mode = args[5];
+    script->pc = args + 6;
+    if (actor)
+        Actor_SetLookAtAngles(actor, time, mode, x, y, z);
 }
 
 FORCE_INLINE void KeepActive(Script *script, int *pc)
 {
     int *name = pc + 1;
     Actor *actor = Actor_FindByName((const char *)name);
-    int *p = script->pc;
-    int n = strlen((const char *)name) + 1;
-    p += STRING_WORDS(n);
-    script->pc = p;
+    SkipGivenName(script, name);
     int enable = script->pc[1];
     if (actor) {
         if (!enable) {
-            actor->flags &= ~0x1000;
-            actor->flags &= ~0x4000000;
+            actor->flags &= ~ACTOR_ALWAYS_ACTIVE;
+            actor->flags &= ~ACTOR_NO_DISTANCE_FADE;
         } else {
-            actor->flags |= 0x1000;
-            actor->flags |= 0x4000000;
+            actor->flags |= ACTOR_ALWAYS_ACTIVE;
+            actor->flags |= ACTOR_NO_DISTANCE_FADE;
         }
     }
     script->pc += 2;
@@ -1871,16 +1849,14 @@ FORCE_INLINE void ReloadScriptServant(Script *script)
 FORCE_INLINE void UnloadActor(Script *script, int *pc)
 {
     int *name = pc + 1;
-    Actor *act = Actor_FindByName((const char *)name);
-    if (act) {
-        int id = act->id;
-        Chara_ReleaseResources(act, 1);
+    Actor *actor = Actor_FindByName((const char *)name);
+    if (actor) {
+        int id = actor->id;
+        Chara_ReleaseResources(actor, 1);
         FreeCharaData(id);
         CharaPack_UnloadByCharaId(id);
     }
-    int *q = script->pc;
-    int n = strlen((const char *)name) + 1;
-    script->pc = q + STRING_WORDS(n);
+    SkipGivenName(script, name);
     script->pc += 1;
 }
 
@@ -1888,54 +1864,46 @@ FORCE_INLINE void ReloadActorPack(Script *script, int *pc)
 {
     int *name = pc + 1;
     CharaPack_ReloadByName(name);
-    int *q = script->pc;
-    int n = strlen((const char *)name) + 1;
-    script->pc = q + STRING_WORDS(n);
+    SkipGivenName(script, name);
     script->pc += 1;
 }
 
 FORCE_INLINE void ShowShape(Script *script, int *pc)
 {
-    int value = pc[1];
-    int *first = 0;
-    int *p = pc + 1;
-    first = p + 1;
-    script->pc = p;
-    int n = strlen((const char *)first) + 1;
-    p += STRING_WORDS(n);
-    script->pc = p;
-    p = script->pc + 1;
-    script->pc = p;
-    Actor *actor = Actor_FindByName((const char *)p);
+    int show = pc[1];
+    int *args = pc + 1;
+    int *shapeName = args + 1;
+    script->pc = args;
+    int size = strlen((const char *)shapeName) + 1;
+    args += STRING_WORDS(size);
+    script->pc = args;
+    int *name = script->pc + 1;
+    script->pc = name;
+    Actor *actor = Actor_FindByName((const char *)name);
     if (actor)
-        Actor_ShowShape(actor, (const char *)first, value);
-    int *end = script->pc;
-    int length = strlen((const char *)p) + 1;
-    script->pc = end + STRING_WORDS(length);
+        Actor_ShowShape(actor, (const char *)shapeName, show);
+    SkipGivenName(script, name);
 }
 
 FORCE_INLINE void DrainMp(Script *script, int *pc)
 {
     int *name = pc + 1;
     Actor *actor = Actor_FindByName((const char *)name);
-    int *p = script->pc;
-    int n = strlen((const char *)name) + 1;
-    p += STRING_WORDS(n);
-    script->pc = p;
-    int pct = script->pc[1];
-    if (pct > 100)
-        pct = 100;
-    if (pct < -1)
-        pct = 0;
-    if (actor && pct > 0) {
-        int hp = Chara_GetMp(actor);
-        pct = (int)((float)Chara_GetMaxMp(actor) / 100.0f * (float)pct);
-        if (pct < 1)
-            pct = 1;
-        hp -= pct;
-        if (hp < 1)
-            hp = 1;
-        Chara_SetMp(actor, hp);
+    SkipGivenName(script, name);
+    int amount = script->pc[1];
+    if (amount > 100)
+        amount = 100;
+    if (amount < -1)
+        amount = 0;
+    if (actor && amount > 0) {
+        int mp = Chara_GetMp(actor);
+        amount = (int)((float)Chara_GetMaxMp(actor) / 100.0f * (float)amount);
+        if (amount < 1)
+            amount = 1;
+        mp -= amount;
+        if (mp < 1)
+            mp = 1;
+        Chara_SetMp(actor, mp);
     }
     script->pc += 2;
 }
@@ -1947,14 +1915,14 @@ FORCE_INLINE void RestartIdleMotions(Script *script)
         ActorLink *list = &g_ActorMgr[i].node;
         ActorLink *node;
         for (node = (ActorLink *)ListLink_GetNext(list); node != list; node = (ActorLink *)ListLink_GetNext(node)) {
-            Actor *act = node->actor;
-            if (act) {
-                act->flags |= 8;
-                act->motionSet->flags |= 1;
-                act->motionSet->flags &= ~4;
-                Actor_PlayMotionOf(act, act, -1, act->motionMode, 0.0f);
-                act->motionSet->flags |= 4;
-                act->footprintDelay = 4;
+            Actor *actor = node->actor;
+            if (actor) {
+                actor->flags |= ACTOR_PLAYING_FIXED_MOTION;
+                actor->motionSet->flags |= MOTION_SET_LOOP;
+                actor->motionSet->flags &= ~MOTION_SET_FADE;
+                Actor_PlayMotionOf(actor, actor, -1, actor->motionMode, 0.0f);
+                actor->motionSet->flags |= MOTION_SET_FADE;
+                actor->footprintDelay = 4;
             }
         }
     }
@@ -1965,12 +1933,9 @@ FORCE_INLINE void JumpIfVisible(Script *script, int *pc)
 {
     int *name = pc + 1;
     Actor *actor = Actor_FindByName((const char *)name);
-    int *p = script->pc;
-    int n = strlen((const char *)name) + 1;
-    p += STRING_WORDS(n);
-    script->pc = p;
+    SkipGivenName(script, name);
     if (actor) {
-        if (!(actor->flags & 0x20))
+        if (!(actor->flags & ACTOR_UNLINKED))
             script->pc = (int *)Script_GetCodeAddr(script, script->pc[1]);
         else
             script->pc += 2;
@@ -1983,12 +1948,9 @@ FORCE_INLINE void JumpIfHidden(Script *script, int *pc)
 {
     int *name = pc + 1;
     Actor *actor = Actor_FindByName((const char *)name);
-    int *p = script->pc;
-    int n = strlen((const char *)name) + 1;
-    p += STRING_WORDS(n);
-    script->pc = p;
+    SkipGivenName(script, name);
     if (actor) {
-        if ((actor->flags & 0x20) != 0)
+        if ((actor->flags & ACTOR_UNLINKED) != 0)
             script->pc = (int *)Script_GetCodeAddr(script, script->pc[1]);
         else
             script->pc += 2;
@@ -1999,11 +1961,11 @@ FORCE_INLINE void JumpIfHidden(Script *script, int *pc)
 
 FORCE_INLINE void IsPlayerPressingButton(Script *script)
 {
-    int r = 0;
+    int pressing = 0;
     Actor *actor = Actor_FindById(g_Save.playerId);
     if (actor && actor->action == ACTION_PLAYER_BUTTON)
-        r = 1;
-    SetResult(script, r);
+        pressing = 1;
+    SetResult(script, pressing);
     script->pc += 1;
 }
 
@@ -2014,9 +1976,9 @@ FORCE_INLINE void SilenceEnemySteps(Script *script)
         ActorLink *list = &g_ActorMgr[i].node;
         ActorLink *node;
         for (node = (ActorLink *)ListLink_GetNext(list); node != list; node = (ActorLink *)ListLink_GetNext(node)) {
-            Actor *act = node->actor;
-            if (act && CharaId_IsEnemy(act->id))
-                act->stateFlags |= 0x10000000;
+            Actor *actor = node->actor;
+            if (actor && CharaId_IsEnemy(actor->id))
+                actor->stateFlags |= ACTOR_STATE_SILENT_STEPS;
         }
     }
     script->pc += 1;
@@ -2029,102 +1991,120 @@ FORCE_INLINE void RestoreEnemySteps(Script *script)
         ActorLink *list = &g_ActorMgr[i].node;
         ActorLink *node;
         for (node = (ActorLink *)ListLink_GetNext(list); node != list; node = (ActorLink *)ListLink_GetNext(node)) {
-            Actor *act = node->actor;
-            if (act && CharaId_IsEnemy(act->id))
-                act->stateFlags &= ~0x10000000;
+            Actor *actor = node->actor;
+            if (actor && CharaId_IsEnemy(actor->id))
+                actor->stateFlags &= ~ACTOR_STATE_SILENT_STEPS;
         }
     }
     script->pc += 1;
 }
 
-FORCE_INLINE void SelectAnkle(Script *script, int *pc, int *&a)
+FORCE_INLINE void SelectAnkle(Script *script, int *pc, int *&ankle)
 {
-    script->pc = Script_ReadOpOperand(script, pc, &a);
-    Actor *act = Actor_FindByName((const char *)script->pc);
-    if (act)
-        Actor_SelectAnkle(act, *a);
+    script->pc = Script_ReadOpOperand(script, pc, &ankle);
+    Actor *actor = Actor_FindByName((const char *)script->pc);
+    if (actor)
+        Actor_SelectAnkle(actor, *ankle);
     SkipName(script);
 }
 
-FORCE_INLINE void ShowCheek(Script *script, int *pc, int *&a)
+FORCE_INLINE void ShowCheek(Script *script, int *pc, int *&show)
 {
-    script->pc = Script_ReadOpOperand(script, pc, &a);
-    Actor *act = Actor_FindByName((const char *)script->pc);
-    if (act)
-        Actor_ShowCheek(act, *a);
+    script->pc = Script_ReadOpOperand(script, pc, &show);
+    Actor *actor = Actor_FindByName((const char *)script->pc);
+    if (actor)
+        Actor_ShowCheek(actor, *show);
     SkipName(script);
 }
 
-FORCE_INLINE void SetAssetFlag4(Script *script, int *pc)
+FORCE_INLINE void SetNoFootprints(Script *script, int *pc)
 {
     int *name = pc + 1;
-    int n = strlen((const char *)name) + 1;
-    script->pc = pc + STRING_WORDS(n);
-    int v = script->pc[1];
-    Actor *act = Actor_FindByName((const char *)name);
-    if (act) {
-        if (v)
-            act->assetFlags |= 4;
+    int size = strlen((const char *)name) + 1;
+    script->pc = pc + STRING_WORDS(size);
+    int noFootprints = script->pc[1];
+    Actor *actor = Actor_FindByName((const char *)name);
+    if (actor) {
+        if (noFootprints)
+            actor->assetFlags |= ACTOR_ASSET_NO_FOOTPRINTS;
         else
-            act->assetFlags &= ~4;
+            actor->assetFlags &= ~ACTOR_ASSET_NO_FOOTPRINTS;
     }
     script->pc += 2;
 }
 
-FORCE_INLINE void PlaceSpawnedPlayer(Actor *player, int *&kind, int *&entryPoint)
+FORCE_INLINE void PlaceSpawnedPlayer(Actor *player, int *&side, int *&entryPoint)
 {
     int markerId = g_GameState.entryPoint;
-    void *spawn = (void *)BgField_GetDesign();
-    player->flags |= 0x5000;
-    if (*kind == 1)
-        player->flags |= 0x800000;
-    if (0 == *kind && (g_GameState.flags & 0x800)) {
-        Pos3W p;
-        p.x = g_Save.resumeX;
-        p.y = g_Save.resumeY;
-        p.z = g_Save.resumeZ;
-        Actor_SetPosVec(player, &p);
+    DesignData *design = (DesignData *)BgField_GetDesign();
+    player->flags |= ACTOR_ALWAYS_ACTIVE | ACTOR_IS_MASTER;
+    if (*side == 1)
+        player->flags |= ACTOR_USES_AI;
+    if (*side == 0 && (g_GameState.flags & 0x800)) {
+        Pos3W resume;
+        resume.x = g_Save.resumeX;
+        resume.y = g_Save.resumeY;
+        resume.z = g_Save.resumeZ;
+        Actor_SetPosVec(player, &resume);
         Actor_SetRotY(player, g_Save.resumeYaw);
         g_GameState.flags = g_GameState.flags & ~GAME_RESUME_POSITION;
-    } else if (spawn) {
+    } else if (design) {
         if (*entryPoint != -1) {
             int wanted = *entryPoint;
             markerId = wanted;
         }
-        DesignMarker *marker = DesignData_FindStartMarker((DesignData *)spawn, markerId);
+        DesignMarker *marker = DesignData_FindStartMarker(design, markerId);
         if (marker) {
             Actor_SetPosVec(player, &marker->position);
             Actor_SetRotY(player, marker->rotation.y);
         } else {
-            Pos3W z;
-            Vec3_Set((Vec3 *)&z, 0.0f, 0.0f, 0.0f);
-            Actor_SetPosVec(player, &z);
+            Pos3W origin;
+            Vec3_Set((Vec3 *)&origin, 0.0f, 0.0f, 0.0f);
+            Actor_SetPosVec(player, &origin);
             Actor_SetRotY(player, 0.0f);
         }
     }
     Actor_SyncLookAt(player);
     player->footprintDelay = 4;
-    if ((g_GameState.flags & GAME_DUNGEON) && 0 == *kind) {
-        Pos3W pos;
-        Actor_GetPos(player, &pos);
-        BgField_UpdateCurrentVisibility(&pos);
+    if ((g_GameState.flags & GAME_DUNGEON) && *side == 0) {
+        Pos3W position;
+        Actor_GetPos(player, &position);
+        BgField_UpdateCurrentVisibility(&position);
     }
 }
 
 FORCE_INLINE void PlaceBehindPlayer(Actor *player, Actor *servant)
 {
-    float r = Actor_GetYaw(player);
+    float yaw = Actor_GetYaw(player);
     servant->leader = player;
-    Pos3W pos;
+    Pos3W position;
     player->partner = servant;
-    Actor_GetPos(player, &pos);
-    pos.x = pos.x - sinf(r) * 1.5f;
-    pos.z = pos.z - cosf(r) * 1.5f;
-    Actor_SetPosVec(servant, &pos);
-    Actor_SetRotY(servant, r);
+    Actor_GetPos(player, &position);
+    position.x = position.x - sinf(yaw) * 1.5f;
+    position.z = position.z - cosf(yaw) * 1.5f;
+    Actor_SetPosVec(servant, &position);
+    Actor_SetRotY(servant, yaw);
     Actor_SyncLookAt(servant);
-    servant->flags |= 0x10000;
+    servant->flags |= ACTOR_IS_PARTNER;
     servant->footprintDelay = 4;
+}
+
+FORCE_INLINE void PlaceSpawnedServant(Actor *servant, Actor *player, int charaId)
+{
+    if (g_GameState.flags & GAME_DUNGEON) {
+        if (player)
+            PlaceBehindPlayer(player, servant);
+        if (g_GameState.flags & GAME_DUNGEON)
+            Chara_FillMp(servant, 1, 0);
+        else
+            Chara_FillMp(servant, 0, 0);
+        servant->flags |= ACTOR_USES_AI | ACTOR_ALWAYS_ACTIVE;
+    } else {
+        Actor *previous = (Actor *)Chara_GetSlot(charaId);
+        Chara_FillMp(servant, 0, 0);
+        if (previous)
+            Actor_ShowByName((const char *)previous, 0);
+    }
 }
 
 int *ScriptOp_Chara(Script *script)
@@ -2188,49 +2168,36 @@ int *ScriptOp_Chara(Script *script)
         script->pc = Script_ReadOpOperands2(script, pc, &a, &b);
         script->pc = Script_ReadOperand(script, script->pc, &c);
         script->pc = Script_ReadOperand(script, script->pc, &d);
-        int m1 = -1;
-        int costume2 = -1;
-        void *p1 = 0;
-        void *p2 = 0;
-        int id1, id2;
+        int outfit = -1;
+        int costume = -1;
+        void *playerParam = 0;
+        void *servantParam = 0;
+        int playerId, servantId;
         if (*a == 0) {
-            id1 = g_Save.playerId;
-            id2 = g_Save.servantId;
-            p1 = &g_Save.masterId;
-            p2 = &g_Save.servantParam;
-            m1 = g_Save.playerOutfit;
-            costume2 = g_Save.servantCostume;
+            playerId = g_Save.playerId;
+            servantId = g_Save.servantId;
+            playerParam = &g_Save.masterId;
+            servantParam = &g_Save.servantParam;
+            outfit = g_Save.playerOutfit;
+            costume = g_Save.servantCostume;
         } else {
-            id1 = *c;
-            int rawId2 = *d;
-            id2 = rawId2;
+            playerId = *c;
+            servantId = *d;
         }
-        int k1 = CharaParam_FindIndex(id1);
-        int k2 = CharaParam_FindIndex(id2);
-        if (id1 != -1) {
-            cur = Chara_LoadModel(*a, *a * 2, id1, -1, k1, 1, (int)p1, 1, 1, m1, 1, 0, 0, 0, 0);
+        int playerIndex = CharaParam_FindIndex(playerId);
+        int servantIndex = CharaParam_FindIndex(servantId);
+        if (playerId != -1) {
+            cur = Chara_LoadModel(
+                *a, *a * 2, playerId, -1, playerIndex, 1, (int)playerParam, 1, 1, outfit, 1, 0, 0, 0, 0);
             if (cur)
                 PlaceSpawnedPlayer(cur, a, b);
         }
-        if (id2 == -1)
+        if (servantId == -1)
             break;
-        Actor *act2 = Chara_LoadModel(*a, *a * 2 + 1, id2, -1, k2, 1, (int)p2, 1, 1, costume2, 1, 0, 0, 0, 0);
-        if (!act2)
-            break;
-        if (g_GameState.flags & GAME_DUNGEON) {
-            if (cur)
-                PlaceBehindPlayer(cur, act2);
-            if (g_GameState.flags & GAME_DUNGEON) {
-                Chara_FillMp(act2, 1, 0);
-            } else
-                Chara_FillMp(act2, 0, 0);
-            act2->flags |= 0x801000;
-        } else {
-            Actor *actor = (Actor *)Chara_GetSlot(id2);
-            Chara_FillMp(act2, 0, 0);
-            if (actor)
-                Actor_ShowByName((const char *)actor, 0);
-        }
+        Actor *servant = Chara_LoadModel(
+            *a, *a * 2 + 1, servantId, -1, servantIndex, 1, (int)servantParam, 1, 1, costume, 1, 0, 0, 0, 0);
+        if (servant)
+            PlaceSpawnedServant(servant, cur, servantId);
         break;
     }
     case 18:
@@ -2254,7 +2221,7 @@ int *ScriptOp_Chara(Script *script)
     case 24: {
         Actor *act = Actor_FindByName((const char *)(pc + 1));
         if (act) {
-            if (!(act->motionSet->flags & 2))
+            if (!(act->motionSet->flags & MOTION_SET_DONE))
                 return 0;
             SkipOpAndName(script);
         } else {
@@ -2683,10 +2650,10 @@ int *ScriptOp_Chara(Script *script)
         SetDrawDistance(script, pc);
         break;
     case 152:
-        PlayMotionAndHold(script, pc);
+        PlayMotionOnce(script, pc);
         break;
     case 153:
-        BlendMotionAndHold(script, pc);
+        PlayMotionOnceNoFade(script, pc);
         break;
     case 154:
         TurnToFieldObj(script, pc);
@@ -2698,7 +2665,7 @@ int *ScriptOp_Chara(Script *script)
         SetRoll(script, pc);
         break;
     case 157:
-        SetFlag40(script, pc);
+        SetImmovable(script, pc);
         break;
     case 158:
         ReleasePackByKind(script, pc, cur);
@@ -2800,7 +2767,7 @@ int *ScriptOp_Chara(Script *script)
         ShowCheek(script, pc, a);
         break;
     case 183:
-        SetAssetFlag4(script, pc);
+        SetNoFootprints(script, pc);
         break;
     case 184:
         script->pc = Script_ReadOpOperands2(script, pc, &a, &b);

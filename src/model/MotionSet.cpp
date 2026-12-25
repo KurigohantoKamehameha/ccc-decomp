@@ -87,7 +87,8 @@ int MotionSet_PlayFrom(MotionSet *motionSet, MotionSet *table, int idx, int id, 
         }
         Model_ClearMotions((Model *)motionSet->model);
         Model_AddMotion((Model *)motionSet->model, found);
-        Model_PlayMotion((Model *)motionSet->model, 0, 0, motionSet->flags & 1, (motionSet->flags & 4) != 0, startTime);
+        Model_PlayMotion((Model *)motionSet->model, 0, 0, motionSet->flags & MOTION_SET_LOOP,
+            (motionSet->flags & MOTION_SET_FADE) != 0, startTime);
         if (motionSet->uvAnims)
             goto do_fc;
         goto do_clear;
@@ -96,7 +97,7 @@ int MotionSet_PlayFrom(MotionSet *motionSet, MotionSet *table, int idx, int id, 
 do_fc:
     UvAnimPak_Play(motionSet->uvAnims, (Model *)motionSet->model, id, startTime);
 do_clear:
-    motionSet->flags &= ~2;
+    motionSet->flags &= ~MOTION_SET_DONE;
     return ret;
 }
 
@@ -140,8 +141,8 @@ int MotionSet_PlayRangeFrom(MotionSet *motionSet, MotionSet *table, int idx, int
         }
         Model_ClearMotions((Model *)motionSet->model);
         Model_AddMotion((Model *)motionSet->model, found);
-        Model_PlayMotionRange(
-            (Model *)motionSet->model, 1, id, flag5 != 0, (motionSet->flags & 4) != 0, f12, f13, f14, f15);
+        Model_PlayMotionRange((Model *)motionSet->model, 1, id, flag5 != 0, (motionSet->flags & MOTION_SET_FADE) != 0,
+            f12, f13, f14, f15);
         if (motionSet->uvAnims)
             goto do_fc;
         goto do_clear;
@@ -150,7 +151,7 @@ int MotionSet_PlayRangeFrom(MotionSet *motionSet, MotionSet *table, int idx, int
 do_fc:
     UvAnimPak_Play(motionSet->uvAnims, (Model *)motionSet->model, id, f12);
 do_clear:
-    motionSet->flags &= ~2;
+    motionSet->flags &= ~MOTION_SET_DONE;
     return ret;
 }
 
@@ -161,7 +162,7 @@ void MotionSet_Update(MotionSet *motionSet, int advanceOnly)
     else
         Model_UpdateMotion((Model *)motionSet->model);
     if (Model_IsMotionDone((Model *)motionSet->model))
-        motionSet->flags |= 2;
+        motionSet->flags |= MOTION_SET_DONE;
 }
 
 float MotionSet_GetLength(MotionSet *motionSet, int idx, int id)
