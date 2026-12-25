@@ -711,20 +711,20 @@ int *ScriptOp_ActorAi(Script *script)
         navDir = NavGrid_GetDirection((void *)BgField_GetNavigation(), &p, &t);
         if (0 != navDir) {
             Vec3WA c;
-            int zar;
-            zar = 0;
-            zar = 0;
-            zar = 0;
+            int dist;
+            dist = 0;
+            dist = 0;
+            dist = 0;
             int okFlag;
             okFlag = 0;
-            zar = 0;
-            zar = 0;
+            dist = 0;
+            dist = 0;
             okFlag = 0;
-            zar = 0;
-            zar = NavGrid_GetDistance((void *)BgField_GetNavigation(), &p, &t);
-            if (zar < 2) {
+            dist = 0;
+            dist = NavGrid_GetDistance((void *)BgField_GetNavigation(), &p, &t);
+            if (dist < 2) {
                 okFlag = 1;
-            } else if (zar < 4) {
+            } else if (dist < 4) {
                 void *w;
                 w = BgField_GetCollisionList();
                 Vec3WA a0;
@@ -969,14 +969,14 @@ int *ScriptOp_ActorAi(Script *script)
         break;
     }
     case 41: {
-        Act *pl = A;
+        Act *self = A;
         Vec3WA p;
         Vec3WA otherPos;
         Vec3WA t;
         ActorLink *node;
         void *best = 0;
         float bestDist = 99999.9f;
-        Actor_GetPos((Actor *)pl, &p);
+        Actor_GetPos((Actor *)self, &p);
         script->res2 = script->res = 0;
         for (node = g_ActorMgr[1].node.next; node != &g_ActorMgr[1].node; node = node->next) {
             void *o = node->actor;
@@ -999,13 +999,13 @@ int *ScriptOp_ActorAi(Script *script)
             best = o;
         }
         if (best) {
-            Actor_GetPos((Actor *)best, &pl->tgt);
+            Actor_GetPos((Actor *)best, &self->tgt);
             script->res2 = script->res = 1;
         } else {
-            SETFAR(pl->tgt);
+            SETFAR(self->tgt);
         }
-        int n_;
-        script->pc = AFTER_STRING(script->pc, n_ = strlen((char *)script->pc + 4) + 1, 1);
+        int len;
+        script->pc = AFTER_STRING(script->pc, len = strlen((char *)script->pc + 4) + 1, 1);
         break;
     }
     case 42: {

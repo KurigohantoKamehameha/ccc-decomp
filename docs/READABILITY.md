@@ -63,7 +63,7 @@ By folder, so nobody has to look up addresses. The two halves add up to 6,361 an
 | `field` | `BgField`, `Field`, `FieldObj`, `Collision`, `Treasure` | 87 | 601 | 47 | 223 | 107 | 477 | 400 | 300 | 4 | open |
 | `gfx` | `GameCamera`, `Camera`, `Gfx`, `TexBank`, `Palette`, `Shadow` | 64 | 397 | 29 | 156 | 54 | 154 | 118 | 242 | 12 | open |
 | `model` | `Model`, `Motion`, `Mob`, `MaterialAnim` | 79 | 298 | 55 | 141 | 28 | 51 | 59 | 276 | 4 | open |
-| `script` | `Script`, `ScriptOp`, `ScriptTask` | 21 | 94 | 15 | 69 | 519 | 99 | 59 | 356 | 3 | core, tasks, context and `Proc` done; opcodes in progress |
+| `script` | `Script`, `ScriptOp`, `ScriptTask` | 21 | 94 | 15 | 69 | 519 | 99 | 59 | 356 | 3 | first pass done; a few fields and globals still have no proven name |
 | `sound` | `Sound`, `SeVoice`, `Movie`, `Atrac` | 24 | 171 | 11 | 48 | 3 | 161 | 162 | 52 | 0 | open |
 | `system` | `Save`, `Pak`, `File`, `Heap`, `Task`, `Game`, `Item` | 103 | 486 | 50 | 134 | 45 | 336 | 352 | 197 | 1 | open |
 
@@ -144,7 +144,8 @@ Run these side by side; together they take one to two minutes.
 
 | File | Why |
 |---|---|
-| `ScriptOp_ActorAi` | Has its own `Act`; with the shared `Actor` the saved registers change |
+| `ScriptOp_ActorAi` | Has its own `Act` and `NavGrid_...` prototypes; with the shared ones the saved registers change or a result is sign-extended |
+| `ScriptOp_Game`, `ScriptOp_Save` | Stay C; as C++ they do not match. `ScriptOp_Game` declares the `MyRoom_...` functions itself, whose header has `bool` |
 | `BattleUnit_ResetWeapons` | Declares four actor functions itself; with the shared prototypes a saved register disappears |
 | `StatusList_GetFlags` | The switch only matches in its odd shape |
 | `Actor_ResolvePosition` | Its own vector type in the parameter list; a pointer copy changes the order of a load and a store |

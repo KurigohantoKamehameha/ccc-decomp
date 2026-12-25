@@ -4319,8 +4319,8 @@ int *ScriptOp_Event(Script *script)
                 sprintf(path, "chr/%s/0006.mob", Chara_GetSlot(actor->id));
             CharaData_Find(actor->id);
             {
-                int h = (int)MotionPak_Load(path, 0);
-                MotionSet_SetPak(((MotionSet *)actor->motionSet), 5, h);
+                int pak = (int)MotionPak_Load(path, 0);
+                MotionSet_SetPak(((MotionSet *)actor->motionSet), 5, pak);
             }
         }
         SKIP_STR1();

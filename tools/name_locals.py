@@ -7,7 +7,7 @@ Names the tool cannot decide are listed: two pointers of one type in one block, 
   python3 tools/name_locals.py [--list] [--time 90] [--names LIST] SRC...
 
 --names only applies a list, for the names that need a look at the code. A line is `FUNCTION old new` (everywhere in the
-function) or `FUNCTION Type old new` (only the variables declared with that type, each in its own block).
+function, or block by block when another block has the new name) or `FUNCTION Type old new` (only variables of that type).
 """
 import argparse
 import multiprocessing as mp
@@ -251,14 +251,17 @@ def one_name(t, func, kind, old, new):
         if t[start:body].split('(')[0].split()[-1].lstrip('*').split('::')[-1] != func:
             continue
         if not kind:
-            if uses(m, start, end, new) or not uses(m, start, end, old):
+            if not uses(m, start, end, old):
                 return None
-            for i in reversed(uses(m, start, end, old)):
-                t = t[:i] + new + t[i + len(old):]
-            return t
+            if uses(m, start, end, new):
+                kind = r'[A-Za-z_]\w*'
+            else:
+                for i in reversed(uses(m, start, end, old)):
+                    t = t[:i] + new + t[i + len(old):]
+                return t
         hit = False
         while True:
-            for d in re.compile(r'\b%s (?:\*+|&)?(%s)\b(?= *[=;,)\[])' % (re.escape(kind), old)).finditer(mask(t), start, end):
+            for d in re.compile(r'\b(?!return|else|delete|case|goto)%s (?:\*+|&)?(%s)\b(?= *[=;,)\[])' % (kind, old)).finditer(mask(t), start, end):
                 r = rename(t, d.start(1), *scope(mask(t), start, body, end, d.start(1)), old, new)
                 if r:
                     end += len(r) - len(t)

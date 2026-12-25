@@ -49,6 +49,7 @@ None of these are distributed here.
 | `name_constants.py game/X.h PATTERN` | Replace numbers by the names in a header of `#define`s, only at the places the pattern points at |
 | `format.py FILES` or `--range LO HI` | Format with clang-format (`pip install clang-format`), writing only exact matches; `--check` only reports |
 | `name_locals.py` | Name one-letter pointers after their type or the field they come from, where it still matches; `--list` shows the rest |
+| `string_literals.py` | Replace strings declared by address (`extern char D_08A1D950[];`) by the text itself, read from the game image |
 | `readability.py` | Count what still makes the sources hard to read, per folder or with `--by file` per file |
 | `draft_funcs.py X --base game/x.h` | Draft the shared function header of a module, with the versions its callers declare |
 | `rewrite.py DRAFTS` | Replace functions by new versions (`//== FunctionName`, with `<<<a\|\|\|b>>>` variants), only where they still match |

@@ -265,8 +265,7 @@ int *ScriptOp_BattleUnit(Script *script)
     case 57:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
         script->pc = Script_ReadOperand(script, script->pc, &c);
-        int ol88719 = *a;
-        BattleUnit_QueueBlink(unit, ol88719, *b, *c);
+        BattleUnit_QueueBlink(unit, *a, *b, *c);
         break;
     case 58:
         if (battle)
