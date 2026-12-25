@@ -14,13 +14,24 @@ typedef struct Collision {
     char pad5C[0x4];
 } Collision;
 
+typedef struct CollisionGroupEntry {
+    int f0;
+    int count;
+    int *attrs;
+} CollisionGroupEntry;
+
+typedef struct CollisionCell {
+    int count;
+    int *tris;
+} CollisionCell;
+
 typedef struct CollisionMesh {
     int groupCount;
     int cellCount;
     int triCount;
     int vertexCount;
-    void *groups;
-    void *cells;
+    CollisionGroupEntry *groups;
+    CollisionCell *cells;
     void *triangles;
     Vec3WA *vertices;
     Vec3WA *normals;

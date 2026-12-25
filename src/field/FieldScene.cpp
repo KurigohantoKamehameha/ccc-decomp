@@ -137,26 +137,24 @@ int FieldScene_UpdateClose(int arg0, int arg1, int arg2, int arg3)
 
 void FieldScene_Draw(int fieldScene)
 {
-    int iVar1;
+    int state;
     int new_var;
     unsigned int mainMenu;
-    iVar1 = CharaRes_AllReady();
-    if (iVar1 != 0) {
-        iVar1 = Event_Get();
-        if (iVar1 == 0) {
-            RenderTask_DrawAll(fieldScene + 0x80);
-            iVar1 = *((int *)(fieldScene + 0x4c));
+    if (CharaRes_AllReady()) {
+        if (!Event_Get()) {
+            RenderTask_DrawAll((int)&((FieldScene *)fieldScene)->script);
+            state = ((FieldScene *)fieldScene)->state;
         } else {
             mainMenu = Event_Get();
             Event_Draw(mainMenu);
-            iVar1 = *((int *)(fieldScene + 0x4c));
+            state = ((FieldScene *)fieldScene)->state;
         }
-        new_var = iVar1;
+        new_var = state;
         if (new_var < 8) {
-            if (iVar1 < 7) {
+            if (state < 7) {
                 return;
             }
-        } else if (new_var != 0xd) {
+        } else if (new_var != 0xD) {
             return;
         }
         BgField_DrawCurrent();
@@ -223,14 +221,13 @@ unsigned int *FieldScene_GetPoint(int fieldScene, int index, unsigned int *out)
 {
     unsigned int *entry;
     unsigned int offset;
-    int *new_var;
     int *table;
-    table = *((int **)(fieldScene + 0x54));
-    new_var = (int *)0x0;
-    if (((table == new_var) || ((*table) <= index)) != 0) {
-        return (unsigned int *)0x0;
+    table = (int *)((FieldScene *)fieldScene)->pointTable;
+    if (!table || *table <= index) {
+        return 0;
     }
-    entry = (unsigned int *)((*((int *)(fieldScene + 0xc4))) + (offset = table[index + 1]));
+    offset = table[index + 1];
+    entry = (unsigned int *)(((FieldScene *)fieldScene)->script.base + offset);
     *out = *entry;
     return entry + 1;
 }
@@ -264,23 +261,16 @@ void FieldScene_UpdatePadToggle(Field *fieldScene)
 {
     if (Ui_AreAllDone() != 0) {
         if ((g_Pad.btn[1].pressed == 0) & 0xFF) {
-            (*(unsigned char *)((char *)fieldScene + 0x1F1)) =
-                (unsigned char)((*(unsigned char *)((char *)fieldScene + 0x1F1)) == 0);
+            ((FieldScene *)fieldScene)->padToggle = (((FieldScene *)fieldScene)->padToggle == 0);
         }
     } else {
         FieldScene_ClearPadToggle((FieldScene *)fieldScene);
     }
 }
 
-struct S {
-    char pad[0x1F1];
-    unsigned char padToggle;
-};
-
 void FieldScene_ClearPadToggle(FieldScene *fieldScene)
 {
-    S *s = (S *)fieldScene;
-    s->padToggle = 0;
+    fieldScene->padToggle = 0;
 }
 
 void FieldScene_StartFadeIn(FieldScene *fieldScene)
@@ -324,8 +314,8 @@ int FieldScene_HasNoFade(FieldScene *fieldScene)
 void FieldScene_RunSubScript(FieldScene *fieldScene)
 {
     if (!(fieldScene->subScript == -1)) {
-        Script_PrepareSub((Script *)(((char *)fieldScene + 128)), fieldScene->subScript);
-        Script_RunAt((Script *)(((char *)fieldScene + 128)), (int *)((unsigned int *)(fieldScene->script.pc)));
+        Script_PrepareSub(&fieldScene->script, fieldScene->subScript);
+        Script_RunAt(&fieldScene->script, fieldScene->script.pc);
     }
 }
 
@@ -374,7 +364,7 @@ void FieldScene_Dtor(FieldScene *fieldScene, int flags)
 {
     if (fieldScene) {
         fieldScene->vtable = (void *)FieldScene_vtable;
-        Script_Dtor((Script *)((char *)fieldScene + 0x80), 2);
+        Script_Dtor(&fieldScene->script, 2);
         Task_Dtor((Task *)fieldScene, 0);
         if (flags & 1)
             Mem_Free(fieldScene);

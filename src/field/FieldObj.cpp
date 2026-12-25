@@ -100,7 +100,7 @@ int FieldObj_InitLists(void)
     do {
         list = (int)FixedPool_Take((void *)g_FieldObjPool);
         *listPtr = list;
-        DList_Init((DListNode *)(list + 0x230));
+        DList_Init((DListNode *)&((FieldObjList *)list)->head);
         index += 1;
         listPtr = (int *)((signed char *)listPtr + 4);
     } while (index < 4);
@@ -1155,11 +1155,6 @@ void FieldObj_Delete(FieldObj *fieldObj)
     FixedPool_Return((char *)g_FieldObjPool, (FileTask *)fieldObj);
 }
 
-struct Sub168 {
-    char pad[0x40];
-    struct Mat44A mat;
-};
-
 int FieldObj_Update(FieldObj *fieldObj)
 {
     int result;
@@ -1174,8 +1169,8 @@ int FieldObj_Update(FieldObj *fieldObj)
         if (actor) {
             struct Mat44A mat;
             if (Actor_GetBoneMatrix(actor, fieldObj->attachBone, &mat)) {
-                struct Sub168 *sub = (Sub168 *)fieldObj->model;
-                if (sub) {
+                Model *model = fieldObj->model;
+                if (model) {
                     struct Vec4A scaleVec;
                     struct Mat44A scaleMat;
                     struct Vec4A *psc = &scaleVec;
@@ -1188,7 +1183,7 @@ int FieldObj_Update(FieldObj *fieldObj)
                     scaleMat.m[1][1] = scaleVec.y;
                     scaleMat.m[2][2] = scaleVec.z;
                     Vfpu_Mat4Mul(&mat, &mat, &scaleMat);
-                    sub->mat = mat;
+                    *(Mat44A *)&model->matrix = mat;
                 }
             }
         }
@@ -1270,25 +1265,12 @@ void FieldObj_StartMove(FieldObj *fieldObj, Vec3W *target, int duration)
     fieldObj->moveDuration = duration;
 }
 
-struct FU {
-    unsigned f;
-    char pad[0x1DC];
-    int v;
-};
-
-struct FT {
-    struct FU *u;
-};
-
 void FieldObj_SetModelColor(FieldObj *fieldObj, int color)
 {
-    struct FT *t = ((struct FT *)fieldObj->vars);
-    if (t) {
-        struct FU *u = t->u;
-        if (u) {
-            u->v = color;
-            u->f |= 0x80;
-        }
+    if (fieldObj->vars && *fieldObj->vars) {
+        Model *model = *fieldObj->vars;
+        model->color = color;
+        model->flags |= 0x80;
     }
 }
 
@@ -1358,23 +1340,23 @@ void FieldObj_Draw(FieldObj *fieldObj)
     int offset;
     int index;
 
-    (*(void **)((char *)(&g_ScriptContext) + 0x18)) = fieldObj;
-    (*(int *)((char *)(&g_ScriptContext) + 0xC)) = (int)(*(int *)((char *)fieldObj + 0x1B8));
-    drawCode = (*(int *)((char *)fieldObj + 0x10));
+    g_ScriptContext.object = fieldObj;
+    g_ScriptContext.actor = fieldObj->actor;
+    drawCode = (int)fieldObj->drawCode;
     if (drawCode != 0) {
         Script_RunAt((Script *)fieldObj, (int *)drawCode);
     }
     index = 0;
     offset = 0;
-    if (index < (*(int *)((char *)fieldObj + 0x78))) {
+    if (index < fieldObj->subScriptCount) {
         do {
-            subDrawCode = (*(int *)((char *)(((*(int *)((char *)fieldObj + 0x7C)) + offset)) + 0x10));
+            subDrawCode = (int)fieldObj->subScripts[index].drawCode;
             if (subDrawCode != 0) {
                 Script_RunAt((Script *)fieldObj, (int *)subDrawCode);
             }
             index += 1;
             offset += 0xE0;
-        } while (index < (*(int *)((char *)fieldObj + 0x78)));
+        } while (index < fieldObj->subScriptCount);
     }
 }
 
@@ -1391,9 +1373,9 @@ void FieldObj_SetTakenFlag(FieldObj *fieldObj)
 void FieldObj_IsBarrier(FieldObj *fieldObj)
 {
     if (!(fieldObj->name[0] == 0)) {
-        int match1 = (int)strstr((const char *)(&D_089BDAD0), ((char *)fieldObj + 288));
+        int match1 = (int)strstr((const char *)(&D_089BDAD0), fieldObj->name);
         if (!(match1 != 0)) {
-            int match2 = (int)strstr((const char *)(&D_089BDB98), ((char *)fieldObj + 288));
+            int match2 = (int)strstr((const char *)(&D_089BDB98), fieldObj->name);
             if (!(match2 != 0)) {
                 fieldObj->drawFlags = (fieldObj->drawFlags | 0x4);
             }

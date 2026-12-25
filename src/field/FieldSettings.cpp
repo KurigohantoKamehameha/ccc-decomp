@@ -1,29 +1,30 @@
 #include "game/field_screen_globals.h"
 #include "game/field_settings_funcs.h"
+#include "game/field_wave.h"
 #include "game/mem_funcs.h"
 
-void *FieldSettings_Ctor(void *self)
+void *FieldSettings_Ctor(void *selfArg)
 {
-    int none;
-    none = -1;
-    *((int *)(((signed char *)self) + 0)) = 0;
-    *((float *)(((signed char *)self) + 4)) = 0.0f;
-    *((float *)(((signed char *)self) + 8)) = 0.0f;
-    *((int *)(((signed char *)self) + 0xC)) = 0;
-    *((int *)(((signed char *)self) + 0x10)) = 0;
-    *((int *)(((signed char *)self) + 0x14)) = none;
-    *((int *)(((signed char *)self) + 0x18)) = 0;
-    *((float *)(((signed char *)self) + 0x1C)) = 0.0f;
-    *((float *)(((signed char *)self) + 0x20)) = 0.0f;
-    *((int *)(((signed char *)self) + 0x24)) = 0;
-    *((int *)(((signed char *)self) + 0x28)) = -1;
-    *((float *)(((signed char *)self) + 0x2C)) = 0.0f;
-    *((float *)(((signed char *)self) + 0x30)) = 0.0f;
-    *((int *)(((signed char *)self) + 0x34)) = 0;
-    *((int *)(((signed char *)self) + 0x38)) = 0;
-    *((int *)(((signed char *)self) + 0x3C)) = 0;
-    *((int *)(((signed char *)self) + 0x40)) = 0;
-    *((int *)(((signed char *)self) + 0x44)) = 0;
+    FieldSettings *self = (FieldSettings *)selfArg;
+    int none = -1;
+    self->wave.on = 0;
+    self->wave.amplitude = 0.0f;
+    self->wave.speed = 0.0f;
+    self->wave.phase = 0;
+    self->wave.step = 0;
+    self->wave.color = none;
+    self->wave.flash = 0;
+    self->wave.fade = 0.0f;
+    self->wave.steps = 0.0f;
+    self->fog.on = 0;
+    self->fog.color = -1;
+    self->fog.near = 0.0f;
+    self->fog.far = 0.0f;
+    self->fog.f10 = 0;
+    self->bloomOn = 0;
+    self->bloomBrightness = 0;
+    self->bloomSmoothing = 0;
+    self->bloomAlpha = 0;
     return self;
 }
 

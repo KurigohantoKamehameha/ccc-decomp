@@ -30,20 +30,20 @@ AreaShape *AreaShape_New(void *shape)
 
 void AreaShape_Add(DesignMarker *designMarker)
 {
-    int r0 = (int)AreaShape_New(designMarker);
-    DList_InsertBefore((DListNode *)&g_AreaShapeList, (DListNode *)(r0 + 16));
+    AreaShape *area = AreaShape_New(designMarker);
+    DList_InsertBefore(&g_AreaShapeList, &area->node);
 }
 
 void AreaShape_DeleteAll(void)
 {
-    void *next;
-    void *node;
+    DListNode *next;
+    DListNode *node;
 
-    node = (*(void **)((char *)(&g_AreaShapeList) + 4));
+    node = g_AreaShapeList.next;
     if (node != &g_AreaShapeList) {
         do {
-            next = (*(void **)((char *)node + 4));
-            AreaShape_Delete((AreaShape *)(*(int *)((char *)node + 0)));
+            next = node->next;
+            AreaShape_Delete((AreaShape *)node->data);
             node = next;
         } while (node != &g_AreaShapeList);
     }
@@ -51,32 +51,26 @@ void AreaShape_DeleteAll(void)
 
 void AreaShape_Delete(AreaShape *areaShape)
 {
-    int p0 = (int)areaShape;
-    DList_Remove((DListNode *)(p0 + 16));
-    Mem_Free((void *)p0);
+    DList_Remove(&areaShape->node);
+    Mem_Free(areaShape);
 }
-
-#define NULL 0
 
 void *AreaShape_FindById(int id)
 {
-    void *shape;
-    void *node;
+    AreaShape *shape;
+    DListNode *node;
 
-    node = (*(void **)((char *)(&g_AreaShapeList) + 4));
+    node = g_AreaShapeList.next;
     if (node != &g_AreaShapeList) {
-    loop_1:
-        shape = (*(void **)((char *)node + 0));
-        if ((short)((((AreaShape *)shape)->shape->id) & 0xFFFF) != id) {
-            node = (*(void **)((char *)node + 4));
-            if (node == &g_AreaShapeList) {
-                return NULL;
+        do {
+            shape = (AreaShape *)node->data;
+            if ((short)(shape->shape->id & 0xFFFF) == id) {
+                return shape;
             }
-            goto loop_1;
-        }
-        return shape;
+            node = node->next;
+        } while (node != &g_AreaShapeList);
     }
-    return NULL;
+    return 0;
 }
 
 AreaShape *AreaShape_FindByActor(Actor *owner)
@@ -151,9 +145,9 @@ AreaShape *AreaShape_FindByGroup(int id)
     int i;
     AreaShape *area = 0;
     for (i = 0; i < 4; i++) {
-        FieldObjNode *node = (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230);
+        FieldObjNode *node = &g_FieldObjLists[i]->head;
         node = node->next;
-        while (node != (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230)) {
+        while (node != &g_FieldObjLists[i]->head) {
             FieldObj *fieldObj = node->obj;
             node = node->next;
             if (fieldObj->flags & 0x1000) {

@@ -23,17 +23,6 @@ struct Hp {
     ~Hp();
 };
 
-struct A {
-    int f0;
-    int n;
-    char *p;
-};
-
-struct B {
-    int n;
-    char *p;
-};
-
 CollisionMesh *CollisionData_Load(const void *name, int mode)
 {
     Hp hp;
@@ -47,17 +36,17 @@ CollisionMesh *CollisionData_Load(const void *name, int mode)
     p += collisionMesh->vertexCount * 16;
     collisionMesh->normals = (Vec3WA *)p;
     p += collisionMesh->triCount * 16;
-    collisionMesh->groups = (A *)p;
+    collisionMesh->groups = (CollisionGroupEntry *)p;
     p += collisionMesh->groupCount * 12;
-    collisionMesh->cells = (B *)p;
+    collisionMesh->cells = (CollisionCell *)p;
     p += collisionMesh->cellCount * 8;
     for (i = 0; i < collisionMesh->groupCount; i++) {
-        ((A *)collisionMesh->groups)[i].p = p;
-        p += ((A *)collisionMesh->groups)[i].n * 4;
+        collisionMesh->groups[i].attrs = (int *)p;
+        p += collisionMesh->groups[i].count * 4;
     }
     for (i = 0; i < collisionMesh->cellCount; i++) {
-        ((B *)collisionMesh->cells)[i].p = p;
-        p += ((B *)collisionMesh->cells)[i].n * 4;
+        collisionMesh->cells[i].tris = (int *)p;
+        p += collisionMesh->cells[i].count * 4;
     }
     collisionMesh->triangles = p;
     return collisionMesh;
@@ -82,23 +71,11 @@ void CollisionData_DeleteSeenFlags(void *flags)
         Mem_FreeHeap3(flags);
 }
 
-struct M4;
-
-struct Group {
-    int f0, f4;
-    int *attrs;
-};
-
-struct Cell {
-    int n;
-    int *tris;
-};
-
 struct Offset {
     int x, z;
 };
 
-inline void Transform(Vec3WA *v, const M4 *m)
+inline void Transform(Vec3WA *v, const Mat4 *m)
 {
     Vec4A r, in;
     in.x = v->x;
@@ -139,21 +116,19 @@ CollisionTriangle *CollisionData_RayCast(CollisionMesh *collisionMesh, Vec3WA *a
             if (z < 0 || z > collisionMesh->depth - 1)
                 continue;
             {
-                Cell *cell =
-                    &((Cell *)collisionMesh->cells)[z * collisionMesh->width + cellX + ((Offset *)&D_08A29840)[k].x];
-                for (int j = 0; j < cell->n; j++) {
+                CollisionCell *cell =
+                    &collisionMesh->cells[z * collisionMesh->width + cellX + ((Offset *)&D_08A29840)[k].x];
+                for (int j = 0; j < cell->count; j++) {
                     CollisionTriangle *triangle = &((CollisionTriangle *)collisionMesh->triangles)[cell->tris[j]];
                     Vec3WA cr, e, f;
-                    if ((((Group *)collisionMesh->groups)[triangle->group].attrs[triangle->attributes] & mask) ==
-                            mask ||
-                        !mask) {
+                    if ((collisionMesh->groups[triangle->group].attrs[triangle->attributes] & mask) == mask || !mask) {
                         tri[0] = verts[triangle->vertices[0]];
                         tri[1] = verts[triangle->vertices[1]];
                         tri[2] = verts[triangle->vertices[2]];
                         normal = ((Vec3WA *)collisionMesh->normals)[cell->tris[j]];
                         if (matrix) {
                             for (int i = 0; i < 3; i++)
-                                Transform(&tri[i], (const M4 *)matrix);
+                                Transform(&tri[i], matrix);
                             Sub(e, tri[0], tri[1]);
                             Vec3WA *pe = &e;
                             Sub(f, tri[0], tri[2]);
@@ -168,7 +143,7 @@ CollisionTriangle *CollisionData_RayCast(CollisionMesh *collisionMesh, Vec3WA *a
                             *out = hit;
                             result = triangle;
                             if (attr)
-                                *attr = ((Group *)collisionMesh->groups)[triangle->group].attrs[triangle->attributes];
+                                *attr = collisionMesh->groups[triangle->group].attrs[triangle->attributes];
                             if (outNormal)
                                 *outNormal = normal;
                         }
@@ -180,7 +155,7 @@ CollisionTriangle *CollisionData_RayCast(CollisionMesh *collisionMesh, Vec3WA *a
         for (int k = 0; k < collisionMesh->triCount; k++) {
             CollisionTriangle *triangle = &((CollisionTriangle *)collisionMesh->triangles)[k];
             Vec3WA cr, e, f;
-            int at = ((Group *)collisionMesh->groups)[triangle->group].attrs[triangle->attributes];
+            int at = collisionMesh->groups[triangle->group].attrs[triangle->attributes];
             at &= mask;
             if (at != mask && mask)
                 continue;
@@ -191,7 +166,7 @@ CollisionTriangle *CollisionData_RayCast(CollisionMesh *collisionMesh, Vec3WA *a
                 normal = ((Vec3WA *)collisionMesh->normals)[k];
                 if (matrix) {
                     for (int i = 0; i < 3; i++)
-                        Transform(&tri[i], (const M4 *)matrix);
+                        Transform(&tri[i], matrix);
                     Sub(e, tri[0], tri[1]);
                     Vec3WA *pe = &e;
                     Sub(f, tri[0], tri[2]);
@@ -206,7 +181,7 @@ CollisionTriangle *CollisionData_RayCast(CollisionMesh *collisionMesh, Vec3WA *a
                     *out = hit;
                     result = triangle;
                     if (attr)
-                        *attr = ((Group *)collisionMesh->groups)[triangle->group].attrs[triangle->attributes];
+                        *attr = collisionMesh->groups[triangle->group].attrs[triangle->attributes];
                     if (outNormal)
                         *outNormal = normal;
                 }
@@ -233,21 +208,19 @@ CollisionTriangle *CollisionData_SphereCast(CollisionMesh *collisionMesh, Vec3WA
             int x = cellX + ((Offset *)&D_08A29840)[k].x;
             int z = cellZ + ((Offset *)&D_08A29840)[k].z;
             if (x >= 0 && x <= collisionMesh->width - 1 && z >= 0 && z <= collisionMesh->depth - 1) {
-                Cell *cell =
-                    &((Cell *)collisionMesh->cells)[z * collisionMesh->width + cellX + ((Offset *)&D_08A29840)[k].x];
-                for (j = 0; j < cell->n; j++) {
+                CollisionCell *cell =
+                    &collisionMesh->cells[z * collisionMesh->width + cellX + ((Offset *)&D_08A29840)[k].x];
+                for (j = 0; j < cell->count; j++) {
                     CollisionTriangle *triangle = &((CollisionTriangle *)collisionMesh->triangles)[cell->tris[j]];
                     Vec3WA n, cr, e, f;
-                    if ((((Group *)collisionMesh->groups)[triangle->group].attrs[triangle->attributes] & mask) ==
-                            mask ||
-                        !mask) {
+                    if ((collisionMesh->groups[triangle->group].attrs[triangle->attributes] & mask) == mask || !mask) {
                         tri[0] = verts[triangle->vertices[0]];
                         tri[1] = verts[triangle->vertices[1]];
                         tri[2] = verts[triangle->vertices[2]];
                         n = ((Vec3WA *)collisionMesh->normals)[cell->tris[j]];
                         if (matrix) {
                             for (int i = 0; i < 3; i++)
-                                Transform(&tri[i], (const M4 *)matrix);
+                                Transform(&tri[i], matrix);
                             Sub(e, tri[0], tri[1]);
                             Vec3WA *pe = &e;
                             Sub(f, tri[0], tri[2]);
@@ -286,15 +259,14 @@ CollisionTriangle *CollisionData_SphereCast(CollisionMesh *collisionMesh, Vec3WA
         for (j = 0; j < collisionMesh->triCount; j++) {
             CollisionTriangle *triangle = &((CollisionTriangle *)collisionMesh->triangles)[j];
             Vec3WA n, cr, e, f;
-            if ((((Group *)collisionMesh->groups)[triangle->group].attrs[triangle->attributes] & mask) == mask ||
-                !mask) {
+            if ((collisionMesh->groups[triangle->group].attrs[triangle->attributes] & mask) == mask || !mask) {
                 tri[0] = verts[triangle->vertices[0]];
                 tri[1] = verts[triangle->vertices[1]];
                 tri[2] = verts[triangle->vertices[2]];
                 n = ((Vec3WA *)collisionMesh->normals)[j];
                 if (matrix) {
                     for (int i = 0; i < 3; i++)
-                        Transform(&tri[i], (const M4 *)matrix);
+                        Transform(&tri[i], matrix);
                     Sub(e, tri[0], tri[1]);
                     Vec3WA *pe = &e;
                     Sub(f, tri[0], tri[2]);

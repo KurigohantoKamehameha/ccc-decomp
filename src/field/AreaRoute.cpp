@@ -66,23 +66,15 @@ void *AreaRoute_Ctor(AreaRoute *route)
     return route;
 }
 
-struct T {
-    char pad[0x44];
-    void *vt;
-    char p[0x50 - 0x48];
-    char a[0x60];
-    char b[4];
-};
-
 void AreaRoute_Dtor(void *route, int flags)
 {
-    if ((T *)route) {
-        ((T *)route)->vt = AreaRoute_vtable;
-        AreaRoute_ReleasePack((AreaRoute *)((T *)route));
+    if (route) {
+        ((AreaRoute *)route)->vtable = AreaRoute_vtable;
+        AreaRoute_ReleasePack((AreaRoute *)route);
         g_AreaRoute = 0;
-        Task_Dtor((Task *)((T *)route), 0);
+        Task_Dtor((Task *)route, 0);
         if (flags & 1)
-            Mem_Free((T *)route);
+            Mem_Free(route);
     }
 }
 
@@ -93,11 +85,6 @@ void AreaRoute_RequestPack(AreaRoute *areaRoute)
     LoadScreen_SetMode(0);
     Pak_Request(D_089BB9D8, 0, -1, 0, 0);
 }
-
-typedef struct Task {
-    char pad[0x1C];
-    int *mode;
-} Task;
 
 void AreaRoute_LoadAssets(AreaRoute *areaRoute)
 {
@@ -113,9 +100,9 @@ void AreaRoute_LoadAssets(AreaRoute *areaRoute)
     Mob_MoveRootParts((Script *)(void *)LayoutRes_Get(0x4D, 1), (const Vec3A *)pos);
     Mob_SetFrame((Script *)(void *)LayoutRes_Get(0x4D, 1), 0xFF);
     Mob_SetPriority((Script *)(void *)LayoutRes_Get(0x4D, 1), 1);
-    Task *task = (Task *)Mob_CreateOrFail(1, (Script *)(void *)LayoutRes_Get(0x4D, 1), -1, 0, 0);
-    areaRoute->mob = task;
-    *task->mode = mode;
+    Mob *mob = (Mob *)Mob_CreateOrFail(1, (Script *)(void *)LayoutRes_Get(0x4D, 1), -1, 0, 0);
+    areaRoute->mob = mob;
+    *mob->packs = mode;
 }
 
 void AreaRoute_ReleasePack(AreaRoute *areaRoute)

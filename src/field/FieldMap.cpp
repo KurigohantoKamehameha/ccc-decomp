@@ -70,16 +70,6 @@ void FieldMap_ReleasePak(FieldMap *map)
     Pak_Release((int)(path));
 }
 
-typedef struct E {
-    int f0;
-    char p4[0xC];
-    char m10[0x240 - 0x10];
-    char m240[0x264 - 0x240];
-    char m264[8];
-    char m26C[8];
-    char m274[0x6C0 - 0x274];
-} E;
-
 void FieldMap_Release(FieldMap *map)
 {
     int i;
@@ -87,11 +77,11 @@ void FieldMap_Release(FieldMap *map)
         File_Free(map->extraFile);
     if (BgField_GetId() == map->mapId) {
         for (i = 0; i < 5; i++) {
-            E *model = (E *)&map->models[i];
-            Model_Unload((Model *)model->m10);
-            Model_Reset(model->m10);
-            Model_ClearMotions((Model *)model->m10);
-            model->f0 = 0;
+            BgFieldModel *model = &map->models[i];
+            Model_Unload(&model->model);
+            Model_Reset(&model->model);
+            Model_ClearMotions(&model->model);
+            model->flags = 0;
         }
         if (map->script) {
             Script_Dtor((Script *)map->script, 3);
@@ -99,15 +89,15 @@ void FieldMap_Release(FieldMap *map)
         }
     } else {
         for (i = 0; i < 5; i++) {
-            E *model = (E *)&map->models[i];
-            UvAnimData_Release((UvAnimData *)model->m240);
-            MaterialAnim_Release((MaterialAnim *)model->m274);
-            Motion_Release((Motion *)model->m26C);
-            ColorAnim_Unload((ColorAnim *)model->m264);
-            Model_Unload((Model *)model->m10);
-            Model_Reset(model->m10);
-            Model_ClearMotions((Model *)model->m10);
-            model->f0 = 0;
+            BgFieldModel *model = &map->models[i];
+            UvAnimData_Release((UvAnimData *)model->uvAnim);
+            MaterialAnim_Release((MaterialAnim *)((char *)model + 0x274));
+            Motion_Release((Motion *)&model->motion);
+            ColorAnim_Unload((ColorAnim *)&model->colorAnim);
+            Model_Unload(&model->model);
+            Model_Reset(&model->model);
+            Model_ClearMotions(&model->model);
+            model->flags = 0;
         }
         if (map->script) {
             Script_Dtor((Script *)map->script, 3);
@@ -117,28 +107,18 @@ void FieldMap_Release(FieldMap *map)
     }
 }
 
-typedef struct Entry {
-    unsigned int flags;
-    char pad[0xC];
-    char data[0x6B0];
-} Entry;
-
 void FieldMap_Draw(FieldMap *map)
 {
     if (map->script) {
-        int i, offset;
+        int i;
         RenderTask_UpdateAll((MobLayout *)map->script);
         if (!map->hideEffects)
             BgField_ApplyCurrentFog();
-        i = 0;
-        offset = 0;
-        do {
-            Entry *entry = (Entry *)((char *)map->models + offset);
+        for (i = 0; i < 5; i++) {
+            BgFieldModel *entry = &map->models[i];
             if (entry->flags & 1)
-                Model_Draw((Model *)entry->data);
-            ++i;
-            offset += 0x6C0;
-        } while (i < 5);
+                Model_Draw(&entry->model);
+        }
         if (!map->hideEffects)
             ScreenFx_DrawWave();
         if (map->fadeLength >= 0)
@@ -180,27 +160,14 @@ void FieldMap_RestoreBloom(FieldMap *map)
     g_GameState.screenParams[3] = map->bloom[3];
 }
 
-struct X {
-    unsigned flags;
-    char pad[0x1E0 - 4];
-    int f1E0;
-};
-
-struct SetColorE {
-    unsigned flags;
-    char p4[0xC];
-    X x;
-    char pad[0x6C0 - 0x10 - sizeof(X)];
-};
-
 void FieldMap_SetColor(FieldMap *map, int color)
 {
     if (map->script) {
         for (int i = 0; i < 5; i++) {
-            SetColorE *entry = &((SetColorE *)map->models)[i];
+            BgFieldModel *entry = &map->models[i];
             if (entry->flags & 1) {
-                X *model = &entry->x;
-                model->f1E0 = color;
+                Model *model = &entry->model;
+                model->color = color;
                 model->flags |= 0x80;
             }
         }

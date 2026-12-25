@@ -15,6 +15,7 @@
 #include "game/emitter_pool_funcs.h"
 #include "game/event_funcs.h"
 #include "game/field_effect_funcs.h"
+#include "game/field_obj.h"
 #include "game/game_camera.h"
 #include "game/game_flags.h"
 #include "game/libc_funcs.h"
@@ -53,24 +54,9 @@ int FieldEffect_PlaceOnBone(Effect *effect, int arg1)
     return 1;
 }
 
-struct C {
-    float r, g, b, a;
-};
-
-struct O {
-    char p[0x40];
-    Vec3A pos;
-    char q[0x90];
-    void *cb;
-    char r[12];
-    void *act;
-    char s[0x3C];
-    C col;
-};
-
 int FieldEffect_UpdateDistanceFade(void *effect, int kind, float dist)
 {
-    C color;
+    Vec4 color;
     Vec3WA delta;
     Vec3WA pos;
     Vec3WA t;
@@ -79,7 +65,7 @@ int FieldEffect_UpdateDistanceFade(void *effect, int kind, float dist)
     void *actor;
     int result = 1;
     void *target = Actor_FindByKind(g_Camera->actorKind);
-    actor = ((O *)effect)->act;
+    actor = ((Effect *)effect)->target;
     if (dist < 0.0f || !actor)
         return 0;
     switch (kind) {
@@ -93,9 +79,9 @@ int FieldEffect_UpdateDistanceFade(void *effect, int kind, float dist)
         pos = t;
     } break;
     case 5:
-        pos.x = ((O *)effect)->pos.x;
-        pos.y = ((O *)effect)->pos.y;
-        pos.z = ((O *)effect)->pos.z;
+        pos.x = ((Effect *)effect)->world.m[12];
+        pos.y = ((Effect *)effect)->world.m[13];
+        pos.z = ((Effect *)effect)->world.m[14];
         break;
     }
     float x = pos.x, y = pos.y, z = pos.z;
@@ -116,16 +102,16 @@ int FieldEffect_UpdateDistanceFade(void *effect, int kind, float dist)
         alpha = 1.0f;
     else if (alpha <= 0.0f)
         alpha = 0.0f;
-    color.r = 1.0f;
-    color.g = 1.0f;
-    color.b = 1.0f;
-    color.a = alpha;
-    ((O *)effect)->col = color;
+    color.x = 1.0f;
+    color.y = 1.0f;
+    color.z = 1.0f;
+    color.w = alpha;
+    ((Effect *)effect)->color = color;
     if (alpha == 0.0f) {
-        ((O *)effect)->cb = FieldEffect_IsVisible;
+        ((Effect *)effect)->drawCallback = (void *)FieldEffect_IsVisible;
         result = 0;
     } else
-        ((O *)effect)->cb = 0;
+        ((Effect *)effect)->drawCallback = 0;
     return result;
 }
 
@@ -264,28 +250,20 @@ int FieldEffect_UpdateMode7(int effect, float *range)
     return moved != 0 && faded != 0;
 }
 
-struct Mdl {
-    char p0[0x40];
-    float x, y, z;
-    char p4C[0x44];
-    short flags;
-    short ids[32];
-};
-
 extern "C" {
-Mat44A EffectBone_GetTranslation(Mdl *);
+Mat44A EffectBone_GetTranslation(Effect *);
 }
 
 int FieldEffect_MoveParticles(void *effect, int arg1)
 {
-    if (!((Mdl *)effect))
+    if (!((Effect *)effect))
         return 1;
-    Mat44A translation = EffectBone_GetTranslation((Mdl *)effect);
+    Mat44A translation = EffectBone_GetTranslation((Effect *)effect);
     EffectContext_UpdateFrustum();
-    EffectContext_BeginUpdate((Effect *)((Mdl *)effect));
+    EffectContext_BeginUpdate((Effect *)effect);
     int changed = 0;
     for (int i = 0; i < 32; i++) {
-        EffectTrack *track = (EffectTrack *)EffectTrackPool_Get(((Mdl *)effect)->ids[i]);
+        EffectTrack *track = (EffectTrack *)EffectTrackPool_Get(((Effect *)effect)->trackIds[i]);
         if (!track)
             continue;
         for (int j = 0; j < track->emitterCount; j++) {
@@ -304,9 +282,9 @@ int FieldEffect_MoveParticles(void *effect, int arg1)
                 Vfpu_Mat4Copy(&attach, &particle->attachMatrix);
                 Mat44A *matrix = (Mat44A *)ParticlePool_GetMatrix(particle->node);
                 if (matrix && (particle->flags & 0x40)) {
-                    matrix->m[3][0] = matrix->m[3][0] - ((Mdl *)effect)->x + attach.m[3][0];
-                    matrix->m[3][1] = matrix->m[3][1] - ((Mdl *)effect)->y + attach.m[3][1];
-                    matrix->m[3][2] = matrix->m[3][2] - ((Mdl *)effect)->z + attach.m[3][2];
+                    matrix->m[3][0] = matrix->m[3][0] - ((Effect *)effect)->world.m[12] + attach.m[3][0];
+                    matrix->m[3][1] = matrix->m[3][1] - ((Effect *)effect)->world.m[13] + attach.m[3][1];
+                    matrix->m[3][2] = matrix->m[3][2] - ((Effect *)effect)->world.m[14] + attach.m[3][2];
                     if (particle->model) {
                         EffectModel_SetScale(
                             (EffectModel *)particle->model, matrix->m[3][0], matrix->m[3][1], matrix->m[3][2]);
@@ -320,10 +298,10 @@ int FieldEffect_MoveParticles(void *effect, int arg1)
                 Emitter_BuildQuads(emitter);
         }
     }
-    ((Mdl *)effect)->x = translation.m[3][0];
-    ((Mdl *)effect)->y = translation.m[3][1];
-    ((Mdl *)effect)->z = translation.m[3][2];
-    ((Mdl *)effect)->flags |= 0x40;
+    ((Effect *)effect)->world.m[12] = translation.m[3][0];
+    ((Effect *)effect)->world.m[13] = translation.m[3][1];
+    ((Effect *)effect)->world.m[14] = translation.m[3][2];
+    ((Effect *)effect)->flags |= 0x40;
     return 1;
 }
 
@@ -480,52 +458,34 @@ int FieldEffect_UpdateFadeRange(Effect *effect, void *arg)
     return result;
 }
 
-typedef struct Src {
-    char pad00[0xEC];
-    int flags;
-    char padF0[0x80];
-    Vec3 pos1;
-    char pad17C[0x14];
-    Vec3 pos2;
-    char pad19C[0x10];
-    float alpha;
-} Src;
-
-static inline void SetWhite(Vec4 *out, const Src *s)
+static inline void SetWhite(Vec4 *out, const FieldObj *obj)
 {
     Vec4 c;
     c.x = 1.0f;
     c.y = 1.0f;
     c.z = 1.0f;
-    c.w = s->alpha;
+    c.w = obj->alpha;
     *out = c;
 }
 
 int FieldEffect_FollowObj(Effect *effect, void *objArg)
 {
-    Src *obj = (Src *)objArg;
-    effect->position = obj->pos1;
-    effect->rotation = obj->pos2;
+    FieldObj *obj = (FieldObj *)objArg;
+    effect->position = *(Vec3 *)&obj->position;
+    effect->rotation = *(Vec3 *)&obj->rotation;
     SetWhite(&effect->color, obj);
     if (obj->flags & 0x10000) {
-        effect->drawCallback = FieldEffect_IsVisible;
+        effect->drawCallback = (void *)FieldEffect_IsVisible;
         return 0;
     }
     effect->drawCallback = 0;
     return 1;
 }
 
-struct S1;
-
-struct S1 {
-    float value;
-};
-
 int FieldEffect_UpdateTimeScale(Effect *effect, void *scaleArg)
 {
-    S1 *scale = (S1 *)scaleArg;
-    effect->timeScale = scale->value;
-    return 0x1;
+    effect->timeScale = *(float *)scaleArg;
+    return 1;
 }
 
 void FieldEffect_SpawnWithAlpha(int alphaStep)

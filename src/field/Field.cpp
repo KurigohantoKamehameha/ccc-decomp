@@ -141,35 +141,27 @@ void Field_ReleaseLevelPak(void)
     Pak_Release((int)(path));
 }
 
-struct Arr1 {
-    int count;
-
-    struct E1 {
-        int bankId;
-    } **data;
-};
-
 void Field_ReleaseLevelData(void)
 {
-    if (((Arr1 *)&g_LevelSoundBanks)->count > 0 && ((Arr1 *)&g_LevelSoundBanks)->data) {
+    if (g_LevelSoundBanks.count > 0 && g_LevelSoundBanks.items) {
         int i;
-        for (i = 0; i < ((Arr1 *)&g_LevelSoundBanks)->count; i++) {
-            if (((Arr1 *)&g_LevelSoundBanks)->data[i]) {
-                if (((Arr1 *)&g_LevelSoundBanks)->data[i]->bankId >= 0) {
-                    Sound_FreeBank((Sound *)g_Sound, ((Arr1 *)&g_LevelSoundBanks)->data[i]->bankId);
+        for (i = 0; i < g_LevelSoundBanks.count; i++) {
+            if (g_LevelSoundBanks.items[i]) {
+                if (*(int *)g_LevelSoundBanks.items[i] >= 0) {
+                    Sound_FreeBank((Sound *)g_Sound, *(int *)g_LevelSoundBanks.items[i]);
                 }
-                if (((Arr1 *)&g_LevelSoundBanks)->data[i]) {
-                    Mem_Free(((Arr1 *)&g_LevelSoundBanks)->data[i]);
-                    ((Arr1 *)&g_LevelSoundBanks)->data[i] = 0;
+                if (g_LevelSoundBanks.items[i]) {
+                    Mem_Free(g_LevelSoundBanks.items[i]);
+                    g_LevelSoundBanks.items[i] = 0;
                 }
-                ((Arr1 *)&g_LevelSoundBanks)->data[i] = 0;
+                g_LevelSoundBanks.items[i] = 0;
             }
         }
-        if (((Arr1 *)&g_LevelSoundBanks)->data) {
-            Mem_FreeHeap3(((Arr1 *)&g_LevelSoundBanks)->data);
-            ((Arr1 *)&g_LevelSoundBanks)->data = 0;
+        if (g_LevelSoundBanks.items) {
+            Mem_FreeHeap3(g_LevelSoundBanks.items);
+            g_LevelSoundBanks.items = 0;
         }
-        ((Arr1 *)&g_LevelSoundBanks)->data = 0;
+        g_LevelSoundBanks.items = 0;
     }
     if (g_LevelEffects.count > 0 && g_LevelEffects.data) {
         int i;
@@ -240,14 +232,9 @@ void Field_RequestMapPak(void *t, int areaId)
     Pak_Request(path, 0, -1, 0, 0);
 }
 
-struct O {
-    char p[0x1C0];
-    char name[0x40];
-};
-
 void Field_ReleaseMapPak(void *bgFieldArg)
 {
-    O *bgField = (O *)bgFieldArg;
+    FieldMapPack *bgField = (FieldMapPack *)bgFieldArg;
     char path[0x100];
     struct FieldDirectory info;
     char subPath[0x80];
@@ -255,24 +242,19 @@ void Field_ReleaseMapPak(void *bgFieldArg)
     Pak_ReleaseByName((int)path);
     Pak_Release((int)path);
     FieldDirectory_Ctor(&info);
-    if (FieldDirectory_Find(g_GameState.area, &info) && info.nameCount > 0 && strlen(bgField->name)) {
-        sprintf(subPath, D_08A1FE1C, bgField->name);
+    if (FieldDirectory_Find(g_GameState.area, &info) && info.nameCount > 0 && strlen(bgField->pak)) {
+        sprintf(subPath, D_08A1FE1C, bgField->pak);
         Pak_ReleaseByName((int)subPath);
         Pak_Release((int)subPath);
-        memset(bgField->name, 0, 0x40);
+        memset(bgField->pak, 0, 0x40);
     }
     FieldDirectory_Dtor(&info, 2);
 }
 
-typedef struct Obj {
-    char pad0[0x1C0];
-    char name[1];
-} Obj;
-
 unsigned char Field_IsServantName(void *bgFieldArg)
 {
-    Obj *bgField = (Obj *)bgFieldArg;
-    char *name = bgField->name;
+    FieldMapPack *bgField = (FieldMapPack *)bgFieldArg;
+    char *name = bgField->pak;
     int result;
     if (strlen(name) == 0)
         return 0;
@@ -539,12 +521,12 @@ int Field_IsResidentPakReady(void)
 
 void Field_ReleaseResidentPak(void)
 {
-    int bgField;
+    BgField *bgField;
     unsigned char path[256];
 
-    bgField = BgField_Get();
+    bgField = (BgField *)BgField_Get();
     if (bgField != 0) {
-        if (*(int *)(bgField + 0x1ac) == 1) {
+        if (bgField->residentKind == 1) {
             sprintf((char *)path, D_08A20250);
         } else {
             sprintf((char *)path, D_08A2026C);
@@ -556,17 +538,17 @@ void Field_ReleaseResidentPak(void)
 
 void Field_ReleaseResidentIfChanged(void)
 {
-    int bgField;
+    BgField *bgField;
     int areaId;
 
-    areaId = (*(int *)((char *)(Field_Get()) + 0x50));
-    bgField = BgField_Get();
+    areaId = ((FieldScene *)Field_Get())->areaId;
+    bgField = (BgField *)BgField_Get();
     if ((Area_IsDungeon(areaId) != 0) || (Area_UsesDungeonPaks(areaId) != 0)) {
-        if ((bgField != 0) && ((*(int *)((char *)bgField + 0x1AC)) != 1)) {
+        if ((bgField != 0) && (bgField->residentKind != 1)) {
             Field_ReleaseResidentData();
             Field_ReleaseResidentPak();
         }
-    } else if ((bgField != 0) && ((*(int *)((char *)bgField + 0x1AC)) == 1)) {
+    } else if ((bgField != 0) && (bgField->residentKind == 1)) {
         Field_ReleaseResidentData();
         Field_ReleaseResidentPak();
     }
@@ -574,25 +556,25 @@ void Field_ReleaseResidentIfChanged(void)
 
 void Field_ReleaseResidentData(void)
 {
-    if (((Arr1 *)&g_ResidentSoundBanks)->count > 0 && ((Arr1 *)&g_ResidentSoundBanks)->data) {
+    if (g_ResidentSoundBanks.count > 0 && g_ResidentSoundBanks.items) {
         int i;
-        for (i = 0; i < ((Arr1 *)&g_ResidentSoundBanks)->count; i++) {
-            if (((Arr1 *)&g_ResidentSoundBanks)->data[i]) {
-                if (((Arr1 *)&g_ResidentSoundBanks)->data[i]->bankId >= 0) {
-                    Sound_FreeBank((Sound *)g_Sound, ((Arr1 *)&g_ResidentSoundBanks)->data[i]->bankId);
+        for (i = 0; i < g_ResidentSoundBanks.count; i++) {
+            if (g_ResidentSoundBanks.items[i]) {
+                if (*(int *)g_ResidentSoundBanks.items[i] >= 0) {
+                    Sound_FreeBank((Sound *)g_Sound, *(int *)g_ResidentSoundBanks.items[i]);
                 }
-                if (((Arr1 *)&g_ResidentSoundBanks)->data[i]) {
-                    Mem_Free(((Arr1 *)&g_ResidentSoundBanks)->data[i]);
-                    ((Arr1 *)&g_ResidentSoundBanks)->data[i] = 0;
+                if (g_ResidentSoundBanks.items[i]) {
+                    Mem_Free(g_ResidentSoundBanks.items[i]);
+                    g_ResidentSoundBanks.items[i] = 0;
                 }
-                ((Arr1 *)&g_ResidentSoundBanks)->data[i] = 0;
+                g_ResidentSoundBanks.items[i] = 0;
             }
         }
-        if (((Arr1 *)&g_ResidentSoundBanks)->data) {
-            Mem_FreeHeap3(((Arr1 *)&g_ResidentSoundBanks)->data);
-            ((Arr1 *)&g_ResidentSoundBanks)->data = 0;
+        if (g_ResidentSoundBanks.items) {
+            Mem_FreeHeap3(g_ResidentSoundBanks.items);
+            g_ResidentSoundBanks.items = 0;
         }
-        ((Arr1 *)&g_ResidentSoundBanks)->data = 0;
+        g_ResidentSoundBanks.items = 0;
     }
     if (g_ResidentEffects.count > 0 && g_ResidentEffects.data) {
         int i;
@@ -671,13 +653,13 @@ void Field_Unload(void)
 
 int Field_GetInfo(void)
 {
-    int scene;
+    FieldScene *scene;
     int result;
 
-    scene = Field_Get();
+    scene = (FieldScene *)Field_Get();
     result = 0;
     if (scene != 0) {
-        result = scene + 0x48;
+        result = (int)&scene->flags;
     }
     return result;
 }
@@ -770,49 +752,48 @@ int Field_FindPoint(int name)
 
 void Field_SetArea(int areaId)
 {
-    int scene;
+    FieldScene *scene;
 
     if (areaId != -1) {
-        scene = Field_Get();
+        scene = (FieldScene *)Field_Get();
         if (scene != 0) {
-            (*(int *)((char *)scene + 0x50)) = areaId;
+            scene->areaId = areaId;
             if ((areaId == 0x20) || (areaId == 0x21)) {
                 TexBank_SetUseEdram(0);
             } else {
                 TexBank_SetUseEdram(1);
             }
-            (*(int *)((char *)scene + 0x4C)) = 1;
+            scene->state = 1;
         }
     }
 }
 
 int Field_GetScript(void)
 {
-    int scene;
+    FieldScene *scene;
     int result;
 
-    scene = Field_Get();
+    scene = (FieldScene *)Field_Get();
     result = 0;
     if (scene != 0) {
-        result = scene + 0x80;
+        result = (int)&scene->script;
     }
     return result;
 }
 
 void Field_CopyScript(Script *script)
 {
-    int fieldScript;
-    unsigned int value;
+    Script *fieldScript;
+    int taskCount;
 
-    if ((((((unsigned int *)script) != (unsigned int *)0x0) && (fieldScript = Field_GetScript(), fieldScript != 0)) &&
-            (*(int *)(fieldScript + 0x88) != 0)) &&
-        (*(unsigned int *)(fieldScript + 0x4c) != 0)) {
-        ((unsigned int *)script)[0x13] = *(unsigned int *)(fieldScript + 0x4c);
-        ((unsigned int *)script)[0x12] = *(unsigned int *)(fieldScript + 0x48);
-        ((unsigned int *)script)[0x22] = *(unsigned int *)(fieldScript + 0x88);
-        value = *(unsigned int *)(fieldScript + 0x84);
-        *((unsigned int *)script) = *((unsigned int *)script) | 0x60;
-        ((unsigned int *)script)[0x21] = value;
+    if (script && (fieldScript = (Script *)Field_GetScript(), fieldScript != 0) && fieldScript->tasks &&
+        fieldScript->vars) {
+        script->vars = fieldScript->vars;
+        script->varCount = fieldScript->varCount;
+        script->tasks = fieldScript->tasks;
+        taskCount = fieldScript->taskCount;
+        script->flags |= 0x60;
+        script->taskCount = taskCount;
     }
 }
 
@@ -904,7 +885,7 @@ BattleParam Field_GetBattleParam(BattleParam *battleParam)
         param.turnLimit = 0;
         return param;
     }
-    return *(BattleParam *)(scene + 0x160);
+    return ((FieldScene *)scene)->battle;
 }
 
 void Field_SetBattleParam(BattleParam *battleParam)
@@ -914,16 +895,14 @@ void Field_SetBattleParam(BattleParam *battleParam)
         FieldScene_SetBattleParam((FieldScene *)scene, battleParam);
 }
 
-struct S1;
-
-struct S1 {
+struct BattleResult {
     char pad0[0x8];
     int perfectFlags;
 };
 
 void Field_RecordPerfectBattle(void *paramArg)
 {
-    S1 *param = (S1 *)paramArg;
+    BattleResult *param = (BattleResult *)paramArg;
     if ((param->perfectFlags & 0x1) == 0) {
         return;
     }
@@ -982,17 +961,10 @@ int Field_HasNoFade(void)
     return 1;
 }
 
-typedef struct T T;
-
-struct T {
-    char pad[0x200];
-    unsigned char scriptFlag;
-};
-
 void Field_SetScriptFlag(unsigned char flag)
 {
     unsigned short new_var2;
-    struct T *scene = (T *)(Field_Get());
+    FieldScene *scene = (FieldScene *)(Field_Get());
     unsigned char new_var;
     new_var = flag;
     if (scene) {

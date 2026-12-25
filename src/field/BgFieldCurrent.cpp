@@ -150,33 +150,20 @@ BgLight *BgField_GetLight(void)
     return &bgField->light;
 }
 
-struct S1;
-
-struct S1 {
-    char pad0[0xA0];
-    int lightBox;
-};
-
 void BgField_SetLightBox(int lightBox)
 {
-    S1 *bgField = (S1 *)BgField_Get();
+    BgField *bgField = (BgField *)BgField_Get();
     if (bgField != 0) {
-        bgField->lightBox = lightBox;
-        return;
+        bgField->light.lightBox = lightBox;
     }
 }
 
-struct S {
-    char pad[0xA0];
-    int v;
-};
-
 int BgField_GetLightBox(void)
 {
-    S *bgField = (S *)BgField_Get();
+    BgField *bgField = (BgField *)BgField_Get();
     if (!bgField)
         return 0;
-    return bgField->v;
+    return bgField->light.lightBox;
 }
 
 void *BgField_GetFog(void)
@@ -370,17 +357,6 @@ void BgField_CheckTrapsAt(BgField *bgField, Actor *actor, float cellSize)
     }
 }
 
-typedef struct Prop {
-    FieldModel *res;
-    int f4;
-    int flags;
-    int fC;
-    Vec3 rot;
-    int f1C;
-    Vec3 pos;
-    int f2C;
-} Prop;
-
 typedef struct Door {
     FieldModel *res;
     int f4;
@@ -400,14 +376,14 @@ int BgField_CheckWalkable(BgField *bgField, Vec3 *pos, float radius)
     if (!bgField->map)
         return -1;
     {
-        Prop *prop = (Prop *)BgField_PartsBegin(bgField);
-        Prop *end = (Prop *)BgField_PartsEnd(bgField);
+        BgPartEntry *prop = (BgPartEntry *)BgField_PartsBegin(bgField);
+        BgPartEntry *end = (BgPartEntry *)BgField_PartsEnd(bgField);
         if (prop != end) {
             radius *= 0.5f;
             do {
-                if (pos->x >= prop->pos.x - radius && pos->x < prop->pos.x + radius && pos->z >= prop->pos.z - radius &&
-                    pos->z < prop->pos.z + radius) {
-                    if (!strstr(prop->res->name, D_08A20174)) {
+                if (pos->x >= prop->position.x - radius && pos->x < prop->position.x + radius &&
+                    pos->z >= prop->position.z - radius && pos->z < prop->position.z + radius) {
+                    if (!strstr(prop->model->name, D_08A20174)) {
                         int flags = prop->flags;
                         if ((flags & 0x2000) && !(flags & 0x10000) && !(flags & 0x40000) && !(flags & 0x80000) &&
                             !(flags & 0x100000) && !(flags & 0x200000) && !(flags & 0x400000) && !(flags & 0x800000))

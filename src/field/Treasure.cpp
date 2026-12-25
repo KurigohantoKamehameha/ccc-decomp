@@ -15,6 +15,7 @@
 #include "game/sound_globals.h"
 #include "game/story_vars.h"
 #include "game/text_funcs.h"
+#include "game/treasure.h"
 #include "game/treasure_funcs.h"
 #include "game/treasure_globals.h"
 #include "game/var_funcs.h"
@@ -78,20 +79,13 @@ int Treasure_GetMessageKind(int itemKind, int itemId, int isFull)
     return 2;
 }
 
-struct S2;
-
-struct S2 {
-    char pad0[0x28];
-    int id;
-};
-
 int Treasure_OpenByGroup(Script *script, int groupId)
 {
     AreaShape *areaShape = AreaShape_FindByGroup(groupId);
     if (areaShape == 0) {
         return 0;
     }
-    int result = Treasure_Open((int)script, (((((S2 *)areaShape->shape)->id & 0xFFFF) << 16) >> 16));
+    int result = Treasure_Open((int)script, (((areaShape->shape->id & 0xFFFF) << 16) >> 16));
     return result;
 }
 
@@ -116,15 +110,6 @@ unsigned int Treasure_GiveItem(unsigned int itemKind, unsigned int itemId, unsig
     Sound_PlaySeIndex((Sound *)g_Sound, 0x17, zv_, 0, 0x7f, 0x40);
     return msgKind;
 }
-
-struct TreasureEntry {
-    short silent;
-    short flagId;
-    int valid;
-    int itemKind;
-    int itemId;
-    int amount;
-};
 
 inline void PlaySe(int id, bool flag = false)
 {

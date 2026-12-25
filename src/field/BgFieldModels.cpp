@@ -19,6 +19,7 @@
 #include "game/field_effect_funcs.h"
 #include "game/field_funcs.h"
 #include "game/field_model.h"
+#include "game/game_camera.h"
 #include "game/game_camera_funcs.h"
 #include "game/game_flags.h"
 #include "game/gfx_vertex.h"
@@ -57,7 +58,7 @@ struct A {
     V pos;
 };
 
-struct G {
+struct CameraView {
     char p[0x330];
     Vec3 pos;
     char q[0x3BC - 0x33C];
@@ -67,11 +68,11 @@ struct G {
 void BgField_DrawFadedParts(int arg0)
 {
     V pos(0.0f, 0.0f, 0.0f);
-    A *actor = (A *)Actor_FindByKind(((G *)g_Camera)->kind);
+    A *actor = (A *)Actor_FindByKind(((CameraView *)g_Camera)->kind);
     if (actor)
         pos = actor->pos;
     else
-        pos = V(((G *)g_Camera)->pos);
+        pos = V(((CameraView *)g_Camera)->pos);
     if (BgField_IsDrawStep())
         BgField_DrawCurrentFaded((int)&pos);
 }
@@ -79,11 +80,11 @@ void BgField_DrawFadedParts(int arg0)
 void BgField_DrawAnimatedParts(int arg0)
 {
     V pos(0.0f, 0.0f, 0.0f);
-    A *actor = (A *)Actor_FindByKind(((G *)g_Camera)->kind);
+    A *actor = (A *)Actor_FindByKind(((CameraView *)g_Camera)->kind);
     if (actor)
         pos = actor->pos;
     else
-        pos = V(((G *)g_Camera)->pos);
+        pos = V(((CameraView *)g_Camera)->pos);
     if (BgField_IsDrawStep())
         BgField_DrawCurrentAnimated((int)&pos);
 }
@@ -333,15 +334,10 @@ void BgField_DrawFadedPass(BgField *bgField)
     BgField_DrawFadedParts(0);
 }
 
-struct BE {
-    int v;
-    char pad[0x6BC];
-};
-
 void BgField_SetModelFlags(BgField *bgField, int index, int flags)
 {
-    if (((struct BE *)bgField->models))
-        ((struct BE *)bgField->models)[index].v = flags;
+    if (bgField->models)
+        ((BgFieldModel *)bgField->models)[index].flags = flags;
 }
 
 void BgField_StartModelFade(BgField *bgField, int index, int duration, float start, float end)
@@ -360,30 +356,26 @@ void BgField_StartModelFade(BgField *bgField, int index, int duration, float sta
 
 void BgField_SetShapeVisible(int bgField, int index, unsigned int name, unsigned char visible)
 {
-    unsigned int *model;
-
-    model = (unsigned int *)(*(int *)(bgField + 8) + index * 0x6c0);
-    if ((model != (unsigned int *)0x0) && ((*model & 1) != 0)) {
-        Model_ShowMesh((Model *)(int)(model + 4), (const char *)name, visible);
+    BgFieldModel *model = &((BgFieldModel *)((BgField *)bgField)->models)[index];
+    if (model && (model->flags & 1)) {
+        Model_ShowMesh(&model->model, (const char *)name, visible);
     }
 }
 
 void BgField_SetModelScroll(float speed, int bgField, int index)
 {
-    unsigned int *model;
-    unsigned int *p0;
-    model = (unsigned int *)((*((int *)(bgField + 8))) + (index * 0x6c0));
-    if ((model != (unsigned int *)0x0) && ((p0, ((*model) & 1) != 0))) {
-        Model_SetUvAnimSpeed((Model *)(model + 4), speed);
-        Model_SetColorAnimSpeed((Model *)(model + 4), speed);
-        Model_SetMaterialAnimSpeed((Model *)(model + 4), speed);
+    BgFieldModel *model = &((BgFieldModel *)((BgField *)bgField)->models)[index];
+    if (model && (model->flags & 1)) {
+        Model_SetUvAnimSpeed(&model->model, speed);
+        Model_SetColorAnimSpeed(&model->model, speed);
+        Model_SetMaterialAnimSpeed(&model->model, speed);
     }
 }
 
 int BgField_GetModel(void *bgField, int index)
 {
     if (index < 5) {
-        return (*(int *)((char *)bgField + 8)) + (index * 0x6C0) + 0x10;
+        return (int)&((BgFieldModel *)((BgField *)bgField)->models)[index].model;
     }
     return 0;
 }
@@ -427,33 +419,25 @@ void BgField_PlayAllModels(BgField *bgField, bool back)
     }
 }
 
-struct Unit {
-    unsigned int flags;
-    char pad0[0x151];
-    bool visible;
-    char pad1[0x6C0 - 0x156];
-
-    bool Active() const { return flags & 1; }
-
-    void SetVisible(int v) { visible = v; }
-};
+static inline void BgModel_SetLoop(BgFieldModel *model, int v)
+{
+    *(bool *)&model->model.loop = v;
+}
 
 void BgField_SetModelsVisible(BgField *bgField, bool visible)
 {
     for (int i = 0; i < 5; i++) {
-        Unit *unit = &((Unit *)bgField->models)[i];
-        if (unit && unit->Active())
-            unit->SetVisible(visible);
+        BgFieldModel *model = &((BgFieldModel *)bgField->models)[i];
+        if (model && (model->flags & 1))
+            BgModel_SetLoop(model, visible);
     }
 }
 
 void BgField_SetModelFlag145(int bgField, int index, unsigned char value)
 {
-    unsigned int *model;
-
-    model = (unsigned int *)(*(int *)(bgField + 8) + index * 0x6c0);
-    if ((model != (unsigned int *)0x0) && ((*model & 1) != 0)) {
-        *(unsigned char *)((int)model + 0x155) = value != '\0';
+    BgFieldModel *model = &((BgFieldModel *)((BgField *)bgField)->models)[index];
+    if (model && (model->flags & 1)) {
+        model->model.loop = value != 0;
     }
 }
 
@@ -488,10 +472,6 @@ void BgField_StartPaletteFade(BgField *bgField, int from, int to, int duration)
     bgField->paletteFadeActive = 1;
 }
 
-typedef struct Group {
-    int f00, f04, count;
-} Group;
-
 static inline int Alpha(int color)
 {
     return color >> 24 & 0xFF;
@@ -513,10 +493,10 @@ void BgField_UpdatePaletteFade(BgField *bgField)
     for (i = 0; i < 5; i++) {
         BgFieldModel *model = &((BgFieldModel *)bgField->models)[i];
         if (model && ((int)model->flags) & 1) {
-            Group *group = ((Group *)model->model.data);
+            ModelData *group = (ModelData *)model->model.data;
             TexRef *slots = ((TexRef *)model->model.textures);
             if (slots) {
-                for (j = 0; j < group->count; j++) {
+                for (j = 0; j < group->textureCount; j++) {
                     Texture *texture = TexRef_GetTexture(&slots[j]);
                     if (texture && texture->paletteCount) {
                         Rgba *color = (Rgba *)(((Palette *)texture->palette)->colors);
@@ -544,32 +524,24 @@ void BgField_HideModel(BgField *bgField, int index)
 
 void BgField_ShowModel(BgField *bgField, int index)
 {
-    int param_1 = (int)bgField;
-    unsigned int *model;
-    unsigned int flags;
-    model = (unsigned int *)((*((int *)(param_1 + 8))) + (index * 0x6c0));
-    if ((model != (unsigned int *)0x0) && (((*model) & 0x20) != 0)) {
-        flags = (*model) & 0xffffffdf;
-        *model = flags;
-        *model = flags;
-        *model = (*model) | 1;
+    BgFieldModel *model = &((BgFieldModel *)bgField->models)[index];
+    if (model && (model->flags & 0x20)) {
+        model->flags &= ~0x20;
+        model->flags |= 1;
     }
 }
 
 void BgField_ChangeModelTexAnim(BgField *bgField, int index, unsigned int texAnimId)
 {
-    unsigned int *uvAnim;
-    unsigned int *model;
+    BgFieldModel *model = &((BgFieldModel *)bgField->models)[index];
     unsigned char path[256];
 
-    model = (unsigned int *)(((unsigned int *)bgField)[2] + index * 0x6c0);
-    if ((model != (unsigned int *)0x0) && ((*model & 1) != 0)) {
-        memset(path, 0, 0xff);
-        sprintf((char *)path, D_08A1FFE4, *((unsigned int *)bgField), texAnimId);
-        uvAnim = model + 0x90;
-        UvAnimData_Release((UvAnimData *)uvAnim);
-        UvAnimData_LoadFileMode4((UvAnimData *)uvAnim, (char *)path);
-        Model_SetUvAnim((Model *)(model + 4), (int *)uvAnim);
+    if (model && (model->flags & 1)) {
+        memset(path, 0, 0xFF);
+        sprintf((char *)path, D_08A1FFE4, bgField->id, texAnimId);
+        UvAnimData_Release((UvAnimData *)model->uvAnim);
+        UvAnimData_LoadFileMode4((UvAnimData *)model->uvAnim, (char *)path);
+        Model_SetUvAnim(&model->model, (int *)model->uvAnim);
     }
 }
 
@@ -602,39 +574,22 @@ void BgField_UpdatePartCollisions(int bgField)
 
 void BgField_SetModelsColor(BgField *bgField, int color)
 {
-    int offset;
     int index;
-    void *model;
 
-    index = 0;
-    if ((*(int *)((char *)bgField + 8)) != 0) {
-        offset = 0;
-        do {
-            model = (void *)((*(int *)((char *)bgField + 8)) + offset);
-            if ((*(int *)((char *)model + 0)) & 1) {
-                (*(int *)((char *)model + 0x1F0)) = color;
-                (*(int *)((char *)model + 0x10)) = (int)((*(int *)((char *)model + 0x10)) | 0x80);
+    if (bgField->models) {
+        for (index = 0; index < 5; index++) {
+            BgFieldModel *model = &((BgFieldModel *)bgField->models)[index];
+            if (model->flags & 1) {
+                model->model.color = color;
+                model->model.flags |= 0x80;
             }
-            index += 1;
-            offset += 0x6C0;
-        } while (index < 5);
+        }
     }
 }
 
-typedef struct Key {
-    char p[0x1E0];
-    int v;
-    char q[0x6A4 - 0x1E4];
-} Key;
-
-typedef struct Own {
-    char p[0x10];
-    Key k[1];
-} Own;
-
 void BgField_StartDarken(BgField *bgField, int duration)
 {
-    Own *models = (Own *)bgField->models;
+    BgFieldModel *models = (BgFieldModel *)bgField->models;
     if (models) {
         if (duration == 0) {
             BgField_SetModelsColor(bgField, 0xFF282828);
@@ -643,33 +598,28 @@ void BgField_StartDarken(BgField *bgField, int duration)
         bgField->colorTime = 0;
         bgField->colorDuration = duration;
         {
-            Key *key = models->k;
-            bgField->colorFrom = key->v;
+            Model *model = &models->model;
+            bgField->colorFrom = model->color;
         }
         bgField->colorTo = 0xFF282828;
     }
 }
 
-typedef struct Own6 {
-    char p[0x6B4];
-    int last;
-} Own6;
-
 void BgField_StartBrighten(BgField *bgField, int duration)
 {
-    Own *models = (Own *)bgField->models;
+    BgFieldModel *models = (BgFieldModel *)bgField->models;
     if (models) {
         if (duration == 0) {
-            BgField_SetModelsColor(bgField, ((Own6 *)models)->last);
+            BgField_SetModelsColor(bgField, models->color);
             return;
         }
         bgField->colorTime = 0;
         bgField->colorDuration = duration;
         {
-            Key *key = models->k;
-            bgField->colorFrom = key->v;
+            Model *model = &models->model;
+            bgField->colorFrom = model->color;
         }
-        bgField->colorTo = ((Own6 *)models)->last;
+        bgField->colorTo = models->color;
     }
 }
 
@@ -784,23 +734,15 @@ void BgField_AddAreaShapes(BgField *bgField)
 
 void BgField_UpdateModels(BgField *bgField)
 {
-    int *model;
-    int flags;
-    int offset;
     int index;
 
-    index = 0;
-    offset = 0;
-    do {
-        model = (int *)((*(int *)((char *)bgField + 8)) + offset);
-        flags = *model;
-        if ((flags & 1) && !(flags & 0x20)) {
-            PaletteAnim_Update(&((BgFieldModel *)model)->paletteAnim);
-            Model_Update((Model *)(void *)((*(int *)((char *)bgField + 8)) + offset + 0x10));
+    for (index = 0; index < 5; index++) {
+        if ((((BgFieldModel *)bgField->models)[index].flags & 1) &&
+            !(((BgFieldModel *)bgField->models)[index].flags & 0x20)) {
+            PaletteAnim_Update(&((BgFieldModel *)bgField->models)[index].paletteAnim);
+            Model_Update(&((BgFieldModel *)bgField->models)[index].model);
         }
-        index += 1;
-        offset += 0x6C0;
-    } while (index < 5);
+    }
 }
 
 void BgField_DrawModels(BgField *bgField)
@@ -833,16 +775,11 @@ int BgField_PartsBegin(BgField *bgField)
 
 int BgField_PartsEnd(BgField *bgField)
 {
-    int end;
-    if (bgField) {
-        end = *((int *)(((signed char *)bgField) + 0x154));
-    } else {
-        end = *((int *)(((signed char *)bgField) + 0x154));
+    int end = bgField->partListEnd;
+    if (((end - bgField->partList) / 0x30) != 0) {
+        return end;
     }
-    if ((((int)(end - (*((int *)(((signed char *)bgField) + 0x150))))) / 48) == 0) {
-        return 0;
-    }
-    return end;
+    return 0;
 }
 
 int BgField_AnimPartsBegin(BgField *bgField)
@@ -855,19 +792,17 @@ int BgField_AnimPartsBegin(BgField *bgField)
 
 int BgField_AnimPartsEnd(BgField *bgField)
 {
-    int new_var2[2];
-    new_var2[1] = *((int *)(((signed char *)bgField) + 0x160));
-    if ((((int)(new_var2[1] - (*((int *)(((signed char *)bgField) + 0x15C))))) / 608) == 0) {
-        new_var2[0] = 0;
-        return new_var2[0];
+    int end = bgField->animPartListEnd;
+    if (((end - bgField->animPartList) / 0x260) != 0) {
+        return end;
     }
-    return new_var2[1];
+    return 0;
 }
 
 void BgField_ReserveParts(int bgField)
 {
-    BgPartList_Reserve((BgPartList *)(bgField + 336), 0x80);
-    BgAnimPartList_Reserve((BgAnimPartList *)(bgField + 348), 0x20);
+    BgPartList_Reserve((BgPartList *)&((BgField *)bgField)->partList, 0x80);
+    BgAnimPartList_Reserve((BgAnimPartList *)&((BgField *)bgField)->animPartList, 0x20);
 }
 
 struct E1 {
@@ -961,20 +896,14 @@ void BgField_ClearParts(BgFieldView *bgField)
     }
 }
 
-struct HasPartE {
-    int a;
-    int id;
-    char pad[0x28];
-};
-
 int BgField_HasPart(BgField *bgField, void *part)
 {
-    if (((HasPartE *)bgField->partListEnd) - ((HasPartE *)bgField->partList)) {
-        HasPartE *end;
-        for (HasPartE *it = (HasPartE *)BgField_PartsBegin(bgField),
-                      *x = (end = (HasPartE *)BgField_PartsEnd(bgField), (HasPartE *)0);
+    if (((BgPartEntry *)bgField->partListEnd) - ((BgPartEntry *)bgField->partList)) {
+        BgPartEntry *end;
+        for (BgPartEntry *it = (BgPartEntry *)BgField_PartsBegin(bgField),
+                         *x = (end = (BgPartEntry *)BgField_PartsEnd(bgField), (BgPartEntry *)0);
             it != end; it++) {
-            if (it && it->id == ((HasPartE *)part)->id)
+            if (it && it->f4 == ((BgPartEntry *)part)->f4)
                 return 1;
         }
     }
@@ -986,11 +915,11 @@ unsigned int BgField_HasAnimPart(int bgField, int part)
     int iVar1;
     int iVar2;
 
-    if ((*(int *)(bgField + 0x160) - *(int *)(bgField + 0x15c)) / 0x260 != 0) {
+    if ((((BgField *)bgField)->animPartListEnd - ((BgField *)bgField)->animPartList) / 0x260 != 0) {
         iVar1 = BgField_AnimPartsBegin((BgField *)bgField);
         iVar2 = BgField_AnimPartsEnd((BgField *)bgField);
-        for (; iVar1 != iVar2; iVar1 = iVar1 + 0x260) {
-            if ((iVar1 != 0) && (*(int *)(iVar1 + 4) == *(int *)(part + 4))) {
+        for (; iVar1 != iVar2; iVar1 += 0x260) {
+            if (iVar1 && *(int *)(iVar1 + 4) == *(int *)(part + 4)) {
                 return 1;
             }
         }

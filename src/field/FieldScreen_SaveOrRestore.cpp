@@ -7,57 +7,28 @@
 #include "game/screen_filter_funcs.h"
 
 extern "C" {
-typedef struct C {
-    int on;
-    int color;
-    float near;
-    float far;
-    int f10;
-} C;
-
-typedef struct Bk {
-    int waveOn;
-    float waveAmplitude;
-    float waveSpeed;
-    int wavePhase;
-    int waveStep;
-    int waveColor;
-    int waveFlash;
-    float waveFade;
-    float waveSteps;
-    int fogOn;
-    int fogColor;
-    float fogNear;
-    float fogFar;
-    int f34;
-    int bloomOn;
-    int bloomBrightness;
-    int bloomSmoothing;
-    int bloomAlpha;
-} Bk;
-
-extern Bk g_SavedFieldState;
+extern FieldSettings g_SavedFieldState;
 extern ScreenFilter g_SavedScreenFilter;
 
 void FieldScreen_SaveOrRestore(unsigned char restore)
 {
     ScreenFilter *screenFilter = (ScreenFilter *)ScreenFilter_Get();
     FieldWave *fieldWave = (FieldWave *)BgField_GetWave();
-    C *fog = (C *)BgField_GetFog();
+    FieldFog *fog = (FieldFog *)BgField_GetFog();
     if (!restore) {
-        g_SavedFieldState.waveOn = fieldWave->on;
-        g_SavedFieldState.waveAmplitude = fieldWave->amplitude;
-        g_SavedFieldState.waveSpeed = fieldWave->speed;
-        g_SavedFieldState.wavePhase = fieldWave->phase;
-        g_SavedFieldState.waveStep = fieldWave->step;
-        g_SavedFieldState.waveColor = fieldWave->color;
-        g_SavedFieldState.waveFade = fieldWave->fade;
-        g_SavedFieldState.waveSteps = fieldWave->steps;
-        g_SavedFieldState.fogOn = fog->on;
-        g_SavedFieldState.fogColor = fog->color;
-        g_SavedFieldState.fogNear = fog->near;
-        g_SavedFieldState.fogFar = fog->far;
-        g_SavedFieldState.f34 = fog->f10;
+        g_SavedFieldState.wave.on = fieldWave->on;
+        g_SavedFieldState.wave.amplitude = fieldWave->amplitude;
+        g_SavedFieldState.wave.speed = fieldWave->speed;
+        g_SavedFieldState.wave.phase = fieldWave->phase;
+        g_SavedFieldState.wave.step = fieldWave->step;
+        g_SavedFieldState.wave.color = fieldWave->color;
+        g_SavedFieldState.wave.fade = fieldWave->fade;
+        g_SavedFieldState.wave.steps = fieldWave->steps;
+        g_SavedFieldState.fog.on = fog->on;
+        g_SavedFieldState.fog.color = fog->color;
+        g_SavedFieldState.fog.near = fog->near;
+        g_SavedFieldState.fog.far = fog->far;
+        g_SavedFieldState.fog.f10 = fog->f10;
         g_SavedFieldState.bloomOn = g_GameState.screenParams[0];
         g_SavedFieldState.bloomBrightness = g_GameState.screenParams[1];
         g_SavedFieldState.bloomSmoothing = g_GameState.screenParams[2];
@@ -68,19 +39,19 @@ void FieldScreen_SaveOrRestore(unsigned char restore)
     } else {
         screenFilter->on = g_SavedScreenFilter.on;
         screenFilter->blend = g_SavedScreenFilter.blend;
-        fieldWave->on = g_SavedFieldState.waveOn;
-        fieldWave->amplitude = g_SavedFieldState.waveAmplitude;
-        fieldWave->speed = g_SavedFieldState.waveSpeed;
-        fieldWave->phase = g_SavedFieldState.wavePhase;
-        fieldWave->step = g_SavedFieldState.waveStep;
-        fieldWave->color = g_SavedFieldState.waveColor;
-        fieldWave->fade = g_SavedFieldState.waveFade;
-        fieldWave->steps = g_SavedFieldState.waveSteps;
-        fog->on = g_SavedFieldState.fogOn;
-        fog->color = g_SavedFieldState.fogColor;
-        fog->near = g_SavedFieldState.fogNear;
-        fog->far = g_SavedFieldState.fogFar;
-        fog->f10 = g_SavedFieldState.f34;
+        fieldWave->on = g_SavedFieldState.wave.on;
+        fieldWave->amplitude = g_SavedFieldState.wave.amplitude;
+        fieldWave->speed = g_SavedFieldState.wave.speed;
+        fieldWave->phase = g_SavedFieldState.wave.phase;
+        fieldWave->step = g_SavedFieldState.wave.step;
+        fieldWave->color = g_SavedFieldState.wave.color;
+        fieldWave->fade = g_SavedFieldState.wave.fade;
+        fieldWave->steps = g_SavedFieldState.wave.steps;
+        fog->on = g_SavedFieldState.fog.on;
+        fog->color = g_SavedFieldState.fog.color;
+        fog->near = g_SavedFieldState.fog.near;
+        fog->far = g_SavedFieldState.fog.far;
+        fog->f10 = g_SavedFieldState.fog.f10;
         g_GameState.screenParams[0] = g_SavedFieldState.bloomOn;
         g_GameState.screenParams[1] = g_SavedFieldState.bloomBrightness;
         g_GameState.screenParams[2] = g_SavedFieldState.bloomSmoothing;

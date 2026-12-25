@@ -23,6 +23,7 @@
 #include "game/field_model_slot_funcs.h"
 #include "game/field_obj_funcs.h"
 #include "game/field_ui_funcs.h"
+#include "game/field_wave.h"
 #include "game/file_funcs.h"
 #include "game/game_camera.h"
 #include "game/game_camera_funcs.h"
@@ -236,7 +237,7 @@ void BgField_Draw(BgField *bgField)
         BgField_DrawModels(bgField);
 }
 
-struct Obj {
+struct BgFieldResetView {
     char pad[0x20];
     char sub[0x68];
     int fogEnabled;
@@ -260,7 +261,7 @@ struct Obj {
 
 void BgField_ResetState(void *bgFieldArg)
 {
-    Obj *bgField = (Obj *)bgFieldArg;
+    BgFieldResetView *bgField = (BgFieldResetView *)bgFieldArg;
     bgField->lightOn = 1;
     bgField->lightDirection = Pos3W(0.0f, 0.93969297f, 0.34202f);
     bgField->lightPosition = Pos3W(0.0f, 0.0f, 0.0f);
@@ -433,13 +434,13 @@ void BgField_SetVisible(BgField *bgField, int visible)
         }
         index += 1;
     } while (index < 5);
-    flags = (*(int *)((char *)bgField + 4));
+    flags = bgField->flags;
     if (visible != 0) {
         nextFlags = flags & ~2;
     } else {
         nextFlags = flags | 2;
     }
-    (*(int *)((char *)bgField + 4)) = nextFlags;
+    bgField->flags = nextFlags;
 }
 
 int BgField_IsHidden(BgField *bgField)
